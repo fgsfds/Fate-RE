@@ -6678,6 +6678,72 @@ DATA_OFFSETS.update({
     '_lower_wall_previous': 0x1a63de,
 })
 
+LEAVES.update({
+    'drawsprite_texture_first_column_': (0x73136, 14),
+    'drawsprite_texture_left_divide_inputs_': (0x73146, 19),
+    'drawsprite_texture_left_delta_': (0x7315b, 15),
+    'drawsprite_texture_left_step_': (0x7316a, 2),
+    'drawsprite_texture_left_delta_eax_': (0x7316c, 2),
+    'drawsprite_texture_right_divide_inputs_': (0x73170, 19),
+    'drawsprite_texture_right_delta_': (0x73185, 31),
+    'drawsprite_texture_mode_': (0x731aa, 16),
+    'drawsprite_texture_column_in_ebp_': (0x731ba, 4),
+    'drawsprite_texture_last_column_': (0x731be, 4),
+    'drawsprite_texture_window_top_': (0x731c2, 6),
+    'drawsprite_texture_clipping_count_': (0x73217, 10),
+})
+LEAF_CODE_SLICES.update({
+    'drawsprite_texture_first_column_': ('first_texture_column_', 18, 32, 49),
+    'drawsprite_texture_left_divide_inputs_': ('prepare_texture_divide_', 21, 40, 49),
+    'drawsprite_texture_left_delta_': ('texture_from_left_', 17, 32, 46),
+    'drawsprite_texture_left_step_': ('texture_step_in_ebx_', 0, 2, 3),
+    'drawsprite_texture_left_delta_eax_': ('texture_from_left_', 32, 34, 46),
+    'drawsprite_texture_right_divide_inputs_': ('prepare_texture_divide_', 21, 40, 49),
+    'drawsprite_texture_right_delta_': ('texture_from_right_', 14, 45, 54),
+    'drawsprite_texture_mode_': ('texture_mode_', 13, 29, 45),
+    'drawsprite_texture_column_in_ebp_': ('first_column_in_ebp_', 13, 17, 25),
+    'drawsprite_texture_last_column_': ('setup_clip_window_', 15, 19, 37),
+    'drawsprite_texture_window_top_': ('setup_clip_window_', 21, 27, 37),
+    'drawsprite_texture_clipping_count_': ('save_clipping_count_', 9, 19, 27),
+})
+DATA_OFFSETS.update({
+    '_window_top': 0x286b94,
+    '_clipping_record_count': 0x140b1,
+})
+LEAF_CONTEXT_SHA256.update({
+    'first_texture_column_': '51dca065a2cbfcb1642bedcc9c634c918bd1a73a267cbd1da3c6a60340440056',
+    'prepare_texture_divide_': '8e80cf3064111a6b642e11682ae4b06584fadad6b556abce816bafa7327bc4a0',
+    'texture_from_left_': '5a8d949942c95cb3f101ed8462c22c4a7c2a88dbf343a66b841d7d10a0d5bc7a',
+    'texture_from_right_': '476e8dbb72c268b2dd41276320e6a7794f63f88ba6c6210920169cd1cbd276ca',
+    'texture_mode_': '0925d4741a38bc0c6a950fddc094d1f24119e726e9a3fc131fb5d0f86f3c0220',
+    'first_column_in_ebp_': '07afb90ec9a5228e8e486a262172bc91058e3eb8c3e5466b4a67156d74e0943b',
+    'setup_clip_window_': 'f13fa7407e68e9d8969ed06c874c6d82391e2c4a7b53e4d13bf5379973c78cc5',
+    'save_clipping_count_': 'f22f993a83e8283d4a9da4a1746400c2e68b3f3a8bbce5e646c73ad694a6cb56',
+    'texture_step_in_ebx_': 'db6d9c678d081a2db3ffe7de9502e4792892ae19c13f655f66a9e17366cdbcd8',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'setup_clip_window_': {23: ('_window_top', False, 0)},
+    'save_clipping_count_': {10: ('_clipping_record_count', False, 0)},
+})
+drawsprite_texture_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 291, 4, 9, False, [1, 2], [2, 1], 0, '_window_top'],
+        [1, 315, 4, 9, False, [1, 2], [2, 2], 0, '_clipping_record_count'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'first_texture_column_',
+    'prepare_texture_divide_',
+    'texture_from_left_',
+    'texture_from_right_',
+    'texture_mode_',
+    'first_column_in_ebp_',
+    'setup_clip_window_',
+    'save_clipping_count_',
+    'texture_step_in_ebx_',
+), drawsprite_texture_records))
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

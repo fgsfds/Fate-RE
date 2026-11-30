@@ -266,60 +266,32 @@ section .sprite_clip_floor_done align=1 vstart=0x4daf3 follows=.sprite_clip_floo
 section .sprite_clip_rows_exit align=1 vstart=0x4db30 follows=.sprite_clip_floor_done
     jge near .branch_2b9c
 
-section .sprite_clip_texture align=1 vstart=0x4db36 follows=.sprite_clip_rows_exit
-    mov edi, dword [esp + 0x4c]
-    mov dl, byte [esp + 0x64]
-    shl edi, 8
-    test dl, 4
+.branch_4a6 equ 0x4db70
+.branch_4da equ 0x4dba4
+
+section .sprite_texture_flip_branch align=1 vstart=0x4db44 follows=.sprite_clip_rows_exit
     jne short .branch_4a6
-    mov ebx, dword [esp + 0xa8]
-    mov eax, dword [esp + 0x60]
-    mov edx, eax
-    sar edx, 8
-    shl eax, 0x18
+
+section .sprite_texture_left_divide align=1 vstart=0x4db59 follows=.sprite_texture_flip_branch
     idiv ebx
-    mov ebx, dword [esp + 0x5c]
-    mov edx, edi
-    mov dword [esp + 0x8c], eax
-    sub edx, ebx
-    mov ebx, eax
-    mov eax, edx
+
+section .sprite_texture_left_join align=1 vstart=0x4db6e follows=.sprite_texture_left_divide
     jmp short .branch_4da
 
-.branch_4a6:
-    mov ebx, dword [esp + 0xa8]
-    mov eax, dword [esp + 0x60]
-    mov edx, eax
-    sar edx, 8
-    shl eax, 0x18
+section .sprite_texture_right_divide align=1 vstart=0x4db83 follows=.sprite_texture_left_join
     idiv ebx
-    mov dword [esp + 0x8c], eax
-    neg eax
-    mov edx, dword [esp + 0x54]
-    mov dword [esp + 0x8c], eax
-    mov eax, edi
-    mov ebx, dword [esp + 0x8c]
-    sub eax, edx
 
-.branch_4da:
+section .sprite_texture_product align=1 vstart=0x4dba4 follows=.sprite_texture_right_divide
     imul ebx
     shrd eax, edx, 8
-    mov dword [esp + 0x84], eax
-    mov eax, dword [esp + 0x64]
-    and eax, 8
-    test eax, eax
-    mov ebp, dword [esp + 0x4c]
-    mov edi, dword [esp + 0x48]
-    mov ebx, dword [windowy1]
+
+section .sprite_texture_clip_branch align=1 vstart=0x4dbc8 follows=.sprite_texture_product
     jmp short .branch_549
 
-section .sprite_clip_columns_loop align=1 vstart=0x4dc15 follows=.sprite_clip_texture
+section .sprite_clip_columns_loop align=1 vstart=0x4dc15 follows=.sprite_texture_clip_branch
     jle short .branch_500
 
-section .sprite_raster align=1 vstart=0x4dc17 follows=.sprite_clip_columns_loop
-    mov eax, dword [engine_140b1]
-    dec eax
-    mov dword [esp + 0x3c], eax
+section .sprite_raster align=1 vstart=0x4dc21 follows=.sprite_clip_columns_loop
     jmp near .branch_74e
 
 .branch_55c:

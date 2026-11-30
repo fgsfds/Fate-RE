@@ -1195,6 +1195,20 @@ OBJECT_NAMES.update(dict.fromkeys((
     'drawsprite_columns_clip_lower_store_',
     'drawsprite_columns_clip_compare_',
 ), 'spwindow'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawsprite_texture_first_column_',
+    'drawsprite_texture_left_divide_inputs_',
+    'drawsprite_texture_left_delta_',
+    'drawsprite_texture_left_step_',
+    'drawsprite_texture_left_delta_eax_',
+    'drawsprite_texture_right_divide_inputs_',
+    'drawsprite_texture_right_delta_',
+    'drawsprite_texture_mode_',
+    'drawsprite_texture_column_in_ebp_',
+    'drawsprite_texture_last_column_',
+    'drawsprite_texture_window_top_',
+    'drawsprite_texture_clipping_count_',
+), 'sptex'))
 OBJECT_NAMES['drawmasks_projection_'] = 'drawproj'
 OBJECT_NAMES['level_encounter_exit_'] = 'encexit'
 OBJECT_NAMES.update(dict.fromkeys(('encounter_entry_save_', 'encounter_initialize_',

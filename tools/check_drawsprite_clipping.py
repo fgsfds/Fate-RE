@@ -8,7 +8,7 @@ from struct import pack, pack_into
 from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE
 from unicorn.x86_const import (
     UC_X86_REG_EAX, UC_X86_REG_EBX, UC_X86_REG_ECX, UC_X86_REG_EDX,
-    UC_X86_REG_EBP, UC_X86_REG_EDI, UC_X86_REG_EIP, UC_X86_REG_ESI, UC_X86_REG_ESP,
+    UC_X86_REG_EBP, UC_X86_REG_EDI, UC_X86_REG_EFLAGS, UC_X86_REG_EIP, UC_X86_REG_ESI, UC_X86_REG_ESP,
 )
 
 from check_drawsprite_entry import MASK, STACK, signed
@@ -19,6 +19,10 @@ UPPER_WINDOW, LOWER_WINDOW = DS + 0x1f13a0, DS + 0x1f8020
 UPPER_WALL, LOWER_WALL = DS + 0x19aa60, DS + 0x1a63e0
 SECTOR_START, SECTOR_CONTINUE, SECTOR_REJECT = 0x4da81, 0x4db36, 0x50266
 COLUMN_START, COLUMN_CONTINUE = 0x4dc13, 0x4dc17
+TEXTURE_BEGIN, TEXTURE_END = 0x4db36, 0x4dc13
+CLIP_COUNT_BEGIN, CLIP_COUNT_END = 0x4dc17, 0x4de18
+DIVIDE_LEFT, DIVIDE_RIGHT = 0x4db59, 0x4db83
+WINDOW_TOP, CLIP_COUNT = DS + 0x286b94, DS + 0x140b1
 
 
 def check_sector(memory, flags, planes, camera, horizon, scale, sprite_top, sprite_bottom):
@@ -111,6 +115,82 @@ def check_columns(memory, first, last, view_x, current_view_y, saved_view_y, top
             raise AssertionError(f'Wrong live register {register}: {cpu.reg_read(register):#x}')
 
 
+def texture_emulator(memory):
+    cpu = Uc(UC_ARCH_X86, UC_MODE_32)
+    cpu.mem_map(0, len(memory))
+    cpu.mem_write(0, memory)
+    cpu.reg_write(UC_X86_REG_ESP, STACK)
+    return cpu
+
+
+def run_to_continuation(cpu, start, end):
+    def at_end(emu, addr, size, data):
+        emu.emu_stop()
+    cpu.hook_add(UC_HOOK_CODE, at_end, begin=end, end=end)
+    cpu.emu_start(start, 0, count=150)
+    if cpu.reg_read(UC_X86_REG_EIP) != end:
+        raise AssertionError('Missing original continuation')
+
+
+def check_texture(memory, first, last, left, right, tile_width, width, flags, window_top):
+    cpu = texture_emulator(memory)
+    frame = bytearray(range(0xac))
+    for offset, value in ((0x48, last), (0x4c, first), (0x54, right), (0x5c, left),
+                          (0x60, tile_width), (0x64, flags), (0xa8, width)):
+        pack_into('<I', frame, offset, value & MASK)
+    cpu.mem_write(STACK, bytes(frame))
+    cpu.mem_write(WINDOW_TOP, pack('<i', window_top))
+    live = ((UC_X86_REG_ECX, 0x7181ac90), (UC_X86_REG_ESI, 0x31a1d7ff), (UC_X86_REG_ESP, STACK))
+    for register, value in (*live, (UC_X86_REG_EDX, 0xa5a5003c)):
+        cpu.reg_write(register, value)
+
+    observed_divides = []
+
+    def capture_divide(emu, addr, size, data):
+        observed_divides.append((addr, *(emu.reg_read(r) for r in (UC_X86_REG_EAX, UC_X86_REG_EDX, UC_X86_REG_EBX))))
+
+    for addr in (DIVIDE_LEFT, DIVIDE_RIGHT):
+        cpu.hook_add(UC_HOOK_CODE, capture_divide, begin=addr, end=addr)
+    run_to_continuation(cpu, TEXTURE_BEGIN, TEXTURE_END)
+
+    mirrored = bool(flags & 4)
+    if observed_divides != [(DIVIDE_RIGHT if mirrored else DIVIDE_LEFT,
+                             (tile_width << 24) & MASK, (tile_width >> 8) & MASK, width & MASK)]:
+        raise AssertionError(f'Wrong wide signed divide inputs: {observed_divides!r}')
+    step = (abs(tile_width) << 24) // abs(width)
+    if (tile_width < 0) != (width < 0):
+        step = -step
+    if mirrored:
+        step = signed(-step, 32)
+    delta = signed((first << 8) - (right if mirrored else left), 32)
+    product = delta * step
+    pack_into('<I', frame, 0x84, (product >> 8) & MASK)
+    pack_into('<I', frame, 0x8c, step & MASK)
+    if cpu.mem_read(STACK, len(frame)) != frame:
+        raise AssertionError('Wrong texture start, step, or frame guard')
+    for register, value in (
+        *live, (UC_X86_REG_EAX, flags & 8), (UC_X86_REG_EBX, window_top),
+        (UC_X86_REG_EDX, product >> 32), (UC_X86_REG_EBP, first), (UC_X86_REG_EDI, last),
+    ):
+        if cpu.reg_read(register) != value & MASK:
+            raise AssertionError(f'Wrong clip-loop handoff in register {register}')
+    if bool(cpu.reg_read(UC_X86_REG_EFLAGS) & (1 << 6)) != (flags & 8 == 0):
+        raise AssertionError('Wrong texture transparency zero flag')
+
+
+def check_clipping_count(memory, count):
+    cpu = texture_emulator(memory)
+    frame = bytearray(range(0xac))
+    cpu.mem_write(STACK, bytes(frame))
+    cpu.mem_write(CLIP_COUNT, pack('<i', count))
+    run_to_continuation(cpu, CLIP_COUNT_BEGIN, CLIP_COUNT_END)
+    pack_into('<I', frame, 0x3c, (count - 1) & MASK)
+    if cpu.mem_read(STACK, len(frame)) != frame:
+        raise AssertionError('Wrong first clipping index or frame guard')
+    if cpu.reg_read(UC_X86_REG_EAX) != (count - 1) & MASK:
+        raise AssertionError('Wrong first clipping index in EAX')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--exe', type=Path, required=True)
@@ -167,11 +247,29 @@ def main():
     )
     for case in column_cases:
         check_columns(memory, *case)
+    texture_cases = (
+        (0, 0, 0, 2048, 256, 2048, 0, 0),
+        (2, 8, 50, 4100, 33, 4050, 4, 23),
+        (0, 20, -1300, 7000, 51, 8300, 8, -43),
+        (3, 16, 99, 4195, 1024, 4096, 12, 210),
+        (15, 4, 4096, -5000, 13, -22, 0x84000004, 800),
+        (52, 53, 13, 12000000, -9120, 131072, 0x80000008, -344),
+        (3072, 3073, -2147483648, 2147483647, 65537, 70000, 0xfffffff7, 87),
+        (641, 640, 400, 495, 0, 95, 0x4, 0),
+        (0, 19, -128, 900310123, 32767, -262144, 0x738102cf, 1),
+    )
+    for case in texture_cases:
+        check_texture(memory, *case)
+    counts = (0, 1, 500, -2147483648, 2147483647)
+    for count in counts:
+        check_clipping_count(memory, count)
     result = json.dumps({
         'status': 'PASS',
-        'cases': len(cases) + len(column_cases),
+        'cases': len(cases) + len(column_cases) + len(texture_cases) + len(counts),
         'sector': len(cases),
         'columns': len(column_cases),
+        'texture': len(texture_cases),
+        'clipping_count': len(counts),
         'mutations': len(mutations),
     })
     args.output.write_text(result + '\n', encoding='utf-8')
