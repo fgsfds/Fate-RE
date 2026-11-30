@@ -3996,6 +3996,33 @@ OBJECT_NAMES.update(dict.fromkeys((
     'rotated_sprite_scan_57980_',
 ), 'rotscan'))
 OBJECT_NAMES.update(dict.fromkeys((
+    'rotated_sprite_dispatch_579fd_',
+    'rotated_sprite_dispatch_57a12_',
+    'rotated_sprite_dispatch_57a29_',
+    'rotated_sprite_dispatch_57a2f_',
+    'rotated_sprite_dispatch_57a3f_',
+    'rotated_sprite_dispatch_57a68_',
+    'rotated_sprite_dispatch_57a6e_',
+    'rotated_sprite_dispatch_57a73_',
+    'rotated_sprite_dispatch_57a79_',
+    'rotated_sprite_dispatch_57a95_',
+    'rotated_sprite_dispatch_57aba_',
+    'rotated_sprite_dispatch_57ad0_',
+    'rotated_sprite_dispatch_57af6_',
+    'rotated_sprite_dispatch_57b02_',
+    'rotated_sprite_dispatch_57b12_',
+    'rotated_sprite_dispatch_57b1c_',
+    'rotated_sprite_dispatch_57b35_',
+    'rotated_sprite_dispatch_57b42_',
+    'rotated_sprite_dispatch_57b56_',
+    'rotated_sprite_dispatch_57b69_',
+    'rotated_sprite_dispatch_57b7a_',
+    'rotated_sprite_dispatch_57b8a_',
+    'rotated_sprite_dispatch_57b96_',
+    'rotated_sprite_dispatch_57ba0_',
+    'rotated_sprite_dispatch_57bb3_',
+), 'rotdisp'))
+OBJECT_NAMES.update(dict.fromkeys((
     'neartag_sprite_scan_high_tag_mode_',
     'neartag_sprite_scan_high_tag_mode_zero_extend_',
 ), 'ntagwall'))

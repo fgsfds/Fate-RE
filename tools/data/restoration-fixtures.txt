@@ -281,3 +281,4 @@ check_hitscan_floor_sprite --exe {exe} --output {build}/hitscan-floor-sprite-beh
 check_rotated_sprite_entry --exe {exe} --output {build}/rotated-sprite-entry-behavior.json | rotentry
 check_rotated_sprite_basis --exe {exe} --output {build}/rotated-sprite-basis-behavior.json | rotbasis
 check_rotated_sprite_scan --exe {exe} --output {build}/rotated-sprite-scan-behavior.json | rotscan rotbasis
+check_rotated_sprite_dispatch --exe {exe} --output {build}/rotated-sprite-dispatch-behavior.json | rotdisp

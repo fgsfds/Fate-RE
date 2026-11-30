@@ -734,3 +734,4 @@ engine/rotated_sprite_entry rotentry
 engine/hitscan_calls hitcalls
 engine/rotated_sprite_basis rotbasis
 engine/rotated_sprite_scan rotscan
+engine/rotated_sprite_dispatch rotdisp
