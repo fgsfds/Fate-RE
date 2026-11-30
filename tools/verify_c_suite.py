@@ -4278,6 +4278,26 @@ OBJECT_NAMES.update(dict.fromkeys((
     'rotated_sprite_finish_58d29_',
 ), 'rotfin'))
 OBJECT_NAMES.update(dict.fromkeys((
+    'automap_entry_59d37_',
+    'automap_entry_59d70_',
+    'automap_entry_59d87_',
+    'automap_entry_59da5_',
+    'automap_entry_59dad_',
+    'automap_entry_59db1_',
+    'automap_entry_59dc6_',
+    'automap_entry_59dd6_',
+    'automap_entry_59de4_',
+    'automap_entry_59e0b_',
+    'automap_entry_59e1f_',
+    'automap_entry_59e31_',
+    'automap_entry_59e45_',
+    'automap_entry_59e57_',
+    'automap_entry_59e5b_',
+    'automap_entry_59e6f_',
+    'automap_entry_59e8a_',
+    'automap_entry_59eaf_',
+), 'mapentry'))
+OBJECT_NAMES.update(dict.fromkeys((
     'neartag_sprite_scan_high_tag_mode_',
     'neartag_sprite_scan_high_tag_mode_zero_extend_',
 ), 'ntagwall'))

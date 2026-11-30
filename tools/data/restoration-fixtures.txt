@@ -288,3 +288,4 @@ check_rotated_sprite_vertical --exe {exe} --output {build}/rotated-sprite-vertic
 check_rotated_sprite_four_column --exe {exe} --output {build}/rotated-sprite-four-column-behavior.json | rotfour
 check_rotated_sprite_group_sweep --exe {exe} --output {build}/rotated-sprite-group-sweep-behavior.json | rotsweep
 check_rotated_sprite_finish --exe {exe} --output {build}/rotated-sprite-finish-behavior.json | rotfin
+check_automap_entry --exe {exe} --output {build}/automap-entry-behavior.json | mapentry

@@ -2669,6 +2669,24 @@ SCREENCAPTURE_POINTERS = {
     0x4b2: 0x25da60, 0x4c6: 0x25da60, 0x4ee: 0x25da60, 0x511: 0x940d3,
     0x51b: 0x940d3,
 }
+DRAWMAPVIEW_PARTS = (
+    ('drawmapview_asm_59d2c', 0x59d2c, 11),
+    ('drawmapview_asm_59d6a', 0x59d6a, 6),
+    ('drawmapview_asm_59d7b', 0x59d7b, 12),
+    ('drawmapview_asm_59da8', 0x59da8, 5),
+    ('drawmapview_asm_59dae', 0x59dae, 3),
+    ('drawmapview_asm_59dcf', 0x59dcf, 7),
+    ('drawmapview_asm_59de2', 0x59de2, 2),
+    ('drawmapview_asm_59e09', 0x59e09, 2),
+    ('drawmapview_asm_59e17', 0x59e17, 8),
+    ('drawmapview_asm_59e2a', 0x59e2a, 7),
+    ('drawmapview_asm_59e3f', 0x59e3f, 6),
+    ('drawmapview_asm_59e51', 0x59e51, 6),
+    ('drawmapview_asm_59e62', 0x59e62, 13),
+    ('drawmapview_asm_59e85', 0x59e85, 5),
+    ('drawmapview_asm_59ea7', 0x59ea7, 8),
+    ('drawmapview_asm_59eee', 0x59eee, 4930),
+)
 DRAWMAPVIEW_POINTERS = {
     0x011: 0x306b9c, 0x016: 0x306b90, 0x01e: 0x306b94, 0x024: 0x94010,
     0x02a: 0x306b98, 0x03a: 0x309154, 0x040: 0x9400c, 0x048: 0x26cd20,
@@ -3942,7 +3960,10 @@ ROUTINES = [
     ('setxmode_', 'engine/setxmode.asm', 'setxmode.bin', 0x5c7a1, 1528, SETXMODE_POINTERS),
     ('fillpolygon_', 'engine/fillpolygon.asm', 'fillpolygon.bin', 0x5bfb7, 2026, FILLPOLYGON_POINTERS),
     ('clippoly_', 'engine/clippoly.asm', 'clippoly.bin', 0x5b230, 3463, CLIPPOLY_POINTERS),
-    ('drawmapview_', 'engine/drawmapview.asm', 'drawmapview.bin', 0x59d2c, 5380, DRAWMAPVIEW_POINTERS),
+    *((name, 'engine/drawmapview.asm', 'drawmapview.bin', address, size,
+       {site + 0x59d2c - address: target for site, target in DRAWMAPVIEW_POINTERS.items()
+        if address <= site + 0x59d2c < address + size})
+      for name, address, size in DRAWMAPVIEW_PARTS),
     ('screencapture_', 'engine/screencapture.asm', 'screencapture.bin', 0x4c368, 14, {}),
     ('capture_pixels', 'engine/screencapture.asm', 'screencapture.bin', 0x4c50f, 539,
      {site - 0x1a7: target for site, target in SCREENCAPTURE_POINTERS.items() if 0x1a7 <= site < 0x3c2}),
@@ -4940,7 +4961,7 @@ GROUP_SLICES = {
                 'thline_': (0, 290), 'thlineskipmodify_': (80, 290)}
 
 # The renderers pack their NASM sections in part order.
-for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS, DRAWALLS_PARTS, GETZRANGE_PARTS, CLIPMOVE_PARTS, GETCLIPLINES_PARTS, NEARTAG_PARTS, HITSCAN_PARTS, ROTATED_SPRITE_PARTS):
+for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS, DRAWALLS_PARTS, GETZRANGE_PARTS, CLIPMOVE_PARTS, GETCLIPLINES_PARTS, NEARTAG_PARTS, HITSCAN_PARTS, ROTATED_SPRITE_PARTS, DRAWMAPVIEW_PARTS):
     _group_size = sum(size for _, _, size in _parts)
     _group_offset = 0
     for _name, _, _size in _parts:
@@ -5382,7 +5403,9 @@ DATA_POINTER_SITES = {
                       'setxmode_': SETXMODE_POINTERS.keys(),
                       'fillpolygon_': FILLPOLYGON_POINTERS.keys(),
                       'clippoly_': CLIPPOLY_POINTERS.keys(),
-                      'drawmapview_': DRAWMAPVIEW_POINTERS.keys(),
+                      **{name: tuple(site + 0x59d2c - address for site in DRAWMAPVIEW_POINTERS
+                                      if address <= site + 0x59d2c < address + size)
+                         for name, address, size in DRAWMAPVIEW_PARTS},
                       'capture_pixels': tuple(site - 0x1a7 for site in SCREENCAPTURE_POINTERS if 0x1a7 <= site < 0x3c2),
                       'capture_pixels_tail': tuple(site - 0x3cc for site in SCREENCAPTURE_POINTERS if 0x3cc <= site < 0x495),
                       'capture_palette_flush': tuple(site - 0x4b6 for site in SCREENCAPTURE_POINTERS if 0x4b6 <= site < 0x4e9),
