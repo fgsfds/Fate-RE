@@ -206,119 +206,38 @@ section .getcliplines_5305b align=1 vstart=0x5305b follows=.getcliplines_5304a
 
 section .getcliplines_53067 align=1 vstart=0x53067 follows=.getcliplines_5305b
     je near getcliplines_branch_4fb
-    mov eax, dword [esp + 0x40]
-    mov edi, dword [esp + 0x98]
-    test eax, eax
+
+section .getcliplines_5307a align=1 vstart=0x5307a follows=.getcliplines_53067
     jge short getcliplines_branch_3f6
-    neg edi
-    movsx eax, word [esp + 0x6c]
-    mov ecx, dword [esp + 0x70]
-    add eax, 0x8000
-    mov edx, dword [esp + 0x70]
-    mov dword [esp + 0x30], eax
-    push eax
-    mov eax, dword [esp + 0x78]
-    add ecx, edi
-    sub eax, edi
-    sub edx, edi
-    mov ebx, eax
-    call addclipline
-    mov ebx, dword [esp + 0x30]
-    mov ecx, dword [esp + 0x64]
-    mov eax, dword [esp + 0x68]
-    mov edx, dword [esp + 0x64]
-    push ebx
-    add ecx, edi
-    sub eax, edi
-    sub edx, edi
-    mov ebx, eax
-    call addclipline
-    mov ecx, dword [esp + 0x3c]
-    mov edi, dword [esp + 0x98]
-    test ecx, ecx
+
+section .getcliplines_530d1 align=1 vstart=0x530d1 follows=.getcliplines_5307a
     jge short getcliplines_branch_44d
-    neg edi
-    movsx eax, word [esp + 0x6c]
-    mov edx, dword [esp + 0x70]
-    mov ebx, dword [esp + 0x74]
-    add eax, 0x8000
-    sub edx, edi
-    sub ebx, edi
-    mov dword [esp + 0x30], eax
-    push eax
-    mov eax, dword [esp + 0x78]
-    mov ecx, edx
-    add eax, edi
-    call addclipline
-    mov edx, dword [esp + 0x30]
-    mov ebx, dword [esp + 0x68]
-    mov eax, dword [esp + 0x68]
-    push edx
-    mov edx, dword [esp + 0x68]
-    sub ebx, edi
-    sub edx, edi
-    add eax, edi
-    mov ecx, edx
-    call addclipline
-    mov eax, dword [esp + 0x98]
-    mov ebx, dword [esp + 0x5c]
-    mov dword [esp + 0x24], eax
-    test ebx, ebx
+
+section .getcliplines_5312c align=1 vstart=0x5312c follows=.getcliplines_530d1
     jle short getcliplines_branch_4ae
-    mov ecx, eax
-    neg ecx
-    mov dword [esp + 0x24], ecx
-    mov eax, dword [esp + 0x98]
-    mov dword [esp + 0x20], eax
-    test ebp, ebp
+
+section .getcliplines_53143 align=1 vstart=0x53143 follows=.getcliplines_5312c
     jge short getcliplines_branch_4c5
-    mov edi, eax
-    neg edi
-    mov dword [esp + 0x20], edi
-    movsx eax, word [esp + 0x6c]
-    mov ecx, dword [esp + 0x64]
-    mov ebp, dword [esp + 0x20]
-    mov ebx, dword [esp + 0x68]
-    mov edx, dword [esp + 0x70]
-    add eax, 0x8000
-    add ecx, ebp
-    add edx, ebp
-    push eax
-    mov eax, dword [esp + 0x28]
-    mov ebp, dword [esp + 0x28]
-    add ebx, eax
-    mov eax, dword [esp + 0x78]
-    add eax, ebp
-    call addclipline
+
+section .getcliplines_53181 align=1 vstart=0x53181 follows=.getcliplines_53143
     jmp short getcliplines_advance_wall
-    movsx eax, word [clipsectnum]
-    dec eax
-    mov dword [esp + 0x78], eax
+
+section .getcliplines_5318f align=1 vstart=0x5318f follows=.getcliplines_53181
     jmp short getcliplines_branch_51e
-    mov cx, word [esi + 0xc]
-    cmp cx, word [nosplit eax*2 + clipsectorlist]
+
+section .getcliplines_5319d align=1 vstart=0x5319d follows=.getcliplines_5318f
     je short getcliplines_branch_526
-    lea edx, [eax - 1]
-    mov dword [esp + 0x78], edx
-    mov eax, dword [esp + 0x78]
-    test eax, eax
+
+section .getcliplines_531ac align=1 vstart=0x531ac follows=.getcliplines_5319d
     jge short getcliplines_branch_509
-    cmp dword [esp + 0x78], 0
+
+section .getcliplines_531b3 align=1 vstart=0x531b3 follows=.getcliplines_531ac
     jge short getcliplines_advance_wall
-    mov dx, word [clipsectnum]
-    movsx eax, dx
-    inc edx
-    mov word [clipsectnum], dx
-    mov dx, word [esi + 0xc]
-    mov word [nosplit eax*2 + clipsectorlist], dx
-    mov ecx, dword [esp + 0x6c]
-    inc ecx
-    add esi, 0x20
-    mov dword [esp + 0x6c], ecx
-    mov eax, dword [esp + 0x6c]
-    cmp eax, dword [esp + 0x34]
+
+section .getcliplines_531e7 align=1 vstart=0x531e7 follows=.getcliplines_531b3
     jl near getcliplines_process_wall
-    inc dword [esp + 0x38]
+
+section .getcliplines_531f1 align=1 vstart=0x531f1 follows=.getcliplines_531e7
     jmp near getcliplines_test_wall_sector
     xor eax, eax
     mov dword [esp + 0x78], eax
