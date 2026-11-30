@@ -11114,6 +11114,96 @@ FUNCTION_ADDRESSES.update({
     'ceilspritescan_': 0x50271,
 })
 
+LEAVES.update({
+    'maskwallscan_save_entry_registers_': (0x6e790, 2),
+    'maskwallscan_reserve_scan_frame_': (0x6e793, 3),
+    'maskwallscan_stage_scan_arguments_': (0x6e796, 14),
+    'maskwallscan_load_tile_dimensions_': (0x6e7a4, 27),
+    'maskwallscan_save_width_': (0x6e7c6, 4),
+    'maskwallscan_test_tile_width_': (0x6e7f6, 5),
+    'maskwallscan_test_tile_height_': (0x6e7fd, 5),
+    'maskwallscan_upper_first_inputs_': (0x6e804, 6),
+    'maskwallscan_test_first_upper_endpoint_': (0x6e80c, 13),
+    'maskwallscan_test_last_upper_endpoint_': (0x6e81b, 13),
+    'maskwallscan_test_first_lower_endpoint_': (0x6e82e, 13),
+    'maskwallscan_test_last_lower_endpoint_': (0x6e83d, 12),
+    'maskwallscan_read_tile_for_cache_': (0x6e84f, 7),
+    'maskwallscan_test_tile_cache_': (0x6e856, 8),
+    'maskwallscan_load_tile_call_': (0x6e860, 5),
+})
+LEAF_CODE_SLICES.update({
+    'maskwallscan_save_entry_registers_': ('maskwall_stage_inputs_', 0, 2, 27),
+    'maskwallscan_reserve_scan_frame_': ('maskwall_stage_inputs_', 2, 5, 27),
+    'maskwallscan_stage_scan_arguments_': ('maskwall_stage_inputs_', 7, 21, 27),
+    'maskwallscan_load_tile_dimensions_': ('maskwall_dimensions_', 7, 34, 44),
+    'maskwallscan_save_width_': ('save_maskwall_width_', 6, 10, 15),
+    'maskwallscan_test_tile_width_': ('maskwall_width_positive_', 10, 15, 28),
+    'maskwallscan_test_tile_height_': ('maskwall_height_positive_', 10, 15, 17),
+    'maskwallscan_upper_first_inputs_': ('maskwall_upper_first_', 11, 17, 47),
+    'maskwallscan_test_first_upper_endpoint_': ('maskwall_upper_first_', 20, 33, 47),
+    'maskwallscan_test_last_upper_endpoint_': ('maskwall_upper_last_', 10, 23, 28),
+    'maskwallscan_test_first_lower_endpoint_': ('maskwall_lower_first_', 11, 24, 38),
+    'maskwallscan_test_last_lower_endpoint_': ('maskwall_lower_last_', 10, 22, 30),
+    'maskwallscan_read_tile_for_cache_': ('maskwall_dimensions_', 7, 14, 44),
+    'maskwallscan_test_tile_cache_': ('maskwall_is_cached_', 0, 8, 17),
+    'maskwallscan_load_tile_call_': ('load_maskwall_picture_', 5, 10, 16),
+})
+LEAF_CONTEXT_SHA256.update({
+    'maskwall_stage_inputs_': '97fdb196e5624ddd86420317f16c5bddae77d8917fd834845ff9fc82ccbeacf0',
+    'maskwall_dimensions_': 'ac25b7178b4f1cee0b9d8c24128d96bb1d802d027df22bccf8cf5ecb53f432d6',
+    'maskwall_width_positive_': 'b0571cff0fa3fcb677cec7e35af96a327809673b37621457d329e7d3690f571d',
+    'maskwall_height_positive_': 'ab879c5b344445524c28dcd77560be94c97fc960c2a3bac0ea86bc7b481930c6',
+    'maskwall_upper_first_': '8643709ab1810b6a46e29fe0729d5070e97b8d1d93b3eba65d7736f21eac93b4',
+    'maskwall_upper_last_': '5e45a46baa17f2d85d7f9658d2747138d915b074a7b05a5061de1c5591509f0e',
+    'maskwall_lower_first_': 'd056d958de016bf19f2226faadee3c267cfcecabef5eeca99a65b8f889d88a7d',
+    'maskwall_lower_last_': 'ad333c850d5c3a7d1075aac74a8bc6df1c1c9d9058ab7ca5d1ca663b4ba47998',
+    'save_maskwall_width_': 'd8b22041140275528cae6d325b4a9b8970b14e058bc58b3335ee21426e31e724',
+    'maskwall_is_cached_': 'e0157fafaa66a88e113be4874dc372bdd41115898519da5a4f01fb440339e3f1',
+    'load_maskwall_picture_': 'a7535867b4434f99b0744b30bd12cd10237032fbe1621dc5d7677cbbfb35a266',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'maskwall_dimensions_': {10: ('_globalpicnum', False, 0), 18: ('_tilesizx', False, 0), 26: ('_tilesizy', False, 0)},
+    'maskwall_upper_first_': {24: ('_viewport_height', False, 0)},
+    'maskwall_is_cached_': {3: ('_waloff', False, 0)},
+    'load_maskwall_picture_': {6: ('loadtile_', True, 0)},
+})
+maskwallscan_entry_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 37, 4, 9, False, [1, 2], [2, 1], 0, '_globalpicnum'],
+        [1, 45, 4, 9, False, [1, 2], [2, 2], 0, '_tilesizx'],
+        [1, 53, 4, 9, False, [1, 2], [2, 3], 0, '_tilesizy'],
+        [1, 140, 4, 9, False, [1, 2], [2, 4], 0, '_viewport_height'],
+        [1, 277, 4, 9, False, [1, 2], [2, 5], 0, '_waloff'],
+        [1, 297, 4, 9, True, [1, 2], [2, 6], 0, 'loadtile_'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'maskwall_stage_inputs_',
+    'maskwall_dimensions_',
+    'maskwall_width_positive_',
+    'maskwall_height_positive_',
+    'maskwall_upper_first_',
+    'maskwall_upper_last_',
+    'maskwall_lower_first_',
+    'maskwall_lower_last_',
+    'save_maskwall_width_',
+    'maskwall_is_cached_',
+    'load_maskwall_picture_',
+), maskwallscan_entry_records))
+
+# Shared cache and index operations also occur at these masked-wall placements.
+LEAVES['maskwallscan_lock_tile_index_'] = (0x6e7bf, 7)
+LEAF_CODE_SLICES['maskwallscan_lock_tile_index_'] = ('touch_floor_picture_', 1, 8, 28)
+LEAVES['maskwallscan_touch_tile_cache_'] = (0x6e7ca, 18)
+LEAF_CODE_SLICES['maskwallscan_touch_tile_cache_'] = ('touch_floor_picture_', 8, 26, 28)
+LEAVES['maskwallscan_mark_tile_used_'] = (0x6e7dc, 26)
+LEAF_CODE_SLICES['maskwallscan_mark_tile_used_'] = ('mark_floor_picture_', 1, 27, 29)
+LEAVES['maskwallscan_double_first_index_'] = (0x6e80a, 2)
+LEAF_CODE_SLICES['maskwallscan_double_first_index_'] = ('scale_clip_index_', 0, 2, 3)
+DATA_OFFSETS['_viewport_height'] = 0x286af4
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

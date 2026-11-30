@@ -1989,6 +1989,27 @@ OBJECT_NAMES['drawsprite_floor_material_reused_wall_pick_row_offset_'] = 'spwpic
 OBJECT_NAMES['drawsprite_floor_material_reused_wall_pick_pick_y_'] = 'spwpick'
 OBJECT_NAMES['drawsprite_floor_material_reused_wall_pick_upper_row_'] = 'spwpick'
 OBJECT_NAMES['drawsprite_floor_material_reused_wall_pick_lower_row_'] = 'spwpick'
+OBJECT_NAMES.update(dict.fromkeys((
+    'maskwallscan_save_entry_registers_',
+    'maskwallscan_reserve_scan_frame_',
+    'maskwallscan_stage_scan_arguments_',
+    'maskwallscan_load_tile_dimensions_',
+    'maskwallscan_save_width_',
+    'maskwallscan_test_tile_width_',
+    'maskwallscan_test_tile_height_',
+    'maskwallscan_upper_first_inputs_',
+    'maskwallscan_test_first_upper_endpoint_',
+    'maskwallscan_test_last_upper_endpoint_',
+    'maskwallscan_test_first_lower_endpoint_',
+    'maskwallscan_test_last_lower_endpoint_',
+    'maskwallscan_read_tile_for_cache_',
+    'maskwallscan_test_tile_cache_',
+    'maskwallscan_load_tile_call_',
+), 'mwentry'))
+OBJECT_NAMES['maskwallscan_lock_tile_index_'] = 'spfmat'
+OBJECT_NAMES['maskwallscan_touch_tile_cache_'] = 'spfmat'
+OBJECT_NAMES['maskwallscan_mark_tile_used_'] = 'spfmat'
+OBJECT_NAMES['maskwallscan_double_first_index_'] = 'spdsp'
 OBJECT_NAMES['drawsprite_floor_occ_reused_wall_rows_load_mode_index_'] = 'spwrows'
 OBJECT_NAMES['drawsprite_floor_occ_reused_wall_rows_scale_mode_index_'] = 'spwrows'
 OBJECT_NAMES['drawsprite_floor_occ_reused_wall_rows_reused_mode_is_upper_'] = 'spdsp'

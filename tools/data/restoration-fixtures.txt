@@ -210,3 +210,4 @@ check_drawsprite_floor_edge --exe {exe} --output {build}/drawsprite-floor-edge-b
 check_drawsprite_floor_window --exe {exe} --output {build}/drawsprite-floor-window-behavior.json | spfwind spfrght
 check_drawsprite_floor_occ --exe {exe} --output {build}/drawsprite-floor-occlusion-behavior.json | spfoccl spapply spdsp spwoccl spwpick spwrows
 check_drawsprite_floor_material --exe {exe} --output {build}/drawsprite-floor-material-behavior.json | spfmat spwpick
+check_maskwallscan_entry --exe {exe} --output {build}/maskwallscan-entry-behavior.json | mwentry spdsp spfmat

@@ -1,6 +1,5 @@
 ; Render clipped wall columns with transparent texels.
 BITS 32
-ORG 0x49190
 
 picsiz equ 0x1e5fe0
 pow2long equ 0x14031
@@ -57,72 +56,37 @@ mvlineasm4 equ 0x74660
 wallscan_timer_tail equ 0x49182
 wallscan_return equ 0x49187
 
-maskwallscan_:
-    push esi
-    push edi
-    push ebp
-    sub esp, 0x64
-    mov esi, eax
-    mov dword [esp + 0x28], edx
-    mov dword [esp + 0x3c], ebx
-    mov dword [esp + 0x40], ecx
-    movsx eax, word [globalpicnum]
-    movsx edx, word [nosplit eax*2 + tilesizx]
-    movsx eax, word [nosplit eax*2 + tilesizy]
-    mov dword [esp + 0x4c], eax
-    mov ax, word [globalpicnum]
-    cwde
-    mov dword [esp + 0x54], edx
-    mov ebx, eax
-    cmp byte [eax + walock], 0xc8
-    jae short .branch_04c
-    mov byte [eax + walock], 0xc7
+; Remaining entry operations at their original virtual addresses.
+check_lower_endpoints equ 0x4922e
+check_texture_cache equ 0x4924f
+begin_column_setup equ 0x49265
 
-.branch_04c:
-    shr eax, 3
-    and ebx, 7
-    mov dl, byte [eax + gotpic]
-    mov bl, byte [ebx + pow2char]
-    or dl, bl
-    mov byte [eax + gotpic], dl
-    cmp dword [esp + 0x54], 0
+section .save_frame_pointer align=1 vstart=0x49192 follows=.text
+    push ebp
+
+section .reject_width align=1 vstart=0x491fb follows=.save_frame_pointer
     jle short wallscan_return
-    cmp dword [esp + 0x4c], 0
+
+section .reject_height align=1 vstart=0x49202 follows=.reject_width
     jle short wallscan_return
-    mov eax, esi
-    mov ecx, dword [esp + 0x3c]
-    add eax, eax
-    add eax, ecx
-    mov edi, dword [engine_286af4]
-    movsx eax, word [eax]
-    cmp eax, edi
-    jle short .branch_09e
-    mov eax, dword [esp + 0x28]
-    add eax, eax
-    add eax, ecx
-    movsx eax, word [eax]
-    cmp eax, edi
+
+section .upper_endpoint_join align=1 vstart=0x49219 follows=.reject_height
+    jle short check_lower_endpoints
+
+section .reject_upper align=1 vstart=0x49228 follows=.upper_endpoint_join
     jg near wallscan_return
 
-.branch_09e:
-    mov ebx, dword [esp + 0x40]
-    lea eax, [esi + esi]
-    add eax, ebx
-    cmp word [eax], 0
-    jge short .branch_0bf
-    mov eax, dword [esp + 0x28]
-    add eax, eax
-    add eax, ebx
-    cmp word [eax], 0
+section .lower_endpoint_join align=1 vstart=0x4923b follows=.reject_upper
+    jge short check_texture_cache
+
+section .reject_lower align=1 vstart=0x49249 follows=.lower_endpoint_join
     jl near wallscan_return
 
-.branch_0bf:
-    movsx eax, word [globalpicnum]
-    cmp dword [eax*4 + waloff], 0
-    jne short .branch_0d5
-    call loadtile
+section .cache_hit align=1 vstart=0x4925e follows=.reject_lower
+    jne short begin_column_setup
 
-.branch_0d5:
+section .maskwallscan_body align=1 vstart=0x49265 follows=.cache_hit
+maskwallscan_body:
     cmp byte [chainstat], 0
     je short .branch_138
     mov eax, dword [viewoffset]

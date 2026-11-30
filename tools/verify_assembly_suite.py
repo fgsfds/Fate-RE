@@ -400,6 +400,17 @@ WALLSCAN_POINTERS = {
     0xb6a: 0x306bb0, 0xb6f: 0x219040, 0xb77: 0x219020, 0xb7f: 0x219010,
     0xbb3: 0x94003,
 }
+MASKWALLSCAN_PARTS = (
+    ('maskwallscan_save_frame_pointer', 0x49192, 1),
+    ('maskwallscan_reject_width', 0x491fb, 2),
+    ('maskwallscan_reject_height', 0x49202, 2),
+    ('maskwallscan_upper_endpoint_join', 0x49219, 2),
+    ('maskwallscan_reject_upper', 0x49228, 6),
+    ('maskwallscan_lower_endpoint_join', 0x4923b, 2),
+    ('maskwallscan_reject_lower', 0x49249, 6),
+    ('maskwallscan_cache_hit', 0x4925e, 2),
+    ('maskwallscan_body', 0x49265, 2924),
+)
 MASKWALLSCAN_POINTERS = {
     0x017: 0x309144, 0x01f: 0x272020, 0x027: 0x274020, 0x031: 0x309144,
     0x03e: 0x278ca0, 0x047: 0x278ca0, 0x054: 0x26cda0, 0x05a: 0x94029,
@@ -2633,7 +2644,10 @@ ROUTINES = [
     ('grouscan_raster_body_', 'engine/grouscan.asm', 'grouscan.bin', 0x5f468, 2671,
      {offset - 0x270: target for offset, target in GROUSCAN_POINTERS.items() if offset >= 0x270}),
     ('transmaskvline2_', 'engine/transmaskvline2.asm', 'transmaskvline2.bin', 0x4abc5, 1129, TRANSMASKVLINE2_POINTERS),
-    ('maskwallscan_', 'engine/maskwallscan.asm', 'maskwallscan.bin', 0x49190, 3137, MASKWALLSCAN_POINTERS),
+    *((name, 'engine/maskwallscan.asm', 'maskwallscan.bin', address, size,
+       {site + 0x49190 - address: target for site, target in MASKWALLSCAN_POINTERS.items()
+        if address <= site + 0x49190 < address + size})
+      for name, address, size in MASKWALLSCAN_PARTS),
     ('wallscan_', 'engine/wallscan.asm', 'wallscan.bin', 0x48586, 3082, WALLSCAN_POINTERS),
     ('drawalls_', 'engine/drawalls.asm', 'drawalls.bin', 0x45610, 7950, DRAWALLS_POINTERS),
     ('initialize_video_mode_', 'engine/initialize_video_mode.asm', 'initialize_video_mode.bin', 0x4a480, 883,
@@ -3565,7 +3579,7 @@ GROUP_SLICES = {
                 'thline_': (0, 290), 'thlineskipmodify_': (80, 290)}
 
 # The renderers pack their NASM sections in part order.
-for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS):
+for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS):
     _group_size = sum(size for _, _, size in _parts)
     _group_offset = 0
     for _name, _, _size in _parts:
@@ -4040,7 +4054,9 @@ DATA_POINTER_SITES = {
                       'setupslopevlin_': (58, 64),
                       'grouscan_raster_body_': {offset - 0x270 for offset in GROUSCAN_POINTERS if offset >= 0x270},
                       'transmaskvline2_': TRANSMASKVLINE2_POINTERS.keys(),
-                      'maskwallscan_': MASKWALLSCAN_POINTERS.keys(),
+                      **{name: tuple(site + 0x49190 - address for site in MASKWALLSCAN_POINTERS
+                                     if address <= site + 0x49190 < address + size)
+                         for name, address, size in MASKWALLSCAN_PARTS},
                       'wallscan_': WALLSCAN_POINTERS.keys(),
                       'drawalls_': DRAWALLS_POINTERS.keys(),
                       'hitscan_': HITSCAN_POINTERS.keys(),

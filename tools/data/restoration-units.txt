@@ -660,3 +660,4 @@ engine/drawsprite_floor_lower spflower
 engine/drawsprite_floor_window spfwind
 engine/drawsprite_floor_occ spfoccl
 engine/drawsprite_floor_material spfmat
+engine/maskwallscan_entry mwentry
