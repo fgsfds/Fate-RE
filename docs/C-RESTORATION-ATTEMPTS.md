@@ -71,13 +71,6 @@ pointer lifetimes. Scratch: `work/drawmasks-source/v041.dis`.
 
 ## Other unresolved probes
 
-### Masked-wall scan allocation
-
-A volatile local frame now reproduces the 20-byte allocation and occlusion
-slot operations under Watcom 10.5 /4r /s /or /bt=dos. Direct EBP parameters
-still fail with E1122. The remaining entry lookup must produce the sign
-extension from AX into EBP and the indexed word load back into EBP.
-
 ### PCX planar palette flush
 
 Watcom 10.5 `/4r /s /or /bt=dos` moves the buffer offset from EDI into

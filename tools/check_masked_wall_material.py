@@ -555,6 +555,41 @@ def check_frame_release(memory):
 
 
 
+def check_wallfront_gate(memory, result):
+    cpu = Uc(UC_ARCH_X86, UC_MODE_32)
+    cpu.mem_map(0, len(memory))
+    cpu.mem_write(0, memory)
+    other = 11
+    for reg, value in ((UC_X86_REG_ESP, STACK), (UC_X86_REG_EBP, SCAN), (UC_X86_REG_ESI, other),
+                       (UC_X86_REG_EBX, SCAN * 4), (UC_X86_REG_ECX, other * 4)):
+        cpu.reg_write(reg, value)
+
+    callee = 0x45313
+    cpu.mem_write(callee, bytes((0xc3,)))
+    seen = []
+
+    def stub(emu, address, size, data):
+        args = tuple(emu.reg_read(reg) for reg in (
+            UC_X86_REG_EAX, UC_X86_REG_EDX, UC_X86_REG_ESP, UC_X86_REG_EBP))
+        if args != (other, SCAN, STACK - 4, SCAN):
+            raise AssertionError(f'Wrong wallfront arguments or stack: {args!r}')
+        emu.reg_write(UC_X86_REG_EAX, result)
+        seen.append(address)
+
+    def stop_at_successor(emu, address, size, data):
+        emu.emu_stop()
+
+    cpu.hook_add(UC_HOOK_CODE, stub, begin=callee, end=callee)
+    for address in (0x4d497, 0x4d5e1):
+        cpu.hook_add(UC_HOOK_CODE, stop_at_successor, begin=address, end=address)
+    cpu.emu_start(0x4d486, 0, count=20)
+    stop = 0x4d5e1 if result else 0x4d497
+    registers = tuple(cpu.reg_read(reg) for reg in (
+        UC_X86_REG_EIP, UC_X86_REG_ESP, UC_X86_REG_EBX, UC_X86_REG_ECX, UC_X86_REG_ESI))
+    if registers != (stop, STACK, SCAN * 4, other * 4, other) or seen != [callee]:
+        raise AssertionError(f'Wrong wallfront successor: {registers!r}, calls={seen!r}')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--exe', type=Path, required=True)
@@ -625,16 +660,20 @@ def main():
     for case in occlusion_frame_cases:
         check_occlusion_frame(memory, *case)
     check_frame_release(memory)
+    wallfront_cases = (0, 1, 0xffffffff, 0x80000000)
+    for case in wallfront_cases:
+        check_wallfront_gate(memory, case)
     result = {'status': 'PASS',
               'cases': len(CASES) + len(depth_cases) + len(picking_cases) + len(occlusion_cases) + len(overlap_cases) + len(intersection_cases) + len(clip_cases)
                        + len(portal_setup_cases) + len(portal_loop_cases) + len(raster_cases) + len(scale_cases) + len(visibility_cases)
-                       + len(portal_call_cases) + len(occlusion_frame_cases) + 1,
+                       + len(portal_call_cases) + len(occlusion_frame_cases) + 1 + len(wallfront_cases),
               'material': len(CASES), 'depth': len(depth_cases), 'picking': len(picking_cases),
               'occlusion': len(occlusion_cases), 'overlap': len(overlap_cases),
               'intersection': len(intersection_cases), 'clip_setup': len(clip_cases), 'portal_setup': len(portal_setup_cases),
               'portal_loops': len(portal_loop_cases), 'raster': len(raster_cases),
               'scale': len(scale_cases), 'visibility': len(visibility_cases),
-              'portal_calls': len(portal_call_cases), 'occlusion_frame': len(occlusion_frame_cases) + 1}
+              'portal_calls': len(portal_call_cases), 'occlusion_frame': len(occlusion_frame_cases) + 1,
+              'wallfront': len(wallfront_cases)}
     args.output.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(result))
 

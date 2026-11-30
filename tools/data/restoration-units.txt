@@ -619,3 +619,4 @@ engine/masked_wall_portal mwportal
 engine/masked_wall_raster mwdraw
 engine/masked_wall_scale mwvert
 engine/masked_wall_service mwserve
+engine/masked_wall_dispatch mwboot

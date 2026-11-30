@@ -1046,6 +1046,32 @@ OBJECT_NAMES.update(dict.fromkeys((
     'masked_wall_service_check_slot_',
     'masked_wall_service_release_frame_',
 ), 'mwserve'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'masked_wall_dispatch_mask_slot_',
+    'masked_wall_dispatch_scan_lookup_',
+    'masked_wall_dispatch_wallfront_current_',
+    'masked_wall_dispatch_wallfront_other_',
+    'masked_wall_dispatch_wallfront_test_',
+    'masked_wall_dispatch_load_mode_slot_',
+    'masked_wall_dispatch_zero_compare_',
+    'masked_wall_dispatch_profile_offsets_',
+    'masked_wall_dispatch_upper_compare_',
+    'masked_wall_dispatch_lower_compare_',
+    'masked_wall_dispatch_zero_test_',
+    'masked_wall_dispatch_intersection_order_',
+    'masked_wall_dispatch_current_offset_',
+    'masked_wall_dispatch_save_sector_',
+    'masked_wall_dispatch_save_front_',
+    'masked_wall_dispatch_restore_front_',
+    'masked_wall_dispatch_save_ceiling_',
+    'masked_wall_dispatch_upper_sector_',
+    'masked_wall_dispatch_save_floor_',
+    'masked_wall_dispatch_lower_sector_',
+    'masked_wall_dispatch_visibility_sector_',
+    'masked_wall_dispatch_ceiling_z_',
+    'masked_wall_dispatch_floor_z_',
+    'masked_wall_dispatch_pick_sector_',
+), 'mwboot'))
 OBJECT_NAMES['drawmasks_projection_'] = 'drawproj'
 OBJECT_NAMES['level_encounter_exit_'] = 'encexit'
 OBJECT_NAMES.update(dict.fromkeys(('encounter_entry_save_', 'encounter_initialize_',

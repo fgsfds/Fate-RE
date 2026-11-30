@@ -61,25 +61,8 @@ drawmaskwall_:
     push edi
     push ebp
 
-; C allocates the original 20-byte frame and computes the portal addresses.
-section .portal_mask_scan align=1 vstart=0x4d19c follows=.text
-    movsx ebp, ax
-    movsx ebp, word [nosplit ebp*2 + maskwall]
-
-section .portal_sector_frame align=1 vstart=0x4d1af follows=.portal_mask_scan
-    mov dword [esp + 8], eax
-
-section .portal_addresses align=1 vstart=0x4d1d5 follows=.portal_sector_frame
-    mov dword [esp + 0xc], edx
-
-section .portal_front_sector align=1 vstart=0x4d1e7 follows=.portal_addresses
-    mov ebx, dword [esp + 0xc]
-
-section .portal_ceiling_store align=1 vstart=0x4d1fc follows=.portal_front_sector
-    mov ebx, dword [esp + 0xc]
-    mov dword [esp], edx
-
-section .portal_upper_wallmost align=1 vstart=0x4d20b follows=.portal_ceiling_store
+; C prepares the original portal frame and computes the height comparison.
+section .portal_upper_wallmost align=1 vstart=0x4d20b follows=.text
     jge short .branch_07e
     mov eax, edx
     jmp short .branch_080
@@ -87,16 +70,9 @@ section .portal_upper_wallmost align=1 vstart=0x4d20b follows=.portal_ceiling_st
 .branch_07e:
     mov eax, esi
 
-.branch_080:
-    mov ebx, dword [esp + 8]
-    mov dword [esp + 4], eax
-
-; C places all four wallmost calls and the prepwall call.
-section .portal_lower_wallmost align=1 vstart=0x4d271 follows=.portal_upper_wallmost
-    mov ebx, dword [esp + 8]
-
+.branch_080 equ 0x4d213
 ; C supplies the tile guard, panning, and animation flag test.
-section .animation align=1 vstart=0x4d312 follows=.portal_lower_wallmost
+section .animation align=1 vstart=0x4d312 follows=.portal_upper_wallmost
     je short .branch_19b
     movsx edx, word [nosplit ebp*2 + scan_wall]
     add edx, 0x4000
@@ -104,11 +80,8 @@ section .animation align=1 vstart=0x4d312 follows=.portal_lower_wallmost
     add word [globalpicnum], ax
 
 .branch_19b equ 0x4d32e
-    ; C supplies the base visibility, coefficient, and tile scaling.
-section .visibility_sector align=1 vstart=0x4d341 follows=.animation
-    mov eax, dword [esp + 0xc]
-
-section .visibility_exit align=1 vstart=0x4d34a follows=.visibility_sector
+; C supplies the base visibility, coefficient, and tile scaling.
+section .visibility_exit align=1 vstart=0x4d34a follows=.animation
     je short .branch_1d1
 
 section .visibility_product align=1 vstart=0x4d359 follows=.visibility_exit
@@ -118,13 +91,11 @@ section .visibility_product align=1 vstart=0x4d359 follows=.visibility_exit
 .branch_1d1 equ 0x4d364
 section .scale_ceiling_entry align=1 vstart=0x4d3d9 follows=.visibility_product
     jne short .branch_25d
-    mov edx, dword [esp]
 
 section .scale_floor_entry align=1 vstart=0x4d3ee follows=.scale_ceiling_entry
     jmp short .branch_271
 
-.branch_25d:
-    mov esi, dword [esp + 4]
+.branch_25d equ 0x4d3f0
 
 .branch_271 equ 0x4d404
 ; The depth and vertical flip block comes from C.
@@ -139,13 +110,10 @@ section .occlusion_left_exit align=1 vstart=0x4d46e follows=.occlusion
 
 section .occlusion_wallfront align=1 vstart=0x4d480 follows=.occlusion_left_exit
     jl near .branch_44e
-    mov edx, ebp
-    mov eax, esi
-    call wallfront
-    test eax, eax
+section .occlusion_wallfront_exit align=1 vstart=0x4d491 follows=.occlusion_wallfront
     jne near .branch_44e
 ; C selects the left endpoint and loads and compares the right bounds.
-section .occlusion_intersection_select align=1 vstart=0x4d4c1 follows=.occlusion_wallfront
+section .occlusion_intersection_select align=1 vstart=0x4d4c1 follows=.occlusion_wallfront_exit
     jge short .branch_334
     mov ecx, ebx
     jmp short .branch_336
@@ -153,32 +121,28 @@ section .occlusion_intersection_select align=1 vstart=0x4d4c1 follows=.occlusion
 .branch_334:
     mov ecx, edi
 
-.branch_336:
-    mov edx, dword [esp + 0x10]
-
-section .occlusion_type_dispatch align=1 vstart=0x4d4d3 follows=.occlusion_intersection_select
-    mov edi, ecx
-    cmp dl, 1
+.branch_336 equ 0x4d4c9
+.branch_367 equ 0x4d4fa
+; C supplies the mode predicates and clip profile offsets.
+section .occlusion_zero_dispatch align=1 vstart=0x4d4d8 follows=.occlusion_intersection_select
     jb short .branch_367
-    mov ecx, dword [esp + 0x10]
-    shl esi, 2
-    add ecx, ecx
-    cmp dl, 1
+
+section .occlusion_upper_dispatch align=1 vstart=0x4d4e6 follows=.occlusion_zero_dispatch
     jbe near .branch_3e6
-    cmp dl, 2
+
+section .occlusion_lower_dispatch align=1 vstart=0x4d4ef follows=.occlusion_upper_dispatch
     je near .branch_41b
     jmp near .branch_44e
 
-.branch_367:
-    test dl, dl
+section .occlusion_zero_exit align=1 vstart=0x4d4fc follows=.occlusion_lower_dispatch
     jne near .branch_44e
-    cmp eax, ecx
+
+section .occlusion_empty_exit align=1 vstart=0x4d504 follows=.occlusion_zero_exit
     jg near .branch_44e
-    mov edx, ebp
-    shl edx, 2
+
 .branch_390 equ 0x4d523
 ; C supplies the bounds comparisons and prepares the fill registers.
-section .occlusion_left_coverage_exit align=1 vstart=0x4d515 follows=.occlusion_type_dispatch
+section .occlusion_left_coverage_exit align=1 vstart=0x4d515 follows=.occlusion_empty_exit
     jne short .branch_390
 
 section .occlusion_right_coverage_exit align=1 vstart=0x4d51d follows=.occlusion_left_coverage_exit
@@ -245,17 +209,14 @@ section .occlusion_lower_merge_jump align=1 vstart=0x4d5bb follows=.occlusion_lo
 .branch_452 equ 0x4d5e5
 section .occlusion_advance align=1 vstart=0x4d5f0 follows=.occlusion_lower_merge_jump
     jge near .branch_2c3
-    ; C checks picking state and bounds before the original result stores.
-section .picking_result align=1 vstart=0x4d635 follows=.occlusion_advance
-    mov eax, dword [esp + 8]
-    ; C records the pick and tests the raster flags. Keep the original exits.
 
+; C checks and records the picked wall and tests the raster flags.
 .branch_4d1 equ 0x4d664
 .branch_503 equ 0x4d696
 .branch_51c equ 0x4d6af
 .branch_52f equ 0x4d6c2
 
-section .raster_select align=1 vstart=0x4d66b follows=.picking_result
+section .raster_select align=1 vstart=0x4d66b follows=.occlusion_advance
     jne short .branch_503
 
 section .raster_opaque_exit align=1 vstart=0x4d694 follows=.raster_select
