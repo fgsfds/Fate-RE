@@ -63,11 +63,14 @@ drawmaskwall_:
     sub esp, 0x14
     movsx ebp, ax
     movsx ebp, word [nosplit ebp*2 + maskwall]
-    movsx eax, word [nosplit ebp*2 + scan_sector]
+
+; C supplies the scan-table reads and the matched portal setup operations.
+section .portal_sector_frame align=1 vstart=0x4d1af follows=.text
     mov dword [esp + 8], eax
     mov edx, eax
     shl eax, 2
-    movsx edi, word [nosplit ebp*2 + scan_wall]
+
+section .portal_addresses align=1 vstart=0x4d1c0 follows=.portal_sector_frame
     add eax, edx
     mov edx, sector
     shl eax, 3
@@ -75,25 +78,15 @@ drawmaskwall_:
     add edx, eax
     add edi, wall
     mov dword [esp + 0xc], edx
-    movsx edx, word [edi + 0xc]
-    mov eax, edx
-    shl eax, 2
-    add eax, edx
-    shl eax, 3
-    mov ebx, dword [esp + 0xc]
-    add eax, sector
-    mov ecx, dword [ebx + 4]
-    mov edx, dword [eax + 4]
-    cmp edx, ecx
-    jg short .branch_069
-    mov edx, ecx
 
-.branch_069:
+section .portal_front_sector align=1 vstart=0x4d1e7 follows=.portal_addresses
+    mov ebx, dword [esp + 0xc]
+
+section .portal_ceiling_store align=1 vstart=0x4d1fc follows=.portal_front_sector
     mov ebx, dword [esp + 0xc]
     mov dword [esp], edx
-    mov edx, dword [eax + 8]
-    mov esi, dword [ebx + 8]
-    cmp edx, esi
+
+section .portal_upper_wallmost align=1 vstart=0x4d20b follows=.portal_ceiling_store
     jge short .branch_07e
     mov eax, edx
     jmp short .branch_080
@@ -113,24 +106,8 @@ drawmaskwall_:
     movsx ebx, word [edi + 0xc]
     xor ecx, ecx
     call wallmost
-    mov eax, dword [ebp*4 + xb1]
-    jmp short .branch_0cc
 
-.branch_0b1:
-    lea edx, [eax + eax]
-    mov bx, word [edx + engine_1a3e60]
-    cmp bx, word [edx + uwall]
-    jle short .branch_0cb
-    mov word [edx + uwall], bx
-
-.branch_0cb:
-    inc eax
-
-.branch_0cc:
-    mov esi, ebp
-    shl esi, 2
-    cmp eax, dword [esi + xb2]
-    jle short .branch_0b1
+section .portal_lower_wallmost align=1 vstart=0x4d26c follows=.portal_upper_wallmost
     mov ecx, 1
     mov ebx, dword [esp + 8]
     mov eax, dwall
@@ -141,27 +118,14 @@ drawmaskwall_:
     mov edx, ebp
     movsx ebx, word [edi + 0xc]
     call wallmost
-    mov eax, dword [esi + xb1]
-    jmp short .branch_126
 
-.branch_10b:
-    lea edx, [eax + eax]
-    mov bx, word [edx + engine_19f360]
-    cmp bx, word [edx + dwall]
-    jge short .branch_125
-    mov word [edx + dwall], bx
-
-.branch_125:
-    inc eax
-
-.branch_126:
-    cmp eax, dword [ebp*4 + xb2]
-    jle short .branch_10b
+section .portal_prepare align=1 vstart=0x4d2c2 follows=.portal_lower_wallmost
     mov edx, edi
     mov eax, ebp
     call prepwall
+
 ; C supplies the tile guard, panning, and animation flag test.
-section .animation align=1 vstart=0x4d312 follows=.text
+section .animation align=1 vstart=0x4d312 follows=.portal_prepare
     je short .branch_19b
     movsx edx, word [nosplit ebp*2 + scan_wall]
     add edx, 0x4000

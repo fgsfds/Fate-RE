@@ -615,3 +615,4 @@ engine/masked_wall_occlusion mwlower /4r /s /or /bt=dos /dMASKED_LOWER_BOUND=1
 engine/masked_wall_overlap mwover
 engine/masked_wall_intersection mwends
 engine/masked_wall_clip mwclip
+engine/masked_wall_portal mwportal

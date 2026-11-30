@@ -289,6 +289,73 @@ def check_clip_setup(memory, kind, left, right, scan_left, scan_right, other_lef
         raise AssertionError(f'Wrong clipping setup for kind {kind}: {registers!r}')
 
 
+def check_portal_setup(memory, front_ceiling, front_floor, back_ceiling, back_floor):
+    cpu = Uc(UC_ARCH_X86, UC_MODE_32)
+    cpu.mem_map(0, len(memory))
+    cpu.mem_write(0, memory)
+    mask_slot, front_sector, back_sector, wall = 2, 7, 11, 13
+    wall_address = DS + 0x2310a0 + wall * 32
+    front_address = DS + 0x27c3a0 + front_sector * 40
+    back_address = DS + 0x27c3a0 + back_sector * 40
+    for address, value in ((DS + 0x19b6e0 + mask_slot * 2, SCAN),
+                           (DS + 0x1dbde0 + SCAN * 2, front_sector),
+                           (DS + 0x1c2160 + SCAN * 2, wall),
+                           (wall_address + 12, back_sector)):
+        cpu.mem_write(address, struct.pack('<h', value))
+    cpu.mem_write(front_address + 4, struct.pack('<ii', front_ceiling, front_floor))
+    cpu.mem_write(back_address + 4, struct.pack('<ii', back_ceiling, back_floor))
+    cpu.reg_write(UC_X86_REG_ESP, STACK)
+    cpu.reg_write(UC_X86_REG_EAX, 0xbeef0000 | mask_slot)
+
+    stop = 0x4d224
+    cpu.emu_start(0x4d193, stop, count=70)
+    frame = STACK - 44
+    layout = struct.unpack('<iiII', cpu.mem_read(frame, 16))
+    if layout != (max(front_ceiling, back_ceiling), min(front_floor, back_floor), front_sector, front_address):
+        raise AssertionError(f'Wrong portal height or sector frame: {layout!r}')
+    registers = tuple(cpu.reg_read(reg) for reg in (
+        UC_X86_REG_EIP, UC_X86_REG_ESP, UC_X86_REG_EAX, UC_X86_REG_EBX, UC_X86_REG_ECX,
+        UC_X86_REG_EDX, UC_X86_REG_EBP, UC_X86_REG_ESI, UC_X86_REG_EDI))
+    if registers != (stop, frame, DS + 0x19aa60, front_sector, 0, SCAN, SCAN,
+                     front_floor & 0xffffffff, wall_address):
+        raise AssertionError(f'Wrong first wallmost handoff: {registers!r}')
+
+
+def check_portal_clip(memory, upper, first, last):
+    cpu = Uc(UC_ARCH_X86, UC_MODE_32)
+    cpu.mem_map(0, len(memory))
+    cpu.mem_write(0, memory)
+    source = (300, -32768, 12, 200, 0, 32767, -12, 100)
+    bounds = (-20, 80, -7, 0, 0, 6, -32768, 32767)
+    sample, dest = (0x1a3e60, 0x19aa60) if upper else (0x19f360, 0x1a63e0)
+    guard = bytes((0x3c, 0xc3))
+    cpu.mem_write(DS + sample, struct.pack('<8h', *source))
+    cpu.mem_write(DS + dest - 2, guard + struct.pack('<8h', *bounds) + guard)
+    cpu.mem_write(DS + 0x1c5160 + SCAN * 4, struct.pack('<i', first))
+    cpu.mem_write(DS + 0x1c3160 + SCAN * 4, struct.pack('<i', last))
+    for reg, value in ((UC_X86_REG_ESP, STACK), (UC_X86_REG_EBP, SCAN), (UC_X86_REG_EBX, 0xabcda987),
+                       (UC_X86_REG_EDX, 0xdefa0000), (UC_X86_REG_ESI, 0x7777 if upper else SCAN * 4)):
+        cpu.reg_write(reg, value)
+
+    start, stop = (0x4d23b, 0x4d26c) if upper else (0x4d296, 0x4d2c2)
+    cpu.emu_start(start, stop, count=160)
+    expected = list(bounds)
+    merge = max if upper else min
+    for x in range(first, last + 1):
+        expected[x] = merge(source[x], bounds[x])
+    if cpu.mem_read(DS + dest - 2, 20) != guard + struct.pack('<8h', *expected) + guard:
+        raise AssertionError('Wrong signed portal merge or overwritten bounds guard')
+    if first <= last:
+        eax, ebx, edx = last + 1, 0xabcd0000 | (source[last] & 0xffff), last * 2
+    else:
+        eax, ebx, edx = first, 0xabcda987, 0xdefa0000
+    registers = tuple(cpu.reg_read(reg) for reg in (
+        UC_X86_REG_EIP, UC_X86_REG_ESP, UC_X86_REG_EBP, UC_X86_REG_EAX, UC_X86_REG_EBX,
+        UC_X86_REG_EDX, UC_X86_REG_ESI))
+    if registers != (stop, STACK, SCAN, eax, ebx, edx, SCAN * 4):
+        raise AssertionError(f'Wrong portal merge continuation or live registers: {registers!r}')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--exe', type=Path, required=True)
@@ -330,11 +397,21 @@ def main():
                   (3, 8, 12, 6, 15, 9, 11), (255, 8, 12, 6, 15, 9, 11))
     for case in clip_cases:
         check_clip_setup(memory, *case)
+    portal_setup_cases = ((-12, 9, -9, 6), (-9, 6, -12, 9), (-8, 9, -8, 9),
+                          (-2147483648, 2147483647, -1, 1))
+    for case in portal_setup_cases:
+        check_portal_setup(memory, *case)
+    portal_loop_cases = [(upper, first, last) for upper in (False, True)
+                         for first, last in ((0, 7), (4, 3), (2, 2), (1, 5))]
+    for case in portal_loop_cases:
+        check_portal_clip(memory, *case)
     result = {'status': 'PASS',
-              'cases': len(CASES) + len(depth_cases) + len(picking_cases) + len(occlusion_cases) + len(overlap_cases) + len(intersection_cases) + len(clip_cases),
+              'cases': len(CASES) + len(depth_cases) + len(picking_cases) + len(occlusion_cases) + len(overlap_cases) + len(intersection_cases) + len(clip_cases)
+                       + len(portal_setup_cases) + len(portal_loop_cases),
               'material': len(CASES), 'depth': len(depth_cases), 'picking': len(picking_cases),
               'occlusion': len(occlusion_cases), 'overlap': len(overlap_cases),
-              'intersection': len(intersection_cases), 'clip_setup': len(clip_cases)}
+              'intersection': len(intersection_cases), 'clip_setup': len(clip_cases), 'portal_setup': len(portal_setup_cases),
+              'portal_loops': len(portal_loop_cases)}
     args.output.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(result))
 

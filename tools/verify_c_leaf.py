@@ -5567,6 +5567,81 @@ LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
 ), masked_wall_clip_records))
 
 
+LEAVES.update({
+    'masked_wall_portal_ceiling_': (0x727f0, 12),
+    'masked_wall_portal_floor_': (0x72803, 8),
+    'masked_wall_portal_next_sector_offset_': (0x727d9, 14),
+    'masked_wall_portal_next_sector_address_': (0x727eb, 5),
+    'masked_wall_portal_scan_sector_': (0x727a7, 8),
+    'masked_wall_portal_scan_wall_': (0x727b8, 8),
+    'masked_wall_portal_upper_loop_': (0x7283b, 49),
+    'masked_wall_portal_lower_loop_': (0x72896, 44),
+})
+LEAF_CODE_SLICES.update({
+    'masked_wall_portal_ceiling_': ('portal_ceiling_', 1, 13, 15),
+    'masked_wall_portal_floor_': ('portal_floor_', 1, 9, 15),
+    'masked_wall_portal_next_sector_offset_': ('portal_next_sector_', 1, 15, 22),
+    'masked_wall_portal_next_sector_address_': ('portal_next_sector_', 15, 20, 22),
+    'masked_wall_portal_scan_sector_': ('masked_scan_sector_', 0, 8, 9),
+    'masked_wall_portal_scan_wall_': ('masked_scan_wall_', 0, 8, 9),
+    'masked_wall_portal_upper_loop_': ('merge_portal_upper_', 3, 52, 56),
+    'masked_wall_portal_lower_loop_': ('merge_portal_lower_', 2, 46, 49),
+})
+DATA_OFFSETS.update({
+    '_sectors': 0x27c3a0,
+    '_scan_sector': 0x1dbde0,
+    '_portal_upper_sample': 0x1a3e60,
+    '_portal_upper_read': 0x19aa60,
+    '_portal_upper_write': 0x19aa60,
+    '_portal_lower_sample': 0x19f360,
+    '_portal_lower_read': 0x1a63e0,
+    '_portal_lower_write': 0x1a63e0,
+})
+LEAF_CONTEXT_SHA256.update({
+    'portal_ceiling_': '51009bfba1c645cebf47aaa6d9a2a659bb8f2d41ecf74acb4f4e6c757ad0789f',
+    'portal_floor_': '6779c3b1ca8cc0b60d2df3c735870ad4c8aa4abb214db97e46fc5c737c47b2f2',
+    'portal_next_sector_': '44a4611d1a90af63e961f7c5d6647a4f359b73d1c8ade509e8fed9969d43d1a6',
+    'masked_scan_sector_': 'd2efbb36da2b2c0510d061fa8f1edd89a33403ccb580c75e3eb1836085faa6aa',
+    'masked_scan_wall_': 'fdc28ea4c77855eee78e56a5e9f8c61bd15f6ff1064e421fb1258401eb4a885b',
+    'merge_portal_upper_': '8af2883f5c7f28d0af7689388d2496414cf58ea44cb428aa83013aff7734d228',
+    'merge_portal_lower_': 'ea7e2c8138468cd68c7a9c1102badc0ed78c55c4431cf88ee1a816e11377ef62',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'portal_next_sector_': {16: ('_sectors', False, 0)},
+    'masked_scan_sector_': {4: ('_scan_sector', False, 0)},
+    'masked_scan_wall_': {4: ('_scan_wall', False, 0)},
+    'merge_portal_upper_': {6: ('_left_bound', False, 0), 18: ('_portal_upper_sample', False, 0), 25: ('_portal_upper_read', False, 0), 34: ('_portal_upper_write', False, 0), 46: ('_right_bound', False, 0)},
+    'merge_portal_lower_': {4: ('_left_bound', False, 0), 16: ('_portal_lower_sample', False, 0), 23: ('_portal_lower_read', False, 0), 32: ('_portal_lower_write', False, 0), 40: ('_right_bound', False, 0)},
+})
+masked_wall_portal_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 46, 4, 9, False, [1, 2], [2, 1], 0, '_sectors'],
+        [1, 56, 4, 9, False, [1, 2], [2, 2], 0, '_scan_sector'],
+        [1, 65, 4, 9, False, [1, 2], [2, 3], 0, '_scan_wall'],
+        [1, 76, 4, 9, False, [1, 2], [2, 4], 0, '_left_bound'],
+        [1, 88, 4, 9, False, [1, 2], [2, 5], 0, '_portal_upper_sample'],
+        [1, 95, 4, 9, False, [1, 2], [2, 6], 0, '_portal_upper_read'],
+        [1, 104, 4, 9, False, [1, 2], [2, 7], 0, '_portal_upper_write'],
+        [1, 116, 4, 9, False, [1, 2], [2, 8], 0, '_right_bound'],
+        [1, 130, 4, 9, False, [1, 2], [2, 4], 0, '_left_bound'],
+        [1, 142, 4, 9, False, [1, 2], [2, 9], 0, '_portal_lower_sample'],
+        [1, 149, 4, 9, False, [1, 2], [2, 10], 0, '_portal_lower_read'],
+        [1, 158, 4, 9, False, [1, 2], [2, 11], 0, '_portal_lower_write'],
+        [1, 166, 4, 9, False, [1, 2], [2, 8], 0, '_right_bound'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'portal_ceiling_',
+    'portal_floor_',
+    'portal_next_sector_',
+    'masked_scan_sector_',
+    'masked_scan_wall_',
+    'merge_portal_upper_',
+    'merge_portal_lower_',
+), masked_wall_portal_records))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

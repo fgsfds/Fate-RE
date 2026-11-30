@@ -989,6 +989,16 @@ OBJECT_NAMES.update(dict.fromkeys((
     'masked_wall_clip_upper_delta_',
     'masked_wall_clip_lower_delta_',
 ), 'mwclip'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'masked_wall_portal_ceiling_',
+    'masked_wall_portal_floor_',
+    'masked_wall_portal_next_sector_offset_',
+    'masked_wall_portal_next_sector_address_',
+    'masked_wall_portal_scan_sector_',
+    'masked_wall_portal_scan_wall_',
+    'masked_wall_portal_upper_loop_',
+    'masked_wall_portal_lower_loop_',
+), 'mwportal'))
 OBJECT_NAMES['drawmasks_projection_'] = 'drawproj'
 OBJECT_NAMES['level_encounter_exit_'] = 'encexit'
 OBJECT_NAMES.update(dict.fromkeys(('encounter_entry_save_', 'encounter_initialize_',

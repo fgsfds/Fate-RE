@@ -73,11 +73,11 @@ pointer lifetimes. Scratch: `work/drawmasks-source/v041.dis`.
 
 ### Masked-wall clipping frame
 
-The historical clipping probe with Watcom 10.5 `/4r /s /or /bt=dos` allocates
-12 stack bytes instead of 20 and holds the scan index in ESI instead of EBP.
-Carry the actual live portal and wall state into the later material and
-occlusion phases before retrying allocation. Scratch:
-`work/maskwall-source-next/mwclip.dis`.
+Watcom 10.5 `/4r /s /or /bt=dos` allocates 12 local stack bytes instead of 20
+in the full clipping probe and keeps the scan in ESI. The placed C loops and
+scan-table reads use the original EBP through a read-only register auxiliary.
+For the remaining frame, carry the actual later material and occlusion state
+through allocation. Scratch: `work/maskwall-source-next/mwclip.dis`.
 
 ### PCX planar palette flush
 
