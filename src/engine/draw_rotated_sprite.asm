@@ -632,143 +632,49 @@ section .rotated_sprite_57ee9 align=1 vstart=0x57ee9 follows=.rotated_sprite_57e
 section .rotated_sprite_57f28 align=1 vstart=0x57f28 follows=.rotated_sprite_57ee9
     call prevlineasm1
     jmp near rotated_sprite_branch_58538
-    cmp edx, esi
+
+section .rotated_sprite_57f34 align=1 vstart=0x57f34 follows=.rotated_sprite_57f28
     jng short rotated_sprite_branch_57f72
-    mov esi, [esp + 0x94]
-    mov edx, [engine_199030]
-    mov ecx, [engine_199020]
-    mov edi, [eax + ylookup]
-    mov eax, [engine_199010]
-    mov [esp + 0x30], ecx
-    add edi, esi
-    mov esi, [engine_199040]
-    mov ecx, ebx
-    mov ebx, eax
-    mov eax, [esp + 0x30]
-    call prevlineasm1
-    mov [engine_199030], eax
-    mov eax, [esp + 0x8c]
-    mov edi, [esp + 0x14]
-    cmp eax, edi
+
+section .rotated_sprite_57f7f align=1 vstart=0x57f7f follows=.rotated_sprite_57f34
     jng short rotated_sprite_branch_57fc1
-    mov eax, [esp + 0x94]
-    mov ecx, [esp + 0x8c]
-    mov ebx, [esp + 0x14]
-    mov esi, [engine_199044]
-    mov edi, [nosplit edi*4 + ylookup]
-    mov edx, [engine_199034]
-    add edi, eax
-    sub ecx, ebx
-    mov ebx, [engine_199014]
-    mov eax, [engine_199024]
-    inc edi
-    dec ecx
-    call prevlineasm1
-    mov [engine_199034], eax
-    mov eax, [esp + 0x8c]
-    mov ecx, [esp + 0x18]
-    cmp eax, ecx
+
+section .rotated_sprite_57fce align=1 vstart=0x57fce follows=.rotated_sprite_57f7f
     jng short rotated_sprite_branch_58010
-    mov esi, [esp + 0x94]
-    mov edx, [engine_199038]
-    mov ebx, [engine_199018]
-    mov eax, ecx
-    mov edi, [nosplit ecx*4 + ylookup]
-    mov ecx, [esp + 0x8c]
-    add edi, esi
-    mov esi, [engine_199048]
-    add edi, 0x2
-    sub ecx, eax
-    mov eax, [engine_199028]
-    dec ecx
-    call prevlineasm1
-    mov [engine_199038], eax
-    mov eax, [esp + 0x8c]
-    mov edx, [esp + 0x1c]
-    cmp eax, edx
+
+section .rotated_sprite_5801d align=1 vstart=0x5801d follows=.rotated_sprite_57fce
     jng short rotated_sprite_branch_5805f
-    mov ebx, [esp + 0x94]
-    mov ecx, [esp + 0x8c]
-    mov esi, [engine_19904c]
-    mov eax, edx
-    mov edi, [nosplit edx*4 + ylookup]
-    mov edx, [engine_19903c]
-    add edi, ebx
-    sub ecx, eax
-    mov ebx, [engine_19901c]
-    mov eax, [engine_19902c]
-    add edi, 0x3
-    dec ecx
-    call prevlineasm1
-    mov [engine_19903c], eax
-    mov eax, [esp + 0x88]
-    mov edx, [esp + 0x8c]
-    cmp eax, edx
+
+section .rotated_sprite_5806f align=1 vstart=0x5806f follows=.rotated_sprite_5801d
     jl short rotated_sprite_branch_5808b
-    mov ebx, [esp + 0x94]
-    mov ecx, eax
-    mov edi, [nosplit edx*4 + ylookup]
-    sub ecx, edx
-    add edi, ebx
-    inc ecx
-    call vlineasm4
-    mov eax, [esp + 0x88]
-    mov edx, [esp + 0x94]
-    add edx, [nosplit eax*4 + ylookup_second_row]
-    mov eax, [esp]
-    mov [esp + 0x74], edx
-    cmp eax, [esp + 0x88]
+
+section .rotated_sprite_580ae align=1 vstart=0x580ae follows=.rotated_sprite_5806f
     jng short rotated_sprite_branch_580dc
-    mov ebx, [esp + 0x88]
-    mov edi, [esp + 0x74]
-    mov esi, [engine_199040]
-    mov edx, [engine_199030]
+
+section .rotated_sprite_580c7 align=1 vstart=0x580c7 follows=.rotated_sprite_580ae
     mov ecx, eax
-    mov eax, [engine_199020]
-    sub ecx, ebx
-    mov ebx, [engine_199010]
-    dec ecx
-    call prevlineasm1
-    mov eax, [esp + 0x4]
+
+section .rotated_sprite_580e0 align=1 vstart=0x580e0 follows=.rotated_sprite_580c7
     cmp eax, [esp + 0x88]
     jng short rotated_sprite_branch_58116
-    mov edi, [esp + 0x74]
-    mov esi, [engine_199044]
-    mov edx, [engine_199034]
-    mov ebx, [engine_199014]
-    mov ecx, eax
-    mov eax, [esp + 0x88]
-    inc edi
-    sub ecx, eax
-    mov eax, [engine_199024]
+
+section .rotated_sprite_58110 align=1 vstart=0x58110 follows=.rotated_sprite_580e0
     dec ecx
     call prevlineasm1
-    mov eax, [esp + 0x8]
+
+section .rotated_sprite_5811a align=1 vstart=0x5811a follows=.rotated_sprite_58110
     cmp eax, [esp + 0x88]
     jng short rotated_sprite_branch_58152
-    mov edi, [esp + 0x74]
-    mov ebx, [esp + 0x88]
-    mov esi, [engine_199048]
-    mov edx, [engine_199038]
-    mov ecx, eax
-    mov eax, [engine_199028]
-    add edi, 0x2
-    sub ecx, ebx
-    mov ebx, [engine_199018]
+
+section .rotated_sprite_5814c align=1 vstart=0x5814c follows=.rotated_sprite_5811a
     dec ecx
     call prevlineasm1
-    mov eax, [esp + 0xc]
+
+section .rotated_sprite_58156 align=1 vstart=0x58156 follows=.rotated_sprite_5814c
     cmp eax, [esp + 0x88]
     jng near rotated_sprite_branch_58533
-    mov edi, [esp + 0x74]
-    mov esi, [engine_19904c]
-    mov edx, [engine_19903c]
-    mov ebx, [engine_19901c]
-    mov ecx, eax
-    mov eax, [esp + 0x88]
-    add edi, 0x3
-    sub ecx, eax
-    mov eax, [engine_19902c]
+
+section .rotated_sprite_5818c align=1 vstart=0x5818c follows=.rotated_sprite_58156
     dec ecx
     call prevlineasm1
     jmp near rotated_sprite_branch_58533
@@ -778,7 +684,7 @@ section .rotated_sprite_57f28 align=1 vstart=0x57f28 follows=.rotated_sprite_57e
     cmp ecx, edi
     jg near rotated_sprite_branch_582d7
 
-section .rotated_sprite_581be align=1 vstart=0x581be follows=.rotated_sprite_57f28
+section .rotated_sprite_581be align=1 vstart=0x581be follows=.rotated_sprite_5818c
     jnz short rotated_sprite_branch_581f5
 
 section .rotated_sprite_581fe align=1 vstart=0x581fe follows=.rotated_sprite_581be
@@ -802,143 +708,61 @@ section .rotated_sprite_5828e align=1 vstart=0x5828e follows=.rotated_sprite_582
 section .rotated_sprite_582cd align=1 vstart=0x582cd follows=.rotated_sprite_5828e
     call mvlineasm1
     jmp near rotated_sprite_branch_58538
-    cmp edi, esi
+
+section .rotated_sprite_582d9 align=1 vstart=0x582d9 follows=.rotated_sprite_582cd
     jng short rotated_sprite_branch_58317
-    mov esi, [esp + 0x94]
-    mov edx, [engine_199030]
-    mov ecx, [engine_199020]
-    mov edi, [eax + ylookup]
-    mov eax, [engine_199010]
-    mov [esp + 0x30], ecx
-    add edi, esi
-    mov esi, [engine_199040]
-    mov ecx, ebx
-    mov ebx, eax
-    mov eax, [esp + 0x30]
-    call mvlineasm1
+
+section .rotated_sprite_58312 align=1 vstart=0x58312 follows=.rotated_sprite_582d9
     mov [engine_199030], eax
-    mov eax, [esp + 0x8c]
-    mov edi, [esp + 0x14]
-    cmp eax, edi
+
+section .rotated_sprite_58324 align=1 vstart=0x58324 follows=.rotated_sprite_58312
     jng short rotated_sprite_branch_58366
-    mov eax, [esp + 0x94]
-    mov ecx, [esp + 0x8c]
-    mov ebx, [esp + 0x14]
-    mov esi, [engine_199044]
-    mov edi, [nosplit edi*4 + ylookup]
-    mov edx, [engine_199034]
-    add edi, eax
-    sub ecx, ebx
-    mov ebx, [engine_199014]
-    mov eax, [engine_199024]
-    inc edi
-    dec ecx
-    call mvlineasm1
+
+section .rotated_sprite_58361 align=1 vstart=0x58361 follows=.rotated_sprite_58324
     mov [engine_199034], eax
-    mov eax, [esp + 0x8c]
-    mov ecx, [esp + 0x18]
-    cmp eax, ecx
+
+section .rotated_sprite_58373 align=1 vstart=0x58373 follows=.rotated_sprite_58361
     jng short rotated_sprite_branch_583b5
-    mov esi, [esp + 0x94]
-    mov edx, [engine_199038]
-    mov ebx, [engine_199018]
-    mov eax, ecx
-    mov edi, [nosplit ecx*4 + ylookup]
-    mov ecx, [esp + 0x8c]
-    add edi, esi
-    mov esi, [engine_199048]
-    add edi, 0x2
-    sub ecx, eax
-    mov eax, [engine_199028]
-    dec ecx
-    call mvlineasm1
+
+section .rotated_sprite_583b0 align=1 vstart=0x583b0 follows=.rotated_sprite_58373
     mov [engine_199038], eax
-    mov eax, [esp + 0x8c]
-    mov edx, [esp + 0x1c]
-    cmp eax, edx
+
+section .rotated_sprite_583c2 align=1 vstart=0x583c2 follows=.rotated_sprite_583b0
     jng short rotated_sprite_branch_58404
-    mov ebx, [esp + 0x94]
-    mov ecx, [esp + 0x8c]
-    mov esi, [engine_19904c]
-    mov eax, edx
-    mov edi, [nosplit edx*4 + ylookup]
-    mov edx, [engine_19903c]
-    add edi, ebx
-    sub ecx, eax
-    mov ebx, [engine_19901c]
-    mov eax, [engine_19902c]
-    add edi, 0x3
-    dec ecx
-    call mvlineasm1
+
+section .rotated_sprite_583ff align=1 vstart=0x583ff follows=.rotated_sprite_583c2
     mov [engine_19903c], eax
-    mov eax, [esp + 0x88]
-    mov edx, [esp + 0x8c]
-    cmp eax, edx
+
+section .rotated_sprite_58414 align=1 vstart=0x58414 follows=.rotated_sprite_583ff
     jl short rotated_sprite_branch_58430
-    mov ebx, [esp + 0x94]
-    mov ecx, eax
-    mov edi, [nosplit edx*4 + ylookup]
-    sub ecx, edx
-    add edi, ebx
-    inc ecx
-    call mvlineasm4
-    mov eax, [esp + 0x88]
-    mov edx, [esp + 0x94]
-    add edx, [nosplit eax*4 + ylookup_second_row]
-    mov eax, [esp]
-    mov [esp + 0x74], edx
-    cmp eax, [esp + 0x88]
+
+section .rotated_sprite_58453 align=1 vstart=0x58453 follows=.rotated_sprite_58414
     jng short rotated_sprite_branch_58481
-    mov ebx, [esp + 0x88]
-    mov edi, [esp + 0x74]
-    mov esi, [engine_199040]
-    mov edx, [engine_199030]
+
+section .rotated_sprite_5846c align=1 vstart=0x5846c follows=.rotated_sprite_58453
     mov ecx, eax
-    mov eax, [engine_199020]
-    sub ecx, ebx
-    mov ebx, [engine_199010]
-    dec ecx
-    call mvlineasm1
-    mov eax, [esp + 0x4]
+
+section .rotated_sprite_58485 align=1 vstart=0x58485 follows=.rotated_sprite_5846c
     cmp eax, [esp + 0x88]
     jng short rotated_sprite_branch_584bb
-    mov edi, [esp + 0x74]
-    mov esi, [engine_199044]
-    mov edx, [engine_199034]
-    mov ebx, [engine_199014]
-    mov ecx, eax
-    mov eax, [esp + 0x88]
-    inc edi
-    sub ecx, eax
-    mov eax, [engine_199024]
+
+section .rotated_sprite_584b5 align=1 vstart=0x584b5 follows=.rotated_sprite_58485
     dec ecx
     call mvlineasm1
-    mov eax, [esp + 0x8]
+
+section .rotated_sprite_584bf align=1 vstart=0x584bf follows=.rotated_sprite_584b5
     cmp eax, [esp + 0x88]
     jng short rotated_sprite_branch_584f7
-    mov edi, [esp + 0x74]
-    mov ebx, [esp + 0x88]
-    mov esi, [engine_199048]
-    mov edx, [engine_199038]
-    mov ecx, eax
-    mov eax, [engine_199028]
-    add edi, 0x2
-    sub ecx, ebx
-    mov ebx, [engine_199018]
+
+section .rotated_sprite_584f1 align=1 vstart=0x584f1 follows=.rotated_sprite_584bf
     dec ecx
     call mvlineasm1
-    mov eax, [esp + 0xc]
+
+section .rotated_sprite_584fb align=1 vstart=0x584fb follows=.rotated_sprite_584f1
     cmp eax, [esp + 0x88]
     jng short rotated_sprite_branch_58533
-    mov edi, [esp + 0x74]
-    mov esi, [engine_19904c]
-    mov edx, [engine_19903c]
-    mov ebx, [engine_19901c]
-    mov ecx, eax
-    mov eax, [esp + 0x88]
-    add edi, 0x3
-    sub ecx, eax
-    mov eax, [engine_19902c]
+
+section .rotated_sprite_5852d align=1 vstart=0x5852d follows=.rotated_sprite_584fb
     dec ecx
     call mvlineasm1
     call faketimerhandler
@@ -984,7 +808,7 @@ section .rotated_sprite_582cd align=1 vstart=0x582cd follows=.rotated_sprite_582
     xor edi, edi
     call setup_sprite_horizontal_masked
 
-section .rotated_sprite_585ee align=1 vstart=0x585ee follows=.rotated_sprite_582cd
+section .rotated_sprite_585ee align=1 vstart=0x585ee follows=.rotated_sprite_5852d
     jnz short rotated_sprite_branch_58601
 
 section .rotated_sprite_585fb align=1 vstart=0x585fb follows=.rotated_sprite_585ee

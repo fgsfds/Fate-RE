@@ -739,3 +739,4 @@ engine/rotated_sprite_generic_edges rotgedge
 engine/rotated_sprite_generic_tail rotgtail
 engine/rotated_sprite_vertical rotvert
 engine/rotated_sprite_four_column rotfour
+engine/rotated_sprite_group_sweep rotsweep
