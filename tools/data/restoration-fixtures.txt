@@ -289,7 +289,7 @@ check_rotated_sprite_four_column --exe {exe} --output {build}/rotated-sprite-fou
 check_rotated_sprite_group_sweep --exe {exe} --output {build}/rotated-sprite-group-sweep-behavior.json | rotsweep
 check_rotated_sprite_finish --exe {exe} --output {build}/rotated-sprite-finish-behavior.json | rotfin
 check_automap_entry --exe {exe} --output {build}/automap-entry-behavior.json | mapentry
-check_automap_wall --exe {exe} --output {build}/automap-wall-behavior.json | mapwall
+check_automap_wall --exe {exe} --output {build}/automap-wall-behavior.json | mapwall mapproj
 check_automap_sector --exe {exe} --output {build}/automap-sector-behavior.json | mapsect spfmat
 check_automap_floor_transform --exe {exe} --output {build}/automap-floor-transform-behavior.json | maptrans sprstate
 check_automap_raster --exe {exe} --output {build}/automap-raster-behavior.json | maprast grougeom owclip
@@ -298,3 +298,4 @@ check_automap_corners --exe {exe} --output {build}/automap-corners-behavior.json
 check_automap_sprite_material --exe {exe} --output {build}/automap-sprite-material-behavior.json | mapspmat mapsect
 check_automap_sprite_raster --exe {exe} --output {build}/automap-sprite-raster-behavior.json | mapsrast
 check_automap_wall_alignment --exe {exe} --output {build}/automap-wall-alignment-behavior.json | mapalign mapsrast
+check_automap_sprite_projection --exe {exe} --output {build}/automap-sprite-projection-behavior.json | mapproj
