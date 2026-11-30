@@ -730,3 +730,5 @@ engine/hitscan_wall hitwall
 engine/hitscan_face_sprite hitsface
 engine/hitscan_wall_sprite hitswall
 engine/hitscan_floor_sprite hitsflor
+engine/rotated_sprite_entry rotentry
+engine/hitscan_calls hitcalls

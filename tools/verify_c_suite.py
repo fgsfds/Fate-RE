@@ -3908,6 +3908,31 @@ OBJECT_NAMES.update(dict.fromkeys((
     'hitscan_sprite_floor_51f31_',
 ), 'hitsflor'))
 OBJECT_NAMES.update(dict.fromkeys((
+    'hitscan_calls_515d7_',
+    'hitscan_calls_51603_',
+    'hitscan_calls_5160f_',
+    'hitscan_calls_51612_',
+    'hitscan_calls_51616_',
+), 'hitswall'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'hitscan_calls_51211_',
+    'hitscan_calls_514ed_',
+    'hitscan_calls_516e9_',
+    'hitscan_calls_516f1_',
+    'hitscan_calls_516f2_',
+    'hitscan_calls_51610_',
+    'hitscan_calls_51fb3_',
+), 'hitcalls'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'rotated_sprite_entry_573b5_',
+    'rotated_sprite_entry_573f9_',
+    'rotated_sprite_entry_57403_',
+    'rotated_sprite_entry_57441_',
+    'rotated_sprite_entry_57451_',
+    'rotated_sprite_entry_5745c_',
+    'rotated_sprite_entry_574a5_',
+), 'rotentry'))
+OBJECT_NAMES.update(dict.fromkeys((
     'neartag_sprite_scan_high_tag_mode_',
     'neartag_sprite_scan_high_tag_mode_zero_extend_',
 ), 'ntagwall'))

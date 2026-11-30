@@ -19677,6 +19677,118 @@ LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
 ), hitscan_wall_records))
 
 
+LEAVES.update({
+    'rotated_sprite_entry_573b5_': (0x7c9b5, 66),
+    'rotated_sprite_entry_573f9_': (0x7c9f9, 8),
+    'rotated_sprite_entry_57403_': (0x7ca03, 62),
+    'rotated_sprite_entry_57441_': (0x7ca41, 14),
+    'rotated_sprite_entry_57451_': (0x7ca51, 11),
+    'rotated_sprite_entry_5745c_': (0x7ca5c, 62),
+    'rotated_sprite_entry_574a5_': (0x7caa5, 46),
+})
+LEAF_CODE_SLICES.update({
+    'rotated_sprite_entry_573b5_': ('rotate_sprite_uses_corner_origin_', 9, 75, 95),
+    'rotated_sprite_entry_573f9_': ('rotate_sprite_anchor_at_corner_', 8, 16, 25),
+    'rotated_sprite_entry_57403_': ('rotate_sprite_apply_tile_origin_', 9, 71, 81),
+    'rotated_sprite_entry_57441_': ('rotate_sprite_flipped_vertically_', 6, 20, 37),
+    'rotated_sprite_entry_57451_': ('rotate_sprite_reflect_origin_y_', 7, 18, 26),
+    'rotated_sprite_entry_5745c_': ('rotate_sprite_uses_scaled_view_', 6, 68, 70),
+    'rotated_sprite_entry_574a5_': ('rotate_sprite_uses_clip_center_', 8, 54, 71),
+})
+LEAF_CODE_SLICES.update({
+})
+LEAF_CONTEXT_SHA256.update({
+    'rotate_sprite_uses_corner_origin_': '6b212d0f5e79eee6ec7ed750d598f37ee332212e5929bb327814d9e5d91b2060',
+    'rotate_sprite_anchor_at_corner_': 'd3bca5c01e9b08ccad4607478574b1926a65e285ba67375dd9642d38c943be4b',
+    'rotate_sprite_apply_tile_origin_': 'ee4cf3fe0e6062aecf7d2a3262b2892bd338e18df6f24bc00654d187706f0eca',
+    'rotate_sprite_flipped_vertically_': '65c50d5430f623f82ffaa79a2feae6b69afa33c0ac90a917153a65f7f4751694',
+    'rotate_sprite_reflect_origin_y_': 'ae49c102a9e4a6b59fc49e974b259585f5561cbc58c479af4f9a84b5dc613362',
+    'rotate_sprite_uses_scaled_view_': '21efba5ef56f13a9951707d31f3f0705b4e6507f2939730b50d948761b0458f4',
+    'rotate_sprite_uses_clip_center_': 'ff32b636d680bfbd45a4a50c36864c152342ae3840a17d68dc7e70698af3fab5',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'rotate_sprite_uses_corner_origin_': {38: ('_tilesizy', False, 0), 46: ('_tilesizx', False, 0)},
+    'rotate_sprite_apply_tile_origin_': {14: ('_picanm', False, 0), 21: ('_picanm', False, 0)},
+    'rotate_sprite_uses_scaled_view_': {28: ('_sintable', False, 0), 51: ('_sintable', False, 0)},
+})
+rotated_sprite_entry_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 38, 4, 9, False, [1, 2], [2, 1], 0, '_tilesizy'],
+        [1, 46, 4, 9, False, [1, 2], [2, 2], 0, '_tilesizx'],
+        [1, 134, 4, 9, False, [1, 2], [2, 3], 0, '_picanm'],
+        [1, 141, 4, 9, False, [1, 2], [2, 3], 0, '_picanm'],
+        [1, 292, 4, 9, False, [1, 2], [2, 4], 0, '_sintable'],
+        [1, 315, 4, 9, False, [1, 2], [2, 4], 0, '_sintable'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'rotate_sprite_uses_corner_origin_',
+    'rotate_sprite_anchor_at_corner_',
+    'rotate_sprite_apply_tile_origin_',
+    'rotate_sprite_flipped_vertically_',
+    'rotate_sprite_reflect_origin_y_',
+    'rotate_sprite_uses_scaled_view_',
+    'rotate_sprite_uses_clip_center_',
+), rotated_sprite_entry_records))
+
+
+LEAVES.update({
+    'hitscan_calls_51211_': (0x76811, 18),
+    'hitscan_calls_514ed_': (0x76aed, 18),
+    'hitscan_calls_516e9_': (0x76ce9, 8),
+    'hitscan_calls_516f1_': (0x76cf1, 1),
+    'hitscan_calls_516f2_': (0x76cf2, 8),
+    'hitscan_calls_51610_': (0x76c10, 2),
+    'hitscan_calls_51fb3_': (0x775b3, 2),
+    'hitscan_calls_515d7_': (0x76bd7, 37),
+    'hitscan_calls_51603_': (0x76c03, 1),
+    'hitscan_calls_5160f_': (0x76c0f, 1),
+    'hitscan_calls_51612_': (0x76c12, 4),
+    'hitscan_calls_51616_': (0x76c16, 7),
+})
+LEAF_CODE_SLICES.update({
+    'hitscan_calls_51211_': ('hitscan_plane_candidate_is_inside_', 9, 27, 45),
+    'hitscan_calls_514ed_': ('hitscan_plane_candidate_is_inside_', 9, 27, 45),
+    'hitscan_calls_516e9_': ('hitscan_read_portal_slopes_', 9, 17, 36),
+    'hitscan_calls_516f1_': ('hitscan_read_portal_slopes_', 21, 22, 36),
+    'hitscan_calls_516f2_': ('hitscan_read_portal_slopes_', 26, 34, 36),
+    'hitscan_calls_51610_': ('hitscan_wall_ray_origin_y_', 1, 3, 7),
+    'hitscan_calls_51fb3_': ('hitscan_return_success_', 0, 2, 3),
+})
+LEAF_CODE_SLICES.update({
+    'hitscan_calls_515d7_': ('hitscan_intersect_wall_sprite_', 10, 47, 95),
+    'hitscan_calls_51603_': ('hitscan_intersect_wall_sprite_', 47, 48, 95),
+    'hitscan_calls_5160f_': ('hitscan_intersect_wall_sprite_', 55, 56, 95),
+    'hitscan_calls_51612_': ('hitscan_intersect_wall_sprite_', 63, 67, 95),
+    'hitscan_calls_51616_': ('hitscan_intersect_wall_sprite_', 75, 82, 95),
+})
+LEAF_CONTEXT_SHA256.update({
+    'hitscan_plane_candidate_is_inside_': '9fc11af183826e0204766b609b4e197a8ff2eea8f88c253f659dbf4c91900925',
+    'hitscan_read_portal_slopes_': 'db09afd4ed54937b0e56f20c1c74a2bf3ee8af534e24222da0f394473c119044',
+    'hitscan_wall_ray_origin_y_': '68958cc01e61f60c78bc024d604b8e96baae5f6d462dae3e21ae76b4fb10e1e0',
+    'hitscan_return_success_': '251447ee91a9067dcd6ab96703133f617565974cd6c4819021760c4688c91abf',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'hitscan_plane_candidate_is_inside_': {21: ('inside_', True, 0)},
+    'hitscan_read_portal_slopes_': {30: ('getzsofslope_', True, 0)},
+})
+FUNCTION_ADDRESSES['getzsofslope_'] = 0x5e07a
+hitscan_call_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 21, 4, 9, True, [1, 2], [2, 1], 0, 'inside_'],
+        [1, 75, 4, 9, True, [1, 2], [2, 2], 0, 'getzsofslope_'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'hitscan_plane_candidate_is_inside_',
+    'hitscan_read_portal_slopes_',
+    'hitscan_wall_ray_origin_y_',
+    'hitscan_return_success_',
+), hitscan_call_records))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

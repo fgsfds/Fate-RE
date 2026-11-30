@@ -258,14 +258,11 @@ section .hitscan_51207 align=1 vstart=0x51207 follows=.hitscan_511f0
 
 section .hitscan_5120f align=1 vstart=0x5120f follows=.hitscan_51207
     jge short hitscan_branch_359
-    movsx ebx, word [esp + 0x74]
-    mov eax, dword [esp + 0x6c]
-    mov edx, ebp
-    call inside
-    test eax, eax
+
+section .hitscan_51223 align=1 vstart=0x51223 follows=.hitscan_5120f
     je short hitscan_branch_359
 
-section .hitscan_5127a align=1 vstart=0x5127a follows=.hitscan_5120f
+section .hitscan_5127a align=1 vstart=0x5127a follows=.hitscan_51223
     mov edi, 0x3fffffff
 
 section .hitscan_51286 align=1 vstart=0x51286 follows=.hitscan_5127a
@@ -416,14 +413,11 @@ section .hitscan_514e3 align=1 vstart=0x514e3 follows=.hitscan_514cc
 
 section .hitscan_514eb align=1 vstart=0x514eb follows=.hitscan_514e3
     jge short hitscan_branch_635
-    movsx ebx, word [esp + 0x74]
-    mov eax, dword [esp + 0x6c]
-    mov edx, ebp
-    call inside
-    test eax, eax
+
+section .hitscan_514ff align=1 vstart=0x514ff follows=.hitscan_514eb
     je short hitscan_branch_635
 
-section .hitscan_51572 align=1 vstart=0x51572 follows=.hitscan_514eb
+section .hitscan_51572 align=1 vstart=0x51572 follows=.hitscan_514ff
     jmp near hitscan_branch_839
 
 section .hitscan_515a8 align=1 vstart=0x515a8 follows=.hitscan_51572
@@ -441,31 +435,18 @@ section .hitscan_515b3 align=1 vstart=0x515b3 follows=.hitscan_515ac
 
 section .hitscan_515d1 align=1 vstart=0x515d1 follows=.hitscan_515b3
     jl near hitscan_branch_825
-    lea eax, [esp + 0x28]
-    push eax
-    lea eax, [esp + 0x30]
-    push eax
-    lea eax, [esp + 0x38]
-    push eax
-    push edi
-    mov edi, dword [esp + 0x78]
-    push edi
-    push ebp
-    mov eax, dword [esp + 0x84]
-    push eax
-    mov edx, dword [esp + 0xb4]
+
+section .hitscan_515fc align=1 vstart=0x515fc follows=.hitscan_515d1
     mov ebx, dword [esp + 0xb0]
-    push edx
+
+section .hitscan_51604 align=1 vstart=0x51604 follows=.hitscan_515fc
     mov ecx, dword [esp + 0xb0]
     mov eax, dword [esp + 0x28]
-    push ebx
-    mov edx, esi
-    mov ebx, dword [esp + 0x24]
-    call rintersect
-    test eax, eax
+
+section .hitscan_5161d align=1 vstart=0x5161d follows=.hitscan_51604
     je near hitscan_branch_825
 
-section .hitscan_5162f align=1 vstart=0x5162f follows=.hitscan_515d1
+section .hitscan_5162f align=1 vstart=0x5162f follows=.hitscan_5161d
     jns short hitscan_branch_71e
 
 section .hitscan_5163d align=1 vstart=0x5163d follows=.hitscan_5162f
@@ -495,11 +476,6 @@ section .hitscan_516df align=1 vstart=0x516df follows=.hitscan_5168e
     jmp short hitscan_branch_825
     lea eax, [esp + 0x20]
     lea ecx, [esp + 0x24]
-    mov ebx, dword [esp + 0x2c]
-    mov edx, dword [esp + 0x30]
-    push eax
-    movsx eax, di
-    call getzsofslope
 
 section .hitscan_51702 align=1 vstart=0x51702 follows=.hitscan_516df
     jle short hitscan_branch_77b
@@ -835,7 +811,8 @@ section .hitscan_51f9a align=1 vstart=0x51f9a follows=.hitscan_51f33
 
 section .hitscan_51fad align=1 vstart=0x51fad follows=.hitscan_51f9a
     jl near hitscan_process_sector
-    xor eax, eax
+
+section .hitscan_51fb5 align=1 vstart=0x51fb5 follows=.hitscan_51fad
     add esp, 0x80
 
 ; Shared return also used by visibility and segment intersection.

@@ -1,6 +1,5 @@
 ; Clip and rasterize a rotated sprite for the active video backend.
 BITS 32
-ORG 0x573ac
 
 chainstat equ 0x14003
 transarea equ 0x14008
@@ -84,88 +83,177 @@ xdim equ 0x287e90
 numpalookups equ 0x289156
 video_backend equ 0x2891db
 
-draw_rotated_sprite:
+; References across sections retain their original virtual addresses.
+rotated_sprite_branch_57403 equ 0x57403
+rotated_sprite_branch_57441 equ 0x57441
+rotated_sprite_branch_5745c equ 0x5745c
+rotated_sprite_branch_574e8 equ 0x574e8
+rotated_sprite_branch_57504 equ 0x57504
+rotated_sprite_branch_5754b equ 0x5754b
+rotated_sprite_branch_57595 equ 0x57595
+rotated_sprite_branch_575c5 equ 0x575c5
+rotated_sprite_branch_575cd equ 0x575cd
+rotated_sprite_branch_57670 equ 0x57670
+rotated_sprite_branch_576a6 equ 0x576a6
+rotated_sprite_branch_57728 equ 0x57728
+rotated_sprite_branch_5775e equ 0x5775e
+rotated_sprite_branch_577bf equ 0x577bf
+rotated_sprite_branch_577ec equ 0x577ec
+rotated_sprite_branch_57803 equ 0x57803
+rotated_sprite_branch_5786a equ 0x5786a
+rotated_sprite_branch_57897 equ 0x57897
+rotated_sprite_branch_578af equ 0x578af
+rotated_sprite_branch_578b4 equ 0x578b4
+rotated_sprite_branch_578d6 equ 0x578d6
+rotated_sprite_branch_578de equ 0x578de
+rotated_sprite_branch_578e1 equ 0x578e1
+rotated_sprite_branch_57902 equ 0x57902
+rotated_sprite_branch_5791c equ 0x5791c
+rotated_sprite_branch_57962 equ 0x57962
+rotated_sprite_branch_5797e equ 0x5797e
+rotated_sprite_branch_57980 equ 0x57980
+rotated_sprite_branch_579fd equ 0x579fd
+rotated_sprite_branch_57a2f equ 0x57a2f
+rotated_sprite_branch_57a3f equ 0x57a3f
+rotated_sprite_branch_57af6 equ 0x57af6
+rotated_sprite_branch_57b35 equ 0x57b35
+rotated_sprite_branch_57b96 equ 0x57b96
+rotated_sprite_branch_57ba0 equ 0x57ba0
+rotated_sprite_branch_57bf5 equ 0x57bf5
+rotated_sprite_branch_57c0b equ 0x57c0b
+rotated_sprite_branch_57c14 equ 0x57c14
+rotated_sprite_branch_57c6b equ 0x57c6b
+rotated_sprite_branch_57c88 equ 0x57c88
+rotated_sprite_branch_57d1f equ 0x57d1f
+rotated_sprite_branch_57d20 equ 0x57d20
+rotated_sprite_branch_57d46 equ 0x57d46
+rotated_sprite_branch_57d48 equ 0x57d48
+rotated_sprite_branch_57d56 equ 0x57d56
+rotated_sprite_branch_57d6a equ 0x57d6a
+rotated_sprite_branch_57d78 equ 0x57d78
+rotated_sprite_branch_57d8f equ 0x57d8f
+rotated_sprite_branch_57d91 equ 0x57d91
+rotated_sprite_branch_57d9e equ 0x57d9e
+rotated_sprite_branch_57dad equ 0x57dad
+rotated_sprite_branch_57db1 equ 0x57db1
+rotated_sprite_branch_57db5 equ 0x57db5
+rotated_sprite_branch_57dc3 equ 0x57dc3
+rotated_sprite_branch_57e0b equ 0x57e0b
+rotated_sprite_branch_57e50 equ 0x57e50
+rotated_sprite_branch_57e97 equ 0x57e97
+rotated_sprite_branch_57ee0 equ 0x57ee0
+rotated_sprite_branch_57f32 equ 0x57f32
+rotated_sprite_branch_57f72 equ 0x57f72
+rotated_sprite_branch_57fc1 equ 0x57fc1
+rotated_sprite_branch_58010 equ 0x58010
+rotated_sprite_branch_5805f equ 0x5805f
+rotated_sprite_branch_5808b equ 0x5808b
+rotated_sprite_branch_580dc equ 0x580dc
+rotated_sprite_branch_58116 equ 0x58116
+rotated_sprite_branch_58152 equ 0x58152
+rotated_sprite_branch_58197 equ 0x58197
+rotated_sprite_branch_581b0 equ 0x581b0
+rotated_sprite_branch_581f5 equ 0x581f5
+rotated_sprite_branch_5823c equ 0x5823c
+rotated_sprite_branch_58285 equ 0x58285
+rotated_sprite_branch_582d7 equ 0x582d7
+rotated_sprite_branch_58317 equ 0x58317
+rotated_sprite_branch_58366 equ 0x58366
+rotated_sprite_branch_583b5 equ 0x583b5
+rotated_sprite_branch_58404 equ 0x58404
+rotated_sprite_branch_58430 equ 0x58430
+rotated_sprite_branch_58481 equ 0x58481
+rotated_sprite_branch_584bb equ 0x584bb
+rotated_sprite_branch_584f7 equ 0x584f7
+rotated_sprite_branch_58533 equ 0x58533
+rotated_sprite_branch_58538 equ 0x58538
+rotated_sprite_branch_5853b equ 0x5853b
+rotated_sprite_branch_5854c equ 0x5854c
+rotated_sprite_branch_585ac equ 0x585ac
+rotated_sprite_branch_585c2 equ 0x585c2
+rotated_sprite_branch_585cf equ 0x585cf
+rotated_sprite_branch_58601 equ 0x58601
+rotated_sprite_branch_58615 equ 0x58615
+rotated_sprite_branch_58662 equ 0x58662
+rotated_sprite_branch_5867c equ 0x5867c
+rotated_sprite_branch_586a0 equ 0x586a0
+rotated_sprite_branch_586c7 equ 0x586c7
+rotated_sprite_branch_58791 equ 0x58791
+rotated_sprite_branch_587b7 equ 0x587b7
+rotated_sprite_branch_587dd equ 0x587dd
+rotated_sprite_branch_587e8 equ 0x587e8
+rotated_sprite_branch_58815 equ 0x58815
+rotated_sprite_branch_588eb equ 0x588eb
+rotated_sprite_branch_5890e equ 0x5890e
+rotated_sprite_branch_5892f equ 0x5892f
+rotated_sprite_branch_58953 equ 0x58953
+rotated_sprite_branch_58a25 equ 0x58a25
+rotated_sprite_branch_58a2c equ 0x58a2c
+rotated_sprite_branch_58a48 equ 0x58a48
+rotated_sprite_branch_58a6e equ 0x58a6e
+rotated_sprite_branch_58a94 equ 0x58a94
+rotated_sprite_branch_58a9b equ 0x58a9b
+rotated_sprite_branch_58abd equ 0x58abd
+rotated_sprite_branch_58ae0 equ 0x58ae0
+rotated_sprite_branch_58b01 equ 0x58b01
+rotated_sprite_branch_58b28 equ 0x58b28
+rotated_sprite_branch_58be5 equ 0x58be5
+rotated_sprite_branch_58c10 equ 0x58c10
+rotated_sprite_branch_58c44 equ 0x58c44
+rotated_sprite_branch_58c4f equ 0x58c4f
+rotated_sprite_branch_58c72 equ 0x58c72
+rotated_sprite_branch_58c7c equ 0x58c7c
+rotated_sprite_branch_58ca3 equ 0x58ca3
+rotated_sprite_branch_58d5f equ 0x58d5f
+rotated_sprite_branch_58d8b equ 0x58d8b
+rotated_sprite_branch_58db7 equ 0x58db7
+rotated_sprite_branch_58e10 equ 0x58e10
+rotated_sprite_branch_58e28 equ 0x58e28
+rotated_sprite_branch_58e55 equ 0x58e55
+rotated_sprite_branch_58e5a equ 0x58e5a
+rotated_sprite_branch_58e63 equ 0x58e63
+rotated_sprite_branch_58ec5 equ 0x58ec5
+rotated_sprite_branch_58edf equ 0x58edf
+rotated_sprite_branch_58f0e equ 0x58f0e
+rotated_sprite_branch_58f44 equ 0x58f44
+rotated_sprite_branch_58f75 equ 0x58f75
+rotated_sprite_branch_58fb7 equ 0x58fb7
+rotated_sprite_branch_58ff7 equ 0x58ff7
+rotated_sprite_branch_59019 equ 0x59019
+rotated_sprite_branch_59035 equ 0x59035
+rotated_sprite_branch_590bc equ 0x590bc
+rotated_sprite_branch_590ca equ 0x590ca
+rotated_sprite_branch_590e2 equ 0x590e2
+rotated_sprite_branch_590e7 equ 0x590e7
+rotated_sprite_branch_590e8 equ 0x590e8
+rotated_sprite_branch_590f2 equ 0x590f2
+rotated_sprite_branch_5912a equ 0x5912a
+
+section .rotated_sprite_573ac align=1 vstart=0x573ac follows=.text
     push esi
     push edi
     push ebp
     sub esp, strict dword 0xc4
-    mov edi, eax
-    mov [esp + 0x50], edx
-    mov [esp + 0x58], ebx
-    mov [esp + 0xbc], ecx
-    movsx edx, word [esp + 0xd4]
-    movsx eax, word [nosplit edx*2 + tilesizy]
-    movsx ebx, word [nosplit edx*2 + tilesizx]
-    mov [esp + 0xa8], eax
-    mov al, [esp + 0xe0]
-    mov [esp + 0x4c], ebx
-    and al, 0x10
-    and eax, strict dword 0xff
-    jz short .branch_57403
-    xor edx, edx
-    xor esi, esi
-    mov [esp + 0x54], edx
-    jmp short .branch_57441
 
-.branch_57403:
-    mov eax, edx
-    mov edx, [nosplit edx*4 + picanm]
-    mov eax, [nosplit eax*4 + picanm]
-    sar edx, byte 0x8
-    sar eax, byte 0x10
-    and edx, strict dword 0xff
-    and eax, strict dword 0xff
-    movsx ebx, dl
-    movsx esi, al
-    mov edx, [esp + 0x4c]
-    mov eax, [esp + 0xa8]
-    sar edx, 1
-    sar eax, 1
-    add ebx, edx
-    add esi, eax
-    mov [esp + 0x54], ebx
+section .rotated_sprite_573f7 align=1 vstart=0x573f7 follows=.rotated_sprite_573ac
+    jz short rotated_sprite_branch_57403
 
-.branch_57441:
-    mov al, [esp + 0xe0]
-    and al, 0x4
-    and eax, strict dword 0xff
-    jz short .branch_5745c
-    mov eax, [esp + 0xa8]
-    sub eax, esi
-    mov esi, eax
+section .rotated_sprite_57401 align=1 vstart=0x57401 follows=.rotated_sprite_573f7
+    jmp short rotated_sprite_branch_57441
 
-.branch_5745c:
-    movsx eax, word [esp + 0xbc]
-    add eax, strict dword 0x200
-    and eax, strict dword 0x7ff
-    movsx eax, word [nosplit eax*2 + sintable]
-    mov [esp + 0x44], eax
-    mov eax, [esp + 0xbc]
-    and ah, 0x7
-    cwde
-    movsx eax, word [nosplit eax*2 + sintable]
-    mov [esp + 0x40], eax
-    mov al, [esp + 0xe0]
-    and al, 0x2
+section .rotated_sprite_5744f align=1 vstart=0x5744f follows=.rotated_sprite_57401
+    jz short rotated_sprite_branch_5745c
+
+section .rotated_sprite_5749a align=1 vstart=0x5749a follows=.rotated_sprite_5744f
     and eax, strict dword 0xff
-    jz near .branch_5754b
-    mov al, [esp + 0xe0]
-    and al, 0x8
-    mov edx, [esp + 0xe4]
-    add edx, [esp + 0xec]
-    add edx, 0x2
-    and eax, strict dword 0xff
-    shl edx, byte 0xf
-    sub edi, strict dword 0xa00000
-    mov [esp + 0x48], edx
-    test eax, eax
-    jnz short .branch_574e8
+    jz near rotated_sprite_branch_5754b
+
+section .rotated_sprite_574d3 align=1 vstart=0x574d3 follows=.rotated_sprite_5749a
+    jnz short rotated_sprite_branch_574e8
     mov ecx, 0x140
     mov ebp, [viewingrange_scaled]
     mov ebx, [xdimen]
-    jmp short .branch_57504
-
-.branch_574e8:
+    jmp short rotated_sprite_branch_57504
     mov ecx, 0x140
     mov ebx, [viewingrange]
     mov eax, [xdim]
@@ -173,8 +261,6 @@ draw_rotated_sprite:
     idiv ecx
     mov ebx, [xdim]
     mov ebp, eax
-
-.branch_57504:
     mov eax, edi
     mov edi, [esp + 0x48]
     imul ebx
@@ -196,8 +282,6 @@ draw_rotated_sprite:
     imul ebx
     shrd eax, edx, byte 0x10
     mov [esp + 0x58], eax
-
-.branch_5754b:
     mov ebx, [esp + 0x58]
     mov eax, [esp + 0x44]
     imul ebx
@@ -212,13 +296,11 @@ draw_rotated_sprite:
     mov al, [esp + 0xe0]
     and al, 0x2
     and eax, strict dword 0xff
-    jnz short .branch_57595
+    jnz short rotated_sprite_branch_57595
     mov al, [esp + 0xe0]
     and al, 0x8
     and eax, strict dword 0xff
-    jnz short .branch_575c5
-
-.branch_57595:
+    jnz short rotated_sprite_branch_575c5
     mov eax, [esp + 0xa0]
     mov ebx, [viewingrange_reciprocal]
     imul ebx
@@ -229,13 +311,9 @@ draw_rotated_sprite:
     imul ebx
     shrd eax, edx, byte 0x10
     mov [esp + 0x20], eax
-    jmp short .branch_575cd
-
-.branch_575c5:
+    jmp short rotated_sprite_branch_575cd
     mov [esp + 0x78], ecx
     mov [esp + 0x20], edx
-
-.branch_575cd:
     mov edx, [esp + 0xac]
     imul edx, [esp + 0x54]
     mov eax, [esp + 0xa0]
@@ -267,29 +345,25 @@ draw_rotated_sprite:
     mov eax, [ry1]
     mov [engine_1d1168], edx
     cmp eax, ebp
-    jnl short .branch_57670
+    jnl short rotated_sprite_branch_57670
     cmp ebp, [engine_1d1164]
-    jng short .branch_57670
+    jng short rotated_sprite_branch_57670
     cmp edx, ebp
-    jnl short .branch_57670
+    jnl short rotated_sprite_branch_57670
     cmp ebp, [engine_1d116c]
-    jg near .branch_5912a
-
-.branch_57670:
+    jg near rotated_sprite_branch_5912a
     mov eax, [esp + 0xf0]
     shl eax, byte 0x10
     mov [esp + 0x74], eax
     mov ebp, [esp + 0x74]
     cmp ebp, [ry1]
-    jnl short .branch_576a6
+    jnl short rotated_sprite_branch_576a6
     cmp ebp, [engine_1d1164]
-    jnl short .branch_576a6
+    jnl short rotated_sprite_branch_576a6
     cmp ebp, [engine_1d1168]
-    jnl short .branch_576a6
+    jnl short rotated_sprite_branch_576a6
     cmp ebp, [engine_1d116c]
-    jl near .branch_5912a
-
-.branch_576a6:
+    jl near rotated_sprite_branch_5912a
     mov eax, [esp + 0x78]
     imul eax, [esp + 0x54]
     imul esi, [esp + 0x20]
@@ -317,29 +391,25 @@ draw_rotated_sprite:
     mov edi, [esp + 0x74]
     mov [engine_1cd168], edx
     cmp eax, edi
-    jnl short .branch_57728
+    jnl short rotated_sprite_branch_57728
     cmp edi, [engine_1cd164]
-    jng short .branch_57728
+    jng short rotated_sprite_branch_57728
     cmp edx, edi
-    jnl short .branch_57728
+    jnl short rotated_sprite_branch_57728
     cmp edi, [engine_1cd16c]
-    jg near .branch_5912a
-
-.branch_57728:
+    jg near rotated_sprite_branch_5912a
     mov eax, [esp + 0xec]
     shl eax, byte 0x10
     mov [esp + 0x74], eax
     mov ecx, [esp + 0x74]
     cmp ecx, [rx1]
-    jnl short .branch_5775e
+    jnl short rotated_sprite_branch_5775e
     cmp ecx, [engine_1cd164]
-    jnl short .branch_5775e
+    jnl short rotated_sprite_branch_5775e
     cmp ecx, [engine_1cd168]
-    jnl short .branch_5775e
+    jnl short rotated_sprite_branch_5775e
     cmp ecx, [engine_1cd16c]
-    jl near .branch_5912a
-
-.branch_5775e:
+    jl near rotated_sprite_branch_5912a
     mov ecx, [esp + 0xf0]
     mov ebx, [esp + 0xec]
     mov eax, [rx1]
@@ -357,15 +427,13 @@ draw_rotated_sprite:
     call sub_59135
     mov ebp, eax
     cmp eax, 0x3
-    jl near .branch_5912a
+    jl near rotated_sprite_branch_5912a
     mov eax, [rx1]
     dec ebp
     mov [esp + 0x68], eax
     mov [esp + 0x64], eax
     xor eax, eax
-    jmp near .branch_578e1
-
-.branch_577bf:
+    jmp near rotated_sprite_branch_578e1
     mov edx, [nosplit ebp*4 + rx1]
     mov esi, [esp + 0x68]
     mov [esp + 0x70], edx
@@ -375,21 +443,17 @@ draw_rotated_sprite:
     mov edx, [esp + 0x70]
     sar edi, byte 0x10
     cmp edx, esi
-    jnl short .branch_577ec
+    jnl short rotated_sprite_branch_577ec
     mov [esp + 0x68], edx
-
-.branch_577ec:
     mov ecx, [esp + 0x24]
     mov edx, [esp + 0x70]
     mov ebx, [esp + 0x64]
     sar ecx, byte 0x10
     cmp edx, ebx
-    jng short .branch_57803
+    jng short rotated_sprite_branch_57803
     mov [esp + 0x64], edx
-
-.branch_57803:
     cmp edi, ecx
-    jz near .branch_578de
+    jz near rotated_sprite_branch_578de
     mov ebx, [esp + 0x24]
     mov esi, [esp + 0x70]
     mov eax, [nosplit eax*4 + ry1]
@@ -404,7 +468,7 @@ draw_rotated_sprite:
     idiv ebx
     mov esi, eax
     cmp ecx, edi
-    jng short .branch_5786a
+    jng short rotated_sprite_branch_5786a
     mov eax, edi
     shl eax, byte 0x10
     mov edx, [esp + 0x70]
@@ -418,9 +482,7 @@ draw_rotated_sprite:
     add edx, eax
     lea eax, [edi + edi]
     add eax, upper_clip_edge
-    jmp short .branch_57897
-
-.branch_5786a:
+    jmp short rotated_sprite_branch_57897
     mov eax, ecx
     shl eax, byte 0x10
     mov ebx, [esp + 0x24]
@@ -435,25 +497,19 @@ draw_rotated_sprite:
     lea eax, [ecx + ecx]
     add eax, lower_plane_edge
     mov ecx, edi
-
-.branch_57897:
     test ecx, ecx
-    jz short .branch_578de
+    jz short rotated_sprite_branch_578de
     test al, 0x2
-    jz short .branch_578af
+    jz short rotated_sprite_branch_578af
     mov ebx, edx
     sar ebx, byte 0x10
     mov [eax], bx
     add edx, esi
     add eax, 0x2
     dec ecx
-    jz short .branch_578de
-
-.branch_578af:
+    jz short rotated_sprite_branch_578de
     sub ecx, 0x2
-    jc short .branch_578d6
-
-.branch_578b4:
+    jc short rotated_sprite_branch_578d6
     mov ebx, edx
     add edx, esi
     sar ebx, byte 0x10
@@ -464,36 +520,26 @@ draw_rotated_sprite:
     mov [eax], ebx
     add eax, 0x4
     sub ecx, 0x2
-    jnc short .branch_578b4
+    jnc short rotated_sprite_branch_578b4
     test cl, 0x1
-    jz short .branch_578de
-
-.branch_578d6:
+    jz short rotated_sprite_branch_578de
     mov ebx, edx
     sar ebx, byte 0x10
     mov [eax], bx
-
-.branch_578de:
     mov eax, ebp
     dec ebp
-
-.branch_578e1:
     test ebp, ebp
-    jnl near .branch_577bf
+    jnl near rotated_sprite_branch_577bf
     movsx edx, word [esp + 0xd4]
     cmp dword [nosplit edx*4 + waloff], 0x0
-    jnz short .branch_57902
+    jnz short rotated_sprite_branch_57902
     mov eax, edx
     call loadtile
-
-.branch_57902:
     movsx eax, word [esp + 0xd4]
     mov ebx, eax
     cmp byte [eax + walock], 0xc8
-    jnc short .branch_5791c
+    jnc short rotated_sprite_branch_5791c
     mov byte [eax + walock], 0xc7
-
-.branch_5791c:
     shr eax, byte 0x3
     and ebx, 0x7
     mov dl, [eax + engine_1ecda0]
@@ -507,24 +553,18 @@ draw_rotated_sprite:
     movsx edx, byte [esp + 0xd8]
     dec eax
     cmp edx, eax
-    jnl short .branch_57962
+    jnl short rotated_sprite_branch_57962
     mov eax, edx
-
-.branch_57962:
     test eax, eax
-    jng short .branch_5797e
+    jng short rotated_sprite_branch_5797e
     movsx eax, word [numpalookups]
     movsx edx, byte [esp + 0xd8]
     dec eax
     cmp edx, eax
-    jnl short .branch_57980
+    jnl short rotated_sprite_branch_57980
     mov eax, edx
-    jmp short .branch_57980
-
-.branch_5797e:
+    jmp short rotated_sprite_branch_57980
     xor eax, eax
-
-.branch_57980:
     mov [esp + 0xd8], al
     xor eax, eax
     movsx edx, byte [esp + 0xd8]
@@ -551,13 +591,11 @@ draw_rotated_sprite:
     mov al, [esp + 0xe0]
     and al, 0x2
     and eax, strict dword 0xff
-    jnz short .branch_579fd
+    jnz short rotated_sprite_branch_579fd
     mov al, [esp + 0xe0]
     and al, 0x8
     and eax, strict dword 0xff
-    jnz short .branch_57a2f
-
-.branch_579fd:
+    jnz short rotated_sprite_branch_57a2f
     mov eax, [esp + 0xa0]
     mov ebx, [viewingrange]
     neg eax
@@ -569,16 +607,12 @@ draw_rotated_sprite:
     imul ebx
     shrd eax, edx, byte 0x10
     mov [esp + 0x78], eax
-    jmp short .branch_57a3f
-
-.branch_57a2f:
+    jmp short rotated_sprite_branch_57a3f
     mov ecx, esi
     mov [esp + 0x20], esi
     neg ecx
     mov [esp + 0x78], edx
     mov [esp + 0x20], ecx
-
-.branch_57a3f:
     mov eax, [esp + 0x68]
     mov edi, [esp + 0x38]
     mov ecx, 0xffff
@@ -623,7 +657,7 @@ draw_rotated_sprite:
     mov al, [esp + 0xe0]
     and al, 0x4
     and eax, strict dword 0xff
-    jz short .branch_57af6
+    jz short rotated_sprite_branch_57af6
     mov ecx, [esp + 0x20]
     mov ebx, edi
     mov eax, [esp + 0xa8]
@@ -635,52 +669,44 @@ draw_rotated_sprite:
     sub eax, edx
     mov [esp + 0x20], ecx
     mov [esp + 0x28], eax
-
-.branch_57af6:
     xor eax, eax
     mov al, [video_backend]
     cmp eax, 0x1
-    jnz short .branch_57b35
+    jnz short rotated_sprite_branch_57b35
     mov al, [esp + 0xe0]
     and al, 0x80
     and eax, strict dword 0xff
-    jz short .branch_57b35
+    jz short rotated_sprite_branch_57b35
     mov esi, [skip_bank_switch]
     test esi, esi
-    jnz short .branch_57b35
+    jnz short rotated_sprite_branch_57b35
     mov eax, [use_software_framebuffer]
     mov [esp + 0x3c], eax
     mov eax, [frame_state_286b50]
     mov [use_software_framebuffer], esi
     call select_vesa_draw_page
-
-.branch_57b35:
     cmp byte [chainstat], 0x0
-    jnz near .branch_58db7
+    jnz near rotated_sprite_branch_58db7
     mov al, [esp + 0xe0]
     and al, 0x1
     and eax, strict dword 0xff
-    jnz near .branch_58db7
+    jnz near rotated_sprite_branch_58db7
     mov eax, [esp + 0xbc]
     and ah, 0x3
     cwde
     test eax, eax
-    jnz near .branch_5854c
+    jnz near rotated_sprite_branch_5854c
     cmp dword [esp + 0xa8], strict dword 0x100
-    jg near .branch_5854c
+    jg near rotated_sprite_branch_5854c
     mov al, [esp + 0xe0]
     and al, 0x40
     and eax, strict dword 0xff
-    jz short .branch_57b96
+    jz short rotated_sprite_branch_57b96
     mov eax, 0x18
     call setupvlineasm
-    jmp short .branch_57ba0
-
-.branch_57b96:
+    jmp short rotated_sprite_branch_57ba0
     mov eax, 0x18
     call setupmvlineasm
-
-.branch_57ba0:
     mov ebx, [esp + 0x28]
     mov ecx, [esp + 0xac]
     mov eax, [esp + 0x5c]
@@ -697,22 +723,16 @@ draw_rotated_sprite:
     mov [engine_199028], ecx
     mov [engine_199024], ecx
     mov [engine_199020], ecx
-    jmp near .branch_5853b
-
-.branch_57bf5:
+    jmp near rotated_sprite_branch_5853b
     mov byte [esp + 0xc0], 0xf
     mov eax, ecx
     sub eax, ebp
     cmp eax, 0x4
-    jl short .branch_57c0b
+    jl short rotated_sprite_branch_57c0b
     mov eax, 0x4
-
-.branch_57c0b:
     mov edi, eax
     xor ecx, ecx
-    jmp near .branch_57d20
-
-.branch_57c14:
+    jmp near rotated_sprite_branch_57d20
     mov eax, [esp + 0x78]
     mov edx, [esp + 0xb8]
     add edx, eax
@@ -726,26 +746,22 @@ draw_rotated_sprite:
     mov dl, [esp + 0xe0]
     and dl, 0x8
     and edx, strict dword 0xff
-    jnz short .branch_57c88
+    jnz short rotated_sprite_branch_57c88
     mov ebx, [esp + 0x2c]
     movsx eax, word [eax + startumost]
     cmp eax, ebx
-    jng short .branch_57c6b
+    jng short rotated_sprite_branch_57c6b
     mov [esp + 0x2c], eax
-
-.branch_57c6b:
     lea eax, [ecx + ebp]
     mov esi, [esp + 0xb4]
     movsx eax, word [nosplit eax*2 + startdmost]
     cmp eax, esi
-    jnl short .branch_57c88
+    jnl short rotated_sprite_branch_57c88
     mov [esp + 0xb4], eax
-
-.branch_57c88:
     mov eax, [esp + 0xb4]
     mov edx, [esp + 0x2c]
     cmp eax, edx
-    jng near .branch_57d1f
+    jng near rotated_sprite_branch_57d1f
     mov ebx, [esp + 0xb0]
     mov eax, edx
     mov esi, [esp + 0xac]
@@ -775,93 +791,65 @@ draw_rotated_sprite:
     dec edx
     mov [esp + 0xc0], bl
     mov [esp + ecx*4], edx
-
-.branch_57d1f:
     inc ecx
-
-.branch_57d20:
     cmp ecx, edi
-    jl near .branch_57c14
+    jl near rotated_sprite_branch_57c14
     mov eax, [draw_page_address]
     add eax, ebp
     mov esi, [esp + 0x1c]
     mov [esp + 0x94], eax
     mov eax, [esp + 0x18]
     cmp eax, esi
-    jng short .branch_57d46
+    jng short rotated_sprite_branch_57d46
     mov edx, eax
-    jmp short .branch_57d48
-
-.branch_57d46:
+    jmp short rotated_sprite_branch_57d48
     mov edx, esi
-
-.branch_57d48:
     mov eax, [esp + 0x10]
     mov edi, [esp + 0x14]
     cmp eax, edi
-    jg short .branch_57d56
+    jg short rotated_sprite_branch_57d56
     mov eax, edi
-
-.branch_57d56:
     cmp eax, edx
-    jng short .branch_57d6a
+    jng short rotated_sprite_branch_57d6a
     mov eax, [esp + 0x10]
     mov ebx, [esp + 0x14]
     cmp eax, ebx
-    jg short .branch_57d78
+    jg short rotated_sprite_branch_57d78
     mov eax, ebx
-    jmp short .branch_57d78
-
-.branch_57d6a:
+    jmp short rotated_sprite_branch_57d78
     mov eax, [esp + 0x18]
     mov edx, [esp + 0x1c]
     cmp eax, edx
-    jg short .branch_57d78
+    jg short rotated_sprite_branch_57d78
     mov eax, edx
-
-.branch_57d78:
     mov ecx, [esp + 0xc]
     mov [esp + 0x8c], eax
     mov eax, [esp + 0x8]
     cmp eax, ecx
-    jnl short .branch_57d8f
+    jnl short rotated_sprite_branch_57d8f
     mov edx, eax
-    jmp short .branch_57d91
-
-.branch_57d8f:
+    jmp short rotated_sprite_branch_57d91
     mov edx, ecx
-
-.branch_57d91:
     mov eax, [esp]
     mov esi, [esp + 0x4]
     cmp eax, esi
-    jl short .branch_57d9e
+    jl short rotated_sprite_branch_57d9e
     mov eax, esi
-
-.branch_57d9e:
     cmp eax, edx
-    jnl short .branch_57db5
+    jnl short rotated_sprite_branch_57db5
     mov eax, [esp]
     mov edx, [esp + 0x4]
     cmp eax, edx
-    jnl short .branch_57db1
-
-.branch_57dad:
+    jnl short rotated_sprite_branch_57db1
     mov ecx, eax
-    jmp short .branch_57dc3
-
-.branch_57db1:
+    jmp short rotated_sprite_branch_57dc3
     mov ecx, edx
-    jmp short .branch_57dc3
-
-.branch_57db5:
+    jmp short rotated_sprite_branch_57dc3
     mov eax, [esp + 0x8]
     mov edi, [esp + 0xc]
     cmp eax, edi
-    jl short .branch_57dad
+    jl short rotated_sprite_branch_57dad
     mov ecx, edi
-
-.branch_57dc3:
     mov al, [esp + 0xe0]
     mov ebx, [esp + 0x8c]
     mov esi, [esp + 0x10]
@@ -874,18 +862,16 @@ draw_rotated_sprite:
     dec ebx
     shl eax, byte 0x2
     test edx, edx
-    jz near .branch_58197
+    jz near rotated_sprite_branch_58197
     cmp byte [esp + 0xc0], 0x0
-    jnz short .branch_57e0b
+    jnz short rotated_sprite_branch_57e0b
     mov edx, [esp + 0x8c]
     cmp ecx, edx
-    jg near .branch_57f32
-
-.branch_57e0b:
+    jg near rotated_sprite_branch_57f32
     mov al, [esp + 0xc0]
     and al, 0x1
     and eax, strict dword 0xff
-    jnz short .branch_57e50
+    jnz short rotated_sprite_branch_57e50
     mov eax, [esp + 0x10]
     mov edx, [esp + 0x94]
     mov ecx, [esp]
@@ -897,12 +883,10 @@ draw_rotated_sprite:
     add edi, edx
     mov edx, [engine_199030]
     call prevlineasm1
-
-.branch_57e50:
     mov al, [esp + 0xc0]
     and al, 0x2
     and eax, strict dword 0xff
-    jnz short .branch_57e97
+    jnz short rotated_sprite_branch_57e97
     mov eax, [esp + 0x14]
     mov ecx, [esp + 0x94]
     mov esi, [engine_199044]
@@ -915,12 +899,10 @@ draw_rotated_sprite:
     sub ecx, eax
     mov eax, [engine_199024]
     call prevlineasm1
-
-.branch_57e97:
     mov al, [esp + 0xc0]
     and al, 0x4
     and eax, strict dword 0xff
-    jnz short .branch_57ee0
+    jnz short rotated_sprite_branch_57ee0
     mov eax, [esp + 0x18]
     mov edx, [esp + 0x94]
     mov ecx, [esp + 0x8]
@@ -933,12 +915,10 @@ draw_rotated_sprite:
     mov edx, [engine_199038]
     add edi, 0x2
     call prevlineasm1
-
-.branch_57ee0:
     mov al, [esp + 0xc0]
     and al, 0x8
     and eax, strict dword 0xff
-    jnz near .branch_58538
+    jnz near rotated_sprite_branch_58538
     mov eax, [esp + 0x1c]
     mov ecx, [esp + 0x94]
     mov esi, [engine_19904c]
@@ -951,11 +931,9 @@ draw_rotated_sprite:
     sub ecx, eax
     mov eax, [engine_19902c]
     call prevlineasm1
-    jmp near .branch_58538
-
-.branch_57f32:
+    jmp near rotated_sprite_branch_58538
     cmp edx, esi
-    jng short .branch_57f72
+    jng short rotated_sprite_branch_57f72
     mov esi, [esp + 0x94]
     mov edx, [engine_199030]
     mov ecx, [engine_199020]
@@ -969,12 +947,10 @@ draw_rotated_sprite:
     mov eax, [esp + 0x30]
     call prevlineasm1
     mov [engine_199030], eax
-
-.branch_57f72:
     mov eax, [esp + 0x8c]
     mov edi, [esp + 0x14]
     cmp eax, edi
-    jng short .branch_57fc1
+    jng short rotated_sprite_branch_57fc1
     mov eax, [esp + 0x94]
     mov ecx, [esp + 0x8c]
     mov ebx, [esp + 0x14]
@@ -989,12 +965,10 @@ draw_rotated_sprite:
     dec ecx
     call prevlineasm1
     mov [engine_199034], eax
-
-.branch_57fc1:
     mov eax, [esp + 0x8c]
     mov ecx, [esp + 0x18]
     cmp eax, ecx
-    jng short .branch_58010
+    jng short rotated_sprite_branch_58010
     mov esi, [esp + 0x94]
     mov edx, [engine_199038]
     mov ebx, [engine_199018]
@@ -1009,12 +983,10 @@ draw_rotated_sprite:
     dec ecx
     call prevlineasm1
     mov [engine_199038], eax
-
-.branch_58010:
     mov eax, [esp + 0x8c]
     mov edx, [esp + 0x1c]
     cmp eax, edx
-    jng short .branch_5805f
+    jng short rotated_sprite_branch_5805f
     mov ebx, [esp + 0x94]
     mov ecx, [esp + 0x8c]
     mov esi, [engine_19904c]
@@ -1029,12 +1001,10 @@ draw_rotated_sprite:
     dec ecx
     call prevlineasm1
     mov [engine_19903c], eax
-
-.branch_5805f:
     mov eax, [esp + 0x88]
     mov edx, [esp + 0x8c]
     cmp eax, edx
-    jl short .branch_5808b
+    jl short rotated_sprite_branch_5808b
     mov ebx, [esp + 0x94]
     mov ecx, eax
     mov edi, [nosplit edx*4 + ylookup]
@@ -1042,15 +1012,13 @@ draw_rotated_sprite:
     add edi, ebx
     inc ecx
     call vlineasm4
-
-.branch_5808b:
     mov eax, [esp + 0x88]
     mov edx, [esp + 0x94]
     add edx, [nosplit eax*4 + ylookup_second_row]
     mov eax, [esp]
     mov [esp + 0x74], edx
     cmp eax, [esp + 0x88]
-    jng short .branch_580dc
+    jng short rotated_sprite_branch_580dc
     mov ebx, [esp + 0x88]
     mov edi, [esp + 0x74]
     mov esi, [engine_199040]
@@ -1061,11 +1029,9 @@ draw_rotated_sprite:
     mov ebx, [engine_199010]
     dec ecx
     call prevlineasm1
-
-.branch_580dc:
     mov eax, [esp + 0x4]
     cmp eax, [esp + 0x88]
-    jng short .branch_58116
+    jng short rotated_sprite_branch_58116
     mov edi, [esp + 0x74]
     mov esi, [engine_199044]
     mov edx, [engine_199034]
@@ -1077,11 +1043,9 @@ draw_rotated_sprite:
     mov eax, [engine_199024]
     dec ecx
     call prevlineasm1
-
-.branch_58116:
     mov eax, [esp + 0x8]
     cmp eax, [esp + 0x88]
-    jng short .branch_58152
+    jng short rotated_sprite_branch_58152
     mov edi, [esp + 0x74]
     mov ebx, [esp + 0x88]
     mov esi, [engine_199048]
@@ -1093,11 +1057,9 @@ draw_rotated_sprite:
     mov ebx, [engine_199018]
     dec ecx
     call prevlineasm1
-
-.branch_58152:
     mov eax, [esp + 0xc]
     cmp eax, [esp + 0x88]
-    jng near .branch_58533
+    jng near rotated_sprite_branch_58533
     mov edi, [esp + 0x74]
     mov esi, [engine_19904c]
     mov edx, [engine_19903c]
@@ -1109,20 +1071,16 @@ draw_rotated_sprite:
     mov eax, [engine_19902c]
     dec ecx
     call prevlineasm1
-    jmp near .branch_58533
-
-.branch_58197:
+    jmp near rotated_sprite_branch_58533
     cmp byte [esp + 0xc0], 0x0
-    jnz short .branch_581b0
+    jnz short rotated_sprite_branch_581b0
     mov edi, [esp + 0x8c]
     cmp ecx, edi
-    jg near .branch_582d7
-
-.branch_581b0:
+    jg near rotated_sprite_branch_582d7
     mov al, [esp + 0xc0]
     and al, 0x1
     and eax, strict dword 0xff
-    jnz short .branch_581f5
+    jnz short rotated_sprite_branch_581f5
     mov eax, [esp + 0x10]
     mov edx, [esp + 0x94]
     mov ecx, [esp]
@@ -1134,12 +1092,10 @@ draw_rotated_sprite:
     add edi, edx
     mov edx, [engine_199030]
     call mvlineasm1
-
-.branch_581f5:
     mov al, [esp + 0xc0]
     and al, 0x2
     and eax, strict dword 0xff
-    jnz short .branch_5823c
+    jnz short rotated_sprite_branch_5823c
     mov eax, [esp + 0x14]
     mov ecx, [esp + 0x94]
     mov esi, [engine_199044]
@@ -1152,12 +1108,10 @@ draw_rotated_sprite:
     sub ecx, eax
     mov eax, [engine_199024]
     call mvlineasm1
-
-.branch_5823c:
     mov al, [esp + 0xc0]
     and al, 0x4
     and eax, strict dword 0xff
-    jnz short .branch_58285
+    jnz short rotated_sprite_branch_58285
     mov eax, [esp + 0x18]
     mov edx, [esp + 0x94]
     mov ecx, [esp + 0x8]
@@ -1170,12 +1124,10 @@ draw_rotated_sprite:
     mov edx, [engine_199038]
     add edi, 0x2
     call mvlineasm1
-
-.branch_58285:
     mov al, [esp + 0xc0]
     and al, 0x8
     and eax, strict dword 0xff
-    jnz near .branch_58538
+    jnz near rotated_sprite_branch_58538
     mov eax, [esp + 0x1c]
     mov ecx, [esp + 0x94]
     mov esi, [engine_19904c]
@@ -1188,11 +1140,9 @@ draw_rotated_sprite:
     sub ecx, eax
     mov eax, [engine_19902c]
     call mvlineasm1
-    jmp near .branch_58538
-
-.branch_582d7:
+    jmp near rotated_sprite_branch_58538
     cmp edi, esi
-    jng short .branch_58317
+    jng short rotated_sprite_branch_58317
     mov esi, [esp + 0x94]
     mov edx, [engine_199030]
     mov ecx, [engine_199020]
@@ -1206,12 +1156,10 @@ draw_rotated_sprite:
     mov eax, [esp + 0x30]
     call mvlineasm1
     mov [engine_199030], eax
-
-.branch_58317:
     mov eax, [esp + 0x8c]
     mov edi, [esp + 0x14]
     cmp eax, edi
-    jng short .branch_58366
+    jng short rotated_sprite_branch_58366
     mov eax, [esp + 0x94]
     mov ecx, [esp + 0x8c]
     mov ebx, [esp + 0x14]
@@ -1226,12 +1174,10 @@ draw_rotated_sprite:
     dec ecx
     call mvlineasm1
     mov [engine_199034], eax
-
-.branch_58366:
     mov eax, [esp + 0x8c]
     mov ecx, [esp + 0x18]
     cmp eax, ecx
-    jng short .branch_583b5
+    jng short rotated_sprite_branch_583b5
     mov esi, [esp + 0x94]
     mov edx, [engine_199038]
     mov ebx, [engine_199018]
@@ -1246,12 +1192,10 @@ draw_rotated_sprite:
     dec ecx
     call mvlineasm1
     mov [engine_199038], eax
-
-.branch_583b5:
     mov eax, [esp + 0x8c]
     mov edx, [esp + 0x1c]
     cmp eax, edx
-    jng short .branch_58404
+    jng short rotated_sprite_branch_58404
     mov ebx, [esp + 0x94]
     mov ecx, [esp + 0x8c]
     mov esi, [engine_19904c]
@@ -1266,12 +1210,10 @@ draw_rotated_sprite:
     dec ecx
     call mvlineasm1
     mov [engine_19903c], eax
-
-.branch_58404:
     mov eax, [esp + 0x88]
     mov edx, [esp + 0x8c]
     cmp eax, edx
-    jl short .branch_58430
+    jl short rotated_sprite_branch_58430
     mov ebx, [esp + 0x94]
     mov ecx, eax
     mov edi, [nosplit edx*4 + ylookup]
@@ -1279,15 +1221,13 @@ draw_rotated_sprite:
     add edi, ebx
     inc ecx
     call mvlineasm4
-
-.branch_58430:
     mov eax, [esp + 0x88]
     mov edx, [esp + 0x94]
     add edx, [nosplit eax*4 + ylookup_second_row]
     mov eax, [esp]
     mov [esp + 0x74], edx
     cmp eax, [esp + 0x88]
-    jng short .branch_58481
+    jng short rotated_sprite_branch_58481
     mov ebx, [esp + 0x88]
     mov edi, [esp + 0x74]
     mov esi, [engine_199040]
@@ -1298,11 +1238,9 @@ draw_rotated_sprite:
     mov ebx, [engine_199010]
     dec ecx
     call mvlineasm1
-
-.branch_58481:
     mov eax, [esp + 0x4]
     cmp eax, [esp + 0x88]
-    jng short .branch_584bb
+    jng short rotated_sprite_branch_584bb
     mov edi, [esp + 0x74]
     mov esi, [engine_199044]
     mov edx, [engine_199034]
@@ -1314,11 +1252,9 @@ draw_rotated_sprite:
     mov eax, [engine_199024]
     dec ecx
     call mvlineasm1
-
-.branch_584bb:
     mov eax, [esp + 0x8]
     cmp eax, [esp + 0x88]
-    jng short .branch_584f7
+    jng short rotated_sprite_branch_584f7
     mov edi, [esp + 0x74]
     mov ebx, [esp + 0x88]
     mov esi, [engine_199048]
@@ -1330,11 +1266,9 @@ draw_rotated_sprite:
     mov ebx, [engine_199018]
     dec ecx
     call mvlineasm1
-
-.branch_584f7:
     mov eax, [esp + 0xc]
     cmp eax, [esp + 0x88]
-    jng short .branch_58533
+    jng short rotated_sprite_branch_58533
     mov edi, [esp + 0x74]
     mov esi, [engine_19904c]
     mov edx, [engine_19903c]
@@ -1346,20 +1280,12 @@ draw_rotated_sprite:
     mov eax, [engine_19902c]
     dec ecx
     call mvlineasm1
-
-.branch_58533:
     call faketimerhandler
-
-.branch_58538:
     add ebp, 0x4
-
-.branch_5853b:
     mov ecx, [esp + 0x24]
     cmp ebp, ecx
-    jl near .branch_57bf5
-    jmp near .branch_590f2
-
-.branch_5854c:
+    jl near rotated_sprite_branch_57bf5
+    jmp near rotated_sprite_branch_590f2
     mov al, [esp + 0xe0]
     and al, 0x40
     mov ecx, [esp + 0x78]
@@ -1375,9 +1301,9 @@ draw_rotated_sprite:
     shl ebp, byte 0x10
     add ecx, edx
     test eax, eax
-    jz short .branch_585c2
+    jz short rotated_sprite_branch_585c2
     test word [esp + 0x78], 0xffff
-    jnz short .branch_585ac
+    jnz short rotated_sprite_branch_585ac
     mov edx, [esp + 0x5c]
     xor edi, edi
     xor esi, esi
@@ -1385,23 +1311,17 @@ draw_rotated_sprite:
     mov ebp, 0x1
     call setup_sprite_horizontal_reverse
     mov [esp + 0x9c], ebp
-    jmp short .branch_585cf
-
-.branch_585ac:
+    jmp short rotated_sprite_branch_585cf
     mov edx, [esp + 0x5c]
     xor edi, edi
     mov eax, ebp
     mov [esp + 0x9c], edi
     call setup_sprite_horizontal_unrolled
-    jmp short .branch_585cf
-
-.branch_585c2:
+    jmp short rotated_sprite_branch_585cf
     mov edx, [esp + 0x5c]
     mov eax, ebp
     xor edi, edi
     call setup_sprite_horizontal_masked
-
-.branch_585cf:
     mov edx, [esp + 0x70]
     add edx, edx
     movsx eax, word [edx + upper_clip_edge]
@@ -1409,19 +1329,15 @@ draw_rotated_sprite:
     mov al, [esp + 0xe0]
     and al, 0x8
     and eax, strict dword 0xff
-    jnz short .branch_58601
+    jnz short rotated_sprite_branch_58601
     movsx eax, word [edx + startumost]
     cmp eax, [esp + 0x2c]
-    jng short .branch_58601
+    jng short rotated_sprite_branch_58601
     mov [esp + 0x2c], eax
-
-.branch_58601:
     mov eax, [esp + 0x2c]
     mov ebp, [esp + 0x70]
     mov [esp + 0xb4], eax
-    jmp near .branch_58c72
-
-.branch_58615:
+    jmp near rotated_sprite_branch_58c72
     lea eax, [ebp + ebp + 0x0]
     movsx edx, word [eax + upper_clip_edge]
     dec edx
@@ -1431,43 +1347,35 @@ draw_rotated_sprite:
     mov dl, [esp + 0xe0]
     and dl, 0x8
     and edx, strict dword 0xff
-    jnz short .branch_5867c
+    jnz short rotated_sprite_branch_5867c
     movsx eax, word [eax + startumost]
     mov ecx, [esp + 0x98]
     dec eax
     cmp eax, ecx
-    jng short .branch_58662
+    jng short rotated_sprite_branch_58662
     mov [esp + 0x98], eax
-
-.branch_58662:
     mov esi, [esp + 0x90]
     movsx eax, word [nosplit ebp*2 + startdmost]
     cmp eax, esi
-    jnl short .branch_5867c
+    jnl short rotated_sprite_branch_5867c
     mov [esp + 0x90], eax
-
-.branch_5867c:
     mov eax, [esp + 0x90]
     mov edi, [esp + 0x98]
     dec eax
     cmp eax, edi
-    jng near .branch_58b01
+    jng near rotated_sprite_branch_58b01
     cmp edi, [esp + 0xb4]
-    jl near .branch_5892f
-
-.branch_586a0:
+    jl near rotated_sprite_branch_5892f
     mov eax, [esp + 0xb4]
     mov edx, [esp + 0x2c]
     dec eax
     cmp eax, edx
-    jng near .branch_587dd
+    jng near rotated_sprite_branch_587dd
     lea ebx, [edx + 0x1]
     mov [esp + 0x2c], ebx
     test byte [esp + 0x2c], 0x1f
-    jnz short .branch_586c7
+    jnz short rotated_sprite_branch_586c7
     call faketimerhandler
-
-.branch_586c7:
     mov eax, [esp + 0x2c]
     mov ecx, [esp + 0xb0]
     mov edx, [esp + 0xa0]
@@ -1503,9 +1411,9 @@ draw_rotated_sprite:
     shl eax, byte 0x2
     add ebx, edi
     test ecx, ecx
-    jz short .branch_587b7
+    jz short rotated_sprite_branch_587b7
     cmp dword [esp + 0x9c], 0x0
-    jz short .branch_58791
+    jz short rotated_sprite_branch_58791
     mov edx, [draw_page_address]
     mov edi, [eax + ylookup]
     mov ecx, [eax + lastx]
@@ -1517,9 +1425,7 @@ draw_rotated_sprite:
     xor ecx, ecx
     xor edx, ebp
     call draw_sprite_horizontal_reverse
-    jmp near .branch_586a0
-
-.branch_58791:
+    jmp near rotated_sprite_branch_586a0
     mov edi, [eax + ylookup]
     mov ecx, [draw_page_address]
     add edi, ebp
@@ -1529,9 +1435,7 @@ draw_rotated_sprite:
     mov eax, ecx
     xor ecx, ecx
     call draw_sprite_horizontal_unrolled
-    jmp near .branch_586a0
-
-.branch_587b7:
+    jmp near rotated_sprite_branch_586a0
     mov edi, [eax + ylookup]
     mov ecx, [draw_page_address]
     add edi, ebp
@@ -1541,23 +1445,17 @@ draw_rotated_sprite:
     mov eax, ecx
     xor ecx, ecx
     call draw_sprite_horizontal_masked
-    jmp near .branch_586a0
-
-.branch_587dd:
+    jmp near rotated_sprite_branch_586a0
     mov eax, [esp + 0x98]
     mov [esp + 0x2c], eax
-
-.branch_587e8:
     mov eax, [esp + 0xb4]
     cmp eax, [esp + 0x90]
-    jng near .branch_58a94
+    jng near rotated_sprite_branch_58a94
     lea edi, [eax-0x1]
     mov [esp + 0xb4], edi
     test byte [esp + 0xb4], 0x1f
-    jnz short .branch_58815
+    jnz short rotated_sprite_branch_58815
     call faketimerhandler
-
-.branch_58815:
     mov eax, [esp + 0xb4]
     sub eax, [esp + 0xb0]
     mov edx, [esp + 0xa0]
@@ -1591,9 +1489,9 @@ draw_rotated_sprite:
     shl eax, byte 0x2
     add ebx, edi
     test ecx, ecx
-    jz near .branch_58a6e
+    jz near rotated_sprite_branch_58a6e
     cmp dword [esp + 0x9c], 0x0
-    jz near .branch_58a48
+    jz near rotated_sprite_branch_58a48
     mov edx, [draw_page_address]
     mov edi, [eax + ylookup]
     mov ecx, [eax + lastx]
@@ -1605,9 +1503,7 @@ draw_rotated_sprite:
     xor ecx, ecx
     xor edx, ebp
     call draw_sprite_horizontal_reverse
-    jmp near .branch_587e8
-
-.branch_588eb:
+    jmp near rotated_sprite_branch_587e8
     mov edi, [eax + ylookup]
     mov ecx, [draw_page_address]
     add edi, ebp
@@ -1617,9 +1513,7 @@ draw_rotated_sprite:
     mov eax, ecx
     xor ecx, ecx
     call draw_sprite_horizontal_unrolled
-    jmp short .branch_5892f
-
-.branch_5890e:
+    jmp short rotated_sprite_branch_5892f
     mov edi, [eax + ylookup]
     mov ecx, [draw_page_address]
     add edi, ebp
@@ -1629,18 +1523,14 @@ draw_rotated_sprite:
     mov eax, ecx
     xor ecx, ecx
     call draw_sprite_horizontal_masked
-
-.branch_5892f:
     mov eax, [esp + 0x2c]
     cmp eax, [esp + 0x98]
-    jnl near .branch_58a25
+    jnl near rotated_sprite_branch_58a25
     lea ebx, [eax + 0x1]
     mov [esp + 0x2c], ebx
     test byte [esp + 0x2c], 0x1f
-    jnz short .branch_58953
+    jnz short rotated_sprite_branch_58953
     call faketimerhandler
-
-.branch_58953:
     mov eax, [esp + 0x2c]
     mov ecx, [esp + 0xb0]
     mov edx, [esp + 0xa0]
@@ -1676,9 +1566,9 @@ draw_rotated_sprite:
     shl eax, byte 0x2
     add ebx, edi
     test ecx, ecx
-    jz near .branch_5890e
+    jz near rotated_sprite_branch_5890e
     cmp dword [esp + 0x9c], 0x0
-    jz near .branch_588eb
+    jz near rotated_sprite_branch_588eb
     mov edx, [draw_page_address]
     mov edi, [eax + ylookup]
     mov ecx, [eax + lastx]
@@ -1690,21 +1580,15 @@ draw_rotated_sprite:
     xor ecx, ecx
     xor edx, ebp
     call draw_sprite_horizontal_reverse
-    jmp near .branch_5892f
-
-.branch_58a25:
+    jmp near rotated_sprite_branch_5892f
     mov esi, [esp + 0x98]
-
-.branch_58a2c:
     mov eax, [esp + 0x2c]
     cmp eax, esi
-    jng near .branch_587e8
+    jng near rotated_sprite_branch_587e8
     lea edi, [eax-0x1]
     mov [nosplit eax*4 + lastx], ebp
     mov [esp + 0x2c], edi
-    jmp short .branch_58a2c
-
-.branch_58a48:
+    jmp short rotated_sprite_branch_58a2c
     mov edi, [eax + ylookup]
     mov ecx, [draw_page_address]
     add edi, ebp
@@ -1714,9 +1598,7 @@ draw_rotated_sprite:
     mov eax, ecx
     xor ecx, ecx
     call draw_sprite_horizontal_unrolled
-    jmp near .branch_587e8
-
-.branch_58a6e:
+    jmp near rotated_sprite_branch_587e8
     mov edi, [eax + ylookup]
     mov ecx, [draw_page_address]
     add edi, ebp
@@ -1726,21 +1608,15 @@ draw_rotated_sprite:
     mov eax, ecx
     xor ecx, ecx
     call draw_sprite_horizontal_masked
-    jmp near .branch_587e8
-
-.branch_58a94:
+    jmp near rotated_sprite_branch_587e8
     mov esi, [esp + 0x90]
-
-.branch_58a9b:
     mov eax, [esp + 0xb4]
     cmp eax, esi
-    jnl near .branch_58c4f
+    jnl near rotated_sprite_branch_58c4f
     lea edi, [eax + 0x1]
     mov [nosplit eax*4 + lastx], ebp
     mov [esp + 0xb4], edi
-    jmp short .branch_58a9b
-
-.branch_58abd:
+    jmp short rotated_sprite_branch_58a9b
     mov edi, [eax + ylookup]
     mov ecx, [draw_page_address]
     add edi, ebp
@@ -1750,9 +1626,7 @@ draw_rotated_sprite:
     mov eax, ecx
     xor ecx, ecx
     call draw_sprite_horizontal_unrolled
-    jmp short .branch_58b01
-
-.branch_58ae0:
+    jmp short rotated_sprite_branch_58b01
     mov edi, [eax + ylookup]
     mov ecx, [draw_page_address]
     add edi, ebp
@@ -1762,20 +1636,16 @@ draw_rotated_sprite:
     mov eax, ecx
     xor ecx, ecx
     call draw_sprite_horizontal_masked
-
-.branch_58b01:
     mov eax, [esp + 0xb4]
     mov ebx, [esp + 0x2c]
     dec eax
     cmp eax, ebx
-    jng near .branch_58be5
+    jng near rotated_sprite_branch_58be5
     lea eax, [ebx + 0x1]
     mov [esp + 0x2c], eax
     test byte [esp + 0x2c], 0x1f
-    jnz short .branch_58b28
+    jnz short rotated_sprite_branch_58b28
     call faketimerhandler
-
-.branch_58b28:
     mov eax, [esp + 0x2c]
     sub eax, [esp + 0xb0]
     mov edx, [esp + 0xa0]
@@ -1805,9 +1675,9 @@ draw_rotated_sprite:
     add ebx, ecx
     shl eax, byte 0x2
     test edi, edi
-    jz near .branch_58ae0
+    jz near rotated_sprite_branch_58ae0
     cmp dword [esp + 0x9c], 0x0
-    jz near .branch_58abd
+    jz near rotated_sprite_branch_58abd
     mov edx, [draw_page_address]
     mov edi, [eax + ylookup]
     mov ecx, [eax + lastx]
@@ -1819,13 +1689,11 @@ draw_rotated_sprite:
     xor ecx, ecx
     xor edx, ebp
     call draw_sprite_horizontal_reverse
-    jmp near .branch_58b01
-
-.branch_58be5:
+    jmp near rotated_sprite_branch_58b01
     mov eax, [esp + 0x24]
     dec eax
     cmp ebp, eax
-    jnz short .branch_58c10
+    jnz short rotated_sprite_branch_58c10
     mov eax, [esp + 0x78]
     mov esi, [esp + 0xb8]
     mov edi, [esp + 0x28]
@@ -1833,27 +1701,21 @@ draw_rotated_sprite:
     add edi, [esp + 0x20]
     mov [esp + 0xb8], esi
     mov [esp + 0x28], edi
-    jmp short .branch_58c7c
-
-.branch_58c10:
+    jmp short rotated_sprite_branch_58c7c
     lea eax, [ebp + ebp + 0x0]
     movsx edx, word [eax + frame_state_1a3e62]
     mov [esp + 0x2c], edx
     mov dl, [esp + 0xe0]
     and dl, 0x8
     and edx, strict dword 0xff
-    jnz short .branch_58c44
+    jnz short rotated_sprite_branch_58c44
     mov ecx, [esp + 0x2c]
     movsx eax, word [eax + engine_1f13a2]
     cmp eax, ecx
-    jng short .branch_58c44
+    jng short rotated_sprite_branch_58c44
     mov [esp + 0x2c], eax
-
-.branch_58c44:
     mov eax, [esp + 0x2c]
     mov [esp + 0xb4], eax
-
-.branch_58c4f:
     mov eax, [esp + 0x78]
     mov edx, [esp + 0xb8]
     mov ebx, [esp + 0x28]
@@ -1863,24 +1725,18 @@ draw_rotated_sprite:
     add ebx, eax
     mov [esp + 0xb8], edx
     mov [esp + 0x28], ebx
-
-.branch_58c72:
     cmp ebp, [esp + 0x24]
-    jl near .branch_58615
-
-.branch_58c7c:
+    jl near rotated_sprite_branch_58615
     mov eax, [esp + 0xb4]
     mov esi, [esp + 0x2c]
     dec eax
     cmp eax, esi
-    jng near .branch_590f2
+    jng near rotated_sprite_branch_590f2
     lea edi, [esi + 0x1]
     mov [esp + 0x2c], edi
     test byte [esp + 0x2c], 0x1f
-    jnz short .branch_58ca3
+    jnz short rotated_sprite_branch_58ca3
     call faketimerhandler
-
-.branch_58ca3:
     mov eax, [esp + 0x2c]
     mov ebp, [esp + 0xb0]
     mov edx, [esp + 0xa0]
@@ -1913,9 +1769,9 @@ draw_rotated_sprite:
     add ebx, edi
     shl eax, byte 0x2
     test ecx, ecx
-    jz short .branch_58d8b
+    jz short rotated_sprite_branch_58d8b
     cmp dword [esp + 0x9c], 0x0
-    jz short .branch_58d5f
+    jz short rotated_sprite_branch_58d5f
     mov edx, [esp + 0x24]
     mov ecx, [draw_page_address]
     mov edi, [eax + ylookup]
@@ -1927,9 +1783,7 @@ draw_rotated_sprite:
     xor edx, edx
     xor ecx, ecx
     call draw_sprite_horizontal_reverse
-    jmp near .branch_58c7c
-
-.branch_58d5f:
+    jmp near rotated_sprite_branch_58c7c
     mov ebp, [esp + 0x24]
     mov edi, [eax + ylookup]
     mov ecx, [draw_page_address]
@@ -1941,9 +1795,7 @@ draw_rotated_sprite:
     sub eax, ebp
     xor ecx, ecx
     call draw_sprite_horizontal_unrolled
-    jmp near .branch_58c7c
-
-.branch_58d8b:
+    jmp near rotated_sprite_branch_58c7c
     mov ebp, [esp + 0x24]
     mov edi, [eax + ylookup]
     mov ecx, [draw_page_address]
@@ -1955,9 +1807,7 @@ draw_rotated_sprite:
     sub eax, ebp
     xor ecx, ecx
     call draw_sprite_horizontal_masked
-    jmp near .branch_58c7c
-
-.branch_58db7:
+    jmp near rotated_sprite_branch_58c7c
     mov al, [esp + 0xe0]
     xor edx, edx
     and al, 0x1
@@ -1969,29 +1819,25 @@ draw_rotated_sprite:
     mov ecx, [esp + 0xa0]
     shl ecx, byte 0x10
     test edx, edx
-    jnz short .branch_58e28
+    jnz short rotated_sprite_branch_58e28
     mov dl, [esp + 0xe0]
     and dl, 0x40
     and edx, strict dword 0xff
-    jz short .branch_58e10
+    jz short rotated_sprite_branch_58e10
     mov esi, [esp + 0xac]
     mov edx, ebp
     mov ebx, eax
     xor edi, edi
     mov eax, [esp + 0x5c]
     call setupspritevline
-    jmp short .branch_58e5a
-
-.branch_58e10:
+    jmp short rotated_sprite_branch_58e5a
     mov esi, [esp + 0xac]
     mov edx, ebp
     mov ebx, eax
     xor edi, edi
     mov eax, [esp + 0x5c]
     call msetupspritevline
-    jmp short .branch_58e5a
-
-.branch_58e28:
+    jmp short rotated_sprite_branch_58e5a
     mov esi, [esp + 0xac]
     mov edx, ebp
     mov ebx, eax
@@ -2001,18 +1847,12 @@ draw_rotated_sprite:
     mov al, [esp + 0xe0]
     and al, 0x20
     and eax, strict dword 0xff
-    jz short .branch_58e55
+    jz short rotated_sprite_branch_58e55
     call settransreverse
-    jmp short .branch_58e5a
-
-.branch_58e55:
+    jmp short rotated_sprite_branch_58e5a
     call settransnormal
-
-.branch_58e5a:
     mov ebp, [esp + 0x70]
-    jmp near .branch_590e8
-
-.branch_58e63:
+    jmp near rotated_sprite_branch_590e8
     mov eax, [esp + 0x78]
     mov ecx, [esp + 0xb8]
     mov esi, [esp + 0x28]
@@ -2028,38 +1868,32 @@ draw_rotated_sprite:
     mov [esp + 0x28], esi
     and dl, 0x8
     and edx, strict dword 0xff
-    jnz short .branch_58edf
+    jnz short rotated_sprite_branch_58edf
     mov edi, [esp + 0x2c]
     movsx eax, word [eax + startumost]
     cmp eax, edi
-    jng short .branch_58ec5
+    jng short rotated_sprite_branch_58ec5
     mov [esp + 0x2c], eax
-
-.branch_58ec5:
     mov edx, [esp + 0xb4]
     movsx eax, word [nosplit ebp*2 + startdmost]
     cmp eax, edx
-    jnl short .branch_58edf
+    jnl short rotated_sprite_branch_58edf
     mov [esp + 0xb4], eax
-
-.branch_58edf:
     mov eax, [esp + 0xb4]
     mov ebx, [esp + 0x2c]
     cmp eax, ebx
-    jng near .branch_590e7
+    jng near rotated_sprite_branch_590e7
     mov ecx, [esp + 0xb0]
     mov eax, ebx
     sub eax, ecx
     test eax, eax
-    jl short .branch_58f0e
-    jng near .branch_58fb7
+    jl short rotated_sprite_branch_58f0e
+    jng near rotated_sprite_branch_58fb7
     cmp eax, 0x1
-    jz short .branch_58f44
-    jmp short .branch_58f75
-
-.branch_58f0e:
+    jz short rotated_sprite_branch_58f44
+    jmp short rotated_sprite_branch_58f75
     cmp eax, -1
-    jnz short .branch_58f75
+    jnz short rotated_sprite_branch_58f75
     mov eax, [esp + 0xa0]
     mov edi, [esp + 0xb8]
     mov edx, [esp + 0x28]
@@ -2069,9 +1903,7 @@ draw_rotated_sprite:
     sub edx, eax
     mov [esp + 0xb8], edi
     mov [esp + 0x28], edx
-    jmp short .branch_58fb7
-
-.branch_58f44:
+    jmp short rotated_sprite_branch_58fb7
     mov eax, [esp + 0xa0]
     mov esi, [esp + 0xb8]
     mov edi, [esp + 0x28]
@@ -2081,9 +1913,7 @@ draw_rotated_sprite:
     add edi, eax
     mov [esp + 0xb8], esi
     mov [esp + 0x28], edi
-    jmp short .branch_58fb7
-
-.branch_58f75:
+    jmp short rotated_sprite_branch_58fb7
     mov eax, [esp + 0x2c]
     sub eax, [esp + 0xb0]
     mov edx, [esp + 0xa0]
@@ -2097,10 +1927,8 @@ draw_rotated_sprite:
     mov eax, [esp + 0x2c]
     mov [esp + 0x28], esi
     mov [esp + 0xb0], eax
-
-.branch_58fb7:
     cmp byte [chainstat], 0x0
-    jz short .branch_59019
+    jz short rotated_sprite_branch_59019
     mov ebx, ebp
     and ebx, 0x3
     mov eax, 0x100
@@ -2112,14 +1940,12 @@ draw_rotated_sprite:
     mov al, [esp + 0xe0]
     and al, 0x1
     and eax, strict dword 0xff
-    jz short .branch_58ff7
+    jz short rotated_sprite_branch_58ff7
     mov eax, ebx
     shl eax, byte 0x8
     mov edx, 0x3ce
     add eax, 0x4
     out dx, ax
-
-.branch_58ff7:
     mov edx, ebp
     mov eax, [esp + 0x2c]
     sar edx, byte 0x2
@@ -2128,17 +1954,13 @@ draw_rotated_sprite:
     add edx, ebx
     add eax, edx
     mov [esp + 0x94], eax
-    jmp short .branch_59035
-
-.branch_59019:
+    jmp short rotated_sprite_branch_59035
     mov eax, [esp + 0x2c]
     mov eax, [nosplit eax*4 + ylookup]
     mov edx, [draw_page_address]
     add eax, ebp
     add edx, eax
     mov [esp + 0x94], edx
-
-.branch_59035:
     mov al, [esp + 0xe0]
     and al, 0x1
     mov esi, [esp + 0xb8]
@@ -2164,54 +1986,40 @@ draw_rotated_sprite:
     shl edx, byte 0x10
     add esi, edi
     test eax, eax
-    jnz short .branch_590ca
+    jnz short rotated_sprite_branch_590ca
     mov al, [esp + 0xe0]
     and al, 0x40
     and eax, strict dword 0xff
-    jz short .branch_590bc
+    jz short rotated_sprite_branch_590bc
     mov edi, [esp + 0x94]
     xor eax, eax
     call spritevline
-    jmp short .branch_590e2
-
-.branch_590bc:
+    jmp short rotated_sprite_branch_590e2
     mov edi, [esp + 0x94]
     call mspritevline
-    jmp short .branch_590e2
-
-.branch_590ca:
+    jmp short rotated_sprite_branch_590e2
     mov edi, [esp + 0x94]
     xor eax, eax
     call tspritevline
     mov eax, [esp + 0x6c]
     add [transarea], eax
-
-.branch_590e2:
     call faketimerhandler
-
-.branch_590e7:
     inc ebp
-
-.branch_590e8:
     cmp ebp, [esp + 0x24]
-    jl near .branch_58e63
-
-.branch_590f2:
+    jl near rotated_sprite_branch_58e63
     xor eax, eax
     mov al, [video_backend]
     cmp eax, 0x1
-    jnz short .branch_5912a
+    jnz short rotated_sprite_branch_5912a
     mov al, [esp + 0xe0]
     and al, 0x80
     and eax, strict dword 0xff
-    jz short .branch_5912a
+    jz short rotated_sprite_branch_5912a
     cmp dword [skip_bank_switch], 0x0
-    jnz short .branch_5912a
+    jnz short rotated_sprite_branch_5912a
     mov eax, [esp + 0x3c]
     mov [use_software_framebuffer], eax
     mov eax, [frame_state_286b50]
     call select_vesa_draw_page
-
-.branch_5912a:
     add esp, strict dword 0xc4
     jmp near restore_sprite_registers
