@@ -189,3 +189,5 @@ check_drawsprite_occlusion --exe {exe} --output {build}/drawsprite-occlusion-beh
 check_drawsprite_raster_state --exe {exe} --output {build}/drawsprite-raster-state-behavior.json | sprstate spyscale
 check_drawsprite_face_columns --exe {exe} --output {build}/drawsprite-face-columns-behavior.json | spface
 check_drawsprite_wall_basis --exe {exe} --output {build}/drawsprite-wall-basis-behavior.json | spwbasis
+check_drawsprite_wall_winding --exe {exe} --output {build}/drawsprite-wall-winding-behavior.json | spwwind
+check_drawsprite_wall_left --exe {exe} --output {build}/drawsprite-wall-left-behavior.json | spwleft

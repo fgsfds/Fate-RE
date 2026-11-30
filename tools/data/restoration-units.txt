@@ -636,3 +636,5 @@ engine/drawsprite_raster_state sprstate
 engine/drawsprite_y_scale spyscale
 engine/drawsprite_face_columns spface
 engine/drawsprite_wall_basis spwbasis
+engine/drawsprite_wall_winding spwwind
+engine/drawsprite_wall_left spwleft

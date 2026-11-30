@@ -595,7 +595,12 @@ section .sprite_wall_first_side_product align=1 vstart=0x4e298 follows=.sprite_w
     adc edx, ebx
     shrd eax, edx, 6
 
-section .sprite_raster align=1 vstart=0x4e2c3 follows=.sprite_wall_first_side_product
+.branch_ccc equ 0x4e396
+.branch_d18 equ 0x4e3e2
+.branch_d2f equ 0x4e3f9
+.branch_d3a equ 0x4e404
+
+section .sprite_wall_last_side_product align=1 vstart=0x4e2c3 follows=.sprite_wall_first_side_product
     imul ebx
     xchg esi, eax
     mov ebx, edx
@@ -603,126 +608,54 @@ section .sprite_raster align=1 vstart=0x4e2c3 follows=.sprite_wall_first_side_pr
     add eax, esi
     adc edx, ebx
     shrd eax, edx, 6
-    mov edx, dword [esp + 0x5c]
-    mov ebx, dword [esp + 0x58]
-    mov esi, dword [esp + 0x54]
-    mov ebp, eax
-    mov dword [esp + 0x28], eax
-    mov eax, dword [globalposx]
-    mov edi, dword [esp + 0x50]
-    add edx, eax
-    mov eax, dword [globalposy]
-    mov dword [esp + 0x5c], edx
-    add ebx, eax
-    xor dh, dh
-    mov eax, dword [globalposx]
-    mov dword [esp + 0x58], ebx
-    mov ebx, dword [esp + 0x24]
-    add esi, eax
-    mov eax, dword [globalposy]
-    mov dword [esp + 0x54], esi
-    add edi, eax
-    mov esi, ebp
-    mov dword [esp + 0x50], edi
-    neg esi
-    mov eax, ecx
-    mov edi, dword [esp + 0x2c]
-    mov byte [esp + 0xc4], dh
+
+section .sprite_wall_cross_product align=1 vstart=0x4e32b follows=.sprite_wall_last_side_product
     imul ebx
     xchg esi, eax
     mov ebx, edx
     imul edi
     add eax, esi
     adc edx, ebx
-    test edx, edx
-    jl short .branch_ccc
-    test byte [esp + 0x64], 0x40
-    jne near .branch_2b9c
-    mov eax, dword [esp + 0x24]
-    mov dword [esp + 0x3c], edi
-    mov dword [esp + 0x2c], eax
-    mov eax, dword [esp + 0x5c]
-    mov dword [esp + 0x3c], eax
-    mov eax, dword [esp + 0x54]
-    mov bh, 1
-    mov dword [esp + 0x5c], eax
-    mov eax, dword [esp + 0x3c]
-    mov dword [esp + 0x30], ebp
-    mov dword [esp + 0x54], eax
-    mov eax, dword [esp + 0x58]
-    mov dword [esp + 0x28], ecx
-    mov dword [esp + 0x3c], eax
-    mov eax, dword [esp + 0x50]
-    mov dword [esp + 0x24], edi
-    mov dword [esp + 0x58], eax
-    mov eax, dword [esp + 0x3c]
-    mov byte [esp + 0xc4], bh
-    mov dword [esp + 0x50], eax
 
-.branch_ccc:
-    mov eax, dword [esp + 0x2c]
-    mov ebp, dword [esp + 0x30]
-    neg eax
-    cmp eax, ebp
+section .sprite_wall_winding_branch align=1 vstart=0x4e338 follows=.sprite_wall_cross_product
+    jl short .branch_ccc
+
+section .sprite_wall_one_sided_reject align=1 vstart=0x4e33f follows=.sprite_wall_winding_branch
+    jne near .branch_2b9c
+
+section .sprite_wall_left_edge_branch align=1 vstart=0x4e3a2 follows=.sprite_wall_one_sided_reject
     jg short .branch_d3a
-    mov ebx, dword [esp + 0x2c]
-    cmp ebp, ebx
+
+section .sprite_wall_left_outside align=1 vstart=0x4e3aa follows=.sprite_wall_left_edge_branch
     jg near .branch_2b9c
-    test ebx, ebx
+
+section .sprite_wall_left_zero_depth align=1 vstart=0x4e3b2 follows=.sprite_wall_left_outside
     je near .branch_2b9c
-    mov ecx, dword [esp + 0x2c]
-    mov ebx, dword [engine_286b08]
-    mov eax, ebp
+
+section .sprite_wall_left_project_divide align=1 vstart=0x4e3c4 follows=.sprite_wall_left_zero_depth
     imul ebx
     idiv ecx
-    mov edx, dword [engine_286b08]
-    add eax, edx
-    mov dword [engine_1c715c], eax
-    test ebp, ebp
+
+section .sprite_wall_left_round_branch align=1 vstart=0x4e3d7 follows=.sprite_wall_left_project_divide
     jl short .branch_d18
-    lea edi, [eax + 1]
-    mov dword [engine_1c715c], edi
 
-.branch_d18:
-    mov eax, dword [engine_1c715c]
-    mov ebp, dword [xdimen]
-    cmp eax, ebp
+section .sprite_wall_left_clamp_branch align=1 vstart=0x4e3ef follows=.sprite_wall_left_round_branch
     jl short .branch_d2f
-    lea eax, [ebp - 1]
-    mov dword [engine_1c715c], eax
 
-.branch_d2f:
-    mov eax, dword [esp + 0x2c]
-    mov dword [engine_1cb15c], eax
+section .sprite_wall_left_join align=1 vstart=0x4e402 follows=.sprite_wall_left_clamp_branch
     jmp short .branch_d8f
 
-.branch_d3a:
-    mov eax, dword [esp + 0x24]
-    mov edx, dword [esp + 0x28]
-    neg eax
-    cmp eax, edx
+section .sprite_wall_left_both_outside align=1 vstart=0x4e410 follows=.sprite_wall_left_join
     jg near .branch_2b9c
-    mov eax, dword [esp + 0x2c]
-    mov ecx, dword [esp + 0x24]
-    sub eax, ecx
-    xor ebx, ebx
-    add eax, ebp
-    mov dword [engine_1c715c], ebx
-    sub eax, edx
-    mov dword [esp + 0x3c], eax
+
+section .sprite_wall_left_intersection_reject align=1 vstart=0x4e430 follows=.sprite_wall_left_both_outside
     je near .branch_2b9c
-    mov eax, dword [esp + 0x2c]
-    mov edx, dword [esp + 0x2c]
-    lea ebx, [eax + ebp]
-    mov eax, ecx
-    mov ecx, dword [esp + 0x3c]
-    sub eax, edx
+
+section .sprite_wall_left_intersection_divide align=1 vstart=0x4e449 follows=.sprite_wall_left_intersection_reject
     imul ebx
     idiv ecx
-    mov edx, dword [esp + 0x2c]
-    add edx, eax
-    mov dword [engine_1cb15c], edx
 
+section .sprite_raster align=1 vstart=0x4e459 follows=.sprite_wall_left_intersection_divide
 .branch_d8f:
     mov eax, dword [esp + 0x28]
     mov edx, dword [esp + 0x24]

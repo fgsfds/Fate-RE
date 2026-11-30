@@ -1373,6 +1373,37 @@ OBJECT_NAMES.update(dict.fromkeys((
     'drawsprite_wall_basis_right_side_inputs_',
     'drawsprite_wall_basis_right_side_negate_',
 ), 'spwbasis'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawsprite_wall_winding_load_endpoints_',
+    'drawsprite_wall_winding_right_side_in_ebp_',
+    'drawsprite_wall_winding_publish_right_side_',
+    'drawsprite_wall_winding_first_camera_y_',
+    'drawsprite_wall_winding_clear_swap_byte_',
+    'drawsprite_wall_winding_finish_rebase_',
+    'drawsprite_wall_winding_winding_inputs_',
+    'drawsprite_wall_winding_winding_test_',
+    'drawsprite_wall_winding_one_sided_test_',
+    'drawsprite_wall_winding_swap_endpoint_pairs_',
+), 'spwwind'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawsprite_wall_left_left_depth_',
+    'drawsprite_wall_left_left_side_',
+    'drawsprite_wall_left_left_edge_test_',
+    'drawsprite_wall_left_left_inside_',
+    'drawsprite_wall_left_left_nonzero_',
+    'drawsprite_wall_left_project_left_inputs_',
+    'drawsprite_wall_left_save_left_projection_',
+    'drawsprite_wall_left_increment_left_projection_',
+    'drawsprite_wall_left_load_left_projection_',
+    'drawsprite_wall_left_viewport_width_',
+    'drawsprite_wall_left_viewport_clamp_test_',
+    'drawsprite_wall_left_clamp_left_projection_',
+    'drawsprite_wall_left_remember_depth_',
+    'drawsprite_wall_left_other_edge_test_',
+    'drawsprite_wall_left_intercept_denominator_',
+    'drawsprite_wall_left_intercept_inputs_',
+    'drawsprite_wall_left_save_left_intersection_',
+), 'spwleft'))
 OBJECT_NAMES['drawsprite_clear_short_count_'] = 'mwtail'
 OBJECT_NAMES['drawsprite_clear_odd_byte_'] = 'mwtail'
 OBJECT_NAMES['drawsprite_clear_word_count_'] = 'mwtail'
