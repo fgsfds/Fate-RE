@@ -714,3 +714,5 @@ engine/getcliplines_portal gclport
 engine/getcliplines_wall_lines gclwline
 engine/getcliplines_sprite_gates gclsprit
 engine/getcliplines_wall_sprite gclwsprt
+engine/getcliplines_wall_sprite_lines gclwslin
+engine/getcliplines_floor_sprite_entry gclflent

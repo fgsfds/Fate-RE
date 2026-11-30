@@ -17630,6 +17630,195 @@ LEAF_CODE_SLICES.update({
 })
 
 
+LEAVES.update({
+    'getcliplines_wall_sprite_across_sine_': (0x78b66, 30),
+    'getcliplines_wall_sprite_side_sine_': (0x78b8a, 31),
+    'getcliplines_wall_sprite_origin_x_': (0x78ba9, 4),
+    'getcliplines_wall_sprite_first_cross_inputs_': (0x78bb3, 12),
+    'getcliplines_wall_sprite_first_cross_product_': (0x78bbf, 5),
+    'getcliplines_wall_sprite_front_faces_origin_': (0x78bc4, 23),
+    'getcliplines_wall_sprite_front_side_arguments_': (0x78bdd, 23),
+    'getcliplines_wall_sprite_front_side_offsets_': (0x78bf5, 16),
+    'getcliplines_wall_sprite_one_sided_gate_': (0x78c07, 5),
+    'getcliplines_wall_sprite_back_tag_': (0x78c12, 9),
+    'getcliplines_wall_sprite_back_axis_': (0x78c1b, 4),
+    'getcliplines_wall_sprite_back_line_arguments_': (0x78c1f, 10),
+    'getcliplines_wall_sprite_back_side_offsets_': (0x78c2a, 16),
+    'getcliplines_wall_sprite_start_cap_test_': (0x78c3f, 46),
+    'getcliplines_wall_sprite_start_cap_arguments_': (0x78c6f, 13),
+    'getcliplines_wall_sprite_start_cap_axis_': (0x78c7c, 4),
+    'getcliplines_wall_sprite_start_cap_offsets_': (0x78c80, 13),
+    'getcliplines_wall_sprite_start_cap_coordinates_': (0x78c8e, 8),
+    'getcliplines_wall_sprite_end_cap_test_': (0x78c9b, 44),
+    'getcliplines_wall_sprite_end_cap_arguments_': (0x78ccd, 26),
+    'getcliplines_wall_sprite_end_cap_coordinates_': (0x78ce8, 10),
+})
+LEAF_CODE_SLICES.update({
+    'getcliplines_wall_sprite_across_sine_': ('load_clip_sprite_across_sine_', 7, 37, 45),
+    'getcliplines_wall_sprite_side_sine_': ('load_clip_sprite_side_sine_', 7, 38, 46),
+    'getcliplines_wall_sprite_origin_x_': ('load_clip_sprite_origin_x_', 6, 10, 17),
+    'getcliplines_wall_sprite_first_cross_inputs_': ('load_clip_sprite_first_cross_operands_', 8, 20, 29),
+    'getcliplines_wall_sprite_first_cross_product_': ('dot_clip_sprite_first_cross_', 1, 6, 8),
+    'getcliplines_wall_sprite_front_faces_origin_': ('clip_wall_sprite_front_faces_origin_', 9, 32, 50),
+    'getcliplines_wall_sprite_front_side_arguments_': ('prepare_front_clip_sprite_line_', 10, 33, 44),
+    'getcliplines_wall_sprite_front_side_offsets_': ('offset_front_clip_sprite_line_', 9, 25, 35),
+    'getcliplines_wall_sprite_one_sided_gate_': ('clip_back_wall_sprite_flags_or_skip_', 6, 11, 32),
+    'getcliplines_wall_sprite_back_tag_': ('prepare_back_clip_sprite_tag_', 8, 17, 26),
+    'getcliplines_wall_sprite_back_axis_': ('load_clip_sprite_across_offset_', 6, 10, 15),
+    'getcliplines_wall_sprite_back_line_arguments_': ('prepare_back_clip_sprite_line_', 8, 18, 23),
+    'getcliplines_wall_sprite_back_side_offsets_': ('offset_back_clip_sprite_line_', 9, 25, 30),
+    'getcliplines_wall_sprite_start_cap_test_': ('clip_wall_sprite_needs_start_cap_', 9, 55, 73),
+    'getcliplines_wall_sprite_start_cap_arguments_': ('prepare_clip_sprite_start_cap_', 8, 21, 30),
+    'getcliplines_wall_sprite_start_cap_axis_': ('load_clip_sprite_across_offset_', 6, 10, 15),
+    'getcliplines_wall_sprite_start_cap_offsets_': ('offset_clip_sprite_start_cap_', 9, 22, 24),
+    'getcliplines_wall_sprite_start_cap_coordinates_': ('finish_clip_sprite_start_cap_', 7, 15, 23),
+    'getcliplines_wall_sprite_end_cap_test_': ('clip_wall_sprite_needs_end_cap_', 10, 54, 67),
+    'getcliplines_wall_sprite_end_cap_arguments_': ('prepare_clip_sprite_end_cap_', 11, 37, 49),
+    'getcliplines_wall_sprite_end_cap_coordinates_': ('finish_clip_sprite_end_cap_', 8, 18, 27),
+})
+LEAF_CONTEXT_SHA256.update({
+    'load_clip_sprite_across_sine_': '22c336b753936615c04b5a526d950a1b885316c039e484ceab7264abdf88a6ab',
+    'load_clip_sprite_side_sine_': '8f840a3b39e6ab9a213f61322840d51d65a71453e01e00889e33bb9673d3d7ab',
+    'load_clip_sprite_origin_x_': '90d2df3f6e481fe0998a23b170cce54e75f8fad4aa90439d8289f1812fa82874',
+    'load_clip_sprite_first_cross_operands_': 'b07ae9b26afceceb2b4824bc6e7149ff9bbcb1018690cbfc3f1671684b7ad88d',
+    'dot_clip_sprite_first_cross_': 'cbc9a55860b253669de811d237e894760ff59b569b0771983105121b078d08b4',
+    'clip_wall_sprite_front_faces_origin_': 'e410760d5f6c8ad6a048086ec923a8d2f3ddbd261a1e3169bc3bc622758df807',
+    'prepare_front_clip_sprite_line_': '8c546ea771f54dad0111ac28ad5979dbcd4247fca2d6a35efc205f2879581244',
+    'offset_front_clip_sprite_line_': '7705f2a551673adb1ed17484cd271444628c96f24669a69101289d6916b3015f',
+    'clip_back_wall_sprite_flags_or_skip_': 'a8197b499c94e3d48da837e14236c7eca5f7a8bc8df27b6ce147ac51452440e5',
+    'prepare_back_clip_sprite_tag_': '434e2e96450456f77aa5f3f3a1fb50029736b788468a149c90bbe5b07327e3f1',
+    'load_clip_sprite_across_offset_': '872bbe27cc02a810d30424307269621b2161abf5af44d7c2a891cf30e548a33d',
+    'prepare_back_clip_sprite_line_': '2518494cc55c3416e40f70a8a73b7081cb4b4bb4bf88e3141a0c720228eb9791',
+    'offset_back_clip_sprite_line_': 'fa88f6b7bbe72f2e8df0b0859c0b73fa2671b2007c17509a101c53362a820b18',
+    'clip_wall_sprite_needs_start_cap_': '4dd683919dbbf7df0cb5eef702d983467dd63700549772b6cf03b7615ee294c8',
+    'prepare_clip_sprite_start_cap_': '5e63fa514ea90a9a7181af2860e72a2af20c209194279a07def4cf206362c221',
+    'offset_clip_sprite_start_cap_': '8c44885f617d5c9c8e11aa0619f4edff858e349202023f3dadbba1f3438fa918',
+    'finish_clip_sprite_start_cap_': 'bdd6077a53631725654f3c4fda548c7928c7ef1516adf932cd96ea62a6a68e71',
+    'clip_wall_sprite_needs_end_cap_': '62372b2d0ac47eb5b189d6fa1ef3f2662e60570f726df23b5f5d830768af35f2',
+    'prepare_clip_sprite_end_cap_': '7125eaf71e28e0c426bcc6c68beb8798be10a4f43570cf057bd7babb05db6b34',
+    'finish_clip_sprite_end_cap_': 'd20a757c94a761644dd21d4221f9146e674b152403e5cc5f5f11e3f22ff8d827',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'load_clip_sprite_across_sine_': {25: ('_range_sine', False, 0)},
+    'load_clip_sprite_side_sine_': {29: ('_range_sine', False, 0)},
+})
+getcliplines_wall_sprite_lines_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 25, 4, 9, False, [1, 2], [2, 1], 0, '_range_sine'],
+        [1, 74, 4, 9, False, [1, 2], [2, 1], 0, '_range_sine'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'load_clip_sprite_across_sine_',
+    'load_clip_sprite_side_sine_',
+    'load_clip_sprite_origin_x_',
+    'load_clip_sprite_first_cross_operands_',
+    'dot_clip_sprite_first_cross_',
+    'clip_wall_sprite_front_faces_origin_',
+    'prepare_front_clip_sprite_line_',
+    'offset_front_clip_sprite_line_',
+    'clip_back_wall_sprite_flags_or_skip_',
+    'prepare_back_clip_sprite_tag_',
+    'load_clip_sprite_across_offset_',
+    'prepare_back_clip_sprite_line_',
+    'offset_back_clip_sprite_line_',
+    'clip_wall_sprite_needs_start_cap_',
+    'prepare_clip_sprite_start_cap_',
+    'offset_clip_sprite_start_cap_',
+    'finish_clip_sprite_start_cap_',
+    'clip_wall_sprite_needs_end_cap_',
+    'prepare_clip_sprite_end_cap_',
+    'finish_clip_sprite_end_cap_',
+), getcliplines_wall_sprite_lines_records))
+LEAVES.update({
+    'getcliplines_floor_sprite_plane_and_bottom_gate_': (0x78cf7, 37),
+    'getcliplines_floor_sprite_top_gate_': (0x78d22, 2),
+    'getcliplines_floor_sprite_one_sided_gate_': (0x78d2a, 7),
+    'getcliplines_floor_sprite_side_gate_': (0x78d33, 23),
+    'getcliplines_floor_sprite_offsets_and_x_flag_': (0x78d50, 62),
+    'getcliplines_floor_sprite_flip_x_': (0x78d90, 2),
+    'getcliplines_floor_sprite_y_flip_gate_': (0x78d92, 9),
+    'getcliplines_floor_sprite_flip_y_': (0x78d9d, 2),
+    'getcliplines_floor_sprite_dimensions_': (0x78d9f, 55),
+    'getcliplines_floor_sprite_x_basis_': (0x78dd6, 20),
+    'getcliplines_floor_sprite_y_basis_and_cosine_': (0x78dea, 33),
+    'getcliplines_floor_sprite_first_corner_inputs_': (0x78e0b, 14),
+})
+LEAF_CODE_SLICES.update({
+    'getcliplines_floor_sprite_plane_and_bottom_gate_': ('clip_floor_sprite_is_too_high_', 9, 46, 64),
+    'getcliplines_floor_sprite_top_gate_': ('clip_floor_sprite_is_too_low_', 0, 2, 11),
+    'getcliplines_floor_sprite_one_sided_gate_': ('clip_floor_sprite_is_one_sided_', 7, 14, 30),
+    'getcliplines_floor_sprite_side_gate_': ('clip_floor_sprite_is_hidden_', 1, 24, 34),
+    'getcliplines_floor_sprite_offsets_and_x_flag_': ('clip_floor_sprite_flips_x_offset_', 9, 71, 89),
+    'getcliplines_floor_sprite_flip_x_': ('flip_clip_floor_sprite_x_offset_', 0, 2, 3),
+    'getcliplines_floor_sprite_y_flip_gate_': ('clip_floor_sprite_flips_y_offset_', 7, 16, 32),
+    'getcliplines_floor_sprite_flip_y_': ('flip_clip_floor_sprite_y_offset_', 1, 3, 5),
+    'getcliplines_floor_sprite_dimensions_': ('clip_floor_sprite_dimensions_', 9, 64, 74),
+    'getcliplines_floor_sprite_x_basis_': ('clip_floor_sprite_x_basis_', 8, 28, 37),
+    'getcliplines_floor_sprite_y_basis_and_cosine_': ('clip_floor_sprite_y_basis_and_phase_', 8, 41, 50),
+    'getcliplines_floor_sprite_first_corner_inputs_': ('clip_floor_sprite_first_corner_operands_', 8, 22, 31),
+})
+LEAF_CONTEXT_SHA256.update({
+    'clip_floor_sprite_is_too_high_': '47796ddba5798b3e99fc40d654e8b4aedec61a41e0ede19c783ff2115bbb7c90',
+    'clip_floor_sprite_is_too_low_': '20045a1b2984461d77890210d10a231e7b9ece511afdf15a1144b17b8c5ca510',
+    'clip_floor_sprite_is_one_sided_': 'bdeb810fc77a6cb5459693327e18ca7e97e637acbb20bcbba837466bb5945851',
+    'clip_floor_sprite_is_hidden_': '40942a861e385bac7f58560662568c006d05b3f1646446c1f6261c63bb0af9b0',
+    'clip_floor_sprite_flips_x_offset_': '97ede3fe41b70dcf560939c68ef54b268d2118f1dfb0fb8e553cbe680fb42be2',
+    'flip_clip_floor_sprite_x_offset_': '48e27a133cb328e0b277d66fbc3974d923304f9f64716acd96c0c14f5114af9d',
+    'clip_floor_sprite_flips_y_offset_': 'fd784447a350c7a75a04d0877bc4a665dc4c9d6d50b4892666be6db747814654',
+    'flip_clip_floor_sprite_y_offset_': '1e3b4be960ab517550ce1a87ab67310d8064a3254b1a5fcda4f7983b35504a0c',
+    'clip_floor_sprite_dimensions_': 'f073080e67cd33fc7beb32f8aed099419ee4f7540e17d10fb64717390050a839',
+    'clip_floor_sprite_x_basis_': '3e7064578f53fd79dc6310729e41fe601f5763ffb7da584492943e9c44f8f9b0',
+    'clip_floor_sprite_y_basis_and_phase_': '3dea12acfd7878a09e85fa47389b3e8eb5b418aae29f43901274d5a2c659f606',
+    'clip_floor_sprite_first_corner_operands_': '8a0aeacdd4ea9f3394e6e3d4915e107917ee7f7b97580ceae7b0900835e9738b',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'clip_floor_sprite_flips_x_offset_': {16: ('_range_tile_animation', False, 0), 40: ('_range_tile_animation', False, 0)},
+    'clip_floor_sprite_dimensions_': {23: ('_range_sine', False, 0), 35: ('_range_tile_width', False, 0), 43: ('_range_tile_height', False, 0)},
+    'clip_floor_sprite_y_basis_and_phase_': {33: ('_range_sine', False, 0)},
+})
+getcliplines_floor_sprite_entry_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 155, 4, 9, False, [1, 2], [2, 1], 0, '_range_tile_animation'],
+        [1, 179, 4, 9, False, [1, 2], [2, 1], 0, '_range_tile_animation'],
+        [1, 291, 4, 9, False, [1, 2], [2, 2], 0, '_range_sine'],
+        [1, 303, 4, 9, False, [1, 2], [2, 3], 0, '_range_tile_width'],
+        [1, 311, 4, 9, False, [1, 2], [2, 4], 0, '_range_tile_height'],
+        [1, 412, 4, 9, False, [1, 2], [2, 2], 0, '_range_sine'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'clip_floor_sprite_is_too_high_',
+    'clip_floor_sprite_is_too_low_',
+    'clip_floor_sprite_is_one_sided_',
+    'clip_floor_sprite_is_hidden_',
+    'clip_floor_sprite_flips_x_offset_',
+    'flip_clip_floor_sprite_x_offset_',
+    'clip_floor_sprite_flips_y_offset_',
+    'flip_clip_floor_sprite_y_offset_',
+    'clip_floor_sprite_dimensions_',
+    'clip_floor_sprite_x_basis_',
+    'clip_floor_sprite_y_basis_and_phase_',
+    'clip_floor_sprite_first_corner_operands_',
+), getcliplines_floor_sprite_entry_records))
+LEAVES.update({
+    'getcliplines_wall_sprite_front_push_tag_': (494580, 1),
+    'getcliplines_wall_sprite_back_push_tag_': (494633, 1),
+    'getcliplines_wall_sprite_emit_side_': (494650, 5),
+    'getcliplines_wall_sprite_start_cap_push_tag_': (494733, 1),
+    'getcliplines_wall_sprite_end_cap_push_tag_': (494823, 1),
+})
+LEAF_CODE_SLICES.update({
+    'getcliplines_wall_sprite_front_push_tag_': ('push_line_tag_from_edx_', 3, 4, 6),
+    'getcliplines_wall_sprite_back_push_tag_': ('push_line_tag_from_edx_', 3, 4, 6),
+    'getcliplines_wall_sprite_emit_side_': ('push_line_tag_from_eax_', 4, 9, 13),
+    'getcliplines_wall_sprite_start_cap_push_tag_': ('push_line_tag_from_eax_', 3, 4, 13),
+    'getcliplines_wall_sprite_end_cap_push_tag_': ('push_line_tag_from_eax_', 3, 4, 13),
+})
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

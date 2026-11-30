@@ -262,3 +262,5 @@ check_getcliplines_portal --exe {exe} --output {build}/getcliplines_portal-behav
 check_getcliplines_wall_lines --exe {exe} --output {build}/getcliplines_wall_lines-behavior.json | gclwline
 check_getcliplines_sprite_gates --exe {exe} --output {build}/getcliplines_sprite_gates-behavior.json | gclsprit gclwline zrangefs
 check_getcliplines_wall_sprite --exe {exe} --output {build}/getcliplines_wall_sprite-behavior.json | gclwsprt gclsprit zrangefs
+check_getcliplines_wall_sprite_lines --exe {exe} --output {build}/getcliplines_wall_sprite_lines-behavior.json | gclwslin gclwline
+check_getcliplines_floor_sprite_entry --exe {exe} --output {build}/getcliplines_floor_sprite_entry-behavior.json | gclflent

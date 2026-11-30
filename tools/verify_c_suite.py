@@ -3402,6 +3402,50 @@ OBJECT_NAMES.update(dict.fromkeys((
     'getcliplines_wall_sprite_segment_test_',
 ), 'gclwsprt'))
 OBJECT_NAMES.update(dict.fromkeys((
+    'getcliplines_wall_sprite_across_sine_',
+    'getcliplines_wall_sprite_side_sine_',
+    'getcliplines_wall_sprite_origin_x_',
+    'getcliplines_wall_sprite_first_cross_inputs_',
+    'getcliplines_wall_sprite_first_cross_product_',
+    'getcliplines_wall_sprite_front_faces_origin_',
+    'getcliplines_wall_sprite_front_side_arguments_',
+    'getcliplines_wall_sprite_front_side_offsets_',
+    'getcliplines_wall_sprite_one_sided_gate_',
+    'getcliplines_wall_sprite_back_tag_',
+    'getcliplines_wall_sprite_back_axis_',
+    'getcliplines_wall_sprite_back_line_arguments_',
+    'getcliplines_wall_sprite_back_side_offsets_',
+    'getcliplines_wall_sprite_start_cap_test_',
+    'getcliplines_wall_sprite_start_cap_arguments_',
+    'getcliplines_wall_sprite_start_cap_axis_',
+    'getcliplines_wall_sprite_start_cap_offsets_',
+    'getcliplines_wall_sprite_start_cap_coordinates_',
+    'getcliplines_wall_sprite_end_cap_test_',
+    'getcliplines_wall_sprite_end_cap_arguments_',
+    'getcliplines_wall_sprite_end_cap_coordinates_',
+), 'gclwslin'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'getcliplines_floor_sprite_plane_and_bottom_gate_',
+    'getcliplines_floor_sprite_top_gate_',
+    'getcliplines_floor_sprite_one_sided_gate_',
+    'getcliplines_floor_sprite_side_gate_',
+    'getcliplines_floor_sprite_offsets_and_x_flag_',
+    'getcliplines_floor_sprite_flip_x_',
+    'getcliplines_floor_sprite_y_flip_gate_',
+    'getcliplines_floor_sprite_flip_y_',
+    'getcliplines_floor_sprite_dimensions_',
+    'getcliplines_floor_sprite_x_basis_',
+    'getcliplines_floor_sprite_y_basis_and_cosine_',
+    'getcliplines_floor_sprite_first_corner_inputs_',
+), 'gclflent'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'getcliplines_wall_sprite_front_push_tag_',
+    'getcliplines_wall_sprite_back_push_tag_',
+    'getcliplines_wall_sprite_emit_side_',
+    'getcliplines_wall_sprite_start_cap_push_tag_',
+    'getcliplines_wall_sprite_end_cap_push_tag_',
+), 'gclwline'))
+OBJECT_NAMES.update(dict.fromkeys((
     'getcliplines_wall_sprite_centered_z_',
     'getcliplines_wall_sprite_uncentered_z_',
 ), 'gclsprit'))
