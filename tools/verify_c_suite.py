@@ -2604,6 +2604,17 @@ OBJECT_NAMES.update(dict.fromkeys((
     'drawalls_flat_floor_horizontal_bounds_',
     'drawalls_flat_floor_call_',
 ), 'bunchsel'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawalls_parallax_ceiling_saved_horizon_',
+    'drawalls_parallax_ceiling_horizon_delta_',
+    'drawalls_parallax_ceiling_scaled_horizon_',
+    'drawalls_parallax_ceiling_style_',
+    'drawalls_parallax_floor_saved_horizon_',
+    'drawalls_parallax_floor_horizon_delta_',
+    'drawalls_parallax_floor_scaled_horizon_',
+    'drawalls_parallax_floor_style_',
+    'drawalls_parallax_floor_visibility_',
+), 'bunchpar'))
 OBJECT_NAMES['wallscan_remainder_texture_pointer_'] = 'owraster'
 OBJECT_NAMES['wallscan_remainder_row_offset_'] = 'owraster'
 

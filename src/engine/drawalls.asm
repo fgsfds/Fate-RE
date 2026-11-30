@@ -92,7 +92,6 @@ bunch_test_plane_scan equ 0x456ac
 bunch_branch_0f9 equ 0x45709
 bunch_branch_133 equ 0x45743
 bunch_branch_16e equ 0x4577e
-bunch_branch_19f equ 0x457af
 bunch_branch_1d9 equ 0x457e9
 bunch_branch_213 equ 0x45823
 bunch_branch_24b equ 0x4585b
@@ -129,7 +128,6 @@ bunch_select_floor_renderer equ 0x45cec
 bunch_branch_734 equ 0x45d44
 bunch_branch_76e equ 0x45d7e
 bunch_branch_7a9 equ 0x45db9
-bunch_branch_7da equ 0x45dea
 bunch_branch_814 equ 0x45e24
 bunch_branch_84e equ 0x45e5e
 bunch_branch_886 equ 0x45e96
@@ -299,40 +297,15 @@ section .bunch_45716 align=1 vstart=0x45716 follows=.bunch_45704
 
 section .bunch_4573e align=1 vstart=0x4573e follows=.bunch_45716
     jmp near bunch_select_floor_renderer
-    mov eax, dword [globalhoriz]
-    mov ebx, dword [engine_286b8c]
-    mov dword [esp + 0xc], eax
-    cmp ebx, 0x10000
+
+section .bunch_45758 align=1 vstart=0x45758 follows=.bunch_4573e
     je short bunch_branch_16e
-    mov eax, dword [engine_286af4]
-    mov edx, dword [esp + 0xc]
-    sar eax, 1
-    sub edx, eax
-    mov eax, edx
+
+section .bunch_45769 align=1 vstart=0x45769 follows=.bunch_45758
     imul ebx
     shrd eax, edx, 0x10
-    mov edx, dword [engine_286af4]
-    sar edx, 1
-    add eax, edx
-    mov dword [globalhoriz], eax
-    mov edx, dword [esp + 0x24]
-    xor eax, eax
-    mov al, byte [edx + 0x15]
-    xor ecx, ecx
-    mov dword [globalpal], eax
-    mov dword [globalorientation], ecx
-    mov ax, word [edx + 0x10]
-    mov word [globalpicnum], ax
-    cwde
-    test eax, 0xfffff000
-    je short bunch_branch_19f
-    xor edx, edx
-    mov word [globalpicnum], dx
-    mov eax, dword [esp + 0x24]
-    movsx eax, byte [eax + 0x14]
-    mov dword [globalshade], eax
-    mov eax, dword [engine_286aa0]
-    mov dword [globvis], eax
+
+section .bunch_457c6 align=1 vstart=0x457c6 follows=.bunch_45769
     mov eax, dword [esp + 0x24]
     mov dh, byte [eax + 0x20]
     test dh, dh
@@ -655,7 +628,7 @@ section .bunch_4573e align=1 vstart=0x4573e follows=.bunch_45716
     mov eax, dword [esp + 0xc]
     mov dword [globalhoriz], eax
 
-section .bunch_45cfa align=1 vstart=0x45cfa follows=.bunch_4573e
+section .bunch_45cfa align=1 vstart=0x45cfa follows=.bunch_457c6
     je near bunch_branch_d16
 
 section .bunch_45d12 align=1 vstart=0x45d12 follows=.bunch_45cfa
@@ -669,40 +642,15 @@ section .bunch_45d51 align=1 vstart=0x45d51 follows=.bunch_45d3f
 
 section .bunch_45d79 align=1 vstart=0x45d79 follows=.bunch_45d51
     jmp near bunch_branch_d16
-    mov eax, dword [globalhoriz]
-    mov ebx, dword [engine_286b8c]
-    mov dword [esp + 0xc], eax
-    cmp ebx, 0x10000
+
+section .bunch_45d93 align=1 vstart=0x45d93 follows=.bunch_45d79
     je short bunch_branch_7a9
-    mov eax, dword [engine_286af4]
-    mov edx, dword [esp + 0xc]
-    sar eax, 1
-    sub edx, eax
-    mov eax, edx
+
+section .bunch_45da4 align=1 vstart=0x45da4 follows=.bunch_45d93
     imul ebx
     shrd eax, edx, 0x10
-    mov edx, dword [engine_286af4]
-    sar edx, 1
-    add eax, edx
-    mov dword [globalhoriz], eax
-    mov edx, dword [esp + 0x24]
-    xor eax, eax
-    mov al, byte [edx + 0x1d]
-    xor ecx, ecx
-    mov dword [globalpal], eax
-    mov dword [globalorientation], ecx
-    mov ax, word [edx + 0x18]
-    mov word [globalpicnum], ax
-    cwde
-    test eax, 0xfffff000
-    je short bunch_branch_7da
-    xor edi, edi
-    mov word [globalpicnum], di
-    mov eax, dword [esp + 0x24]
-    movsx eax, byte [eax + 0x1c]
-    mov dword [globalshade], eax
-    mov eax, dword [engine_286aa0]
-    mov dword [globvis], eax
+
+section .bunch_45e01 align=1 vstart=0x45e01 follows=.bunch_45da4
     mov eax, dword [esp + 0x24]
     mov dl, byte [eax + 0x20]
     test dl, dl

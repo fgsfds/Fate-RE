@@ -13457,6 +13457,73 @@ LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
 ), drawalls_plane_select_records))
 
 
+DATA_OFFSETS['_parallax_visibility'] = 0x286aa0
+FUNCTION_ADDRESSES.update({'multiply_horizon_delta_': 0x45769, 'scale_horizon_': 0x4575a})
+LEAVES.update({
+    'drawalls_parallax_ceiling_saved_horizon_': (0x6ad43, 21),
+    'drawalls_parallax_ceiling_horizon_delta_': (0x6ad5a, 15),
+    'drawalls_parallax_ceiling_scaled_horizon_': (0x6ad6f, 15),
+    'drawalls_parallax_ceiling_style_': (0x6ad7e, 72),
+    'drawalls_parallax_floor_saved_horizon_': (0x6b37e, 21),
+    'drawalls_parallax_floor_horizon_delta_': (0x6b395, 15),
+    'drawalls_parallax_floor_scaled_horizon_': (0x6b3aa, 15),
+    'drawalls_parallax_floor_style_': (0x6b3b9, 57),
+    'drawalls_parallax_floor_visibility_': (0x6b3f2, 15),
+})
+LEAF_CODE_SLICES.update({
+    'drawalls_parallax_ceiling_saved_horizon_': ('save_parallax_horizon_', 5, 26, 37),
+    'drawalls_parallax_ceiling_horizon_delta_': ('adjust_parallax_horizon_', 5, 20, 44),
+    'drawalls_parallax_ceiling_scaled_horizon_': ('adjust_parallax_horizon_', 25, 40, 44),
+    'drawalls_parallax_ceiling_style_': ('setup_parallax_ceiling_', 5, 77, 81),
+    'drawalls_parallax_floor_saved_horizon_': ('save_parallax_horizon_', 5, 26, 37),
+    'drawalls_parallax_floor_horizon_delta_': ('adjust_parallax_horizon_', 5, 20, 44),
+    'drawalls_parallax_floor_scaled_horizon_': ('adjust_parallax_horizon_', 25, 40, 44),
+    'drawalls_parallax_floor_style_': ('setup_parallax_floor_', 5, 62, 64),
+    'drawalls_parallax_floor_visibility_': ('setup_parallax_ceiling_', 62, 77, 81),
+})
+LEAF_CONTEXT_SHA256.update({
+    'adjust_parallax_horizon_': '98a2897d74bdd1c4f3ddc3141ba303fc68fe50c586af468c742a2623ecd34e6b',
+    'save_parallax_horizon_': '502887538e2877b8babd8274d3f85e281b61521527c70c55c39749394496c76f',
+    'setup_parallax_ceiling_': '983e897459d3ebad891cc566e148f293b91fe84fa0d09dad8c055a9027f75b38',
+    'setup_parallax_floor_': '8869e5b41f501f1891f80a0579ba4384cb6a3df0c9c74467ccbfdd8e46887bf3',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'adjust_parallax_horizon_': {6: ('_viewport_height', False, 0), 21: ('multiply_horizon_delta_', True, 0), 27: ('_viewport_height', False, 0), 36: ('_globalhoriz', False, 0)},
+    'save_parallax_horizon_': {6: ('_globalhoriz', False, 0), 12: ('_parallaxyscale', False, 0), 29: ('scale_horizon_', True, 0)},
+    'setup_parallax_ceiling_': {17: ('_pal', False, 0), 23: ('_orientation', False, 0), 33: ('_picture', False, 0), 50: ('_picture', False, 0), 63: ('_shade', False, 0), 68: ('_parallax_visibility', False, 0), 73: ('_wall_visibility', False, 0)},
+    'setup_parallax_floor_': {17: ('_pal', False, 0), 23: ('_orientation', False, 0), 33: ('_picture', False, 0), 50: ('_picture', False, 0)},
+})
+drawalls_parallax_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 6, 4, 9, False, [1, 2], [2, 1], 0, '_viewport_height'],
+        [1, 21, 4, 9, True, [1, 2], [2, 2], 0, 'multiply_horizon_delta_'],
+        [1, 27, 4, 9, False, [1, 2], [2, 1], 0, '_viewport_height'],
+        [1, 36, 4, 9, False, [1, 2], [2, 3], 0, '_globalhoriz'],
+        [1, 50, 4, 9, False, [1, 2], [2, 3], 0, '_globalhoriz'],
+        [1, 56, 4, 9, False, [1, 2], [2, 4], 0, '_parallaxyscale'],
+        [1, 73, 4, 9, True, [1, 2], [2, 5], 0, 'scale_horizon_'],
+        [1, 98, 4, 9, False, [1, 2], [2, 6], 0, '_pal'],
+        [1, 104, 4, 9, False, [1, 2], [2, 7], 0, '_orientation'],
+        [1, 114, 4, 9, False, [1, 2], [2, 8], 0, '_picture'],
+        [1, 131, 4, 9, False, [1, 2], [2, 8], 0, '_picture'],
+        [1, 144, 4, 9, False, [1, 2], [2, 9], 0, '_shade'],
+        [1, 149, 4, 9, False, [1, 2], [2, 10], 0, '_parallax_visibility'],
+        [1, 154, 4, 9, False, [1, 2], [2, 11], 0, '_wall_visibility'],
+        [1, 179, 4, 9, False, [1, 2], [2, 6], 0, '_pal'],
+        [1, 185, 4, 9, False, [1, 2], [2, 7], 0, '_orientation'],
+        [1, 195, 4, 9, False, [1, 2], [2, 8], 0, '_picture'],
+        [1, 212, 4, 9, False, [1, 2], [2, 8], 0, '_picture'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'adjust_parallax_horizon_',
+    'save_parallax_horizon_',
+    'setup_parallax_ceiling_',
+    'setup_parallax_floor_',
+), drawalls_parallax_records))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3442,
-  "unique_code_bytes": 218907,
-  "le_pointers": 12340,
+  "routines": 3451,
+  "unique_code_bytes": 219153,
+  "le_pointers": 12364,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -9030,6 +9030,46 @@
       "le_pointers": 0
     },
     {
+      "symbol": "drawalls_parallax_ceiling_saved_horizon_",
+      "object": "bunchpar.obj",
+      "object_sha256": "7c1f2662af3d66bf7e8dedd3b9dd5a212fa889587a5957fc307507ed9d35bc6e",
+      "sha256": "4b779109250f169c7ed32cf37173dbeb9acde26319a811714c385f78093b2c36",
+      "raw_offset": "0x6ad43",
+      "loaded_address": "0x45743",
+      "bytes": 21,
+      "le_pointers": 2
+    },
+    {
+      "symbol": "drawalls_parallax_ceiling_horizon_delta_",
+      "object": "bunchpar.obj",
+      "object_sha256": "7c1f2662af3d66bf7e8dedd3b9dd5a212fa889587a5957fc307507ed9d35bc6e",
+      "sha256": "cf199989e999c9b25da691be0bc16124ea5627a777e7346d6f61eefd3b8e3882",
+      "raw_offset": "0x6ad5a",
+      "loaded_address": "0x4575a",
+      "bytes": 15,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "drawalls_parallax_ceiling_scaled_horizon_",
+      "object": "bunchpar.obj",
+      "object_sha256": "7c1f2662af3d66bf7e8dedd3b9dd5a212fa889587a5957fc307507ed9d35bc6e",
+      "sha256": "831d5cdc65fa404081e3723e8431cd9e03c17cf5dc3777882a526c576c150f31",
+      "raw_offset": "0x6ad6f",
+      "loaded_address": "0x4576f",
+      "bytes": 15,
+      "le_pointers": 2
+    },
+    {
+      "symbol": "drawalls_parallax_ceiling_style_",
+      "object": "bunchpar.obj",
+      "object_sha256": "7c1f2662af3d66bf7e8dedd3b9dd5a212fa889587a5957fc307507ed9d35bc6e",
+      "sha256": "204a0a2b11eea7a616f593233f67ccb3321b1fab1393ac577a0b8ee74e0faaa2",
+      "raw_offset": "0x6ad7e",
+      "loaded_address": "0x4577e",
+      "bytes": 72,
+      "le_pointers": 7
+    },
+    {
       "symbol": "drawalls_floor_clip_mask_",
       "object": "bunchsel.obj",
       "object_sha256": "4a1d6bfbcb891e31671b674960a8d85489df1f2db34c10ff181f9ab289f945d5",
@@ -9188,6 +9228,56 @@
       "loaded_address": "0x45d74",
       "bytes": 5,
       "le_pointers": 0
+    },
+    {
+      "symbol": "drawalls_parallax_floor_saved_horizon_",
+      "object": "bunchpar.obj",
+      "object_sha256": "7c1f2662af3d66bf7e8dedd3b9dd5a212fa889587a5957fc307507ed9d35bc6e",
+      "sha256": "4b779109250f169c7ed32cf37173dbeb9acde26319a811714c385f78093b2c36",
+      "raw_offset": "0x6b37e",
+      "loaded_address": "0x45d7e",
+      "bytes": 21,
+      "le_pointers": 2
+    },
+    {
+      "symbol": "drawalls_parallax_floor_horizon_delta_",
+      "object": "bunchpar.obj",
+      "object_sha256": "7c1f2662af3d66bf7e8dedd3b9dd5a212fa889587a5957fc307507ed9d35bc6e",
+      "sha256": "cf199989e999c9b25da691be0bc16124ea5627a777e7346d6f61eefd3b8e3882",
+      "raw_offset": "0x6b395",
+      "loaded_address": "0x45d95",
+      "bytes": 15,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "drawalls_parallax_floor_scaled_horizon_",
+      "object": "bunchpar.obj",
+      "object_sha256": "7c1f2662af3d66bf7e8dedd3b9dd5a212fa889587a5957fc307507ed9d35bc6e",
+      "sha256": "831d5cdc65fa404081e3723e8431cd9e03c17cf5dc3777882a526c576c150f31",
+      "raw_offset": "0x6b3aa",
+      "loaded_address": "0x45daa",
+      "bytes": 15,
+      "le_pointers": 2
+    },
+    {
+      "symbol": "drawalls_parallax_floor_style_",
+      "object": "bunchpar.obj",
+      "object_sha256": "7c1f2662af3d66bf7e8dedd3b9dd5a212fa889587a5957fc307507ed9d35bc6e",
+      "sha256": "4cb745e22ce0c8d427d95c3961f6c1267f42efb0647c87575b2f4dea6792a214",
+      "raw_offset": "0x6b3b9",
+      "loaded_address": "0x45db9",
+      "bytes": 57,
+      "le_pointers": 4
+    },
+    {
+      "symbol": "drawalls_parallax_floor_visibility_",
+      "object": "bunchpar.obj",
+      "object_sha256": "7c1f2662af3d66bf7e8dedd3b9dd5a212fa889587a5957fc307507ed9d35bc6e",
+      "sha256": "f3241af0214c289bbce470c38f9b4b08cc7dda4030906dedc6268c215b99e5b5",
+      "raw_offset": "0x6b3f2",
+      "loaded_address": "0x45df2",
+      "bytes": 15,
+      "le_pointers": 3
     },
     {
       "symbol": "prepwall_",
