@@ -1654,115 +1654,56 @@ section .sprite_floor_occlusion_lower_loop align=1 vstart=0x50011 follows=.sprit
 section .sprite_floor_occlusion_next_record align=1 vstart=0x5001d follows=.sprite_floor_occlusion_lower_loop
     jge near .branch_26d2
 
-section .sprite_raster align=1 vstart=0x50023 follows=.sprite_floor_occlusion_next_record
-    movsx eax, word [engine_28912a]
-    cmp eax, 1
-    jl short .branch_29c9
-    mov esi, dword [esp + 0x4c]
-    mov eax, dword [engine_14187]
-    cmp eax, esi
-    jl short .branch_29c9
-    cmp eax, dword [esp + 0x48]
-    jg short .branch_29c9
-    lea edx, [eax + eax]
-    mov ebp, dword [engine_2863cc]
-    movsx eax, word [edx + uwall]
-    cmp eax, ebp
-    jg short .branch_29c9
-    movsx eax, word [edx + dwall]
-    cmp eax, ebp
-    jl short .branch_29c9
-    mov eax, dword [esp + 0x98]
-    mov ecx, 3
-    mov esi, 1
-    mov word [engine_289124], ax
-    mov word [engine_289122], cx
-    mov eax, dword [esp + 0xc0]
-    mov word [engine_28912a], si
-    mov word [engine_289128], ax
+.branch_29c9 equ 0x50093
+.branch_29f0 equ 0x500ba
+.branch_2a08 equ 0x500d2
+.branch_2a21 equ 0x500eb
+.branch_2a7e equ 0x50148
+.branch_2acd equ 0x50197
+.branch_2b83 equ 0x5024d
+.branch_2b8e equ 0x50258
+.branch_2b9c equ 0x50266
 
-.branch_29c9:
-    mov eax, dword [esp + 0x64]
-    mov dword [globalorientation], eax
-    mov eax, dword [esp + 0xbc]
-    mov word [globalpicnum], ax
-    cwde
-    test eax, 0xfffff000
+section .sprite_floor_pick_gate align=1 vstart=0x5002d follows=.sprite_floor_occlusion_next_record
+    jl short .branch_29c9
+
+section .sprite_floor_pick_left_gate align=1 vstart=0x5003a follows=.sprite_floor_pick_gate
+    jl short .branch_29c9
+
+section .sprite_floor_pick_right_gate align=1 vstart=0x50040 follows=.sprite_floor_pick_left_gate
+    jg short .branch_29c9
+
+section .sprite_floor_pick_upper_gate align=1 vstart=0x50054 follows=.sprite_floor_pick_right_gate
+    jg short .branch_29c9
+
+section .sprite_floor_pick_lower_gate align=1 vstart=0x5005f follows=.sprite_floor_pick_upper_gate
+    jl short .branch_29c9
+
+section .sprite_floor_material_picture_gate align=1 vstart=0x500af follows=.sprite_floor_pick_lower_gate
     je short .branch_29f0
-    xor edi, edi
-    mov word [globalpicnum], di
 
-.branch_29f0:
-    movsx edx, word [globalpicnum]
-    cmp dword [edx*4 + waloff], 0
+section .sprite_floor_material_cache_gate align=1 vstart=0x500c9 follows=.sprite_floor_material_picture_gate
     jne short .branch_2a08
-    mov eax, edx
-    call loadtile
 
-.branch_2a08:
-    mov ax, word [globalpicnum]
-    cwde
-    mov ebx, eax
-    cmp byte [eax + walock], 0xc8
-    jae short .branch_2a21
-    mov byte [eax + walock], 0xc7
-
-.branch_2a21:
-    shr eax, 3
-    and ebx, 7
-    mov dl, byte [eax + engine_1ecda0]
-    mov bl, byte [ebx + pow2char]
-    or dl, bl
-    mov byte [eax + engine_1ecda0], dl
-    movsx eax, word [globalpicnum]
-    mov eax, dword [eax*4 + waloff]
-    mov dword [globalbufplc], eax
-    mov eax, dword [engine_286a98]
-    mov dword [globvis], eax
-    mov eax, dword [esp + 0xa0]
-    mov ch, byte [eax + 0x20]
-    test ch, ch
+section .sprite_floor_sector_visibility_gate align=1 vstart=0x5012e follows=.sprite_floor_material_cache_gate
     je short .branch_2a7e
-    mov al, ch
-    xor ebx, ebx
-    add al, 0x10
-    mov bl, al
-    mov eax, dword [globvis]
+
+section .sprite_floor_sector_visibility_product align=1 vstart=0x5013d follows=.sprite_floor_sector_visibility_gate
     imul ebx
     shrd eax, edx, 4
-    mov dword [globvis], eax
 
-.branch_2a7e:
-    movsx ebp, word [globalpicnum]
-    movzx ebp, byte [ebp + picsiz]
-    mov eax, ebp
-    sar eax, 4
-    and ebp, 0xf
-    and eax, 0xf
-    mov ecx, dword [esp + 0x60]
-    mov dword [esp + 4], eax
-    cmp ecx, dword [ebp*4 + pow2long]
+section .sprite_floor_material_width_gate align=1 vstart=0x50170 follows=.sprite_floor_sector_visibility_product
     je short .branch_2acd
-    mov ebx, dword [esp + 0x60]
-    inc ebp
-    mov eax, dword [globalx1]
-    mov ecx, ebp
-    imul ebx
-    shrd eax, edx, cl
-    mov dword [globalx1], eax
-    mov eax, dword [globalx2]
-    imul ebx
-    shrd eax, edx, cl
-    mov dword [globalx2], eax
 
-.branch_2acd:
-    mov eax, dword [globalxpanning]
-    mov ecx, dword [globalypanning]
-    mov esi, dword [globalx2]
-    mov dword [esp + 0x1c], eax
-    mov ebx, ecx
-    mov edi, dword [esp + 0x1c]
-    mov eax, dword [globalx1]
+section .sprite_floor_material_column_x_product align=1 vstart=0x5017e follows=.sprite_floor_material_width_gate
+    imul ebx
+    shrd eax, edx, cl
+
+section .sprite_floor_material_column_y_product align=1 vstart=0x5018d follows=.sprite_floor_material_column_x_product
+    imul ebx
+    shrd eax, edx, cl
+
+section .sprite_floor_material_column_origin_product align=1 vstart=0x501b7 follows=.sprite_floor_material_column_y_product
     imul ebx
     xchg esi, eax
     mov ebx, edx
@@ -1770,13 +1711,8 @@ section .sprite_raster align=1 vstart=0x50023 follows=.sprite_floor_occlusion_ne
     add eax, esi
     adc edx, ebx
     shrd eax, edx, 6
-    mov dword [globalxpanning], eax
-    mov esi, eax
-    mov ebx, ecx
-    neg esi
-    mov eax, dword [globaly1]
-    mov dword [globalxpanning], esi
-    mov esi, dword [globaly2]
+
+section .sprite_floor_material_row_origin_product align=1 vstart=0x501e2 follows=.sprite_floor_material_column_origin_product
     imul ebx
     xchg esi, eax
     mov ebx, edx
@@ -1784,42 +1720,12 @@ section .sprite_raster align=1 vstart=0x50023 follows=.sprite_floor_occlusion_ne
     add eax, esi
     adc edx, ebx
     shrd eax, edx, 6
-    mov edx, dword [globalx2]
-    mov dword [globalypanning], eax
-    mov edi, eax
-    mov eax, dword [globalx1]
-    sub eax, edx
-    mov edx, eax
-    mov eax, dword [engine_286b08]
-    imul edx, eax
-    mov ebx, dword [globaly2]
-    mov eax, dword [globaly1]
-    mov dword [globalx1], edx
-    mov edx, dword [engine_286b08]
-    sub eax, ebx
-    imul eax, edx
-    neg edi
-    mov dword [globaly1], eax
-    mov al, byte [esp + 0x64]
-    mov dword [globalypanning], edi
-    test al, 2
+
+section .sprite_floor_material_blend_gate align=1 vstart=0x5023e follows=.sprite_floor_material_row_origin_product
     jne short .branch_2b83
-    mov ebx, dword [esp + 4]
-    mov eax, ebp
-    call msethlineshift
+
+section .sprite_floor_material_raster_join align=1 vstart=0x5024b follows=.sprite_floor_material_blend_gate
     jmp short .branch_2b8e
 
-.branch_2b83:
-    mov ebx, dword [esp + 4]
-    mov eax, ebp
-    call tsethlineshift
-
-.branch_2b8e:
-    mov edx, dword [esp + 0x48]
-    mov eax, dword [esp + 0x4c]
-    dec edx
-    call ceilspritescan
-
-.branch_2b9c:
-    add esp, 0xc8
+section .sprite_raster align=1 vstart=0x5026c follows=.sprite_floor_material_raster_join
     jmp near transmaskvline_restore

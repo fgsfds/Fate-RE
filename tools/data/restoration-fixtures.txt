@@ -209,3 +209,4 @@ check_drawsprite_floor_project --exe {exe} --output {build}/drawsprite-floor-pro
 check_drawsprite_floor_edge --exe {exe} --output {build}/drawsprite-floor-edge-behavior.json | spfedge spflower spfclip spfhclip
 check_drawsprite_floor_window --exe {exe} --output {build}/drawsprite-floor-window-behavior.json | spfwind spfrght
 check_drawsprite_floor_occ --exe {exe} --output {build}/drawsprite-floor-occlusion-behavior.json | spfoccl spapply spdsp spwoccl spwpick spwrows
+check_drawsprite_floor_material --exe {exe} --output {build}/drawsprite-floor-material-behavior.json | spfmat spwpick

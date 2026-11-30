@@ -1943,6 +1943,52 @@ OBJECT_NAMES.update(dict.fromkeys((
     'drawsprite_floor_occ_compare_lower_row_',
     'drawsprite_floor_occ_write_lower_row_',
 ), 'spfoccl'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawsprite_floor_material_left_pick_bound_',
+    'drawsprite_floor_material_right_pick_bound_',
+    'drawsprite_floor_material_publish_material_pick_',
+    'drawsprite_floor_material_set_orientation_',
+    'drawsprite_floor_material_normalize_picture_',
+    'drawsprite_floor_material_fallback_picture_',
+    'drawsprite_floor_material_check_cache_',
+    'drawsprite_floor_material_load_tile_',
+    'drawsprite_floor_material_tile_lock_',
+    'drawsprite_floor_material_mark_tile_',
+    'drawsprite_floor_material_publish_texture_',
+    'drawsprite_floor_material_seed_floor_visibility_',
+    'drawsprite_floor_material_test_sector_visibility_',
+    'drawsprite_floor_material_sector_visibility_factor_',
+    'drawsprite_floor_material_publish_sector_visibility_',
+    'drawsprite_floor_material_tile_index_',
+    'drawsprite_floor_material_packed_tile_bits_',
+    'drawsprite_floor_material_tile_height_shift_',
+    'drawsprite_floor_material_tile_width_mask_',
+    'drawsprite_floor_material_tile_height_mask_',
+    'drawsprite_floor_material_read_original_tile_width_',
+    'drawsprite_floor_material_save_floor_y_shift_',
+    'drawsprite_floor_material_test_nominal_floor_width_',
+    'drawsprite_floor_material_width_for_scale_',
+    'drawsprite_floor_material_floor_width_scale_shift_',
+    'drawsprite_floor_material_column_x_scale_inputs_',
+    'drawsprite_floor_material_publish_scaled_column_x_',
+    'drawsprite_floor_material_column_y_scale_input_',
+    'drawsprite_floor_material_publish_scaled_column_y_',
+    'drawsprite_floor_material_load_floor_origin_',
+    'drawsprite_floor_material_stage_origin_for_column_y_',
+    'drawsprite_floor_material_depth_in_ebx_',
+    'drawsprite_floor_material_stage_origin_for_column_x_',
+    'drawsprite_floor_material_stage_row_origin_',
+    'drawsprite_floor_material_publish_final_mapping_',
+    'drawsprite_floor_material_opaque_line_shift_',
+    'drawsprite_floor_material_translucent_line_shift_',
+    'drawsprite_floor_material_scanline_rasterizer_',
+    'drawsprite_floor_material_release_sprite_frame_',
+), 'spfmat'))
+OBJECT_NAMES['drawsprite_floor_material_reused_wall_pick_pick_state_'] = 'spwpick'
+OBJECT_NAMES['drawsprite_floor_material_reused_wall_pick_row_offset_'] = 'spwpick'
+OBJECT_NAMES['drawsprite_floor_material_reused_wall_pick_pick_y_'] = 'spwpick'
+OBJECT_NAMES['drawsprite_floor_material_reused_wall_pick_upper_row_'] = 'spwpick'
+OBJECT_NAMES['drawsprite_floor_material_reused_wall_pick_lower_row_'] = 'spwpick'
 OBJECT_NAMES['drawsprite_floor_occ_reused_wall_rows_load_mode_index_'] = 'spwrows'
 OBJECT_NAMES['drawsprite_floor_occ_reused_wall_rows_scale_mode_index_'] = 'spwrows'
 OBJECT_NAMES['drawsprite_floor_occ_reused_wall_rows_reused_mode_is_upper_'] = 'spdsp'
