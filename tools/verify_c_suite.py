@@ -3067,6 +3067,34 @@ OBJECT_NAMES.update(dict.fromkeys((
     'getzrange_sprite_bounds_',
 ), 'zrangefs'))
 OBJECT_NAMES.update(dict.fromkeys((
+    'getzrange_sprite_wall_offset_',
+    'getzrange_sprite_wall_axes_',
+    'getzrange_sprite_wall_start_x_',
+    'getzrange_sprite_wall_finish_x_',
+    'getzrange_sprite_wall_start_y_',
+    'getzrange_sprite_wall_segment_pushes_',
+    'getzrange_sprite_wall_segment_first_x_',
+    'getzrange_sprite_wall_segment_last_x_',
+    'getzrange_sprite_wall_segment_call_',
+    'getzrange_sprite_wall_vertical_offset_',
+    'getzrange_sprite_wall_publish_bounds_',
+), 'zrangews'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'getzrange_sprite_floor_plane_',
+    'getzrange_sprite_floor_side_',
+    'getzrange_sprite_floor_offsets_',
+    'getzrange_sprite_floor_x_flip_',
+    'getzrange_sprite_floor_y_flip_',
+    'getzrange_sprite_floor_axes_',
+    'getzrange_sprite_floor_dimensions_',
+    'getzrange_sprite_floor_corner_basis_',
+), 'zrangefl'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'getzrange_sprite_wall_height_',
+    'getzrange_sprite_wall_centering_',
+    'getzrange_sprite_wall_offset_gate_',
+), 'zrangefs'))
+OBJECT_NAMES.update(dict.fromkeys((
     'getzrange_sprite_projectile_mode_',
 ), 'zrangewl'))
 OBJECT_NAMES.update(dict.fromkeys((

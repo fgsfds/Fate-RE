@@ -249,3 +249,5 @@ check_getzrange_entry --exe {exe} --output {build}/getzrange_entry-behavior.json
 check_getzrange_wall_gate --exe {exe} --output {build}/getzrange_wall_gate-behavior.json | zrangewl
 check_getzrange_neighbor --exe {exe} --output {build}/getzrange_neighbor-behavior.json | zrangeng
 check_getzrange_face_sprite --exe {exe} --output {build}/getzrange_face_sprite-behavior.json | zrangefs zrangewl
+check_getzrange_wall_sprite --exe {exe} --output {build}/getzrange_wall_sprite-behavior.json | zrangews zrangefs
+check_getzrange_floor_sprite --exe {exe} --output {build}/getzrange_floor_sprite-behavior.json | zrangefl
