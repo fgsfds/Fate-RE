@@ -1009,6 +1009,20 @@ OBJECT_NAMES.update(dict.fromkeys((
     'masked_wall_raster_opaque_call_',
     'masked_wall_raster_translucent_',
 ), 'mwdraw'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'masked_wall_scale_visibility_base_',
+    'masked_wall_scale_visibility_init_',
+    'masked_wall_scale_visibility_sample_',
+    'masked_wall_scale_visibility_bias_',
+    'masked_wall_scale_visibility_load_',
+    'masked_wall_scale_visibility_store_',
+    'masked_wall_scale_exponent_',
+    'masked_wall_scale_inverted_exponent_',
+    'masked_wall_scale_repeat_',
+    'masked_wall_scale_yscale_',
+    'masked_wall_scale_ceiling_product_',
+    'masked_wall_scale_floor_product_',
+), 'mwvert'))
 OBJECT_NAMES['drawmasks_projection_'] = 'drawproj'
 OBJECT_NAMES['level_encounter_exit_'] = 'encexit'
 OBJECT_NAMES.update(dict.fromkeys(('encounter_entry_save_', 'encounter_initialize_',

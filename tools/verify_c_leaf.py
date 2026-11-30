@@ -5746,6 +5746,130 @@ LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
 ), masked_wall_raster_records))
 
 
+LEAVES.update({
+    'masked_wall_scale_visibility_base_': (0x72937, 5),
+    'masked_wall_scale_visibility_init_': (0x7293c, 5),
+    'masked_wall_scale_visibility_sample_': (0x72945, 5),
+    'masked_wall_scale_visibility_bias_': (0x7294c, 8),
+    'masked_wall_scale_visibility_load_': (0x72954, 5),
+    'masked_wall_scale_visibility_store_': (0x7295f, 5),
+    'masked_wall_scale_exponent_': (0x7296e, 56),
+    'masked_wall_scale_inverted_exponent_': (0x729a6, 20),
+    'masked_wall_scale_repeat_': (0x729ba, 15),
+    'masked_wall_scale_yscale_': (0x729c9, 16),
+    'masked_wall_scale_ceiling_product_': (0x729de, 16),
+    'masked_wall_scale_floor_product_': (0x729f4, 16),
+})
+LEAF_CODE_SLICES.update({
+    'masked_wall_scale_visibility_base_': ('masked_visibility_base_', 0, 5, 5),
+    'masked_wall_scale_visibility_init_': ('wall_visibility_store_', 0, 5, 6),
+    'masked_wall_scale_visibility_sample_': ('wall_visibility_sample_', 1, 6, 16),
+    'masked_wall_scale_visibility_bias_': ('wall_visibility_bias_', 1, 9, 11),
+    'masked_wall_scale_visibility_load_': ('wall_visibility_value_', 0, 5, 6),
+    'masked_wall_scale_visibility_store_': ('wall_visibility_store_', 0, 5, 6),
+    'masked_wall_scale_exponent_': ('scale_tile_', 1, 57, 59),
+    'masked_wall_scale_inverted_exponent_': ('invert_shift_', 1, 21, 23),
+    'masked_wall_scale_repeat_': ('compute_vertical_scale_', 1, 16, 45),
+    'masked_wall_scale_yscale_': ('compute_vertical_scale_', 19, 35, 45),
+    'masked_wall_scale_ceiling_product_': ('masked_ceiling_product_', 1, 17, 19),
+    'masked_wall_scale_floor_product_': ('masked_floor_product_', 1, 17, 19),
+})
+DATA_OFFSETS.update({
+    '_picture': 0x289144,
+    '_wall_shift': 0x289146,
+    '_picture_size': 0x1e5fe0,
+    '_tile_height': 0x1f4020,
+    '_masked_view_z': 0x286ad8,
+    '_base_visibility': 0x286a9c,
+    '_wall_visibility': 0x286ab8,
+})
+LEAF_CONTEXT_SHA256.update({
+    'scale_tile_': '50621f6e02f61136093856ece1c21e4fd81971709c005822a3710bbe9e2e699e',
+    'masked_ceiling_product_': 'a833fd0d2db8d3b7e9b0ad896f90a2e58f1bb36ce5e2fb3e4f23f0d72ba28b50',
+    'masked_floor_product_': 'a152d93724e7eb7de112fc32b4f080dabb4b0be5f1e39ed3d3276068e6ab079a',
+    'masked_visibility_base_': '099b9f350b9a35fae15a8e9f256c8262744def93dd9d9ba8ab6e51c26cc39a8e',
+    'wall_visibility_store_': '18b4e75adec44b6915dc0a046efe5033f57dfdcc1098b1872e346846add88bed',
+    'invert_shift_': '9f2100d28a4f78367a521e56df8a03339033f2dbd644652545c123b5e0114268',
+    'compute_vertical_scale_': '707bffe9b58e2711aabc16faa205f2d76b7181a48ab79fdd714eb46f79ca1557',
+    'wall_visibility_sample_': '615bad6215c1ba6b7a6e2ee98341ccdc7d39cd95a8daf4e2d5e9526bfa08e8ef',
+    'wall_visibility_bias_': '8ac0d7732d1d7fc120d83a58d58414595c9677702be2fb4cf50927c4051ae54e',
+    'wall_visibility_value_': '76811197299fd7215ff45276752d25eaa8889353ee70ada1fd839c8a55d34ffc',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'scale_tile_': {
+        0x4: ('_picture', False, 0),
+        0xc: ('_picture_size', False, 0),
+        0x16: ('_wall_shift', False, 0),
+        0x1e: ('_tile_height', False, 0),
+        0x25: ('_wall_shift', False, 0),
+        0x2c: ('_pow2long', False, 0),
+        0x35: ('_wall_shift', False, 0),
+    },
+    'masked_ceiling_product_': {
+        0x2: ('_masked_view_z', False, 0),
+        0x8: ('_masked_yscale', False, 0),
+    },
+    'masked_floor_product_': {
+        0x2: ('_masked_view_z', False, 0),
+        0x8: ('_masked_yscale', False, 0),
+    },
+    'masked_visibility_base_': {
+        0x1: ('_base_visibility', False, 0),
+    },
+    'wall_visibility_store_': {
+        0x1: ('_wall_visibility', False, 0),
+    },
+    'invert_shift_': {
+        0x9: ('_wall_shift', False, 0),
+        0x11: ('_wall_shift', False, 0),
+    },
+    'compute_vertical_scale_': {
+        0x4: ('_wall_shift', False, 0),
+        0x17: ('_orientation', False, 0),
+        0x1c: ('_masked_yscale', False, 0),
+    },
+    'wall_visibility_value_': {
+        0x1: ('_wall_visibility', False, 0),
+    },
+})
+masked_wall_scale_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 4, 4, 9, False, [1, 2], [2, 1], 0, '_picture'],
+        [1, 12, 4, 9, False, [1, 2], [2, 2], 0, '_picture_size'],
+        [1, 22, 4, 9, False, [1, 2], [2, 3], 0, '_wall_shift'],
+        [1, 30, 4, 9, False, [1, 2], [2, 4], 0, '_tile_height'],
+        [1, 37, 4, 9, False, [1, 2], [2, 3], 0, '_wall_shift'],
+        [1, 44, 4, 9, False, [1, 2], [2, 5], 0, '_pow2long'],
+        [1, 53, 4, 9, False, [1, 2], [2, 3], 0, '_wall_shift'],
+        [1, 61, 4, 9, False, [1, 2], [2, 6], 0, '_masked_view_z'],
+        [1, 67, 4, 9, False, [1, 2], [2, 7], 0, '_masked_yscale'],
+        [1, 80, 4, 9, False, [1, 2], [2, 6], 0, '_masked_view_z'],
+        [1, 86, 4, 9, False, [1, 2], [2, 7], 0, '_masked_yscale'],
+        [1, 98, 4, 9, False, [1, 2], [2, 8], 0, '_base_visibility'],
+        [1, 103, 4, 9, False, [1, 2], [2, 9], 0, '_wall_visibility'],
+        [1, 117, 4, 9, False, [1, 2], [2, 3], 0, '_wall_shift'],
+        [1, 125, 4, 9, False, [1, 2], [2, 3], 0, '_wall_shift'],
+        [1, 135, 4, 9, False, [1, 2], [2, 3], 0, '_wall_shift'],
+        [1, 154, 4, 9, False, [1, 2], [2, 10], 0, '_orientation'],
+        [1, 159, 4, 9, False, [1, 2], [2, 7], 0, '_masked_yscale'],
+        [1, 204, 4, 9, False, [1, 2], [2, 9], 0, '_wall_visibility'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'scale_tile_',
+    'masked_ceiling_product_',
+    'masked_floor_product_',
+    'masked_visibility_base_',
+    'wall_visibility_store_',
+    'invert_shift_',
+    'compute_vertical_scale_',
+    'wall_visibility_sample_',
+    'wall_visibility_bias_',
+    'wall_visibility_value_',
+), masked_wall_scale_records))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

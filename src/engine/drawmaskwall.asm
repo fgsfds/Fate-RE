@@ -133,67 +133,31 @@ section .animation align=1 vstart=0x4d312 follows=.portal_prepare
     add word [globalpicnum], ax
 
 .branch_19b equ 0x4d32e
-section .visibility align=1 vstart=0x4d337 follows=.animation
-    mov eax, dword [engine_286a9c]
-    mov dword [globvis], eax
+    ; C supplies the base visibility, coefficient, and tile scaling.
+section .visibility_sector align=1 vstart=0x4d341 follows=.animation
     mov eax, dword [esp + 0xc]
-    mov bh, byte [eax + 0x20]
-    test bh, bh
+
+section .visibility_exit align=1 vstart=0x4d34a follows=.visibility_sector
     je short .branch_1d1
-    mov al, bh
-    add al, 0x10
-    xor ebx, ebx
-    mov bl, al
-    mov eax, dword [globvis]
+
+section .visibility_product align=1 vstart=0x4d359 follows=.visibility_exit
     imul ebx
     shrd eax, edx, 4
-    mov dword [globvis], eax
 
 .branch_1d1 equ 0x4d364
-; C sets the wall palette before this continuation.
-section .material_tail align=1 vstart=0x4d36e follows=.visibility
-    movsx eax, word [globalpicnum]
-    xor edx, edx
-    mov dl, byte [eax + picsiz]
-    sar edx, 4
-    mov word [engine_289146], dx
-    movsx edx, word [nosplit eax*2 + move_tile_heights]
-    movsx eax, word [engine_289146]
-    cmp edx, dword [eax*4 + pow2long]
-    je short .branch_213
-    inc word [engine_289146]
-
-.branch_213:
-    mov eax, 0x20
-    mov cx, word [engine_289146]
-    sub eax, ecx
-    mov word [engine_289146], ax
-    movsx ecx, word [engine_289146]
-    xor eax, eax
-    sub ecx, 0x13
-    mov al, byte [edi + 0x17]
-    shl eax, cl
-    mov cl, byte [globalorientation]
-    mov dword [globalyscale], eax
-    test cl, 4
+section .scale_ceiling_entry align=1 vstart=0x4d3d9 follows=.visibility_product
     jne short .branch_25d
     mov edx, dword [esp]
-    mov eax, dword [engine_286ad8]
-    mov ebx, dword [globalyscale]
-    sub eax, edx
-    imul eax, ebx
+
+section .scale_floor_entry align=1 vstart=0x4d3ee follows=.scale_ceiling_entry
     jmp short .branch_271
 
 .branch_25d:
     mov esi, dword [esp + 4]
-    mov eax, dword [engine_286ad8]
-    mov edi, dword [globalyscale]
-    sub eax, esi
-    imul eax, edi
 
 .branch_271 equ 0x4d404
 ; The depth and vertical flip block comes from C.
-section .occlusion align=1 vstart=0x4d447 follows=.material_tail
+section .occlusion align=1 vstart=0x4d447 follows=.scale_floor_entry
 .branch_2b4:
     mov eax, dword [engine_140b1]
     dec eax

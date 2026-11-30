@@ -397,6 +397,68 @@ def check_raster_dispatch(memory, flags, high_flags, first, last):
         raise AssertionError('Wrong raster continuation or frame')
 
 
+def material_cpu(memory):
+    cpu = Uc(UC_ARCH_X86, UC_MODE_32)
+    cpu.mem_map(0, len(memory))
+    cpu.mem_write(0, memory)
+    cpu.reg_write(UC_X86_REG_ESP, STACK)
+    return cpu
+
+
+def check_tile_scale(memory, exponent, height, repeat, flags, view, ceiling, floor):
+    cpu = material_cpu(memory)
+    mask = 0xffffffff
+    tile, wall = 307, DS + 0x2310a0 + 3 * 32
+    for address, fmt, value in (
+        (DS + 0x289144, '<h', tile), (DS + 0x1e5fe0 + tile, '<B', (exponent << 4) | 5),
+        (DS + 0x1f4020 + 2 * tile, '<h', height),
+        (DS + 0x14031 + 4 * exponent, '<i', 1 << exponent),
+        (DS + 0x286a84, '<B', flags), (DS + 0x286ad8, '<I', view & mask),
+        (wall + 23, '<B', repeat), (STACK, '<I', ceiling & mask), (STACK + 4, '<I', floor & mask),
+    ):
+        cpu.mem_write(address, struct.pack(fmt, value))
+    for reg, value in ((UC_X86_REG_ECX, 0xdead0123), (UC_X86_REG_EBX, 0x32101234),
+                       (UC_X86_REG_EDX, 0x99887766), (UC_X86_REG_EDI, wall), (UC_X86_REG_ESI, 0x55667788)):
+        cpu.reg_write(reg, value)
+    stop = 0x4d404
+    cpu.emu_start(0x4d36e, stop, count=66)
+    inverted = 32 - exponent - (height != (1 << exponent))
+    scale = (repeat << ((inverted - 19) & 31)) & mask
+    actual_shift = struct.unpack('<h', cpu.mem_read(DS + 0x289146, 2))[0]
+    actual_scale = struct.unpack('<I', cpu.mem_read(DS + 0x286ab4, 4))[0]
+    if (actual_shift, actual_scale) != (inverted, scale):
+        raise AssertionError(f'Wrong vertical scale: {actual_shift!r}, {actual_scale!r}')
+    use_floor = bool(flags & 4)
+    selected_height = floor if use_floor else ceiling
+    expected = (stop, STACK, ((view - selected_height) * scale) & mask,
+                (0x32101234 if use_floor else scale), ((inverted - 19) & 0xffffff00) | flags,
+                ((height if use_floor else ceiling) & mask),
+                (scale if use_floor else wall), ((floor & mask) if use_floor else 0x55667788))
+    regs = tuple(cpu.reg_read(reg) for reg in (
+        UC_X86_REG_EIP, UC_X86_REG_ESP, UC_X86_REG_EAX, UC_X86_REG_EBX,
+        UC_X86_REG_ECX, UC_X86_REG_EDX, UC_X86_REG_EDI, UC_X86_REG_ESI))
+    if regs != expected:
+        raise AssertionError(f'Wrong depth product or register handoff: {regs!r} != {expected!r}')
+
+
+def check_visibility(memory, base, factor):
+    cpu = material_cpu(memory)
+    sector = DS + 0x27c3a0 + 2 * 40
+    cpu.mem_write(STACK + 12, struct.pack('<I', sector))
+    cpu.mem_write(sector + 32, bytes((factor,)))
+    cpu.mem_write(DS + 0x286a9c, struct.pack('<i', base))
+    cpu.reg_write(UC_X86_REG_EBX, 0x76543210)
+    stop = 0x4d364
+    cpu.emu_start(0x4d337, stop, count=30)
+    coeff = (factor + 16) & 255
+    expected = (base if factor == 0 else ((base * coeff) >> 4)) & 0xffffffff
+    actual = struct.unpack('<I', cpu.mem_read(DS + 0x286ab8, 4))[0]
+    if actual != expected or cpu.reg_read(UC_X86_REG_EIP) != stop or cpu.reg_read(UC_X86_REG_ESP) != STACK:
+        raise AssertionError('Wrong masked-wall visibility or continuation')
+    if cpu.reg_read(UC_X86_REG_EBX) != (coeff if factor else 0x76540010):
+        raise AssertionError('Wrong visibility byte or coefficient register')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--exe', type=Path, required=True)
@@ -450,13 +512,23 @@ def main():
                     (0xff, 1, -12, 7), (0x80, 2, 0, 0), (0xff, 0xff, 10, 11))
     for case in raster_cases:
         check_raster_dispatch(memory, *case)
+    scale_cases = ((4, 16, 137, 0, 100, 7, 13), (4, 21, 218, 4, -101, 7, 13),
+                   (13, 8192, 255, 0x80, -2147483648, 13, 7),
+                   (14, 16384, 1, 0x84, 2147483647, -45, -57),
+                   (15, 32767, 191, 4, -12, 3, 9), (0, 0, 0, 0, 4, -5, 0))
+    for case in scale_cases:
+        check_tile_scale(memory, *case)
+    visibility_cases = ((-20, 0), (-2147483648, 1), (2147483647, 255), (-151, 240), (17, 241))
+    for case in visibility_cases:
+        check_visibility(memory, *case)
     result = {'status': 'PASS',
               'cases': len(CASES) + len(depth_cases) + len(picking_cases) + len(occlusion_cases) + len(overlap_cases) + len(intersection_cases) + len(clip_cases)
-                       + len(portal_setup_cases) + len(portal_loop_cases) + len(raster_cases),
+                       + len(portal_setup_cases) + len(portal_loop_cases) + len(raster_cases) + len(scale_cases) + len(visibility_cases),
               'material': len(CASES), 'depth': len(depth_cases), 'picking': len(picking_cases),
               'occlusion': len(occlusion_cases), 'overlap': len(overlap_cases),
               'intersection': len(intersection_cases), 'clip_setup': len(clip_cases), 'portal_setup': len(portal_setup_cases),
-              'portal_loops': len(portal_loop_cases), 'raster': len(raster_cases)}
+              'portal_loops': len(portal_loop_cases), 'raster': len(raster_cases),
+              'scale': len(scale_cases), 'visibility': len(visibility_cases)}
     args.output.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(result))
 
