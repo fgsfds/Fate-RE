@@ -18761,26 +18761,6 @@ LEAF_CODE_SLICES.update({
 })
 
 
-HITSCAN_ENTRY_SYMBOLS = (
-    'hitscan_entry_clear_sector_',
-    'hitscan_entry_invalid_sector_',
-    'hitscan_entry_seed_sector_list_',
-    'hitscan_entry_select_sector_',
-    'hitscan_entry_ceiling_flags_',
-    'hitscan_entry_ceiling_slope_flag_',
-    'hitscan_entry_ceiling_limit_',
-    'hitscan_entry_first_ceiling_edge_',
-    'hitscan_entry_ceiling_edge_deltas_',
-    'hitscan_entry_ceiling_edge_dx_',
-    'hitscan_entry_ceiling_edge_squared_',
-    'hitscan_entry_ceiling_length_absolute_',
-    'hitscan_entry_ceiling_root_length_',
-    'hitscan_entry_ceiling_slope_dividend_',
-    'hitscan_entry_ceiling_edge_load_dx_',
-    'hitscan_entry_ceiling_edge_store_dx_scale_dy_',
-    'hitscan_entry_ceiling_ray_components_',
-    'hitscan_entry_ceiling_edge_origin_and_scale_',
-)
 LEAVES.update({
     'hitscan_entry_clear_sector_': (0x7651e, 15),
     'hitscan_entry_invalid_sector_': (0x7652f, 5),
@@ -18863,6 +18843,87 @@ LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
     'hitscan_ceiling_slope_dividend_',
     'scale_hitscan_ceiling_edge_',
 ), hitscan_entry_records))
+
+
+LEAVES.update({
+    'hitscan_plane_5126e_': (0x7686e, 10),
+    'hitscan_plane_51278_': (0x76878, 2),
+    'hitscan_plane_5127f_': (0x7687f, 7),
+    'hitscan_plane_512a5_': (0x768a5, 44),
+    'hitscan_plane_51306_': (0x76906, 21),
+    'hitscan_plane_51092_': (0x76692, 10),
+    'hitscan_plane_51368_': (0x76968, 10),
+    'hitscan_plane_510a2_': (0x766a2, 19),
+    'hitscan_plane_51378_': (0x76978, 19),
+    'hitscan_plane_510b5_': (0x766b5, 31),
+    'hitscan_plane_5138b_': (0x7698b, 4),
+    'hitscan_plane_5138f_': (0x7698f, 4),
+    'hitscan_plane_5139c_': (0x7699c, 4),
+    'hitscan_plane_513a2_': (0x769a2, 8),
+    'hitscan_plane_51225_': (0x76825, 73),
+    'hitscan_floor_first_edge_': (0x7688c, 25),
+    'hitscan_floor_length_absolute_': (0x768d3, 2),
+    'hitscan_floor_root_length_': (0x768fb, 5),
+    'hitscan_floor_edge_load_dx_': (0x7691d, 4),
+    'hitscan_floor_edge_store_dx_scale_dy_': (0x76924, 11),
+    'hitscan_floor_ray_components_': (0x7692f, 21),
+    'hitscan_floor_edge_origin_and_scale_': (0x76946, 19),
+})
+LEAF_CODE_SLICES.update({
+    'hitscan_plane_5126e_': ('hitscan_floor_is_sloped_', 7, 17, 47),
+    'hitscan_plane_51278_': ('hitscan_floor_is_sloped_', 22, 24, 47),
+    'hitscan_plane_5127f_': ('hitscan_floor_is_sloped_', 24, 31, 47),
+    'hitscan_plane_512a5_': ('hitscan_floor_edge_length_squared_', 10, 54, 73),
+    'hitscan_plane_51306_': ('hitscan_floor_slope_dividend_', 8, 29, 38),
+    'hitscan_plane_51092_': ('hitscan_plane_denominator_is_zero_', 7, 17, 35),
+    'hitscan_plane_51368_': ('hitscan_plane_denominator_is_zero_', 7, 17, 35),
+    'hitscan_plane_510a2_': ('hitscan_project_ceiling_origin_', 7, 26, 28),
+    'hitscan_plane_51378_': ('hitscan_project_floor_origin_', 7, 26, 31),
+    'hitscan_plane_510b5_': ('hitscan_slope_projection_inputs_', 10, 41, 52),
+    'hitscan_plane_5138b_': ('hitscan_slope_projection_inputs_', 10, 14, 52),
+    'hitscan_plane_5138f_': ('hitscan_slope_projection_inputs_', 25, 29, 52),
+    'hitscan_plane_5139c_': ('hitscan_slope_projection_inputs_', 29, 33, 52),
+    'hitscan_plane_513a2_': ('hitscan_slope_projection_inputs_', 33, 41, 52),
+    'hitscan_plane_51225_': ('hitscan_publish_ceiling_hit_', 7, 80, 85),
+})
+LEAF_CODE_SLICES.update({
+    'hitscan_floor_first_edge_': ('hitscan_first_ceiling_edge_', 7, 32, 34),
+    'hitscan_floor_length_absolute_': ('hitscan_square_distance_absolute_', 0, 2, 3),
+    'hitscan_floor_root_length_': ('hitscan_root_has_length_', 0, 5, 14),
+    'hitscan_floor_edge_load_dx_': ('scale_hitscan_ceiling_edge_', 11, 15, 87),
+    'hitscan_floor_edge_store_dx_scale_dy_': ('scale_hitscan_ceiling_edge_', 22, 33, 87),
+    'hitscan_floor_ray_components_': ('scale_hitscan_ceiling_edge_', 35, 56, 87),
+    'hitscan_floor_edge_origin_and_scale_': ('scale_hitscan_ceiling_edge_', 56, 75, 87),
+})
+LEAF_CONTEXT_SHA256.update({
+    'hitscan_floor_is_sloped_': 'f373b5f5443b68e867dd7253f5f9674b4634eb21097c025525690cf679ec49ad',
+    'hitscan_floor_edge_length_squared_': '028e9406602f789465e765ffef4f2c06d6f11bb9bd711526603ae4bcee0bb5e1',
+    'hitscan_floor_slope_dividend_': '51d517646b26abab64f21dc03b1911d34f5451c63183c1a298f61af5eec7ee25',
+    'hitscan_plane_denominator_is_zero_': 'fd6a4f1f656dc6a514f9901632be55ce1a16ca34f76a226e4aee8046d6f42dea',
+    'hitscan_project_ceiling_origin_': '644a9a941cf2f86728181d18ec3b32ea26e0d3d212669431bde01b751423f9b8',
+    'hitscan_project_floor_origin_': 'c9e8fa8ff73cab19ec89af1b05bede6e5625b0a9d0a9866ad8410b6557aee85c',
+    'hitscan_slope_projection_inputs_': '721feb307b58e1c8f599392e94b1bfe5c406088673d86852cc72a0d296698d19',
+    'hitscan_publish_ceiling_hit_': '58f6a13555bed7d8b976315dbc9315bff7ffd9cd3e59ad7bbccdae224e17d839',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'hitscan_floor_edge_length_squared_': {18: ('_wall', False, 0)},
+})
+hitscan_plane_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 65, 4, 9, False, [1, 2], [2, 1], 0, '_wall'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'hitscan_floor_is_sloped_',
+    'hitscan_floor_edge_length_squared_',
+    'hitscan_floor_slope_dividend_',
+    'hitscan_plane_denominator_is_zero_',
+    'hitscan_project_ceiling_origin_',
+    'hitscan_project_floor_origin_',
+    'hitscan_slope_projection_inputs_',
+    'hitscan_publish_ceiling_hit_',
+), hitscan_plane_records))
 
 
 if __name__ == '__main__':

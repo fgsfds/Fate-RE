@@ -3656,6 +3656,32 @@ OBJECT_NAMES.update(dict.fromkeys((
     'hitscan_entry_ceiling_edge_origin_and_scale_',
 ), 'hitsent'))
 OBJECT_NAMES.update(dict.fromkeys((
+    'hitscan_floor_first_edge_',
+    'hitscan_floor_length_absolute_',
+    'hitscan_floor_root_length_',
+    'hitscan_floor_edge_load_dx_',
+    'hitscan_floor_edge_store_dx_scale_dy_',
+    'hitscan_floor_ray_components_',
+    'hitscan_floor_edge_origin_and_scale_',
+), 'hitsent'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'hitscan_plane_5126e_',
+    'hitscan_plane_51278_',
+    'hitscan_plane_5127f_',
+    'hitscan_plane_512a5_',
+    'hitscan_plane_51306_',
+    'hitscan_plane_51092_',
+    'hitscan_plane_51368_',
+    'hitscan_plane_510a2_',
+    'hitscan_plane_51378_',
+    'hitscan_plane_510b5_',
+    'hitscan_plane_5138b_',
+    'hitscan_plane_5138f_',
+    'hitscan_plane_5139c_',
+    'hitscan_plane_513a2_',
+    'hitscan_plane_51225_',
+), 'hitplane'))
+OBJECT_NAMES.update(dict.fromkeys((
     'neartag_sprite_scan_high_tag_mode_',
     'neartag_sprite_scan_high_tag_mode_zero_extend_',
 ), 'ntagwall'))

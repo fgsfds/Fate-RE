@@ -157,26 +157,11 @@ section .hitscan_51083 align=1 vstart=0x51083 follows=.hitscan_5106e
     add eax, esi
     adc edx, ebx
     shrd eax, edx, 0xf
-    mov edx, dword [esp + 0x34]
-    sub edx, eax
-    mov dword [esp + 0x3c], edx
+
+section .hitscan_5109c align=1 vstart=0x5109c follows=.hitscan_51083
     je near hitscan_branch_2ab
-    mov eax, dword [esp + 0x40]
-    mov edx, dword [esp]
-    mov eax, dword [eax + 4]
-    sub eax, edx
-    shl eax, 8
-    mov dword [esp + 0x34], eax
-    mov eax, dword [esp + 0x58]
-    mov edi, dword [esp + 8]
-    mov ebx, dword [eax]
-    mov esi, dword [eax + 4]
-    sub edi, ebx
-    mov ebx, dword [esp + 4]
-    mov eax, dword [esp + 0x54]
-    sub ebx, esi
-    mov esi, ecx
-    mov ecx, dword [esp + 0x34]
+
+section .hitscan_510d4 align=1 vstart=0x510d4 follows=.hitscan_5109c
     imul ebx
     xchg esi, eax
     mov ebx, edx
@@ -295,54 +280,17 @@ section .hitscan_51083 align=1 vstart=0x51083 follows=.hitscan_5106e
     call inside
     test eax, eax
     je short hitscan_branch_359
-    mov edx, dword [esp + 0x9c]
-    mov eax, dword [esp + 0x74]
-    mov word [edx], ax
-    mov eax, dword [esp + 0xa0]
-    mov word [eax], 0xffff
-    mov eax, dword [esp + 0xa4]
-    mov edx, dword [esp + 0xa8]
-    mov word [eax], 0xffff
-    mov eax, dword [esp + 0x6c]
-    mov dword [edx], eax
-    mov eax, dword [esp + 0xac]
-    mov edx, dword [esp + 0xb0]
-    mov dword [eax], ebp
-    mov eax, dword [esp + 0x5c]
-    mov dword [edx], eax
-    mov eax, dword [esp + 0x40]
-    mov ax, word [eax + 0xe]
-    xor ah, ah
-    and al, 2
+
+section .hitscan_5127a align=1 vstart=0x5127a follows=.hitscan_510d4
     mov edi, 0x3fffffff
-    cwde
-    mov dword [esp + 0x6c], edi
-    test eax, eax
+
+section .hitscan_51286 align=1 vstart=0x51286 follows=.hitscan_5127a
     je near hitscan_branch_518
-    mov eax, dword [esp + 0x40]
-    movsx eax, word [eax]
-    mov edx, wall
-    shl eax, 5
-    add edx, eax
-    movsx eax, word [edx + 8]
-    mov dword [esp + 0x58], edx
-    shl eax, 5
-    mov ebx, dword [esp + 0x58]
-    add eax, wall
-    mov ecx, dword [ebx]
-    mov edx, dword [eax]
-    sub edx, ecx
-    mov dword [esp + 0x54], edx
-    imul edx, edx
-    mov esi, dword [ebx + 4]
-    mov eax, dword [eax + 4]
-    sub eax, esi
-    mov dword [esp + 0x50], eax
-    imul eax, eax
-    add eax, edx
-    test eax, eax
+
+section .hitscan_512d1 align=1 vstart=0x512d1 follows=.hitscan_51286
     jns short hitscan_branch_3c0
-    neg eax
+
+section .hitscan_512d5 align=1 vstart=0x512d5 follows=.hitscan_512d1
     bsr ecx, eax
     cmp cl, 0xb
     jge short hitscan_branch_3d2
@@ -354,32 +302,20 @@ section .hitscan_51083 align=1 vstart=0x51083 follows=.hitscan_5106e
     movzx eax, word [nosplit eax*2 + sqrtable]
     sar cl, 1
     shl eax, cl
-    sar eax, 0xa
-    test eax, eax
+
+section .hitscan_51300 align=1 vstart=0x51300 follows=.hitscan_512d5
     je near hitscan_branch_108f
-    mov edx, dword [esp + 0x40]
-    mov dx, word [edx + 0x1a]
-    mov ebx, eax
-    movsx eax, dx
-    mov edx, eax
-    sar edx, 0x11
-    shl eax, 0xf
+
+section .hitscan_5131b align=1 vstart=0x5131b follows=.hitscan_51300
     idiv ebx
-    mov edx, dword [esp + 0x54]
+
+section .hitscan_51321 align=1 vstart=0x51321 follows=.hitscan_5131b
     imul edx, eax
-    mov dword [esp + 0x54], edx
-    mov edx, dword [esp + 0x50]
-    imul edx, eax
-    mov edi, dword [esp + 0x90]
-    mov ebx, dword [esp + 0x94]
-    mov eax, dword [esp + 0x98]
+
+section .hitscan_51344 align=1 vstart=0x51344 follows=.hitscan_51321
     mov ecx, edx
-    shl eax, 8
-    neg ecx
-    mov dword [esp + 0x34], eax
-    mov esi, ecx
-    mov eax, dword [esp + 0x54]
-    mov dword [esp + 0x50], edx
+
+section .hitscan_51359 align=1 vstart=0x51359 follows=.hitscan_51344
     imul ebx
     xchg esi, eax
     mov ebx, edx
@@ -387,26 +323,19 @@ section .hitscan_51083 align=1 vstart=0x51083 follows=.hitscan_5106e
     add eax, esi
     adc edx, ebx
     shrd eax, edx, 0xf
-    mov edx, dword [esp + 0x34]
-    sub edx, eax
-    mov dword [esp + 0x3c], edx
+
+section .hitscan_51372 align=1 vstart=0x51372 follows=.hitscan_51359
     je near hitscan_branch_587
-    mov eax, dword [esp + 0x40]
-    mov edi, dword [esp]
-    mov eax, dword [eax + 8]
-    sub eax, edi
-    shl eax, 8
-    mov dword [esp + 0x34], eax
-    mov eax, dword [esp + 0x58]
-    mov ebx, dword [esp + 4]
+
+section .hitscan_51393 align=1 vstart=0x51393 follows=.hitscan_51372
     mov edi, dword [esp + 8]
     mov edx, dword [eax]
     mov esi, dword [eax + 4]
-    mov eax, dword [esp + 0x54]
+
+section .hitscan_513a0 align=1 vstart=0x513a0 follows=.hitscan_51393
     sub edi, edx
-    sub ebx, esi
-    mov esi, ecx
-    mov ecx, dword [esp + 0x34]
+
+section .hitscan_513aa align=1 vstart=0x513aa follows=.hitscan_513a0
     imul ebx
     xchg esi, eax
     mov ebx, edx

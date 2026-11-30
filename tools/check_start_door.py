@@ -24,7 +24,6 @@ from verify_assembly_suite import (
 )
 from verify_c_leaf import (
     bind_leaf_details, verify_leaf_relocations, DATA_OFFSETS, FUNCTION_ADDRESSES,
-    HITSCAN_ENTRY_SYMBOLS, LEAVES,
 )
 
 DOOR = 0x2840a0+44*44
@@ -80,10 +79,12 @@ def check(exe, objects, binaries, inventory, archive, rand_object, map_path, art
                 offset, group_size = GROUP_SLICES[name]
                 assert len(assembly) == group_size
                 hitscan[address-base:address-base+size] = assembly[offset:offset+size]
-            obj = (objects/'hitsent.obj').read_bytes()
-            for symbol in HITSCAN_ENTRY_SYMBOLS:
-                raw_offset, size = LEAVES[symbol]
-                address = raw_offset - 0x25600
+            for row in inventory['spans']:
+                address = int(row['loaded_address'], 16)
+                if not base <= address < base + len(hitscan):
+                    continue
+                symbol, size = row['symbol'], row['bytes']
+                obj = (objects/row['object']).read_bytes()
                 code, refs = bind_leaf_details(obj, symbol, DATA_OFFSETS, address=address,
                                                functions=FUNCTION_ADDRESSES)
                 assert len(code) == size

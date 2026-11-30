@@ -272,3 +272,4 @@ check_neartag_wall_hit --exe {exe} --output {build}/neartag_wall_hit-behavior.js
 check_neartag_sprite_gates --exe {exe} --output {build}/neartag_sprite_gates-behavior.json | ntagsprt ntagwall
 check_neartag_sprite_hit --exe {exe} --output {build}/neartag_sprite_hit-behavior.json | ntagshit ntagwhit
 check_hitscan_entry --exe {exe} --output {build}/hitscan-entry-behavior.json | hitsent
+check_hitscan_floor --exe {exe} --output {build}/hitscan-floor-behavior.json | hitplane hitsent
