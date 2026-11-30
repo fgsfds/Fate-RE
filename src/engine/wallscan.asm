@@ -1,6 +1,5 @@
 ; Render clipped, textured columns for an opaque wall span.
 BITS 32
-ORG 0x48586
 
 picsiz equ 0x1e5fe0
 pow2long equ 0x14031
@@ -55,74 +54,113 @@ prevlineasm1 equ 0x74320
 vlineasm4 equ 0x74510
 faketimerhandler equ 0x31ec4
 
-wallscan_:
-    push esi
-    push edi
+; The remaining instructions retain their original virtual addresses.
+wall_branch_0a6 equ 0x4862c
+wall_branch_0c7 equ 0x4864d
+wall_branch_0dd equ 0x48663
+wall_branch_132 equ 0x486b8
+wall_branch_140 equ 0x486c6
+wall_branch_152 equ 0x486d8
+wall_branch_18c equ 0x48712
+wall_branch_1d5 equ 0x4875b
+wall_branch_1f1 equ 0x48777
+wall_branch_1f9 equ 0x4877f
+wall_branch_21f equ 0x487a5
+wall_branch_23b equ 0x487c1
+wall_branch_246 equ 0x487cc
+wall_branch_25a equ 0x487e0
+wall_branch_275 equ 0x487fb
+wall_branch_277 equ 0x487fd
+wall_branch_29a equ 0x48820
+wall_branch_29c equ 0x48822
+wall_branch_311 equ 0x48897
+wall_branch_31b equ 0x488a1
+wall_branch_335 equ 0x488bb
+wall_branch_33f equ 0x488c5
+wall_branch_3c1 equ 0x48947
+wall_branch_3d8 equ 0x4895e
+wall_branch_3f6 equ 0x4897c
+wall_branch_409 equ 0x4898f
+wall_branch_426 equ 0x489ac
+wall_branch_428 equ 0x489ae
+wall_branch_44b equ 0x489d1
+wall_branch_44d equ 0x489d3
+wall_branch_471 equ 0x489f7
+wall_branch_4a7 equ 0x48a2d
+wall_branch_4a9 equ 0x48a2f
+wall_branch_4b7 equ 0x48a3d
+wall_branch_4bd equ 0x48a43
+wall_branch_517 equ 0x48a9d
+wall_branch_51e equ 0x48aa4
+wall_branch_5d0 equ 0x48b56
+wall_branch_646 equ 0x48bcc
+wall_branch_654 equ 0x48bda
+wall_branch_661 equ 0x48be7
+wall_branch_674 equ 0x48bfa
+wall_branch_682 equ 0x48c08
+wall_branch_694 equ 0x48c1a
+wall_branch_696 equ 0x48c1c
+wall_branch_6a4 equ 0x48c2a
+wall_branch_6b8 equ 0x48c3e
+wall_branch_6c6 equ 0x48c4c
+wall_branch_6da equ 0x48c60
+wall_branch_719 equ 0x48c9f
+wall_branch_75e equ 0x48ce4
+wall_branch_7a1 equ 0x48d27
+wall_branch_7ec equ 0x48d72
+wall_branch_829 equ 0x48daf
+wall_branch_867 equ 0x48ded
+wall_branch_8a7 equ 0x48e2d
+wall_branch_8e7 equ 0x48e6d
+wall_branch_906 equ 0x48e8c
+wall_branch_94a equ 0x48ed0
+wall_branch_97c equ 0x48f02
+wall_branch_9ae equ 0x48f34
+wall_branch_9db equ 0x48f61
+wall_branch_9e0 equ 0x48f66
+wall_branch_9fc equ 0x48f82
+wall_branch_a17 equ 0x48f9d
+wall_branch_a32 equ 0x48fb8
+wall_branch_a34 equ 0x48fba
+wall_branch_a57 equ 0x48fdd
+wall_branch_a59 equ 0x48fdf
+wall_branch_ad6 equ 0x4905c
+wall_branch_ae0 equ 0x49066
+wall_branch_afa equ 0x49080
+wall_branch_b04 equ 0x4908a
+wall_branch_b8c equ 0x49112
+wall_branch_ba3 equ 0x49129
+wall_branch_bd2 equ 0x49158
+wall_branch_be7 equ 0x4916d
+wall_branch_bfc equ 0x49182
+wall_branch_c01 equ 0x49187
+
+section .wall_48588 align=1 vstart=0x48588 follows=.text
     push ebp
-    sub esp, 0x64
-    mov esi, eax
-    mov dword [esp + 0x28], edx
-    mov dword [esp + 0x3c], ebx
-    mov dword [esp + 0x40], ecx
-    movsx eax, word [globalpicnum]
-    movsx edx, word [nosplit eax*2 + tilesizx]
-    movsx eax, word [nosplit eax*2 + tilesizy]
-    mov dword [esp + 0x4c], eax
-    mov ax, word [globalpicnum]
-    cwde
-    mov dword [esp + 0x54], edx
-    mov ebx, eax
-    cmp byte [eax + walock], 0xc8
-    jae short .branch_04c
-    mov byte [eax + walock], 0xc7
 
-.branch_04c:
-    shr eax, 3
-    and ebx, 7
-    mov dl, byte [eax + gotpic]
-    mov bl, byte [ebx + pow2char]
-    or dl, bl
-    mov byte [eax + gotpic], dl
-    cmp dword [esp + 0x54], 0
-    jle near .branch_c01
-    cmp dword [esp + 0x4c], 0
-    jle near .branch_c01
-    mov eax, esi
-    mov ecx, dword [esp + 0x3c]
-    add eax, eax
-    add eax, ecx
-    mov edi, dword [engine_286af4]
-    movsx eax, word [eax]
-    cmp eax, edi
-    jle short .branch_0a6
-    mov eax, dword [esp + 0x28]
-    add eax, eax
-    add eax, ecx
-    movsx eax, word [eax]
-    cmp eax, edi
-    jg near .branch_c01
+section .wall_485f1 align=1 vstart=0x485f1 follows=.wall_48588
+    jle near wall_branch_c01
 
-.branch_0a6:
-    mov ebx, dword [esp + 0x40]
-    lea eax, [esi + esi]
-    add eax, ebx
-    cmp word [eax], 0
-    jge short .branch_0c7
-    mov eax, dword [esp + 0x28]
-    add eax, eax
-    add eax, ebx
-    cmp word [eax], 0
-    jl near .branch_c01
+section .wall_485fc align=1 vstart=0x485fc follows=.wall_485f1
+    jle near wall_branch_c01
 
-.branch_0c7:
-    movsx eax, word [globalpicnum]
-    cmp dword [eax*4 + waloff], 0
-    jne short .branch_0dd
-    call loadtile
+section .wall_48617 align=1 vstart=0x48617 follows=.wall_485fc
+    jle short wall_branch_0a6
 
-.branch_0dd:
-    cmp byte [chainstat], 0
-    je short .branch_140
+section .wall_48626 align=1 vstart=0x48626 follows=.wall_48617
+    jg near wall_branch_c01
+
+section .wall_48639 align=1 vstart=0x48639 follows=.wall_48626
+    jge short wall_branch_0c7
+
+section .wall_48647 align=1 vstart=0x48647 follows=.wall_48639
+    jl near wall_branch_c01
+
+section .wall_4865c align=1 vstart=0x4865c follows=.wall_48647
+    jne short wall_branch_0dd
+
+section .wall_4866a align=1 vstart=0x4866a follows=.wall_4865c
+    je short wall_branch_140
     mov eax, dword [viewoffset]
     add eax, esi
     and eax, 3
@@ -135,141 +173,87 @@ wallscan_:
     mov dword [esp + 0x44], edx
     sub eax, esi
     mov dword [esp + 0x24], ebx
-    cmp eax, edx
-    jge short .branch_132
-    mov eax, dword [esp + 0x28]
-    add eax, dword [viewoffset]
-    inc eax
-    and eax, 3
-    mov al, byte [eax + pow2char]
-    mov byte [esp + 0x5c], al
 
-.branch_132:
-    xor eax, eax
-    mov edx, 0x3c5
+section .wall_4869e align=1 vstart=0x4869e follows=.wall_4866a
+    jge short wall_branch_132
+
+section .wall_486bf align=1 vstart=0x486bf follows=.wall_4869e
     mov al, byte [esp + 0x60]
     out dx, al
-    jmp short .branch_152
+    jmp short wall_branch_152
 
-.branch_140:
-    mov ebp, 1
-    mov eax, 3
-    mov dword [esp + 0x44], ebp
-    mov dword [esp + 0x24], eax
+section .wall_48709 align=1 vstart=0x48709 follows=.wall_486bf
+    je short wall_branch_18c
 
-.branch_152:
-    movsx eax, word [globalpicnum]
-    mov al, byte [eax + picsiz]
-    mov dword [esp + 0x20], esi
-    and al, 0xf
-    and eax, 0xff
-    mov esi, dword [esp + 0x54]
-    mov eax, dword [eax*4 + pow2long]
-    cmp eax, esi
-    sete al
-    and eax, 0xff
-    mov dword [esp + 0x38], eax
-    je short .branch_18c
-    lea edi, [esi - 1]
-    mov dword [esp + 0x54], edi
+section .wall_48740 align=1 vstart=0x48740 follows=.wall_48709
+    je short wall_branch_1d5
 
-.branch_18c:
-    movsx eax, word [globalpicnum]
-    mov al, byte [eax + picsiz]
-    and eax, 0xff
-    sar eax, 4
-    mov ebp, dword [esp + 0x4c]
-    mov eax, dword [eax*4 + pow2long]
-    cmp eax, ebp
-    sete al
-    and eax, 0xff
-    mov dword [esp + 0x34], eax
-    je short .branch_1d5
-    movsx eax, word [globalpicnum]
-    mov al, byte [eax + picsiz]
-    and eax, 0xff
-    sar eax, 4
-    mov dword [esp + 0x4c], eax
-
-.branch_1d5:
+section .wall_4875b align=1 vstart=0x4875b follows=.wall_48740
     mov eax, dword [globalpal]
     mov eax, dword [eax*4 + palookup]
     mov dword [esp + 0x2c], eax
     movsx eax, word [engine_289146]
     call setupvlineasm
-
-.branch_1f1:
     mov eax, dword [esp + 0x20]
     mov dword [esp + 0x50], eax
 
-.branch_1f9:
-    mov eax, dword [esp + 0x50]
+section .wall_48783 align=1 vstart=0x48783 follows=.wall_4875b
     mov dx, word [nosplit eax*2 + engine_19e6e0]
     cmp dx, word [nosplit eax*2 + engine_1a7ce0]
-    jle short .branch_21f
+    jle short wall_branch_21f
     cmp eax, dword [esp + 0x28]
-    jg short .branch_21f
-    mov eax, dword [esp + 0x44]
-    add dword [esp + 0x50], eax
-    jmp short .branch_1f9
+    jg short wall_branch_21f
 
-.branch_21f:
-    cmp byte [chainstat], 0
-    je short .branch_246
-    mov eax, dword [esp + 0x50]
-    add eax, dword [viewoffset]
-    mov edx, dword [chainplace]
-    sar eax, 2
+section .wall_487a3 align=1 vstart=0x487a3 follows=.wall_48783
+    jmp short wall_branch_1f9
 
-.branch_23b:
-    add edx, eax
-    mov dword [esp + 0x48], edx
-    jmp near .branch_3d8
+section .wall_487ac align=1 vstart=0x487ac follows=.wall_487a3
+    je short wall_branch_246
 
-.branch_246:
-    mov eax, dword [esp + 0x50]
+section .wall_487c7 align=1 vstart=0x487c7 follows=.wall_487ac
+    jmp near wall_branch_3d8
+
+section .wall_487d0 align=1 vstart=0x487d0 follows=.wall_487c7
     mov ebx, dword [frameplace]
     mov edx, dword [viewoffset]
     add eax, ebx
-    jmp short .branch_23b
-
-.branch_25a:
+    jmp short wall_branch_23b
     mov ebx, dword [esp + 0x3c]
-    add eax, eax
+
+section .wall_487e6 align=1 vstart=0x487e6 follows=.wall_487d0
     add ebx, eax
     mov si, word [eax + engine_19e6e0]
     mov dx, word [ebx]
     cmp dx, si
-    jle short .branch_275
-    mov eax, edx
-    jmp short .branch_277
+    jle short wall_branch_275
 
-.branch_275:
-    mov eax, esi
+section .wall_487f9 align=1 vstart=0x487f9 follows=.wall_487e6
+    jmp short wall_branch_277
 
-.branch_277:
+section .wall_487fd align=1 vstart=0x487fd follows=.wall_487f9
     cwde
     mov dword [esp], eax
-    mov eax, dword [esp + 0x50]
+
+section .wall_48805 align=1 vstart=0x48805 follows=.wall_487fd
     mov ebx, dword [esp + 0x40]
-    add eax, eax
+
+section .wall_4880b align=1 vstart=0x4880b follows=.wall_48805
     add ebx, eax
     mov di, word [eax + engine_1a7ce0]
     mov dx, word [ebx]
     cmp dx, di
-    jge short .branch_29a
-    mov eax, edx
-    jmp short .branch_29c
+    jge short wall_branch_29a
 
-.branch_29a:
-    mov eax, edi
+section .wall_4881e align=1 vstart=0x4881e follows=.wall_4880b
+    jmp short wall_branch_29c
 
-.branch_29c:
+section .wall_48822 align=1 vstart=0x48822 follows=.wall_4881e
     cwde
-    mov ebp, dword [esp]
+
+section .wall_48826 align=1 vstart=0x48826 follows=.wall_48822
     mov dword [esp + 0x10], eax
     cmp eax, ebp
-    jle near .branch_3c1
+    jle near wall_branch_3c1
     mov esi, dword [esp + 0x50]
     mov eax, dword [esp + 0x74]
     mov ebx, dword [globvis]
@@ -277,48 +261,38 @@ wallscan_:
     mov ecx, dword [globalshade]
     imul ebx
     shrd eax, edx, 0x10
-    mov edx, ecx
-    call getpalookup
-    mov edx, dword [esp + 0x2c]
-    shl eax, 8
-    add edx, eax
-    mov eax, dword [esp + 0x78]
-    mov dword [engine_199010], edx
+
+section .wall_48869 align=1 vstart=0x48869 follows=.wall_48826
     mov edx, dword [globalxpanning]
     mov eax, dword [eax + esi*4]
     add eax, edx
     mov ebx, dword [esp + 0x54]
     mov dword [engine_199040], eax
     cmp eax, ebx
-    jl short .branch_31b
-    cmp dword [esp + 0x38], 0
-    jne short .branch_311
-    mov edx, eax
-    sar edx, 0x1f
-    idiv ebx
-    mov dword [engine_199040], edx
-    jmp short .branch_31b
+    jl short wall_branch_31b
 
-.branch_311:
+section .wall_48886 align=1 vstart=0x48886 follows=.wall_48869
+    jne short wall_branch_311
+
+section .wall_4888d align=1 vstart=0x4888d follows=.wall_48886
+    idiv ebx
+
+section .wall_48895 align=1 vstart=0x48895 follows=.wall_4888d
+    jmp short wall_branch_31b
     mov esi, eax
     and esi, ebx
     mov dword [engine_199040], esi
 
-.branch_31b:
-    cmp dword [esp + 0x34], 0
-    jne short .branch_335
+section .wall_488a6 align=1 vstart=0x488a6 follows=.wall_48895
+    jne short wall_branch_335
     mov edx, dword [esp + 0x4c]
-    mov eax, dword [engine_199040]
+
+section .wall_488b1 align=1 vstart=0x488b1 follows=.wall_488a6
     imul eax, edx
     mov dword [engine_199040], eax
-    jmp short .branch_33f
+    jmp short wall_branch_33f
 
-.branch_335:
-    mov cl, byte [esp + 0x4c]
-    shl dword [engine_199040], cl
-
-.branch_33f:
-    mov eax, dword [esp + 0x50]
+section .wall_488c9 align=1 vstart=0x488c9 follows=.wall_488b1
     mov ebx, dword [esp + 0x74]
     shl eax, 2
     add eax, ebx
@@ -327,7 +301,8 @@ wallscan_:
     imul eax, ecx
     mov esi, dword [globalhoriz]
     mov dword [engine_199020], eax
-    mov eax, dword [esp]
+
+section .wall_488eb align=1 vstart=0x488eb follows=.wall_488c9
     sub eax, esi
     mov edi, dword [engine_199020]
     inc eax
@@ -339,7 +314,8 @@ wallscan_:
     add eax, edx
     movsx edx, word [globalpicnum]
     mov dword [engine_199030], eax
-    mov eax, dword [esp]
+
+section .wall_4891c align=1 vstart=0x4891c follows=.wall_488eb
     mov ebx, dword [edx*4 + waloff]
     mov edx, dword [engine_199030]
     mov ebp, dword [eax*4 + row_offset]
@@ -351,119 +327,83 @@ wallscan_:
     add edi, ebp
     call vlineasm1
 
-.branch_3c1:
-    mov eax, dword [esp + 0x44]
-    mov edx, dword [esp + 0x50]
-    mov ebx, dword [esp + 0x48]
-    add edx, eax
-    inc ebx
-    mov dword [esp + 0x50], edx
-    mov dword [esp + 0x48], ebx
+section .wall_48966 align=1 vstart=0x48966 follows=.wall_4891c
+    jg near wall_branch_9fc
 
-.branch_3d8:
-    mov eax, dword [esp + 0x50]
-    cmp eax, dword [esp + 0x28]
-    jg near .branch_9fc
-    test byte [esp + 0x50], 3
-    jne near .branch_25a
-    jmp near .branch_9fc
+section .wall_48971 align=1 vstart=0x48971 follows=.wall_48966
+    jne near wall_branch_25a
+    jmp near wall_branch_9fc
 
-.branch_3f6:
-    xor bl, bl
+section .wall_4897e align=1 vstart=0x4897e follows=.wall_48971
     lea edi, [esi + ecx]
     mov byte [esp + 0x58], bl
     mov ebx, 3
-    jmp near .branch_51e
+    jmp near wall_branch_51e
 
-.branch_409:
-    mov ebp, dword [esp + 0x3c]
+section .wall_48993 align=1 vstart=0x48993 follows=.wall_4897e
     lea eax, [edi + edi]
     add ebp, eax
     mov cx, word [eax + engine_19e6e0]
     mov dx, word [ebp]
     cmp dx, cx
-    jle short .branch_426
-    mov eax, edx
-    jmp short .branch_428
+    jle short wall_branch_426
 
-.branch_426:
-    mov eax, ecx
+section .wall_489aa align=1 vstart=0x489aa follows=.wall_48993
+    jmp short wall_branch_428
 
-.branch_428:
+section .wall_489ae align=1 vstart=0x489ae follows=.wall_489aa
     movsx ebp, ax
     lea eax, [edi + edi]
     mov dword [esp + ebx*4], ebp
-    mov ebp, dword [esp + 0x40]
+
+section .wall_489bb align=1 vstart=0x489bb follows=.wall_489ae
     add ebp, eax
     mov si, word [eax + engine_1a7ce0]
     mov dx, word [ebp]
     cmp dx, si
-    jge short .branch_44b
-    mov eax, edx
-    jmp short .branch_44d
+    jge short wall_branch_44b
 
-.branch_44b:
-    mov eax, esi
+section .wall_489cf align=1 vstart=0x489cf follows=.wall_489bb
+    jmp short wall_branch_44d
 
-.branch_44d:
+section .wall_489d3 align=1 vstart=0x489d3 follows=.wall_489cf
     movsx ebp, ax
     dec ebp
     mov edx, dword [esp + ebx*4]
     mov dword [esp + ebx*4 + 0x10], ebp
-    cmp ebp, edx
-    jge short .branch_471
+
+section .wall_489e0 align=1 vstart=0x489e0 follows=.wall_489d3
+    jge short wall_branch_471
     mov dh, byte [esp + 0x58]
     mov al, byte [ebx + pow2char]
     add dh, al
     mov byte [esp + 0x58], dh
-    jmp near .branch_517
-
-.branch_471:
+    jmp near wall_branch_517
     mov ebp, edi
-    mov ecx, dword [esp + 0x78]
-    shl ebp, 2
-    add ebp, ecx
-    mov esi, dword [globalxpanning]
-    mov ebp, dword [ebp]
-    mov eax, dword [esp + 0x54]
-    add ebp, esi
-    cmp ebp, eax
-    jl short .branch_4a9
-    cmp dword [esp + 0x38], 0
-    jne short .branch_4a7
-    mov esi, dword [esp + 0x54]
-    mov edx, ebp
-    mov eax, ebp
-    sar edx, 0x1f
+
+section .wall_48a13 align=1 vstart=0x48a13 follows=.wall_489e0
+    jl short wall_branch_4a9
+
+section .wall_48a1a align=1 vstart=0x48a1a follows=.wall_48a13
+    jne short wall_branch_4a7
+
+section .wall_48a27 align=1 vstart=0x48a27 follows=.wall_48a1a
     idiv esi
-    mov ebp, edx
-    jmp short .branch_4a9
 
-.branch_4a7:
-    and ebp, eax
+section .wall_48a2b align=1 vstart=0x48a2b follows=.wall_48a27
+    jmp short wall_branch_4a9
 
-.branch_4a9:
-    cmp dword [esp + 0x34], 0
-    jne short .branch_4b7
-    imul ebp, dword [esp + 0x4c]
-    jmp short .branch_4bd
+section .wall_48a34 align=1 vstart=0x48a34 follows=.wall_48a2b
+    jne short wall_branch_4b7
 
-.branch_4b7:
-    mov cl, byte [esp + 0x4c]
-    shl ebp, cl
+section .wall_48a3b align=1 vstart=0x48a3b follows=.wall_48a34
+    jmp short wall_branch_4bd
 
-.branch_4bd:
-    movsx eax, word [globalpicnum]
-    mov ecx, dword [eax*4 + waloff]
-    add ebp, ecx
+section .wall_48a53 align=1 vstart=0x48a53 follows=.wall_48a3b
     mov dword [ebx*4 + engine_199040], ebp
     mov ebp, edi
-    mov esi, dword [esp + 0x74]
-    shl ebp, 2
-    add ebp, esi
-    mov edx, dword [globalyscale]
-    mov ebp, dword [ebp]
-    imul ebp, edx
+
+section .wall_48a71 align=1 vstart=0x48a71 follows=.wall_48a53
     mov ecx, dword [globalhoriz]
     mov dword [ebx*4 + engine_199020], ebp
     mov ebp, dword [esp + ebx*4]
@@ -471,182 +411,148 @@ wallscan_:
     mov esi, dword [ebx*4 + engine_199020]
     inc ebp
     imul ebp, esi
-    mov edx, dword [globalzd]
-    add ebp, edx
+
+section .wall_48a96 align=1 vstart=0x48a96 follows=.wall_48a71
     mov dword [ebx*4 + engine_199030], ebp
 
-.branch_517:
-    mov ecx, dword [esp + 0x44]
+section .wall_48aa1 align=1 vstart=0x48aa1 follows=.wall_48a96
     dec ebx
     sub edi, ecx
-
-.branch_51e:
     test ebx, ebx
-    jge near .branch_409
-    xor eax, eax
+    jge near wall_branch_409
+
+section .wall_48aae align=1 vstart=0x48aae follows=.wall_48aa1
     mov al, byte [esp + 0x58]
     cmp eax, 0xf
-    je near .branch_9e0
-    mov eax, dword [esp + 0x50]
+    je near wall_branch_9e0
+
+section .wall_48abf align=1 vstart=0x48abf follows=.wall_48aae
     mov edx, dword [esp + 0x74]
     shl eax, 2
     add eax, edx
-    mov ebx, dword [globvis]
-    mov eax, dword [eax]
-    mov ecx, dword [globalshade]
+
+section .wall_48ad6 align=1 vstart=0x48ad6 follows=.wall_48abf
     imul ebx
     shrd eax, edx, 0x10
-    mov edx, ecx
-    call getpalookup
-    mov edx, dword [esp + 0x2c]
-    shl eax, 8
+
+section .wall_48aea align=1 vstart=0x48aea follows=.wall_48ad6
     mov esi, dword [esp + 0x24]
-    add edx, eax
-    mov eax, dword [esp + 0x50]
+
+section .wall_48af4 align=1 vstart=0x48af4 follows=.wall_48aea
     add eax, esi
     mov edi, dword [esp + 0x74]
     shl eax, 2
     add eax, edi
     mov dword [engine_199010], edx
-    mov ebx, dword [globvis]
-    mov eax, dword [eax]
-    mov ecx, dword [globalshade]
+
+section .wall_48b13 align=1 vstart=0x48b13 follows=.wall_48af4
     imul ebx
     shrd eax, edx, 0x10
-    mov edx, ecx
-    call getpalookup
-    mov edx, dword [esp + 0x2c]
-    shl eax, 8
-    add edx, eax
-    mov eax, dword [engine_199010]
-    mov dword [engine_19901c], edx
-    cmp eax, edx
-    jne short .branch_5d0
+
+section .wall_48b36 align=1 vstart=0x48b36 follows=.wall_48b13
+    jne short wall_branch_5d0
     mov al, byte [esp + 0x58]
     and al, 9
-    and eax, 0xff
-    jne short .branch_5d0
-    mov eax, dword [engine_199010]
-    mov dword [engine_199014], eax
-    mov dword [engine_199018], eax
-    jmp short .branch_646
 
-.branch_5d0:
-    mov eax, dword [esp + 0x50]
+section .wall_48b43 align=1 vstart=0x48b43 follows=.wall_48b36
+    jne short wall_branch_5d0
+
+section .wall_48b54 align=1 vstart=0x48b54 follows=.wall_48b43
+    jmp short wall_branch_646
+
+section .wall_48b5a align=1 vstart=0x48b5a follows=.wall_48b54
     add eax, dword [esp + 0x44]
-    mov esi, dword [esp + 0x74]
+
+section .wall_48b62 align=1 vstart=0x48b62 follows=.wall_48b5a
     shl eax, 2
     add eax, esi
-    mov ebx, dword [globvis]
-    mov eax, dword [eax]
-    mov ecx, dword [globalshade]
+
+section .wall_48b75 align=1 vstart=0x48b75 follows=.wall_48b62
     imul ebx
     shrd eax, edx, 0x10
-    mov edx, ecx
-    call getpalookup
-    mov edx, dword [esp + 0x2c]
-    shl eax, 8
-    add edx, eax
+
+section .wall_48b8b align=1 vstart=0x48b8b follows=.wall_48b75
     mov eax, dword [esp + 0x44]
     mov edi, dword [esp + 0x50]
-    add eax, eax
+
+section .wall_48b95 align=1 vstart=0x48b95 follows=.wall_48b8b
     add eax, edi
     shl eax, 2
     add eax, esi
     mov dword [engine_199014], edx
-    mov ebx, dword [globvis]
-    mov eax, dword [eax]
-    mov ecx, dword [globalshade]
+
+section .wall_48bb0 align=1 vstart=0x48bb0 follows=.wall_48b95
     imul ebx
     shrd eax, edx, 0x10
-    mov edx, ecx
-    call getpalookup
-    mov edx, dword [esp + 0x2c]
-    shl eax, 8
-    add edx, eax
-    mov dword [engine_199018], edx
 
-.branch_646:
+section .wall_48bcc align=1 vstart=0x48bcc follows=.wall_48bb0
     mov eax, dword [esp + 8]
-    mov edx, dword [esp + 0xc]
-    cmp eax, edx
-    jle short .branch_654
-    mov edx, eax
 
-.branch_654:
-    mov eax, dword [esp]
+section .wall_48bd6 align=1 vstart=0x48bd6 follows=.wall_48bcc
+    jle short wall_branch_654
+
+section .wall_48bdd align=1 vstart=0x48bdd follows=.wall_48bd6
     mov ebx, dword [esp + 4]
     cmp eax, ebx
-    jg short .branch_661
-    mov eax, ebx
+    jg short wall_branch_661
 
-.branch_661:
-    cmp eax, edx
-    jle short .branch_674
-    mov eax, dword [esp]
+section .wall_48be9 align=1 vstart=0x48be9 follows=.wall_48bdd
+    jle short wall_branch_674
+
+section .wall_48bee align=1 vstart=0x48bee follows=.wall_48be9
     mov esi, dword [esp + 4]
-    cmp eax, esi
-    jg short .branch_682
-    mov eax, esi
-    jmp short .branch_682
 
-.branch_674:
+section .wall_48bf4 align=1 vstart=0x48bf4 follows=.wall_48bee
+    jg short wall_branch_682
+
+section .wall_48bf8 align=1 vstart=0x48bf8 follows=.wall_48bf4
+    jmp short wall_branch_682
     mov eax, dword [esp + 8]
     mov ecx, dword [esp + 0xc]
     cmp eax, ecx
-    jg short .branch_682
-    mov eax, ecx
+    jg short wall_branch_682
 
-.branch_682:
+section .wall_48c08 align=1 vstart=0x48c08 follows=.wall_48bf8
     mov edi, dword [esp + 0x1c]
-    mov ebp, eax
-    mov eax, dword [esp + 0x18]
-    cmp eax, edi
-    jge short .branch_694
-    mov edx, eax
-    jmp short .branch_696
 
-.branch_694:
+section .wall_48c12 align=1 vstart=0x48c12 follows=.wall_48c08
+    cmp eax, edi
+    jge short wall_branch_694
+
+section .wall_48c18 align=1 vstart=0x48c18 follows=.wall_48c12
+    jmp short wall_branch_696
     mov edx, edi
 
-.branch_696:
-    mov eax, dword [esp + 0x10]
-    mov ebx, dword [esp + 0x14]
-    cmp eax, ebx
-    jl short .branch_6a4
-    mov eax, ebx
+section .wall_48c26 align=1 vstart=0x48c26 follows=.wall_48c18
+    jl short wall_branch_6a4
 
-.branch_6a4:
-    cmp eax, edx
-    jge short .branch_6b8
-    mov eax, dword [esp + 0x10]
-    mov esi, dword [esp + 0x14]
-    cmp eax, esi
-    jl short .branch_6c6
-    mov eax, esi
-    jmp short .branch_6c6
+section .wall_48c2c align=1 vstart=0x48c2c follows=.wall_48c26
+    jge short wall_branch_6b8
 
-.branch_6b8:
-    mov eax, dword [esp + 0x18]
-    mov ecx, dword [esp + 0x1c]
-    cmp eax, ecx
-    jl short .branch_6c6
-    mov eax, ecx
+section .wall_48c38 align=1 vstart=0x48c38 follows=.wall_48c2c
+    jl short wall_branch_6c6
 
-.branch_6c6:
+section .wall_48c3c align=1 vstart=0x48c3c follows=.wall_48c38
+    jmp short wall_branch_6c6
+
+section .wall_48c48 align=1 vstart=0x48c48 follows=.wall_48c3c
+    jl short wall_branch_6c6
+
+section .wall_48c4c align=1 vstart=0x48c4c follows=.wall_48c48
     mov dl, byte [esp + 0x58]
     mov dword [esp + 0x30], eax
     test dl, dl
-    jne short .branch_6da
-    cmp ebp, eax
-    jl near .branch_7ec
+    jne short wall_branch_6da
 
-.branch_6da:
+section .wall_48c5a align=1 vstart=0x48c5a follows=.wall_48c4c
+    jl near wall_branch_7ec
     mov al, byte [esp + 0x58]
     and al, 1
-    and eax, 0xff
-    jne short .branch_719
-    mov eax, dword [esp]
+
+section .wall_48c6b align=1 vstart=0x48c6b follows=.wall_48c5a
+    jne short wall_branch_719
+
+section .wall_48c70 align=1 vstart=0x48c70 follows=.wall_48c6b
     mov ecx, dword [esp + 0x48]
     mov esi, dword [engine_199040]
     mov edi, dword [eax*4 + row_offset]
@@ -657,67 +563,33 @@ wallscan_:
     sub ecx, eax
     mov eax, dword [engine_199020]
     call prevlineasm1
-
-.branch_719:
     mov al, byte [esp + 0x58]
     and al, 2
-    and eax, 0xff
-    jne short .branch_75e
-    mov eax, dword [esp + 4]
-    mov ecx, dword [esp + 0x14]
-    mov ebx, dword [esp + 4]
-    mov esi, dword [engine_199044]
-    mov edx, dword [engine_199034]
-    mov edi, dword [eax*4 + row_offset]
-    sub ecx, ebx
-    mov eax, dword [esp + 0x48]
-    mov ebx, dword [engine_199014]
-    add edi, eax
-    mov eax, dword [engine_199024]
-    inc edi
-    call prevlineasm1
 
-.branch_75e:
+section .wall_48caa align=1 vstart=0x48caa follows=.wall_48c70
+    jne short wall_branch_75e
+
+section .wall_48cdf align=1 vstart=0x48cdf follows=.wall_48caa
+    call prevlineasm1
     mov al, byte [esp + 0x58]
     and al, 4
-    and eax, 0xff
-    jne short .branch_7a1
-    mov eax, dword [esp + 8]
-    mov ecx, dword [esp + 0x48]
-    mov esi, dword [engine_199048]
-    mov edx, dword [engine_199038]
-    mov edi, dword [eax*4 + row_offset]
-    mov ebx, dword [engine_199018]
-    add edi, ecx
-    mov ecx, dword [esp + 0x18]
-    add edi, 2
-    sub ecx, eax
-    mov eax, dword [engine_199028]
-    call prevlineasm1
 
-.branch_7a1:
+section .wall_48cef align=1 vstart=0x48cef follows=.wall_48cdf
+    jne short wall_branch_7a1
+
+section .wall_48d22 align=1 vstart=0x48d22 follows=.wall_48cef
+    call prevlineasm1
     mov al, byte [esp + 0x58]
     and al, 8
-    and eax, 0xff
-    jne near .branch_9e0
-    mov eax, dword [esp + 0xc]
-    mov ecx, dword [esp + 0x1c]
-    mov ebx, dword [esp + 0xc]
-    mov esi, dword [engine_19904c]
-    mov edx, dword [engine_19903c]
-    mov edi, dword [eax*4 + row_offset]
-    sub ecx, ebx
-    mov eax, dword [esp + 0x48]
-    mov ebx, dword [engine_19901c]
-    add edi, eax
-    mov eax, dword [engine_19902c]
-    add edi, 3
-    jmp near .branch_9db
 
-.branch_7ec:
-    mov edi, dword [esp]
-    cmp ebp, edi
-    jle short .branch_829
+section .wall_48d32 align=1 vstart=0x48d32 follows=.wall_48d22
+    jne near wall_branch_9e0
+
+section .wall_48d6d align=1 vstart=0x48d6d follows=.wall_48d32
+    jmp near wall_branch_9db
+
+section .wall_48d77 align=1 vstart=0x48d77 follows=.wall_48d6d
+    jle short wall_branch_829
     mov eax, dword [esp + 0x48]
     mov ebx, dword [esp]
     mov esi, dword [engine_199040]
@@ -732,14 +604,13 @@ wallscan_:
     call prevlineasm1
     mov dword [engine_199030], eax
 
-.branch_829:
-    mov ecx, dword [esp + 4]
-    cmp ebp, ecx
-    jle short .branch_867
+section .wall_48db5 align=1 vstart=0x48db5 follows=.wall_48d77
+    jle short wall_branch_867
     mov esi, dword [esp + 0x48]
     mov edx, dword [engine_199034]
     mov ebx, dword [engine_199014]
-    mov eax, ecx
+
+section .wall_48dc9 align=1 vstart=0x48dc9 follows=.wall_48db5
     mov edi, dword [ecx*4 + row_offset]
     mov ecx, ebp
     add edi, esi
@@ -751,13 +622,12 @@ wallscan_:
     call prevlineasm1
     mov dword [engine_199034], eax
 
-.branch_867:
-    mov edx, dword [esp + 8]
-    cmp ebp, edx
-    jle short .branch_8a7
+section .wall_48df3 align=1 vstart=0x48df3 follows=.wall_48dc9
+    jle short wall_branch_8a7
     mov ebx, dword [esp + 0x48]
     mov esi, dword [engine_199048]
-    mov eax, edx
+
+section .wall_48e01 align=1 vstart=0x48e01 follows=.wall_48df3
     mov ecx, ebp
     mov edi, dword [edx*4 + row_offset]
     mov edx, dword [engine_199038]
@@ -770,13 +640,12 @@ wallscan_:
     call prevlineasm1
     mov dword [engine_199038], eax
 
-.branch_8a7:
-    mov edx, dword [esp + 0xc]
-    cmp ebp, edx
-    jle short .branch_8e7
+section .wall_48e33 align=1 vstart=0x48e33 follows=.wall_48e01
+    jle short wall_branch_8e7
     mov ebx, dword [esp + 0x48]
     mov esi, dword [engine_19904c]
-    mov eax, edx
+
+section .wall_48e41 align=1 vstart=0x48e41 follows=.wall_48e33
     mov ecx, ebp
     mov edi, dword [edx*4 + row_offset]
     mov edx, dword [engine_19903c]
@@ -789,10 +658,8 @@ wallscan_:
     call prevlineasm1
     mov dword [engine_19903c], eax
 
-.branch_8e7:
-    mov edx, dword [esp + 0x30]
-    cmp ebp, edx
-    jg short .branch_906
+section .wall_48e73 align=1 vstart=0x48e73 follows=.wall_48e41
+    jg short wall_branch_906
     mov ebx, dword [esp + 0x48]
     mov ecx, edx
     mov edi, dword [ebp*4 + row_offset]
@@ -801,30 +668,14 @@ wallscan_:
     inc ecx
     call vlineasm4
 
-.branch_906:
-    mov eax, dword [esp + 0x30]
-    mov ebp, dword [esp + 0x48]
-    mov esi, dword [esp + 0x30]
-    mov ecx, dword [eax*4 + engine_286bb4]
-    mov eax, dword [esp + 0x10]
-    add ebp, ecx
-    cmp eax, esi
-    jle short .branch_94a
-    mov edi, dword [esp + 0x30]
-    mov esi, dword [engine_199040]
-    mov edx, dword [engine_199030]
-    mov ecx, eax
-    mov ebx, dword [engine_199010]
-    sub ecx, edi
-    mov eax, dword [engine_199020]
-    dec ecx
-    mov edi, ebp
+section .wall_48ea7 align=1 vstart=0x48ea7 follows=.wall_48e73
+    jle short wall_branch_94a
+
+section .wall_48ecb align=1 vstart=0x48ecb follows=.wall_48ea7
     call prevlineasm1
 
-.branch_94a:
-    mov eax, dword [esp + 0x14]
-    cmp eax, dword [esp + 0x30]
-    jle short .branch_97c
+section .wall_48ed8 align=1 vstart=0x48ed8 follows=.wall_48ecb
+    jle short wall_branch_97c
     mov ebx, dword [esp + 0x30]
     mov esi, dword [engine_199044]
     mov edx, dword [engine_199034]
@@ -836,94 +687,57 @@ wallscan_:
     dec ecx
     call prevlineasm1
 
-.branch_97c:
-    mov eax, dword [esp + 0x18]
-    cmp eax, dword [esp + 0x30]
-    jle short .branch_9ae
-    mov esi, dword [engine_199048]
-    mov edx, dword [engine_199038]
-    mov ebx, dword [engine_199018]
-    mov ecx, eax
-    mov eax, dword [esp + 0x30]
-    lea edi, [ebp + 2]
-    sub ecx, eax
-    mov eax, dword [engine_199028]
+section .wall_48f0a align=1 vstart=0x48f0a follows=.wall_48ed8
+    jle short wall_branch_9ae
+
+section .wall_48f2e align=1 vstart=0x48f2e follows=.wall_48f0a
     dec ecx
     call prevlineasm1
 
-.branch_9ae:
-    mov eax, dword [esp + 0x1c]
-    cmp eax, dword [esp + 0x30]
-    jle short .branch_9e0
-    mov ebx, dword [esp + 0x30]
-    mov esi, dword [engine_19904c]
-    mov edx, dword [engine_19903c]
-    lea edi, [ebp + 3]
-    mov ecx, eax
-    mov eax, dword [engine_19902c]
-    sub ecx, ebx
-    mov ebx, dword [engine_19901c]
-    dec ecx
+section .wall_48f3c align=1 vstart=0x48f3c follows=.wall_48f2e
+    jle short wall_branch_9e0
 
-.branch_9db:
+section .wall_48f60 align=1 vstart=0x48f60 follows=.wall_48f3c
+    dec ecx
     call prevlineasm1
 
-.branch_9e0:
-    mov eax, dword [esp + 0x44]
-    mov ecx, dword [esp + 0x50]
-    mov esi, dword [esp + 0x48]
-    shl eax, 2
-    add esi, 4
-    add ecx, eax
-    mov dword [esp + 0x48], esi
-    mov dword [esp + 0x50], ecx
-
-.branch_9fc:
-    mov eax, dword [esp + 0x28]
-    mov ecx, dword [esp + 0x24]
-    mov esi, dword [esp + 0x50]
-    sub eax, ecx
-    cmp eax, esi
-    jge near .branch_3f6
-    jmp near .branch_ba3
-
-.branch_a17:
+section .wall_48f92 align=1 vstart=0x48f92 follows=.wall_48f60
+    jge near wall_branch_3f6
+    jmp near wall_branch_ba3
     mov ebx, dword [esp + 0x3c]
-    add eax, eax
+
+section .wall_48fa3 align=1 vstart=0x48fa3 follows=.wall_48f92
     add ebx, eax
     mov cx, word [eax + engine_19e6e0]
     mov dx, word [ebx]
     cmp dx, cx
-    jle short .branch_a32
-    mov eax, edx
-    jmp short .branch_a34
+    jle short wall_branch_a32
 
-.branch_a32:
-    mov eax, ecx
+section .wall_48fb6 align=1 vstart=0x48fb6 follows=.wall_48fa3
+    jmp short wall_branch_a34
 
-.branch_a34:
+section .wall_48fba align=1 vstart=0x48fba follows=.wall_48fb6
     cwde
     mov dword [esp], eax
-    mov eax, dword [esp + 0x50]
+
+section .wall_48fc2 align=1 vstart=0x48fc2 follows=.wall_48fba
     mov ebx, dword [esp + 0x40]
-    add eax, eax
+
+section .wall_48fc8 align=1 vstart=0x48fc8 follows=.wall_48fc2
     add ebx, eax
     mov si, word [eax + engine_1a7ce0]
     mov dx, word [ebx]
     cmp dx, si
-    jge short .branch_a57
-    mov eax, edx
-    jmp short .branch_a59
+    jge short wall_branch_a57
 
-.branch_a57:
-    mov eax, esi
+section .wall_48fdb align=1 vstart=0x48fdb follows=.wall_48fc8
+    jmp short wall_branch_a59
 
-.branch_a59:
+section .wall_48fdf align=1 vstart=0x48fdf follows=.wall_48fdb
     cwde
-    mov esi, dword [esp]
-    mov dword [esp + 0x10], eax
-    cmp eax, esi
-    jle near .branch_b8c
+
+section .wall_48fe9 align=1 vstart=0x48fe9 follows=.wall_48fdf
+    jle near wall_branch_b8c
     mov ecx, dword [esp + 0x50]
     mov eax, dword [esp + 0x74]
     shl ecx, 2
@@ -932,12 +746,11 @@ wallscan_:
     mov esi, dword [globalshade]
     imul ebx
     shrd eax, edx, 0x10
-    mov edx, esi
-    call getpalookup
-    mov edx, dword [esp + 0x2c]
-    shl eax, 8
+
+section .wall_4901d align=1 vstart=0x4901d follows=.wall_48fe9
     mov edi, dword [esp + 0x78]
-    add edx, eax
+
+section .wall_49023 align=1 vstart=0x49023 follows=.wall_4901d
     add ecx, edi
     mov dword [engine_199010], edx
     mov ebp, dword [globalxpanning]
@@ -945,37 +758,34 @@ wallscan_:
     add eax, ebp
     mov edx, dword [esp + 0x54]
     mov dword [engine_199040], eax
-    cmp eax, edx
-    jl short .branch_ae0
-    cmp dword [esp + 0x38], 0
-    jne short .branch_ad6
-    mov edx, eax
+
+section .wall_49040 align=1 vstart=0x49040 follows=.wall_49023
+    jl short wall_branch_ae0
+
+section .wall_49047 align=1 vstart=0x49047 follows=.wall_49040
+    jne short wall_branch_ad6
+
+section .wall_4904b align=1 vstart=0x4904b follows=.wall_49047
     mov esi, dword [esp + 0x54]
     sar edx, 0x1f
     idiv esi
-    mov dword [engine_199040], edx
-    jmp short .branch_ae0
 
-.branch_ad6:
+section .wall_4905a align=1 vstart=0x4905a follows=.wall_4904b
+    jmp short wall_branch_ae0
     mov ecx, eax
     and ecx, edx
     mov dword [engine_199040], ecx
 
-.branch_ae0:
-    cmp dword [esp + 0x34], 0
-    jne short .branch_afa
+section .wall_4906b align=1 vstart=0x4906b follows=.wall_4905a
+    jne short wall_branch_afa
     mov edx, dword [esp + 0x4c]
-    mov eax, dword [engine_199040]
+
+section .wall_49076 align=1 vstart=0x49076 follows=.wall_4906b
     imul eax, edx
     mov dword [engine_199040], eax
-    jmp short .branch_b04
+    jmp short wall_branch_b04
 
-.branch_afa:
-    mov cl, byte [esp + 0x4c]
-    shl dword [engine_199040], cl
-
-.branch_b04:
-    mov eax, dword [esp + 0x50]
+section .wall_4908e align=1 vstart=0x4908e follows=.wall_49076
     mov ebx, dword [esp + 0x74]
     shl eax, 2
     add eax, ebx
@@ -984,7 +794,8 @@ wallscan_:
     imul eax, ecx
     mov esi, dword [globalhoriz]
     mov dword [engine_199020], eax
-    mov eax, dword [esp]
+
+section .wall_490b0 align=1 vstart=0x490b0 follows=.wall_4908e
     sub eax, esi
     mov edx, dword [engine_199020]
     inc eax
@@ -998,63 +809,58 @@ wallscan_:
     add eax, edx
     movsx edx, word [globalpicnum]
     mov dword [engine_199030], eax
-    mov eax, dword [esp]
+
+section .wall_490e0 align=1 vstart=0x490e0 follows=.wall_490b0
     mov ebx, dword [edx*4 + waloff]
     mov edx, dword [engine_199030]
     mov ebp, dword [eax*4 + row_offset]
-    mov eax, dword [engine_199040]
+
+section .wall_490f9 align=1 vstart=0x490f9 follows=.wall_490e0
     add edi, ebp
     mov ebp, dword [engine_199020]
     add eax, ebx
     mov ebx, dword [engine_199010]
     mov esi, eax
-    mov eax, ebp
-    call vlineasm1
 
-.branch_b8c:
+section .wall_4910d align=1 vstart=0x4910d follows=.wall_490f9
+    call vlineasm1
     mov eax, dword [esp + 0x44]
     mov edi, dword [esp + 0x50]
-    mov ebp, dword [esp + 0x48]
+
+section .wall_4911e align=1 vstart=0x4911e follows=.wall_4910d
     add edi, eax
     inc ebp
     mov dword [esp + 0x50], edi
     mov dword [esp + 0x48], ebp
 
-.branch_ba3:
-    mov eax, dword [esp + 0x50]
-    cmp eax, dword [esp + 0x28]
-    jle near .branch_a17
-    cmp byte [chainstat], 0
-    je short .branch_be7
+section .wall_49131 align=1 vstart=0x49131 follows=.wall_4911e
+    jle near wall_branch_a17
+
+section .wall_4913e align=1 vstart=0x4913e follows=.wall_49131
+    je short wall_branch_be7
     mov cl, byte [esp + 0x60]
-    xor eax, eax
+
+section .wall_49146 align=1 vstart=0x49146 follows=.wall_4913e
     add cl, cl
     mov al, cl
     mov byte [esp + 0x60], cl
-    cmp eax, 0x10
-    jne short .branch_bd2
+
+section .wall_49151 align=1 vstart=0x49151 follows=.wall_49146
+    jne short wall_branch_bd2
     mov byte [esp + 0x60], 1
 
-.branch_bd2:
-    mov edx, 0x3c5
-    xor eax, eax
+section .wall_4915f align=1 vstart=0x4915f follows=.wall_49151
     mov ebx, dword [esp + 0x20]
     mov al, byte [esp + 0x60]
     inc ebx
     out dx, al
-    mov dword [esp + 0x20], ebx
 
-.branch_be7:
-    cmp dword [esp + 0x44], 4
-    jne short .branch_bfc
+section .wall_49172 align=1 vstart=0x49172 follows=.wall_4915f
+    jne short wall_branch_bfc
     mov al, byte [esp + 0x60]
     cmp al, byte [esp + 0x5c]
-    jne near .branch_1f1
-
-.branch_bfc:
+    jne near wall_branch_1f1
     call faketimerhandler
-
-.branch_c01:
     add esp, 0x64
     pop ebp
     pop edi

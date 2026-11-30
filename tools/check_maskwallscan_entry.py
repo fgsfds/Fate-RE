@@ -21,7 +21,8 @@ UPPER, LOWER, TEXTURE = DS + 0x1e4300, DS + 0x1e4400, DS + 0x150000
 FRAME = STACK - 0x70
 
 
-def check(memory, tile, width, height, upper, lower, lock, cached):
+def check(memory, tile, width, height, upper, lower, lock, cached, *,
+          entry=ENTRY, next_address=CONTINUE):
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
     cpu.mem_map(0, len(memory))
     cpu.mem_write(0, memory)
@@ -65,10 +66,10 @@ def check(memory, tile, width, height, upper, lower, lock, cached):
         emu.reg_write(UC_X86_REG_ESP, sp + 4)
         emu.reg_write(UC_X86_REG_EIP, return_to)
 
-    for address in (CONTINUE, REJECT):
+    for address in (next_address, REJECT):
         cpu.hook_add(UC_HOOK_CODE, lambda emu, *_: emu.emu_stop(), begin=address, end=address)
     cpu.hook_add(UC_HOOK_CODE, stub_load, begin=LOAD, end=LOAD)
-    cpu.emu_start(ENTRY, 0, count=150)
+    cpu.emu_start(entry, 0, count=150)
 
     rejected = width <= 0 or height <= 0 or min(upper) > VIEW_HEIGHT or max(lower) < 0
     load = not rejected and not cached
@@ -86,15 +87,15 @@ def check(memory, tile, width, height, upper, lower, lock, cached):
     ):
         if cpu.mem_read(addr, len(value)) != value:
             raise AssertionError(f'Incorrect masked-wall write at {addr:#x}')
-    if calls != ([(FRAME - 4, CONTINUE, tile)] if load else []):
+    if calls != ([(FRAME - 4, next_address, tile)] if load else []):
         raise AssertionError(f'Incorrect tile loader calls: {calls!r}')
-    if cpu.reg_read(UC_X86_REG_EIP) != (REJECT if rejected else CONTINUE):
+    if cpu.reg_read(UC_X86_REG_EIP) != (REJECT if rejected else next_address):
         raise AssertionError('Incorrect masked-wall continuation')
     if cpu.reg_read(UC_X86_REG_ESP) != FRAME or cpu.reg_read(UC_X86_REG_ESI) != FIRST:
         raise AssertionError('Incorrect masked-wall stack or first column')
 
 
-def main():
+def main(*, entry=ENTRY, next_address=CONTINUE, mutations=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--exe', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
@@ -112,15 +113,16 @@ def main():
         (35, 16, -1, (0, 0), (1, 1), 184, False),
     )
     for case in cases:
-        check(memory, *case)
-    mutations = ((0x491d3, 0x72, 0), (0x491fb, 0x7f, 4),
-                 (0x49219, 0x7f, 2), (0x4925e, 0x74, 1))
+        check(memory, *case, entry=entry, next_address=next_address)
+    if mutations is None:
+        mutations = ((0x491d3, 0x72, 0), (0x491fb, 0x7f, 4),
+                     (0x49219, 0x7f, 2), (0x4925e, 0x74, 1))
     for address, replacement, witness in mutations:
         changed = bytearray(memory)
         assert changed[address] != replacement
         changed[address] = replacement
         try:
-            check(bytes(changed), *cases[witness])
+            check(bytes(changed), *cases[witness], entry=entry, next_address=next_address)
         except (AssertionError, UcError):
             continue
         raise AssertionError(f'Fixture accepted mutated masked-wall entry at {address:#x}')
