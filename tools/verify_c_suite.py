@@ -1280,6 +1280,41 @@ OBJECT_NAMES.update(dict.fromkeys((
     'drawsprite_picking_lower_bound_',
     'drawsprite_picking_save_picking_result_',
 ), 'sppick'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawsprite_raster_state_repeat_height_',
+    'drawsprite_raster_state_bottom_origin_',
+    'drawsprite_raster_state_clear_orientation_value_',
+    'drawsprite_raster_state_bottom_and_picture_',
+    'drawsprite_raster_state_invalid_picture_',
+    'drawsprite_raster_state_visibility_base_',
+    'drawsprite_raster_state_visibility_factor_',
+    'drawsprite_raster_state_store_adjusted_visibility_',
+    'drawsprite_raster_state_height_exponent_',
+    'drawsprite_raster_state_round_height_exponent_',
+), 'sprstate'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawsprite_y_scale_origin_inputs_',
+    'drawsprite_y_scale_origin_y_offset_',
+    'drawsprite_y_scale_origin_repeat_',
+    'drawsprite_y_scale_repeat_product_',
+    'drawsprite_y_scale_sprite_z_',
+    'drawsprite_y_scale_origin_units_',
+    'drawsprite_y_scale_adjust_origin_',
+    'drawsprite_y_scale_center_flag_',
+    'drawsprite_y_scale_origin_in_ebp_',
+    'drawsprite_y_scale_test_center_flag_',
+    'drawsprite_y_scale_center_offset_',
+    'drawsprite_y_scale_center_height_',
+    'drawsprite_y_scale_apply_center_',
+    'drawsprite_y_scale_test_center_height_',
+    'drawsprite_y_scale_odd_center_offset_',
+    'drawsprite_y_scale_apply_odd_center_',
+    'drawsprite_y_scale_projection_exponent_',
+    'drawsprite_y_scale_inputs_',
+    'drawsprite_y_scale_scale_',
+    'drawsprite_y_scale_vertical_flip_flag_',
+    'drawsprite_y_scale_flip_vertical_scale_',
+), 'spyscale'))
 OBJECT_NAMES['drawsprite_clear_short_count_'] = 'mwtail'
 OBJECT_NAMES['drawsprite_clear_odd_byte_'] = 'mwtail'
 OBJECT_NAMES['drawsprite_clear_word_count_'] = 'mwtail'

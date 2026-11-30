@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 754,
-  "unique_code_bytes": 209404,
-  "le_pointers": 11113,
+  "routines": 762,
+  "unique_code_bytes": 209058,
+  "le_pointers": 11089,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -7930,16 +7930,112 @@
       "le_pointers": 0
     },
     {
+      "symbol": "drawsprite_raster_center_branch",
+      "source": "src/engine/drawsprite.asm",
+      "binary": "drawsprite.bin",
+      "sha256": "a819eea7993b5220e9d69e8393a16b0e8d5e1e4691768768829f909bec2ac406",
+      "bytes": 2,
+      "raw_offset": "0x734f9",
+      "loaded_address": "0x4def9",
+      "public_entry": "0x4def9",
+      "binary_offset": 359,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawsprite_raster_odd_branch",
+      "source": "src/engine/drawsprite.asm",
+      "binary": "drawsprite.bin",
+      "sha256": "58b821595e7051b1409a38f7c48f7b1153019dce5f9e8b78241111e6dd4a67cb",
+      "bytes": 2,
+      "raw_offset": "0x73513",
+      "loaded_address": "0x4df13",
+      "public_entry": "0x4df13",
+      "binary_offset": 361,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawsprite_raster_picture_branch",
+      "source": "src/engine/drawsprite.asm",
+      "binary": "drawsprite.bin",
+      "sha256": "ce7b207f44bdfcb4050755ac2969bf23f44a92ef9c1139df06caf97b9b3aedd1",
+      "bytes": 2,
+      "raw_offset": "0x73551",
+      "loaded_address": "0x4df51",
+      "public_entry": "0x4df51",
+      "binary_offset": 363,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawsprite_raster_visibility_branch",
+      "source": "src/engine/drawsprite.asm",
+      "binary": "drawsprite.bin",
+      "sha256": "c7bbb8cf59e8942210c27958adb2495bf8912455e5bc678cd5f445ab6b446bbd",
+      "bytes": 2,
+      "raw_offset": "0x7357f",
+      "loaded_address": "0x4df7f",
+      "public_entry": "0x4df7f",
+      "binary_offset": 365,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawsprite_raster_visibility_product",
+      "source": "src/engine/drawsprite.asm",
+      "binary": "drawsprite.bin",
+      "sha256": "d9b740cf01db2da392217a5e95f6bb03987f36c6fdfe90704ce6c729354b93f0",
+      "bytes": 6,
+      "raw_offset": "0x7358e",
+      "loaded_address": "0x4df8e",
+      "public_entry": "0x4df8e",
+      "binary_offset": 367,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawsprite_raster_exponent_branch",
+      "source": "src/engine/drawsprite.asm",
+      "binary": "drawsprite.bin",
+      "sha256": "d7c19b0d840d895b532665293d71b71c874892520b7eb4b7c41729daee3804a2",
+      "bytes": 2,
+      "raw_offset": "0x735c8",
+      "loaded_address": "0x4dfc8",
+      "public_entry": "0x4dfc8",
+      "binary_offset": 373,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawsprite_raster_scale_divide",
+      "source": "src/engine/drawsprite.asm",
+      "binary": "drawsprite.bin",
+      "sha256": "b3bc4c7ddfb213c21b739ad3519c06c59a851764393823ef0369ce149a102d7d",
+      "bytes": 8,
+      "raw_offset": "0x735fd",
+      "loaded_address": "0x4dffd",
+      "public_entry": "0x4dffd",
+      "binary_offset": 375,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawsprite_raster_flip_branch",
+      "source": "src/engine/drawsprite.asm",
+      "binary": "drawsprite.bin",
+      "sha256": "241de7bc146cec0b569e8c13a119841bcf68b79c105cdb8b5577d89be7c9b980",
+      "bytes": 2,
+      "raw_offset": "0x7362b",
+      "loaded_address": "0x4e02b",
+      "public_entry": "0x4e02b",
+      "binary_offset": 383,
+      "le_pointers": 0
+    },
+    {
       "symbol": "drawsprite_raster",
       "source": "src/engine/drawsprite.asm",
       "binary": "drawsprite.bin",
-      "sha256": "20b575f350ac0b8d9ea0c2d168e61b2f17b2c1d8150964e0191f40314b4ad406",
-      "bytes": 9116,
-      "raw_offset": "0x734d5",
-      "loaded_address": "0x4ded5",
-      "public_entry": "0x4ded5",
-      "binary_offset": 359,
-      "le_pointers": 515
+      "sha256": "307025957b26125ce0dd106158314ed5dd487f40636276edc39087c82697d195",
+      "bytes": 8744,
+      "raw_offset": "0x73649",
+      "loaded_address": "0x4e049",
+      "public_entry": "0x4e049",
+      "binary_offset": 385,
+      "le_pointers": 491
     },
     {
       "symbol": "drawmaskwall_",

@@ -632,3 +632,5 @@ engine/drawsprite_occlusion spoccl
 engine/drawsprite_occlusion_rows spapply
 engine/drawsprite_clip_dispatch spdsp
 engine/drawsprite_picking sppick
+engine/drawsprite_raster_state sprstate
+engine/drawsprite_y_scale spyscale

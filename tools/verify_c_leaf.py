@@ -7120,6 +7120,191 @@ LEAF_CODE_SLICES['drawsprite_clear_tail_word_'] = LEAF_CODE_SLICES['masked_wall_
 LEAVES['drawsprite_clear_tail_byte_'] = (0x7338f, 3)
 LEAF_CODE_SLICES['drawsprite_clear_tail_byte_'] = LEAF_CODE_SLICES['masked_wall_tail_tail_byte_']
 
+LEAVES.update({
+    'drawsprite_raster_state_repeat_height_': (0x7351a, 20),
+    'drawsprite_raster_state_bottom_origin_': (0x7352e, 2),
+    'drawsprite_raster_state_clear_orientation_value_': (0x73530, 2),
+    'drawsprite_raster_state_bottom_and_picture_': (0x73532, 31),
+    'drawsprite_raster_state_invalid_picture_': (0x73553, 8),
+    'drawsprite_raster_state_visibility_base_': (0x7355b, 36),
+    'drawsprite_raster_state_visibility_factor_': (0x73581, 13),
+    'drawsprite_raster_state_store_adjusted_visibility_': (0x73594, 5),
+    'drawsprite_raster_state_height_exponent_': (0x73599, 47),
+    'drawsprite_raster_state_round_height_exponent_': (0x735ca, 7),
+})
+LEAF_CODE_SLICES.update({
+    'drawsprite_raster_state_repeat_height_': ('raster_tile_', 31, 51, 104),
+    'drawsprite_raster_state_bottom_origin_': ('raster_tile_', 53, 55, 104),
+    'drawsprite_raster_state_clear_orientation_value_': ('raster_tile_', 51, 53, 104),
+    'drawsprite_raster_state_bottom_and_picture_': ('raster_tile_', 55, 86, 104),
+    'drawsprite_raster_state_invalid_picture_': ('reset_raster_picture_', 0, 8, 9),
+    'drawsprite_raster_state_visibility_base_': ('raster_visibility_base_', 17, 53, 70),
+    'drawsprite_raster_state_visibility_factor_': ('visibility_factor_', 1, 14, 16),
+    'drawsprite_raster_state_store_adjusted_visibility_': ('save_visibility_', 0, 5, 6),
+    'drawsprite_raster_state_height_exponent_': ('tile_exponent_', 1, 48, 58),
+    'drawsprite_raster_state_round_height_exponent_': ('increase_exponent_', 0, 7, 8),
+})
+LEAF_CONTEXT_SHA256.update({
+    'raster_tile_': '62f5898351b2c348758f46ab0b5bbe51ff0c4c0f32f23dbac02ca777b2cd5e49',
+    'reset_raster_picture_': 'a2a959fad6cb59954ad597df7f51a4c894ff3e3f6745784eb957d430fef56754',
+    'raster_visibility_base_': '98cd7353c3f0d0eb41b7383d6cf5938d4a92e33f476b29888f85b02919b7cfcd',
+    'visibility_factor_': 'd5f752beba2ddffe109957244a9d37738e60ae17a2445657310944f302b10b1a',
+    'save_visibility_': '18b4e75adec44b6915dc0a046efe5033f57dfdcc1098b1872e346846add88bed',
+    'tile_exponent_': '5d22c20bbf27e34b285d02c6fcfea88dcba5678567027ffe9570b8c9f48b1d74',
+    'increase_exponent_': 'f96e680ebd6c4c5a940c97544cdd0b1a29d7e0b3d47c4e32543a62d92c29a4ab',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'raster_tile_': {66: ('_global_orientation', False, 0), 72: ('_picture', False, 0)},
+    'reset_raster_picture_': {4: ('_picture', False, 0)},
+    'raster_visibility_base_': {18: ('_base_visibility', False, 0), 25: ('_global_visibility', False, 0), 38: ('_global_x_pan', False, 0), 44: ('_global_y_pan', False, 0)},
+    'visibility_factor_': {10: ('_global_visibility', False, 0)},
+    'save_visibility_': {1: ('_global_visibility', False, 0)},
+    'tile_exponent_': {4: ('_picture', False, 0), 12: ('_packed_tile_size', False, 0), 22: ('_height_bits', False, 0), 30: ('_tile_heights', False, 0), 37: ('_height_bits', False, 0), 44: ('_power_of_two', False, 0)},
+    'increase_exponent_': {3: ('_height_bits', False, 0)},
+})
+drawsprite_raster_state_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 66, 4, 9, False, [1, 2], [2, 1], 0, '_global_orientation'],
+        [1, 72, 4, 9, False, [1, 2], [2, 2], 0, '_picture'],
+        [1, 108, 4, 9, False, [1, 2], [2, 2], 0, '_picture'],
+        [1, 131, 4, 9, False, [1, 2], [2, 3], 0, '_base_visibility'],
+        [1, 138, 4, 9, False, [1, 2], [2, 4], 0, '_global_visibility'],
+        [1, 151, 4, 9, False, [1, 2], [2, 5], 0, '_global_x_pan'],
+        [1, 157, 4, 9, False, [1, 2], [2, 6], 0, '_global_y_pan'],
+        [1, 193, 4, 9, False, [1, 2], [2, 4], 0, '_global_visibility'],
+        [1, 200, 4, 9, False, [1, 2], [2, 4], 0, '_global_visibility'],
+        [1, 209, 4, 9, False, [1, 2], [2, 2], 0, '_picture'],
+        [1, 217, 4, 9, False, [1, 2], [2, 7], 0, '_packed_tile_size'],
+        [1, 227, 4, 9, False, [1, 2], [2, 8], 0, '_height_bits'],
+        [1, 235, 4, 9, False, [1, 2], [2, 9], 0, '_tile_heights'],
+        [1, 242, 4, 9, False, [1, 2], [2, 8], 0, '_height_bits'],
+        [1, 249, 4, 9, False, [1, 2], [2, 10], 0, '_power_of_two'],
+        [1, 266, 4, 9, False, [1, 2], [2, 8], 0, '_height_bits'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'raster_tile_',
+    'reset_raster_picture_',
+    'raster_visibility_base_',
+    'visibility_factor_',
+    'save_visibility_',
+    'tile_exponent_',
+    'increase_exponent_',
+), drawsprite_raster_state_records))
+
+LEAVES.update({
+    'drawsprite_y_scale_origin_inputs_': (0x734d5, 6),
+    'drawsprite_y_scale_origin_y_offset_': (0x734db, 7),
+    'drawsprite_y_scale_origin_repeat_': (0x734e2, 3),
+    'drawsprite_y_scale_repeat_product_': (0x734e5, 3),
+    'drawsprite_y_scale_sprite_z_': (0x734e8, 3),
+    'drawsprite_y_scale_origin_units_': (0x734eb, 3),
+    'drawsprite_y_scale_adjust_origin_': (0x734ee, 2),
+    'drawsprite_y_scale_center_flag_': (0x734f0, 4),
+    'drawsprite_y_scale_origin_in_ebp_': (0x734f4, 2),
+    'drawsprite_y_scale_test_center_flag_': (0x734f6, 3),
+    'drawsprite_y_scale_center_offset_': (0x734fb, 12),
+    'drawsprite_y_scale_center_height_': (0x73507, 7),
+    'drawsprite_y_scale_apply_center_': (0x7350e, 2),
+    'drawsprite_y_scale_test_center_height_': (0x73510, 3),
+    'drawsprite_y_scale_odd_center_offset_': (0x73515, 3),
+    'drawsprite_y_scale_apply_odd_center_': (0x73518, 2),
+    'drawsprite_y_scale_projection_exponent_': (0x735d1, 23),
+    'drawsprite_y_scale_inputs_': (0x735e8, 21),
+    'drawsprite_y_scale_scale_': (0x73605, 29),
+    'drawsprite_y_scale_vertical_flip_flag_': (0x73622, 9),
+    'drawsprite_y_scale_flip_vertical_scale_': (0x7362d, 28),
+})
+LEAF_CODE_SLICES.update({
+    'drawsprite_y_scale_origin_inputs_': ('origin_inputs_', 13, 19, 24),
+    'drawsprite_y_scale_origin_y_offset_': ('raster_y_offset_in_ebp_', 16, 23, 31),
+    'drawsprite_y_scale_origin_repeat_': ('origin_inputs_', 19, 22, 24),
+    'drawsprite_y_scale_repeat_product_': ('origin_repeat_product_', 0, 3, 4),
+    'drawsprite_y_scale_sprite_z_': ('sprite_origin_', 0, 3, 8),
+    'drawsprite_y_scale_origin_units_': ('origin_to_world_units_', 0, 3, 4),
+    'drawsprite_y_scale_adjust_origin_': ('sprite_origin_', 3, 5, 8),
+    'drawsprite_y_scale_center_flag_': ('center_flag_', 14, 18, 38),
+    'drawsprite_y_scale_origin_in_ebp_': ('sprite_origin_', 5, 7, 8),
+    'drawsprite_y_scale_test_center_flag_': ('center_flag_', 18, 21, 38),
+    'drawsprite_y_scale_center_offset_': ('centered_origin_delta_', 16, 28, 33),
+    'drawsprite_y_scale_center_height_': ('odd_tile_height_', 17, 24, 32),
+    'drawsprite_y_scale_apply_center_': ('add_origin_delta_', 0, 2, 3),
+    'drawsprite_y_scale_test_center_height_': ('odd_tile_height_', 24, 27, 32),
+    'drawsprite_y_scale_odd_center_offset_': ('odd_tile_center_offset_', 0, 3, 4),
+    'drawsprite_y_scale_apply_odd_center_': ('add_origin_delta_', 0, 2, 3),
+    'drawsprite_y_scale_projection_exponent_': ('projection_exponent_', 1, 24, 26),
+    'drawsprite_y_scale_inputs_': ('y_scale_inputs_', 14, 35, 44),
+    'drawsprite_y_scale_scale_': ('vertical_scale_', 14, 43, 45),
+    'drawsprite_y_scale_vertical_flip_flag_': ('vertical_flip_flag_', 13, 22, 35),
+    'drawsprite_y_scale_flip_vertical_scale_': ('flip_vertical_scale_', 1, 29, 31),
+})
+LEAF_CONTEXT_SHA256.update({
+    'raster_y_offset_in_ebp_': 'a55f0ba9c02ad1437bf91edcae28ad63834a46c77be23bd65efc6fa4f4b0177f',
+    'origin_inputs_': 'd7f7223efc242fe3ed35527b29a46da5bbfb2b557bb64600e2d0df59ac57ae59',
+    'origin_repeat_product_': '9cb1ccaaabb6a548d9d9da84d528ab14acd370ffa3163eb533c4c3e18d71dde1',
+    'origin_to_world_units_': 'fc454e18e75a997fd39e746e55dbcc2742e80d2d0c0951ea22de164994da796f',
+    'sprite_origin_': '663eb05a7a623ce8344dc3c9b624df512e81cfb08f2b89a11a25277cfce04e6d',
+    'center_flag_': 'eb917980f2f765af676271d0dbdcb8878361dc97f919879a4ca954dcd9c30b7f',
+    'projection_exponent_': 'd76b67e1a17571ff6dd7095fd58f60c67680fb1a86442771b412721d0896f858',
+    'y_scale_inputs_': '531f0830717371ee63579083d56dd21f13c0f8d3d94207a07aa2085a95a40414',
+    'vertical_scale_': '3107fe9c554493c2c5ceb9636947b50f6034c2a2b236c9e2372005a89b30ae8c',
+    'vertical_flip_flag_': 'b89943df945c8631f2ae476784128d29d6c4248bedfd41a606f39dd5e8973836',
+    'flip_vertical_scale_': '0be20c29cff7d133931053100a5a75a8c1682860b51e1b7020251c4bc3352a2a',
+    'centered_origin_delta_': '2f6b0f3a36958efadf7cebc4728ff7bbd123de77ee01f4ae0d772bb2db74c5af',
+    'add_origin_delta_': 'b4b8983a37f0fdd285cebf25e4ba5d2cee1b87c2642de3710f03843e8e564a8a',
+    'odd_tile_height_': '7531d349f8c6b62342556d62e9b9ce2d19a653766c295b662d2d9b7bb63aa514',
+    'odd_tile_center_offset_': '808a2b150478d567850d3a364d253ae297fa505874f068ef4c7da802ba3199dd',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'projection_exponent_': {9: ('_height_bits', False, 0), 17: ('_height_bits', False, 0)},
+    'vertical_scale_': {21: ('_raster_y_scale', False, 0), 26: ('_view_z', False, 0), 39: ('_raster_z_delta', False, 0)},
+    'flip_vertical_scale_': {4: ('_view_z', False, 0), 20: ('_raster_y_scale', False, 0), 25: ('_raster_z_delta', False, 0)},
+})
+drawsprite_y_scale_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 118, 4, 9, False, [1, 2], [2, 1], 0, '_height_bits'],
+        [1, 126, 4, 9, False, [1, 2], [2, 1], 0, '_height_bits'],
+        [1, 200, 4, 9, False, [1, 2], [2, 2], 0, '_raster_y_scale'],
+        [1, 205, 4, 9, False, [1, 2], [2, 3], 0, '_view_z'],
+        [1, 218, 4, 9, False, [1, 2], [2, 4], 0, '_raster_z_delta'],
+        [1, 263, 4, 9, False, [1, 2], [2, 3], 0, '_view_z'],
+        [1, 279, 4, 9, False, [1, 2], [2, 2], 0, '_raster_y_scale'],
+        [1, 284, 4, 9, False, [1, 2], [2, 4], 0, '_raster_z_delta'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'raster_y_offset_in_ebp_',
+    'origin_inputs_',
+    'origin_repeat_product_',
+    'origin_to_world_units_',
+    'sprite_origin_',
+    'center_flag_',
+    'projection_exponent_',
+    'y_scale_inputs_',
+    'vertical_scale_',
+    'vertical_flip_flag_',
+    'flip_vertical_scale_',
+    'centered_origin_delta_',
+    'add_origin_delta_',
+    'odd_tile_height_',
+    'odd_tile_center_offset_',
+), drawsprite_y_scale_records))
+
+DATA_OFFSETS.update({
+    '_global_orientation': 0x286a84,
+    '_global_visibility': 0x286ab8,
+    '_global_x_pan': 0x286abc,
+    '_global_y_pan': 0x286ac0,
+    '_packed_tile_size': 0x1e5fe0,
+    '_height_bits': 0x289146,
+    '_tile_heights': 0x1f4020,
+    '_power_of_two': 0x14031,
+    '_raster_y_scale': 0x286ab4,
+    '_raster_z_delta': 0x286a8c,
+})
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

@@ -773,7 +773,15 @@ DRAWSPRITE_PARTS = (
     ('drawsprite_picking_right_branch', 0x4de82, 2),
     ('drawsprite_picking_upper_branch', 0x4de96, 2),
     ('drawsprite_picking_lower_branch', 0x4dea1, 2),
-    ('drawsprite_raster', 0x4ded5, 9116),
+    ('drawsprite_raster_center_branch', 0x4def9, 2),
+    ('drawsprite_raster_odd_branch', 0x4df13, 2),
+    ('drawsprite_raster_picture_branch', 0x4df51, 2),
+    ('drawsprite_raster_visibility_branch', 0x4df7f, 2),
+    ('drawsprite_raster_visibility_product', 0x4df8e, 6),
+    ('drawsprite_raster_exponent_branch', 0x4dfc8, 2),
+    ('drawsprite_raster_scale_divide', 0x4dffd, 8),
+    ('drawsprite_raster_flip_branch', 0x4e02b, 2),
+    ('drawsprite_raster', 0x4e049, 8744),
 )
 DRAWSPRITE_POINTERS = {
     0x012: 0x2f10a0, 0x021: 0x21c6e0, 0x028: 0x21d6e0, 0x059: 0x26d3a0,

@@ -467,118 +467,41 @@ section .sprite_picking_upper_branch align=1 vstart=0x4de96 follows=.sprite_pick
 section .sprite_picking_lower_branch align=1 vstart=0x4dea1 follows=.sprite_picking_upper_branch
     jle short .branch_80b
 
-section .sprite_raster align=1 vstart=0x4ded5 follows=.sprite_picking_lower_branch
-    mov eax, dword [esp + 0x6c]
-    xor edx, edx
-    mov ebp, dword [esp + 0xb0]
-    mov dl, byte [eax + 0x15]
-    imul ebp, edx
-    mov eax, dword [eax + 8]
-    shl ebp, 2
-    sub eax, ebp
-    mov bl, byte [esp + 0x64]
-    mov ebp, eax
-    test bl, 0x80
-    je short .branch_850
-    mov eax, dword [esp + 0x9c]
-    imul eax, edx
-    add eax, eax
-    mov bh, byte [esp + 0x9c]
-    add ebp, eax
-    test bh, 1
-    je short .branch_850
-    lea eax, [edx + edx]
-    add ebp, eax
+.branch_850 equ 0x4df1a
+.branch_891 equ 0x4df5b
+.branch_8cf equ 0x4df99
+.branch_907 equ 0x4dfd1
+.branch_97f equ 0x4e049
 
-.branch_850:
-    mov edx, dword [esp + 0x6c]
-    xor eax, eax
-    mov al, byte [edx + 0x15]
-    imul eax, dword [esp + 0x9c]
-    shl eax, 2
-    mov edx, ebp
-    xor ebx, ebx
-    sub edx, eax
-    mov eax, dword [esp + 0xbc]
-    mov dword [globalorientation], ebx
-    mov word [globalpicnum], ax
-    cwde
-    mov dword [esp + 0x34], edx
-    test eax, 0xfffff000
+section .sprite_raster_center_branch align=1 vstart=0x4def9 follows=.sprite_picking_lower_branch
+    je short .branch_850
+
+section .sprite_raster_odd_branch align=1 vstart=0x4df13 follows=.sprite_raster_center_branch
+    je short .branch_850
+
+section .sprite_raster_picture_branch align=1 vstart=0x4df51 follows=.sprite_raster_odd_branch
     je short .branch_891
-    xor eax, eax
-    mov word [globalpicnum], ax
 
-.branch_891:
-    mov eax, dword [engine_286a9c]
-    xor ecx, ecx
-    mov dword [globvis], eax
-    mov eax, dword [esp + 0xa0]
-    mov dword [globalxpanning], ecx
-    mov dword [globalypanning], ecx
-    mov cl, byte [eax + 0x20]
-    test cl, cl
+section .sprite_raster_visibility_branch align=1 vstart=0x4df7f follows=.sprite_raster_picture_branch
     je short .branch_8cf
-    mov al, cl
-    xor ebx, ebx
-    add al, 0x10
-    mov bl, al
-    mov eax, dword [globvis]
+
+section .sprite_raster_visibility_product align=1 vstart=0x4df8e follows=.sprite_raster_visibility_branch
     imul ebx
     shrd eax, edx, 4
-    mov dword [globvis], eax
 
-.branch_8cf:
-    movsx eax, word [globalpicnum]
-    xor edx, edx
-    mov dl, byte [eax + picsiz]
-    sar edx, 4
-    mov word [engine_289146], dx
-    movsx edx, word [nosplit eax*2 + move_tile_heights]
-    movsx eax, word [engine_289146]
-    cmp edx, dword [eax*4 + pow2long]
+section .sprite_raster_exponent_branch align=1 vstart=0x4dfc8 follows=.sprite_raster_visibility_product
     je short .branch_907
-    inc word [engine_289146]
 
-.branch_907:
-    mov eax, 0x20
-    mov bx, word [engine_289146]
-    sub eax, ebx
-    mov word [engine_289146], ax
-    movsx ecx, ax
-    mov eax, dword [esp + 0x6c]
-    xor ebx, ebx
-    mov al, byte [eax + 0x15]
-    sub ecx, 0x13
-    mov bl, al
-    mov eax, 0x200
-    mov edx, eax
+section .sprite_raster_scale_divide align=1 vstart=0x4dffd follows=.sprite_raster_exponent_branch
     shl eax, cl
     neg cl
     sar edx, cl
     idiv ebx
-    mov ebx, dword [esp + 0x34]
-    mov edx, eax
-    mov dword [globalyscale], eax
-    mov eax, dword [globalposz]
-    sub eax, ebx
-    imul eax, edx
-    shl eax, 8
-    mov dword [globalzd], eax
-    mov eax, dword [esp + 0x64]
-    and eax, 8
-    test eax, eax
-    jle short .branch_97f
-    mov ecx, edx
-    mov eax, dword [globalposz]
-    neg ecx
-    sub eax, ebp
-    imul eax, ecx
-    shl eax, 8
-    mov dword [globalyscale], ecx
-    mov dword [globalzd], eax
 
-.branch_97f:
+section .sprite_raster_flip_branch align=1 vstart=0x4e02b follows=.sprite_raster_scale_divide
+    jle short .branch_97f
+
+section .sprite_raster align=1 vstart=0x4e049 follows=.sprite_raster_flip_branch
     mov ebp, dword [esp + 0x48]
     mov edi, dword [esp + 0x4c]
     mov esi, dword [esp + 0x8c]

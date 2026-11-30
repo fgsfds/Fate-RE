@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 2008,
-  "unique_code_bytes": 205235,
-  "le_pointers": 11436,
+  "routines": 2039,
+  "unique_code_bytes": 205581,
+  "le_pointers": 11460,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -12698,6 +12698,316 @@
       "loaded_address": "0x4dea3",
       "bytes": 50,
       "le_pointers": 4
+    },
+    {
+      "symbol": "drawsprite_y_scale_origin_inputs_",
+      "object": "spyscale.obj",
+      "object_sha256": "b4b393b38787c4ccc2eeda02212be6acc563b7f12aba302d57278facc0c10255",
+      "sha256": "f6cd6a624f3d32d1d452449fc5e57e7619f7a975b7c52ff8855ba0f20f6c0df8",
+      "raw_offset": "0x734d5",
+      "loaded_address": "0x4ded5",
+      "bytes": 6,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawsprite_y_scale_origin_y_offset_",
+      "object": "spyscale.obj",
+      "object_sha256": "b4b393b38787c4ccc2eeda02212be6acc563b7f12aba302d57278facc0c10255",
+      "sha256": "605399c53926d96c7cdd2489c0672ca8f50f905a17aa13a36c2369c0c113520b",
+      "raw_offset": "0x734db",
+      "loaded_address": "0x4dedb",
+      "bytes": 7,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawsprite_y_scale_origin_repeat_",
+      "object": "spyscale.obj",
+      "object_sha256": "b4b393b38787c4ccc2eeda02212be6acc563b7f12aba302d57278facc0c10255",
+      "sha256": "0d3190fca9cf3377332b6ab6af7e754fb03b39f98404dfd0253ffe17b1686922",
+      "raw_offset": "0x734e2",
+      "loaded_address": "0x4dee2",
+      "bytes": 3,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawsprite_y_scale_repeat_product_",
+      "object": "spyscale.obj",
+      "object_sha256": "b4b393b38787c4ccc2eeda02212be6acc563b7f12aba302d57278facc0c10255",
+      "sha256": "c3ff77f45d80b89c157ef9f9bfb78ec65db49cd685a39367b8eb082b802ca609",
+      "raw_offset": "0x734e5",
+      "loaded_address": "0x4dee5",
+      "bytes": 3,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawsprite_y_scale_sprite_z_",
+      "object": "spyscale.obj",
+      "object_sha256": "b4b393b38787c4ccc2eeda02212be6acc563b7f12aba302d57278facc0c10255",
+      "sha256": "63dc1062267b1aeb706e2fc61fa5e183928b1d4438bc2c5020830a1eafeeaa17",
+      "raw_offset": "0x734e8",
+      "loaded_address": "0x4dee8",
+      "bytes": 3,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawsprite_y_scale_origin_units_",
+      "object": "spyscale.obj",
+      "object_sha256": "b4b393b38787c4ccc2eeda02212be6acc563b7f12aba302d57278facc0c10255",
+      "sha256": "eb179f805f9e6d5d2d94c37f5f0ec1f36b1528156e232f56c554c27ec5f09e3e",
+      "raw_offset": "0x734eb",
+      "loaded_address": "0x4deeb",
+      "bytes": 3,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawsprite_y_scale_adjust_origin_",
+      "object": "spyscale.obj",
+      "object_sha256": "b4b393b38787c4ccc2eeda02212be6acc563b7f12aba302d57278facc0c10255",
+      "sha256": "37d6665f587729bbf9f432d1bd130c873bd0272cadc5394d75ad84665fc79971",
+      "raw_offset": "0x734ee",
+      "loaded_address": "0x4deee",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawsprite_y_scale_center_flag_",
+      "object": "spyscale.obj",
+      "object_sha256": "b4b393b38787c4ccc2eeda02212be6acc563b7f12aba302d57278facc0c10255",
+      "sha256": "3eaacee03922e9b8ab36811a29b8ba17086932c465a041bd1aaf66f5b2307a92",
+      "raw_offset": "0x734f0",
+      "loaded_address": "0x4def0",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawsprite_y_scale_origin_in_ebp_",
+      "object": "spyscale.obj",
+      "object_sha256": "b4b393b38787c4ccc2eeda02212be6acc563b7f12aba302d57278facc0c10255",
+      "sha256": "758333d621152fd781558263d62f8904dbf707af29faff9d9adb9641d787bd27",
+      "raw_offset": "0x734f4",
+      "loaded_address": "0x4def4",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawsprite_y_scale_test_center_flag_",
+      "object": "spyscale.obj",
+      "object_sha256": "b4b393b38787c4ccc2eeda02212be6acc563b7f12aba302d57278facc0c10255",
+      "sha256": "95f28424a64b71cb5a670e8dbb885b550b5078f4d7f214211609385614a65210",
+      "raw_offset": "0x734f6",
+      "loaded_address": "0x4def6",
+      "bytes": 3,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawsprite_y_scale_center_offset_",
+      "object": "spyscale.obj",
+      "object_sha256": "b4b393b38787c4ccc2eeda02212be6acc563b7f12aba302d57278facc0c10255",
+      "sha256": "7b65057578e8d74503ab434bbf734607720c7b94a75cf340e3cdbf863fcd361e",
+      "raw_offset": "0x734fb",
+      "loaded_address": "0x4defb",
+      "bytes": 12,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawsprite_y_scale_center_height_",
+      "object": "spyscale.obj",
+      "object_sha256": "b4b393b38787c4ccc2eeda02212be6acc563b7f12aba302d57278facc0c10255",
+      "sha256": "97e82f90a7079ef05a905192127008811c3d2baca9c0cd18e7cfad88fc9fca18",
+      "raw_offset": "0x73507",
+      "loaded_address": "0x4df07",
+      "bytes": 7,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawsprite_y_scale_apply_center_",
+      "object": "spyscale.obj",
+      "object_sha256": "b4b393b38787c4ccc2eeda02212be6acc563b7f12aba302d57278facc0c10255",
+      "sha256": "73e51f192d27860e77ba4ebca076e48405320bb96f0e75856c3e50d630c15ec4",
+      "raw_offset": "0x7350e",
+      "loaded_address": "0x4df0e",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawsprite_y_scale_test_center_height_",
+      "object": "spyscale.obj",
+      "object_sha256": "b4b393b38787c4ccc2eeda02212be6acc563b7f12aba302d57278facc0c10255",
+      "sha256": "221f3ea9c7ff26d67fa464a457a527c560b32db48d4e7bd9e3ff0dc6e91fd5a0",
+      "raw_offset": "0x73510",
+      "loaded_address": "0x4df10",
+      "bytes": 3,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawsprite_y_scale_odd_center_offset_",
+      "object": "spyscale.obj",
+      "object_sha256": "b4b393b38787c4ccc2eeda02212be6acc563b7f12aba302d57278facc0c10255",
+      "sha256": "83d6d8357eff3b63741b3e81860ea044f5b6cd459a29eed3a2fd9ef0b727de92",
+      "raw_offset": "0x73515",
+      "loaded_address": "0x4df15",
+      "bytes": 3,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawsprite_y_scale_apply_odd_center_",
+      "object": "spyscale.obj",
+      "object_sha256": "b4b393b38787c4ccc2eeda02212be6acc563b7f12aba302d57278facc0c10255",
+      "sha256": "73e51f192d27860e77ba4ebca076e48405320bb96f0e75856c3e50d630c15ec4",
+      "raw_offset": "0x73518",
+      "loaded_address": "0x4df18",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawsprite_raster_state_repeat_height_",
+      "object": "sprstate.obj",
+      "object_sha256": "4cca2c9e3a84e8d2b4b6d28312122a0a90ece058ebb0d7a689c60969fec89b86",
+      "sha256": "8dc2eb2e1bd9df75d41959437a9e674ff5b76d14ce50416d1ce40e717a3347d4",
+      "raw_offset": "0x7351a",
+      "loaded_address": "0x4df1a",
+      "bytes": 20,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawsprite_raster_state_bottom_origin_",
+      "object": "sprstate.obj",
+      "object_sha256": "4cca2c9e3a84e8d2b4b6d28312122a0a90ece058ebb0d7a689c60969fec89b86",
+      "sha256": "d3d89f0058477409ff2336ec40c70bbc837b77eb30f9aa6f3a17675258a26ab0",
+      "raw_offset": "0x7352e",
+      "loaded_address": "0x4df2e",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawsprite_raster_state_clear_orientation_value_",
+      "object": "sprstate.obj",
+      "object_sha256": "4cca2c9e3a84e8d2b4b6d28312122a0a90ece058ebb0d7a689c60969fec89b86",
+      "sha256": "9049874485a8f1709b4aa7781f23c996ed839962afe8fcb8276292bb538b79b8",
+      "raw_offset": "0x73530",
+      "loaded_address": "0x4df30",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawsprite_raster_state_bottom_and_picture_",
+      "object": "sprstate.obj",
+      "object_sha256": "4cca2c9e3a84e8d2b4b6d28312122a0a90ece058ebb0d7a689c60969fec89b86",
+      "sha256": "10ffcd5a4d4bba1e3aa8560ae862de2d5d95e7f845cd7fc953a684c448f6baeb",
+      "raw_offset": "0x73532",
+      "loaded_address": "0x4df32",
+      "bytes": 31,
+      "le_pointers": 2
+    },
+    {
+      "symbol": "drawsprite_raster_state_invalid_picture_",
+      "object": "sprstate.obj",
+      "object_sha256": "4cca2c9e3a84e8d2b4b6d28312122a0a90ece058ebb0d7a689c60969fec89b86",
+      "sha256": "9f2b5c2a807368a523669b16714abbf7f634239bbbe66c7a6e96ca1c9088dea9",
+      "raw_offset": "0x73553",
+      "loaded_address": "0x4df53",
+      "bytes": 8,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "drawsprite_raster_state_visibility_base_",
+      "object": "sprstate.obj",
+      "object_sha256": "4cca2c9e3a84e8d2b4b6d28312122a0a90ece058ebb0d7a689c60969fec89b86",
+      "sha256": "fc9f696517d755b66720efd0243d97e395d98be80bc772c80339d402a4443419",
+      "raw_offset": "0x7355b",
+      "loaded_address": "0x4df5b",
+      "bytes": 36,
+      "le_pointers": 4
+    },
+    {
+      "symbol": "drawsprite_raster_state_visibility_factor_",
+      "object": "sprstate.obj",
+      "object_sha256": "4cca2c9e3a84e8d2b4b6d28312122a0a90ece058ebb0d7a689c60969fec89b86",
+      "sha256": "bb155d42655c4b8a140de8c90406a5c3d233929ce86eafd8f4ec02f6e750df39",
+      "raw_offset": "0x73581",
+      "loaded_address": "0x4df81",
+      "bytes": 13,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "drawsprite_raster_state_store_adjusted_visibility_",
+      "object": "sprstate.obj",
+      "object_sha256": "4cca2c9e3a84e8d2b4b6d28312122a0a90ece058ebb0d7a689c60969fec89b86",
+      "sha256": "f58bc8700ba23d283068335fd124ee3d5e848de40e4facda2097ead70c9122c2",
+      "raw_offset": "0x73594",
+      "loaded_address": "0x4df94",
+      "bytes": 5,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "drawsprite_raster_state_height_exponent_",
+      "object": "sprstate.obj",
+      "object_sha256": "4cca2c9e3a84e8d2b4b6d28312122a0a90ece058ebb0d7a689c60969fec89b86",
+      "sha256": "f10485f2233187277bdb73d49736fba798a8f76d7d504d82bb721950046dff4a",
+      "raw_offset": "0x73599",
+      "loaded_address": "0x4df99",
+      "bytes": 47,
+      "le_pointers": 6
+    },
+    {
+      "symbol": "drawsprite_raster_state_round_height_exponent_",
+      "object": "sprstate.obj",
+      "object_sha256": "4cca2c9e3a84e8d2b4b6d28312122a0a90ece058ebb0d7a689c60969fec89b86",
+      "sha256": "1a39495feb9d6cc90459e332e9a04a84e4ec517214e84dc058fd6d5e4f37c9cc",
+      "raw_offset": "0x735ca",
+      "loaded_address": "0x4dfca",
+      "bytes": 7,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "drawsprite_y_scale_projection_exponent_",
+      "object": "spyscale.obj",
+      "object_sha256": "b4b393b38787c4ccc2eeda02212be6acc563b7f12aba302d57278facc0c10255",
+      "sha256": "54b1785557ceff78b9e5560cbb88c541d98f19f3cb71c71d2bf8d03712bc5fc6",
+      "raw_offset": "0x735d1",
+      "loaded_address": "0x4dfd1",
+      "bytes": 23,
+      "le_pointers": 2
+    },
+    {
+      "symbol": "drawsprite_y_scale_inputs_",
+      "object": "spyscale.obj",
+      "object_sha256": "b4b393b38787c4ccc2eeda02212be6acc563b7f12aba302d57278facc0c10255",
+      "sha256": "be9607c01dae00c88e4125260d07e96f6227ada63c62bd128aa591a008b6de3b",
+      "raw_offset": "0x735e8",
+      "loaded_address": "0x4dfe8",
+      "bytes": 21,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawsprite_y_scale_scale_",
+      "object": "spyscale.obj",
+      "object_sha256": "b4b393b38787c4ccc2eeda02212be6acc563b7f12aba302d57278facc0c10255",
+      "sha256": "a4879911692d5010b102041deeb353b3cf3fc01b122764c8f8ce5bff112b274a",
+      "raw_offset": "0x73605",
+      "loaded_address": "0x4e005",
+      "bytes": 29,
+      "le_pointers": 3
+    },
+    {
+      "symbol": "drawsprite_y_scale_vertical_flip_flag_",
+      "object": "spyscale.obj",
+      "object_sha256": "b4b393b38787c4ccc2eeda02212be6acc563b7f12aba302d57278facc0c10255",
+      "sha256": "fd6603a9a4dce65e46e144da841734f8af5e03116c6d35895bf2f2cd8ae773eb",
+      "raw_offset": "0x73622",
+      "loaded_address": "0x4e022",
+      "bytes": 9,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawsprite_y_scale_flip_vertical_scale_",
+      "object": "spyscale.obj",
+      "object_sha256": "b4b393b38787c4ccc2eeda02212be6acc563b7f12aba302d57278facc0c10255",
+      "sha256": "8543d1b12e07d951e9e92c50c55bc676ce0cd75a3cfb481104abb54eaad84076",
+      "raw_offset": "0x7362d",
+      "loaded_address": "0x4e02d",
+      "bytes": 28,
+      "le_pointers": 3
     },
     {
       "symbol": "ceilspritescan_",
