@@ -1812,6 +1812,65 @@ OBJECT_NAMES.update(dict.fromkeys((
     'drawsprite_floor_right_test_plane_end_',
     'drawsprite_floor_right_test_output_count_',
 ), 'spfrght'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawsprite_floor_height_clip_start_top_plane_',
+    'drawsprite_floor_height_clip_top_end_point_',
+    'drawsprite_floor_height_clip_start_bottom_plane_',
+    'drawsprite_floor_height_clip_initial_bottom_relation_',
+    'drawsprite_floor_height_clip_wrap_bottom_index_',
+    'drawsprite_floor_height_clip_load_bottom_end_',
+    'drawsprite_floor_height_clip_bottom_end_depth_',
+    'drawsprite_floor_height_clip_bottom_end_height_',
+    'drawsprite_floor_height_clip_save_bottom_fraction_',
+    'drawsprite_floor_height_clip_stage_bottom_side_delta_',
+    'drawsprite_floor_height_clip_scale_bottom_side_delta_',
+    'drawsprite_floor_height_clip_emit_bottom_side_',
+    'drawsprite_floor_height_clip_load_bottom_height_end_',
+    'drawsprite_floor_height_clip_save_bottom_out_offset_',
+    'drawsprite_floor_height_clip_stage_bottom_height_delta_',
+    'drawsprite_floor_height_clip_emit_bottom_height_',
+    'drawsprite_floor_height_clip_stage_bottom_depth_delta_',
+    'drawsprite_floor_height_clip_scale_bottom_depth_delta_',
+    'drawsprite_floor_height_clip_stage_bottom_depth_output_',
+    'drawsprite_floor_height_clip_emit_bottom_depth_',
+), 'spfhclip'))
+OBJECT_NAMES['drawsprite_floor_height_clip_reused_floor_right_reset_output_count_4f882_'] = 'spfrght'
+OBJECT_NAMES['drawsprite_floor_height_clip_reused_floor_right_advance_crossing_output_4f9e7_'] = 'spfrght'
+OBJECT_NAMES['drawsprite_floor_height_clip_reused_floor_clip_next_index_4f6f3_'] = 'spfclip'
+OBJECT_NAMES['drawsprite_floor_height_clip_reused_floor_clip_loop_wrap_test_4f6f9_'] = 'spfclip'
+OBJECT_NAMES['drawsprite_floor_height_clip_reused_floor_clip_wrap_index_4f6fd_'] = 'spfclip'
+OBJECT_NAMES['drawsprite_floor_height_clip_reused_floor_clip_stage_relations_4f702_'] = 'spfclip'
+OBJECT_NAMES['drawsprite_floor_height_clip_reused_floor_clip_test_visible_vertex_4f728_'] = 'spfclip'
+OBJECT_NAMES['drawsprite_floor_height_clip_reused_floor_clip_scale_vertex_offsets_4f72c_'] = 'spfclip'
+OBJECT_NAMES['drawsprite_floor_height_clip_reused_floor_clip_emit_visible_vertex_4f73e_'] = 'spfclip'
+OBJECT_NAMES['drawsprite_floor_height_clip_reused_floor_clip_test_crossing_4f773_'] = 'spfclip'
+OBJECT_NAMES['drawsprite_floor_height_clip_reused_floor_clip_fraction_numerator_4f77f_'] = 'spfclip'
+OBJECT_NAMES['drawsprite_floor_height_clip_reused_floor_clip_save_fraction_4f78d_'] = 'spfclip'
+OBJECT_NAMES['drawsprite_floor_height_clip_reused_floor_clip_stage_side_delta_4f79a_'] = 'spfclip'
+OBJECT_NAMES['drawsprite_floor_height_clip_reused_floor_clip_scale_side_delta_4f7b4_'] = 'spfclip'
+OBJECT_NAMES['drawsprite_floor_height_clip_reused_floor_clip_emit_side_intersection_4f7c2_'] = 'spfclip'
+OBJECT_NAMES['drawsprite_floor_height_clip_reused_floor_clip_load_height_end_4f7d9_'] = 'spfclip'
+OBJECT_NAMES['drawsprite_floor_height_clip_reused_floor_clip_save_out_offset_4f7dd_'] = 'spfclip'
+OBJECT_NAMES['drawsprite_floor_height_clip_reused_floor_clip_stage_height_delta_4f7e1_'] = 'spfclip'
+OBJECT_NAMES['drawsprite_floor_height_clip_reused_floor_clip_emit_height_intersection_4f7ff_'] = 'spfclip'
+OBJECT_NAMES['drawsprite_floor_height_clip_reused_floor_clip_stage_depth_delta_4f815_'] = 'spfclip'
+OBJECT_NAMES['drawsprite_floor_height_clip_reused_floor_clip_scale_depth_delta_4f829_'] = 'spfclip'
+OBJECT_NAMES['drawsprite_floor_height_clip_reused_floor_clip_emit_depth_intersection_4f837_'] = 'spfclip'
+OBJECT_NAMES['drawsprite_floor_height_clip_reused_floor_clip_advance_plane_edge_4f84e_'] = 'spfclip'
+OBJECT_NAMES['drawsprite_floor_height_clip_reused_floor_clip_test_plane_end_4f84f_'] = 'spfclip'
+OBJECT_NAMES['drawsprite_floor_height_clip_reused_floor_clip_test_output_count_4f857_'] = 'spfclip'
+OBJECT_NAMES['drawsprite_floor_height_clip_reused_floor_right_test_wrap_4f893_'] = 'spfrght'
+OBJECT_NAMES['drawsprite_floor_height_clip_reused_floor_right_reused_floor_clip_next_index_4f88d_'] = 'spfclip'
+OBJECT_NAMES['drawsprite_floor_height_clip_reused_floor_right_scale_vertex_offsets_4f8cc_'] = 'spfrght'
+OBJECT_NAMES['drawsprite_floor_height_clip_reused_floor_right_copy_visible_vertex_4f8de_'] = 'spfrght'
+OBJECT_NAMES['drawsprite_floor_height_clip_reused_floor_right_advance_visible_output_4f90c_'] = 'spfrght'
+OBJECT_NAMES['drawsprite_floor_height_clip_reused_floor_right_publish_visible_depth_4f90d_'] = 'spfrght'
+OBJECT_NAMES['drawsprite_floor_height_clip_reused_floor_right_reused_floor_clip_test_visible_vertex_4f8c8_'] = 'spfclip'
+OBJECT_NAMES['drawsprite_floor_height_clip_reused_floor_right_reused_floor_clip_test_crossing_4f913_'] = 'spfclip'
+OBJECT_NAMES['drawsprite_floor_height_clip_reused_floor_right_reused_floor_clip_fraction_numerator_4f91f_'] = 'spfclip'
+OBJECT_NAMES['drawsprite_floor_height_clip_reused_floor_right_test_plane_end_4f9ef_'] = 'spfrght'
+OBJECT_NAMES['drawsprite_floor_height_clip_reused_floor_right_test_output_count_4f9f7_'] = 'spfrght'
+OBJECT_NAMES['drawsprite_floor_height_clip_reused_floor_right_reused_floor_clip_advance_plane_edge_4f9ee_'] = 'spfclip'
 OBJECT_NAMES['drawsprite_floor_right_reused_floor_clip_next_index_'] = 'spfclip'
 OBJECT_NAMES['drawsprite_floor_right_reused_floor_clip_wrap_index_'] = 'spfclip'
 OBJECT_NAMES['drawsprite_floor_right_reused_floor_clip_stage_relations_'] = 'spfclip'

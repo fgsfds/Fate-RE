@@ -1303,247 +1303,84 @@ section .sprite_floor_right_next_edge align=1 vstart=0x4f6bd follows=.sprite_flo
 section .sprite_floor_right_reject align=1 vstart=0x4f6c6 follows=.sprite_floor_right_next_edge
     jle near .branch_2b9c
 
-section .sprite_raster align=1 vstart=0x4f6cc follows=.sprite_floor_right_reject
-    mov eax, dword [engine_199110]
-    mov ecx, dword [engine_286b08]
-    imul ecx, eax
-    mov esi, dword [globalhoriz]
-    mov eax, dword [engine_199130]
-    imul eax, esi
-    xor edi, edi
-    add ecx, eax
-    xor esi, esi
+.branch_2029 equ 0x4f6f3
+.branch_2038 equ 0x4f702
+.branch_20a9 equ 0x4f773
+.branch_2184 equ 0x4f84e
+.branch_2185 equ 0x4f84f
+.branch_21c3 equ 0x4f88d
+.branch_21d2 equ 0x4f89c
+.branch_2249 equ 0x4f913
+.branch_2324 equ 0x4f9ee
+.branch_2325 equ 0x4f9ef
+
+section .sprite_floor_top_entry align=1 vstart=0x4f6ee follows=.sprite_floor_right_reject
     jmp near .branch_2185
 
-.branch_2029:
-    lea eax, [esi + 1]
-    mov dword [esp], eax
-    cmp ebp, eax
+section .sprite_floor_top_wrap align=1 vstart=0x4f6fb follows=.sprite_floor_top_entry
     jne short .branch_2038
-    xor edx, edx
-    mov dword [esp], edx
 
-.branch_2038:
-    mov edx, dword [esp]
-    mov eax, ecx
-    mov ecx, dword [engine_286b08]
-    mov ebx, dword [edx*4 + engine_199110]
-    imul ebx, ecx
-    mov edx, dword [edx*4 + engine_199130]
-    imul edx, dword [globalhoriz]
-    lea ecx, [ebx + edx]
-    test eax, eax
+section .sprite_floor_top_vertex_gate align=1 vstart=0x4f72a follows=.sprite_floor_top_wrap
     jl short .branch_20a9
-    mov edx, esi
-    shl edx, 2
-    mov dword [esp + 0x74], edx
-    mov edx, edi
-    shl edx, 2
-    mov dword [esp + 0x70], edx
-    mov edx, dword [esp + 0x74]
-    mov ebx, dword [esp + 0x70]
-    mov edx, dword [edx + engine_1990b0]
-    mov dword [ebx + engine_199050], edx
-    mov edx, dword [esp + 0x74]
-    mov edx, dword [edx + engine_199110]
-    mov dword [ebx + engine_199070], edx
-    mov edx, dword [esp + 0x74]
-    mov edx, dword [edx + engine_199130]
-    inc edi
-    mov dword [ebx + engine_199090], edx
 
-.branch_20a9:
-    mov edx, eax
-    xor edx, ecx
-    test edx, edx
+section .sprite_floor_top_cross_gate align=1 vstart=0x4f779 follows=.sprite_floor_top_vertex_gate
     jge near .branch_2184
-    mov ebx, eax
-    sub ebx, ecx
-    mov edx, eax
-    sar edx, 2
-    shl eax, 0x1e
+
+section .sprite_floor_top_fraction_divide align=1 vstart=0x4f78b follows=.sprite_floor_top_cross_gate
     idiv ebx
-    mov dword [esp + 0x7c], eax
-    mov eax, esi
-    shl eax, 2
-    mov dword [esp + 0x78], eax
-    mov eax, dword [esp]
-    mov edx, dword [esp + 0x78]
-    shl eax, 2
-    mov ebx, dword [edx + engine_1990b0]
-    mov dword [esp + 0x74], eax
-    mov eax, dword [eax + engine_1990b0]
-    sub eax, ebx
-    mov ebx, eax
-    mov eax, dword [esp + 0x7c]
-    imul ebx
-    shrd eax, edx, 0x1e
-    mov edx, dword [esp + 0x78]
-    mov ebx, dword [edx + engine_1990b0]
-    mov edx, edi
-    shl edx, 2
-    add eax, ebx
-    mov dword [edx + engine_199050], eax
-    mov eax, dword [esp + 0x74]
-    mov dword [esp + 0x70], edx
-    mov edx, dword [esp + 0x78]
-    mov eax, dword [eax + engine_199110]
-    mov ebx, dword [edx + engine_199110]
-    sub eax, ebx
-    mov ebx, eax
-    mov eax, dword [esp + 0x7c]
-    imul ebx
-    shrd eax, edx, 0x1e
-    mov edx, dword [esp + 0x78]
-    mov ebx, dword [edx + engine_199110]
-    mov edx, dword [esp + 0x70]
-    add eax, ebx
-    mov dword [edx + engine_199070], eax
-    mov eax, dword [esp + 0x74]
-    mov edx, dword [esp + 0x78]
-    mov eax, dword [eax + engine_199130]
-    mov ebx, dword [edx + engine_199130]
-    sub eax, ebx
-    mov ebx, eax
-    mov eax, dword [esp + 0x7c]
-    imul ebx
-    shrd eax, edx, 0x1e
-    mov edx, dword [esp + 0x78]
-    mov ebx, dword [edx + engine_199130]
-    mov edx, dword [esp + 0x70]
-    add eax, ebx
-    inc edi
-    mov dword [edx + engine_199090], eax
 
-.branch_2184:
-    inc esi
+section .sprite_floor_top_side_product align=1 vstart=0x4f7bc follows=.sprite_floor_top_fraction_divide
+    imul ebx
+    shrd eax, edx, 0x1e
 
-.branch_2185:
-    cmp esi, ebp
+section .sprite_floor_top_height_product align=1 vstart=0x4f7f9 follows=.sprite_floor_top_side_product
+    imul ebx
+    shrd eax, edx, 0x1e
+
+section .sprite_floor_top_depth_product align=1 vstart=0x4f831 follows=.sprite_floor_top_height_product
+    imul ebx
+    shrd eax, edx, 0x1e
+
+section .sprite_floor_top_next_edge align=1 vstart=0x4f851 follows=.sprite_floor_top_depth_product
     jl near .branch_2029
-    cmp edi, 2
+
+section .sprite_floor_top_reject align=1 vstart=0x4f85a follows=.sprite_floor_top_next_edge
     jle near .branch_2b9c
-    mov eax, dword [globalhoriz]
-    sub eax, dword [engine_286af4]
-    mov ecx, dword [engine_199090]
-    imul ecx, eax
-    mov esi, dword [engine_286b08]
-    mov eax, dword [engine_199070]
-    imul eax, esi
-    xor ebp, ebp
-    add ecx, eax
-    xor esi, esi
+
+section .sprite_floor_bottom_entry align=1 vstart=0x4f888 follows=.sprite_floor_top_reject
     jmp near .branch_2325
 
-.branch_21c3:
-    lea eax, [esi + 1]
-    mov dword [esp], eax
-    cmp edi, eax
+section .sprite_floor_bottom_wrap align=1 vstart=0x4f895 follows=.sprite_floor_bottom_entry
     jne short .branch_21d2
-    xor ebx, ebx
-    mov dword [esp], ebx
 
-.branch_21d2:
-    mov ebx, dword [globalhoriz]
-    mov eax, ecx
-    mov ecx, dword [engine_286af4]
-    mov edx, dword [esp]
-    sub ebx, ecx
-    imul ebx, dword [edx*4 + engine_199090]
-    mov edx, dword [edx*4 + engine_199070]
-    imul edx, dword [engine_286b08]
-    lea ecx, [edx + ebx]
-    test eax, eax
+section .sprite_floor_bottom_vertex_gate align=1 vstart=0x4f8ca follows=.sprite_floor_bottom_wrap
     jg short .branch_2249
-    mov edx, esi
-    shl edx, 2
-    mov dword [esp + 0x74], edx
-    mov edx, ebp
-    shl edx, 2
-    mov dword [esp + 0x70], edx
-    mov edx, dword [esp + 0x74]
-    mov ebx, dword [esp + 0x70]
-    mov edx, dword [edx + engine_199050]
-    mov dword [ebx + engine_1990b0], edx
-    mov edx, dword [esp + 0x74]
-    mov edx, dword [edx + engine_199070]
-    mov dword [ebx + engine_199110], edx
-    mov edx, dword [esp + 0x74]
-    mov edx, dword [edx + engine_199090]
-    inc ebp
-    mov dword [ebx + engine_199130], edx
 
-.branch_2249:
-    mov edx, eax
-    xor edx, ecx
-    test edx, edx
+section .sprite_floor_bottom_cross_gate align=1 vstart=0x4f919 follows=.sprite_floor_bottom_vertex_gate
     jge near .branch_2324
-    mov ebx, eax
-    sub ebx, ecx
-    mov edx, eax
-    sar edx, 2
-    shl eax, 0x1e
+
+section .sprite_floor_bottom_fraction_divide align=1 vstart=0x4f92b follows=.sprite_floor_bottom_cross_gate
     idiv ebx
-    mov dword [esp + 0x70], eax
-    mov eax, esi
-    shl eax, 2
-    mov dword [esp + 0x74], eax
-    mov eax, dword [esp]
-    mov edx, dword [esp + 0x74]
-    shl eax, 2
-    mov ebx, dword [edx + engine_199050]
-    mov dword [esp + 0x78], eax
-    mov eax, dword [eax + engine_199050]
-    sub eax, ebx
-    mov ebx, eax
-    mov eax, dword [esp + 0x70]
-    imul ebx
-    shrd eax, edx, 0x1e
-    mov edx, dword [esp + 0x74]
-    mov ebx, dword [edx + engine_199050]
-    mov edx, ebp
-    shl edx, 2
-    add eax, ebx
-    mov dword [edx + engine_1990b0], eax
-    mov eax, dword [esp + 0x78]
-    mov dword [esp + 0x7c], edx
-    mov edx, dword [esp + 0x74]
-    mov eax, dword [eax + engine_199070]
-    mov ebx, dword [edx + engine_199070]
-    sub eax, ebx
-    mov ebx, eax
-    mov eax, dword [esp + 0x70]
-    imul ebx
-    shrd eax, edx, 0x1e
-    mov edx, dword [esp + 0x74]
-    mov ebx, dword [edx + engine_199070]
-    mov edx, dword [esp + 0x7c]
-    add eax, ebx
-    mov dword [edx + engine_199110], eax
-    mov eax, dword [esp + 0x78]
-    mov edx, dword [esp + 0x74]
-    mov eax, dword [eax + engine_199090]
-    mov ebx, dword [edx + engine_199090]
-    sub eax, ebx
-    mov ebx, eax
-    mov eax, dword [esp + 0x70]
-    imul ebx
-    shrd eax, edx, 0x1e
-    mov edx, dword [esp + 0x74]
-    mov ebx, dword [edx + engine_199090]
-    mov edx, dword [esp + 0x7c]
-    add eax, ebx
-    inc ebp
-    mov dword [edx + engine_199130], eax
 
-.branch_2324:
-    inc esi
+section .sprite_floor_bottom_side_product align=1 vstart=0x4f95c follows=.sprite_floor_bottom_fraction_divide
+    imul ebx
+    shrd eax, edx, 0x1e
 
-.branch_2325:
-    cmp esi, edi
+section .sprite_floor_bottom_height_product align=1 vstart=0x4f999 follows=.sprite_floor_bottom_side_product
+    imul ebx
+    shrd eax, edx, 0x1e
+
+section .sprite_floor_bottom_depth_product align=1 vstart=0x4f9d1 follows=.sprite_floor_bottom_height_product
+    imul ebx
+    shrd eax, edx, 0x1e
+
+section .sprite_floor_bottom_next_edge align=1 vstart=0x4f9f1 follows=.sprite_floor_bottom_depth_product
     jl near .branch_21c3
-    cmp ebp, 2
+
+section .sprite_floor_bottom_reject align=1 vstart=0x4f9fa follows=.sprite_floor_bottom_next_edge
     jle near .branch_2b9c
+
+section .sprite_raster align=1 vstart=0x4fa00 follows=.sprite_floor_bottom_reject
     mov ecx, 0xffffffff
     mov esi, 0x7fffffff
     mov eax, 0x80000000

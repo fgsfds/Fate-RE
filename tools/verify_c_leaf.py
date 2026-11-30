@@ -9958,6 +9958,214 @@ LEAF_CODE_SLICES['drawsprite_floor_right_reused_floor_clip_advance_plane_edge_']
 DATA_OFFSETS.update({
 })
 
+LEAVES.update({
+    'drawsprite_floor_height_clip_start_top_plane_': (0x74ccc, 34),
+    'drawsprite_floor_height_clip_top_end_point_': (0x74d07, 33),
+    'drawsprite_floor_height_clip_start_bottom_plane_': (0x74e60, 34),
+    'drawsprite_floor_height_clip_initial_bottom_relation_': (0x74e84, 4),
+    'drawsprite_floor_height_clip_wrap_bottom_index_': (0x74e97, 5),
+    'drawsprite_floor_height_clip_load_bottom_end_': (0x74e9c, 19),
+    'drawsprite_floor_height_clip_bottom_end_depth_': (0x74eaf, 8),
+    'drawsprite_floor_height_clip_bottom_end_height_': (0x74eb7, 17),
+    'drawsprite_floor_height_clip_save_bottom_fraction_': (0x74f2d, 13),
+    'drawsprite_floor_height_clip_stage_bottom_side_delta_': (0x74f3a, 26),
+    'drawsprite_floor_height_clip_scale_bottom_side_delta_': (0x74f54, 8),
+    'drawsprite_floor_height_clip_emit_bottom_side_': (0x74f62, 23),
+    'drawsprite_floor_height_clip_load_bottom_height_end_': (0x74f79, 4),
+    'drawsprite_floor_height_clip_save_bottom_out_offset_': (0x74f7d, 4),
+    'drawsprite_floor_height_clip_stage_bottom_height_delta_': (0x74f81, 24),
+    'drawsprite_floor_height_clip_emit_bottom_height_': (0x74f9f, 22),
+    'drawsprite_floor_height_clip_stage_bottom_depth_delta_': (0x74fb5, 20),
+    'drawsprite_floor_height_clip_scale_bottom_depth_delta_': (0x74fc9, 8),
+    'drawsprite_floor_height_clip_stage_bottom_depth_output_': (0x74fd7, 16),
+    'drawsprite_floor_height_clip_emit_bottom_depth_': (0x74fe8, 6),
+})
+LEAF_CODE_SLICES.update({
+    'drawsprite_floor_height_clip_start_top_plane_': ('start_top_clip_', 3, 37, 41),
+    'drawsprite_floor_height_clip_top_end_point_': ('next_top_clip_', 1, 34, 36),
+    'drawsprite_floor_height_clip_start_bottom_plane_': ('start_bottom_clip_', 2, 36, 43),
+    'drawsprite_floor_height_clip_initial_bottom_relation_': ('start_bottom_clip_', 36, 40, 43),
+    'drawsprite_floor_height_clip_wrap_bottom_index_': ('wrap_bottom_clip_index_', 7, 12, 18),
+    'drawsprite_floor_height_clip_load_bottom_end_': ('stage_bottom_clip_', 11, 30, 64),
+    'drawsprite_floor_height_clip_bottom_end_depth_': ('stage_bottom_clip_', 32, 40, 64),
+    'drawsprite_floor_height_clip_bottom_end_height_': ('next_bottom_clip_height_', 0, 17, 18),
+    'drawsprite_floor_height_clip_save_bottom_fraction_': ('save_bottom_fraction_', 9, 22, 27),
+    'drawsprite_floor_height_clip_stage_bottom_side_delta_': ('prepare_bottom_x_delta_', 20, 46, 50),
+    'drawsprite_floor_height_clip_scale_bottom_side_delta_': ('prepare_bottom_y_delta_', 41, 49, 57),
+    'drawsprite_floor_height_clip_emit_bottom_side_': ('emit_bottom_cross_side_', 13, 36, 38),
+    'drawsprite_floor_height_clip_load_bottom_height_end_': ('prepare_bottom_y_delta_', 21, 25, 57),
+    'drawsprite_floor_height_clip_save_bottom_out_offset_': ('save_bottom_output_', 9, 13, 18),
+    'drawsprite_floor_height_clip_stage_bottom_height_delta_': ('prepare_bottom_y_delta_', 25, 49, 57),
+    'drawsprite_floor_height_clip_emit_bottom_height_': ('emit_bottom_cross_height_', 17, 39, 41),
+    'drawsprite_floor_height_clip_stage_bottom_depth_delta_': ('prepare_bottom_z_delta_', 21, 41, 43),
+    'drawsprite_floor_height_clip_scale_bottom_depth_delta_': ('prepare_bottom_y_delta_', 41, 49, 57),
+    'drawsprite_floor_height_clip_stage_bottom_depth_output_': ('emit_bottom_cross_depth_', 17, 33, 44),
+    'drawsprite_floor_height_clip_emit_bottom_depth_': ('emit_bottom_cross_depth_', 33, 39, 44),
+})
+LEAF_CONTEXT_SHA256.update({
+    'start_top_clip_': '5a6cd7daeee0fb6e79fd5de167a302c8218d5f8ac3c709f664ec234ff786d673',
+    'next_top_clip_': 'a585aefc0d1ff165b4652e58c6e3544051cb5b35851241d9a9c0cf8cecc06a86',
+    'start_bottom_clip_': 'a01f1fb3c259703241471ec6d0b398fa02a878112a6a9aba66c812aab568c342',
+    'wrap_bottom_clip_index_': '8f54edccd470a70cf1346fc937a126a7514a22803260cea97b1fed653c163fef',
+    'stage_bottom_clip_': '1471af1a47ee1416afe3f2b500ae7894418962ee80790e70d543048f37d14c30',
+    'next_bottom_clip_height_': '015afd38db628b5d8860c52c13e32930300cf2f6de06d35e4f4c810679ab73ac',
+    'save_bottom_fraction_': '8e87bfeb9256abf338e827fd672d8b084158416381f5c355533e3ae4426f7600',
+    'save_bottom_output_': 'fab3279774d091346e3ed3c80828d3ebe7555663f98fcba0ad4f3f2d0ac4023e',
+    'prepare_bottom_x_delta_': '3626dd2a8c698152c3904de2c631838d52a150e9fa50d8fe6519785d7527036e',
+    'emit_bottom_cross_side_': '213ec8fd98ba939f058d4264977756cf2c8625e207132e1a70d99a583fb9610e',
+    'prepare_bottom_y_delta_': 'd93d819dcd7e04859d5e1a48a140f2bef1ae9b87d2bd0297bc8789e5bc1aaf36',
+    'prepare_bottom_z_delta_': '58e32e6125dc7742eb5030e95499d3e925a161be559aa273d7b5f1c66525c554',
+    'emit_bottom_cross_height_': '66242981456acd793692df2aab1993685b112b3bb0253ce29b6606745692ede2',
+    'emit_bottom_cross_depth_': 'cb216b976688fc32b3729a4e80294d49c1a03a00da769cae49e79882f6b4c326',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'start_top_clip_': {4: ('_floor_eye_height', False, 0), 10: ('_half_view_width', False, 0), 19: ('_view_horizon', False, 0), 24: ('_floor_depth', False, 0)},
+    'next_top_clip_': {3: ('_half_view_width', False, 0), 10: ('_floor_eye_height', False, 0), 20: ('_floor_depth', False, 0), 27: ('_view_horizon', False, 0)},
+    'start_bottom_clip_': {3: ('_view_horizon', False, 0), 9: ('_view_height', False, 0), 15: ('_staged_depth', False, 0), 24: ('_half_view_width', False, 0), 29: ('_staged_height', False, 0)},
+    'stage_bottom_clip_': {13: ('_view_horizon', False, 0), 21: ('_view_height', False, 0), 36: ('_staged_depth', False, 0), 43: ('_staged_height', False, 0), 50: ('_half_view_width', False, 0)},
+    'next_bottom_clip_height_': {3: ('_staged_height', False, 0), 10: ('_half_view_width', False, 0)},
+    'prepare_bottom_x_delta_': {32: ('_staged_side', False, 0), 42: ('_staged_side', False, 0)},
+    'emit_bottom_cross_side_': {19: ('_staged_side', False, 0), 32: ('_floor_side', False, 0)},
+    'prepare_bottom_y_delta_': {31: ('_staged_height', False, 0), 37: ('_staged_height', False, 0)},
+    'prepare_bottom_z_delta_': {31: ('_staged_depth', False, 0), 37: ('_staged_depth', False, 0)},
+    'emit_bottom_cross_height_': {23: ('_staged_height', False, 0), 35: ('_floor_eye_height', False, 0)},
+    'emit_bottom_cross_depth_': {23: ('_staged_depth', False, 0), 35: ('_floor_depth', False, 0)},
+})
+drawsprite_floor_height_clip_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 4, 4, 9, False, [1, 2], [2, 1], 0, '_floor_eye_height'],
+        [1, 10, 4, 9, False, [1, 2], [2, 2], 0, '_half_view_width'],
+        [1, 19, 4, 9, False, [1, 2], [2, 3], 0, '_view_horizon'],
+        [1, 24, 4, 9, False, [1, 2], [2, 4], 0, '_floor_depth'],
+        [1, 44, 4, 9, False, [1, 2], [2, 2], 0, '_half_view_width'],
+        [1, 51, 4, 9, False, [1, 2], [2, 1], 0, '_floor_eye_height'],
+        [1, 61, 4, 9, False, [1, 2], [2, 4], 0, '_floor_depth'],
+        [1, 68, 4, 9, False, [1, 2], [2, 3], 0, '_view_horizon'],
+        [1, 80, 4, 9, False, [1, 2], [2, 3], 0, '_view_horizon'],
+        [1, 86, 4, 9, False, [1, 2], [2, 5], 0, '_view_height'],
+        [1, 92, 4, 9, False, [1, 2], [2, 6], 0, '_staged_depth'],
+        [1, 101, 4, 9, False, [1, 2], [2, 2], 0, '_half_view_width'],
+        [1, 106, 4, 9, False, [1, 2], [2, 7], 0, '_staged_height'],
+        [1, 151, 4, 9, False, [1, 2], [2, 3], 0, '_view_horizon'],
+        [1, 159, 4, 9, False, [1, 2], [2, 5], 0, '_view_height'],
+        [1, 174, 4, 9, False, [1, 2], [2, 6], 0, '_staged_depth'],
+        [1, 181, 4, 9, False, [1, 2], [2, 7], 0, '_staged_height'],
+        [1, 188, 4, 9, False, [1, 2], [2, 2], 0, '_half_view_width'],
+        [1, 205, 4, 9, False, [1, 2], [2, 7], 0, '_staged_height'],
+        [1, 212, 4, 9, False, [1, 2], [2, 2], 0, '_half_view_width'],
+        [1, 297, 4, 9, False, [1, 2], [2, 8], 0, '_staged_side'],
+        [1, 307, 4, 9, False, [1, 2], [2, 8], 0, '_staged_side'],
+        [1, 334, 4, 9, False, [1, 2], [2, 8], 0, '_staged_side'],
+        [1, 347, 4, 9, False, [1, 2], [2, 9], 0, '_floor_side'],
+        [1, 384, 4, 9, False, [1, 2], [2, 7], 0, '_staged_height'],
+        [1, 390, 4, 9, False, [1, 2], [2, 7], 0, '_staged_height'],
+        [1, 441, 4, 9, False, [1, 2], [2, 6], 0, '_staged_depth'],
+        [1, 447, 4, 9, False, [1, 2], [2, 6], 0, '_staged_depth'],
+        [1, 476, 4, 9, False, [1, 2], [2, 7], 0, '_staged_height'],
+        [1, 488, 4, 9, False, [1, 2], [2, 1], 0, '_floor_eye_height'],
+        [1, 517, 4, 9, False, [1, 2], [2, 6], 0, '_staged_depth'],
+        [1, 529, 4, 9, False, [1, 2], [2, 4], 0, '_floor_depth'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'start_top_clip_',
+    'next_top_clip_',
+    'start_bottom_clip_',
+    'wrap_bottom_clip_index_',
+    'stage_bottom_clip_',
+    'next_bottom_clip_height_',
+    'save_bottom_fraction_',
+    'save_bottom_output_',
+    'prepare_bottom_x_delta_',
+    'emit_bottom_cross_side_',
+    'prepare_bottom_y_delta_',
+    'prepare_bottom_z_delta_',
+    'emit_bottom_cross_height_',
+    'emit_bottom_cross_depth_',
+), drawsprite_floor_height_clip_records))
+
+
+# Reuse previously checked C contexts at the wall-sprite placements.
+LEAVES['drawsprite_floor_height_clip_reused_floor_right_reset_output_count_4f882_'] = (0x74e82, 2)
+LEAF_CODE_SLICES['drawsprite_floor_height_clip_reused_floor_right_reset_output_count_4f882_'] = ('clear_right_output_', 0, 2, 3)
+LEAVES['drawsprite_floor_height_clip_reused_floor_right_advance_crossing_output_4f9e7_'] = (0x74fe7, 1)
+LEAF_CODE_SLICES['drawsprite_floor_height_clip_reused_floor_right_advance_crossing_output_4f9e7_'] = ('advance_right_clip_output_', 0, 1, 2)
+LEAVES['drawsprite_floor_height_clip_reused_floor_clip_next_index_4f6f3_'] = (0x74cf3, 6)
+LEAF_CODE_SLICES['drawsprite_floor_height_clip_reused_floor_clip_next_index_4f6f3_'] = ('set_next_clip_index_', 9, 15, 20)
+LEAVES['drawsprite_floor_height_clip_reused_floor_clip_loop_wrap_test_4f6f9_'] = (0x74cf9, 2)
+LEAF_CODE_SLICES['drawsprite_floor_height_clip_reused_floor_clip_loop_wrap_test_4f6f9_'] = ('next_clip_is_past_end_', 0, 2, 11)
+LEAVES['drawsprite_floor_height_clip_reused_floor_clip_wrap_index_4f6fd_'] = (0x74cfd, 5)
+LEAF_CODE_SLICES['drawsprite_floor_height_clip_reused_floor_clip_wrap_index_4f6fd_'] = ('wrap_next_clip_index_', 10, 15, 24)
+LEAVES['drawsprite_floor_height_clip_reused_floor_clip_stage_relations_4f702_'] = (0x74d02, 5)
+LEAF_CODE_SLICES['drawsprite_floor_height_clip_reused_floor_clip_stage_relations_4f702_'] = ('stage_clip_relations_', 13, 18, 20)
+LEAVES['drawsprite_floor_height_clip_reused_floor_clip_test_visible_vertex_4f728_'] = (0x74d28, 2)
+LEAF_CODE_SLICES['drawsprite_floor_height_clip_reused_floor_clip_test_visible_vertex_4f728_'] = ('clip_vertex_is_left_visible_', 0, 2, 7)
+LEAVES['drawsprite_floor_height_clip_reused_floor_clip_scale_vertex_offsets_4f72c_'] = (0x74d2c, 18)
+LEAF_CODE_SLICES['drawsprite_floor_height_clip_reused_floor_clip_scale_vertex_offsets_4f72c_'] = ('stage_left_clip_offsets_', 10, 28, 30)
+LEAVES['drawsprite_floor_height_clip_reused_floor_clip_emit_visible_vertex_4f73e_'] = (0x74d3e, 53)
+LEAF_CODE_SLICES['drawsprite_floor_height_clip_reused_floor_clip_emit_visible_vertex_4f73e_'] = ('emit_left_visible_vertex_', 20, 73, 82)
+LEAVES['drawsprite_floor_height_clip_reused_floor_clip_test_crossing_4f773_'] = (0x74d73, 6)
+LEAF_CODE_SLICES['drawsprite_floor_height_clip_reused_floor_clip_test_crossing_4f773_'] = ('edge_crosses_plane_', 1, 7, 17)
+LEAVES['drawsprite_floor_height_clip_reused_floor_clip_fraction_numerator_4f77f_'] = (0x74d7f, 12)
+LEAF_CODE_SLICES['drawsprite_floor_height_clip_reused_floor_clip_fraction_numerator_4f77f_'] = ('prepare_clip_fraction_', 2, 14, 17)
+LEAVES['drawsprite_floor_height_clip_reused_floor_clip_save_fraction_4f78d_'] = (0x74d8d, 13)
+LEAF_CODE_SLICES['drawsprite_floor_height_clip_reused_floor_clip_save_fraction_4f78d_'] = ('save_clip_fraction_', 9, 22, 27)
+LEAVES['drawsprite_floor_height_clip_reused_floor_clip_stage_side_delta_4f79a_'] = (0x74d9a, 26)
+LEAF_CODE_SLICES['drawsprite_floor_height_clip_reused_floor_clip_stage_side_delta_4f79a_'] = ('prepare_left_x_delta_', 20, 46, 50)
+LEAVES['drawsprite_floor_height_clip_reused_floor_clip_scale_side_delta_4f7b4_'] = (0x74db4, 8)
+LEAF_CODE_SLICES['drawsprite_floor_height_clip_reused_floor_clip_scale_side_delta_4f7b4_'] = ('prepare_left_y_delta_', 41, 49, 57)
+LEAVES['drawsprite_floor_height_clip_reused_floor_clip_emit_side_intersection_4f7c2_'] = (0x74dc2, 23)
+LEAF_CODE_SLICES['drawsprite_floor_height_clip_reused_floor_clip_emit_side_intersection_4f7c2_'] = ('emit_left_cross_side_', 13, 36, 38)
+LEAVES['drawsprite_floor_height_clip_reused_floor_clip_load_height_end_4f7d9_'] = (0x74dd9, 4)
+LEAF_CODE_SLICES['drawsprite_floor_height_clip_reused_floor_clip_load_height_end_4f7d9_'] = ('prepare_left_y_delta_', 21, 25, 57)
+LEAVES['drawsprite_floor_height_clip_reused_floor_clip_save_out_offset_4f7dd_'] = (0x74ddd, 4)
+LEAF_CODE_SLICES['drawsprite_floor_height_clip_reused_floor_clip_save_out_offset_4f7dd_'] = ('save_cross_output_', 9, 13, 15)
+LEAVES['drawsprite_floor_height_clip_reused_floor_clip_stage_height_delta_4f7e1_'] = (0x74de1, 24)
+LEAF_CODE_SLICES['drawsprite_floor_height_clip_reused_floor_clip_stage_height_delta_4f7e1_'] = ('prepare_left_y_delta_', 25, 49, 57)
+LEAVES['drawsprite_floor_height_clip_reused_floor_clip_emit_height_intersection_4f7ff_'] = (0x74dff, 22)
+LEAF_CODE_SLICES['drawsprite_floor_height_clip_reused_floor_clip_emit_height_intersection_4f7ff_'] = ('emit_left_cross_height_', 17, 39, 41)
+LEAVES['drawsprite_floor_height_clip_reused_floor_clip_stage_depth_delta_4f815_'] = (0x74e15, 20)
+LEAF_CODE_SLICES['drawsprite_floor_height_clip_reused_floor_clip_stage_depth_delta_4f815_'] = ('prepare_left_z_delta_', 21, 41, 43)
+LEAVES['drawsprite_floor_height_clip_reused_floor_clip_scale_depth_delta_4f829_'] = (0x74e29, 8)
+LEAF_CODE_SLICES['drawsprite_floor_height_clip_reused_floor_clip_scale_depth_delta_4f829_'] = ('prepare_left_y_delta_', 41, 49, 57)
+LEAVES['drawsprite_floor_height_clip_reused_floor_clip_emit_depth_intersection_4f837_'] = (0x74e37, 23)
+LEAF_CODE_SLICES['drawsprite_floor_height_clip_reused_floor_clip_emit_depth_intersection_4f837_'] = ('emit_left_cross_depth_', 18, 41, 46)
+LEAVES['drawsprite_floor_height_clip_reused_floor_clip_advance_plane_edge_4f84e_'] = (0x74e4e, 1)
+LEAF_CODE_SLICES['drawsprite_floor_height_clip_reused_floor_clip_advance_plane_edge_4f84e_'] = ('next_left_clip_edge_', 0, 1, 2)
+LEAVES['drawsprite_floor_height_clip_reused_floor_clip_test_plane_end_4f84f_'] = (0x74e4f, 2)
+LEAF_CODE_SLICES['drawsprite_floor_height_clip_reused_floor_clip_test_plane_end_4f84f_'] = ('finish_left_clip_plane_', 0, 2, 10)
+LEAVES['drawsprite_floor_height_clip_reused_floor_clip_test_output_count_4f857_'] = (0x74e57, 3)
+LEAF_CODE_SLICES['drawsprite_floor_height_clip_reused_floor_clip_test_output_count_4f857_'] = ('enough_left_clip_vertices_', 0, 3, 11)
+LEAVES['drawsprite_floor_height_clip_reused_floor_right_test_wrap_4f893_'] = (0x74e93, 2)
+LEAF_CODE_SLICES['drawsprite_floor_height_clip_reused_floor_right_test_wrap_4f893_'] = ('right_clip_is_past_end_', 0, 2, 11)
+LEAVES['drawsprite_floor_height_clip_reused_floor_right_reused_floor_clip_next_index_4f88d_'] = (0x74e8d, 6)
+LEAF_CODE_SLICES['drawsprite_floor_height_clip_reused_floor_right_reused_floor_clip_next_index_4f88d_'] = ('set_next_clip_index_', 9, 15, 20)
+LEAVES['drawsprite_floor_height_clip_reused_floor_right_scale_vertex_offsets_4f8cc_'] = (0x74ecc, 18)
+LEAF_CODE_SLICES['drawsprite_floor_height_clip_reused_floor_right_scale_vertex_offsets_4f8cc_'] = ('stage_right_clip_offsets_', 10, 28, 37)
+LEAVES['drawsprite_floor_height_clip_reused_floor_right_copy_visible_vertex_4f8de_'] = (0x74ede, 46)
+LEAF_CODE_SLICES['drawsprite_floor_height_clip_reused_floor_right_copy_visible_vertex_4f8de_'] = ('emit_right_visible_vertex_', 19, 65, 76)
+LEAVES['drawsprite_floor_height_clip_reused_floor_right_advance_visible_output_4f90c_'] = (0x74f0c, 1)
+LEAF_CODE_SLICES['drawsprite_floor_height_clip_reused_floor_right_advance_visible_output_4f90c_'] = ('advance_right_clip_output_', 0, 1, 2)
+LEAVES['drawsprite_floor_height_clip_reused_floor_right_publish_visible_depth_4f90d_'] = (0x74f0d, 6)
+LEAF_CODE_SLICES['drawsprite_floor_height_clip_reused_floor_right_publish_visible_depth_4f90d_'] = ('emit_right_visible_vertex_', 65, 71, 76)
+LEAVES['drawsprite_floor_height_clip_reused_floor_right_reused_floor_clip_test_visible_vertex_4f8c8_'] = (0x74ec8, 2)
+LEAF_CODE_SLICES['drawsprite_floor_height_clip_reused_floor_right_reused_floor_clip_test_visible_vertex_4f8c8_'] = ('clip_vertex_is_left_visible_', 0, 2, 7)
+LEAVES['drawsprite_floor_height_clip_reused_floor_right_reused_floor_clip_test_crossing_4f913_'] = (0x74f13, 6)
+LEAF_CODE_SLICES['drawsprite_floor_height_clip_reused_floor_right_reused_floor_clip_test_crossing_4f913_'] = ('edge_crosses_plane_', 1, 7, 17)
+LEAVES['drawsprite_floor_height_clip_reused_floor_right_reused_floor_clip_fraction_numerator_4f91f_'] = (0x74f1f, 12)
+LEAF_CODE_SLICES['drawsprite_floor_height_clip_reused_floor_right_reused_floor_clip_fraction_numerator_4f91f_'] = ('prepare_clip_fraction_', 2, 14, 17)
+LEAVES['drawsprite_floor_height_clip_reused_floor_right_test_plane_end_4f9ef_'] = (0x74fef, 2)
+LEAF_CODE_SLICES['drawsprite_floor_height_clip_reused_floor_right_test_plane_end_4f9ef_'] = ('right_clip_loop_', 0, 2, 10)
+LEAVES['drawsprite_floor_height_clip_reused_floor_right_test_output_count_4f9f7_'] = (0x74ff7, 3)
+LEAF_CODE_SLICES['drawsprite_floor_height_clip_reused_floor_right_test_output_count_4f9f7_'] = ('enough_right_clip_vertices_', 0, 3, 11)
+LEAVES['drawsprite_floor_height_clip_reused_floor_right_reused_floor_clip_advance_plane_edge_4f9ee_'] = (0x74fee, 1)
+LEAF_CODE_SLICES['drawsprite_floor_height_clip_reused_floor_right_reused_floor_clip_advance_plane_edge_4f9ee_'] = ('next_left_clip_edge_', 0, 1, 2)
+DATA_OFFSETS.update({
+    '_view_horizon': 0x286ae4,
+    '_view_height': 0x286af4,
+})
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

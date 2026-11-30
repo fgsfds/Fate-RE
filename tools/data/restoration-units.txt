@@ -653,3 +653,4 @@ engine/drawsprite_floor_quad spfquad
 engine/drawsprite_floor_axis spfaxis
 engine/drawsprite_floor_clip spfclip
 engine/drawsprite_floor_right spfrght
+engine/drawsprite_floor_height_clip spfhclip
