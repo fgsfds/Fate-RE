@@ -521,21 +521,15 @@ section .hitscan_51722 align=1 vstart=0x51722 follows=.hitscan_5171e
 
 section .hitscan_51757 align=1 vstart=0x51757 follows=.hitscan_51722
     jg near hitscan_branch_662
-    movsx eax, word [esp + 0x74]
-    movsx eax, word [nosplit eax*2 + headspritesect]
+
+section .hitscan_5176a align=1 vstart=0x5176a follows=.hitscan_51757
     jmp near hitscan_update_sprite_index
-    imul esi, ebx, 0x2c
-    add esi, sprite
-    movsx eax, word [esi + 0xc]
-    mov dword [esp + 0x60], eax
+
+section .hitscan_51780 align=1 vstart=0x51780 follows=.hitscan_5176a
     test byte [esp + 0x61], 1
     je near hitscan_test_sprite
-    mov eax, dword [esi]
-    mov dword [esp + 0x6c], eax
-    mov eax, dword [esi + 8]
-    mov dword [esp + 0x5c], eax
-    mov eax, dword [esp + 0x60]
-    and eax, 0x30
+
+section .hitscan_5179f align=1 vstart=0x5179f follows=.hitscan_51780
     mov ebp, dword [esi + 4]
     cmp eax, 0x10
     jb short hitscan_branch_8a6
@@ -545,148 +539,68 @@ section .hitscan_51757 align=1 vstart=0x51757 follows=.hitscan_51722
     jmp near hitscan_test_sprite
     test eax, eax
     jne near hitscan_test_sprite
-    mov eax, dword [esp + 0x6c]
-    mov ebx, dword [esp + 8]
-    mov edx, dword [esp + 0x90]
-    sub eax, ebx
-    imul edx, eax
-    mov ecx, dword [esp + 4]
-    mov eax, ebp
-    mov edi, dword [esp + 0x94]
-    sub eax, ecx
-    imul eax, edi
-    add edx, eax
-    mov dword [esp + 0x38], edx
-    test edx, edx
+
+section .hitscan_517f1 align=1 vstart=0x517f1 follows=.hitscan_5179f
     jle near hitscan_test_sprite
-    imul edi, edi
-    mov eax, dword [esp + 0x90]
-    imul eax, eax
-    add edi, eax
+
+section .hitscan_51806 align=1 vstart=0x51806 follows=.hitscan_517f1
     je near hitscan_test_sprite
-    mov eax, dword [esp + 0x98]
-    mov ecx, edi
-    mov ebx, edx
+
+section .hitscan_51817 align=1 vstart=0x51817 follows=.hitscan_51806
     imul ebx
     idiv ecx
-    mov edx, dword [esp]
-    add edx, eax
-    mov dword [esp + 0x28], edx
-    movsx eax, word [esi + 0xe]
-    movsx edx, word [nosplit eax*2 + tilesizy]
-    xor eax, eax
-    mov al, byte [esi + 0x15]
-    mov ecx, eax
-    imul ecx, edx
-    mov dh, byte [esp + 0x60]
-    shl ecx, 2
+
+section .hitscan_51841 align=1 vstart=0x51841 follows=.hitscan_51817
     test dh, 0x80
     je short hitscan_branch_93f
-    mov eax, ecx
-    mov edx, dword [esp + 0x5c]
-    sar eax, 1
-    add edx, eax
-    mov dword [esp + 0x5c], edx
-    movsx eax, word [esi + 0xe]
-    shl eax, 2
+
+section .hitscan_5185b align=1 vstart=0x5185b follows=.hitscan_51841
     test byte [eax + picanm+2], 0xff
     je short hitscan_branch_975
-    mov eax, dword [eax + picanm]
-    sar eax, 0x10
-    and eax, 0xff
-    movsx edx, al
-    xor eax, eax
-    mov al, byte [esi + 0x15]
-    imul eax, edx
-    mov ebx, dword [esp + 0x5c]
-    shl eax, 2
-    sub ebx, eax
-    mov dword [esp + 0x5c], ebx
-    mov eax, dword [esp + 0x28]
-    mov edx, dword [esp + 0x5c]
-    cmp eax, edx
+
+section .hitscan_51894 align=1 vstart=0x51894 follows=.hitscan_5185b
     jg near hitscan_test_sprite
-    mov eax, edx
-    mov ebx, dword [esp + 0x28]
-    sub eax, ecx
-    cmp eax, ebx
+
+section .hitscan_518a4 align=1 vstart=0x518a4 follows=.hitscan_51894
     jg near hitscan_test_sprite
-    mov ecx, dword [esp + 4]
-    mov edx, ebp
-    mov eax, dword [esp + 0x90]
-    sub edx, ecx
-    imul edx, eax
-    mov ebx, dword [esp + 8]
-    mov eax, dword [esp + 0x6c]
-    mov ecx, dword [esp + 0x94]
-    sub eax, ebx
-    imul eax, ecx
-    mov ecx, edi
-    sub edx, eax
-    mov eax, dword [esp + 0x90]
-    mov ebx, edx
+
+section .hitscan_518dd align=1 vstart=0x518dd follows=.hitscan_518a4
     imul ebx
     idiv ecx
-    mov dword [esp + 0x34], eax
-    mov eax, dword [esp + 0x94]
+
+section .hitscan_518ec align=1 vstart=0x518ec follows=.hitscan_518dd
     imul ebx
     idiv ecx
-    imul eax, eax
-    mov edx, dword [esp + 0x34]
-    imul edx, edx
-    xor ecx, edi
-    add edx, eax
-    movsx eax, word [esi + 0xe]
-    mov cl, byte [esi + 0x14]
-    movsx eax, word [nosplit eax*2 + tilesizx]
-    imul ecx, eax
-    imul ecx, ecx
-    sar ecx, 7
-    cmp edx, ecx
+
+section .hitscan_51918 align=1 vstart=0x51918 follows=.hitscan_518ec
     jg near hitscan_test_sprite
-    mov ebx, dword [esp + 0x38]
-    mov eax, dword [esp + 0x90]
-    mov ecx, edi
+
+section .hitscan_5192b align=1 vstart=0x5192b follows=.hitscan_51918
     imul ebx
     idiv ecx
-    mov edx, dword [esp + 8]
-    add edx, eax
-    mov eax, dword [esp + 0x94]
-    mov dword [esp + 0x30], edx
+
+section .hitscan_51940 align=1 vstart=0x51940 follows=.hitscan_5192b
     imul ebx
     idiv ecx
-    mov edx, dword [esp + 4]
-    mov ecx, dword [esp + 8]
-    add edx, eax
-    mov eax, dword [esp + 0x30]
-    mov esi, dword [esp + 4]
-    sub eax, ecx
-    mov dword [esp + 0x2c], edx
-    test eax, eax
+
+section .hitscan_5195e align=1 vstart=0x5195e follows=.hitscan_51940
     jns short hitscan_branch_a4d
-    neg eax
-    mov edx, eax
-    mov eax, dword [esp + 0x2c]
-    sub eax, esi
-    test eax, eax
+
+section .hitscan_5196c align=1 vstart=0x5196c follows=.hitscan_5195e
     jns short hitscan_branch_a5b
-    neg eax
+
+section .hitscan_51970 align=1 vstart=0x51970 follows=.hitscan_5196c
     lea ebx, [edx + eax]
-    mov eax, dword [esp + 0xa8]
-    mov eax, dword [eax]
-    sub eax, ecx
-    test eax, eax
+
+section .hitscan_51980 align=1 vstart=0x51980 follows=.hitscan_51970
     jns short hitscan_branch_a6f
-    neg eax
-    mov edx, eax
-    mov eax, dword [esp + 0xac]
-    mov eax, dword [eax]
+
+section .hitscan_5198f align=1 vstart=0x5198f follows=.hitscan_51980
     sub eax, esi
     test eax, eax
     jns short hitscan_branch_a82
-    neg eax
-    add eax, edx
-    cmp ebx, eax
+
+section .hitscan_5199b align=1 vstart=0x5199b follows=.hitscan_5198f
     jg near hitscan_test_sprite
     jmp near hitscan_advance_sprite
     movsx eax, word [esi + 0xe]
@@ -1141,32 +1055,11 @@ section .hitscan_51757 align=1 vstart=0x51757 follows=.hitscan_51722
     xor al, 1
     test al, al
     je short hitscan_test_sprite
-    mov edx, dword [esp + 0x9c]
-    mov eax, dword [esp + 0x74]
-    mov word [edx], ax
-    mov eax, dword [esp + 0xa0]
-    mov edx, dword [esp + 0xa4]
-    mov word [eax], 0xffff
-    mov eax, dword [esp + 0x64]
-    mov word [edx], ax
-    mov edx, dword [esp + 0xa8]
-    mov eax, dword [esp + 0x30]
-    mov dword [edx], eax
-    mov edx, dword [esp + 0xac]
-    mov eax, dword [esp + 0x2c]
-    mov dword [edx], eax
-    mov edx, dword [esp + 0xb0]
-    mov eax, dword [esp + 0x28]
-    mov dword [edx], eax
-    mov eax, dword [esp + 0x64]
-    movsx eax, word [nosplit eax*2 + nextspritesect]
-    mov dword [esp + 0x64], eax
-    mov ebx, dword [esp + 0x64]
-    test ebx, ebx
+
+section .hitscan_51f9a align=1 vstart=0x51f9a follows=.hitscan_5199b
     jge near hitscan_process_sprite
-    inc dword [esp + 0x7c]
-    mov eax, dword [esp + 0x7c]
-    cmp ax, word [esp + 0x78]
+
+section .hitscan_51fad align=1 vstart=0x51fad follows=.hitscan_51f9a
     jl near hitscan_process_sector
     xor eax, eax
     add esp, 0x80

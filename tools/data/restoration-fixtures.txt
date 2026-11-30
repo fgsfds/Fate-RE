@@ -275,3 +275,4 @@ check_hitscan_entry --exe {exe} --output {build}/hitscan-entry-behavior.json | h
 check_hitscan_floor --exe {exe} --output {build}/hitscan-floor-behavior.json | hitplane hitsent
 check_hitscan_flat --exe {exe} --output {build}/hitscan-flat-behavior.json | hitflat hitsent hitplane
 check_hitscan_wall --exe {exe} --output {build}/hitscan-wall-behavior.json | hitwall hitsent hitflat
+check_hitscan_face_sprite --exe {exe} --output {build}/hitscan-face-sprite-behavior.json | hitsface hitwall hitsent ntagsprt

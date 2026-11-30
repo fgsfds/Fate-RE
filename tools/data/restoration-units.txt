@@ -727,3 +727,4 @@ engine/hitscan_entry hitsent
 engine/hitscan_planes hitplane
 engine/hitscan_flat hitflat
 engine/hitscan_wall hitwall
+engine/hitscan_face_sprite hitsface

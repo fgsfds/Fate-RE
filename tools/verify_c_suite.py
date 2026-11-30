@@ -3776,6 +3776,48 @@ OBJECT_NAMES.update(dict.fromkeys((
     'hitscan_wall_51720_',
 ), 'hitwall'))
 OBJECT_NAMES.update(dict.fromkeys((
+    'hitscan_sprite_face_51828_',
+), 'ntagsprt'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'hitscan_sprite_face_51960_',
+    'hitscan_sprite_face_5196e_',
+    'hitscan_sprite_face_51982_',
+    'hitscan_sprite_face_51995_',
+), 'hitsent'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'hitscan_sprite_face_51962_',
+    'hitscan_sprite_face_51973_',
+    'hitscan_sprite_face_51984_',
+), 'hitwall'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'hitscan_sprite_face_5175d_',
+    'hitscan_sprite_face_5176f_',
+    'hitscan_sprite_face_5178b_',
+    'hitscan_sprite_face_517c3_',
+    'hitscan_sprite_face_517f7_',
+    'hitscan_sprite_face_5180c_',
+    'hitscan_sprite_face_5181b_',
+    'hitscan_sprite_face_51824_',
+    'hitscan_sprite_face_51830_',
+    'hitscan_sprite_face_51846_',
+    'hitscan_sprite_face_51854_',
+    'hitscan_sprite_face_51864_',
+    'hitscan_sprite_face_5188a_',
+    'hitscan_sprite_face_5189a_',
+    'hitscan_sprite_face_51f35_',
+    'hitscan_sprite_face_51f84_',
+    'hitscan_sprite_face_51f90_',
+    'hitscan_sprite_face_51fa0_',
+    'hitscan_sprite_face_51fa4_',
+    'hitscan_sprite_face_518aa_',
+    'hitscan_sprite_face_518e1_',
+    'hitscan_sprite_face_518f0_',
+    'hitscan_sprite_face_5191e_',
+    'hitscan_sprite_face_5192f_',
+    'hitscan_sprite_face_51944_',
+    'hitscan_sprite_face_51997_',
+), 'hitsface'))
+OBJECT_NAMES.update(dict.fromkeys((
     'neartag_sprite_scan_high_tag_mode_',
     'neartag_sprite_scan_high_tag_mode_zero_extend_',
 ), 'ntagwall'))
