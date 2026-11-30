@@ -203,3 +203,4 @@ check_drawsprite_wall_pick --exe {exe} --output {build}/drawsprite-wall-pick-beh
 check_drawsprite_floor_basis --exe {exe} --output {build}/drawsprite-floor-basis-behavior.json | spfbasis spwbasis
 check_drawsprite_floor_angle --exe {exe} --output {build}/drawsprite-floor-angle-behavior.json | spfangle
 check_drawsprite_floor_quad --exe {exe} --output {build}/drawsprite-floor-quad-behavior.json | spfquad
+check_drawsprite_floor_axis --exe {exe} --output {build}/drawsprite-floor-axis-behavior.json | spfaxis

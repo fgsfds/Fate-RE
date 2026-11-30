@@ -1147,60 +1147,28 @@ section .sprite_floor_quad_height_side align=1 vstart=0x4f1b1 follows=.sprite_fl
     imul ebx
     shrd eax, edx, 0xc
 
-section .sprite_raster align=1 vstart=0x4f1f0 follows=.sprite_floor_quad_height_side
-    mov ecx, dword [globalposz]
-    mov eax, dword [eax + 8]
-    mov ebx, dword [engine_287e7c]
-    sub eax, ecx
-    mov ecx, 0x14000
-    mov dword [esp + 0x1c], edi
+.branch_1b7b equ 0x4f245
+.branch_1b8b equ 0x4f255
+.branch_1c08 equ 0x4f2d2
+.branch_1c1b equ 0x4f2e5
+.branch_1c96 equ 0x4f360
+.branch_1ca9 equ 0x4f373
+.branch_1d1b equ 0x4f3e5
+
+section .sprite_floor_axis_height_product align=1 vstart=0x4f20a follows=.sprite_floor_quad_height_side
     imul ebx
     idiv ecx
-    mov dword [engine_199110], eax
-    test eax, eax
+
+section .sprite_floor_axis_zero_height align=1 vstart=0x4f215 follows=.sprite_floor_axis_height_product
     je near .branch_2b9c
-    mov dl, byte [esp + 0x64]
-    mov dword [engine_199114], eax
-    mov dword [engine_199118], eax
-    mov dword [engine_19911c], eax
-    test dl, 4
+
+section .sprite_floor_axis_flip align=1 vstart=0x4f231 follows=.sprite_floor_axis_zero_height
     jne short .branch_1b7b
-    mov ebp, 1
-    xor esi, esi
-    mov dword [esp + 0x34], ebp
-    mov ebp, 3
+
+section .sprite_floor_axis_join align=1 vstart=0x4f243 follows=.sprite_floor_axis_flip
     jmp short .branch_1b8b
 
-.branch_1b7b:
-    mov esi, 1
-    xor edi, edi
-    mov ebp, 2
-    mov dword [esp + 0x34], edi
-
-.branch_1b8b:
-    shl esi, 2
-    mov eax, dword [esi + engine_1990b0]
-    shl eax, 0xc
-    mov dword [globalxpanning], eax
-    mov eax, dword [esi + engine_199130]
-    shl eax, 0xc
-    mov dword [globalypanning], eax
-    mov eax, dword [esi + engine_199110]
-    shl eax, 0xc
-    mov dword [globalzd], eax
-    mov eax, dword [esp + 0x34]
-    mov dword [esp + 0xac], esi
-    mov ecx, dword [esi + engine_199130]
-    mov edx, dword [eax*4 + engine_199130]
-    mov esi, dword [esi + engine_1990b0]
-    sub edx, ecx
-    mov ecx, dword [eax*4 + engine_1990b0]
-    mov ebx, edx
-    sub ecx, esi
-    mov eax, edx
-    mov edi, ecx
-    mov esi, ecx
-    mov dword [esp + 0x1c], edx
+section .sprite_floor_axis_column_length align=1 vstart=0x4f2b7 follows=.sprite_floor_axis_join
     imul ebx
     xchg esi, eax
     mov ebx, edx
@@ -1208,49 +1176,26 @@ section .sprite_raster align=1 vstart=0x4f1f0 follows=.sprite_floor_quad_height_
     add eax, esi
     adc edx, ebx
     shrd eax, edx, 8
-    mov esi, eax
-    mov eax, dword [esp + 0x1c]
-    test eax, eax
+
+section .sprite_floor_axis_column_x_abs align=1 vstart=0x4f2ce follows=.sprite_floor_axis_column_length
     jns short .branch_1c08
-    neg eax
 
-.branch_1c08:
-    sar eax, 0xd
-    cmp eax, esi
+section .sprite_floor_axis_column_x_guard align=1 vstart=0x4f2d7 follows=.sprite_floor_axis_column_x_abs
     jge near .branch_2b9c
-    mov eax, ecx
-    test eax, eax
+
+section .sprite_floor_axis_column_y_abs align=1 vstart=0x4f2e1 follows=.sprite_floor_axis_column_x_guard
     jns short .branch_1c1b
-    neg eax
 
-.branch_1c1b:
-    sar eax, 0xd
-    cmp eax, esi
+section .sprite_floor_axis_column_y_guard align=1 vstart=0x4f2ea follows=.sprite_floor_axis_column_y_abs
     jge near .branch_2b9c
-    mov eax, dword [esp + 0x1c]
-    mov ebx, esi
-    mov edx, eax
-    sar edx, 0xe
-    shl eax, 0x12
+
+section .sprite_floor_axis_column_x_divide align=1 vstart=0x4f2fe follows=.sprite_floor_axis_column_y_guard
     idiv ebx
-    mov dword [globalx1], eax
-    mov eax, ecx
-    mov edx, eax
-    sar edx, 0xe
-    shl eax, 0x12
+
+section .sprite_floor_axis_column_y_divide align=1 vstart=0x4f30f follows=.sprite_floor_axis_column_x_divide
     idiv ebx
-    mov edx, dword [esp + 0xac]
-    mov dword [globalx2], eax
-    mov ecx, dword [ebp*4 + engine_1990b0]
-    mov eax, dword [ebp*4 + engine_199130]
-    mov edi, dword [edx + engine_199130]
-    mov ebp, dword [edx + engine_1990b0]
-    sub eax, edi
-    sub ecx, ebp
-    mov ebx, eax
-    mov edi, ecx
-    mov esi, ecx
-    mov dword [esp + 0x1c], eax
+
+section .sprite_floor_axis_row_length align=1 vstart=0x4f345 follows=.sprite_floor_axis_column_y_divide
     imul ebx
     xchg esi, eax
     mov ebx, edx
@@ -1258,54 +1203,29 @@ section .sprite_raster align=1 vstart=0x4f1f0 follows=.sprite_floor_quad_height_
     add eax, esi
     adc edx, ebx
     shrd eax, edx, 8
-    mov esi, eax
-    mov eax, dword [esp + 0x1c]
-    test eax, eax
+
+section .sprite_floor_axis_row_x_abs align=1 vstart=0x4f35c follows=.sprite_floor_axis_row_length
     jns short .branch_1c96
-    neg eax
 
-.branch_1c96:
-    sar eax, 0xd
-    cmp eax, esi
+section .sprite_floor_axis_row_x_guard align=1 vstart=0x4f365 follows=.sprite_floor_axis_row_x_abs
     jge near .branch_2b9c
-    mov eax, ecx
-    test eax, eax
+
+section .sprite_floor_axis_row_y_abs align=1 vstart=0x4f36f follows=.sprite_floor_axis_row_x_guard
     jns short .branch_1ca9
-    neg eax
 
-.branch_1ca9:
-    sar eax, 0xd
-    cmp eax, esi
+section .sprite_floor_axis_row_y_guard align=1 vstart=0x4f378 follows=.sprite_floor_axis_row_y_abs
     jge near .branch_2b9c
-    mov eax, dword [esp + 0x1c]
-    mov ebx, esi
-    mov edx, eax
-    sar edx, 0xe
-    shl eax, 0x12
-    idiv ebx
-    mov dword [globaly1], eax
-    mov eax, ecx
-    mov edx, eax
-    sar edx, 0xe
-    shl eax, 0x12
-    idiv ebx
-    mov dword [globaly2], eax
-    cmp dword [engine_199110], 0
-    jge short .branch_1d1b
-    mov eax, dword [engine_1990b4]
-    mov dword [esp + 0x3c], eax
-    mov eax, dword [engine_1990bc]
-    mov dword [engine_1990b4], eax
-    mov eax, dword [esp + 0x3c]
-    mov dword [engine_1990bc], eax
-    mov eax, dword [engine_199134]
-    mov dword [esp + 0x3c], eax
-    mov eax, dword [engine_19913c]
-    mov dword [engine_199134], eax
-    mov eax, dword [esp + 0x3c]
-    mov dword [engine_19913c], eax
 
-.branch_1d1b:
+section .sprite_floor_axis_row_x_divide align=1 vstart=0x4f38c follows=.sprite_floor_axis_row_y_guard
+    idiv ebx
+
+section .sprite_floor_axis_row_y_divide align=1 vstart=0x4f39d follows=.sprite_floor_axis_row_x_divide
+    idiv ebx
+
+section .sprite_floor_axis_winding_gate align=1 vstart=0x4f3ab follows=.sprite_floor_axis_row_y_divide
+    jge short .branch_1d1b
+
+section .sprite_raster align=1 vstart=0x4f3e5 follows=.sprite_floor_axis_winding_gate
     mov ebp, 4
     mov ecx, dword [engine_1990b0]
     mov edx, dword [engine_199130]
