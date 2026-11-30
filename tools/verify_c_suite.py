@@ -1790,6 +1790,40 @@ OBJECT_NAMES.update(dict.fromkeys((
     'drawsprite_floor_clip_test_plane_end_',
     'drawsprite_floor_clip_test_output_count_',
 ), 'spfclip'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawsprite_floor_right_first_plane_coordinates_',
+    'drawsprite_floor_right_reset_output_count_',
+    'drawsprite_floor_right_first_right_relation_',
+    'drawsprite_floor_right_reset_edge_cursor_',
+    'drawsprite_floor_right_test_wrap_',
+    'drawsprite_floor_right_next_right_relation_',
+    'drawsprite_floor_right_scale_vertex_offsets_',
+    'drawsprite_floor_right_copy_visible_vertex_',
+    'drawsprite_floor_right_advance_visible_output_',
+    'drawsprite_floor_right_publish_visible_depth_',
+    'drawsprite_floor_right_stage_side_delta_',
+    'drawsprite_floor_right_emit_side_intersection_',
+    'drawsprite_floor_right_stage_height_delta_',
+    'drawsprite_floor_right_emit_height_intersection_',
+    'drawsprite_floor_right_stage_depth_delta_',
+    'drawsprite_floor_right_emit_depth_intersection_',
+    'drawsprite_floor_right_advance_crossing_output_',
+    'drawsprite_floor_right_publish_intersection_depth_',
+    'drawsprite_floor_right_test_plane_end_',
+    'drawsprite_floor_right_test_output_count_',
+), 'spfrght'))
+OBJECT_NAMES['drawsprite_floor_right_reused_floor_clip_next_index_'] = 'spfclip'
+OBJECT_NAMES['drawsprite_floor_right_reused_floor_clip_wrap_index_'] = 'spfclip'
+OBJECT_NAMES['drawsprite_floor_right_reused_floor_clip_stage_relations_'] = 'spfclip'
+OBJECT_NAMES['drawsprite_floor_right_reused_floor_clip_test_visible_vertex_'] = 'spfclip'
+OBJECT_NAMES['drawsprite_floor_right_reused_floor_clip_test_crossing_'] = 'spfclip'
+OBJECT_NAMES['drawsprite_floor_right_reused_floor_clip_fraction_numerator_'] = 'spfclip'
+OBJECT_NAMES['drawsprite_floor_right_reused_floor_clip_save_fraction_'] = 'spfclip'
+OBJECT_NAMES['drawsprite_floor_right_reused_floor_clip_scale_side_delta_'] = 'spfclip'
+OBJECT_NAMES['drawsprite_floor_right_reused_floor_clip_load_height_end_'] = 'spfclip'
+OBJECT_NAMES['drawsprite_floor_right_reused_floor_clip_save_out_offset_'] = 'spfclip'
+OBJECT_NAMES['drawsprite_floor_right_reused_floor_clip_scale_depth_delta_'] = 'spfclip'
+OBJECT_NAMES['drawsprite_floor_right_reused_floor_clip_advance_plane_edge_'] = 'spfclip'
 OBJECT_NAMES['drawsprite_wall_floor_basis_reused_wall_basis_x_flip_flag_'] = 'spwbasis'
 OBJECT_NAMES['drawsprite_wall_floor_basis_reused_wall_basis_invert_x_'] = 'spwbasis'
 OBJECT_NAMES['drawsprite_wall_floor_basis_reused_wall_basis_y_flip_flag_'] = 'spwbasis'
