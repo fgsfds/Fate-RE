@@ -2895,6 +2895,27 @@ DRAWMAPVIEW_POINTERS = {
     0x14c0: 0x306a4c, 0x14c6: 0x306ad0, 0x14cf: 0x306a58, 0x14d4: 0x306aa8,
     0x14e1: 0x306ad4,
 }
+CLIPPOLY_PARTS = (
+    ('clippoly_asm_5b230', 0x5b230, 10),
+    ('clippoly_asm_5b290', 0x5b290, 6),
+    ('clippoly_asm_5b2d6', 0x5b2d6, 2),
+    ('clippoly_asm_5b30a', 0x5b30a, 6),
+    ('clippoly_asm_5b33c', 0x5b33c, 4),
+    ('clippoly_asm_5b36b', 0x5b36b, 6),
+    ('clippoly_asm_5b37b', 0x5b37b, 4),
+    ('clippoly_asm_5b397', 0x5b397, 2),
+    ('clippoly_asm_5b3c9', 0x5b3c9, 2),
+    ('clippoly_asm_5b3cd', 0x5b3cd, 6),
+    ('clippoly_asm_5b3e0', 0x5b3e0, 2),
+    ('clippoly_asm_5b3f3', 0x5b3f3, 2),
+    ('clippoly_asm_5b408', 0x5b408, 2),
+    ('clippoly_asm_5b412', 0x5b412, 2),
+    ('clippoly_asm_5b415', 0x5b415, 2),
+    ('clippoly_asm_5b41b', 0x5b41b, 6),
+    ('clippoly_asm_5b426', 0x5b426, 2),
+    ('clippoly_asm_5b42a', 0x5b42a, 5),
+    ('clippoly_asm_5b434', 0x5b434, 2947),
+)
 CLIPPOLY_POINTERS = {
     0x00b: 0x306b9c, 0x014: 0x306b94, 0x028: 0x306b98, 0x03d: 0x306b90,
     0x07d: 0x24d160, 0x08f: 0x245160, 0x099: 0x245160, 0x0a0: 0x24d160,
@@ -4092,7 +4113,10 @@ ROUTINES = [
     ('_cstart_', 'runtime/cstart.asm', 'cstart.bin', 0x5ff08, 716, CSTART_POINTERS),
     ('setxmode_', 'engine/setxmode.asm', 'setxmode.bin', 0x5c7a1, 1528, SETXMODE_POINTERS),
     ('fillpolygon_', 'engine/fillpolygon.asm', 'fillpolygon.bin', 0x5bfb7, 2026, FILLPOLYGON_POINTERS),
-    ('clippoly_', 'engine/clippoly.asm', 'clippoly.bin', 0x5b230, 3463, CLIPPOLY_POINTERS),
+    *((name, 'engine/clippoly.asm', 'clippoly.bin', address, size,
+       {site + 0x5b230 - address: target for site, target in CLIPPOLY_POINTERS.items()
+        if address <= site + 0x5b230 < address + size})
+      for name, address, size in CLIPPOLY_PARTS),
     *((name, 'engine/drawmapview.asm', 'drawmapview.bin', address, size,
        {site + 0x59d2c - address: target for site, target in DRAWMAPVIEW_POINTERS.items()
         if address <= site + 0x59d2c < address + size})
@@ -5094,7 +5118,7 @@ GROUP_SLICES = {
                 'thline_': (0, 290), 'thlineskipmodify_': (80, 290)}
 
 # The renderers pack their NASM sections in part order.
-for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS, DRAWALLS_PARTS, GETZRANGE_PARTS, CLIPMOVE_PARTS, GETCLIPLINES_PARTS, NEARTAG_PARTS, HITSCAN_PARTS, ROTATED_SPRITE_PARTS, DRAWMAPVIEW_PARTS):
+for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS, DRAWALLS_PARTS, GETZRANGE_PARTS, CLIPMOVE_PARTS, GETCLIPLINES_PARTS, NEARTAG_PARTS, HITSCAN_PARTS, ROTATED_SPRITE_PARTS, DRAWMAPVIEW_PARTS, CLIPPOLY_PARTS):
     _group_size = sum(size for _, _, size in _parts)
     _group_offset = 0
     for _name, _, _size in _parts:
@@ -5535,7 +5559,9 @@ DATA_POINTER_SITES = {
                       '_cstart_': CSTART_POINTERS.keys() - {0x070, 0x19e, 0x294},
                       'setxmode_': SETXMODE_POINTERS.keys(),
                       'fillpolygon_': FILLPOLYGON_POINTERS.keys(),
-                      'clippoly_': CLIPPOLY_POINTERS.keys(),
+                      **{name: tuple(site + 0x5b230 - address for site in CLIPPOLY_POINTERS
+                                      if address <= site + 0x5b230 < address + size)
+                         for name, address, size in CLIPPOLY_PARTS},
                       **{name: tuple(site + 0x59d2c - address for site in DRAWMAPVIEW_POINTERS
                                       if address <= site + 0x59d2c < address + size)
                          for name, address, size in DRAWMAPVIEW_PARTS},
