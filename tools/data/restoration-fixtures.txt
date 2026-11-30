@@ -221,3 +221,4 @@ check_maskwallscan_group_shade --exe {exe} --output {build}/maskwallscan-group-s
 check_maskwallscan_group_bounds --exe {exe} --output {build}/maskwallscan-group-bounds-behavior.json | mwgpbd
 check_maskwallscan_group_shared --exe {exe} --output {build}/maskwallscan-group-shared-behavior.json | mwgpband
 check_maskwallscan_group_trailing --exe {exe} --output {build}/maskwallscan-group-trailing-behavior.json | mwgptrl
+check_maskwallscan_remainder --exe {exe} --output {build}/maskwallscan-remainder-behavior.json | mwcolclp mwcolmat mwcolras mwgpshd mwgptx mwrem mwsetup

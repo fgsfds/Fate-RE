@@ -2217,6 +2217,54 @@ OBJECT_NAMES.update(dict.fromkeys((
     'maskwallscan_advance_masked_group_',
     'maskwallscan_fits_masked_group_',
 ), 'mwgptrl'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'maskwallscan_read_final_viewport_top_',
+    'maskwallscan_read_final_upper_rows_',
+    'maskwallscan_stage_final_viewport_bottom_',
+    'maskwallscan_compare_final_lower_rows_',
+    'maskwallscan_publish_final_clip_',
+    'maskwallscan_read_final_depth_and_shade_',
+    'maskwallscan_lookup_final_shade_',
+    'maskwallscan_publish_final_palette_',
+    'maskwallscan_read_final_texture_column_',
+    'maskwallscan_read_final_texture_width_',
+    'maskwallscan_publish_final_texture_column_',
+    'maskwallscan_read_final_texture_offset_',
+    'maskwallscan_mask_final_texture_column_',
+    'maskwallscan_prepare_final_vertical_position_',
+    'maskwallscan_retain_final_first_row_',
+    'maskwallscan_publish_final_raster_position_',
+    'maskwallscan_draw_final_masked_column_',
+    'maskwallscan_read_wall_lane_mask_',
+    'maskwallscan_copy_doubled_wall_lane_',
+    'maskwallscan_test_final_wall_lane_wrap_',
+    'maskwallscan_read_wall_plane_port_',
+    'maskwallscan_advance_wall_lane_start_',
+    'maskwallscan_save_wall_lane_start_',
+    'maskwallscan_test_wall_planar_step_',
+    'maskwallscan_test_wall_last_planar_lane_',
+    'maskwallscan_combine_final_palette_address_',
+), 'mwrem'))
+OBJECT_NAMES['maskwallscan_remainder_reuse_49be1_'] = 'mwcolras'
+OBJECT_NAMES['maskwallscan_remainder_reuse_49be9_'] = 'mwcolclp'
+OBJECT_NAMES['maskwallscan_remainder_reuse_49c65_'] = 'mwgpshd'
+OBJECT_NAMES['maskwallscan_remainder_reuse_49c90_'] = 'mwcolmat'
+OBJECT_NAMES['maskwallscan_remainder_reuse_49c9c_'] = 'mwcolmat'
+OBJECT_NAMES['maskwallscan_remainder_reuse_49ca3_'] = 'mwcolmat'
+OBJECT_NAMES['maskwallscan_remainder_reuse_49cb1_'] = 'mwcolmat'
+OBJECT_NAMES['maskwallscan_remainder_reuse_49cb8_'] = 'mwcolmat'
+OBJECT_NAMES['maskwallscan_remainder_reuse_49ccb_'] = 'mwgptx'
+OBJECT_NAMES['maskwallscan_remainder_reuse_49ccf_'] = 'mwcolmat'
+OBJECT_NAMES['maskwallscan_remainder_reuse_49cd5_'] = 'mwcolras'
+OBJECT_NAMES['maskwallscan_remainder_reuse_49cd9_'] = 'mwcolras'
+OBJECT_NAMES['maskwallscan_remainder_reuse_49cdd_'] = 'mwcolras'
+OBJECT_NAMES['maskwallscan_remainder_reuse_49d58_'] = 'mwcolras'
+OBJECT_NAMES['maskwallscan_remainder_reuse_49d6f_'] = 'mwcolras'
+OBJECT_NAMES['maskwallscan_remainder_reuse_49d7d_'] = 'mwsetup'
+OBJECT_NAMES['maskwallscan_remainder_reuse_49bfc_'] = 'mwcolclp'
+OBJECT_NAMES['maskwallscan_remainder_reuse_49c30_'] = 'mwcolclp'
+OBJECT_NAMES['maskwallscan_remainder_reuse_49d8a_'] = 'mwgpshd'
+OBJECT_NAMES['maskwallscan_remainder_reuse_49da3_'] = 'mwgpshd'
 OBJECT_NAMES['drawsprite_floor_occ_reused_wall_rows_load_mode_index_'] = 'spwrows'
 OBJECT_NAMES['drawsprite_floor_occ_reused_wall_rows_scale_mode_index_'] = 'spwrows'
 OBJECT_NAMES['drawsprite_floor_occ_reused_wall_rows_reused_mode_is_upper_'] = 'spdsp'

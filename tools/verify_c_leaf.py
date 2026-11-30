@@ -12285,6 +12285,205 @@ LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
 
 
 
+LEAVES.update({
+    'maskwallscan_read_final_viewport_top_': (0x6f1d3, 14),
+    'maskwallscan_read_final_upper_rows_': (0x6f1e5, 4),
+    'maskwallscan_stage_final_viewport_bottom_': (0x6f1fe, 23),
+    'maskwallscan_compare_final_lower_rows_': (0x6f215, 25),
+    'maskwallscan_publish_final_clip_': (0x6f232, 9),
+    'maskwallscan_read_final_depth_and_shade_': (0x6f241, 23),
+    'maskwallscan_lookup_final_shade_': (0x6f25e, 7),
+    'maskwallscan_publish_final_palette_': (0x6f26e, 10),
+    'maskwallscan_read_final_texture_column_': (0x6f278, 11),
+    'maskwallscan_read_final_texture_width_': (0x6f283, 4),
+    'maskwallscan_publish_final_texture_column_': (0x6f287, 7),
+    'maskwallscan_read_final_texture_offset_': (0x6f297, 5),
+    'maskwallscan_mask_final_texture_column_': (0x6f2ab, 6),
+    'maskwallscan_prepare_final_vertical_position_': (0x6f2f8, 19),
+    'maskwallscan_retain_final_first_row_': (0x6f30b, 3),
+    'maskwallscan_publish_final_raster_position_': (0x6f30e, 26),
+    'maskwallscan_draw_final_masked_column_': (0x6f328, 48),
+    'maskwallscan_read_wall_lane_mask_': (0x6f386, 4),
+    'maskwallscan_copy_doubled_wall_lane_': (0x6f38c, 8),
+    'maskwallscan_test_final_wall_lane_wrap_': (0x6f394, 3),
+    'maskwallscan_read_wall_plane_port_': (0x6f39e, 5),
+    'maskwallscan_advance_wall_lane_start_': (0x6f3a5, 9),
+    'maskwallscan_save_wall_lane_start_': (0x6f3af, 4),
+    'maskwallscan_test_wall_planar_step_': (0x6f3b3, 5),
+    'maskwallscan_test_wall_last_planar_lane_': (0x6f3be, 8),
+    'maskwallscan_combine_final_palette_address_': (0x6f26c, 2),
+})
+LEAF_CODE_SLICES.update({
+    'maskwallscan_read_final_viewport_top_': ('read_final_viewport_top_', 1, 15, 17),
+    'maskwallscan_read_final_upper_rows_': ('read_final_upper_rows_', 6, 10, 15),
+    'maskwallscan_stage_final_viewport_bottom_': ('stage_final_viewport_bottom_', 7, 30, 36),
+    'maskwallscan_compare_final_lower_rows_': ('compare_final_lower_rows_', 8, 33, 48),
+    'maskwallscan_publish_final_clip_': ('publish_final_clip_', 7, 16, 30),
+    'maskwallscan_read_final_depth_and_shade_': ('read_final_depth_and_shade_', 8, 31, 38),
+    'maskwallscan_lookup_final_shade_': ('lookup_final_shade_', 1, 8, 10),
+    'maskwallscan_publish_final_palette_': ('publish_final_palette_', 6, 16, 21),
+    'maskwallscan_read_final_texture_column_': ('read_final_texture_column_', 1, 12, 14),
+    'maskwallscan_read_final_texture_width_': ('read_remainder_texture_width_', 6, 10, 15),
+    'maskwallscan_publish_final_texture_column_': ('publish_final_texture_column_', 0, 7, 16),
+    'maskwallscan_read_final_texture_offset_': ('read_final_texture_offset_', 0, 5, 6),
+    'maskwallscan_mask_final_texture_column_': ('mask_final_texture_column_', 0, 6, 7),
+    'maskwallscan_prepare_final_vertical_position_': ('prepare_final_vertical_position_', 8, 27, 34),
+    'maskwallscan_retain_final_first_row_': ('retain_final_first_row_', 6, 9, 14),
+    'maskwallscan_publish_final_raster_position_': ('publish_final_raster_position_', 2, 28, 31),
+    'maskwallscan_draw_final_masked_column_': ('draw_final_masked_column_', 10, 58, 67),
+    'maskwallscan_read_wall_lane_mask_': ('read_wall_lane_mask_', 7, 11, 17),
+    'maskwallscan_copy_doubled_wall_lane_': ('copy_doubled_wall_lane_', 7, 15, 17),
+    'maskwallscan_test_final_wall_lane_wrap_': ('final_wall_lane_wraps_', 0, 3, 11),
+    'maskwallscan_read_wall_plane_port_': ('wall_plane_port_', 0, 5, 6),
+    'maskwallscan_advance_wall_lane_start_': ('advance_wall_lane_start_', 6, 15, 20),
+    'maskwallscan_save_wall_lane_start_': ('save_wall_lane_start_', 6, 10, 15),
+    'maskwallscan_test_wall_planar_step_': ('wall_has_planar_step_', 6, 11, 24),
+    'maskwallscan_test_wall_last_planar_lane_': ('wall_reached_last_lane_', 6, 14, 16),
+    'maskwallscan_combine_final_palette_address_': ('combine_final_palette_address_', 0, 2, 3),
+})
+LEAF_CONTEXT_SHA256.update({
+    'read_final_viewport_top_': 'bf53443926c11ac5b2473377d2c1c30aa28cee2eb46402dddf24f6364ab34bad',
+    'read_final_upper_rows_': 'ed3fb9671d423daff8982383c1c39f64a98017c7367ea06c6dbc2cd79cc68416',
+    'stage_final_viewport_bottom_': '2767a5e2e34ecff6ecb41cc3a59393e47a7dfab74c7a6daa297ef679f249bb48',
+    'compare_final_lower_rows_': '02512a4c9b074a34ba4ac6e6799899940ee68c2740d12afcf435c1467bc3b5aa',
+    'publish_final_clip_': 'f6f41a3984a8de488f0176421a8e66ba9bbbc591a1374b42bd26da0769b835c2',
+    'read_final_depth_and_shade_': '3b7881587f5d4d47b088fe35232afd3b584b427cefef08d2efdfeedfd58a6ee7',
+    'lookup_final_shade_': '4351ba50739e924e8c0d4630d611c555b2c705e6aa82b85593fc9c3f1b9965e5',
+    'publish_final_palette_': 'b82484397c6c3813089f2bf5f03e6e6e378c260d66e636aeb270af814e2b6212',
+    'read_final_texture_column_': '525def933c70780d4b0916ecb35c2fdf9ad2595feb082fccb9139c7f538f71d6',
+    'read_remainder_texture_width_': '4a10727fd1ba5a46bc2c9a8750c2f483e0c07243f067baca82ccaa02c9c64692',
+    'publish_final_texture_column_': '066ab709a41a28f36513b56a9eb91bfa3651fac8bab1c17ae7aa5127fc307f36',
+    'read_final_texture_offset_': '76811197299fd7215ff45276752d25eaa8889353ee70ada1fd839c8a55d34ffc',
+    'mask_final_texture_column_': 'a022faa7bf0684647767d0b12401c6558bde62b3a8d9caf6a7e39a88ead9ecde',
+    'prepare_final_vertical_position_': '144d1c741117f51fbbf5fc28f208647fd1981025cd0f2f5c1bed806150a95436',
+    'retain_final_first_row_': '95a7acb402c60569970e2b524fee6e79a73fc8fccf0d5dce4c1223d0c475973e',
+    'publish_final_raster_position_': 'cd966b103905b52f95deb37ba5251d2afa1ff41b6570b970c042d1b7adbbdb1e',
+    'draw_final_masked_column_': '70242df01f1e7d66f2f96cc766b3115c5b3f7b37c48f74f6209e63805d4fb03d',
+    'read_wall_lane_mask_': 'f21092c5d0e94857fac4af70134af45d6ad8a87168e3fa9e28e4c366b98819c4',
+    'copy_doubled_wall_lane_': '86fb2ffea951c9c2f148fcda7da735a807038355f61f76d5d9376603adb4e7c1',
+    'final_wall_lane_wraps_': 'd1a9bfd834c833e198541d28b622875bcc7725a6bc75399b14f01b8fa9026d5a',
+    'wall_plane_port_': 'a66a0725e1c9df34f2585c9bc54f82b6e4f8a97bae4ae21c43911d8bccc66c19',
+    'advance_wall_lane_start_': 'de8dcc64ac9c3a372bd4e4ce967fdff214ff57b95320fbdda97d8f7c65f7c32b',
+    'save_wall_lane_start_': 'cc365f559e822483a21f929d8a932368eed9260226001a0491235b251841c6bd',
+    'wall_has_planar_step_': '1970bf25eec13706978937501b8fec60a892eb78d5de507645b07f3578117730',
+    'wall_reached_last_lane_': '7fef42fd2ec63cba4bca8ca6ac00ced357d3181211141efb3970f61832e2c04a',
+    'combine_final_palette_address_': '094badbfb20c4415bbc583d8db096630c7fe1d20f796a94e3c6307bc510b35bc',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'read_final_viewport_top_': {3: ('_windowx1', False, 0), 11: ('_startumost', False, 0)},
+    'stage_final_viewport_bottom_': {9: ('_windowx1', False, 0), 26: ('_startdmost', False, 0)},
+    'compare_final_lower_rows_': {20: ('_windowy1', False, 0)},
+    'read_final_depth_and_shade_': {18: ('_globvis', False, 0), 27: ('_globalshade', False, 0)},
+    'lookup_final_shade_': {4: ('getpalookup_', True, 0)},
+    'publish_final_palette_': {12: ('_raster_palette', False, 0)},
+    'read_final_texture_column_': {3: ('_globalxpanning', False, 0)},
+    'publish_final_texture_column_': {1: ('_raster_texture_offset', False, 0)},
+    'read_final_texture_offset_': {1: ('_raster_texture_offset', False, 0)},
+    'mask_final_texture_column_': {2: ('_raster_texture_offset', False, 0)},
+    'prepare_final_vertical_position_': {15: ('_raster_increment', False, 0)},
+    'publish_final_raster_position_': {3: ('_globalzd', False, 0), 10: ('_globalpicnum', False, 0), 19: ('_waloff', False, 0), 24: ('_raster_position', False, 0)},
+    'draw_final_masked_column_': {15: ('_raster_palette', False, 0), 21: ('_raster_position', False, 0), 28: ('_row_offset', False, 0), 33: ('_raster_texture_offset', False, 0), 48: ('_raster_increment', False, 0), 54: ('mvlineasm1_', True, 0)},
+})
+maskwallscan_remainder_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 3, 4, 9, False, [1, 2], [2, 1], 0, '_windowx1'],
+        [1, 11, 4, 9, False, [1, 2], [2, 2], 0, '_startumost'],
+        [1, 41, 4, 9, False, [1, 2], [2, 1], 0, '_windowx1'],
+        [1, 58, 4, 9, False, [1, 2], [2, 3], 0, '_startdmost'],
+        [1, 88, 4, 9, False, [1, 2], [2, 4], 0, '_windowy1'],
+        [1, 164, 4, 9, False, [1, 2], [2, 5], 0, '_globvis'],
+        [1, 173, 4, 9, False, [1, 2], [2, 6], 0, '_globalshade'],
+        [1, 188, 4, 9, True, [1, 2], [2, 7], 0, 'getpalookup_'],
+        [1, 206, 4, 9, False, [1, 2], [2, 8], 0, '_raster_palette'],
+        [1, 218, 4, 9, False, [1, 2], [2, 9], 0, '_globalxpanning'],
+        [1, 245, 4, 9, False, [1, 2], [2, 10], 0, '_raster_texture_offset'],
+        [1, 261, 4, 9, False, [1, 2], [2, 10], 0, '_raster_texture_offset'],
+        [1, 268, 4, 9, False, [1, 2], [2, 10], 0, '_raster_texture_offset'],
+        [1, 288, 4, 9, False, [1, 2], [2, 11], 0, '_raster_increment'],
+        [1, 324, 4, 9, False, [1, 2], [2, 12], 0, '_globalzd'],
+        [1, 331, 4, 9, False, [1, 2], [2, 13], 0, '_globalpicnum'],
+        [1, 340, 4, 9, False, [1, 2], [2, 14], 0, '_waloff'],
+        [1, 345, 4, 9, False, [1, 2], [2, 15], 0, '_raster_position'],
+        [1, 367, 4, 9, False, [1, 2], [2, 8], 0, '_raster_palette'],
+        [1, 373, 4, 9, False, [1, 2], [2, 15], 0, '_raster_position'],
+        [1, 380, 4, 9, False, [1, 2], [2, 16], 0, '_row_offset'],
+        [1, 385, 4, 9, False, [1, 2], [2, 10], 0, '_raster_texture_offset'],
+        [1, 400, 4, 9, False, [1, 2], [2, 11], 0, '_raster_increment'],
+        [1, 406, 4, 9, True, [1, 2], [2, 17], 0, 'mvlineasm1_'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'read_final_viewport_top_',
+    'read_final_upper_rows_',
+    'stage_final_viewport_bottom_',
+    'compare_final_lower_rows_',
+    'publish_final_clip_',
+    'read_final_depth_and_shade_',
+    'lookup_final_shade_',
+    'publish_final_palette_',
+    'read_final_texture_column_',
+    'read_remainder_texture_width_',
+    'publish_final_texture_column_',
+    'read_final_texture_offset_',
+    'mask_final_texture_column_',
+    'prepare_final_vertical_position_',
+    'retain_final_first_row_',
+    'publish_final_raster_position_',
+    'draw_final_masked_column_',
+    'read_wall_lane_mask_',
+    'copy_doubled_wall_lane_',
+    'final_wall_lane_wraps_',
+    'wall_plane_port_',
+    'advance_wall_lane_start_',
+    'save_wall_lane_start_',
+    'wall_has_planar_step_',
+    'wall_reached_last_lane_',
+    'combine_final_palette_address_',
+), maskwallscan_remainder_records))
+
+LEAVES['maskwallscan_remainder_reuse_49be1_'] = (0x6f1e1, 4)
+LEAF_CODE_SLICES['maskwallscan_remainder_reuse_49be1_'] = ('maskwall_read_raster_column_', 6, 10, 15)
+LEAVES['maskwallscan_remainder_reuse_49be9_'] = (0x6f1e9, 17)
+LEAF_CODE_SLICES['maskwallscan_remainder_reuse_49be9_'] = ('compare_lower_clip_', 36, 53, 69)
+LEAVES['maskwallscan_remainder_reuse_49c65_'] = (0x6f265, 7)
+LEAF_CODE_SLICES['maskwallscan_remainder_reuse_49c65_'] = ('stage_second_group_inner_shade_', 7, 14, 34)
+LEAVES['maskwallscan_remainder_reuse_49c90_'] = (0x6f290, 5)
+LEAF_CODE_SLICES['maskwallscan_remainder_reuse_49c90_'] = ('maskwall_column_uses_mask_', 6, 11, 24)
+LEAVES['maskwallscan_remainder_reuse_49c9c_'] = (0x6f29c, 5)
+LEAF_CODE_SLICES['maskwallscan_remainder_reuse_49c9c_'] = ('maskwall_texture_dividend_high_', 0, 5, 6)
+LEAVES['maskwallscan_remainder_reuse_49ca3_'] = (0x6f2a3, 6)
+LEAF_CODE_SLICES['maskwallscan_remainder_reuse_49ca3_'] = ('maskwall_publish_column_remainder_', 0, 6, 7)
+LEAVES['maskwallscan_remainder_reuse_49cb1_'] = (0x6f2b1, 5)
+LEAF_CODE_SLICES['maskwallscan_remainder_reuse_49cb1_'] = ('maskwall_row_uses_shift_', 6, 11, 13)
+LEAVES['maskwallscan_remainder_reuse_49cb8_'] = (0x6f2b8, 17)
+LEAF_CODE_SLICES['maskwallscan_remainder_reuse_49cb8_'] = ('maskwall_scale_texture_column_', 7, 24, 30)
+LEAVES['maskwallscan_remainder_reuse_49ccb_'] = (0x6f2cb, 4)
+LEAF_CODE_SLICES['maskwallscan_remainder_reuse_49ccb_'] = ('shift_group_texture_offset_', 7, 11, 21)
+LEAVES['maskwallscan_remainder_reuse_49ccf_'] = (0x6f2cf, 6)
+LEAF_CODE_SLICES['maskwallscan_remainder_reuse_49ccf_'] = ('maskwall_shift_texture_column_', 17, 23, 25)
+LEAVES['maskwallscan_remainder_reuse_49cd5_'] = (0x6f2d5, 4)
+LEAF_CODE_SLICES['maskwallscan_remainder_reuse_49cd5_'] = ('maskwall_read_raster_column_', 6, 10, 15)
+LEAVES['maskwallscan_remainder_reuse_49cd9_'] = (0x6f2d9, 4)
+LEAF_CODE_SLICES['maskwallscan_remainder_reuse_49cd9_'] = ('maskwall_read_column_depth_table_', 6, 10, 15)
+LEAVES['maskwallscan_remainder_reuse_49cdd_'] = (0x6f2dd, 27)
+LEAF_CODE_SLICES['maskwallscan_remainder_reuse_49cdd_'] = ('maskwall_record_vstep_', 2, 29, 32)
+LEAVES['maskwallscan_remainder_reuse_49d58_'] = (0x6f358, 23)
+LEAF_CODE_SLICES['maskwallscan_remainder_reuse_49d58_'] = ('maskwall_advance_single_column_', 7, 30, 36)
+LEAVES['maskwallscan_remainder_reuse_49d6f_'] = (0x6f36f, 8)
+LEAF_CODE_SLICES['maskwallscan_remainder_reuse_49d6f_'] = ('maskwall_single_scan_done_', 6, 14, 27)
+LEAVES['maskwallscan_remainder_reuse_49d7d_'] = (0x6f37d, 7)
+LEAF_CODE_SLICES['maskwallscan_remainder_reuse_49d7d_'] = ('planar_columns_', 0, 7, 16)
+LEAVES['maskwallscan_remainder_reuse_49bfc_'] = (0x6f1fc, 2)
+LEAF_CODE_SLICES['maskwallscan_remainder_reuse_49bfc_'] = ('select_clamped_bound_', 0, 2, 3)
+LEAVES['maskwallscan_remainder_reuse_49c30_'] = (0x6f230, 2)
+LEAF_CODE_SLICES['maskwallscan_remainder_reuse_49c30_'] = ('select_clamped_bound_', 0, 2, 3)
+LEAVES['maskwallscan_remainder_reuse_49d8a_'] = (0x6f38a, 2)
+LEAF_CODE_SLICES['maskwallscan_remainder_reuse_49d8a_'] = ('clear_group_mask_high_', 0, 2, 3)
+LEAVES['maskwallscan_remainder_reuse_49da3_'] = (0x6f3a3, 2)
+LEAF_CODE_SLICES['maskwallscan_remainder_reuse_49da3_'] = ('clear_group_mask_high_', 0, 2, 3)
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
