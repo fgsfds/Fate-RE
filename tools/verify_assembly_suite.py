@@ -625,7 +625,9 @@ DRAWMASKWALL_PARTS = (
     ('drawmaskwall_animation', 0x4d312, 28),
     ('drawmaskwall_visibility', 0x4d337, 45),
     ('drawmaskwall_material_tail', 0x4d36e, 150),
-    ('drawmaskwall_occlusion', 0x4d447, 431),
+    ('drawmaskwall_occlusion', 0x4d447, 321),
+    ('drawmaskwall_occlusion_lower_entry', 0x4d5ac, 17),
+    ('drawmaskwall_occlusion_advance', 0x4d5e1, 21),
     ('drawmaskwall_picking_result', 0x4d635, 149),
 )
 DRAWMASKWALL_POINTERS = {
@@ -2601,12 +2603,14 @@ NON_ROUTINE_KINDS.update({
 })
 
 GROUP_SLICES = {
-    'drawmaskwall_': (0, 1115),
-    'drawmaskwall_animation': (312, 1115),
-    'drawmaskwall_visibility': (340, 1115),
-    'drawmaskwall_material_tail': (385, 1115),
-    'drawmaskwall_occlusion': (535, 1115),
-    'drawmaskwall_picking_result': (966, 1115),
+    'drawmaskwall_': (0, 1043),
+    'drawmaskwall_animation': (312, 1043),
+    'drawmaskwall_visibility': (340, 1043),
+    'drawmaskwall_material_tail': (385, 1043),
+    'drawmaskwall_occlusion': (535, 1043),
+    'drawmaskwall_occlusion_lower_entry': (856, 1043),
+    'drawmaskwall_occlusion_advance': (873, 1043),
+    'drawmaskwall_picking_result': (894, 1043),
     'screencapture_': (0, 848),
     'capture_after_open': (14, 848),
     'capture_header_join': (27, 848),

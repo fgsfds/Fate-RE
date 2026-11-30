@@ -5425,6 +5425,46 @@ LEAF_CONTEXT_RECORDS['masked_wall_pick_registers_'] = {
     ],
 }
 
+DATA_OFFSETS.update({
+    '_clip_profile': 0x1a8960,
+    '_masked_upper_read': 0x19aa60,
+    '_masked_upper_write': 0x19aa60,
+    '_masked_lower_read': 0x1a63e0,
+    '_masked_lower_write': 0x1a63e0,
+})
+LEAVES['masked_wall_upper_merge_'] = (0x72b88, 36)
+LEAF_CODE_SLICES['masked_wall_upper_merge_'] = ('merge_masked_wall_upper_', 5, 0x29, 45)
+LEAF_CONTEXT_SHA256['merge_masked_wall_upper_'] = '273f46f19f65bb3e0fccce574edfcb8a1fdf99e1b4769dd500fa59e68781b042'
+LEAF_CONTEXT_FIXUPS['merge_masked_wall_upper_'] = {
+    0xd: ('_clip_profile', False, 0),
+    0x17: ('_masked_upper_read', False, 0),
+    0x20: ('_masked_upper_write', False, 0),
+}
+LEAF_CONTEXT_RECORDS['merge_masked_wall_upper_'] = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 13, 4, 9, False, [1, 2], [2, 1], 0, '_clip_profile'],
+        [1, 23, 4, 9, False, [1, 2], [2, 2], 0, '_masked_upper_read'],
+        [1, 32, 4, 9, False, [1, 2], [2, 3], 0, '_masked_upper_write'],
+    ],
+}
+LEAVES['masked_wall_lower_merge_'] = (0x72bbd, 36)
+LEAF_CODE_SLICES['masked_wall_lower_merge_'] = ('merge_masked_wall_lower_', 5, 0x29, 45)
+LEAF_CONTEXT_SHA256['merge_masked_wall_lower_'] = '8d0a20357415f1fa099c3a6dfc2361818566ee510fba7666c03ca4f8499b5bae'
+LEAF_CONTEXT_FIXUPS['merge_masked_wall_lower_'] = {
+    0xd: ('_clip_profile', False, 0),
+    0x17: ('_masked_lower_read', False, 0),
+    0x20: ('_masked_lower_write', False, 0),
+}
+LEAF_CONTEXT_RECORDS['merge_masked_wall_lower_'] = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 13, 4, 9, False, [1, 2], [2, 1], 0, '_clip_profile'],
+        [1, 23, 4, 9, False, [1, 2], [2, 2], 0, '_masked_lower_read'],
+        [1, 32, 4, 9, False, [1, 2], [2, 3], 0, '_masked_lower_write'],
+    ],
+}
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

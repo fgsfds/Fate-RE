@@ -353,21 +353,9 @@ section .occlusion align=1 vstart=0x4d447 follows=.material_tail
     sub ecx, dword [esi + xb1]
     jmp short .branch_415
 
-.branch_3f5:
-    lea ebx, [ecx + eax]
-    add ebx, ebx
-    mov si, word [ebx + engine_1a8960]
-    lea edx, [eax + eax]
-    cmp si, word [edx + uwall]
-    jle short .branch_414
-    mov word [edx + uwall], si
-
-.branch_414:
-    inc eax
-
-.branch_415:
-    cmp eax, edi
-    jle short .branch_3f5
+.branch_415 equ 0x4d5a8
+; The upper merge loop is supplied by C.
+section .occlusion_lower_entry align=1 vstart=0x4d5ac follows=.occlusion
     jmp short .branch_44e
 
 .branch_41b:
@@ -375,22 +363,9 @@ section .occlusion align=1 vstart=0x4d447 follows=.material_tail
     sub ecx, dword [esi + xb1]
     jmp short .branch_44a
 
-.branch_42a:
-    lea edx, [ecx + eax]
-    add edx, edx
-    mov si, word [edx + engine_1a8960]
-    lea ebx, [eax + eax]
-    cmp si, word [ebx + dwall]
-    jge short .branch_449
-    mov word [ebx + dwall], si
-
-.branch_449:
-    inc eax
-
-.branch_44a:
-    cmp eax, edi
-    jle short .branch_42a
-
+.branch_44a equ 0x4d5dd
+; The lower merge loop falls through directly to the common advance.
+section .occlusion_advance align=1 vstart=0x4d5e1 follows=.occlusion_lower_entry
 .branch_44e:
     dec dword [esp + 0x10]
 
@@ -401,7 +376,7 @@ section .occlusion align=1 vstart=0x4d447 follows=.material_tail
     test eax, eax
     jge near .branch_2c3
     ; C checks picking state and bounds before the original result stores.
-section .picking_result align=1 vstart=0x4d635 follows=.occlusion
+section .picking_result align=1 vstart=0x4d635 follows=.occlusion_advance
     mov eax, dword [esp + 8]
     mov word [engine_289124], ax
     mov ax, word [nosplit ebp*2 + scan_wall]

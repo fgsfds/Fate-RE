@@ -7,7 +7,7 @@ import struct
 
 from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE
 from unicorn.x86_const import (
-    UC_X86_REG_EAX, UC_X86_REG_EBX, UC_X86_REG_EBP, UC_X86_REG_EDI, UC_X86_REG_EDX,
+    UC_X86_REG_EAX, UC_X86_REG_EBX, UC_X86_REG_ECX, UC_X86_REG_EBP, UC_X86_REG_EDI, UC_X86_REG_EDX,
     UC_X86_REG_EIP, UC_X86_REG_ESP, UC_X86_REG_ESI,
 )
 
@@ -155,6 +155,38 @@ def check_picking(memory, state, x, y, accepted):
         raise AssertionError(f'Wrong masked-wall picking result: {actual!r}')
 
 
+def check_occlusion_merge(memory, upper, first, last, delta):
+    cpu = Uc(UC_ARCH_X86, UC_MODE_32)
+    cpu.mem_map(0, len(memory))
+    cpu.mem_write(0, memory)
+    profile = (300, -32768, 12, 200, 0, 32767, -12, 100)
+    bounds = (-20, 80, -7, 0, 0, 6, -32768, 32767)
+    cpu.mem_write(DS + 0x1a8960, struct.pack('<8h', *profile))
+    dest = DS + (0x19aa60 if upper else 0x1a63e0)
+    guard = b'\x3c\xc3'
+    cpu.mem_write(dest - len(guard), guard + struct.pack('<8h', *bounds) + guard)
+    for register, value in ((UC_X86_REG_ESP, STACK), (UC_X86_REG_EAX, first),
+                            (UC_X86_REG_ECX, delta & 0xffffffff), (UC_X86_REG_EDI, last),
+                            (UC_X86_REG_EBP, SCAN), (UC_X86_REG_ESI, 0xabcdef01)):
+        cpu.reg_write(register, value)
+    entry, stop = (0x4d5a8, 0x4d5ac) if upper else (0x4d5dd, 0x4d5e1)
+    cpu.emu_start(entry, stop, count=150)
+
+    expected = list(bounds)
+    combine = max if upper else min
+    for x in range(first, last + 1):
+        expected[x] = combine(expected[x], profile[delta + x])
+    if cpu.mem_read(dest - len(guard), 20) != guard + struct.pack('<8h', *expected) + guard:
+        raise AssertionError('Wrong signed occlusion merge or overwritten bounds guard')
+    registers = tuple(cpu.reg_read(register) for register in (
+        UC_X86_REG_EIP, UC_X86_REG_ESP, UC_X86_REG_EAX, UC_X86_REG_ECX,
+        UC_X86_REG_EDI, UC_X86_REG_EBP, UC_X86_REG_ESI))
+    final_x = last + 1 if last >= first else first
+    final_si = 0xabcd0000 | (profile[delta + last] & 0xffff) if last >= first else 0xabcdef01
+    if registers != (stop, STACK, final_x, delta & 0xffffffff, last, SCAN, final_si):
+        raise AssertionError('Wrong occlusion continuation or live frame')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--exe', type=Path, required=True)
@@ -176,8 +208,13 @@ def main():
                      (1, 12, 21, False), (1, 10, -10, True), (32767, 15, 20, True))
     for case in picking_cases:
         check_picking(memory, *case)
-    result = {'status': 'PASS', 'cases': len(CASES) + len(depth_cases) + len(picking_cases),
-              'material': len(CASES), 'depth': len(depth_cases), 'picking': len(picking_cases)}
+    ranges = ((2, 5, -2), (4, 3, 0), (1, 1, 3), (0, 7, 0))
+    occlusion_cases = [(upper, *bounds) for upper in (True, False) for bounds in ranges]
+    for case in occlusion_cases:
+        check_occlusion_merge(memory, *case)
+    result = {'status': 'PASS', 'cases': len(CASES) + len(depth_cases) + len(picking_cases) + len(occlusion_cases),
+              'material': len(CASES), 'depth': len(depth_cases), 'picking': len(picking_cases),
+              'occlusion': len(occlusion_cases)}
     args.output.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(result))
 

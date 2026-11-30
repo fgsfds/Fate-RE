@@ -610,3 +610,5 @@ engine/capture_flush capflush
 engine/masked_wall_material mwmat
 engine/masked_wall_depth mwdepth
 engine/masked_wall_picking mwpick
+engine/masked_wall_occlusion mwupper
+engine/masked_wall_occlusion mwlower /4r /s /or /bt=dos /dMASKED_LOWER_BOUND=1
