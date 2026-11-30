@@ -7962,6 +7962,181 @@ DATA_OFFSETS.update({
     '_wall_reciprocal_table': 0x1d3160,
 })
 
+LEAVES.update({
+    'drawsprite_wall_column_loop_initial_sample_': (0x73c3a, 12),
+    'drawsprite_wall_column_loop_first_group_end_': (0x73c46, 3),
+    'drawsprite_wall_column_loop_first_texture_store_': (0x73c49, 7),
+    'drawsprite_wall_column_loop_step_reciprocal_': (0x73c55, 22),
+    'drawsprite_wall_column_loop_reciprocal_argument_': (0x73c6b, 2),
+    'drawsprite_wall_column_loop_store_numerator_': (0x73ca6, 6),
+    'drawsprite_wall_column_loop_fourth_column_': (0x73cb2, 15),
+    'drawsprite_wall_column_loop_second_column_': (0x73cc1, 23),
+    'drawsprite_wall_column_loop_midpoint_': (0x73cd8, 2),
+    'drawsprite_wall_column_loop_first_column_': (0x73cda, 13),
+    'drawsprite_wall_column_loop_third_column_inputs_': (0x73ce7, 9),
+    'drawsprite_wall_column_loop_advance_four_': (0x73cf0, 3),
+    'drawsprite_wall_column_loop_third_column_': (0x73cf3, 10),
+    'drawsprite_wall_column_loop_loop_guard_': (0x73cfd, 4),
+    'drawsprite_wall_column_loop_first_clamp_guard_': (0x73d07, 15),
+    'drawsprite_wall_column_loop_clamp_first_': (0x73d18, 8),
+    'drawsprite_wall_column_loop_last_clamp_guard_': (0x73d20, 19),
+    'drawsprite_wall_column_loop_clamp_last_': (0x73d35, 9),
+    'drawsprite_wall_column_loop_x_flip_bit_': (0x73d3e, 12),
+    'drawsprite_wall_column_loop_mirror_predicate_': (0x73d4a, 21),
+    'drawsprite_wall_column_loop_mirror_width_': (0x73d61, 4),
+    'drawsprite_wall_column_loop_mirror_first_': (0x73d65, 6),
+    'drawsprite_wall_column_loop_mirror_limit_': (0x73d6b, 11),
+    'drawsprite_wall_column_loop_mirror_sample_': (0x73d78, 11),
+    'drawsprite_wall_column_loop_mirror_advance_': (0x73d83, 1),
+    'drawsprite_wall_column_loop_mirror_subtract_': (0x73d84, 2),
+    'drawsprite_wall_column_loop_mirror_store_': (0x73d86, 7),
+    'drawsprite_wall_column_loop_mirror_guard_': (0x73d8d, 2),
+})
+LEAF_CODE_SLICES.update({
+    'drawsprite_wall_column_loop_initial_sample_': ('first_texture_sample_', 2, 14, 24),
+    'drawsprite_wall_column_loop_first_group_end_': ('first_four_column_end_', 0, 3, 4),
+    'drawsprite_wall_column_loop_first_texture_store_': ('first_texture_sample_', 14, 21, 24),
+    'drawsprite_wall_column_loop_step_reciprocal_': ('step_wall_reciprocal_', 30, 52, 61),
+    'drawsprite_wall_column_loop_reciprocal_argument_': ('restore_reciprocal_argument_', 0, 2, 3),
+    'drawsprite_wall_column_loop_store_numerator_': ('store_wall_numerator_', 9, 15, 23),
+    'drawsprite_wall_column_loop_fourth_column_': ('store_fourth_column_', 10, 25, 34),
+    'drawsprite_wall_column_loop_second_column_': ('store_second_interpolated_column_', 13, 36, 45),
+    'drawsprite_wall_column_loop_midpoint_': ('load_midpoint_in_ebx_', 0, 2, 3),
+    'drawsprite_wall_column_loop_first_column_': ('store_first_interpolated_column_', 12, 25, 33),
+    'drawsprite_wall_column_loop_third_column_inputs_': ('prepare_third_interpolated_column_', 15, 24, 34),
+    'drawsprite_wall_column_loop_advance_four_': ('advance_four_columns_', 0, 3, 4),
+    'drawsprite_wall_column_loop_third_column_': ('store_third_interpolated_column_', 0, 10, 11),
+    'drawsprite_wall_column_loop_loop_guard_': ('more_wall_columns_', 13, 17, 33),
+    'drawsprite_wall_column_loop_first_clamp_guard_': ('first_column_in_range_', 0, 15, 24),
+    'drawsprite_wall_column_loop_clamp_first_': ('clamp_first_wall_column_', 1, 9, 11),
+    'drawsprite_wall_column_loop_last_clamp_guard_': ('last_column_in_range_', 14, 33, 50),
+    'drawsprite_wall_column_loop_clamp_last_': ('clamp_last_wall_column_', 0, 9, 10),
+    'drawsprite_wall_column_loop_x_flip_bit_': ('wall_x_flip_bit_', 13, 25, 30),
+    'drawsprite_wall_column_loop_mirror_predicate_': ('wall_columns_mirrored_', 16, 37, 50),
+    'drawsprite_wall_column_loop_mirror_width_': ('wall_mirror_limit_', 14, 18, 38),
+    'drawsprite_wall_column_loop_mirror_first_': ('wall_mirror_first_column_', 0, 6, 7),
+    'drawsprite_wall_column_loop_mirror_limit_': ('wall_mirror_limit_', 18, 29, 38),
+    'drawsprite_wall_column_loop_mirror_sample_': ('reverse_wall_column_', 15, 26, 45),
+    'drawsprite_wall_column_loop_mirror_advance_': ('wall_next_column_', 0, 1, 2),
+    'drawsprite_wall_column_loop_mirror_subtract_': ('reverse_wall_column_', 26, 28, 45),
+    'drawsprite_wall_column_loop_mirror_store_': ('store_reversed_wall_column_', 0, 7, 8),
+    'drawsprite_wall_column_loop_mirror_guard_': ('finish_wall_mirror_', 0, 2, 10),
+})
+LEAF_CONTEXT_SHA256.update({
+    'first_texture_sample_': '9420325923c1a1f397e951af1ef907bfdecbd19db0d7476adfebc82de0c0f047',
+    'first_four_column_end_': 'f92a4d43dce0860ae2a23a9a4e0c8f50ab6e82854936e0998a9bf8f1a7b65424',
+    'step_wall_reciprocal_': '8cfcd81ae6ef1ad4efd7c433e9615f8af69f2fbe23f3d62a5df57c62c54205e5',
+    'store_wall_numerator_': 'cd733dd40dc6fa99607e55f7d5553dcb8aaf775304c8df1f9063d8f087c0e5c9',
+    'store_fourth_column_': '5cd70d4d249d7b24dd39af7802073d7d173bec2a4eec9d9e39ab97ab4db14a5f',
+    'store_second_interpolated_column_': '2c0830734bf9dcee5fed8ca8b5f776c7bf76194962898b35d42b09505c87bed6',
+    'store_first_interpolated_column_': 'f499312fdcdaa793afad4f915f78130c5841d3563e37de6b067b1c97e04d9a8b',
+    'prepare_third_interpolated_column_': '533412d6a8f7d509e4bacb106154a2d785401f79d58380bbdfba06c8968e7529',
+    'advance_four_columns_': 'f80c8c9a5d523adc2c6ea369bbe317d09ce7cb1055eae4d9291e183a704f5e18',
+    'store_third_interpolated_column_': '06709d9353aaf861ad9703bf75a8aa853c1abfc19c2aa007a70e6403e5da0517',
+    'more_wall_columns_': 'e6200af408e77050ac2458a32a9fbc6d8463b1b71d16f128c4176e35ba093386',
+    'first_column_in_range_': 'd4fe9b72add61db8e8265bb05f264c3cdb3b5d5c505d59257c2d30b02b85e12a',
+    'clamp_first_wall_column_': '72a8e436324bf4c58727d2109f1e2ca0ab4efe973e5c8e46f5f4e29ed11f72f7',
+    'last_column_in_range_': 'ec67f5cd1f64032f20d20e68708abc53e12345ff1ae2be957a582a2a70f24994',
+    'clamp_last_wall_column_': 'e4878c5fbc8e6baa7031858893200fb2863ff3beb815a5306b7d490963f5e3e6',
+    'wall_x_flip_bit_': '06281eb63beddb4316452a9bdacd4c56d3b55ea6e7111f533d477e937769b44e',
+    'wall_columns_mirrored_': '4eed3d9044f8af02ed3b5c70b78e97e010b90ae12f04ea95654326101f4e653b',
+    'wall_mirror_first_column_': '3c401a2c3d927b4f2c7d4b888d039f576ea643ece2da3658be438954c753a3d5',
+    'wall_mirror_limit_': '7ba1aa5bf3201dd16154d2620f275af86adfe76709f9b14cfea78e5305ecb918',
+    'reverse_wall_column_': '1bc397aee590209e5e7f3726d0e2c6b19a3294e1edb753ab0b5df44a25b6f1d8',
+    'finish_wall_mirror_': 'a5348325024db2d72207f28a0bebc2ca5b20a01985b82fad975e6e82f1e10e84',
+    'restore_reciprocal_argument_': 'b7fe494801ddec5193193abd8d564874b127e17fa0864df0bc1698d4f17b3c54',
+    'wall_next_column_': '2a505e6ac162db609042c431e9f36fea80157abd42beadb8573f3062d6fa13f9',
+    'store_reversed_wall_column_': 'b521abc96080a1702d3b59e0bbb7dbb74a100ea24e298e2f03c468dc26579706',
+    'load_midpoint_in_ebx_': '893895e09a4b3955b9e6f386b5da3cb3b99ecb926d4e11f0d257729ae2382a91',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'first_texture_sample_': {7: ('_left_screen', False, 0), 17: ('_texture_columns', False, 0)},
+    'store_fourth_column_': {21: ('_texture_columns', False, 0)},
+    'store_second_interpolated_column_': {32: ('_texture_two_back', False, 0)},
+    'store_first_interpolated_column_': {21: ('_texture_three_back', False, 0)},
+    'store_third_interpolated_column_': {6: ('_texture_five_back', False, 0)},
+    'first_column_in_range_': {1: ('_left_screen', False, 0), 10: ('_texture_columns', False, 0)},
+    'clamp_first_wall_column_': {5: ('_texture_columns', False, 0)},
+    'last_column_in_range_': {16: ('_right_screen', False, 0), 29: ('_texture_columns', False, 0)},
+    'clamp_last_wall_column_': {5: ('_texture_columns', False, 0)},
+    'wall_mirror_first_column_': {2: ('_left_screen', False, 0)},
+    'wall_mirror_limit_': {21: ('_right_screen', False, 0)},
+    'reverse_wall_column_': {22: ('_texture_columns', False, 0), 31: ('_texture_previous', False, 4)},
+    'store_reversed_wall_column_': {3: ('_texture_previous', False, 0)},
+})
+drawsprite_wall_column_loop_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 7, 4, 9, False, [1, 2], [2, 1], 0, '_left_screen'],
+        [1, 17, 4, 9, False, [1, 2], [2, 2], 0, '_texture_columns'],
+        [1, 133, 4, 9, False, [1, 2], [2, 2], 0, '_texture_columns'],
+        [1, 178, 4, 9, False, [1, 2], [2, 3], 0, '_texture_two_back'],
+        [1, 212, 4, 9, False, [1, 2], [2, 4], 0, '_texture_three_back'],
+        [1, 268, 4, 9, False, [1, 2], [2, 5], 0, '_texture_five_back'],
+        [1, 307, 4, 9, False, [1, 2], [2, 1], 0, '_left_screen'],
+        [1, 316, 4, 9, False, [1, 2], [2, 2], 0, '_texture_columns'],
+        [1, 335, 4, 9, False, [1, 2], [2, 2], 0, '_texture_columns'],
+        [1, 357, 4, 9, False, [1, 2], [2, 6], 0, '_right_screen'],
+        [1, 370, 4, 9, False, [1, 2], [2, 2], 0, '_texture_columns'],
+        [1, 396, 4, 9, False, [1, 2], [2, 2], 0, '_texture_columns'],
+        [1, 483, 4, 9, False, [1, 2], [2, 1], 0, '_left_screen'],
+        [1, 509, 4, 9, False, [1, 2], [2, 6], 0, '_right_screen'],
+        [1, 548, 4, 9, False, [1, 2], [2, 2], 0, '_texture_columns'],
+        [1, 557, 4, 9, False, [1, 2], [2, 7], 0, '_texture_previous'],
+        [1, 589, 4, 9, False, [1, 2], [2, 7], 0, '_texture_previous'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'first_texture_sample_',
+    'first_four_column_end_',
+    'step_wall_reciprocal_',
+    'store_wall_numerator_',
+    'store_fourth_column_',
+    'store_second_interpolated_column_',
+    'store_first_interpolated_column_',
+    'prepare_third_interpolated_column_',
+    'advance_four_columns_',
+    'store_third_interpolated_column_',
+    'more_wall_columns_',
+    'first_column_in_range_',
+    'clamp_first_wall_column_',
+    'last_column_in_range_',
+    'clamp_last_wall_column_',
+    'wall_x_flip_bit_',
+    'wall_columns_mirrored_',
+    'wall_mirror_first_column_',
+    'wall_mirror_limit_',
+    'reverse_wall_column_',
+    'finish_wall_mirror_',
+    'restore_reciprocal_argument_',
+    'wall_next_column_',
+    'store_reversed_wall_column_',
+    'load_midpoint_in_ebx_',
+), drawsprite_wall_column_loop_records))
+
+
+# Reuse the checked reciprocal slices at the loop placement.
+LEAVES['drawsprite_wall_loop_store_reciprocal_'] = (0x73c6d, 5)
+LEAF_CODE_SLICES['drawsprite_wall_loop_store_reciprocal_'] = ('store_reciprocal_', 0, 5, 6)
+LEAVES['drawsprite_wall_loop_load_integer_'] = (0x73c72, 6)
+LEAF_CODE_SLICES['drawsprite_wall_loop_load_integer_'] = ('convert_reciprocal_', 0, 6, 13)
+LEAVES['drawsprite_wall_loop_sign_carry_'] = (0x73c78, 2)
+LEAF_CODE_SLICES['drawsprite_wall_loop_sign_carry_'] = ('reciprocal_sign_shift_', 0, 2, 3)
+LEAVES['drawsprite_wall_loop_store_float_'] = (0x73c7a, 6)
+LEAF_CODE_SLICES['drawsprite_wall_loop_store_float_'] = ('convert_reciprocal_', 6, 12, 13)
+LEAVES['drawsprite_wall_loop_table_lookup_'] = (0x73c82, 30)
+LEAF_CODE_SLICES['drawsprite_wall_loop_table_lookup_'] = ('lookup_wall_reciprocal_', 1, 31, 33)
+LEAVES['drawsprite_wall_loop_table_shift_'] = (0x73ca0, 2)
+LEAF_CODE_SLICES['drawsprite_wall_loop_table_shift_'] = ('wall_reciprocal_shift_', 3, 5, 6)
+LEAVES['drawsprite_wall_loop_sign_and_numerator_'] = (0x73ca2, 4)
+LEAF_CODE_SLICES['drawsprite_wall_loop_sign_and_numerator_'] = ('reciprocal_sign_and_numerator_', 19, 23, 35)
+DATA_OFFSETS.update({
+    '_texture_previous': 0x19914c,
+    '_texture_two_back': 0x199148,
+    '_texture_three_back': 0x199144,
+    '_texture_five_back': 0x19913c,
+})
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

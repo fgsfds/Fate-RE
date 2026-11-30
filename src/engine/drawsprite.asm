@@ -725,115 +725,47 @@ section .sprite_wall_interpolation_last_delta_product align=1 vstart=0x4e5e1 fol
 section .sprite_wall_reciprocal_carry_mask align=1 vstart=0x4e60a follows=.sprite_wall_interpolation_last_delta_product
     sbb ebx, ebx
 
-section .sprite_raster align=1 vstart=0x4e634 follows=.sprite_wall_reciprocal_carry_mask
+.branch_f8b equ 0x4e655
+.branch_1033 equ 0x4e6fd
+.branch_1056 equ 0x4e720
+.branch_1074 equ 0x4e73e
+.branch_10ae equ 0x4e778
+.branch_10c3 equ 0x4e78d
+.branch_10c7 equ 0x4e791
+
+section .sprite_wall_initial_column_product align=1 vstart=0x4e634 follows=.sprite_wall_reciprocal_carry_mask
     imul ebx
     shrd eax, edx, 0x14
-    mov esi, eax
-    mov edx, eax
-    mov eax, dword [engine_1c715c]
-    sar edx, 8
-    lea ebp, [eax + 4]
-    mov dword [eax*4 + lwall], edx
+
+section .sprite_wall_column_loop_entry align=1 vstart=0x4e650 follows=.sprite_wall_initial_column_product
     jmp near .branch_1033
 
-.branch_f8b:
-    mov eax, dword [esp + 0xb4]
-    mov ebx, dword [esp + 0xb8]
-    mov edx, dword [esp + 0x20]
-    add edi, ebx
-    add edx, eax
-    mov eax, edi
-    mov dword [engine_286b20], eax
-    fild dword [engine_286b20]
-    add eax, eax
-    fstp dword [engine_286b20]
+section .sprite_wall_column_carry_mask align=1 vstart=0x4e680 follows=.sprite_wall_column_loop_entry
     sbb ebx, ebx
-    mov eax, dword [engine_286b20]
-    mov ecx, eax
-    and eax, 0x7ff000
-    shr eax, 0xa
-    sub ecx, 0x3f800000
-    shr ecx, 0x17
-    mov eax, dword [eax + reciptable]
-    sar eax, cl
-    xor eax, ebx
-    mov ebx, eax
-    mov eax, edx
-    mov dword [esp + 0x20], edx
+
+section .sprite_wall_column_sample_product align=1 vstart=0x4e6ac follows=.sprite_wall_column_carry_mask
     imul ebx
     shrd eax, edx, 0x14
-    mov ebx, eax
-    sar ebx, 8
-    mov dword [esp], esi
-    mov dword [ebp*4 + lwall], ebx
-    mov ebx, dword [esp]
-    add ebx, eax
-    mov ecx, ebx
-    sar ecx, 1
-    sar ebx, 9
-    mov dword [esp + 0x3c], ecx
-    mov dword [ebp*4 + engine_199148], ebx
-    mov ebx, ecx
-    add ebx, dword [esp]
-    sar ebx, 9
-    mov dword [ebp*4 + engine_199144], ebx
-    mov ebx, dword [esp + 0x3c]
-    mov esi, eax
-    lea edx, [eax + ebx]
-    add ebp, 4
-    sar edx, 9
-    mov dword [ebp*4 + engine_19913c], edx
 
-.branch_1033:
-    cmp ebp, dword [esp + 0x38]
+section .sprite_wall_column_loop_branch align=1 vstart=0x4e701 follows=.sprite_wall_column_sample_product
     jle near .branch_f8b
-    mov eax, dword [engine_1c715c]
-    shl eax, 2
-    cmp dword [eax + lwall], 0
+
+section .sprite_wall_first_clamp_branch align=1 vstart=0x4e716 follows=.sprite_wall_column_loop_branch
     jge short .branch_1056
-    xor ebx, ebx
-    mov dword [eax + lwall], ebx
 
-.branch_1056:
-    mov edx, dword [engine_1c515c]
-    shl edx, 2
-    mov ecx, dword [esp + 0x60]
-    cmp ecx, dword [edx + lwall]
+section .sprite_wall_last_clamp_branch align=1 vstart=0x4e733 follows=.sprite_wall_first_clamp_branch
     jg short .branch_1074
-    lea eax, [ecx - 1]
-    mov dword [edx + lwall], eax
 
-.branch_1074:
-    mov eax, dword [esp + 0x64]
-    and eax, 4
-    test eax, eax
-    setg al
-    mov edx, eax
-    xor eax, eax
-    and edx, 0xff
-    mov al, byte [esp + 0xc4]
-    xor eax, edx
-    test eax, eax
+section .sprite_wall_mirror_branch align=1 vstart=0x4e75f follows=.sprite_wall_last_clamp_branch
     jle short .branch_10c7
-    mov eax, dword [esp + 0x60]
-    mov ebp, dword [engine_1c715c]
-    dec eax
-    mov ecx, dword [engine_1c515c]
-    mov dword [esp + 0x38], eax
+
+section .sprite_wall_mirror_entry align=1 vstart=0x4e776 follows=.sprite_wall_mirror_branch
     jmp short .branch_10c3
 
-.branch_10ae:
-    mov edx, dword [esp + 0x38]
-    mov esi, dword [ebp*4 + lwall]
-    inc ebp
-    sub edx, esi
-    mov dword [ebp*4 + engine_19914c], edx
-
-.branch_10c3:
-    cmp ebp, ecx
+section .sprite_wall_mirror_loop_branch align=1 vstart=0x4e78f follows=.sprite_wall_mirror_entry
     jle short .branch_10ae
 
-.branch_10c7:
+section .sprite_raster align=1 vstart=0x4e791 follows=.sprite_wall_mirror_loop_branch
     mov eax, dword [esp + 0x30]
     mov dword [engine_1cf15c], eax
     mov eax, dword [esp + 0x2c]

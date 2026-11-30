@@ -193,3 +193,4 @@ check_drawsprite_wall_winding --exe {exe} --output {build}/drawsprite-wall-windi
 check_drawsprite_wall_left --exe {exe} --output {build}/drawsprite-wall-left-behavior.json | spwleft
 check_drawsprite_wall_right --exe {exe} --output {build}/drawsprite-wall-right-behavior.json | spwright
 check_drawsprite_wall_interpolate --exe {exe} --output {build}/drawsprite-wall-interpolate-behavior.json | spwint
+check_drawsprite_wall_column_loop --exe {exe} --output {build}/drawsprite-wall-column-loop-behavior.json | spwcols spwint

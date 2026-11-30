@@ -640,3 +640,4 @@ engine/drawsprite_wall_winding spwwind
 engine/drawsprite_wall_left spwleft
 engine/drawsprite_wall_right spwright
 engine/drawsprite_wall_interpolate spwint
+engine/drawsprite_wall_column_loop spwcols
