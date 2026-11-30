@@ -5465,6 +5465,36 @@ LEAF_CONTEXT_RECORDS['merge_masked_wall_lower_'] = {
     ],
 }
 
+LEAVES.update({'masked_wall_overlap_left_': (0x72a56, 24),
+               'masked_wall_overlap_right_': (0x72a74, 12)})
+LEAF_CODE_SLICES.update({
+    'masked_wall_overlap_left_': ('overlap_scan_', 3, 0x1b, 65),
+    'masked_wall_overlap_right_': ('overlap_scan_', 0x26, 0x32, 65),
+})
+DATA_OFFSETS.update({
+    '_occluder_scan': 0x1d5560,
+})
+LEAF_CONTEXT_SHA256['overlap_scan_'] = 'f968ebe163aa1eccc482a7d3bd60b02fd40a46367bad5c37b7a071a2de204913'
+LEAF_CONTEXT_FIXUPS['overlap_scan_'] = {
+    0x6: ('_occluder_scan', False, 0),
+    0x11: ('_right_bound', False, 0),
+    0x17: ('_left_bound', False, 0),
+    0x28: ('_right_bound', False, 0),
+    0x2e: ('_left_bound', False, 0),
+    0x39: ('wallfront_', True, 0),
+}
+LEAF_CONTEXT_RECORDS['overlap_scan_'] = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 6, 4, 9, False, [1, 2], [2, 1], 0, '_occluder_scan'],
+        [1, 17, 4, 9, False, [1, 2], [2, 2], 0, '_right_bound'],
+        [1, 23, 4, 9, False, [1, 2], [2, 3], 0, '_left_bound'],
+        [1, 40, 4, 9, False, [1, 2], [2, 2], 0, '_right_bound'],
+        [1, 46, 4, 9, False, [1, 2], [2, 3], 0, '_left_bound'],
+        [1, 57, 4, 9, True, [1, 2], [2, 4], 0, 'wallfront_'],
+    ],
+}
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

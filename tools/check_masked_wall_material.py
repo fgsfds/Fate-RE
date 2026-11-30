@@ -187,6 +187,36 @@ def check_occlusion_merge(memory, upper, first, last, delta):
         raise AssertionError('Wrong occlusion continuation or live frame')
 
 
+def check_overlap(memory, left, right, other_left, other_right):
+    cpu = Uc(UC_ARCH_X86, UC_MODE_32)
+    cpu.mem_map(0, len(memory))
+    cpu.mem_write(0, memory)
+    slot, other = 2, 11
+    for offset, value in ((0x1d5560 + slot * 4, other),
+                          (0x1c5160 + SCAN * 4, left), (0x1c3160 + SCAN * 4, right),
+                          (0x1c5160 + other * 4, other_left), (0x1c3160 + other * 4, other_right)):
+        cpu.mem_write(DS + offset, struct.pack('<i', value))
+    for register, value in ((UC_X86_REG_ESP, STACK), (UC_X86_REG_EAX, slot),
+                            (UC_X86_REG_EBX, SCAN * 4), (UC_X86_REG_EBP, SCAN),
+                            (UC_X86_REG_EDI, 0xabcdeff0)):
+        cpu.reg_write(register, value)
+
+    def stop_before_next_phase(emu, address, size, data):
+        emu.emu_stop()
+
+    for address in (0x4d486, 0x4d5e1):
+        cpu.hook_add(UC_HOOK_CODE, stop_before_next_phase, begin=address, end=address)
+    cpu.emu_start(0x4d456, 0, count=60)
+    stop = 0x4d5e1 if right < other_left or other_right < left else 0x4d486
+    eax = slot if right < other_left else other_right & 0xffffffff
+    registers = tuple(cpu.reg_read(register) for register in (
+        UC_X86_REG_EIP, UC_X86_REG_ESP, UC_X86_REG_EAX, UC_X86_REG_EBX, UC_X86_REG_ECX,
+        UC_X86_REG_EDX, UC_X86_REG_EBP, UC_X86_REG_EDI, UC_X86_REG_ESI))
+    if registers != (stop, STACK, eax, SCAN * 4, other * 4,
+                      right & 0xffffffff, SCAN, 0xabcdeff0, other):
+        raise AssertionError(f'Wrong overlap branch or live registers: {registers!r}')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--exe', type=Path, required=True)
@@ -212,9 +242,14 @@ def main():
     occlusion_cases = [(upper, *bounds) for upper in (True, False) for bounds in ranges]
     for case in occlusion_cases:
         check_occlusion_merge(memory, *case)
-    result = {'status': 'PASS', 'cases': len(CASES) + len(depth_cases) + len(picking_cases) + len(occlusion_cases),
+    overlap_cases = ((-10, -5, 2, 4), (1, 4, -5, -2), (-2, 4, 4, 9),
+                     (4, 8, -3, 4), (1, 10, 3, 6), (-2147483648, -1, -1, 2147483647))
+    for case in overlap_cases:
+        check_overlap(memory, *case)
+    result = {'status': 'PASS',
+              'cases': len(CASES) + len(depth_cases) + len(picking_cases) + len(occlusion_cases) + len(overlap_cases),
               'material': len(CASES), 'depth': len(depth_cases), 'picking': len(picking_cases),
-              'occlusion': len(occlusion_cases)}
+              'occlusion': len(occlusion_cases), 'overlap': len(overlap_cases)}
     args.output.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(result))
 

@@ -236,15 +236,12 @@ section .occlusion align=1 vstart=0x4d447 follows=.material_tail
     mov dword [esp + 0x10], eax
     jmp near .branch_452
 
-.branch_2c3:
-    mov esi, dword [eax*4 + engine_1d5560]
-    mov ecx, esi
-    shl ecx, 2
-    mov edx, dword [ebx + xb2]
-    cmp edx, dword [ecx + xb1]
+.branch_2c3 equ 0x4d456
+; C supplies the overlap checks. Preserve their original near exits.
+section .occlusion_left_exit align=1 vstart=0x4d46e follows=.occlusion
     jl near .branch_44e
-    mov eax, dword [ecx + xb2]
-    cmp eax, dword [ebx + xb1]
+
+section .occlusion_wallfront align=1 vstart=0x4d480 follows=.occlusion_left_exit
     jl near .branch_44e
     mov edx, ebp
     mov eax, esi
@@ -355,7 +352,7 @@ section .occlusion align=1 vstart=0x4d447 follows=.material_tail
 
 .branch_415 equ 0x4d5a8
 ; The upper merge loop is supplied by C.
-section .occlusion_lower_entry align=1 vstart=0x4d5ac follows=.occlusion
+section .occlusion_lower_entry align=1 vstart=0x4d5ac follows=.occlusion_wallfront
     jmp short .branch_44e
 
 .branch_41b:
