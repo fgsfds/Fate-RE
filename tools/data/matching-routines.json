@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 4495,
-  "unique_code_bytes": 232813,
-  "le_pointers": 13108,
+  "routines": 4519,
+  "unique_code_bytes": 233117,
+  "le_pointers": 13112,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -32348,6 +32348,246 @@
       "loaded_address": "0x521b2",
       "bytes": 6,
       "le_pointers": 0
+    },
+    {
+      "symbol": "neartag_wall_faces_ray_",
+      "object": "ntagwhit.obj",
+      "object_sha256": "6c1bc22634417dfb21b1f8bda9615f0b2b9753b6126157a3631473e154cd650d",
+      "sha256": "57c8108bef44b451a0dcc5c28959ee5d0fe1454b282c460f9f8bf01a2913d2d6",
+      "raw_offset": "0x777be",
+      "loaded_address": "0x521be",
+      "bytes": 44,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "neartag_wall_intersection_output_and_wall_args_",
+      "object": "ntagwhit.obj",
+      "object_sha256": "6c1bc22634417dfb21b1f8bda9615f0b2b9753b6126157a3631473e154cd650d",
+      "sha256": "bc27d051c64100f561ccac309fd1e61d318b28926fb9da8978c1d3e7f7a009e9",
+      "raw_offset": "0x777f0",
+      "loaded_address": "0x521f0",
+      "bytes": 25,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "neartag_wall_stage_ray_zy_",
+      "object": "ntagwhit.obj",
+      "object_sha256": "6c1bc22634417dfb21b1f8bda9615f0b2b9753b6126157a3631473e154cd650d",
+      "sha256": "0b32aea77531e2b8e612f8ad3db132d65fdb8ca3576e64b57d11fb7feab01367",
+      "raw_offset": "0x77809",
+      "loaded_address": "0x52209",
+      "bytes": 8,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "neartag_wall_push_ray_z_",
+      "object": "ntagwhit.obj",
+      "object_sha256": "6c1bc22634417dfb21b1f8bda9615f0b2b9753b6126157a3631473e154cd650d",
+      "sha256": "5c62e091b8c0565f1bafad0dad5934276143ae2ccef7a5381e8ada5b1a8d26d2",
+      "raw_offset": "0x77811",
+      "loaded_address": "0x52211",
+      "bytes": 1,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "neartag_wall_stage_ray_x_and_start_z_",
+      "object": "ntagwhit.obj",
+      "object_sha256": "6c1bc22634417dfb21b1f8bda9615f0b2b9753b6126157a3631473e154cd650d",
+      "sha256": "a62ab769e21cb241c819e64298c863a2471b6b0f33c9f4645656c003e6fae256",
+      "raw_offset": "0x77812",
+      "loaded_address": "0x52212",
+      "bytes": 8,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "neartag_wall_push_ray_y_",
+      "object": "ntagwhit.obj",
+      "object_sha256": "6c1bc22634417dfb21b1f8bda9615f0b2b9753b6126157a3631473e154cd650d",
+      "sha256": "8c2574892063f995fdf756bce07f46c1a5193e54cd52837ed91e32008ccf41ac",
+      "raw_offset": "0x7781a",
+      "loaded_address": "0x5221a",
+      "bytes": 1,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "neartag_wall_stage_origin_xy_",
+      "object": "ntagwhit.obj",
+      "object_sha256": "6c1bc22634417dfb21b1f8bda9615f0b2b9753b6126157a3631473e154cd650d",
+      "sha256": "de6e0fadebf6144eb2b5498196a830a5bf391f1129ab3fca48cda2709e7b1c46",
+      "raw_offset": "0x7781b",
+      "loaded_address": "0x5221b",
+      "bytes": 8,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "neartag_wall_intersection_call_",
+      "object": "ntagwhit.obj",
+      "object_sha256": "6c1bc22634417dfb21b1f8bda9615f0b2b9753b6126157a3631473e154cd650d",
+      "sha256": "4aa20aaa2f9fc6fd6e6384f595239e32e662ce19cc5de2bf5d4ec03ae0aabc7a",
+      "raw_offset": "0x77823",
+      "loaded_address": "0x52223",
+      "bytes": 8,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "neartag_wall_intersection_tag_gate_",
+      "object": "ntagwhit.obj",
+      "object_sha256": "6c1bc22634417dfb21b1f8bda9615f0b2b9753b6126157a3631473e154cd650d",
+      "sha256": "ac6129c77a44bca0f51abde0837793b6cfe3d33602006a08931bcfe9a8739029",
+      "raw_offset": "0x77831",
+      "loaded_address": "0x52231",
+      "bytes": 7,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "neartag_wall_intersection_sector_tag_gate_",
+      "object": "ntagwhit.obj",
+      "object_sha256": "6c1bc22634417dfb21b1f8bda9615f0b2b9753b6126157a3631473e154cd650d",
+      "sha256": "98d58774b52be05cdf4191ea59f35ea03c143e829987c3ed50202b582e775c65",
+      "raw_offset": "0x7783e",
+      "loaded_address": "0x5223e",
+      "bytes": 9,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "neartag_wall_intersection_publish_sector_",
+      "object": "ntagwhit.obj",
+      "object_sha256": "6c1bc22634417dfb21b1f8bda9615f0b2b9753b6126157a3631473e154cd650d",
+      "sha256": "54c5593d01f4463ee1565f26790bed8b8fe97b91c8e401086eb68b3da8224b39",
+      "raw_offset": "0x77849",
+      "loaded_address": "0x52249",
+      "bytes": 11,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "neartag_wall_intersection_wall_tag_gate_",
+      "object": "ntagwhit.obj",
+      "object_sha256": "6c1bc22634417dfb21b1f8bda9615f0b2b9753b6126157a3631473e154cd650d",
+      "sha256": "95e6043ac10ae722eea0d33baa4eb38f2365b5025dcb2166c4728a60e89d19ef",
+      "raw_offset": "0x77854",
+      "loaded_address": "0x52254",
+      "bytes": 11,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "neartag_wall_intersection_publish_wall_args_",
+      "object": "ntagwhit.obj",
+      "object_sha256": "6c1bc22634417dfb21b1f8bda9615f0b2b9753b6126157a3631473e154cd650d",
+      "sha256": "6a8f0896b8e994a649b55ffa7a9be242c9ec5ca3a575ddd599c678221afb27be",
+      "raw_offset": "0x77861",
+      "loaded_address": "0x52261",
+      "bytes": 8,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "neartag_wall_intersection_publish_wall_",
+      "object": "ntagwhit.obj",
+      "object_sha256": "6c1bc22634417dfb21b1f8bda9615f0b2b9753b6126157a3631473e154cd650d",
+      "sha256": "da8d104b53c61cfe291e79cc30dfa4bca1e313dbc29be188ac60e456929c7f0c",
+      "raw_offset": "0x77869",
+      "loaded_address": "0x52269",
+      "bytes": 3,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "neartag_wall_intersection_project_y_inputs_",
+      "object": "ntagwhit.obj",
+      "object_sha256": "6c1bc22634417dfb21b1f8bda9615f0b2b9753b6126157a3631473e154cd650d",
+      "sha256": "90b4d98aae5f3c4ecca9b677b65bd3a190d77e955927ba749c2a68b33dc57ee3",
+      "raw_offset": "0x7786c",
+      "loaded_address": "0x5226c",
+      "bytes": 52,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "neartag_wall_intersection_project_x_inputs_",
+      "object": "ntagwhit.obj",
+      "object_sha256": "6c1bc22634417dfb21b1f8bda9615f0b2b9753b6126157a3631473e154cd650d",
+      "sha256": "497da358d5f29ae20ffddb461577cd24928bc0b0c703ae4a15817b69087d6e08",
+      "raw_offset": "0x778a0",
+      "loaded_address": "0x522a0",
+      "bytes": 17,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "neartag_wall_shortened_ray_",
+      "object": "ntagwhit.obj",
+      "object_sha256": "6c1bc22634417dfb21b1f8bda9615f0b2b9753b6126157a3631473e154cd650d",
+      "sha256": "a9294304bf786bc07783f8b12c2e3d8da010efa60a29e7d30dabdc8961b6f31a",
+      "raw_offset": "0x778c0",
+      "loaded_address": "0x522c0",
+      "bytes": 29,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "neartag_wall_visit_neighbor_gate_",
+      "object": "ntagwhit.obj",
+      "object_sha256": "6c1bc22634417dfb21b1f8bda9615f0b2b9753b6126157a3631473e154cd650d",
+      "sha256": "3f9efad715ad237472fa789cedbe239c9b37f1f35677dff2113627e52b16ef46",
+      "raw_offset": "0x778dd",
+      "loaded_address": "0x522dd",
+      "bytes": 6,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "neartag_wall_duplicate_search_start_",
+      "object": "ntagwhit.obj",
+      "object_sha256": "6c1bc22634417dfb21b1f8bda9615f0b2b9753b6126157a3631473e154cd650d",
+      "sha256": "c464b831005b7811125b6fbf5e68e8b4244886ffff35449b85f2676f56da0303",
+      "raw_offset": "0x778e5",
+      "loaded_address": "0x522e5",
+      "bytes": 9,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "neartag_wall_duplicate_search_test_",
+      "object": "ntagwhit.obj",
+      "object_sha256": "6c1bc22634417dfb21b1f8bda9615f0b2b9753b6126157a3631473e154cd650d",
+      "sha256": "d560648d811c4db38709b0b4b36e28905eaa260bf33a76d72c66817c5d459171",
+      "raw_offset": "0x778f0",
+      "loaded_address": "0x522f0",
+      "bytes": 8,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "neartag_wall_duplicate_search_advance_",
+      "object": "ntagwhit.obj",
+      "object_sha256": "6c1bc22634417dfb21b1f8bda9615f0b2b9753b6126157a3631473e154cd650d",
+      "sha256": "44bd7ae60f478fae1061e11a7739f4b94d1daf917982d33b6fc8a01a63f89c21",
+      "raw_offset": "0x778fa",
+      "loaded_address": "0x522fa",
+      "bytes": 1,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "neartag_wall_duplicate_search_continues_",
+      "object": "ntagwhit.obj",
+      "object_sha256": "6c1bc22634417dfb21b1f8bda9615f0b2b9753b6126157a3631473e154cd650d",
+      "sha256": "043b5c16f0c4129abe8ea534766c2117090a2f144dcc6fe6f25719f50ea562e1",
+      "raw_offset": "0x778fb",
+      "loaded_address": "0x522fb",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "neartag_wall_duplicate_search_found_",
+      "object": "ntagwhit.obj",
+      "object_sha256": "6c1bc22634417dfb21b1f8bda9615f0b2b9753b6126157a3631473e154cd650d",
+      "sha256": "043b5c16f0c4129abe8ea534766c2117090a2f144dcc6fe6f25719f50ea562e1",
+      "raw_offset": "0x778ff",
+      "loaded_address": "0x522ff",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "neartag_wall_queue_neighbor_",
+      "object": "ntagwhit.obj",
+      "object_sha256": "6c1bc22634417dfb21b1f8bda9615f0b2b9753b6126157a3631473e154cd650d",
+      "sha256": "092b275abe2ddd5c57e2675d34a596bee71f6129ed937aac0e2707c4669c36e8",
+      "raw_offset": "0x77903",
+      "loaded_address": "0x52303",
+      "bytes": 26,
+      "le_pointers": 1
     },
     {
       "symbol": "lintersect_",

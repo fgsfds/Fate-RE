@@ -268,3 +268,4 @@ check_getcliplines_floor_quad --exe {exe} --output {build}/getcliplines_floor_qu
 check_getcliplines_floor_perimeter --exe {exe} --output {build}/getcliplines_floor_perimeter-behavior.json | gclqedge gclquad gclwline
 check_neartag_entry --exe {exe} --output {build}/neartag_entry-behavior.json | ntagentr
 check_neartag_wall_tags --exe {exe} --output {build}/neartag_wall_tags-behavior.json | ntagwall
+check_neartag_wall_hit --exe {exe} --output {build}/neartag_wall_hit-behavior.json | ntagwhit

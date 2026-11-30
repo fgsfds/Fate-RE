@@ -720,3 +720,4 @@ engine/getcliplines_floor_quad gclquad
 engine/getcliplines_floor_perimeter gclqedge
 engine/neartag_entry ntagentr
 engine/neartag_wall_tags ntagwall
+engine/neartag_wall_hit ntagwhit
