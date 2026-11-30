@@ -1072,6 +1072,24 @@ OBJECT_NAMES.update(dict.fromkeys((
     'masked_wall_dispatch_floor_z_',
     'masked_wall_dispatch_pick_sector_',
 ), 'mwboot'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'masked_wall_tail_animate_',
+    'masked_wall_tail_short_count_',
+    'masked_wall_tail_odd_byte_',
+    'masked_wall_tail_word_count_',
+    'masked_wall_tail_after_byte_',
+    'masked_wall_tail_after_word_',
+    'masked_wall_tail_split_count_',
+    'masked_wall_tail_tail_word_',
+    'masked_wall_tail_tail_byte_',
+), 'mwtail'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawsprite_entry_frame_',
+    'drawsprite_entry_sprite_address_',
+    'drawsprite_entry_restore_index_',
+    'drawsprite_entry_save_sprite_',
+    'drawsprite_entry_projected_inputs_',
+), 'spentry'))
 OBJECT_NAMES['drawmasks_projection_'] = 'drawproj'
 OBJECT_NAMES['level_encounter_exit_'] = 'encexit'
 OBJECT_NAMES.update(dict.fromkeys(('encounter_entry_save_', 'encounter_initialize_',

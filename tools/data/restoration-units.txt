@@ -620,3 +620,5 @@ engine/masked_wall_raster mwdraw
 engine/masked_wall_scale mwvert
 engine/masked_wall_service mwserve
 engine/masked_wall_dispatch mwboot
+engine/masked_wall_tail mwtail
+engine/drawsprite_entry spentry

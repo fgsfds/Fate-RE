@@ -623,7 +623,7 @@ DRAWROOMS_POINTERS = {
 DRAWMASKWALL_PARTS = (
     ('drawmaskwall_', 0x4d193, 6),
     ('drawmaskwall_portal_upper_wallmost', 0x4d20b, 8),
-    ('drawmaskwall_animation', 0x4d312, 28),
+    ('drawmaskwall_animation', 0x4d312, 2),
     ('drawmaskwall_visibility_exit', 0x4d34a, 2),
     ('drawmaskwall_visibility_product', 0x4d359, 6),
     ('drawmaskwall_scale_ceiling_entry', 0x4d3d9, 2),
@@ -640,7 +640,13 @@ DRAWMASKWALL_PARTS = (
     ('drawmaskwall_occlusion_empty_exit', 0x4d504, 6),
     ('drawmaskwall_occlusion_left_coverage_exit', 0x4d515, 2),
     ('drawmaskwall_occlusion_right_coverage_exit', 0x4d51d, 6),
-    ('drawmaskwall_occlusion_fill', 0x4d537, 66),
+    ('drawmaskwall_occlusion_fill', 0x4d53a, 2),
+    ('drawmaskwall_fill_odd_byte', 0x4d53f, 3),
+    ('drawmaskwall_fill_short_words', 0x4d544, 14),
+    ('drawmaskwall_fill_align_word', 0x4d553, 10),
+    ('drawmaskwall_fill_dwords', 0x4d565, 2),
+    ('drawmaskwall_fill_tail_word', 0x4d56a, 4),
+    ('drawmaskwall_fill_tail_byte', 0x4d571, 8),
     ('drawmaskwall_occlusion_upper_merge_jump', 0x4d586, 2),
     ('drawmaskwall_occlusion_lower_entry', 0x4d5ac, 2),
     ('drawmaskwall_occlusion_lower_merge_jump', 0x4d5bb, 2),
@@ -679,6 +685,10 @@ DRAWMASKWALL_POINTERS = {
     0x4ea: 0x2218e0, 0x4f1: 0x243160, 0x4f8: 0x245160, 0x509: 0x306a85,
     0x51f: 0x243160, 0x526: 0x245160,
 }
+DRAWSPRITE_PARTS = (
+    ('drawsprite_', 0x4d6ca, 6),
+    ('drawsprite_tile_and_raster', 0x4d6fa, 11127),
+)
 DRAWSPRITE_POINTERS = {
     0x012: 0x2f10a0, 0x021: 0x21c6e0, 0x028: 0x21d6e0, 0x059: 0x26d3a0,
     0x08d: 0x272020, 0x09b: 0x274020, 0x0e0: 0x2fc3a0, 0x106: 0x306adc,
@@ -2150,7 +2160,10 @@ ROUTINES = [
      {site - 0x4b6: target for site, target in SCREENCAPTURE_POINTERS.items() if 0x4b6 <= site < 0x4e9}),
     ('drawmasks_sort_and_draw', 'engine/drawmasks.asm', 'drawmasks.bin', 0x4cdf1, 930,
      {site - 0x167: target for site, target in DRAWMASKS_POINTERS.items() if site >= 0x167}),
-    ('drawsprite_', 'engine/drawsprite.asm', 'drawsprite.bin', 0x4d6ca, 11175, DRAWSPRITE_POINTERS),
+    *((name, 'engine/drawsprite.asm', 'drawsprite.bin', address, size,
+       {site + 0x4d6ca - address: target for site, target in DRAWSPRITE_POINTERS.items()
+        if address <= site + 0x4d6ca < address + size})
+      for name, address, size in DRAWSPRITE_PARTS),
     *((name, 'engine/drawmaskwall.asm', 'drawmaskwall.bin', address, size,
        {site + 0x4d193 - address: target for site, target in DRAWMASKWALL_POINTERS.items()
         if address <= site + 0x4d193 < address + size})
@@ -3166,12 +3179,14 @@ GROUP_SLICES = {
                 'slopevlin_': (80, 341), 'setupslopevlin_': (0, 341), 'sethlinesizes_': (0, 732), 'setuphlineasm4_': (288, 732), 'hlineasm4_': (352, 732), 'mhline_': (0, 305), 'mhlineskipmodify_': (80, 305),
                 'thline_': (0, 290), 'thlineskipmodify_': (80, 290)}
 
-# The NASM sections are packed in DRAWMASKWALL_PARTS order.
-_drawmaskwall_size = sum(size for _, _, size in DRAWMASKWALL_PARTS)
-_drawmaskwall_offset = 0
-for _name, _, _size in DRAWMASKWALL_PARTS:
-    GROUP_SLICES[_name] = (_drawmaskwall_offset, _drawmaskwall_size)
-    _drawmaskwall_offset += _size
+# The renderers pack their NASM sections in part order.
+for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS):
+    _group_size = sum(size for _, _, size in _parts)
+    _group_offset = 0
+    for _name, _, _size in _parts:
+        GROUP_SLICES[_name] = (_group_offset, _group_size)
+        _group_offset += _size
+
 DATA_POINTER_SITES = {
     'initialize_video_mode_': (8, 28, 33, 38, 78, 99, 122, 137, 143, 156, 162, 183, 188, 210, 217, 223, 253, 265, 273, 283, 288,
      295, 306, 311, 323, 349, 355, 362, 367, 374, 400, 406, 413, 419, 435, 440, 447, 472, 483, 533,
@@ -3627,7 +3642,9 @@ DATA_POINTER_SITES = {
                       'capture_pixels_tail': tuple(site - 0x3cc for site in SCREENCAPTURE_POINTERS if 0x3cc <= site < 0x495),
                       'capture_palette_flush': tuple(site - 0x4b6 for site in SCREENCAPTURE_POINTERS if 0x4b6 <= site < 0x4e9),
                       'drawmasks_sort_and_draw': tuple(site - 0x167 for site in DRAWMASKS_POINTERS if site >= 0x167),
-                      'drawsprite_': DRAWSPRITE_POINTERS.keys(),
+                      **{name: tuple(site + 0x4d6ca - address for site in DRAWSPRITE_POINTERS
+                                     if address <= site + 0x4d6ca < address + size)
+                         for name, address, size in DRAWSPRITE_PARTS},
                       **{name: tuple(site + 0x4d193 - address for site in DRAWMASKWALL_POINTERS
                                      if address <= site + 0x4d193 < address + size)
                          for name, address, size in DRAWMASKWALL_PARTS},

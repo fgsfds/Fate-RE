@@ -1,4 +1,4 @@
-"""Check masked-wall material stores and the retained animation handoff."""
+"""Check masked-wall material, frame, and raster handoffs."""
 import argparse
 from hashlib import sha256
 import json
@@ -590,6 +590,31 @@ def check_wallfront_gate(memory, result):
         raise AssertionError(f'Wrong wallfront successor: {registers!r}, calls={seen!r}')
 
 
+def check_clip_fill(memory, offset, count):
+    cpu = Uc(UC_ARCH_X86, UC_MODE_32)
+    cpu.mem_map(0, len(memory))
+    cpu.mem_write(0, memory)
+    start = STACK + 0x100
+    dest = start + 4 + offset
+    guard = bytes(range(1, 81))
+    cpu.mem_write(start, guard)
+    for reg, value in ((UC_X86_REG_ESP, STACK), (UC_X86_REG_EAX, 0),
+                       (UC_X86_REG_EBX, 0x12345678), (UC_X86_REG_ECX, count),
+                       (UC_X86_REG_EDI, dest)):
+        cpu.reg_write(reg, value)
+    stop = 0x4d5e1
+    cpu.emu_start(0x4d537, stop, count=140)
+    expected = guard[:4 + offset] + bytes(count) + guard[4 + offset + count:]
+    if cpu.mem_read(start, len(guard)) != expected:
+        raise AssertionError(f'Clip fill altered the wrong bytes for offset={offset}, count={count}')
+    remaining = count - ((-dest) & 3)
+    regs = tuple(cpu.reg_read(reg) for reg in (
+        UC_X86_REG_EIP, UC_X86_REG_ESP, UC_X86_REG_EAX,
+        UC_X86_REG_EBX, UC_X86_REG_ECX, UC_X86_REG_EDI))
+    if regs != (stop, STACK, 0, remaining if count >= 4 else 0x12345678, 0, dest + count):
+        raise AssertionError(f'Wrong clip fill continuation or live registers: {regs!r}')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--exe', type=Path, required=True)
@@ -663,17 +688,20 @@ def main():
     wallfront_cases = (0, 1, 0xffffffff, 0x80000000)
     for case in wallfront_cases:
         check_wallfront_gate(memory, case)
+    fill_cases = [(offset, count) for offset in range(4) for count in range(13)]
+    for case in fill_cases:
+        check_clip_fill(memory, *case)
     result = {'status': 'PASS',
               'cases': len(CASES) + len(depth_cases) + len(picking_cases) + len(occlusion_cases) + len(overlap_cases) + len(intersection_cases) + len(clip_cases)
                        + len(portal_setup_cases) + len(portal_loop_cases) + len(raster_cases) + len(scale_cases) + len(visibility_cases)
-                       + len(portal_call_cases) + len(occlusion_frame_cases) + 1 + len(wallfront_cases),
+                       + len(portal_call_cases) + len(occlusion_frame_cases) + 1 + len(wallfront_cases) + len(fill_cases),
               'material': len(CASES), 'depth': len(depth_cases), 'picking': len(picking_cases),
               'occlusion': len(occlusion_cases), 'overlap': len(overlap_cases),
               'intersection': len(intersection_cases), 'clip_setup': len(clip_cases), 'portal_setup': len(portal_setup_cases),
               'portal_loops': len(portal_loop_cases), 'raster': len(raster_cases),
               'scale': len(scale_cases), 'visibility': len(visibility_cases),
               'portal_calls': len(portal_call_cases), 'occlusion_frame': len(occlusion_frame_cases) + 1,
-              'wallfront': len(wallfront_cases)}
+              'wallfront': len(wallfront_cases), 'fill': len(fill_cases)}
     args.output.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(result))
 

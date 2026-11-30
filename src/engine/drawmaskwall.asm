@@ -74,10 +74,6 @@ section .portal_upper_wallmost align=1 vstart=0x4d20b follows=.text
 ; C supplies the tile guard, panning, and animation flag test.
 section .animation align=1 vstart=0x4d312 follows=.portal_upper_wallmost
     je short .branch_19b
-    movsx edx, word [nosplit ebp*2 + scan_wall]
-    add edx, 0x4000
-    call animateoffs
-    add word [globalpicnum], ax
 
 .branch_19b equ 0x4d32e
 ; C supplies the base visibility, coefficient, and tile scaling.
@@ -148,41 +144,41 @@ section .occlusion_left_coverage_exit align=1 vstart=0x4d515 follows=.occlusion_
 section .occlusion_right_coverage_exit align=1 vstart=0x4d51d follows=.occlusion_left_coverage_exit
     je near .branch_52f
 
-section .occlusion_fill align=1 vstart=0x4d537 follows=.occlusion_right_coverage_exit
-    cmp ecx, 4
+    ; C supplies the fill count tests and arithmetic.
+.branch_3af equ 0x4d542
+.branch_3b6 equ 0x4d549
+.branch_3cd equ 0x4d560
+.branch_3db equ 0x4d56e
+
+section .occlusion_fill align=1 vstart=0x4d53a follows=.occlusion_right_coverage_exit
     jae short .branch_3b6
-    test cl, 1
+
+section .fill_odd_byte align=1 vstart=0x4d53f follows=.occlusion_fill
     je short .branch_3af
     stosb
 
-.branch_3af:
-    shr ecx, 1
+section .fill_short_words align=1 vstart=0x4d544 follows=.fill_odd_byte
     db 0xf3                       ; REP precedes the operand-size prefix
     stosw
     jmp short .branch_3e1
-
-.branch_3b6:
     test edi, 1
     je short .branch_3c0
     stosb
-    dec ecx
 
+section .fill_align_word align=1 vstart=0x4d553 follows=.fill_short_words
 .branch_3c0:
     test edi, 2
     je short .branch_3cd
     stosw
-    sub ecx, 2
 
-.branch_3cd:
-    mov ebx, ecx
-    shr ecx, 2
+section .fill_dwords align=1 vstart=0x4d565 follows=.fill_align_word
     rep stosd
-    test bl, 2
+
+section .fill_tail_word align=1 vstart=0x4d56a follows=.fill_dwords
     je short .branch_3db
     stosw
 
-.branch_3db:
-    test bl, 1
+section .fill_tail_byte align=1 vstart=0x4d571 follows=.fill_tail_word
     je short .branch_3e1
     stosb
 
@@ -191,7 +187,7 @@ section .occlusion_fill align=1 vstart=0x4d537 follows=.occlusion_right_coverage
 
 .branch_3e6 equ 0x4d579
 ; C computes the signed profile deltas for both merge loops.
-section .occlusion_upper_merge_jump align=1 vstart=0x4d586 follows=.occlusion_fill
+section .occlusion_upper_merge_jump align=1 vstart=0x4d586 follows=.fill_tail_byte
     jmp short .branch_415
 
 .branch_415 equ 0x4d5a8

@@ -6097,6 +6097,101 @@ LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
 ), masked_wall_dispatch_records))
 
 
+LEAVES.update({
+    'masked_wall_tail_animate_': (0x72914, 26),
+    'masked_wall_tail_short_count_': (0x72b37, 3),
+    'masked_wall_tail_odd_byte_': (0x72b3c, 3),
+    'masked_wall_tail_word_count_': (0x72b42, 2),
+    'masked_wall_tail_after_byte_': (0x72b52, 1),
+    'masked_wall_tail_after_word_': (0x72b5d, 3),
+    'masked_wall_tail_split_count_': (0x72b60, 5),
+    'masked_wall_tail_tail_word_': (0x72b67, 3),
+    'masked_wall_tail_tail_byte_': (0x72b6e, 3),
+})
+LEAF_CODE_SLICES.update({
+    'masked_wall_tail_animate_': ('animate_wall_tile_', 2, 28, 31),
+    'masked_wall_tail_short_count_': ('short_clear_', 0, 3, 8),
+    'masked_wall_tail_odd_byte_': ('odd_short_clear_', 0, 3, 12),
+    'masked_wall_tail_word_count_': ('half_clear_', 0, 2, 3),
+    'masked_wall_tail_after_byte_': ('less_byte_', 0, 1, 2),
+    'masked_wall_tail_after_word_': ('less_word_', 0, 3, 4),
+    'masked_wall_tail_split_count_': ('remaining_lengths_', 1, 6, 8),
+    'masked_wall_tail_tail_word_': ('has_tail_word_', 0, 3, 5),
+    'masked_wall_tail_tail_byte_': ('has_tail_byte_', 0, 3, 5),
+})
+LEAF_CONTEXT_SHA256.update({
+    'animate_wall_tile_': '1edd217e09e0c4b09f1c0b744bb0483057a74f73da508d2b7f13f58e561cd096',
+    'short_clear_': 'b4a2b65dbece25d902700bd67f92d26f329707b7997ca5d4a9fb01d1123ec6ed',
+    'odd_short_clear_': 'dc93a292457de2f9798e4f26f0de5f1385d009817c9ef7e81d6b668e8da1be6f',
+    'half_clear_': '9d51bdbe25ae5ac791759cc55bc76d8b14a810cd87f24fa15cfff79bd1817f61',
+    'less_byte_': '868421533a8403e00d45b9d3f858ff7ed76268f56184a07ff6264f0059765328',
+    'less_word_': 'fdb7fb46a02bf6c1064a3656be3b090f60a1d45eebc709c47021a6340015f613',
+    'remaining_lengths_': 'dc70a2272ecaa5e9e9091db92cd8b7a50273088072ecde9f43e43d66cdbc4d50',
+    'has_tail_word_': 'dd091e13423c92c5cff26993a1a79e9e19a65b74c4fd65f5361f7df6381722e1',
+    'has_tail_byte_': 'ec234ffbe38f0418fd76a219393390a4484d7dcc64c7f98c8c02d75577b6da84',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'animate_wall_tile_': {6: ('_scan_wall', False, 0), 17: ('animateoffs_', True, 0), 24: ('_picture', False, 0)},
+})
+masked_wall_tail_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 6, 4, 9, False, [1, 2], [2, 1], 0, '_scan_wall'],
+        [1, 17, 4, 9, True, [1, 2], [2, 2], 0, 'animateoffs_'],
+        [1, 24, 4, 9, False, [1, 2], [2, 3], 0, '_picture'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'animate_wall_tile_',
+    'short_clear_',
+    'odd_short_clear_',
+    'half_clear_',
+    'less_byte_',
+    'less_word_',
+    'remaining_lengths_',
+    'has_tail_word_',
+    'has_tail_byte_',
+), masked_wall_tail_records))
+
+
+LEAVES.update({
+    'drawsprite_entry_frame_': (0x72cd0, 6),
+    'drawsprite_entry_sprite_address_': (0x72cd6, 12),
+    'drawsprite_entry_restore_index_': (0x72ce2, 2),
+    'drawsprite_entry_save_sprite_': (0x72ce4, 4),
+    'drawsprite_entry_projected_inputs_': (0x72ce8, 18),
+})
+LEAF_CODE_SLICES.update({
+    'drawsprite_entry_frame_': ('stage_sprite_entry_', 3, 9, 57),
+    'drawsprite_entry_sprite_address_': ('stage_sprite_entry_', 11, 23, 57),
+    'drawsprite_entry_restore_index_': ('stage_sprite_entry_', 27, 29, 57),
+    'drawsprite_entry_save_sprite_': ('stage_sprite_entry_', 23, 27, 57),
+    'drawsprite_entry_projected_inputs_': ('stage_sprite_entry_', 29, 47, 57),
+})
+DATA_OFFSETS.update({
+    '_projected_sprites': 0x2710a0,
+    '_sprite_screen_x': 0x19c6e0,
+    '_sprite_depth': 0x19d6e0,
+})
+LEAF_CONTEXT_SHA256.update({
+    'stage_sprite_entry_': '1fe64747086ea67b419f0d535a551f59a9827d530add20ddee3ab878bb36480c',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'stage_sprite_entry_': {17: ('_projected_sprites', False, 0), 32: ('_sprite_screen_x', False, 0), 39: ('_sprite_depth', False, 0)},
+})
+drawsprite_entry_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 17, 4, 9, False, [1, 2], [2, 1], 0, '_projected_sprites'],
+        [1, 32, 4, 9, False, [1, 2], [2, 2], 0, '_sprite_screen_x'],
+        [1, 39, 4, 9, False, [1, 2], [2, 3], 0, '_sprite_depth'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'stage_sprite_entry_',
+), drawsprite_entry_records))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

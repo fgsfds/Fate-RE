@@ -128,16 +128,9 @@ drawsprite_:
     push esi
     push edi
     push ebp
-    sub esp, 0xc8
-    mov ebx, eax
-    imul eax, eax, 0x2c
-    mov edx, tsprite
-    add edx, eax
-    mov eax, ebx
-    mov dword [esp + 0x6c], edx
-    mov edx, dword [eax*4 + sprite_screen_x]
-    mov eax, dword [eax*4 + sprite_depth]
-    mov dword [esp + 0x68], eax
+
+; C supplies the allocation and the projected sprite inputs.
+section .sprite_tile align=1 vstart=0x4d6fa follows=.text
     mov eax, dword [esp + 0x6c]
     mov ax, word [eax + 0xe]
     mov dword [esp + 0xa4], edx
