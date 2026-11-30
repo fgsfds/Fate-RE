@@ -196,7 +196,16 @@ GETCLIPLINES_PARTS = (
     ('getcliplines_asm_52ef6', 0x52ef6, 2),
     ('getcliplines_asm_52f09', 0x52f09, 2),
     ('getcliplines_asm_52f16', 0x52f16, 2),
-    ('getcliplines_asm_52f1d', 0x52f1d, 3280),
+    ('getcliplines_asm_52f3a', 0x52f3a, 6),
+    ('getcliplines_asm_52f85', 0x52f85, 2),
+    ('getcliplines_asm_52fd1', 0x52fd1, 2),
+    ('getcliplines_asm_52fe1', 0x52fe1, 2),
+    ('getcliplines_asm_52ff2', 0x52ff2, 2),
+    ('getcliplines_asm_52ffe', 0x52ffe, 2),
+    ('getcliplines_asm_5303a', 0x5303a, 2),
+    ('getcliplines_asm_5304a', 0x5304a, 2),
+    ('getcliplines_asm_5305b', 0x5305b, 2),
+    ('getcliplines_asm_53067', 0x53067, 2950),
 )
 GETCLIPLINES_POINTERS = {
     0x015: 0x309136, 0x078: 0x25fa60, 0x08a: 0x25fa60, 0x0e4: 0x30912e,

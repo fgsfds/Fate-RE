@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 1637,
-  "unique_code_bytes": 185152,
-  "le_pointers": 9547,
+  "routines": 1646,
+  "unique_code_bytes": 184844,
+  "le_pointers": 9543,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -18826,16 +18826,124 @@
       "le_pointers": 0
     },
     {
-      "symbol": "getcliplines_asm_52f1d",
+      "symbol": "getcliplines_asm_52f3a",
       "source": "src/engine/getcliplines.asm",
       "binary": "getcliplines.bin",
-      "sha256": "00afc2d1a2f661b5658e27a10ae551d8819595877d3b23c672ddee57f066ccf7",
-      "bytes": 3280,
-      "raw_offset": "0x7851d",
-      "loaded_address": "0x52f1d",
-      "public_entry": "0x52f1d",
+      "sha256": "a26cc03fb574a13a0618182a7e782a2945878049e92b09fa8b5ddd4ee825e160",
+      "bytes": 6,
+      "raw_offset": "0x7853a",
+      "loaded_address": "0x52f3a",
+      "public_entry": "0x52f3a",
       "binary_offset": 115,
-      "le_pointers": 96
+      "le_pointers": 0
+    },
+    {
+      "symbol": "getcliplines_asm_52f85",
+      "source": "src/engine/getcliplines.asm",
+      "binary": "getcliplines.bin",
+      "sha256": "5c9e9c67e7eab2cb35b6deb7a23deafa03ed7a42c2f1a637691a2b1a169e8a7e",
+      "bytes": 2,
+      "raw_offset": "0x78585",
+      "loaded_address": "0x52f85",
+      "public_entry": "0x52f85",
+      "binary_offset": 121,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "getcliplines_asm_52fd1",
+      "source": "src/engine/getcliplines.asm",
+      "binary": "getcliplines.bin",
+      "sha256": "9f07001531df4a2f0a1c7db2a562fb6704579a625529b901c76a2f07b1569768",
+      "bytes": 2,
+      "raw_offset": "0x785d1",
+      "loaded_address": "0x52fd1",
+      "public_entry": "0x52fd1",
+      "binary_offset": 123,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "getcliplines_asm_52fe1",
+      "source": "src/engine/getcliplines.asm",
+      "binary": "getcliplines.bin",
+      "sha256": "90ef379e42b3854841ffa5392666b664518d29e671013b361684266494fc3e1c",
+      "bytes": 2,
+      "raw_offset": "0x785e1",
+      "loaded_address": "0x52fe1",
+      "public_entry": "0x52fe1",
+      "binary_offset": 125,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "getcliplines_asm_52ff2",
+      "source": "src/engine/getcliplines.asm",
+      "binary": "getcliplines.bin",
+      "sha256": "a5312e0874f4c55b4eb3c453ece1f294db7ceade808fcc938caa7f96f9788cf0",
+      "bytes": 2,
+      "raw_offset": "0x785f2",
+      "loaded_address": "0x52ff2",
+      "public_entry": "0x52ff2",
+      "binary_offset": 127,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "getcliplines_asm_52ffe",
+      "source": "src/engine/getcliplines.asm",
+      "binary": "getcliplines.bin",
+      "sha256": "ece134c3f8737a954710c0b89a9f70e8e59359f6a8ab4c19ae77cf1203d5c5bc",
+      "bytes": 2,
+      "raw_offset": "0x785fe",
+      "loaded_address": "0x52ffe",
+      "public_entry": "0x52ffe",
+      "binary_offset": 129,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "getcliplines_asm_5303a",
+      "source": "src/engine/getcliplines.asm",
+      "binary": "getcliplines.bin",
+      "sha256": "512a51539c88c684cdc4eda6fbbe3523d1dee049939b983c2a6529890c2f32e8",
+      "bytes": 2,
+      "raw_offset": "0x7863a",
+      "loaded_address": "0x5303a",
+      "public_entry": "0x5303a",
+      "binary_offset": 131,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "getcliplines_asm_5304a",
+      "source": "src/engine/getcliplines.asm",
+      "binary": "getcliplines.bin",
+      "sha256": "90ef379e42b3854841ffa5392666b664518d29e671013b361684266494fc3e1c",
+      "bytes": 2,
+      "raw_offset": "0x7864a",
+      "loaded_address": "0x5304a",
+      "public_entry": "0x5304a",
+      "binary_offset": 133,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "getcliplines_asm_5305b",
+      "source": "src/engine/getcliplines.asm",
+      "binary": "getcliplines.bin",
+      "sha256": "b17aef4b985e402ce5fb4eaea796833af3c2957af0d66d8f638d23cc357fa79e",
+      "bytes": 2,
+      "raw_offset": "0x7865b",
+      "loaded_address": "0x5305b",
+      "public_entry": "0x5305b",
+      "binary_offset": 135,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "getcliplines_asm_53067",
+      "source": "src/engine/getcliplines.asm",
+      "binary": "getcliplines.bin",
+      "sha256": "52a803817a176eaeb39ac4ce1f334d91968f924fa154d32fae78927214a92913",
+      "bytes": 2950,
+      "raw_offset": "0x78667",
+      "loaded_address": "0x53067",
+      "public_entry": "0x53067",
+      "binary_offset": 137,
+      "le_pointers": 92
     },
     {
       "symbol": "faketimerhandler_",

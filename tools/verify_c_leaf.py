@@ -17034,6 +17034,122 @@ LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
 ), getcliplines_facing_records))
 
 
+DATA_OFFSETS['_editstatus'] = 0x14185
+FUNCTION_ADDRESSES.update({'rintersect_': 0x5272c, 'getflorzofslope_': 0x5df75, 'getceilzofslope_': 0x5de70})
+LEAVES.update({
+    'getcliplines_neighbor_sector_and_editor_gate_': (0x7851d, 29),
+    'getcliplines_intersection_wall_and_outputs_': (0x78540, 41),
+    'getcliplines_intersection_load_delta_y_': (0x78569, 4),
+    'getcliplines_intersection_z_direction_': (0x7856d, 2),
+    'getcliplines_intersection_load_delta_x_and_origin_': (0x7856f, 8),
+    'getcliplines_intersection_push_delta_y_': (0x78577, 1),
+    'getcliplines_intersection_origin_y_': (0x78578, 4),
+    'getcliplines_intersection_call_': (0x7857c, 9),
+    'getcliplines_intersection_fallback_': (0x78587, 16),
+    'getcliplines_current_floor_height_': (0x78597, 25),
+    'getcliplines_neighbor_floor_args_': (0x785b0, 16),
+    'getcliplines_neighbor_floor_height_': (0x785c0, 5),
+    'getcliplines_floor_step_threshold_': (0x785c5, 12),
+    'getcliplines_floor_parallax_gate_': (0x785d3, 14),
+    'getcliplines_floor_clearance_gate_': (0x785e3, 15),
+    'getcliplines_floor_blocked_': (0x785f4, 5),
+    'getcliplines_ceiling_probe_gate_': (0x785f9, 5),
+    'getcliplines_current_ceiling_height_': (0x78600, 25),
+    'getcliplines_neighbor_ceiling_args_': (0x78619, 16),
+    'getcliplines_neighbor_ceiling_height_': (0x78629, 5),
+    'getcliplines_ceiling_step_threshold_': (0x7862e, 12),
+    'getcliplines_ceiling_flags_': (0x7863c, 4),
+    'getcliplines_ceiling_parallax_gate_': (0x78640, 10),
+    'getcliplines_ceiling_clearance_gate_': (0x7864c, 15),
+    'getcliplines_ceiling_blocked_': (0x7865d, 5),
+    'getcliplines_portal_blocked_': (0x78662, 5),
+})
+LEAF_CODE_SLICES.update({
+    'getcliplines_neighbor_sector_and_editor_gate_': ('prepare_clip_neighbor_sector_', 2, 31, 42),
+    'getcliplines_intersection_wall_and_outputs_': ('find_clip_portal_intersection_', 9, 50, 96),
+    'getcliplines_intersection_load_delta_y_': ('stage_clip_portal_delta_y_', 7, 11, 19),
+    'getcliplines_intersection_z_direction_': ('find_clip_portal_intersection_', 50, 52, 96),
+    'getcliplines_intersection_load_delta_x_and_origin_': ('stage_clip_portal_delta_x_and_origin_', 7, 15, 23),
+    'getcliplines_intersection_push_delta_y_': ('find_clip_portal_intersection_', 56, 57, 96),
+    'getcliplines_intersection_origin_y_': ('find_clip_portal_intersection_', 61, 65, 96),
+    'getcliplines_intersection_call_': ('find_clip_portal_intersection_', 69, 78, 96),
+    'getcliplines_intersection_fallback_': ('use_clip_origin_for_sampling_', 6, 22, 29),
+    'getcliplines_current_floor_height_': ('sample_clip_current_floor_', 8, 33, 38),
+    'getcliplines_neighbor_floor_args_': ('sample_clip_neighbor_floor_', 8, 24, 26),
+    'getcliplines_neighbor_floor_height_': ('sample_clip_current_floor_', 28, 33, 38),
+    'getcliplines_floor_step_threshold_': ('clip_neighbor_floor_is_higher_', 7, 19, 35),
+    'getcliplines_floor_parallax_gate_': ('clip_neighbor_floor_is_parallax_', 1, 15, 25),
+    'getcliplines_floor_clearance_gate_': ('clip_floor_blocks_height_', 8, 23, 40),
+    'getcliplines_floor_blocked_': ('set_clip_neighbor_blocked_', 6, 11, 16),
+    'getcliplines_ceiling_probe_gate_': ('clip_wall_blocked_', 6, 11, 24),
+    'getcliplines_current_ceiling_height_': ('sample_clip_current_ceiling_', 8, 33, 42),
+    'getcliplines_neighbor_ceiling_args_': ('sample_clip_neighbor_ceiling_', 8, 24, 26),
+    'getcliplines_neighbor_ceiling_height_': ('sample_clip_current_ceiling_', 28, 33, 42),
+    'getcliplines_ceiling_step_threshold_': ('clip_neighbor_ceiling_is_lower_', 7, 19, 27),
+    'getcliplines_ceiling_flags_': ('clip_neighbor_ceiling_is_parallax_', 1, 5, 10),
+    'getcliplines_ceiling_parallax_gate_': ('clip_neighbor_floor_is_parallax_', 5, 15, 25),
+    'getcliplines_ceiling_clearance_gate_': ('clip_ceiling_blocks_height_', 8, 23, 40),
+    'getcliplines_ceiling_blocked_': ('set_clip_neighbor_blocked_', 6, 11, 16),
+    'getcliplines_portal_blocked_': ('clip_wall_blocked_', 6, 11, 24),
+})
+LEAF_CONTEXT_SHA256.update({
+    'prepare_clip_neighbor_sector_': 'e8691118f3b832b429a4a457ce86524b959735457cfc3418a9fe72ea27b61079',
+    'find_clip_portal_intersection_': '148debb277b11febb64ff4a8e17c7ff13e944d4b46e90ee99ebb0c9ad0481498',
+    'stage_clip_portal_delta_y_': 'ca60c03384848ff116a21774c6b73684bbe4a4ab5f959f639f8e168809c5ff08',
+    'stage_clip_portal_delta_x_and_origin_': '3a5449e2d1d5bad689432cb1c95bfd9d2510fa2cefa5bc614562df211eb548ec',
+    'use_clip_origin_for_sampling_': '3e776553b606a5f9d77ca8922bb8ebb6ac43eb448067ca6d6fcf4094407379c8',
+    'sample_clip_current_floor_': '78d801c196ebab81367873af384fcaf6a9de7c52f09f4e93bd7bb8397a90cc22',
+    'sample_clip_neighbor_floor_': '72ceef12fb2e53a4c4118d8012e4408880789bb01232a86587c2667ed60d6af8',
+    'clip_neighbor_floor_is_higher_': 'd321eab5dc4ade062e7459c15f8817568b865c68821100436a901ba404f36cae',
+    'clip_neighbor_floor_is_parallax_': 'e06cf4d7d401bb19e20bec5fb84d2ef0dadc54f5923d9d04a01f7aa4f34ebf31',
+    'clip_floor_blocks_height_': '4aab792b519eaa678f435200af77a5b7d19ca0e8cc65a10d040a515e67fdb827',
+    'clip_wall_blocked_': '1d11e60fef219ce2b718075d294eb63e31ad06543a2e087a8d2b87b9036330a5',
+    'set_clip_neighbor_blocked_': '47091625e56ed0339dc806248de0bbf1192b23c88880a49838a418f86f3149ce',
+    'sample_clip_current_ceiling_': '5ccb21af042e3308d4c88c139c9a8350195f64a07163cdc45c697c97a8acf833',
+    'sample_clip_neighbor_ceiling_': '6963fde4dd4a2f0839b03faa0ba5da40a526e0fab88c17923719c87c6baf27b9',
+    'clip_neighbor_ceiling_is_lower_': '6d01b8b138dc599cfd17c6e821ff7dead5a43cbbe769a2e780d24e8bee90de0d',
+    'clip_neighbor_ceiling_is_parallax_': '2323ac5dbd585b8b67ae7cc68ce00e4bd8e11a71c0861cf44eeaff4066da7a87',
+    'clip_ceiling_blocks_height_': '6b87351ac4529c9774a65c6707898314fcaa28dc2f4b83f75ee6861947534e8b',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'prepare_clip_neighbor_sector_': {14: ('_sector', False, 0), 26: ('_editstatus', False, 0)},
+    'find_clip_portal_intersection_': {72: ('rintersect_', True, 0)},
+    'sample_clip_current_floor_': {24: ('_clipsectorlist', False, 0), 29: ('getflorzofslope_', True, 0)},
+    'sample_clip_current_ceiling_': {24: ('_clipsectorlist', False, 0), 29: ('getceilzofslope_', True, 0)},
+})
+getcliplines_portal_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 14, 4, 9, False, [1, 2], [2, 1], 0, '_sector'],
+        [1, 26, 4, 9, False, [1, 2], [2, 2], 0, '_editstatus'],
+        [1, 114, 4, 9, True, [1, 2], [2, 3], 0, 'rintersect_'],
+        [1, 233, 4, 9, False, [1, 2], [2, 4], 0, '_clipsectorlist'],
+        [1, 238, 4, 9, True, [1, 2], [2, 5], 0, 'getflorzofslope_'],
+        [1, 437, 4, 9, False, [1, 2], [2, 4], 0, '_clipsectorlist'],
+        [1, 442, 4, 9, True, [1, 2], [2, 6], 0, 'getceilzofslope_'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'prepare_clip_neighbor_sector_',
+    'find_clip_portal_intersection_',
+    'stage_clip_portal_delta_y_',
+    'stage_clip_portal_delta_x_and_origin_',
+    'use_clip_origin_for_sampling_',
+    'sample_clip_current_floor_',
+    'sample_clip_neighbor_floor_',
+    'clip_neighbor_floor_is_higher_',
+    'clip_neighbor_floor_is_parallax_',
+    'clip_floor_blocks_height_',
+    'clip_wall_blocked_',
+    'set_clip_neighbor_blocked_',
+    'sample_clip_current_ceiling_',
+    'sample_clip_neighbor_ceiling_',
+    'clip_neighbor_ceiling_is_lower_',
+    'clip_neighbor_ceiling_is_parallax_',
+    'clip_ceiling_blocks_height_',
+), getcliplines_portal_records))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

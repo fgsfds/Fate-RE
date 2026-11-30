@@ -258,3 +258,4 @@ check_clipmove_projection --exe {exe} --output {build}/clipmove_projection-behav
 check_clipmove_finish --exe {exe} --output {build}/clipmove_finish-behavior.json | clipstr clipsect
 check_getcliplines_entry --exe {exe} --output {build}/getcliplines_entry-behavior.json | gclentry
 check_getcliplines_facing --exe {exe} --output {build}/getcliplines_facing-behavior.json | gclface
+check_getcliplines_portal --exe {exe} --output {build}/getcliplines_portal-behavior.json | gclport

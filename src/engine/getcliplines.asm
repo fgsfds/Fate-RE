@@ -177,101 +177,34 @@ section .getcliplines_52f09 align=1 vstart=0x52f09 follows=.getcliplines_52ef6
 section .getcliplines_52f16 align=1 vstart=0x52f16 follows=.getcliplines_52f09
     je short getcliplines_branch_295
 
-section .getcliplines_52f1d align=1 vstart=0x52f1d follows=.getcliplines_52f16
-    movsx edx, word [esi + 0xc]
-    mov eax, edx
-    shl eax, 2
-    add eax, edx
-    mov edi, sector
-    shl eax, 3
-    add edi, eax
-    cmp word [editstatus], 0
+section .getcliplines_52f3a align=1 vstart=0x52f3a follows=.getcliplines_52f16
     jne near getcliplines_branch_3da
-    lea eax, [esp + 0x28]
-    push eax
-    lea eax, [esp + 0x24]
-    push eax
-    lea eax, [esp + 0x2c]
-    push eax
-    mov ebx, dword [esp + 0x70]
-    push ebx
-    mov ecx, dword [esp + 0x78]
-    push ecx
-    mov eax, dword [esp + 0x84]
-    push eax
-    mov edx, dword [esp + 0x8c]
-    push edx
-    mov ebx, dword [esp + 0x58]
-    push 0
-    mov ecx, dword [esp + 0x60]
-    mov eax, dword [esp + 0x28]
-    push ebx
-    mov edx, dword [esp + 0x28]
-    xor ebx, ebx
-    call rintersect
-    test eax, eax
+
+section .getcliplines_52f85 align=1 vstart=0x52f85 follows=.getcliplines_52f3a
     jne short getcliplines_branch_30f
-    mov eax, dword [esp + 8]
-    mov dword [esp + 0x24], eax
-    mov eax, dword [esp + 4]
-    mov dword [esp + 0x20], eax
-    mov eax, dword [esp + 0x38]
-    mov ebx, dword [esp + 0x20]
-    mov edx, dword [esp + 0x24]
-    movsx eax, word [nosplit eax*2 + clipsectorlist]
-    call getflorzofslope
-    mov ebx, dword [esp + 0x20]
-    mov dword [esp + 0x28], eax
-    mov edx, dword [esp + 0x24]
-    movsx eax, word [esi + 0xc]
-    call getflorzofslope
-    mov edx, dword [esp + 0x28]
-    sub edx, 0x100
-    cmp eax, edx
+
+section .getcliplines_52fd1 align=1 vstart=0x52fd1 follows=.getcliplines_52f85
     jge short getcliplines_branch_371
-    mov dx, word [edi + 0xe]
-    xor dh, dh
-    and dl, 1
-    movsx edx, dx
-    test edx, edx
+
+section .getcliplines_52fe1 align=1 vstart=0x52fe1 follows=.getcliplines_52fd1
     jne short getcliplines_branch_371
-    mov edx, dword [esp + 0xa0]
-    dec edx
-    mov ecx, dword [esp]
-    sub eax, edx
-    cmp eax, ecx
+
+section .getcliplines_52ff2 align=1 vstart=0x52ff2 follows=.getcliplines_52fe1
     jg short getcliplines_branch_371
-    mov byte [esp + 0x7c], 1
-    cmp byte [esp + 0x7c], 0
+
+section .getcliplines_52ffe align=1 vstart=0x52ffe follows=.getcliplines_52ff2
     jne short getcliplines_branch_3da
-    mov eax, dword [esp + 0x38]
-    mov ebx, dword [esp + 0x20]
-    mov edx, dword [esp + 0x24]
-    movsx eax, word [nosplit eax*2 + clipsectorlist]
-    call getceilzofslope
-    mov ebx, dword [esp + 0x20]
-    mov dword [esp + 0x28], eax
-    mov edx, dword [esp + 0x24]
-    movsx eax, word [esi + 0xc]
-    call getceilzofslope
-    mov edx, dword [esp + 0x28]
-    add edx, 0x100
-    cmp eax, edx
+
+section .getcliplines_5303a align=1 vstart=0x5303a follows=.getcliplines_52ffe
     jle short getcliplines_branch_3da
-    mov dx, word [edi + 0xc]
-    xor dh, dh
-    and dl, 1
-    movsx edx, dx
-    test edx, edx
+
+section .getcliplines_5304a align=1 vstart=0x5304a follows=.getcliplines_5303a
     jne short getcliplines_branch_3da
-    mov edx, dword [esp + 0x9c]
-    dec edx
-    mov edi, dword [esp]
-    add eax, edx
-    cmp eax, edi
+
+section .getcliplines_5305b align=1 vstart=0x5305b follows=.getcliplines_5304a
     jl short getcliplines_branch_3da
-    mov byte [esp + 0x7c], 1
-    cmp byte [esp + 0x7c], 0
+
+section .getcliplines_53067 align=1 vstart=0x53067 follows=.getcliplines_5305b
     je near getcliplines_branch_4fb
     mov eax, dword [esp + 0x40]
     mov edi, dword [esp + 0x98]
