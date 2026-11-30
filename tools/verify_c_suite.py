@@ -2829,6 +2829,52 @@ OBJECT_NAMES.update(dict.fromkeys((
     'drawalls_solid_wall_record_occlusion_',
 ), 'bunchsol'))
 OBJECT_NAMES.update(dict.fromkeys((
+    'drawalls_portal_neighbor_height_',
+    'drawalls_portal_neighbor_slopes_',
+    'drawalls_portal_compare_slopes_',
+    'drawalls_portal_closed_test_',
+    'drawalls_portal_record_closed_',
+    'drawalls_portal_clear_closed_',
+    'drawalls_portal_mask_test_',
+    'drawalls_portal_queue_masked_',
+    'drawalls_portal_own_ceiling_parallax_',
+    'drawalls_portal_neighbor_ceiling_parallax_',
+    'drawalls_portal_test_ceiling_parallax_',
+    'drawalls_portal_ceiling_height_order_',
+    'drawalls_portal_combine_ceiling_flags_',
+    'drawalls_portal_test_ceiling_slopes_',
+    'drawalls_portal_clip_left_edge_',
+    'drawalls_portal_open_column_',
+    'drawalls_portal_raised_top_',
+    'drawalls_portal_clip_top_',
+    'drawalls_portal_decrement_visible_',
+    'drawalls_portal_compare_updated_ceiling_',
+    'drawalls_portal_test_updated_portal_',
+), 'bunchprt'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawalls_portal_profile_capacity_',
+    'drawalls_portal_profile_stage_',
+    'drawalls_portal_profile_advance_index_',
+    'drawalls_portal_profile_advance_write_',
+    'drawalls_portal_profile_append_',
+    'drawalls_portal_profile_project_top_',
+    'drawalls_portal_profile_sample_clip_limit_',
+    'drawalls_portal_profile_clamp_top_',
+    'drawalls_portal_profile_advance_column_',
+    'drawalls_portal_profile_limit_column_',
+    'drawalls_portal_profile_pick_mode_',
+    'drawalls_portal_profile_pick_left_',
+    'drawalls_portal_profile_pick_height_',
+), 'bunchpro'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawalls_portal_clip_advance_',
+), 'bunchend'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawalls_portal_clip_limit_',
+    'drawalls_portal_profile_pick_right_',
+    'drawalls_portal_profile_publish_pick_',
+), 'bunchwal'))
+OBJECT_NAMES.update(dict.fromkeys((
     'drawalls_solid_wall_clip_advance_',
 ), 'bunchend'))
 OBJECT_NAMES.update(dict.fromkeys((
