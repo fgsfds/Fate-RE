@@ -3156,7 +3156,29 @@ OBJECT_NAMES.update(dict.fromkeys((
     'getzrange_advance_sprite_sector_56e6d_',
 ), 'zrangefn'))
 OBJECT_NAMES.update(dict.fromkeys((
-), 'zrangefs'))
+    'clipmove_save_arguments_',
+    'clipmove_initial_goal_',
+    'clipmove_build_wall_mask_',
+    'clipmove_build_lines_call_',
+    'clipmove_initialize_trace_state_',
+    'clipmove_trace_line_',
+), 'clipent'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'clipmove_sign_extend_line_',
+    'clipmove_end_x_',
+    'clipmove_line_endpoints_',
+    'clipmove_x_delta_',
+    'clipmove_length_squared_',
+    'clipmove_projection_dot_',
+    'clipmove_projection_dividend_parts_',
+    'clipmove_x_projection_operands_',
+    'clipmove_projected_x_',
+    'clipmove_projected_y_',
+    'clipmove_movement_direction_',
+    'clipmove_prior_clip_x_direction_',
+    'clipmove_prior_y_start_',
+    'clipmove_prior_direction_test_',
+), 'clipproj'))
 OBJECT_NAMES.update(dict.fromkeys((
     'getzrange_sprite_wall_height_',
     'getzrange_sprite_wall_centering_',

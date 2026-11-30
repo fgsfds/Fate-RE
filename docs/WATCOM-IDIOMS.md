@@ -129,7 +129,7 @@ For selected slices that point into a digest-checked literal prefix, bind throug
 
 ### Separated NASM ranges
 
-Use `section name align=1 vstart=... follows=...` for each physically separated range. Register each physical range in `ASM_SLICES` and verify the whole linked image; a correct local range does not prove intervening bytes or final placement.
+Use `section name align=1 vstart=... follows=...` for each physically separated range. Mark retained jumps to absolute labels as `short` or `near` from their reference encodings. Register each physical range in `ASM_SLICES` and verify the whole linked image; a correct local range does not prove intervening bytes or final placement.
 
 ## Adding or changing a probe
 

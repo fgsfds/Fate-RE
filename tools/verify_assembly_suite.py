@@ -7,6 +7,18 @@ from compare_exe import TARGET_SHA256
 from le_fixups import read_le_fixups, pointer_range
 from verification_diagnostics import code_mismatch, relocation_mismatch
 
+CLIPMOVE_PARTS = (
+    ('clipmove_asm_5291f', 0x5291f, 6),
+    ('clipmove_asm_5293d', 0x5293d, 6),
+    ('clipmove_asm_52970', 0x52970, 46),
+    ('clipmove_asm_529d9', 0x529d9, 6),
+    ('clipmove_asm_52a0e', 0x52a0e, 2),
+    ('clipmove_asm_52a35', 0x52a35, 2),
+    ('clipmove_asm_52a3b', 0x52a3b, 6),
+    ('clipmove_asm_52a4d', 0x52a4d, 6),
+    ('clipmove_asm_52a78', 0x52a78, 2),
+    ('clipmove_asm_52aba', 0x52aba, 462),
+)
 CLIPMOVE_POINTERS = {
     196: 0x210360, 203: 0x210b60, 210: 0x216b50, 217: 0x217350,
     351: 0x211748, 358: 0x210360, 365: 0x210b60, 382: 0x217350,
@@ -3178,7 +3190,10 @@ ROUTINES = [
       1629: 0x307e74, 1637: 0x94010, 1643: 0x307e74}),
     ('start_sequence_', 'fate/start_sequence.asm', 'startseq.bin', 0x11fdd, 1017,
      START_SEQUENCE_POINTERS),
-    ('clipmove_', 'engine/clipmove.asm', 'clipmove.bin', 0x5291f, 873, CLIPMOVE_POINTERS),
+    *((name, 'engine/clipmove.asm', 'clipmove.bin', address, size,
+       {site + 0x5291f - address: target for site, target in CLIPMOVE_POINTERS.items()
+        if address <= site + 0x5291f < address + size})
+      for name, address, size in CLIPMOVE_PARTS),
     ('setupslopevlin2_', 'engine/slope2set.asm', 'slope2set.bin', 0x74e70, 71, {2: 478940, 8: 478969, 14: 478948, 20: 478981, 26: 478925, 32: 478960, 38: 478992, 60: 478919, 66: 478954}),
     ('slopevlin2_', 'engine/slope2.asm', 'slope2.bin', 0x74ec0, 90, {16: 3173028, 22: 3173032, 51: 3173036, 63: 3173040}),
     ('sethlinesizes_', 'engine/hspan.asm', 'hspan.bin', 0x73ff0, 157, {1: 475604, 6: 475630, 11: 475410, 18: 475484, 23: 475524, 28: 475557, 33: 475607, 39: 475488, 45: 475528, 51: 475561, 57: 475698, 63: 475729, 69: 475763, 75: 475800, 81: 475491, 87: 475531, 93: 475564, 99: 475721, 105: 475755, 111: 475792, 117: 475826, 134: 475700, 140: 475731, 146: 475771, 152: 475802}),
@@ -4063,7 +4078,7 @@ GROUP_SLICES = {
                 'thline_': (0, 290), 'thlineskipmodify_': (80, 290)}
 
 # The renderers pack their NASM sections in part order.
-for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS, DRAWALLS_PARTS, GETZRANGE_PARTS):
+for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS, DRAWALLS_PARTS, GETZRANGE_PARTS, CLIPMOVE_PARTS):
     _group_size = sum(size for _, _, size in _parts)
     _group_offset = 0
     for _name, _, _size in _parts:
@@ -4549,9 +4564,12 @@ DATA_POINTER_SITES = {
                       **{name: tuple(site + 0x562f9 - address for site in GETZRANGE_POINTERS
                                       if address <= site + 0x562f9 < address + size)
                          for name, address, size in GETZRANGE_PARTS},
+                      **{name: tuple(site + 0x5291f - address for site in CLIPMOVE_POINTERS
+                                      if address <= site + 0x5291f < address + size)
+                         for name, address, size in CLIPMOVE_PARTS},
                       'getcliplines_': GETCLIPLINES_POINTERS.keys(),
                       'faketimerhandler_': TIMER_CALLBACK_POINTERS.keys(),
-                      'start_sequence_': START_SEQUENCE_POINTERS.keys(), 'clipmove_': CLIPMOVE_POINTERS.keys(), 'slopevlin2_': {16, 22, 51, 63}, 'hlineasm4_': {37, 71, 104, 77, 110, 182, 152, 31}, 'mvlineasm4_': {2, 8, 141, 147, 24, 153, 30, 159, 171, 46, 52, 68, 74, 338, 90, 350, 96, 356, 362, 368, 116, 122}, 'vlineasm4_': {2, 8, 140, 24, 153, 30, 159, 165, 171, 46, 307, 52, 313, 319, 68, 325, 74, 90, 96, 112, 118}, 'tvlineasm2_': {10, 32, 274, 280}, 'mhline_': {16, 46, 61}, 'mhlineskipmodify_': {22, 34},
+                      'start_sequence_': START_SEQUENCE_POINTERS.keys(), 'slopevlin2_': {16, 22, 51, 63}, 'hlineasm4_': {37, 71, 104, 77, 110, 182, 152, 31}, 'mvlineasm4_': {2, 8, 141, 147, 24, 153, 30, 159, 171, 46, 52, 68, 74, 338, 90, 350, 96, 356, 362, 368, 116, 122}, 'vlineasm4_': {2, 8, 140, 24, 153, 30, 159, 165, 171, 46, 307, 52, 313, 319, 68, 325, 74, 90, 96, 112, 118}, 'tvlineasm2_': {10, 32, 274, 280}, 'mhline_': {16, 46, 61}, 'mhlineskipmodify_': {22, 34},
                       'thline_': {16, 36, 51}, 'thlineskipmodify_': {24, 36}}
 
 

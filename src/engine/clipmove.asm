@@ -1,7 +1,6 @@
 ; Build Engine & Tools Copyright (c) 1993-1997 Ken Silverman.
 ; See BUILDLIC.TXT. Adapted for FATE's original clipmove.
 BITS 32
-ORG 0x5291f
 getcliplines equ 0x52c88
 raytrace equ 0x53cd5
 keepaway equ 0x53c2e
@@ -39,37 +38,39 @@ floor_base equ 0x27c3a8
 %define x_vector esp+64
 %define y_vector esp+68
 
-clipmove_:
+; The remaining instructions retain their original virtual addresses.
+clipmove_trace equ 0x529b0
+clipmove_direction equ 0x52a5c
+clipmove_prior equ 0x52a7a
+clipmove_check_prior equ 0x52ac1
+clipmove_record_line equ 0x52b0d
+clipmove_store_position equ 0x52b1e
+clipmove_find_sector equ 0x52b51
+clipmove_candidate equ 0x52b55
+clipmove_next_candidate equ 0x52b84
+clipmove_test_candidate equ 0x52b85
+clipmove_sector equ 0x52baa
+clipmove_flat_ceil equ 0x52bfd
+clipmove_check_ceil equ 0x52c09
+clipmove_check_floor equ 0x52c13
+clipmove_flat_floor equ 0x52c4a
+clipmove_check_distance equ 0x52c58
+clipmove_outside_height equ 0x52c65
+clipmove_closer equ 0x52c69
+clipmove_next_sector equ 0x52c72
+clipmove_result equ 0x52c7b
+clipmove_return equ 0x52c7f
+
+section .clipmove_5291f align=1 vstart=0x5291f follows=.text
     push esi
     push edi
     push ebp
     sub esp, 48
-    mov esi, [y_vector]
-    mov edi, eax
-    mov [y_ptr], edx
-    mov [z_ptr], ebx
-    mov [sector_ptr], ecx
-    mov eax, [x_vector]
-    or eax, esi
-    je near .return
-    xor edx, edx
-    mov eax, [x_vector]
-    mov [result], edx
-    mov [original_vx], eax
-    sar eax, 14
-    mov edx, [edi]
-    add edx, eax
-    mov [goal_x], edx
-    mov eax, esi
-    mov edx, [y_ptr]
-    sar eax, 14
-    mov edx, [edx]
-    add edx, eax
 
-    ; Build collision lines for the original sector and target point.
-    xor eax, eax
-    mov al, [esp+84]
-    push eax
+section .clipmove_5293d align=1 vstart=0x5293d follows=.clipmove_5291f
+    je near clipmove_return
+
+section .clipmove_52970 align=1 vstart=0x52970 follows=.clipmove_5293d
     mov ebx, [esp+84]
     push ebx
     mov ecx, [esp+84]
@@ -87,101 +88,32 @@ clipmove_:
     mov ebx, [ebx]
     mov eax, [edi]
     mov edx, [edx]
-    call getcliplines
-    mov edx, 3
-    mov [original_vy], esi
-    mov [remaining], edx
 
-.trace:
-    mov eax, [goal_x]
-    mov edx, [y_ptr]
-    mov [hit_x], eax
-    mov eax, [goal_y]
-    mov ecx, esp
-    mov [hit_y], eax
-    lea ebx, [hit_x]
-    mov edx, [edx]
-    mov eax, [edi]
-    call raytrace
-    mov [line_index], eax
-    test ax, ax
-    jl near .store_position
+section .clipmove_529d9 align=1 vstart=0x529d9 follows=.clipmove_52970
+    jl near clipmove_store_position
 
-    ; Project the remaining displacement along the hit line.
-    cwde
-    mov ebp, [nosplit eax*4+line_x2]
-    mov edx, [nosplit eax*4+line_x1]
-    mov ecx, [nosplit eax*4+line_y2]
-    mov ebx, [nosplit eax*4+line_y1]
-    sub ebp, edx
-    sub ecx, ebx
-    mov ebx, ebp
-    imul ebx, ebp
-    mov eax, ecx
-    imul eax, ecx
-    add ebx, eax
-    test ebx, ebx
-    jle .direction
-    mov eax, [goal_x]
-    mov esi, [hit_x]
-    sub eax, esi
-    mov esi, eax
-    imul esi, ebp
-    mov edx, [hit_y]
-    mov eax, [goal_y]
-    sub eax, edx
-    imul eax, ecx
-    add eax, esi
-    mov edx, eax
-    sar edx, 12
-    shl eax, 20
+section .clipmove_52a0e align=1 vstart=0x52a0e follows=.clipmove_529d9
+    jle short clipmove_direction
+
+section .clipmove_52a35 align=1 vstart=0x52a35 follows=.clipmove_52a0e
     idiv ebx
-    mov ebx, eax
-    mov eax, ebp
-    imul ebx
-    shrd eax, edx, 20
-    mov edx, [hit_x]
-    add edx, eax
-    mov eax, ecx
-    mov [goal_x], edx
-    imul ebx
-    shrd eax, edx, 20
-    mov edx, [hit_y]
-    add edx, eax
-    mov [goal_y], edx
-.direction:
-    mov esi, [original_vx]
-    sar esi, 6
-    imul esi, ebp
-    mov eax, [original_vy]
-    sar eax, 6
-    imul eax, ecx
-    movsx edx, word [remaining]
-    inc edx
-    add esi, eax
-    jmp short .check_prior
-.prior:
-    movsx eax, word [nosplit edx*2+trace_hits]
-    mov ebx, [nosplit eax*4+line_x2]
-    sub ebx, [nosplit eax*4+line_x1]
-    mov ecx, [original_vx]
-    sar ecx, 6
-    imul ebx, ecx
-    mov ebp, [nosplit eax*4+line_y1]
-    mov ecx, [nosplit eax*4+line_y2]
-    mov eax, [original_vy]
-    sub ecx, ebp
-    sar eax, 6
-    imul eax, ecx
-    add ebx, eax
-    xor ebx, esi
-    test ebx, ebx
-    jl near .result
-    inc edx
-.check_prior:
-    cmp edx, 3
-    jle .prior
 
+section .clipmove_52a3b align=1 vstart=0x52a3b follows=.clipmove_52a35
+    imul ebx
+    shrd eax, edx, 20
+
+section .clipmove_52a4d align=1 vstart=0x52a4d follows=.clipmove_52a3b
+    imul ebx
+    shrd eax, edx, 20
+
+section .clipmove_52a78 align=1 vstart=0x52a78 follows=.clipmove_52a4d
+    jmp short clipmove_check_prior
+
+section .clipmove_52aba align=1 vstart=0x52aba follows=.clipmove_52a78
+    jl near clipmove_result
+    inc edx
+    cmp edx, 3
+    jle short clipmove_prior
     movsx ecx, word [line_index]
     lea edx, [goal_y]
     lea eax, [goal_x]
@@ -198,14 +130,12 @@ clipmove_:
     movsx eax, word [remaining]
     shl esi, 14
     cmp eax, 3
-    jne .record_line
+    jne short clipmove_record_line
     movsx eax, word [nosplit ecx*2+line_hits]
     mov [result], eax
-.record_line:
     movsx eax, word [remaining]
     mov edx, [line_index]
     mov [nosplit eax*2+trace_hits], dx
-.store_position:
     mov eax, [hit_x]
     mov [edi], eax
     mov edx, [y_ptr]
@@ -217,16 +147,13 @@ clipmove_:
     or eax, esi
     mov [remaining], ebx
     test eax, eax
-    je .find_sector
+    je short clipmove_find_sector
     cmp word [line_index], 0
-    jl .find_sector
+    jl short clipmove_find_sector
     test bx, bx
-    jg near .trace
-
-.find_sector:
+    jg near clipmove_trace
     xor ecx, ecx
-    jmp short .test_candidate
-.candidate:
+    jmp short clipmove_test_candidate
     lea esi, [ecx+ecx]
     mov edx, [y_ptr]
     mov eax, [edi]
@@ -234,25 +161,20 @@ clipmove_:
     mov edx, [edx]
     call inside
     cmp eax, 1
-    jne .next_candidate
+    jne short clipmove_next_candidate
     mov edx, [sector_ptr]
     mov ax, [esi+clip_sectors]
     mov [edx], ax
-    jmp near .result
-.next_candidate:
+    jmp near clipmove_result
     inc ecx
-.test_candidate:
     movsx eax, word [clip_sector_count]
     cmp ecx, eax
-    jl .candidate
-
-    ; If the collision list has no containing sector, search all sectors.
+    jl short clipmove_candidate
     mov eax, [sector_ptr]
     mov word [eax], -1
     movsx ecx, word [numsectors]
     mov esi, 0x7fffffff
-    jmp near .next_sector
-.sector:
+    jmp near clipmove_next_sector
     mov edx, [y_ptr]
     movsx ebp, cx
     mov eax, [edi]
@@ -260,7 +182,7 @@ clipmove_:
     mov edx, [edx]
     call inside
     cmp eax, 1
-    jne near .next_sector
+    jne near clipmove_next_sector
     mov eax, ecx
     shl eax, 2
     add eax, ecx
@@ -270,7 +192,7 @@ clipmove_:
     and dl, 2
     movsx edx, dx
     test edx, edx
-    je .flat_ceil
+    je short clipmove_flat_ceil
     mov ebx, [y_ptr]
     mov eax, ebp
     mov edx, [edi]
@@ -280,18 +202,15 @@ clipmove_:
     mov ebx, [edx]
     sub eax, ebx
     mov ebx, eax
-    jmp .check_ceil
-.flat_ceil:
+    jmp short clipmove_check_ceil
     mov ebx, [eax+ceil_base]
     mov eax, [z_ptr]
     sub ebx, [eax]
-.check_ceil:
     test ebx, ebx
-    jle .check_floor
+    jle short clipmove_check_floor
     cmp ebx, esi
-    jge .next_sector
-    jmp .closer
-.check_floor:
+    jge short clipmove_next_sector
+    jmp short clipmove_closer
     mov eax, ecx
     shl eax, 2
     add eax, ecx
@@ -301,7 +220,7 @@ clipmove_:
     and dl, 2
     movsx edx, dx
     test edx, edx
-    je .flat_floor
+    je short clipmove_flat_floor
     mov ebx, [y_ptr]
     movsx eax, cx
     mov edx, [edi]
@@ -310,34 +229,26 @@ clipmove_:
     mov ebx, [z_ptr]
     mov ebx, [ebx]
     sub ebx, eax
-    jmp .check_distance
-.flat_floor:
+    jmp short clipmove_check_distance
     mov ebx, [z_ptr]
     mov ebp, [eax+floor_base]
     mov ebx, [ebx]
     sub ebx, ebp
-.check_distance:
     test ebx, ebx
-    jg .outside_height
+    jg short clipmove_outside_height
     mov eax, [sector_ptr]
     mov [eax], cx
-    jmp .result
-.outside_height:
+    jmp short clipmove_result
     cmp ebx, esi
-    jge .next_sector
-.closer:
+    jge short clipmove_next_sector
     mov eax, [sector_ptr]
     mov esi, ebx
     mov [eax], cx
-.next_sector:
     dec ecx
     test ecx, ecx
-    jge near .sector
-.result:
+    jge near clipmove_sector
     mov eax, [result]
-.return:
     add esp, 48
-shared_clip_return:
     pop ebp
     pop edi
     pop esi

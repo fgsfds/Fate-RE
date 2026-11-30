@@ -16471,10 +16471,136 @@ LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
     'range_advance_sprite_',
     'range_advance_sprite_sector_',
 ), getzrange_sprite_finish_records))
+
+
+DATA_OFFSETS['_clip_trace_hits'] = 0x191748
+FUNCTION_ADDRESSES.update({'getcliplines_': 0x52c88, 'raytrace_': 0x53cd5})
 LEAVES.update({
+    'clipmove_save_arguments_': (0x77f25, 24),
+    'clipmove_initial_goal_': (0x77f43, 38),
+    'clipmove_build_wall_mask_': (0x77f69, 7),
+    'clipmove_build_lines_call_': (0x77f9e, 5),
+    'clipmove_initialize_trace_state_': (0x77fa3, 13),
+    'clipmove_trace_line_': (0x77fb0, 41),
 })
 LEAF_CODE_SLICES.update({
+    'clipmove_save_arguments_': ('save_clipmove_arguments_', 5, 29, 45),
+    'clipmove_initial_goal_': ('clipmove_goal_', 4, 42, 47),
+    'clipmove_build_wall_mask_': ('clipmove_prepare_lines_', 10, 17, 75),
+    'clipmove_build_lines_call_': ('clipmove_prepare_lines_', 63, 68, 75),
+    'clipmove_initialize_trace_state_': ('clipmove_init_trace_', 4, 17, 22),
+    'clipmove_trace_line_': ('clipmove_trace_step_', 6, 47, 57),
 })
+LEAF_CONTEXT_SHA256.update({
+    'save_clipmove_arguments_': 'a35b5d331a205142fd5c0f153d983fcdd3cf5a8cbb918772572e4bef5115394b',
+    'clipmove_goal_': '86c550792bbc5419e9a5c23ad6edb93152b109e8dcd245aa32ca55e47b5e783a',
+    'clipmove_prepare_lines_': '7fa2db8302182ada97dc23a32f105860eab122bd627360a5480f767e3bd3c16b',
+    'clipmove_init_trace_': 'c7d6c8cf28c215776c816053882aff7534ac9910376b992654299ec5dfec9813',
+    'clipmove_trace_step_': '08231662054d7ba70f8ca489b6a1aa5129b3a3faf7dda8af4feb16e6bb423eea',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'clipmove_prepare_lines_': {64: ('getcliplines_', True, 0)},
+    'clipmove_trace_step_': {36: ('raytrace_', True, 0)},
+})
+clipmove_entry_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 156, 4, 9, True, [1, 2], [2, 1], 0, 'getcliplines_'],
+        [1, 225, 4, 9, True, [1, 2], [2, 2], 0, 'raytrace_'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'save_clipmove_arguments_',
+    'clipmove_goal_',
+    'clipmove_prepare_lines_',
+    'clipmove_init_trace_',
+    'clipmove_trace_step_',
+), clipmove_entry_records))
+LEAVES.update({
+    'clipmove_sign_extend_line_': (0x77fdf, 1),
+    'clipmove_end_x_': (0x77fe0, 7),
+    'clipmove_line_endpoints_': (0x77fe7, 21),
+    'clipmove_x_delta_': (0x77ffc, 2),
+    'clipmove_length_squared_': (0x77ffe, 16),
+    'clipmove_projection_dot_': (0x78010, 29),
+    'clipmove_projection_dividend_parts_': (0x7802d, 8),
+    'clipmove_x_projection_operands_': (0x78037, 4),
+    'clipmove_projected_x_': (0x78041, 12),
+    'clipmove_projected_y_': (0x78053, 9),
+    'clipmove_movement_direction_': (0x7805c, 28),
+    'clipmove_prior_clip_x_direction_': (0x7807a, 32),
+    'clipmove_prior_y_start_': (0x7809a, 7),
+    'clipmove_prior_direction_test_': (0x780a1, 25),
+})
+LEAF_CODE_SLICES.update({
+    'clipmove_sign_extend_line_': ('sign_extend_clip_line_', 0, 1, 2),
+    'clipmove_end_x_': ('clip_line_x_end_', 0, 7, 8),
+    'clipmove_line_endpoints_': ('clip_line_endpoints_', 3, 24, 28),
+    'clipmove_x_delta_': ('clip_line_x_delta_', 0, 2, 3),
+    'clipmove_length_squared_': ('clip_line_length_squared_', 2, 18, 29),
+    'clipmove_projection_dot_': ('dot_clip_target_displacement_', 5, 34, 40),
+    'clipmove_projection_dividend_parts_': ('prepare_clip_projection_dividend_', 1, 9, 11),
+    'clipmove_x_projection_operands_': ('setup_clip_x_projection_', 1, 5, 7),
+    'clipmove_projected_x_': ('update_clip_x_projection_', 4, 16, 21),
+    'clipmove_projected_y_': ('update_clip_y_projection_', 4, 13, 18),
+    'clipmove_movement_direction_': ('clip_movement_direction_', 5, 33, 35),
+    'clipmove_prior_clip_x_direction_': ('prior_clip_direction_prefix_', 5, 37, 43),
+    'clipmove_prior_y_start_': ('prior_clip_y_start_', 0, 7, 8),
+    'clipmove_prior_direction_test_': ('prior_clip_direction_conflicts_', 5, 30, 40),
+})
+LEAF_CONTEXT_SHA256.update({
+    'sign_extend_clip_line_': '2e1de1c225c33e424eaa39eef551d8cfafc77487cae0597511055b9ab4f65410',
+    'clip_line_x_end_': '3da6b8850295476f978ef50215aff21a6df73c91a5464c046d3f77177cf11b71',
+    'clip_line_endpoints_': 'cc67e34981546018edd32d69905bee209d0b2d526a4fefd0f9f7eb532dd390ab',
+    'clip_line_x_delta_': '8fee4d6eab7821a9d56d5f39769e81790d7f4e744ba20077bdaa4326dda199bf',
+    'clip_line_length_squared_': '33a1f1ed570276820b7513ee439c454790dae98c42448a3be331b905a1209e82',
+    'dot_clip_target_displacement_': '0b65baad2ed14c3525d982964da10c552406ab4feee2bfcb75e351b1c78069d4',
+    'prepare_clip_projection_dividend_': '95779f5e3b6516892e7c992b9106cc1b65a47cf3386394d04e45cb6ad770ca1c',
+    'setup_clip_x_projection_': 'ebb2eff149f4d98fe72f118a90587c53d5a9249d3802b3a6eb5225726202692d',
+    'update_clip_x_projection_': '2ef9a56f6f0eca9b1f85cf5ea722a362e2a6738dd2eb8ef9ac1c0580061c2d17',
+    'update_clip_y_projection_': 'e5453a33e81b6f7ef2b05de9d701a6f78931fd443b09445f1b89d538e435ddca',
+    'clip_movement_direction_': 'add6b42bee1e0f15872c7c4e443e685325f3f431b2e6041286dd7522bc7be143',
+    'prior_clip_y_start_': '3da6b8850295476f978ef50215aff21a6df73c91a5464c046d3f77177cf11b71',
+    'prior_clip_direction_prefix_': '5e9b515a736e17061a457a6aef327f549758cd3f3cc49a35d6be4561b65cafa4',
+    'prior_clip_direction_conflicts_': '8b50f57dfbd4126fc9c3ef9bf61878ad2d2409b3e35810c3c63a8018d1d9a0cc',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'clip_line_x_end_': {3: ('_clipx2', False, 0)},
+    'clip_line_endpoints_': {6: ('_clipx1', False, 0), 13: ('_clipy2', False, 0), 20: ('_clipy1', False, 0)},
+    'prior_clip_y_start_': {3: ('_clipy1', False, 0)},
+    'prior_clip_direction_prefix_': {9: ('_clip_trace_hits', False, 0), 16: ('_clipx2', False, 0), 23: ('_clipx1', False, 0)},
+    'prior_clip_direction_conflicts_': {8: ('_clipy2', False, 0)},
+})
+clipmove_projection_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 5, 4, 9, False, [1, 2], [2, 1], 0, '_clipx2'],
+        [1, 16, 4, 9, False, [1, 2], [2, 2], 0, '_clipx1'],
+        [1, 23, 4, 9, False, [1, 2], [2, 3], 0, '_clipy2'],
+        [1, 30, 4, 9, False, [1, 2], [2, 4], 0, '_clipy1'],
+        [1, 205, 4, 9, False, [1, 2], [2, 4], 0, '_clipy1'],
+        [1, 219, 4, 9, False, [1, 2], [2, 5], 0, '_clip_trace_hits'],
+        [1, 226, 4, 9, False, [1, 2], [2, 1], 0, '_clipx2'],
+        [1, 233, 4, 9, False, [1, 2], [2, 2], 0, '_clipx1'],
+        [1, 261, 4, 9, False, [1, 2], [2, 3], 0, '_clipy2'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'sign_extend_clip_line_',
+    'clip_line_x_end_',
+    'clip_line_endpoints_',
+    'clip_line_x_delta_',
+    'clip_line_length_squared_',
+    'dot_clip_target_displacement_',
+    'prepare_clip_projection_dividend_',
+    'setup_clip_x_projection_',
+    'update_clip_x_projection_',
+    'update_clip_y_projection_',
+    'clip_movement_direction_',
+    'prior_clip_y_start_',
+    'prior_clip_direction_prefix_',
+    'prior_clip_direction_conflicts_',
+), clipmove_projection_records))
 
 
 if __name__ == '__main__':

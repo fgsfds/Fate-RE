@@ -253,3 +253,5 @@ check_getzrange_wall_sprite --exe {exe} --output {build}/getzrange_wall_sprite-b
 check_getzrange_floor_sprite --exe {exe} --output {build}/getzrange_floor_sprite-behavior.json | zrangefl
 check_getzrange_floor_quad --exe {exe} --output {build}/getzrange_floor_quad-behavior.json | zrangeqd
 check_getzrange_sprite_finish --exe {exe} --output {build}/getzrange_sprite_finish-behavior.json | zrangefn
+check_clipmove_entry --exe {exe} --output {build}/clipmove_entry-behavior.json | clipent
+check_clipmove_projection --exe {exe} --output {build}/clipmove_projection-behavior.json | clipproj

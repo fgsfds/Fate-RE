@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 1580,
-  "unique_code_bytes": 186408,
-  "le_pointers": 9574,
+  "routines": 1589,
+  "unique_code_bytes": 186079,
+  "le_pointers": 9565,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -18562,16 +18562,124 @@
       "le_pointers": 50
     },
     {
-      "symbol": "clipmove_",
+      "symbol": "clipmove_asm_5291f",
       "source": "src/engine/clipmove.asm",
       "binary": "clipmove.bin",
-      "sha256": "06c094eb753a7a543e45a0999c37f1afb6813a9deb56f1835c9a87671dc0a58f",
-      "bytes": 873,
+      "sha256": "53d03f63de4c1d3f6379b9e4e5142301c37990b14a5b6c7e971e0d2d3fe6314b",
+      "bytes": 6,
       "raw_offset": "0x77f1f",
       "loaded_address": "0x5291f",
       "public_entry": "0x5291f",
       "binary_offset": 0,
-      "le_pointers": 19
+      "le_pointers": 0
+    },
+    {
+      "symbol": "clipmove_asm_5293d",
+      "source": "src/engine/clipmove.asm",
+      "binary": "clipmove.bin",
+      "sha256": "a133e5282678ee70ab566cc189c13ee840d667a049ca05e972e00e108229673c",
+      "bytes": 6,
+      "raw_offset": "0x77f3d",
+      "loaded_address": "0x5293d",
+      "public_entry": "0x5293d",
+      "binary_offset": 6,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "clipmove_asm_52970",
+      "source": "src/engine/clipmove.asm",
+      "binary": "clipmove.bin",
+      "sha256": "16d25703d093a23105fca4dc388cd2bbb6b6e84d4050f47c7cad465204189dcb",
+      "bytes": 46,
+      "raw_offset": "0x77f70",
+      "loaded_address": "0x52970",
+      "public_entry": "0x52970",
+      "binary_offset": 12,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "clipmove_asm_529d9",
+      "source": "src/engine/clipmove.asm",
+      "binary": "clipmove.bin",
+      "sha256": "59e2cd24a2fa671aeedc2dd25c877b727fe5a4f9f407143395805e0175a7a624",
+      "bytes": 6,
+      "raw_offset": "0x77fd9",
+      "loaded_address": "0x529d9",
+      "public_entry": "0x529d9",
+      "binary_offset": 58,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "clipmove_asm_52a0e",
+      "source": "src/engine/clipmove.asm",
+      "binary": "clipmove.bin",
+      "sha256": "ed83c1e5a77dce7025df60e727b43f7d007eedc46251a7278594deb274d511f8",
+      "bytes": 2,
+      "raw_offset": "0x7800e",
+      "loaded_address": "0x52a0e",
+      "public_entry": "0x52a0e",
+      "binary_offset": 64,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "clipmove_asm_52a35",
+      "source": "src/engine/clipmove.asm",
+      "binary": "clipmove.bin",
+      "sha256": "16b5e8069fb658eba79dfe4f432616e9500784e923d8e0cff239cf4bb66ce356",
+      "bytes": 2,
+      "raw_offset": "0x78035",
+      "loaded_address": "0x52a35",
+      "public_entry": "0x52a35",
+      "binary_offset": 66,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "clipmove_asm_52a3b",
+      "source": "src/engine/clipmove.asm",
+      "binary": "clipmove.bin",
+      "sha256": "ef2fa66a04057d394e510024a8c1df42efee618e1796a22a162045bf6eb58859",
+      "bytes": 6,
+      "raw_offset": "0x7803b",
+      "loaded_address": "0x52a3b",
+      "public_entry": "0x52a3b",
+      "binary_offset": 68,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "clipmove_asm_52a4d",
+      "source": "src/engine/clipmove.asm",
+      "binary": "clipmove.bin",
+      "sha256": "ef2fa66a04057d394e510024a8c1df42efee618e1796a22a162045bf6eb58859",
+      "bytes": 6,
+      "raw_offset": "0x7804d",
+      "loaded_address": "0x52a4d",
+      "public_entry": "0x52a4d",
+      "binary_offset": 74,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "clipmove_asm_52a78",
+      "source": "src/engine/clipmove.asm",
+      "binary": "clipmove.bin",
+      "sha256": "f309d86eb4b3bb2b0b8bf84e3030c497db4a947ed62317336376ec8b9aab5852",
+      "bytes": 2,
+      "raw_offset": "0x78078",
+      "loaded_address": "0x52a78",
+      "public_entry": "0x52a78",
+      "binary_offset": 80,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "clipmove_asm_52aba",
+      "source": "src/engine/clipmove.asm",
+      "binary": "clipmove.bin",
+      "sha256": "2ad7ae35fbd689a14e9355aceadea16f33148e67eb3a9bf96ac932849a89389b",
+      "bytes": 462,
+      "raw_offset": "0x780ba",
+      "loaded_address": "0x52aba",
+      "public_entry": "0x52aba",
+      "binary_offset": 82,
+      "le_pointers": 10
     },
     {
       "symbol": "setupslopevlin2_",

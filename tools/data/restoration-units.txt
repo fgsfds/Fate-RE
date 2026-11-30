@@ -704,3 +704,5 @@ engine/getzrange_wall_sprite zrangews
 engine/getzrange_floor_sprite zrangefl
 engine/getzrange_floor_quad zrangeqd
 engine/getzrange_sprite_finish zrangefn
+engine/clipmove_entry clipent
+engine/clipmove_projection clipproj
