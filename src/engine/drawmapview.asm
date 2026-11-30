@@ -205,20 +205,8 @@ section .drawmapview_59ea7 align=1 vstart=0x59ea7 follows=.drawmapview_59e85
 
 section .drawmapview_59eee align=1 vstart=0x59eee follows=.drawmapview_59ea7
     jmp near drawmapview_branch_2f0
-    mov ebp, dword [esp + 0x8c]
-    mov edx, dword [esp + 4]
-    mov eax, dword [esp + 0x8c]
-    mov ebx, dword [esp]
-    mov edi, dword [esp + 0x54]
-    mov ebp, dword [ebp]
-    mov eax, dword [eax + 4]
-    sub ebp, edx
-    sub eax, ebx
-    mov ebx, dword [esp + 0x58]
-    mov esi, eax
-    mov dword [esp + 0x94], eax
-    neg esi
-    mov eax, ebp
+
+section .drawmapview_59f27 align=1 vstart=0x59f27 follows=.drawmapview_59eee
     imul ebx
     xchg esi, eax
     mov ebx, edx
@@ -226,15 +214,8 @@ section .drawmapview_59eee align=1 vstart=0x59eee follows=.drawmapview_59ea7
     add eax, esi
     adc edx, ebx
     shrd eax, edx, 0xc
-    mov edx, dword [presentation_width]
-    mov edi, dword [esp + 0x60]
-    shl edx, 0xf
-    mov ebx, dword [esp + 0x5c]
-    add eax, edx
-    mov esi, ebp
-    mov dword [esp + 0x90], eax
-    mov eax, dword [esp + 0x94]
-    mov ebp, dword [esp + 0x90]
+
+section .drawmapview_59f60 align=1 vstart=0x59f60 follows=.drawmapview_59f27
     imul ebx
     xchg esi, eax
     mov ebx, edx
@@ -242,20 +223,11 @@ section .drawmapview_59eee align=1 vstart=0x59eee follows=.drawmapview_59ea7
     add eax, esi
     adc edx, ebx
     shrd eax, edx, 0xc
-    mov edx, dword [esp + 0x64]
-    mov esi, dword [presentation_height]
-    mov edi, dword [esp + 0x6c]
-    shl esi, 0xf
+
+section .drawmapview_59f80 align=1 vstart=0x59f80 follows=.drawmapview_59f60
     mov ebx, dword [esp + 0x70]
-    add esi, eax
-    sub ebx, ebp
-    mov ecx, esi
-    mov eax, ebp
-    sub ecx, edi
-    mov edi, dword [esp + 0x68]
-    sub edx, esi
-    sub eax, edi
-    mov ebp, dword [esp + 0x98]
+
+section .drawmapview_59f9d align=1 vstart=0x59f9d follows=.drawmapview_59f80
     sar eax, 0x1f
     add ebx, ebx
     adc eax, eax
@@ -267,45 +239,21 @@ section .drawmapview_59eee align=1 vstart=0x59eee follows=.drawmapview_59ea7
     shl ebx, 4
     or al, 0xf0
     xor eax, ebx
-    mov edx, dword [esp + 0x90]
-    mov ebx, dword [esp + 0x50]
-    mov edi, dword [esp + 0x8c]
-    or ebp, eax
-    mov eax, dword [esp + 0x84]
-    mov dword [esp + 0x98], ebp
-    add edi, 0x20
-    lea ecx, [eax + 1]
-    mov dword [eax*4 + rx1], edx
-    mov dword [eax*4 + ry1], esi
-    mov edx, dword [esp + 0x8c]
-    mov esi, dword [esp + 0x80]
-    mov dword [esp + 0x84], ecx
-    dec esi
-    movsx edx, word [edx + 8]
-    mov dword [esp + 0x8c], edi
-    sub edx, ebx
-    mov dword [esp + 0x80], esi
-    mov dword [eax*4 + engine_1c5160], edx
+
+section .drawmapview_5a01c align=1 vstart=0x5a01c follows=.drawmapview_59f9d
     cmp dword [esp + 0x80], 0
     jg near drawmapview_branch_1c7
     mov eax, dword [esp + 0x98]
     and eax, 0xf0
     cmp eax, 0xf0
     jne near drawmapview_branch_a07
-    mov eax, dword [rx1]
-    mov dword [esp + 0x44], eax
-    mov eax, dword [presentation_height]
-    mov edx, dword [ry1]
-    shl eax, 0xf
-    sub edx, eax
-    mov ebx, dword [engine_286bac]
+
+section .drawmapview_5a060 align=1 vstart=0x5a060 follows=.drawmapview_5a01c
     mov eax, edx
     imul ebx
     shrd eax, edx, 0x10
-    mov edx, dword [presentation_height]
-    shl edx, 0xf
-    add eax, edx
-    mov dword [esp + 0x3c], eax
+
+section .drawmapview_5a077 align=1 vstart=0x5a077 follows=.drawmapview_5a060
     test byte [esp + 0x98], 0xf
     je short drawmapview_branch_378
     mov edx, dword [esp + 0x98]

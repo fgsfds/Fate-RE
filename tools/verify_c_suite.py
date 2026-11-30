@@ -4298,6 +4298,26 @@ OBJECT_NAMES.update(dict.fromkeys((
     'automap_entry_59eaf_',
 ), 'mapentry'))
 OBJECT_NAMES.update(dict.fromkeys((
+    'automap_wall_59ef3_',
+    'automap_wall_59efa_',
+    'automap_wall_59f0c_',
+    'automap_wall_59f0f_',
+    'automap_wall_59f12_',
+    'automap_wall_59f14_',
+    'automap_wall_59f36_',
+    'automap_wall_59f59_',
+    'automap_wall_59f6f_',
+    'automap_wall_59f7d_',
+    'automap_wall_59f84_',
+    'automap_wall_59f96_',
+    'automap_wall_59fb5_',
+    'automap_wall_59fc7_',
+    'automap_wall_59fc9_',
+    'automap_wall_5a041_',
+    'automap_wall_5a05a_',
+    'automap_wall_5a068_',
+), 'mapwall'))
+OBJECT_NAMES.update(dict.fromkeys((
     'neartag_sprite_scan_high_tag_mode_',
     'neartag_sprite_scan_high_tag_mode_zero_extend_',
 ), 'ntagwall'))

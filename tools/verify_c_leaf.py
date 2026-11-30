@@ -21577,6 +21577,105 @@ LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
 ), drawmapview_entry_records))
 
 
+DATA_OFFSETS.update({'_automap_xyaspect': 0x286bac, '_polygon_successor': 0x1c5160})
+LEAVES.update({
+    'automap_wall_59ef3_': (0x7f4f3, 7),
+    'automap_wall_59efa_': (0x7f4fa, 18),
+    'automap_wall_59f0c_': (0x7f50c, 3),
+    'automap_wall_59f0f_': (0x7f50f, 3),
+    'automap_wall_59f12_': (0x7f512, 2),
+    'automap_wall_59f14_': (0x7f514, 19),
+    'automap_wall_59f36_': (0x7f536, 35),
+    'automap_wall_59f59_': (0x7f559, 7),
+    'automap_wall_59f6f_': (0x7f56f, 14),
+    'automap_wall_59f7d_': (0x7f57d, 3),
+    'automap_wall_59f84_': (0x7f584, 18),
+    'automap_wall_59f96_': (0x7f596, 7),
+    'automap_wall_59fb5_': (0x7f5b5, 18),
+    'automap_wall_59fc7_': (0x7f5c7, 2),
+    'automap_wall_59fc9_': (0x7f5c9, 83),
+    'automap_wall_5a041_': (0x7f641, 25),
+    'automap_wall_5a05a_': (0x7f65a, 6),
+    'automap_wall_5a068_': (0x7f668, 15),
+})
+LEAF_CODE_SLICES.update({
+    'automap_wall_59ef3_': ('automap_projection_wall_record_', 6, 13, 20),
+    'automap_wall_59efa_': ('automap_projection_origin_', 9, 27, 37),
+    'automap_wall_59f0c_': ('automap_projection_vertex_x_', 0, 3, 4),
+    'automap_wall_59f0f_': ('automap_projection_vertex_y_', 0, 3, 4),
+    'automap_wall_59f12_': ('automap_projection_delta_x_', 0, 2, 3),
+    'automap_wall_59f14_': ('automap_wall_projection_inputs_', 8, 27, 36),
+    'automap_wall_59f36_': ('automap_offset_projected_x_', 10, 45, 56),
+    'automap_wall_59f59_': ('automap_reload_corner_x_', 6, 13, 18),
+    'automap_wall_59f6f_': ('automap_clip_edge_differences_', 11, 25, 62),
+    'automap_wall_59f7d_': ('automap_clip_edge_differences_', 29, 32, 62),
+    'automap_wall_59f84_': ('automap_clip_edge_differences_', 32, 50, 62),
+    'automap_wall_59f96_': ('automap_read_clip_flags_', 6, 13, 18),
+    'automap_wall_59fb5_': ('automap_wall_vertex_context_', 9, 27, 32),
+    'automap_wall_59fc7_': ('automap_accumulate_clip_flags_', 0, 2, 3),
+    'automap_wall_59fc9_': ('automap_record_wall_vertex_', 10, 93, 104),
+    'automap_wall_5a041_': ('automap_reference_corner_', 8, 33, 50),
+    'automap_wall_5a05a_': ('automap_reference_corner_', 35, 41, 50),
+    'automap_wall_5a068_': ('automap_reference_y_', 7, 22, 30),
+})
+LEAF_CONTEXT_SHA256.update({
+    'automap_projection_wall_record_': '6564d0b037cea6234efb4ed1c59199d886756ce4e2ce46b33436bddb7f1d4d0a',
+    'automap_projection_origin_': '9956a10ce6467f4b3454c04f8e2b71be4630d03b35ed25e779990892a4762c7d',
+    'automap_projection_vertex_x_': 'a68064c83dbc8dd2ed460987afb83fd456af8e2889099a981f17a3be593cc65d',
+    'automap_projection_vertex_y_': '0c8ac313e7ca7a0625cd5bf5acef15732353176c9b3fb5902b78bb07726b6cd5',
+    'automap_projection_delta_x_': '8fee4d6eab7821a9d56d5f39769e81790d7f4e744ba20077bdaa4326dda199bf',
+    'automap_wall_projection_inputs_': '59e1bc2df882567ec8557802547716327b388ee78f1b49830e8815168b1af48b',
+    'automap_offset_projected_x_': '0cbc5da26e4dc5e02c40fd39f32503a830725fbd972e35eccadcda6ce8c0b125',
+    'automap_reload_corner_x_': '9bd5b882f7806267b0009a98dd037dbe27f1eef14fb52563c0ee1af29a6d4f69',
+    'automap_clip_edge_differences_': '3716062ec92af22fdb9c8dd537c8f8968c57b179657bc011babc8b808d131e93',
+    'automap_read_clip_flags_': '1a12435c7acd25204639f9b9e45dc16676db1ea8a91c794cc541714580225e73',
+    'automap_wall_vertex_context_': 'cd184dc2e24e4178a57c552501cc382a4e6bb7431b7a3c2d149bbe8bdd9a183a',
+    'automap_accumulate_clip_flags_': '1ed6ab74945d8d5e7d2dc986d93556f3560467c7208e29e671484ad5c67086fd',
+    'automap_record_wall_vertex_': '57a923256027f90256e79ceb3e6eb30fd5e5600cb134b75310d02b563924a94e',
+    'automap_reference_corner_': '5e56928581e74db4fe395832815557408c26b6038d3c3d9e86eb74c2fa968b2d',
+    'automap_reference_y_': '1e8aab903ddd3ce76d1de89fc945c0b02c5e716af0ecb06874046531d72d2cd7',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'automap_offset_projected_x_': {12: ('_presentation_width', False, 0)},
+    'automap_clip_edge_differences_': {17: ('_presentation_height', False, 0)},
+    'automap_record_wall_vertex_': {33: ('_rx1', False, 0), 40: ('_ry1', False, 0), 89: ('_polygon_successor', False, 0)},
+    'automap_reference_corner_': {9: ('_rx1', False, 0), 18: ('_presentation_height', False, 0), 24: ('_ry1', False, 0), 37: ('_automap_xyaspect', False, 0)},
+    'automap_reference_y_': {9: ('_presentation_height', False, 0)},
+})
+automap_wall_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 116, 4, 9, False, [1, 2], [2, 1], 0, '_presentation_width'],
+        [1, 195, 4, 9, False, [1, 2], [2, 2], 0, '_presentation_height'],
+        [1, 326, 4, 9, False, [1, 2], [2, 3], 0, '_rx1'],
+        [1, 333, 4, 9, False, [1, 2], [2, 4], 0, '_ry1'],
+        [1, 382, 4, 9, False, [1, 2], [2, 5], 0, '_polygon_successor'],
+        [1, 406, 4, 9, False, [1, 2], [2, 3], 0, '_rx1'],
+        [1, 415, 4, 9, False, [1, 2], [2, 2], 0, '_presentation_height'],
+        [1, 421, 4, 9, False, [1, 2], [2, 4], 0, '_ry1'],
+        [1, 434, 4, 9, False, [1, 2], [2, 6], 0, '_automap_xyaspect'],
+        [1, 456, 4, 9, False, [1, 2], [2, 2], 0, '_presentation_height'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'automap_projection_wall_record_',
+    'automap_projection_origin_',
+    'automap_projection_vertex_x_',
+    'automap_projection_vertex_y_',
+    'automap_projection_delta_x_',
+    'automap_wall_projection_inputs_',
+    'automap_offset_projected_x_',
+    'automap_reload_corner_x_',
+    'automap_clip_edge_differences_',
+    'automap_read_clip_flags_',
+    'automap_wall_vertex_context_',
+    'automap_accumulate_clip_flags_',
+    'automap_record_wall_vertex_',
+    'automap_reference_corner_',
+    'automap_reference_y_',
+), automap_wall_records))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

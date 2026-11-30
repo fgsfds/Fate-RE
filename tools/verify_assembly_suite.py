@@ -2685,7 +2685,14 @@ DRAWMAPVIEW_PARTS = (
     ('drawmapview_asm_59e62', 0x59e62, 13),
     ('drawmapview_asm_59e85', 0x59e85, 5),
     ('drawmapview_asm_59ea7', 0x59ea7, 8),
-    ('drawmapview_asm_59eee', 0x59eee, 4930),
+    ('drawmapview_asm_59eee', 0x59eee, 5),
+    ('drawmapview_asm_59f27', 0x59f27, 15),
+    ('drawmapview_asm_59f60', 0x59f60, 15),
+    ('drawmapview_asm_59f80', 0x59f80, 4),
+    ('drawmapview_asm_59f9d', 0x59f9d, 24),
+    ('drawmapview_asm_5a01c', 0x5a01c, 37),
+    ('drawmapview_asm_5a060', 0x5a060, 8),
+    ('drawmapview_asm_5a077', 0x5a077, 4537),
 )
 DRAWMAPVIEW_POINTERS = {
     0x011: 0x306b9c, 0x016: 0x306b90, 0x01e: 0x306b94, 0x024: 0x94010,

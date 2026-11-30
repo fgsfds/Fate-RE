@@ -742,3 +742,4 @@ engine/rotated_sprite_four_column rotfour
 engine/rotated_sprite_group_sweep rotsweep
 engine/rotated_sprite_finish rotfin
 engine/automap_entry mapentry
+engine/automap_wall mapwall
