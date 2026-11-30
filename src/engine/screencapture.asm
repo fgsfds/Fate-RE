@@ -255,8 +255,8 @@ section .capture_body align=1 vstart=0x4c50f follows=.header_join
 
 .branch_3be:
     mov eax, dword [esp + 8]
-    call runtime_close
-    mov eax, 0xffffffff
+    ; The shared C error block closes the file and returns -1 in EAX.
+section .capture_after_error align=1 vstart=0x4c734 follows=.capture_body
     jmp near .branch_51f
 
 .branch_3d1:
@@ -326,7 +326,7 @@ section .capture_body align=1 vstart=0x4c50f follows=.header_join
 
 .branch_495 equ 0x4c7fd
 ; C supplies the compare and both stores. Keep their original branches.
-section .palette_choose align=1 vstart=0x4c803 follows=.capture_body
+section .palette_choose align=1 vstart=0x4c803 follows=.capture_after_error
     jge short .branch_4ae
 
 section .palette_join align=1 vstart=0x4c814 follows=.palette_choose
@@ -353,20 +353,21 @@ section .palette_flush align=1 vstart=0x4c81e follows=.palette_join
     cmp ecx, 0x300
     jl short .branch_495
 
-.branch_4e9:
-    test edi, edi
+.branch_4e9 equ 0x4c851
+; C tests the count, prepares the buffer, and writes the final bytes.
+section .flush_nonempty align=1 vstart=0x4c853 follows=.palette_flush
     jle short .branch_505
-    mov edx, engine_1dda60
+
+section .flush_descriptor align=1 vstart=0x4c85a follows=.flush_nonempty
     mov eax, dword [esp + 8]
-    mov ebx, edi
-    call runtime_write
-    cmp eax, edi
+
+section .flush_status align=1 vstart=0x4c867 follows=.flush_descriptor
     jl near .branch_3be
 
 .branch_505:
     mov eax, dword [esp + 8]
 ; C closes the file, advances the sequence and returns success in EAX.
-section .capture_return align=1 vstart=0x4c887 follows=.palette_flush
+section .capture_return align=1 vstart=0x4c887 follows=.flush_status
 .branch_51f:
     add esp, 0x18
     jmp near ceiling_sprite_restore

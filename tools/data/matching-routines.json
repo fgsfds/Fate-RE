@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 1721,
-  "unique_code_bytes": 202338,
-  "le_pointers": 11262,
+  "routines": 1725,
+  "unique_code_bytes": 202364,
+  "le_pointers": 11263,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -9720,6 +9720,16 @@
       "le_pointers": 14
     },
     {
+      "symbol": "capture_flush_error_",
+      "object": "capflush.obj",
+      "object_sha256": "ed41ce9e2abf6437db40c340f4264c15633baee5b8d3d5f62dd10cf7ef9274f0",
+      "sha256": "141a11949145cc4e30be1aa028b0c5d09b6bcea8ae6f5aa1569327f5b9a0e736",
+      "raw_offset": "0x71d2a",
+      "loaded_address": "0x4c72a",
+      "bytes": 10,
+      "le_pointers": 0
+    },
+    {
       "symbol": "capture_palette_compare_",
       "object": "pcxstep.obj",
       "object_sha256": "279c633fbe7e4989eda24ba0085879128f97a667702023c94432323e6cb15af2",
@@ -9748,6 +9758,36 @@
       "loaded_address": "0x4c816",
       "bytes": 8,
       "le_pointers": 1
+    },
+    {
+      "symbol": "capture_flush_test_",
+      "object": "capflush.obj",
+      "object_sha256": "ed41ce9e2abf6437db40c340f4264c15633baee5b8d3d5f62dd10cf7ef9274f0",
+      "sha256": "b463fde2f176b10c0e80b1f97881ca31237a98500f6a80da7581395d4c0fc86d",
+      "raw_offset": "0x71e51",
+      "loaded_address": "0x4c851",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "capture_flush_buffer_",
+      "object": "capflush.obj",
+      "object_sha256": "ed41ce9e2abf6437db40c340f4264c15633baee5b8d3d5f62dd10cf7ef9274f0",
+      "sha256": "28068faac842ffad817ad49f64178662ff2a1fb5ab56483811822d0d184cc703",
+      "raw_offset": "0x71e55",
+      "loaded_address": "0x4c855",
+      "bytes": 5,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "capture_flush_write_",
+      "object": "capflush.obj",
+      "object_sha256": "ed41ce9e2abf6437db40c340f4264c15633baee5b8d3d5f62dd10cf7ef9274f0",
+      "sha256": "9d5e8a8e18dd1b95c4bb6b47b48ab26ab05e444c2fbd389f1bed9e9c685a37b9",
+      "raw_offset": "0x71e5e",
+      "loaded_address": "0x4c85e",
+      "bytes": 9,
+      "le_pointers": 0
     },
     {
       "symbol": "capture_close_success_",

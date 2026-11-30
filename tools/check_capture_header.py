@@ -8,7 +8,7 @@ import struct
 from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE
 from unicorn.x86_const import (
     UC_X86_REG_EAX, UC_X86_REG_EBX, UC_X86_REG_ECX, UC_X86_REG_EDI,
-    UC_X86_REG_EIP, UC_X86_REG_ESP,
+    UC_X86_REG_EIP, UC_X86_REG_ESP, UC_X86_REG_EDX,
 )
 
 from check_start_hook import DS, image
@@ -126,6 +126,46 @@ def check_palette_byte(memory, index, offset, component):
 
 
 
+def check_final_flush(memory, count, written):
+    cpu = Uc(UC_ARCH_X86, UC_MODE_32)
+    cpu.mem_map(0, len(memory))
+    cpu.mem_write(0, memory)
+    cpu.mem_write(STACK + 8, struct.pack('<I', 21))
+    cpu.mem_write(SEQUENCE, struct.pack('<H', 100))
+    cpu.reg_write(UC_X86_REG_ESP, STACK)
+    cpu.reg_write(UC_X86_REG_EDI, count)
+    write, close = 0x62a97, 0x6219a
+    calls = []
+
+    def file_call(emu, address, size, data):
+        calls.append(address)
+        if emu.reg_read(UC_X86_REG_EAX) != 21:
+            raise AssertionError('Wrong capture descriptor')
+        if address == write and (emu.reg_read(UC_X86_REG_EBX), emu.reg_read(UC_X86_REG_EDX)) != (
+                count, DS + 0x1dda60):
+            raise AssertionError('Wrong capture buffer or byte count')
+        sp = emu.reg_read(UC_X86_REG_ESP)
+        ret, = struct.unpack('<I', emu.mem_read(sp, 4))
+        emu.reg_write(UC_X86_REG_EAX, (written if address == write else 0) & 0xffffffff)
+        emu.reg_write(UC_X86_REG_ESP, sp + 4)
+        emu.reg_write(UC_X86_REG_EIP, ret)
+
+    for address in (write, close):
+        cpu.hook_add(UC_HOOK_CODE, file_call, begin=address, end=address)
+    stop = 0x4c887
+    cpu.emu_start(0x4c851, stop, count=64)
+    failed = count > 0 and written < count
+    expected_calls = [write, close] if count > 0 else [close]
+    result = 0xffffffff if failed else 0
+    if (calls != expected_calls or cpu.reg_read(UC_X86_REG_EIP) != stop
+            or cpu.reg_read(UC_X86_REG_EAX) != result
+            or cpu.reg_read(UC_X86_REG_ESP) != STACK):
+        raise AssertionError('Unexpected capture flush call order or return')
+    sequence, = struct.unpack('<H', cpu.mem_read(SEQUENCE, 2))
+    if sequence != (100 if failed else 101):
+        raise AssertionError('Capture sequence advanced on a failed flush')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--exe', type=Path, required=True)
@@ -147,9 +187,12 @@ def main():
                (1, 37, 0), (19, 40, 64))
     for case in palette:
         check_palette_byte(memory, *case)
-    result = {'status': 'PASS', 'cases': len(CASES) + len(filenames) + len(counters) + len(palette),
+    flush = ((0, 0), (1, 1), (4095, 4095), (17, 16), (17, -1), (-1, 0))
+    for case in flush:
+        check_final_flush(memory, *case)
+    result = {'status': 'PASS', 'cases': len(CASES) + len(filenames) + len(counters) + len(palette) + len(flush),
               'geometry': len(CASES), 'filenames': len(filenames), 'counters': len(counters),
-              'planar_palette': len(palette)}
+              'planar_palette': len(palette), 'final_flush': len(flush)}
     args.output.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(result))
 

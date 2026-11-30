@@ -5258,6 +5258,29 @@ for _input_layout in INPUT_PLACEMENT_LAYOUTS:
         LEAVES[_phase['symbol']] = (_phase['address']+0x25600,_phase['end']-_phase['begin'])
         LEAF_CODE_SLICES[_phase['symbol']] = (_input_public,_phase['begin'],_phase['end'],_input_context['size'])
 
+LEAVES.update({
+    'capture_flush_test_': (0x71e51, 2),
+    'capture_flush_buffer_': (0x71e55, 5),
+    'capture_flush_write_': (0x71e5e, 9),
+    'capture_flush_error_': (0x71d2a, 10),
+})
+LEAF_CODE_SLICES.update({
+    'capture_flush_test_': ('capture_flush_', 5, 7, 47),
+    'capture_flush_buffer_': ('capture_flush_', 9, 14, 47),
+    'capture_flush_write_': ('capture_flush_', 14, 23, 47),
+    'capture_flush_error_': ('capture_flush_', 27, 37, 47),
+})
+LEAF_CONTEXT_SHA256['capture_flush_'] = '69f7d6b5c65a64efbf1e915d2c58c6209f184cb66ec4d89bec6401af956c476a'
+LEAF_CONTEXT_FIXUPS['capture_flush_'] = {10: ('_capture_buffer', False, 0), 17: ('write_', True, 0), 28: ('close_', True, 0)}
+LEAF_CONTEXT_RECORDS['capture_flush_'] = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 10, 4, 9, False, [1, 2], [2, 1], 0, '_capture_buffer'],
+        [1, 17, 4, 9, True, [1, 2], [2, 2], 0, 'write_'],
+        [1, 28, 4, 9, True, [1, 2], [2, 3], 0, 'close_'],
+    ],
+}
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
