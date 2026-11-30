@@ -222,6 +222,65 @@ def check_sprite_projection(memory, flags, depth, animation, offsets, repeats, t
         raise AssertionError(f'Wrong orientation/depth exit or X offset: {regs!r}')
 
 
+def check_sprite_vertical(memory, flags, quotient, z, camera, horizon, repeat, y_offset,
+                          height, tile_height, left, width, viewport):
+    cpu = Uc(UC_ARCH_X86, UC_MODE_32)
+    cpu.mem_map(0, len(memory))
+    cpu.mem_write(0, memory)
+    cpu.reg_write(UC_X86_REG_ESP, STACK)
+    cpu.reg_write(UC_X86_REG_ESI, quotient & MASK)
+    cpu.reg_write(UC_X86_REG_EBX, 0x37373737)
+    sprite = DS + 0x2710a0 + 5 * 44
+    frame = bytearray(range(0xc8))
+    for offset, fmt, value in (
+        (0x5c, '<i', left), (0x64, '<I', flags), (0x6c, '<I', sprite),
+        (0x94, '<i', height), (0x9c, '<i', tile_height),
+        (0xa8, '<i', width), (0xb0, '<i', y_offset),
+    ):
+        struct.pack_into(fmt, frame, offset, value)
+    cpu.mem_write(STACK, bytes(frame))
+    for address, fmt, value in (
+        (sprite + 8, '<i', z), (sprite + 0x15, '<B', repeat),
+        (DS + 0x286ad8, '<i', camera), (DS + 0x286ae4, '<i', horizon), (DS + 0x140b5, '<i', viewport),
+    ):
+        cpu.mem_write(address, struct.pack(fmt, value))
+
+    def stop_at_exit(emu, address, size, data):
+        emu.emu_stop()
+
+    for address in (0x4da7f, 0x50266):
+        cpu.hook_add(UC_HOOK_CODE, stop_at_exit, begin=address, end=address)
+    cpu.emu_start(0x4d971, 0, count=160)
+
+    z_projected = (signed(z - camera, 32) * quotient) >> 16
+    y_projected = (signed(repeat * y_offset, 32) * quotient) >> 14
+    top = signed(z_projected - y_projected + (horizon << 8) - height, 32)
+    if flags & 128:
+        top = signed(top + (height >> 1), 32)
+        if tile_height & 1:
+            top = signed(top + ((repeat * quotient) >> 15), 32)
+    bottom = signed(top + height - 1, 32)
+    right = signed(left + width - 1, 32)
+    for offset, value in ((0x50, bottom), (0x54, right), (0x58, top)):
+        struct.pack_into('<i', frame, offset, value)
+    stop = 0x50266
+    if (top | 255) < (bottom | 255):
+        first = max(0, (left >> 8) + 1)
+        last = min(viewport - 1, right >> 8)
+        struct.pack_into('<ii', frame, 0x48, last, first)
+        if first <= last:
+            stop = 0x4da7f
+            args = tuple(cpu.reg_read(reg) for reg in (
+                UC_X86_REG_EAX, UC_X86_REG_EBX, UC_X86_REG_EDX))
+            if args != (0, height & MASK, tile_height & MASK):
+                raise AssertionError(f'Wrong signed height divide input registers: {args!r}')
+    if cpu.mem_read(STACK, 0xc8) != frame:
+        raise AssertionError('Wrong projected endpoints, viewport clamps, or guarded frame bytes')
+    regs = tuple(cpu.reg_read(reg) for reg in (UC_X86_REG_EIP, UC_X86_REG_ESP, UC_X86_REG_ESI))
+    if regs != (stop, STACK, quotient & MASK):
+        raise AssertionError(f'Wrong vertical projection continuation: {regs!r}')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--exe', type=Path, required=True)
@@ -261,8 +320,24 @@ def main():
     )
     for case in projection_cases:
         check_sprite_projection(memory, *case)
-    result = json.dumps({'status': 'PASS', 'cases': len(cases) + len(material_cases) + len(projection_cases),
-                         'entry': len(cases), 'material': len(material_cases), 'projection': len(projection_cases)})
+    vertical_cases = (
+        (0, 512, 100, 0, 10, 1, 0, 512, 3, 256, 512, 320),
+        (128, 65536, 2048, 1024, 20, 255, -127, 1024, 13, -700, 3000, 7),
+        (128, -123456, -51, 47, -2, 41, 177, 4096, 64, 1793, 768, 20),
+        (0, 512, 0, 0, 10, 1, 0, 1, 3, 256, 512, 320),
+        (0, 1024, 0, 0, 10, 129, 55, 1024, 4, 2560, 512, 7),
+        (0, 512, 0, 0, 10, 1, 0, 512, 3, -4096, 512, 9),
+        (0, 262144, -2147483648, 1, 514, 255, -256, 1024, 32, 0, 513, 2),
+        (128, 16777216, 0, 0, 30, 15, 55, 2048, 17, 102, 671, 5),
+    )
+    for case in vertical_cases:
+        check_sprite_vertical(memory, *case)
+    result = json.dumps({
+        'status': 'PASS',
+        'cases': len(cases) + len(material_cases) + len(projection_cases) + len(vertical_cases),
+        'entry': len(cases), 'material': len(material_cases),
+        'projection': len(projection_cases), 'vertical': len(vertical_cases),
+    })
     args.output.write_text(result + '\n', encoding='utf-8')
     print(result)
 

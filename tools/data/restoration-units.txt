@@ -624,3 +624,4 @@ engine/masked_wall_tail mwtail
 engine/drawsprite_entry spentry
 engine/drawsprite_material spfull
 engine/drawsprite_projection spfinal
+engine/drawsprite_vertical spvfinal

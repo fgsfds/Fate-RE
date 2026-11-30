@@ -6446,6 +6446,100 @@ LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
 ), drawsprite_projection_records))
 
 
+LEAVES.update({
+    'drawsprite_vertical_z_camera_difference_': (0x72f71, 13),
+    'drawsprite_vertical_z_scale_': (0x72f7e, 2),
+    'drawsprite_vertical_z_delta_': (0x72f80, 2),
+    'drawsprite_vertical_projected_z_': (0x72f88, 2),
+    'drawsprite_vertical_y_repeat_inputs_': (0x72f8a, 6),
+    'drawsprite_vertical_y_offset_': (0x72f90, 7),
+    'drawsprite_vertical_y_repeat_': (0x72f97, 3),
+    'drawsprite_vertical_y_repeat_product_': (0x72f9a, 3),
+    'drawsprite_vertical_y_scale_': (0x72f9d, 2),
+    'drawsprite_vertical_top_': (0x72fa5, 36),
+    'drawsprite_vertical_center_top_': (0x72fcb, 21),
+    'drawsprite_vertical_odd_height_repeat_': (0x72fe2, 11),
+    'drawsprite_vertical_odd_height_scale_': (0x72fed, 2),
+    'drawsprite_vertical_odd_height_top_': (0x72ff5, 7),
+    'drawsprite_vertical_endpoints_': (0x72ffc, 45),
+    'drawsprite_vertical_first_and_last_columns_': (0x7302f, 41),
+    'drawsprite_vertical_last_visible_column_': (0x7305a, 7),
+    'drawsprite_vertical_column_range_': (0x73061, 8),
+    'drawsprite_vertical_height_divide_inputs_': (0x7306f, 16),
+})
+LEAF_CODE_SLICES.update({
+    'drawsprite_vertical_z_camera_difference_': ('vertical_z_product_', 16, 29, 40),
+    'drawsprite_vertical_z_scale_': ('vertical_z_product_', 8, 10, 40),
+    'drawsprite_vertical_z_delta_': ('vertical_z_product_', 29, 31, 40),
+    'drawsprite_vertical_projected_z_': ('z_in_ecx_', 0, 2, 3),
+    'drawsprite_vertical_y_repeat_inputs_': ('vertical_offset_factor_', 20, 26, 41),
+    'drawsprite_vertical_y_offset_': ('y_offset_in_ebp_', 16, 23, 28),
+    'drawsprite_vertical_y_repeat_': ('vertical_offset_factor_', 33, 36, 41),
+    'drawsprite_vertical_y_repeat_product_': ('multiply_vertical_repeat_', 0, 3, 4),
+    'drawsprite_vertical_y_scale_': ('vertical_quotient_', 0, 2, 3),
+    'drawsprite_vertical_top_': ('choose_top_', 20, 56, 72),
+    'drawsprite_vertical_center_top_': ('center_top_', 17, 38, 55),
+    'drawsprite_vertical_odd_height_repeat_': ('odd_height_repeat_', 13, 24, 29),
+    'drawsprite_vertical_odd_height_scale_': ('vertical_quotient_', 0, 2, 3),
+    'drawsprite_vertical_odd_height_top_': ('finish_center_top_', 9, 16, 18),
+    'drawsprite_vertical_endpoints_': ('projected_endpoints_', 31, 76, 84),
+    'drawsprite_vertical_first_and_last_columns_': ('clamp_columns_', 18, 59, 79),
+    'drawsprite_vertical_last_visible_column_': ('last_visible_column_', 9, 16, 24),
+    'drawsprite_vertical_column_range_': ('clamp_columns_', 66, 74, 79),
+    'drawsprite_vertical_height_divide_inputs_': ('prepare_height_divide_', 24, 40, 45),
+})
+DATA_OFFSETS.update({
+    '_view_z': 0x286ad8,
+    '_screen_horizon': 0x286ae4,
+    '_viewport_width': 0x140b5,
+})
+LEAF_CONTEXT_SHA256.update({
+    'vertical_z_product_': 'd4175d3bc66c6dadd6be07b6257d95fc136be1ea194616564d1f3df86d763ac2',
+    'vertical_offset_factor_': 'f3d4c0aad86b9c9c9d8a96a51e41e77f0c699a37ececbad61313b0d91ccf7307',
+    'choose_top_': '17546e415009e4666e235c2295fb033582c53c47efde150a9906f6e693400820',
+    'center_top_': '58cfe1e523323184659c9472a36ec2221be6a304e24309423ef3cb1bbec361b7',
+    'finish_center_top_': '200c74d2b8eb143423758507c4c79d804af4b552dfd7a7c9364847f50d587d82',
+    'clamp_columns_': '15445b12fd995d3ba1ebdffc62b066f3565f40609c5cda8f46ab9eec57c7777d',
+    'y_offset_in_ebp_': '006da3c9b3bcb89c5f601a61e5a857f200e036b6499cf99289ee4de21b24d1a5',
+    'multiply_vertical_repeat_': '74a5d234579981fb1487f9b9bd5d4c4ac989cc583ca4245cfc650db43ea0dc11',
+    'z_in_ecx_': '4dc3333a6f98661c75742ac632b43746a3f472e9459b55e3a9ce27936cfc7127',
+    'vertical_quotient_': '6267489afee44585439e98e113cdf5af84f10bb932fb9b863bfcb4030c6fb863',
+    'odd_height_repeat_': '1af935dd6b453b712549f0a47b664c4eaea97063f8753ba3ec4a9f027dd20cee',
+    'last_visible_column_': '6c4ff8aa335d73806bdd9edc86c314597aea82630c36302c1492f2e62219dc34',
+    'projected_endpoints_': '11504a2d64f9c7c8bb0d88ad5b952f778c22d95fc00cf38082d1bb4566076e83',
+    'prepare_height_divide_': '7c5b053d7025b26712af780a59809b5a5c0b9949b7400b79267517b99570bec9',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'vertical_z_product_': {22: ('_view_z', False, 0)},
+    'choose_top_': {23: ('_screen_horizon', False, 0)},
+    'clamp_columns_': {49: ('_viewport_width', False, 0)},
+})
+drawsprite_vertical_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 22, 4, 9, False, [1, 2], [2, 1], 0, '_view_z'],
+        [1, 104, 4, 9, False, [1, 2], [2, 2], 0, '_screen_horizon'],
+        [1, 275, 4, 9, False, [1, 2], [2, 3], 0, '_viewport_width'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'vertical_z_product_',
+    'vertical_offset_factor_',
+    'choose_top_',
+    'center_top_',
+    'finish_center_top_',
+    'clamp_columns_',
+    'y_offset_in_ebp_',
+    'multiply_vertical_repeat_',
+    'z_in_ecx_',
+    'vertical_quotient_',
+    'odd_height_repeat_',
+    'last_visible_column_',
+    'projected_endpoints_',
+    'prepare_height_divide_',
+), drawsprite_vertical_records))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

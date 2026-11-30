@@ -203,92 +203,37 @@ section .sprite_x_flip_branch align=1 vstart=0x4d965 follows=.sprite_x_offset_pr
 section .sprite_x_offset_exit align=1 vstart=0x4d96b follows=.sprite_x_flip_branch
     jmp short .branch_2a7
 
-section .sprite_raster align=1 vstart=0x4d971 follows=.sprite_x_offset_exit
-    mov eax, dword [esp + 0x6c]
-    mov edi, dword [globalposz]
-    mov eax, dword [eax + 8]
-    mov ebx, esi
-    sub eax, edi
+.branch_332 equ 0x4d9fc
+.branch_397 equ 0x4da61
+
+section .sprite_vertical_z_product align=1 vstart=0x4d982 follows=.sprite_x_offset_exit
     imul ebx
     shrd eax, edx, 0x10
-    mov ecx, eax
-    mov eax, dword [esp + 0x6c]
-    xor ebx, esi
-    mov ebp, dword [esp + 0xb0]
-    mov bl, byte [eax + 0x15]
-    imul ebx, ebp
-    mov eax, esi
+
+section .sprite_vertical_y_product align=1 vstart=0x4d99f follows=.sprite_vertical_z_product
     imul ebx
     shrd eax, edx, 0xe
-    sub ecx, eax
-    mov eax, dword [globalhoriz]
-    mov edx, dword [esp + 0x94]
-    shl eax, 8
-    sub eax, edx
-    mov dword [esp + 0x58], ecx
-    lea ebx, [ecx + eax]
-    mov al, byte [esp + 0x64]
-    mov dword [esp + 0x58], ebx
-    test al, 0x80
+
+section .sprite_vertical_center_branch align=1 vstart=0x4d9c9 follows=.sprite_vertical_y_product
     je short .branch_332
-    mov eax, edx
-    sar eax, 1
-    lea ecx, [ebx + eax]
-    mov ah, byte [esp + 0x9c]
-    mov dword [esp + 0x58], ecx
-    test ah, 1
+
+section .sprite_vertical_odd_height_branch align=1 vstart=0x4d9e0 follows=.sprite_vertical_center_branch
     je short .branch_332
-    mov eax, dword [esp + 0x6c]
-    xor ebx, ebx
-    mov al, byte [eax + 0x15]
-    mov bl, al
-    mov eax, esi
+
+section .sprite_vertical_center_product align=1 vstart=0x4d9ef follows=.sprite_vertical_odd_height_branch
     imul ebx
     shrd eax, edx, 0xf
-    lea edi, [ecx + eax]
-    mov dword [esp + 0x58], edi
 
-.branch_332:
-    mov eax, dword [esp + 0x5c]
-    add eax, dword [esp + 0xa8]
-    dec eax
-    mov edx, dword [esp + 0x94]
-    mov dword [esp + 0x54], eax
-    mov eax, dword [esp + 0x58]
-    add eax, edx
-    dec eax
-    mov edx, dword [esp + 0x58]
-    mov dword [esp + 0x50], eax
-    or dl, 0xff
-    or al, 0xff
-    cmp edx, eax
+section .sprite_vertical_row_branch align=1 vstart=0x4da29 follows=.sprite_vertical_center_product
     jge near .branch_2b9c
-    mov eax, dword [esp + 0x5c]
-    sar eax, 8
-    inc eax
-    mov dword [esp + 0x4c], eax
-    test eax, eax
-    jge short .branch_37b
-    xor ecx, ecx
-    mov dword [esp + 0x4c], ecx
 
-.branch_37b:
-    mov eax, dword [esp + 0x54]
-    sar eax, 8
-    mov edi, dword [xdimen]
-    mov dword [esp + 0x48], eax
-    cmp eax, edi
+section .sprite_vertical_right_branch align=1 vstart=0x4da58 follows=.sprite_vertical_row_branch
     jl short .branch_397
-    lea eax, [edi - 1]
-    mov dword [esp + 0x48], eax
 
-.branch_397:
-    mov eax, dword [esp + 0x4c]
-    cmp eax, dword [esp + 0x48]
+section .sprite_vertical_column_branch align=1 vstart=0x4da69 follows=.sprite_vertical_right_branch
     jg near .branch_2b9c
-    mov ebx, dword [esp + 0x94]
-    mov edx, dword [esp + 0x9c]
-    xor eax, eax
+
+section .sprite_raster align=1 vstart=0x4da7f follows=.sprite_vertical_column_branch
     idiv ebx
     mov eax, dword [esp + 0xa0]
     mov ax, word [eax + 0xc]

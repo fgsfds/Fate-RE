@@ -183,4 +183,4 @@ check_input_actions --exe {exe} --build {build} --asm {asm} --output {build}/inp
 check_input_fifo --exe {exe} --build {build} --asm {asm} --output {build}/input-fifo.json | inpsel inpcurs inpacts inpfifo inpclamp
 check_input_clamps --exe {exe} --build {build} --asm {asm} --output {build}/input-clamps.json | inpsel inpcurs inpacts inpfifo inpclamp
 check_masked_wall_material --exe {exe} --output {build}/masked-wall-material-behavior.json | mwmat mwdepth mwpick mwupper mwlower mwover mwends mwclip mwportal mwdraw mwvert mwserve mwboot mwtail
-check_drawsprite_entry --exe {exe} --output {build}/drawsprite-entry-behavior.json | spentry spfull spfinal
+check_drawsprite_entry --exe {exe} --output {build}/drawsprite-entry-behavior.json | spentry spfull spfinal spvfinal

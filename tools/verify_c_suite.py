@@ -1148,6 +1148,27 @@ OBJECT_NAMES.update(dict.fromkeys((
     'drawsprite_projection_subtract_offset_',
     'drawsprite_projection_add_offset_',
 ), 'spfinal'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawsprite_vertical_z_camera_difference_',
+    'drawsprite_vertical_z_scale_',
+    'drawsprite_vertical_z_delta_',
+    'drawsprite_vertical_projected_z_',
+    'drawsprite_vertical_y_repeat_inputs_',
+    'drawsprite_vertical_y_offset_',
+    'drawsprite_vertical_y_repeat_',
+    'drawsprite_vertical_y_repeat_product_',
+    'drawsprite_vertical_y_scale_',
+    'drawsprite_vertical_top_',
+    'drawsprite_vertical_center_top_',
+    'drawsprite_vertical_odd_height_repeat_',
+    'drawsprite_vertical_odd_height_scale_',
+    'drawsprite_vertical_odd_height_top_',
+    'drawsprite_vertical_endpoints_',
+    'drawsprite_vertical_first_and_last_columns_',
+    'drawsprite_vertical_last_visible_column_',
+    'drawsprite_vertical_column_range_',
+    'drawsprite_vertical_height_divide_inputs_',
+), 'spvfinal'))
 OBJECT_NAMES['drawmasks_projection_'] = 'drawproj'
 OBJECT_NAMES['level_encounter_exit_'] = 'encexit'
 OBJECT_NAMES.update(dict.fromkeys(('encounter_entry_save_', 'encounter_initialize_',
