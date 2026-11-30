@@ -678,3 +678,5 @@ engine/wallscan_clip owclip
 engine/wallscan_raster owraster
 engine/wallscan_group owgroup
 engine/wallscan_remainder owrem
+engine/drawalls_entry bunchent
+engine/drawalls_plane_select bunchsel

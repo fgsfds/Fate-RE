@@ -227,3 +227,5 @@ check_wallscan_setup --exe {exe} --output {build}/wallscan-setup-behavior.json |
 check_wallscan_clip_raster --exe {exe} --output {build}/wallscan-clip-raster-behavior.json | mwcolclp mwcolmat mwcolras mwgpband mwgpbd mwgpclip mwgpshd mwgptx mwrem owclip owraster spdsp
 check_wallscan_group --exe {exe} --output {build}/wallscan-group-behavior.json | mwcolclp mwcolmat mwgpband mwgpbd mwgpclip mwgptx mwrem owclip owgroup
 check_wallscan_return --exe {exe} --output {build}/wallscan-return-behavior.json | mwcolras mwgpshd mwrem mwsetup owrem
+check_drawalls_entry --exe {exe} --output {build}/drawalls_entry-behavior.json | bunchent
+check_drawalls_plane_select --exe {exe} --output {build}/drawalls_plane_select-behavior.json | bunchsel

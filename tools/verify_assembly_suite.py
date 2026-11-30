@@ -195,6 +195,21 @@ HITSCAN_POINTERS = {
     0xdb9: 0x26d3a0, 0xdd1: 0x26d3a0, 0xe0f: 0x2b00a0, 0xe1f: 0x272020,
     0xe34: 0x274020, 0xe6e: 0x2b00a0, 0x1077: 0x279ca0,
 }
+DRAWALLS_PARTS = (
+    ('drawalls_asm_45610', 0x45610, 10),
+    ('drawalls_asm_4565f', 0x4565f, 2),
+    ('drawalls_asm_456b2', 0x456b2, 2),
+    ('drawalls_asm_456c2', 0x456c2, 6),
+    ('drawalls_asm_456da', 0x456da, 2),
+    ('drawalls_asm_45704', 0x45704, 5),
+    ('drawalls_asm_45716', 0x45716, 2),
+    ('drawalls_asm_4573e', 0x4573e, 1454),
+    ('drawalls_asm_45cfa', 0x45cfa, 6),
+    ('drawalls_asm_45d12', 0x45d12, 2),
+    ('drawalls_asm_45d3f', 0x45d3f, 5),
+    ('drawalls_asm_45d51', 0x45d51, 2),
+    ('drawalls_asm_45d79', 0x45d79, 6053),
+)
 DRAWALLS_POINTERS = {
     0x00e: 0x257560, 0x01a: 0x25bde0, 0x02a: 0x2fc3a0, 0x056: 0x223e60,
     0x070: 0x21f360, 0x090: 0x258560, 0x0d4: 0x259560, 0x0dd: 0x257560,
@@ -2802,7 +2817,10 @@ ROUTINES = [
        {site + 0x48586 - address: target for site, target in WALLSCAN_POINTERS.items()
         if address <= site + 0x48586 < address + size})
       for name, address, size in WALLSCAN_PARTS),
-    ('drawalls_', 'engine/drawalls.asm', 'drawalls.bin', 0x45610, 7950, DRAWALLS_POINTERS),
+    *((name, 'engine/drawalls.asm', 'drawalls.bin', address, size,
+       {site + 0x45610 - address: target for site, target in DRAWALLS_POINTERS.items()
+        if address <= site + 0x45610 < address + size})
+      for name, address, size in DRAWALLS_PARTS),
     ('initialize_video_mode_', 'engine/initialize_video_mode.asm', 'initialize_video_mode.bin', 0x4a480, 883,
      {8: 0x940ba, 28: 0x25b560, 33: 0x81a53, 38: 0x25b560, 78: 0x81a31, 99: 0x306b24, 122: 0x306b24,
       137: 0x307e90, 143: 0x306b38, 156: 0x3091db, 162: 0x306b50, 183: 0x307e8c, 188: 0x307e90,
@@ -3732,7 +3750,7 @@ GROUP_SLICES = {
                 'thline_': (0, 290), 'thlineskipmodify_': (80, 290)}
 
 # The renderers pack their NASM sections in part order.
-for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS):
+for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS, DRAWALLS_PARTS):
     _group_size = sum(size for _, _, size in _parts)
     _group_offset = 0
     for _name, _, _size in _parts:
@@ -4210,7 +4228,9 @@ DATA_POINTER_SITES = {
                       **{name: tuple(site + 0x48586 - address for site in WALLSCAN_POINTERS
                                      if address <= site + 0x48586 < address + size)
                          for name, address, size in WALLSCAN_PARTS},
-                      'drawalls_': DRAWALLS_POINTERS.keys(),
+                      **{name: tuple(site + 0x45610 - address for site in DRAWALLS_POINTERS
+                                      if address <= site + 0x45610 < address + size)
+                         for name, address, size in DRAWALLS_PARTS},
                       'hitscan_': HITSCAN_POINTERS.keys(),
                       'neartag_': NEARTAG_POINTERS.keys(),
                       'getzrange_': GETZRANGE_POINTERS.keys(),

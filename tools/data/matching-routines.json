@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3401,
-  "unique_code_bytes": 218508,
-  "le_pointers": 12318,
+  "routines": 3442,
+  "unique_code_bytes": 218907,
+  "le_pointers": 12340,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -8778,6 +8778,416 @@
       "loaded_address": "0x45576",
       "bytes": 154,
       "le_pointers": 12
+    },
+    {
+      "symbol": "drawalls_initialize_bunch_scan_",
+      "object": "bunchent.obj",
+      "object_sha256": "8631b32b96eab4a14fafb3929602d711bbe144dacf75c35a4c6cd36b9bd0d82f",
+      "sha256": "6b483e94ad5c912238c2f01100989ed22d895181803b5516467d94c164941c21",
+      "raw_offset": "0x6ac1a",
+      "loaded_address": "0x4561a",
+      "bytes": 24,
+      "le_pointers": 2
+    },
+    {
+      "symbol": "drawalls_bunch_sector_pointer_",
+      "object": "bunchent.obj",
+      "object_sha256": "8631b32b96eab4a14fafb3929602d711bbe144dacf75c35a4c6cd36b9bd0d82f",
+      "sha256": "55dc0c61bb2566e005ff8f68862a0804a4d5a6a5309b8e8903a5ebeb14e6629b",
+      "raw_offset": "0x6ac32",
+      "loaded_address": "0x45632",
+      "bytes": 17,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "drawalls_initialize_plane_state_",
+      "object": "bunchent.obj",
+      "object_sha256": "8631b32b96eab4a14fafb3929602d711bbe144dacf75c35a4c6cd36b9bd0d82f",
+      "sha256": "423512db6f9d9e8f690243fd8261e6e298c2ac7d3c4f89a8febd96ae6a775f73",
+      "raw_offset": "0x6ac43",
+      "loaded_address": "0x45643",
+      "bytes": 28,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawalls_project_ceiling_sector_",
+      "object": "bunchent.obj",
+      "object_sha256": "8631b32b96eab4a14fafb3929602d711bbe144dacf75c35a4c6cd36b9bd0d82f",
+      "sha256": "475bf60fd3619dba21ffc1989bb36ccac76b6d521a30d0887f7c6390b4ef1672",
+      "raw_offset": "0x6ac61",
+      "loaded_address": "0x45661",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawalls_project_ceiling_target_",
+      "object": "bunchent.obj",
+      "object_sha256": "8631b32b96eab4a14fafb3929602d711bbe144dacf75c35a4c6cd36b9bd0d82f",
+      "sha256": "d8ef4c643f19e0913db61d49c9acc7034bf0b5094baf940c52419e7cca8c5cbd",
+      "raw_offset": "0x6ac65",
+      "loaded_address": "0x45665",
+      "bytes": 5,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "drawalls_project_ceiling_direction_",
+      "object": "bunchent.obj",
+      "object_sha256": "8631b32b96eab4a14fafb3929602d711bbe144dacf75c35a4c6cd36b9bd0d82f",
+      "sha256": "07da0b176e80afd9779a094eb848879d2a9616427d8b594a261bcad1c56bb18d",
+      "raw_offset": "0x6ac6a",
+      "loaded_address": "0x4566a",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawalls_project_ceiling_call_",
+      "object": "bunchent.obj",
+      "object_sha256": "8631b32b96eab4a14fafb3929602d711bbe144dacf75c35a4c6cd36b9bd0d82f",
+      "sha256": "0539a27e1b58a0410e8f3817f3cd5bdbbbce996978da35e16f2bc690cc679daf",
+      "raw_offset": "0x6ac6c",
+      "loaded_address": "0x4566c",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawalls_project_floor_inputs_",
+      "object": "bunchent.obj",
+      "object_sha256": "8631b32b96eab4a14fafb3929602d711bbe144dacf75c35a4c6cd36b9bd0d82f",
+      "sha256": "45cc9e4a83ebe04e341bceb3106173352858a728dc3cd92df63d8922d1d1a24f",
+      "raw_offset": "0x6ac71",
+      "loaded_address": "0x45671",
+      "bytes": 28,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "drawalls_project_floor_call_",
+      "object": "bunchent.obj",
+      "object_sha256": "8631b32b96eab4a14fafb3929602d711bbe144dacf75c35a4c6cd36b9bd0d82f",
+      "sha256": "391843dff2dffa1a54c1903b4a26f23f1879ca10a357b846ae514a2575350036",
+      "raw_offset": "0x6ac8d",
+      "loaded_address": "0x4568d",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawalls_fold_floor_mask_",
+      "object": "bunchent.obj",
+      "object_sha256": "8631b32b96eab4a14fafb3929602d711bbe144dacf75c35a4c6cd36b9bd0d82f",
+      "sha256": "86e425d6388a769d813c9b7874af9e3d6c3b29e717baf03df1338edf112d29f1",
+      "raw_offset": "0x6ac92",
+      "loaded_address": "0x45692",
+      "bytes": 26,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "drawalls_test_next_plane_scan_",
+      "object": "bunchent.obj",
+      "object_sha256": "8631b32b96eab4a14fafb3929602d711bbe144dacf75c35a4c6cd36b9bd0d82f",
+      "sha256": "69a25dcf8c85665efeab5d95309280a1531f333b34719b51faf3b886368bcc42",
+      "raw_offset": "0x6acac",
+      "loaded_address": "0x456ac",
+      "bytes": 6,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawalls_test_ceiling_clipped_",
+      "object": "bunchent.obj",
+      "object_sha256": "8631b32b96eab4a14fafb3929602d711bbe144dacf75c35a4c6cd36b9bd0d82f",
+      "sha256": "dd353e64f198b05d3d34e7354c21a387ac31969f29a73b5957ed82c67f9099d6",
+      "raw_offset": "0x6acb4",
+      "loaded_address": "0x456b4",
+      "bytes": 14,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawalls_choose_ceiling_kind_",
+      "object": "bunchsel.obj",
+      "object_sha256": "4a1d6bfbcb891e31671b674960a8d85489df1f2db34c10ff181f9ab289f945d5",
+      "sha256": "eb1e31b11d46f1395197ca0ca4f814b7908836b542027d667364055d5b102faf",
+      "raw_offset": "0x6acc8",
+      "loaded_address": "0x456c8",
+      "bytes": 18,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawalls_slope_ceiling_sector_",
+      "object": "bunchsel.obj",
+      "object_sha256": "4a1d6bfbcb891e31671b674960a8d85489df1f2db34c10ff181f9ab289f945d5",
+      "sha256": "0047f59d71a440046aa5583344ed74080770d89ab58dc8274fd7f3de26eecb42",
+      "raw_offset": "0x6acdc",
+      "loaded_address": "0x456dc",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawalls_slope_ceiling_last_scan_",
+      "object": "bunchsel.obj",
+      "object_sha256": "4a1d6bfbcb891e31671b674960a8d85489df1f2db34c10ff181f9ab289f945d5",
+      "sha256": "c7eb70c91e4628c082dd432e0ea45630fee42ed57719846c949e8ae3fcd7b439",
+      "raw_offset": "0x6ace1",
+      "loaded_address": "0x456e1",
+      "bytes": 7,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "drawalls_ceiling_direction_",
+      "object": "bunchsel.obj",
+      "object_sha256": "4a1d6bfbcb891e31671b674960a8d85489df1f2db34c10ff181f9ab289f945d5",
+      "sha256": "07da0b176e80afd9779a094eb848879d2a9616427d8b594a261bcad1c56bb18d",
+      "raw_offset": "0x6ace8",
+      "loaded_address": "0x456e8",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawalls_slope_ceiling_first_scan_",
+      "object": "bunchsel.obj",
+      "object_sha256": "4a1d6bfbcb891e31671b674960a8d85489df1f2db34c10ff181f9ab289f945d5",
+      "sha256": "a5293815214ebab86f3da07c1ea23148aa4f5b9470a71661a00543fa43d8f408",
+      "raw_offset": "0x6acea",
+      "loaded_address": "0x456ea",
+      "bytes": 7,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "drawalls_slope_ceiling_horizontal_bounds_",
+      "object": "bunchsel.obj",
+      "object_sha256": "4a1d6bfbcb891e31671b674960a8d85489df1f2db34c10ff181f9ab289f945d5",
+      "sha256": "025ff4ddf1ea94cd44fef53189268c355f336a481c82d4c1a325349ed232e5bf",
+      "raw_offset": "0x6acf1",
+      "loaded_address": "0x456f1",
+      "bytes": 14,
+      "le_pointers": 2
+    },
+    {
+      "symbol": "drawalls_slope_ceiling_call_",
+      "object": "bunchsel.obj",
+      "object_sha256": "4a1d6bfbcb891e31671b674960a8d85489df1f2db34c10ff181f9ab289f945d5",
+      "sha256": "8edfab7aa467a380e9280463d0719f37511e9c2c9ff0adc8f38c0aa87b3a6e9d",
+      "raw_offset": "0x6acff",
+      "loaded_address": "0x456ff",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawalls_ceiling_planarity_",
+      "object": "bunchsel.obj",
+      "object_sha256": "4a1d6bfbcb891e31671b674960a8d85489df1f2db34c10ff181f9ab289f945d5",
+      "sha256": "dcb7b499efe8d79aff74467957e2346af4fbb2786d957d874d4f7f4c66855744",
+      "raw_offset": "0x6ad09",
+      "loaded_address": "0x45709",
+      "bytes": 13,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawalls_flat_ceiling_sector_",
+      "object": "bunchsel.obj",
+      "object_sha256": "4a1d6bfbcb891e31671b674960a8d85489df1f2db34c10ff181f9ab289f945d5",
+      "sha256": "0047f59d71a440046aa5583344ed74080770d89ab58dc8274fd7f3de26eecb42",
+      "raw_offset": "0x6ad18",
+      "loaded_address": "0x45718",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawalls_flat_ceiling_last_scan_",
+      "object": "bunchsel.obj",
+      "object_sha256": "4a1d6bfbcb891e31671b674960a8d85489df1f2db34c10ff181f9ab289f945d5",
+      "sha256": "c7eb70c91e4628c082dd432e0ea45630fee42ed57719846c949e8ae3fcd7b439",
+      "raw_offset": "0x6ad1d",
+      "loaded_address": "0x4571d",
+      "bytes": 7,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "drawalls_flat_ceiling_first_scan_",
+      "object": "bunchsel.obj",
+      "object_sha256": "4a1d6bfbcb891e31671b674960a8d85489df1f2db34c10ff181f9ab289f945d5",
+      "sha256": "a5293815214ebab86f3da07c1ea23148aa4f5b9470a71661a00543fa43d8f408",
+      "raw_offset": "0x6ad24",
+      "loaded_address": "0x45724",
+      "bytes": 7,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "drawalls_flat_ceiling_horizontal_bounds_",
+      "object": "bunchsel.obj",
+      "object_sha256": "4a1d6bfbcb891e31671b674960a8d85489df1f2db34c10ff181f9ab289f945d5",
+      "sha256": "025ff4ddf1ea94cd44fef53189268c355f336a481c82d4c1a325349ed232e5bf",
+      "raw_offset": "0x6ad2b",
+      "loaded_address": "0x4572b",
+      "bytes": 14,
+      "le_pointers": 2
+    },
+    {
+      "symbol": "drawalls_flat_ceiling_call_",
+      "object": "bunchsel.obj",
+      "object_sha256": "4a1d6bfbcb891e31671b674960a8d85489df1f2db34c10ff181f9ab289f945d5",
+      "sha256": "448a00669965d44d40b784ccfa2cada6d6d7e8af5bedb92d95e2315ce733d147",
+      "raw_offset": "0x6ad39",
+      "loaded_address": "0x45739",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawalls_floor_clip_mask_",
+      "object": "bunchsel.obj",
+      "object_sha256": "4a1d6bfbcb891e31671b674960a8d85489df1f2db34c10ff181f9ab289f945d5",
+      "sha256": "3684e5f994b4e143d3a9e47a3f56ffda51d1e6dc5d3805d53ce248850f2444a8",
+      "raw_offset": "0x6b2ec",
+      "loaded_address": "0x45cec",
+      "bytes": 14,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawalls_read_floor_kind_",
+      "object": "bunchsel.obj",
+      "object_sha256": "4a1d6bfbcb891e31671b674960a8d85489df1f2db34c10ff181f9ab289f945d5",
+      "sha256": "a1e7d643a406c1bba2e8ac36cb4076b13d4caced1049ba3800841eca7f24bf01",
+      "raw_offset": "0x6b300",
+      "loaded_address": "0x45d00",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawalls_choose_floor_kind_",
+      "object": "bunchsel.obj",
+      "object_sha256": "4a1d6bfbcb891e31671b674960a8d85489df1f2db34c10ff181f9ab289f945d5",
+      "sha256": "fc7570380f07457b4cb06e9218890bc8da6a0b439aad872360fd912164b50083",
+      "raw_offset": "0x6b304",
+      "loaded_address": "0x45d04",
+      "bytes": 14,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawalls_slope_floor_sector_",
+      "object": "bunchsel.obj",
+      "object_sha256": "4a1d6bfbcb891e31671b674960a8d85489df1f2db34c10ff181f9ab289f945d5",
+      "sha256": "0047f59d71a440046aa5583344ed74080770d89ab58dc8274fd7f3de26eecb42",
+      "raw_offset": "0x6b314",
+      "loaded_address": "0x45d14",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawalls_floor_direction_",
+      "object": "bunchsel.obj",
+      "object_sha256": "4a1d6bfbcb891e31671b674960a8d85489df1f2db34c10ff181f9ab289f945d5",
+      "sha256": "08bc125513338de3457d890ff8a3e73333341ff267b2380a5615ed160af1ca1d",
+      "raw_offset": "0x6b319",
+      "loaded_address": "0x45d19",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawalls_slope_floor_last_scan_",
+      "object": "bunchsel.obj",
+      "object_sha256": "4a1d6bfbcb891e31671b674960a8d85489df1f2db34c10ff181f9ab289f945d5",
+      "sha256": "c7eb70c91e4628c082dd432e0ea45630fee42ed57719846c949e8ae3fcd7b439",
+      "raw_offset": "0x6b31e",
+      "loaded_address": "0x45d1e",
+      "bytes": 7,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "drawalls_slope_floor_first_scan_",
+      "object": "bunchsel.obj",
+      "object_sha256": "4a1d6bfbcb891e31671b674960a8d85489df1f2db34c10ff181f9ab289f945d5",
+      "sha256": "a5293815214ebab86f3da07c1ea23148aa4f5b9470a71661a00543fa43d8f408",
+      "raw_offset": "0x6b325",
+      "loaded_address": "0x45d25",
+      "bytes": 7,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "drawalls_slope_floor_horizontal_bounds_",
+      "object": "bunchsel.obj",
+      "object_sha256": "4a1d6bfbcb891e31671b674960a8d85489df1f2db34c10ff181f9ab289f945d5",
+      "sha256": "025ff4ddf1ea94cd44fef53189268c355f336a481c82d4c1a325349ed232e5bf",
+      "raw_offset": "0x6b32c",
+      "loaded_address": "0x45d2c",
+      "bytes": 14,
+      "le_pointers": 2
+    },
+    {
+      "symbol": "drawalls_slope_floor_call_",
+      "object": "bunchsel.obj",
+      "object_sha256": "4a1d6bfbcb891e31671b674960a8d85489df1f2db34c10ff181f9ab289f945d5",
+      "sha256": "acc4158d477497e1d7b79e9d70571c31d1dfe9fb3106197516a328c2bd991e8e",
+      "raw_offset": "0x6b33a",
+      "loaded_address": "0x45d3a",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawalls_read_floor_planarity_",
+      "object": "bunchsel.obj",
+      "object_sha256": "4a1d6bfbcb891e31671b674960a8d85489df1f2db34c10ff181f9ab289f945d5",
+      "sha256": "8b1f3523a2aa7f31a97da3ed5d9bcc551ba8cc4493969b605acc1b18ce2839c4",
+      "raw_offset": "0x6b344",
+      "loaded_address": "0x45d44",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawalls_floor_planarity_",
+      "object": "bunchsel.obj",
+      "object_sha256": "4a1d6bfbcb891e31671b674960a8d85489df1f2db34c10ff181f9ab289f945d5",
+      "sha256": "2f3662c27054252c7efbf514aef8d655b06b757fd718b6d3fdeeb80ad11dc368",
+      "raw_offset": "0x6b348",
+      "loaded_address": "0x45d48",
+      "bytes": 9,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawalls_flat_floor_sector_",
+      "object": "bunchsel.obj",
+      "object_sha256": "4a1d6bfbcb891e31671b674960a8d85489df1f2db34c10ff181f9ab289f945d5",
+      "sha256": "0047f59d71a440046aa5583344ed74080770d89ab58dc8274fd7f3de26eecb42",
+      "raw_offset": "0x6b353",
+      "loaded_address": "0x45d53",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawalls_flat_floor_last_scan_",
+      "object": "bunchsel.obj",
+      "object_sha256": "4a1d6bfbcb891e31671b674960a8d85489df1f2db34c10ff181f9ab289f945d5",
+      "sha256": "c7eb70c91e4628c082dd432e0ea45630fee42ed57719846c949e8ae3fcd7b439",
+      "raw_offset": "0x6b358",
+      "loaded_address": "0x45d58",
+      "bytes": 7,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "drawalls_flat_floor_first_scan_",
+      "object": "bunchsel.obj",
+      "object_sha256": "4a1d6bfbcb891e31671b674960a8d85489df1f2db34c10ff181f9ab289f945d5",
+      "sha256": "a5293815214ebab86f3da07c1ea23148aa4f5b9470a71661a00543fa43d8f408",
+      "raw_offset": "0x6b35f",
+      "loaded_address": "0x45d5f",
+      "bytes": 7,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "drawalls_flat_floor_horizontal_bounds_",
+      "object": "bunchsel.obj",
+      "object_sha256": "4a1d6bfbcb891e31671b674960a8d85489df1f2db34c10ff181f9ab289f945d5",
+      "sha256": "025ff4ddf1ea94cd44fef53189268c355f336a481c82d4c1a325349ed232e5bf",
+      "raw_offset": "0x6b366",
+      "loaded_address": "0x45d66",
+      "bytes": 14,
+      "le_pointers": 2
+    },
+    {
+      "symbol": "drawalls_flat_floor_call_",
+      "object": "bunchsel.obj",
+      "object_sha256": "4a1d6bfbcb891e31671b674960a8d85489df1f2db34c10ff181f9ab289f945d5",
+      "sha256": "569e48184bbbf0f940bc68df7c718ce5af8d25ab7caef4d226b813b29e8210fe",
+      "raw_offset": "0x6b374",
+      "loaded_address": "0x45d74",
+      "bytes": 5,
+      "le_pointers": 0
     },
     {
       "symbol": "prepwall_",
