@@ -295,3 +295,4 @@ check_automap_floor_transform --exe {exe} --output {build}/automap-floor-transfo
 check_automap_raster --exe {exe} --output {build}/automap-raster-behavior.json | maprast grougeom owclip
 check_automap_sprites --exe {exe} --output {build}/automap-sprites-behavior.json | mapspr
 check_automap_corners --exe {exe} --output {build}/automap-corners-behavior.json | mapcorn
+check_automap_sprite_material --exe {exe} --output {build}/automap-sprite-material-behavior.json | mapspmat mapsect

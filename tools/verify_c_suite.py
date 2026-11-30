@@ -11,6 +11,7 @@ from compare_exe import TARGET_SHA256
 from le_fixups import read_le_fixups
 from match_objects import read_object
 from verify_c_leaf import (LEAVES, EMPTY_GAME_HOOKS, DISABLED_MENU_HOOKS, DATA_OFFSETS,
+                           AUTOMAP_SPRITE_MATERIAL_REUSED_LEAVES,
                            AUTOMAP_REUSED_LEAVES,
                            CODE_OFFSETS, FUNCTION_ADDRESSES,
                            SPRITE_PATH_BOARDS, WALLSCAN_SHARED_C, WALLSCAN_SHARED_C_SUBSLICES,
@@ -4445,6 +4446,29 @@ OBJECT_NAMES.update(dict.fromkeys((
     'automap_corner_5aa33_',
     'automap_corner_5aa35_',
 ), 'mapcorn'))
+OBJECT_NAMES.update({name: OBJECT_NAMES[source] for name, source in AUTOMAP_SPRITE_MATERIAL_REUSED_LEAVES.items()})
+OBJECT_NAMES.update(dict.fromkeys((
+    'automap_sprite_material_5ad39_',
+    'automap_sprite_material_5ad54_',
+    'automap_sprite_material_5ad70_',
+    'automap_sprite_material_5ad86_',
+    'automap_sprite_material_5adc2_',
+    'automap_sprite_material_5adda_',
+    'automap_sprite_material_5ade8_',
+    'automap_sprite_material_5adf2_',
+    'automap_sprite_material_5ae1b_',
+    'automap_sprite_material_5ae53_',
+    'automap_sprite_material_5ae5c_',
+    'automap_sprite_material_5ae63_',
+    'automap_sprite_material_5ae6c_',
+    'automap_sprite_material_5ae89_',
+    'automap_sprite_material_5ae8d_',
+    'automap_sprite_material_5ae87_',
+    'automap_sprite_material_5aeac_',
+    'automap_sprite_material_5aeb0_',
+    'automap_sprite_material_5aeb2_',
+    'automap_sprite_material_5aefa_',
+), 'mapspmat'))
 OBJECT_NAMES.update(dict.fromkeys((
     'neartag_sprite_scan_high_tag_mode_',
     'neartag_sprite_scan_high_tag_mode_zero_extend_',
