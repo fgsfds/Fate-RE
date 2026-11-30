@@ -645,3 +645,4 @@ engine/drawsprite_wall_vertical spwvert
 engine/drawsprite_wall_bands spwband
 engine/drawsprite_wall_occlude spwoccl
 engine/drawsprite_wall_cross spwcross
+engine/drawsprite_wall_rows spwrows

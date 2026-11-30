@@ -1600,6 +1600,57 @@ OBJECT_NAMES.update(dict.fromkeys((
     'drawsprite_wall_cross_near_intersection_sentinel_',
     'drawsprite_wall_cross_far_intersection_sentinel_',
 ), 'spwcross'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawsprite_wall_rows_check_visible_',
+    'drawsprite_wall_rows_clamp_first_',
+    'drawsprite_wall_rows_clamp_last_',
+    'drawsprite_wall_rows_load_clip_mode_',
+    'drawsprite_wall_rows_load_mode_index_',
+    'drawsprite_wall_rows_scale_mode_index_',
+    'drawsprite_wall_rows_compare_solid_bounds_',
+    'drawsprite_wall_rows_check_left_edge_',
+    'drawsprite_wall_rows_check_right_edge_',
+    'drawsprite_wall_rows_prepare_solid_fill_',
+    'drawsprite_wall_rows_count_at_least_four_',
+    'drawsprite_wall_rows_test_short_byte_tail_',
+    'drawsprite_wall_rows_short_word_count_',
+    'drawsprite_wall_rows_consume_byte_',
+    'drawsprite_wall_rows_consume_word_',
+    'drawsprite_wall_rows_save_fill_tail_',
+    'drawsprite_wall_rows_dword_count_',
+    'drawsprite_wall_rows_test_word_tail_',
+    'drawsprite_wall_rows_test_byte_tail_',
+    'drawsprite_wall_rows_upper_table_offset_',
+    'drawsprite_wall_rows_upper_clip_first_',
+    'drawsprite_wall_rows_upper_row_base_',
+    'drawsprite_wall_rows_lower_table_offset_',
+    'drawsprite_wall_rows_lower_clip_first_',
+    'drawsprite_wall_rows_stage_lower_row_base_',
+    'drawsprite_wall_rows_lower_row_base_',
+    'drawsprite_wall_rows_load_lower_clip_last_',
+    'drawsprite_wall_rows_next_lower_clip_column_',
+), 'spwrows'))
+OBJECT_NAMES['drawsprite_wall_rows_reused_mode_below_upper_'] = 'spdsp'
+OBJECT_NAMES['drawsprite_wall_rows_reused_mode_is_upper_'] = 'spdsp'
+OBJECT_NAMES['drawsprite_wall_rows_reused_clip_dispatch_lower_type_'] = 'spdsp'
+OBJECT_NAMES['drawsprite_wall_rows_reused_clip_dispatch_solid_type_'] = 'spdsp'
+OBJECT_NAMES['drawsprite_wall_rows_reused_clip_dispatch_fill_setup_'] = 'spdsp'
+OBJECT_NAMES['drawsprite_wall_rows_reused_occlusion_rows_upper_first_'] = 'spapply'
+OBJECT_NAMES['drawsprite_wall_rows_reused_occlusion_rows_upper_offsets_'] = 'spapply'
+OBJECT_NAMES['drawsprite_wall_rows_reused_occlusion_rows_upper_read_'] = 'spapply'
+OBJECT_NAMES['drawsprite_wall_rows_reused_occlusion_rows_upper_cmp_'] = 'spapply'
+OBJECT_NAMES['drawsprite_wall_rows_reused_occlusion_rows_upper_write_'] = 'spapply'
+OBJECT_NAMES['drawsprite_wall_rows_reused_occlusion_rows_upper_next_'] = 'spapply'
+OBJECT_NAMES['drawsprite_wall_rows_reused_occlusion_rows_upper_continue_'] = 'spapply'
+OBJECT_NAMES['drawsprite_wall_rows_reused_occlusion_rows_lower_first_'] = 'spapply'
+OBJECT_NAMES['drawsprite_wall_rows_reused_occlusion_rows_lower_offsets_'] = 'spapply'
+OBJECT_NAMES['drawsprite_wall_rows_reused_occlusion_rows_lower_read_'] = 'spapply'
+OBJECT_NAMES['drawsprite_wall_rows_reused_occlusion_rows_lower_cmp_'] = 'spapply'
+OBJECT_NAMES['drawsprite_wall_rows_reused_occlusion_rows_lower_write_'] = 'spapply'
+OBJECT_NAMES['drawsprite_wall_rows_reused_occlusion_rows_lower_next_'] = 'spapply'
+OBJECT_NAMES['drawsprite_wall_rows_reused_occlusion_rows_next_record_'] = 'spapply'
+OBJECT_NAMES['drawsprite_wall_rows_reused_load_record_index_'] = 'spwoccl'
+OBJECT_NAMES['drawsprite_wall_rows_reused_scale_record_index_'] = 'spwoccl'
 OBJECT_NAMES['drawsprite_wall_vertical_reused_y_scale_center_flag_'] = 'spyscale'
 OBJECT_NAMES['drawsprite_wall_vertical_reused_y_scale_test_center_flag_'] = 'spyscale'
 OBJECT_NAMES['drawsprite_wall_vertical_reused_y_scale_center_offset_'] = 'spyscale'

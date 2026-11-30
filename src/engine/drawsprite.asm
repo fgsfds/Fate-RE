@@ -945,152 +945,104 @@ section .sprite_cross_first_join align=1 vstart=0x4ed2a follows=.sprite_cross_fi
 section .sprite_cross_projection_join align=1 vstart=0x4ed3b follows=.sprite_cross_first_join
     jmp short .branch_1678
 
-section .sprite_raster align=1 vstart=0x4ed42 follows=.sprite_cross_projection_join
-.branch_1678:
-    test ebp, ebp
+.branch_1678 equ 0x4ed42
+.branch_1692 equ 0x4ed5c
+.branch_16a4 equ 0x4ed6e
+.branch_16d7 equ 0x4eda1
+.branch_1703 equ 0x4edcd
+.branch_1728 equ 0x4edf2
+.branch_172f equ 0x4edf9
+.branch_1739 equ 0x4ee03
+.branch_1746 equ 0x4ee10
+.branch_1754 equ 0x4ee1e
+.branch_175a equ 0x4ee24
+.branch_175f equ 0x4ee29
+.branch_1776 equ 0x4ee40
+.branch_1796 equ 0x4ee60
+.branch_1797 equ 0x4ee61
+.branch_179f equ 0x4ee69
+.branch_17ba equ 0x4ee84
+.branch_17da equ 0x4eea4
+.branch_17db equ 0x4eea5
+.branch_17df equ 0x4eea9
+
+section .sprite_rows_visibility_gate align=1 vstart=0x4ed44 follows=.sprite_cross_projection_join
     jge near .branch_17df
-    mov eax, dword [esp + 0x44]
-    mov ecx, dword [engine_1c715c]
-    cmp eax, ecx
-    jge short .branch_1692
-    mov dword [esp + 0x44], ecx
 
-.branch_1692:
-    mov eax, dword [esp + 0x40]
-    mov esi, dword [engine_1c515c]
-    cmp eax, esi
-    jle short .branch_16a4
-    mov dword [esp + 0x40], esi
-
-.branch_16a4:
-    mov edx, dword [esp + 0x3c]
-    mov dl, byte [edx + engine_1db5e0]
-    cmp dl, 1
+section .sprite_rows_mode_zero align=1 vstart=0x4ed7b follows=.sprite_rows_visibility_gate
     jb short .branch_16d7
-    mov eax, dword [esp + 0x38]
-    mov ebp, dword [esp + 0x3c]
-    shl eax, 2
-    add ebp, ebp
-    cmp dl, 1
+
+section .sprite_rows_mode_upper align=1 vstart=0x4ed8d follows=.sprite_rows_mode_zero
     jbe near .branch_175f
-    cmp dl, 2
+
+section .sprite_rows_mode_lower align=1 vstart=0x4ed96 follows=.sprite_rows_mode_upper
     je near .branch_179f
     jmp near .branch_17df
 
-.branch_16d7:
-    test dl, dl
+section .sprite_rows_solid_gate align=1 vstart=0x4eda3 follows=.sprite_rows_mode_lower
     jne near .branch_17df
-    mov eax, dword [esp + 0x44]
-    mov edx, dword [esp + 0x40]
-    cmp eax, edx
+
+section .sprite_rows_empty_interval align=1 vstart=0x4edb3 follows=.sprite_rows_solid_gate
     jg near .branch_17df
-    cmp eax, dword [engine_1c715c]
+
+section .sprite_rows_partial_first align=1 vstart=0x4edbf follows=.sprite_rows_empty_interval
     jne short .branch_1703
-    cmp edx, dword [engine_1c515c]
+
+section .sprite_rows_full_hidden align=1 vstart=0x4edc7 follows=.sprite_rows_partial_first
     je near .branch_2b9c
 
-.branch_1703:
-    mov eax, dword [esp + 0x40]
-    mov esi, dword [esp + 0x44]
-    sub eax, esi
-    add eax, eax
-    lea edi, [esi + esi]
-    lea ecx, [eax + 2]
-    add edi, dwall
-    xor eax, eax
-    cmp ecx, 4
+section .sprite_rows_fill_split align=1 vstart=0x4edea follows=.sprite_rows_full_hidden
     jae short .branch_172f
-    test cl, 1
+
+section .sprite_rows_short_byte align=1 vstart=0x4edef follows=.sprite_rows_fill_split
     je short .branch_1728
     stosb
 
-.branch_1728:
-    shr ecx, 1
+section .sprite_rows_short_bulk align=1 vstart=0x4edf4 follows=.sprite_rows_short_byte
     db 0xf3                       ; REP precedes the operand-size prefix
     stosw
     jmp short .branch_175a
-
-.branch_172f:
     test edi, 1
     je short .branch_1739
     stosb
-    dec ecx
 
-.branch_1739:
+section .sprite_rows_align_bulk align=1 vstart=0x4ee03 follows=.sprite_rows_short_bulk
     test edi, 2
     je short .branch_1746
     stosw
-    sub ecx, 2
 
-.branch_1746:
-    mov ebx, ecx
-    shr ecx, 2
+section .sprite_rows_bulk_store align=1 vstart=0x4ee15 follows=.sprite_rows_align_bulk
     rep stosd
-    test bl, 2
+
+section .sprite_rows_store_word align=1 vstart=0x4ee1a follows=.sprite_rows_bulk_store
     je short .branch_1754
     stosw
 
-.branch_1754:
-    test bl, 1
+section .sprite_rows_store_byte align=1 vstart=0x4ee21 follows=.sprite_rows_store_word
     je short .branch_175a
     stosb
-
-.branch_175a:
     jmp near .branch_17df
 
-.branch_175f:
-    movsx edx, word [ebp + engine_1da560]
-    mov ebp, dword [eax + engine_1c5160]
-    mov eax, edx
-    sub eax, ebp
-    mov ebp, dword [esp + 0x44]
+section .sprite_rows_upper_start align=1 vstart=0x4ee3e follows=.sprite_rows_store_byte
     jmp short .branch_1797
 
-.branch_1776:
-    lea ebx, [eax + ebp]
-    add ebx, ebx
-    lea edx, [ebp + ebp]
-    mov si, word [ebx + engine_1a8960]
-    cmp si, word [edx + uwall]
+section .sprite_rows_upper_gate align=1 vstart=0x4ee57 follows=.sprite_rows_upper_start
     jle short .branch_1796
-    mov word [edx + uwall], si
 
-.branch_1796:
-    inc ebp
-
-.branch_1797:
-    cmp ebp, dword [esp + 0x40]
+section .sprite_rows_upper_loop align=1 vstart=0x4ee65 follows=.sprite_rows_upper_gate
     jle short .branch_1776
     jmp short .branch_17df
 
-.branch_179f:
-    movsx edx, word [ebp + engine_1da560]
-    mov edi, dword [eax + engine_1c5160]
-    mov eax, edx
-    mov ebp, dword [esp + 0x44]
-    sub eax, edi
-    mov edi, dword [esp + 0x40]
+section .sprite_rows_lower_start align=1 vstart=0x4ee82 follows=.sprite_rows_upper_loop
     jmp short .branch_17db
 
-.branch_17ba:
-    lea ebx, [eax + ebp]
-    add ebx, ebx
-    lea edx, [ebp + ebp]
-    mov si, word [ebx + engine_1a8960]
-    cmp si, word [edx + dwall]
+section .sprite_rows_lower_gate align=1 vstart=0x4ee9b follows=.sprite_rows_lower_start
     jge short .branch_17da
-    mov word [edx + dwall], si
 
-.branch_17da:
-    inc ebp
-
-.branch_17db:
-    cmp ebp, edi
+section .sprite_rows_lower_loop align=1 vstart=0x4eea7 follows=.sprite_rows_lower_gate
     jle short .branch_17ba
 
-.branch_17df:
-    dec dword [esp + 0x3c]
-
+section .sprite_raster align=1 vstart=0x4eead follows=.sprite_rows_lower_loop
 .branch_17e3:
     mov ecx, dword [esp + 0x3c]
     test ecx, ecx

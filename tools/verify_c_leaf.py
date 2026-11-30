@@ -8804,6 +8804,194 @@ DATA_OFFSETS.update({
     '_wall_nextsector': 0x2310ac,
 })
 
+LEAVES.update({
+    'drawsprite_wall_rows_check_visible_': (0x74342, 2),
+    'drawsprite_wall_rows_clamp_first_': (0x7434a, 18),
+    'drawsprite_wall_rows_clamp_last_': (0x7435c, 18),
+    'drawsprite_wall_rows_load_clip_mode_': (0x7436e, 10),
+    'drawsprite_wall_rows_load_mode_index_': (0x74381, 4),
+    'drawsprite_wall_rows_scale_mode_index_': (0x74388, 2),
+    'drawsprite_wall_rows_compare_solid_bounds_': (0x743a9, 10),
+    'drawsprite_wall_rows_check_left_edge_': (0x743b9, 6),
+    'drawsprite_wall_rows_check_right_edge_': (0x743c1, 6),
+    'drawsprite_wall_rows_prepare_solid_fill_': (0x743cd, 24),
+    'drawsprite_wall_rows_count_at_least_four_': (0x743e7, 3),
+    'drawsprite_wall_rows_test_short_byte_tail_': (0x743ec, 3),
+    'drawsprite_wall_rows_short_word_count_': (0x743f2, 2),
+    'drawsprite_wall_rows_consume_byte_': (0x74402, 1),
+    'drawsprite_wall_rows_consume_word_': (0x7440d, 3),
+    'drawsprite_wall_rows_save_fill_tail_': (0x74410, 2),
+    'drawsprite_wall_rows_dword_count_': (0x74412, 3),
+    'drawsprite_wall_rows_test_word_tail_': (0x74417, 3),
+    'drawsprite_wall_rows_test_byte_tail_': (0x7441e, 3),
+    'drawsprite_wall_rows_upper_table_offset_': (0x74429, 7),
+    'drawsprite_wall_rows_upper_clip_first_': (0x74430, 6),
+    'drawsprite_wall_rows_upper_row_base_': (0x74436, 4),
+    'drawsprite_wall_rows_lower_table_offset_': (0x74469, 7),
+    'drawsprite_wall_rows_lower_clip_first_': (0x74470, 6),
+    'drawsprite_wall_rows_stage_lower_row_base_': (0x74476, 2),
+    'drawsprite_wall_rows_lower_row_base_': (0x7447c, 2),
+    'drawsprite_wall_rows_load_lower_clip_last_': (0x7447e, 4),
+    'drawsprite_wall_rows_next_lower_clip_column_': (0x744a5, 2),
+})
+LEAF_CODE_SLICES.update({
+    'drawsprite_wall_rows_check_visible_': ('wall_occluder_is_visible_', 0, 2, 10),
+    'drawsprite_wall_rows_clamp_first_': ('clip_wall_first_', 11, 29, 35),
+    'drawsprite_wall_rows_clamp_last_': ('clip_wall_last_', 11, 29, 35),
+    'drawsprite_wall_rows_load_clip_mode_': ('wall_occlusion_mode_', 11, 21, 27),
+    'drawsprite_wall_rows_load_mode_index_': ('read_wall_occlusion_index_', 10, 14, 19),
+    'drawsprite_wall_rows_scale_mode_index_': ('scale_wall_occlusion_index_', 0, 2, 3),
+    'drawsprite_wall_rows_compare_solid_bounds_': ('has_solid_wall_interval_', 14, 24, 37),
+    'drawsprite_wall_rows_check_left_edge_': ('solid_wall_covers_left_edge_', 0, 6, 14),
+    'drawsprite_wall_rows_check_right_edge_': ('solid_wall_covers_right_edge_', 0, 6, 16),
+    'drawsprite_wall_rows_prepare_solid_fill_': ('solid_wall_fill_inputs_', 16, 40, 47),
+    'drawsprite_wall_rows_count_at_least_four_': ('solid_fill_at_least_four_', 0, 3, 8),
+    'drawsprite_wall_rows_test_short_byte_tail_': ('solid_fill_byte_tail_', 0, 3, 12),
+    'drawsprite_wall_rows_short_word_count_': ('solid_fill_word_count_', 0, 2, 3),
+    'drawsprite_wall_rows_consume_byte_': ('solid_fill_decrement_byte_', 0, 1, 2),
+    'drawsprite_wall_rows_consume_word_': ('solid_fill_decrement_word_', 0, 3, 4),
+    'drawsprite_wall_rows_save_fill_tail_': ('solid_fill_save_tail_', 0, 2, 3),
+    'drawsprite_wall_rows_dword_count_': ('solid_fill_dword_count_', 0, 3, 4),
+    'drawsprite_wall_rows_test_word_tail_': ('solid_fill_word_tail_', 0, 3, 5),
+    'drawsprite_wall_rows_test_byte_tail_': ('solid_fill_byte_remainder_', 0, 3, 5),
+    'drawsprite_wall_rows_upper_table_offset_': ('wall_occlusion_rows_offset_', 0, 7, 8),
+    'drawsprite_wall_rows_upper_clip_first_': ('upper_wall_rows_first_', 0, 6, 7),
+    'drawsprite_wall_rows_upper_row_base_': ('upper_wall_rows_base_', 0, 4, 5),
+    'drawsprite_wall_rows_lower_table_offset_': ('wall_occlusion_rows_offset_', 0, 7, 8),
+    'drawsprite_wall_rows_lower_clip_first_': ('lower_wall_rows_first_', 0, 6, 7),
+    'drawsprite_wall_rows_stage_lower_row_base_': ('lower_wall_rows_base_', 0, 2, 5),
+    'drawsprite_wall_rows_lower_row_base_': ('lower_wall_rows_base_', 2, 4, 5),
+    'drawsprite_wall_rows_load_lower_clip_last_': ('read_last_wall_occlusion_column_', 10, 14, 19),
+    'drawsprite_wall_rows_next_lower_clip_column_': ('more_lower_wall_occlusion_columns_', 0, 2, 7),
+})
+LEAF_CONTEXT_SHA256.update({
+    'wall_occluder_is_visible_': '84c01f4a3af4a35f865cf16ac91be67d424034f797576a56c35263fda6d3ba62',
+    'clip_wall_first_': '23d00476a56d39b9f6f77d530372846bdff4b30334f5b97828e01043b44bc403',
+    'clip_wall_last_': 'dd86a7024ecaa5abc716c2d1d9b797ba48764f995fa0bee441f50e6f9784c2a4',
+    'wall_occlusion_mode_': 'c64a7d820753a022aaf6d5db586315b869aa698db1f101e0e74a2d6226da80a5',
+    'scale_wall_occlusion_index_': '3f0b2b266c2d337ddf3018d0449e75946764f1c259eccf1e2de1c5b180d7dc96',
+    'read_wall_occlusion_index_': '5aefcfa7195ff715e451e84959abb492a66d539e61cbe1813c2e3d1891fc0b4f',
+    'has_solid_wall_interval_': '0d328e1ce6f94897f04e7ac4afb4b031864ea8bc92c3e1f408dd90aae2e33f73',
+    'solid_wall_covers_left_edge_': 'f1ba6bfb663ce13a899a00b56d3c3c8a5e8847048c114fc1fe9c3c240f35c815',
+    'solid_wall_covers_right_edge_': '30555801a4c5aa15c4032202b50e49504588602eec484420ca75eeb057f88c69',
+    'solid_wall_fill_inputs_': '9bd25e8c2febefc826c21994bd5c02a181835c21aa9cd95320a3e7b7d67b046c',
+    'wall_occlusion_rows_offset_': '2a9366f5201a4bea21c7d463039c165981a8b08f6c95995216e84b230beb86fc',
+    'upper_wall_rows_first_': 'aef06d78fa73bee1c6062248beddb3001cd587839fc753eddfe0794a1f47d99f',
+    'upper_wall_rows_base_': 'db448a28629f0d54cac0617cf6aba7a1ce3bee5078d764dd143f9f45bee36924',
+    'lower_wall_rows_first_': 'fa733f4472f00768be1873a713bd10c6a4de6c8dbfe9ecf16b2984438c0615de',
+    'lower_wall_rows_base_': '2fb51a497d8fd5385c6678f87b6cfb2a3f5a0f222b5d1b4df188349bda13c59f',
+    'read_last_wall_occlusion_column_': 'f6c33d832874453d0f1b5671dfa9b8d1a3af4b661a138549b118ae0b5b245987',
+    'more_lower_wall_occlusion_columns_': '094f385fcd08770977b20de0d48b8493c6f4643a86a0e8fdb2afe64ad7810559',
+    'solid_fill_at_least_four_': '790ebd92331819ae326af97a676de96ca8434689ff6dc95591c70ab87eeed52a',
+    'solid_fill_byte_tail_': 'dc93a292457de2f9798e4f26f0de5f1385d009817c9ef7e81d6b668e8da1be6f',
+    'solid_fill_decrement_byte_': '868421533a8403e00d45b9d3f858ff7ed76268f56184a07ff6264f0059765328',
+    'solid_fill_decrement_word_': 'fdb7fb46a02bf6c1064a3656be3b090f60a1d45eebc709c47021a6340015f613',
+    'solid_fill_word_count_': '9d51bdbe25ae5ac791759cc55bc76d8b14a810cd87f24fa15cfff79bd1817f61',
+    'solid_fill_dword_count_': '8aa1a9e82c32781be657f62404564f61cafea47ced24c4c4faf673d79d82bed7',
+    'solid_fill_save_tail_': '893895e09a4b3955b9e6f386b5da3cb3b99ecb926d4e11f0d257729ae2382a91',
+    'solid_fill_word_tail_': '6ed301d1fa6294821e4787492dd6e2b9438f9f8956769da0dd7a539df4ffdba5',
+    'solid_fill_byte_remainder_': '2b953a11e6c2269d05992ec1a1fee4c21d802bc46f42e88d4cd483df5fc085f1',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'clip_wall_first_': {17: ('_left_screen', False, 0)},
+    'clip_wall_last_': {17: ('_right_screen', False, 0)},
+    'wall_occlusion_mode_': {17: ('_occlusion_type', False, 0)},
+    'solid_wall_covers_left_edge_': {2: ('_left_screen', False, 0)},
+    'solid_wall_covers_right_edge_': {2: ('_right_screen', False, 0)},
+    'solid_wall_fill_inputs_': {36: ('_lower_wall', False, 0)},
+    'wall_occlusion_rows_offset_': {3: ('_occlusion_offsets', False, 0)},
+    'upper_wall_rows_first_': {2: ('_occlusion_first', False, 0)},
+    'lower_wall_rows_first_': {2: ('_occlusion_first', False, 0)},
+})
+drawsprite_wall_rows_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 27, 4, 9, False, [1, 2], [2, 1], 0, '_left_screen'],
+        [1, 62, 4, 9, False, [1, 2], [2, 2], 0, '_right_screen'],
+        [1, 97, 4, 9, False, [1, 2], [2, 3], 0, '_occlusion_type'],
+        [1, 168, 4, 9, False, [1, 2], [2, 1], 0, '_left_screen'],
+        [1, 182, 4, 9, False, [1, 2], [2, 2], 0, '_right_screen'],
+        [1, 232, 4, 9, False, [1, 2], [2, 4], 0, '_lower_wall'],
+        [1, 246, 4, 9, False, [1, 2], [2, 5], 0, '_occlusion_offsets'],
+        [1, 253, 4, 9, False, [1, 2], [2, 6], 0, '_occlusion_first'],
+        [1, 265, 4, 9, False, [1, 2], [2, 6], 0, '_occlusion_first'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'wall_occluder_is_visible_',
+    'clip_wall_first_',
+    'clip_wall_last_',
+    'wall_occlusion_mode_',
+    'scale_wall_occlusion_index_',
+    'read_wall_occlusion_index_',
+    'has_solid_wall_interval_',
+    'solid_wall_covers_left_edge_',
+    'solid_wall_covers_right_edge_',
+    'solid_wall_fill_inputs_',
+    'wall_occlusion_rows_offset_',
+    'upper_wall_rows_first_',
+    'upper_wall_rows_base_',
+    'lower_wall_rows_first_',
+    'lower_wall_rows_base_',
+    'read_last_wall_occlusion_column_',
+    'more_lower_wall_occlusion_columns_',
+    'solid_fill_at_least_four_',
+    'solid_fill_byte_tail_',
+    'solid_fill_decrement_byte_',
+    'solid_fill_decrement_word_',
+    'solid_fill_word_count_',
+    'solid_fill_dword_count_',
+    'solid_fill_save_tail_',
+    'solid_fill_word_tail_',
+    'solid_fill_byte_remainder_',
+), drawsprite_wall_rows_records))
+
+# Reuse previously checked C contexts at the wall-sprite placements.
+LEAVES['drawsprite_wall_rows_reused_mode_below_upper_'] = (0x74378, 3)
+LEAF_CODE_SLICES['drawsprite_wall_rows_reused_mode_below_upper_'] = ('upper_clip_case_', 0, 3, 8)
+LEAVES['drawsprite_wall_rows_reused_mode_is_upper_'] = (0x7438a, 3)
+LEAF_CODE_SLICES['drawsprite_wall_rows_reused_mode_is_upper_'] = ('upper_clip_case_', 0, 3, 8)
+LEAVES['drawsprite_wall_rows_reused_clip_dispatch_lower_type_'] = (0x74393, 3)
+LEAF_CODE_SLICES['drawsprite_wall_rows_reused_clip_dispatch_lower_type_'] = ('lower_clip_case_', 0, 3, 12)
+LEAVES['drawsprite_wall_rows_reused_clip_dispatch_solid_type_'] = (0x743a1, 2)
+LEAF_CODE_SLICES['drawsprite_wall_rows_reused_clip_dispatch_solid_type_'] = ('solid_clip_case_', 0, 2, 4)
+LEAVES['drawsprite_wall_rows_reused_clip_dispatch_fill_setup_'] = (0x743e5, 2)
+LEAF_CODE_SLICES['drawsprite_wall_rows_reused_clip_dispatch_fill_setup_'] = ('prepare_clip_fill_', 3, 5, 22)
+LEAVES['drawsprite_wall_rows_reused_occlusion_rows_upper_first_'] = (0x7443a, 4)
+LEAF_CODE_SLICES['drawsprite_wall_rows_reused_occlusion_rows_upper_first_'] = ('load_first_column_', 10, 14, 19)
+LEAVES['drawsprite_wall_rows_reused_occlusion_rows_upper_offsets_'] = (0x74440, 9)
+LEAF_CODE_SLICES['drawsprite_wall_rows_reused_occlusion_rows_upper_offsets_'] = ('clip_column_offsets_', 2, 11, 14)
+LEAVES['drawsprite_wall_rows_reused_occlusion_rows_upper_read_'] = (0x74449, 7)
+LEAF_CODE_SLICES['drawsprite_wall_rows_reused_occlusion_rows_upper_read_'] = ('read_clip_row_', 1, 8, 10)
+LEAVES['drawsprite_wall_rows_reused_occlusion_rows_upper_cmp_'] = (0x74450, 7)
+LEAF_CODE_SLICES['drawsprite_wall_rows_reused_occlusion_rows_upper_cmp_'] = ('upper_clip_needed_', 0, 7, 16)
+LEAVES['drawsprite_wall_rows_reused_occlusion_rows_upper_write_'] = (0x74459, 7)
+LEAF_CODE_SLICES['drawsprite_wall_rows_reused_occlusion_rows_upper_write_'] = ('store_upper_clip_', 0, 7, 8)
+LEAVES['drawsprite_wall_rows_reused_occlusion_rows_upper_next_'] = (0x74460, 1)
+LEAF_CODE_SLICES['drawsprite_wall_rows_reused_occlusion_rows_upper_next_'] = ('advance_clipped_column_', 0, 1, 2)
+LEAVES['drawsprite_wall_rows_reused_occlusion_rows_upper_continue_'] = (0x74461, 4)
+LEAF_CODE_SLICES['drawsprite_wall_rows_reused_occlusion_rows_upper_continue_'] = ('apply_clip_predicate_', 10, 14, 27)
+LEAVES['drawsprite_wall_rows_reused_occlusion_rows_lower_first_'] = (0x74478, 4)
+LEAF_CODE_SLICES['drawsprite_wall_rows_reused_occlusion_rows_lower_first_'] = ('load_first_column_', 10, 14, 19)
+LEAVES['drawsprite_wall_rows_reused_occlusion_rows_lower_offsets_'] = (0x74484, 9)
+LEAF_CODE_SLICES['drawsprite_wall_rows_reused_occlusion_rows_lower_offsets_'] = ('clip_column_offsets_', 2, 11, 14)
+LEAVES['drawsprite_wall_rows_reused_occlusion_rows_lower_read_'] = (0x7448d, 7)
+LEAF_CODE_SLICES['drawsprite_wall_rows_reused_occlusion_rows_lower_read_'] = ('read_clip_row_', 1, 8, 10)
+LEAVES['drawsprite_wall_rows_reused_occlusion_rows_lower_cmp_'] = (0x74494, 7)
+LEAF_CODE_SLICES['drawsprite_wall_rows_reused_occlusion_rows_lower_cmp_'] = ('lower_clip_needed_', 0, 7, 12)
+LEAVES['drawsprite_wall_rows_reused_occlusion_rows_lower_write_'] = (0x7449d, 7)
+LEAF_CODE_SLICES['drawsprite_wall_rows_reused_occlusion_rows_lower_write_'] = ('store_lower_clip_', 0, 7, 8)
+LEAVES['drawsprite_wall_rows_reused_occlusion_rows_lower_next_'] = (0x744a4, 1)
+LEAF_CODE_SLICES['drawsprite_wall_rows_reused_occlusion_rows_lower_next_'] = ('advance_clipped_column_', 0, 1, 2)
+LEAVES['drawsprite_wall_rows_reused_occlusion_rows_next_record_'] = (0x744a9, 4)
+LEAF_CODE_SLICES['drawsprite_wall_rows_reused_occlusion_rows_next_record_'] = ('decrement_clip_list_', 9, 13, 21)
+LEAVES['drawsprite_wall_rows_reused_load_record_index_'] = (0x7437d, 4)
+LEAF_CODE_SLICES['drawsprite_wall_rows_reused_load_record_index_'] = ('wall_occluder_max_first_', 10, 14, 28)
+LEAVES['drawsprite_wall_rows_reused_scale_record_index_'] = (0x74385, 3)
+LEAF_CODE_SLICES['drawsprite_wall_rows_reused_scale_record_index_'] = ('wall_occluder_max_first_', 14, 17, 28)
+DATA_OFFSETS.update({
+})
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

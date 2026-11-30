@@ -198,3 +198,4 @@ check_drawsprite_wall_vertical --exe {exe} --output {build}/drawsprite-wall-vert
 check_drawsprite_wall_bands --exe {exe} --output {build}/drawsprite-wall-bands-behavior.json | spwband sptex spwint
 check_drawsprite_wall_occlude --exe {exe} --output {build}/drawsprite-wall-occlude-behavior.json | spwoccl
 check_drawsprite_wall_cross --exe {exe} --output {build}/drawsprite-wall-cross-behavior.json | spwoccl spwcross
+check_drawsprite_wall_rows --exe {exe} --output {build}/drawsprite-wall-rows-behavior.json | spwrows spapply spdsp spwoccl
