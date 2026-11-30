@@ -432,6 +432,26 @@ GETZRANGE_POINTERS = {
     0x80b: 0x274020, 0x94a: 0x2b00a0, 0x96f: 0x2b00a0, 0xb60: 0x279ca0,
     0xb7f: 0x30912e,
 }
+NEARTAG_PARTS = (
+    ('neartag_asm_51fc1', 0x51fc1, 6),
+    ('neartag_asm_52002', 0x52002, 6),
+    ('neartag_asm_52014', 0x52014, 6),
+    ('neartag_asm_5201d', 0x5201d, 6),
+    ('neartag_asm_5203e', 0x5203e, 6),
+    ('neartag_asm_52066', 0x52066, 6),
+    ('neartag_asm_520e0', 0x520e0, 5),
+    ('neartag_asm_52116', 0x52116, 2),
+    ('neartag_asm_52126', 0x52126, 2),
+    ('neartag_asm_5213d', 0x5213d, 2),
+    ('neartag_asm_52154', 0x52154, 2),
+    ('neartag_asm_5216b', 0x5216b, 2),
+    ('neartag_asm_52180', 0x52180, 2),
+    ('neartag_asm_52187', 0x52187, 2),
+    ('neartag_asm_5219c', 0x5219c, 2),
+    ('neartag_asm_521a3', 0x521a3, 2),
+    ('neartag_asm_521b0', 0x521b0, 2),
+    ('neartag_asm_521b8', 0x521b8, 1125),
+)
 NEARTAG_POINTERS = {
     0x076: 0x2b00a0, 0x09c: 0x2b00a0, 0x0b6: 0x215f50, 0x0e4: 0x215f50,
     0x0fa: 0x2fc3a0, 0x102: 0x2fc3a2, 0x11b: 0x2b10a0, 0x135: 0x2b10a0,
@@ -3296,8 +3316,10 @@ ROUTINES = [
       792: 0x307e8c, 798: 0x307e90, 823: 0x2fc0a0, 828: 0x94018, 839: 0x94187, 847: 0x306b08,
       852: 0x94187, 857: 0x306af4, 864: 0x3063cc, 870: 0x940ba}),
     ('hitscan_', 'engine/hitscan.asm', 'hitscan.bin', 0x50f15, 4268, HITSCAN_POINTERS),
-    ('neartag_', 'engine/neartag.asm', 'neartag.bin',
-     0x51fc1, 1628, NEARTAG_POINTERS),
+    *((name, 'engine/neartag.asm', 'neartag.bin', address, size,
+       {site + 0x51fc1 - address: target for site, target in NEARTAG_POINTERS.items()
+        if address <= site + 0x51fc1 < address + size})
+      for name, address, size in NEARTAG_PARTS),
     *((name, 'engine/getzrange.asm', 'getzrange.bin', address, size,
        {site + 0x562f9 - address: target for site, target in GETZRANGE_POINTERS.items()
         if address <= site + 0x562f9 < address + size})
@@ -4218,7 +4240,7 @@ GROUP_SLICES = {
                 'thline_': (0, 290), 'thlineskipmodify_': (80, 290)}
 
 # The renderers pack their NASM sections in part order.
-for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS, DRAWALLS_PARTS, GETZRANGE_PARTS, CLIPMOVE_PARTS, GETCLIPLINES_PARTS):
+for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS, DRAWALLS_PARTS, GETZRANGE_PARTS, CLIPMOVE_PARTS, GETCLIPLINES_PARTS, NEARTAG_PARTS):
     _group_size = sum(size for _, _, size in _parts)
     _group_offset = 0
     for _name, _, _size in _parts:
@@ -4700,7 +4722,9 @@ DATA_POINTER_SITES = {
                                       if address <= site + 0x45610 < address + size)
                          for name, address, size in DRAWALLS_PARTS},
                       'hitscan_': HITSCAN_POINTERS.keys(),
-                      'neartag_': NEARTAG_POINTERS.keys(),
+                      **{name: tuple(site + 0x51fc1 - address for site in NEARTAG_POINTERS
+                                      if address <= site + 0x51fc1 < address + size)
+                         for name, address, size in NEARTAG_PARTS},
                       **{name: tuple(site + 0x562f9 - address for site in GETZRANGE_POINTERS
                                       if address <= site + 0x562f9 < address + size)
                          for name, address, size in GETZRANGE_PARTS},

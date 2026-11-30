@@ -18208,6 +18208,162 @@ LEAF_CODE_SLICES.update({
 })
 
 
+DATA_OFFSETS.update({
+    '_near_sector_first_wall': 0x27c3a0, '_near_sector_wall_count': 0x27c3a2,
+    '_neighbor_low_tag': 0x27c3c2, '_neighbor_high_tag': 0x27c3c4,
+})
+LEAVES.update({
+    'neartag_entry_clear_results_': (0x775c7, 59),
+    'neartag_entry_tag_mode_minimum_': (0x77608, 12),
+    'neartag_entry_tag_mode_maximum_': (0x7761a, 3),
+    'neartag_entry_ray_x_sine_': (0x77623, 27),
+    'neartag_entry_ray_x_and_y_sine_': (0x77644, 34),
+    'neartag_entry_seed_sector_list_': (0x7766c, 38),
+    'neartag_entry_clear_scan_cursor_': (0x77692, 2),
+    'neartag_entry_initialize_scan_count_': (0x77694, 8),
+    'neartag_entry_read_sector_wall_bounds_': (0x7769c, 53),
+    'neartag_entry_wall_byte_offset_': (0x776d1, 5),
+    'neartag_entry_save_first_wall_id_': (0x776d6, 4),
+    'neartag_entry_first_wall_address_': (0x776da, 6),
+})
+LEAF_CODE_SLICES.update({
+    'neartag_entry_clear_results_': ('clear_near_tag_results_', 7, 66, 82),
+    'neartag_entry_tag_mode_minimum_': ('near_tag_mode_is_valid_', 6, 18, 33),
+    'neartag_entry_tag_mode_maximum_': ('near_tag_mode_is_supported_', 0, 3, 12),
+    'neartag_entry_ray_x_sine_': ('load_near_tag_ray_x_sine_', 8, 35, 44),
+    'neartag_entry_ray_x_and_y_sine_': ('finish_near_tag_x_and_load_y_sine_', 7, 41, 49),
+    'neartag_entry_seed_sector_list_': ('initialize_near_tag_sector_scan_', 8, 46, 63),
+    'neartag_entry_clear_scan_cursor_': ('initialize_near_tag_sector_scan_', 35, 37, 63),
+    'neartag_entry_initialize_scan_count_': ('initialize_near_tag_sector_scan_', 46, 54, 63),
+    'neartag_entry_read_sector_wall_bounds_': ('near_tag_load_sector_wall_bounds_', 7, 60, 65),
+    'neartag_entry_wall_byte_offset_': ('near_tag_compute_first_wall_byte_offset_', 0, 5, 6),
+    'neartag_entry_save_first_wall_id_': ('near_tag_save_first_wall_index_', 6, 10, 15),
+    'neartag_entry_first_wall_address_': ('near_tag_point_to_first_wall_', 0, 6, 7),
+})
+LEAF_CONTEXT_SHA256.update({
+    'clear_near_tag_results_': '5e4a8625ff9b4f3a55451b1a1c7eb40e48b250969b1c0a1c541bb3aa211d17d0',
+    'near_tag_mode_is_valid_': '59812cb4221108b8252329d158876249b35219dbbab4be79e18a961c2a6c4f12',
+    'near_tag_mode_is_supported_': '9910f68a7d6469d4342878dc30584dbbe1aecaf259f0761da7d4906e607ba8d6',
+    'load_near_tag_ray_x_sine_': '427d8f2fec4a0d3264df6c59cf1d80605f5f38bb55b348c8f724044a9aa9315e',
+    'finish_near_tag_x_and_load_y_sine_': 'e371560ea2f376c4dd1392318e3e047f58bc7d2baacbfd2d60e507db8fb19cb5',
+    'initialize_near_tag_sector_scan_': 'dcdeb899b96177ff2fa5d3ef4c70f1af8c7dabf9dba24cdd0608b86972044a99',
+    'near_tag_load_sector_wall_bounds_': '178bac5d83e02a04bdba1f741ec70e0a2dae6a11c8e1c8d80593d05b0b409d99',
+    'near_tag_compute_first_wall_byte_offset_': '2ce30bac8afbef8ad7a3b0f2013f3adf5d1eacdc85d8099b605ccc8ba08c7406',
+    'near_tag_save_first_wall_index_': 'a3ec663fd2d023182b1eaf4c62b104a39a46e5d39a54aa5152a4d682af4f1d2e',
+    'near_tag_point_to_first_wall_': 'a4f82e626339e74a24e64dca6c679823ae317f405fc17750382342a1f48aa2db',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'load_near_tag_ray_x_sine_': {28: ('_range_sine', False, 0)},
+    'finish_near_tag_x_and_load_y_sine_': {32: ('_range_sine', False, 0)},
+    'initialize_near_tag_sector_scan_': {19: ('_clipsectorlist', False, 0)},
+    'near_tag_load_sector_wall_bounds_': {16: ('_clipsectorlist', False, 0), 38: ('_near_sector_first_wall', False, 0), 46: ('_near_sector_wall_count', False, 0)},
+    'near_tag_point_to_first_wall_': {2: ('_wall', False, 0)},
+})
+neartag_entry_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 155, 4, 9, False, [1, 2], [2, 1], 0, '_range_sine'],
+        [1, 203, 4, 9, False, [1, 2], [2, 1], 0, '_range_sine'],
+        [1, 239, 4, 9, False, [1, 2], [2, 2], 0, '_clipsectorlist'],
+        [1, 299, 4, 9, False, [1, 2], [2, 2], 0, '_clipsectorlist'],
+        [1, 321, 4, 9, False, [1, 2], [2, 3], 0, '_near_sector_first_wall'],
+        [1, 329, 4, 9, False, [1, 2], [2, 4], 0, '_near_sector_wall_count'],
+        [1, 371, 4, 9, False, [1, 2], [2, 5], 0, '_wall'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'clear_near_tag_results_',
+    'near_tag_mode_is_valid_',
+    'near_tag_mode_is_supported_',
+    'load_near_tag_ray_x_sine_',
+    'finish_near_tag_x_and_load_y_sine_',
+    'initialize_near_tag_sector_scan_',
+    'near_tag_load_sector_wall_bounds_',
+    'near_tag_compute_first_wall_byte_offset_',
+    'near_tag_save_first_wall_index_',
+    'near_tag_point_to_first_wall_',
+), neartag_entry_records))
+LEAVES.update({
+    'neartag_wall_endpoints_': (0x776e5, 49),
+    'neartag_sector_low_mode_': (0x77718, 14),
+    'neartag_sector_low_tag_': (0x77728, 21),
+    'neartag_sector_mark_low_tag_': (0x7773f, 7),
+    'neartag_sector_high_mode_': (0x77746, 9),
+    'neartag_sector_high_mode_zero_extend_': (0x7774f, 5),
+    'neartag_sector_high_tag_': (0x77756, 21),
+    'neartag_sector_mark_high_tag_': (0x7776d, 5),
+    'neartag_wall_low_mode_': (0x77772, 14),
+    'neartag_wall_low_tag_': (0x77782, 5),
+    'neartag_wall_mark_low_tag_': (0x77789, 5),
+    'neartag_wall_high_mode_': (0x7778e, 9),
+    'neartag_wall_high_mode_zero_extend_': (0x77797, 5),
+    'neartag_wall_high_tag_': (0x7779e, 5),
+    'neartag_wall_mark_high_tag_': (0x777a5, 5),
+    'neartag_wall_tag_candidate_': (0x777aa, 6),
+    'neartag_wall_neighbor_candidate_': (0x777b2, 6),
+})
+LEAF_CODE_SLICES.update({
+    'neartag_wall_endpoints_': ('load_near_tag_wall_endpoints_', 10, 59, 78),
+    'neartag_sector_low_mode_': ('near_tag_searches_low_tags_', 6, 20, 37),
+    'neartag_sector_low_tag_': ('near_tag_neighbor_has_low_tag_', 7, 28, 44),
+    'neartag_sector_mark_low_tag_': ('mark_near_tag_neighbor_low_', 6, 13, 15),
+    'neartag_sector_high_mode_': ('near_tag_searches_high_tags_', 6, 15, 17),
+    'neartag_sector_high_mode_zero_extend_': ('near_tag_searches_low_tags_', 15, 20, 37),
+    'neartag_sector_high_tag_': ('near_tag_neighbor_has_high_tag_', 7, 28, 30),
+    'neartag_sector_mark_high_tag_': ('mark_near_tag_neighbor_high_', 6, 11, 13),
+    'neartag_wall_low_mode_': ('near_tag_searches_low_tags_', 6, 20, 37),
+    'neartag_wall_low_tag_': ('near_tag_wall_has_low_tag_', 0, 5, 14),
+    'neartag_wall_mark_low_tag_': ('mark_near_tag_wall_', 6, 11, 16),
+    'neartag_wall_high_mode_': ('near_tag_searches_high_tags_', 6, 15, 17),
+    'neartag_wall_high_mode_zero_extend_': ('near_tag_searches_low_tags_', 15, 20, 37),
+    'neartag_wall_high_tag_': ('near_tag_wall_has_high_tag_', 0, 5, 7),
+    'neartag_wall_mark_high_tag_': ('mark_near_tag_wall_', 6, 11, 16),
+    'neartag_wall_tag_candidate_': ('near_tag_wall_or_sector_has_tag_', 6, 12, 17),
+    'neartag_wall_neighbor_candidate_': ('near_tag_wall_has_neighbor_', 6, 12, 20),
+})
+LEAF_CONTEXT_SHA256.update({
+    'load_near_tag_wall_endpoints_': '041ccd9baf49fac925ab215565938d4e5bb25115c4ea99e35c3dcd0f1176d736',
+    'near_tag_searches_low_tags_': '96b00a25daff54b1a628a2f72a931b16b0db92b58004dd9b24e4ea8cefcdb323',
+    'near_tag_searches_high_tags_': '94dc3cf690cca6027f10b8cc3937352d5d54d31c807973d4e75e2bc817bdc68f',
+    'near_tag_neighbor_has_low_tag_': 'af626b205f5031533c9e5401946ac252bc46e514862fd71bdf44a265c546d2cf',
+    'near_tag_neighbor_has_high_tag_': '8e5bb3e1e9f935556ff2f4787c8feb08a978ee54f3f62160136ec5a114614182',
+    'mark_near_tag_neighbor_low_': '4550c9fab8002a6d303debcef9325756a5cefb8b92dbbf83be8897f606ab815e',
+    'mark_near_tag_neighbor_high_': 'f80a17a51a4a37488716046b9cb2c33674843ac4b83109fdc078cfb78f9f9239',
+    'near_tag_wall_has_low_tag_': '3860ae49f845f1c16c163bdce407b85e88bcee68e3d986d1e585276e6a78bd3c',
+    'near_tag_wall_has_high_tag_': 'dbc155e60bd60a0d55e1ee517265bbe60ed5faa104c4e7af9dccae982728d6ec',
+    'mark_near_tag_wall_': '2bc56da4003fb017a97072503f9c3f0160a5aac0b57e29759726a0391c255998',
+    'near_tag_wall_or_sector_has_tag_': 'ded4e637a3724dfe40661b36587f9c10b9c89432b60d0b5467c3a6462ed3e7a7',
+    'near_tag_wall_has_neighbor_': 'bb06ea35fd367dd5bda024cbe9583aa9b6492eaace87f0126673bc08a44cddfc',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'load_near_tag_wall_endpoints_': {27: ('_wall', False, 0)},
+    'near_tag_neighbor_has_low_tag_': {23: ('_neighbor_low_tag', False, 0)},
+    'near_tag_neighbor_has_high_tag_': {23: ('_neighbor_high_tag', False, 0)},
+})
+neartag_wall_tags_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 27, 4, 9, False, [1, 2], [2, 1], 0, '_wall'],
+        [1, 155, 4, 9, False, [1, 2], [2, 2], 0, '_neighbor_low_tag'],
+        [1, 199, 4, 9, False, [1, 2], [2, 3], 0, '_neighbor_high_tag'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'load_near_tag_wall_endpoints_',
+    'near_tag_searches_low_tags_',
+    'near_tag_searches_high_tags_',
+    'near_tag_neighbor_has_low_tag_',
+    'near_tag_neighbor_has_high_tag_',
+    'mark_near_tag_neighbor_low_',
+    'mark_near_tag_neighbor_high_',
+    'near_tag_wall_has_low_tag_',
+    'near_tag_wall_has_high_tag_',
+    'mark_near_tag_wall_',
+    'near_tag_wall_or_sector_has_tag_',
+    'near_tag_wall_has_neighbor_',
+), neartag_wall_tags_records))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
