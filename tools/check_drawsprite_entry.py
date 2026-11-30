@@ -1,4 +1,4 @@
-"""Verify the sprite renderer's entry frame and initial material decisions."""
+"""Verify the sprite renderer's entry frame, material, and projected bounds."""
 import argparse
 from hashlib import sha256
 import json
@@ -14,6 +14,7 @@ from check_start_hook import DS, image
 from compare_exe import TARGET_SHA256
 
 STACK = 0x3ff000
+MASK = 0xffffffff
 ANIMATE, NORMAL, REVERSE = 0x50758, 0x743d0, 0x74450
 
 
@@ -130,6 +131,97 @@ def check_sprite_material(memory, tile, owner, flags, animation, step, size, rep
         raise AssertionError('Sprite material published the wrong palette or shade')
 
 
+def signed(value, bits):
+    return ((value + (1 << (bits - 1))) % (1 << bits)) - (1 << (bits - 1))
+
+
+def check_sprite_projection(memory, flags, depth, animation, offsets, repeats, tile_size, base, aspect):
+    cpu = Uc(UC_ARCH_X86, UC_MODE_32)
+    cpu.mem_map(0, len(memory))
+    cpu.mem_write(0, memory)
+    cpu.reg_write(UC_X86_REG_ESP, STACK)
+
+    def put(address, fmt, *values):
+        cpu.mem_write(address, struct.pack(fmt, *values))
+
+    tile, sprite, screen_x = 93, DS + 0x2710a0 + 4 * 44, 173
+    frame = bytearray(range(0xc8))
+    for offset, fmt, value in ((0x64, '<I', flags), (0x68, '<i', depth), (0x6c, '<I', sprite),
+                               (0xa4, '<i', screen_x), (0xbc, '<I', 0xabcd0000 | tile)):
+        struct.pack_into(fmt, frame, offset, value)
+    cpu.mem_write(STACK, bytes(frame))
+    put(sprite + 0x14, '<BBbb', *repeats, *offsets)
+    put(DS + 0x1ed3a0 + 4 * tile, '<I', animation)
+    put(DS + 0x1f2020 + 2 * tile, '<h', tile_size[0])
+    put(DS + 0x1f4020 + 2 * tile, '<h', tile_size[1])
+    put(DS + 0x286b00, '<i', base)
+    put(DS + 0x286bac, '<i', aspect)
+
+    def stop_at_exit(emu, address, size, data):
+        emu.emu_stop()
+
+    projection_registers = []
+    guard_steps = []
+
+    def observe_projection(emu, address, size, data):
+        if address == 0x4d8fc:
+            projection_registers.extend(emu.reg_read(reg) for reg in (
+                UC_X86_REG_EAX, UC_X86_REG_EDX, UC_X86_REG_EDI, UC_X86_REG_ESI))
+        else:
+            guard_steps.append(address)
+
+    for address in (0x4d8fc, 0x4d916, 0x4d929):
+        cpu.hook_add(UC_HOOK_CODE, observe_projection, begin=address, end=address)
+    for address in (0x4d971, 0x4e133, 0x50266):
+        cpu.hook_add(UC_HOOK_CODE, stop_at_exit, begin=address, end=address)
+    cpu.emu_start(0x4d7f9, 0, count=160)
+    x = signed(animation >> 8, 8) + offsets[0]
+    y = signed(animation >> 16, 8) + offsets[1]
+    struct.pack_into('<i', frame, 0xb0, y)
+
+    if flags & 0x30 in (0x10, 0x20):
+        stop = 0x4e133
+    elif depth <= 1024:
+        stop = 0x50266
+    else:
+        quotient = (abs(base) << 19) // depth
+        if base < 0:
+            quotient = -quotient
+        x_scale = signed(repeats[0] * aspect, 32)
+        width = (quotient * signed(x_scale * tile_size[0], 32)) >> 30
+        height = (quotient * signed(repeats[1] * tile_size[1], 32)) >> 14
+        for offset, fmt, value in (
+            (0x60, '<i', tile_size[0]), (0x9c, '<i', tile_size[1]),
+            (0x88, '<I', width & MASK), (0xa8, '<I', width & MASK), (0x94, '<I', height & MASK),
+        ):
+            struct.pack_into(fmt, frame, offset, value)
+        if projection_registers != [height & MASK, height & MASK, x_scale & MASK, quotient & MASK]:
+            raise AssertionError(f'Wrong sprite projection registers: {projection_registers!r}')
+        width_failed = signed(width, 32) <= tile_size[0] >> 11
+        height_failed = signed(height, 32) >> 1 <= tile_size[1]
+        expected_steps = [] if width_failed else [0x4d916]
+        if not width_failed and not height_failed:
+            expected_steps.append(0x4d929)
+        if guard_steps != expected_steps:
+            raise AssertionError(f'Wrong sprite bounds check order: {guard_steps!r}')
+        if width_failed or height_failed:
+            stop = 0x50266
+        else:
+            stop = 0x4d971
+            left = screen_x - (signed(width, 32) >> 1)
+            if tile_size[0] & 1:
+                left += (quotient * x_scale) >> 31
+            delta = (quotient * signed(x_scale * x, 32)) >> 30
+            left += delta if flags & 4 else -delta
+            struct.pack_into('<I', frame, 0x5c, left & MASK)
+
+    if cpu.mem_read(STACK, 0xc8) != frame:
+        raise AssertionError('Wrong sprite projection frame fields or overwritten guards')
+    regs = tuple(cpu.reg_read(reg) for reg in (UC_X86_REG_EIP, UC_X86_REG_ESP, UC_X86_REG_EBP))
+    if regs != (stop, STACK, x & MASK):
+        raise AssertionError(f'Wrong orientation/depth exit or X offset: {regs!r}')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--exe', type=Path, required=True)
@@ -156,8 +248,21 @@ def main():
     )
     for case in material_cases:
         check_sprite_material(memory, *case)
-    result = json.dumps({'status': 'PASS', 'cases': len(cases) + len(material_cases),
-                         'entry': len(cases), 'material': len(material_cases)})
+    projection_cases = (
+        (0, 2048, 0x73807f01, (127, -128), (24, 35), (97, 51), 65536, 192),
+        (0x30, 65536, 0xff7f8013, (-128, 127), (234, 255), (655, 179), -16400, 760),
+        (0x10, 2048, 0x0140ff80, (18, -31), (0, 0), (0, 0), 0, 0),
+        (0x20, 1025, 0x00221740, (23, 26), (0, 0), (0, 0), 0, 0),
+        (0, 1024, 0x80341200, (-9, 63), (1, 1), (32, 16), 10, 80),
+        (0, -1, 0xffffffff, (-127, -128), (1, 1), (1, 1), 1, 1),
+        (0x2030, 1025, 0x00108000, (4, -8), (255, 3), (4096, 2048), 1024, -300),
+        (0x34, 1025, 0x00108000, (4, -8), (255, 15), (4095, 2048), 8000, 300),
+        (0, 1025, 0xf812ab01, (5, -3), (64, 1), (128, 21), 1, 65536),
+    )
+    for case in projection_cases:
+        check_sprite_projection(memory, *case)
+    result = json.dumps({'status': 'PASS', 'cases': len(cases) + len(material_cases) + len(projection_cases),
+                         'entry': len(cases), 'material': len(material_cases), 'projection': len(projection_cases)})
     args.output.write_text(result + '\n', encoding='utf-8')
     print(result)
 

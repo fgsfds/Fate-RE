@@ -150,112 +150,60 @@ section .sprite_x_repeat_exit align=1 vstart=0x4d787 follows=.sprite_owner_exit
 section .sprite_y_repeat_exit align=1 vstart=0x4d791 follows=.sprite_x_repeat_exit
     jbe near .branch_2b9c
 
-section .sprite_project align=1 vstart=0x4d7f9 follows=.sprite_y_repeat_exit
-    movsx eax, word [esp + 0xbc]
-    mov edx, dword [eax*4 + picanm]
-    sar edx, 8
-    and edx, 0xff
-    mov eax, dword [eax*4 + picanm]
-    movsx ebx, dl
-    mov edx, dword [esp + 0x6c]
-    sar eax, 0x10
-    movsx edx, byte [edx + 0x16]
-    and eax, 0xff
-    lea ebp, [ebx + edx]
-    movsx edx, al
-    mov eax, dword [esp + 0x6c]
-    movsx eax, byte [eax + 0x17]
-    add edx, eax
-    mov ch, byte [esp + 0x64]
-    mov dword [esp + 0xb0], edx
-    test ch, 0x30
+; C supplies the projection inputs, comparisons, and initial bounds.
+.branch_191 equ 0x4d85b
+.branch_287 equ 0x4d951
+.branch_2a3 equ 0x4d96d
+.branch_2a7 equ 0x4d971
+
+section .sprite_orientation_branch align=1 vstart=0x4d849 follows=.sprite_y_repeat_exit
     je short .branch_191
-    mov eax, dword [esp + 0x64]
-    and eax, 0x30
-    cmp eax, 0x30
+
+section .sprite_wall_branch align=1 vstart=0x4d855 follows=.sprite_orientation_branch
     jne near .branch_a69
 
-.branch_191:
-    mov edi, dword [esp + 0x68]
-    cmp edi, 0x400
+section .sprite_depth_branch align=1 vstart=0x4d865 follows=.sprite_wall_branch
     jle near .branch_2b9c
-    mov eax, dword [engine_286b00]
-    mov ebx, edi
-    mov edx, eax
-    sar edx, 0xd
-    shl eax, 0x13
+
+section .sprite_projection_divide align=1 vstart=0x4d87a follows=.sprite_depth_branch
     idiv ebx
-    mov edx, dword [esp + 0x6c]
-    mov esi, eax
-    xor eax, eax
-    mov al, byte [edx + 0x14]
-    mov ebx, dword [engine_286bac]
-    shl eax, 0x10
-    movsx ecx, word [esp + 0xbc]
+
+section .sprite_aspect_product align=1 vstart=0x4d898 follows=.sprite_projection_divide
     imul ebx
     shrd eax, edx, 0x10
-    mov edi, eax
-    movsx eax, word [nosplit ecx*2 + tilesizx]
-    mov dword [esp + 0x60], eax
-    movsx eax, word [nosplit ecx*2 + move_tile_heights]
-    mov ebx, edi
-    mov dword [esp + 0x9c], eax
-    imul ebx, dword [esp + 0x60]
-    mov eax, esi
+
+section .sprite_width_product align=1 vstart=0x4d8c4 follows=.sprite_aspect_product
     imul ebx
     shrd eax, edx, 0x1e
-    mov dword [esp + 0x88], eax
-    mov dword [esp + 0xa8], eax
-    mov eax, dword [esp + 0x6c]
-    xor ebx, ebx
-    mov edx, dword [esp + 0x9c]
-    mov bl, byte [eax + 0x15]
-    imul ebx, edx
-    mov eax, esi
+
+section .sprite_height_product align=1 vstart=0x4d8ed follows=.sprite_width_product
     imul ebx
     shrd eax, edx, 0xe
-    mov edx, eax
-    mov dword [esp + 0x94], eax
-    movsx eax, word [nosplit ecx*2 + tilesizx]
-    mov ebx, dword [esp + 0x88]
-    sar eax, 0xb
-    cmp eax, ebx
+
+section .sprite_width_branch align=1 vstart=0x4d910 follows=.sprite_height_product
     jge near .branch_2b9c
-    mov eax, edx
-    mov ecx, dword [esp + 0x9c]
-    sar eax, 1
-    cmp eax, ecx
+
+section .sprite_height_branch align=1 vstart=0x4d923 follows=.sprite_width_branch
     jle near .branch_2b9c
-    mov eax, ebx
-    mov edx, dword [esp + 0xa4]
-    sar eax, 1
-    sub edx, eax
-    mov cl, byte [esp + 0x60]
-    mov dword [esp + 0x5c], edx
-    test cl, 1
+
+section .sprite_center_branch align=1 vstart=0x4d941 follows=.sprite_height_branch
     je short .branch_287
-    mov ebx, edi
-    mov eax, esi
+
+section .sprite_center_product align=1 vstart=0x4d947 follows=.sprite_center_branch
     imul ebx
     shrd eax, edx, 0x1f
-    add dword [esp + 0x5c], eax
 
-.branch_287:
-    mov ebx, edi
-    imul ebx, ebp
-    mov eax, esi
-    mov ch, byte [esp + 0x64]
+section .sprite_x_offset_product align=1 vstart=0x4d95c follows=.sprite_center_product
     imul ebx
     shrd eax, edx, 0x1e
-    test ch, 4
+
+section .sprite_x_flip_branch align=1 vstart=0x4d965 follows=.sprite_x_offset_product
     jne short .branch_2a3
-    sub dword [esp + 0x5c], eax
+
+section .sprite_x_offset_exit align=1 vstart=0x4d96b follows=.sprite_x_flip_branch
     jmp short .branch_2a7
 
-.branch_2a3:
-    add dword [esp + 0x5c], eax
-
-.branch_2a7:
+section .sprite_raster align=1 vstart=0x4d971 follows=.sprite_x_offset_exit
     mov eax, dword [esp + 0x6c]
     mov edi, dword [globalposz]
     mov eax, dword [eax + 8]
