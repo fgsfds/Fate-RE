@@ -2043,6 +2043,32 @@ OBJECT_NAMES.update(dict.fromkeys((
     'maskwallscan_choose_viewport_bottom_',
     'maskwallscan_compare_column_bounds_',
 ), 'mwcolclp'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'maskwallscan_read_depth_and_shade_',
+    'maskwallscan_shade_palette_',
+    'maskwallscan_column_texture_inputs_',
+    'maskwallscan_test_texture_mask_',
+    'maskwallscan_sign_extend_texture_column_',
+    'maskwallscan_publish_column_remainder_',
+    'maskwallscan_wrap_column_mask_',
+    'maskwallscan_publish_wrapped_column_',
+    'maskwallscan_test_texture_row_shift_',
+    'maskwallscan_multiply_texture_offset_',
+    'maskwallscan_read_row_shift_count_',
+    'maskwallscan_shift_texture_offset_',
+), 'mwcolmat'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'maskwallscan_read_raster_column_',
+    'maskwallscan_read_depth_table_',
+    'maskwallscan_record_vstep_',
+    'maskwallscan_record_start_texel_',
+    'maskwallscan_read_first_raster_row_',
+    'maskwallscan_read_texture_base_',
+    'maskwallscan_draw_single_column_',
+    'maskwallscan_advance_single_column_',
+    'maskwallscan_test_single_scan_done_',
+    'maskwallscan_test_single_scan_unaligned_',
+), 'mwcolras'))
 OBJECT_NAMES['drawsprite_floor_occ_reused_wall_rows_load_mode_index_'] = 'spwrows'
 OBJECT_NAMES['drawsprite_floor_occ_reused_wall_rows_scale_mode_index_'] = 'spwrows'
 OBJECT_NAMES['drawsprite_floor_occ_reused_wall_rows_reused_mode_is_upper_'] = 'spdsp'

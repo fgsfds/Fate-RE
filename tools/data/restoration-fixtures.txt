@@ -214,3 +214,5 @@ check_maskwallscan_entry --exe {exe} --output {build}/maskwallscan-entry-behavio
 check_maskwallscan_setup --exe {exe} --output {build}/maskwallscan-setup-behavior.json | mwsetup
 check_maskwallscan_trim --exe {exe} --output {build}/maskwallscan-trim-behavior.json | mwsetup mwtrim
 check_maskwallscan_column_clip --exe {exe} --output {build}/maskwallscan-column-clip-behavior.json | mwcolclp
+check_maskwallscan_column_material --exe {exe} --output {build}/maskwallscan-column-material-behavior.json | mwcolmat
+check_maskwallscan_column_raster --exe {exe} --output {build}/maskwallscan-column-raster-behavior.json | mwcolras

@@ -11403,6 +11403,167 @@ LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
 
 
 
+LEAVES.update({
+    'maskwallscan_read_depth_and_shade_': (0x6ea5c, 26),
+    'maskwallscan_shade_palette_': (0x6ea7c, 7),
+    'maskwallscan_column_texture_inputs_': (0x6ea83, 42),
+    'maskwallscan_test_texture_mask_': (0x6eaaf, 5),
+    'maskwallscan_sign_extend_texture_column_': (0x6eab6, 5),
+    'maskwallscan_publish_column_remainder_': (0x6eabd, 6),
+    'maskwallscan_wrap_column_mask_': (0x6eac5, 4),
+    'maskwallscan_publish_wrapped_column_': (0x6eac9, 6),
+    'maskwallscan_test_texture_row_shift_': (0x6eacf, 5),
+    'maskwallscan_multiply_texture_offset_': (0x6ead6, 17),
+    'maskwallscan_read_row_shift_count_': (0x6eae9, 4),
+    'maskwallscan_shift_texture_offset_': (0x6eaed, 6),
+})
+LEAF_CODE_SLICES.update({
+    'maskwallscan_read_depth_and_shade_': ('maskwall_read_depth_', 9, 35, 43),
+    'maskwallscan_shade_palette_': ('maskwall_shade_palette_', 1, 8, 10),
+    'maskwallscan_column_texture_inputs_': ('maskwall_column_texture_', 10, 52, 69),
+    'maskwallscan_test_texture_mask_': ('maskwall_column_uses_mask_', 6, 11, 24),
+    'maskwallscan_sign_extend_texture_column_': ('maskwall_texture_dividend_high_', 0, 5, 6),
+    'maskwallscan_publish_column_remainder_': ('maskwall_publish_column_remainder_', 0, 6, 7),
+    'maskwallscan_wrap_column_mask_': ('maskwall_wrap_column_', 0, 4, 5),
+    'maskwallscan_publish_wrapped_column_': ('maskwall_publish_wrapped_column_', 0, 6, 7),
+    'maskwallscan_test_texture_row_shift_': ('maskwall_row_uses_shift_', 6, 11, 13),
+    'maskwallscan_multiply_texture_offset_': ('maskwall_scale_texture_column_', 7, 24, 30),
+    'maskwallscan_read_row_shift_count_': ('maskwall_shift_texture_column_', 7, 11, 25),
+    'maskwallscan_shift_texture_offset_': ('maskwall_shift_texture_column_', 17, 23, 25),
+})
+LEAF_CONTEXT_SHA256.update({
+    'maskwall_read_depth_': '68df4841b860d1b99883ab3a480c98b4a5e24bcecf1c3727c8b5bc64088674c4',
+    'maskwall_shade_palette_': '080578e50cc7484e803ce91ce4ac1ee5fcacc9c27a501d4378b19b3ad67e3cd2',
+    'maskwall_column_texture_': 'cd68eee4489e5a5a4a44eae0e1ffe8cbac5f8e335e64442f70fcdaed25a0758d',
+    'maskwall_column_uses_mask_': '5a585b472c42b74d2cec3fb6882a632cc1e13cbfe350db499e133ad87979835d',
+    'maskwall_texture_dividend_high_': 'c3d3c0a204d5ccb11abbb0be9b81e9dcf11e19a4178d3aa4f5a6db391d3622a1',
+    'maskwall_publish_column_remainder_': '3e063c84bb02a05d728033f0880ef02855ad5566717cbc8bcc05f32418ecaced',
+    'maskwall_wrap_column_': '4d7a3e59885abe5b1e8cf2048fc3ee530d831a1d250e1618762eab8e2e0ad927',
+    'maskwall_publish_wrapped_column_': '9cbc46d7394dc0ee5606c42e86ab0a0edb6901c0d8ebc24f23d8223ba921f841',
+    'maskwall_row_uses_shift_': 'feb6368d79f3e92c53184161e76d916b0b71c041f6803cafc63f5a7c9bb396ae',
+    'maskwall_scale_texture_column_': 'cfbaec01bcac533b0a946e2a2cd77393ad978143e66aad5e0440087e96483c62',
+    'maskwall_shift_texture_column_': '185c13005384611cb58c67eb281c67cca4bb64b7276c981d42da7743bc766ac3',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'maskwall_read_depth_': {22: ('_globvis', False, 0), 31: ('_globalshade', False, 0)},
+    'maskwall_shade_palette_': {4: ('getpalookup_', True, 0)},
+    'maskwall_column_texture_': {27: ('_raster_palette', False, 0), 33: ('_globalxpanning', False, 0), 46: ('_raster_texture_offset', False, 0)},
+    'maskwall_publish_column_remainder_': {2: ('_raster_texture_offset', False, 0)},
+    'maskwall_publish_wrapped_column_': {2: ('_raster_texture_offset', False, 0)},
+    'maskwall_scale_texture_column_': {12: ('_raster_texture_offset', False, 0), 20: ('_raster_texture_offset', False, 0)},
+    'maskwall_shift_texture_column_': {19: ('_raster_texture_offset', False, 0)},
+})
+maskwallscan_column_material_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 22, 4, 9, False, [1, 2], [2, 1], 0, '_globvis'],
+        [1, 31, 4, 9, False, [1, 2], [2, 2], 0, '_globalshade'],
+        [1, 47, 4, 9, True, [1, 2], [2, 3], 0, 'getpalookup_'],
+        [1, 80, 4, 9, False, [1, 2], [2, 4], 0, '_raster_palette'],
+        [1, 86, 4, 9, False, [1, 2], [2, 5], 0, '_globalxpanning'],
+        [1, 99, 4, 9, False, [1, 2], [2, 6], 0, '_raster_texture_offset'],
+        [1, 154, 4, 9, False, [1, 2], [2, 6], 0, '_raster_texture_offset'],
+        [1, 166, 4, 9, False, [1, 2], [2, 6], 0, '_raster_texture_offset'],
+        [1, 196, 4, 9, False, [1, 2], [2, 6], 0, '_raster_texture_offset'],
+        [1, 204, 4, 9, False, [1, 2], [2, 6], 0, '_raster_texture_offset'],
+        [1, 233, 4, 9, False, [1, 2], [2, 6], 0, '_raster_texture_offset'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'maskwall_read_depth_',
+    'maskwall_shade_palette_',
+    'maskwall_column_texture_',
+    'maskwall_column_uses_mask_',
+    'maskwall_texture_dividend_high_',
+    'maskwall_publish_column_remainder_',
+    'maskwall_wrap_column_',
+    'maskwall_publish_wrapped_column_',
+    'maskwall_row_uses_shift_',
+    'maskwall_scale_texture_column_',
+    'maskwall_shift_texture_column_',
+), maskwallscan_column_material_records))
+
+DATA_OFFSETS.update({'_raster_palette': 0x199010, '_raster_texture_offset': 0x199040})
+
+
+LEAVES.update({
+    'maskwallscan_read_raster_column_': (0x6eaf3, 4),
+    'maskwallscan_read_depth_table_': (0x6eaf7, 4),
+    'maskwallscan_record_vstep_': (0x6eafb, 27),
+    'maskwallscan_record_start_texel_': (0x6eb16, 49),
+    'maskwallscan_read_first_raster_row_': (0x6eb47, 3),
+    'maskwallscan_read_texture_base_': (0x6eb4a, 7),
+    'maskwallscan_draw_single_column_': (0x6eb51, 36),
+    'maskwallscan_advance_single_column_': (0x6eb75, 23),
+    'maskwallscan_test_single_scan_done_': (0x6eb8c, 8),
+    'maskwallscan_test_single_scan_unaligned_': (0x6eb9a, 5),
+})
+LEAF_CODE_SLICES.update({
+    'maskwallscan_read_raster_column_': ('maskwall_read_raster_column_', 6, 10, 15),
+    'maskwallscan_read_depth_table_': ('maskwall_read_column_depth_table_', 6, 10, 15),
+    'maskwallscan_record_vstep_': ('maskwall_record_vstep_', 2, 29, 32),
+    'maskwallscan_record_start_texel_': ('maskwall_record_start_texel_', 9, 58, 66),
+    'maskwallscan_read_first_raster_row_': ('maskwall_read_first_raster_row_', 6, 9, 14),
+    'maskwallscan_read_texture_base_': ('maskwall_read_texture_base_', 0, 7, 8),
+    'maskwallscan_draw_single_column_': ('maskwall_draw_single_column_', 5, 41, 47),
+    'maskwallscan_advance_single_column_': ('maskwall_advance_single_column_', 7, 30, 36),
+    'maskwallscan_test_single_scan_done_': ('maskwall_single_scan_done_', 6, 14, 27),
+    'maskwallscan_test_single_scan_unaligned_': ('maskwall_single_scan_unaligned_', 6, 11, 16),
+})
+LEAF_CONTEXT_SHA256.update({
+    'maskwall_read_column_depth_table_': '65c6ec82538aca4747a574e54893d9eb8fd4d2981d3c72fc19f51cccf0f75f99',
+    'maskwall_record_vstep_': '696a7c188399fd6c25bebd00e37733769d7496d9c6faa50ded51b9af1793dfe1',
+    'maskwall_read_raster_column_': '46ec7a3a86e16eb1f2350c83ddbd137faf46b5368e701f9ba6e4efa52eeee4f4',
+    'maskwall_record_start_texel_': '4019f9a44395cb82e9a837f092b5fe4785ad6b844a0f0113f4585ed1eb943f9f',
+    'maskwall_read_texture_base_': '4db7d111156a5130f59707a6bf4a9321832d463a69ff24711e57181be55e2e04',
+    'maskwall_read_first_raster_row_': '50c0797d81f3e5c5ec32c10ae987487531e5c41d550b13521ee276a7673ade19',
+    'maskwall_draw_single_column_': '20fe23cb557172a917a3a51c8037c90611d34a31a5b157e9297fbd1ba95ac9ed',
+    'maskwall_advance_single_column_': 'bdaf087c4c5bffe847ea5b1049a9f0200d16c2d2f6596a95a669ccb0184795c5',
+    'maskwall_single_scan_done_': '2b691faeb698d082292506f98eee121f4a3fed317ab2c38de1493222d19ef02d',
+    'maskwall_single_scan_unaligned_': '1bd266d806627181e1d9976a192053dbd5cd38360729293d4717128001ccdfe2',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'maskwall_record_vstep_': {9: ('_globalyscale', False, 0), 20: ('_globalhoriz', False, 0), 25: ('_raster_increment', False, 0)},
+    'maskwall_record_start_texel_': {16: ('_raster_increment', False, 0), 30: ('_globalzd', False, 0), 36: ('_raster_palette', False, 0), 49: ('_globalpicnum', False, 0), 54: ('_raster_position', False, 0)},
+    'maskwall_read_texture_base_': {3: ('_waloff', False, 0)},
+    'maskwall_draw_single_column_': {7: ('_raster_position', False, 0), 14: ('_row_offset', False, 0), 21: ('_raster_increment', False, 0), 29: ('_raster_texture_offset', False, 0), 37: ('mvlineasm1_', True, 0)},
+})
+maskwallscan_column_raster_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 24, 4, 9, False, [1, 2], [2, 1], 0, '_globalyscale'],
+        [1, 35, 4, 9, False, [1, 2], [2, 2], 0, '_globalhoriz'],
+        [1, 40, 4, 9, False, [1, 2], [2, 3], 0, '_raster_increment'],
+        [1, 78, 4, 9, False, [1, 2], [2, 3], 0, '_raster_increment'],
+        [1, 92, 4, 9, False, [1, 2], [2, 4], 0, '_globalzd'],
+        [1, 98, 4, 9, False, [1, 2], [2, 5], 0, '_raster_palette'],
+        [1, 111, 4, 9, False, [1, 2], [2, 6], 0, '_globalpicnum'],
+        [1, 116, 4, 9, False, [1, 2], [2, 7], 0, '_raster_position'],
+        [1, 131, 4, 9, False, [1, 2], [2, 8], 0, '_waloff'],
+        [1, 157, 4, 9, False, [1, 2], [2, 7], 0, '_raster_position'],
+        [1, 164, 4, 9, False, [1, 2], [2, 9], 0, '_row_offset'],
+        [1, 171, 4, 9, False, [1, 2], [2, 3], 0, '_raster_increment'],
+        [1, 179, 4, 9, False, [1, 2], [2, 10], 0, '_raster_texture_offset'],
+        [1, 187, 4, 9, True, [1, 2], [2, 11], 0, 'mvlineasm1_'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'maskwall_read_column_depth_table_',
+    'maskwall_record_vstep_',
+    'maskwall_read_raster_column_',
+    'maskwall_record_start_texel_',
+    'maskwall_read_texture_base_',
+    'maskwall_read_first_raster_row_',
+    'maskwall_draw_single_column_',
+    'maskwall_advance_single_column_',
+    'maskwall_single_scan_done_',
+    'maskwall_single_scan_unaligned_',
+), maskwallscan_column_raster_records))
+
+DATA_OFFSETS.update({'_raster_increment': 0x199020, '_raster_position': 0x199030, '_row_offset': 0x286bb0})
+FUNCTION_ADDRESSES['mvlineasm1_'] = 0x74370
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

@@ -152,108 +152,46 @@ section .select_bottom_branch align=1 vstart=0x49449 follows=.select_top_branch
 section .skip_empty_column_branch align=1 vstart=0x49456 follows=.select_bottom_branch
     jle near advance_column_raster
 
-section .maskwallscan_body align=1 vstart=0x4945c follows=.skip_empty_column_branch
-maskwallscan_body:
-    mov esi, dword [esp + 0x50]
-    mov eax, dword [esp + 0x74]
-    shl esi, 2
-    mov ebx, dword [globvis]
-    mov eax, dword [esi + eax]
-    mov ecx, dword [globalshade]
+; Remaining single-column texture branches and multiword operations at their original virtual addresses.
+apply_texture_mask equ 0x494c5
+scale_texture_column equ 0x494cf
+shift_texture_column equ 0x494e9
+prepare_row_raster equ 0x494f3
+
+section .scale_visibility_product align=1 vstart=0x49476 follows=.skip_empty_column_branch
     imul ebx
     shrd eax, edx, 0x10
-    mov edx, ecx
-    call getpalookup
-    mov edx, dword [esp + 0x2c]
-    shl eax, 8
-    mov ebx, dword [esp + 0x78]
-    add edx, eax
-    add esi, ebx
-    mov dword [engine_199010], edx
-    mov ecx, dword [globalxpanning]
-    mov eax, dword [esi]
-    add eax, ecx
-    mov esi, dword [esp + 0x54]
-    mov dword [engine_199040], eax
-    cmp eax, esi
-    jl short .branch_33f
-    cmp dword [esp + 0x38], 0
-    jne short .branch_335
-    mov edx, eax
-    sar edx, 0x1f
+
+section .wrap_texture_x_branch align=1 vstart=0x494ad follows=.scale_visibility_product
+    jl short scale_texture_column
+
+section .texture_mask_branch align=1 vstart=0x494b4 follows=.wrap_texture_x_branch
+    jne short apply_texture_mask
+
+section .texture_column_divide align=1 vstart=0x494bb follows=.texture_mask_branch
     idiv esi
-    mov dword [engine_199040], edx
-    jmp short .branch_33f
 
-.branch_335:
-    mov ebp, eax
-    and ebp, esi
-    mov dword [engine_199040], ebp
+section .texture_scale_join align=1 vstart=0x494c3 follows=.texture_column_divide
+    jmp short scale_texture_column
 
-.branch_33f:
-    cmp dword [esp + 0x34], 0
-    jne short .branch_359
-    mov edi, dword [esp + 0x4c]
-    mov eax, dword [engine_199040]
-    imul eax, edi
-    mov dword [engine_199040], eax
-    jmp short .branch_363
+section .texture_row_shift_branch align=1 vstart=0x494d4 follows=.texture_scale_join
+    jne short shift_texture_column
 
-.branch_359:
-    mov cl, byte [esp + 0x4c]
-    shl dword [engine_199040], cl
+section .texture_row_join align=1 vstart=0x494e7 follows=.texture_row_shift_branch
+    jmp short prepare_row_raster
 
-.branch_363:
-    mov eax, dword [esp + 0x50]
-    mov ebp, dword [esp + 0x74]
-    shl eax, 2
-    add eax, ebp
-    mov edx, dword [globalyscale]
-    mov eax, dword [eax]
-    imul eax, edx
-    mov ebx, dword [globalhoriz]
-    mov dword [engine_199020], eax
-    mov eax, dword [esp]
-    sub eax, ebx
-    mov ecx, dword [engine_199020]
-    inc eax
-    imul eax, ecx
-    mov edi, dword [esp + 0x48]
-    mov edx, dword [globalzd]
-    mov ebx, dword [engine_199010]
-    mov ecx, dword [esp + 0x10]
-    add eax, edx
-    movsx edx, word [globalpicnum]
-    mov dword [engine_199030], eax
-    mov eax, dword [esp]
-    mov ebp, dword [edx*4 + waloff]
-    mov edx, dword [engine_199030]
-    mov esi, dword [eax*4 + row_offset]
-    sub ecx, eax
-    mov eax, dword [engine_199020]
-    add edi, esi
-    mov esi, dword [engine_199040]
-    dec ecx
-    add esi, ebp
-    call mvlineasm1
+; Remaining single-column raster loop branches at their original virtual addresses.
+begin_four_column_groups equ 0x49bb8
 
-.branch_3e5:
-    mov eax, dword [esp + 0x44]
-    mov edx, dword [esp + 0x50]
-    mov ebx, dword [esp + 0x48]
-    add edx, eax
-    inc ebx
-    mov dword [esp + 0x50], edx
-    mov dword [esp + 0x48], ebx
+section .single_column_end_branch align=1 vstart=0x49594 follows=.texture_row_join
+    jg near begin_four_column_groups
 
-.branch_3fc:
-    mov eax, dword [esp + 0x50]
-    cmp eax, dword [esp + 0x28]
-    jg near .branch_a28
-    test byte [esp + 0x50], 3
+section .single_column_continuation align=1 vstart=0x4959f follows=.single_column_end_branch
     jne near begin_column_clip
-    jmp near .branch_a28
+    jmp near begin_four_column_groups
 
+section .maskwallscan_body align=1 vstart=0x495aa follows=.single_column_continuation
+maskwallscan_body:
 .branch_41a:
     xor bl, bl
     mov edi, 3

@@ -664,3 +664,5 @@ engine/maskwallscan_entry mwentry
 engine/maskwallscan_setup mwsetup
 engine/maskwallscan_trim mwtrim
 engine/maskwallscan_column_clip mwcolclp
+engine/maskwallscan_column_material mwcolmat
+engine/maskwallscan_column_raster mwcolras
