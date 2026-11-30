@@ -3376,6 +3376,40 @@ OBJECT_NAMES.update(dict.fromkeys((
     'getcliplines_face_horizontal_hit_arguments_',
 ), 'gclsprit'))
 OBJECT_NAMES.update(dict.fromkeys((
+    'getcliplines_wall_sprite_height_and_centering_',
+    'getcliplines_wall_sprite_animation_z_',
+    'getcliplines_wall_sprite_clearance_',
+    'getcliplines_wall_sprite_top_gate_',
+    'getcliplines_wall_sprite_animation_x_',
+    'getcliplines_wall_sprite_flip_x_',
+    'getcliplines_wall_sprite_axis_x_',
+    'getcliplines_wall_sprite_axis_y_',
+    'getcliplines_wall_sprite_tile_width_',
+    'getcliplines_wall_sprite_center_width_',
+    'getcliplines_wall_sprite_read_axis_x_',
+    'getcliplines_wall_sprite_width_argument_',
+    'getcliplines_wall_sprite_save_axis_y_',
+    'getcliplines_wall_sprite_first_x_',
+    'getcliplines_wall_sprite_second_x_',
+    'getcliplines_wall_sprite_first_y_',
+    'getcliplines_wall_sprite_load_y_base_',
+    'getcliplines_wall_sprite_push_search_radius_',
+    'getcliplines_wall_sprite_final_y_and_x_',
+    'getcliplines_wall_sprite_push_end_y_',
+    'getcliplines_wall_sprite_start_y_and_mid_x_',
+    'getcliplines_wall_sprite_push_end_x_',
+    'getcliplines_wall_sprite_save_end_y_and_mid_y_',
+    'getcliplines_wall_sprite_segment_test_',
+), 'gclwsprt'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'getcliplines_wall_sprite_centered_z_',
+    'getcliplines_wall_sprite_uncentered_z_',
+), 'gclsprit'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'getcliplines_wall_sprite_animation_gate_',
+    'getcliplines_wall_sprite_read_animation_',
+), 'zrangefs'))
+OBJECT_NAMES.update(dict.fromkeys((
     'getcliplines_face_vertical_radius_negate_',
     'getcliplines_face_vertical_stacked_tag_',
     'getcliplines_face_vertical_load_x_',

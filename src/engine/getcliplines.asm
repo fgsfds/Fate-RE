@@ -304,118 +304,42 @@ section .getcliplines_533af align=1 vstart=0x533af follows=.getcliplines_53370
 
 section .getcliplines_533d2 align=1 vstart=0x533d2 follows=.getcliplines_533af
     jmp near getcliplines_add_sprite_clipline
-    movsx ecx, word [ebp + 0xe]
-    xor edx, edx
-    movsx ecx, word [nosplit ecx*2 + tilesizy]
-    mov dl, byte [ebp + 0x15]
-    imul ecx, edx
-    mov al, byte [esp + 0x60]
-    shl ecx, 2
-    test al, 0x80
+
+section .getcliplines_533f4 align=1 vstart=0x533f4 follows=.getcliplines_533d2
     je short getcliplines_branch_77d
-    mov eax, ecx
-    mov edx, dword [ebp + 8]
-    sar eax, 1
-    add edx, eax
-    mov dword [esp + 0x28], edx
+
+section .getcliplines_53403 align=1 vstart=0x53403 follows=.getcliplines_533f4
     jmp short getcliplines_branch_784
-    mov eax, dword [ebp + 8]
-    mov dword [esp + 0x28], eax
-    movsx eax, word [ebp + 0xe]
-    shl eax, 2
-    test byte [eax + picanm+2], 0xff
+
+section .getcliplines_5341a align=1 vstart=0x5341a follows=.getcliplines_53403
     je short getcliplines_branch_7ba
-    mov eax, dword [eax + picanm]
-    sar eax, 0x10
-    and eax, 0xff
-    movsx edx, al
-    xor eax, eax
-    mov al, byte [ebp + 0x15]
-    imul eax, edx
-    mov edx, dword [esp + 0x28]
-    shl eax, 2
-    sub edx, eax
-    mov dword [esp + 0x28], edx
-    mov eax, dword [esp + 0x28]
-    mov edx, dword [esp + 0x9c]
-    mov ebx, dword [esp + 0x28]
-    sub eax, ecx
-    add ebx, edx
-    mov ecx, dword [esp + 0xa0]
-    mov edx, dword [esp]
-    mov dword [esp + 0x28], ebx
-    sub eax, ecx
-    cmp edx, ebx
+
+section .getcliplines_53467 align=1 vstart=0x53467 follows=.getcliplines_5341a
     jge near getcliplines_advance_sprite
-    cmp eax, edx
+
+section .getcliplines_5346f align=1 vstart=0x5346f follows=.getcliplines_53467
     jge near getcliplines_advance_sprite
-    movsx ebx, word [ebp + 0xe]
-    mov eax, dword [ebx*4 + picanm]
-    sar eax, 8
-    and eax, 0xff
-    movsx edx, al
-    movsx eax, byte [ebp + 0x16]
-    add eax, edx
-    mov edx, dword [esp + 0x60]
-    and edx, 4
-    test edx, edx
+
+section .getcliplines_5349a align=1 vstart=0x5349a follows=.getcliplines_5346f
     jle short getcliplines_branch_816
-    neg eax
-    movsx ecx, word [ebp + 0x1c]
-    mov edx, ecx
-    and edx, 0x7ff
-    movzx esi, byte [ebp + 0x14]
-    movsx edx, word [nosplit edx*2 + sintable]
-    imul edx, esi
-    mov dword [esp + 0x24], edx
-    lea edx, [ecx + 0x600]
-    and edx, 0x7ff
-    movsx edx, word [nosplit edx*2 + sintable]
-    imul edx, esi
-    movsx esi, word [nosplit ebx*2 + tilesizx]
-    mov ecx, esi
-    sar ecx, 1
-    add ecx, eax
-    mov eax, dword [esp + 0x24]
-    mov ebx, ecx
-    mov dword [esp + 0x20], edx
+
+section .getcliplines_534ec align=1 vstart=0x534ec follows=.getcliplines_5349a
     imul ebx
     shrd eax, edx, 0x10
-    mov edx, dword [esp + 0x74]
-    mov ebx, esi
-    sub edx, eax
-    mov eax, dword [esp + 0x24]
-    mov dword [esp + 0x74], edx
+
+section .getcliplines_53502 align=1 vstart=0x53502 follows=.getcliplines_534ec
     imul ebx
     shrd eax, edx, 0x10
-    mov edx, dword [esp + 0x74]
-    mov ebx, ecx
-    add edx, eax
-    mov eax, dword [esp + 0x20]
-    mov dword [esp + 0x68], edx
+
+section .getcliplines_53518 align=1 vstart=0x53518 follows=.getcliplines_53502
     imul ebx
     shrd eax, edx, 0x10
-    mov ebx, dword [esp + 0x70]
-    mov ecx, dword [esp + 0x58]
-    sub ebx, eax
-    mov eax, dword [esp + 0x20]
-    mov dword [esp + 0x70], ebx
-    mov ebx, esi
-    mov edi, dword [esp + 0x68]
+
+section .getcliplines_53536 align=1 vstart=0x53536 follows=.getcliplines_53518
     imul ebx
     shrd eax, edx, 0x10
-    mov edx, dword [esp + 0x70]
-    push ecx
-    add edx, eax
-    mov ebx, dword [esp + 0x78]
-    push edx
-    mov ecx, dword [esp + 0x78]
-    mov eax, dword [esp + 0x5c]
-    push edi
-    mov dword [esp + 0x70], edx
-    mov edx, dword [esp + 0x5c]
-    call clipinsideboxline
-    test eax, eax
+
+section .getcliplines_53560 align=1 vstart=0x53560 follows=.getcliplines_53536
     je near getcliplines_advance_sprite
     movsx eax, word [ebp + 0x1c]
     add eax, 0x300
@@ -864,7 +788,7 @@ section .getcliplines_533d2 align=1 vstart=0x533d2 follows=.getcliplines_533af
     add edx, esi
     add eax, edi
 
-section .getcliplines_53baf align=1 vstart=0x53baf follows=.getcliplines_533d2
+section .getcliplines_53baf align=1 vstart=0x53baf follows=.getcliplines_53560
     mov eax, dword [esp + 0x6c]
     movsx eax, word [nosplit eax*2 + nextspritesect]
     mov dword [esp + 0x6c], eax
