@@ -5282,47 +5282,47 @@ LEAF_CONTEXT_RECORDS['capture_flush_'] = {
 }
 
 LEAVES.update({
-    'masked_wall_tile_': (0x728cb, 20),
+    'masked_wall_tile_': (0x728cb, 36),
     'masked_wall_panning_': (0x728ef, 35),
     'masked_wall_shade_': (0x7292e, 9),
     'masked_wall_palette_': (0x72964, 10),
 })
 LEAF_CODE_SLICES.update({
-    'masked_wall_tile_': ('masked_wall_material_', 0x1, 0x15, 121),
-    'masked_wall_panning_': ('masked_wall_material_', 0x25, 0x48, 121),
-    'masked_wall_shade_': ('masked_wall_material_', 0x64, 0x6d, 121),
-    'masked_wall_palette_': ('masked_wall_material_', 0x6d, 0x77, 121),
+    'masked_wall_tile_': ('masked_wall_guard_context_', 0x2, 0x26, 123),
+    'masked_wall_panning_': ('masked_wall_guard_context_', 0x26, 0x49, 123),
+    'masked_wall_shade_': ('masked_wall_guard_context_', 0x65, 0x6e, 123),
+    'masked_wall_palette_': ('masked_wall_guard_context_', 0x6e, 0x78, 123),
 })
-LEAF_CONTEXT_SHA256['masked_wall_material_'] = 'e9eae0199d756780b2a40db07b334c42cf3c5e22f2ec7a9a10243117f914a829'
-LEAF_CONTEXT_FIXUPS['masked_wall_material_'] = {
-    0x6: ('_orientation', False, 0),
-    0x10: ('_picnum', False, 0),
-    0x21: ('_picnum', False, 0),
-    0x2b: ('_xpanning', False, 0),
-    0x35: ('_ypanning', False, 0),
-    0x3c: ('_picnum', False, 0),
-    0x43: ('_picanm', False, 0),
-    0x4e: ('_scan_wall', False, 0),
-    0x59: ('animateoffs_', True, 0),
-    0x60: ('_picnum', False, 0),
-    0x69: ('_shade', False, 0),
-    0x73: ('_pal', False, 0),
+LEAF_CONTEXT_SHA256['masked_wall_guard_context_'] = '7b77ae082a95e3606dd46c6c3c0dbeb080b52255bb6ac1c22bc861d6f59c043c'
+LEAF_CONTEXT_FIXUPS['masked_wall_guard_context_'] = {
+    0x7: ('_orientation', False, 0),
+    0x11: ('_picnum', False, 0),
+    0x22: ('_picnum', False, 0),
+    0x2c: ('_xpanning', False, 0),
+    0x36: ('_ypanning', False, 0),
+    0x3d: ('_picnum', False, 0),
+    0x44: ('_picanm', False, 0),
+    0x4f: ('_scan_wall', False, 0),
+    0x5a: ('animateoffs_', True, 0),
+    0x61: ('_picnum', False, 0),
+    0x6a: ('_shade', False, 0),
+    0x74: ('_pal', False, 0),
 }
-LEAF_CONTEXT_RECORDS['masked_wall_material_'] = {
+LEAF_CONTEXT_RECORDS['masked_wall_guard_context_'] = {
     'flat_groups': [2],
     'fixups': [
-        [1, 6, 4, 9, False, [1, 2], [2, 1], 0, '_orientation'],
-        [1, 16, 4, 9, False, [1, 2], [2, 2], 0, '_picnum'],
-        [1, 33, 4, 9, False, [1, 2], [2, 2], 0, '_picnum'],
-        [1, 43, 4, 9, False, [1, 2], [2, 3], 0, '_xpanning'],
-        [1, 53, 4, 9, False, [1, 2], [2, 4], 0, '_ypanning'],
-        [1, 60, 4, 9, False, [1, 2], [2, 2], 0, '_picnum'],
-        [1, 67, 4, 9, False, [1, 2], [2, 5], 0, '_picanm'],
-        [1, 78, 4, 9, False, [1, 2], [2, 6], 0, '_scan_wall'],
-        [1, 89, 4, 9, True, [1, 2], [2, 7], 0, 'animateoffs_'],
-        [1, 96, 4, 9, False, [1, 2], [2, 2], 0, '_picnum'],
-        [1, 105, 4, 9, False, [1, 2], [2, 8], 0, '_shade'],
-        [1, 115, 4, 9, False, [1, 2], [2, 9], 0, '_pal'],
+        [1, 7, 4, 9, False, [1, 2], [2, 1], 0, '_orientation'],
+        [1, 17, 4, 9, False, [1, 2], [2, 2], 0, '_picnum'],
+        [1, 34, 4, 9, False, [1, 2], [2, 2], 0, '_picnum'],
+        [1, 44, 4, 9, False, [1, 2], [2, 3], 0, '_xpanning'],
+        [1, 54, 4, 9, False, [1, 2], [2, 4], 0, '_ypanning'],
+        [1, 61, 4, 9, False, [1, 2], [2, 2], 0, '_picnum'],
+        [1, 68, 4, 9, False, [1, 2], [2, 5], 0, '_picanm'],
+        [1, 79, 4, 9, False, [1, 2], [2, 6], 0, '_scan_wall'],
+        [1, 90, 4, 9, True, [1, 2], [2, 7], 0, 'animateoffs_'],
+        [1, 97, 4, 9, False, [1, 2], [2, 2], 0, '_picnum'],
+        [1, 106, 4, 9, False, [1, 2], [2, 8], 0, '_shade'],
+        [1, 116, 4, 9, False, [1, 2], [2, 9], 0, '_pal'],
     ],
 }
 DATA_OFFSETS.update({

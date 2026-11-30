@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 1729,
-  "unique_code_bytes": 202438,
-  "le_pointers": 11271,
+  "unique_code_bytes": 202454,
+  "le_pointers": 11272,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -9872,12 +9872,12 @@
     {
       "symbol": "masked_wall_tile_",
       "object": "mwmat.obj",
-      "object_sha256": "cb8ce82fbe8a2acab25a445d156dcf0f6a3e643baec50d5b2005925f97a77d56",
-      "sha256": "af6c2e452b39ec43b1a5fed2cd74b9ac0ada0cd35ae43c243c7bc0ac794b86d9",
+      "object_sha256": "6b6085fe6f74a15d988d8b14222e8297c27032ce27582b8a304cd189c8b65952",
+      "sha256": "3711b4d58391edd2826f9efc8e4c18b158d58154e4eac2c1407a4ab3325d472b",
       "raw_offset": "0x728cb",
       "loaded_address": "0x4d2cb",
-      "bytes": 20,
-      "le_pointers": 2
+      "bytes": 36,
+      "le_pointers": 3
     },
     {
       "symbol": "masked_wall_panning_",

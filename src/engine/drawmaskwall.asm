@@ -160,16 +160,8 @@ drawmaskwall_:
     mov edx, edi
     mov eax, ebp
     call prepwall
-    ; Tile and orientation stores come from the checked C context.
-section .tile_guard align=1 vstart=0x4d2df follows=.text
-    test eax, 0xfffff000
-    je short .branch_15c
-    xor esi, esi
-    mov word [globalpicnum], si
-
-.branch_15c equ 0x4d2ef
-; The C panning block also tests the animation flags.
-section .animation align=1 vstart=0x4d312 follows=.tile_guard
+; C supplies the tile guard, panning, and animation flag test.
+section .animation align=1 vstart=0x4d312 follows=.text
     je short .branch_19b
     movsx edx, word [nosplit ebp*2 + scan_wall]
     add edx, 0x4000

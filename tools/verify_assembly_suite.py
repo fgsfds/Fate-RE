@@ -622,7 +622,6 @@ DRAWROOMS_POINTERS = {
 }
 DRAWMASKWALL_PARTS = (
     ('drawmaskwall_', 0x4d193, 312),
-    ('drawmaskwall_tile_guard', 0x4d2df, 16),
     ('drawmaskwall_animation', 0x4d312, 28),
     ('drawmaskwall_visibility', 0x4d337, 45),
     ('drawmaskwall_material_tail', 0x4d36e, 860),
@@ -2600,11 +2599,10 @@ NON_ROUTINE_KINDS.update({
 })
 
 GROUP_SLICES = {
-    'drawmaskwall_': (0, 1261),
-    'drawmaskwall_tile_guard': (312, 1261),
-    'drawmaskwall_animation': (328, 1261),
-    'drawmaskwall_visibility': (356, 1261),
-    'drawmaskwall_material_tail': (401, 1261),
+    'drawmaskwall_': (0, 1245),
+    'drawmaskwall_animation': (312, 1245),
+    'drawmaskwall_visibility': (340, 1245),
+    'drawmaskwall_material_tail': (385, 1245),
     'screencapture_': (0, 848),
     'capture_after_open': (14, 848),
     'capture_header_join': (27, 848),

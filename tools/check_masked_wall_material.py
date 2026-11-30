@@ -8,7 +8,7 @@ import struct
 from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE
 from unicorn.x86_const import (
     UC_X86_REG_EAX, UC_X86_REG_EBP, UC_X86_REG_EDI, UC_X86_REG_EDX,
-    UC_X86_REG_EIP, UC_X86_REG_ESP,
+    UC_X86_REG_EIP, UC_X86_REG_ESP, UC_X86_REG_ESI,
 )
 
 from check_start_hook import DS, image
@@ -34,6 +34,7 @@ def check(memory, tile, flags, shade, palette, visibility):
     cpu.reg_write(UC_X86_REG_ESP, STACK)
     cpu.reg_write(UC_X86_REG_EBP, SCAN)
     cpu.reg_write(UC_X86_REG_EDI, WALL)
+    cpu.reg_write(UC_X86_REG_ESI, 0xa5a55a5a)
     cpu.mem_write(STACK + 12, struct.pack('<I', SECTOR))
     cpu.mem_write(SECTOR + 32, bytes((visibility,)))
     cpu.mem_write(WALL + 14, struct.pack('<hhhb5B', -32512, 4, tile, shade,
@@ -70,6 +71,9 @@ def check(memory, tile, flags, shade, palette, visibility):
             cpu.reg_read(UC_X86_REG_EBP), cpu.reg_read(UC_X86_REG_EDI)) != (
             STOP, STACK, SCAN, WALL):
         raise AssertionError('Wrong material continuation or live frame')
+    expected_esi = 0xa5a55a5a if 0 <= tile < 4096 else 0
+    if cpu.reg_read(UC_X86_REG_ESI) != expected_esi:
+        raise AssertionError('Invalid-tile path did not preserve the expected ESI handoff')
     if calls != ([ANIMATE] if flags & 192 else []):
         raise AssertionError('Unexpected masked-wall animation calls')
     if flags & 192:
