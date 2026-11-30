@@ -217,6 +217,30 @@ def check_overlap(memory, left, right, other_left, other_right):
         raise AssertionError(f'Wrong overlap branch or live registers: {registers!r}')
 
 
+def check_intersection(memory, left, right, other_left, other_right):
+    cpu = Uc(UC_ARCH_X86, UC_MODE_32)
+    cpu.mem_map(0, len(memory))
+    cpu.mem_write(0, memory)
+    other = 11
+    for offset, value in ((0x1c5160 + SCAN * 4, left), (0x1c3160 + SCAN * 4, right),
+                          (0x1c5160 + other * 4, other_left), (0x1c3160 + other * 4, other_right)):
+        cpu.mem_write(DS + offset, struct.pack('<i', value))
+    for register, value in ((UC_X86_REG_ESP, STACK), (UC_X86_REG_EBP, SCAN),
+                            (UC_X86_REG_EBX, SCAN * 4), (UC_X86_REG_ECX, other * 4),
+                            (UC_X86_REG_ESI, other)):
+        cpu.reg_write(register, value)
+
+    stop = 0x4d4c9
+    cpu.emu_start(0x4d497, stop, count=30)
+    registers = tuple(cpu.reg_read(register) for register in (
+        UC_X86_REG_EIP, UC_X86_REG_ESP, UC_X86_REG_EAX, UC_X86_REG_ECX,
+        UC_X86_REG_EBX, UC_X86_REG_EDI, UC_X86_REG_EDX, UC_X86_REG_EBP, UC_X86_REG_ESI))
+    mask = 0xffffffff
+    if registers != (stop, STACK, max(left, other_left) & mask, min(right, other_right) & mask,
+                     other_right & mask, right & mask, SCAN * 4, SCAN, other):
+        raise AssertionError(f'Wrong intersection endpoints or live registers: {registers!r}')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--exe', type=Path, required=True)
@@ -246,10 +270,16 @@ def main():
                      (4, 8, -3, 4), (1, 10, 3, 6), (-2147483648, -1, -1, 2147483647))
     for case in overlap_cases:
         check_overlap(memory, *case)
+    intersection_cases = ((1, 10, 3, 6), (3, 6, 1, 10), (-11, -2, -7, -1),
+                          (0, 4, 4, 7), (4, 7, 0, 4), (-4, 6, -4, 6),
+                          (-2147483648, -1, -2, 2147483647))
+    for case in intersection_cases:
+        check_intersection(memory, *case)
     result = {'status': 'PASS',
-              'cases': len(CASES) + len(depth_cases) + len(picking_cases) + len(occlusion_cases) + len(overlap_cases),
+              'cases': len(CASES) + len(depth_cases) + len(picking_cases) + len(occlusion_cases) + len(overlap_cases) + len(intersection_cases),
               'material': len(CASES), 'depth': len(depth_cases), 'picking': len(picking_cases),
-              'occlusion': len(occlusion_cases), 'overlap': len(overlap_cases)}
+              'occlusion': len(occlusion_cases), 'overlap': len(overlap_cases),
+              'intersection': len(intersection_cases)}
     args.output.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(result))
 

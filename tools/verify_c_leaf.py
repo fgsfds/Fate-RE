@@ -5495,6 +5495,33 @@ LEAF_CONTEXT_RECORDS['overlap_scan_'] = {
     ],
 }
 
+LEAVES.update({
+    'masked_wall_intersection_left_': (0x72a97, 18),
+    'masked_wall_intersection_right_': (0x72ab3, 14),
+})
+LEAF_CODE_SLICES.update({
+    'masked_wall_intersection_left_': ('intersection_left_', 1, 0x13, 21),
+    'masked_wall_intersection_right_': ('intersection_right_', 2, 0x10, 25),
+})
+LEAF_CONTEXT_SHA256.update({
+    'intersection_left_': '6732f45146ae9b608936a360c062411db8c1789e7b428e1358f366c541dedfcd',
+    'intersection_right_': '7afa959e5944e6a5aef93cacde4a7d39d2f914601dd3fab203970c5e363af92b',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'intersection_left_': {3: ('_left_bound', False, 0), 9: ('_left_bound', False, 0)},
+    'intersection_right_': {4: ('_right_bound', False, 0), 10: ('_right_bound', False, 0)},
+})
+intersection_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 3, 4, 9, False, [1, 2], [2, 1], 0, '_left_bound'],
+        [1, 9, 4, 9, False, [1, 2], [2, 1], 0, '_left_bound'],
+        [1, 25, 4, 9, False, [1, 2], [2, 2], 0, '_right_bound'],
+        [1, 31, 4, 9, False, [1, 2], [2, 2], 0, '_right_bound'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys(('intersection_left_', 'intersection_right_'), intersection_records))
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

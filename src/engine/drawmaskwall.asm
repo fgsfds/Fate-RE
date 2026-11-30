@@ -248,20 +248,14 @@ section .occlusion_wallfront align=1 vstart=0x4d480 follows=.occlusion_left_exit
     call wallfront
     test eax, eax
     jne near .branch_44e
-    mov eax, dword [ecx + xb1]
-    mov edx, dword [ebx + xb1]
-    cmp eax, edx
-    jg short .branch_316
-    mov eax, edx
-
-.branch_316:
+; C selects the left endpoint and loads and compares the right bounds.
+section .occlusion_intersection_offsets align=1 vstart=0x4d4a9 follows=.occlusion_wallfront
     mov ecx, esi
     mov edx, ebp
     shl ecx, 2
     shl edx, 2
-    mov ebx, dword [ecx + xb2]
-    mov edi, dword [edx + xb2]
-    cmp ebx, edi
+
+section .occlusion_intersection_select align=1 vstart=0x4d4c1 follows=.occlusion_intersection_offsets
     jge short .branch_334
     mov ecx, ebx
     jmp short .branch_336
@@ -352,7 +346,7 @@ section .occlusion_wallfront align=1 vstart=0x4d480 follows=.occlusion_left_exit
 
 .branch_415 equ 0x4d5a8
 ; The upper merge loop is supplied by C.
-section .occlusion_lower_entry align=1 vstart=0x4d5ac follows=.occlusion_wallfront
+section .occlusion_lower_entry align=1 vstart=0x4d5ac follows=.occlusion_intersection_select
     jmp short .branch_44e
 
 .branch_41b:

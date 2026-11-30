@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 643,
-  "unique_code_bytes": 211947,
-  "le_pointers": 11250,
+  "routines": 645,
+  "unique_code_bytes": 211915,
+  "le_pointers": 11246,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -6973,13 +6973,37 @@
       "symbol": "drawmaskwall_occlusion_wallfront",
       "source": "src/engine/drawmaskwall.asm",
       "binary": "drawmaskwall.bin",
-      "sha256": "82f2eca9ce31c058004db290cffbdfe63b5f0876f254fdb2b9a41b67d2664873",
-      "bytes": 264,
+      "sha256": "a18cee7378c57c6088ea3e9bb0e59c94928f74089a7cf802fb519b9420b36c25",
+      "bytes": 23,
       "raw_offset": "0x72a80",
       "loaded_address": "0x4d480",
       "public_entry": "0x4d480",
       "binary_offset": 556,
-      "le_pointers": 10
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawmaskwall_occlusion_intersection_offsets",
+      "source": "src/engine/drawmaskwall.asm",
+      "binary": "drawmaskwall.bin",
+      "sha256": "38313852bc64182e4c5ffa9c90635825f7825b65254c02bd638dd7589eb26a39",
+      "bytes": 10,
+      "raw_offset": "0x72aa9",
+      "loaded_address": "0x4d4a9",
+      "public_entry": "0x4d4a9",
+      "binary_offset": 579,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawmaskwall_occlusion_intersection_select",
+      "source": "src/engine/drawmaskwall.asm",
+      "binary": "drawmaskwall.bin",
+      "sha256": "77e72eeaff1bede9bcdd59ce8e2e676e33ed091787d35cbb167c6cdc91f88f1b",
+      "bytes": 199,
+      "raw_offset": "0x72ac1",
+      "loaded_address": "0x4d4c1",
+      "public_entry": "0x4d4c1",
+      "binary_offset": 589,
+      "le_pointers": 6
     },
     {
       "symbol": "drawmaskwall_occlusion_lower_entry",
@@ -6990,7 +7014,7 @@
       "raw_offset": "0x72bac",
       "loaded_address": "0x4d5ac",
       "public_entry": "0x4d5ac",
-      "binary_offset": 820,
+      "binary_offset": 788,
       "le_pointers": 2
     },
     {
@@ -7002,7 +7026,7 @@
       "raw_offset": "0x72be1",
       "loaded_address": "0x4d5e1",
       "public_entry": "0x4d5e1",
-      "binary_offset": 837,
+      "binary_offset": 805,
       "le_pointers": 0
     },
     {
@@ -7014,7 +7038,7 @@
       "raw_offset": "0x72c35",
       "loaded_address": "0x4d635",
       "public_entry": "0x4d635",
-      "binary_offset": 858,
+      "binary_offset": 826,
       "le_pointers": 15
     },
     {
