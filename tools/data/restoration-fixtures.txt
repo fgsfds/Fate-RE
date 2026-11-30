@@ -269,3 +269,5 @@ check_getcliplines_floor_perimeter --exe {exe} --output {build}/getcliplines_flo
 check_neartag_entry --exe {exe} --output {build}/neartag_entry-behavior.json | ntagentr
 check_neartag_wall_tags --exe {exe} --output {build}/neartag_wall_tags-behavior.json | ntagwall
 check_neartag_wall_hit --exe {exe} --output {build}/neartag_wall_hit-behavior.json | ntagwhit
+check_neartag_sprite_gates --exe {exe} --output {build}/neartag_sprite_gates-behavior.json | ntagsprt ntagwall
+check_neartag_sprite_hit --exe {exe} --output {build}/neartag_sprite_hit-behavior.json | ntagshit ntagwhit
