@@ -708,3 +708,5 @@ engine/clipmove_entry clipent
 engine/clipmove_projection clipproj
 engine/clipmove_store clipstr
 engine/clipmove_sector clipsect
+engine/getcliplines_entry gclentry
+engine/getcliplines_facing gclface

@@ -168,6 +168,36 @@ INPUT_COLLECTOR_POINTERS = {
     0xbe8: 0xff87b, 0xbee: 0xff878, 0xbf7: 0xff87b, 0xbfe: 0xff87b,
     0xc03: 0xff87b, 0xc0c: 0xff87b,
 }
+GETCLIPLINES_PARTS = (
+    ('getcliplines_asm_52c88', 0x52c88, 9),
+    ('getcliplines_asm_52ca4', 0x52ca4, 6),
+    ('getcliplines_asm_52cf0', 0x52cf0, 2),
+    ('getcliplines_asm_52cf4', 0x52cf4, 3),
+    ('getcliplines_asm_52cfa', 0x52cfa, 12),
+    ('getcliplines_asm_52d0e', 0x52d0e, 10),
+    ('getcliplines_asm_52d83', 0x52d83, 6),
+    ('getcliplines_asm_52dbc', 0x52dbc, 5),
+    ('getcliplines_asm_52df1', 0x52df1, 2),
+    ('getcliplines_asm_52df5', 0x52df5, 6),
+    ('getcliplines_asm_52e05', 0x52e05, 2),
+    ('getcliplines_asm_52e0b', 0x52e0b, 6),
+    ('getcliplines_asm_52e1b', 0x52e1b, 2),
+    ('getcliplines_asm_52e21', 0x52e21, 6),
+    ('getcliplines_asm_52e31', 0x52e31, 2),
+    ('getcliplines_asm_52e37', 0x52e37, 6),
+    ('getcliplines_asm_52e6d', 0x52e6d, 6),
+    ('getcliplines_asm_52e75', 0x52e75, 2),
+    ('getcliplines_asm_52e81', 0x52e81, 2),
+    ('getcliplines_asm_52e9c', 0x52e9c, 2),
+    ('getcliplines_asm_52eaa', 0x52eaa, 2),
+    ('getcliplines_asm_52ec7', 0x52ec7, 6),
+    ('getcliplines_asm_52eda', 0x52eda, 2),
+    ('getcliplines_asm_52ee9', 0x52ee9, 2),
+    ('getcliplines_asm_52ef6', 0x52ef6, 2),
+    ('getcliplines_asm_52f09', 0x52f09, 2),
+    ('getcliplines_asm_52f16', 0x52f16, 2),
+    ('getcliplines_asm_52f1d', 0x52f1d, 3280),
+)
 GETCLIPLINES_POINTERS = {
     0x015: 0x309136, 0x078: 0x25fa60, 0x08a: 0x25fa60, 0x0e4: 0x30912e,
     0x0ea: 0x215f50, 0x0f5: 0x30912e, 0x105: 0x215f50, 0x114: 0x2fc3a0,
@@ -3185,8 +3215,10 @@ ROUTINES = [
        {site + 0x562f9 - address: target for site, target in GETZRANGE_POINTERS.items()
         if address <= site + 0x562f9 < address + size})
       for name, address, size in GETZRANGE_PARTS),
-    ('getcliplines_', 'engine/getcliplines.asm', 'getcliplines.bin',
-     0x52c88, 3941, GETCLIPLINES_POINTERS),
+    *((name, 'engine/getcliplines.asm', 'getcliplines.bin', address, size,
+       {site + 0x52c88 - address: target for site, target in GETCLIPLINES_POINTERS.items()
+        if address <= site + 0x52c88 < address + size})
+      for name, address, size in GETCLIPLINES_PARTS),
     ('faketimerhandler_', 'fate/faketimerhandler.asm', 'faketimerhandler.bin',
      0x31ec4, 1347, TIMER_CALLBACK_POINTERS),
     ('__CHP', 'runtime/chp.asm', 'chp.bin', 0x60304, 29, {}),
@@ -4099,7 +4131,7 @@ GROUP_SLICES = {
                 'thline_': (0, 290), 'thlineskipmodify_': (80, 290)}
 
 # The renderers pack their NASM sections in part order.
-for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS, DRAWALLS_PARTS, GETZRANGE_PARTS, CLIPMOVE_PARTS):
+for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS, DRAWALLS_PARTS, GETZRANGE_PARTS, CLIPMOVE_PARTS, GETCLIPLINES_PARTS):
     _group_size = sum(size for _, _, size in _parts)
     _group_offset = 0
     for _name, _, _size in _parts:
@@ -4588,7 +4620,9 @@ DATA_POINTER_SITES = {
                       **{name: tuple(site + 0x5291f - address for site in CLIPMOVE_POINTERS
                                       if address <= site + 0x5291f < address + size)
                          for name, address, size in CLIPMOVE_PARTS},
-                      'getcliplines_': GETCLIPLINES_POINTERS.keys(),
+                      **{name: tuple(site + 0x52c88 - address for site in GETCLIPLINES_POINTERS
+                                      if address <= site + 0x52c88 < address + size)
+                         for name, address, size in GETCLIPLINES_PARTS},
                       'faketimerhandler_': TIMER_CALLBACK_POINTERS.keys(),
                       'start_sequence_': START_SEQUENCE_POINTERS.keys(), 'slopevlin2_': {16, 22, 51, 63}, 'hlineasm4_': {37, 71, 104, 77, 110, 182, 152, 31}, 'mvlineasm4_': {2, 8, 141, 147, 24, 153, 30, 159, 171, 46, 52, 68, 74, 338, 90, 350, 96, 356, 362, 368, 116, 122}, 'vlineasm4_': {2, 8, 140, 24, 153, 30, 159, 165, 171, 46, 307, 52, 313, 319, 68, 325, 74, 90, 96, 112, 118}, 'tvlineasm2_': {10, 32, 274, 280}, 'mhline_': {16, 46, 61}, 'mhlineskipmodify_': {22, 34},
                       'thline_': {16, 36, 51}, 'thlineskipmodify_': {24, 36}}
