@@ -21849,6 +21849,119 @@ LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
 ), automap_sector_records))
 
 
+DATA_OFFSETS.update({
+    '_automap_texture_flags': 0x2891d7,
+    '_automap_texture_x_vector': 0x286a80,
+    '_automap_texture_y_vector': 0x286a4c,
+    '_automap_texture_cross_vector': 0x286a50,
+})
+AUTOMAP_REUSED_LEAVES = {
+    'automap_reuse_5a284_': 'drawsprite_raster_state_visibility_factor_',
+    'automap_reuse_5aa58_': 'automap_wall_59f36_',
+    'automap_reuse_5aa91_': 'automap_wall_59f6f_',
+    'automap_reuse_5aaa6_': 'automap_wall_59f84_',
+    'automap_reuse_5ab1a_': 'automap_wall_59f36_',
+    'automap_reuse_5abe5_': 'automap_wall_59f36_',
+    'automap_reuse_5ac1e_': 'automap_wall_59f6f_',
+    'automap_reuse_5ac33_': 'automap_wall_59f84_',
+    'automap_reuse_5ad12_': 'automap_wall_5a041_',
+    'automap_reuse_5ada8_': 'drawsprite_floor_material_mark_tile_',
+    'automap_reuse_5aee7_': 'drawsprite_floor_material_sector_visibility_factor_',
+}
+LEAVES.update({
+    'automap_reuse_5a284_': (0x7f884, 13),
+    'automap_reuse_5aa58_': (0x80058, 35),
+    'automap_reuse_5aa91_': (0x80091, 14),
+    'automap_reuse_5aaa6_': (0x800a6, 18),
+    'automap_reuse_5ab1a_': (0x8011a, 35),
+    'automap_reuse_5abe5_': (0x801e5, 35),
+    'automap_reuse_5ac1e_': (0x8021e, 14),
+    'automap_reuse_5ac33_': (0x80233, 18),
+    'automap_reuse_5ad12_': (0x80312, 25),
+    'automap_reuse_5ada8_': (0x803a8, 26),
+    'automap_reuse_5aee7_': (0x804e7, 13),
+})
+LEAF_CODE_SLICES.update({name: LEAF_CODE_SLICES[source]
+                         for name, source in AUTOMAP_REUSED_LEAVES.items()})
+LEAVES.update({
+    'automap_texture_5a223_': (0x7f823, 37),
+    'automap_texture_5a24a_': (0x7f84a, 2),
+    'automap_texture_5a24c_': (0x7f84c, 2),
+    'automap_texture_5a250_': (0x7f850, 18),
+    'automap_texture_5a268_': (0x7f868, 2),
+    'automap_texture_5a26a_': (0x7f86a, 15),
+    'automap_texture_5a280_': (0x7f880, 2),
+    'automap_texture_5a297_': (0x7f897, 5),
+    'automap_texture_5a29c_': (0x7f89c, 15),
+    'automap_texture_5a2ad_': (0x7f8ad, 48),
+})
+LEAF_CODE_SLICES.update({
+    'automap_texture_5a223_': ('automap_floor_shade_below_palette_max_', 7, 44, 60),
+    'automap_texture_5a24a_': ('automap_use_palette_max_shade_', 0, 2, 3),
+    'automap_texture_5a24c_': ('automap_floor_shade_is_positive_', 0, 2, 11),
+    'automap_texture_5a250_': ('automap_palette_limit_below_sector_shade_', 7, 25, 30),
+    'automap_texture_5a268_': ('automap_clear_floor_shade_', 0, 2, 3),
+    'automap_texture_5a26a_': ('automap_floor_changes_visibility_', 14, 29, 53),
+    'automap_texture_5a280_': ('automap_floor_changes_visibility_', 34, 36, 53),
+    'automap_texture_5a297_': ('automap_save_scaled_visibility_', 0, 5, 6),
+    'automap_texture_5a29c_': ('automap_uses_wall_aligned_texture_', 1, 16, 26),
+    'automap_texture_5a2ad_': ('automap_build_unaligned_axes_', 6, 54, 61),
+})
+LEAF_CONTEXT_SHA256.update({
+    'automap_floor_shade_below_palette_max_': '77bff7a3fc95030c9084ab517592f9dcff012410e0373283ba409a4dbfc1b46c',
+    'automap_use_sector_shade_': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
+    'automap_use_palette_max_shade_': '9dbdd75a2520874388427ea903f2a414435e178f0eb872d390d8b5369b840f91',
+    'automap_floor_shade_is_positive_': '37c0f70e3cf954b73c71809acb5580d7ee108ff8d38f4378b597815628f1cf69',
+    'automap_palette_limit_below_sector_shade_': 'e01fcc5048cfa715874aeb0e25752e8cba589fc5aa3220a3430b4f4b760b9b47',
+    'automap_clear_floor_shade_': '251447ee91a9067dcd6ab96703133f617565974cd6c4819021760c4688c91abf',
+    'automap_floor_changes_visibility_': 'e3697dd1e00dd74a43e895f4db4b3930f896586a26266a6b8f8c79019f70ebcb',
+    'automap_save_scaled_visibility_': '18b4e75adec44b6915dc0a046efe5033f57dfdcc1098b1872e346846add88bed',
+    'automap_uses_wall_aligned_texture_': 'e3eb72909a16d4770563206bdc24b43d6e2015e645f40f9189217de688b30eb2',
+    'automap_build_unaligned_axes_': 'cdde57039467295b5d5ada867cd21518e0fe6fbe57956645ba29dd44bb132a57',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'automap_floor_shade_below_palette_max_': {10: ('_globalpicnum', False, 0), 17: ('_waloff', False, 0), 24: ('_numpalookups', False, 0), 29: ('_globalbufplc', False, 0)},
+    'automap_palette_limit_below_sector_shade_': {10: ('_numpalookups', False, 0)},
+    'automap_floor_changes_visibility_': {15: ('_globalshade', False, 0), 20: ('_globalvis', False, 0), 25: ('_globvis', False, 0)},
+    'automap_save_scaled_visibility_': {1: ('_globvis', False, 0)},
+    'automap_uses_wall_aligned_texture_': {4: ('_globalorientation', False, 0), 10: ('_automap_texture_flags', False, 0)},
+    'automap_build_unaligned_axes_': {11: ('_globalposx', False, 0), 20: ('_automap_texture_x_vector', False, 0), 29: ('_automap_texture_cross_vector', False, 0), 37: ('_globalposy', False, 0), 46: ('_automap_texture_y_vector', False, 0)},
+})
+automap_texture_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 10, 4, 9, False, [1, 2], [2, 1], 0, '_globalpicnum'],
+        [1, 17, 4, 9, False, [1, 2], [2, 2], 0, '_waloff'],
+        [1, 24, 4, 9, False, [1, 2], [2, 3], 0, '_numpalookups'],
+        [1, 29, 4, 9, False, [1, 2], [2, 4], 0, '_globalbufplc'],
+        [1, 84, 4, 9, False, [1, 2], [2, 3], 0, '_numpalookups'],
+        [1, 122, 4, 9, False, [1, 2], [2, 5], 0, '_globalshade'],
+        [1, 127, 4, 9, False, [1, 2], [2, 6], 0, '_globalvis'],
+        [1, 132, 4, 9, False, [1, 2], [2, 7], 0, '_globvis'],
+        [1, 161, 4, 9, False, [1, 2], [2, 7], 0, '_globvis'],
+        [1, 170, 4, 9, False, [1, 2], [2, 8], 0, '_globalorientation'],
+        [1, 176, 4, 9, False, [1, 2], [2, 9], 0, '_automap_texture_flags'],
+        [1, 203, 4, 9, False, [1, 2], [2, 10], 0, '_globalposx'],
+        [1, 212, 4, 9, False, [1, 2], [2, 11], 0, '_automap_texture_x_vector'],
+        [1, 221, 4, 9, False, [1, 2], [2, 12], 0, '_automap_texture_cross_vector'],
+        [1, 229, 4, 9, False, [1, 2], [2, 13], 0, '_globalposy'],
+        [1, 238, 4, 9, False, [1, 2], [2, 14], 0, '_automap_texture_y_vector'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'automap_floor_shade_below_palette_max_',
+    'automap_use_sector_shade_',
+    'automap_use_palette_max_shade_',
+    'automap_floor_shade_is_positive_',
+    'automap_palette_limit_below_sector_shade_',
+    'automap_clear_floor_shade_',
+    'automap_floor_changes_visibility_',
+    'automap_save_scaled_visibility_',
+    'automap_uses_wall_aligned_texture_',
+    'automap_build_unaligned_axes_',
+), automap_texture_records))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

@@ -11,6 +11,7 @@ from compare_exe import TARGET_SHA256
 from le_fixups import read_le_fixups
 from match_objects import read_object
 from verify_c_leaf import (LEAVES, EMPTY_GAME_HOOKS, DISABLED_MENU_HOOKS, DATA_OFFSETS,
+                           AUTOMAP_REUSED_LEAVES,
                            CODE_OFFSETS, FUNCTION_ADDRESSES,
                            SPRITE_PATH_BOARDS, WALLSCAN_SHARED_C, WALLSCAN_SHARED_C_SUBSLICES,
                            bind_leaf_details, verify_leaf_relocations)
@@ -4346,6 +4347,19 @@ OBJECT_NAMES.update(dict.fromkeys((
     'automap_sector_5a21e_',
 ), 'mapsect'))
 OBJECT_NAMES['automap_mark_floor_tile_'] = OBJECT_NAMES['drawsprite_floor_material_mark_tile_']
+OBJECT_NAMES.update({name: OBJECT_NAMES[source] for name, source in AUTOMAP_REUSED_LEAVES.items()})
+OBJECT_NAMES.update(dict.fromkeys((
+    'automap_texture_5a223_',
+    'automap_texture_5a24a_',
+    'automap_texture_5a24c_',
+    'automap_texture_5a250_',
+    'automap_texture_5a268_',
+    'automap_texture_5a26a_',
+    'automap_texture_5a280_',
+    'automap_texture_5a297_',
+    'automap_texture_5a29c_',
+    'automap_texture_5a2ad_',
+), 'maptrans'))
 OBJECT_NAMES.update(dict.fromkeys((
     'neartag_sprite_scan_high_tag_mode_',
     'neartag_sprite_scan_high_tag_mode_zero_extend_',

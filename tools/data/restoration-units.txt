@@ -744,3 +744,4 @@ engine/rotated_sprite_finish rotfin
 engine/automap_entry mapentry
 engine/automap_wall mapwall
 engine/automap_sector mapsect
+engine/automap_texture maptrans
