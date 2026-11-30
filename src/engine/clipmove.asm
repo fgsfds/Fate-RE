@@ -114,140 +114,69 @@ section .clipmove_52aba align=1 vstart=0x52aba follows=.clipmove_52a78
     inc edx
     cmp edx, 3
     jle short clipmove_prior
-    movsx ecx, word [line_index]
-    lea edx, [goal_y]
-    lea eax, [goal_x]
-    mov ebx, ecx
-    call keepaway
-    mov eax, [goal_x]
-    mov ebx, [hit_x]
-    mov esi, [goal_y]
-    sub eax, ebx
-    mov ebp, [hit_y]
-    shl eax, 14
-    sub esi, ebp
-    mov [x_vector], eax
-    movsx eax, word [remaining]
-    shl esi, 14
-    cmp eax, 3
+
+section .clipmove_52aff align=1 vstart=0x52aff follows=.clipmove_52aba
     jne short clipmove_record_line
-    movsx eax, word [nosplit ecx*2+line_hits]
-    mov [result], eax
-    movsx eax, word [remaining]
-    mov edx, [line_index]
-    mov [nosplit eax*2+trace_hits], dx
-    mov eax, [hit_x]
-    mov [edi], eax
-    mov edx, [y_ptr]
-    mov eax, [hit_y]
-    mov ebx, [remaining]
-    mov [edx], eax
-    mov eax, [x_vector]
-    dec ebx
-    or eax, esi
-    mov [remaining], ebx
-    test eax, eax
+
+section .clipmove_52b3e align=1 vstart=0x52b3e follows=.clipmove_52aff
     je short clipmove_find_sector
-    cmp word [line_index], 0
+
+section .clipmove_52b46 align=1 vstart=0x52b46 follows=.clipmove_52b3e
     jl short clipmove_find_sector
-    test bx, bx
+
+section .clipmove_52b4b align=1 vstart=0x52b4b follows=.clipmove_52b46
     jg near clipmove_trace
-    xor ecx, ecx
+
+section .clipmove_52b53 align=1 vstart=0x52b53 follows=.clipmove_52b4b
     jmp short clipmove_test_candidate
-    lea esi, [ecx+ecx]
-    mov edx, [y_ptr]
-    mov eax, [edi]
-    movsx ebx, word [esi+clip_sectors]
-    mov edx, [edx]
-    call inside
-    cmp eax, 1
+
+section .clipmove_52b6f align=1 vstart=0x52b6f follows=.clipmove_52b53
     jne short clipmove_next_candidate
-    mov edx, [sector_ptr]
-    mov ax, [esi+clip_sectors]
-    mov [edx], ax
+
+section .clipmove_52b7f align=1 vstart=0x52b7f follows=.clipmove_52b6f
     jmp near clipmove_result
-    inc ecx
-    movsx eax, word [clip_sector_count]
-    cmp ecx, eax
+
+section .clipmove_52b8e align=1 vstart=0x52b8e follows=.clipmove_52b7f
     jl short clipmove_candidate
-    mov eax, [sector_ptr]
-    mov word [eax], -1
-    movsx ecx, word [numsectors]
-    mov esi, 0x7fffffff
+
+section .clipmove_52ba5 align=1 vstart=0x52ba5 follows=.clipmove_52b8e
     jmp near clipmove_next_sector
-    mov edx, [y_ptr]
-    movsx ebp, cx
-    mov eax, [edi]
-    mov ebx, ebp
-    mov edx, [edx]
-    call inside
-    cmp eax, 1
+
+section .clipmove_52bbf align=1 vstart=0x52bbf follows=.clipmove_52ba5
     jne near clipmove_next_sector
-    mov eax, ecx
-    shl eax, 2
-    add eax, ecx
-    shl eax, 3
-    mov dx, [eax+ceil_flags]
-    xor dh, dh
-    and dl, 2
-    movsx edx, dx
-    test edx, edx
+
+section .clipmove_52be0 align=1 vstart=0x52be0 follows=.clipmove_52bbf
     je short clipmove_flat_ceil
-    mov ebx, [y_ptr]
-    mov eax, ebp
-    mov edx, [edi]
-    mov ebx, [ebx]
-    call ceil_slope
-    mov edx, [z_ptr]
-    mov ebx, [edx]
-    sub eax, ebx
-    mov ebx, eax
+
+section .clipmove_52bfb align=1 vstart=0x52bfb follows=.clipmove_52be0
     jmp short clipmove_check_ceil
-    mov ebx, [eax+ceil_base]
-    mov eax, [z_ptr]
-    sub ebx, [eax]
-    test ebx, ebx
+
+section .clipmove_52c0b align=1 vstart=0x52c0b follows=.clipmove_52bfb
     jle short clipmove_check_floor
-    cmp ebx, esi
+
+section .clipmove_52c0f align=1 vstart=0x52c0f follows=.clipmove_52c0b
     jge short clipmove_next_sector
     jmp short clipmove_closer
-    mov eax, ecx
-    shl eax, 2
-    add eax, ecx
-    shl eax, 3
-    mov dx, [eax+floor_flags]
-    xor dh, dh
-    and dl, 2
-    movsx edx, dx
-    test edx, edx
+
+section .clipmove_52c2e align=1 vstart=0x52c2e follows=.clipmove_52c0f
     je short clipmove_flat_floor
-    mov ebx, [y_ptr]
-    movsx eax, cx
-    mov edx, [edi]
-    mov ebx, [ebx]
-    call floor_slope
-    mov ebx, [z_ptr]
-    mov ebx, [ebx]
-    sub ebx, eax
+
+section .clipmove_52c48 align=1 vstart=0x52c48 follows=.clipmove_52c2e
     jmp short clipmove_check_distance
-    mov ebx, [z_ptr]
-    mov ebp, [eax+floor_base]
-    mov ebx, [ebx]
-    sub ebx, ebp
-    test ebx, ebx
+
+section .clipmove_52c5a align=1 vstart=0x52c5a follows=.clipmove_52c48
     jg short clipmove_outside_height
-    mov eax, [sector_ptr]
-    mov [eax], cx
+
+section .clipmove_52c63 align=1 vstart=0x52c63 follows=.clipmove_52c5a
     jmp short clipmove_result
-    cmp ebx, esi
+
+section .clipmove_52c67 align=1 vstart=0x52c67 follows=.clipmove_52c63
     jge short clipmove_next_sector
-    mov eax, [sector_ptr]
-    mov esi, ebx
-    mov [eax], cx
-    dec ecx
-    test ecx, ecx
+
+section .clipmove_52c75 align=1 vstart=0x52c75 follows=.clipmove_52c67
     jge near clipmove_sector
-    mov eax, [result]
+
+section .clipmove_52c7f align=1 vstart=0x52c7f follows=.clipmove_52c75
     add esp, 48
     pop ebp
     pop edi
