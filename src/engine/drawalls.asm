@@ -308,48 +308,10 @@ section .bunch_457de align=1 vstart=0x457de follows=.bunch_457cf
     imul ebx
     shrd eax, edx, 4
 
-section .bunch_4585b align=1 vstart=0x4585b follows=.bunch_457de
-    mov eax, 0x20
-    mov si, word [engine_289146]
-    movsx edx, word [globalpicnum]
-    mov edi, dword [engine_286b88]
-    sub eax, esi
-    movsx edx, word [nosplit edx*2 + tilesizy]
-    mov word [engine_289146], ax
-    sar edx, 1
-    movsx ecx, ax
-    mov eax, dword [globalypanning]
-    add edx, edi
-    shl eax, 0x18
-    shl edx, cl
-    movsx ecx, word [engine_289146]
-    add edx, eax
-    mov eax, 8
-    sub ecx, 0x13
-    mov bh, byte [engine_286a85]
-    shl eax, cl
-    mov dword [globalzd], edx
-    mov dword [globalyscale], eax
-    test bh, 1
+section .bunch_458bc align=1 vstart=0x458bc follows=.bunch_457de
     je short bunch_branch_2c1
-    mov ebp, eax
-    mov eax, edx
-    neg ebp
-    neg eax
-    mov dword [globalyscale], ebp
-    mov dword [globalzd], eax
-    movsx eax, word [globalpicnum]
-    mov al, byte [eax + picsiz]
-    and al, 0xf
-    mov edx, 0xb
-    and eax, 0xff
-    sub edx, eax
-    movsx eax, word [engine_289150]
-    sub edx, eax
-    mov eax, dword [esp]
-    mov esi, 0xffffffff
-    movsx eax, word [nosplit eax*2 + bunchfirst]
-    mov dword [esp + 8], edx
+
+section .bunch_45909 align=1 vstart=0x45909 follows=.bunch_458bc
     jmp near bunch_branch_599
     movsx eax, word [nosplit ebx*2 + scan_wall_index]
     mov ebx, eax
@@ -596,7 +558,7 @@ section .bunch_4585b align=1 vstart=0x4585b follows=.bunch_457de
     mov eax, dword [esp + 0xc]
     mov dword [globalhoriz], eax
 
-section .bunch_45cfa align=1 vstart=0x45cfa follows=.bunch_4585b
+section .bunch_45cfa align=1 vstart=0x45cfa follows=.bunch_45909
     je near bunch_branch_d16
 
 section .bunch_45d12 align=1 vstart=0x45d12 follows=.bunch_45cfa
@@ -625,48 +587,10 @@ section .bunch_45e19 align=1 vstart=0x45e19 follows=.bunch_45e0a
     imul ebx
     shrd eax, edx, 4
 
-section .bunch_45e96 align=1 vstart=0x45e96 follows=.bunch_45e19
-    mov eax, 0x20
-    mov cx, word [engine_289146]
-    movsx edx, word [globalpicnum]
-    mov edi, dword [engine_286b88]
-    sub eax, ecx
-    movsx edx, word [nosplit edx*2 + tilesizy]
-    mov word [engine_289146], ax
-    sar edx, 1
-    movsx ecx, ax
-    mov eax, dword [globalypanning]
-    add edx, edi
-    shl eax, 0x18
-    shl edx, cl
-    movsx ecx, word [engine_289146]
-    add edx, eax
-    mov eax, 8
-    sub ecx, 0x13
-    mov bh, byte [engine_286a85]
-    shl eax, cl
-    mov dword [globalzd], edx
-    mov dword [globalyscale], eax
-    test bh, 1
+section .bunch_45ef7 align=1 vstart=0x45ef7 follows=.bunch_45e19
     je short bunch_branch_8fc
-    mov ebp, eax
-    mov eax, edx
-    neg ebp
-    neg eax
-    mov dword [globalyscale], ebp
-    mov dword [globalzd], eax
-    movsx eax, word [globalpicnum]
-    mov al, byte [eax + picsiz]
-    and al, 0xf
-    mov edx, 0xb
-    and eax, 0xff
-    sub edx, eax
-    movsx eax, word [engine_289150]
-    sub edx, eax
-    mov eax, dword [esp]
-    mov esi, 0xffffffff
-    movsx eax, word [nosplit eax*2 + bunchfirst]
-    mov dword [esp + 8], edx
+
+section .bunch_45f44 align=1 vstart=0x45f44 follows=.bunch_45ef7
     jmp near bunch_branch_bd3
     movsx eax, word [nosplit ebx*2 + scan_wall_index]
     mov ebx, eax

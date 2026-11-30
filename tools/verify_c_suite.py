@@ -2634,6 +2634,32 @@ OBJECT_NAMES.update(dict.fromkeys((
     'drawalls_floor_animation_',
     'drawalls_floor_packed_height_shift_',
 ), 'bunchtx'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawalls_parallax_ceiling_height_origin_inputs_',
+    'drawalls_parallax_ceiling_shift_origin_',
+    'drawalls_parallax_ceiling_shift_scale_',
+    'drawalls_parallax_ceiling_save_coordinates_',
+    'drawalls_parallax_ceiling_test_vertical_flip_',
+    'drawalls_parallax_ceiling_prepare_flip_scale_',
+    'drawalls_parallax_ceiling_prepare_flip_origin_',
+    'drawalls_parallax_ceiling_flip_scale_',
+    'drawalls_parallax_ceiling_flip_origin_',
+    'drawalls_parallax_ceiling_store_flipped_scale_',
+    'drawalls_parallax_ceiling_store_flipped_origin_',
+    'drawalls_parallax_ceiling_sky_index_',
+    'drawalls_parallax_floor_height_origin_inputs_',
+    'drawalls_parallax_floor_shift_origin_',
+    'drawalls_parallax_floor_shift_scale_',
+    'drawalls_parallax_floor_save_coordinates_',
+    'drawalls_parallax_floor_test_vertical_flip_',
+    'drawalls_parallax_floor_prepare_flip_scale_',
+    'drawalls_parallax_floor_prepare_flip_origin_',
+    'drawalls_parallax_floor_flip_scale_',
+    'drawalls_parallax_floor_flip_origin_',
+    'drawalls_parallax_floor_store_flipped_scale_',
+    'drawalls_parallax_floor_store_flipped_origin_',
+    'drawalls_parallax_floor_sky_index_',
+), 'bunchxyz'))
 OBJECT_NAMES['wallscan_remainder_texture_pointer_'] = 'owraster'
 OBJECT_NAMES['wallscan_remainder_row_offset_'] = 'owraster'
 
