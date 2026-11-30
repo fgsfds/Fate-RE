@@ -999,6 +999,16 @@ OBJECT_NAMES.update(dict.fromkeys((
     'masked_wall_portal_upper_loop_',
     'masked_wall_portal_lower_loop_',
 ), 'mwportal'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'masked_wall_raster_picking_',
+    'masked_wall_raster_flag_',
+    'masked_wall_raster_flag_recheck_',
+    'masked_wall_raster_opaque_texture_',
+    'masked_wall_raster_opaque_clip_buffers_',
+    'masked_wall_raster_opaque_depth_and_bounds_',
+    'masked_wall_raster_opaque_call_',
+    'masked_wall_raster_translucent_',
+), 'mwdraw'))
 OBJECT_NAMES['drawmasks_projection_'] = 'drawproj'
 OBJECT_NAMES['level_encounter_exit_'] = 'encexit'
 OBJECT_NAMES.update(dict.fromkeys(('encounter_entry_save_', 'encounter_initialize_',

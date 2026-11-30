@@ -328,43 +328,22 @@ section .occlusion_advance align=1 vstart=0x4d5e1 follows=.occlusion_lower_merge
     ; C checks picking state and bounds before the original result stores.
 section .picking_result align=1 vstart=0x4d635 follows=.occlusion_advance
     mov eax, dword [esp + 8]
-    mov word [engine_289124], ax
-    mov ax, word [nosplit ebp*2 + scan_wall]
-    mov edi, 4
-    mov word [engine_289128], ax
-    mov eax, 1
-    mov word [engine_289122], di
-    mov word [engine_28912a], ax
+    ; C records the pick and tests the raster flags. Keep the original exits.
 
-.branch_4d1:
-    mov al, byte [globalorientation]
-    test al, 0x80
+.branch_4d1 equ 0x4d664
+.branch_503 equ 0x4d696
+.branch_51c equ 0x4d6af
+.branch_52f equ 0x4d6c2
+
+section .raster_select align=1 vstart=0x4d66b follows=.picking_result
     jne short .branch_503
-    push lwall
-    mov ecx, dwall
-    mov ebx, uwall
-    push swall
-    mov edx, dword [ebp*4 + xb2]
-    mov eax, dword [ebp*4 + xb1]
-    call maskwallscan
+
+section .raster_opaque_exit align=1 vstart=0x4d694 follows=.raster_select
     jmp short .branch_52f
 
-.branch_503:
-    test al, 0x80
+section .raster_translucent_check align=1 vstart=0x4d698 follows=.raster_opaque_exit
     je short .branch_51c
-    test byte [engine_286a85], 2
-    je short .branch_517
-    call settransreverse
-    jmp short .branch_51c
 
-.branch_517:
-    call settransnormal
-
-.branch_51c:
-    mov edx, dword [ebp*4 + xb2]
-    mov eax, dword [ebp*4 + xb1]
-    call transmaskwallscan
-
-.branch_52f:
+section .raster_return align=1 vstart=0x4d6c2 follows=.raster_translucent_check
     add esp, 0x14
     jmp near transmaskvline_restore

@@ -356,6 +356,47 @@ def check_portal_clip(memory, upper, first, last):
         raise AssertionError(f'Wrong portal merge continuation or live registers: {registers!r}')
 
 
+def check_raster_dispatch(memory, flags, high_flags, first, last):
+    cpu = Uc(UC_ARCH_X86, UC_MODE_32)
+    cpu.mem_map(0, len(memory))
+    cpu.mem_write(0, memory)
+    cpu.mem_write(DS + 0x286a84, bytes((flags, high_flags)))
+    cpu.mem_write(DS + 0x1c5160 + 4 * SCAN, struct.pack('<i', first))
+    cpu.mem_write(DS + 0x1c3160 + 4 * SCAN, struct.pack('<i', last))
+    cpu.reg_write(UC_X86_REG_EBP, SCAN)
+    cpu.reg_write(UC_X86_REG_ESP, STACK)
+    cpu.reg_write(UC_X86_REG_EAX, 0xfffffff0)
+    calls = []
+    opaque, translucent, normal, reverse = 0x49190, 0x49dd1, 0x743d0, 0x74450
+
+    def collect(emu, address, size, data):
+        calls.append(address)
+        if address not in (opaque, translucent):
+            return
+        regs = tuple(emu.reg_read(reg) for reg in (UC_X86_REG_EAX, UC_X86_REG_EDX))
+        if regs != (first & 0xffffffff, last & 0xffffffff):
+            raise AssertionError(f'Wrong raster bounds: {regs!r}')
+        if address == opaque:
+            clip = tuple(emu.reg_read(reg) for reg in (UC_X86_REG_EBX, UC_X86_REG_ECX))
+            texture = struct.unpack('<II', emu.mem_read(emu.reg_read(UC_X86_REG_ESP) + 4, 8))
+            if (*clip, *texture) != (DS + 0x19aa60, DS + 0x1a63e0, DS + 0x1a18e0, DS + 0x199150):
+                raise AssertionError(f'Wrong opaque raster arguments: {clip!r}, {texture!r}')
+
+    # Stub the raster calls and retain the original stack conventions.
+    cpu.mem_write(opaque, bytes((0xc2, 8, 0)))
+    for address in (translucent, normal, reverse):
+        cpu.mem_write(address, bytes((0xc3,)))
+    for address in (opaque, translucent, normal, reverse):
+        cpu.hook_add(UC_HOOK_CODE, collect, begin=address, end=address)
+    stop = 0x4d6c2
+    cpu.emu_start(0x4d664, stop, count=50)
+    expected = [reverse if high_flags & 2 else normal, translucent] if flags & 0x80 else [opaque]
+    if calls != expected:
+        raise AssertionError(f'Wrong raster call sequence: {calls!r}')
+    if tuple(cpu.reg_read(reg) for reg in (UC_X86_REG_EIP, UC_X86_REG_ESP, UC_X86_REG_EBP)) != (stop, STACK, SCAN):
+        raise AssertionError('Wrong raster continuation or frame')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--exe', type=Path, required=True)
@@ -405,13 +446,17 @@ def main():
                          for first, last in ((0, 7), (4, 3), (2, 2), (1, 5))]
     for case in portal_loop_cases:
         check_portal_clip(memory, *case)
+    raster_cases = ((0, 0, 1, 2), (0x7f, 2, 6, 6), (0x80, 0, 8, 12),
+                    (0xff, 1, -12, 7), (0x80, 2, 0, 0), (0xff, 0xff, 10, 11))
+    for case in raster_cases:
+        check_raster_dispatch(memory, *case)
     result = {'status': 'PASS',
               'cases': len(CASES) + len(depth_cases) + len(picking_cases) + len(occlusion_cases) + len(overlap_cases) + len(intersection_cases) + len(clip_cases)
-                       + len(portal_setup_cases) + len(portal_loop_cases),
+                       + len(portal_setup_cases) + len(portal_loop_cases) + len(raster_cases),
               'material': len(CASES), 'depth': len(depth_cases), 'picking': len(picking_cases),
               'occlusion': len(occlusion_cases), 'overlap': len(overlap_cases),
               'intersection': len(intersection_cases), 'clip_setup': len(clip_cases), 'portal_setup': len(portal_setup_cases),
-              'portal_loops': len(portal_loop_cases)}
+              'portal_loops': len(portal_loop_cases), 'raster': len(raster_cases)}
     args.output.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(result))
 

@@ -5642,6 +5642,110 @@ LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
 ), masked_wall_portal_records))
 
 
+LEAVES.update({
+    'masked_wall_raster_picking_': (0x72c39, 43),
+    'masked_wall_raster_flag_': (0x72c64, 7),
+    'masked_wall_raster_flag_recheck_': (0x72c96, 2),
+    'masked_wall_raster_opaque_texture_': (0x72c6d, 5),
+    'masked_wall_raster_opaque_clip_buffers_': (0x72c72, 10),
+    'masked_wall_raster_opaque_depth_and_bounds_': (0x72c7c, 19),
+    'masked_wall_raster_opaque_call_': (0x72c8f, 5),
+    'masked_wall_raster_translucent_': (0x72c9a, 40),
+})
+LEAF_CODE_SLICES.update({
+    'masked_wall_raster_picking_': ('record_wall_pick_', 1, 44, 46),
+    'masked_wall_raster_flag_': ('draw_raster_', 0, 7, 9),
+    'masked_wall_raster_flag_recheck_': ('draw_raster_', 5, 7, 9),
+    'masked_wall_raster_opaque_texture_': ('draw_opaque_', 5, 10, 50),
+    'masked_wall_raster_opaque_clip_buffers_': ('draw_opaque_', 29, 39, 50),
+    'masked_wall_raster_opaque_depth_and_bounds_': ('draw_opaque_', 10, 29, 50),
+    'masked_wall_raster_opaque_call_': ('draw_opaque_', 39, 44, 50),
+    'masked_wall_raster_translucent_': ('draw_transparency_', 5, 45, 47),
+})
+DATA_OFFSETS.update({
+    '_pick_sector': 0x289124,
+    '_pick_wall': 0x289128,
+    '_pick_type': 0x289122,
+    '_pick_state': 0x28912a,
+    '_orientation_high': 0x286a85,
+    '_upper_clip': 0x19aa60,
+    '_lower_clip': 0x1a63e0,
+    '_wall_texture': 0x199150,
+    '_wall_depth': 0x1a18e0,
+})
+FUNCTION_ADDRESSES.update({
+    'maskwallscan_': 0x49190,
+    'transmaskwallscan_': 0x49dd1,
+    'settransreverse_': 0x74450,
+    'settransnormal_': 0x743d0,
+})
+LEAF_CONTEXT_SHA256.update({
+    'record_wall_pick_': '3eaeacf426c27deaad8b6988568502e8633ba354cc62d4a510ccfc71c09f402b',
+    'draw_transparency_': '7265510cc5882e6040d1eb82fd380235a1dd5fabdac9c7a9b1a733888494e312',
+    'draw_raster_': '41b60831c07d6f0406d77eac7005c30847503a6ef086235ed29ee9d5bdf3d55e',
+    'draw_opaque_': '29bbcccc42c6629f1c9ab65660171f24a4d9b12c09b5f14ce7a7b4e5860838a3',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'record_wall_pick_': {
+        0x3: ('_pick_sector', False, 0),
+        0xb: ('_scan_wall', False, 0),
+        0x16: ('_pick_wall', False, 0),
+        0x22: ('_pick_type', False, 0),
+        0x28: ('_pick_state', False, 0),
+    },
+    'draw_transparency_': {
+        0x7: ('_orientation_high', False, 0),
+        0xf: ('settransreverse_', True, 0),
+        0x16: ('settransnormal_', True, 0),
+        0x1d: ('_right_bound', False, 0),
+        0x24: ('_left_bound', False, 0),
+        0x29: ('transmaskwallscan_', True, 0),
+    },
+    'draw_raster_': {
+        0x1: ('_orientation', False, 0),
+    },
+    'draw_opaque_': {
+        0x6: ('_wall_texture', False, 0),
+        0xb: ('_wall_depth', False, 0),
+        0x12: ('_right_bound', False, 0),
+        0x19: ('_left_bound', False, 0),
+        0x1e: ('_lower_clip', False, 0),
+        0x23: ('_upper_clip', False, 0),
+        0x28: ('maskwallscan_', True, 0),
+    },
+})
+masked_wall_raster_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 3, 4, 9, False, [1, 2], [2, 1], 0, '_pick_sector'],
+        [1, 11, 4, 9, False, [1, 2], [2, 2], 0, '_scan_wall'],
+        [1, 22, 4, 9, False, [1, 2], [2, 3], 0, '_pick_wall'],
+        [1, 34, 4, 9, False, [1, 2], [2, 4], 0, '_pick_type'],
+        [1, 40, 4, 9, False, [1, 2], [2, 5], 0, '_pick_state'],
+        [1, 53, 4, 9, False, [1, 2], [2, 6], 0, '_orientation_high'],
+        [1, 61, 4, 9, True, [1, 2], [2, 7], 0, 'settransreverse_'],
+        [1, 68, 4, 9, True, [1, 2], [2, 8], 0, 'settransnormal_'],
+        [1, 75, 4, 9, False, [1, 2], [2, 9], 0, '_right_bound'],
+        [1, 82, 4, 9, False, [1, 2], [2, 10], 0, '_left_bound'],
+        [1, 87, 4, 9, True, [1, 2], [2, 11], 0, 'transmaskwallscan_'],
+        [1, 94, 4, 9, False, [1, 2], [2, 12], 0, '_orientation'],
+        [1, 108, 4, 9, False, [1, 2], [2, 13], 0, '_wall_texture'],
+        [1, 113, 4, 9, False, [1, 2], [2, 14], 0, '_wall_depth'],
+        [1, 120, 4, 9, False, [1, 2], [2, 9], 0, '_right_bound'],
+        [1, 127, 4, 9, False, [1, 2], [2, 10], 0, '_left_bound'],
+        [1, 132, 4, 9, False, [1, 2], [2, 15], 0, '_lower_clip'],
+        [1, 137, 4, 9, False, [1, 2], [2, 16], 0, '_upper_clip'],
+        [1, 142, 4, 9, True, [1, 2], [2, 17], 0, 'maskwallscan_'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'record_wall_pick_',
+    'draw_transparency_',
+    'draw_raster_',
+    'draw_opaque_',
+), masked_wall_raster_records))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
