@@ -294,3 +294,4 @@ check_automap_sector --exe {exe} --output {build}/automap-sector-behavior.json |
 check_automap_floor_transform --exe {exe} --output {build}/automap-floor-transform-behavior.json | maptrans sprstate
 check_automap_raster --exe {exe} --output {build}/automap-raster-behavior.json | maprast grougeom owclip
 check_automap_sprites --exe {exe} --output {build}/automap-sprites-behavior.json | mapspr
+check_automap_corners --exe {exe} --output {build}/automap-corners-behavior.json | mapcorn

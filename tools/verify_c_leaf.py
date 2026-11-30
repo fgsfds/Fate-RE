@@ -22328,6 +22328,113 @@ LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
 ), automap_sprite_records))
 
 
+LEAVES.update({
+    'automap_corner_5a8ca_': (0x7feca, 4),
+    'automap_corner_5a8ce_': (0x7fece, 4),
+    'automap_corner_5a8d2_': (0x7fed2, 2),
+    'automap_corner_5a8d4_': (0x7fed4, 4),
+    'automap_corner_5a8d8_': (0x7fed8, 2),
+    'automap_corner_5a8da_': (0x7feda, 3),
+    'automap_corner_5a8dd_': (0x7fedd, 4),
+    'automap_corner_5a8e9_': (0x7fee9, 40),
+    'automap_corner_5a916_': (0x7ff16, 23),
+    'automap_corner_5a932_': (0x7ff32, 14),
+    'automap_corner_5a945_': (0x7ff45, 9),
+    'automap_corner_5a95d_': (0x7ff5d, 35),
+    'automap_corner_5a985_': (0x7ff85, 14),
+    'automap_corner_5a998_': (0x7ff98, 16),
+    'automap_corner_5a9ad_': (0x7ffad, 33),
+    'automap_corner_5a9ce_': (0x7ffce, 5),
+    'automap_corner_5a9d8_': (0x7ffd8, 43),
+    'automap_corner_5aa03_': (0x80003, 4),
+    'automap_corner_5aa07_': (0x80007, 44),
+    'automap_corner_5aa33_': (0x80033, 2),
+    'automap_corner_5aa35_': (0x80035, 20),
+})
+LEAF_CODE_SLICES.update({
+    'automap_corner_5a8ca_': ('automap_read_width_', 6, 10, 17),
+    'automap_corner_5a8ce_': ('automap_sprite_repeat_pointer_', 7, 11, 19),
+    'automap_corner_5a8d2_': ('automap_halve_width_', 0, 2, 3),
+    'automap_corner_5a8d4_': ('automap_read_x_repeat_', 1, 5, 7),
+    'automap_corner_5a8d8_': ('automap_offset_width_', 0, 2, 3),
+    'automap_corner_5a8da_': ('automap_scale_width_', 0, 3, 4),
+    'automap_corner_5a8dd_': ('automap_tile_height_and_y_repeat_', 10, 14, 75),
+    'automap_corner_5a8e9_': ('automap_tile_height_and_y_repeat_', 24, 64, 75),
+    'automap_corner_5a916_': ('automap_sprite_first_x_term_', 8, 31, 40),
+    'automap_corner_5a932_': ('automap_sprite_first_x_', 7, 21, 29),
+    'automap_corner_5a945_': ('automap_sprite_first_y_term_', 8, 17, 19),
+    'automap_corner_5a95d_': ('automap_sprite_first_y_', 10, 45, 56),
+    'automap_corner_5a985_': ('automap_sprite_second_x_', 7, 21, 23),
+    'automap_corner_5a998_': ('automap_sprite_second_y_', 8, 24, 29),
+    'automap_corner_5a9ad_': ('automap_sprite_trailing_x_', 8, 41, 50),
+    'automap_corner_5a9ce_': ('automap_sprite_third_successor_', 0, 5, 6),
+    'automap_corner_5a9d8_': ('automap_sprite_third_y_', 10, 53, 58),
+    'automap_corner_5aa03_': ('automap_sprite_first_world_x_', 6, 10, 15),
+    'automap_corner_5aa07_': ('automap_sprite_fourth_y_', 8, 52, 57),
+    'automap_corner_5aa33_': ('automap_sprite_first_x_delta_', 0, 2, 3),
+    'automap_corner_5aa35_': ('automap_first_corner_projection_inputs_', 7, 27, 35),
+})
+LEAF_CONTEXT_SHA256.update({
+    'automap_read_width_': '03f3672475660744261e47650a3dd64a5a545656b6476c184f1239a3b6566991',
+    'automap_sprite_repeat_pointer_': '8f23ee080d0473d46591e18575deccbb169dd040afbd4dfb6191a31bf8eda3c4',
+    'automap_halve_width_': '423d33dec21fc6a93c15e0b3a1fe3d2f26bab3c116377ac3b9031284653df099',
+    'automap_read_x_repeat_': '14deb36969917e6b497e368cc85cdccc0da5a83893acd24bfa275ad1e75a5826',
+    'automap_offset_width_': 'eabf509c33915d3e51da7306ab3203be52b5730eeebfa2d47d48828be6ba0511',
+    'automap_scale_width_': '7c4f7cdd52bea8a9fbded9042339b770eeb0f41d19f8ae12c09368f3e8e8b853',
+    'automap_tile_height_and_y_repeat_': 'df0793cb10f2dea938bf58d7ad2fd0ba70e2d8920771010e62e3486eef03779a',
+    'automap_sprite_first_x_term_': '7601e25aa918eabcb8e2b9aa4cb4a0f3cf7207a384a5d39dcff481f63ad17f77',
+    'automap_sprite_first_x_': 'c5a2cfc901c976e66dc26fcb10ce0c183b491cd78b4c8b669791095c430f6e41',
+    'automap_sprite_first_y_term_': '7843a4549e3b3deb4759c12520ffe9c8e1343529dc85682694c75a4363005ee6',
+    'automap_sprite_first_y_': '81c4701e3c1e88a4b9719b1afd21fb0a5b0bc2d7c97f63880d06ef737b831be4',
+    'automap_sprite_second_x_': '2064c4bac50d94e30927eb1db9679958067b53ec05755e78a72c7f9bccbcb805',
+    'automap_sprite_second_y_': '5b0547706553b13a8e6d9f1c1cafdff6e21ff7beff008cf11564ef826151f984',
+    'automap_sprite_trailing_x_': 'e8c1d19784d5aeca45fa3ade6b17b8eca2c537ffd2f12aaacd0c4fbd0be8d2a7',
+    'automap_sprite_third_successor_': 'a7024baff60a261a4292cd922cd3740e8b36d1c3d250ccfe4a5719a328a747b1',
+    'automap_sprite_third_y_': 'afb85b5c40008e6e7c847c13a9be7004b94c57419f7d63a31ca936d6853e5597',
+    'automap_sprite_first_world_x_': '2ff4457a7a722162a8de8b83d140f7de0fe7852e2645eacbff76cd96538d3587',
+    'automap_sprite_fourth_y_': '0feda88ab06fa88ad3c86b40ad7138e1fae6f8b2f92f3de9938be7ee3d1aa8b2',
+    'automap_sprite_first_x_delta_': 'd885f0d09aa999caaa00065d77fbb7dd02681eabe81fd9f69e1e9ae04207b745',
+    'automap_first_corner_projection_inputs_': '1aae7b7bed4bc5b3126cd4dcfe22ce80f5ccef4fd86dbfcd29701b5a3a005449',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'automap_tile_height_and_y_repeat_': {20: ('_tilesizy', False, 0)},
+    'automap_sprite_third_y_': {33: ('_polygon_successor', False, 4), 41: ('_polygon_successor', False, 8)},
+    'automap_sprite_fourth_y_': {21: ('_polygon_successor', False, 0), 31: ('_polygon_successor', False, 12)},
+})
+automap_sprite_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 73, 4, 9, False, [1, 2], [2, 1], 0, '_tilesizy'],
+        [1, 413, 4, 9, False, [1, 2], [2, 2], 0, '_polygon_successor'],
+        [1, 421, 4, 9, False, [1, 2], [2, 2], 0, '_polygon_successor'],
+        [1, 474, 4, 9, False, [1, 2], [2, 2], 0, '_polygon_successor'],
+        [1, 484, 4, 9, False, [1, 2], [2, 2], 0, '_polygon_successor'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'automap_read_width_',
+    'automap_sprite_repeat_pointer_',
+    'automap_halve_width_',
+    'automap_read_x_repeat_',
+    'automap_offset_width_',
+    'automap_scale_width_',
+    'automap_tile_height_and_y_repeat_',
+    'automap_sprite_first_x_term_',
+    'automap_sprite_first_x_',
+    'automap_sprite_first_y_term_',
+    'automap_sprite_first_y_',
+    'automap_sprite_second_x_',
+    'automap_sprite_second_y_',
+    'automap_sprite_trailing_x_',
+    'automap_sprite_third_successor_',
+    'automap_sprite_third_y_',
+    'automap_sprite_first_world_x_',
+    'automap_sprite_fourth_y_',
+    'automap_sprite_first_x_delta_',
+    'automap_first_corner_projection_inputs_',
+), automap_sprite_records))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

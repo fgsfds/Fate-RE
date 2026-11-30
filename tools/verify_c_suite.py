@@ -4423,6 +4423,29 @@ OBJECT_NAMES.update(dict.fromkeys((
     'automap_sprite_5a891_',
 ), 'mapspr'))
 OBJECT_NAMES.update(dict.fromkeys((
+    'automap_corner_5a8ca_',
+    'automap_corner_5a8ce_',
+    'automap_corner_5a8d2_',
+    'automap_corner_5a8d4_',
+    'automap_corner_5a8d8_',
+    'automap_corner_5a8da_',
+    'automap_corner_5a8dd_',
+    'automap_corner_5a8e9_',
+    'automap_corner_5a916_',
+    'automap_corner_5a932_',
+    'automap_corner_5a945_',
+    'automap_corner_5a95d_',
+    'automap_corner_5a985_',
+    'automap_corner_5a998_',
+    'automap_corner_5a9ad_',
+    'automap_corner_5a9ce_',
+    'automap_corner_5a9d8_',
+    'automap_corner_5aa03_',
+    'automap_corner_5aa07_',
+    'automap_corner_5aa33_',
+    'automap_corner_5aa35_',
+), 'mapcorn'))
+OBJECT_NAMES.update(dict.fromkeys((
     'neartag_sprite_scan_high_tag_mode_',
     'neartag_sprite_scan_high_tag_mode_zero_extend_',
 ), 'ntagwall'))
