@@ -1315,6 +1315,33 @@ OBJECT_NAMES.update(dict.fromkeys((
     'drawsprite_y_scale_vertical_flip_flag_',
     'drawsprite_y_scale_flip_vertical_scale_',
 ), 'spyscale'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawsprite_face_columns_last_column_',
+    'drawsprite_face_columns_first_and_step_',
+    'drawsprite_face_columns_column_to_eax_',
+    'drawsprite_face_columns_column_distance_',
+    'drawsprite_face_columns_column_offset_',
+    'drawsprite_face_columns_column_count_',
+    'drawsprite_face_columns_save_column_offset_',
+    'drawsprite_face_columns_texture_destination_',
+    'drawsprite_face_columns_texture_phase_',
+    'drawsprite_face_columns_texture_full_count_',
+    'drawsprite_face_columns_texture_pair_count_',
+    'drawsprite_face_columns_texture_pairs_',
+    'drawsprite_face_columns_texture_tail_',
+    'drawsprite_face_columns_depth_inputs_',
+    'drawsprite_face_columns_depth_fill_',
+    'drawsprite_face_columns_translucency_',
+    'drawsprite_face_columns_opaque_texture_',
+    'drawsprite_face_columns_opaque_clip_bounds_',
+    'drawsprite_face_columns_opaque_depth_',
+    'drawsprite_face_columns_opaque_last_',
+    'drawsprite_face_columns_opaque_first_',
+    'drawsprite_face_columns_opaque_call_',
+    'drawsprite_face_columns_translucent_call_',
+    'drawsprite_face_columns_mark_gate_',
+    'drawsprite_face_columns_mark_visible_',
+), 'spface'))
 OBJECT_NAMES['drawsprite_clear_short_count_'] = 'mwtail'
 OBJECT_NAMES['drawsprite_clear_odd_byte_'] = 'mwtail'
 OBJECT_NAMES['drawsprite_clear_word_count_'] = 'mwtail'

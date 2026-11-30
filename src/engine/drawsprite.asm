@@ -501,82 +501,38 @@ section .sprite_raster_scale_divide align=1 vstart=0x4dffd follows=.sprite_raste
 section .sprite_raster_flip_branch align=1 vstart=0x4e02b follows=.sprite_raster_scale_divide
     jle short .branch_97f
 
-section .sprite_raster align=1 vstart=0x4e049 follows=.sprite_raster_flip_branch
-    mov ebp, dword [esp + 0x48]
-    mov edi, dword [esp + 0x4c]
-    mov esi, dword [esp + 0x8c]
-    mov eax, edi
-    sub ebp, edi
-    shl eax, 2
-    inc ebp
-    mov dword [esp + 0x70], eax
-    mov eax, lwall
-    mov edx, dword [esp + 0x70]
-    mov ecx, ebp
-    add eax, edx
-    mov edx, dword [esp + 0x84]
-    mov ebx, ecx
-    shr ecx, 1
+.branch_9d3 equ 0x4e09d
+.branch_9d8 equ 0x4e0a2
+.branch_a21 equ 0x4e0eb
+.branch_a2e equ 0x4e0f8
+
+section .sprite_face_pair_count_branch align=1 vstart=0x4e07c follows=.sprite_raster_flip_branch
     je short .branch_9d3
 
-.branch_9b4:
-    lea edi, [edx + esi]
-    sar edx, 0x10
-    mov dword [eax], edx
-    lea edx, [edi + esi]
-    sar edi, 0x10
-    mov dword [eax + 4], edi
-    add eax, 8
-    dec ecx
-    jne short .branch_9b4
+section .sprite_face_odd_column_branch align=1 vstart=0x4e095 follows=.sprite_face_pair_count_branch
     test ebx, 1
     je short .branch_9d8
 
-.branch_9d3:
-    sar edx, 0x10
-    mov dword [eax], edx
-
-.branch_9d8:
-    mov eax, dword [esp + 0x68]
-    mov ebx, dword [engine_286b14]
-    mov edi, swall
+section .sprite_face_depth_product align=1 vstart=0x4e0b1 follows=.sprite_face_odd_column_branch
     imul ebx
     shrd eax, edx, 0x13
-    mov ebx, dword [esp + 0x70]
-    mov ecx, ebp
-    add edi, ebx
+
+section .sprite_face_depth_store align=1 vstart=0x4e0bf follows=.sprite_face_depth_product
     rep stosd
-    test byte [esp + 0x64], 2
+
+section .sprite_face_translucency_branch align=1 vstart=0x4e0c6 follows=.sprite_face_depth_store
     jne short .branch_a21
-    push lwall
-    mov ecx, dwall
-    mov ebx, uwall
-    push swall
-    mov edx, dword [esp + 0x50]
-    mov eax, dword [esp + 0x54]
-    call maskwallscan
+
+section .sprite_face_opaque_join align=1 vstart=0x4e0e9 follows=.sprite_face_translucency_branch
     jmp short .branch_a2e
 
-.branch_a21:
-    mov edx, dword [esp + 0x48]
-    mov eax, dword [esp + 0x4c]
-    call transmaskwallscan
-
-.branch_a2e:
-    xor eax, eax
-    mov al, byte [engine_2891d8]
-    cmp eax, 1
+section .sprite_face_visibility_exit align=1 vstart=0x4e102 follows=.sprite_face_opaque_join
     jne near .branch_2b9c
-    mov edx, dword [esp + 0xc0]
-    xor dh, dh
-    and dl, 7
-    movsx eax, word [esp + 0xc0]
-    movsx edx, dx
-    sar eax, 3
-    mov dl, byte [edx + pow2char]
-    or byte [eax + sprite_visibility], dl
+
+section .sprite_face_exit align=1 vstart=0x4e12e follows=.sprite_face_visibility_exit
     jmp near .branch_2b9c
 
+section .sprite_raster align=1 vstart=0x4e133 follows=.sprite_face_exit
 .branch_a69:
     cmp eax, 0x10
     jne near .branch_18a5

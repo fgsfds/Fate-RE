@@ -187,3 +187,4 @@ check_drawsprite_entry --exe {exe} --output {build}/drawsprite-entry-behavior.js
 check_drawsprite_clipping --exe {exe} --output {build}/drawsprite-clipping-behavior.json | spclip spwindow sptex
 check_drawsprite_occlusion --exe {exe} --output {build}/drawsprite-occlusion-behavior.json | spoccl spapply spdsp sppick mwtail
 check_drawsprite_raster_state --exe {exe} --output {build}/drawsprite-raster-state-behavior.json | sprstate spyscale
+check_drawsprite_face_columns --exe {exe} --output {build}/drawsprite-face-columns-behavior.json | spface
