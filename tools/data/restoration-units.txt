@@ -729,3 +729,4 @@ engine/hitscan_flat hitflat
 engine/hitscan_wall hitwall
 engine/hitscan_face_sprite hitsface
 engine/hitscan_wall_sprite hitswall
+engine/hitscan_floor_sprite hitsflor
