@@ -282,3 +282,4 @@ check_rotated_sprite_entry --exe {exe} --output {build}/rotated-sprite-entry-beh
 check_rotated_sprite_basis --exe {exe} --output {build}/rotated-sprite-basis-behavior.json | rotbasis
 check_rotated_sprite_scan --exe {exe} --output {build}/rotated-sprite-scan-behavior.json | rotscan rotbasis
 check_rotated_sprite_dispatch --exe {exe} --output {build}/rotated-sprite-dispatch-behavior.json | rotdisp
+check_rotated_sprite_generic_edges --exe {exe} --output {build}/rotated-sprite-generic-edges-behavior.json | rotgedge

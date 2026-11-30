@@ -735,3 +735,4 @@ engine/hitscan_calls hitcalls
 engine/rotated_sprite_basis rotbasis
 engine/rotated_sprite_scan rotscan
 engine/rotated_sprite_dispatch rotdisp
+engine/rotated_sprite_generic_edges rotgedge
