@@ -280,3 +280,4 @@ check_hitscan_wall_sprite --exe {exe} --output {build}/hitscan-wall-sprite-behav
 check_hitscan_floor_sprite --exe {exe} --output {build}/hitscan-floor-sprite-behavior.json | hitsflor hitswall hitsent
 check_rotated_sprite_entry --exe {exe} --output {build}/rotated-sprite-entry-behavior.json | rotentry
 check_rotated_sprite_basis --exe {exe} --output {build}/rotated-sprite-basis-behavior.json | rotbasis
+check_rotated_sprite_scan --exe {exe} --output {build}/rotated-sprite-scan-behavior.json | rotscan rotbasis

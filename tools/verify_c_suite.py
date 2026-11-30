@@ -3961,6 +3961,41 @@ OBJECT_NAMES.update(dict.fromkeys((
     'rotated_sprite_basis_5775e_',
 ), 'rotbasis'))
 OBJECT_NAMES.update(dict.fromkeys((
+    'rotated_sprite_scan_579d4_',
+    'rotated_sprite_scan_579ed_',
+), 'rotbasis'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'rotated_sprite_scan_577aa_',
+    'rotated_sprite_scan_577b0_',
+    'rotated_sprite_scan_577bf_',
+    'rotated_sprite_scan_577e8_',
+    'rotated_sprite_scan_577ec_',
+    'rotated_sprite_scan_577ff_',
+    'rotated_sprite_scan_57803_',
+    'rotated_sprite_scan_5780b_',
+    'rotated_sprite_scan_5783a_',
+    'rotated_sprite_scan_57840_',
+    'rotated_sprite_scan_57858_',
+    'rotated_sprite_scan_5786a_',
+    'rotated_sprite_scan_57882_',
+    'rotated_sprite_scan_5789f_',
+    'rotated_sprite_scan_578d6_',
+    'rotated_sprite_scan_578a7_',
+    'rotated_sprite_scan_578b4_',
+    'rotated_sprite_scan_578c3_',
+    'rotated_sprite_scan_578e9_',
+    'rotated_sprite_scan_578fb_',
+    'rotated_sprite_scan_57902_',
+    'rotated_sprite_scan_57915_',
+    'rotated_sprite_scan_5791c_',
+    'rotated_sprite_scan_57936_',
+    'rotated_sprite_scan_5794c_',
+    'rotated_sprite_scan_57966_',
+    'rotated_sprite_scan_57960_',
+    'rotated_sprite_scan_5797a_',
+    'rotated_sprite_scan_57980_',
+), 'rotscan'))
+OBJECT_NAMES.update(dict.fromkeys((
     'neartag_sprite_scan_high_tag_mode_',
     'neartag_sprite_scan_high_tag_mode_zero_extend_',
 ), 'ntagwall'))
