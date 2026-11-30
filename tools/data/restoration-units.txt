@@ -698,3 +698,5 @@ engine/drawalls_wall_one_way bunchone
 engine/drawalls_wall_tail bunchtal
 engine/getzrange_entry zrangent
 engine/getzrange_wall_gate zrangewl
+engine/getzrange_neighbor zrangeng
+engine/getzrange_face_sprite zrangefs

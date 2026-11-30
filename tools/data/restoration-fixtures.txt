@@ -247,3 +247,5 @@ check_drawalls_wall_one_way --exe {exe} --output {build}/drawalls_wall_one_way-b
 check_drawalls_wall_tail --exe {exe} --output {build}/drawalls_wall_tail-behavior.json | bunchtal bunchdep bunchend bunchone bunchprt bunchsol bunchwal
 check_getzrange_entry --exe {exe} --output {build}/getzrange_entry-behavior.json | zrangent
 check_getzrange_wall_gate --exe {exe} --output {build}/getzrange_wall_gate-behavior.json | zrangewl
+check_getzrange_neighbor --exe {exe} --output {build}/getzrange_neighbor-behavior.json | zrangeng
+check_getzrange_face_sprite --exe {exe} --output {build}/getzrange_face_sprite-behavior.json | zrangefs zrangewl
