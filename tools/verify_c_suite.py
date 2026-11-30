@@ -2891,6 +2891,52 @@ OBJECT_NAMES.update(dict.fromkeys((
     'drawalls_upper_wall_account_profile_',
 ), 'bunchupr'))
 OBJECT_NAMES.update(dict.fromkeys((
+    'drawalls_lower_portal_own_parallax_',
+    'drawalls_lower_portal_neighbor_parallax_',
+    'drawalls_lower_portal_test_parallax_',
+    'drawalls_lower_portal_floor_height_',
+    'drawalls_lower_portal_floor_slopes_',
+    'drawalls_lower_portal_clip_open_',
+    'drawalls_lower_portal_clip_lower_',
+    'drawalls_lower_portal_clip_store_',
+    'drawalls_lower_portal_decrement_',
+    'drawalls_lower_portal_compare_clipped_floor_',
+    'drawalls_lower_portal_profile_type_',
+    'drawalls_lower_portal_profile_source_',
+    'drawalls_lower_portal_project_floor_',
+    'drawalls_lower_portal_sample_floor_',
+    'drawalls_lower_portal_clamp_floor_',
+    'drawalls_lower_portal_projection_limit_',
+    'drawalls_lower_portal_pick_left_',
+    'drawalls_lower_portal_pick_height_',
+    'drawalls_lower_portal_pick_wall_',
+    'drawalls_lower_portal_other_side_',
+    'drawalls_lower_portal_read_other_side_',
+    'drawalls_lower_portal_publish_other_side_',
+    'drawalls_lower_portal_finish_pick_',
+), 'bunchlpr'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawalls_lower_portal_clip_advance_',
+), 'bunchend'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawalls_lower_portal_profile_capacity_',
+    'drawalls_lower_portal_profile_stage_',
+    'drawalls_lower_portal_profile_increment_',
+    'drawalls_lower_portal_profile_write_',
+    'drawalls_lower_portal_profile_append_',
+    'drawalls_lower_portal_profile_samples_',
+    'drawalls_lower_portal_project_next_',
+    'drawalls_lower_portal_pick_mode_',
+), 'bunchpro'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawalls_lower_portal_clip_start_',
+    'drawalls_lower_portal_check_closed_',
+), 'bunchprt'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawalls_lower_portal_clip_limit_',
+    'drawalls_lower_portal_pick_right_',
+), 'bunchwal'))
+OBJECT_NAMES.update(dict.fromkeys((
     'drawalls_upper_wall_clip_advance_',
 ), 'bunchend'))
 OBJECT_NAMES.update(dict.fromkeys((

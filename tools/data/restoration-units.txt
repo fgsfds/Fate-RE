@@ -692,3 +692,4 @@ engine/drawalls_wall_solid bunchsol
 engine/drawalls_wall_portal bunchprt
 engine/drawalls_portal_profile bunchpro
 engine/drawalls_wall_upper bunchupr
+engine/drawalls_wall_lower_portal bunchlpr
