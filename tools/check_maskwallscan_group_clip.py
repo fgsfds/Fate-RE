@@ -21,8 +21,12 @@ DEPTH, TEXTURE, TILE_BASE = DS + 0x1e4500, DS + 0x1e4600, DS + 0x160000
 X_VALUES, Z_VALUES = (-19, 88, 112, 5), (32909, -183343, 77829, 130919)
 
 
-def check(memory, step, window_y, width, height, mask, shift, sprite, viewport):
+def check(memory, step, window_y, width, height, mask, shift, sprite, viewport, *, opaque=False):
     distance = step * 3
+    entry, continuation = (0x4897c, 0x48aac) if opaque else (ENTRY, CONTINUE)
+    upper_base, lower_base = (0x19e6e0, 0x1a7ce0) if opaque else (0x1f13a0, 0x1f8020)
+    clip_x, clip_y = (0, 0) if opaque else (WINDOW_X, window_y)
+    lane_register, column_register = (UC_X86_REG_EBX, UC_X86_REG_EDI) if opaque else (UC_X86_REG_EDI, UC_X86_REG_EBX)
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
     cpu.mem_map(0, len(memory))
     cpu.mem_write(0, memory)
@@ -47,8 +51,8 @@ def check(memory, step, window_y, width, height, mask, shift, sprite, viewport):
     for lane in range(4):
         x = FIRST + lane * step
         for address, value in (
-            (DS + 0x1f13a0 + 2 * (x + WINDOW_X), viewport[lane][0]),
-            (DS + 0x1f8020 + 2 * (x + WINDOW_X), viewport[lane][1]),
+            (DS + upper_base + 2 * (x + clip_x), viewport[lane][0]),
+            (DS + lower_base + 2 * (x + clip_x), viewport[lane][1]),
             (UPPER + x * 2, sprite[lane][0]), (LOWER + x * 2, sprite[lane][1]),
         ):
             cpu.mem_write(address, pack('<h', value))
@@ -57,12 +61,12 @@ def check(memory, step, window_y, width, height, mask, shift, sprite, viewport):
     cpu.reg_write(UC_X86_REG_ESP, FRAME)
     cpu.reg_write(UC_X86_REG_ESI, FIRST)
     cpu.reg_write(UC_X86_REG_ECX, distance)
-    cpu.emu_start(ENTRY, CONTINUE, count=500)
+    cpu.emu_start(entry, continuation, count=500)
 
     invisible = 0
     for lane in range(4):
-        top = max(viewport[lane][0] - window_y, sprite[lane][0])
-        bottom = min(viewport[lane][1] - window_y, sprite[lane][1]) - 1
+        top = max(viewport[lane][0] - clip_y, sprite[lane][0])
+        bottom = min(viewport[lane][1] - clip_y, sprite[lane][1]) - 1
         pack_into('<i', frame, 4 * lane, top)
         pack_into('<i', frame, 0x10 + 4 * lane, bottom)
         if top > bottom:
@@ -76,21 +80,21 @@ def check(memory, step, window_y, width, height, mask, shift, sprite, viewport):
         arrays[0x199040][lane] = (TILE_BASE + texture_offset) & MASK
         arrays[0x199020][lane] = increment
         arrays[0x199030][lane] = ((top - horizon + 1) * increment + z) & MASK
-    frame[0x60] = invisible
+    frame[0x58 if opaque else 0x60] = invisible
     if cpu.mem_read(FRAME, len(frame)) != frame:
         raise AssertionError('Incorrect four-column clip frame')
     for offset, values in arrays.items():
         if cpu.mem_read(DS + offset, 16) != pack('<4I', *values):
             raise AssertionError(f'Incorrect four-column material at {offset:#x}')
     for reg, value in (
-        (UC_X86_REG_EIP, CONTINUE), (UC_X86_REG_ESP, FRAME),
-        (UC_X86_REG_EBX, FIRST - step), (UC_X86_REG_EDI, MASK),
+        (UC_X86_REG_EIP, continuation), (UC_X86_REG_ESP, FRAME),
+        (column_register, FIRST - step), (lane_register, MASK),
     ):
         if cpu.reg_read(reg) != value:
             raise AssertionError(f'Incorrect four-column continuation register {reg}')
 
 
-def main():
+def main(*, opaque=False):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--exe', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
@@ -108,15 +112,18 @@ def main():
         (1, -13, 17, 31, 0, 0, ((-11, 177), (-10, 60), (-9, 180), (-8, 180)), viewport),
     )
     for case in cases:
-        check(memory, *case)
+        check(memory, *case, opaque=opaque)
     mutations = ((0x495e1, 0x7e, 0), (0x4960d, 0x7c, 0), (0x4961b, 0x7c, 2),
                  (0x496c5, 0x4d, 1), (0x496dc, 0x47, 3))
+    if opaque:
+        mutations = ((0x489a6, 0x7f, 0), (0x489cb, 0x7c, 0), (0x489e0, 0x7c, 2),
+                     (0x48a8a, 0x4d, 1), (0x48aa1, 0x43, 3))
     for address, replacement, witness in mutations:
         changed = bytearray(memory)
         assert changed[address] != replacement
         changed[address] = replacement
         try:
-            check(bytes(changed), *cases[witness])
+            check(bytes(changed), *cases[witness], opaque=opaque)
         except (AssertionError, UcError):
             continue
         raise AssertionError(f'Fixture accepted mutated four-column path at {address:#x}')

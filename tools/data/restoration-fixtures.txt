@@ -225,3 +225,5 @@ check_maskwallscan_remainder --exe {exe} --output {build}/maskwallscan-remainder
 check_wallscan_entry --exe {exe} --output {build}/wallscan-entry-behavior.json | mwentry spdsp spfmat
 check_wallscan_setup --exe {exe} --output {build}/wallscan-setup-behavior.json | mwgpbd mwgpshd mwrem mwsetup owsetup
 check_wallscan_clip_raster --exe {exe} --output {build}/wallscan-clip-raster-behavior.json | mwcolclp mwcolmat mwcolras mwgpband mwgpbd mwgpclip mwgpshd mwgptx mwrem owclip owraster spdsp
+check_wallscan_group --exe {exe} --output {build}/wallscan-group-behavior.json | mwcolclp mwcolmat mwgpband mwgpbd mwgpclip mwgptx mwrem owclip owgroup
+check_wallscan_return --exe {exe} --output {build}/wallscan-return-behavior.json | mwcolras mwgpshd mwrem mwsetup owrem

@@ -676,3 +676,5 @@ engine/maskwallscan_remainder mwrem
 engine/wallscan_setup owsetup
 engine/wallscan_clip owclip
 engine/wallscan_raster owraster
+engine/wallscan_group owgroup
+engine/wallscan_remainder owrem
