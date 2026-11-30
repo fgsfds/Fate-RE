@@ -685,3 +685,5 @@ engine/drawalls_parallax_texture bunchtx
 engine/drawalls_parallax_coordinate bunchxyz
 engine/drawalls_parallax_flush bunchend
 engine/drawalls_parallax_columns bunchang
+engine/drawalls_parallax_depth bunchdep
+engine/drawalls_parallax_gap bunchgap
