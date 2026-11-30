@@ -2010,6 +2010,20 @@ OBJECT_NAMES['maskwallscan_lock_tile_index_'] = 'spfmat'
 OBJECT_NAMES['maskwallscan_touch_tile_cache_'] = 'spfmat'
 OBJECT_NAMES['maskwallscan_mark_tile_used_'] = 'spfmat'
 OBJECT_NAMES['maskwallscan_double_first_index_'] = 'spdsp'
+OBJECT_NAMES.update(dict.fromkeys((
+    'maskwallscan_check_planar_mode_',
+    'maskwallscan_configure_planar_lanes_',
+    'maskwallscan_calculate_final_planar_lane_',
+    'maskwallscan_linear_step_',
+    'maskwallscan_configure_linear_lanes_',
+    'maskwallscan_classify_texture_width_',
+    'maskwallscan_prepare_texture_column_mask_',
+    'maskwallscan_read_packed_texture_height_',
+    'maskwallscan_read_actual_texture_height_',
+    'maskwallscan_classify_texture_height_',
+    'maskwallscan_prepare_texture_row_shift_',
+    'maskwallscan_configure_masked_rasterizer_',
+), 'mwsetup'))
 OBJECT_NAMES['drawsprite_floor_occ_reused_wall_rows_load_mode_index_'] = 'spwrows'
 OBJECT_NAMES['drawsprite_floor_occ_reused_wall_rows_scale_mode_index_'] = 'spwrows'
 OBJECT_NAMES['drawsprite_floor_occ_reused_wall_rows_reused_mode_is_upper_'] = 'spdsp'

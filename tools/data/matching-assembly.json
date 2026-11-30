@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 1061,
-  "unique_code_bytes": 201458,
-  "le_pointers": 10587,
+  "routines": 1066,
+  "unique_code_bytes": 201204,
+  "le_pointers": 10571,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -12190,16 +12190,76 @@
       "le_pointers": 0
     },
     {
+      "symbol": "maskwallscan_planar_mode_branch",
+      "source": "src/engine/maskwallscan.asm",
+      "binary": "maskwallscan.bin",
+      "sha256": "108ab61eaf62e774dcf793c4755ce0d43ea752c8fd4b5cbceb1908c5cec5ec8d",
+      "bytes": 2,
+      "raw_offset": "0x6e86c",
+      "loaded_address": "0x4926c",
+      "public_entry": "0x4926c",
+      "binary_offset": 23,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "maskwallscan_planar_extent_branch",
+      "source": "src/engine/maskwallscan.asm",
+      "binary": "maskwallscan.bin",
+      "sha256": "416f2506d3f83f17c10135100d83dec8de352a3422dc814cde72eed0ad73dc6b",
+      "bytes": 2,
+      "raw_offset": "0x6e8a0",
+      "loaded_address": "0x492a0",
+      "public_entry": "0x492a0",
+      "binary_offset": 25,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "maskwallscan_planar_vga_output",
+      "source": "src/engine/maskwallscan.asm",
+      "binary": "maskwallscan.bin",
+      "sha256": "df7d76143979ec771fbc0464333842035c638364ec05fcea0db116586a216ed2",
+      "bytes": 14,
+      "raw_offset": "0x6e8ba",
+      "loaded_address": "0x492ba",
+      "public_entry": "0x492ba",
+      "binary_offset": 27,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "maskwallscan_texture_width_branch",
+      "source": "src/engine/maskwallscan.asm",
+      "binary": "maskwallscan.bin",
+      "sha256": "d7c19b0d840d895b532665293d71b71c874892520b7eb4b7c41729daee3804a2",
+      "bytes": 2,
+      "raw_offset": "0x6e90b",
+      "loaded_address": "0x4930b",
+      "public_entry": "0x4930b",
+      "binary_offset": 41,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "maskwallscan_texture_height_branch",
+      "source": "src/engine/maskwallscan.asm",
+      "binary": "maskwallscan.bin",
+      "sha256": "bbce1ead5416b4b00c3ee5adbf1a9a7f4d1659c4e53b2c709bafcf3311cab1d2",
+      "bytes": 2,
+      "raw_offset": "0x6e942",
+      "loaded_address": "0x49342",
+      "public_entry": "0x49342",
+      "binary_offset": 43,
+      "le_pointers": 0
+    },
+    {
       "symbol": "maskwallscan_body",
       "source": "src/engine/maskwallscan.asm",
       "binary": "maskwallscan.bin",
-      "sha256": "717b068d4d835def0a36c34e4541017577ba5aa7aed0a16666002e991e4bb1a6",
-      "bytes": 2924,
-      "raw_offset": "0x6e865",
-      "loaded_address": "0x49265",
-      "public_entry": "0x49265",
-      "binary_offset": 23,
-      "le_pointers": 179
+      "sha256": "9dd5e08c04b0fc3b56d852905ebcdf5682ec9fddd3bb8aa61586cdfa16d04a2a",
+      "bytes": 2648,
+      "raw_offset": "0x6e979",
+      "loaded_address": "0x49379",
+      "public_entry": "0x49379",
+      "binary_offset": 45,
+      "le_pointers": 163
     },
     {
       "symbol": "wallscan_",

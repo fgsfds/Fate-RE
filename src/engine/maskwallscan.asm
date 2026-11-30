@@ -85,85 +85,34 @@ section .reject_lower align=1 vstart=0x49249 follows=.lower_endpoint_join
 section .cache_hit align=1 vstart=0x4925e follows=.reject_lower
     jne short begin_column_setup
 
-section .maskwallscan_body align=1 vstart=0x49265 follows=.cache_hit
-maskwallscan_body:
-    cmp byte [chainstat], 0
-    je short .branch_138
-    mov eax, dword [viewoffset]
-    add eax, esi
-    and eax, 3
-    mov edx, 4
-    mov al, byte [eax + pow2char]
-    mov ebx, 0xc
-    mov byte [esp + 0x58], al
-    mov byte [esp + 0x5c], al
-    mov eax, dword [esp + 0x28]
-    mov dword [esp + 0x44], edx
-    sub eax, esi
-    mov dword [esp + 0x24], ebx
-    cmp eax, edx
-    jge short .branch_12a
-    mov eax, dword [esp + 0x28]
-    add eax, dword [viewoffset]
-    inc eax
-    and eax, 3
-    mov al, byte [eax + pow2char]
-    mov byte [esp + 0x5c], al
+; Remaining column setup operations at their original virtual addresses.
+write_planar_mask equ 0x492ba
+begin_linear_setup equ 0x492c8
+begin_texture_setup equ 0x492da
+begin_texture_height equ 0x49314
+prepare_masked_raster equ 0x4935d
 
-.branch_12a:
+section .planar_mode_branch align=1 vstart=0x4926c follows=.cache_hit
+    je short begin_linear_setup
+
+section .planar_extent_branch align=1 vstart=0x492a0 follows=.planar_mode_branch
+    jge short write_planar_mask
+
+section .planar_vga_output align=1 vstart=0x492ba follows=.planar_extent_branch
     xor eax, eax
     mov edx, 0x3c5
     mov al, byte [esp + 0x58]
     out dx, al
-    jmp short .branch_14a
+    jmp short begin_texture_setup
 
-.branch_138:
-    mov ebp, 1
-    mov eax, 3
-    mov dword [esp + 0x44], ebp
-    mov dword [esp + 0x24], eax
+section .texture_width_branch align=1 vstart=0x4930b follows=.planar_vga_output
+    je short begin_texture_height
 
-.branch_14a:
-    movsx eax, word [globalpicnum]
-    mov al, byte [eax + picsiz]
-    mov dword [esp + 0x20], esi
-    and al, 0xf
-    and eax, 0xff
-    mov esi, dword [esp + 0x54]
-    mov eax, dword [eax*4 + pow2long]
-    cmp eax, esi
-    sete al
-    and eax, 0xff
-    mov dword [esp + 0x38], eax
-    je short .branch_184
-    lea edi, [esi - 1]
-    mov dword [esp + 0x54], edi
+section .texture_height_branch align=1 vstart=0x49342 follows=.texture_width_branch
+    je short prepare_masked_raster
 
-.branch_184:
-    movsx eax, word [globalpicnum]
-    mov al, byte [eax + picsiz]
-    and eax, 0xff
-    sar eax, 4
-    mov ebp, dword [esp + 0x4c]
-    mov eax, dword [eax*4 + pow2long]
-    cmp eax, ebp
-    sete al
-    and eax, 0xff
-    mov dword [esp + 0x34], eax
-    je short .branch_1cd
-    movsx eax, word [globalpicnum]
-    mov al, byte [eax + picsiz]
-    and eax, 0xff
-    sar eax, 4
-    mov dword [esp + 0x4c], eax
-
-.branch_1cd:
-    mov eax, dword [globalpal]
-    mov eax, dword [eax*4 + palookup]
-    mov dword [esp + 0x2c], eax
-    movsx eax, word [engine_289146]
-    call setupmvlineasm
-
+section .maskwallscan_body align=1 vstart=0x49379 follows=.texture_height_branch
+maskwallscan_body:
 .branch_1e9:
     mov eax, dword [esp + 0x20]
     mov ebx, dword [esp + 0x28]

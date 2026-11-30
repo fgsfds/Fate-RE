@@ -11204,6 +11204,96 @@ LEAF_CODE_SLICES['maskwallscan_double_first_index_'] = ('scale_clip_index_', 0, 
 DATA_OFFSETS['_viewport_height'] = 0x286af4
 
 
+LEAVES.update({
+    'maskwallscan_check_planar_mode_': (0x6e865, 7),
+    'maskwallscan_configure_planar_lanes_': (0x6e86e, 50),
+    'maskwallscan_calculate_final_planar_lane_': (0x6e8a2, 24),
+    'maskwallscan_linear_step_': (0x6e8c8, 5),
+    'maskwallscan_configure_linear_lanes_': (0x6e8cd, 13),
+    'maskwallscan_classify_texture_width_': (0x6e8da, 49),
+    'maskwallscan_prepare_texture_column_mask_': (0x6e90d, 7),
+    'maskwallscan_read_packed_texture_height_': (0x6e914, 21),
+    'maskwallscan_read_actual_texture_height_': (0x6e929, 4),
+    'maskwallscan_classify_texture_height_': (0x6e92d, 21),
+    'maskwallscan_prepare_texture_row_shift_': (0x6e944, 25),
+    'maskwallscan_configure_masked_rasterizer_': (0x6e95d, 28),
+})
+LEAF_CODE_SLICES.update({
+    'maskwallscan_check_planar_mode_': ('planar_columns_', 0, 7, 16),
+    'maskwallscan_configure_planar_lanes_': ('setup_planar_columns_', 8, 58, 73),
+    'maskwallscan_calculate_final_planar_lane_': ('setup_final_planar_lane_', 6, 30, 35),
+    'maskwallscan_linear_step_': ('linear_column_step_', 0, 5, 6),
+    'maskwallscan_configure_linear_lanes_': ('setup_linear_columns_', 6, 19, 24),
+    'maskwallscan_classify_texture_width_': ('setup_texture_width_', 7, 56, 62),
+    'maskwallscan_prepare_texture_column_mask_': ('setup_column_mask_', 7, 14, 20),
+    'maskwallscan_read_packed_texture_height_': ('setup_texture_height_', 6, 27, 53),
+    'maskwallscan_read_actual_texture_height_': ('read_texture_height_', 6, 10, 15),
+    'maskwallscan_classify_texture_height_': ('setup_texture_height_', 27, 48, 53),
+    'maskwallscan_prepare_texture_row_shift_': ('setup_texture_shift_', 6, 31, 36),
+    'maskwallscan_configure_masked_rasterizer_': ('setup_masked_rasterizer_', 10, 38, 47),
+})
+LEAF_CONTEXT_SHA256.update({
+    'planar_columns_': 'dabb0e258c3b206d8eb9c0eba3f8cbc9c960c8e1abe58217196808f4d3819f89',
+    'linear_column_step_': '887c8e7a39a7d06135a4d55a0d03f440d4bf635b4497afcd4ae310c0dc79c448',
+    'setup_linear_columns_': '921e66391ef0e4b47d6453977b2860ac4c8289e98e7d90c720c39245210ddd46',
+    'setup_planar_columns_': '566fabcc26b83fd41aeef83909c5f84221cd9f4dcb573df3b420e3b1ca1f0978',
+    'setup_final_planar_lane_': '58a9c0978544e7311a0cd7ac9555bcf3043819251d6279e7e9df4910f77183ff',
+    'setup_texture_width_': 'd428dc50d88f4b9a64cc3fc0c534f7a4ad60f1e24948c8338119a156ab120218',
+    'setup_column_mask_': '4a88e8298d94d787855dc8a86947f0cbbdfa92146cce113d8a1cecd84a00cf0c',
+    'read_texture_height_': 'f3c9e781e776702e8ebd9b8878e7db75dcfe687b7dc14eabb499b6fd27c8327b',
+    'setup_texture_height_': 'c3b0ceb579234cbcb556fb6194dabcbcb0389d52f905cf1df0b32baf0af27343',
+    'setup_texture_shift_': '6948af4e20b5ae7ff9755879137442456e0f6719cf667b30d8f05d1921dfee5c',
+    'setup_masked_rasterizer_': 'e372c4aa0745aedd5f686dad13a7bfa4efe4630f02da928429c244d9e0139d33',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'planar_columns_': {2: ('_chainstat', False, 0)},
+    'setup_planar_columns_': {9: ('_viewoffset', False, 0), 25: ('_pow2char', False, 0)},
+    'setup_final_planar_lane_': {12: ('_viewoffset', False, 0), 22: ('_pow2char', False, 0)},
+    'setup_texture_width_': {10: ('_globalpicnum', False, 0), 16: ('_picsiz', False, 0), 38: ('_pow2long', False, 0)},
+    'setup_texture_height_': {9: ('_globalpicnum', False, 0), 15: ('_picsiz', False, 0), 30: ('_pow2long', False, 0)},
+    'setup_texture_shift_': {9: ('_globalpicnum', False, 0), 15: ('_picsiz', False, 0)},
+    'setup_masked_rasterizer_': {11: ('_globalpal', False, 0), 18: ('_palookup', False, 0), 29: ('_masked_y_shift', False, 0), 34: ('setupmvlineasm_', True, 0)},
+})
+maskwallscan_setup_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 2, 4, 9, False, [1, 2], [2, 1], 0, '_chainstat'],
+        [1, 55, 4, 9, False, [1, 2], [2, 2], 0, '_viewoffset'],
+        [1, 71, 4, 9, False, [1, 2], [2, 3], 0, '_pow2char'],
+        [1, 131, 4, 9, False, [1, 2], [2, 2], 0, '_viewoffset'],
+        [1, 141, 4, 9, False, [1, 2], [2, 3], 0, '_pow2char'],
+        [1, 164, 4, 9, False, [1, 2], [2, 4], 0, '_globalpicnum'],
+        [1, 170, 4, 9, False, [1, 2], [2, 5], 0, '_picsiz'],
+        [1, 192, 4, 9, False, [1, 2], [2, 6], 0, '_pow2long'],
+        [1, 260, 4, 9, False, [1, 2], [2, 4], 0, '_globalpicnum'],
+        [1, 266, 4, 9, False, [1, 2], [2, 5], 0, '_picsiz'],
+        [1, 281, 4, 9, False, [1, 2], [2, 6], 0, '_pow2long'],
+        [1, 313, 4, 9, False, [1, 2], [2, 4], 0, '_globalpicnum'],
+        [1, 319, 4, 9, False, [1, 2], [2, 5], 0, '_picsiz'],
+        [1, 351, 4, 9, False, [1, 2], [2, 7], 0, '_globalpal'],
+        [1, 358, 4, 9, False, [1, 2], [2, 8], 0, '_palookup'],
+        [1, 369, 4, 9, False, [1, 2], [2, 9], 0, '_masked_y_shift'],
+        [1, 374, 4, 9, True, [1, 2], [2, 10], 0, 'setupmvlineasm_'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'planar_columns_',
+    'linear_column_step_',
+    'setup_linear_columns_',
+    'setup_planar_columns_',
+    'setup_final_planar_lane_',
+    'setup_texture_width_',
+    'setup_column_mask_',
+    'read_texture_height_',
+    'setup_texture_height_',
+    'setup_texture_shift_',
+    'setup_masked_rasterizer_',
+), maskwallscan_setup_records))
+
+DATA_OFFSETS['_masked_y_shift'] = 0x289146
+FUNCTION_ADDRESSES['setupmvlineasm_'] = 0x742f0
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
