@@ -630,3 +630,5 @@ engine/drawsprite_columns_clip spwindow
 engine/drawsprite_texture sptex
 engine/drawsprite_occlusion spoccl
 engine/drawsprite_occlusion_rows spapply
+engine/drawsprite_clip_dispatch spdsp
+engine/drawsprite_picking sppick

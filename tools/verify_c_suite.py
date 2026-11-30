@@ -1250,6 +1250,44 @@ OBJECT_NAMES.update(dict.fromkeys((
     'drawsprite_occlusion_rows_lower_continue_',
     'drawsprite_occlusion_rows_next_record_',
 ), 'spapply'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawsprite_clip_dispatch_clip_record_',
+    'drawsprite_clip_dispatch_clip_index_',
+    'drawsprite_clip_dispatch_scale_record_',
+    'drawsprite_clip_dispatch_scale_index_',
+    'drawsprite_clip_dispatch_upper_type_',
+    'drawsprite_clip_dispatch_lower_type_',
+    'drawsprite_clip_dispatch_solid_type_',
+    'drawsprite_clip_dispatch_non_empty_',
+    'drawsprite_clip_dispatch_partial_first_',
+    'drawsprite_clip_dispatch_partial_last_',
+    'drawsprite_clip_dispatch_fill_end_',
+    'drawsprite_clip_dispatch_fill_start_',
+    'drawsprite_clip_dispatch_fill_setup_',
+), 'spdsp'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawsprite_picking_end_column_visibility_',
+    'drawsprite_picking_scan_first_',
+    'drawsprite_picking_scan_last_',
+    'drawsprite_picking_scan_visibility_',
+    'drawsprite_picking_scan_advance_',
+    'drawsprite_picking_scan_more_',
+    'drawsprite_picking_scan_done_',
+    'drawsprite_picking_picking_gate_',
+    'drawsprite_picking_left_bound_',
+    'drawsprite_picking_right_bound_',
+    'drawsprite_picking_upper_bound_',
+    'drawsprite_picking_lower_bound_',
+    'drawsprite_picking_save_picking_result_',
+), 'sppick'))
+OBJECT_NAMES['drawsprite_clear_short_count_'] = 'mwtail'
+OBJECT_NAMES['drawsprite_clear_odd_byte_'] = 'mwtail'
+OBJECT_NAMES['drawsprite_clear_word_count_'] = 'mwtail'
+OBJECT_NAMES['drawsprite_clear_after_byte_'] = 'mwtail'
+OBJECT_NAMES['drawsprite_clear_after_word_'] = 'mwtail'
+OBJECT_NAMES['drawsprite_clear_split_count_'] = 'mwtail'
+OBJECT_NAMES['drawsprite_clear_tail_word_'] = 'mwtail'
+OBJECT_NAMES['drawsprite_clear_tail_byte_'] = 'mwtail'
 OBJECT_NAMES['drawmasks_projection_'] = 'drawproj'
 OBJECT_NAMES['level_encounter_exit_'] = 'encexit'
 OBJECT_NAMES.update(dict.fromkeys(('encounter_entry_save_', 'encounter_initialize_',

@@ -345,79 +345,70 @@ section .sprite_occlusion_last_branch align=1 vstart=0x4dcda follows=.sprite_occ
 section .sprite_occlusion_last_join align=1 vstart=0x4dcde follows=.sprite_occlusion_last_branch
     jmp short .branch_618
 
-section .sprite_occlusion_clear_rows align=1 vstart=0x4dcf3 follows=.sprite_occlusion_last_join
+.branch_64f equ 0x4dd19
+.branch_673 equ 0x4dd3d
+.branch_699 equ 0x4dd63
+.branch_6a0 equ 0x4dd6a
+.branch_6aa equ 0x4dd74
+.branch_6b7 equ 0x4dd81
+.branch_6c5 equ 0x4dd8f
+.branch_6cb equ 0x4dd95
+
+section .sprite_clip_zero_dispatch align=1 vstart=0x4dcf3 follows=.sprite_occlusion_last_join
     jb short .branch_64f
-    mov ebp, dword [esp + 0x38]
-    mov eax, dword [esp + 0x3c]
-    shl ebp, 2
-    add eax, eax
-    cmp dl, 1
+
+section .sprite_clip_upper_dispatch align=1 vstart=0x4dd05 follows=.sprite_clip_zero_dispatch
     jbe near .branch_6d0
-    cmp dl, 2
+
+section .sprite_clip_lower_dispatch align=1 vstart=0x4dd0e follows=.sprite_clip_upper_dispatch
     je near .branch_70e
     jmp near .branch_74a
 
-.branch_64f:
-    test dl, dl
+section .sprite_clip_solid_exit align=1 vstart=0x4dd1b follows=.sprite_clip_lower_dispatch
     jne near .branch_74a
-    mov ecx, dword [esp + 0x44]
-    cmp eax, ecx
+
+section .sprite_clip_empty_exit align=1 vstart=0x4dd27 follows=.sprite_clip_solid_exit
     jl near .branch_74a
-    cmp ecx, dword [esp + 0x4c]
+
+section .sprite_clip_partial_dispatch align=1 vstart=0x4dd31 follows=.sprite_clip_empty_exit
     jne short .branch_673
-    cmp eax, dword [esp + 0x48]
+
+section .sprite_clip_hidden_exit align=1 vstart=0x4dd37 follows=.sprite_clip_partial_dispatch
     je near .branch_2b9c
 
-.branch_673:
-    mov ecx, dword [esp + 0x40]
-    mov ebp, dword [esp + 0x44]
-    sub ecx, ebp
-    xor eax, eax
-    add ecx, ecx
-    lea edi, [ebp + ebp]
-    add ecx, 2
-    add edi, dwall
-    cmp ecx, 4
+section .sprite_clip_fill_size_branch align=1 vstart=0x4dd5b follows=.sprite_clip_hidden_exit
     jae short .branch_6a0
-    test cl, 1
+
+section .sprite_clip_fill_odd align=1 vstart=0x4dd60 follows=.sprite_clip_fill_size_branch
     je short .branch_699
     stosb
 
-.branch_699:
-    shr ecx, 1
-    db 0xf3                       ; REP precedes the operand-size prefix
+section .sprite_clip_fill_words align=1 vstart=0x4dd65 follows=.sprite_clip_fill_odd
+    db 0xf3
     stosw
     jmp short .branch_6cb
-
-.branch_6a0:
     test edi, 1
     je short .branch_6aa
     stosb
-    dec ecx
 
-.branch_6aa:
+section .sprite_clip_fill_align_word align=1 vstart=0x4dd74 follows=.sprite_clip_fill_words
     test edi, 2
     je short .branch_6b7
     stosw
-    sub ecx, 2
 
-.branch_6b7:
-    mov ebx, ecx
-    shr ecx, 2
+section .sprite_clip_fill_dwords align=1 vstart=0x4dd86 follows=.sprite_clip_fill_align_word
     rep stosd
-    test bl, 2
+
+section .sprite_clip_fill_tail_word align=1 vstart=0x4dd8b follows=.sprite_clip_fill_dwords
     je short .branch_6c5
     stosw
 
-.branch_6c5:
-    test bl, 1
+section .sprite_clip_fill_tail_byte align=1 vstart=0x4dd92 follows=.sprite_clip_fill_tail_word
     je short .branch_6cb
     stosb
-
-.branch_6cb:
     jmp near .branch_74a
 
-section .sprite_occlusion_upper_entry align=1 vstart=0x4ddad follows=.sprite_occlusion_clear_rows
+section .sprite_occlusion_upper_entry align=1 vstart=0x4ddad follows=.sprite_clip_fill_tail_byte
     jmp short .branch_706
 
 section .sprite_occlusion_upper_branch align=1 vstart=0x4ddc6 follows=.sprite_occlusion_upper_entry
@@ -436,59 +427,47 @@ section .sprite_occlusion_lower_branch align=1 vstart=0x4de04 follows=.sprite_oc
 section .sprite_occlusion_lower_loop align=1 vstart=0x4de12 follows=.sprite_occlusion_lower_branch
     jle short .branch_723
 
-section .sprite_raster align=1 vstart=0x4de1c follows=.sprite_occlusion_lower_loop
+.branch_77a equ 0x4de44
+.branch_78d equ 0x4de57
+.branch_791 equ 0x4de5b
+.branch_79b equ 0x4de65
+.branch_80b equ 0x4ded5
+
+section .sprite_occlusion_next_branch align=1 vstart=0x4de1c follows=.sprite_occlusion_lower_loop
     test ecx, ecx
     jge near .branch_55c
-    mov eax, dword [esp + 0x48]
-    mov dx, word [nosplit eax*2 + uwall]
-    cmp dx, word [nosplit eax*2 + dwall]
+
+section .sprite_last_column_visible_branch align=1 vstart=0x4de38 follows=.sprite_occlusion_next_branch
     jl short .branch_79b
-    mov ebp, dword [esp + 0x4c]
-    mov eax, dword [esp + 0x48]
+
+section .sprite_visibility_scan_entry align=1 vstart=0x4de42 follows=.sprite_last_column_visible_branch
     jmp short .branch_78d
 
-.branch_77a:
-    mov dx, word [nosplit ebp*2 + uwall]
-    cmp dx, word [nosplit ebp*2 + dwall]
+section .sprite_visibility_scan_done align=1 vstart=0x4de54 follows=.sprite_visibility_scan_entry
     jl short .branch_791
-    inc ebp
 
-.branch_78d:
-    cmp ebp, eax
+section .sprite_visibility_scan_loop align=1 vstart=0x4de59 follows=.sprite_visibility_scan_done
     jl short .branch_77a
 
-.branch_791:
-    cmp ebp, dword [esp + 0x48]
+section .sprite_visibility_reject align=1 vstart=0x4de5f follows=.sprite_visibility_scan_loop
     je near .branch_2b9c
 
-.branch_79b:
-    movsx eax, word [engine_28912a]
-    cmp eax, 1
+section .sprite_picking_state_branch align=1 vstart=0x4de6f follows=.sprite_visibility_reject
     jl short .branch_80b
-    mov ebx, dword [esp + 0x4c]
-    mov eax, dword [engine_14187]
-    cmp eax, ebx
-    jl short .branch_80b
-    cmp eax, dword [esp + 0x48]
-    jg short .branch_80b
-    lea edx, [eax + eax]
-    mov esi, dword [engine_2863cc]
-    movsx eax, word [edx + uwall]
-    cmp eax, esi
-    jg short .branch_80b
-    movsx eax, word [edx + dwall]
-    cmp eax, esi
-    jle short .branch_80b
-    mov eax, dword [esp + 0x98]
-    mov esi, 3
-    mov edi, 1
-    mov word [engine_289124], ax
-    mov word [engine_289122], si
-    mov eax, dword [esp + 0xc0]
-    mov word [engine_28912a], di
-    mov word [engine_289128], ax
 
-.branch_80b:
+section .sprite_picking_left_branch align=1 vstart=0x4de7c follows=.sprite_picking_state_branch
+    jl short .branch_80b
+
+section .sprite_picking_right_branch align=1 vstart=0x4de82 follows=.sprite_picking_left_branch
+    jg short .branch_80b
+
+section .sprite_picking_upper_branch align=1 vstart=0x4de96 follows=.sprite_picking_right_branch
+    jg short .branch_80b
+
+section .sprite_picking_lower_branch align=1 vstart=0x4dea1 follows=.sprite_picking_upper_branch
+    jle short .branch_80b
+
+section .sprite_raster align=1 vstart=0x4ded5 follows=.sprite_picking_lower_branch
     mov eax, dword [esp + 0x6c]
     xor edx, edx
     mov ebp, dword [esp + 0xb0]

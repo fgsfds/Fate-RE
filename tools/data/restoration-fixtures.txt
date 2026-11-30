@@ -185,4 +185,4 @@ check_input_clamps --exe {exe} --build {build} --asm {asm} --output {build}/inpu
 check_masked_wall_material --exe {exe} --output {build}/masked-wall-material-behavior.json | mwmat mwdepth mwpick mwupper mwlower mwover mwends mwclip mwportal mwdraw mwvert mwserve mwboot mwtail
 check_drawsprite_entry --exe {exe} --output {build}/drawsprite-entry-behavior.json | spentry spfull spfinal spvfinal
 check_drawsprite_clipping --exe {exe} --output {build}/drawsprite-clipping-behavior.json | spclip spwindow sptex
-check_drawsprite_occlusion --exe {exe} --output {build}/drawsprite-occlusion-behavior.json | spoccl spapply
+check_drawsprite_occlusion --exe {exe} --output {build}/drawsprite-occlusion-behavior.json | spoccl spapply spdsp sppick mwtail

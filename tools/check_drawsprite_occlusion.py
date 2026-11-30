@@ -8,7 +8,7 @@ from struct import pack, pack_into
 from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE
 from unicorn.x86_const import (
     UC_X86_REG_EAX, UC_X86_REG_EBP, UC_X86_REG_ECX, UC_X86_REG_EDX,
-    UC_X86_REG_EIP, UC_X86_REG_ESI, UC_X86_REG_ESP,
+    UC_X86_REG_EFLAGS, UC_X86_REG_EIP, UC_X86_REG_ESI, UC_X86_REG_ESP,
 )
 
 from check_drawsprite_entry import MASK, STACK, signed
@@ -129,6 +129,118 @@ def check_apply(memory, upper, interval, wall_first, offset, order, record):
             raise AssertionError(f'Wrong preserved register {register}')
 
 
+DISPATCH_START = 0x4dcf3
+DISPATCH_UPPER, DISPATCH_LOWER, NEXT_RECORD, DISPATCH_REJECT = 0x4dd9a, 0x4ddd8, 0x4de14, 0x50266
+DISPATCH_LOWER_WALL = DS + 0x1a63e0
+
+
+def check_dispatch(memory, kind, clipped, sprite, record, order):
+    first, last = clipped
+    sprite_first, sprite_last = sprite
+    frame = bytearray(range(0xc8))
+    for offset, value in (
+        (0x38, record), (0x3c, order), (0x40, last), (0x44, first),
+        (0x48, sprite_last), (0x4c, sprite_first),
+    ):
+        pack_into('<I', frame, offset, value & MASK)
+    guard = bytearray(range(70))
+    base = DISPATCH_LOWER_WALL - 2
+
+    cpu = Uc(UC_ARCH_X86, UC_MODE_32)
+    cpu.mem_map(0, len(memory))
+    cpu.mem_write(0, memory)
+    cpu.mem_write(STACK, bytes(frame))
+    cpu.mem_write(base, bytes(guard))
+    for register, value in (
+        (UC_X86_REG_ESP, STACK), (UC_X86_REG_EAX, last & MASK),
+        (UC_X86_REG_EDX, 0x1234ab00 | kind), (UC_X86_REG_EFLAGS, 0x202 | (kind == 0)),
+    ):
+        cpu.reg_write(register, value)
+
+    def stop(emu, address, size, data):
+        emu.emu_stop()
+
+    for addr in (DISPATCH_UPPER, DISPATCH_LOWER, NEXT_RECORD, DISPATCH_REJECT):
+        cpu.hook_add(UC_HOOK_CODE, stop, begin=addr, end=addr)
+    cpu.emu_start(DISPATCH_START, 0, count=150)
+    if kind == 1:
+        expected = DISPATCH_UPPER
+    elif kind == 2:
+        expected = LOWER
+    elif kind == 0 and first <= last and clipped == sprite:
+        expected = DISPATCH_REJECT
+    else:
+        expected = NEXT_RECORD
+        if kind == 0 and first <= last:
+            begin, end = 2 * (first + 1), 2 * (last + 2)
+            guard[begin:end] = bytes(end - begin)
+    if cpu.reg_read(UC_X86_REG_EIP) != expected:
+        raise AssertionError('Wrong clip type, whole-sprite rejection, or continuation')
+    if cpu.mem_read(base, len(guard)) != guard:
+        raise AssertionError('Wrong solid occlusion clearing interval')
+    if cpu.reg_read(UC_X86_REG_ESP) != STACK or cpu.mem_read(STACK, len(frame)) != frame:
+        raise AssertionError('Unexpected frame write')
+    if expected in (DISPATCH_UPPER, LOWER):
+        if cpu.reg_read(UC_X86_REG_EAX) != (2 * order) & MASK:
+            raise AssertionError('Wrong occlusion table offset')
+        if cpu.reg_read(UC_X86_REG_EBP) != (4 * record) & MASK:
+            raise AssertionError('Wrong occlusion record offset')
+
+
+PICK_START, PICK_CONTINUE, PICK_REJECT = 0x4de24, 0x4ded5, 0x50266
+PICK_UPPER_WALL, PICK_LOWER_WALL = DS + 0x19aa60, DS + 0x1a63e0
+PICK_X, PICK_Y = DS + 0x14187, DS + 0x2863cc
+PICK_FIELDS = DS + 0x289122
+FRAME_BYTES = 0xc8
+
+
+def check_picking(memory, first, columns, pick_state, pick_x, pick_y, sector, owner):
+    last = first + len(columns) - 1
+    frame = bytearray(range(FRAME_BYTES))
+    for offset, value in ((0x48, last), (0x4c, first), (0x98, sector), (0xc0, owner)):
+        pack_into('<I', frame, offset, value & MASK)
+
+    cpu = Uc(UC_ARCH_X86, UC_MODE_32)
+    cpu.mem_map(0, len(memory))
+    cpu.mem_write(0, memory)
+    cpu.mem_write(STACK, bytes(frame))
+    cpu.reg_write(UC_X86_REG_ESP, STACK)
+    saved_ebp = 0x72632345
+    cpu.reg_write(UC_X86_REG_EBP, saved_ebp)
+    for wall, rows in ((PICK_UPPER_WALL, [top for top, _ in columns]),
+                       (PICK_LOWER_WALL, [bottom for _, bottom in columns])):
+        cpu.mem_write(wall + 2 * first, pack(f'<{len(rows)}h', *rows))
+    cpu.mem_write(PICK_X, pack('<i', pick_x))
+    cpu.mem_write(PICK_Y, pack('<i', pick_y))
+    guard = bytearray(range(14))
+    pack_into('<h', guard, 8, pick_state)
+    cpu.mem_write(PICK_FIELDS, bytes(guard))
+
+    def stop(emu, address, size, data):
+        emu.emu_stop()
+
+    for addr in (PICK_CONTINUE, PICK_REJECT):
+        cpu.hook_add(UC_HOOK_CODE, stop, begin=addr, end=addr)
+    cpu.emu_start(PICK_START, 0, count=300)
+    visible = [first + i for i, (top, bottom) in enumerate(columns) if top < bottom]
+    if visible:
+        if first <= pick_x <= last and pick_state >= 1:
+            top, bottom = columns[pick_x - first]
+            if top <= pick_y < bottom:
+                for offset, value in ((0, 3), (2, sector), (6, owner), (8, 1)):
+                    pack_into('<h', guard, offset, signed(value, 16))
+        want_stop = PICK_CONTINUE
+    else:
+        want_stop = PICK_REJECT
+    want_ebp = saved_ebp if last in visible else min(visible, default=last)
+    if cpu.reg_read(UC_X86_REG_EBP) != want_ebp or cpu.reg_read(UC_X86_REG_EIP) != want_stop:
+        raise AssertionError('Wrong visible column or renderer continuation')
+    if cpu.mem_read(PICK_FIELDS, len(guard)) != guard:
+        raise AssertionError('Wrong picking result, mode, or neighboring words')
+    if cpu.reg_read(UC_X86_REG_ESP) != STACK or cpu.mem_read(STACK, FRAME_BYTES) != frame:
+        raise AssertionError('Unexpected picking frame writes')
+
+
 def reject_mutation(memory, address, value, check, case):
     altered = bytearray(memory)
     if altered[address] == value:
@@ -176,6 +288,42 @@ def main():
     for upper in (False, True):
         for case in bounds:
             check_apply(memory, upper, *case)
+    dispatch_cases = (
+        (0, (0, 0), (0, 2), 1, 2),
+        (0, (1, 1), (0, 2), 2, 3),
+        (0, (1, 2), (0, 2), 2, 3),
+        (0, (0, 2), (0, 3), 2, 3),
+        (0, (1, 7), (0, 7), 2, 3),
+        (0, (1, 8), (0, 9), 2, 3),
+        (0, (0, 15), (0, 15), 2, 3),
+        (0, (17, 14), (0, 20), 2, 3),
+        (1, (1, 7), (1, 8), 17, 11),
+        (2, (1, 7), (0, 7), 1089, 87),
+        (3, (1, 7), (0, 7), 1089, 87),
+        (255, (1, 7), (0, 7), 1089, 87),
+    )
+    for case in dispatch_cases:
+        check_dispatch(memory, *case)
+    picking_cases = (
+        (0, ((-1, 4),), 1, 0, -1, 0x73808003, 0x75f1ffff),
+        (0, ((-1, 4),), 1, 0, 4, 6, 9),
+        (0, ((-1, 4),), 1, 0, -2, 6, 9),
+        (3, ((-1, 4),), 1, 2, 2, 6, 9),
+        (3, ((-1, 4),), 1, 4, 2, 6, 9),
+        (2, ((6, 6),), 1, 2, 6, 6, 9),
+        (4, ((6, 5), (9, 7), (8, 8)), 3, 5, 7, 87654, 975),
+        (4, ((0, -1), (8, 9), (25, 24)), 2, 5, 8, 23, 42),
+        (4, ((0, 1), (8, 5), (24, 24)), 2, 6, 24, 23, 42),
+        (4, ((0, 1), (8, 5), (23, 24)), 2, 6, 23, 23, 42),
+        (4, ((0, 1), (8, 5), (23, 24)), 0, 6, 23, 23, 42),
+        (4, ((0, 1), (8, 5), (23, 24)), -32768, 6, 23, 23, 42),
+        (19, ((-32768, 32767), (1, 0)), 32767, 19, -32768, -4242, 12345678),
+        (19, ((-32768, 32767), (1, 0)), 32767, 19, 32767, -4242, 12345678),
+        (19, ((-32768, 32767), (1, 0)), 1, 19, -2147483648, 658, -9876),
+        (19, ((-32768, 32767), (1, 0)), 1, 19, 2147483647, 658, -9876),
+    )
+    for case in picking_cases:
+        check_picking(memory, *case)
     controls = (
         (0x4dc3f, 0x8d, check_selection, cases[0]),
         (0x4dc75, 0xb7, check_selection, cases[3]),
@@ -186,9 +334,11 @@ def main():
         reject_mutation(memory, address, value, check, case)
     result = json.dumps({
         'status': 'PASS',
-        'cases': len(cases) + 2 * len(bounds),
+        'cases': len(cases) + 2 * len(bounds) + len(dispatch_cases) + len(picking_cases),
         'selection': len(cases),
         'row_application': 2 * len(bounds),
+        'dispatch': len(dispatch_cases),
+        'picking': len(picking_cases),
         'mutations': len(controls),
     })
     args.output.write_text(result + '\n', encoding='utf-8')
