@@ -1473,6 +1473,68 @@ OBJECT_NAMES.update(dict.fromkeys((
     'drawsprite_wall_column_loop_mirror_store_',
     'drawsprite_wall_column_loop_mirror_guard_',
 ), 'spwcols'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawsprite_wall_vertical_publish_depths_',
+    'drawsprite_wall_vertical_first_projection_numerator_',
+    'drawsprite_wall_vertical_second_clip_depth_',
+    'drawsprite_wall_vertical_first_scale_ecx_',
+    'drawsprite_wall_vertical_first_scale_esi_',
+    'drawsprite_wall_vertical_second_projection_numerator_',
+    'drawsprite_wall_vertical_depth_step_',
+    'drawsprite_wall_vertical_depth_step_edi_',
+    'drawsprite_wall_vertical_origin_inputs_',
+    'drawsprite_wall_vertical_origin_sprite_ebp_',
+    'drawsprite_wall_vertical_origin_z_ebp_',
+    'drawsprite_wall_vertical_origin_units_',
+    'drawsprite_wall_vertical_origin_offset_',
+    'drawsprite_wall_vertical_bottom_ecx_',
+    'drawsprite_wall_vertical_scale_edx_',
+    'drawsprite_wall_vertical_normal_scale_',
+    'drawsprite_wall_vertical_flipped_scale_',
+), 'spwvert'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawsprite_wall_bands_ceiling_flags_',
+    'drawsprite_wall_bands_ceiling_compare_',
+    'drawsprite_wall_bands_ceiling_bound_',
+    'drawsprite_wall_bands_floor_flags_',
+    'drawsprite_wall_bands_floor_flag_mask_',
+    'drawsprite_wall_bands_floor_compare_',
+    'drawsprite_wall_bands_floor_bound_',
+    'drawsprite_wall_bands_ceiling_raster_call_',
+    'drawsprite_wall_bands_floor_raster_call_',
+    'drawsprite_wall_bands_first_depth_column_',
+    'drawsprite_wall_bands_reciprocal_sample_',
+    'drawsprite_wall_bands_store_depth_column_',
+    'drawsprite_wall_bands_depth_column_guard_',
+), 'spwband'))
+OBJECT_NAMES['drawsprite_wall_vertical_reused_y_scale_center_flag_'] = 'spyscale'
+OBJECT_NAMES['drawsprite_wall_vertical_reused_y_scale_test_center_flag_'] = 'spyscale'
+OBJECT_NAMES['drawsprite_wall_vertical_reused_y_scale_center_offset_'] = 'spyscale'
+OBJECT_NAMES['drawsprite_wall_vertical_reused_y_scale_center_height_'] = 'spyscale'
+OBJECT_NAMES['drawsprite_wall_vertical_reused_y_scale_apply_center_'] = 'spyscale'
+OBJECT_NAMES['drawsprite_wall_vertical_reused_y_scale_test_center_height_'] = 'spyscale'
+OBJECT_NAMES['drawsprite_wall_vertical_reused_y_scale_odd_center_offset_'] = 'spyscale'
+OBJECT_NAMES['drawsprite_wall_vertical_reused_y_scale_apply_odd_center_'] = 'spyscale'
+OBJECT_NAMES['drawsprite_wall_vertical_reused_raster_state_repeat_height_'] = 'sprstate'
+OBJECT_NAMES['drawsprite_wall_vertical_reused_raster_state_bottom_origin_'] = 'sprstate'
+OBJECT_NAMES['drawsprite_wall_vertical_reused_raster_state_clear_orientation_value_'] = 'sprstate'
+OBJECT_NAMES['drawsprite_wall_vertical_reused_raster_state_bottom_and_picture_'] = 'sprstate'
+OBJECT_NAMES['drawsprite_wall_vertical_reused_raster_state_invalid_picture_'] = 'sprstate'
+OBJECT_NAMES['drawsprite_wall_vertical_reused_raster_state_visibility_base_'] = 'sprstate'
+OBJECT_NAMES['drawsprite_wall_vertical_reused_raster_state_visibility_factor_'] = 'sprstate'
+OBJECT_NAMES['drawsprite_wall_vertical_reused_raster_state_store_adjusted_visibility_'] = 'sprstate'
+OBJECT_NAMES['drawsprite_wall_vertical_reused_raster_state_height_exponent_'] = 'sprstate'
+OBJECT_NAMES['drawsprite_wall_vertical_reused_raster_state_round_height_exponent_'] = 'sprstate'
+OBJECT_NAMES['drawsprite_wall_vertical_reused_y_scale_projection_exponent_'] = 'spyscale'
+OBJECT_NAMES['drawsprite_wall_vertical_reused_y_scale_inputs_'] = 'spyscale'
+OBJECT_NAMES['drawsprite_wall_vertical_reused_y_scale_vertical_flip_flag_'] = 'spyscale'
+OBJECT_NAMES['drawsprite_wall_bands_reused_wall_interpolate_store_reciprocal_'] = 'spwint'
+OBJECT_NAMES['drawsprite_wall_bands_reused_wall_interpolate_load_integer_'] = 'spwint'
+OBJECT_NAMES['drawsprite_wall_bands_reused_wall_interpolate_sign_carry_'] = 'spwint'
+OBJECT_NAMES['drawsprite_wall_bands_reused_wall_interpolate_store_float_'] = 'spwint'
+OBJECT_NAMES['drawsprite_wall_bands_reused_wall_interpolate_table_lookup_'] = 'spwint'
+OBJECT_NAMES['drawsprite_wall_bands_reused_wall_interpolate_table_shift_'] = 'spwint'
+OBJECT_NAMES['drawsprite_wall_bands_reused_texture_clipping_count_'] = 'sptex'
 OBJECT_NAMES['drawsprite_wall_loop_store_reciprocal_'] = 'spwint'
 OBJECT_NAMES['drawsprite_wall_loop_load_integer_'] = 'spwint'
 OBJECT_NAMES['drawsprite_wall_loop_sign_carry_'] = 'spwint'
