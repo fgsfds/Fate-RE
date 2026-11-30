@@ -717,3 +717,4 @@ engine/getcliplines_wall_sprite gclwsprt
 engine/getcliplines_wall_sprite_lines gclwslin
 engine/getcliplines_floor_sprite_entry gclflent
 engine/getcliplines_floor_quad gclquad
+engine/getcliplines_floor_perimeter gclqedge
