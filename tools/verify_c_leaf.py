@@ -17819,6 +17819,113 @@ LEAF_CODE_SLICES.update({
 })
 
 
+DATA_OFFSETS.update({'_clip_quad_x': 0x1990b0, '_clip_quad_y': 0x199110})
+LEAVES.update({
+    'getcliplines_floor_quad_first_x_': (0x78e28, 30),
+    'getcliplines_floor_quad_first_y_': (0x78e55, 23),
+    'getcliplines_floor_quad_second_x_': (0x78e72, 22),
+    'getcliplines_floor_quad_second_y_': (0x78e8e, 24),
+    'getcliplines_floor_quad_remaining_x_': (0x78eac, 33),
+    'getcliplines_floor_quad_remaining_y_': (0x78ed3, 29),
+    'getcliplines_floor_quad_first_margin_sine_': (0x78ef0, 30),
+    'getcliplines_floor_quad_second_margin_sine_': (0x78f14, 27),
+    'getcliplines_floor_quad_origin_y_': (0x78f2f, 4),
+    'getcliplines_floor_quad_first_edge_cross_': (0x78f39, 46),
+    'getcliplines_sprite_scan_link_': (0x791af, 12),
+    'getcliplines_sprite_scan_link_gate_': (0x791bb, 10),
+    'getcliplines_sprite_scan_sector_advance_': (0x791cb, 4),
+    'getcliplines_sprite_scan_sector_gate_': (0x791cf, 13),
+})
+LEAF_CODE_SLICES.update({
+    'getcliplines_floor_quad_first_x_': ('finish_floor_clip_first_x_', 10, 40, 51),
+    'getcliplines_floor_quad_first_y_': ('finish_floor_clip_first_y_', 8, 31, 40),
+    'getcliplines_floor_quad_second_x_': ('finish_floor_clip_second_x_', 8, 30, 39),
+    'getcliplines_floor_quad_second_y_': ('finish_floor_clip_second_y_', 8, 32, 34),
+    'getcliplines_floor_quad_remaining_x_': ('finish_floor_clip_remaining_x_', 7, 40, 48),
+    'getcliplines_floor_quad_remaining_y_': ('finish_floor_clip_remaining_y_', 1, 30, 32),
+    'getcliplines_floor_quad_first_margin_sine_': ('load_floor_clip_first_offset_sine_', 7, 37, 45),
+    'getcliplines_floor_quad_second_margin_sine_': ('load_floor_clip_second_offset_sine_', 6, 33, 40),
+    'getcliplines_floor_quad_origin_y_': ('load_floor_clip_origin_y_', 6, 10, 12),
+    'getcliplines_floor_quad_first_edge_cross_': ('floor_clip_edge_01_faces_origin_', 8, 54, 67),
+    'getcliplines_sprite_scan_link_': ('follow_clip_sector_sprite_link_', 6, 18, 20),
+    'getcliplines_sprite_scan_link_gate_': ('clip_sector_has_another_sprite_', 7, 17, 30),
+    'getcliplines_sprite_scan_sector_advance_': ('advance_clip_sprite_sector_', 6, 10, 15),
+    'getcliplines_sprite_scan_sector_gate_': ('clip_have_more_sprite_sectors_', 7, 20, 36),
+})
+LEAF_CONTEXT_SHA256.update({
+    'finish_floor_clip_first_x_': 'ca76c0387cf0e5603f3bfdfad74b68ee0293ce5e3821f4e73a120ffe2555fd67',
+    'finish_floor_clip_first_y_': '8ff6cc1754d93df6df8b276d96a994b9a3d595704643d9ec96add63908db6a85',
+    'finish_floor_clip_second_x_': '93200cb3178761b9d1fa477d9faad53295bfc8b4352ac32ba4b78833832af404',
+    'finish_floor_clip_second_y_': 'd61e4221e03fd62bdcffa35c23de059735812f42c8852c620c149746b10df1ee',
+    'finish_floor_clip_remaining_x_': '6f9c19ea1214562dfbfc9ddfe848e5d54e0b16b9fd2722ee43cc0990b99d93c1',
+    'finish_floor_clip_remaining_y_': 'ccec0b4e36df166e2c8eee1c20b63d4bda972d75dec77f98ae2a208609b45b5c',
+    'load_floor_clip_first_offset_sine_': 'd5b477f26d8816702dad25789dbd2cb27132bdfaef09e90cef2f336fd70fffd9',
+    'load_floor_clip_second_offset_sine_': '83a44807b7423d27e6a94ad8bc2befa3f76bf7fa55dcd4f105f095c9a78737c6',
+    'load_floor_clip_origin_y_': 'a0f9cbd0bd4e23e2c43f2671fe49f8d7ae2df85df69c7380bdcbb47a30b1e826',
+    'floor_clip_edge_01_faces_origin_': 'a708f4f6146dc6dcfd186c3e7b6e95958d42f7f89e0794ba06ef3b453ccf7ac0',
+    'follow_clip_sector_sprite_link_': '7e53587f5498a86b5e8db0f96221ec2237b948ba544e6c8f7c892e694f1888c8',
+    'clip_sector_has_another_sprite_': '320b81d16c169b27a44302118d1c5dee07083db21fd91d4e5f48f1859d55454e',
+    'advance_clip_sprite_sector_': '78e4b08beeb38d341f5c98957c6498c9066205cd9fb454c1a3f7c65588b1fec4',
+    'clip_have_more_sprite_sectors_': '3d6b8a028892e925ff1ca00d30f9b0b37576a49d86e9df6224cb0c11b26c4a47',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'finish_floor_clip_first_x_': {36: ('_clip_quad_x', False, 0)},
+    'finish_floor_clip_first_y_': {27: ('_clip_quad_y', False, 0)},
+    'finish_floor_clip_second_x_': {10: ('_clip_quad_x', False, 0), 26: ('_clip_quad_x', False, 4)},
+    'finish_floor_clip_second_y_': {17: ('_clip_quad_y', False, 0), 24: ('_clip_quad_y', False, 4)},
+    'finish_floor_clip_remaining_x_': {10: ('_clip_quad_x', False, 4), 19: ('_clip_quad_x', False, 8), 24: ('_clip_quad_x', False, 0), 36: ('_clip_quad_x', False, 12)},
+    'finish_floor_clip_remaining_y_': {4: ('_clip_quad_y', False, 4), 13: ('_clip_quad_y', False, 8), 18: ('_clip_quad_y', False, 0), 26: ('_clip_quad_y', False, 12)},
+    'load_floor_clip_first_offset_sine_': {25: ('_range_sine', False, 0)},
+    'load_floor_clip_second_offset_sine_': {28: ('_range_sine', False, 0)},
+    'floor_clip_edge_01_faces_origin_': {14: ('_clip_quad_y', False, 4), 23: ('_clip_quad_x', False, 0), 35: ('_clip_quad_x', False, 4), 43: ('_clip_quad_y', False, 0)},
+    'follow_clip_sector_sprite_link_': {14: ('_nextspritesect', False, 0)},
+    'clip_have_more_sprite_sectors_': {14: ('_clipsectnum', False, 0)},
+})
+getcliplines_floor_quad_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 36, 4, 9, False, [1, 2], [2, 1], 0, '_clip_quad_x'],
+        [1, 78, 4, 9, False, [1, 2], [2, 2], 0, '_clip_quad_y'],
+        [1, 101, 4, 9, False, [1, 2], [2, 1], 0, '_clip_quad_x'],
+        [1, 117, 4, 9, False, [1, 2], [2, 1], 0, '_clip_quad_x'],
+        [1, 147, 4, 9, False, [1, 2], [2, 2], 0, '_clip_quad_y'],
+        [1, 154, 4, 9, False, [1, 2], [2, 2], 0, '_clip_quad_y'],
+        [1, 174, 4, 9, False, [1, 2], [2, 1], 0, '_clip_quad_x'],
+        [1, 183, 4, 9, False, [1, 2], [2, 1], 0, '_clip_quad_x'],
+        [1, 188, 4, 9, False, [1, 2], [2, 1], 0, '_clip_quad_x'],
+        [1, 200, 4, 9, False, [1, 2], [2, 1], 0, '_clip_quad_x'],
+        [1, 216, 4, 9, False, [1, 2], [2, 2], 0, '_clip_quad_y'],
+        [1, 225, 4, 9, False, [1, 2], [2, 2], 0, '_clip_quad_y'],
+        [1, 230, 4, 9, False, [1, 2], [2, 2], 0, '_clip_quad_y'],
+        [1, 238, 4, 9, False, [1, 2], [2, 2], 0, '_clip_quad_y'],
+        [1, 269, 4, 9, False, [1, 2], [2, 3], 0, '_range_sine'],
+        [1, 317, 4, 9, False, [1, 2], [2, 3], 0, '_range_sine'],
+        [1, 355, 4, 9, False, [1, 2], [2, 2], 0, '_clip_quad_y'],
+        [1, 364, 4, 9, False, [1, 2], [2, 1], 0, '_clip_quad_x'],
+        [1, 376, 4, 9, False, [1, 2], [2, 1], 0, '_clip_quad_x'],
+        [1, 384, 4, 9, False, [1, 2], [2, 2], 0, '_clip_quad_y'],
+        [1, 422, 4, 9, False, [1, 2], [2, 4], 0, '_nextspritesect'],
+        [1, 487, 4, 9, False, [1, 2], [2, 5], 0, '_clipsectnum'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'finish_floor_clip_first_x_',
+    'finish_floor_clip_first_y_',
+    'finish_floor_clip_second_x_',
+    'finish_floor_clip_second_y_',
+    'finish_floor_clip_remaining_x_',
+    'finish_floor_clip_remaining_y_',
+    'load_floor_clip_first_offset_sine_',
+    'load_floor_clip_second_offset_sine_',
+    'load_floor_clip_origin_y_',
+    'floor_clip_edge_01_faces_origin_',
+    'follow_clip_sector_sprite_link_',
+    'clip_sector_has_another_sprite_',
+    'advance_clip_sprite_sector_',
+    'clip_have_more_sprite_sectors_',
+), getcliplines_floor_quad_records))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

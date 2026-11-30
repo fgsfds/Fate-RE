@@ -3439,6 +3439,22 @@ OBJECT_NAMES.update(dict.fromkeys((
     'getcliplines_floor_sprite_first_corner_inputs_',
 ), 'gclflent'))
 OBJECT_NAMES.update(dict.fromkeys((
+    'getcliplines_floor_quad_first_x_',
+    'getcliplines_floor_quad_first_y_',
+    'getcliplines_floor_quad_second_x_',
+    'getcliplines_floor_quad_second_y_',
+    'getcliplines_floor_quad_remaining_x_',
+    'getcliplines_floor_quad_remaining_y_',
+    'getcliplines_floor_quad_first_margin_sine_',
+    'getcliplines_floor_quad_second_margin_sine_',
+    'getcliplines_floor_quad_origin_y_',
+    'getcliplines_floor_quad_first_edge_cross_',
+    'getcliplines_sprite_scan_link_',
+    'getcliplines_sprite_scan_link_gate_',
+    'getcliplines_sprite_scan_sector_advance_',
+    'getcliplines_sprite_scan_sector_gate_',
+), 'gclquad'))
+OBJECT_NAMES.update(dict.fromkeys((
     'getcliplines_wall_sprite_front_push_tag_',
     'getcliplines_wall_sprite_back_push_tag_',
     'getcliplines_wall_sprite_emit_side_',
