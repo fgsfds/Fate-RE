@@ -7,7 +7,7 @@ typedef struct {
     Dword inverse_sine, inverse_cosine, first_wall, scaled_cosine, scaled_sine;
     Dword aspect_sine, aspect_cosine, bottom, left, top, right;
     const volatile char *sector_record;
-    Dword sprite_count, previous_index, wall_count, vertex_count, sector_index;
+    Dword sector_index, previous_index, wall_count, vertex_count, sprite_count;
     const volatile char *wall_record;
     Dword corner_x, corner_y, clip_flags;
 } AutomapFrame;
@@ -171,8 +171,8 @@ void automap_start_sector_walk(void)
     volatile AutomapFrame frame;
     edx(0);
     ecx((Dword)sector);
-    frame.sector_index = from_edx();
     frame.sprite_count = from_edx();
+    frame.sector_index = from_edx();
     frame.sector_record = (const volatile char *)from_ecx();
 }
 

@@ -7,7 +7,7 @@ typedef struct {
     Dword inverse_sine, inverse_cosine, first_wall, scaled_cosine, scaled_sine;
     Dword aspect_sine, aspect_cosine, bottom, left, top, right;
     const volatile char *sector_record;
-    Dword sprite_count, previous_index, wall_count, vertex_count, sector_index;
+    Dword sector_index, previous_index, wall_count, vertex_count, sprite_count;
     const volatile char *wall_record;
     Dword corner_x, delta_y, clip_flags;
 } AutomapFrame;

@@ -4318,6 +4318,35 @@ OBJECT_NAMES.update(dict.fromkeys((
     'automap_wall_5a068_',
 ), 'mapwall'))
 OBJECT_NAMES.update(dict.fromkeys((
+    'automap_sector_5a02a_',
+    'automap_sector_5a077_',
+    'automap_sector_5a081_',
+    'automap_sector_5a0a4_',
+    'automap_sector_5a0bc_',
+    'automap_sector_5a0d0_',
+    'automap_sector_5a0da_',
+    'automap_sector_5a0e1_',
+    'automap_sector_5a0eb_',
+    'automap_sector_5a0fc_',
+    'automap_sector_5a10b_',
+    'automap_sector_5a112_',
+    'automap_sector_5a119_',
+    'automap_sector_5a11d_',
+    'automap_sector_5a137_',
+    'automap_sector_5a151_',
+    'automap_sector_5a16d_',
+    'automap_sector_5a17a_',
+    'automap_sector_5a190_',
+    'automap_sector_5a199_',
+    'automap_sector_5a1cc_',
+    'automap_sector_5a1e4_',
+    'automap_sector_5a1f2_',
+    'automap_sector_5a201_',
+    'automap_sector_5a20d_',
+    'automap_sector_5a21e_',
+), 'mapsect'))
+OBJECT_NAMES['automap_mark_floor_tile_'] = OBJECT_NAMES['drawsprite_floor_material_mark_tile_']
+OBJECT_NAMES.update(dict.fromkeys((
     'neartag_sprite_scan_high_tag_mode_',
     'neartag_sprite_scan_high_tag_mode_zero_extend_',
 ), 'ntagwall'))
