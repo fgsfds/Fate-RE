@@ -2182,6 +2182,41 @@ OBJECT_NAMES.update(dict.fromkeys((
     'maskwallscan_draw_fallback_lane_1_call_',
     'maskwallscan_draw_fallback_lane_2_call_',
 ), 'mwgpbd'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'maskwallscan_test_group_leading_lane_0_',
+    'maskwallscan_draw_group_leading_lane_0_',
+    'maskwallscan_test_group_leading_lane_1_',
+    'maskwallscan_draw_group_leading_lane_1_',
+    'maskwallscan_test_group_leading_lane_2_',
+    'maskwallscan_draw_group_leading_lane_2_',
+    'maskwallscan_read_group_leading_lane_3_',
+    'maskwallscan_test_group_leading_lane_3_',
+    'maskwallscan_draw_group_leading_lane_3_',
+    'maskwallscan_read_shared_band_bottom_',
+    'maskwallscan_test_shared_band_rows_',
+    'maskwallscan_draw_shared_wall_band_',
+), 'mwgpband'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'maskwallscan_read_trailing_band_bottom_',
+    'maskwallscan_read_trailing_band_destination_',
+    'maskwallscan_stage_first_trailing_lane_',
+    'maskwallscan_place_trailing_row_destination_',
+    'maskwallscan_trailing_first_lane_has_rows_',
+    'maskwallscan_draw_first_trailing_lane_',
+    'maskwallscan_draw_first_trailing_lane_call_',
+    'maskwallscan_test_trailing_lane_1_',
+    'maskwallscan_draw_trailing_lane_1_',
+    'maskwallscan_read_trailing_lane_2_bottom_',
+    'maskwallscan_test_trailing_lane_2_',
+    'maskwallscan_draw_trailing_lane_2_',
+    'maskwallscan_draw_trailing_lane_2_call_',
+    'maskwallscan_read_trailing_lane_3_bottom_',
+    'maskwallscan_test_trailing_lane_3_',
+    'maskwallscan_draw_trailing_lane_3_',
+    'maskwallscan_draw_trailing_lane_3_call_',
+    'maskwallscan_advance_masked_group_',
+    'maskwallscan_fits_masked_group_',
+), 'mwgptrl'))
 OBJECT_NAMES['drawsprite_floor_occ_reused_wall_rows_load_mode_index_'] = 'spwrows'
 OBJECT_NAMES['drawsprite_floor_occ_reused_wall_rows_scale_mode_index_'] = 'spwrows'
 OBJECT_NAMES['drawsprite_floor_occ_reused_wall_rows_reused_mode_is_upper_'] = 'spdsp'

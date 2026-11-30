@@ -350,181 +350,53 @@ section .skip_fallback_lane_three_branch align=1 vstart=0x49968 follows=.skip_fa
 section .fallback_last_lane_draw_branch align=1 vstart=0x499a3 follows=.skip_fallback_lane_three_branch
     jmp near draw_last_group_lane
 
-section .maskwallscan_body align=1 vstart=0x499a8 follows=.fallback_last_lane_draw_branch
-maskwallscan_body:
-.branch_818:
-    mov edi, dword [esp]
-    cmp ebp, edi
-    jle short .branch_855
-    mov eax, dword [esp + 0x48]
-    mov ebx, dword [esp]
-    mov esi, dword [engine_199040]
-    mov edx, dword [engine_199030]
-    mov edi, dword [edi*4 + row_offset]
-    mov ecx, ebp
-    add edi, eax
-    sub ecx, ebx
-    mov ebx, dword [engine_199010]
-    mov eax, dword [engine_199020]
-    dec ecx
-    call mvlineasm1
-    mov dword [engine_199030], eax
+; Remaining leading-lane and shared-band branches at their original virtual addresses.
+test_leading_lane_one equ 0x499e5
+test_leading_lane_two equ 0x49a23
+test_leading_lane_three equ 0x49a63
+test_shared_wall_band equ 0x49aa3
+begin_trailing_wall_rows equ 0x49ac2
 
-.branch_855:
-    mov ecx, dword [esp + 4]
-    cmp ebp, ecx
-    jle short .branch_893
-    mov esi, dword [esp + 0x48]
-    mov edx, dword [engine_199034]
-    mov ebx, dword [engine_199014]
-    mov eax, ecx
-    mov edi, dword [ecx*4 + row_offset]
-    mov ecx, ebp
-    add edi, esi
-    mov esi, dword [engine_199044]
-    inc edi
-    sub ecx, eax
-    mov eax, dword [engine_199024]
-    dec ecx
-    call mvlineasm1
-    mov dword [engine_199034], eax
+section .skip_group_leading_lane_zero_branch align=1 vstart=0x499ad follows=.fallback_last_lane_draw_branch
+    jle short test_leading_lane_one
 
-.branch_893:
-    mov edx, dword [esp + 8]
-    cmp ebp, edx
-    jle short .branch_8d3
-    mov ebx, dword [esp + 0x48]
-    mov esi, dword [engine_199048]
-    mov eax, edx
-    mov ecx, ebp
-    mov edi, dword [edx*4 + row_offset]
-    mov edx, dword [engine_199038]
-    add edi, ebx
-    sub ecx, eax
-    mov ebx, dword [engine_199018]
-    mov eax, dword [engine_199028]
-    add edi, 2
-    dec ecx
-    call mvlineasm1
-    mov dword [engine_199038], eax
+section .skip_group_leading_lane_one_branch align=1 vstart=0x499eb follows=.skip_group_leading_lane_zero_branch
+    jle short test_leading_lane_two
 
-.branch_8d3:
-    mov edx, dword [esp + 0xc]
-    cmp ebp, edx
-    jle short .branch_913
-    mov ebx, dword [esp + 0x48]
-    mov esi, dword [engine_19904c]
-    mov eax, edx
-    mov ecx, ebp
-    mov edi, dword [edx*4 + row_offset]
-    mov edx, dword [engine_19903c]
-    add edi, ebx
-    sub ecx, eax
-    mov ebx, dword [engine_19901c]
-    mov eax, dword [engine_19902c]
-    add edi, 3
-    dec ecx
-    call mvlineasm1
-    mov dword [engine_19903c], eax
+section .skip_group_leading_lane_two_branch align=1 vstart=0x49a29 follows=.skip_group_leading_lane_one_branch
+    jle short test_leading_lane_three
 
-.branch_913:
-    mov edx, dword [esp + 0x30]
-    cmp ebp, edx
-    jg short .branch_932
-    mov ebx, dword [esp + 0x48]
-    mov ecx, edx
-    mov edi, dword [ebp*4 + row_offset]
-    sub ecx, ebp
-    add edi, ebx
-    inc ecx
-    call mvlineasm4
+section .skip_group_leading_lane_three_branch align=1 vstart=0x49a69 follows=.skip_group_leading_lane_two_branch
+    jle short test_shared_wall_band
 
-.branch_932:
-    mov eax, dword [esp + 0x30]
-    mov ebp, dword [esp + 0x48]
-    mov esi, dword [esp + 0x30]
-    mov ecx, dword [eax*4 + engine_286bb4]
-    mov eax, dword [esp + 0x10]
-    add ebp, ecx
-    cmp eax, esi
-    jle short .branch_976
-    mov edi, dword [esp + 0x30]
-    mov esi, dword [engine_199040]
-    mov edx, dword [engine_199030]
-    mov ecx, eax
-    mov ebx, dword [engine_199010]
-    sub ecx, edi
-    mov eax, dword [engine_199020]
-    dec ecx
-    mov edi, ebp
-    call mvlineasm1
+section .skip_shared_group_band_branch align=1 vstart=0x49aa9 follows=.skip_group_leading_lane_three_branch
+    jg short begin_trailing_wall_rows
 
-.branch_976:
-    mov eax, dword [esp + 0x14]
-    cmp eax, dword [esp + 0x30]
-    jle short .branch_9a8
-    mov ebx, dword [esp + 0x30]
-    mov esi, dword [engine_199044]
-    mov edx, dword [engine_199034]
-    lea edi, [ebp + 1]
-    mov ecx, eax
-    mov eax, dword [engine_199024]
-    sub ecx, ebx
-    mov ebx, dword [engine_199014]
-    dec ecx
-    call mvlineasm1
+; Remaining trailing-lane and group-loop branches at their original virtual addresses.
+test_trailing_second_lane equ 0x49b06
+test_trailing_third_lane equ 0x49b38
+test_trailing_fourth_lane equ 0x49b6a
+advance_clipped_group equ 0x49b9c
+begin_wall_remainder equ 0x49d6f
 
-.branch_9a8:
-    mov eax, dword [esp + 0x18]
-    cmp eax, dword [esp + 0x30]
-    jle short .branch_9da
-    mov esi, dword [engine_199048]
-    mov edx, dword [engine_199038]
-    mov ebx, dword [engine_199018]
-    mov ecx, eax
-    mov eax, dword [esp + 0x30]
-    lea edi, [ebp + 2]
-    sub ecx, eax
-    mov eax, dword [engine_199028]
-    dec ecx
-    call mvlineasm1
+section .skip_trailing_lane_zero_branch align=1 vstart=0x49add follows=.skip_shared_group_band_branch
+    jle short test_trailing_second_lane
 
-.branch_9da:
-    mov eax, dword [esp + 0x1c]
-    cmp eax, dword [esp + 0x30]
-    jle short .branch_a0c
-    mov ebx, dword [esp + 0x30]
-    mov esi, dword [engine_19904c]
-    mov edx, dword [engine_19903c]
-    lea edi, [ebp + 3]
-    mov ecx, eax
-    mov eax, dword [engine_19902c]
-    sub ecx, ebx
-    mov ebx, dword [engine_19901c]
-    dec ecx
+section .skip_trailing_lane_one_branch align=1 vstart=0x49b0e follows=.skip_trailing_lane_zero_branch
+    jle short test_trailing_third_lane
 
-.branch_a07:
-    call mvlineasm1
+section .skip_trailing_lane_two_branch align=1 vstart=0x49b40 follows=.skip_trailing_lane_one_branch
+    jle short test_trailing_fourth_lane
 
-.branch_a0c:
-    mov eax, dword [esp + 0x44]
-    mov ecx, dword [esp + 0x50]
-    mov esi, dword [esp + 0x48]
-    shl eax, 2
-    add esi, 4
-    add ecx, eax
-    mov dword [esp + 0x48], esi
-    mov dword [esp + 0x50], ecx
+section .skip_trailing_lane_three_branch align=1 vstart=0x49b72 follows=.skip_trailing_lane_two_branch
+    jle short advance_clipped_group
 
-.branch_a28:
-    mov eax, dword [esp + 0x28]
-    mov ecx, dword [esp + 0x24]
-    mov esi, dword [esp + 0x50]
-    sub eax, ecx
-    cmp eax, esi
+section .next_group_or_remainder_branch align=1 vstart=0x49bc8 follows=.skip_trailing_lane_three_branch
     jge near begin_group_lane_setup
-    jmp near .branch_bdf
+    jmp near begin_wall_remainder
 
+section .maskwallscan_body align=1 vstart=0x49bd3 follows=.next_group_or_remainder_branch
+maskwallscan_body:
 .branch_a43:
     add eax, dword [windowx1]
     movsx edx, word [nosplit eax*2 + startumost]

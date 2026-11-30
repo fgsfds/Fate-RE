@@ -670,3 +670,5 @@ engine/maskwallscan_group_clip mwgpclip
 engine/maskwallscan_group_texture mwgptx
 engine/maskwallscan_group_shade mwgpshd
 engine/maskwallscan_group_bounds mwgpbd
+engine/maskwallscan_group_shared mwgpband
+engine/maskwallscan_group_trailing mwgptrl

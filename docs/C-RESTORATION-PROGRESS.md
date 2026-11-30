@@ -1,15 +1,15 @@
 # Exact C restoration progress
 
-The current saved attribution audit covers all 414,639 CODE bytes and includes 667 compiler units. Saved full validation passed 407 tests and 200 fixtures; the 741,347-byte executable is byte-identical to the pinned reference.
+The current saved attribution audit covers all 414,639 CODE bytes and includes 669 compiler units. Saved full validation passed 407 tests and 202 fixtures; the 741,347-byte executable is byte-identical to the pinned reference.
 
 | Checked attribution | Bytes | CODE |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 189,243 | 45.640% |
+| Compiler-generated instructions | 189,769 | 45.767% |
 | Inline assembly instructions in C objects | 24,311 | 5.863% |
-| Standalone assembly | 199,802 | 48.187% |
+| Standalone assembly | 199,276 | 48.060% |
 | Unattributed instructions and non-routine tables | 1,283 | 0.309% |
 
-The unattributed category contains 882 instruction bytes in 16 unknown routines and 401 non-routine table bytes. Tables are recorded as data, and the unknown instruction bytes remain uncredited. Combined remaining assembly, including inline assembly: 224,113 bytes (54.050%). C-object inventory covers 214,837 bytes (51.81%) and 2,999 C routine spans; the assembly inventory has 1,124 spans.
+The unattributed category contains 882 instruction bytes in 16 unknown routines and 401 non-routine table bytes. Tables are recorded as data, and the unknown instruction bytes remain uncredited. Combined remaining assembly, including inline assembly: 223,587 bytes (53.923%). C-object inventory covers 215,363 bytes (51.94%) and 3,030 C routine spans; the assembly inventory has 1,134 spans.
 
 The accepted executable is 741,347 bytes, SHA-256 `61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f`.
 

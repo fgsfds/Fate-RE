@@ -472,7 +472,17 @@ MASKWALLSCAN_PARTS = (
     ('maskwallscan_skip_fallback_lane_two_branch', 0x49925, 2),
     ('maskwallscan_skip_fallback_lane_three_branch', 0x49968, 6),
     ('maskwallscan_fallback_last_lane_draw_branch', 0x499a3, 5),
-    ('maskwallscan_body', 0x499a8, 1065),
+    ('maskwallscan_skip_group_leading_lane_zero_branch', 0x499ad, 2),
+    ('maskwallscan_skip_group_leading_lane_one_branch', 0x499eb, 2),
+    ('maskwallscan_skip_group_leading_lane_two_branch', 0x49a29, 2),
+    ('maskwallscan_skip_group_leading_lane_three_branch', 0x49a69, 2),
+    ('maskwallscan_skip_shared_group_band_branch', 0x49aa9, 2),
+    ('maskwallscan_skip_trailing_lane_zero_branch', 0x49add, 2),
+    ('maskwallscan_skip_trailing_lane_one_branch', 0x49b0e, 2),
+    ('maskwallscan_skip_trailing_lane_two_branch', 0x49b40, 2),
+    ('maskwallscan_skip_trailing_lane_three_branch', 0x49b72, 2),
+    ('maskwallscan_next_group_or_remainder_branch', 0x49bc8, 11),
+    ('maskwallscan_body', 0x49bd3, 510),
 )
 MASKWALLSCAN_POINTERS = {
     0x017: 0x309144, 0x01f: 0x272020, 0x027: 0x274020, 0x031: 0x309144,

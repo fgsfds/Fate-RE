@@ -219,3 +219,5 @@ check_maskwallscan_column_raster --exe {exe} --output {build}/maskwallscan-colum
 check_maskwallscan_group_clip --exe {exe} --output {build}/maskwallscan-group-clip-behavior.json | mwcolmat mwgpclip mwgptx
 check_maskwallscan_group_shade --exe {exe} --output {build}/maskwallscan-group-shade-behavior.json | mwcolmat mwgpshd
 check_maskwallscan_group_bounds --exe {exe} --output {build}/maskwallscan-group-bounds-behavior.json | mwgpbd
+check_maskwallscan_group_shared --exe {exe} --output {build}/maskwallscan-group-shared-behavior.json | mwgpband
+check_maskwallscan_group_trailing --exe {exe} --output {build}/maskwallscan-group-trailing-behavior.json | mwgptrl
