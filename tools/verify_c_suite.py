@@ -11,6 +11,7 @@ from compare_exe import TARGET_SHA256
 from le_fixups import read_le_fixups
 from match_objects import read_object
 from verify_c_leaf import (LEAVES, EMPTY_GAME_HOOKS, DISABLED_MENU_HOOKS, DATA_OFFSETS,
+                           CLIPPOLY_TOP_SHARED_LEAVES,
                            AUTOMAP_ALIGNMENT_REUSED_LEAVES,
                            AUTOMAP_SPRITE_MATERIAL_REUSED_LEAVES,
                            AUTOMAP_REUSED_LEAVES,
@@ -4616,6 +4617,37 @@ OBJECT_NAMES.update(dict.fromkeys((
     'clippoly_left_5b428_',
     'clippoly_left_5b42f_',
 ), 'clippass'))
+OBJECT_NAMES.update({name: OBJECT_NAMES[source] for name, source in CLIPPOLY_TOP_SHARED_LEAVES.items()})
+OBJECT_NAMES.update(dict.fromkeys((
+    'clippoly_top_5b5ce_',
+    'clippoly_top_5b5d8_',
+    'clippoly_top_5b5e8_',
+    'clippoly_top_5b605_',
+    'clippoly_top_5b5ec_',
+    'clippoly_top_5b5f3_',
+    'clippoly_top_5b609_',
+    'clippoly_top_5b616_',
+    'clippoly_top_5b61c_',
+    'clippoly_top_5b654_',
+    'clippoly_top_5b684_',
+    'clippoly_top_5b6a1_',
+    'clippoly_top_5b6a9_',
+    'clippoly_top_5b6b5_',
+    'clippoly_top_5b6b7_',
+    'clippoly_top_5b6c3_',
+    'clippoly_top_5b6dd_',
+    'clippoly_top_5b6f4_',
+    'clippoly_top_5b706_',
+    'clippoly_top_5b70f_',
+    'clippoly_top_5b717_',
+    'clippoly_top_5b726_',
+    'clippoly_top_5b739_',
+    'clippoly_top_5b741_',
+    'clippoly_top_5b74e_',
+    'clippoly_top_5b75b_',
+    'clippoly_top_5b765_',
+    'clippoly_top_5b6ff_',
+), 'cliptop'))
 OBJECT_NAMES.update(dict.fromkeys((
     'neartag_sprite_scan_high_tag_mode_',
     'neartag_sprite_scan_high_tag_mode_zero_extend_',
