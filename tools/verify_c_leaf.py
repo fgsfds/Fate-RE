@@ -18761,6 +18761,110 @@ LEAF_CODE_SLICES.update({
 })
 
 
+HITSCAN_ENTRY_SYMBOLS = (
+    'hitscan_entry_clear_sector_',
+    'hitscan_entry_invalid_sector_',
+    'hitscan_entry_seed_sector_list_',
+    'hitscan_entry_select_sector_',
+    'hitscan_entry_ceiling_flags_',
+    'hitscan_entry_ceiling_slope_flag_',
+    'hitscan_entry_ceiling_limit_',
+    'hitscan_entry_first_ceiling_edge_',
+    'hitscan_entry_ceiling_edge_deltas_',
+    'hitscan_entry_ceiling_edge_dx_',
+    'hitscan_entry_ceiling_edge_squared_',
+    'hitscan_entry_ceiling_length_absolute_',
+    'hitscan_entry_ceiling_root_length_',
+    'hitscan_entry_ceiling_slope_dividend_',
+    'hitscan_entry_ceiling_edge_load_dx_',
+    'hitscan_entry_ceiling_edge_store_dx_scale_dy_',
+    'hitscan_entry_ceiling_ray_components_',
+    'hitscan_entry_ceiling_edge_origin_and_scale_',
+)
+LEAVES.update({
+    'hitscan_entry_clear_sector_': (0x7651e, 15),
+    'hitscan_entry_invalid_sector_': (0x7652f, 5),
+    'hitscan_entry_seed_sector_list_': (0x76539, 48),
+    'hitscan_entry_select_sector_': (0x76569, 41),
+    'hitscan_entry_ceiling_flags_': (0x76592, 10),
+    'hitscan_entry_ceiling_slope_flag_': (0x7659c, 2),
+    'hitscan_entry_ceiling_limit_': (0x765a3, 7),
+    'hitscan_entry_first_ceiling_edge_': (0x765b0, 25),
+    'hitscan_entry_ceiling_edge_deltas_': (0x765c9, 26),
+    'hitscan_entry_ceiling_edge_dx_': (0x765e7, 2),
+    'hitscan_entry_ceiling_edge_squared_': (0x765e9, 18),
+    'hitscan_entry_ceiling_length_absolute_': (0x765fd, 2),
+    'hitscan_entry_ceiling_root_length_': (0x76625, 5),
+    'hitscan_entry_ceiling_slope_dividend_': (0x76630, 21),
+    'hitscan_entry_ceiling_edge_load_dx_': (0x76647, 4),
+    'hitscan_entry_ceiling_edge_store_dx_scale_dy_': (0x7664e, 11),
+    'hitscan_entry_ceiling_ray_components_': (0x76659, 21),
+    'hitscan_entry_ceiling_edge_origin_and_scale_': (0x76670, 19),
+})
+LEAF_CODE_SLICES.update({
+    'hitscan_entry_clear_sector_': ('clear_hitscan_sector_', 6, 21, 36),
+    'hitscan_entry_invalid_sector_': ('hitscan_invalid_sector_result_', 0, 5, 6),
+    'hitscan_entry_seed_sector_list_': ('seed_hitscan_outputs_and_sector_list_', 8, 56, 65),
+    'hitscan_entry_select_sector_': ('select_hitscan_sector_', 7, 48, 56),
+    'hitscan_entry_ceiling_flags_': ('hitscan_ceiling_is_sloped_', 7, 17, 41),
+    'hitscan_entry_ceiling_slope_flag_': ('hitscan_ceiling_is_sloped_', 22, 24, 41),
+    'hitscan_entry_ceiling_limit_': ('hitscan_ceiling_is_sloped_', 24, 31, 41),
+    'hitscan_entry_first_ceiling_edge_': ('hitscan_first_ceiling_edge_', 7, 32, 34),
+    'hitscan_entry_ceiling_edge_deltas_': ('hitscan_ceiling_edge_length_squared_', 9, 35, 79),
+    'hitscan_entry_ceiling_edge_dx_': ('hitscan_ceiling_edge_length_squared_', 37, 39, 79),
+    'hitscan_entry_ceiling_edge_squared_': ('hitscan_ceiling_edge_length_squared_', 43, 61, 79),
+    'hitscan_entry_ceiling_length_absolute_': ('hitscan_square_distance_absolute_', 0, 2, 3),
+    'hitscan_entry_ceiling_root_length_': ('hitscan_root_has_length_', 0, 5, 14),
+    'hitscan_entry_ceiling_slope_dividend_': ('hitscan_ceiling_slope_dividend_', 8, 29, 34),
+    'hitscan_entry_ceiling_edge_load_dx_': ('scale_hitscan_ceiling_edge_', 11, 15, 87),
+    'hitscan_entry_ceiling_edge_store_dx_scale_dy_': ('scale_hitscan_ceiling_edge_', 22, 33, 87),
+    'hitscan_entry_ceiling_ray_components_': ('scale_hitscan_ceiling_edge_', 35, 56, 87),
+    'hitscan_entry_ceiling_edge_origin_and_scale_': ('scale_hitscan_ceiling_edge_', 56, 75, 87),
+})
+LEAF_CONTEXT_SHA256.update({
+    'clear_hitscan_sector_': 'eb3397485e658b2f9a60667850344ddcbe31ee27b171d9e83d6966eda8299f03',
+    'hitscan_invalid_sector_result_': '534009b1b3a0d4a912f5ccd5fb57fbfb8be45d709f8cb2068df72297c946e59e',
+    'seed_hitscan_outputs_and_sector_list_': 'dd1d6cc72f627db506092216c0a6ca8e16e3131c0e732bb659b0af477d629fea',
+    'select_hitscan_sector_': '1efa40ba030958321c01e71f55410774055aea3f12996aca9c1fd11f40888364',
+    'hitscan_ceiling_is_sloped_': '36fc989d1457ded3cdc559621e1e12a57e883585de5cb6acf98f2be729381f9d',
+    'hitscan_first_ceiling_edge_': 'b42619f68c64db01f984d031708fb628890a88b963cb7d83fa03b01d0e9c2790',
+    'hitscan_ceiling_edge_length_squared_': 'd787c8aa6fb499ad0c2af6a3429f4f724582266d9a67093aeb0f95b7cc0aed07',
+    'hitscan_square_distance_absolute_': '48e27a133cb328e0b277d66fbc3974d923304f9f64716acd96c0c14f5114af9d',
+    'hitscan_root_has_length_': '3551896dc4fc52752525f1a87aa5ded7e50e05a2ba8dca6a64c784870716a632',
+    'hitscan_ceiling_slope_dividend_': '2c9acfbfcc00285590bbd1fb1321185ddf2c6a9d19be64d58b708e4769347ac0',
+    'scale_hitscan_ceiling_edge_': '822c1fd971fa19ae5545c913cc7fbf477276044b2a677442f9db64f4559f5d85',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'seed_hitscan_outputs_and_sector_list_': {52: ('_clipsectorlist', False, 0)},
+    'select_hitscan_sector_': {16: ('_clipsectorlist', False, 0), 35: ('_sector', False, 0)},
+    'hitscan_first_ceiling_edge_': {15: ('_wall', False, 0)},
+    'hitscan_ceiling_edge_length_squared_': {17: ('_wall', False, 0)},
+})
+hitscan_entry_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 94, 4, 9, False, [1, 2], [2, 1], 0, '_clipsectorlist'],
+        [1, 123, 4, 9, False, [1, 2], [2, 1], 0, '_clipsectorlist'],
+        [1, 142, 4, 9, False, [1, 2], [2, 2], 0, '_sector'],
+        [1, 219, 4, 9, False, [1, 2], [2, 3], 0, '_wall'],
+        [1, 255, 4, 9, False, [1, 2], [2, 3], 0, '_wall'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'clear_hitscan_sector_',
+    'hitscan_invalid_sector_result_',
+    'seed_hitscan_outputs_and_sector_list_',
+    'select_hitscan_sector_',
+    'hitscan_ceiling_is_sloped_',
+    'hitscan_first_ceiling_edge_',
+    'hitscan_ceiling_edge_length_squared_',
+    'hitscan_square_distance_absolute_',
+    'hitscan_root_has_length_',
+    'hitscan_ceiling_slope_dividend_',
+    'scale_hitscan_ceiling_edge_',
+), hitscan_entry_records))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

@@ -3636,6 +3636,26 @@ OBJECT_NAMES.update(dict.fromkeys((
     'neartag_sprite_hit_result_zero_',
 ), 'ntagshit'))
 OBJECT_NAMES.update(dict.fromkeys((
+    'hitscan_entry_clear_sector_',
+    'hitscan_entry_invalid_sector_',
+    'hitscan_entry_seed_sector_list_',
+    'hitscan_entry_select_sector_',
+    'hitscan_entry_ceiling_flags_',
+    'hitscan_entry_ceiling_slope_flag_',
+    'hitscan_entry_ceiling_limit_',
+    'hitscan_entry_first_ceiling_edge_',
+    'hitscan_entry_ceiling_edge_deltas_',
+    'hitscan_entry_ceiling_edge_dx_',
+    'hitscan_entry_ceiling_edge_squared_',
+    'hitscan_entry_ceiling_length_absolute_',
+    'hitscan_entry_ceiling_root_length_',
+    'hitscan_entry_ceiling_slope_dividend_',
+    'hitscan_entry_ceiling_edge_load_dx_',
+    'hitscan_entry_ceiling_edge_store_dx_scale_dy_',
+    'hitscan_entry_ceiling_ray_components_',
+    'hitscan_entry_ceiling_edge_origin_and_scale_',
+), 'hitsent'))
+OBJECT_NAMES.update(dict.fromkeys((
     'neartag_sprite_scan_high_tag_mode_',
     'neartag_sprite_scan_high_tag_mode_zero_extend_',
 ), 'ntagwall'))

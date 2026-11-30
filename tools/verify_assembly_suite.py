@@ -499,6 +499,21 @@ NEARTAG_POINTERS = {
     0x451: 0x274020, 0x483: 0x26d3a2, 0x48c: 0x26d3a0, 0x520: 0x272020,
     0x5cc: 0x2b00a0, 0x5e4: 0x2b00a0, 0x627: 0x279ca0,
 }
+HITSCAN_PARTS = (
+    ('hitscan_asm_50f15', 0x50f15, 9),
+    ('hitscan_asm_50f2d', 0x50f2d, 2),
+    ('hitscan_asm_50f34', 0x50f34, 5),
+    ('hitscan_asm_50f9e', 0x50f9e, 5),
+    ('hitscan_asm_50faa', 0x50faa, 6),
+    ('hitscan_asm_50fe3', 0x50fe3, 4),
+    ('hitscan_asm_50ffb', 0x50ffb, 2),
+    ('hitscan_asm_50fff', 0x50fff, 38),
+    ('hitscan_asm_5102a', 0x5102a, 6),
+    ('hitscan_asm_51045', 0x51045, 2),
+    ('hitscan_asm_5104b', 0x5104b, 3),
+    ('hitscan_asm_5106e', 0x5106e, 2),
+    ('hitscan_asm_51083', 0x51083, 3902),
+)
 HITSCAN_POINTERS = {
     0x050: 0x215f50, 0x05d: 0x215f50, 0x070: 0x2fc3a0, 0x0a3: 0x2b10a0,
     0x0bc: 0x2b10a0, 0x0f6: 0x25fa60, 0x108: 0x25fa60, 0x37f: 0x2b10a0,
@@ -3354,7 +3369,10 @@ ROUTINES = [
       732: 0x307e80, 739: 0x3091db, 749: 0x306b78, 764: 0x307e80, 771: 0x3091db, 782: 0x307e80,
       792: 0x307e8c, 798: 0x307e90, 823: 0x2fc0a0, 828: 0x94018, 839: 0x94187, 847: 0x306b08,
       852: 0x94187, 857: 0x306af4, 864: 0x3063cc, 870: 0x940ba}),
-    ('hitscan_', 'engine/hitscan.asm', 'hitscan.bin', 0x50f15, 4268, HITSCAN_POINTERS),
+    *((name, 'engine/hitscan.asm', 'hitscan.bin', address, size,
+       {site + 0x50f15 - address: target for site, target in HITSCAN_POINTERS.items()
+        if address <= site + 0x50f15 < address + size})
+      for name, address, size in HITSCAN_PARTS),
     *((name, 'engine/neartag.asm', 'neartag.bin', address, size,
        {site + 0x51fc1 - address: target for site, target in NEARTAG_POINTERS.items()
         if address <= site + 0x51fc1 < address + size})
@@ -4279,7 +4297,7 @@ GROUP_SLICES = {
                 'thline_': (0, 290), 'thlineskipmodify_': (80, 290)}
 
 # The renderers pack their NASM sections in part order.
-for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS, DRAWALLS_PARTS, GETZRANGE_PARTS, CLIPMOVE_PARTS, GETCLIPLINES_PARTS, NEARTAG_PARTS):
+for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS, DRAWALLS_PARTS, GETZRANGE_PARTS, CLIPMOVE_PARTS, GETCLIPLINES_PARTS, NEARTAG_PARTS, HITSCAN_PARTS):
     _group_size = sum(size for _, _, size in _parts)
     _group_offset = 0
     for _name, _, _size in _parts:
@@ -4760,7 +4778,9 @@ DATA_POINTER_SITES = {
                       **{name: tuple(site + 0x45610 - address for site in DRAWALLS_POINTERS
                                       if address <= site + 0x45610 < address + size)
                          for name, address, size in DRAWALLS_PARTS},
-                      'hitscan_': HITSCAN_POINTERS.keys(),
+                      **{name: tuple(site + 0x50f15 - address for site in HITSCAN_POINTERS
+                                      if address <= site + 0x50f15 < address + size)
+                         for name, address, size in HITSCAN_PARTS},
                       **{name: tuple(site + 0x51fc1 - address for site in NEARTAG_POINTERS
                                       if address <= site + 0x51fc1 < address + size)
                          for name, address, size in NEARTAG_PARTS},
