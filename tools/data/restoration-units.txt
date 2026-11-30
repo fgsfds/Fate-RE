@@ -668,3 +668,4 @@ engine/maskwallscan_column_material mwcolmat
 engine/maskwallscan_column_raster mwcolras
 engine/maskwallscan_group_clip mwgpclip
 engine/maskwallscan_group_texture mwgptx
+engine/maskwallscan_group_shade mwgpshd

@@ -239,91 +239,41 @@ section .group_multiply_branch align=1 vstart=0x49676 follows=.group_height_bran
 section .group_next_lane_branch align=1 vstart=0x496e1 follows=.group_multiply_branch
     jge near clip_group_lane
 
-section .maskwallscan_body align=1 vstart=0x496e7 follows=.group_next_lane_branch
+; Remaining palette selection branches and multiword products at their original virtual addresses.
+lookup_inner_group_shades equ 0x4978d
+calculate_group_row_bounds equ 0x49802
+skip_group_raster equ 0x49b9c
+
+section .skip_fully_clipped_group_branch align=1 vstart=0x496f0 follows=.group_next_lane_branch
+    je near skip_group_raster
+
+section .first_lane_visibility_product align=1 vstart=0x49711 follows=.skip_fully_clipped_group_branch
+    imul ebx
+    shrd eax, edx, 0x10
+
+section .last_lane_visibility_product align=1 vstart=0x4974a follows=.first_lane_visibility_product
+    imul ebx
+    shrd eax, edx, 0x10
+
+section .different_edge_shades_branch align=1 vstart=0x4976d follows=.last_lane_visibility_product
+    jne short lookup_inner_group_shades
+
+section .clipped_edge_shade_branch align=1 vstart=0x4977a follows=.different_edge_shades_branch
+    jne short lookup_inner_group_shades
+
+section .shared_shade_join align=1 vstart=0x4978b follows=.clipped_edge_shade_branch
+    jmp short calculate_group_row_bounds
+
+section .first_inner_visibility_product align=1 vstart=0x497ae follows=.shared_shade_join
+    imul ebx
+    shrd eax, edx, 0x10
+
+section .second_inner_visibility_product align=1 vstart=0x497e6 follows=.first_inner_visibility_product
+    imul ebx
+    shrd eax, edx, 0x10
+
+section .maskwallscan_body align=1 vstart=0x49802 follows=.second_inner_visibility_product
 maskwallscan_body:
-    xor eax, eax
-    mov al, byte [esp + 0x60]
-    cmp eax, 0xf
-    je near .branch_a0c
-    mov eax, dword [esp + 0x50]
-    mov esi, dword [esp + 0x74]
-    shl eax, 2
-    add eax, esi
-    mov ebx, dword [globvis]
-    mov eax, dword [eax]
-    mov ecx, dword [globalshade]
-    imul ebx
-    shrd eax, edx, 0x10
-    mov edx, ecx
-    call getpalookup
-    mov edx, dword [esp + 0x2c]
-    shl eax, 8
-    mov edi, dword [esp + 0x24]
-    add edx, eax
-    mov eax, dword [esp + 0x50]
-    add eax, edi
-    shl eax, 2
-    add eax, esi
-    mov dword [engine_199010], edx
-    mov ebx, dword [globvis]
-    mov eax, dword [eax]
-    mov ecx, dword [globalshade]
-    imul ebx
-    shrd eax, edx, 0x10
-    mov edx, ecx
-    call getpalookup
-    mov edx, dword [esp + 0x2c]
-    shl eax, 8
-    add edx, eax
-    mov eax, dword [engine_199010]
-    mov dword [engine_19901c], edx
-    cmp eax, edx
-    jne short .branch_5fd
-    mov al, byte [esp + 0x60]
-    and al, 9
-    and eax, 0xff
-    jne short .branch_5fd
-    mov eax, dword [engine_199010]
-    mov dword [engine_199014], eax
-    mov dword [engine_199018], eax
-    jmp short .branch_672
-
-.branch_5fd:
-    mov eax, dword [esp + 0x50]
-    mov esi, dword [esp + 0x44]
-    add eax, esi
-    mov edi, dword [esp + 0x74]
-    shl eax, 2
-    add eax, edi
-    mov ebx, dword [globvis]
-    mov eax, dword [eax]
-    mov ecx, dword [globalshade]
-    imul ebx
-    shrd eax, edx, 0x10
-    mov edx, ecx
-    call getpalookup
-    mov edx, dword [esp + 0x2c]
-    shl eax, 8
-    mov ebp, dword [esp + 0x50]
-    add edx, eax
-    lea eax, [esi + esi]
-    add eax, ebp
-    shl eax, 2
-    add eax, edi
-    mov dword [engine_199014], edx
-    mov ebx, dword [globvis]
-    mov eax, dword [eax]
-    mov ecx, dword [globalshade]
-    imul ebx
-    shrd eax, edx, 0x10
-    mov edx, ecx
-    call getpalookup
-    mov edx, dword [esp + 0x2c]
-    shl eax, 8
-    add edx, eax
-    mov dword [engine_199018], edx
-
-.branch_672:
     mov eax, dword [esp + 8]
     mov ebx, dword [esp + 0xc]
     cmp eax, ebx

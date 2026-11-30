@@ -2120,6 +2120,29 @@ OBJECT_NAMES.update(dict.fromkeys((
 ), 'mwgptx'))
 OBJECT_NAMES['maskwallscan_test_group_texture_mask_'] = 'mwcolmat'
 OBJECT_NAMES['maskwallscan_test_group_texture_row_shift_'] = 'mwcolmat'
+OBJECT_NAMES.update(dict.fromkeys((
+    'maskwallscan_clear_group_mask_high_',
+    'maskwallscan_check_all_group_lanes_clipped_',
+    'maskwallscan_stage_group_shade_first_column_',
+    'maskwallscan_read_first_group_shade_',
+    'maskwallscan_publish_left_group_shade_',
+    'maskwallscan_read_last_group_shade_',
+    'maskwallscan_compare_outer_group_shades_',
+    'maskwallscan_group_edges_clipped_',
+    'maskwallscan_normalize_group_edge_mask_',
+    'maskwallscan_share_group_shade_',
+    'maskwallscan_stage_group_first_inner_column_',
+    'maskwallscan_read_first_inner_group_shade_',
+    'maskwallscan_scale_first_inner_group_shade_',
+    'maskwallscan_read_group_shade_first_column_',
+    'maskwallscan_stage_second_group_inner_shade_',
+    'maskwallscan_read_second_inner_group_shade_',
+    'maskwallscan_publish_second_group_inner_shade_',
+), 'mwgpshd'))
+OBJECT_NAMES['maskwallscan_lookup_left_group_shade_'] = 'mwcolmat'
+OBJECT_NAMES['maskwallscan_lookup_right_group_shade_'] = 'mwcolmat'
+OBJECT_NAMES['maskwallscan_lookup_first_inner_group_shade_'] = 'mwcolmat'
+OBJECT_NAMES['maskwallscan_lookup_second_inner_group_shade_'] = 'mwcolmat'
 OBJECT_NAMES['drawsprite_floor_occ_reused_wall_rows_load_mode_index_'] = 'spwrows'
 OBJECT_NAMES['drawsprite_floor_occ_reused_wall_rows_scale_mode_index_'] = 'spwrows'
 OBJECT_NAMES['drawsprite_floor_occ_reused_wall_rows_reused_mode_is_upper_'] = 'spdsp'

@@ -11807,6 +11807,107 @@ LEAVES['maskwallscan_test_group_texture_row_shift_'] = (0x6ec6a, 5)
 LEAF_CODE_SLICES['maskwallscan_test_group_texture_row_shift_'] = ('maskwall_row_uses_shift_', 6, 11, 13)
 
 
+LEAVES.update({
+    'maskwallscan_clear_group_mask_high_': (0x6ece7, 2),
+    'maskwallscan_check_all_group_lanes_clipped_': (0x6ece9, 7),
+    'maskwallscan_stage_group_shade_first_column_': (0x6ecf6, 13),
+    'maskwallscan_read_first_group_shade_': (0x6ed03, 14),
+    'maskwallscan_publish_left_group_shade_': (0x6ed1e, 30),
+    'maskwallscan_read_last_group_shade_': (0x6ed3c, 14),
+    'maskwallscan_compare_outer_group_shades_': (0x6ed57, 22),
+    'maskwallscan_group_edges_clipped_': (0x6ed6f, 6),
+    'maskwallscan_normalize_group_edge_mask_': (0x6ed75, 5),
+    'maskwallscan_share_group_shade_': (0x6ed7c, 15),
+    'maskwallscan_stage_group_first_inner_column_': (0x6ed8d, 19),
+    'maskwallscan_read_first_inner_group_shade_': (0x6eda0, 14),
+    'maskwallscan_scale_first_inner_group_shade_': (0x6edbb, 7),
+    'maskwallscan_read_group_shade_first_column_': (0x6edc2, 4),
+    'maskwallscan_stage_second_group_inner_shade_': (0x6edc6, 18),
+    'maskwallscan_read_second_inner_group_shade_': (0x6edd8, 14),
+    'maskwallscan_publish_second_group_inner_shade_': (0x6edf3, 15),
+})
+LEAF_CODE_SLICES.update({
+    'maskwallscan_clear_group_mask_high_': ('clear_group_mask_high_', 0, 2, 3),
+    'maskwallscan_check_all_group_lanes_clipped_': ('group_is_fully_clipped_', 6, 13, 26),
+    'maskwallscan_stage_group_shade_first_column_': ('stage_group_shade_first_column_', 7, 20, 26),
+    'maskwallscan_read_first_group_shade_': ('sample_group_shade_column_', 2, 16, 19),
+    'maskwallscan_publish_left_group_shade_': ('publish_left_group_shade_', 8, 38, 45),
+    'maskwallscan_read_last_group_shade_': ('sample_group_shade_column_', 2, 16, 19),
+    'maskwallscan_compare_outer_group_shades_': ('compare_outer_group_shades_', 7, 29, 43),
+    'maskwallscan_group_edges_clipped_': ('group_edges_clipped_', 6, 12, 17),
+    'maskwallscan_normalize_group_edge_mask_': ('group_is_fully_clipped_', 16, 21, 26),
+    'maskwallscan_share_group_shade_': ('share_group_shade_', 0, 15, 16),
+    'maskwallscan_stage_group_first_inner_column_': ('stage_group_shade_inner_column_', 8, 27, 34),
+    'maskwallscan_read_first_inner_group_shade_': ('sample_group_shade_column_', 2, 16, 19),
+    'maskwallscan_scale_first_inner_group_shade_': ('stage_second_group_inner_shade_', 7, 14, 34),
+    'maskwallscan_read_group_shade_first_column_': ('read_group_shade_first_', 6, 10, 15),
+    'maskwallscan_stage_second_group_inner_shade_': ('stage_second_group_inner_shade_', 14, 32, 34),
+    'maskwallscan_read_second_inner_group_shade_': ('sample_group_shade_column_', 2, 16, 19),
+    'maskwallscan_publish_second_group_inner_shade_': ('publish_second_group_inner_shade_', 7, 22, 27),
+})
+LEAF_CONTEXT_SHA256.update({
+    'clear_group_mask_high_': '251447ee91a9067dcd6ab96703133f617565974cd6c4819021760c4688c91abf',
+    'group_is_fully_clipped_': '64ff5f07c970039c6e3b909e7adbe1b256c507a252ada2e91b0453443e374727',
+    'stage_group_shade_first_column_': '4249245a718ff97df467c71ad20ed8c08d0724204c80f9cba7600f8c219bd6e5',
+    'sample_group_shade_column_': 'e95cc962065c120a4183f2ba1028b23c680fa070272aca27b9fa8b085d9c8901',
+    'publish_left_group_shade_': '3b8c6b0fde9bf517b36304fa3548050b5bd79d436f74992a0d7ff3dcc28e5917',
+    'compare_outer_group_shades_': 'b585b0607ed5f6561f99a89b66b5e113a1b14ece85e3f5950a43f0e806e55a25',
+    'group_edges_clipped_': '1b985fc16b01629f32af8e2016cd3b7f47e6fcd804f50273fb0c0754ef493e05',
+    'share_group_shade_': '367e93be89c1cfe6596c5088491dd699b590359fd5fc97178372553482eb5f06',
+    'stage_group_shade_inner_column_': '4fd7903ee4ca56dc22b429e368048400eaec1f304c416b9bf811b44809bae6a3',
+    'read_group_shade_first_': 'a0d9d773f13351367e06505f048b64bcad7f12006ac1df072550ccdbf9f6a3a9',
+    'stage_second_group_inner_shade_': '94600888b6010fb40bd93f911a24df690f6e4a8eef8e3ac4b6894c20e2cf4748',
+    'publish_second_group_inner_shade_': '0623090e0090848964b9b3a100157df831ba34e98319d9be9076f5a8a6b3a4cd',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'sample_group_shade_column_': {4: ('_globvis', False, 0), 12: ('_globalshade', False, 0)},
+    'publish_left_group_shade_': {34: ('_raster_palette', False, 0)},
+    'compare_outer_group_shades_': {17: ('_raster_palette', False, 0), 23: ('_group_palette_3', False, 0)},
+    'share_group_shade_': {1: ('_raster_palette', False, 0), 6: ('_group_palette_1', False, 0), 11: ('_group_palette_2', False, 0)},
+    'stage_second_group_inner_shade_': {28: ('_group_palette_1', False, 0)},
+    'publish_second_group_inner_shade_': {18: ('_group_palette_2', False, 0)},
+})
+maskwallscan_group_shade_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 59, 4, 9, False, [1, 2], [2, 1], 0, '_globvis'],
+        [1, 67, 4, 9, False, [1, 2], [2, 2], 0, '_globalshade'],
+        [1, 108, 4, 9, False, [1, 2], [2, 3], 0, '_raster_palette'],
+        [1, 136, 4, 9, False, [1, 2], [2, 3], 0, '_raster_palette'],
+        [1, 142, 4, 9, False, [1, 2], [2, 4], 0, '_group_palette_3'],
+        [1, 180, 4, 9, False, [1, 2], [2, 3], 0, '_raster_palette'],
+        [1, 185, 4, 9, False, [1, 2], [2, 5], 0, '_group_palette_1'],
+        [1, 190, 4, 9, False, [1, 2], [2, 6], 0, '_group_palette_2'],
+        [1, 272, 4, 9, False, [1, 2], [2, 5], 0, '_group_palette_1'],
+        [1, 296, 4, 9, False, [1, 2], [2, 6], 0, '_group_palette_2'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'clear_group_mask_high_',
+    'group_is_fully_clipped_',
+    'stage_group_shade_first_column_',
+    'sample_group_shade_column_',
+    'publish_left_group_shade_',
+    'compare_outer_group_shades_',
+    'group_edges_clipped_',
+    'share_group_shade_',
+    'stage_group_shade_inner_column_',
+    'read_group_shade_first_',
+    'stage_second_group_inner_shade_',
+    'publish_second_group_inner_shade_',
+), maskwallscan_group_shade_records))
+
+DATA_OFFSETS.update({'_group_palette_1':0x199014, '_group_palette_2':0x199018, '_group_palette_3':0x19901c})
+LEAVES['maskwallscan_lookup_left_group_shade_'] = (0x6ed17, 7)
+LEAF_CODE_SLICES['maskwallscan_lookup_left_group_shade_'] = ('maskwall_shade_palette_', 1, 8, 10)
+LEAVES['maskwallscan_lookup_right_group_shade_'] = (0x6ed50, 7)
+LEAF_CODE_SLICES['maskwallscan_lookup_right_group_shade_'] = ('maskwall_shade_palette_', 1, 8, 10)
+LEAVES['maskwallscan_lookup_first_inner_group_shade_'] = (0x6edb4, 7)
+LEAF_CODE_SLICES['maskwallscan_lookup_first_inner_group_shade_'] = ('maskwall_shade_palette_', 1, 8, 10)
+LEAVES['maskwallscan_lookup_second_inner_group_shade_'] = (0x6edec, 7)
+LEAF_CODE_SLICES['maskwallscan_lookup_second_inner_group_shade_'] = ('maskwall_shade_palette_', 1, 8, 10)
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

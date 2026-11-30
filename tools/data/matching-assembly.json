@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 1096,
-  "unique_code_bytes": 200420,
-  "le_pointers": 10517,
+  "routines": 1104,
+  "unique_code_bytes": 200173,
+  "le_pointers": 10501,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -12610,16 +12610,112 @@
       "le_pointers": 0
     },
     {
+      "symbol": "maskwallscan_skip_fully_clipped_group_branch",
+      "source": "src/engine/maskwallscan.asm",
+      "binary": "maskwallscan.bin",
+      "sha256": "e0e8346c29a2fb00096debf65000caac33c2d8389411420eebf83b4e1252d7c9",
+      "bytes": 6,
+      "raw_offset": "0x6ecf0",
+      "loaded_address": "0x496f0",
+      "public_entry": "0x496f0",
+      "binary_offset": 139,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "maskwallscan_first_lane_visibility_product",
+      "source": "src/engine/maskwallscan.asm",
+      "binary": "maskwallscan.bin",
+      "sha256": "5dfa2a2f1f90db5c74246f2f5b2a72ebaf1d18278c3522d98d54eb67f036a27a",
+      "bytes": 6,
+      "raw_offset": "0x6ed11",
+      "loaded_address": "0x49711",
+      "public_entry": "0x49711",
+      "binary_offset": 145,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "maskwallscan_last_lane_visibility_product",
+      "source": "src/engine/maskwallscan.asm",
+      "binary": "maskwallscan.bin",
+      "sha256": "5dfa2a2f1f90db5c74246f2f5b2a72ebaf1d18278c3522d98d54eb67f036a27a",
+      "bytes": 6,
+      "raw_offset": "0x6ed4a",
+      "loaded_address": "0x4974a",
+      "public_entry": "0x4974a",
+      "binary_offset": 151,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "maskwallscan_different_edge_shades_branch",
+      "source": "src/engine/maskwallscan.asm",
+      "binary": "maskwallscan.bin",
+      "sha256": "d6dd9017f80eebb63539f08a1015605cc047cfd6411e6c40f3f6eae37aee0f91",
+      "bytes": 2,
+      "raw_offset": "0x6ed6d",
+      "loaded_address": "0x4976d",
+      "public_entry": "0x4976d",
+      "binary_offset": 157,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "maskwallscan_clipped_edge_shade_branch",
+      "source": "src/engine/maskwallscan.asm",
+      "binary": "maskwallscan.bin",
+      "sha256": "33ce820402bdf76bc8ab0bdb085802782e50d60a6f2d2d3956663b516d222924",
+      "bytes": 2,
+      "raw_offset": "0x6ed7a",
+      "loaded_address": "0x4977a",
+      "public_entry": "0x4977a",
+      "binary_offset": 159,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "maskwallscan_shared_shade_join",
+      "source": "src/engine/maskwallscan.asm",
+      "binary": "maskwallscan.bin",
+      "sha256": "fa877044ffdbc083b129eca76381eb448b59b0b5f18391fbb94be4e92527f9fe",
+      "bytes": 2,
+      "raw_offset": "0x6ed8b",
+      "loaded_address": "0x4978b",
+      "public_entry": "0x4978b",
+      "binary_offset": 161,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "maskwallscan_first_inner_visibility_product",
+      "source": "src/engine/maskwallscan.asm",
+      "binary": "maskwallscan.bin",
+      "sha256": "5dfa2a2f1f90db5c74246f2f5b2a72ebaf1d18278c3522d98d54eb67f036a27a",
+      "bytes": 6,
+      "raw_offset": "0x6edae",
+      "loaded_address": "0x497ae",
+      "public_entry": "0x497ae",
+      "binary_offset": 163,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "maskwallscan_second_inner_visibility_product",
+      "source": "src/engine/maskwallscan.asm",
+      "binary": "maskwallscan.bin",
+      "sha256": "5dfa2a2f1f90db5c74246f2f5b2a72ebaf1d18278c3522d98d54eb67f036a27a",
+      "bytes": 6,
+      "raw_offset": "0x6ede6",
+      "loaded_address": "0x497e6",
+      "public_entry": "0x497e6",
+      "binary_offset": 169,
+      "le_pointers": 0
+    },
+    {
       "symbol": "maskwallscan_body",
       "source": "src/engine/maskwallscan.asm",
       "binary": "maskwallscan.bin",
-      "sha256": "e3c3a38a9824ade6cceb394fa78c023f44338e8aab45f3aa1957316ca87ec821",
-      "bytes": 1770,
-      "raw_offset": "0x6ece7",
-      "loaded_address": "0x496e7",
-      "public_entry": "0x496e7",
-      "binary_offset": 139,
-      "le_pointers": 109
+      "sha256": "1611d6df45333c98f53e357f81ecb30e9419b5de8355f8e608b8d34ecbcdf31d",
+      "bytes": 1487,
+      "raw_offset": "0x6ee02",
+      "loaded_address": "0x49802",
+      "public_entry": "0x49802",
+      "binary_offset": 175,
+      "le_pointers": 93
     },
     {
       "symbol": "wallscan_",
