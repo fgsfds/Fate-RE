@@ -240,3 +240,4 @@ check_drawalls_wall_prefix --exe {exe} --output {build}/drawalls_wall_prefix-beh
 check_drawalls_wall_solid --exe {exe} --output {build}/drawalls_wall_solid-behavior.json | bunchsol bunchtx bunchend bunchwal
 check_drawalls_wall_portal --exe {exe} --output {build}/drawalls_wall_portal-behavior.json | bunchprt bunchend bunchwal
 check_drawalls_portal_profile --exe {exe} --output {build}/drawalls_portal_profile-behavior.json | bunchpro bunchwal
+check_drawalls_wall_upper --exe {exe} --output {build}/drawalls_wall_upper-behavior.json | bunchupr bunchend bunchpro bunchprt bunchsol bunchtx bunchwal

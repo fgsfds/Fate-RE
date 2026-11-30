@@ -2867,6 +2867,62 @@ OBJECT_NAMES.update(dict.fromkeys((
     'drawalls_portal_profile_pick_height_',
 ), 'bunchpro'))
 OBJECT_NAMES.update(dict.fromkeys((
+    'drawalls_upper_wall_clear_tile_',
+    'drawalls_upper_wall_scale_inputs_',
+    'drawalls_upper_wall_scale_and_anchor_',
+    'drawalls_upper_wall_neighbor_anchor_',
+    'drawalls_upper_wall_own_anchor_',
+    'drawalls_upper_wall_vertical_pan_',
+    'drawalls_upper_wall_vertical_flip_',
+    'drawalls_upper_wall_prep_guard_',
+    'drawalls_upper_wall_prep_columns_',
+    'drawalls_upper_wall_draw_push_texture_',
+    'drawalls_upper_wall_draw_edge_arguments_',
+    'drawalls_upper_wall_draw_push_depth_',
+    'drawalls_upper_wall_draw_right_',
+    'drawalls_upper_wall_draw_call_',
+    'drawalls_upper_wall_top_clip_pair_',
+    'drawalls_upper_wall_top_clip_test_',
+    'drawalls_upper_wall_top_clip_store_',
+    'drawalls_upper_wall_clip_decrement_',
+    'drawalls_upper_wall_camera_compare_',
+    'drawalls_upper_wall_stage_profile_',
+    'drawalls_upper_wall_record_profile_',
+    'drawalls_upper_wall_account_profile_',
+), 'bunchupr'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawalls_upper_wall_clip_advance_',
+), 'bunchend'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawalls_upper_wall_profile_capacity_',
+), 'bunchpro'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawalls_upper_wall_closed_test_',
+    'drawalls_upper_wall_ceiling_flags_',
+    'drawalls_upper_wall_ceiling_slopes_',
+), 'bunchprt'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawalls_upper_wall_tile_',
+    'drawalls_upper_wall_pan_',
+    'drawalls_upper_wall_full_shift_',
+    'drawalls_upper_wall_convert_shift_',
+    'drawalls_upper_wall_animate_',
+    'drawalls_upper_wall_lighting_',
+    'drawalls_upper_wall_visibility_test_',
+    'drawalls_upper_wall_visibility_bias_',
+    'drawalls_upper_wall_visibility_scale_',
+    'drawalls_upper_wall_visibility_store_',
+    'drawalls_upper_wall_draw_left_',
+    'drawalls_upper_wall_clip_first_',
+    'drawalls_upper_wall_clip_open_',
+), 'bunchsol'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawalls_upper_wall_height_bits_',
+), 'bunchtx'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawalls_upper_wall_clip_limit_',
+), 'bunchwal'))
+OBJECT_NAMES.update(dict.fromkeys((
     'drawalls_portal_clip_advance_',
 ), 'bunchend'))
 OBJECT_NAMES.update(dict.fromkeys((

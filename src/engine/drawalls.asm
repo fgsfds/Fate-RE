@@ -189,16 +189,12 @@ bunch_branch_1297 equ 0x468a7
 bunch_branch_12b4 equ 0x468c4
 bunch_branch_12b8 equ 0x468c8
 bunch_branch_1318 equ 0x46928
-bunch_branch_1344 equ 0x46954
-bunch_branch_1394 equ 0x469a4
-bunch_branch_13d0 equ 0x469e0
 bunch_branch_140a equ 0x46a1a
 bunch_branch_1452 equ 0x46a62
 bunch_branch_1469 equ 0x46a79
 bunch_branch_14aa equ 0x46aba
 bunch_branch_14c7 equ 0x46ad7
 bunch_branch_14ec equ 0x46afc
-bunch_branch_1514 equ 0x46b24
 bunch_branch_1549 equ 0x46b59
 bunch_branch_154a equ 0x46b5a
 bunch_branch_1563 equ 0x46b73
@@ -699,185 +695,53 @@ section .bunch_468eb align=1 vstart=0x468eb follows=.bunch_468e7
 section .bunch_468fd align=1 vstart=0x468fd follows=.bunch_468eb
     jl short bunch_branch_1318
 
-section .bunch_46928 align=1 vstart=0x46928 follows=.bunch_468fd
-    mov eax, dword [esp + 0x3c]
-    movsx eax, word [eax + 0xe]
-    mov dword [globalorientation], eax
-    mov eax, dword [esp + 0x3c]
-    mov ax, word [eax + 0x10]
-    mov word [globalpicnum], ax
-    cwde
-    test eax, 0xfffff000
-    je short bunch_branch_1344
-    xor esi, esi
-    mov word [globalpicnum], si
-    mov edx, dword [esp + 0x3c]
-    xor eax, eax
-    mov al, byte [edx + 0x18]
-    mov dword [globalxpanning], eax
-    xor eax, eax
-    mov al, byte [edx + 0x19]
-    mov dword [globalypanning], eax
-    movsx eax, word [globalpicnum]
-    xor edx, edx
-    mov dl, byte [eax + picsiz]
-    sar edx, 4
-    mov word [engine_289146], dx
-    movsx edx, word [nosplit eax*2 + tilesizy]
-    movsx eax, word [engine_289146]
-    cmp edx, dword [eax*4 + pow2long]
-    je short bunch_branch_1394
-    inc word [engine_289146]
-    mov eax, 0x20
-    mov dx, word [engine_289146]
-    sub eax, edx
-    mov word [engine_289146], ax
-    movsx eax, word [globalpicnum]
-    test byte [eax*4 + picanm], 0xc0
-    je short bunch_branch_13d0
-    movsx edx, word [esp + 0x28]
-    add edx, 0x4000
-    call animateoffs
-    add word [globalpicnum], ax
-    mov eax, dword [esp + 0x3c]
-    movsx eax, byte [eax + 0x14]
-    mov dword [globalshade], eax
-    mov eax, dword [engine_286a9c]
-    mov dword [globvis], eax
-    mov eax, dword [esp + 0x24]
-    mov bh, byte [eax + 0x20]
-    test bh, bh
+section .bunch_46a00 align=1 vstart=0x46a00 follows=.bunch_468fd
     je short bunch_branch_140a
-    mov al, bh
-    add al, 0x10
-    xor ebx, ebx
-    mov bl, al
-    mov eax, dword [globvis]
+
+section .bunch_46a0f align=1 vstart=0x46a0f follows=.bunch_46a00
     imul ebx
     shrd eax, edx, 4
-    mov dword [globvis], eax
-    mov edx, dword [esp + 0x3c]
-    xor eax, eax
-    mov al, byte [edx + 0x15]
-    movsx ecx, word [engine_289146]
-    mov dword [globalpal], eax
-    xor eax, eax
-    sub ecx, 0x13
-    mov al, byte [edx + 0x17]
-    shl eax, cl
-    mov cl, byte [globalorientation]
-    mov dword [globalyscale], eax
-    test cl, 4
+
+section .bunch_46a47 align=1 vstart=0x46a47 follows=.bunch_46a0f
     jne short bunch_branch_1452
-    mov edx, dword [esp + 0x2c]
-    mov eax, dword [engine_286ad8]
-    mov edi, dword [edx + 4]
-    mov edx, dword [globalyscale]
-    sub eax, edi
-    imul eax, edx
+
+section .bunch_46a60 align=1 vstart=0x46a60 follows=.bunch_46a47
     jmp short bunch_branch_1469
-    mov edx, dword [esp + 0x24]
-    mov eax, dword [engine_286ad8]
-    mov ecx, dword [edx + 4]
-    mov esi, dword [globalyscale]
-    sub eax, ecx
-    imul eax, esi
-    shl eax, 8
-    mov dword [globalzd], eax
-    mov eax, dword [globalypanning]
-    mov ebx, dword [globalzd]
-    shl eax, 0x18
-    add ebx, eax
-    mov ch, byte [engine_286a85]
-    mov dword [globalzd], ebx
-    test ch, 1
+
+section .bunch_46aa0 align=1 vstart=0x46aa0 follows=.bunch_46a60
     je short bunch_branch_14aa
-    mov ecx, dword [globalyscale]
-    mov esi, ebx
-    neg ecx
-    neg esi
-    mov dword [globalyscale], ecx
-    mov dword [globalzd], esi
-    cmp dword [esp + 0x18], 0
+
+section .bunch_46abf align=1 vstart=0x46abf follows=.bunch_46aa0
     jne short bunch_branch_14c7
-    mov eax, 1
-    mov edx, dword [esp + 0x3c]
-    mov dword [esp + 0x18], eax
-    mov eax, dword [esp + 0x40]
-    call prepwall
-    push lwall
-    mov ecx, dwall
-    mov ebx, upper_clip_edge
-    mov eax, dword [esp + 0x34]
-    push swall
-    mov edx, ebp
-    mov esi, dword [esp + 0x38]
-    call wallscan
+
+section .bunch_46afa align=1 vstart=0x46afa follows=.bunch_46abf
     jmp short bunch_branch_154a
-    lea edi, [esi + esi]
-    mov ax, word [edi + upper_plane_edge]
-    cmp ax, word [edi + lower_clip_edge]
+
+section .bunch_46b0d align=1 vstart=0x46b0d follows=.bunch_46afa
     jg short bunch_branch_1549
-    mov ax, word [edi + upper_clip_edge]
-    mov bx, word [edi + dwall]
-    cmp ax, bx
-    jg short bunch_branch_1514
-    mov eax, ebx
-    cwde
-    mov dword [esp + 0x44], eax
-    lea edi, [esi + esi]
-    mov edx, dword [esp + 0x44]
-    movsx eax, word [edi + upper_plane_edge]
-    cmp eax, edx
+
+section .bunch_46b39 align=1 vstart=0x46b39 follows=.bunch_46b0d
     jge short bunch_branch_1549
-    mov eax, dword [esp + 0x44]
-    mov cx, word [edi + lower_clip_edge]
-    mov word [edi + upper_plane_edge], ax
-    cmp ax, cx
+
+section .bunch_46b50 align=1 vstart=0x46b50 follows=.bunch_46b39
     jle short bunch_branch_1549
-    dec word [engine_289134]
-    inc esi
-    cmp esi, ebp
+
+section .bunch_46b5c align=1 vstart=0x46b5c follows=.bunch_46b50
     jle short bunch_branch_14ec
-    mov edx, dword [esp + 0x2c]
-    mov eax, dword [engine_286ad8]
-    cmp eax, dword [edx + 4]
+
+section .bunch_46b6a align=1 vstart=0x46b6a follows=.bunch_46b5c
     jge short bunch_branch_1563
-    cmp byte [esp + 0x50], 0
+
+section .bunch_46b71 align=1 vstart=0x46b71 follows=.bunch_46b6a
     je short bunch_branch_157b
-    xor edx, edx
-    mov eax, dword [esp + 0x2c]
-    mov dl, byte [esp + 0x58]
-    movsx eax, word [eax + 0xc]
-    or eax, edx
-    test al, 2
+
+section .bunch_46b85 align=1 vstart=0x46b85 follows=.bunch_46b71
     je near bunch_branch_15fa
-    mov ecx, dword [esp + 0x30]
-    mov eax, ebp
-    sub eax, ecx
-    inc eax
-    movsx edx, word [engine_28914e]
-    mov dword [esp + 0x44], eax
-    add eax, edx
-    cmp eax, 0xc800
+
+section .bunch_46ba6 align=1 vstart=0x46ba6 follows=.bunch_46b85
     jge short bunch_branch_15fa
-    mov ecx, dword [esp + 0x44]
-    mov edi, engine_1a8960
-    mov esi, dword [esp + 0x30]
-    mov eax, dword [engine_140b1]
-    mov bx, word [engine_28914e]
-    add edx, edx
-    mov word [nosplit eax*2 + engine_1da560], bx
-    inc eax
-    add ecx, ecx
-    add edi, edx
-    add esi, esi
-    mov ebx, dword [esp + 0x40]
-    mov dword [engine_140b1], eax
-    mov dword [eax*4 + engine_1d555c], ebx
-    mov bl, 1
-    add esi, upper_plane_edge
-    mov byte [eax + engine_1db5df], bl
+
+section .bunch_46bf0 align=1 vstart=0x46bf0 follows=.bunch_46ba6
     test cl, 1
     je short bunch_branch_15e6
     movsb
@@ -885,8 +749,8 @@ section .bunch_46928 align=1 vstart=0x46928 follows=.bunch_468fd
     jae short bunch_branch_15ed
     movsw
     rep movsd
-    mov eax, dword [esp + 0x44]
-    add word [engine_28914e], ax
+
+section .bunch_46c0a align=1 vstart=0x46c0a follows=.bunch_46bf0
     mov al, byte [esp + 0x4c]
     and al, 1
     and eax, 0xff
