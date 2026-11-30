@@ -1514,234 +1514,147 @@ section .sprite_floor_window_loop_branch align=1 vstart=0x4fd8b follows=.sprite_
 section .sprite_floor_window_occlusion_entry align=1 vstart=0x4fd97 follows=.sprite_floor_window_loop_branch
     jmp near .branch_294d
 
-section .sprite_raster align=1 vstart=0x4fd9c follows=.sprite_floor_window_occlusion_entry
-.branch_26d2:
-    mov eax, dword [ecx*4 + engine_1d5560]
-    mov dword [esp + 0x38], eax
-    shl eax, 2
-    mov ecx, dword [esp + 0x48]
-    cmp ecx, dword [eax + engine_1c5160]
+.branch_26d2 equ 0x4fd9c
+.branch_2718 equ 0x4fde2
+.branch_27aa equ 0x4fe74
+.branch_27d8 equ 0x4fea2
+.branch_27f1 equ 0x4febb
+.branch_27f3 equ 0x4febd
+.branch_2810 equ 0x4feda
+.branch_2812 equ 0x4fedc
+.branch_2849 equ 0x4ff13
+.branch_286d equ 0x4ff37
+.branch_2892 equ 0x4ff5c
+.branch_2899 equ 0x4ff63
+.branch_28a3 equ 0x4ff6d
+.branch_28b0 equ 0x4ff7a
+.branch_28be equ 0x4ff88
+.branch_28c4 equ 0x4ff8e
+.branch_28c9 equ 0x4ff93
+.branch_28e0 equ 0x4ffaa
+.branch_2900 equ 0x4ffca
+.branch_2901 equ 0x4ffcb
+.branch_2909 equ 0x4ffd3
+.branch_2924 equ 0x4ffee
+.branch_2944 equ 0x5000e
+.branch_2945 equ 0x5000f
+.branch_2949 equ 0x50013
+.branch_294d equ 0x50017
+
+section .sprite_floor_occlusion_reject_right align=1 vstart=0x4fdb4 follows=.sprite_floor_window_occlusion_entry
     jl near .branch_2949
-    mov esi, dword [esp + 0x4c]
-    cmp esi, dword [eax + engine_1c3160]
+
+section .sprite_floor_occlusion_reject_left align=1 vstart=0x4fdc4 follows=.sprite_floor_occlusion_reject_right
     jg near .branch_2949
-    mov edx, dword [esp + 0x68]
-    cmp edx, dword [eax + engine_1c9160]
+
+section .sprite_floor_occlusion_near_depth align=1 vstart=0x4fdd4 follows=.sprite_floor_occlusion_reject_left
     jg short .branch_2718
-    cmp edx, dword [eax + engine_1c7160]
+
+section .sprite_floor_occlusion_far_depth align=1 vstart=0x4fddc follows=.sprite_floor_occlusion_near_depth
     jle near .branch_2949
 
-.branch_2718:
-    mov ebp, dword [esp + 0x38]
-    movsx ebp, word [nosplit ebp*2 + engine_1c2160]
-    shl ebp, 5
-    mov eax, dword [ebp + wall]
-    mov dword [esp + 0x30], eax
-    mov eax, dword [ebp + engine_2310a4]
-    movsx ebp, word [ebp + engine_2310a8]
-    shl ebp, 5
-    mov dword [esp + 0x2c], eax
-    mov eax, dword [ebp + wall]
-    mov dword [esp + 0x28], eax
-    mov eax, dword [ebp + engine_2310a4]
-    mov ebx, dword [esp + 0x30]
-    mov dword [esp + 0x24], eax
-    mov eax, dword [esp + 0x6c]
-    mov edx, dword [esp + 0x2c]
-    mov ebp, dword [esp + 0x28]
-    mov eax, dword [eax + 4]
-    sub ebp, ebx
-    sub eax, edx
-    imul ebp, eax
-    mov edx, dword [esp + 0x6c]
-    mov esi, dword [esp + 0x2c]
-    mov edx, dword [edx]
-    mov eax, dword [esp + 0x24]
-    sub edx, ebx
-    sub eax, esi
-    imul eax, edx
-    sub ebp, eax
-    mov eax, dword [esp + 0x38]
-    shl eax, 2
-    mov edx, dword [esp + 0x68]
-    cmp edx, dword [eax + engine_1c9160]
+section .sprite_floor_occlusion_near_override align=1 vstart=0x4fe65 follows=.sprite_floor_occlusion_far_depth
     jle short .branch_27aa
-    cmp edx, dword [eax + engine_1c7160]
-    jle short .branch_27aa
-    mov ebp, 0xffffffff
 
-.branch_27aa:
-    test ebp, ebp
+section .sprite_floor_occlusion_far_override align=1 vstart=0x4fe6d follows=.sprite_floor_occlusion_near_override
+    jle short .branch_27aa
+
+section .sprite_floor_occlusion_side_gate align=1 vstart=0x4fe76 follows=.sprite_floor_occlusion_far_override
     jl short .branch_27d8
     jne near .branch_2949
-    mov eax, dword [esp + 0x38]
-    movsx eax, word [nosplit eax*2 + engine_1c2160]
-    mov edx, dword [esp + 0x6c]
-    shl eax, 5
-    mov bx, word [edx + 0x18]
-    cmp bx, word [eax + engine_2310ac]
+
+section .sprite_floor_occlusion_sector_gate align=1 vstart=0x4fe9c follows=.sprite_floor_occlusion_side_gate
     jne near .branch_2949
 
-.branch_27d8:
-    mov eax, dword [esp + 0x38]
-    shl eax, 2
-    mov ecx, dword [esp + 0x4c]
-    mov edx, dword [eax + engine_1c5160]
-    cmp edx, ecx
+section .sprite_floor_occlusion_first_bound align=1 vstart=0x4feb5 follows=.sprite_floor_occlusion_sector_gate
     jle short .branch_27f1
-    mov eax, edx
+
+section .sprite_floor_occlusion_first_join align=1 vstart=0x4feb9 follows=.sprite_floor_occlusion_first_bound
     jmp short .branch_27f3
 
-.branch_27f1:
-    mov eax, ecx
-
-.branch_27f3:
-    mov dword [esp + 0x44], eax
-    mov eax, dword [esp + 0x38]
-    shl eax, 2
-    mov esi, dword [esp + 0x48]
-    mov edx, dword [eax + engine_1c3160]
-    cmp edx, esi
+section .sprite_floor_occlusion_last_bound align=1 vstart=0x4fed4 follows=.sprite_floor_occlusion_first_join
     jge short .branch_2810
-    mov eax, edx
+
+section .sprite_floor_occlusion_last_join align=1 vstart=0x4fed8 follows=.sprite_floor_occlusion_last_bound
     jmp short .branch_2812
 
-.branch_2810:
-    mov eax, esi
-
-.branch_2812:
-    mov edx, dword [esp + 0x3c]
-    mov dl, byte [edx + engine_1db5e0]
-    mov dword [esp + 0x40], eax
-    cmp dl, 1
+section .sprite_floor_occlusion_solid_gate align=1 vstart=0x4feed follows=.sprite_floor_occlusion_last_join
     jb short .branch_2849
-    mov eax, dword [esp + 0x38]
-    mov ebp, dword [esp + 0x3c]
-    shl eax, 2
-    add ebp, ebp
-    cmp dl, 1
+
+section .sprite_floor_occlusion_upper_mode align=1 vstart=0x4feff follows=.sprite_floor_occlusion_solid_gate
     jbe near .branch_28c9
-    cmp dl, 2
+
+section .sprite_floor_occlusion_lower_or_other_mode align=1 vstart=0x4ff08 follows=.sprite_floor_occlusion_upper_mode
     je near .branch_2909
     jmp near .branch_2949
 
-.branch_2849:
-    test dl, dl
+section .sprite_floor_occlusion_reject_solid_mode align=1 vstart=0x4ff15 follows=.sprite_floor_occlusion_lower_or_other_mode
     jne near .branch_2949
-    mov edx, dword [esp + 0x44]
-    cmp eax, edx
+
+section .sprite_floor_occlusion_reject_solid_empty align=1 vstart=0x4ff21 follows=.sprite_floor_occlusion_reject_solid_mode
     jl near .branch_2949
-    cmp edx, dword [esp + 0x4c]
+
+section .sprite_floor_occlusion_solid_partial_start align=1 vstart=0x4ff2b follows=.sprite_floor_occlusion_reject_solid_empty
     jne short .branch_286d
-    cmp eax, dword [esp + 0x48]
+
+section .sprite_floor_occlusion_solid_fully_hidden align=1 vstart=0x4ff31 follows=.sprite_floor_occlusion_solid_partial_start
     je near .branch_2b9c
 
-.branch_286d:
-    mov ecx, dword [esp + 0x40]
-    mov esi, dword [esp + 0x44]
-    sub ecx, esi
-    xor eax, eax
-    add ecx, ecx
-    lea edi, [esi + esi]
-    add ecx, 2
-    add edi, dwall
-    cmp ecx, 4
+section .sprite_floor_occlusion_fill_split align=1 vstart=0x4ff54 follows=.sprite_floor_occlusion_solid_fully_hidden
     jae short .branch_2899
-    test cl, 1
+
+section .sprite_floor_occlusion_fill_short_byte align=1 vstart=0x4ff59 follows=.sprite_floor_occlusion_fill_split
     je short .branch_2892
     stosb
 
-.branch_2892:
-    shr ecx, 1
+section .sprite_floor_occlusion_fill_short_bulk align=1 vstart=0x4ff5e follows=.sprite_floor_occlusion_fill_short_byte
     db 0xf3                       ; REP precedes the operand-size prefix
     stosw
     jmp short .branch_28c4
-
-.branch_2899:
     test edi, 1
     je short .branch_28a3
     stosb
-    dec ecx
 
-.branch_28a3:
+section .sprite_floor_occlusion_fill_align_bulk align=1 vstart=0x4ff6d follows=.sprite_floor_occlusion_fill_short_bulk
     test edi, 2
     je short .branch_28b0
     stosw
-    sub ecx, 2
 
-.branch_28b0:
-    mov ebx, ecx
-    shr ecx, 2
+section .sprite_floor_occlusion_fill_store_dword align=1 vstart=0x4ff7f follows=.sprite_floor_occlusion_fill_align_bulk
     rep stosd
-    test bl, 2
+
+section .sprite_floor_occlusion_fill_store_word align=1 vstart=0x4ff84 follows=.sprite_floor_occlusion_fill_store_dword
     je short .branch_28be
     stosw
 
-.branch_28be:
-    test bl, 1
+section .sprite_floor_occlusion_fill_store_byte align=1 vstart=0x4ff8b follows=.sprite_floor_occlusion_fill_store_word
     je short .branch_28c4
     stosb
-
-.branch_28c4:
     jmp near .branch_2949
 
-.branch_28c9:
-    movsx edx, word [ebp + engine_1da560]
-    mov ebp, dword [eax + engine_1c5160]
-    mov eax, edx
-    sub eax, ebp
-    mov ebp, dword [esp + 0x44]
+section .sprite_floor_occlusion_upper_entry align=1 vstart=0x4ffa8 follows=.sprite_floor_occlusion_fill_store_byte
     jmp short .branch_2901
 
-.branch_28e0:
-    lea ebx, [eax + ebp]
-    add ebx, ebx
-    lea edx, [ebp + ebp]
-    mov si, word [ebx + engine_1a8960]
-    cmp si, word [edx + uwall]
+section .sprite_floor_occlusion_upper_gate align=1 vstart=0x4ffc1 follows=.sprite_floor_occlusion_upper_entry
     jle short .branch_2900
-    mov word [edx + uwall], si
 
-.branch_2900:
-    inc ebp
-
-.branch_2901:
-    cmp ebp, dword [esp + 0x40]
+section .sprite_floor_occlusion_upper_loop align=1 vstart=0x4ffcf follows=.sprite_floor_occlusion_upper_gate
     jle short .branch_28e0
     jmp short .branch_2949
 
-.branch_2909:
-    movsx edx, word [ebp + engine_1da560]
-    mov edi, dword [eax + engine_1c5160]
-    mov eax, edx
-    mov ebp, dword [esp + 0x44]
-    sub eax, edi
-    mov edi, dword [esp + 0x40]
+section .sprite_floor_occlusion_lower_entry align=1 vstart=0x4ffec follows=.sprite_floor_occlusion_upper_loop
     jmp short .branch_2945
 
-.branch_2924:
-    lea edx, [eax + ebp]
-    add edx, edx
-    lea ebx, [ebp + ebp]
-    mov si, word [edx + engine_1a8960]
-    cmp si, word [ebx + dwall]
+section .sprite_floor_occlusion_lower_gate align=1 vstart=0x50005 follows=.sprite_floor_occlusion_lower_entry
     jge short .branch_2944
-    mov word [ebx + dwall], si
 
-.branch_2944:
-    inc ebp
-
-.branch_2945:
-    cmp ebp, edi
+section .sprite_floor_occlusion_lower_loop align=1 vstart=0x50011 follows=.sprite_floor_occlusion_lower_gate
     jle short .branch_2924
 
-.branch_2949:
-    dec dword [esp + 0x3c]
-
-.branch_294d:
-    mov ecx, dword [esp + 0x3c]
-    test ecx, ecx
+section .sprite_floor_occlusion_next_record align=1 vstart=0x5001d follows=.sprite_floor_occlusion_lower_loop
     jge near .branch_26d2
+
+section .sprite_raster align=1 vstart=0x50023 follows=.sprite_floor_occlusion_next_record
     movsx eax, word [engine_28912a]
     cmp eax, 1
     jl short .branch_29c9

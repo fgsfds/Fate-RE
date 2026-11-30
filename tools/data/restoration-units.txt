@@ -658,3 +658,4 @@ engine/drawsprite_floor_project spfproj
 engine/drawsprite_floor_edge spfedge
 engine/drawsprite_floor_lower spflower
 engine/drawsprite_floor_window spfwind
+engine/drawsprite_floor_occ spfoccl
