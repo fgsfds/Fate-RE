@@ -2069,6 +2069,57 @@ OBJECT_NAMES.update(dict.fromkeys((
     'maskwallscan_test_single_scan_done_',
     'maskwallscan_test_single_scan_unaligned_',
 ), 'mwcolras'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'maskwallscan_clear_group_mask_',
+    'maskwallscan_prepare_group_lanes_',
+    'maskwallscan_group_last_x_',
+    'maskwallscan_read_group_viewport_top_',
+    'maskwallscan_group_relative_viewport_top_',
+    'maskwallscan_compare_group_upper_rows_',
+    'maskwallscan_select_group_viewport_top_',
+    'maskwallscan_save_group_top_',
+    'maskwallscan_read_group_viewport_bottom_',
+    'maskwallscan_group_relative_viewport_bottom_',
+    'maskwallscan_compare_group_lower_rows_',
+    'maskwallscan_select_group_sprite_bottom_',
+    'maskwallscan_group_bottom_inclusive_',
+    'maskwallscan_publish_group_bottom_',
+    'maskwallscan_mark_group_lane_invisible_',
+    'maskwallscan_read_group_step_',
+    'maskwallscan_group_decrement_lane_',
+    'maskwallscan_advance_group_column_',
+    'maskwallscan_more_group_lanes_',
+), 'mwgpclip'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'maskwallscan_take_group_texture_column_',
+    'maskwallscan_read_group_texture_table_',
+    'maskwallscan_scale_group_texture_column_index_',
+    'maskwallscan_index_group_texture_table_',
+    'maskwallscan_read_group_texture_column_',
+    'maskwallscan_pan_group_texture_column_',
+    'maskwallscan_group_column_within_width_',
+    'maskwallscan_prepare_group_texture_division_',
+    'maskwallscan_group_texture_remainder_',
+    'maskwallscan_mask_group_texture_column_',
+    'maskwallscan_multiply_group_texture_offset_',
+    'maskwallscan_read_group_texture_shift_',
+    'maskwallscan_shift_group_texture_offset_',
+    'maskwallscan_group_texture_base_',
+    'maskwallscan_save_group_texture_pointer_',
+    'maskwallscan_take_group_depth_column_',
+    'maskwallscan_read_group_depth_table_',
+    'maskwallscan_scale_group_depth_column_index_',
+    'maskwallscan_index_group_depth_table_',
+    'maskwallscan_read_group_depth_',
+    'maskwallscan_scale_group_depth_',
+    'maskwallscan_save_group_vertical_step_',
+    'maskwallscan_group_vertical_origin_',
+    'maskwallscan_scale_group_vertical_origin_',
+    'maskwallscan_offset_group_vertical_origin_',
+    'maskwallscan_save_group_vertical_origin_',
+), 'mwgptx'))
+OBJECT_NAMES['maskwallscan_test_group_texture_mask_'] = 'mwcolmat'
+OBJECT_NAMES['maskwallscan_test_group_texture_row_shift_'] = 'mwcolmat'
 OBJECT_NAMES['drawsprite_floor_occ_reused_wall_rows_load_mode_index_'] = 'spwrows'
 OBJECT_NAMES['drawsprite_floor_occ_reused_wall_rows_scale_mode_index_'] = 'spwrows'
 OBJECT_NAMES['drawsprite_floor_occ_reused_wall_rows_reused_mode_is_upper_'] = 'spdsp'

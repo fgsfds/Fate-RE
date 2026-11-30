@@ -666,3 +666,5 @@ engine/maskwallscan_trim mwtrim
 engine/maskwallscan_column_clip mwcolclp
 engine/maskwallscan_column_material mwcolmat
 engine/maskwallscan_column_raster mwcolras
+engine/maskwallscan_group_clip mwgpclip
+engine/maskwallscan_group_texture mwgptx
