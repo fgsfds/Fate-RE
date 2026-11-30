@@ -3818,6 +3818,43 @@ OBJECT_NAMES.update(dict.fromkeys((
     'hitscan_sprite_face_51997_',
 ), 'hitsface'))
 OBJECT_NAMES.update(dict.fromkeys((
+    'hitscan_sprite_wall_519d1_',
+    'hitscan_sprite_wall_51afd_',
+    'hitscan_sprite_wall_51b0b_',
+    'hitscan_sprite_wall_51b23_',
+    'hitscan_sprite_wall_51b36_',
+), 'hitsent'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'hitscan_sprite_wall_51b46_',
+), 'ntagsprt'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'hitscan_sprite_wall_519a6_',
+    'hitscan_sprite_wall_519d3_',
+    'hitscan_sprite_wall_519f2_',
+    'hitscan_sprite_wall_51a2b_',
+    'hitscan_sprite_wall_51a41_',
+    'hitscan_sprite_wall_51a65_',
+    'hitscan_sprite_wall_51a71_',
+    'hitscan_sprite_wall_51aed_',
+    'hitscan_sprite_wall_51aff_',
+    'hitscan_sprite_wall_51b10_',
+    'hitscan_sprite_wall_51b25_',
+    'hitscan_sprite_wall_51b38_',
+    'hitscan_sprite_wall_51b42_',
+    'hitscan_sprite_wall_51b4e_',
+    'hitscan_sprite_wall_51b63_',
+    'hitscan_sprite_wall_51b72_',
+    'hitscan_sprite_wall_51b89_',
+    'hitscan_sprite_wall_51baf_',
+    'hitscan_sprite_wall_51bbf_',
+    'hitscan_sprite_wall_51a9f_',
+    'hitscan_sprite_wall_51acb_',
+    'hitscan_sprite_wall_51ad7_',
+    'hitscan_sprite_wall_51ad8_',
+    'hitscan_sprite_wall_51adc_',
+    'hitscan_sprite_wall_51ae0_',
+), 'hitswall'))
+OBJECT_NAMES.update(dict.fromkeys((
     'neartag_sprite_scan_high_tag_mode_',
     'neartag_sprite_scan_high_tag_mode_zero_extend_',
 ), 'ntagwall'))
