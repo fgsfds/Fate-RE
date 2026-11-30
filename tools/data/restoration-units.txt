@@ -683,3 +683,4 @@ engine/drawalls_plane_select bunchsel
 engine/drawalls_parallax bunchpar
 engine/drawalls_parallax_texture bunchtx
 engine/drawalls_parallax_coordinate bunchxyz
+engine/drawalls_parallax_flush bunchend

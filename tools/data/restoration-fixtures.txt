@@ -232,3 +232,4 @@ check_drawalls_plane_select --exe {exe} --output {build}/drawalls_plane_select-b
 check_drawalls_parallax --exe {exe} --output {build}/drawalls_parallax-behavior.json | bunchpar
 check_drawalls_parallax_texture --exe {exe} --output {build}/drawalls_parallax_texture-behavior.json | bunchtx
 check_drawalls_parallax_coordinate --exe {exe} --output {build}/drawalls_parallax_coordinate-behavior.json | bunchxyz
+check_drawalls_parallax_flush --exe {exe} --output {build}/drawalls_parallax_flush-behavior.json | bunchend
