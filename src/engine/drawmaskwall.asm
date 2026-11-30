@@ -60,23 +60,16 @@ drawmaskwall_:
     push esi
     push edi
     push ebp
-    sub esp, 0x14
+
+; C allocates the original 20-byte frame and computes the portal addresses.
+section .portal_mask_scan align=1 vstart=0x4d19c follows=.text
     movsx ebp, ax
     movsx ebp, word [nosplit ebp*2 + maskwall]
 
-; C supplies the scan-table reads and the matched portal setup operations.
-section .portal_sector_frame align=1 vstart=0x4d1af follows=.text
+section .portal_sector_frame align=1 vstart=0x4d1af follows=.portal_mask_scan
     mov dword [esp + 8], eax
-    mov edx, eax
-    shl eax, 2
 
-section .portal_addresses align=1 vstart=0x4d1c0 follows=.portal_sector_frame
-    add eax, edx
-    mov edx, sector
-    shl eax, 3
-    shl edi, 5
-    add edx, eax
-    add edi, wall
+section .portal_addresses align=1 vstart=0x4d1d5 follows=.portal_sector_frame
     mov dword [esp + 0xc], edx
 
 section .portal_front_sector align=1 vstart=0x4d1e7 follows=.portal_addresses
@@ -97,35 +90,13 @@ section .portal_upper_wallmost align=1 vstart=0x4d20b follows=.portal_ceiling_st
 .branch_080:
     mov ebx, dword [esp + 8]
     mov dword [esp + 4], eax
-    mov edx, ebp
-    xor ecx, ecx
-    mov eax, uwall
-    call wallmost
-    mov eax, engine_1a3e60
-    mov edx, ebp
-    movsx ebx, word [edi + 0xc]
-    xor ecx, ecx
-    call wallmost
 
-section .portal_lower_wallmost align=1 vstart=0x4d26c follows=.portal_upper_wallmost
-    mov ecx, 1
+; C places all four wallmost calls and the prepwall call.
+section .portal_lower_wallmost align=1 vstart=0x4d271 follows=.portal_upper_wallmost
     mov ebx, dword [esp + 8]
-    mov eax, dwall
-    mov edx, ebp
-    call wallmost
-    mov ecx, 1
-    mov eax, engine_19f360
-    mov edx, ebp
-    movsx ebx, word [edi + 0xc]
-    call wallmost
-
-section .portal_prepare align=1 vstart=0x4d2c2 follows=.portal_lower_wallmost
-    mov edx, edi
-    mov eax, ebp
-    call prepwall
 
 ; C supplies the tile guard, panning, and animation flag test.
-section .animation align=1 vstart=0x4d312 follows=.portal_prepare
+section .animation align=1 vstart=0x4d312 follows=.portal_lower_wallmost
     je short .branch_19b
     movsx edx, word [nosplit ebp*2 + scan_wall]
     add edx, 0x4000
@@ -157,11 +128,8 @@ section .scale_floor_entry align=1 vstart=0x4d3ee follows=.scale_ceiling_entry
 
 .branch_271 equ 0x4d404
 ; The depth and vertical flip block comes from C.
-section .occlusion align=1 vstart=0x4d447 follows=.scale_floor_entry
-.branch_2b4:
-    mov eax, dword [engine_140b1]
-    dec eax
-    mov dword [esp + 0x10], eax
+.branch_2b4 equ 0x4d447
+section .occlusion align=1 vstart=0x4d451 follows=.scale_floor_entry
     jmp near .branch_452
 
 .branch_2c3 equ 0x4d456
@@ -177,13 +145,7 @@ section .occlusion_wallfront align=1 vstart=0x4d480 follows=.occlusion_left_exit
     test eax, eax
     jne near .branch_44e
 ; C selects the left endpoint and loads and compares the right bounds.
-section .occlusion_intersection_offsets align=1 vstart=0x4d4a9 follows=.occlusion_wallfront
-    mov ecx, esi
-    mov edx, ebp
-    shl ecx, 2
-    shl edx, 2
-
-section .occlusion_intersection_select align=1 vstart=0x4d4c1 follows=.occlusion_intersection_offsets
+section .occlusion_intersection_select align=1 vstart=0x4d4c1 follows=.occlusion_wallfront
     jge short .branch_334
     mov ecx, ebx
     jmp short .branch_336
@@ -279,15 +241,9 @@ section .occlusion_lower_merge_jump align=1 vstart=0x4d5bb follows=.occlusion_lo
 
 .branch_44a equ 0x4d5dd
 ; The lower merge loop falls through directly to the common advance.
-section .occlusion_advance align=1 vstart=0x4d5e1 follows=.occlusion_lower_merge_jump
-.branch_44e:
-    dec dword [esp + 0x10]
-
-.branch_452:
-    mov ebx, ebp
-    mov eax, dword [esp + 0x10]
-    shl ebx, 2
-    test eax, eax
+.branch_44e equ 0x4d5e1
+.branch_452 equ 0x4d5e5
+section .occlusion_advance align=1 vstart=0x4d5f0 follows=.occlusion_lower_merge_jump
     jge near .branch_2c3
     ; C checks picking state and bounds before the original result stores.
 section .picking_result align=1 vstart=0x4d635 follows=.occlusion_advance
@@ -308,6 +264,5 @@ section .raster_opaque_exit align=1 vstart=0x4d694 follows=.raster_select
 section .raster_translucent_check align=1 vstart=0x4d698 follows=.raster_opaque_exit
     je short .branch_51c
 
-section .raster_return align=1 vstart=0x4d6c2 follows=.raster_translucent_check
-    add esp, 0x14
+section .raster_return align=1 vstart=0x4d6c5 follows=.raster_translucent_check
     jmp near transmaskvline_restore

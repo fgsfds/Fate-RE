@@ -621,24 +621,23 @@ DRAWROOMS_POINTERS = {
     0x41f: 0x257560, 0x427: 0x259560, 0x42f: 0x257560, 0x437: 0x259560,
 }
 DRAWMASKWALL_PARTS = (
-    ('drawmaskwall_', 0x4d193, 20),
-    ('drawmaskwall_portal_sector_frame', 0x4d1af, 9),
-    ('drawmaskwall_portal_addresses', 0x4d1c0, 25),
+    ('drawmaskwall_', 0x4d193, 6),
+    ('drawmaskwall_portal_mask_scan', 0x4d19c, 11),
+    ('drawmaskwall_portal_sector_frame', 0x4d1af, 4),
+    ('drawmaskwall_portal_addresses', 0x4d1d5, 4),
     ('drawmaskwall_portal_front_sector', 0x4d1e7, 4),
     ('drawmaskwall_portal_ceiling_store', 0x4d1fc, 7),
-    ('drawmaskwall_portal_upper_wallmost', 0x4d20b, 48),
-    ('drawmaskwall_portal_lower_wallmost', 0x4d26c, 42),
-    ('drawmaskwall_portal_prepare', 0x4d2c2, 9),
+    ('drawmaskwall_portal_upper_wallmost', 0x4d20b, 16),
+    ('drawmaskwall_portal_lower_wallmost', 0x4d271, 4),
     ('drawmaskwall_animation', 0x4d312, 28),
     ('drawmaskwall_visibility_sector', 0x4d341, 4),
     ('drawmaskwall_visibility_exit', 0x4d34a, 2),
     ('drawmaskwall_visibility_product', 0x4d359, 6),
     ('drawmaskwall_scale_ceiling_entry', 0x4d3d9, 5),
     ('drawmaskwall_scale_floor_entry', 0x4d3ee, 6),
-    ('drawmaskwall_occlusion', 0x4d447, 15),
+    ('drawmaskwall_occlusion', 0x4d451, 5),
     ('drawmaskwall_occlusion_left_exit', 0x4d46e, 6),
     ('drawmaskwall_occlusion_wallfront', 0x4d480, 23),
-    ('drawmaskwall_occlusion_intersection_offsets', 0x4d4a9, 10),
     ('drawmaskwall_occlusion_intersection_select', 0x4d4c1, 12),
     ('drawmaskwall_occlusion_type_dispatch', 0x4d4d3, 60),
     ('drawmaskwall_occlusion_left_coverage_exit', 0x4d515, 2),
@@ -647,12 +646,12 @@ DRAWMASKWALL_PARTS = (
     ('drawmaskwall_occlusion_upper_merge_jump', 0x4d586, 2),
     ('drawmaskwall_occlusion_lower_entry', 0x4d5ac, 2),
     ('drawmaskwall_occlusion_lower_merge_jump', 0x4d5bb, 2),
-    ('drawmaskwall_occlusion_advance', 0x4d5e1, 21),
+    ('drawmaskwall_occlusion_advance', 0x4d5f0, 6),
     ('drawmaskwall_picking_result', 0x4d635, 4),
     ('drawmaskwall_raster_select', 0x4d66b, 2),
     ('drawmaskwall_raster_opaque_exit', 0x4d694, 2),
     ('drawmaskwall_raster_translucent_check', 0x4d698, 2),
-    ('drawmaskwall_raster_return', 0x4d6c2, 8),
+    ('drawmaskwall_raster_return', 0x4d6c5, 5),
 )
 DRAWMASKWALL_POINTERS = {
     0x010: 0x21b6e0, 0x018: 0x25bde0, 0x029: 0x242160, 0x030: 0x2fc3a0,
@@ -2627,38 +2626,6 @@ NON_ROUTINE_KINDS.update({
 })
 
 GROUP_SLICES = {
-    'drawmaskwall_': (0, 460),
-    'drawmaskwall_portal_sector_frame': (20, 460),
-    'drawmaskwall_portal_addresses': (29, 460),
-    'drawmaskwall_portal_front_sector': (54, 460),
-    'drawmaskwall_portal_ceiling_store': (58, 460),
-    'drawmaskwall_portal_upper_wallmost': (65, 460),
-    'drawmaskwall_portal_lower_wallmost': (113, 460),
-    'drawmaskwall_portal_prepare': (155, 460),
-    'drawmaskwall_animation': (164, 460),
-    'drawmaskwall_visibility_sector': (192, 460),
-    'drawmaskwall_visibility_exit': (196, 460),
-    'drawmaskwall_visibility_product': (198, 460),
-    'drawmaskwall_scale_ceiling_entry': (204, 460),
-    'drawmaskwall_scale_floor_entry': (209, 460),
-    'drawmaskwall_occlusion': (215, 460),
-    'drawmaskwall_occlusion_left_exit': (230, 460),
-    'drawmaskwall_occlusion_wallfront': (236, 460),
-    'drawmaskwall_occlusion_intersection_offsets': (259, 460),
-    'drawmaskwall_occlusion_intersection_select': (269, 460),
-    'drawmaskwall_occlusion_type_dispatch': (281, 460),
-    'drawmaskwall_occlusion_left_coverage_exit': (341, 460),
-    'drawmaskwall_occlusion_right_coverage_exit': (343, 460),
-    'drawmaskwall_occlusion_fill': (349, 460),
-    'drawmaskwall_occlusion_upper_merge_jump': (415, 460),
-    'drawmaskwall_occlusion_lower_entry': (417, 460),
-    'drawmaskwall_occlusion_lower_merge_jump': (419, 460),
-    'drawmaskwall_occlusion_advance': (421, 460),
-    'drawmaskwall_picking_result': (442, 460),
-    'drawmaskwall_raster_select': (446, 460),
-    'drawmaskwall_raster_opaque_exit': (448, 460),
-    'drawmaskwall_raster_translucent_check': (450, 460),
-    'drawmaskwall_raster_return': (452, 460),
     'screencapture_': (0, 848),
     'capture_after_open': (14, 848),
     'capture_header_join': (27, 848),
@@ -3201,6 +3168,13 @@ GROUP_SLICES = {
     'strcpy_': (17, 233),
                 'slopevlin_': (80, 341), 'setupslopevlin_': (0, 341), 'sethlinesizes_': (0, 732), 'setuphlineasm4_': (288, 732), 'hlineasm4_': (352, 732), 'mhline_': (0, 305), 'mhlineskipmodify_': (80, 305),
                 'thline_': (0, 290), 'thlineskipmodify_': (80, 290)}
+
+# The NASM sections are packed in DRAWMASKWALL_PARTS order.
+_drawmaskwall_size = sum(size for _, _, size in DRAWMASKWALL_PARTS)
+_drawmaskwall_offset = 0
+for _name, _, _size in DRAWMASKWALL_PARTS:
+    GROUP_SLICES[_name] = (_drawmaskwall_offset, _drawmaskwall_size)
+    _drawmaskwall_offset += _size
 DATA_POINTER_SITES = {
     'initialize_video_mode_': (8, 28, 33, 38, 78, 99, 122, 137, 143, 156, 162, 183, 188, 210, 217, 223, 253, 265, 273, 283, 288,
      295, 306, 311, 323, 349, 355, 362, 367, 374, 400, 406, 413, 419, 435, 440, 447, 472, 483, 533,

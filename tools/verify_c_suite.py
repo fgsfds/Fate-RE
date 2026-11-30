@@ -1023,6 +1023,29 @@ OBJECT_NAMES.update(dict.fromkeys((
     'masked_wall_scale_ceiling_product_',
     'masked_wall_scale_floor_product_',
 ), 'mwvert'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'masked_wall_service_sector_scale_',
+    'masked_wall_service_sector_sum_',
+    'masked_wall_service_sector_base_',
+    'masked_wall_service_wall_scale_',
+    'masked_wall_service_address_finish_',
+    'masked_wall_service_upper_front_regs_',
+    'masked_wall_service_upper_front_buffer_',
+    'masked_wall_service_upper_front_call_',
+    'masked_wall_service_upper_back_',
+    'masked_wall_service_lower_front_mode_',
+    'masked_wall_service_lower_front_regs_',
+    'masked_wall_service_lower_front_call_',
+    'masked_wall_service_lower_back_regs_',
+    'masked_wall_service_lower_back_call_',
+    'masked_wall_service_prepwall_',
+    'masked_wall_service_intersection_offsets_',
+    'masked_wall_service_allocate_frame_',
+    'masked_wall_service_start_occlusion_',
+    'masked_wall_service_advance_slot_',
+    'masked_wall_service_check_slot_',
+    'masked_wall_service_release_frame_',
+), 'mwserve'))
 OBJECT_NAMES['drawmasks_projection_'] = 'drawproj'
 OBJECT_NAMES['level_encounter_exit_'] = 'encexit'
 OBJECT_NAMES.update(dict.fromkeys(('encounter_entry_save_', 'encounter_initialize_',

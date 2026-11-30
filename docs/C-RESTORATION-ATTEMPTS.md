@@ -71,13 +71,12 @@ pointer lifetimes. Scratch: `work/drawmasks-source/v041.dis`.
 
 ## Other unresolved probes
 
-### Masked-wall clipping frame
+### Masked-wall scan allocation
 
-Watcom 10.5 `/4r /s /or /bt=dos` allocates 12 local stack bytes instead of 20
-in the full clipping probe and keeps the scan in ESI. The placed C loops and
-scan-table reads use the original EBP through a read-only register auxiliary.
-For the remaining frame, carry the actual later material and occlusion state
-through allocation. Scratch: `work/maskwall-source-next/mwclip.dis`.
+A volatile local frame now reproduces the 20-byte allocation and occlusion
+slot operations under Watcom 10.5 /4r /s /or /bt=dos. Direct EBP parameters
+still fail with E1122. The remaining entry lookup must produce the sign
+extension from AX into EBP and the indexed word load back into EBP.
 
 ### PCX planar palette flush
 

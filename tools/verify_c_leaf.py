@@ -5870,6 +5870,122 @@ LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
 ), masked_wall_scale_records))
 
 
+LEAVES.update({
+    'masked_wall_service_sector_scale_': (0x727b3, 5),
+    'masked_wall_service_sector_sum_': (0x727c0, 2),
+    'masked_wall_service_sector_base_': (0x727c2, 8),
+    'masked_wall_service_wall_scale_': (0x727ca, 3),
+    'masked_wall_service_address_finish_': (0x727cd, 8),
+    'masked_wall_service_upper_front_regs_': (0x7281b, 4),
+    'masked_wall_service_upper_front_buffer_': (0x7281f, 5),
+    'masked_wall_service_upper_front_call_': (0x72824, 5),
+    'masked_wall_service_upper_back_': (0x72829, 18),
+    'masked_wall_service_lower_front_mode_': (0x7286c, 5),
+    'masked_wall_service_lower_front_regs_': (0x72875, 7),
+    'masked_wall_service_lower_front_call_': (0x7287c, 5),
+    'masked_wall_service_lower_back_regs_': (0x72881, 16),
+    'masked_wall_service_lower_back_call_': (0x72891, 5),
+    'masked_wall_service_prepwall_': (0x728c2, 9),
+    'masked_wall_service_intersection_offsets_': (0x72aa9, 10),
+    'masked_wall_service_allocate_frame_': (0x72799, 3),
+    'masked_wall_service_start_occlusion_': (0x72a47, 10),
+    'masked_wall_service_advance_slot_': (0x72be1, 4),
+    'masked_wall_service_check_slot_': (0x72be5, 11),
+    'masked_wall_service_release_frame_': (0x72cc2, 3),
+})
+LEAF_CODE_SLICES.update({
+    'masked_wall_service_sector_scale_': ('portal_addresses_', 1, 6, 29),
+    'masked_wall_service_sector_sum_': ('portal_addresses_', 6, 8, 29),
+    'masked_wall_service_sector_base_': ('portal_addresses_', 11, 19, 29),
+    'masked_wall_service_wall_scale_': ('portal_addresses_', 8, 11, 29),
+    'masked_wall_service_address_finish_': ('portal_addresses_', 19, 27, 29),
+    'masked_wall_service_upper_front_regs_': ('project_front_upper_', 9, 13, 23),
+    'masked_wall_service_upper_front_buffer_': ('project_front_upper_', 4, 9, 23),
+    'masked_wall_service_upper_front_call_': ('project_front_upper_', 13, 18, 23),
+    'masked_wall_service_upper_back_': ('project_back_upper_', 4, 22, 27),
+    'masked_wall_service_lower_front_mode_': ('project_front_lower_', 4, 9, 18),
+    'masked_wall_service_lower_front_regs_': ('project_front_lower_', 9, 16, 18),
+    'masked_wall_service_lower_front_call_': ('project_front_upper_', 13, 18, 23),
+    'masked_wall_service_lower_back_regs_': ('project_back_lower_', 4, 20, 22),
+    'masked_wall_service_lower_back_call_': ('project_back_upper_', 17, 22, 27),
+    'masked_wall_service_prepwall_': ('portal_prep_', 4, 13, 18),
+    'masked_wall_service_intersection_offsets_': ('interval_offsets_', 2, 12, 15),
+    'masked_wall_service_allocate_frame_': ('run_occlusion_', 2, 5, 42),
+    'masked_wall_service_start_occlusion_': ('run_occlusion_', 7, 17, 42),
+    'masked_wall_service_advance_slot_': ('run_occlusion_', 30, 34, 42),
+    'masked_wall_service_check_slot_': ('run_occlusion_', 17, 28, 42),
+    'masked_wall_service_release_frame_': ('run_occlusion_', 36, 39, 42),
+})
+DATA_OFFSETS.update({
+    '_walls': 0x2310a0,
+    '_occluder_count': 0x140b1,
+    '_upper_sample': 0x1a3e60,
+    '_lower_sample': 0x19f360,
+})
+FUNCTION_ADDRESSES['prepwall_'] = 0x4751e
+LEAF_CONTEXT_SHA256.update({
+    'portal_prep_': '4bb08574f783bc6f3d712b9d19e5e84ac69be297f01e7ae65d488e4b56eefc6a',
+    'project_front_upper_': '931e8f4b44e69af6d5c37ee87a9dc5cc7977ed1e55b6a07be66a197667c92fbc',
+    'project_back_upper_': '0fe1df487d4b4eb57ee88bfa7a4b3d0abf089c4af8a128cd44d8630eecd13107',
+    'project_front_lower_': '19b2aa94c3145831dc0af9793a51621f9283adbd7057a88cf66127b85c3ccfcf',
+    'project_back_lower_': '9a4bd4205e1d6bbb46f7b6d7198fa17cde93c32443b4bc37a2933febde390a3c',
+    'portal_addresses_': '2743559aa4044c94fdf674e31c27c96927138271bf3dd7f9c1ef684fe2834019',
+    'interval_offsets_': 'f6da87d4d9db5996521d3370bf8dc15e7931cc5f7050a20b03157fdc1104cb14',
+    'run_occlusion_': '8e9b8777c0941e9cc1aae4ce67d5260a677d23ff6c1bb82cce1f075261025f63',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'portal_prep_': {
+        0x9: ('prepwall_', True, 0),
+    },
+    'project_front_upper_': {
+        0x5: ('_upper_clip', False, 0),
+        0xe: ('wallmost_', True, 0),
+    },
+    'project_back_upper_': {
+        0x5: ('_upper_sample', False, 0),
+        0x12: ('wallmost_', True, 0),
+    },
+    'project_front_lower_': {
+        0xa: ('_lower_clip', False, 0),
+    },
+    'project_back_lower_': {
+        0xa: ('_lower_sample', False, 0),
+    },
+    'portal_addresses_': {
+        0xc: ('_sectors', False, 0),
+        0x17: ('_walls', False, 0),
+    },
+    'run_occlusion_': {
+        0x8: ('_occluder_count', False, 0),
+    },
+})
+masked_wall_service_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 9, 4, 9, True, [1, 2], [2, 1], 0, 'prepwall_'],
+        [1, 23, 4, 9, False, [1, 2], [2, 2], 0, '_upper_clip'],
+        [1, 32, 4, 9, True, [1, 2], [2, 3], 0, 'wallmost_'],
+        [1, 46, 4, 9, False, [1, 2], [2, 4], 0, '_upper_sample'],
+        [1, 59, 4, 9, True, [1, 2], [2, 3], 0, 'wallmost_'],
+        [1, 78, 4, 9, False, [1, 2], [2, 5], 0, '_lower_clip'],
+        [1, 96, 4, 9, False, [1, 2], [2, 6], 0, '_lower_sample'],
+        [1, 120, 4, 9, False, [1, 2], [2, 7], 0, '_sectors'],
+        [1, 131, 4, 9, False, [1, 2], [2, 8], 0, '_walls'],
+        [1, 160, 4, 9, False, [1, 2], [2, 9], 0, '_occluder_count'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'portal_prep_',
+    'project_front_upper_',
+    'project_back_upper_',
+    'project_front_lower_',
+    'project_back_lower_',
+    'portal_addresses_',
+    'interval_offsets_',
+    'run_occlusion_',
+), masked_wall_service_records))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

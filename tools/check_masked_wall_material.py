@@ -459,6 +459,102 @@ def check_visibility(memory, base, factor):
         raise AssertionError('Wrong visibility byte or coefficient register')
 
 
+def check_portal_calls(memory, front, back, wall, first, last):
+    cpu = Uc(UC_ARCH_X86, UC_MODE_32)
+    cpu.mem_map(0, len(memory))
+    cpu.mem_write(0, memory)
+    mask_slot = 2
+    wall_address = DS + 0x2310a0 + wall * 32
+    for address, value in ((DS + 0x19b6e0 + mask_slot * 2, SCAN),
+                           (DS + 0x1dbde0 + SCAN * 2, front),
+                           (DS + 0x1c2160 + SCAN * 2, wall),
+                           (wall_address + 12, back)):
+        cpu.mem_write(address, struct.pack('<h', value))
+    for sector, pair in zip((front, back), ((-500, 170), (-600, 130))):
+        cpu.mem_write(DS + 0x27c3a0 + sector * 40 + 4, struct.pack('<ii', *pair))
+    for table, value in ((0x1c5160, first), (0x1c3160, last)):
+        cpu.mem_write(DS + table + SCAN * 4, struct.pack('<i', value))
+
+    cpu.reg_write(UC_X86_REG_ESP, STACK)
+    cpu.reg_write(UC_X86_REG_EAX, 0xbeef0000 | mask_slot)
+
+    samples = (7, -32768, -9, 5, 200, 300, 20, 1)
+    bounds = (-6, 48, -18, 0, 0, -1, 330, 16)
+    expected = [
+        (DS + 0x19aa60, SCAN, front, 0), (DS + 0x1a3e60, SCAN, back, 0),
+        (DS + 0x1a63e0, SCAN, front, 1), (DS + 0x19f360, SCAN, back, 1),
+        (SCAN, wall_address),
+    ]
+    calls = []
+    wallmost, prepwall = 0x5e824, 0x4751e
+    cpu.mem_write(wallmost, bytes((0xc3,)))
+    cpu.mem_write(prepwall, bytes((0xc3,)))
+
+    def check_call(emu, address, size, data):
+        eax, edx, ebx, ecx = (emu.reg_read(reg) for reg in (
+            UC_X86_REG_EAX, UC_X86_REG_EDX, UC_X86_REG_EBX, UC_X86_REG_ECX))
+        args = (eax, edx, ebx, ecx) if address == wallmost else (eax, edx)
+        if len(calls) >= len(expected) or args != expected[len(calls)]:
+            raise AssertionError(f'Wrong portal call arguments: {args!r}')
+        if emu.reg_read(UC_X86_REG_ESP) != STACK - 48:
+            raise AssertionError('Portal call used the wrong stack frame')
+        if address == wallmost:
+            values = bounds if len(calls) % 2 == 0 else samples
+            emu.mem_write(eax, struct.pack('<8h', *values))
+        calls.append(address)
+
+    for address in (wallmost, prepwall):
+        cpu.hook_add(UC_HOOK_CODE, check_call, begin=address, end=address)
+    stop = 0x4d2cb
+    cpu.emu_start(0x4d193, stop, count=240)
+    if calls != [wallmost] * 4 + [prepwall]:
+        raise AssertionError(f'Wrong portal call sequence: {calls!r}')
+    regs = tuple(cpu.reg_read(reg) for reg in (UC_X86_REG_EIP, UC_X86_REG_ESP, UC_X86_REG_EBP, UC_X86_REG_EDI))
+    if regs != (stop, STACK - 44, SCAN, wall_address):
+        raise AssertionError(f'Wrong portal draw continuation: {regs!r}')
+    for table, merge in ((0x19aa60, max), (0x1a63e0, min)):
+        model = [merge(value, samples[x]) if first <= x <= last else value for x, value in enumerate(bounds)]
+        if cpu.mem_read(DS + table, 16) != struct.pack('<8h', *model):
+            raise AssertionError('Portal clip merge differs after projected samples')
+
+
+def check_occlusion_frame(memory, initializing, value):
+    cpu = material_cpu(memory)
+    scan = 63
+    guards = bytes(range(16)) + bytes((0x5a,))
+    cpu.mem_write(STACK, guards[:16])
+    cpu.mem_write(STACK + 20, guards[16:])
+    cpu.mem_write(STACK + 16, struct.pack('<I', 0xaabbccdd if initializing else value))
+    cpu.mem_write(DS + 0x140b1, struct.pack('<I', value if initializing else 0x77665544))
+    cpu.reg_write(UC_X86_REG_EBP, scan)
+    cpu.reg_write(UC_X86_REG_EBX, 0xaabbccdd)
+    cpu.reg_write(UC_X86_REG_EAX, 0x12345678)
+
+    def stop_at_successor(emu, address, size, data):
+        emu.emu_stop()
+
+    for address in (0x4d456, 0x4d5f6):
+        cpu.hook_add(UC_HOOK_CODE, stop_at_successor, begin=address, end=address)
+    cpu.emu_start(0x4d447 if initializing else 0x4d5e1, 0, count=20)
+    slot = (value - 1) & 0xffffffff
+    expected = (0x4d5f6 if slot & 0x80000000 else 0x4d456, STACK, scan, slot, scan * 4)
+    actual = tuple(cpu.reg_read(reg) for reg in (
+        UC_X86_REG_EIP, UC_X86_REG_ESP, UC_X86_REG_EBP, UC_X86_REG_EAX, UC_X86_REG_EBX))
+    if actual != expected:
+        raise AssertionError(f'Wrong occlusion loop branch or registers: {actual!r}')
+    if cpu.mem_read(STACK, 21) != guards[:16] + struct.pack('<I', slot) + guards[16:]:
+        raise AssertionError('Wrong occluder slot or overwritten frame guard')
+
+
+def check_frame_release(memory):
+    cpu = material_cpu(memory)
+    stop = 0x4abbe
+    cpu.emu_start(0x4d6c2, stop, count=4)
+    if (cpu.reg_read(UC_X86_REG_EIP), cpu.reg_read(UC_X86_REG_ESP)) != (stop, STACK + 20):
+        raise AssertionError('Masked-wall frame releases the wrong stack space')
+
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--exe', type=Path, required=True)
@@ -521,14 +617,24 @@ def main():
     visibility_cases = ((-20, 0), (-2147483648, 1), (2147483647, 255), (-151, 240), (17, 241))
     for case in visibility_cases:
         check_visibility(memory, *case)
+    portal_call_cases = ((7, 11, 13, 0, 7), (11, 7, 23, 2, 5), (3, 0, 1, 4, 3), (0, 4, 0, 2, 2))
+    for case in portal_call_cases:
+        check_portal_calls(memory, *case)
+    occlusion_frame_cases = [(initializing, value) for initializing in (False, True)
+                             for value in (0, 1, 2, 0x80000000, 0x80000001)]
+    for case in occlusion_frame_cases:
+        check_occlusion_frame(memory, *case)
+    check_frame_release(memory)
     result = {'status': 'PASS',
               'cases': len(CASES) + len(depth_cases) + len(picking_cases) + len(occlusion_cases) + len(overlap_cases) + len(intersection_cases) + len(clip_cases)
-                       + len(portal_setup_cases) + len(portal_loop_cases) + len(raster_cases) + len(scale_cases) + len(visibility_cases),
+                       + len(portal_setup_cases) + len(portal_loop_cases) + len(raster_cases) + len(scale_cases) + len(visibility_cases)
+                       + len(portal_call_cases) + len(occlusion_frame_cases) + 1,
               'material': len(CASES), 'depth': len(depth_cases), 'picking': len(picking_cases),
               'occlusion': len(occlusion_cases), 'overlap': len(overlap_cases),
               'intersection': len(intersection_cases), 'clip_setup': len(clip_cases), 'portal_setup': len(portal_setup_cases),
               'portal_loops': len(portal_loop_cases), 'raster': len(raster_cases),
-              'scale': len(scale_cases), 'visibility': len(visibility_cases)}
+              'scale': len(scale_cases), 'visibility': len(visibility_cases),
+              'portal_calls': len(portal_call_cases), 'occlusion_frame': len(occlusion_frame_cases) + 1}
     args.output.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(result))
 
