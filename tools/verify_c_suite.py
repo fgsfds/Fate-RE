@@ -981,6 +981,14 @@ OBJECT_NAMES['masked_wall_picking_checks_'] = 'mwpick'
 OBJECT_NAMES.update({'masked_wall_upper_merge_': 'mwupper', 'masked_wall_lower_merge_': 'mwlower'})
 OBJECT_NAMES.update(dict.fromkeys(('masked_wall_overlap_left_', 'masked_wall_overlap_right_'), 'mwover'))
 OBJECT_NAMES.update(dict.fromkeys(('masked_wall_intersection_left_', 'masked_wall_intersection_right_'), 'mwends'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'masked_wall_clip_kind_',
+    'masked_wall_clip_left_coverage_',
+    'masked_wall_clip_right_coverage_',
+    'masked_wall_clip_clear_setup_',
+    'masked_wall_clip_upper_delta_',
+    'masked_wall_clip_lower_delta_',
+), 'mwclip'))
 OBJECT_NAMES['drawmasks_projection_'] = 'drawproj'
 OBJECT_NAMES['level_encounter_exit_'] = 'encexit'
 OBJECT_NAMES.update(dict.fromkeys(('encounter_entry_save_', 'encounter_initialize_',

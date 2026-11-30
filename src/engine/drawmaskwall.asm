@@ -265,7 +265,8 @@ section .occlusion_intersection_select align=1 vstart=0x4d4c1 follows=.occlusion
 
 .branch_336:
     mov edx, dword [esp + 0x10]
-    mov dl, byte [edx + engine_1db5e0]
+
+section .occlusion_type_dispatch align=1 vstart=0x4d4d3 follows=.occlusion_intersection_select
     mov edi, ecx
     cmp dl, 1
     jb short .branch_367
@@ -285,20 +286,15 @@ section .occlusion_intersection_select align=1 vstart=0x4d4c1 follows=.occlusion
     jg near .branch_44e
     mov edx, ebp
     shl edx, 2
-    cmp eax, dword [edx + xb1]
+.branch_390 equ 0x4d523
+; C supplies the bounds comparisons and prepares the fill registers.
+section .occlusion_left_coverage_exit align=1 vstart=0x4d515 follows=.occlusion_type_dispatch
     jne short .branch_390
-    cmp ecx, dword [edx + xb2]
+
+section .occlusion_right_coverage_exit align=1 vstart=0x4d51d follows=.occlusion_left_coverage_exit
     je near .branch_52f
 
-.branch_390:
-    mov ecx, edi
-    sub ecx, eax
-    mov edi, dwall
-    add ecx, ecx
-    add eax, eax
-    add ecx, 2
-    add edi, eax
-    xor eax, eax
+section .occlusion_fill align=1 vstart=0x4d537 follows=.occlusion_right_coverage_exit
     cmp ecx, 4
     jae short .branch_3b6
     test cl, 1
@@ -339,24 +335,23 @@ section .occlusion_intersection_select align=1 vstart=0x4d4c1 follows=.occlusion
 .branch_3e1:
     jmp near .branch_44e
 
-.branch_3e6:
-    movsx ecx, word [ecx + engine_1da560]
-    sub ecx, dword [esi + xb1]
+.branch_3e6 equ 0x4d579
+; C computes the signed profile deltas for both merge loops.
+section .occlusion_upper_merge_jump align=1 vstart=0x4d586 follows=.occlusion_fill
     jmp short .branch_415
 
 .branch_415 equ 0x4d5a8
 ; The upper merge loop is supplied by C.
-section .occlusion_lower_entry align=1 vstart=0x4d5ac follows=.occlusion_intersection_select
+section .occlusion_lower_entry align=1 vstart=0x4d5ac follows=.occlusion_upper_merge_jump
     jmp short .branch_44e
 
-.branch_41b:
-    movsx ecx, word [ecx + engine_1da560]
-    sub ecx, dword [esi + xb1]
+.branch_41b equ 0x4d5ae
+section .occlusion_lower_merge_jump align=1 vstart=0x4d5bb follows=.occlusion_lower_entry
     jmp short .branch_44a
 
 .branch_44a equ 0x4d5dd
 ; The lower merge loop falls through directly to the common advance.
-section .occlusion_advance align=1 vstart=0x4d5e1 follows=.occlusion_lower_entry
+section .occlusion_advance align=1 vstart=0x4d5e1 follows=.occlusion_lower_merge_jump
 .branch_44e:
     dec dword [esp + 0x10]
 

@@ -241,6 +241,54 @@ def check_intersection(memory, left, right, other_left, other_right):
         raise AssertionError(f'Wrong intersection endpoints or live registers: {registers!r}')
 
 
+def check_clip_setup(memory, kind, left, right, scan_left, scan_right, other_left, origin):
+    cpu = Uc(UC_ARCH_X86, UC_MODE_32)
+    cpu.mem_map(0, len(memory))
+    cpu.mem_write(0, memory)
+    slot, other = 0x104, 11
+    cpu.mem_write(STACK + 0x10, struct.pack('<I', slot))
+    cpu.mem_write(DS + 0x1db5e0 + slot, bytes((kind,)))
+    cpu.mem_write(DS + 0x1da560 + 2 * slot, struct.pack('<h', origin))
+    for offset, value in ((0x1c5160 + 4 * SCAN, scan_left), (0x1c3160 + 4 * SCAN, scan_right),
+                          (0x1c5160 + 4 * other, other_left)):
+        cpu.mem_write(DS + offset, struct.pack('<i', value))
+    for register, value in ((UC_X86_REG_ESP, STACK), (UC_X86_REG_EBP, SCAN),
+                            (UC_X86_REG_EAX, left & 0xffffffff), (UC_X86_REG_ECX, right & 0xffffffff),
+                            (UC_X86_REG_EBX, 0x88776655), (UC_X86_REG_ESI, other),
+                            (UC_X86_REG_EDI, 0x44332211)):
+        cpu.reg_write(register, value)
+    # Stop before the original fill, merge loop or next renderer phase.
+    def stop_before_next_phase(emu, address, size, data):
+        emu.emu_stop()
+
+    for stop in (0x4d537, 0x4d5a8, 0x4d5dd, 0x4d5e1, 0x4d6c2):
+        cpu.hook_add(UC_HOOK_CODE, stop_before_next_phase, begin=stop, end=stop)
+    cpu.emu_start(0x4d4c9, 0, count=60)
+
+    eax, ecx, edx, esi, edi = left, right, (slot & ~255) | kind, other, right
+    if kind:
+        esi, ecx = other * 4, slot * 2
+        stop = 0x4d5e1
+        if kind in (1, 2):
+            ecx = origin - other_left
+            stop = 0x4d5a8 if kind == 1 else 0x4d5dd
+    elif left > right:
+        stop = 0x4d5e1
+    else:
+        edx = SCAN * 4
+        if (left, right) == (scan_left, scan_right):
+            stop = 0x4d6c2
+        else:
+            stop = 0x4d537
+            eax, ecx, edi = 0, 2 * (right - left + 1), DS + 0x1a63e0 + 2 * left
+    registers = tuple(cpu.reg_read(reg) for reg in (
+        UC_X86_REG_EIP, UC_X86_REG_ESP, UC_X86_REG_EBP, UC_X86_REG_EBX,
+        UC_X86_REG_EAX, UC_X86_REG_ECX, UC_X86_REG_EDX, UC_X86_REG_ESI, UC_X86_REG_EDI))
+    expected = (stop, STACK, SCAN, 0x88776655, eax, ecx, edx, esi, edi)
+    if registers != tuple(value & 0xffffffff for value in expected):
+        raise AssertionError(f'Wrong clipping setup for kind {kind}: {registers!r}')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--exe', type=Path, required=True)
@@ -275,11 +323,18 @@ def main():
                           (-2147483648, -1, -2, 2147483647))
     for case in intersection_cases:
         check_intersection(memory, *case)
+    clip_cases = ((0, 8, 9, 8, 9, 4, 0), (0, 9, 9, 8, 9, 4, 0),
+                  (0, 8, 9, 8, 11, 4, 0), (0, 9, 8, 8, 11, 4, 0),
+                  (1, 8, 12, 6, 15, 9, -32768), (1, 8, 12, 6, 15, -7, 32767),
+                  (2, 8, 12, 6, 15, 9, 3), (2, 8, 12, 6, 15, -6, 7),
+                  (3, 8, 12, 6, 15, 9, 11), (255, 8, 12, 6, 15, 9, 11))
+    for case in clip_cases:
+        check_clip_setup(memory, *case)
     result = {'status': 'PASS',
-              'cases': len(CASES) + len(depth_cases) + len(picking_cases) + len(occlusion_cases) + len(overlap_cases) + len(intersection_cases),
+              'cases': len(CASES) + len(depth_cases) + len(picking_cases) + len(occlusion_cases) + len(overlap_cases) + len(intersection_cases) + len(clip_cases),
               'material': len(CASES), 'depth': len(depth_cases), 'picking': len(picking_cases),
               'occlusion': len(occlusion_cases), 'overlap': len(overlap_cases),
-              'intersection': len(intersection_cases)}
+              'intersection': len(intersection_cases), 'clip_setup': len(clip_cases)}
     args.output.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(result))
 

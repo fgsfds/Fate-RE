@@ -5522,6 +5522,51 @@ intersection_records = {
 }
 LEAF_CONTEXT_RECORDS.update(dict.fromkeys(('intersection_left_', 'intersection_right_'), intersection_records))
 
+LEAVES.update({
+    'masked_wall_clip_kind_': (0x72acd, 6),
+    'masked_wall_clip_left_coverage_': (0x72b0f, 6),
+    'masked_wall_clip_right_coverage_': (0x72b17, 6),
+    'masked_wall_clip_clear_setup_': (0x72b23, 20),
+    'masked_wall_clip_upper_delta_': (0x72b79, 13),
+    'masked_wall_clip_lower_delta_': (0x72bae, 13),
+})
+LEAF_CODE_SLICES.update({
+    'masked_wall_clip_kind_': ('clip_kind_', 0, 6, 7),
+    'masked_wall_clip_left_coverage_': ('covers_scan_', 0, 6, 25),
+    'masked_wall_clip_right_coverage_': ('covers_scan_', 8, 14, 25),
+    'masked_wall_clip_clear_setup_': ('clip_clear_setup_', 1, 21, 23),
+    'masked_wall_clip_upper_delta_': ('clip_profile_delta_', 0, 13, 14),
+    'masked_wall_clip_lower_delta_': ('clip_profile_delta_', 0, 13, 14),
+})
+DATA_OFFSETS.update({'_occluder_kind': 0x1db5e0, '_profile_offset': 0x1da560})
+LEAF_CONTEXT_SHA256.update({
+    'clip_kind_': '050ac3936994044bacf96b30ab2492e7d5eb7f25cd453cab3c703a3dcd7f695b',
+    'covers_scan_': '87f3482711931bc850a7cf0c7c14c95f6ea22350eb5f3833f3a30749c594e7a3',
+    'clip_clear_setup_': '80c66792ee68a453ff2cff602dbed61e949056265b77e2d789e2540eac246768',
+    'clip_profile_delta_': '4e1a504815baa42c1461e1b7b586a6497ad216969f24ba49d1d7bcae7ffe25b5',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'clip_kind_': {2: ('_occluder_kind', False, 0)},
+    'covers_scan_': {2: ('_left_bound', False, 0), 10: ('_right_bound', False, 0)},
+    'clip_clear_setup_': {6: ('_lower_bound', False, 0)},
+    'clip_profile_delta_': {3: ('_profile_offset', False, 0), 9: ('_left_bound', False, 0)},
+})
+masked_wall_clip_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 2, 4, 9, False, [1, 2], [2, 1], 0, '_occluder_kind'],
+        [1, 9, 4, 9, False, [1, 2], [2, 2], 0, '_left_bound'],
+        [1, 17, 4, 9, False, [1, 2], [2, 3], 0, '_right_bound'],
+        [1, 38, 4, 9, False, [1, 2], [2, 4], 0, '_lower_bound'],
+        [1, 58, 4, 9, False, [1, 2], [2, 5], 0, '_profile_offset'],
+        [1, 64, 4, 9, False, [1, 2], [2, 2], 0, '_left_bound'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'clip_kind_', 'covers_scan_', 'clip_clear_setup_', 'clip_profile_delta_',
+), masked_wall_clip_records))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
