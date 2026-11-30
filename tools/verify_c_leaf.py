@@ -11294,6 +11294,65 @@ DATA_OFFSETS['_masked_y_shift'] = 0x289146
 FUNCTION_ADDRESSES['setupmvlineasm_'] = 0x742f0
 
 
+LEAVES.update({
+    'maskwallscan_seed_first_column_': (0x6e979, 12),
+    'maskwallscan_compare_viewport_clip_rows_': (0x6e985, 26),
+    'maskwallscan_test_last_column_': (0x6e9a1, 4),
+    'maskwallscan_advance_clipped_column_': (0x6e9a7, 8),
+    'maskwallscan_locate_planar_column_': (0x6e9ba, 19),
+    'maskwallscan_publish_column_destination_': (0x6e9cd, 6),
+    'maskwallscan_locate_linear_column_': (0x6e9d8, 18),
+})
+LEAF_CODE_SLICES.update({
+    'maskwallscan_seed_first_column_': ('trim_wall_start_column_scan_', 7, 19, 25),
+    'maskwallscan_compare_viewport_clip_rows_': ('trim_wall_column_is_open_', 7, 33, 47),
+    'maskwallscan_test_last_column_': ('trim_wall_passed_last_column_', 6, 10, 23),
+    'maskwallscan_advance_clipped_column_': ('trim_wall_advance_column_', 6, 14, 19),
+    'maskwallscan_locate_planar_column_': ('trim_wall_locate_planar_column_', 7, 26, 34),
+    'maskwallscan_publish_column_destination_': ('trim_wall_store_column_destination_', 6, 12, 17),
+    'maskwallscan_locate_linear_column_': ('trim_wall_locate_linear_column_', 8, 26, 33),
+})
+LEAF_CONTEXT_SHA256.update({
+    'trim_wall_start_column_scan_': '10daf7fe1675e967754c1a64ad0ce072f75640eec98fafcc06de3829c12ddc61',
+    'trim_wall_column_is_open_': '4e328bb8b70f3bd7041d9c74a649278a8ee1c2e1ae17295bc47eb50e1a94ddf9',
+    'trim_wall_passed_last_column_': '07e2719847fc34451f1bb913787720af7b96fbffe62cf5c5cdd32b7e5c45e8c0',
+    'trim_wall_advance_column_': '8e420a77fe3a1ff59bf2fe931cfe0bd32e13cbf19376bb2125fdfd167254d4b5',
+    'trim_wall_locate_planar_column_': '3c9f497f7f7648f4ec20e5118366b29fed2bee4d9c29077b941fba9cb9d7119d',
+    'trim_wall_locate_linear_column_': 'e03b98c183c32bccd9b8b624afee7e0feb06e862909696479e3dd95aa40a4c72',
+    'trim_wall_store_column_destination_': '6a1d1fc4d0419bb18961a67456295406b959a281490b5db9b45844cd1679a2be',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'trim_wall_column_is_open_': {13: ('_windowx1', False, 0), 21: ('_startumost', False, 0), 29: ('_startdmost', False, 0)},
+    'trim_wall_locate_planar_column_': {13: ('_viewoffset', False, 0), 19: ('_chainplace', False, 0)},
+    'trim_wall_locate_linear_column_': {14: ('_frameplace', False, 0), 20: ('_viewoffset', False, 0)},
+})
+maskwallscan_trim_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 38, 4, 9, False, [1, 2], [2, 1], 0, '_windowx1'],
+        [1, 46, 4, 9, False, [1, 2], [2, 2], 0, '_startumost'],
+        [1, 54, 4, 9, False, [1, 2], [2, 3], 0, '_startdmost'],
+        [1, 127, 4, 9, False, [1, 2], [2, 4], 0, '_viewoffset'],
+        [1, 133, 4, 9, False, [1, 2], [2, 5], 0, '_chainplace'],
+        [1, 162, 4, 9, False, [1, 2], [2, 6], 0, '_frameplace'],
+        [1, 168, 4, 9, False, [1, 2], [2, 4], 0, '_viewoffset'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'trim_wall_start_column_scan_',
+    'trim_wall_column_is_open_',
+    'trim_wall_passed_last_column_',
+    'trim_wall_advance_column_',
+    'trim_wall_locate_planar_column_',
+    'trim_wall_locate_linear_column_',
+    'trim_wall_store_column_destination_',
+), maskwallscan_trim_records))
+
+# The same planar-mode check selects the framebuffer address.
+LEAVES['maskwallscan_check_planar_destination_'] = (0x6e9b1, 7)
+LEAF_CODE_SLICES['maskwallscan_check_planar_destination_'] = ('planar_columns_', 0, 7, 16)
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

@@ -212,3 +212,4 @@ check_drawsprite_floor_occ --exe {exe} --output {build}/drawsprite-floor-occlusi
 check_drawsprite_floor_material --exe {exe} --output {build}/drawsprite-floor-material-behavior.json | spfmat spwpick
 check_maskwallscan_entry --exe {exe} --output {build}/maskwallscan-entry-behavior.json | mwentry spdsp spfmat
 check_maskwallscan_setup --exe {exe} --output {build}/maskwallscan-setup-behavior.json | mwsetup
+check_maskwallscan_trim --exe {exe} --output {build}/maskwallscan-trim-behavior.json | mwsetup mwtrim

@@ -414,7 +414,13 @@ MASKWALLSCAN_PARTS = (
     ('maskwallscan_planar_vga_output', 0x492ba, 14),
     ('maskwallscan_texture_width_branch', 0x4930b, 2),
     ('maskwallscan_texture_height_branch', 0x49342, 2),
-    ('maskwallscan_body', 0x49379, 2648),
+    ('maskwallscan_open_column_branch', 0x4939f, 2),
+    ('maskwallscan_all_columns_clipped_branch', 0x493a5, 2),
+    ('maskwallscan_advance_clipped_column_branch', 0x493af, 2),
+    ('maskwallscan_linear_destination_branch', 0x493b8, 2),
+    ('maskwallscan_column_scan_continuation', 0x493d3, 5),
+    ('maskwallscan_publish_linear_destination_branch', 0x493ea, 2),
+    ('maskwallscan_body', 0x493ec, 2533),
 )
 MASKWALLSCAN_POINTERS = {
     0x017: 0x309144, 0x01f: 0x272020, 0x027: 0x274020, 0x031: 0x309144,

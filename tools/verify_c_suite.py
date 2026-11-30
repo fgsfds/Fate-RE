@@ -2024,6 +2024,16 @@ OBJECT_NAMES.update(dict.fromkeys((
     'maskwallscan_prepare_texture_row_shift_',
     'maskwallscan_configure_masked_rasterizer_',
 ), 'mwsetup'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'maskwallscan_seed_first_column_',
+    'maskwallscan_compare_viewport_clip_rows_',
+    'maskwallscan_test_last_column_',
+    'maskwallscan_advance_clipped_column_',
+    'maskwallscan_locate_planar_column_',
+    'maskwallscan_publish_column_destination_',
+    'maskwallscan_locate_linear_column_',
+), 'mwtrim'))
+OBJECT_NAMES['maskwallscan_check_planar_destination_'] = 'mwsetup'
 OBJECT_NAMES['drawsprite_floor_occ_reused_wall_rows_load_mode_index_'] = 'spwrows'
 OBJECT_NAMES['drawsprite_floor_occ_reused_wall_rows_scale_mode_index_'] = 'spwrows'
 OBJECT_NAMES['drawsprite_floor_occ_reused_wall_rows_reused_mode_is_upper_'] = 'spdsp'

@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 1066,
-  "unique_code_bytes": 201204,
-  "le_pointers": 10571,
+  "routines": 1072,
+  "unique_code_bytes": 201104,
+  "le_pointers": 10563,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -12250,16 +12250,88 @@
       "le_pointers": 0
     },
     {
+      "symbol": "maskwallscan_open_column_branch",
+      "source": "src/engine/maskwallscan.asm",
+      "binary": "maskwallscan.bin",
+      "sha256": "b7f2c3b273208bbe6de00dd107b7861ae1590ce7388b17e23d4a4c64e5380881",
+      "bytes": 2,
+      "raw_offset": "0x6e99f",
+      "loaded_address": "0x4939f",
+      "public_entry": "0x4939f",
+      "binary_offset": 45,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "maskwallscan_all_columns_clipped_branch",
+      "source": "src/engine/maskwallscan.asm",
+      "binary": "maskwallscan.bin",
+      "sha256": "9d5244c50ced231a7bb23d76593f0bce8f8d3ff803dfe514176002739b6f75c1",
+      "bytes": 2,
+      "raw_offset": "0x6e9a5",
+      "loaded_address": "0x493a5",
+      "public_entry": "0x493a5",
+      "binary_offset": 47,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "maskwallscan_advance_clipped_column_branch",
+      "source": "src/engine/maskwallscan.asm",
+      "binary": "maskwallscan.bin",
+      "sha256": "69beb1fce13a494da830ce63dbfe825e9c9de1a3084114cce253c90ec27723b0",
+      "bytes": 2,
+      "raw_offset": "0x6e9af",
+      "loaded_address": "0x493af",
+      "public_entry": "0x493af",
+      "binary_offset": 49,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "maskwallscan_linear_destination_branch",
+      "source": "src/engine/maskwallscan.asm",
+      "binary": "maskwallscan.bin",
+      "sha256": "c1532109d08ae11ad5dc89639f3b222118e429f6fdb80fd6cc91c6c06a41b941",
+      "bytes": 2,
+      "raw_offset": "0x6e9b8",
+      "loaded_address": "0x493b8",
+      "public_entry": "0x493b8",
+      "binary_offset": 51,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "maskwallscan_column_scan_continuation",
+      "source": "src/engine/maskwallscan.asm",
+      "binary": "maskwallscan.bin",
+      "sha256": "7ab6c1804fc644e8676b146cf576530dfbda61b81c0dfd8ca56edd53900755d8",
+      "bytes": 5,
+      "raw_offset": "0x6e9d3",
+      "loaded_address": "0x493d3",
+      "public_entry": "0x493d3",
+      "binary_offset": 53,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "maskwallscan_publish_linear_destination_branch",
+      "source": "src/engine/maskwallscan.asm",
+      "binary": "maskwallscan.bin",
+      "sha256": "b6441874973a822726a521136a27cbb81964bb81a5a754bf4534cdd4ed7383f8",
+      "bytes": 2,
+      "raw_offset": "0x6e9ea",
+      "loaded_address": "0x493ea",
+      "public_entry": "0x493ea",
+      "binary_offset": 58,
+      "le_pointers": 0
+    },
+    {
       "symbol": "maskwallscan_body",
       "source": "src/engine/maskwallscan.asm",
       "binary": "maskwallscan.bin",
-      "sha256": "9dd5e08c04b0fc3b56d852905ebcdf5682ec9fddd3bb8aa61586cdfa16d04a2a",
-      "bytes": 2648,
-      "raw_offset": "0x6e979",
-      "loaded_address": "0x49379",
-      "public_entry": "0x49379",
-      "binary_offset": 45,
-      "le_pointers": 163
+      "sha256": "38fbde82e5de25fc4b5e6c3a0c28ec87ae500910665578caf8d3e0a9d507a5c3",
+      "bytes": 2533,
+      "raw_offset": "0x6e9ec",
+      "loaded_address": "0x493ec",
+      "public_entry": "0x493ec",
+      "binary_offset": 60,
+      "le_pointers": 155
     },
     {
       "symbol": "wallscan_",

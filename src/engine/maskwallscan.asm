@@ -111,45 +111,34 @@ section .texture_width_branch align=1 vstart=0x4930b follows=.planar_vga_output
 section .texture_height_branch align=1 vstart=0x49342 follows=.texture_width_branch
     je short prepare_masked_raster
 
-section .maskwallscan_body align=1 vstart=0x49379 follows=.texture_height_branch
+; Remaining viewport trim operations at their original virtual addresses.
+check_clipped_column equ 0x49385
+locate_column_destination equ 0x493b1
+publish_column_destination equ 0x493cd
+locate_linear_destination equ 0x493d8
+resume_column_draw equ 0x4958c
+begin_viewport_trim equ 0x49379
+
+section .open_column_branch align=1 vstart=0x4939f follows=.texture_height_branch
+    jle short locate_column_destination
+
+section .all_columns_clipped_branch align=1 vstart=0x493a5 follows=.open_column_branch
+    jl short locate_column_destination
+
+section .advance_clipped_column_branch align=1 vstart=0x493af follows=.all_columns_clipped_branch
+    jmp short check_clipped_column
+
+section .linear_destination_branch align=1 vstart=0x493b8 follows=.advance_clipped_column_branch
+    je short locate_linear_destination
+
+section .column_scan_continuation align=1 vstart=0x493d3 follows=.linear_destination_branch
+    jmp near resume_column_draw
+
+section .publish_linear_destination_branch align=1 vstart=0x493ea follows=.column_scan_continuation
+    jmp short publish_column_destination
+
+section .maskwallscan_body align=1 vstart=0x493ec follows=.publish_linear_destination_branch
 maskwallscan_body:
-.branch_1e9:
-    mov eax, dword [esp + 0x20]
-    mov ebx, dword [esp + 0x28]
-    mov dword [esp + 0x50], eax
-
-.branch_1f5:
-    mov eax, dword [esp + 0x50]
-    add eax, dword [windowx1]
-    mov dx, word [nosplit eax*2 + startumost]
-    cmp dx, word [nosplit eax*2 + startdmost]
-    jle short .branch_221
-    cmp ebx, dword [esp + 0x50]
-    jl short .branch_221
-    mov eax, dword [esp + 0x44]
-    add dword [esp + 0x50], eax
-    jmp short .branch_1f5
-
-.branch_221:
-    cmp byte [chainstat], 0
-    je short .branch_248
-    mov eax, dword [esp + 0x50]
-    add eax, dword [viewoffset]
-    mov edx, dword [chainplace]
-    sar eax, 2
-
-.branch_23d:
-    add edx, eax
-    mov dword [esp + 0x48], edx
-    jmp near .branch_3fc
-
-.branch_248:
-    mov eax, dword [esp + 0x50]
-    mov ecx, dword [frameplace]
-    mov edx, dword [viewoffset]
-    add eax, ecx
-    jmp short .branch_23d
-
 .branch_25c:
     mov edx, dword [windowx1]
     mov ecx, dword [esp + 0x3c]
@@ -958,5 +947,5 @@ maskwallscan_body:
     jne near wallscan_timer_tail
     mov al, byte [esp + 0x58]
     cmp al, byte [esp + 0x5c]
-    jne near .branch_1e9
+    jne near begin_viewport_trim
     jmp near wallscan_timer_tail

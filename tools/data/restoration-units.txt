@@ -662,3 +662,4 @@ engine/drawsprite_floor_occ spfoccl
 engine/drawsprite_floor_material spfmat
 engine/maskwallscan_entry mwentry
 engine/maskwallscan_setup mwsetup
+engine/maskwallscan_trim mwtrim
