@@ -749,3 +749,4 @@ engine/automap_raster maprast
 engine/automap_sprites mapspr
 engine/automap_corners mapcorn
 engine/automap_sprite_material mapspmat
+engine/automap_sprite_raster mapsrast
