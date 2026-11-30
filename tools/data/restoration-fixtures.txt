@@ -242,3 +242,5 @@ check_drawalls_wall_portal --exe {exe} --output {build}/drawalls_wall_portal-beh
 check_drawalls_portal_profile --exe {exe} --output {build}/drawalls_portal_profile-behavior.json | bunchpro bunchwal
 check_drawalls_wall_upper --exe {exe} --output {build}/drawalls_wall_upper-behavior.json | bunchupr bunchend bunchpro bunchprt bunchsol bunchtx bunchwal
 check_drawalls_wall_lower_portal --exe {exe} --output {build}/drawalls_wall_lower_portal-behavior.json | bunchlpr bunchend bunchpro bunchprt bunchwal
+check_drawalls_wall_lower --exe {exe} --output {build}/drawalls_wall_lower-behavior.json | bunchlow bunchend bunchlpr bunchpar bunchprt bunchsol bunchtx bunchupr bunchwal
+check_drawalls_wall_one_way --exe {exe} --output {build}/drawalls_wall_one_way-behavior.json | bunchone bunchend bunchlow bunchsol bunchtx bunchwal

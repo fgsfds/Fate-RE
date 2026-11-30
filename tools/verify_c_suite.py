@@ -2916,6 +2916,116 @@ OBJECT_NAMES.update(dict.fromkeys((
     'drawalls_lower_portal_finish_pick_',
 ), 'bunchlpr'))
 OBJECT_NAMES.update(dict.fromkeys((
+    'drawalls_lower_wall_opposite_tile_',
+    'drawalls_lower_wall_opposite_lighting_',
+    'drawalls_lower_wall_own_lighting_',
+    'drawalls_lower_wall_complement_shift_',
+    'drawalls_lower_wall_neighbor_anchor_',
+    'drawalls_lower_wall_own_anchor_',
+    'drawalls_lower_wall_prep_guard_',
+    'drawalls_lower_wall_prep_columns_',
+    'drawalls_lower_wall_push_texture_',
+    'drawalls_lower_wall_draw_edges_',
+    'drawalls_lower_wall_push_depth_',
+    'drawalls_lower_wall_draw_right_',
+    'drawalls_lower_wall_draw_call_',
+    'drawalls_lower_wall_clip_pair_',
+    'drawalls_lower_wall_clip_gate_',
+    'drawalls_lower_wall_clip_edge_',
+    'drawalls_lower_wall_camera_floor_',
+    'drawalls_lower_wall_profile_capacity_',
+    'drawalls_lower_wall_profile_type_',
+), 'bunchlow'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawalls_one_way_wall_active_',
+    'drawalls_one_way_wall_overtile_',
+    'drawalls_one_way_wall_lighting_',
+    'drawalls_one_way_wall_visibility_test_',
+    'drawalls_one_way_wall_visibility_load_',
+    'drawalls_one_way_wall_visibility_factor_',
+    'drawalls_one_way_wall_visibility_store_',
+    'drawalls_one_way_wall_scale_bits_',
+    'drawalls_one_way_wall_scale_inputs_',
+    'drawalls_one_way_wall_scale_and_anchor_',
+    'drawalls_one_way_wall_neighbor_ceiling_anchor_',
+    'drawalls_one_way_wall_vertical_pan_',
+    'drawalls_one_way_wall_record_occluder_',
+    'drawalls_one_way_wall_pick_left_',
+    'drawalls_one_way_wall_publish_pick_',
+), 'bunchone'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawalls_one_way_wall_clip_advance_',
+    'drawalls_lower_wall_clip_advance_',
+), 'bunchend'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawalls_one_way_wall_own_ceiling_anchor_',
+), 'bunchlow'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawalls_lower_wall_swap_guard_',
+    'drawalls_lower_wall_clip_store_',
+    'drawalls_lower_wall_clip_decrement_',
+    'drawalls_lower_wall_floor_flags_',
+    'drawalls_lower_wall_profile_source_',
+), 'bunchlpr'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawalls_lower_wall_invalid_own_tile_',
+), 'bunchpar'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawalls_lower_wall_closed_test_',
+), 'bunchprt'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawalls_one_way_wall_panning_',
+    'drawalls_one_way_wall_animation_',
+    'drawalls_one_way_wall_palette_',
+    'drawalls_one_way_wall_vertical_flip_',
+    'drawalls_one_way_wall_prep_guard_',
+    'drawalls_one_way_wall_prep_columns_',
+    'drawalls_one_way_wall_draw_texture_',
+    'drawalls_one_way_wall_draw_bounds_',
+    'drawalls_one_way_wall_draw_left_',
+    'drawalls_one_way_wall_draw_depth_',
+    'drawalls_one_way_wall_draw_right_',
+    'drawalls_one_way_wall_clip_first_',
+    'drawalls_one_way_wall_draw_call_',
+    'drawalls_one_way_wall_closed_clip_',
+    'drawalls_one_way_wall_clip_open_',
+    'drawalls_one_way_wall_clip_close_',
+    'drawalls_lower_wall_opposite_panning_',
+    'drawalls_lower_wall_opposite_animation_',
+    'drawalls_lower_wall_own_tile_',
+    'drawalls_lower_wall_own_panning_',
+    'drawalls_lower_wall_own_animation_',
+    'drawalls_lower_wall_base_visibility_',
+    'drawalls_lower_wall_visibility_gate_',
+    'drawalls_lower_wall_visibility_input_',
+    'drawalls_lower_wall_visibility_factor_',
+    'drawalls_lower_wall_visibility_store_',
+    'drawalls_lower_wall_scale_inputs_',
+    'drawalls_lower_wall_scale_',
+    'drawalls_lower_wall_vertical_pan_',
+    'drawalls_lower_wall_vertical_flip_',
+    'drawalls_lower_wall_draw_left_',
+    'drawalls_lower_wall_clip_first_',
+    'drawalls_lower_wall_clip_open_',
+), 'bunchsol'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawalls_one_way_wall_height_bits_',
+    'drawalls_lower_wall_tile_height_',
+), 'bunchtx'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawalls_lower_wall_stage_profile_',
+    'drawalls_lower_wall_profile_record_',
+    'drawalls_lower_wall_profile_kind_',
+    'drawalls_lower_wall_profile_account_',
+), 'bunchupr'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawalls_one_way_wall_clip_limit_',
+    'drawalls_one_way_wall_pick_right_',
+    'drawalls_lower_wall_reload_original_wall_',
+    'drawalls_lower_wall_restore_original_wall_',
+    'drawalls_lower_wall_clip_limit_',
+), 'bunchwal'))
+OBJECT_NAMES.update(dict.fromkeys((
     'drawalls_lower_portal_clip_advance_',
 ), 'bunchend'))
 OBJECT_NAMES.update(dict.fromkeys((
