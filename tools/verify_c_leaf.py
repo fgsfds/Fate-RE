@@ -5335,6 +5335,39 @@ DATA_OFFSETS.update({
     '_scan_wall': 0x1c2160,
 })
 
+LEAVES['masked_wall_depth_body_'] = (0x72a04, 67)
+LEAF_CODE_SLICES['masked_wall_depth_body_'] = ('masked_wall_depth_', 3, 70, 74)
+DATA_OFFSETS.update({
+    '_masked_depth': 0x286a8c, '_masked_yscale': 0x286ab4,
+    '_masked_ypanning': 0x286ac0, '_masked_vertical_flip': 0x286a85,
+})
+LEAF_CONTEXT_SHA256['masked_wall_depth_'] = '06a0f94f2a148721f0ba13fb502aa53df7793e70f47a3a1ad5fccd2233fa5e3b'
+LEAF_CONTEXT_FIXUPS['masked_wall_depth_'] = {
+    0x7: ('_masked_depth', False, 0),
+    0xc: ('_masked_ypanning', False, 0),
+    0x12: ('_masked_depth', False, 0),
+    0x1d: ('_masked_depth', False, 0),
+    0x23: ('_masked_vertical_flip', False, 0),
+    0x2c: ('_masked_yscale', False, 0),
+    0x32: ('_masked_depth', False, 0),
+    0x3c: ('_masked_yscale', False, 0),
+    0x42: ('_masked_depth', False, 0),
+}
+LEAF_CONTEXT_RECORDS['masked_wall_depth_'] = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 7, 4, 9, False, [1, 2], [2, 1], 0, '_masked_depth'],
+        [1, 12, 4, 9, False, [1, 2], [2, 2], 0, '_masked_ypanning'],
+        [1, 18, 4, 9, False, [1, 2], [2, 1], 0, '_masked_depth'],
+        [1, 29, 4, 9, False, [1, 2], [2, 1], 0, '_masked_depth'],
+        [1, 35, 4, 9, False, [1, 2], [2, 3], 0, '_masked_vertical_flip'],
+        [1, 44, 4, 9, False, [1, 2], [2, 4], 0, '_masked_yscale'],
+        [1, 50, 4, 9, False, [1, 2], [2, 1], 0, '_masked_depth'],
+        [1, 60, 4, 9, False, [1, 2], [2, 4], 0, '_masked_yscale'],
+        [1, 66, 4, 9, False, [1, 2], [2, 1], 0, '_masked_depth'],
+    ],
+}
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

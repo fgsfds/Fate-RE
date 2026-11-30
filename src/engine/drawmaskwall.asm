@@ -227,23 +227,9 @@ section .material_tail align=1 vstart=0x4d36e follows=.visibility
     sub eax, esi
     imul eax, edi
 
-.branch_271:
-    shl eax, 8
-    mov dword [globalzd], eax
-    mov eax, dword [globalypanning]
-    mov ecx, dword [globalzd]
-    shl eax, 0x18
-    add ecx, eax
-    mov dword [globalzd], ecx
-    test byte [engine_286a85], 1
-    je short .branch_2b4
-    mov esi, dword [globalyscale]
-    mov edi, dword [globalzd]
-    neg esi
-    neg edi
-    mov dword [globalyscale], esi
-    mov dword [globalzd], edi
-
+.branch_271 equ 0x4d404
+; The depth and vertical flip block comes from C.
+section .occlusion align=1 vstart=0x4d447 follows=.material_tail
 .branch_2b4:
     mov eax, dword [engine_140b1]
     dec eax

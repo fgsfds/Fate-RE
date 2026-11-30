@@ -87,6 +87,35 @@ def check(memory, tile, flags, shade, palette, visibility):
             raise AssertionError(f'Masked-wall state differs at {offset:#x}')
 
 
+def check_depth(memory, product, panning, scale, flags):
+    cpu = Uc(UC_ARCH_X86, UC_MODE_32)
+    cpu.mem_map(0, len(memory))
+    cpu.mem_write(0, memory)
+    cpu.reg_write(UC_X86_REG_ESP, STACK)
+    cpu.reg_write(UC_X86_REG_EAX, product)
+    cpu.reg_write(UC_X86_REG_ESI, 0xababcdcd)
+    cpu.reg_write(UC_X86_REG_EDI, 0xcafefeed)
+    cpu.mem_write(DS + 0x286ac0, struct.pack('<I', panning))
+    cpu.mem_write(DS + 0x286ab4, struct.pack('<I', scale))
+    cpu.mem_write(DS + 0x286a85, bytes((flags,)))
+    stop = 0x4d447
+    cpu.emu_start(0x4d404, stop, count=40)
+    if cpu.reg_read(UC_X86_REG_EIP) != stop or cpu.reg_read(UC_X86_REG_ESP) != STACK:
+        raise AssertionError('Wrong masked-wall depth continuation or stack')
+    depth = ((product << 8) + (panning << 24)) & 0xffffffff
+    if flags & 1:
+        depth = (-depth) & 0xffffffff
+        scale = (-scale) & 0xffffffff
+        expected_saves = (scale, depth)
+    else:
+        expected_saves = (0xababcdcd, 0xcafefeed)
+    if (cpu.reg_read(UC_X86_REG_ESI), cpu.reg_read(UC_X86_REG_EDI)) != expected_saves:
+        raise AssertionError('Wrong masked-wall live scale and depth registers')
+    if (cpu.mem_read(DS + 0x286a8c, 4), cpu.mem_read(DS + 0x286ab4, 4)) != (
+            struct.pack('<I', depth), struct.pack('<I', scale)):
+        raise AssertionError('Wrong masked-wall depth or scale after vertical flip')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--exe', type=Path, required=True)
@@ -98,7 +127,13 @@ def main():
     memory = image(blob)
     for case in CASES:
         check(memory, *case)
-    result = {'status': 'PASS', 'cases': len(CASES)}
+    depth_cases = ((0, 0, 0, 0), (0xffffffff, 255, 0x80000000, 1),
+                   (0xffffff, 1, 77, 3), (32, 256, 123, 2),
+                   (0x800000, 0, 1, 255), (0x12345678, 33, 6, 2))
+    for case in depth_cases:
+        check_depth(memory, *case)
+    result = {'status': 'PASS', 'cases': len(CASES) + len(depth_cases),
+              'material': len(CASES), 'depth': len(depth_cases)}
     args.output.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(result))
 

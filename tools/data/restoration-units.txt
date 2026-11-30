@@ -608,3 +608,4 @@ fate/input_fifo inpfifo
 fate/input_clamps inpclamp
 engine/capture_flush capflush
 engine/masked_wall_material mwmat
+engine/masked_wall_depth mwdepth
