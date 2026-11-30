@@ -21,7 +21,8 @@ FIRST, PICTURE = 13, 21
 FRAME = STACK - 0x70
 
 
-def check(memory, planar, view_offset, extent, width, height, exponents, palette, y_shift):
+def check(memory, planar, view_offset, extent, width, height, exponents, palette, y_shift,
+          *, entry=ENTRY, continuation=CONTINUE, setup=SETUP, lane_offset=0x58):
     wx, hy = exponents
     last = FIRST + extent
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
@@ -59,8 +60,8 @@ def check(memory, planar, view_offset, extent, width, height, exponents, palette
         emu.reg_write(UC_X86_REG_EIP, return_to)
 
     cpu.hook_add(UC_HOOK_INSN, record_port, None, 1, 0, UC_X86_INS_OUT)
-    cpu.hook_add(UC_HOOK_CODE, stub_setup, begin=SETUP, end=SETUP)
-    cpu.emu_start(ENTRY, CONTINUE, count=150)
+    cpu.hook_add(UC_HOOK_CODE, stub_setup, begin=setup, end=setup)
+    cpu.emu_start(entry, continuation, count=150)
     width_is_pow2 = width == 1 << wx
     height_is_pow2 = height == 1 << hy
     for offset, value in (
@@ -71,22 +72,22 @@ def check(memory, planar, view_offset, extent, width, height, exponents, palette
         pack_into('<I', frame, offset, value)
     expected_writes = []
     if planar:
-        frame[0x58] = 1 << ((FIRST + view_offset) & 3)
-        frame[0x5c] = 1 << ((last + view_offset + 1) & 3) if extent < 4 else frame[0x58]
-        expected_writes.append((0x3c5, 1, frame[0x58]))
+        frame[lane_offset] = 1 << ((FIRST + view_offset) & 3)
+        frame[0x5c] = 1 << ((last + view_offset + 1) & 3) if extent < 4 else frame[lane_offset]
+        expected_writes.append((0x3c5, 1, frame[lane_offset]))
     if writes != expected_writes:
         raise AssertionError(f'Incorrect VGA lane writes: {writes!r}')
     if cpu.mem_read(FRAME, len(frame)) != frame:
         raise AssertionError('Incorrect masked-wall frame setup')
-    if calls != [(FRAME - 4, CONTINUE, y_shift & 0xffffffff)]:
+    if calls != [(FRAME - 4, continuation, y_shift & 0xffffffff)]:
         raise AssertionError(f'Incorrect masked rasterizer setup call: {calls!r}')
-    if (cpu.reg_read(UC_X86_REG_EIP), cpu.reg_read(UC_X86_REG_ESP)) != (CONTINUE, FRAME):
+    if (cpu.reg_read(UC_X86_REG_EIP), cpu.reg_read(UC_X86_REG_ESP)) != (continuation, FRAME):
         raise AssertionError('Incorrect masked-wall column continuation')
     if (cpu.reg_read(UC_X86_REG_ESI), cpu.reg_read(UC_X86_REG_EBP)) != (width, height):
         raise AssertionError('Incorrect live texture dimensions')
 
 
-def main():
+def main(*, mutations=None, **placement):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--exe', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
@@ -104,16 +105,17 @@ def main():
         (1, 88, 11, 122, 10, (7, 4), 16, 31),
     )
     for case in cases:
-        check(memory, *case)
-    mutations = ((0x4926c, 0x75, 0), (0x492a0, 0x7c, 3),
-                 (0x4930b, 0x75, 0), (0x49342, 0x75, 2),
-                 (0x4936e, 0xb7, 4))
+        check(memory, *case, **placement)
+    if mutations is None:
+        mutations = ((0x4926c, 0x75, 0), (0x492a0, 0x7c, 3),
+                     (0x4930b, 0x75, 0), (0x49342, 0x75, 2),
+                     (0x4936e, 0xb7, 4))
     for address, replacement, witness in mutations:
         changed = bytearray(memory)
         assert changed[address] != replacement
         changed[address] = replacement
         try:
-            check(bytes(changed), *cases[witness])
+            check(bytes(changed), *cases[witness], **placement)
         except (AssertionError, UcError):
             continue
         raise AssertionError(f'Fixture accepted mutated masked-wall column setup at {address:#x}')

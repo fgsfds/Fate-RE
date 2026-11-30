@@ -12694,6 +12694,67 @@ for _wall_name, (_wall_raw, _mask_name) in WALLSCAN_SHARED_C.items():
     LEAF_CODE_SLICES[_wall_name] = LEAF_CODE_SLICES[_mask_name]
 
 
+# Additional opaque-wall placements within verified masked-wall C slices.
+WALLSCAN_SHARED_C_SUBSLICES = {
+    'wallscan_shared_4866c_': (0x6dc6c, 'maskwallscan_configure_planar_lanes_', 0, 26),
+    'wallscan_shared_4868a_': (0x6dc8a, 'maskwallscan_configure_planar_lanes_', 30, 18),
+    'wallscan_shared_4875b_': (0x6dd5b, 'maskwallscan_configure_masked_rasterizer_', 0, 23),
+    'wallscan_shared_48836_': (0x6de36, 'maskwallscan_read_final_depth_and_shade_', 4, 10),
+    'wallscan_shared_4890b_': (0x6df0b, 'maskwallscan_record_start_texel_', 35, 14),
+    'wallscan_shared_48934_': (0x6df34, 'maskwallscan_draw_group_leading_lane_0_', 32, 12),
+    'wallscan_shared_48af4_': (0x6e0f4, 'maskwallscan_stage_group_first_inner_column_', 8, 11),
+    'wallscan_shared_48b95_': (0x6e195, 'maskwallscan_publish_left_group_shade_', 17, 7),
+    'wallscan_shared_48c70_': (0x6e270, 'maskwallscan_draw_fallback_lane_0_', 3, 42),
+    'wallscan_shared_48d79_': (0x6e379, 'maskwallscan_draw_group_leading_lane_0_', 0, 44),
+    'wallscan_shared_48db7_': (0x6e3b7, 'maskwallscan_draw_group_leading_lane_1_', 0, 16),
+    'wallscan_shared_48dc9_': (0x6e3c9, 'maskwallscan_draw_group_leading_lane_1_', 18, 26),
+    'wallscan_shared_48df5_': (0x6e3f5, 'maskwallscan_draw_group_leading_lane_2_', 0, 10),
+    'wallscan_shared_48e01_': (0x6e401, 'maskwallscan_draw_group_leading_lane_2_', 12, 34),
+    'wallscan_shared_48e35_': (0x6e435, 'maskwallscan_draw_group_leading_lane_3_', 0, 10),
+    'wallscan_shared_48e41_': (0x6e441, 'maskwallscan_draw_group_leading_lane_3_', 12, 34),
+    'wallscan_shared_48e75_': (0x6e475, 'maskwallscan_draw_shared_wall_band_', 0, 18),
+    'wallscan_shared_48eda_': (0x6e4da, 'maskwallscan_draw_trailing_lane_1_', 0, 35),
+    'wallscan_shared_48fef_': (0x6e5ef, 'maskwallscan_read_final_depth_and_shade_', 0, 8),
+    'wallscan_shared_490b2_': (0x6e6b2, 'maskwallscan_prepare_final_vertical_position_', 5, 10),
+    'wallscan_shared_490cf_': (0x6e6cf, 'maskwallscan_record_start_texel_', 35, 14),
+}
+for _wall_name, (_wall_raw, _mask_name, _wall_offset, _wall_size) in WALLSCAN_SHARED_C_SUBSLICES.items():
+    _wall_public, _wall_begin, _wall_end, _wall_total = LEAF_CODE_SLICES[_mask_name]
+    _wall_begin += _wall_offset
+    LEAVES[_wall_name] = (_wall_raw, _wall_size)
+    LEAF_CODE_SLICES[_wall_name] = (_wall_public, _wall_begin, _wall_begin + _wall_size, _wall_total)
+FUNCTION_ADDRESSES["setupvlineasm_"] = 0x742d0
+LEAVES.update({
+    'wallscan_save_planar_lane_': (0x6dc86, 4),
+    'wallscan_read_planar_lane_': (0x6dcbf, 4),
+    'wallscan_setup_opaque_rasterizer_': (0x6dd72, 5),
+})
+LEAF_CODE_SLICES.update({
+    'wallscan_save_planar_lane_': ('save_opaque_first_lane_', 6, 10, 15),
+    'wallscan_read_planar_lane_': ('read_opaque_first_lane_', 6, 10, 15),
+    'wallscan_setup_opaque_rasterizer_': ('setup_opaque_wall_columns_', 5, 10, 16),
+})
+LEAF_CONTEXT_SHA256.update({
+    'save_opaque_first_lane_': '38dee8a48bba98c265fe978df2082b3138d73a33decdbb4cd4a08522ed6c0173',
+    'read_opaque_first_lane_': '7b791eb2b151a62314a085e109d15c88cec4fc96f069907e3fa2527e787af564',
+    'setup_opaque_wall_columns_': 'a7535867b4434f99b0744b30bd12cd10237032fbe1621dc5d7677cbbfb35a266',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'setup_opaque_wall_columns_': {6: ('setupvlineasm_', True, 0)},
+})
+opaque_wall_setup_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 36, 4, 9, True, [1, 2], [2, 1], 0, 'setupvlineasm_'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'save_opaque_first_lane_',
+    'read_opaque_first_lane_',
+    'setup_opaque_wall_columns_',
+), opaque_wall_setup_records))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

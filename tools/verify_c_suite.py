@@ -12,7 +12,7 @@ from le_fixups import read_le_fixups
 from match_objects import read_object
 from verify_c_leaf import (LEAVES, EMPTY_GAME_HOOKS, DISABLED_MENU_HOOKS, DATA_OFFSETS,
                            CODE_OFFSETS, FUNCTION_ADDRESSES,
-                           SPRITE_PATH_BOARDS, WALLSCAN_SHARED_C,
+                           SPRITE_PATH_BOARDS, WALLSCAN_SHARED_C, WALLSCAN_SHARED_C_SUBSLICES,
                            bind_leaf_details, verify_leaf_relocations)
 
 OBJECT_NAMES = {'processreservedmessage_': 'netinitc', 'getpacket_head_': 'netinitc', 'getpacket_tail_': 'netinitc', 'sendpacket_': 'sendpack', 'netsend_': 'netsend', 'update_gameplay_head_': 'gamup', 'update_gameplay_tail_': 'gamup', 'draw_status_panel_': 'statpan', 'checksum_gameplay_state_': 'gamesum', 'process_gameplay_frame_': 'procfram', 'update_menu_selection_': 'menusel', 'dispatch_actor_update_': 'actdisp', 'update_actor_common_': 'actcomm', 'activate_crush_sector_': 'crushact', 'deletesprite_': 'sprlists', 'loadtables_': 'loadtabl', 'changespritesect_': 'sprchang', 'changespritestat_': 'sprchang', 'animation_prestep_': 'prestep', 'audio_volume_': 'avol', 'move_listed_sprite_': 'movelist', 'netuninitconnection_': 'netuninc', 'convalloc32_': 'convallo', 'uninstallbicomhandlers_': 'uninstbc', 'add_listed_sprite_': 'add', 'insertsprite_': 'insert', 'spawn_template_sprite_': 'spawn', 'getpalookup_': 'pallook', 'netinitconnection_': 'netinitc', 'lookup_type_index_': 'reclook', 'transmaskvline_': 'transcol', 'lookup_record_value_': 'reclook', 'stereoinit_': 'stereo', 'stereoblit_': 'stereo', 'remove_listed_sprite_': 'remove', 'clippoly4_': 'clippoly', 'clipinsideboxline_': 'clipline', 'clipinsidebox_': 'clbox',
@@ -2447,6 +2447,14 @@ OBJECT_NAMES.update(dict.fromkeys(('encounter_latch_', 'encounter_latch_index_',
                                   'encounter_update_second_actor_'), 'enclatch'))
 OBJECT_NAMES.update({name: OBJECT_NAMES[origin]
                      for name, (_, origin) in WALLSCAN_SHARED_C.items()})
+OBJECT_NAMES.update({name: OBJECT_NAMES[origin]
+                     for name, (_, origin, _, _) in WALLSCAN_SHARED_C_SUBSLICES.items()})
+OBJECT_NAMES.update(dict.fromkeys((
+    'wallscan_save_planar_lane_',
+    'wallscan_read_planar_lane_',
+    'wallscan_setup_opaque_rasterizer_',
+), 'owsetup'))
+
 
 GROUPS = {
     'stdwrap': (462, STDIO_HELPERS),

@@ -673,3 +673,4 @@ engine/maskwallscan_group_bounds mwgpbd
 engine/maskwallscan_group_shared mwgpband
 engine/maskwallscan_group_trailing mwgptrl
 engine/maskwallscan_remainder mwrem
+engine/wallscan_setup owsetup
