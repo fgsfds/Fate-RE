@@ -272,155 +272,86 @@ section .second_inner_visibility_product align=1 vstart=0x497e6 follows=.first_i
     imul ebx
     shrd eax, edx, 0x10
 
-section .maskwallscan_body align=1 vstart=0x49802 follows=.second_inner_visibility_product
+; Remaining shared-row bounds and fallback branches at their original virtual addresses.
+take_second_trailing_top equ 0x49812
+read_leading_tops equ 0x49814
+compare_pair_tops equ 0x49821
+take_trailing_top equ 0x49834
+read_trailing_bottoms equ 0x49842
+read_leading_bottoms equ 0x49852
+compare_pair_bottoms equ 0x49860
+take_trailing_bottom equ 0x49874
+store_common_bottom equ 0x49882
+check_first_fallback_lane equ 0x49896
+check_second_fallback_lane equ 0x498d5
+check_third_fallback_lane equ 0x4991a
+check_fourth_fallback_lane equ 0x4995d
+begin_common_raster_rows equ 0x499a8
+draw_last_group_lane equ 0x49b97
+finish_group_fallback equ 0x49b9c
+
+section .compare_trailing_top_branch align=1 vstart=0x4980c follows=.second_inner_visibility_product
+    jle short take_second_trailing_top
+
+section .choose_trailing_top_join align=1 vstart=0x49810 follows=.compare_trailing_top_branch
+    jmp short read_leading_tops
+
+section .compare_leading_top_branch align=1 vstart=0x4981d follows=.choose_trailing_top_join
+    jg short compare_pair_tops
+
+section .compare_common_top_branch align=1 vstart=0x49823 follows=.compare_leading_top_branch
+    jle short take_trailing_top
+
+section .select_leading_top_branch align=1 vstart=0x4982e follows=.compare_common_top_branch
+    jg short read_trailing_bottoms
+
+section .select_leading_top_join align=1 vstart=0x49832 follows=.select_leading_top_branch
+    jmp short read_trailing_bottoms
+
+section .select_trailing_top_branch align=1 vstart=0x4983e follows=.select_leading_top_join
+    jg short read_trailing_bottoms
+
+section .compare_trailing_bottom_branch align=1 vstart=0x4984e follows=.select_trailing_top_branch
+    jge short read_leading_bottoms
+
+section .compare_leading_bottom_branch align=1 vstart=0x4985c follows=.compare_trailing_bottom_branch
+    jl short compare_pair_bottoms
+
+section .compare_common_bottom_branch align=1 vstart=0x49862 follows=.compare_leading_bottom_branch
+    jge short take_trailing_bottom
+
+section .select_leading_bottom_branch align=1 vstart=0x4986e follows=.compare_common_bottom_branch
+    jl short store_common_bottom
+
+section .select_leading_bottom_join align=1 vstart=0x49872 follows=.select_leading_bottom_branch
+    jmp short store_common_bottom
+
+section .select_trailing_bottom_branch align=1 vstart=0x4987e follows=.select_leading_bottom_join
+    jl short store_common_bottom
+
+section .common_clip_mask_branch align=1 vstart=0x4988c follows=.select_trailing_bottom_branch
+    ja short check_first_fallback_lane
+
+section .shared_row_range_branch align=1 vstart=0x49890 follows=.common_clip_mask_branch
+    jl near begin_common_raster_rows
+
+section .skip_fallback_lane_zero_branch align=1 vstart=0x498a1 follows=.shared_row_range_branch
+    jne short check_second_fallback_lane
+
+section .skip_fallback_lane_one_branch align=1 vstart=0x498e0 follows=.skip_fallback_lane_zero_branch
+    jne short check_third_fallback_lane
+
+section .skip_fallback_lane_two_branch align=1 vstart=0x49925 follows=.skip_fallback_lane_one_branch
+    jne short check_fourth_fallback_lane
+
+section .skip_fallback_lane_three_branch align=1 vstart=0x49968 follows=.skip_fallback_lane_two_branch
+    jne near finish_group_fallback
+
+section .fallback_last_lane_draw_branch align=1 vstart=0x499a3 follows=.skip_fallback_lane_three_branch
+    jmp near draw_last_group_lane
+
+section .maskwallscan_body align=1 vstart=0x499a8 follows=.fallback_last_lane_draw_branch
 maskwallscan_body:
-    mov eax, dword [esp + 8]
-    mov ebx, dword [esp + 0xc]
-    cmp eax, ebx
-    jle short .branch_682
-    mov edx, eax
-    jmp short .branch_684
-
-.branch_682:
-    mov edx, ebx
-
-.branch_684:
-    mov eax, dword [esp]
-    mov ecx, dword [esp + 4]
-    cmp eax, ecx
-    jg short .branch_691
-    mov eax, ecx
-
-.branch_691:
-    cmp eax, edx
-    jle short .branch_6a4
-    mov eax, dword [esp]
-    mov edi, dword [esp + 4]
-    cmp eax, edi
-    jg short .branch_6b2
-    mov eax, edi
-    jmp short .branch_6b2
-
-.branch_6a4:
-    mov eax, dword [esp + 8]
-    mov esi, dword [esp + 0xc]
-    cmp eax, esi
-    jg short .branch_6b2
-    mov eax, esi
-
-.branch_6b2:
-    mov edx, dword [esp + 0x1c]
-    mov ebp, eax
-    mov eax, dword [esp + 0x18]
-    cmp eax, edx
-    jge short .branch_6c2
-    mov edx, eax
-
-.branch_6c2:
-    mov eax, dword [esp + 0x10]
-    mov ebx, dword [esp + 0x14]
-    cmp eax, ebx
-    jl short .branch_6d0
-    mov eax, ebx
-
-.branch_6d0:
-    cmp eax, edx
-    jge short .branch_6e4
-    mov eax, dword [esp + 0x10]
-    mov esi, dword [esp + 0x14]
-    cmp eax, esi
-    jl short .branch_6f2
-    mov eax, esi
-    jmp short .branch_6f2
-
-.branch_6e4:
-    mov eax, dword [esp + 0x18]
-    mov ecx, dword [esp + 0x1c]
-    cmp eax, ecx
-    jl short .branch_6f2
-    mov eax, ecx
-
-.branch_6f2:
-    mov dl, byte [esp + 0x60]
-    mov dword [esp + 0x30], eax
-    test dl, dl
-    ja short .branch_706
-    cmp ebp, eax
-    jl near .branch_818
-
-.branch_706:
-    mov al, byte [esp + 0x60]
-    and al, 1
-    and eax, 0xff
-    jne short .branch_745
-    mov eax, dword [esp]
-    mov ecx, dword [esp + 0x48]
-    mov esi, dword [engine_199040]
-    mov edi, dword [eax*4 + row_offset]
-    mov edx, dword [engine_199030]
-    add edi, ecx
-    mov ecx, dword [esp + 0x10]
-    mov ebx, dword [engine_199010]
-    sub ecx, eax
-    mov eax, dword [engine_199020]
-    call mvlineasm1
-
-.branch_745:
-    mov al, byte [esp + 0x60]
-    and al, 2
-    and eax, 0xff
-    jne short .branch_78a
-    mov eax, dword [esp + 4]
-    mov ecx, dword [esp + 0x14]
-    mov ebx, dword [esp + 4]
-    mov esi, dword [engine_199044]
-    mov edx, dword [engine_199034]
-    mov edi, dword [eax*4 + row_offset]
-    sub ecx, ebx
-    mov eax, dword [esp + 0x48]
-    mov ebx, dword [engine_199014]
-    add edi, eax
-    mov eax, dword [engine_199024]
-    inc edi
-    call mvlineasm1
-
-.branch_78a:
-    mov al, byte [esp + 0x60]
-    and al, 4
-    and eax, 0xff
-    jne short .branch_7cd
-    mov eax, dword [esp + 8]
-    mov ecx, dword [esp + 0x48]
-    mov esi, dword [engine_199048]
-    mov edx, dword [engine_199038]
-    mov edi, dword [eax*4 + row_offset]
-    mov ebx, dword [engine_199018]
-    add edi, ecx
-    mov ecx, dword [esp + 0x18]
-    add edi, 2
-    sub ecx, eax
-    mov eax, dword [engine_199028]
-    call mvlineasm1
-
-.branch_7cd:
-    mov al, byte [esp + 0x60]
-    and al, 8
-    and eax, 0xff
-    jne near .branch_a0c
-    mov eax, dword [esp + 0xc]
-    mov ecx, dword [esp + 0x1c]
-    mov ebx, dword [esp + 0xc]
-    mov esi, dword [engine_19904c]
-    mov edx, dword [engine_19903c]
-    mov edi, dword [eax*4 + row_offset]
-    sub ecx, ebx
-    mov eax, dword [esp + 0x48]
-    mov ebx, dword [engine_19901c]
-    add edi, eax
-    mov eax, dword [engine_19902c]
-    add edi, 3
-    jmp near .branch_a07
-
 .branch_818:
     mov edi, dword [esp]
     cmp ebp, edi

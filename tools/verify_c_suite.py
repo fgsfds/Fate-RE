@@ -2143,6 +2143,45 @@ OBJECT_NAMES['maskwallscan_lookup_left_group_shade_'] = 'mwcolmat'
 OBJECT_NAMES['maskwallscan_lookup_right_group_shade_'] = 'mwcolmat'
 OBJECT_NAMES['maskwallscan_lookup_first_inner_group_shade_'] = 'mwcolmat'
 OBJECT_NAMES['maskwallscan_lookup_second_inner_group_shade_'] = 'mwcolmat'
+OBJECT_NAMES.update(dict.fromkeys((
+    'maskwallscan_top_trailing_compare_',
+    'maskwallscan_choose_first_trailing_top_',
+    'maskwallscan_choose_second_trailing_top_',
+    'maskwallscan_top_leading_compare_',
+    'maskwallscan_choose_second_leading_top_',
+    'maskwallscan_compare_leading_trailing_top_',
+    'maskwallscan_select_common_leading_top_',
+    'maskwallscan_choose_second_common_leading_top_',
+    'maskwallscan_select_common_trailing_top_',
+    'maskwallscan_choose_second_common_trailing_top_',
+    'maskwallscan_read_last_bottom_',
+    'maskwallscan_retain_common_top_',
+    'maskwallscan_compare_trailing_bottom_',
+    'maskwallscan_choose_first_trailing_bottom_',
+    'maskwallscan_bottom_leading_compare_',
+    'maskwallscan_choose_second_leading_bottom_',
+    'maskwallscan_compare_leading_trailing_bottom_',
+    'maskwallscan_select_common_leading_bottom_',
+    'maskwallscan_choose_second_common_leading_bottom_',
+    'maskwallscan_select_common_trailing_bottom_',
+    'maskwallscan_choose_second_common_trailing_bottom_',
+    'maskwallscan_publish_common_bottom_',
+    'maskwallscan_test_shared_rows_',
+    'maskwallscan_read_group_lane_0_clip_bit_',
+    'maskwallscan_normalize_group_lane_0_clip_bit_',
+    'maskwallscan_draw_fallback_lane_0_',
+    'maskwallscan_read_group_lane_1_clip_bit_',
+    'maskwallscan_normalize_group_lane_1_clip_bit_',
+    'maskwallscan_draw_fallback_lane_1_',
+    'maskwallscan_read_group_lane_2_clip_bit_',
+    'maskwallscan_normalize_group_lane_2_clip_bit_',
+    'maskwallscan_draw_fallback_lane_2_',
+    'maskwallscan_read_group_lane_3_clip_bit_',
+    'maskwallscan_normalize_group_lane_3_clip_bit_',
+    'maskwallscan_draw_fallback_lane_3_',
+    'maskwallscan_draw_fallback_lane_1_call_',
+    'maskwallscan_draw_fallback_lane_2_call_',
+), 'mwgpbd'))
 OBJECT_NAMES['drawsprite_floor_occ_reused_wall_rows_load_mode_index_'] = 'spwrows'
 OBJECT_NAMES['drawsprite_floor_occ_reused_wall_rows_scale_mode_index_'] = 'spwrows'
 OBJECT_NAMES['drawsprite_floor_occ_reused_wall_rows_reused_mode_is_upper_'] = 'spdsp'

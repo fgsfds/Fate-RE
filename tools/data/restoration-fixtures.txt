@@ -218,3 +218,4 @@ check_maskwallscan_column_material --exe {exe} --output {build}/maskwallscan-col
 check_maskwallscan_column_raster --exe {exe} --output {build}/maskwallscan-column-raster-behavior.json | mwcolras
 check_maskwallscan_group_clip --exe {exe} --output {build}/maskwallscan-group-clip-behavior.json | mwcolmat mwgpclip mwgptx
 check_maskwallscan_group_shade --exe {exe} --output {build}/maskwallscan-group-shade-behavior.json | mwcolmat mwgpshd
+check_maskwallscan_group_bounds --exe {exe} --output {build}/maskwallscan-group-bounds-behavior.json | mwgpbd
