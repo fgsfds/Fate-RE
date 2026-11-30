@@ -638,3 +638,5 @@ engine/drawsprite_face_columns spface
 engine/drawsprite_wall_basis spwbasis
 engine/drawsprite_wall_winding spwwind
 engine/drawsprite_wall_left spwleft
+engine/drawsprite_wall_right spwright
+engine/drawsprite_wall_interpolate spwint

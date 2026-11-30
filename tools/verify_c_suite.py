@@ -1404,6 +1404,45 @@ OBJECT_NAMES.update(dict.fromkeys((
     'drawsprite_wall_left_intercept_inputs_',
     'drawsprite_wall_left_save_left_intersection_',
 ), 'spwleft'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawsprite_wall_right_right_edge_gate_',
+    'drawsprite_wall_right_right_outside_',
+    'drawsprite_wall_right_right_nonzero_',
+    'drawsprite_wall_right_right_project_inputs_',
+    'drawsprite_wall_right_save_right_project_',
+    'drawsprite_wall_right_round_right_project_',
+    'drawsprite_wall_right_save_rounded_right_',
+    'drawsprite_wall_right_right_clamp_test_',
+    'drawsprite_wall_right_clamp_right_',
+    'drawsprite_wall_right_save_right_depth_',
+    'drawsprite_wall_right_opposite_edge_',
+    'drawsprite_wall_right_opposite_edge_compare_',
+    'drawsprite_wall_right_right_intercept_denominator_',
+    'drawsprite_wall_right_right_intercept_inputs_',
+    'drawsprite_wall_right_save_right_intercept_',
+    'drawsprite_wall_right_left_depth_gate_',
+    'drawsprite_wall_right_right_depth_gate_',
+    'drawsprite_wall_right_visible_width_',
+), 'spwright'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawsprite_wall_interpolate_initial_interpolation_',
+    'drawsprite_wall_interpolate_project_left_side_',
+    'drawsprite_wall_interpolate_half_view_width_',
+    'drawsprite_wall_interpolate_scaled_side_',
+    'drawsprite_wall_interpolate_left_column_delta_',
+    'drawsprite_wall_interpolate_subtract_left_projection_',
+    'drawsprite_wall_interpolate_numerator_and_depth_',
+    'drawsprite_wall_interpolate_steps_and_side_delta_',
+    'drawsprite_wall_interpolate_second_left_delta_',
+    'drawsprite_wall_interpolate_end_column_and_reciprocal_',
+    'drawsprite_wall_interpolate_store_reciprocal_',
+    'drawsprite_wall_interpolate_load_integer_',
+    'drawsprite_wall_interpolate_sign_carry_',
+    'drawsprite_wall_interpolate_store_float_',
+    'drawsprite_wall_interpolate_table_lookup_',
+    'drawsprite_wall_interpolate_table_shift_',
+    'drawsprite_wall_interpolate_sign_and_numerator_',
+), 'spwint'))
 OBJECT_NAMES['drawsprite_clear_short_count_'] = 'mwtail'
 OBJECT_NAMES['drawsprite_clear_odd_byte_'] = 'mwtail'
 OBJECT_NAMES['drawsprite_clear_word_count_'] = 'mwtail'

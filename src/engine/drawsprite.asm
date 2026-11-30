@@ -655,141 +655,77 @@ section .sprite_wall_left_intersection_divide align=1 vstart=0x4e449 follows=.sp
     imul ebx
     idiv ecx
 
-section .sprite_raster align=1 vstart=0x4e459 follows=.sprite_wall_left_intersection_divide
-.branch_d8f:
-    mov eax, dword [esp + 0x28]
-    mov edx, dword [esp + 0x24]
-    cmp eax, edx
+.branch_d8f equ 0x4e459
+.branch_de0 equ 0x4e4aa
+.branch_df7 equ 0x4e4c1
+.branch_e02 equ 0x4e4cc
+.branch_e53 equ 0x4e51d
+
+section .sprite_wall_right_edge_branch align=1 vstart=0x4e463 follows=.sprite_wall_left_intersection_divide
     jg short .branch_e02
-    mov eax, edx
-    mov ebx, dword [esp + 0x28]
-    neg eax
-    cmp eax, ebx
+
+section .sprite_wall_right_outside align=1 vstart=0x4e46f follows=.sprite_wall_right_edge_branch
     jg near .branch_2b9c
-    test edx, edx
+
+section .sprite_wall_right_zero_depth align=1 vstart=0x4e477 follows=.sprite_wall_right_outside
     je near .branch_2b9c
-    mov eax, dword [esp + 0x28]
-    mov ebx, dword [engine_286b08]
-    mov ecx, edx
+
+section .sprite_wall_right_project_divide align=1 vstart=0x4e489 follows=.sprite_wall_right_zero_depth
     imul ebx
     idiv ecx
-    add eax, dword [engine_286b08]
-    dec eax
-    mov edi, dword [esp + 0x28]
-    mov dword [engine_1c515c], eax
-    test edi, edi
+
+section .sprite_wall_right_round_branch align=1 vstart=0x4e49f follows=.sprite_wall_right_project_divide
     jl short .branch_de0
-    lea ebp, [eax + 1]
-    mov dword [engine_1c515c], ebp
 
-.branch_de0:
-    mov eax, dword [engine_1c515c]
-    mov edx, dword [xdimen]
-    cmp eax, edx
+section .sprite_wall_right_clamp_branch align=1 vstart=0x4e4b7 follows=.sprite_wall_right_round_branch
     jl short .branch_df7
-    lea eax, [edx - 1]
-    mov dword [engine_1c515c], eax
 
-.branch_df7:
-    mov eax, dword [esp + 0x24]
-    mov dword [engine_1c915c], eax
+section .sprite_wall_right_join align=1 vstart=0x4e4ca follows=.sprite_wall_right_clamp_branch
     jmp short .branch_e53
 
-.branch_e02:
-    mov eax, dword [esp + 0x30]
-    mov ebx, dword [esp + 0x2c]
-    cmp eax, ebx
+section .sprite_wall_right_opposite_outside align=1 vstart=0x4e4d6 follows=.sprite_wall_right_join
     jg near .branch_2b9c
-    mov eax, dword [xdimen]
-    dec eax
-    mov ecx, dword [esp + 0x30]
-    mov dword [engine_1c515c], eax
-    mov eax, dword [esp + 0x28]
-    sub eax, ecx
-    add eax, ebx
-    sub eax, edx
-    mov dword [esp + 0x3c], eax
+
+section .sprite_wall_right_intercept_reject align=1 vstart=0x4e4f9 follows=.sprite_wall_right_opposite_outside
     je near .branch_2b9c
-    mov eax, edx
-    sub ebx, ecx
-    mov edx, dword [esp + 0x2c]
-    mov ecx, dword [esp + 0x3c]
-    sub eax, edx
+
+section .sprite_wall_right_intercept_divide align=1 vstart=0x4e50d follows=.sprite_wall_right_intercept_reject
     imul ebx
     idiv ecx
-    mov edx, dword [esp + 0x2c]
-    add edx, eax
-    mov dword [engine_1c915c], edx
 
-.branch_e53:
-    cmp dword [engine_1cb15c], 0x100
+section .sprite_wall_left_depth_reject align=1 vstart=0x4e527 follows=.sprite_wall_right_intercept_divide
     jl near .branch_2b9c
-    cmp dword [engine_1c915c], 0x100
+
+section .sprite_wall_right_depth_reject align=1 vstart=0x4e537 follows=.sprite_wall_left_depth_reject
     jl near .branch_2b9c
-    mov eax, dword [engine_1c715c]
-    cmp eax, dword [engine_1c515c]
+
+section .sprite_wall_interval_reject align=1 vstart=0x4e548 follows=.sprite_wall_right_depth_reject
     jg near .branch_2b9c
-    mov ebx, dword [esp + 0x60]
-    mov eax, dword [esp + 0x2c]
+
+section .sprite_wall_interpolation_width_product align=1 vstart=0x4e556 follows=.sprite_wall_interval_reject
     imul ebx
     shrd eax, edx, 0xa
-    mov ebx, dword [xdimen]
-    mov dword [esp + 0xb4], eax
-    mov edi, eax
-    mov eax, dword [esp + 0x30]
+
+section .sprite_wall_interpolation_left_side_product align=1 vstart=0x4e56f follows=.sprite_wall_interpolation_width_product
     imul ebx
     shrd eax, edx, 0xa
-    mov ebp, dword [engine_286b08]
-    mov ecx, eax
-    mov eax, dword [engine_1c715c]
-    mov ebx, dword [esp + 0x2c]
-    sub eax, ebp
+
+section .sprite_wall_interpolation_first_delta_product align=1 vstart=0x4e588 follows=.sprite_wall_interpolation_left_side_product
     imul ebx
     shrd eax, edx, 9
-    sub ecx, eax
-    imul ecx, dword [esp + 0x60]
-    neg edi
-    mov eax, dword [esp + 0x24]
-    sar ecx, 3
-    sub eax, ebx
-    mov dword [esp + 0x20], ecx
-    sar eax, 8
-    mov ecx, dword [esp + 0x28]
-    mov dword [esp + 0xb8], eax
-    mov eax, dword [esp + 0x30]
-    mov ebx, dword [xdimen]
-    sub eax, ecx
-    mov dword [esp + 0xb4], edi
+
+section .sprite_wall_interpolation_side_step_product align=1 vstart=0x4e5c5 follows=.sprite_wall_interpolation_first_delta_product
     imul ebx
     shrd eax, edx, 0xb
-    mov esi, dword [engine_286b08]
-    mov edi, eax
-    mov eax, dword [engine_1c715c]
-    mov ebx, dword [esp + 0xb8]
-    sub eax, esi
+
+section .sprite_wall_interpolation_last_delta_product align=1 vstart=0x4e5e1 follows=.sprite_wall_interpolation_side_step_product
     imul ebx
     shrd eax, edx, 2
-    add edi, eax
-    mov eax, dword [engine_1c515c]
-    add eax, 3
-    mov dword [esp + 0x38], eax
-    mov eax, edi
-    mov dword [engine_286b20], eax
-    fild dword [engine_286b20]
-    add eax, eax
-    fstp dword [engine_286b20]
+
+section .sprite_wall_reciprocal_carry_mask align=1 vstart=0x4e60a follows=.sprite_wall_interpolation_last_delta_product
     sbb ebx, ebx
-    mov eax, dword [engine_286b20]
-    mov ecx, eax
-    and eax, 0x7ff000
-    shr eax, 0xa
-    sub ecx, 0x3f800000
-    shr ecx, 0x17
-    mov eax, dword [eax + reciptable]
-    sar eax, cl
-    xor eax, ebx
-    mov ebx, eax
-    mov eax, dword [esp + 0x20]
+
+section .sprite_raster align=1 vstart=0x4e634 follows=.sprite_wall_reciprocal_carry_mask
     imul ebx
     shrd eax, edx, 0x14
     mov esi, eax
