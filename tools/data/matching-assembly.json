@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 2269,
-  "unique_code_bytes": 169395,
-  "le_pointers": 8979,
+  "routines": 2285,
+  "unique_code_bytes": 169083,
+  "le_pointers": 8970,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -7450,16 +7450,208 @@
       "le_pointers": 0
     },
     {
-      "symbol": "drawmapview_asm_5a733",
+      "symbol": "drawmapview_asm_5a754",
       "source": "src/engine/drawmapview.asm",
       "binary": "drawmapview.bin",
-      "sha256": "fbb1bd9d853c0416542487c4a837c297b737fdcd8b9a7bba1e00f5aeaf592293",
-      "bytes": 805,
-      "raw_offset": "0x7fd33",
-      "loaded_address": "0x5a733",
-      "public_entry": "0x5a733",
+      "sha256": "efbeeb097eb7788c40ccea8cab20baa0ce7abe67a295bcce60fa3091bdbd7a67",
+      "bytes": 6,
+      "raw_offset": "0x7fd54",
+      "loaded_address": "0x5a754",
+      "public_entry": "0x5a754",
       "binary_offset": 753,
-      "le_pointers": 20
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawmapview_asm_5a778",
+      "source": "src/engine/drawmapview.asm",
+      "binary": "drawmapview.bin",
+      "sha256": "b55266581517d119c46591217c2f392d3370eb6dd62e04b5807da08f16fbc10a",
+      "bytes": 2,
+      "raw_offset": "0x7fd78",
+      "loaded_address": "0x5a778",
+      "public_entry": "0x5a778",
+      "binary_offset": 759,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawmapview_asm_5a788",
+      "source": "src/engine/drawmapview.asm",
+      "binary": "drawmapview.bin",
+      "sha256": "1eb3140be498be7ccac3cb8bdc2ce8299be02cfc996dfde774b9e2fae5db416c",
+      "bytes": 7,
+      "raw_offset": "0x7fd88",
+      "loaded_address": "0x5a788",
+      "public_entry": "0x5a788",
+      "binary_offset": 761,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "drawmapview_asm_5a792",
+      "source": "src/engine/drawmapview.asm",
+      "binary": "drawmapview.bin",
+      "sha256": "832e75d065d308183a74d7f216fce0697bbeb410b2b9780d463e95d157ab41e7",
+      "bytes": 7,
+      "raw_offset": "0x7fd92",
+      "loaded_address": "0x5a792",
+      "public_entry": "0x5a792",
+      "binary_offset": 768,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "drawmapview_asm_5a7a8",
+      "source": "src/engine/drawmapview.asm",
+      "binary": "drawmapview.bin",
+      "sha256": "c28a10dcaa4820989d8b13b41804215964b0cc61c257dab044a979e4b587a49d",
+      "bytes": 2,
+      "raw_offset": "0x7fda8",
+      "loaded_address": "0x5a7a8",
+      "public_entry": "0x5a7a8",
+      "binary_offset": 775,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawmapview_asm_5a7ac",
+      "source": "src/engine/drawmapview.asm",
+      "binary": "drawmapview.bin",
+      "sha256": "63471687f7708f50dd66779f45c020e51f4e344777b05a72f10d0397862a6578",
+      "bytes": 16,
+      "raw_offset": "0x7fdac",
+      "loaded_address": "0x5a7ac",
+      "public_entry": "0x5a7ac",
+      "binary_offset": 777,
+      "le_pointers": 2
+    },
+    {
+      "symbol": "drawmapview_asm_5a7c0",
+      "source": "src/engine/drawmapview.asm",
+      "binary": "drawmapview.bin",
+      "sha256": "a5877a5abc328ca6ae7ec5678c3f44aef3a0e69ebaa9c8aa9f1b9dad30dff814",
+      "bytes": 7,
+      "raw_offset": "0x7fdc0",
+      "loaded_address": "0x5a7c0",
+      "public_entry": "0x5a7c0",
+      "binary_offset": 793,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "drawmapview_asm_5a7c9",
+      "source": "src/engine/drawmapview.asm",
+      "binary": "drawmapview.bin",
+      "sha256": "6caa986b922a1eb70abf290cbfdac7cee525dd0f895faf114a4ec16fa05c8fd0",
+      "bytes": 2,
+      "raw_offset": "0x7fdc9",
+      "loaded_address": "0x5a7c9",
+      "public_entry": "0x5a7c9",
+      "binary_offset": 800,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawmapview_asm_5a7e8",
+      "source": "src/engine/drawmapview.asm",
+      "binary": "drawmapview.bin",
+      "sha256": "0d461f4a294a008b53f84dade81db18ee02c7f7748bc697515ffc60842e13b02",
+      "bytes": 2,
+      "raw_offset": "0x7fde8",
+      "loaded_address": "0x5a7e8",
+      "public_entry": "0x5a7e8",
+      "binary_offset": 802,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawmapview_asm_5a7ed",
+      "source": "src/engine/drawmapview.asm",
+      "binary": "drawmapview.bin",
+      "sha256": "11ef3d0a4938c238d7ce1aa182bca4c99ae833b310641e3c4af52040d48fd1c3",
+      "bytes": 6,
+      "raw_offset": "0x7fded",
+      "loaded_address": "0x5a7ed",
+      "public_entry": "0x5a7ed",
+      "binary_offset": 804,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawmapview_asm_5a7ff",
+      "source": "src/engine/drawmapview.asm",
+      "binary": "drawmapview.bin",
+      "sha256": "03a581553d43c3fe827287c7741de520feba51654689a7a232f78dd6cebb0ba5",
+      "bytes": 15,
+      "raw_offset": "0x7fdff",
+      "loaded_address": "0x5a7ff",
+      "public_entry": "0x5a7ff",
+      "binary_offset": 810,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "drawmapview_asm_5a816",
+      "source": "src/engine/drawmapview.asm",
+      "binary": "drawmapview.bin",
+      "sha256": "46fb1a57f55b49d69bdacd872f4ff3d45a961307bb45612a77746538c4434a5a",
+      "bytes": 6,
+      "raw_offset": "0x7fe16",
+      "loaded_address": "0x5a816",
+      "public_entry": "0x5a816",
+      "binary_offset": 825,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawmapview_asm_5a821",
+      "source": "src/engine/drawmapview.asm",
+      "binary": "drawmapview.bin",
+      "sha256": "71f64261fc632842a159a75214b9fd9b7b43caa79903957ebe50481471316ce6",
+      "bytes": 4,
+      "raw_offset": "0x7fe21",
+      "loaded_address": "0x5a821",
+      "public_entry": "0x5a821",
+      "binary_offset": 831,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawmapview_asm_5a828",
+      "source": "src/engine/drawmapview.asm",
+      "binary": "drawmapview.bin",
+      "sha256": "13adc0257ff1a16f6e5c07429221ecbd5656f955dc25dbf470a208c13cc565bb",
+      "bytes": 6,
+      "raw_offset": "0x7fe28",
+      "loaded_address": "0x5a828",
+      "public_entry": "0x5a828",
+      "binary_offset": 835,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawmapview_asm_5a87a",
+      "source": "src/engine/drawmapview.asm",
+      "binary": "drawmapview.bin",
+      "sha256": "f85a5a2d70dd2abdf53510bd941e94f2f914d7e0735e457cc33c0e49f76ae3cf",
+      "bytes": 2,
+      "raw_offset": "0x7fe7a",
+      "loaded_address": "0x5a87a",
+      "public_entry": "0x5a87a",
+      "binary_offset": 841,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawmapview_asm_5a88a",
+      "source": "src/engine/drawmapview.asm",
+      "binary": "drawmapview.bin",
+      "sha256": "a15b139bb065618d001ed4b25ad84d6c003ec915f1b7fe967310bb980a026a49",
+      "bytes": 5,
+      "raw_offset": "0x7fe8a",
+      "loaded_address": "0x5a88a",
+      "public_entry": "0x5a88a",
+      "binary_offset": 843,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawmapview_asm_5a8ca",
+      "source": "src/engine/drawmapview.asm",
+      "binary": "drawmapview.bin",
+      "sha256": "b84af937feafe90be66454878f4290ddb3094a5446b1b0afdf9ac7910097a020",
+      "bytes": 398,
+      "raw_offset": "0x7feca",
+      "loaded_address": "0x5a8ca",
+      "public_entry": "0x5a8ca",
+      "binary_offset": 848,
+      "le_pointers": 5
     },
     {
       "symbol": "drawmapview_asm_5aa7b",
@@ -7470,7 +7662,7 @@
       "raw_offset": "0x8007b",
       "loaded_address": "0x5aa7b",
       "public_entry": "0x5aa7b",
-      "binary_offset": 1558,
+      "binary_offset": 1246,
       "le_pointers": 0
     },
     {
@@ -7482,7 +7674,7 @@
       "raw_offset": "0x8009f",
       "loaded_address": "0x5aa9f",
       "public_entry": "0x5aa9f",
-      "binary_offset": 1580,
+      "binary_offset": 1268,
       "le_pointers": 0
     },
     {
@@ -7494,7 +7686,7 @@
       "raw_offset": "0x800b8",
       "loaded_address": "0x5aab8",
       "public_entry": "0x5aab8",
-      "binary_offset": 1587,
+      "binary_offset": 1275,
       "le_pointers": 2
     },
     {
@@ -7506,7 +7698,7 @@
       "raw_offset": "0x8013d",
       "loaded_address": "0x5ab3d",
       "public_entry": "0x5ab3d",
-      "binary_offset": 1685,
+      "binary_offset": 1373,
       "le_pointers": 3
     },
     {
@@ -7518,7 +7710,7 @@
       "raw_offset": "0x80208",
       "loaded_address": "0x5ac08",
       "public_entry": "0x5ac08",
-      "binary_offset": 1853,
+      "binary_offset": 1541,
       "le_pointers": 0
     },
     {
@@ -7530,7 +7722,7 @@
       "raw_offset": "0x8022c",
       "loaded_address": "0x5ac2c",
       "public_entry": "0x5ac2c",
-      "binary_offset": 1875,
+      "binary_offset": 1563,
       "le_pointers": 0
     },
     {
@@ -7542,7 +7734,7 @@
       "raw_offset": "0x80245",
       "loaded_address": "0x5ac45",
       "public_entry": "0x5ac45",
-      "binary_offset": 1882,
+      "binary_offset": 1570,
       "le_pointers": 8
     },
     {
@@ -7554,7 +7746,7 @@
       "raw_offset": "0x8032b",
       "loaded_address": "0x5ad2b",
       "public_entry": "0x5ad2b",
-      "binary_offset": 2087,
+      "binary_offset": 1775,
       "le_pointers": 7
     },
     {
@@ -7566,7 +7758,7 @@
       "raw_offset": "0x803c2",
       "loaded_address": "0x5adc2",
       "public_entry": "0x5adc2",
-      "binary_offset": 2212,
+      "binary_offset": 1900,
       "le_pointers": 23
     },
     {
@@ -7578,7 +7770,7 @@
       "raw_offset": "0x804f4",
       "loaded_address": "0x5aef4",
       "public_entry": "0x5aef4",
-      "binary_offset": 2505,
+      "binary_offset": 2193,
       "le_pointers": 39
     },
     {
