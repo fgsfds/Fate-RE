@@ -656,3 +656,4 @@ engine/drawsprite_floor_right spfrght
 engine/drawsprite_floor_height_clip spfhclip
 engine/drawsprite_floor_project spfproj
 engine/drawsprite_floor_edge spfedge
+engine/drawsprite_floor_lower spflower

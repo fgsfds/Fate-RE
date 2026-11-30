@@ -1871,6 +1871,30 @@ OBJECT_NAMES.update(dict.fromkeys((
     'drawsprite_floor_edge_next_vertex_',
     'drawsprite_floor_edge_test_last_vertex_',
 ), 'spfedge'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawsprite_floor_lower_wrap_index_',
+    'drawsprite_floor_lower_scale_vertex_offsets_',
+    'drawsprite_floor_lower_test_column_interval_',
+    'drawsprite_floor_lower_stage_lower_slope_',
+    'drawsprite_floor_lower_subtract_start_y_',
+    'drawsprite_floor_lower_scale_slope_numerator_',
+    'drawsprite_floor_lower_stage_first_sample_',
+    'drawsprite_floor_lower_prepare_sample_run_',
+    'drawsprite_floor_lower_test_end_vertex_',
+), 'spflower'))
+OBJECT_NAMES['drawsprite_floor_lower_reused_floor_clip_next_index_'] = 'spfclip'
+OBJECT_NAMES['drawsprite_floor_lower_reused_floor_clip_loop_wrap_test_'] = 'spfclip'
+OBJECT_NAMES['drawsprite_floor_lower_reused_floor_edge_test_sample_count_'] = 'spfedge'
+OBJECT_NAMES['drawsprite_floor_lower_reused_floor_edge_test_upper_alignment_'] = 'spfedge'
+OBJECT_NAMES['drawsprite_floor_lower_reused_floor_edge_unaligned_first_sample_'] = 'spfedge'
+OBJECT_NAMES['drawsprite_floor_lower_reused_floor_edge_reserve_first_pair_'] = 'spfedge'
+OBJECT_NAMES['drawsprite_floor_lower_reused_floor_edge_start_row_pair_'] = 'spfedge'
+OBJECT_NAMES['drawsprite_floor_lower_reused_floor_edge_commit_row_pair_'] = 'spfedge'
+OBJECT_NAMES['drawsprite_floor_lower_reused_floor_edge_advance_pair_pointer_'] = 'spfedge'
+OBJECT_NAMES['drawsprite_floor_lower_reused_floor_edge_reserve_next_pair_'] = 'spfedge'
+OBJECT_NAMES['drawsprite_floor_lower_reused_floor_edge_test_odd_tail_'] = 'spfedge'
+OBJECT_NAMES['drawsprite_floor_lower_reused_floor_edge_store_tail_sample_'] = 'spfedge'
+OBJECT_NAMES['drawsprite_floor_lower_reused_floor_edge_next_vertex_'] = 'spfedge'
 OBJECT_NAMES['drawsprite_floor_edge_reused_floor_clip_next_index_'] = 'spfclip'
 OBJECT_NAMES['drawsprite_floor_edge_reused_floor_clip_loop_wrap_test_'] = 'spfclip'
 OBJECT_NAMES['drawsprite_floor_edge_reused_floor_height_clip_wrap_bottom_index_'] = 'spfhclip'
