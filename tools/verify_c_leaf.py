@@ -13524,6 +13524,95 @@ LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
 ), drawalls_parallax_records))
 
 
+DATA_OFFSETS.update({'_globalypanning': 0x286ac0, '_y_shift': 0x289146,
+    '_animation_flags': 0x1ed3a0, '_tile_dimensions': 0x1e5fe0,
+    '_tile_heights': 0x1f4020, '_powers_of_two': 0x14031})
+FUNCTION_ADDRESSES['multiply_visibility_'] = 0x457de
+LEAVES.update({
+    'drawalls_ceiling_visibility_byte_': (0x6adc6, 7),
+    'drawalls_ceiling_visibility_test_': (0x6adcd, 2),
+    'drawalls_ceiling_visibility_low_byte_': (0x6add1, 2),
+    'drawalls_ceiling_visibility_inputs_': (0x6add3, 11),
+    'drawalls_ceiling_visibility_store_': (0x6ade4, 5),
+    'drawalls_ceiling_panning_': (0x6ade9, 24),
+    'drawalls_ceiling_animation_': (0x6ae01, 34),
+    'drawalls_ceiling_packed_height_shift_': (0x6ae23, 56),
+    'drawalls_floor_visibility_byte_': (0x6b401, 7),
+    'drawalls_floor_visibility_test_': (0x6b408, 2),
+    'drawalls_floor_visibility_low_byte_': (0x6b40c, 2),
+    'drawalls_floor_visibility_inputs_': (0x6b40e, 11),
+    'drawalls_floor_visibility_store_': (0x6b41f, 5),
+    'drawalls_floor_panning_': (0x6b424, 19),
+    'drawalls_floor_y_panning_store_': (0x6b437, 5),
+    'drawalls_floor_animation_': (0x6b43c, 34),
+    'drawalls_floor_packed_height_shift_': (0x6b45e, 56),
+})
+LEAF_CODE_SLICES.update({
+    'drawalls_ceiling_visibility_byte_': ('scale_ceiling_visibility_', 8, 15, 49),
+    'drawalls_ceiling_visibility_test_': ('scale_ceiling_visibility_', 17, 19, 49),
+    'drawalls_ceiling_visibility_low_byte_': ('scale_ceiling_visibility_', 15, 17, 49),
+    'drawalls_ceiling_visibility_inputs_': ('scale_ceiling_visibility_', 21, 32, 49),
+    'drawalls_ceiling_visibility_store_': ('scale_ceiling_visibility_', 37, 42, 49),
+    'drawalls_ceiling_panning_': ('load_ceiling_panning_', 7, 31, 37),
+    'drawalls_ceiling_animation_': ('apply_parallax_animation_', 9, 43, 51),
+    'drawalls_ceiling_packed_height_shift_': ('load_parallax_height_shift_', 1, 57, 59),
+    'drawalls_floor_visibility_byte_': ('scale_floor_visibility_', 8, 15, 21),
+    'drawalls_floor_visibility_test_': ('scale_floor_visibility_', 17, 19, 21),
+    'drawalls_floor_visibility_low_byte_': ('scale_floor_visibility_', 15, 17, 21),
+    'drawalls_floor_visibility_inputs_': ('scale_ceiling_visibility_', 21, 32, 49),
+    'drawalls_floor_visibility_store_': ('scale_ceiling_visibility_', 37, 42, 49),
+    'drawalls_floor_panning_': ('load_floor_panning_', 7, 26, 28),
+    'drawalls_floor_y_panning_store_': ('load_ceiling_panning_', 26, 31, 37),
+    'drawalls_floor_animation_': ('apply_parallax_animation_', 9, 43, 51),
+    'drawalls_floor_packed_height_shift_': ('load_parallax_height_shift_', 1, 57, 59),
+})
+LEAF_CONTEXT_SHA256.update({
+    'load_ceiling_panning_': '8f000276befafdac0c15829066f7c191e738a9288e590c6f567eedc073d6c1c5',
+    'load_floor_panning_': 'd89092b15d5025dace84e68a03aa4437ac98203e1cb49732ff924d3d7a21ccdc',
+    'apply_parallax_animation_': 'ddc1445827c13642b4496f1fd26057124f1a5953d87f1a2464a984ebf1d54219',
+    'load_parallax_height_shift_': '50621f6e02f61136093856ece1c21e4fd81971709c005822a3710bbe9e2e699e',
+    'scale_ceiling_visibility_': 'f486284f61b04413556b564eba972ab4a057104e741c267443e2225454903710',
+    'scale_floor_visibility_': 'de72b6cdbf391483601c8952e9038ffe6f6b5f1a6eed933b2a273941562ac16b',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'load_ceiling_panning_': {17: ('_globalxpanning', False, 0), 27: ('_globalypanning', False, 0)},
+    'load_floor_panning_': {17: ('_globalxpanning', False, 0)},
+    'apply_parallax_animation_': {12: ('_picture', False, 0), 19: ('_animation_flags', False, 0), 32: ('animateoffs_', True, 0), 39: ('_picture', False, 0)},
+    'load_parallax_height_shift_': {4: ('_picture', False, 0), 12: ('_tile_dimensions', False, 0), 22: ('_y_shift', False, 0), 30: ('_tile_heights', False, 0), 37: ('_y_shift', False, 0), 44: ('_powers_of_two', False, 0), 53: ('_y_shift', False, 0)},
+    'scale_ceiling_visibility_': {28: ('_wall_visibility', False, 0), 33: ('multiply_visibility_', True, 0), 38: ('_wall_visibility', False, 0)},
+})
+drawalls_parallax_texture_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 17, 4, 9, False, [1, 2], [2, 1], 0, '_globalxpanning'],
+        [1, 27, 4, 9, False, [1, 2], [2, 2], 0, '_globalypanning'],
+        [1, 54, 4, 9, False, [1, 2], [2, 1], 0, '_globalxpanning'],
+        [1, 77, 4, 9, False, [1, 2], [2, 3], 0, '_picture'],
+        [1, 84, 4, 9, False, [1, 2], [2, 4], 0, '_animation_flags'],
+        [1, 97, 4, 9, True, [1, 2], [2, 5], 0, 'animateoffs_'],
+        [1, 104, 4, 9, False, [1, 2], [2, 3], 0, '_picture'],
+        [1, 120, 4, 9, False, [1, 2], [2, 3], 0, '_picture'],
+        [1, 128, 4, 9, False, [1, 2], [2, 6], 0, '_tile_dimensions'],
+        [1, 138, 4, 9, False, [1, 2], [2, 7], 0, '_y_shift'],
+        [1, 146, 4, 9, False, [1, 2], [2, 8], 0, '_tile_heights'],
+        [1, 153, 4, 9, False, [1, 2], [2, 7], 0, '_y_shift'],
+        [1, 160, 4, 9, False, [1, 2], [2, 9], 0, '_powers_of_two'],
+        [1, 169, 4, 9, False, [1, 2], [2, 7], 0, '_y_shift'],
+        [1, 203, 4, 9, False, [1, 2], [2, 10], 0, '_wall_visibility'],
+        [1, 208, 4, 9, True, [1, 2], [2, 11], 0, 'multiply_visibility_'],
+        [1, 213, 4, 9, False, [1, 2], [2, 10], 0, '_wall_visibility'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'load_ceiling_panning_',
+    'load_floor_panning_',
+    'apply_parallax_animation_',
+    'load_parallax_height_shift_',
+    'scale_ceiling_visibility_',
+    'scale_floor_visibility_',
+), drawalls_parallax_texture_records))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

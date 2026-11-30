@@ -2615,6 +2615,25 @@ OBJECT_NAMES.update(dict.fromkeys((
     'drawalls_parallax_floor_style_',
     'drawalls_parallax_floor_visibility_',
 ), 'bunchpar'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawalls_ceiling_visibility_byte_',
+    'drawalls_ceiling_visibility_test_',
+    'drawalls_ceiling_visibility_low_byte_',
+    'drawalls_ceiling_visibility_inputs_',
+    'drawalls_ceiling_visibility_store_',
+    'drawalls_ceiling_panning_',
+    'drawalls_ceiling_animation_',
+    'drawalls_ceiling_packed_height_shift_',
+    'drawalls_floor_visibility_byte_',
+    'drawalls_floor_visibility_test_',
+    'drawalls_floor_visibility_low_byte_',
+    'drawalls_floor_visibility_inputs_',
+    'drawalls_floor_visibility_store_',
+    'drawalls_floor_panning_',
+    'drawalls_floor_y_panning_store_',
+    'drawalls_floor_animation_',
+    'drawalls_floor_packed_height_shift_',
+), 'bunchtx'))
 OBJECT_NAMES['wallscan_remainder_texture_pointer_'] = 'owraster'
 OBJECT_NAMES['wallscan_remainder_row_offset_'] = 'owraster'
 

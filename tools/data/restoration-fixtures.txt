@@ -230,3 +230,4 @@ check_wallscan_return --exe {exe} --output {build}/wallscan-return-behavior.json
 check_drawalls_entry --exe {exe} --output {build}/drawalls_entry-behavior.json | bunchent
 check_drawalls_plane_select --exe {exe} --output {build}/drawalls_plane_select-behavior.json | bunchsel
 check_drawalls_parallax --exe {exe} --output {build}/drawalls_parallax-behavior.json | bunchpar
+check_drawalls_parallax_texture --exe {exe} --output {build}/drawalls_parallax_texture-behavior.json | bunchtx

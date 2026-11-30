@@ -681,3 +681,4 @@ engine/wallscan_remainder owrem
 engine/drawalls_entry bunchent
 engine/drawalls_plane_select bunchsel
 engine/drawalls_parallax bunchpar
+engine/drawalls_parallax_texture bunchtx
