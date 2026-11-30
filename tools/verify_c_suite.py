@@ -1882,6 +1882,18 @@ OBJECT_NAMES.update(dict.fromkeys((
     'drawsprite_floor_lower_prepare_sample_run_',
     'drawsprite_floor_lower_test_end_vertex_',
 ), 'spflower'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawsprite_floor_window_round_left_edge_',
+    'drawsprite_floor_window_round_right_edge_',
+    'drawsprite_floor_window_first_column_',
+    'drawsprite_floor_window_last_column_',
+    'drawsprite_floor_window_clip_upper_row_',
+    'drawsprite_floor_window_clip_lower_row_',
+    'drawsprite_floor_window_write_lower_row_',
+    'drawsprite_floor_window_test_viewport_loop_',
+    'drawsprite_floor_window_read_occluder_count_',
+), 'spfwind'))
+OBJECT_NAMES['drawsprite_floor_window_reused_floor_right_advance_crossing_output_'] = 'spfrght'
 OBJECT_NAMES['drawsprite_floor_lower_reused_floor_clip_next_index_'] = 'spfclip'
 OBJECT_NAMES['drawsprite_floor_lower_reused_floor_clip_loop_wrap_test_'] = 'spfclip'
 OBJECT_NAMES['drawsprite_floor_lower_reused_floor_edge_test_sample_count_'] = 'spfedge'

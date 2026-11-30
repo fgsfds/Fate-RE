@@ -1020,7 +1020,10 @@ DRAWSPRITE_PARTS = (
     ('drawsprite_floor_lower_pairs_loop', 0x4fce7, 2),
     ('drawsprite_floor_lower_tail_gate', 0x4fcec, 2),
     ('drawsprite_floor_lower_next_edge', 0x4fcfd, 6),
-    ('drawsprite_raster', 0x4fd03, 1390),
+    ('drawsprite_floor_window_entry', 0x4fd37, 2),
+    ('drawsprite_floor_window_loop_branch', 0x4fd8b, 2),
+    ('drawsprite_floor_window_occlusion_entry', 0x4fd97, 5),
+    ('drawsprite_raster', 0x4fd9c, 1237),
 )
 DRAWSPRITE_POINTERS = {
     0x012: 0x2f10a0, 0x021: 0x21c6e0, 0x028: 0x21d6e0, 0x059: 0x26d3a0,

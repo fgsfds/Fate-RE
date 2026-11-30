@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 2688,
-  "unique_code_bytes": 211831,
-  "le_pointers": 11858,
+  "routines": 2698,
+  "unique_code_bytes": 211975,
+  "le_pointers": 11869,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -19498,6 +19498,106 @@
       "loaded_address": "0x4fcf9",
       "bytes": 4,
       "le_pointers": 0
+    },
+    {
+      "symbol": "drawsprite_floor_window_round_left_edge_",
+      "object": "spfwind.obj",
+      "object_sha256": "eb0467da3c1054794b19f2d5fb6e24d944259e8f750f7ce93b1ad95131ef4b3a",
+      "sha256": "8ca8bf9fa74314629f82a30972f402ac1bf2cc6dd7fac791a263479f71300527",
+      "raw_offset": "0x75303",
+      "loaded_address": "0x4fd03",
+      "bytes": 16,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawsprite_floor_window_round_right_edge_",
+      "object": "spfwind.obj",
+      "object_sha256": "eb0467da3c1054794b19f2d5fb6e24d944259e8f750f7ce93b1ad95131ef4b3a",
+      "sha256": "4d20a9af956321ab6c8910826cdcaf783fd634156f5489387440b9b0e43b9627",
+      "raw_offset": "0x75313",
+      "loaded_address": "0x4fd13",
+      "bytes": 28,
+      "le_pointers": 2
+    },
+    {
+      "symbol": "drawsprite_floor_window_first_column_",
+      "object": "spfwind.obj",
+      "object_sha256": "eb0467da3c1054794b19f2d5fb6e24d944259e8f750f7ce93b1ad95131ef4b3a",
+      "sha256": "1ab8b0dfa7cc16e9861b49f3514583a4117060f9a516960d4ccaef3d4695a5a1",
+      "raw_offset": "0x7532f",
+      "loaded_address": "0x4fd2f",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawsprite_floor_window_last_column_",
+      "object": "spfwind.obj",
+      "object_sha256": "eb0467da3c1054794b19f2d5fb6e24d944259e8f750f7ce93b1ad95131ef4b3a",
+      "sha256": "88ba0788b9c1df042e2a8b786f1017a1b10a5ee1c6482da9218561dc077e2e07",
+      "raw_offset": "0x75333",
+      "loaded_address": "0x4fd33",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawsprite_floor_window_clip_upper_row_",
+      "object": "spfwind.obj",
+      "object_sha256": "eb0467da3c1054794b19f2d5fb6e24d944259e8f750f7ce93b1ad95131ef4b3a",
+      "sha256": "e7d0f6869e6d736ba55d99171a0de2935319736f9ca57c7e58ec64ee421a136c",
+      "raw_offset": "0x75339",
+      "loaded_address": "0x4fd39",
+      "bytes": 31,
+      "le_pointers": 3
+    },
+    {
+      "symbol": "drawsprite_floor_window_clip_lower_row_",
+      "object": "spfwind.obj",
+      "object_sha256": "eb0467da3c1054794b19f2d5fb6e24d944259e8f750f7ce93b1ad95131ef4b3a",
+      "sha256": "a44b8a960312dd0925fcbdf09ceef24f03a4a32c6f71ee6a9a7062e4156dba67",
+      "raw_offset": "0x75358",
+      "loaded_address": "0x4fd58",
+      "bytes": 40,
+      "le_pointers": 4
+    },
+    {
+      "symbol": "drawsprite_floor_window_reused_floor_right_advance_crossing_output_",
+      "object": "spfrght.obj",
+      "object_sha256": "91d80ffa26a3e516db354e6ada108702ee584332e48a3735c8b563814e9c69eb",
+      "sha256": "a9f51566bd6705f7ea6ad54bb9deb449f795582d6529a0e22207b8981233ec58",
+      "raw_offset": "0x75380",
+      "loaded_address": "0x4fd80",
+      "bytes": 1,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawsprite_floor_window_write_lower_row_",
+      "object": "spfwind.obj",
+      "object_sha256": "eb0467da3c1054794b19f2d5fb6e24d944259e8f750f7ce93b1ad95131ef4b3a",
+      "sha256": "308043e584d9727e7a85f8d1185a68c9f702cf096ad596eff91d61de523af438",
+      "raw_offset": "0x75381",
+      "loaded_address": "0x4fd81",
+      "bytes": 8,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "drawsprite_floor_window_test_viewport_loop_",
+      "object": "spfwind.obj",
+      "object_sha256": "eb0467da3c1054794b19f2d5fb6e24d944259e8f750f7ce93b1ad95131ef4b3a",
+      "sha256": "2e5accf7eb509690f7faa75e927cf1f7ad3feca2f3554c19da41b5fcf62404cc",
+      "raw_offset": "0x75389",
+      "loaded_address": "0x4fd89",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawsprite_floor_window_read_occluder_count_",
+      "object": "spfwind.obj",
+      "object_sha256": "eb0467da3c1054794b19f2d5fb6e24d944259e8f750f7ce93b1ad95131ef4b3a",
+      "sha256": "cdd043a5238567e61330f2f89f44ddb72068fa1b648be6b2a6686381f419beff",
+      "raw_offset": "0x7538d",
+      "loaded_address": "0x4fd8d",
+      "bytes": 10,
+      "le_pointers": 1
     },
     {
       "symbol": "ceilspritescan_",

@@ -207,3 +207,4 @@ check_drawsprite_floor_axis --exe {exe} --output {build}/drawsprite-floor-axis-b
 check_drawsprite_floor_clip --exe {exe} --output {build}/drawsprite-floor-clip-behavior.json | spfclip spfrght spfhclip
 check_drawsprite_floor_project --exe {exe} --output {build}/drawsprite-floor-project-behavior.json | spfproj spfclip
 check_drawsprite_floor_edge --exe {exe} --output {build}/drawsprite-floor-edge-behavior.json | spfedge spflower spfclip spfhclip
+check_drawsprite_floor_window --exe {exe} --output {build}/drawsprite-floor-window-behavior.json | spfwind spfrght

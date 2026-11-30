@@ -1500,54 +1500,21 @@ section .sprite_floor_lower_tail_gate align=1 vstart=0x4fcec follows=.sprite_flo
 section .sprite_floor_lower_next_edge align=1 vstart=0x4fcfd follows=.sprite_floor_lower_tail_gate
     jne near .branch_254f
 
-section .sprite_raster align=1 vstart=0x4fd03 follows=.sprite_floor_lower_next_edge
-    mov eax, dword [esp + 0x14]
-    add eax, 0xffff
-    sar eax, 0x10
-    mov dword [esp + 0x4c], eax
-    mov eax, dword [esp + 0xc]
-    add eax, 0xffff
-    mov edi, dword [windowy1]
-    sar eax, 0x10
-    mov esi, dword [windowy1]
-    mov dword [esp + 0x48], eax
-    mov ebp, dword [esp + 0x4c]
-    mov ecx, dword [esp + 0x48]
+.branch_266f equ 0x4fd39
+.branch_268e equ 0x4fd58
+.branch_26b6 equ 0x4fd80
+.branch_26bf equ 0x4fd89
+
+section .sprite_floor_window_entry align=1 vstart=0x4fd37 follows=.sprite_floor_lower_next_edge
     jmp short .branch_26bf
 
-.branch_266f:
-    mov eax, dword [windowx1]
-    add eax, ebp
-    movsx edx, word [nosplit eax*2 + startumost]
-    movsx eax, word [nosplit ebp*2 + uwall]
-    sub edx, esi
-    cmp eax, edx
-    jg short .branch_268e
-    mov eax, edx
-
-.branch_268e:
-    mov edx, dword [windowx1]
-    add edx, ebp
-    mov word [nosplit ebp*2 + uwall], ax
-    movsx edx, word [nosplit edx*2 + startdmost]
-    movsx eax, word [nosplit ebp*2 + dwall]
-    sub edx, edi
-    cmp eax, edx
-    jge short .branch_26b6
-    mov edx, eax
-
-.branch_26b6:
-    inc ebp
-    mov word [nosplit ebp*2 + engine_1a63de], dx
-
-.branch_26bf:
-    cmp ebp, ecx
+section .sprite_floor_window_loop_branch align=1 vstart=0x4fd8b follows=.sprite_floor_window_entry
     jle short .branch_266f
-    mov eax, dword [engine_140b1]
-    dec eax
-    mov dword [esp + 0x3c], eax
+
+section .sprite_floor_window_occlusion_entry align=1 vstart=0x4fd97 follows=.sprite_floor_window_loop_branch
     jmp near .branch_294d
 
+section .sprite_raster align=1 vstart=0x4fd9c follows=.sprite_floor_window_occlusion_entry
 .branch_26d2:
     mov eax, dword [ecx*4 + engine_1d5560]
     mov dword [esp + 0x38], eax

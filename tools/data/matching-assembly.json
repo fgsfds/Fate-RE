@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 1001,
-  "unique_code_bytes": 202808,
-  "le_pointers": 10691,
+  "routines": 1004,
+  "unique_code_bytes": 202664,
+  "le_pointers": 10680,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -10894,16 +10894,52 @@
       "le_pointers": 0
     },
     {
+      "symbol": "drawsprite_floor_window_entry",
+      "source": "src/engine/drawsprite.asm",
+      "binary": "drawsprite.bin",
+      "sha256": "fbb7f07a3891a57e6ceb1b9011e12bec736757ec78f919d2d81abc98146bc0c5",
+      "bytes": 2,
+      "raw_offset": "0x75337",
+      "loaded_address": "0x4fd37",
+      "public_entry": "0x4fd37",
+      "binary_offset": 1489,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawsprite_floor_window_loop_branch",
+      "source": "src/engine/drawsprite.asm",
+      "binary": "drawsprite.bin",
+      "sha256": "e5a61d50b50a8a848be9dea9f2dfe1602bb8a3acee00188736d22ba3f2b86f98",
+      "bytes": 2,
+      "raw_offset": "0x7538b",
+      "loaded_address": "0x4fd8b",
+      "public_entry": "0x4fd8b",
+      "binary_offset": 1491,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawsprite_floor_window_occlusion_entry",
+      "source": "src/engine/drawsprite.asm",
+      "binary": "drawsprite.bin",
+      "sha256": "052bdd71734ef0b8458d7dd29bb71d1cfe9818929073a37c17efe05aed8d482c",
+      "bytes": 5,
+      "raw_offset": "0x75397",
+      "loaded_address": "0x4fd97",
+      "public_entry": "0x4fd97",
+      "binary_offset": 1493,
+      "le_pointers": 0
+    },
+    {
       "symbol": "drawsprite_raster",
       "source": "src/engine/drawsprite.asm",
       "binary": "drawsprite.bin",
-      "sha256": "c4b1027ab606033964c54605ab6b699526a57c1bdac1e337a523cb7534da60b5",
-      "bytes": 1390,
-      "raw_offset": "0x75303",
-      "loaded_address": "0x4fd03",
-      "public_entry": "0x4fd03",
-      "binary_offset": 1489,
-      "le_pointers": 92
+      "sha256": "dc90386d1d782617120365bbb0e0e61776889617bed899efc6d2690a3819e63b",
+      "bytes": 1237,
+      "raw_offset": "0x7539c",
+      "loaded_address": "0x4fd9c",
+      "public_entry": "0x4fd9c",
+      "binary_offset": 1498,
+      "le_pointers": 81
     },
     {
       "symbol": "drawmaskwall_",
