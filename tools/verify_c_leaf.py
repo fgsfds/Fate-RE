@@ -14350,6 +14350,132 @@ LEAF_CODE_SLICES.update({
 })
 
 
+DATA_OFFSETS.update({'_walls': 0x2310a0, '_sectors': 0x27c3a0, '_initial_mask_count': 0x28914e})
+LEAVES.update({
+    'drawalls_first_wall_scan_': (0x6b926, 11),
+    'drawalls_right_bound_': (0x6b936, 7),
+    'drawalls_right_clip_test_': (0x6b93d, 30),
+    'drawalls_clip_search_start_': (0x6b95d, 2),
+    'drawalls_clip_column_test_': (0x6b961, 16),
+    'drawalls_clip_search_limit_': (0x6b974, 2),
+    'drawalls_clip_search_result_': (0x6b978, 2),
+    'drawalls_prepare_wall_neighbor_': (0x6b980, 95),
+    'drawalls_pick_left_bound_': (0x6b9e5, 11),
+    'drawalls_pick_right_bound_': (0x6b9f6, 2),
+    'drawalls_pick_above_opening_': (0x6b9fe, 17),
+    'drawalls_publish_upper_pick_': (0x6ba11, 37),
+    'drawalls_pick_below_opening_': (0x6ba38, 9),
+    'drawalls_publish_lower_pick_': (0x6ba43, 38),
+    'drawalls_pick_neighbor_test_': (0x6ba6b, 5),
+    'drawalls_publish_solid_pick_': (0x6ba72, 41),
+})
+LEAF_CODE_SLICES.update({
+    'drawalls_first_wall_scan_': ('find_first_wall_scan_', 6, 17, 22),
+    'drawalls_right_bound_': ('read_wall_right_', 0, 7, 8),
+    'drawalls_right_clip_test_': ('wall_right_is_visible_', 8, 38, 53),
+    'drawalls_clip_search_start_': ('start_wall_clip_search_', 1, 3, 5),
+    'drawalls_clip_column_test_': ('wall_clip_column_is_visible_', 0, 16, 25),
+    'drawalls_clip_search_limit_': ('wall_clip_search_before_right_', 0, 2, 4),
+    'drawalls_clip_search_result_': ('wall_clip_search_before_right_', 0, 2, 4),
+    'drawalls_prepare_wall_neighbor_': ('prepare_wall_neighbor_', 8, 103, 118),
+    'drawalls_pick_left_bound_': ('cursor_after_wall_start_', 7, 18, 32),
+    'drawalls_pick_right_bound_': ('cursor_before_wall_end_', 0, 2, 10),
+    'drawalls_pick_above_opening_': ('cursor_above_wall_opening_', 2, 19, 30),
+    'drawalls_publish_upper_pick_': ('pick_upper_wall_', 6, 43, 48),
+    'drawalls_pick_below_opening_': ('cursor_below_wall_opening_', 0, 9, 17),
+    'drawalls_publish_lower_pick_': ('pick_lower_wall_', 7, 45, 56),
+    'drawalls_pick_neighbor_test_': ('wall_has_neighbor_', 6, 11, 24),
+    'drawalls_publish_solid_pick_': ('pick_solid_wall_', 8, 49, 56),
+})
+LEAF_CONTEXT_SHA256.update({
+    'find_first_wall_scan_': 'a7f8634bca75498118bd0584ffb58658966540643defa9616b572e5f64499860',
+    'read_wall_right_': '2cbedaa8022b5a177a0701504a011a054b6bdd564a24138af2ee4049376b8a7f',
+    'wall_right_is_visible_': '866219862feeabf4b46d174aa8737a8be715b41253b709634a47d9b78a1decc7',
+    'start_wall_clip_search_': '223f0a05b3d9d16ecccc6e53b1bf8caca49b30e9ded3a5072b6e36402660cb4f',
+    'wall_clip_column_is_visible_': '7153a5d364e180b4d0e77fc2be93e1839c571bc70a5670c3186a34b66e9670f8',
+    'wall_clip_search_before_right_': '9420108aff18767c69ba8de3a25a142afb3d12c5434a24edb9ff6c13f6d42de3',
+    'prepare_wall_neighbor_': '69ea258517d1b6ac293888bdc52bdef19849a13d09f8b3fd38fb402f47eaa601',
+    'cursor_after_wall_start_': '39269c4a45c6b1ee3741a13ba409fa77572fb5509d0c45d4448f2d71e70b0789',
+    'cursor_before_wall_end_': 'c361c54a654e144800634d64bab2e6e06c4570b44c80868fe9ce6cb0718eb026',
+    'cursor_above_wall_opening_': 'da757f8b35b3518a6dd938c289ce02d6b64ccfc991fe7e1d38914a2f2aef66f9',
+    'cursor_below_wall_opening_': '012b20637b1ea356ca25d689d40f031921ae8f68d6cb3c09d9ae4a5e4f0d2b5d',
+    'pick_upper_wall_': '5d63484cd50ae631835182b0e622e153061d715714d09a434b1b882abbd82d75',
+    'pick_lower_wall_': '1918a35f7af7a968f50edd3f953e07846f407de47a0e79f6652f33665f1933e7',
+    'wall_has_neighbor_': '8b36631803149592860a680b9ae6371ef9a63ac014b994b71d0fcf885c8d4dfd',
+    'pick_solid_wall_': 'cf9390eaa1a6cd492ff42218bc164865a5f9c763ac7d5fe26e626afd28603a57',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'find_first_wall_scan_': {13: ('_bunchfirst', False, 0)},
+    'read_wall_right_': {3: ('_right_bound', False, 0)},
+    'wall_right_is_visible_': {11: ('_left_bound', False, 0), 19: ('_upper_plane_edge', False, 0), 27: ('_lower_clip_edge', False, 0)},
+    'wall_clip_column_is_visible_': {4: ('_upper_plane_edge', False, 0), 12: ('_lower_clip_edge', False, 0)},
+    'prepare_wall_neighbor_': {16: ('_scan_wall', False, 0), 21: ('_walls', False, 0), 54: ('_sectors', False, 0), 64: ('_occluder_count', False, 0), 77: ('_initial_mask_count', False, 0), 92: ('_picking_state', False, 0)},
+    'cursor_after_wall_start_': {12: ('_picking_x', False, 0)},
+    'cursor_above_wall_opening_': {6: ('_picking_y', False, 0), 13: ('_upper_clip_edge', False, 0)},
+    'cursor_below_wall_opening_': {3: ('_lower_plane_edge', False, 0)},
+    'pick_upper_wall_': {12: ('_selected_sector', False, 0), 22: ('_selected_wall', False, 0), 33: ('_selected_kind', False, 0), 39: ('_picking_state', False, 0)},
+    'pick_lower_wall_': {23: ('_selected_sector', False, 0), 30: ('_selected_kind', False, 0), 41: ('_picking_state', False, 0), 47: ('_selected_wall', False, 0)},
+    'pick_solid_wall_': {21: ('_selected_sector', False, 0), 28: ('_selected_kind', False, 0), 39: ('_picking_state', False, 0), 45: ('_selected_wall', False, 0)},
+})
+drawalls_wall_prefix_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 13, 4, 9, False, [1, 2], [2, 1], 0, '_bunchfirst'],
+        [1, 25, 4, 9, False, [1, 2], [2, 2], 0, '_right_bound'],
+        [1, 41, 4, 9, False, [1, 2], [2, 3], 0, '_left_bound'],
+        [1, 49, 4, 9, False, [1, 2], [2, 4], 0, '_upper_plane_edge'],
+        [1, 57, 4, 9, False, [1, 2], [2, 5], 0, '_lower_clip_edge'],
+        [1, 92, 4, 9, False, [1, 2], [2, 4], 0, '_upper_plane_edge'],
+        [1, 100, 4, 9, False, [1, 2], [2, 5], 0, '_lower_clip_edge'],
+        [1, 133, 4, 9, False, [1, 2], [2, 6], 0, '_scan_wall'],
+        [1, 138, 4, 9, False, [1, 2], [2, 7], 0, '_walls'],
+        [1, 171, 4, 9, False, [1, 2], [2, 8], 0, '_sectors'],
+        [1, 181, 4, 9, False, [1, 2], [2, 9], 0, '_occluder_count'],
+        [1, 194, 4, 9, False, [1, 2], [2, 10], 0, '_initial_mask_count'],
+        [1, 209, 4, 9, False, [1, 2], [2, 11], 0, '_picking_state'],
+        [1, 247, 4, 9, False, [1, 2], [2, 12], 0, '_picking_x'],
+        [1, 283, 4, 9, False, [1, 2], [2, 13], 0, '_picking_y'],
+        [1, 290, 4, 9, False, [1, 2], [2, 14], 0, '_upper_clip_edge'],
+        [1, 310, 4, 9, False, [1, 2], [2, 15], 0, '_lower_plane_edge'],
+        [1, 336, 4, 9, False, [1, 2], [2, 16], 0, '_selected_sector'],
+        [1, 346, 4, 9, False, [1, 2], [2, 17], 0, '_selected_wall'],
+        [1, 357, 4, 9, False, [1, 2], [2, 18], 0, '_selected_kind'],
+        [1, 363, 4, 9, False, [1, 2], [2, 11], 0, '_picking_state'],
+        [1, 395, 4, 9, False, [1, 2], [2, 16], 0, '_selected_sector'],
+        [1, 402, 4, 9, False, [1, 2], [2, 18], 0, '_selected_kind'],
+        [1, 413, 4, 9, False, [1, 2], [2, 11], 0, '_picking_state'],
+        [1, 419, 4, 9, False, [1, 2], [2, 17], 0, '_selected_wall'],
+        [1, 473, 4, 9, False, [1, 2], [2, 16], 0, '_selected_sector'],
+        [1, 480, 4, 9, False, [1, 2], [2, 18], 0, '_selected_kind'],
+        [1, 491, 4, 9, False, [1, 2], [2, 11], 0, '_picking_state'],
+        [1, 497, 4, 9, False, [1, 2], [2, 17], 0, '_selected_wall'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'find_first_wall_scan_',
+    'read_wall_right_',
+    'wall_right_is_visible_',
+    'start_wall_clip_search_',
+    'wall_clip_column_is_visible_',
+    'wall_clip_search_before_right_',
+    'prepare_wall_neighbor_',
+    'cursor_after_wall_start_',
+    'cursor_before_wall_end_',
+    'cursor_above_wall_opening_',
+    'cursor_below_wall_opening_',
+    'pick_upper_wall_',
+    'pick_lower_wall_',
+    'wall_has_neighbor_',
+    'pick_solid_wall_',
+), drawalls_wall_prefix_records))
+LEAVES.update({
+    'drawalls_clip_search_advance_': (440691, 1),
+})
+LEAF_CODE_SLICES.update({
+    'drawalls_clip_search_advance_': ('advance_sky_column_', 1, 2, 4),
+})
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

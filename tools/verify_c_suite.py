@@ -2779,6 +2779,27 @@ OBJECT_NAMES.update(dict.fromkeys((
     'drawalls_floor_next_picture_',
 ), 'bunchgap'))
 OBJECT_NAMES.update(dict.fromkeys((
+    'drawalls_first_wall_scan_',
+    'drawalls_right_bound_',
+    'drawalls_right_clip_test_',
+    'drawalls_clip_search_start_',
+    'drawalls_clip_column_test_',
+    'drawalls_clip_search_limit_',
+    'drawalls_clip_search_result_',
+    'drawalls_prepare_wall_neighbor_',
+    'drawalls_pick_left_bound_',
+    'drawalls_pick_right_bound_',
+    'drawalls_pick_above_opening_',
+    'drawalls_publish_upper_pick_',
+    'drawalls_pick_below_opening_',
+    'drawalls_publish_lower_pick_',
+    'drawalls_pick_neighbor_test_',
+    'drawalls_publish_solid_pick_',
+), 'bunchwal'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawalls_clip_search_advance_',
+), 'bunchend'))
+OBJECT_NAMES.update(dict.fromkeys((
     'drawalls_ceiling_parallax_depth_cosine_start_',
     'drawalls_ceiling_parallax_depth_cosine_limit_',
     'drawalls_floor_parallax_depth_cosine_start_',
