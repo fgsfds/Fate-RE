@@ -285,3 +285,4 @@ check_rotated_sprite_dispatch --exe {exe} --output {build}/rotated-sprite-dispat
 check_rotated_sprite_generic_edges --exe {exe} --output {build}/rotated-sprite-generic-edges-behavior.json | rotgedge
 check_rotated_sprite_generic_tail --exe {exe} --output {build}/rotated-sprite-generic-tail-behavior.json | rotgtail rotgedge
 check_rotated_sprite_vertical --exe {exe} --output {build}/rotated-sprite-vertical-behavior.json | rotvert rotdisp
+check_rotated_sprite_four_column --exe {exe} --output {build}/rotated-sprite-four-column-behavior.json | rotfour
