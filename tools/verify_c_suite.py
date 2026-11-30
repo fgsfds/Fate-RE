@@ -2954,6 +2954,37 @@ OBJECT_NAMES.update(dict.fromkeys((
     'drawalls_one_way_wall_publish_pick_',
 ), 'bunchone'))
 OBJECT_NAMES.update(dict.fromkeys((
+    'drawalls_wall_tail_visible_count_',
+    'drawalls_wall_tail_neighbor_bitset_',
+    'drawalls_wall_tail_right_clip_',
+    'drawalls_wall_tail_scan_right_edge_',
+    'drawalls_wall_tail_scan_left_edge_',
+    'drawalls_wall_tail_restore_occluder_state_',
+), 'bunchtal'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawalls_wall_tail_next_scan_',
+), 'bunchdep'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawalls_wall_tail_advance_column_',
+    'drawalls_wall_tail_store_next_scan_',
+    'drawalls_wall_tail_load_next_scan_',
+    'drawalls_wall_tail_test_next_scan_',
+), 'bunchend'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawalls_wall_tail_one_way_guard_',
+), 'bunchone'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawalls_wall_tail_left_start_',
+), 'bunchprt'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawalls_wall_tail_neighbor_guard_',
+), 'bunchsol'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawalls_wall_tail_column_clip_',
+    'drawalls_wall_tail_column_limit_',
+    'drawalls_wall_tail_column_result_',
+), 'bunchwal'))
+OBJECT_NAMES.update(dict.fromkeys((
     'drawalls_one_way_wall_clip_advance_',
     'drawalls_lower_wall_clip_advance_',
 ), 'bunchend'))

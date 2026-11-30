@@ -695,3 +695,4 @@ engine/drawalls_wall_upper bunchupr
 engine/drawalls_wall_lower_portal bunchlpr
 engine/drawalls_wall_lower bunchlow
 engine/drawalls_wall_one_way bunchone
+engine/drawalls_wall_tail bunchtal

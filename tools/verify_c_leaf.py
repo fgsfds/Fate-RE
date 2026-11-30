@@ -15560,6 +15560,89 @@ LEAF_CODE_SLICES.update({
 })
 
 
+DATA_OFFSETS.update({'_engine_data': 0, '_build_bit_masks': 0x14029})
+FUNCTION_ADDRESSES['scansector_'] = 0x44bd6
+LEAVES.update({
+    'drawalls_wall_tail_visible_count_': (0x6ca28, 8),
+    'drawalls_wall_tail_neighbor_bitset_': (0x6ca36, 35),
+    'drawalls_wall_tail_right_clip_': (0x6ca7f, 16),
+    'drawalls_wall_tail_scan_right_edge_': (0x6ca91, 10),
+    'drawalls_wall_tail_scan_left_edge_': (0x6cab5, 10),
+    'drawalls_wall_tail_restore_occluder_state_': (0x6caca, 48),
+})
+LEAF_CODE_SLICES.update({
+    'drawalls_wall_tail_visible_count_': ('wall_bunch_has_columns_', 0, 8, 17),
+    'drawalls_wall_tail_neighbor_bitset_': ('adjoining_sector_was_scanned_', 7, 42, 56),
+    'drawalls_wall_tail_right_clip_': ('portal_right_column_open_', 1, 17, 27),
+    'drawalls_wall_tail_scan_right_edge_': ('scan_adjoining_sector_', 6, 16, 21),
+    'drawalls_wall_tail_scan_left_edge_': ('scan_adjoining_sector_', 6, 16, 21),
+    'drawalls_wall_tail_restore_occluder_state_': ('close_all_wall_columns_', 8, 56, 63),
+})
+LEAF_CONTEXT_SHA256.update({
+    'wall_bunch_has_columns_': 'a88ee1a503cfce8fe8d97a857e45405313312eb80834d0551a039dbd5ab3ebe0',
+    'adjoining_sector_was_scanned_': 'c38ceeb8311cf98a883049990b1c71475d44b3f8e2edb38d3c30bb1c23591a83',
+    'portal_right_column_open_': '2f37fd9e352abd943ea6826ad6fa8c8a8bd9e3687762948d4f9847500edaf52d',
+    'scan_adjoining_sector_': '3cd719a8b29a0710a5d19796c57aba961bd9585c6177db5f73f51fdef0506a4f',
+    'close_all_wall_columns_': 'f962462cc871b69afa756c91cb0c298c426fcc2d667a2a39c06b056059c33718',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'wall_bunch_has_columns_': {3: ('_visible_columns', False, 0)},
+    'adjoining_sector_was_scanned_': {18: ('_engine_data', False, 2018592), 31: ('_build_bit_masks', False, 0)},
+    'portal_right_column_open_': {5: ('_upper_plane_edge', False, 0), 13: ('_lower_clip_edge', False, 0)},
+    'scan_adjoining_sector_': {12: ('scansector_', True, 0)},
+    'close_all_wall_columns_': {13: ('_occluder_count', False, 0), 23: ('_initial_mask_count', False, 0), 41: ('_occluded_scans', False, 4294967292), 47: ('_occlusion_type', False, 4294967295), 52: ('_occluder_count', False, 0)},
+})
+drawalls_wall_tail_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 3, 4, 9, False, [1, 2], [2, 1], 0, '_visible_columns'],
+        [1, 35, 4, 9, False, [1, 2], [2, 2], 0, '_engine_data'],
+        [1, 48, 4, 9, False, [1, 2], [2, 3], 0, '_build_bit_masks'],
+        [1, 78, 4, 9, False, [1, 2], [2, 4], 0, '_upper_plane_edge'],
+        [1, 86, 4, 9, False, [1, 2], [2, 5], 0, '_lower_clip_edge'],
+        [1, 112, 4, 9, True, [1, 2], [2, 6], 0, 'scansector_'],
+        [1, 134, 4, 9, False, [1, 2], [2, 7], 0, '_occluder_count'],
+        [1, 144, 4, 9, False, [1, 2], [2, 8], 0, '_initial_mask_count'],
+        [1, 162, 4, 9, False, [1, 2], [2, 9], 0, '_occluded_scans'],
+        [1, 168, 4, 9, False, [1, 2], [2, 10], 0, '_occlusion_type'],
+        [1, 173, 4, 9, False, [1, 2], [2, 7], 0, '_occluder_count'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'wall_bunch_has_columns_',
+    'adjoining_sector_was_scanned_',
+    'portal_right_column_open_',
+    'scan_adjoining_sector_',
+    'close_all_wall_columns_',
+), drawalls_wall_tail_records))
+LEAVES.update({
+    'drawalls_wall_tail_neighbor_guard_': (445023, 5),
+    'drawalls_wall_tail_one_way_guard_': (445034, 15),
+    'drawalls_wall_tail_left_start_': (445085, 4),
+    'drawalls_wall_tail_column_clip_': (445091, 16),
+    'drawalls_wall_tail_advance_column_': (445121, 1),
+    'drawalls_wall_tail_column_limit_': (445122, 2),
+    'drawalls_wall_tail_column_result_': (445126, 2),
+    'drawalls_wall_tail_next_scan_': (445178, 12),
+    'drawalls_wall_tail_store_next_scan_': (445190, 4),
+    'drawalls_wall_tail_load_next_scan_': (445194, 4),
+    'drawalls_wall_tail_test_next_scan_': (445198, 2),
+})
+LEAF_CODE_SLICES.update({
+    'drawalls_wall_tail_neighbor_guard_': ('solid_wall_has_neighbor_', 6, 11, 24),
+    'drawalls_wall_tail_one_way_guard_': ('one_way_wall_active_', 6, 21, 34),
+    'drawalls_wall_tail_left_start_': ('start_portal_top_clip_', 7, 11, 17),
+    'drawalls_wall_tail_column_clip_': ('wall_clip_column_is_visible_', 0, 16, 25),
+    'drawalls_wall_tail_advance_column_': ('advance_sky_column_', 1, 2, 4),
+    'drawalls_wall_tail_column_limit_': ('wall_clip_search_before_right_', 0, 2, 4),
+    'drawalls_wall_tail_column_result_': ('wall_clip_search_before_right_', 0, 2, 4),
+    'drawalls_wall_tail_next_scan_': ('next_sky_scan_', 6, 18, 23),
+    'drawalls_wall_tail_store_next_scan_': ('record_sky_scan_', 8, 12, 38),
+    'drawalls_wall_tail_load_next_scan_': ('record_sky_scan_', 14, 18, 38),
+    'drawalls_wall_tail_test_next_scan_': ('record_sky_scan_', 21, 23, 38),
+})
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
