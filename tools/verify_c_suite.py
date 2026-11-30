@@ -11,6 +11,7 @@ from compare_exe import TARGET_SHA256
 from le_fixups import read_le_fixups
 from match_objects import read_object
 from verify_c_leaf import (LEAVES, EMPTY_GAME_HOOKS, DISABLED_MENU_HOOKS, DATA_OFFSETS,
+                           AUTOMAP_ALIGNMENT_REUSED_LEAVES,
                            AUTOMAP_SPRITE_MATERIAL_REUSED_LEAVES,
                            AUTOMAP_REUSED_LEAVES,
                            CODE_OFFSETS, FUNCTION_ADDRESSES,
@@ -4503,6 +4504,32 @@ OBJECT_NAMES.update(dict.fromkeys((
     'automap_sprite_raster_5b0cf_',
     'automap_sprite_raster_5b121_',
 ), 'mapsrast'))
+OBJECT_NAMES.update({name: OBJECT_NAMES[source] for name, source in AUTOMAP_ALIGNMENT_REUSED_LEAVES.items()})
+OBJECT_NAMES.update(dict.fromkeys((
+    'automap_wall_alignment_5a2e2_',
+    'automap_wall_alignment_5a2f0_',
+    'automap_wall_alignment_5a2f9_',
+    'automap_wall_alignment_5a2ff_',
+    'automap_wall_alignment_5a301_',
+    'automap_wall_alignment_5a36a_',
+    'automap_wall_alignment_5a374_',
+    'automap_wall_alignment_5a376_',
+    'automap_wall_alignment_5a3de_',
+    'automap_wall_alignment_5a3e2_',
+    'automap_wall_alignment_5a3e8_',
+    'automap_wall_alignment_5a3eb_',
+    'automap_wall_alignment_5a3ee_',
+    'automap_wall_alignment_5a3f4_',
+    'automap_wall_alignment_5a3f6_',
+    'automap_wall_alignment_5a412_',
+    'automap_wall_alignment_5a414_',
+    'automap_wall_alignment_5a436_',
+    'automap_wall_alignment_5a45f_',
+    'automap_wall_alignment_5a48f_',
+    'automap_wall_alignment_5a4e9_',
+    'automap_wall_alignment_5a4f6_',
+    'automap_wall_alignment_5a506_',
+), 'mapalign'))
 OBJECT_NAMES.update(dict.fromkeys((
     'neartag_sprite_scan_high_tag_mode_',
     'neartag_sprite_scan_high_tag_mode_zero_extend_',

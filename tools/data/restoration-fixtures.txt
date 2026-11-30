@@ -297,3 +297,4 @@ check_automap_sprites --exe {exe} --output {build}/automap-sprites-behavior.json
 check_automap_corners --exe {exe} --output {build}/automap-corners-behavior.json | mapcorn
 check_automap_sprite_material --exe {exe} --output {build}/automap-sprite-material-behavior.json | mapspmat mapsect
 check_automap_sprite_raster --exe {exe} --output {build}/automap-sprite-raster-behavior.json | mapsrast
+check_automap_wall_alignment --exe {exe} --output {build}/automap-wall-alignment-behavior.json | mapalign mapsrast
