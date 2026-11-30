@@ -1762,6 +1762,34 @@ OBJECT_NAMES.update(dict.fromkeys((
     'drawsprite_floor_axis_check_floor_back_face_',
     'drawsprite_floor_axis_swap_corner_winding_',
 ), 'spfaxis'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawsprite_floor_clip_four_input_vertices_',
+    'drawsprite_floor_clip_init_first_plane_',
+    'drawsprite_floor_clip_next_index_',
+    'drawsprite_floor_clip_loop_wrap_test_',
+    'drawsprite_floor_clip_wrap_index_',
+    'drawsprite_floor_clip_stage_relations_',
+    'drawsprite_floor_clip_read_next_left_relation_',
+    'drawsprite_floor_clip_test_visible_vertex_',
+    'drawsprite_floor_clip_scale_vertex_offsets_',
+    'drawsprite_floor_clip_emit_visible_vertex_',
+    'drawsprite_floor_clip_test_crossing_',
+    'drawsprite_floor_clip_fraction_numerator_',
+    'drawsprite_floor_clip_save_fraction_',
+    'drawsprite_floor_clip_stage_side_delta_',
+    'drawsprite_floor_clip_scale_side_delta_',
+    'drawsprite_floor_clip_emit_side_intersection_',
+    'drawsprite_floor_clip_load_height_end_',
+    'drawsprite_floor_clip_save_out_offset_',
+    'drawsprite_floor_clip_stage_height_delta_',
+    'drawsprite_floor_clip_emit_height_intersection_',
+    'drawsprite_floor_clip_stage_depth_delta_',
+    'drawsprite_floor_clip_scale_depth_delta_',
+    'drawsprite_floor_clip_emit_depth_intersection_',
+    'drawsprite_floor_clip_advance_plane_edge_',
+    'drawsprite_floor_clip_test_plane_end_',
+    'drawsprite_floor_clip_test_output_count_',
+), 'spfclip'))
 OBJECT_NAMES['drawsprite_wall_floor_basis_reused_wall_basis_x_flip_flag_'] = 'spwbasis'
 OBJECT_NAMES['drawsprite_wall_floor_basis_reused_wall_basis_invert_x_'] = 'spwbasis'
 OBJECT_NAMES['drawsprite_wall_floor_basis_reused_wall_basis_y_flip_flag_'] = 'spwbasis'
