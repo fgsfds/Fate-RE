@@ -1042,104 +1042,58 @@ section .sprite_rows_lower_gate align=1 vstart=0x4ee9b follows=.sprite_rows_lowe
 section .sprite_rows_lower_loop align=1 vstart=0x4eea7 follows=.sprite_rows_lower_gate
     jle short .branch_17ba
 
-section .sprite_raster align=1 vstart=0x4eead follows=.sprite_rows_lower_loop
-.branch_17e3:
-    mov ecx, dword [esp + 0x3c]
-    test ecx, ecx
+.branch_17e3 equ 0x4eead
+.branch_1860 equ 0x4ef2a
+.branch_1890 equ 0x4ef5a
+
+section .sprite_pick_more_occluders align=1 vstart=0x4eeb3 follows=.sprite_rows_lower_loop
     jge near .branch_13a9
-    movsx eax, word [engine_28912a]
-    cmp eax, 1
-    jl short .branch_1860
-    mov eax, dword [engine_14187]
-    cmp eax, dword [engine_1c715c]
-    jl short .branch_1860
-    cmp eax, dword [engine_1c515c]
-    jg short .branch_1860
-    lea edx, [eax + eax]
-    mov ebp, dword [engine_2863cc]
-    movsx eax, word [edx + uwall]
-    cmp eax, ebp
-    jg short .branch_1860
-    movsx eax, word [edx + dwall]
-    cmp eax, ebp
-    jl short .branch_1860
-    mov eax, dword [esp + 0x98]
-    mov word [engine_289124], ax
-    mov eax, dword [esp + 0xc0]
-    mov edx, 1
-    mov word [engine_289128], ax
-    mov eax, 3
-    mov word [engine_28912a], dx
-    mov word [engine_289122], ax
 
-.branch_1860:
-    test byte [esp + 0x64], 2
+section .sprite_pick_inactive align=1 vstart=0x4eec3 follows=.sprite_pick_more_occluders
+    jl short .branch_1860
+
+section .sprite_pick_outside_left align=1 vstart=0x4eed0 follows=.sprite_pick_inactive
+    jl short .branch_1860
+
+section .sprite_pick_outside_right align=1 vstart=0x4eed8 follows=.sprite_pick_outside_left
+    jg short .branch_1860
+
+section .sprite_pick_above align=1 vstart=0x4eeec follows=.sprite_pick_outside_right
+    jg short .branch_1860
+
+section .sprite_pick_below align=1 vstart=0x4eef7 follows=.sprite_pick_above
+    jl short .branch_1860
+
+section .sprite_pick_translucent align=1 vstart=0x4ef2f follows=.sprite_pick_below
     jne short .branch_1890
-    push lwall
-    mov ecx, dwall
-    mov ebx, uwall
-    push swall
-    mov edx, dword [engine_1c515c]
-    mov eax, dword [engine_1c715c]
-    call maskwallscan
+
+section .sprite_pick_opaque_done align=1 vstart=0x4ef55 follows=.sprite_pick_translucent
     jmp near .branch_2b9c
 
-.branch_1890:
-    mov edx, dword [engine_1c515c]
-    mov eax, dword [engine_1c715c]
-    call transmaskwallscan
+section .sprite_pick_translucent_done align=1 vstart=0x4ef6a follows=.sprite_pick_opaque_done
     jmp near .branch_2b9c
 
-.branch_18a5:
-    cmp eax, 0x20
+.branch_18a5 equ 0x4ef6f
+.branch_18dd equ 0x4efa7
+.branch_18ea equ 0x4efb4
+.branch_18fc equ 0x4efc6
+
+section .sprite_floor_orientation align=1 vstart=0x4ef72 follows=.sprite_pick_translucent_done
     jne near .branch_2b9c
-    test ch, 0x40
+
+section .sprite_floor_one_sided align=1 vstart=0x4ef7b follows=.sprite_floor_orientation
     je short .branch_18dd
-    mov edx, dword [esp + 0x6c]
-    mov eax, dword [globalposz]
-    cmp eax, dword [edx + 8]
-    setg al
-    mov edx, eax
-    and edx, 0xff
-    test ch, 8
-    sete al
-    and eax, 0xff
-    cmp edx, eax
+
+section .sprite_floor_wrong_side align=1 vstart=0x4efa1 follows=.sprite_floor_one_sided
     je near .branch_2b9c
 
-.branch_18dd:
-    mov eax, dword [esp + 0x64]
-    and eax, 4
-    test eax, eax
+section .sprite_floor_x_flip align=1 vstart=0x4efb0 follows=.sprite_floor_wrong_side
     jle short .branch_18ea
-    neg ebp
 
-.branch_18ea:
-    mov eax, dword [esp + 0x64]
-    and eax, 8
-    test eax, eax
+section .sprite_floor_y_flip align=1 vstart=0x4efbd follows=.sprite_floor_x_flip
     jle short .branch_18fc
-    neg dword [esp + 0xb0]
 
-.branch_18fc:
-    movsx eax, word [esp + 0xbc]
-    mov ecx, dword [esp + 0x6c]
-    movsx edx, word [nosplit eax*2 + tilesizx]
-    movsx eax, word [nosplit eax*2 + move_tile_heights]
-    mov esi, dword [globalposx]
-    mov dword [esp + 0x9c], eax
-    mov eax, dword [esp + 0x6c]
-    mov edi, dword [globalposy]
-    mov ecx, dword [ecx + 4]
-    mov eax, dword [eax]
-    sub ecx, edi
-    sub eax, esi
-    mov edi, ecx
-    mov dword [esp + 0x1c], eax
-    mov esi, dword [engine_286af8]
-    mov ebx, dword [esp + 0x1c]
-    mov eax, dword [engine_286ac8]
-    mov dword [esp + 0x60], edx
+section .sprite_floor_rotate_depth align=1 vstart=0x4f01b follows=.sprite_floor_y_flip
     imul ebx
     xchg esi, eax
     mov ebx, edx
@@ -1147,12 +1101,8 @@ section .sprite_raster align=1 vstart=0x4eead follows=.sprite_rows_lower_loop
     add eax, esi
     adc edx, ebx
     shrd eax, edx, 0xa
-    mov edi, dword [esp + 0x1c]
-    mov esi, dword [engine_286af8]
-    mov dword [engine_199130], eax
-    mov ebx, ecx
-    mov eax, dword [engine_286ac8]
-    neg esi
+
+section .sprite_floor_rotate_side align=1 vstart=0x4f042 follows=.sprite_floor_rotate_depth
     imul ebx
     xchg esi, eax
     mov ebx, edx
@@ -1160,8 +1110,8 @@ section .sprite_raster align=1 vstart=0x4eead follows=.sprite_rows_lower_loop
     add eax, esi
     adc edx, ebx
     shrd eax, edx, 0xa
-    mov edx, dword [esp + 0x6c]
-    mov dword [engine_1990b0], eax
+
+section .sprite_raster align=1 vstart=0x4f05a follows=.sprite_floor_rotate_side
     movsx edx, word [edx + 0x1c]
     movsx eax, word [engine_289148]
     add edx, 0x800

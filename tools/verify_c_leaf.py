@@ -8992,6 +8992,224 @@ LEAF_CODE_SLICES['drawsprite_wall_rows_reused_scale_record_index_'] = ('wall_occ
 DATA_OFFSETS.update({
 })
 
+LEAVES.update({
+    'drawsprite_wall_pick_more_occluders_': (0x744ad, 6),
+    'drawsprite_wall_pick_pick_state_': (0x744b9, 10),
+    'drawsprite_wall_pick_left_edge_': (0x744c5, 11),
+    'drawsprite_wall_pick_right_edge_': (0x744d2, 6),
+    'drawsprite_wall_pick_row_offset_': (0x744da, 3),
+    'drawsprite_wall_pick_pick_y_': (0x744dd, 6),
+    'drawsprite_wall_pick_upper_row_': (0x744e3, 9),
+    'drawsprite_wall_pick_lower_row_': (0x744ee, 9),
+    'drawsprite_wall_pick_save_pick_': (0x744f9, 49),
+    'drawsprite_wall_pick_translucency_flag_': (0x7452a, 5),
+    'drawsprite_wall_pick_push_texture_cols_': (0x74531, 5),
+    'drawsprite_wall_pick_lower_rows_': (0x74536, 5),
+    'drawsprite_wall_pick_upper_rows_': (0x7453b, 5),
+    'drawsprite_wall_pick_push_depth_cols_': (0x74540, 5),
+    'drawsprite_wall_pick_right_column_': (0x74545, 6),
+    'drawsprite_wall_pick_left_column_': (0x7454b, 5),
+    'drawsprite_wall_pick_opaque_call_': (0x74550, 5),
+    'drawsprite_wall_pick_translucent_call_': (0x7455a, 16),
+})
+LEAF_CODE_SLICES.update({
+    'drawsprite_wall_pick_more_occluders_': ('more_wall_occluders_', 14, 20, 37),
+    'drawsprite_wall_pick_pick_state_': ('can_pick_wall_sprite_', 0, 10, 15),
+    'drawsprite_wall_pick_left_edge_': ('picking_inside_left_', 0, 11, 20),
+    'drawsprite_wall_pick_right_edge_': ('picking_inside_right_', 0, 6, 11),
+    'drawsprite_wall_pick_row_offset_': ('picking_row_offset_', 0, 3, 4),
+    'drawsprite_wall_pick_pick_y_': ('read_wall_picking_y_', 0, 6, 7),
+    'drawsprite_wall_pick_upper_row_': ('picking_inside_upper_', 1, 10, 19),
+    'drawsprite_wall_pick_lower_row_': ('picking_inside_lower_', 0, 9, 11),
+    'drawsprite_wall_pick_save_pick_': ('publish_wall_pick_', 29, 78, 88),
+    'drawsprite_wall_pick_translucency_flag_': ('wall_sprite_is_translucent_', 13, 18, 34),
+    'drawsprite_wall_pick_push_texture_cols_': ('raster_opaque_wall_sprite_', 5, 10, 47),
+    'drawsprite_wall_pick_lower_rows_': ('raster_opaque_wall_sprite_', 26, 31, 47),
+    'drawsprite_wall_pick_upper_rows_': ('raster_opaque_wall_sprite_', 31, 36, 47),
+    'drawsprite_wall_pick_push_depth_cols_': ('raster_opaque_wall_sprite_', 16, 21, 47),
+    'drawsprite_wall_pick_right_column_': ('raster_opaque_wall_sprite_', 10, 16, 47),
+    'drawsprite_wall_pick_left_column_': ('raster_opaque_wall_sprite_', 21, 26, 47),
+    'drawsprite_wall_pick_opaque_call_': ('raster_opaque_wall_sprite_', 36, 41, 47),
+    'drawsprite_wall_pick_translucent_call_': ('raster_translucent_wall_sprite_', 5, 21, 23),
+})
+LEAF_CONTEXT_SHA256.update({
+    'more_wall_occluders_': 'd78d006ea2755ee3c2dc75caf0d3f8808d08f901b0152484ccd34140ca1cbfb8',
+    'picking_inside_left_': '7db0796fadd07ead32e4ccfa2b9e632166a7ff0b7a837ecbf37e06e0b6547e40',
+    'picking_inside_right_': '3afb9ddf380aa28b95c5460e75dac36e881ec8de9b64dd0089b2fa42f9bff5db',
+    'picking_row_offset_': 'a8ac2bbc457de7d3e02c9f22685456b9efb6bd1f508d32f24f82a8d072646b0f',
+    'read_wall_picking_y_': '3c401a2c3d927b4f2c7d4b888d039f576ea643ece2da3658be438954c753a3d5',
+    'picking_inside_upper_': 'e43803f1e9e1473e4775f574639f31de8fe3f57b231f8c19020739c215ce49ef',
+    'picking_inside_lower_': '9deeba0fc65a5563b23fb6fb7e583a18d8987386528f4b2bfa07b45c9ba78dbf',
+    'publish_wall_pick_': 'a192f3eab26b57ca090c6c164d500fef5d5b336622c1e221bf498cb50cd46ac1',
+    'wall_sprite_is_translucent_': 'f6f97cd0597716965032e80075a89a226ee200b287b4e45c6bbc445cc2c601a2',
+    'raster_opaque_wall_sprite_': 'c4f7b27ce9213fb1f9a70bf09f72b35e8f114c0c073f7bdb934486c53d5d154c',
+    'raster_translucent_wall_sprite_': '55a889f4b771ff597f0422847cfce8d1c6e7391c933541dbf8a8a025ddf1053b',
+    'can_pick_wall_sprite_': 'ebb21832d4417f12bc7578486a3bcfdbb35d501b806a5094d6d4fa853a195086',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'picking_inside_left_': {1: ('_picking_x', False, 0), 7: ('_left_screen', False, 0)},
+    'picking_inside_right_': {2: ('_right_screen', False, 0)},
+    'read_wall_picking_y_': {2: ('_picking_y', False, 0)},
+    'picking_inside_upper_': {4: ('_upper_wall', False, 0)},
+    'picking_inside_lower_': {3: ('_lower_wall', False, 0)},
+    'publish_wall_pick_': {38: ('_selected_sector', False, 0), 56: ('_selected_wall', False, 0), 68: ('_picking_state', False, 0), 74: ('_selected_kind', False, 0)},
+    'raster_opaque_wall_sprite_': {6: ('_texture_columns', False, 0), 12: ('_right_screen', False, 0), 17: ('_depth_columns', False, 0), 22: ('_left_screen', False, 0), 27: ('_lower_wall', False, 0), 32: ('_upper_wall', False, 0), 37: ('maskwallscan_', True, 0)},
+    'raster_translucent_wall_sprite_': {7: ('_right_screen', False, 0), 12: ('_left_screen', False, 0), 17: ('transmaskwallscan_', True, 0)},
+    'can_pick_wall_sprite_': {3: ('_picking_state', False, 0)},
+})
+drawsprite_wall_pick_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 38, 4, 9, False, [1, 2], [2, 1], 0, '_picking_x'],
+        [1, 44, 4, 9, False, [1, 2], [2, 2], 0, '_left_screen'],
+        [1, 59, 4, 9, False, [1, 2], [2, 3], 0, '_right_screen'],
+        [1, 74, 4, 9, False, [1, 2], [2, 4], 0, '_picking_y'],
+        [1, 83, 4, 9, False, [1, 2], [2, 5], 0, '_upper_wall'],
+        [1, 101, 4, 9, False, [1, 2], [2, 6], 0, '_lower_wall'],
+        [1, 147, 4, 9, False, [1, 2], [2, 7], 0, '_selected_sector'],
+        [1, 165, 4, 9, False, [1, 2], [2, 8], 0, '_selected_wall'],
+        [1, 177, 4, 9, False, [1, 2], [2, 9], 0, '_picking_state'],
+        [1, 183, 4, 9, False, [1, 2], [2, 10], 0, '_selected_kind'],
+        [1, 237, 4, 9, False, [1, 2], [2, 11], 0, '_texture_columns'],
+        [1, 243, 4, 9, False, [1, 2], [2, 3], 0, '_right_screen'],
+        [1, 248, 4, 9, False, [1, 2], [2, 12], 0, '_depth_columns'],
+        [1, 253, 4, 9, False, [1, 2], [2, 2], 0, '_left_screen'],
+        [1, 258, 4, 9, False, [1, 2], [2, 6], 0, '_lower_wall'],
+        [1, 263, 4, 9, False, [1, 2], [2, 5], 0, '_upper_wall'],
+        [1, 268, 4, 9, True, [1, 2], [2, 13], 0, 'maskwallscan_'],
+        [1, 285, 4, 9, False, [1, 2], [2, 3], 0, '_right_screen'],
+        [1, 290, 4, 9, False, [1, 2], [2, 2], 0, '_left_screen'],
+        [1, 295, 4, 9, True, [1, 2], [2, 14], 0, 'transmaskwallscan_'],
+        [1, 304, 4, 9, False, [1, 2], [2, 9], 0, '_picking_state'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'more_wall_occluders_',
+    'picking_inside_left_',
+    'picking_inside_right_',
+    'picking_row_offset_',
+    'read_wall_picking_y_',
+    'picking_inside_upper_',
+    'picking_inside_lower_',
+    'publish_wall_pick_',
+    'wall_sprite_is_translucent_',
+    'raster_opaque_wall_sprite_',
+    'raster_translucent_wall_sprite_',
+    'can_pick_wall_sprite_',
+), drawsprite_wall_pick_records))
+DATA_OFFSETS.update({
+})
+
+LEAVES.update({
+    'drawsprite_floor_basis_floor_orientation_': (0x7456f, 3),
+    'drawsprite_floor_basis_side_clip_flag_': (0x74578, 3),
+    'drawsprite_floor_basis_camera_above_': (0x7457d, 15),
+    'drawsprite_floor_basis_camera_side_bit_': (0x7458c, 8),
+    'drawsprite_floor_basis_floor_clip_from_above_': (0x74594, 3),
+    'drawsprite_floor_basis_set_blocked_side_': (0x74597, 3),
+    'drawsprite_floor_basis_normalize_blocked_side_': (0x7459a, 5),
+    'drawsprite_floor_basis_compare_blocked_side_': (0x7459f, 2),
+    'drawsprite_floor_basis_tile_sizes_': (0x745c6, 28),
+    'drawsprite_floor_basis_load_camera_x_': (0x745e2, 6),
+    'drawsprite_floor_basis_store_tile_height_': (0x745e8, 7),
+    'drawsprite_floor_basis_camera_relative_y_': (0x745ef, 17),
+    'drawsprite_floor_basis_camera_relative_x_': (0x74600, 8),
+    'drawsprite_floor_basis_depth_rotation_inputs_': (0x74608, 19),
+    'drawsprite_floor_basis_horizontal_rotation_inputs_': (0x7462a, 24),
+    'drawsprite_floor_basis_publish_horizontal_rotation_': (0x74651, 9),
+})
+LEAF_CODE_SLICES.update({
+    'drawsprite_floor_basis_floor_orientation_': ('is_floor_sprite_', 0, 3, 12),
+    'drawsprite_floor_basis_side_clip_flag_': ('floor_sprite_has_side_clip_', 0, 3, 8),
+    'drawsprite_floor_basis_camera_above_': ('camera_above_floor_sprite_', 14, 29, 43),
+    'drawsprite_floor_basis_camera_side_bit_': ('camera_side_bit_', 0, 8, 9),
+    'drawsprite_floor_basis_floor_clip_from_above_': ('floor_sprite_cull_above_', 0, 3, 5),
+    'drawsprite_floor_basis_set_blocked_side_': ('is_floor_sprite_', 3, 6, 12),
+    'drawsprite_floor_basis_normalize_blocked_side_': ('camera_above_floor_sprite_', 29, 34, 43),
+    'drawsprite_floor_basis_compare_blocked_side_': ('cull_floor_from_this_side_', 0, 2, 7),
+    'drawsprite_floor_basis_tile_sizes_': ('load_floor_tile_size_', 22, 50, 59),
+    'drawsprite_floor_basis_load_camera_x_': ('read_camera_x_', 0, 6, 7),
+    'drawsprite_floor_basis_store_tile_height_': ('floor_tile_height_', 9, 16, 24),
+    'drawsprite_floor_basis_camera_relative_y_': ('load_basis_origin_', 14, 31, 54),
+    'drawsprite_floor_basis_camera_relative_x_': ('load_basis_origin_', 37, 45, 54),
+    'drawsprite_floor_basis_depth_rotation_inputs_': ('props_for_depth_rotation_', 15, 34, 44),
+    'drawsprite_floor_basis_horizontal_rotation_inputs_': ('begin_floor_side_rotation_', 15, 39, 41),
+    'drawsprite_floor_basis_publish_horizontal_rotation_': ('save_floor_side_', 13, 22, 27),
+})
+LEAF_CONTEXT_SHA256.update({
+    'is_floor_sprite_': '0548eb6113f29ab2b4abd7bb152212896900f716a58aa68ad11c846596bacdfe',
+    'floor_sprite_has_side_clip_': '2f13f14676e46f4c3c220332bd8c3f0008d0ccd0b435826dbcd4e445cd209a02',
+    'camera_above_floor_sprite_': '2dd59854159b7d03256c5dc10c0e19a6f68da5c2111ec05ce7f20c28a2316f2a',
+    'floor_sprite_cull_above_': '94a3cc910c8328c20e71a2544fb1cab5da5752a53f07c522ecbca3cd0335ac54',
+    'load_floor_tile_size_': 'da2750ecf5a0e8f751f86cc655e28a8c79966305983d32d14b3299732f268d41',
+    'read_camera_x_': 'cc3d289525f97341f1ae0ecf520652438d1cb5e29806742b4a00967a8fbc5eb1',
+    'floor_tile_height_': '1e88b127fd509bb7fe9e60c119912fdc531004f8f2aa6ce17218a5b0b6696733',
+    'load_basis_origin_': '9ac0909d9f9d3c89ce75fa5527f5085194cedb3d8470ae7f213947defd02424e',
+    'props_for_depth_rotation_': 'c2676d7d850c40e45b17d6562130f51f542c46cf4df8b20a9c3332dcc3b56436',
+    'camera_side_bit_': '453a5bef237612f3cacf9511bc057cc64cdac268739836906eae5b6e010f1bbf',
+    'cull_floor_from_this_side_': 'ce9d5009d00dd283725e7cca229669866afd4323de9879f203b76c82f785a745',
+    'begin_floor_side_rotation_': '118ee2d809d5dfb0b534c41eb4dcaee1ebda371e0d32912569fcdc753ca67280',
+    'save_floor_side_': '4fcd298d86ed1a8c6b8fc2409fafa0e1431af0afc437f5be763e7d1625890941',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'camera_above_floor_sprite_': {19: ('_globalposz', False, 0)},
+    'load_floor_tile_size_': {38: ('_tile_widths', False, 0), 46: ('_tile_heights', False, 0)},
+    'read_camera_x_': {2: ('_globalposx', False, 0)},
+    'load_basis_origin_': {20: ('_globalposy', False, 0), 33: ('_globalposx', False, 0)},
+    'props_for_depth_rotation_': {17: ('_view_ray_y', False, 0), 26: ('_view_ray_x', False, 0)},
+    'begin_floor_side_rotation_': {21: ('_view_ray_y', False, 0), 26: ('_floor_depth', False, 0), 33: ('_view_ray_x', False, 0)},
+    'save_floor_side_': {18: ('_floor_side', False, 0)},
+})
+drawsprite_floor_basis_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 39, 4, 9, False, [1, 2], [2, 1], 0, '_globalposz'],
+        [1, 106, 4, 9, False, [1, 2], [2, 2], 0, '_tile_widths'],
+        [1, 114, 4, 9, False, [1, 2], [2, 3], 0, '_tile_heights'],
+        [1, 129, 4, 9, False, [1, 2], [2, 4], 0, '_globalposx'],
+        [1, 178, 4, 9, False, [1, 2], [2, 5], 0, '_globalposy'],
+        [1, 191, 4, 9, False, [1, 2], [2, 4], 0, '_globalposx'],
+        [1, 229, 4, 9, False, [1, 2], [2, 6], 0, '_view_ray_y'],
+        [1, 238, 4, 9, False, [1, 2], [2, 7], 0, '_view_ray_x'],
+        [1, 293, 4, 9, False, [1, 2], [2, 6], 0, '_view_ray_y'],
+        [1, 298, 4, 9, False, [1, 2], [2, 8], 0, '_floor_depth'],
+        [1, 305, 4, 9, False, [1, 2], [2, 7], 0, '_view_ray_x'],
+        [1, 331, 4, 9, False, [1, 2], [2, 9], 0, '_floor_side'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'is_floor_sprite_',
+    'floor_sprite_has_side_clip_',
+    'camera_above_floor_sprite_',
+    'floor_sprite_cull_above_',
+    'load_floor_tile_size_',
+    'read_camera_x_',
+    'floor_tile_height_',
+    'load_basis_origin_',
+    'props_for_depth_rotation_',
+    'camera_side_bit_',
+    'cull_floor_from_this_side_',
+    'begin_floor_side_rotation_',
+    'save_floor_side_',
+), drawsprite_floor_basis_records))
+
+
+# Reuse previously checked C contexts at the wall-sprite placements.
+LEAVES['drawsprite_wall_floor_basis_reused_wall_basis_x_flip_flag_'] = (0x745a7, 9)
+LEAF_CODE_SLICES['drawsprite_wall_floor_basis_reused_wall_basis_x_flip_flag_'] = ('wall_x_flip_', 13, 22, 38)
+LEAVES['drawsprite_wall_floor_basis_reused_wall_basis_invert_x_'] = (0x745b2, 2)
+LEAF_CODE_SLICES['drawsprite_wall_floor_basis_reused_wall_basis_invert_x_'] = ('invert_wall_x_', 0, 2, 3)
+LEAVES['drawsprite_wall_floor_basis_reused_wall_basis_y_flip_flag_'] = (0x745b4, 7)
+LEAF_CODE_SLICES['drawsprite_wall_floor_basis_reused_wall_basis_y_flip_flag_'] = ('wall_y_flip_', 13, 20, 22)
+LEAVES['drawsprite_wall_floor_basis_reused_wall_basis_y_flip_test_'] = (0x745bb, 2)
+LEAF_CODE_SLICES['drawsprite_wall_floor_basis_reused_wall_basis_y_flip_test_'] = ('wall_x_flip_', 20, 22, 38)
+LEAVES['drawsprite_wall_floor_basis_reused_wall_basis_invert_y_'] = (0x745bf, 7)
+LEAF_CODE_SLICES['drawsprite_wall_floor_basis_reused_wall_basis_invert_y_'] = ('invert_wall_y_', 16, 23, 25)
+DATA_OFFSETS.update({
+    '_floor_depth': 0x199130,
+    '_floor_side': 0x1990b0,
+})
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

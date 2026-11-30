@@ -1630,6 +1630,49 @@ OBJECT_NAMES.update(dict.fromkeys((
     'drawsprite_wall_rows_load_lower_clip_last_',
     'drawsprite_wall_rows_next_lower_clip_column_',
 ), 'spwrows'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawsprite_wall_pick_more_occluders_',
+    'drawsprite_wall_pick_pick_state_',
+    'drawsprite_wall_pick_left_edge_',
+    'drawsprite_wall_pick_right_edge_',
+    'drawsprite_wall_pick_row_offset_',
+    'drawsprite_wall_pick_pick_y_',
+    'drawsprite_wall_pick_upper_row_',
+    'drawsprite_wall_pick_lower_row_',
+    'drawsprite_wall_pick_save_pick_',
+    'drawsprite_wall_pick_translucency_flag_',
+    'drawsprite_wall_pick_push_texture_cols_',
+    'drawsprite_wall_pick_lower_rows_',
+    'drawsprite_wall_pick_upper_rows_',
+    'drawsprite_wall_pick_push_depth_cols_',
+    'drawsprite_wall_pick_right_column_',
+    'drawsprite_wall_pick_left_column_',
+    'drawsprite_wall_pick_opaque_call_',
+    'drawsprite_wall_pick_translucent_call_',
+), 'spwpick'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawsprite_floor_basis_floor_orientation_',
+    'drawsprite_floor_basis_side_clip_flag_',
+    'drawsprite_floor_basis_camera_above_',
+    'drawsprite_floor_basis_camera_side_bit_',
+    'drawsprite_floor_basis_floor_clip_from_above_',
+    'drawsprite_floor_basis_set_blocked_side_',
+    'drawsprite_floor_basis_normalize_blocked_side_',
+    'drawsprite_floor_basis_compare_blocked_side_',
+    'drawsprite_floor_basis_tile_sizes_',
+    'drawsprite_floor_basis_load_camera_x_',
+    'drawsprite_floor_basis_store_tile_height_',
+    'drawsprite_floor_basis_camera_relative_y_',
+    'drawsprite_floor_basis_camera_relative_x_',
+    'drawsprite_floor_basis_depth_rotation_inputs_',
+    'drawsprite_floor_basis_horizontal_rotation_inputs_',
+    'drawsprite_floor_basis_publish_horizontal_rotation_',
+), 'spfbasis'))
+OBJECT_NAMES['drawsprite_wall_floor_basis_reused_wall_basis_x_flip_flag_'] = 'spwbasis'
+OBJECT_NAMES['drawsprite_wall_floor_basis_reused_wall_basis_invert_x_'] = 'spwbasis'
+OBJECT_NAMES['drawsprite_wall_floor_basis_reused_wall_basis_y_flip_flag_'] = 'spwbasis'
+OBJECT_NAMES['drawsprite_wall_floor_basis_reused_wall_basis_y_flip_test_'] = 'spwbasis'
+OBJECT_NAMES['drawsprite_wall_floor_basis_reused_wall_basis_invert_y_'] = 'spwbasis'
 OBJECT_NAMES['drawsprite_wall_rows_reused_mode_below_upper_'] = 'spdsp'
 OBJECT_NAMES['drawsprite_wall_rows_reused_mode_is_upper_'] = 'spdsp'
 OBJECT_NAMES['drawsprite_wall_rows_reused_clip_dispatch_lower_type_'] = 'spdsp'

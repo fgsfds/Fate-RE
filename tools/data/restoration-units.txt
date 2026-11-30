@@ -646,3 +646,5 @@ engine/drawsprite_wall_bands spwband
 engine/drawsprite_wall_occlude spwoccl
 engine/drawsprite_wall_cross spwcross
 engine/drawsprite_wall_rows spwrows
+engine/drawsprite_wall_pick spwpick
+engine/drawsprite_floor_basis spfbasis
