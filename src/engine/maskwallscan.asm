@@ -137,45 +137,23 @@ section .column_scan_continuation align=1 vstart=0x493d3 follows=.linear_destina
 section .publish_linear_destination_branch align=1 vstart=0x493ea follows=.column_scan_continuation
     jmp short publish_column_destination
 
-section .maskwallscan_body align=1 vstart=0x493ec follows=.publish_linear_destination_branch
+; Remaining single-column clipping branches at their original virtual addresses.
+read_lower_clip equ 0x49419
+publish_column_clip equ 0x4944d
+begin_column_clip equ 0x493ec
+advance_column_raster equ 0x49575
+
+section .select_top_branch align=1 vstart=0x49415 follows=.publish_linear_destination_branch
+    jle short read_lower_clip
+
+section .select_bottom_branch align=1 vstart=0x49449 follows=.select_top_branch
+    jl short publish_column_clip
+
+section .skip_empty_column_branch align=1 vstart=0x49456 follows=.select_bottom_branch
+    jle near advance_column_raster
+
+section .maskwallscan_body align=1 vstart=0x4945c follows=.skip_empty_column_branch
 maskwallscan_body:
-.branch_25c:
-    mov edx, dword [windowx1]
-    mov ecx, dword [esp + 0x3c]
-    add eax, edx
-    mov edx, dword [esp + 0x50]
-    mov ebx, dword [windowy1]
-    add edx, edx
-    movsx eax, word [nosplit eax*2 + startumost]
-    add edx, ecx
-    sub eax, ebx
-    movsx edx, word [edx]
-    cmp edx, eax
-    jle short .branch_289
-    mov eax, edx
-
-.branch_289:
-    mov esi, dword [windowx1]
-    mov dword [esp], eax
-    mov eax, dword [esp + 0x50]
-    add eax, esi
-    movsx edx, word [nosplit eax*2 + startdmost]
-    mov eax, dword [esp + 0x50]
-    mov ebp, dword [esp + 0x40]
-    add eax, eax
-    mov edi, dword [windowy1]
-    add eax, ebp
-    sub edx, edi
-    movsx eax, word [eax]
-    cmp eax, edx
-    jl short .branch_2bd
-    mov eax, edx
-
-.branch_2bd:
-    mov edx, dword [esp]
-    mov dword [esp + 0x10], eax
-    cmp eax, edx
-    jle near .branch_3e5
     mov esi, dword [esp + 0x50]
     mov eax, dword [esp + 0x74]
     shl esi, 2
@@ -273,7 +251,7 @@ maskwallscan_body:
     cmp eax, dword [esp + 0x28]
     jg near .branch_a28
     test byte [esp + 0x50], 3
-    jne near .branch_25c
+    jne near begin_column_clip
     jmp near .branch_a28
 
 .branch_41a:

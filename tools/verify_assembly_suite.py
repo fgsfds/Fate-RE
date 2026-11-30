@@ -420,7 +420,10 @@ MASKWALLSCAN_PARTS = (
     ('maskwallscan_linear_destination_branch', 0x493b8, 2),
     ('maskwallscan_column_scan_continuation', 0x493d3, 5),
     ('maskwallscan_publish_linear_destination_branch', 0x493ea, 2),
-    ('maskwallscan_body', 0x493ec, 2533),
+    ('maskwallscan_select_top_branch', 0x49415, 2),
+    ('maskwallscan_select_bottom_branch', 0x49449, 2),
+    ('maskwallscan_skip_empty_column_branch', 0x49456, 6),
+    ('maskwallscan_body', 0x4945c, 2421),
 )
 MASKWALLSCAN_POINTERS = {
     0x017: 0x309144, 0x01f: 0x272020, 0x027: 0x274020, 0x031: 0x309144,

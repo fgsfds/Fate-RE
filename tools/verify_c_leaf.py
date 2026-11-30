@@ -11353,6 +11353,56 @@ LEAVES['maskwallscan_check_planar_destination_'] = (0x6e9b1, 7)
 LEAF_CODE_SLICES['maskwallscan_check_planar_destination_'] = ('planar_columns_', 0, 7, 16)
 
 
+LEAVES.update({
+    'maskwallscan_compare_upper_clip_': (0x6e9ec, 41),
+    'maskwallscan_choose_sprite_top_': (0x6ea17, 2),
+    'maskwallscan_stage_lower_clip_': (0x6ea19, 27),
+    'maskwallscan_read_lower_rows_': (0x6ea34, 4),
+    'maskwallscan_compare_lower_clip_': (0x6ea38, 17),
+    'maskwallscan_choose_viewport_bottom_': (0x6ea4b, 2),
+    'maskwallscan_compare_column_bounds_': (0x6ea4d, 9),
+})
+LEAF_CODE_SLICES.update({
+    'maskwallscan_compare_upper_clip_': ('compare_upper_clip_', 9, 50, 66),
+    'maskwallscan_choose_sprite_top_': ('select_clamped_bound_', 0, 2, 3),
+    'maskwallscan_stage_lower_clip_': ('compare_lower_clip_', 9, 36, 69),
+    'maskwallscan_read_lower_rows_': ('read_lower_rows_', 6, 10, 15),
+    'maskwallscan_compare_lower_clip_': ('compare_lower_clip_', 36, 53, 69),
+    'maskwallscan_choose_viewport_bottom_': ('select_clamped_bound_', 0, 2, 3),
+    'maskwallscan_compare_column_bounds_': ('compare_column_bounds_', 7, 16, 30),
+})
+LEAF_CONTEXT_SHA256.update({
+    'compare_upper_clip_': '02e37b0d4acb0644f97ecf3e59610042f54dc1b5671e506d26716efcb3cdf76d',
+    'select_clamped_bound_': '9dbdd75a2520874388427ea903f2a414435e178f0eb872d390d8b5369b840f91',
+    'read_lower_rows_': '6e7a9f313970856a562537b7e1a13ae8d72a0f889dda06299b34fd83c3d20a4e',
+    'compare_lower_clip_': '3adfad9a3099b55f8d741de0c9caf749ba91abecc146cf4460957a087cf6cfee',
+    'compare_column_bounds_': '27a29643ce8944efc39372e90c22ca62dc7548e30f2a437afd058711067f111c',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'compare_upper_clip_': {11: ('_windowx1', False, 0), 27: ('_windowy1', False, 0), 37: ('_startumost', False, 0)},
+    'compare_lower_clip_': {11: ('_windowx1', False, 0), 28: ('_startdmost', False, 0), 40: ('_windowy1', False, 0)},
+})
+maskwallscan_column_clip_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 11, 4, 9, False, [1, 2], [2, 1], 0, '_windowx1'],
+        [1, 27, 4, 9, False, [1, 2], [2, 2], 0, '_windowy1'],
+        [1, 37, 4, 9, False, [1, 2], [2, 3], 0, '_startumost'],
+        [1, 95, 4, 9, False, [1, 2], [2, 1], 0, '_windowx1'],
+        [1, 112, 4, 9, False, [1, 2], [2, 4], 0, '_startdmost'],
+        [1, 124, 4, 9, False, [1, 2], [2, 2], 0, '_windowy1'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'compare_upper_clip_',
+    'select_clamped_bound_',
+    'read_lower_rows_',
+    'compare_lower_clip_',
+    'compare_column_bounds_',
+), maskwallscan_column_clip_records))
+
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

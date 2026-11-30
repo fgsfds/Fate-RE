@@ -2034,6 +2034,15 @@ OBJECT_NAMES.update(dict.fromkeys((
     'maskwallscan_locate_linear_column_',
 ), 'mwtrim'))
 OBJECT_NAMES['maskwallscan_check_planar_destination_'] = 'mwsetup'
+OBJECT_NAMES.update(dict.fromkeys((
+    'maskwallscan_compare_upper_clip_',
+    'maskwallscan_choose_sprite_top_',
+    'maskwallscan_stage_lower_clip_',
+    'maskwallscan_read_lower_rows_',
+    'maskwallscan_compare_lower_clip_',
+    'maskwallscan_choose_viewport_bottom_',
+    'maskwallscan_compare_column_bounds_',
+), 'mwcolclp'))
 OBJECT_NAMES['drawsprite_floor_occ_reused_wall_rows_load_mode_index_'] = 'spwrows'
 OBJECT_NAMES['drawsprite_floor_occ_reused_wall_rows_scale_mode_index_'] = 'spwrows'
 OBJECT_NAMES['drawsprite_floor_occ_reused_wall_rows_reused_mode_is_upper_'] = 'spdsp'

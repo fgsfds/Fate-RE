@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 1072,
-  "unique_code_bytes": 201104,
-  "le_pointers": 10563,
+  "routines": 1075,
+  "unique_code_bytes": 201002,
+  "le_pointers": 10557,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -12322,16 +12322,52 @@
       "le_pointers": 0
     },
     {
+      "symbol": "maskwallscan_select_top_branch",
+      "source": "src/engine/maskwallscan.asm",
+      "binary": "maskwallscan.bin",
+      "sha256": "f85a5a2d70dd2abdf53510bd941e94f2f914d7e0735e457cc33c0e49f76ae3cf",
+      "bytes": 2,
+      "raw_offset": "0x6ea15",
+      "loaded_address": "0x49415",
+      "public_entry": "0x49415",
+      "binary_offset": 60,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "maskwallscan_select_bottom_branch",
+      "source": "src/engine/maskwallscan.asm",
+      "binary": "maskwallscan.bin",
+      "sha256": "34c831878307eb8fca938ba7d9956525dd0e4a488ca0f8b9a7437a22642730ea",
+      "bytes": 2,
+      "raw_offset": "0x6ea49",
+      "loaded_address": "0x49449",
+      "public_entry": "0x49449",
+      "binary_offset": 62,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "maskwallscan_skip_empty_column_branch",
+      "source": "src/engine/maskwallscan.asm",
+      "binary": "maskwallscan.bin",
+      "sha256": "7228b5f7aa846cf0363bd504df396851b590bee7b0905b0881f63e6d98a4ee30",
+      "bytes": 6,
+      "raw_offset": "0x6ea56",
+      "loaded_address": "0x49456",
+      "public_entry": "0x49456",
+      "binary_offset": 64,
+      "le_pointers": 0
+    },
+    {
       "symbol": "maskwallscan_body",
       "source": "src/engine/maskwallscan.asm",
       "binary": "maskwallscan.bin",
-      "sha256": "38fbde82e5de25fc4b5e6c3a0c28ec87ae500910665578caf8d3e0a9d507a5c3",
-      "bytes": 2533,
-      "raw_offset": "0x6e9ec",
-      "loaded_address": "0x493ec",
-      "public_entry": "0x493ec",
-      "binary_offset": 60,
-      "le_pointers": 155
+      "sha256": "4789d3871d8d399a1d460d7e510ff38dadb9fe2b85e92a9e68a7d8e5349e9f7e",
+      "bytes": 2421,
+      "raw_offset": "0x6ea5c",
+      "loaded_address": "0x4945c",
+      "public_entry": "0x4945c",
+      "binary_offset": 70,
+      "le_pointers": 149
     },
     {
       "symbol": "wallscan_",
