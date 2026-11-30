@@ -725,3 +725,4 @@ engine/neartag_sprite_gates ntagsprt
 engine/neartag_sprite_hit ntagshit
 engine/hitscan_entry hitsent
 engine/hitscan_planes hitplane
+engine/hitscan_flat hitflat
