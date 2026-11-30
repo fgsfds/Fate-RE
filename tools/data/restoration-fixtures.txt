@@ -292,3 +292,4 @@ check_automap_entry --exe {exe} --output {build}/automap-entry-behavior.json | m
 check_automap_wall --exe {exe} --output {build}/automap-wall-behavior.json | mapwall
 check_automap_sector --exe {exe} --output {build}/automap-sector-behavior.json | mapsect spfmat
 check_automap_floor_transform --exe {exe} --output {build}/automap-floor-transform-behavior.json | maptrans sprstate
+check_automap_raster --exe {exe} --output {build}/automap-raster-behavior.json | maprast grougeom owclip

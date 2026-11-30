@@ -745,3 +745,4 @@ engine/automap_entry mapentry
 engine/automap_wall mapwall
 engine/automap_sector mapsect
 engine/automap_texture maptrans
+engine/automap_raster maprast
