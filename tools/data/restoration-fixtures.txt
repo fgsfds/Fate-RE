@@ -260,3 +260,4 @@ check_getcliplines_entry --exe {exe} --output {build}/getcliplines_entry-behavio
 check_getcliplines_facing --exe {exe} --output {build}/getcliplines_facing-behavior.json | gclface
 check_getcliplines_portal --exe {exe} --output {build}/getcliplines_portal-behavior.json | gclport
 check_getcliplines_wall_lines --exe {exe} --output {build}/getcliplines_wall_lines-behavior.json | gclwline
+check_getcliplines_sprite_gates --exe {exe} --output {build}/getcliplines_sprite_gates-behavior.json | gclsprit gclwline zrangefs

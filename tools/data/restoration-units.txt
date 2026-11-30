@@ -712,3 +712,4 @@ engine/getcliplines_entry gclentry
 engine/getcliplines_facing gclface
 engine/getcliplines_portal gclport
 engine/getcliplines_wall_lines gclwline
+engine/getcliplines_sprite_gates gclsprit
