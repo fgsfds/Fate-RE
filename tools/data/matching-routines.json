@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 1730,
-  "unique_code_bytes": 202521,
-  "le_pointers": 11281,
+  "routines": 1731,
+  "unique_code_bytes": 202584,
+  "le_pointers": 11288,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -9918,6 +9918,16 @@
       "loaded_address": "0x4d404",
       "bytes": 67,
       "le_pointers": 9
+    },
+    {
+      "symbol": "masked_wall_picking_checks_",
+      "object": "mwpick.obj",
+      "object_sha256": "46db475404103a0537f6745ce45e6456178eb7052d998a30dc1bc44bf8e54d78",
+      "sha256": "dc61d6ad5b6022a4eae1144830b3f6e94901f40db925a92ccc80958775a654d2",
+      "raw_offset": "0x72bf6",
+      "loaded_address": "0x4d5f6",
+      "bytes": 63,
+      "le_pointers": 7
     },
     {
       "symbol": "ceilspritescan_",

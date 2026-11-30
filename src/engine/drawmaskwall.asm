@@ -400,22 +400,8 @@ section .occlusion align=1 vstart=0x4d447 follows=.material_tail
     shl ebx, 2
     test eax, eax
     jge near .branch_2c3
-    movsx eax, word [engine_28912a]
-    cmp eax, 1
-    jl short .branch_4d1
-    mov eax, dword [engine_14187]
-    cmp eax, dword [ebx + xb1]
-    jl short .branch_4d1
-    cmp eax, dword [ebx + xb2]
-    jg short .branch_4d1
-    add eax, eax
-    mov esi, dword [engine_2863cc]
-    movsx edx, word [eax + uwall]
-    cmp edx, esi
-    jg short .branch_4d1
-    movsx eax, word [eax + dwall]
-    cmp eax, esi
-    jl short .branch_4d1
+    ; C checks picking state and bounds before the original result stores.
+section .picking_result align=1 vstart=0x4d635 follows=.occlusion
     mov eax, dword [esp + 8]
     mov word [engine_289124], ax
     mov ax, word [nosplit ebp*2 + scan_wall]

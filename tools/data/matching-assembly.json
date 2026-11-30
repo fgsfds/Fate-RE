@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 638,
-  "unique_code_bytes": 212118,
-  "le_pointers": 11268,
+  "routines": 639,
+  "unique_code_bytes": 212055,
+  "le_pointers": 11261,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -6949,13 +6949,25 @@
       "symbol": "drawmaskwall_occlusion",
       "source": "src/engine/drawmaskwall.asm",
       "binary": "drawmaskwall.bin",
-      "sha256": "8db96c78ee3eef48e5d23cd8e990f3b8a17b5090a3bb5497c0344a11c016e9a1",
-      "bytes": 643,
+      "sha256": "9a335ee4e242588cf844db4e1d5c62171426160ddc34347d75429154b777c887",
+      "bytes": 431,
       "raw_offset": "0x72a47",
       "loaded_address": "0x4d447",
       "public_entry": "0x4d447",
       "binary_offset": 535,
-      "le_pointers": 46
+      "le_pointers": 24
+    },
+    {
+      "symbol": "drawmaskwall_picking_result",
+      "source": "src/engine/drawmaskwall.asm",
+      "binary": "drawmaskwall.bin",
+      "sha256": "480c8dcb7bae60cf8f3f90c44fa96ca0e5b4427645aba0f2309b9ec9b5249817",
+      "bytes": 149,
+      "raw_offset": "0x72c35",
+      "loaded_address": "0x4d635",
+      "public_entry": "0x4d635",
+      "binary_offset": 966,
+      "le_pointers": 15
     },
     {
       "symbol": "draw_rotated_sprite_",

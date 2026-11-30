@@ -5368,6 +5368,63 @@ LEAF_CONTEXT_RECORDS['masked_wall_depth_'] = {
     ],
 }
 
+LEAVES['masked_wall_picking_checks_'] = (0x72bf6, 63)
+LEAF_CODE_SLICES['masked_wall_picking_checks_'] = ('masked_wall_pick_registers_', 4, 0x43, 117)
+FUNCTION_ADDRESSES['masked_wall_pick_registers_'] = 0x4d5f6
+# Five short exits target the original continuation after the result stores.
+LEAF_SECTION_BRANCHES['masked_wall_pick_registers_'] = (
+    117, 0x6f, {
+        0xe: (b'\x7c', 0x72, 0x6e),
+        0x1b: (b'\x7c', 0x72, 0x6e),
+        0x23: (b'\x7f', 0x72, 0x6e),
+        0x36: (b'\x7f', 0x72, 0x6e),
+        0x41: (b'\x7c', 0x72, 0x6e),
+    })
+DATA_OFFSETS.update({
+    '_picking_state': 0x28912a,
+    '_selected_sector': 0x289124,
+    '_selected_wall': 0x289128,
+    '_selected_kind': 0x289122,
+    '_picking_x': 0x14187,
+    '_picking_y': 0x2863cc,
+    '_left_bound': 0x1c5160,
+    '_right_bound': 0x1c3160,
+    '_upper_bound': 0x19aa60,
+    '_lower_bound': 0x1a63e0,
+})
+LEAF_CONTEXT_SHA256['masked_wall_pick_registers_'] = 'c5ece93927f8ca8097421ca1a2e60eb65b3f6dea7363ecec7390697dbe9acef3'
+LEAF_CONTEXT_FIXUPS['masked_wall_pick_registers_'] = {
+    0x7: ('_picking_state', False, 0),
+    0x11: ('_picking_x', False, 0),
+    0x17: ('_left_bound', False, 0),
+    0x1f: ('_right_bound', False, 0),
+    0x29: ('_picking_y', False, 0),
+    0x30: ('_upper_bound', False, 0),
+    0x3b: ('_lower_bound', False, 0),
+    0x52: ('_selected_sector', False, 0),
+    0x59: ('_selected_kind', False, 0),
+    0x61: ('_scan_wall', False, 0),
+    0x68: ('_picking_state', False, 0),
+    0x6e: ('_selected_wall', False, 0),
+}
+LEAF_CONTEXT_RECORDS['masked_wall_pick_registers_'] = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 7, 4, 9, False, [1, 2], [2, 1], 0, '_picking_state'],
+        [1, 17, 4, 9, False, [1, 2], [2, 2], 0, '_picking_x'],
+        [1, 23, 4, 9, False, [1, 2], [2, 3], 0, '_left_bound'],
+        [1, 31, 4, 9, False, [1, 2], [2, 4], 0, '_right_bound'],
+        [1, 41, 4, 9, False, [1, 2], [2, 5], 0, '_picking_y'],
+        [1, 48, 4, 9, False, [1, 2], [2, 6], 0, '_upper_bound'],
+        [1, 59, 4, 9, False, [1, 2], [2, 7], 0, '_lower_bound'],
+        [1, 82, 4, 9, False, [1, 2], [2, 8], 0, '_selected_sector'],
+        [1, 89, 4, 9, False, [1, 2], [2, 9], 0, '_selected_kind'],
+        [1, 97, 4, 9, False, [1, 2], [2, 10], 0, '_scan_wall'],
+        [1, 104, 4, 9, False, [1, 2], [2, 1], 0, '_picking_state'],
+        [1, 110, 4, 9, False, [1, 2], [2, 11], 0, '_selected_wall'],
+    ],
+}
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

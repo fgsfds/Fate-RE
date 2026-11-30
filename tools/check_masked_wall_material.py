@@ -7,7 +7,7 @@ import struct
 
 from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE
 from unicorn.x86_const import (
-    UC_X86_REG_EAX, UC_X86_REG_EBP, UC_X86_REG_EDI, UC_X86_REG_EDX,
+    UC_X86_REG_EAX, UC_X86_REG_EBX, UC_X86_REG_EBP, UC_X86_REG_EDI, UC_X86_REG_EDX,
     UC_X86_REG_EIP, UC_X86_REG_ESP, UC_X86_REG_ESI,
 )
 
@@ -116,6 +116,45 @@ def check_depth(memory, product, panning, scale, flags):
         raise AssertionError('Wrong masked-wall depth or scale after vertical flip')
 
 
+def check_picking(memory, state, x, y, accepted):
+    cpu = Uc(UC_ARCH_X86, UC_MODE_32)
+    cpu.mem_map(0, len(memory))
+    cpu.mem_write(0, memory)
+    cpu.reg_write(UC_X86_REG_ESP, STACK)
+    cpu.reg_write(UC_X86_REG_EBP, SCAN)
+    cpu.reg_write(UC_X86_REG_EBX, SCAN * 4)
+    cpu.mem_write(STACK + 8, struct.pack('<I', 93))
+
+    def put(offset, fmt, value):
+        cpu.mem_write(DS + offset, struct.pack('<' + fmt, value))
+
+    def word(offset):
+        return struct.unpack('<h', cpu.mem_read(DS + offset, 2))[0]
+
+    put(0x28912a, 'h', state)
+    put(0x14187, 'i', x)
+    put(0x2863cc, 'i', y)
+    put(0x1c5160 + SCAN * 4, 'i', 10)
+    put(0x1c3160 + SCAN * 4, 'i', 15)
+    if 10 <= x <= 15:
+        put(0x19aa60 + x * 2, 'h', -10)
+        put(0x1a63e0 + x * 2, 'h', 20)
+    put(0x1c2160 + SCAN * 2, 'h', WALL_ID)
+    for offset in (0x289124, 0x289128, 0x289122):
+        put(offset, 'h', -77)
+
+    stop = 0x4d664
+    cpu.emu_start(0x4d5f6, stop, count=54)
+    registers = tuple(cpu.reg_read(reg) for reg in (
+        UC_X86_REG_EIP, UC_X86_REG_ESP, UC_X86_REG_EBX, UC_X86_REG_EBP))
+    if registers != (stop, STACK, SCAN * 4, SCAN):
+        raise AssertionError('Wrong picking continuation or live frame')
+    actual = tuple(word(offset) for offset in (0x289124, 0x289128, 0x289122, 0x28912a))
+    expected = (93, WALL_ID, 4, 1) if accepted else (-77, -77, -77, state)
+    if actual != expected:
+        raise AssertionError(f'Wrong masked-wall picking result: {actual!r}')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--exe', type=Path, required=True)
@@ -132,8 +171,13 @@ def main():
                    (0x800000, 0, 1, 255), (0x12345678, 33, 6, 2))
     for case in depth_cases:
         check_depth(memory, *case)
-    result = {'status': 'PASS', 'cases': len(CASES) + len(depth_cases),
-              'material': len(CASES), 'depth': len(depth_cases)}
+    picking_cases = ((-32768, 12, 0, False), (0, 12, 0, False),
+                     (1, 9, 0, False), (1, 16, 0, False), (1, 12, -11, False),
+                     (1, 12, 21, False), (1, 10, -10, True), (32767, 15, 20, True))
+    for case in picking_cases:
+        check_picking(memory, *case)
+    result = {'status': 'PASS', 'cases': len(CASES) + len(depth_cases) + len(picking_cases),
+              'material': len(CASES), 'depth': len(depth_cases), 'picking': len(picking_cases)}
     args.output.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(result))
 
