@@ -224,3 +224,4 @@ check_maskwallscan_group_trailing --exe {exe} --output {build}/maskwallscan-grou
 check_maskwallscan_remainder --exe {exe} --output {build}/maskwallscan-remainder-behavior.json | mwcolclp mwcolmat mwcolras mwgpshd mwgptx mwrem mwsetup
 check_wallscan_entry --exe {exe} --output {build}/wallscan-entry-behavior.json | mwentry spdsp spfmat
 check_wallscan_setup --exe {exe} --output {build}/wallscan-setup-behavior.json | mwgpbd mwgpshd mwrem mwsetup owsetup
+check_wallscan_clip_raster --exe {exe} --output {build}/wallscan-clip-raster-behavior.json | mwcolclp mwcolmat mwcolras mwgpband mwgpbd mwgpclip mwgpshd mwgptx mwrem owclip owraster spdsp

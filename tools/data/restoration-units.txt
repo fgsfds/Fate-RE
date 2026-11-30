@@ -674,3 +674,5 @@ engine/maskwallscan_group_shared mwgpband
 engine/maskwallscan_group_trailing mwgptrl
 engine/maskwallscan_remainder mwrem
 engine/wallscan_setup owsetup
+engine/wallscan_clip owclip
+engine/wallscan_raster owraster
