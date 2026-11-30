@@ -164,6 +164,32 @@ GETCLIPLINES_POINTERS = {
     0xefb: 0x21911c, 0xf01: 0x2190bc, 0xf13: 0x219110, 0xf1a: 0x2190b0,
     0xf2f: 0x279ca0, 0xf4e: 0x30912e,
 }
+GETZRANGE_PARTS = (
+    ('getzrange_asm_562f9', 0x562f9, 9),
+    ('getzrange_asm_56307', 0x56307, 2),
+    ('getzrange_asm_5633d', 0x5633d, 5),
+    ('getzrange_asm_56409', 0x56409, 5),
+    ('getzrange_asm_56418', 0x56418, 6),
+    ('getzrange_asm_5643b', 0x5643b, 2),
+    ('getzrange_asm_5643f', 0x5643f, 6),
+    ('getzrange_asm_5644f', 0x5644f, 2),
+    ('getzrange_asm_56453', 0x56453, 6),
+    ('getzrange_asm_56465', 0x56465, 2),
+    ('getzrange_asm_56469', 0x56469, 6),
+    ('getzrange_asm_56475', 0x56475, 2),
+    ('getzrange_asm_56479', 0x56479, 6),
+    ('getzrange_asm_564a7', 0x564a7, 6),
+    ('getzrange_asm_564af', 0x564af, 2),
+    ('getzrange_asm_564b5', 0x564b5, 2),
+    ('getzrange_asm_564cb', 0x564cb, 2),
+    ('getzrange_asm_564d1', 0x564d1, 2),
+    ('getzrange_asm_564ee', 0x564ee, 6),
+    ('getzrange_asm_564fc', 0x564fc, 2),
+    ('getzrange_asm_56509', 0x56509, 6),
+    ('getzrange_asm_5651b', 0x5651b, 2),
+    ('getzrange_asm_56528', 0x56528, 6),
+    ('getzrange_asm_56551', 0x56551, 2366),
+)
 GETZRANGE_POINTERS = {
     0x0ca: 0x215f50, 0x0d5: 0x30912e, 0x0e1: 0x215f50, 0x0f0: 0x2fc3a0,
     0x0ff: 0x2b10a0, 0x12a: 0x2b10a0, 0x24c: 0x94185, 0x251: 0x2fc3a0,
@@ -3042,8 +3068,10 @@ ROUTINES = [
     ('hitscan_', 'engine/hitscan.asm', 'hitscan.bin', 0x50f15, 4268, HITSCAN_POINTERS),
     ('neartag_', 'engine/neartag.asm', 'neartag.bin',
      0x51fc1, 1628, NEARTAG_POINTERS),
-    ('getzrange_', 'engine/getzrange.asm', 'getzrange.bin',
-     0x562f9, 2966, GETZRANGE_POINTERS),
+    *((name, 'engine/getzrange.asm', 'getzrange.bin', address, size,
+       {site + 0x562f9 - address: target for site, target in GETZRANGE_POINTERS.items()
+        if address <= site + 0x562f9 < address + size})
+      for name, address, size in GETZRANGE_PARTS),
     ('getcliplines_', 'engine/getcliplines.asm', 'getcliplines.bin',
      0x52c88, 3941, GETCLIPLINES_POINTERS),
     ('faketimerhandler_', 'fate/faketimerhandler.asm', 'faketimerhandler.bin',
@@ -3955,7 +3983,7 @@ GROUP_SLICES = {
                 'thline_': (0, 290), 'thlineskipmodify_': (80, 290)}
 
 # The renderers pack their NASM sections in part order.
-for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS, DRAWALLS_PARTS):
+for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS, DRAWALLS_PARTS, GETZRANGE_PARTS):
     _group_size = sum(size for _, _, size in _parts)
     _group_offset = 0
     for _name, _, _size in _parts:
@@ -4438,7 +4466,9 @@ DATA_POINTER_SITES = {
                          for name, address, size in DRAWALLS_PARTS},
                       'hitscan_': HITSCAN_POINTERS.keys(),
                       'neartag_': NEARTAG_POINTERS.keys(),
-                      'getzrange_': GETZRANGE_POINTERS.keys(),
+                      **{name: tuple(site + 0x562f9 - address for site in GETZRANGE_POINTERS
+                                      if address <= site + 0x562f9 < address + size)
+                         for name, address, size in GETZRANGE_PARTS},
                       'getcliplines_': GETCLIPLINES_POINTERS.keys(),
                       'faketimerhandler_': TIMER_CALLBACK_POINTERS.keys(),
                       'start_sequence_': START_SEQUENCE_POINTERS.keys(), 'clipmove_': CLIPMOVE_POINTERS.keys(), 'slopevlin2_': {16, 22, 51, 63}, 'hlineasm4_': {37, 71, 104, 77, 110, 182, 152, 31}, 'mvlineasm4_': {2, 8, 141, 147, 24, 153, 30, 159, 171, 46, 52, 68, 74, 338, 90, 350, 96, 356, 362, 368, 116, 122}, 'vlineasm4_': {2, 8, 140, 24, 153, 30, 159, 165, 171, 46, 307, 52, 313, 319, 68, 325, 74, 90, 96, 112, 118}, 'tvlineasm2_': {10, 32, 274, 280}, 'mhline_': {16, 46, 61}, 'mhlineskipmodify_': {22, 34},

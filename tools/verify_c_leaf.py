@@ -15643,6 +15643,185 @@ LEAF_CODE_SLICES.update({
 })
 
 
+DATA_OFFSETS.update({'_range_clip_sectors': 0x195f50, '_range_clip_count': 0x28912e,
+                     '_range_sectors': 0x27c3a0, '_range_walls': 0x2310a0})
+FUNCTION_ADDRESSES['getzsofslope_'] = 0x5e07a
+DATA_OFFSETS.update({'_range_editor_mode': 0x14185, '_range_sectors': 0x27c3a0, '_range_walls': 0x2310a0})
+LEAVES.update({
+    'getzrange_sector_gate_': (0x7b902, 5),
+    'getzrange_missing_output_': (0x7b909, 52),
+    'getzrange_margin_and_left_': (0x7b942, 34),
+    'getzrange_floor_output_': (0x7b964, 7),
+    'getzrange_bounds_': (0x7b96b, 34),
+    'getzrange_push_floor_arg_': (0x7b98d, 1),
+    'getzrange_finish_y_bounds_': (0x7b98e, 10),
+    'getzrange_query_slope_': (0x7b998, 7),
+    'getzrange_record_initial_hits_': (0x7b99f, 51),
+    'getzrange_load_sector_walls_': (0x7b9d2, 37),
+    'getzrange_wall_base_': (0x7b9f7, 5),
+    'getzrange_save_initial_wall_': (0x7b9fc, 11),
+    'getzrange_wall_pointer_': (0x7ba07, 2),
+    'getzrange_load_neighbor_': (0x7ba0e, 10),
+})
+LEAF_CODE_SLICES.update({
+    'getzrange_sector_gate_': ('range_has_sector_', 1, 6, 16),
+    'getzrange_missing_output_': ('initialize_missing_range_', 9, 61, 69),
+    'getzrange_margin_and_left_': ('prepare_range_left_x_', 10, 44, 53),
+    'getzrange_floor_output_': ('prepare_range_floor_output_', 9, 16, 18),
+    'getzrange_bounds_': ('prepare_range_bounds_', 11, 45, 55),
+    'getzrange_push_floor_arg_': ('query_initial_slope_', 3, 4, 15),
+    'getzrange_finish_y_bounds_': ('prepare_range_y_after_floor_arg_', 10, 20, 29),
+    'getzrange_query_slope_': ('query_initial_slope_', 4, 11, 15),
+    'getzrange_record_initial_hits_': ('record_initial_range_result_', 10, 61, 66),
+    'getzrange_load_sector_walls_': ('load_range_sector_walls_', 11, 48, 69),
+    'getzrange_wall_base_': ('current_range_wall_', 0, 5, 8),
+    'getzrange_save_initial_wall_': ('load_range_sector_walls_', 48, 59, 69),
+    'getzrange_wall_pointer_': ('current_range_wall_', 5, 7, 8),
+    'getzrange_load_neighbor_': ('range_neighbor_exists_', 9, 19, 32),
+})
+LEAF_CONTEXT_SHA256.update({
+    'range_has_sector_': '783971051e0ba1ca64907b0c26d504fdc768ccd008f49ec1a94d3f233d10ab2d',
+    'initialize_missing_range_': 'c928855e9db2e8505f73ded45cf76a32ffd2d79990e24e07c88659c9f31b6ce4',
+    'prepare_range_left_x_': 'db91aa5c61672b778534817299253011db87e904c52c69c71a37a2fdedd7792a',
+    'prepare_range_floor_output_': '112b8e756cbbf61150e762ede552d7954703d11850f22a371c07a799ff30a328',
+    'prepare_range_bounds_': '67b20d89e0ecea1870315808d1a322aa455fabcd131676d76774ce97d917e32a',
+    'prepare_range_y_after_floor_arg_': '6a56d15732d84e2cd1ea05f6313c7d956816e0eac5895ea00409de3924beb223',
+    'query_initial_slope_': '57dd57c4d5f25b39f63d21e4caf1c05efb54a3e2c027965d9b1fd6fa59c3486a',
+    'record_initial_range_result_': 'ba01e1d22b971f41a0e2fff39e511b66e980232882fff0a22db239da10cd16f8',
+    'load_range_sector_walls_': '6dc7850411a3dc3a988cc4603cd933035c093b7688c58df7ff45d916b2d2b359',
+    'current_range_wall_': '1cd54af04e83bdd1b993f6a1798851727d4964b5c307463d3cb3ffad448aa5d6',
+    'range_neighbor_exists_': '9891e56bb6f5d44bf69b0f2d43b4aa407611451de283966503b845624f53cb19',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'query_initial_slope_': {7: ('getzsofslope_', True, 0)},
+    'record_initial_range_result_': {46: ('_range_clip_sectors', False, 0), 57: ('_range_clip_count', False, 0)},
+    'load_range_sector_walls_': {19: ('_range_clip_sectors', False, 0), 34: ('_range_sectors', False, 0)},
+    'current_range_wall_': {1: ('_range_walls', False, 0)},
+})
+getzrange_entry_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 247, 4, 9, True, [1, 2], [2, 1], 0, 'getzsofslope_'],
+        [1, 301, 4, 9, False, [1, 2], [2, 2], 0, '_range_clip_sectors'],
+        [1, 312, 4, 9, False, [1, 2], [2, 3], 0, '_range_clip_count'],
+        [1, 340, 4, 9, False, [1, 2], [2, 2], 0, '_range_clip_sectors'],
+        [1, 355, 4, 9, False, [1, 2], [2, 4], 0, '_range_sectors'],
+        [1, 391, 4, 9, False, [1, 2], [2, 5], 0, '_range_walls'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'range_has_sector_',
+    'initialize_missing_range_',
+    'prepare_range_left_x_',
+    'prepare_range_floor_output_',
+    'prepare_range_bounds_',
+    'prepare_range_y_after_floor_arg_',
+    'query_initial_slope_',
+    'record_initial_range_result_',
+    'load_range_sector_walls_',
+    'current_range_wall_',
+    'range_neighbor_exists_',
+), getzrange_entry_records))
+LEAVES.update({
+    'getzrange_wall_endpoint_': (0x7ba1e, 14),
+    'getzrange_left_first_': (0x7ba2c, 15),
+    'getzrange_left_second_': (0x7ba3d, 2),
+    'getzrange_right_first_': (0x7ba45, 10),
+    'getzrange_right_second_': (0x7ba51, 2),
+    'getzrange_top_first_': (0x7ba59, 12),
+    'getzrange_top_second_': (0x7ba67, 2),
+    'getzrange_bottom_first_': (0x7ba6f, 6),
+    'getzrange_bottom_second_': (0x7ba77, 2),
+    'getzrange_facing_cross_': (0x7ba7f, 40),
+    'getzrange_y_edge_test_': (0x7baad, 2),
+    'getzrange_y_min_edge_': (0x7bab1, 4),
+    'getzrange_y_max_edge_': (0x7bab7, 4),
+    'getzrange_y_edge_projection_': (0x7babb, 11),
+    'getzrange_x_edge_test_': (0x7bac6, 5),
+    'getzrange_x_max_edge_': (0x7bacd, 4),
+    'getzrange_x_min_edge_': (0x7bad3, 4),
+    'getzrange_edge_cross_test_': (0x7bad7, 23),
+    'getzrange_default_clip_': (0x7baf4, 8),
+    'getzrange_default_wall_flag_': (0x7bafe, 11),
+    'getzrange_projectile_clip_': (0x7bb0f, 12),
+    'getzrange_projectile_wall_flag_': (0x7bb1d, 8),
+    'getzrange_projectile_flag_test_': (0x7bb25, 3),
+    'getzrange_load_neighbor_sector_': (0x7bb2e, 35),
+})
+LEAF_CODE_SLICES.update({
+    'getzrange_wall_endpoint_': ('load_range_wall_endpoint_', 1, 15, 17),
+    'getzrange_left_first_': ('range_wall_intersects_left_', 10, 25, 49),
+    'getzrange_left_second_': ('range_wall_intersects_left_', 27, 29, 49),
+    'getzrange_right_first_': ('range_wall_intersects_right_', 10, 20, 44),
+    'getzrange_right_second_': ('range_wall_intersects_right_', 22, 24, 44),
+    'getzrange_top_first_': ('range_wall_intersects_top_', 11, 23, 48),
+    'getzrange_top_second_': ('range_wall_intersects_top_', 25, 27, 48),
+    'getzrange_bottom_first_': ('range_wall_intersects_bottom_', 9, 15, 38),
+    'getzrange_bottom_second_': ('range_wall_intersects_bottom_', 17, 19, 38),
+    'getzrange_facing_cross_': ('range_wall_faces_position_', 10, 50, 67),
+    'getzrange_y_edge_test_': ('choose_range_y_edge_', 9, 11, 31),
+    'getzrange_y_min_edge_': ('choose_range_y_edge_', 13, 17, 31),
+    'getzrange_y_max_edge_': ('choose_range_y_edge_', 22, 26, 31),
+    'getzrange_y_edge_projection_': ('project_range_y_edge_', 10, 21, 23),
+    'getzrange_x_edge_test_': ('choose_range_x_edge_', 9, 14, 28),
+    'getzrange_x_max_edge_': ('choose_range_x_edge_', 16, 20, 28),
+    'getzrange_x_min_edge_': ('choose_range_x_edge_', 22, 26, 28),
+    'getzrange_edge_cross_test_': ('compare_projected_range_edges_', 10, 33, 41),
+    'getzrange_default_clip_': ('range_uses_default_wall_clip_', 9, 17, 33),
+    'getzrange_default_wall_flag_': ('range_wall_player_blocking_', 0, 11, 20),
+    'getzrange_projectile_clip_': ('range_uses_projectile_clip_', 9, 21, 23),
+    'getzrange_projectile_wall_flag_': ('range_wall_projectile_blocking_', 0, 8, 10),
+    'getzrange_projectile_flag_test_': ('range_wall_player_blocking_', 8, 11, 20),
+    'getzrange_load_neighbor_sector_': ('load_range_neighbor_sector_', 10, 45, 53),
+})
+LEAF_CONTEXT_SHA256.update({
+    'load_range_wall_endpoint_': '9b4bd97a72b4ccbd5fcaaa4cb8b04f5b77c06daea8dbf7382b3c38243ebe9da1',
+    'range_wall_intersects_left_': '144890eb4ac276dcceedc1d69eb94af76a6d2342b502eb98e06657830e3e1232',
+    'range_wall_intersects_right_': '91571e1c69e7d4bf336c0c64e56964f912765f99986e75e6e5cf3cb910ec16cf',
+    'range_wall_intersects_top_': '383fef5f711a9c7dd2a91fc391bff152cefa85cfc0c9af21e45d3e9d0482f27b',
+    'range_wall_intersects_bottom_': '50ce06d573cab8810c04ba8c5c632929cc3ae36729bde3a99986f41948eaf904',
+    'range_wall_faces_position_': '1b1340acbfa755bccfd325c52d5ef3070823ea38e46b4c255ad5adde726117e4',
+    'choose_range_y_edge_': '9ac20bff27e101144e4614dacd5aeb06457e40f4d168b02556f37b4ce082a4c8',
+    'project_range_y_edge_': 'dbf6ebc41ed2b39485f8fb7238dde57761881efe3825c5ed1b1e2c00824827e3',
+    'choose_range_x_edge_': 'dd7f3df134237aa685a96eecc8b46b89ae799c530e4c0fc1eece98d3192f6aeb',
+    'compare_projected_range_edges_': '1c9730cc92b59384857e37b0c1f44dda2560bbfb85bf7533948b4351081204b0',
+    'range_uses_default_wall_clip_': '15ee4e91253d970302b154b2dbf96e10040496244db2b8fe523e643bb5b41367',
+    'range_uses_projectile_clip_': 'b842a4aff8542914add10d0de2658409e17696fc30f668e9603e14345e0caf72',
+    'range_wall_player_blocking_': '40d5b9e26c8131c733c4f0e7d7da3af8c7ff8ada6ed12d9ce8f13aa5c3bcef74',
+    'range_wall_projectile_blocking_': 'e68e9a9da604cf9b2cc9387761c4d81024ccf81668911d08f6a275e76bfc4ccd',
+    'load_range_neighbor_sector_': 'f04c013bee55ac4034809973433ddd2f19ef7677d6bcb6e2cb34079a64a4389d',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'load_range_wall_endpoint_': {6: ('_range_walls', False, 0)},
+    'load_range_neighbor_sector_': {33: ('_range_editor_mode', False, 0), 38: ('_range_sectors', False, 0)},
+})
+getzrange_wall_gate_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 6, 4, 9, False, [1, 2], [2, 1], 0, '_range_walls'],
+        [1, 505, 4, 9, False, [1, 2], [2, 2], 0, '_range_editor_mode'],
+        [1, 510, 4, 9, False, [1, 2], [2, 3], 0, '_range_sectors'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'load_range_wall_endpoint_',
+    'range_wall_intersects_left_',
+    'range_wall_intersects_right_',
+    'range_wall_intersects_top_',
+    'range_wall_intersects_bottom_',
+    'range_wall_faces_position_',
+    'choose_range_y_edge_',
+    'project_range_y_edge_',
+    'choose_range_x_edge_',
+    'compare_projected_range_edges_',
+    'range_uses_default_wall_clip_',
+    'range_uses_projectile_clip_',
+    'range_wall_player_blocking_',
+    'range_wall_projectile_blocking_',
+    'load_range_neighbor_sector_',
+), getzrange_wall_gate_records))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

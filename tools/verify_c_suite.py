@@ -2962,6 +2962,48 @@ OBJECT_NAMES.update(dict.fromkeys((
     'drawalls_wall_tail_restore_occluder_state_',
 ), 'bunchtal'))
 OBJECT_NAMES.update(dict.fromkeys((
+    'getzrange_sector_gate_',
+    'getzrange_missing_output_',
+    'getzrange_margin_and_left_',
+    'getzrange_floor_output_',
+    'getzrange_bounds_',
+    'getzrange_push_floor_arg_',
+    'getzrange_finish_y_bounds_',
+    'getzrange_query_slope_',
+    'getzrange_record_initial_hits_',
+    'getzrange_load_sector_walls_',
+    'getzrange_wall_base_',
+    'getzrange_save_initial_wall_',
+    'getzrange_wall_pointer_',
+    'getzrange_load_neighbor_',
+), 'zrangent'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'getzrange_wall_endpoint_',
+    'getzrange_left_first_',
+    'getzrange_left_second_',
+    'getzrange_right_first_',
+    'getzrange_right_second_',
+    'getzrange_top_first_',
+    'getzrange_top_second_',
+    'getzrange_bottom_first_',
+    'getzrange_bottom_second_',
+    'getzrange_facing_cross_',
+    'getzrange_y_edge_test_',
+    'getzrange_y_min_edge_',
+    'getzrange_y_max_edge_',
+    'getzrange_y_edge_projection_',
+    'getzrange_x_edge_test_',
+    'getzrange_x_max_edge_',
+    'getzrange_x_min_edge_',
+    'getzrange_edge_cross_test_',
+    'getzrange_default_clip_',
+    'getzrange_default_wall_flag_',
+    'getzrange_projectile_clip_',
+    'getzrange_projectile_wall_flag_',
+    'getzrange_projectile_flag_test_',
+    'getzrange_load_neighbor_sector_',
+), 'zrangewl'))
+OBJECT_NAMES.update(dict.fromkeys((
     'drawalls_wall_tail_next_scan_',
 ), 'bunchdep'))
 OBJECT_NAMES.update(dict.fromkeys((
