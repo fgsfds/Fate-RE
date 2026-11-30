@@ -251,3 +251,5 @@ check_getzrange_neighbor --exe {exe} --output {build}/getzrange_neighbor-behavio
 check_getzrange_face_sprite --exe {exe} --output {build}/getzrange_face_sprite-behavior.json | zrangefs zrangewl
 check_getzrange_wall_sprite --exe {exe} --output {build}/getzrange_wall_sprite-behavior.json | zrangews zrangefs
 check_getzrange_floor_sprite --exe {exe} --output {build}/getzrange_floor_sprite-behavior.json | zrangefl
+check_getzrange_floor_quad --exe {exe} --output {build}/getzrange_floor_quad-behavior.json | zrangeqd
+check_getzrange_sprite_finish --exe {exe} --output {build}/getzrange_sprite_finish-behavior.json | zrangefn

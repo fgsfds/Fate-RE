@@ -316,16 +316,8 @@ section .range_56b4f align=1 vstart=0x56b4f follows=.range_56a5d
     add eax, esi
     adc edx, ebx
     shrd eax, edx, 0x10
-    mov edx, dword [esp + 8]
-    mov ebx, dword [esp + 0x70]
-    mov esi, dword [esp + 0x20]
-    mov edi, dword [esp + 0x3c]
-    sub eax, edx
-    neg esi
-    add ebx, eax
-    mov eax, dword [esp + 0x1c]
-    mov dword [esp + 0x70], ebx
-    mov ebx, dword [esp + 0x6c]
+
+section .range_56b80 align=1 vstart=0x56b80 follows=.range_56b4f
     imul ebx
     xchg esi, eax
     mov ebx, edx
@@ -333,228 +325,98 @@ section .range_56b4f align=1 vstart=0x56b4f follows=.range_56a5d
     add eax, esi
     adc edx, ebx
     shrd eax, edx, 0x10
-    sub eax, dword [esp + 4]
-    mov edi, dword [esp + 0x10]
-    add ecx, eax
-    mov eax, dword [esp + 0x18]
-    imul eax, edi
-    mov dword [esp + 0x30], eax
-    mov ebx, eax
-    mov eax, dword [esp + 0x1c]
-    mov edi, dword [esp + 0x70]
+
+section .range_56bae align=1 vstart=0x56bae follows=.range_56b80
     imul ebx
     shrd eax, edx, 0x10
-    sub edi, eax
-    mov eax, dword [esp + 0x20]
+
+section .range_56bba align=1 vstart=0x56bba follows=.range_56bae
     imul ebx
     shrd eax, edx, 0x10
-    mov edx, dword [esp + 0xc]
-    lea esi, [ecx + eax]
-    mov eax, dword [esp + 0x14]
-    imul eax, edx
-    mov dword [esp + 0x30], eax
-    mov ebx, eax
-    mov eax, dword [esp + 0x20]
+
+section .range_56bd8 align=1 vstart=0x56bd8 follows=.range_56bba
     imul ebx
     shrd eax, edx, 0x10
-    mov ebx, eax
-    mov dword [esp + 0x74], eax
-    neg ebx
-    mov dword [esp + 0x74], ebx
-    lea eax, [ebx + edi]
-    mov dword [esp + 0x34], eax
-    mov eax, dword [esp + 0x70]
-    add eax, ebx
-    mov ebx, dword [esp + 0x30]
-    mov dword [esp + 0x60], eax
-    mov eax, dword [esp + 0x1c]
+
+section .range_56c03 align=1 vstart=0x56c03 follows=.range_56bd8
     imul ebx
     shrd eax, edx, 0x10
-    mov ebx, eax
-    mov dword [esp + 0x74], eax
-    neg ebx
-    mov dword [esp + 0x74], ebx
-    lea eax, [ebx + esi]
-    mov dword [esp + 0x64], eax
-    lea eax, [ebx + ecx]
-    mov dword [esp + 0x38], eax
-    mov eax, dword [esp + 0xa8]
-    add eax, 4
-    mov dword [esp + 0x40], eax
-    movsx eax, word [ebp + 0x1c]
-    add eax, 0x100
-    and eax, 0x7ff
-    mov ax, word [nosplit eax*2 + sintable]
-    mov ebx, dword [esp + 0x40]
-    cwde
+
+section .range_56c4c align=1 vstart=0x56c4c follows=.range_56c03
     imul ebx
     shrd eax, edx, 0xe
-    mov dword [esp + 0x40], eax
-    movsx eax, word [ebp + 0x1c]
-    sub eax, 0x100
-    and eax, 0x7ff
-    mov ax, word [nosplit eax*2 + sintable]
-    cwde
-    mov ebp, dword [esp + 0x70]
+
+section .range_56c71 align=1 vstart=0x56c71 follows=.range_56c4c
     imul ebx
     shrd eax, edx, 0xe
-    mov edx, dword [esp + 0x40]
-    mov ebx, dword [esp + 0x34]
-    sub edi, eax
-    add ecx, eax
-    add ebp, edx
-    sub ebx, edx
-    add esi, edx
-    mov dword [esp + 0x70], ebp
-    mov dword [esp + 0x34], ebx
-    mov ebp, dword [esp + 0x60]
-    mov ebx, dword [esp + 0x64]
-    add ebp, eax
-    sub ebx, eax
-    mov dword [esp + 0x60], ebp
-    mov dword [esp + 0x64], ebx
-    mov ebp, dword [esp + 0x38]
-    mov eax, ecx
-    sub ebp, edx
-    xor eax, esi
-    mov dword [esp + 0x38], ebp
-    test eax, eax
+
+section .range_56cb5 align=1 vstart=0x56cb5 follows=.range_56c71
     jge short range_branch_a03
-    mov eax, dword [esp + 0x70]
-    xor eax, edi
-    test eax, eax
+
+section .range_56cbf align=1 vstart=0x56cbf follows=.range_56cb5
     jge short range_branch_9f4
-    mov eax, dword [esp + 0x70]
-    imul eax, esi
-    mov edx, edi
-    imul edx, ecx
-    cmp eax, edx
-    setl al
-    mov ah, al
-    cmp ecx, esi
-    setl al
-    mov bh, byte [esp + 0x84]
-    xor al, ah
-    xor bh, al
-    mov byte [esp + 0x84], bh
+
+section .range_56ceb align=1 vstart=0x56ceb follows=.range_56cbf
     jmp short range_branch_a03
-    cmp dword [esp + 0x70], 0
+
+section .range_56cf2 align=1 vstart=0x56cf2 follows=.range_56ceb
     jl short range_branch_a03
-    xor byte [esp + 0x84], 1
-    mov eax, dword [esp + 0x64]
-    xor eax, esi
-    test eax, eax
+
+section .range_56d04 align=1 vstart=0x56d04 follows=.range_56cf2
     jge short range_branch_a48
-    mov eax, dword [esp + 0x34]
-    xor eax, edi
-    test eax, eax
+
+section .range_56d0e align=1 vstart=0x56d0e follows=.range_56d04
     jge short range_branch_a3c
-    mov edx, dword [esp + 0x64]
-    imul edi, edx
-    mov eax, dword [esp + 0x34]
-    imul eax, esi
-    cmp edi, eax
-    setl al
-    mov ah, al
-    cmp esi, edx
-    setl al
-    xor al, ah
-    xor byte [esp + 0x84], al
+
+section .range_56d33 align=1 vstart=0x56d33 follows=.range_56d0e
     jmp short range_branch_a48
-    test edi, edi
+
+section .range_56d37 align=1 vstart=0x56d37 follows=.range_56d33
     jl short range_branch_a48
-    xor byte [esp + 0x84], 1
-    mov eax, dword [esp + 0x64]
-    mov esi, dword [esp + 0x38]
-    xor eax, esi
-    test eax, eax
+
+section .range_56d4d align=1 vstart=0x56d4d follows=.range_56d37
     jge short range_branch_aa3
-    mov eax, dword [esp + 0x34]
-    mov edi, dword [esp + 0x60]
-    xor eax, edi
-    test eax, eax
+
+section .range_56d5b align=1 vstart=0x56d5b follows=.range_56d4d
     jge short range_branch_a94
-    mov eax, dword [esp + 0x34]
-    imul eax, esi
-    mov ebx, dword [esp + 0x64]
-    mov edx, edi
-    imul edx, ebx
-    cmp eax, edx
-    setl al
-    mov ah, al
-    cmp ebx, esi
-    setl al
-    mov dh, byte [esp + 0x84]
-    xor al, ah
-    xor dh, al
-    mov byte [esp + 0x84], dh
+
+section .range_56d8b align=1 vstart=0x56d8b follows=.range_56d5b
     jmp short range_branch_aa3
-    cmp dword [esp + 0x34], 0
+
+section .range_56d92 align=1 vstart=0x56d92 follows=.range_56d8b
     jl short range_branch_aa3
-    xor byte [esp + 0x84], 1
-    mov eax, dword [esp + 0x38]
-    xor eax, ecx
-    test eax, eax
+
+section .range_56da4 align=1 vstart=0x56da4 follows=.range_56d92
     jge short range_branch_afa
-    mov eax, dword [esp + 0x60]
-    mov edi, dword [esp + 0x70]
-    xor eax, edi
-    test eax, eax
+
+section .range_56db2 align=1 vstart=0x56db2 follows=.range_56da4
     jge short range_branch_aeb
-    mov edx, dword [esp + 0x60]
-    imul edx, ecx
-    mov ebx, dword [esp + 0x38]
-    mov eax, edi
-    imul eax, ebx
-    cmp edx, eax
-    setl al
-    mov ah, al
-    cmp ecx, ebx
-    setg al
-    mov bh, byte [esp + 0x84]
-    xor al, ah
-    xor bh, al
-    mov byte [esp + 0x84], bh
+
+section .range_56de2 align=1 vstart=0x56de2 follows=.range_56db2
     jmp short range_branch_afa
-    cmp dword [esp + 0x60], 0
+
+section .range_56de9 align=1 vstart=0x56de9 follows=.range_56de2
     jl short range_branch_afa
-    xor byte [esp + 0x84], 1
-    cmp byte [esp + 0x84], 0
+
+section .range_56dfb align=1 vstart=0x56dfb follows=.range_56de9
     je short range_advance_sprite
-    mov eax, dword [esp]
-    mov ebp, dword [esp + 0x2c]
-    cmp eax, ebp
+
+section .range_56e06 align=1 vstart=0x56e06 follows=.range_56dfb
     jle short range_branch_b2e
-    mov edx, dword [esp + 0x98]
-    cmp ebp, dword [edx]
+
+section .range_56e11 align=1 vstart=0x56e11 follows=.range_56e06
     jle short range_branch_b2e
-    mov eax, dword [esp + 0x68]
-    mov dword [edx], ebp
-    mov edx, dword [esp + 0x9c]
-    add eax, 0xc000
-    mov dword [edx], eax
-    mov eax, dword [esp]
-    mov ecx, dword [esp + 0x28]
-    cmp eax, ecx
+
+section .range_56e30 align=1 vstart=0x56e30 follows=.range_56e11
     jge short range_advance_sprite
-    mov edx, dword [esp + 0xa0]
-    cmp ecx, dword [edx]
+
+section .range_56e3b align=1 vstart=0x56e3b follows=.range_56e30
     jge short range_advance_sprite
-    mov eax, dword [esp + 0x68]
-    mov dword [edx], ecx
-    mov edx, dword [esp + 0xa4]
-    add eax, 0xc000
-    mov dword [edx], eax
-    mov eax, dword [esp + 0x68]
-    movsx eax, word [nosplit eax*2 + nextspritesect]
-    mov dword [esp + 0x68], eax
-    mov ebx, dword [esp + 0x68]
-    test ebx, ebx
+
+section .range_56e67 align=1 vstart=0x56e67 follows=.range_56e3b
     jge near range_process_sprite
-    inc dword [esp + 0x78]
-    mov edx, dword [esp + 0x78]
-    movsx eax, word [clipsectnum]
-    cmp eax, edx
+
+section .range_56e7e align=1 vstart=0x56e7e follows=.range_56e67
     jg near range_get_sprite_head
     add esp, 0x88
     jmp clipmove_return
