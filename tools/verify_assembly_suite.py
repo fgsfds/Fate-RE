@@ -863,7 +863,16 @@ DRAWSPRITE_PARTS = (
     ('drawsprite_wall_depth_carry_mask', 0x4ea1b, 2),
     ('drawsprite_wall_depth_column_loop', 0x4ea62, 2),
     ('drawsprite_wall_occluder_entry', 0x4ea6e, 5),
-    ('drawsprite_raster', 0x4ea73, 6142),
+    ('drawsprite_occluder_reject_first', 0x4ea8d, 6),
+    ('drawsprite_occluder_reject_last', 0x4ea9f, 6),
+    ('drawsprite_occluder_depth_reject', 0x4eae3, 6),
+    ('drawsprite_occluder_max_le', 0x4eafe, 2),
+    ('drawsprite_occluder_max_join', 0x4eb02, 2),
+    ('drawsprite_occluder_geometry_gate', 0x4eb1a, 2),
+    ('drawsprite_occluder_sentinel_jump', 0x4eb21, 5),
+    ('drawsprite_occluder_straddle', 0x4ebbb, 2),
+    ('drawsprite_occluder_clip_jump', 0x4ebbf, 5),
+    ('drawsprite_raster', 0x4ebc4, 5805),
 )
 DRAWSPRITE_POINTERS = {
     0x012: 0x2f10a0, 0x021: 0x21c6e0, 0x028: 0x21d6e0, 0x059: 0x26d3a0,

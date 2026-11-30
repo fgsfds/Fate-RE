@@ -837,113 +837,43 @@ section .sprite_wall_depth_column_loop align=1 vstart=0x4ea62 follows=.sprite_wa
 section .sprite_wall_occluder_entry align=1 vstart=0x4ea6e follows=.sprite_wall_depth_column_loop
     jmp near .branch_17e3
 
-section .sprite_raster align=1 vstart=0x4ea73 follows=.sprite_wall_occluder_entry
-    mov eax, dword [ecx*4 + engine_1d5560]
-    mov dword [esp + 0x38], eax
-    shl eax, 2
-    mov ebx, dword [engine_1c515c]
-    cmp ebx, dword [eax + engine_1c5160]
+.branch_1403 equ 0x4eacd
+.branch_1405 equ 0x4eacf
+.branch_1417 equ 0x4eae1
+.branch_143a equ 0x4eb04
+.branch_143c equ 0x4eb06
+.branch_144e equ 0x4eb18
+.branch_1452 equ 0x4eb1c
+.branch_145c equ 0x4eb26
+
+section .sprite_occluder_reject_first align=1 vstart=0x4ea8d follows=.sprite_wall_occluder_entry
     jl near .branch_17df
-    mov ecx, dword [engine_1c715c]
-    cmp ecx, dword [eax + engine_1c3160]
+
+section .sprite_occluder_reject_last align=1 vstart=0x4ea9f follows=.sprite_occluder_reject_first
     jg near .branch_17df
-    mov edx, dword [eax + engine_1c5160]
-    mov dword [esp + 0x44], edx
-    mov edx, dword [eax + engine_1c3160]
-    mov esi, dword [eax + engine_1c7160]
-    mov dword [esp + 0x40], edx
-    mov edx, dword [eax + engine_1c9160]
-    cmp edx, esi
-    jge short .branch_1403
-    mov eax, edx
-    jmp short .branch_1405
 
-.branch_1403:
-    mov eax, esi
-
-.branch_1405:
-    mov edx, dword [engine_1cb15c]
-    mov edi, dword [engine_1c915c]
-    cmp edx, edi
-    jg short .branch_1417
-    mov edx, edi
-
-.branch_1417:
-    cmp edx, eax
+section .sprite_occluder_depth_reject align=1 vstart=0x4eae3 follows=.sprite_occluder_reject_last
     jle near .branch_17df
-    mov eax, dword [esp + 0x38]
-    shl eax, 2
-    mov edx, dword [eax + engine_1c9160]
-    mov ebp, dword [eax + engine_1c7160]
-    cmp edx, ebp
+
+section .sprite_occluder_max_le align=1 vstart=0x4eafe follows=.sprite_occluder_depth_reject
     jle short .branch_143a
-    mov eax, edx
+
+section .sprite_occluder_max_join align=1 vstart=0x4eb02 follows=.sprite_occluder_max_le
     jmp short .branch_143c
 
-.branch_143a:
-    mov eax, ebp
-
-.branch_143c:
-    mov edx, dword [engine_1cb15c]
-    mov ebx, dword [engine_1c915c]
-    cmp edx, ebx
-    jl short .branch_144e
-    mov edx, ebx
-
-.branch_144e:
-    cmp edx, eax
+section .sprite_occluder_geometry_gate align=1 vstart=0x4eb1a follows=.sprite_occluder_max_join
     jle short .branch_145c
 
-.branch_1452:
-    mov ebp, 0x80000000
+section .sprite_occluder_sentinel_jump align=1 vstart=0x4eb21 follows=.sprite_occluder_geometry_gate
     jmp near .branch_1678
 
-.branch_145c:
-    mov eax, dword [esp + 0x38]
-    movsx eax, word [nosplit eax*2 + engine_1c2160]
-    shl eax, 5
-    mov edx, dword [eax + wall]
-    movsx ebp, word [eax + engine_2310a8]
-    mov dword [esp + 0x30], edx
-    mov edx, dword [eax + engine_2310a4]
-    shl ebp, 5
-    mov dword [esp + 0x2c], edx
-    mov edx, dword [ebp + wall]
-    mov ebx, dword [esp + 0x58]
-    mov dword [esp + 0x28], edx
-    mov edx, dword [ebp + engine_2310a4]
-    mov ecx, dword [esp + 0x30]
-    mov dword [esp + 0x24], edx
-    mov edx, dword [esp + 0x28]
-    mov esi, dword [esp + 0x2c]
-    sub edx, ecx
-    sub ebx, esi
-    mov ecx, edx
-    imul ecx, ebx
-    mov edi, dword [esp + 0x2c]
-    mov ebp, dword [esp + 0x30]
-    mov esi, dword [esp + 0x24]
-    mov ebx, dword [esp + 0x5c]
-    sub esi, edi
-    sub ebx, ebp
-    imul ebx, esi
-    sub ecx, ebx
-    mov ebx, dword [esp + 0x50]
-    sub ebx, edi
-    imul ebx, edx
-    mov ebp, dword [esp + 0x54]
-    sub ebp, dword [esp + 0x30]
-    imul ebp, esi
-    sub ebx, ebp
-    mov ebp, ebx
-    mov ebx, ecx
-    xor ebx, ebp
-    mov dword [esp + 0x34], ecx
-    test ebx, ebx
+section .sprite_occluder_straddle align=1 vstart=0x4ebbb follows=.sprite_occluder_sentinel_jump
     jl short .branch_14fa
-    add ebp, ecx
+
+section .sprite_occluder_clip_jump align=1 vstart=0x4ebbf follows=.sprite_occluder_straddle
     jmp near .branch_1678
 
+section .sprite_raster align=1 vstart=0x4ebc4 follows=.sprite_occluder_clip_jump
 .branch_14fa:
     mov ebx, dword [esp + 0x54]
     mov ebp, dword [esp + 0x5c]

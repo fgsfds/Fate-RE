@@ -196,3 +196,4 @@ check_drawsprite_wall_interpolate --exe {exe} --output {build}/drawsprite-wall-i
 check_drawsprite_wall_column_loop --exe {exe} --output {build}/drawsprite-wall-column-loop-behavior.json | spwcols spwint
 check_drawsprite_wall_vertical --exe {exe} --output {build}/drawsprite-wall-vertical-behavior.json | spwvert sprstate spyscale
 check_drawsprite_wall_bands --exe {exe} --output {build}/drawsprite-wall-bands-behavior.json | spwband sptex spwint
+check_drawsprite_wall_occlude --exe {exe} --output {build}/drawsprite-wall-occlude-behavior.json | spwoccl

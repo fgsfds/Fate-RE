@@ -643,3 +643,4 @@ engine/drawsprite_wall_interpolate spwint
 engine/drawsprite_wall_column_loop spwcols
 engine/drawsprite_wall_vertical spwvert
 engine/drawsprite_wall_bands spwband
+engine/drawsprite_wall_occlude spwoccl
