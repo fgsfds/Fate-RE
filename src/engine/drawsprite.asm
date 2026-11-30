@@ -1111,38 +1111,8 @@ section .sprite_floor_rotate_side align=1 vstart=0x4f042 follows=.sprite_floor_r
     adc edx, ebx
     shrd eax, edx, 0xa
 
-section .sprite_raster align=1 vstart=0x4f05a follows=.sprite_floor_rotate_side
-    movsx edx, word [edx + 0x1c]
-    movsx eax, word [engine_289148]
-    add edx, 0x800
-    sub edx, eax
-    and edx, 0x7ff
-    mov dword [esp + 0x3c], edx
-    lea eax, [edx + 0x200]
-    and eax, 0x7ff
-    movsx eax, word [nosplit eax*2 + sintable]
-    mov dword [esp + 0x90], eax
-    movsx eax, word [nosplit edx*2 + sintable]
-    mov dword [esp + 0x80], eax
-    mov eax, dword [esp + 0x60]
-    sar eax, 1
-    mov ebx, dword [esp + 0x6c]
-    lea edx, [eax + ebp]
-    xor eax, eax
-    mov al, byte [ebx + 0x14]
-    imul edx, eax
-    xor ecx, ecx
-    mov eax, dword [esp + 0x9c]
-    mov ebp, dword [esp + 0xb0]
-    sar eax, 1
-    mov cl, byte [ebx + 0x15]
-    add eax, ebp
-    imul ecx, eax
-    mov esi, dword [esp + 0x90]
-    mov ebx, edx
-    mov eax, dword [esp + 0x80]
-    mov edi, ecx
-    mov dword [esp + 0x1c], edx
+
+section .sprite_floor_pivot_depth_product align=1 vstart=0x4f0e5 follows=.sprite_floor_rotate_side
     imul ebx
     xchg esi, eax
     mov ebx, edx
@@ -1150,14 +1120,8 @@ section .sprite_raster align=1 vstart=0x4f05a follows=.sprite_floor_rotate_side
     add eax, esi
     adc edx, ebx
     shrd eax, edx, 0xc
-    mov esi, dword [esp + 0x90]
-    mov edi, dword [esp + 0x1c]
-    mov edx, dword [engine_199130]
-    mov ebx, ecx
-    neg esi
-    add edx, eax
-    mov eax, dword [esp + 0x80]
-    mov dword [engine_199130], edx
+
+section .sprite_floor_pivot_side_product align=1 vstart=0x4f118 follows=.sprite_floor_pivot_depth_product
     imul ebx
     xchg esi, eax
     mov ebx, edx
@@ -1165,10 +1129,8 @@ section .sprite_raster align=1 vstart=0x4f05a follows=.sprite_floor_rotate_side
     add eax, esi
     adc edx, ebx
     shrd eax, edx, 0xc
-    mov ebx, dword [engine_1990b0]
-    add ebx, eax
-    mov edx, dword [esp + 0x6c]
-    mov dword [engine_1990b0], ebx
+
+section .sprite_raster align=1 vstart=0x4f139 follows=.sprite_floor_pivot_side_product
     xor eax, eax
     mov al, byte [edx + 0x14]
     mov edx, dword [esp + 0x60]

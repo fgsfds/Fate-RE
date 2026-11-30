@@ -201,3 +201,4 @@ check_drawsprite_wall_cross --exe {exe} --output {build}/drawsprite-wall-cross-b
 check_drawsprite_wall_rows --exe {exe} --output {build}/drawsprite-wall-rows-behavior.json | spwrows spapply spdsp spwoccl
 check_drawsprite_wall_pick --exe {exe} --output {build}/drawsprite-wall-pick-behavior.json | spwpick
 check_drawsprite_floor_basis --exe {exe} --output {build}/drawsprite-floor-basis-behavior.json | spfbasis spwbasis
+check_drawsprite_floor_angle --exe {exe} --output {build}/drawsprite-floor-angle-behavior.json | spfangle

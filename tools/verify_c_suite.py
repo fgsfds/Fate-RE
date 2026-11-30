@@ -1668,6 +1668,28 @@ OBJECT_NAMES.update(dict.fromkeys((
     'drawsprite_floor_basis_horizontal_rotation_inputs_',
     'drawsprite_floor_basis_publish_horizontal_rotation_',
 ), 'spfbasis'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawsprite_floor_angle_relative_angle_',
+    'drawsprite_floor_angle_quarter_turn_',
+    'drawsprite_floor_angle_cosine_',
+    'drawsprite_floor_angle_store_cosine_',
+    'drawsprite_floor_angle_sine_',
+    'drawsprite_floor_angle_store_sine_',
+    'drawsprite_floor_angle_half_width_',
+    'drawsprite_floor_angle_x_origin_',
+    'drawsprite_floor_angle_repeat_x_',
+    'drawsprite_floor_angle_scale_x_',
+    'drawsprite_floor_angle_zero_repeat_y_',
+    'drawsprite_floor_angle_load_height_',
+    'drawsprite_floor_angle_y_origin_',
+    'drawsprite_floor_angle_half_height_',
+    'drawsprite_floor_angle_repeat_y_',
+    'drawsprite_floor_angle_height_origin_',
+    'drawsprite_floor_angle_scale_y_',
+    'drawsprite_floor_angle_stage_pivot_depth_',
+    'drawsprite_floor_angle_stage_pivot_side_',
+    'drawsprite_floor_angle_apply_side_pivot_',
+), 'spfangle'))
 OBJECT_NAMES['drawsprite_wall_floor_basis_reused_wall_basis_x_flip_flag_'] = 'spwbasis'
 OBJECT_NAMES['drawsprite_wall_floor_basis_reused_wall_basis_invert_x_'] = 'spwbasis'
 OBJECT_NAMES['drawsprite_wall_floor_basis_reused_wall_basis_y_flip_flag_'] = 'spwbasis'

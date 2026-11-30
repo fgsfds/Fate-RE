@@ -9210,6 +9210,118 @@ DATA_OFFSETS.update({
     '_floor_side': 0x1990b0,
 })
 
+LEAVES.update({
+    'drawsprite_floor_angle_relative_angle_': (0x7465a, 25),
+    'drawsprite_floor_angle_quarter_turn_': (0x74673, 15),
+    'drawsprite_floor_angle_cosine_': (0x74682, 8),
+    'drawsprite_floor_angle_store_cosine_': (0x7468a, 7),
+    'drawsprite_floor_angle_sine_': (0x74691, 8),
+    'drawsprite_floor_angle_store_sine_': (0x74699, 7),
+    'drawsprite_floor_angle_half_width_': (0x746a0, 10),
+    'drawsprite_floor_angle_x_origin_': (0x746aa, 3),
+    'drawsprite_floor_angle_repeat_x_': (0x746ad, 5),
+    'drawsprite_floor_angle_scale_x_': (0x746b2, 3),
+    'drawsprite_floor_angle_zero_repeat_y_': (0x746b5, 2),
+    'drawsprite_floor_angle_load_height_': (0x746b7, 7),
+    'drawsprite_floor_angle_y_origin_': (0x746be, 7),
+    'drawsprite_floor_angle_half_height_': (0x746c5, 2),
+    'drawsprite_floor_angle_repeat_y_': (0x746c7, 3),
+    'drawsprite_floor_angle_height_origin_': (0x746ca, 2),
+    'drawsprite_floor_angle_scale_y_': (0x746cc, 3),
+    'drawsprite_floor_angle_stage_pivot_depth_': (0x746cf, 22),
+    'drawsprite_floor_angle_stage_pivot_side_': (0x746f4, 36),
+    'drawsprite_floor_angle_apply_side_pivot_': (0x74727, 18),
+})
+LEAF_CODE_SLICES.update({
+    'drawsprite_floor_angle_relative_angle_': ('relative_floor_angle_', 1, 26, 28),
+    'drawsprite_floor_angle_quarter_turn_': ('floor_quarter_turn_', 9, 24, 32),
+    'drawsprite_floor_angle_cosine_': ('quick_floor_cosine_', 0, 8, 9),
+    'drawsprite_floor_angle_store_cosine_': ('floor_read_cosine_', 19, 26, 28),
+    'drawsprite_floor_angle_sine_': ('quick_floor_sine_', 0, 8, 9),
+    'drawsprite_floor_angle_store_sine_': ('floor_read_sine_', 19, 26, 28),
+    'drawsprite_floor_angle_half_width_': ('prepare_floor_x_offset_', 18, 28, 47),
+    'drawsprite_floor_angle_x_origin_': ('apply_floor_width_origin_', 0, 3, 4),
+    'drawsprite_floor_angle_repeat_x_': ('read_x_repeat_', 0, 5, 11),
+    'drawsprite_floor_angle_scale_x_': ('multiply_floor_width_', 0, 3, 4),
+    'drawsprite_floor_angle_zero_repeat_y_': ('read_y_repeat_', 0, 2, 12),
+    'drawsprite_floor_angle_load_height_': ('floor_half_height_', 16, 23, 30),
+    'drawsprite_floor_angle_y_origin_': ('load_floor_y_origin_', 16, 23, 28),
+    'drawsprite_floor_angle_half_height_': ('floor_half_height_', 23, 25, 30),
+    'drawsprite_floor_angle_repeat_y_': ('read_y_repeat_', 2, 5, 12),
+    'drawsprite_floor_angle_height_origin_': ('add_floor_height_origin_', 0, 2, 3),
+    'drawsprite_floor_angle_scale_y_': ('multiply_floor_height_', 0, 3, 4),
+    'drawsprite_floor_angle_stage_pivot_depth_': ('stage_floor_pivot_depth_', 24, 46, 55),
+    'drawsprite_floor_angle_stage_pivot_side_': ('stage_floor_pivot_side_', 28, 64, 66),
+    'drawsprite_floor_angle_apply_side_pivot_': ('apply_floor_horizontal_pivot_', 14, 32, 37),
+})
+LEAF_CONTEXT_SHA256.update({
+    'relative_floor_angle_': '4b797589e69e8f43f15ee0331a4ef6e52f2ed1ee4d033bed644448972e9ca2fb',
+    'floor_quarter_turn_': '11b68049b0826ca85e9d4778837578706c259ebcda796e528f67c3be877030c7',
+    'floor_read_cosine_': '56d94069bf061fb4a55ade00bac57833501b5dffd95e1bac79aefc96eba0cd67',
+    'floor_read_sine_': 'd7408349d06f416bad79f2d7f3ccbe5bafe6987ff0e3d50c79dfe0881659d0bb',
+    'prepare_floor_x_offset_': 'efea8c11c370011414971c4b7d59263e76c2efdae50b9b7b6118ac55a2a73908',
+    'quick_floor_cosine_': '14b543aa1a5026be44cd41a90b690a19c637fb7deee5d8d8acebeb893c4cfe61',
+    'quick_floor_sine_': '1b848b7e878cfc6bf6d9b338ef73e99315968a572b91c8fd0c4f46feb4b35840',
+    'read_x_repeat_': 'b742e5686bf7ef6bb5c1ba8df3bc44c1e964a0e0365f56dc0448bf7d52f51ec5',
+    'apply_floor_width_origin_': '9105c6ab680b17f8f37147599d9cf5d8748f2626596f57d096439ab1b8a7f369',
+    'multiply_floor_width_': 'f3d0fa2515b78ede8f960948d15701e8d5fe2f57d33c0f5ce9af1786101692d2',
+    'read_y_repeat_': '54611804581fb998cfda20df7f97fb2a182e46e34e605c84a9bb98e80d2a2118',
+    'floor_half_height_': '2aa6fb0d54ae964954abeecda41907c70a1a2f0e3c82eb717b03ce9810b1c3be',
+    'load_floor_y_origin_': '7cdd069f8c6ecd4abd9e5259cd4ad6c9e7f26e12b7f962ec0a332101101283e0',
+    'add_floor_height_origin_': 'fe13546a1cf82c5f284cde9ee93c16573746d1689174906c443240aa25dcb420',
+    'multiply_floor_height_': 'd50a2851a684d828eeb533e68f05936fd7823d2d6a7ea0394891da74072f406f',
+    'stage_floor_pivot_depth_': '74ca4353c7b761382fea5426bd1ce2f1d81167d8ecbadcdd65d91fcf9d16e8ee',
+    'stage_floor_pivot_side_': 'd5c1ace7e6b2d8d24c2a0a381d12a987ae55541987e1b5ceff7f1d6b5af3176b',
+    'apply_floor_horizontal_pivot_': '61196270bb052e83c0b80656eb490689ce3d50a8aa378498f13bb561e566400a',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'relative_floor_angle_': {8: ('_view_angle', False, 0)},
+    'floor_read_cosine_': {15: ('_sine_table', False, 0)},
+    'floor_read_sine_': {15: ('_sine_table', False, 0)},
+    'quick_floor_cosine_': {4: ('_sine_table', False, 0)},
+    'quick_floor_sine_': {4: ('_sine_table', False, 0)},
+    'stage_floor_pivot_side_': {41: ('_floor_depth', False, 0), 60: ('_floor_depth', False, 0)},
+    'apply_floor_horizontal_pivot_': {16: ('_floor_side', False, 0), 28: ('_floor_side', False, 0)},
+})
+drawsprite_floor_angle_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 8, 4, 9, False, [1, 2], [2, 1], 0, '_view_angle'],
+        [1, 75, 4, 9, False, [1, 2], [2, 2], 0, '_sine_table'],
+        [1, 103, 4, 9, False, [1, 2], [2, 2], 0, '_sine_table'],
+        [1, 167, 4, 9, False, [1, 2], [2, 2], 0, '_sine_table'],
+        [1, 176, 4, 9, False, [1, 2], [2, 2], 0, '_sine_table'],
+        [1, 373, 4, 9, False, [1, 2], [2, 3], 0, '_floor_depth'],
+        [1, 392, 4, 9, False, [1, 2], [2, 3], 0, '_floor_depth'],
+        [1, 414, 4, 9, False, [1, 2], [2, 4], 0, '_floor_side'],
+        [1, 426, 4, 9, False, [1, 2], [2, 4], 0, '_floor_side'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'relative_floor_angle_',
+    'floor_quarter_turn_',
+    'floor_read_cosine_',
+    'floor_read_sine_',
+    'prepare_floor_x_offset_',
+    'quick_floor_cosine_',
+    'quick_floor_sine_',
+    'read_x_repeat_',
+    'apply_floor_width_origin_',
+    'multiply_floor_width_',
+    'read_y_repeat_',
+    'floor_half_height_',
+    'load_floor_y_origin_',
+    'add_floor_height_origin_',
+    'multiply_floor_height_',
+    'stage_floor_pivot_depth_',
+    'stage_floor_pivot_side_',
+    'apply_floor_horizontal_pivot_',
+), drawsprite_floor_angle_records))
+
+DATA_OFFSETS.update({
+    '_view_angle': 0x289148,
+})
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

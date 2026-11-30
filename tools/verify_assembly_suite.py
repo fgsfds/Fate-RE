@@ -925,7 +925,9 @@ DRAWSPRITE_PARTS = (
     ('drawsprite_floor_y_flip', 0x4efbd, 2),
     ('drawsprite_floor_rotate_depth', 0x4f01b, 15),
     ('drawsprite_floor_rotate_side', 0x4f042, 15),
-    ('drawsprite_raster', 0x4f05a, 4631),
+    ('drawsprite_floor_pivot_depth_product', 0x4f0e5, 15),
+    ('drawsprite_floor_pivot_side_product', 0x4f118, 15),
+    ('drawsprite_raster', 0x4f139, 4408),
 )
 DRAWSPRITE_POINTERS = {
     0x012: 0x2f10a0, 0x021: 0x21c6e0, 0x028: 0x21d6e0, 0x059: 0x26d3a0,
