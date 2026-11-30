@@ -291,72 +291,61 @@ section .sprite_texture_clip_branch align=1 vstart=0x4dbc8 follows=.sprite_textu
 section .sprite_clip_columns_loop align=1 vstart=0x4dc15 follows=.sprite_texture_clip_branch
     jle short .branch_500
 
-section .sprite_raster align=1 vstart=0x4dc21 follows=.sprite_clip_columns_loop
+.branch_55c equ 0x4dc26
+.branch_5a2 equ 0x4dc6c
+.branch_5de equ 0x4dca8
+.branch_5f7 equ 0x4dcc1
+.branch_5f9 equ 0x4dcc3
+.branch_616 equ 0x4dce0
+.branch_618 equ 0x4dce2
+.branch_6d0 equ 0x4dd9a
+.branch_6e5 equ 0x4ddaf
+.branch_705 equ 0x4ddcf
+.branch_706 equ 0x4ddd0
+.branch_70e equ 0x4ddd8
+.branch_723 equ 0x4dded
+.branch_743 equ 0x4de0d
+.branch_744 equ 0x4de0e
+.branch_74a equ 0x4de14
+.branch_74e equ 0x4de18
+
+section .sprite_occlusion_list_entry align=1 vstart=0x4dc21 follows=.sprite_clip_columns_loop
     jmp near .branch_74e
 
-.branch_55c:
-    mov eax, dword [ecx*4 + engine_1d5560]
-    mov dword [esp + 0x38], eax
-    shl eax, 2
-    mov esi, dword [esp + 0x48]
-    cmp esi, dword [eax + engine_1c5160]
+section .sprite_occlusion_first_exit align=1 vstart=0x4dc3e follows=.sprite_occlusion_list_entry
     jl near .branch_74a
-    mov edi, dword [esp + 0x4c]
-    cmp edi, dword [eax + engine_1c3160]
+
+section .sprite_occlusion_last_exit align=1 vstart=0x4dc4e follows=.sprite_occlusion_first_exit
     jg near .branch_74a
-    mov edx, dword [esp + 0x68]
-    cmp edx, dword [eax + engine_1c9160]
+
+section .sprite_occlusion_depth_branch align=1 vstart=0x4dc5e follows=.sprite_occlusion_last_exit
     jg short .branch_5a2
-    cmp edx, dword [eax + engine_1c7160]
+
+section .sprite_occlusion_depth_exit align=1 vstart=0x4dc66 follows=.sprite_occlusion_depth_branch
     jle near .branch_74a
 
-.branch_5a2:
-    mov edx, dword [esp + 0x38]
-    mov eax, dword [esp + 0x6c]
-    movsx edx, word [nosplit edx*2 + engine_1c2160]
-    call spritewallfront
-    test eax, eax
+section .sprite_occlusion_facing_branch align=1 vstart=0x4dc83 follows=.sprite_occlusion_depth_exit
     je short .branch_5de
-    mov eax, dword [esp + 0x38]
-    shl eax, 2
-    mov edx, dword [esp + 0x68]
-    cmp edx, dword [eax + engine_1c9160]
-    jle near .branch_74a
-    cmp edx, dword [eax + engine_1c7160]
+
+section .sprite_occlusion_facing_last_exit align=1 vstart=0x4dc96 follows=.sprite_occlusion_facing_branch
     jle near .branch_74a
 
-.branch_5de:
-    mov eax, dword [esp + 0x38]
-    shl eax, 2
-    mov edi, dword [esp + 0x4c]
-    mov edx, dword [eax + engine_1c5160]
-    cmp edx, edi
+section .sprite_occlusion_facing_first_exit align=1 vstart=0x4dca2 follows=.sprite_occlusion_facing_last_exit
+    jle near .branch_74a
+
+section .sprite_occlusion_first_branch align=1 vstart=0x4dcbb follows=.sprite_occlusion_facing_first_exit
     jle short .branch_5f7
-    mov eax, edx
+
+section .sprite_occlusion_first_join align=1 vstart=0x4dcbf follows=.sprite_occlusion_first_branch
     jmp short .branch_5f9
 
-.branch_5f7:
-    mov eax, edi
-
-.branch_5f9:
-    mov dword [esp + 0x44], eax
-    mov eax, dword [esp + 0x38]
-    shl eax, 2
-    mov ebp, dword [esp + 0x48]
-    mov edx, dword [eax + engine_1c3160]
-    cmp edx, ebp
+section .sprite_occlusion_last_branch align=1 vstart=0x4dcda follows=.sprite_occlusion_first_join
     jge short .branch_616
-    mov eax, edx
+
+section .sprite_occlusion_last_join align=1 vstart=0x4dcde follows=.sprite_occlusion_last_branch
     jmp short .branch_618
 
-.branch_616:
-    mov eax, ebp
-
-.branch_618:
-    mov edx, dword [esp + 0x3c]
-    mov dl, byte [edx + engine_1db5e0]
-    mov dword [esp + 0x40], eax
-    cmp dl, 1
+section .sprite_occlusion_clear_rows align=1 vstart=0x4dcf3 follows=.sprite_occlusion_last_join
     jb short .branch_64f
     mov ebp, dword [esp + 0x38]
     mov eax, dword [esp + 0x3c]
@@ -428,58 +417,26 @@ section .sprite_raster align=1 vstart=0x4dc21 follows=.sprite_clip_columns_loop
 .branch_6cb:
     jmp near .branch_74a
 
-.branch_6d0:
-    movsx eax, word [eax + engine_1da560]
-    mov ebx, dword [ebp + engine_1c5160]
-    mov ebp, dword [esp + 0x44]
-    sub eax, ebx
+section .sprite_occlusion_upper_entry align=1 vstart=0x4ddad follows=.sprite_occlusion_clear_rows
     jmp short .branch_706
 
-.branch_6e5:
-    lea ebx, [eax + ebp]
-    add ebx, ebx
-    lea edx, [ebp + ebp]
-    mov si, word [ebx + engine_1a8960]
-    cmp si, word [edx + uwall]
+section .sprite_occlusion_upper_branch align=1 vstart=0x4ddc6 follows=.sprite_occlusion_upper_entry
     jle short .branch_705
-    mov word [edx + uwall], si
 
-.branch_705:
-    inc ebp
-
-.branch_706:
-    cmp ebp, dword [esp + 0x40]
+section .sprite_occlusion_upper_loop align=1 vstart=0x4ddd4 follows=.sprite_occlusion_upper_branch
     jle short .branch_6e5
     jmp short .branch_74a
 
-.branch_70e:
-    movsx eax, word [eax + engine_1da560]
-    mov edx, dword [ebp + engine_1c5160]
-    mov ebp, dword [esp + 0x44]
-    sub eax, edx
+section .sprite_occlusion_lower_entry align=1 vstart=0x4ddeb follows=.sprite_occlusion_upper_loop
     jmp short .branch_744
 
-.branch_723:
-    lea ebx, [eax + ebp]
-    add ebx, ebx
-    lea edx, [ebp + ebp]
-    mov si, word [ebx + engine_1a8960]
-    cmp si, word [edx + dwall]
+section .sprite_occlusion_lower_branch align=1 vstart=0x4de04 follows=.sprite_occlusion_lower_entry
     jge short .branch_743
-    mov word [edx + dwall], si
 
-.branch_743:
-    inc ebp
-
-.branch_744:
-    cmp ebp, dword [esp + 0x40]
+section .sprite_occlusion_lower_loop align=1 vstart=0x4de12 follows=.sprite_occlusion_lower_branch
     jle short .branch_723
 
-.branch_74a:
-    dec dword [esp + 0x3c]
-
-.branch_74e:
-    mov ecx, dword [esp + 0x3c]
+section .sprite_raster align=1 vstart=0x4de1c follows=.sprite_occlusion_lower_loop
     test ecx, ecx
     jge near .branch_55c
     mov eax, dword [esp + 0x48]

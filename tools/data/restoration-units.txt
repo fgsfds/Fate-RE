@@ -628,3 +628,5 @@ engine/drawsprite_vertical spvfinal
 engine/drawsprite_sector_clip spclip
 engine/drawsprite_columns_clip spwindow
 engine/drawsprite_texture sptex
+engine/drawsprite_occlusion spoccl
+engine/drawsprite_occlusion_rows spapply
