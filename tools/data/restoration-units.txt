@@ -654,3 +654,5 @@ engine/drawsprite_floor_axis spfaxis
 engine/drawsprite_floor_clip spfclip
 engine/drawsprite_floor_right spfrght
 engine/drawsprite_floor_height_clip spfhclip
+engine/drawsprite_floor_project spfproj
+engine/drawsprite_floor_edge spfedge

@@ -205,3 +205,5 @@ check_drawsprite_floor_angle --exe {exe} --output {build}/drawsprite-floor-angle
 check_drawsprite_floor_quad --exe {exe} --output {build}/drawsprite-floor-quad-behavior.json | spfquad
 check_drawsprite_floor_axis --exe {exe} --output {build}/drawsprite-floor-axis-behavior.json | spfaxis
 check_drawsprite_floor_clip --exe {exe} --output {build}/drawsprite-floor-clip-behavior.json | spfclip spfrght spfhclip
+check_drawsprite_floor_project --exe {exe} --output {build}/drawsprite-floor-project-behavior.json | spfproj spfclip
+check_drawsprite_floor_edge --exe {exe} --output {build}/drawsprite-floor-edge-behavior.json | spfedge spfclip spfhclip

@@ -1834,6 +1834,48 @@ OBJECT_NAMES.update(dict.fromkeys((
     'drawsprite_floor_height_clip_stage_bottom_depth_output_',
     'drawsprite_floor_height_clip_emit_bottom_depth_',
 ), 'spfhclip'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawsprite_floor_project_initialize_extrema_',
+    'drawsprite_floor_project_stage_horizontal_projection_',
+    'drawsprite_floor_project_stage_vertical_projection_',
+    'drawsprite_floor_project_publish_vertical_projection_',
+    'drawsprite_floor_project_clip_x_minimum_',
+    'drawsprite_floor_project_clip_x_maximum_',
+    'drawsprite_floor_project_clip_y_minimum_',
+    'drawsprite_floor_project_clip_y_maximum_',
+    'drawsprite_floor_project_scale_left_index_',
+    'drawsprite_floor_project_track_projected_left_',
+    'drawsprite_floor_project_scale_right_index_',
+    'drawsprite_floor_project_track_projected_right_',
+), 'spfproj'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawsprite_floor_edge_first_vertex_',
+    'drawsprite_floor_edge_scale_vertex_indices_',
+    'drawsprite_floor_edge_test_edge_column_interval_',
+    'drawsprite_floor_edge_prepare_edge_slope_',
+    'drawsprite_floor_edge_preserve_slope_',
+    'drawsprite_floor_edge_stage_sample_delta_',
+    'drawsprite_floor_edge_save_slope_',
+    'drawsprite_floor_edge_subtract_base_x_',
+    'drawsprite_floor_edge_prepare_scanline_store_',
+    'drawsprite_floor_edge_test_sample_count_',
+    'drawsprite_floor_edge_test_upper_alignment_',
+    'drawsprite_floor_edge_unaligned_first_sample_',
+    'drawsprite_floor_edge_reserve_first_pair_',
+    'drawsprite_floor_edge_start_row_pair_',
+    'drawsprite_floor_edge_commit_row_pair_',
+    'drawsprite_floor_edge_advance_pair_pointer_',
+    'drawsprite_floor_edge_reserve_next_pair_',
+    'drawsprite_floor_edge_test_odd_tail_',
+    'drawsprite_floor_edge_store_tail_sample_',
+    'drawsprite_floor_edge_next_vertex_',
+    'drawsprite_floor_edge_test_last_vertex_',
+), 'spfedge'))
+OBJECT_NAMES['drawsprite_floor_edge_reused_floor_clip_next_index_'] = 'spfclip'
+OBJECT_NAMES['drawsprite_floor_edge_reused_floor_clip_loop_wrap_test_'] = 'spfclip'
+OBJECT_NAMES['drawsprite_floor_edge_reused_floor_height_clip_wrap_bottom_index_'] = 'spfhclip'
+OBJECT_NAMES['drawsprite_floor_project_reused_floor_clip_advance_plane_edge_'] = 'spfclip'
+OBJECT_NAMES['drawsprite_floor_project_reused_floor_clip_test_plane_end_'] = 'spfclip'
 OBJECT_NAMES['drawsprite_floor_height_clip_reused_floor_right_reset_output_count_4f882_'] = 'spfrght'
 OBJECT_NAMES['drawsprite_floor_height_clip_reused_floor_right_advance_crossing_output_4f9e7_'] = 'spfrght'
 OBJECT_NAMES['drawsprite_floor_height_clip_reused_floor_clip_next_index_4f6f3_'] = 'spfclip'

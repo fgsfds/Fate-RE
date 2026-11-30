@@ -10166,6 +10166,223 @@ DATA_OFFSETS.update({
     '_view_height': 0x286af4,
 })
 
+LEAVES.update({
+    'drawsprite_floor_project_initialize_extrema_': (0x75000, 33),
+    'drawsprite_floor_project_stage_horizontal_projection_': (0x75026, 26),
+    'drawsprite_floor_project_stage_vertical_projection_': (0x75044, 29),
+    'drawsprite_floor_project_publish_vertical_projection_': (0x75065, 25),
+    'drawsprite_floor_project_clip_x_minimum_': (0x75080, 8),
+    'drawsprite_floor_project_clip_x_maximum_': (0x75088, 28),
+    'drawsprite_floor_project_clip_y_minimum_': (0x750a4, 22),
+    'drawsprite_floor_project_clip_y_maximum_': (0x750ba, 28),
+    'drawsprite_floor_project_scale_left_index_': (0x750d6, 5),
+    'drawsprite_floor_project_track_projected_left_': (0x750db, 22),
+    'drawsprite_floor_project_scale_right_index_': (0x750f1, 5),
+    'drawsprite_floor_project_track_projected_right_': (0x750f6, 22),
+})
+LEAF_CODE_SLICES.update({
+    'drawsprite_floor_project_initialize_extrema_': ('initialize_floor_screen_extrema_', 8, 41, 48),
+    'drawsprite_floor_project_stage_horizontal_projection_': ('stage_floor_x_projection_', 3, 29, 33),
+    'drawsprite_floor_project_stage_vertical_projection_': ('stage_floor_y_projection_', 2, 31, 34),
+    'drawsprite_floor_project_publish_vertical_projection_': ('publish_floor_projected_y_', 2, 27, 38),
+    'drawsprite_floor_project_clip_x_minimum_': ('clear_floor_negative_x_', 0, 8, 9),
+    'drawsprite_floor_project_clip_x_maximum_': ('clip_floor_screen_x_maximum_', 1, 29, 31),
+    'drawsprite_floor_project_clip_y_minimum_': ('clip_floor_screen_y_minimum_', 1, 23, 25),
+    'drawsprite_floor_project_clip_y_maximum_': ('clip_floor_screen_y_maximum_', 1, 29, 31),
+    'drawsprite_floor_project_scale_left_index_': ('track_floor_screen_left_', 8, 13, 48),
+    'drawsprite_floor_project_track_projected_left_': ('track_floor_screen_left_', 19, 41, 48),
+    'drawsprite_floor_project_scale_right_index_': ('track_floor_screen_right_', 8, 13, 48),
+    'drawsprite_floor_project_track_projected_right_': ('track_floor_screen_right_', 19, 41, 48),
+})
+LEAF_CONTEXT_SHA256.update({
+    'initialize_floor_screen_extrema_': 'fefb0779d7ab5d96e8fcc8552fd5b7007c4284ca349d27d9b7fd1cc7e5cf1465',
+    'stage_floor_x_projection_': 'c683e9f059bc31b0c8476bb745028aafadbcd91b72051784052732194fde6e06',
+    'stage_floor_y_projection_': '5652198d1a8a19b1b7f8ff930ce4acfe14c7a15556ac5db3a85be16ab35b5713',
+    'publish_floor_projected_y_': '334f9405a64655f78090c04e03e33122953a4a34129bf2723127e64a7b0eaba1',
+    'clip_floor_screen_y_minimum_': 'b718ef8a96e6ba12eff78632faa53d9a95355e7a988efb9c4fe7dd816b39c3f2',
+    'clip_floor_screen_x_maximum_': 'ae08bd50fb19bf48274eab563860b395a039ff0e8de3580ad94fbe7886fb0fa1',
+    'clip_floor_screen_y_maximum_': 'ae08bd50fb19bf48274eab563860b395a039ff0e8de3580ad94fbe7886fb0fa1',
+    'track_floor_screen_left_': 'af73e19a819ac110505271488c1c49185b2925d3a296931c6d0a7ded3d6a7829',
+    'track_floor_screen_right_': '11011dcd7fbf2717015f73c28a3337674859cae293b2cb16e109eaddf81385e2',
+    'clear_floor_negative_x_': 'd65b30c630f80b7ac0152dcacf329bbeb8dd933163a17238fec95b9f0b8fc749',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'stage_floor_x_projection_': {7: ('_viewport_width', False, 0), 19: ('_floor_depth', False, 0), 25: ('_floor_side', False, 0)},
+    'stage_floor_y_projection_': {4: ('_viewport_width', False, 0), 15: ('_floor_depth', False, 0), 21: ('_floor_screen_x', False, 0), 27: ('_floor_eye_height', False, 0)},
+    'publish_floor_projected_y_': {4: ('_view_horizon', False, 0), 15: ('_floor_screen_x', False, 0), 21: ('_floor_screen_y', False, 0)},
+    'clip_floor_screen_y_minimum_': {8: ('_floor_screen_y', False, 0), 19: ('_floor_screen_y', False, 0)},
+    'clip_floor_screen_x_maximum_': {5: ('_viewport_width', False, 0), 17: ('_floor_screen_x', False, 0), 25: ('_floor_screen_x', False, 0)},
+    'clip_floor_screen_y_maximum_': {5: ('_view_height', False, 0), 17: ('_floor_screen_y', False, 0), 25: ('_floor_screen_y', False, 0)},
+    'track_floor_screen_left_': {25: ('_floor_screen_x', False, 0)},
+    'track_floor_screen_right_': {25: ('_floor_screen_x', False, 0)},
+    'clear_floor_negative_x_': {4: ('_floor_screen_x', False, 0)},
+})
+drawsprite_floor_project_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 55, 4, 9, False, [1, 2], [2, 1], 0, '_viewport_width'],
+        [1, 67, 4, 9, False, [1, 2], [2, 2], 0, '_floor_depth'],
+        [1, 73, 4, 9, False, [1, 2], [2, 3], 0, '_floor_side'],
+        [1, 85, 4, 9, False, [1, 2], [2, 1], 0, '_viewport_width'],
+        [1, 96, 4, 9, False, [1, 2], [2, 2], 0, '_floor_depth'],
+        [1, 102, 4, 9, False, [1, 2], [2, 4], 0, '_floor_screen_x'],
+        [1, 108, 4, 9, False, [1, 2], [2, 5], 0, '_floor_eye_height'],
+        [1, 119, 4, 9, False, [1, 2], [2, 6], 0, '_view_horizon'],
+        [1, 130, 4, 9, False, [1, 2], [2, 4], 0, '_floor_screen_x'],
+        [1, 136, 4, 9, False, [1, 2], [2, 7], 0, '_floor_screen_y'],
+        [1, 161, 4, 9, False, [1, 2], [2, 7], 0, '_floor_screen_y'],
+        [1, 172, 4, 9, False, [1, 2], [2, 7], 0, '_floor_screen_y'],
+        [1, 183, 4, 9, False, [1, 2], [2, 1], 0, '_viewport_width'],
+        [1, 195, 4, 9, False, [1, 2], [2, 4], 0, '_floor_screen_x'],
+        [1, 203, 4, 9, False, [1, 2], [2, 4], 0, '_floor_screen_x'],
+        [1, 214, 4, 9, False, [1, 2], [2, 8], 0, '_view_height'],
+        [1, 226, 4, 9, False, [1, 2], [2, 7], 0, '_floor_screen_y'],
+        [1, 234, 4, 9, False, [1, 2], [2, 7], 0, '_floor_screen_y'],
+        [1, 265, 4, 9, False, [1, 2], [2, 4], 0, '_floor_screen_x'],
+        [1, 313, 4, 9, False, [1, 2], [2, 4], 0, '_floor_screen_x'],
+        [1, 340, 4, 9, False, [1, 2], [2, 4], 0, '_floor_screen_x'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'initialize_floor_screen_extrema_',
+    'stage_floor_x_projection_',
+    'stage_floor_y_projection_',
+    'publish_floor_projected_y_',
+    'clip_floor_screen_y_minimum_',
+    'clip_floor_screen_x_maximum_',
+    'clip_floor_screen_y_maximum_',
+    'track_floor_screen_left_',
+    'track_floor_screen_right_',
+    'clear_floor_negative_x_',
+), drawsprite_floor_project_records))
+
+
+# Reuse previously checked C contexts at the wall-sprite placements.
+LEAVES['drawsprite_floor_project_reused_floor_clip_advance_plane_edge_'] = (0x7510c, 1)
+LEAF_CODE_SLICES['drawsprite_floor_project_reused_floor_clip_advance_plane_edge_'] = ('next_left_clip_edge_', 0, 1, 2)
+LEAVES['drawsprite_floor_project_reused_floor_clip_test_plane_end_'] = (0x7510d, 2)
+LEAF_CODE_SLICES['drawsprite_floor_project_reused_floor_clip_test_plane_end_'] = ('finish_left_clip_plane_', 0, 2, 10)
+DATA_OFFSETS.update({
+    '_floor_screen_x': 0x1990d0,
+    '_floor_screen_y': 0x1990f0,
+})
+
+LEAVES.update({
+    'drawsprite_floor_edge_first_vertex_': (0x75115, 4),
+    'drawsprite_floor_edge_scale_vertex_indices_': (0x7512d, 9),
+    'drawsprite_floor_edge_test_edge_column_interval_': (0x75136, 36),
+    'drawsprite_floor_edge_prepare_edge_slope_': (0x75160, 38),
+    'drawsprite_floor_edge_preserve_slope_': (0x75188, 2),
+    'drawsprite_floor_edge_stage_sample_delta_': (0x7518a, 11),
+    'drawsprite_floor_edge_save_slope_': (0x75195, 2),
+    'drawsprite_floor_edge_subtract_base_x_': (0x75197, 2),
+    'drawsprite_floor_edge_prepare_scanline_store_': (0x7519f, 33),
+    'drawsprite_floor_edge_test_sample_count_': (0x751c0, 2),
+    'drawsprite_floor_edge_test_upper_alignment_': (0x751c4, 2),
+    'drawsprite_floor_edge_unaligned_first_sample_': (0x751c8, 14),
+    'drawsprite_floor_edge_reserve_first_pair_': (0x751d8, 3),
+    'drawsprite_floor_edge_start_row_pair_': (0x751dd, 9),
+    'drawsprite_floor_edge_commit_row_pair_': (0x751ec, 6),
+    'drawsprite_floor_edge_advance_pair_pointer_': (0x751f2, 3),
+    'drawsprite_floor_edge_reserve_next_pair_': (0x751f5, 3),
+    'drawsprite_floor_edge_test_odd_tail_': (0x751fa, 3),
+    'drawsprite_floor_edge_store_tail_sample_': (0x751ff, 8),
+    'drawsprite_floor_edge_next_vertex_': (0x75207, 3),
+    'drawsprite_floor_edge_test_last_vertex_': (0x7520a, 4),
+})
+LEAF_CODE_SLICES.update({
+    'drawsprite_floor_edge_first_vertex_': ('first_upper_vertex_', 10, 14, 19),
+    'drawsprite_floor_edge_scale_vertex_indices_': ('scale_upper_indices_', 10, 19, 25),
+    'drawsprite_floor_edge_test_edge_column_interval_': ('upper_edge_has_columns_', 8, 44, 59),
+    'drawsprite_floor_edge_prepare_edge_slope_': ('prepare_upper_edge_slope_', 3, 41, 45),
+    'drawsprite_floor_edge_preserve_slope_': ('prepare_upper_sample_', 3, 5, 24),
+    'drawsprite_floor_edge_stage_sample_delta_': ('prepare_upper_sample_', 7, 18, 24),
+    'drawsprite_floor_edge_save_slope_': ('save_upper_slope_', 0, 2, 3),
+    'drawsprite_floor_edge_subtract_base_x_': ('prepare_upper_sample_', 18, 20, 24),
+    'drawsprite_floor_edge_prepare_scanline_store_': ('begin_upper_row_loop_', 14, 47, 54),
+    'drawsprite_floor_edge_test_sample_count_': ('upper_has_samples_', 0, 2, 4),
+    'drawsprite_floor_edge_test_upper_alignment_': ('upper_needs_alignment_', 0, 2, 11),
+    'drawsprite_floor_edge_unaligned_first_sample_': ('store_odd_upper_row_', 1, 15, 17),
+    'drawsprite_floor_edge_reserve_first_pair_': ('reserve_upper_row_pair_', 0, 3, 4),
+    'drawsprite_floor_edge_start_row_pair_': ('fill_upper_row_pair_', 2, 11, 29),
+    'drawsprite_floor_edge_commit_row_pair_': ('fill_upper_row_pair_', 14, 20, 29),
+    'drawsprite_floor_edge_advance_pair_pointer_': ('advance_upper_pair_pointer_', 0, 3, 4),
+    'drawsprite_floor_edge_reserve_next_pair_': ('reserve_upper_row_pair_', 0, 3, 4),
+    'drawsprite_floor_edge_test_odd_tail_': ('upper_has_odd_tail_', 0, 3, 5),
+    'drawsprite_floor_edge_store_tail_sample_': ('store_last_upper_row_', 1, 9, 11),
+    'drawsprite_floor_edge_next_vertex_': ('next_upper_vertex_', 9, 12, 17),
+    'drawsprite_floor_edge_test_last_vertex_': ('last_upper_vertex_', 10, 14, 27),
+})
+LEAF_CONTEXT_SHA256.update({
+    'first_upper_vertex_': '95b9e2112de2bf595aff1b622bf968821a3c93872bbad58187330e37b69d8167',
+    'scale_upper_indices_': 'b7d9cbe8a6f7c7133a33ca6960a305608283235dbb2c96c362b008c6f0723064',
+    'upper_edge_has_columns_': 'bdc35b585ca2430ca8eb5b7b62b1eb8b03652f6b70b657bcfabcf7db9a827055',
+    'prepare_upper_edge_slope_': 'f5e4635e82bb372d325a5a35ee2c49e4c45a58b50b941c14ec1f044d4622f6e9',
+    'prepare_upper_sample_': '546262dacb4de9244b35e8035d7010d3a62eeb062bf4dbc186e32f6780057af8',
+    'begin_upper_row_loop_': 'a32ae5a815edcff671262f4935f8cc20e971c928b75d1c004d6cb4fe68e923ca',
+    'fill_upper_row_pair_': '2cc527f2ee93b7916a203222f810a8ad75f7fb6edf2107a7b0ddb498ae4ac974',
+    'store_odd_upper_row_': '31a37de44c0f6a3dd7d4cbb86b45dd59d3d25d88d752cc2bf7adf2d6c67a7bd4',
+    'store_last_upper_row_': 'adaf4c1851ab2588b8099043f152e770fdc0209f590ce0ee65af9e0476fe4905',
+    'reserve_upper_row_pair_': 'fdb7fb46a02bf6c1064a3656be3b090f60a1d45eebc709c47021a6340015f613',
+    'advance_upper_pair_pointer_': 'd96df78307da59468a356dca5b199bd1cc716b260a039e24c82e77edba093b89',
+    'upper_needs_alignment_': 'dcb8bfa18fb45037d46a4c639e25ba879e76ecb043b7a3b3466150f8aa9d48a2',
+    'upper_has_odd_tail_': 'b537c220d7f5712c269d50148bda4a5e10345b07943f5f0e8383eca4197f9335',
+    'upper_has_samples_': '3630c79b91861e48346354003a647a4b786b0908e89f074415b89f83480a9897',
+    'save_upper_slope_': '893895e09a4b3955b9e6f386b5da3cb3b99ecb926d4e11f0d257729ae2382a91',
+    'next_upper_vertex_': '918ae90a7bc4ca5a3661c71c05f6ec33103dca8114b17b23d3d48c8dc757f903',
+    'last_upper_vertex_': 'e7ec2ede20703a385e3ed114148e4cbe60edfc97aec7d50d55049c5f420dd5d7',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'upper_edge_has_columns_': {10: ('_floor_screen_x', False, 0), 16: ('_floor_screen_x', False, 0)},
+    'prepare_upper_edge_slope_': {5: ('_floor_screen_x', False, 0), 11: ('_floor_screen_x', False, 0), 17: ('_floor_screen_y', False, 0), 25: ('_floor_screen_y', False, 0)},
+    'prepare_upper_sample_': {11: ('_floor_screen_x', False, 0)},
+    'begin_upper_row_loop_': {16: ('_floor_screen_y', False, 0), 35: ('_upper_wall', False, 0)},
+})
+drawsprite_floor_edge_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 54, 4, 9, False, [1, 2], [2, 1], 0, '_floor_screen_x'],
+        [1, 60, 4, 9, False, [1, 2], [2, 1], 0, '_floor_screen_x'],
+        [1, 108, 4, 9, False, [1, 2], [2, 1], 0, '_floor_screen_x'],
+        [1, 114, 4, 9, False, [1, 2], [2, 1], 0, '_floor_screen_x'],
+        [1, 120, 4, 9, False, [1, 2], [2, 2], 0, '_floor_screen_y'],
+        [1, 128, 4, 9, False, [1, 2], [2, 2], 0, '_floor_screen_y'],
+        [1, 159, 4, 9, False, [1, 2], [2, 1], 0, '_floor_screen_x'],
+        [1, 188, 4, 9, False, [1, 2], [2, 2], 0, '_floor_screen_y'],
+        [1, 207, 4, 9, False, [1, 2], [2, 3], 0, '_upper_wall'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'first_upper_vertex_',
+    'scale_upper_indices_',
+    'upper_edge_has_columns_',
+    'prepare_upper_edge_slope_',
+    'prepare_upper_sample_',
+    'begin_upper_row_loop_',
+    'fill_upper_row_pair_',
+    'store_odd_upper_row_',
+    'store_last_upper_row_',
+    'reserve_upper_row_pair_',
+    'advance_upper_pair_pointer_',
+    'upper_needs_alignment_',
+    'upper_has_odd_tail_',
+    'upper_has_samples_',
+    'save_upper_slope_',
+    'next_upper_vertex_',
+    'last_upper_vertex_',
+), drawsprite_floor_edge_records))
+
+
+# Reuse previously checked C contexts at the wall-sprite placements.
+LEAVES['drawsprite_floor_edge_reused_floor_clip_next_index_'] = (0x7511e, 6)
+LEAF_CODE_SLICES['drawsprite_floor_edge_reused_floor_clip_next_index_'] = ('set_next_clip_index_', 9, 15, 20)
+LEAVES['drawsprite_floor_edge_reused_floor_clip_loop_wrap_test_'] = (0x75124, 2)
+LEAF_CODE_SLICES['drawsprite_floor_edge_reused_floor_clip_loop_wrap_test_'] = ('next_clip_is_past_end_', 0, 2, 11)
+LEAVES['drawsprite_floor_edge_reused_floor_height_clip_wrap_bottom_index_'] = (0x75128, 5)
+LEAF_CODE_SLICES['drawsprite_floor_edge_reused_floor_height_clip_wrap_bottom_index_'] = ('wrap_bottom_clip_index_', 7, 12, 18)
+DATA_OFFSETS.update({
+})
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
