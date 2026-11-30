@@ -1169,6 +1169,32 @@ OBJECT_NAMES.update(dict.fromkeys((
     'drawsprite_vertical_column_range_',
     'drawsprite_vertical_height_divide_inputs_',
 ), 'spvfinal'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawsprite_sector_clip_ceiling_flags_',
+    'drawsprite_sector_clip_ceiling_plane_',
+    'drawsprite_sector_clip_ceiling_scale_',
+    'drawsprite_sector_clip_ceiling_delta_',
+    'drawsprite_sector_clip_project_ceiling_',
+    'drawsprite_sector_clip_default_ceiling_',
+    'drawsprite_sector_clip_floor_flags_',
+    'drawsprite_sector_clip_floor_flag_mask_',
+    'drawsprite_sector_clip_floor_plane_',
+    'drawsprite_sector_clip_floor_scale_',
+    'drawsprite_sector_clip_floor_delta_',
+    'drawsprite_sector_clip_project_floor_',
+    'drawsprite_sector_clip_default_floor_',
+    'drawsprite_sector_clip_clamp_rows_',
+), 'spclip'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawsprite_columns_clip_upper_edge_',
+    'drawsprite_columns_clip_upper_clamp_',
+    'drawsprite_columns_clip_upper_store_',
+    'drawsprite_columns_clip_lower_edge_',
+    'drawsprite_columns_clip_lower_clamp_',
+    'drawsprite_columns_clip_advance_',
+    'drawsprite_columns_clip_lower_store_',
+    'drawsprite_columns_clip_compare_',
+), 'spwindow'))
 OBJECT_NAMES['drawmasks_projection_'] = 'drawproj'
 OBJECT_NAMES['level_encounter_exit_'] = 'encexit'
 OBJECT_NAMES.update(dict.fromkeys(('encounter_entry_save_', 'encounter_initialize_',

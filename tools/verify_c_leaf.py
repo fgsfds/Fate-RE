@@ -6540,6 +6540,144 @@ LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
 ), drawsprite_vertical_records))
 
 
+LEAVES.update({
+    'drawsprite_sector_clip_ceiling_flags_': (0x73081, 18),
+    'drawsprite_sector_clip_ceiling_plane_': (0x73095, 16),
+    'drawsprite_sector_clip_ceiling_scale_': (0x730a5, 2),
+    'drawsprite_sector_clip_ceiling_delta_': (0x730a7, 2),
+    'drawsprite_sector_clip_project_ceiling_': (0x730af, 9),
+    'drawsprite_sector_clip_default_ceiling_': (0x730ba, 2),
+    'drawsprite_sector_clip_floor_flags_': (0x730bc, 11),
+    'drawsprite_sector_clip_floor_flag_mask_': (0x730c7, 7),
+    'drawsprite_sector_clip_floor_plane_': (0x730d0, 16),
+    'drawsprite_sector_clip_floor_scale_': (0x730e0, 2),
+    'drawsprite_sector_clip_floor_delta_': (0x730e2, 2),
+    'drawsprite_sector_clip_project_floor_': (0x730ea, 9),
+    'drawsprite_sector_clip_default_floor_': (0x730f5, 5),
+    'drawsprite_sector_clip_clamp_rows_': (0x730fa, 54),
+})
+LEAF_CODE_SLICES.update({
+    'drawsprite_sector_clip_ceiling_flags_': ('ceiling_clip_flags_', 16, 34, 58),
+    'drawsprite_sector_clip_ceiling_plane_': ('ceiling_plane_factor_', 19, 35, 46),
+    'drawsprite_sector_clip_ceiling_scale_': ('ceiling_plane_factor_', 8, 10, 46),
+    'drawsprite_sector_clip_ceiling_delta_': ('ceiling_plane_factor_', 35, 37, 46),
+    'drawsprite_sector_clip_project_ceiling_': ('finish_ceiling_', 0, 9, 10),
+    'drawsprite_sector_clip_default_ceiling_': ('ceiling_clip_default_', 0, 2, 3),
+    'drawsprite_sector_clip_floor_flags_': ('floor_clip_flags_', 16, 27, 29),
+    'drawsprite_sector_clip_floor_flag_mask_': ('ceiling_clip_flags_', 27, 34, 58),
+    'drawsprite_sector_clip_floor_plane_': ('floor_plane_factor_', 19, 35, 39),
+    'drawsprite_sector_clip_floor_scale_': ('floor_plane_factor_', 8, 10, 39),
+    'drawsprite_sector_clip_floor_delta_': ('floor_plane_factor_', 35, 37, 39),
+    'drawsprite_sector_clip_project_floor_': ('finish_floor_', 0, 9, 10),
+    'drawsprite_sector_clip_default_floor_': ('floor_clip_default_', 0, 5, 6),
+    'drawsprite_sector_clip_clamp_rows_': ('clamp_sector_bounds_', 17, 71, 87),
+})
+LEAF_CONTEXT_SHA256.update({
+    'clamp_sector_bounds_': 'dbb5b7e9faa06e5cafea9fd6942fc4d37788d4d3a8bd0c5036c3cdd13add870f',
+    'ceiling_plane_factor_': '6f73720cd710d5f164b53441a612ac6995b85fa753074654c3b8a5dbafb9c09e',
+    'floor_plane_factor_': '187e3fd8a87b32fb528ca3380018159433189cf645dcfbb482fea31b5324c65a',
+    'finish_ceiling_': '769d10df8a8a98c464390e0790764206dda9724db44a53303a3618b5708b70d3',
+    'finish_floor_': '1704fc5a5edf3126d5d52f3ab57773ead7d974980c220b59b70a69febc121a81',
+    'ceiling_clip_default_': 'f2f448ea8407f5bbb2c20c7df1c2a4226ed02efccfd738624b5fc3e86c0da23a',
+    'floor_clip_default_': '3dfc9bd97367159354bdd674f428429e8d1c885bb05273e3e1a669a2f2fe1382',
+    'ceiling_clip_flags_': '24b6244dc5cea55693b096b2db89cf119e8ee99024d0d8ef186ba447159356bf',
+    'floor_clip_flags_': '77c8ba717afeff495b137b90537aa36912a1dffd88d7ea34c49e71922f355ee2',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'ceiling_plane_factor_': {28: ('_view_z', False, 0)},
+    'floor_plane_factor_': {28: ('_view_z', False, 0)},
+    'finish_ceiling_': {2: ('_screen_horizon', False, 0)},
+    'finish_floor_': {2: ('_screen_horizon', False, 0)},
+})
+drawsprite_sector_clip_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 115, 4, 9, False, [1, 2], [2, 1], 0, '_view_z'],
+        [1, 161, 4, 9, False, [1, 2], [2, 1], 0, '_view_z'],
+        [1, 174, 4, 9, False, [1, 2], [2, 2], 0, '_screen_horizon'],
+        [1, 184, 4, 9, False, [1, 2], [2, 2], 0, '_screen_horizon'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'clamp_sector_bounds_',
+    'ceiling_plane_factor_',
+    'floor_plane_factor_',
+    'finish_ceiling_',
+    'finish_floor_',
+    'ceiling_clip_default_',
+    'floor_clip_default_',
+    'ceiling_clip_flags_',
+    'floor_clip_flags_',
+), drawsprite_sector_clip_records))
+
+LEAVES.update({
+    'drawsprite_columns_clip_upper_edge_': (0x731ca, 24),
+    'drawsprite_columns_clip_upper_clamp_': (0x731e2, 6),
+    'drawsprite_columns_clip_upper_store_': (0x731e8, 8),
+    'drawsprite_columns_clip_lower_edge_': (0x731f0, 20),
+    'drawsprite_columns_clip_lower_clamp_': (0x73204, 6),
+    'drawsprite_columns_clip_advance_': (0x7320a, 1),
+    'drawsprite_columns_clip_lower_store_': (0x7320b, 8),
+    'drawsprite_columns_clip_compare_': (0x73213, 2),
+})
+LEAF_CODE_SLICES.update({
+    'drawsprite_columns_clip_upper_edge_': ('upper_sprite_column_', 1, 25, 27),
+    'drawsprite_columns_clip_upper_clamp_': ('keep_upper_bound_', 0, 6, 7),
+    'drawsprite_columns_clip_upper_store_': ('save_upper_bound_', 0, 8, 9),
+    'drawsprite_columns_clip_lower_edge_': ('lower_sprite_clip_', 1, 21, 23),
+    'drawsprite_columns_clip_lower_clamp_': ('keep_lower_bound_', 0, 6, 7),
+    'drawsprite_columns_clip_advance_': ('advance_column_', 0, 1, 2),
+    'drawsprite_columns_clip_lower_store_': ('save_lower_bound_', 0, 8, 9),
+    'drawsprite_columns_clip_compare_': ('more_columns_', 0, 2, 11),
+})
+LEAF_CONTEXT_SHA256.update({
+    'upper_sprite_column_': '261aed9dbd5b91c52b0379c4e39a5397faa70cc798d601def1c1a5534d9b944d',
+    'lower_sprite_clip_': '2b262c4868fa6db69bc6685fd6dfe7e37274660dc07a8422b5dd0a7b500117bf',
+    'advance_column_': '2a505e6ac162db609042c431e9f36fea80157abd42beadb8573f3062d6fa13f9',
+    'save_lower_bound_': 'a75929fc5e91213242f63f0a65f62fbd1bb3048177802ae7bb9a945f5ca9fc3e',
+    'keep_upper_bound_': '8d19ffc2e208c610ee8aa55d078f72044dfc587e0bb0138b96b293ce954e0f2d',
+    'keep_lower_bound_': '908d42c0a5464e90f638d18aefe77a541dac4f24f112bb3d319a878b85ff2015',
+    'save_upper_bound_': 'a75929fc5e91213242f63f0a65f62fbd1bb3048177802ae7bb9a945f5ca9fc3e',
+    'more_columns_': '8c5c6b60ed31d53213aceac47dae022d6a62019ad1e38921575985524c965f22',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'upper_sprite_column_': {2: ('_view_left', False, 0), 12: ('_upper_window', False, 0), 18: ('_view_top', False, 0)},
+    'lower_sprite_clip_': {2: ('_view_left', False, 0), 12: ('_lower_window', False, 0)},
+    'save_lower_bound_': {4: ('_lower_wall_previous', False, 0)},
+    'save_upper_bound_': {4: ('_upper_wall', False, 0)},
+})
+drawsprite_columns_clip_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 2, 4, 9, False, [1, 2], [2, 1], 0, '_view_left'],
+        [1, 12, 4, 9, False, [1, 2], [2, 2], 0, '_upper_window'],
+        [1, 18, 4, 9, False, [1, 2], [2, 3], 0, '_view_top'],
+        [1, 29, 4, 9, False, [1, 2], [2, 1], 0, '_view_left'],
+        [1, 39, 4, 9, False, [1, 2], [2, 4], 0, '_lower_window'],
+        [1, 56, 4, 9, False, [1, 2], [2, 5], 0, '_lower_wall_previous'],
+        [1, 79, 4, 9, False, [1, 2], [2, 6], 0, '_upper_wall'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'upper_sprite_column_',
+    'lower_sprite_clip_',
+    'advance_column_',
+    'save_lower_bound_',
+    'keep_upper_bound_',
+    'keep_lower_bound_',
+    'save_upper_bound_',
+    'more_columns_',
+), drawsprite_columns_clip_records))
+
+DATA_OFFSETS.update({
+    '_view_left': 0x286b9c,
+    '_view_top': 0x286b94,
+    '_upper_window': 0x1f13a0,
+    '_lower_window': 0x1f8020,
+    '_upper_wall': 0x19aa60,
+    '_lower_wall_previous': 0x1a63de,
+})
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

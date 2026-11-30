@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 696,
-  "unique_code_bytes": 210293,
-  "le_pointers": 11161,
+  "routines": 706,
+  "unique_code_bytes": 210063,
+  "le_pointers": 11150,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -7234,16 +7234,136 @@
       "le_pointers": 0
     },
     {
-      "symbol": "drawsprite_raster",
+      "symbol": "drawsprite_height_divide",
       "source": "src/engine/drawsprite.asm",
       "binary": "drawsprite.bin",
-      "sha256": "1c2af055333eeb32c88a12610bda288b4c58e36deef69259515c05f03dc355bf",
-      "bytes": 10226,
+      "sha256": "16b5e8069fb658eba79dfe4f432616e9500784e923d8e0cff239cf4bb66ce356",
+      "bytes": 2,
       "raw_offset": "0x7307f",
       "loaded_address": "0x4da7f",
       "public_entry": "0x4da7f",
       "binary_offset": 138,
-      "le_pointers": 563
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawsprite_clip_ceiling_branch",
+      "source": "src/engine/drawsprite.asm",
+      "binary": "drawsprite.bin",
+      "sha256": "399c93d10bce34bf18dc8e9f241041fabc74955c2352736a90f9084ed9c5d155",
+      "bytes": 2,
+      "raw_offset": "0x73093",
+      "loaded_address": "0x4da93",
+      "public_entry": "0x4da93",
+      "binary_offset": 140,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawsprite_clip_ceiling_product",
+      "source": "src/engine/drawsprite.asm",
+      "binary": "drawsprite.bin",
+      "sha256": "87d2cc103e5ad3b921b166e3dc6fb248477a6f93da585f5769aafc9f22407b13",
+      "bytes": 6,
+      "raw_offset": "0x730a9",
+      "loaded_address": "0x4daa9",
+      "public_entry": "0x4daa9",
+      "binary_offset": 142,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawsprite_clip_ceiling_done",
+      "source": "src/engine/drawsprite.asm",
+      "binary": "drawsprite.bin",
+      "sha256": "54b131319013cc574ae5cee1d8c1afe26fcee9f2bf1d15aeb30f082acd154988",
+      "bytes": 2,
+      "raw_offset": "0x730b8",
+      "loaded_address": "0x4dab8",
+      "public_entry": "0x4dab8",
+      "binary_offset": 148,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawsprite_clip_floor_branch",
+      "source": "src/engine/drawsprite.asm",
+      "binary": "drawsprite.bin",
+      "sha256": "399c93d10bce34bf18dc8e9f241041fabc74955c2352736a90f9084ed9c5d155",
+      "bytes": 2,
+      "raw_offset": "0x730ce",
+      "loaded_address": "0x4dace",
+      "public_entry": "0x4dace",
+      "binary_offset": 150,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawsprite_clip_floor_product",
+      "source": "src/engine/drawsprite.asm",
+      "binary": "drawsprite.bin",
+      "sha256": "87d2cc103e5ad3b921b166e3dc6fb248477a6f93da585f5769aafc9f22407b13",
+      "bytes": 6,
+      "raw_offset": "0x730e4",
+      "loaded_address": "0x4dae4",
+      "public_entry": "0x4dae4",
+      "binary_offset": 152,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawsprite_clip_floor_done",
+      "source": "src/engine/drawsprite.asm",
+      "binary": "drawsprite.bin",
+      "sha256": "4e48ab6b84301af8b8fa92c04373b79b5d6f0f37d207c775c98fbce001ff67fe",
+      "bytes": 2,
+      "raw_offset": "0x730f3",
+      "loaded_address": "0x4daf3",
+      "public_entry": "0x4daf3",
+      "binary_offset": 158,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawsprite_clip_rows_exit",
+      "source": "src/engine/drawsprite.asm",
+      "binary": "drawsprite.bin",
+      "sha256": "48ea7a8a73f21c7cb494f7a8611b74c12e628ad0a9d0ff1c19575b545567ff5d",
+      "bytes": 6,
+      "raw_offset": "0x73130",
+      "loaded_address": "0x4db30",
+      "public_entry": "0x4db30",
+      "binary_offset": 160,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawsprite_clip_texture",
+      "source": "src/engine/drawsprite.asm",
+      "binary": "drawsprite.bin",
+      "sha256": "9ded4ba62c06aef648326abdf98f72a80391063c8def910326faa503e515e27b",
+      "bytes": 148,
+      "raw_offset": "0x73136",
+      "loaded_address": "0x4db36",
+      "public_entry": "0x4db36",
+      "binary_offset": 166,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "drawsprite_clip_columns_loop",
+      "source": "src/engine/drawsprite.asm",
+      "binary": "drawsprite.bin",
+      "sha256": "2ef2a44569745b4ed90f5d04087b312c3728c9f361d57cf20ceb49841398ca86",
+      "bytes": 2,
+      "raw_offset": "0x73215",
+      "loaded_address": "0x4dc15",
+      "public_entry": "0x4dc15",
+      "binary_offset": 314,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawsprite_raster",
+      "source": "src/engine/drawsprite.asm",
+      "binary": "drawsprite.bin",
+      "sha256": "eab356aea6549445ae0a04c2c2685dbf9da1b395e88c38da58cca7857e0077cc",
+      "bytes": 9818,
+      "raw_offset": "0x73217",
+      "loaded_address": "0x4dc17",
+      "public_entry": "0x4dc17",
+      "binary_offset": 316,
+      "le_pointers": 551
     },
     {
       "symbol": "drawmaskwall_",

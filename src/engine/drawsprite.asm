@@ -233,78 +233,40 @@ section .sprite_vertical_right_branch align=1 vstart=0x4da58 follows=.sprite_ver
 section .sprite_vertical_column_branch align=1 vstart=0x4da69 follows=.sprite_vertical_right_branch
     jg near .branch_2b9c
 
-section .sprite_raster align=1 vstart=0x4da7f follows=.sprite_vertical_column_branch
+.branch_3f0 equ 0x4daba
+.branch_3f2 equ 0x4dabc
+.branch_42b equ 0x4daf5
+.branch_430 equ 0x4dafa
+.branch_500 equ 0x4dbca
+.branch_549 equ 0x4dc13
+
+section .sprite_height_divide align=1 vstart=0x4da7f follows=.sprite_vertical_column_branch
     idiv ebx
-    mov eax, dword [esp + 0xa0]
-    mov ax, word [eax + 0xc]
-    xor ah, ah
-    and al, 3
-    cwde
-    test eax, eax
+
+section .sprite_clip_ceiling_branch align=1 vstart=0x4da93 follows=.sprite_height_divide
     jne short .branch_3f0
-    mov ebx, dword [esp + 0xa0]
-    mov edx, dword [globalposz]
-    mov ebx, dword [ebx + 4]
-    mov eax, esi
-    sub ebx, edx
+
+section .sprite_clip_ceiling_product align=1 vstart=0x4daa9 follows=.sprite_clip_ceiling_branch
     imul ebx
     shrd eax, edx, 0x18
-    add eax, dword [globalhoriz]
-    lea ecx, [eax - 1]
+
+section .sprite_clip_ceiling_done align=1 vstart=0x4dab8 follows=.sprite_clip_ceiling_product
     jmp short .branch_3f2
 
-.branch_3f0:
-    xor ecx, ecx
-
-.branch_3f2:
-    mov eax, dword [esp + 0xa0]
-    mov ax, word [eax + 0xe]
-    xor ah, ah
-    and al, 3
-    cwde
-    test eax, eax
+section .sprite_clip_floor_branch align=1 vstart=0x4dace follows=.sprite_clip_ceiling_done
     jne short .branch_42b
-    mov ebx, dword [esp + 0xa0]
-    mov edi, dword [globalposz]
-    mov ebx, dword [ebx + 8]
-    mov eax, esi
-    sub ebx, edi
+
+section .sprite_clip_floor_product align=1 vstart=0x4dae4 follows=.sprite_clip_floor_branch
     imul ebx
     shrd eax, edx, 0x18
-    add eax, dword [globalhoriz]
-    lea esi, [eax + 1]
+
+section .sprite_clip_floor_done align=1 vstart=0x4daf3 follows=.sprite_clip_floor_product
     jmp short .branch_430
 
-.branch_42b:
-    mov esi, 0x7fffffff
-
-.branch_430:
-    mov eax, dword [esp + 0x58]
-    sar eax, 8
-    cmp eax, ecx
-    jle short .branch_43d
-    mov ecx, eax
-
-.branch_43d:
-    mov eax, dword [esp + 0x50]
-    sar eax, 8
-    cmp eax, esi
-    jge short .branch_44a
-    mov esi, eax
-
-.branch_44a:
-    cmp ecx, 0xffff8000
-    jge short .branch_457
-    mov ecx, 0xffff8000
-
-.branch_457:
-    cmp esi, 0x7fff
-    jle short .branch_464
-    mov esi, 0x7fff
-
-.branch_464:
-    cmp ecx, esi
+section .sprite_clip_rows_exit align=1 vstart=0x4db30 follows=.sprite_clip_floor_done
     jge near .branch_2b9c
+
+section .sprite_clip_texture align=1 vstart=0x4db36 follows=.sprite_clip_rows_exit
     mov edi, dword [esp + 0x4c]
     mov dl, byte [esp + 0x64]
     shl edi, 8
@@ -351,34 +313,10 @@ section .sprite_raster align=1 vstart=0x4da7f follows=.sprite_vertical_column_br
     mov ebx, dword [windowy1]
     jmp short .branch_549
 
-.branch_500:
-    mov eax, dword [windowx1]
-    add eax, ebp
-    movsx edx, word [nosplit eax*2 + startumost]
-    sub edx, dword [windowy1]
-    movsx eax, cx
-    cmp edx, eax
-    jle short .branch_51e
-    mov eax, edx
-
-.branch_51e:
-    mov word [nosplit ebp*2 + uwall], ax
-    mov eax, dword [windowx1]
-    add eax, ebp
-    movsx edx, word [nosplit eax*2 + startdmost]
-    movsx eax, si
-    sub edx, ebx
-    cmp edx, eax
-    jge short .branch_540
-    mov eax, edx
-
-.branch_540:
-    inc ebp
-    mov word [nosplit ebp*2 + engine_1a63de], ax
-
-.branch_549:
-    cmp ebp, edi
+section .sprite_clip_columns_loop align=1 vstart=0x4dc15 follows=.sprite_clip_texture
     jle short .branch_500
+
+section .sprite_raster align=1 vstart=0x4dc17 follows=.sprite_clip_columns_loop
     mov eax, dword [engine_140b1]
     dec eax
     mov dword [esp + 0x3c], eax

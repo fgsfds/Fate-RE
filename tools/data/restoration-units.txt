@@ -625,3 +625,5 @@ engine/drawsprite_entry spentry
 engine/drawsprite_material spfull
 engine/drawsprite_projection spfinal
 engine/drawsprite_vertical spvfinal
+engine/drawsprite_sector_clip spclip
+engine/drawsprite_columns_clip spwindow
