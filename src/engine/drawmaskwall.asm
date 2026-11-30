@@ -160,34 +160,24 @@ drawmaskwall_:
     mov edx, edi
     mov eax, ebp
     call prepwall
-    movsx eax, word [edi + 0xe]
-    mov dword [globalorientation], eax
-    mov ax, word [edi + 0x12]
-    mov word [globalpicnum], ax
-    cwde
+    ; Tile and orientation stores come from the checked C context.
+section .tile_guard align=1 vstart=0x4d2df follows=.text
     test eax, 0xfffff000
     je short .branch_15c
     xor esi, esi
     mov word [globalpicnum], si
 
-.branch_15c:
-    xor eax, eax
-    mov al, byte [edi + 0x18]
-    mov dword [globalxpanning], eax
-    xor eax, eax
-    mov al, byte [edi + 0x19]
-    mov dword [globalypanning], eax
-    movsx eax, word [globalpicnum]
-    test byte [eax*4 + picanm], 0xc0
+.branch_15c equ 0x4d2ef
+; The C panning block also tests the animation flags.
+section .animation align=1 vstart=0x4d312 follows=.tile_guard
     je short .branch_19b
     movsx edx, word [nosplit ebp*2 + scan_wall]
     add edx, 0x4000
     call animateoffs
     add word [globalpicnum], ax
 
-.branch_19b:
-    movsx eax, byte [edi + 0x14]
-    mov dword [globalshade], eax
+.branch_19b equ 0x4d32e
+section .visibility align=1 vstart=0x4d337 follows=.animation
     mov eax, dword [engine_286a9c]
     mov dword [globvis], eax
     mov eax, dword [esp + 0xc]
@@ -203,10 +193,9 @@ drawmaskwall_:
     shrd eax, edx, 4
     mov dword [globvis], eax
 
-.branch_1d1:
-    xor eax, eax
-    mov al, byte [edi + 0x15]
-    mov dword [globalpal], eax
+.branch_1d1 equ 0x4d364
+; C sets the wall palette before this continuation.
+section .material_tail align=1 vstart=0x4d36e follows=.visibility
     movsx eax, word [globalpicnum]
     xor edx, edx
     mov dl, byte [eax + picsiz]

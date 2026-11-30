@@ -974,6 +974,8 @@ OBJECT_NAMES['palette_lookup_'] = 'plook'
 OBJECT_NAMES['setgamemode_display_reset_'] = 'setdisp'
 OBJECT_NAMES.update(dict.fromkeys(('capture_flush_test_', 'capture_flush_buffer_',
                                   'capture_flush_write_', 'capture_flush_error_'), 'capflush'))
+OBJECT_NAMES.update(dict.fromkeys(('masked_wall_tile_', 'masked_wall_panning_',
+                                  'masked_wall_shade_', 'masked_wall_palette_'), 'mwmat'))
 OBJECT_NAMES['drawmasks_projection_'] = 'drawproj'
 OBJECT_NAMES['level_encounter_exit_'] = 'encexit'
 OBJECT_NAMES.update(dict.fromkeys(('encounter_entry_save_', 'encounter_initialize_',

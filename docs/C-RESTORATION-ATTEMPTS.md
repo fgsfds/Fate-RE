@@ -71,6 +71,14 @@ pointer lifetimes. Scratch: `work/drawmasks-source/v041.dis`.
 
 ## Other unresolved probes
 
+### Masked-wall clipping frame
+
+The historical clipping probe with Watcom 10.5 `/4r /s /or /bt=dos` allocates
+12 stack bytes instead of 20 and holds the scan index in ESI instead of EBP.
+Carry the actual live portal and wall state into the later material and
+occlusion phases before retrying allocation. Scratch:
+`work/maskwall-source-next/mwclip.dis`.
+
 ### PCX planar palette flush
 
 Watcom 10.5 `/4r /s /or /bt=dos` moves the buffer offset from EDI into

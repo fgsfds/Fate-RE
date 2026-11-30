@@ -607,3 +607,4 @@ fate/input_actions inpacts
 fate/input_fifo inpfifo
 fate/input_clamps inpclamp
 engine/capture_flush capflush
+engine/masked_wall_material mwmat

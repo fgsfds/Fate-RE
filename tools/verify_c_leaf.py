@@ -5281,6 +5281,60 @@ LEAF_CONTEXT_RECORDS['capture_flush_'] = {
     ],
 }
 
+LEAVES.update({
+    'masked_wall_tile_': (0x728cb, 20),
+    'masked_wall_panning_': (0x728ef, 35),
+    'masked_wall_shade_': (0x7292e, 9),
+    'masked_wall_palette_': (0x72964, 10),
+})
+LEAF_CODE_SLICES.update({
+    'masked_wall_tile_': ('masked_wall_material_', 0x1, 0x15, 121),
+    'masked_wall_panning_': ('masked_wall_material_', 0x25, 0x48, 121),
+    'masked_wall_shade_': ('masked_wall_material_', 0x64, 0x6d, 121),
+    'masked_wall_palette_': ('masked_wall_material_', 0x6d, 0x77, 121),
+})
+LEAF_CONTEXT_SHA256['masked_wall_material_'] = 'e9eae0199d756780b2a40db07b334c42cf3c5e22f2ec7a9a10243117f914a829'
+LEAF_CONTEXT_FIXUPS['masked_wall_material_'] = {
+    0x6: ('_orientation', False, 0),
+    0x10: ('_picnum', False, 0),
+    0x21: ('_picnum', False, 0),
+    0x2b: ('_xpanning', False, 0),
+    0x35: ('_ypanning', False, 0),
+    0x3c: ('_picnum', False, 0),
+    0x43: ('_picanm', False, 0),
+    0x4e: ('_scan_wall', False, 0),
+    0x59: ('animateoffs_', True, 0),
+    0x60: ('_picnum', False, 0),
+    0x69: ('_shade', False, 0),
+    0x73: ('_pal', False, 0),
+}
+LEAF_CONTEXT_RECORDS['masked_wall_material_'] = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 6, 4, 9, False, [1, 2], [2, 1], 0, '_orientation'],
+        [1, 16, 4, 9, False, [1, 2], [2, 2], 0, '_picnum'],
+        [1, 33, 4, 9, False, [1, 2], [2, 2], 0, '_picnum'],
+        [1, 43, 4, 9, False, [1, 2], [2, 3], 0, '_xpanning'],
+        [1, 53, 4, 9, False, [1, 2], [2, 4], 0, '_ypanning'],
+        [1, 60, 4, 9, False, [1, 2], [2, 2], 0, '_picnum'],
+        [1, 67, 4, 9, False, [1, 2], [2, 5], 0, '_picanm'],
+        [1, 78, 4, 9, False, [1, 2], [2, 6], 0, '_scan_wall'],
+        [1, 89, 4, 9, True, [1, 2], [2, 7], 0, 'animateoffs_'],
+        [1, 96, 4, 9, False, [1, 2], [2, 2], 0, '_picnum'],
+        [1, 105, 4, 9, False, [1, 2], [2, 8], 0, '_shade'],
+        [1, 115, 4, 9, False, [1, 2], [2, 9], 0, '_pal'],
+    ],
+}
+DATA_OFFSETS.update({
+    '_orientation': 0x286a84,
+    '_xpanning': 0x286abc,
+    '_ypanning': 0x286ac0,
+    '_shade': 0x286a88,
+    '_pal': 0x286adc,
+    '_picnum': 0x289144,
+    '_scan_wall': 0x1c2160,
+})
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

@@ -620,6 +620,13 @@ DRAWROOMS_POINTERS = {
     0x3fa: 0x26c920, 0x401: 0x258560, 0x40c: 0x309132, 0x417: 0x309132,
     0x41f: 0x257560, 0x427: 0x259560, 0x42f: 0x257560, 0x437: 0x259560,
 }
+DRAWMASKWALL_PARTS = (
+    ('drawmaskwall_', 0x4d193, 312),
+    ('drawmaskwall_tile_guard', 0x4d2df, 16),
+    ('drawmaskwall_animation', 0x4d312, 28),
+    ('drawmaskwall_visibility', 0x4d337, 45),
+    ('drawmaskwall_material_tail', 0x4d36e, 860),
+)
 DRAWMASKWALL_POINTERS = {
     0x010: 0x21b6e0, 0x018: 0x25bde0, 0x029: 0x242160, 0x030: 0x2fc3a0,
     0x03e: 0x2b10a0, 0x059: 0x2fc3a0, 0x08d: 0x21aa60, 0x097: 0x223e60,
@@ -2121,7 +2128,10 @@ ROUTINES = [
     ('drawmasks_sort_and_draw', 'engine/drawmasks.asm', 'drawmasks.bin', 0x4cdf1, 930,
      {site - 0x167: target for site, target in DRAWMASKS_POINTERS.items() if site >= 0x167}),
     ('drawsprite_', 'engine/drawsprite.asm', 'drawsprite.bin', 0x4d6ca, 11175, DRAWSPRITE_POINTERS),
-    ('drawmaskwall_', 'engine/drawmaskwall.asm', 'drawmaskwall.bin', 0x4d193, 1335, DRAWMASKWALL_POINTERS),
+    *((name, 'engine/drawmaskwall.asm', 'drawmaskwall.bin', address, size,
+       {site + 0x4d193 - address: target for site, target in DRAWMASKWALL_POINTERS.items()
+        if address <= site + 0x4d193 < address + size})
+      for name, address, size in DRAWMASKWALL_PARTS),
     ('draw_rotated_sprite_', 'engine/draw_rotated_sprite.asm', 'draw_rotated_sprite.bin', 0x573ac, 7561,
      {38: 0x274020, 46: 0x272020, 92: 0x26d3a0, 99: 0x26d3a0, 198: 0x2b00a0, 221: 0x2b00a0,
       304: 0x306b00, 310: 0x940b5, 323: 0x307e7c, 328: 0x307e90, 338: 0x307e90, 498: 0x306bac,
@@ -2590,6 +2600,11 @@ NON_ROUTINE_KINDS.update({
 })
 
 GROUP_SLICES = {
+    'drawmaskwall_': (0, 1261),
+    'drawmaskwall_tile_guard': (312, 1261),
+    'drawmaskwall_animation': (328, 1261),
+    'drawmaskwall_visibility': (356, 1261),
+    'drawmaskwall_material_tail': (401, 1261),
     'screencapture_': (0, 848),
     'capture_after_open': (14, 848),
     'capture_header_join': (27, 848),
@@ -3588,7 +3603,9 @@ DATA_POINTER_SITES = {
                       'capture_palette_flush': tuple(site - 0x4b6 for site in SCREENCAPTURE_POINTERS if 0x4b6 <= site < 0x4e9),
                       'drawmasks_sort_and_draw': tuple(site - 0x167 for site in DRAWMASKS_POINTERS if site >= 0x167),
                       'drawsprite_': DRAWSPRITE_POINTERS.keys(),
-                      'drawmaskwall_': DRAWMASKWALL_POINTERS.keys(),
+                      **{name: tuple(site + 0x4d193 - address for site in DRAWMASKWALL_POINTERS
+                                     if address <= site + 0x4d193 < address + size)
+                         for name, address, size in DRAWMASKWALL_PARTS},
                       'drawrooms_': DRAWROOMS_POINTERS.keys(),
                       'present_regions_': PRESENT_REGIONS_POINTERS.keys(),
                       'scansector_': SCANSECTOR_POINTERS.keys(),
