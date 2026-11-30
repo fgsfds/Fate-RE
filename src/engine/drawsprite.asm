@@ -532,81 +532,37 @@ section .sprite_face_visibility_exit align=1 vstart=0x4e102 follows=.sprite_face
 section .sprite_face_exit align=1 vstart=0x4e12e follows=.sprite_face_visibility_exit
     jmp near .branch_2b9c
 
-section .sprite_raster align=1 vstart=0x4e133 follows=.sprite_face_exit
-.branch_a69:
-    cmp eax, 0x10
+.branch_a69 equ 0x4e133
+.branch_a7f equ 0x4e149
+.branch_a91 equ 0x4e15b
+.branch_bb8 equ 0x4e282
+
+section .sprite_wall_orientation_branch align=1 vstart=0x4e136 follows=.sprite_face_exit
     jne near .branch_18a5
-    mov eax, dword [esp + 0x64]
-    and eax, 4
-    test eax, eax
+
+section .sprite_wall_x_flip_branch align=1 vstart=0x4e145 follows=.sprite_wall_orientation_branch
     jle short .branch_a7f
-    neg ebp
 
-.branch_a7f:
-    mov eax, dword [esp + 0x64]
-    and eax, 8
-    test eax, eax
+section .sprite_wall_y_flip_branch align=1 vstart=0x4e152 follows=.sprite_wall_x_flip_branch
     jle short .branch_a91
-    neg dword [esp + 0xb0]
 
-.branch_a91:
-    movsx eax, word [esp + 0xbc]
-    mov ebx, dword [esp + 0x6c]
-    movsx edx, word [nosplit eax*2 + tilesizx]
-    xor ecx, ecx
-    mov dword [esp + 0x60], edx
-    mov edx, dword [esp + 0x6c]
-    movsx eax, word [nosplit eax*2 + move_tile_heights]
-    movsx edx, word [edx + 0x1c]
-    mov dword [esp + 0x9c], eax
-    lea eax, [edx + 0x1000]
-    mov cl, byte [ebx + 0x14]
-    and eax, 0x7ff
-    mov edi, ecx
-    movsx eax, word [nosplit eax*2 + sintable]
-    imul edi, eax
-    lea eax, [edx + 0xe00]
-    and eax, 0x7ff
-    movsx eax, word [nosplit eax*2 + sintable]
-    imul ecx, eax
-    mov eax, dword [esp + 0x60]
-    sar eax, 1
-    mov esi, dword [globalposx]
-    add ebp, eax
-    mov eax, dword [ebx]
-    sub eax, esi
-    mov ebx, ebp
-    mov esi, eax
-    mov eax, edi
+section .sprite_wall_first_x_product align=1 vstart=0x4e1d5 follows=.sprite_wall_y_flip_branch
     imul ebx
     shrd eax, edx, 0x10
-    mov ebx, dword [esp + 0x60]
-    sub esi, eax
-    mov eax, edi
-    mov dword [esp + 0x5c], esi
+
+section .sprite_wall_last_x_product align=1 vstart=0x4e1e7 follows=.sprite_wall_first_x_product
     imul ebx
     shrd eax, edx, 0x10
-    mov edi, dword [globalposy]
-    lea edx, [esi + eax]
-    mov ebx, ebp
-    mov esi, dword [esp + 0x6c]
-    mov dword [esp + 0x54], edx
-    mov eax, ecx
-    mov esi, dword [esi + 4]
+
+section .sprite_wall_first_y_product align=1 vstart=0x4e205 follows=.sprite_wall_last_x_product
     imul ebx
     shrd eax, edx, 0x10
-    sub esi, edi
-    mov ebx, dword [esp + 0x60]
-    sub esi, eax
-    mov eax, ecx
-    mov dword [esp + 0x58], esi
+
+section .sprite_wall_last_y_product align=1 vstart=0x4e219 follows=.sprite_wall_first_y_product
     imul ebx
     shrd eax, edx, 0x10
-    mov edi, dword [engine_286af8]
-    mov ebx, dword [engine_286ac8]
-    lea edx, [esi + eax]
-    mov eax, dword [esp + 0x5c]
-    mov dword [esp + 0x50], edx
+
+section .sprite_wall_first_depth_product align=1 vstart=0x4e236 follows=.sprite_wall_last_y_product
     imul ebx
     xchg esi, eax
     mov ebx, edx
@@ -614,13 +570,8 @@ section .sprite_raster align=1 vstart=0x4e133 follows=.sprite_face_exit
     add eax, esi
     adc edx, ebx
     shrd eax, edx, 6
-    mov esi, dword [esp + 0x50]
-    mov edi, dword [engine_286af8]
-    mov ebx, dword [engine_286ac8]
-    mov ecx, eax
-    mov dword [esp + 0x2c], eax
-    mov eax, dword [esp + 0x54]
-    mov dword [esp + 0x3c], ebp
+
+section .sprite_wall_last_depth_product align=1 vstart=0x4e263 follows=.sprite_wall_first_depth_product
     imul ebx
     xchg esi, eax
     mov ebx, edx
@@ -628,18 +579,14 @@ section .sprite_raster align=1 vstart=0x4e133 follows=.sprite_face_exit
     add eax, esi
     adc edx, ebx
     shrd eax, edx, 6
-    mov dword [esp + 0x24], eax
-    test ecx, ecx
+
+section .sprite_wall_depth_branch align=1 vstart=0x4e278 follows=.sprite_wall_last_depth_product
     jg short .branch_bb8
-    test eax, eax
+
+section .sprite_wall_depth_reject align=1 vstart=0x4e27c follows=.sprite_wall_depth_branch
     jle near .branch_2b9c
 
-.branch_bb8:
-    mov esi, dword [esp + 0x5c]
-    mov eax, dword [esp + 0x58]
-    mov edi, dword [engine_286af8]
-    mov ebx, dword [engine_286ac8]
-    neg esi
+section .sprite_wall_first_side_product align=1 vstart=0x4e298 follows=.sprite_wall_depth_reject
     imul ebx
     xchg esi, eax
     mov ebx, edx
@@ -647,13 +594,8 @@ section .sprite_raster align=1 vstart=0x4e133 follows=.sprite_face_exit
     add eax, esi
     adc edx, ebx
     shrd eax, edx, 6
-    mov esi, dword [esp + 0x54]
-    mov edi, dword [engine_286af8]
-    mov ebx, dword [engine_286ac8]
-    mov ecx, eax
-    mov dword [esp + 0x30], eax
-    mov eax, dword [esp + 0x50]
-    neg esi
+
+section .sprite_raster align=1 vstart=0x4e2c3 follows=.sprite_wall_first_side_product
     imul ebx
     xchg esi, eax
     mov ebx, edx

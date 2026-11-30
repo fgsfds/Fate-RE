@@ -1342,6 +1342,37 @@ OBJECT_NAMES.update(dict.fromkeys((
     'drawsprite_face_columns_mark_gate_',
     'drawsprite_face_columns_mark_visible_',
 ), 'spface'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawsprite_wall_basis_orientation_',
+    'drawsprite_wall_basis_x_flip_flag_',
+    'drawsprite_wall_basis_invert_x_',
+    'drawsprite_wall_basis_y_flip_flag_',
+    'drawsprite_wall_basis_y_flip_test_',
+    'drawsprite_wall_basis_invert_y_',
+    'drawsprite_wall_basis_tile_width_',
+    'drawsprite_wall_basis_reset_repeat_',
+    'drawsprite_wall_basis_store_width_',
+    'drawsprite_wall_basis_height_and_angle_',
+    'drawsprite_wall_basis_x_basis_',
+    'drawsprite_wall_basis_y_basis_',
+    'drawsprite_wall_basis_half_width_',
+    'drawsprite_wall_basis_camera_x_',
+    'drawsprite_wall_basis_center_offset_',
+    'drawsprite_wall_basis_x_delta_',
+    'drawsprite_wall_basis_offset_in_ebx_',
+    'drawsprite_wall_basis_x_in_esi_',
+    'drawsprite_wall_basis_x_basis_in_eax_',
+    'drawsprite_wall_basis_first_endpoint_x_',
+    'drawsprite_wall_basis_last_endpoint_x_',
+    'drawsprite_wall_basis_first_endpoint_y_',
+    'drawsprite_wall_basis_last_endpoint_y_',
+    'drawsprite_wall_basis_right_depth_inputs_',
+    'drawsprite_wall_basis_left_depth_gate_',
+    'drawsprite_wall_basis_right_depth_gate_',
+    'drawsprite_wall_basis_left_side_inputs_',
+    'drawsprite_wall_basis_right_side_inputs_',
+    'drawsprite_wall_basis_right_side_negate_',
+), 'spwbasis'))
 OBJECT_NAMES['drawsprite_clear_short_count_'] = 'mwtail'
 OBJECT_NAMES['drawsprite_clear_odd_byte_'] = 'mwtail'
 OBJECT_NAMES['drawsprite_clear_word_count_'] = 'mwtail'
