@@ -959,3 +959,7 @@ With `/4r /s /or /bt=dos`,
 peer-ID arithmetic. Using EBX as the identity for joint5 disrupts other
 lifetimes. Next retain the interrupt prefix and isolate partial-sum lifetimes. Comparison:
 `work/serial-init-next/compiler/joint4.report.json`.
+
+### Wall occluder intersection arithmetic
+
+Watcom 10.5 with `/4r /s /or /bt=dos` rejects `__int64`. An unsigned pair adds the low word, then emits `CMP/SETB` and two high-word adds in place of the original `ADC`. A right-shift/left-shift/OR pair likewise expands instead of emitting `SHRD`. Probe pinned compiler built-ins or a same-version C idiom that exposes the carry and paired shift before changing the production spans.

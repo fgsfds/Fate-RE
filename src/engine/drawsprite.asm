@@ -873,144 +873,79 @@ section .sprite_occluder_straddle align=1 vstart=0x4ebbb follows=.sprite_occlude
 section .sprite_occluder_clip_jump align=1 vstart=0x4ebbf follows=.sprite_occluder_straddle
     jmp near .branch_1678
 
-section .sprite_raster align=1 vstart=0x4ebc4 follows=.sprite_occluder_clip_jump
-.branch_14fa:
-    mov ebx, dword [esp + 0x54]
-    mov ebp, dword [esp + 0x5c]
-    mov ecx, dword [esp + 0x2c]
-    mov edi, dword [esp + 0x58]
-    sub ebx, ebp
-    sub ecx, edi
-    mov edi, ebx
-    imul edi, ecx
-    mov ebp, dword [esp + 0x58]
-    mov ecx, dword [esp + 0x50]
-    mov dword [esp + 0x70], edi
-    mov edi, dword [esp + 0x30]
-    sub ecx, ebp
-    sub edi, dword [esp + 0x5c]
-    imul edi, ecx
-    mov ebp, dword [esp + 0x70]
-    sub ebp, edi
-    mov edi, dword [esp + 0x24]
-    mov dword [esp + 0x34], ebp
-    sub edi, dword [esp + 0x58]
-    imul ebx, edi
-    mov ebp, dword [esp + 0x5c]
-    mov edi, dword [esp + 0x28]
-    sub edi, ebp
-    imul ecx, edi
-    mov ebp, ebx
-    mov ebx, dword [esp + 0x34]
-    sub ebp, ecx
-    xor ebx, ebp
-    test ebx, ebx
+.branch_14fa equ 0x4ebc4
+.branch_1567 equ 0x4ec31
+.branch_15a6 equ 0x4ec70
+.branch_164f equ 0x4ed19
+.branch_1662 equ 0x4ed2c
+.branch_166c equ 0x4ed36
+.branch_1673 equ 0x4ed3d
+
+section .sprite_cross_classify_segments align=1 vstart=0x4ec24 follows=.sprite_occluder_clip_jump
     jl short .branch_1567
-    add ebp, dword [esp + 0x34]
-    neg ebp
+
+section .sprite_cross_same_side_jump align=1 vstart=0x4ec2c follows=.sprite_cross_classify_segments
     jmp near .branch_1678
 
-.branch_1567:
-    mov ebx, dword [esp + 0x6c]
-    mov ecx, dword [esp + 0x2c]
-    mov ebx, dword [ebx + 4]
-    sub ebx, ecx
-    mov ecx, edx
-    imul ecx, ebx
-    mov ebx, dword [esp + 0x6c]
-    mov edi, dword [esp + 0x30]
-    mov ebx, dword [ebx]
-    sub ebx, edi
-    imul ebx, esi
-    cmp ecx, ebx
+section .sprite_cross_origin_class align=1 vstart=0x4ec54 follows=.sprite_cross_same_side_jump
     jne short .branch_15a6
-    mov edx, dword [esp + 0x6c]
+
+section .sprite_cross_wall_sector align=1 vstart=0x4ec5a follows=.sprite_cross_origin_class
     mov ax, word [eax + engine_2310ac]
-    cmp ax, word [edx + 0x18]
+
+section .sprite_cross_sector_jump align=1 vstart=0x4ec65 follows=.sprite_cross_wall_sector
     je near .branch_1452
     jmp near .branch_1673
 
-.branch_15a6:
-    mov ebx, dword [globalposx]
-    mov eax, edi
-    mov edi, dword [esp + 0x34]
-    sub eax, ebx
-    mov ebx, dword [esp + 0x34]
-    sub edi, ebp
-    mov dword [esp + 0x70], eax
-    mov ecx, edi
-    mov eax, edx
-    mov ebp, dword [esp + 0x70]
+section .sprite_cross_multiply_divide_x align=1 vstart=0x4ec90 follows=.sprite_cross_sector_jump
     imul ebx
     idiv ecx
-    mov ecx, dword [globalposy]
-    add ebp, eax
-    mov eax, dword [esp + 0x2c]
-    sub eax, ecx
-    mov dword [esp + 0x70], eax
-    mov ecx, edi
-    mov eax, esi
-    imul ebx
-    idiv ecx
-    mov edx, dword [esp + 0x70]
-    mov edi, dword [engine_286af8]
-    add edx, eax
-    mov ebx, dword [engine_286ac8]
-    mov esi, edx
-    mov eax, ebp
-    mov dword [esp + 4], edx
-    imul ebx
-    xchg esi, eax
-    mov ebx, edx
-    imul edi
-    add eax, esi
-    adc edx, ebx
-    shrd eax, edx, 0xe
-    mov ecx, eax
-    test eax, eax
-    jle short .branch_1673
-    mov eax, dword [esp + 4]
-    mov edi, dword [engine_286af8]
-    mov esi, ebp
-    mov ebx, dword [engine_286ac8]
-    neg esi
-    imul ebx
-    xchg esi, eax
-    mov ebx, edx
-    imul edi
-    add eax, esi
-    adc edx, ebx
-    shrd eax, edx, 0xe
-    mov ebx, dword [engine_286b08]
-    mov esi, eax
-    imul ebx
-    idiv ecx
-    mov ebp, dword [engine_286b08]
-    add ebp, eax
-    test esi, esi
-    jl short .branch_164f
-    inc ebp
 
-.branch_164f:
-    cmp dword [esp + 0x34], 0
+section .sprite_cross_multiply_divide_y align=1 vstart=0x4ecaa follows=.sprite_cross_multiply_divide_x
+    imul ebx
+    idiv ecx
+
+section .sprite_cross_project_depth align=1 vstart=0x4ecc8 follows=.sprite_cross_multiply_divide_y
+    imul ebx
+    xchg esi, eax
+    mov ebx, edx
+    imul edi
+    add eax, esi
+    adc edx, ebx
+    shrd eax, edx, 0xe
+
+section .sprite_cross_projection_gate align=1 vstart=0x4ecdb follows=.sprite_cross_project_depth
+    jle short .branch_1673
+
+section .sprite_cross_project_center align=1 vstart=0x4ecf1 follows=.sprite_cross_projection_gate
+    imul ebx
+    xchg esi, eax
+    mov ebx, edx
+    imul edi
+    add eax, esi
+    adc edx, ebx
+    shrd eax, edx, 0xe
+
+section .sprite_cross_divide_center align=1 vstart=0x4ed08 follows=.sprite_cross_project_center
+    imul ebx
+    idiv ecx
+
+section .sprite_cross_round_column align=1 vstart=0x4ed16 follows=.sprite_cross_divide_center
+    jl short .branch_164f
+
+section .sprite_cross_clip_select align=1 vstart=0x4ed1e follows=.sprite_cross_round_column
     jge short .branch_1662
-    cmp ebp, dword [esp + 0x44]
+
+section .sprite_cross_first_compare align=1 vstart=0x4ed24 follows=.sprite_cross_clip_select
     jle short .branch_166c
-    mov dword [esp + 0x44], ebp
+
+section .sprite_cross_first_join align=1 vstart=0x4ed2a follows=.sprite_cross_first_compare
     jmp short .branch_166c
 
-.branch_1662:
-    cmp ebp, dword [esp + 0x40]
-    jge short .branch_166c
-    mov dword [esp + 0x40], ebp
-
-.branch_166c:
-    mov ebp, 0x80000001
+section .sprite_cross_projection_join align=1 vstart=0x4ed3b follows=.sprite_cross_first_join
     jmp short .branch_1678
 
-.branch_1673:
-    mov ebp, 0x7fffffff
-
+section .sprite_raster align=1 vstart=0x4ed42 follows=.sprite_cross_projection_join
 .branch_1678:
     test ebp, ebp
     jge near .branch_17df
