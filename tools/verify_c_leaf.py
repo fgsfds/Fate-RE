@@ -6192,6 +6192,96 @@ LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
 ), drawsprite_entry_records))
 
 
+LEAVES.update({
+    'drawsprite_material_sample_tile_': (0x72cfa, 8),
+    'drawsprite_material_save_inputs_': (0x72d02, 14),
+    'drawsprite_material_owner_sprite_': (0x72d10, 4),
+    'drawsprite_material_signed_tile_': (0x72d14, 8),
+    'drawsprite_material_sample_owner_': (0x72d1c, 4),
+    'drawsprite_material_animation_flags_': (0x72d20, 7),
+    'drawsprite_material_save_owner_and_test_': (0x72d27, 10),
+    'drawsprite_material_animate_': (0x72d33, 23),
+    'drawsprite_material_width_': (0x72d4a, 18),
+    'drawsprite_material_height_': (0x72d62, 8),
+    'drawsprite_material_owner_': (0x72d70, 9),
+    'drawsprite_material_x_repeat_': (0x72d7f, 8),
+    'drawsprite_material_y_repeat_': (0x72d8d, 4),
+    'drawsprite_material_sector_': (0x72d97, 43),
+    'drawsprite_material_color_': (0x72dc2, 55),
+})
+LEAF_CODE_SLICES.update({
+    'drawsprite_material_sample_tile_': ('read_sprite_tile_word_', 13, 21, 26),
+    'drawsprite_material_save_inputs_': ('sprite_inputs_ready_', 9, 23, 28),
+    'drawsprite_material_owner_sprite_': ('read_sprite_tile_word_', 13, 17, 26),
+    'drawsprite_material_signed_tile_': ('sprite_signed_tile_', 16, 24, 29),
+    'drawsprite_material_sample_owner_': ('read_sprite_owner_word_', 0, 4, 5),
+    'drawsprite_material_animation_flags_': ('load_sprite_animation_', 0, 7, 8),
+    'drawsprite_material_save_owner_and_test_': ('queue_animation_', 21, 31, 41),
+    'drawsprite_material_animate_': ('animate_sprite_tile_', 17, 40, 42),
+    'drawsprite_material_width_': ('sprite_has_dimensions_', 27, 45, 101),
+    'drawsprite_material_height_': ('sprite_has_dimensions_', 47, 55, 101),
+    'drawsprite_material_owner_': ('sprite_has_dimensions_', 57, 66, 101),
+    'drawsprite_material_x_repeat_': ('sprite_has_dimensions_', 68, 76, 101),
+    'drawsprite_material_y_repeat_': ('sprite_has_dimensions_', 78, 82, 101),
+    'drawsprite_material_sector_': ('prepare_sprite_sector_', 14, 57, 66),
+    'drawsprite_material_color_': ('set_sprite_color_', 14, 69, 78),
+})
+DATA_OFFSETS.update({
+    '_tile_width': 0x1f2020,
+    '_sprite_palette': 0x286adc,
+    '_sprite_shade': 0x286a88,
+    '_sprite_sectors': 0x27c3a0,
+    '_sprite_animation': 0x1ed3a0,
+})
+LEAF_CONTEXT_SHA256.update({
+    'sprite_has_dimensions_': '2eeacda613b4b9b81433491d2a8dba14c952a23ca67f6105aea3b050ca6b55ec',
+    'set_sprite_color_': 'f0b3f61feafbbb5d18f2ed672041d07e04cdfcaf2dd7a983bd3ebe2ef0648130',
+    'prepare_sprite_sector_': 'cef75dfaa18597038f172a448f35a412d69edf4e3c28460b6ec2b0c501a1c1a3',
+    'animate_sprite_tile_': '925951dee0caa0feccbee5c33bd9bb4b2cf90976549a5bf3eef04412477264e6',
+    'queue_animation_': '953f3d4577380851af724283338a5425a12d9c95bc536cc670e18b0db9e2f820',
+    'read_sprite_tile_word_': 'a865a4b69362d4b53e88e22bf00482d3153ec643e7100a68cbafd44d5a76b867',
+    'read_sprite_owner_word_': '41dcfb5e9a33857b9875dc39d7385baa66d774623c3463a5518950bf399edb79',
+    'sprite_signed_tile_': '1a27e4fe254adb7850da9822b699f2b8e6599c4f5b5e6e477d8c0f734fe653df',
+    'sprite_inputs_ready_': 'd85a6357600bd6a31625764bd9ec900987e316c1ee77cffb69583183cf8c3c0c',
+    'load_sprite_animation_': '962feea714ed6dd34ff18fe6c12206a252bcc216af4edd841102d4a0e41af5d5',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'sprite_has_dimensions_': {40: ('_tile_width', False, 0), 50: ('_tile_height', False, 0)},
+    'set_sprite_color_': {28: ('_sprite_palette', False, 0), 41: ('_sprite_shade', False, 0), 58: ('settransreverse_', True, 0), 65: ('settransnormal_', True, 0)},
+    'prepare_sprite_sector_': {33: ('_sprite_sectors', False, 0)},
+    'animate_sprite_tile_': {29: ('animateoffs_', True, 0)},
+    'queue_animation_': {17: ('_sprite_animation', False, 0)},
+    'load_sprite_animation_': {3: ('_sprite_animation', False, 0)},
+})
+drawsprite_material_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 40, 4, 9, False, [1, 2], [2, 1], 0, '_tile_width'],
+        [1, 50, 4, 9, False, [1, 2], [2, 2], 0, '_tile_height'],
+        [1, 129, 4, 9, False, [1, 2], [2, 3], 0, '_sprite_palette'],
+        [1, 142, 4, 9, False, [1, 2], [2, 4], 0, '_sprite_shade'],
+        [1, 159, 4, 9, True, [1, 2], [2, 5], 0, 'settransreverse_'],
+        [1, 166, 4, 9, True, [1, 2], [2, 6], 0, 'settransnormal_'],
+        [1, 212, 4, 9, False, [1, 2], [2, 7], 0, '_sprite_sectors'],
+        [1, 274, 4, 9, True, [1, 2], [2, 8], 0, 'animateoffs_'],
+        [1, 304, 4, 9, False, [1, 2], [2, 9], 0, '_sprite_animation'],
+        [1, 419, 4, 9, False, [1, 2], [2, 9], 0, '_sprite_animation'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'sprite_has_dimensions_',
+    'set_sprite_color_',
+    'prepare_sprite_sector_',
+    'animate_sprite_tile_',
+    'queue_animation_',
+    'read_sprite_tile_word_',
+    'read_sprite_owner_word_',
+    'sprite_signed_tile_',
+    'sprite_inputs_ready_',
+    'load_sprite_animation_',
+), drawsprite_material_records))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

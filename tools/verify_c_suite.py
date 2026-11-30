@@ -1090,6 +1090,23 @@ OBJECT_NAMES.update(dict.fromkeys((
     'drawsprite_entry_save_sprite_',
     'drawsprite_entry_projected_inputs_',
 ), 'spentry'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawsprite_material_sample_tile_',
+    'drawsprite_material_save_inputs_',
+    'drawsprite_material_owner_sprite_',
+    'drawsprite_material_signed_tile_',
+    'drawsprite_material_sample_owner_',
+    'drawsprite_material_animation_flags_',
+    'drawsprite_material_save_owner_and_test_',
+    'drawsprite_material_animate_',
+    'drawsprite_material_width_',
+    'drawsprite_material_height_',
+    'drawsprite_material_owner_',
+    'drawsprite_material_x_repeat_',
+    'drawsprite_material_y_repeat_',
+    'drawsprite_material_sector_',
+    'drawsprite_material_color_',
+), 'spfull'))
 OBJECT_NAMES['drawmasks_projection_'] = 'drawproj'
 OBJECT_NAMES['level_encounter_exit_'] = 'encexit'
 OBJECT_NAMES.update(dict.fromkeys(('encounter_entry_save_', 'encounter_initialize_',

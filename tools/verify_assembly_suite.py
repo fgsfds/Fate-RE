@@ -687,7 +687,13 @@ DRAWMASKWALL_POINTERS = {
 }
 DRAWSPRITE_PARTS = (
     ('drawsprite_', 0x4d6ca, 6),
-    ('drawsprite_tile_and_raster', 0x4d6fa, 11127),
+    ('drawsprite_animation_exit', 0x4d731, 2),
+    ('drawsprite_width_exit', 0x4d75c, 6),
+    ('drawsprite_height_exit', 0x4d76a, 6),
+    ('drawsprite_owner_exit', 0x4d779, 6),
+    ('drawsprite_x_repeat_exit', 0x4d787, 6),
+    ('drawsprite_y_repeat_exit', 0x4d791, 6),
+    ('drawsprite_projection_and_raster', 0x4d7f9, 10872),
 )
 DRAWSPRITE_POINTERS = {
     0x012: 0x2f10a0, 0x021: 0x21c6e0, 0x028: 0x21d6e0, 0x059: 0x26d3a0,

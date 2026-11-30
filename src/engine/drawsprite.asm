@@ -129,69 +129,28 @@ drawsprite_:
     push edi
     push ebp
 
-; C supplies the allocation and the projected sprite inputs.
-section .sprite_tile align=1 vstart=0x4d6fa follows=.text
-    mov eax, dword [esp + 0x6c]
-    mov ax, word [eax + 0xe]
-    mov dword [esp + 0xa4], edx
-    mov dword [esp + 0xbc], eax
-    mov eax, dword [esp + 0x6c]
-    movsx ebx, word [esp + 0xbc]
-    mov ax, word [eax + 0x1e]
-    mov dl, byte [ebx*4 + picanm]
-    mov dword [esp + 0xc0], eax
-    test dl, 0xc0
+; C supplies the allocation, projected inputs, and sprite material setup.
+.branch_080 equ 0x4d74a
+
+section .sprite_animation_exit align=1 vstart=0x4d731 follows=.text
     je short .branch_080
-    movsx edx, ax
-    add edx, 0x8000
-    mov eax, ebx
-    call animateoffs
-    add dword [esp + 0xbc], eax
 
-.branch_080:
-    movsx eax, word [esp + 0xbc]
-    add eax, eax
-    cmp word [eax + tilesizx], 0
+section .sprite_width_exit align=1 vstart=0x4d75c follows=.sprite_animation_exit
     jle near .branch_2b9c
-    cmp word [eax + move_tile_heights], 0
+
+section .sprite_height_exit align=1 vstart=0x4d76a follows=.sprite_width_exit
     jle near .branch_2b9c
-    cmp word [esp + 0xc0], 0
+
+section .sprite_owner_exit align=1 vstart=0x4d779 follows=.sprite_height_exit
     jl near .branch_2b9c
-    mov eax, dword [esp + 0x6c]
-    cmp byte [eax + 0x14], 0
-    jbe near .branch_2b9c
-    cmp byte [eax + 0x15], 0
-    jbe near .branch_2b9c
-    movsx eax, word [eax + 0x18]
-    mov dword [esp + 0x98], eax
-    mov edx, eax
-    shl eax, 2
-    add eax, edx
-    mov edx, sector
-    shl eax, 3
-    add edx, eax
-    mov eax, dword [esp + 0x6c]
-    mov dword [esp + 0xa0], edx
-    movsx eax, word [eax + 0xc]
-    mov edx, dword [esp + 0x6c]
-    mov dword [esp + 0x64], eax
-    xor eax, eax
-    mov al, byte [edx + 0x11]
-    mov dword [globalpal], eax
-    movsx eax, byte [edx + 0x10]
-    mov bh, byte [esp + 0x64]
-    mov dword [globalshade], eax
-    test bh, 2
-    je short .branch_12f
-    test byte [esp + 0x65], 2
-    je short .branch_12a
-    call settransreverse
-    jmp short .branch_12f
 
-.branch_12a:
-    call settransnormal
+section .sprite_x_repeat_exit align=1 vstart=0x4d787 follows=.sprite_owner_exit
+    jbe near .branch_2b9c
 
-.branch_12f:
+section .sprite_y_repeat_exit align=1 vstart=0x4d791 follows=.sprite_x_repeat_exit
+    jbe near .branch_2b9c
+
+section .sprite_project align=1 vstart=0x4d7f9 follows=.sprite_y_repeat_exit
     movsx eax, word [esp + 0xbc]
     mov edx, dword [eax*4 + picanm]
     sar edx, 8
