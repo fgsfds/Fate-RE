@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 908,
-  "unique_code_bytes": 205417,
-  "le_pointers": 10873,
+  "routines": 912,
+  "unique_code_bytes": 205258,
+  "le_pointers": 10861,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -9778,16 +9778,64 @@
       "le_pointers": 0
     },
     {
+      "symbol": "drawsprite_floor_quad_width_depth",
+      "source": "src/engine/drawsprite.asm",
+      "binary": "drawsprite.bin",
+      "sha256": "c76f575405c2d7fdb92fb67e9c96047a57e8b4ff567ebad4ce9331ec3f6aacac",
+      "bytes": 6,
+      "raw_offset": "0x7475b",
+      "loaded_address": "0x4f15b",
+      "public_entry": "0x4f15b",
+      "binary_offset": 1080,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawsprite_floor_quad_width_side",
+      "source": "src/engine/drawsprite.asm",
+      "binary": "drawsprite.bin",
+      "sha256": "c76f575405c2d7fdb92fb67e9c96047a57e8b4ff567ebad4ce9331ec3f6aacac",
+      "bytes": 6,
+      "raw_offset": "0x74780",
+      "loaded_address": "0x4f180",
+      "public_entry": "0x4f180",
+      "binary_offset": 1086,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawsprite_floor_quad_height_depth",
+      "source": "src/engine/drawsprite.asm",
+      "binary": "drawsprite.bin",
+      "sha256": "c76f575405c2d7fdb92fb67e9c96047a57e8b4ff567ebad4ce9331ec3f6aacac",
+      "bytes": 6,
+      "raw_offset": "0x7479c",
+      "loaded_address": "0x4f19c",
+      "public_entry": "0x4f19c",
+      "binary_offset": 1092,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "drawsprite_floor_quad_height_side",
+      "source": "src/engine/drawsprite.asm",
+      "binary": "drawsprite.bin",
+      "sha256": "c76f575405c2d7fdb92fb67e9c96047a57e8b4ff567ebad4ce9331ec3f6aacac",
+      "bytes": 6,
+      "raw_offset": "0x747b1",
+      "loaded_address": "0x4f1b1",
+      "public_entry": "0x4f1b1",
+      "binary_offset": 1098,
+      "le_pointers": 0
+    },
+    {
       "symbol": "drawsprite_raster",
       "source": "src/engine/drawsprite.asm",
       "binary": "drawsprite.bin",
-      "sha256": "bd5a1cc3e8a9e5d225da231a92ccf02ebeb9395cef5ac5a12aeced59fdf75a57",
-      "bytes": 4408,
-      "raw_offset": "0x74739",
-      "loaded_address": "0x4f139",
-      "public_entry": "0x4f139",
-      "binary_offset": 1080,
-      "le_pointers": 274
+      "sha256": "db1d8e16250ee9f92bc0375f03561fe32e0b8924aaeb8fcf73d0aae3ed8948bd",
+      "bytes": 4225,
+      "raw_offset": "0x747f0",
+      "loaded_address": "0x4f1f0",
+      "public_entry": "0x4f1f0",
+      "binary_offset": 1104,
+      "le_pointers": 262
     },
     {
       "symbol": "drawmaskwall_",

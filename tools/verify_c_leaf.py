@@ -9322,6 +9322,98 @@ DATA_OFFSETS.update({
     '_view_angle': 0x289148,
 })
 
+LEAVES.update({
+    'drawsprite_floor_quad_width_repeat_': (0x74739, 5),
+    'drawsprite_floor_quad_scale_tile_width_': (0x7473e, 7),
+    'drawsprite_floor_quad_load_sprite_': (0x74745, 4),
+    'drawsprite_floor_quad_clear_y_repeat_': (0x74749, 2),
+    'drawsprite_floor_quad_save_width_in_ebx_': (0x7474b, 2),
+    'drawsprite_floor_quad_load_y_repeat_': (0x7474d, 3),
+    'drawsprite_floor_quad_load_width_sine_': (0x74750, 7),
+    'drawsprite_floor_quad_save_width_': (0x74757, 4),
+    'drawsprite_floor_quad_publish_first_depth_': (0x74761, 24),
+    'drawsprite_floor_quad_load_width_cosine_': (0x74779, 7),
+    'drawsprite_floor_quad_horizontal_from_pivot_': (0x74786, 8),
+    'drawsprite_floor_quad_stage_height_': (0x7478e, 2),
+    'drawsprite_floor_quad_save_near_side_': (0x74790, 5),
+    'drawsprite_floor_quad_load_height_cosine_': (0x74795, 7),
+    'drawsprite_floor_quad_stage_other_corners_': (0x747a2, 15),
+    'drawsprite_floor_quad_publish_far_corners_': (0x747b7, 57),
+})
+LEAF_CODE_SLICES.update({
+    'drawsprite_floor_quad_width_repeat_': ('quad_x_repeat_', 0, 5, 11),
+    'drawsprite_floor_quad_scale_tile_width_': ('quad_x_extent_', 13, 20, 28),
+    'drawsprite_floor_quad_load_sprite_': ('quad_sprite_ptr_', 13, 17, 22),
+    'drawsprite_floor_quad_clear_y_repeat_': ('quad_y_repeat_', 0, 2, 12),
+    'drawsprite_floor_quad_save_width_in_ebx_': ('quad_width_in_ebx_', 0, 2, 3),
+    'drawsprite_floor_quad_load_y_repeat_': ('quad_y_repeat_', 2, 5, 12),
+    'drawsprite_floor_quad_load_width_sine_': ('quad_sine_', 16, 23, 28),
+    'drawsprite_floor_quad_save_width_': ('stash_quad_x_extent_', 9, 13, 15),
+    'drawsprite_floor_quad_publish_first_depth_': ('quad_top_edge_', 17, 41, 50),
+    'drawsprite_floor_quad_load_width_cosine_': ('quad_cosine_', 16, 23, 28),
+    'drawsprite_floor_quad_horizontal_from_pivot_': ('quad_far_top_corner_', 4, 12, 20),
+    'drawsprite_floor_quad_stage_height_': ('quad_height_in_ebx_', 0, 2, 3),
+    'drawsprite_floor_quad_save_near_side_': ('quad_far_top_corner_', 12, 17, 20),
+    'drawsprite_floor_quad_load_height_cosine_': ('quad_cosine_', 16, 23, 28),
+    'drawsprite_floor_quad_stage_other_corners_': ('quad_stage_far_edge_', 16, 31, 36),
+    'drawsprite_floor_quad_publish_far_corners_': ('quad_finish_corners_', 14, 71, 80),
+})
+LEAF_CONTEXT_SHA256.update({
+    'quad_x_repeat_': 'eb9b38df954e974f85b42cff962488547018aa2507efd496f4a2f1d7ddd36d35',
+    'quad_x_extent_': '64146c5004e345c8382d60508b7629ad0e03359964564dfe054217f74853eafd',
+    'quad_y_repeat_': '522846df9dbc9d99495ae9e2bf672ba23835da38830099b88e752f78291e523e',
+    'stash_quad_x_extent_': '1c0529ecf4ea18d97abf0036400946268176a6583c6382a0739a17bd13924286',
+    'quad_top_edge_': 'ff38e9350b33920b6169fd731628acae8cc7486bd868e08fd9284a237e6d4ddc',
+    'quad_far_top_corner_': 'ac1486fe9f602323bfc5ac5a376ed84f1ffd195263ff2975bd5a15ef60398dc0',
+    'quad_stage_far_edge_': '3855993bb252186edf0b4d227e80303f8462e618bac5186a3813194a52f066ba',
+    'quad_finish_corners_': 'e4c2693b4586ccdac378bcd637dbd050fdf013622a5be13576c6216d3755ddcc',
+    'quad_sprite_ptr_': '5676ff6d08163291956fc6c02e514a91cd33455efb6a400156b7c56897a0b9e8',
+    'quad_width_in_ebx_': 'd2e2d41b1525fab87b3076558705aa4d59de37e3140524c4fe3564cf9db24275',
+    'quad_height_in_ebx_': '893895e09a4b3955b9e6f386b5da3cb3b99ecb926d4e11f0d257729ae2382a91',
+    'quad_sine_': 'ecb3e0775f6033f1d1fe0f20d52451cfe168826b9691ac56949b8da4abda5623',
+    'quad_cosine_': '8af13b91eef1bdcb90c3b0b8cb8af148e8b4b892134619067dccb9de3a69bf5f',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'quad_top_edge_': {19: ('_floor_depth', False, 0), 34: ('_floor_depth', False, 4)},
+    'quad_far_top_corner_': {6: ('_floor_side', False, 0), 13: ('_floor_side', False, 4)},
+    'quad_finish_corners_': {17: ('_floor_depth', False, 4), 26: ('_floor_depth', False, 8), 31: ('_floor_side', False, 4), 38: ('_floor_side', False, 8), 43: ('_floor_depth', False, 0), 50: ('_floor_depth', False, 12), 55: ('_floor_side', False, 0), 67: ('_floor_side', False, 12)},
+})
+drawsprite_floor_quad_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 85, 4, 9, False, [1, 2], [2, 1], 0, '_floor_depth'],
+        [1, 100, 4, 9, False, [1, 2], [2, 1], 0, '_floor_depth'],
+        [1, 122, 4, 9, False, [1, 2], [2, 2], 0, '_floor_side'],
+        [1, 129, 4, 9, False, [1, 2], [2, 2], 0, '_floor_side'],
+        [1, 189, 4, 9, False, [1, 2], [2, 1], 0, '_floor_depth'],
+        [1, 198, 4, 9, False, [1, 2], [2, 1], 0, '_floor_depth'],
+        [1, 203, 4, 9, False, [1, 2], [2, 2], 0, '_floor_side'],
+        [1, 210, 4, 9, False, [1, 2], [2, 2], 0, '_floor_side'],
+        [1, 215, 4, 9, False, [1, 2], [2, 1], 0, '_floor_depth'],
+        [1, 222, 4, 9, False, [1, 2], [2, 1], 0, '_floor_depth'],
+        [1, 227, 4, 9, False, [1, 2], [2, 2], 0, '_floor_side'],
+        [1, 239, 4, 9, False, [1, 2], [2, 2], 0, '_floor_side'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'quad_x_repeat_',
+    'quad_x_extent_',
+    'quad_y_repeat_',
+    'stash_quad_x_extent_',
+    'quad_top_edge_',
+    'quad_far_top_corner_',
+    'quad_stage_far_edge_',
+    'quad_finish_corners_',
+    'quad_sprite_ptr_',
+    'quad_width_in_ebx_',
+    'quad_height_in_ebx_',
+    'quad_sine_',
+    'quad_cosine_',
+), drawsprite_floor_quad_records))
+
+DATA_OFFSETS.update({
+})
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

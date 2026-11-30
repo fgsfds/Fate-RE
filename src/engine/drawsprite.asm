@@ -1130,55 +1130,24 @@ section .sprite_floor_pivot_side_product align=1 vstart=0x4f118 follows=.sprite_
     adc edx, ebx
     shrd eax, edx, 0xc
 
-section .sprite_raster align=1 vstart=0x4f139 follows=.sprite_floor_pivot_side_product
-    xor eax, eax
-    mov al, byte [edx + 0x14]
-    mov edx, dword [esp + 0x60]
-    imul edx, eax
-    mov eax, dword [esp + 0x6c]
-    xor ecx, ecx
-    mov ebx, edx
-    mov cl, byte [eax + 0x15]
-    mov eax, dword [esp + 0x80]
-    mov dword [esp + 0x1c], edx
+
+section .sprite_floor_quad_width_depth align=1 vstart=0x4f15b follows=.sprite_floor_pivot_side_product
     imul ebx
     shrd eax, edx, 0xc
-    mov edx, dword [engine_199130]
-    sub edx, eax
-    mov esi, dword [esp + 0x9c]
-    mov dword [engine_199134], edx
-    imul ecx, esi
-    mov eax, dword [esp + 0x90]
+
+section .sprite_floor_quad_width_side align=1 vstart=0x4f180 follows=.sprite_floor_quad_width_depth
     imul ebx
     shrd eax, edx, 0xc
-    mov edx, dword [engine_1990b0]
-    add eax, edx
-    mov ebx, ecx
-    mov dword [engine_1990b4], eax
-    mov eax, dword [esp + 0x90]
+
+section .sprite_floor_quad_height_depth align=1 vstart=0x4f19c follows=.sprite_floor_quad_width_side
     imul ebx
     shrd eax, edx, 0xc
-    mov dword [esp + 0x1c], eax
-    mov edi, eax
-    mov eax, dword [esp + 0x80]
-    neg edi
+
+section .sprite_floor_quad_height_side align=1 vstart=0x4f1b1 follows=.sprite_floor_quad_height_depth
     imul ebx
     shrd eax, edx, 0xc
-    mov ecx, eax
-    mov eax, dword [engine_199134]
-    add eax, edi
-    neg ecx
-    mov dword [engine_199138], eax
-    mov eax, dword [engine_1990b4]
-    add eax, ecx
-    mov dword [engine_1990b8], eax
-    mov eax, dword [engine_199130]
-    add eax, edi
-    mov dword [engine_19913c], eax
-    mov eax, dword [engine_1990b0]
-    add ecx, eax
-    mov eax, dword [esp + 0x6c]
-    mov dword [engine_1990bc], ecx
+
+section .sprite_raster align=1 vstart=0x4f1f0 follows=.sprite_floor_quad_height_side
     mov ecx, dword [globalposz]
     mov eax, dword [eax + 8]
     mov ebx, dword [engine_287e7c]
