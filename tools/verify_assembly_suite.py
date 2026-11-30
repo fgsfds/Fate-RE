@@ -297,7 +297,17 @@ DRAWALLS_PARTS = (
     ('drawalls_asm_46441', 0x46441, 2),
     ('drawalls_asm_46469', 0x46469, 2),
     ('drawalls_asm_46470', 0x46470, 2),
-    ('drawalls_asm_4649b', 0x4649b, 4227),
+    ('drawalls_asm_464a0', 0x464a0, 6),
+    ('drawalls_asm_46532', 0x46532, 2),
+    ('drawalls_asm_46541', 0x46541, 6),
+    ('drawalls_asm_465c9', 0x465c9, 2),
+    ('drawalls_asm_465e2', 0x465e2, 2),
+    ('drawalls_asm_46622', 0x46622, 2),
+    ('drawalls_asm_46640', 0x46640, 2),
+    ('drawalls_asm_46677', 0x46677, 2),
+    ('drawalls_asm_4668a', 0x4668a, 2),
+    ('drawalls_asm_466a6', 0x466a6, 2),
+    ('drawalls_asm_466c6', 0x466c6, 3672),
 )
 DRAWALLS_POINTERS = {
     0x00e: 0x257560, 0x01a: 0x25bde0, 0x02a: 0x2fc3a0, 0x056: 0x223e60,

@@ -237,3 +237,4 @@ check_drawalls_parallax_columns --exe {exe} --output {build}/drawalls_parallax_c
 check_drawalls_parallax_depth --exe {exe} --output {build}/drawalls_parallax_depth-behavior.json | bunchdep bunchang
 check_drawalls_parallax_gap --exe {exe} --output {build}/drawalls_parallax_gap-behavior.json | bunchgap bunchend bunchxyz
 check_drawalls_wall_prefix --exe {exe} --output {build}/drawalls_wall_prefix-behavior.json | bunchwal bunchend
+check_drawalls_wall_solid --exe {exe} --output {build}/drawalls_wall_solid-behavior.json | bunchsol bunchtx bunchend bunchwal

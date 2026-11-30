@@ -2797,6 +2797,47 @@ OBJECT_NAMES.update(dict.fromkeys((
     'drawalls_publish_solid_pick_',
 ), 'bunchwal'))
 OBJECT_NAMES.update(dict.fromkeys((
+    'drawalls_solid_wall_neighbor_guard_',
+    'drawalls_solid_wall_select_tile_',
+    'drawalls_solid_wall_texture_panning_',
+    'drawalls_solid_wall_animate_tile_',
+    'drawalls_solid_wall_load_lighting_',
+    'drawalls_solid_wall_visibility_gate_',
+    'drawalls_solid_wall_visibility_bias_input_',
+    'drawalls_solid_wall_visibility_multiplier_',
+    'drawalls_solid_wall_store_visibility_',
+    'drawalls_solid_wall_palette_',
+    'drawalls_solid_wall_full_scale_',
+    'drawalls_solid_wall_repeat_scale_input_',
+    'drawalls_solid_wall_apply_repeat_scale_',
+    'drawalls_solid_wall_anchor_ceiling_',
+    'drawalls_solid_wall_anchor_floor_',
+    'drawalls_solid_wall_vertical_pan_',
+    'drawalls_solid_wall_vertical_flip_',
+    'drawalls_solid_wall_prep_columns_guard_',
+    'drawalls_solid_wall_prep_columns_',
+    'drawalls_solid_wall_raster_texture_columns_',
+    'drawalls_solid_wall_raster_clip_bounds_',
+    'drawalls_solid_wall_raster_left_edge_',
+    'drawalls_solid_wall_raster_depth_columns_',
+    'drawalls_solid_wall_raster_right_edge_',
+    'drawalls_solid_wall_clip_first_column_',
+    'drawalls_solid_wall_raster_call_',
+    'drawalls_solid_wall_closed_top_',
+    'drawalls_solid_wall_clip_column_open_',
+    'drawalls_solid_wall_clip_close_column_',
+    'drawalls_solid_wall_record_occlusion_',
+), 'bunchsol'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawalls_solid_wall_clip_advance_',
+), 'bunchend'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawalls_solid_wall_texture_height_',
+), 'bunchtx'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'drawalls_solid_wall_clip_limit_',
+), 'bunchwal'))
+OBJECT_NAMES.update(dict.fromkeys((
     'drawalls_clip_search_advance_',
 ), 'bunchend'))
 OBJECT_NAMES.update(dict.fromkeys((
