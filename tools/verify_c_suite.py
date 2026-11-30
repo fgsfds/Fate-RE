@@ -4107,6 +4107,43 @@ OBJECT_NAMES.update(dict.fromkeys((
     'rotated_sprite_tail_58c65_',
 ), 'rotgtail'))
 OBJECT_NAMES.update(dict.fromkeys((
+    'rotated_sprite_vertical_58fb7_',
+    'rotated_sprite_vertical_58fd8_',
+    'rotated_sprite_vertical_590f2_',
+    'rotated_sprite_vertical_590fe_',
+), 'rotdisp'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'rotated_sprite_vertical_58db7_',
+    'rotated_sprite_vertical_58dd2_',
+    'rotated_sprite_vertical_58de6_',
+    'rotated_sprite_vertical_58df8_',
+    'rotated_sprite_vertical_58e10_',
+    'rotated_sprite_vertical_58e28_',
+    'rotated_sprite_vertical_58e3e_',
+    'rotated_sprite_vertical_58e4e_',
+    'rotated_sprite_vertical_58e55_',
+    'rotated_sprite_vertical_58e63_',
+    'rotated_sprite_vertical_58eb2_',
+    'rotated_sprite_vertical_58ec1_',
+    'rotated_sprite_vertical_58ec5_',
+    'rotated_sprite_vertical_58ed8_',
+    'rotated_sprite_vertical_58edf_',
+    'rotated_sprite_vertical_58ef2_',
+    'rotated_sprite_vertical_58f13_',
+    'rotated_sprite_vertical_58f44_',
+    'rotated_sprite_vertical_58f75_',
+    'rotated_sprite_vertical_58ff7_',
+    'rotated_sprite_vertical_59019_',
+    'rotated_sprite_vertical_59035_',
+    'rotated_sprite_vertical_5909c_',
+    'rotated_sprite_vertical_590ac_',
+    'rotated_sprite_vertical_590bc_',
+    'rotated_sprite_vertical_590ca_',
+    'rotated_sprite_vertical_590d8_',
+    'rotated_sprite_vertical_5910e_',
+    'rotated_sprite_vertical_59117_',
+), 'rotvert'))
+OBJECT_NAMES.update(dict.fromkeys((
     'neartag_sprite_scan_high_tag_mode_',
     'neartag_sprite_scan_high_tag_mode_zero_extend_',
 ), 'ntagwall'))
