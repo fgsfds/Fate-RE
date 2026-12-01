@@ -35,11 +35,15 @@ def verified_switch_tables(inventory, filename, obj):
         if any(row['symbol'] == 'setgamemode_display_reset_' for row in routine_rows):
             from bind_setgamemode_display import verified_context_tables
             return verified_context_tables(obj, routine_rows)
-        if any(leaf_public_name(row['symbol']) == 'dispatch_main_menu_' for row in routine_rows):
-            # A checked but unlinked table can normalize marker comparisons.
-            # It stays outside the credited inventory and contributes zero bytes.
-            from bind_main_menu_sections import verified_context_tables
-            return verified_context_tables(obj, routine_rows)
+        from restoration_registry import section_binders
+        registered=section_binders()
+        contexts={leaf_public_name(row['symbol']) for row in routine_rows}
+        selected=contexts.intersection(registered)
+        if selected:
+            if len(selected)!=1 or contexts!=selected:
+                raise ValueError('Mixed selected switch contexts in attribution')
+            from importlib import import_module
+            return import_module(registered[selected.pop()]).verified_context_tables(obj,routine_rows)
         return ()
     segments, public_rows = read_object(obj)
     by_name = {name: (seg, offset) for seg, offset, name in public_rows}

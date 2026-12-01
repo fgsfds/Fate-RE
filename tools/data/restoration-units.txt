@@ -812,3 +812,4 @@ fate/inventory_panel_pickup invpick
 fate/save_slot_preview svprev
 fate/sprite_path_target pathtarg
 fate/sprite_path_motion pathmove
+fate/draw_menu_entries entdraw

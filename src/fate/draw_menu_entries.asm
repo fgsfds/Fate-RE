@@ -1,6 +1,5 @@
 ; Draw menu entries.
 BITS 32
-ORG 0x38aa2
 
 frame_state_cef equ 0xcef
 frame_state_cf3 equ 0xcf3
@@ -31,7 +30,17 @@ frame_state_174608 equ 0x174608
 frame_state_1f310c equ 0x1f310c
 presentation_height equ 0x287e8c
 presentation_width equ 0x287e90
+draw_menu_entries.branch_38ae1 equ 0x38ae1
+draw_menu_entries.branch_38ae8 equ 0x38ae8
+draw_menu_entries.branch_38b4a equ 0x38b4a
+draw_menu_entries.branch_38b59 equ 0x38b59
+draw_menu_entries.branch_38b68 equ 0x38b68
+draw_menu_entries.branch_38b77 equ 0x38b77
+draw_menu_entries.branch_38b86 equ 0x38b86
+draw_menu_entries.branch_38b9e equ 0x38b9e
+draw_menu_entries.branch_38ba3 equ 0x38ba3
 
+section .keep_38ac0 align=1 vstart=0x38aa2
     db 0x8b, 0xc0 ; mov eax, eax using the original alignment encoding
 
 menu_entry_dispatch:
@@ -48,24 +57,8 @@ draw_menu_entries:
     push edi
     push ebp
     sub esp, 0x18
-    push eax
-    push edx
-    mov esi, ebx
-    cmp bx, 0x820
-    jc short .branch_38ae8
-    jna short .branch_38ae1
-    cmp bx, 0x874
-    jc short .branch_38ae8
-    cmp bx, 0x875
-    ja short .branch_38ae8
 
-.branch_38ae1:
-    mov edi, 0x4b
-    jmp short .branch_38aea
-
-.branch_38ae8:
-    xor edi, edi
-
+section .keep_38aea align=1 vstart=0x38aea follows=.keep_38ac0
 .branch_38aea:
     test si, si
     jz short .branch_38b21
@@ -88,78 +81,17 @@ draw_menu_entries:
     shl edx, byte 0x10
     xor eax, eax
     call rotatesprite
-
 .branch_38b21:
     movsx eax, si
     cmp eax, strict dword 0x820
     jnz near .branch_38bd5
     mov edx, [esp + 0x30]
-    mov eax, 0x822
-    cmp edx, frame_state_174010
-    jnz short .branch_38b4a
-    mov eax, 0x823
-    jmp near .branch_38ba3
 
-.branch_38b4a:
-    cmp edx, frame_state_1745d0
-    jnz short .branch_38b59
-    mov eax, 0x82f
-    jmp short .branch_38ba3
-
-.branch_38b59:
-    cmp edx, frame_state_17455c
-    jnz short .branch_38b68
-    mov eax, 0x82e
-    jmp short .branch_38ba3
-
-.branch_38b68:
-    cmp edx, frame_state_17456c
-    jnz short .branch_38b77
-    mov eax, 0x830
-    jmp short .branch_38ba3
-
-.branch_38b77:
-    cmp edx, frame_state_173fe8
-    jnz short .branch_38b86
-    mov eax, 0x832
-    jmp short .branch_38ba3
-
-.branch_38b86:
-    cmp edx, frame_state_1740d0
-    jz short .branch_38b9e
-    cmp edx, frame_state_1745bc
-    jz short .branch_38b9e
-    cmp edx, frame_state_1745b0
-    jnz short .branch_38ba3
-
-.branch_38b9e:
-    mov eax, 0x833
-
-.branch_38ba3:
-    mov edx, [presentation_height]
-    dec edx
-    push edx
-    mov edx, [presentation_width]
-    dec edx
-    push edx
-    push strict byte 0x0
-    push strict byte 0x0
-    push strict dword 0x92
-    push strict byte 0x0
-    mov ebx, 0x10000
-    push strict byte 0x0
-    cwde
-    xor ecx, ecx
-    push eax
-    mov edx, 0x4b0000
-    xor eax, eax
-    call rotatesprite
-
+section .keep_38bd5 align=1 vstart=0x38bd5 follows=.keep_38aea
 .branch_38bd5:
     xor esi, esi
     mov [esp + 0x1c], esi
     jmp short .branch_38c19
-
 .branch_38bdd:
     mov eax, edi
     mov edi, [esp + 0x30]
@@ -176,14 +108,11 @@ draw_menu_entries:
     add eax, eax
     add esi, eax
     jmp short .branch_38c15
-
 .branch_38c0a:
     movsx eax, word [eax + 0x13]
     add esi, [nosplit eax*4 + frame_state_12e00]
-
 .branch_38c15:
     inc dword [esp + 0x1c]
-
 .branch_38c19:
     movsx eax, word [esp]
     mov edi, [esp + 0x1c]
@@ -195,16 +124,13 @@ draw_menu_entries:
     jnz short .branch_38c36
     xor edi, edi
     jmp short .branch_38c99
-
 .branch_38c36:
     mov ebp, [esp + 0x30]
     cmp ebp, frame_state_1745e8
     jnz short .branch_38c49
-
 .branch_38c42:
     mov edi, 0x10
     jmp short .branch_38c99
-
 .branch_38c49:
     cmp ebp, frame_state_174608
     jz short .branch_38c42
@@ -217,14 +143,12 @@ draw_menu_entries:
     shl eax, byte 0x2
     sub eax, edx
     mov edx, 0xc8
-
 .branch_38c74:
     sub edx, eax
     mov eax, edx
     sub eax, edi
     mov edi, eax
     jmp short .branch_38c99
-
 .branch_38c7e:
     cmp ebp, frame_state_1741e0
     jnz short .branch_38c94
@@ -232,16 +156,13 @@ draw_menu_entries:
     mov edx, 0xc8
     add eax, eax
     jmp short .branch_38c74
-
 .branch_38c94:
     mov edi, 0x64
-
 .branch_38c99:
     xor ecx, ecx
     mov [frame_state_12ddc], edi
     mov [esp + 0x1c], ecx
     jmp near .branch_390a4
-
 .branch_38caa:
     mov ebx, 0x8
     mov eax, [esp + 0x4]
@@ -249,7 +170,6 @@ draw_menu_entries:
     cmp eax, edx
     jnz short .branch_38cc3
     mov dword [esp + 0x14], 0xffffffff
-
 .branch_38cc3:
     mov eax, [esp + 0x1c]
     mov ebp, [esp + 0x30]
@@ -261,7 +181,6 @@ draw_menu_entries:
     cmp word [eax + 0x13], 0x0
     jz short .branch_38ce6
     mov [eax + 0x11], di
-
 .branch_38ce6:
     mov eax, [esp + 0x1c]
     mov edx, [esp + 0x30]
@@ -296,7 +215,6 @@ draw_menu_entries:
     shl edx, byte 0x10
     mov eax, 0xa40000
     call rotatesprite
-
 .branch_38d4b:
     mov eax, [esp + 0x1c]
     mov edx, [esp + 0x30]
@@ -309,7 +227,6 @@ draw_menu_entries:
     ja short .branch_38d76
     and edx, strict dword 0xffff
     jmp dword near [cs:edx*4 + menu_entry_dispatch - 0x10000]
-
 .branch_38d76:
 .entry_case_38d76:
     mov eax, [esp + 0x1c]
@@ -329,7 +246,6 @@ draw_menu_entries:
     movsx eax, word [eax + 0xf]
     call draw_menu_text
     jmp near .branch_390a0
-
 .branch_38dae:
     mov eax, ebp
     call strlen
@@ -357,7 +273,6 @@ draw_menu_entries:
     sar eax, byte 0x3
     sub edi, eax
     jmp near .branch_390a0
-
 .branch_38e07:
     mov eax, [esp + 0x10]
     mov eax, [eax]
@@ -398,7 +313,6 @@ draw_menu_entries:
     add esi, 0x20
     mov [eax + 0xf], si
     mov eax, [esp + 0x18]
-
 .branch_38e8d:
     mov eax, [eax]
     mov ebx, [esp + 0x14]
@@ -471,7 +385,6 @@ draw_menu_entries:
     idiv ebx
     imul eax, [ebp + 0x7]
     add esi, eax
-
 .branch_38f6b:
     mov eax, [presentation_height]
     dec eax
@@ -534,10 +447,8 @@ draw_menu_entries:
     jz short .branch_39033
     mov ebp, frame_state_cef
     jmp short .branch_39038
-
 .branch_39033:
     mov ebp, frame_state_cf3
-
 .branch_39038:
     mov eax, [esp + 0x1c]
     mov edx, [esp + 0x30]
@@ -565,15 +476,12 @@ draw_menu_entries:
     mov eax, esi
     call draw_menu_text
     mov eax, [esp + 0x8]
-
 .branch_39093:
     mov eax, [eax]
     movsx eax, word [eax + 0x13]
     add edi, [nosplit eax*4 + frame_state_12e00]
-
 .branch_390a0:
     inc dword [esp + 0x1c]
-
 .branch_390a4:
     movsx eax, word [esp]
     mov edx, [esp + 0x1c]

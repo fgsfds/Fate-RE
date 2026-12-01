@@ -322,7 +322,9 @@ the broad suite for tooling or configuration changes.
   aliases are expanded by `tools/restoration_build.py`.
 - `tools/data/restoration-fixtures.txt`: fixture arguments and explicit affected
   object lists, shared by targeted and full validation.
-- `tools/restoration_registry.py`: switch binders shared by verification/linking.
+- `tools/restoration_registry.py`: `switch_groups()` registers placed whole
+  groups; `section_binders()` registers selected regions whose private table
+  stays unlinked. The latter route is shared by verification/linking and attribution.
 - Existing verifiers: independent expected ABI, placement, branch, and relocation
   evidence. Do not generate expected bytes from candidate objects.
 

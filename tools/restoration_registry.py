@@ -87,3 +87,8 @@ def switch_groups():
         parts[-1] = (parts[-1][0], module.SIZE, *parts[-1][2:])
         rows[name + '.obj'] = (module.bind, module.BASE, module.SIZE, parts, counts)
     return rows
+
+def section_binders():
+    """One route for selected switch contexts in linking and attribution."""
+    return {'dispatch_main_menu_':'bind_main_menu_sections',
+            'draw_menu_entries_':'bind_menu_entries_sections'}

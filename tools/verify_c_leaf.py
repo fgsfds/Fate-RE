@@ -3944,16 +3944,17 @@ def bind_leaf_details(blob, symbol, values, *, address=None, functions=None,
     if symbol == 'setgamemode_display_reset_':
         from bind_setgamemode_display import bind_display_reset
         return bind_display_reset(blob, address)
-    if public_name == 'dispatch_main_menu_' and symbol in LEAF_CODE_SLICES:
-        from bind_main_menu_sections import bind_section, DATA as menu_data, FUNCTIONS as menu_functions
-        # This shared-frame binder supports the fixed production placement.
-        # Loaded/alternate execution uses the explicit full-group fixture.
-        if (any(name in values and values[name] != target for name, target in menu_data.items())
+    from restoration_registry import section_binders
+    section_module = section_binders().get(public_name)
+    if section_module and symbol in LEAF_CODE_SLICES:
+        from importlib import import_module
+        module = import_module(section_module)
+        if (any(name in values and values[name] != target for name,target in module.DATA.items())
                 or any(name in (functions or {}) and functions[name] != target
-                       for name, target in menu_functions.items())
-                or set(menu_data).intersection(absolute_code or {})):
-            raise ValueError('Main-menu sections require fixed bindings; use the full-group fixture')
-        return bind_section(blob, symbol, address=address, code_bindings=code_bindings)
+                       for name,target in module.FUNCTIONS.items())
+                or set(module.DATA).intersection(absolute_code or {})):
+            raise ValueError('Switch sections require fixed bindings; use the full-group fixture')
+        return module.bind_section(blob,symbol,address=address,code_bindings=code_bindings)
     found = [(seg, off) for seg, off, name in publics if name == public_name]
     if len(found) != 1:
         raise ValueError('Expected exactly one leaf public symbol')
@@ -31315,6 +31316,16 @@ LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
     'movement_avoidance_x_',
     'movement_avoidance_y_',
 ), path_movement_records))
+
+
+LEAVES.update({
+    'menu_entries_heading_': (0x5e0c6,36),
+    'menu_entries_title_': (0x5e133,162),
+})
+LEAF_CODE_SLICES.update({
+    'menu_entries_heading_': ('draw_menu_entries_',6,42,1356),
+    'menu_entries_title_': ('draw_menu_entries_',121,283,1356),
+})
 
 
 if __name__ == '__main__':

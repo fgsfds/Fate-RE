@@ -3832,14 +3832,9 @@ ROUTINES = [
        {site-address: target for site,target in SAVE_PREVIEW_POINTERS.items() if address <= site < address+size})
       for name,address,size in SAVE_PREVIEW_PARTS),
     ('run_menu_loop_entry', 'fate/run_menu_loop.asm', 'run_menu_loop.bin', 0x3963b, 17, {}),
-    ('draw_menu_entries', 'fate/draw_menu_entries.asm', 'draw_menu_entries.bin', 0x38ac0, 1532,
-     {48: 0x307e8c, 55: 0x307e90, 122: 0x1f4010, 140: 0x1f45d0, 155: 0x1f455c, 170: 0x1f456c, 185: 0x1f3fe8,
-      200: 0x1f40d0, 208: 0x1f45bc, 216: 0x1f45b0, 229: 0x307e8c, 237: 0x307e90, 320: 0x92e00, 337: 0x92e00,
-      380: 0x1f45e8, 395: 0x1f4608, 403: 0x92e04, 412: 0x1f4580, 420: 0x92e04, 448: 0x1f41e0, 455: 0x92e04, 477:
-      0x92ddc, 568: 0x9314e, 592: 0x92de4, 600: 0x307e8c, 607: 0x307e90, 690: 0x38aa4, 769: 0x92df4, 802:
-      0x1f4028, 821: 0x92e0c, 852: 0x92e0c, 897: 0x92df4, 958: 0x92df4, 1027: 0x92df4, 1083: 0x92e00, 1090:
-      0x27310c, 1104: 0x307e8c, 1111: 0x307e90, 1172: 0x27310c, 1196: 0x307e8c, 1203: 0x307e90, 1289: 0x92df4,
-      1303: 0x92df4, 1339: 0x92df4, 1389: 0x80cef, 1396: 0x80cf3, 1433: 0x92df4, 1471: 0x92df4, 1500: 0x92e00}),
+    ('menu_entries_entry', 'fate/draw_menu_entries.asm', 'draw_menu_entries.bin', 232128, 6, {}),
+    ('menu_entries_heading_call', 'fate/draw_menu_entries.asm', 'draw_menu_entries.bin', 232170, 73, {6: 3178124, 13: 3178128}),
+    ('menu_entries_rows', 'fate/draw_menu_entries.asm', 'draw_menu_entries.bin', 232405, 1255, {43: 601600, 60: 601600, 103: 2049512, 118: 2049544, 126: 601604, 135: 2049408, 143: 601604, 171: 2048480, 178: 601604, 200: 601564, 291: 602446, 315: 601572, 323: 3178124, 330: 3178128, 413: 232100, 492: 601588, 525: 2048040, 544: 601612, 575: 601612, 620: 601588, 681: 601588, 750: 601588, 806: 601600, 813: 2568460, 827: 3178124, 834: 3178128, 895: 2568460, 919: 3178124, 926: 3178128, 1012: 601588, 1026: 601588, 1062: 601588, 1112: 527599, 1119: 527603, 1156: 601588, 1194: 601588, 1223: 601600}),
     ('apply_video_mode', 'fate/apply_video_mode.asm', 'apply_video_mode.bin', 0x37136, 898,
      {26: 0x92d70, 33: 0x92d74, 45: 0x92d78, 93: 0x80a89, 110: 0x80a91, 127: 0x80aba, 161: 0x92d30, 167:
       0x80ae8, 225: 0x80af6, 242: 0x80b13, 259: 0x80af6, 275: 0x80b30, 468: 0x92d70, 475: 0x92d70, 491: 0x92d70,
@@ -5359,9 +5354,11 @@ GROUP_SLICES = {
     'main_menu_alignment': (0, 33),
     'main_menu_dispatch': (1, 33),
     'settings_dispatch_alignment': (0, 2),
-    'menu_entry_alignment': (0, 1562),
-    'menu_entry_dispatch': (2, 1562),
-    'draw_menu_entries': (30, 1562),
+    'menu_entry_alignment': (0, 1364),
+    'menu_entry_dispatch': (2, 1364),
+    'menu_entries_entry': (30, 1364),
+    'menu_entries_heading_call': (36, 1364),
+    'menu_entries_rows': (109, 1364),
     'apply_video_mode_alignment': (0, 972),
     'apply_video_mode': (74, 972),
     'video_mode_dispatch': (2, 972),
@@ -5866,9 +5863,9 @@ DATA_POINTER_SITES = {
     'main_menu_resume_jump': (),
     **{name: tuple(site-address for site in SAVE_PREVIEW_POINTERS if address <= site < address+size)
        for name,address,size in SAVE_PREVIEW_PARTS},
-    'draw_menu_entries': (48, 55, 122, 140, 155, 170, 185, 200, 208, 216, 229, 237, 320, 337, 380, 395, 403,
-     412, 420, 448, 455, 477, 568, 592, 600, 607, 769, 802, 821, 852, 897, 958, 1027, 1083, 1090, 1104, 1111,
-     1172, 1196, 1203, 1289, 1303, 1339, 1389, 1396, 1433, 1471, 1500,),
+    'menu_entries_entry': (),
+    'menu_entries_heading_call': (6, 13),
+    'menu_entries_rows': (43, 60, 103, 118, 126, 135, 143, 171, 178, 200, 291, 315, 323, 330, 492, 525, 544, 575, 620, 681, 750, 806, 813, 827, 834, 895, 919, 926, 1012, 1026, 1062, 1112, 1119, 1156, 1194, 1223),
     'apply_video_mode': (26, 33, 45, 93, 110, 127, 161, 167, 225, 242, 259, 275, 468, 475, 491, 503, 511, 518,
      532, 537, 561, 569, 577, 585, 593, 599, 611, 619, 627, 635, 643, 661, 667, 692, 699, 713, 729, 737, 751,
      756, 785, 791, 804, 829, 837, 849,),
