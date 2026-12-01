@@ -980,10 +980,16 @@ Watcom 10.5 with `/4r /s /or /bt=dos` rejects `__int64`. An unsigned pair adds t
 Watcom 10.5 `/4r /s /or /bt=dos` produces a 1,350-byte whole C routine
 versus 1,532 original bytes. The first mismatch at `0x38ac5` reserves 12
 local bytes instead of 24; the row-pointer load at `0x38b2f` uses ESP+0x24
-instead of ESP+0x30. Keep both operations in assembly. The complete candidate
-passes 34 behavioral cases; 270 bytes across three selected regions are exact.
-Preserve `work/menu-entries-next/enthead.c` and its full context/OMF proof.
-Next model the original row temporaries as a nonvolatile C struct with fields
-for the two row-slot pointers, shade and index, retaining the real padding
-and all accepted placements. Compare the height prepass before widening to
-the drawing cases.
+instead of ESP+0x30. Keep both in assembly and preserve all 270 accepted bytes.
+The nonvolatile six-word struct trial instead reserves 36 bytes, adds three
+spills and moves the row array to EBP, losing the accepted heading layout.
+Do not repeat that aggregate-frame probe. Both candidates pass the 34-case
+behavioral oracle, which does not qualify their unmatched bytes.
+
+Keep `enthead.c` as the production-context reference. The negative packet
+`work/menu-entries-next/FRAME-TRIAL.md` records two isolated row-Y arithmetic
+leads at `[0x38c62,0x38c7c)` and `[0x38c7e,0x38c92)`, totaling 46 bytes
+and three DATA sites. Next probe ordinary C helpers with the actual EBP row
+pointer and EDI quarter-height inputs. Preserve the interior shared entry
+at `0x38c74` and fallback continuation at `0x38c94`; do not substitute the
+failed whole struct context.
