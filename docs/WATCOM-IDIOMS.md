@@ -91,7 +91,7 @@ those expectations. Volatile OMF comments, including timestamps, are not compare
 
 - In [`dispatch_actor_update`](../src/fate/actor_dispatch.c), distinct entry-index and profile-index lifetimes prevent shared scaled-address spills. The explicit actor stage in the flags comma expression controls Watcom-only argument order; verify exact code, LE sites, and fixtures.
 
-- `update_menu_selection` matches ordinary C under `/4r /s /or /bt=dos`; check the routine’s historical scheduling flags before introducing register helpers. The actor dispatcher’s no-`/or` build is a distinct compiler context.
+- `update_menu_selection` matches ordinary C under `/4r /s /or /bt=dos`; check the routineâ€™s historical scheduling flags before introducing register helpers. The actor dispatcherâ€™s no-`/or` build is a distinct compiler context.
 
 - In [`getangle`](../src/engine/getangle.c), the call clobbers EAX and EDX.
 - [`play_sound`](../src/fate/play_sound.asm) clobbers at least EBX and EDX; a conservative caller contract is EAX/EBX/ECX/EDX.
@@ -195,7 +195,7 @@ A length-scaling phase can return its result in EAX, then a separate clock phase
 Keep the retained 32-byte table and alignment in place; a checked compiler table is excluded and earns zero restoration credit. The selected C prefix emits a real outgoing PUSH; the following draw_menu_text call consumes that argument through its RET 4. Guard the private call/read suffix and verify exact fixup names and addends even though those successor instructions stay unlinked. Keep the shared-frame continuation as a tail transfer. The generic loaded-binding limitation applies to the switched main-menu binder; use `check_main_menu` to validate the integrated object and behavior.
 
 The menu entry is covered by four instruction-aligned C phases spanning source
-bytes 0–41 exactly once. An independent swap of the register-zero and tick-load
+bytes 0â€“41 exactly once. An independent swap of the register-zero and tick-load
 operations is proven to preserve clock-read order, flags, all six saves, and the
 shared frame. The shared guard is emitted once and linked at two disjoint original
 addresses; account for 13 linked image bytes and zero new unique compiler bytes.
@@ -311,6 +311,10 @@ RET. `src/fate/encounter_width.c` guards that complete four-byte context. Its
 fixture poisons the input upper word and checks signed results and preserved
 registers. A zero-extension control produces the same clipped byte but the
 wrong terminal EBX, so DATA-only replay would miss that ABI error.
+
+A full-register expression that preserves the upper word can force a low-word
+write. In the 2D map marker, `edx((from_edx() & 0xffff0000UL) | 0x3ce)` emits
+`MOV DX,0x3CE` under the pinned Watcom 10.5 flags.
 
 ### State-machine tables and DATA views
 

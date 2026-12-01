@@ -202,195 +202,80 @@ section .draw_2d_map_55535 align=1 vstart=0x55535 follows=.draw_2d_map_5552c
 
 section .draw_2d_map_55546 align=1 vstart=0x55546 follows=.draw_2d_map_55535
     jg near .branch_5580d
-    mov cl, 0x2
-    mov dl, [save_state_287e74]
+
+section .draw_2d_map_55554 align=1 vstart=0x55554 follows=.draw_2d_map_55546
     and dl, cl
-    movsx ebx, word [frame_state_289142]
-    shl dl, cl
+
+section .draw_2d_map_5555f align=1 vstart=0x5555f follows=.draw_2d_map_55554
     mov [esp + 0x4c], cl
     add dl, cl
-    mov ecx, [esp + 0x24]
-    cmp ebx, ecx
+
+section .draw_2d_map_5556b align=1 vstart=0x5556b follows=.draw_2d_map_5555f
     jz short .branch_5559c
-    cmp word [frame_state_28913a], 0x0
+
+section .draw_2d_map_55575 align=1 vstart=0x55575 follows=.draw_2d_map_5556b
     jng short .branch_555a0
     cmp eax, eax
     jnz short .branch_555a0
-    mov eax, ecx
-    sar eax, byte 0x3
-    xor ebx, ebx
-    mov bl, [eax + show_2d_walls]
-    mov eax, ecx
-    and eax, 0x7
-    mov al, [eax + pow2char]
-    and eax, strict dword 0xff
-    test ebx, eax
+
+section .draw_2d_map_5559a align=1 vstart=0x5559a follows=.draw_2d_map_55575
     jz short .branch_555a0
-    mov [esp + 0x4c], dl
-    mov eax, [esp + 0x2c]
-    add eax, strict dword 0xc8
-    mov ebx, [esp + 0x28]
+
+section .draw_2d_map_555ad align=1 vstart=0x555ad follows=.draw_2d_map_5559a
     lea eax, [eax + eax*4]
-    add ebx, strict dword 0x140
-    shl eax, byte 0x7
-    mov edi, [pageoffset]
-    add ebx, eax
-    xor eax, eax
-    add ebx, edi
-    mov al, [esp + 0x4c]
-    lea edi, [ebx-0x502]
-    mov dx, 0x3ce
+
+section .draw_2d_map_555d3 align=1 vstart=0x555d3 follows=.draw_2d_map_555ad
     shl ax, byte 0x8
-    out dx, ax
-    mov ecx, edi
-    mov eax, 0x8008
-    mov dx, 0x3ce
+
+section .draw_2d_map_555e4 align=1 vstart=0x555e4 follows=.draw_2d_map_555d3
     ror ah, cl
-    shr edi, byte 0x3
-    out dx, ax
-    mov cl, [edi + 0xa0000]
-    mov [edi + 0xa0000], al
-    lea edi, [ebx-0x501]
-    mov ecx, edi
-    mov eax, 0x8008
-    mov dx, 0x3ce
+
+section .draw_2d_map_55608 align=1 vstart=0x55608 follows=.draw_2d_map_555e4
     ror ah, cl
-    shr edi, byte 0x3
-    out dx, ax
-    mov cl, [edi + 0xa0000]
-    mov [edi + 0xa0000], al
-    lea edi, [ebx-0x500]
-    mov ecx, edi
-    mov eax, 0x8008
-    mov dx, 0x3ce
+
+section .draw_2d_map_5562c align=1 vstart=0x5562c follows=.draw_2d_map_55608
     ror ah, cl
-    shr edi, byte 0x3
-    out dx, ax
-    mov cl, [edi + 0xa0000]
-    mov [edi + 0xa0000], al
-    lea edi, [ebx-0x4ff]
-    mov ecx, edi
-    mov eax, 0x8008
-    mov dx, 0x3ce
+
+section .draw_2d_map_55650 align=1 vstart=0x55650 follows=.draw_2d_map_5562c
     ror ah, cl
-    shr edi, byte 0x3
-    out dx, ax
-    mov cl, [edi + 0xa0000]
-    mov [edi + 0xa0000], al
-    lea edi, [ebx-0x4fe]
-    mov ecx, edi
-    mov eax, 0x8008
-    mov dx, 0x3ce
+
+section .draw_2d_map_55674 align=1 vstart=0x55674 follows=.draw_2d_map_55650
     ror ah, cl
-    shr edi, byte 0x3
-    out dx, ax
-    mov cl, [edi + 0xa0000]
-    mov [edi + 0xa0000], al
-    lea edi, [ebx + 0x4fe]
-    mov ecx, edi
-    mov eax, 0x8008
-    mov dx, 0x3ce
+
+section .draw_2d_map_55698 align=1 vstart=0x55698 follows=.draw_2d_map_55674
     ror ah, cl
-    shr edi, byte 0x3
-    out dx, ax
-    mov cl, [edi + 0xa0000]
-    mov [edi + 0xa0000], al
-    lea edi, [ebx + 0x4ff]
-    mov ecx, edi
-    mov eax, 0x8008
-    mov dx, 0x3ce
+
+section .draw_2d_map_556bc align=1 vstart=0x556bc follows=.draw_2d_map_55698
     ror ah, cl
-    shr edi, byte 0x3
-    out dx, ax
-    mov cl, [edi + 0xa0000]
-    mov [edi + 0xa0000], al
-    lea edi, [ebx + 0x500]
-    mov ecx, edi
-    mov eax, 0x8008
-    mov dx, 0x3ce
+
+section .draw_2d_map_556e0 align=1 vstart=0x556e0 follows=.draw_2d_map_556bc
     ror ah, cl
-    shr edi, byte 0x3
-    out dx, ax
-    mov cl, [edi + 0xa0000]
-    mov [edi + 0xa0000], al
-    lea edi, [ebx + 0x501]
-    mov ecx, edi
-    mov eax, 0x8008
-    mov dx, 0x3ce
+
+section .draw_2d_map_55704 align=1 vstart=0x55704 follows=.draw_2d_map_556e0
     ror ah, cl
-    shr edi, byte 0x3
-    out dx, ax
-    mov cl, [edi + 0xa0000]
-    mov [edi + 0xa0000], al
-    lea edi, [ebx + 0x502]
-    mov ecx, edi
-    mov eax, 0x8008
-    mov dx, 0x3ce
+
+section .draw_2d_map_55728 align=1 vstart=0x55728 follows=.draw_2d_map_55704
     ror ah, cl
-    shr edi, byte 0x3
-    out dx, ax
-    mov cl, [edi + 0xa0000]
-    mov [edi + 0xa0000], al
-    lea edi, [ebx-0x282]
-    mov ecx, edi
-    mov eax, 0x8008
-    mov dx, 0x3ce
+
+section .draw_2d_map_5574c align=1 vstart=0x5574c follows=.draw_2d_map_55728
     ror ah, cl
-    shr edi, byte 0x3
-    out dx, ax
-    mov cl, [edi + 0xa0000]
-    mov [edi + 0xa0000], al
-    lea edi, [ebx-0x2]
-    mov ecx, edi
-    mov eax, 0x8008
-    mov dx, 0x3ce
+
+section .draw_2d_map_5576d align=1 vstart=0x5576d follows=.draw_2d_map_5574c
     ror ah, cl
-    shr edi, byte 0x3
-    out dx, ax
-    mov cl, [edi + 0xa0000]
-    mov [edi + 0xa0000], al
-    lea edi, [ebx + 0x27e]
-    mov ecx, edi
-    mov eax, 0x8008
-    mov dx, 0x3ce
+
+section .draw_2d_map_55791 align=1 vstart=0x55791 follows=.draw_2d_map_5576d
     ror ah, cl
-    shr edi, byte 0x3
-    out dx, ax
-    mov cl, [edi + 0xa0000]
-    mov [edi + 0xa0000], al
-    lea edi, [ebx-0x27e]
-    mov ecx, edi
-    mov eax, 0x8008
-    mov dx, 0x3ce
+
+section .draw_2d_map_557b5 align=1 vstart=0x557b5 follows=.draw_2d_map_55791
     ror ah, cl
-    shr edi, byte 0x3
-    out dx, ax
-    mov cl, [edi + 0xa0000]
-    mov [edi + 0xa0000], al
-    lea edi, [ebx + 0x2]
-    mov ecx, edi
-    mov eax, 0x8008
-    mov dx, 0x3ce
+
+section .draw_2d_map_557d6 align=1 vstart=0x557d6 follows=.draw_2d_map_557b5
     ror ah, cl
-    shr edi, byte 0x3
-    out dx, ax
-    mov cl, [edi + 0xa0000]
-    mov [edi + 0xa0000], al
-    lea edi, [ebx + 0x282]
-    mov ecx, edi
-    mov eax, 0x8008
-    mov dx, 0x3ce
+
+section .draw_2d_map_557fa align=1 vstart=0x557fa follows=.draw_2d_map_557d6
     ror ah, cl
-    shr edi, byte 0x3
-    out dx, ax
-    mov cl, [edi + 0xa0000]
-    mov [edi + 0xa0000], al
-    mov ebp, [esp + 0x24]
-    dec ebp
-    sub esi, 0x20
-    mov [esp + 0x24], ebp
-    mov ebx, [esp + 0x24]
-    test ebx, ebx
+
+section .draw_2d_map_5581f align=1 vstart=0x5581f follows=.draw_2d_map_557fa
     jnl near .branch_55291
     mov ecx, [esp]
     call faketimerhandler
