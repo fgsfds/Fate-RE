@@ -783,3 +783,4 @@ engine/grouscan_startup grastini
 engine/grouscan_float_depth gfloat
 fate/map_overlay_sector maptotal
 fate/map_overlay_portals mapframe
+fate/map_overlay_floors mapfloor

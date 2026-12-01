@@ -5414,6 +5414,17 @@ OBJECT_NAMES.update(dict.fromkeys((
     'map_overlay_portal_32921_',
     'map_overlay_portal_329e9_',
 ), 'mapframe'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'map_overlay_floor_32944_',
+    'map_overlay_floor_32960_',
+    'map_overlay_floor_3297c_',
+    'map_overlay_floor_32995_',
+    'map_overlay_floor_329a7_',
+    'map_overlay_floor_329bb_',
+    'map_overlay_floor_329bd_',
+    'map_overlay_floor_329c0_',
+    'map_overlay_floor_329d7_',
+), 'mapfloor'))
 OBJECT_NAMES.update({
     'clippoly_stitch_5b439_': 'clipjnl',
     'clippoly_stitch_5b440_': 'clipjnl',

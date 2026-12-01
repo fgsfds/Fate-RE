@@ -28206,6 +28206,74 @@ LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
 ), map_overlay_portal_records))
 
 
+DATA_OFFSETS.update({
+    '_map_floor_tile': 0x27c3b8,
+    '_map_floor_shade': 0x27c3bc,
+})
+LEAVES.update({
+    'map_overlay_floor_32944_': (0x57f44, 26),
+    'map_overlay_floor_32960_': (0x57f60, 26),
+    'map_overlay_floor_3297c_': (0x57f7c, 23),
+    'map_overlay_floor_32995_': (0x57f95, 12),
+    'map_overlay_floor_329a7_': (0x57fa7, 20),
+    'map_overlay_floor_329bb_': (0x57fbb, 2),
+    'map_overlay_floor_329bd_': (0x57fbd, 3),
+    'map_overlay_floor_329c0_': (0x57fc0, 17),
+    'map_overlay_floor_329d7_': (0x57fd7, 12),
+})
+LEAF_CODE_SLICES.update({
+    'map_overlay_floor_32944_': ('overlay_current_sector_is_flat_', 0, 26, 37),
+    'map_overlay_floor_32960_': ('overlay_paired_sector_is_flat_', 0, 26, 35),
+    'map_overlay_floor_3297c_': ('overlay_flat_portal_flags_', 0, 23, 28),
+    'map_overlay_floor_32995_': ('overlay_portal_floor_levels_equal_', 0, 12, 14),
+    'map_overlay_floor_329a7_': ('overlay_portal_floor_tiles_equal_', 0, 20, 47),
+    'map_overlay_floor_329bb_': ('overlay_portal_floor_tiles_equal_', 23, 25, 47),
+    'map_overlay_floor_329bd_': ('overlay_portal_floor_tiles_equal_', 20, 23, 47),
+    'map_overlay_floor_329c0_': ('overlay_portal_floor_tiles_equal_', 25, 42, 47),
+    'map_overlay_floor_329d7_': ('overlay_portal_floor_shades_equal_', 0, 12, 14),
+})
+LEAF_CONTEXT_SHA256.update({
+    'overlay_current_sector_is_flat_': '41a775217cb7f4bab7f9a8d5e9fe8a29e6ca02fa7c023702d03cc4029c2455c0',
+    'overlay_paired_sector_is_flat_': '7b12809336f0ef9b423b0f9e7c07d7294b4db6b03e19327201637fbc60881795',
+    'overlay_flat_portal_flags_': '30c635e27669f3bc6b1e229eb4e0f3c02d268d7399a702042d30e7e453b6dc1d',
+    'overlay_portal_floor_levels_equal_': 'a992af2076e06955e37636d7f43323cd212e2a26bfd9eecc30a01291dd8b612c',
+    'overlay_portal_floor_tiles_equal_': '28d7a73642d48d3857afb27ccf5aeaa2bae9e50e2416b122a649a3bfd93a230e',
+    'overlay_portal_floor_shades_equal_': '8fd70ca48890e20acc953afa170a19d5ba3577d1159dcbe6b3b9414f56ba498a',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'overlay_current_sector_is_flat_': {16: ('_overlay_floor_z', False, 0), 22: ('_overlay_ceil_z', False, 0)},
+    'overlay_paired_sector_is_flat_': {16: ('_overlay_floor_z', False, 0), 22: ('_overlay_ceil_z', False, 0)},
+    'overlay_flat_portal_flags_': {14: ('_paired_wall_flags', False, 0)},
+    'overlay_portal_floor_levels_equal_': {2: ('_overlay_floor_z', False, 0), 8: ('_overlay_floor_z', False, 0)},
+    'overlay_portal_floor_tiles_equal_': {31: ('_map_floor_tile', False, 0), 38: ('_map_floor_tile', False, 0)},
+    'overlay_portal_floor_shades_equal_': {2: ('_map_floor_shade', False, 0), 8: ('_map_floor_shade', False, 0)},
+})
+map_overlay_floor_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 16, 4, 9, False, [1, 2], [2, 1], 0, '_overlay_floor_z'],
+        [1, 22, 4, 9, False, [1, 2], [2, 2], 0, '_overlay_ceil_z'],
+        [1, 53, 4, 9, False, [1, 2], [2, 1], 0, '_overlay_floor_z'],
+        [1, 59, 4, 9, False, [1, 2], [2, 2], 0, '_overlay_ceil_z'],
+        [1, 86, 4, 9, False, [1, 2], [2, 3], 0, '_paired_wall_flags'],
+        [1, 102, 4, 9, False, [1, 2], [2, 1], 0, '_overlay_floor_z'],
+        [1, 108, 4, 9, False, [1, 2], [2, 1], 0, '_overlay_floor_z'],
+        [1, 145, 4, 9, False, [1, 2], [2, 4], 0, '_map_floor_tile'],
+        [1, 152, 4, 9, False, [1, 2], [2, 4], 0, '_map_floor_tile'],
+        [1, 163, 4, 9, False, [1, 2], [2, 5], 0, '_map_floor_shade'],
+        [1, 169, 4, 9, False, [1, 2], [2, 5], 0, '_map_floor_shade'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'overlay_current_sector_is_flat_',
+    'overlay_paired_sector_is_flat_',
+    'overlay_flat_portal_flags_',
+    'overlay_portal_floor_levels_equal_',
+    'overlay_portal_floor_tiles_equal_',
+    'overlay_portal_floor_shades_equal_',
+), map_overlay_floor_records))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

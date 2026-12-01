@@ -111,53 +111,30 @@ section .keep_32903 align=1 vstart=0x32903 follows=.keep_328f7
 section .keep_3291b align=1 vstart=0x3291b follows=.keep_32903
     jz near .branch_32b33
 
+.branch_329a7 equ 0x329a7
+
 section .keep_3293e align=1 vstart=0x3293e follows=.keep_3291b
     jnz near .branch_329f1
-    mov edx, [esp + 0x74]
-    mov ecx, edx
-    shl ecx, byte 0x2
-    add ecx, edx
-    shl ecx, byte 0x3
-    mov eax, [ecx + floor_base]
-    cmp eax, [ecx + ceil_base]
+
+section .keep_3295e align=1 vstart=0x3295e follows=.keep_3293e
     jz short .branch_329a7
-    movsx edx, word [ebp + 0xc]
-    mov eax, edx
-    shl eax, byte 0x2
-    add eax, edx
-    shl eax, byte 0x3
-    mov edx, [eax + floor_base]
-    cmp edx, [eax + ceil_base]
+
+section .keep_3297a align=1 vstart=0x3297a follows=.keep_3295e
     jz short .branch_329a7
-    movsx edx, word [ebp + 0xa]
-    shl edx, byte 0x5
-    movsx ebx, word [ebp + 0xe]
-    movsx edx, word [edx + engine_2310ae]
-    or edx, ebx
-    test dl, 0x30
+
+section .keep_32993 align=1 vstart=0x32993 follows=.keep_3297a
     jnz short .branch_329a7
-    mov edx, [ecx + floor_base]
-    cmp edx, [eax + floor_base]
+
+section .keep_329a1 align=1 vstart=0x329a1 follows=.keep_32993
     jz near .branch_32b33
-.branch_329a7:
-    movsx edx, word [ebp + 0xc]
-    mov ebx, edx
-    shl ebx, byte 0x2
-    add ebx, edx
-    mov edx, [esp + 0x74]
-    mov eax, edx
-    shl eax, byte 0x2
-    add eax, edx
-    shl ebx, byte 0x3
-    shl eax, byte 0x3
-    mov cx, [ebx + sector_floor_tile]
-    cmp cx, [eax + sector_floor_tile]
-    jnz near .branch_32b33
-    mov al, [eax + engine_27c3bc]
-    cmp al, [ebx + engine_27c3bc]
+
+section .keep_329d1 align=1 vstart=0x329d1 follows=.keep_329a1
     jnz near .branch_32b33
 
-section .keep_329f1 align=1 vstart=0x329f1 follows=.keep_3293e
+section .keep_329e3 align=1 vstart=0x329e3 follows=.keep_329d1
+    jnz near .branch_32b33
+
+section .keep_329f1 align=1 vstart=0x329f1 follows=.keep_329e3
 .branch_329f1:
     mov esi, [esp + 0xc]
     mov edi, [esp + 0x8]
