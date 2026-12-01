@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 2499,
-  "unique_code_bytes": 163446,
-  "le_pointers": 8647,
+  "routines": 2506,
+  "unique_code_bytes": 163188,
+  "le_pointers": 8635,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -7177,13 +7177,97 @@
       "symbol": "fillpolygon_asm_5c36f",
       "source": "src/engine/fillpolygon.asm",
       "binary": "fillpolygon.bin",
-      "sha256": "1060a8bb46e3c23b01529ba4cf3546b98e03bbb30344747b9986ba5ff08b1ecd",
-      "bytes": 1074,
+      "sha256": "6ad66080b1a597493ef91685c8e9d81af47fdf67e0da4dafab80fb069bee78d6",
+      "bytes": 6,
       "raw_offset": "0x8196f",
       "loaded_address": "0x5c36f",
       "public_entry": "0x5c36f",
       "binary_offset": 112,
-      "le_pointers": 40
+      "le_pointers": 0
+    },
+    {
+      "symbol": "fillpolygon_asm_5c37c",
+      "source": "src/engine/fillpolygon.asm",
+      "binary": "fillpolygon.bin",
+      "sha256": "7a8e86dd28651c338f3f07ee5aed440d74fe45069c9d012d8d1b9871eafd9490",
+      "bytes": 6,
+      "raw_offset": "0x8197c",
+      "loaded_address": "0x5c37c",
+      "public_entry": "0x5c37c",
+      "binary_offset": 118,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "fillpolygon_asm_5c3ac",
+      "source": "src/engine/fillpolygon.asm",
+      "binary": "fillpolygon.bin",
+      "sha256": "34c831878307eb8fca938ba7d9956525dd0e4a488ca0f8b9a7437a22642730ea",
+      "bytes": 2,
+      "raw_offset": "0x819ac",
+      "loaded_address": "0x5c3ac",
+      "public_entry": "0x5c3ac",
+      "binary_offset": 124,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "fillpolygon_asm_5c3d3",
+      "source": "src/engine/fillpolygon.asm",
+      "binary": "fillpolygon.bin",
+      "sha256": "cda82c1a05eb809bda87a9ee5935fb8121fdadb2088fa26bfa2f05f562f3f4b4",
+      "bytes": 2,
+      "raw_offset": "0x819d3",
+      "loaded_address": "0x5c3d3",
+      "public_entry": "0x5c3d3",
+      "binary_offset": 126,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "fillpolygon_asm_5c3f5",
+      "source": "src/engine/fillpolygon.asm",
+      "binary": "fillpolygon.bin",
+      "sha256": "94455e3ed9f716bea425ef99b51fae47128769a1a0cd04244221e4e14631ab83",
+      "bytes": 1,
+      "raw_offset": "0x819f5",
+      "loaded_address": "0x5c3f5",
+      "public_entry": "0x5c3f5",
+      "binary_offset": 128,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "fillpolygon_asm_5c439",
+      "source": "src/engine/fillpolygon.asm",
+      "binary": "fillpolygon.bin",
+      "sha256": "b97a99a1ff457377b34bc8f61d324a6a07da5a04127a643a1de5f84edc59c143",
+      "bytes": 2,
+      "raw_offset": "0x81a39",
+      "loaded_address": "0x5c439",
+      "public_entry": "0x5c439",
+      "binary_offset": 129,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "fillpolygon_asm_5c44d",
+      "source": "src/engine/fillpolygon.asm",
+      "binary": "fillpolygon.bin",
+      "sha256": "360c4a9a2586d97f1d7d045155a5eea7a5a7c8b1db986084ada95c0ef60297db",
+      "bytes": 5,
+      "raw_offset": "0x81a4d",
+      "loaded_address": "0x5c44d",
+      "public_entry": "0x5c44d",
+      "binary_offset": 131,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "fillpolygon_asm_5c489",
+      "source": "src/engine/fillpolygon.asm",
+      "binary": "fillpolygon.bin",
+      "sha256": "a6da79aaf657583c281d992c2f8ab556fe5d2fb85806148e76d4cd1c75e1ddad",
+      "bytes": 792,
+      "raw_offset": "0x81a89",
+      "loaded_address": "0x5c489",
+      "public_entry": "0x5c489",
+      "binary_offset": 136,
+      "le_pointers": 28
     },
     {
       "symbol": "clippoly_asm_5b230",

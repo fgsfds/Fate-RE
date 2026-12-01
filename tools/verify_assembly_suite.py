@@ -3095,7 +3095,14 @@ FILLPOLYGON_PARTS = (
     ('fillpolygon_asm_5c2d8', 0x5c2d8, 2),
     ('fillpolygon_asm_5c2e1', 0x5c2e1, 4),
     ('fillpolygon_asm_5c310', 0x5c310, 6),
-    ('fillpolygon_asm_5c36f', 0x5c36f, 1074),
+    ('fillpolygon_asm_5c36f', 0x5c36f, 6),
+    ('fillpolygon_asm_5c37c', 0x5c37c, 6),
+    ('fillpolygon_asm_5c3ac', 0x5c3ac, 2),
+    ('fillpolygon_asm_5c3d3', 0x5c3d3, 2),
+    ('fillpolygon_asm_5c3f5', 0x5c3f5, 1),
+    ('fillpolygon_asm_5c439', 0x5c439, 2),
+    ('fillpolygon_asm_5c44d', 0x5c44d, 5),
+    ('fillpolygon_asm_5c489', 0x5c489, 792),
 )
 FILLPOLYGON_POINTERS = {
     0x026: 0x251160, 0x07f: 0x307e8c, 0x08f: 0x228960, 0x0ab: 0x264d20,

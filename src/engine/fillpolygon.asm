@@ -187,80 +187,26 @@ section .fillpolygon_5c310 align=1 vstart=0x5c310 follows=.fillpolygon_5c2e1
 
 section .fillpolygon_5c36f align=1 vstart=0x5c36f follows=.fillpolygon_5c310
     jge near .branch_4d7
-    cmp byte [chainstat], 0
+
+section .fillpolygon_5c37c align=1 vstart=0x5c37c follows=.fillpolygon_5c36f
     je near .branch_49b
-    mov eax, ecx
-    shl eax, 2
-    mov dword [asm1], eax
-    mov eax, esi
-    mov ebx, dword [esp + 0x4c]
-    shl eax, 2
-    mov dword [esp + 0x2c], ecx
-    mov dword [asm2], eax
-    mov eax, dword [esp + 0x48]
-    add ebx, 4
-    inc eax
-    mov dword [esp + 0x28], esi
-    cmp eax, ebx
+
+section .fillpolygon_5c3ac align=1 vstart=0x5c3ac follows=.fillpolygon_5c37c
     jl short .branch_3f9
-    mov eax, ebx
-    mov dword [esp + 0x20], eax
-    mov eax, dword [esp + 0x24]
-    mov ecx, dword [chainplace]
-    mov eax, dword [eax*4 + row_offset]
-    add eax, ecx
-    mov dword [esp + 0x44], eax
-    mov eax, dword [esp + 0x4c]
-    cmp eax, dword [esp + 0x20]
+
+section .fillpolygon_5c3d3 align=1 vstart=0x5c3d3 follows=.fillpolygon_5c3ac
     jge short .branch_484
-    and eax, 3
-    mov al, byte [eax + pow2char]
-    mov edx, 0x3c5
-    mov edi, dword [esp + 0x4c]
-    mov esi, dword [esp + 0x50]
-    and eax, 0xff
-    mov ebx, 0xffffffff
+
+section .fillpolygon_5c3f5 align=1 vstart=0x5c3f5 follows=.fillpolygon_5c3d3
     out dx, al
-    mov eax, dword [esp + 0x44]
-    sar edi, 2
-    mov edx, dword [esp + 0x4c]
-    add edi, eax
-    mov eax, dword [esp + 0x48]
-    mov ecx, dword [globalshade]
-    sub eax, edx
-    shl ecx, 8
-    sar eax, 2
-    mov edx, ebp
-    call hlineasm4
-    mov eax, dword [esp + 0x2c]
-    mov ebx, dword [esp + 0x50]
-    mov esi, dword [esp + 0x4c]
-    mov ecx, dword [esp + 0x28]
-    inc esi
-    add ebx, eax
-    add ebp, ecx
-    mov dword [esp + 0x50], ebx
-    mov dword [esp + 0x4c], esi
+
+section .fillpolygon_5c439 align=1 vstart=0x5c439 follows=.fillpolygon_5c3f5
     jmp short .branch_414
-    mov eax, dword [esp + 0x2c]
-    mov dword [asm1], eax
-    mov eax, dword [esp + 0x28]
-    mov dword [asm2], eax
+
+section .fillpolygon_5c44d align=1 vstart=0x5c44d follows=.fillpolygon_5c439
     jmp near .branch_785
-    mov ebx, dword [esp + 0x4c]
-    mov esi, dword [esp + 0x50]
-    mov ecx, dword [globalshade]
-    mov eax, dword [eax + row_offset]
-    mov edx, ebp
-    add eax, ebx
-    mov ebx, dword [frameplace]
-    shl ecx, 8
-    add ebx, eax
-    mov eax, dword [esp + 0x18]
-    mov dword [esp + 0x44], ebx
-    mov edi, ebx
-    mov ebx, 0xffffffff
-    call hlineasm4
+
+section .fillpolygon_5c489 align=1 vstart=0x5c489 follows=.fillpolygon_5c44d
     jmp near .branch_785
     cmp byte [chainstat], 0
     je near .branch_729

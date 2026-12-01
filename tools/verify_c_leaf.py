@@ -24725,6 +24725,109 @@ LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
 ), fillpolygon_spans_records))
 
 
+LEAVES.update({
+    'fillpolygon_opaque_5c375_': (0x81975, 7),
+    'fillpolygon_opaque_5c382_': (0x81982, 40),
+    'fillpolygon_opaque_5c3aa_': (0x819aa, 2),
+    'fillpolygon_opaque_5c3ae_': (0x819ae, 2),
+    'fillpolygon_opaque_5c3b0_': (0x819b0, 27),
+    'fillpolygon_opaque_5c3cb_': (0x819cb, 8),
+    'fillpolygon_opaque_5c3d5_': (0x819d5, 32),
+    'fillpolygon_opaque_5c3f6_': (0x819f6, 38),
+    'fillpolygon_opaque_5c41c_': (0x81a1c, 19),
+    'fillpolygon_opaque_5c42f_': (0x81a2f, 2),
+    'fillpolygon_opaque_5c431_': (0x81a31, 8),
+    'fillpolygon_opaque_5c43b_': (0x81a3b, 13),
+    'fillpolygon_opaque_5c448_': (0x81a48, 5),
+    'fillpolygon_opaque_5c47d_': (0x81a7d, 2),
+    'fillpolygon_opaque_5c452_': (0x81a52, 39),
+    'fillpolygon_opaque_5c479_': (0x81a79, 4),
+    'fillpolygon_opaque_5c47f_': (0x81a7f, 10),
+})
+LEAF_CODE_SLICES.update({
+    'fillpolygon_opaque_5c375_': ('fill_polygon_opaque_is_planar_', 0, 7, 16),
+    'fillpolygon_opaque_5c382_': ('fill_polygon_opaque_plane_limit_inputs_', 4, 44, 49),
+    'fillpolygon_opaque_5c3aa_': ('fill_polygon_opaque_plane_end_is_earlier_', 0, 2, 7),
+    'fillpolygon_opaque_5c3ae_': ('fill_polygon_opaque_use_four_plane_limit_', 0, 2, 3),
+    'fillpolygon_opaque_5c3b0_': ('fill_polygon_opaque_plane_row_address_', 4, 31, 36),
+    'fillpolygon_opaque_5c3cb_': ('fill_polygon_opaque_has_plane_', 3, 11, 23),
+    'fillpolygon_opaque_5c3d5_': ('fill_polygon_opaque_select_plane_', 7, 39, 47),
+    'fillpolygon_opaque_5c3f6_': ('fill_polygon_draw_opaque_plane_', 8, 46, 55),
+    'fillpolygon_opaque_5c41c_': ('fill_polygon_opaque_next_plane_', 6, 25, 32),
+    'fillpolygon_opaque_5c42f_': ('fill_polygon_opaque_advance_plane_v_', 0, 2, 3),
+    'fillpolygon_opaque_5c431_': ('fill_polygon_opaque_store_next_plane_', 3, 11, 15),
+    'fillpolygon_opaque_5c43b_': ('fill_polygon_opaque_restore_steps_', 3, 16, 20),
+    'fillpolygon_opaque_5c448_': ('fill_polygon_opaque_restore_v_step_', 0, 5, 6),
+    'fillpolygon_opaque_5c47d_': ('fill_polygon_opaque_packed_destination_', 1, 3, 5),
+    'fillpolygon_opaque_5c452_': ('fill_polygon_draw_opaque_packed_', 8, 47, 72),
+    'fillpolygon_opaque_5c479_': ('fill_polygon_draw_opaque_packed_', 49, 53, 72),
+    'fillpolygon_opaque_5c47f_': ('fill_polygon_draw_opaque_packed_', 53, 63, 72),
+})
+LEAF_CONTEXT_SHA256.update({
+    'fill_polygon_opaque_is_planar_': 'dabb0e258c3b206d8eb9c0eba3f8cbc9c960c8e1abe58217196808f4d3819f89',
+    'fill_polygon_opaque_plane_limit_inputs_': '3cf5f2379c65d3f8ae26f3f47a0575f7b3a95a437943b303bdc4b2dd21ed890e',
+    'fill_polygon_opaque_plane_end_is_earlier_': 'd21031ca1f5c0edcc5a4ca660533d1ecd94aba86224a31c12a92a2107893afa8',
+    'fill_polygon_opaque_use_four_plane_limit_': '93b5600a402a472f2004a7f9f6e9816519fe2bab72db90614cb375bb822d6324',
+    'fill_polygon_opaque_plane_row_address_': '053bfb367da1d02513bd4857077ee7f31e6b647bc286126d4abb4eb0bff99b34',
+    'fill_polygon_opaque_has_plane_': '9d31fada761217334b62c0c721747bc25e7bec13d9bf2114c9a69fc4540c474b',
+    'fill_polygon_opaque_select_plane_': 'bc2df03ac3e74afb7b7ed2f5e0a4f0fea09f6567158b989d8b9b93a5bea0bb1f',
+    'fill_polygon_draw_opaque_plane_': 'b70d4ace60c8d9491fab4c76a04bf3eb675afb7516b753328876bafc4e16e000',
+    'fill_polygon_opaque_next_plane_': '8cf48a2d015e3d5265082ad4558d1e83d5f7bec7eaf23eb94d06de814e1ce7a5',
+    'fill_polygon_opaque_advance_plane_v_': 'ec053fb6b4163b00bc698b647429bdbe462402af1d215e6841680754cd4ca861',
+    'fill_polygon_opaque_store_next_plane_': 'c2e93f966d85f543f10171721ed8e097950105017af26f6f0dd6e1fd7748d402',
+    'fill_polygon_opaque_restore_steps_': '391a2e1a148ae32dc8bf5fef0884841ca6b3073e5812f73becbde877675ece4a',
+    'fill_polygon_opaque_restore_v_step_': '18b4e75adec44b6915dc0a046efe5033f57dfdcc1098b1872e346846add88bed',
+    'fill_polygon_opaque_packed_destination_': 'f6237b3c9c8256278838b633afa6152c5a7b86ecaa53ba2012a11e3dfdeac0c3',
+    'fill_polygon_draw_opaque_packed_': 'd86db35a7f4b23e49c24e2b2511ae014a80373f6d0a9b3f93e3a4ee32078876a',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'fill_polygon_opaque_is_planar_': {2: ('_chainstat', False, 0)},
+    'fill_polygon_opaque_plane_limit_inputs_': {10: ('_asm1', False, 0), 28: ('_asm2', False, 0)},
+    'fill_polygon_opaque_plane_row_address_': {14: ('_chainplace', False, 0), 21: ('_ylookup', False, 0)},
+    'fill_polygon_opaque_select_plane_': {12: ('_pow2char', False, 0)},
+    'fill_polygon_draw_opaque_plane_': {27: ('_globalshade', False, 0), 42: ('hlineasm4_', True, 0)},
+    'fill_polygon_opaque_restore_steps_': {8: ('_asm1', False, 0)},
+    'fill_polygon_opaque_restore_v_step_': {1: ('_asm2', False, 0)},
+    'fill_polygon_draw_opaque_packed_': {18: ('_globalshade', False, 0), 24: ('_ylookup', False, 0), 34: ('_frameplace', False, 0), 59: ('hlineasm4_', True, 0)},
+})
+fillpolygon_opaque_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 2, 4, 9, False, [1, 2], [2, 1], 0, '_chainstat'],
+        [1, 26, 4, 9, False, [1, 2], [2, 2], 0, '_asm1'],
+        [1, 44, 4, 9, False, [1, 2], [2, 3], 0, '_asm2'],
+        [1, 89, 4, 9, False, [1, 2], [2, 4], 0, '_chainplace'],
+        [1, 96, 4, 9, False, [1, 2], [2, 5], 0, '_ylookup'],
+        [1, 146, 4, 9, False, [1, 2], [2, 6], 0, '_pow2char'],
+        [1, 208, 4, 9, False, [1, 2], [2, 7], 0, '_globalshade'],
+        [1, 223, 4, 9, True, [1, 2], [2, 8], 0, 'hlineasm4_'],
+        [1, 294, 4, 9, False, [1, 2], [2, 2], 0, '_asm1'],
+        [1, 307, 4, 9, False, [1, 2], [2, 3], 0, '_asm2'],
+        [1, 335, 4, 9, False, [1, 2], [2, 7], 0, '_globalshade'],
+        [1, 341, 4, 9, False, [1, 2], [2, 5], 0, '_ylookup'],
+        [1, 351, 4, 9, False, [1, 2], [2, 9], 0, '_frameplace'],
+        [1, 376, 4, 9, True, [1, 2], [2, 8], 0, 'hlineasm4_'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'fill_polygon_opaque_is_planar_',
+    'fill_polygon_opaque_plane_limit_inputs_',
+    'fill_polygon_opaque_plane_end_is_earlier_',
+    'fill_polygon_opaque_use_four_plane_limit_',
+    'fill_polygon_opaque_plane_row_address_',
+    'fill_polygon_opaque_has_plane_',
+    'fill_polygon_opaque_select_plane_',
+    'fill_polygon_draw_opaque_plane_',
+    'fill_polygon_opaque_next_plane_',
+    'fill_polygon_opaque_advance_plane_v_',
+    'fill_polygon_opaque_store_next_plane_',
+    'fill_polygon_opaque_restore_steps_',
+    'fill_polygon_opaque_restore_v_step_',
+    'fill_polygon_opaque_packed_destination_',
+    'fill_polygon_draw_opaque_packed_',
+), fillpolygon_opaque_records))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

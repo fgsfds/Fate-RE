@@ -4758,6 +4758,25 @@ OBJECT_NAMES.update(dict.fromkeys((
     'fillpolygon_spans_5c355_',
     'fillpolygon_spans_5c357_',
 ), 'polyspan'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'fillpolygon_opaque_5c375_',
+    'fillpolygon_opaque_5c382_',
+    'fillpolygon_opaque_5c3aa_',
+    'fillpolygon_opaque_5c3ae_',
+    'fillpolygon_opaque_5c3b0_',
+    'fillpolygon_opaque_5c3cb_',
+    'fillpolygon_opaque_5c3d5_',
+    'fillpolygon_opaque_5c3f6_',
+    'fillpolygon_opaque_5c41c_',
+    'fillpolygon_opaque_5c42f_',
+    'fillpolygon_opaque_5c431_',
+    'fillpolygon_opaque_5c43b_',
+    'fillpolygon_opaque_5c448_',
+    'fillpolygon_opaque_5c47d_',
+    'fillpolygon_opaque_5c452_',
+    'fillpolygon_opaque_5c479_',
+    'fillpolygon_opaque_5c47f_',
+), 'polyopaq'))
 OBJECT_NAMES.update({
     'clippoly_stitch_5b439_': 'clipjnl',
     'clippoly_stitch_5b440_': 'clipjnl',
