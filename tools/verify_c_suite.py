@@ -5619,6 +5619,23 @@ OBJECT_NAMES.update(dict.fromkeys((
     'map_overlay_ebp_3399c_',
 ), 'ovebp'))
 OBJECT_NAMES.update(dict.fromkeys((
+    'map_overlay_branch_32825_',
+    'map_overlay_branch_3286c_',
+    'map_overlay_branch_32b80_',
+    'map_overlay_branch_32b8d_',
+    'map_overlay_branch_32d23_',
+    'map_overlay_branch_32f8d_',
+    'map_overlay_branch_33079_',
+    'map_overlay_branch_332bb_',
+    'map_overlay_branch_33766_',
+    'map_overlay_branch_3378b_',
+    'map_overlay_branch_337c8_',
+    'map_overlay_branch_3383d_',
+), 'ovbran'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'map_overlay_branch_339a7_',
+), 'ovguard'))
+OBJECT_NAMES.update(dict.fromkeys((
     'map_overlay_traversal_33842_',
     'map_overlay_traversal_3387e_',
     'map_overlay_traversal_338b6_',

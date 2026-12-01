@@ -801,3 +801,5 @@ fate/map_overlay_traversal ovtrav
 fate/map_overlay_outer_wall ovouter
 fate/map_overlay_basis ovbas
 fate/map_overlay_registers ovebp
+fate/map_overlay_branches ovbran
+fate/map_overlay_outer_guard ovguard

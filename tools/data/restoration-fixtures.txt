@@ -344,3 +344,4 @@ check_map_overlay_floor_lines --exe {exe} --output {build}/map-overlay-floor-lin
 check_map_overlay_floor_draw --exe {exe} --output {build}/map-overlay-floor-draw.json | ovfldr2 mapprv2 ovflproj
 check_map_overlay_traversal --exe {exe} --output {build}/map-overlay-traversal.json | ovtrav mapprv2 ovmapspr ovouter ovebp
 check_map_overlay_basis --exe {exe} | ovbas
+check_map_overlay_branches --exe {exe} | ovbran ovguard
