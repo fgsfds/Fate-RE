@@ -311,3 +311,4 @@ check_fillpolygon_planar_masked --exe {exe} --output {build}/fillpolygon-planar-
 check_draw_2d_map_visibility --exe {exe} --output {build}/draw-2d-map-visibility-behavior.json | mapvis
 check_draw_2d_map_wall_lines --exe {exe} --output {build}/draw-2d-map-wall-lines-behavior.json | maplines mapvis
 check_draw_2d_map_wall_markers --exe {exe} --output {build}/draw-2d-map-wall-markers-behavior.json | mapmark maplines mapvis
+check_draw_2d_map_sprite_markers --exe {exe} --output {build}/draw-2d-map-sprite-markers-behavior.json | mapsmark mapmark mapvis

@@ -767,3 +767,4 @@ engine/fillpolygon_planar_masked polyplan
 engine/draw_2d_map_visibility mapvis
 engine/draw_2d_map_wall_lines maplines
 engine/draw_2d_map_wall_markers mapmark
+engine/draw_2d_map_sprite_markers mapsmark

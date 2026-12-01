@@ -11,6 +11,7 @@ from compare_exe import TARGET_SHA256
 from le_fixups import read_le_fixups
 from match_objects import read_object
 from verify_c_leaf import (LEAVES, EMPTY_GAME_HOOKS, DISABLED_MENU_HOOKS, DATA_OFFSETS,
+                           MAP_SPRITE_SHARED_LEAVES,
                            CLIPPOLY_OPPOSITE_SHARED_LEAVES,
                            CLIPPOLY_TOP_SHARED_LEAVES,
                            AUTOMAP_ALIGNMENT_REUSED_LEAVES,
@@ -5010,6 +5011,38 @@ OBJECT_NAMES.update(dict.fromkeys((
     'draw_2d_map_wall_markers_55812_',
     'draw_2d_map_wall_markers_55819_',
 ), 'mapmark'))
+OBJECT_NAMES.update({name: OBJECT_NAMES[source] for name, source in MAP_SPRITE_SHARED_LEAVES.items()})
+OBJECT_NAMES.update(dict.fromkeys((
+    'draw_2d_map_sprite_markers_55825_',
+    'draw_2d_map_sprite_markers_5582d_',
+    'draw_2d_map_sprite_markers_55835_',
+    'draw_2d_map_sprite_markers_55843_',
+    'draw_2d_map_sprite_markers_5584e_',
+    'draw_2d_map_sprite_markers_5585b_',
+    'draw_2d_map_sprite_markers_558aa_',
+    'draw_2d_map_sprite_markers_55867_',
+    'draw_2d_map_sprite_markers_5588c_',
+    'draw_2d_map_sprite_markers_55898_',
+    'draw_2d_map_sprite_markers_5589c_',
+    'draw_2d_map_sprite_markers_558a5_',
+    'draw_2d_map_sprite_markers_558b6_',
+    'draw_2d_map_sprite_markers_558d9_',
+    'draw_2d_map_sprite_markers_558e7_',
+    'draw_2d_map_sprite_markers_55908_',
+    'draw_2d_map_sprite_markers_5590c_',
+    'draw_2d_map_sprite_markers_55928_',
+    'draw_2d_map_sprite_markers_5593e_',
+    'draw_2d_map_sprite_markers_5595c_',
+    'draw_2d_map_sprite_markers_55967_',
+    'draw_2d_map_sprite_markers_5597d_',
+    'draw_2d_map_sprite_markers_55991_',
+    'draw_2d_map_sprite_markers_5599a_',
+    'draw_2d_map_sprite_markers_55b65_',
+    'draw_2d_map_sprite_markers_55b89_',
+    'draw_2d_map_sprite_markers_55bad_',
+    'draw_2d_map_sprite_markers_55bd1_',
+    'draw_2d_map_sprite_markers_559b3_',
+), 'mapsmark'))
 OBJECT_NAMES.update({
     'clippoly_stitch_5b439_': 'clipjnl',
     'clippoly_stitch_5b440_': 'clipjnl',
