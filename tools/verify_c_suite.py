@@ -11,6 +11,7 @@ from compare_exe import TARGET_SHA256
 from le_fixups import read_le_fixups
 from match_objects import read_object
 from verify_c_leaf import (LEAVES, EMPTY_GAME_HOOKS, DISABLED_MENU_HOOKS, DATA_OFFSETS,
+                           GROUSCAN_SHADE_SHARED_LEAVES,
                            MAP_ARROW_SHARED_LEAVES,
                            MAP_SPRITE_SHARED_LEAVES,
                            CLIPPOLY_OPPOSITE_SHARED_LEAVES,
@@ -5274,6 +5275,34 @@ OBJECT_NAMES.update(dict.fromkeys((
     'grouscan_columns_5fe73_',
     'grouscan_columns_5febf_',
 ), 'gcolrast'))
+OBJECT_NAMES.update({name: OBJECT_NAMES[source] for name, source in GROUSCAN_SHADE_SHARED_LEAVES.items()})
+OBJECT_NAMES.update(dict.fromkeys((
+    'grouscan_shades_5fb6a_',
+    'grouscan_shades_5fb74_',
+    'grouscan_shades_5fb92_',
+    'grouscan_shades_5fbae_',
+    'grouscan_shades_5fb96_',
+    'grouscan_shades_5fb98_',
+    'grouscan_shades_5fbb4_',
+    'grouscan_shades_5fb9b_',
+    'grouscan_shades_5fbb2_',
+    'grouscan_shades_5fbb5_',
+    'grouscan_shades_5fbc5_',
+    'grouscan_shades_5fbda_',
+    'grouscan_shades_5fc01_',
+    'grouscan_shades_5fc78_',
+    'grouscan_shades_5fc05_',
+    'grouscan_shades_5fc8a_',
+    'grouscan_shades_5fc86_',
+    'grouscan_shades_5fc4c_',
+    'grouscan_shades_5fccd_',
+    'grouscan_shades_5fc54_',
+    'grouscan_shades_5fcd5_',
+    'grouscan_shades_5fc5b_',
+    'grouscan_shades_5fc6f_',
+    'grouscan_shades_5fc72_',
+    'grouscan_shades_5fcdc_',
+), 'gcolshad'))
 OBJECT_NAMES.update({
     'clippoly_stitch_5b439_': 'clipjnl',
     'clippoly_stitch_5b440_': 'clipjnl',

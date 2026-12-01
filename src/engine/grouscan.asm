@@ -589,122 +589,61 @@ grouscan_raster_body_:
     mov dword [esp + 0x60], eax
     mov eax, dword [esp + 4]
     jmp near .branch_cc7
-    mov bh, byte [esp + 0x64]
-    add eax, eax
-    test bh, bh
+
+section .grouscan_5fb72 align=1 vstart=0x5fb72 follows=.grouscan_5f468
     jne short .branch_9a3
-    movsx edx, word [eax + engine_19e6e0]
-    mov bx, word [eax + engine_1a3e60]
-    mov dword [esp + 0x40], edx
-    mov dx, word [eax + engine_1a7ce0]
-    cmp dx, bx
+
+section .grouscan_5fb90 align=1 vstart=0x5fb90 follows=.grouscan_5fb72
     jge short .branch_99e
-    mov eax, edx
+
+section .grouscan_5fb94 align=1 vstart=0x5fb94 follows=.grouscan_5fb90
     jmp short .branch_9a0
-    mov eax, ebx
-    cwde
+
+section .grouscan_5fb99 align=1 vstart=0x5fb99 follows=.grouscan_5fb94
     jmp short .branch_9cd
-    mov dx, word [eax + engine_19e6e0]
-    mov di, word [eax + engine_19f360]
-    cmp dx, di
+
+section .grouscan_5fbac align=1 vstart=0x5fbac follows=.grouscan_5fb99
     jle short .branch_9ba
-    mov eax, edx
+
+section .grouscan_5fbb0 align=1 vstart=0x5fbb0 follows=.grouscan_5fbac
     jmp short .branch_9bc
-    mov eax, edi
-    cwde
-    mov dword [esp + 0x40], eax
-    mov eax, dword [esp + 0x48]
-    movsx eax, word [nosplit eax*2 + engine_1a7ce0]
-    dec eax
-    mov dword [esp + 0x44], eax
-    mov eax, dword [esp + 0x40]
-    mov ebx, dword [esp + 0x44]
-    cmp eax, ebx
+
+section .grouscan_5fbd4 align=1 vstart=0x5fbd4 follows=.grouscan_5fbb0
     jg near .branch_c7b
-    mov eax, dword [esp + 0x3c]
-    mov edx, dword [esp + 0x40]
-    sar eax, 0xf
-    mov edi, engine_1e0a60
-    add edx, eax
-    add eax, ebx
-    shl edx, 2
-    shl eax, 2
-    add edi, edx
-    mov edx, engine_1e0a60
-    add edx, eax
-    mov dword [esp + 0x4c], edx
-    cmp edi, ebp
+
+section .grouscan_5fc03 align=1 vstart=0x5fc03 follows=.grouscan_5fbd4
     ja short .branch_a80
-    mov eax, dword [esp + 0x5c]
-    mov esi, dword [globalshade]
-    mov edx, dword [globvis]
-    mov dword [engine_286b20], eax
+
+section .grouscan_5fc1a align=1 vstart=0x5fc1a follows=.grouscan_5fc03
     fild dword [engine_286b20]
     add eax, eax
     fstp dword [engine_286b20]
     sbb ebx, ebx
-    mov eax, dword [engine_286b20]
-    mov ecx, eax
-    and eax, 0x7ff000
-    shr eax, 0xa
-    sub ecx, 0x3f800000
-    shr ecx, 0x17
-    mov eax, dword [eax + reciptable]
-    sar eax, cl
-    xor eax, ebx
-    mov ebx, edx
+
+section .grouscan_5fc4e align=1 vstart=0x5fc4e follows=.grouscan_5fc1a
     imul ebx
     shrd eax, edx, 0x18
-    mov edx, esi
-    call getpalookup
-    mov esi, dword [esp + 0x54]
-    shl eax, 8
-    add eax, esi
-    mov edx, dword [esp + 0x5c]
-    mov dword [ebp], eax
-    sub edx, dword [esp + 0x50]
-    sub ebp, 4
-    mov dword [esp + 0x5c], edx
+
+section .grouscan_5fc76 align=1 vstart=0x5fc76 follows=.grouscan_5fc4e
     jmp short .branch_a09
-    mov eax, dword [esp + 0x4c]
-    cmp eax, dword [esp + 0x60]
+
+section .grouscan_5fc80 align=1 vstart=0x5fc80 follows=.grouscan_5fc76
     jb near .branch_b0d
-    mov eax, dword [esp + 0x58]
-    mov esi, dword [globalshade]
-    mov edx, dword [globvis]
-    mov dword [engine_286b20], eax
+
+section .grouscan_5fc9b align=1 vstart=0x5fc9b follows=.grouscan_5fc80
     fild dword [engine_286b20]
     add eax, eax
     fstp dword [engine_286b20]
     sbb ebx, ebx
-    mov eax, dword [engine_286b20]
-    mov ecx, eax
-    and eax, 0x7ff000
-    shr eax, 0xa
-    sub ecx, 0x3f800000
-    shr ecx, 0x17
-    mov eax, dword [eax + reciptable]
-    sar eax, cl
-    xor eax, ebx
-    mov ebx, edx
+
+section .grouscan_5fccf align=1 vstart=0x5fccf follows=.grouscan_5fc9b
     imul ebx
     shrd eax, edx, 0x18
-    mov edx, esi
-    call getpalookup
-    mov esi, dword [esp + 0x54]
-    shl eax, 8
-    mov edx, dword [esp + 0x60]
-    add eax, esi
-    lea edi, [edx + 4]
-    mov dword [edx], eax
-    mov eax, dword [esp + 0x50]
-    mov edx, dword [esp + 0x58]
-    add edx, eax
-    mov dword [esp + 0x60], edi
-    mov dword [esp + 0x58], edx
+
+section .grouscan_5fd00 align=1 vstart=0x5fd00 follows=.grouscan_5fccf
     jmp near .branch_a80
 
-section .grouscan_5fd29 align=1 vstart=0x5fd29 follows=.grouscan_5f468
+section .grouscan_5fd29 align=1 vstart=0x5fd29 follows=.grouscan_5fd00
     imul ebx
     shrd eax, edx, 0x10
 

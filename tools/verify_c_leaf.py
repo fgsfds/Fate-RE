@@ -27379,6 +27379,149 @@ LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
 ), grouscan_columns_records))
 
 
+GROUSCAN_SHADE_SHARED_LEAVES = {
+    'grouscan_shades_5fc2a_': 'grouscan_columns_5fdaa_',
+    'grouscan_shades_5fcab_': 'grouscan_columns_5fdaa_',
+    'grouscan_shades_5fc48_': 'grouscan_columns_5fdc8_',
+    'grouscan_shades_5fcc9_': 'grouscan_columns_5fdc8_',
+}
+LEAVES.update({
+    'grouscan_shades_5fc2a_': (0x8522a, 30),
+    'grouscan_shades_5fcab_': (0x852ab, 30),
+    'grouscan_shades_5fc48_': (0x85248, 4),
+    'grouscan_shades_5fcc9_': (0x852c9, 4),
+})
+LEAF_CODE_SLICES.update({name: LEAF_CODE_SLICES[source]
+                         for name, source in GROUSCAN_SHADE_SHARED_LEAVES.items()})
+DATA_OFFSETS.update({'_slope_clip_top': 1697504, '_slope_clip_bottom': 1735904, '_slope_ceiling_clip': 1700704, '_slope_floor_clip': 1719904, '_slope_shade_columns': 1968736})
+FUNCTION_ADDRESSES['getpalookup_'] = 0x5fed7
+LEAVES.update({
+    'grouscan_shades_5fb6a_': (0x8516a, 8),
+    'grouscan_shades_5fb74_': (0x85174, 28),
+    'grouscan_shades_5fb92_': (0x85192, 2),
+    'grouscan_shades_5fbae_': (0x851ae, 2),
+    'grouscan_shades_5fb96_': (0x85196, 2),
+    'grouscan_shades_5fb98_': (0x85198, 1),
+    'grouscan_shades_5fbb4_': (0x851b4, 1),
+    'grouscan_shades_5fb9b_': (0x8519b, 17),
+    'grouscan_shades_5fbb2_': (0x851b2, 2),
+    'grouscan_shades_5fbb5_': (0x851b5, 16),
+    'grouscan_shades_5fbc5_': (0x851c5, 15),
+    'grouscan_shades_5fbda_': (0x851da, 39),
+    'grouscan_shades_5fc01_': (0x85201, 2),
+    'grouscan_shades_5fc78_': (0x85278, 8),
+    'grouscan_shades_5fc05_': (0x85205, 21),
+    'grouscan_shades_5fc8a_': (0x8528a, 17),
+    'grouscan_shades_5fc86_': (0x85286, 4),
+    'grouscan_shades_5fc4c_': (0x8524c, 2),
+    'grouscan_shades_5fccd_': (0x852cd, 2),
+    'grouscan_shades_5fc54_': (0x85254, 7),
+    'grouscan_shades_5fcd5_': (0x852d5, 7),
+    'grouscan_shades_5fc5b_': (0x8525b, 20),
+    'grouscan_shades_5fc6f_': (0x8526f, 3),
+    'grouscan_shades_5fc72_': (0x85272, 4),
+    'grouscan_shades_5fcdc_': (0x852dc, 36),
+})
+LEAF_CODE_SLICES.update({
+    'grouscan_shades_5fb6a_': ('slope_column_uses_ceiling_clip_', 4, 12, 25),
+    'grouscan_shades_5fb74_': ('slope_floor_upper_bound_from_sprite_', 5, 33, 47),
+    'grouscan_shades_5fb92_': ('slope_use_unclipped_floor_end_', 0, 2, 3),
+    'grouscan_shades_5fbae_': ('slope_use_unclipped_floor_end_', 0, 2, 3),
+    'grouscan_shades_5fb96_': ('slope_use_sprite_floor_end_', 0, 2, 3),
+    'grouscan_shades_5fb98_': ('slope_sign_extend_clip_bound_', 0, 1, 2),
+    'grouscan_shades_5fbb4_': ('slope_sign_extend_clip_bound_', 0, 1, 2),
+    'grouscan_shades_5fb9b_': ('slope_ceiling_top_from_sprite_', 2, 19, 30),
+    'grouscan_shades_5fbb2_': ('slope_use_sprite_ceiling_begin_', 0, 2, 3),
+    'grouscan_shades_5fbb5_': ('slope_record_ceiling_clip_', 3, 19, 23),
+    'grouscan_shades_5fbc5_': ('slope_column_is_empty_', 4, 19, 27),
+    'grouscan_shades_5fbda_': ('slope_select_shade_range_', 5, 44, 50),
+    'grouscan_shades_5fc01_': ('slope_need_nearer_shade_', 0, 2, 11),
+    'grouscan_shades_5fc78_': ('slope_need_farther_shade_', 3, 11, 23),
+    'grouscan_shades_5fc05_': ('slope_prepare_near_shade_', 5, 26, 32),
+    'grouscan_shades_5fc8a_': ('slope_prepare_near_shade_', 9, 26, 32),
+    'grouscan_shades_5fc86_': ('slope_prepare_far_shade_', 5, 9, 11),
+    'grouscan_shades_5fc4c_': ('slope_shade_visibility_multiplier_', 1, 3, 5),
+    'grouscan_shades_5fccd_': ('slope_shade_visibility_multiplier_', 1, 3, 5),
+    'grouscan_shades_5fc54_': ('slope_choose_shade_', 3, 10, 14),
+    'grouscan_shades_5fcd5_': ('slope_choose_shade_', 3, 10, 14),
+    'grouscan_shades_5fc5b_': ('slope_write_near_shade_', 5, 25, 27),
+    'grouscan_shades_5fc6f_': ('slope_move_near_shade_pointer_', 0, 3, 4),
+    'grouscan_shades_5fc72_': ('slope_commit_near_shade_depth_', 3, 7, 11),
+    'grouscan_shades_5fcdc_': ('slope_write_far_shade_', 6, 42, 49),
+})
+LEAF_CONTEXT_SHA256.update({
+    'slope_column_uses_ceiling_clip_': 'f23cec01f0610d8ec6ea4478613c717e66c8ac85d1b97b872104336d20c739db',
+    'slope_floor_upper_bound_from_sprite_': '8f47751604a10f01a001572cbdf8dc3c4ec007448c6af9e5e4d91136d3369c70',
+    'slope_use_unclipped_ceiling_begin_': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
+    'slope_use_unclipped_floor_end_': '9dbdd75a2520874388427ea903f2a414435e178f0eb872d390d8b5369b840f91',
+    'slope_use_sprite_floor_end_': '93b5600a402a472f2004a7f9f6e9816519fe2bab72db90614cb375bb822d6324',
+    'slope_sign_extend_clip_bound_': '2e1de1c225c33e424eaa39eef551d8cfafc77487cae0597511055b9ab4f65410',
+    'slope_ceiling_top_from_sprite_': '1088d7d1484fb9e6b25b4b1005dd82d6600ccf19b5427c280cc3d3b46ecee83f',
+    'slope_use_sprite_ceiling_begin_': 'b7fe494801ddec5193193abd8d564874b127e17fa0864df0bc1698d4f17b3c54',
+    'slope_record_ceiling_clip_': '5bc28ddfb9fc7e80c5b835ff9974c9df5dc2b5323fb1229b322bb0c49db5d78e',
+    'slope_column_is_empty_': 'e91cc5abf6502839f386182ffc61e2fdb32e099d7c1b4859955201346cf3d2b3',
+    'slope_select_shade_range_': '8a2546ac09ae8c661f66f4630405be144bb8f53a7cd323e640af76e2aa32c57f',
+    'slope_need_nearer_shade_': '21ce20894232321c17d8d98795513ff3fc7c7c83da17a925bba1957e5d0dba4f',
+    'slope_need_farther_shade_': '6c5948071d5481f36035c9c9c006994fe39ffa54030a143cc8893d4c3365f31d',
+    'slope_prepare_near_shade_': '5c83131fc4075cf33077891565b9228c6032435537f8a4d392024370242903a0',
+    'slope_prepare_far_shade_': 'dff228be98a045b02140db38478a1fe122146163c4a04362d3f28324271d6431',
+    'slope_shade_visibility_multiplier_': 'edc410491d98e61c0c318773a8d1443581aaebb92bd761f0369bac1720b5e7c4',
+    'slope_choose_shade_': '1cd5908ee55220386c47a472d9b8e5a9bdf907812253b90ce27d98e2b5b93352',
+    'slope_write_near_shade_': 'cee96bbb81e09a5c44427a9bbdc995909ada899f3b5608abbff355c56356ae88',
+    'slope_move_near_shade_pointer_': '31eda25399f676764176280a1c5c91f592c8f67373fb9323557141c2cc3b8075',
+    'slope_commit_near_shade_depth_': '925bd2ef3db8b5e550e49addb885937af6d7d0a7e3b19762083dd7cf49ff156b',
+    'slope_write_far_shade_': '05b9a69377553819dd2875f45923290aa2c69908026c7c4ae75e5f2a9c9cb96c',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'slope_floor_upper_bound_from_sprite_': {8: ('_slope_clip_top', False, 0), 15: ('_slope_floor_clip', False, 0), 26: ('_slope_clip_bottom', False, 0)},
+    'slope_ceiling_top_from_sprite_': {5: ('_slope_clip_top', False, 0), 12: ('_slope_ceiling_clip', False, 0)},
+    'slope_record_ceiling_clip_': {15: ('_slope_clip_bottom', False, 0)},
+    'slope_select_shade_range_': {17: ('_slope_shade_columns', False, 0), 34: ('_slope_shade_columns', False, 0)},
+    'slope_prepare_near_shade_': {11: ('_globalshade', False, 0), 17: ('_globvis', False, 0), 22: ('_slope_reciprocal_scratch', False, 0)},
+    'slope_choose_shade_': {6: ('getpalookup_', True, 0)},
+})
+grouscan_shades_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 33, 4, 9, False, [1, 2], [2, 1], 0, '_slope_clip_top'],
+        [1, 40, 4, 9, False, [1, 2], [2, 2], 0, '_slope_floor_clip'],
+        [1, 51, 4, 9, False, [1, 2], [2, 3], 0, '_slope_clip_bottom'],
+        [1, 85, 4, 9, False, [1, 2], [2, 1], 0, '_slope_clip_top'],
+        [1, 92, 4, 9, False, [1, 2], [2, 4], 0, '_slope_ceiling_clip'],
+        [1, 128, 4, 9, False, [1, 2], [2, 3], 0, '_slope_clip_bottom'],
+        [1, 180, 4, 9, False, [1, 2], [2, 5], 0, '_slope_shade_columns'],
+        [1, 197, 4, 9, False, [1, 2], [2, 5], 0, '_slope_shade_columns'],
+        [1, 258, 4, 9, False, [1, 2], [2, 6], 0, '_globalshade'],
+        [1, 264, 4, 9, False, [1, 2], [2, 7], 0, '_globvis'],
+        [1, 269, 4, 9, False, [1, 2], [2, 8], 0, '_slope_reciprocal_scratch'],
+        [1, 301, 4, 9, True, [1, 2], [2, 9], 0, 'getpalookup_'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'slope_column_uses_ceiling_clip_',
+    'slope_floor_upper_bound_from_sprite_',
+    'slope_use_unclipped_ceiling_begin_',
+    'slope_use_unclipped_floor_end_',
+    'slope_use_sprite_floor_end_',
+    'slope_sign_extend_clip_bound_',
+    'slope_ceiling_top_from_sprite_',
+    'slope_use_sprite_ceiling_begin_',
+    'slope_record_ceiling_clip_',
+    'slope_column_is_empty_',
+    'slope_select_shade_range_',
+    'slope_need_nearer_shade_',
+    'slope_need_farther_shade_',
+    'slope_prepare_near_shade_',
+    'slope_prepare_far_shade_',
+    'slope_shade_visibility_multiplier_',
+    'slope_choose_shade_',
+    'slope_write_near_shade_',
+    'slope_move_near_shade_pointer_',
+    'slope_commit_near_shade_depth_',
+    'slope_write_far_shade_',
+), grouscan_shades_records))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
