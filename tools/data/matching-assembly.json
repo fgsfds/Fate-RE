@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 2862,
-  "unique_code_bytes": 153892,
-  "le_pointers": 8088,
+  "routines": 2865,
+  "unique_code_bytes": 153699,
+  "le_pointers": 8083,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -2521,13 +2521,49 @@
       "symbol": "map_overlay_asm_32e84",
       "source": "src/fate/draw_map_overlays.asm",
       "binary": "draw_map_overlays.bin",
-      "sha256": "bbe5a3a24af98d08a1e0f3b6fd1920c4015e099b18a696d5e9277a584558094d",
-      "bytes": 2869,
+      "sha256": "5dfa2a2f1f90db5c74246f2f5b2a72ebaf1d18278c3522d98d54eb67f036a27a",
+      "bytes": 6,
       "raw_offset": "0x58484",
       "loaded_address": "0x32e84",
       "public_entry": "0x32e84",
       "binary_offset": 510,
-      "le_pointers": 52
+      "le_pointers": 0
+    },
+    {
+      "symbol": "map_overlay_asm_32e90",
+      "source": "src/fate/draw_map_overlays.asm",
+      "binary": "draw_map_overlays.bin",
+      "sha256": "758333d621152fd781558263d62f8904dbf707af29faff9d9adb9641d787bd27",
+      "bytes": 2,
+      "raw_offset": "0x58490",
+      "loaded_address": "0x32e90",
+      "public_entry": "0x32e90",
+      "binary_offset": 516,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "map_overlay_asm_32e99",
+      "source": "src/fate/draw_map_overlays.asm",
+      "binary": "draw_map_overlays.bin",
+      "sha256": "5dfa2a2f1f90db5c74246f2f5b2a72ebaf1d18278c3522d98d54eb67f036a27a",
+      "bytes": 6,
+      "raw_offset": "0x58499",
+      "loaded_address": "0x32e99",
+      "public_entry": "0x32e99",
+      "binary_offset": 518,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "map_overlay_asm_32f53",
+      "source": "src/fate/draw_map_overlays.asm",
+      "binary": "draw_map_overlays.bin",
+      "sha256": "8c056c85ace6e00eb47ef7b4d61ef873ed71fd62ff26b9c64dc5a23083250daa",
+      "bytes": 2662,
+      "raw_offset": "0x58553",
+      "loaded_address": "0x32f53",
+      "public_entry": "0x32f53",
+      "binary_offset": 524,
+      "le_pointers": 47
     },
     {
       "symbol": "keyboard_interrupt",

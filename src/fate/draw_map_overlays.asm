@@ -330,57 +330,19 @@ section .keep_32e28 align=1 vstart=0x32e28 follows=.keep_32e02
 section .keep_32e53 align=1 vstart=0x32e53 follows=.keep_32e28
     jnz short .branch_32e77
 
+
 section .keep_32e84 align=1 vstart=0x32e84 follows=.keep_32e53
     imul ebx
     shrd eax, edx, byte 0x10
-    mov ebx, [engine_287e7c]
+
+section .keep_32e90 align=1 vstart=0x32e90 follows=.keep_32e84
     mov ebp, eax
-    mov eax, [esp + 0x90]
+
+section .keep_32e99 align=1 vstart=0x32e99 follows=.keep_32e90
     imul ebx
     shrd eax, edx, byte 0x10
-    mov edx, [presentation_height]
-    mov esi, [esp + 0xa0]
-    shl edx, byte 0xb
-    add esi, eax
-    mov [esp + 0x2c], edx
-    lea ecx, [edx + esi]
-    mov ebx, [esp + 0x94]
-    mov edx, [esp + 0x9c]
-    add edx, ebx
-    mov [esp + 0x30], edx
-    mov edx, [presentation_width]
-    shl edx, byte 0xb
-    mov ebx, [esp + 0x30]
-    mov [esp + 0x34], edx
-    add ebx, edx
-    mov edx, [esp + 0xa0]
-    sub edx, eax
-    mov eax, edx
-    mov edx, [esp + 0x2c]
-    add edx, eax
-    mov eax, [esp + 0x9c]
-    sub eax, [esp + 0x94]
-    movzx edi, byte [esp + 0xac]
-    add eax, [esp + 0x34]
-    push edi
-    call drawline256
-    mov eax, [presentation_width]
-    mov ebx, [esp + 0x30]
-    shl eax, byte 0xb
-    add ebx, eax
-    mov edx, [presentation_height]
-    mov [esp + 0x34], ebx
-    mov ebx, [esp + 0xa0]
-    shl edx, byte 0xb
-    add ebx, ebp
-    lea ecx, [esi + edx]
-    add edx, ebx
-    mov ebx, [esp + 0x9c]
-    sub ebx, [esp + 0x90]
-    push edi
-    add eax, ebx
-    mov ebx, [esp + 0x38]
-    call drawline256
+
+section .keep_32f53 align=1 vstart=0x32f53 follows=.keep_32e99
     mov eax, [presentation_height]
     shl eax, byte 0xb
     mov ebx, [esp + 0x30]

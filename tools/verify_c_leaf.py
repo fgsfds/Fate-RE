@@ -28615,6 +28615,69 @@ LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
 ), map_overlay_facing_records))
 
 
+DATA_OFFSETS.update({
+})
+FUNCTION_ADDRESSES.update({
+})
+LEAVES.update({
+    'map_overlay_arrow_32e8a_': (0x5848a, 6),
+    'map_overlay_arrow_32e92_': (0x58492, 7),
+    'map_overlay_arrow_32e9f_': (0x5849f, 113),
+    'map_overlay_arrow_32f10_': (0x58510, 36),
+    'map_overlay_arrow_32f34_': (0x58534, 3),
+    'map_overlay_arrow_32f37_': (0x58537, 16),
+    'map_overlay_arrow_32f47_': (0x58547, 1),
+    'map_overlay_arrow_32f48_': (0x58548, 2),
+    'map_overlay_arrow_32f4a_': (0x5854a, 4),
+    'map_overlay_arrow_32f4e_': (0x5854e, 5),
+})
+LEAF_CODE_SLICES.update({
+    'map_overlay_arrow_32e8a_': ('overlay_load_arrow_y_scale_', 0, 6, 16),
+    'map_overlay_arrow_32e92_': ('overlay_load_arrow_y_scale_', 6, 13, 16),
+    'map_overlay_arrow_32e9f_': ('overlay_draw_arrow_first_edge_', 0, 113, 116),
+    'map_overlay_arrow_32f10_': ('overlay_draw_arrow_second_edge_', 0, 36, 70),
+    'map_overlay_arrow_32f34_': ('overlay_add_arrow_y_', 0, 3, 4),
+    'map_overlay_arrow_32f37_': ('overlay_draw_arrow_second_edge_', 39, 55, 70),
+    'map_overlay_arrow_32f47_': ('overlay_draw_arrow_second_edge_', 61, 62, 70),
+    'map_overlay_arrow_32f48_': ('overlay_draw_arrow_second_edge_', 55, 57, 70),
+    'map_overlay_arrow_32f4a_': ('overlay_reload_arrow_x_', 0, 4, 7),
+    'map_overlay_arrow_32f4e_': ('overlay_draw_arrow_second_edge_', 62, 67, 70),
+})
+LEAF_CONTEXT_SHA256.update({
+    'overlay_load_arrow_y_scale_': 'b00e08b1cf56742c7d971a68bbc82450aca65a4ffb9d4c98d053322f6704d93d',
+    'overlay_draw_arrow_first_edge_': '3320b2ca61aed8e5377c18e03d81ca10ee445856dd0ccb9a1d15bc0a32eb108e',
+    'overlay_draw_arrow_second_edge_': 'ab768593701dd360da4b16eaa1132aba23bd336eb24a9d591363b47d29f9fda4',
+    'overlay_add_arrow_y_': 'ced7a1301bf2140244b7daaf21c814d20994d86edd48c66dd96d8f4871ef9bcb',
+    'overlay_reload_arrow_x_': '53f03a1727b24c1a1c90b3f937a5f17c008c5f4abc5c9123a49d0f4b48447cf3',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'overlay_load_arrow_y_scale_': {2: ('_overlay_aspect_scale', False, 0)},
+    'overlay_draw_arrow_first_edge_': {2: ('_presentation_height', False, 0), 47: ('_presentation_width', False, 0), 109: ('drawline256_', True, 0)},
+    'overlay_draw_arrow_second_edge_': {1: ('_presentation_width', False, 0), 16: ('_presentation_height', False, 0), 63: ('drawline256_', True, 0)},
+    'overlay_add_arrow_y_': {},
+    'overlay_reload_arrow_x_': {},
+})
+map_overlay_arrow_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 2, 4, 9, False, [1, 2], [2, 1], 0, '_overlay_aspect_scale'],
+        [1, 18, 4, 9, False, [1, 2], [2, 2], 0, '_presentation_height'],
+        [1, 63, 4, 9, False, [1, 2], [2, 3], 0, '_presentation_width'],
+        [1, 125, 4, 9, True, [1, 2], [2, 4], 0, 'drawline256_'],
+        [1, 133, 4, 9, False, [1, 2], [2, 3], 0, '_presentation_width'],
+        [1, 148, 4, 9, False, [1, 2], [2, 2], 0, '_presentation_height'],
+        [1, 195, 4, 9, True, [1, 2], [2, 4], 0, 'drawline256_'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'overlay_load_arrow_y_scale_',
+    'overlay_draw_arrow_first_edge_',
+    'overlay_draw_arrow_second_edge_',
+    'overlay_add_arrow_y_',
+    'overlay_reload_arrow_x_',
+), map_overlay_arrow_records))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
