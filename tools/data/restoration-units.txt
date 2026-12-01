@@ -754,3 +754,4 @@ engine/automap_wall_alignment mapalign
 engine/automap_sprite_projection mapproj
 engine/clippoly_left clippass
 engine/clippoly_top cliptop
+engine/clippoly_opposite clipopp

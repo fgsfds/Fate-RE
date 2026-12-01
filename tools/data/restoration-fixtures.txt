@@ -301,3 +301,4 @@ check_automap_wall_alignment --exe {exe} --output {build}/automap-wall-alignment
 check_automap_sprite_projection --exe {exe} --output {build}/automap-sprite-projection-behavior.json | mapproj
 check_clippoly_first_pass --exe {exe} --output {build}/clippoly-first-pass-behavior.json | clippass
 check_clippoly_top_pass --exe {exe} --output {build}/clippoly-top-pass-behavior.json | cliptop clippass
+check_clippoly_opposite_pass --exe {exe} --output {build}/clippoly-opposite-pass-behavior.json | clipopp clippass cliptop
