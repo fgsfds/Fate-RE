@@ -197,10 +197,7 @@ section .fillpolygon_5c3ac align=1 vstart=0x5c3ac follows=.fillpolygon_5c37c
 section .fillpolygon_5c3d3 align=1 vstart=0x5c3d3 follows=.fillpolygon_5c3ac
     jge short .branch_484
 
-section .fillpolygon_5c3f5 align=1 vstart=0x5c3f5 follows=.fillpolygon_5c3d3
-    out dx, al
-
-section .fillpolygon_5c439 align=1 vstart=0x5c439 follows=.fillpolygon_5c3f5
+section .fillpolygon_5c439 align=1 vstart=0x5c439 follows=.fillpolygon_5c3d3
     jmp short .branch_414
 
 section .fillpolygon_5c44d align=1 vstart=0x5c44d follows=.fillpolygon_5c439
@@ -215,144 +212,33 @@ section .fillpolygon_5c495 align=1 vstart=0x5c495 follows=.fillpolygon_5c489
 section .fillpolygon_5c4e0 align=1 vstart=0x5c4e0 follows=.fillpolygon_5c495
     jge short .branch_52f
 
-section .fillpolygon_5c4e6 align=1 vstart=0x5c4e6 follows=.fillpolygon_5c4e0
-    mov ebx, dword [esp + 0x4c]
-    mov ecx, dword [esp + 0x3c]
-    mov esi, dword [esp + 0x4c]
-    mov edx, dword [esp + 0x44]
-    xor eax, eax
-    inc ebx
-    mov al, byte [engine_2891d7]
-    mov dword [esp + 0x14], ebx
-    mov ebx, dword [esp + 0x38]
-    mov edi, esi
-    add ebx, ebp
-    sar edi, 2
-    mov dword [esp + 0x10], ebx
-    mov ebx, dword [esp + 0x50]
-    add edi, edx
-    add ebx, ecx
-    mov ecx, dword [esp + 0x48]
-    mov dword [esp + 0xc], ebx
-    sub ecx, esi
-    mov ebx, esi
-    sar ecx, 2
-    and ebx, 3
-    shl ecx, 0x10
-    cmp eax, 1
+section .fillpolygon_5c531 align=1 vstart=0x5c531 follows=.fillpolygon_5c4e0
     jne near .branch_633
-    mov edx, dword [esp + 0x40]
-    mov dword [esp + 0x54], esi
-    cmp esi, edx
+
+section .fillpolygon_5c541 align=1 vstart=0x5c541 follows=.fillpolygon_5c531
     jg short .branch_5c3
-    mov al, byte [ebx + pow2char]
-    mov edx, 0x3c5
-    and eax, 0xff
-    mov ebx, dword [esp + 0x50]
-    out dx, al
-    mov esi, ebp
-    mov eax, dword [globalbufplc]
-    xor edx, edx
-    call mhline
-    mov eax, dword [esp + 0xc]
-    mov dword [esp + 0x50], eax
-    mov eax, dword [esp + 0x14]
-    mov ebp, dword [esp + 0x10]
-    mov dword [esp + 0x54], eax
-    mov eax, dword [esp + 0x54]
-    cmp eax, dword [esp + 0x40]
+
+section .fillpolygon_5c582 align=1 vstart=0x5c582 follows=.fillpolygon_5c541
     jg near .branch_717
-    and eax, 3
-    mov al, byte [eax + pow2char]
-    mov edx, 0x3c5
-    mov edi, dword [esp + 0x54]
-    mov ecx, dword [esp + 0x48]
-    and eax, 0xff
-    mov ebx, dword [esp + 0x50]
-    out dx, al
-    mov esi, ebp
-    mov eax, dword [esp + 0x44]
-    sar edi, 2
-    mov edx, dword [esp + 0x54]
-    add edi, eax
-    sub ecx, edx
-    mov eax, dword [globalbufplc]
-    sar ecx, 2
-    xor edx, edx
-    shl ecx, 0x10
-    call mhlineskipmodify
-    mov eax, dword [esp + 0x3c]
-    mov ebx, dword [esp + 0x50]
-    mov esi, dword [esp + 0x54]
-    mov ecx, dword [esp + 0x38]
-    inc esi
-    add ebx, eax
-    add ebp, ecx
-    mov dword [esp + 0x50], ebx
-    mov dword [esp + 0x54], esi
+
+section .fillpolygon_5c5e8 align=1 vstart=0x5c5e8 follows=.fillpolygon_5c582
     jmp short .branch_5c3
-    mov eax, 4
-    mov edx, 0x3ce
-    out dx, al
-    mov dword [esp + 0x54], esi
+
+section .fillpolygon_5c5f9 align=1 vstart=0x5c5f9 follows=.fillpolygon_5c5e8
     mov eax, esi
     cmp eax, dword [esp + 0x40]
     jg short .branch_689
-    mov al, byte [ebx + pow2char]
-    mov edx, 0x3c5
-    and eax, 0xff
-    out dx, al
-    mov edx, 0x3cf
-    mov eax, ebx
-    mov esi, ebp
-    out dx, al
-    mov ebx, dword [esp + 0x50]
-    mov eax, dword [globalbufplc]
-    xor edx, edx
-    call thline
-    mov eax, dword [esp + 0xc]
-    mov dword [esp + 0x50], eax
-    mov eax, dword [esp + 0x14]
-    mov ebp, dword [esp + 0x10]
-    mov dword [esp + 0x54], eax
-    mov eax, dword [esp + 0x54]
-    cmp eax, dword [esp + 0x40]
+
+section .fillpolygon_5c648 align=1 vstart=0x5c648 follows=.fillpolygon_5c5f9
     jg short .branch_6ff
-    mov ebx, eax
-    and ebx, 3
-    mov al, byte [ebx + pow2char]
-    mov edx, 0x3c5
-    mov edi, dword [esp + 0x54]
-    and eax, 0xff
-    mov esi, dword [esp + 0x44]
-    out dx, al
-    mov edx, 0x3cf
-    mov eax, ebx
-    mov ecx, dword [esp + 0x48]
-    out dx, al
-    sar edi, 2
-    mov edx, dword [esp + 0x54]
-    mov ebx, dword [esp + 0x50]
-    mov eax, dword [globalbufplc]
-    add edi, esi
-    sub ecx, edx
-    mov esi, ebp
-    sar ecx, 2
+
+section .fillpolygon_5c68d align=1 vstart=0x5c68d follows=.fillpolygon_5c648
     xor edx, edx
-    shl ecx, 0x10
-    call thlineskipmodify
-    mov eax, dword [esp + 0x3c]
-    mov ebx, dword [esp + 0x50]
-    mov esi, dword [esp + 0x54]
-    mov ecx, dword [esp + 0x38]
-    inc esi
-    add ebx, eax
-    add ebp, ecx
-    mov dword [esp + 0x50], ebx
-    mov dword [esp + 0x54], esi
+
+section .fillpolygon_5c6b4 align=1 vstart=0x5c6b4 follows=.fillpolygon_5c68d
     jmp short .branch_689
 
-section .fillpolygon_5c6db align=1 vstart=0x5c6db follows=.fillpolygon_5c4e6
+section .fillpolygon_5c6db align=1 vstart=0x5c6db follows=.fillpolygon_5c6b4
     jmp near .branch_491
 
 section .fillpolygon_5c702 align=1 vstart=0x5c702 follows=.fillpolygon_5c6db
