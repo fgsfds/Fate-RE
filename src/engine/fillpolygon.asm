@@ -1,6 +1,5 @@
 ; Fill the projected polygon using opaque, masked or translucent spans.
 BITS 32
-ORG 0x5bfb7
 
 chainplace equ 0x286b4c
 chainstat equ 0x14003
@@ -35,7 +34,51 @@ thlineskipmodify equ 0x74c40
 faketimerhandler equ 0x31ec4
 transmaskvline_restore equ 0x4abbe
 
+section .fillpolygon_5bfb7 align=1 vstart=0x5bfb7 follows=.text
 fillpolygon_:
+; Retained branches use the original virtual targets across sections.
+.branch_023 equ 0x5bfda
+.branch_03b equ 0x5bff2
+.branch_04c equ 0x5c003
+.branch_054 equ 0x5c00b
+.branch_079 equ 0x5c030
+.branch_08e equ 0x5c045
+.branch_0a4 equ 0x5c05b
+.branch_0cb equ 0x5c082
+.branch_0dd equ 0x5c094
+.branch_168 equ 0x5c11f
+.branch_19a equ 0x5c151
+.branch_1a2 equ 0x5c159
+.branch_1cb equ 0x5c182
+.branch_1fb equ 0x5c1b2
+.branch_203 equ 0x5c1ba
+.branch_207 equ 0x5c1be
+.branch_298 equ 0x5c24f
+.branch_2a3 equ 0x5c25a
+.branch_2bd equ 0x5c274
+.branch_2dd equ 0x5c294
+.branch_2e5 equ 0x5c29c
+.branch_2f9 equ 0x5c2b0
+.branch_315 equ 0x5c2cc
+.branch_316 equ 0x5c2cd
+.branch_3f9 equ 0x5c3b0
+.branch_414 equ 0x5c3cb
+.branch_484 equ 0x5c43b
+.branch_491 equ 0x5c448
+.branch_49b equ 0x5c452
+.branch_4d7 equ 0x5c48e
+.branch_52f equ 0x5c4e6
+.branch_5c3 equ 0x5c57a
+.branch_633 equ 0x5c5ea
+.branch_689 equ 0x5c640
+.branch_6ff equ 0x5c6b6
+.branch_717 equ 0x5c6ce
+.branch_729 equ 0x5c6e0
+.branch_765 equ 0x5c71c
+.branch_785 equ 0x5c73c
+.branch_789 equ 0x5c740
+.branch_7cf equ 0x5c786
+
     push ebx
     push ecx
     push edx
@@ -43,194 +86,65 @@ fillpolygon_:
     push edi
     push ebp
     sub esp, 0x58
-    mov ebx, eax
-    mov edx, 0x7fffffff
-    mov ecx, 0x80000000
-    dec eax
-    mov dword [esp], edx
-    mov dword [esp + 8], ecx
-    mov dword [esp + 0x1c], eax
+
+section .fillpolygon_5bfd8 align=1 vstart=0x5bfd8 follows=.fillpolygon_5bfb7
     jmp short .branch_054
 
-.branch_023:
-    mov eax, dword [esi*4 + ry1]
-    mov dword [esp + 0x24], eax
-    mov eax, dword [esp]
-    mov edi, dword [esp + 0x24]
-    cmp eax, edi
+section .fillpolygon_5bfee align=1 vstart=0x5bfee follows=.fillpolygon_5bfd8
     jl short .branch_03b
-    mov eax, edi
 
-.branch_03b:
-    mov ebp, dword [esp + 0x24]
-    mov dword [esp], eax
-    mov eax, dword [esp + 8]
-    cmp eax, ebp
+section .fillpolygon_5bfff align=1 vstart=0x5bfff follows=.fillpolygon_5bfee
     jg short .branch_04c
-    mov eax, ebp
 
-.branch_04c:
-    mov dword [esp + 8], eax
-    dec dword [esp + 0x1c]
-
-.branch_054:
-    mov esi, dword [esp + 0x1c]
-    test esi, esi
+section .fillpolygon_5c011 align=1 vstart=0x5c011 follows=.fillpolygon_5bfff
     jge short .branch_023
-    mov edi, dword [esp]
-    mov ebp, dword [esp + 8]
-    sar edi, 0x10
-    sar ebp, 0x10
-    mov dword [esp], edi
-    mov dword [esp + 8], ebp
-    test edi, edi
+
+section .fillpolygon_5c029 align=1 vstart=0x5c029 follows=.fillpolygon_5c011
     jge short .branch_079
-    xor edx, edx
-    mov dword [esp], edx
 
-.branch_079:
-    mov eax, dword [esp + 8]
-    mov ecx, dword [presentation_height]
-    cmp eax, ecx
+section .fillpolygon_5c03c align=1 vstart=0x5c03c follows=.fillpolygon_5c029
     jl short .branch_08e
-    lea eax, [ecx - 1]
-    mov dword [esp + 8], eax
 
-.branch_08e:
-    mov esi, engine_1a8960
-    mov eax, dword [esp]
-    mov edx, dword [esp + 8]
-    mov dword [esp + 0x30], esi
-    mov dword [esp + 0x24], eax
+section .fillpolygon_5c059 align=1 vstart=0x5c059 follows=.fillpolygon_5c03c
     jmp short .branch_0cb
 
-.branch_0a4:
-    mov ecx, dword [esp + 0x30]
-    mov dword [eax*4 + engine_1e4d20], ecx
-    add ecx, 0x2a
-    mov dword [eax*4 + engine_1e2a60], ecx
-    mov ecx, dword [esp + 0x30]
-    lea esi, [eax + 1]
-    add ecx, 0x54
-    mov dword [esp + 0x24], esi
-    mov dword [esp + 0x30], ecx
-
-.branch_0cb:
-    mov eax, dword [esp + 0x24]
-    cmp eax, edx
+section .fillpolygon_5c088 align=1 vstart=0x5c088 follows=.fillpolygon_5c059
     jle short .branch_0a4
-    dec ebx
-    mov dword [esp + 0x1c], ebx
+
+section .fillpolygon_5c08f align=1 vstart=0x5c08f follows=.fillpolygon_5c088
     jmp near .branch_207
 
-.branch_0dd:
-    mov ebx, edi
-    shl ebx, 2
-    mov eax, dword [ebx + engine_1c5160]
-    shl eax, 2
-    mov ecx, dword [ebx + ry1]
-    mov ebp, dword [eax + ry1]
-    mov esi, ecx
-    mov edi, ebp
-    sar esi, 0x10
-    sar edi, 0x10
-    mov dword [esp + 4], ecx
-    cmp esi, edi
+section .fillpolygon_5c0be align=1 vstart=0x5c0be follows=.fillpolygon_5c08f
     je near .branch_203
-    mov ebx, dword [ebx + rx1]
-    mov eax, dword [eax + rx1]
-    mov dword [esp + 0x4c], ebx
-    mov dword [esp + 0x48], eax
-    mov ebx, ebp
-    mov edx, dword [esp + 0x4c]
-    sub ebx, ecx
-    sub eax, edx
-    mov edx, eax
-    sar edx, 0x10
-    shl eax, 0x10
+
+section .fillpolygon_5c0ea align=1 vstart=0x5c0ea follows=.fillpolygon_5c0be
     idiv ebx
-    mov ecx, eax
-    cmp edi, esi
+
+section .fillpolygon_5c0f0 align=1 vstart=0x5c0f0 follows=.fillpolygon_5c0ea
     jle short .branch_1a2
-    mov ebx, esi
-    shl ebx, 0x10
-    mov ebp, dword [esp + 4]
-    add ebx, 0xffff
-    sub ebx, ebp
-    mov ebp, ebx
-    mov ebx, eax
-    mov eax, ebp
+
+section .fillpolygon_5c109 align=1 vstart=0x5c109 follows=.fillpolygon_5c0f0
     imul ebx
     shrd eax, edx, 0x10
-    mov edx, dword [esp + 0x4c]
-    add edx, eax
-    mov dword [esp + 0x24], esi
-    mov dword [esp + 0x4c], edx
+
+section .fillpolygon_5c11d align=1 vstart=0x5c11d follows=.fillpolygon_5c109
     jmp short .branch_19a
 
-.branch_168:
-    mov eax, dword [esp + 0x4c]
-    sar eax, 0x10
-    mov esi, eax
-    mov eax, dword [esp + 0x24]
-    mov ebx, dword [eax*4 + engine_1e2a60]
-    lea ebp, [ebx + 2]
-    mov edx, dword [esp + 0x4c]
-    mov dword [eax*4 + engine_1e2a60], ebp
-    add edx, ecx
-    mov word [ebx], si
-    lea ebx, [eax + 1]
-    mov dword [esp + 0x4c], edx
-    mov dword [esp + 0x24], ebx
-
-.branch_19a:
-    cmp edi, dword [esp + 0x24]
+section .fillpolygon_5c155 align=1 vstart=0x5c155 follows=.fillpolygon_5c11d
     jg short .branch_168
     jmp short .branch_203
 
-.branch_1a2:
-    mov ebx, edi
-    shl ebx, 0x10
-    add ebx, 0xffff
-    sub ebx, ebp
-    mov ebp, ebx
-    mov ebx, eax
-    mov eax, ebp
+section .fillpolygon_5c16c align=1 vstart=0x5c16c follows=.fillpolygon_5c155
     imul ebx
     shrd eax, edx, 0x10
-    mov ebx, dword [esp + 0x48]
-    add ebx, eax
-    mov dword [esp + 0x24], edi
-    mov dword [esp + 0x48], ebx
+
+section .fillpolygon_5c180 align=1 vstart=0x5c180 follows=.fillpolygon_5c16c
     jmp short .branch_1fb
 
-.branch_1cb:
-    mov eax, dword [esp + 0x48]
-    sar eax, 0x10
-    mov edi, eax
-    mov eax, ebx
-    mov ebx, dword [ebx*4 + engine_1e4d20]
-    lea ebp, [ebx + 2]
-    mov dword [eax*4 + engine_1e4d20], ebp
-    mov ebp, eax
-    mov word [ebx], di
-    mov edi, dword [esp + 0x48]
-    inc ebp
-    add edi, ecx
-    mov dword [esp + 0x24], ebp
-    mov dword [esp + 0x48], edi
-
-.branch_1fb:
-    mov ebx, dword [esp + 0x24]
-    cmp esi, ebx
+section .fillpolygon_5c1b8 align=1 vstart=0x5c1b8 follows=.fillpolygon_5c180
     jg short .branch_1cb
 
-.branch_203:
-    dec dword [esp + 0x1c]
-
-.branch_207:
-    mov edi, dword [esp + 0x1c]
-    test edi, edi
+section .fillpolygon_5c1c4 align=1 vstart=0x5c1c4 follows=.fillpolygon_5c1b8
     jge near .branch_0dd
     mov ebx, dword [engine_286bac]
     mov eax, dword [globalx1]
@@ -266,20 +180,14 @@ fillpolygon_:
     shl ebx, 2
     shl eax, 2
     jmp short .branch_2a3
-
-.branch_298:
     mov ebx, dword [asm2]
     mov eax, dword [asm1]
-
-.branch_2a3:
     call setuphlineasm4
     mov esi, engine_1a8960
     mov eax, dword [esp]
     mov dword [esp + 0x30], esi
     mov dword [esp + 0x24], eax
     jmp near .branch_7cf
-
-.branch_2bd:
     mov edi, dword [esp + 0x30]
     mov eax, dword [eax*4 + engine_1e4d20]
     sub eax, edi
@@ -289,14 +197,10 @@ fillpolygon_:
     mov dword [esp + 0x34], ebx
     mov dword [esp + 0x1c], eax
     jmp near .branch_789
-
-.branch_2dd:
     mov eax, ebp
     xor esi, esi
     xor edi, edi
     jmp short .branch_316
-
-.branch_2e5:
     mov edx, dword [esp + 0x30]
     lea ebp, [eax + eax]
     add ebp, edx
@@ -304,8 +208,6 @@ fillpolygon_:
     cmp cx, word [ebx]
     jge short .branch_2f9
     mov esi, eax
-
-.branch_2f9:
     mov ebx, dword [esp + 0x34]
     lea ecx, [eax + eax]
     mov ebp, dword [esp + 0x34]
@@ -316,11 +218,7 @@ fillpolygon_:
     cmp cx, word [ebx]
     jge short .branch_315
     mov edi, eax
-
-.branch_315:
     dec eax
-
-.branch_316:
     mov ebp, dword [esp + 0x30]
     lea ebx, [esi + esi]
     add ebx, ebp
@@ -386,16 +284,12 @@ fillpolygon_:
     cmp eax, ebx
     jl short .branch_3f9
     mov eax, ebx
-
-.branch_3f9:
     mov dword [esp + 0x20], eax
     mov eax, dword [esp + 0x24]
     mov ecx, dword [chainplace]
     mov eax, dword [eax*4 + row_offset]
     add eax, ecx
     mov dword [esp + 0x44], eax
-
-.branch_414:
     mov eax, dword [esp + 0x4c]
     cmp eax, dword [esp + 0x20]
     jge short .branch_484
@@ -428,17 +322,11 @@ fillpolygon_:
     mov dword [esp + 0x50], ebx
     mov dword [esp + 0x4c], esi
     jmp short .branch_414
-
-.branch_484:
     mov eax, dword [esp + 0x2c]
     mov dword [asm1], eax
     mov eax, dword [esp + 0x28]
-
-.branch_491:
     mov dword [asm2], eax
     jmp near .branch_785
-
-.branch_49b:
     mov ebx, dword [esp + 0x4c]
     mov esi, dword [esp + 0x50]
     mov ecx, dword [globalshade]
@@ -454,8 +342,6 @@ fillpolygon_:
     mov ebx, 0xffffffff
     call hlineasm4
     jmp near .branch_785
-
-.branch_4d7:
     cmp byte [chainstat], 0
     je near .branch_729
     mov edi, dword [chainplace]
@@ -478,8 +364,6 @@ fillpolygon_:
     cmp eax, edx
     jge short .branch_52f
     mov dword [esp + 0x40], eax
-
-.branch_52f:
     mov ebx, dword [esp + 0x4c]
     mov ecx, dword [esp + 0x3c]
     mov esi, dword [esp + 0x4c]
@@ -523,8 +407,6 @@ fillpolygon_:
     mov eax, dword [esp + 0x14]
     mov ebp, dword [esp + 0x10]
     mov dword [esp + 0x54], eax
-
-.branch_5c3:
     mov eax, dword [esp + 0x54]
     cmp eax, dword [esp + 0x40]
     jg near .branch_717
@@ -557,8 +439,6 @@ fillpolygon_:
     mov dword [esp + 0x50], ebx
     mov dword [esp + 0x54], esi
     jmp short .branch_5c3
-
-.branch_633:
     mov eax, 4
     mov edx, 0x3ce
     out dx, al
@@ -583,8 +463,6 @@ fillpolygon_:
     mov eax, dword [esp + 0x14]
     mov ebp, dword [esp + 0x10]
     mov dword [esp + 0x54], eax
-
-.branch_689:
     mov eax, dword [esp + 0x54]
     cmp eax, dword [esp + 0x40]
     jg short .branch_6ff
@@ -621,22 +499,16 @@ fillpolygon_:
     mov dword [esp + 0x50], ebx
     mov dword [esp + 0x54], esi
     jmp short .branch_689
-
-.branch_6ff:
     mov eax, dword [esp + 0x48]
     mov ebx, dword [esp + 0x4c]
     mov ecx, dword [transarea]
     sub eax, ebx
     add ecx, eax
     mov dword [transarea], ecx
-
-.branch_717:
     mov eax, dword [esp + 0x3c]
     mov dword [asm1], eax
     mov eax, dword [esp + 0x38]
     jmp near .branch_491
-
-.branch_729:
     mov ecx, dword [esp + 0x4c]
     mov eax, dword [eax + row_offset]
     add eax, ecx
@@ -654,8 +526,6 @@ fillpolygon_:
     xor edx, edx
     call mhline
     jmp short .branch_785
-
-.branch_765:
     mov edi, dword [esp + 0x44]
     mov ebx, dword [esp + 0x50]
     mov eax, dword [globalbufplc]
@@ -664,11 +534,7 @@ fillpolygon_:
     call thline
     mov eax, dword [esp + 0x18]
     add dword [transarea], eax
-
-.branch_785:
     dec dword [esp + 0x1c]
-
-.branch_789:
     mov ebp, dword [esp + 0x1c]
     test ebp, ebp
     jge near .branch_2dd
@@ -686,8 +552,6 @@ fillpolygon_:
     add ebx, eax
     mov dword [esp + 0x24], esi
     mov dword [engine_286ad4], ebx
-
-.branch_7cf:
     mov eax, dword [esp + 0x24]
     cmp eax, dword [esp + 8]
     jle near .branch_2bd

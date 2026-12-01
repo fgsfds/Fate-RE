@@ -759,3 +759,4 @@ engine/clippoly_stitch clipjnl /4r /s /or /bt=dos /dSTITCH_EDGE=0
 engine/clippoly_stitch clipjnt /4r /s /or /bt=dos /dSTITCH_EDGE=1
 engine/clippoly_stitch clipjnr /4r /s /or /bt=dos /dSTITCH_EDGE=2
 engine/clippoly_stitch clipjnb /4r /s /or /bt=dos /dSTITCH_EDGE=3
+engine/fillpolygon_edges polyedge

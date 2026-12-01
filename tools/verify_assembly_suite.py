@@ -3062,6 +3062,28 @@ CLIPPOLY_POINTERS = {
     0xd0b: 0x251160, 0xd1d: 0x251160, 0xd3e: 0x258560, 0xd45: 0x258560,
     0xd4c: 0x245160, 0xd53: 0x245160, 0xd5a: 0x245160, 0xd61: 0x245160,
 }
+FILLPOLYGON_PARTS = (
+    ('fillpolygon_asm_5bfb7', 0x5bfb7, 9),
+    ('fillpolygon_asm_5bfd8', 0x5bfd8, 2),
+    ('fillpolygon_asm_5bfee', 0x5bfee, 2),
+    ('fillpolygon_asm_5bfff', 0x5bfff, 2),
+    ('fillpolygon_asm_5c011', 0x5c011, 2),
+    ('fillpolygon_asm_5c029', 0x5c029, 2),
+    ('fillpolygon_asm_5c03c', 0x5c03c, 2),
+    ('fillpolygon_asm_5c059', 0x5c059, 2),
+    ('fillpolygon_asm_5c088', 0x5c088, 2),
+    ('fillpolygon_asm_5c08f', 0x5c08f, 5),
+    ('fillpolygon_asm_5c0be', 0x5c0be, 6),
+    ('fillpolygon_asm_5c0ea', 0x5c0ea, 2),
+    ('fillpolygon_asm_5c0f0', 0x5c0f0, 2),
+    ('fillpolygon_asm_5c109', 0x5c109, 6),
+    ('fillpolygon_asm_5c11d', 0x5c11d, 2),
+    ('fillpolygon_asm_5c155', 0x5c155, 4),
+    ('fillpolygon_asm_5c16c', 0x5c16c, 6),
+    ('fillpolygon_asm_5c180', 0x5c180, 2),
+    ('fillpolygon_asm_5c1b8', 0x5c1b8, 2),
+    ('fillpolygon_asm_5c1c4', 0x5c1c4, 1501),
+)
 FILLPOLYGON_POINTERS = {
     0x026: 0x251160, 0x07f: 0x307e8c, 0x08f: 0x228960, 0x0ab: 0x264d20,
     0x0b5: 0x262a60, 0x0e4: 0x245160, 0x0ed: 0x251160, 0x0f3: 0x251160,
@@ -4207,7 +4229,10 @@ ROUTINES = [
     ('strcpy_', 'runtime/dos_helpers.asm', 'dos_helpers.bin', 0x60333, 31, {}),
     ('_cstart_', 'runtime/cstart.asm', 'cstart.bin', 0x5ff08, 716, CSTART_POINTERS),
     ('setxmode_', 'engine/setxmode.asm', 'setxmode.bin', 0x5c7a1, 1528, SETXMODE_POINTERS),
-    ('fillpolygon_', 'engine/fillpolygon.asm', 'fillpolygon.bin', 0x5bfb7, 2026, FILLPOLYGON_POINTERS),
+    *((name, 'engine/fillpolygon.asm', 'fillpolygon.bin', address, size,
+       {site + 0x5bfb7 - address: target for site, target in FILLPOLYGON_POINTERS.items()
+        if address <= site + 0x5bfb7 < address + size})
+      for name, address, size in FILLPOLYGON_PARTS),
     *((name, 'engine/clippoly.asm', 'clippoly.bin', address, size,
        {site + 0x5b230 - address: target for site, target in CLIPPOLY_POINTERS.items()
         if address <= site + 0x5b230 < address + size})
@@ -5213,7 +5238,7 @@ GROUP_SLICES = {
                 'thline_': (0, 290), 'thlineskipmodify_': (80, 290)}
 
 # The renderers pack their NASM sections in part order.
-for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS, DRAWALLS_PARTS, GETZRANGE_PARTS, CLIPMOVE_PARTS, GETCLIPLINES_PARTS, NEARTAG_PARTS, HITSCAN_PARTS, ROTATED_SPRITE_PARTS, DRAWMAPVIEW_PARTS, CLIPPOLY_PARTS):
+for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS, DRAWALLS_PARTS, GETZRANGE_PARTS, CLIPMOVE_PARTS, GETCLIPLINES_PARTS, NEARTAG_PARTS, HITSCAN_PARTS, ROTATED_SPRITE_PARTS, DRAWMAPVIEW_PARTS, CLIPPOLY_PARTS, FILLPOLYGON_PARTS):
     _group_size = sum(size for _, _, size in _parts)
     _group_offset = 0
     for _name, _, _size in _parts:
@@ -5653,7 +5678,9 @@ DATA_POINTER_SITES = {
 
                       '_cstart_': CSTART_POINTERS.keys() - {0x070, 0x19e, 0x294},
                       'setxmode_': SETXMODE_POINTERS.keys(),
-                      'fillpolygon_': FILLPOLYGON_POINTERS.keys(),
+                      **{name: tuple(site + 0x5bfb7 - address for site in FILLPOLYGON_POINTERS
+                                      if address <= site + 0x5bfb7 < address + size)
+                         for name, address, size in FILLPOLYGON_PARTS},
                       **{name: tuple(site + 0x5b230 - address for site in CLIPPOLY_POINTERS
                                       if address <= site + 0x5b230 < address + size)
                          for name, address, size in CLIPPOLY_PARTS},
