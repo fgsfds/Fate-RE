@@ -28941,6 +28941,77 @@ LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
 ), map_overlay_wall_edge_records))
 
 
+DATA_OFFSETS.update({
+    '_overlay_tile_height': 0x1f4020,
+})
+FUNCTION_ADDRESSES.update({
+})
+LEAVES.update({
+    'map_overlay_floor_sprite_332c0_': (0x588c0, 21),
+    'map_overlay_floor_sprite_332db_': (0x588db, 53),
+    'map_overlay_floor_sprite_33322_': (0x58922, 14),
+    'map_overlay_floor_sprite_33332_': (0x58932, 2),
+    'map_overlay_floor_sprite_33334_': (0x58934, 83),
+    'map_overlay_floor_sprite_33390_': (0x58990, 44),
+    'map_overlay_floor_sprite_333cb_': (0x589cb, 27),
+    'map_overlay_floor_sprite_33310_': (0x58910, 14),
+    'map_overlay_floor_sprite_33320_': (0x58920, 2),
+})
+LEAF_CODE_SLICES.update({
+    'map_overlay_floor_sprite_332c0_': ('overlay_floor_sprite_visible_', 0, 21, 30),
+    'map_overlay_floor_sprite_332db_': ('overlay_floor_sprite_offsets_', 0, 53, 54),
+    'map_overlay_floor_sprite_33322_': ('overlay_floor_sprite_flipped_y_', 0, 14, 19),
+    'map_overlay_floor_sprite_33332_': ('overlay_floor_sprite_negate_y_', 0, 2, 3),
+    'map_overlay_floor_sprite_33334_': ('overlay_floor_sprite_load_dimensions_', 0, 83, 86),
+    'map_overlay_floor_sprite_33390_': ('overlay_floor_sprite_scale_y_', 0, 44, 47),
+    'map_overlay_floor_sprite_333cb_': ('overlay_floor_sprite_store_first_x_', 0, 27, 30),
+})
+LEAF_CODE_SLICES.update({
+    'map_overlay_floor_sprite_33310_': ('overlay_wall_sprite_flipped_', 0, 14, 23),
+    'map_overlay_floor_sprite_33320_': ('overlay_negate_wall_sprite_offset_', 0, 2, 3),
+})
+LEAF_CONTEXT_SHA256.update({
+    'overlay_floor_sprite_visible_': '21267dcadeb9cc48c64076217a7dea1ff410a56ba19fc8407613e04d7d4c1b90',
+    'overlay_floor_sprite_offsets_': '030a265db5087bdee08dd1a5686336b9a815356e751c27e555a622a449f95927',
+    'overlay_floor_sprite_flipped_y_': '917ba3ffb9e404f9658cf336e62d44bd9f4c69d65804a4384217b3441ac20342',
+    'overlay_floor_sprite_negate_y_': 'c91945c32771194a2b4c3157ed3aeb290cc46f93c6d5afa42c5c640f843e177d',
+    'overlay_floor_sprite_load_dimensions_': 'cf6db5295a2041cf1d534c81683230e224289e910c4330ec68d83838df542baa',
+    'overlay_floor_sprite_scale_y_': '6dd5cdae32b77ac244d15558d6bf603f5cadc39bd1e7cf9a571f365a0cf57197',
+    'overlay_floor_sprite_store_first_x_': 'cd1f8fc8d7555027644db50155074435eb654c542292edaccd3da739a53364f2',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'overlay_floor_sprite_visible_': {3: ('_listener_index', False, 0), 9: ('_player_mode', False, 0)},
+    'overlay_floor_sprite_offsets_': {7: ('_sprite_tile_animation', False, 0), 31: ('_sprite_tile_animation', False, 0)},
+    'overlay_floor_sprite_flipped_y_': {},
+    'overlay_floor_sprite_negate_y_': {},
+    'overlay_floor_sprite_load_dimensions_': {27: ('_overlay_sprite_sine', False, 0), 39: ('_overlay_tile_width', False, 0), 60: ('_overlay_tile_height', False, 0)},
+    'overlay_floor_sprite_scale_y_': {26: ('_overlay_sprite_sine', False, 0)},
+    'overlay_floor_sprite_store_first_x_': {},
+})
+map_overlay_floor_sprite_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 3, 4, 9, False, [1, 2], [2, 1], 0, '_listener_index'],
+        [1, 9, 4, 9, False, [1, 2], [2, 2], 0, '_player_mode'],
+        [1, 37, 4, 9, False, [1, 2], [2, 3], 0, '_sprite_tile_animation'],
+        [1, 61, 4, 9, False, [1, 2], [2, 3], 0, '_sprite_tile_animation'],
+        [1, 133, 4, 9, False, [1, 2], [2, 4], 0, '_overlay_sprite_sine'],
+        [1, 145, 4, 9, False, [1, 2], [2, 5], 0, '_overlay_tile_width'],
+        [1, 166, 4, 9, False, [1, 2], [2, 6], 0, '_overlay_tile_height'],
+        [1, 218, 4, 9, False, [1, 2], [2, 4], 0, '_overlay_sprite_sine'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'overlay_floor_sprite_visible_',
+    'overlay_floor_sprite_offsets_',
+    'overlay_floor_sprite_flipped_y_',
+    'overlay_floor_sprite_negate_y_',
+    'overlay_floor_sprite_load_dimensions_',
+    'overlay_floor_sprite_scale_y_',
+    'overlay_floor_sprite_store_first_x_',
+), map_overlay_floor_sprite_records))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

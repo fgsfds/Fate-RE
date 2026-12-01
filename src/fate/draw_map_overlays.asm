@@ -435,79 +435,28 @@ section .keep_33278 align=1 vstart=0x33278 follows=.keep_33249
     adc edx, ebx
     shrd eax, edx, byte 0x10
 
+.branch_332c0 equ 0x332c0
+.branch_33322 equ 0x33322
+.branch_33334 equ 0x33334
+
 section .keep_332bb align=1 vstart=0x332bb follows=.keep_33278
     jmp near .branch_3374d
 
-.branch_332c0:
-    movsx eax, word [listener_index]
-    mov al, [eax + player_mode]
-    and eax, strict dword 0xff
-    cmp eax, 0x1
+section .keep_332d5 align=1 vstart=0x332d5 follows=.keep_332bb
     jnz near .branch_33752
-    movsx ebx, word [ebp + 0xe]
-    mov eax, [nosplit ebx*4 + picanm]
-    sar eax, byte 0x8
-    and eax, strict dword 0xff
-    movsx edx, al
-    movsx eax, byte [ebp + 0x16]
-    add eax, edx
-    mov edx, [nosplit ebx*4 + picanm]
-    sar edx, byte 0x10
-    and edx, strict dword 0xff
-    movsx esi, byte [ebp + 0x17]
-    movsx edx, dl
-    add esi, edx
-    mov dx, [ebp + 0xc]
-    xor dh, dh
-    and dl, 0x4
-    movsx edx, dx
-    test edx, edx
+
+section .keep_3331e align=1 vstart=0x3331e follows=.keep_332d5
     jng short .branch_33322
-    neg eax
 
-.branch_33322:
-    mov dx, [ebp + 0xc]
-    xor dh, dh
-    and dl, 0x8
-    movsx edx, dx
-    test edx, edx
+section .keep_33330 align=1 vstart=0x33330 follows=.keep_3331e
     jng short .branch_33334
-    neg esi
 
-.branch_33334:
-    movsx edx, word [ebp + 0x1c]
-    mov [esp + 0xa4], edx
-    add edx, strict dword 0x200
-    and edx, strict dword 0x7ff
-    movsx edx, word [nosplit edx*2 + sintable]
-    mov [esp + 0x20], edx
-    movsx edx, word [nosplit ebx*2 + tilesizx]
-    mov [esp + 0x1c], edx
-    xor edx, edx
-    mov dl, [ebp + 0x14]
-    mov [esp + 0x14], edx
-    movsx edx, word [nosplit ebx*2 + tilesizy]
-    mov [esp + 0x18], edx
-    xor edx, edx
-    mov dl, [ebp + 0x15]
-    mov [esp + 0x10], edx
-    mov edx, [esp + 0x1c]
-    sar edx, 1
+section .keep_33387 align=1 vstart=0x33387 follows=.keep_33330
     mov ebp, [esp + 0x14]
     add eax, edx
     imul ebp, eax
-    mov eax, [esp + 0x18]
-    sar eax, 1
-    mov edx, [esp + 0x10]
-    add eax, esi
-    imul edx, eax
-    mov ecx, [esp + 0xa4]
-    movsx ecx, word [nosplit ecx*2 + sintable]
-    mov ebx, ebp
-    mov esi, [esp + 0x20]
-    mov edi, edx
-    mov eax, ecx
-    mov [esp + 0x24], edx
+
+section .keep_333bc align=1 vstart=0x333bc follows=.keep_33387
     imul ebx
     xchg eax, esi
     mov ebx, edx
@@ -515,14 +464,8 @@ section .keep_332bb align=1 vstart=0x332bb follows=.keep_33278
     add eax, esi
     adc edx, ebx
     shrd eax, edx, byte 0x10
-    mov edx, [esp + 0x78]
-    mov esi, [esp + 0x20]
-    mov ebx, [esp + 0x24]
-    mov edi, ebp
-    neg esi
-    add edx, eax
-    mov eax, ecx
-    mov [esp + 0x9c], edx
+
+section .keep_333e6 align=1 vstart=0x333e6 follows=.keep_333bc
     imul ebx
     xchg eax, esi
     mov ebx, edx

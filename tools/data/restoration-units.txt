@@ -793,3 +793,4 @@ fate/map_overlay_billboard ovbill
 fate/map_overlay_icon ovicon
 fate/map_overlay_wall_sprite ovwalls
 fate/map_overlay_wall_edge ovedges
+fate/map_overlay_floor_sprite ovfloor

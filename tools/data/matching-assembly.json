@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 2883,
-  "unique_code_bytes": 152962,
-  "le_pointers": 8066,
+  "routines": 2889,
+  "unique_code_bytes": 152702,
+  "le_pointers": 8058,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -2773,13 +2773,85 @@
       "symbol": "map_overlay_asm_332bb",
       "source": "src/fate/draw_map_overlays.asm",
       "binary": "draw_map_overlays.bin",
-      "sha256": "b95e0ba10b49a8b328c9909d12a90c03184be84ee44095be73af4f750a621bf6",
-      "bytes": 1790,
+      "sha256": "c6eeaa5d374c275935947d87b05bfe5b46f7ffeebc0f965e2c753f5b53d5dee3",
+      "bytes": 5,
       "raw_offset": "0x588bb",
       "loaded_address": "0x332bb",
       "public_entry": "0x332bb",
       "binary_offset": 659,
-      "le_pointers": 30
+      "le_pointers": 0
+    },
+    {
+      "symbol": "map_overlay_asm_332d5",
+      "source": "src/fate/draw_map_overlays.asm",
+      "binary": "draw_map_overlays.bin",
+      "sha256": "dad5bfed537bd9e0842199a7299a8e225041e39ed31deecde586f4d62b1f250a",
+      "bytes": 6,
+      "raw_offset": "0x588d5",
+      "loaded_address": "0x332d5",
+      "public_entry": "0x332d5",
+      "binary_offset": 664,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "map_overlay_asm_3331e",
+      "source": "src/fate/draw_map_overlays.asm",
+      "binary": "draw_map_overlays.bin",
+      "sha256": "f85a5a2d70dd2abdf53510bd941e94f2f914d7e0735e457cc33c0e49f76ae3cf",
+      "bytes": 2,
+      "raw_offset": "0x5891e",
+      "loaded_address": "0x3331e",
+      "public_entry": "0x3331e",
+      "binary_offset": 670,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "map_overlay_asm_33330",
+      "source": "src/fate/draw_map_overlays.asm",
+      "binary": "draw_map_overlays.bin",
+      "sha256": "f85a5a2d70dd2abdf53510bd941e94f2f914d7e0735e457cc33c0e49f76ae3cf",
+      "bytes": 2,
+      "raw_offset": "0x58930",
+      "loaded_address": "0x33330",
+      "public_entry": "0x33330",
+      "binary_offset": 672,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "map_overlay_asm_33387",
+      "source": "src/fate/draw_map_overlays.asm",
+      "binary": "draw_map_overlays.bin",
+      "sha256": "c1d3228aef3125e81970b265a221885131d5f3b8b17301b2cb5bad1a13ce65e1",
+      "bytes": 9,
+      "raw_offset": "0x58987",
+      "loaded_address": "0x33387",
+      "public_entry": "0x33387",
+      "binary_offset": 674,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "map_overlay_asm_333bc",
+      "source": "src/fate/draw_map_overlays.asm",
+      "binary": "draw_map_overlays.bin",
+      "sha256": "d3728649e7ed5e5d7f715d88843d1d98cf4ea91c1758f57324fb206e9f0271a0",
+      "bytes": 15,
+      "raw_offset": "0x589bc",
+      "loaded_address": "0x333bc",
+      "public_entry": "0x333bc",
+      "binary_offset": 683,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "map_overlay_asm_333e6",
+      "source": "src/fate/draw_map_overlays.asm",
+      "binary": "draw_map_overlays.bin",
+      "sha256": "68e951e6eaf695203da37a039757ef0a147a78dc52a0328b758b5e08a6463ab3",
+      "bytes": 1491,
+      "raw_offset": "0x589e6",
+      "loaded_address": "0x333e6",
+      "public_entry": "0x333e6",
+      "binary_offset": 698,
+      "le_pointers": 22
     },
     {
       "symbol": "keyboard_interrupt",
