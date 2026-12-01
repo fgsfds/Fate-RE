@@ -24828,6 +24828,100 @@ LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
 ), fillpolygon_opaque_records))
 
 
+LEAVES.update({
+    'fillpolygon_masked_5c48e_': (0x81a8e, 7),
+    'fillpolygon_masked_5c49b_': (0x81a9b, 69),
+    'fillpolygon_masked_5c4e2_': (0x81ae2, 4),
+    'fillpolygon_masked_5c6ce_': (0x81cce, 13),
+    'fillpolygon_masked_5c6b6_': (0x81cb6, 24),
+    'fillpolygon_masked_5c6e0_': (0x81ce0, 34),
+    'fillpolygon_masked_5c704_': (0x81d04, 22),
+    'fillpolygon_masked_5c71c_': (0x81d1c, 32),
+    'fillpolygon_masked_5c73c_': (0x81d3c, 4),
+    'fillpolygon_masked_5c740_': (0x81d40, 4),
+    'fillpolygon_masked_5c744_': (0x81d44, 2),
+    'fillpolygon_masked_5c74c_': (0x81d4c, 66),
+})
+LEAF_CODE_SLICES.update({
+    'fillpolygon_masked_5c48e_': ('fill_polygon_masked_is_planar_', 0, 7, 16),
+    'fillpolygon_masked_5c49b_': ('fill_polygon_planar_masked_has_fewer_planes_', 6, 75, 90),
+    'fillpolygon_masked_5c4e2_': ('fill_polygon_planar_masked_cap_planes_', 3, 7, 11),
+    'fillpolygon_masked_5c6ce_': ('fill_polygon_restore_masked_steps_', 3, 16, 20),
+    'fillpolygon_masked_5c6b6_': ('fill_polygon_add_planar_translucent_width_', 5, 29, 35),
+    'fillpolygon_masked_5c6e0_': ('fill_polygon_packed_uses_masking_', 4, 38, 51),
+    'fillpolygon_masked_5c704_': ('fill_polygon_draw_masked_packed_', 8, 30, 39),
+    'fillpolygon_masked_5c71c_': ('fill_polygon_draw_translucent_packed_', 8, 40, 42),
+    'fillpolygon_masked_5c73c_': ('fill_polygon_consume_span_', 3, 7, 11),
+    'fillpolygon_masked_5c740_': ('fill_polygon_remaining_span_count_', 3, 7, 11),
+    'fillpolygon_masked_5c744_': ('fill_polygon_more_span_pairs_', 0, 2, 10),
+    'fillpolygon_masked_5c74c_': ('fill_polygon_next_scanline_', 7, 73, 89),
+})
+LEAF_CONTEXT_SHA256.update({
+    'fill_polygon_masked_is_planar_': 'dabb0e258c3b206d8eb9c0eba3f8cbc9c960c8e1abe58217196808f4d3819f89',
+    'fill_polygon_planar_masked_has_fewer_planes_': '6f719633183edc86fefee9d79db9418eff815a24d944a243c67cea332fa4f4ce',
+    'fill_polygon_planar_masked_cap_planes_': 'dd25515237f56f07bc2ee98d9b2842dbf79184fdebc9dafc148d963a70dbf97f',
+    'fill_polygon_restore_masked_steps_': 'ee172ca1b6627dfa4281d57d8034702e73ca17fbbfd1257686ac6b97c5f5dd24',
+    'fill_polygon_add_planar_translucent_width_': '8ed1075f8158ca7ef084cc7c237584da3ebee75883dd56370741d5c5bef14007',
+    'fill_polygon_packed_uses_masking_': '1f1e8d457e8e828a5336955f2954e3becfb3232a650ef8eb5225589978d8cd81',
+    'fill_polygon_draw_masked_packed_': '015715a7ee1eff8f29b65dff57ab23657c9f5a2920d7318d254b988ff9d184d7',
+    'fill_polygon_draw_translucent_packed_': 'cb54a714e9517c18f03ab108537544543d06f0287f305aa84e2bd65085708614',
+    'fill_polygon_consume_span_': '0356fd6aff0da2958886fa0a5928a7b6f2d41ba8c255c73f163b45283fdcced1',
+    'fill_polygon_remaining_span_count_': '23e9b7d14da12881ab16e49dedf5da5b1cfa75cb3d6f515a3ecfb86fbe8e18cc',
+    'fill_polygon_more_span_pairs_': 'd33e817782594962a0c4de448476be5a1cdc68f71bb5f01c4a009c8b123f75af',
+    'fill_polygon_next_scanline_': 'aee1841e9aaae59c17a220adb3494404fc6d09682ce68b7f7d28d11b3790e652',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'fill_polygon_masked_is_planar_': {2: ('_chainstat', False, 0)},
+    'fill_polygon_planar_masked_has_fewer_planes_': {8: ('_chainplace', False, 0), 24: ('_ylookup', False, 0), 35: ('_asm1', False, 0), 69: ('_asm2', False, 0)},
+    'fill_polygon_restore_masked_steps_': {8: ('_asm1', False, 0)},
+    'fill_polygon_add_planar_translucent_width_': {15: ('_transarea', False, 0), 25: ('_transarea', False, 0)},
+    'fill_polygon_packed_uses_masking_': {10: ('_ylookup', False, 0), 18: ('_frameplace', False, 0)},
+    'fill_polygon_draw_masked_packed_': {17: ('_globalbufplc', False, 0), 26: ('mhline_', True, 0)},
+    'fill_polygon_draw_translucent_packed_': {17: ('_globalbufplc', False, 0), 26: ('thline_', True, 0), 36: ('_transarea', False, 0)},
+    'fill_polygon_next_scanline_': {16: ('_globalx1', False, 0), 22: ('_globalposx', False, 0), 28: ('_globalposy', False, 0), 39: ('_globaly2', False, 0), 45: ('_globalposx', False, 0), 61: ('_globalposy', False, 0)},
+})
+fillpolygon_masked_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 2, 4, 9, False, [1, 2], [2, 1], 0, '_chainstat'],
+        [1, 24, 4, 9, False, [1, 2], [2, 2], 0, '_chainplace'],
+        [1, 40, 4, 9, False, [1, 2], [2, 3], 0, '_ylookup'],
+        [1, 51, 4, 9, False, [1, 2], [2, 4], 0, '_asm1'],
+        [1, 85, 4, 9, False, [1, 2], [2, 5], 0, '_asm2'],
+        [1, 125, 4, 9, False, [1, 2], [2, 4], 0, '_asm1'],
+        [1, 152, 4, 9, False, [1, 2], [2, 6], 0, '_transarea'],
+        [1, 162, 4, 9, False, [1, 2], [2, 6], 0, '_transarea'],
+        [1, 182, 4, 9, False, [1, 2], [2, 3], 0, '_ylookup'],
+        [1, 190, 4, 9, False, [1, 2], [2, 7], 0, '_frameplace'],
+        [1, 240, 4, 9, False, [1, 2], [2, 8], 0, '_globalbufplc'],
+        [1, 249, 4, 9, True, [1, 2], [2, 9], 0, 'mhline_'],
+        [1, 279, 4, 9, False, [1, 2], [2, 8], 0, '_globalbufplc'],
+        [1, 288, 4, 9, True, [1, 2], [2, 10], 0, 'thline_'],
+        [1, 298, 4, 9, False, [1, 2], [2, 6], 0, '_transarea'],
+        [1, 352, 4, 9, False, [1, 2], [2, 11], 0, '_globalx1'],
+        [1, 358, 4, 9, False, [1, 2], [2, 12], 0, '_globalposx'],
+        [1, 364, 4, 9, False, [1, 2], [2, 13], 0, '_globalposy'],
+        [1, 375, 4, 9, False, [1, 2], [2, 14], 0, '_globaly2'],
+        [1, 381, 4, 9, False, [1, 2], [2, 12], 0, '_globalposx'],
+        [1, 397, 4, 9, False, [1, 2], [2, 13], 0, '_globalposy'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'fill_polygon_masked_is_planar_',
+    'fill_polygon_planar_masked_has_fewer_planes_',
+    'fill_polygon_planar_masked_cap_planes_',
+    'fill_polygon_restore_masked_steps_',
+    'fill_polygon_add_planar_translucent_width_',
+    'fill_polygon_packed_uses_masking_',
+    'fill_polygon_draw_masked_packed_',
+    'fill_polygon_draw_translucent_packed_',
+    'fill_polygon_consume_span_',
+    'fill_polygon_remaining_span_count_',
+    'fill_polygon_more_span_pairs_',
+    'fill_polygon_next_scanline_',
+), fillpolygon_masked_records))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

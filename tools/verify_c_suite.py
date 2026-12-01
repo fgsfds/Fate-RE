@@ -4777,6 +4777,20 @@ OBJECT_NAMES.update(dict.fromkeys((
     'fillpolygon_opaque_5c479_',
     'fillpolygon_opaque_5c47f_',
 ), 'polyopaq'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'fillpolygon_masked_5c48e_',
+    'fillpolygon_masked_5c49b_',
+    'fillpolygon_masked_5c4e2_',
+    'fillpolygon_masked_5c6ce_',
+    'fillpolygon_masked_5c6b6_',
+    'fillpolygon_masked_5c6e0_',
+    'fillpolygon_masked_5c704_',
+    'fillpolygon_masked_5c71c_',
+    'fillpolygon_masked_5c73c_',
+    'fillpolygon_masked_5c740_',
+    'fillpolygon_masked_5c744_',
+    'fillpolygon_masked_5c74c_',
+), 'polymask'))
 OBJECT_NAMES.update({
     'clippoly_stitch_5b439_': 'clipjnl',
     'clippoly_stitch_5b440_': 'clipjnl',

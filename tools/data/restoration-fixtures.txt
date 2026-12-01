@@ -306,3 +306,4 @@ check_clippoly_stitching --exe {exe} --output {build}/clippoly-stitching-behavio
 check_fillpolygon_edges --exe {exe} --output {build}/fillpolygon-edges-behavior.json | polyedge
 check_fillpolygon_spans --exe {exe} --output {build}/fillpolygon-spans-behavior.json | polyspan
 check_fillpolygon_opaque --exe {exe} --output {build}/fillpolygon-opaque-behavior.json | polyopaq polyspan
+check_fillpolygon_masked --exe {exe} --output {build}/fillpolygon-masked-behavior.json | polymask polyopaq polyspan
