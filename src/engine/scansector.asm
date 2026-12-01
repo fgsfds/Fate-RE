@@ -346,90 +346,40 @@ section .scansector_44f18 align=1 vstart=0x44f18 follows=.scansector_44ee7
     mov edx, dword [eax + xb1]
     cmp edx, dword [eax + xb2]
     jg short .branch_5f6
-    mov edx, dword [esp]
-    mov word [nosplit esi*2 + scan_sector], dx
-    mov edx, dword [esp + 0x34]
-    mov word [nosplit esi*2 + scan_wall], dx
-    mov edx, dword [esp + 4]
-    mov dword [eax + rx1], edx
-    mov edx, dword [esp + 0xc]
-    mov dword [eax + rx2], edx
-    mov edx, dword [esp + 0x10]
-    mov dword [eax + ry1], ebp
-    mov dword [eax + ry2], edx
-    mov ax, word [scan_count]
-    inc eax
-    mov word [scan_count], ax
-    mov word [nosplit esi*2 + scan_next], ax
-    movsx eax, word [esp + 0x34]
-    shl eax, 5
-    mov edi, dword [esp + 0x34]
-    cmp di, word [eax + wall_point2]
+
+section .scansector_451df align=1 vstart=0x451df follows=.scansector_44f18
     jle short .branch_634
-    mov eax, dword [esp + 0x30]
-    mov dx, word [scan_count]
-    cmp ax, dx
+
+section .scansector_451ef align=1 vstart=0x451ef follows=.scansector_451df
     jge short .branch_634
-    movsx eax, dx
-    mov edx, dword [esp + 0x30]
-    mov word [nosplit eax*2 + scan_next_previous], dx
-    mov ax, word [scan_count]
-    mov dword [esp + 0x30], eax
-    mov ebx, dword [esp + 0x34]
-    mov ebp, dword [esp + 0x1c]
-    inc ebx
-    add ebp, 0x20
-    mov dword [esp + 0x34], ebx
-    mov dword [esp + 0x1c], ebp
-    mov eax, dword [esp + 0x34]
-    cmp ax, word [esp + 0x28]
+
+section .scansector_45227 align=1 vstart=0x45227 follows=.scansector_451ef
     jl near .branch_1ce
-    mov eax, dword [esp + 0x20]
-    mov edi, 0xffffffff
-    mov dword [esp + 0x34], eax
+
+section .scansector_4523a align=1 vstart=0x4523a follows=.scansector_45227
     jmp short .branch_6d0
-    movsx edx, ax
-    movsx ebx, word [nosplit edx*2 + scan_wall]
-    movsx ecx, word [nosplit edx*2 + scan_next]
-    shl ebx, 5
-    mov si, word [nosplit ecx*2 + scan_wall]
-    cmp si, word [ebx + wall_point2]
+
+section .scansector_45261 align=1 vstart=0x45261 follows=.scansector_4523a
     jne short .branch_69d
-    mov edx, dword [edx*4 + xb2]
-    cmp edx, dword [ecx*4 + xb1]
+
+section .scansector_45271 align=1 vstart=0x45271 follows=.scansector_45261
     jl short .branch_6cc
-    mov dx, word [bunch_count]
-    movsx eax, word [esp + 0x34]
-    movsx ebx, dx
-    mov cx, word [nosplit eax*2 + scan_next]
-    inc edx
-    mov word [nosplit ebx*2 + bunchfirst], cx
-    mov word [nosplit eax*2 + scan_next], di
-    mov word [bunch_count], dx
-    inc dword [esp + 0x34]
-    mov eax, dword [esp + 0x34]
-    cmp ax, word [scan_count]
+
+section .scansector_452b1 align=1 vstart=0x452b1 follows=.scansector_45271
     jl short .branch_666
-    mov eax, dword [esp + 0x24]
-    mov dword [esp + 0x34], eax
+
+section .scansector_452bb align=1 vstart=0x452bb follows=.scansector_452b1
     jmp short .branch_71d
-    movsx edx, ax
-    mov dx, word [nosplit edx*2 + bunchfirst]
-    movsx eax, dx
-    add eax, eax
-    mov cx, word [eax + scan_next]
-    test cx, cx
+
+section .scansector_452d7 align=1 vstart=0x452d7 follows=.scansector_452bb
     jl short .branch_707
-    mov edx, ecx
+
+section .scansector_452db align=1 vstart=0x452db follows=.scansector_452d7
     jmp short .branch_6f2
-    mov esi, dword [esp + 0x34]
-    movsx eax, word [esp + 0x34]
-    inc esi
-    mov word [nosplit eax*2 + bunchlast], dx
-    mov dword [esp + 0x34], esi
-    mov eax, dword [esp + 0x34]
-    cmp ax, word [bunch_count]
+
+section .scansector_452fe align=1 vstart=0x452fe follows=.scansector_452db
     jl short .branch_6e7
-    cmp word [engine_289138], 0
+
+section .scansector_45308 align=1 vstart=0x45308 follows=.scansector_452fe
     jg near .branch_04f
     jmp near drawrooms_return
