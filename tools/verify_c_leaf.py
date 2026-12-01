@@ -30389,6 +30389,88 @@ LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
 ), inventory_render_records))
 
 
+DATA_OFFSETS.update({
+    '_button_latch': 0x3e12,
+    '_original_row': 0x7f8dc,
+    '_original_column': 0x7f8da,
+    '_original_item': 0x7f8d8,
+    '_selected_item': 0x770c8,
+})
+LEAVES.update({
+    'inventory_drop_11d20_': (0x37320, 24),
+    'inventory_drop_11d42_': (0x37342, 29),
+    'inventory_drop_11d73_': (0x37373, 59),
+    'inventory_drop_11db0_': (0x373b0, 23),
+    'inventory_drop_11dc9_': (0x373c9, 16),
+    'inventory_drop_11dd9_': (0x373d9, 44),
+    'inventory_drop_11e05_': (0x37405, 8),
+    'inventory_drop_11e0d_': (0x3740d, 9),
+})
+LEAF_CODE_SLICES.update({
+    'inventory_drop_11d20_': ('inventory_drop_index_', 0, 24, 27),
+    'inventory_drop_11d42_': ('inventory_drop_into_empty_', 0, 29, 32),
+    'inventory_drop_11d73_': ('inventory_credit_selection_', 0, 59, 62),
+    'inventory_drop_11db0_': ('inventory_drop_replacement_', 0, 23, 24),
+    'inventory_drop_11dc9_': ('inventory_restore_sound_', 0, 16, 19),
+    'inventory_drop_11dd9_': ('inventory_restore_original_', 0, 44, 45),
+    'inventory_drop_11e05_': ('inventory_clear_held_', 0, 8, 9),
+    'inventory_drop_11e0d_': ('inventory_clear_latch_', 0, 9, 10),
+})
+LEAF_CONTEXT_SHA256.update({
+    'inventory_drop_index_': 'ede091ee6ef3939aaf06f23fb591fa69c9b74235f85ac9069ea381079b669279',
+    'inventory_drop_into_empty_': 'c9d534044f13c4a0ce73d28a9a67b61c42b00e7f7b33bf827e1081e9a13a106d',
+    'inventory_credit_selection_': 'c6c9407254ab2ac2d95c07f03d1b583b4ddba497cf72405df6f9b89cba162be7',
+    'inventory_drop_replacement_': '59bee4ff24a556efa964df6c27e18eaee5e55cfc3354118736ae5b552b5713ce',
+    'inventory_restore_sound_': 'b5e3736699605d58231a04864cb04eec61172fd221b936228b5cef4befe8cfe1',
+    'inventory_restore_original_': 'ed50e3b157755d7c713684325093f39a7800750073e63508ddd20163174a5248',
+    'inventory_clear_held_': 'a2a959fad6cb59954ad597df7f51a4c894ff3e3f6745784eb957d430fef56754',
+    'inventory_clear_latch_': '602b128e4486dcd44f610586bcf9e774982fb60773b3c62eb67eb9bc1b92a9d5',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'inventory_drop_index_': {},
+    'inventory_drop_into_empty_': {2: ('_held_item', False, 0), 15: ('_inventory_grid', False, 0), 25: ('play_sound_', True, 0)},
+    'inventory_credit_selection_': {10: ('_selection_3_stock', False, 0), 17: ('_inventory_grid', False, 0), 31: ('_selected_item', False, 0), 43: ('_selection_3_stock', False, 0), 50: ('_selection_3_enabled', False, 0), 55: ('select_item_', True, 0)},
+    'inventory_drop_replacement_': {12: ('play_sound_', True, 0), 19: ('_inventory_grid', False, 0)},
+    'inventory_restore_sound_': {12: ('play_sound_', True, 0)},
+    'inventory_restore_original_': {3: ('_original_row', False, 0), 19: ('_original_column', False, 0), 33: ('_original_item', False, 0), 40: ('_inventory_grid', False, 0)},
+    'inventory_clear_held_': {4: ('_held_item', False, 0)},
+    'inventory_clear_latch_': {5: ('_button_latch', False, 0)},
+})
+inventory_drop_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 29, 4, 9, False, [1, 2], [2, 1], 0, '_held_item'],
+        [1, 42, 4, 9, False, [1, 2], [2, 2], 0, '_inventory_grid'],
+        [1, 52, 4, 9, True, [1, 2], [2, 3], 0, 'play_sound_'],
+        [1, 69, 4, 9, False, [1, 2], [2, 4], 0, '_selection_3_stock'],
+        [1, 76, 4, 9, False, [1, 2], [2, 2], 0, '_inventory_grid'],
+        [1, 90, 4, 9, False, [1, 2], [2, 5], 0, '_selected_item'],
+        [1, 102, 4, 9, False, [1, 2], [2, 4], 0, '_selection_3_stock'],
+        [1, 109, 4, 9, False, [1, 2], [2, 6], 0, '_selection_3_enabled'],
+        [1, 114, 4, 9, True, [1, 2], [2, 7], 0, 'select_item_'],
+        [1, 133, 4, 9, True, [1, 2], [2, 3], 0, 'play_sound_'],
+        [1, 140, 4, 9, False, [1, 2], [2, 2], 0, '_inventory_grid'],
+        [7, 12, 4, 9, True, [1, 2], [2, 3], 0, 'play_sound_'],
+        [6, 3, 4, 9, False, [1, 2], [2, 8], 0, '_original_row'],
+        [6, 19, 4, 9, False, [1, 2], [2, 9], 0, '_original_column'],
+        [6, 33, 4, 9, False, [1, 2], [2, 10], 0, '_original_item'],
+        [6, 40, 4, 9, False, [1, 2], [2, 2], 0, '_inventory_grid'],
+        [6, 49, 4, 9, False, [1, 2], [2, 1], 0, '_held_item'],
+        [6, 59, 4, 9, False, [1, 2], [2, 11], 0, '_button_latch'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'inventory_drop_index_',
+    'inventory_drop_into_empty_',
+    'inventory_credit_selection_',
+    'inventory_drop_replacement_',
+    'inventory_restore_sound_',
+    'inventory_restore_original_',
+    'inventory_clear_held_',
+    'inventory_clear_latch_',
+), inventory_drop_records))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

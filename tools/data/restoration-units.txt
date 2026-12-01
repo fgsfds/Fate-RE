@@ -807,3 +807,4 @@ fate/inventory_panel_setup invpan
 fate/inventory_panel_scroll invscrl
 fate/inventory_panel_grid invgrid
 fate/inventory_panel_render invdraw
+fate/inventory_panel_drop invdrop

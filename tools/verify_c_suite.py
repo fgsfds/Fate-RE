@@ -5759,6 +5759,16 @@ OBJECT_NAMES.update(dict.fromkeys((
     'inventory_draw_11e29_',
 ), 'invdraw'))
 OBJECT_NAMES.update(dict.fromkeys((
+    'inventory_drop_11d20_',
+    'inventory_drop_11d42_',
+    'inventory_drop_11d73_',
+    'inventory_drop_11db0_',
+    'inventory_drop_11dc9_',
+    'inventory_drop_11dd9_',
+    'inventory_drop_11e05_',
+    'inventory_drop_11e0d_',
+), 'invdrop'))
+OBJECT_NAMES.update(dict.fromkeys((
     'map_overlay_traversal_33842_',
     'map_overlay_traversal_3387e_',
     'map_overlay_traversal_338b6_',

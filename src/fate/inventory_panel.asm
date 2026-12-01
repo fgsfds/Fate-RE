@@ -61,11 +61,16 @@ selected_item equ 0x770c8
 .check_mask_column equ 0x11776
 .check_mask_row equ 0x11785
 
-section .text align=1 vstart=0x11628
-draw_inventory_panel:
 .draw_cell equ 0x11a6e
 .draw_held_item equ 0x11cd0
 .draw_cursor equ 0x11e16
+
+section .text align=1 vstart=0x11628
+draw_inventory_panel:
+.drop_replacement equ 0x11db0
+.restore_original_item equ 0x11dc9
+.clear_held_item equ 0x11e05
+.clear_button_latch equ 0x11e0d
     push ebx
     push ecx
     push edx
@@ -295,23 +300,12 @@ section .keep_11d12 align=1 vstart=0x11d12 follows=.keep_11b38
 .release_button:
     cmp word [held_item], 0
     je near .clear_button_latch
-    movsx edx, word [esp + 0x18]
-    mov eax, edx
-    shl eax, 2
-    movsx esi, word [esp + 0x30]
-    sub eax, edx
-    add esi, esi
-    shl eax, 2
-    add esi, eax
+
+section .keep_11d38 align=1 vstart=0x11d38 follows=.keep_11d12
     cmp word [esi + inventory_grid], 0
     jne short .check_drop_replacement
-    mov ax, word [held_item]
-    xor ecx, ecx
-    xor ebx, ebx
-    xor edx, edx
-    mov word [esi + inventory_grid], ax
-    mov eax, 0xd
-    call play_sound
+
+section .keep_11d5f align=1 vstart=0x11d5f follows=.keep_11d38
     jmp near .clear_held_item
 .check_drop_replacement:
     test di, di
@@ -319,51 +313,14 @@ section .keep_11d12 align=1 vstart=0x11d12 follows=.keep_11b38
     movsx eax, di
     cmp eax, strict dword 0x29f
     jne short .drop_replacement
-    mov eax, 3
-    xor ecx, ecx
-    mov di, word [selection_3_stock]
-    mov word [esi + inventory_grid], cx
-    mov esi, 3
-    add edi, 0x32
-    mov dword [selected_item], esi
-    mov esi, 1
-    mov word [selection_3_stock], di
-    mov word [selection_3_enabled], si
-    call select_item
-    jmp short .clear_held_item
-.drop_replacement:
-    mov eax, 0xc
-    xor ecx, ecx
-    xor ebx, ebx
-    xor edx, edx
-    call play_sound
-    mov word [esi + inventory_grid], di
-    jmp short .clear_held_item
-.restore_original_item:
-    mov eax, 0xe
-    xor ecx, ecx
-    xor ebx, ebx
-    xor edx, edx
-    call play_sound
-    movsx edx, word [original_row]
-    mov eax, edx
-    shl eax, 2
-    sub eax, edx
-    mov edx, eax
-    movsx eax, word [original_column]
-    shl edx, 2
-    add eax, eax
-    add eax, edx
-    mov dx, word [original_item]
-    mov word [eax + inventory_grid], dx
-.clear_held_item:
-    xor eax, eax
-    mov word [held_item], ax
-.clear_button_latch:
-    xor edx, edx
-    mov word [button_latch], dx
 
-section .keep_11e54 align=1 vstart=0x11e54 follows=.keep_11d12
+section .keep_11dae align=1 vstart=0x11dae follows=.keep_11d5f
+    jmp short .clear_held_item
+
+section .keep_11dc7 align=1 vstart=0x11dc7 follows=.keep_11dae
+    jmp short .clear_held_item
+
+section .keep_11e54 align=1 vstart=0x11e54 follows=.keep_11dc7
     add esp, 0x38
     pop ebp
     pop edi
