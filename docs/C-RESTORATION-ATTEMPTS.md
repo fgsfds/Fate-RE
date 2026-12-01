@@ -784,12 +784,11 @@ No variant is integrated. Next require instruction-selector evidence, not
 more equivalent byte-copy expressions. Evidence:
 `work/dsh-r1-pcm-output/RESULT.md`.
 
-### PCM input remaining sample loads
+### PCM input remaining 8-bit sample loads
 
-Under `/4r /s /bt=dos`, two-byte intrinsic `memcpy` loads introduce stack
-locals and copy setup: 10,895 versus 6,976 group bytes, 64/128 spans exact.
-Union high-byte updates now replace selected regular shapes exactly, but
-applying them to all eight-bit readers grows the group to 7,120 bytes.
+Under `/4r /s /bt=dos`, union high-byte updates replace selected regular
+shapes exactly. Applying them to all eight-bit readers grows the group to
+7,120 bytes.
 First remaining mismatch is `mix_mono_to_mono_unsigned_8_`: a saved EDX and
 `MOV EDX,EAX; MOV DH,[ESI]; MOV EAX,EDX` replace the direct AH load.
 Keep the accepted selected-shape conversion; further work must recover the

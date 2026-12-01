@@ -37,8 +37,9 @@ extern short constrain_right_word(short);
  */
 extern const unsigned char * volatile pcm_sample_end;
 extern unsigned long * volatile pcm_mix_end;
-extern short read_left_word(const unsigned char *);
-#pragma aux read_left_word = "mov ax,[esi]" parm [esi] value [ax] modify exact [eax];
+/* Pinned Watcom/x86 supports unaligned little-endian 16-bit loads. */
+#define pcm_word_at(p, offset) (*(const volatile short *)((p) + (offset)))
+#define read_left_word(p) constrain_left_word(pcm_word_at(p, 0))
 extern long extend_left(short);
 #pragma aux extend_left = 0x0f 0xbf 0xc0 parm [ax] value [eax] modify exact [eax];
 #define advance_word_src(p) ((p) + 2)
@@ -57,12 +58,9 @@ extern void set_mix_destination(unsigned long *);
 extern const unsigned char *advance_byte_src(const unsigned char *);
 #pragma aux advance_byte_src = "add esi,1" parm [esi] value [esi] modify exact [esi];
 
-extern short read_right_word(const unsigned char *);
-#pragma aux read_right_word = "mov bx,[esi+2]" parm [esi] value [bx] modify exact [ebx];
-extern short read_swapped_right_word(const unsigned char *);
-#pragma aux read_swapped_right_word = "mov bx,[esi]" parm [esi] value [bx] modify exact [ebx];
-extern short read_swapped_left_word(const unsigned char *);
-#pragma aux read_swapped_left_word = "mov ax,[esi+2]" parm [esi] value [ax] modify exact [eax];
+#define read_right_word(p) constrain_right_word(pcm_word_at(p, 2))
+#define read_swapped_right_word(p) constrain_right_word(pcm_word_at(p, 0))
+#define read_swapped_left_word(p) constrain_left_word(pcm_word_at(p, 2))
 
 extern short flip_right_bias(short);
 #pragma aux flip_right_bias = "xor ebx,8000h" parm [bx] value [bx] modify exact [ebx];
