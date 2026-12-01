@@ -325,3 +325,4 @@ check_grouscan_shades --exe {exe} --output {build}/grouscan-shades-behavior.json
 check_grouscan_axes --exe {exe} --output {build}/grouscan-axes-behavior.json | gaxes gcolshad
 check_grouscan_texture --exe {exe} --output {build}/grouscan-texture-behavior.json | gtexmap gaxes
 check_grouscan_startup --exe {exe} --output {build}/grouscan-startup-behavior.json | grastini gtexmap
+check_grouscan_float_depth --exe {exe} --output {build}/grouscan-float-depth.json | gfloat

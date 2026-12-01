@@ -32,7 +32,6 @@ globalposy equ 0x286ad4
 globalposx equ 0x286ad0
 globalposz equ 0x286ad8
 engine_2310a4 equ 0x2310a4
-engine_286b20 equ 0x286b20
 engine_286b23 equ 0x286b23
 engine_286b04 equ 0x286b04
 engine_286af8 equ 0x286af8
@@ -136,11 +135,7 @@ section .grouscan_5f5c0 align=1 vstart=0x5f5c0 follows=.grouscan_5f59c
     imul ebx
     shrd eax, edx, 0xe
 
-section .grouscan_5f5df align=1 vstart=0x5f5df follows=.grouscan_5f5c0
-    fild dword [engine_286b20]
-    fstp dword [engine_286b20]
-
-section .grouscan_5f5f4 align=1 vstart=0x5f5f4 follows=.grouscan_5f5df
+section .grouscan_5f5f4 align=1 vstart=0x5f5f4 follows=.grouscan_5f5c0
     jge short .branch_40a
 
 section .grouscan_5f600 align=1 vstart=0x5f600 follows=.grouscan_5f5f4
@@ -336,13 +331,13 @@ section .grouscan_5fbd4 align=1 vstart=0x5fbd4 follows=.grouscan_5fbb0
 section .grouscan_5fc03 align=1 vstart=0x5fc03 follows=.grouscan_5fbd4
     ja short .branch_a80
 
-section .grouscan_5fc1a align=1 vstart=0x5fc1a follows=.grouscan_5fc03
-    fild dword [engine_286b20]
+section .grouscan_5fc20 align=1 vstart=0x5fc20 follows=.grouscan_5fc03
     add eax, eax
-    fstp dword [engine_286b20]
+
+section .grouscan_5fc28 align=1 vstart=0x5fc28 follows=.grouscan_5fc20
     sbb ebx, ebx
 
-section .grouscan_5fc4e align=1 vstart=0x5fc4e follows=.grouscan_5fc1a
+section .grouscan_5fc4e align=1 vstart=0x5fc4e follows=.grouscan_5fc28
     imul ebx
     shrd eax, edx, 0x18
 
@@ -352,13 +347,13 @@ section .grouscan_5fc76 align=1 vstart=0x5fc76 follows=.grouscan_5fc4e
 section .grouscan_5fc80 align=1 vstart=0x5fc80 follows=.grouscan_5fc76
     jb near .branch_b0d
 
-section .grouscan_5fc9b align=1 vstart=0x5fc9b follows=.grouscan_5fc80
-    fild dword [engine_286b20]
+section .grouscan_5fca1 align=1 vstart=0x5fca1 follows=.grouscan_5fc80
     add eax, eax
-    fstp dword [engine_286b20]
+
+section .grouscan_5fca9 align=1 vstart=0x5fca9 follows=.grouscan_5fca1
     sbb ebx, ebx
 
-section .grouscan_5fccf align=1 vstart=0x5fccf follows=.grouscan_5fc9b
+section .grouscan_5fccf align=1 vstart=0x5fccf follows=.grouscan_5fca9
     imul ebx
     shrd eax, edx, 0x18
 
@@ -372,22 +367,22 @@ section .grouscan_5fd29 align=1 vstart=0x5fd29 follows=.grouscan_5fd00
 section .grouscan_5fd5d align=1 vstart=0x5fd5d follows=.grouscan_5fd29
     je near .branch_bef
 
-section .grouscan_5fd9a align=1 vstart=0x5fd9a follows=.grouscan_5fd5d
-    fild dword [engine_286b20]
+section .grouscan_5fda0 align=1 vstart=0x5fda0 follows=.grouscan_5fd5d
     add eax, eax
-    fstp dword [engine_286b20]
+
+section .grouscan_5fda8 align=1 vstart=0x5fda8 follows=.grouscan_5fda0
     sbb ebx, ebx
 
-section .grouscan_5fde5 align=1 vstart=0x5fde5 follows=.grouscan_5fd9a
+section .grouscan_5fde5 align=1 vstart=0x5fde5 follows=.grouscan_5fda8
     jmp short .branch_c54
 
-section .grouscan_5fe00 align=1 vstart=0x5fe00 follows=.grouscan_5fde5
-    fild dword [engine_286b20]
+section .grouscan_5fe06 align=1 vstart=0x5fe06 follows=.grouscan_5fde5
     add eax, eax
-    fstp dword [engine_286b20]
+
+section .grouscan_5fe0e align=1 vstart=0x5fe0e follows=.grouscan_5fe06
     sbb ebx, ebx
 
-section .grouscan_5fe67 align=1 vstart=0x5fe67 follows=.grouscan_5fe00
+section .grouscan_5fe67 align=1 vstart=0x5fe67 follows=.grouscan_5fe0e
     test byte [esp + 0x48], 0xf
     jne short .branch_c7b
 

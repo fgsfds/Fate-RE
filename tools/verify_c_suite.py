@@ -5381,6 +5381,17 @@ OBJECT_NAMES.update(dict.fromkeys((
     'grouscan_startup_5fb58_',
     'grouscan_startup_5fb5a_',
 ), 'grastini'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'grouscan_float_depth_5f5df_',
+    'grouscan_float_depth_5fc1a_',
+    'grouscan_float_depth_5fc22_',
+    'grouscan_float_depth_5fc9b_',
+    'grouscan_float_depth_5fca3_',
+    'grouscan_float_depth_5fd9a_',
+    'grouscan_float_depth_5fda2_',
+    'grouscan_float_depth_5fe00_',
+    'grouscan_float_depth_5fe08_',
+), 'gfloat'))
 OBJECT_NAMES.update({
     'clippoly_stitch_5b439_': 'clipjnl',
     'clippoly_stitch_5b440_': 'clipjnl',

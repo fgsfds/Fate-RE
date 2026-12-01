@@ -780,3 +780,4 @@ engine/grouscan_shades gcolshad
 engine/grouscan_axes gaxes
 engine/grouscan_texture gtexmap
 engine/grouscan_startup grastini
+engine/grouscan_float_depth gfloat

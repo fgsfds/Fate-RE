@@ -28025,6 +28025,40 @@ LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
 ), grouscan_startup_records))
 
 
+DATA_OFFSETS['_slope_depth'] = 0x286b20
+LEAF_CONTEXT_SHA256['encode_slope_depth_'] = '86ad3dce95f34057373523d73eb1c73de7bb1204a750e97a10adbbd99ad0a679'
+LEAF_CONTEXT_FIXUPS['encode_slope_depth_'] = {2: ('_slope_depth', False, 0), 8: ('_slope_depth', False, 0)}
+LEAF_CONTEXT_RECORDS['encode_slope_depth_'] = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 2, 4, 9, False, [1, 2], [2, 1], 0, '_slope_depth'],
+        [1, 8, 4, 9, False, [1, 2], [2, 1], 0, '_slope_depth'],
+    ],
+}
+LEAVES.update({
+    'grouscan_float_depth_5f5df_': (0x84bdf, 12),
+    'grouscan_float_depth_5fc1a_': (0x8521a, 6),
+    'grouscan_float_depth_5fc22_': (0x85222, 6),
+    'grouscan_float_depth_5fc9b_': (0x8529b, 6),
+    'grouscan_float_depth_5fca3_': (0x852a3, 6),
+    'grouscan_float_depth_5fd9a_': (0x8539a, 6),
+    'grouscan_float_depth_5fda2_': (0x853a2, 6),
+    'grouscan_float_depth_5fe00_': (0x85400, 6),
+    'grouscan_float_depth_5fe08_': (0x85408, 6),
+})
+LEAF_CODE_SLICES.update({
+    'grouscan_float_depth_5f5df_': ('encode_slope_depth_', 0, 12, 13),
+    'grouscan_float_depth_5fc1a_': ('encode_slope_depth_', 0, 6, 13),
+    'grouscan_float_depth_5fc22_': ('encode_slope_depth_', 6, 12, 13),
+    'grouscan_float_depth_5fc9b_': ('encode_slope_depth_', 0, 6, 13),
+    'grouscan_float_depth_5fca3_': ('encode_slope_depth_', 6, 12, 13),
+    'grouscan_float_depth_5fd9a_': ('encode_slope_depth_', 0, 6, 13),
+    'grouscan_float_depth_5fda2_': ('encode_slope_depth_', 6, 12, 13),
+    'grouscan_float_depth_5fe00_': ('encode_slope_depth_', 0, 6, 13),
+    'grouscan_float_depth_5fe08_': ('encode_slope_depth_', 6, 12, 13),
+})
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
