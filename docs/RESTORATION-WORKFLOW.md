@@ -4,6 +4,28 @@ Run from the repository root with 64-bit Python 3.12. The exact build no longer
 requires PowerShell; `tools/run_engine_dos.ps1 -Leaves` remains a compatibility
 wrapper. Compiler invocations remain pinned, windowless Watcom 10.5 in DOSBox.
 
+## Choosing a matching C implementation
+
+For another DOS Build game, establish the executable revision, memory layout, compiler version, options and calling convention first. The examples below use Fate's Watcom 10.5 register ABI and LE executable. Keep an exact assembly build as a baseline while replacing one coherent operation at a time. When historical C is available, compiling it directly can be the shortest route from that baseline to an exact replacement.
+
+| What the target shows | First experiment |
+| --- | --- |
+| Recognizable engine routine | Compare declarations, signedness, expression order and calls with the pinned Build sources. Fate's `bunchfront` matches all 154 bytes with ordinary C and a call ABI declaration. The similarly named square-root initializer uses a different algorithm and table size. See [source comparisons](BUILD-SOURCE-REFERENCES.md). |
+| Game-specific control flow | Trace incoming edges and consumers on the loaded image. Use strings, table strides and call arguments to infer names. Record a name as historical only when a symbol or source establishes it. Ghidra helps recover loops and joins. Check their addresses and side effects in disassembly before compiling. |
+| Mid-function entry or shared tail | Identify the frame owner and every live register, flag and stack slot at the boundary. Prefer a whole C routine when it matches. For a partial match, keep reachable interior labels and qualify the full compiler context, including the private instructions excluded from the linked span. |
+| Hand-written instructions inside a C object | Try an ordinary C expression first, then a register-only ABI declaration if the caller supplies a value in a particular register. A quoted instruction in `#pragma aux` still contributes assembly bytes. Moving it to a different file does not restore C. Use the [Watcom idioms](WATCOM-IDIOMS.md) to choose the next experiment. |
+
+### Reading the first mismatch
+
+* A wrong load width or extension points to the field declaration or integer promotion. Check the actual consumer of AL, AX or EAX. A write to a low word can intentionally preserve the high word.
+* A different register, extra move or different encoding of the same value can come from an earlier live value. Compare the caller ABI, expression order and register lifetime before changing optimization flags. A shared return or jump can depend on a neighboring function. Recheck earlier slices after changing the compilation unit.
+* An address operand that differs in the object needs binding before comparison. An object fixup identifies the symbol and addend used to fill an operand. An LE relocation tells the loader which address to adjust when loading the executable. Verify the placed bytes and the LE site's location and target. For a relative branch or call, also resolve its displacement from the end of the instruction and check the destination.
+* A matching instruction sequence proves little about an entry reached with the wrong stack or flags. Exercise the incoming paths and check the continuation, preserved registers and stack balance. Use an independent expected result and a mutation that the fixture must reject.
+
+For a worked shared-frame example, follow the [inventory grid implementation](../src/fate/inventory_panel_grid.c) alongside its [fixture](../tools/check_inventory_panel_grid.py). The row counter uses a signed low word in a wider slot. The fixture walks all 36 cells, checks the tile calls' register and stack arguments and verifies the final stack pointer. It stubs drawing, so its evidence covers traversal and the renderer call contract.
+
+Use the [whole-executable gate](#exact-whole-executable-acceptance) after integration. Report compiler-generated instructions, inline assembly, standalone assembly and unknown or table bytes using the [attribution audit](C-RESTORATION-PROGRESS.md). A matching slice counts only its linked bytes. A matched C object can contain both compiler-generated and hand-written instructions.
+
 ## Discover only the relevant context
 
 ```powershell
