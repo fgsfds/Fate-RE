@@ -302,3 +302,4 @@ check_automap_sprite_projection --exe {exe} --output {build}/automap-sprite-proj
 check_clippoly_first_pass --exe {exe} --output {build}/clippoly-first-pass-behavior.json | clippass
 check_clippoly_top_pass --exe {exe} --output {build}/clippoly-top-pass-behavior.json | cliptop clippass
 check_clippoly_opposite_pass --exe {exe} --output {build}/clippoly-opposite-pass-behavior.json | clipopp clippass cliptop
+check_clippoly_stitching --exe {exe} --output {build}/clippoly-stitching-behavior.json | clipjnl clipjnt clipjnr clipjnb

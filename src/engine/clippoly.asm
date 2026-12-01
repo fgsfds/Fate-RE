@@ -177,114 +177,50 @@ section .clippoly_5b42a align=1 vstart=0x5b42a follows=.clippoly_5b426
 
 section .clippoly_5b434 align=1 vstart=0x5b434 follows=.clippoly_5b42a
     jmp near .branch_39e
-    xor edi, edi
+
+section .clippoly_5b43b align=1 vstart=0x5b43b follows=.clippoly_5b434
     jmp near .branch_395
-    lea eax, [ebx + ebx]
-    lea ecx, [edi + edi]
-    mov dword [esp + 0x2c], eax
-    mov dword [esp + 0x48], ecx
-    movsx edx, word [eax + engine_1d8560]
-    movsx ecx, word [ecx + engine_1d8560]
-    mov eax, dword [edx*4 + engine_1c3160]
-    mov esi, dword [ecx*4 + engine_1c3160]
-    shl eax, 2
-    mov dword [esp + 8], esi
-    mov dword [esp + 0x14], eax
-    mov esi, dword [edx*4 + rx2]
-    mov ebp, dword [eax + rx2]
-    mov eax, esi
-    sub eax, ebp
-    test eax, eax
+
+section .clippoly_5b488 align=1 vstart=0x5b488 follows=.clippoly_5b43b
     jns short .branch_25c
-    neg eax
-    mov ebp, eax
-    mov eax, dword [esp + 0x14]
-    mov esi, dword [edx*4 + ry2]
-    sub esi, dword [eax + ry2]
-    mov eax, esi
+
+section .clippoly_5b4a1 align=1 vstart=0x5b4a1 follows=.clippoly_5b488
     test eax, eax
     jns short .branch_277
-    neg eax
-    lea esi, [eax + ebp]
-    mov eax, dword [ecx*4 + rx2]
-    mov ebp, dword [esp + 8]
-    mov dword [esp + 0x54], eax
-    mov eax, dword [ebp*4 + rx2]
-    sub dword [esp + 0x54], eax
-    mov eax, dword [esp + 0x54]
-    test eax, eax
+
+section .clippoly_5b4ca align=1 vstart=0x5b4ca follows=.clippoly_5b4a1
     jns short .branch_29e
-    neg eax
-    mov dword [esp + 0x10], eax
-    mov eax, dword [ecx*4 + ry2]
-    mov dword [esp + 0x54], eax
-    mov eax, dword [ebp*4 + ry2]
+
+section .clippoly_5b4e4 align=1 vstart=0x5b4e4 follows=.clippoly_5b4ca
     sub dword [esp + 0x54], eax
     mov eax, dword [esp + 0x54]
     test eax, eax
     jns short .branch_2c2
-    neg eax
-    mov dword [esp + 0xc], eax
-    mov eax, dword [esp + 0x10]
-    add eax, dword [esp + 0xc]
-    add esi, eax
-    mov eax, dword [edx*4 + rx2]
-    mov dword [esp + 0x54], eax
-    mov eax, dword [ebp*4 + rx2]
-    sub dword [esp + 0x54], eax
-    mov eax, dword [esp + 0x54]
-    test eax, eax
+
+section .clippoly_5b51c align=1 vstart=0x5b51c follows=.clippoly_5b4e4
     jns short .branch_2f0
-    neg eax
-    mov dword [esp + 0xc], eax
-    mov edx, dword [edx*4 + ry2]
-    mov eax, dword [ebp*4 + ry2]
-    sub edx, eax
-    mov eax, edx
-    mov ebp, dword [esp + 0xc]
+
+section .clippoly_5b53a align=1 vstart=0x5b53a follows=.clippoly_5b51c
     test eax, eax
     jns short .branch_310
-    neg eax
-    add ebp, eax
-    mov eax, dword [ecx*4 + rx2]
-    mov dword [esp + 0x54], eax
-    mov eax, dword [esp + 0x14]
-    mov edx, dword [esp + 0x54]
-    mov eax, dword [eax + rx2]
+
+section .clippoly_5b55b align=1 vstart=0x5b55b follows=.clippoly_5b53a
     sub edx, eax
     mov eax, edx
     test eax, eax
     jns short .branch_335
-    neg eax
-    mov edx, eax
-    mov eax, dword [ecx*4 + ry2]
-    mov dword [esp + 0x54], eax
-    mov eax, dword [esp + 0x14]
-    mov ecx, dword [esp + 0x54]
-    mov eax, dword [eax + ry2]
-    sub ecx, eax
-    mov eax, ecx
+
+section .clippoly_5b584 align=1 vstart=0x5b584 follows=.clippoly_5b55b
     test eax, eax
     jns short .branch_35a
-    neg eax
-    add eax, edx
-    add ebp, eax
-    cmp ebp, esi
-    jge short .branch_394
-    mov ecx, dword [esp + 0x48]
-    mov edx, dword [esp + 0x2c]
-    movsx ecx, word [ecx + engine_1d8560]
-    movsx edx, word [edx + engine_1d8560]
-    mov eax, dword [ecx*4 + engine_1c3160]
-    mov esi, dword [edx*4 + engine_1c3160]
-    mov dword [edx*4 + engine_1c3160], eax
-    mov dword [ecx*4 + engine_1c3160], esi
-    inc edi
-    cmp edi, ebx
-    jl near .branch_210
-    inc ebx
 
-section .clippoly_5b5d2 align=1 vstart=0x5b5d2 follows=.clippoly_5b434
+section .clippoly_5b590 align=1 vstart=0x5b590 follows=.clippoly_5b584
+    jge short .branch_394
+
+section .clippoly_5b5c7 align=1 vstart=0x5b5c7 follows=.clippoly_5b590
+    jl near .branch_210
+
+section .clippoly_5b5d2 align=1 vstart=0x5b5d2 follows=.clippoly_5b5c7
     jl near .branch_209
 
 section .clippoly_5b61a align=1 vstart=0x5b61a follows=.clippoly_5b5d2
@@ -336,118 +272,56 @@ section .clippoly_5b76a align=1 vstart=0x5b76a follows=.clippoly_5b75f
 
 section .clippoly_5b775 align=1 vstart=0x5b775 follows=.clippoly_5b76a
     jmp near .branch_6df
-    xor edi, edi
+
+section .clippoly_5b77c align=1 vstart=0x5b77c follows=.clippoly_5b775
     jmp near .branch_6d6
-    lea eax, [ebx + ebx]
-    lea ecx, [edi + edi]
-    mov dword [esp + 0x38], eax
-    mov dword [esp + 0x3c], ecx
-    movsx edx, word [eax + engine_1d8560]
-    movsx ecx, word [ecx + engine_1d8560]
-    mov eax, dword [edx*4 + engine_1c5160]
-    mov esi, dword [ecx*4 + engine_1c5160]
-    shl eax, 2
-    mov dword [esp + 8], esi
-    mov dword [esp + 0x14], eax
-    mov esi, dword [edx*4 + rx1]
-    mov ebp, dword [eax + rx1]
-    mov eax, esi
-    sub eax, ebp
-    test eax, eax
+
+section .clippoly_5b7c9 align=1 vstart=0x5b7c9 follows=.clippoly_5b77c
     jns short .branch_59d
-    neg eax
-    mov ebp, eax
-    mov eax, dword [esp + 0x14]
-    mov esi, dword [edx*4 + ry1]
-    sub esi, dword [eax + ry1]
-    mov eax, esi
+
+section .clippoly_5b7e2 align=1 vstart=0x5b7e2 follows=.clippoly_5b7c9
     test eax, eax
     jns short .branch_5b8
-    neg eax
-    lea esi, [eax + ebp]
-    mov eax, dword [ecx*4 + rx1]
-    mov ebp, dword [esp + 8]
-    mov dword [esp + 0x54], eax
-    mov eax, dword [ebp*4 + rx1]
-    sub dword [esp + 0x54], eax
-    mov eax, dword [esp + 0x54]
-    test eax, eax
+
+section .clippoly_5b80b align=1 vstart=0x5b80b follows=.clippoly_5b7e2
     jns short .branch_5df
-    neg eax
-    mov dword [esp + 0x10], eax
-    mov eax, dword [ecx*4 + ry1]
-    mov dword [esp + 0x54], eax
-    mov eax, dword [ebp*4 + ry1]
+
+section .clippoly_5b825 align=1 vstart=0x5b825 follows=.clippoly_5b80b
     sub dword [esp + 0x54], eax
     mov eax, dword [esp + 0x54]
     test eax, eax
     jns short .branch_603
-    neg eax
-    mov dword [esp + 0xc], eax
-    mov eax, dword [esp + 0x10]
-    add eax, dword [esp + 0xc]
-    add esi, eax
-    mov eax, dword [edx*4 + rx1]
-    mov dword [esp + 0x54], eax
-    mov eax, dword [ebp*4 + rx1]
-    sub dword [esp + 0x54], eax
-    mov eax, dword [esp + 0x54]
-    test eax, eax
+
+section .clippoly_5b85d align=1 vstart=0x5b85d follows=.clippoly_5b825
     jns short .branch_631
-    neg eax
-    mov dword [esp + 0xc], eax
-    mov edx, dword [edx*4 + ry1]
-    mov eax, dword [ebp*4 + ry1]
-    sub edx, eax
-    mov eax, edx
-    mov ebp, dword [esp + 0xc]
+
+section .clippoly_5b87b align=1 vstart=0x5b87b follows=.clippoly_5b85d
     test eax, eax
     jns short .branch_651
-    neg eax
-    add ebp, eax
-    mov eax, dword [ecx*4 + rx1]
-    mov dword [esp + 0x54], eax
-    mov eax, dword [esp + 0x14]
-    mov edx, dword [esp + 0x54]
-    mov eax, dword [eax + rx1]
+
+section .clippoly_5b89c align=1 vstart=0x5b89c follows=.clippoly_5b87b
     sub edx, eax
     mov eax, edx
     test eax, eax
     jns short .branch_676
-    neg eax
-    mov edx, eax
-    mov eax, dword [ecx*4 + ry1]
-    mov dword [esp + 0x54], eax
-    mov eax, dword [esp + 0x14]
-    mov ecx, dword [esp + 0x54]
-    mov eax, dword [eax + ry1]
-    sub ecx, eax
-    mov eax, ecx
+
+section .clippoly_5b8c5 align=1 vstart=0x5b8c5 follows=.clippoly_5b89c
     test eax, eax
     jns short .branch_69b
-    neg eax
-    add eax, edx
-    add ebp, eax
-    cmp ebp, esi
+
+section .clippoly_5b8d1 align=1 vstart=0x5b8d1 follows=.clippoly_5b8c5
     jge short .branch_6d5
-    mov ecx, dword [esp + 0x3c]
-    mov edx, dword [esp + 0x38]
-    movsx ecx, word [ecx + engine_1d8560]
-    movsx edx, word [edx + engine_1d8560]
-    mov eax, dword [ecx*4 + engine_1c5160]
-    mov esi, dword [edx*4 + engine_1c5160]
-    mov dword [edx*4 + engine_1c5160], eax
-    mov dword [ecx*4 + engine_1c5160], esi
-    inc edi
-    cmp edi, ebx
+
+section .clippoly_5b908 align=1 vstart=0x5b908 follows=.clippoly_5b8d1
     jl near .branch_551
-    inc ebx
+
+section .clippoly_5b90f align=1 vstart=0x5b90f follows=.clippoly_5b908
     cmp ebx, dword [esp + 0x4c]
     jl near .branch_54a
     test byte [esp], 5
     je near .branch_d79
 
-section .clippoly_5b967 align=1 vstart=0x5b967 follows=.clippoly_5b775
+section .clippoly_5b967 align=1 vstart=0x5b967 follows=.clippoly_5b90f
     jge short .branch_765
 
 section .clippoly_5b99b align=1 vstart=0x5b99b follows=.clippoly_5b967
@@ -495,116 +369,60 @@ section .clippoly_5bab7 align=1 vstart=0x5bab7 follows=.clippoly_5baac
     jle near .branch_1f8
     mov ebx, 1
     jmp near .branch_a2c
-    xor edi, edi
+
+section .clippoly_5bac9 align=1 vstart=0x5bac9 follows=.clippoly_5bab7
     jmp near .branch_a23
-    lea eax, [ebx + ebx]
-    lea edx, [edi + edi]
-    mov dword [esp + 0x44], eax
-    mov dword [esp + 0x34], edx
-    movsx ecx, word [eax + engine_1d8560]
-    movsx edx, word [edx + engine_1d8560]
-    mov eax, dword [ecx*4 + engine_1c3160]
-    mov esi, dword [edx*4 + engine_1c3160]
-    shl eax, 2
-    mov dword [esp + 8], esi
-    mov dword [esp + 0x14], eax
-    mov esi, dword [ecx*4 + rx2]
-    mov ebp, dword [eax + rx2]
-    mov eax, esi
-    sub eax, ebp
-    test eax, eax
+
+section .clippoly_5bb16 align=1 vstart=0x5bb16 follows=.clippoly_5bac9
     jns short .branch_8ea
-    neg eax
-    mov ebp, eax
-    mov eax, dword [esp + 0x14]
-    mov esi, dword [ecx*4 + ry2]
-    sub esi, dword [eax + ry2]
-    mov eax, esi
+
+section .clippoly_5bb2f align=1 vstart=0x5bb2f follows=.clippoly_5bb16
     test eax, eax
     jns short .branch_905
-    neg eax
-    lea esi, [eax + ebp]
-    mov eax, dword [edx*4 + rx2]
-    mov ebp, dword [esp + 8]
-    mov dword [esp + 0x54], eax
-    mov eax, dword [ebp*4 + rx2]
-    sub dword [esp + 0x54], eax
-    mov eax, dword [esp + 0x54]
-    test eax, eax
+
+section .clippoly_5bb58 align=1 vstart=0x5bb58 follows=.clippoly_5bb2f
     jns short .branch_92c
-    neg eax
-    mov dword [esp + 0x10], eax
-    mov eax, dword [edx*4 + ry2]
-    mov dword [esp + 0x54], eax
-    mov eax, dword [ebp*4 + ry2]
+
+section .clippoly_5bb72 align=1 vstart=0x5bb72 follows=.clippoly_5bb58
     sub dword [esp + 0x54], eax
     mov eax, dword [esp + 0x54]
     test eax, eax
     jns short .branch_950
-    neg eax
-    mov dword [esp + 0xc], eax
-    mov eax, dword [esp + 0x10]
-    add eax, dword [esp + 0xc]
-    add esi, eax
-    mov eax, dword [ecx*4 + rx2]
-    mov dword [esp + 0x54], eax
-    mov eax, dword [ebp*4 + rx2]
-    sub dword [esp + 0x54], eax
-    mov eax, dword [esp + 0x54]
-    test eax, eax
+
+section .clippoly_5bbaa align=1 vstart=0x5bbaa follows=.clippoly_5bb72
     jns short .branch_97e
-    neg eax
-    mov dword [esp + 0xc], eax
-    mov ecx, dword [ecx*4 + ry2]
-    mov eax, dword [ebp*4 + ry2]
-    sub ecx, eax
-    mov eax, ecx
-    mov ebp, dword [esp + 0xc]
+
+section .clippoly_5bbc8 align=1 vstart=0x5bbc8 follows=.clippoly_5bbaa
     test eax, eax
     jns short .branch_99e
-    neg eax
-    add ebp, eax
-    mov eax, dword [edx*4 + rx2]
-    mov dword [esp + 0x54], eax
-    mov eax, dword [esp + 0x14]
-    mov ecx, dword [esp + 0x54]
-    mov eax, dword [eax + rx2]
+
+section .clippoly_5bbe9 align=1 vstart=0x5bbe9 follows=.clippoly_5bbc8
     sub ecx, eax
     mov eax, ecx
     test eax, eax
     jns short .branch_9c3
-    neg eax
-    mov ecx, eax
-    mov eax, dword [edx*4 + ry2]
-    mov dword [esp + 0x54], eax
-    mov eax, dword [esp + 0x14]
-    mov edx, dword [esp + 0x54]
-    mov eax, dword [eax + ry2]
-    sub edx, eax
-    mov eax, edx
+
+section .clippoly_5bc12 align=1 vstart=0x5bc12 follows=.clippoly_5bbe9
     test eax, eax
     jns short .branch_9e8
-    neg eax
-    add eax, ecx
-    add ebp, eax
-    cmp ebp, esi
+
+section .clippoly_5bc1e align=1 vstart=0x5bc1e follows=.clippoly_5bc12
     jge short .branch_a22
-    mov edx, dword [esp + 0x34]
-    mov ecx, dword [esp + 0x44]
-    movsx edx, word [edx + engine_1d8560]
-    movsx ecx, word [ecx + engine_1d8560]
+
+section .clippoly_5bc36 align=1 vstart=0x5bc36 follows=.clippoly_5bc1e
     mov eax, dword [edx*4 + engine_1c3160]
-    mov esi, dword [ecx*4 + engine_1c3160]
-    mov dword [ecx*4 + engine_1c3160], eax
+
+section .clippoly_5bc4b align=1 vstart=0x5bc4b follows=.clippoly_5bc36
     mov dword [edx*4 + engine_1c3160], esi
-    inc edi
-    cmp edi, ebx
+
+section .clippoly_5bc55 align=1 vstart=0x5bc55 follows=.clippoly_5bc4b
     jl near .branch_89e
-    inc ebx
+
+section .clippoly_5bc5c align=1 vstart=0x5bc5c follows=.clippoly_5bc55
     cmp ebx, dword [esp + 0x4c]
     jl near .branch_897
 
-section .clippoly_5bcaa align=1 vstart=0x5bcaa follows=.clippoly_5bab7
+section .clippoly_5bcaa align=1 vstart=0x5bcaa follows=.clippoly_5bc5c
     jge short .branch_aa8
 
 section .clippoly_5bcde align=1 vstart=0x5bcde follows=.clippoly_5bcaa
@@ -680,112 +498,50 @@ section .clippoly_5bdfa align=1 vstart=0x5bdfa follows=.clippoly_5bdef
     jle near .branch_1f8
     mov ebx, 1
     jmp near .branch_d6f
-    xor edi, edi
+
+section .clippoly_5be0c align=1 vstart=0x5be0c follows=.clippoly_5bdfa
     jmp near .branch_d66
-    lea eax, [ebx + ebx]
-    lea ecx, [edi + edi]
-    mov dword [esp + 0x40], eax
-    mov dword [esp + 0x30], ecx
-    movsx edx, word [eax + engine_1d8560]
-    movsx ecx, word [ecx + engine_1d8560]
-    mov eax, dword [edx*4 + engine_1c5160]
-    mov esi, dword [ecx*4 + engine_1c5160]
-    shl eax, 2
-    mov dword [esp + 8], esi
-    mov dword [esp + 0x10], eax
-    mov esi, dword [edx*4 + rx1]
-    mov ebp, dword [eax + rx1]
-    mov eax, esi
-    sub eax, ebp
-    test eax, eax
+
+section .clippoly_5be59 align=1 vstart=0x5be59 follows=.clippoly_5be0c
     jns short .branch_c2d
-    neg eax
-    mov ebp, eax
-    mov eax, dword [esp + 0x10]
-    mov esi, dword [edx*4 + ry1]
-    sub esi, dword [eax + ry1]
-    mov eax, esi
+
+section .clippoly_5be72 align=1 vstart=0x5be72 follows=.clippoly_5be59
     test eax, eax
     jns short .branch_c48
-    neg eax
-    lea esi, [eax + ebp]
-    mov eax, dword [ecx*4 + rx1]
-    mov ebp, dword [esp + 8]
-    mov dword [esp + 0x54], eax
-    mov eax, dword [ebp*4 + rx1]
-    sub dword [esp + 0x54], eax
-    mov eax, dword [esp + 0x54]
-    test eax, eax
+
+section .clippoly_5be9b align=1 vstart=0x5be9b follows=.clippoly_5be72
     jns short .branch_c6f
-    neg eax
-    mov dword [esp + 0x14], eax
-    mov eax, dword [ecx*4 + ry1]
-    mov dword [esp + 0x54], eax
-    mov eax, dword [ebp*4 + ry1]
+
+section .clippoly_5beb5 align=1 vstart=0x5beb5 follows=.clippoly_5be9b
     sub dword [esp + 0x54], eax
     mov eax, dword [esp + 0x54]
     test eax, eax
     jns short .branch_c93
-    neg eax
-    mov dword [esp + 0x54], eax
-    mov eax, dword [esp + 0x14]
-    add eax, dword [esp + 0x54]
-    add esi, eax
-    mov eax, dword [edx*4 + rx1]
-    mov dword [esp + 0x54], eax
-    mov eax, dword [ebp*4 + rx1]
-    sub dword [esp + 0x54], eax
-    mov eax, dword [esp + 0x54]
-    test eax, eax
+
+section .clippoly_5beed align=1 vstart=0x5beed follows=.clippoly_5beb5
     jns short .branch_cc1
-    neg eax
-    mov dword [esp + 0x54], eax
-    mov edx, dword [edx*4 + ry1]
-    mov eax, dword [ebp*4 + ry1]
-    sub edx, eax
-    mov eax, edx
-    mov ebp, dword [esp + 0x54]
+
+section .clippoly_5bf0b align=1 vstart=0x5bf0b follows=.clippoly_5beed
     test eax, eax
     jns short .branch_ce1
-    neg eax
-    add ebp, eax
-    mov eax, dword [ecx*4 + rx1]
-    mov dword [esp + 0x54], eax
-    mov eax, dword [esp + 0x10]
-    mov edx, dword [esp + 0x54]
-    mov eax, dword [eax + rx1]
+
+section .clippoly_5bf2c align=1 vstart=0x5bf2c follows=.clippoly_5bf0b
     sub edx, eax
     mov eax, edx
     test eax, eax
     jns short .branch_d06
-    neg eax
-    mov edx, eax
-    mov eax, dword [ecx*4 + ry1]
-    mov dword [esp + 0x54], eax
-    mov eax, dword [esp + 0x10]
-    mov ecx, dword [esp + 0x54]
-    mov eax, dword [eax + ry1]
-    sub ecx, eax
-    mov eax, ecx
+
+section .clippoly_5bf55 align=1 vstart=0x5bf55 follows=.clippoly_5bf2c
     test eax, eax
     jns short .branch_d2b
-    neg eax
-    add eax, edx
-    add ebp, eax
-    cmp ebp, esi
+
+section .clippoly_5bf61 align=1 vstart=0x5bf61 follows=.clippoly_5bf55
     jge short .branch_d65
-    mov ecx, dword [esp + 0x30]
-    mov edx, dword [esp + 0x40]
-    movsx ecx, word [ecx + engine_1d8560]
-    movsx edx, word [edx + engine_1d8560]
-    mov eax, dword [ecx*4 + engine_1c5160]
-    mov esi, dword [edx*4 + engine_1c5160]
-    mov dword [edx*4 + engine_1c5160], eax
-    mov dword [ecx*4 + engine_1c5160], esi
-    inc edi
-    cmp edi, ebx
+
+section .clippoly_5bf98 align=1 vstart=0x5bf98 follows=.clippoly_5bf61
     jl near .branch_be1
-    inc ebx
+
+section .clippoly_5bf9f align=1 vstart=0x5bf9f follows=.clippoly_5bf98
     cmp ebx, dword [esp + 0x4c]
     jl near .branch_bda
     mov esi, dword [esp + 4]
