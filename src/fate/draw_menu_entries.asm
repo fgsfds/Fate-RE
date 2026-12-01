@@ -211,25 +211,14 @@ section .keep_38d89 align=1 vstart=0x38d89 follows=.keep_38c99
 section .keep_38d95 align=1 vstart=0x38d95 follows=.keep_38d89
     mov ebx, [esp + 0x14]
 
-section .keep_38db7 align=1 vstart=0x38db7 follows=.keep_38d95
-    mov eax, [edx]
-    movsx ebx, word [eax + 0x13]
-    imul esi, [nosplit ebx*4 + frame_state_12df4]
-    mov edx, edi
-    mov eax, 0xa0
-    push ebx
-    mov ebx, [esp + 0x18]
-    sar esi, 1
-    mov ecx, ebp
-    sub eax, esi
+section .keep_38dd7 align=1 vstart=0x38dd7 follows=.keep_38d95
     mov esi, [esp + 0x34]
 
-section .keep_38de6 align=1 vstart=0x38de6 follows=.keep_38db7
+section .keep_38de6 align=1 vstart=0x38de6 follows=.keep_38dd7
     jnz short .branch_38e07
     mov eax, [esp + 0x10]
-    mov eax, [eax]
-    movsx eax, word [eax + 0x13]
-    mov edx, [nosplit eax*4 + frame_state_12e0c]
+
+section .keep_38df9 align=1 vstart=0x38df9 follows=.keep_38de6
     mov eax, edx
     add edi, edx
     sar eax, byte 0x3
@@ -238,7 +227,7 @@ section .keep_38de6 align=1 vstart=0x38de6 follows=.keep_38db7
 .branch_38e07:
     mov eax, [esp + 0x10]
 
-section .keep_38e11 align=1 vstart=0x38e11 follows=.keep_38de6
+section .keep_38e11 align=1 vstart=0x38e11 follows=.keep_38df9
     add edi, [nosplit eax*4 + frame_state_12e0c]
     jmp near .branch_390a0
 .entry_case_38e1d:

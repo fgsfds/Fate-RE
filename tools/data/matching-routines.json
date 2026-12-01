@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 7032,
-  "unique_code_bytes": 267758,
-  "le_pointers": 14702,
+  "routines": 7041,
+  "unique_code_bytes": 267803,
+  "le_pointers": 14704,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -12690,6 +12690,86 @@
       "le_pointers": 0
     },
     {
+      "symbol": "menu_center_38db7_",
+      "object": "mncenter.obj",
+      "object_sha256": "4d24593f6380538d021fbf0dc5a7b51360517dcd54d39901b57693cb8fafb163",
+      "sha256": "17baab50afe59c369ba94e9416a3c1f6cc8b2ce0688849d98aa329a7084053e2",
+      "raw_offset": "0x5e3b7",
+      "loaded_address": "0x38db7",
+      "bytes": 14,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "menu_center_38dc5_",
+      "object": "mncenter.obj",
+      "object_sha256": "4d24593f6380538d021fbf0dc5a7b51360517dcd54d39901b57693cb8fafb163",
+      "sha256": "b4e4607fa7b558fefb347b4e3b81a3eb17521f6bf5afb64a72bc85737ee3fde2",
+      "raw_offset": "0x5e3c5",
+      "loaded_address": "0x38dc5",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "menu_center_38dc7_",
+      "object": "mncenter.obj",
+      "object_sha256": "4d24593f6380538d021fbf0dc5a7b51360517dcd54d39901b57693cb8fafb163",
+      "sha256": "3378411639044e5b6d5750e15cffbfdc13ef9437ab658b897596156aeaa503fb",
+      "raw_offset": "0x5e3c7",
+      "loaded_address": "0x38dc7",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "menu_center_38dcc_",
+      "object": "mncenter.obj",
+      "object_sha256": "4d24593f6380538d021fbf0dc5a7b51360517dcd54d39901b57693cb8fafb163",
+      "sha256": "8de0b3c47f112c59745f717a626932264c422a7563954872e237b223af4ad643",
+      "raw_offset": "0x5e3cc",
+      "loaded_address": "0x38dcc",
+      "bytes": 1,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "menu_center_38dcd_",
+      "object": "mncenter.obj",
+      "object_sha256": "4d24593f6380538d021fbf0dc5a7b51360517dcd54d39901b57693cb8fafb163",
+      "sha256": "eead175e957f77fe000c19aa8bd91737e44a59fd7f4137b05daacc89907a2cf9",
+      "raw_offset": "0x5e3cd",
+      "loaded_address": "0x38dcd",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "menu_center_38dd1_",
+      "object": "mncenter.obj",
+      "object_sha256": "4d24593f6380538d021fbf0dc5a7b51360517dcd54d39901b57693cb8fafb163",
+      "sha256": "70ce0bd796394a31d4826a6f94020edbbe25bcd87fb9f8cca10a946c358399c3",
+      "raw_offset": "0x5e3d1",
+      "loaded_address": "0x38dd1",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "menu_center_38dd3_",
+      "object": "mncenter.obj",
+      "object_sha256": "4d24593f6380538d021fbf0dc5a7b51360517dcd54d39901b57693cb8fafb163",
+      "sha256": "b3af88193cba1811d1070c209e09cb81efd752f3f1a0b7ffb6dbe3b5e8f3de3e",
+      "raw_offset": "0x5e3d3",
+      "loaded_address": "0x38dd3",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "menu_center_38dd5_",
+      "object": "mncenter.obj",
+      "object_sha256": "4d24593f6380538d021fbf0dc5a7b51360517dcd54d39901b57693cb8fafb163",
+      "sha256": "e26620dcf3f25a07c2c4d0f768328b0a7f5259ed7ea242432422482142a9d9ed",
+      "raw_offset": "0x5e3d5",
+      "loaded_address": "0x38dd5",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
       "symbol": "menu_plain_38ddb_",
       "object": "mnplain.obj",
       "object_sha256": "ac388c233e9263fff9269718d5444631e9a41f110bc853d3c609ba1a36412839",
@@ -12697,6 +12777,16 @@
       "raw_offset": "0x5e3db",
       "loaded_address": "0x38ddb",
       "bytes": 11,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "menu_plain_pause_step_",
+      "object": "mnstep.obj",
+      "object_sha256": "7585d3ee03b62a01a30262813d951b5d4596e41c86b21aa3cb63815ead064431",
+      "sha256": "015e4352490c30f5c23c8155b69575a8a25133b65e38a4f701fa42c031c0c6fd",
+      "raw_offset": "0x5e3ec",
+      "loaded_address": "0x38dec",
+      "bytes": 13,
       "le_pointers": 1
     },
     {

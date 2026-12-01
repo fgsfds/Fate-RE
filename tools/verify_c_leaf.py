@@ -31404,6 +31404,52 @@ LEAF_CONTEXT_RECORDS.update({
     'menu_plain_context_': {'flat_groups': [2], 'fixups': [[1, 55, 4, 9, True, [1, 2], [2, 1], 0, 'draw_menu_text_'], [1, 60, 4, 9, True, [1, 2], [2, 2], 0, 'menu_plain_next_row_'], [1, 67, 4, 9, True, [1, 2], [2, 3], 0, 'strlen_'], [1, 85, 4, 9, False, [1, 2], [2, 4], 0, '_small_text_character_widths'], [1, 117, 4, 9, True, [1, 2], [2, 1], 0, 'draw_menu_text_'], [1, 123, 4, 9, False, [1, 2], [2, 5], 0, '_pause_entries'], [1, 142, 4, 9, False, [1, 2], [2, 6], 0, '_menu_plain_row_height'], [1, 154, 4, 9, True, [1, 2], [2, 2], 0, 'menu_plain_next_row_'], [1, 171, 4, 9, False, [1, 2], [2, 6], 0, '_menu_plain_row_height'], [1, 178, 4, 9, True, [1, 2], [2, 2], 0, 'menu_plain_next_row_']]},
 })
 
+LEAVES.update({
+    'menu_plain_pause_step_': (386028, 13),
+})
+LEAF_CODE_SLICES.update({
+    'menu_plain_pause_step_': ('menu_plain_row_step_', 0, 13, 14),
+})
+LEAF_CONTEXT_SHA256.update({
+    'menu_plain_row_step_': '9b7502859005733ee86afef9a738c729b801e86f3b8a0e07b65e1a3e2da3c06f',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'menu_plain_row_step_': {9: ('_menu_plain_row_height', False, 0)},
+})
+LEAF_CONTEXT_RECORDS.update({
+    'menu_plain_row_step_': {'flat_groups': [2], 'fixups': [[1, 9, 4, 9, False, [1, 2], [2, 1], 0, '_menu_plain_row_height']]},
+})
+
+LEAVES.update({
+    'menu_center_38db7_': (385975, 14),
+    'menu_center_38dc5_': (385989, 2),
+    'menu_center_38dc7_': (385991, 5),
+    'menu_center_38dcc_': (385996, 1),
+    'menu_center_38dcd_': (385997, 4),
+    'menu_center_38dd1_': (386001, 2),
+    'menu_center_38dd3_': (386003, 2),
+    'menu_center_38dd5_': (386005, 2),
+})
+LEAF_CODE_SLICES.update({
+    'menu_center_38db7_': ('menu_center_context_', 0, 14, 58),
+    'menu_center_38dc5_': ('menu_center_context_', 30, 32, 58),
+    'menu_center_38dc7_': ('menu_center_context_', 14, 19, 58),
+    'menu_center_38dcc_': ('menu_center_context_', 27, 28, 58),
+    'menu_center_38dcd_': ('menu_center_context_', 32, 36, 58),
+    'menu_center_38dd1_': ('menu_center_context_', 19, 21, 58),
+    'menu_center_38dd3_': ('menu_center_context_', 28, 30, 58),
+    'menu_center_38dd5_': ('menu_center_context_', 21, 23, 58),
+})
+LEAF_CONTEXT_SHA256.update({
+    'menu_center_context_': '1ed4dbbf7912436915f65abbc4debdfbb559903ab7bf76ab0ffa4cec3355940c',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'menu_center_context_': {10: ('_small_text_character_widths', False, 0), 37: ('draw_menu_text_', True, 0), 43: ('_pause_entries', False, 0)},
+})
+LEAF_CONTEXT_RECORDS.update({
+    'menu_center_context_': {'flat_groups': [2], 'fixups': [[1, 10, 4, 9, False, [1, 2], [2, 1], 0, '_small_text_character_widths'], [1, 37, 4, 9, True, [1, 2], [2, 2], 0, 'draw_menu_text_'], [1, 43, 4, 9, False, [1, 2], [2, 3], 0, '_pause_entries']]},
+})
+
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

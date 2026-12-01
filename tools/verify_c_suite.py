@@ -7239,6 +7239,21 @@ OBJECT_NAMES.update({
     'menu_plain_38e0b_': 'mnplain',
 })
 
+OBJECT_NAMES.update({
+    'menu_plain_pause_step_': 'mnstep',
+})
+
+OBJECT_NAMES.update({
+    'menu_center_38db7_': 'mncenter',
+    'menu_center_38dc5_': 'mncenter',
+    'menu_center_38dc7_': 'mncenter',
+    'menu_center_38dcc_': 'mncenter',
+    'menu_center_38dcd_': 'mncenter',
+    'menu_center_38dd1_': 'mncenter',
+    'menu_center_38dd3_': 'mncenter',
+    'menu_center_38dd5_': 'mncenter',
+})
+
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
