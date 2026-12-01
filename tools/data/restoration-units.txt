@@ -770,3 +770,4 @@ engine/draw_2d_map_wall_markers mapmark
 engine/draw_2d_map_sprite_markers mapsmark
 engine/draw_2d_map_arrow_crosshair maparrow
 engine/drawrooms_view roomview
+engine/drawrooms_scan roomscan

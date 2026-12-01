@@ -314,3 +314,4 @@ check_draw_2d_map_wall_markers --exe {exe} --output {build}/draw-2d-map-wall-mar
 check_draw_2d_map_sprite_markers --exe {exe} --output {build}/draw-2d-map-sprite-markers-behavior.json | mapsmark mapmark mapvis
 check_draw_2d_map_crosshair --exe {exe} --output {build}/draw-2d-map-crosshair-behavior.json | maparrow mapsmark maplines mapvis
 check_drawrooms_view --exe {exe} --output {build}/drawrooms-view-behavior.json | roomview
+check_drawrooms_scan --exe {exe} --output {build}/drawrooms-scan-behavior.json | roomscan roomview

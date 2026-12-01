@@ -146,43 +146,23 @@ section .drawrooms_4495e align=1 vstart=0x4495e follows=.drawrooms_4493f
 section .drawrooms_4497b align=1 vstart=0x4497b follows=.drawrooms_4495e
     jne short .branch_1f6
 
-section .drawrooms_4498c align=1 vstart=0x4498c follows=.drawrooms_4497b
-    cmp dword [engine_14004], 0
+section .drawrooms_44993 align=1 vstart=0x44993 follows=.drawrooms_4497b
     jle short .branch_20a
-    mov eax, 2
-    mov edx, 0x3c4
-    out dx, al
-    movsx ecx, word [activate_crush_numsectors]
-    mov edi, engine_1ecd20
-    add ecx, 0x1f
-    xor eax, eax
-    sar ecx, 5
+
+section .drawrooms_449b4 align=1 vstart=0x449b4 follows=.drawrooms_44993
     mov edx, startumost
     rep stosd
-    mov esi, dword [windowx1]
-    mov ebx, dword [xdimen]
-    mov di, word [windowy1]
-    add esi, esi
-    dec ebx
-    add edx, esi
-    add esi, startdmost
-    mov eax, ebx
+
+section .drawrooms_449db align=1 vstart=0x449db follows=.drawrooms_449b4
     mov cx, word [edx + eax*2]
-    sub ecx, edi
-    mov word [nosplit ebx*2 + engine_19e6e0], cx
-    mov cx, word [esi + eax*2]
-    sub ecx, edi
+
+section .drawrooms_449ef align=1 vstart=0x449ef follows=.drawrooms_449db
     mov word [nosplit ebx*2 + engine_1a7ce0], cx
-    dec ebx
+
+section .drawrooms_449f8 align=1 vstart=0x449f8 follows=.drawrooms_449ef
     jne short .branch_243
-    mov ax, word [edx]
-    sub eax, edi
-    mov word [engine_19e6e0], ax
-    mov ax, word [esi]
-    sub eax, edi
-    mov ebx, dword [engine_140b1]
-    mov word [engine_1a7ce0], ax
-    test ebx, ebx
+
+section .drawrooms_44a18 align=1 vstart=0x44a18 follows=.drawrooms_449f8
     jge short .branch_2be
     mov ebx, engine_1db560
     xor eax, eax
@@ -201,95 +181,60 @@ section .drawrooms_4498c align=1 vstart=0x4498c follows=.drawrooms_4497b
     add esp, 4
     xor eax, eax
     call runtime_exit
-    mov ebx, engine_28914a
-    mov ax, word [xdimen]
-    mov edx, dword [globalposy]
-    xor ecx, ecx
-    mov word [remaining_columns], ax
-    mov word [scan_count], cx
-    mov word [bunch_count], cx
-    mov word [engine_28914c], cx
-    xor ecx, ecx
-    xor eax, eax
-    mov dword [engine_140b1], ecx
+
+section .drawrooms_44a8c align=1 vstart=0x44a8c follows=.drawrooms_44a18
     mov word [engine_28914e], ax
-    mov eax, dword [globalposx]
-    mov dword [engine_287e84], ecx
-    call updatesector
-    movsx eax, word [engine_28914a]
-    call scansector
-    mov dx, word [bunch_count]
-    test dx, dx
+
+section .drawrooms_44ab8 align=1 vstart=0x44ab8 follows=.drawrooms_44a8c
     jle near wallscan_restore
-    cmp word [remaining_columns], 0
+
+section .drawrooms_44ac6 align=1 vstart=0x44ac6 follows=.drawrooms_44ab8
     jle near wallscan_restore
-    movsx ecx, dx
+
+section .drawrooms_44acf align=1 vstart=0x44acf follows=.drawrooms_44ac6
     mov edi, engine_1dda60
-    add ecx, 3
-    xor eax, eax
-    sar ecx, 2
+
+section .drawrooms_44adc align=1 vstart=0x44adc follows=.drawrooms_44acf
     mov ebx, 1
     rep stosd
-    mov ah, 1
-    xor ecx, ecx
-    mov byte [engine_1dda60], ah
+
+section .drawrooms_44aed align=1 vstart=0x44aed follows=.drawrooms_44adc
     jmp short .branch_379
-    mov edx, ecx
-    mov eax, ebx
-    call bunchfront
+
+section .drawrooms_44af8 align=1 vstart=0x44af8 follows=.drawrooms_44aed
     test eax, eax
     jl short .branch_378
-    mov dl, 1
-    mov byte [ebx + engine_1dda60], dl
+
+section .drawrooms_44b04 align=1 vstart=0x44b04 follows=.drawrooms_44af8
     jne short .branch_378
-    mov byte [ecx + engine_1dda60], dl
-    mov ecx, ebx
-    inc ebx
-    movsx eax, word [bunch_count]
-    cmp ebx, eax
+
+section .drawrooms_44b18 align=1 vstart=0x44b18 follows=.drawrooms_44b04
     jl short .branch_359
-    xor ebx, ebx
+
+section .drawrooms_44b1c align=1 vstart=0x44b1c follows=.drawrooms_44b18
     jmp short .branch_3b3
-    cmp byte [ebx + engine_1dda60], 0
+
+section .drawrooms_44b25 align=1 vstart=0x44b25 follows=.drawrooms_44b1c
     jne short .branch_3b2
-    mov edx, ecx
-    mov eax, ebx
-    call bunchfront
+
+section .drawrooms_44b30 align=1 vstart=0x44b30 follows=.drawrooms_44b25
     test eax, eax
     jl short .branch_3b2
-    mov dl, 1
-    mov byte [ebx + engine_1dda60], dl
+
+section .drawrooms_44b3c align=1 vstart=0x44b3c follows=.drawrooms_44b30
     jne short .branch_3b2
-    mov byte [ecx + engine_1dda60], dl
-    mov ecx, ebx
-    xor ebx, ebx
-    inc ebx
-    movsx eax, word [bunch_count]
-    cmp ebx, eax
+
+section .drawrooms_44b52 align=1 vstart=0x44b52 follows=.drawrooms_44b3c
     jl short .branch_388
-    mov eax, ecx
-    call drawalls
-    cmp byte [engine_2891d8], 0
+
+section .drawrooms_44b62 align=1 vstart=0x44b62 follows=.drawrooms_44b52
     je short .branch_409
-    movsx eax, word [nosplit ecx*2 + bunchfirst]
+
+section .drawrooms_44b6c align=1 vstart=0x44b6c follows=.drawrooms_44b62
     jmp short .branch_405
-    lea ebx, [eax + eax]
-    mov si, word [ebx + scan_wall]
-    and esi, 7
-    movsx eax, word [ebx + scan_wall]
-    movsx esi, si
-    sar eax, 3
-    mov dl, byte [esi + pow2char]
-    or byte [eax + engine_1ec920], dl
-    movsx eax, word [ebx + scan_next]
-    test eax, eax
+
+section .drawrooms_44b9d align=1 vstart=0x44b9d follows=.drawrooms_44b6c
     jge short .branch_3d8
-    mov si, word [bunch_count]
-    dec esi
-    movsx eax, si
-    mov word [bunch_count], si
-    mov bx, word [nosplit eax*2 + bunchfirst]
-    mov ax, word [nosplit eax*2 + bunchlast]
-    mov word [nosplit ecx*2 + bunchfirst], bx
-    mov word [nosplit ecx*2 + bunchlast], ax
+
+section .drawrooms_44bd1 align=1 vstart=0x44bd1 follows=.drawrooms_44b9d
     jmp near .branch_318
