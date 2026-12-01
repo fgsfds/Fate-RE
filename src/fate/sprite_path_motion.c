@@ -176,3 +176,23 @@ long movement_original_x(void)
 {
     return movement_live_sprite()->x;
 }
+
+#pragma code_seg("MVXVEL")
+long movement_x_velocity(long, long, MovementFrame);
+#pragma aux movement_x_velocity parm [eax] [edx] value [ebx] modify exact [ebx ecx];
+long movement_x_velocity(long angle, long ticks, MovementFrame frame)
+{
+    return ((Dword)movement_product_ebx((Dword)sine_table[((Dword)angle + 512) & 2047] *
+             (Dword)ticks) << 2) * frame.move_scale;
+}
+
+
+#pragma code_seg("MVYVEL")
+extern long movement_product_edx(long);
+#pragma aux movement_product_edx = "" parm [edx] value [edx] modify exact [];
+long movement_y_velocity(long, long);
+#pragma aux movement_y_velocity parm [eax] [ecx] value [edx] modify exact [edx];
+long movement_y_velocity(long angle, long scale)
+{
+    return ((Dword)movement_product_edx(sine_table[angle]) * (Dword)ticks_per_step << 2) * (Dword)scale;
+}

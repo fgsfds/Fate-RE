@@ -940,15 +940,16 @@ Evidence: work/terminal-native-next/prep.c and whole.c.
 
 ### Sprite path movement: remaining lifetimes
 
-The production build links 690 bytes across 80 spans and retains 467 assembly
-bytes. An EBX-bound cosine product improves velocity scheduling. Shared,
-guarded compiler operations keep both probe argument paths and all earlier
-C placements covered. The whole main context is 1,139 bytes versus 1,157;
-its first entry mismatch still occurs at `0x19801`, where a stack reload
-precedes the original input stores. Keep the merged context in
-`work/path-movement-cosine-merge-next`. Next isolate the byte move-scale into
-ECX before multiplying both velocities, while preserving the accepted frame
-and argument paths. Flags remain Watcom 10.5 `/4r /s /or /bt=dos`.
+The production build links 764 bytes across 88 spans and retains 393 assembly
+bytes. Isolated X/Y velocity contexts keep the accepted 1,139-byte main context
+and earlier placements intact. X still uses EAX for the byte scale at private
+`0x18` instead of ECX, so its stack load and final multiply are excluded. The
+avoidance sine loads use explicit doubled indexes instead of the direct path's
+scaled addressing. The first whole-main mismatch remains `0x19801`: a stack
+reload precedes the original input stores. Keep the qualified merge in
+`work/path-movement-velocity-next`. Next test an isolated avoidance index/load
+context before revisiting scale scheduling. Flags: Watcom 10.5
+`/4r /s /or /bt=dos`.
 
 ### Sprite waypoint target: remaining blocker
 

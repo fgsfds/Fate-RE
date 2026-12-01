@@ -4,7 +4,9 @@ from pathlib import Path
 from struct import pack, unpack, pack_into, calcsize
 from differential import Machine, Contract, Region
 from unicorn import Uc, UC_ARCH_X86, UC_MODE_32
-from unicorn.x86_const import UC_X86_REG_EAX, UC_X86_REG_EDX, UC_X86_REG_EFLAGS, UC_X86_REG_EIP
+from unicorn.x86_const import (UC_X86_REG_EAX, UC_X86_REG_EBX, UC_X86_REG_ECX, UC_X86_REG_EDX,
+    UC_X86_REG_ESI, UC_X86_REG_EDI, UC_X86_REG_EBP, UC_X86_REG_ESP,
+    UC_X86_REG_EFLAGS, UC_X86_REG_EIP)
 from le_fixups import read_le_fixups, pointer_range
 
 ENTRY, SIZE, DS = 0x197f8, 1157, 0x80000
@@ -204,12 +206,59 @@ def check_divisions(body):
             assert cpu.reg_read(UC_X86_REG_EDX)==(0xffffffe0 if value<0 else 0)
     return len(samples)*4
 
+def check_velocities(body):
+    """Exercise both linked velocity phases against independent modular arithmetic."""
+    cpu = Uc(UC_ARCH_X86,UC_MODE_32)
+    cpu.mem_map(0,0x20000)
+    cpu.mem_map(DS,0x240000)
+    cpu.mem_map(STACK,0x1000)
+    cpu.mem_write(ENTRY,body)
+    sine = [((i*30473+10733)%65536)-32768 for i in range(2048)]
+    cpu.mem_write(DS+0x2300a0,pack('<2048h',*sine))
+    stack = STACK+0x800
+    preserved = {UC_X86_REG_ESI:0x92345678,UC_X86_REG_EDI:0xa5a59903,
+                 UC_X86_REG_ESP:stack}
+    count = 0
+    for start,end,angles,direct in (
+        (0x19849,0x19887,(0,511,512,1024,1535,1536,2047),True),
+        (0x19b69,0x19bb3,(-32768,-1,0,511,512,1024,1535,1536,2047,32767),False),
+    ):
+        for angle in angles:
+            for ticks in (0,1,4,0x7fffffff,0x80000000,0xffffffff):
+                for scale in (0,1,2,127,128,255):
+                    for register,value in preserved.items():
+                        cpu.reg_write(register,value)
+                    cpu.reg_write(UC_X86_REG_EAX,u32(angle))
+                    cpu.reg_write(UC_X86_REG_EBX,0xa0b0c0d0)
+                    cpu.reg_write(UC_X86_REG_ECX,0xdeadbeef)
+                    cpu.reg_write(UC_X86_REG_EDX,0x87654321)
+                    cpu.reg_write(UC_X86_REG_EBP,0x86422515)
+                    cpu.reg_write(UC_X86_REG_EFLAGS,0x203)
+                    cpu.mem_write(DS+0x7a994,pack('<I',ticks))
+                    guards = bytes((scale,0x99,0x98,0x97))
+                    cpu.mem_write(stack+0x24,guards)
+                    cpu.emu_start(start,end,count=30)
+                    assert cpu.reg_read(UC_X86_REG_EIP)==end
+                    signed_ticks = s32(ticks)
+                    x = u32(sine[(angle+512)&2047]*signed_ticks*4*scale)
+                    y = u32(sine[angle&2047]*signed_ticks*4*scale)
+                    assert cpu.reg_read(UC_X86_REG_EBX)==x,(hex(start),angle,ticks,scale,'x')
+                    assert cpu.reg_read(UC_X86_REG_EDX)==y,(hex(start),angle,ticks,scale,'y')
+                    assert cpu.reg_read(UC_X86_REG_EAX)==u32(angle)
+                    assert cpu.reg_read(UC_X86_REG_ECX)==scale
+                    assert cpu.reg_read(UC_X86_REG_EBP)==(0x86422515 if direct else ticks)
+                    assert all(cpu.reg_read(r)==v for r,v in preserved.items())
+                    assert cpu.mem_read(stack+0x24,4)==guards
+                    count += 1
+    return count
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--exe',type=Path,required=True)
     args = parser.parse_args()
     body = linked_body(args.exe.read_bytes())
     division_checks=check_divisions(body)
+    velocity_checks=check_velocities(body)
     for case in cases():
         exercise(body,case)
     named = {case['name']:case for case in cases()}
@@ -226,7 +275,16 @@ def main():
         except AssertionError:
             continue
         raise AssertionError(f'mutation survived at {address:#x}')
-    print(f'PASS: {len(cases())} movement/avoidance cases, {division_checks} signed-division checks and three mutation controls')
+    for address in (0x1986e,0x19baf):
+        offset=address-ENTRY
+        assert body[offset]==2
+        altered=body[:offset]+b'\x03'+body[offset+1:]
+        try:
+            check_velocities(altered)
+        except AssertionError:
+            continue
+        raise AssertionError(f'velocity shift mutation survived at {address:#x}')
+    print(f'PASS: {len(cases())} movement/avoidance cases, {division_checks} signed-division checks, {velocity_checks} velocity checks and five mutation controls')
 
 if __name__=='__main__':
     main()

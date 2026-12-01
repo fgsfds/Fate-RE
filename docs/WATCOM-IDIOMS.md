@@ -745,3 +745,13 @@ The movement fixture checks signed boundaries and rounding toward zero directly
 at each placed copy. The original caller's full-path tests also check the probe
 coordinates. Scratch research in `work/movement-div32-research/evidence.json`
 covers 69,760 signed rounding and ABI cases.
+
+### Indexed sine velocity accumulators
+
+With Watcom 10.5 `/4r /s /or /bt=dos`, bind the sampled sine value to EDX
+through an empty EDX argument/result identity before unsigned multiplication.
+For EAX angle and ECX scale inputs, this emits `MOVSX EDX,[EAX*2+sine]`,
+`IMUL EDX,[ticks]`, `SHL EDX,2`, `IMUL EDX,ECX` without a saved EAX or an
+extra register copy. `movement_y_velocity` retains its complete 22-byte context;
+the linker places its 21 arithmetic bytes and excludes RET. Check the original
+angle range, wrapped products and live registers before reusing the sequence.
