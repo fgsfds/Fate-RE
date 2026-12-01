@@ -279,3 +279,22 @@ long movement_duration(long numerator)
 {
  return numerator / movement_divisor();
 }
+
+#pragma code_seg("MVCLIP")
+void movement_clip_frame(long,long,MovementFrame);
+#pragma aux movement_clip_frame parm [ebx] [edx] modify exact [eax ebx ecx edx];
+void movement_clip_frame(long xstep,long ystep,MovementFrame frame)
+{
+ clipmove(&frame.x,&frame.y,&frame.z,&frame.sector,xstep,ystep,
+          (long)movement_live_sprite()->clip_distance*4,7296,1000,0);
+}
+
+#pragma code_seg("MVPROBE")
+long movement_update_probe(long,long,MovementFrame);
+#pragma aux movement_update_probe parm [eax] [edx] value [eax] modify exact [eax ebx edx];
+long movement_update_probe(long x,long y,MovementFrame frame)
+{
+ frame.probe_x=x;
+ update_sector(x,y,&frame.probe_sector);
+ return frame.probe_x;
+}

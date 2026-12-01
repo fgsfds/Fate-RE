@@ -940,15 +940,14 @@ Evidence: work/terminal-native-next/prep.c and whole.c.
 
 ### Sprite path movement: remaining lifetimes
 
-The production build links 839 bytes across 102 spans and retains 318 assembly
+The production build links 873 bytes across 109 spans and retains 284 assembly
 bytes. The accepted main context is still 1,139 bytes; its first mismatch at
 `0x19801` reloads an input before the original frame stores. The isolated
 X context uses EAX for the scale byte at private `0x18` instead of ECX;
-its load and final multiply stay excluded. The byte updates and counter stores
-are qualified in `work/path-movement-offset-next`. Next isolate the
-remaining stack-address setup for clipping/visibility calls, guarding the
-outgoing stack depth and callee cleanup. Avoid changing the accepted frame.
-Flags: Watcom 10.5 `/4r /s /or /bt=dos`.
+its load and final multiply stay excluded. Keep the current qualified contexts
+in `work/path-movement-frame-next`. Next test remaining visibility-result
+and temporary-register operations in isolated contexts, preserving the accepted
+frame and call contracts. Flags: Watcom 10.5 `/4r /s /or /bt=dos`.
 
 ### Sprite waypoint target: remaining blocker
 

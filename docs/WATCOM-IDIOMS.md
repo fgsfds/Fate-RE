@@ -451,6 +451,13 @@ leaves and supply the slot and Y getter contracts. Compatible 4096-word
 radial table declarations permit aligned scalar C loads while retaining
 the initializer's existing exact stores.
 
+A 36-byte by-value `MovementFrame` similarly overlays an existing frame
+starting at ESP+4. The clipping helper's fifth outgoing push puts sector/X at
+ESP+0x30/+0x20; the sixth puts Y at +0x20. Guard the private RET 0x24 but
+exclude it from placement. The sector helper returns its saved probe X after
+the call to retain the frame store without volatile operations. Verify the
+original callee cleanup and all live registers at every reused placement.
+
 The vertical row can split around its original INC EBP: one C leaf reads
 the old row and last-column pixel, then another reads the advanced row,
 stores the one-byte scratch formal at ESP+16, and writes both borders.

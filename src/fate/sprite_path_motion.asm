@@ -34,6 +34,7 @@ move_sprite_toward_target equ 0x197f8
 .return equ 0x19c76
 .store_avoidance_offset equ 0x19ada
 
+
 section .keep_19809 align=1 vstart=0x19809
     cwde
 
@@ -80,14 +81,7 @@ section .keep_198e8 align=1 vstart=0x198e8 follows=.keep_198dd
     mov edx, ecx
     shl edx, byte 0xe
 
-section .keep_19902 align=1 vstart=0x19902 follows=.keep_198e8
-    push edx
-    lea ecx, [esp + 0x30]
-
-section .keep_1990c align=1 vstart=0x1990c follows=.keep_19902
-    lea edx, [esp + 0x20]
-
-section .keep_19919 align=1 vstart=0x19919 follows=.keep_1990c
+section .keep_19919 align=1 vstart=0x19919 follows=.keep_198e8
     mov edx, [esp + 0xc]
 
 section .keep_1991f align=1 vstart=0x1991f follows=.keep_19919
@@ -125,8 +119,6 @@ section .keep_199c7 align=1 vstart=0x199c7 follows=.keep_199a1
 
 section .keep_199d2 align=1 vstart=0x199d2 follows=.keep_199c7
     add eax, ebx
-    lea ebx, [esp + 0x18]
-    mov [esp + 0x14], eax
 
 section .keep_199e1 align=1 vstart=0x199e1 follows=.keep_199d2
     xor ebx, ebx
@@ -159,8 +151,6 @@ section .keep_19a59 align=1 vstart=0x19a59 follows=.keep_19a47
 
 section .keep_19a64 align=1 vstart=0x19a64 follows=.keep_19a59
     add eax, ebx
-    lea ebx, [esp + 0x18]
-    mov [esp + 0x14], eax
 
 section .keep_19a7c align=1 vstart=0x19a7c follows=.keep_19a64
     jl short .compare_probe_results
@@ -217,16 +207,7 @@ section .keep_19b58 align=1 vstart=0x19b58 follows=.keep_19b40
     movsx eax, word [nosplit eax*2 + avoidance_angle_offset]
     add eax, edx
 
-section .keep_19bc8 align=1 vstart=0x19bc8 follows=.keep_19b58
-    push edx
-
-section .keep_19bcd align=1 vstart=0x19bcd follows=.keep_19bc8
-    lea ecx, [esp + 0x30]
-
-section .keep_19bd2 align=1 vstart=0x19bd2 follows=.keep_19bcd
-    lea edx, [esp + 0x20]
-
-section .keep_19beb align=1 vstart=0x19beb follows=.keep_19bd2
+section .keep_19beb align=1 vstart=0x19beb follows=.keep_19b58
     movsx eax, word [nosplit eax*8 + sector_lotag]
     cmp eax, 0x4
 
