@@ -1884,6 +1884,37 @@ TRANSMASKVLINE2_POINTERS = {
     0x415: 0x306bb4, 0x422: 0x219020, 0x42d: 0x219044, 0x433: 0x306bb4,
     0x442: 0x306aa8, 0x44a: 0x219014, 0x453: 0x219024,
 }
+MAP_OVERLAY_PARTS = (
+    ('draw_map_overlays', 0x3279b, 143),
+    ('map_overlay_asm_32844', 0x32844, 9),
+    ('map_overlay_asm_32854', 0x32854, 8),
+    ('map_overlay_asm_32866', 0x32866, 4435),
+)
+MAP_OVERLAY_POINTERS = {30: 0x2b00a0, 59: 0x2b00a0, 75: 0x307e7c, 101: 0x307e7c, 154: 0x2fc3a0, 162: 0x2fc3a2, 170: 0x2b10a0, 181:
+      0x2fc3a4, 196: 0x2fc3a8, 251: 0x26c920, 288: 0x26c920, 344: 0x2fc3a4, 352: 0x2fc3a8, 376: 0x2b10ae, 401:
+      0x83cfa, 407: 0xe2f1c, 441: 0x2fc3a8, 447: 0x2fc3a4, 469: 0x2fc3a8, 475: 0x2fc3a4, 495: 0x2b10ae, 508:
+      0x2fc3a8, 514: 0x2fc3a8, 555: 0x2fc3b8, 562: 0x2fc3b8, 574: 0x2fc3bc, 580: 0x2fc3bc, 660: 0x307e90, 716:
+      0x307e8c, 744: 0x2b10a0, 805: 0x307e90, 861: 0x307e8c, 957: 0x309154, 972: 0x83cfa, 982: 0xe2f2c, 1006:
+      0x30891e, 1022: 0x26cfa0, 1058: 0x2840a0, 1133: 0x83ccb, 1178: 0xf70d4, 1221: 0xf70bc, 1238: 0xf70bc,
+      1254: 0xf70bc, 1271: 0xf70bc, 1287: 0xf70bc, 1324: 0xa0a2c, 1344: 0xa0a2c, 1351: 0xa0a30, 1376: 0xa0a30,
+      1547: 0x83cfa, 1555: 0xe2f1c, 1586: 0x2b00a0, 1609: 0x2b00a0, 1702: 0x83cfa, 1714: 0xe2f2c, 1765:
+      0x307e7c, 1777: 0x307e7c, 1798: 0x307e8c, 1843: 0x307e90, 1910: 0x307e90, 1925: 0x307e8c, 1977: 0x307e8c,
+      1993: 0x307e90, 2057: 0x26cd20, 2107: 0xe2f2c, 2143: 0x306b90, 2154: 0x306b98, 2163: 0x306b94, 2172:
+      0x306b9c, 2209: 0x307e7c, 2228: 0x307e8c, 2249: 0x307e90, 2304: 0x26d3a0, 2390: 0x2b00a0, 2422: 0x2b00a0,
+      2433: 0x272020, 2808: 0x307e8c, 2830: 0x307e90, 2856: 0x83cfa, 2862: 0xe2f1c, 2887: 0x26d3a0, 2911:
+      0x26d3a0, 2996: 0x2b00a0, 3008: 0x272020, 3029: 0x274020, 3087: 0x2b00a0, 3835: 0x307e90, 3848: 0x307e8c,
+      3891: 0x307e8c, 3910: 0x307e90, 3945: 0x307e8c, 3951: 0x307e90, 3990: 0x307e8c, 3995: 0x307e90, 4031:
+      0x279ca0, 4062: 0x309154, 4096: 0x2fc3a0, 4104: 0x2fc3a2, 4109: 0x2b10a0, 4171: 0x26c920, 4199: 0x272020,
+      4213: 0x274020, 4325: 0x307e90, 4381: 0x307e8c, 4416: 0x2b10a0, 4477: 0x307e90, 4533: 0x307e8c, 4616:
+      0x309154}
+MAP_OVERLAY_DATA_SITES = (30, 59, 75, 101, 154, 162, 170, 181, 196, 251, 288, 344, 352, 376, 401, 407, 441, 447,
+     469, 475, 495, 508, 514, 555, 562, 574, 580, 660, 716, 744, 805, 861, 957, 972, 982, 1006, 1022, 1058,
+     1133, 1178, 1221, 1238, 1254, 1271, 1287, 1324, 1344, 1351, 1376, 1547, 1555, 1586, 1609, 1702, 1714, 1765,
+     1777, 1798, 1843, 1910, 1925, 1977, 1993, 2057, 2107, 2143, 2154, 2163, 2172, 2209, 2228, 2249, 2304, 2390,
+     2422, 2433, 2808, 2830, 2856, 2862, 2887, 2911, 2996, 3008, 3029, 3087, 3835, 3848, 3891, 3910, 3945, 3951,
+     3990, 3995, 4031, 4062, 4096, 4104, 4109, 4171, 4199, 4213, 4325, 4381, 4416, 4477, 4533, 4616)
+
+
 GROUSCAN_PARTS = (
     ('grouscan_asm_5f4b5', 0x5f4b5, 6),
     ('grouscan_asm_5f4d1', 0x5f4d1, 6),
@@ -3587,24 +3618,10 @@ ROUTINES = [
       93: 0x92d68, 98: 0x92d60, 103: 0x92d64, 119: 0x1f3d56, 147: 0x1f3d56, 153: 0x1f3d54, 160: 0x1f3d56, 174:
       0x1f3d54, 227: 0x92d74, 238: 0x92d78, 247: 0x1f3d54, 255: 0x1f3d56, 264: 0x1f3d54, 319: 0x92d70, 326:
       0x92d30, 332: 0x809e3, 391: 0x1f3d56, 398: 0x809eb, 422: 0x1f3d54, 508: 0x809fd, 592: 0x80a0d}),
-    ('draw_map_overlays', 'fate/draw_map_overlays.asm', 'draw_map_overlays.bin', 0x3279b, 4638,
-     {30: 0x2b00a0, 59: 0x2b00a0, 75: 0x307e7c, 101: 0x307e7c, 154: 0x2fc3a0, 162: 0x2fc3a2, 170: 0x2b10a0, 181:
-      0x2fc3a4, 196: 0x2fc3a8, 251: 0x26c920, 288: 0x26c920, 344: 0x2fc3a4, 352: 0x2fc3a8, 376: 0x2b10ae, 401:
-      0x83cfa, 407: 0xe2f1c, 441: 0x2fc3a8, 447: 0x2fc3a4, 469: 0x2fc3a8, 475: 0x2fc3a4, 495: 0x2b10ae, 508:
-      0x2fc3a8, 514: 0x2fc3a8, 555: 0x2fc3b8, 562: 0x2fc3b8, 574: 0x2fc3bc, 580: 0x2fc3bc, 660: 0x307e90, 716:
-      0x307e8c, 744: 0x2b10a0, 805: 0x307e90, 861: 0x307e8c, 957: 0x309154, 972: 0x83cfa, 982: 0xe2f2c, 1006:
-      0x30891e, 1022: 0x26cfa0, 1058: 0x2840a0, 1133: 0x83ccb, 1178: 0xf70d4, 1221: 0xf70bc, 1238: 0xf70bc,
-      1254: 0xf70bc, 1271: 0xf70bc, 1287: 0xf70bc, 1324: 0xa0a2c, 1344: 0xa0a2c, 1351: 0xa0a30, 1376: 0xa0a30,
-      1547: 0x83cfa, 1555: 0xe2f1c, 1586: 0x2b00a0, 1609: 0x2b00a0, 1702: 0x83cfa, 1714: 0xe2f2c, 1765:
-      0x307e7c, 1777: 0x307e7c, 1798: 0x307e8c, 1843: 0x307e90, 1910: 0x307e90, 1925: 0x307e8c, 1977: 0x307e8c,
-      1993: 0x307e90, 2057: 0x26cd20, 2107: 0xe2f2c, 2143: 0x306b90, 2154: 0x306b98, 2163: 0x306b94, 2172:
-      0x306b9c, 2209: 0x307e7c, 2228: 0x307e8c, 2249: 0x307e90, 2304: 0x26d3a0, 2390: 0x2b00a0, 2422: 0x2b00a0,
-      2433: 0x272020, 2808: 0x307e8c, 2830: 0x307e90, 2856: 0x83cfa, 2862: 0xe2f1c, 2887: 0x26d3a0, 2911:
-      0x26d3a0, 2996: 0x2b00a0, 3008: 0x272020, 3029: 0x274020, 3087: 0x2b00a0, 3835: 0x307e90, 3848: 0x307e8c,
-      3891: 0x307e8c, 3910: 0x307e90, 3945: 0x307e8c, 3951: 0x307e90, 3990: 0x307e8c, 3995: 0x307e90, 4031:
-      0x279ca0, 4062: 0x309154, 4096: 0x2fc3a0, 4104: 0x2fc3a2, 4109: 0x2b10a0, 4171: 0x26c920, 4199: 0x272020,
-      4213: 0x274020, 4325: 0x307e90, 4381: 0x307e8c, 4416: 0x2b10a0, 4477: 0x307e90, 4533: 0x307e8c, 4616:
-      0x309154}),
+    *((name, 'fate/draw_map_overlays.asm', 'draw_map_overlays.bin', address, size,
+       {site + 0x3279b - address: target for site, target in MAP_OVERLAY_POINTERS.items()
+        if address <= site + 0x3279b < address + size})
+      for name, address, size in MAP_OVERLAY_PARTS),
     ('keyboard_interrupt', 'fate/keyboard_interrupt.asm', 'keyboard_interrupt.bin', 0x2f27e, 336,
      {24: 0xff876, 29: 0xff87a, 40: 0xff876, 51: 0xff875, 56: 0xff875, 69: 0xff875, 82: 0xff876, 102: 0xff879,
       113: 0xff87a, 119: 0xff876, 130: 0xff876, 144: 0xff876, 150: 0xff879, 157: 0xff875, 164: 0xff875, 170:
@@ -5588,7 +5605,7 @@ GROUP_SLICES = {
                 'thline_': (0, 290), 'thlineskipmodify_': (80, 290)}
 
 # The renderers pack their NASM sections in part order.
-for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS, DRAWALLS_PARTS, GETZRANGE_PARTS, CLIPMOVE_PARTS, GETCLIPLINES_PARTS, NEARTAG_PARTS, HITSCAN_PARTS, ROTATED_SPRITE_PARTS, DRAWMAPVIEW_PARTS, CLIPPOLY_PARTS, FILLPOLYGON_PARTS, DRAW_2D_MAP_PARTS, DRAWROOMS_PARTS, SCANSECTOR_PARTS, GROUSCAN_PARTS):
+for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS, DRAWALLS_PARTS, GETZRANGE_PARTS, CLIPMOVE_PARTS, GETCLIPLINES_PARTS, NEARTAG_PARTS, HITSCAN_PARTS, ROTATED_SPRITE_PARTS, DRAWMAPVIEW_PARTS, CLIPPOLY_PARTS, FILLPOLYGON_PARTS, DRAW_2D_MAP_PARTS, DRAWROOMS_PARTS, SCANSECTOR_PARTS, GROUSCAN_PARTS, MAP_OVERLAY_PARTS):
     _group_size = sum(size for _, _, size in _parts)
     _group_offset = 0
     for _name, _, _size in _parts:
@@ -5636,12 +5653,9 @@ DATA_POINTER_SITES = {
     'prompt_video_mode': (60, 65, 70, 86, 93, 98, 103, 119, 147, 153, 160, 174, 227, 238, 247, 255, 264, 319,
      326, 332, 391, 398, 422, 508, 592,),
     'load_video_settings': (18, 44, 83, 95, 125, 143, 148, 153, 158, 163, 168, 174,),
-    'draw_map_overlays': (30, 59, 75, 101, 154, 162, 170, 181, 196, 251, 288, 344, 352, 376, 401, 407, 441, 447,
-     469, 475, 495, 508, 514, 555, 562, 574, 580, 660, 716, 744, 805, 861, 957, 972, 982, 1006, 1022, 1058,
-     1133, 1178, 1221, 1238, 1254, 1271, 1287, 1324, 1344, 1351, 1376, 1547, 1555, 1586, 1609, 1702, 1714, 1765,
-     1777, 1798, 1843, 1910, 1925, 1977, 1993, 2057, 2107, 2143, 2154, 2163, 2172, 2209, 2228, 2249, 2304, 2390,
-     2422, 2433, 2808, 2830, 2856, 2862, 2887, 2911, 2996, 3008, 3029, 3087, 3835, 3848, 3891, 3910, 3945, 3951,
-     3990, 3995, 4031, 4062, 4096, 4104, 4109, 4171, 4199, 4213, 4325, 4381, 4416, 4477, 4533, 4616),
+    **{name: tuple(site + 0x3279b - address for site in MAP_OVERLAY_DATA_SITES
+                   if address <= site + 0x3279b < address + size)
+       for name, address, size in MAP_OVERLAY_PARTS},
     'keyboard_interrupt': (24, 29, 40, 51, 56, 69, 82, 102, 113, 119, 130, 144, 150, 157, 164, 170, 184, 192,
      199, 205, 211, 218, 228, 235, 243, 250, 257, 265, 272, 278, 284, 291, 303, 308, 317, 324,),
     'render_gameplay_frame': (53, 70, 77, 83, 98, 105, 114, 120, 139, 146, 155, 161, 180, 193, 200, 206, 221,

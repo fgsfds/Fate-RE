@@ -5392,6 +5392,14 @@ OBJECT_NAMES.update(dict.fromkeys((
     'grouscan_float_depth_5fe00_',
     'grouscan_float_depth_5fe08_',
 ), 'gfloat'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'overhead_sector_3282a_',
+    'overhead_sector_32831_',
+    'overhead_sector_32841_',
+    'overhead_sector_3284d_',
+    'overhead_sector_3285c_',
+    'overhead_sector_32863_',
+), 'maptotal'))
 OBJECT_NAMES.update({
     'clippoly_stitch_5b439_': 'clipjnl',
     'clippoly_stitch_5b440_': 'clipjnl',

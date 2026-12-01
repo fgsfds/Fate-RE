@@ -28059,6 +28059,61 @@ LEAF_CODE_SLICES.update({
 })
 
 
+DATA_OFFSETS.update({
+    '_sector_wall_fields': 0x27c3a0,
+    '_sector_floor_field': 0x27c3a8,
+})
+LEAVES.update({
+    'overhead_sector_3282a_': (0x57e2a, 7),
+    'overhead_sector_32831_': (0x57e31, 16),
+    'overhead_sector_32841_': (0x57e41, 3),
+    'overhead_sector_3284d_': (0x57e4d, 7),
+    'overhead_sector_3285c_': (0x57e5c, 7),
+    'overhead_sector_32863_': (0x57e63, 3),
+})
+LEAF_CODE_SLICES.update({
+    'overhead_sector_3282a_': ('overhead_sector_index_', 0, 7, 8),
+    'overhead_sector_32831_': ('overhead_wall_range_', 0, 16, 17),
+    'overhead_sector_32841_': ('overhead_wall_end_', 0, 3, 4),
+    'overhead_sector_3284d_': ('overhead_ceiling_z_', 0, 7, 8),
+    'overhead_sector_3285c_': ('overhead_floor_z_', 0, 7, 8),
+    'overhead_sector_32863_': ('overhead_wall_byte_offset_', 0, 3, 4),
+})
+LEAF_CONTEXT_SHA256.update({
+    'overhead_sector_index_': '17ecfeb0aab9f3c28ce3ced9c6dc8412e86b4cce8a2b52984bdd61bf12a6a336',
+    'overhead_wall_range_': 'b5854d300c4ecc7f4b88c7bdeece33b37aff1292043e3cfa23554d6b6e4c38eb',
+    'overhead_wall_end_': '671c779831ad0539ae42c89f84ab590c4f1570a189f0ea689f23b6eef37aaea9',
+    'overhead_ceiling_z_': '86f2c00ad46ae4e17995fad5543dabe5d372ed7321074484508349981b14318b',
+    'overhead_floor_z_': '9715ce409e00edea6d17f17b697a050f33d15cddd5a15f56d0587fa5dbefc7fe',
+    'overhead_wall_byte_offset_': '79acfc66c86c1bf16032b8ab4c60fb9a9cf64c5a8bf28554c60af07b9a2537c9',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'overhead_sector_index_': {},
+    'overhead_wall_range_': {4: ('_sector_wall_fields', False, 0), 12: ('_sector_wall_fields', False, 2)},
+    'overhead_wall_end_': {},
+    'overhead_ceiling_z_': {3: ('_sector_wall_fields', False, 4)},
+    'overhead_floor_z_': {3: ('_sector_floor_field', False, 0)},
+    'overhead_wall_byte_offset_': {},
+})
+map_overlay_sector_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 4, 4, 9, False, [1, 2], [2, 1], 0, '_sector_wall_fields'],
+        [1, 12, 4, 9, False, [1, 2], [2, 1], 0, '_sector_wall_fields'],
+        [1, 20, 4, 9, False, [1, 2], [2, 1], 0, '_sector_wall_fields'],
+        [1, 28, 4, 9, False, [1, 2], [2, 2], 0, '_sector_floor_field'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'overhead_sector_index_',
+    'overhead_wall_range_',
+    'overhead_wall_end_',
+    'overhead_ceiling_z_',
+    'overhead_floor_z_',
+    'overhead_wall_byte_offset_',
+), map_overlay_sector_records))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

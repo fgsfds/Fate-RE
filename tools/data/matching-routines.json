@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 6484,
-  "unique_code_bytes": 259488,
-  "le_pointers": 14411,
+  "routines": 6490,
+  "unique_code_bytes": 259531,
+  "le_pointers": 14415,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -5998,6 +5998,66 @@
       "loaded_address": "0x32779",
       "bytes": 34,
       "le_pointers": 2
+    },
+    {
+      "symbol": "overhead_sector_3282a_",
+      "object": "maptotal.obj",
+      "object_sha256": "14e03848a20f02b2617448ab7ed160f654f41c97f43ba5b67e0e5b674031f217",
+      "sha256": "4e202e10fa458b7edd35fb56a02d6a24c1738d31a3e48e64807ed5361a297aad",
+      "raw_offset": "0x57e2a",
+      "loaded_address": "0x3282a",
+      "bytes": 7,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "overhead_sector_32831_",
+      "object": "maptotal.obj",
+      "object_sha256": "14e03848a20f02b2617448ab7ed160f654f41c97f43ba5b67e0e5b674031f217",
+      "sha256": "bb3397cfce480576727aab1ba1cc573ee4e6cf3c06b0396322b4f363ede77903",
+      "raw_offset": "0x57e31",
+      "loaded_address": "0x32831",
+      "bytes": 16,
+      "le_pointers": 2
+    },
+    {
+      "symbol": "overhead_sector_32841_",
+      "object": "maptotal.obj",
+      "object_sha256": "14e03848a20f02b2617448ab7ed160f654f41c97f43ba5b67e0e5b674031f217",
+      "sha256": "11352eb2c436375a27d8b0e4cb2363bcc7eed161a5ce12f2bf6068d40f82490b",
+      "raw_offset": "0x57e41",
+      "loaded_address": "0x32841",
+      "bytes": 3,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "overhead_sector_3284d_",
+      "object": "maptotal.obj",
+      "object_sha256": "14e03848a20f02b2617448ab7ed160f654f41c97f43ba5b67e0e5b674031f217",
+      "sha256": "6b06aed9bfe3b1926d09781bf7584158d3f41670a691ae403721d68116ce41ed",
+      "raw_offset": "0x57e4d",
+      "loaded_address": "0x3284d",
+      "bytes": 7,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "overhead_sector_3285c_",
+      "object": "maptotal.obj",
+      "object_sha256": "14e03848a20f02b2617448ab7ed160f654f41c97f43ba5b67e0e5b674031f217",
+      "sha256": "18d06f3843fa1e7a65d859283250e83f534cba352be6ec3ecf0528ba405b15f1",
+      "raw_offset": "0x57e5c",
+      "loaded_address": "0x3285c",
+      "bytes": 7,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "overhead_sector_32863_",
+      "object": "maptotal.obj",
+      "object_sha256": "14e03848a20f02b2617448ab7ed160f654f41c97f43ba5b67e0e5b674031f217",
+      "sha256": "61a5172e45cb31b5b437415da80a398a2beb1a37cc69e2c5dc949ee27ab5693a",
+      "raw_offset": "0x57e63",
+      "loaded_address": "0x32863",
+      "bytes": 3,
+      "le_pointers": 0
     },
     {
       "symbol": "move_sprite_",

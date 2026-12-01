@@ -1,6 +1,5 @@
 ; Draw world-space overlays for the overhead map.
 BITS 32
-ORG 0x3279b
 
 view_state_3ccb equ 0x3ccb
 listener_index equ 0x3cfa
@@ -39,6 +38,7 @@ presentation_width equ 0x287e90
 sector_sprite_head equ 0x28891e
 numsectors equ 0x289154
 
+section .text align=1 vstart=0x3279b
 draw_map_overlays:
     push esi
     push edi
@@ -78,19 +78,16 @@ draw_map_overlays:
     jmp near .branch_32b51
 
 .branch_3282a:
-    mov eax, ebx
-    shl eax, byte 0x2
-    add eax, ebx
-    movsx edx, word [nosplit eax*8 + sectors]
-    movsx ebx, word [nosplit eax*8 + sector_wall_count]
-    lea ecx, [edx + ebx]
+
+section .keep_32844 align=1 vstart=0x32844 follows=.text
     mov ebp, walls
     mov [esp + 0x58], ecx
-    mov ebx, [nosplit eax*8 + ceil_base]
+
+section .keep_32854 align=1 vstart=0x32854 follows=.keep_32844
     mov [esp + 0x28], edx
     mov [esp + 0x38], ebx
-    mov eax, [nosplit eax*8 + floor_base]
-    shl edx, byte 0x5
+
+section .keep_32866 align=1 vstart=0x32866 follows=.keep_32854
     mov [esp + 0x3c], eax
     add ebp, edx
     jmp near .branch_32b3f

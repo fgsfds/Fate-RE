@@ -326,3 +326,4 @@ check_grouscan_axes --exe {exe} --output {build}/grouscan-axes-behavior.json | g
 check_grouscan_texture --exe {exe} --output {build}/grouscan-texture-behavior.json | gtexmap gaxes
 check_grouscan_startup --exe {exe} --output {build}/grouscan-startup-behavior.json | grastini gtexmap
 check_grouscan_float_depth --exe {exe} --output {build}/grouscan-float-depth.json | gfloat
+check_map_overlay_sector --exe {exe} --output {build}/map-overlay-sector.json | maptotal
