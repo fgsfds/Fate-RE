@@ -46,6 +46,52 @@ CASES = (
 )
 
 
+# Current wall, point2 wall, neighbor sector, start XY and endpoint XY.
+PORTAL_CASES = (
+    (0, 1, 1, (100, -200), (300, 900)),
+    (3, 7, 0, (-1500, 2000), (-1750, 1900)),
+    (7, 2, 1023, (0x7fffffff, -0x80000000), (-0x80000000, 0x7fffffff)),
+    (8190, 8191, 13, (-8, -7), (10, 9)),
+    (6, 0, 2, (0, 0), (0, 0)),
+    (1, 3, 1022, (-0x40000000, 0x40000000), (0x3fffffff, -0x40000000)),
+)
+
+
+def check_portal_setup(code, original, case):
+    current, endpoint, neighbor, start, end = case
+    machine = Uc(UC_ARCH_X86, UC_MODE_32)
+    machine.mem_map(0x10000, 0x3f0000)
+    machine.mem_write(0x10000, original[0x10000:])
+    machine.mem_write(ENTRY, code)
+    for index, xy in ((current, start), (endpoint, end)):
+        record = bytearray(32)
+        pack_into('<2i', record, 0, *xy)
+        pack_into('<h', record, 8, endpoint)
+        pack_into('<h', record, 12, neighbor)
+        machine.mem_write(DATA['wall'] + index * 32, bytes(record))
+    frame = bytearray(b'\xa5' * 64)
+    machine.mem_write(STACK - 4, b'left' + bytes(frame) + b'edge')
+    values = {
+        UC_X86_REG_ESP: STACK, UC_X86_REG_EBP: DATA['wall'] + current * 32,
+        UC_X86_REG_ESI: POSITION, UC_X86_REG_EDI: POSITION + 4,
+        UC_X86_REG_ECX: 0, UC_X86_REG_EAX: 0x12345678,
+        UC_X86_REG_EBX: 0x23456789, UC_X86_REG_EDX: 0x3456789a,
+    }
+    for reg, value in values.items():
+        machine.reg_write(reg, value)
+    machine.emu_start(0x53ff6, 0x54034, count=64)
+    dx, dy = ((end[i] - start[i]) & 0xffffffff for i in range(2))
+    pack_into('<I', frame, 0x14, DATA['sector'] + neighbor * 40)
+    pack_into('<I', frame, 0x20, dx)
+    pack_into('<I', frame, 0x24, dy)
+    assert machine.mem_read(STACK - 4, 72) == b'left' + bytes(frame) + b'edge', 'portal frame or guard'
+    assert machine.reg_read(UC_X86_REG_EIP) == 0x54034, 'portal continuation'
+    for reg in (UC_X86_REG_ESP, UC_X86_REG_EBP, UC_X86_REG_ESI, UC_X86_REG_EDI, UC_X86_REG_ECX):
+        assert machine.reg_read(reg) == values[reg], ('portal preserved register', reg)
+    for reg, value in ((UC_X86_REG_EAX, dy), (UC_X86_REG_EDX, start[1]), (UC_X86_REG_EBX, start[0])):
+        assert machine.reg_read(reg) == value & 0xffffffff, ('portal output register', reg)
+
+
 def geometry(portal, flags, neighbor_ceiling, neighbor_floor, ceiling_flag, floor_flag):
     sectors = bytearray(80)
     walls = bytearray(8 * 32)
@@ -134,6 +180,9 @@ def check(executable, obj):
                 check_case(source, original, *case, expected_queue=expected_queue(name))
             except AssertionError as error:
                 raise AssertionError(f'{label} wall-penetration case {name} failed') from error
+        for case in PORTAL_CASES:
+            check_portal_setup(source, original, case)
+
     # Omitting the count increment still leaves the open-portal position correct.
     # Its queue state must reject this otherwise easy-to-miss regression.
     changed = bytearray(restored)
@@ -147,6 +196,16 @@ def check(executable, obj):
         assert 'queue' in str(error), error
     else:
         raise AssertionError('Missing queue increment was not rejected')
+    changed = bytearray(restored)
+    offset = 0x54014 - ENTRY
+    assert changed[offset] == 5
+    changed[offset] = 4
+    try:
+        check_portal_setup(bytes(changed), original, PORTAL_CASES[0])
+    except AssertionError as error:
+        assert 'portal' in str(error), error
+    else:
+        raise AssertionError('Wrong wall-record stride was not rejected')
     return size, len(bindings), len(CASES)
 
 
@@ -156,4 +215,4 @@ if __name__ == '__main__':
     parser.add_argument('object', type=Path, help='Watcom object containing pushmove_')
     args = parser.parse_args()
     size, relocations, cases = check(args.executable.read_bytes(), args.object.read_bytes())
-    print(f'PASS: {size} bytes, {relocations} LE relocations, {cases} original and {cases} restored wall-push/queue cases and one queue mutation')
+    print(f'PASS: {size} bytes, {relocations} LE relocations, {cases} original and {cases} restored wall-push/queue cases, six portal-vector cases per scope and two mutations')

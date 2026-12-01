@@ -120,7 +120,11 @@ those expectations. Volatile OMF comments, including timestamps, are not compare
   the queue index in EDX initially still produced three register-copy instructions.
   An empty EDX identity on the final subscript kept the index in EDX and the
   element in AX, recovering the original store and all 999 routine bytes.
-  Register identities constrain a use; they do not reserve a value indefinitely.
+  Register identities constrain a use; they do not reserve a value indefinitely. In
+  portal setup, explicit EAX copy/shift/add stages keep ECX's live block flag
+  untouched when a compact multiply expression permits an ECX temporary.
+  Empty getters do not make borrowed register state a compiler-live C value;
+  verify the complete caller, including state carried across the replaced block.
 
 ### Literal-template and marker guards
 

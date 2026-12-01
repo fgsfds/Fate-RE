@@ -65,8 +65,7 @@ extern void prepare_push_wall_pointer(void);
 #pragma aux prepare_push_wall_pointer = "movsx eax, dx" "mov ebp, eax" "shl ebp, 5h" "mov [esp + 30h], eax" \
     "add ebp, offset wall"  "jmp pushmove_test_wall" modify exact [eax];
 extern void prepare_push_box_query(void);
-#pragma aux prepare_push_box_query = "mov ecx, [esp + 50h]" "movsx ebx, word ptr [esp + 30h]" "mov edx, [edi]" "mov eax, [esi]" \
-    "sub ecx, 4h" modify exact [eax ebx ecx edx];
+#pragma aux prepare_push_box_query = "mov ecx, [esp + 50h]" "movsx ebx, word ptr [esp + 30h]" modify exact [ebx ecx];
 extern void test_push_wall_flags(void);
 #pragma aux test_push_wall_flags = "mov bx, [ebp + 0ch]" "xor ecx, ecx" "test bx, bx" "jnl first_wall_flag" \
     "mov ecx, eax" "first_wall_flag:" "cmp byte ptr [esp + 5ch], 00h" "jnz second_wall_flag" \
@@ -75,12 +74,19 @@ extern void test_push_wall_flags(void);
     "xor eax, eax" "mov al, [esp + 5ch]" "cmp eax, 1h" "jnz wall_flags_done" \
     "mov ax, [ebp + 0eh]" "xor ah, ah" "and al, 40h" "cwde" \
     "test eax, eax" "jz wall_flags_done" "mov ecx, 1h"  "wall_flags_done:" modify exact [eax ebx ecx];
-extern void prepare_push_portal(void);
-#pragma aux prepare_push_portal = "movsx edx, word ptr [ebp + 0ch]" "mov eax, edx" "shl eax, 2h" "add eax, edx" \
-    "mov edx, offset sector" "shl eax, 3h" "add edx, eax" "movsx eax, word ptr [ebp + 8h]" \
-    "mov ebx, [ebp + 00h]" "shl eax, 5h" "mov [esp + 14h], edx" "mov edx, dword ptr [eax + wall]" \
-    "sub edx, ebx" "mov eax, dword ptr [eax + wall+4]" "mov [esp + 20h], edx" "mov edx, [ebp + 4h]" \
-    "sub eax, edx" "mov [esp + 24h], eax" modify exact [eax ebx edx];
+/* Retained writes into the caller's live wall-push frame. */
+extern void save_portal_sector(long);
+#pragma aux save_portal_sector = "mov [esp+14h],edx" parm [edx] modify exact [];
+extern void save_push_wall_dx(long);
+#pragma aux save_push_wall_dx = "mov [esp+20h],edx" parm [edx] modify exact [];
+extern void save_push_wall_dy(long);
+#pragma aux save_push_wall_dy = "mov [esp+24h],eax" parm [eax] modify exact [];
+
+/* The box-query radius is live in ECX after the frame reload. */
+extern unsigned long query_radius(void);
+#pragma aux query_radius = "" value [ecx] modify exact [];
+extern void query_radius_in_ecx(unsigned long);
+#pragma aux query_radius_in_ecx = "" parm [ecx] modify exact [];
 
 /* Register constraints for the nearest-wall projection and angle inputs. */
 extern long proj_eax(void);
@@ -116,9 +122,11 @@ extern void configure_near_floor_query(void);
     "mov edx, [ebp + 00h]" "add edx, eax" "mov eax, [esp + 24h]" "mov [esp + 20h], edx" \
     "imul ebx" "shrd eax, edx, 1eh" "mov edx, [ebp + 4h]" "add edx, eax" \
     "movsx eax, word ptr [esp + 34h]" "mov [esp + 24h], edx" "mov ebx, edx" "mov edx, [esp + 20h]" \
-    "movsx eax, word ptr [eax*2 + clipsectorlist]" modify exact [eax ebx edx];
-extern void configure_far_floor_query(void);
-#pragma aux configure_far_floor_query = "mov ebx, [esp + 24h]" "mov edx, [esp + 20h]" "mov [esp], eax" "movsx eax, word ptr [ebp + 0ch]" modify exact [eax ebx edx];
+    modify exact [eax ebx edx];
+/* Keep the near height while reloading the shared projected coordinates. */
+extern void prepare_far_slope_query(long);
+#pragma aux prepare_far_slope_query = "mov ebx,[esp+24h]" "mov edx,[esp+20h]" "mov [esp],eax" parm [eax] modify exact [ebx edx];
+
 extern long load_floor_threshold(void);
 #pragma aux load_floor_threshold = "mov edx,[esp]" "sub edx,100h" value [edx] modify exact [edx];
 extern long push_floor_is_parallax(void);
@@ -127,9 +135,7 @@ extern long push_floor_is_parallax(void);
 extern void prepare_push_floor_clearance(void);
 #pragma aux prepare_push_floor_clearance = "mov edx, [esp + 58h]" "dec edx" "sub eax, edx" "mov edx, [esp + 0ch]" modify exact [eax edx];
 extern void configure_near_ceiling_query(void);
-#pragma aux configure_near_ceiling_query = "movsx eax, word ptr [esp + 34h]" "mov ebx, [esp + 24h]" "mov edx, [esp + 20h]" "movsx eax, word ptr [eax*2 + clipsectorlist]" modify exact [eax ebx edx];
-extern void configure_far_ceiling_query(void);
-#pragma aux configure_far_ceiling_query = "mov ebx, [esp + 24h]" "mov edx, [esp + 20h]" "mov [esp], eax" "movsx eax, word ptr [ebp + 0ch]" modify exact [eax ebx edx];
+#pragma aux configure_near_ceiling_query = "movsx eax, word ptr [esp + 34h]" "mov ebx, [esp + 24h]" "mov edx, [esp + 20h]" modify exact [eax ebx edx];
 extern long load_ceiling_threshold(void);
 #pragma aux load_ceiling_threshold = "mov edx,[esp]" "add edx,100h" value [edx] modify exact [edx];
 extern long push_ceiling_is_parallax(void);
@@ -137,8 +143,8 @@ extern long push_ceiling_is_parallax(void);
     "movsx edx, dx" value [edx] modify exact [edx];
 extern void prepare_push_ceiling_clearance(void);
 #pragma aux prepare_push_ceiling_clearance = "mov edx, [esp + 54h]" "dec edx" "add eax, edx" "mov edx, [esp + 0ch]" modify exact [eax edx];
-extern const unsigned char *push_angle_wall(void);
-#pragma aux push_angle_wall = value [ebp] modify exact [];
+extern const unsigned char *active_push_wall(void);
+#pragma aux active_push_wall = value [ebp] modify exact [];
 extern long push_angle_y(void);
 #pragma aux push_angle_y = value [ecx] modify exact [];
 extern void record_push_angle_y(long y);
@@ -218,12 +224,33 @@ sector_scan:
     prepare_push_wall_pointer();
 
     prepare_push_box_query();
+    proj_set_edx(*push_point_y());
+    proj_set_eax(*push_point_x());
+    query_radius_in_ecx(query_radius() - 4UL);
     if (clipinsidebox() != 1)
         goto next_wall;
     test_push_wall_flags();
     if (wall_push_blocked())
         goto check_blocking;
-    prepare_push_portal();
+    /* Locate the neighboring sector and compute this wall's endpoint delta. */
+    proj_set_edx((long)*(const short *)(active_push_wall() + 12));
+    proj_set_eax(proj_edx());
+    proj_set_eax((unsigned long)proj_eax() << 2);
+    proj_set_eax((unsigned long)proj_eax() + (unsigned long)proj_edx());
+    proj_set_edx((long)sector);
+    proj_set_eax((unsigned long)proj_eax() << 3);
+    proj_set_edx((unsigned long)proj_edx() + (unsigned long)proj_eax());
+    proj_set_eax((long)*(const short *)(active_push_wall() + 8));
+    proj_set_ebx(*(const long *)active_push_wall());
+    proj_set_eax((unsigned long)proj_eax() << 5);
+    save_portal_sector(proj_edx());
+    proj_set_edx(*(const long *)(wall + (unsigned long)proj_eax()));
+    proj_set_edx((unsigned long)proj_edx() - (unsigned long)proj_ebx());
+    proj_set_eax(*(const long *)(wall + (unsigned long)proj_eax() + 4));
+    save_push_wall_dx(proj_edx());
+    proj_set_edx(*(const long *)(active_push_wall() + 4));
+    proj_set_eax((unsigned long)proj_eax() - (unsigned long)proj_edx());
+    save_push_wall_dy(proj_eax());
     /* Dot product of the wall vector and the offset from its start. */
     proj_set_eax(*push_point_y());
     proj_set_eax((unsigned long)proj_eax() - (unsigned long)proj_edx());
@@ -249,8 +276,10 @@ sector_scan:
 
     /* A nonparallax portal step can block the requested vertical clearance. */
     configure_near_floor_query();
+    proj_set_eax((long)clipsectorlist[proj_eax()]);
     getflorzofslope();
-    configure_far_floor_query();
+    prepare_far_slope_query(active_push_height());
+    proj_set_eax((long)*(const short *)(active_push_wall() + 12));
     getflorzofslope();
     floor_threshold = load_floor_threshold();
     if (active_push_height() < floor_threshold && !push_floor_is_parallax()) {
@@ -259,8 +288,10 @@ sector_scan:
             block_wall_push(1);
     }
     configure_near_ceiling_query();
+    proj_set_eax((long)clipsectorlist[proj_eax()]);
     getceilzofslope();
-    configure_far_ceiling_query();
+    prepare_far_slope_query(active_push_height());
+    proj_set_eax((long)*(const short *)(active_push_wall() + 12));
     getceilzofslope();
     ceiling_threshold = load_ceiling_threshold();
     if (active_push_height() > ceiling_threshold && !push_ceiling_is_parallax()) {
@@ -273,10 +304,10 @@ check_blocking:
     if (!wall_push_blocked())
         goto neighbor_scan;
     /* The point2 wall supplies the opposite endpoint for the wall angle. */
-    proj_set_eax(*(const short *)(push_angle_wall() + 8));
-    record_push_angle_y(*(const long *)(push_angle_wall() + 4));
+    proj_set_eax(*(const short *)(active_push_wall() + 8));
+    record_push_angle_y(*(const long *)(active_push_wall() + 4));
     proj_set_eax((unsigned long)proj_eax() << 5);
-    proj_set_ebx(*(const long *)push_angle_wall());
+    proj_set_ebx(*(const long *)active_push_wall());
     proj_set_edx(*(const long *)(wall + proj_eax() + 4));
     proj_set_eax(*(const long *)(wall + proj_eax()));
     proj_set_edx((unsigned long)proj_edx() - (unsigned long)push_angle_y());
@@ -304,7 +335,7 @@ neighbor_scan:
     neighbor_index_in_ecx((long)clipsectnum);
     goto check_neighbor;
     do {
-        if (neighbor_sector_in_dx(*(const short *)(push_angle_wall() + 12)) == clipsectorlist[queued_push_index()])
+        if (neighbor_sector_in_dx(*(const short *)(active_push_wall() + 12)) == clipsectorlist[queued_push_index()])
             goto seen;
 check_neighbor:;
     } while ((neighbor_index_in_ecx((long)((unsigned long)queued_push_index() - 1UL)), queued_push_index()) >= 0);
@@ -313,7 +344,7 @@ seen:
         neighbor_count = neighbor_count_in_ax(clipsectnum);
         neighbor_slot = neighbor_slot_in_edx((long)neighbor_count);
         clipsectnum = (short)((unsigned short)neighbor_count + 1U);
-        clipsectorlist[neighbor_slot_in_edx(neighbor_slot)] = neighbor_count_in_ax(*(const short *)(push_angle_wall() + 12));
+        clipsectorlist[neighbor_slot_in_edx(neighbor_slot)] = neighbor_count_in_ax(*(const short *)(active_push_wall() + 12));
     }
 
 next_wall:
