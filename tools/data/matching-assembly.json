@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 2741,
-  "unique_code_bytes": 157426,
-  "le_pointers": 8338,
+  "routines": 2748,
+  "unique_code_bytes": 157026,
+  "le_pointers": 8301,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -21490,16 +21490,100 @@
       "le_pointers": 8
     },
     {
-      "symbol": "grouscan_raster_body_",
+      "symbol": "grouscan_asm_5f468",
       "source": "src/engine/grouscan.asm",
       "binary": "grouscan.bin",
-      "sha256": "cbab10ab7e980d3918373720b0bed115f843d85215ffea385b1003df59c62a14",
-      "bytes": 2671,
+      "sha256": "45fbaec5e1ef0076c497e7c3c50903276b768b4253d5e26c5d37d901f4dd6270",
+      "bytes": 2205,
       "raw_offset": "0x84a68",
       "loaded_address": "0x5f468",
       "public_entry": "0x5f468",
       "binary_offset": 0,
-      "le_pointers": 200
+      "le_pointers": 159
+    },
+    {
+      "symbol": "grouscan_asm_5fd29",
+      "source": "src/engine/grouscan.asm",
+      "binary": "grouscan.bin",
+      "sha256": "5dfa2a2f1f90db5c74246f2f5b2a72ebaf1d18278c3522d98d54eb67f036a27a",
+      "bytes": 6,
+      "raw_offset": "0x85329",
+      "loaded_address": "0x5fd29",
+      "public_entry": "0x5fd29",
+      "binary_offset": 2205,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "grouscan_asm_5fd5d",
+      "source": "src/engine/grouscan.asm",
+      "binary": "grouscan.bin",
+      "sha256": "e086876515e388b8288d270580d32d2cc352717010c684287624cb8f698e4787",
+      "bytes": 6,
+      "raw_offset": "0x8535d",
+      "loaded_address": "0x5fd5d",
+      "public_entry": "0x5fd5d",
+      "binary_offset": 2211,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "grouscan_asm_5fd9a",
+      "source": "src/engine/grouscan.asm",
+      "binary": "grouscan.bin",
+      "sha256": "2f81c7ed71b73b714c3251eff9092b9eb29c7d67a84a2fffc9c6fefd2e6ea9f4",
+      "bytes": 16,
+      "raw_offset": "0x8539a",
+      "loaded_address": "0x5fd9a",
+      "public_entry": "0x5fd9a",
+      "binary_offset": 2217,
+      "le_pointers": 2
+    },
+    {
+      "symbol": "grouscan_asm_5fde5",
+      "source": "src/engine/grouscan.asm",
+      "binary": "grouscan.bin",
+      "sha256": "724b5d9a2aee9748a13861235552793cea4f72a1b8a8ebe5fd2152419b064f19",
+      "bytes": 2,
+      "raw_offset": "0x853e5",
+      "loaded_address": "0x5fde5",
+      "public_entry": "0x5fde5",
+      "binary_offset": 2233,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "grouscan_asm_5fe00",
+      "source": "src/engine/grouscan.asm",
+      "binary": "grouscan.bin",
+      "sha256": "2f81c7ed71b73b714c3251eff9092b9eb29c7d67a84a2fffc9c6fefd2e6ea9f4",
+      "bytes": 16,
+      "raw_offset": "0x85400",
+      "loaded_address": "0x5fe00",
+      "public_entry": "0x5fe00",
+      "binary_offset": 2235,
+      "le_pointers": 2
+    },
+    {
+      "symbol": "grouscan_asm_5fe67",
+      "source": "src/engine/grouscan.asm",
+      "binary": "grouscan.bin",
+      "sha256": "bbdb8dc69e5fc1b8b723754f85ba05ca2a079adfd0e236a21ebc81d3a2537a15",
+      "bytes": 7,
+      "raw_offset": "0x85467",
+      "loaded_address": "0x5fe67",
+      "public_entry": "0x5fe67",
+      "binary_offset": 2251,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "grouscan_asm_5feca",
+      "source": "src/engine/grouscan.asm",
+      "binary": "grouscan.bin",
+      "sha256": "a91bf8f7ba08a1cd23ae36f78d949528cdb7c19add1f228470a1411473562d64",
+      "bytes": 13,
+      "raw_offset": "0x854ca",
+      "loaded_address": "0x5feca",
+      "public_entry": "0x5feca",
+      "binary_offset": 2258,
+      "le_pointers": 0
     },
     {
       "symbol": "transmaskvline2_",

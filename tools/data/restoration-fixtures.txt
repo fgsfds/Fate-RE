@@ -319,3 +319,4 @@ check_scansector_entry --exe {exe} --output {build}/scansector-entry-behavior.js
 check_scansector_portals --exe {exe} --output {build}/scansector-portals-behavior.json | scnporta scnentry
 check_scansector_bunches --exe {exe} --output {build}/scansector-bunches-behavior.json | scnbunch scnporta
 check_scansector_clipping --exe {exe} --output {build}/scansector-clipping-behavior.json | scnclip scnbunch
+check_grouscan_column --exe {exe} --output {build}/grouscan-column-behavior.json | gcolrast

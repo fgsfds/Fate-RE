@@ -1884,6 +1884,16 @@ TRANSMASKVLINE2_POINTERS = {
     0x415: 0x306bb4, 0x422: 0x219020, 0x42d: 0x219044, 0x433: 0x306bb4,
     0x442: 0x306aa8, 0x44a: 0x219014, 0x453: 0x219024,
 }
+GROUSCAN_PARTS = (
+    ('grouscan_asm_5f468', 0x5f468, 2205),
+    ('grouscan_asm_5fd29', 0x5fd29, 6),
+    ('grouscan_asm_5fd5d', 0x5fd5d, 6),
+    ('grouscan_asm_5fd9a', 0x5fd9a, 16),
+    ('grouscan_asm_5fde5', 0x5fde5, 2),
+    ('grouscan_asm_5fe00', 0x5fe00, 16),
+    ('grouscan_asm_5fe67', 0x5fe67, 7),
+    ('grouscan_asm_5feca', 0x5feca, 13),
+)
 GROUSCAN_POINTERS = {
     0x019: 0x2fc3a0, 0x02b: 0x306ad4, 0x031: 0x306ad0, 0x03e: 0x306ad8,
     0x04d: 0x306a84, 0x057: 0x309144, 0x060: 0x306a88, 0x06a: 0x306adc,
@@ -4558,8 +4568,10 @@ ROUTINES = [
       for name, address, size in SCANSECTOR_PARTS),
     ('slopevlin_', 'engine/grou_raster.asm', 'grou_raster.bin', 0x74f70, 261, SLOPEVLIN_POINTERS),
     ('setupslopevlin_', 'engine/grou_raster.asm', 'grou_raster.bin', 0x74f20, 69, SETUPSLOPEVLIN_POINTERS),
-    ('grouscan_raster_body_', 'engine/grouscan.asm', 'grouscan.bin', 0x5f468, 2671,
-     {offset - 0x270: target for offset, target in GROUSCAN_POINTERS.items() if offset >= 0x270}),
+    *((name, 'engine/grouscan.asm', 'grouscan.bin', address, size,
+       {site + 0x5f1f8 - address: target for site, target in GROUSCAN_POINTERS.items()
+        if address <= site + 0x5f1f8 < address + size})
+      for name, address, size in GROUSCAN_PARTS),
     ('transmaskvline2_', 'engine/transmaskvline2.asm', 'transmaskvline2.bin', 0x4abc5, 1129, TRANSMASKVLINE2_POINTERS),
     *((name, 'engine/maskwallscan.asm', 'maskwallscan.bin', address, size, {})
       for name, address, size in MASKWALLSCAN_PARTS),
@@ -5512,7 +5524,7 @@ GROUP_SLICES = {
                 'thline_': (0, 290), 'thlineskipmodify_': (80, 290)}
 
 # The renderers pack their NASM sections in part order.
-for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS, DRAWALLS_PARTS, GETZRANGE_PARTS, CLIPMOVE_PARTS, GETCLIPLINES_PARTS, NEARTAG_PARTS, HITSCAN_PARTS, ROTATED_SPRITE_PARTS, DRAWMAPVIEW_PARTS, CLIPPOLY_PARTS, FILLPOLYGON_PARTS, DRAW_2D_MAP_PARTS, DRAWROOMS_PARTS, SCANSECTOR_PARTS):
+for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS, DRAWALLS_PARTS, GETZRANGE_PARTS, CLIPMOVE_PARTS, GETCLIPLINES_PARTS, NEARTAG_PARTS, HITSCAN_PARTS, ROTATED_SPRITE_PARTS, DRAWMAPVIEW_PARTS, CLIPPOLY_PARTS, FILLPOLYGON_PARTS, DRAW_2D_MAP_PARTS, DRAWROOMS_PARTS, SCANSECTOR_PARTS, GROUSCAN_PARTS):
     _group_size = sum(size for _, _, size in _parts)
     _group_offset = 0
     for _name, _, _size in _parts:
@@ -5980,7 +5992,9 @@ DATA_POINTER_SITES = {
                          for name, address, size in SCANSECTOR_PARTS},
                       'slopevlin_': (2, 8, 22, 34, 40, 48, 54, 82, 87, 113, 123, 129, 134, 142, 154, 163, 232, 250, 256),
                       'setupslopevlin_': (58, 64),
-                      'grouscan_raster_body_': {offset - 0x270 for offset in GROUSCAN_POINTERS if offset >= 0x270},
+                      **{name: tuple(site + 0x5f1f8 - address for site in GROUSCAN_POINTERS
+                                      if address <= site + 0x5f1f8 < address + size)
+                         for name, address, size in GROUSCAN_PARTS},
                       'transmaskvline2_': TRANSMASKVLINE2_POINTERS.keys(),
                       **{name: tuple(site + 0x48586 - address for site in WALLSCAN_POINTERS
                                      if address <= site + 0x48586 < address + size)

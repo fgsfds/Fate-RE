@@ -5257,6 +5257,23 @@ OBJECT_NAMES.update(dict.fromkeys((
     'scansector_clipping_4514f_',
     'scansector_clipping_4516e_',
 ), 'scnclip'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'grouscan_columns_5fd05_',
+    'grouscan_columns_5fd2f_',
+    'grouscan_columns_5fd63_',
+    'grouscan_columns_5fd81_',
+    'grouscan_columns_5fde7_',
+    'grouscan_columns_5fdaa_',
+    'grouscan_columns_5fdc8_',
+    'grouscan_columns_5fe10_',
+    'grouscan_columns_5fe2e_',
+    'grouscan_columns_5fdcc_',
+    'grouscan_columns_5fe32_',
+    'grouscan_columns_5fe4c_',
+    'grouscan_columns_5fe6e_',
+    'grouscan_columns_5fe73_',
+    'grouscan_columns_5febf_',
+), 'gcolrast'))
 OBJECT_NAMES.update({
     'clippoly_stitch_5b439_': 'clipjnl',
     'clippoly_stitch_5b440_': 'clipjnl',

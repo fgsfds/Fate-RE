@@ -27265,6 +27265,120 @@ LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
 ), scansector_clipping_records))
 
 
+DATA_OFFSETS.update({'_slope_raster_x': 2648648, '_slope_raster_y': 2648660, '_slope_raster_depth': 2648672, '_slope_raster_depth_step': 2648688, '_slope_reciprocal_scratch': 2648864})
+FUNCTION_ADDRESSES['slopevlin_'] = 0x74f70
+LEAVES.update({
+    'grouscan_columns_5fd05_': (0x85305, 36),
+    'grouscan_columns_5fd2f_': (0x8532f, 46),
+    'grouscan_columns_5fd63_': (0x85363, 30),
+    'grouscan_columns_5fd81_': (0x85381, 25),
+    'grouscan_columns_5fde7_': (0x853e7, 25),
+    'grouscan_columns_5fdaa_': (0x853aa, 30),
+    'grouscan_columns_5fdc8_': (0x853c8, 4),
+    'grouscan_columns_5fe10_': (0x85410, 30),
+    'grouscan_columns_5fe2e_': (0x8542e, 4),
+    'grouscan_columns_5fdcc_': (0x853cc, 25),
+    'grouscan_columns_5fe32_': (0x85432, 26),
+    'grouscan_columns_5fe4c_': (0x8544c, 27),
+    'grouscan_columns_5fe6e_': (0x8546e, 5),
+    'grouscan_columns_5fe73_': (0x85473, 76),
+    'grouscan_columns_5febf_': (0x854bf, 11),
+})
+LEAF_CODE_SLICES.update({
+    'grouscan_columns_5fd05_': ('slope_column_step_inputs_', 4, 40, 45),
+    'grouscan_columns_5fd2f_': ('slope_column_uses_planar_output_', 6, 52, 67),
+    'grouscan_columns_5fd63_': ('slope_select_column_plane_', 4, 34, 39),
+    'grouscan_columns_5fd81_': ('slope_reciprocal_input_', 2, 27, 30),
+    'grouscan_columns_5fde7_': ('slope_reciprocal_input_', 2, 27, 30),
+    'grouscan_columns_5fdaa_': ('slope_reciprocal_unpack_exponent_', 1, 31, 40),
+    'grouscan_columns_5fdc8_': ('slope_reciprocal_unpack_exponent_', 34, 38, 40),
+    'grouscan_columns_5fe10_': ('slope_reciprocal_unpack_exponent_', 1, 31, 40),
+    'grouscan_columns_5fe2e_': ('slope_reciprocal_unpack_exponent_', 34, 38, 40),
+    'grouscan_columns_5fdcc_': ('slope_planar_column_address_', 5, 30, 36),
+    'grouscan_columns_5fe32_': ('slope_packed_column_address_', 6, 32, 39),
+    'grouscan_columns_5fe4c_': ('slope_draw_column_and_test_timer_', 8, 35, 59),
+    'grouscan_columns_5fe6e_': ('slope_tick_column_timer_', 5, 10, 12),
+    'grouscan_columns_5fe73_': ('slope_increment_column_setup_', 7, 83, 91),
+    'grouscan_columns_5febf_': ('slope_raster_has_more_columns_', 3, 14, 26),
+})
+LEAF_CONTEXT_SHA256.update({
+    'slope_column_step_inputs_': 'a9712447778cfab6c8a5a723c16cb1076d5cdec8cd2cf26a7dfdc628f694099c',
+    'slope_column_uses_planar_output_': 'aa423b36cf52a3396f2202952bb86b945692939e391998bfaf1528deec8cd307',
+    'slope_select_column_plane_': 'da4982954f3f6789e21379984037dbe0216a663d2c2cb3adeec48dbafb6931cf',
+    'slope_reciprocal_input_': '75f808e0b8decda83c9679664cd3bbf36be9154c3e458afddaac37692ee3b2c5',
+    'slope_reciprocal_unpack_exponent_': '5ad6f246f5fe8e35f81c9fd059364c2269797017f690bc24528e784865a08a19',
+    'slope_planar_column_address_': '381c9627c5bd1e83c895ae0febc7bc8485d9125b292e7d67447035c91e640e52',
+    'slope_packed_column_address_': 'ff77e64aed28f64dce7724c0407cbf4093c5712263898252eb1e31706d92efdb',
+    'slope_draw_column_and_test_timer_': '12018aa188c2acd749c42c61d61cca2e2971ed4577d1f2b73d2f30bb1247d692',
+    'slope_tick_column_timer_': 'c76de0d3cd2b7508e122a28f2ccdef091e64cb96cd39ae56715ee699e88d5928',
+    'slope_increment_column_setup_': '6d318c60ef7438cd4efaf0d03f1647a0cf1e87cb9d197ff55fa0ae683ff5bbd3',
+    'slope_raster_has_more_columns_': '008cb24ad7418022e7cef4037da9b073993172897a28269a1db1dceb50e862a2',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'slope_column_step_inputs_': {5: ('_globalx2', False, 0), 13: ('_slope_raster_x', False, 0), 18: ('_globaly2', False, 0), 27: ('_globalzd', False, 0), 32: ('_slope_raster_y', False, 0)},
+    'slope_column_uses_planar_output_': {8: ('_slope_raster_depth', False, 0), 22: ('_asm3', False, 0), 42: ('_chainstat', False, 0)},
+    'slope_select_column_plane_': {10: ('_viewoffset', False, 0), 19: ('_pow2char', False, 0)},
+    'slope_reciprocal_input_': {3: ('_asm3', False, 0), 9: ('_globaly1', False, 0), 18: ('_globalx1', False, 0), 23: ('_slope_reciprocal_scratch', False, 0)},
+    'slope_reciprocal_unpack_exponent_': {2: ('_slope_reciprocal_scratch', False, 0), 27: ('_reciptable', False, 0)},
+    'slope_planar_column_address_': {11: ('_viewoffset', False, 0), 20: ('_row_offset', False, 0), 26: ('_chainplace', False, 0)},
+    'slope_packed_column_address_': {8: ('_row_offset', False, 0), 18: ('_frameplace', False, 0), 28: ('_viewoffset', False, 0)},
+    'slope_draw_column_and_test_timer_': {31: ('slopevlin_', True, 0)},
+    'slope_tick_column_timer_': {6: ('faketimerhandler_', True, 0)},
+    'slope_increment_column_setup_': {12: ('_slope_view_axis_x', False, 0), 18: ('_globalx2', False, 0), 24: ('_globaly2', False, 0), 31: ('_slope_view_axis_y', False, 0), 37: ('_slope_raster_depth', False, 0), 44: ('_slope_raster_depth_step', False, 0), 50: ('_globalx2', False, 0), 62: ('_globaly2', False, 0), 74: ('_slope_raster_depth', False, 0)},
+})
+grouscan_columns_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 5, 4, 9, False, [1, 2], [2, 1], 0, '_globalx2'],
+        [1, 13, 4, 9, False, [1, 2], [2, 2], 0, '_slope_raster_x'],
+        [1, 18, 4, 9, False, [1, 2], [2, 3], 0, '_globaly2'],
+        [1, 27, 4, 9, False, [1, 2], [2, 4], 0, '_globalzd'],
+        [1, 32, 4, 9, False, [1, 2], [2, 5], 0, '_slope_raster_y'],
+        [1, 53, 4, 9, False, [1, 2], [2, 6], 0, '_slope_raster_depth'],
+        [1, 67, 4, 9, False, [1, 2], [2, 7], 0, '_asm3'],
+        [1, 87, 4, 9, False, [1, 2], [2, 8], 0, '_chainstat'],
+        [1, 122, 4, 9, False, [1, 2], [2, 9], 0, '_viewoffset'],
+        [1, 131, 4, 9, False, [1, 2], [2, 10], 0, '_pow2char'],
+        [1, 154, 4, 9, False, [1, 2], [2, 7], 0, '_asm3'],
+        [1, 160, 4, 9, False, [1, 2], [2, 11], 0, '_globaly1'],
+        [1, 169, 4, 9, False, [1, 2], [2, 12], 0, '_globalx1'],
+        [1, 174, 4, 9, False, [1, 2], [2, 13], 0, '_slope_reciprocal_scratch'],
+        [1, 183, 4, 9, False, [1, 2], [2, 13], 0, '_slope_reciprocal_scratch'],
+        [1, 208, 4, 9, False, [1, 2], [2, 14], 0, '_reciptable'],
+        [1, 232, 4, 9, False, [1, 2], [2, 9], 0, '_viewoffset'],
+        [1, 241, 4, 9, False, [1, 2], [2, 15], 0, '_row_offset'],
+        [1, 247, 4, 9, False, [1, 2], [2, 16], 0, '_chainplace'],
+        [1, 265, 4, 9, False, [1, 2], [2, 15], 0, '_row_offset'],
+        [1, 275, 4, 9, False, [1, 2], [2, 17], 0, '_frameplace'],
+        [1, 285, 4, 9, False, [1, 2], [2, 9], 0, '_viewoffset'],
+        [1, 327, 4, 9, True, [1, 2], [2, 18], 0, 'slopevlin_'],
+        [1, 361, 4, 9, True, [1, 2], [2, 19], 0, 'faketimerhandler_'],
+        [1, 379, 4, 9, False, [1, 2], [2, 20], 0, '_slope_view_axis_x'],
+        [1, 385, 4, 9, False, [1, 2], [2, 1], 0, '_globalx2'],
+        [1, 391, 4, 9, False, [1, 2], [2, 3], 0, '_globaly2'],
+        [1, 398, 4, 9, False, [1, 2], [2, 21], 0, '_slope_view_axis_y'],
+        [1, 404, 4, 9, False, [1, 2], [2, 6], 0, '_slope_raster_depth'],
+        [1, 411, 4, 9, False, [1, 2], [2, 22], 0, '_slope_raster_depth_step'],
+        [1, 417, 4, 9, False, [1, 2], [2, 1], 0, '_globalx2'],
+        [1, 429, 4, 9, False, [1, 2], [2, 3], 0, '_globaly2'],
+        [1, 441, 4, 9, False, [1, 2], [2, 6], 0, '_slope_raster_depth'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'slope_column_step_inputs_',
+    'slope_column_uses_planar_output_',
+    'slope_select_column_plane_',
+    'slope_reciprocal_input_',
+    'slope_reciprocal_unpack_exponent_',
+    'slope_planar_column_address_',
+    'slope_packed_column_address_',
+    'slope_draw_column_and_test_timer_',
+    'slope_tick_column_timer_',
+    'slope_increment_column_setup_',
+    'slope_raster_has_more_columns_',
+), grouscan_columns_records))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
