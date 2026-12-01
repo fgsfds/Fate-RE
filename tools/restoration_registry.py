@@ -96,4 +96,5 @@ def section_binders():
             'menu_local52_':'bind_menu_local52_sections',
             'prompt_video_mode_':'bind_video_prompt_sections',
             'pushmove_setup_':'bind_pushmove_setup_sections',
-            'update_board_environment_':'bind_board_environment_sections'}
+            'update_board_environment_':'bind_board_environment_sections',
+            'update_board_pulse_':'bind_board_pulse_sections'}

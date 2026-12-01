@@ -6619,8 +6619,12 @@ _board_environment_original=next(row for row in ROUTINES if row[0]=='update_boar
 ROUTINES.remove(_board_environment_original)
 _board_environment_symbol,_source,_filename,_base,_size,_pointers=_board_environment_original
 DATA_POINTER_SITES.pop(_board_environment_symbol,None)
+_board_pulse_model=json.loads((Path(__file__).parent/'data/board-pulse-context.json').read_text(encoding='utf-8'))
+_board_environment_sections=list(_board_environment_model['sections'])
+_board_environment_sections += [(name,address-_base,address-_base+end-begin,address)
+                                for name,begin,end,address in _board_pulse_model['sections']]
 _position=0
-for _,_begin,_end,_address in sorted(_board_environment_model['sections'],key=lambda row:row[1])+[(None,_size,_size,_base+_size)]:
+for _,_begin,_end,_address in sorted(_board_environment_sections,key=lambda row:row[1])+[(None,_size,_size,_base+_size)]:
     if not 0<=_position<=_begin<=_end<=_size or _address!=_base+_begin:
         raise ValueError('Board environment C/assembly partition differs')
     if _position<_begin:

@@ -6950,6 +6950,9 @@ def verify_compiler_groups(exe, directory, names=None):
                                ('recvsend', 18, 'receive_ready_send_')):
         if selected(name):
             verify_group_layout((directory/(name+'.obj')).read_bytes(), size, [(public, 0)])
+    if selected('benvpuls'):
+        from bind_board_pulse_sections import verify_context
+        verify_context((directory/'benvpuls.obj').read_bytes())
     if selected('benvmdl'):
         from bind_board_environment_sections import verify_context
         verify_context((directory/'benvmdl.obj').read_bytes())
@@ -7471,6 +7474,8 @@ OBJECT_NAMES.update({
 })
 
 OBJECT_NAMES.update(dict.fromkeys((name for name in LEAVES if name.startswith('board_env_trigger_')),'benvmdl'))
+
+OBJECT_NAMES.update(dict.fromkeys((name for name in LEAVES if name.startswith('board_pulse_')),'benvpuls'))
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

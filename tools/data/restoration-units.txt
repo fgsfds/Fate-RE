@@ -831,3 +831,4 @@ engine/pushmove_setup pusetup
 engine/pushmove_frame puframe
 runtime/pcm_byte_fields pcmbfld /4r /s /bt=dos
 fate/board_environment benvmdl
+fate/board_environment_pulse benvpuls

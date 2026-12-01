@@ -358,3 +358,4 @@ check_menu_entries --exe {exe} | entdraw menurwy mnplain mnstep mncenter mnslide
 check_pushmove_frame {exe} {build}/puframe.obj | puframe
 check_pcm_byte_sections {exe} {build}/pcminput.obj {build}/pcmbfld.obj | pcminput pcmbfld
 check_board_environment_trigger {exe} {build}/benvmdl.obj {build}/asm/board_environment_update.bin | benvmdl
+check_board_pulse {exe} {build}/benvpuls.obj | benvpuls

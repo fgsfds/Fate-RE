@@ -32055,3 +32055,12 @@ LEAF_CODE_SLICES.update({
     'board_env_trigger_e3_': ('update_board_environment_', 227, 235, 3493),
     'board_env_trigger_f3_': ('update_board_environment_', 243, 252, 3493),
 })
+
+LEAVES.update({
+    'board_pulse_103_': (326769, 54),
+    'board_pulse_175_': (326883, 31),
+})
+LEAF_CODE_SLICES.update({
+    'board_pulse_103_': ('update_board_pulse_', 7, 61, 166),
+    'board_pulse_175_': ('update_board_pulse_', 128, 159, 166),
+})

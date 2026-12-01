@@ -152,6 +152,15 @@ normal CALL/RET and each placed operation with distinct registers, flags, frame
 guards and signed low words with nonzero upper bits. This does not qualify a
 whole-routine C frame or permit inserting a call at the original site.
 
+An initialized word/dword union can carry the actual EAX count from a loop
+comparison, replace its low word with a sector index and spill the full value.
+Constrain the genuine result at the store to retain `MOV AX` rather than a
+new sign extension or scratch-register copy. In
+[board_environment_pulse](../src/fate/board_environment_pulse.c), same-register
+identities also keep the reflection peak in EAX and its real operand in EBX.
+These operations require the owner's live register values and frame; prove
+placed state and normal private calls separately.
+
 ### Literal-template and marker guards
 
 For an unlinked initialized-array prefix in CODE, pin its payload digest,
