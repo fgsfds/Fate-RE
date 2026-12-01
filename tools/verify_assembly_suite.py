@@ -3062,6 +3062,39 @@ CLIPPOLY_POINTERS = {
     0xd0b: 0x251160, 0xd1d: 0x251160, 0xd3e: 0x258560, 0xd45: 0x258560,
     0xd4c: 0x245160, 0xd53: 0x245160, 0xd5a: 0x245160, 0xd61: 0x245160,
 }
+DRAW_2D_MAP_PARTS = (
+    ('draw_2d_map_asm_55227', 0x55227, 10),
+    ('draw_2d_map_asm_5523b', 0x5523b, 6),
+    ('draw_2d_map_asm_55249', 0x55249, 2),
+    ('draw_2d_map_asm_55250', 0x55250, 5),
+    ('draw_2d_map_asm_5525a', 0x5525a, 22),
+    ('draw_2d_map_asm_5528c', 0x5528c, 5),
+    ('draw_2d_map_asm_55299', 0x55299, 2),
+    ('draw_2d_map_asm_552ba', 0x552ba, 6),
+    ('draw_2d_map_asm_552c6', 0x552c6, 2),
+    ('draw_2d_map_asm_552ca', 0x552ca, 2),
+    ('draw_2d_map_asm_552ed', 0x552ed, 8),
+    ('draw_2d_map_asm_552fb', 0x552fb, 2),
+    ('draw_2d_map_asm_552ff', 0x552ff, 6),
+    ('draw_2d_map_asm_55307', 0x55307, 2),
+    ('draw_2d_map_asm_5531c', 0x5531c, 2),
+    ('draw_2d_map_asm_5532e', 0x5532e, 2),
+    ('draw_2d_map_asm_55340', 0x55340, 2),
+    ('draw_2d_map_asm_55354', 0x55354, 2),
+    ('draw_2d_map_asm_5535e', 0x5535e, 2),
+    ('draw_2d_map_asm_5536c', 0x5536c, 2),
+    ('draw_2d_map_asm_55382', 0x55382, 2730),
+)
+DRAW_2D_MAP_POINTERS = {12: 0x940ba, 29: 0x94185, 81: 0x309152, 97: 0x2b10a0, 109: 0x94185, 125: 0x26c920, 136: 0x94029,
+      174: 0x26c920, 185: 0x94029, 235: 0x30913c, 248: 0x307e74, 295: 0x30913c, 306: 0x30913c,
+      319: 0x2b10aa, 328: 0x307e74, 406: 0x2b10a0, 435: 0x2b10a4, 745: 0x94185, 790: 0x306a5c,
+      809: 0x307e74, 818: 0x309142, 841: 0x30913a, 861: 0x26c920, 872: 0x94029, 916: 0x306a74,
+      1553: 0x94185, 1579: 0x30891e, 1591: 0x94185, 1609: 0x26cfa0, 1620: 0x94029, 1643: 0x2840ac,
+      1670: 0x94185, 1681: 0x307e74, 1694: 0x309142, 1717: 0x30913a, 1737: 0x26cfa0, 1748: 0x94029,
+      1774: 0x2840a0, 1803: 0x2840a4, 1879: 0x306a5c, 1912: 0x306a74, 2513: 0x2840bc,
+      2531: 0x2b00a0, 2564: 0x2840bc, 2582: 0x2b00a0, 2615: 0x2840ac, 2648: 0x2840bc,
+      2833: 0x279ca0, 2856: 0x309154, 2893: 0x2b00a0, 2938: 0x2b00a0}
+
 FILLPOLYGON_PARTS = (
     ('fillpolygon_asm_5bfb7', 0x5bfb7, 9),
     ('fillpolygon_asm_5bfd8', 0x5bfd8, 2),
@@ -4296,16 +4329,10 @@ ROUTINES = [
        {site + 0x573ac - address: target for site, target in ROTATED_SPRITE_POINTERS.items()
         if address <= site + 0x573ac < address + size})
       for name, address, size in ROTATED_SPRITE_PARTS),
-    ('draw_2d_map_', 'engine/draw_2d_map.asm', 'draw_2d_map.bin', 0x55227, 3077,
-     {12: 0x940ba, 29: 0x94185, 81: 0x309152, 97: 0x2b10a0, 109: 0x94185, 125: 0x26c920, 136: 0x94029,
-      174: 0x26c920, 185: 0x94029, 235: 0x30913c, 248: 0x307e74, 295: 0x30913c, 306: 0x30913c,
-      319: 0x2b10aa, 328: 0x307e74, 406: 0x2b10a0, 435: 0x2b10a4, 745: 0x94185, 790: 0x306a5c,
-      809: 0x307e74, 818: 0x309142, 841: 0x30913a, 861: 0x26c920, 872: 0x94029, 916: 0x306a74,
-      1553: 0x94185, 1579: 0x30891e, 1591: 0x94185, 1609: 0x26cfa0, 1620: 0x94029, 1643: 0x2840ac,
-      1670: 0x94185, 1681: 0x307e74, 1694: 0x309142, 1717: 0x30913a, 1737: 0x26cfa0, 1748: 0x94029,
-      1774: 0x2840a0, 1803: 0x2840a4, 1879: 0x306a5c, 1912: 0x306a74, 2513: 0x2840bc,
-      2531: 0x2b00a0, 2564: 0x2840bc, 2582: 0x2b00a0, 2615: 0x2840ac, 2648: 0x2840bc,
-      2833: 0x279ca0, 2856: 0x309154, 2893: 0x2b00a0, 2938: 0x2b00a0}),
+    *((name, 'engine/draw_2d_map.asm', 'draw_2d_map.bin', address, size,
+       {site + 0x55227 - address: target for site, target in DRAW_2D_MAP_POINTERS.items()
+        if address <= site + 0x55227 < address + size})
+      for name, address, size in DRAW_2D_MAP_PARTS),
     ('draw_sprite_horizontal_unrolled_', 'engine/draw_sprite_horizontal_unrolled.asm', 'draw_sprite_horizontal_unrolled.bin', 0x75120, 271,
      {17: 0x75220, 26: 0x75174}),
     ('draw_sprite_horizontal_masked_', 'engine/draw_sprite_horizontal_masked.asm', 'draw_sprite_horizontal_masked.bin', 0x75250, 84,
@@ -5272,7 +5299,7 @@ GROUP_SLICES = {
                 'thline_': (0, 290), 'thlineskipmodify_': (80, 290)}
 
 # The renderers pack their NASM sections in part order.
-for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS, DRAWALLS_PARTS, GETZRANGE_PARTS, CLIPMOVE_PARTS, GETCLIPLINES_PARTS, NEARTAG_PARTS, HITSCAN_PARTS, ROTATED_SPRITE_PARTS, DRAWMAPVIEW_PARTS, CLIPPOLY_PARTS, FILLPOLYGON_PARTS):
+for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS, DRAWALLS_PARTS, GETZRANGE_PARTS, CLIPMOVE_PARTS, GETCLIPLINES_PARTS, NEARTAG_PARTS, HITSCAN_PARTS, ROTATED_SPRITE_PARTS, DRAWMAPVIEW_PARTS, CLIPPOLY_PARTS, FILLPOLYGON_PARTS, DRAW_2D_MAP_PARTS):
     _group_size = sum(size for _, _, size in _parts)
     _group_offset = 0
     for _name, _, _size in _parts:
@@ -5290,9 +5317,9 @@ DATA_POINTER_SITES = {
      1109, 1125, 1134, 1140, 1165, 1174, 1199, 1208, 1222, 1243, 1260, 1280, 1287, 1294, 1301,
      1310, 1319, 1327, 1333, 1341, 1348, 1355, 1361, 1379, 1391, 1397, 1415, 1434, 1448, 1462,
      1477, 1524, 1562, 1569, 1579, 1588, 1595, 1601, 1608, 1613, 1629, 1637, 1643,),
-    'draw_2d_map_': (12, 29, 81, 97, 109, 125, 136, 174, 185, 235, 248, 295, 306, 319, 328, 406, 435, 745, 790, 809,
-     818, 841, 861, 872, 916, 1553, 1579, 1591, 1609, 1620, 1643, 1670, 1681, 1694, 1717, 1737,
-     1748, 1774, 1803, 1879, 1912, 2513, 2531, 2564, 2582, 2615, 2648, 2833, 2856, 2893, 2938,),
+    **{name: tuple(site + 0x55227 - address for site in DRAW_2D_MAP_POINTERS
+                   if address <= site + 0x55227 < address + size)
+       for name, address, size in DRAW_2D_MAP_PARTS},
     **{name: tuple(site + 0x573ac - address for site in ROTATED_SPRITE_POINTERS
                       if address <= site + 0x573ac < address + size)
        for name, address, size in ROTATED_SPRITE_PARTS},

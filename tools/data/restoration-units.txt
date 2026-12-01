@@ -764,3 +764,4 @@ engine/fillpolygon_spans polyspan
 engine/fillpolygon_opaque polyopaq
 engine/fillpolygon_masked polymask
 engine/fillpolygon_planar_masked polyplan
+engine/draw_2d_map_visibility mapvis

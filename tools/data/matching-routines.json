@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 5857,
-  "unique_code_bytes": 252167,
-  "le_pointers": 13942,
+  "routines": 5881,
+  "unique_code_bytes": 252422,
+  "le_pointers": 13957,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -39418,6 +39418,246 @@
       "loaded_address": "0x54f84",
       "bytes": 675,
       "le_pointers": 4
+    },
+    {
+      "symbol": "draw2d_visibility_55231_",
+      "object": "mapvis.obj",
+      "object_sha256": "a36033bced41968bab92c96f63bbfe9b7450571f57a97ddfdf90705d528ebf3b",
+      "sha256": "bae139a36e9c9a56027a0e85b761ef4d323afcabbcaa921a60f629e7218ae6ab",
+      "raw_offset": "0x7a831",
+      "loaded_address": "0x55231",
+      "bytes": 10,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "draw2d_visibility_55241_",
+      "object": "mapvis.obj",
+      "object_sha256": "a36033bced41968bab92c96f63bbfe9b7450571f57a97ddfdf90705d528ebf3b",
+      "sha256": "2bf792a00d5e8ff6d28e545ac7fb9e02f46d1a588086d266bf8d42d449d1d59d",
+      "raw_offset": "0x7a841",
+      "loaded_address": "0x55241",
+      "bytes": 8,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "draw2d_visibility_5524b_",
+      "object": "mapvis.obj",
+      "object_sha256": "a36033bced41968bab92c96f63bbfe9b7450571f57a97ddfdf90705d528ebf3b",
+      "sha256": "7540d08817b3160e730cb6112090dc9160beeff6f7c43b95ce75118b3749d7ca",
+      "raw_offset": "0x7a84b",
+      "loaded_address": "0x5524b",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "draw2d_visibility_55255_",
+      "object": "mapvis.obj",
+      "object_sha256": "a36033bced41968bab92c96f63bbfe9b7450571f57a97ddfdf90705d528ebf3b",
+      "sha256": "5ef13dae8156060fc01c32de5f1b194d42ac5e58b45f04a7b9abe38eb5f07d7f",
+      "raw_offset": "0x7a855",
+      "loaded_address": "0x55255",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "draw2d_visibility_55270_",
+      "object": "mapvis.obj",
+      "object_sha256": "a36033bced41968bab92c96f63bbfe9b7450571f57a97ddfdf90705d528ebf3b",
+      "sha256": "014f38f5a8925ee963e3a30b49d69883d0aca939ea0588536a9cd5ffcace767f",
+      "raw_offset": "0x7a870",
+      "loaded_address": "0x55270",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "draw2d_visibility_55275_",
+      "object": "mapvis.obj",
+      "object_sha256": "a36033bced41968bab92c96f63bbfe9b7450571f57a97ddfdf90705d528ebf3b",
+      "sha256": "47e27c4d09013eeafbabed5754a114f6292a0e5a512d5d6e19d46b00de646d16",
+      "raw_offset": "0x7a875",
+      "loaded_address": "0x55275",
+      "bytes": 23,
+      "le_pointers": 2
+    },
+    {
+      "symbol": "draw2d_visibility_55291_",
+      "object": "mapvis.obj",
+      "object_sha256": "a36033bced41968bab92c96f63bbfe9b7450571f57a97ddfdf90705d528ebf3b",
+      "sha256": "2bf792a00d5e8ff6d28e545ac7fb9e02f46d1a588086d266bf8d42d449d1d59d",
+      "raw_offset": "0x7a891",
+      "loaded_address": "0x55291",
+      "bytes": 8,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "draw2d_visibility_5529b_",
+      "object": "mapvis.obj",
+      "object_sha256": "a36033bced41968bab92c96f63bbfe9b7450571f57a97ddfdf90705d528ebf3b",
+      "sha256": "656dbda7643f2596efc2a890a04dc5c67052db76df5aa2d0eb3d967058bb0d1b",
+      "raw_offset": "0x7a89b",
+      "loaded_address": "0x5529b",
+      "bytes": 31,
+      "le_pointers": 2
+    },
+    {
+      "symbol": "draw2d_visibility_552c0_",
+      "object": "mapvis.obj",
+      "object_sha256": "a36033bced41968bab92c96f63bbfe9b7450571f57a97ddfdf90705d528ebf3b",
+      "sha256": "f7dddb8763bba9ab2955aec51239e34597eb18977101abcd30a72a21c9af8478",
+      "raw_offset": "0x7a8c0",
+      "loaded_address": "0x552c0",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "draw2d_visibility_552c4_",
+      "object": "mapvis.obj",
+      "object_sha256": "a36033bced41968bab92c96f63bbfe9b7450571f57a97ddfdf90705d528ebf3b",
+      "sha256": "b05ffff675e77cb39fe1ea6ff463ff860a0b9b8df4faaeb0e45a7f6b5bb7d1d1",
+      "raw_offset": "0x7a8c4",
+      "loaded_address": "0x552c4",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "draw2d_visibility_552c8_",
+      "object": "mapvis.obj",
+      "object_sha256": "a36033bced41968bab92c96f63bbfe9b7450571f57a97ddfdf90705d528ebf3b",
+      "sha256": "0d621cd143836258446739650069b60aec4d503c18d5f25cb6ffc47e0f0cf002",
+      "raw_offset": "0x7a8c8",
+      "loaded_address": "0x552c8",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "draw2d_visibility_552cc_",
+      "object": "mapvis.obj",
+      "object_sha256": "a36033bced41968bab92c96f63bbfe9b7450571f57a97ddfdf90705d528ebf3b",
+      "sha256": "8e11756c38450bb099adc260b23052c04a65a5fbb64fed01c131a184c155133c",
+      "raw_offset": "0x7a8cc",
+      "loaded_address": "0x552cc",
+      "bytes": 33,
+      "le_pointers": 2
+    },
+    {
+      "symbol": "draw2d_visibility_552f5_",
+      "object": "mapvis.obj",
+      "object_sha256": "a36033bced41968bab92c96f63bbfe9b7450571f57a97ddfdf90705d528ebf3b",
+      "sha256": "f7dddb8763bba9ab2955aec51239e34597eb18977101abcd30a72a21c9af8478",
+      "raw_offset": "0x7a8f5",
+      "loaded_address": "0x552f5",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "draw2d_visibility_552f9_",
+      "object": "mapvis.obj",
+      "object_sha256": "a36033bced41968bab92c96f63bbfe9b7450571f57a97ddfdf90705d528ebf3b",
+      "sha256": "b05ffff675e77cb39fe1ea6ff463ff860a0b9b8df4faaeb0e45a7f6b5bb7d1d1",
+      "raw_offset": "0x7a8f9",
+      "loaded_address": "0x552f9",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "draw2d_visibility_552fd_",
+      "object": "mapvis.obj",
+      "object_sha256": "a36033bced41968bab92c96f63bbfe9b7450571f57a97ddfdf90705d528ebf3b",
+      "sha256": "0d621cd143836258446739650069b60aec4d503c18d5f25cb6ffc47e0f0cf002",
+      "raw_offset": "0x7a8fd",
+      "loaded_address": "0x552fd",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "draw2d_visibility_55305_",
+      "object": "mapvis.obj",
+      "object_sha256": "a36033bced41968bab92c96f63bbfe9b7450571f57a97ddfdf90705d528ebf3b",
+      "sha256": "b05ffff675e77cb39fe1ea6ff463ff860a0b9b8df4faaeb0e45a7f6b5bb7d1d1",
+      "raw_offset": "0x7a905",
+      "loaded_address": "0x55305",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "draw2d_visibility_55309_",
+      "object": "mapvis.obj",
+      "object_sha256": "a36033bced41968bab92c96f63bbfe9b7450571f57a97ddfdf90705d528ebf3b",
+      "sha256": "361805b3afc573c332875f6aa519116c7672a1ebbbc9e3498506706f1abd743e",
+      "raw_offset": "0x7a909",
+      "loaded_address": "0x55309",
+      "bytes": 19,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "draw2d_visibility_5531e_",
+      "object": "mapvis.obj",
+      "object_sha256": "a36033bced41968bab92c96f63bbfe9b7450571f57a97ddfdf90705d528ebf3b",
+      "sha256": "fe2addc07f14517bba296dbafa19f3d196c58dafd9e68f365fccc10b87592d0f",
+      "raw_offset": "0x7a91e",
+      "loaded_address": "0x5531e",
+      "bytes": 16,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "draw2d_visibility_55330_",
+      "object": "mapvis.obj",
+      "object_sha256": "a36033bced41968bab92c96f63bbfe9b7450571f57a97ddfdf90705d528ebf3b",
+      "sha256": "0a7d69d8743386682ece4e9d9260ae5d39a5f930b54b53f1ffabedae26e83ef8",
+      "raw_offset": "0x7a930",
+      "loaded_address": "0x55330",
+      "bytes": 16,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "draw2d_visibility_55342_",
+      "object": "mapvis.obj",
+      "object_sha256": "a36033bced41968bab92c96f63bbfe9b7450571f57a97ddfdf90705d528ebf3b",
+      "sha256": "1c15927cb90428af00fe6989bc3662d83cbec72e9c096ebfe45a6ae46a5cf0b2",
+      "raw_offset": "0x7a942",
+      "loaded_address": "0x55342",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "draw2d_visibility_55347_",
+      "object": "mapvis.obj",
+      "object_sha256": "a36033bced41968bab92c96f63bbfe9b7450571f57a97ddfdf90705d528ebf3b",
+      "sha256": "a517f202eab4f6564e8223f9b66ab92a1df257932ac0ed08eccd855d0b7f7358",
+      "raw_offset": "0x7a947",
+      "loaded_address": "0x55347",
+      "bytes": 13,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "draw2d_visibility_55356_",
+      "object": "mapvis.obj",
+      "object_sha256": "a36033bced41968bab92c96f63bbfe9b7450571f57a97ddfdf90705d528ebf3b",
+      "sha256": "c9afaf23c223b3bece8917b05dd9f6813f923dda6bbe213f1f5fe31207057fa5",
+      "raw_offset": "0x7a956",
+      "loaded_address": "0x55356",
+      "bytes": 8,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "draw2d_visibility_55360_",
+      "object": "mapvis.obj",
+      "object_sha256": "a36033bced41968bab92c96f63bbfe9b7450571f57a97ddfdf90705d528ebf3b",
+      "sha256": "363f2fbd0e5f9d1f855132c80f62613ad25b385b8a46b3841d645a32f9b0c92c",
+      "raw_offset": "0x7a960",
+      "loaded_address": "0x55360",
+      "bytes": 12,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "draw2d_visibility_5536e_",
+      "object": "mapvis.obj",
+      "object_sha256": "a36033bced41968bab92c96f63bbfe9b7450571f57a97ddfdf90705d528ebf3b",
+      "sha256": "b7a92524e982939e5038f1c0d1820833c51646f787665288b47499dc5496d2c6",
+      "raw_offset": "0x7a96e",
+      "loaded_address": "0x5536e",
+      "bytes": 20,
+      "le_pointers": 1
     },
     {
       "symbol": "draw_ega_text_",
