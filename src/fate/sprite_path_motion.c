@@ -203,7 +203,7 @@ long movement_avoidance_x(long,long,MovementFrame);
 long movement_avoidance_x(long angle,long ticks,MovementFrame frame)
 {
     return ((Dword)movement_product_ebx(
-        (Dword)*(short *)((char *)sine_table + movement_product_ebx(
+        (Dword)*(short *)((char *)&sine_table + movement_product_ebx(
             movement_product_ebx(((Dword)angle+512)&2047)*2)) *
         (Dword)ticks) << 2) * frame.move_scale;
 }
@@ -215,7 +215,7 @@ long movement_avoidance_y(long,long);
 long movement_avoidance_y(long angle,long scale)
 {
     return ((Dword)movement_product_edx(
-        *(short *)((char *)sine_table + movement_product_edx(
+        *(short *)((char *)&sine_table + movement_product_edx(
             movement_product_edx((Dword)angle&2047)*2))) *
         (Dword)movement_saved_ticks() << 2) * (Dword)scale;
 }

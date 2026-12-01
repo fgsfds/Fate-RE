@@ -758,6 +758,7 @@ angle range, wrapped products and live registers before reusing the sequence.
 
 For the avoidance path's explicit index doubling, pass the masked index through
 an empty identity, double it, and bind it again before adding the byte offset
-to `(char *)sine_table`. Keep the index even and below 4096. This selects
+to `(char *)&sine_table`, deriving the byte pointer from the whole array.
+Keep the index even and below 4096. This selects
 ADD plus an unscaled MOVSX; a truthful empty EBP getter supplies the already
 loaded ticks for the Y multiply. See `movement_avoidance_x/y`.
