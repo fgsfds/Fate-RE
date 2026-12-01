@@ -31450,6 +31450,91 @@ LEAF_CONTEXT_RECORDS.update({
     'menu_center_context_': {'flat_groups': [2], 'fixups': [[1, 10, 4, 9, False, [1, 2], [2, 1], 0, '_small_text_character_widths'], [1, 37, 4, 9, True, [1, 2], [2, 2], 0, 'draw_menu_text_'], [1, 43, 4, 9, False, [1, 2], [2, 3], 0, '_pause_entries']]},
 })
 
+DATA_OFFSETS.update({
+    '_small_text_character_widths': 77300,
+    '_menu_row_height': 77312,
+    '_tilesizx': 2039840,
+    '_presentation_height': 2653836,
+    '_presentation_width': 2653840,
+})
+FUNCTION_ADDRESSES.update({
+    'strlen_': 394113,
+    'draw_menu_text_': 231123,
+    'rotatesprite_': 356737,
+    'menu_slider_continue_': 233619,
+})
+LEAVES.update({
+    'menu_slider_38eac_': (386220, 9),
+    'menu_slider_38eb9_': (386233, 23),
+    'menu_slider_38ed8_': (386264, 8),
+    'menu_slider_38ee4_': (386276, 10),
+    'menu_slider_38ef2_': (386290, 6),
+    'menu_slider_38eff_': (386303, 16),
+    'menu_slider_38f1d_': (386333, 11),
+    'menu_slider_38f28_': (386344, 2),
+    'menu_slider_38f2a_': (386346, 2),
+    'menu_slider_38f2c_': (386348, 2),
+    'menu_slider_38f2e_': (386350, 2),
+    'menu_slider_38f30_': (386352, 2),
+    'menu_slider_38f32_': (386354, 3),
+    'menu_slider_38f35_': (386357, 2),
+    'menu_slider_38f37_': (386359, 5),
+    'menu_slider_38f3c_': (386364, 3),
+    'menu_slider_38f43_': (386371, 5),
+    'menu_slider_38f51_': (386385, 10),
+    'menu_slider_38f5e_': (386398, 2),
+    'menu_slider_38f60_': (386400, 5),
+    'menu_slider_38f69_': (386409, 2),
+    'menu_slider_38f6b_': (386411, 25),
+    'menu_slider_38f84_': (386436, 2),
+    'menu_slider_38f86_': (386438, 3),
+    'menu_slider_38f89_': (386441, 2),
+    'menu_slider_38f8b_': (386443, 5),
+    'menu_slider_38f93_': (386451, 8),
+    'menu_slider_38f9b_': (386459, 5),
+    'menu_slider_38fa8_': (386472, 10),
+})
+LEAF_CODE_SLICES.update({
+    'menu_slider_38eac_': ('menu_slider_context_', 4, 13, 289),
+    'menu_slider_38eb9_': ('menu_slider_context_', 17, 40, 289),
+    'menu_slider_38ed8_': ('menu_slider_context_', 54, 62, 289),
+    'menu_slider_38ee4_': ('menu_slider_context_', 66, 76, 289),
+    'menu_slider_38ef2_': ('menu_slider_context_', 80, 86, 289),
+    'menu_slider_38eff_': ('menu_slider_context_', 97, 113, 289),
+    'menu_slider_38f1d_': ('menu_slider_context_', 131, 142, 289),
+    'menu_slider_38f28_': ('menu_slider_context_', 113, 115, 289),
+    'menu_slider_38f2a_': ('menu_slider_context_', 142, 144, 289),
+    'menu_slider_38f2c_': ('menu_slider_context_', 153, 155, 289),
+    'menu_slider_38f2e_': ('menu_slider_context_', 144, 146, 289),
+    'menu_slider_38f30_': ('menu_slider_context_', 148, 150, 289),
+    'menu_slider_38f32_': ('menu_slider_context_', 160, 163, 289),
+    'menu_slider_38f35_': ('menu_slider_context_', 146, 148, 289),
+    'menu_slider_38f37_': ('menu_slider_context_', 155, 160, 289),
+    'menu_slider_38f3c_': ('menu_slider_context_', 150, 153, 289),
+    'menu_slider_38f43_': ('menu_slider_context_', 167, 172, 289),
+    'menu_slider_38f51_': ('menu_slider_context_', 185, 195, 289),
+    'menu_slider_38f5e_': ('menu_slider_context_', 195, 197, 289),
+    'menu_slider_38f60_': ('menu_slider_context_', 200, 205, 289),
+    'menu_slider_38f69_': ('menu_slider_context_', 209, 211, 289),
+    'menu_slider_38f6b_': ('menu_slider_context_', 214, 239, 289),
+    'menu_slider_38f84_': ('menu_slider_context_', 242, 244, 289),
+    'menu_slider_38f86_': ('menu_slider_context_', 239, 242, 289),
+    'menu_slider_38f89_': ('menu_slider_context_', 244, 246, 289),
+    'menu_slider_38f8b_': ('menu_slider_context_', 250, 255, 289),
+    'menu_slider_38f93_': ('menu_slider_context_', 258, 266, 289),
+    'menu_slider_38f9b_': ('menu_slider_context_', 270, 275, 289),
+    'menu_slider_38fa8_': ('menu_slider_context_', 279, 289, 289),
+})
+LEAF_CONTEXT_SHA256.update({
+    'menu_slider_context_': 'b2664ace29dfa548c849328bdcf32b424f571e538fe4f1209aca58ca831ed9d9',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'menu_slider_context_': {7: ('strlen_', True, 0), 27: ('_small_text_character_widths', False, 0), 72: ('draw_menu_text_', True, 0), 93: ('_menu_row_height', False, 0), 100: ('_tilesizx', False, 4332), 117: ('_presentation_height', False, 0), 125: ('_presentation_width', False, 0), 168: ('rotatesprite_', True, 0), 188: ('_tilesizx', False, 4332), 215: ('_presentation_height', False, 0), 222: ('_presentation_width', False, 0), 271: ('rotatesprite_', True, 0), 285: ('menu_slider_continue_', True, 0)},
+})
+LEAF_CONTEXT_RECORDS.update({
+    'menu_slider_context_': {'flat_groups': [2], 'fixups': [[1, 7, 4, 9, True, [1, 2], [2, 1], 0, 'strlen_'], [1, 27, 4, 9, False, [1, 2], [2, 2], 0, '_small_text_character_widths'], [1, 72, 4, 9, True, [1, 2], [2, 3], 0, 'draw_menu_text_'], [1, 93, 4, 9, False, [1, 2], [2, 4], 0, '_menu_row_height'], [1, 100, 4, 9, False, [1, 2], [2, 5], 0, '_tilesizx'], [1, 117, 4, 9, False, [1, 2], [2, 6], 0, '_presentation_height'], [1, 125, 4, 9, False, [1, 2], [2, 7], 0, '_presentation_width'], [1, 168, 4, 9, True, [1, 2], [2, 8], 0, 'rotatesprite_'], [1, 188, 4, 9, False, [1, 2], [2, 5], 0, '_tilesizx'], [1, 215, 4, 9, False, [1, 2], [2, 6], 0, '_presentation_height'], [1, 222, 4, 9, False, [1, 2], [2, 7], 0, '_presentation_width'], [1, 271, 4, 9, True, [1, 2], [2, 8], 0, 'rotatesprite_'], [1, 285, 4, 9, True, [1, 2], [2, 9], 0, 'menu_slider_continue_']]},
+})
+
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

@@ -7254,6 +7254,38 @@ OBJECT_NAMES.update({
     'menu_center_38dd5_': 'mncenter',
 })
 
+OBJECT_NAMES.update({
+    'menu_slider_38eac_': 'mnslider',
+    'menu_slider_38eb9_': 'mnslider',
+    'menu_slider_38ed8_': 'mnslider',
+    'menu_slider_38ee4_': 'mnslider',
+    'menu_slider_38ef2_': 'mnslider',
+    'menu_slider_38eff_': 'mnslider',
+    'menu_slider_38f1d_': 'mnslider',
+    'menu_slider_38f28_': 'mnslider',
+    'menu_slider_38f2a_': 'mnslider',
+    'menu_slider_38f2c_': 'mnslider',
+    'menu_slider_38f2e_': 'mnslider',
+    'menu_slider_38f30_': 'mnslider',
+    'menu_slider_38f32_': 'mnslider',
+    'menu_slider_38f35_': 'mnslider',
+    'menu_slider_38f37_': 'mnslider',
+    'menu_slider_38f3c_': 'mnslider',
+    'menu_slider_38f43_': 'mnslider',
+    'menu_slider_38f51_': 'mnslider',
+    'menu_slider_38f5e_': 'mnslider',
+    'menu_slider_38f60_': 'mnslider',
+    'menu_slider_38f69_': 'mnslider',
+    'menu_slider_38f6b_': 'mnslider',
+    'menu_slider_38f84_': 'mnslider',
+    'menu_slider_38f86_': 'mnslider',
+    'menu_slider_38f89_': 'mnslider',
+    'menu_slider_38f8b_': 'mnslider',
+    'menu_slider_38f93_': 'mnslider',
+    'menu_slider_38f9b_': 'mnslider',
+    'menu_slider_38fa8_': 'mnslider',
+})
+
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

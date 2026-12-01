@@ -51,6 +51,9 @@ draw_menu_entries.branch_38c94 equ 0x38c94
 
 draw_menu_entries.branch_38dae equ 0x38dae
 
+draw_menu_entries.entry_case_38eac equ 0x38eac
+draw_menu_entries.branch_38f6b equ 0x38f6b
+
 section .keep_38ac0 align=1 vstart=0x38aa2
     db 0x8b, 0xc0 ; mov eax, eax using the original alignment encoding
 
@@ -275,92 +278,53 @@ section .keep_38e11 align=1 vstart=0x38e11 follows=.keep_38df9
     call draw_menu_text
     mov eax, [esp + 0x18]
     jmp near .branch_39093
-.entry_case_38eac:
-    mov eax, ebp
-    call strlen
-    mov edx, eax
+
+section .keep_38eb5 align=1 vstart=0x38eb5 follows=.keep_38e11
     mov eax, [esp + 0x18]
-    mov eax, [eax]
-    movsx esi, word [eax + 0x13]
-    imul edx, [nosplit esi*4 + frame_state_12df4]
-    mov esi, 0xa0
-    sar edx, 1
-    sub esi, edx
+
+section .keep_38ed0 align=1 vstart=0x38ed0 follows=.keep_38eb5
     mov [eax + 0xf], si
     mov eax, [esp + 0x18]
-    mov eax, [eax]
-    mov ecx, ebp
-    movsx eax, word [eax + 0x13]
+
+section .keep_38ee0 align=1 vstart=0x38ee0 follows=.keep_38ed0
     mov ebx, [esp + 0x14]
-    push eax
-    mov edx, edi
-    mov eax, esi
-    call draw_menu_text
+
+section .keep_38eee align=1 vstart=0x38eee follows=.keep_38ee0
     mov eax, [esp + 0x18]
-    mov eax, [eax]
-    movsx eax, word [eax + 0x13]
+
+section .keep_38ef8 align=1 vstart=0x38ef8 follows=.keep_38eee
     mov ecx, [nosplit eax*4 + frame_state_12e00]
-    movsx eax, word [frame_state_1f310c]
-    mov esi, 0xa0
-    sar eax, 1
-    sub esi, eax
+
+section .keep_38f0f align=1 vstart=0x38f0f follows=.keep_38ef8
     mov eax, [presentation_height]
     dec eax
     push eax
     mov eax, [presentation_width]
     dec eax
     push eax
-    push strict byte 0x0
-    push strict byte 0x0
-    push strict byte 0x12
-    mov ebx, 0x10000
-    add edi, ecx
-    push strict byte 0x0
-    mov edx, edi
-    xor ecx, ecx
-    push strict byte 0x0
-    shl edx, byte 0x10
-    mov eax, esi
-    push strict dword 0x876
-    shl eax, byte 0x10
+
+section .keep_38f3f align=1 vstart=0x38f3f follows=.keep_38f0f
     mov ebp, [esp + 0x38]
-    call rotatesprite
+
+section .keep_38f48 align=1 vstart=0x38f48 follows=.keep_38f3f
     mov ebp, [ebp + 0x0]
     cmp dword [ebp + 0xb], 0x0
     jz short .branch_38f6b
-    movsx edx, word [frame_state_1f310c]
-    sub edx, 0x8
+
+section .keep_38f5b align=1 vstart=0x38f5b follows=.keep_38f48
     mov ebx, [ebp + 0xb]
-    mov eax, edx
-    sar edx, byte 0x1f
-    idiv ebx
+
+section .keep_38f65 align=1 vstart=0x38f65 follows=.keep_38f5b
     imul eax, [ebp + 0x7]
-    add esi, eax
-.branch_38f6b:
-    mov eax, [presentation_height]
-    dec eax
-    push eax
-    mov eax, [presentation_width]
-    dec eax
-    push eax
-    push strict byte 0x0
-    push strict byte 0x0
-    push strict byte 0x12
-    mov ebx, 0x10000
-    push strict byte 0x0
-    lea edx, [edi + 0x1]
-    xor ecx, ecx
-    push strict byte 0x0
-    shl edx, byte 0x10
+
+section .keep_38f90 align=1 vstart=0x38f90 follows=.keep_38f65
     lea eax, [esi + 0x3]
-    push strict dword 0x877
-    shl eax, byte 0x10
-    call rotatesprite
+
+section .keep_38fa0 align=1 vstart=0x38fa0 follows=.keep_38f90
     mov eax, [esp + 0x1c]
     mov esi, [esp + 0x30]
-    shl eax, byte 0x2
-    add eax, esi
-    jmp near .branch_39093
+
+section .keep_38fb2 align=1 vstart=0x38fb2 follows=.keep_38fa0
 .entry_case_38fb2:
     mov eax, ebp
     mov edx, [esp + 0x18]
