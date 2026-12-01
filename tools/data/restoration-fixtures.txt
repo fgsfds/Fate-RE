@@ -31,7 +31,7 @@ check_preparemirror {exe} {build}/prepmir.obj | prepmir
 check_complete_mirror {exe} {build}/cmpmir.obj | cmpmir
 check_transmaskwallscan {exe} {build}/transwal.obj | transwal
 check_load_art {exe} {build}/loadart.obj | loadart
-check_pushmove {exe} {build}/pushmove.obj --setup-object {build}/pusetup.obj | pushmove pusetup
+check_pushmove {exe} {build}/pushmove.obj --setup-object {build}/pusetup.obj --frame-object {build}/puframe.obj | pushmove pusetup puframe
 check_spawn_search {exe} | spsearch
 check_spawn_environment {exe} | spenv
 check_environment_copy {exe} {build}/envcopy.obj | envcopy
@@ -355,3 +355,4 @@ check_save_slot_preview --exe {exe} | svprev
 check_sprite_path_target --exe {exe} | pathtarg
 check_sprite_path_motion --exe {exe} | pathmove
 check_menu_entries --exe {exe} | entdraw menurwy mnplain mnstep mncenter mnslider mnspace mntoggle mnright mnrowadv mnhgtsum mntgrght mnhgtadd mnframe
+check_pushmove_frame {exe} {build}/puframe.obj | puframe

@@ -126,6 +126,20 @@ those expectations. Volatile OMF comments, including timestamps, are not compare
   Empty getters do not make borrowed register state a compiler-live C value;
   verify the complete caller, including state carried across the replaced block.
 
+### Caller-cleaned frame fields
+
+A caller-cleaned, by-value record begins at entry ESP+4 under Watcom 10.5
+`/4r /s /or /bt=dos`. A real record of live frame fields can therefore generate
+exact stack loads and stores without an ESP getter or authored instructions.
+In [pushmove_frame](../src/engine/pushmove_frame.c), register-only ABI declarations
+select the scalar input/result and volatile parameter fields retain stores.
+The queue-index union reads its signed low word while preserving the full slot.
+Only the field instruction is placed in the owner's existing frame; the private
+RET stays unlinked. Guard the complete private context and fixups, and test both
+normal CALL/RET and each placed operation with distinct registers, flags, frame
+guards and signed low words with nonzero upper bits. This does not qualify a
+whole-routine C frame or permit inserting a call at the original site.
+
 ### Literal-template and marker guards
 
 For an unlinked initialized-array prefix in CODE, pin its payload digest,

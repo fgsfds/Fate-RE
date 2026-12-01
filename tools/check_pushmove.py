@@ -161,7 +161,7 @@ def expected_queue(name):
     return (0,)
 
 
-def check(executable, obj, setup_object=None):
+def check(executable, obj, setup_object=None, frame_object=None):
     original = image(executable)
     # Retained private context; production ownership is split into guarded slices.
     raw, size = ENTRY + 0x25600, 999
@@ -189,6 +189,21 @@ def check(executable, obj, setup_object=None):
                 pack_into('<I',loaded,site,DS+target)
             mixed[address-ENTRY:address-ENTRY+len(part)]=loaded
         assert bytes(mixed)==restored, 'setup/body placement differs'
+        restored=bytes(mixed)
+    if frame_object is not None:
+        from verify_c_leaf import LEAVES
+        mixed=bytearray(restored)
+        for symbol,(raw_offset,length) in LEAVES.items():
+            if not symbol.startswith('pushmove_frame_'):continue
+            address=raw_offset-0x25600
+            code_bindings={}
+            part,refs=bind_leaf_details(frame_object,symbol,DATA_OFFSETS,address=address,
+                                       functions=FUNCTION_ADDRESSES,code_bindings=code_bindings)
+            assert len(part)==length and not refs and not code_bindings
+            verify_leaf_relocations(part,refs,read_le_fixups(executable)['pointers'],address,
+                                    code_bindings=code_bindings)
+            mixed[address-ENTRY:address-ENTRY+length]=part
+        assert bytes(mixed)==restored, 'frame/body placement differs'
         restored=bytes(mixed)
     for label, source in (('original', original[ENTRY:ENTRY + size]), ('restored', restored)):
         for name, *case in CASES:
@@ -230,8 +245,10 @@ if __name__ == '__main__':
     parser.add_argument('executable', type=Path, help='Pinned or byte-identical FATE.EXE')
     parser.add_argument('object', type=Path, help='Watcom object containing pushmove_')
     parser.add_argument('--setup-object', type=Path, help='Guarded setup context for the mixed production path')
+    parser.add_argument('--frame-object', type=Path, help='Caller-cleaned C frame contexts')
     args = parser.parse_args()
     size, relocations, cases = check(args.executable.read_bytes(), args.object.read_bytes(),
-                                     args.setup_object.read_bytes() if args.setup_object else None)
+                                     args.setup_object.read_bytes() if args.setup_object else None,
+                                     args.frame_object.read_bytes() if args.frame_object else None)
     print(f'PASS: {size} bytes, {relocations} LE relocations, {cases} original and {cases} restored wall-push/queue cases, six portal-vector cases per scope and two mutations')
     print('Setup context: verified mixed path' if args.setup_object else 'Setup context: not supplied; retained-context diagnostic only')

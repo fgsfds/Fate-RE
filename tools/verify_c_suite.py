@@ -6950,6 +6950,9 @@ def verify_compiler_groups(exe, directory, names=None):
                                ('recvsend', 18, 'receive_ready_send_')):
         if selected(name):
             verify_group_layout((directory/(name+'.obj')).read_bytes(), size, [(public, 0)])
+    if selected('puframe'):
+        verify_group_layout((directory/'puframe.obj').read_bytes(), 61,
+                            [('stack_read_dx_', 0), ('stack_read_dy_', 5), ('stack_store_neighbor_', 10), ('stack_read_pass_', 15), ('stack_store_pass_cx_', 20), ('stack_store_pass_bx_', 25), ('stack_read_queue_index_', 30), ('stack_store_queue_index_', 36), ('stack_store_dx_', 41), ('stack_store_dy_', 46), ('stack_read_dy_bx_', 51), ('stack_read_dx_dx_', 56)])
     if selected('pushmove'):
         verify_group_layout((directory/'pushmove.obj').read_bytes(), 999, [('pushmove_', 0)])
     for name, size, public in (('sectpuz', 933, 'update_level_sector_puzzle_'),
@@ -7407,12 +7410,6 @@ OBJECT_NAMES.update({
 })
 
 OBJECT_NAMES.update({
-    'pushmove_body_12_': 'pushmove',
-    'pushmove_body_34_': 'pushmove',
-    'pushmove_body_59_': 'pushmove',
-    'pushmove_body_79_': 'pushmove',
-    'pushmove_body_ab_': 'pushmove',
-    'pushmove_body_c0_': 'pushmove',
     'pushmove_setup_0_': 'pusetup',
     'pushmove_setup_22_': 'pusetup',
     'pushmove_setup_44_': 'pusetup',
@@ -7421,6 +7418,50 @@ OBJECT_NAMES.update({
     'pushmove_setup_b0_': 'pusetup',
 })
 
+
+
+OBJECT_NAMES.update({
+    'pushmove_frame_166_': 'puframe',
+    'pushmove_frame_15b_': 'puframe',
+    'pushmove_frame_17c_': 'puframe',
+    'pushmove_frame_138_': 'puframe',
+    'pushmove_frame_3cd_': 'puframe',
+    'pushmove_frame_3c_': 'puframe',
+    'pushmove_frame_32e_': 'puframe',
+    'pushmove_frame_59_': 'puframe',
+    'pushmove_frame_1c7_': 'puframe',
+    'pushmove_frame_22c_': 'puframe',
+    'pushmove_frame_40_': 'puframe',
+    'pushmove_frame_14a_': 'puframe',
+    'pushmove_frame_1b8_': 'puframe',
+    'pushmove_frame_153_': 'puframe',
+    'pushmove_frame_1e3_': 'puframe',
+    'pushmove_frame_231_': 'puframe',
+    'pushmove_frame_246_': 'puframe',
+    'pushmove_frame_1d2_': 'puframe',
+    'pushmove_frame_1e7_': 'puframe',
+    'pushmove_frame_235_': 'puframe',
+    'pushmove_frame_24a_': 'puframe',
+    'pushmove_body_12_': 'pushmove',
+    'pushmove_body_34_': 'pushmove',
+    'pushmove_body_79_': 'pushmove',
+    'pushmove_body_ab_': 'pushmove',
+    'pushmove_body_c0_': 'pushmove',
+    'pushmove_body_13c_': 'pushmove',
+    'pushmove_body_14e_': 'pushmove',
+    'pushmove_body_157_': 'pushmove',
+    'pushmove_body_15f_': 'pushmove',
+    'pushmove_body_16a_': 'pushmove',
+    'pushmove_body_180_': 'pushmove',
+    'pushmove_body_1bc_': 'pushmove',
+    'pushmove_body_1cc_': 'pushmove',
+    'pushmove_body_1d6_': 'pushmove',
+    'pushmove_body_1eb_': 'pushmove',
+    'pushmove_body_239_': 'pushmove',
+    'pushmove_body_24e_': 'pushmove',
+    'pushmove_body_332_': 'pushmove',
+    'pushmove_body_3d1_': 'pushmove',
+})
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
