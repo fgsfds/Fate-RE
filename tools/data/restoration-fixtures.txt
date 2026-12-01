@@ -350,3 +350,4 @@ check_inventory_panel_scroll --exe {exe} | invscrl
 check_inventory_panel_grid --exe {exe} | invgrid invdraw
 check_inventory_panel_render --exe {exe} | invdraw
 check_inventory_panel_drop --exe {exe} | invdrop
+check_inventory_panel_pickup --exe {exe} | invpick invdrop invdraw

@@ -65,12 +65,21 @@ selected_item equ 0x770c8
 .draw_held_item equ 0x11cd0
 .draw_cursor equ 0x11e16
 
-section .text align=1 vstart=0x11628
-draw_inventory_panel:
 .drop_replacement equ 0x11db0
 .restore_original_item equ 0x11dc9
 .clear_held_item equ 0x11e05
 .clear_button_latch equ 0x11e0d
+
+section .text align=1 vstart=0x11628
+draw_inventory_panel:
+.check_held_item equ 0x11b6e
+.find_pickup_group equ 0x11be0
+.start_pickup_group equ 0x11bf9
+.check_pickup_item equ 0x11c06
+.find_replacement_item equ 0x11c3d
+.advance_pickup_item equ 0x11ca7
+.check_pickup_item_index equ 0x11cab
+.check_pickup_group equ 0x11cbd
     push ebx
     push ecx
     push edx
@@ -190,113 +199,63 @@ section .keep_11a67 align=1 vstart=0x11a67 follows=.keep_11a60
 section .keep_11ab8 align=1 vstart=0x11ab8 follows=.keep_11a67
     je short .advance_grid_column
 
-section .keep_11b38 align=1 vstart=0x11b38 follows=.keep_11ab8
-    mov ax, word [mouse_buttons]
-    xor ah, ah
-    and al, 1
-    cwde
+section .keep_11b43 align=1 vstart=0x11b43 follows=.keep_11ab8
     test eax, eax
     je near .release_button
     cmp word [button_latch], 0
     jne short .check_held_item
-    mov eax, 0xb
-    xor ecx, ecx
-    xor ebx, ebx
-    xor edx, edx
-    call play_sound
-    mov word [button_latch], 1
-.check_held_item:
-    mov si, word [held_item]
+
+section .keep_11b75 align=1 vstart=0x11b75 follows=.keep_11b43
     test si, si
     jne near .draw_held_item
-    mov eax, dword [esp + 0x18]
-    mov word [original_row], ax
-    mov eax, dword [esp + 0x30]
-    movsx edx, word [esp + 0x18]
-    mov word [original_column], ax
-    mov eax, edx
-    shl eax, 2
-    movsx ecx, word [esp + 0x30]
-    sub eax, edx
-    add ecx, ecx
-    shl eax, 2
-    add ecx, eax
-    mov ax, word [ecx + inventory_grid]
-    mov word [original_item], ax
-    xor eax, eax
-    mov al, byte [active_player]
-    cmp byte [eax + player_item_mode], 0
+
+section .keep_11bc5 align=1 vstart=0x11bc5 follows=.keep_11b75
     jne short .find_pickup_group
-    mov ax, word [ecx + inventory_grid]
-    mov word [held_item], ax
-    mov word [ecx + inventory_grid], si
+
+section .keep_11bdb align=1 vstart=0x11bdb follows=.keep_11bc5
     jmp near .draw_cursor
-.find_pickup_group:
-    mov cx, word [ecx + inventory_grid]
+
+section .keep_11be7 align=1 vstart=0x11be7 follows=.keep_11bdb
     test cx, cx
     je near .draw_cursor
-    mov dword [esp + 0x10], esi
+
+section .keep_11bf4 align=1 vstart=0x11bf4 follows=.keep_11be7
     jmp near .check_pickup_group
-.start_pickup_group:
-    mov dword [esp + 0x2c], 1
+
+section .keep_11c01 align=1 vstart=0x11c01 follows=.keep_11bf4
     jmp near .check_pickup_item_index
-.check_pickup_item:
-    movsx edx, word [esp + 0x10]
-    mov ebx, eax
-    shl edx, 4
-    cmp cx, word [edx + ebx*2 + item_groups]
+
+section .keep_11c18 align=1 vstart=0x11c18 follows=.keep_11c01
     jne near .advance_pickup_item
-    mov esi, dword [esp + 0x2c]
+
+section .keep_11c22 align=1 vstart=0x11c22 follows=.keep_11c18
     cmp eax, 1
     je near .draw_cursor
     cmp eax, 2
     je near .draw_cursor
     cmp eax, 4
     je near .draw_cursor
-.find_replacement_item:
-    mov eax, dword [esp + 0x2c]
-    movsx ecx, word [esp + 0x10]
-    dec eax
-    shl ecx, 4
-    movsx edx, ax
-    mov dword [esp + 0x2c], eax
-    mov eax, edx
-    mov bx, word [ecx + eax*2 + item_groups]
-    test bx, bx
+
+section .keep_11c5e align=1 vstart=0x11c5e follows=.keep_11c22
     je short .find_replacement_item
-    movsx eax, si
-    or edx, eax
+
+section .keep_11c65 align=1 vstart=0x11c65 follows=.keep_11c5e
     cmp edx, eax
     jne short .find_replacement_item
-    movsx edx, word [esp + 0x18]
-    mov eax, edx
-    shl eax, 2
-    sub eax, edx
-    mov edx, eax
-    movsx eax, word [esp + 0x30]
-    shl edx, 2
-    mov word [edx + eax*2 + inventory_grid], bx
-    mov edx, dword [esp + 0x2c]
-    xor edx, esi
-    movsx eax, dx
-    mov ax, word [ecx + eax*2 + item_groups]
-    mov dword [esp + 0x2c], edx
-    mov word [held_item], ax
+
+section .keep_11ca2 align=1 vstart=0x11ca2 follows=.keep_11c65
     jmp near .draw_cursor
-.advance_pickup_item:
-    inc dword [esp + 0x2c]
-.check_pickup_item_index:
-    movsx eax, word [esp + 0x2c]
+
+section .keep_11cb0 align=1 vstart=0x11cb0 follows=.keep_11ca2
     cmp eax, 7
     jle near .check_pickup_item
-    inc dword [esp + 0x10]
-.check_pickup_group:
-    movsx eax, word [esp + 0x10]
+
+section .keep_11cc2 align=1 vstart=0x11cc2 follows=.keep_11cb0
     cmp eax, 5
     jle near .start_pickup_group
     jmp near .draw_cursor
 
-section .keep_11d12 align=1 vstart=0x11d12 follows=.keep_11b38
+section .keep_11d12 align=1 vstart=0x11d12 follows=.keep_11cc2
 .release_button:
     cmp word [held_item], 0
     je near .clear_button_latch
