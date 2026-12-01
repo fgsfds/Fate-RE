@@ -308,16 +308,8 @@ section .keep_38f3f align=1 vstart=0x38f3f follows=.keep_38f0f
 
 section .keep_38f48 align=1 vstart=0x38f48 follows=.keep_38f3f
     mov ebp, [ebp + 0x0]
-    cmp dword [ebp + 0xb], 0x0
-    jz short .branch_38f6b
 
-section .keep_38f5b align=1 vstart=0x38f5b follows=.keep_38f48
-    mov ebx, [ebp + 0xb]
-
-section .keep_38f65 align=1 vstart=0x38f65 follows=.keep_38f5b
-    imul eax, [ebp + 0x7]
-
-section .keep_38f90 align=1 vstart=0x38f90 follows=.keep_38f65
+section .keep_38f90 align=1 vstart=0x38f90 follows=.keep_38f48
     lea eax, [esi + 0x3]
 
 section .keep_38fa0 align=1 vstart=0x38fa0 follows=.keep_38f90
@@ -343,53 +335,53 @@ section .keep_38fb2 align=1 vstart=0x38fb2 follows=.keep_38fa0
     jmp near .branch_38e8d
 .entry_case_38fec:
     mov dword [esp + 0xc], 0x80
-    movsx edx, word [eax + 0x13]
-    mov esi, [nosplit edx*4 + frame_state_12df4]
-    add esi, 0x20
-    mov [eax + 0xf], si
+
+section .keep_39006 align=1 vstart=0x39006 follows=.keep_38fb2
     mov eax, [esp + 0x18]
-    mov eax, [eax]
+
+section .keep_3900c align=1 vstart=0x3900c follows=.keep_39006
     mov ebx, [esp + 0x14]
-    movsx eax, word [eax + 0x13]
-    mov ecx, ebp
-    push eax
-    mov edx, edi
-    mov eax, esi
-    call draw_menu_text
+
+section .keep_39020 align=1 vstart=0x39020 follows=.keep_3900c
     mov eax, [esp + 0x18]
-    mov eax, [eax]
+
+section .keep_39026 align=1 vstart=0x39026 follows=.keep_39020
     cmp dword [eax + 0x7], 0x0
-    jz short .branch_39033
+
+section .keep_3902c align=1 vstart=0x3902c follows=.keep_39026
     mov ebp, frame_state_cef
-    jmp short .branch_39038
+
+section .keep_39033 align=1 vstart=0x39033 follows=.keep_3902c
 .branch_39033:
     mov ebp, frame_state_cf3
 .branch_39038:
     mov eax, [esp + 0x1c]
     mov edx, [esp + 0x30]
-    shl eax, byte 0x2
-    add edx, eax
-    mov eax, [edx]
+
+section .keep_39047 align=1 vstart=0x39047 follows=.keep_39033
     mov [esp + 0x8], edx
-    movsx edx, word [eax + 0x13]
+
+section .keep_3904f align=1 vstart=0x3904f follows=.keep_39047
     mov eax, ebp
-    call strlen
+
+section .keep_39056 align=1 vstart=0x39056 follows=.keep_3904f
     mov edx, [nosplit edx*4 + frame_state_12df4]
-    imul edx, eax
+
+section .keep_39060 align=1 vstart=0x39060 follows=.keep_39056
     mov esi, [esp + 0xc]
     mov eax, [esp + 0x8]
-    add esi, strict dword 0xa0
+
+section .keep_3906e align=1 vstart=0x3906e follows=.keep_39060
     mov eax, [eax]
     mov ebx, [esp + 0x14]
-    sub esi, edx
-    movsx eax, word [eax + 0x13]
+
+section .keep_3907a align=1 vstart=0x3907a follows=.keep_3906e
     mov edx, edi
-    mov ecx, [nosplit eax*4 + frame_state_12df4]
-    push eax
-    sub esi, ecx
+
+section .keep_39086 align=1 vstart=0x39086 follows=.keep_3907a
     mov ecx, ebp
-    mov eax, esi
-    call draw_menu_text
+
+section .keep_3908f align=1 vstart=0x3908f follows=.keep_39086
     mov eax, [esp + 0x8]
 .branch_39093:
     mov eax, [eax]

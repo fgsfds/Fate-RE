@@ -818,3 +818,5 @@ fate/menu_plain_row mnplain
 fate/menu_plain_row_step mnstep
 fate/menu_center_row mncenter
 fate/menu_slider_row mnslider
+fate/menu_slider_spacing mnspace
+fate/menu_toggle_row mntoggle

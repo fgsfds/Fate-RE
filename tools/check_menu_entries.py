@@ -1,9 +1,10 @@
 """Check menu rendering with text, sprite drawing and strlen stubs."""
 import argparse
+from itertools import product
 from pathlib import Path
 from struct import pack, unpack, pack_into
 from differential import Machine, Contract, Region, REGISTERS
-from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_MEM_WRITE
+from unicorn import UcError, Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_MEM_WRITE
 from unicorn.x86_const import UC_X86_REG_EIP
 from le_fixups import read_le_fixups, pointer_range
 
@@ -259,12 +260,55 @@ def check_row_layout(code):
         cpu.hook_del(hook)
     return checks
 
+def check_slider_spacing(code):
+    """Check signed division and wrapped offsets without calls or frame writes."""
+    cpu=Uc(UC_ARCH_X86,UC_MODE_32)
+    cpu.mem_map(0,0x400000)
+    cpu.mem_write(TABLE,code)
+    entry=HEAP+0x100
+    sentinels=dict(eax=0x12345678,ebx=0x23456789,ecx=0x3456789a,
+                   edx=0x456789ab,esi=0,edi=0x56789abc,ebp=entry,
+                   esp=STACK,eflags=0x202)
+    def forbidden_write(*_args):
+        raise AssertionError('slider spacing wrote memory')
+    hook=cpu.hook_add(UC_HOOK_MEM_WRITE,forbidden_write)
+    checks=0
+    try:
+        for width,limit,x,value in product(
+                (-32768,-32767,-8,0,1,8,9,32767),
+                (0,1,-1,2,-2,37,-37,0x7fffffff,-0x80000000),
+                (-0x80000000,-31,0,0x7fffffff),
+                (-0x80000000,-1001,0,1,0x7fffffff)):
+            cpu.mem_write(DS+0x1f310c,pack('<h',width))
+            cpu.mem_write(entry+7,pack('<ii',value,limit))
+            expected={k:v for k,v in sentinels.items() if k!='eflags'}
+            expected['esi']=u32(x)
+            if limit:
+                numerator=width-8
+                quotient=abs(numerator)//abs(limit)
+                if (numerator<0)!=(limit<0):
+                    quotient=-quotient
+                remainder=numerator-quotient*limit
+                delta=u32(quotient*value)
+                expected.update(eax=delta,ebx=u32(limit),edx=u32(remainder),esi=u32(x+delta))
+            for register,number in dict(sentinels,esi=u32(x)).items():
+                cpu.reg_write(REGISTERS[register],number)
+            cpu.emu_start(0x38f4b,0x38f6b,count=20)
+            assert cpu.reg_read(UC_X86_REG_EIP)==0x38f6b
+            actual={k:cpu.reg_read(REGISTERS[k]) for k in expected}
+            assert actual==expected,(width,limit,x,value,actual,expected)
+            checks+=1
+    finally:
+        cpu.hook_del(hook)
+    return checks
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--exe',type=Path,required=True)
     args=parser.parse_args()
     code=linked_body(args.exe.read_bytes())
     arithmetic_checks=check_row_layout(code)
+    spacing_checks=check_slider_spacing(code)
     for case in cases():
         exercise(code,case)
     named={case['name']:case for case in cases()}
@@ -291,7 +335,20 @@ def main():
         except AssertionError:
             continue
         raise AssertionError(f'row arithmetic mutation survived at {address:#x}')
-    print(f'PASS: {len(cases())} menu cases, {arithmetic_checks} row-layout checks and six mutations; renderer/text/strlen stubbed')
+    for address,before,after in (
+        (0x38f4f,b'\x74',b'\x75'),  # reverse the zero-limit guard
+        (0x38f64,b'\xfb',b'\xf3'),  # signed IDIV becomes unsigned DIV
+    ):
+        offset=address-TABLE
+        assert code[offset:offset+1]==before,hex(address)
+        mutated=bytearray(code)
+        mutated[offset:offset+1]=after
+        try:
+            check_slider_spacing(bytes(mutated))
+        except (AssertionError,UcError):
+            continue
+        raise AssertionError(f'slider spacing mutation survived at {address:#x}')
+    print(f'PASS: {len(cases())} menu cases, {arithmetic_checks} row-layout checks, {spacing_checks} slider-spacing checks and eight mutations; renderer/text/strlen stubbed')
 
 if __name__=='__main__':
     main()

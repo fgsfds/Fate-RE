@@ -983,7 +983,7 @@ of 24; at `0x38b2f` it loads the row pointer from ESP+0x24 instead of +0x30.
 Keep both operations in assembly. The six-word struct trial reserves 36 bytes,
 adds spills and moves the row array to EBP; do not repeat it.
 
-Preserve the heading/title, row-origin and plain/slider selections: 652 accepted
+Preserve the heading/title, row-origin and row-rendering selections: 755 accepted
 bytes. The row-origin helper retains 14 original branch/move bytes; forcing
 its return through EAX loses existing shared arithmetic coverage.
 
@@ -996,14 +996,19 @@ Keep that instruction until its encoding and live frame both qualify.
 Evidence: `work/menu-center-next/centeax.proof.json`,
 `work/menu-row-text-build/validation.json`.
 
-The slider case has 190 of 262 bytes restored. Its private compiler context
-pushes EBP and reserves four bytes; its unlinked exit reaches `0x39093`
-at ESP-8. The 72 retained bytes include frame reloads, height lookup, and
-entry/limit register lifetimes. Next isolate post-track spacing using a
-truthful read-only EBP entry getter; this should preserve the original
-memory limit test and EBP-relative value access. Writable EBP auxiliaries
-remain unsupported. Evidence: `work/menu-slider-next/sldframe.proof.json`
-and `work/menu-slider-build/validation.json`.
+The slider case has 203 of 262 bytes restored. Its remaining 59 bytes include
+frame reloads, the packed x spill, indexed height lookup and clip-bound
+register allocation. The private full context still saves EBP and reserves
+four bytes; its frame and exit remain unlinked.
+
+The toggle case has 90 of 167 bytes restored. Its private 52-byte formal
+contains an extra word and the compiler saves EBP; keep its frame accesses
+excluded. Next isolate the post-selection path with the actual EBP caption
+and a 48-byte formal, preserving callback-sensitive font/width reloads.
+Evidence: `work/menu-toggle-next/togframe.proof.json` and
+`work/menu-toggle-build/validation.json`. The 58-byte right-aligned case
+`[0x38fb2,0x38fec)` is the next independent target. Writable EBP auxiliaries
+remain unsupported.
 
 The shared row-origin entry at `0x38c74` requires EAX=2h or 3h,
 EDX=200 and EDI=h>>2; the retained move at `0x38c7a` commits the result.

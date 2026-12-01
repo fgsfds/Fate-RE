@@ -31481,10 +31481,6 @@ LEAVES.update({
     'menu_slider_38f37_': (386359, 5),
     'menu_slider_38f3c_': (386364, 3),
     'menu_slider_38f43_': (386371, 5),
-    'menu_slider_38f51_': (386385, 10),
-    'menu_slider_38f5e_': (386398, 2),
-    'menu_slider_38f60_': (386400, 5),
-    'menu_slider_38f69_': (386409, 2),
     'menu_slider_38f6b_': (386411, 25),
     'menu_slider_38f84_': (386436, 2),
     'menu_slider_38f86_': (386438, 3),
@@ -31512,10 +31508,6 @@ LEAF_CODE_SLICES.update({
     'menu_slider_38f37_': ('menu_slider_context_', 155, 160, 289),
     'menu_slider_38f3c_': ('menu_slider_context_', 150, 153, 289),
     'menu_slider_38f43_': ('menu_slider_context_', 167, 172, 289),
-    'menu_slider_38f51_': ('menu_slider_context_', 185, 195, 289),
-    'menu_slider_38f5e_': ('menu_slider_context_', 195, 197, 289),
-    'menu_slider_38f60_': ('menu_slider_context_', 200, 205, 289),
-    'menu_slider_38f69_': ('menu_slider_context_', 209, 211, 289),
     'menu_slider_38f6b_': ('menu_slider_context_', 214, 239, 289),
     'menu_slider_38f84_': ('menu_slider_context_', 242, 244, 289),
     'menu_slider_38f86_': ('menu_slider_context_', 239, 242, 289),
@@ -31533,6 +31525,87 @@ LEAF_CONTEXT_FIXUPS.update({
 })
 LEAF_CONTEXT_RECORDS.update({
     'menu_slider_context_': {'flat_groups': [2], 'fixups': [[1, 7, 4, 9, True, [1, 2], [2, 1], 0, 'strlen_'], [1, 27, 4, 9, False, [1, 2], [2, 2], 0, '_small_text_character_widths'], [1, 72, 4, 9, True, [1, 2], [2, 3], 0, 'draw_menu_text_'], [1, 93, 4, 9, False, [1, 2], [2, 4], 0, '_menu_row_height'], [1, 100, 4, 9, False, [1, 2], [2, 5], 0, '_tilesizx'], [1, 117, 4, 9, False, [1, 2], [2, 6], 0, '_presentation_height'], [1, 125, 4, 9, False, [1, 2], [2, 7], 0, '_presentation_width'], [1, 168, 4, 9, True, [1, 2], [2, 8], 0, 'rotatesprite_'], [1, 188, 4, 9, False, [1, 2], [2, 5], 0, '_tilesizx'], [1, 215, 4, 9, False, [1, 2], [2, 6], 0, '_presentation_height'], [1, 222, 4, 9, False, [1, 2], [2, 7], 0, '_presentation_width'], [1, 271, 4, 9, True, [1, 2], [2, 8], 0, 'rotatesprite_'], [1, 285, 4, 9, True, [1, 2], [2, 9], 0, 'menu_slider_continue_']]},
+})
+
+LEAVES.update({
+    'menu_spacing_38f4b_': (386379, 16),
+    'menu_spacing_38f5b_': (386395, 3),
+    'menu_spacing_38f5e_': (386398, 2),
+    'menu_spacing_38f60_': (386400, 11),
+})
+LEAF_CODE_SLICES.update({
+    'menu_spacing_38f4b_': ('slider_spacing_', 0, 16, 33),
+    'menu_spacing_38f5b_': ('slider_spacing_', 18, 21, 33),
+    'menu_spacing_38f5e_': ('slider_spacing_', 16, 18, 33),
+    'menu_spacing_38f60_': ('slider_spacing_', 21, 32, 33),
+})
+LEAF_CONTEXT_SHA256.update({
+    'slider_spacing_': 'f82b56f8114604ea9ca6645443ce6adae7440289167272064096a664f02b64c5',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'slider_spacing_': {9: ('_tilesizx', False, 4332)},
+})
+LEAF_CONTEXT_RECORDS.update({
+    'slider_spacing_': {'flat_groups': [2], 'fixups': [[1, 9, 4, 9, False, [1, 2], [2, 1], 0, '_tilesizx']]},
+})
+
+DATA_OFFSETS.update({
+    '_small_text_character_widths': 77300,
+    '_menu_on_caption': 3311,
+    '_menu_off_caption': 3315,
+    '_menu_row_height': 77312,
+})
+FUNCTION_ADDRESSES.update({
+    'draw_menu_text_': 231123,
+    'strlen_': 394113,
+    'menu_toggle_continue_': 233632,
+})
+LEAVES.update({
+    'menu_toggle_38ff4_': (386548, 18),
+    'menu_toggle_3900a_': (386570, 2),
+    'menu_toggle_39010_': (386576, 16),
+    'menu_toggle_39024_': (386596, 2),
+    'menu_toggle_3902a_': (386602, 2),
+    'menu_toggle_39031_': (386609, 2),
+    'menu_toggle_39040_': (386624, 7),
+    'menu_toggle_3904b_': (386635, 4),
+    'menu_toggle_39051_': (386641, 5),
+    'menu_toggle_3905d_': (386653, 3),
+    'menu_toggle_39068_': (386664, 6),
+    'menu_toggle_39074_': (386676, 2),
+    'menu_toggle_39076_': (386678, 4),
+    'menu_toggle_3907c_': (386684, 7),
+    'menu_toggle_39083_': (386691, 1),
+    'menu_toggle_39084_': (386692, 2),
+    'menu_toggle_39088_': (386696, 7),
+})
+LEAF_CODE_SLICES.update({
+    'menu_toggle_38ff4_': ('menu_toggle_context_', 10, 28, 192),
+    'menu_toggle_3900a_': ('menu_toggle_context_', 32, 34, 192),
+    'menu_toggle_39010_': ('menu_toggle_context_', 38, 54, 192),
+    'menu_toggle_39024_': ('menu_toggle_context_', 58, 60, 192),
+    'menu_toggle_3902a_': ('menu_toggle_context_', 67, 69, 192),
+    'menu_toggle_39031_': ('menu_toggle_context_', 74, 76, 192),
+    'menu_toggle_39040_': ('menu_toggle_context_', 89, 96, 192),
+    'menu_toggle_3904b_': ('menu_toggle_context_', 102, 106, 192),
+    'menu_toggle_39051_': ('menu_toggle_context_', 113, 118, 192),
+    'menu_toggle_3905d_': ('menu_toggle_context_', 124, 127, 192),
+    'menu_toggle_39068_': ('menu_toggle_context_', 137, 143, 192),
+    'menu_toggle_39074_': ('menu_toggle_context_', 150, 152, 192),
+    'menu_toggle_39076_': ('menu_toggle_context_', 133, 137, 192),
+    'menu_toggle_3907c_': ('menu_toggle_context_', 143, 150, 192),
+    'menu_toggle_39083_': ('menu_toggle_context_', 156, 157, 192),
+    'menu_toggle_39084_': ('menu_toggle_context_', 152, 154, 192),
+    'menu_toggle_39088_': ('menu_toggle_context_', 165, 172, 192),
+})
+LEAF_CONTEXT_SHA256.update({
+    'menu_toggle_context_': '356fa2ff31a28b1d3342f15787085e007e966c76a4687518fa8351685878be07',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'menu_toggle_context_': {17: ('_small_text_character_widths', False, 0), 50: ('draw_menu_text_', True, 0), 70: ('_menu_on_caption', False, 0), 77: ('_menu_off_caption', False, 0), 114: ('strlen_', True, 0), 120: ('_small_text_character_widths', False, 0), 146: ('_small_text_character_widths', False, 0), 168: ('draw_menu_text_', True, 0), 181: ('_menu_row_height', False, 0), 188: ('menu_toggle_continue_', True, 0)},
+})
+LEAF_CONTEXT_RECORDS.update({
+    'menu_toggle_context_': {'flat_groups': [2], 'fixups': [[1, 17, 4, 9, False, [1, 2], [2, 1], 0, '_small_text_character_widths'], [1, 50, 4, 9, True, [1, 2], [2, 2], 0, 'draw_menu_text_'], [1, 70, 4, 9, False, [1, 2], [2, 3], 0, '_menu_on_caption'], [1, 77, 4, 9, False, [1, 2], [2, 4], 0, '_menu_off_caption'], [1, 114, 4, 9, True, [1, 2], [2, 5], 0, 'strlen_'], [1, 120, 4, 9, False, [1, 2], [2, 1], 0, '_small_text_character_widths'], [1, 146, 4, 9, False, [1, 2], [2, 1], 0, '_small_text_character_widths'], [1, 168, 4, 9, True, [1, 2], [2, 2], 0, 'draw_menu_text_'], [1, 181, 4, 9, False, [1, 2], [2, 6], 0, '_menu_row_height'], [1, 188, 4, 9, True, [1, 2], [2, 7], 0, 'menu_toggle_continue_']]},
 })
 
 

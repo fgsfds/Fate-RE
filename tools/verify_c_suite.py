@@ -7272,10 +7272,6 @@ OBJECT_NAMES.update({
     'menu_slider_38f37_': 'mnslider',
     'menu_slider_38f3c_': 'mnslider',
     'menu_slider_38f43_': 'mnslider',
-    'menu_slider_38f51_': 'mnslider',
-    'menu_slider_38f5e_': 'mnslider',
-    'menu_slider_38f60_': 'mnslider',
-    'menu_slider_38f69_': 'mnslider',
     'menu_slider_38f6b_': 'mnslider',
     'menu_slider_38f84_': 'mnslider',
     'menu_slider_38f86_': 'mnslider',
@@ -7284,6 +7280,33 @@ OBJECT_NAMES.update({
     'menu_slider_38f93_': 'mnslider',
     'menu_slider_38f9b_': 'mnslider',
     'menu_slider_38fa8_': 'mnslider',
+})
+
+OBJECT_NAMES.update({
+    'menu_spacing_38f4b_': 'mnspace',
+    'menu_spacing_38f5b_': 'mnspace',
+    'menu_spacing_38f5e_': 'mnspace',
+    'menu_spacing_38f60_': 'mnspace',
+})
+
+OBJECT_NAMES.update({
+    'menu_toggle_38ff4_': 'mntoggle',
+    'menu_toggle_3900a_': 'mntoggle',
+    'menu_toggle_39010_': 'mntoggle',
+    'menu_toggle_39024_': 'mntoggle',
+    'menu_toggle_3902a_': 'mntoggle',
+    'menu_toggle_39031_': 'mntoggle',
+    'menu_toggle_39040_': 'mntoggle',
+    'menu_toggle_3904b_': 'mntoggle',
+    'menu_toggle_39051_': 'mntoggle',
+    'menu_toggle_3905d_': 'mntoggle',
+    'menu_toggle_39068_': 'mntoggle',
+    'menu_toggle_39074_': 'mntoggle',
+    'menu_toggle_39076_': 'mntoggle',
+    'menu_toggle_3907c_': 'mntoggle',
+    'menu_toggle_39083_': 'mntoggle',
+    'menu_toggle_39084_': 'mntoggle',
+    'menu_toggle_39088_': 'mntoggle',
 })
 
 
