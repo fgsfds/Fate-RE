@@ -1951,6 +1951,22 @@ GROUSCAN_POINTERS = {
 }
 SETUPSLOPEVLIN_POINTERS = {2: 479290, 8: 479283, 16: 479116, 36: 479275, 44: 479272, 52: 479267, 58: 3173028, 64: 3173032}
 SLOPEVLIN_POINTERS = {2: 3173180, 8: 3173164, 16: 479297, 22: 3173036, 34: 3173032, 40: 3173028, 48: 3172936, 54: 3172948, 82: 3173152, 87: 3173152, 113: 2437472, 123: 3173028, 129: 3172936, 134: 3173028, 142: 3172948, 154: 3173032, 163: 3173040, 232: 3173040, 250: 3173164, 256: 3173180}
+SCANSECTOR_PARTS = (
+    ('scansector_asm_44bd6', 0x44bd6, 10),
+    ('scansector_asm_44be3', 0x44be3, 6),
+    ('scansector_asm_44bf0', 0x44bf0, 2),
+    ('scansector_asm_44c4b', 0x44c4b, 5),
+    ('scansector_asm_44c64', 0x44c64, 2),
+    ('scansector_asm_44c6d', 0x44c6d, 6),
+    ('scansector_asm_44c77', 0x44c77, 6),
+    ('scansector_asm_44c81', 0x44c81, 6),
+    ('scansector_asm_44c91', 0x44c91, 2),
+    ('scansector_asm_44cb5', 0x44cb5, 2),
+    ('scansector_asm_44cc9', 0x44cc9, 2),
+    ('scansector_asm_44ce0', 0x44ce0, 12),
+    ('scansector_asm_44d1d', 0x44d1d, 6),
+    ('scansector_asm_44d9f', 0x44d9f, 1396),
+)
 SCANSECTOR_POINTERS = {
     0x015: 0x3091d8, 0x030: 0x94029, 0x036: 0x26c6a0, 0x044: 0x217b50,
     0x04b: 0x309138, 0x052: 0x309138, 0x05e: 0x217b50, 0x06a: 0x30891e,
@@ -4484,7 +4500,10 @@ ROUTINES = [
         if address <= site + 0x44796 < address + size})
       for name, address, size in DRAWROOMS_PARTS),
     ('present_regions_', 'engine/present_regions.asm', 'present_regions.bin', 0x44220, 1356, PRESENT_REGIONS_POINTERS),
-    ('scansector_', 'engine/scansector.asm', 'scansector.bin', 0x44bd6, 1853, SCANSECTOR_POINTERS),
+    *((name, 'engine/scansector.asm', 'scansector.bin', address, size,
+       {site + 0x44bd6 - address: target for site, target in SCANSECTOR_POINTERS.items()
+        if address <= site + 0x44bd6 < address + size})
+      for name, address, size in SCANSECTOR_PARTS),
     ('slopevlin_', 'engine/grou_raster.asm', 'grou_raster.bin', 0x74f70, 261, SLOPEVLIN_POINTERS),
     ('setupslopevlin_', 'engine/grou_raster.asm', 'grou_raster.bin', 0x74f20, 69, SETUPSLOPEVLIN_POINTERS),
     ('grouscan_raster_body_', 'engine/grouscan.asm', 'grouscan.bin', 0x5f468, 2671,
@@ -5441,7 +5460,7 @@ GROUP_SLICES = {
                 'thline_': (0, 290), 'thlineskipmodify_': (80, 290)}
 
 # The renderers pack their NASM sections in part order.
-for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS, DRAWALLS_PARTS, GETZRANGE_PARTS, CLIPMOVE_PARTS, GETCLIPLINES_PARTS, NEARTAG_PARTS, HITSCAN_PARTS, ROTATED_SPRITE_PARTS, DRAWMAPVIEW_PARTS, CLIPPOLY_PARTS, FILLPOLYGON_PARTS, DRAW_2D_MAP_PARTS, DRAWROOMS_PARTS):
+for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS, DRAWALLS_PARTS, GETZRANGE_PARTS, CLIPMOVE_PARTS, GETCLIPLINES_PARTS, NEARTAG_PARTS, HITSCAN_PARTS, ROTATED_SPRITE_PARTS, DRAWMAPVIEW_PARTS, CLIPPOLY_PARTS, FILLPOLYGON_PARTS, DRAW_2D_MAP_PARTS, DRAWROOMS_PARTS, SCANSECTOR_PARTS):
     _group_size = sum(size for _, _, size in _parts)
     _group_offset = 0
     for _name, _, _size in _parts:
@@ -5904,7 +5923,9 @@ DATA_POINTER_SITES = {
                                       if address <= site + 0x44796 < address + size)
                          for name, address, size in DRAWROOMS_PARTS},
                       'present_regions_': PRESENT_REGIONS_POINTERS.keys(),
-                      'scansector_': SCANSECTOR_POINTERS.keys(),
+                      **{name: tuple(site + 0x44bd6 - address for site in SCANSECTOR_POINTERS
+                                      if address <= site + 0x44bd6 < address + size)
+                         for name, address, size in SCANSECTOR_PARTS},
                       'slopevlin_': (2, 8, 22, 34, 40, 48, 54, 82, 87, 113, 123, 129, 134, 142, 154, 163, 232, 250, 256),
                       'setupslopevlin_': (58, 64),
                       'grouscan_raster_body_': {offset - 0x270 for offset in GROUSCAN_POINTERS if offset >= 0x270},

@@ -5151,6 +5151,26 @@ OBJECT_NAMES.update(dict.fromkeys((
     'drawrooms_scan_44b6e_',
     'drawrooms_scan_44b9f_',
 ), 'roomscan'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'scansector_entry_44be0_',
+    'scansector_entry_44be9_',
+    'scansector_entry_44bf2_',
+    'scansector_entry_44c10_',
+    'scansector_entry_44c25_',
+    'scansector_entry_44c50_',
+    'scansector_entry_44c66_',
+    'scansector_entry_44c73_',
+    'scansector_entry_44c7d_',
+    'scansector_entry_44c87_',
+    'scansector_entry_44c93_',
+    'scansector_entry_44cb7_',
+    'scansector_entry_44ccb_',
+    'scansector_entry_44cec_',
+    'scansector_entry_44d05_',
+    'scansector_entry_44d12_',
+    'scansector_entry_44d23_',
+    'scansector_entry_44d4b_',
+), 'scnentry'))
 OBJECT_NAMES.update({
     'clippoly_stitch_5b439_': 'clipjnl',
     'clippoly_stitch_5b440_': 'clipjnl',

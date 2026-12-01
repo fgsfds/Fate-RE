@@ -1,6 +1,5 @@
 ; Collect visible wall scans and group them into wall bunches.
 BITS 32
-ORG 0x44bd6
 
 move_sprites equ 0x2040a0
 sector equ 0x27c3a0
@@ -44,7 +43,44 @@ engine_1ecd20 equ 0x1ecd20
 engine_231088 equ 0x231088
 drawrooms_return equ 0x44764
 
+section .scansector_44bd6 align=1 vstart=0x44bd6 follows=.text
 scansector_:
+; Retained branches use the original virtual targets across sections.
+.branch_03a equ 0x44c10
+.branch_04f equ 0x44c25
+.branch_07a equ 0x44c50
+.branch_09d equ 0x44c73
+.branch_0f5 equ 0x44ccb
+.branch_10d equ 0x44ce3
+.branch_114 equ 0x44cea
+.branch_12f equ 0x44d05
+.branch_13c equ 0x44d12
+.branch_1ce equ 0x44da4
+.branch_2bc equ 0x44e92
+.branch_2d8 equ 0x44eae
+.branch_324 equ 0x44efa
+.branch_330 equ 0x44f06
+.branch_38f equ 0x44f65
+.branch_409 equ 0x44fdf
+.branch_42a equ 0x45000
+.branch_43a equ 0x45010
+.branch_48e equ 0x45064
+.branch_506 equ 0x450dc
+.branch_527 equ 0x450fd
+.branch_534 equ 0x4510a
+.branch_579 equ 0x4514f
+.branch_5f6 equ 0x451cc
+.branch_634 equ 0x4520a
+.branch_648 equ 0x4521e
+.branch_666 equ 0x4523c
+.branch_69d equ 0x45273
+.branch_6cc equ 0x452a2
+.branch_6d0 equ 0x452a6
+.branch_6e7 equ 0x452bd
+.branch_6f2 equ 0x452c8
+.branch_707 equ 0x452dd
+.branch_71d equ 0x452f3
+
     push ebx
     push ecx
     push edx
@@ -53,139 +89,50 @@ scansector_:
     push ebp
     sub esp, 0x34
     push eax
-    test ax, ax
+
+section .scansector_44be3 align=1 vstart=0x44be3 follows=.scansector_44bd6
     jl near drawrooms_return
-    cmp byte [engine_2891d8], 0
+
+section .scansector_44bf0 align=1 vstart=0x44bf0 follows=.scansector_44be3
     je short .branch_03a
-    mov edx, dword [esp]
-    xor dh, dh
-    and dl, 7
-    movsx eax, word [esp]
-    movsx edx, dx
-    sar eax, 3
-    mov dl, byte [edx + pow2char]
-    or byte [eax + engine_1ec6a0], dl
 
-.branch_03a:
-    mov eax, dword [esp]
-    mov ebx, 1
-    mov word [engine_197b50], ax
-    mov word [engine_289138], bx
-
-.branch_04f:
-    mov cx, word [engine_289138]
-    dec ecx
-    movsx eax, cx
-    mov ax, word [nosplit eax*2 + engine_197b50]
-    mov dword [esp], eax
-    cwde
-    mov ax, word [nosplit eax*2 + engine_28891e]
-    mov word [engine_289138], cx
+section .scansector_44c4b align=1 vstart=0x44c4b follows=.scansector_44bf0
     jmp near .branch_13c
 
-.branch_07a:
-    movsx eax, si
-    imul eax, eax, 0x2c
-    mov esi, move_sprites
-    add esi, eax
-    movsx eax, word [esi + 0xc]
-    test ah, 0x80
+section .scansector_44c64 align=1 vstart=0x44c64 follows=.scansector_44c4b
     je short .branch_09d
-    cmp byte [engine_2891d9], 0
+
+section .scansector_44c6d align=1 vstart=0x44c6d follows=.scansector_44c64
     je near .branch_12f
 
-.branch_09d:
-    cmp byte [esi + 0x14], 0
+section .scansector_44c77 align=1 vstart=0x44c77 follows=.scansector_44c6d
     jbe near .branch_12f
-    cmp byte [esi + 0x15], 0
+
+section .scansector_44c81 align=1 vstart=0x44c81 follows=.scansector_44c77
     jbe near .branch_12f
-    cmp dword [engine_287e84], 0x400
+
+section .scansector_44c91 align=1 vstart=0x44c91 follows=.scansector_44c81
     jge short .branch_12f
-    mov ebx, dword [globalposx]
-    mov eax, dword [esi]
-    sub eax, ebx
-    mov ebx, eax
-    mov ax, word [esi + 0xc]
-    xor ah, ah
-    mov ecx, dword [globalposy]
-    and al, 0x30
-    mov edx, dword [esi + 4]
-    cwde
-    sub edx, ecx
-    test eax, eax
+
+section .scansector_44cb5 align=1 vstart=0x44cb5 follows=.scansector_44c91
     jne short .branch_0f5
-    imul ebx, dword [engine_286ac8]
-    imul edx, dword [engine_286af8]
-    add edx, ebx
-    test edx, edx
+
+section .scansector_44cc9 align=1 vstart=0x44cc9 follows=.scansector_44cb5
     jle short .branch_12f
 
-.branch_0f5:
-    imul edi, dword [engine_287e84], 0x2c
-    mov ecx, 0x2c
-    add edi, engine_2710a0
-    test cl, 1
+section .scansector_44ce0 align=1 vstart=0x44ce0 follows=.scansector_44cc9
     je short .branch_10d
     movsb
-
-.branch_10d:
     shr ecx, 2
     jae short .branch_114
     movsw
-
-.branch_114:
     rep movsd
-    mov eax, dword [engine_287e84]
-    imul edx, eax, 0x2c
-    mov ebx, dword [esp + 0x34]
-    inc eax
-    mov word [edx + engine_2710be], bx
-    mov dword [engine_287e84], eax
 
-.branch_12f:
-    movsx eax, word [esp + 0x34]
-    mov ax, word [nosplit eax*2 + engine_1f9ca0]
-
-.branch_13c:
-    mov dword [esp + 0x34], eax
-    mov esi, dword [esp + 0x34]
-    test si, si
+section .scansector_44d1d align=1 vstart=0x44d1d follows=.scansector_44ce0
     jge near .branch_07a
-    mov edx, dword [esp]
-    movsx ebx, word [esp]
-    xor dh, dh
-    mov eax, ebx
-    and dl, 7
-    sar eax, 3
-    movsx edx, dx
-    mov cl, byte [eax + engine_1ecd20]
-    mov dl, byte [edx + pow2char]
-    or cl, dl
-    mov byte [eax + engine_1ecd20], cl
-    mov ax, word [bunch_count]
-    mov dword [esp + 0x24], eax
-    mov ax, word [scan_count]
-    mov dword [esp + 0x20], eax
-    mov eax, ebx
-    shl eax, 2
-    add eax, ebx
-    mov dx, word [eax*8 + sector]
-    mov di, word [eax*8 + sector_wallnum]
-    mov eax, dword [esp + 0x20]
-    mov dword [esp + 0x2c], edx
-    mov dword [esp + 0x30], eax
-    add edx, edi
-    mov eax, dword [esp + 0x2c]
-    mov dword [esp + 0x28], edx
-    mov dword [esp + 0x34], eax
-    cwde
-    mov edx, wall
-    shl eax, 5
-    add edx, eax
-    mov dword [esp + 0x1c], edx
-    jmp near .branch_648
 
-.branch_1ce:
+section .scansector_44d9f align=1 vstart=0x44d9f follows=.scansector_44d1d
+    jmp near .branch_648
     mov esi, dword [esp + 0x1c]
     mov eax, dword [esp + 0x1c]
     mov ecx, dword [esp + 0x1c]
@@ -257,8 +204,6 @@ scansector_:
     inc edx
     mov word [nosplit eax*2 + engine_197b50], si
     mov word [engine_289138], dx
-
-.branch_2bc:
     mov eax, dword [esp + 0x34]
     cmp ax, word [esp + 0x2c]
     je short .branch_2d8
@@ -267,8 +212,6 @@ scansector_:
     mov esi, dword [esp + 0x34]
     cmp si, word [eax + engine_231088]
     je short .branch_324
-
-.branch_2d8:
     mov esi, dword [esp + 0x18]
     mov edi, dword [engine_286af8]
     mov ebx, dword [engine_286ac8]
@@ -295,13 +238,9 @@ scansector_:
     shrd eax, edx, 6
     mov ebp, eax
     jmp short .branch_330
-
-.branch_324:
     mov eax, dword [esp + 0xc]
     mov ebp, dword [esp + 0x10]
     mov dword [esp + 4], eax
-
-.branch_330:
     mov esi, dword [esp + 0x14]
     mov edi, dword [engine_286af8]
     mov ebx, dword [engine_286ac8]
@@ -331,8 +270,6 @@ scansector_:
     jge short .branch_38f
     cmp eax, 0x100
     jl near .branch_5f6
-
-.branch_38f:
     mov esi, dword [esp + 0xc]
     mov ebx, dword [esp + 0x10]
     mov eax, dword [esp + 4]
@@ -370,8 +307,6 @@ scansector_:
     jl short .branch_409
     lea esi, [edx + 1]
     mov dword [eax + xb1], esi
-
-.branch_409:
     movsx eax, word [scan_count]
     shl eax, 2
     mov edi, dword [xdimen]
@@ -379,13 +314,9 @@ scansector_:
     jg short .branch_42a
     lea edx, [edi - 1]
     mov dword [eax + xb1], edx
-
-.branch_42a:
     movsx eax, word [scan_count]
     mov dword [eax*4 + yb2], ebp
     jmp short .branch_48e
-
-.branch_43a:
     mov eax, dword [esp + 0x10]
     mov ebx, dword [esp + 0xc]
     neg eax
@@ -410,8 +341,6 @@ scansector_:
     lea edx, [eax + ebp]
     movsx eax, word [scan_count]
     mov dword [eax*4 + yb2], edx
-
-.branch_48e:
     movsx eax, word [scan_count]
     shl eax, 2
     cmp dword [eax + yb2], 0x100
@@ -442,8 +371,6 @@ scansector_:
     jl short .branch_506
     lea edi, [edx + 1]
     mov dword [eax + xb2], edi
-
-.branch_506:
     movsx eax, word [scan_count]
     shl eax, 2
     mov ebx, dword [xdimen]
@@ -451,13 +378,9 @@ scansector_:
     jg short .branch_527
     lea edx, [ebx - 1]
     mov dword [eax + xb2], edx
-
-.branch_527:
     movsx eax, word [scan_count]
     mov edx, dword [esp + 0x10]
     jmp short .branch_579
-
-.branch_534:
     mov ecx, dword [esp + 4]
     cmp ebp, ecx
     jl near .branch_5f6
@@ -479,8 +402,6 @@ scansector_:
     idiv ecx
     lea edx, [eax + ebp]
     movsx eax, word [scan_count]
-
-.branch_579:
     mov dword [eax*4 + yb1], edx
     movsx esi, word [scan_count]
     mov eax, esi
@@ -505,8 +426,6 @@ scansector_:
     inc eax
     mov word [scan_count], ax
     mov word [nosplit esi*2 + scan_next], ax
-
-.branch_5f6:
     movsx eax, word [esp + 0x34]
     shl eax, 5
     mov edi, dword [esp + 0x34]
@@ -521,16 +440,12 @@ scansector_:
     mov word [nosplit eax*2 + scan_next_previous], dx
     mov ax, word [scan_count]
     mov dword [esp + 0x30], eax
-
-.branch_634:
     mov ebx, dword [esp + 0x34]
     mov ebp, dword [esp + 0x1c]
     inc ebx
     add ebp, 0x20
     mov dword [esp + 0x34], ebx
     mov dword [esp + 0x1c], ebp
-
-.branch_648:
     mov eax, dword [esp + 0x34]
     cmp ax, word [esp + 0x28]
     jl near .branch_1ce
@@ -538,8 +453,6 @@ scansector_:
     mov edi, 0xffffffff
     mov dword [esp + 0x34], eax
     jmp short .branch_6d0
-
-.branch_666:
     movsx edx, ax
     movsx ebx, word [nosplit edx*2 + scan_wall]
     movsx ecx, word [nosplit edx*2 + scan_next]
@@ -550,8 +463,6 @@ scansector_:
     mov edx, dword [edx*4 + xb2]
     cmp edx, dword [ecx*4 + xb1]
     jl short .branch_6cc
-
-.branch_69d:
     mov dx, word [bunch_count]
     movsx eax, word [esp + 0x34]
     movsx ebx, dx
@@ -560,23 +471,15 @@ scansector_:
     mov word [nosplit ebx*2 + bunchfirst], cx
     mov word [nosplit eax*2 + scan_next], di
     mov word [bunch_count], dx
-
-.branch_6cc:
     inc dword [esp + 0x34]
-
-.branch_6d0:
     mov eax, dword [esp + 0x34]
     cmp ax, word [scan_count]
     jl short .branch_666
     mov eax, dword [esp + 0x24]
     mov dword [esp + 0x34], eax
     jmp short .branch_71d
-
-.branch_6e7:
     movsx edx, ax
     mov dx, word [nosplit edx*2 + bunchfirst]
-
-.branch_6f2:
     movsx eax, dx
     add eax, eax
     mov cx, word [eax + scan_next]
@@ -584,15 +487,11 @@ scansector_:
     jl short .branch_707
     mov edx, ecx
     jmp short .branch_6f2
-
-.branch_707:
     mov esi, dword [esp + 0x34]
     movsx eax, word [esp + 0x34]
     inc esi
     mov word [nosplit eax*2 + bunchlast], dx
     mov dword [esp + 0x34], esi
-
-.branch_71d:
     mov eax, dword [esp + 0x34]
     cmp ax, word [bunch_count]
     jl short .branch_6e7
