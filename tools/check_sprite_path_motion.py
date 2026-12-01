@@ -42,7 +42,7 @@ def cases():
         ('second_visible',[2,3],[0,0x56780001],[0x01a5],0x2a5),
         ('both_invalid',[-1,-1],[],[0,0x00fe],0x1fe),
     ):
-        add(name, blocked=1, clips=[(0,0,3),(20,-10,3)], sectors=sectors,
+        add(name, blocked=1, steps=7, clips=[(0,0,3),(20,-10,3)], sectors=sectors,
             visible=visible, random=random, expected_blocked=2,
             expected_offset=offset, expected_steps=1, clip_angles=[0,offset])
     add('existing_avoidance', offset=384, steps=2, blocked=7,
@@ -252,6 +252,71 @@ def check_velocities(body):
                     count += 1
     return count
 
+def check_offset_math(body):
+    """Check byte updates, counter stores and timer division without helper stubs."""
+    cpu = Uc(UC_ARCH_X86,UC_MODE_32)
+    cpu.mem_map(0,0x20000)
+    cpu.mem_map(DS,0x90000)
+    cpu.mem_write(ENTRY,body)
+    preserved = {UC_X86_REG_EBX:0x10203040,UC_X86_REG_ECX:0xdeadbeef,
+                 UC_X86_REG_EDX:0x87654321,UC_X86_REG_ESI:0x92345678,
+                 UC_X86_REG_EDI:0xa5a59903,UC_X86_REG_EBP:0x86422515,
+                 UC_X86_REG_ESP:STACK}
+    count = 0
+    for address,size,bias in ((0x19ab4,6,5),(0x19ac1,5,1),
+                              (0x19ad5,5,1),(0x19ada,3,None)):
+        for upper in (0,0x12340000,0xffff0000):
+            for high in range(256):
+                for low in (0,1,127,255):
+                    value=upper|(high<<8)|low
+                    for r,v in preserved.items():
+                        cpu.reg_write(r,v)
+                    cpu.reg_write(UC_X86_REG_EAX,value)
+                    cpu.emu_start(address,address+size,count=4)
+                    expected_high=(high&7) if bias is None else (high&1)+bias
+                    assert cpu.reg_read(UC_X86_REG_EAX)==upper|(expected_high<<8)|low
+                    assert cpu.reg_read(UC_X86_REG_EIP)==address+size
+                    assert all(cpu.reg_read(r)==v for r,v in preserved.items())
+                    count += 1
+    for actor in (0,1,4):
+        for address,end,base,reset in (
+            (0x19aea,0x19af7,0x8289f,True),
+            (0x19b33,0x19b3c,0x822c0,False),
+        ):
+            expected=dict(preserved)
+            expected[UC_X86_REG_EDI]=0xa5a50000|actor
+            expected[UC_X86_REG_EBX]=actor*2
+            expected[UC_X86_REG_EAX]=actor if reset else 0x77665544
+            expected[UC_X86_REG_ECX]=0
+            for r,v in expected.items():
+                cpu.reg_write(r,v)
+            cpu.reg_write(UC_X86_REG_EAX,0x77665544)
+            cpu.reg_write(UC_X86_REG_ECX,0xdeadbeef)
+            cpu.reg_write(UC_X86_REG_EFLAGS,0xa93)
+            target=DS+base+actor*2
+            cpu.mem_write(target-2,b'\xa5\x5a\xff\xff\xc3\x3c')
+            cpu.emu_start(address,end,count=4)
+            assert cpu.reg_read(UC_X86_REG_EIP)==end
+            assert cpu.mem_read(target-2,6)==b'\xa5\x5a\x00\x00\xc3\x3c'
+            assert all(cpu.reg_read(r)==v for r,v in expected.items())
+            assert cpu.reg_read(UC_X86_REG_EFLAGS)&0x8c5==0x44
+            count += 1
+    for divisor in (-0x80000000,-0x7fffffff,-32,-3,-2,-1,1,2,3,7,12,24,25,32,0x7fffffff):
+        for r,v in preserved.items():
+            cpu.reg_write(r,v)
+        cpu.reg_write(UC_X86_REG_EAX,24)
+        cpu.reg_write(UC_X86_REG_EBP,u32(divisor-1))
+        cpu.emu_start(0x19b27,0x19b2f,count=8)
+        quotient=(24//abs(divisor))*(-1 if divisor<0 else 1)
+        assert cpu.reg_read(UC_X86_REG_EIP)==0x19b2f
+        assert cpu.reg_read(UC_X86_REG_EAX)==u32(quotient)
+        assert cpu.reg_read(UC_X86_REG_EDX)==u32(24-quotient*divisor)
+        assert cpu.reg_read(UC_X86_REG_EBP)==u32(divisor)
+        assert all(cpu.reg_read(r)==v for r,v in preserved.items()
+                   if r not in (UC_X86_REG_EDX,UC_X86_REG_EBP))
+        count += 1
+    return count
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--exe',type=Path,required=True)
@@ -259,6 +324,7 @@ def main():
     body = linked_body(args.exe.read_bytes())
     division_checks=check_divisions(body)
     velocity_checks=check_velocities(body)
+    offset_checks=check_offset_math(body)
     for case in cases():
         exercise(body,case)
     named = {case['name']:case for case in cases()}
@@ -284,7 +350,16 @@ def main():
         except AssertionError:
             continue
         raise AssertionError(f'velocity shift mutation survived at {address:#x}')
-    print(f'PASS: {len(cases())} movement/avoidance cases, {division_checks} signed-division checks, {velocity_checks} velocity checks and five mutation controls')
+    for address,before,after in ((0x19ab6,1,3),(0x19aee,0xc9,0xd2),(0x19b2e,0xfd,0xfb)):
+        offset=address-ENTRY
+        assert body[offset]==before
+        altered=body[:offset]+bytes([after])+body[offset+1:]
+        try:
+            check_offset_math(altered)
+        except AssertionError:
+            continue
+        raise AssertionError(f'offset mutation survived at {address:#x}')
+    print(f'PASS: {len(cases())} movement/avoidance cases, {division_checks} signed-division checks, {velocity_checks} velocity checks, {offset_checks} offset/counter/division checks and eight mutation controls')
 
 if __name__=='__main__':
     main()

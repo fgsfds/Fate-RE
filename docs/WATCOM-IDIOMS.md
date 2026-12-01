@@ -762,3 +762,12 @@ to `(char *)&sine_table`, deriving the byte pointer from the whole array.
 Keep the index even and below 4096. This selects
 ADD plus an unscaled MOVSX; a truthful empty EBP getter supplies the already
 loaded ticks for the Y multiply. See `movement_avoidance_x/y`.
+
+### EAX high-byte updates
+
+An initialized unsigned-long/byte union, with EAX as both argument and result,
+lets Watcom 10.5 emit AH-only mask/add/increment operations while preserving
+AL and the upper word. See the three `movement_*_offset` transforms.
+Their linked fixture exhausts all 256 AH values with independent AL/upper-word
+sentinels. Keep the full private context guarded; the union layout is specific
+to the pinned little-endian Watcom target.

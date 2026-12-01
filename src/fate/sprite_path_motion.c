@@ -219,3 +219,63 @@ long movement_avoidance_y(long angle,long scale)
             movement_product_edx((Dword)angle&2047)*2))) *
         (Dword)movement_saved_ticks() << 2) * (Dword)scale;
 }
+
+#pragma code_seg("MVNEG")
+unsigned long movement_negative_offset(unsigned long);
+#pragma aux movement_negative_offset parm [eax] value [eax] modify exact [eax];
+unsigned long movement_negative_offset(unsigned long input)
+{
+ RandomWord random;
+ random.word=input;
+ random.byte.high &= 1;
+ random.byte.high += 5;
+ return random.word;
+}
+#pragma code_seg("MVPOS")
+unsigned long movement_positive_offset(unsigned long);
+#pragma aux movement_positive_offset parm [eax] value [eax] modify exact [eax];
+unsigned long movement_positive_offset(unsigned long input)
+{
+ RandomWord random;
+ random.word=input;
+ random.byte.high &= 1;
+ ++random.byte.high;
+ return random.word;
+}
+#pragma code_seg("MVMASK")
+unsigned long movement_mask_offset(unsigned long);
+#pragma aux movement_mask_offset parm [eax] value [eax] modify exact [eax];
+unsigned long movement_mask_offset(unsigned long input)
+{
+ RandomWord random;
+ random.word=input;
+ random.byte.high &= 7;
+ return random.word;
+}
+#pragma code_seg("MVRESET")
+extern long movement_zero_ecx(long);
+#pragma aux movement_zero_ecx = "" parm [ecx] value [ecx] modify exact [];
+void movement_reset_steps(short);
+#pragma aux movement_reset_steps parm [edi] modify exact [eax ecx];
+void movement_reset_steps(short actor)
+{
+ avoidance_steps[actor]=(short)movement_zero_ecx(0);
+}
+
+#pragma code_seg("MVCLEAR")
+extern short avoidance_angle_offset[];
+void movement_clear_offset(unsigned long);
+#pragma aux movement_clear_offset parm [ebx] modify exact [ecx];
+void movement_clear_offset(unsigned long byte_offset)
+{
+ *(short *)((char *)&avoidance_angle_offset+byte_offset)=(short)movement_zero_ecx(0);
+}
+#pragma code_seg("MVDURATION")
+extern long movement_divisor(void);
+#pragma aux movement_divisor = "" value [ebp] modify exact [];
+long movement_duration(long);
+#pragma aux movement_duration parm [eax] value [eax] modify exact [eax edx];
+long movement_duration(long numerator)
+{
+ return numerator / movement_divisor();
+}

@@ -32,7 +32,7 @@ move_sprite_toward_target equ 0x197f8
 .clip_avoidance_step equ 0x19b3c
 .commit_position equ 0x19c07
 .return equ 0x19c76
-
+.store_avoidance_offset equ 0x19ada
 
 section .keep_19809 align=1 vstart=0x19809
     cwde
@@ -183,31 +183,17 @@ section .keep_19aa0 align=1 vstart=0x19aa0 follows=.keep_19a92
 section .keep_19aad align=1 vstart=0x19aad follows=.keep_19aa0
     jnz short .choose_positive_offset
 
-section .keep_19ab4 align=1 vstart=0x19ab4 follows=.keep_19aad
-    and ah, 0x1
-    add ah, 0x5
+section .keep_19aba align=1 vstart=0x19aba follows=.keep_19aad
     jmp short .store_avoidance_offset
 
-section .keep_19ac1 align=1 vstart=0x19ac1 follows=.keep_19ab4
-    and ah, 0x1
-    inc ah
+section .keep_19ac6 align=1 vstart=0x19ac6 follows=.keep_19aba
     jmp short .store_avoidance_offset
 .check_second_probe:
     movsx eax, bx
     cmp eax, 0x1
     jz short .choose_negative_offset
-    call random_value
-    and ah, 0x1
-    inc ah
-.store_avoidance_offset:
-    and ah, 0x7
 
-section .keep_19aea align=1 vstart=0x19aea follows=.keep_19ac1
-    movsx eax, di
-    xor ecx, ecx
-    mov [nosplit eax*2 + avoidance_steps], cx
-
-section .keep_19b0a align=1 vstart=0x19b0a follows=.keep_19aea
+section .keep_19b0a align=1 vstart=0x19b0a follows=.keep_19ac6
     mov dx, [ebx + avoidance_steps]
 
 section .keep_19b16 align=1 vstart=0x19b16 follows=.keep_19b0a
@@ -219,15 +205,10 @@ section .keep_19b16 align=1 vstart=0x19b16 follows=.keep_19b0a
 section .keep_19b29 align=1 vstart=0x19b29 follows=.keep_19b16
     inc ebp
 
-section .keep_19b2d align=1 vstart=0x19b2d follows=.keep_19b29
-    idiv ebp
+section .keep_19b2f align=1 vstart=0x19b2f follows=.keep_19b29
     cmp ecx, eax
 
-section .keep_19b33 align=1 vstart=0x19b33 follows=.keep_19b2d
-    xor ecx, ecx
-    mov [ebx + avoidance_angle_offset], cx
-
-section .keep_19b40 align=1 vstart=0x19b40 follows=.keep_19b33
+section .keep_19b40 align=1 vstart=0x19b40 follows=.keep_19b2f
     mov [esp + 0x1c], eax
 
 section .keep_19b58 align=1 vstart=0x19b58 follows=.keep_19b40
