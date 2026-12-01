@@ -79,74 +79,39 @@ draw_map_overlays:
 
 .branch_3282a:
 
+.branch_32871 equ 0x32871
+.branch_328df equ 0x328df
+.branch_32921 equ 0x32921
+
 section .keep_32844 align=1 vstart=0x32844 follows=.text
     mov ebp, walls
-    mov [esp + 0x58], ecx
 
-section .keep_32854 align=1 vstart=0x32854 follows=.keep_32844
-    mov [esp + 0x28], edx
-    mov [esp + 0x38], ebx
-
-section .keep_32866 align=1 vstart=0x32866 follows=.keep_32854
-    mov [esp + 0x3c], eax
+section .keep_3286a align=1 vstart=0x3286a follows=.keep_32844
     add ebp, edx
     jmp near .branch_32b3f
 
-.branch_32871:
-    movsx eax, word [ebp + 0xa]
-    mov [esp + 0xa4], eax
-    test eax, eax
+section .keep_3287e align=1 vstart=0x3287e follows=.keep_3286a
     jl near .branch_32b33
-    mov eax, [esp + 0x28]
-    mov ecx, [esp + 0x28]
-    xor edx, edx
-    sar eax, byte 0x3
-    and ecx, 0x7
-    mov dl, [eax + engine_1ec920]
-    mov eax, 0x1
-    shl eax, cl
-    test edx, eax
+
+section .keep_328a3 align=1 vstart=0x328a3 follows=.keep_3287e
     jz near .branch_32b33
-    mov eax, [esp + 0xa4]
-    cmp eax, [esp + 0x28]
+
+section .keep_328b4 align=1 vstart=0x328b4 follows=.keep_328a3
     jng short .branch_328df
-    sar eax, byte 0x3
-    mov al, [eax + engine_1ec920]
-    mov ecx, [esp + 0xa4]
-    mov edx, 0x1
-    and ecx, 0x7
-    and eax, strict dword 0xff
-    shl edx, cl
-    and eax, edx
-    test eax, eax
+
+section .keep_328d9 align=1 vstart=0x328d9 follows=.keep_328b4
     jg near .branch_32b33
 
-.branch_328df:
-    movsx eax, word [ebp + 0xc]
-    mov ecx, eax
-    shl ecx, byte 0x2
-    add ecx, eax
-    shl ecx, byte 0x3
-    mov ebx, [esp + 0x38]
-    cmp ebx, [ecx + ceil_base]
+section .keep_328f7 align=1 vstart=0x328f7 follows=.keep_328d9
     jnz short .branch_32921
-    mov eax, [ecx + floor_base]
-    cmp eax, [esp + 0x3c]
+
+section .keep_32903 align=1 vstart=0x32903 follows=.keep_328f7
     jnz short .branch_32921
-    movsx eax, word [ebp + 0xa]
-    shl eax, byte 0x5
-    movsx edx, word [ebp + 0xe]
-    movsx eax, word [eax + engine_2310ae]
-    or eax, edx
-    test al, 0x30
+
+section .keep_3291b align=1 vstart=0x3291b follows=.keep_32903
     jz near .branch_32b33
 
-.branch_32921:
-    mov byte [esp + 0xac], 0x98
-    movsx eax, word [listener_index]
-    mov al, [eax + player_mode]
-    and eax, strict dword 0xff
-    cmp eax, 0x2
+section .keep_3293e align=1 vstart=0x3293e follows=.keep_3291b
     jnz near .branch_329f1
     mov edx, [esp + 0x74]
     mov ecx, edx
@@ -174,7 +139,6 @@ section .keep_32866 align=1 vstart=0x32866 follows=.keep_32854
     mov edx, [ecx + floor_base]
     cmp edx, [eax + floor_base]
     jz near .branch_32b33
-
 .branch_329a7:
     movsx edx, word [ebp + 0xc]
     mov ebx, edx
@@ -192,8 +156,8 @@ section .keep_32866 align=1 vstart=0x32866 follows=.keep_32854
     mov al, [eax + engine_27c3bc]
     cmp al, [ebx + engine_27c3bc]
     jnz near .branch_32b33
-    mov byte [esp + 0xac], 0xc
 
+section .keep_329f1 align=1 vstart=0x329f1 follows=.keep_3293e
 .branch_329f1:
     mov esi, [esp + 0xc]
     mov edi, [esp + 0x8]

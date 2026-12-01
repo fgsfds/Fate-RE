@@ -5400,6 +5400,20 @@ OBJECT_NAMES.update(dict.fromkeys((
     'overhead_sector_3285c_',
     'overhead_sector_32863_',
 ), 'maptotal'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'map_overlay_portal_32849_',
+    'map_overlay_portal_32854_',
+    'map_overlay_portal_32866_',
+    'map_overlay_portal_32871_',
+    'map_overlay_portal_32884_',
+    'map_overlay_portal_328a9_',
+    'map_overlay_portal_328b6_',
+    'map_overlay_portal_328df_',
+    'map_overlay_portal_328f9_',
+    'map_overlay_portal_32905_',
+    'map_overlay_portal_32921_',
+    'map_overlay_portal_329e9_',
+), 'mapframe'))
 OBJECT_NAMES.update({
     'clippoly_stitch_5b439_': 'clipjnl',
     'clippoly_stitch_5b440_': 'clipjnl',

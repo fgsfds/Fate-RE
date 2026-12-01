@@ -1886,9 +1886,17 @@ TRANSMASKVLINE2_POINTERS = {
 }
 MAP_OVERLAY_PARTS = (
     ('draw_map_overlays', 0x3279b, 143),
-    ('map_overlay_asm_32844', 0x32844, 9),
-    ('map_overlay_asm_32854', 0x32854, 8),
-    ('map_overlay_asm_32866', 0x32866, 4435),
+    ('map_overlay_asm_32844', 0x32844, 5),
+    ('map_overlay_asm_3286a', 0x3286a, 7),
+    ('map_overlay_asm_3287e', 0x3287e, 6),
+    ('map_overlay_asm_328a3', 0x328a3, 6),
+    ('map_overlay_asm_328b4', 0x328b4, 2),
+    ('map_overlay_asm_328d9', 0x328d9, 6),
+    ('map_overlay_asm_328f7', 0x328f7, 2),
+    ('map_overlay_asm_32903', 0x32903, 2),
+    ('map_overlay_asm_3291b', 0x3291b, 6),
+    ('map_overlay_asm_3293e', 0x3293e, 171),
+    ('map_overlay_asm_329f1', 0x329f1, 4040),
 )
 MAP_OVERLAY_POINTERS = {30: 0x2b00a0, 59: 0x2b00a0, 75: 0x307e7c, 101: 0x307e7c, 154: 0x2fc3a0, 162: 0x2fc3a2, 170: 0x2b10a0, 181:
       0x2fc3a4, 196: 0x2fc3a8, 251: 0x26c920, 288: 0x26c920, 344: 0x2fc3a4, 352: 0x2fc3a8, 376: 0x2b10ae, 401:

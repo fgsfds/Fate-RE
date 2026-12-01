@@ -28114,6 +28114,98 @@ LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
 ), map_overlay_sector_records))
 
 
+DATA_OFFSETS.update({
+    '_shown_walls': 0x1ec920,
+    '_overlay_ceil_z': 0x27c3a4,
+    '_overlay_floor_z': 0x27c3a8,
+    '_paired_wall_flags': 0x2310ae,
+    '_listener_index': 0x3cfa,
+    '_player_mode': 0x62f1c,
+})
+LEAVES.update({
+    'map_overlay_portal_32849_': (0x57e49, 4),
+    'map_overlay_portal_32854_': (0x57e54, 8),
+    'map_overlay_portal_32866_': (0x57e66, 4),
+    'map_overlay_portal_32871_': (0x57e71, 13),
+    'map_overlay_portal_32884_': (0x57e84, 31),
+    'map_overlay_portal_328a9_': (0x57ea9, 11),
+    'map_overlay_portal_328b6_': (0x57eb6, 35),
+    'map_overlay_portal_328df_': (0x57edf, 24),
+    'map_overlay_portal_328f9_': (0x57ef9, 10),
+    'map_overlay_portal_32905_': (0x57f05, 22),
+    'map_overlay_portal_32921_': (0x57f21, 29),
+    'map_overlay_portal_329e9_': (0x57fe9, 8),
+})
+LEAF_CODE_SLICES.update({
+    'map_overlay_portal_32849_': ('overlay_save_wall_end_', 0, 4, 7),
+    'map_overlay_portal_32854_': ('overlay_save_first_wall_and_ceiling_', 0, 8, 11),
+    'map_overlay_portal_32866_': ('overlay_save_floor_', 0, 4, 7),
+    'map_overlay_portal_32871_': ('overlay_find_paired_wall_', 0, 13, 21),
+    'map_overlay_portal_32884_': ('overlay_current_wall_is_visible_', 0, 31, 36),
+    'map_overlay_portal_328a9_': ('overlay_pair_is_later_', 0, 11, 22),
+    'map_overlay_portal_328b6_': ('overlay_paired_wall_is_visible_', 0, 35, 37),
+    'map_overlay_portal_328df_': ('overlay_compare_portal_ceiling_', 0, 24, 29),
+    'map_overlay_portal_328f9_': ('overlay_compare_portal_floor_', 0, 10, 12),
+    'map_overlay_portal_32905_': ('overlay_portal_has_special_flags_', 0, 22, 31),
+    'map_overlay_portal_32921_': ('overlay_default_line_color_', 0, 29, 31),
+    'map_overlay_portal_329e9_': ('overlay_special_line_color_', 0, 8, 11),
+})
+LEAF_CONTEXT_SHA256.update({
+    'overlay_save_wall_end_': 'e72ae76a8c9c77d5c29678524949d18287396a3a865683a72e83b9f9b554221d',
+    'overlay_save_first_wall_and_ceiling_': 'fd4a5399b7cca9f177f79343d403a4d91b85be9a62783bd0009c7cd3d497d94e',
+    'overlay_save_floor_': 'bd6d4dfd8a3161c45f75101d1e3d1f622d6550fa2308dc60ef963f7cc1769801',
+    'overlay_find_paired_wall_': '247874659f1076781859b23a0b52f60f38ac26c87eb468eca2523dd991c9a748',
+    'overlay_current_wall_is_visible_': 'e4ce39ba9feec4fbc58e579a3a2acf41841a1f8d2d4a01964cbd8e03971bacfb',
+    'overlay_pair_is_later_': 'e2ecca48a7c53f3026d473da2adaa26b9b154875e6f4282c9c86ed82803525eb',
+    'overlay_paired_wall_is_visible_': '807c3f7a151e608154ca8d5dafcb64e417c0c6e6fbcaca98f99d382f32f91254',
+    'overlay_compare_portal_ceiling_': '3788cb847fc71824de6ef02ba6b643419cd6dfe04d9931b085b8cbbc82b7eb30',
+    'overlay_compare_portal_floor_': '8975715766e1b34e90746a766f0a0083458a856a93cbc5f8a3cf57d4fe867568',
+    'overlay_portal_has_special_flags_': 'a6a90889cd8d46487bbf24bff24db7db38151dafa5d269695c8112c883c009fa',
+    'overlay_default_line_color_': 'd068e5116b343ffc01673ca6b8ebbc5939aa61346b692bda41173984c5149b19',
+    'overlay_special_line_color_': '7f51a28b336183643fd6df20bfd54d33aad30c857098ee63aa5e07112196f1eb',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'overlay_save_wall_end_': {},
+    'overlay_save_first_wall_and_ceiling_': {},
+    'overlay_save_floor_': {},
+    'overlay_find_paired_wall_': {},
+    'overlay_current_wall_is_visible_': {18: ('_shown_walls', False, 0)},
+    'overlay_pair_is_later_': {},
+    'overlay_paired_wall_is_visible_': {5: ('_shown_walls', False, 0)},
+    'overlay_compare_portal_ceiling_': {20: ('_overlay_ceil_z', False, 0)},
+    'overlay_compare_portal_floor_': {2: ('_overlay_floor_z', False, 0)},
+    'overlay_portal_has_special_flags_': {14: ('_paired_wall_flags', False, 0)},
+    'overlay_default_line_color_': {11: ('_listener_index', False, 0), 17: ('_player_mode', False, 0)},
+    'overlay_special_line_color_': {},
+})
+map_overlay_portal_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 64, 4, 9, False, [1, 2], [2, 1], 0, '_shown_walls'],
+        [1, 102, 4, 9, False, [1, 2], [2, 2], 0, '_overlay_ceil_z'],
+        [1, 113, 4, 9, False, [1, 2], [2, 3], 0, '_overlay_floor_z'],
+        [1, 134, 4, 9, False, [1, 2], [2, 4], 0, '_listener_index'],
+        [1, 140, 4, 9, False, [1, 2], [2, 5], 0, '_player_mode'],
+        [1, 192, 4, 9, False, [1, 2], [2, 1], 0, '_shown_walls'],
+        [1, 238, 4, 9, False, [1, 2], [2, 6], 0, '_paired_wall_flags'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'overlay_save_wall_end_',
+    'overlay_save_first_wall_and_ceiling_',
+    'overlay_save_floor_',
+    'overlay_find_paired_wall_',
+    'overlay_current_wall_is_visible_',
+    'overlay_pair_is_later_',
+    'overlay_paired_wall_is_visible_',
+    'overlay_compare_portal_ceiling_',
+    'overlay_compare_portal_floor_',
+    'overlay_portal_has_special_flags_',
+    'overlay_default_line_color_',
+    'overlay_special_line_color_',
+), map_overlay_portal_records))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
