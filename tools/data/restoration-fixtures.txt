@@ -346,3 +346,4 @@ check_map_overlay_traversal --exe {exe} --output {build}/map-overlay-traversal.j
 check_map_overlay_basis --exe {exe} | ovbas
 check_map_overlay_branches --exe {exe} | ovbran ovguard
 check_inventory_panel_setup --exe {exe} | invpan
+check_inventory_panel_scroll --exe {exe} | invscrl

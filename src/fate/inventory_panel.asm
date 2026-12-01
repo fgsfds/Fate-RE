@@ -31,6 +31,11 @@ selected_item equ 0x770c8
 
 section .text align=1 vstart=0x11628
 draw_inventory_panel:
+.hide_up_arrow equ 0x1180f
+.check_up_arrow equ 0x11811
+.check_down_arrow equ 0x11853
+.check_scroll_input equ 0x11897
+.check_scroll_up equ 0x118db
 .check_width_400 equ 0x11673
 .check_width_360 equ 0x1169f
 .default_width equ 0x116cb
@@ -81,124 +86,50 @@ section .keep_1177e align=1 vstart=0x1177e follows=.keep_1175a
 
 section .keep_1178d align=1 vstart=0x1178d follows=.keep_1177e
     jle short .start_mask_row
-    movsx edx, word [inventory_scroll]
-    add edx, 0x5c
-    mov ebx, 5
-    mov eax, edx
-    sar edx, 0x1f
-    idiv ebx
-    sub eax, 0x20
-    call absolute_int
-    mov edx, eax
-    mov ebx, 6
-    sar edx, 0x1f
-    idiv ebx
-    mov dl, byte [occupied_rows]
-    mov byte [scroll_row], al
-    test dl, dl
+
+section .keep_117c6 align=1 vstart=0x117c6 follows=.keep_1178d
     je short .check_up_arrow
-    mov cl, al
-    mov eax, 1
-    shl eax, cl
-    xor ebx, ebx
-    mov edx, eax
-    mov bl, byte [occupied_rows]
-    not edx
-    and edx, ebx
-    cmp edx, eax
-    setg al
-    mov edx, 1
-    xor ebx, ebx
-    shl edx, cl
-    mov bl, byte [occupied_rows]
-    not edx
-    and edx, ebx
+
+section .keep_117f7 align=1 vstart=0x117f7 follows=.keep_117c6
     xor ah, ah
-    shl edx, cl
-    mov dword [esp + 0x14], eax
-    cmp edx, 1
+
+section .keep_11802 align=1 vstart=0x11802 follows=.keep_117f7
     jle short .hide_up_arrow
-    test cl, cl
+
+section .keep_11806 align=1 vstart=0x11806 follows=.keep_11802
     je short .hide_up_arrow
-    mov esi, 1
+
+section .keep_1180d align=1 vstart=0x1180d follows=.keep_11806
     jmp short .check_up_arrow
 
-.hide_up_arrow:
-    xor esi, esi
-
-.check_up_arrow:
-    test si, si
+section .keep_11814 align=1 vstart=0x11814 follows=.keep_1180d
     je short .check_down_arrow
-    mov ebx, dword [window_bottom]
-    push ebx
-    mov ecx, dword [window_right]
-    push ecx
-    mov esi, dword [window_top]
-    push esi
-    mov ebp, dword [window_left]
-    push ebp
-    push 0x12
-    push 0
-    push 0
-    mov edx, 0x40000
-    mov eax, 0x980000
-    push strict dword 0x17d
-    mov ebx, 0x10000
-    xor ecx, ecx
-    call draw_tile
 
-.check_down_arrow:
-    cmp word [esp + 0x14], 0
+section .keep_11859 align=1 vstart=0x11859 follows=.keep_11814
     je short .check_scroll_input
-    mov eax, dword [window_bottom]
-    push eax
-    mov edx, dword [window_right]
-    push edx
-    mov ebx, dword [window_top]
-    push ebx
-    mov ecx, dword [window_left]
-    push ecx
-    push 0x12
-    push 0
-    push 0
-    mov eax, 0x980000
-    mov edx, 0x2d0000
-    push strict dword 0x17e
-    mov ebx, 0x10000
-    xor ecx, ecx
-    call draw_tile
 
-.check_scroll_input:
-    mov dx, word [scroll_step]
-    movsx eax, word [cursor_y]
-    add edx, edx
-    cmp eax, 0x5b
+section .keep_118aa align=1 vstart=0x118aa follows=.keep_11859
     jne short .check_scroll_up
-    movsx eax, word [inventory_scroll]
-    cmp eax, 0x44
+
+section .keep_118b6 align=1 vstart=0x118b6 follows=.keep_118aa
     jge short .start_grid
-    mov bx, word [inventory_scroll]
-    add ebx, edx
-    movsx eax, bx
-    mov word [inventory_scroll], bx
-    cmp eax, 0x44
+
+section .keep_118ce align=1 vstart=0x118ce follows=.keep_118b6
     jle short .start_grid
-    mov word [inventory_scroll], 0x44
+
+section .keep_118d9 align=1 vstart=0x118d9 follows=.keep_118ce
     jmp short .start_grid
 
-.check_scroll_up:
-    cmp eax, 0x6e
+section .keep_118de align=1 vstart=0x118de follows=.keep_118d9
     jne short .start_grid
-    movsx eax, word [inventory_scroll]
-    cmp eax, -0x5c
+
+section .keep_118ea align=1 vstart=0x118ea follows=.keep_118de
     jl short .start_grid
-    mov si, word [inventory_scroll]
-    sub esi, edx
-    movsx eax, si
-    mov word [inventory_scroll], si
-    cmp eax, -0x5c
+
+section .keep_11902 align=1 vstart=0x11902 follows=.keep_118ea
     jge short .start_grid
-    mov word [inventory_scroll], 0xffa4
+
+section .keep_1190d align=1 vstart=0x1190d follows=.keep_11902
 
 ; Visit each visible cell and remember the row and column under the cursor.
 .start_grid:
