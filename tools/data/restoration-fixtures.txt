@@ -318,3 +318,4 @@ check_drawrooms_scan --exe {exe} --output {build}/drawrooms-scan-behavior.json |
 check_scansector_entry --exe {exe} --output {build}/scansector-entry-behavior.json | scnentry
 check_scansector_portals --exe {exe} --output {build}/scansector-portals-behavior.json | scnporta scnentry
 check_scansector_bunches --exe {exe} --output {build}/scansector-bunches-behavior.json | scnbunch scnporta
+check_scansector_clipping --exe {exe} --output {build}/scansector-clipping-behavior.json | scnclip scnbunch

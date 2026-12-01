@@ -774,3 +774,4 @@ engine/drawrooms_scan roomscan
 engine/scansector_entry scnentry
 engine/scansector_portals scnporta
 engine/scansector_bunches scnbunch
+engine/scansector_clipping scnclip
