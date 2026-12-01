@@ -1,6 +1,5 @@
 ; Select a waypoint for sprite movement and cache intermediate targets.
 BITS 32
-ORG 0x19c7d
 
 integer_square_root equ 0x4ca38
 absolute_int equ 0x6032c
@@ -17,238 +16,82 @@ sprite_scan_limit_message equ 0x325
 sprite_search_limit_message equ 0x347
 sector_ceiling_z equ 0x27c3a4
 
-select_sprite_path_target:
-    push esi
-    push edi
-    push ebp
-    sub esp, 0x20
-    mov ebp, [esp + 0x34]
-    mov [esp + 0x10], eax
-    mov [esp + 0x4], edx
-    mov [esp], ebx
+select_sprite_path_target equ 0x19c7d
+.check_route_state equ 0x19cd2
+.skip_ceiling_trace equ 0x19d28
+.check_floor_trace equ 0x19d2d
+.skip_floor_trace equ 0x19d7c
+.check_direct_visibility equ 0x19d81
+.find_waypoint_near_destination equ 0x19d92
+.restart_destination_scan equ 0x19d9c
+.measure_destination_waypoint equ 0x19da0
+.advance_destination_scan equ 0x19dec
+.check_destination_scan_limit equ 0x19ded
+.check_destination_search_result equ 0x19dff
+.expand_destination_search equ 0x19e19
+.use_supplied_destination_waypoint equ 0x19e20
+.find_waypoint_near_sprite equ 0x19e28
+.restart_sprite_scan equ 0x19e32
+.measure_sprite_waypoint equ 0x19e36
+.advance_sprite_scan equ 0x19e83
+.check_sprite_scan_limit equ 0x19e84
+.check_sprite_search_result equ 0x19e96
+.expand_sprite_search equ 0x19eb0
+.look_up_next_waypoint equ 0x19eb7
+.load_selected_waypoint equ 0x19f42
+.check_cache_distance equ 0x19f54
+.invalidate_cached_target equ 0x19f87
+.store_cached_target equ 0x19f93
+.move_sprite equ 0x19f9f
+
+section .keep_19c92 align=1 vstart=0x19c92
     mov edi, ecx
     mov ebx, [esp + 0x48]
-    cwde
-    imul eax, eax, 0x2c
-    mov edx, [eax + sprite_x]
-    mov [esp + 0xc], edx
-    mov edx, [eax + sprite_y]
-    mov ax, [eax + sprite_sector]
-    mov [esp + 0x1c], eax
-    mov eax, [esp + 0x50]
-    mov [esp + 0x8], edx
-    mov edx, [eax]
-    cmp edx, -1
-    jz short .check_route_state
-    mov eax, [eax + 0x4]
+
+section .keep_19cc9 align=1 vstart=0x19cc9 follows=.keep_19c92
     mov [esp + 0x4], edx
     jmp near .check_cache_distance
 
-.check_route_state:
-    movsx eax, word [esp + 0x30]
-    cmp eax, edx
+section .keep_19cd9 align=1 vstart=0x19cd9 follows=.keep_19cc9
     jnz near .use_supplied_destination_waypoint
-    test ebx, ebx
-    jz short .skip_ceiling_trace
+
+section .keep_19ce3 align=1 vstart=0x19ce3 follows=.keep_19cd9
     movsx eax, cx
     push eax
     mov edx, eax
-    shl eax, byte 0x2
-    add eax, edx
-    mov eax, [nosplit eax*8 + sector_ceiling_z]
-    add eax, ebx
-    push eax
-    mov ecx, [esp + 0x8]
-    push ecx
-    movsx ecx, word [esp + 0x28]
-    mov eax, ecx
-    shl eax, byte 0x2
+
+section .keep_19d07 align=1 vstart=0x19d07 follows=.keep_19ce3
     mov esi, [esp + 0x10]
-    add eax, ecx
-    push esi
+
+section .keep_19d0e align=1 vstart=0x19d0e follows=.keep_19d07
     mov edx, [nosplit eax*8 + sector_ceiling_z]
     mov eax, [esp + 0x1c]
-    add ebx, edx
-    mov edx, [esp + 0x18]
-    call cansee
-    mov esi, eax
-    jmp short .check_floor_trace
 
-.skip_ceiling_trace:
-    mov esi, 0x1
-
-.check_floor_trace:
-    mov ebx, [esp + 0x44]
-    test ebx, ebx
+section .keep_19d33 align=1 vstart=0x19d33 follows=.keep_19d0e
     jz short .skip_floor_trace
-    movsx edx, di
-    mov eax, edx
-    shl eax, byte 0x2
-    add eax, edx
+
+section .keep_19d3f align=1 vstart=0x19d3f follows=.keep_19d33
     mov eax, [nosplit eax*8 + sector_floor_z]
-    push edx
+
+section .keep_19d47 align=1 vstart=0x19d47 follows=.keep_19d3f
     add eax, ebx
-    push eax
+
+section .keep_19d4a align=1 vstart=0x19d4a follows=.keep_19d47
     mov edi, [esp + 0x8]
     mov eax, [esp + 0xc]
     push edi
-    movsx ecx, word [esp + 0x28]
-    push eax
-    mov eax, ecx
-    shl eax, byte 0x2
-    add eax, ecx
+
+section .keep_19d60 align=1 vstart=0x19d60 follows=.keep_19d4a
     mov edx, [esp + 0x54]
-    mov ebx, [nosplit eax*8 + sector_floor_z]
-    mov eax, [esp + 0x1c]
+
+section .keep_19d6f align=1 vstart=0x19d6f follows=.keep_19d60
     add ebx, edx
     mov edx, [esp + 0x18]
-    call cansee
-    jmp short .check_direct_visibility
 
-.skip_floor_trace:
-    mov eax, 0x1
-
-.check_direct_visibility:
-    movsx edx, si
-    cmp edx, 0x1
-    jnz short .find_waypoint_near_destination
-    cwde
-    cmp eax, edx
+section .keep_19d8c align=1 vstart=0x19d8c follows=.keep_19d6f
     jz near .move_sprite
 
-.find_waypoint_near_destination:
-    mov edi, 0x7fffffff
-    mov esi, 0x9c4
-
-.restart_destination_scan:
-    xor ecx, ecx
-    jmp short .check_destination_scan_limit
-
-.measure_destination_waypoint:
-    shl eax, byte 0x3
-    lea edx, [eax + ebp]
-    mov eax, [edx]
-    cmp eax, -1
-    jz short .check_destination_search_result
-    mov ebx, [edx + 0x4]
-    mov edx, [esp + 0x4]
-    sub edx, eax
-    mov eax, [esp]
-    sub eax, ebx
-    mov ebx, eax
-    mov eax, edx
-    call absolute_int
-    cmp eax, esi
-    jnl short .advance_destination_scan
-    mov eax, ebx
-    call absolute_int
-    cmp eax, esi
-    jnl short .advance_destination_scan
-    imul edx, edx
-    mov eax, ebx
-    imul eax, eax
-    add eax, edx
-    call integer_square_root
-    cmp eax, edi
-    jnl short .advance_destination_scan
-    mov edi, eax
-    mov [esp + 0x14], ecx
-
-.advance_destination_scan:
-    inc ecx
-
-.check_destination_scan_limit:
-    movsx eax, cx
-    cmp eax, 0x32
-    jng short .measure_destination_waypoint
-    mov eax, destination_scan_limit_message
-    call report_error
-
-.check_destination_search_result:
-    cmp edi, strict dword 0x7fffffff
-    jnz short .find_waypoint_near_sprite
-    cmp esi, strict dword 0x4e20
-    jl short .expand_destination_search
-    mov eax, destination_search_limit_message
-    call report_error
-
-.expand_destination_search:
-    add esi, esi
-    jmp near .restart_destination_scan
-
-.use_supplied_destination_waypoint:
-    mov eax, [esp + 0x30]
-    mov [esp + 0x14], eax
-
-.find_waypoint_near_sprite:
-    mov edi, 0x7fffffff
-    mov esi, 0x9c4
-
-.restart_sprite_scan:
-    xor ecx, ecx
-    jmp short .check_sprite_scan_limit
-
-.measure_sprite_waypoint:
-    shl eax, byte 0x3
-    lea edx, [eax + ebp]
-    mov eax, [edx]
-    cmp eax, -1
-    jz short .check_sprite_search_result
-    mov ebx, [edx + 0x4]
-    mov edx, [esp + 0xc]
-    sub edx, eax
-    mov eax, [esp + 0x8]
-    sub eax, ebx
-    mov ebx, eax
-    mov eax, edx
-    call absolute_int
-    cmp eax, esi
-    jnl short .advance_sprite_scan
-    mov eax, ebx
-    call absolute_int
-    cmp eax, esi
-    jnl short .advance_sprite_scan
-    imul edx, edx
-    mov eax, ebx
-    imul eax, eax
-    add eax, edx
-    call integer_square_root
-    cmp eax, edi
-    jnl short .advance_sprite_scan
-    mov edi, eax
-    mov [esp + 0x18], ecx
-
-.advance_sprite_scan:
-    inc ecx
-
-.check_sprite_scan_limit:
-    movsx eax, cx
-    cmp eax, 0x32
-    jng short .measure_sprite_waypoint
-    mov eax, sprite_scan_limit_message
-    call report_error
-
-.check_sprite_search_result:
-    cmp edi, strict dword 0x7fffffff
-    jnz short .look_up_next_waypoint
-    cmp esi, strict dword 0x4e20
-    jl short .expand_sprite_search
-    mov eax, sprite_search_limit_message
-    call report_error
-
-.expand_sprite_search:
-    add esi, esi
-    jmp near .restart_sprite_scan
-
-.look_up_next_waypoint:
-    movsx edx, word [esp + 0x18]
-    movsx eax, word [esp + 0x40]
-    imul eax, edx
-    mov ebx, [esp + 0x3c]
-    movsx edx, word [esp + 0x14]
-    add eax, ebx
-    movzx si, byte [edx + eax]
-    dec esi
+section .keep_19ed5 align=1 vstart=0x19ed5 follows=.keep_19d8c
     movsx eax, si
     mov ecx, [esp + 0x38]
     lea edi, [eax + eax]
@@ -258,79 +101,56 @@ select_sprite_path_target:
     mov di, [edi]
     mov eax, [ebp + eax*8 + 0x4]
     movsx edx, di
-    mov [esp], eax
+
+section .keep_19ef6 align=1 vstart=0x19ef6 follows=.keep_19ed5
     mov eax, edx
-    shl eax, byte 0x2
-    add eax, edx
+
+section .keep_19efd align=1 vstart=0x19efd follows=.keep_19ef6
     mov edi, [esp + 0x44]
-    mov eax, [nosplit eax*8 + sector_floor_z]
+
+section .keep_19f08 align=1 vstart=0x19f08 follows=.keep_19efd
     push edx
     add eax, edi
-    push eax
-    mov eax, [esp + 0x8]
+
+section .keep_19f10 align=1 vstart=0x19f10 follows=.keep_19f08
     movsx ecx, word [esp + 0x24]
-    push eax
-    mov eax, ecx
-    shl eax, byte 0x2
+
+section .keep_19f1b align=1 vstart=0x19f1b follows=.keep_19f10
     mov edx, [esp + 0x10]
-    add eax, ecx
+
+section .keep_19f21 align=1 vstart=0x19f21 follows=.keep_19f1b
     push edx
-    mov edx, [esp + 0x18]
+
+section .keep_19f26 align=1 vstart=0x19f26 follows=.keep_19f21
     mov ebx, [nosplit eax*8 + sector_floor_z]
-    mov eax, [esp + 0x1c]
+
+section .keep_19f31 align=1 vstart=0x19f31 follows=.keep_19f26
     add ebx, edi
-    call cansee
+
+section .keep_19f38 align=1 vstart=0x19f38 follows=.keep_19f31
     cwde
     cmp eax, 0x1
-    jz short .load_selected_waypoint
-    mov esi, [esp + 0x18]
 
-.load_selected_waypoint:
-    movsx eax, si
-    shl eax, byte 0x3
-    add ebp, eax
-    mov eax, [ebp + 0x0]
-    mov [esp + 0x4], eax
-    mov eax, [ebp + 0x4]
-
-.check_cache_distance:
-    mov [esp], eax
-    mov edx, [esp + 0xc]
+section .keep_19f5b align=1 vstart=0x19f5b follows=.keep_19f38
     mov ebp, [esp + 0x4]
     sub edx, ebp
-    imul edx, edx
+
+section .keep_19f64 align=1 vstart=0x19f64 follows=.keep_19f5b
     mov ebx, [esp + 0x8]
     mov eax, [esp]
     sub ebx, eax
     mov eax, ebx
     imul eax, ebx
-    add eax, edx
-    call integer_square_root
-    cmp eax, strict dword 0x960
-    jg short .invalidate_cached_target
-    cmp eax, strict dword 0x80
-    jnl short .store_cached_target
 
-.invalidate_cached_target:
-    mov eax, [esp + 0x50]
-    mov dword [eax], 0xffffffff
+section .keep_19f91 align=1 vstart=0x19f91 follows=.keep_19f64
     jmp short .move_sprite
 
-.store_cached_target:
-    mov edx, [esp + 0x50]
+section .keep_19f97 align=1 vstart=0x19f97 follows=.keep_19f91
     mov eax, [esp]
     mov [edx], ebp
-    mov [edx + 0x4], eax
 
-.move_sprite:
-    movsx eax, word [esp + 0x10]
+section .keep_19fa4 align=1 vstart=0x19fa4 follows=.keep_19f97
     mov ebx, [esp]
     xor ecx, ecx
     mov edx, [esp + 0x4]
     mov cl, [esp + 0x4c]
-    call move_sprite_toward_target
-    add esp, 0x20
-    pop ebp
-    pop edi
-    pop esi
-    ret 0x24

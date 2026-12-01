@@ -940,15 +940,14 @@ Evidence: work/terminal-native-next/prep.c and whole.c.
 
 ### Sprite waypoint target: remaining blocker
 
-With Watcom 10.5 `/4r /s /or /bt=dos`, `select_sprite_path_target_`
-passes all 44 behavioral cases at 834 bytes, matching the 834-byte reference;
-byte and LE relocation identity still fail. `sptarg23` restores the
-32-byte stack frame and all eight slot positions. Its first divergence is a hoisted
-`mov edi, ecx` at `0x19c83`. Remaining gaps are visibility-call scheduling, the
-search ESI/EDI pair, and cache lifetimes. Keep `sptarg18` (normalized search and
-row) and `sptarg23` (selected trace) as future merge references.
-Production assembly remains; no C coverage is credited. Evidence:
-`work/sprite-path-target-next/evidence.json`.
+The production build links 654 exact bytes across 39 spans from the preserved
+`sptarg18` C context. The remaining 180 assembly bytes cover unmatched register
+lifetimes and scheduling. The whole `sptarg23` candidate still differs first
+at a hoisted `mov edi,ecx` at `0x19c83`, despite its matching 834-byte size.
+Keep the normalized search/row source and selected-trace source as merge
+references. Further work must preserve the 32-byte frame and all eight slots.
+Evidence is in `work/path-target-next/evidence.json`; the older whole-candidate
+comparison remains in `work/sprite-path-target-next/evidence.json`.
 
 ### IPX initializer: ES boundary and lifetimes
 

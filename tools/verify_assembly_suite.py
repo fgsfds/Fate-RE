@@ -3710,6 +3710,38 @@ SAVE_PREVIEW_PARTS = (
 )
 SAVE_PREVIEW_POINTERS = {236047: 2636952, 236081: 539898, 236089: 929580, 236098: 2637997, 236108: 707244, 236114: 2637997, 236121: 896412, 236127: 1011900, 236142: 707244, 236149: 539898, 236158: 896348, 236165: 707308, 236171: 1011900, 236190: 707308, 236197: 539898, 236206: 896284, 236213: 707180, 236219: 1011900, 236234: 707180, 236241: 539898, 236250: 929676, 236257: 707116, 236263: 1011900, 236278: 707116, 236287: 539898, 236297: 896540, 236304: 707372, 236312: 1011900, 236327: 539898, 236335: 929932, 236343: 657916, 236361: 1011900, 236380: 657916, 236389: 539898, 236397: 896252, 236430: 535524, 236440: 1040106, 236448: 1040104, 236455: 539898, 236470: 896143, 236482: 896140, 236492: 896142, 236499: 896141, 236509: 896252, 236528: 3130300, 236535: 535524, 236547: 539898, 236555: 929580, 236564: 2637997, 236580: 2047936, 236594: 2047936}
 
+PATH_TARGET_PARTS = (
+    ('path_target_asm_19c92', 105618, 6),
+    ('path_target_asm_19cc9', 105673, 9),
+    ('path_target_asm_19cd9', 105689, 6),
+    ('path_target_asm_19ce3', 105699, 6),
+    ('path_target_asm_19d07', 105735, 4),
+    ('path_target_asm_19d0e', 105742, 11),
+    ('path_target_asm_19d33', 105779, 2),
+    ('path_target_asm_19d3f', 105791, 7),
+    ('path_target_asm_19d47', 105799, 2),
+    ('path_target_asm_19d4a', 105802, 9),
+    ('path_target_asm_19d60', 105824, 4),
+    ('path_target_asm_19d6f', 105839, 6),
+    ('path_target_asm_19d8c', 105868, 6),
+    ('path_target_asm_19ed5', 106197, 30),
+    ('path_target_asm_19ef6', 106230, 2),
+    ('path_target_asm_19efd', 106237, 4),
+    ('path_target_asm_19f08', 106248, 3),
+    ('path_target_asm_19f10', 106256, 5),
+    ('path_target_asm_19f1b', 106267, 4),
+    ('path_target_asm_19f21', 106273, 1),
+    ('path_target_asm_19f26', 106278, 7),
+    ('path_target_asm_19f31', 106289, 2),
+    ('path_target_asm_19f38', 106296, 4),
+    ('path_target_asm_19f5b', 106331, 6),
+    ('path_target_asm_19f64', 106340, 14),
+    ('path_target_asm_19f91', 106385, 2),
+    ('path_target_asm_19f97', 106391, 5),
+    ('path_target_asm_19fa4', 106404, 13),
+)
+PATH_TARGET_POINTERS = {105630: 2637984, 105640: 2637988, 105647: 2638008, 105713: 3130276, 105745: 3130276, 105794: 3130280, 105831: 3130280, 105974: 525016, 106000: 525049, 106125: 525093, 106151: 525127, 106244: 3130280, 106281: 3130280}
+
 ROUTINES = [
     ('allocate_video_dos_memory', 'fate/allocate_video_dos_memory.asm', 'allocate_video_dos_memory.bin', 0x43a50, 216,
      {15: 0x93fec, 28: 0x93fe8, 75: 0x81944, 102: 0x93fec, 113: 0x306b80, 118: 0x43a1d, 129: 0x306b80, 160:
@@ -4566,9 +4598,9 @@ ROUTINES = [
       554: 0x2b00a0, 587: 0x2b00a0, 750: 0x1022c0, 763: 0x10289f, 775: 0x1022c0, 789: 0x10289f, 801: 0xfa994,
       811: 0x10289f, 832: 0x1022c0, 875: 0x1022c0, 897: 0xfa994, 904: 0x2b00a0, 935: 0xfa994, 942: 0x2b00a0,
       1015: 0x2fc3c2, 1068: 0x274020, 1100: 0x2fc3a8, 1107: 0xf9214}),
-    ('select_sprite_path_target', 'fate/sprite_path_target.asm', 'sprite_path_target.bin', 0x19c7d, 834,
-     {33: 0x2840a0, 43: 0x2840a4, 50: 0x2840b8, 116: 0x2fc3a4, 148: 0x2fc3a4, 197: 0x2fc3a8, 234: 0x2fc3a8,
-      377: 0x802d8, 403: 0x802f9, 528: 0x80325, 554: 0x80347, 647: 0x2fc3a8, 684: 0x2fc3a8}),
+    *((name, 'fate/sprite_path_target.asm', 'sprite_path_target.bin', address, size,
+       {site-address: target for site,target in PATH_TARGET_POINTERS.items() if address <= site < address+size})
+      for name,address,size in PATH_TARGET_PARTS),
     ('encounter_spawn_prefix', 'fate/level_encounter.asm', 'level_encounter.bin', 0x1df5b, 597,
      {3: 0x92814, 19: 0x92814, 47: 0xf7124, 58: 0x2840c8, 76: 0x2840a0,
       106: 0x2840a4, 143: 0x92814, 175: 0xfdec0, 199: 0x2fc3c2, 213: 0x2fc3c2,
@@ -5747,7 +5779,7 @@ GROUP_SLICES = {
                 'thline_': (0, 290), 'thlineskipmodify_': (80, 290)}
 
 # The renderers pack their NASM sections in part order.
-for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS, DRAWALLS_PARTS, GETZRANGE_PARTS, CLIPMOVE_PARTS, GETCLIPLINES_PARTS, NEARTAG_PARTS, HITSCAN_PARTS, ROTATED_SPRITE_PARTS, DRAWMAPVIEW_PARTS, CLIPPOLY_PARTS, FILLPOLYGON_PARTS, DRAW_2D_MAP_PARTS, DRAWROOMS_PARTS, SCANSECTOR_PARTS, GROUSCAN_PARTS, MAP_OVERLAY_PARTS, INVENTORY_PANEL_PARTS, SAVE_PREVIEW_PARTS):
+for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS, DRAWALLS_PARTS, GETZRANGE_PARTS, CLIPMOVE_PARTS, GETCLIPLINES_PARTS, NEARTAG_PARTS, HITSCAN_PARTS, ROTATED_SPRITE_PARTS, DRAWMAPVIEW_PARTS, CLIPPOLY_PARTS, FILLPOLYGON_PARTS, DRAW_2D_MAP_PARTS, DRAWROOMS_PARTS, SCANSECTOR_PARTS, GROUSCAN_PARTS, MAP_OVERLAY_PARTS, INVENTORY_PANEL_PARTS, SAVE_PREVIEW_PARTS, PATH_TARGET_PARTS):
     _group_size = sum(size for _, _, size in _parts)
     _group_offset = 0
     for _name, _, _size in _parts:
@@ -6048,8 +6080,8 @@ DATA_POINTER_SITES = {
     'move_sprite_toward_target': (25, 36, 42, 95, 103, 126, 133, 304, 331, 347, 360, 369,
                                          408, 441, 554, 587, 750, 763, 775, 789, 801, 811, 832, 875,
                                          897, 904, 935, 942, 1015, 1068, 1100, 1107),
-    'select_sprite_path_target': (33, 43, 50, 116, 148, 197, 234, 377, 403, 528, 554, 647,
-                                         684),
+    **{name: tuple(site-address for site in PATH_TARGET_POINTERS if address <= site < address+size)
+       for name,address,size in PATH_TARGET_PARTS},
     'configure_text_rows_in_text_mode': (12, 53, 89, 203, 215, 315),
     'configure_text_rows_in_graphics_mode': (10, 87, 147, 191, 226),
     'configure_other_text_font': (159, 165, 197),
