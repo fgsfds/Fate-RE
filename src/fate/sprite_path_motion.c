@@ -45,9 +45,9 @@ typedef union {
     struct { unsigned char low, high; } byte;
 } RandomWord;
 
-void move_sprite_toward_target(volatile int,long,long,unsigned char);
+void move_sprite_toward_target(int,long,long,unsigned char);
 #pragma aux move_sprite_toward_target parm [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
-void move_sprite_toward_target(volatile int sprite_raw,long target_x,long target_y,unsigned char scale)
+void move_sprite_toward_target(int sprite_raw,long target_x,long target_y,unsigned char scale)
 {
     MovementFrame frame;
     Sprite *sprite;
@@ -150,4 +150,27 @@ long movement_divide_32(long);
 long movement_divide_32(long value)
 {
     return value / 32;
+}
+
+#pragma code_seg("MVINPUT")
+extern long movement_input_y(void);
+#pragma aux movement_input_y = "" value [ebx] modify exact [];
+extern unsigned char movement_input_scale(void);
+#pragma aux movement_input_scale = "" value [cl] modify exact [];
+extern Sprite *movement_live_sprite(void);
+#pragma aux movement_live_sprite = "" value [esi] modify exact [];
+
+void movement_store_inputs(volatile MovementFrame);
+#pragma aux movement_store_inputs modify exact [];
+void movement_store_inputs(volatile MovementFrame frame)
+{
+    frame.target_y = movement_input_y();
+    frame.move_scale = movement_input_scale();
+}
+
+long movement_original_x(void);
+#pragma aux movement_original_x value [eax] modify exact [eax];
+long movement_original_x(void)
+{
+    return movement_live_sprite()->x;
 }

@@ -3743,8 +3743,8 @@ PATH_TARGET_PARTS = (
 PATH_TARGET_POINTERS = {105630: 2637984, 105640: 2637988, 105647: 2638008, 105713: 3130276, 105745: 3130276, 105794: 3130280, 105831: 3130280, 105974: 525016, 106000: 525049, 106125: 525093, 106151: 525127, 106244: 3130280, 106281: 3130280}
 
 PATH_MOVEMENT_PARTS = (
-    ('path_movement_asm_19809', 104457, 12),
-    ('path_movement_asm_19818', 104472, 23),
+    ('path_movement_asm_19809', 104457, 1),
+    ('path_movement_asm_19829', 104489, 6),
     ('path_movement_asm_19831', 104497, 11),
     ('path_movement_asm_19849', 104521, 62),
     ('path_movement_asm_1988b', 104587, 4),
@@ -3764,7 +3764,7 @@ PATH_MOVEMENT_PARTS = (
     ('path_movement_asm_19933', 104755, 4),
     ('path_movement_asm_1993a', 104762, 2),
     ('path_movement_asm_19941', 104769, 9),
-    ('path_movement_asm_19967', 104807, 45),
+    ('path_movement_asm_19967', 104807, 30),
     ('path_movement_asm_199a1', 104865, 6),
     ('path_movement_asm_199b5', 104885, 2),
     ('path_movement_asm_199c7', 104903, 7),

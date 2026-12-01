@@ -940,14 +940,15 @@ Evidence: work/terminal-native-next/prep.c and whole.c.
 
 ### Sprite path movement: entry lifetimes
 
-The ordinary-C draft uses 1,136 bytes versus the 1,157-byte reference with
-Watcom 10.5 `/4r /s /or /bt=dos`. It passes the 18 stubbed behavioral cases;
-539 bytes qualify for production placement. The first whole-body mismatch at
-`0x19809` is a volatile stack reload in place of CWDE, followed by EAX-based
-sprite multiplication and a separate ESI base addition. The original keeps
-the unscaled sprite index in EAX and multiplies directly into ESI.
-Try a nonvolatile sprite parameter to retain that shared index, then requalify
-all accepted slices. Evidence is in `work/path-movement-next/evidence.json`.
+The production build links 582 bytes across 62 spans and retains 575 assembly
+bytes. A nonvolatile sprite parameter recovers the actor-index and sine-index
+arithmetic; guarded C operations preserve the entry stores and sprite-X load.
+The whole main context is 1,134 bytes versus 1,157. Its first mismatch at
+`0x19801` is a stack reload before the original input stores. An AX-input
+variant matches the 49-byte entry but disrupts later lifetimes, qualifying only
+530 bytes. Keep the merged context in `work/path-movement-merge-next`.
+Next test an EBX-bound cosine product before its shift and scale multiplication,
+with Watcom 10.5 `/4r /s /or /bt=dos`, and requalify all accepted slices.
 
 ### Sprite waypoint target: remaining blocker
 

@@ -33,18 +33,14 @@ move_sprite_toward_target equ 0x197f8
 .commit_position equ 0x19c07
 .return equ 0x19c76
 
+
 section .keep_19809 align=1 vstart=0x19809
     cwde
-    imul esi, eax, 0x2c
-    mov di, [nosplit eax*2 + sprite_actor_index]
 
-section .keep_19818 align=1 vstart=0x19818 follows=.keep_19809
-    mov dx, [nosplit eax*2 + avoidance_angle_offset]
-    add esi, sprite_x
-    test dx, dx
+section .keep_19829 align=1 vstart=0x19829 follows=.keep_19809
     jnz near .check_avoidance
 
-section .keep_19831 align=1 vstart=0x19831 follows=.keep_19818
+section .keep_19831 align=1 vstart=0x19831 follows=.keep_19829
     mov eax, ebp
     mov ecx, [esi]
     mov ebx, [esi + 0x4]
@@ -134,9 +130,6 @@ section .keep_19967 align=1 vstart=0x19967 follows=.keep_19941
     jl near .check_avoidance
     movsx ecx, word [esi + 0x1c]
     lea edx, [ecx + 0x800]
-    and edx, strict dword 0x7ff
-    add edx, edx
-    movsx edx, word [edx + sine_table]
 
 section .keep_199a1 align=1 vstart=0x199a1 follows=.keep_19967
     lea edx, [ecx + 0x600]
