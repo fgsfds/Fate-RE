@@ -765,3 +765,4 @@ engine/fillpolygon_opaque polyopaq
 engine/fillpolygon_masked polymask
 engine/fillpolygon_planar_masked polyplan
 engine/draw_2d_map_visibility mapvis
+engine/draw_2d_map_wall_lines maplines
