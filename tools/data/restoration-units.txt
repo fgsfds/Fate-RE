@@ -789,3 +789,4 @@ fate/map_overlay_sprites ovmapspr
 fate/map_overlay_interpolation ovinterp
 fate/map_overlay_facing ovfacing
 fate/map_overlay_arrow ovarrv3
+fate/map_overlay_billboard ovbill

@@ -342,53 +342,22 @@ section .keep_32e99 align=1 vstart=0x32e99 follows=.keep_32e90
     imul ebx
     shrd eax, edx, byte 0x10
 
-section .keep_32f53 align=1 vstart=0x32f53 follows=.keep_32e99
-    mov eax, [presentation_height]
-    shl eax, byte 0xb
-    mov ebx, [esp + 0x30]
-    lea ecx, [esi + eax]
-    mov edx, [presentation_width]
-    mov esi, [esp + 0xa0]
-    push edi
-    sub esi, ebp
-    mov edi, [esp + 0x94]
-    add esi, eax
-    mov eax, [esp + 0xa0]
-    shl edx, byte 0xb
-    add eax, edi
-    add ebx, edx
-    add eax, edx
-    mov edx, esi
+.branch_32f92 equ 0x32f92
+
+section .keep_32f8d align=1 vstart=0x32f8d follows=.keep_32e99
     jmp near .branch_3374d
 
-.branch_32f92:
-    mov edx, [esp + 0x74]
-    mov ecx, [esp + 0x74]
-    xor ebx, ebx
-    sar edx, byte 0x3
-    and ecx, 0x7
-    mov bl, [edx + engine_1ecd20]
-    mov edx, 0x1
-    shl edx, cl
-    and edx, ebx
-    test edx, edx
+section .keep_32fb3 align=1 vstart=0x32fb3 follows=.keep_32f8d
     jng near .branch_33752
-    cmp dword [esp + 0x4], 0x60
+
+section .keep_32fbe align=1 vstart=0x32fbe follows=.keep_32fb3
     jng near .branch_33752
     movsx edx, word [esp]
-    movsx ecx, word [ebp + 0x1c]
-    mov esi, [esp + 0x28]
-    sub ecx, edx
-    movsx eax, word [nosplit eax*2 + player_sprite]
-    and ecx, strict dword 0x7ff
-    cmp eax, esi
-    jnz short .branch_32ff8
-    xor edi, edi
-    xor eax, esi
-    xor ecx, ecx
-    mov [esp + 0x9c], edi
-    mov [esp + 0xa0], eax
 
+section .keep_32fe2 align=1 vstart=0x32fe2 follows=.keep_32fbe
+    jnz short .branch_32ff8
+
+section .keep_32ff8 align=1 vstart=0x32ff8 follows=.keep_32fe2
 .branch_32ff8:
     mov edx, [window_bottom]
     mov ax, [ebp + 0xc]

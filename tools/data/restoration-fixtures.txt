@@ -334,3 +334,4 @@ check_map_overlay_sprites --exe {exe} --output {build}/map-overlay-sprites.json 
 check_map_overlay_interpolation --exe {exe} --output {build}/map-overlay-interpolation.json | ovinterp ovmapspr
 check_map_overlay_facing --exe {exe} --output {build}/map-overlay-facing.json | ovfacing
 check_map_overlay_arrow --exe {exe} --output {build}/map-overlay-arrow.json | ovarrv3
+check_map_overlay_billboard --exe {exe} --output {build}/map-overlay-billboard.json | ovbill ovarrv3

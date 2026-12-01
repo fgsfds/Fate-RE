@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 6568,
-  "unique_code_bytes": 260940,
-  "le_pointers": 14466,
+  "routines": 6574,
+  "unique_code_bytes": 261082,
+  "le_pointers": 14470,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -6837,6 +6837,66 @@
       "raw_offset": "0x5854e",
       "loaded_address": "0x32f4e",
       "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "map_overlay_billboard_32f53_",
+      "object": "ovbill.obj",
+      "object_sha256": "73c99137bd311002398e27f2eca8ec02068ddc821b3c68caa3d7d470a00814c8",
+      "sha256": "818cd3668612a7a820aa7390d7aa472d84331f1b84d6db692ffaf97e28c15419",
+      "raw_offset": "0x58553",
+      "loaded_address": "0x32f53",
+      "bytes": 29,
+      "le_pointers": 2
+    },
+    {
+      "symbol": "map_overlay_billboard_32f70_",
+      "object": "ovbill.obj",
+      "object_sha256": "73c99137bd311002398e27f2eca8ec02068ddc821b3c68caa3d7d470a00814c8",
+      "sha256": "77b0e39e190a5fa4473aa81ff1a002e6b820a367a7e3db503b6efe9d767657f1",
+      "raw_offset": "0x58570",
+      "loaded_address": "0x32f70",
+      "bytes": 29,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "map_overlay_billboard_32f92_",
+      "object": "ovbill.obj",
+      "object_sha256": "73c99137bd311002398e27f2eca8ec02068ddc821b3c68caa3d7d470a00814c8",
+      "sha256": "96d311df7e28bf60978d95515219d6f881c7d12e30e9c4bde31a56f811f8984e",
+      "raw_offset": "0x58592",
+      "loaded_address": "0x32f92",
+      "bytes": 33,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "map_overlay_billboard_32fb9_",
+      "object": "ovbill.obj",
+      "object_sha256": "73c99137bd311002398e27f2eca8ec02068ddc821b3c68caa3d7d470a00814c8",
+      "sha256": "35dd95ff6cdeaa9a02d1b3fd8075b68975ec3e63f711c4ea1bc946f640516fcf",
+      "raw_offset": "0x585b9",
+      "loaded_address": "0x32fb9",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "map_overlay_billboard_32fc8_",
+      "object": "ovbill.obj",
+      "object_sha256": "73c99137bd311002398e27f2eca8ec02068ddc821b3c68caa3d7d470a00814c8",
+      "sha256": "0fefdd4d2aa31d4c149e6d53753cd0e52a36a84e826bda94d5689df763ce889d",
+      "raw_offset": "0x585c8",
+      "loaded_address": "0x32fc8",
+      "bytes": 26,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "map_overlay_billboard_32fe4_",
+      "object": "ovbill.obj",
+      "object_sha256": "73c99137bd311002398e27f2eca8ec02068ddc821b3c68caa3d7d470a00814c8",
+      "sha256": "821b6ce18f8134975e1db75de9ea1af7dea167d9a9e398cecc2d49b94ee784b6",
+      "raw_offset": "0x585e4",
+      "loaded_address": "0x32fe4",
+      "bytes": 20,
       "le_pointers": 0
     },
     {
