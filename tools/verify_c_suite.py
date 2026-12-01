@@ -155,7 +155,7 @@ OBJECT_NAMES['rebuild_view_angle_table_'] = 'viewang'
 OBJECT_NAMES['setview_'] = 'setview'
 OBJECT_NAMES['setaspect_'] = 'setview'
 OBJECT_NAMES['initksqrt_'] = 'sqrtinit'
-OBJECT_NAMES['pushmove_'] = 'pushmove'
+# pushmove ownership is registered through body/setup sections below.
 OBJECT_NAMES['copytilepiece_'] = 'tilecopy'
 OBJECT_NAMES['preparemirror_'] = 'prepmir'
 OBJECT_NAMES['load_art_files_'] = 'loadart'
@@ -6569,7 +6569,6 @@ GROUPS = {
     'viewang': (123, ('rebuild_view_angle_table_',)),
     'setview': (631, ('setview_', 'setaspect_')),
     'sqrtinit': (144, ('initksqrt_',)),
-    'pushmove': (999, ('pushmove_',)),
     'tilecopy': (336, ('copytilepiece_',)),
     'prepmir': (712, ('preparemirror_',)),
     'loadart': (752, ('load_art_files_',)),
@@ -6951,6 +6950,8 @@ def verify_compiler_groups(exe, directory, names=None):
                                ('recvsend', 18, 'receive_ready_send_')):
         if selected(name):
             verify_group_layout((directory/(name+'.obj')).read_bytes(), size, [(public, 0)])
+    if selected('pushmove'):
+        verify_group_layout((directory/'pushmove.obj').read_bytes(), 999, [('pushmove_', 0)])
     for name, size, public in (('sectpuz', 933, 'update_level_sector_puzzle_'),
                                ('puzact', 929, 'puzzle_activation_context_')):
         if selected(name):
@@ -7403,6 +7404,21 @@ OBJECT_NAMES.update({
     'video_prompt_36d9a_': 'vidprmpt',
     'video_prompt_36dc0_': 'vidprmpt',
     'video_prompt_36ed6_': 'vidprmpt',
+})
+
+OBJECT_NAMES.update({
+    'pushmove_body_12_': 'pushmove',
+    'pushmove_body_34_': 'pushmove',
+    'pushmove_body_59_': 'pushmove',
+    'pushmove_body_79_': 'pushmove',
+    'pushmove_body_ab_': 'pushmove',
+    'pushmove_body_c0_': 'pushmove',
+    'pushmove_setup_0_': 'pusetup',
+    'pushmove_setup_22_': 'pusetup',
+    'pushmove_setup_44_': 'pusetup',
+    'pushmove_setup_5e_': 'pusetup',
+    'pushmove_setup_99_': 'pusetup',
+    'pushmove_setup_b0_': 'pusetup',
 })
 
 

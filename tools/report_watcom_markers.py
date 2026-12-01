@@ -12,6 +12,7 @@ from compare_watcom_markers import compare
 from verify_c_leaf import (LEAF_ENTRY_PREFIXES, LEAF_CODE_SLICES,
                            leaf_public_name, leaf_code_bounds)
 from match_objects import read_object
+from le_fixups import read_le_fixups
 
 
 def error_reason(error):
@@ -58,7 +59,34 @@ def verified_switch_tables(inventory, filename, obj):
                  for row in table_rows)
 
 
-def placed_measurement(symbol, length, measurement, invocation_ranges=None):
+# Splitting a marked helper is allowed only for this completely frozen context.
+PARTIAL_INLINE_CONTEXTS = frozenset({'pushmove_'})
+
+
+def checked_slice_boundaries(blob, symbol, image, raw_offset, pointers):
+    public=leaf_public_name(symbol)
+    if public not in PARTIAL_INLINE_CONTEXTS:
+        return None
+    from verify_c_leaf import (LEAF_CONTEXT_SHA256, LEAF_CONTEXT_FIXUPS,
+                              LEAF_CONTEXT_RECORDS, DATA_OFFSETS, FUNCTION_ADDRESSES,
+                              bind_leaf_details, verify_leaf_relocations)
+    if not all(public in guards for guards in (LEAF_CONTEXT_SHA256,LEAF_CONTEXT_FIXUPS,LEAF_CONTEXT_RECORDS)):
+        raise ValueError('Complete context guards required for partial inline attribution')
+    from capstone import Cs,CS_ARCH_X86,CS_MODE_32
+    address=FUNCTION_ADDRESSES[public];codes={}
+    code,refs=bind_leaf_details(blob,public,DATA_OFFSETS,address=address,
+                               functions=FUNCTION_ADDRESSES,code_bindings=codes)
+    start,_=leaf_code_bounds(symbol,len(code));base=raw_offset-start
+    if base<0 or image[base:base+len(code)]!=code:
+        raise ValueError('Entire compiler context differs from image')
+    verify_leaf_relocations(code,refs,pointers,address,code_bindings=codes)
+    instructions=list(Cs(CS_ARCH_X86,CS_MODE_32).disasm(code,0))
+    if sum(i.size for i in instructions)!=len(code):
+        raise ValueError('Compiler context has an incomplete instruction stream')
+    return {i.address for i in instructions}|{len(code)}
+
+
+def placed_measurement(symbol, length, measurement, invocation_ranges=None, *, instruction_boundaries=None):
     size, inline, ranges, widths, invocations = measurement
     start, end = leaf_code_bounds(symbol, size)
     if end - start != length:
@@ -69,9 +97,24 @@ def placed_measurement(symbol, length, measurement, invocation_ranges=None):
                 or sum(b - a for a, b in invocation_ranges) != inline
                 or any(not 0 <= a < b <= size for a, b in invocation_ranges)):
             raise ValueError('Cannot attribute inline invocations in a sliced public')
+        if leaf_public_name(symbol) in PARTIAL_INLINE_CONTEXTS and instruction_boundaries is not None:
+            if start not in instruction_boundaries or end not in instruction_boundaries:
+                raise ValueError('Partial inline slice must use instruction boundaries')
+            if any(not 0<=a<b<=size for a,b in ranges):
+                raise ValueError('Inline marker ownership differs from invocations')
+            covered={i for a,b in ranges for i in range(a,b)}
+            invoked={i for a,b in invocation_ranges for i in range(a,b)}
+            if (sum(b-a for a,b in ranges)!=inline or len(covered)!=inline
+                    or len(invoked)!=inline or covered!=invoked):
+                raise ValueError('Inline marker ownership differs from invocations')
         selected = [(a, b) for a, b in invocation_ranges if a < end and b > start]
         if any(a < start or b > end for a, b in selected):
-            raise ValueError('An inline invocation crosses a selected slice boundary')
+            if (leaf_public_name(symbol) not in PARTIAL_INLINE_CONTEXTS or instruction_boundaries is None):
+                raise ValueError('An inline invocation crosses a selected slice boundary')
+            if (start not in instruction_boundaries or end not in instruction_boundaries
+                    or any(a not in instruction_boundaries or b not in instruction_boundaries for a,b in selected)):
+                raise ValueError('Partial inline slice must use instruction boundaries')
+            selected=[(max(a,start),min(b,end)) for a,b in selected]
         placed = [(max(a, start) - start, min(b, end) - start)
                   for a, b in ranges if a < end and b > start]
         inline_bytes = sum(b - a for a, b in placed)
@@ -91,6 +134,7 @@ def report(build, marker_dir, retry_dir=None):
     inventory = json.loads(inventory_file.read_text(encoding='utf-8'))
     image = (build / 'FATE.EXE').read_bytes()
     image_digest = sha256(image).hexdigest()
+    context_pointers = None
     for directory in (marker_dir, retry_dir):
         if directory and (directory / 'done.txt').read_text(encoding='ascii').strip() != 'DONE':
             raise ValueError(f'Marker compilation did not complete in {directory}')
@@ -127,6 +171,7 @@ def report(build, marker_dir, retry_dir=None):
         symbol = row['symbol']
         identity = {'symbol': symbol, 'object': filename, 'raw_offset': row['raw_offset'], 'bytes': length}
         def measure(directory):
+            nonlocal context_pointers
             path = directory / filename
             log_path = directory / (Path(filename).stem + '.log')
             if not log_path.is_file():
@@ -141,7 +186,13 @@ def report(build, marker_dir, retry_dir=None):
             measurement = compare(original, marked_files[path], leaf_public_name(symbol),
                                   verified_switch_tables(inventory, filename, original),
                                   invocation_ranges=invocation_ranges)
-            return placed_measurement(symbol, length, measurement, invocation_ranges)
+            boundaries=None
+            if leaf_public_name(symbol) in PARTIAL_INLINE_CONTEXTS:
+                if context_pointers is None:
+                    context_pointers=read_le_fixups(image)['pointers']
+                boundaries=checked_slice_boundaries(original,symbol,image,offset,context_pointers)
+            return placed_measurement(symbol, length, measurement, invocation_ranges,
+                                      instruction_boundaries=boundaries)
 
         exceptions = (ValueError, KeyError, StopIteration, OSError)
         try:

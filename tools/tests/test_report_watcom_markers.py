@@ -52,6 +52,65 @@ class PlacedMarkerMeasurements(unittest.TestCase):
                 placed_measurement('view', 6, (8, 1, [(1, 2)], [], 1))
 
 
+class GuardedPartialInline(unittest.TestCase):
+    def context(self):
+        from test_match_objects import record
+        code=bytes.fromhex('b80100000040c3')
+        name=b'pushmove_'
+        blob=record(0x96,b'\x05_TEXT\x04CODE')
+        blob+=record(0x99,b'\x69'+len(code).to_bytes(4,'little')+b'\x01\x02\x00')
+        blob+=record(0x91,b'\x00\x01'+bytes((len(name),))+name+b'\x00'*5)
+        blob+=record(0xa1,b'\x01'+b'\x00'*4+code)
+        return code,blob
+
+    def guards(self,code):
+        from contextlib import ExitStack
+        from hashlib import sha256
+        import verify_c_leaf as leaf
+        stack=ExitStack()
+        for mapping,value in ((leaf.LEAF_CONTEXT_SHA256,sha256(code).hexdigest()),
+                              (leaf.LEAF_CONTEXT_FIXUPS,{}),
+                              (leaf.LEAF_CONTEXT_RECORDS,{'flat_groups':[],'fixups':[]})):
+            stack.enter_context(patch.dict(mapping,{'pushmove_':value}))
+        stack.enter_context(patch.dict(LEAF_CODE_SLICES,{'view':('pushmove_',5,6,len(code))}))
+        return stack
+
+    def test_clips_only_after_full_context_and_image_checks(self):
+        from report_watcom_markers import checked_slice_boundaries
+        code,blob=self.context();image=b'\x00'*100+code
+        with self.guards(code):
+            boundaries=checked_slice_boundaries(blob,'view',image,105,{})
+            self.assertEqual(boundaries,{0,5,6,7})
+            result=placed_measurement('view',1,(7,6,[(0,6)],[],1),[(0,6)],instruction_boundaries=boundaries)
+            self.assertEqual(result,(1,1,[(0,1)],[],1))
+
+    def test_rejects_a_cut_inside_an_instruction(self):
+        code,_=self.context()
+        with self.guards(code),patch.dict(LEAF_CODE_SLICES,{'view':('pushmove_',1,5,len(code))}):
+            with self.assertRaisesRegex(ValueError,'instruction boundaries'):
+                placed_measurement('view',4,(7,6,[(0,6)],[],1),[(0,6)],instruction_boundaries={0,5,6,7})
+
+    def test_equal_counts_cannot_mask_different_or_overlapping_owners(self):
+        code,_=self.context()
+        with self.guards(code),patch.dict(LEAF_CODE_SLICES,{'view':('pushmove_',0,5,len(code))}):
+            for ranges,invocations,count in (([(0,5),(6,7)],[(0,6)],1),
+                                             ([(0,6),(0,1)],[(0,6)],1),
+                                             ([(0,6)],[(0,5),(4,5)],2)):
+                with self.subTest(ranges=ranges,invocations=invocations),self.assertRaisesRegex(ValueError,'marker ownership'):
+                    placed_measurement('view',5,(7,6,ranges,[],count),invocations,instruction_boundaries={0,5,6,7})
+
+    def test_missing_guard_and_changed_image_cannot_enable_clipping(self):
+        from report_watcom_markers import checked_slice_boundaries
+        import verify_c_leaf as leaf
+        code,blob=self.context();image=bytearray(b'\x00'*100+code)
+        with self.guards(code):
+            image[-1]^=1
+            with self.assertRaisesRegex(ValueError,'context differs from image'):
+                checked_slice_boundaries(blob,'view',image,105,{})
+            with patch.dict(leaf.LEAF_CONTEXT_RECORDS,{},clear=True),self.assertRaisesRegex(ValueError,'Complete context guards'):
+                checked_slice_boundaries(blob,'view',bytes(image),105,{})
+
+
 class UnlinkedTableContext(unittest.TestCase):
     def inventory(self, obj):
         from hashlib import sha256

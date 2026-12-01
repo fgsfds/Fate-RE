@@ -13,7 +13,7 @@ from unicorn.x86_const import (
 from check_start_hook import DS, image
 from le_fixups import read_le_fixups
 from verify_c_leaf import (
-    DATA_OFFSETS, FUNCTION_ADDRESSES, LEAVES, bind_leaf_details, verify_leaf_relocations,
+    DATA_OFFSETS, FUNCTION_ADDRESSES, bind_leaf_details, verify_leaf_relocations,
 )
 
 SYMBOL = 'pushmove_'
@@ -161,10 +161,10 @@ def expected_queue(name):
     return (0,)
 
 
-def check(executable, obj):
+def check(executable, obj, setup_object=None):
     original = image(executable)
-    raw, size = LEAVES[SYMBOL]
-    assert raw - 0x25600 == ENTRY
+    # Retained private context; production ownership is split into guarded slices.
+    raw, size = ENTRY + 0x25600, 999
     code, bindings = bind_leaf_details(
         obj, SYMBOL, DATA_OFFSETS, address=ENTRY, functions=FUNCTION_ADDRESSES,
     )
@@ -174,6 +174,22 @@ def check(executable, obj):
         obj, SYMBOL, {'_' + name: address for name, address in DATA.items()},
         address=ENTRY, functions=FUNCTION_ADDRESSES,
     )
+    if setup_object is not None:
+        from bind_pushmove_setup_sections import SECTIONS
+        mixed=bytearray(restored)
+        for symbol,begin,end,address in SECTIONS:
+            code_bindings={}
+            part,refs=bind_leaf_details(setup_object,symbol,DATA_OFFSETS,address=address,
+                                       functions=FUNCTION_ADDRESSES,code_bindings=code_bindings)
+            verify_leaf_relocations(part,refs,read_le_fixups(executable)['pointers'],address,
+                                    code_bindings=code_bindings)
+            assert not code_bindings
+            loaded=bytearray(part)
+            for site,target in refs.items():
+                pack_into('<I',loaded,site,DS+target)
+            mixed[address-ENTRY:address-ENTRY+len(part)]=loaded
+        assert bytes(mixed)==restored, 'setup/body placement differs'
+        restored=bytes(mixed)
     for label, source in (('original', original[ENTRY:ENTRY + size]), ('restored', restored)):
         for name, *case in CASES:
             try:
@@ -213,6 +229,9 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path, help='Pinned or byte-identical FATE.EXE')
     parser.add_argument('object', type=Path, help='Watcom object containing pushmove_')
+    parser.add_argument('--setup-object', type=Path, help='Guarded setup context for the mixed production path')
     args = parser.parse_args()
-    size, relocations, cases = check(args.executable.read_bytes(), args.object.read_bytes())
+    size, relocations, cases = check(args.executable.read_bytes(), args.object.read_bytes(),
+                                     args.setup_object.read_bytes() if args.setup_object else None)
     print(f'PASS: {size} bytes, {relocations} LE relocations, {cases} original and {cases} restored wall-push/queue cases, six portal-vector cases per scope and two mutations')
+    print('Setup context: verified mixed path' if args.setup_object else 'Setup context: not supplied; retained-context diagnostic only')

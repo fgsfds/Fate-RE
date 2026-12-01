@@ -827,3 +827,4 @@ fate/menu_toggle_right mntgrght
 fate/menu_height_additions mnhgtadd
 fate/menu_entries_frame_model mnframe
 fate/prompt_video_mode vidprmpt
+engine/pushmove_setup pusetup

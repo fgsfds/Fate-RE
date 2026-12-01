@@ -31,7 +31,7 @@ check_preparemirror {exe} {build}/prepmir.obj | prepmir
 check_complete_mirror {exe} {build}/cmpmir.obj | cmpmir
 check_transmaskwallscan {exe} {build}/transwal.obj | transwal
 check_load_art {exe} {build}/loadart.obj | loadart
-check_pushmove {exe} {build}/pushmove.obj | pushmove
+check_pushmove {exe} {build}/pushmove.obj --setup-object {build}/pusetup.obj | pushmove pusetup
 check_spawn_search {exe} | spsearch
 check_spawn_environment {exe} | spenv
 check_environment_copy {exe} {build}/envcopy.obj | envcopy

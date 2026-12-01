@@ -809,7 +809,7 @@ LEAVES['float_to_u8_'] = (0x994f6, 10)
 LEAVES['presentation_input_'] = (0x5b85c, 169)
 LEAVES['ksqrt_'] = (0x72038, 54)
 LEAVES['initksqrt_'] = (0x720aa, 144)
-LEAVES['pushmove_'] = (0x794dd, 999)
+# The original pushmove context is linked only through guarded body slices.
 LEAVES['copytilepiece_'] = (0x7213a, 336)
 LEAVES['preparemirror_'] = (0x82c56, 712)
 LEAVES['load_art_files_'] = (0x71346, 752)
@@ -31854,6 +31854,44 @@ LEAF_CODE_SLICES.update({
     'video_prompt_36d9a_': ('prompt_video_mode_', 156, 163, 627),
     'video_prompt_36dc0_': ('prompt_video_mode_', 208, 211, 627),
     'video_prompt_36ed6_': ('prompt_video_mode_', 472, 475, 627),
+})
+
+LEAVES.update({
+    'pushmove_body_12_': (496879, 16),
+    'pushmove_body_34_': (496913, 16),
+    'pushmove_body_59_': (496950, 5),
+    'pushmove_body_79_': (496982, 32),
+    'pushmove_body_ab_': (497032, 5),
+    'pushmove_body_c0_': (497053, 807),
+    'pushmove_setup_0_': (496861, 18),
+    'pushmove_setup_22_': (496895, 18),
+    'pushmove_setup_44_': (496929, 21),
+    'pushmove_setup_5e_': (496955, 27),
+    'pushmove_setup_99_': (497014, 18),
+    'pushmove_setup_b0_': (497037, 16),
+})
+LEAF_CODE_SLICES.update({
+    'pushmove_body_12_': ('pushmove_', 18, 34, 999),
+    'pushmove_body_34_': ('pushmove_', 52, 68, 999),
+    'pushmove_body_59_': ('pushmove_', 89, 94, 999),
+    'pushmove_body_79_': ('pushmove_', 121, 153, 999),
+    'pushmove_body_ab_': ('pushmove_', 171, 176, 999),
+    'pushmove_body_c0_': ('pushmove_', 192, 999, 999),
+    'pushmove_setup_0_': ('pushmove_setup_', 0, 18, 961),
+    'pushmove_setup_22_': ('pushmove_setup_', 34, 52, 961),
+    'pushmove_setup_44_': ('pushmove_setup_', 68, 89, 961),
+    'pushmove_setup_5e_': ('pushmove_setup_', 94, 121, 961),
+    'pushmove_setup_99_': ('pushmove_setup_', 153, 171, 961),
+    'pushmove_setup_b0_': ('pushmove_setup_', 176, 192, 961),
+})
+LEAF_CONTEXT_SHA256.update({
+    'pushmove_': '0c421a97d9cdf3347a06068c9bee61fa2810501318eaea498b87f5d742a21795',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'pushmove_': {78: ('_clipsectorlist', False, 0), 85: ('_clipsectnum', False, 0), 98: ('_clipsectorlist', False, 0), 117: ('_sector', False, 0), 167: ('_wall', False, 0), 172: ('pushmove_test_wall_', True, 0), 193: ('clipinsidebox_', True, 0), 293: ('_sector', False, 0), 318: ('_wall', False, 0), 326: ('_wall', False, 4), 474: ('_clipsectorlist', False, 0), 479: ('getflorzofslope_', True, 0), 499: ('getflorzofslope_', True, 0), 573: ('_clipsectorlist', False, 0), 578: ('getceilzofslope_', True, 0), 598: ('getceilzofslope_', True, 0), 678: ('_wall', False, 4), 684: ('_wall', False, 0), 693: ('getangle_', True, 0), 718: ('_sintable', False, 0), 734: ('_sintable', False, 0), 796: ('clipinsidebox_', True, 0), 842: ('updatesector_', True, 0), 851: ('_clipsectnum', False, 0), 865: ('_clipsectorlist', False, 0), 882: ('_clipsectnum', False, 0), 892: ('_clipsectnum', False, 0), 904: ('_clipsectorlist', False, 0), 938: ('pushmove_closest_wall_', True, 0), 950: ('_clipsectnum', False, 0), 995: ('finish_wall_push_', True, 0)},
+})
+LEAF_CONTEXT_RECORDS.update({
+    'pushmove_': {'flat_groups': [2], 'fixups': [[1, 78, 4, 9, False, [1, 2], [2, 1], 0, '_clipsectorlist'], [1, 85, 4, 9, False, [1, 2], [2, 2], 0, '_clipsectnum'], [1, 98, 4, 9, False, [1, 2], [2, 1], 0, '_clipsectorlist'], [1, 117, 4, 9, False, [1, 2], [2, 3], 0, '_sector'], [1, 167, 4, 9, False, [1, 2], [2, 4], 0, '_wall'], [1, 172, 4, 9, True, [1, 2], [2, 5], 0, 'pushmove_test_wall_'], [1, 193, 4, 9, True, [1, 2], [2, 6], 0, 'clipinsidebox_'], [1, 293, 4, 9, False, [1, 2], [2, 3], 0, '_sector'], [1, 318, 4, 9, False, [1, 2], [2, 4], 0, '_wall'], [1, 326, 4, 9, False, [1, 2], [2, 4], 0, '_wall'], [1, 474, 4, 9, False, [1, 2], [2, 1], 0, '_clipsectorlist'], [1, 479, 4, 9, True, [1, 2], [2, 7], 0, 'getflorzofslope_'], [1, 499, 4, 9, True, [1, 2], [2, 7], 0, 'getflorzofslope_'], [1, 573, 4, 9, False, [1, 2], [2, 1], 0, '_clipsectorlist'], [1, 578, 4, 9, True, [1, 2], [2, 8], 0, 'getceilzofslope_'], [1, 598, 4, 9, True, [1, 2], [2, 8], 0, 'getceilzofslope_'], [1, 678, 4, 9, False, [1, 2], [2, 4], 0, '_wall'], [1, 684, 4, 9, False, [1, 2], [2, 4], 0, '_wall'], [1, 693, 4, 9, True, [1, 2], [2, 9], 0, 'getangle_'], [1, 718, 4, 9, False, [1, 2], [2, 10], 0, '_sintable'], [1, 734, 4, 9, False, [1, 2], [2, 10], 0, '_sintable'], [1, 796, 4, 9, True, [1, 2], [2, 6], 0, 'clipinsidebox_'], [1, 842, 4, 9, True, [1, 2], [2, 11], 0, 'updatesector_'], [1, 851, 4, 9, False, [1, 2], [2, 2], 0, '_clipsectnum'], [1, 865, 4, 9, False, [1, 2], [2, 1], 0, '_clipsectorlist'], [1, 882, 4, 9, False, [1, 2], [2, 2], 0, '_clipsectnum'], [1, 892, 4, 9, False, [1, 2], [2, 2], 0, '_clipsectnum'], [1, 904, 4, 9, False, [1, 2], [2, 1], 0, '_clipsectorlist'], [1, 938, 4, 9, True, [1, 2], [2, 12], 0, 'pushmove_closest_wall_'], [1, 950, 4, 9, False, [1, 2], [2, 2], 0, '_clipsectnum'], [1, 995, 4, 9, True, [1, 2], [2, 13], 0, 'finish_wall_push_']]},
 })
 
 
