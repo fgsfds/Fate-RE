@@ -803,3 +803,4 @@ fate/map_overlay_basis ovbas
 fate/map_overlay_registers ovebp
 fate/map_overlay_branches ovbran
 fate/map_overlay_outer_guard ovguard
+fate/inventory_panel_setup invpan

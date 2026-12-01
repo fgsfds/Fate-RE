@@ -1884,6 +1884,33 @@ TRANSMASKVLINE2_POINTERS = {
     0x415: 0x306bb4, 0x422: 0x219020, 0x42d: 0x219044, 0x433: 0x306bb4,
     0x442: 0x306aa8, 0x44a: 0x219014, 0x453: 0x219024,
 }
+INVENTORY_PANEL_PARTS = (
+    ('draw_inventory_panel', 0x11628, 9),
+    ('inventory_panel_asm_11649', 0x11649, 2),
+    ('inventory_panel_asm_1166e', 0x1166e, 5),
+    ('inventory_panel_asm_11678', 0x11678, 2),
+    ('inventory_panel_asm_1169d', 0x1169d, 2),
+    ('inventory_panel_asm_116a4', 0x116a4, 2),
+    ('inventory_panel_asm_116c9', 0x116c9, 2),
+    ('inventory_panel_asm_11739', 0x11739, 2),
+    ('inventory_panel_asm_11741', 0x11741, 2),
+    ('inventory_panel_asm_1175a', 0x1175a, 2),
+    ('inventory_panel_asm_1177e', 0x1177e, 2),
+    ('inventory_panel_asm_1178d', 0x1178d, 1745),
+)
+INVENTORY_PANEL_POINTERS = {10: 0x306b98, 16: 0x306b9c, 200: 0x306b90, 207: 0x306b98, 213: 0x306b94, 220: 0x306b9c, 264: 0xff87c,
+      301: 0x83b9d, 316: 0xff87c, 326: 0xff87c, 362: 0x83e10, 403: 0xff87c, 408: 0xff877, 431: 0xff87c,
+      455: 0xff87c, 496: 0x306b90, 503: 0x306b98, 510: 0x306b94, 517: 0x306b9c, 564: 0x306b90, 571: 0x306b98,
+      578: 0x306b94, 585: 0x306b9c, 626: 0xfa994, 633: 0x82bf2, 647: 0x83e10, 659: 0x83e10, 671: 0x83e10,
+      683: 0x83e10, 699: 0x83e10, 711: 0x83e10, 723: 0x83e10, 735: 0x83e10, 805: 0x83b9d, 812: 0x83e10,
+      830: 0x82bf2, 860: 0x82bf0, 887: 0x82bf6, 956: 0x82bf6, 964: 0x83e14, 995: 0x83e14, 1020: 0x83e14,
+      1118: 0x83e10, 1199: 0x83e10, 1298: 0xfdee2, 1318: 0x83e12, 1344: 0x83e12, 1353: 0x82bf6, 1372: 0xff8dc,
+      1387: 0xff8da, 1413: 0x83b9d, 1419: 0xff8d8, 1426: 0x93654, 1432: 0xe793c, 1442: 0x83b9d, 1448: 0x82bf6,
+      1455: 0x83b9d, 1467: 0x83b9d, 1516: 0x83e14, 1583: 0x83e14, 1627: 0x83b9d, 1644: 0x83e14, 1654: 0x82bf6,
+      1742: 0x82bf2, 1750: 0x82bf0, 1773: 0x82bf6, 1811: 0x83b9d, 1820: 0x82bf6, 1833: 0x83b9d, 1877: 0x8227d,
+      1884: 0x83b9d, 1898: 0xf70c8, 1910: 0x8227d, 1917: 0x8226d, 1947: 0x83b9d, 1972: 0xff8dc, 1988: 0xff8da,
+      2002: 0xff8d8, 2009: 0x83b9d, 2017: 0x82bf6, 2026: 0x83e12, 2059: 0x82bf2, 2075: 0x82bf0}
+
 MAP_OVERLAY_PARTS = (
     ('draw_map_overlays', 0x3279b, 13),
     ('map_overlay_asm_327f8', 0x327f8, 6),
@@ -4262,19 +4289,10 @@ ROUTINES = [
       945: 0x2840c2, 959: 0x2840c4, 968: 0x82bfa, 982: 0x82bfa, 992: 0x82bf6, 1004: 0x82bf8, 1011: 0x82bfa,
       1031: 0x82bf8, 1040: 0x82bfc, 1050: 0x82bfa, 1060: 0x83e0c, 1070: 0x83e0c, 1079: 0x83e0c, 1091: 0x8229b,
       1103: 0x83e0c, 1110: 0x83e0c, 1124: 0x82bfc, 1131: 0x83e0c, 1139: 0x82bfa, 1145: 0x82bfc}),
-    ('draw_inventory_panel', 'fate/inventory_panel.asm', 'inventory_panel.bin', 0x11628, 2102,
-     {10: 0x306b98, 16: 0x306b9c, 200: 0x306b90, 207: 0x306b98, 213: 0x306b94, 220: 0x306b9c, 264: 0xff87c,
-      301: 0x83b9d, 316: 0xff87c, 326: 0xff87c, 362: 0x83e10, 403: 0xff87c, 408: 0xff877, 431: 0xff87c,
-      455: 0xff87c, 496: 0x306b90, 503: 0x306b98, 510: 0x306b94, 517: 0x306b9c, 564: 0x306b90, 571: 0x306b98,
-      578: 0x306b94, 585: 0x306b9c, 626: 0xfa994, 633: 0x82bf2, 647: 0x83e10, 659: 0x83e10, 671: 0x83e10,
-      683: 0x83e10, 699: 0x83e10, 711: 0x83e10, 723: 0x83e10, 735: 0x83e10, 805: 0x83b9d, 812: 0x83e10,
-      830: 0x82bf2, 860: 0x82bf0, 887: 0x82bf6, 956: 0x82bf6, 964: 0x83e14, 995: 0x83e14, 1020: 0x83e14,
-      1118: 0x83e10, 1199: 0x83e10, 1298: 0xfdee2, 1318: 0x83e12, 1344: 0x83e12, 1353: 0x82bf6, 1372: 0xff8dc,
-      1387: 0xff8da, 1413: 0x83b9d, 1419: 0xff8d8, 1426: 0x93654, 1432: 0xe793c, 1442: 0x83b9d, 1448: 0x82bf6,
-      1455: 0x83b9d, 1467: 0x83b9d, 1516: 0x83e14, 1583: 0x83e14, 1627: 0x83b9d, 1644: 0x83e14, 1654: 0x82bf6,
-      1742: 0x82bf2, 1750: 0x82bf0, 1773: 0x82bf6, 1811: 0x83b9d, 1820: 0x82bf6, 1833: 0x83b9d, 1877: 0x8227d,
-      1884: 0x83b9d, 1898: 0xf70c8, 1910: 0x8227d, 1917: 0x8226d, 1947: 0x83b9d, 1972: 0xff8dc, 1988: 0xff8da,
-      2002: 0xff8d8, 2009: 0x83b9d, 2017: 0x82bf6, 2026: 0x83e12, 2059: 0x82bf2, 2075: 0x82bf0}),
+    *((name, 'fate/inventory_panel.asm', 'inventory_panel.bin', address, size,
+       {site + 0x11628 - address: target for site, target in INVENTORY_PANEL_POINTERS.items()
+        if address <= site + 0x11628 < address + size})
+      for name, address, size in INVENTORY_PANEL_PARTS),
     ('fire_player_projectile', 'fate/player_projectile.asm', 'player_projectile.bin', 0x124a1, 1347,
      {19: 0xfdee6, 31: 0xdad1c, 47: 0xe308c, 54: 0x82297, 74: 0x2b00a0, 88: 0xe308c, 102: 0x2b00a0,
       112: 0xe2f8c, 132: 0xdad9c, 143: 0x82be2, 149: 0xdad5c, 182: 0x2b00a0, 190: 0x2b00a0, 237: 0x82be2,
@@ -5675,7 +5693,7 @@ GROUP_SLICES = {
                 'thline_': (0, 290), 'thlineskipmodify_': (80, 290)}
 
 # The renderers pack their NASM sections in part order.
-for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS, DRAWALLS_PARTS, GETZRANGE_PARTS, CLIPMOVE_PARTS, GETCLIPLINES_PARTS, NEARTAG_PARTS, HITSCAN_PARTS, ROTATED_SPRITE_PARTS, DRAWMAPVIEW_PARTS, CLIPPOLY_PARTS, FILLPOLYGON_PARTS, DRAW_2D_MAP_PARTS, DRAWROOMS_PARTS, SCANSECTOR_PARTS, GROUSCAN_PARTS, MAP_OVERLAY_PARTS):
+for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS, DRAWALLS_PARTS, GETZRANGE_PARTS, CLIPMOVE_PARTS, GETCLIPLINES_PARTS, NEARTAG_PARTS, HITSCAN_PARTS, ROTATED_SPRITE_PARTS, DRAWMAPVIEW_PARTS, CLIPPOLY_PARTS, FILLPOLYGON_PARTS, DRAW_2D_MAP_PARTS, DRAWROOMS_PARTS, SCANSECTOR_PARTS, GROUSCAN_PARTS, MAP_OVERLAY_PARTS, INVENTORY_PANEL_PARTS):
     _group_size = sum(size for _, _, size in _parts)
     _group_offset = 0
     for _name, _, _size in _parts:
@@ -5858,13 +5876,9 @@ DATA_POINTER_SITES = {
                                  832, 841, 847, 853, 869, 881, 893, 900, 907, 919, 926, 933, 945,
                                  959, 968, 982, 992, 1004, 1011, 1031, 1040, 1050, 1060, 1070, 1079, 1091,
                                  1103, 1110, 1124, 1131, 1139, 1145),
-    'draw_inventory_panel': (10, 16, 200, 207, 213, 220, 264, 301, 316, 326, 362, 403, 408,
-                             431, 455, 496, 503, 510, 517, 564, 571, 578, 585, 626, 633, 647,
-                             659, 671, 683, 699, 711, 723, 735, 805, 812, 830, 860, 887, 956,
-                             964, 995, 1020, 1118, 1199, 1298, 1318, 1344, 1353, 1372, 1387, 1413, 1419,
-                             1426, 1432, 1442, 1448, 1455, 1467, 1516, 1583, 1627, 1644, 1654, 1742, 1750,
-                             1773, 1811, 1820, 1833, 1877, 1884, 1898, 1910, 1917, 1947, 1972, 1988, 2002,
-                             2009, 2017, 2026, 2059, 2075),
+    **{name: tuple(site + 0x11628 - address for site in INVENTORY_PANEL_POINTERS
+                   if address <= site + 0x11628 < address + size)
+       for name, address, size in INVENTORY_PANEL_PARTS},
     'fire_player_projectile': (19, 31, 47, 54, 74, 88, 102, 112, 132, 143, 149, 182, 190,
                                237, 245, 295, 570, 698, 726, 736, 781, 909, 937, 947, 992, 1120,
                                1150, 1189, 1195, 1201, 1214, 1227, 1235, 1268, 1279, 1291, 1296, 1309, 1321,

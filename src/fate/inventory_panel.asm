@@ -1,6 +1,5 @@
 ; Draw the inventory grid and handle cursor selection, scrolling, and item transfers.
 BITS 32
-ORG 0x11628
 
 draw_tile equ 0x57181
 absolute_int equ 0x6032c
@@ -30,7 +29,18 @@ selection_3_stock equ 0x227d
 selection_3_enabled equ 0x226d
 selected_item equ 0x770c8
 
+section .text align=1 vstart=0x11628
 draw_inventory_panel:
+.check_width_400 equ 0x11673
+.check_width_360 equ 0x1169f
+.default_width equ 0x116cb
+.draw_panel equ 0x116ee
+.start_mask_row equ 0x1173b
+.scan_mask_cell equ 0x11743
+.advance_mask_column equ 0x11772
+.check_mask_column equ 0x11776
+.check_mask_row equ 0x11785
+
     push ebx
     push ecx
     push edx
@@ -38,116 +48,38 @@ draw_inventory_panel:
     push edi
     push ebp
     sub esp, 0x38
-    mov eax, dword [window_right]
-    mov edx, dword [window_left]
-    xor esi, esi
-    sub eax, edx
-    mov dword [esp + 0x14], esi
-    cmp eax, strict dword 0x27f
+
+section .keep_11649 align=1 vstart=0x11649 follows=.text
     jne short .check_width_400
-    mov ebp, 0x78
-    mov eax, 0x1fa
-    mov edx, 0x1d
-    mov ebx, 0x6a
-    mov dword [esp + 0xc], ebp
-    mov dword [esp + 4], eax
-    mov dword [esp + 8], edx
-    mov dword [esp], ebx
+
+section .keep_1166e align=1 vstart=0x1166e follows=.keep_11649
     jmp near .draw_panel
 
-.check_width_400:
-    cmp eax, strict dword 0x18f
+section .keep_11678 align=1 vstart=0x11678 follows=.keep_1166e
     jne short .check_width_360
-    mov eax, 0x4b
-    mov edx, 0x13c
-    mov ebx, 0x18
-    mov ecx, 0x58
-    mov dword [esp + 0xc], eax
-    mov dword [esp + 4], edx
-    mov dword [esp + 8], ebx
-    mov dword [esp], ecx
+
+section .keep_1169d align=1 vstart=0x1169d follows=.keep_11678
     jmp short .draw_panel
 
-.check_width_360:
-    cmp eax, strict dword 0x167
+section .keep_116a4 align=1 vstart=0x116a4 follows=.keep_1169d
     jne short .default_width
-    mov edx, 0x44
-    mov ebx, 0x11d
-    mov ecx, 0x16
-    mov ebp, 0x4f
-    mov dword [esp + 0xc], edx
-    mov dword [esp + 4], ebx
-    mov dword [esp + 8], ecx
-    mov dword [esp], ebp
+
+section .keep_116c9 align=1 vstart=0x116c9 follows=.keep_116a4
     jmp short .draw_panel
 
-.default_width:
-    mov ebx, 0x3c
-    mov ecx, 0xfd
-    mov ebp, 0xc
-    mov eax, 0x2c
-    mov dword [esp + 0xc], ebx
-    mov dword [esp + 4], ecx
-    mov dword [esp + 8], ebp
-    mov dword [esp], eax
-
-; Draw the panel, then build a mask of occupied rows.
-.draw_panel:
-    mov ecx, dword [window_bottom]
-    push ecx
-    mov ebp, dword [window_right]
-    push ebp
-    mov eax, dword [window_top]
-    push eax
-    mov edx, dword [window_left]
-    push edx
-    push 0x12
-    push 0
-    push 0
-    mov ebx, 0x10000
-    xor ecx, ecx
-    push strict dword 0x82d
-    mov eax, 0x3d0000
-    mov edx, 0x40000
-    call draw_tile
-    xor ah, ah
-    xor ebx, ebx
-    mov byte [occupied_rows], ah
-    mov word [esp + 0x24], bx
+section .keep_11739 align=1 vstart=0x11739 follows=.keep_116c9
     jmp short .check_mask_row
 
-.start_mask_row:
-    xor edx, edx
-    mov dword [esp + 0x28], edx
+section .keep_11741 align=1 vstart=0x11741 follows=.keep_11739
     jmp short .check_mask_column
 
-.scan_mask_cell:
-    movsx ebx, word [esp + 0x24]
-    mov eax, ebx
-    shl eax, 2
-    add edx, edx
-    sub eax, ebx
-    cmp word [edx + eax*4 + inventory_grid], 0
+section .keep_1175a align=1 vstart=0x1175a follows=.keep_11741
     je short .advance_mask_column
-    mov cl, byte [esp + 0x24]
-    mov al, 1
-    mov bl, byte [occupied_rows]
-    shl al, cl
-    or bl, al
-    mov byte [occupied_rows], bl
 
-.advance_mask_column:
-    inc dword [esp + 0x28]
-
-.check_mask_column:
-    movsx edx, word [esp + 0x28]
-    cmp edx, 5
+section .keep_1177e align=1 vstart=0x1177e follows=.keep_1175a
     jle short .scan_mask_cell
-    inc word [esp + 0x24]
 
-.check_mask_row:
-    movsx eax, word [esp + 0x24]
-    cmp eax, 5
+section .keep_1178d align=1 vstart=0x1178d follows=.keep_1177e
     jle short .start_mask_row
     movsx edx, word [inventory_scroll]
     add edx, 0x5c
