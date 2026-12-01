@@ -29226,6 +29226,102 @@ LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
 ), map_overlay_floor_draw_records))
 
 
+DATA_OFFSETS.update({
+    '_overlay_next_sprite': 0x1f9ca0,
+})
+FUNCTION_ADDRESSES.update({
+})
+LEAVES.update({
+    'map_overlay_traversal_33752_': (0x58d52, 16),
+    'map_overlay_traversal_33772_': (0x58d72, 13),
+    'map_overlay_traversal_33785_': (0x58d85, 6),
+    'map_overlay_traversal_337cd_': (0x58dcd, 5),
+    'map_overlay_traversal_337d8_': (0x58dd8, 27),
+    'map_overlay_traversal_337f9_': (0x58df9, 14),
+    'map_overlay_traversal_3380d_': (0x58e0d, 8),
+    'map_overlay_traversal_3381b_': (0x58e1b, 11),
+    'map_overlay_traversal_33828_': (0x58e28, 21),
+    'map_overlay_traversal_33842_': (0x58e42, 45),
+    'map_overlay_traversal_3387e_': (0x58e7e, 41),
+    'map_overlay_traversal_338b6_': (0x58eb6, 18),
+    'map_overlay_traversal_33916_': (0x58f16, 34),
+    'map_overlay_traversal_33938_': (0x58f38, 7),
+    'map_overlay_traversal_33979_': (0x58f79, 5),
+    'map_overlay_traversal_3397e_': (0x58f7e, 5),
+    'map_overlay_traversal_33986_': (0x58f86, 4),
+    'map_overlay_traversal_3398a_': (0x58f8a, 8),
+    'map_overlay_traversal_33998_': (0x58f98, 4),
+    'map_overlay_traversal_339a0_': (0x58fa0, 7),
+})
+LEAF_CODE_SLICES.update({
+    'map_overlay_traversal_33752_': ('overlay_advance_sprite_chain_', 0, 16, 19),
+    'map_overlay_traversal_33772_': ('overlay_sprite_sector_remaining_', 0, 13, 24),
+    'map_overlay_traversal_33785_': ('overlay_begin_outer_wall_pass_', 0, 6, 9),
+    'map_overlay_traversal_337cd_': ('overlay_is_outer_wall_', 0, 5, 10),
+    'map_overlay_traversal_337d8_': ('overlay_outer_wall_visible_', 0, 27, 32),
+    'map_overlay_traversal_337f9_': ('overlay_outer_tile_has_width_', 0, 14, 23),
+    'map_overlay_traversal_3380d_': ('overlay_outer_tile_has_height_', 0, 8, 10),
+    'map_overlay_traversal_3381b_': ('overlay_outer_point_cached_', 0, 11, 16),
+    'map_overlay_traversal_33828_': ('overlay_use_cached_outer_point_', 0, 21, 24),
+})
+LEAF_CODE_SLICES.update({
+    'map_overlay_traversal_33842_': ('overlay_first_wall_point_', 0, 45, 48),
+    'map_overlay_traversal_3387e_': ('overlay_first_screen_x_', 0, 41, 44),
+    'map_overlay_traversal_338b6_': ('overlay_second_wall_point_', 0, 18, 63),
+    'map_overlay_traversal_33916_': ('overlay_second_screen_x_', 0, 34, 36),
+    'map_overlay_traversal_33938_': ('overlay_first_screen_x_', 34, 41, 44),
+    'map_overlay_traversal_33979_': ('overlay_draw_wall_line_', 56, 61, 64),
+    'map_overlay_traversal_3397e_': ('overlay_next_wall_index_', 0, 5, 12),
+    'map_overlay_traversal_33986_': ('overlay_next_wall_index_', 5, 9, 12),
+    'map_overlay_traversal_3398a_': ('overlay_wall_index_in_range_', 0, 8, 19),
+    'map_overlay_traversal_33998_': ('overlay_next_sector_index_', 0, 4, 7),
+    'map_overlay_traversal_339a0_': ('overlay_sector_index_in_range_', 4, 11, 18),
+})
+LEAF_CONTEXT_SHA256.update({
+    'overlay_advance_sprite_chain_': 'bf6ea6cbb20f1d017e8d22be53c5ef324781edac0d8780bb4fac82067611e568',
+    'overlay_sprite_sector_remaining_': '26a3388e77fa5b7dc29c576308c50fbe0a9b0abf679376b81e47be388cb3f759',
+    'overlay_begin_outer_wall_pass_': '76f8b7b17471f47c26c9aca75da682cd31a984393c56a3e546985b1a93c69a21',
+    'overlay_is_outer_wall_': '51e59865aba4cfc5ee0709fa13618ab1de5f489228572d573fe1572bff62a742',
+    'overlay_outer_wall_visible_': 'ffc0aed074b4d503b11682eb835af0ce0b6baf67b84222275ef99c306d32d9ec',
+    'overlay_outer_tile_has_width_': '9dd61da14983431df10b65da8c04c5c3d6b452620c7e9b4c8902b458e10e35dd',
+    'overlay_outer_tile_has_height_': '346f1d026a0c4001dacb56a790fbaf6144866df880cdfd8bf69be9d9b58589c3',
+    'overlay_outer_point_cached_': 'baf1964320a958e8bcd9752311215506e9ff61d9f8baea2ff92018a1d344cc67',
+    'overlay_use_cached_outer_point_': 'bbeb866f5728ab685d5432b44fcf2e58c9dd673e9f6037daae12eba066c0cf59',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'overlay_advance_sprite_chain_': {8: ('_overlay_next_sprite', False, 0)},
+    'overlay_sprite_sector_remaining_': {7: ('_numsectors', False, 0)},
+    'overlay_begin_outer_wall_pass_': {},
+    'overlay_is_outer_wall_': {},
+    'overlay_outer_wall_visible_': {14: ('_shown_walls', False, 0)},
+    'overlay_outer_tile_has_width_': {9: ('_overlay_tile_width', False, 0)},
+    'overlay_outer_tile_has_height_': {3: ('_overlay_tile_height', False, 0)},
+    'overlay_outer_point_cached_': {},
+    'overlay_use_cached_outer_point_': {},
+})
+map_overlay_traversal_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 8, 4, 9, False, [1, 2], [2, 1], 0, '_overlay_next_sprite'],
+        [1, 26, 4, 9, False, [1, 2], [2, 2], 0, '_numsectors'],
+        [1, 76, 4, 9, False, [1, 2], [2, 3], 0, '_shown_walls'],
+        [1, 103, 4, 9, False, [1, 2], [2, 4], 0, '_overlay_tile_width'],
+        [1, 120, 4, 9, False, [1, 2], [2, 5], 0, '_overlay_tile_height'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'overlay_advance_sprite_chain_',
+    'overlay_sprite_sector_remaining_',
+    'overlay_begin_outer_wall_pass_',
+    'overlay_is_outer_wall_',
+    'overlay_outer_wall_visible_',
+    'overlay_outer_tile_has_width_',
+    'overlay_outer_tile_has_height_',
+    'overlay_outer_point_cached_',
+    'overlay_use_cached_outer_point_',
+), map_overlay_traversal_records))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

@@ -5576,6 +5576,32 @@ OBJECT_NAMES.update(dict.fromkeys((
     'map_overlay_floor_draw_3373b_',
 ), 'ovfldr2'))
 OBJECT_NAMES.update(dict.fromkeys((
+    'map_overlay_traversal_33752_',
+    'map_overlay_traversal_33772_',
+    'map_overlay_traversal_33785_',
+    'map_overlay_traversal_337cd_',
+    'map_overlay_traversal_337d8_',
+    'map_overlay_traversal_337f9_',
+    'map_overlay_traversal_3380d_',
+    'map_overlay_traversal_3381b_',
+    'map_overlay_traversal_33828_',
+), 'ovtrav'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'map_overlay_traversal_33842_',
+    'map_overlay_traversal_3387e_',
+    'map_overlay_traversal_338b6_',
+    'map_overlay_traversal_33916_',
+    'map_overlay_traversal_33938_',
+    'map_overlay_traversal_33979_',
+), 'mapprv2'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'map_overlay_traversal_3397e_',
+    'map_overlay_traversal_33986_',
+    'map_overlay_traversal_3398a_',
+    'map_overlay_traversal_33998_',
+    'map_overlay_traversal_339a0_',
+), 'ovmapspr'))
+OBJECT_NAMES.update(dict.fromkeys((
     'map_overlay_floor_draw_336c4_',
     'map_overlay_floor_draw_336f6_',
     'map_overlay_floor_draw_33722_',
