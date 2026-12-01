@@ -236,21 +236,7 @@ section .keep_19b58 align=1 vstart=0x19b58 follows=.keep_19b40
     movsx eax, word [nosplit eax*2 + avoidance_angle_offset]
     add eax, edx
 
-section .keep_19b75 align=1 vstart=0x19b75 follows=.keep_19b58
-    add ebx, ebx
-
-section .keep_19b7d align=1 vstart=0x19b7d follows=.keep_19b75
-    movsx ebx, word [ebx + sine_table]
-
-section .keep_19b95 align=1 vstart=0x19b95 follows=.keep_19b7d
-    and edx, strict dword 0x7ff
-    add edx, edx
-
-section .keep_19ba3 align=1 vstart=0x19ba3 follows=.keep_19b95
-    movsx edx, word [edx + sine_table]
-    imul edx, ebp
-
-section .keep_19bc8 align=1 vstart=0x19bc8 follows=.keep_19ba3
+section .keep_19bc8 align=1 vstart=0x19bc8 follows=.keep_19b58
     push edx
 
 section .keep_19bcd align=1 vstart=0x19bcd follows=.keep_19bc8

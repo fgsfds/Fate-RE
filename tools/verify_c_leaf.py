@@ -31051,11 +31051,15 @@ LEAVES.update({
     'path_target_19b44_': (0x3f144, 16),
     'path_target_19b54_': (0x3f154, 4),
     'path_movement_19b69_': (0x3f169, 12),
+    'path_movement_19b75_': (0x3f175, 2),
     'path_movement_19b77_': (0x3f177, 6),
+    'path_movement_19b7d_': (0x3f17d, 7),
     'path_movement_19b84_': (0x3f184, 3),
     'path_target_19b87_': (0x3f187, 12),
     'path_movement_19b93_': (0x3f193, 2),
+    'path_movement_19b95_': (0x3f195, 8),
     'path_movement_19b9d_': (0x3f19d, 6),
+    'path_movement_19ba3_': (0x3f1a3, 10),
     'path_movement_19bad_': (0x3f1ad, 6),
     'path_target_19bb3_': (0x3f1b3, 21),
     'path_target_19bc9_': (0x3f1c9, 4),
@@ -31141,11 +31145,15 @@ LEAF_CODE_SLICES.update({
     'path_target_19b44_': ('move_sprite_toward_target_', 827, 843, 1139),
     'path_target_19b54_': ('move_sprite_toward_target_', 846, 850, 1139),
     'path_movement_19b69_': ('movement_x_velocity_', 1, 13, 40),
+    'path_movement_19b75_': ('movement_avoidance_x_', 13, 15, 41),
     'path_movement_19b77_': ('move_sprite_toward_target_', 109, 115, 1139),
+    'path_movement_19b7d_': ('movement_avoidance_x_', 15, 22, 41),
     'path_movement_19b84_': ('movement_x_velocity_', 21, 24, 40),
     'path_target_19b87_': ('move_sprite_toward_target_', 896, 908, 1139),
     'path_movement_19b93_': ('move_sprite_toward_target_', 797, 799, 1139),
+    'path_movement_19b95_': ('movement_avoidance_y_', 2, 10, 27),
     'path_movement_19b9d_': ('move_sprite_toward_target_', 879, 885, 1139),
+    'path_movement_19ba3_': ('movement_avoidance_y_', 10, 20, 27),
     'path_movement_19bad_': ('movement_y_velocity_', 15, 21, 22),
     'path_target_19bb3_': ('move_sprite_toward_target_', 935, 956, 1139),
     'path_target_19bc9_': ('move_sprite_toward_target_', 961, 965, 1139),
@@ -31163,6 +31171,8 @@ LEAF_CONTEXT_SHA256.update({
     'movement_y_velocity_': 'db7e69ba4c61fa5aba866a32addbea60d63ddaf6489b00eba4b0fd903889266c',
     'movement_divide_32_': '6daa061217ac254dfb59225111b1c6be124f35bd95254a28070b65f67c167fc2',
     'movement_original_x_': '84cbaa8ee715d3feb299feedef2cfcf984e286c157d691573dc49dda43ef095e',
+    'movement_avoidance_x_': 'c1e7e3e760947ecf1ff6fad3bc3cdc2bafb026bf14a0452ae954316eafca7949',
+    'movement_avoidance_y_': '351458d39d4188c5fc32b9e09aed3d7b888da56fe86daba51020c4d9fbede2a8',
 })
 LEAF_CONTEXT_FIXUPS.update({
     'move_sprite_toward_target_': {20: ('_sprite_actor_index', False, 0), 39: ('_avoidance_angle_offset', False, 0), 45: ('_movement_sprites', False, 0), 68: ('getangle_', True, 0), 94: ('_ticks_per_step', False, 0), 102: ('_sine_table', False, 0), 111: ('_ticks_per_step', False, 0), 119: ('_sine_table', False, 0), 185: ('absolute_long_', True, 0), 194: ('absolute_long_', True, 0), 221: ('absolute_long_', True, 0), 232: ('absolute_long_', True, 0), 285: ('clipmove_', True, 0), 297: ('_ticks_per_step', False, 0), 307: ('absolute_long_', True, 0), 324: ('_ticks_per_step', False, 0), 334: ('absolute_long_', True, 0), 347: ('_blocked_steps', False, 0), 360: ('_blocked_steps', False, 0), 369: ('_blocked_steps', False, 0), 396: ('_sine_table', False, 0), 441: ('_sine_table', False, 0), 476: ('updatesector_', True, 0), 519: ('cansee_', True, 0), 551: ('_sine_table', False, 0), 592: ('_sine_table', False, 0), 625: ('updatesector_', True, 0), 664: ('cansee_', True, 0), 678: ('random_value_', True, 0), 699: ('random_value_', True, 0), 714: ('random_value_', True, 0), 735: ('_avoidance_angle_offset', False, 0), 745: ('_avoidance_steps', False, 0), 757: ('_avoidance_angle_offset', False, 0), 771: ('_avoidance_steps', False, 0), 782: ('_avoidance_steps', False, 0), 793: ('_ticks_per_step', False, 0), 814: ('_avoidance_angle_offset', False, 0), 854: ('_avoidance_angle_offset', False, 0), 881: ('_ticks_per_step', False, 0), 889: ('_sine_table', False, 0), 914: ('_ticks_per_step', False, 0), 922: ('_sine_table', False, 0), 975: ('clipmove_', True, 0), 997: ('_sector_lotag', False, 0), 1050: ('_tile_height', False, 0), 1082: ('_sector_floor_z', False, 0), 1089: ('_actor_z_offset', False, 0), 1128: ('change_sprite_sector_', True, 0)},
@@ -31171,6 +31181,8 @@ LEAF_CONTEXT_FIXUPS.update({
     'movement_y_velocity_': {4: ('_sine_table', False, 0), 11: ('_ticks_per_step', False, 0)},
     'movement_divide_32_': {},
     'movement_original_x_': {},
+    'movement_avoidance_x_': {18: ('_sine_table', False, 0)},
+    'movement_avoidance_y_': {13: ('_sine_table', False, 0)},
 })
 path_movement_records = {
     'flat_groups': [2],
@@ -31224,9 +31236,11 @@ path_movement_records = {
         [1, 1082, 4, 9, False, [1, 2], [2, 16], 0, '_sector_floor_z'],
         [1, 1089, 4, 9, False, [1, 2], [2, 17], 0, '_actor_z_offset'],
         [1, 1128, 4, 9, True, [1, 2], [2, 18], 0, 'change_sprite_sector_'],
-        [7, 17, 4, 9, False, [1, 2], [2, 6], 0, '_sine_table'],
-        [6, 4, 4, 9, False, [1, 2], [2, 6], 0, '_sine_table'],
-        [6, 11, 4, 9, False, [1, 2], [2, 5], 0, '_ticks_per_step'],
+        [9, 17, 4, 9, False, [1, 2], [2, 6], 0, '_sine_table'],
+        [8, 4, 4, 9, False, [1, 2], [2, 6], 0, '_sine_table'],
+        [8, 11, 4, 9, False, [1, 2], [2, 5], 0, '_ticks_per_step'],
+        [7, 18, 4, 9, False, [1, 2], [2, 6], 0, '_sine_table'],
+        [6, 13, 4, 9, False, [1, 2], [2, 6], 0, '_sine_table'],
     ],
 }
 LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
@@ -31236,6 +31250,8 @@ LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
     'movement_y_velocity_',
     'movement_divide_32_',
     'movement_original_x_',
+    'movement_avoidance_x_',
+    'movement_avoidance_y_',
 ), path_movement_records))
 
 
