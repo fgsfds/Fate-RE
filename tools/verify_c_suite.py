@@ -6950,6 +6950,9 @@ def verify_compiler_groups(exe, directory, names=None):
                                ('recvsend', 18, 'receive_ready_send_')):
         if selected(name):
             verify_group_layout((directory/(name+'.obj')).read_bytes(), size, [(public, 0)])
+    if selected('benvmdl'):
+        from bind_board_environment_sections import verify_context
+        verify_context((directory/'benvmdl.obj').read_bytes())
     if selected('pcminput') or selected('pcmbfld'):
         from bind_pcm_byte_sections import verify_context
         for _name in ('pcminput','pcmbfld'):
@@ -7466,6 +7469,8 @@ OBJECT_NAMES.update({
     'pushmove_body_332_': 'pushmove',
     'pushmove_body_3d1_': 'pushmove',
 })
+
+OBJECT_NAMES.update(dict.fromkeys((name for name in LEAVES if name.startswith('board_env_trigger_')),'benvmdl'))
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

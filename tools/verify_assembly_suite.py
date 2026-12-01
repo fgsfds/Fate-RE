@@ -6613,6 +6613,26 @@ for _row in _input_selection_layout['retained']:
     GROUP_SLICES[_row['symbol']] = (_row['binary_offset'],_input_selection_layout['assembly_size'])
     DATA_POINTER_SITES[_row['symbol']] = tuple(_fields)
 
+# Keep only the unconverted ranges of the original assembled environment unit.
+_board_environment_model=json.loads((Path(__file__).parent/'data/board-environment-context.json').read_text(encoding='utf-8'))
+_board_environment_original=next(row for row in ROUTINES if row[0]=='update_board_environment')
+ROUTINES.remove(_board_environment_original)
+_board_environment_symbol,_source,_filename,_base,_size,_pointers=_board_environment_original
+DATA_POINTER_SITES.pop(_board_environment_symbol,None)
+_position=0
+for _,_begin,_end,_address in sorted(_board_environment_model['sections'],key=lambda row:row[1])+[(None,_size,_size,_base+_size)]:
+    if not 0<=_position<=_begin<=_end<=_size or _address!=_base+_begin:
+        raise ValueError('Board environment C/assembly partition differs')
+    if _position<_begin:
+        _symbol=f'board_environment_retained_{_position:x}'
+        _fields={site-_position:target for site,target in _pointers.items() if _position<=site<_begin}
+        if any(site<bound<site+4 for site in _pointers for bound in (_position,_begin)):
+            raise ValueError('Board environment assembly split crosses a fixup')
+        ROUTINES.append((_symbol,_source,_filename,_base+_position,_begin-_position,_fields))
+        GROUP_SLICES[_symbol]=(_position,_size)
+        DATA_POINTER_SITES[_symbol]=tuple(_fields)
+    _position=_end
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

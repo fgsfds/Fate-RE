@@ -32040,3 +32040,18 @@ for _symbol,(_public,_begin,_end,_address) in PCM_BYTE_SECTIONS.items():
     LEAVES[_symbol]=(_address+0x25600,_end-_begin)
     _size=(PCM_BYTE_OWNERS[_public][1] if _public in PCM_BYTE_OWNERS else PCM_BYTE_HELPERS[_public][1])
     LEAF_CODE_SLICES[_symbol]=(_public,_begin,_end,_size)
+
+LEAVES.update({
+    'board_env_trigger_9_': (326519, 93),
+    'board_env_trigger_6b_': (326617, 62),
+    'board_env_trigger_ae_': (326684, 48),
+    'board_env_trigger_e3_': (326737, 8),
+    'board_env_trigger_f3_': (326753, 9),
+})
+LEAF_CODE_SLICES.update({
+    'board_env_trigger_9_': ('update_board_environment_', 9, 102, 3493),
+    'board_env_trigger_6b_': ('update_board_environment_', 107, 169, 3493),
+    'board_env_trigger_ae_': ('update_board_environment_', 174, 222, 3493),
+    'board_env_trigger_e3_': ('update_board_environment_', 227, 235, 3493),
+    'board_env_trigger_f3_': ('update_board_environment_', 243, 252, 3493),
+})

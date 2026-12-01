@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 7269,
-  "unique_code_bytes": 268912,
-  "le_pointers": 14740,
+  "routines": 7274,
+  "unique_code_bytes": 269132,
+  "le_pointers": 14757,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -6518,6 +6518,56 @@
       "loaded_address": "0x2a32b",
       "bytes": 579,
       "le_pointers": 16
+    },
+    {
+      "symbol": "board_env_trigger_9_",
+      "object": "benvmdl.obj",
+      "object_sha256": "6890c6dabe21822eee3c857e475fe258eea12e6cf1333937c2f2a15e17169b05",
+      "sha256": "9f7b9286ef7fb0e9b185455b52d75d5ee621d76e902e900d8ebf852670b6507b",
+      "raw_offset": "0x4fb77",
+      "loaded_address": "0x2a577",
+      "bytes": 93,
+      "le_pointers": 7
+    },
+    {
+      "symbol": "board_env_trigger_6b_",
+      "object": "benvmdl.obj",
+      "object_sha256": "6890c6dabe21822eee3c857e475fe258eea12e6cf1333937c2f2a15e17169b05",
+      "sha256": "e40f7f73323c502d08233a7cfe707ed36b4467d895bfe0736521530278bc5072",
+      "raw_offset": "0x4fbd9",
+      "loaded_address": "0x2a5d9",
+      "bytes": 62,
+      "le_pointers": 5
+    },
+    {
+      "symbol": "board_env_trigger_ae_",
+      "object": "benvmdl.obj",
+      "object_sha256": "6890c6dabe21822eee3c857e475fe258eea12e6cf1333937c2f2a15e17169b05",
+      "sha256": "b0263a943d37932e89398f3c8ff1972d7a01310d98ba378530d505718c376d7e",
+      "raw_offset": "0x4fc1c",
+      "loaded_address": "0x2a61c",
+      "bytes": 48,
+      "le_pointers": 4
+    },
+    {
+      "symbol": "board_env_trigger_e3_",
+      "object": "benvmdl.obj",
+      "object_sha256": "6890c6dabe21822eee3c857e475fe258eea12e6cf1333937c2f2a15e17169b05",
+      "sha256": "886e2d47a200752e213faa9c0d7f67bb620c0b80c12fe6d38b530c6cb7699d58",
+      "raw_offset": "0x4fc51",
+      "loaded_address": "0x2a651",
+      "bytes": 8,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "board_env_trigger_f3_",
+      "object": "benvmdl.obj",
+      "object_sha256": "6890c6dabe21822eee3c857e475fe258eea12e6cf1333937c2f2a15e17169b05",
+      "sha256": "638ab7c546ca397e21717672b1028e65ec46e5903d92a3cd77eb765f3e398743",
+      "raw_offset": "0x4fc61",
+      "loaded_address": "0x2a661",
+      "bytes": 9,
+      "le_pointers": 0
     },
     {
       "symbol": "dispatch_hit_event_",

@@ -131,6 +131,13 @@ those expectations. Volatile OMF comments, including timestamps, are not compare
   Empty getters do not make borrowed register state a compiler-live C value;
   verify the complete caller, including state carried across the replaced block.
 
+For a low-byte event tag stored in a short, `(short)(hitag & 0xff)` emits
+Watcom's word load, `XOR AH,AH` and `CWDE` sequence. A direct unsigned-char
+cast can instead select a byte load and full-register AND. The masked value
+is always representable as a short; verify the actual caller's field width,
+callback ABI and preserved high byte when clearing the stored tag. See
+[board_environment](../src/fate/board_environment.c).
+
 ### Caller-cleaned frame fields
 
 A caller-cleaned, by-value record begins at entry ESP+4 under Watcom 10.5
