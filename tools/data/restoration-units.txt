@@ -787,3 +787,4 @@ fate/map_overlay_floors mapfloor
 fate/map_overlay_projection mapprv2
 fate/map_overlay_sprites ovmapspr
 fate/map_overlay_interpolation ovinterp
+fate/map_overlay_facing ovfacing

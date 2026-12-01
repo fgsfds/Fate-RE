@@ -265,6 +265,9 @@ section .keep_32cf2 align=1 vstart=0x32cf2 follows=.keep_32cd2
     imul ebx
     shrd eax, edx, byte 0x10
 
+.branch_32d28 equ 0x32d28
+.branch_32e77 equ 0x32e77
+
 section .keep_32d05 align=1 vstart=0x32d05 follows=.keep_32cf2
 .branch_32d05:
     mov ax, [ebp + 0xc]
@@ -277,21 +280,10 @@ section .keep_32d05 align=1 vstart=0x32d05 follows=.keep_32cf2
     jz near .branch_332c0
     jmp near .branch_33752
 
-.branch_32d28:
-    test ax, ax
+section .keep_32d2b align=1 vstart=0x32d2b follows=.keep_32d05
     jnz near .branch_33752
-    mov ecx, [esp + 0x78]
-    mov eax, [esp + 0xc]
-    mov edx, [esp + 0x8]
-    sub ecx, eax
-    mov eax, [esp + 0x7c]
-    mov edi, [esp + 0x88]
-    sub eax, edx
-    mov ebx, [esp + 0x8c]
-    mov esi, eax
-    mov [esp + 0xa8], eax
-    neg esi
-    mov eax, ecx
+
+section .keep_32d60 align=1 vstart=0x32d60 follows=.keep_32d2b
     imul ebx
     xchg eax, esi
     mov ebx, edx
@@ -299,11 +291,8 @@ section .keep_32d05 align=1 vstart=0x32d05 follows=.keep_32cf2
     add eax, esi
     adc edx, ebx
     shrd eax, edx, byte 0x10
-    mov edi, [esp + 0x80]
-    mov ebx, [esp + 0x84]
-    mov [esp + 0x9c], eax
-    mov esi, ecx
-    mov eax, [esp + 0xa8]
+
+section .keep_32d8d align=1 vstart=0x32d8d follows=.keep_32d60
     imul ebx
     xchg eax, esi
     mov ebx, edx
@@ -311,64 +300,37 @@ section .keep_32d05 align=1 vstart=0x32d05 follows=.keep_32cf2
     add eax, esi
     adc edx, ebx
     shrd eax, edx, byte 0x10
-    mov [esp + 0xa0], eax
-    movsx eax, word [listener_index]
-    xor edx, edx
-    mov dl, [eax + player_mode]
-    cmp edx, 0x1
+
+section .keep_32db5 align=1 vstart=0x32db5 follows=.keep_32d8d
     jnz near .branch_32f92
-    movsx eax, word [ebp + 0x1c]
-    add eax, strict dword 0x200
-    and eax, strict dword 0x7ff
-    movsx ecx, word [nosplit eax*2 + sintable]
+
+section .keep_32dd1 align=1 vstart=0x32dd1 follows=.keep_32db5
     mov ax, [ebp + 0x1c]
     and ah, 0x7
     cwde
-    mov edi, [esp + 0x88]
-    movsx eax, word [nosplit eax*2 + sintable]
-    mov ebx, [esp + 0x8c]
-    sar eax, byte 0x7
-    sar ecx, byte 0x7
-    mov esi, eax
-    mov [esp + 0xa8], eax
-    neg esi
-    mov eax, ecx
-    imul ebx
-    xchg eax, esi
-    mov ebx, edx
-    imul edi
-    add eax, esi
-    adc edx, ebx
-    shrd eax, edx, byte 0x10
-    mov ebx, [esp + 0x8c]
-    mov [esp + 0x94], eax
-    mov esi, ecx
-    mov eax, [esp + 0xa8]
-    imul ebx
-    xchg eax, esi
-    mov ebx, edx
-    imul edi
-    add eax, esi
-    adc edx, ebx
-    shrd eax, edx, byte 0x10
-    mov [esp + 0x90], eax
-    movsx eax, word [listener_index]
-    mov edx, [esp + 0x28]
-    movsx eax, word [nosplit eax*2 + player_sprite]
-    cmp eax, edx
-    jnz short .branch_32e77
-    mov eax, [esp + 0x4]
-    shl eax, byte 0x5
-    xor ebx, ebx
-    mov ecx, eax
-    mov [esp + 0x90], eax
-    neg ecx
-    mov [esp + 0x94], ebx
-    mov [esp + 0x90], ecx
 
-.branch_32e77:
-    mov eax, [esp + 0x94]
-    mov ebx, [engine_287e7c]
+section .keep_32e02 align=1 vstart=0x32e02 follows=.keep_32dd1
+    imul ebx
+    xchg eax, esi
+    mov ebx, edx
+    imul edi
+    add eax, esi
+    adc edx, ebx
+    shrd eax, edx, byte 0x10
+
+section .keep_32e28 align=1 vstart=0x32e28 follows=.keep_32e02
+    imul ebx
+    xchg eax, esi
+    mov ebx, edx
+    imul edi
+    add eax, esi
+    adc edx, ebx
+    shrd eax, edx, byte 0x10
+
+section .keep_32e53 align=1 vstart=0x32e53 follows=.keep_32e28
+    jnz short .branch_32e77
+
+section .keep_32e84 align=1 vstart=0x32e84 follows=.keep_32e53
     imul ebx
     shrd eax, edx, byte 0x10
     mov ebx, [engine_287e7c]

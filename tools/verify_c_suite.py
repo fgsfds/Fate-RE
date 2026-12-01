@@ -5466,6 +5466,20 @@ OBJECT_NAMES.update(dict.fromkeys((
     'map_overlay_interpolation_32cd8_',
     'map_overlay_interpolation_32cf8_',
 ), 'ovinterp'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'map_overlay_facing_32d28_',
+    'map_overlay_facing_32d31_',
+    'map_overlay_facing_32d6f_',
+    'map_overlay_facing_32d9c_',
+    'map_overlay_facing_32dbb_',
+    'map_overlay_facing_32dd9_',
+    'map_overlay_facing_32df5_',
+    'map_overlay_facing_32e11_',
+    'map_overlay_facing_32e1f_',
+    'map_overlay_facing_32e37_',
+    'map_overlay_facing_32e55_',
+    'map_overlay_facing_32e77_',
+), 'ovfacing'))
 OBJECT_NAMES.update({
     'clippoly_stitch_5b439_': 'clipjnl',
     'clippoly_stitch_5b440_': 'clipjnl',

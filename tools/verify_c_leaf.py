@@ -28531,6 +28531,90 @@ LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
 ), map_overlay_interpolation_records))
 
 
+DATA_OFFSETS.update({
+    '_overlay_sine_table': 0x2300a0,
+    '_overlay_aspect_scale': 0x287e7c,
+})
+FUNCTION_ADDRESSES.update({
+})
+LEAVES.update({
+    'map_overlay_facing_32d28_': (0x58328, 3),
+    'map_overlay_facing_32d31_': (0x58331, 47),
+    'map_overlay_facing_32d6f_': (0x5836f, 30),
+    'map_overlay_facing_32d9c_': (0x5839c, 25),
+    'map_overlay_facing_32dbb_': (0x583bb, 22),
+    'map_overlay_facing_32dd9_': (0x583d9, 28),
+    'map_overlay_facing_32df5_': (0x583f5, 13),
+    'map_overlay_facing_32e11_': (0x58411, 14),
+    'map_overlay_facing_32e1f_': (0x5841f, 9),
+    'map_overlay_facing_32e37_': (0x58437, 28),
+    'map_overlay_facing_32e55_': (0x58455, 34),
+    'map_overlay_facing_32e77_': (0x58477, 13),
+})
+LEAF_CODE_SLICES.update({
+    'map_overlay_facing_32d28_': ('overlay_face_sprite_is_axis_aligned_', 0, 3, 12),
+    'map_overlay_facing_32d31_': ('overlay_translate_facing_sprite_', 0, 47, 50),
+    'map_overlay_facing_32d6f_': ('overlay_store_facing_x_', 0, 30, 33),
+    'map_overlay_facing_32d9c_': ('overlay_is_first_person_arrow_', 0, 25, 36),
+    'map_overlay_facing_32dbb_': ('overlay_load_sprite_cosine_', 0, 22, 23),
+    'map_overlay_facing_32dd9_': ('overlay_project_sprite_direction_', 0, 28, 33),
+    'map_overlay_facing_32df5_': ('overlay_translate_facing_sprite_', 34, 47, 50),
+    'map_overlay_facing_32e11_': ('overlay_store_arrow_x_', 0, 14, 16),
+    'map_overlay_facing_32e1f_': ('overlay_store_facing_x_', 21, 30, 33),
+    'map_overlay_facing_32e37_': ('overlay_store_arrow_y_and_test_listener_', 0, 28, 30),
+    'map_overlay_facing_32e55_': ('overlay_set_listener_arrow_', 0, 34, 37),
+    'map_overlay_facing_32e77_': ('overlay_load_arrow_scale_', 0, 13, 16),
+})
+LEAF_CONTEXT_SHA256.update({
+    'overlay_face_sprite_is_axis_aligned_': '880d2a8463e1f9022d7fa5e7ad7a4e0345752748ab1a0f8947c8df71492c85f8',
+    'overlay_translate_facing_sprite_': 'c6e877451d9164864642f2369a361ebb1636fd53e5115f7f837aa1f3f8c51654',
+    'overlay_store_facing_x_': 'aaf1d948347576daf42db65d20fe1532bd4c2f61847fa9864a7ad53ff2a5ad9b',
+    'overlay_is_first_person_arrow_': '1f16423a7fb31fd7edaf391df74196bae114843dc8013757caf62484a0cd701d',
+    'overlay_load_sprite_cosine_': '44628a27f1aa76811362ff99b2ce3021660d246e26bb0405714b4ca017397bbf',
+    'overlay_project_sprite_direction_': '558febdc883b661a33e4791973cdd7c06d157bef2ff85545d455fff417f6ab8d',
+    'overlay_store_arrow_x_': 'c76af8f52c9bfeb9037e8032b678ba33a30d10288c25c2a3819c856f8cf72cd0',
+    'overlay_store_arrow_y_and_test_listener_': '73665d8ee702e94df3f764037af5635bc2993516dc0e2c80cacce5bf9a059875',
+    'overlay_set_listener_arrow_': 'f0aa2eb5e1f914f1eaa26da0a00770a66bf564a709645bc8ebfbe809e34dd718',
+    'overlay_load_arrow_scale_': 'bd019e2ecc51eacaae9955021fab36b15e6b1bf67d6c74a198c0c3759b5b36f3',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'overlay_face_sprite_is_axis_aligned_': {},
+    'overlay_translate_facing_sprite_': {},
+    'overlay_store_facing_x_': {},
+    'overlay_is_first_person_arrow_': {10: ('_listener_index', False, 0), 18: ('_player_mode', False, 0)},
+    'overlay_load_sprite_cosine_': {18: ('_overlay_sine_table', False, 0)},
+    'overlay_project_sprite_direction_': {11: ('_overlay_sine_table', False, 0)},
+    'overlay_store_arrow_x_': {},
+    'overlay_store_arrow_y_and_test_listener_': {10: ('_listener_index', False, 0), 22: ('_player_sprite', False, 0)},
+    'overlay_set_listener_arrow_': {},
+    'overlay_load_arrow_scale_': {9: ('_overlay_aspect_scale', False, 0)},
+})
+map_overlay_facing_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 105, 4, 9, False, [1, 2], [2, 1], 0, '_listener_index'],
+        [1, 113, 4, 9, False, [1, 2], [2, 2], 0, '_player_mode'],
+        [1, 149, 4, 9, False, [1, 2], [2, 3], 0, '_overlay_sine_table'],
+        [1, 165, 4, 9, False, [1, 2], [2, 3], 0, '_overlay_sine_table'],
+        [1, 213, 4, 9, False, [1, 2], [2, 1], 0, '_listener_index'],
+        [1, 225, 4, 9, False, [1, 2], [2, 4], 0, '_player_sprite'],
+        [1, 279, 4, 9, False, [1, 2], [2, 5], 0, '_overlay_aspect_scale'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'overlay_face_sprite_is_axis_aligned_',
+    'overlay_translate_facing_sprite_',
+    'overlay_store_facing_x_',
+    'overlay_is_first_person_arrow_',
+    'overlay_load_sprite_cosine_',
+    'overlay_project_sprite_direction_',
+    'overlay_store_arrow_x_',
+    'overlay_store_arrow_y_and_test_listener_',
+    'overlay_set_listener_arrow_',
+    'overlay_load_arrow_scale_',
+), map_overlay_facing_records))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
