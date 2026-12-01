@@ -336,3 +336,5 @@ check_map_overlay_facing --exe {exe} --output {build}/map-overlay-facing.json | 
 check_map_overlay_arrow --exe {exe} --output {build}/map-overlay-arrow.json | ovarrv3
 check_map_overlay_billboard --exe {exe} --output {build}/map-overlay-billboard.json | ovbill ovarrv3
 check_map_overlay_icon --exe {exe} --output {build}/map-overlay-icon.json | ovicon
+check_map_overlay_wall_sprite --exe {exe} --output {build}/map-overlay-wall-sprite.json | ovwalls
+check_map_overlay_wall_edge --exe {exe} --output {build}/map-overlay-wall-edge.json | ovedges ovwalls

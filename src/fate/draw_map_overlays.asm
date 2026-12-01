@@ -363,92 +363,42 @@ section .keep_33040 align=1 vstart=0x33040 follows=.keep_32fe2
     imul ebx
     shrd eax, edx, byte 0x10
 
+.branch_3307e equ 0x3307e
+.branch_330c2 equ 0x330c2
+
 section .keep_33079 align=1 vstart=0x33079 follows=.keep_33040
     jmp near .branch_33752
 
-.branch_3307e:
-    mov eax, [esp + 0x78]
-    mov [esp + 0x9c], eax
-    mov eax, [esp + 0x7c]
-    movsx ebx, word [ebp + 0xe]
-    mov [esp + 0xa0], eax
-    mov eax, [nosplit ebx*4 + picanm]
-    sar eax, byte 0x8
-    and eax, strict dword 0xff
-    movsx edx, al
-    movsx eax, byte [ebp + 0x16]
-    add eax, edx
-    mov dx, [ebp + 0xc]
-    xor dh, dh
-    and dl, 0x4
-    movsx edx, dx
-    test edx, edx
+section .keep_330be align=1 vstart=0x330be follows=.keep_33079
     jng short .branch_330c2
-    neg eax
 
-.branch_330c2:
-    movsx edx, word [ebp + 0x1c]
-    mov [esp + 0xa4], edx
-    xor edx, edx
-    mov dl, [ebp + 0x14]
-    mov [esp + 0x98], edx
-    mov edx, [esp + 0xa4]
-    and edx, strict dword 0x7ff
-    mov edi, [esp + 0x98]
-    movsx ecx, word [nosplit edx*2 + sintable]
-    imul ecx, edi
-    mov edx, [esp + 0xa4]
-    add edx, strict dword 0x600
-    and edx, strict dword 0x7ff
-    mov esi, edi
-    movsx edx, word [nosplit edx*2 + sintable]
-    imul esi, edx
-    movsx edx, word [nosplit ebx*2 + tilesizx]
+section .keep_33120 align=1 vstart=0x33120 follows=.keep_330be
     mov ebp, [esp + 0x9c]
-    mov [esp + 0x98], edx
-    sar edx, 1
-    mov edi, [esp + 0x88]
-    add edx, eax
-    mov [esp + 0x24], esi
-    mov ebx, edx
-    mov eax, ecx
-    mov [esp + 0xa4], edx
+
+
+section .keep_33148 align=1 vstart=0x33148 follows=.keep_33120
     imul ebx
     shrd eax, edx, byte 0x10
-    mov ebx, [esp + 0x98]
+
+section .keep_33155 align=1 vstart=0x33155 follows=.keep_33148
     sub ebp, eax
-    mov eax, ecx
-    mov [esp + 0x9c], ebp
+
+section .keep_33160 align=1 vstart=0x33160 follows=.keep_33155
     imul ebx
     shrd eax, edx, byte 0x10
-    mov ebx, [esp + 0xa4]
-    lea edx, [eax + ebp]
-    mov eax, esi
-    mov [esp + 0x94], edx
+
+section .keep_33179 align=1 vstart=0x33179 follows=.keep_33160
     imul ebx
     shrd eax, edx, byte 0x10
-    mov ecx, ebp
-    mov edx, [esp + 0xa0]
-    mov ebx, [esp + 0x98]
+
+section .keep_3318f align=1 vstart=0x3318f follows=.keep_33179
     mov ebp, [esp + 0x8]
-    sub edx, eax
-    mov eax, esi
-    mov [esp + 0xa0], edx
+
+section .keep_3319e align=1 vstart=0x3319e follows=.keep_3318f
     imul ebx
     shrd eax, edx, byte 0x10
-    mov edx, [esp + 0xa0]
-    mov ebx, [esp + 0xc]
-    mov esi, [esp + 0x8]
-    add edx, eax
-    mov eax, [esp + 0xa0]
-    sub ecx, ebx
-    sub eax, esi
-    mov ebx, [esp + 0x8c]
-    mov esi, eax
-    mov [esp + 0xa8], eax
-    neg esi
-    mov eax, ecx
-    mov [esp + 0x90], edx
+
+section .keep_331db align=1 vstart=0x331db follows=.keep_3319e
     imul ebx
     xchg eax, esi
     mov ebx, edx
@@ -456,12 +406,8 @@ section .keep_33079 align=1 vstart=0x33079 follows=.keep_33040
     add eax, esi
     adc edx, ebx
     shrd eax, edx, byte 0x10
-    mov edi, [esp + 0x80]
-    mov ebx, [esp + 0x84]
-    mov [esp + 0x40], eax
-    mov esi, ecx
-    mov eax, [esp + 0xa8]
-    mov ecx, [esp + 0x94]
+
+section .keep_3320c align=1 vstart=0x3320c follows=.keep_331db
     imul ebx
     xchg eax, esi
     mov ebx, edx
@@ -469,17 +415,8 @@ section .keep_33079 align=1 vstart=0x33079 follows=.keep_33040
     add eax, esi
     adc edx, ebx
     shrd eax, edx, byte 0x10
-    mov edi, [esp + 0xc]
-    mov ebx, [esp + 0x8c]
-    mov [esp + 0x48], eax
-    mov eax, [esp + 0x90]
-    sub ecx, edi
-    sub eax, ebp
-    mov edi, [esp + 0x88]
-    mov esi, eax
-    mov [esp + 0xa8], eax
-    neg esi
-    mov eax, ecx
+
+section .keep_33249 align=1 vstart=0x33249 follows=.keep_3320c
     imul ebx
     xchg eax, esi
     mov ebx, edx
@@ -488,11 +425,8 @@ section .keep_33079 align=1 vstart=0x33079 follows=.keep_33040
     adc edx, ebx
     shrd eax, edx, byte 0x10
     mov ebp, eax
-    mov [esp + 0x94], eax
-    mov edi, [esp + 0x80]
-    mov ebx, [esp + 0x84]
-    mov eax, [esp + 0xa8]
-    mov esi, ecx
+
+section .keep_33278 align=1 vstart=0x33278 follows=.keep_33249
     imul ebx
     xchg eax, esi
     mov ebx, edx
@@ -500,20 +434,8 @@ section .keep_33079 align=1 vstart=0x33079 follows=.keep_33040
     add eax, esi
     adc edx, ebx
     shrd eax, edx, byte 0x10
-    xor edx, edx
-    mov dl, [esp + 0xac]
-    push edx
-    mov edx, [presentation_height]
-    shl edx, byte 0xb
-    mov [esp + 0x94], eax
-    lea ecx, [eax + edx]
-    mov esi, [esp + 0x4c]
-    mov eax, [presentation_width]
-    mov edi, [esp + 0x44]
-    shl eax, byte 0xb
-    add edx, esi
-    lea ebx, [eax + ebp]
-    add eax, edi
+
+section .keep_332bb align=1 vstart=0x332bb follows=.keep_33278
     jmp near .branch_3374d
 
 .branch_332c0:

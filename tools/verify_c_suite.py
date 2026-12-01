@@ -5511,6 +5511,27 @@ OBJECT_NAMES.update(dict.fromkeys((
     'map_overlay_icon_33046_',
     'map_overlay_icon_33074_',
 ), 'ovicon'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'map_overlay_wall_sprite_3307e_',
+    'map_overlay_wall_sprite_330b0_',
+    'map_overlay_wall_sprite_330c0_',
+    'map_overlay_wall_sprite_330c2_',
+    'map_overlay_wall_sprite_33127_',
+), 'ovwalls'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'map_overlay_wall_edge_3314e_',
+    'map_overlay_wall_edge_33157_',
+    'map_overlay_wall_edge_33166_',
+    'map_overlay_wall_edge_3317f_',
+    'map_overlay_wall_edge_33188_',
+    'map_overlay_wall_edge_33193_',
+    'map_overlay_wall_edge_331a4_',
+    'map_overlay_wall_edge_331ea_',
+    'map_overlay_wall_edge_3321b_',
+    'map_overlay_wall_edge_3325a_',
+    'map_overlay_wall_edge_33287_',
+    'map_overlay_wall_edge_33291_',
+), 'ovedges'))
 OBJECT_NAMES.update({
     'clippoly_stitch_5b439_': 'clipjnl',
     'clippoly_stitch_5b440_': 'clipjnl',
