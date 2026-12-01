@@ -394,155 +394,61 @@ section .draw_2d_map_55bbe align=1 vstart=0x55bbe follows=.draw_2d_map_55b9a
 section .draw_2d_map_55be2 align=1 vstart=0x55be2 follows=.draw_2d_map_55bbe
     ror ah, cl
 
-section .draw_2d_map_55bf5 align=1 vstart=0x55bf5 follows=.draw_2d_map_55be2
-    movsx eax, word [esi + sprite_angle]
-    add eax, strict dword 0xa00
-    and eax, strict dword 0x7ff
-    mov ax, [nosplit eax*2 + sintable]
-    mov ebx, [esp]
-    cwde
+section .draw_2d_map_55c12 align=1 vstart=0x55c12 follows=.draw_2d_map_55be2
     imul ebx
     shrd eax, edx, byte 0xb
-    mov edx, eax
-    mov ebx, 0x300
-    sar edx, byte 0x1f
-    idiv ebx
-    mov [esp + 0x30], eax
-    movsx eax, word [esi + sprite_angle]
-    add eax, strict dword 0x800
-    and eax, strict dword 0x7ff
-    mov ax, [nosplit eax*2 + sintable]
-    mov ebx, [esp]
-    cwde
+
+section .draw_2d_map_55c45 align=1 vstart=0x55c45 follows=.draw_2d_map_55c12
     imul ebx
     shrd eax, edx, byte 0xb
-    mov edx, eax
-    mov ebx, 0x300
-    sar edx, byte 0x1f
-    idiv ebx
-    mov [esp + 0x34], eax
-    mov ax, [esi + engine_2040ac]
-    xor al, al
-    and ah, 0x1
-    cwde
-    test eax, eax
+
+section .draw_2d_map_55c6a align=1 vstart=0x55c6a follows=.draw_2d_map_55c45
     jng near .branch_55d09
-    mov edx, [esp + 0x30]
-    mov edi, [esp + 0x44]
-    mov ebx, [esp + 0x34]
-    movsx eax, word [esi + sprite_angle]
-    mov esi, [esp + 0x48]
-    add eax, strict dword 0x100
-    add edi, ebx
-    add esi, edx
-    test ah, 0x2
+
+section .draw_2d_map_55c93 align=1 vstart=0x55c93 follows=.draw_2d_map_55c6a
     jnz short .branch_55ccc
-    mov edx, [esp + 0x40]
-    mov eax, [esp + 0x48]
-    lea ecx, [edi-0x1]
+
+section .draw_2d_map_55ca0 align=1 vstart=0x55ca0 follows=.draw_2d_map_55c93
     push edx
-    mov edx, [esp + 0x3c]
-    mov ebx, esi
-    add edx, strict dword 0xc7
-    call draw_2d_line
-    mov ebx, [esp + 0x40]
-    mov edx, [esp + 0x38]
-    mov eax, [esp + 0x48]
-    lea ecx, [edi + 0x1]
+
+section .draw_2d_map_55cc1 align=1 vstart=0x55cc1 follows=.draw_2d_map_55ca0
     push ebx
-    add edx, strict dword 0xc9
-    mov ebx, esi
+
+section .draw_2d_map_55cca align=1 vstart=0x55cca follows=.draw_2d_map_55cc1
     jmp short .branch_55cff
-    mov ecx, [esp + 0x40]
-    mov eax, [esp + 0x3c]
-    mov edx, [esp + 0x44]
-    lea ebx, [esi-0x1]
+
+section .draw_2d_map_55cdb align=1 vstart=0x55cdb follows=.draw_2d_map_55cca
     push ecx
-    add eax, strict dword 0x13f
-    mov ecx, edi
-    call draw_2d_line
-    mov eax, [esp + 0x40]
-    mov edx, [esp + 0x44]
-    lea ebx, [esi + 0x1]
+
+section .draw_2d_map_55cf3 align=1 vstart=0x55cf3 follows=.draw_2d_map_55cdb
     push eax
-    mov eax, [esp + 0x40]
-    mov ecx, edi
-    add eax, strict dword 0x141
-    call draw_2d_line
-    add byte [esp + 0x4c], 0x8
-    mov edx, [esp + 0x2c]
-    xor eax, eax
-    mov ecx, [esp + 0x34]
-    mov al, [esp + 0x4c]
-    mov ebx, [esp + 0x30]
+
+section .draw_2d_map_55d1b align=1 vstart=0x55d1b follows=.draw_2d_map_55cf3
     push eax
-    mov eax, [esp + 0x2c]
-    add edx, strict dword 0xc8
-    add eax, strict dword 0x140
-    add ecx, edx
-    add ebx, eax
-    call draw_2d_line
-    movsx ebp, word [nosplit ebp*2 + engine_1f9ca0]
-    test ebp, ebp
+
+section .draw_2d_map_55d3e align=1 vstart=0x55d3e follows=.draw_2d_map_55d1b
     jnl near .branch_5585b
-    inc dword [esp + 0x24]
-    mov edx, [esp + 0x24]
-    movsx eax, word [sector_count]
-    cmp eax, edx
+
+section .draw_2d_map_55d55 align=1 vstart=0x55d55 follows=.draw_2d_map_55d3e
     jg near .branch_5584e
-    movsx ecx, word [esp + 0x4]
-    call faketimerhandler
-    lea eax, [ecx + 0xa00]
-    and eax, strict dword 0x7ff
-    mov ax, [nosplit eax*2 + sintable]
-    mov ebx, [esp]
-    cwde
+
+section .draw_2d_map_55d7c align=1 vstart=0x55d7c follows=.draw_2d_map_55d55
     imul ebx
     shrd eax, edx, byte 0xb
-    mov edx, eax
-    mov ebx, 0x300
-    sar edx, byte 0x1f
-    idiv ebx
-    mov [esp + 0x28], eax
-    lea eax, [ecx + 0x800]
-    and eax, strict dword 0x7ff
-    mov ax, [nosplit eax*2 + sintable]
-    mov ebx, [esp]
-    cwde
+
+section .draw_2d_map_55da9 align=1 vstart=0x55da9 follows=.draw_2d_map_55d7c
     imul ebx
     shrd eax, edx, byte 0xb
-    mov edx, eax
-    mov ebx, 0x300
-    sar edx, byte 0x1f
-    idiv ebx
-    mov edi, [esp + 0x28]
-    mov ecx, 0xc8
+
+section .draw_2d_map_55dc4 align=1 vstart=0x55dc4 follows=.draw_2d_map_55da9
     push strict byte 0xf
-    mov ebx, 0x140
-    mov [esp + 0x30], eax
-    sub ecx, eax
-    lea esi, [eax + 0xc8]
-    sub ebx, edi
-    add edi, strict dword 0x140
-    mov edx, esi
-    mov eax, edi
-    mov ebp, [esp + 0x2c]
-    call draw_2d_line
+
+section .draw_2d_map_55dec align=1 vstart=0x55dec follows=.draw_2d_map_55dc4
     push strict byte 0xf
-    mov ecx, 0xc8
-    mov ebx, [esp + 0x30]
-    mov edx, esi
-    mov eax, edi
-    add ebx, strict dword 0x140
-    sub ecx, ebp
-    call draw_2d_line
+
+section .draw_2d_map_55e08 align=1 vstart=0x55e08 follows=.draw_2d_map_55dec
     push strict byte 0xf
-    mov ebx, 0x140
-    mov eax, [esp + 0x30]
-    lea ecx, [ebp + 0xc8]
-    mov edx, esi
-    sub ebx, eax
-    mov eax, edi
-    call draw_2d_line
+
+section .draw_2d_map_55e24 align=1 vstart=0x55e24 follows=.draw_2d_map_55e08
     add esp, 0x50
     jmp near restore_ebp_edi_esi_ebx_edx_ecx
