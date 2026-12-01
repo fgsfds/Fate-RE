@@ -778,3 +778,4 @@ engine/scansector_clipping scnclip
 engine/grouscan_columns gcolrast
 engine/grouscan_shades gcolshad
 engine/grouscan_axes gaxes
+engine/grouscan_texture gtexmap

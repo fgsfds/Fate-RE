@@ -322,3 +322,4 @@ check_scansector_clipping --exe {exe} --output {build}/scansector-clipping-behav
 check_grouscan_column --exe {exe} --output {build}/grouscan-column-behavior.json | gcolrast
 check_grouscan_shades --exe {exe} --output {build}/grouscan-shades-behavior.json | gcolshad gcolrast
 check_grouscan_axes --exe {exe} --output {build}/grouscan-axes-behavior.json | gaxes gcolshad
+check_grouscan_texture --exe {exe} --output {build}/grouscan-texture-behavior.json | gtexmap gaxes

@@ -216,76 +216,19 @@ section .grouscan_5f744 align=1 vstart=0x5f744 follows=.grouscan_5f729
     imul ebx
     shrd eax, edx, 0xc
 
-section .grouscan_5f74f align=1 vstart=0x5f74f follows=.grouscan_5f744
-    test byte [globalorientation], 4
+section .grouscan_5f756 align=1 vstart=0x5f756 follows=.grouscan_5f744
     je short .branch_5d9
-    mov eax, dword [engine_286a78]
-    mov dword [esp + 0x34], eax
-    mov eax, dword [engine_286a7c]
-    mov dword [engine_286a78], eax
-    mov edi, eax
-    mov eax, dword [esp + 0x34]
-    mov dword [engine_286a7c], eax
-    neg eax
-    mov dword [engine_286a7c], eax
-    mov eax, dword [globalx1]
-    mov dword [esp + 0x34], eax
-    mov eax, dword [globaly1]
-    mov dword [globalx1], eax
-    mov eax, dword [esp + 0x34]
-    mov dword [globaly1], eax
-    mov eax, dword [globalx2]
-    neg edi
-    mov dword [esp + 0x34], eax
-    mov eax, dword [globaly2]
-    mov dword [engine_286a78], edi
-    mov dword [globalx2], eax
+
+section .grouscan_5f7b4 align=1 vstart=0x5f7b4 follows=.grouscan_5f756
     mov edx, eax
-    mov eax, dword [esp + 0x34]
-    neg edx
-    mov ebx, eax
-    mov dword [globaly2], eax
-    neg ebx
-    mov dword [globalx2], edx
-    mov dword [globaly2], ebx
-    test byte [globalorientation], 0x10
+
+section .grouscan_5f7d8 align=1 vstart=0x5f7d8 follows=.grouscan_5f7b4
     je short .branch_60c
-    mov ecx, dword [globalx1]
-    mov esi, dword [globalx2]
-    mov edi, dword [engine_286a78]
-    neg ecx
-    neg esi
-    neg edi
-    mov dword [globalx1], ecx
-    mov dword [globalx2], esi
-    mov dword [engine_286a78], edi
-    test byte [globalorientation], 0x20
+
+section .grouscan_5f80b align=1 vstart=0x5f80b follows=.grouscan_5f7d8
     je short .branch_63d
-    mov eax, dword [globaly1]
-    mov edx, dword [globaly2]
-    mov ebx, dword [engine_286a7c]
-    neg eax
-    neg edx
-    neg ebx
-    mov dword [globaly1], eax
-    mov dword [globaly2], edx
-    mov dword [engine_286a7c], ebx
-    mov eax, dword [esp + 0x28]
-    mov edx, dword [esp + 0x30]
-    mov ecx, dword [globalposz]
-    mov edi, dword [globalposx]
-    mov esi, dword [edx]
-    sub eax, ecx
-    mov ebx, dword [edx + 4]
-    mov ecx, eax
-    sub edi, esi
-    mov eax, dword [globalposy]
-    mov esi, dword [esp + 0x24]
-    sub eax, ebx
-    neg esi
-    mov ebx, eax
-    mov eax, dword [esp + 0x2c]
-    shl ecx, 8
+
+section .grouscan_5f86a align=1 vstart=0x5f86a follows=.grouscan_5f80b
     imul ebx
     xchg esi, eax
     mov ebx, edx
@@ -293,96 +236,33 @@ section .grouscan_5f74f align=1 vstart=0x5f74f follows=.grouscan_5f744
     add eax, esi
     adc edx, ebx
     shrd eax, edx, 9
-    add eax, ecx
-    mov dword [esp + 0x28], eax
-    mov ebx, dword [esp + 0x28]
-    mov eax, dword [globalx2]
+
+section .grouscan_5f888 align=1 vstart=0x5f888 follows=.grouscan_5f86a
     imul ebx
     shrd eax, edx, 0x14
-    mov dword [globalx2], eax
-    mov eax, dword [engine_286a78]
+
+section .grouscan_5f898 align=1 vstart=0x5f898 follows=.grouscan_5f888
     imul ebx
     shrd eax, edx, 0x1c
-    mov dword [engine_286a78], eax
-    neg ebx
-    mov eax, dword [globaly2]
+
+section .grouscan_5f8aa align=1 vstart=0x5f8aa follows=.grouscan_5f898
     imul ebx
     shrd eax, edx, 0x14
-    mov dword [globaly2], eax
-    mov eax, dword [engine_286a7c]
+
+section .grouscan_5f8ba align=1 vstart=0x5f8ba follows=.grouscan_5f8aa
     imul ebx
     shrd eax, edx, 0x1c
-    mov dword [engine_286a7c], eax
-    movsx eax, word [globalpicnum]
-    mov dl, byte [eax + picsiz]
-    and dl, 0xf
-    mov ebx, 8
-    and edx, 0xff
-    sub ebx, edx
-    mov al, byte [eax + picsiz]
-    mov dword [esp + 0x34], ebx
-    and eax, 0xff
-    mov edx, 8
-    sar eax, 4
-    sub edx, eax
-    mov ah, byte [globalorientation]
-    mov dword [esp + 0x54], edx
-    test ah, 8
+
+section .grouscan_5f908 align=1 vstart=0x5f908 follows=.grouscan_5f8ba
     je short .branch_720
-    lea ecx, [ebx + 1]
-    lea esi, [edx + 1]
-    mov dword [esp + 0x34], ecx
-    mov dword [esp + 0x54], esi
-    mov ecx, dword [esp + 0x34]
-    mov edi, dword [globalx1]
-    mov eax, dword [globalx2]
-    mov edx, dword [engine_286a78]
-    mov ebx, dword [globaly1]
-    add ecx, 0xc
-    mov esi, dword [globaly2]
-    shl edi, cl
-    mov cl, byte [esp + 0x34]
-    mov dword [globalx1], edi
-    mov edi, dword [engine_286a7c]
-    shl eax, cl
-    shl edx, cl
-    mov ecx, dword [esp + 0x54]
-    mov dword [globalx2], eax
-    mov dword [engine_286a78], edx
-    add ecx, 0xc
-    mov dl, byte [esp + 0x64]
-    shl ebx, cl
-    mov cl, byte [esp + 0x54]
-    mov dword [globaly1], ebx
-    shl esi, cl
-    shl edi, cl
-    mov dword [globaly2], esi
-    mov dword [engine_286a7c], edi
-    test dl, dl
+
+section .grouscan_5f986 align=1 vstart=0x5f986 follows=.grouscan_5f908
     jne short .branch_7b9
-    xor eax, eax
-    mov al, byte [ebp + 0x16]
-    mov ecx, dword [globalx1]
-    shl eax, 0x18
-    add ecx, eax
-    mov dword [globalx1], ecx
-    xor eax, eax
-    mov al, byte [ebp + 0x17]
-    shl eax, 0x18
-    lea esi, [ebx + eax]
-    mov dword [globaly1], esi
+
+section .grouscan_5f9af align=1 vstart=0x5f9af follows=.grouscan_5f986
     jmp short .branch_7df
-    xor eax, eax
-    mov al, byte [ebp + 0x1e]
-    mov edx, dword [globalx1]
-    shl eax, 0x18
-    add edx, eax
-    mov dword [globalx1], edx
-    xor eax, eax
-    mov al, byte [ebp + 0x1f]
-    shl eax, 0x18
-    add ebx, eax
-    mov dword [globaly1], ebx
+
+section .grouscan_5f9d7 align=1 vstart=0x5f9d7 follows=.grouscan_5f9af
     mov eax, dword [globalzd]
     sar eax, 0xd
     mov edi, eax
@@ -493,7 +373,7 @@ section .grouscan_5f74f align=1 vstart=0x5f74f follows=.grouscan_5f744
     mov eax, dword [esp + 4]
     jmp near .branch_cc7
 
-section .grouscan_5fb72 align=1 vstart=0x5fb72 follows=.grouscan_5f74f
+section .grouscan_5fb72 align=1 vstart=0x5fb72 follows=.grouscan_5f9d7
     jne short .branch_9a3
 
 section .grouscan_5fb90 align=1 vstart=0x5fb90 follows=.grouscan_5fb72
