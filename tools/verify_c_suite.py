@@ -6950,6 +6950,12 @@ def verify_compiler_groups(exe, directory, names=None):
                                ('recvsend', 18, 'receive_ready_send_')):
         if selected(name):
             verify_group_layout((directory/(name+'.obj')).read_bytes(), size, [(public, 0)])
+    if selected('bplanes'):
+        from bind_board_pulse_planes import verify_context
+        verify_context((directory/'bplanes.obj').read_bytes())
+    if selected('bpprims'):
+        from bind_board_pulse_primitives import verify_context
+        verify_context((directory/'bpprims.obj').read_bytes())
     if selected('benvpuls'):
         from bind_board_pulse_sections import verify_context
         verify_context((directory/'benvpuls.obj').read_bytes())
@@ -7476,6 +7482,12 @@ OBJECT_NAMES.update({
 OBJECT_NAMES.update(dict.fromkeys((name for name in LEAVES if name.startswith('board_env_trigger_')),'benvmdl'))
 
 OBJECT_NAMES.update(dict.fromkeys((name for name in LEAVES if name.startswith('board_pulse_')),'benvpuls'))
+
+OBJECT_NAMES.update(dict.fromkeys(('board_planes_142_',),'bplanes'))
+
+OBJECT_NAMES.update(dict.fromkeys(('board_primitive_139_', 'board_primitive_13e_', 'board_primitive_16f_', 'board_primitive_160_', 'board_primitive_164_', 'board_primitive_166_', 'board_primitive_16b_'),'bpprims'))
+
+OBJECT_NAMES.update({'board_pulse_fc_':'benvpuls','board_planes_158_':'bplanes'})
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

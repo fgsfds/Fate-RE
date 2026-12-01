@@ -32064,3 +32064,12 @@ LEAF_CODE_SLICES.update({
     'board_pulse_103_': ('update_board_pulse_', 7, 61, 166),
     'board_pulse_175_': ('update_board_pulse_', 128, 159, 166),
 })
+
+LEAVES.update({'board_planes_142_': (326832, 22)})
+LEAF_CODE_SLICES.update({'board_planes_142_': ('update_board_pulse_walls_', 12, 34, 99)})
+
+LEAVES.update({'board_primitive_139_': (326823, 5), 'board_primitive_13e_': (326828, 4), 'board_primitive_16f_': (326877, 4), 'board_primitive_160_': (326862, 4), 'board_primitive_164_': (326866, 2), 'board_primitive_166_': (326868, 5), 'board_primitive_16b_': (326873, 4)})
+LEAF_CODE_SLICES.update({'board_primitive_139_': ('pulse_sector_group_', 0, 5, 6), 'board_primitive_13e_': ('pulse_read_shade_', 0, 4, 5), 'board_primitive_16f_': ('pulse_read_shade_', 0, 4, 5), 'board_primitive_160_': ('pulse_store_first_wall_', 0, 4, 5), 'board_primitive_164_': ('pulse_wall_end_', 0, 2, 3), 'board_primitive_166_': ('pulse_read_first_wall_', 0, 5, 6), 'board_primitive_16b_': ('pulse_store_wall_end_', 0, 4, 5)})
+
+LEAVES.update({'board_pulse_fc_': (326762,2),'board_planes_158_': (326854,8)})
+LEAF_CODE_SLICES.update({'board_pulse_fc_': ('update_board_pulse_',0,2,166),'board_planes_158_': ('update_board_pulse_walls_',39,47,99)})

@@ -1,0 +1,24 @@
+{
+  "publics": [
+    [1, 0, "update_board_pulse_walls_"]
+  ],
+  "size": 99,
+  "sha256": "02d51dfaad15de1b1a11ab05a1cdf2492cff5f32e480c250a6d4829fe6a49daf",
+  "externals": [null, "_pulse_plane_ceiling_shades", "_pulse_plane_floor_shades", "_pulse_plane_sector_bytes", "_pulse_plane_wall_count_bytes", "_pulse_plane_walls"],
+  "flat_groups": [2],
+  "data": {"_pulse_plane_ceiling_shades": 2606004, "_pulse_plane_floor_shades": 2606012, "_pulse_plane_sector_bytes": 2605984, "_pulse_plane_wall_count_bytes": 2605986, "_pulse_plane_walls": 2298016},
+  "fixups": [
+    [15, "_pulse_plane_ceiling_shades", 0],
+    [22, "_pulse_plane_floor_shades", 0],
+    [30, "_pulse_plane_sector_bytes", 0],
+    [43, "_pulse_plane_wall_count_bytes", 0],
+    [84, "_pulse_plane_walls", 20]
+  ],
+  "sections": [
+    ["board_planes_142_", 12, 34, 173744],
+    ["board_planes_158_", 39, 47, 173766]
+  ],
+  "branches": [
+
+  ]
+}

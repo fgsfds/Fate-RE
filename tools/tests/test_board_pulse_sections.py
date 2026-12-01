@@ -33,7 +33,7 @@ class BoardPulseSections(unittest.TestCase):
         symbol,_,_,address=pulse.SECTIONS[index]
         return pulse.bind_section(blob,symbol,address,{})
 
-    def test_two_shifted_sections_bind_only_four_data_fields(self):
+    def test_shifted_sections_bind_only_four_data_fields(self):
         blob,model=fixture();total=fields=0
         with patch.dict(pulse.MODEL,model):
             for i,(_,begin,end,address) in enumerate(pulse.SECTIONS):
@@ -41,8 +41,8 @@ class BoardPulseSections(unittest.TestCase):
                 self.assertEqual(len(code),end-begin)
                 for site,name,_ in model['fixups']:
                     if begin<=site<end:self.assertEqual(refs[site-begin],pulse.DATA[name])
-        self.assertEqual((total,fields),(85,4))
-        self.assertNotEqual(pulse.SECTIONS[0][3]-pulse.SECTIONS[0][1],pulse.SECTIONS[1][3]-pulse.SECTIONS[1][1])
+        self.assertEqual((total,fields),(87,4))
+        self.assertGreater(len({address-a for _,a,_,address in pulse.SECTIONS}),1)
 
     def test_excluded_setup_and_private_return_are_frozen(self):
         _,expected=fixture()
@@ -66,9 +66,9 @@ class BoardPulseSections(unittest.TestCase):
             with patch.dict(pulse.MODEL,model),self.assertRaises(ValueError):self.bind(blob)
 
     def test_ownership_private_ret_fixup_boundary_and_placement_rejected(self):
-        blob,model=fixture();symbol,begin,end,address=pulse.SECTIONS[0]
+        blob,model=fixture();symbol,begin,end,address=next(row for row in pulse.SECTIONS if row[1]<=pulse.MODEL['fixups'][0][0]<row[2])
         variants=[((symbol,begin+5,end,address+5),),((symbol,begin,pulse.SIZE,address),),
-                  (pulse.SECTIONS[0],(pulse.SECTIONS[1][0],128,159,address+10)),
+                  ((symbol,begin,end,address),('other',128,159,address+10)),
                   ((symbol,begin,end,0),)]
         for sections in variants:
             pulse.verify_context.cache_clear()
@@ -92,5 +92,5 @@ class BoardPulseSections(unittest.TestCase):
                 code,refs=pulse.bind_section(blob,symbol,address,{})
                 rows.append(dict(symbol=symbol,bytes=end-begin,raw_offset=hex(address+0x25600),sha256=sha256(code).hexdigest(),le_pointers=len(refs)))
             self.assertEqual(pulse.verified_context_tables(blob,rows),())
-            for bad in (rows[:-1],rows+[rows[0]],rows[1:]+[dict(rows[0],le_pointers=0)]):
+            for bad in (rows[:-1],rows+[rows[0]],rows[1:]+[dict(rows[0],le_pointers=rows[0]['le_pointers']+1)]):
                 with self.assertRaises(ValueError):pulse.verified_context_tables(blob,bad)

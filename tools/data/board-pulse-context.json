@@ -16,6 +16,7 @@
     [153, "_board_state_7dece", 0]
   ],
   "sections": [
+    ["board_pulse_fc_", 0, 2, 173674],
     ["board_pulse_103_", 7, 61, 173681],
     ["board_pulse_175_", 128, 159, 173795]
   ],

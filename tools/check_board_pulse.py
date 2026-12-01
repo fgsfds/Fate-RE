@@ -142,7 +142,7 @@ def replay_tail(memory, code, start_word, stop_word):
                 regs=after,frame_sha256=sha(frame),walls_sha256=sha(walls))
 
 
-def check(executable,obj):
+def check(executable,obj,planes=None,primitives=None):
     assert sha(executable)==TARGET_SHA256
     memory=bytes(image(executable));original=memory[BASE:OWNER+END]
     pointers=read_le_fixups(executable)['pointers'];mixed=bytearray(original)
@@ -156,7 +156,19 @@ def check(executable,obj):
         loaded=bytearray(code)
         for site,target in refs.items():pack_into('<I',loaded,site,DS+target)
         mixed[address-BASE:address-BASE+len(loaded)]=loaded
-    assert bytes(mixed)==original and data_fields==4
+    assert data_fields==4
+    for extra,module in ((planes,'bind_board_pulse_planes'),(primitives,'bind_board_pulse_primitives')):
+        if extra is None:continue
+        from importlib import import_module
+        binder=import_module(module)
+        for symbol,begin,end,address in binder.SECTIONS:
+            code,refs=binder.bind_section(extra,symbol,address,{})
+            assert code==executable[address+0x25600:address+0x25600+end-begin]
+            verify_leaf_relocations(code,refs,pointers,address,code_bindings={})
+            loaded=bytearray(code)
+            for site,target in refs.items():pack_into('<I',loaded,site,DS+target)
+            mixed[address-BASE:address-BASE+len(loaded)]=loaded
+    assert bytes(mixed)==original
     machine=Cs(CS_ARCH_X86,CS_MODE_32);machine.detail=True
     for _,begin,end,address in SECTIONS:
         for i in machine.disasm(bytes(mixed[address-BASE:address-BASE+end-begin]),address):
@@ -185,11 +197,15 @@ def check(executable,obj):
     except AssertionError:mutations+=1
     else:raise AssertionError('Wrong wall field was not rejected')
     assert count==27 and mutations==2
-    print(f'PASS: 85 exact bytes/4 DATA LE sites; {count} original/placed/private frame and shade cases, {mutations} mutations')
+    print(f'PASS: {sum(b-a for _,a,b,_ in SECTIONS)} exact bytes/4 DATA LE sites; {count} original/placed/private frame and shade cases, {mutations} mutations')
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable',type=Path)
     parser.add_argument('object',type=Path)
+    parser.add_argument('--planes',type=Path)
+    parser.add_argument('--primitives',type=Path)
     args=parser.parse_args()
-    check(args.executable.read_bytes(),args.object.read_bytes())
+    check(args.executable.read_bytes(),args.object.read_bytes(),
+          args.planes.read_bytes() if args.planes else None,
+          args.primitives.read_bytes() if args.primitives else None)

@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 7276,
-  "unique_code_bytes": 269217,
-  "le_pointers": 14761,
+  "routines": 7286,
+  "unique_code_bytes": 269277,
+  "le_pointers": 14765,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -6570,6 +6570,16 @@
       "le_pointers": 0
     },
     {
+      "symbol": "board_pulse_fc_",
+      "object": "benvpuls.obj",
+      "object_sha256": "c006640e164deea5e4b78c43601f47fd4e1e7a3f16591b12d560534b249e5979",
+      "sha256": "ea63ec2753e75a486bcfb90e99e21daed745b64507f96ae77cead1fd85b00784",
+      "raw_offset": "0x4fc6a",
+      "loaded_address": "0x2a66a",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
       "symbol": "board_pulse_103_",
       "object": "benvpuls.obj",
       "object_sha256": "c006640e164deea5e4b78c43601f47fd4e1e7a3f16591b12d560534b249e5979",
@@ -6578,6 +6588,96 @@
       "loaded_address": "0x2a671",
       "bytes": 54,
       "le_pointers": 2
+    },
+    {
+      "symbol": "board_primitive_139_",
+      "object": "bpprims.obj",
+      "object_sha256": "b0fdc264ea2e517703d4fda2efa56287ded28821f55e5eb634ea072c26accbfe",
+      "sha256": "87dcd2d759c00c8109187438964032f83b69ed1ba5df603a75dfaa93982318c5",
+      "raw_offset": "0x4fca7",
+      "loaded_address": "0x2a6a7",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "board_primitive_13e_",
+      "object": "bpprims.obj",
+      "object_sha256": "b0fdc264ea2e517703d4fda2efa56287ded28821f55e5eb634ea072c26accbfe",
+      "sha256": "51bda759b43124069ec62a90bcbe08d2869e36ceb16011bf70e2c3accbfdae0e",
+      "raw_offset": "0x4fcac",
+      "loaded_address": "0x2a6ac",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "board_planes_142_",
+      "object": "bplanes.obj",
+      "object_sha256": "83a54a44f91721780bc948394437a81907ef5dc4aef1a0683e6771554487adcc",
+      "sha256": "a650823555088960e4853b260f1c0b287535388bc2dc7b3cd96f59b6669831b1",
+      "raw_offset": "0x4fcb0",
+      "loaded_address": "0x2a6b0",
+      "bytes": 22,
+      "le_pointers": 3
+    },
+    {
+      "symbol": "board_planes_158_",
+      "object": "bplanes.obj",
+      "object_sha256": "d5bfab70b1b00e32bd86c3fecb3db1c6443369f8ac006d1fd69c12ca25eb69c3",
+      "sha256": "ab3010e6f006f08539722c651197ece5e5f7813f1f73771d10443ab18d778a0e",
+      "raw_offset": "0x4fcc6",
+      "loaded_address": "0x2a6c6",
+      "bytes": 8,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "board_primitive_160_",
+      "object": "bpprims.obj",
+      "object_sha256": "b0fdc264ea2e517703d4fda2efa56287ded28821f55e5eb634ea072c26accbfe",
+      "sha256": "35f5fa312bdb2be16f5334beae87894e8c918a2d5f3e0edf0713cad90dc1f528",
+      "raw_offset": "0x4fcce",
+      "loaded_address": "0x2a6ce",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "board_primitive_164_",
+      "object": "bpprims.obj",
+      "object_sha256": "b0fdc264ea2e517703d4fda2efa56287ded28821f55e5eb634ea072c26accbfe",
+      "sha256": "8f06da7276d80da22a8e6a77c7d21eb22c2ea3442642bcbdfc2b88c4df0bce41",
+      "raw_offset": "0x4fcd2",
+      "loaded_address": "0x2a6d2",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "board_primitive_166_",
+      "object": "bpprims.obj",
+      "object_sha256": "b0fdc264ea2e517703d4fda2efa56287ded28821f55e5eb634ea072c26accbfe",
+      "sha256": "6f507d7d1d40202d6b224e6642cf75f3c96d9bd492bebf65d5f4c2a961345740",
+      "raw_offset": "0x4fcd4",
+      "loaded_address": "0x2a6d4",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "board_primitive_16b_",
+      "object": "bpprims.obj",
+      "object_sha256": "b0fdc264ea2e517703d4fda2efa56287ded28821f55e5eb634ea072c26accbfe",
+      "sha256": "520c17c9ea663fcc2ab6a56178f758139bfffb739f8cbeb59a71f2a2f0d753a7",
+      "raw_offset": "0x4fcd9",
+      "loaded_address": "0x2a6d9",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "board_primitive_16f_",
+      "object": "bpprims.obj",
+      "object_sha256": "b0fdc264ea2e517703d4fda2efa56287ded28821f55e5eb634ea072c26accbfe",
+      "sha256": "51bda759b43124069ec62a90bcbe08d2869e36ceb16011bf70e2c3accbfdae0e",
+      "raw_offset": "0x4fcdd",
+      "loaded_address": "0x2a6dd",
+      "bytes": 4,
+      "le_pointers": 0
     },
     {
       "symbol": "board_pulse_175_",

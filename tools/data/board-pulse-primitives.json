@@ -1,0 +1,30 @@
+{
+  "publics": [
+    [1, 0, "pulse_sector_group_"],
+    [1, 6, "pulse_read_shade_"],
+    [1, 11, "pulse_store_first_wall_"],
+    [1, 16, "pulse_wall_end_"],
+    [1, 19, "pulse_read_first_wall_"],
+    [1, 25, "pulse_store_wall_end_"]
+  ],
+  "size": 30,
+  "sha256": "28be8b7c05e17346f6b47ab1c6971f3bafa5823f6a3924879736bafdff01385b",
+  "externals": [null],
+  "flat_groups": [2],
+  "data": {},
+  "fixups": [
+
+  ],
+  "sections": [
+    ["board_primitive_139_", 0, 5, 173735],
+    ["board_primitive_13e_", 6, 10, 173740],
+    ["board_primitive_16f_", 6, 10, 173789],
+    ["board_primitive_160_", 11, 15, 173774],
+    ["board_primitive_164_", 16, 18, 173778],
+    ["board_primitive_166_", 19, 24, 173780],
+    ["board_primitive_16b_", 25, 29, 173785]
+  ],
+  "branches": [
+
+  ]
+}

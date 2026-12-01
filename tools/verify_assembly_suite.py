@@ -6623,6 +6623,9 @@ _board_pulse_model=json.loads((Path(__file__).parent/'data/board-pulse-context.j
 _board_environment_sections=list(_board_environment_model['sections'])
 _board_environment_sections += [(name,address-_base,address-_base+end-begin,address)
                                 for name,begin,end,address in _board_pulse_model['sections']]
+for _model_name in ('planes','primitives'):
+    _model=json.loads((Path(__file__).parent/f'data/board-pulse-{_model_name}.json').read_text(encoding='utf-8'))
+    _board_environment_sections += [(name,address-_base,address-_base+end-begin,address) for name,begin,end,address in _model['sections']]
 _position=0
 for _,_begin,_end,_address in sorted(_board_environment_sections,key=lambda row:row[1])+[(None,_size,_size,_base+_size)]:
     if not 0<=_position<=_begin<=_end<=_size or _address!=_base+_begin:

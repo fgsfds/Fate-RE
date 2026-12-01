@@ -832,3 +832,5 @@ engine/pushmove_frame puframe
 runtime/pcm_byte_fields pcmbfld /4r /s /bt=dos
 fate/board_environment benvmdl
 fate/board_environment_pulse benvpuls
+fate/board_environment_planes bplanes
+fate/board_pulse_primitives bpprims

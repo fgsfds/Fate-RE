@@ -161,6 +161,14 @@ identities also keep the reflection peak in EAX and its real operand in EBX.
 These operations require the owner's live register values and frame; prove
 placed state and normal private calls separately.
 
+For real by-value frame stores, making the aggregate parameter volatile can retain
+the original full-width store where volatile members alone do not. Preserve
+the incoming register's upper bits before replacing a low word. A larger C
+context may emit the exact partial-register load that a standalone function
+cannot; qualify only the selected instruction range and its actual owner state.
+See [board pulse primitives](../src/fate/board_pulse_primitives.c) and
+[plane context](../src/fate/board_environment_planes.c).
+
 ### Literal-template and marker guards
 
 For an unlinked initialized-array prefix in CODE, pin its payload digest,
