@@ -168,15 +168,6 @@ extern long step_push_retry_count(void);
     "mov [esp + 18h], ecx" value [ecx] modify exact [ebx ecx];
 extern void prepare_push_sector_update(void);
 #pragma aux prepare_push_sector_update = "mov ebx, [esp + 8h]" "mov edx, [edi]" "mov eax, [esi]" modify exact [eax ebx edx];
-extern void begin_push_neighbor_scan(void);
-#pragma aux begin_push_neighbor_scan = "movsx ecx, word ptr [clipsectnum]" modify exact [ecx];
-extern short push_neighbor_sector(void);
-#pragma aux push_neighbor_sector = "mov dx, [ebp + 0ch]" value [dx] modify exact [edx];
-extern long decrement_push_neighbor(void);
-#pragma aux decrement_push_neighbor = "dec ecx" value [ecx] modify exact [ecx];
-extern void append_push_neighbor(void);
-#pragma aux append_push_neighbor = "mov ax, [clipsectnum]" "movsx edx, ax" "inc eax" "mov [clipsectnum], ax" \
-    "mov ax, [ebp + 0ch]" "mov [edx*2 + clipsectorlist], ax" modify exact [eax edx];
 extern void advance_push_wall(void);
 #pragma aux advance_push_wall = "mov eax, [esp + 10h]" "mov edx, [esp + 30h]" "add edx, eax" "shl eax, 5h" \
     "mov [esp + 30h], edx" "add ebp, eax" modify exact [eax edx];
@@ -189,11 +180,24 @@ extern long finish_push_pass(void);
 extern void drop_push_frame(void);
 #pragma aux drop_push_frame = "add esp,40h" modify exact [];
 
+/* Queue scan values keep their original register ABI without instructions. */
+extern void neighbor_index_in_ecx(long);
+#pragma aux neighbor_index_in_ecx = "" parm [ecx] modify exact [];
+extern short neighbor_sector_in_dx(short);
+#pragma aux neighbor_sector_in_dx = "" parm [dx] value [dx] modify exact [];
+
+extern short neighbor_count_in_ax(short);
+#pragma aux neighbor_count_in_ax = "" parm [ax] value [ax] modify exact [];
+extern long neighbor_slot_in_edx(long);
+#pragma aux neighbor_slot_in_edx = "" parm [edx] value [edx] modify exact [];
+
 int pushmove(long *x, long *y, long *z, short *sect,
              long radius, long ceiling_clearance, long floor_clearance, int clip_type)
 {
     int result;
     long dot, floor_threshold, ceiling_threshold, angle;
+    short neighbor_count;
+    long neighbor_slot;
 
     begin_wall_push(x, y, z, sect);
     if (*active_push_sector() < 0) {
@@ -297,16 +301,20 @@ check_blocking:
     goto next_wall;
 
 neighbor_scan:
-    begin_push_neighbor_scan();
+    neighbor_index_in_ecx((long)clipsectnum);
     goto check_neighbor;
     do {
-        if (push_neighbor_sector() == clipsectorlist[queued_push_index()])
+        if (neighbor_sector_in_dx(*(const short *)(push_angle_wall() + 12)) == clipsectorlist[queued_push_index()])
             goto seen;
 check_neighbor:;
-    } while (decrement_push_neighbor() >= 0);
+    } while ((neighbor_index_in_ecx((long)((unsigned long)queued_push_index() - 1UL)), queued_push_index()) >= 0);
 seen:
-    if (queued_push_index() < 0)
-        append_push_neighbor();
+    if (queued_push_index() < 0) {
+        neighbor_count = neighbor_count_in_ax(clipsectnum);
+        neighbor_slot = neighbor_slot_in_edx((long)neighbor_count);
+        clipsectnum = (short)((unsigned short)neighbor_count + 1U);
+        clipsectorlist[neighbor_slot_in_edx(neighbor_slot)] = neighbor_count_in_ax(*(const short *)(push_angle_wall() + 12));
+    }
 
 next_wall:
     advance_push_wall();

@@ -64,7 +64,7 @@ def geometry(portal, flags, neighbor_ceiling, neighbor_floor, ceiling_flag, floo
 
 
 def check_case(code, original, position, portal, flags, neighbor_ceiling, neighbor_floor,
-               ceiling_flag, floor_flag, clip_type, status, expected_position):
+               ceiling_flag, floor_flag, clip_type, status, expected_position, *, expected_queue=None):
     machine = Uc(UC_ARCH_X86, UC_MODE_32)
     machine.mem_map(0x10000, 0x3f0000)
     machine.mem_write(0x10000, original[0x10000:])
@@ -73,6 +73,7 @@ def check_case(code, original, position, portal, flags, neighbor_ceiling, neighb
     machine.mem_write(DATA['sector'], sectors)
     machine.mem_write(DATA['wall'], walls)
     machine.mem_write(DATA['numsectors'], pack('<h', 2))
+    machine.mem_write(DATA['clipsectnum'], pack('<h', 0x4321))
     machine.mem_write(DATA['sintable'], SINE)
     machine.mem_write(DATA['clipsectorlist'] - 4, b'left' + b'\xcd' * 16 + b'edge')
     machine.mem_write(POSITION - 4, b'left' + pack('<3ih', *position) + b'edge')
@@ -93,9 +94,25 @@ def check_case(code, original, position, portal, flags, neighbor_ceiling, neighb
     assert machine.mem_read(DATA['wall'], len(walls)) == walls
     assert machine.mem_read(DATA['clipsectorlist'] - 4, 4) == b'left'
     assert machine.mem_read(DATA['clipsectorlist'] + 16, 4) == b'edge'
+    if expected_queue is not None:
+        expected_count = len(expected_queue) if expected_queue else 0x4321
+        actual_count = int.from_bytes(machine.mem_read(DATA['clipsectnum'], 2), 'little', signed=True)
+        assert actual_count == expected_count, ('queue count', actual_count, expected_count)
+        expected_words = pack('<' + 'h' * len(expected_queue), *expected_queue)
+        expected_words += b'\xcd' * (16 - len(expected_words))
+        assert machine.mem_read(DATA['clipsectorlist'], 16) == expected_words, 'queue contents or untouched tail'
+
     assert machine.reg_read(UC_X86_REG_EIP) == STOP
     assert machine.reg_read(UC_X86_REG_ESP) == STACK + 20
     assert [machine.reg_read(reg) for reg in SAVED] == [0x123400 + i for i in range(len(SAVED))]
+
+
+def expected_queue(name):
+    if name == 'invalid sector':
+        return ()
+    if name in {'open portal', 'flag 64 ignored for type 0', 'parallax floor', 'parallax ceiling'}:
+        return (0, 1)
+    return (0,)
 
 
 def check(executable, obj):
@@ -114,9 +131,22 @@ def check(executable, obj):
     for label, source in (('original', original[ENTRY:ENTRY + size]), ('restored', restored)):
         for name, *case in CASES:
             try:
-                check_case(source, original, *case)
+                check_case(source, original, *case, expected_queue=expected_queue(name))
             except AssertionError as error:
                 raise AssertionError(f'{label} wall-penetration case {name} failed') from error
+    # Omitting the count increment still leaves the open-portal position correct.
+    # Its queue state must reject this otherwise easy-to-miss regression.
+    changed = bytearray(restored)
+    offset = 0x54256 - ENTRY
+    assert changed[offset] == 0x40
+    changed[offset] = 0x90
+    open_case = next(case for case in CASES if case[0] == 'open portal')
+    try:
+        check_case(bytes(changed), original, *open_case[1:], expected_queue=(0, 1))
+    except AssertionError as error:
+        assert 'queue' in str(error), error
+    else:
+        raise AssertionError('Missing queue increment was not rejected')
     return size, len(bindings), len(CASES)
 
 
@@ -126,4 +156,4 @@ if __name__ == '__main__':
     parser.add_argument('object', type=Path, help='Watcom object containing pushmove_')
     args = parser.parse_args()
     size, relocations, cases = check(args.executable.read_bytes(), args.object.read_bytes())
-    print(f'PASS: {size} bytes, {relocations} LE relocations, {cases} original and {cases} restored wall-push cases')
+    print(f'PASS: {size} bytes, {relocations} LE relocations, {cases} original and {cases} restored wall-push/queue cases and one queue mutation')

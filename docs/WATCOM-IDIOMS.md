@@ -115,6 +115,13 @@ those expectations. Volatile OMF comments, including timestamps, are not compare
   Without `volatile`, `/4r /s /or /bt=dos` used an ESP temporary, changing both
   the shared frame and the LE sites.
 
+- Constrain an array index at the store itself when its earlier constraint no
+  longer controls allocation. In [`pushmove`](../src/engine/pushmove.c), keeping
+  the queue index in EDX initially still produced three register-copy instructions.
+  An empty EDX identity on the final subscript kept the index in EDX and the
+  element in AX, recovering the original store and all 999 routine bytes.
+  Register identities constrain a use; they do not reserve a value indefinitely.
+
 ### Literal-template and marker guards
 
 For an unlinked initialized-array prefix in CODE, pin its payload digest,
