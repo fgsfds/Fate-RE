@@ -821,3 +821,6 @@ fate/menu_slider_row mnslider
 fate/menu_slider_spacing mnspace
 fate/menu_toggle_row mntoggle
 fate/menu_right_row mnright
+fate/menu_row_advance mnrowadv
+fate/menu_height_prepass mnhgtsum
+fate/menu_toggle_right mntgrght

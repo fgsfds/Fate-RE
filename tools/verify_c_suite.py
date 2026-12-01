@@ -7313,6 +7313,32 @@ OBJECT_NAMES.update({
     'menu_right_38fb2_': 'mnright',
 })
 
+OBJECT_NAMES.update({
+    'menu_advance_39093_': 'mnrowadv',
+})
+
+OBJECT_NAMES.update({
+    'menu_height_38bd5_': 'mnhgtsum',
+    'menu_height_38bd7_': 'mnhgtsum',
+    'menu_height_38bdd_': 'mnhgtsum',
+    'menu_height_38bdf_': 'mnhgtsum',
+    'menu_height_38c08_': 'mnhgtsum',
+    'menu_height_38c15_': 'mnhgtsum',
+    'menu_height_38c1d_': 'mnhgtsum',
+})
+
+OBJECT_NAMES.update({
+    'menu_toggle_post_39038_': 'mntgrght',
+    'menu_toggle_post_39047_': 'mntgrght',
+    'menu_toggle_post_3904f_': 'mntgrght',
+    'menu_toggle_post_39056_': 'mntgrght',
+    'menu_toggle_post_39060_': 'mntgrght',
+    'menu_toggle_post_3906e_': 'mntgrght',
+    'menu_toggle_post_3907a_': 'mntgrght',
+    'menu_toggle_post_39086_': 'mntgrght',
+    'menu_toggle_post_3908f_': 'mntgrght',
+})
+
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

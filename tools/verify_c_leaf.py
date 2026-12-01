@@ -31631,6 +31631,85 @@ LEAF_CONTEXT_RECORDS.update({
     'menu_right_context_': {'flat_groups': [2], 'fixups': [[1, 7, 4, 9, True, [1, 2], [2, 1], 0, 'strlen_'], [1, 23, 4, 9, False, [1, 2], [2, 2], 0, '_small_text_character_widths'], [1, 37, 4, 9, False, [1, 2], [2, 2], 0, '_small_text_character_widths'], [1, 54, 4, 9, True, [1, 2], [2, 3], 0, 'menu_right_continue_']]},
 })
 
+LEAVES.update({
+    'menu_advance_39093_': (386707, 13),
+})
+LEAF_CODE_SLICES.update({
+    'menu_advance_39093_': ('menu_row_advance_', 0, 13, 14),
+})
+LEAF_CONTEXT_SHA256.update({
+    'menu_row_advance_': 'b15465a8d2d2ddbaae7438f541fc3900b082c1bd5a11572c50c621f33e88a59d',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'menu_row_advance_': {9: ('_menu_row_height', False, 0)},
+})
+LEAF_CONTEXT_RECORDS.update({
+    'menu_row_advance_': {'flat_groups': [2], 'fixups': [[1, 9, 4, 9, False, [1, 2], [2, 1], 0, '_menu_row_height']]},
+})
+
+LEAVES.update({
+    'menu_height_38bd5_': (385493, 2),
+    'menu_height_38bd7_': (385495, 4),
+    'menu_height_38bdd_': (385501, 2),
+    'menu_height_38bdf_': (385503, 39),
+    'menu_height_38c08_': (385544, 6),
+    'menu_height_38c15_': (385557, 8),
+    'menu_height_38c1d_': (385565, 4),
+})
+LEAF_CODE_SLICES.update({
+    'menu_height_38bd5_': ('menu_height_prepass_', 12, 14, 105),
+    'menu_height_38bd7_': ('menu_height_prepass_', 16, 20, 105),
+    'menu_height_38bdd_': ('menu_height_prepass_', 90, 92, 105),
+    'menu_height_38bdf_': ('menu_height_prepass_', 22, 61, 105),
+    'menu_height_38c08_': ('menu_height_prepass_', 63, 69, 105),
+    'menu_height_38c15_': ('menu_height_prepass_', 76, 84, 105),
+    'menu_height_38c1d_': ('menu_height_prepass_', 86, 90, 105),
+})
+LEAF_CONTEXT_SHA256.update({
+    'menu_height_prepass_': '818a196161332f261fdf138c8137cd012736ecfecefb94b4f435933e49e56bdc',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'menu_height_prepass_': {55: ('_menu_row_height', False, 0), 72: ('_menu_row_height', False, 0)},
+})
+LEAF_CONTEXT_RECORDS.update({
+    'menu_height_prepass_': {'flat_groups': [2], 'fixups': [[1, 55, 4, 9, False, [1, 2], [2, 1], 0, '_menu_row_height'], [1, 72, 4, 9, False, [1, 2], [2, 1], 0, '_menu_row_height']]},
+})
+
+FUNCTION_ADDRESSES.update({
+    'menu_toggle_right_continue_': 233619,
+})
+LEAVES.update({
+    'menu_toggle_post_39038_': (386616, 8),
+    'menu_toggle_post_39047_': (386631, 4),
+    'menu_toggle_post_3904f_': (386639, 2),
+    'menu_toggle_post_39056_': (386646, 7),
+    'menu_toggle_post_39060_': (386656, 8),
+    'menu_toggle_post_3906e_': (386670, 6),
+    'menu_toggle_post_3907a_': (386682, 2),
+    'menu_toggle_post_39086_': (386694, 2),
+    'menu_toggle_post_3908f_': (386703, 4),
+})
+LEAF_CODE_SLICES.update({
+    'menu_toggle_post_39038_': ('menu_toggle_right_context_', 0, 8, 98),
+    'menu_toggle_post_39047_': ('menu_toggle_right_context_', 15, 19, 98),
+    'menu_toggle_post_3904f_': ('menu_toggle_right_context_', 23, 25, 98),
+    'menu_toggle_post_39056_': ('menu_toggle_right_context_', 30, 37, 98),
+    'menu_toggle_post_39060_': ('menu_toggle_right_context_', 40, 48, 98),
+    'menu_toggle_post_3906e_': ('menu_toggle_right_context_', 54, 60, 98),
+    'menu_toggle_post_3907a_': ('menu_toggle_right_context_', 82, 84, 98),
+    'menu_toggle_post_39086_': ('menu_toggle_right_context_', 80, 82, 98),
+    'menu_toggle_post_3908f_': ('menu_toggle_right_context_', 89, 93, 98),
+})
+LEAF_CONTEXT_SHA256.update({
+    'menu_toggle_right_context_': 'c9d3e3f2693a458bfe629bf3eb1a8753bac270c7c2ced554c5051ca0d7048335',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'menu_toggle_right_context_': {26: ('strlen_', True, 0), 33: ('_small_text_character_widths', False, 0), 69: ('_small_text_character_widths', False, 0), 85: ('draw_menu_text_', True, 0), 94: ('menu_toggle_right_continue_', True, 0)},
+})
+LEAF_CONTEXT_RECORDS.update({
+    'menu_toggle_right_context_': {'flat_groups': [2], 'fixups': [[1, 26, 4, 9, True, [1, 2], [2, 1], 0, 'strlen_'], [1, 33, 4, 9, False, [1, 2], [2, 2], 0, '_small_text_character_widths'], [1, 69, 4, 9, False, [1, 2], [2, 2], 0, '_small_text_character_widths'], [1, 85, 4, 9, True, [1, 2], [2, 3], 0, 'draw_menu_text_'], [1, 94, 4, 9, True, [1, 2], [2, 4], 0, 'menu_toggle_right_continue_']]},
+})
+
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

@@ -983,7 +983,7 @@ of 24; at `0x38b2f` it loads the row pointer from ESP+0x24 instead of +0x30.
 Keep both operations in assembly. The six-word struct trial reserves 36 bytes,
 adds spills and moves the row array to EBP; do not repeat it.
 
-Preserve the heading/title, row-origin and row-rendering selections: 813 accepted
+Preserve the heading/title, row-origin and row-rendering selections: 934 accepted
 bytes. The row-origin helper retains 14 original branch/move bytes; forcing
 its return through EAX loses existing shared arithmetic coverage.
 
@@ -1001,13 +1001,19 @@ frame reloads, the packed x spill, indexed height lookup and clip-bound
 register allocation. The private full context still saves EBP and reserves
 four bytes; its frame and exit remain unlinked.
 
-The toggle case has 90 of 167 bytes restored. Its private 52-byte formal
-contains an extra word and the compiler saves EBP; keep its frame accesses
-excluded. Next isolate the post-selection path with the actual EBP caption
-and a 48-byte formal, preserving callback-sensitive font/width reloads.
-Evidence: `work/menu-toggle-next/togframe.proof.json` and
-`work/menu-toggle-build/validation.json`. Writable EBP auxiliaries remain
+The toggle case has 133 of 167 bytes restored; its entire post-selection
+path is compiler-backed. The remaining 34 left-path bytes include frame
+accesses and ON/OFF pointer allocation to EBP. Use the live caption/y
+registers and correct 48-byte formal; writable EBP auxiliaries remain
 unsupported.
+
+The height loop has 65 of 80 bytes restored. Watcom keeps the accumulator
+in EBX in its private context and count in EDX, unlike the owner. The 15
+remaining bytes are the entry jump, two accumulations and final compare/
+loop branch. Next isolate ESI-input/output accumulation helpers before
+changing the proven branch and volatile-access order.
+Evidence: `work/menu-height-prepass-next/variant2/proof.json` and
+`work/menu-height-build/validation.json`.
 
 The shared row-origin entry at `0x38c74` requires EAX=2h or 3h,
 EDX=200 and EDI=h>>2; the retained move at `0x38c7a` commits the result.

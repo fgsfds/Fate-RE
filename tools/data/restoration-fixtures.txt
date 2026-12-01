@@ -354,4 +354,4 @@ check_inventory_panel_pickup --exe {exe} | invpick invdrop invdraw
 check_save_slot_preview --exe {exe} | svprev
 check_sprite_path_target --exe {exe} | pathtarg
 check_sprite_path_motion --exe {exe} | pathmove
-check_menu_entries --exe {exe} | entdraw menurwy mnplain mnstep mncenter mnslider mnspace mntoggle mnright
+check_menu_entries --exe {exe} | entdraw menurwy mnplain mnstep mncenter mnslider mnspace mntoggle mnright mnrowadv mnhgtsum mntgrght
