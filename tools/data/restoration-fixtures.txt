@@ -342,4 +342,4 @@ check_map_overlay_floor_sprite --exe {exe} --output {build}/map-overlay-floor-sp
 check_map_overlay_floor_corners --exe {exe} --output {build}/map-overlay-floor-corners.json | ovcorn ovfloor
 check_map_overlay_floor_lines --exe {exe} --output {build}/map-overlay-floor-lines.json | ovflproj ovcorn
 check_map_overlay_floor_draw --exe {exe} --output {build}/map-overlay-floor-draw.json | ovfldr2 mapprv2 ovflproj
-check_map_overlay_traversal --exe {exe} --output {build}/map-overlay-traversal.json | ovtrav mapprv2 ovmapspr
+check_map_overlay_traversal --exe {exe} --output {build}/map-overlay-traversal.json | ovtrav mapprv2 ovmapspr ovouter

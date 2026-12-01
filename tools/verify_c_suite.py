@@ -5587,6 +5587,13 @@ OBJECT_NAMES.update(dict.fromkeys((
     'map_overlay_traversal_33828_',
 ), 'ovtrav'))
 OBJECT_NAMES.update(dict.fromkeys((
+    'map_overlay_outer_wall_33790_',
+    'map_overlay_outer_wall_337ac_',
+    'map_overlay_outer_wall_338c8_',
+    'map_overlay_outer_wall_3394e_',
+    'map_overlay_outer_wall_33956_',
+), 'ovouter'))
+OBJECT_NAMES.update(dict.fromkeys((
     'map_overlay_traversal_33842_',
     'map_overlay_traversal_3387e_',
     'map_overlay_traversal_338b6_',

@@ -798,3 +798,4 @@ fate/map_overlay_floor_corners ovcorn
 fate/map_overlay_floor_projection ovflproj
 fate/map_overlay_floor_draw ovfldr2
 fate/map_overlay_traversal ovtrav
+fate/map_overlay_outer_wall ovouter
