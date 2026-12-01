@@ -38,6 +38,12 @@ presentation_width equ 0x287e90
 sector_sprite_head equ 0x28891e
 numsectors equ 0x289154
 
+.branch_3282a equ 0x3282a
+.branch_32871 equ 0x32871
+.branch_328df equ 0x328df
+.branch_32921 equ 0x32921
+.branch_3399c equ 0x3399c
+
 section .text align=1 vstart=0x3279b
 draw_map_overlays:
     push esi
@@ -48,49 +54,22 @@ draw_map_overlays:
     push edx
     push ebx
     push ecx
-    movsx eax, cx
-    mov edx, eax
-    neg edx
-    and edx, strict dword 0x7ff
-    movsx edx, word [nosplit edx*2 + sintable]
-    imul ebx, edx
-    mov edx, 0x600
-    sub edx, eax
-    mov eax, edx
-    and eax, strict dword 0x7ff
-    mov edx, [esp + 0x4]
-    movsx eax, word [nosplit eax*2 + sintable]
-    imul edx, eax
-    mov [esp + 0x8c], ebx
-    mov ebx, [engine_287e7c]
-    mov eax, [esp + 0x8c]
-    mov [esp + 0x88], edx
+
+section .keep_327f8 align=1 vstart=0x327f8 follows=.text
     imul ebx
     shrd eax, edx, byte 0x10
-    mov ebx, [engine_287e7c]
-    mov [esp + 0x84], eax
-    mov eax, [esp + 0x88]
+
+section .keep_32812 align=1 vstart=0x32812 follows=.keep_327f8
     imul ebx
     shrd eax, edx, byte 0x10
-    xor edx, edx
-    mov [esp + 0x80], eax
-    mov [esp + 0x74], edx
+
+section .keep_32825 align=1 vstart=0x32825 follows=.keep_32812
     jmp near .branch_32b51
 
-.branch_3282a:
-
-.branch_32871 equ 0x32871
-.branch_328df equ 0x328df
-.branch_32921 equ 0x32921
-
-section .keep_32844 align=1 vstart=0x32844 follows=.text
-    mov ebp, walls
-
-section .keep_3286a align=1 vstart=0x3286a follows=.keep_32844
-    add ebp, edx
+section .keep_3286c align=1 vstart=0x3286c follows=.keep_32825
     jmp near .branch_32b3f
 
-section .keep_3287e align=1 vstart=0x3287e follows=.keep_3286a
+section .keep_3287e align=1 vstart=0x3287e follows=.keep_3286c
     jl near .branch_32b33
 
 section .keep_328a3 align=1 vstart=0x328a3 follows=.keep_3287e
@@ -180,10 +159,7 @@ section .keep_32ae7 align=1 vstart=0x32ae7 follows=.keep_32aaf
 .branch_32bec equ 0x32bec
 .branch_32c01 equ 0x32c01
 
-section .keep_32b38 align=1 vstart=0x32b38 follows=.keep_32ae7
-    add ebp, 0x20
-
-section .keep_32b47 align=1 vstart=0x32b47 follows=.keep_32b38
+section .keep_32b47 align=1 vstart=0x32b47 follows=.keep_32ae7
     jl near .branch_32871
 
 section .keep_32b5e align=1 vstart=0x32b5e follows=.keep_32b47
@@ -197,8 +173,6 @@ section .keep_32b8d align=1 vstart=0x32b8d follows=.keep_32b80
 
 section .keep_32bb2 align=1 vstart=0x32bb2 follows=.keep_32b8d
     jng near .branch_33752
-    imul ebp, ebp, 0x2c
-    add ebp, sprite
 
 section .keep_32bc8 align=1 vstart=0x32bc8 follows=.keep_32bb2
     jnz near .branch_33752
@@ -330,15 +304,11 @@ section .keep_32e28 align=1 vstart=0x32e28 follows=.keep_32e02
 section .keep_32e53 align=1 vstart=0x32e53 follows=.keep_32e28
     jnz short .branch_32e77
 
-
 section .keep_32e84 align=1 vstart=0x32e84 follows=.keep_32e53
     imul ebx
     shrd eax, edx, byte 0x10
 
-section .keep_32e90 align=1 vstart=0x32e90 follows=.keep_32e84
-    mov ebp, eax
-
-section .keep_32e99 align=1 vstart=0x32e99 follows=.keep_32e90
+section .keep_32e99 align=1 vstart=0x32e99 follows=.keep_32e84
     imul ebx
     shrd eax, edx, byte 0x10
 
@@ -372,11 +342,7 @@ section .keep_33079 align=1 vstart=0x33079 follows=.keep_33040
 section .keep_330be align=1 vstart=0x330be follows=.keep_33079
     jng short .branch_330c2
 
-section .keep_33120 align=1 vstart=0x33120 follows=.keep_330be
-    mov ebp, [esp + 0x9c]
-
-
-section .keep_33148 align=1 vstart=0x33148 follows=.keep_33120
+section .keep_33148 align=1 vstart=0x33148 follows=.keep_330be
     imul ebx
     shrd eax, edx, byte 0x10
 
@@ -391,10 +357,7 @@ section .keep_33179 align=1 vstart=0x33179 follows=.keep_33160
     imul ebx
     shrd eax, edx, byte 0x10
 
-section .keep_3318f align=1 vstart=0x3318f follows=.keep_33179
-    mov ebp, [esp + 0x8]
-
-section .keep_3319e align=1 vstart=0x3319e follows=.keep_3318f
+section .keep_3319e align=1 vstart=0x3319e follows=.keep_33179
     imul ebx
     shrd eax, edx, byte 0x10
 
@@ -424,7 +387,6 @@ section .keep_33249 align=1 vstart=0x33249 follows=.keep_3320c
     add eax, esi
     adc edx, ebx
     shrd eax, edx, byte 0x10
-    mov ebp, eax
 
 section .keep_33278 align=1 vstart=0x33278 follows=.keep_33249
     imul ebx
@@ -451,12 +413,11 @@ section .keep_3331e align=1 vstart=0x3331e follows=.keep_332d5
 section .keep_33330 align=1 vstart=0x33330 follows=.keep_3331e
     jng short .branch_33334
 
-section .keep_33387 align=1 vstart=0x33387 follows=.keep_33330
-    mov ebp, [esp + 0x14]
+section .keep_3338b align=1 vstart=0x3338b follows=.keep_33330
     add eax, edx
     imul ebp, eax
 
-section .keep_333bc align=1 vstart=0x333bc follows=.keep_33387
+section .keep_333bc align=1 vstart=0x333bc follows=.keep_3338b
     imul ebx
     xchg eax, esi
     mov ebx, edx
@@ -464,7 +425,6 @@ section .keep_333bc align=1 vstart=0x333bc follows=.keep_33387
     add eax, esi
     adc edx, ebx
     shrd eax, edx, byte 0x10
-
 
 section .keep_333e6 align=1 vstart=0x333e6 follows=.keep_333bc
     imul ebx
@@ -483,10 +443,7 @@ section .keep_33432 align=1 vstart=0x33432 follows=.keep_33418
     imul ebx
     shrd eax, edx, byte 0x10
 
-section .keep_3343f align=1 vstart=0x3343f follows=.keep_33432
-    mov ebp, [esp + 0x10]
-
-section .keep_33460 align=1 vstart=0x33460 follows=.keep_3343f
+section .keep_33460 align=1 vstart=0x33460 follows=.keep_33432
     imul ebx
     shrd eax, edx, byte 0x10
 
@@ -494,10 +451,7 @@ section .keep_33499 align=1 vstart=0x33499 follows=.keep_33460
     imul ebx
     shrd eax, edx, byte 0x10
 
-section .keep_334b3 align=1 vstart=0x334b3 follows=.keep_33499
-    mov ebp, [esp + 0xc]
-
-section .keep_33500 align=1 vstart=0x33500 follows=.keep_334b3
+section .keep_33500 align=1 vstart=0x33500 follows=.keep_33499
     imul ebx
     xchg eax, esi
     mov ebx, edx
@@ -514,7 +468,6 @@ section .keep_33531 align=1 vstart=0x33531 follows=.keep_33500
     add eax, esi
     adc edx, ebx
     shrd eax, edx, byte 0x10
-
 
 section .keep_3356e align=1 vstart=0x3356e follows=.keep_33531
     imul ebx
@@ -575,13 +528,7 @@ section .keep_3367c align=1 vstart=0x3367c follows=.keep_33652
 
 .branch_3374d equ 0x3374d
 
-section .keep_336ee align=1 vstart=0x336ee follows=.keep_3367c
-    mov ebp, [esp + 0x74]
-
-section .keep_33708 align=1 vstart=0x33708 follows=.keep_336ee
-    mov ebp, [presentation_width]
-
-section .keep_33712 align=1 vstart=0x33712 follows=.keep_33708
+section .keep_33712 align=1 vstart=0x33712 follows=.keep_3367c
     shl ebp, byte 0xb
 
 .branch_33752 equ 0x33752
@@ -593,27 +540,22 @@ section .keep_33712 align=1 vstart=0x33712 follows=.keep_33708
 .branch_3397e equ 0x3397e
 .branch_3398a equ 0x3398a
 
-section .keep_33762 align=1 vstart=0x33762 follows=.keep_33712
-    mov ebp, [esp + 0x28]
+section .keep_33766 align=1 vstart=0x33766 follows=.keep_33712
     test ebp, ebp
     jnl near .branch_32b92
     inc dword [esp + 0x74]
 
-section .keep_3377f align=1 vstart=0x3377f follows=.keep_33762
+section .keep_3377f align=1 vstart=0x3377f follows=.keep_33766
     jg near .branch_32b85
 
 section .keep_3378b align=1 vstart=0x3378b follows=.keep_3377f
     jmp near .branch_3399c
 .branch_33790 equ 0x33790
 
-section .keep_337a7 align=1 vstart=0x337a7 follows=.keep_3378b
-    mov ebp, walls
-
-section .keep_337c6 align=1 vstart=0x337c6 follows=.keep_337a7
-    add ebp, edx
+section .keep_337c8 align=1 vstart=0x337c8 follows=.keep_3378b
     jmp near .branch_3398a
 
-section .keep_337d2 align=1 vstart=0x337d2 follows=.keep_337c6
+section .keep_337d2 align=1 vstart=0x337d2 follows=.keep_337c8
     jnl near .branch_3397e
 
 section .keep_337f3 align=1 vstart=0x337f3 follows=.keep_337d2
@@ -667,17 +609,10 @@ section .keep_3393f align=1 vstart=0x3393f follows=.keep_33907
     adc edx, ebx
     shrd eax, edx, byte 0x10
 
-section .keep_33983 align=1 vstart=0x33983 follows=.keep_3393f
-    add ebp, 0x20
-
-section .keep_33992 align=1 vstart=0x33992 follows=.keep_33983
+section .keep_33992 align=1 vstart=0x33992 follows=.keep_3393f
     jl near .branch_337cd
 
-section .keep_3399c align=1 vstart=0x3399c follows=.keep_33992
-.branch_3399c:
-    mov ebp, [esp + 0x74]
-
-section .keep_339a7 align=1 vstart=0x339a7 follows=.keep_3399c
+section .keep_339a7 align=1 vstart=0x339a7 follows=.keep_33992
     cmp eax, ebp
     jg near .branch_33790
     add esp, strict dword 0xb0
