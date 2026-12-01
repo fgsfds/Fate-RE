@@ -805,3 +805,4 @@ fate/map_overlay_branches ovbran
 fate/map_overlay_outer_guard ovguard
 fate/inventory_panel_setup invpan
 fate/inventory_panel_scroll invscrl
+fate/inventory_panel_grid invgrid

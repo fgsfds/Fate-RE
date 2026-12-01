@@ -31,6 +31,23 @@ selected_item equ 0x770c8
 
 section .text align=1 vstart=0x11628
 draw_inventory_panel:
+.start_grid equ 0x1190d
+.start_grid_row equ 0x11922
+.check_cell equ 0x11936
+.start_highlight_group equ 0x119cf
+.find_held_group_item equ 0x119d9
+.check_highlight_group_item equ 0x119f9
+.advance_highlight_candidate equ 0x11a2d
+.check_highlight_candidate equ 0x11a2e
+.advance_held_group_item equ 0x11a36
+.check_held_group_item equ 0x11a3a
+.check_highlight_group equ 0x11a48
+.choose_highlight_tile equ 0x11a56
+.highlight_cell equ 0x11a62
+.ordinary_cell equ 0x11a69
+.advance_grid_column equ 0x11af3
+.check_grid_column equ 0x11b07
+.check_grid_row equ 0x11b2a
 .hide_up_arrow equ 0x1180f
 .check_up_arrow equ 0x11811
 .check_down_arrow equ 0x11853
@@ -129,127 +146,40 @@ section .keep_118ea align=1 vstart=0x118ea follows=.keep_118de
 section .keep_11902 align=1 vstart=0x11902 follows=.keep_118ea
     jge short .start_grid
 
-section .keep_1190d align=1 vstart=0x1190d follows=.keep_11902
-
-; Visit each visible cell and remember the row and column under the cursor.
-.start_grid:
-    mov esi, 0x1f
-    xor eax, eax
-    mov dword [esp + 0x34], esi
-    mov word [esp + 0x24], ax
-    jmp near .check_grid_row
-
-.start_grid_row:
-    mov edx, 0x54
-    xor ebx, ebx
-    mov dword [esp + 0x20], edx
-    mov dword [esp + 0x28], ebx
-    jmp near .check_grid_column
-
-.check_cell:
-    movsx edx, word [esp + 0x24]
-    mov eax, edx
-    shl eax, 2
-    sub eax, edx
-    mov edx, eax
-    shl edx, 2
-    mov eax, ebx
-    mov ax, word [edx + eax*2 + inventory_grid]
-    movsx edx, word [inventory_scroll]
-    mov dword [esp + 0x1c], eax
-    movsx eax, word [esp + 0x34]
-    add eax, edx
-    movsx edx, word [cursor_y]
-    sub edx, eax
-    mov eax, edx
-    call absolute_int
-    cmp eax, 0x11
-    jge near .ordinary_cell
-    movsx edx, word [esp + 0x20]
-    movsx eax, word [cursor_x]
-    sub eax, edx
-    call absolute_int
-    cmp eax, 0x10
-    jge near .ordinary_cell
-    mov eax, dword [esp + 0x24]
-    mov si, word [held_item]
-    mov dword [esp + 0x18], eax
-    mov eax, dword [esp + 0x28]
-    xor edi, edi
-    mov dword [esp + 0x30], eax
-    test si, si
-    je near .choose_highlight_tile
-    cmp word [esp + 0x1c], 0
-    je near .choose_highlight_tile
-    mov dword [esp + 0x10], edi
-    jmp near .check_highlight_group
-
-; Search the item groups for a valid replacement while an item is held.
-.start_highlight_group:
-    mov dword [esp + 0x2c], 1
+section .keep_119d7 align=1 vstart=0x119d7 follows=.keep_11902
     jmp short .check_held_group_item
 
-.find_held_group_item:
-    movsx ebx, word [esp + 0x10]
-    shl ebx, 4
-    mov dx, word [held_item]
-    cmp dx, word [ebx + eax*2 + item_groups]
+section .keep_119f0 align=1 vstart=0x119f0 follows=.keep_119d7
     jne short .advance_held_group_item
-    mov edx, 1
+
+section .keep_119f7 align=1 vstart=0x119f7 follows=.keep_119f0
     jmp short .check_highlight_candidate
 
-.check_highlight_group_item:
-    movsx esi, word [esp + 0x10]
-    mov ebx, eax
-    shl esi, 4
-    mov ecx, dword [esp + 0x1c]
-    cmp cx, word [esi + ebx*2 + item_groups]
+section .keep_11a0f align=1 vstart=0x11a0f follows=.keep_119f7
     jne short .advance_highlight_candidate
-    movsx ebx, word [esp + 0x2c]
-    mov ecx, ebx
-    or ecx, eax
-    xor eax, ebx
-    cmp ecx, eax
+
+section .keep_11a1e align=1 vstart=0x11a1e follows=.keep_11a0f
     jne short .advance_highlight_candidate
-    mov di, word [esi + eax*2 + item_groups]
-    test di, di
+
+section .keep_11a2b align=1 vstart=0x11a2b follows=.keep_11a1e
     jne short .choose_highlight_tile
 
-.advance_highlight_candidate:
-    inc edx
-
-.check_highlight_candidate:
-    movsx eax, dx
-    cmp eax, 7
+section .keep_11a34 align=1 vstart=0x11a34 follows=.keep_11a2b
     jle short .check_highlight_group_item
 
-.advance_held_group_item:
-    inc dword [esp + 0x2c]
-
-.check_held_group_item:
-    movsx eax, word [esp + 0x2c]
-    cmp eax, 7
+section .keep_11a42 align=1 vstart=0x11a42 follows=.keep_11a34
     jle short .find_held_group_item
-    inc dword [esp + 0x10]
 
-.check_highlight_group:
-    movsx eax, word [esp + 0x10]
-    cmp eax, 5
-    jle near .start_highlight_group
-
-.choose_highlight_tile:
-    test di, di
+section .keep_11a59 align=1 vstart=0x11a59 follows=.keep_11a42
     je short .highlight_cell
-    mov edx, 0x186
+
+section .keep_11a60 align=1 vstart=0x11a60 follows=.keep_11a59
     jmp short .draw_cell
 
-.highlight_cell:
-    mov edx, 0x17c
+section .keep_11a67 align=1 vstart=0x11a67 follows=.keep_11a60
     jmp short .draw_cell
 
-.ordinary_cell:
-    mov edx, 0x190
-
+section .keep_11a6e align=1 vstart=0x11a6e follows=.keep_11a67
 .draw_cell:
     mov ebx, dword [esp]
     mov ecx, dword [esp + 4]
@@ -274,7 +204,8 @@ section .keep_1190d align=1 vstart=0x1190d follows=.keep_11902
     shl edx, 0x10
     mov eax, esi
     call draw_tile
-    cmp word [esp + 0x1c], 0
+
+section .keep_11ab8 align=1 vstart=0x11ab8 follows=.keep_11a6e
     je short .advance_grid_column
     mov eax, dword [esp]
     push eax
@@ -297,29 +228,7 @@ section .keep_1190d align=1 vstart=0x1190d follows=.keep_11902
     mov eax, esi
     call draw_tile
 
-.advance_grid_column:
-    mov ebx, dword [esp + 0x20]
-    mov ecx, dword [esp + 0x28]
-    add ebx, 0x1f
-    inc ecx
-    mov dword [esp + 0x20], ebx
-    mov dword [esp + 0x28], ecx
-
-.check_grid_column:
-    movsx ebx, word [esp + 0x28]
-    cmp ebx, 5
-    jle near .check_cell
-    mov ebx, dword [esp + 0x34]
-    mov ecx, dword [esp + 0x24]
-    add ebx, 0x20
-    inc ecx
-    mov dword [esp + 0x34], ebx
-    mov word [esp + 0x24], cx
-
-.check_grid_row:
-    movsx eax, word [esp + 0x24]
-    cmp eax, 5
-    jle near .start_grid_row
+section .keep_11b38 align=1 vstart=0x11b38 follows=.keep_11ab8
     mov ax, word [mouse_buttons]
     xor ah, ah
     and al, 1
