@@ -1,6 +1,5 @@
 ; Render save slot preview.
 BITS 32
-ORG 0x39a02
 
 weapon_tile equ 0x2be4
 listener_index equ 0x3cfa
@@ -36,7 +35,9 @@ weapon_state_203c98 equ 0x203c98
 frame_state_2040ad equ 0x2040ad
 engine_27c3bc equ 0x27c3bc
 
+section .text align=1 vstart=0x39a02
 render_save_slot_preview:
+.branch_39c00 equ 0x39c00
     push ebx
     push ecx
     push edx
@@ -47,124 +48,36 @@ render_save_slot_preview:
     mov esi, eax
     cmp dword [weapon_state_203c98], 0x0
     jz near .branch_39c3d
-    mov ebx, 0x140
-    mov edx, 0xc8
-    mov eax, 0xffe
-    call setviewtotile
-    movsx ecx, word [listener_index]
-    movsx eax, word [nosplit ecx*2 + board_state_62f2c]
-    imul eax, eax, 0x2c
-    mov dl, [eax + frame_state_2040ad]
-    or dl, 0x80
-    mov edi, [nosplit ecx*4 + board_state_2caac]
-    mov [eax + frame_state_2040ad], dl
-    mov eax, [nosplit ecx*4 + player_x]
-    mov ebx, [view_state_770bc]
-    sub eax, edi
+
+section .keep_39a65 align=1 vstart=0x39a65 follows=.text
     imul ebx
     shrd eax, edx, byte 0x10
-    mov edx, [nosplit ecx*4 + board_state_2caac]
-    movsx ecx, word [listener_index]
-    add edx, eax
-    mov eax, [nosplit ecx*4 + player_y]
-    mov ebp, [nosplit ecx*4 + board_state_2caec]
-    mov ebx, [view_state_770bc]
-    sub eax, ebp
-    mov [esp + 0x4], edx
+
+section .keep_39a95 align=1 vstart=0x39a95 follows=.keep_39a65
     imul ebx
     shrd eax, edx, byte 0x10
-    mov ebp, [nosplit ecx*4 + board_state_2caec]
-    movsx ecx, word [listener_index]
-    add ebp, eax
-    mov eax, [nosplit ecx*4 + player_z]
-    mov edx, [nosplit ecx*4 + board_state_2ca6c]
-    mov ebx, [view_state_770bc]
-    sub eax, edx
+
+section .keep_39ac1 align=1 vstart=0x39ac1 follows=.keep_39a95
     imul ebx
     shrd eax, edx, byte 0x10
-    mov edi, [nosplit ecx*4 + board_state_2ca6c]
-    movsx ecx, word [listener_index]
-    add edi, eax
-    mov eax, [nosplit ecx*4 + player_horizon]
-    mov edx, [nosplit ecx*4 + board_state_2ca2c]
-    mov ebx, [view_state_770bc]
-    sub eax, edx
+
+section .keep_39aed align=1 vstart=0x39aed follows=.keep_39ac1
     imul ebx
     shrd eax, edx, byte 0x10
-    mov edx, [nosplit ecx*4 + board_state_2ca2c]
-    add edx, eax
-    movsx eax, word [listener_index]
-    mov [esp], edx
-    mov ecx, [nosplit eax*4 + board_state_5ae1c]
-    mov edx, [nosplit eax*4 + board_state_2cb2c]
-    mov eax, ecx
-    mov ebx, [view_state_770bc]
-    sub eax, edx
+
+section .keep_39b1e align=1 vstart=0x39b1e follows=.keep_39aed
     imul ebx
     shrd eax, edx, byte 0x10
-    movsx ecx, word [listener_index]
-    movsx eax, word [nosplit ecx*2 + player_angle]
-    movsx edx, word [nosplit ecx*2 + board_state_209fc]
-    add eax, strict dword 0x400
-    sub eax, edx
-    and eax, strict dword 0x7ff
-    mov ebx, [view_state_770bc]
-    sub eax, strict dword 0x400
+
+section .keep_39b52 align=1 vstart=0x39b52 follows=.keep_39b1e
     imul ebx
     shrd eax, edx, byte 0x10
-    mov dx, [nosplit ecx*2 + board_state_209fc]
-    add edx, eax
-    movsx eax, word [listener_index]
-    movsx eax, word [nosplit eax*2 + player_sector]
-    mov ebx, [esp]
-    push eax
-    movsx ecx, dx
-    mov edx, ebp
-    push ebx
-    mov eax, [esp + 0xc]
-    mov ebx, edi
-    call drawrooms
-    call drawmasks
+
+section .keep_39b8b align=1 vstart=0x39b8b follows=.keep_39b52
     cmp word [weapon_tile], 0x0
     jz short .branch_39c00
-    movsx eax, word [weapon_y_offset]
-    push eax
-    movsx eax, word [weapon_x_offset]
-    movsx ebx, word [listener_index]
-    push eax
-    mov eax, ebx
-    shl eax, byte 0x2
-    add eax, ebx
-    mov dx, [eax + player_input_word]
-    xor dl, dl
-    and dh, 0x1
-    movsx edi, byte [eax + board_state_5ac8c]
-    movsx ecx, dx
-    movsx edx, byte [eax + board_state_5ac8e]
-    movsx eax, byte [eax + board_state_5ac8d]
-    or edi, edx
-    movsx ebx, word [nosplit ebx*2 + player_sector]
-    or edi, eax
-    mov eax, ebx
-    shl eax, byte 0x2
-    add eax, ebx
-    mov ebx, edi
-    movsx edx, byte [nosplit eax*8 + engine_27c3bc]
-    movsx eax, word [weapon_tile]
-    call draw_weapon_overlay
 
-.branch_39c00:
-    movsx eax, word [listener_index]
-    movsx eax, word [nosplit eax*2 + board_state_62f2c]
-    imul eax, eax, 0x2c
-    and byte [eax + frame_state_2040ad], 0x7f
-    call setviewback
-    movsx eax, si
-    mov edx, [nosplit eax*4 + frame_state_173fc0]
-    mov dword [edx + 0x7], 0xffe
-    mov eax, [nosplit eax*4 + frame_state_173fc0]
-    mov dword [eax + 0xb], 0x6000
-
+section .keep_39c3d align=1 vstart=0x39c3d follows=.keep_39b8b
 .branch_39c3d:
     add esp, 0x8
     jmp near restore_saved_registers

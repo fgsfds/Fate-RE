@@ -404,6 +404,8 @@ of this already-tested loop.
 
 ### View-angle interpolation: remaining multiply and shared frame
 
+The save-preview renderer retains six instances of the same multiply/shift primitive (36 bytes). A defined 16-bit-limb signed product with the pinned flags below produced 73 bytes and no SHRD. Its first difference after the private saves is MOV ESI,EAX in place of IMUL EBX. Matching the arithmetic in 656 oracle cases did not qualify it for exact placement. Scratch evidence is in `work/preview-mul-research/evidence.json`. A new probe needs a same-version multiword lowering mechanism.
+
 `rebuild_view_angle_table` still uses two `IMUL EBX; SHRD EAX,EDX,16` pairs and `ADD ESP,8` still
 account for 15 inline bytes. The source reference is the pinned
 `ENGINE.C:6456-6462`; `PRAGMAS.H:115-119` documents the historical signed

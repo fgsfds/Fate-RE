@@ -809,3 +809,4 @@ fate/inventory_panel_grid invgrid
 fate/inventory_panel_render invdraw
 fate/inventory_panel_drop invdrop
 fate/inventory_panel_pickup invpick
+fate/save_slot_preview svprev

@@ -3697,6 +3697,19 @@ AUDIO_SERVICE_POINTERS = {
 
 
 
+SAVE_PREVIEW_PARTS = (
+    ('render_save_slot_preview', 236034, 24),
+    ('save_preview_asm_39a65', 236133, 6),
+    ('save_preview_asm_39a95', 236181, 6),
+    ('save_preview_asm_39ac1', 236225, 6),
+    ('save_preview_asm_39aed', 236269, 6),
+    ('save_preview_asm_39b1e', 236318, 6),
+    ('save_preview_asm_39b52', 236370, 6),
+    ('save_preview_asm_39b8b', 236427, 10),
+    ('save_preview_asm_39c3d', 236605, 8),
+)
+SAVE_PREVIEW_POINTERS = {236047: 2636952, 236081: 539898, 236089: 929580, 236098: 2637997, 236108: 707244, 236114: 2637997, 236121: 896412, 236127: 1011900, 236142: 707244, 236149: 539898, 236158: 896348, 236165: 707308, 236171: 1011900, 236190: 707308, 236197: 539898, 236206: 896284, 236213: 707180, 236219: 1011900, 236234: 707180, 236241: 539898, 236250: 929676, 236257: 707116, 236263: 1011900, 236278: 707116, 236287: 539898, 236297: 896540, 236304: 707372, 236312: 1011900, 236327: 539898, 236335: 929932, 236343: 657916, 236361: 1011900, 236380: 657916, 236389: 539898, 236397: 896252, 236430: 535524, 236440: 1040106, 236448: 1040104, 236455: 539898, 236470: 896143, 236482: 896140, 236492: 896142, 236499: 896141, 236509: 896252, 236528: 3130300, 236535: 535524, 236547: 539898, 236555: 929580, 236564: 2637997, 236580: 2047936, 236594: 2047936}
+
 ROUTINES = [
     ('allocate_video_dos_memory', 'fate/allocate_video_dos_memory.asm', 'allocate_video_dos_memory.bin', 0x43a50, 216,
      {15: 0x93fec, 28: 0x93fe8, 75: 0x81944, 102: 0x93fec, 113: 0x306b80, 118: 0x43a1d, 129: 0x306b80, 160:
@@ -3731,14 +3744,9 @@ ROUTINES = [
      {}),
     ('main_menu_resume_jump', 'fate/main_menu_resume.asm', 'main_menu_resume.bin', 0x3a300, 2,
      {}),
-    ('render_save_slot_preview', 'fate/render_save_slot_preview.asm', 'render_save_slot_preview.bin', 0x39a02, 579,
-     {13: 0x283c98, 47: 0x83cfa, 55: 0xe2f2c, 64: 0x2840ad, 74: 0xacaac, 80: 0x2840ad, 87: 0xdad9c, 93: 0xf70bc,
-      108: 0xacaac, 115: 0x83cfa, 124: 0xdad5c, 131: 0xacaec, 137: 0xf70bc, 156: 0xacaec, 163: 0x83cfa, 172:
-      0xdad1c, 179: 0xaca6c, 185: 0xf70bc, 200: 0xaca6c, 207: 0x83cfa, 216: 0xe2f8c, 223: 0xaca2c, 229: 0xf70bc,
-      244: 0xaca2c, 253: 0x83cfa, 263: 0xdae1c, 270: 0xacb2c, 278: 0xf70bc, 293: 0x83cfa, 301: 0xe308c, 309:
-      0xa09fc, 327: 0xf70bc, 346: 0xa09fc, 355: 0x83cfa, 363: 0xdacfc, 396: 0x82be4, 406: 0xfdeea, 414: 0xfdee8,
-      421: 0x83cfa, 436: 0xdac8f, 448: 0xdac8c, 458: 0xdac8e, 465: 0xdac8d, 475: 0xdacfc, 494: 0x2fc3bc, 501:
-      0x82be4, 513: 0x83cfa, 521: 0xe2f2c, 530: 0x2840ad, 546: 0x1f3fc0, 560: 0x1f3fc0}),
+    *((name, 'fate/render_save_slot_preview.asm', 'render_save_slot_preview.bin', address, size,
+       {site-address: target for site,target in SAVE_PREVIEW_POINTERS.items() if address <= site < address+size})
+      for name,address,size in SAVE_PREVIEW_PARTS),
     ('run_menu_loop_entry', 'fate/run_menu_loop.asm', 'run_menu_loop.bin', 0x3963b, 17, {}),
     ('draw_menu_entries', 'fate/draw_menu_entries.asm', 'draw_menu_entries.bin', 0x38ac0, 1532,
      {48: 0x307e8c, 55: 0x307e90, 122: 0x1f4010, 140: 0x1f45d0, 155: 0x1f455c, 170: 0x1f456c, 185: 0x1f3fe8,
@@ -5739,7 +5747,7 @@ GROUP_SLICES = {
                 'thline_': (0, 290), 'thlineskipmodify_': (80, 290)}
 
 # The renderers pack their NASM sections in part order.
-for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS, DRAWALLS_PARTS, GETZRANGE_PARTS, CLIPMOVE_PARTS, GETCLIPLINES_PARTS, NEARTAG_PARTS, HITSCAN_PARTS, ROTATED_SPRITE_PARTS, DRAWMAPVIEW_PARTS, CLIPPOLY_PARTS, FILLPOLYGON_PARTS, DRAW_2D_MAP_PARTS, DRAWROOMS_PARTS, SCANSECTOR_PARTS, GROUSCAN_PARTS, MAP_OVERLAY_PARTS, INVENTORY_PANEL_PARTS):
+for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS, DRAWALLS_PARTS, GETZRANGE_PARTS, CLIPMOVE_PARTS, GETCLIPLINES_PARTS, NEARTAG_PARTS, HITSCAN_PARTS, ROTATED_SPRITE_PARTS, DRAWMAPVIEW_PARTS, CLIPPOLY_PARTS, FILLPOLYGON_PARTS, DRAW_2D_MAP_PARTS, DRAWROOMS_PARTS, SCANSECTOR_PARTS, GROUSCAN_PARTS, MAP_OVERLAY_PARTS, INVENTORY_PANEL_PARTS, SAVE_PREVIEW_PARTS):
     _group_size = sum(size for _, _, size in _parts)
     _group_offset = 0
     for _name, _, _size in _parts:
@@ -5775,9 +5783,8 @@ DATA_POINTER_SITES = {
      730, 741, 747, 752, 763, 769, 777, 787, 795, 804, 814, 820, 825, 835, 841, 851, 859, 865, 874, 879, 890,
      899, 911),
     'main_menu_resume_jump': (),
-    'render_save_slot_preview': (13, 47, 55, 64, 74, 80, 87, 93, 108, 115, 124, 131, 137, 156, 163, 172, 179,
-     185, 200, 207, 216, 223, 229, 244, 253, 263, 270, 278, 293, 301, 309, 327, 346, 355, 363, 396, 406, 414,
-     421, 436, 448, 458, 465, 475, 494, 501, 513, 521, 530, 546, 560,),
+    **{name: tuple(site-address for site in SAVE_PREVIEW_POINTERS if address <= site < address+size)
+       for name,address,size in SAVE_PREVIEW_PARTS},
     'draw_menu_entries': (48, 55, 122, 140, 155, 170, 185, 200, 208, 216, 229, 237, 320, 337, 380, 395, 403,
      412, 420, 448, 455, 477, 568, 592, 600, 607, 769, 802, 821, 852, 897, 958, 1027, 1083, 1090, 1104, 1111,
      1172, 1196, 1203, 1289, 1303, 1339, 1389, 1396, 1433, 1471, 1500,),
