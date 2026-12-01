@@ -347,6 +347,13 @@ required to report C/assembly percentages honestly. Keep mixed C objects separat
 from assembly-free C, and distinguish standalone assembly from measured inline
 assembly.
 
+A report reuses successful full-object table checks and full-public marker
+comparisons only within that invocation. Comparison keys include the exact
+inventory filename, diagnostic path and public symbol. Each placement still
+checks image/object hashes, diagnostic logs, slice extent and inline ownership.
+Failures are not cached, primary/retry results stay distinct, and a new report
+rechecks its contexts; preserve these boundaries when optimizing attribution.
+
 For unchanged C sections around a small assembly gap, `LEAF_CODE_SLICES`
 records the actual OMF public, selected bounds, and required full public size.
 Keep the assembly gap at its original address without added transfers or

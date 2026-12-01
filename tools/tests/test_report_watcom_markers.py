@@ -159,3 +159,145 @@ class SharedContextAttribution(unittest.TestCase):
         for registered in ({'first':'one','second':'two'},{'first':'one'}):
             with patch('restoration_registry.section_binders',return_value=registered),self.assertRaisesRegex(ValueError,'Mixed selected'):
                 verified_switch_tables(inventory,'pcm.obj',b'object')
+
+class ReportContextCache(unittest.TestCase):
+    def fixture(self,root,*,short_second=False,two_objects=False):
+        import json
+        from hashlib import sha256
+        from pathlib import Path
+        build=root/'build';primary=root/'primary';retry=root/'retry'
+        for directory in (build,primary,retry):directory.mkdir()
+        image=b'\x90\x40\x48\xc3';digest=sha256(image).hexdigest()
+        (build/'FATE.EXE').write_bytes(image)
+        objects=['unit.obj','second.obj'] if two_objects else ['unit.obj']
+        for name in objects:
+            (build/name).write_bytes(b'ordinary-'+name.encode())
+            for directory in (primary,retry):
+                (directory/name).write_bytes(directory.name.encode()+name.encode())
+                (directory/(Path(name).stem+'.log')).write_text('compiled, 0 errors')
+        for directory in (primary,retry):(directory/'done.txt').write_text('DONE')
+        rows=[]
+        for index,offset in enumerate((0,2)):
+            length=1 if short_second and index else 2
+            name=objects[index] if two_objects else objects[0]
+            rows.append(dict(symbol='cache_view_'+str(index),raw_offset=hex(offset),bytes=length,
+                             sha256=sha256(image[offset:offset+length]).hexdigest(),object=name,
+                             object_sha256=sha256((build/name).read_bytes()).hexdigest()))
+        inventory=dict(target_sha256=digest,unique_code_bytes=sum(r['bytes'] for r in rows),
+                       routines=2,spans=rows,non_routine_code_spans=[])
+        (build/'c.json').write_text(json.dumps(inventory))
+        spans=[dict(raw_offset='0x3',bytes=1)] if short_second else []
+        (build/'assembly.json').write_text(json.dumps(dict(target_sha256=digest,
+            unique_code_bytes=int(short_second),spans=spans,non_routine_code_spans=[])))
+        return build,primary,retry,digest
+
+    def mocks(self,digest,compare=None):
+        from contextlib import ExitStack
+        import report_watcom_markers as audit
+        stack=ExitStack()
+        for key,value in (('TARGET_SHA256',digest),('CODE_RAW',0),('CODE_SIZE',4)):
+            stack.enter_context(patch.object(audit,key,value))
+        stack.enter_context(patch.dict(LEAF_CODE_SLICES,{
+            'cache_view_0':('cache_public_',0,2,4),'cache_view_1':('cache_public_',2,4,4)}))
+        tables=stack.enter_context(patch.object(audit,'verified_switch_tables',return_value=()))
+        measured=stack.enter_context(patch.object(audit,'compare',side_effect=compare,
+            return_value=(4,0,[],[],0)))
+        return stack,tables,measured
+
+    def test_same_public_caches_complete_checks_but_classifies_each_slice(self):
+        import tempfile
+        from pathlib import Path
+        import report_watcom_markers as audit
+        with tempfile.TemporaryDirectory() as temp:
+            build,primary,retry,digest=self.fixture(Path(temp))
+            stack,tables,compared=self.mocks(digest)
+            with stack:result=audit.report(build,primary)
+            self.assertEqual((tables.call_count,compared.call_count),(1,1))
+            self.assertEqual(result['totals']['measured_routines'],2)
+            self.assertEqual(result['code_segment']['compiler_generated']['bytes'],4)
+
+    def test_cached_public_does_not_hide_bad_placement_extent(self):
+        import tempfile
+        from pathlib import Path
+        import report_watcom_markers as audit
+        with tempfile.TemporaryDirectory() as temp:
+            build,primary,retry,digest=self.fixture(Path(temp),short_second=True)
+            stack,tables,compared=self.mocks(digest)
+            with stack:result=audit.report(build,primary)
+            self.assertEqual(compared.call_count,1)
+            self.assertEqual([r['status'] for r in result['routines']],['measured','unknown'])
+            self.assertIn('Inventory extent',result['routines'][1]['detail'])
+
+    def test_retry_marker_public_has_its_own_cached_result(self):
+        import tempfile
+        from pathlib import Path
+        import report_watcom_markers as audit
+        def compare(ordinary,marked,*args,**kwargs):
+            if marked.startswith(b'primary'):raise ValueError('primary instructions differ')
+            return (4,0,[],[],0)
+        with tempfile.TemporaryDirectory() as temp:
+            build,primary,retry,digest=self.fixture(Path(temp))
+            stack,tables,compared=self.mocks(digest,compare)
+            with stack:result=audit.report(build,primary,retry)
+            self.assertEqual((tables.call_count,compared.call_count),(1,3))
+            self.assertEqual(result['totals']['unknown_routines'],0)
+
+    def test_same_public_in_distinct_objects_is_not_shared(self):
+        import tempfile
+        from pathlib import Path
+        import report_watcom_markers as audit
+        with tempfile.TemporaryDirectory() as temp:
+            build,primary,retry,digest=self.fixture(Path(temp),two_objects=True)
+            stack,tables,compared=self.mocks(digest)
+            with stack:result=audit.report(build,primary)
+            self.assertEqual((tables.call_count,compared.call_count),(2,2))
+            self.assertEqual(result['totals']['unknown_routines'],0)
+
+    def test_new_report_rechecks_changed_context_instead_of_reusing_success(self):
+        import tempfile
+        from pathlib import Path
+        import report_watcom_markers as audit
+        with tempfile.TemporaryDirectory() as temp:
+            build,primary,retry,digest=self.fixture(Path(temp))
+            stack,tables,compared=self.mocks(digest)
+            with stack:
+                first=audit.report(build,primary)
+                tables.side_effect=ValueError('context ownership changed')
+                second=audit.report(build,primary)
+            self.assertEqual(first['totals']['unknown_routines'],0)
+            self.assertEqual(second['totals']['unknown_routines'],2)
+            self.assertEqual((tables.call_count,compared.call_count),(3,1))
+
+    def test_diagnostic_log_is_rechecked_even_after_public_cache_hit(self):
+        import tempfile
+        from pathlib import Path
+        import report_watcom_markers as audit
+        with tempfile.TemporaryDirectory() as temp:
+            build,primary,retry,digest=self.fixture(Path(temp))
+            def compare(*args,**kwargs):
+                (primary/'unit.log').write_text('Error! diagnostic failure')
+                return (4,0,[],[],0)
+            stack,tables,compared=self.mocks(digest,compare)
+            with stack:result=audit.report(build,primary)
+            self.assertEqual(compared.call_count,1)
+            self.assertEqual(result['totals']['unknown_routines'],1)
+            self.assertIn('Diagnostic compile failed',result['routines'][1]['detail'])
+
+    def test_filename_aliases_with_different_table_contexts_are_not_shared(self):
+        import json,tempfile
+        from pathlib import Path
+        import report_watcom_markers as audit
+        def compare(ordinary,marked,public,tables,**kwargs):
+            if tables:raise ValueError('invalid jump-table extent')
+            return (4,0,[],[],0)
+        with tempfile.TemporaryDirectory() as temp:
+            build,primary,retry,digest=self.fixture(Path(temp))
+            inventory=json.loads((build/'c.json').read_text())
+            inventory['spans'][1]['object']='./unit.obj'
+            (build/'c.json').write_text(json.dumps(inventory))
+            stack,tables,compared=self.mocks(digest,compare)
+            tables.side_effect=lambda inventory,name,obj: ('invalid',) if name.startswith('./') else ()
+            with stack:result=audit.report(build,primary)
+            self.assertEqual((tables.call_count,compared.call_count),(2,2))
+            self.assertEqual([r['status'] for r in result['routines']],['measured','unknown'])
+            self.assertIn('invalid jump-table extent',result['routines'][1]['detail'])

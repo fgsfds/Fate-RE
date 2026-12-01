@@ -1,0 +1,42 @@
+{
+  "publics": [
+    [1, 0, "hinge_store_saved_angle_"],
+    [1, 5, "hinge_read_retries_"],
+    [1, 10, "hinge_read_saved_angle_"],
+    [1, 15, "hinge_store_idle_cursor_"],
+    [1, 20, "hinge_initialize_idle_cursor_"],
+    [1, 29, "hinge_initial_pass_"],
+    [1, 32, "hinge_advance_pass_"],
+    [1, 37, "hinge_consume_retry_"],
+    [1, 42, "hinge_pass_pending_"],
+    [1, 56, "hinge_collision_clear_"],
+    [1, 71, "hinge_retry_pending_"],
+    [1, 86, "hinge_idle_cursor_pending_"]
+  ],
+  "size": 101,
+  "sha256": "601da86ae3ad4b834dd3e9fbd71ff8fe6e9ada006b59c39d7a304ff11ed65fb9",
+  "externals": [null],
+  "flat_groups": [2],
+  "data": {},
+  "fixups": [],
+  "sections": [
+    ["board_hinge_field_5a7_", 0, 4, 174869],
+    ["board_hinge_field_760_", 5, 9, 175310],
+    ["board_hinge_field_77f_", 10, 14, 175341],
+    ["board_hinge_field_8ec_", 15, 19, 175706],
+    ["board_hinge_field_8a1_", 20, 28, 175631],
+    ["board_hinge_field_5ab_", 29, 31, 174873],
+    ["board_hinge_field_639_", 32, 36, 175015],
+    ["board_hinge_field_862_", 37, 41, 175568],
+    ["board_hinge_field_63d_", 42, 47, 175019],
+    ["board_hinge_field_755_", 56, 61, 175299],
+    ["board_hinge_field_866_", 56, 61, 175572],
+    ["board_hinge_field_86d_", 71, 76, 175579],
+    ["board_hinge_field_8f0_", 86, 91, 175710]
+  ],
+  "branches": [],
+  "placement_bounds": [174838, 175733],
+  "source_reuse": [
+    ["board_hinge_field_755_", "board_hinge_field_866_"]
+  ]
+}

@@ -147,6 +147,8 @@ def report(build, marker_dir, retry_dir=None):
 
     files = {}
     marked_files = {}
+    table_contexts = {}
+    public_measurements = {}
     result = []
     spans = []
     errors = defaultdict(lambda: {'routines': 0, 'bytes': 0})
@@ -183,10 +185,21 @@ def report(build, marker_dir, retry_dir=None):
                 raise ValueError('Diagnostic compile failed: '+detail)
             if path not in marked_files:
                 marked_files[path] = path.read_bytes()
-            invocation_ranges = []
-            measurement = compare(original, marked_files[path], leaf_public_name(symbol),
-                                  verified_switch_tables(inventory, filename, original),
-                                  invocation_ranges=invocation_ranges)
+            # Inputs are immutable report-local snapshots. Cache successful
+            # full-public checks only; per-placement checks still run below.
+            if filename not in table_contexts:
+                table_contexts[filename] = verified_switch_tables(inventory, filename, original)
+            public = leaf_public_name(symbol)
+            key = (filename, path, public)
+            if key not in public_measurements:
+                invocation_ranges = []
+                size, inline, ranges, widths, invocations = compare(
+                    original, marked_files[path], public, table_contexts[filename],
+                    invocation_ranges=invocation_ranges)
+                public_measurements[key] = (
+                    (size, inline, tuple(ranges), tuple(widths), invocations),
+                    tuple(invocation_ranges))
+            measurement, invocation_ranges = public_measurements[key]
             boundaries=None
             if leaf_public_name(symbol) in PARTIAL_INLINE_CONTEXTS:
                 if context_pointers is None:

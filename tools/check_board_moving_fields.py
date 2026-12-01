@@ -142,8 +142,8 @@ def main(exe,obj_path):
             private=run(memory,symbol,code,PRIVATE,vector,True)
             assert pinned==placed
             total+=1
-    assert total==70
-    print('PASS:58 C field bytes;70 original/placed/private arithmetic,register,flag and frame-guard oracle triples')
+    assert total==105
+    print('PASS:88 C field bytes;105 original/placed/private arithmetic,register,flag and frame-guard oracle triples')
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)

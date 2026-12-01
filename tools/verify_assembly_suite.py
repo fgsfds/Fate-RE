@@ -6630,7 +6630,7 @@ _model=json.loads((Path(__file__).parent/'data/board-teleport-context.json').rea
 _board_environment_sections += [(name,address-_base,address-_base+end-begin,address) for name,begin,end,address in _model['sections']]
 _model=json.loads((Path(__file__).parent/'data/board-panning-context.json').read_text(encoding='utf-8'))
 _board_environment_sections += [(name,address-_base,address-_base+end-begin,address) for name,begin,end,address in _model['sections']]
-for _name in ('board-moving-context','board-moving-fields'):
+for _name in ('board-moving-context','board-moving-fields','board-hinge-context','board-hinge-fields'):
     _model=json.loads((Path(__file__).parent/f'data/{_name}.json').read_text(encoding='utf-8'))
     _board_environment_sections += [(name,address-_base,address-_base+end-begin,address) for name,begin,end,address in _model['sections']]
 _position=0

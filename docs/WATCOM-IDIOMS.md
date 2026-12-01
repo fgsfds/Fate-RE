@@ -169,6 +169,13 @@ cannot; qualify only the selected instruction range and its actual owner state.
 See [board pulse primitives](../src/fate/board_pulse_primitives.c) and
 [plane context](../src/fate/board_environment_planes.c).
 
+A C predicate can supply an exact placed CMP while its SETcc, result
+normalization and RET remain private context. Check the private Boolean in its
+declared result register separately from the placed CMP's unchanged GPRs and
+complete arithmetic flags. Distinct genuine result-register bindings can give
+predicates separate compiler epilogues without changing the comparison; see
+[hinge fields](../src/fate/board_environment_hinge_fields.c).
+
 ### Literal-template and marker guards
 
 For an unlinked initialized-array prefix in CODE, pin its payload digest,

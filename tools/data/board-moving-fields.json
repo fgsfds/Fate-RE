@@ -33,12 +33,29 @@
     ["board_move_field_567_", 40, 44, 174805],
     ["board_move_field_4e3_", 45, 49, 174673],
     ["board_move_field_55a_", 50, 55, 174792],
-    ["board_move_field_56b_", 56, 60, 174809]
+    ["board_move_field_56b_", 56, 60, 174809],
+    ["board_move_hinge_5ad_", 19, 23, 174875],
+    ["board_move_hinge_727_", 50, 55, 175253],
+    ["board_move_hinge_878_", 50, 55, 175590],
+    ["board_move_hinge_885_", 40, 44, 175603],
+    ["board_move_hinge_889_", 56, 60, 175607],
+    ["board_move_hinge_8b0_", 29, 33, 175646],
+    ["board_move_hinge_8df_", 29, 33, 175693]
   ],
   "branches": [],
-  "placement_bounds": [174283, 174838],
+  "placement_bounds": [174283, 175733],
   "source_reuse": [
     ["board_move_field_392_", "board_move_field_44b_"],
-    ["board_move_field_4ce_", "board_move_field_567_"]
+    ["board_move_field_450_", "board_move_hinge_5ad_"],
+    ["board_move_field_490_", "board_move_hinge_8b0_"],
+    ["board_move_field_490_", "board_move_hinge_8df_"],
+    ["board_move_field_4ce_", "board_move_field_567_"],
+    ["board_move_field_4ce_", "board_move_hinge_885_"],
+    ["board_move_field_567_", "board_move_hinge_885_"],
+    ["board_move_field_55a_", "board_move_hinge_727_"],
+    ["board_move_field_55a_", "board_move_hinge_878_"],
+    ["board_move_field_56b_", "board_move_hinge_889_"],
+    ["board_move_hinge_727_", "board_move_hinge_878_"],
+    ["board_move_hinge_8b0_", "board_move_hinge_8df_"]
   ]
 }

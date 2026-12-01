@@ -90,13 +90,15 @@ def switch_groups():
 
 def section_binders():
     """One route for selected switch contexts in linking and attribution."""
+    from bind_board_hinge_fields import PUBLICS as hinge_fields
+    from bind_board_hinge_sections import PUBLICS as hinge_publics
     from bind_board_moving_fields import PUBLICS as moving_fields
     from bind_board_moving_sections import PUBLICS as moving_publics
     from bind_board_panning_sections import PUBLICS as panning_publics
     from pcm_byte_layout import PUBLICS as pcm_publics
     from bind_board_pulse_planes import PUBLICS as plane_publics
     from bind_board_pulse_primitives import PUBLICS as primitive_publics
-    return (dict.fromkeys(moving_fields,'bind_board_moving_fields') | dict.fromkeys(moving_publics,'bind_board_moving_sections') | dict.fromkeys(panning_publics,'bind_board_panning_sections') | dict.fromkeys(pcm_publics,'bind_pcm_byte_sections') | dict.fromkeys(plane_publics,'bind_board_pulse_planes') | dict.fromkeys(primitive_publics,'bind_board_pulse_primitives')) | {'dispatch_main_menu_':'bind_main_menu_sections',
+    return (dict.fromkeys(hinge_fields,'bind_board_hinge_fields') | dict.fromkeys(hinge_publics,'bind_board_hinge_sections') | dict.fromkeys(moving_fields,'bind_board_moving_fields') | dict.fromkeys(moving_publics,'bind_board_moving_sections') | dict.fromkeys(panning_publics,'bind_board_panning_sections') | dict.fromkeys(pcm_publics,'bind_pcm_byte_sections') | dict.fromkeys(plane_publics,'bind_board_pulse_planes') | dict.fromkeys(primitive_publics,'bind_board_pulse_primitives')) | {'dispatch_main_menu_':'bind_main_menu_sections',
             'draw_menu_entries_':'bind_menu_entries_sections',
             'menu_local52_':'bind_menu_local52_sections',
             'prompt_video_mode_':'bind_video_prompt_sections',

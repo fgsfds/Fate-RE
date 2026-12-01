@@ -838,3 +838,5 @@ fate/board_environment_teleport bteleprt
 fate/board_environment_panning bpanctx
 fate/board_environment_moving bmovsect
 fate/board_environment_fields bmfields
+fate/board_environment_hinge bhinge
+fate/board_environment_hinge_fields bhgfield
