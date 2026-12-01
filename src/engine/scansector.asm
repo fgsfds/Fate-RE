@@ -133,90 +133,33 @@ section .scansector_44d1d align=1 vstart=0x44d1d follows=.scansector_44ce0
 
 section .scansector_44d9f align=1 vstart=0x44d9f follows=.scansector_44d1d
     jmp near .branch_648
-    mov esi, dword [esp + 0x1c]
-    mov eax, dword [esp + 0x1c]
-    mov ecx, dword [esp + 0x1c]
-    mov ebp, dword [esp + 0x1c]
-    mov edx, dword [globalposx]
-    movsx eax, word [eax + 8]
-    mov ecx, dword [ecx]
-    shl eax, 5
-    sub ecx, edx
-    add eax, wall
-    mov ebx, dword [globalposy]
-    mov dword [esp + 0x18], ecx
-    mov ecx, dword [eax]
-    mov si, word [esi + 0xc]
-    sub ecx, edx
-    mov ebp, dword [ebp + 4]
-    mov dword [esp + 0x14], ecx
-    mov ecx, dword [eax + 4]
-    sub ebp, ebx
-    sub ecx, ebx
-    test si, si
+
+section .scansector_44ded align=1 vstart=0x44ded follows=.scansector_44d9f
     jl near .branch_2bc
-    mov eax, dword [esp + 0x1c]
-    mov ax, word [eax + 0xe]
-    xor ah, ah
-    and al, 0x20
-    cwde
-    test eax, eax
+
+section .scansector_44e02 align=1 vstart=0x44e02 follows=.scansector_44ded
     jne near .branch_2bc
-    movsx eax, si
-    sar eax, 3
-    xor edx, edx
-    mov dl, byte [eax + engine_1ecd20]
-    mov eax, esi
-    xor ah, ah
-    and al, 7
-    cwde
-    mov al, byte [eax + pow2char]
-    and eax, 0xff
-    test edx, eax
+
+section .scansector_44e2a align=1 vstart=0x44e2a follows=.scansector_44e02
     jne short .branch_2bc
-    mov edx, dword [esp + 0x18]
-    imul edx, ecx
-    mov eax, dword [esp + 0x14]
-    imul eax, ebp
-    sub edx, eax
-    mov eax, edx
-    add edx, 0x40000
-    cmp edx, 0x80000
+
+section .scansector_44e4a align=1 vstart=0x44e4a follows=.scansector_44e2a
     jae short .branch_2bc
-    mov edx, dword [esp + 0x14]
-    mov ebx, dword [esp + 0x18]
-    sub edx, ebx
-    mov ebx, edx
-    imul ebx, edx
-    mov edx, ecx
-    sub edx, ebp
-    imul edx, edx
-    add ebx, edx
-    mov dword [esp + 8], ebx
-    mov ebx, eax
-    mov edi, dword [esp + 8]
+
+section .scansector_44e6e align=1 vstart=0x44e6e follows=.scansector_44e4a
     imul ebx
     shrd eax, edx, 5
-    cmp eax, edi
+
+section .scansector_44e76 align=1 vstart=0x44e76 follows=.scansector_44e6e
     jg short .branch_2bc
-    mov dx, word [engine_289138]
-    movsx eax, dx
-    inc edx
-    mov word [nosplit eax*2 + engine_197b50], si
-    mov word [engine_289138], dx
-    mov eax, dword [esp + 0x34]
-    cmp ax, word [esp + 0x2c]
+
+section .scansector_44e9b align=1 vstart=0x44e9b follows=.scansector_44e76
     je short .branch_2d8
-    cwde
-    shl eax, 5
-    mov esi, dword [esp + 0x34]
-    cmp si, word [eax + engine_231088]
+
+section .scansector_44eac align=1 vstart=0x44eac follows=.scansector_44e9b
     je short .branch_324
-    mov esi, dword [esp + 0x18]
-    mov edi, dword [engine_286af8]
-    mov ebx, dword [engine_286ac8]
-    mov eax, ebp
-    neg esi
+
+section .scansector_44ec2 align=1 vstart=0x44ec2 follows=.scansector_44eac
     imul ebx
     xchg esi, eax
     mov ebx, edx
@@ -224,11 +167,8 @@ section .scansector_44d9f align=1 vstart=0x44d9f follows=.scansector_44d1d
     add eax, esi
     adc edx, ebx
     shrd eax, edx, 6
-    mov edi, dword [engine_286af8]
-    mov ebx, dword [engine_286ac8]
-    mov dword [esp + 4], eax
-    mov esi, ebp
-    mov eax, dword [esp + 0x18]
+
+section .scansector_44ee7 align=1 vstart=0x44ee7 follows=.scansector_44ec2
     imul ebx
     xchg esi, eax
     mov ebx, edx
@@ -238,13 +178,8 @@ section .scansector_44d9f align=1 vstart=0x44d9f follows=.scansector_44d1d
     shrd eax, edx, 6
     mov ebp, eax
     jmp short .branch_330
-    mov eax, dword [esp + 0xc]
-    mov ebp, dword [esp + 0x10]
-    mov dword [esp + 4], eax
-    mov esi, dword [esp + 0x14]
-    mov edi, dword [engine_286af8]
-    mov ebx, dword [engine_286ac8]
-    mov eax, ecx
+
+section .scansector_44f18 align=1 vstart=0x44f18 follows=.scansector_44ee7
     neg esi
     imul ebx
     xchg esi, eax
