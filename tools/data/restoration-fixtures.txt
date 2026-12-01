@@ -330,3 +330,5 @@ check_map_overlay_sector --exe {exe} --output {build}/map-overlay-sector.json | 
 check_map_overlay_portals --exe {exe} --output {build}/map-overlay-portals.json | mapframe maptotal
 check_map_overlay_floors --exe {exe} --output {build}/map-overlay-floors.json | mapfloor mapframe
 check_map_overlay_projection --exe {exe} --output {build}/map-overlay-projection.json | mapprv2
+check_map_overlay_sprites --exe {exe} --output {build}/map-overlay-sprites.json | ovmapspr
+check_map_overlay_interpolation --exe {exe} --output {build}/map-overlay-interpolation.json | ovinterp ovmapspr

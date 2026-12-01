@@ -5434,6 +5434,38 @@ OBJECT_NAMES.update(dict.fromkeys((
     'map_overlay_projection_32ae0_',
     'map_overlay_projection_32af6_',
 ), 'mapprv2'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'map_overlay_sprite_32b33_',
+    'map_overlay_sprite_32b3b_',
+    'map_overlay_sprite_32b3f_',
+    'map_overlay_sprite_32b4d_',
+    'map_overlay_sprite_32b51_',
+    'map_overlay_sprite_32b64_',
+    'map_overlay_sprite_32b85_',
+    'map_overlay_sprite_32b92_',
+    'map_overlay_sprite_32bc1_',
+    'map_overlay_sprite_32be4_',
+    'map_overlay_sprite_32bec_',
+    'map_overlay_sprite_32bf9_',
+    'map_overlay_sprite_32c01_',
+    'map_overlay_sprite_32c30_',
+), 'ovmapspr'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'map_overlay_interpolation_32c3b_',
+    'map_overlay_interpolation_32c42_',
+    'map_overlay_interpolation_32c4d_',
+    'map_overlay_interpolation_32c54_',
+    'map_overlay_interpolation_32c58_',
+    'map_overlay_interpolation_32c5f_',
+    'map_overlay_interpolation_32c6d_',
+    'map_overlay_interpolation_32c7c_',
+    'map_overlay_interpolation_32c8d_',
+    'map_overlay_interpolation_32c9e_',
+    'map_overlay_interpolation_32cac_',
+    'map_overlay_interpolation_32cb5_',
+    'map_overlay_interpolation_32cd8_',
+    'map_overlay_interpolation_32cf8_',
+), 'ovinterp'))
 OBJECT_NAMES.update({
     'clippoly_stitch_5b439_': 'clipjnl',
     'clippoly_stitch_5b440_': 'clipjnl',

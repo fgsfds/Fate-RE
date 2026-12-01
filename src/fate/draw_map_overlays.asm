@@ -172,51 +172,35 @@ section .keep_32ae7 align=1 vstart=0x32ae7 follows=.keep_32aaf
     adc edx, ebx
     shrd eax, edx, byte 0x10
 
-section .keep_32b33 align=1 vstart=0x32b33 follows=.keep_32ae7
-.branch_32b33:
-    mov ecx, [esp + 0x28]
-    inc ecx
+.branch_32b33 equ 0x32b33
+.branch_32b3f equ 0x32b3f
+.branch_32b51 equ 0x32b51
+.branch_32b85 equ 0x32b85
+.branch_32b92 equ 0x32b92
+.branch_32bec equ 0x32bec
+.branch_32c01 equ 0x32c01
+
+section .keep_32b38 align=1 vstart=0x32b38 follows=.keep_32ae7
     add ebp, 0x20
-    mov [esp + 0x28], ecx
 
-.branch_32b3f:
-    mov eax, [esp + 0x28]
-    cmp eax, [esp + 0x58]
+section .keep_32b47 align=1 vstart=0x32b47 follows=.keep_32b38
     jl near .branch_32871
-    inc dword [esp + 0x74]
 
-.branch_32b51:
-    mov ebx, [esp + 0x74]
-    movsx eax, word [numsectors]
-    cmp eax, ebx
+section .keep_32b5e align=1 vstart=0x32b5e follows=.keep_32b47
     jg near .branch_3282a
-    movsx eax, word [listener_index]
-    xor ecx, ecx
-    movsx eax, word [nosplit eax*2 + player_sprite]
-    mov [esp + 0x74], ecx
-    mov [esp + 0xa4], eax
+
+section .keep_32b80 align=1 vstart=0x32b80 follows=.keep_32b5e
     jmp near .branch_33772
 
-.branch_32b85:
-    movsx eax, word [nosplit esi*2 + sector_sprite_head]
+section .keep_32b8d align=1 vstart=0x32b8d follows=.keep_32b80
     jmp near .branch_3375e
 
-.branch_32b92:
-    mov eax, ebp
-    sar eax, byte 0x3
-    mov al, [eax + sprite_visibility]
-    mov ecx, ebp
-    mov edx, 0x1
-    and ecx, 0x7
-    and eax, strict dword 0xff
-    shl edx, cl
-    and eax, edx
-    test eax, eax
+section .keep_32bb2 align=1 vstart=0x32bb2 follows=.keep_32b8d
     jng near .branch_33752
     imul ebp, ebp, 0x2c
     add ebp, sprite
-    movsx eax, word [ebp + 0xc]
-    test ah, 0x80
+
+section .keep_32bc8 align=1 vstart=0x32bc8 follows=.keep_32bb2
     jnz near .branch_33752
     mov ax, [ebp + 0xc]
     xor ah, ah
@@ -226,103 +210,62 @@ section .keep_32b33 align=1 vstart=0x32b33 follows=.keep_32ae7
     mov [esp + 0xac], bl
     test eax, eax
     jz short .branch_32bec
-    mov byte [esp + 0xac], 0xf8
 
-.branch_32bec:
-    mov eax, [esp + 0x28]
-    cmp eax, [esp + 0xa4]
+section .keep_32bf7 align=1 vstart=0x32bf7 follows=.keep_32bc8
     jnz short .branch_32c01
-    mov byte [esp + 0xac], 0x1f
 
-.branch_32c01:
-    movsx eax, word [ebp + 0x1a]
-    movsx eax, byte [eax + view_state_3ccb]
-    mov [esp + 0xa4], eax
-    mov eax, [ebp + 0x0]
-    mov [esp + 0x78], eax
-    mov eax, [ebp + 0x4]
-    mov ecx, [esp + 0xa4]
-    mov [esp + 0x7c], eax
-    test ecx, ecx
+section .keep_32c2a align=1 vstart=0x32c2a follows=.keep_32bf7
     jl near .branch_32d05
-    mov esi, [esp + 0x28]
-    mov eax, [processed_frame_count]
-    sub eax, esi
-    cmp ecx, 0x3
+
+.branch_32c54 equ 0x32c54
+.branch_32c5f equ 0x32c5f
+.branch_32c6d equ 0x32c6d
+.branch_32c7c equ 0x32c7c
+.branch_32c8d equ 0x32c8d
+.branch_32c9e equ 0x32c9e
+.branch_32cac equ 0x32cac
+.branch_32cb5 equ 0x32cb5
+
+section .keep_32c3e align=1 vstart=0x32c3e follows=.keep_32c2a
     jc short .branch_32c54
     jna short .branch_32c7c
-    cmp ecx, 0x7
+
+section .keep_32c45 align=1 vstart=0x32c45 follows=.keep_32c3e
     jc near .branch_32cb5
     jna short .branch_32c8d
-    cmp ecx, 0xf
+
+section .keep_32c50 align=1 vstart=0x32c50 follows=.keep_32c45
     jz short .branch_32c9e
     jmp short .branch_32cb5
 
-.branch_32c54:
-    test ecx, ecx
+section .keep_32c56 align=1 vstart=0x32c56 follows=.keep_32c50
     jna short .branch_32c5f
-    cmp ecx, 0x1
+
+section .keep_32c5b align=1 vstart=0x32c5b follows=.keep_32c56
     jz short .branch_32c6d
     jmp short .branch_32cb5
 
-.branch_32c5f:
-    mov eax, [view_state_770bc]
-    mov [esp + 0x98], eax
+section .keep_32c6b align=1 vstart=0x32c6b follows=.keep_32c5b
     jmp short .branch_32cb5
 
-.branch_32c6d:
-    and eax, ecx
-    mov edx, [view_state_770bc]
-    shl eax, byte 0xf
-    sar edx, 1
+section .keep_32c7a align=1 vstart=0x32c7a follows=.keep_32c6b
     jmp short .branch_32cac
 
-.branch_32c7c:
-    and eax, 0x3
-    mov edx, [view_state_770bc]
-    shl eax, byte 0xe
-    sar edx, byte 0x2
+section .keep_32c8b align=1 vstart=0x32c8b follows=.keep_32c7a
     jmp short .branch_32cac
 
-.branch_32c8d:
-    and eax, 0x7
-    mov edx, [view_state_770bc]
-    shl eax, byte 0xd
-    sar edx, byte 0x3
+section .keep_32c9c align=1 vstart=0x32c9c follows=.keep_32c8b
     jmp short .branch_32cac
 
-.branch_32c9e:
-    and eax, ecx
-    mov edx, [view_state_770bc]
-    shl eax, byte 0xc
-    sar edx, byte 0x4
-
-.branch_32cac:
-    add edx, eax
-    mov [esp + 0x98], edx
-
-.branch_32cb5:
-    mov eax, [esp + 0x28]
-    mov ecx, eax
-    shl ecx, byte 0x2
-    sub ecx, eax
-    mov eax, [esp + 0x78]
-    sub eax, [nosplit ecx*4 + projectile_positions]
-    mov ebx, [esp + 0x98]
+section .keep_32cd2 align=1 vstart=0x32cd2 follows=.keep_32c9c
     imul ebx
     shrd eax, edx, byte 0x10
-    mov edx, [nosplit ecx*4 + projectile_positions]
-    mov esi, [nosplit ecx*4 + frame_state_20a30]
-    add edx, eax
-    mov eax, [esp + 0x7c]
-    sub eax, esi
-    mov [esp + 0x78], edx
+
+section .keep_32cf2 align=1 vstart=0x32cf2 follows=.keep_32cd2
     imul ebx
     shrd eax, edx, byte 0x10
-    mov edx, [nosplit ecx*4 + frame_state_20a30]
-    add edx, eax
-    mov [esp + 0x7c], edx
 
+section .keep_32d05 align=1 vstart=0x32d05 follows=.keep_32cf2
 .branch_32d05:
     mov ax, [ebp + 0xc]
     xor ah, ah
