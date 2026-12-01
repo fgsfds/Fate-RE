@@ -34,7 +34,17 @@ extern unsigned short from_ax(void);
 #pragma aux dl = parm [dl] modify exact [];
 #pragma aux from_ax = "" value [ax] modify exact [];
 
-int overlay_face_sprite_is_axis_aligned(void) { return from_ax() == 0; }
+extern void overlay_continuation_33752(void);
+#pragma aux overlay_continuation_33752 parm [] aborts modify exact [];
+extern void overlay_continuation_32f92(void);
+#pragma aux overlay_continuation_32f92 parm [] aborts modify exact [];
+
+#pragma code_seg("CG32d2b")
+void overlay_face_sprite_is_axis_aligned(void)
+{ if (!(from_ax() == 0))
+        overlay_continuation_33752();
+}
+#pragma code_seg("_TEXT")
 
 void overlay_translate_facing_sprite(volatile OverlayProjectionFrame);
 #pragma aux overlay_translate_facing_sprite modify exact [eax ebx ecx edx esi edi];
@@ -65,16 +75,19 @@ void overlay_store_facing_x(volatile OverlayProjectionFrame frame)
     eax(frame.delta_y);
 }
 
-int overlay_is_first_person_arrow(volatile OverlayProjectionFrame);
+#pragma code_seg("CG32db5")
+void overlay_is_first_person_arrow(volatile OverlayProjectionFrame frame);
 #pragma aux overlay_is_first_person_arrow modify exact [eax edx];
-int overlay_is_first_person_arrow(volatile OverlayProjectionFrame frame)
+void overlay_is_first_person_arrow(volatile OverlayProjectionFrame frame)
 {
     frame.first_y = from_eax();
     eax(listener_index);
     edx(0);
     dl(player_mode[from_eax()]);
-    return from_edx() == 1;
+    if (!(from_edx() == 1))
+        overlay_continuation_32f92();
 }
+#pragma code_seg("_TEXT")
 
 void overlay_load_sprite_cosine(void);
 #pragma aux overlay_load_sprite_cosine modify exact [eax ecx];

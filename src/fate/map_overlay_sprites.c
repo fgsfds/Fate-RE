@@ -43,6 +43,17 @@ extern const volatile unsigned char sprite_visibility[];
 extern const volatile signed char map_sprite_type_by_status[];
 extern const volatile Dword processed_frame_count;
 
+extern void overlay_continuation_32871(void);
+#pragma aux overlay_continuation_32871 parm [] aborts modify exact [];
+extern void overlay_continuation_3282a(void);
+#pragma aux overlay_continuation_3282a parm [] aborts modify exact [];
+extern void overlay_continuation_33752(void);
+#pragma aux overlay_continuation_33752 parm [] aborts modify exact [];
+extern void overlay_continuation_32d05(void);
+#pragma aux overlay_continuation_32d05 parm [] aborts modify exact [];
+extern void overlay_continuation_337cd(void);
+#pragma aux overlay_continuation_337cd parm [] aborts modify exact [];
+
 void overlay_next_wall_index(volatile OverlaySpriteFrame);
 #pragma aux overlay_next_wall_index modify exact [ecx];
 void overlay_next_wall_index(volatile OverlaySpriteFrame frame)
@@ -52,25 +63,39 @@ void overlay_next_wall_index(volatile OverlaySpriteFrame frame)
     frame.item_index = from_ecx();
 }
 
-int overlay_wall_index_in_range(volatile OverlaySpriteFrame frame)
+#pragma code_seg("CG32b47")
+void overlay_wall_index_in_range(volatile OverlaySpriteFrame frame)
 {
     eax(frame.item_index);
-    return (Coordinate)from_eax() < (Coordinate)frame.wall_end;
+    if ((Coordinate)from_eax() < (Coordinate)frame.wall_end)
+        overlay_continuation_32871();
 }
+
+#pragma code_seg("CG33992")
+void overlay_condition_33992(volatile OverlaySpriteFrame frame)
+{
+    eax(frame.item_index);
+    if ((Coordinate)from_eax() < (Coordinate)frame.wall_end)
+        overlay_continuation_337cd();
+}
+#pragma code_seg("_TEXT")
 
 void overlay_next_sector_index(volatile OverlaySpriteFrame frame)
 {
     ++frame.sector_index;
 }
 
-int overlay_sector_index_in_range(volatile OverlaySpriteFrame);
+#pragma code_seg("CG32b5e")
+void overlay_sector_index_in_range(volatile OverlaySpriteFrame frame);
 #pragma aux overlay_sector_index_in_range modify exact [eax ebx];
-int overlay_sector_index_in_range(volatile OverlaySpriteFrame frame)
+void overlay_sector_index_in_range(volatile OverlaySpriteFrame frame)
 {
     ebx(frame.sector_index);
     eax(numsectors);
-    return (Coordinate)from_eax() > (Coordinate)from_ebx();
+    if ((Coordinate)from_eax() > (Coordinate)from_ebx())
+        overlay_continuation_3282a();
 }
+#pragma code_seg("_TEXT")
 
 void overlay_begin_sprite_pass(volatile OverlaySpriteFrame);
 #pragma aux overlay_begin_sprite_pass modify exact [eax ecx];
@@ -90,9 +115,10 @@ long overlay_sector_first_sprite(Dword sector)
     return sector_sprite_head[sector];
 }
 
-int overlay_sprite_is_visible(void);
+#pragma code_seg("CG32bb2")
+void overlay_sprite_is_visible(void);
 #pragma aux overlay_sprite_is_visible modify exact [eax ecx edx];
-int overlay_sprite_is_visible(void)
+void overlay_sprite_is_visible(void)
 {
     Dword bit;
     eax(from_ebp());
@@ -106,8 +132,10 @@ int overlay_sprite_is_visible(void)
     eax(from_eax() & 0xff);
     edx(from_edx() << bit);
     eax(from_eax() & from_edx());
-    return (Coordinate)from_eax() > 0;
+    if (!((Coordinate)from_eax() > 0))
+        overlay_continuation_33752();
 }
+#pragma code_seg("_TEXT")
 
 int overlay_sprite_is_hidden(void)
 {
@@ -132,9 +160,10 @@ void overlay_listener_sprite_color(volatile OverlaySpriteFrame frame)
     frame.color = 0x1f;
 }
 
-int overlay_read_sprite_type_and_position(volatile OverlaySpriteFrame);
+#pragma code_seg("CG32c2a")
+void overlay_read_sprite_type_and_position(volatile OverlaySpriteFrame frame);
 #pragma aux overlay_read_sprite_type_and_position modify exact [eax ecx];
-int overlay_read_sprite_type_and_position(volatile OverlaySpriteFrame frame)
+void overlay_read_sprite_type_and_position(volatile OverlaySpriteFrame frame)
 {
     const volatile OverlaySprite *sprite = (const volatile OverlaySprite *)from_ebp();
     eax(sprite->status);
@@ -145,8 +174,10 @@ int overlay_read_sprite_type_and_position(volatile OverlaySpriteFrame frame)
     eax(sprite->y);
     ecx(frame.sprite_type);
     frame.sprite_y = from_eax();
-    return (Coordinate)from_ecx() < 0;
+    if ((Coordinate)from_ecx() < 0)
+        overlay_continuation_32d05();
 }
+#pragma code_seg("_TEXT")
 
 void overlay_sprite_frame_phase(volatile OverlaySpriteFrame);
 #pragma aux overlay_sprite_frame_phase modify exact [eax esi];

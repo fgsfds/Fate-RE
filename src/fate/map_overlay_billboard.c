@@ -34,6 +34,9 @@ extern void bl(unsigned char);
 extern void push_arrow_color(Dword);
 #pragma aux push_arrow_color = "" parm routine [] modify exact [];
 
+extern void overlay_continuation_33752(void);
+#pragma aux overlay_continuation_33752 parm [] aborts modify exact [];
+
 void overlay_prepare_third_arrow_edge(volatile OverlayProjectionFrame);
 #pragma aux overlay_prepare_third_arrow_edge modify exact [eax ebx ecx edx esi];
 void overlay_prepare_third_arrow_edge(volatile OverlayProjectionFrame frame)
@@ -68,9 +71,10 @@ void overlay_finish_third_arrow_edge(volatile OverlayArrowTailFrame tail)
     edx(from_esi());
 }
 
-int overlay_billboard_sector_visible(volatile OverlayProjectionFrame);
+#pragma code_seg("CG32fb3")
+void overlay_billboard_sector_visible(volatile OverlayProjectionFrame frame);
 #pragma aux overlay_billboard_sector_visible modify exact [eax ebx ecx edx];
-int overlay_billboard_sector_visible(volatile OverlayProjectionFrame frame)
+void overlay_billboard_sector_visible(volatile OverlayProjectionFrame frame)
 {
     Dword bit;
     edx(frame.sector_index);
@@ -84,8 +88,10 @@ int overlay_billboard_sector_visible(volatile OverlayProjectionFrame frame)
     edx(1);
     edx(from_edx() << bit);
     edx(from_edx() & from_ebx());
-    return (long)from_edx() > 0;
+    if (!((long)from_edx() > 0))
+        overlay_continuation_33752();
 }
+#pragma code_seg("_TEXT")
 
 int overlay_billboard_zoom_visible(volatile OverlayProjectionFrame frame)
 {

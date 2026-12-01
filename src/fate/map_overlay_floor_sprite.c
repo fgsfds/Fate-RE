@@ -41,13 +41,19 @@ extern short from_dx(void);
 #pragma aux from_dl = "" value [dl] modify exact [];
 #pragma aux from_dx = "" value [dx] modify exact [];
 
-int overlay_floor_sprite_visible(void)
+extern void overlay_continuation_33752(void);
+#pragma aux overlay_continuation_33752 parm [] aborts modify exact [];
+
+#pragma code_seg("CG332d5")
+void overlay_floor_sprite_visible(void)
 {
     eax(listener_index);
     al(player_mode[from_eax()]);
     eax(from_eax() & 0xff);
-    return from_eax() == 1;
+    if (!(from_eax() == 1))
+        overlay_continuation_33752();
 }
+#pragma code_seg("_TEXT")
 
 void overlay_floor_sprite_offsets(void);
 #pragma aux overlay_floor_sprite_offsets modify exact [eax ebx edx esi];

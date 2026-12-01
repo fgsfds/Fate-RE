@@ -42,6 +42,11 @@ extern const volatile unsigned char shown_walls[];
 extern const volatile short listener_index, paired_wall_flags[];
 extern const volatile unsigned char player_mode[];
 
+extern void overlay_continuation_32b33(void);
+#pragma aux overlay_continuation_32b33 parm [] aborts modify exact [];
+extern void overlay_continuation_329f1(void);
+#pragma aux overlay_continuation_329f1 parm [] aborts modify exact [];
+
 void overlay_save_wall_end(volatile OverlayFrame frame)
 {
     frame.wall_end = from_ecx();
@@ -58,17 +63,21 @@ void overlay_save_floor(volatile OverlayFrame frame)
     frame.floor_z = from_eax();
 }
 
-int overlay_find_paired_wall(volatile OverlayFrame frame)
+#pragma code_seg("CG3287e")
+void overlay_find_paired_wall(volatile OverlayFrame frame)
 {
     const volatile WallLink *wall = (const volatile WallLink *)from_ebp();
     eax(wall->next_wall);
     frame.paired_wall = from_eax();
-    return (Coordinate)from_eax() < 0;
+    if ((Coordinate)from_eax() < 0)
+        overlay_continuation_32b33();
 }
+#pragma code_seg("_TEXT")
 
-int overlay_current_wall_is_visible(volatile OverlayFrame);
+#pragma code_seg("CG328a3")
+void overlay_current_wall_is_visible(volatile OverlayFrame frame);
 #pragma aux overlay_current_wall_is_visible modify exact [eax ecx edx];
-int overlay_current_wall_is_visible(volatile OverlayFrame frame)
+void overlay_current_wall_is_visible(volatile OverlayFrame frame)
 {
     Dword bit;
     eax(frame.first_wall);
@@ -81,8 +90,10 @@ int overlay_current_wall_is_visible(volatile OverlayFrame frame)
     dl(shown_walls[from_eax()]);
     eax(1);
     eax(from_eax() << bit);
-    return (from_edx() & from_eax()) != 0;
+    if (!((from_edx() & from_eax()) != 0))
+        overlay_continuation_32b33();
 }
+#pragma code_seg("_TEXT")
 
 int overlay_compare_portal_ceiling(volatile OverlayFrame);
 #pragma aux overlay_compare_portal_ceiling modify exact [eax ebx ecx];
@@ -106,14 +117,17 @@ int overlay_compare_portal_floor(volatile OverlayFrame frame)
     return (Coordinate)from_eax() == frame.floor_z;
 }
 
-int overlay_default_line_color(volatile OverlayFrame frame)
+#pragma code_seg("CG3293e")
+void overlay_default_line_color(volatile OverlayFrame frame)
 {
     frame.line_color = 0x98;
     eax(listener_index);
     al(player_mode[from_eax()]);
     eax(from_eax() & 0xff);
-    return from_eax() == 2;
+    if (!(from_eax() == 2))
+        overlay_continuation_329f1();
 }
+#pragma code_seg("_TEXT")
 
 void overlay_special_line_color(volatile OverlayFrame frame)
 {
@@ -127,9 +141,10 @@ int overlay_pair_is_later(volatile OverlayFrame frame)
     return (Coordinate)from_eax() > frame.first_wall;
 }
 
-int overlay_paired_wall_is_visible(volatile OverlayFrame);
+#pragma code_seg("CG328d9")
+void overlay_paired_wall_is_visible(volatile OverlayFrame frame);
 #pragma aux overlay_paired_wall_is_visible modify exact [eax ecx edx];
-int overlay_paired_wall_is_visible(volatile OverlayFrame frame)
+void overlay_paired_wall_is_visible(volatile OverlayFrame frame)
 {
     Dword bit;
     eax((Coordinate)from_eax() >> 3);
@@ -142,12 +157,15 @@ int overlay_paired_wall_is_visible(volatile OverlayFrame frame)
     eax(from_eax() & 0xff);
     edx(from_edx() << bit);
     eax(from_eax() & from_edx());
-    return (Coordinate)from_eax() > 0;
+    if ((Coordinate)from_eax() > 0)
+        overlay_continuation_32b33();
 }
+#pragma code_seg("_TEXT")
 
-int overlay_portal_has_special_flags(void);
+#pragma code_seg("CG3291b")
+void overlay_portal_has_special_flags(void);
 #pragma aux overlay_portal_has_special_flags modify exact [eax edx];
-int overlay_portal_has_special_flags(void)
+void overlay_portal_has_special_flags(void)
 {
     const volatile WallLink *wall = (const volatile WallLink *)from_ebp();
     eax(wall->next_wall);
@@ -155,5 +173,7 @@ int overlay_portal_has_special_flags(void)
     edx(wall->flags);
     eax(*(const volatile short *)((const volatile unsigned char *)paired_wall_flags + from_eax()));
     eax(from_eax() | from_edx());
-    return (from_eax() & 0x30) != 0;
+    if (!((from_eax() & 0x30) != 0))
+        overlay_continuation_32b33();
 }
+#pragma code_seg("_TEXT")

@@ -31,6 +31,11 @@ extern const volatile unsigned char shown_walls[];
 extern void dl(unsigned char);
 #pragma aux dl = parm [dl] modify exact [];
 
+extern void overlay_continuation_32b85(void);
+#pragma aux overlay_continuation_32b85 parm [] aborts modify exact [];
+extern void overlay_continuation_3397e(void);
+#pragma aux overlay_continuation_3397e parm [] aborts modify exact [];
+
 void overlay_advance_sprite_chain(volatile OverlayProjectionFrame frame)
 {
     eax(frame.item_index);
@@ -38,14 +43,17 @@ void overlay_advance_sprite_chain(volatile OverlayProjectionFrame frame)
     frame.item_index = from_eax();
 }
 
-int overlay_sprite_sector_remaining(volatile OverlayProjectionFrame);
+#pragma code_seg("CG3377f")
+void overlay_sprite_sector_remaining(volatile OverlayProjectionFrame frame);
 #pragma aux overlay_sprite_sector_remaining modify exact [eax esi];
-int overlay_sprite_sector_remaining(volatile OverlayProjectionFrame frame)
+void overlay_sprite_sector_remaining(volatile OverlayProjectionFrame frame)
 {
     esi(frame.sector_index);
     eax(numsectors);
-    return (long)from_eax() > (long)from_esi();
+    if ((long)from_eax() > (long)from_esi())
+        overlay_continuation_32b85();
 }
+#pragma code_seg("_TEXT")
 
 void overlay_begin_outer_wall_pass(volatile OverlayProjectionFrame);
 #pragma aux overlay_begin_outer_wall_pass modify exact [edi];
@@ -55,15 +63,19 @@ void overlay_begin_outer_wall_pass(volatile OverlayProjectionFrame frame)
     frame.sector_index = from_edi();
 }
 
-int overlay_is_outer_wall(void)
+#pragma code_seg("CG337d2")
+void overlay_is_outer_wall(void)
 {
     const volatile unsigned char *wall = (const volatile unsigned char *)from_ebp();
-    return *(const volatile short *)(wall + 0xa) < 0;
+    if (!(*(const volatile short *)(wall + 0xa) < 0))
+        overlay_continuation_3397e();
 }
+#pragma code_seg("_TEXT")
 
-int overlay_outer_wall_visible(volatile OverlayProjectionFrame);
+#pragma code_seg("CG337f3")
+void overlay_outer_wall_visible(volatile OverlayProjectionFrame frame);
 #pragma aux overlay_outer_wall_visible modify exact [eax ecx edx];
-int overlay_outer_wall_visible(volatile OverlayProjectionFrame frame)
+void overlay_outer_wall_visible(volatile OverlayProjectionFrame frame)
 {
     Dword bit = frame.item_index;
     ecx(bit);
@@ -74,21 +86,29 @@ int overlay_outer_wall_visible(volatile OverlayProjectionFrame frame)
     dl(shown_walls[from_eax()]);
     eax(1);
     eax(from_eax() << bit);
-    return (from_edx() & from_eax()) != 0;
+    if (!((from_edx() & from_eax()) != 0))
+        overlay_continuation_3397e();
 }
+#pragma code_seg("_TEXT")
 
-int overlay_outer_tile_has_width(void)
+#pragma code_seg("CG33807")
+void overlay_outer_tile_has_width(void)
 {
     const volatile unsigned char *wall = (const volatile unsigned char *)from_ebp();
     eax(*(const volatile short *)(wall + 0x10));
     eax(from_eax() + from_eax());
-    return *(const volatile short *)((const volatile unsigned char *)overlay_tile_width + from_eax()) != 0;
+    if (!(*(const volatile short *)((const volatile unsigned char *)overlay_tile_width + from_eax()) != 0))
+        overlay_continuation_3397e();
 }
+#pragma code_seg("_TEXT")
 
-int overlay_outer_tile_has_height(void)
+#pragma code_seg("CG33815")
+void overlay_outer_tile_has_height(void)
 {
-    return *(const volatile short *)((const volatile unsigned char *)overlay_tile_height + from_eax()) != 0;
+    if (!(*(const volatile short *)((const volatile unsigned char *)overlay_tile_height + from_eax()) != 0))
+        overlay_continuation_3397e();
 }
+#pragma code_seg("_TEXT")
 
 int overlay_outer_point_cached(volatile OverlayProjectionFrame frame)
 {

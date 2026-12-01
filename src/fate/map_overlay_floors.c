@@ -41,6 +41,9 @@ extern const volatile unsigned char map_floor_shade[];
     (*(const volatile type *)((const volatile unsigned char *)(field) + (offset)))
 
 /* Sector indices become byte offsets for the 40-byte Build sector layout. */
+extern void overlay_continuation_32b33(void);
+#pragma aux overlay_continuation_32b33 parm [] aborts modify exact [];
+
 int overlay_current_sector_is_flat(volatile OverlaySectorFrame);
 #pragma aux overlay_current_sector_is_flat modify exact [eax ecx edx];
 int overlay_current_sector_is_flat(volatile OverlaySectorFrame frame)
@@ -81,17 +84,21 @@ int overlay_flat_portal_flags(void)
     return (from_dl() & 0x30) != 0;
 }
 
-int overlay_portal_floor_levels_equal(void);
+#pragma code_seg("CG329a1")
+void overlay_portal_floor_levels_equal(void);
 #pragma aux overlay_portal_floor_levels_equal modify exact [eax edx];
-int overlay_portal_floor_levels_equal(void)
+void overlay_portal_floor_levels_equal(void)
 {
     edx(field_at(Coordinate, overlay_floor_z, from_ecx()));
-    return (Coordinate)from_edx() == field_at(Coordinate, overlay_floor_z, from_eax());
+    if ((Coordinate)from_edx() == field_at(Coordinate, overlay_floor_z, from_eax()))
+        overlay_continuation_32b33();
 }
+#pragma code_seg("_TEXT")
 
-int overlay_portal_floor_tiles_equal(volatile OverlaySectorFrame);
+#pragma code_seg("CG329d1")
+void overlay_portal_floor_tiles_equal(volatile OverlaySectorFrame frame);
 #pragma aux overlay_portal_floor_tiles_equal modify exact [eax ebx ecx edx];
-int overlay_portal_floor_tiles_equal(volatile OverlaySectorFrame frame)
+void overlay_portal_floor_tiles_equal(volatile OverlaySectorFrame frame)
 {
     const volatile WallLink *wall = (const volatile WallLink *)from_ebp();
     edx(wall->next_sector);
@@ -105,11 +112,16 @@ int overlay_portal_floor_tiles_equal(volatile OverlaySectorFrame frame)
     ebx(from_ebx() << 3);
     eax(from_eax() << 3);
     cx(field_at(unsigned short, map_floor_tile, from_ebx()));
-    return from_cx() == field_at(unsigned short, map_floor_tile, from_eax());
+    if (!(from_cx() == field_at(unsigned short, map_floor_tile, from_eax())))
+        overlay_continuation_32b33();
 }
+#pragma code_seg("_TEXT")
 
-int overlay_portal_floor_shades_equal(void)
+#pragma code_seg("CG329e3")
+void overlay_portal_floor_shades_equal(void)
 {
     al(map_floor_shade[from_eax()]);
-    return from_al() == map_floor_shade[from_ebx()];
+    if (!(from_al() == map_floor_shade[from_ebx()]))
+        overlay_continuation_32b33();
 }
+#pragma code_seg("_TEXT")
