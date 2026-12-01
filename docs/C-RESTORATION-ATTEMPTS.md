@@ -938,17 +938,17 @@ Evidence: work/terminal-native-next/prep.c and whole.c.
 
 `dispatch_main_menu`, `/4r /s /or /bt=dos`: 507 C-linked image bytes, 30 C LE sites, and 2 retained ASM body bytes. Four instruction-aligned C phases cover source bytes 0–41 exactly once. The original 32-byte jump table and alignment byte remain assembly; the checked compiler table is unlinked. The 1,442 behavior cases and two controls pass. Watcom emits the shared guard once, linked at two disjoint original addresses: 13 additional linked image bytes and zero new unique compiler bytes. The final 2-byte false-path JMP is the only blocker: Watcom merges the source flow. Preserve its original opcode width. Evidence: `work/menu-guard-build/validation.json`, `work/menu-guard-audit.json`, and `work/menu-guard-handoff.json`.
 
-### Sprite path movement: entry lifetimes
+### Sprite path movement: remaining lifetimes
 
-The production build links 582 bytes across 62 spans and retains 575 assembly
-bytes. A nonvolatile sprite parameter recovers the actor-index and sine-index
-arithmetic; guarded C operations preserve the entry stores and sprite-X load.
-The whole main context is 1,134 bytes versus 1,157. Its first mismatch at
-`0x19801` is a stack reload before the original input stores. An AX-input
-variant matches the 49-byte entry but disrupts later lifetimes, qualifying only
-530 bytes. Keep the merged context in `work/path-movement-merge-next`.
-Next test an EBX-bound cosine product before its shift and scale multiplication,
-with Watcom 10.5 `/4r /s /or /bt=dos`, and requalify all accepted slices.
+The production build links 690 bytes across 80 spans and retains 467 assembly
+bytes. An EBX-bound cosine product improves velocity scheduling. Shared,
+guarded compiler operations keep both probe argument paths and all earlier
+C placements covered. The whole main context is 1,139 bytes versus 1,157;
+its first entry mismatch still occurs at `0x19801`, where a stack reload
+precedes the original input stores. Keep the merged context in
+`work/path-movement-cosine-merge-next`. Next isolate the byte move-scale into
+ECX before multiplying both velocities, while preserving the accepted frame
+and argument paths. Flags remain Watcom 10.5 `/4r /s /or /bt=dos`.
 
 ### Sprite waypoint target: remaining blocker
 

@@ -50,29 +50,30 @@ section .keep_19831 align=1 vstart=0x19831 follows=.keep_19829
 section .keep_19849 align=1 vstart=0x19849 follows=.keep_19831
     lea ebx, [eax + 0x200]
     and ebx, strict dword 0x7ff
-    mov edx, [ticks_per_step]
+
+section .keep_1985b align=1 vstart=0x1985b follows=.keep_19849
     movsx ebx, word [nosplit ebx*2 + sine_table]
     imul ebx, edx
-    xor ecx, ecx
-    mov cl, [esp + 0x24]
+
+section .keep_1986c align=1 vstart=0x1986c follows=.keep_1985b
     shl ebx, byte 0x2
-    imul ebx, ecx
+
+section .keep_19872 align=1 vstart=0x19872 follows=.keep_1986c
     movsx edx, word [nosplit eax*2 + sine_table]
     imul edx, [ticks_per_step]
     shl edx, byte 0x2
     imul edx, ecx
 
-section .keep_1988b align=1 vstart=0x1988b follows=.keep_19849
+section .keep_1988b align=1 vstart=0x1988b follows=.keep_19872
     mov [esp + 0x1c], eax
 
 section .keep_1989f align=1 vstart=0x1989f follows=.keep_1988b
     mov ecx, [esp + 0xc]
 
-section .keep_198a7 align=1 vstart=0x198a7 follows=.keep_1989f
-    mov eax, ebx
+section .keep_198a9 align=1 vstart=0x198a9 follows=.keep_1989f
     sub ebp, ecx
 
-section .keep_198ae align=1 vstart=0x198ae follows=.keep_198a7
+section .keep_198ae align=1 vstart=0x198ae follows=.keep_198a9
     mov ecx, ebp
 
 section .keep_198b7 align=1 vstart=0x198b7 follows=.keep_198ae
@@ -80,12 +81,13 @@ section .keep_198b7 align=1 vstart=0x198b7 follows=.keep_198ae
 
 section .keep_198c2 align=1 vstart=0x198c2 follows=.keep_198b7
     mov ebx, ecx
-    shl ebx, byte 0xe
+
+section .keep_198c7 align=1 vstart=0x198c7 follows=.keep_198c2
 .clamp_y_step:
     mov eax, edx
     mov ecx, [esp + 0x10]
 
-section .keep_198d9 align=1 vstart=0x198d9 follows=.keep_198c2
+section .keep_198d9 align=1 vstart=0x198d9 follows=.keep_198c7
     sub ecx, ebp
 
 section .keep_198dd align=1 vstart=0x198dd follows=.keep_198d9
@@ -99,11 +101,10 @@ section .keep_19902 align=1 vstart=0x19902 follows=.keep_198e8
     push edx
     lea ecx, [esp + 0x30]
 
-section .keep_1990b align=1 vstart=0x1990b follows=.keep_19902
-    push ebx
+section .keep_1990c align=1 vstart=0x1990c follows=.keep_19902
     lea edx, [esp + 0x20]
 
-section .keep_19919 align=1 vstart=0x19919 follows=.keep_1990b
+section .keep_19919 align=1 vstart=0x19919 follows=.keep_1990c
     mov edx, [esp + 0xc]
 
 section .keep_1991f align=1 vstart=0x1991f follows=.keep_19919
@@ -134,10 +135,7 @@ section .keep_19967 align=1 vstart=0x19967 follows=.keep_19941
 section .keep_199a1 align=1 vstart=0x199a1 follows=.keep_19967
     lea edx, [ecx + 0x600]
 
-section .keep_199b5 align=1 vstart=0x199b5 follows=.keep_199a1
-    mov ebx, eax
-
-section .keep_199c7 align=1 vstart=0x199c7 follows=.keep_199b5
+section .keep_199c7 align=1 vstart=0x199c7 follows=.keep_199a1
     mov edx, eax
     mov ebp, [esi + 0x8]
     add ecx, edx
@@ -159,49 +157,44 @@ section .keep_199f2 align=1 vstart=0x199f2 follows=.keep_199e1
     push ebp
     mov ebx, ebp
 
-section .keep_19a09 align=1 vstart=0x19a09 follows=.keep_199f2
-    mov [esp + 0x20], eax
+section .keep_19a0d align=1 vstart=0x19a0d follows=.keep_199f2
 .probe_opposite_side:
     movsx ecx, word [esi + 0x1c]
     lea edx, [ecx + 0x400]
-    and edx, strict dword 0x7ff
-    add edx, edx
-    movsx edx, word [edx + sine_table]
 
-section .keep_19a33 align=1 vstart=0x19a33 follows=.keep_19a09
+section .keep_19a33 align=1 vstart=0x19a33 follows=.keep_19a0d
     lea edx, [ecx + 0x200]
-    and edx, strict dword 0x7ff
-    movsx edx, word [nosplit edx*2 + sine_table]
+
+section .keep_19a47 align=1 vstart=0x19a47 follows=.keep_19a33
     mov ebx, eax
 
-section .keep_19a56 align=1 vstart=0x19a56 follows=.keep_19a33
-    mov ecx, [esi + 0x4]
+section .keep_19a59 align=1 vstart=0x19a59 follows=.keep_19a47
     mov edx, eax
     mov ebp, [esi + 0x8]
     add ecx, edx
     mov eax, [esi]
-    mov edx, ecx
+
+section .keep_19a64 align=1 vstart=0x19a64 follows=.keep_19a59
     add eax, ebx
     lea ebx, [esp + 0x18]
     mov [esp + 0x14], eax
-    call update_sector
-    mov edx, [esp + 0x18]
-    xor eax, eax
-    test dx, dx
+
+section .keep_19a7c align=1 vstart=0x19a7c follows=.keep_19a64
     jl short .compare_probe_results
-    movsx eax, dx
-    push eax
+
+section .keep_19a82 align=1 vstart=0x19a82 follows=.keep_19a7c
     push ebp
     mov ebx, ebp
-    push ecx
+
+section .keep_19a86 align=1 vstart=0x19a86 follows=.keep_19a82
     mov eax, [esp + 0x20]
     mov edx, [esi + 0x4]
     push eax
-    movsx ecx, word [esi + 0x18]
-    mov eax, [esi]
-    call cansee
 
-section .keep_19aa0 align=1 vstart=0x19aa0 follows=.keep_19a56
+section .keep_19a92 align=1 vstart=0x19a92 follows=.keep_19a86
+    mov eax, [esi]
+
+section .keep_19aa0 align=1 vstart=0x19aa0 follows=.keep_19a92
     jnz short .check_second_probe
 
 section .keep_19aad align=1 vstart=0x19aad follows=.keep_19aa0
@@ -231,11 +224,10 @@ section .keep_19aea align=1 vstart=0x19aea follows=.keep_19ac1
     xor ecx, ecx
     mov [nosplit eax*2 + avoidance_steps], cx
 
-section .keep_19b04 align=1 vstart=0x19b04 follows=.keep_19aea
-    jz near .commit_position
+section .keep_19b0a align=1 vstart=0x19b0a follows=.keep_19aea
     mov dx, [ebx + avoidance_steps]
 
-section .keep_19b16 align=1 vstart=0x19b16 follows=.keep_19b04
+section .keep_19b16 align=1 vstart=0x19b16 follows=.keep_19b0a
     inc edx
     mov ebp, [ticks_per_step]
     movsx ecx, dx
@@ -266,10 +258,6 @@ section .keep_19b58 align=1 vstart=0x19b58 follows=.keep_19b40
     mov edx, [ticks_per_step]
     movsx ebx, word [ebx + sine_table]
     imul ebx, edx
-    xor ecx, ecx
-    mov cl, [esp + 0x24]
-    shl ebx, byte 0x2
-    imul ebx, ecx
 
 section .keep_19b95 align=1 vstart=0x19b95 follows=.keep_19b58
     and edx, strict dword 0x7ff
@@ -286,10 +274,11 @@ section .keep_19bc8 align=1 vstart=0x19bc8 follows=.keep_19ba3
 
 section .keep_19bcd align=1 vstart=0x19bcd follows=.keep_19bc8
     lea ecx, [esp + 0x30]
-    push ebx
+
+section .keep_19bd2 align=1 vstart=0x19bd2 follows=.keep_19bcd
     lea edx, [esp + 0x20]
 
-section .keep_19beb align=1 vstart=0x19beb follows=.keep_19bcd
+section .keep_19beb align=1 vstart=0x19beb follows=.keep_19bd2
     movsx eax, word [nosplit eax*8 + sector_lotag]
     cmp eax, 0x4
 

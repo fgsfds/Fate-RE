@@ -45,6 +45,8 @@ typedef union {
     struct { unsigned char low, high; } byte;
 } RandomWord;
 
+extern long movement_product_ebx(long);
+#pragma aux movement_product_ebx = "" parm [ebx] value [ebx] modify exact [];
 void move_sprite_toward_target(int,long,long,unsigned char);
 #pragma aux move_sprite_toward_target parm [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
 void move_sprite_toward_target(int sprite_raw,long target_x,long target_y,unsigned char scale)
@@ -63,7 +65,7 @@ void move_sprite_toward_target(int sprite_raw,long target_x,long target_y,unsign
         angle = (short)get_angle(SUB(target_x,sprite->x), SUB(frame.target_y,sprite->y));
         angle &= 2047;
         sprite->angle = angle;
-        xstep = MUL(SHIFT(MUL(sine_table[(angle+512)&2047],ticks_per_step),2), frame.move_scale);
+        xstep = MUL(SHIFT(movement_product_ebx(MUL(sine_table[(angle+512)&2047],ticks_per_step)),2), frame.move_scale);
         ystep = MUL(SHIFT(MUL(sine_table[angle],ticks_per_step),2), frame.move_scale);
         frame.sector = sprite->sector;
         frame.x = sprite->x;
@@ -127,7 +129,7 @@ store_offset:
         frame.y = sprite->y;
         frame.z = sprite->z;
         angle = (short)ADD(sprite->angle, avoidance_angle_offset[actor]);
-        xstep = MUL(SHIFT(MUL(sine_table[(angle+512)&2047],ticks_per_step),2),frame.move_scale);
+        xstep = MUL(SHIFT(movement_product_ebx(MUL(sine_table[(angle+512)&2047],ticks_per_step)),2),frame.move_scale);
         ystep = MUL(SHIFT(MUL(sine_table[angle&2047],ticks_per_step),2),frame.move_scale);
         clipmove(&frame.x,&frame.y,&frame.z,&frame.sector,xstep,ystep,
                  (long)sprite->clip_distance*4,7296,1000,0);
