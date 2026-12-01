@@ -37,15 +37,25 @@ def verify_context(blob,model,sections):
     by_address={i.address:i for i in instructions}
     if any(lo not in by_address or hi-1 not in by_address or bytes(by_address[hi-1].bytes)!=b'\xc3' or not by_address[hi-1].group(CS_GRP_RET) for lo,hi in ranges):
         raise ValueError('Pulse public boundary or decoded return differs')
-    selected=[];sources=[];symbols=set();placed=[]
+    bounds=MODEL.get('placement_bounds',[0x2a66a,0x2a708])
+    if not 0x2a66a<=bounds[0]<bounds[1]<=0x2a8cb:
+        raise ValueError('Pulse placement bounds differ')
+    reuse_rows=MODEL.get('source_reuse',[])
+    reuse={frozenset(row) for row in reuse_rows}
+    required={frozenset((left[0],right[0])) for index,left in enumerate(SECTIONS)
+              for right in SECTIONS[index+1:] if left[1]<right[2] and right[1]<left[2]}
+    if (any(len(row)!=2 for row in reuse_rows) or any(len(row)!=2 for row in reuse)
+            or len(reuse)!=len(reuse_rows) or reuse!=required):
+        raise ValueError('Pulse source reuse inventory differs')
+    selected=[];symbols=set();placed=[]
     for symbol,begin,end,address in sorted(SECTIONS,key=lambda row:row[1]):
         if (symbol in symbols or not 0<=begin<end<SIZE
                 or not any(lo<=begin<end<hi for lo,hi in ranges)
-                or any(begin<hi and lo<end and (lo,hi)!=(begin,end) for lo,hi in sources) or begin not in boundaries
-                or end not in boundaries or not 0x2a66a<=address<address+end-begin<=0x2a708
+                or begin not in boundaries
+                or end not in boundaries or not bounds[0]<=address<address+end-begin<=bounds[1]
                 or any(address<hi and lo<address+end-begin for lo,hi in placed)):
             raise ValueError('Pulse section ownership or boundary differs')
-        symbols.add(symbol);sources.append((begin,end));placed.append((address,address+end-begin))
+        symbols.add(symbol);placed.append((address,address+end-begin))
         for i in instructions:
             if not begin<=i.address<end:continue
             if any(i.group(group) for group in (CS_GRP_CALL,CS_GRP_RET,CS_GRP_INT,CS_GRP_IRET)):

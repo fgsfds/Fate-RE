@@ -16,9 +16,14 @@
   ],
   "sections": [
     ["board_planes_142_", 12, 34, 173744],
-    ["board_planes_158_", 39, 47, 173766]
+    ["board_planes_158_", 39, 47, 173766],
+    ["board_planes_pan_275_", 26, 34, 174051],
+    ["board_planes_pan_27d_", 39, 47, 174059]
+
   ],
   "branches": [
 
-  ]
+  ],
+  "placement_bounds": [173674, 174132],
+  "source_reuse": [["board_planes_142_", "board_planes_pan_275_"], ["board_planes_158_", "board_planes_pan_27d_"]]
 }

@@ -6959,6 +6959,9 @@ def verify_compiler_groups(exe, directory, names=None):
     if selected('benvpuls'):
         from bind_board_pulse_sections import verify_context
         verify_context((directory/'benvpuls.obj').read_bytes())
+    if selected('bpanctx'):
+        from bind_board_panning_sections import verify_context
+        verify_context((directory/'bpanctx.obj').read_bytes())
     if selected('bteleprt'):
         from bind_board_teleport_sections import verify_context
         verify_context((directory/'bteleprt.obj').read_bytes())
@@ -7493,6 +7496,10 @@ OBJECT_NAMES.update(dict.fromkeys(('board_primitive_139_', 'board_primitive_13e_
 OBJECT_NAMES.update({'board_pulse_fc_':'benvpuls','board_planes_158_':'bplanes'})
 
 OBJECT_NAMES.update(dict.fromkeys(('board_teleport_1a5_','board_teleport_1c4_'),'bteleprt'))
+
+OBJECT_NAMES.update(dict.fromkeys(('board_pan_25b_', 'board_pan_25f_', 'board_pan_26e_', 'board_pan_294_', 'board_pan_2b6_', 'board_pan_2c6_', 'board_pan_2d8_', 'board_pan_2dd_', 'board_pan_2de_', 'board_pan_2ef_', 'board_pan_321_', 'board_pan_332_', 'board_pan_33c_'),'bpanctx'))
+
+OBJECT_NAMES.update({'board_pulse_pan_26a_': 'benvpuls', 'board_pulse_pan_2b1_': 'benvpuls', 'board_planes_pan_275_': 'bplanes', 'board_planes_pan_27d_': 'bplanes', 'board_primitive_pan_285_': 'bpprims', 'board_primitive_pan_289_': 'bpprims', 'board_primitive_pan_28b_': 'bpprims', 'board_primitive_pan_290_': 'bpprims'})
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

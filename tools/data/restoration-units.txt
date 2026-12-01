@@ -835,3 +835,4 @@ fate/board_environment_pulse benvpuls
 fate/board_environment_planes bplanes
 fate/board_pulse_primitives bpprims
 fate/board_environment_teleport bteleprt
+fate/board_environment_panning bpanctx

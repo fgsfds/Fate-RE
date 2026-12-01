@@ -113,11 +113,14 @@ def plane_oracle(memory,code,address,sector,shade,carry):
     for k,v in state.items():machine.reg_write(REG[k],v)
     expected=state.copy()
     if len(code)==22:
-        expected['edx']=SECTOR_RANGES[sector][0]
-        sectors[sector*40+20]=sectors[sector*40+28]=shade
+        expected['edx']=(shade&0xffff0000)|(SECTOR_RANGES[sector][0]&0xffff)
+        sectors[sector*40+20]=sectors[sector*40+28]=shade&255
     else:
         assert len(code)==8
-        expected['ebx']=(carry&0xffff0000)|(SECTOR_RANGES[sector][1]&0xffff)
+        if code[:4]==b'\x66\x8b\x14\xc5':
+            expected['edx']=(shade&0xffff0000)|(SECTOR_RANGES[sector][0]&0xffff)
+        else:
+            expected['ebx']=(carry&0xffff0000)|(SECTOR_RANGES[sector][1]&0xffff)
     machine.emu_start(address,address+len(code),count=8)
     assert machine.reg_read(UC_X86_REG_EIP)==address+len(code)
     assert {k:machine.reg_read(r) for k,r in REG.items()}==expected
@@ -150,11 +153,11 @@ def check(executable,plane_obj,primitive_obj):
         loaded=bytearray(code)
         for site,target in refs.items():pack_into('<I',loaded,site,DS+target)
         original=memory[address:address+len(code)];assert original==loaded
-        for sector,shade,carry in ((0,0,0),(3,15,0xcafe0002),(1,7,0xffffffff),(2,1,0x12340003)):
+        for sector,shade,carry in ((0,0,0),(3,0x8123000f,0xcafe0002),(1,7,0xffffffff),(2,1,0x12340003)):
             plane_oracle(memory,original,address,sector,shade,carry)
             plane_oracle(memory,bytes(loaded),address,sector,shade,carry);plane_cases+=1
-    assert triples==35 and plane_cases==8
-    print(f'PASS: 28 C primitive bytes, {triples} private/original/placed oracle triples; 30 plane bytes, {plane_cases} state pairs; 4 DATA LE sites')
+    assert triples==55 and plane_cases==16
+    print(f'PASS: 43 C primitive bytes, {triples} private/original/placed oracle triples; 46 plane bytes, {plane_cases} state pairs; 6 DATA LE sites')
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)

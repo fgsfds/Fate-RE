@@ -22,9 +22,16 @@
     ["board_primitive_160_", 11, 15, 173774],
     ["board_primitive_164_", 16, 18, 173778],
     ["board_primitive_166_", 19, 24, 173780],
-    ["board_primitive_16b_", 25, 29, 173785]
+    ["board_primitive_16b_", 25, 29, 173785],
+    ["board_primitive_pan_285_", 11, 15, 174067],
+    ["board_primitive_pan_289_", 16, 18, 174071],
+    ["board_primitive_pan_28b_", 19, 24, 174073],
+    ["board_primitive_pan_290_", 25, 29, 174078]
+
   ],
   "branches": [
 
-  ]
+  ],
+  "placement_bounds": [173674, 174132],
+  "source_reuse": [["board_primitive_13e_", "board_primitive_16f_"], ["board_primitive_160_", "board_primitive_pan_285_"], ["board_primitive_164_", "board_primitive_pan_289_"], ["board_primitive_166_", "board_primitive_pan_28b_"], ["board_primitive_16b_", "board_primitive_pan_290_"]]
 }

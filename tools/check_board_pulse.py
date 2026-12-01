@@ -148,8 +148,9 @@ def check(executable,obj,planes=None,primitives=None):
     pointers=read_le_fixups(executable)['pointers'];mixed=bytearray(original)
     private,fields=verify_context(obj);private=bytearray(private)
     for site,name,addend in fields:pack_into('<I',private,site,DS+DATA[name]+addend)
+    phase_sections=tuple(r for r in SECTIONS if BASE<=r[3]<OWNER+END)
     data_fields=0
-    for symbol,begin,end,address in SECTIONS:
+    for symbol,begin,end,address in phase_sections:
         code,refs=bind_section(obj,symbol,address,{})
         assert code==executable[address+0x25600:address+0x25600+end-begin]
         verify_leaf_relocations(code,refs,pointers,address,code_bindings={});data_fields+=len(refs)
@@ -162,6 +163,7 @@ def check(executable,obj,planes=None,primitives=None):
         from importlib import import_module
         binder=import_module(module)
         for symbol,begin,end,address in binder.SECTIONS:
+            if not BASE<=address<OWNER+END:continue
             code,refs=binder.bind_section(extra,symbol,address,{})
             assert code==executable[address+0x25600:address+0x25600+end-begin]
             verify_leaf_relocations(code,refs,pointers,address,code_bindings={})
@@ -170,7 +172,7 @@ def check(executable,obj,planes=None,primitives=None):
             mixed[address-BASE:address-BASE+len(loaded)]=loaded
     assert bytes(mixed)==original
     machine=Cs(CS_ARCH_X86,CS_MODE_32);machine.detail=True
-    for _,begin,end,address in SECTIONS:
+    for _,begin,end,address in phase_sections:
         for i in machine.disasm(bytes(mixed[address-BASE:address-BASE+end-begin]),address):
             if i.group(CS_GRP_JUMP):assert address<=i.operands[0].imm<address+end-begin
     count=0
@@ -197,7 +199,7 @@ def check(executable,obj,planes=None,primitives=None):
     except AssertionError:mutations+=1
     else:raise AssertionError('Wrong wall field was not rejected')
     assert count==27 and mutations==2
-    print(f'PASS: {sum(b-a for _,a,b,_ in SECTIONS)} exact bytes/4 DATA LE sites; {count} original/placed/private frame and shade cases, {mutations} mutations')
+    print(f'PASS: {sum(b-a for _,a,b,_ in phase_sections)} exact bytes/4 DATA LE sites; {count} original/placed/private frame and shade cases, {mutations} mutations')
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)

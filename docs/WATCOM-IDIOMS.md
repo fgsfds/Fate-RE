@@ -317,11 +317,19 @@ saved EBP slot; the private context's PUSH/POP EBP and RET stay unlinked and
 are covered by the complete raw-context digest. Mode 7 excludes only RET.
 
 Use ordinary global accesses when independently scheduled instructions must
-be linked in their original order. Every reordered pair must have disjoint
-register/flag/memory dependencies. The stereo fixture compares original,
+be linked in their original order. Preserve all live register, flag and memory
+dependencies; a changed intermediate flag must be overwritten before its first
+consumer. The stereo fixture compares original,
 placed and natural compiler order, including poisoned byte-register upper
 bits and shared return restoration. Do not reorder volatile accesses to make
 this proof: volatile access order is part of that C program's semantics.
+
+The board-panning C model schedules INC EDI before NOT DL and SHL EAX.
+Its placed intervals restore the original order; the following count CMP
+overwrites differing arithmetic flags before JL, and volatile reads/writes keep
+their order. Guard unique source/destination instruction maps, decoded private
+returns and each branch target. A target left in assembly needs an explicit
+retained continuation, not an inferred slice-relative destination.
 
 
 ### RNG byte projections and signed union word counts

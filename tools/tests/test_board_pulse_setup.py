@@ -41,7 +41,7 @@ class BoardPulseSetup(unittest.TestCase):
                 for symbol,a,b,address in module.SECTIONS:
                     code,refs=module.bind_section(blob,symbol,address,{})
                     self.assertEqual(len(code),b-a);total+=len(code);fields+=len(refs)
-        self.assertEqual((total,fields),(58,4))
+        self.assertEqual((total,fields),(89,6))
 
     def test_private_returns_remain_frozen(self):
         _,model=fixture(primitives)
@@ -102,3 +102,20 @@ class BoardPulseSetup(unittest.TestCase):
         spans += [(address,address+size) for name,_,_,address,size,_ in ROUTINES if name.startswith('board_environment_retained_')]
         spans.sort();self.assertEqual(spans[0][0],base);self.assertEqual(spans[-1][1],end)
         self.assertTrue(all(a[1]==b[0] for a,b in zip(spans,spans[1:])))
+
+    def test_partial_source_reuse_requires_exact_frozen_inventory(self):
+        blob,model=fixture(planes)
+        for reuse in ([],planes.MODEL['source_reuse']+[[12,34,39,47]]):
+            with patch.dict(planes.MODEL,dict(model,source_reuse=reuse)),self.assertRaises(ValueError):
+                planes.verify_context(blob)
+
+    def test_expanded_placement_bounds_stay_inside_board_owner(self):
+        blob,model=fixture(planes)
+        with patch.dict(planes.MODEL,dict(model,placement_bounds=[0x2a66a,0x2a8cc])),self.assertRaises(ValueError):
+            planes.verify_context(blob)
+
+    def test_third_identical_source_placement_requires_named_reuse(self):
+        blob,model=fixture(planes)
+        sections=planes.SECTIONS+(('board_planes_unlisted_',39,47,173674),)
+        with patch.dict(planes.MODEL,model),patch.object(planes,'SECTIONS',sections),self.assertRaisesRegex(ValueError,'reuse'):
+            planes.verify_context(blob)
