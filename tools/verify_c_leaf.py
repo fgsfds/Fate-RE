@@ -28274,6 +28274,64 @@ LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
 ), map_overlay_floor_records))
 
 
+DATA_OFFSETS.update({
+    '_world_walls': 0x2310a0,
+})
+FUNCTION_ADDRESSES.update({
+    'drawline256_': 0x5446b,
+})
+LEAVES.update({
+    'map_overlay_projection_329f1_': (0x57ff1, 45),
+    'map_overlay_projection_32a2d_': (0x5802d, 41),
+    'map_overlay_projection_32a65_': (0x58065, 61),
+    'map_overlay_projection_32aa2_': (0x580a2, 13),
+    'map_overlay_projection_32abe_': (0x580be, 34),
+    'map_overlay_projection_32ae0_': (0x580e0, 7),
+    'map_overlay_projection_32af6_': (0x580f6, 61),
+})
+LEAF_CODE_SLICES.update({
+    'map_overlay_projection_329f1_': ('overlay_first_wall_point_', 0, 45, 48),
+    'map_overlay_projection_32a2d_': ('overlay_first_screen_x_', 0, 41, 44),
+    'map_overlay_projection_32a65_': ('overlay_second_wall_point_', 0, 61, 63),
+    'map_overlay_projection_32aa2_': ('overlay_first_wall_point_', 32, 45, 48),
+    'map_overlay_projection_32abe_': ('overlay_second_screen_x_', 0, 34, 36),
+    'map_overlay_projection_32ae0_': ('overlay_first_screen_x_', 34, 41, 44),
+    'map_overlay_projection_32af6_': ('overlay_draw_wall_line_', 0, 61, 64),
+})
+LEAF_CONTEXT_SHA256.update({
+    'overlay_first_wall_point_': 'b6bd06d0ceb0d2949312890dd56776d9485ffde024d007ec71e1c84bdd897378',
+    'overlay_first_screen_x_': '5141a03b8d2f6eae44c05ab534b11422add692a17339fab2a0f964fd5cbc726f',
+    'overlay_second_wall_point_': '2bcdd31d09ecc044fdaca1892534b559f32e0f9e8909c9b9d01e451d391a9ccd',
+    'overlay_second_screen_x_': 'b9a6b27a49c72b76ae88c3505d466cf88f3c7b39a62a40281accf06ad611fce2',
+    'overlay_draw_wall_line_': '8768dabd65c328ba46c136cc03f30cc4463d473c873a1cacb7d8642a0257df4c',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'overlay_first_wall_point_': {},
+    'overlay_first_screen_x_': {2: ('_presentation_width', False, 0)},
+    'overlay_second_wall_point_': {2: ('_presentation_height', False, 0), 30: ('_world_walls', False, 0)},
+    'overlay_second_screen_x_': {2: ('_presentation_width', False, 0)},
+    'overlay_draw_wall_line_': {2: ('_presentation_height', False, 0), 57: ('drawline256_', True, 0)},
+})
+map_overlay_projection_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 50, 4, 9, False, [1, 2], [2, 1], 0, '_presentation_width'],
+        [1, 94, 4, 9, False, [1, 2], [2, 2], 0, '_presentation_height'],
+        [1, 122, 4, 9, False, [1, 2], [2, 3], 0, '_world_walls'],
+        [1, 157, 4, 9, False, [1, 2], [2, 1], 0, '_presentation_width'],
+        [1, 193, 4, 9, False, [1, 2], [2, 2], 0, '_presentation_height'],
+        [1, 248, 4, 9, True, [1, 2], [2, 4], 0, 'drawline256_'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'overlay_first_wall_point_',
+    'overlay_first_screen_x_',
+    'overlay_second_wall_point_',
+    'overlay_second_screen_x_',
+    'overlay_draw_wall_line_',
+), map_overlay_projection_records))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

@@ -329,3 +329,4 @@ check_grouscan_float_depth --exe {exe} --output {build}/grouscan-float-depth.jso
 check_map_overlay_sector --exe {exe} --output {build}/map-overlay-sector.json | maptotal
 check_map_overlay_portals --exe {exe} --output {build}/map-overlay-portals.json | mapframe maptotal
 check_map_overlay_floors --exe {exe} --output {build}/map-overlay-floors.json | mapfloor mapframe
+check_map_overlay_projection --exe {exe} --output {build}/map-overlay-projection.json | mapprv2

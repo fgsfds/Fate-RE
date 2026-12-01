@@ -784,3 +784,4 @@ engine/grouscan_float_depth gfloat
 fate/map_overlay_sector maptotal
 fate/map_overlay_portals mapframe
 fate/map_overlay_floors mapfloor
+fate/map_overlay_projection mapprv2

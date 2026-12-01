@@ -5425,6 +5425,15 @@ OBJECT_NAMES.update(dict.fromkeys((
     'map_overlay_floor_329c0_',
     'map_overlay_floor_329d7_',
 ), 'mapfloor'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'map_overlay_projection_329f1_',
+    'map_overlay_projection_32a2d_',
+    'map_overlay_projection_32a65_',
+    'map_overlay_projection_32aa2_',
+    'map_overlay_projection_32abe_',
+    'map_overlay_projection_32ae0_',
+    'map_overlay_projection_32af6_',
+), 'mapprv2'))
 OBJECT_NAMES.update({
     'clippoly_stitch_5b439_': 'clipjnl',
     'clippoly_stitch_5b440_': 'clipjnl',
