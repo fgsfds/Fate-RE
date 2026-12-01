@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 7309,
-  "unique_code_bytes": 269675,
-  "le_pointers": 14801,
+  "routines": 7361,
+  "unique_code_bytes": 270140,
+  "le_pointers": 14839,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -6918,6 +6918,526 @@
       "loaded_address": "0x2a8aa",
       "bytes": 33,
       "le_pointers": 3
+    },
+    {
+      "symbol": "board_moving_35d_",
+      "object": "bmovsect.obj",
+      "object_sha256": "fae51c18c94d0043f49b629e8626f3bc76257ff3f5141a18f2a1bcdbf4c73385",
+      "sha256": "ea63ec2753e75a486bcfb90e99e21daed745b64507f96ae77cead1fd85b00784",
+      "raw_offset": "0x4fecb",
+      "loaded_address": "0x2a8cb",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "board_moving_364_",
+      "object": "bmovsect.obj",
+      "object_sha256": "fae51c18c94d0043f49b629e8626f3bc76257ff3f5141a18f2a1bcdbf4c73385",
+      "sha256": "187b0447c679a2823af5bd2b2b69ef65f151d7bfd6ca4843b56a2e9f2dad8f8f",
+      "raw_offset": "0x4fed2",
+      "loaded_address": "0x2a8d2",
+      "bytes": 3,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "board_moving_367_",
+      "object": "bmovsect.obj",
+      "object_sha256": "fae51c18c94d0043f49b629e8626f3bc76257ff3f5141a18f2a1bcdbf4c73385",
+      "sha256": "4dcb8379e41b955724155be276cd37fc2e05ef8ab963e3adf918f191c5d4875c",
+      "raw_offset": "0x4fed5",
+      "loaded_address": "0x2a8d5",
+      "bytes": 7,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "board_moving_36e_",
+      "object": "bmovsect.obj",
+      "object_sha256": "fae51c18c94d0043f49b629e8626f3bc76257ff3f5141a18f2a1bcdbf4c73385",
+      "sha256": "46e0bd1456d3819fc9db37b8786bbf4152e609ec4bda9b0ab4f05036b03d11c1",
+      "raw_offset": "0x4fedc",
+      "loaded_address": "0x2a8dc",
+      "bytes": 3,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "board_pulse_move_371_",
+      "object": "benvpuls.obj",
+      "object_sha256": "c006640e164deea5e4b78c43601f47fd4e1e7a3f16591b12d560534b249e5979",
+      "sha256": "75e91f3eb7962cd9f6cde7a243366e3cbc7c666268298ce0ce80ebedfd48255e",
+      "raw_offset": "0x4fedf",
+      "loaded_address": "0x2a8df",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "board_moving_375_",
+      "object": "bmovsect.obj",
+      "object_sha256": "fae51c18c94d0043f49b629e8626f3bc76257ff3f5141a18f2a1bcdbf4c73385",
+      "sha256": "4e202e10fa458b7edd35fb56a02d6a24c1738d31a3e48e64807ed5361a297aad",
+      "raw_offset": "0x4fee3",
+      "loaded_address": "0x2a8e3",
+      "bytes": 7,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "board_moving_37c_",
+      "object": "bmovsect.obj",
+      "object_sha256": "fae51c18c94d0043f49b629e8626f3bc76257ff3f5141a18f2a1bcdbf4c73385",
+      "sha256": "d80348eb1cf61738000cf78ab320c57f68883a76da03686edf49cf4a9f0e2ec3",
+      "raw_offset": "0x4feea",
+      "loaded_address": "0x2a8ea",
+      "bytes": 8,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "board_moving_384_",
+      "object": "bmovsect.obj",
+      "object_sha256": "fae51c18c94d0043f49b629e8626f3bc76257ff3f5141a18f2a1bcdbf4c73385",
+      "sha256": "7064ca959cac24a98fe059bcc024f28914859873ab821dd7a11a9b9cea729e4e",
+      "raw_offset": "0x4fef2",
+      "loaded_address": "0x2a8f2",
+      "bytes": 8,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "board_move_field_38c_",
+      "object": "bmfields.obj",
+      "object_sha256": "f4d0a10ed004a81e00bcd94ae8629eccb652d09c067d77a8d2f3da998496910b",
+      "sha256": "e255b5295d8a20f0e2278dce9b85d5bb5d0a2886f831259d0b6bd1ac08d00254",
+      "raw_offset": "0x4fefa",
+      "loaded_address": "0x2a8fa",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "board_move_field_390_",
+      "object": "bmfields.obj",
+      "object_sha256": "f4d0a10ed004a81e00bcd94ae8629eccb652d09c067d77a8d2f3da998496910b",
+      "sha256": "6e76bf64422702de8dd2d4ea82b37e083a01f019e41e21864bd945fdbd56c075",
+      "raw_offset": "0x4fefe",
+      "loaded_address": "0x2a8fe",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "board_move_field_392_",
+      "object": "bmfields.obj",
+      "object_sha256": "f4d0a10ed004a81e00bcd94ae8629eccb652d09c067d77a8d2f3da998496910b",
+      "sha256": "8751e57f8c8780c1e818ddd2a6980b31d36825a45637ba796d5e71da873feacb",
+      "raw_offset": "0x4ff00",
+      "loaded_address": "0x2a900",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "board_move_field_397_",
+      "object": "bmfields.obj",
+      "object_sha256": "f4d0a10ed004a81e00bcd94ae8629eccb652d09c067d77a8d2f3da998496910b",
+      "sha256": "2c45a3c5d7bc4c9cb2bd03b639f10ba76a672e379fcd9db1f0fa2ab9bff12bfb",
+      "raw_offset": "0x4ff05",
+      "loaded_address": "0x2a905",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "board_moving_39b_",
+      "object": "bmovsect.obj",
+      "object_sha256": "fae51c18c94d0043f49b629e8626f3bc76257ff3f5141a18f2a1bcdbf4c73385",
+      "sha256": "58fc09890663bf88dbfb5701abc54c079e61576efd0f8ecc2a9c353dc8075f9f",
+      "raw_offset": "0x4ff09",
+      "loaded_address": "0x2a909",
+      "bytes": 16,
+      "le_pointers": 2
+    },
+    {
+      "symbol": "board_moving_3b2_",
+      "object": "bmovsect.obj",
+      "object_sha256": "fae51c18c94d0043f49b629e8626f3bc76257ff3f5141a18f2a1bcdbf4c73385",
+      "sha256": "6e76bf64422702de8dd2d4ea82b37e083a01f019e41e21864bd945fdbd56c075",
+      "raw_offset": "0x4ff20",
+      "loaded_address": "0x2a920",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "board_moving_3b6_",
+      "object": "bmovsect.obj",
+      "object_sha256": "fae51c18c94d0043f49b629e8626f3bc76257ff3f5141a18f2a1bcdbf4c73385",
+      "sha256": "42aabb82c27f741e1d74217d5e9709cb78deb63f161254adcb056a3d744399c3",
+      "raw_offset": "0x4ff24",
+      "loaded_address": "0x2a924",
+      "bytes": 11,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "board_pulse_move_3c1_",
+      "object": "benvpuls.obj",
+      "object_sha256": "c006640e164deea5e4b78c43601f47fd4e1e7a3f16591b12d560534b249e5979",
+      "sha256": "0cdc044a4ecb30e1cd42d71dd06b0bab6cd29500c52aa76705dbbc7904cc6baf",
+      "raw_offset": "0x4ff2f",
+      "loaded_address": "0x2a92f",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "board_moving_3c6_",
+      "object": "bmovsect.obj",
+      "object_sha256": "fae51c18c94d0043f49b629e8626f3bc76257ff3f5141a18f2a1bcdbf4c73385",
+      "sha256": "617989a716da4beb5244e6a8406e5d4b228dde08f0ad0fa34fabfe9feb3c8a5c",
+      "raw_offset": "0x4ff34",
+      "loaded_address": "0x2a934",
+      "bytes": 41,
+      "le_pointers": 4
+    },
+    {
+      "symbol": "board_pulse_move_3ef_",
+      "object": "benvpuls.obj",
+      "object_sha256": "c006640e164deea5e4b78c43601f47fd4e1e7a3f16591b12d560534b249e5979",
+      "sha256": "0cdc044a4ecb30e1cd42d71dd06b0bab6cd29500c52aa76705dbbc7904cc6baf",
+      "raw_offset": "0x4ff5d",
+      "loaded_address": "0x2a95d",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "board_moving_3f4_",
+      "object": "bmovsect.obj",
+      "object_sha256": "fae51c18c94d0043f49b629e8626f3bc76257ff3f5141a18f2a1bcdbf4c73385",
+      "sha256": "724bf9c06565c01e68a558ec8be38e899e5b1b796d78ad5a006648318ff6775f",
+      "raw_offset": "0x4ff62",
+      "loaded_address": "0x2a962",
+      "bytes": 13,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "board_moving_407_",
+      "object": "bmovsect.obj",
+      "object_sha256": "fae51c18c94d0043f49b629e8626f3bc76257ff3f5141a18f2a1bcdbf4c73385",
+      "sha256": "40bd6790b299d14105c420e443fd1aa74e00307a6e96c6b047498a469562f88e",
+      "raw_offset": "0x4ff75",
+      "loaded_address": "0x2a975",
+      "bytes": 7,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "board_moving_410_",
+      "object": "bmovsect.obj",
+      "object_sha256": "fae51c18c94d0043f49b629e8626f3bc76257ff3f5141a18f2a1bcdbf4c73385",
+      "sha256": "c43b85105323127474d959299071cece94547f703cce49075d16392b897bfcde",
+      "raw_offset": "0x4ff7e",
+      "loaded_address": "0x2a97e",
+      "bytes": 13,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "board_pulse_move_41d_",
+      "object": "benvpuls.obj",
+      "object_sha256": "c006640e164deea5e4b78c43601f47fd4e1e7a3f16591b12d560534b249e5979",
+      "sha256": "0cdc044a4ecb30e1cd42d71dd06b0bab6cd29500c52aa76705dbbc7904cc6baf",
+      "raw_offset": "0x4ff8b",
+      "loaded_address": "0x2a98b",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "board_moving_422_",
+      "object": "bmovsect.obj",
+      "object_sha256": "fae51c18c94d0043f49b629e8626f3bc76257ff3f5141a18f2a1bcdbf4c73385",
+      "sha256": "5f6caa2cc2ac7b10b2fe6e4694803c9f8a3b24733637b2bfb8aa648472825583",
+      "raw_offset": "0x4ff90",
+      "loaded_address": "0x2a990",
+      "bytes": 19,
+      "le_pointers": 2
+    },
+    {
+      "symbol": "board_moving_43c_",
+      "object": "bmovsect.obj",
+      "object_sha256": "fae51c18c94d0043f49b629e8626f3bc76257ff3f5141a18f2a1bcdbf4c73385",
+      "sha256": "6e76bf64422702de8dd2d4ea82b37e083a01f019e41e21864bd945fdbd56c075",
+      "raw_offset": "0x4ffaa",
+      "loaded_address": "0x2a9aa",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "board_moving_440_",
+      "object": "bmovsect.obj",
+      "object_sha256": "fae51c18c94d0043f49b629e8626f3bc76257ff3f5141a18f2a1bcdbf4c73385",
+      "sha256": "76d9e3c1b5de831e2b48a68a6368c8d7b89ad2e0d5e3d24ce37543aee98aa5f1",
+      "raw_offset": "0x4ffae",
+      "loaded_address": "0x2a9ae",
+      "bytes": 11,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "board_move_field_44b_",
+      "object": "bmfields.obj",
+      "object_sha256": "f4d0a10ed004a81e00bcd94ae8629eccb652d09c067d77a8d2f3da998496910b",
+      "sha256": "8751e57f8c8780c1e818ddd2a6980b31d36825a45637ba796d5e71da873feacb",
+      "raw_offset": "0x4ffb9",
+      "loaded_address": "0x2a9b9",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "board_move_field_450_",
+      "object": "bmfields.obj",
+      "object_sha256": "f4d0a10ed004a81e00bcd94ae8629eccb652d09c067d77a8d2f3da998496910b",
+      "sha256": "47dc5ed9b0a1b8b561783a457e189d406f842940d52792af388d268ddff85831",
+      "raw_offset": "0x4ffbe",
+      "loaded_address": "0x2a9be",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "board_moving_45a_",
+      "object": "bmovsect.obj",
+      "object_sha256": "fae51c18c94d0043f49b629e8626f3bc76257ff3f5141a18f2a1bcdbf4c73385",
+      "sha256": "2f1518e239ea561248e4d316424853ff2f73d8ca4a945469c0d4861ad055ef3d",
+      "raw_offset": "0x4ffc8",
+      "loaded_address": "0x2a9c8",
+      "bytes": 35,
+      "le_pointers": 4
+    },
+    {
+      "symbol": "board_move_field_47d_",
+      "object": "bmfields.obj",
+      "object_sha256": "f4d0a10ed004a81e00bcd94ae8629eccb652d09c067d77a8d2f3da998496910b",
+      "sha256": "fd42efd4feea1bc741313efe5d1c80d519ec02d93f73a209d35cd2ec7c437f95",
+      "raw_offset": "0x4ffeb",
+      "loaded_address": "0x2a9eb",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "board_moving_482_",
+      "object": "bmovsect.obj",
+      "object_sha256": "fae51c18c94d0043f49b629e8626f3bc76257ff3f5141a18f2a1bcdbf4c73385",
+      "sha256": "cd2d3d37a11e143717bdf15a9faf0db08f54bd84498c4f60cb9dbd6e3d0bcd20",
+      "raw_offset": "0x4fff0",
+      "loaded_address": "0x2a9f0",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "board_pulse_move_48b_",
+      "object": "benvpuls.obj",
+      "object_sha256": "c006640e164deea5e4b78c43601f47fd4e1e7a3f16591b12d560534b249e5979",
+      "sha256": "ca4a69550a5cbb466ddd0f59478618be573de7f0dd93fa479c2425c861182859",
+      "raw_offset": "0x4fff9",
+      "loaded_address": "0x2a9f9",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "board_move_field_490_",
+      "object": "bmfields.obj",
+      "object_sha256": "f4d0a10ed004a81e00bcd94ae8629eccb652d09c067d77a8d2f3da998496910b",
+      "sha256": "f43c6a1599b90e6026303c1e453d50017fcf53d507af7f12fb9bb5956a167187",
+      "raw_offset": "0x4fffe",
+      "loaded_address": "0x2a9fe",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "board_move_field_498_",
+      "object": "bmfields.obj",
+      "object_sha256": "f4d0a10ed004a81e00bcd94ae8629eccb652d09c067d77a8d2f3da998496910b",
+      "sha256": "ad56e6a3e1945677084bc5e787ab2e95704e6d5897f6f768964395cc5ecd246a",
+      "raw_offset": "0x50006",
+      "loaded_address": "0x2aa06",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "board_moving_49d_",
+      "object": "bmovsect.obj",
+      "object_sha256": "fae51c18c94d0043f49b629e8626f3bc76257ff3f5141a18f2a1bcdbf4c73385",
+      "sha256": "9724b53292026d9253669c4e63ec4cd26f81c746fe6f29c35dd19b937d22fc6a",
+      "raw_offset": "0x5000b",
+      "loaded_address": "0x2aa0b",
+      "bytes": 27,
+      "le_pointers": 2
+    },
+    {
+      "symbol": "board_moving_4b8_",
+      "object": "bmovsect.obj",
+      "object_sha256": "fae51c18c94d0043f49b629e8626f3bc76257ff3f5141a18f2a1bcdbf4c73385",
+      "sha256": "94f2bdd7e02347b66d01230ecd438ceb5473ad525808f2f7c26f3b88356a3b81",
+      "raw_offset": "0x50026",
+      "loaded_address": "0x2aa26",
+      "bytes": 14,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "board_moving_4c6_",
+      "object": "bmovsect.obj",
+      "object_sha256": "fae51c18c94d0043f49b629e8626f3bc76257ff3f5141a18f2a1bcdbf4c73385",
+      "sha256": "60a42093865de2333bf89884f41846ee62369e6ef8b5c6caa28ca77cbf186387",
+      "raw_offset": "0x50034",
+      "loaded_address": "0x2aa34",
+      "bytes": 6,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "board_move_field_4ce_",
+      "object": "bmfields.obj",
+      "object_sha256": "f4d0a10ed004a81e00bcd94ae8629eccb652d09c067d77a8d2f3da998496910b",
+      "sha256": "f4bc9ebe96017dcf7c9b6f87e219ec2c6c3853ffd1ad7fc1a25fc5a749086926",
+      "raw_offset": "0x5003c",
+      "loaded_address": "0x2aa3c",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "board_moving_4d2_",
+      "object": "bmovsect.obj",
+      "object_sha256": "fae51c18c94d0043f49b629e8626f3bc76257ff3f5141a18f2a1bcdbf4c73385",
+      "sha256": "4e7d4cba11859d1f5699377028a930536af2b3d78e6941f2c08a016fa781aba6",
+      "raw_offset": "0x50040",
+      "loaded_address": "0x2aa40",
+      "bytes": 6,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "board_moving_4dd_",
+      "object": "bmovsect.obj",
+      "object_sha256": "fae51c18c94d0043f49b629e8626f3bc76257ff3f5141a18f2a1bcdbf4c73385",
+      "sha256": "9ebeabfed9cbf666812ef7e9ba30b8c2dfafa1213d9d40fe7f12eb307ac92d1b",
+      "raw_offset": "0x5004b",
+      "loaded_address": "0x2aa4b",
+      "bytes": 3,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "board_moving_4e0_",
+      "object": "bmovsect.obj",
+      "object_sha256": "fae51c18c94d0043f49b629e8626f3bc76257ff3f5141a18f2a1bcdbf4c73385",
+      "sha256": "b88c101a47cdce6c45c83fdb8c95bcd9d550ebb659d7b985a1089fe6b8a57637",
+      "raw_offset": "0x5004e",
+      "loaded_address": "0x2aa4e",
+      "bytes": 3,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "board_move_field_4e3_",
+      "object": "bmfields.obj",
+      "object_sha256": "f4d0a10ed004a81e00bcd94ae8629eccb652d09c067d77a8d2f3da998496910b",
+      "sha256": "eead175e957f77fe000c19aa8bd91737e44a59fd7f4137b05daacc89907a2cf9",
+      "raw_offset": "0x50051",
+      "loaded_address": "0x2aa51",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "board_moving_4e7_",
+      "object": "bmovsect.obj",
+      "object_sha256": "fae51c18c94d0043f49b629e8626f3bc76257ff3f5141a18f2a1bcdbf4c73385",
+      "sha256": "eca64401b20c88766f84f4c9d030b43fd22013aa21db75eae0da0797ea212d1b",
+      "raw_offset": "0x50055",
+      "loaded_address": "0x2aa55",
+      "bytes": 7,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "board_moving_4f0_",
+      "object": "bmovsect.obj",
+      "object_sha256": "fae51c18c94d0043f49b629e8626f3bc76257ff3f5141a18f2a1bcdbf4c73385",
+      "sha256": "1eef171656fcf230716358f52e3e7f9758b448ff7ff96266a843b92df4d5cea3",
+      "raw_offset": "0x5005e",
+      "loaded_address": "0x2aa5e",
+      "bytes": 8,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "board_moving_4f8_",
+      "object": "bmovsect.obj",
+      "object_sha256": "fae51c18c94d0043f49b629e8626f3bc76257ff3f5141a18f2a1bcdbf4c73385",
+      "sha256": "789756d79220a9319a8a07fd03e1a4ae99c09070ed59c87d70a68974d74b2fe9",
+      "raw_offset": "0x50066",
+      "loaded_address": "0x2aa66",
+      "bytes": 8,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "board_moving_507_",
+      "object": "bmovsect.obj",
+      "object_sha256": "fae51c18c94d0043f49b629e8626f3bc76257ff3f5141a18f2a1bcdbf4c73385",
+      "sha256": "36cd6fc79c5364a94ac14a06a5d0cba39b69f320b33936e8b501bd0278e9e2dc",
+      "raw_offset": "0x50075",
+      "loaded_address": "0x2aa75",
+      "bytes": 7,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "board_moving_514_",
+      "object": "bmovsect.obj",
+      "object_sha256": "fae51c18c94d0043f49b629e8626f3bc76257ff3f5141a18f2a1bcdbf4c73385",
+      "sha256": "4ccb02e44eb0394351bcddd98bc3e27c01441b18ff34e77555ec073d6d67de31",
+      "raw_offset": "0x50082",
+      "loaded_address": "0x2aa82",
+      "bytes": 7,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "board_moving_522_",
+      "object": "bmovsect.obj",
+      "object_sha256": "fae51c18c94d0043f49b629e8626f3bc76257ff3f5141a18f2a1bcdbf4c73385",
+      "sha256": "9818501cce8bfdfe556c77c6825b05afa25b77bf028fad142773365eeca4dadd",
+      "raw_offset": "0x50090",
+      "loaded_address": "0x2aa90",
+      "bytes": 56,
+      "le_pointers": 6
+    },
+    {
+      "symbol": "board_move_field_55a_",
+      "object": "bmfields.obj",
+      "object_sha256": "f4d0a10ed004a81e00bcd94ae8629eccb652d09c067d77a8d2f3da998496910b",
+      "sha256": "52d604390f07489229ded0e77a29d119925b84392efa28066e1ec4da4490e207",
+      "raw_offset": "0x500c8",
+      "loaded_address": "0x2aac8",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "board_moving_55f_",
+      "object": "bmovsect.obj",
+      "object_sha256": "fae51c18c94d0043f49b629e8626f3bc76257ff3f5141a18f2a1bcdbf4c73385",
+      "sha256": "886e2d47a200752e213faa9c0d7f67bb620c0b80c12fe6d38b530c6cb7699d58",
+      "raw_offset": "0x500cd",
+      "loaded_address": "0x2aacd",
+      "bytes": 8,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "board_move_field_567_",
+      "object": "bmfields.obj",
+      "object_sha256": "f4d0a10ed004a81e00bcd94ae8629eccb652d09c067d77a8d2f3da998496910b",
+      "sha256": "f4bc9ebe96017dcf7c9b6f87e219ec2c6c3853ffd1ad7fc1a25fc5a749086926",
+      "raw_offset": "0x500d5",
+      "loaded_address": "0x2aad5",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "board_move_field_56b_",
+      "object": "bmfields.obj",
+      "object_sha256": "f4d0a10ed004a81e00bcd94ae8629eccb652d09c067d77a8d2f3da998496910b",
+      "sha256": "c2fccd736498ea4b86efe348ccc8e8a19e4f9cee962d518c6227bf29238cf0d2",
+      "raw_offset": "0x500d9",
+      "loaded_address": "0x2aad9",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "board_moving_578_",
+      "object": "bmovsect.obj",
+      "object_sha256": "fae51c18c94d0043f49b629e8626f3bc76257ff3f5141a18f2a1bcdbf4c73385",
+      "sha256": "ef25d20c63a9c5081d2041c214cc94de770c1d7e3a1ef1e802cfdefdbbaf7882",
+      "raw_offset": "0x500e6",
+      "loaded_address": "0x2aae6",
+      "bytes": 10,
+      "le_pointers": 1
     },
     {
       "symbol": "dispatch_hit_event_",

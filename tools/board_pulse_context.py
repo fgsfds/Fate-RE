@@ -3,6 +3,7 @@ from hashlib import sha256
 from struct import pack_into
 from capstone import Cs,CS_ARCH_X86,CS_MODE_32,CS_GRP_JUMP,CS_GRP_CALL,CS_GRP_RET,CS_GRP_INT,CS_GRP_IRET,CS_GRP_BRANCH_RELATIVE,CS_OP_IMM
 from verify_c_leaf import parsed_leaf_object
+BOARD_BOUNDS=(0x2a56e,0x2a56e+3579)
 
 def verify_context(blob,model,sections):
     MODEL,SECTIONS,SIZE=model,sections,model['size']
@@ -38,7 +39,7 @@ def verify_context(blob,model,sections):
     if any(lo not in by_address or hi-1 not in by_address or bytes(by_address[hi-1].bytes)!=b'\xc3' or not by_address[hi-1].group(CS_GRP_RET) for lo,hi in ranges):
         raise ValueError('Pulse public boundary or decoded return differs')
     bounds=MODEL.get('placement_bounds',[0x2a66a,0x2a708])
-    if not 0x2a66a<=bounds[0]<bounds[1]<=0x2a8cb:
+    if not BOARD_BOUNDS[0]<=bounds[0]<bounds[1]<=BOARD_BOUNDS[1]:
         raise ValueError('Pulse placement bounds differ')
     reuse_rows=MODEL.get('source_reuse',[])
     reuse={frozenset(row) for row in reuse_rows}

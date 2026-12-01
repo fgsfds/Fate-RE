@@ -20,13 +20,27 @@
     ["board_pulse_103_", 7, 61, 173681],
     ["board_pulse_175_", 128, 159, 173795],
     ["board_pulse_pan_26a_", 15, 19, 174040],
-    ["board_pulse_pan_2b1_", 140, 145, 174111]
-
+    ["board_pulse_pan_2b1_", 140, 145, 174111],
+    ["board_pulse_move_371_", 15, 19, 174303],
+    ["board_pulse_move_3c1_", 106, 111, 174383],
+    ["board_pulse_move_3ef_", 106, 111, 174429],
+    ["board_pulse_move_41d_", 106, 111, 174475],
+    ["board_pulse_move_48b_", 140, 145, 174585]
   ],
   "branches": [
     [37, 54],
     [147, 128]
   ],
-  "placement_bounds": [173674, 174132],
-  "source_reuse": [["board_pulse_103_", "board_pulse_pan_26a_"], ["board_pulse_175_", "board_pulse_pan_2b1_"]]
+  "placement_bounds": [173674, 174838],
+  "source_reuse": [
+    ["board_pulse_103_", "board_pulse_pan_26a_"],
+    ["board_pulse_103_", "board_pulse_move_371_"],
+    ["board_pulse_175_", "board_pulse_pan_2b1_"],
+    ["board_pulse_175_", "board_pulse_move_48b_"],
+    ["board_pulse_pan_26a_", "board_pulse_move_371_"],
+    ["board_pulse_pan_2b1_", "board_pulse_move_48b_"],
+    ["board_pulse_move_3c1_", "board_pulse_move_3ef_"],
+    ["board_pulse_move_3c1_", "board_pulse_move_41d_"],
+    ["board_pulse_move_3ef_", "board_pulse_move_41d_"]
+  ]
 }

@@ -41,7 +41,7 @@ class BoardPulseSections(unittest.TestCase):
                 self.assertEqual(len(code),end-begin)
                 for site,name,_ in model['fixups']:
                     if begin<=site<end:self.assertEqual(refs[site-begin],pulse.DATA[name])
-        self.assertEqual((total,fields),(96,4))
+        self.assertEqual((total,fields),(120,4))
         self.assertGreater(len({address-a for _,a,_,address in pulse.SECTIONS}),1)
 
     def test_excluded_setup_and_private_return_are_frozen(self):

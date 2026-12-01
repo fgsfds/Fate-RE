@@ -836,3 +836,5 @@ fate/board_environment_planes bplanes
 fate/board_pulse_primitives bpprims
 fate/board_environment_teleport bteleprt
 fate/board_environment_panning bpanctx
+fate/board_environment_moving bmovsect
+fate/board_environment_fields bmfields

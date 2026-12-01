@@ -6959,6 +6959,12 @@ def verify_compiler_groups(exe, directory, names=None):
     if selected('benvpuls'):
         from bind_board_pulse_sections import verify_context
         verify_context((directory/'benvpuls.obj').read_bytes())
+    if selected('bmovsect'):
+        from bind_board_moving_sections import verify_context
+        verify_context((directory/'bmovsect.obj').read_bytes())
+    if selected('bmfields'):
+        from bind_board_moving_fields import verify_context
+        verify_context((directory/'bmfields.obj').read_bytes())
     if selected('bpanctx'):
         from bind_board_panning_sections import verify_context
         verify_context((directory/'bpanctx.obj').read_bytes())
@@ -7500,6 +7506,8 @@ OBJECT_NAMES.update(dict.fromkeys(('board_teleport_1a5_','board_teleport_1c4_'),
 OBJECT_NAMES.update(dict.fromkeys(('board_pan_25b_', 'board_pan_25f_', 'board_pan_26e_', 'board_pan_294_', 'board_pan_2b6_', 'board_pan_2c6_', 'board_pan_2d8_', 'board_pan_2dd_', 'board_pan_2de_', 'board_pan_2ef_', 'board_pan_321_', 'board_pan_332_', 'board_pan_33c_'),'bpanctx'))
 
 OBJECT_NAMES.update({'board_pulse_pan_26a_': 'benvpuls', 'board_pulse_pan_2b1_': 'benvpuls', 'board_planes_pan_275_': 'bplanes', 'board_planes_pan_27d_': 'bplanes', 'board_primitive_pan_285_': 'bpprims', 'board_primitive_pan_289_': 'bpprims', 'board_primitive_pan_28b_': 'bpprims', 'board_primitive_pan_290_': 'bpprims'})
+
+OBJECT_NAMES.update({'board_move_field_38c_': 'bmfields', 'board_move_field_390_': 'bmfields', 'board_move_field_392_': 'bmfields', 'board_move_field_44b_': 'bmfields', 'board_move_field_397_': 'bmfields', 'board_move_field_450_': 'bmfields', 'board_move_field_47d_': 'bmfields', 'board_move_field_490_': 'bmfields', 'board_move_field_498_': 'bmfields', 'board_move_field_4ce_': 'bmfields', 'board_move_field_567_': 'bmfields', 'board_move_field_4e3_': 'bmfields', 'board_move_field_55a_': 'bmfields', 'board_move_field_56b_': 'bmfields', 'board_pulse_move_371_': 'benvpuls', 'board_pulse_move_3c1_': 'benvpuls', 'board_pulse_move_3ef_': 'benvpuls', 'board_pulse_move_41d_': 'benvpuls', 'board_pulse_move_48b_': 'benvpuls', 'board_moving_35d_': 'bmovsect', 'board_moving_364_': 'bmovsect', 'board_moving_367_': 'bmovsect', 'board_moving_36e_': 'bmovsect', 'board_moving_375_': 'bmovsect', 'board_moving_37c_': 'bmovsect', 'board_moving_384_': 'bmovsect', 'board_moving_39b_': 'bmovsect', 'board_moving_3b2_': 'bmovsect', 'board_moving_3b6_': 'bmovsect', 'board_moving_3c6_': 'bmovsect', 'board_moving_3f4_': 'bmovsect', 'board_moving_407_': 'bmovsect', 'board_moving_410_': 'bmovsect', 'board_moving_422_': 'bmovsect', 'board_moving_43c_': 'bmovsect', 'board_moving_440_': 'bmovsect', 'board_moving_45a_': 'bmovsect', 'board_moving_482_': 'bmovsect', 'board_moving_49d_': 'bmovsect', 'board_moving_4b8_': 'bmovsect', 'board_moving_4c6_': 'bmovsect', 'board_moving_4d2_': 'bmovsect', 'board_moving_4dd_': 'bmovsect', 'board_moving_4e0_': 'bmovsect', 'board_moving_4e7_': 'bmovsect', 'board_moving_4f0_': 'bmovsect', 'board_moving_4f8_': 'bmovsect', 'board_moving_507_': 'bmovsect', 'board_moving_514_': 'bmovsect', 'board_moving_522_': 'bmovsect', 'board_moving_55f_': 'bmovsect', 'board_moving_578_': 'bmovsect'})
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

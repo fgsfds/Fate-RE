@@ -111,7 +111,7 @@ class BoardPulseSetup(unittest.TestCase):
 
     def test_expanded_placement_bounds_stay_inside_board_owner(self):
         blob,model=fixture(planes)
-        with patch.dict(planes.MODEL,dict(model,placement_bounds=[0x2a66a,0x2a8cc])),self.assertRaises(ValueError):
+        with patch.dict(planes.MODEL,dict(model,placement_bounds=[0x2a66a,0x2b36a])),self.assertRaises(ValueError):
             planes.verify_context(blob)
 
     def test_third_identical_source_placement_requires_named_reuse(self):
