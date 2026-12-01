@@ -360,3 +360,4 @@ check_pcm_byte_sections {exe} {build}/pcminput.obj {build}/pcmbfld.obj | pcminpu
 check_board_environment_trigger {exe} {build}/benvmdl.obj {build}/asm/board_environment_update.bin | benvmdl
 check_board_pulse {exe} {build}/benvpuls.obj --planes {build}/bplanes.obj --primitives {build}/bpprims.obj | benvpuls bplanes bpprims
 check_board_pulse_setup {exe} {build}/bplanes.obj {build}/bpprims.obj | bplanes bpprims
+check_board_teleport {exe} {build}/bteleprt.obj | bteleprt

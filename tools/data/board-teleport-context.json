@@ -1,0 +1,190 @@
+{
+  "public": "update_board_teleport_",
+  "base": 173832,
+  "size": 201,
+  "sha256": "47ae8e2988934957f168d924abae0fd1e9f1e5ff204e95e83f163f518b2228a3",
+  "externals": [
+    null,
+    "_board_teleport_first_player",
+    "_board_teleport_player_sector",
+    "_board_teleport_sectors",
+    "_board_teleport_previous_player_sector",
+    "_board_teleport_board_state_62f2c",
+    "sub_2e9ec_",
+    "_board_teleport_sprite",
+    "_board_teleport_player_x",
+    "_board_teleport_player_y",
+    "_board_teleport_player_z",
+    "_board_teleport_player_angle",
+    "_board_teleport_next_player"
+  ],
+  "flat_groups": [
+    2
+  ],
+  "data": {
+    "_board_teleport_first_player": 1639050,
+    "_board_teleport_next_player": 1637752,
+    "_board_teleport_player_sector": 371964,
+    "_board_teleport_previous_player_sector": 371932,
+    "_board_teleport_board_state_62f2c": 405292,
+    "_board_teleport_player_angle": 405644,
+    "_board_teleport_player_x": 372124,
+    "_board_teleport_player_y": 372060,
+    "_board_teleport_player_z": 371996,
+    "_board_teleport_sectors": 2605984,
+    "_board_teleport_sprite": 2113696
+  },
+  "functions": {
+    "sub_2e9ec_": 190956
+  },
+  "fixups": [
+    [
+      5,
+      "_board_teleport_first_player",
+      false,
+      0
+    ],
+    [
+      23,
+      "_board_teleport_player_sector",
+      false,
+      0
+    ],
+    [
+      38,
+      "_board_teleport_sectors",
+      false,
+      34
+    ],
+    [
+      48,
+      "_board_teleport_player_sector",
+      false,
+      0
+    ],
+    [
+      55,
+      "_board_teleport_previous_player_sector",
+      false,
+      0
+    ],
+    [
+      64,
+      "_board_teleport_board_state_62f2c",
+      false,
+      0
+    ],
+    [
+      69,
+      "sub_2e9ec_",
+      true,
+      0
+    ],
+    [
+      76,
+      "_board_teleport_board_state_62f2c",
+      false,
+      0
+    ],
+    [
+      87,
+      "_board_teleport_sprite",
+      false,
+      0
+    ],
+    [
+      94,
+      "_board_teleport_player_x",
+      false,
+      0
+    ],
+    [
+      100,
+      "_board_teleport_sprite",
+      false,
+      4
+    ],
+    [
+      107,
+      "_board_teleport_player_y",
+      false,
+      0
+    ],
+    [
+      113,
+      "_board_teleport_sprite",
+      false,
+      8
+    ],
+    [
+      120,
+      "_board_teleport_player_z",
+      false,
+      0
+    ],
+    [
+      127,
+      "_board_teleport_sprite",
+      false,
+      28
+    ],
+    [
+      140,
+      "_board_teleport_player_angle",
+      false,
+      0
+    ],
+    [
+      147,
+      "_board_teleport_sprite",
+      false,
+      24
+    ],
+    [
+      153,
+      "_board_teleport_sprite",
+      false,
+      8
+    ],
+    [
+      160,
+      "_board_teleport_player_sector",
+      false,
+      0
+    ],
+    [
+      175,
+      "_board_teleport_next_player",
+      false,
+      0
+    ]
+  ],
+  "placement_bounds": [
+    173832,
+    174025
+  ],
+  "sections": [
+    [
+      "board_teleport_1a5_",
+      14,
+      34,
+      173843
+    ],
+    [
+      "board_teleport_1c4_",
+      43,
+      169,
+      173874
+    ]
+  ],
+  "branches": [
+    [
+      43,
+      164
+    ],
+    [
+      59,
+      164
+    ]
+  ]
+}

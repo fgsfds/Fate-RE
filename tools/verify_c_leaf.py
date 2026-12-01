@@ -32073,3 +32073,6 @@ LEAF_CODE_SLICES.update({'board_primitive_139_': ('pulse_sector_group_', 0, 5, 6
 
 LEAVES.update({'board_pulse_fc_': (326762,2),'board_planes_158_': (326854,8)})
 LEAF_CODE_SLICES.update({'board_pulse_fc_': ('update_board_pulse_',0,2,166),'board_planes_158_': ('update_board_pulse_walls_',39,47,99)})
+
+LEAVES.update({'board_teleport_1a5_': (326931,20),'board_teleport_1c4_': (326962,126)})
+LEAF_CODE_SLICES.update({'board_teleport_1a5_': ('update_board_teleport_',14,34,201),'board_teleport_1c4_': ('update_board_teleport_',43,169,201)})
