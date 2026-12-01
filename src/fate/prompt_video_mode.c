@@ -51,7 +51,7 @@ void prompt_video_mode(short mode, short bright);
 void prompt_video_mode(short mode, short bright)
 {
     union DefaultResolution default_resolution;
-    short default_width, default_height;
+    short default_height, default_width;
     const struct ResolutionIndices *resolutions;
     const short *widths, *heights;
     short index, first, end, row;

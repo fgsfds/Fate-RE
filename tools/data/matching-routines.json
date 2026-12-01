@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 7158,
-  "unique_code_bytes": 268874,
-  "le_pointers": 14738,
+  "routines": 7162,
+  "unique_code_bytes": 268912,
+  "le_pointers": 14740,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -12132,32 +12132,12 @@
     {
       "symbol": "video_prompt_36d0a_",
       "object": "vidprmpt.obj",
-      "object_sha256": "c92299253f118f6321e182198c33fbb18704638445ee581f066d2f2eea8f6b3f",
-      "sha256": "d45a253fa729a56f78404093a2037fb1a94efc22cec221390df15d76e2e7ff9a",
+      "object_sha256": "bca17b3bb4bef662e3087bda554af2afa40f8ae010133f93d43099fa7a9f9597",
+      "sha256": "9e437bc2a1d3957ccee584b46d59e6fde88465e5a0b97cd9aedc3d2e69021c74",
       "raw_offset": "0x5c30a",
       "loaded_address": "0x36d0a",
-      "bytes": 26,
-      "le_pointers": 2
-    },
-    {
-      "symbol": "video_prompt_36d28_",
-      "object": "vidprmpt.obj",
-      "object_sha256": "c92299253f118f6321e182198c33fbb18704638445ee581f066d2f2eea8f6b3f",
-      "sha256": "72bb81c0b783733b7702e898ee91ec86ab08d5b48cfa4d1a2d6a5d2c9cd7b1ac",
-      "raw_offset": "0x5c328",
-      "loaded_address": "0x36d28",
-      "bytes": 6,
-      "le_pointers": 1
-    },
-    {
-      "symbol": "video_prompt_36d32_",
-      "object": "vidprmpt.obj",
-      "object_sha256": "c92299253f118f6321e182198c33fbb18704638445ee581f066d2f2eea8f6b3f",
-      "sha256": "9e8bd9ff2cf4c5a7aebf0a447b8050d4fa4595c5f52689d5205a6cddb966cf75",
-      "raw_offset": "0x5c332",
-      "loaded_address": "0x36d32",
-      "bytes": 4,
-      "le_pointers": 0
+      "bytes": 44,
+      "le_pointers": 3
     },
     {
       "symbol": "video_prompt_36d38_",
@@ -12167,6 +12147,46 @@
       "raw_offset": "0x5c338",
       "loaded_address": "0x36d38",
       "bytes": 13,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "video_prompt_36d75_",
+      "object": "vidprmpt.obj",
+      "object_sha256": "bca17b3bb4bef662e3087bda554af2afa40f8ae010133f93d43099fa7a9f9597",
+      "sha256": "fafa2e7548f51aa70fe5ba33a510dd82a3f8384c170f952461ae6f54a54f01db",
+      "raw_offset": "0x5c375",
+      "loaded_address": "0x36d75",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "video_prompt_36d7e_",
+      "object": "vidprmpt.obj",
+      "object_sha256": "bca17b3bb4bef662e3087bda554af2afa40f8ae010133f93d43099fa7a9f9597",
+      "sha256": "b6acbd57645ad83aba42690106c41daa23393cfb7e4e5304c373b1c84c8eb9cb",
+      "raw_offset": "0x5c37e",
+      "loaded_address": "0x36d7e",
+      "bytes": 7,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "video_prompt_36d91_",
+      "object": "vidprmpt.obj",
+      "object_sha256": "bca17b3bb4bef662e3087bda554af2afa40f8ae010133f93d43099fa7a9f9597",
+      "sha256": "ab732481b57cd176b3cb6bf46cec480c6647a1beb443feda53c34316fd46b616",
+      "raw_offset": "0x5c391",
+      "loaded_address": "0x36d91",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "video_prompt_36d9a_",
+      "object": "vidprmpt.obj",
+      "object_sha256": "bca17b3bb4bef662e3087bda554af2afa40f8ae010133f93d43099fa7a9f9597",
+      "sha256": "57fabb251de4b4654fbf701ad3672e2e81eaa19f8c2f6b323fdf0f92a950993d",
+      "raw_offset": "0x5c39a",
+      "loaded_address": "0x36d9a",
+      "bytes": 7,
       "le_pointers": 1
     },
     {
@@ -12187,6 +12207,16 @@
       "raw_offset": "0x5c3bc",
       "loaded_address": "0x36dbc",
       "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "video_prompt_36dc0_",
+      "object": "vidprmpt.obj",
+      "object_sha256": "bca17b3bb4bef662e3087bda554af2afa40f8ae010133f93d43099fa7a9f9597",
+      "sha256": "59b8e36a81756bc497823c9a19b06635a73e0063f0cbcc4b58f4461744d6ca2b",
+      "raw_offset": "0x5c3c0",
+      "loaded_address": "0x36dc0",
+      "bytes": 3,
       "le_pointers": 0
     },
     {
@@ -12238,6 +12268,16 @@
       "loaded_address": "0x36ead",
       "bytes": 41,
       "le_pointers": 1
+    },
+    {
+      "symbol": "video_prompt_36ed6_",
+      "object": "vidprmpt.obj",
+      "object_sha256": "bca17b3bb4bef662e3087bda554af2afa40f8ae010133f93d43099fa7a9f9597",
+      "sha256": "59b8e36a81756bc497823c9a19b06635a73e0063f0cbcc4b58f4461744d6ca2b",
+      "raw_offset": "0x5c4d6",
+      "loaded_address": "0x36ed6",
+      "bytes": 3,
+      "le_pointers": 0
     },
     {
       "symbol": "video_prompt_36f05_",

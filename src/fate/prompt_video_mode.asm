@@ -42,6 +42,9 @@ prompt_video_mode.branch_36f3c equ 0x36f3c
 prompt_video_mode.branch_36f42 equ 0x36f42
 prompt_video_mode.branch_36f43 equ 0x36f43
 
+prompt_video_mode.branch_36dc0 equ 0x36dc0
+prompt_video_mode.branch_36ed6 equ 0x36ed6
+
 section .keep_36cf1 align=1 vstart=0x36cf1
     nop
 
@@ -56,13 +59,7 @@ prompt_video_mode_dispatch:
 section .owner_36d0a align=1 vstart=0x36d0a follows=.keep_36cf1
 prompt_video_mode:
 
-section .keep_36d24 align=1 vstart=0x36d24 follows=.owner_36d0a
-    mov [esp + 0x10], eax
-
-section .keep_36d2e align=1 vstart=0x36d2e follows=.keep_36d24
-    mov [esp + 0xc], eax
-
-section .keep_36d36 align=1 vstart=0x36d36 follows=.keep_36d2e
+section .keep_36d36 align=1 vstart=0x36d36 follows=.owner_36d0a
     ja short .branch_36da1
 
 section .keep_36d45 align=1 vstart=0x36d45 follows=.keep_36d36
@@ -78,22 +75,24 @@ section .keep_36d45 align=1 vstart=0x36d45 follows=.keep_36d36
     mov ebp, frame_state_12d68
     mov edx, frame_state_12d60
     mov esi, frame_state_12d64
-    mov ebx, 0x2
+
+section .keep_36d7a align=1 vstart=0x36d7a follows=.keep_36d45
     mov [esp + 0x4], edx
-    mov [frame_state_173d56], bx
+
+section .keep_36d85 align=1 vstart=0x36d85 follows=.keep_36d7a
     jmp short .branch_36da1
 .dispatch_case_36d87:
     mov ebp, esp
     lea eax, [esp + 0x10]
     lea esi, [esp + 0xc]
-    mov edx, 0x1
-    mov [esp + 0x4], eax
-    mov [frame_state_173d56], dx
 
-section .keep_36dbe align=1 vstart=0x36dbe follows=.keep_36d45
+section .keep_36d96 align=1 vstart=0x36d96 follows=.keep_36d85
+    mov [esp + 0x4], eax
+
+section .keep_36dbe align=1 vstart=0x36dbe follows=.keep_36d96
     jmp short .branch_36e06
-.branch_36dc0:
-    movsx eax, dx
+
+section .keep_36dc3 align=1 vstart=0x36dc3 follows=.keep_36dbe
     mov bx, [ebp + eax*4 + 0x0]
     mov [esp + 0x8], ebx
     mov bx, [ebp + eax*4 + 0x2]
@@ -110,7 +109,7 @@ section .keep_36dbe align=1 vstart=0x36dbe follows=.keep_36d45
     movsx eax, bx
     cmp eax, [frame_state_12d78]
 
-section .keep_36e0d align=1 vstart=0x36e0d follows=.keep_36dbe
+section .keep_36e0d align=1 vstart=0x36e0d follows=.keep_36dc3
     jl short .branch_36dc0
     mov bx, [frame_state_173d54]
     sub ebx, 0x5
@@ -131,9 +130,7 @@ section .keep_36e87 align=1 vstart=0x36e87 follows=.keep_36e4d
 section .keep_36ea8 align=1 vstart=0x36ea8 follows=.keep_36e87
     jmp near .branch_36f42
 
-section .keep_36ed6 align=1 vstart=0x36ed6 follows=.keep_36ea8
-.branch_36ed6:
-    movsx eax, dx
+section .keep_36ed9 align=1 vstart=0x36ed9 follows=.keep_36ea8
     mov di, [ebp + eax*4 + 0x0]
     mov ax, [ebp + eax*4 + 0x2]
     cwde
@@ -150,7 +147,7 @@ section .keep_36ed6 align=1 vstart=0x36ed6 follows=.keep_36ea8
     add eax, strict dword 0x6
     sub eax, ebx
 
-section .keep_36f4a align=1 vstart=0x36f4a follows=.keep_36ed6
+section .keep_36f4a align=1 vstart=0x36f4a follows=.keep_36ed9
     mov edi, [esp + 0x14]
     sub eax, ebx
     cmp dx, di

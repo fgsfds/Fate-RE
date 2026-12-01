@@ -31775,9 +31775,7 @@ LEAVES.update({
     'menu_local52_38fec_': (386540, 8),
     'menu_local52_39006_': (386566, 4),
     'menu_local52_390a0_': (386720, 8),
-    'video_prompt_36d0a_': (377610, 26),
-    'video_prompt_36d28_': (377640, 6),
-    'video_prompt_36d32_': (377650, 4),
+    'video_prompt_36d0a_': (377610, 44),
     'video_prompt_36d38_': (377656, 13),
     'video_prompt_36da1_': (377761, 27),
     'video_prompt_36dbc_': (377788, 2),
@@ -31828,9 +31826,7 @@ LEAF_CODE_SLICES.update({
     'menu_local52_38fec_': ('menu_local52_', 1388, 1396, 1560),
     'menu_local52_39006_': ('menu_local52_', 1414, 1418, 1560),
     'menu_local52_390a0_': ('menu_local52_', 1021, 1029, 1560),
-    'video_prompt_36d0a_': ('prompt_video_mode_', 0, 26, 627),
-    'video_prompt_36d28_': ('prompt_video_mode_', 30, 36, 627),
-    'video_prompt_36d32_': ('prompt_video_mode_', 40, 44, 627),
+    'video_prompt_36d0a_': ('prompt_video_mode_', 0, 44, 627),
     'video_prompt_36d38_': ('prompt_video_mode_', 50, 63, 627),
     'video_prompt_36da1_': ('prompt_video_mode_', 167, 194, 627),
     'video_prompt_36dbc_': ('prompt_video_mode_', 204, 206, 627),
@@ -31841,6 +31837,23 @@ LEAF_CODE_SLICES.update({
     'video_prompt_36ead_': ('prompt_video_mode_', 431, 472, 627),
     'video_prompt_36f05_': ('prompt_video_mode_', 517, 586, 627),
     'video_prompt_36f59_': ('prompt_video_mode_', 601, 627, 627),
+})
+
+LEAVES.update({
+    'video_prompt_36d75_': (377717, 5),
+    'video_prompt_36d7e_': (377726, 7),
+    'video_prompt_36d91_': (377745, 5),
+    'video_prompt_36d9a_': (377754, 7),
+    'video_prompt_36dc0_': (377792, 3),
+    'video_prompt_36ed6_': (378070, 3),
+})
+LEAF_CODE_SLICES.update({
+    'video_prompt_36d75_': ('prompt_video_mode_', 119, 124, 627),
+    'video_prompt_36d7e_': ('prompt_video_mode_', 128, 135, 627),
+    'video_prompt_36d91_': ('prompt_video_mode_', 143, 148, 627),
+    'video_prompt_36d9a_': ('prompt_video_mode_', 156, 163, 627),
+    'video_prompt_36dc0_': ('prompt_video_mode_', 208, 211, 627),
+    'video_prompt_36ed6_': ('prompt_video_mode_', 472, 475, 627),
 })
 
 

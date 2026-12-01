@@ -7384,8 +7384,6 @@ OBJECT_NAMES.update({
     'menu_local52_39006_': 'mnframe',
     'menu_local52_390a0_': 'mnframe',
     'video_prompt_36d0a_': 'vidprmpt',
-    'video_prompt_36d28_': 'vidprmpt',
-    'video_prompt_36d32_': 'vidprmpt',
     'video_prompt_36d38_': 'vidprmpt',
     'video_prompt_36da1_': 'vidprmpt',
     'video_prompt_36dbc_': 'vidprmpt',
@@ -7396,6 +7394,15 @@ OBJECT_NAMES.update({
     'video_prompt_36ead_': 'vidprmpt',
     'video_prompt_36f05_': 'vidprmpt',
     'video_prompt_36f59_': 'vidprmpt',
+})
+
+OBJECT_NAMES.update({
+    'video_prompt_36d75_': 'vidprmpt',
+    'video_prompt_36d7e_': 'vidprmpt',
+    'video_prompt_36d91_': 'vidprmpt',
+    'video_prompt_36d9a_': 'vidprmpt',
+    'video_prompt_36dc0_': 'vidprmpt',
+    'video_prompt_36ed6_': 'vidprmpt',
 })
 
 

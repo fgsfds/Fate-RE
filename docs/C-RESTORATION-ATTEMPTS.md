@@ -259,9 +259,9 @@ Evidence: `work/input-clamp-abi-nov28/first-mismatch.json`,
 `work/input-clamp-abi-nov28/v3/placement-evidence.json`, and
 `work/input-clamp-abi-nov28/production-evidence.json`.
 
-### Video prompt-mode frame and invalid edge
+### Video prompt-mode singleton registers and invalid edge
 
-Watcom 10.5 `/4r /s /or /bt=dos` emits 627 bytes versus 617. The accepted 350 bytes exclude crossed width/height spill slots, pointer spills and the invalid-mode edge; 267 bytes remain assembly. Keep the original table and invalid branch. Next align the original width/height stack roles before selecting their loads/stores. The private function differs for modes -1 and 6; the production splice passes both. Evidence: `work/video-prompt-ecx-next/placement.json` and `src/fate/prompt_video_mode.c`.
+Watcom 10.5 `/4r /s /or /bt=dos` emits 627 bytes versus 617. Production uses 388 exact bytes and retains 229 assembly bytes. The singleton case computes the correct width/height addresses in EDI/EAX instead of EAX/ESI, with different base spill assignments. The private invalid-mode branch returns early rather than entering the selection clamp. Next recover the original singleton pointer registers and base slots; preserve the original table and invalid edge. Evidence: `work/video-spill-layout-next/HANDOFF.md` and `src/fate/prompt_video_mode.c`.
 
 ### Whole palette search frame
 
@@ -980,3 +980,5 @@ Watcom 10.5 with `/4r /s /or /bt=dos` rejects `__int64`. An unsigned pair adds t
 Watcom 10.5 `/4r /s /or /bt=dos` supplies 1,183 exact bytes; 349 remain assembly. The complete LOCAL52 C model emits 1,560 function bytes versus 1,532 and allocates 56 local bytes instead of 24, with a private Y spill at ESP+0x34. Its 38 new selections preserve the original count, selection and row slots. Keep the prologue, unmatched frame accesses and original dispatch table. Evidence: `work/menu-whole-frame-next/proof.json` and `work/menu-frame-video-build/validation.json`.
 
 The plain-row context has a private dword across strlen; the centered context reloads the row before the font push. Unmatched slider and toggle fragments still need the packed x spill, clip-bound registers and caption/EBP lifetimes. Recover these in the original live frame rather than placing private wrappers or cleanup. The height loop now has 74 of 80 bytes restored; retain its entry jump and final compare/branch. The row-origin helper still requires its exact EAX/EDX/EDI input contract. Complete-function behavioral success does not qualify unmatched frame operations.
+
+For the menu loop, index-only and whole-frame volatility both emit a 1,572-byte body with rows in EBX and Y at ESP+0x34. A no-argument EDI getter emits 1,474 bytes but frees EDI for phase loads, losing Y. Neither qualifies new loop selections. Keep an actual Y value live; next test explicit EDX allocation at the loop test. Evidence: `work/menu-live-loop-next/static-findings.json`.

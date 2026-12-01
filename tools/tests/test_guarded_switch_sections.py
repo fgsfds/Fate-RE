@@ -48,7 +48,7 @@ class GuardedSwitchSections(unittest.TestCase):
         return body,refs,code
 
     def test_positive_sections_bind_calls_and_separate_code_from_data(self):
-        for cfg,total,code_count in ((local,240,0),(video,350,4)):
+        for cfg,total,code_count in ((local,240,0),(video,388,4)):
             blob,digest=fixture(cfg)
             with self.subTest(cfg=cfg.PUBLIC),patch.object(cfg,'CONTEXT_SHA256',digest):
                 count=0;found_code=0

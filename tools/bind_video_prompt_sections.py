@@ -5,22 +5,26 @@ import guarded_switch_sections as guarded
 PUBLIC = 'prompt_video_mode_'
 PREFIX = 24
 SECTIONS = (
-    ('video_prompt_36d0a_', 24, 50, 224522),
-    ('video_prompt_36d28_', 54, 60, 224552),
-    ('video_prompt_36d32_', 64, 68, 224562),
+    ('video_prompt_36d0a_', 24, 68, 224522),
     ('video_prompt_36d38_', 74, 87, 224568),
+    ('video_prompt_36d75_', 143, 148, 224629),
+    ('video_prompt_36d7e_', 152, 159, 224638),
+    ('video_prompt_36d91_', 167, 172, 224657),
+    ('video_prompt_36d9a_', 180, 187, 224666),
     ('video_prompt_36da1_', 191, 218, 224673),
     ('video_prompt_36dbc_', 228, 230, 224700),
+    ('video_prompt_36dc0_', 232, 235, 224704),
     ('video_prompt_36dfc_', 278, 295, 224764),
     ('video_prompt_36e22_', 316, 359, 224802),
     ('video_prompt_36e55_', 367, 417, 224853),
     ('video_prompt_36e8e_', 424, 450, 224910),
     ('video_prompt_36ead_', 455, 496, 224941),
+    ('video_prompt_36ed6_', 496, 499, 224982),
     ('video_prompt_36f05_', 541, 610, 225029),
     ('video_prompt_36f59_', 625, 651, 225113),
 )
 GROUP_SIZE = 651
-CONTEXT_SHA256 = '551eae18af517546061e6f3c16c3d34f212e8fdb269cf6b705d5372e99465b35'
+CONTEXT_SHA256 = '5d890155ce5db1cf88ff5b97dd27abd9924a5b5ebb0ebd1cc217b1941aa28f44'
 EXTERNALS = (None, '_video_mode_default', '_chain_resolution_indices', '_chain_mode_widths', '_chain_mode_heights', '_resolution_count', '_vesa_resolution_indices', '_vesa_mode_heights', '_vesa_mode_widths', '_selected_resolution', '_text_width', '_text_height', 'set_background_color_', 'set_text_color_', '_text_mode', '_video_mode_names', '_video_resolution_header', 'print_video_text_at_', '_video_resolution_blank', '_video_resolution_row', 'get_text_color_', '_video_resolution_footer')
 FLAT_GROUPS = [2]
 DATA = {'_chain_resolution_indices': 77140, '_chain_mode_widths': 77128, '_chain_mode_heights': 77134, '_vesa_resolution_indices': 77160, '_vesa_mode_widths': 77152, '_vesa_mode_heights': 77156, '_resolution_count': 1523030, '_selected_resolution': 1523028, '_text_mode': 77168, '_text_width': 77172, '_text_height': 77176, '_video_mode_names': 77104, '_video_resolution_header': 2531, '_video_resolution_blank': 2539, '_video_resolution_row': 2557, '_video_resolution_footer': 2573}
