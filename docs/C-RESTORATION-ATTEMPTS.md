@@ -259,9 +259,9 @@ Evidence: `work/input-clamp-abi-nov28/first-mismatch.json`,
 `work/input-clamp-abi-nov28/v3/placement-evidence.json`, and
 `work/input-clamp-abi-nov28/production-evidence.json`.
 
-### Video prompt-mode blocker
+### Video prompt-mode frame and invalid edge
 
-Watcom 10.5 `/4r /s /or /bt=dos` emits 627 bytes versus 617. Brightness lands in ESI instead of ECX and the default-width spill moves from `+0x10` to `+0x14`; the invalid-mode edge also misses the original shared join. Next stage brightness in ECX and inspect width/end-slot lifetimes while retaining the original invalid-input edge in assembly. Probe: `work/video-prompt-next/prompt_video_mode.c`; comparison: `work/video-prompt-next/vidmode.report.json`.
+Watcom 10.5 `/4r /s /or /bt=dos` emits 627 bytes versus 617. The accepted 350 bytes exclude crossed width/height spill slots, pointer spills and the invalid-mode edge; 267 bytes remain assembly. Keep the original table and invalid branch. Next align the original width/height stack roles before selecting their loads/stores. The private function differs for modes -1 and 6; the production splice passes both. Evidence: `work/video-prompt-ecx-next/placement.json` and `src/fate/prompt_video_mode.c`.
 
 ### Whole palette search frame
 
@@ -977,44 +977,6 @@ Watcom 10.5 with `/4r /s /or /bt=dos` rejects `__int64`. An unsigned pair adds t
 
 ### Menu entries: original local frame and helper edges
 
-Watcom 10.5 `/4r /s /or /bt=dos` produces a 1,350-byte whole C routine
-versus 1,532 original bytes. At `0x38ac5` it reserves 12 local bytes instead
-of 24; at `0x38b2f` it loads the row pointer from ESP+0x24 instead of +0x30.
-Keep both operations in assembly. The six-word struct trial reserves 36 bytes,
-adds spills and moves the row array to EBP; do not repeat it.
+Watcom 10.5 `/4r /s /or /bt=dos` supplies 1,183 exact bytes; 349 remain assembly. The complete LOCAL52 C model emits 1,560 function bytes versus 1,532 and allocates 56 local bytes instead of 24, with a private Y spill at ESP+0x34. Its 38 new selections preserve the original count, selection and row slots. Keep the prologue, unmatched frame accesses and original dispatch table. Evidence: `work/menu-whole-frame-next/proof.json` and `work/menu-frame-video-build/validation.json`.
 
-Preserve the heading/title, row-origin and row-rendering selections: 934 accepted
-bytes. The row-origin helper retains 14 original branch/move bytes; forcing
-its return through EAX loses existing shared arithmetic coverage.
-
-The plain-row compiler context (`menu_plain_row.c`) reserves a private dword
-for the slot across strlen and jumps to `0x390a0` without releasing it.
-Its selected bytes avoid that private frame. Centered text retains the
-four-byte row reload at `0x38dd7`: the private context reads ESP+0x30
-before pushing the font, while the original reads ESP+0x34 afterward.
-Keep that instruction until its encoding and live frame both qualify.
-Evidence: `work/menu-center-next/centeax.proof.json`,
-`work/menu-row-text-build/validation.json`.
-
-The slider case has 203 of 262 bytes restored. Its remaining 59 bytes include
-frame reloads, the packed x spill, indexed height lookup and clip-bound
-register allocation. The private full context still saves EBP and reserves
-four bytes; its frame and exit remain unlinked.
-
-The toggle case has 133 of 167 bytes restored; its entire post-selection
-path is compiler-backed. The remaining 34 left-path bytes include frame
-accesses and ON/OFF pointer allocation to EBP. Use the live caption/y
-registers and correct 48-byte formal; writable EBP auxiliaries remain
-unsupported.
-
-The height loop has 65 of 80 bytes restored. Watcom keeps the accumulator
-in EBX in its private context and count in EDX, unlike the owner. The 15
-remaining bytes are the entry jump, two accumulations and final compare/
-loop branch. Next isolate ESI-input/output accumulation helpers before
-changing the proven branch and volatile-access order.
-Evidence: `work/menu-height-prepass-next/variant2/proof.json` and
-`work/menu-height-build/validation.json`.
-
-The shared row-origin entry at `0x38c74` requires EAX=2h or 3h,
-EDX=200 and EDI=h>>2; the retained move at `0x38c7a` commits the result.
-Full-routine behavioral success does not qualify unmatched frame operations.
+The plain-row context has a private dword across strlen; the centered context reloads the row before the font push. Unmatched slider and toggle fragments still need the packed x spill, clip-bound registers and caption/EBP lifetimes. Recover these in the original live frame rather than placing private wrappers or cleanup. The height loop now has 74 of 80 bytes restored; retain its entry jump and final compare/branch. The row-origin helper still requires its exact EAX/EDX/EDI input contract. Complete-function behavioral success does not qualify unmatched frame operations.

@@ -1,6 +1,5 @@
 ; Prompt video mode.
 BITS 32
-ORG 0x36cf1
 
 frame_state_9e3 equ 0x9e3
 frame_state_9eb equ 0x9eb
@@ -26,6 +25,24 @@ set_text_color equ 0x6f25d
 frame_state_173d54 equ 0x173d54
 frame_state_173d56 equ 0x173d56
 
+prompt_video_mode.branch_36da1 equ 0x36da1
+prompt_video_mode.branch_36dbc equ 0x36dbc
+prompt_video_mode.branch_36e05 equ 0x36e05
+prompt_video_mode.branch_36e06 equ 0x36e06
+prompt_video_mode.branch_36e37 equ 0x36e37
+prompt_video_mode.branch_36e3c equ 0x36e3c
+prompt_video_mode.branch_36e7c equ 0x36e7c
+prompt_video_mode.branch_36e81 equ 0x36e81
+prompt_video_mode.branch_36e8e equ 0x36e8e
+prompt_video_mode.branch_36ead equ 0x36ead
+prompt_video_mode.branch_36ec2 equ 0x36ec2
+prompt_video_mode.branch_36ec7 equ 0x36ec7
+prompt_video_mode.branch_36f37 equ 0x36f37
+prompt_video_mode.branch_36f3c equ 0x36f3c
+prompt_video_mode.branch_36f42 equ 0x36f42
+prompt_video_mode.branch_36f43 equ 0x36f43
+
+section .keep_36cf1 align=1 vstart=0x36cf1
     nop
 
 prompt_video_mode_dispatch:
@@ -36,26 +53,19 @@ prompt_video_mode_dispatch:
     dd prompt_video_mode.dispatch_case_36d87 - 0x10000
     dd prompt_video_mode.dispatch_case_36d87 - 0x10000
 
+section .owner_36d0a align=1 vstart=0x36d0a follows=.keep_36cf1
 prompt_video_mode:
-    push ebx
-    push ecx
-    push esi
-    push edi
-    push ebp
-    sub esp, 0x18
-    mov ebx, eax
-    mov ecx, edx
-    mov eax, [video_default_mode_offset]
-    mov [esp], eax
-    mov ax, [video_default_width_offset]
+
+section .keep_36d24 align=1 vstart=0x36d24 follows=.owner_36d0a
     mov [esp + 0x10], eax
-    mov ax, [video_default_height_offset]
+
+section .keep_36d2e align=1 vstart=0x36d2e follows=.keep_36d24
     mov [esp + 0xc], eax
-    cmp bx, 0x5
+
+section .keep_36d36 align=1 vstart=0x36d36 follows=.keep_36d2e
     ja short .branch_36da1
-    xor eax, eax
-    mov ax, bx
-    jmp dword near [cs:eax*4 + prompt_video_mode_dispatch - 0x10000]
+
+section .keep_36d45 align=1 vstart=0x36d45 follows=.keep_36d36
 .dispatch_case_36d45:
     mov ebp, frame_state_12d54
     mov ebx, frame_state_12d48
@@ -80,19 +90,8 @@ prompt_video_mode:
     mov [esp + 0x4], eax
     mov [frame_state_173d56], dx
 
-.branch_36da1:
-    mov ax, [frame_state_173d54]
-    mov dx, [frame_state_173d56]
-    cmp ax, dx
-    jl short .branch_36dbc
-    mov eax, edx
-    dec eax
-    mov [frame_state_173d54], ax
-
-.branch_36dbc:
-    xor edx, edx
+section .keep_36dbe align=1 vstart=0x36dbe follows=.keep_36d45
     jmp short .branch_36e06
-
 .branch_36dc0:
     movsx eax, dx
     mov bx, [ebp + eax*4 + 0x0]
@@ -110,88 +109,29 @@ prompt_video_mode:
     jnz short .branch_36e05
     movsx eax, bx
     cmp eax, [frame_state_12d78]
-    jnz short .branch_36e05
-    mov [frame_state_173d54], dx
 
-.branch_36e05:
-    inc edx
-
-.branch_36e06:
-    cmp dx, [frame_state_173d56]
+section .keep_36e0d align=1 vstart=0x36e0d follows=.keep_36dbe
     jl short .branch_36dc0
     mov bx, [frame_state_173d54]
     sub ebx, 0x5
     test bx, bx
     jnl short .branch_36e20
     xor ebx, ebx
-
 .branch_36e20:
     mov eax, ebx
-    add eax, strict dword 0xb
-    mov [esp + 0x14], eax
-    test cx, cx
-    jz short .branch_36e37
-    mov eax, 0xb
-    jmp short .branch_36e3c
 
-.branch_36e37:
-    mov eax, 0x3
-
-.branch_36e3c:
-    call set_background_color
-    xor eax, eax
-    call set_text_color
-    mov eax, [frame_state_12d70]
+section .keep_36e4d align=1 vstart=0x36e4d follows=.keep_36e0d
     mov edi, [nosplit eax*4 + frame_state_12d30]
     push edi
-    push strict dword frame_state_9e3
-    push strict byte 0x5
-    push strict byte 0x2f
-    call print_video_text_at
-    add esp, 0x10
-    mov eax, 0x1
-    call set_background_color
-    test cx, cx
-    jz short .branch_36e7c
-    mov eax, 0xb
-    jmp short .branch_36e81
 
-.branch_36e7c:
-    mov eax, 0x3
-
-.branch_36e81:
-    cwde
-    call set_text_color
+section .keep_36e87 align=1 vstart=0x36e87 follows=.keep_36e4d
     mov edx, ebx
     jmp near .branch_36f43
 
-.branch_36e8e:
-    cmp dx, [frame_state_173d56]
-    jl short .branch_36ead
-    push strict dword frame_state_9eb
-    cwde
-    push eax
-    push strict byte 0x2f
-    call print_video_text_at
-    add esp, 0xc
+section .keep_36ea8 align=1 vstart=0x36ea8 follows=.keep_36e87
     jmp near .branch_36f42
 
-.branch_36ead:
-    cmp dx, [frame_state_173d54]
-    jnz short .branch_36ed6
-    test cx, cx
-    jz short .branch_36ec2
-    mov eax, 0x7
-    jmp short .branch_36ec7
-
-.branch_36ec2:
-    mov eax, 0x1
-
-.branch_36ec7:
-    call set_background_color
-    mov eax, 0xf
-    call set_text_color
-
+section .keep_36ed6 align=1 vstart=0x36ed6 follows=.keep_36ea8
 .branch_36ed6:
     movsx eax, dx
     mov di, [ebp + eax*4 + 0x0]
@@ -209,50 +149,9 @@ prompt_video_mode:
     mov eax, edx
     add eax, strict dword 0x6
     sub eax, ebx
-    push strict dword frame_state_9fd
-    cwde
-    push eax
-    push strict byte 0x2f
-    call print_video_text_at
-    add esp, 0x14
-    call get_text_color
-    cwde
-    cmp eax, 0xf
-    jnz short .branch_36f42
-    mov eax, 0x1
-    call set_background_color
-    test cx, cx
-    jz short .branch_36f37
-    mov eax, 0xb
-    jmp short .branch_36f3c
 
-.branch_36f37:
-    mov eax, 0x3
-
-.branch_36f3c:
-    cwde
-    call set_text_color
-
-.branch_36f42:
-    inc edx
-
-.branch_36f43:
-    mov eax, edx
-    add eax, strict dword 0x6
+section .keep_36f4a align=1 vstart=0x36f4a follows=.keep_36ed6
     mov edi, [esp + 0x14]
     sub eax, ebx
     cmp dx, di
     jl near .branch_36e8e
-    push strict dword frame_state_a0d
-    cwde
-    push eax
-    push strict byte 0x2f
-    call print_video_text_at
-    add esp, 0xc
-    add esp, 0x18
-    pop ebp
-    pop edi
-    pop esi
-    pop ecx
-    pop ebx
-    ret

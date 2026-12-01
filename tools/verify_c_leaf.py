@@ -3949,10 +3949,15 @@ def bind_leaf_details(blob, symbol, values, *, address=None, functions=None,
     if section_module and symbol in LEAF_CODE_SLICES:
         from importlib import import_module
         module = import_module(section_module)
+        external_code = getattr(module,'EXTERNAL_CODE',{})
         if (any(name in values and values[name] != target for name,target in module.DATA.items())
                 or any(name in (functions or {}) and functions[name] != target
                        for name,target in module.FUNCTIONS.items())
-                or set(module.DATA).intersection(absolute_code or {})):
+                or set(module.DATA).intersection(absolute_code or {})
+                or set(external_code).intersection(values)
+                or set(external_code).intersection(functions or {})
+                or any(name in (absolute_code or {}) and absolute_code[name] != target
+                       for name,target in external_code.items())):
             raise ValueError('Switch sections require fixed bindings; use the full-group fixture')
         return module.bind_section(blob,symbol,address=address,code_bindings=code_bindings)
     found = [(seg, off) for seg, off, name in publics if name == public_name]
@@ -31708,6 +31713,134 @@ LEAF_CONTEXT_FIXUPS.update({
 })
 LEAF_CONTEXT_RECORDS.update({
     'menu_toggle_right_context_': {'flat_groups': [2], 'fixups': [[1, 26, 4, 9, True, [1, 2], [2, 1], 0, 'strlen_'], [1, 33, 4, 9, False, [1, 2], [2, 2], 0, '_small_text_character_widths'], [1, 69, 4, 9, False, [1, 2], [2, 2], 0, '_small_text_character_widths'], [1, 85, 4, 9, True, [1, 2], [2, 3], 0, 'draw_menu_text_'], [1, 94, 4, 9, True, [1, 2], [2, 4], 0, 'menu_toggle_right_continue_']]},
+})
+
+LEAVES.update({
+    'menu_height_add_38c06_': (385542, 2),
+    'menu_height_add_38c0e_': (385550, 7),
+})
+LEAF_CODE_SLICES.update({
+    'menu_height_add_38c06_': ('add_menu_height_', 0, 2, 3),
+    'menu_height_add_38c0e_': ('add_menu_font_height_', 0, 7, 8),
+})
+LEAF_CONTEXT_SHA256.update({
+    'add_menu_height_': '572cbdfb4ed38e3199bce60a6c452d38619e619b58af0ed0faaf5fb9d156d588',
+    'add_menu_font_height_': 'dfac1f53bdb329727add744e17b16ef86ae8fd92cb9641930323d7b55fd403de',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'add_menu_height_': {},
+    'add_menu_font_height_': {3: ('_menu_row_height', False, 0)},
+})
+LEAF_CONTEXT_RECORDS.update({
+    'add_menu_height_': {'flat_groups': [2], 'fixups': [[6, 3, 4, 9, False, [1, 2], [2, 1], 0, '_menu_row_height']]},
+    'add_menu_font_height_': {'flat_groups': [2], 'fixups': [[6, 3, 4, 9, False, [1, 2], [2, 1], 0, '_menu_row_height']]},
+})
+
+LEAVES.update({
+    'menu_local52_38b2f_': (385327, 4),
+    'menu_local52_38c25_': (385573, 11),
+    'menu_local52_38c32_': (385586, 2),
+    'menu_local52_38c7a_': (385658, 2),
+    'menu_local52_38caf_': (385711, 4),
+    'menu_local52_38cbb_': (385723, 8),
+    'menu_local52_38d04_': (385796, 8),
+    'menu_local52_38d0e_': (385806, 7),
+    'menu_local52_38d17_': (385815, 22),
+    'menu_local52_38d2d_': (385837, 7),
+    'menu_local52_38d37_': (385847, 2),
+    'menu_local52_38d39_': (385849, 18),
+    'menu_local52_38d4b_': (385867, 13),
+    'menu_local52_38d5a_': (385882, 4),
+    'menu_local52_38d76_': (385910, 8),
+    'menu_local52_38d89_': (385929, 4),
+    'menu_local52_38de8_': (386024, 4),
+    'menu_local52_38e1f_': (386079, 11),
+    'menu_local52_38e2e_': (386094, 3),
+    'menu_local52_38e4a_': (386122, 2),
+    'menu_local52_38e52_': (386130, 6),
+    'menu_local52_38e5e_': (386142, 4),
+    'menu_local52_38e64_': (386148, 1),
+    'menu_local52_38e67_': (386151, 7),
+    'menu_local52_38e6e_': (386158, 4),
+    'menu_local52_38e82_': (386178, 3),
+    'menu_local52_38e89_': (386185, 6),
+    'menu_local52_38e93_': (386195, 4),
+    'menu_local52_38e99_': (386201, 1),
+    'menu_local52_38e9c_': (386204, 11),
+    'menu_local52_38ed4_': (386260, 4),
+    'menu_local52_38eee_': (386286, 4),
+    'menu_local52_38f0f_': (386319, 14),
+    'menu_local52_38f90_': (386448, 3),
+    'menu_local52_38fa0_': (386464, 4),
+    'menu_local52_38fec_': (386540, 8),
+    'menu_local52_39006_': (386566, 4),
+    'menu_local52_390a0_': (386720, 8),
+    'video_prompt_36d0a_': (377610, 26),
+    'video_prompt_36d28_': (377640, 6),
+    'video_prompt_36d32_': (377650, 4),
+    'video_prompt_36d38_': (377656, 13),
+    'video_prompt_36da1_': (377761, 27),
+    'video_prompt_36dbc_': (377788, 2),
+    'video_prompt_36dfc_': (377852, 17),
+    'video_prompt_36e22_': (377890, 43),
+    'video_prompt_36e55_': (377941, 50),
+    'video_prompt_36e8e_': (377998, 26),
+    'video_prompt_36ead_': (378029, 41),
+    'video_prompt_36f05_': (378117, 69),
+    'video_prompt_36f59_': (378201, 26),
+})
+LEAF_CODE_SLICES.update({
+    'menu_local52_38b2f_': ('menu_local52_', 131, 135, 1560),
+    'menu_local52_38c25_': ('menu_local52_', 376, 387, 1560),
+    'menu_local52_38c32_': ('menu_local52_', 389, 391, 1560),
+    'menu_local52_38c7a_': ('menu_local52_', 464, 466, 1560),
+    'menu_local52_38caf_': ('menu_local52_', 528, 532, 1560),
+    'menu_local52_38cbb_': ('menu_local52_', 540, 548, 1560),
+    'menu_local52_38d04_': ('menu_local52_', 599, 607, 1560),
+    'menu_local52_38d0e_': ('menu_local52_', 609, 616, 1560),
+    'menu_local52_38d17_': ('menu_local52_', 618, 640, 1560),
+    'menu_local52_38d2d_': ('menu_local52_', 644, 651, 1560),
+    'menu_local52_38d37_': ('menu_local52_', 651, 653, 1560),
+    'menu_local52_38d39_': ('menu_local52_', 656, 674, 1560),
+    'menu_local52_38d4b_': ('menu_local52_', 674, 687, 1560),
+    'menu_local52_38d5a_': ('menu_local52_', 687, 691, 1560),
+    'menu_local52_38d76_': ('menu_local52_', 716, 724, 1560),
+    'menu_local52_38d89_': ('menu_local52_', 729, 733, 1560),
+    'menu_local52_38de8_': ('menu_local52_', 820, 824, 1560),
+    'menu_local52_38e1f_': ('menu_local52_', 875, 886, 1560),
+    'menu_local52_38e2e_': ('menu_local52_', 890, 893, 1560),
+    'menu_local52_38e4a_': ('menu_local52_', 918, 920, 1560),
+    'menu_local52_38e52_': ('menu_local52_', 928, 934, 1560),
+    'menu_local52_38e5e_': ('menu_local52_', 938, 942, 1560),
+    'menu_local52_38e64_': ('menu_local52_', 944, 945, 1560),
+    'menu_local52_38e67_': ('menu_local52_', 1544, 1551, 1560),
+    'menu_local52_38e6e_': ('menu_local52_', 1551, 1555, 1560),
+    'menu_local52_38e82_': ('menu_local52_', 961, 964, 1560),
+    'menu_local52_38e89_': ('menu_local52_', 968, 974, 1560),
+    'menu_local52_38e93_': ('menu_local52_', 978, 982, 1560),
+    'menu_local52_38e99_': ('menu_local52_', 984, 985, 1560),
+    'menu_local52_38e9c_': ('menu_local52_', 989, 1000, 1560),
+    'menu_local52_38ed4_': ('menu_local52_', 1140, 1144, 1560),
+    'menu_local52_38eee_': ('menu_local52_', 1168, 1172, 1560),
+    'menu_local52_38f0f_': ('menu_local52_', 1207, 1221, 1560),
+    'menu_local52_38f90_': ('menu_local52_', 1337, 1340, 1560),
+    'menu_local52_38fa0_': ('menu_local52_', 1353, 1357, 1560),
+    'menu_local52_38fec_': ('menu_local52_', 1388, 1396, 1560),
+    'menu_local52_39006_': ('menu_local52_', 1414, 1418, 1560),
+    'menu_local52_390a0_': ('menu_local52_', 1021, 1029, 1560),
+    'video_prompt_36d0a_': ('prompt_video_mode_', 0, 26, 627),
+    'video_prompt_36d28_': ('prompt_video_mode_', 30, 36, 627),
+    'video_prompt_36d32_': ('prompt_video_mode_', 40, 44, 627),
+    'video_prompt_36d38_': ('prompt_video_mode_', 50, 63, 627),
+    'video_prompt_36da1_': ('prompt_video_mode_', 167, 194, 627),
+    'video_prompt_36dbc_': ('prompt_video_mode_', 204, 206, 627),
+    'video_prompt_36dfc_': ('prompt_video_mode_', 254, 271, 627),
+    'video_prompt_36e22_': ('prompt_video_mode_', 292, 335, 627),
+    'video_prompt_36e55_': ('prompt_video_mode_', 343, 393, 627),
+    'video_prompt_36e8e_': ('prompt_video_mode_', 400, 426, 627),
+    'video_prompt_36ead_': ('prompt_video_mode_', 431, 472, 627),
+    'video_prompt_36f05_': ('prompt_video_mode_', 517, 586, 627),
+    'video_prompt_36f59_': ('prompt_video_mode_', 601, 627, 627),
 })
 
 
