@@ -1922,9 +1922,10 @@ INVENTORY_PANEL_PARTS = (
     ('inventory_panel_asm_11a59', 0x11a59, 2),
     ('inventory_panel_asm_11a60', 0x11a60, 2),
     ('inventory_panel_asm_11a67', 0x11a67, 2),
-    ('inventory_panel_asm_11a6e', 0x11a6e, 68),
-    ('inventory_panel_asm_11ab8', 0x11ab8, 59),
-    ('inventory_panel_asm_11b38', 0x11b38, 806),
+    ('inventory_panel_asm_11ab8', 0x11ab8, 2),
+    ('inventory_panel_asm_11b38', 0x11b38, 408),
+    ('inventory_panel_asm_11d12', 0x11d12, 260),
+    ('inventory_panel_asm_11e54', 0x11e54, 10),
 )
 INVENTORY_PANEL_POINTERS = {10: 0x306b98, 16: 0x306b9c, 200: 0x306b90, 207: 0x306b98, 213: 0x306b94, 220: 0x306b9c, 264: 0xff87c,
       301: 0x83b9d, 316: 0xff87c, 326: 0xff87c, 362: 0x83e10, 403: 0xff87c, 408: 0xff877, 431: 0xff87c,

@@ -29,8 +29,6 @@ selection_3_stock equ 0x227d
 selection_3_enabled equ 0x226d
 selected_item equ 0x770c8
 
-section .text align=1 vstart=0x11628
-draw_inventory_panel:
 .start_grid equ 0x1190d
 .start_grid_row equ 0x11922
 .check_cell equ 0x11936
@@ -63,6 +61,11 @@ draw_inventory_panel:
 .check_mask_column equ 0x11776
 .check_mask_row equ 0x11785
 
+section .text align=1 vstart=0x11628
+draw_inventory_panel:
+.draw_cell equ 0x11a6e
+.draw_held_item equ 0x11cd0
+.draw_cursor equ 0x11e16
     push ebx
     push ecx
     push edx
@@ -179,54 +182,8 @@ section .keep_11a60 align=1 vstart=0x11a60 follows=.keep_11a59
 section .keep_11a67 align=1 vstart=0x11a67 follows=.keep_11a60
     jmp short .draw_cell
 
-section .keep_11a6e align=1 vstart=0x11a6e follows=.keep_11a67
-.draw_cell:
-    mov ebx, dword [esp]
-    mov ecx, dword [esp + 4]
-    push ebx
-    mov esi, dword [esp + 0xc]
-    mov ebp, dword [esp + 0x10]
-    push ecx
-    movsx eax, dx
-    push esi
-    movsx edx, word [inventory_scroll]
-    push ebp
-    mov ebx, 0x10000
-    xor ecx, ecx
-    push 2
-    movsx esi, word [esp + 0x34]
-    push 0
-    movsx ebp, word [esp + 0x4c]
-    push 0
-    shl esi, 0x10
-    add edx, ebp
-    push eax
-    shl edx, 0x10
-    mov eax, esi
-    call draw_tile
-
-section .keep_11ab8 align=1 vstart=0x11ab8 follows=.keep_11a6e
+section .keep_11ab8 align=1 vstart=0x11ab8 follows=.keep_11a67
     je short .advance_grid_column
-    mov eax, dword [esp]
-    push eax
-    mov edx, dword [esp + 8]
-    push edx
-    mov ebx, dword [esp + 0x10]
-    push ebx
-    mov ecx, dword [esp + 0x18]
-    push ecx
-    movsx eax, word [esp + 0x2c]
-    push 2
-    movsx edx, word [inventory_scroll]
-    push 0
-    mov ebx, 0x7fff
-    add edx, ebp
-    push 0
-    shl edx, 0x10
-    push eax
-    xor ecx, ecx
-    mov eax, esi
-    call draw_tile
 
 section .keep_11b38 align=1 vstart=0x11b38 follows=.keep_11ab8
     mov ax, word [mouse_buttons]
@@ -243,8 +200,6 @@ section .keep_11b38 align=1 vstart=0x11b38 follows=.keep_11ab8
     xor edx, edx
     call play_sound
     mov word [button_latch], 1
-
-; On the press path, pick up the hovered item or draw the held item.
 .check_held_item:
     mov si, word [held_item]
     test si, si
@@ -271,18 +226,15 @@ section .keep_11b38 align=1 vstart=0x11b38 follows=.keep_11ab8
     mov word [held_item], ax
     mov word [ecx + inventory_grid], si
     jmp near .draw_cursor
-
 .find_pickup_group:
     mov cx, word [ecx + inventory_grid]
     test cx, cx
     je near .draw_cursor
     mov dword [esp + 0x10], esi
     jmp near .check_pickup_group
-
 .start_pickup_group:
     mov dword [esp + 0x2c], 1
     jmp near .check_pickup_item_index
-
 .check_pickup_item:
     movsx edx, word [esp + 0x10]
     mov ebx, eax
@@ -296,7 +248,6 @@ section .keep_11b38 align=1 vstart=0x11b38 follows=.keep_11ab8
     je near .draw_cursor
     cmp eax, 4
     je near .draw_cursor
-
 .find_replacement_item:
     mov eax, dword [esp + 0x2c]
     movsx ecx, word [esp + 0x10]
@@ -327,46 +278,20 @@ section .keep_11b38 align=1 vstart=0x11b38 follows=.keep_11ab8
     mov dword [esp + 0x2c], edx
     mov word [held_item], ax
     jmp near .draw_cursor
-
 .advance_pickup_item:
     inc dword [esp + 0x2c]
-
 .check_pickup_item_index:
     movsx eax, word [esp + 0x2c]
     cmp eax, 7
     jle near .check_pickup_item
     inc dword [esp + 0x10]
-
 .check_pickup_group:
     movsx eax, word [esp + 0x10]
     cmp eax, 5
     jle near .start_pickup_group
     jmp near .draw_cursor
 
-.draw_held_item:
-    mov edi, dword [esp]
-    push edi
-    mov ebp, dword [esp + 8]
-    push ebp
-    mov eax, dword [esp + 0x10]
-    push eax
-    mov edx, dword [esp + 0x18]
-    push edx
-    push 2
-    mov ebx, 0x7fff
-    xor ecx, ecx
-    push 0
-    movsx eax, si
-    push 0
-    movsx edx, word [cursor_y]
-    push eax
-    movsx eax, word [cursor_x]
-    shl edx, 0x10
-    shl eax, 0x10
-    call draw_tile
-    jmp near .draw_cursor
-
-; On release, place the held item or restore its original cell.
+section .keep_11d12 align=1 vstart=0x11d12 follows=.keep_11b38
 .release_button:
     cmp word [held_item], 0
     je near .clear_button_latch
@@ -388,7 +313,6 @@ section .keep_11b38 align=1 vstart=0x11b38 follows=.keep_11ab8
     mov eax, 0xd
     call play_sound
     jmp near .clear_held_item
-
 .check_drop_replacement:
     test di, di
     je short .restore_original_item
@@ -407,7 +331,6 @@ section .keep_11b38 align=1 vstart=0x11b38 follows=.keep_11ab8
     mov word [selection_3_enabled], si
     call select_item
     jmp short .clear_held_item
-
 .drop_replacement:
     mov eax, 0xc
     xor ecx, ecx
@@ -416,7 +339,6 @@ section .keep_11b38 align=1 vstart=0x11b38 follows=.keep_11ab8
     call play_sound
     mov word [esi + inventory_grid], di
     jmp short .clear_held_item
-
 .restore_original_item:
     mov eax, 0xe
     xor ecx, ecx
@@ -434,35 +356,14 @@ section .keep_11b38 align=1 vstart=0x11b38 follows=.keep_11ab8
     add eax, edx
     mov dx, word [original_item]
     mov word [eax + inventory_grid], dx
-
 .clear_held_item:
     xor eax, eax
     mov word [held_item], ax
-
 .clear_button_latch:
     xor edx, edx
     mov word [button_latch], dx
 
-.draw_cursor:
-    mov esi, dword [esp]
-    push esi
-    mov edi, dword [esp + 8]
-    push edi
-    mov ebp, dword [esp + 0x10]
-    push ebp
-    mov eax, dword [esp + 0x18]
-    push eax
-    mov ebx, 0x7fff
-    push 2
-    movsx edx, word [cursor_y]
-    xor ecx, ecx
-    push 0
-    shl edx, 0x10
-    push 0
-    movsx eax, word [cursor_x]
-    push strict dword 0x174
-    shl eax, 0x10
-    call draw_tile
+section .keep_11e54 align=1 vstart=0x11e54 follows=.keep_11d12
     add esp, 0x38
     pop ebp
     pop edi

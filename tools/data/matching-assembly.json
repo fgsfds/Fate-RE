@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 2924,
-  "unique_code_bytes": 150079,
-  "le_pointers": 7988,
+  "routines": 2925,
+  "unique_code_bytes": 149826,
+  "le_pointers": 7982,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -7474,40 +7474,52 @@
       "le_pointers": 0
     },
     {
-      "symbol": "inventory_panel_asm_11a6e",
-      "source": "src/fate/inventory_panel.asm",
-      "binary": "inventory_panel.bin",
-      "sha256": "ae9d93846526ae98901db353bc5ffb84629e3550595fd474cf6f33905c0c83e6",
-      "bytes": 68,
-      "raw_offset": "0x3706e",
-      "loaded_address": "0x11a6e",
-      "public_entry": "0x11a6e",
-      "binary_offset": 84,
-      "le_pointers": 1
-    },
-    {
       "symbol": "inventory_panel_asm_11ab8",
       "source": "src/fate/inventory_panel.asm",
       "binary": "inventory_panel.bin",
-      "sha256": "812343fada2b3816936af4624737a640d397134047049daa79a7f426d949a8cb",
-      "bytes": 59,
+      "sha256": "ef46a230cfb0c087fdd8883bc989a3eaa253428f9f6033335e0cee7173c42a92",
+      "bytes": 2,
       "raw_offset": "0x370b8",
       "loaded_address": "0x11ab8",
       "public_entry": "0x11ab8",
-      "binary_offset": 152,
-      "le_pointers": 1
+      "binary_offset": 84,
+      "le_pointers": 0
     },
     {
       "symbol": "inventory_panel_asm_11b38",
       "source": "src/fate/inventory_panel.asm",
       "binary": "inventory_panel.bin",
-      "sha256": "878961533d7959ecfdd13ca475fddf9b96efc15c9bf07869fe318def8de994da",
-      "bytes": 806,
+      "sha256": "f9baa103772f3e045800656981a990945b0b5da4ca35e640d6d4bf42c7228dae",
+      "bytes": 408,
       "raw_offset": "0x37138",
       "loaded_address": "0x11b38",
       "public_entry": "0x11b38",
-      "binary_offset": 211,
-      "le_pointers": 39
+      "binary_offset": 86,
+      "le_pointers": 19
+    },
+    {
+      "symbol": "inventory_panel_asm_11d12",
+      "source": "src/fate/inventory_panel.asm",
+      "binary": "inventory_panel.bin",
+      "sha256": "9b6aee3be2e3298225e322039ae5098606e0408f5adad834404a35bc20689bfb",
+      "bytes": 260,
+      "raw_offset": "0x37312",
+      "loaded_address": "0x11d12",
+      "public_entry": "0x11d12",
+      "binary_offset": 494,
+      "le_pointers": 16
+    },
+    {
+      "symbol": "inventory_panel_asm_11e54",
+      "source": "src/fate/inventory_panel.asm",
+      "binary": "inventory_panel.bin",
+      "sha256": "cc815abf7fbe0fddcce77256a37d137de4b1f4d6c2ab8f1f141d186eb0a0238b",
+      "bytes": 10,
+      "raw_offset": "0x37454",
+      "loaded_address": "0x11e54",
+      "public_entry": "0x11e54",
+      "binary_offset": 754,
+      "le_pointers": 0
     },
     {
       "symbol": "fire_player_projectile",
