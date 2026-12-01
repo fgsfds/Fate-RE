@@ -321,3 +321,4 @@ check_scansector_bunches --exe {exe} --output {build}/scansector-bunches-behavio
 check_scansector_clipping --exe {exe} --output {build}/scansector-clipping-behavior.json | scnclip scnbunch
 check_grouscan_column --exe {exe} --output {build}/grouscan-column-behavior.json | gcolrast
 check_grouscan_shades --exe {exe} --output {build}/grouscan-shades-behavior.json | gcolshad gcolrast
+check_grouscan_axes --exe {exe} --output {build}/grouscan-axes-behavior.json | gaxes gcolshad

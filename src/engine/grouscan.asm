@@ -58,7 +58,7 @@ getpalookup equ 0x5fed7
 slopevlin equ 0x74f70
 faketimerhandler equ 0x31ec4
 
-section .grouscan_5f468 align=1 vstart=0x5f468 follows=.text
+section .grouscan_start align=1 vstart=0x5f468 follows=.text
 grouscan_raster_body_:
 ; Retained branches use the original virtual targets across sections.
 .branch_40a equ 0x5f602
@@ -95,54 +95,19 @@ grouscan_raster_body_:
 .branch_cc7 equ 0x5febf
 .restore_stack equ 0x5fed0
 
-    mov eax, dword [globalposx]
-    shl eax, 8
-    mov dword [globalx1], eax
-    mov eax, dword [globalposy]
-    shl eax, 8
-    mov edx, dword [engine_286b08]
-    mov dword [globaly1], eax
-    mov edi, eax
-    mov eax, dword [esp + 4]
-    sub eax, edx
-    mov edx, dword [engine_286b04]
-    imul edx, eax
-    mov esi, dword [engine_286ac8]
-    neg edi
-    shl esi, 4
-    mov dword [globaly1], edi
-    mov eax, dword [engine_286af8]
-    mov ebx, edx
-    mov dword [esp + 0x34], edx
+section .grouscan_5f4b5 align=1 vstart=0x5f4b5 follows=.grouscan_start
     imul ebx
     shrd eax, edx, 0x1b
-    sub esi, eax
-    mov dword [globalx2], esi
-    mov esi, dword [engine_286af8]
-    mov eax, dword [engine_286ac8]
-    shl esi, 4
+
+section .grouscan_5f4d1 align=1 vstart=0x5f4d1 follows=.grouscan_5f4b5
     imul ebx
     shrd eax, edx, 0x1b
-    add esi, eax
-    mov eax, dword [engine_286b14]
-    mov dword [globaly2], esi
-    shl eax, 9
-    mov esi, dword [globalhoriz]
-    mov dword [globalzd], eax
-    mov ebx, eax
-    mov eax, 1
-    sub eax, esi
+
+section .grouscan_5f4fb align=1 vstart=0x5f4fb follows=.grouscan_5f4d1
     imul ebx
     shrd eax, edx, 0xa
-    mov dword [esp + 0x14], eax
-    mov eax, dword [esp + 0x24]
-    mov edi, dword [globalx2]
-    mov dword [esp + 0x18], eax
-    neg eax
-    mov ebx, dword [globaly2]
-    mov dword [esp + 0x18], eax
-    mov esi, eax
-    mov eax, dword [esp + 0x2c]
+
+section .grouscan_5f525 align=1 vstart=0x5f525 follows=.grouscan_5f4fb
     imul ebx
     xchg esi, eax
     mov ebx, edx
@@ -150,13 +115,8 @@ grouscan_raster_body_:
     add eax, esi
     adc edx, ebx
     shrd eax, edx, 0x11
-    mov edx, dword [esp + 0x14]
-    sub edx, eax
-    mov dword [engine_286a60], edx
-    mov esi, dword [esp + 0x18]
-    mov eax, dword [esp + 0x2c]
-    mov edi, dword [engine_286a78]
-    mov ebx, dword [engine_286a7c]
+
+section .grouscan_5f554 align=1 vstart=0x5f554 follows=.grouscan_5f525
     imul ebx
     xchg esi, eax
     mov ebx, edx
@@ -164,62 +124,30 @@ grouscan_raster_body_:
     add eax, esi
     adc edx, ebx
     shrd eax, edx, 0x19
-    mov edx, eax
-    mov dword [engine_286a70], eax
-    neg edx
-    mov bh, byte [globalorientation]
-    mov dword [engine_286a70], edx
-    test bh, 0x40
+
+section .grouscan_5f57b align=1 vstart=0x5f57b follows=.grouscan_5f554
     je near .branch_557
-    mov eax, dword [esp + 0x30]
-    movsx eax, word [eax + 8]
-    mov edx, dword [esp + 0x30]
-    shl eax, 5
-    mov ebx, dword [edx]
-    mov eax, dword [eax + wall]
-    sub eax, ebx
-    mov ebx, ecx
+
+section .grouscan_5f59c align=1 vstart=0x5f59c follows=.grouscan_5f57b
     imul ebx
     shrd eax, edx, 0xe
-    mov dword [esp + 0xc], eax
-    mov eax, dword [esp + 0x30]
-    movsx eax, word [eax + 8]
-    mov edx, dword [esp + 0x30]
-    shl eax, 5
-    mov esi, dword [edx + 4]
-    mov eax, dword [eax + engine_2310a4]
-    sub eax, esi
+
+section .grouscan_5f5c0 align=1 vstart=0x5f5c0 follows=.grouscan_5f59c
     imul ebx
     shrd eax, edx, 0xe
-    mov dword [esp + 0x20], eax
-    mov eax, dword [esp + 0x1c]
-    imul eax, eax
-    add eax, 0x1000000
-    mov edi, dword [esp + 0x20]
-    mov dword [engine_286b20], eax
+
+section .grouscan_5f5df align=1 vstart=0x5f5df follows=.grouscan_5f5c0
     fild dword [engine_286b20]
     fstp dword [engine_286b20]
-    mov bl, byte [engine_286b23]
-    sub bl, 0x44
+
+section .grouscan_5f5f4 align=1 vstart=0x5f5f4 follows=.grouscan_5f5df
     jge short .branch_40a
-    xor ebx, ebx
-    mov bx, word [nosplit eax*2 + sqrtable]
+
+section .grouscan_5f600 align=1 vstart=0x5f600 follows=.grouscan_5f5f4
     jmp short .branch_421
     lea ecx, [nosplit ebx*2]
-    shr eax, cl
-    mov cl, bl
-    xor ebx, ebx
-    mov bx, word [nosplit eax*2 + sqrtable]
-    shl ebx, cl
-    shr ebx, 0xa
-    mov eax, dword [engine_286a78]
-    mov ecx, ebx
-    mov dword [esp + 0x48], eax
-    mov eax, dword [engine_286a7c]
-    mov ebx, dword [esp + 0xc]
-    mov dword [esp + 8], eax
-    mov esi, eax
-    mov eax, dword [esp + 0x48]
+
+section .grouscan_5f63a align=1 vstart=0x5f63a follows=.grouscan_5f600
     imul ebx
     xchg esi, eax
     mov ebx, edx
@@ -227,8 +155,52 @@ grouscan_raster_body_:
     add eax, esi
     adc edx, ebx
     shrd eax, edx, 0x10
-    mov esi, dword [esp + 0x48]
-    mov dword [engine_286a78], eax
+
+section .grouscan_5f65c align=1 vstart=0x5f65c follows=.grouscan_5f63a
+    imul ebx
+    xchg esi, eax
+    mov ebx, edx
+    imul edi
+    add eax, esi
+    adc edx, ebx
+    shrd eax, edx, 0x10
+
+section .grouscan_5f66d align=1 vstart=0x5f66d follows=.grouscan_5f65c
+    imul ebx
+    shrd eax, edx, 0xc
+
+section .grouscan_5f6b9 align=1 vstart=0x5f6b9 follows=.grouscan_5f66d
+    imul ebx
+    xchg esi, eax
+    mov ebx, edx
+    imul edi
+    add eax, esi
+    adc edx, ebx
+    shrd eax, edx, 0x10
+
+section .grouscan_5f6d9 align=1 vstart=0x5f6d9 follows=.grouscan_5f6b9
+    imul ebx
+    xchg esi, eax
+    mov ebx, edx
+    imul edi
+    add eax, esi
+    adc edx, ebx
+    shrd eax, edx, 0x10
+
+section .grouscan_5f6ea align=1 vstart=0x5f6ea follows=.grouscan_5f6d9
+    imul ebx
+    shrd eax, edx, 0xc
+
+section .grouscan_5f711 align=1 vstart=0x5f711 follows=.grouscan_5f6ea
+    imul ebx
+    xchg esi, eax
+    mov ebx, edx
+    imul edi
+    add eax, esi
+    adc edx, ebx
+    shrd eax, edx, 0x10
+
+section .grouscan_5f729 align=1 vstart=0x5f729 follows=.grouscan_5f711
     mov eax, dword [esp + 8]
     mov ebx, dword [esp + 0xc]
     neg eax
@@ -239,81 +211,12 @@ grouscan_raster_body_:
     add eax, esi
     adc edx, ebx
     shrd eax, edx, 0x10
-    mov ebx, ecx
+
+section .grouscan_5f744 align=1 vstart=0x5f744 follows=.grouscan_5f729
     imul ebx
     shrd eax, edx, 0xc
-    mov dword [engine_286a7c], eax
-    mov eax, dword [esp + 0x30]
-    mov edx, dword [globalposx]
-    mov eax, dword [eax]
-    sub eax, edx
-    shl eax, 8
-    mov dword [esp + 0x48], eax
-    mov eax, dword [esp + 0x30]
-    mov ebx, dword [globalposy]
-    mov eax, dword [eax + 4]
-    sub eax, ebx
-    shl eax, 8
-    mov ebx, dword [esp + 0xc]
-    mov dword [esp + 8], eax
-    mov dword [esp + 0x14], eax
-    mov esi, eax
-    mov eax, dword [esp + 0x48]
-    neg esi
-    neg eax
-    mov dword [esp + 0x14], esi
-    imul ebx
-    xchg esi, eax
-    mov ebx, edx
-    imul edi
-    add eax, esi
-    adc edx, ebx
-    shrd eax, edx, 0x10
-    mov esi, dword [esp + 0x48]
-    mov ebx, dword [esp + 0xc]
-    mov dword [globalx1], eax
-    mov eax, dword [esp + 0x14]
-    imul ebx
-    xchg esi, eax
-    mov ebx, edx
-    imul edi
-    add eax, esi
-    adc edx, ebx
-    shrd eax, edx, 0x10
-    mov ebx, ecx
-    imul ebx
-    shrd eax, edx, 0xc
-    mov dword [globaly1], eax
-    mov eax, dword [globalx2]
-    mov dword [esp + 0x48], eax
-    mov eax, dword [globaly2]
-    mov ebx, dword [esp + 0xc]
-    mov dword [esp + 8], eax
-    mov esi, eax
-    mov eax, dword [esp + 0x48]
-    imul ebx
-    xchg esi, eax
-    mov ebx, edx
-    imul edi
-    add eax, esi
-    adc edx, ebx
-    shrd eax, edx, 0x10
-    mov esi, dword [esp + 0x48]
-    mov dword [globalx2], eax
-    mov eax, dword [esp + 8]
-    mov ebx, dword [esp + 0xc]
-    neg eax
-    imul ebx
-    xchg esi, eax
-    mov ebx, edx
-    imul edi
-    add eax, esi
-    adc edx, ebx
-    shrd eax, edx, 0x10
-    mov ebx, ecx
-    imul ebx
-    shrd eax, edx, 0xc
-    mov dword [globaly2], eax
+
+section .grouscan_5f74f align=1 vstart=0x5f74f follows=.grouscan_5f744
     test byte [globalorientation], 4
     je short .branch_5d9
     mov eax, dword [engine_286a78]
@@ -590,7 +493,7 @@ grouscan_raster_body_:
     mov eax, dword [esp + 4]
     jmp near .branch_cc7
 
-section .grouscan_5fb72 align=1 vstart=0x5fb72 follows=.grouscan_5f468
+section .grouscan_5fb72 align=1 vstart=0x5fb72 follows=.grouscan_5f74f
     jne short .branch_9a3
 
 section .grouscan_5fb90 align=1 vstart=0x5fb90 follows=.grouscan_5fb72
