@@ -1997,6 +1997,24 @@ PRESENT_REGIONS_POINTERS = {
     0x48c: 0x306bb4, 0x4b1: 0x93ffd, 0x4b7: 0x306b54, 0x4c4: 0x93ff9,
     0x4d0: 0x306b70, 0x4f0: 0x93ff9, 0x509: 0x26c4a0, 0x51a: 0x26c4a2,
 }
+DRAWROOMS_PARTS = (
+    ('drawrooms_asm_44796', 0x44796, 3),
+    ('drawrooms_asm_447f8', 0x447f8, 6),
+    ('drawrooms_asm_44844', 0x44844, 6),
+    ('drawrooms_asm_4485a', 0x4485a, 6),
+    ('drawrooms_asm_4486b', 0x4486b, 6),
+    ('drawrooms_asm_4487b', 0x4487b, 6),
+    ('drawrooms_asm_448d6', 0x448d6, 6),
+    ('drawrooms_asm_448e3', 0x448e3, 2),
+    ('drawrooms_asm_448f0', 0x448f0, 6),
+    ('drawrooms_asm_4490f', 0x4490f, 6),
+    ('drawrooms_asm_4492b', 0x4492b, 2),
+    ('drawrooms_asm_44932', 0x44932, 2),
+    ('drawrooms_asm_4493f', 0x4493f, 6),
+    ('drawrooms_asm_4495e', 0x4495e, 6),
+    ('drawrooms_asm_4497b', 0x4497b, 2),
+    ('drawrooms_asm_4498c', 0x4498c, 586),
+)
 DRAWROOMS_POINTERS = {
     0x007: 0x94010, 0x00d: 0x306b98, 0x013: 0x306b9c, 0x01c: 0x306b90,
     0x022: 0x306b94, 0x02d: 0x306ad0, 0x033: 0x306ad4, 0x039: 0x306ad8,
@@ -4438,7 +4456,10 @@ ROUTINES = [
     ('draw_sprite_horizontal_reverse_', 'engine/draw_sprite_horizontal_reverse.asm', 'draw_sprite_horizontal_reverse.bin', 0x75310, 159,
      {}),
     ('code_base_trap', 'engine/code_entry_helpers.asm', 'code_entry_helpers.bin', 0x10000, 16, {}),
-    ('drawrooms_', 'engine/drawrooms.asm', 'drawrooms.bin', 0x44796, 1088, DRAWROOMS_POINTERS),
+    *((name, 'engine/drawrooms.asm', 'drawrooms.bin', address, size,
+       {site + 0x44796 - address: target for site, target in DRAWROOMS_POINTERS.items()
+        if address <= site + 0x44796 < address + size})
+      for name, address, size in DRAWROOMS_PARTS),
     ('present_regions_', 'engine/present_regions.asm', 'present_regions.bin', 0x44220, 1356, PRESENT_REGIONS_POINTERS),
     ('scansector_', 'engine/scansector.asm', 'scansector.bin', 0x44bd6, 1853, SCANSECTOR_POINTERS),
     ('slopevlin_', 'engine/grou_raster.asm', 'grou_raster.bin', 0x74f70, 261, SLOPEVLIN_POINTERS),
@@ -5397,7 +5418,7 @@ GROUP_SLICES = {
                 'thline_': (0, 290), 'thlineskipmodify_': (80, 290)}
 
 # The renderers pack their NASM sections in part order.
-for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS, DRAWALLS_PARTS, GETZRANGE_PARTS, CLIPMOVE_PARTS, GETCLIPLINES_PARTS, NEARTAG_PARTS, HITSCAN_PARTS, ROTATED_SPRITE_PARTS, DRAWMAPVIEW_PARTS, CLIPPOLY_PARTS, FILLPOLYGON_PARTS, DRAW_2D_MAP_PARTS):
+for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS, DRAWALLS_PARTS, GETZRANGE_PARTS, CLIPMOVE_PARTS, GETCLIPLINES_PARTS, NEARTAG_PARTS, HITSCAN_PARTS, ROTATED_SPRITE_PARTS, DRAWMAPVIEW_PARTS, CLIPPOLY_PARTS, FILLPOLYGON_PARTS, DRAW_2D_MAP_PARTS, DRAWROOMS_PARTS):
     _group_size = sum(size for _, _, size in _parts)
     _group_offset = 0
     for _name, _, _size in _parts:
@@ -5856,7 +5877,9 @@ DATA_POINTER_SITES = {
                       **{name: tuple(site + 0x4d193 - address for site in DRAWMASKWALL_POINTERS
                                      if address <= site + 0x4d193 < address + size)
                          for name, address, size in DRAWMASKWALL_PARTS},
-                      'drawrooms_': DRAWROOMS_POINTERS.keys(),
+                      **{name: tuple(site + 0x44796 - address for site in DRAWROOMS_POINTERS
+                                      if address <= site + 0x44796 < address + size)
+                         for name, address, size in DRAWROOMS_PARTS},
                       'present_regions_': PRESENT_REGIONS_POINTERS.keys(),
                       'scansector_': SCANSECTOR_POINTERS.keys(),
                       'slopevlin_': (2, 8, 22, 34, 40, 48, 54, 82, 87, 113, 123, 129, 134, 142, 154, 163, 232, 250, 256),
