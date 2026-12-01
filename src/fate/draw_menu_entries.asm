@@ -40,6 +40,9 @@ draw_menu_entries.branch_38b86 equ 0x38b86
 draw_menu_entries.branch_38b9e equ 0x38b9e
 draw_menu_entries.branch_38ba3 equ 0x38ba3
 
+draw_menu_entries.branch_38aea equ 0x38aea
+draw_menu_entries.branch_38b21 equ 0x38b21
+
 section .keep_38ac0 align=1 vstart=0x38aa2
     db 0x8b, 0xc0 ; mov eax, eax using the original alignment encoding
 
@@ -53,41 +56,14 @@ menu_entry_dispatch:
     dd draw_menu_entries.entry_case_38fb2 - 0x10000
 
 draw_menu_entries:
-    push esi
-    push edi
-    push ebp
+
+section .keep_38ac3 align=1 vstart=0x38ac3 follows=.keep_38ac0
     sub esp, 0x18
 
-section .keep_38aea align=1 vstart=0x38aea follows=.keep_38ac0
-.branch_38aea:
-    test si, si
-    jz short .branch_38b21
-    mov eax, [presentation_height]
-    dec eax
-    push eax
-    mov eax, [presentation_width]
-    dec eax
-    push eax
-    push strict byte 0x0
-    push strict byte 0x0
-    push strict dword 0x92
-    push strict byte 0x0
-    mov ebx, 0x10000
-    mov edx, edi
-    push strict byte 0x0
-    movsx eax, si
-    xor ecx, ecx
-    push eax
-    shl edx, byte 0x10
-    xor eax, eax
-    call rotatesprite
-.branch_38b21:
-    movsx eax, si
-    cmp eax, strict dword 0x820
-    jnz near .branch_38bd5
+section .keep_38b2f align=1 vstart=0x38b2f follows=.keep_38ac3
     mov edx, [esp + 0x30]
 
-section .keep_38bd5 align=1 vstart=0x38bd5 follows=.keep_38aea
+section .keep_38bd5 align=1 vstart=0x38bd5 follows=.keep_38b2f
 .branch_38bd5:
     xor esi, esi
     mov [esp + 0x1c], esi

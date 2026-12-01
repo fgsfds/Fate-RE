@@ -31319,12 +31319,14 @@ LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
 
 
 LEAVES.update({
-    'menu_entries_heading_': (0x5e0c6,36),
+    'menu_entries_heading_': (0x5e0c6,105),
     'menu_entries_title_': (0x5e133,162),
+    'menu_entries_saved_regs_': (0x5e0c0,3),
 })
 LEAF_CODE_SLICES.update({
-    'menu_entries_heading_': ('draw_menu_entries_',6,42,1356),
-    'menu_entries_title_': ('draw_menu_entries_',121,283,1356),
+    'menu_entries_heading_': ('draw_menu_entries_',6,111,1350),
+    'menu_entries_title_': ('draw_menu_entries_',115,277,1350),
+    'menu_entries_saved_regs_': ('draw_menu_entries_',0,3,1350),
 })
 
 

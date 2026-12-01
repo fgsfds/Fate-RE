@@ -69,20 +69,20 @@ void draw_menu_entries(long selected, short count, short heading_tile,
 void draw_menu_entries(long selected, short count, short heading_tile,
                        const void *context, MenuEntry **rows)
 {
-    long y, i, total_height;
+    long heading_y, y, i, total_height;
 
     switch ((unsigned short)heading_tile) {
     case 0x820:
     case 0x874:
     case 0x875:
-        y = render_y(75);
+        heading_y = render_y(75);
         break;
     default:
-        y = render_y(0);
+        heading_y = render_y(0);
         break;
     }
     if (heading_tile != 0)
-        DRAW_MENU_TILE(0, y, 65536L, heading_tile, 0, 0x92);
+        DRAW_MENU_TILE(0, heading_y, 65536L, heading_tile, 0, 0x92);
 
     if ((long)heading_tile == 0x820) {
         MenuEntry **title_rows = title_rows_in_edx(rows);

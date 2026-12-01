@@ -8,6 +8,7 @@ import bind_menu_entries_sections as menu
 
 def fixture(*, mutate=None, missing=None, wrong_target=None, wrong_frame=None):
     raw=bytearray(menu.GROUP_SIZE)
+    raw[28:31]=bytes.fromhex("565755")
     rows=copy.deepcopy(menu.FIXUPS)
     for row in rows:
         site=row[1]
@@ -55,7 +56,9 @@ class MenuEntrySections(unittest.TestCase):
         with patch.object(menu,'CONTEXT_SHA256',digest):
             heading,hrefs=self.bind(blob)
             title,trefs=self.bind(blob,1)
-        self.assertEqual((len(heading),len(hrefs)),(36,0))
+            entry,erefs=self.bind(blob,2)
+        self.assertEqual((len(heading),len(hrefs)),(105,2))
+        self.assertEqual((entry,erefs),(bytes.fromhex("565755"),{}))
         self.assertEqual((len(title),len(trefs)),(162,10))
         address=menu.SECTIONS[1][3]
         self.assertEqual(title[-5],0xe8)
@@ -106,4 +109,3 @@ class MenuEntrySections(unittest.TestCase):
 
 if __name__=='__main__':
     unittest.main()
-

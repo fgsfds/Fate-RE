@@ -975,13 +975,15 @@ lifetimes. Next retain the interrupt prefix and isolate partial-sum lifetimes. C
 
 Watcom 10.5 with `/4r /s /or /bt=dos` rejects `__int64`. An unsigned pair adds the low word, then emits `CMP/SETB` and two high-word adds in place of the original `ADC`. A right-shift/left-shift/OR pair likewise expands instead of emitting `SHRD`. Probe pinned compiler built-ins or a same-version C idiom that exposes the carry and paired shift before changing the production spans.
 
-### Menu entries: heading lifetime and local frame
+### Menu entries: original local frame
 
-Watcom 10.5 `/4r /s /or /bt=dos` produces a 1,356-byte whole C routine
-versus 1,532 bytes in the original. The first mismatch at `0x38ac5`
-reserves 12 local bytes instead of 24. The complete candidate passes the
-34-case behavioral fixture, but only the 198-byte heading/title selections
-are exact. Preserve the frozen context in `work/menu-entries-next/entyreg.c`
-and its complete OMF/table proof. Next separate heading Y from row Y to
-avoid the spill before the first sprite call, retaining the accepted register
-identities and both selected regions.
+Watcom 10.5 `/4r /s /or /bt=dos` produces a 1,350-byte whole C routine
+versus 1,532 original bytes. The first mismatch at `0x38ac5` reserves 12
+local bytes instead of 24; the row-pointer load at `0x38b2f` uses ESP+0x24
+instead of ESP+0x30. Keep both operations in assembly. The complete candidate
+passes 34 behavioral cases; 270 bytes across three selected regions are exact.
+Preserve `work/menu-entries-next/enthead.c` and its full context/OMF proof.
+Next model the original row temporaries as a nonvolatile C struct with fields
+for the two row-slot pointers, shade and index, retaining the real padding
+and all accepted placements. Compare the height prepass before widening to
+the drawing cases.
