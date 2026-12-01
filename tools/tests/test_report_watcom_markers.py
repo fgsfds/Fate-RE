@@ -140,3 +140,22 @@ class UnlinkedTableContext(unittest.TestCase):
         inventory=self.inventory(obj);inventory['spans'][0]['sha256']='0'*64
         with self.assertRaisesRegex(ValueError,'linked section differs'):
             verified_switch_tables(inventory,'mainmenu.obj',obj)
+
+
+class SharedContextAttribution(unittest.TestCase):
+    def test_multiple_publics_require_one_verifier_and_complete_context_set(self):
+        from types import SimpleNamespace
+        from unittest.mock import Mock
+        from report_watcom_markers import verified_switch_tables
+        rows=[dict(object='pcm.obj',symbol=name) for name in ('first','second')]
+        inventory=dict(spans=rows,non_routine_code_spans=[])
+        verify=Mock(return_value=())
+        with patch('restoration_registry.section_binders',return_value={'first':'shared','second':'shared'}),patch('importlib.import_module',return_value=SimpleNamespace(verified_context_tables=verify)):
+            self.assertEqual(verified_switch_tables(inventory,'pcm.obj',b'object'),())
+            verify.assert_called_once_with(b'object',rows)
+            verify.side_effect=ValueError('Incomplete ownership')
+            with self.assertRaisesRegex(ValueError,'Incomplete ownership'):
+                verified_switch_tables(inventory,'pcm.obj',b'object')
+        for registered in ({'first':'one','second':'two'},{'first':'one'}):
+            with patch('restoration_registry.section_binders',return_value=registered),self.assertRaisesRegex(ValueError,'Mixed selected'):
+                verified_switch_tables(inventory,'pcm.obj',b'object')

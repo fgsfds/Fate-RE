@@ -88,6 +88,18 @@ extern const unsigned char *step_frame(const unsigned char *);
 #define advance_double_word_src(p) ((p) + 4)
 #define advance_stereo_dst(p) ((p) + 2)
 
+/* Capture the actual full input register, then narrow to its PCM word. */
+extern long incoming_left_full_word(void);
+#pragma aux incoming_left_full_word = "" value [eax] modify exact [eax];
+extern long incoming_right_full_word(void);
+#pragma aux incoming_right_full_word = "" value [ebx] modify exact [ebx];
+#define load_left_full_byte(p) (left_bits.word=(short)incoming_left_full_word(),left_bits.byte[1]=*(p),constrain_left_word(left_bits.word))
+#define load_right_full_byte(p) (right_bits.word=(short)incoming_right_full_word(),right_bits.byte[1]=*(p),constrain_right_word(right_bits.word))
+#define read_left_byte_full_c(p) load_left_full_byte(p)
+#define read_right_byte_full_c(p) load_right_full_byte((p)+1)
+#define read_swapped_left_byte_full_c(p) load_left_full_byte((p)+1)
+#define read_swapped_right_byte_full_c(p) load_right_full_byte(p)
+
 #define MIX_PCM(name, read_left, read_right, step, advance_output, \
                 unsigned_pcm, stereo_in, stereo_out, scaled, swapped) \
     void name(const unsigned char *src, unsigned long *dst) \
@@ -491,7 +503,7 @@ MIX_PCM(mix_swapped_mono_to_stereo_unsigned_16, read_left_word, read_right_word,
 
 void mix_swapped_stereo_to_mono_signed_8(const unsigned char *, unsigned long *);
 #pragma aux mix_swapped_stereo_to_mono_signed_8 parm [esi] [edi] modify exact [eax esi edi ebx];
-MIX_PCM(mix_swapped_stereo_to_mono_signed_8, read_swapped_left_byte, read_swapped_right_byte,
+MIX_PCM(mix_swapped_stereo_to_mono_signed_8, read_swapped_left_byte_full_c, read_swapped_right_byte_full_c,
         advance_word_src, advance_dst, 0, 1, 0, 0, 1)
 
 void mix_swapped_stereo_to_mono_unsigned_8(const unsigned char *, unsigned long *);
@@ -671,7 +683,7 @@ MIX_PCM(mix_scaled_swapped_stereo_to_mono_unsigned_16, read_swapped_left_word, r
 
 void mix_scaled_swapped_stereo_to_stereo_signed_8(const unsigned char *, unsigned long *);
 #pragma aux mix_scaled_swapped_stereo_to_stereo_signed_8 parm [esi] [edi] modify exact [eax esi edi ebx edx];
-MIX_PCM(mix_scaled_swapped_stereo_to_stereo_signed_8, read_swapped_left_byte, read_swapped_right_byte,
+MIX_PCM(mix_scaled_swapped_stereo_to_stereo_signed_8, read_swapped_left_byte_full_c, read_swapped_right_byte_full_c,
         advance_word_src, advance_stereo_dst, 0, 1, 1, 1, 1)
 
 void mix_scaled_swapped_stereo_to_stereo_unsigned_8(const unsigned char *, unsigned long *);

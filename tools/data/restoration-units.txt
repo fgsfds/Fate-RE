@@ -829,3 +829,4 @@ fate/menu_entries_frame_model mnframe
 fate/prompt_video_mode vidprmpt
 engine/pushmove_setup pusetup
 engine/pushmove_frame puframe
+runtime/pcm_byte_fields pcmbfld /4r /s /bt=dos

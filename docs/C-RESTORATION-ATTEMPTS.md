@@ -786,16 +786,9 @@ No variant is integrated. Next require instruction-selector evidence, not
 more equivalent byte-copy expressions. Evidence:
 `work/dsh-r1-pcm-output/RESULT.md`.
 
-### PCM input remaining 8-bit sample loads
+### PCM whole-caller register allocation
 
-Under `/4r /s /bt=dos`, union high-byte updates replace selected regular
-shapes exactly. Applying them to all eight-bit readers grows the group to
-7,120 bytes.
-First remaining mismatch is `mix_mono_to_mono_unsigned_8_`: a saved EDX and
-`MOV EDX,EAX; MOV DH,[ESI]; MOV EAX,EDX` replace the direct AH load.
-Keep the accepted selected-shape conversion; further work must recover the
-remaining AX/BX lifetimes without extra scratch registers. Do not repeat
-the unrestricted union transformation. Evidence: `work/dsh-r1-pcm/RESULTS.md`.
+The high-byte loads are now compiler-backed through direct caller edits or guarded C placements. Consolidating them into complete caller source still fails under `/4r /s /bt=dos`: applying initialized-union getters globally emits 7,120 bytes instead of 6,976. The first mismatch is `mix_mono_to_mono_unsigned_8_`, where a saved EDX and `MOV EDX,EAX; MOV DH,[ESI]; MOV EAX,EDX` replace the direct AH load. Full-width EAX/EBX getters qualify two swapped signed caller shapes, but do not remove the broader lifetime pressure. Next explain EAX availability in a remaining caller rather than repeat global or split-clobber matrices. Evidence: `work/pcm-full-width-caller-next/REPORT.md`.
 
 ### Actor tile lookup and raw save modes
 
@@ -852,22 +845,6 @@ row-pointer load. Complete size stays 550 bytes, but first mismatch is +75 and
 six LE sites move. Keep the two deferred caller cleanups inline; expression
 sequencing alone is not evidence of original stack-cleanup scheduling.
 Evidence: `work/dsh-r2-mouse/v3.json` and `HANDOFF.md`.
-
-### PCM input split getter-clobber lifetime boundary
-
-Applying conservative incoming AX/BX getter clobbers to every byte reader still emits 7,120 bytes
-and only 103/128 exact spans. Result-only conservative clobbers leave 102/128
-exact. The first broad mismatch remains the unwanted EDX save/DH load in unsigned
-mono-eight. Applying separate left/right getter contracts to eleven remaining
-signed scaled/resampled stereo shapes gives 7,024 or 7,030 bytes with 118/128
-exact spans. Both first differ at resampled signed stereo-to-mono: 53 versus
-47 bytes, with an unwanted EDX save and DH scratch load for the left sample.
-Neither split recovers the full pair of C loads in resampled signed scaled
-stereo-to-mono (63/67 versus 59 bytes).
-Next try partial-channel selections in other remaining shapes, rather than
-repeat global, result-only, or both-channel split contract matrices.
-Evidence: `work/dsh-r2-pcm-input/RESULTS.md` and
-`work/dsh-r4-pcm-input/RESULTS.md`.
 
 ### Software unsigned integer to float rotate
 

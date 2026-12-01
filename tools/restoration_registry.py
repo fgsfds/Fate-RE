@@ -90,7 +90,8 @@ def switch_groups():
 
 def section_binders():
     """One route for selected switch contexts in linking and attribution."""
-    return {'dispatch_main_menu_':'bind_main_menu_sections',
+    from pcm_byte_layout import PUBLICS as pcm_publics
+    return dict.fromkeys(pcm_publics,'bind_pcm_byte_sections') | {'dispatch_main_menu_':'bind_main_menu_sections',
             'draw_menu_entries_':'bind_menu_entries_sections',
             'menu_local52_':'bind_menu_local52_sections',
             'prompt_video_mode_':'bind_video_prompt_sections',

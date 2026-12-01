@@ -41,10 +41,11 @@ def verified_switch_tables(inventory, filename, obj):
         contexts={leaf_public_name(row['symbol']) for row in routine_rows}
         selected=contexts.intersection(registered)
         if selected:
-            if len(selected)!=1 or contexts!=selected:
+            modules={registered[context] for context in selected}
+            if len(modules)!=1 or contexts!=selected:
                 raise ValueError('Mixed selected switch contexts in attribution')
             from importlib import import_module
-            return import_module(registered[selected.pop()]).verified_context_tables(obj,routine_rows)
+            return import_module(modules.pop()).verified_context_tables(obj,routine_rows)
         return ()
     segments, public_rows = read_object(obj)
     by_name = {name: (seg, offset) for seg, offset, name in public_rows}

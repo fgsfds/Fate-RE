@@ -107,9 +107,14 @@ those expectations. Volatile OMF comments, including timestamps, are not compare
 - The ceiling and floor loops use a jump to a do-while test to preserve the
   original bottom-tested layout. Keep shared-frame continuation declarations
   compatible with their definitions.
-- PCM input uses initialized union storage and empty register bindings for
-  partial-register loads under the Watcom/x86 representation. See the open PCM
-  probe notes before changing getter clobbers or channel lifetimes.
+- PCM input uses initialized union storage under the Watcom/x86 representation.
+  In [pcm_byte_fields](../src/runtime/pcm_byte_fields.c), a genuine 32-bit EAX/EBX
+  input is narrowed to a short, its high byte is updated, and AX/BX is returned.
+  With an ESI pointer, this emits the exact AH/BH load. Narrow AX/BX formals can
+  move the pointer to the stack and add a prologue. Preserve the full incoming
+  register contract; test upper bits, low-byte survival and a single-byte source
+  read. In a complete caller, existing lifetimes can still force a DH temporary;
+  a matching private context does not establish a matching whole caller.
 - In [wallmost](../src/engine/wallmost.c), a volatile union keeps the original
   integer store, x87 conversion, and exponent byte read at one scratch address.
   Without `volatile`, `/4r /s /or /bt=dos` used an ESP temporary, changing both
