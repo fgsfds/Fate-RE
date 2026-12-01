@@ -3742,6 +3742,61 @@ PATH_TARGET_PARTS = (
 )
 PATH_TARGET_POINTERS = {105630: 2637984, 105640: 2637988, 105647: 2638008, 105713: 3130276, 105745: 3130276, 105794: 3130280, 105831: 3130280, 105974: 525016, 106000: 525049, 106125: 525093, 106151: 525127, 106244: 3130280, 106281: 3130280}
 
+PATH_MOVEMENT_PARTS = (
+    ('path_movement_asm_19809', 104457, 12),
+    ('path_movement_asm_19818', 104472, 23),
+    ('path_movement_asm_19831', 104497, 11),
+    ('path_movement_asm_19849', 104521, 62),
+    ('path_movement_asm_1988b', 104587, 4),
+    ('path_movement_asm_1989f', 104607, 4),
+    ('path_movement_asm_198a7', 104615, 4),
+    ('path_movement_asm_198ae', 104622, 2),
+    ('path_movement_asm_198b7', 104631, 2),
+    ('path_movement_asm_198c2', 104642, 11),
+    ('path_movement_asm_198d9', 104665, 2),
+    ('path_movement_asm_198dd', 104669, 2),
+    ('path_movement_asm_198e8', 104680, 5),
+    ('path_movement_asm_19902', 104706, 5),
+    ('path_movement_asm_1990b', 104715, 5),
+    ('path_movement_asm_19919', 104729, 4),
+    ('path_movement_asm_1991f', 104735, 2),
+    ('path_movement_asm_19926', 104742, 9),
+    ('path_movement_asm_19933', 104755, 4),
+    ('path_movement_asm_1993a', 104762, 2),
+    ('path_movement_asm_19941', 104769, 9),
+    ('path_movement_asm_19967', 104807, 45),
+    ('path_movement_asm_199a1', 104865, 6),
+    ('path_movement_asm_199b5', 104885, 2),
+    ('path_movement_asm_199c7', 104903, 7),
+    ('path_movement_asm_199d2', 104914, 10),
+    ('path_movement_asm_199e1', 104929, 16),
+    ('path_movement_asm_199f2', 104946, 3),
+    ('path_movement_asm_19a09', 104969, 29),
+    ('path_movement_asm_19a33', 105011, 22),
+    ('path_movement_asm_19a56', 105046, 67),
+    ('path_movement_asm_19aa0', 105120, 2),
+    ('path_movement_asm_19aad', 105133, 2),
+    ('path_movement_asm_19ab4', 105140, 8),
+    ('path_movement_asm_19ac1', 105153, 28),
+    ('path_movement_asm_19aea', 105194, 13),
+    ('path_movement_asm_19b04', 105220, 13),
+    ('path_movement_asm_19b16', 105238, 17),
+    ('path_movement_asm_19b29', 105257, 1),
+    ('path_movement_asm_19b2d', 105261, 4),
+    ('path_movement_asm_19b33', 105267, 9),
+    ('path_movement_asm_19b40', 105280, 4),
+    ('path_movement_asm_19b58', 105304, 59),
+    ('path_movement_asm_19b95', 105365, 8),
+    ('path_movement_asm_19ba3', 105379, 16),
+    ('path_movement_asm_19bc8', 105416, 1),
+    ('path_movement_asm_19bcd', 105421, 9),
+    ('path_movement_asm_19beb', 105451, 11),
+    ('path_movement_asm_19bf8', 105464, 15),
+    ('path_movement_asm_19c58', 105560, 4),
+    ('path_movement_asm_19c60', 105568, 3),
+)
+PATH_MOVEMENT_POINTERS = {104465: 985564, 104476: 1057472, 104482: 2637984, 104535: 1026452, 104543: 2818208, 104566: 2818208, 104573: 1026452, 104744: 1026452, 104771: 1026452, 104787: 1058474, 104800: 1058474, 104809: 1058474, 104848: 2818208, 104881: 2818208, 104994: 2818208, 105027: 2818208, 105190: 1057472, 105203: 1058975, 105215: 1057472, 105229: 1058975, 105241: 1026452, 105251: 1058975, 105272: 1057472, 105315: 1057472, 105337: 1026452, 105344: 2818208, 105375: 1026452, 105382: 2818208, 105455: 3130306, 105508: 2572320, 105540: 3130280, 105547: 1020436}
+
 ROUTINES = [
     ('allocate_video_dos_memory', 'fate/allocate_video_dos_memory.asm', 'allocate_video_dos_memory.bin', 0x43a50, 216,
      {15: 0x93fec, 28: 0x93fe8, 75: 0x81944, 102: 0x93fec, 113: 0x306b80, 118: 0x43a1d, 129: 0x306b80, 160:
@@ -4592,12 +4647,9 @@ ROUTINES = [
       1227: 0xdad9c, 1233: 0x2840a0, 1254: 0xdad5c, 1260: 0x2840a4, 1286: 0xfe0f8, 1293: 0xff48a, 1309: 0xfabca,
       1380: 0x2840a4, 1386: 0x2840a0, 1414: 0x2840a4, 1420: 0x2840a0, 1448: 0x2840a4, 1454: 0x2840a0, 1482: 0x2840a4,
       1488: 0x2840a0, 1532: 0xff0a0}),
-    ('move_sprite_toward_target', 'fate/sprite_path_motion.asm', 'sprite_path_motion.bin', 0x197f8, 1157,
-     {25: 0xf09dc, 36: 0x1022c0, 42: 0x2840a0, 95: 0xfa994, 103: 0x2b00a0, 126: 0x2b00a0, 133: 0xfa994,
-      304: 0xfa994, 331: 0xfa994, 347: 0x1026aa, 360: 0x1026aa, 369: 0x1026aa, 408: 0x2b00a0, 441: 0x2b00a0,
-      554: 0x2b00a0, 587: 0x2b00a0, 750: 0x1022c0, 763: 0x10289f, 775: 0x1022c0, 789: 0x10289f, 801: 0xfa994,
-      811: 0x10289f, 832: 0x1022c0, 875: 0x1022c0, 897: 0xfa994, 904: 0x2b00a0, 935: 0xfa994, 942: 0x2b00a0,
-      1015: 0x2fc3c2, 1068: 0x274020, 1100: 0x2fc3a8, 1107: 0xf9214}),
+    *((name, 'fate/sprite_path_motion.asm', 'sprite_path_motion.bin', address, size,
+       {site-address: target for site,target in PATH_MOVEMENT_POINTERS.items() if address <= site < address+size})
+      for name,address,size in PATH_MOVEMENT_PARTS),
     *((name, 'fate/sprite_path_target.asm', 'sprite_path_target.bin', address, size,
        {site-address: target for site,target in PATH_TARGET_POINTERS.items() if address <= site < address+size})
       for name,address,size in PATH_TARGET_PARTS),
@@ -5779,7 +5831,7 @@ GROUP_SLICES = {
                 'thline_': (0, 290), 'thlineskipmodify_': (80, 290)}
 
 # The renderers pack their NASM sections in part order.
-for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS, DRAWALLS_PARTS, GETZRANGE_PARTS, CLIPMOVE_PARTS, GETCLIPLINES_PARTS, NEARTAG_PARTS, HITSCAN_PARTS, ROTATED_SPRITE_PARTS, DRAWMAPVIEW_PARTS, CLIPPOLY_PARTS, FILLPOLYGON_PARTS, DRAW_2D_MAP_PARTS, DRAWROOMS_PARTS, SCANSECTOR_PARTS, GROUSCAN_PARTS, MAP_OVERLAY_PARTS, INVENTORY_PANEL_PARTS, SAVE_PREVIEW_PARTS, PATH_TARGET_PARTS):
+for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS, DRAWALLS_PARTS, GETZRANGE_PARTS, CLIPMOVE_PARTS, GETCLIPLINES_PARTS, NEARTAG_PARTS, HITSCAN_PARTS, ROTATED_SPRITE_PARTS, DRAWMAPVIEW_PARTS, CLIPPOLY_PARTS, FILLPOLYGON_PARTS, DRAW_2D_MAP_PARTS, DRAWROOMS_PARTS, SCANSECTOR_PARTS, GROUSCAN_PARTS, MAP_OVERLAY_PARTS, INVENTORY_PANEL_PARTS, SAVE_PREVIEW_PARTS, PATH_TARGET_PARTS, PATH_MOVEMENT_PARTS):
     _group_size = sum(size for _, _, size in _parts)
     _group_offset = 0
     for _name, _, _size in _parts:
@@ -6077,9 +6129,8 @@ DATA_POINTER_SITES = {
                                          871, 893, 899, 920, 926, 956, 962, 977, 1048, 1054, 1082, 1088,
                                          1116, 1122, 1150, 1156, 1200, 1227, 1233, 1254, 1260, 1286, 1293, 1309,
                                          1380, 1386, 1414, 1420, 1448, 1454, 1482, 1488, 1532),
-    'move_sprite_toward_target': (25, 36, 42, 95, 103, 126, 133, 304, 331, 347, 360, 369,
-                                         408, 441, 554, 587, 750, 763, 775, 789, 801, 811, 832, 875,
-                                         897, 904, 935, 942, 1015, 1068, 1100, 1107),
+    **{name: tuple(site-address for site in PATH_MOVEMENT_POINTERS if address <= site < address+size)
+       for name,address,size in PATH_MOVEMENT_PARTS},
     **{name: tuple(site-address for site in PATH_TARGET_POINTERS if address <= site < address+size)
        for name,address,size in PATH_TARGET_PARTS},
     'configure_text_rows_in_text_mode': (12, 53, 89, 203, 215, 315),

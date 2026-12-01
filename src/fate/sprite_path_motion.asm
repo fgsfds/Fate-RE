@@ -1,6 +1,5 @@
 ; Advance a sprite toward a target, probing alternate headings when blocked.
 BITS 32
-ORG 0x197f8
 
 random_value equ 0x602d0
 get_angle equ 0x4c94c
@@ -21,38 +20,38 @@ blocked_steps equ 0x826aa
 avoidance_steps equ 0x8289f
 sector_lotag equ 0x27c3c2
 
-; NASM selects 19 d0 for sbb eax, edx. Watcom used the equivalent 1b c2.
-%macro sbb_eax_edx 0
-    db 0x1b, 0xc2
-%endmacro
 
-move_sprite_toward_target:
-    push esi
-    push edi
-    push ebp
-    sub esp, 0x24
-    push eax
-    mov ebp, edx
-    mov [esp + 0x10], ebx
-    mov [esp + 0x24], cl
+move_sprite_toward_target equ 0x197f8
+.clip_direct_step equ 0x198ed
+.reset_blocked_steps equ 0x19959
+.check_blocked_steps equ 0x19964
+.compare_probe_results equ 0x19a99
+.choose_negative_offset equ 0x19aaf
+.choose_positive_offset equ 0x19abc
+.check_avoidance equ 0x19af7
+.clip_avoidance_step equ 0x19b3c
+.commit_position equ 0x19c07
+.return equ 0x19c76
+
+section .keep_19809 align=1 vstart=0x19809
     cwde
     imul esi, eax, 0x2c
     mov di, [nosplit eax*2 + sprite_actor_index]
-    movsx eax, di
+
+section .keep_19818 align=1 vstart=0x19818 follows=.keep_19809
     mov dx, [nosplit eax*2 + avoidance_angle_offset]
     add esi, sprite_x
     test dx, dx
     jnz near .check_avoidance
-    mov edx, ebx
+
+section .keep_19831 align=1 vstart=0x19831 follows=.keep_19818
     mov eax, ebp
     mov ecx, [esi]
     mov ebx, [esi + 0x4]
     sub eax, ecx
     sub edx, ebx
-    call get_angle
-    and ah, 0x7
-    mov [esi + 0x1c], ax
-    cwde
+
+section .keep_19849 align=1 vstart=0x19849 follows=.keep_19831
     lea ebx, [eax + 0x200]
     and ebx, strict dword 0x7ff
     mov edx, [ticks_per_step]
@@ -66,85 +65,69 @@ move_sprite_toward_target:
     imul edx, [ticks_per_step]
     shl edx, byte 0x2
     imul edx, ecx
-    mov ax, [esi + 0x18]
+
+section .keep_1988b align=1 vstart=0x1988b follows=.keep_19849
     mov [esp + 0x1c], eax
-    mov eax, [esi]
-    mov [esp + 0xc], eax
-    mov eax, [esi + 0x4]
-    mov [esp + 0x8], eax
-    mov eax, [esi + 0x8]
+
+section .keep_1989f align=1 vstart=0x1989f follows=.keep_1988b
     mov ecx, [esp + 0xc]
-    mov [esp + 0x4], eax
+
+section .keep_198a7 align=1 vstart=0x198a7 follows=.keep_1989f
     mov eax, ebx
     sub ebp, ecx
-    sar eax, byte 0xe
+
+section .keep_198ae align=1 vstart=0x198ae follows=.keep_198a7
     mov ecx, ebp
-    call absolute_long
-    mov ebp, eax
+
+section .keep_198b7 align=1 vstart=0x198b7 follows=.keep_198ae
     mov eax, ecx
-    call absolute_long
-    cmp ebp, eax
-    jng short .clamp_y_step
+
+section .keep_198c2 align=1 vstart=0x198c2 follows=.keep_198b7
     mov ebx, ecx
     shl ebx, byte 0xe
-
 .clamp_y_step:
     mov eax, edx
     mov ecx, [esp + 0x10]
-    sar eax, byte 0xe
-    mov ebp, [esp + 0x8]
-    call absolute_long
+
+section .keep_198d9 align=1 vstart=0x198d9 follows=.keep_198c2
     sub ecx, ebp
-    mov ebp, eax
+
+section .keep_198dd align=1 vstart=0x198dd follows=.keep_198d9
     mov eax, ecx
-    call absolute_long
-    cmp ebp, eax
-    jng short .clip_direct_step
+
+section .keep_198e8 align=1 vstart=0x198e8 follows=.keep_198dd
     mov edx, ecx
     shl edx, byte 0xe
 
-.clip_direct_step:
-    push strict byte 0x0
-    xor eax, eax
-    push strict dword 0x3e8
-    mov al, [esi + 0x12]
-    push strict dword 0x1c80
-    shl eax, byte 0x2
-    push eax
+section .keep_19902 align=1 vstart=0x19902 follows=.keep_198e8
     push edx
     lea ecx, [esp + 0x30]
-    lea eax, [esp + 0x20]
+
+section .keep_1990b align=1 vstart=0x1990b follows=.keep_19902
     push ebx
     lea edx, [esp + 0x20]
-    lea ebx, [esp + 0x1c]
-    call clipmove
+
+section .keep_19919 align=1 vstart=0x19919 follows=.keep_1990b
     mov edx, [esp + 0xc]
-    mov eax, [esi]
+
+section .keep_1991f align=1 vstart=0x1991f follows=.keep_19919
     sub eax, edx
-    call absolute_long
+
+section .keep_19926 align=1 vstart=0x19926 follows=.keep_1991f
     mov edx, [ticks_per_step]
     shl edx, byte 0x3
-    cmp eax, edx
-    jnl short .reset_blocked_steps
+
+section .keep_19933 align=1 vstart=0x19933 follows=.keep_19926
     mov ebx, [esp + 0x8]
-    mov eax, [esi + 0x4]
+
+section .keep_1993a align=1 vstart=0x1993a follows=.keep_19933
     sub eax, ebx
-    call absolute_long
+
+section .keep_19941 align=1 vstart=0x19941 follows=.keep_1993a
     mov edx, [ticks_per_step]
     shl edx, byte 0x3
-    cmp eax, edx
-    jnl short .reset_blocked_steps
-    movsx eax, di
-    inc byte [eax + blocked_steps]
-    jmp short .check_blocked_steps
 
-.reset_blocked_steps:
-    movsx eax, di
-    xor dl, dl
-    mov [eax + blocked_steps], dl
-
-.check_blocked_steps:
-    movsx eax, di
+section .keep_19967 align=1 vstart=0x19967 follows=.keep_19941
     mov al, [eax + blocked_steps]
     and eax, strict dword 0xff
     cmp eax, 0x2
@@ -154,68 +137,51 @@ move_sprite_toward_target:
     and edx, strict dword 0x7ff
     add edx, edx
     movsx edx, word [edx + sine_table]
-    mov eax, edx
-    sar edx, byte 0x1f
-    shl edx, byte 0x5
-    sbb_eax_edx
-    sar eax, byte 0x5
+
+section .keep_199a1 align=1 vstart=0x199a1 follows=.keep_19967
     lea edx, [ecx + 0x600]
-    and edx, strict dword 0x7ff
-    movsx edx, word [nosplit edx*2 + sine_table]
+
+section .keep_199b5 align=1 vstart=0x199b5 follows=.keep_199a1
     mov ebx, eax
-    mov eax, edx
-    sar edx, byte 0x1f
-    shl edx, byte 0x5
-    sbb_eax_edx
-    sar eax, byte 0x5
-    mov ecx, [esi + 0x4]
+
+section .keep_199c7 align=1 vstart=0x199c7 follows=.keep_199b5
     mov edx, eax
     mov ebp, [esi + 0x8]
     add ecx, edx
-    mov eax, [esi]
-    mov edx, ecx
+
+section .keep_199d2 align=1 vstart=0x199d2 follows=.keep_199c7
     add eax, ebx
     lea ebx, [esp + 0x18]
     mov [esp + 0x14], eax
-    call update_sector
+
+section .keep_199e1 align=1 vstart=0x199e1 follows=.keep_199d2
     xor ebx, ebx
     mov eax, [esp + 0x18]
     mov [esp + 0x20], ebx
     test ax, ax
     jl short .probe_opposite_side
     cwde
-    push eax
+
+section .keep_199f2 align=1 vstart=0x199f2 follows=.keep_199e1
     push ebp
     mov ebx, ebp
-    mov edx, [esi + 0x4]
-    push ecx
-    mov ecx, [esp + 0x20]
-    mov eax, [esi]
-    push ecx
-    movsx ecx, word [esi + 0x18]
-    call cansee
-    mov [esp + 0x20], eax
 
+section .keep_19a09 align=1 vstart=0x19a09 follows=.keep_199f2
+    mov [esp + 0x20], eax
 .probe_opposite_side:
     movsx ecx, word [esi + 0x1c]
     lea edx, [ecx + 0x400]
     and edx, strict dword 0x7ff
     add edx, edx
     movsx edx, word [edx + sine_table]
-    mov eax, edx
-    sar edx, byte 0x1f
-    shl edx, byte 0x5
-    sbb_eax_edx
-    sar eax, byte 0x5
+
+section .keep_19a33 align=1 vstart=0x19a33 follows=.keep_19a09
     lea edx, [ecx + 0x200]
     and edx, strict dword 0x7ff
     movsx edx, word [nosplit edx*2 + sine_table]
     mov ebx, eax
-    mov eax, edx
-    sar edx, byte 0x1f
-    shl edx, byte 0x5
-    sbb_eax_edx
-    sar eax, byte 0x5
+
+section .keep_19a56 align=1 vstart=0x19a56 follows=.keep_19a33
     mov ecx, [esi + 0x4]
     mov edx, eax
     mov ebp, [esi + 0x8]
@@ -242,27 +208,21 @@ move_sprite_toward_target:
     mov eax, [esi]
     call cansee
 
-.compare_probe_results:
-    mov ebx, [esp + 0x20]
-    cmp ax, bx
+section .keep_19aa0 align=1 vstart=0x19aa0 follows=.keep_19a56
     jnz short .check_second_probe
-    call random_value
-    and eax, 0x1
-    cmp eax, 0x1
+
+section .keep_19aad align=1 vstart=0x19aad follows=.keep_19aa0
     jnz short .choose_positive_offset
 
-.choose_negative_offset:
-    call random_value
+section .keep_19ab4 align=1 vstart=0x19ab4 follows=.keep_19aad
     and ah, 0x1
     add ah, 0x5
     jmp short .store_avoidance_offset
 
-.choose_positive_offset:
-    call random_value
+section .keep_19ac1 align=1 vstart=0x19ac1 follows=.keep_19ab4
     and ah, 0x1
     inc ah
     jmp short .store_avoidance_offset
-
 .check_second_probe:
     movsx eax, bx
     cmp eax, 0x1
@@ -270,45 +230,39 @@ move_sprite_toward_target:
     call random_value
     and ah, 0x1
     inc ah
-
 .store_avoidance_offset:
     and ah, 0x7
-    mov edx, eax
-    movsx eax, di
-    mov [nosplit eax*2 + avoidance_angle_offset], dx
+
+section .keep_19aea align=1 vstart=0x19aea follows=.keep_19ac1
     movsx eax, di
     xor ecx, ecx
     mov [nosplit eax*2 + avoidance_steps], cx
 
-.check_avoidance:
-    movsx ebx, di
-    add ebx, ebx
-    cmp word [ebx + avoidance_angle_offset], 0x0
+section .keep_19b04 align=1 vstart=0x19b04 follows=.keep_19aea
     jz near .commit_position
     mov dx, [ebx + avoidance_steps]
-    mov eax, 0x18
+
+section .keep_19b16 align=1 vstart=0x19b16 follows=.keep_19b04
     inc edx
     mov ebp, [ticks_per_step]
     movsx ecx, dx
     mov [ebx + avoidance_steps], dx
-    mov edx, eax
+
+section .keep_19b29 align=1 vstart=0x19b29 follows=.keep_19b16
     inc ebp
-    sar edx, byte 0x1f
+
+section .keep_19b2d align=1 vstart=0x19b2d follows=.keep_19b29
     idiv ebp
     cmp ecx, eax
-    jl short .clip_avoidance_step
+
+section .keep_19b33 align=1 vstart=0x19b33 follows=.keep_19b2d
     xor ecx, ecx
     mov [ebx + avoidance_angle_offset], cx
 
-.clip_avoidance_step:
-    mov ax, [esi + 0x18]
+section .keep_19b40 align=1 vstart=0x19b40 follows=.keep_19b33
     mov [esp + 0x1c], eax
-    mov eax, [esi]
-    mov [esp + 0xc], eax
-    mov eax, [esi + 0x4]
-    mov [esp + 0x8], eax
-    mov eax, [esi + 0x8]
-    mov [esp + 0x4], eax
+
+section .keep_19b58 align=1 vstart=0x19b58 follows=.keep_19b40
     movsx eax, di
     movsx edx, word [esi + 0x1c]
     movsx eax, word [nosplit eax*2 + avoidance_angle_offset]
@@ -323,78 +277,37 @@ move_sprite_toward_target:
     mov cl, [esp + 0x24]
     shl ebx, byte 0x2
     imul ebx, ecx
-    mov edx, eax
+
+section .keep_19b95 align=1 vstart=0x19b95 follows=.keep_19b58
     and edx, strict dword 0x7ff
     add edx, edx
-    mov ebp, [ticks_per_step]
+
+section .keep_19ba3 align=1 vstart=0x19ba3 follows=.keep_19b95
     movsx edx, word [edx + sine_table]
     imul edx, ebp
     shl edx, byte 0x2
     imul edx, ecx
-    push strict byte 0x0
-    xor eax, eax
-    push strict dword 0x3e8
-    mov al, [esi + 0x12]
-    push strict dword 0x1c80
-    shl eax, byte 0x2
-    push eax
+
+section .keep_19bc8 align=1 vstart=0x19bc8 follows=.keep_19ba3
     push edx
-    lea eax, [esp + 0x20]
+
+section .keep_19bcd align=1 vstart=0x19bcd follows=.keep_19bc8
     lea ecx, [esp + 0x30]
     push ebx
     lea edx, [esp + 0x20]
-    lea ebx, [esp + 0x1c]
-    call clipmove
-    movsx edx, word [esp + 0x1c]
-    mov eax, edx
-    shl eax, byte 0x2
-    add eax, edx
+
+section .keep_19beb align=1 vstart=0x19beb follows=.keep_19bcd
     movsx eax, word [nosplit eax*8 + sector_lotag]
     cmp eax, 0x4
-    jz short .reject_tagged_sector
+
+section .keep_19bf8 align=1 vstart=0x19bf8 follows=.keep_19beb
     cmp eax, strict dword 0x100
     jnz short .commit_position
-
 .reject_tagged_sector:
     mov dword [esp + 0x1c], 0xffffffff
 
-.commit_position:
-    cmp word [esp + 0x1c], 0x0
-    jl short .return
-    mov eax, [esp + 0xc]
-    mov [esi], eax
-    mov eax, [esp + 0x8]
-    mov [esi + 0x4], eax
-    movsx eax, word [esi + 0xe]
-    movsx edx, word [nosplit eax*2 + tile_height]
-    xor eax, eax
-    mov al, [esi + 0x15]
-    mov ebx, eax
-    imul ebx, edx
-    movsx edx, word [esp + 0x1c]
-    mov eax, edx
-    shl eax, byte 0x2
-    add eax, edx
-    movsx edx, di
-    mov eax, [nosplit eax*8 + sector_floor_z]
-    mov ecx, [nosplit edx*4 + actor_z_offset]
-    add ebx, ebx
-    add eax, ecx
-    sub eax, ebx
-    mov [esi + 0x8], eax
+section .keep_19c58 align=1 vstart=0x19c58 follows=.keep_19bf8
     mov bx, [esi + 0x18]
-    mov eax, [esp + 0x1c]
-    cmp ax, bx
-    jz short .return
-    test ax, ax
-    jl short .return
-    movsx edx, ax
-    movsx eax, word [esp]
-    call change_sprite_sector
 
-.return:
-    add esp, 0x28
-    pop ebp
-    pop edi
-    pop esi
-    ret
+section .keep_19c60 align=1 vstart=0x19c60 follows=.keep_19c58
+    cmp ax, bx

@@ -732,3 +732,16 @@ returned local by making the composed normalization service void fixed scale.
 Its private signed-SI preparation and RET remain guarded and unlinked. Verify
 the actual caller EBX/SI inputs and all preserved GPRs; do not infer this from
 the pragma alone or equate the helper with the original input collector.
+
+
+### Signed division by 32
+
+With Watcom 10.5 `/4r /s /or /bt=dos`, ordinary C division `value / 32` for a `long` argument with
+EDX input, EAX result and EAX/EDX clobbers emits the exact 13-byte
+MOV/SAR/SHL/SBB/SAR sequence used by sprite movement. Its private RET is excluded
+from the four linked copies. The `movement_divide_32` context in
+`src/fate/sprite_path_motion.c` supplies all four without instruction strings.
+The movement fixture checks signed boundaries and rounding toward zero directly
+at each placed copy. The original caller's full-path tests also check the probe
+coordinates. Scratch research in `work/movement-div32-research/evidence.json`
+covers 69,760 signed rounding and ABI cases.

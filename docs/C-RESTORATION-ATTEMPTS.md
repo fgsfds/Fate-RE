@@ -938,6 +938,17 @@ Evidence: work/terminal-native-next/prep.c and whole.c.
 
 `dispatch_main_menu`, `/4r /s /or /bt=dos`: 507 C-linked image bytes, 30 C LE sites, and 2 retained ASM body bytes. Four instruction-aligned C phases cover source bytes 0–41 exactly once. The original 32-byte jump table and alignment byte remain assembly; the checked compiler table is unlinked. The 1,442 behavior cases and two controls pass. Watcom emits the shared guard once, linked at two disjoint original addresses: 13 additional linked image bytes and zero new unique compiler bytes. The final 2-byte false-path JMP is the only blocker: Watcom merges the source flow. Preserve its original opcode width. Evidence: `work/menu-guard-build/validation.json`, `work/menu-guard-audit.json`, and `work/menu-guard-handoff.json`.
 
+### Sprite path movement: entry lifetimes
+
+The ordinary-C draft uses 1,136 bytes versus the 1,157-byte reference with
+Watcom 10.5 `/4r /s /or /bt=dos`. It passes the 18 stubbed behavioral cases;
+539 bytes qualify for production placement. The first whole-body mismatch at
+`0x19809` is a volatile stack reload in place of CWDE, followed by EAX-based
+sprite multiplication and a separate ESI base addition. The original keeps
+the unscaled sprite index in EAX and multiplies directly into ESI.
+Try a nonvolatile sprite parameter to retain that shared index, then requalify
+all accepted slices. Evidence is in `work/path-movement-next/evidence.json`.
+
 ### Sprite waypoint target: remaining blocker
 
 The production build links 654 exact bytes across 39 spans from the preserved

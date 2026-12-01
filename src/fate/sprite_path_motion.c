@@ -1,0 +1,153 @@
+/* Movement compiler context. Arithmetic follows the 32-bit Watcom target. */
+typedef unsigned long Dword;
+typedef struct {
+    long x, y, z;
+    short cstat, tile;
+    signed char shade;
+    unsigned char palette, clip_distance, filler, xrepeat, yrepeat;
+    signed char xoffset, yoffset;
+    short sector, status, angle, owner, xvel, yvel, zvel, lotag, hitag, extra;
+} Sprite;
+extern Sprite movement_sprites[];
+extern short sprite_actor_index[], avoidance_angle_offset[], avoidance_steps[];
+extern unsigned char blocked_steps[];
+extern long ticks_per_step, sector_floor_z[], actor_z_offset[];
+extern short sine_table[], tile_height[], sector_lotag[];
+extern unsigned long random_value(void);
+#pragma aux random_value parm [] value [eax] modify exact [eax];
+extern long get_angle(long, long);
+#pragma aux get_angle "getangle_" parm [eax] [edx] value [eax] modify exact [eax];
+extern long absolute_long(long);
+#pragma aux absolute_long parm [eax] value [eax] modify exact [eax];
+extern void update_sector(long, long, short *);
+#pragma aux update_sector "updatesector_" parm [eax] [edx] [ebx] modify exact [eax ebx edx];
+extern int cansee(long,long,long,int,long,long,long,int);
+#pragma aux cansee parm routine [eax] [edx] [ebx] [ecx] value [eax] modify exact [eax ebx ecx edx];
+extern void clipmove(long *,long *,long *,short *,long,long,long,long,long,int);
+#pragma aux clipmove parm routine [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
+extern void change_sprite_sector(int,int);
+#pragma aux change_sprite_sector parm [eax] [edx] modify exact [eax ebx ecx edx];
+#define ADD(a,b) ((long)((Dword)(a)+(Dword)(b)))
+#define SUB(a,b) ((long)((Dword)(a)-(Dword)(b)))
+#define MUL(a,b) ((long)((Dword)(a)*(Dword)(b)))
+#define SHIFT(a,n) ((long)((Dword)(a)<<(n)))
+#define FLOOR(s) sector_floor_z[(long)(short)(s)*10]
+#define LOTAG(s) sector_lotag[(long)(short)(s)*20]
+typedef struct {
+    long z, y, x, target_y, probe_x;
+    short probe_sector, probe_padding;
+    short sector, sector_padding;
+    long first_visible;
+    unsigned char move_scale;
+} MovementFrame;
+typedef union {
+    unsigned long word;
+    struct { unsigned char low, high; } byte;
+} RandomWord;
+
+void move_sprite_toward_target(volatile int,long,long,unsigned char);
+#pragma aux move_sprite_toward_target parm [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
+void move_sprite_toward_target(volatile int sprite_raw,long target_x,long target_y,unsigned char scale)
+{
+    MovementFrame frame;
+    Sprite *sprite;
+    short actor, angle;
+    long xstep, ystep, delta, probe_y;
+    short second_visible;
+    RandomWord random;
+    frame.target_y = target_y;
+    frame.move_scale = scale;
+    sprite = movement_sprites + (short)sprite_raw;
+    actor = sprite_actor_index[(short)sprite_raw];
+    if (avoidance_angle_offset[actor] == 0) {
+        angle = (short)get_angle(SUB(target_x,sprite->x), SUB(frame.target_y,sprite->y));
+        angle &= 2047;
+        sprite->angle = angle;
+        xstep = MUL(SHIFT(MUL(sine_table[(angle+512)&2047],ticks_per_step),2), frame.move_scale);
+        ystep = MUL(SHIFT(MUL(sine_table[angle],ticks_per_step),2), frame.move_scale);
+        frame.sector = sprite->sector;
+        frame.x = sprite->x;
+        frame.y = sprite->y;
+        frame.z = sprite->z;
+        delta = SUB(target_x,frame.x);
+        if (absolute_long(xstep >> 14) > absolute_long(delta))
+            xstep = SHIFT(delta,14);
+        delta = SUB(frame.target_y,frame.y);
+        if (absolute_long(ystep >> 14) > absolute_long(delta))
+            ystep = SHIFT(delta,14);
+        clipmove(&frame.x,&frame.y,&frame.z,&frame.sector,xstep,ystep,
+                 (long)sprite->clip_distance*4,7296,1000,0);
+        if (absolute_long(SUB(sprite->x,frame.x)) < SHIFT(ticks_per_step,3) &&
+            absolute_long(SUB(sprite->y,frame.y)) < SHIFT(ticks_per_step,3))
+            ++blocked_steps[actor];
+        else
+            blocked_steps[actor] = 0;
+        if (blocked_steps[actor] >= 2) {
+            angle = sprite->angle;
+            frame.probe_x = ADD(sprite->x, sine_table[angle&2047] / 32);
+            probe_y = ADD(sprite->y, sine_table[(angle+1536)&2047] / 32);
+            update_sector(frame.probe_x,probe_y,&frame.probe_sector);
+            frame.first_visible = 0;
+            if (frame.probe_sector >= 0)
+                frame.first_visible = cansee(sprite->x,sprite->y,sprite->z,sprite->sector,
+                    frame.probe_x,probe_y,sprite->z,frame.probe_sector);
+            angle = sprite->angle;
+            frame.probe_x = ADD(sprite->x, sine_table[(angle+1024)&2047] / 32);
+            probe_y = ADD(sprite->y, sine_table[(angle+512)&2047] / 32);
+            update_sector(frame.probe_x,probe_y,&frame.probe_sector);
+            second_visible = 0;
+            if (frame.probe_sector >= 0)
+                second_visible = (short)cansee(sprite->x,sprite->y,sprite->z,sprite->sector,
+                    frame.probe_x,probe_y,sprite->z,frame.probe_sector);
+            if (second_visible == (short)frame.first_visible) {
+                if ((random_value()&1) == 1)
+                    goto negative_offset;
+            } else if ((short)frame.first_visible == 1) {
+negative_offset:
+                random.word = random_value();
+                random.byte.high &= 1;
+                random.byte.high += 5;
+                goto store_offset;
+            }
+            random.word = random_value();
+            random.byte.high &= 1;
+            ++random.byte.high;
+store_offset:
+            random.byte.high &= 7;
+            avoidance_angle_offset[actor] = (short)random.word;
+            avoidance_steps[actor] = 0;
+        }
+    }
+    if (avoidance_angle_offset[actor] != 0) {
+        avoidance_steps[actor] = (short)((unsigned short)avoidance_steps[actor] + 1);
+        if (avoidance_steps[actor] >= 24 / ADD(ticks_per_step,1))
+            avoidance_angle_offset[actor] = 0;
+        frame.sector = sprite->sector;
+        frame.x = sprite->x;
+        frame.y = sprite->y;
+        frame.z = sprite->z;
+        angle = (short)ADD(sprite->angle, avoidance_angle_offset[actor]);
+        xstep = MUL(SHIFT(MUL(sine_table[(angle+512)&2047],ticks_per_step),2),frame.move_scale);
+        ystep = MUL(SHIFT(MUL(sine_table[angle&2047],ticks_per_step),2),frame.move_scale);
+        clipmove(&frame.x,&frame.y,&frame.z,&frame.sector,xstep,ystep,
+                 (long)sprite->clip_distance*4,7296,1000,0);
+        if (LOTAG(frame.sector)==4 || LOTAG(frame.sector)==256)
+            frame.sector = -1;
+    }
+    if (frame.sector >= 0) {
+        sprite->x = frame.x;
+        sprite->y = frame.y;
+        sprite->z = SUB(ADD(FLOOR(frame.sector),actor_z_offset[actor]),
+                        SHIFT(MUL(tile_height[sprite->tile],sprite->yrepeat),1));
+        if (frame.sector != sprite->sector && frame.sector >= 0)
+            change_sprite_sector((short)sprite_raw,frame.sector);
+    }
+}
+
+#pragma code_seg("MVDIV32")
+long movement_divide_32(long);
+#pragma aux movement_divide_32 parm [edx] value [eax] modify exact [eax edx];
+long movement_divide_32(long value)
+{
+    return value / 32;
+}
