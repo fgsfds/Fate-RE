@@ -975,21 +975,22 @@ lifetimes. Next retain the interrupt prefix and isolate partial-sum lifetimes. C
 
 Watcom 10.5 with `/4r /s /or /bt=dos` rejects `__int64`. An unsigned pair adds the low word, then emits `CMP/SETB` and two high-word adds in place of the original `ADC`. A right-shift/left-shift/OR pair likewise expands instead of emitting `SHRD`. Probe pinned compiler built-ins or a same-version C idiom that exposes the carry and paired shift before changing the production spans.
 
-### Menu entries: original local frame
+### Menu entries: original local frame and helper edges
 
 Watcom 10.5 `/4r /s /or /bt=dos` produces a 1,350-byte whole C routine
-versus 1,532 original bytes. The first mismatch at `0x38ac5` reserves 12
-local bytes instead of 24; the row-pointer load at `0x38b2f` uses ESP+0x24
-instead of ESP+0x30. Keep both in assembly and preserve all 270 accepted bytes.
-The nonvolatile six-word struct trial instead reserves 36 bytes, adds three
-spills and moves the row array to EBP, losing the accepted heading layout.
-Do not repeat that aggregate-frame probe. Both candidates pass the 34-case
-behavioral oracle, which does not qualify their unmatched bytes.
+versus 1,532 original bytes. At `0x38ac5` it reserves 12 local bytes instead
+of 24; at `0x38b2f` it loads the row pointer from ESP+0x24 instead of +0x30.
+Keep both operations in assembly. The six-word struct trial reserves 36 bytes,
+adds spills and moves the row array to EBP; do not repeat it.
 
-Keep `enthead.c` as the production-context reference. The negative packet
-`work/menu-entries-next/FRAME-TRIAL.md` records two isolated row-Y arithmetic
-leads at `[0x38c62,0x38c7c)` and `[0x38c7e,0x38c92)`, totaling 46 bytes
-and three DATA sites. Next probe ordinary C helpers with the actual EBP row
-pointer and EDI quarter-height inputs. Preserve the interior shared entry
-at `0x38c74` and fallback continuation at `0x38c94`; do not substitute the
-failed whole struct context.
+Preserve the 270-byte `enthead.c` context and the 81-byte `rowyedge.c` helper
+selections, for 351 accepted bytes. The helper's remaining 14 bytes are original
+branch edges and `MOV EDI,EAX`. Forcing its final return through EAX recovers
+that move but changes the shared arithmetic and loses existing coverage.
+Evidence: `work/menu-row-y-next/REPORT.md` and `RETURN-TRIAL.md`.
+
+Next work on the height prepass or row-drawing bodies while preserving the
+accepted contexts. The shared entry at `0x38c74` requires EAX=2h or 3h,
+EDX=200 and EDI=h>>2; the retained move at `0x38c7a` commits the result.
+The fallback at `0x38c94` is now C-backed. Full-routine behavioral success
+does not qualify its unmatched frame/register operations.

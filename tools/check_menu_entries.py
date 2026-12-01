@@ -2,7 +2,9 @@
 import argparse
 from pathlib import Path
 from struct import pack, unpack, pack_into
-from differential import Machine, Contract, Region
+from differential import Machine, Contract, Region, REGISTERS
+from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_MEM_WRITE
+from unicorn.x86_const import UC_X86_REG_EIP
 from le_fixups import read_le_fixups, pointer_range
 
 ENTRY, TABLE, GROUP_SIZE = 0x38ac0, 0x38aa4, 1560
@@ -187,11 +189,60 @@ def exercise(code,case):
     assert m.read(DS+0x12ddc,4)==pack('<i',initial_y(case)),case['name']
     assert m.read(HEAP,0x2000)==expected_memory,case['name']
 
+def check_row_layout(code):
+    """Check every row identity and signed/wrapped arithmetic, including the shared entry."""
+    cpu=Uc(UC_ARCH_X86,UC_MODE_32)
+    cpu.mem_map(0,0x400000)
+    cpu.mem_write(TABLE,code)
+    sentinels=dict(eax=0x12345678,ebx=0x23456789,ecx=0x3456789a,
+                   edx=0x456789ab,esi=0x56789abc,edi=0xdeadbeef,
+                   ebp=HEAP,esp=STACK,eflags=0x202)
+    samples=(-0x80000000,-0x7fffffff,-1025,-1024,-17,-8,-7,-5,-4,-3,-2,-1,
+             0,1,2,3,4,5,7,8,11,17,23,32,127,1024,0x7ffffffe,0x7fffffff)
+    def forbidden_write(_cpu,_access,_address,_size,_value,_data):
+        raise AssertionError('row layout wrote memory')
+    hook=cpu.hook_add(UC_HOOK_MEM_WRITE,forbidden_write)
+    checks=0
+    def run(start,state,expected):
+        for name,value in state.items():
+            cpu.reg_write(REGISTERS[name],u32(value))
+        cpu.emu_start(start,0x38c99,count=50)
+        assert cpu.reg_read(UC_X86_REG_EIP)==0x38c99
+        assert all(cpu.reg_read(REGISTERS[name])==u32(value)
+                   for name,value in expected.items()),(hex(start),state,expected)
+    try:
+        for height in samples:
+            cpu.mem_write(DS+0x12e04,pack('<i',height))
+            for identity in ('audio','limits','extra_help','keys','options',None):
+                state=dict(sentinels,ebp=DS+IDENTITIES[identity] if identity else HEAP)
+                result={k:v for k,v in state.items() if k!='eflags'}
+                if identity in ('audio','limits'):
+                    result['edi']=16
+                elif identity in ('extra_help','keys'):
+                    factor=3 if identity=='extra_help' else 2
+                    base=200-factor*height
+                    result.update(eax=u32(base-height//4),edx=u32(base),edi=u32(base-height//4))
+                else:
+                    result['edi']=100
+                run(0x38c3a,state,result)
+                checks+=1
+            for factor in (2,3):
+                state=dict(sentinels,eax=u32(factor*height),edx=200,edi=u32(height//4))
+                base=200-factor*height
+                result={k:v for k,v in state.items() if k!='eflags'}
+                result.update(eax=u32(base-height//4),edx=u32(base),edi=u32(base-height//4))
+                run(0x38c74,state,result)
+                checks+=1
+    finally:
+        cpu.hook_del(hook)
+    return checks
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--exe',type=Path,required=True)
     args=parser.parse_args()
     code=linked_body(args.exe.read_bytes())
+    arithmetic_checks=check_row_layout(code)
     for case in cases():
         exercise(code,case)
     named={case['name']:case for case in cases()}
@@ -208,7 +259,16 @@ def main():
         except AssertionError:
             continue
         raise AssertionError(f'menu entry mutation survived at {address:#x}')
-    print(f'PASS: {len(cases())} menu entry rendering cases and three mutations; renderer/text/strlen stubbed')
+    for address,before,after in ((0x38c6c,2,1),(0x38c91,0xc0,0xd0)):
+        offset=address-TABLE
+        assert code[offset]==before
+        altered=code[:offset]+bytes([after])+code[offset+1:]
+        try:
+            check_row_layout(altered)
+        except AssertionError:
+            continue
+        raise AssertionError(f'row arithmetic mutation survived at {address:#x}')
+    print(f'PASS: {len(cases())} menu cases, {arithmetic_checks} row-layout checks and five mutations; renderer/text/strlen stubbed')
 
 if __name__=='__main__':
     main()

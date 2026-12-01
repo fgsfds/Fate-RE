@@ -22,7 +22,7 @@ Stop at the first useful answer; preserve its exact source before further work.
 Record source/object/tool hashes, flags, complete context, selected spans,
 LE sites/classes/targets, excluded wrappers and first mismatch. Separate fresh
 research from requalification of preserved candidates. Release the lease on
-completion or failure only after DOSBox is absent. On a new pause, stop launches
+completion or failure only after Fate-owned DOSBox is absent. On a new pause, stop launches
 and observe the live job; return its handle if still running. No shared edits,
 acceptance, commits, push or children.
 

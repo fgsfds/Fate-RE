@@ -4,6 +4,13 @@ Run from the repository root with 64-bit Python 3.12. The exact build no longer
 requires PowerShell; `tools/run_engine_dos.ps1 -Leaves` remains a compatibility
 wrapper. Compiler invocations remain pinned, windowless Watcom 10.5 in DOSBox.
 
+Serialize the parent and children for this Fate checkout. Check emulator ownership
+by the pinned executable path or a configuration under this checkout's work/
+directory, and wait for the owned process to exit before the next launch.
+Known isolated emulator builds for other repositories are outside this lease;
+leave them untouched. Treat an unknown owner as active until identified.
+
+
 ## Choosing a matching C implementation
 
 For another DOS Build game, establish the executable revision, memory layout, compiler version, options and calling convention first. The examples below use Fate's Watcom 10.5 register ABI and LE executable. Keep an exact assembly build as a baseline while replacing one coherent operation at a time. When historical C is available, compiling it directly can be the shortest route from that baseline to an exact replacement.

@@ -7219,6 +7219,16 @@ for _actor_layout in BOARD_ACTOR_PLACEMENT_LAYOUTS:
     OBJECT_NAMES.update({p['symbol']: _actor_layout['context']['object'] for p in _actor_layout['phases']})
 OBJECT_NAMES.update({'menu_entries_heading_':'entdraw','menu_entries_title_':'entdraw','menu_entries_saved_regs_':'entdraw'})
 
+OBJECT_NAMES.update({
+    'menu_row_y_38c3a_': 'menurwy',
+    'menu_row_y_38c42_': 'menurwy',
+    'menu_row_y_38c49_': 'menurwy',
+    'menu_row_y_38c51_': 'menurwy',
+    'menu_row_y_38c62_': 'menurwy',
+    'menu_row_y_38c7e_': 'menurwy',
+    'menu_row_y_38c94_': 'menurwy',
+})
+
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

@@ -31329,6 +31329,41 @@ LEAF_CODE_SLICES.update({
     'menu_entries_saved_regs_': ('draw_menu_entries_',0,3,1350),
 })
 
+DATA_OFFSETS.update({
+    '_audio_entries': 1525224,
+    '_limits_entries': 1525256,
+    '_menu_row_height': 77312,
+    '_help_extra_entries': 1525120,
+    '_key_confirm_entries': 1524192,
+})
+LEAVES.update({
+    'menu_row_y_38c3a_': (385594, 6),
+    'menu_row_y_38c42_': (385602, 5),
+    'menu_row_y_38c49_': (385609, 6),
+    'menu_row_y_38c51_': (385617, 15),
+    'menu_row_y_38c62_': (385634, 24),
+    'menu_row_y_38c7e_': (385662, 20),
+    'menu_row_y_38c94_': (385684, 5),
+})
+LEAF_CODE_SLICES.update({
+    'menu_row_y_38c3a_': ('menu_row_initial_y_', 0, 6, 104),
+    'menu_row_y_38c42_': ('menu_row_initial_y_', 8, 13, 104),
+    'menu_row_y_38c49_': ('menu_row_initial_y_', 18, 24, 104),
+    'menu_row_y_38c51_': ('menu_row_initial_y_', 26, 41, 104),
+    'menu_row_y_38c62_': ('menu_row_initial_y_', 43, 67, 104),
+    'menu_row_y_38c7e_': ('menu_row_initial_y_', 72, 92, 104),
+    'menu_row_y_38c94_': ('menu_row_initial_y_', 94, 99, 104),
+})
+LEAF_CONTEXT_SHA256.update({
+    'menu_row_initial_y_': 'b4b277a39f331b55c75f5033ddd5cd4e05e5337b663279904d273fc53024511c',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'menu_row_initial_y_': {2: ('_audio_entries', False, 0), 20: ('_limits_entries', False, 0), 28: ('_menu_row_height', False, 4), 37: ('_help_extra_entries', False, 0), 45: ('_menu_row_height', False, 4), 74: ('_key_confirm_entries', False, 0), 81: ('_menu_row_height', False, 4)},
+})
+LEAF_CONTEXT_RECORDS.update({
+    'menu_row_initial_y_': {'flat_groups': [2], 'fixups': [[1, 2, 4, 9, False, [1, 2], [2, 1], 0, '_audio_entries'], [1, 20, 4, 9, False, [1, 2], [2, 2], 0, '_limits_entries'], [1, 28, 4, 9, False, [1, 2], [2, 3], 0, '_menu_row_height'], [1, 37, 4, 9, False, [1, 2], [2, 4], 0, '_help_extra_entries'], [1, 45, 4, 9, False, [1, 2], [2, 3], 0, '_menu_row_height'], [1, 74, 4, 9, False, [1, 2], [2, 5], 0, '_key_confirm_entries'], [1, 81, 4, 9, False, [1, 2], [2, 3], 0, '_menu_row_height']]},
+})
+
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
