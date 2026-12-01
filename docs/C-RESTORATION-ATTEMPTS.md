@@ -983,7 +983,7 @@ of 24; at `0x38b2f` it loads the row pointer from ESP+0x24 instead of +0x30.
 Keep both operations in assembly. The six-word struct trial reserves 36 bytes,
 adds spills and moves the row array to EBP; do not repeat it.
 
-Preserve the heading/title, row-origin and row-rendering selections: 755 accepted
+Preserve the heading/title, row-origin and row-rendering selections: 813 accepted
 bytes. The row-origin helper retains 14 original branch/move bytes; forcing
 its return through EAX loses existing shared arithmetic coverage.
 
@@ -1006,9 +1006,8 @@ contains an extra word and the compiler saves EBP; keep its frame accesses
 excluded. Next isolate the post-selection path with the actual EBP caption
 and a 48-byte formal, preserving callback-sensitive font/width reloads.
 Evidence: `work/menu-toggle-next/togframe.proof.json` and
-`work/menu-toggle-build/validation.json`. The 58-byte right-aligned case
-`[0x38fb2,0x38fec)` is the next independent target. Writable EBP auxiliaries
-remain unsupported.
+`work/menu-toggle-build/validation.json`. Writable EBP auxiliaries remain
+unsupported.
 
 The shared row-origin entry at `0x38c74` requires EAX=2h or 3h,
 EDX=200 and EDI=h>>2; the retained move at `0x38c7a` commits the result.

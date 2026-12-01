@@ -31608,6 +31608,29 @@ LEAF_CONTEXT_RECORDS.update({
     'menu_toggle_context_': {'flat_groups': [2], 'fixups': [[1, 17, 4, 9, False, [1, 2], [2, 1], 0, '_small_text_character_widths'], [1, 50, 4, 9, True, [1, 2], [2, 2], 0, 'draw_menu_text_'], [1, 70, 4, 9, False, [1, 2], [2, 3], 0, '_menu_on_caption'], [1, 77, 4, 9, False, [1, 2], [2, 4], 0, '_menu_off_caption'], [1, 114, 4, 9, True, [1, 2], [2, 5], 0, 'strlen_'], [1, 120, 4, 9, False, [1, 2], [2, 1], 0, '_small_text_character_widths'], [1, 146, 4, 9, False, [1, 2], [2, 1], 0, '_small_text_character_widths'], [1, 168, 4, 9, True, [1, 2], [2, 2], 0, 'draw_menu_text_'], [1, 181, 4, 9, False, [1, 2], [2, 6], 0, '_menu_row_height'], [1, 188, 4, 9, True, [1, 2], [2, 7], 0, 'menu_toggle_continue_']]},
 })
 
+DATA_OFFSETS.update({
+    '_small_text_character_widths': 77300,
+})
+FUNCTION_ADDRESSES.update({
+    'strlen_': 394113,
+    'menu_right_continue_': 233101,
+})
+LEAVES.update({
+    'menu_right_38fb2_': (386482, 58),
+})
+LEAF_CODE_SLICES.update({
+    'menu_right_38fb2_': ('menu_right_context_', 0, 58, 58),
+})
+LEAF_CONTEXT_SHA256.update({
+    'menu_right_context_': '3dc80639329b737a8705b999bdfdc93642173d75859314d8445898cb97a37c1e',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'menu_right_context_': {7: ('strlen_', True, 0), 23: ('_small_text_character_widths', False, 0), 37: ('_small_text_character_widths', False, 0), 54: ('menu_right_continue_', True, 0)},
+})
+LEAF_CONTEXT_RECORDS.update({
+    'menu_right_context_': {'flat_groups': [2], 'fixups': [[1, 7, 4, 9, True, [1, 2], [2, 1], 0, 'strlen_'], [1, 23, 4, 9, False, [1, 2], [2, 2], 0, '_small_text_character_widths'], [1, 37, 4, 9, False, [1, 2], [2, 2], 0, '_small_text_character_widths'], [1, 54, 4, 9, True, [1, 2], [2, 3], 0, 'menu_right_continue_']]},
+})
+
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

@@ -54,6 +54,8 @@ draw_menu_entries.branch_38dae equ 0x38dae
 draw_menu_entries.entry_case_38eac equ 0x38eac
 draw_menu_entries.branch_38f6b equ 0x38f6b
 
+draw_menu_entries.entry_case_38fb2 equ 0x38fb2
+
 section .keep_38ac0 align=1 vstart=0x38aa2
     db 0x8b, 0xc0 ; mov eax, eax using the original alignment encoding
 
@@ -316,27 +318,11 @@ section .keep_38fa0 align=1 vstart=0x38fa0 follows=.keep_38f90
     mov eax, [esp + 0x1c]
     mov esi, [esp + 0x30]
 
-section .keep_38fb2 align=1 vstart=0x38fb2 follows=.keep_38fa0
-.entry_case_38fb2:
-    mov eax, ebp
-    mov edx, [esp + 0x18]
-    call strlen
-    mov edx, [edx]
-    mov esi, eax
-    movsx eax, word [edx + 0x13]
-    imul esi, [nosplit eax*4 + frame_state_12df4]
-    mov ebx, 0x140
-    sub ebx, esi
-    mov ecx, [nosplit eax*4 + frame_state_12df4]
-    mov esi, ebx
-    sub esi, ecx
-    mov eax, [esp + 0x18]
-    mov [edx + 0xf], si
-    jmp near .branch_38e8d
+section .keep_38fec align=1 vstart=0x38fec follows=.keep_38fa0
 .entry_case_38fec:
     mov dword [esp + 0xc], 0x80
 
-section .keep_39006 align=1 vstart=0x39006 follows=.keep_38fb2
+section .keep_39006 align=1 vstart=0x39006 follows=.keep_38fec
     mov eax, [esp + 0x18]
 
 section .keep_3900c align=1 vstart=0x3900c follows=.keep_39006

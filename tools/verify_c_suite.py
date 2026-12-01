@@ -7309,6 +7309,10 @@ OBJECT_NAMES.update({
     'menu_toggle_39088_': 'mntoggle',
 })
 
+OBJECT_NAMES.update({
+    'menu_right_38fb2_': 'mnright',
+})
+
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
