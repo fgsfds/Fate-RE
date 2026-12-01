@@ -67,8 +67,9 @@ def initial_y(case):
         return 200-(3 if ident=='extra_help' else 2)*HEIGHTS[1]-(HEIGHTS[1]//4)
     return 100
 
-def expected(case):
+def expected(case,advances=None):
     calls=[]
+    advances=[] if advances is None else advances
     def tile(x,y,zoom,number,shade=0,flags=0x12):
         calls.append(('tile',s32(x<<16),s32(y<<16),zoom,0,number,shade,0,flags,0,0,639,399))
     heading=s16(case['heading'])
@@ -80,6 +81,7 @@ def expected(case):
     changes=[]
     for i,r in enumerate(case['rows'][:max(0,case.get('count',len(case['rows'])))]):
         if not r['flags']:
+            advances.append((i,y,False))
             continue
         font,kind,text=r['font'],r['kind'],r['caption']
         shade=-1 if case['selected']==i else 8
@@ -119,6 +121,7 @@ def expected(case):
                 tile(x+3,y+1,65536,0x877)
             y+=HEIGHTS[font]
         changes.append((i,changed))
+        advances.append((i,y,kind not in range(1,7)))
     return calls,changes
 
 def linked_body(executable):
@@ -151,7 +154,8 @@ def exercise(code,case):
     m.write(DS+0x1f310c,pack('<h',case['width']))
     m.write(DS+0x287e8c,pack('<ii',400,640))
     m.write(DS+0xcef,b'ON \0OFF\0')
-    expect_calls,changes=expected(case)
+    advances=[]
+    expect_calls,changes=expected(case,advances)
     expected_memory=bytearray(m.read(HEAP,0x2000))
     for i,fields in changes:
         for name,value in fields.items():
@@ -178,6 +182,23 @@ def exercise(code,case):
         args+=unpack('<8i',machine.read(machine.register('esp')+4,32))
         actual.append(('tile',*args))
         return changed
+    observed_advances=[]
+    def advance(machine):
+        position=len(observed_advances)
+        assert position<len(advances),case['name']
+        index,y,plain=advances[position]
+        esp=machine.register('esp')
+        assert esp==STACK-44,(case['name'],'continuation ESP',hex(esp))
+        assert unpack('<i',machine.read(esp+0x1c,4))[0]==index
+        assert machine.register('edi')==u32(y),(case['name'],'continuation Y',index)
+        if plain:
+            assert machine.register('ebp')==HEAP+0x1000+index*0x40,(case['name'],'caption EBP')
+            if case['rows'][index]['font']:
+                assert machine.register('esi')==rows,(case['name'],'rows ESI')
+        observed_advances.append(index)
+        return {}
+    # Observe the original loop increment without adding a call or return word.
+    m.stubs[0x390a0]=advance
     m.stub(LENGTH,length)
     for address,callback,cleanup in ((TEXT,text,4),(TILE,tile,32)):
         m.add_code(address,b'\xc2'+pack('<H',cleanup))
@@ -186,6 +207,7 @@ def exercise(code,case):
                ebx=0xabc00000|(case['heading']&0xffff),ecx=0x89abcdef,
                esi=0x11223344,edi=0x55667788,ebp=0x99aabbcc,eflags=0x202),(rows,))
     assert actual==expect_calls,(case['name'],actual,expect_calls)
+    assert len(observed_advances)==len(advances),case['name']
     assert m.read(DS+0x12ddc,4)==pack('<i',initial_y(case)),case['name']
     assert m.read(HEAP,0x2000)==expected_memory,case['name']
 
@@ -250,6 +272,7 @@ def main():
         (0x38b41,b'\x23',b'\x24','title_options'),
         (TABLE+8,pack('<I',0x38eac),pack('<I',0x38e1d),'seven_types'),
         (0x38ce5,b'\x11',b'\x0f','seven_types'),
+        (0x38da9,b'\xe9',b'\xe8','font_zero_plain'),
     ):
         offset=address-TABLE
         assert code[offset:offset+len(before)]==before,hex(address)
@@ -268,7 +291,7 @@ def main():
         except AssertionError:
             continue
         raise AssertionError(f'row arithmetic mutation survived at {address:#x}')
-    print(f'PASS: {len(cases())} menu cases, {arithmetic_checks} row-layout checks and five mutations; renderer/text/strlen stubbed')
+    print(f'PASS: {len(cases())} menu cases, {arithmetic_checks} row-layout checks and six mutations; renderer/text/strlen stubbed')
 
 if __name__=='__main__':
     main()

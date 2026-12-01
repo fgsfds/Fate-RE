@@ -983,14 +983,18 @@ of 24; at `0x38b2f` it loads the row pointer from ESP+0x24 instead of +0x30.
 Keep both operations in assembly. The six-word struct trial reserves 36 bytes,
 adds spills and moves the row array to EBP; do not repeat it.
 
-Preserve the 270-byte `enthead.c` context and the 81-byte `rowyedge.c` helper
-selections, for 351 accepted bytes. The helper's remaining 14 bytes are original
-branch edges and `MOV EDI,EAX`. Forcing its final return through EAX recovers
-that move but changes the shared arithmetic and loses existing coverage.
-Evidence: `work/menu-row-y-next/REPORT.md` and `RETURN-TRIAL.md`.
+Preserve the heading/title, row-origin and plain-row selections: 417 accepted
+bytes. The row-origin helper retains 14 original branch/move bytes; forcing
+its return through EAX loses existing shared arithmetic coverage.
 
-Next work on the height prepass or row-drawing bodies while preserving the
-accepted contexts. The shared entry at `0x38c74` requires EAX=2h or 3h,
+The plain-row compiler context (`menu_plain_row.c`) reserves a private dword
+for the slot across strlen and jumps to `0x390a0` without releasing it.
+Its 66 selected bytes avoid that private frame. The unselected pause lookup
+uses EDX instead of the original EAX; next isolate its 13-byte font-height
+lookup as a frameless C helper, then tackle the centered-draw setup.
+Evidence: `work/menu-plain-next/plainlive.proof.json`,
+`work/menu-plain-build/validation.json`.
+
+The shared row-origin entry at `0x38c74` requires EAX=2h or 3h,
 EDX=200 and EDI=h>>2; the retained move at `0x38c7a` commits the result.
-The fallback at `0x38c94` is now C-backed. Full-routine behavioral success
-does not qualify its unmatched frame/register operations.
+Full-routine behavioral success does not qualify unmatched frame operations.

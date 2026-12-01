@@ -49,6 +49,8 @@ draw_menu_entries.branch_38c74 equ 0x38c74
 draw_menu_entries.branch_38c7e equ 0x38c7e
 draw_menu_entries.branch_38c94 equ 0x38c94
 
+draw_menu_entries.branch_38dae equ 0x38dae
+
 section .keep_38ac0 align=1 vstart=0x38aa2
     db 0x8b, 0xc0 ; mov eax, eax using the original alignment encoding
 
@@ -202,25 +204,14 @@ section .keep_38c99 align=1 vstart=0x38c99 follows=.keep_38c92
 .entry_case_38d76:
     mov eax, [esp + 0x1c]
     mov edx, [esp + 0x30]
-    shl eax, byte 0x2
-    add edx, eax
-    mov eax, [edx]
-    mov cx, [eax + 0x13]
+
+section .keep_38d89 align=1 vstart=0x38d89 follows=.keep_38c99
     mov [esp + 0x10], edx
-    test cx, cx
-    jnz short .branch_38dae
-    movsx edx, cx
+
+section .keep_38d95 align=1 vstart=0x38d95 follows=.keep_38d89
     mov ebx, [esp + 0x14]
-    push edx
-    mov ecx, ebp
-    movsx edx, word [eax + 0x11]
-    movsx eax, word [eax + 0xf]
-    call draw_menu_text
-    jmp near .branch_390a0
-.branch_38dae:
-    mov eax, ebp
-    call strlen
-    mov esi, eax
+
+section .keep_38db7 align=1 vstart=0x38db7 follows=.keep_38d95
     mov eax, [edx]
     movsx ebx, word [eax + 0x13]
     imul esi, [nosplit ebx*4 + frame_state_12df4]
@@ -232,8 +223,8 @@ section .keep_38c99 align=1 vstart=0x38c99 follows=.keep_38c92
     mov ecx, ebp
     sub eax, esi
     mov esi, [esp + 0x34]
-    call draw_menu_text
-    cmp esi, frame_state_174028
+
+section .keep_38de6 align=1 vstart=0x38de6 follows=.keep_38db7
     jnz short .branch_38e07
     mov eax, [esp + 0x10]
     mov eax, [eax]
@@ -246,8 +237,8 @@ section .keep_38c99 align=1 vstart=0x38c99 follows=.keep_38c92
     jmp near .branch_390a0
 .branch_38e07:
     mov eax, [esp + 0x10]
-    mov eax, [eax]
-    movsx eax, word [eax + 0x13]
+
+section .keep_38e11 align=1 vstart=0x38e11 follows=.keep_38de6
     add edi, [nosplit eax*4 + frame_state_12e0c]
     jmp near .branch_390a0
 .entry_case_38e1d:

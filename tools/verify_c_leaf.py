@@ -31364,6 +31364,46 @@ LEAF_CONTEXT_RECORDS.update({
     'menu_row_initial_y_': {'flat_groups': [2], 'fixups': [[1, 2, 4, 9, False, [1, 2], [2, 1], 0, '_audio_entries'], [1, 20, 4, 9, False, [1, 2], [2, 2], 0, '_limits_entries'], [1, 28, 4, 9, False, [1, 2], [2, 3], 0, '_menu_row_height'], [1, 37, 4, 9, False, [1, 2], [2, 4], 0, '_help_extra_entries'], [1, 45, 4, 9, False, [1, 2], [2, 3], 0, '_menu_row_height'], [1, 74, 4, 9, False, [1, 2], [2, 5], 0, '_key_confirm_entries'], [1, 81, 4, 9, False, [1, 2], [2, 3], 0, '_menu_row_height']]},
 })
 
+DATA_OFFSETS.update({
+    '_small_text_character_widths': 77300,
+    '_pause_entries': 1523752,
+    '_menu_plain_row_height': 77324,
+})
+FUNCTION_ADDRESSES.update({
+    'draw_menu_text_': 231123,
+    'rotatesprite_': 356737,
+    'strlen_': 394113,
+    'small_text_return_': 231117,
+    'menu_plain_next_row_': 233632,
+})
+LEAVES.update({
+    'menu_plain_38d7e_': (385918, 7),
+    'menu_plain_38d85_': (385925, 4),
+    'menu_plain_38d8d_': (385933, 8),
+    'menu_plain_38d99_': (385945, 21),
+    'menu_plain_38dae_': (385966, 9),
+    'menu_plain_38ddb_': (386011, 11),
+    'menu_plain_38e0b_': (386059, 6),
+})
+LEAF_CODE_SLICES.update({
+    'menu_plain_38d7e_': ('menu_plain_context_', 11, 18, 182),
+    'menu_plain_38d85_': ('menu_plain_context_', 23, 27, 182),
+    'menu_plain_38d8d_': ('menu_plain_context_', 31, 39, 182),
+    'menu_plain_38d99_': ('menu_plain_context_', 43, 64, 182),
+    'menu_plain_38dae_': ('menu_plain_context_', 64, 73, 182),
+    'menu_plain_38ddb_': ('menu_plain_context_', 116, 127, 182),
+    'menu_plain_38e0b_': ('menu_plain_context_', 162, 168, 182),
+})
+LEAF_CONTEXT_SHA256.update({
+    'menu_plain_context_': '49abf8a5532d7d64eeb3b64ad2f37ad982160682167c544a9b4f1e4f51724939',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'menu_plain_context_': {55: ('draw_menu_text_', True, 0), 60: ('menu_plain_next_row_', True, 0), 67: ('strlen_', True, 0), 85: ('_small_text_character_widths', False, 0), 117: ('draw_menu_text_', True, 0), 123: ('_pause_entries', False, 0), 142: ('_menu_plain_row_height', False, 0), 154: ('menu_plain_next_row_', True, 0), 171: ('_menu_plain_row_height', False, 0), 178: ('menu_plain_next_row_', True, 0)},
+})
+LEAF_CONTEXT_RECORDS.update({
+    'menu_plain_context_': {'flat_groups': [2], 'fixups': [[1, 55, 4, 9, True, [1, 2], [2, 1], 0, 'draw_menu_text_'], [1, 60, 4, 9, True, [1, 2], [2, 2], 0, 'menu_plain_next_row_'], [1, 67, 4, 9, True, [1, 2], [2, 3], 0, 'strlen_'], [1, 85, 4, 9, False, [1, 2], [2, 4], 0, '_small_text_character_widths'], [1, 117, 4, 9, True, [1, 2], [2, 1], 0, 'draw_menu_text_'], [1, 123, 4, 9, False, [1, 2], [2, 5], 0, '_pause_entries'], [1, 142, 4, 9, False, [1, 2], [2, 6], 0, '_menu_plain_row_height'], [1, 154, 4, 9, True, [1, 2], [2, 2], 0, 'menu_plain_next_row_'], [1, 171, 4, 9, False, [1, 2], [2, 6], 0, '_menu_plain_row_height'], [1, 178, 4, 9, True, [1, 2], [2, 2], 0, 'menu_plain_next_row_']]},
+})
+
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

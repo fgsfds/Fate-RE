@@ -7229,6 +7229,16 @@ OBJECT_NAMES.update({
     'menu_row_y_38c94_': 'menurwy',
 })
 
+OBJECT_NAMES.update({
+    'menu_plain_38d7e_': 'mnplain',
+    'menu_plain_38d85_': 'mnplain',
+    'menu_plain_38d8d_': 'mnplain',
+    'menu_plain_38d99_': 'mnplain',
+    'menu_plain_38dae_': 'mnplain',
+    'menu_plain_38ddb_': 'mnplain',
+    'menu_plain_38e0b_': 'mnplain',
+})
+
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

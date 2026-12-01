@@ -814,3 +814,4 @@ fate/sprite_path_target pathtarg
 fate/sprite_path_motion pathmove
 fate/draw_menu_entries entdraw
 fate/menu_row_layout menurwy
+fate/menu_plain_row mnplain
