@@ -340,3 +340,5 @@ check_map_overlay_wall_sprite --exe {exe} --output {build}/map-overlay-wall-spri
 check_map_overlay_wall_edge --exe {exe} --output {build}/map-overlay-wall-edge.json | ovedges ovwalls
 check_map_overlay_floor_sprite --exe {exe} --output {build}/map-overlay-floor-sprite.json | ovfloor ovwalls
 check_map_overlay_floor_corners --exe {exe} --output {build}/map-overlay-floor-corners.json | ovcorn ovfloor
+check_map_overlay_floor_lines --exe {exe} --output {build}/map-overlay-floor-lines.json | ovflproj ovcorn
+check_map_overlay_floor_draw --exe {exe} --output {build}/map-overlay-floor-draw.json | ovfldr2 mapprv2 ovflproj

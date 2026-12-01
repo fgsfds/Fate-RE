@@ -5554,6 +5554,34 @@ OBJECT_NAMES.update(dict.fromkeys((
     'map_overlay_floor_corner_33561_',
 ), 'ovcorn'))
 OBJECT_NAMES.update(dict.fromkeys((
+    'map_overlay_floor_lines_3357d_',
+    'map_overlay_floor_lines_335b2_',
+    'map_overlay_floor_lines_335c3_',
+    'map_overlay_floor_lines_335f5_',
+    'map_overlay_floor_lines_33623_',
+    'map_overlay_floor_lines_33645_',
+    'map_overlay_floor_lines_33661_',
+), 'ovflproj'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'map_overlay_floor_draw_3368b_',
+    'map_overlay_floor_draw_336be_',
+    'map_overlay_floor_draw_336c9_',
+    'map_overlay_floor_draw_336da_',
+    'map_overlay_floor_draw_336f2_',
+    'map_overlay_floor_draw_336fb_',
+    'map_overlay_floor_draw_3370e_',
+    'map_overlay_floor_draw_33715_',
+    'map_overlay_floor_draw_33718_',
+    'map_overlay_floor_draw_33727_',
+    'map_overlay_floor_draw_3373b_',
+), 'ovfldr2'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'map_overlay_floor_draw_336c4_',
+    'map_overlay_floor_draw_336f6_',
+    'map_overlay_floor_draw_33722_',
+    'map_overlay_floor_draw_3374d_',
+), 'mapprv2'))
+OBJECT_NAMES.update(dict.fromkeys((
     'map_overlay_floor_sprite_33310_',
     'map_overlay_floor_sprite_33320_',
 ), 'ovwalls'))

@@ -795,3 +795,5 @@ fate/map_overlay_wall_sprite ovwalls
 fate/map_overlay_wall_edge ovedges
 fate/map_overlay_floor_sprite ovfloor
 fate/map_overlay_floor_corners ovcorn
+fate/map_overlay_floor_projection ovflproj
+fate/map_overlay_floor_draw ovfldr2

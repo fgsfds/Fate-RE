@@ -29080,6 +29080,152 @@ LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
 ), map_overlay_floor_corner_records))
 
 
+DATA_OFFSETS.update({
+})
+FUNCTION_ADDRESSES.update({
+})
+LEAVES.update({
+    'map_overlay_floor_lines_3357d_': (0x58b7d, 38),
+    'map_overlay_floor_lines_335b2_': (0x58bb2, 15),
+    'map_overlay_floor_lines_335c3_': (0x58bc3, 35),
+    'map_overlay_floor_lines_335f5_': (0x58bf5, 31),
+    'map_overlay_floor_lines_33623_': (0x58c23, 34),
+    'map_overlay_floor_lines_33645_': (0x58c45, 13),
+    'map_overlay_floor_lines_33661_': (0x58c61, 27),
+})
+LEAF_CODE_SLICES.update({
+    'map_overlay_floor_lines_3357d_': ('overlay_finish_second_floor_x_', 0, 38, 41),
+    'map_overlay_floor_lines_335b2_': ('overlay_floor_load_camera_', 0, 15, 18),
+    'map_overlay_floor_lines_335c3_': ('overlay_floor_project_third_x_', 0, 35, 38),
+    'map_overlay_floor_lines_335f5_': ('overlay_floor_project_third_y_', 0, 31, 34),
+    'map_overlay_floor_lines_33623_': ('overlay_floor_project_fourth_x_', 0, 34, 36),
+    'map_overlay_floor_lines_33645_': ('overlay_floor_project_third_x_', 22, 35, 38),
+    'map_overlay_floor_lines_33661_': ('overlay_floor_project_fourth_y_', 0, 27, 30),
+})
+LEAF_CONTEXT_SHA256.update({
+    'overlay_finish_second_floor_x_': '9824a163752df2c227094663905741d52c4720a5d45d325f249745a2a52508c0',
+    'overlay_floor_load_camera_': '3038c2d6f63f921aafdf8911c98a0566f7cff1b845ee3ddbb1368be2fd550f91',
+    'overlay_floor_project_third_x_': '595cf21dafe4a4c03b798bd1f55c8c51277498fb65cd24cda9d7969ce7a04519',
+    'overlay_floor_project_third_y_': '33315363fd6e83ee3ab8c25dbe2eb0e78288819f5b719cc0a17ea76789bf032b',
+    'overlay_floor_project_fourth_x_': '93b20549578373e97a646a96a83926143983cf155c0c496dd516785f30b1bbf8',
+    'overlay_floor_project_fourth_y_': '31b376ba7a1744621b72d197a26f9221d6664ac10aa3bbb394a4abfda1086a56',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'overlay_finish_second_floor_x_': {},
+    'overlay_floor_load_camera_': {},
+    'overlay_floor_project_third_x_': {},
+    'overlay_floor_project_third_y_': {},
+    'overlay_floor_project_fourth_x_': {},
+    'overlay_floor_project_fourth_y_': {},
+})
+map_overlay_floor_projection_records = {
+    'flat_groups': [2],
+    'fixups': [
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'overlay_finish_second_floor_x_',
+    'overlay_floor_load_camera_',
+    'overlay_floor_project_third_x_',
+    'overlay_floor_project_third_y_',
+    'overlay_floor_project_fourth_x_',
+    'overlay_floor_project_fourth_y_',
+), map_overlay_floor_projection_records))
+
+
+DATA_OFFSETS.update({
+})
+FUNCTION_ADDRESSES.update({
+})
+LEAVES.update({
+    'map_overlay_floor_draw_3368b_': (0x58c8b, 51),
+    'map_overlay_floor_draw_336be_': (0x58cbe, 6),
+    'map_overlay_floor_draw_336c9_': (0x58cc9, 17),
+    'map_overlay_floor_draw_336da_': (0x58cda, 20),
+    'map_overlay_floor_draw_336f2_': (0x58cf2, 4),
+    'map_overlay_floor_draw_336fb_': (0x58cfb, 13),
+    'map_overlay_floor_draw_3370e_': (0x58d0e, 4),
+    'map_overlay_floor_draw_33715_': (0x58d15, 3),
+    'map_overlay_floor_draw_33718_': (0x58d18, 10),
+    'map_overlay_floor_draw_33727_': (0x58d27, 20),
+    'map_overlay_floor_draw_3373b_': (0x58d3b, 18),
+    'map_overlay_floor_draw_336c4_': (0x58cc4, 5),
+    'map_overlay_floor_draw_336f6_': (0x58cf6, 5),
+    'map_overlay_floor_draw_33722_': (0x58d22, 5),
+    'map_overlay_floor_draw_3374d_': (0x58d4d, 5),
+})
+LEAF_CODE_SLICES.update({
+    'map_overlay_floor_draw_3368b_': ('overlay_floor_line_one_', 0, 51, 54),
+    'map_overlay_floor_draw_336be_': ('overlay_floor_line_one_finish_', 0, 6, 9),
+    'map_overlay_floor_draw_336c9_': ('overlay_floor_line_two_color_', 0, 17, 20),
+    'map_overlay_floor_draw_336da_': ('overlay_floor_line_two_center_', 0, 20, 23),
+    'map_overlay_floor_draw_336f2_': ('overlay_floor_line_two_finish_', 0, 4, 5),
+    'map_overlay_floor_draw_336fb_': ('overlay_floor_line_three_load_', 0, 13, 16),
+    'map_overlay_floor_draw_3370e_': ('overlay_floor_line_three_color_', 0, 4, 5),
+    'map_overlay_floor_draw_33715_': ('overlay_floor_line_three_y_', 0, 3, 4),
+    'map_overlay_floor_draw_33718_': ('overlay_floor_line_three_finish_', 3, 13, 16),
+    'map_overlay_floor_draw_33727_': ('overlay_floor_line_four_color_', 0, 20, 23),
+    'map_overlay_floor_draw_3373b_': ('overlay_floor_line_four_finish_', 0, 18, 21),
+})
+LEAF_CODE_SLICES.update({
+    'map_overlay_floor_draw_336c4_': ('overlay_draw_wall_line_', 56, 61, 64),
+    'map_overlay_floor_draw_336f6_': ('overlay_draw_wall_line_', 56, 61, 64),
+    'map_overlay_floor_draw_33722_': ('overlay_draw_wall_line_', 56, 61, 64),
+    'map_overlay_floor_draw_3374d_': ('overlay_draw_wall_line_', 56, 61, 64),
+})
+LEAF_CONTEXT_SHA256.update({
+    'overlay_floor_line_one_': 'aae64b30a06c7ac580aae119125d1eccd2a7a8ab30062c33f9b36d08055406dc',
+    'overlay_floor_line_one_finish_': 'cb6225b30ead10bdd6d9a04f9e8ea9aad9f79b547df9df5874217e05b8aa8431',
+    'overlay_floor_line_two_color_': '1d04745d4562261af3fde7453bd18de2a9c2a5eebf0015bcc12bc584518aee54',
+    'overlay_floor_line_two_center_': 'cc2e7dd4f07237fc5c28c949b62636210c2fcaace221f917e1b2e4c96dfe7022',
+    'overlay_floor_line_two_finish_': '5aa357f38e753a6a44bd6a6cfe23bc026fe5bcbaf1e6de9fb1d1cd9dccf2ae48',
+    'overlay_floor_line_three_load_': '86cb687a62d18c80704fdf1f1c49071a4ae5b17877f41532b3a330c06a5c0289',
+    'overlay_floor_line_three_color_': 'bee0e6b006b50c62c87efe4dfa9870294e3bc33548749c9a83c08668755da214',
+    'overlay_floor_line_three_y_': '9863ccaaef534cfaf2f09a2e6699431c4fa652e680186d7cb345987c6f0af2fa',
+    'overlay_floor_line_three_finish_': 'a203d0de662194b453002fd79be67018194ac6a40de98de67b0e1f2724073f3e',
+    'overlay_floor_line_four_color_': '5a40c07d8ea47c686b2302f3e8ebf8b17a58767672bd6c2c456f09eccd615767',
+    'overlay_floor_line_four_finish_': 'a8a38e6dff770898e29569555b92d254e00dcd64e1400155d88d294b5bf0e6c3',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'overlay_floor_line_one_': {11: ('_presentation_width', False, 0), 24: ('_presentation_height', False, 0)},
+    'overlay_floor_line_one_finish_': {},
+    'overlay_floor_line_two_color_': {5: ('_presentation_height', False, 0)},
+    'overlay_floor_line_two_center_': {7: ('_presentation_width', False, 0)},
+    'overlay_floor_line_two_finish_': {},
+    'overlay_floor_line_three_load_': {9: ('_presentation_height', False, 0)},
+    'overlay_floor_line_three_color_': {},
+    'overlay_floor_line_three_y_': {},
+    'overlay_floor_line_three_finish_': {},
+    'overlay_floor_line_four_color_': {10: ('_presentation_height', False, 0), 15: ('_presentation_width', False, 0)},
+    'overlay_floor_line_four_finish_': {},
+})
+map_overlay_floor_draw_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 11, 4, 9, False, [1, 2], [2, 1], 0, '_presentation_width'],
+        [1, 24, 4, 9, False, [1, 2], [2, 2], 0, '_presentation_height'],
+        [1, 68, 4, 9, False, [1, 2], [2, 2], 0, '_presentation_height'],
+        [1, 90, 4, 9, False, [1, 2], [2, 1], 0, '_presentation_width'],
+        [1, 120, 4, 9, False, [1, 2], [2, 2], 0, '_presentation_height'],
+        [1, 158, 4, 9, False, [1, 2], [2, 2], 0, '_presentation_height'],
+        [1, 163, 4, 9, False, [1, 2], [2, 1], 0, '_presentation_width'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'overlay_floor_line_one_',
+    'overlay_floor_line_one_finish_',
+    'overlay_floor_line_two_color_',
+    'overlay_floor_line_two_center_',
+    'overlay_floor_line_two_finish_',
+    'overlay_floor_line_three_load_',
+    'overlay_floor_line_three_color_',
+    'overlay_floor_line_three_y_',
+    'overlay_floor_line_three_finish_',
+    'overlay_floor_line_four_color_',
+    'overlay_floor_line_four_finish_',
+), map_overlay_floor_draw_records))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
