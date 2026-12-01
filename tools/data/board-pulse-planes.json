@@ -18,12 +18,18 @@
     ["board_planes_142_", 12, 34, 173744],
     ["board_planes_158_", 39, 47, 173766],
     ["board_planes_pan_275_", 26, 34, 174051],
-    ["board_planes_pan_27d_", 39, 47, 174059]
-
+    ["board_planes_pan_27d_", 39, 47, 174059],
+    ["board_late_reuse_a9b_", 26, 34, 176137],
+    ["board_late_reuse_aa3_", 39, 47, 176145]
   ],
-  "branches": [
-
-  ],
-  "placement_bounds": [173674, 174132],
-  "source_reuse": [["board_planes_142_", "board_planes_pan_275_"], ["board_planes_158_", "board_planes_pan_27d_"]]
+  "branches": [],
+  "placement_bounds": [173422, 177001],
+  "source_reuse": [
+    ["board_planes_142_", "board_planes_pan_275_"],
+    ["board_planes_142_", "board_late_reuse_a9b_"],
+    ["board_planes_158_", "board_planes_pan_27d_"],
+    ["board_planes_158_", "board_late_reuse_aa3_"],
+    ["board_planes_pan_275_", "board_late_reuse_a9b_"],
+    ["board_planes_pan_27d_", "board_late_reuse_aa3_"]
+  ]
 }

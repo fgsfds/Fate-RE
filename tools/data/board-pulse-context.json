@@ -25,22 +25,46 @@
     ["board_pulse_move_3c1_", 106, 111, 174383],
     ["board_pulse_move_3ef_", 106, 111, 174429],
     ["board_pulse_move_41d_", 106, 111, 174475],
-    ["board_pulse_move_48b_", 140, 145, 174585]
+    ["board_pulse_move_48b_", 140, 145, 174585],
+    ["board_late_reuse_9a5_", 140, 145, 175891],
+    ["board_late_reuse_9ed_", 15, 19, 175963],
+    ["board_late_reuse_a90_", 15, 19, 176126],
+    ["board_late_reuse_a68_", 140, 145, 176086],
+    ["board_late_reuse_ad7_", 140, 145, 176197]
   ],
   "branches": [
     [37, 54],
     [147, 128]
   ],
-  "placement_bounds": [173674, 174838],
+  "placement_bounds": [173422, 177001],
   "source_reuse": [
     ["board_pulse_103_", "board_pulse_pan_26a_"],
     ["board_pulse_103_", "board_pulse_move_371_"],
+    ["board_pulse_103_", "board_late_reuse_9ed_"],
+    ["board_pulse_103_", "board_late_reuse_a90_"],
     ["board_pulse_175_", "board_pulse_pan_2b1_"],
     ["board_pulse_175_", "board_pulse_move_48b_"],
+    ["board_pulse_175_", "board_late_reuse_9a5_"],
+    ["board_pulse_175_", "board_late_reuse_a68_"],
+    ["board_pulse_175_", "board_late_reuse_ad7_"],
     ["board_pulse_pan_26a_", "board_pulse_move_371_"],
+    ["board_pulse_pan_26a_", "board_late_reuse_9ed_"],
+    ["board_pulse_pan_26a_", "board_late_reuse_a90_"],
     ["board_pulse_pan_2b1_", "board_pulse_move_48b_"],
+    ["board_pulse_pan_2b1_", "board_late_reuse_9a5_"],
+    ["board_pulse_pan_2b1_", "board_late_reuse_a68_"],
+    ["board_pulse_pan_2b1_", "board_late_reuse_ad7_"],
+    ["board_pulse_move_371_", "board_late_reuse_9ed_"],
+    ["board_pulse_move_371_", "board_late_reuse_a90_"],
     ["board_pulse_move_3c1_", "board_pulse_move_3ef_"],
     ["board_pulse_move_3c1_", "board_pulse_move_41d_"],
-    ["board_pulse_move_3ef_", "board_pulse_move_41d_"]
+    ["board_pulse_move_3ef_", "board_pulse_move_41d_"],
+    ["board_pulse_move_48b_", "board_late_reuse_9a5_"],
+    ["board_pulse_move_48b_", "board_late_reuse_a68_"],
+    ["board_pulse_move_48b_", "board_late_reuse_ad7_"],
+    ["board_late_reuse_9a5_", "board_late_reuse_a68_"],
+    ["board_late_reuse_9a5_", "board_late_reuse_ad7_"],
+    ["board_late_reuse_9ed_", "board_late_reuse_a90_"],
+    ["board_late_reuse_a68_", "board_late_reuse_ad7_"]
   ]
 }

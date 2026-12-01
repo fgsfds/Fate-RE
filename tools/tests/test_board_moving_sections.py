@@ -136,7 +136,7 @@ class MovingSections(unittest.TestCase):
             for symbol,a,b,address in fields.SECTIONS:
                 code,refs=fields.bind_section(blob,symbol,address,{})
                 self.assertFalse(refs);total+=len(code)
-        self.assertEqual(total,88)
+        self.assertEqual(total,105)
         blob,model=field_fixture(fields,mutate=lambda raw:raw.__setitem__(4,0x90))
         with patch.dict(fields.MODEL,model),self.assertRaises(ValueError):fields.verify_context(blob)
 

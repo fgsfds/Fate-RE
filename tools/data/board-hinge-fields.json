@@ -32,11 +32,17 @@
     ["board_hinge_field_755_", 56, 61, 175299],
     ["board_hinge_field_866_", 56, 61, 175572],
     ["board_hinge_field_86d_", 71, 76, 175579],
-    ["board_hinge_field_8f0_", 86, 91, 175710]
+    ["board_hinge_field_8f0_", 86, 91, 175710],
+    ["board_late_reuse_a71_", 20, 28, 176095],
+    ["board_late_reuse_b13_", 32, 36, 176257],
+    ["board_late_reuse_c52_", 15, 19, 176576]
   ],
   "branches": [],
-  "placement_bounds": [174838, 175733],
+  "placement_bounds": [173422, 177001],
   "source_reuse": [
+    ["board_hinge_field_8ec_", "board_late_reuse_c52_"],
+    ["board_hinge_field_8a1_", "board_late_reuse_a71_"],
+    ["board_hinge_field_639_", "board_late_reuse_b13_"],
     ["board_hinge_field_755_", "board_hinge_field_866_"]
   ]
 }

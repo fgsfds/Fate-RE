@@ -840,3 +840,5 @@ fate/board_environment_moving bmovsect
 fate/board_environment_fields bmfields
 fate/board_environment_hinge bhinge
 fate/board_environment_hinge_fields bhgfield
+fate/board_environment_late blatemov
+fate/board_environment_late_fields blatefld

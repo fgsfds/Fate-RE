@@ -366,3 +366,5 @@ check_board_moving {exe} {build}/bmovsect.obj --fields {build}/bmfields.obj --pu
 check_board_moving_fields {exe} {build}/bmfields.obj | bmfields
 check_board_hinge {exe} {build}/bhinge.obj --fields {build}/bhgfield.obj --shared {build}/bmfields.obj | bhinge bhgfield bmfields
 check_board_hinge_fields {exe} {build}/bhgfield.obj | bhgfield
+check_board_late {exe} {build} | blatemov blatefld benvpuls bplanes bpprims bmfields bhgfield
+check_board_late_fields {exe} {build}/blatefld.obj | blatefld

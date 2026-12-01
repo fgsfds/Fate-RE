@@ -156,8 +156,8 @@ def check(executable,plane_obj,primitive_obj):
         for sector,shade,carry in ((0,0,0),(3,0x8123000f,0xcafe0002),(1,7,0xffffffff),(2,1,0x12340003)):
             plane_oracle(memory,original,address,sector,shade,carry)
             plane_oracle(memory,bytes(loaded),address,sector,shade,carry);plane_cases+=1
-    assert triples==55 and plane_cases==16
-    print(f'PASS: 43 C primitive bytes, {triples} private/original/placed oracle triples; 46 plane bytes, {plane_cases} state pairs; 6 DATA LE sites')
+    assert triples==95 and plane_cases==24
+    print(f'PASS: 76 C primitive bytes, {triples} private/original/placed oracle triples; 62 plane bytes, {plane_cases} state pairs; 8 DATA LE sites')
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)

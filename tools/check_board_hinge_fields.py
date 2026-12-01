@@ -154,8 +154,8 @@ def main(exe,obj_path):
             placed=run(memory,name,code,address,index)
             assert original_run==placed
             triples+=1
-    assert triples==130 and len(private_runs)*len(INPUTS)==120
-    print('PASS:59 C field/CMP bytes;130 original/placed triples,120 private calls;all predicates return in declared registers and placed CMP flags match')
+    assert triples==160 and len(private_runs)*len(INPUTS)==120
+    print('PASS:75 C field/CMP bytes;160 original/placed triples,120 private calls;all predicates return in declared registers and placed CMP flags match')
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)

@@ -12,9 +12,7 @@
   "externals": [null],
   "flat_groups": [2],
   "data": {},
-  "fixups": [
-
-  ],
+  "fixups": [],
   "sections": [
     ["board_primitive_139_", 0, 5, 173735],
     ["board_primitive_13e_", 6, 10, 173740],
@@ -26,12 +24,44 @@
     ["board_primitive_pan_285_", 11, 15, 174067],
     ["board_primitive_pan_289_", 16, 18, 174071],
     ["board_primitive_pan_28b_", 19, 24, 174073],
-    ["board_primitive_pan_290_", 25, 29, 174078]
-
+    ["board_primitive_pan_290_", 25, 29, 174078],
+    ["board_late_reuse_939_", 19, 24, 175783],
+    ["board_late_reuse_a08_", 11, 15, 175990],
+    ["board_late_reuse_aab_", 11, 15, 176153],
+    ["board_late_reuse_a0e_", 19, 24, 175996],
+    ["board_late_reuse_ab1_", 19, 24, 176159],
+    ["board_late_reuse_a13_", 25, 29, 176001],
+    ["board_late_reuse_ab6_", 25, 29, 176164],
+    ["board_late_reuse_aaf_", 16, 18, 176157]
   ],
-  "branches": [
-
-  ],
-  "placement_bounds": [173674, 174132],
-  "source_reuse": [["board_primitive_13e_", "board_primitive_16f_"], ["board_primitive_160_", "board_primitive_pan_285_"], ["board_primitive_164_", "board_primitive_pan_289_"], ["board_primitive_166_", "board_primitive_pan_28b_"], ["board_primitive_16b_", "board_primitive_pan_290_"]]
+  "branches": [],
+  "placement_bounds": [173422, 177001],
+  "source_reuse": [
+    ["board_primitive_13e_", "board_primitive_16f_"],
+    ["board_primitive_160_", "board_primitive_pan_285_"],
+    ["board_primitive_160_", "board_late_reuse_a08_"],
+    ["board_primitive_160_", "board_late_reuse_aab_"],
+    ["board_primitive_164_", "board_primitive_pan_289_"],
+    ["board_primitive_164_", "board_late_reuse_aaf_"],
+    ["board_primitive_166_", "board_primitive_pan_28b_"],
+    ["board_primitive_166_", "board_late_reuse_939_"],
+    ["board_primitive_166_", "board_late_reuse_a0e_"],
+    ["board_primitive_166_", "board_late_reuse_ab1_"],
+    ["board_primitive_16b_", "board_primitive_pan_290_"],
+    ["board_primitive_16b_", "board_late_reuse_a13_"],
+    ["board_primitive_16b_", "board_late_reuse_ab6_"],
+    ["board_primitive_pan_285_", "board_late_reuse_a08_"],
+    ["board_primitive_pan_285_", "board_late_reuse_aab_"],
+    ["board_primitive_pan_289_", "board_late_reuse_aaf_"],
+    ["board_primitive_pan_28b_", "board_late_reuse_939_"],
+    ["board_primitive_pan_28b_", "board_late_reuse_a0e_"],
+    ["board_primitive_pan_28b_", "board_late_reuse_ab1_"],
+    ["board_primitive_pan_290_", "board_late_reuse_a13_"],
+    ["board_primitive_pan_290_", "board_late_reuse_ab6_"],
+    ["board_late_reuse_939_", "board_late_reuse_a0e_"],
+    ["board_late_reuse_939_", "board_late_reuse_ab1_"],
+    ["board_late_reuse_a08_", "board_late_reuse_aab_"],
+    ["board_late_reuse_a0e_", "board_late_reuse_ab1_"],
+    ["board_late_reuse_a13_", "board_late_reuse_ab6_"]
+  ]
 }

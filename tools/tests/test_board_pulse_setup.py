@@ -41,7 +41,7 @@ class BoardPulseSetup(unittest.TestCase):
                 for symbol,a,b,address in module.SECTIONS:
                     code,refs=module.bind_section(blob,symbol,address,{})
                     self.assertEqual(len(code),b-a);total+=len(code);fields+=len(refs)
-        self.assertEqual((total,fields),(89,6))
+        self.assertEqual((total,fields),(138,8))
 
     def test_private_returns_remain_frozen(self):
         _,model=fixture(primitives)

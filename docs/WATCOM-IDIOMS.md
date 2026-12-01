@@ -847,3 +847,6 @@ AL and the upper word. See the three `movement_*_offset` transforms.
 Their linked fixture exhausts all 256 AH values with independent AL/upper-word
 sentinels. Keep the full private context guarded; the union layout is specific
 to the pinned little-endian Watcom target.
+
+
+When placing slices from a caller-cleaned C frame, prove which real field each private ESP-relative access denotes after every save, local allocation and outgoing push. Equal encodings do not establish equal fields. Reuse an independently verified field context when its by-value suffix names the real owner slot. Compare the entire original/placed frame; any projection used solely for private semantic replay must identify the exact dead bytes and every live consumer.
