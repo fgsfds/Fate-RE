@@ -28734,6 +28734,80 @@ LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
 ), map_overlay_billboard_records))
 
 
+DATA_OFFSETS.update({
+})
+FUNCTION_ADDRESSES.update({
+})
+LEAVES.update({
+    'map_overlay_icon_32ff8_': (0x585f8, 10),
+    'map_overlay_icon_33002_': (0x58602, 9),
+    'map_overlay_icon_3300b_': (0x5860b, 9),
+    'map_overlay_icon_33014_': (0x58614, 8),
+    'map_overlay_icon_3301c_': (0x5861c, 4),
+    'map_overlay_icon_33020_': (0x58620, 16),
+    'map_overlay_icon_33030_': (0x58630, 16),
+    'map_overlay_icon_33046_': (0x58646, 46),
+    'map_overlay_icon_33074_': (0x58674, 5),
+})
+LEAF_CODE_SLICES.update({
+    'map_overlay_icon_32ff8_': ('overlay_icon_load_bottom_and_flags_', 0, 10, 11),
+    'map_overlay_icon_33002_': ('overlay_icon_push_bottom_and_load_right_', 0, 9, 10),
+    'map_overlay_icon_3300b_': ('overlay_icon_push_right_and_load_top_', 0, 9, 10),
+    'map_overlay_icon_33014_': ('overlay_icon_push_top_and_load_left_', 0, 8, 9),
+    'map_overlay_icon_3301c_': ('overlay_icon_push_left_and_flip_', 0, 4, 5),
+    'map_overlay_icon_33020_': ('overlay_icon_push_tile_attributes_', 0, 16, 17),
+    'map_overlay_icon_33030_': ('overlay_icon_repeat_scale_', 0, 16, 19),
+    'map_overlay_icon_33046_': ('overlay_icon_screen_position_', 0, 46, 49),
+    'map_overlay_icon_33074_': ('overlay_draw_icon_', 44, 49, 56),
+})
+LEAF_CONTEXT_SHA256.update({
+    'overlay_icon_load_bottom_and_flags_': '82d9a48d82be08b82659f720d93b3273c335c5c71b3e206b306798861730801c',
+    'overlay_icon_push_bottom_and_load_right_': '34d36e23238d0e2c9716372d711f932e6320d257fdc338602f8d714a7fbbb444',
+    'overlay_icon_push_right_and_load_top_': '1999a9c1446c4d88339b7e7d47020dd121697214e3d3269b6127f7c59e586ca7',
+    'overlay_icon_push_top_and_load_left_': '041ac519ab1ca1a8d203c573c8ab245616deb6f41f8d5f6e58b336a2698ba523',
+    'overlay_icon_push_left_and_flip_': '54381aba61cc564874b916afea102b1060531fdcfa4b4403e911ff8ad0c7be25',
+    'overlay_icon_push_tile_attributes_': 'd724d7b883c19227abc89d20e48ab53b51e87adae729ccdcc4a8c2efce3699eb',
+    'overlay_icon_repeat_scale_': '0b8e035091145d36782e785f9158ea95860c344f2ed2d263f5004cfaeb4f949f',
+    'overlay_icon_screen_position_': '42a7bf7c7614fc1af61f72dfe5fb8767b88d97235913a400fca015f1d26cb8fc',
+    'overlay_draw_icon_': '31f7e8292df53b8575e770f1215ae157b18a430053dcc4d8778d7f813e18af9f',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'overlay_icon_load_bottom_and_flags_': {2: ('_window_bottom', False, 0)},
+    'overlay_icon_push_bottom_and_load_right_': {3: ('_window_right', False, 0)},
+    'overlay_icon_push_right_and_load_top_': {3: ('_window_top', False, 0)},
+    'overlay_icon_push_top_and_load_left_': {3: ('_window_left', False, 0)},
+    'overlay_icon_push_left_and_flip_': {},
+    'overlay_icon_push_tile_attributes_': {},
+    'overlay_icon_repeat_scale_': {12: ('_overlay_aspect_scale', False, 0)},
+    'overlay_icon_screen_position_': {9: ('_presentation_height', False, 0), 30: ('_presentation_width', False, 0)},
+    'overlay_draw_icon_': {45: ('rotatesprite_', True, 0)},
+})
+map_overlay_icon_records = {
+    'flat_groups': [2],
+    'fixups': [
+        [1, 2, 4, 9, False, [1, 2], [2, 1], 0, '_window_bottom'],
+        [1, 14, 4, 9, False, [1, 2], [2, 2], 0, '_window_right'],
+        [1, 24, 4, 9, False, [1, 2], [2, 3], 0, '_window_top'],
+        [1, 34, 4, 9, False, [1, 2], [2, 4], 0, '_window_left'],
+        [1, 74, 4, 9, False, [1, 2], [2, 5], 0, '_overlay_aspect_scale'],
+        [1, 90, 4, 9, False, [1, 2], [2, 6], 0, '_presentation_height'],
+        [1, 111, 4, 9, False, [1, 2], [2, 7], 0, '_presentation_width'],
+        [1, 175, 4, 9, True, [1, 2], [2, 8], 0, 'rotatesprite_'],
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'overlay_icon_load_bottom_and_flags_',
+    'overlay_icon_push_bottom_and_load_right_',
+    'overlay_icon_push_right_and_load_top_',
+    'overlay_icon_push_top_and_load_left_',
+    'overlay_icon_push_left_and_flip_',
+    'overlay_icon_push_tile_attributes_',
+    'overlay_icon_repeat_scale_',
+    'overlay_icon_screen_position_',
+    'overlay_draw_icon_',
+), map_overlay_icon_records))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

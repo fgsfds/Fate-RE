@@ -357,48 +357,13 @@ section .keep_32fbe align=1 vstart=0x32fbe follows=.keep_32fb3
 section .keep_32fe2 align=1 vstart=0x32fe2 follows=.keep_32fbe
     jnz short .branch_32ff8
 
-section .keep_32ff8 align=1 vstart=0x32ff8 follows=.keep_32fe2
-.branch_32ff8:
-    mov edx, [window_bottom]
-    mov ax, [ebp + 0xc]
-    push edx
-    mov ebx, [window_right]
-    xor ah, ah
-    push ebx
-    mov esi, [window_top]
-    and al, 0x2
-    push esi
-    mov edi, [window_left]
-    cwde
-    push edi
-    sar eax, 1
-    push eax
-    xor eax, eax
-    mov al, [ebp + 0x11]
-    push eax
-    movsx eax, byte [ebp + 0x10]
-    push eax
-    movsx eax, word [ebp + 0xe]
-    push eax
-    xor eax, eax
-    mov al, [ebp + 0x15]
-    imul eax, [esp + 0x24]
-    mov ebx, [engine_287e7c]
+.branch_32ff8 equ 0x32ff8
+
+section .keep_33040 align=1 vstart=0x33040 follows=.keep_32fe2
     imul ebx
     shrd eax, edx, byte 0x10
-    mov ebx, [esp + 0xc0]
-    mov edx, [presentation_height]
-    shl ebx, byte 0x4
-    shl edx, byte 0xf
-    mov esi, [esp + 0xbc]
-    add edx, ebx
-    mov ebx, [presentation_width]
-    shl esi, byte 0x4
-    shl ebx, byte 0xf
-    add esi, ebx
-    mov ebx, eax
-    mov eax, esi
-    call rotatesprite
+
+section .keep_33079 align=1 vstart=0x33079 follows=.keep_33040
     jmp near .branch_33752
 
 .branch_3307e:

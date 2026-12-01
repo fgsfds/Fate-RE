@@ -1942,7 +1942,8 @@ MAP_OVERLAY_PARTS = (
     ('map_overlay_asm_32fb3', 0x32fb3, 6),
     ('map_overlay_asm_32fbe', 0x32fbe, 10),
     ('map_overlay_asm_32fe2', 0x32fe2, 2),
-    ('map_overlay_asm_32ff8', 0x32ff8, 2497),
+    ('map_overlay_asm_33040', 0x33040, 6),
+    ('map_overlay_asm_33079', 0x33079, 2368),
 )
 MAP_OVERLAY_POINTERS = {30: 0x2b00a0, 59: 0x2b00a0, 75: 0x307e7c, 101: 0x307e7c, 154: 0x2fc3a0, 162: 0x2fc3a2, 170: 0x2b10a0, 181:
       0x2fc3a4, 196: 0x2fc3a8, 251: 0x26c920, 288: 0x26c920, 344: 0x2fc3a4, 352: 0x2fc3a8, 376: 0x2b10ae, 401:

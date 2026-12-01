@@ -5500,6 +5500,17 @@ OBJECT_NAMES.update(dict.fromkeys((
     'map_overlay_billboard_32fc8_',
     'map_overlay_billboard_32fe4_',
 ), 'ovbill'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'map_overlay_icon_32ff8_',
+    'map_overlay_icon_33002_',
+    'map_overlay_icon_3300b_',
+    'map_overlay_icon_33014_',
+    'map_overlay_icon_3301c_',
+    'map_overlay_icon_33020_',
+    'map_overlay_icon_33030_',
+    'map_overlay_icon_33046_',
+    'map_overlay_icon_33074_',
+), 'ovicon'))
 OBJECT_NAMES.update({
     'clippoly_stitch_5b439_': 'clipjnl',
     'clippoly_stitch_5b440_': 'clipjnl',

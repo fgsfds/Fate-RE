@@ -335,3 +335,4 @@ check_map_overlay_interpolation --exe {exe} --output {build}/map-overlay-interpo
 check_map_overlay_facing --exe {exe} --output {build}/map-overlay-facing.json | ovfacing
 check_map_overlay_arrow --exe {exe} --output {build}/map-overlay-arrow.json | ovarrv3
 check_map_overlay_billboard --exe {exe} --output {build}/map-overlay-billboard.json | ovbill ovarrv3
+check_map_overlay_icon --exe {exe} --output {build}/map-overlay-icon.json | ovicon
