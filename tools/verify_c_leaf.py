@@ -29012,6 +29012,74 @@ LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
 ), map_overlay_floor_sprite_records))
 
 
+DATA_OFFSETS.update({
+})
+FUNCTION_ADDRESSES.update({
+})
+LEAVES.update({
+    'map_overlay_floor_corner_333f5_': (0x589f5, 35),
+    'map_overlay_floor_corner_3341e_': (0x58a1e, 20),
+    'map_overlay_floor_corner_33438_': (0x58a38, 7),
+    'map_overlay_floor_corner_33443_': (0x58a43, 29),
+    'map_overlay_floor_corner_33466_': (0x58a66, 51),
+    'map_overlay_floor_corner_3349f_': (0x58a9f, 20),
+    'map_overlay_floor_corner_334b7_': (0x58ab7, 73),
+    'map_overlay_floor_corner_3350f_': (0x58b0f, 34),
+    'map_overlay_floor_corner_33540_': (0x58b40, 33),
+    'map_overlay_floor_corner_33561_': (0x58b61, 13),
+})
+LEAF_CODE_SLICES.update({
+    'map_overlay_floor_corner_333f5_': ('overlay_floor_sprite_begin_width_', 0, 35, 38),
+    'map_overlay_floor_corner_3341e_': ('overlay_floor_sprite_store_second_x_', 0, 20, 23),
+    'map_overlay_floor_corner_33438_': ('overlay_floor_sprite_load_origin_y_', 0, 7, 10),
+    'map_overlay_floor_corner_33443_': ('overlay_floor_sprite_begin_height_', 0, 29, 32),
+    'map_overlay_floor_corner_33466_': ('overlay_floor_sprite_shift_x_corners_', 0, 51, 54),
+    'map_overlay_floor_corner_3349f_': ('overlay_floor_sprite_shift_y_corner_', 0, 20, 23),
+    'map_overlay_floor_corner_334b7_': ('overlay_floor_sprite_project_first_corner_', 0, 73, 76),
+    'map_overlay_floor_corner_3350f_': ('overlay_floor_sprite_first_corner_project_y_', 0, 34, 37),
+    'map_overlay_floor_corner_33540_': ('overlay_floor_sprite_project_second_corner_', 0, 33, 35),
+    'map_overlay_floor_corner_33561_': ('overlay_floor_sprite_project_first_corner_', 60, 73, 76),
+})
+LEAF_CONTEXT_SHA256.update({
+    'overlay_floor_sprite_begin_width_': '89589032d566b2aad3e7b8564746f47be646f68e8e47cc21e6ea2ba0c9f5e517',
+    'overlay_floor_sprite_store_second_x_': 'ac7b9228bbb359f98119c682e38e3198c812a0613fdab4cfe5a1efd66f771c91',
+    'overlay_floor_sprite_load_origin_y_': 'a1e592dd258f2dab7b5f0eaadf3850b3d1f289cd5b804f6d794bf53bf330eec4',
+    'overlay_floor_sprite_begin_height_': '988b8ca2a622355f6d5602a38ce6f30a07fdd126fc5ca30a91cdf89c0bafe5ee',
+    'overlay_floor_sprite_shift_x_corners_': 'a2ab8eefce2e642d3c8fae99be2a45d99509fd5ebce6740d6d6fc83c981383d7',
+    'overlay_floor_sprite_shift_y_corner_': '2841fcf7ebbdfce4e9c51050e4883ae3ef05e960464eeb29d615be30f191bab7',
+    'overlay_floor_sprite_project_first_corner_': 'a6d2f68dce0cdd7253d081e4fc5ae015a8e85199cda0c22b9966335e174a9738',
+    'overlay_floor_sprite_first_corner_project_y_': '952e8547984839c1192ec59b49bf44e5724b72d8c005db04798ba8c546bb29ae',
+    'overlay_floor_sprite_project_second_corner_': '2d809a390a925e87f3b23297a61a545bf507f5886fd9a5db238b2e42efd86740',
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'overlay_floor_sprite_begin_width_': {},
+    'overlay_floor_sprite_store_second_x_': {},
+    'overlay_floor_sprite_load_origin_y_': {},
+    'overlay_floor_sprite_begin_height_': {},
+    'overlay_floor_sprite_shift_x_corners_': {},
+    'overlay_floor_sprite_shift_y_corner_': {},
+    'overlay_floor_sprite_project_first_corner_': {},
+    'overlay_floor_sprite_first_corner_project_y_': {},
+    'overlay_floor_sprite_project_second_corner_': {},
+})
+map_overlay_floor_corner_records = {
+    'flat_groups': [2],
+    'fixups': [
+    ],
+}
+LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
+    'overlay_floor_sprite_begin_width_',
+    'overlay_floor_sprite_store_second_x_',
+    'overlay_floor_sprite_load_origin_y_',
+    'overlay_floor_sprite_begin_height_',
+    'overlay_floor_sprite_shift_x_corners_',
+    'overlay_floor_sprite_shift_y_corner_',
+    'overlay_floor_sprite_project_first_corner_',
+    'overlay_floor_sprite_first_corner_project_y_',
+    'overlay_floor_sprite_project_second_corner_',
+), map_overlay_floor_corner_records))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

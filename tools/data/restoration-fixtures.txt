@@ -339,3 +339,4 @@ check_map_overlay_icon --exe {exe} --output {build}/map-overlay-icon.json | ovic
 check_map_overlay_wall_sprite --exe {exe} --output {build}/map-overlay-wall-sprite.json | ovwalls
 check_map_overlay_wall_edge --exe {exe} --output {build}/map-overlay-wall-edge.json | ovedges ovwalls
 check_map_overlay_floor_sprite --exe {exe} --output {build}/map-overlay-floor-sprite.json | ovfloor ovwalls
+check_map_overlay_floor_corners --exe {exe} --output {build}/map-overlay-floor-corners.json | ovcorn ovfloor

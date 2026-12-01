@@ -5542,6 +5542,18 @@ OBJECT_NAMES.update(dict.fromkeys((
     'map_overlay_floor_sprite_333cb_',
 ), 'ovfloor'))
 OBJECT_NAMES.update(dict.fromkeys((
+    'map_overlay_floor_corner_333f5_',
+    'map_overlay_floor_corner_3341e_',
+    'map_overlay_floor_corner_33438_',
+    'map_overlay_floor_corner_33443_',
+    'map_overlay_floor_corner_33466_',
+    'map_overlay_floor_corner_3349f_',
+    'map_overlay_floor_corner_334b7_',
+    'map_overlay_floor_corner_3350f_',
+    'map_overlay_floor_corner_33540_',
+    'map_overlay_floor_corner_33561_',
+), 'ovcorn'))
+OBJECT_NAMES.update(dict.fromkeys((
     'map_overlay_floor_sprite_33310_',
     'map_overlay_floor_sprite_33320_',
 ), 'ovwalls'))
