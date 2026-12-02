@@ -846,3 +846,5 @@ fate/player_horizontal_motion phoriz
 fate/player_motion_fields pmfields
 fate/player_geometry_motion pgeom
 fate/player_geometry_fields pgfields
+fate/player_motion_entry pentry
+fate/player_strafe_predicate pstrafe

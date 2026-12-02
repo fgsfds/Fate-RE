@@ -6959,6 +6959,12 @@ def verify_compiler_groups(exe, directory, names=None):
     if selected('benvpuls'):
         from bind_board_pulse_sections import verify_context
         verify_context((directory/'benvpuls.obj').read_bytes())
+    if selected('pentry'):
+        from bind_player_entry_sections import verify_context
+        verify_context((directory/'pentry.obj').read_bytes())
+    if selected('pstrafe'):
+        from bind_player_strafe_sections import verify_context
+        verify_context((directory/'pstrafe.obj').read_bytes())
     if selected('pgeom'):
         from bind_player_geometry_sections import verify_context
         verify_context((directory/'pgeom.obj').read_bytes())
@@ -7546,6 +7552,9 @@ OBJECT_NAMES.update({'player_horizontal_21d_':'phoriz'})
 
 
 OBJECT_NAMES.update({'player_geometry_27d_': 'pgeom', 'player_geometry_280_': 'pgeom', 'player_geometry_282_': 'pgeom', 'player_geometry_28c_': 'pgeom', 'player_geometry_29a_': 'pgeom', 'player_geometry_2c3_': 'pgeom', 'player_geometry_2c8_': 'pgeom', 'player_geometry_2e8_': 'pgeom', 'player_geometry_2f9_': 'pgeom', 'player_geometry_305_': 'pgeom', 'player_geometry_315_': 'pgeom', 'player_geometry_328_': 'pgeom', 'player_geometry_33a_': 'pgeom', 'player_geometry_33c_': 'pgeom', 'player_geometry_346_': 'pgeom', 'player_geometry_359_': 'pgeom', 'player_geometry_364_': 'pgeom', 'player_geometry_369_': 'pgeom', 'player_geometry_36b_': 'pgeom', 'player_geometry_383_': 'pgeom', 'player_geometry_387_': 'pgeom', 'player_geometry_38f_': 'pgeom', 'player_geometry_392_': 'pgeom', 'player_geometry_39a_': 'pgeom', 'player_geometry_39f_': 'pgeom', 'player_geometry_3a9_': 'pgeom', 'player_geometry_3c9_': 'pgeom', 'player_geometry_3c7_': 'pgeom', 'player_geometry_field_26f_': 'pgfields', 'player_geometry_field_30f_': 'pgfields', 'player_geometry_field_336_': 'pgfields', 'player_geometry_field_3a6_': 'pgfields', 'player_geometry_field_397_': 'pgfields', 'player_geometry_field_273_': 'pgfields', 'player_geometry_field_276_': 'pgfields', 'player_geometry_field_2fe_': 'pgfields', 'player_geometry_field_2db_': 'pgfields', 'player_geometry_field_291_': 'pgfields', 'player_geometry_field_2b5_': 'pgfields', 'player_geometry_field_2ba_': 'pgfields', 'player_geometry_field_29f_': 'pgfields', 'player_geometry_field_2a2_': 'pgfields', 'player_geometry_field_2aa_': 'pgfields', 'player_geometry_field_2af_': 'pgfields', 'player_geometry_field_308_': 'pgfields', 'player_geometry_field_2ad_': 'pgfields', 'player_geometry_field_2bf_': 'pgfields', 'player_geometry_field_2c1_': 'pgfields', 'player_geometry_field_2a8_': 'pgfields', 'player_geometry_field_2e2_': 'pgfields', 'player_geometry_field_2ed_': 'pgfields', 'player_geometry_field_2f3_': 'pgfields', 'player_geometry_field_352_': 'pgfields', 'player_geometry_field_37b_': 'pgfields', 'player_geometry_field_390_': 'pgfields', 'player_geometry_field_313_': 'pgfields', 'player_geometry_field_320_': 'pgfields', 'player_geometry_shared_26c_': 'pmfields'})
+
+
+OBJECT_NAMES.update({'player_entry_0_': 'pentry', 'player_entry_2a_': 'pentry', 'player_entry_79_': 'pentry', 'player_entry_8c_': 'pentry', 'player_entry_33_': 'pentry', 'player_entry_35_': 'pentry', 'player_entry_3a_': 'pentry', 'player_entry_41_': 'pentry', 'player_entry_49_': 'pentry', 'player_entry_69_': 'pentry', 'player_entry_174_': 'pentry', 'player_entry_3d9_': 'pentry', 'player_strafe_test_': 'pstrafe'})
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

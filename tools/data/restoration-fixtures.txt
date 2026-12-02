@@ -372,3 +372,4 @@ check_player_horizontal {exe} {build} | phoriz pmfields
 check_player_motion_fields {exe} {build}/pmfields.obj | pmfields
 check_player_geometry {exe} {build} | pgeom pgfields phoriz pmfields
 check_player_geometry_fields {exe} {build}/pgfields.obj | pgfields
+check_player_entry {exe} {build} | pentry pstrafe phoriz pmfields pgeom pgfields
