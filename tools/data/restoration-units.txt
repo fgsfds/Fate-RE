@@ -852,3 +852,4 @@ fate/player_mouse_motion pmouse
 fate/player_vertical_motion pvert
 fate/player_z_motion pzmove
 fate/player_pose_motion ppose
+fate/player_use_motion puse

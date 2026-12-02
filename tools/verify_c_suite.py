@@ -6959,6 +6959,9 @@ def verify_compiler_groups(exe, directory, names=None):
     if selected('benvpuls'):
         from bind_board_pulse_sections import verify_context
         verify_context((directory/'benvpuls.obj').read_bytes())
+    if selected('puse'):
+        from bind_player_use_sections import verify_context
+        verify_context((directory/'puse.obj').read_bytes())
     if selected('ppose'):
         from bind_player_pose_sections import verify_context
         verify_context((directory/'ppose.obj').read_bytes())
@@ -7575,6 +7578,8 @@ OBJECT_NAMES.update({'vertical_player': 'pvert', 'vertical_hit_base': 'pvert', '
 OBJECT_NAMES.update({'z_integrate_floor': 'pzmove', 'z_global_hit_decay': 'pzmove', 'z_quiet_velocity': 'pzmove', 'z_quiet_defer_clear': 'pzmove'})
 
 OBJECT_NAMES.update({'pose_hit_clamp': 'ppose', 'pose_ceiling_clamp': 'ppose', 'pose_floor_clamp': 'ppose', 'pose_mode_test': 'ppose', 'pose_shrink_clear_high': 'ppose', 'pose_shrink_test_bit': 'ppose', 'pose_shrink_test': 'ppose', 'pose_shrink_offset': 'ppose', 'pose_shrink_view': 'ppose', 'pose_expand_clear_high': 'ppose', 'pose_expand_test_bit': 'ppose', 'pose_expand_test': 'ppose', 'pose_expand_view': 'ppose', 'pose_player_word_offset': 'ppose', 'pose_sprite_index_and_height': 'ppose', 'pose_setsprite_call': 'ppose', 'pose_reload_sprite_angle': 'ppose', 'pose_postcall_sector_test': 'ppose', 'pose_invalid_player_copy': 'ppose', 'pose_invalid_y_base': 'ppose', 'pose_invalid_player_offset': 'ppose', 'pose_invalid_sound_args': 'ppose', 'pose_valid_ceiling_compare': 'ppose', 'pose_valid_y_base_and_kind': 'ppose', 'pose_valid_sound_args': 'ppose', 'pose_valid_sound_call': 'ppose', 'pose_status_delta': 'ppose', 'pose_adjust_status_call': 'ppose'})
+
+OBJECT_NAMES.update({'use_held_check': 'puse', 'use_held_status': 'puse', 'use_prior_wall_index': 'puse', 'use_prior_wall_tag': 'puse', 'use_held_mask_low': 'puse', 'use_held_mask_high': 'puse', 'use_held_button_test': 'puse', 'use_release_pictures': 'puse', 'use_button_low': 'puse', 'use_button_high': 'puse', 'use_button_test': 'puse', 'use_query_mode_range_distance': 'puse', 'use_query_index': 'puse', 'use_query_sprite_pointer': 'puse', 'use_query_z': 'puse', 'use_query_wall_pointer': 'puse', 'use_query_angle': 'puse', 'use_query_sector_pointer': 'puse', 'use_query_sector': 'puse', 'use_query_xy': 'puse', 'use_query_call_and_result': 'puse', 'use_sector_fallback_index': 'puse', 'use_sector_fallback_tags': 'puse', 'use_sector_fallback_select': 'puse', 'use_query_tag7_test': 'puse', 'use_overpic_idle_test': 'puse', 'use_overpic_player': 'puse', 'use_overpic_y_base': 'puse', 'use_overpic_player_offset': 'puse', 'use_overpic_sound_and_hold': 'puse', 'use_pic_idle_test': 'puse', 'use_pic_player': 'puse', 'use_pic_y_base': 'puse', 'use_pic_player_offset': 'puse', 'use_pic_sound_and_active_tile': 'puse', 'use_pic_hold': 'puse', 'use_heal_held_check': 'puse', 'use_heal_timer_subtract': 'puse', 'use_heal_timer_store': 'puse', 'use_heal_timer_test': 'puse', 'use_heal_timer_and_sound': 'puse', 'use_heal_status_delta': 'puse', 'use_heal_status_call': 'puse'})
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

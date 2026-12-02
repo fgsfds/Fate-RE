@@ -377,3 +377,4 @@ check_player_mouse {exe} {build} | pmouse pentry pstrafe phoriz pmfields pgeom p
 check_player_vertical {exe} {build} | pvert
 check_player_z {exe} {build} | pzmove
 check_player_pose {exe} {build} | ppose
+check_player_use {exe} {build} | puse
