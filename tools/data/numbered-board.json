@@ -1,6 +1,6 @@
 {
-  "size": 933,
-  "sha256": "a2c6eef1b73c277184facee61866f0a758101a0cb80b5828ba7e11f29e3652dd",
+  "size": 931,
+  "sha256": "7c745471abc0dd6a475ac61ba052dd4d5e77d184da0c1d7141457f2dcef90cd1",
   "publics": [
     [
       1,
@@ -589,55 +589,55 @@
       26
     ],
     [
-      830,
+      828,
       "_board_state_7494c",
       false,
       0
     ],
     [
-      840,
+      838,
       "_sprite_tile",
       false,
       24
     ],
     [
-      855,
+      853,
       "_board_state_7deca",
       false,
       0
     ],
     [
-      862,
+      860,
       "_board_state_7deca",
       false,
       0
     ],
     [
-      871,
+      869,
       "_board_state_1cf6c",
       false,
       0
     ],
     [
-      878,
+      876,
       "_board_state_7deca",
       false,
       0
     ],
     [
-      898,
+      896,
       "_first_player",
       false,
       0
     ],
     [
-      908,
+      906,
       "initialize_board_entry_",
       true,
       0
     ],
     [
-      916,
+      914,
       "_next_player",
       false,
       0
@@ -952,9 +952,27 @@
     ],
     [
       "numbered_board_player_chain",
-      895,
-      924,
+      893,
+      922,
       162406
+    ],
+    [
+      "numbered_board_scan_begin",
+      727,
+      745,
+      162241
+    ],
+    [
+      "numbered_board_tag_predicates",
+      745,
+      848,
+      162264
+    ],
+    [
+      "numbered_board_scan_advance",
+      880,
+      887,
+      162393
     ]
   ],
   "continuations": {},
@@ -1015,13 +1033,33 @@
       161852
     ],
     [
-      902,
-      920,
+      760,
+      801,
+      162320
+    ],
+    [
+      767,
+      801,
+      162320
+    ],
+    [
+      817,
+      832,
+      162351
+    ],
+    [
+      822,
+      832,
+      162351
+    ],
+    [
+      900,
+      918,
       162431
     ],
     [
-      922,
-      904,
+      920,
+      902,
       162415
     ]
   ]

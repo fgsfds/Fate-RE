@@ -24,9 +24,9 @@ class NumberedBoardContext(unittest.TestCase):
         blob,model=fixture();rows=[]
         with patch.dict(board.MODEL,model):
             raw,fields=board.verify_context(blob)
-            self.assertEqual((len(raw),len(fields)),(933,95))
+            self.assertEqual((len(raw),len(fields)),(931,95))
             self.assertEqual(raw[-3:],bytes.fromhex('c20400'))
-            for (symbol,a,b,address),expected in zip(board.SECTIONS,((373,30),(52,5),(14,2),(29,2))):
+            for (symbol,a,b,address),expected in zip(board.SECTIONS,((373,30),(52,5),(14,2),(29,2),(18,2),(103,8),(7,0))):
                 body,refs=board.bind_section(blob,symbol,address,{})
                 self.assertEqual((len(body),len(refs)),expected)
                 rows.append(dict(symbol=symbol,bytes=len(body),raw_offset=hex(address+0x25600),
@@ -41,7 +41,7 @@ class NumberedBoardContext(unittest.TestCase):
                 with patch.dict(board.MODEL,model),self.assertRaises(ValueError):board.verify_context(blob)
 
     def test_excluded_motion_and_callee_cleanup_stay_frozen(self):
-        for at in (0,431,500,700,930,931,932):
+        for at in (0,431,500,700,928,929,930):
             board.verify_context.cache_clear()
             blob,model=fixture(mutate=lambda raw:raw.__setitem__(at,raw[at]^1))
             with patch.dict(board.MODEL,model),self.assertRaises(ValueError):board.verify_context(blob)
@@ -70,3 +70,11 @@ class NumberedBoardContext(unittest.TestCase):
         symbol,a,b,address=board.SECTIONS[0]
         with patch.dict(board.MODEL,model),self.assertRaises(ValueError):
             board.bind_section(blob,symbol,address+1,{})
+
+    def test_initial_scan_entry_stays_at_cmp_after_the_increment(self):
+        sections=tuple((symbol,a,b,address+1 if symbol=='numbered_board_scan_advance' else address)
+                       for symbol,a,b,address in board.SECTIONS)
+        blob,model=fixture()
+        with patch.dict(board.MODEL,model),patch.object(board,'SECTIONS',sections),self.assertRaisesRegex(
+                ValueError,'^Numbered scan initial CMP entry differs$'):
+            board.verify_context(blob)

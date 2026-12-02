@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3409,
-  "unique_code_bytes": 135374,
-  "le_pointers": 7020,
+  "routines": 3412,
+  "unique_code_bytes": 135246,
+  "le_pointers": 7010,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -42673,13 +42673,49 @@
       "symbol": "numbered_board_retained_21f",
       "source": "src/fate/numbered_board_loader.asm",
       "binary": "numbered_board_loader.bin",
-      "sha256": "67637f729174c78b3d2e571838b75bb6cf35b4126853a95972f39bee2e947089",
-      "bytes": 354,
+      "sha256": "4ec3d5047e208d9eec88dd0c644207d518c6bcc14a2e87090974cef6266136f5",
+      "bytes": 189,
       "raw_offset": "0x4cf04",
       "loaded_address": "0x27904",
       "public_entry": "0x27904",
       "binary_offset": 543,
-      "le_pointers": 37
+      "le_pointers": 24
+    },
+    {
+      "symbol": "numbered_board_retained_2ee",
+      "source": "src/fate/numbered_board_loader.asm",
+      "binary": "numbered_board_loader.bin",
+      "sha256": "9612303859bce3bdf2a358d36a2eabff8fe75e60c58d6b6169cc6a86ae63debf",
+      "bytes": 5,
+      "raw_offset": "0x4cfd3",
+      "loaded_address": "0x279d3",
+      "public_entry": "0x279d3",
+      "binary_offset": 750,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "numbered_board_retained_35a",
+      "source": "src/fate/numbered_board_loader.asm",
+      "binary": "numbered_board_loader.bin",
+      "sha256": "449a771609403e1ee4ed27b540d35d7852461b47710221bf623394a117e301e9",
+      "bytes": 26,
+      "raw_offset": "0x4d03f",
+      "loaded_address": "0x27a3f",
+      "public_entry": "0x27a3f",
+      "binary_offset": 858,
+      "le_pointers": 3
+    },
+    {
+      "symbol": "numbered_board_retained_37b",
+      "source": "src/fate/numbered_board_loader.asm",
+      "binary": "numbered_board_loader.bin",
+      "sha256": "15acdc5bcb1dbde9c49dfa4398c4be7063f7b8eb44bb8892e0340fdbaf8e578b",
+      "bytes": 6,
+      "raw_offset": "0x4d060",
+      "loaded_address": "0x27a60",
+      "public_entry": "0x27a60",
+      "binary_offset": 891,
+      "le_pointers": 0
     },
     {
       "symbol": "numbered_board_retained_39e",

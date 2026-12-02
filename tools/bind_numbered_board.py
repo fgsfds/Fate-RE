@@ -11,6 +11,8 @@ SECTIONS=tuple(tuple(row) for row in MODEL['sections'])
 import player_motion_context as guard
 @lru_cache(maxsize=8)
 def verify_context(blob):
+    if not any(a<=881<b and address+881-a==0x27a5a for _,a,b,address in SECTIONS):
+        raise ValueError('Numbered scan initial CMP entry differs')
     return guard.verify_context(bytes(blob),MODEL,SECTIONS,owner_bounds=OWNER_BOUNDS,
                                 return_cleanups=((0,SIZE,4),))
 def bind_section(blob,symbol,address=None,code_bindings=None):

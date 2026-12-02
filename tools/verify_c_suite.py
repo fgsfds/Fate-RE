@@ -7794,7 +7794,7 @@ OBJECT_NAMES.update({'moving_sprite_tagged_event':'movphys','moving_sprite_impac
 
 OBJECT_NAMES['moving_sprite_random_kick_velocity']='movkick'
 
-OBJECT_NAMES.update({name:'numboard' for name in ('numbered_board_setup','numbered_board_spawn_position','numbered_board_reset_map','numbered_board_player_chain')})
+OBJECT_NAMES.update({name:'numboard' for name in ('numbered_board_setup','numbered_board_spawn_position','numbered_board_reset_map','numbered_board_player_chain','numbered_board_scan_begin','numbered_board_tag_predicates','numbered_board_scan_advance')})
 OBJECT_NAMES['sequence_start_sound_and_enqueue']='startseq'
 OBJECT_NAMES['sequence_start_floor_place']='startseq'
 OBJECT_NAMES['sequence_spawn_source_index']='startseq'

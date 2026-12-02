@@ -37,6 +37,8 @@ def bound_images(exe,blob):
         # read_le_fixups uses absolute loaded CODE addresses as keys.
         offset=at-ENTRY
         struct.pack_into('<I',original,offset,u32(original,offset)+DS)
+    assert original[0x279d3-ENTRY:0x279d8-ENTRY]==b'\xe9'+struct.pack('<i',0x27a5a-0x279d8)
+    assert original[0x27a60-ENTRY:0x27a66-ENTRY]==bytes.fromhex('0f8c')+struct.pack('<i',0x279d8-0x27a66)
     placed=bytearray(original)
     count=le=0
     for symbol,a,b,address in board.SECTIONS:
@@ -47,7 +49,7 @@ def bound_images(exe,blob):
         for at,target in refs.items():struct.pack_into('<I',runtime,at,DS+target)
         placed[address-ENTRY:address-ENTRY+len(runtime)]=runtime
         count+=len(code);le+=len(refs)
-    assert (count,le)==(468,39) and placed==original
+    assert (count,le)==(596,49) and placed==original
     compiled,_=bind_leaf_details(blob,'load_numbered_board_',
         {name:value+DS for name,value in board.DATA.items()},address=ENTRY,functions=board.FUNCTIONS)
     return bytes(original),bytes(compiled),bytes(placed)
@@ -147,9 +149,76 @@ class Run:
 
     return bytes(self.m.mem_read(DS,0x360000)),self.calls
 
+def check_tag_predicates(images,blob):
+    """Independent bounded scalar oracle for the new 103-byte C operation."""
+    entry,size=0x279d8,103
+    original=images[0][entry-ENTRY:entry-ENTRY+size]
+    placed=images[2][entry-ENTRY:entry-ENTRY+size]
+    compiled,refs=board.bind_section(blob,'numbered_board_tag_predicates',entry,{})
+    compiled=bytearray(compiled)
+    for at,target in refs.items():struct.pack_into('<I',compiled,at,DS+target)
+    assert images[0][entry-ENTRY+size:entry-ENTRY+size+2]==bytes.fromhex('7518')
+    registers=(UC_X86_REG_EAX,UC_X86_REG_EBX,UC_X86_REG_ECX,UC_X86_REG_EDX,
+               UC_X86_REG_ESI,UC_X86_REG_EDI,UC_X86_REG_EBP)
+    from unicorn import UC_HOOK_MEM_READ,UC_HOOK_MEM_WRITE
+    number=0
+    for tile in (-32768,0,933,934,935,936,937,938,32767):
+      for hitag in (-32768,-1,0,1,2,3,15,16,255,256,257,0x7f0f):
+       for low in (0,2,3,4,255):
+        index=(0,1,17,4095)[number%4];before=number%15
+        lotag=((0,0x8000,0xff00,0x100)[number%4]|low)&0xffff
+        source=bytearray((i*47+number)&255 for i in range(44))
+        struct.pack_into('<h',source,14,tile);struct.pack_into('<H',source,38,lotag)
+        struct.pack_into('<H',source,40,hitag&0xffff)
+        region=bytes((i*59+number)&255 for i in range(80))
+        sprite=DS+0x2040a0+44*index;state=DS+0x7494c;count_address=DS+0x7def0
+        expected=bytearray(region);after=before;reads=[(sprite+14,2)];writes=[]
+        if 934<=tile<=937:
+            after+=1
+            struct.pack_into('<h',expected,0x30+2*after,index)
+            expected[0x20+after]=0
+            reads.append((count_address,2))
+            writes.extend([(count_address,2,after),(state+0x30+2*after,2,index),(state+0x20+after,1,0)])
+        reads.append((sprite+40,2))
+        if 1<=hitag&255<=15:
+            struct.pack_into('<h',expected,2*(hitag&255),index)
+            writes.append((state+2*(hitag&255),2,index))
+        reads.append((sprite+38,2))
+        result=(low-3)&0xffffffff
+        flags=int(low<3)|(4 if (result&255).bit_count()%2==0 else 0)|((low^3^result)&16)
+        flags|=(64 if result==0 else 0)|((result>>24)&128)
+        for stream,code in enumerate((original,placed,bytes(compiled))):
+            u=Uc(UC_ARCH_X86,UC_MODE_32);u.mem_map(0,0x400000)
+            start=0x380000 if stream==2 else entry;u.mem_write(start,code)
+            u.mem_write(sprite,bytes(source));u.mem_write(state,region)
+            u.mem_write(count_address,struct.pack('<h',before))
+            frame=bytes((i*31+number)&255 for i in range(128));u.mem_write(STACK,frame)
+            initial={r:0x17283940+i*0x112233 for i,r in enumerate(registers)}
+            initial[UC_X86_REG_ECX]=index
+            for r,value in initial.items():u.reg_write(r,value)
+            u.reg_write(UC_X86_REG_ESP,STACK);u.reg_write(UC_X86_REG_EFLAGS,0xad7)
+            observed_reads=[];observed_writes=[]
+            u.hook_add(UC_HOOK_MEM_READ,lambda _u,_a,address,width,_v,_d:observed_reads.append((address,width)))
+            u.hook_add(UC_HOOK_MEM_WRITE,lambda _u,_a,address,width,value,_d:observed_writes.append((address,width,value&((1<<(8*width))-1))))
+            u.emu_start(start,start+size,count=100)
+            output=dict(initial);output[UC_X86_REG_EAX]=low
+            if 934<=tile<=937:output[UC_X86_REG_EDX]=0
+            assert u.reg_read(UC_X86_REG_EIP)==start+size and u.reg_read(UC_X86_REG_ESP)==STACK
+            assert {r:u.reg_read(r) for r in registers}==output
+            assert u.reg_read(UC_X86_REG_EFLAGS)&0x8d5==flags
+            assert bytes(u.mem_read(state,80))==expected
+            assert struct.unpack('<h',u.mem_read(count_address,2))[0]==after
+            assert bytes(u.mem_read(sprite,44))==source and bytes(u.mem_read(STACK,128))==frame
+            assert observed_reads==reads and observed_writes==writes
+        number+=1
+    assert number==540
+    return number
+
 def main(exe,build):
     if not __debug__:raise RuntimeError('Assertions must remain enabled')
-    images=bound_images(exe.read_bytes(),(build/'numboard.obj').read_bytes())
+    blob=(build/'numboard.obj').read_bytes()
+    images=bound_images(exe.read_bytes(),blob)
+    assert check_tag_predicates(images,blob)==540
     for index,case in enumerate(cases()):
         observed=[]
         for stream,code in enumerate(images):
@@ -166,7 +235,8 @@ def main(exe,build):
         try:Run(mutation,False,cases()[0]).go()
         except AssertionError:pass
         else:raise AssertionError('Numbered replay accepted clear/RET4 mutation')
-    print('PASS:468 compiler-generated bytes,39 DATA LE sites; full935-byte owner/81 LE targets; '
+    print('PASS:596 compiler-generated bytes,49 DATA LE sites; full935-byte owner/81 LE targets; '
+          '540 scalar predicate cases in three streams check exact accesses,GPRs,defined CMP flags and retained JNE; '
           '34 original/private/placed cases compare3538944 data bytes,call arguments,executed RET/RET8/RET12,'
           'callee saves,RET4 and stack guards; clear/cleanup mutations rejected; engine/file callbacks modeled,including returning fatal reporter; no actual DOS file I/O')
 if __name__=='__main__':

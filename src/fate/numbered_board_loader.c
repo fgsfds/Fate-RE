@@ -54,7 +54,7 @@ void load_numbered_board(int board_number, BoardWord start_x, BoardWord start_y,
                          int start_angle, BoardWord unused_stack_argument)
 {
     int index, tile;
-    short tag;
+    int tag;
     short sprite_id;
     BoardWord vertical;
     union {
@@ -159,12 +159,10 @@ mirror_check:
             activation_sprite_index[activation_sprite_count] = (short)index;
             activation_counter[activation_sprite_count] = 0;
         }
-        tag = sprite_tile[index].hitag;
-        tag &= 255;
+        tag = (short)(sprite_tile[index].hitag & 255);
         if (tag >= 1 && tag <= 15)
             board_state_7494c[tag] = (short)index;
-        tag = sprite_tile[index].lotag;
-        tag &= 255;
+        tag = (short)(sprite_tile[index].lotag & 255);
         if (tag == 3) {
             board_state_1cf6c[board_state_7deca] = (short)index;
             ++board_state_7deca;

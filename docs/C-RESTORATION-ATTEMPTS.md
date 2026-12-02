@@ -108,7 +108,7 @@ do not invent register clobbers. Sources/objects: `work/byte-stage-next/` and
 
 ### Numbered-board loader motion and mirror staging
 
-Watcom 10.5 `/4r /s /or /bt=dos`: the horizontal-only position/vector union emits 933 bytes versus 935 and preserves entry allocation plus the first horizontal stack spill. Qualified setup, spawn preparation, map reset and player-chain sections cover 468 bytes; 467 remain assembled. The first normalized divergence remains ECX zero at 0x27894 before spawn, and Watcom merges angle reads while keeping the vertical component in EBX. Next recover that motion scheduling and the later player-mirror/tag widths. Reusing both position components changes entry X/Y allocation; keep the actual spawn clobbers unchanged. Both private and placed models pass the registered bounded replay with modeled callbacks. Evidence: `work/numbered-motion-next/findings.md` and `work/numbered-board-build/`.
+Watcom 10.5 `/4r /s /or /bt=dos`: the 931-byte context qualifies 596 of 935 original bytes. The first normalized divergence remains ECX zero at 0x27894 before spawn; Watcom merges angle reads and keeps the vertical component in EBX. The player-mirror block still groups loads/stores differently, and the lotag-list append uses a different index/count register sequence. Next recover motion and mirror lifetimes; keep the actual spawn clobbers and original loop counter. All tag predicates now qualify through explicit masked-short promotion to int; no further width probe is needed there. Evidence: `work/numbered-tags-next/findings.md`, `work/numbered-motion-next/findings.md` and `work/numbered-tags-build/`.
 
 ### Encounter spawn-prefix signed product and double-word shift
 
