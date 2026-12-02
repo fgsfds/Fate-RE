@@ -376,8 +376,8 @@ check_player_entry {exe} {build} | pentry pstrafe phoriz pmfields pgeom pgfields
 check_player_mouse {exe} {build} | pmouse pentry pstrafe phoriz pmfields pgeom pgfields
 check_player_vertical {exe} {build} | pvert pvtarg pvinput pvwater
 check_player_z {exe} {build} | pzmove
-check_player_pose {exe} {build} | ppose
-check_player_use {exe} {build} | puse
+check_player_pose {exe} {build} | ppose pposfld
+check_player_use {exe} {build} | puse pusefld
 check_player_activation {exe} {build} | pactiv pactfld pactile
 check_player_weapon {exe} {build} | pweap
 check_player_entry_fields {exe} {build} | pentfld
@@ -387,3 +387,5 @@ check_player_activation_tiles {exe} {build} | pactile
 check_player_vertical_target {exe} {build} | pvtarg
 check_player_vertical_input {exe} {build} | pvinput
 check_player_vertical_water {exe} {build} | pvwater
+check_player_pose_fields {exe} {build} | pposfld
+check_player_use_fields {exe} {build} | pusefld

@@ -6980,6 +6980,12 @@ def verify_compiler_groups(exe, directory, names=None):
     if selected('pvwater'):
         from bind_player_vertical_water_fields import verify_context
         verify_context((directory/'pvwater.obj').read_bytes())
+    if selected('pposfld'):
+        from bind_player_pose_fields import verify_context
+        verify_context((directory/'pposfld.obj').read_bytes())
+    if selected('pusefld'):
+        from bind_player_use_fields import verify_context
+        verify_context((directory/'pusefld.obj').read_bytes())
     if selected('pweap'):
         from bind_player_weapon_sections import verify_context
         verify_context((directory/'pweap.obj').read_bytes())
@@ -7627,6 +7633,14 @@ OBJECT_NAMES.update({'vertical_target_clock_ebp': 'pvtarg', 'vertical_target_dea
 OBJECT_NAMES.update({'vertical_control_player': 'pvinput', 'vertical_control_jump_bit_sign': 'pvinput', 'vertical_control_jump_run_eax': 'pvinput', 'vertical_control_jump_run_test': 'pvinput', 'vertical_control_jump_velocity_load': 'pvinput', 'vertical_control_jump_velocity_sub': 'pvinput', 'vertical_control_jump_fast_sign': 'pvinput', 'vertical_control_jump_velocity_store': 'pvinput', 'vertical_control_jump_velocity_lea': 'pvinput', 'vertical_control_duck_input_eax': 'pvinput', 'vertical_control_duck_bit_widen': 'pvinput', 'vertical_control_duck_clock': 'pvinput', 'vertical_control_duck_deadline_cmp': 'pvinput', 'vertical_control_duck_run_eax': 'pvinput', 'vertical_control_duck_run_test': 'pvinput', 'vertical_control_duck_fast_sign': 'pvinput'})
 
 OBJECT_NAMES.update({'vertical_water_word_offset': 'pvwater', 'vertical_water_read_hit_timer': 'pvwater', 'vertical_water_read_sector': 'pvwater', 'vertical_water_sector_base': 'pvwater', 'vertical_water_z_base': 'pvwater', 'vertical_water_sector_pointer': 'pvwater', 'vertical_water_z_pointer': 'pvwater', 'vertical_water_save_sector': 'pvwater', 'vertical_water_y_base': 'pvwater', 'vertical_water_reload_sector': 'pvwater', 'vertical_water_y_pointer': 'pvwater', 'vertical_water_x_pointer': 'pvwater', 'vertical_water_read_timer': 'pvwater', 'vertical_water_store_timer': 'pvwater', 'vertical_water_timer_carry': 'pvwater'})
+
+OBJECT_NAMES.update({'pose_fields_ceiling_player': 'pposfld', 'pose_fields_floor_player': 'pposfld', 'pose_fields_mode_player': 'pposfld', 'pose_fields_shrink_input': 'pposfld', 'pose_fields_shrink_bit': 'pposfld', 'pose_fields_view_load': 'pposfld', 'pose_fields_can_shrink': 'pposfld', 'pose_fields_shrink_sixteenth_input': 'pposfld', 'pose_fields_shrink_value': 'pposfld', 'pose_fields_expand_input': 'pposfld', 'pose_fields_expand_bit': 'pposfld', 'pose_fields_sprite_player': 'pposfld', 'pose_fields_player_copy': 'pposfld', 'pose_fields_save_player': 'pposfld', 'pose_fields_dword_offset': 'pposfld', 'pose_fields_load_z': 'pposfld', 'pose_fields_load_y': 'pposfld', 'pose_fields_load_x': 'pposfld', 'pose_fields_inactive': 'pposfld', 'pose_fields_invalid_player': 'pposfld', 'pose_fields_sound_y': 'pposfld', 'pose_fields_sound_x': 'pposfld', 'pose_fields_reload_player': 'pposfld'})
+
+OBJECT_NAMES.update({'pose_invalid_status_delta': 'ppose', 'pose_invalid_status_player': 'ppose'})
+
+OBJECT_NAMES.update({'pose_valid_sound_sample':'ppose','pose_invalid_sound_call':'ppose'})
+
+OBJECT_NAMES.update({'use_fields_previous_lotag': 'pusefld', 'use_fields_held_input': 'pusefld', 'use_fields_held_use_bit': 'pusefld', 'use_fields_release_held': 'pusefld', 'use_fields_query_input': 'pusefld', 'use_fields_query_use_bit': 'pusefld', 'use_fields_query_lotag': 'pusefld', 'use_fields_query_overpic': 'pusefld', 'use_fields_set_overpic': 'pusefld', 'use_fields_query_pic': 'pusefld', 'use_fields_set_pic': 'pusefld', 'use_fields_heal_word_offset': 'pusefld', 'use_fields_heal_timer_carrier': 'pusefld', 'use_fields_heal_player_offset': 'pusefld', 'use_fields_heal_status_player': 'pusefld'})
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

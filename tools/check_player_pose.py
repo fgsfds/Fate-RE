@@ -9,6 +9,7 @@ from check_player_entry import load
 import check_player_entry as entry
 import check_player_z as zmodel
 import bind_player_pose_sections as binder
+import bind_player_pose_fields as new_fields
 from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE
 from unicorn.x86_const import *
 from check_start_hook import DS,image
@@ -63,13 +64,25 @@ def state(case):
     initial=dict(eax=0x8a9b1035,ebx=0x9bac2461,ecx=0x7ab63957,edx=0xa5c90018,esi=0xa5510000|p,edi=0xdab10536,ebp=0x7fac1982,esp=FRAME,flags=0x8d7)
     return initial,arrays,expected,frame,ef,calls
 def make_callbacks(case):
+    pending=None;traces=[]
     def handler(machine,pc,seen):
+        nonlocal pending
+        if pending is not None and pc==pending['return']:
+            current={n:machine.reg_read(r) for n,r in REG.items()}
+            expected=dict(pending['registers'],esp=pending['registers']['esp']+12)
+            assert current==expected,('RET8 preservation',case,current,expected)
+            assert bytes(machine.mem_read(pending['registers']['esp'],12))==pending['stack']
+            pending['verified']=True;pending=None
         if pc not in (0x562e5,0x34f76,0x506f6,0x29317):return False
         def reg(n):return machine.reg_read(REG[n])
         def word(at):return unpack_from("<I",machine.mem_read(at,4))[0]
         p=case.get('player',0);sp=reg('esp')
         if pc==0x562e5:seen.append(('rng',))
-        elif pc==0x34f76:seen.append(('sound',reg('eax'),reg('edx'),reg('ebx'),reg('ecx'),word(sp+4),word(sp+8)))
+        elif pc==0x34f76:
+            assert pending is None
+            seen.append(('sound',reg('eax'),reg('edx'),reg('ebx'),reg('ecx'),word(sp+4),word(sp+8)))
+            pending=dict(return_address=word(sp),registers={n:reg(n) for n in REG},stack=bytes(machine.mem_read(sp,12)))
+            pending['return']=pending.pop('return_address');traces.append(pending)
         elif pc in (0x506f6,0x29317):
             resume=word(sp)
             if pc==0x506f6:
@@ -87,6 +100,7 @@ def make_callbacks(case):
             for n,v in dict(clobbers,esp=sp+4,flags=0x846).items():machine.reg_write(REG[n],v)
             machine.reg_write(UC_X86_REG_EIP,resume)
         return True
+    handler.sound_traces=traces
     return handler
 
 def replay(memory,code,case,private=False):
@@ -108,8 +122,9 @@ def replay(memory,code,case,private=False):
     assert seen==wanted,(case,seen,wanted)
     if not private:assert bytes(uc.mem_read(FRAME,76))==bytes(ef)+b'\x93'*48,(case,'frame')
     else:assert bytes(uc.mem_read(FRAME+36,48))==b'\x93'*48,(case,'private saved frame guard')
+    assert all(t.get('verified') for t in service.sound_traces),case
     for n,v in expected.items():assert bytes(uc.mem_read(ADDR[n],len(v)))==bytes(v),(case,n)
-    return dict(registers={n:reg(n) for n in REG},calls=seen,frame=bytes(uc.mem_read(FRAME,28)).hex(),tables={n:sha256(bytes(uc.mem_read(ADDR[n],len(v)))).hexdigest() for n,v in arrays.items()})
+    return dict(sound_returns=[t['return'] for t in service.sound_traces],registers={n:reg(n) for n in REG},calls=seen,frame=bytes(uc.mem_read(FRAME,28)).hex(),tables={n:sha256(bytes(uc.mem_read(ADDR[n],len(v)))).hexdigest() for n,v in arrays.items()})
 def cases():
     out=[]
     for p in (0,15):
@@ -176,17 +191,19 @@ def main(exe,build):
     blob=(build/'ppose.obj').read_bytes();binder.verify_context(blob)
     pointers=read_le_fixups(ref)['pointers'];refs=pointer_range(pointers,owner_start,owner_size)
     mixed=bytearray(owner);claimed=set();total=data=calls=0
-    for symbol,a,b,address in binder.SECTIONS:
-        body,fields=binder.bind_section(blob,symbol,address,{})
-        at=address-owner_start
-        assert not claimed.intersection(range(at,at+len(body)))
-        claimed.update(range(at,at+len(body)));assert body==owner[at:at+len(body)]
-        verify_leaf_relocations(body,fields,pointers,address,code_bindings={})
-        mixed[at:at+len(body)]=body;total+=len(body);data+=len(fields)
-        calls+=sum(relative for site,_,relative,_ in binder.MODEL['fixups'] if a<=site<b)
-        refs={p:v for p,v in refs.items() if not at<=p<at+len(body)}
-        refs.update({at+p:v+DS for p,v in fields.items()})
-    assert (total,data,calls)==(376,30,5) and mixed==owner
+    for module,unit in ((binder,'ppose'),(new_fields,'pposfld')):
+        obj=(build/(unit+'.obj')).read_bytes();module.verify_context(obj)
+        for symbol,a,b,address in module.SECTIONS:
+            body,fields=module.bind_section(obj,symbol,address,{})
+            at=address-owner_start
+            assert not claimed.intersection(range(at,at+len(body)))
+            claimed.update(range(at,at+len(body)));assert body==owner[at:at+len(body)]
+            verify_leaf_relocations(body,fields,pointers,address,code_bindings={})
+            mixed[at:at+len(body)]=body;total+=len(body);data+=len(fields)
+            calls+=sum(relative for site,_,relative,_ in module.MODEL['fixups'] if a<=site<b)
+            refs={p:v for p,v in refs.items() if not at<=p<at+len(body)}
+            refs.update({at+p:v+DS for p,v in fields.items()})
+    assert (total,data,calls)==(470,35,6) and mixed==owner
     assert refs==pointer_range(pointers,owner_start,owner_size) and len(refs)==305
     memory=image(ref)
     original=load(owner[ENTRY-owner_start:END-owner_start],pointer_range(pointers,ENTRY,END-ENTRY))
@@ -222,8 +239,18 @@ def main(exe,build):
         try:replay(memory,bytes(bad),case)
         except AssertionError:pass
         else:raise AssertionError('Pose oracle accepted mutation '+str(variant))
+    # Both real sound call sites must agree with the merged private call.
+    assert ref[0x34f76+0x25600:0x34f76+0x25600+3]==bytes.fromhex('c20800')
+    for player in (0,15):
+        for sector,address in ((-1,0x2bd7f),(2,0x2bdca)):
+            case=dict(player=player,after_sector=sector,after_status=100,after_count=6,
+                      after_ceiling_z=0,after_ceiling_hit=2047)
+            before=replay(memory,original,case);after=replay(memory,placed,case);proposal=replay(memory,private,case,True)
+            assert before==after and before['sound_returns']==[address]
+            assert proposal['sound_returns']==[PRIVATE+0xb66]
+            assert before['calls']==proposal['calls'] and before['tables']==proposal['tables']
     assert full_prefix_checks(ref,memory,blob)==22
-    print('PASS:376 C bytes,30 DATA,5 calls;106 original/placed/private phase triples;22 whole-private CALL/RET pairs;5 mutations;actual RNG/RET8 sound;setsprite/status ABI stubs')
+    print('PASS:470 C bytes,35 DATA,6 calls;106 original/placed/private phase triples;22 whole-private CALL/RET pairs;4 original/placed/private sound-arm triples with exact RET8 returns/GPR/flags/stack;5 mutations;actual RNG/RET8 sound;setsprite/status ABI stubs')
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)

@@ -870,3 +870,6 @@ Watcom may end a public with a direct jump to another public's shared Boolean no
 
 
 Watcom 10.5 can ignore a subregister parameter such as a short with parm[dx], load it from the stack and emit RET 4. Pass the genuine full EDX carrier as unsigned long and narrow explicitly at the two-byte store when upper bits are irrelevant. Verify the actual object ABI and preservation, not just the pragma. See src/fate/player_vertical_water_fields.c.
+
+
+A compiler-merged call can have two original placements when the actual C source makes both calls. Keep generic source reuse non-transfer-only; the pose wrapper permits only its exact five-byte E8 alias, typed zero-addend OMF relocation, fixed callee and sole unselected private predecessor. Verify each relocated return address and actual callee cleanup, and reject fixups overlapping private branch bytes. See tools/bind_player_pose_sections.py and tools/check_player_pose.py.

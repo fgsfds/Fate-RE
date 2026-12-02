@@ -243,8 +243,16 @@
     ["pose_valid_ceiling_compare", 2852, 2870, 179592],
     ["pose_valid_y_base_and_kind", 2872, 2879, 179612],
     ["pose_valid_sound_args", 2881, 2906, 179621],
-    ["pose_valid_sound_call", 2908, 2918, 179648],
+    ["pose_valid_sound_sample", 2908, 2913, 179648],
+    ["pose_valid_sound_call", 2913, 2918, 179653],
     ["pose_status_delta", 2923, 2928, 179658],
-    ["pose_adjust_status_call", 2928, 2933, 179667]
+    ["pose_adjust_status_call", 2928, 2933, 179667],
+    ["pose_invalid_status_delta", 2923, 2928, 179583],
+    ["pose_invalid_status_player", 2800, 2802, 179588],
+    ["pose_invalid_sound_call", 2913, 2918, 179578]
+  ],
+  "source_reuse": [
+    ["pose_status_delta", "pose_invalid_status_delta"],
+    ["pose_invalid_player_copy", "pose_invalid_status_player"]
   ]
 }
