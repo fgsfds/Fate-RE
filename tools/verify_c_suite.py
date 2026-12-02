@@ -6959,6 +6959,9 @@ def verify_compiler_groups(exe, directory, names=None):
     if selected('benvpuls'):
         from bind_board_pulse_sections import verify_context
         verify_context((directory/'benvpuls.obj').read_bytes())
+    if selected('pzmove'):
+        from bind_player_z_sections import verify_context
+        verify_context((directory/'pzmove.obj').read_bytes())
     if selected('pvert'):
         from bind_player_vertical_sections import verify_context
         verify_context((directory/'pvert.obj').read_bytes())
@@ -7565,6 +7568,8 @@ OBJECT_NAMES.update({'player_entry_0_': 'pentry', 'player_entry_2a_': 'pentry', 
 OBJECT_NAMES.update({'mouse_sample': 'pmouse', 'mouse_player': 'pmouse', 'mouse_angle_add': 'pmouse', 'mouse_scale_index': 'pmouse', 'mouse_wrap_status': 'pmouse', 'mouse_latch_exit': 'pmouse', 'mouse_check_down': 'pmouse', 'mouse_check_up': 'pmouse', 'mouse_read_up': 'pmouse', 'mouse_increase': 'pmouse'})
 
 OBJECT_NAMES.update({'vertical_player': 'pvert', 'vertical_hit_base': 'pvert', 'vertical_timer_scale': 'pvert', 'vertical_sector_tag': 'pvert', 'vertical_floor_kind': 'pvert', 'vertical_water_level': 'pvert', 'vertical_clip_type': 'pvert', 'vertical_clip_floor': 'pvert', 'vertical_clip_ceiling': 'pvert', 'vertical_clip_radius': 'pvert', 'vertical_clip_yvel': 'pvert', 'vertical_clip_xvel': 'pvert', 'vertical_clip_call': 'pvert', 'vertical_water_timer_test': 'pvert', 'vertical_water_timer_decrement': 'pvert', 'vertical_water_timer_read': 'pvert', 'vertical_water_sound': 'pvert', 'vertical_clamp': 'pvert', 'vertical_status': 'pvert', 'vertical_jump_input': 'pvert', 'vertical_jump_clear': 'pvert', 'vertical_jump_bit': 'pvert', 'vertical_jump_test': 'pvert', 'vertical_jump_speed_input': 'pvert', 'vertical_jump_clock': 'pvert', 'vertical_jump_deadline': 'pvert', 'vertical_jump_speed_mask': 'pvert', 'vertical_jump_clock_compare': 'pvert', 'vertical_jump_clearance': 'pvert', 'vertical_jump_target': 'pvert', 'vertical_jump_target_run': 'pvert', 'vertical_jump_velocity_test': 'pvert', 'vertical_jump_velocity_run_store': 'pvert', 'vertical_duck_clear': 'pvert', 'vertical_duck_bit': 'pvert', 'vertical_duck_test': 'pvert', 'vertical_duck_speed_input': 'pvert', 'vertical_duck_player': 'pvert', 'vertical_duck_offset': 'pvert', 'vertical_duck_deadline': 'pvert', 'vertical_duck_speed_mask': 'pvert', 'vertical_duck_target': 'pvert', 'vertical_duck_target_run': 'pvert', 'vertical_duck_velocity': 'pvert', 'vertical_duck_velocity_store': 'pvert', 'vertical_duck_velocity_run': 'pvert', 'vertical_velocity_index': 'pvert', 'vertical_delta_base': 'pvert', 'vertical_delta_store': 'pvert', 'vertical_damping_quarter': 'pvert'})
+
+OBJECT_NAMES.update({'z_integrate_floor': 'pzmove', 'z_global_hit_decay': 'pzmove', 'z_quiet_velocity': 'pzmove', 'z_quiet_defer_clear': 'pzmove'})
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
