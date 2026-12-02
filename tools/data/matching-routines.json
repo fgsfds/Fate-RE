@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 7954,
-  "unique_code_bytes": 275694,
-  "le_pointers": 15263,
+  "routines": 7967,
+  "unique_code_bytes": 275850,
+  "le_pointers": 15275,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -13378,6 +13378,136 @@
       "loaded_address": "0x2c433",
       "bytes": 10,
       "le_pointers": 0
+    },
+    {
+      "symbol": "gameplay_hud_toggle",
+      "object": "rhud.obj",
+      "object_sha256": "f79fa0683645c8b2fd94f8c642043171b92e0b770d1038e6a51e8a7aa6205088",
+      "sha256": "e6bc11a0c0ee19316902ad4d8d81401146985851fd746442862a84d87bbd6632",
+      "raw_offset": "0x52459",
+      "loaded_address": "0x2ce59",
+      "bytes": 30,
+      "le_pointers": 4
+    },
+    {
+      "symbol": "gameplay_hud_inventory",
+      "object": "rhud.obj",
+      "object_sha256": "f79fa0683645c8b2fd94f8c642043171b92e0b770d1038e6a51e8a7aa6205088",
+      "sha256": "66af255b5568f32f662e567d341a71ef31c35b075bf97de121fc094fa4b95209",
+      "raw_offset": "0x52477",
+      "loaded_address": "0x2ce77",
+      "bytes": 14,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "gameplay_hud_status",
+      "object": "rhud.obj",
+      "object_sha256": "f79fa0683645c8b2fd94f8c642043171b92e0b770d1038e6a51e8a7aa6205088",
+      "sha256": "c5c5d74b2c0812869c06d098b22bdf3297c86a5306ce4ae7d02d4a99b5d64d85",
+      "raw_offset": "0x52485",
+      "loaded_address": "0x2ce85",
+      "bytes": 15,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "gameplay_hud_text",
+      "object": "rhud.obj",
+      "object_sha256": "f79fa0683645c8b2fd94f8c642043171b92e0b770d1038e6a51e8a7aa6205088",
+      "sha256": "f04c03c32424a59112c2532cd441ad30b64a3c9a85503aa60e289651dc2c7a97",
+      "raw_offset": "0x52494",
+      "loaded_address": "0x2ce94",
+      "bytes": 29,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "gameplay_hud_cache_test",
+      "object": "rhud.obj",
+      "object_sha256": "f79fa0683645c8b2fd94f8c642043171b92e0b770d1038e6a51e8a7aa6205088",
+      "sha256": "d6f933035c32f475ecdfae22fbbfdf0221db31a48705ef6abbad63c212f6c7ee",
+      "raw_offset": "0x524b1",
+      "loaded_address": "0x2ceb1",
+      "bytes": 7,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "gameplay_hud_clip_right",
+      "object": "rhud.obj",
+      "object_sha256": "f79fa0683645c8b2fd94f8c642043171b92e0b770d1038e6a51e8a7aa6205088",
+      "sha256": "2cffd1c781693bb1c8a3cd3c8d3e2fb9d94357e14e1c3028cd3c58d116cff3bc",
+      "raw_offset": "0x524c1",
+      "loaded_address": "0x2cec1",
+      "bytes": 5,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "gameplay_hud_push_right",
+      "object": "rhud.obj",
+      "object_sha256": "f79fa0683645c8b2fd94f8c642043171b92e0b770d1038e6a51e8a7aa6205088",
+      "sha256": "5c62e091b8c0565f1bafad0dad5934276143ae2ccef7a5381e8ada5b1a8d26d2",
+      "raw_offset": "0x524c6",
+      "loaded_address": "0x2cec6",
+      "bytes": 1,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "gameplay_hud_clip_top",
+      "object": "rhud.obj",
+      "object_sha256": "f79fa0683645c8b2fd94f8c642043171b92e0b770d1038e6a51e8a7aa6205088",
+      "sha256": "90cf56763551e846df2d8317e8e83f2075fb776b5dc4ffd7df885ff423809da8",
+      "raw_offset": "0x524c7",
+      "loaded_address": "0x2cec7",
+      "bytes": 6,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "gameplay_hud_push_top",
+      "object": "rhud.obj",
+      "object_sha256": "f79fa0683645c8b2fd94f8c642043171b92e0b770d1038e6a51e8a7aa6205088",
+      "sha256": "8c2574892063f995fdf756bce07f46c1a5193e54cd52837ed91e32008ccf41ac",
+      "raw_offset": "0x524cd",
+      "loaded_address": "0x2cecd",
+      "bytes": 1,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "gameplay_hud_clip_left",
+      "object": "rhud.obj",
+      "object_sha256": "f79fa0683645c8b2fd94f8c642043171b92e0b770d1038e6a51e8a7aa6205088",
+      "sha256": "a66832c953456ea04bc27834c4d1809b301a4d9cf999364098be3a40f3d4431b",
+      "raw_offset": "0x524ce",
+      "loaded_address": "0x2cece",
+      "bytes": 6,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "gameplay_hud_push_left",
+      "object": "rhud.obj",
+      "object_sha256": "f79fa0683645c8b2fd94f8c642043171b92e0b770d1038e6a51e8a7aa6205088",
+      "sha256": "8de0b3c47f112c59745f717a626932264c422a7563954872e237b223af4ad643",
+      "raw_offset": "0x524d4",
+      "loaded_address": "0x2ced4",
+      "bytes": 1,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "gameplay_hud_tile",
+      "object": "rhud.obj",
+      "object_sha256": "f79fa0683645c8b2fd94f8c642043171b92e0b770d1038e6a51e8a7aa6205088",
+      "sha256": "fe26f0ca5152dfcbdd9a1dc924b1230fd9a401ee6373b5b1e88000e811eb5613",
+      "raw_offset": "0x524d5",
+      "loaded_address": "0x2ced5",
+      "bytes": 33,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "gameplay_hud_cache_clear",
+      "object": "rhud.obj",
+      "object_sha256": "f79fa0683645c8b2fd94f8c642043171b92e0b770d1038e6a51e8a7aa6205088",
+      "sha256": "d4839b17e874128a8fc26dcd6bfc4b73b2d05d6739537ce7561e4c3ffadc3332",
+      "raw_offset": "0x524f6",
+      "loaded_address": "0x2cef6",
+      "bytes": 8,
+      "le_pointers": 1
     },
     {
       "symbol": "snapshot_input_",

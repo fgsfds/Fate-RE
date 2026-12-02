@@ -6670,6 +6670,29 @@ for _,_begin,_end,_address in sorted(_player_sections,key=lambda row:row[1])+[(N
         DATA_POINTER_SITES[_symbol]=tuple(_fields)
     _position=_end
 
+
+# Preserve the dispatch tables and split only the renderer around exact HUD C.
+_hud_original=next(row for row in ROUTINES if row[0]=='render_gameplay_frame')
+ROUTINES.remove(_hud_original)
+_hud_name,_hud_source,_hud_file,_hud_base,_hud_size,_hud_fields=_hud_original
+_hud_offset,_hud_group_size=GROUP_SLICES.pop(_hud_name)
+_hud_data_sites=DATA_POINTER_SITES.pop(_hud_name,())
+_hud_model=json.loads((Path(__file__).parent/'data/render-gameplay-hud.json').read_text(encoding='utf-8'))
+_hud_sections=sorted((at-_hud_base,at-_hud_base+b-a) for _,a,b,at in _hud_model['sections'])
+_position=0
+for _begin,_end in _hud_sections+[(_hud_size,_hud_size)]:
+    if not 0<=_position<=_begin<=_end<=_hud_size:
+        raise ValueError('Renderer HUD C/assembly partition differs')
+    if _position<_begin:
+        _symbol=f'gameplay_renderer_retained_{_position:x}'
+        _fields={site-_position:target for site,target in _hud_fields.items() if _position<=site<_begin}
+        if any(site<bound<site+4 for site in _hud_fields for bound in (_position,_begin)):
+            raise ValueError('Renderer HUD split crosses a fixup')
+        ROUTINES.append((_symbol,_hud_source,_hud_file,_hud_base+_position,_begin-_position,_fields))
+        GROUP_SLICES[_symbol]=(_hud_offset+_position,_hud_group_size)
+        DATA_POINTER_SITES[_symbol]=tuple(site-_position for site in _hud_data_sites if _position<=site<_begin)
+    _position=_end
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

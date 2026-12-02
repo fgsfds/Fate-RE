@@ -1,15 +1,17 @@
 # Exact C restoration progress
 
-The current saved attribution audit covers all 414,639 CODE bytes and includes 864 compiler units. Saved full validation passed 738 tests and 373 fixtures; the 741,347-byte executable is byte-identical to the pinned reference.
+The current saved attribution audit covers all 414,639 CODE bytes and includes 865 compiler units. Saved full validation passed 745 tests and 374 fixtures; the 741,347-byte executable is byte-identical to the pinned reference.
 
 | Checked attribution | Bytes | CODE |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 249,993 | 60.292% |
+| Compiler-generated instructions | 250,149 | 60.329% |
 | Inline assembly instructions in C objects | 23,612 | 5.695% |
-| Standalone assembly | 138,945 | 33.510% |
+| Standalone assembly | 138,789 | 33.472% |
 | Unattributed instructions and non-routine tables | 2,089 | 0.504% |
 
-The unattributed category contains 1,688 instruction bytes in 61 unclassified spans and 401 non-routine table bytes. Tables are recorded as data, and the unknown instruction bytes remain uncredited. Combined remaining assembly, including inline assembly: 162,557 bytes (39.204%). C-object inventory covers 275,694 bytes (66.49%) and 7,954 C routine spans. The assembly inventory has 3,272 spans.
+The unattributed category contains 1,688 instruction bytes in 61 unclassified spans and 401 non-routine table bytes. Tables are recorded as data, and the unknown instruction bytes remain uncredited. Combined remaining assembly, including inline assembly: 162,401 bytes (39.167%). C-object inventory covers 275,850 bytes (66.53%) and 7,967 C routine spans. The assembly inventory has 3,274 spans.
+
+The gameplay renderer HUD phase restores 156 of 165 bytes across 13 placements, with 12 DATA LE sites, four relative calls and three branches exact. It handles the unsigned key index, cursor complement, odd-address packed status word, panel callbacks, diagnostic text and conditional clipped tile. The original cachecount field is cleared after the tile call; the optional tile's gameplay purpose remains unconfirmed. Volatile clip bounds retain their bottom/right/top/left read order; independent outgoing pushes retain the original argument order. The EBP bottom-bound load/push and the phase bypass branch remain assembled (nine bytes). All 3,376 owner bytes and 217 LE sites are preserved, including both CODE pointers to the existing dispatch tables. The fixture checks 114 original/placed/private CALL scenarios, 57 tile cases and six callback-mutation cases with exact arguments, RET-8/RET-32 cleanup, frame guards and machine state. Private EBP preservation is checked separately from the owner's live bottom value. Drawing callbacks are ABI stubs; seven context regressions protect calls, exclusions, branch targets and CODE/DATA classes. Evidence: `work/render-gameplay-hud-build/validation.json` and `work/render-gameplay-hud-audit-final.json`.
 
 The movement prefix restores 1,093 of 1,152 bytes. Its remaining 59 assembly bytes are 56 branch bytes and three outgoing pushes. Deferred clip fields supply 55 C bytes and six DATA sites; horizontal vector operations supply 32 C bytes and one DATA site, plus five bytes from existing same-role witnesses. Geometry reload and mouse subtraction/horizon operations add 15 C bytes and one DATA site, with a four-byte input read from the existing motion context. Both input-read placements address the genuine full dword at ESP+0x18. The motion and mouse wrappers admit only their literal cross-phase aliases, freeze their source bytes and reuse claims, and reject private ingress and overlapping fixups. Scalar fixtures check 468 deferred CALLs, 1,200 horizontal CALL/slice cases and 240 tail CALLs, including real 20/24/40-byte caller suffix cleanup, signed rounding, defined flags and exact memory widths. Entry and mouse fixtures replay 22 and 146 original/placed/private cases; callbacks are ABI stubs. The whole 4,176-byte owner retains all 305 LE sites and targets. Current evidence: `work/player-prefix-tail-build/validation.json` and `work/player-prefix-tail-audit-final.json`.
 

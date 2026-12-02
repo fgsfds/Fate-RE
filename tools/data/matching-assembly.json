@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3272,
-  "unique_code_bytes": 138945,
-  "le_pointers": 7286,
+  "routines": 3274,
+  "unique_code_bytes": 138789,
+  "le_pointers": 7274,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -3632,18 +3632,6 @@
       "public_entry": "0x2f27e",
       "binary_offset": 0,
       "le_pointers": 36
-    },
-    {
-      "symbol": "render_gameplay_frame",
-      "source": "src/fate/gameplay_frame.asm",
-      "binary": "gameplay_frame.bin",
-      "sha256": "661fb9b4cec76c90df0fca3a1acfa40ed17a8a15a26bdfb7283c829303f6a971",
-      "bytes": 3376,
-      "raw_offset": "0x51a8d",
-      "loaded_address": "0x2c48d",
-      "public_entry": "0x2c48d",
-      "binary_offset": 80,
-      "le_pointers": 217
     },
     {
       "symbol": "initialize_environment",
@@ -41048,6 +41036,42 @@
       "public_entry": "0x2c418",
       "binary_offset": 4139,
       "le_pointers": 0
+    },
+    {
+      "symbol": "gameplay_renderer_retained_0",
+      "source": "src/fate/gameplay_frame.asm",
+      "binary": "gameplay_frame.bin",
+      "sha256": "d40af9fc83f94efa38b5f3845242a5d051996b6f203e4739f60db8140f942a83",
+      "bytes": 2508,
+      "raw_offset": "0x51a8d",
+      "loaded_address": "0x2c48d",
+      "public_entry": "0x2c48d",
+      "binary_offset": 80,
+      "le_pointers": 162
+    },
+    {
+      "symbol": "gameplay_renderer_retained_a2b",
+      "source": "src/fate/gameplay_frame.asm",
+      "binary": "gameplay_frame.bin",
+      "sha256": "df14d58dcd690f87813e8548a3bd6fbf55e2c703536eeb75961fb013c3472396",
+      "bytes": 9,
+      "raw_offset": "0x524b8",
+      "loaded_address": "0x2ceb8",
+      "public_entry": "0x2ceb8",
+      "binary_offset": 2683,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "gameplay_renderer_retained_a71",
+      "source": "src/fate/gameplay_frame.asm",
+      "binary": "gameplay_frame.bin",
+      "sha256": "2a64c8b40be7ea935b42ef429f0bc6ea77fb9ab6fcc8a717317b58b7101da263",
+      "bytes": 703,
+      "raw_offset": "0x524fe",
+      "loaded_address": "0x2cefe",
+      "public_entry": "0x2cefe",
+      "binary_offset": 2753,
+      "le_pointers": 42
     }
   ]
 }
