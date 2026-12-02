@@ -401,3 +401,6 @@ check_render_gameplay_close_hit {exe} {build}/closehit.obj | closehit
 
 check_render_gameplay_finish {exe} {build}/rfinish.obj | rfinish
 check_render_gameplay_middle {exe} {build}/rmid.obj | rmid
+check_render_gameplay_setup {exe} {build}/rsetup.obj | rsetup
+check_render_gameplay_coordinates {exe} {build}/rcamera.obj | rcamera
+check_render_camera_z_fields {exe} {build}/rcamfld.obj | rcamfld

@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 8046,
-  "unique_code_bytes": 276714,
-  "le_pointers": 15328,
+  "routines": 8062,
+  "unique_code_bytes": 276933,
+  "le_pointers": 15349,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -13378,6 +13378,166 @@
       "loaded_address": "0x2c433",
       "bytes": 10,
       "le_pointers": 0
+    },
+    {
+      "symbol": "clamp_temporary",
+      "object": "rsetup.obj",
+      "object_sha256": "d3f721ce558fcdb3700911722fbb6901157da90f11b76d66fd61f179806f89e7",
+      "sha256": "6e500dd232c1a3862708fed290db45faf861a2e63665dbe3ee15fbfda0d6fd68",
+      "raw_offset": "0x51a96",
+      "loaded_address": "0x2c496",
+      "bytes": 19,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "clamp_upper_cmp",
+      "object": "rsetup.obj",
+      "object_sha256": "d3f721ce558fcdb3700911722fbb6901157da90f11b76d66fd61f179806f89e7",
+      "sha256": "d9ab27921d240640ff97650eeaca4df9a589c58c2e57810d389eae966bf3d120",
+      "raw_offset": "0x51aab",
+      "loaded_address": "0x2c4ab",
+      "bytes": 6,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "clamp_upper_value",
+      "object": "rsetup.obj",
+      "object_sha256": "d3f721ce558fcdb3700911722fbb6901157da90f11b76d66fd61f179806f89e7",
+      "sha256": "808d2655ac648aac96926399efb05050121a4c671ed1160084cadccda2f3e703",
+      "raw_offset": "0x51ab3",
+      "loaded_address": "0x2c4b3",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "clamp_lower_value",
+      "object": "rsetup.obj",
+      "object_sha256": "d3f721ce558fcdb3700911722fbb6901157da90f11b76d66fd61f179806f89e7",
+      "sha256": "7647777c227d53512d0ca616b868156458792b05694ebae60f82d4396cc5e7e7",
+      "raw_offset": "0x51aba",
+      "loaded_address": "0x2c4ba",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "fraction_store",
+      "object": "rsetup.obj",
+      "object_sha256": "d3f721ce558fcdb3700911722fbb6901157da90f11b76d66fd61f179806f89e7",
+      "sha256": "1608bd78d75f99d2406c05ef9d35fcac9ea14fc2079d8cdb4b258c6624e23705",
+      "raw_offset": "0x51ac0",
+      "loaded_address": "0x2c4c0",
+      "bytes": 6,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "interpolation_callbacks",
+      "object": "rsetup.obj",
+      "object_sha256": "d3f721ce558fcdb3700911722fbb6901157da90f11b76d66fd61f179806f89e7",
+      "sha256": "ba9d6f3ad4af5611bb3143c09064052c8fdc07e2382b91d857b3c847749bf522",
+      "raw_offset": "0x51ac6",
+      "loaded_address": "0x2c4c6",
+      "bytes": 10,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "camera_x_inputs",
+      "object": "rcamera.obj",
+      "object_sha256": "c69468aedb80bf7903c271ac5209cb10580ef55ece96aa85da2a401a9b61dde5",
+      "sha256": "3650b5e9962b4ee9784fe8ccea333ba65b48bdd99b95192d2d97124d90d3c127",
+      "raw_offset": "0x51ad0",
+      "loaded_address": "0x2c4d0",
+      "bytes": 22,
+      "le_pointers": 3
+    },
+    {
+      "symbol": "camera_x_y_stage",
+      "object": "rcamera.obj",
+      "object_sha256": "c69468aedb80bf7903c271ac5209cb10580ef55ece96aa85da2a401a9b61dde5",
+      "sha256": "8ab438e8df7e6303bb5cf648f5b64b242b2ce4d7cdf8881ebc52cc0b7e72d42e",
+      "raw_offset": "0x51aec",
+      "loaded_address": "0x2c4ec",
+      "bytes": 35,
+      "le_pointers": 4
+    },
+    {
+      "symbol": "camera_y_prior",
+      "object": "rcamera.obj",
+      "object_sha256": "c69468aedb80bf7903c271ac5209cb10580ef55ece96aa85da2a401a9b61dde5",
+      "sha256": "8c0d4d484dd3d837ae605e077472f794f0dc15e78fc2b5204cf65482cf6858f9",
+      "raw_offset": "0x51b15",
+      "loaded_address": "0x2c515",
+      "bytes": 7,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "camera_prior_z_read",
+      "object": "rcamfld.obj",
+      "object_sha256": "12a3378578c630993bdc0423c3b1d14af2720ff378c037958304deb0ffc7cf7c",
+      "sha256": "7304f359df9701ae54fb2e2846165eb0574c0c0f2f52a7d356e1fdf16db5f95c",
+      "raw_offset": "0x51b1c",
+      "loaded_address": "0x2c51c",
+      "bytes": 7,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "camera_y_z_stage",
+      "object": "rcamera.obj",
+      "object_sha256": "c69468aedb80bf7903c271ac5209cb10580ef55ece96aa85da2a401a9b61dde5",
+      "sha256": "ced0c5cd38684ad61246106c55a6939ce958cf254d8a0ca488454a3cd2e83ac8",
+      "raw_offset": "0x51b23",
+      "loaded_address": "0x2c523",
+      "bytes": 15,
+      "le_pointers": 2
+    },
+    {
+      "symbol": "camera_z_delta_value",
+      "object": "rcamfld.obj",
+      "object_sha256": "12a3378578c630993bdc0423c3b1d14af2720ff378c037958304deb0ffc7cf7c",
+      "sha256": "37d6665f587729bbf9f432d1bd130c873bd0272cadc5394d75ad84665fc79971",
+      "raw_offset": "0x51b32",
+      "loaded_address": "0x2c532",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "camera_y_store",
+      "object": "rcamera.obj",
+      "object_sha256": "c69468aedb80bf7903c271ac5209cb10580ef55ece96aa85da2a401a9b61dde5",
+      "sha256": "e86a2e26dbcbd6521fbc262c7902600108e82b08ef8ae7c19b2d8eab20556511",
+      "raw_offset": "0x51b34",
+      "loaded_address": "0x2c534",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "camera_z_horizon",
+      "object": "rcamera.obj",
+      "object_sha256": "c69468aedb80bf7903c271ac5209cb10580ef55ece96aa85da2a401a9b61dde5",
+      "sha256": "5e97ce1b3427bada12ea1c093f232e6ebf39396a4a0e9807b699173e04764cac",
+      "raw_offset": "0x51b3e",
+      "loaded_address": "0x2c53e",
+      "bytes": 35,
+      "le_pointers": 4
+    },
+    {
+      "symbol": "camera_horizon_zoom",
+      "object": "rcamera.obj",
+      "object_sha256": "c69468aedb80bf7903c271ac5209cb10580ef55ece96aa85da2a401a9b61dde5",
+      "sha256": "78b760b800c1f7840bdb8f0162452c5ebd7e9be330c1e49e5ca61119ac2a157e",
+      "raw_offset": "0x51b67",
+      "loaded_address": "0x2c567",
+      "bytes": 35,
+      "le_pointers": 4
+    },
+    {
+      "symbol": "camera_zoom_finish",
+      "object": "rcamera.obj",
+      "object_sha256": "c69468aedb80bf7903c271ac5209cb10580ef55ece96aa85da2a401a9b61dde5",
+      "sha256": "0731e1d5739104397e732c27dc589678d097af9e2a7c572a425fff632003c962",
+      "raw_offset": "0x51b90",
+      "loaded_address": "0x2c590",
+      "bytes": 9,
+      "le_pointers": 1
     },
     {
       "symbol": "viewport_common_inputs",

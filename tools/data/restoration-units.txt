@@ -876,3 +876,6 @@ fate/render_gameplay_close_hit closehit
 
 fate/render_gameplay_finish rfinish
 fate/render_gameplay_middle rmid
+fate/render_gameplay_setup rsetup
+fate/render_gameplay_coordinates rcamera
+fate/render_camera_z_fields rcamfld

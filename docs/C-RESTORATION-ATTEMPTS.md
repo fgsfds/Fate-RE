@@ -998,3 +998,8 @@ With `/4r /s /or /bt=dos`, the whole view context saves ESI/EDI and an angle scr
 ### Renderer middle frame and map scaling
 
 The 565-byte middle phase emits a 584-byte context with Watcom 10.5 `/4r /s /or /bt=dos`. At owner 0x2cf2b, the original `MOVSX EAX,word [ESP]` becomes `MOVSX ECX,word [ESP+8]`: the private return/EBP save shift the frame, and the player lifetime uses a different register. The signed scale surrogate also emits three divisions instead of the original wide multiply/divide. Recover the actual owner frame and player/zoom lifetimes before another whole-phase trial; do not compensate with padding or false callee clobbers. Evidence: `work/render-gameplay-middle-next/REPORT.md` and `attempt-1/bound-virtual.disasm`.
+
+
+### Whole camera setup frame and arithmetic lifetimes
+
+The whole 857-byte prefix emits 1,201 bytes under Watcom 10.5 `/4r /s /or /bt=dos`. Its private GS save, scratch and by-value frame replace the original `PUSH EAX` carrier home with `MOV [ESP+0x20],EAX`; limb arithmetic introduces ten private calls. Do not repeat the whole-prefix limb model to chase allocation. Next isolate the angle product-high/low-DX lifetime and split-view selection with genuine owner homes, retaining historical multiplication islands until a native form matches. Evidence: `work/render-gameplay-setup-next/REPORT.md` and `work/render-gameplay-coordinates-next/REPORT.md`.

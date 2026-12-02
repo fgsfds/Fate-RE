@@ -1,0 +1,267 @@
+{
+  "size": 206,
+  "sha256": "efc9c9df0d183cbd881b85e0e14dc4bc9416ef3fd9f8ed7aacbfadd8a37616ff",
+  "publics": [
+    [
+      1,
+      0,
+      "render_gameplay_coordinates_"
+    ]
+  ],
+  "externals": [
+    null,
+    "_player_x",
+    "_previous_x",
+    "_smoothratio",
+    "_previous_y",
+    "_player_y",
+    "_previous_z",
+    "_player_z",
+    "_player_horizon",
+    "_previous_horizon",
+    "_previous_zoom",
+    "_player_zoom"
+  ],
+  "flat_groups": [
+    2
+  ],
+  "data": {
+    "_smoothratio": 487612,
+    "_player_x": 372124,
+    "_player_y": 372060,
+    "_player_z": 371996,
+    "_player_horizon": 405388,
+    "_player_zoom": 372252,
+    "_previous_x": 182956,
+    "_previous_y": 183020,
+    "_previous_z": 182892,
+    "_previous_horizon": 182828,
+    "_previous_zoom": 183084
+  },
+  "functions": {},
+  "fixups": [
+    [
+      6,
+      "_player_x",
+      false,
+      0
+    ],
+    [
+      13,
+      "_previous_x",
+      false,
+      0
+    ],
+    [
+      19,
+      "_smoothratio",
+      false,
+      0
+    ],
+    [
+      34,
+      "_previous_x",
+      false,
+      0
+    ],
+    [
+      41,
+      "_previous_y",
+      false,
+      0
+    ],
+    [
+      50,
+      "_player_y",
+      false,
+      0
+    ],
+    [
+      56,
+      "_smoothratio",
+      false,
+      0
+    ],
+    [
+      75,
+      "_previous_y",
+      false,
+      0
+    ],
+    [
+      82,
+      "_previous_z",
+      false,
+      0
+    ],
+    [
+      91,
+      "_player_z",
+      false,
+      0
+    ],
+    [
+      97,
+      "_smoothratio",
+      false,
+      0
+    ],
+    [
+      116,
+      "_previous_z",
+      false,
+      0
+    ],
+    [
+      129,
+      "_player_horizon",
+      false,
+      0
+    ],
+    [
+      136,
+      "_previous_horizon",
+      false,
+      0
+    ],
+    [
+      142,
+      "_smoothratio",
+      false,
+      0
+    ],
+    [
+      157,
+      "_previous_horizon",
+      false,
+      0
+    ],
+    [
+      164,
+      "_previous_zoom",
+      false,
+      0
+    ],
+    [
+      173,
+      "_player_zoom",
+      false,
+      0
+    ],
+    [
+      179,
+      "_smoothratio",
+      false,
+      0
+    ],
+    [
+      198,
+      "_previous_zoom",
+      false,
+      0
+    ]
+  ],
+  "owner_bounds": [
+    181456,
+    181657
+  ],
+  "owner_boundaries": [
+    181456,
+    181463,
+    181470,
+    181476,
+    181478,
+    181480,
+    181484,
+    181491,
+    181498,
+    181500,
+    181507,
+    181513,
+    181515,
+    181519,
+    181521,
+    181525,
+    181532,
+    181539,
+    181541,
+    181548,
+    181554,
+    181556,
+    181560,
+    181562,
+    181566,
+    181573,
+    181575,
+    181579,
+    181586,
+    181593,
+    181599,
+    181601,
+    181603,
+    181607,
+    181614,
+    181621,
+    181623,
+    181630,
+    181636,
+    181638,
+    181642,
+    181644,
+    181648,
+    181655,
+    181657
+  ],
+  "continuations": {},
+  "branches": [],
+  "sections": [
+    [
+      "camera_x_inputs",
+      3,
+      25,
+      181456
+    ],
+    [
+      "camera_x_y_stage",
+      31,
+      66,
+      181484
+    ],
+    [
+      "camera_y_prior",
+      72,
+      79,
+      181525
+    ],
+    [
+      "camera_y_z_stage",
+      86,
+      101,
+      181539
+    ],
+    [
+      "camera_y_store",
+      103,
+      107,
+      181556
+    ],
+    [
+      "camera_z_horizon",
+      113,
+      148,
+      181566
+    ],
+    [
+      "camera_horizon_zoom",
+      154,
+      189,
+      181607
+    ],
+    [
+      "camera_zoom_finish",
+      195,
+      204,
+      181648
+    ]
+  ]
+}

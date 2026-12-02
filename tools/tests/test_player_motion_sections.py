@@ -12,7 +12,7 @@ import bind_player_motion_fields as fields
 def fixture(module=motion,**kwargs):
     inventory=module.MODEL['fixups']
     cfg=SimpleNamespace(GROUP_SIZE=module.SIZE,EXTERNALS=module.MODEL['externals'],
-        PUBLIC=module.PUBLICS[0],PREFIX=0,FIXUPS=[
+        PUBLIC=module.PUBLICS[0],PREFIX=module.MODEL['publics'][0][1],FIXUPS=[
             [1,site,4,9,relative,[1,2],[2,module.MODEL['externals'].index(name)],0,name,addend]
             for site,name,relative,addend in inventory])
     mutate=kwargs.pop('mutate',None)
