@@ -374,7 +374,7 @@ check_player_geometry {exe} {build} | pgeom pgfields phoriz pmfields
 check_player_geometry_fields {exe} {build}/pgfields.obj | pgfields
 check_player_entry {exe} {build} | pentry pstrafe phoriz pmfields pgeom pgfields
 check_player_mouse {exe} {build} | pmouse pentry pstrafe phoriz pmfields pgeom pgfields
-check_player_vertical {exe} {build} | pvert
+check_player_vertical {exe} {build} | pvert pvtarg
 check_player_z {exe} {build} | pzmove
 check_player_pose {exe} {build} | ppose
 check_player_use {exe} {build} | puse
@@ -384,3 +384,4 @@ check_player_entry_fields {exe} {build} | pentfld
 check_player_entry_input {exe} {build} | pentfld pentinp
 check_player_activation_fields {exe} {build} | pactfld
 check_player_activation_tiles {exe} {build} | pactile
+check_player_vertical_target {exe} {build} | pvtarg

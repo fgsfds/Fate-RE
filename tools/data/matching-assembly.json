@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3319,
-  "unique_code_bytes": 139379,
-  "le_pointers": 7321,
+  "routines": 3320,
+  "unique_code_bytes": 139350,
+  "le_pointers": 7317,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -40810,27 +40810,39 @@
       "le_pointers": 0
     },
     {
-      "symbol": "player_motion_retained_6bd",
+      "symbol": "player_motion_retained_6c9",
       "source": "src/fate/player_motion.asm",
       "binary": "player_motion.bin",
-      "sha256": "7e909fddb8f6910dbf5f6159e70c0bc9f466096f4a8a070982c10dd557d1b79f",
-      "bytes": 33,
-      "raw_offset": "0x510aa",
-      "loaded_address": "0x2baaa",
-      "public_entry": "0x2baaa",
-      "binary_offset": 1725,
-      "le_pointers": 4
+      "sha256": "a8919ff988b1d07ee93e153a66cd2883a7f4ac8d93ce91b344e5ef25ce147cff",
+      "bytes": 2,
+      "raw_offset": "0x510b6",
+      "loaded_address": "0x2bab6",
+      "public_entry": "0x2bab6",
+      "binary_offset": 1737,
+      "le_pointers": 0
     },
     {
-      "symbol": "player_motion_retained_6e0",
+      "symbol": "player_motion_retained_6d3",
       "source": "src/fate/player_motion.asm",
       "binary": "player_motion.bin",
-      "sha256": "08751c0c682ab94df959cd91b60867d66011489effd64712d470e69584051f24",
+      "sha256": "65b9634a8f115b63a4221266131f63bc9bab44692c15f9e33763c489d3380db2",
       "bytes": 2,
-      "raw_offset": "0x510cd",
-      "loaded_address": "0x2bacd",
-      "public_entry": "0x2bacd",
-      "binary_offset": 1760,
+      "raw_offset": "0x510c0",
+      "loaded_address": "0x2bac0",
+      "public_entry": "0x2bac0",
+      "binary_offset": 1747,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "player_motion_retained_6dc",
+      "source": "src/fate/player_motion.asm",
+      "binary": "player_motion.bin",
+      "sha256": "f5871cbef03181d743128e0992cfdcc419ec8a77ac494ef0c8584785fbcc0edb",
+      "bytes": 2,
+      "raw_offset": "0x510c9",
+      "loaded_address": "0x2bac9",
+      "public_entry": "0x2bac9",
+      "binary_offset": 1756,
       "le_pointers": 0
     },
     {

@@ -859,3 +859,4 @@ fate/player_entry_fields pentfld
 fate/player_entry_input pentinp
 fate/player_activation_fields pactfld
 fate/player_activation_tiles pactile
+fate/player_vertical_target_fields pvtarg

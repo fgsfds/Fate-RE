@@ -32144,3 +32144,6 @@ LEAF_CODE_SLICES.update({'activation_midpoint_linked_x': ('activation_linked_wal
 
 LEAVES.update({'activation_wall_set_567': (333547, 9), 'activation_wall_set_568': (333576, 9), 'activation_sprite_set_568': (333803, 9)})
 LEAF_CODE_SLICES.update({'activation_wall_set_567': ('activation_wall_tile_567_', 0, 9, 10), 'activation_wall_set_568': ('activation_wall_tile_568_', 0, 9, 10), 'activation_sprite_set_568': ('activation_sprite_tile_568_', 0, 9, 10)})
+
+LEAVES.update({'vertical_target_clock_ebp': (331946, 6), 'vertical_target_deadline_cmp': (331952, 6), 'vertical_target_z_ebp': (331960, 6), 'vertical_target_z_cmp': (331966, 2), 'vertical_target_add_96': (331970, 7), 'vertical_target_z_delta': (331981, 2)})
+LEAF_CODE_SLICES.update({'vertical_target_clock_ebp': ('vertical_target_load_clock_', 0, 6, 7), 'vertical_target_deadline_cmp': ('vertical_target_before_deadline_', 0, 6, 15), 'vertical_target_z_ebp': ('vertical_target_load_z_', 0, 6, 7), 'vertical_target_z_cmp': ('vertical_target_above_z_', 0, 2, 7), 'vertical_target_add_96': ('vertical_target_add_acceleration_', 0, 7, 8), 'vertical_target_z_delta': ('vertical_target_delta_', 0, 2, 3)})

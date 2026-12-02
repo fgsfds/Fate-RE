@@ -864,3 +864,6 @@ The activation context receives a 12-byte suffix and has an eight-byte Y/X local
 A narrow register result can preserve an inherited upper word: the entry input reader returns unsigned short in DX, while a separate C function stores the full EDX into the genuine 24-byte frame suffix. Check the complete private CALL/RET, actual suffix offsets and caller cleanup rather than inferring preservation from the C result type.
 
 Credit a real outer epilogue only through the same public's already-placed owner prologue. Pin the inverse frame and save order, sole terminal plain RET, exclusive source ownership, fixup exclusion and all incoming transfer targets. Keep the ordinary phase-context return prohibition; a shadow return is not interchangeable with the owner's return. See tools/bind_player_entry_sections.py.
+
+
+Watcom may end a public with a direct jump to another public's shared Boolean normalizer. Verify the complete object, exact public ownership and decoded transfer, and pin both SETcc operations plus the AND/RET tail. The vertical-target wrapper authorizes only its literal terminal jump; model metadata cannot enable the exception. Exclude all private normalization and transfer bytes from placement, and test the private Boolean's AND flags separately from the selected CMP flags. See tools/bind_player_vertical_target_fields.py.

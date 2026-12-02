@@ -6971,6 +6971,9 @@ def verify_compiler_groups(exe, directory, names=None):
     if selected('pactile'):
         from bind_player_activation_tiles import verify_context
         verify_context((directory/'pactile.obj').read_bytes())
+    if selected('pvtarg'):
+        from bind_player_vertical_target_fields import verify_context
+        verify_context((directory/'pvtarg.obj').read_bytes())
     if selected('pweap'):
         from bind_player_weapon_sections import verify_context
         verify_context((directory/'pweap.obj').read_bytes())
@@ -7612,6 +7615,8 @@ OBJECT_NAMES.update({'entry_read_packed_buttons': 'pentinp', 'entry_store_input_
 OBJECT_NAMES.update({'activation_midpoint_linked_x': 'pactfld', 'activation_midpoint_x_sum': 'pactfld', 'activation_midpoint_store_point': 'pactfld'})
 
 OBJECT_NAMES.update({'activation_wall_set_567': 'pactile', 'activation_wall_set_568': 'pactile', 'activation_sprite_set_568': 'pactile'})
+
+OBJECT_NAMES.update({'vertical_target_clock_ebp': 'pvtarg', 'vertical_target_deadline_cmp': 'pvtarg', 'vertical_target_z_ebp': 'pvtarg', 'vertical_target_z_cmp': 'pvtarg', 'vertical_target_add_96': 'pvtarg', 'vertical_target_z_delta': 'pvtarg'})
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

@@ -8,7 +8,9 @@ from verify_c_leaf import parsed_leaf_object
 PHASE_BOUNDS=(0x2b49f,0x2b659)
 
 
-def verify_context(blob,MODEL,SECTIONS,*,owner_bounds=PHASE_BOUNDS):
+def verify_context(blob,MODEL,SECTIONS,*,owner_bounds=PHASE_BOUNDS,terminal_jumps=()):
+    if "shared_private_return" in MODEL:
+        raise ValueError("Shared private exits require wrapper-owned authorization")
     SIZE=MODEL["size"];DATA,FUNCTIONS=MODEL["data"],MODEL["functions"]
     OWNER_BOUNDS=tuple(owner_bounds)
     segments,publics,names,groups,fixups=parsed_leaf_object(bytes(blob))
@@ -45,7 +47,20 @@ def verify_context(blob,MODEL,SECTIONS,*,owner_bounds=PHASE_BOUNDS):
     if starts!=sorted(set(starts)) or any(segment!=1 for segment,_,_ in publics):
         raise ValueError('Player motion public ownership differs')
     functions=list(zip(starts,starts[1:]+[SIZE]))
-    if any(lo not in decoded or hi-1 not in decoded or bytes(decoded[hi-1].bytes)!=b'\xc3'
+    # A wrapper may authorize an exact decoded terminal tail jump. This does
+    # not authorize selecting its jump/normalizer, or change ordinary RET rules.
+    exits={}
+    for lo,hi,site,target in terminal_jumps:
+        ins=decoded.get(site)
+        if ((lo,hi) not in functions or (lo,hi) in exits or lo not in decoded
+                or ins is None or not ins.group(CS_GRP_JUMP) or ins.mnemonic!='jmp'
+                or site+ins.size!=hi or len(ins.operands)!=1
+                or ins.operands[0].type!=CS_OP_IMM or ins.operands[0].imm!=target
+                or target not in decoded or lo<=target<hi):
+            raise ValueError('Player motion terminal jump authorization differs')
+        exits[lo,hi]=site
+    if any(lo not in decoded or ((lo,hi) not in exits and
+           (hi-1 not in decoded or bytes(decoded[hi-1].bytes)!=b'\xc3'))
            for lo,hi in functions):
         raise ValueError('Player motion decoded public or private RET differs')
     calls={site-1:name for site,name,relative,_ in observed if relative}
@@ -61,6 +76,8 @@ def verify_context(blob,MODEL,SECTIONS,*,owner_bounds=PHASE_BOUNDS):
                 or destinations.intersection(range(address,address+end-begin))
                 or not OWNER_BOUNDS[0]<=address<address+end-begin<=OWNER_BOUNDS[1]):
             raise ValueError('Player motion source or destination ownership differs')
+        if any(begin<=site<end for site in exits.values()):
+            raise ValueError('Player motion terminal tail jump cannot be selected')
         symbols.add(symbol);sources.update(range(begin,end))
         destinations.update(range(address,address+end-begin))
         for i in instructions:
