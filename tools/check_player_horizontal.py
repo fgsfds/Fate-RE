@@ -155,6 +155,7 @@ def main(exe,build):
     for module,unit in (('bind_player_horizontal_sections','phoriz'),('bind_player_motion_fields','pmfields')):
         binder=import_module(module);obj=(build/(unit+'.obj')).read_bytes();binder.verify_context(obj)
         for symbol,a,b,address in binder.SECTIONS:
+            if not ENTRY<=address<END:continue
             body,fields=binder.bind_section(obj,symbol,address,{})
             at=address-0x2b3ed
             assert not claimed.intersection(range(at,at+len(body)))

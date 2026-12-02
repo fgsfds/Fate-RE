@@ -370,3 +370,5 @@ check_board_late {exe} {build} | blatemov blatefld benvpuls bplanes bpprims bmfi
 check_board_late_fields {exe} {build}/blatefld.obj | blatefld
 check_player_horizontal {exe} {build} | phoriz pmfields
 check_player_motion_fields {exe} {build}/pmfields.obj | pmfields
+check_player_geometry {exe} {build} | pgeom pgfields phoriz pmfields
+check_player_geometry_fields {exe} {build}/pgfields.obj | pgfields

@@ -850,3 +850,6 @@ to the pinned little-endian Watcom target.
 
 
 When placing slices from a caller-cleaned C frame, prove which real field each private ESP-relative access denotes after every save, local allocation and outgoing push. Equal encodings do not establish equal fields. Reuse an independently verified field context when its by-value suffix names the real owner slot. Compare the entire original/placed frame; any projection used solely for private semantic replay must identify the exact dead bytes and every live consumer.
+
+
+A raw OMF DATA addend such as 0xfffffffe can represent -2. Preserve that exact raw field in complete-context verification, interpret it as a signed 32-bit displacement when binding, and range-check the resulting target. Do not blindly wrap an underflow into an arbitrary pointer. In the turn-history loop, index1..17 and a -2 displacement reach exactly samples0..16 of the genuine 17-word array.

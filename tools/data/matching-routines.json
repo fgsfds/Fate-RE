@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 7575,
-  "unique_code_bytes": 272208,
-  "le_pointers": 14990,
+  "routines": 7633,
+  "unique_code_bytes": 272553,
+  "le_pointers": 15018,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -9587,6 +9587,586 @@
       "raw_offset": "0x50c51",
       "loaded_address": "0x2b651",
       "bytes": 8,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "player_geometry_shared_26c_",
+      "object": "pmfields.obj",
+      "object_sha256": "865c265b62d787484b7ed801fe0a5cff9307625af2adb8c7bdec9e6fb210749c",
+      "sha256": "9ebeabfed9cbf666812ef7e9ba30b8c2dfafa1213d9d40fe7f12eb307ac92d1b",
+      "raw_offset": "0x50c59",
+      "loaded_address": "0x2b659",
+      "bytes": 3,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "player_geometry_field_26f_",
+      "object": "pgfields.obj",
+      "object_sha256": "a89bfff00f4ce4be73982451f6130c7595029e1eb7410c8c2b0f1cab13a3e874",
+      "sha256": "ef9a3e8d762249e9d6cb082c2d3295037692e4588e11a5eecfdc25410b353f1c",
+      "raw_offset": "0x50c5c",
+      "loaded_address": "0x2b65c",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "player_geometry_field_273_",
+      "object": "pgfields.obj",
+      "object_sha256": "a89bfff00f4ce4be73982451f6130c7595029e1eb7410c8c2b0f1cab13a3e874",
+      "sha256": "30c6b7c0bbf1b7a49c522c14f03974903f241597558b7041d29507b761f172c8",
+      "raw_offset": "0x50c60",
+      "loaded_address": "0x2b660",
+      "bytes": 3,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "player_geometry_field_276_",
+      "object": "pgfields.obj",
+      "object_sha256": "a89bfff00f4ce4be73982451f6130c7595029e1eb7410c8c2b0f1cab13a3e874",
+      "sha256": "0030e8f97576d070cd993eed930e6440955d483847965eb0c9633742a4d0f5bf",
+      "raw_offset": "0x50c63",
+      "loaded_address": "0x2b663",
+      "bytes": 7,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "player_geometry_27d_",
+      "object": "pgeom.obj",
+      "object_sha256": "0c179f8d5384226e267456c9d6f292cd0e1b933fccc3a6f9cf11cd5e04012736",
+      "sha256": "ac33b25fed289fcfcbb3ba851182c5ef71eebd86737d0c2d35d99a8e0b725843",
+      "raw_offset": "0x50c6a",
+      "loaded_address": "0x2b66a",
+      "bytes": 3,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "player_geometry_280_",
+      "object": "pgeom.obj",
+      "object_sha256": "0c179f8d5384226e267456c9d6f292cd0e1b933fccc3a6f9cf11cd5e04012736",
+      "sha256": "91046df2aa008410555df240b14243aa348b37cd16582c9d8a80ca305afccab2",
+      "raw_offset": "0x50c6d",
+      "loaded_address": "0x2b66d",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "player_geometry_282_",
+      "object": "pgeom.obj",
+      "object_sha256": "0c179f8d5384226e267456c9d6f292cd0e1b933fccc3a6f9cf11cd5e04012736",
+      "sha256": "0fc67273c9c9892c64f4183b59114ee334f9915d9edd9a686a116286bc4360e7",
+      "raw_offset": "0x50c6f",
+      "loaded_address": "0x2b66f",
+      "bytes": 10,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "player_geometry_28c_",
+      "object": "pgeom.obj",
+      "object_sha256": "0c179f8d5384226e267456c9d6f292cd0e1b933fccc3a6f9cf11cd5e04012736",
+      "sha256": "185416322b4a4189d57dad1ae0a9bfb2cd877b99f05420d47e1c3774135dcf2f",
+      "raw_offset": "0x50c79",
+      "loaded_address": "0x2b679",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "player_geometry_field_291_",
+      "object": "pgfields.obj",
+      "object_sha256": "a89bfff00f4ce4be73982451f6130c7595029e1eb7410c8c2b0f1cab13a3e874",
+      "sha256": "c4c04347a09ed225a487dd9c922700d82d360913d29154ce752c3fe97eb1903e",
+      "raw_offset": "0x50c7e",
+      "loaded_address": "0x2b67e",
+      "bytes": 5,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "player_geometry_29a_",
+      "object": "pgeom.obj",
+      "object_sha256": "0c179f8d5384226e267456c9d6f292cd0e1b933fccc3a6f9cf11cd5e04012736",
+      "sha256": "a997d3fd93cf0916d4066e15207068a92cfddd6186ddd4f594a6ed90f282919a",
+      "raw_offset": "0x50c87",
+      "loaded_address": "0x2b687",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "player_geometry_field_29f_",
+      "object": "pgfields.obj",
+      "object_sha256": "a89bfff00f4ce4be73982451f6130c7595029e1eb7410c8c2b0f1cab13a3e874",
+      "sha256": "02187fb6b3443d1161f94d6e15032e102d0945ae9110db7d0e062c27696cffa5",
+      "raw_offset": "0x50c8c",
+      "loaded_address": "0x2b68c",
+      "bytes": 3,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "player_geometry_field_2a2_",
+      "object": "pgfields.obj",
+      "object_sha256": "a89bfff00f4ce4be73982451f6130c7595029e1eb7410c8c2b0f1cab13a3e874",
+      "sha256": "66ef759458aa8c53d2a956d0b2ca4194e8925be01cd78c5a8cd695fe917b4650",
+      "raw_offset": "0x50c8f",
+      "loaded_address": "0x2b68f",
+      "bytes": 6,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "player_geometry_field_2a8_",
+      "object": "pgfields.obj",
+      "object_sha256": "a89bfff00f4ce4be73982451f6130c7595029e1eb7410c8c2b0f1cab13a3e874",
+      "sha256": "15ee4f64ce11a87173ae4395319abd0c4e7774fa757a8ef009925e88f4457201",
+      "raw_offset": "0x50c95",
+      "loaded_address": "0x2b695",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "player_geometry_field_2aa_",
+      "object": "pgfields.obj",
+      "object_sha256": "a89bfff00f4ce4be73982451f6130c7595029e1eb7410c8c2b0f1cab13a3e874",
+      "sha256": "16f27736b00e0af8462caea82d3546c5a44c2a8cc9bd1097cefcdcd522471e19",
+      "raw_offset": "0x50c97",
+      "loaded_address": "0x2b697",
+      "bytes": 3,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "player_geometry_field_2ad_",
+      "object": "pgfields.obj",
+      "object_sha256": "a89bfff00f4ce4be73982451f6130c7595029e1eb7410c8c2b0f1cab13a3e874",
+      "sha256": "6da98d25121042e68ff8de9f903d6aac9ead57608b77c2bdd9586cd6e5f41af6",
+      "raw_offset": "0x50c9a",
+      "loaded_address": "0x2b69a",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "player_geometry_field_2af_",
+      "object": "pgfields.obj",
+      "object_sha256": "a89bfff00f4ce4be73982451f6130c7595029e1eb7410c8c2b0f1cab13a3e874",
+      "sha256": "905a268b45cb48bd70b9ce94e11aaf5720d68008bf4baf5c8d364db3974ada48",
+      "raw_offset": "0x50c9c",
+      "loaded_address": "0x2b69c",
+      "bytes": 6,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "player_geometry_field_2b5_",
+      "object": "pgfields.obj",
+      "object_sha256": "a89bfff00f4ce4be73982451f6130c7595029e1eb7410c8c2b0f1cab13a3e874",
+      "sha256": "72bc9288ce49abd70d1bb6c2940379a71bb2290aad4cb8c0d544614db455f809",
+      "raw_offset": "0x50ca2",
+      "loaded_address": "0x2b6a2",
+      "bytes": 5,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "player_geometry_field_2ba_",
+      "object": "pgfields.obj",
+      "object_sha256": "a89bfff00f4ce4be73982451f6130c7595029e1eb7410c8c2b0f1cab13a3e874",
+      "sha256": "a9855ab80d8178064b93aa6f19e950407f3940eead8e69b8f894636a272e0cd3",
+      "raw_offset": "0x50ca7",
+      "loaded_address": "0x2b6a7",
+      "bytes": 5,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "player_geometry_field_2bf_",
+      "object": "pgfields.obj",
+      "object_sha256": "a89bfff00f4ce4be73982451f6130c7595029e1eb7410c8c2b0f1cab13a3e874",
+      "sha256": "4d46d2be7f3baf7670bbdbfe0faf58566841584d770034edddaee0fbbf4f3148",
+      "raw_offset": "0x50cac",
+      "loaded_address": "0x2b6ac",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "player_geometry_field_2c1_",
+      "object": "pgfields.obj",
+      "object_sha256": "a89bfff00f4ce4be73982451f6130c7595029e1eb7410c8c2b0f1cab13a3e874",
+      "sha256": "620882dbaf649530c3ef3065b70e2740dcad4a1c77782f26f60a738bcfec1f6c",
+      "raw_offset": "0x50cae",
+      "loaded_address": "0x2b6ae",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "player_geometry_2c3_",
+      "object": "pgeom.obj",
+      "object_sha256": "0c179f8d5384226e267456c9d6f292cd0e1b933fccc3a6f9cf11cd5e04012736",
+      "sha256": "983ba4b8bd9a4f2af4d0570ca21d3d8eeaa8d22cb25e798a52dc7cb4f7f9594a",
+      "raw_offset": "0x50cb0",
+      "loaded_address": "0x2b6b0",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "player_geometry_2c8_",
+      "object": "pgeom.obj",
+      "object_sha256": "0c179f8d5384226e267456c9d6f292cd0e1b933fccc3a6f9cf11cd5e04012736",
+      "sha256": "7e9efae3c3132e98bbafcc073747d6b45a73bf5e2ceb50007d78f434822470d8",
+      "raw_offset": "0x50cb5",
+      "loaded_address": "0x2b6b5",
+      "bytes": 19,
+      "le_pointers": 3
+    },
+    {
+      "symbol": "player_geometry_field_2db_",
+      "object": "pgfields.obj",
+      "object_sha256": "a89bfff00f4ce4be73982451f6130c7595029e1eb7410c8c2b0f1cab13a3e874",
+      "sha256": "1238082a12f5dbd9d9b511f00fddc29ee929c6dff5be15f92a052ce30ff43830",
+      "raw_offset": "0x50cc8",
+      "loaded_address": "0x2b6c8",
+      "bytes": 7,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "player_geometry_field_2e2_",
+      "object": "pgfields.obj",
+      "object_sha256": "a89bfff00f4ce4be73982451f6130c7595029e1eb7410c8c2b0f1cab13a3e874",
+      "sha256": "156875fc9f1d9deedb4190c4517aad2ff8168e52f56288b7872a4efb0344ccd2",
+      "raw_offset": "0x50ccf",
+      "loaded_address": "0x2b6cf",
+      "bytes": 6,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "player_geometry_2e8_",
+      "object": "pgeom.obj",
+      "object_sha256": "0c179f8d5384226e267456c9d6f292cd0e1b933fccc3a6f9cf11cd5e04012736",
+      "sha256": "b6426fbd30f1b07d5554e5082de94ad2adcd72a01174d9491d3943101710e524",
+      "raw_offset": "0x50cd5",
+      "loaded_address": "0x2b6d5",
+      "bytes": 5,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "player_geometry_field_2ed_",
+      "object": "pgfields.obj",
+      "object_sha256": "a89bfff00f4ce4be73982451f6130c7595029e1eb7410c8c2b0f1cab13a3e874",
+      "sha256": "c8fb4adfa74390443b5f18b0530b15627533a06ef5acacfa288979b9a513088b",
+      "raw_offset": "0x50cda",
+      "loaded_address": "0x2b6da",
+      "bytes": 6,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "player_geometry_field_2f3_",
+      "object": "pgfields.obj",
+      "object_sha256": "a89bfff00f4ce4be73982451f6130c7595029e1eb7410c8c2b0f1cab13a3e874",
+      "sha256": "032c8cfd46a44d04d55e27464123521629bfff34b4b609c3dd4b835dd0942896",
+      "raw_offset": "0x50ce0",
+      "loaded_address": "0x2b6e0",
+      "bytes": 6,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "player_geometry_2f9_",
+      "object": "pgeom.obj",
+      "object_sha256": "0c179f8d5384226e267456c9d6f292cd0e1b933fccc3a6f9cf11cd5e04012736",
+      "sha256": "1e9cce39ef288f2dc0db1c998d11e826592a5a2548b74d17f45c0129929193df",
+      "raw_offset": "0x50ce6",
+      "loaded_address": "0x2b6e6",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "player_geometry_field_2fe_",
+      "object": "pgfields.obj",
+      "object_sha256": "a89bfff00f4ce4be73982451f6130c7595029e1eb7410c8c2b0f1cab13a3e874",
+      "sha256": "0030e8f97576d070cd993eed930e6440955d483847965eb0c9633742a4d0f5bf",
+      "raw_offset": "0x50ceb",
+      "loaded_address": "0x2b6eb",
+      "bytes": 7,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "player_geometry_305_",
+      "object": "pgeom.obj",
+      "object_sha256": "0c179f8d5384226e267456c9d6f292cd0e1b933fccc3a6f9cf11cd5e04012736",
+      "sha256": "ac33b25fed289fcfcbb3ba851182c5ef71eebd86737d0c2d35d99a8e0b725843",
+      "raw_offset": "0x50cf2",
+      "loaded_address": "0x2b6f2",
+      "bytes": 3,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "player_geometry_field_308_",
+      "object": "pgfields.obj",
+      "object_sha256": "a89bfff00f4ce4be73982451f6130c7595029e1eb7410c8c2b0f1cab13a3e874",
+      "sha256": "fb359c1d3aedc92b5644290713b2f467e24cd6c370efdf96d806a3d622e510ff",
+      "raw_offset": "0x50cf5",
+      "loaded_address": "0x2b6f5",
+      "bytes": 7,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "player_geometry_field_30f_",
+      "object": "pgfields.obj",
+      "object_sha256": "a89bfff00f4ce4be73982451f6130c7595029e1eb7410c8c2b0f1cab13a3e874",
+      "sha256": "75bd760fb1deeb9349f22167245c063d234d9cd54658cce749c43b096d1dfac3",
+      "raw_offset": "0x50cfc",
+      "loaded_address": "0x2b6fc",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "player_geometry_field_313_",
+      "object": "pgfields.obj",
+      "object_sha256": "a89bfff00f4ce4be73982451f6130c7595029e1eb7410c8c2b0f1cab13a3e874",
+      "sha256": "bc17fd87d3936cb153f4f11e990e5a72088b725381e89cd341bb8cca51d54a1e",
+      "raw_offset": "0x50d00",
+      "loaded_address": "0x2b700",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "player_geometry_315_",
+      "object": "pgeom.obj",
+      "object_sha256": "0c179f8d5384226e267456c9d6f292cd0e1b933fccc3a6f9cf11cd5e04012736",
+      "sha256": "3e2af343a481c6c43190adca55f9791350a64d2129e18afba20728e41cf215ee",
+      "raw_offset": "0x50d02",
+      "loaded_address": "0x2b702",
+      "bytes": 11,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "player_geometry_field_320_",
+      "object": "pgfields.obj",
+      "object_sha256": "a89bfff00f4ce4be73982451f6130c7595029e1eb7410c8c2b0f1cab13a3e874",
+      "sha256": "7087cf5f9f4f30301fd1b1737cfc01976911f0b4063dca2561bf9152acbfbac4",
+      "raw_offset": "0x50d0d",
+      "loaded_address": "0x2b70d",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "player_geometry_328_",
+      "object": "pgeom.obj",
+      "object_sha256": "0c179f8d5384226e267456c9d6f292cd0e1b933fccc3a6f9cf11cd5e04012736",
+      "sha256": "ac594253f6bd23a3bd164d839bec73761a6c3029a5a435c410e7141662c5bbc0",
+      "raw_offset": "0x50d15",
+      "loaded_address": "0x2b715",
+      "bytes": 14,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "player_geometry_field_336_",
+      "object": "pgfields.obj",
+      "object_sha256": "a89bfff00f4ce4be73982451f6130c7595029e1eb7410c8c2b0f1cab13a3e874",
+      "sha256": "0674c9ae21bfdd639e1946581eb6b57636d740018b6be8e14e0581ebd9b721ee",
+      "raw_offset": "0x50d23",
+      "loaded_address": "0x2b723",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "player_geometry_33a_",
+      "object": "pgeom.obj",
+      "object_sha256": "0c179f8d5384226e267456c9d6f292cd0e1b933fccc3a6f9cf11cd5e04012736",
+      "sha256": "efb82e84cb538777a6d1deca8586aef17f6e4dda4dee8474b45a4a4f65592b09",
+      "raw_offset": "0x50d27",
+      "loaded_address": "0x2b727",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "player_geometry_33c_",
+      "object": "pgeom.obj",
+      "object_sha256": "0c179f8d5384226e267456c9d6f292cd0e1b933fccc3a6f9cf11cd5e04012736",
+      "sha256": "f5ac35355a83aa21e44b52ce66f05d9354054a7204a3176e3ec77b5082b1049b",
+      "raw_offset": "0x50d29",
+      "loaded_address": "0x2b729",
+      "bytes": 8,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "player_geometry_346_",
+      "object": "pgeom.obj",
+      "object_sha256": "0c179f8d5384226e267456c9d6f292cd0e1b933fccc3a6f9cf11cd5e04012736",
+      "sha256": "150bd6bb4ee362572dd04782497e1bef22a38f9114f3a01c7dcc119a87f1fd63",
+      "raw_offset": "0x50d33",
+      "loaded_address": "0x2b733",
+      "bytes": 12,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "player_geometry_field_352_",
+      "object": "pgfields.obj",
+      "object_sha256": "a89bfff00f4ce4be73982451f6130c7595029e1eb7410c8c2b0f1cab13a3e874",
+      "sha256": "df8dcb2ad96a3a146a698a27b633dc229eaa0cb687ad0392a61f1fa638ca03e5",
+      "raw_offset": "0x50d3f",
+      "loaded_address": "0x2b73f",
+      "bytes": 7,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "player_geometry_359_",
+      "object": "pgeom.obj",
+      "object_sha256": "0c179f8d5384226e267456c9d6f292cd0e1b933fccc3a6f9cf11cd5e04012736",
+      "sha256": "2abb8026ec6a37e5078cf4cb5c467926bbb52a12289f09759df1e2bcaa14aeb7",
+      "raw_offset": "0x50d46",
+      "loaded_address": "0x2b746",
+      "bytes": 11,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "player_geometry_364_",
+      "object": "pgeom.obj",
+      "object_sha256": "0c179f8d5384226e267456c9d6f292cd0e1b933fccc3a6f9cf11cd5e04012736",
+      "sha256": "af465d4172ba4846c587917d0e295f8c743ac1b960b50c00b04e757aa2dbf510",
+      "raw_offset": "0x50d51",
+      "loaded_address": "0x2b751",
+      "bytes": 3,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "player_geometry_369_",
+      "object": "pgeom.obj",
+      "object_sha256": "0c179f8d5384226e267456c9d6f292cd0e1b933fccc3a6f9cf11cd5e04012736",
+      "sha256": "ea63ec2753e75a486bcfb90e99e21daed745b64507f96ae77cead1fd85b00784",
+      "raw_offset": "0x50d56",
+      "loaded_address": "0x2b756",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "player_geometry_36b_",
+      "object": "pgeom.obj",
+      "object_sha256": "0c179f8d5384226e267456c9d6f292cd0e1b933fccc3a6f9cf11cd5e04012736",
+      "sha256": "73b977ce67ecf85fff5d7bc20d5710d47be8b6228da21bb5f7084c7a9cbe00e8",
+      "raw_offset": "0x50d58",
+      "loaded_address": "0x2b758",
+      "bytes": 16,
+      "le_pointers": 2
+    },
+    {
+      "symbol": "player_geometry_field_37b_",
+      "object": "pgfields.obj",
+      "object_sha256": "a89bfff00f4ce4be73982451f6130c7595029e1eb7410c8c2b0f1cab13a3e874",
+      "sha256": "962cce3a803326f3871a3ee3df9a0f0ea9805dbbf7d5add22f667dbbd7d7319e",
+      "raw_offset": "0x50d68",
+      "loaded_address": "0x2b768",
+      "bytes": 8,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "player_geometry_383_",
+      "object": "pgeom.obj",
+      "object_sha256": "0c179f8d5384226e267456c9d6f292cd0e1b933fccc3a6f9cf11cd5e04012736",
+      "sha256": "8359c8f2ab7af5c7569d43a68ce42c771d8e5c6e1349821ed39c1c0234f3785d",
+      "raw_offset": "0x50d70",
+      "loaded_address": "0x2b770",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "player_geometry_387_",
+      "object": "pgeom.obj",
+      "object_sha256": "0c179f8d5384226e267456c9d6f292cd0e1b933fccc3a6f9cf11cd5e04012736",
+      "sha256": "b9d830b915253cd485726fc0844c387e5a92ea1daced53556d8f8a53b783ee80",
+      "raw_offset": "0x50d74",
+      "loaded_address": "0x2b774",
+      "bytes": 8,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "player_geometry_38f_",
+      "object": "pgeom.obj",
+      "object_sha256": "0c179f8d5384226e267456c9d6f292cd0e1b933fccc3a6f9cf11cd5e04012736",
+      "sha256": "c3641f8544d7c02f3580b07c0f9887f0c6a27ff5ab1d4a3e29caf197cfc299ae",
+      "raw_offset": "0x50d7c",
+      "loaded_address": "0x2b77c",
+      "bytes": 1,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "player_geometry_field_390_",
+      "object": "pgfields.obj",
+      "object_sha256": "a89bfff00f4ce4be73982451f6130c7595029e1eb7410c8c2b0f1cab13a3e874",
+      "sha256": "49b6b4b9efdf540b8b368490ab6247a7cc4f1e6922cf36b5541236ce5549e5a2",
+      "raw_offset": "0x50d7d",
+      "loaded_address": "0x2b77d",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "player_geometry_392_",
+      "object": "pgeom.obj",
+      "object_sha256": "0c179f8d5384226e267456c9d6f292cd0e1b933fccc3a6f9cf11cd5e04012736",
+      "sha256": "039d797f7d3053429d188298d8ebc0dd076dca5a1a153872e4847802ed55a54d",
+      "raw_offset": "0x50d7f",
+      "loaded_address": "0x2b77f",
+      "bytes": 3,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "player_geometry_field_397_",
+      "object": "pgfields.obj",
+      "object_sha256": "a89bfff00f4ce4be73982451f6130c7595029e1eb7410c8c2b0f1cab13a3e874",
+      "sha256": "c0ca67d17ad717d32c100027384fc78f6a7d0d808ce548fd8ad32a53db1a2eac",
+      "raw_offset": "0x50d84",
+      "loaded_address": "0x2b784",
+      "bytes": 3,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "player_geometry_39a_",
+      "object": "pgeom.obj",
+      "object_sha256": "0c179f8d5384226e267456c9d6f292cd0e1b933fccc3a6f9cf11cd5e04012736",
+      "sha256": "6ce62de29a8ae380e2584c12bfd09d79c4869159688aa441cc4bc58f86ac4967",
+      "raw_offset": "0x50d87",
+      "loaded_address": "0x2b787",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "player_geometry_39f_",
+      "object": "pgeom.obj",
+      "object_sha256": "0c179f8d5384226e267456c9d6f292cd0e1b933fccc3a6f9cf11cd5e04012736",
+      "sha256": "14b9936d56113d106ebe7b848792258aa751b805e58cafc560059f7a537b12c8",
+      "raw_offset": "0x50d8c",
+      "loaded_address": "0x2b78c",
+      "bytes": 7,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "player_geometry_field_3a6_",
+      "object": "pgfields.obj",
+      "object_sha256": "a89bfff00f4ce4be73982451f6130c7595029e1eb7410c8c2b0f1cab13a3e874",
+      "sha256": "a93e0d2789b8cfed848f967350175a248cd5657d476381a73728a2a5f4858fbd",
+      "raw_offset": "0x50d93",
+      "loaded_address": "0x2b793",
+      "bytes": 3,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "player_geometry_3a9_",
+      "object": "pgeom.obj",
+      "object_sha256": "0c179f8d5384226e267456c9d6f292cd0e1b933fccc3a6f9cf11cd5e04012736",
+      "sha256": "d27439079ffe61316d6ec45245c721133a561d810f71a4434db274314d557655",
+      "raw_offset": "0x50d96",
+      "loaded_address": "0x2b796",
+      "bytes": 28,
+      "le_pointers": 3
+    },
+    {
+      "symbol": "player_geometry_3c7_",
+      "object": "pgeom.obj",
+      "object_sha256": "0c179f8d5384226e267456c9d6f292cd0e1b933fccc3a6f9cf11cd5e04012736",
+      "sha256": "8359c8f2ab7af5c7569d43a68ce42c771d8e5c6e1349821ed39c1c0234f3785d",
+      "raw_offset": "0x50db4",
+      "loaded_address": "0x2b7b4",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "player_geometry_3c9_",
+      "object": "pgeom.obj",
+      "object_sha256": "0c179f8d5384226e267456c9d6f292cd0e1b933fccc3a6f9cf11cd5e04012736",
+      "sha256": "1af3d934e1b9ff7d492bd19a19664472399a73a48b55e8dff78f5a2a98b143b6",
+      "raw_offset": "0x50db6",
+      "loaded_address": "0x2b7b6",
+      "bytes": 16,
       "le_pointers": 1
     },
     {

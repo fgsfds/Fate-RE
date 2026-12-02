@@ -6653,7 +6653,7 @@ ROUTINES.remove(_player_original)
 _player_name,_player_source,_player_file,_player_base,_player_size,_player_fields=_player_original
 DATA_POINTER_SITES.pop(_player_name,None)
 _player_sections=[]
-for _name in ('player-horizontal-context','player-motion-fields'):
+for _name in ('player-horizontal-context','player-motion-fields','player-geometry-context','player-geometry-fields'):
     _model=json.loads((Path(__file__).parent/f'data/{_name}.json').read_text(encoding='utf-8'))
     _player_sections.extend((name,address-_player_base,address-_player_base+b-a,address) for name,a,b,address in _model['sections'])
 _position=0

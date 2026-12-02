@@ -8,9 +8,9 @@ from verify_c_leaf import parsed_leaf_object
 PHASE_BOUNDS=(0x2b49f,0x2b659)
 
 
-def verify_context(blob,MODEL,SECTIONS):
+def verify_context(blob,MODEL,SECTIONS,*,owner_bounds=PHASE_BOUNDS):
     SIZE=MODEL["size"];DATA,FUNCTIONS=MODEL["data"],MODEL["functions"]
-    OWNER_BOUNDS=PHASE_BOUNDS
+    OWNER_BOUNDS=tuple(owner_bounds)
     segments,publics,names,groups,fixups=parsed_leaf_object(bytes(blob))
     if (publics!=tuple(tuple(row) for row in MODEL['publics'])
             or len(segments)<2 or segments[1]['cls']!='CODE'
@@ -142,7 +142,9 @@ def bind_section(blob,symbol,address=None,code_bindings=None,*,model,sections,ve
                 raise ValueError('Player motion relative call overflow')
             value=displacement&0xffffffff
         else:
-            value=DATA[name]+addend
+            # OMF stores the signed displacement as a raw 32-bit field.
+            signed_addend=addend if addend<0x80000000 else addend-0x100000000
+            value=DATA[name]+signed_addend
             if not 0<=value<=0xffffffff:raise ValueError('Player motion DATA target overflow')
             refs[site-begin]=value
         pack_into('<I',body,site-begin,value)

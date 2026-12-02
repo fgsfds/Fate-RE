@@ -114,8 +114,8 @@ def main(exe,obj_path):
         for i in range(len(VECTORS)):
             assert replay(memory,public,actual,address,i)==replay(memory,public,placed,address,i)
             triples+=1
-    assert triples==128 and len(private_runs)*len(VECTORS)==112
-    print('PASS:60 C bytes,2 DATA;128 per-site comparisons,112 complete private calls;frame guards,raw SI,partial AH,predicates and arithmetic flags checked')
+    assert triples==136 and len(private_runs)*len(VECTORS)==112
+    print('PASS:63 C bytes,2 DATA;136 per-site comparisons,112 complete private calls;frame guards,raw SI,partial AH,predicates and arithmetic flags checked')
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)

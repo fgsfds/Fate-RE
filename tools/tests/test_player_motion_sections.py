@@ -30,7 +30,7 @@ def fixture(module=motion,**kwargs):
     for _,start,name in module.MODEL['publics'][1:]:
         public=name.encode()
         blob+=record(0x91,b'\x00\x01'+bytes((len(public),))+public+start.to_bytes(4,'little')+b'\x00')
-    return blob,dict(sha256=digest,owner_boundaries=list(range(*module.guard.PHASE_BOUNDS))+[module.guard.PHASE_BOUNDS[1]])
+    return blob,dict(sha256=digest,owner_boundaries=list(range(*getattr(module,'OWNER_BOUNDS',module.guard.PHASE_BOUNDS)))+[getattr(module,'OWNER_BOUNDS',module.guard.PHASE_BOUNDS)[1]])
 
 
 class PlayerMotionSections(unittest.TestCase):
@@ -55,7 +55,7 @@ class PlayerMotionSections(unittest.TestCase):
                             self.assertEqual(address+at+4+unpack('<i',code[at:at+4])[0],module.FUNCTIONS[name])
                             calls+=1
             counts.append((total,data,calls))
-        self.assertEqual(counts,[(317,23,2),(60,2,0)])
+        self.assertEqual(counts,[(317,23,2),(63,2,0)])
 
     def test_complete_wrappers_and_all_private_returns_frozen(self):
         for module in (motion,fields):

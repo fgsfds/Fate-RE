@@ -844,3 +844,5 @@ fate/board_environment_late blatemov
 fate/board_environment_late_fields blatefld
 fate/player_horizontal_motion phoriz
 fate/player_motion_fields pmfields
+fate/player_geometry_motion pgeom
+fate/player_geometry_fields pgfields
