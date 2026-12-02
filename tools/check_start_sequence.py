@@ -28,7 +28,7 @@ def bind(blob, loaded=False, address=ADDRESS):
         address=address, functions=FUNCTIONS)
 
 
-def fixtures(exe, blob, advance, append, descriptors, assembled=None):
+def fixtures(exe, blob, advance, append, descriptors, assembled=None, *, public='start_sequence_'):
     from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE
     from unicorn.x86_const import (UC_X86_REG_EAX as AX, UC_X86_REG_EBX as BX,
         UC_X86_REG_ECX as CX, UC_X86_REG_EDX as DX, UC_X86_REG_ESI as SI,
@@ -36,7 +36,8 @@ def fixtures(exe, blob, advance, append, descriptors, assembled=None):
         UC_X86_REG_EIP as IP)
     memory = image(exe)
     candidate_address = 0x380000 if assembled is None else ADDRESS
-    compiled = bind(blob, True, candidate_address)[0] if assembled is None else assembled
+    compiled = bind_leaf_details(blob,public,{k:v+0x80000 for k,v in DATA.items()},
+        address=candidate_address,functions=FUNCTIONS)[0] if assembled is None else assembled
     advance_code, _ = bind_advance(advance, True)
     append_code, _ = bind_append(append, True)
     base_row = [1516, 1516, 1516, 29] + [0] * 56

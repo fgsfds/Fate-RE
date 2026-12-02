@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3400,
-  "unique_code_bytes": 136017,
-  "le_pointers": 7071,
+  "routines": 3404,
+  "unique_code_bytes": 135915,
+  "le_pointers": 7064,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -42577,13 +42577,61 @@
       "symbol": "sequence_start_retained_e1",
       "source": "src/fate/start_sequence.asm",
       "binary": "startseq.bin",
-      "sha256": "15e45394ad1dbe9e4bf2869b03b425ffeaeb66e73b08a833ad18ff8be9c7f268",
-      "bytes": 792,
+      "sha256": "a176493e7cfc9a2d6f3f4f2e9c4005d78cf78e6b60b2060d315c1c42cb99b390",
+      "bytes": 5,
       "raw_offset": "0x376be",
       "loaded_address": "0x120be",
       "public_entry": "0x120be",
       "binary_offset": 225,
-      "le_pointers": 36
+      "le_pointers": 0
+    },
+    {
+      "symbol": "sequence_start_retained_f8",
+      "source": "src/fate/start_sequence.asm",
+      "binary": "startseq.bin",
+      "sha256": "c0ca4b3bdf51af64ddbf1aca718718625eb62aa0176231e252d1b6ec09982391",
+      "bytes": 196,
+      "raw_offset": "0x376d5",
+      "loaded_address": "0x120d5",
+      "public_entry": "0x120d5",
+      "binary_offset": 248,
+      "le_pointers": 12
+    },
+    {
+      "symbol": "sequence_start_retained_1e0",
+      "source": "src/fate/start_sequence.asm",
+      "binary": "startseq.bin",
+      "sha256": "1487925a1b83a4b8853de0cd01d2fc92e53f9ddc256db5d96299697ea8e19b3c",
+      "bytes": 256,
+      "raw_offset": "0x377bd",
+      "loaded_address": "0x121bd",
+      "public_entry": "0x121bd",
+      "binary_offset": 480,
+      "le_pointers": 10
+    },
+    {
+      "symbol": "sequence_start_retained_301",
+      "source": "src/fate/start_sequence.asm",
+      "binary": "startseq.bin",
+      "sha256": "337a327096d17ffaa66232104f299d729ca1ef5f60902626632af5e068a1aa8e",
+      "bytes": 209,
+      "raw_offset": "0x378de",
+      "loaded_address": "0x122de",
+      "public_entry": "0x122de",
+      "binary_offset": 769,
+      "le_pointers": 7
+    },
+    {
+      "symbol": "sequence_start_retained_3e1",
+      "source": "src/fate/start_sequence.asm",
+      "binary": "startseq.bin",
+      "sha256": "3359f3184ddcbbe5ceca759604e2f4fbb65aca02a76a505ab42a8e5f92971192",
+      "bytes": 24,
+      "raw_offset": "0x379be",
+      "loaded_address": "0x123be",
+      "public_entry": "0x123be",
+      "binary_offset": 993,
+      "le_pointers": 0
     }
   ]
 }

@@ -902,3 +902,6 @@ fate/moving_sprite_physics movphys
 fate/moving_sprite_rebound movreb
 
 fate/moving_sprite_kick_velocity movkick
+
+fate/sequence_positive_tile seqtile
+fate/sequence_argument_context seqarg

@@ -31,7 +31,10 @@ class SequenceStartContext(unittest.TestCase):
                     at=site-a;calls+=1
                     self.assertEqual(address+at+4+unpack('<i',body[at:at+4])[0],seq.FUNCTIONS[name])
             self.assertEqual(calls,4)
-            rows=[dict(symbol=symbol,bytes=141,raw_offset=hex(address+0x25600),sha256=sha256(body).hexdigest(),le_pointers=11)]
+            rows=[]
+            for symbol,a,b,address in seq.SECTIONS:
+                body,fields=seq.bind_section(blob,symbol,address,{})
+                rows.append(dict(symbol=symbol,bytes=len(body),raw_offset=hex(address+0x25600),sha256=sha256(body).hexdigest(),le_pointers=len(fields)))
             self.assertEqual(seq.verified_context_tables(blob,rows),())
             with self.assertRaises(ValueError):seq.verified_context_tables(blob,[])
 

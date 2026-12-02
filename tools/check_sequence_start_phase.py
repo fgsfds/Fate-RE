@@ -18,6 +18,10 @@ from verify_init_object_sequences import compiled_descriptors
 from verify_c_leaf import TARGET_SHA256,verify_leaf_relocations
 from le_fixups import read_le_fixups
 import bind_sequence_start as phase
+import bind_sequence_argument as argument
+import bind_sequence_positive as positive
+from verify_c_leaf import bind_leaf_details
+from check_start_sequence import DATA
 
 SPRITE = 44
 SPRITE_ADDRESS = 0x2840a0 + SPRITE * 44
@@ -178,18 +182,30 @@ def main(exe,build):
     assert sha256(owner).hexdigest()=='a3eb1412de15a73667cfd1f93625647f672f9c20c6a1f5fc69c19fda0fab5225'
     pointers=read_le_fixups(reference)['pointers'];assert len(dict(pointers.between(ADDRESS,ADDRESS+1017)))==50
     memory=image(reference);placed=bytearray(memory[ADDRESS:ADDRESS+1017])
-    for symbol,a,b,address in phase.SECTIONS:
-        body,fields=phase.bind_section(blob,symbol,address,{})
-        assert body==owner[address-ADDRESS:address-ADDRESS+b-a]
-        verify_leaf_relocations(body,fields,pointers,address,code_bindings={})
-        runtime=bytearray(body)
-        for at,target in fields.items():struct.pack_into('<I',runtime,at,0x80000+target)
-        placed[address-ADDRESS:address-ADDRESS+b-a]=runtime
+    native=sites=0
+    for context,filename in ((phase,'startseq'),(argument,'seqarg'),(positive,'seqtile')):
+        object_blob=(build/(filename+'.obj')).read_bytes()
+        context.verify_context(object_blob)
+        for symbol,a,b,address in context.SECTIONS:
+            body,fields=context.bind_section(object_blob,symbol,address,{})
+            assert body==owner[address-ADDRESS:address-ADDRESS+b-a]
+            verify_leaf_relocations(body,fields,pointers,address,code_bindings={})
+            runtime=bytearray(body)
+            for at,target in fields.items():struct.pack_into('<I',runtime,at,0x80000+target)
+            placed[address-ADDRESS:address-ADDRESS+b-a]=runtime
+            native+=len(body);sites+=len(fields)
+    assert (native,sites)==(243,18)
+    # Retained branches enter these C slices after their prefixes.
+    assert owner[0x12141-ADDRESS:0x12141-ADDRESS+2]==b'\xeb'+bytes([0x66])
+    assert owner[0x122de-ADDRESS:0x122de-ADDRESS+5]==b'\xe9'+struct.pack('<i',0x123b9-(0x122de+5))
     assert placed==memory[ADDRESS:ADDRESS+1017]
     full,_=bind(blob,True,PRIVATE)
+    argblob=(build/'seqarg.obj').read_bytes()
+    argfull,_=bind_leaf_details(argblob,'sequence_argument_context_',
+        {k:v+0x80000 for k,v in DATA.items()},address=PRIVATE,functions=FUNCTIONS)
     for case in CASES:
         expected=scalar(case)
-        for entry,code in ((ADDRESS,None),(PRIVATE,full),(ADDRESS,bytes(placed))):
+        for entry,code in ((ADDRESS,None),(PRIVATE,full),(PRIVATE,argfull),(ADDRESS,bytes(placed))):
             observed=execute(memory,case,entry,entry,code)
             assert observed==expected,(case.name,observed[-1],expected[-1])
     result=legacy_check(exe,build/'startseq.obj',build/'advance.obj',build/'add.obj',build/'initseq.obj')
@@ -198,10 +214,13 @@ def main(exe,build):
     graft=legacy_fixtures(reference,blob,(build/'advance.obj').read_bytes(),
                           (build/'add.obj').read_bytes(),descriptors,bytes(placed))
     assert len(graft)==28
-    print('PASS:141 native bytes,11 DATA LE sites,four typed calls,two internal guards; '
+    argument_cases=legacy_fixtures(reference,argblob,(build/'advance.obj').read_bytes(),
+        (build/'add.obj').read_bytes(),descriptors,public='sequence_argument_context_')
+    assert len(argument_cases)==28
+    print('PASS:243 native bytes,18 DATA LE sites,five typed calls,two retained interior entries; '
           'complete1017-byte owner/50 LE targets; eight scalar/original/private/placed cases with '
           'native callback RETs,GPR/stack guards and modeled reporter returns; '
-          '28 original/private and28 original/placed legacy scenarios with compiled dependencies; '
+          '28 original/scalar-context,28 original/argument-context and28 original/placed legacy scenarios with compiled dependencies; '
           'legacy callbacks simulated,GS/audio and actual fatal exit untested')
 
 if __name__=='__main__':

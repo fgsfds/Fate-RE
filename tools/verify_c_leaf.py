@@ -32297,3 +32297,10 @@ for _name,_target in _sequence_start_model['functions'].items():
 for _symbol,_a,_b,_at in _sequence_start_model['sections']:
     LEAVES[_symbol]=(_at+0x25600,_b-_a)
     LEAF_CODE_SLICES[_symbol]=(_sequence_start_model['publics'][0][2],_a,_b,_sequence_start_model['size'])
+
+from bind_sequence_argument import MODEL as _sequence_argument_model
+from bind_sequence_positive import MODEL as _sequence_positive_model
+for _model in (_sequence_argument_model,_sequence_positive_model):
+    for _symbol,_a,_b,_at in _model['sections']:
+        LEAVES[_symbol]=(_at+0x25600,_b-_a)
+        LEAF_CODE_SLICES[_symbol]=(_model['publics'][0][2],_a,_b,_model['size'])

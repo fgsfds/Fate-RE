@@ -6750,8 +6750,11 @@ _sname,_ssource,_sfile,_sbase,_ssize,_sfields=_seq_original
 _soffset,_sgroup=GROUP_SLICES.pop(_sname,(0,_ssize))
 _sdata=DATA_POINTER_SITES.pop(_sname,())
 _seq_model=json.loads((Path(__file__).parent/'data/sequence-start.json').read_text(encoding='utf-8'))
+_seq_sections=list(_seq_model['sections'])
+for _filename in ('sequence-argument.json','sequence-positive-tile.json'):
+    _seq_sections.extend(json.loads((Path(__file__).parent/'data'/_filename).read_text(encoding='utf-8'))['sections'])
 _position=0
-for _begin,_end in sorted((at-_sbase,at-_sbase+b-a) for _,a,b,at in _seq_model['sections'])+[(_ssize,_ssize)]:
+for _begin,_end in sorted((at-_sbase,at-_sbase+b-a) for _,a,b,at in _seq_sections)+[(_ssize,_ssize)]:
     if not 0<=_position<=_begin<=_end<=_ssize:raise ValueError('Sequence phase partition overlaps')
     if any(site<bound<site+4 for site in _sfields for bound in (_position,_begin,_end)):
         raise ValueError('Sequence split crosses a pointer')

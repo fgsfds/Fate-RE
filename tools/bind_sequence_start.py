@@ -11,6 +11,8 @@ DATA,FUNCTIONS=MODEL['data'],MODEL['functions']
 SECTIONS=tuple(tuple(row) for row in MODEL['sections'])
 @lru_cache(maxsize=8)
 def verify_context(blob):
+    if not any(a<=0x1b6<b and address+0x1b6-a==0x121a9 for _,a,b,address in SECTIONS):
+        raise ValueError('Sequence common floor entry differs')
     return guard.verify_context(bytes(blob),MODEL,SECTIONS,owner_bounds=OWNER_BOUNDS)
 def bind_section(blob,symbol,address=None,code_bindings=None):
     return guard.bind_section(blob,symbol,address,code_bindings,model=MODEL,sections=SECTIONS,verify=verify_context)

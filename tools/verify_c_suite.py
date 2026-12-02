@@ -7030,6 +7030,12 @@ def verify_compiler_groups(exe, directory, names=None):
     if selected('vwzfld'):
         from bind_render_world_z_field import verify_context
         verify_context((directory/'vwzfld.obj').read_bytes())
+    if selected('seqarg'):
+        from bind_sequence_argument import verify_context
+        verify_context((directory/'seqarg.obj').read_bytes())
+    if selected('seqtile'):
+        from bind_sequence_positive import verify_context
+        verify_context((directory/'seqtile.obj').read_bytes())
     if selected('startseq'):
         from bind_sequence_start import verify_context
         verify_context((directory/'startseq.obj').read_bytes())
@@ -7786,6 +7792,10 @@ OBJECT_NAMES.update({'moving_sprite_tagged_event':'movphys','moving_sprite_impac
 OBJECT_NAMES['moving_sprite_random_kick_velocity']='movkick'
 
 OBJECT_NAMES['sequence_start_sound_and_enqueue']='startseq'
+OBJECT_NAMES['sequence_start_floor_place']='startseq'
+OBJECT_NAMES['sequence_start_tile_predicate']='seqtile'
+OBJECT_NAMES['sequence_static_debris_floor']='seqarg'
+OBJECT_NAMES['sequence_append_and_advance']='seqarg'
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
