@@ -7,6 +7,8 @@ from le_fixups import pointer_range,read_le_fixups
 from verify_c_leaf import bind_leaf_details,verify_leaf_relocations
 from check_player_entry import load
 import bind_player_activation_sections as binder
+import bind_player_activation_fields as midpoint
+import bind_player_activation_tiles as tiles
 from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE
 from unicorn.x86_const import *
 from check_start_hook import DS,image
@@ -159,17 +161,19 @@ def main(exe,build):
     blob=(build/'pactiv.obj').read_bytes();binder.verify_context(blob)
     pointers=read_le_fixups(ref)['pointers'];refs=pointer_range(pointers,owner_start,owner_size)
     mixed=bytearray(owner);claimed=set();total=data=calls=0
-    for symbol,a,b,address in binder.SECTIONS:
-        body,fields=binder.bind_section(blob,symbol,address,{})
-        at=address-owner_start
-        assert not claimed.intersection(range(at,at+len(body)))
-        claimed.update(range(at,at+len(body)));assert body==owner[at:at+len(body)]
-        verify_leaf_relocations(body,fields,pointers,address,code_bindings={})
-        mixed[at:at+len(body)]=body;total+=len(body);data+=len(fields)
-        calls+=sum(relative for site,_,relative,_ in binder.MODEL['fixups'] if a<=site<b)
-        refs={p:v for p,v in refs.items() if not at<=p<at+len(body)}
-        refs.update({at+p:v+DS for p,v in fields.items()})
-    assert (total,data,calls)==(458,29,8) and mixed==owner
+    for module,unit in ((binder,'pactiv'),(midpoint,'pactfld'),(tiles,'pactile')):
+        obj=(build/(unit+'.obj')).read_bytes();module.verify_context(obj)
+        for symbol,a,b,address in module.SECTIONS:
+            body,fields=module.bind_section(obj,symbol,address,{})
+            at=address-owner_start
+            assert not claimed.intersection(range(at,at+len(body)))
+            claimed.update(range(at,at+len(body)));assert body==owner[at:at+len(body)]
+            verify_leaf_relocations(body,fields,pointers,address,code_bindings={})
+            mixed[at:at+len(body)]=body;total+=len(body);data+=len(fields)
+            calls+=sum(relative for site,_,relative,_ in module.MODEL['fixups'] if a<=site<b)
+            refs={p:v for p,v in refs.items() if not at<=p<at+len(body)}
+            refs.update({at+p:v+DS for p,v in fields.items()})
+    assert (total,data,calls)==(501,33,8) and mixed==owner
     assert refs==pointer_range(pointers,owner_start,owner_size) and len(refs)==305
     memory=image(ref)
     original=load(owner[ENTRY-owner_start:END-owner_start],pointer_range(pointers,ENTRY,END-ENTRY))
@@ -209,7 +213,7 @@ def main(exe,build):
         try:replay(memory,bytes(bad),case)
         except AssertionError:pass
         else:raise AssertionError('Activation oracle accepted mutation '+str(n))
-    print('PASS:458 C bytes,29 DATA,8 calls;51 original/placed/private ESI+12B-suffix CALL triples;6 mutations;defined inherited event,wrapped coordinates,low-byte clears;RNG/RET8 sound execute;sector/dispatch/play_sound ABI stubs')
+    print('PASS:501 C bytes,33 DATA,8 calls;51 original/placed/private ESI+12B-suffix CALL triples;6 mutations;defined inherited event,wrapped coordinates,low-byte clears;RNG/RET8 sound execute;sector/dispatch/play_sound ABI stubs')
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)

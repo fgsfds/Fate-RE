@@ -32138,3 +32138,9 @@ LEAF_CODE_SLICES.update({'entry_copy_raw_player': ('entry_save_raw_player_', 0, 
 
 LEAVES.update({'entry_read_packed_buttons': (330242, 7), 'entry_store_input_home': (330252, 4)})
 LEAF_CODE_SLICES.update({'entry_read_packed_buttons': ('entry_input_word_', 0, 7, 8), 'entry_store_input_home': ('entry_store_input_', 0, 4, 5)})
+
+LEAVES.update({'activation_midpoint_linked_x': (333619, 6), 'activation_midpoint_x_sum': (333635, 2), 'activation_midpoint_store_point': (333644, 8)})
+LEAF_CODE_SLICES.update({'activation_midpoint_linked_x': ('activation_linked_wall_x_', 0, 6, 7), 'activation_midpoint_x_sum': ('activation_sum_wall_x_', 0, 2, 3), 'activation_midpoint_store_point': ('activation_store_wall_midpoint_', 0, 8, 9)})
+
+LEAVES.update({'activation_wall_set_567': (333547, 9), 'activation_wall_set_568': (333576, 9), 'activation_sprite_set_568': (333803, 9)})
+LEAF_CODE_SLICES.update({'activation_wall_set_567': ('activation_wall_tile_567_', 0, 9, 10), 'activation_wall_set_568': ('activation_wall_tile_568_', 0, 9, 10), 'activation_sprite_set_568': ('activation_sprite_tile_568_', 0, 9, 10)})

@@ -6965,6 +6965,12 @@ def verify_compiler_groups(exe, directory, names=None):
     if selected('pentinp'):
         from bind_player_entry_input import verify_context
         verify_context((directory/'pentinp.obj').read_bytes())
+    if selected('pactfld'):
+        from bind_player_activation_fields import verify_context
+        verify_context((directory/'pactfld.obj').read_bytes())
+    if selected('pactile'):
+        from bind_player_activation_tiles import verify_context
+        verify_context((directory/'pactile.obj').read_bytes())
     if selected('pweap'):
         from bind_player_weapon_sections import verify_context
         verify_context((directory/'pweap.obj').read_bytes())
@@ -7602,6 +7608,10 @@ OBJECT_NAMES['player_entry_return_']='pentry'
 OBJECT_NAMES.update({'entry_copy_raw_player': 'pentfld', 'entry_compute_input_index': 'pentfld', 'entry_double_player_slot': 'pentfld', 'entry_load_deferred_word': 'pentfld'})
 
 OBJECT_NAMES.update({'entry_read_packed_buttons': 'pentinp', 'entry_store_input_home': 'pentinp'})
+
+OBJECT_NAMES.update({'activation_midpoint_linked_x': 'pactfld', 'activation_midpoint_x_sum': 'pactfld', 'activation_midpoint_store_point': 'pactfld'})
+
+OBJECT_NAMES.update({'activation_wall_set_567': 'pactile', 'activation_wall_set_568': 'pactile', 'activation_sprite_set_568': 'pactile'})
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

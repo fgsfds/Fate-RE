@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 7839,
-  "unique_code_bytes": 275217,
-  "le_pointers": 15224,
+  "routines": 7845,
+  "unique_code_bytes": 275260,
+  "le_pointers": 15228,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -11790,6 +11790,16 @@
       "le_pointers": 1
     },
     {
+      "symbol": "activation_wall_set_567",
+      "object": "pactile.obj",
+      "object_sha256": "32aaa8e28d7160c17267e6eb73745bd04db25cdabf1f7da513a78caea4236e1f",
+      "sha256": "b08d1da1aebdd7780430a405b78d3401416203d572ee9aac5ed2c08aa24a387f",
+      "raw_offset": "0x516eb",
+      "loaded_address": "0x2c0eb",
+      "bytes": 9,
+      "le_pointers": 1
+    },
+    {
       "symbol": "activation_wall_frame_compare",
       "object": "pactiv.obj",
       "object_sha256": "78ddf28099b3d1538050fde15b6509e0f6f26fb0351a61bcc2bd9f93dae05a9b",
@@ -11807,6 +11817,16 @@
       "raw_offset": "0x516fe",
       "loaded_address": "0x2c0fe",
       "bytes": 10,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "activation_wall_set_568",
+      "object": "pactile.obj",
+      "object_sha256": "32aaa8e28d7160c17267e6eb73745bd04db25cdabf1f7da513a78caea4236e1f",
+      "sha256": "32b15b9655bd7ff18285b591fa823a96dad9f682ca6dea0a3f78e84a47eb14f9",
+      "raw_offset": "0x51708",
+      "loaded_address": "0x2c108",
+      "bytes": 9,
       "le_pointers": 1
     },
     {
@@ -11840,6 +11860,16 @@
       "le_pointers": 3
     },
     {
+      "symbol": "activation_midpoint_linked_x",
+      "object": "pactfld.obj",
+      "object_sha256": "5c4f1948b4d638047371c2ddc09ad74759bd2f6a225b3085b54809281e178d89",
+      "sha256": "46f986f40551c03ffd0ec347838b2acb85962a94ab0973e029067a813b216e82",
+      "raw_offset": "0x51733",
+      "loaded_address": "0x2c133",
+      "bytes": 6,
+      "le_pointers": 1
+    },
+    {
       "symbol": "activation_midpoint_end_y",
       "object": "pactiv.obj",
       "object_sha256": "78ddf28099b3d1538050fde15b6509e0f6f26fb0351a61bcc2bd9f93dae05a9b",
@@ -11860,6 +11890,16 @@
       "le_pointers": 0
     },
     {
+      "symbol": "activation_midpoint_x_sum",
+      "object": "pactfld.obj",
+      "object_sha256": "5c4f1948b4d638047371c2ddc09ad74759bd2f6a225b3085b54809281e178d89",
+      "sha256": "15ee4f64ce11a87173ae4395319abd0c4e7774fa757a8ef009925e88f4457201",
+      "raw_offset": "0x51743",
+      "loaded_address": "0x2c143",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
       "symbol": "activation_midpoint_sum_half",
       "object": "pactiv.obj",
       "object_sha256": "78ddf28099b3d1538050fde15b6509e0f6f26fb0351a61bcc2bd9f93dae05a9b",
@@ -11877,6 +11917,16 @@
       "raw_offset": "0x5174b",
       "loaded_address": "0x2c14b",
       "bytes": 1,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "activation_midpoint_store_point",
+      "object": "pactfld.obj",
+      "object_sha256": "5c4f1948b4d638047371c2ddc09ad74759bd2f6a225b3085b54809281e178d89",
+      "sha256": "2e903bdd021f224dec75dc1bb177b34b543f76cc81b681dd82967016a870b8f6",
+      "raw_offset": "0x5174c",
+      "loaded_address": "0x2c14c",
+      "bytes": 8,
       "le_pointers": 0
     },
     {
@@ -12007,6 +12057,16 @@
       "raw_offset": "0x517e1",
       "loaded_address": "0x2c1e1",
       "bytes": 10,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "activation_sprite_set_568",
+      "object": "pactile.obj",
+      "object_sha256": "32aaa8e28d7160c17267e6eb73745bd04db25cdabf1f7da513a78caea4236e1f",
+      "sha256": "a34ce6311d129ef9af06cf6a181b34a617f9885f2cea6d414e0f132b945f3be0",
+      "raw_offset": "0x517eb",
+      "loaded_address": "0x2c1eb",
+      "bytes": 9,
       "le_pointers": 1
     },
     {

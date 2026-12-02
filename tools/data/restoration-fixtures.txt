@@ -378,7 +378,9 @@ check_player_vertical {exe} {build} | pvert
 check_player_z {exe} {build} | pzmove
 check_player_pose {exe} {build} | ppose
 check_player_use {exe} {build} | puse
-check_player_activation {exe} {build} | pactiv
+check_player_activation {exe} {build} | pactiv pactfld pactile
 check_player_weapon {exe} {build} | pweap
 check_player_entry_fields {exe} {build} | pentfld
 check_player_entry_input {exe} {build} | pentfld pentinp
+check_player_activation_fields {exe} {build} | pactfld
+check_player_activation_tiles {exe} {build} | pactile
