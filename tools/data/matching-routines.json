@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 8228,
-  "unique_code_bytes": 278724,
-  "le_pointers": 15485,
+  "routines": 8232,
+  "unique_code_bytes": 278797,
+  "le_pointers": 15490,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -1930,6 +1930,16 @@
       "le_pointers": 1
     },
     {
+      "symbol": "sequence_special_shade",
+      "object": "startseq.obj",
+      "object_sha256": "697027d06e4aabbcc67b5a47fe6412fc23d4446f52b3139eb85c181a1eb970c5",
+      "sha256": "4ae4c579f3262ec0b83bd9bf1e4243dd3a1b6006f53b6c48dd934449d07b9611",
+      "raw_offset": "0x37743",
+      "loaded_address": "0x12143",
+      "bytes": 14,
+      "le_pointers": 1
+    },
+    {
       "symbol": "sequence_start_floor_place",
       "object": "startseq.obj",
       "object_sha256": "697027d06e4aabbcc67b5a47fe6412fc23d4446f52b3139eb85c181a1eb970c5",
@@ -1937,6 +1947,36 @@
       "raw_offset": "0x37799",
       "loaded_address": "0x12199",
       "bytes": 36,
+      "le_pointers": 4
+    },
+    {
+      "symbol": "sequence_debris_begin",
+      "object": "seqarg.obj",
+      "object_sha256": "135e8486971bf89e12aad6a8ca3b47f0ccca2851e09017cac500e91aa5692fc8",
+      "sha256": "5976e9fbabb0f6b07cedc2058862481e56dd2863b552c694bc24b7cccc4559f0",
+      "raw_offset": "0x377bd",
+      "loaded_address": "0x121bd",
+      "bytes": 8,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "sequence_spawn_source_index",
+      "object": "startseq.obj",
+      "object_sha256": "697027d06e4aabbcc67b5a47fe6412fc23d4446f52b3139eb85c181a1eb970c5",
+      "sha256": "817a7eec3d4ec2d9ed6796b28a398c62c58a5d4ebff21b03dae7c766dfca3ed1",
+      "raw_offset": "0x3781f",
+      "loaded_address": "0x1221f",
+      "bytes": 7,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "sequence_spawn_position",
+      "object": "startseq.obj",
+      "object_sha256": "697027d06e4aabbcc67b5a47fe6412fc23d4446f52b3139eb85c181a1eb970c5",
+      "sha256": "63cf9b2ec2fd4e68257d2dcbed56760ecf65bf3b116bb2eb531e900aa9dc6d63",
+      "raw_offset": "0x37826",
+      "loaded_address": "0x12226",
+      "bytes": 44,
       "le_pointers": 4
     },
     {

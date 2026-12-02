@@ -705,6 +705,24 @@
       422,
       458,
       74137
+    ],
+    [
+      "sequence_spawn_source_index",
+      551,
+      558,
+      74271
+    ],
+    [
+      "sequence_spawn_position",
+      562,
+      606,
+      74278
+    ],
+    [
+      "sequence_special_shade",
+      317,
+      331,
+      74051
     ]
   ],
   "continuations": {},

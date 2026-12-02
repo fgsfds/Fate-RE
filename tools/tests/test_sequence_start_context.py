@@ -12,7 +12,9 @@ def fixture(**kwargs):
     def fill(raw):
         raw[:]=bytes.fromhex((Path(__file__).parent/'fixtures/sequence-start.hex').read_text())
         if mutation:mutation(raw)
-    return common_fixture(seq,mutate=fill,**kwargs)
+    blob,model=common_fixture(seq,mutate=fill,**kwargs)
+    model['sha256']=seq.MODEL['sha256']
+    return blob,model
 
 class SequenceStartContext(unittest.TestCase):
     def setUp(self):seq.verify_context.cache_clear()
@@ -71,3 +73,25 @@ class SequenceStartContext(unittest.TestCase):
         with patch.dict(seq.MODEL,model),self.assertRaises(ValueError):seq.verify_context(blob)
         blob,model=fixture()
         with patch.dict(seq.MODEL,dict(model,owner_bounds=[0x11fdd,0x12400])),self.assertRaises(ValueError):seq.verify_context(blob)
+
+
+    def test_spawn_and_shade_operations_have_exact_lengths_and_data_fields(self):
+        blob,model=fixture()
+        expected={'sequence_spawn_source_index':(7,0),
+                  'sequence_spawn_position':(44,4),'sequence_special_shade':(14,1)}
+        with patch.dict(seq.MODEL,model):
+            for symbol,a,b,address in seq.SECTIONS:
+                if symbol not in expected:continue
+                body,fields=seq.bind_section(blob,symbol,address,{})
+                self.assertEqual((len(body),len(fields)),expected[symbol])
+            raw,_=seq.verify_context(blob)
+            self.assertEqual(raw[551:558],bytes.fromhex('0fbf14246bd22c'))
+            self.assertEqual(raw[562:568],bytes.fromhex('8b8200000000'))
+
+    def test_every_selected_spawn_frame_and_shade_byte_is_frozen(self):
+        for a,b in ((551,558),(562,606),(317,331)):
+            for at in range(a,b):
+                seq.verify_context.cache_clear()
+                blob,model=fixture(mutate=lambda raw:raw.__setitem__(at,raw[at]^1))
+                with patch.dict(seq.MODEL,model),self.assertRaises(ValueError):
+                    seq.verify_context(blob)

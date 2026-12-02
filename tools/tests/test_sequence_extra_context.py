@@ -22,7 +22,7 @@ class SequenceExtraContext(unittest.TestCase):
 
     def test_both_complete_contexts_and_all_selected_fields(self):
         for module,name,size,expected in (
-            (argument,'sequence-argument',1158,[(33,2),(15,0)]),
+            (argument,'sequence-argument',1158,[(33,2),(15,0),(8,0)]),
             (positive,'sequence-positive-tile',24,[(18,1)])):
             blob,model=fixture(module,name)
             with patch.dict(module.MODEL,model):

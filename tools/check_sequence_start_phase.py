@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from pathlib import Path
 import struct
 
-from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_HOOK_MEM_READ
+from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_HOOK_MEM_READ, UC_HOOK_MEM_WRITE
 from unicorn.x86_const import (
     UC_X86_REG_EAX as AX, UC_X86_REG_EBX as BX, UC_X86_REG_ECX as CX,
     UC_X86_REG_EDX as DX, UC_X86_REG_ESI as SI, UC_X86_REG_EDI as DI,
@@ -174,6 +174,63 @@ def execute(memory, case, entry, installed, code):
     return (read("h", ACTIVE_COUNT)[0], list(read("512h", ACTIVE_LIST)),
             bytes(uc.mem_read(ERROR, 16)), bytes(uc.mem_read(SPRITE_ADDRESS, 44)), calls)
 
+
+def check_position_stream(memory,placed,compiled):
+    """Check the selected C streams against explicit scalar/register/frame effects."""
+    from unicorn.x86_const import UC_X86_REG_EFLAGS as FLAGS
+    registers=(AX,BX,CX,DX,SI,DI,BP)
+    cases=0
+    for index in (0,1,44,2047,4094,4095):
+        for variant in range(8):
+            sprite=0x2840a0+44*index
+            sector=(-32768 if variant==0 else -1 if variant==1 else (variant*149+index)%1024)
+            xyz=(-2147483648 if variant&1 else 2147483647,
+                 -1900117+index,0x43210203 if variant&2 else -991)
+            for name,entry,size,selected in (
+                ('position',0x1221f,51,placed[0x1221f-ADDRESS:0x12252-ADDRESS]),
+                ('shade',0x12143,14,placed[0x12143-ADDRESS:0x12151-ADDRESS]),
+                ('descriptor',0x121bd,8,placed[0x121bd-ADDRESS:0x121c5-ADDRESS])):
+                for stream in ('original','placed','selected-C'):
+                    uc=Uc(UC_ARCH_X86,UC_MODE_32);uc.mem_map(0,len(memory));uc.mem_write(0,memory)
+                    source=bytearray((i*37+variant)&255 for i in range(44))
+                    struct.pack_into('<3i',source,0,*xyz);struct.pack_into('<h',source,24,sector)
+                    uc.mem_write(sprite,bytes(source))
+                    frame=bytearray((i*59+variant)&255 for i in range(0x100))
+                    struct.pack_into('<I',frame,0,0x9a7f0000|index)
+                    uc.mem_write(STACK,bytes(frame))
+                    initial={r:(0x17283940+i*0x112233)&0xffffffff for i,r in enumerate(registers)}
+                    for register,value in initial.items():uc.reg_write(register,value)
+                    uc.reg_write(SP,STACK);uc.reg_write(FLAGS,0xad7)
+                    start=PRIVATE if stream=='selected-C' else entry
+                    if stream!='original':
+                        uc.mem_write(start,compiled[name] if stream=='selected-C' else selected)
+                    reads=[];writes=[]
+                    uc.hook_add(UC_HOOK_MEM_READ,lambda u,a,p,w,v,d:reads.append((p,w)))
+                    uc.hook_add(UC_HOOK_MEM_WRITE,lambda u,a,p,w,v,d:writes.append((p,w,v&((1<<(8*w))-1))))
+                    uc.emu_start(start,start+size,count=40)
+                    assert uc.reg_read(IP)==start+size and uc.reg_read(SP)==STACK
+                    expected=dict(initial);expected_frame=bytearray(frame);expected_source=bytearray(source)
+                    if name=='position':
+                        expected.update({AX:xyz[2]&0xffffffff,DX:STACK+4,BX:sector&0xffffffff,
+                                         CX:(initial[CX]&0xffff0000)|(sector&0xffff)})
+                        struct.pack_into('<3i',expected_frame,4,*xyz)
+                        assert reads==[(STACK,2),(sprite,4),(sprite+24,2),(sprite+4,4),(sprite+8,4)]
+                        assert writes==[(STACK+4,4,xyz[0]&0xffffffff),(STACK+8,4,xyz[1]&0xffffffff),(STACK+12,4,xyz[2]&0xffffffff)]
+                    elif name=='shade':
+                        expected[AX]=index*44;expected_source[16]=0xc0
+                        assert reads==[(STACK,2)] and writes==[(sprite+16,1,0xc0)]
+                    else:
+                        struct.pack_into('<I',expected_frame,32,4)
+                        assert reads==[] and writes==[(STACK+32,4,4)]
+                    assert {r:uc.reg_read(r) for r in registers}==expected,(name,stream,index,variant)
+                    assert bytes(uc.mem_read(STACK,0x100))==expected_frame
+                    assert bytes(uc.mem_read(sprite,44))==expected_source
+                    # IMUL defines only CF/OF; the following MOV/LEA preserve them.
+                    if name!='descriptor':assert uc.reg_read(FLAGS)&0x801==0
+                    else:assert uc.reg_read(FLAGS)==0xad7
+            cases+=1
+    return cases
+
 def main(exe,build):
     if not __debug__:raise RuntimeError("Assertions must remain enabled")
     reference=exe.read_bytes();assert sha256(reference).hexdigest()==TARGET_SHA256
@@ -182,7 +239,7 @@ def main(exe,build):
     assert sha256(owner).hexdigest()=='a3eb1412de15a73667cfd1f93625647f672f9c20c6a1f5fc69c19fda0fab5225'
     pointers=read_le_fixups(reference)['pointers'];assert len(dict(pointers.between(ADDRESS,ADDRESS+1017)))==50
     memory=image(reference);placed=bytearray(memory[ADDRESS:ADDRESS+1017])
-    native=sites=0
+    native=sites=0;compiled_sections={}
     for context,filename in ((phase,'startseq'),(argument,'seqarg'),(positive,'seqtile')):
         object_blob=(build/(filename+'.obj')).read_bytes()
         context.verify_context(object_blob)
@@ -193,12 +250,27 @@ def main(exe,build):
             runtime=bytearray(body)
             for at,target in fields.items():struct.pack_into('<I',runtime,at,0x80000+target)
             placed[address-ADDRESS:address-ADDRESS+b-a]=runtime
+            compiled_sections[symbol]=bytes(runtime)
             native+=len(body);sites+=len(fields)
-    assert (native,sites)==(243,18)
+    assert (native,sites)==(316,23)
     # Retained branches enter these C slices after their prefixes.
     assert owner[0x12141-ADDRESS:0x12141-ADDRESS+2]==b'\xeb'+bytes([0x66])
     assert owner[0x122de-ADDRESS:0x122de-ADDRESS+5]==b'\xe9'+struct.pack('<i',0x123b9-(0x122de+5))
     assert placed==memory[ADDRESS:ADDRESS+1017]
+    compiled_streams=dict(
+        position=compiled_sections['sequence_spawn_source_index']+compiled_sections['sequence_spawn_position'],
+        shade=compiled_sections['sequence_special_shade'],
+        descriptor=compiled_sections['sequence_debris_begin'])
+    position_cases=check_position_stream(memory,bytes(placed),compiled_streams)
+    assert position_cases==48
+    for name,before,after in (('position',bytes.fromhex('0fbfd9'),bytes.fromhex('0fb7d9')),
+                              ('descriptor',bytes.fromhex('2420'),bytes.fromhex('241c'))):
+        changed=dict(compiled_streams);assert changed[name].count(before)==1
+        changed[name]=changed[name].replace(before,after)
+        try:check_position_stream(memory,bytes(placed),changed)
+        except AssertionError:pass
+        else:raise AssertionError('Scalar fixture accepted '+name+' semantic mutation')
+    print('PASS:48 scalar position/shade/descriptor cases in original,placed and selected-C streams; exact accesses,GPRs,defined flags and complete frame/source guards; signed-sector and wrong-home mutations rejected')
     full,_=bind(blob,True,PRIVATE)
     argblob=(build/'seqarg.obj').read_bytes()
     argfull,_=bind_leaf_details(argblob,'sequence_argument_context_',
@@ -217,8 +289,8 @@ def main(exe,build):
     argument_cases=legacy_fixtures(reference,argblob,(build/'advance.obj').read_bytes(),
         (build/'add.obj').read_bytes(),descriptors,public='sequence_argument_context_')
     assert len(argument_cases)==28
-    print('PASS:243 native bytes,18 DATA LE sites,five typed calls,two retained interior entries; '
-          'complete1017-byte owner/50 LE targets; eight scalar/original/private/placed cases with '
+    print('PASS:316 native bytes,23 DATA LE sites,five typed calls,two retained interior entries; '
+          'complete1017-byte owner/50 LE targets; 48 scalar position/shade/descriptor cases in three streams; eight scalar/original/private/placed cases with '
           'native callback RETs,GPR/stack guards and modeled reporter returns; '
           '28 original/scalar-context,28 original/argument-context and28 original/placed legacy scenarios with compiled dependencies; '
           'legacy callbacks simulated,GS/audio and actual fatal exit untested')

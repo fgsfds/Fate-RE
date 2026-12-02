@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3404,
-  "unique_code_bytes": 135915,
-  "le_pointers": 7064,
+  "routines": 3406,
+  "unique_code_bytes": 135842,
+  "le_pointers": 7059,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -42589,25 +42589,49 @@
       "symbol": "sequence_start_retained_f8",
       "source": "src/fate/start_sequence.asm",
       "binary": "startseq.bin",
-      "sha256": "c0ca4b3bdf51af64ddbf1aca718718625eb62aa0176231e252d1b6ec09982391",
-      "bytes": 196,
+      "sha256": "467ae0aeaa18732485c7a357ab14d126f0cc53fce1aa3152fd67b9584b68ea64",
+      "bytes": 110,
       "raw_offset": "0x376d5",
       "loaded_address": "0x120d5",
       "public_entry": "0x120d5",
       "binary_offset": 248,
-      "le_pointers": 12
+      "le_pointers": 4
     },
     {
-      "symbol": "sequence_start_retained_1e0",
+      "symbol": "sequence_start_retained_174",
       "source": "src/fate/start_sequence.asm",
       "binary": "startseq.bin",
-      "sha256": "1487925a1b83a4b8853de0cd01d2fc92e53f9ddc256db5d96299697ea8e19b3c",
-      "bytes": 256,
-      "raw_offset": "0x377bd",
-      "loaded_address": "0x121bd",
-      "public_entry": "0x121bd",
-      "binary_offset": 480,
-      "le_pointers": 10
+      "sha256": "05613bbd0770cfffc388e2405740f879b721f309dc864c5c9ff8b9bbd1276be3",
+      "bytes": 72,
+      "raw_offset": "0x37751",
+      "loaded_address": "0x12151",
+      "public_entry": "0x12151",
+      "binary_offset": 372,
+      "le_pointers": 7
+    },
+    {
+      "symbol": "sequence_start_retained_1e8",
+      "source": "src/fate/start_sequence.asm",
+      "binary": "startseq.bin",
+      "sha256": "830d2e7f0407fa2f31cb19342e57499be32d2ee7db034e4764b22d741a9ac227",
+      "bytes": 90,
+      "raw_offset": "0x377c5",
+      "loaded_address": "0x121c5",
+      "public_entry": "0x121c5",
+      "binary_offset": 488,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "sequence_start_retained_275",
+      "source": "src/fate/start_sequence.asm",
+      "binary": "startseq.bin",
+      "sha256": "90494d02492da698951904eb70726720a369a40af3710bd623313355e57ac09f",
+      "bytes": 107,
+      "raw_offset": "0x37852",
+      "loaded_address": "0x12252",
+      "public_entry": "0x12252",
+      "binary_offset": 629,
+      "le_pointers": 5
     },
     {
       "symbol": "sequence_start_retained_301",
