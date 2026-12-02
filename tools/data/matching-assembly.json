@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3420,
-  "unique_code_bytes": 134881,
-  "le_pointers": 6978,
+  "routines": 3427,
+  "unique_code_bytes": 134799,
+  "le_pointers": 6970,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -42733,13 +42733,25 @@
       "symbol": "held_sprite_retained_1e",
       "source": "src/fate/mouse_held_sprite.asm",
       "binary": "mouse_held_sprite.bin",
-      "sha256": "3127b6fd6abccbf35817673abd7df27721752dcb2d90ecefb877c258ccfe6aa6",
-      "bytes": 60,
+      "sha256": "0399d0e0a1f72286f7a3ab949ed55f9bd7ef8a4e8e0130f43d2d4d6b483269f9",
+      "bytes": 6,
       "raw_offset": "0x367bf",
       "loaded_address": "0x111bf",
       "public_entry": "0x111bf",
       "binary_offset": 30,
-      "le_pointers": 4
+      "le_pointers": 0
+    },
+    {
+      "symbol": "held_sprite_retained_2f",
+      "source": "src/fate/mouse_held_sprite.asm",
+      "binary": "mouse_held_sprite.bin",
+      "sha256": "44f6d8bad3399ebb7509bd266feee7ce5b33e4ea5844b6773985704d5a70f116",
+      "bytes": 43,
+      "raw_offset": "0x367d0",
+      "loaded_address": "0x111d0",
+      "public_entry": "0x111d0",
+      "binary_offset": 47,
+      "le_pointers": 3
     },
     {
       "symbol": "held_sprite_retained_73",
@@ -42754,28 +42766,100 @@
       "le_pointers": 1
     },
     {
-      "symbol": "held_sprite_retained_110",
+      "symbol": "held_sprite_retained_11a",
       "source": "src/fate/mouse_held_sprite.asm",
       "binary": "mouse_held_sprite.bin",
-      "sha256": "3fbcf8934b69513927f4d7ea4641d5125e0d86e34063b328051f733d893ea8b5",
-      "bytes": 58,
-      "raw_offset": "0x368b1",
-      "loaded_address": "0x112b1",
-      "public_entry": "0x112b1",
-      "binary_offset": 272,
-      "le_pointers": 8
+      "sha256": "21a4c581769c88ad2a7277a648ef96102e316d8037824beceae3ef9e1073fd0e",
+      "bytes": 29,
+      "raw_offset": "0x368bb",
+      "loaded_address": "0x112bb",
+      "public_entry": "0x112bb",
+      "binary_offset": 282,
+      "le_pointers": 5
+    },
+    {
+      "symbol": "held_sprite_retained_142",
+      "source": "src/fate/mouse_held_sprite.asm",
+      "binary": "mouse_held_sprite.bin",
+      "sha256": "f007b382f9e39a931ed6b9ff7fa8dc600eaefc3be03e0d92f95a80b5b3cdd569",
+      "bytes": 8,
+      "raw_offset": "0x368e3",
+      "loaded_address": "0x112e3",
+      "public_entry": "0x112e3",
+      "binary_offset": 322,
+      "le_pointers": 1
     },
     {
       "symbol": "held_sprite_retained_15b",
       "source": "src/fate/mouse_held_sprite.asm",
       "binary": "mouse_held_sprite.bin",
-      "sha256": "5decf9daa35d44c5cfbfd4caccfdc2a339f3235d97cfc23025efe357bfb35a60",
-      "bytes": 618,
+      "sha256": "4cfe07e4634ae53907baa3779ada6550b6f7c083e54b1f5c0a8c5b5004db157f",
+      "bytes": 212,
       "raw_offset": "0x368fc",
       "loaded_address": "0x112fc",
       "public_entry": "0x112fc",
       "binary_offset": 347,
-      "le_pointers": 49
+      "le_pointers": 12
+    },
+    {
+      "symbol": "held_sprite_retained_239",
+      "source": "src/fate/mouse_held_sprite.asm",
+      "binary": "mouse_held_sprite.bin",
+      "sha256": "cab0c50f226e9d9cd84862da5d0eabe0d8a0c974a65ee50b08e2defcbe6130f0",
+      "bytes": 84,
+      "raw_offset": "0x369da",
+      "loaded_address": "0x113da",
+      "public_entry": "0x113da",
+      "binary_offset": 569,
+      "le_pointers": 4
+    },
+    {
+      "symbol": "held_sprite_retained_297",
+      "source": "src/fate/mouse_held_sprite.asm",
+      "binary": "mouse_held_sprite.bin",
+      "sha256": "5d79a82320a19c50f971798d12222e5c79e6f32ad7b127f23b0043c6a4b986c5",
+      "bytes": 30,
+      "raw_offset": "0x36a38",
+      "loaded_address": "0x11438",
+      "public_entry": "0x11438",
+      "binary_offset": 663,
+      "le_pointers": 4
+    },
+    {
+      "symbol": "held_sprite_retained_2bf",
+      "source": "src/fate/mouse_held_sprite.asm",
+      "binary": "mouse_held_sprite.bin",
+      "sha256": "4ca7ce773c22402af6e69a74eb60a98fc22a0da95eb514404d8b024db4482433",
+      "bytes": 74,
+      "raw_offset": "0x36a60",
+      "loaded_address": "0x11460",
+      "public_entry": "0x11460",
+      "binary_offset": 703,
+      "le_pointers": 6
+    },
+    {
+      "symbol": "held_sprite_retained_313",
+      "source": "src/fate/mouse_held_sprite.asm",
+      "binary": "mouse_held_sprite.bin",
+      "sha256": "4a8f5e045644248af638c1b832935a0f1c92f3250d834b028f33f0d2a0f2391a",
+      "bytes": 42,
+      "raw_offset": "0x36ab4",
+      "loaded_address": "0x114b4",
+      "public_entry": "0x114b4",
+      "binary_offset": 787,
+      "le_pointers": 5
+    },
+    {
+      "symbol": "held_sprite_retained_347",
+      "source": "src/fate/mouse_held_sprite.asm",
+      "binary": "mouse_held_sprite.bin",
+      "sha256": "6d9a54be6f50c3bfae9ed54e90cefbb06b26ca9241ea4de9f0e402f6454cbe3c",
+      "bytes": 126,
+      "raw_offset": "0x36ae8",
+      "loaded_address": "0x114e8",
+      "public_entry": "0x114e8",
+      "binary_offset": 839,
+      "le_pointers": 13
     },
     {
       "symbol": "held_sprite_retained_3e7",

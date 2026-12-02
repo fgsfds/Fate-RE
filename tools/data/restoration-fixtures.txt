@@ -429,4 +429,6 @@ check_sequence_start_phase {exe} {build} | startseq seqarg seqtile advance add i
 
 check_numbered_board {exe} {build} | numboard ntagadd
 
-check_mouse_held_sprite {exe} {build} | heldspr
+check_mouse_held_sprite {exe} {build} | heldspr heldbtn
+
+check_held_buttons {exe} {build} | heldbtn

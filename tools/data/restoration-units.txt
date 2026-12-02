@@ -911,3 +911,5 @@ fate/numbered_board_loader numboard
 fate/numbered_tag_append ntagadd
 
 fate/mouse_held_sprite heldspr
+
+fate/held_buttons heldbtn

@@ -7030,6 +7030,9 @@ def verify_compiler_groups(exe, directory, names=None):
     if selected('vwzfld'):
         from bind_render_world_z_field import verify_context
         verify_context((directory/'vwzfld.obj').read_bytes())
+    if selected('heldbtn'):
+        from bind_held_buttons import verify_context
+        verify_context((directory/'heldbtn.obj').read_bytes())
     if selected('heldspr'):
         from bind_mouse_held_sprite import verify_context
         verify_context((directory/'heldspr.obj').read_bytes())
@@ -7800,6 +7803,8 @@ OBJECT_NAMES.update({'moving_sprite_tagged_event':'movphys','moving_sprite_impac
 
 OBJECT_NAMES['moving_sprite_random_kick_velocity']='movkick'
 
+from bind_held_buttons import SECTIONS as _held_button_sections
+OBJECT_NAMES.update({name:'heldbtn' for name,_,_,_ in _held_button_sections})
 from bind_mouse_held_sprite import SECTIONS as _held_sections
 OBJECT_NAMES.update({name:'heldspr' for name,_,_,_ in _held_sections})
 OBJECT_NAMES['numbered_board_append_lotag']='ntagadd'

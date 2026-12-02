@@ -6794,8 +6794,9 @@ _hname,_hsource,_hfile,_hbase,_hsize,_hfields=_horiginal
 _hoffset,_hgroup=GROUP_SLICES.pop(_hname,(0,_hsize))
 _hdata=DATA_POINTER_SITES.pop(_hname,())
 _hmodel=json.loads((Path(__file__).parent/'data/mouse-held-sprite.json').read_text(encoding='utf-8'))
+_hsections=list(_hmodel['sections'])+json.loads((Path(__file__).parent/'data/held-buttons.json').read_text(encoding='utf-8'))['sections']
 _position=0
-for _begin,_end in sorted((at-_hbase,at-_hbase+b-a) for _,a,b,at in _hmodel['sections'])+[(_hsize,_hsize)]:
+for _begin,_end in sorted((at-_hbase,at-_hbase+b-a) for _,a,b,at in _hsections)+[(_hsize,_hsize)]:
     if not 0<=_position<=_begin<=_end<=_hsize:raise ValueError('Held-sprite partition overlaps')
     if any(site<bound<site+4 for site in _hfields for bound in (_position,_begin,_end)):
         raise ValueError('Held-sprite split crosses a pointer')

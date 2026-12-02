@@ -32331,3 +32331,17 @@ for _name,_target in _held_model['functions'].items():
 for _symbol,_a,_b,_at in _held_model['sections']:
     LEAVES[_symbol]=(_at+0x25600,_b-_a)
     LEAF_CODE_SLICES[_symbol]=(_held_model['publics'][0][2],_a,_b,_held_model['size'])
+
+from bind_held_buttons import MODEL as _held_button_model
+_held_pubs=_held_button_model['publics']
+for _name,_target in _held_button_model['data'].items():
+    if _name in DATA_OFFSETS and DATA_OFFSETS[_name]!=_target:raise ValueError('Held-button DATA alias differs')
+    DATA_OFFSETS[_name]=_target
+for _symbol,_a,_b,_at in _held_button_model['sections']:
+    LEAVES[_symbol]=(_at+0x25600,_b-_a)
+    for _i,(_, _lo,_pub) in enumerate(_held_pubs):
+        _hi=_held_pubs[_i+1][1] if _i+1<len(_held_pubs) else _held_button_model['size']
+        if _lo<=_a<_b<_hi:
+            LEAF_CODE_SLICES[_symbol]=(_pub,_a-_lo,_b-_lo,_hi-_lo)
+            break
+    else:raise ValueError('Held-button public ownership differs')
