@@ -6986,6 +6986,9 @@ def verify_compiler_groups(exe, directory, names=None):
     if selected('pusefld'):
         from bind_player_use_fields import verify_context
         verify_context((directory/'pusefld.obj').read_bytes())
+    if selected('pptail'):
+        from bind_player_prefix_tail_fields import verify_context
+        verify_context((directory/'pptail.obj').read_bytes())
     if selected('pprefix'):
         from bind_player_prefix_fields import verify_context
         verify_context((directory/'pprefix.obj').read_bytes())
@@ -7655,6 +7658,8 @@ OBJECT_NAMES.update({'horizontal_lane_input_index': 'phlane', 'horizontal_lane_z
 OBJECT_NAMES.update({'entry_copy_forward_angle_player': 'pentry', 'mouse_check_up_mask': 'pmouse', 'mouse_check_up_predicate': 'pmouse', 'mouse_horizontal_run_predicate': 'pmouse'})
 
 OBJECT_NAMES.pop('mouse_check_up',None)
+
+OBJECT_NAMES.update({'prefix_tail_geometry_player':'pptail','prefix_tail_mouse_delta':'pptail','prefix_tail_lower_horizon':'pptail','prefix_tail_store_horizon':'pptail','player_motion_mouse_horizon_input':'pmfields'})
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

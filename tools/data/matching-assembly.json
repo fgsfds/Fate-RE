@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3275,
-  "unique_code_bytes": 138964,
-  "le_pointers": 7287,
+  "routines": 3272,
+  "unique_code_bytes": 138945,
+  "le_pointers": 7286,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -40126,18 +40126,6 @@
       "le_pointers": 0
     },
     {
-      "symbol": "player_motion_retained_296",
-      "source": "src/fate/player_motion.asm",
-      "binary": "player_motion.bin",
-      "sha256": "c53cb98fe0cd3c1b7d30803c48503a499ff90453c63a10f4b6439e27b4165925",
-      "bytes": 4,
-      "raw_offset": "0x50c83",
-      "loaded_address": "0x2b683",
-      "public_entry": "0x2b683",
-      "binary_offset": 662,
-      "le_pointers": 0
-    },
-    {
       "symbol": "player_motion_retained_322",
       "source": "src/fate/player_motion.asm",
       "binary": "player_motion.bin",
@@ -40210,18 +40198,6 @@
       "le_pointers": 0
     },
     {
-      "symbol": "player_motion_retained_3e7",
-      "source": "src/fate/player_motion.asm",
-      "binary": "player_motion.bin",
-      "sha256": "d32ce00e80bb01add31548d9d5746dec2070efe21fea1ef6a5365a71b6ccadef",
-      "bytes": 2,
-      "raw_offset": "0x50dd4",
-      "loaded_address": "0x2b7d4",
-      "public_entry": "0x2b7d4",
-      "binary_offset": 999,
-      "le_pointers": 0
-    },
-    {
       "symbol": "player_motion_retained_41d",
       "source": "src/fate/player_motion.asm",
       "binary": "player_motion.bin",
@@ -40244,18 +40220,6 @@
       "public_entry": "0x2b81b",
       "binary_offset": 1070,
       "le_pointers": 0
-    },
-    {
-      "symbol": "player_motion_retained_44d",
-      "source": "src/fate/player_motion.asm",
-      "binary": "player_motion.bin",
-      "sha256": "0b8e8f909da7624fc0f2915486053bdfdca3c04e7b72531e4a95711b50902f81",
-      "bytes": 13,
-      "raw_offset": "0x50e3a",
-      "loaded_address": "0x2b83a",
-      "public_entry": "0x2b83a",
-      "binary_offset": 1101,
-      "le_pointers": 1
     },
     {
       "symbol": "player_motion_retained_461",

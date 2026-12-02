@@ -59,7 +59,7 @@ def main(exe,build):
     total=data=0
     for module,unit in (('bind_player_horizontal_sections','phoriz'),('bind_player_motion_fields','pmfields'),
             ('bind_player_geometry_sections','pgeom'),('bind_player_geometry_fields','pgfields'),
-            ('bind_player_prefix_fields','pprefix'),('bind_player_horizontal_lane_fields','phlane'),
+            ('bind_player_prefix_tail_fields','pptail'),('bind_player_prefix_fields','pprefix'),('bind_player_horizontal_lane_fields','phlane'),
             ('bind_player_entry_sections','pentry'),('bind_player_strafe_sections','pstrafe'),
             ('bind_player_mouse_sections','pmouse')):
         binder=import_module(module);blob=(build/(unit+'.obj')).read_bytes();binder.verify_context(blob)
@@ -73,7 +73,7 @@ def main(exe,build):
             mixed[at:at+len(body)]=body;total+=len(body);data+=len(fields)
             refs={p:v for p,v in refs.items() if not at<=p<at+len(body)}
             refs.update({at+p:v+DS for p,v in fields.items()})
-    assert (total,data)==(1051,78) and mixed==owner
+    assert (total,data)==(1070,79) and mixed==owner
     assert refs==pointer_range(pointers,ENTRY,len(owner)) and len(refs)==305
     size=END-ENTRY
     original=base.load(owner[:size],pointer_range(pointers,ENTRY,size))
@@ -99,7 +99,7 @@ def main(exe,build):
         try:replay(memory,bytes(bad),case)
         except AssertionError:pass
         else:raise AssertionError('Mouse oracle accepted mutation')
-    print('PASS:142 mouse C bytes,11 DATA;1051 combined player C bytes;146 original/placed/private prefix triples;4 mutations;private locals projected;callbacks ABI-stubbed')
+    print('PASS:142 mouse C bytes,11 DATA;1070 combined player C bytes;146 original/placed/private prefix triples;4 mutations;private locals projected;callbacks ABI-stubbed')
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)

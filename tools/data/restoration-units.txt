@@ -866,3 +866,4 @@ fate/player_pose_fields pposfld
 fate/player_use_fields pusefld
 fate/player_prefix_fields pprefix
 fate/player_horizontal_lane_fields phlane
+fate/player_prefix_tail_fields pptail

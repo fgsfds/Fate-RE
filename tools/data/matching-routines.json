@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 7949,
-  "unique_code_bytes": 275675,
-  "le_pointers": 15262,
+  "routines": 7954,
+  "unique_code_bytes": 275694,
+  "le_pointers": 15263,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -10100,6 +10100,16 @@
       "le_pointers": 1
     },
     {
+      "symbol": "prefix_tail_geometry_player",
+      "object": "pptail.obj",
+      "object_sha256": "c36db6361257c2829abdc98019bb1867bf40074b0a576b316a71beab1adacdce",
+      "sha256": "c53cb98fe0cd3c1b7d30803c48503a499ff90453c63a10f4b6439e27b4165925",
+      "raw_offset": "0x50c83",
+      "loaded_address": "0x2b683",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
       "symbol": "player_geometry_29a_",
       "object": "pgeom.obj",
       "object_sha256": "0c179f8d5384226e267456c9d6f292cd0e1b933fccc3a6f9cf11cd5e04012736",
@@ -10610,6 +10620,16 @@
       "le_pointers": 1
     },
     {
+      "symbol": "prefix_tail_mouse_delta",
+      "object": "pptail.obj",
+      "object_sha256": "c36db6361257c2829abdc98019bb1867bf40074b0a576b316a71beab1adacdce",
+      "sha256": "d32ce00e80bb01add31548d9d5746dec2070efe21fea1ef6a5365a71b6ccadef",
+      "raw_offset": "0x50dd4",
+      "loaded_address": "0x2b7d4",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
       "symbol": "mouse_player",
       "object": "pmouse.obj",
       "object_sha256": "f3ce1f95635430cee095cef32635e610253cddb79c6cc9d648c3cd10fa1de9c3",
@@ -10668,6 +10688,36 @@
       "loaded_address": "0x2b820",
       "bytes": 26,
       "le_pointers": 1
+    },
+    {
+      "symbol": "prefix_tail_lower_horizon",
+      "object": "pptail.obj",
+      "object_sha256": "c36db6361257c2829abdc98019bb1867bf40074b0a576b316a71beab1adacdce",
+      "sha256": "32ff5b42c68067bd1327d8df8274771d1de7b6841eaa91917f51769705db947a",
+      "raw_offset": "0x50e3a",
+      "loaded_address": "0x2b83a",
+      "bytes": 3,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "prefix_tail_store_horizon",
+      "object": "pptail.obj",
+      "object_sha256": "c36db6361257c2829abdc98019bb1867bf40074b0a576b316a71beab1adacdce",
+      "sha256": "e76e5219e07be49f02b79047f189f3fa5095343bfaf54283ca0baf22f93744f2",
+      "raw_offset": "0x50e3d",
+      "loaded_address": "0x2b83d",
+      "bytes": 6,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "player_motion_mouse_horizon_input",
+      "object": "pmfields.obj",
+      "object_sha256": "865c265b62d787484b7ed801fe0a5cff9307625af2adb8c7bdec9e6fb210749c",
+      "sha256": "95857b66bfa4d8b24570ab6fbebb6253d131c3d151b5a5efc45c3a21e2e8a41d",
+      "raw_offset": "0x50e43",
+      "loaded_address": "0x2b843",
+      "bytes": 4,
+      "le_pointers": 0
     },
     {
       "symbol": "mouse_check_up_mask",

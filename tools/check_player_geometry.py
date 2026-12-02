@@ -266,6 +266,7 @@ def main(exe,build):
             ('bind_player_geometry_sections','pgeom'),('bind_player_geometry_fields','pgfields')):
         binder=import_module(module);obj=(build/(unit+'.obj')).read_bytes();binder.verify_context(obj)
         for symbol,a,b,address in binder.SECTIONS:
+            if not ENTRY<=address<END:continue
             body,fields=binder.bind_section(obj,symbol,address,{})
             at=address-0x2b3ed
             assert not claimed.intersection(range(at,at+len(body)))

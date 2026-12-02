@@ -1,0 +1,86 @@
+{
+  "size": 19,
+  "sha256": "faf7a57cdae29f6abb0c58a3952859a5f74e67eafef176ff7a272aacd113644f",
+  "publics": [
+    [
+      1,
+      0,
+      "prefix_tail_geometry_player_"
+    ],
+    [
+      1,
+      5,
+      "prefix_tail_mouse_delta_"
+    ],
+    [
+      1,
+      8,
+      "prefix_tail_lower_horizon_"
+    ],
+    [
+      1,
+      12,
+      "prefix_tail_store_horizon_"
+    ]
+  ],
+  "externals": [
+    null,
+    "_prefix_tail_horizon"
+  ],
+  "flat_groups": [
+    2
+  ],
+  "fixups": [
+    [
+      14,
+      "_prefix_tail_horizon",
+      false,
+      0
+    ]
+  ],
+  "data": {
+    "_prefix_tail_horizon": 405388
+  },
+  "functions": {},
+  "owner_bounds": [
+    177795,
+    178243
+  ],
+  "owner_boundaries": [
+    177795,
+    177799,
+    178132,
+    178134,
+    178234,
+    178237,
+    178243
+  ],
+  "continuations": {},
+  "branches": [],
+  "sections": [
+    [
+      "prefix_tail_geometry_player",
+      0,
+      4,
+      177795
+    ],
+    [
+      "prefix_tail_mouse_delta",
+      5,
+      7,
+      178132
+    ],
+    [
+      "prefix_tail_lower_horizon",
+      8,
+      11,
+      178234
+    ],
+    [
+      "prefix_tail_store_horizon",
+      12,
+      18,
+      178237
+    ]
+  ]
+}

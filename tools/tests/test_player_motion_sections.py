@@ -25,12 +25,16 @@ def fixture(module=motion,**kwargs):
             if -128<=delta<=127:raw[source:source+2]=bytes((0xeb,delta&255))
             else:raw[source:source+5]=b'\xe9'+pack('<i',target-source-5)
         for end in [r[1] for r in module.MODEL['publics'][1:]]+[len(raw)]:raw[end-1]=0xc3
+        if module is fields:raw[:4]=bytes.fromhex("8b442418")
         if mutate:mutate(raw)
     blob,digest=object_fixture(cfg,mutate=fill,**kwargs)
     for _,start,name in module.MODEL['publics'][1:]:
         public=name.encode()
         blob+=record(0x91,b'\x00\x01'+bytes((len(public),))+public+start.to_bytes(4,'little')+b'\x00')
-    return blob,dict(sha256=digest,owner_boundaries=list(range(*getattr(module,'OWNER_BOUNDS',module.guard.PHASE_BOUNDS)))+[getattr(module,'OWNER_BOUNDS',module.guard.PHASE_BOUNDS)[1]])
+    bounds=getattr(module,'MOTION_BOUNDS',getattr(module,'OWNER_BOUNDS',module.guard.PHASE_BOUNDS))
+    boundaries=list(range(*bounds))+[bounds[1]]
+    if module is fields:boundaries += [0x2b843,0x2b847]
+    return blob,dict(sha256=digest,owner_boundaries=boundaries)
 
 
 class PlayerMotionSections(unittest.TestCase):
@@ -55,7 +59,7 @@ class PlayerMotionSections(unittest.TestCase):
                             self.assertEqual(address+at+4+unpack('<i',code[at:at+4])[0],module.FUNCTIONS[name])
                             calls+=1
             counts.append((total,data,calls))
-        self.assertEqual(counts,[(317,23,2),(63,2,0)])
+        self.assertEqual(counts,[(317,23,2),(67,2,0)])
 
     def test_complete_wrappers_and_all_private_returns_frozen(self):
         for module in (motion,fields):
@@ -159,3 +163,37 @@ class PlayerMotionSections(unittest.TestCase):
         anchors[next(iter(anchors))]=original_copy[3]
         with patch.dict(motion.MODEL,dict(model,continuations=anchors)),self.assertRaisesRegex(ValueError,'retained continuation ownership'):
             motion.verify_context(blob)
+
+    def test_mouse_input_alias_cannot_expand_other_motion_ownership(self):
+        blob,model=fixture(fields)
+        variants=[dict(owner_boundaries=model['owner_boundaries']+[0x2b800]),
+                  dict(continuations={'0':0x2b843}),
+                  dict(branches=[[38,0,0x2b843]])]
+        for change in variants:
+            fields.verify_context.cache_clear()
+            with patch.dict(fields.MODEL,dict(model,**change)),self.assertRaises(ValueError):
+                fields.verify_context(blob)
+        for sections in (fields.SECTIONS+(('extra',5,9,0x2b830),),
+                         tuple((n,a,b,at+1) if n==fields.MOUSE_ALIAS[0] else (n,a,b,at) for n,a,b,at in fields.SECTIONS)):
+            fields.verify_context.cache_clear()
+            with patch.dict(fields.MODEL,model),patch.object(fields,'SECTIONS',sections),self.assertRaises(ValueError):
+                fields.verify_context(blob)
+
+    def test_rehashed_full_frame_input_read_is_literal(self):
+        for at in range(4):
+            blob,model=fixture(fields,mutate=lambda raw:raw.__setitem__(at,0x90))
+            fields.verify_context.cache_clear()
+            with patch.dict(fields.MODEL,model),self.assertRaises(ValueError):fields.verify_context(blob)
+
+    def test_unrelocated_private_call_or_indirect_jump_cannot_enter_input_alias(self):
+        for opcode in (b'\xe8'+pack('<i',-0x2b),b'\xff\xe0'):
+            blob,model=fixture(fields,mutate=lambda raw:raw.__setitem__(slice(0x26,0x26+len(opcode)),opcode))
+            fields.verify_context.cache_clear()
+            with patch.dict(fields.MODEL,model),self.assertRaises(ValueError):fields.verify_context(blob)
+
+    def test_frame_read_cannot_gain_a_third_declared_copy(self):
+        blob,model=fixture(fields)
+        extra=('third_frame_read',0,4,0x2b683)
+        pairs=fields.MODEL['source_reuse']+[[fields.INPUT_WITNESS[0],extra[0]],[fields.MOUSE_ALIAS[0],extra[0]]]
+        with patch.dict(fields.MODEL,dict(model,source_reuse=pairs)),patch.object(fields,'SECTIONS',fields.SECTIONS+(extra,)),self.assertRaises(ValueError):
+            fields.verify_context(blob)

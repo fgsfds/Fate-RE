@@ -32177,3 +32177,9 @@ LEAF_CODE_SLICES.update({'entry_copy_forward_angle_player': ('player_motion_entr
 
 LEAVES.pop('mouse_check_up',None)
 LEAF_CODE_SLICES.pop('mouse_check_up',None)
+
+LEAVES.update({'prefix_tail_geometry_player': (330883, 4), 'prefix_tail_mouse_delta': (331220, 2), 'prefix_tail_lower_horizon': (331322, 3), 'prefix_tail_store_horizon': (331325, 6)})
+LEAF_CODE_SLICES.update({'prefix_tail_geometry_player': ('prefix_tail_geometry_player_', 0, 4, 5), 'prefix_tail_mouse_delta': ('prefix_tail_mouse_delta_', 0, 2, 3), 'prefix_tail_lower_horizon': ('prefix_tail_lower_horizon_', 0, 3, 4), 'prefix_tail_store_horizon': ('prefix_tail_store_horizon_', 0, 6, 7)})
+
+LEAVES.update({'player_motion_mouse_horizon_input': (0x2b843+0x25600,4)})
+LEAF_CODE_SLICES.update({'player_motion_mouse_horizon_input': ('player_motion_input_',0,4,5)})
