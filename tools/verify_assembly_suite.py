@@ -6719,6 +6719,29 @@ for _begin,_end in _actor_two_cuts+[(_actor_two_size,_actor_two_size)]:
         DATA_POINTER_SITES[_symbol]=tuple(site-_position for site in _actor_two_data_sites if _position<=site<_begin)
     _position=_end
 
+# Preserve the complete original physics blob while linking only exact C operations.
+_physics_original=next(row for row in ROUTINES if row[0]=='update_moving_sprite_physics')
+ROUTINES.remove(_physics_original)
+_pname,_psource,_pfile,_pbase,_psize,_pfields=_physics_original
+_poffset,_pgroup=GROUP_SLICES.pop(_pname,(0,_psize))
+_pdata=DATA_POINTER_SITES.pop(_pname,())
+_pcuts=[]
+for _model_name in ('moving-sprite-physics','moving-sprite-rebound'):
+    _model=json.loads((Path(__file__).parent/f'data/{_model_name}.json').read_text(encoding='utf-8'))
+    _pcuts.extend((at-_pbase,at-_pbase+b-a) for _,a,b,at in _model['sections'])
+_position=0
+for _begin,_end in sorted(_pcuts)+[(_psize,_psize)]:
+    if not 0<=_position<=_begin<=_end<=_psize:raise ValueError('Physics partition overlaps')
+    if any(site<bound<site+4 for site in _pfields for bound in (_position,_begin,_end)):
+        raise ValueError('Physics split crosses a pointer')
+    if _position<_begin:
+        _symbol=f'moving_physics_retained_{_position:x}'
+        _fields={site-_position:target for site,target in _pfields.items() if _position<=site<_begin}
+        ROUTINES.append((_symbol,_psource,_pfile,_pbase+_position,_begin-_position,_fields))
+        GROUP_SLICES[_symbol]=(_poffset+_position,_pgroup)
+        DATA_POINTER_SITES[_symbol]=tuple(site-_position for site in _pdata if _position<=site<_begin)
+    _position=_end
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

@@ -6706,7 +6706,6 @@ GROUPS = {
     'palinit': (490, ('initialize_color_lookup_',)),
     'vgavtime': (403, ('set_vga_vertical_timing_',)),
     'loadtile': (385, ('loadtile_',)),
-    'viewtile': (377, ('setviewtotile_',)),
     'viewback': (309, ('setviewback_',)),
     'slopepr': (301, ('getzsofslope_',)),
     'setbrigh': (318, ('setbrightness_',)),
@@ -6944,6 +6943,9 @@ def verify_compiler_groups(exe, directory, names=None):
         if offset != size:
             raise ValueError(f'Unexpected span sizes for {name}')
         verify_group_layout((directory/(name+'.obj')).read_bytes(), size, layout)
+    for name,size,public in (('viewtile',335,'setviewtotile_'),('tvmodes',43,'tile_modes_context_')):
+        if selected(name):
+            verify_group_layout((directory/(name+'.obj')).read_bytes(),size,[(public,0)])
     # The local insertion candidates are only present to preserve Watcom's shared tail.
     for name, size, public in (('recvhigh', 10, 'receive_button_high_'),
                                ('recvhead', 37, 'receive_ready_context_'),
@@ -7028,6 +7030,12 @@ def verify_compiler_groups(exe, directory, names=None):
     if selected('vwzfld'):
         from bind_render_world_z_field import verify_context
         verify_context((directory/'vwzfld.obj').read_bytes())
+    if selected('movphys'):
+        from bind_moving_sprite_physics import verify_context
+        verify_context((directory/'movphys.obj').read_bytes())
+    if selected('movreb'):
+        from bind_moving_sprite_rebound import verify_context
+        verify_context((directory/'movreb.obj').read_bytes())
     if selected('rlfinish'):
         from bind_render_listener_finish import verify_context
         verify_context((directory/'rlfinish.obj').read_bytes())
@@ -7761,6 +7769,13 @@ OBJECT_NAMES.update({'world_pre_overlay_clip_height': 'rclip', 'world_pre_overla
 OBJECT_NAMES['sector_visibility_widen_byte']='rsector'
 
 OBJECT_NAMES.update({'listener_rank_player_count_exit': 'rlfinish', 'listener_rank_local_player_exit': 'rlfinish', 'mode_two_reaction_kind': 'act2m2', 'mode_two_target_sprite': 'act2m2', 'mode_two_attack_advance': 'act2m2', 'mode_two_random_offset': 'act2m2', 'mode_two_sector_stride': 'act2m2'})
+
+OBJECT_NAMES.update({'tile_view_retained_prefix':'viewtile',
+                     'tile_view_native_modes':'tvmodes',
+                     'tile_view_retained_suffix':'viewtile'})
+
+OBJECT_NAMES.update({'moving_sprite_tagged_event':'movphys','moving_sprite_impact_tile':'movphys',
+                     'moving_sprite_impact_flag':'movphys','moving_sprite_floor_rebound':'movreb'})
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

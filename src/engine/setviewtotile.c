@@ -32,10 +32,6 @@ extern void preserve_tile_stack_index(long depth);
 extern long current_tile_stack_index(void);
 #pragma aux current_tile_stack_index = value [eax] modify exact [];
 
-extern void save_tile_modes(void);
-#pragma aux save_tile_modes = "mov ebx,restored_stereo_mode" "mov [eax*4+saved_stereo_mode],ebx" \
-    "xor ebx,ebx" "mov restored_stereo_mode,ebx" "mov bl,chainstat" "mov [eax*4+saved_chainstat],ebx" \
-    "xor bl,bl" "mov chainstat,bl" modify exact [ebx];
 extern void redirect_tile_framebuffer(void);
 #pragma aux redirect_tile_framebuffer = "xor ebx,ebx" "mov bl,video_backend" \
     "mov [eax*4+saved_video_backend],ebx" "mov bh,2" "mov edx,[edx*4+waloff]" "mov video_backend,bh" \
@@ -102,7 +98,7 @@ void setviewtotile(short tile, long width, long height)
     saved_tile_height[current_tile_stack_index()] = view_tile_height();
 
     /* Save the old framebuffer and window before redirecting the renderer. */
-    save_tile_modes();
+    /* The linker inserts tile_view_modes.c here between retained owner spans. */
     redirect_tile_framebuffer();
     save_window_bounds();
     save_end_of_window();

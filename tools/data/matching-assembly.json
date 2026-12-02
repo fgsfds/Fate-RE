@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3394,
-  "unique_code_bytes": 136250,
-  "le_pointers": 7087,
+  "routines": 3398,
+  "unique_code_bytes": 136174,
+  "le_pointers": 7083,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -8528,18 +8528,6 @@
       "public_entry": "0x129fc",
       "binary_offset": 24,
       "le_pointers": 56
-    },
-    {
-      "symbol": "update_moving_sprite_physics",
-      "source": "src/fate/moving_sprite_physics.asm",
-      "binary": "moving_sprite_physics.bin",
-      "sha256": "e365731a3c062930b3a6490acd6ff37dc83bc2fd68e222b35fe6b4fa55637a40",
-      "bytes": 1343,
-      "raw_offset": "0x38e60",
-      "loaded_address": "0x13860",
-      "public_entry": "0x13860",
-      "binary_offset": 0,
-      "le_pointers": 80
     },
     {
       "symbol": "update_actor_profile_two_mode_one",
@@ -42512,6 +42500,66 @@
       "public_entry": "0x161f6",
       "binary_offset": 1007,
       "le_pointers": 33
+    },
+    {
+      "symbol": "moving_physics_retained_0",
+      "source": "src/fate/moving_sprite_physics.asm",
+      "binary": "moving_sprite_physics.bin",
+      "sha256": "6c603e8fbb2345b5d8b256827fbf4b3729a278f0223a1eb2aa16b5f13862d8b4",
+      "bytes": 922,
+      "raw_offset": "0x38e60",
+      "loaded_address": "0x13860",
+      "public_entry": "0x13860",
+      "binary_offset": 0,
+      "le_pointers": 52
+    },
+    {
+      "symbol": "moving_physics_retained_3b1",
+      "source": "src/fate/moving_sprite_physics.asm",
+      "binary": "moving_sprite_physics.bin",
+      "sha256": "25e09457a601762e14975d2146a9725b5b7372d64226006b4b52031697451d06",
+      "bytes": 212,
+      "raw_offset": "0x39211",
+      "loaded_address": "0x13c11",
+      "public_entry": "0x13c11",
+      "binary_offset": 945,
+      "le_pointers": 16
+    },
+    {
+      "symbol": "moving_physics_retained_493",
+      "source": "src/fate/moving_sprite_physics.asm",
+      "binary": "moving_sprite_physics.bin",
+      "sha256": "52d604390f07489229ded0e77a29d119925b84392efa28066e1ec4da4490e207",
+      "bytes": 5,
+      "raw_offset": "0x392f3",
+      "loaded_address": "0x13cf3",
+      "public_entry": "0x13cf3",
+      "binary_offset": 1171,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "moving_physics_retained_4b5",
+      "source": "src/fate/moving_sprite_physics.asm",
+      "binary": "moving_sprite_physics.bin",
+      "sha256": "eb75ca57cf7e2de872508b12b773d836a1118a0f3247b39272b1411f6cbf476d",
+      "bytes": 17,
+      "raw_offset": "0x39315",
+      "loaded_address": "0x13d15",
+      "public_entry": "0x13d15",
+      "binary_offset": 1205,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "moving_physics_retained_4d0",
+      "source": "src/fate/moving_sprite_physics.asm",
+      "binary": "moving_sprite_physics.bin",
+      "sha256": "e635b990e00bd8d91e5d8d467696543c42ffec0e01b1ce8d9a5a8f092679270b",
+      "bytes": 111,
+      "raw_offset": "0x39330",
+      "loaded_address": "0x13d30",
+      "public_entry": "0x13d30",
+      "binary_offset": 1232,
+      "le_pointers": 8
     }
   ]
 }

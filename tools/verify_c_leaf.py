@@ -32246,3 +32246,38 @@ DATA_OFFSETS.update({'_player_count': 81120, '_listener_index': 15610, '_local_p
 FUNCTION_ADDRESSES.update({'format_string_': 393715, 'measure_message_': 394113, 'draw_screen_text_': 352478, 'draw_status_banner_': 230670, 'nextpage_': 308374, 'restoreinterpolations_': 214538, 'activate_sprite_at_position_': 76284, 'cansee_': 331059, 'random_value_': 393936, 'get_z_range_': 353017, 'updatesector_': 344772, 'integer_square_root_': 313912, 'move_actor_': 104114})
 LEAVES.update({'listener_rank_player_count_exit': (337568, 6), 'listener_rank_local_player_exit': (337587, 6), 'mode_two_reaction_kind': (242750, 8), 'mode_two_target_sprite': (242838, 21), 'mode_two_attack_advance': (242970, 20), 'mode_two_random_offset': (243584, 20), 'mode_two_sector_stride': (243695, 7)})
 LEAF_CODE_SLICES.update({'listener_rank_player_count_exit': ('render_listener_finish_', 10, 16, 290), 'listener_rank_local_player_exit': ('render_listener_finish_', 29, 35, 290), 'mode_two_reaction_kind': ('profile_two_mode_two_context_', 66, 74, 1455), 'mode_two_target_sprite': ('profile_two_mode_two_context_', 149, 170, 1455), 'mode_two_attack_advance': ('profile_two_mode_two_context_', 275, 295, 1455), 'mode_two_random_offset': ('profile_two_mode_two_context_', 893, 913, 1455), 'mode_two_sector_stride': ('profile_two_mode_two_context_', 1006, 1013, 1455)})
+
+# The ordinary C mode accumulator replaces the removed inline helper.
+_tile_mode_contexts=json.loads((Path(__file__).parent/'data/tile-view-modes.json').read_text(encoding='utf-8'))
+for _public,_context in _tile_mode_contexts.items():
+    LEAF_CONTEXT_SHA256[_public]=_context['sha256']
+    LEAF_CONTEXT_RECORDS[_public]=_context['records']
+LEAVES.pop('setviewtotile_')
+LEAVES.update({'tile_view_retained_prefix':(0x828f4,58),
+               'tile_view_native_modes':(0x8292e,42),
+               'tile_view_retained_suffix':(0x82958,277)})
+LEAF_CODE_SLICES.update({'tile_view_retained_prefix':('setviewtotile_',0,58,335),
+                        'tile_view_native_modes':('tile_modes_context_',0,42,43),
+                        'tile_view_retained_suffix':('setviewtotile_',58,335,335)})
+
+from bind_moving_sprite_physics import MODEL as _physics_model, SECTIONS as _physics_sections
+for _name,_target in _physics_model['data'].items():
+    if _name in DATA_OFFSETS and DATA_OFFSETS[_name]!=_target:raise ValueError('Physics DATA alias differs')
+    DATA_OFFSETS[_name]=_target
+for _name,_target in _physics_model['functions'].items():
+    if _name in FUNCTION_ADDRESSES and FUNCTION_ADDRESSES[_name]!=_target:raise ValueError('Physics CODE alias differs')
+    FUNCTION_ADDRESSES[_name]=_target
+for _symbol,_a,_b,_at in _physics_sections:
+    LEAVES[_symbol]=(_at+0x25600,_b-_a)
+    LEAF_CODE_SLICES[_symbol]=(_physics_model['publics'][0][2],_a,_b,_physics_model['size'])
+
+from bind_moving_sprite_rebound import MODEL as _physics_model, SECTIONS as _physics_sections
+for _name,_target in _physics_model['data'].items():
+    if _name in DATA_OFFSETS and DATA_OFFSETS[_name]!=_target:raise ValueError('Physics DATA alias differs')
+    DATA_OFFSETS[_name]=_target
+for _name,_target in _physics_model['functions'].items():
+    if _name in FUNCTION_ADDRESSES and FUNCTION_ADDRESSES[_name]!=_target:raise ValueError('Physics CODE alias differs')
+    FUNCTION_ADDRESSES[_name]=_target
+for _symbol,_a,_b,_at in _physics_sections:
+    LEAVES[_symbol]=(_at+0x25600,_b-_a)
+    LEAF_CODE_SLICES[_symbol]=(_physics_model['publics'][0][2],_a,_b,_physics_model['size'])

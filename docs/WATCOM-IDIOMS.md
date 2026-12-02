@@ -900,3 +900,5 @@ so the live F+0x44/F+0x48 fields retain their original encoded displacements.
 Keep those private overwrites outside placed code and check the complete CALL,
 save/restore, argument extent and 76-byte cleanup. Those homes are unused by this phase; the owner can still use them later.
 Constructor writes stay in the private replay, outside production placements.
+
+For tile-view mode saves, a long/byte union returned in EBX keeps the full zero, byte load and byte clear in one compiler accumulator. The 42-byte helper matches the original ordered mode writes without quoted instructions. Remove the obsolete inline helper from its owner, then bind the owner's retained prefix/suffix around the independently guarded C body; exclude the private RET and verify the complete owner after placement. See `src/engine/tile_view_modes.c` and `tools/check_tile_view_modes.py`.

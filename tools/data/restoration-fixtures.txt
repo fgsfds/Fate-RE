@@ -418,3 +418,9 @@ check_render_listener_rank {exe} {build}/rlisten.obj | rlisten
 check_render_sector_visibility {exe} {build}/rsector.obj | rsector
 
 check_render_listener_finish {exe} {build}/rlfinish.obj | rlfinish
+
+check_actor_profile_two_mode_two {exe} {build}/act2m2.obj | act2m2
+
+check_tile_view_modes {exe} {build} | viewtile tvmodes
+
+check_moving_sprite_physics {exe} {build} | movphys movreb
