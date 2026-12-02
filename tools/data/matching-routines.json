@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 8040,
-  "unique_code_bytes": 276473,
-  "le_pointers": 15310,
+  "routines": 8041,
+  "unique_code_bytes": 276602,
+  "le_pointers": 15319,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -14238,6 +14238,16 @@
       "loaded_address": "0x2cef6",
       "bytes": 8,
       "le_pointers": 1
+    },
+    {
+      "symbol": "render_gameplay_finish_body",
+      "object": "rfinish.obj",
+      "object_sha256": "89ca0b087ffa17661d382f70a82655851aca5a15e6ced1c0eeee7fd147a3f633",
+      "sha256": "242d2b95e13d598b4f88b2f1967f359c66cf7db19cfda6993ff5e12d42365431",
+      "raw_offset": "0x52733",
+      "loaded_address": "0x2d133",
+      "bytes": 129,
+      "le_pointers": 9
     },
     {
       "symbol": "snapshot_input_",

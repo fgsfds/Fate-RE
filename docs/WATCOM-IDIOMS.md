@@ -873,3 +873,6 @@ Watcom 10.5 can ignore a subregister parameter such as a short with parm[dx], lo
 
 
 A compiler-merged call can have two original placements when the actual C source makes both calls. Keep generic source reuse non-transfer-only; the pose wrapper permits only its exact five-byte E8 alias, typed zero-addend OMF relocation, fixed callee and sole unselected private predecessor. Verify each relocated return address and actual callee cleanup, and reject fixups overlapping private branch bytes. See tools/bind_player_pose_sections.py and tools/check_player_pose.py.
+
+
+A phase helper may truthfully preserve registers that the owner restores in its epilogue. Declaring the renderer finish helper to modify only EAX/EDX lets Watcom save EBX/ECX and retain its final E8 call followed by ordinary cleanup, without fake post-call work or false callee clobbers. Exclude those private saves and returns from placement; compare the helper output against the actual owner epilogue, not the raw pre-epilogue body state. See src/fate/render_gameplay_finish.c and tools/check_render_gameplay_finish.py.
