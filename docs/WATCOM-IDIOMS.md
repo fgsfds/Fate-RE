@@ -853,3 +853,9 @@ When placing slices from a caller-cleaned C frame, prove which real field each p
 
 
 A raw OMF DATA addend such as 0xfffffffe can represent -2. Preserve that exact raw field in complete-context verification, interpret it as a signed 32-bit displacement when binding, and range-check the resulting target. Do not blindly wrap an underflow into an arbitrary pointer. In the turn-history loop, index1..17 and a -2 displacement reach exactly samples0..16 of the genuine 17-word array.
+
+### Defined phase frames with inherited state
+
+Trace stack references with their live push and callee-cleanup bias before naming a home. A separate phase context can receive the original frame suffix by value as explicit input for an inherited scratch word. Align real fields and address-taken locals, and keep the shadow prologue, saved registers, return address and caller cleanup outside credited spans.
+
+The activation context receives a 12-byte suffix and has an eight-byte Y/X local. Its inherited event aligns with owner ESP+0x14. The fixture supplies arbitrary full-dword patterns, checks the dispatcher's preserved ECX separately from the volatile frame reread, and verifies a complete private ESI/stack-argument call and return. See src/fate/player_activation_motion.c and tools/check_player_activation.py.

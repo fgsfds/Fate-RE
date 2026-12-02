@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 7781,
-  "unique_code_bytes": 274337,
-  "le_pointers": 15157,
+  "routines": 7813,
+  "unique_code_bytes": 274795,
+  "le_pointers": 15186,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -11648,6 +11648,326 @@
       "loaded_address": "0x2c05a",
       "bytes": 5,
       "le_pointers": 0
+    },
+    {
+      "symbol": "activation_latch_gate",
+      "object": "pactiv.obj",
+      "object_sha256": "78ddf28099b3d1538050fde15b6509e0f6f26fb0351a61bcc2bd9f93dae05a9b",
+      "sha256": "bbd6b70b0a1a1373a0b71397486da284e9dd75bff93932f41453942a69aacc8d",
+      "raw_offset": "0x51661",
+      "loaded_address": "0x2c061",
+      "bytes": 19,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "activation_sector",
+      "object": "pactiv.obj",
+      "object_sha256": "78ddf28099b3d1538050fde15b6509e0f6f26fb0351a61bcc2bd9f93dae05a9b",
+      "sha256": "4f1a103a94332bf41948041ab07cac070d7522f0db7f632097356a6b1cdaf36a",
+      "raw_offset": "0x5167a",
+      "loaded_address": "0x2c07a",
+      "bytes": 44,
+      "le_pointers": 2
+    },
+    {
+      "symbol": "activation_wall_index",
+      "object": "pactiv.obj",
+      "object_sha256": "78ddf28099b3d1538050fde15b6509e0f6f26fb0351a61bcc2bd9f93dae05a9b",
+      "sha256": "c81033de8f07a086d3c2e6e81d838464d3a35e9588d7a09076a19ba4b9da074b",
+      "raw_offset": "0x516a6",
+      "loaded_address": "0x2c0a6",
+      "bytes": 9,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "activation_wall_tag",
+      "object": "pactiv.obj",
+      "object_sha256": "78ddf28099b3d1538050fde15b6509e0f6f26fb0351a61bcc2bd9f93dae05a9b",
+      "sha256": "6aa8cc16fea5c3f7d68bb4713acbe0bd5b813ebd6cd075630479d2036098f5e0",
+      "raw_offset": "0x516b5",
+      "loaded_address": "0x2c0b5",
+      "bytes": 14,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "activation_wall_event",
+      "object": "pactiv.obj",
+      "object_sha256": "78ddf28099b3d1538050fde15b6509e0f6f26fb0351a61bcc2bd9f93dae05a9b",
+      "sha256": "98765d6ae03eda7ccbd4c64f82b84d1ae33a1a0dcc6d7c907f2003f3d1974bd4",
+      "raw_offset": "0x516c9",
+      "loaded_address": "0x2c0c9",
+      "bytes": 7,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "activation_wall_frame_input",
+      "object": "pactiv.obj",
+      "object_sha256": "78ddf28099b3d1538050fde15b6509e0f6f26fb0351a61bcc2bd9f93dae05a9b",
+      "sha256": "bd2a0a728fa0628eb7ea6b1c87537d711ac61f41dd9a5972b838e1c25212bf11",
+      "raw_offset": "0x516d0",
+      "loaded_address": "0x2c0d0",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "activation_wall_dispatch",
+      "object": "pactiv.obj",
+      "object_sha256": "78ddf28099b3d1538050fde15b6509e0f6f26fb0351a61bcc2bd9f93dae05a9b",
+      "sha256": "8add2340fc0601943c8c53073e7ae46dee86044961274b8006ead68d007dc00c",
+      "raw_offset": "0x516d4",
+      "loaded_address": "0x2c0d4",
+      "bytes": 11,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "activation_wall_first_reload",
+      "object": "pactiv.obj",
+      "object_sha256": "78ddf28099b3d1538050fde15b6509e0f6f26fb0351a61bcc2bd9f93dae05a9b",
+      "sha256": "f0b3effb3d3a9d3b276e6cb038cf8d7dedbe2db6658d6c4304551241540bd40e",
+      "raw_offset": "0x516e1",
+      "loaded_address": "0x2c0e1",
+      "bytes": 10,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "activation_wall_frame_compare",
+      "object": "pactiv.obj",
+      "object_sha256": "78ddf28099b3d1538050fde15b6509e0f6f26fb0351a61bcc2bd9f93dae05a9b",
+      "sha256": "2ac1f873d8efa4deb282ae3b91422716c4a61306d9499d696e9fa4ca9ff2cc82",
+      "raw_offset": "0x516f4",
+      "loaded_address": "0x2c0f4",
+      "bytes": 8,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "activation_wall_second_reload",
+      "object": "pactiv.obj",
+      "object_sha256": "78ddf28099b3d1538050fde15b6509e0f6f26fb0351a61bcc2bd9f93dae05a9b",
+      "sha256": "f0b3effb3d3a9d3b276e6cb038cf8d7dedbe2db6658d6c4304551241540bd40e",
+      "raw_offset": "0x516fe",
+      "loaded_address": "0x2c0fe",
+      "bytes": 10,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "activation_midpoint_wall_index",
+      "object": "pactiv.obj",
+      "object_sha256": "78ddf28099b3d1538050fde15b6509e0f6f26fb0351a61bcc2bd9f93dae05a9b",
+      "sha256": "1c461c6ac239fba926ccd094981fb473562b4326c792ee0fa2c572a084943535",
+      "raw_offset": "0x51711",
+      "loaded_address": "0x2c111",
+      "bytes": 10,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "activation_midpoint_sound_type",
+      "object": "pactiv.obj",
+      "object_sha256": "78ddf28099b3d1538050fde15b6509e0f6f26fb0351a61bcc2bd9f93dae05a9b",
+      "sha256": "91046df2aa008410555df240b14243aa348b37cd16582c9d8a80ca305afccab2",
+      "raw_offset": "0x5171b",
+      "loaded_address": "0x2c11b",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "activation_midpoint_point2_and_start",
+      "object": "pactiv.obj",
+      "object_sha256": "78ddf28099b3d1538050fde15b6509e0f6f26fb0351a61bcc2bd9f93dae05a9b",
+      "sha256": "afc9436d4f484201531be21c7b0f7ae75f92b5d5fe21728a2674b9f38d5ad4e8",
+      "raw_offset": "0x5171d",
+      "loaded_address": "0x2c11d",
+      "bytes": 22,
+      "le_pointers": 3
+    },
+    {
+      "symbol": "activation_midpoint_end_y",
+      "object": "pactiv.obj",
+      "object_sha256": "78ddf28099b3d1538050fde15b6509e0f6f26fb0351a61bcc2bd9f93dae05a9b",
+      "sha256": "ff177c15f1060d4e4abf7766ce811fe20f00d4abc429662df98e0004edc05def",
+      "raw_offset": "0x51739",
+      "loaded_address": "0x2c139",
+      "bytes": 6,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "activation_midpoint_y_pointer",
+      "object": "pactiv.obj",
+      "object_sha256": "78ddf28099b3d1538050fde15b6509e0f6f26fb0351a61bcc2bd9f93dae05a9b",
+      "sha256": "08b7d312fe03d1bf6255d43759d6ee944a6ea79bbff71da6c8f466cc230d97fd",
+      "raw_offset": "0x5173f",
+      "loaded_address": "0x2c13f",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "activation_midpoint_sum_half",
+      "object": "pactiv.obj",
+      "object_sha256": "78ddf28099b3d1538050fde15b6509e0f6f26fb0351a61bcc2bd9f93dae05a9b",
+      "sha256": "df087d78f73c0885806e295c3137f00a884c447bd2fd7a2234287c0dadab4e11",
+      "raw_offset": "0x51745",
+      "loaded_address": "0x2c145",
+      "bytes": 6,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "activation_midpoint_push_y",
+      "object": "pactiv.obj",
+      "object_sha256": "78ddf28099b3d1538050fde15b6509e0f6f26fb0351a61bcc2bd9f93dae05a9b",
+      "sha256": "5c62e091b8c0565f1bafad0dad5934276143ae2ccef7a5381e8ada5b1a8d26d2",
+      "raw_offset": "0x5174b",
+      "loaded_address": "0x2c14b",
+      "bytes": 1,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "activation_midpoint_rng",
+      "object": "pactiv.obj",
+      "object_sha256": "78ddf28099b3d1538050fde15b6509e0f6f26fb0351a61bcc2bd9f93dae05a9b",
+      "sha256": "5e682ee28c8adb296cda8aa7540e81e1a1e9b364c03434a4699c06a51af6400f",
+      "raw_offset": "0x51754",
+      "loaded_address": "0x2c154",
+      "bytes": 10,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "activation_midpoint_volume",
+      "object": "pactiv.obj",
+      "object_sha256": "78ddf28099b3d1538050fde15b6509e0f6f26fb0351a61bcc2bd9f93dae05a9b",
+      "sha256": "cd15bb5ae08a1d57c029b03c32f1019e76e957e87cadb25833b27fb99c82f53b",
+      "raw_offset": "0x5175e",
+      "loaded_address": "0x2c15e",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "activation_midpoint_pitch",
+      "object": "pactiv.obj",
+      "object_sha256": "78ddf28099b3d1538050fde15b6509e0f6f26fb0351a61bcc2bd9f93dae05a9b",
+      "sha256": "4184e1cbe000f86b23b6534c139f877b989acb8865ea1e7f92bda22bbde6f44a",
+      "raw_offset": "0x51763",
+      "loaded_address": "0x2c163",
+      "bytes": 6,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "activation_midpoint_x_pointer",
+      "object": "pactiv.obj",
+      "object_sha256": "78ddf28099b3d1538050fde15b6509e0f6f26fb0351a61bcc2bd9f93dae05a9b",
+      "sha256": "f71180119f9cd9bffcfcbf013a179dafd515dde86b8bd8958d8ba6be6ba4ac6a",
+      "raw_offset": "0x51769",
+      "loaded_address": "0x2c169",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "activation_midpoint_sound_call",
+      "object": "pactiv.obj",
+      "object_sha256": "78ddf28099b3d1538050fde15b6509e0f6f26fb0351a61bcc2bd9f93dae05a9b",
+      "sha256": "89c023a5b3468164b69797bbde171c6e9a7bbe4a97ed91318bb6480bb7a7363b",
+      "raw_offset": "0x5176d",
+      "loaded_address": "0x2c16d",
+      "bytes": 10,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "activation_sprite_index",
+      "object": "pactiv.obj",
+      "object_sha256": "78ddf28099b3d1538050fde15b6509e0f6f26fb0351a61bcc2bd9f93dae05a9b",
+      "sha256": "0b85cb6ee5740e356aeb018b3c11474b799c598578d5a0a9a59d1cf9e7ebd0dc",
+      "raw_offset": "0x51777",
+      "loaded_address": "0x2c177",
+      "bytes": 10,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "activation_sprite_tag",
+      "object": "pactiv.obj",
+      "object_sha256": "78ddf28099b3d1538050fde15b6509e0f6f26fb0351a61bcc2bd9f93dae05a9b",
+      "sha256": "1ab6ca2bf3619862354cb3141202d8c2611343cacc77c350fc83485587d1816e",
+      "raw_offset": "0x51787",
+      "loaded_address": "0x2c187",
+      "bytes": 21,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "activation_sprite_event_arg",
+      "object": "pactiv.obj",
+      "object_sha256": "78ddf28099b3d1538050fde15b6509e0f6f26fb0351a61bcc2bd9f93dae05a9b",
+      "sha256": "24b596e400a7e976d2c02717a7a6a3b3338de0497f772bf4e3fe9f3417afc33e",
+      "raw_offset": "0x517a2",
+      "loaded_address": "0x2c1a2",
+      "bytes": 10,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "activation_sprite_dispatch_and_tile",
+      "object": "pactiv.obj",
+      "object_sha256": "78ddf28099b3d1538050fde15b6509e0f6f26fb0351a61bcc2bd9f93dae05a9b",
+      "sha256": "94432064a437a27303a86b975563a5dff31c8875ffd7e525236d44ea0f370826",
+      "raw_offset": "0x517ac",
+      "loaded_address": "0x2c1ac",
+      "bytes": 22,
+      "le_pointers": 2
+    },
+    {
+      "symbol": "activation_sprite_store_event",
+      "object": "pactiv.obj",
+      "object_sha256": "78ddf28099b3d1538050fde15b6509e0f6f26fb0351a61bcc2bd9f93dae05a9b",
+      "sha256": "904bde8ae450e8009ae61e8f453413717a86b29c5e7f8c4e5b12107e919d3556",
+      "raw_offset": "0x517c2",
+      "loaded_address": "0x2c1c2",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "activation_sprite_first_toggle",
+      "object": "pactiv.obj",
+      "object_sha256": "78ddf28099b3d1538050fde15b6509e0f6f26fb0351a61bcc2bd9f93dae05a9b",
+      "sha256": "039468b20ecd8f95ca9a01c2a37ea11878407460d2cbf91802d672c7aa198671",
+      "raw_offset": "0x517c6",
+      "loaded_address": "0x2c1c6",
+      "bytes": 17,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "activation_sprite_frame_compare_567",
+      "object": "pactiv.obj",
+      "object_sha256": "78ddf28099b3d1538050fde15b6509e0f6f26fb0351a61bcc2bd9f93dae05a9b",
+      "sha256": "2ac1f873d8efa4deb282ae3b91422716c4a61306d9499d696e9fa4ca9ff2cc82",
+      "raw_offset": "0x517d7",
+      "loaded_address": "0x2c1d7",
+      "bytes": 8,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "activation_sprite_second_reload",
+      "object": "pactiv.obj",
+      "object_sha256": "78ddf28099b3d1538050fde15b6509e0f6f26fb0351a61bcc2bd9f93dae05a9b",
+      "sha256": "19f6cd90407c5d08cfea22cb3de1418fe3304d78e96c57011a8d068010358ad4",
+      "raw_offset": "0x517e1",
+      "loaded_address": "0x2c1e1",
+      "bytes": 10,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "activation_sprite_frame_compare_3aa",
+      "object": "pactiv.obj",
+      "object_sha256": "78ddf28099b3d1538050fde15b6509e0f6f26fb0351a61bcc2bd9f93dae05a9b",
+      "sha256": "1899eab997571aa00e9af3b2f3f0261a65f912e3180efc0f401ee31ff705cb64",
+      "raw_offset": "0x517f4",
+      "loaded_address": "0x2c1f4",
+      "bytes": 8,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "activation_sprite_sound_and_clear",
+      "object": "pactiv.obj",
+      "object_sha256": "78ddf28099b3d1538050fde15b6509e0f6f26fb0351a61bcc2bd9f93dae05a9b",
+      "sha256": "0fb48e7112a4ced73b7212cd166b12a226e6c9ea24c187e31fd7ab94af4c5b69",
+      "raw_offset": "0x517fc",
+      "loaded_address": "0x2c1fc",
+      "bytes": 126,
+      "le_pointers": 8
     },
     {
       "symbol": "snapshot_input_",
