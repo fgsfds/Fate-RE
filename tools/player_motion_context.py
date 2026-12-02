@@ -4,6 +4,7 @@ from struct import pack_into
 from capstone import (Cs,CS_ARCH_X86,CS_MODE_32,CS_GRP_JUMP,CS_GRP_CALL,CS_GRP_RET,
                       CS_GRP_INT,CS_GRP_IRET,CS_GRP_BRANCH_RELATIVE,CS_OP_IMM)
 from verify_c_leaf import parsed_leaf_object
+import context_switch_tables as switch_tables
 
 PHASE_BOUNDS=(0x2b49f,0x2b659)
 
@@ -23,30 +24,41 @@ def verify_context(blob,MODEL,SECTIONS,*,owner_bounds=PHASE_BOUNDS,terminal_jump
     raw=bytes(segments[1]['data'])
     if len(raw)!=SIZE or sha256(raw).hexdigest()!=MODEL['sha256']:
         raise ValueError('Player motion complete CODE context differs')
-    observed=[];fields=set()
+    prefix,tables,internal=switch_tables.configuration(MODEL,raw,publics,OWNER_BOUNDS)
+    observed=[];all_fields=[];observed_code=[];fields=set()
     for f in fixups:
         if (f.segment!=1 or f.width!=4 or f.location!=9
-                or f.frame!=(1,2) or f.target[0]!=2 or not 0<f.target[1]<len(names)
+                or f.frame!=(1,2)
+                or not (f.target[0]==2 and 0<f.target[1]<len(names)
+                        or prefix and f.target==(0,1) and not f.relative)
                 or f.displacement or not 0<=f.offset<=SIZE-4
                 or fields.intersection(range(f.offset,f.offset+4))):
             raise ValueError('Unsupported late DATA fixup form')
-        name=names[f.target[1]]
         addend=int.from_bytes(raw[f.offset:f.offset+4],'little')
+        if f.target==(0,1):
+            observed_code.append([f.offset,addend])
+            all_fields.append([f.offset,None,False,addend])
+            fields.update(range(f.offset,f.offset+4))
+            continue
+        name=names[f.target[1]]
         if f.relative:
             if name not in FUNCTIONS or not f.offset or raw[f.offset-1]!=0xe8 or addend:
                 raise ValueError('Player motion relative CODE fixup differs')
         elif name not in DATA:raise ValueError('Player motion fixup is not DATA')
         fields.update(range(f.offset,f.offset+4))
         observed.append([f.offset,name,f.relative,addend])
+        all_fields.append(observed[-1])
     if observed!=MODEL['fixups']:raise ValueError('Player motion complete fixup inventory differs')
+    if observed_code!=MODEL.get('code_fixups',[]):raise ValueError('Context complete CODE fixup inventory differs')
     machine=Cs(CS_ARCH_X86,CS_MODE_32);machine.detail=True
-    instructions=list(machine.disasm(raw,0));decoded={i.address:i for i in instructions}
+    instructions=list(machine.disasm(raw[prefix:],prefix));decoded={i.address:i for i in instructions}
     boundaries=set(decoded)|{SIZE}
-    if sum(i.size for i in instructions)!=SIZE:raise ValueError('Player motion incomplete instruction stream')
+    if sum(i.size for i in instructions)!=SIZE-prefix:raise ValueError('Player motion incomplete instruction stream')
     starts=[at for segment,at,name in publics]
     if starts!=sorted(set(starts)) or any(segment!=1 for segment,_,_ in publics):
         raise ValueError('Player motion public ownership differs')
     functions=list(zip(starts,starts[1:]+[SIZE]))
+    indirect=switch_tables.dispatches(raw,decoded,prefix,tables,internal) if prefix else {}
     # A wrapper may authorize an exact decoded terminal tail jump. This does
     # not authorize selecting its jump/normalizer, or change ordinary RET rules.
     exits={}
@@ -133,11 +145,23 @@ def verify_context(blob,MODEL,SECTIONS,*,owner_bounds=PHASE_BOUNDS,terminal_jump
     if (set(anchors)&set(mapped) or set(anchors.values())&destinations
             or any(k not in decoded or v not in owner_boundaries-{OWNER_BOUNDS[1]} for k,v in anchors.items())):
         raise ValueError('Player motion retained continuation ownership differs')
-    branches=[];used=set()
+    branches=[];used=set();selected_switches=set()
     for i in chosen:
         if not i.group(CS_GRP_JUMP):continue
         if len(i.operands)!=1 or i.operands[0].type!=CS_OP_IMM:
-            raise ValueError('Player motion requires a direct branch')
+            if i.address not in indirect:raise ValueError('Player motion requires a direct branch')
+            table=indirect[i.address];size,_=tables[table]
+            for site in range(table,table+size,4):
+                target=internal[site]
+                if not any(lo<=i.address<hi and lo<=target<returns.get((lo,hi),hi-1)
+                           for lo,hi in functions):
+                    raise ValueError('Context switch target leaves its function')
+                expected=mapped.get(target,anchors.get(target))
+                if expected is None or MODEL['code_targets'].get(str(target))!=expected:
+                    raise ValueError('Context switch target ownership differs')
+                if target in anchors:used.add(target)
+            selected_switches.add(i.address)
+            continue
         target=i.operands[0].imm
         if not any(lo<=i.address<hi and lo<=target<returns.get((lo,hi),hi-1) for lo,hi in functions):
             raise ValueError('Player motion branch leaves its C function')
@@ -146,9 +170,10 @@ def verify_context(blob,MODEL,SECTIONS,*,owner_bounds=PHASE_BOUNDS,terminal_jump
             raise ValueError('Player motion branch continuation differs')
         if target in anchors:used.add(target)
         branches.append([i.address,target,expected])
+    if selected_switches!=set(indirect):raise ValueError('Context switch dispatch inventory differs')
     if sorted(branches)!=sorted(MODEL['branches']) or used!=set(anchors):
         raise ValueError('Player motion selected branch inventory differs')
-    return raw,tuple(tuple(row) for row in observed)
+    return raw,tuple(tuple(row) for row in all_fields)
 
 
 def bind_section(blob,symbol,address=None,code_bindings=None,*,model,sections,verify):
@@ -165,7 +190,12 @@ def bind_section(blob,symbol,address=None,code_bindings=None,*,model,sections,ve
         if any(site<boundary<site+4 for boundary in (begin,end)):
             raise ValueError('Player motion fixup crosses section boundary')
         if not begin<=site<end:continue
-        if relative:
+        if name is None:
+            if code_bindings is None:raise ValueError('Context switch requires explicit CODE output')
+            value=MODEL['code_targets'][str(addend)]-0x10000
+            if not 0<=value<=0xffffffff:raise ValueError('Context CODE target overflow')
+            refs[site-begin]=value;code_bindings[site-begin]=value
+        elif relative:
             displacement=FUNCTIONS[name]+addend-(address+site-begin+4)
             if not -0x80000000<=displacement<=0x7fffffff:
                 raise ValueError('Player motion relative call overflow')

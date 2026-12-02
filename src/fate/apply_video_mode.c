@@ -47,7 +47,8 @@ void apply_video_mode(void)
     unsigned int choosing_resolution = 0;
     int pending = 1;
     unsigned int key;
-    long mode, width, height;
+    unsigned long mode;
+    long width, height;
     short resolution;
 
     saved_mode = (short)apply_video_text_mode;
@@ -101,13 +102,18 @@ void apply_video_mode(void)
                     if (apply_video_selected_resolution >= apply_video_resolution_count)
                         apply_video_selected_resolution = (short)(apply_video_resolution_count - 1);
                     mode = apply_video_text_mode;
-                    if (mode == 0)
+                    switch (mode) {
+                    case 0:
                         goto chain_dimensions;
-                    if (mode == 1)
+                    case 1:
                         goto vesa_dimensions;
-                    if ((unsigned long)mode <= 5) {
+                    case 2:
+                    case 3:
+                    case 4:
+                    case 5:
                         apply_video_text_width = 320;
                         apply_video_text_height = 200;
+                        break;
                     }
                 }
                 break;
@@ -121,12 +127,17 @@ void apply_video_mode(void)
                     if (apply_video_selected_resolution < 0)
                         apply_video_selected_resolution = 0;
                     mode = apply_video_text_mode;
-                    if (mode == 0)
+                    switch (mode) {
+                    case 0:
                         goto chain_dimensions;
-                    if (mode == 1)
+                    case 1:
                         goto vesa_dimensions;
-                    if ((unsigned long)mode <= 5)
+                    case 2:
+                    case 3:
+                    case 4:
+                    case 5:
                         goto restore_default_dimensions;
+                    }
                 }
                 break;
             }
@@ -137,12 +148,17 @@ void apply_video_mode(void)
         case 13:
             mode = apply_video_text_mode;
             pending = 0;
-            if (mode == 0)
+            switch (mode) {
+            case 0:
                 goto chain_dimensions;
-            if (mode == 1)
+            case 1:
                 goto vesa_dimensions;
-            if ((unsigned long)mode <= 5)
+            case 2:
+            case 3:
+            case 4:
+            case 5:
                 goto restore_default_dimensions;
+            }
             break;
         case 27:
             apply_video_text_mode = saved_mode;

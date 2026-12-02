@@ -32355,4 +32355,5 @@ for _name,_target in _apply_video_model['functions'].items():
     FUNCTION_ADDRESSES[_name]=_target
 for _symbol,_a,_b,_at in _apply_video_model['sections']:
     LEAVES[_symbol]=(_at+0x25600,_b-_a)
-    LEAF_CODE_SLICES[_symbol]=(_apply_video_model['publics'][0][2],_a,_b,_apply_video_model['size'])
+    _prefix=_apply_video_model['publics'][0][1]
+    LEAF_CODE_SLICES[_symbol]=(_apply_video_model['publics'][0][2],_a-_prefix,_b-_prefix,_apply_video_model['size']-_prefix)

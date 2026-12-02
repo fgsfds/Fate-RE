@@ -105,13 +105,22 @@ def switch_layout(blob, verified_sizes, expected_offsets=None):
             raise ValueError('Switch dispatch targets differ from verified table inventory')
         verified_sizes = tuple(verified_sizes[(seg, off)] for seg, _, off in dispatches)
 
+    extents={(segment,offset):size for (segment,_,offset),size in zip(dispatches,verified_sizes)}
+    if len(extents)!=len(dispatches):raise ValueError('Duplicate switch table dispatch')
     tables = []
     for (segment, field, offset), size in zip(dispatches, verified_sizes):
-        if not size or size % 4 or offset % 4 or offset + size > len(segments[segment]['data']):
+        if size<=0 or size % 4 or offset % 4 or offset + size > len(segments[segment]['data']):
             raise ValueError('Invalid switch table extent')
         following_public = min((off for seg, off, _ in publics if seg == segment and off >= offset),
                                default=None)
-        if following_public != offset + size:
+        end=offset+size
+        # A compiler may place several contiguous tables before one public.
+        # Every intervening byte must belong to another verified table.
+        while end!=following_public and (segment,end) in extents:
+            next_size=extents[(segment,end)]
+            if next_size<=0 or next_size%4:raise ValueError('Invalid switch table extent')
+            end+=next_size
+        if following_public != end:
             raise ValueError('Switch table does not end at its following public')
         table_fixes = [fix for fix in fixes if fix.segment == segment
                        and fix.offset < offset + size and fix.offset + fix.width > offset]

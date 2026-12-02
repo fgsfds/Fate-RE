@@ -337,6 +337,8 @@ the broad suite for tooling or configuration changes.
 - Existing verifiers: independent expected ABI, placement, branch, and relocation
   evidence. Do not generate expected bytes from candidate objects.
 
+Multi-table compiler contexts use explicit opt-in metadata in `player_motion_context.py` and `context_switch_tables.py`; see `bind_apply_video.py`. Freeze the full CODE group and every fixup, decode only after the checked table prefix, and keep CODE bindings separate from DATA. Each table requires a typed CS/EAX dispatch, an adjacent unsigned bounds check and owned case targets; branches cannot bypass that check. Private replay must install the private table payload rather than reuse original targets. Report table ranges through `verified_context_tables`, and make `LEAF_CODE_SLICES` relative to the actual public offset, not the start of the CODE group. Unplaced table bytes remain data in attribution.
+
 When integrating a restoration, update the relevant build unit and verifier
 evidence, register any fixture, and remove its assembly registration. When
 registrations, inventories, or coverage change, compile and run

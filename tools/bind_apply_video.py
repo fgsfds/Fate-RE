@@ -15,4 +15,20 @@ def verify_context(blob):
 def bind_section(blob,symbol,address=None,code_bindings=None):
     return guard.bind_section(blob,symbol,address,code_bindings,model=MODEL,sections=SECTIONS,verify=verify_context)
 def verified_context_tables(blob,rows):
-    return guard.verified_context_tables(blob,rows,sections=SECTIONS,bind=bind_section)
+    guard.verified_context_tables(blob,rows,sections=SECTIONS,bind=bind_section)
+    return tuple((1,offset,size) for offset,size,_ in MODEL['tables'])
+
+
+def bind_private(blob):
+    """Bind the complete private body and its excluded tables for Unicorn only."""
+    raw,fields=verify_context(blob)
+    prefix=MODEL['table_prefix'];base=OWNER_BOUNDS[0]-prefix
+    result=bytearray(raw)
+    for site,name,relative,addend in fields:
+        if name is None:value=base+addend
+        elif relative:value=FUNCTIONS[name]+addend-(base+site+4)
+        else:
+            signed=addend if addend<0x80000000 else addend-0x100000000
+            value=DATA[name]+0x80000+signed
+        result[site:site+4]=(value&0xffffffff).to_bytes(4,'little')
+    return bytes(result[prefix:]),bytes(result[:prefix])
