@@ -32204,3 +32204,6 @@ LEAF_CODE_SLICES.update({'close_hit_active': ('render_gameplay_close_hit_', 0, 8
 
 LEAVES.update({'render_gameplay_finish_body': (0x52733,129)})
 LEAF_CODE_SLICES.update({'render_gameplay_finish_body': ('render_gameplay_finish_',2,131,134)})
+
+LEAVES.update({'render_ripple_request': (337150, 45), 'render_listener_format': (337648, 41), 'render_listener_length_scale': (337689, 3), 'render_listener_screen_half': (337692, 2), 'render_listener_draw': (337694, 21)})
+LEAF_CODE_SLICES.update({'render_ripple_request': ('render_gameplay_middle_', 1, 46, 584), 'render_listener_format': ('render_gameplay_middle_', 515, 556, 584), 'render_listener_length_scale': ('render_gameplay_middle_', 558, 561, 584), 'render_listener_screen_half': ('render_gameplay_middle_', 556, 558, 584), 'render_listener_draw': ('render_gameplay_middle_', 561, 582, 584)})

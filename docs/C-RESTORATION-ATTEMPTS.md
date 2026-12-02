@@ -993,3 +993,8 @@ The remaining 14-byte tail includes an eight-byte ADD/SBB/CMP/ADC sign producer 
 ### Split-screen argument scheduling
 
 With `/4r /s /or /bt=dos`, the whole view context saves ESI/EDI and an angle scratch, shifting its inherited frame by 12 bytes. Direct drawrooms arguments remove that frame but load local Z before Y/X and remote horizon before angle; reordering volatile accesses during placement is not accepted. Binding its short angle to `[cx]` also adds a third stack argument and breaks the real RET-8 contract; retain `[ecx]`. Recover the surrounding renderer's actual local lifetimes before another whole-phase probe. Evidence: `work/render-gameplay-view-direct-next/` and `work/render-gameplay-view-angle-next/`.
+
+
+### Renderer middle frame and map scaling
+
+The 565-byte middle phase emits a 584-byte context with Watcom 10.5 `/4r /s /or /bt=dos`. At owner 0x2cf2b, the original `MOVSX EAX,word [ESP]` becomes `MOVSX ECX,word [ESP+8]`: the private return/EBP save shift the frame, and the player lifetime uses a different register. The signed scale surrogate also emits three divisions instead of the original wide multiply/divide. Recover the actual owner frame and player/zoom lifetimes before another whole-phase trial; do not compensate with padding or false callee clobbers. Evidence: `work/render-gameplay-middle-next/REPORT.md` and `attempt-1/bound-virtual.disasm`.

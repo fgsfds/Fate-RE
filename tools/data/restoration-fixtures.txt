@@ -400,3 +400,4 @@ check_viewport_case_values {exe} {build}/vpcase.obj | vpcase
 check_render_gameplay_close_hit {exe} {build}/closehit.obj | closehit
 
 check_render_gameplay_finish {exe} {build}/rfinish.obj | rfinish
+check_render_gameplay_middle {exe} {build}/rmid.obj | rmid

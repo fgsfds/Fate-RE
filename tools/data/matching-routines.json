@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 8041,
-  "unique_code_bytes": 276602,
-  "le_pointers": 15319,
+  "routines": 8046,
+  "unique_code_bytes": 276714,
+  "le_pointers": 15328,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -14238,6 +14238,56 @@
       "loaded_address": "0x2cef6",
       "bytes": 8,
       "le_pointers": 1
+    },
+    {
+      "symbol": "render_ripple_request",
+      "object": "rmid.obj",
+      "object_sha256": "73485f55d69a890fdf0e7aae38ec2f03c78d9ec1a371bd9f07c2772cd587537e",
+      "sha256": "703816aaead1fd1ee0be27c2897964cf53674cadb467f9eb9cb097e98de63308",
+      "raw_offset": "0x524fe",
+      "loaded_address": "0x2cefe",
+      "bytes": 45,
+      "le_pointers": 4
+    },
+    {
+      "symbol": "render_listener_format",
+      "object": "rmid.obj",
+      "object_sha256": "73485f55d69a890fdf0e7aae38ec2f03c78d9ec1a371bd9f07c2772cd587537e",
+      "sha256": "1f3beecf783beed015b6a3bda1045e09f85e3b4bef3d93f7e65a139284bd5755",
+      "raw_offset": "0x526f0",
+      "loaded_address": "0x2d0f0",
+      "bytes": 41,
+      "le_pointers": 5
+    },
+    {
+      "symbol": "render_listener_length_scale",
+      "object": "rmid.obj",
+      "object_sha256": "73485f55d69a890fdf0e7aae38ec2f03c78d9ec1a371bd9f07c2772cd587537e",
+      "sha256": "ac6c65ab92af93388dd8a24563b00da5953af3201bf49f90b0815cbe43ee88a2",
+      "raw_offset": "0x52719",
+      "loaded_address": "0x2d119",
+      "bytes": 3,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "render_listener_screen_half",
+      "object": "rmid.obj",
+      "object_sha256": "73485f55d69a890fdf0e7aae38ec2f03c78d9ec1a371bd9f07c2772cd587537e",
+      "sha256": "744f797e6edfd37b67b08cfeb8d05f2f76d5f1ea557a20ee30b66771ed2e13b2",
+      "raw_offset": "0x5271c",
+      "loaded_address": "0x2d11c",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "render_listener_draw",
+      "object": "rmid.obj",
+      "object_sha256": "73485f55d69a890fdf0e7aae38ec2f03c78d9ec1a371bd9f07c2772cd587537e",
+      "sha256": "cf46338c6a47e89528c94b293183c24688d40632f2698386789de59511e5b171",
+      "raw_offset": "0x5271e",
+      "loaded_address": "0x2d11e",
+      "bytes": 21,
+      "le_pointers": 0
     },
     {
       "symbol": "render_gameplay_finish_body",

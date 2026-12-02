@@ -875,3 +875,4 @@ fate/viewport_case_values vpcase
 fate/render_gameplay_close_hit closehit
 
 fate/render_gameplay_finish rfinish
+fate/render_gameplay_middle rmid
