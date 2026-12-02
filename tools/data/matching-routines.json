@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 8222,
-  "unique_code_bytes": 278465,
-  "le_pointers": 15466,
+  "routines": 8224,
+  "unique_code_bytes": 278622,
+  "le_pointers": 15478,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -1910,6 +1910,16 @@
       "le_pointers": 7
     },
     {
+      "symbol": "sequence_start_sound_and_enqueue",
+      "object": "startseq.obj",
+      "object_sha256": "aa4e8bc5cde33b7a4a258c2c8ff0a58f5c118b057f9680ce5838a9ae11d94040",
+      "sha256": "00e833e6e1af9c9e60b8d5506d371b094edabd446861236640effc2112599629",
+      "raw_offset": "0x37631",
+      "loaded_address": "0x12031",
+      "bytes": 141,
+      "le_pointers": 11
+    },
+    {
       "symbol": "advance_sequences_",
       "object": "advance.obj",
       "object_sha256": "323ca61d1e9a55b3ec600f6b700360366e1a79e1bb3ebebfb691305794ff83bc",
@@ -1978,6 +1988,16 @@
       "loaded_address": "0x13752",
       "bytes": 270,
       "le_pointers": 14
+    },
+    {
+      "symbol": "moving_sprite_random_kick_velocity",
+      "object": "movkick.obj",
+      "object_sha256": "d2966b3c58baf8f31cdde50f894d4634a38002e8aa16fd384077ed05d17bbd6b",
+      "sha256": "81c595e23d0d12ccc3340777c51f1163a29e240924687dbf04462c1153c0cf08",
+      "raw_offset": "0x3919f",
+      "loaded_address": "0x13b9f",
+      "bytes": 16,
+      "le_pointers": 1
     },
     {
       "symbol": "moving_sprite_floor_rebound",

@@ -6,10 +6,11 @@ from unittest.mock import patch
 from test_player_motion_sections import fixture as common_fixture
 import bind_moving_sprite_physics as physics
 import bind_moving_sprite_rebound as rebound
+import bind_moving_sprite_kick as kick
 
 def fixture(module,**kwargs):
     mutation=kwargs.pop('mutate',None)
-    name='moving-sprite-physics' if module is physics else 'moving-sprite-rebound'
+    name={physics:'moving-sprite-physics',rebound:'moving-sprite-rebound',kick:'moving-sprite-kick'}[module]
     def fill(raw):
         raw[:]=bytes.fromhex((Path(__file__).parent/'fixtures'/f'{name}.hex').read_text())
         if mutation:mutation(raw)
@@ -17,11 +18,11 @@ def fixture(module,**kwargs):
 
 class MovingSpriteContexts(unittest.TestCase):
     def setUp(self):
-        physics.verify_context.cache_clear();rebound.verify_context.cache_clear()
+        physics.verify_context.cache_clear();rebound.verify_context.cache_clear();kick.verify_context.cache_clear()
     tearDown=setUp
 
     def test_complete_contexts_and_all_placements(self):
-        for module,expected in ((physics,(53,2,1)),(rebound,(23,2,0))):
+        for module,expected in ((physics,(53,2,1)),(rebound,(23,2,0)),(kick,(16,1,0))):
             blob,model=fixture(module);counts=[0,0,0];rows=[]
             with patch.dict(module.MODEL,model):
                 module.verify_context(blob)
@@ -51,7 +52,7 @@ class MovingSpriteContexts(unittest.TestCase):
             with patch.dict(physics.MODEL,model),self.assertRaises(ValueError):physics.verify_context(blob)
 
     def test_all_private_wrappers_and_returns_are_frozen(self):
-        for module in (physics,rebound):
+        for module in (physics,rebound,kick):
             _,model=fixture(module)
             for at in (0,module.SIZE-1):
                 blob,_=fixture(module,mutate=lambda raw:raw.__setitem__(at,raw[at]^1))
@@ -70,3 +71,16 @@ class MovingSpriteContexts(unittest.TestCase):
         self.assertEqual(rebound.SECTIONS[0][1:3],(13,36))
         with patch.dict(rebound.MODEL,model),patch.object(rebound,'SECTIONS',
              rebound.SECTIONS+(('return',36,37,0x13c11),)),self.assertRaises(ValueError):rebound.verify_context(blob)
+
+    def test_kick_sine_field_keeps_frame_presence_and_addend(self):
+        self.assertEqual(kick.DATA['_sine_table'],0x2300a0)
+        for kwargs in (dict(missing=9),dict(wrong_frame=9),dict(mutate=lambda raw:raw.__setitem__(9,1))):
+            kick.verify_context.cache_clear();blob,model=fixture(kick,**kwargs)
+            with patch.dict(kick.MODEL,model),self.assertRaises(ValueError):kick.verify_context(blob)
+
+    def test_kick_native_body_excludes_the_private_ret(self):
+        self.assertEqual(kick.SECTIONS[0][1:3],(0,16))
+        blob,model=fixture(kick)
+        section=(*kick.SECTIONS[0][:2],17,kick.SECTIONS[0][3])
+        with patch.dict(kick.MODEL,model),patch.object(kick,'SECTIONS',(section,)),self.assertRaises(ValueError):
+            kick.verify_context(blob)

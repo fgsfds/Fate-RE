@@ -6726,7 +6726,7 @@ _pname,_psource,_pfile,_pbase,_psize,_pfields=_physics_original
 _poffset,_pgroup=GROUP_SLICES.pop(_pname,(0,_psize))
 _pdata=DATA_POINTER_SITES.pop(_pname,())
 _pcuts=[]
-for _model_name in ('moving-sprite-physics','moving-sprite-rebound'):
+for _model_name in ('moving-sprite-physics','moving-sprite-rebound','moving-sprite-kick'):
     _model=json.loads((Path(__file__).parent/f'data/{_model_name}.json').read_text(encoding='utf-8'))
     _pcuts.extend((at-_pbase,at-_pbase+b-a) for _,a,b,at in _model['sections'])
 _position=0
@@ -6740,6 +6740,27 @@ for _begin,_end in sorted(_pcuts)+[(_psize,_psize)]:
         ROUTINES.append((_symbol,_psource,_pfile,_pbase+_position,_begin-_position,_fields))
         GROUP_SLICES[_symbol]=(_poffset+_position,_pgroup)
         DATA_POINTER_SITES[_symbol]=tuple(site-_position for site in _pdata if _position<=site<_begin)
+    _position=_end
+
+
+# The sound/enqueue C phase replaces the middle of the original sequence blob.
+_seq_original=next(row for row in ROUTINES if row[0]=='start_sequence_')
+ROUTINES.remove(_seq_original)
+_sname,_ssource,_sfile,_sbase,_ssize,_sfields=_seq_original
+_soffset,_sgroup=GROUP_SLICES.pop(_sname,(0,_ssize))
+_sdata=DATA_POINTER_SITES.pop(_sname,())
+_seq_model=json.loads((Path(__file__).parent/'data/sequence-start.json').read_text(encoding='utf-8'))
+_position=0
+for _begin,_end in sorted((at-_sbase,at-_sbase+b-a) for _,a,b,at in _seq_model['sections'])+[(_ssize,_ssize)]:
+    if not 0<=_position<=_begin<=_end<=_ssize:raise ValueError('Sequence phase partition overlaps')
+    if any(site<bound<site+4 for site in _sfields for bound in (_position,_begin,_end)):
+        raise ValueError('Sequence split crosses a pointer')
+    if _position<_begin:
+        _symbol=f'sequence_start_retained_{_position:x}'
+        _fields={site-_position:target for site,target in _sfields.items() if _position<=site<_begin}
+        ROUTINES.append((_symbol,_ssource,_sfile,_sbase+_position,_begin-_position,_fields))
+        GROUP_SLICES[_symbol]=(_soffset+_position,_sgroup)
+        DATA_POINTER_SITES[_symbol]=tuple(site-_position for site in _sdata if _position<=site<_begin)
     _position=_end
 
 if __name__ == '__main__':

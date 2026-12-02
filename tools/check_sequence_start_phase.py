@@ -1,0 +1,210 @@
+"""Check sequence sound and active-list effects against a scalar model."""
+from dataclasses import dataclass
+from pathlib import Path
+import struct
+
+from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_HOOK_MEM_READ
+from unicorn.x86_const import (
+    UC_X86_REG_EAX as AX, UC_X86_REG_EBX as BX, UC_X86_REG_ECX as CX,
+    UC_X86_REG_EDX as DX, UC_X86_REG_ESI as SI, UC_X86_REG_EDI as DI,
+    UC_X86_REG_EBP as BP, UC_X86_REG_ESP as SP, UC_X86_REG_EIP as IP,
+)
+
+from check_start_hook import image
+import argparse
+from hashlib import sha256
+from check_start_sequence import ADDRESS, FUNCTIONS, bind, check as legacy_check, fixtures as legacy_fixtures
+from verify_init_object_sequences import compiled_descriptors
+from verify_c_leaf import TARGET_SHA256,verify_leaf_relocations
+from le_fixups import read_le_fixups
+import bind_sequence_start as phase
+
+SPRITE = 44
+SPRITE_ADDRESS = 0x2840a0 + SPRITE * 44
+ROW_BASE = 0xe807c
+ACTIVE_COUNT, ACTIVE_LIST, ERROR = 0xfdee0, 0xe7a3c, 0xe7e3c
+OVERFLOW_TEXT = 0x801b0
+STACK, RETURN, PRIVATE = 0x3ff000, 0x3fff00, 0x380000
+POSITION = (-1900117, 0x43210203, -991)
+ERROR_SEED = b"error canary\0".ljust(16, b".")
+FORMAT_RESULT = b"fixture\0" + ERROR_SEED[8:]
+
+@dataclass(frozen=True)
+class Case:
+    name: str
+    sequence: int = 28
+    count: int = 0
+    entries: tuple = ()
+    sounds: tuple = (0, 11, 12, 13, 14, 15, 16, -17)
+    roll: int = 0x7fff
+    reported_count: int | None = None
+
+CASES = (
+    Case("no sequence", sequence=0, count=6, sounds=(14,) * 8),
+    Case("duplicate in second live slot", count=3, entries=((1, 41), (2, SPRITE)),
+         sounds=(14,) * 8),
+    Case("slot zero excluded and first sound slot disables selection", count=0,
+         entries=((0, SPRITE),)),
+    Case("signed alternate sample and signed position", count=3, entries=((1, 87), (3, 19)),
+         sounds=(9, 11, 12, 13, 14, 15, 16, -17)),
+    Case("selected zero sample is issued", sounds=(22, 0, 13, 14, 15, 16, 17, 18), roll=1),
+    Case("last valid slot", count=510),
+    Case("modeled overflow report returns into slot 512", count=511,
+         sounds=(9, 11, 12, 13, 14, 15, 16, 17)),
+    Case("modeled overflow report changes count before returning", count=511, reported_count=510),
+)
+
+def initial(case):
+    active = [0] * 512
+    for index, sprite in case.entries:
+        active[index] = sprite
+    source = bytearray(b"\xb7" * 44)
+    struct.pack_into("<3i", source, 0, *POSITION)
+    struct.pack_into("<H", source, 38, case.sequence * 256 + 0xa5)
+    return active, bytes(source)
+
+def scalar(case):
+    active, sprite = initial(case)
+    count, error = case.count, ERROR_SEED
+    calls = []
+    if case.sequence and SPRITE not in active[1:count + 1]:
+        if case.sounds[0]:
+            calls.extend([["random", case.roll],
+                          ["sound", case.sounds[case.roll % 8], *POSITION[:2], 2]])
+        count += 1
+        if count >= 512:
+            calls.extend([["format", count, ERROR, OVERFLOW_TEXT], ["report", count, ERROR]])
+            error = FORMAT_RESULT
+            if case.reported_count is not None:
+                count = case.reported_count
+        if count == 512:
+            error = struct.pack("<h", SPRITE) + error[2:]
+        else:
+            active[count] = SPRITE
+    return count, active, error, sprite, calls
+
+def signed_dword(raw):
+    return raw if raw < 0x80000000 else raw - 0x100000000
+
+def execute(memory, case, entry, installed, code):
+    uc = Uc(UC_ARCH_X86, UC_MODE_32)
+    uc.mem_map(0, len(memory))
+    uc.mem_write(0, memory)
+    if code is not None:
+        uc.mem_write(installed, code)
+
+    def put(fmt, address, *values):
+        uc.mem_write(address, struct.pack("<" + fmt, *values))
+
+    def read(fmt, address):
+        fmt = "<" + fmt
+        return struct.unpack(fmt, uc.mem_read(address, struct.calcsize(fmt)))
+
+    active, source = initial(case)
+    put("512h", ACTIVE_LIST, *active)
+    put("h", ACTIVE_COUNT, case.count)
+    put("60h", ROW_BASE + case.sequence * 120, *([0] * 52), *case.sounds)
+    uc.mem_write(SPRITE_ADDRESS, source)
+    uc.mem_write(ERROR, ERROR_SEED)
+
+    names = {FUNCTIONS[symbol]: kind for symbol, kind in
+             (("sequence_random_", "random"), ("sequence_sound_", "sound"),
+              ("format_sequence_error_", "format"), ("report_sequence_error_", "report"))}
+    unexpected = {FUNCTIONS[symbol] for symbol in
+                  ("sequence_spawn_", "sequence_move_", "sequence_append_movement_")}
+    calls = [];callback_returns=[];return_reads=[]
+    for address in names:uc.mem_write(address,b"\xc3")
+
+    def hook(emu, address, size, user):
+        assert address not in unexpected
+        kind = names.get(address)
+        if kind is None:
+            return
+        esp = emu.reg_read(SP)
+        ret=read("I",esp)[0]
+        assert emu.mem_read(ret-5,5)==b"\xe8"+struct.pack("<i",address-ret)
+        callback_returns.append((esp,ret))
+        if kind == "random":
+            calls.append([kind, case.roll])
+            emu.reg_write(AX, case.roll)
+        elif kind == "sound":
+            calls.append([kind, *(signed_dword(emu.reg_read(r)) for r in (AX, DX, BX, CX))])
+            for register, poison in ((AX, 0x11223344), (DX, 0x44556677),
+                                     (BX, 0x55778899), (CX, 0x99aabbcc)):
+                emu.reg_write(register, poison)
+        elif kind == "format":
+            calls.append([kind, read("h", ACTIVE_COUNT)[0], *read("II", esp + 4)])
+            emu.mem_write(ERROR, FORMAT_RESULT)
+            emu.reg_write(AX, 7)
+        else:
+            calls.append([kind, read("h", ACTIVE_COUNT)[0], emu.reg_read(AX)])
+            if case.reported_count is not None:
+                put("h", ACTIVE_COUNT, case.reported_count)
+            emu.reg_write(AX, 0x12345678)
+        # All four modeled callees leave caller stack arguments in place.
+        # A real RET executes; the reporter returning is deliberate instrumentation.
+
+    def stack_read(emu,access,address,width,value,_):
+        if emu.reg_read(IP) in names:
+            assert width==4
+            return_reads.append((address,read("I",address)[0]))
+    uc.hook_add(UC_HOOK_MEM_READ,stack_read,begin=STACK-0x200,end=STACK)
+    uc.hook_add(UC_HOOK_CODE, hook)
+    preserved = {BX: 0x2f5f7311, CX: 0x3b5e4945, DX: 0xcae43312,
+                 SI: 0x441cb524, DI: 0xc02e166a, BP: 0x27b2f3e4}
+    for register, value in preserved.items():
+        uc.reg_write(register, value)
+    uc.reg_write(AX, 0x0ad30000 | SPRITE)
+    uc.reg_write(SP, STACK)
+    uc.mem_write(STACK-0x300,bytes((i*47+19)&255 for i in range(0x100)))
+    lower=bytes(uc.mem_read(STACK-0x300,0x100))
+    uc.mem_write(STACK+4,bytes((i*59+13)&255 for i in range(0x100)))
+    upper=bytes(uc.mem_read(STACK+4,0x100))
+    put("I", STACK, RETURN)
+    uc.emu_start(entry, RETURN, count=100000)
+    assert uc.reg_read(IP) == RETURN and uc.reg_read(SP) == STACK + 4, case.name
+    assert {r: uc.reg_read(r) for r in preserved} == preserved, case.name
+    assert callback_returns==return_reads
+    assert bytes(uc.mem_read(STACK-0x300,0x100))==lower
+    assert bytes(uc.mem_read(STACK+4,0x100))==upper
+    return (read("h", ACTIVE_COUNT)[0], list(read("512h", ACTIVE_LIST)),
+            bytes(uc.mem_read(ERROR, 16)), bytes(uc.mem_read(SPRITE_ADDRESS, 44)), calls)
+
+def main(exe,build):
+    if not __debug__:raise RuntimeError("Assertions must remain enabled")
+    reference=exe.read_bytes();assert sha256(reference).hexdigest()==TARGET_SHA256
+    blob=(build/'startseq.obj').read_bytes();phase.verify_context(blob)
+    owner=reference[ADDRESS+0x25600:ADDRESS+0x25600+1017]
+    assert sha256(owner).hexdigest()=='a3eb1412de15a73667cfd1f93625647f672f9c20c6a1f5fc69c19fda0fab5225'
+    pointers=read_le_fixups(reference)['pointers'];assert len(dict(pointers.between(ADDRESS,ADDRESS+1017)))==50
+    memory=image(reference);placed=bytearray(memory[ADDRESS:ADDRESS+1017])
+    for symbol,a,b,address in phase.SECTIONS:
+        body,fields=phase.bind_section(blob,symbol,address,{})
+        assert body==owner[address-ADDRESS:address-ADDRESS+b-a]
+        verify_leaf_relocations(body,fields,pointers,address,code_bindings={})
+        runtime=bytearray(body)
+        for at,target in fields.items():struct.pack_into('<I',runtime,at,0x80000+target)
+        placed[address-ADDRESS:address-ADDRESS+b-a]=runtime
+    assert placed==memory[ADDRESS:ADDRESS+1017]
+    full,_=bind(blob,True,PRIVATE)
+    for case in CASES:
+        expected=scalar(case)
+        for entry,code in ((ADDRESS,None),(PRIVATE,full),(ADDRESS,bytes(placed))):
+            observed=execute(memory,case,entry,entry,code)
+            assert observed==expected,(case.name,observed[-1],expected[-1])
+    result=legacy_check(exe,build/'startseq.obj',build/'advance.obj',build/'add.obj',build/'initseq.obj')
+    assert not result['c_candidate_exact'] and len(result['cases'])==28
+    descriptors=compiled_descriptors((build/'initseq.obj').read_bytes())
+    graft=legacy_fixtures(reference,blob,(build/'advance.obj').read_bytes(),
+                          (build/'add.obj').read_bytes(),descriptors,bytes(placed))
+    assert len(graft)==28
+    print('PASS:141 native bytes,11 DATA LE sites,four typed calls,two internal guards; '
+          'complete1017-byte owner/50 LE targets; eight scalar/original/private/placed cases with '
+          'native callback RETs,GPR/stack guards and modeled reporter returns; '
+          '28 original/private and28 original/placed legacy scenarios with compiled dependencies; '
+          'legacy callbacks simulated,GS/audio and actual fatal exit untested')
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('exe',type=Path);parser.add_argument('build',type=Path)
+    args=parser.parse_args();main(args.exe,args.build)

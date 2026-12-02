@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3398,
-  "unique_code_bytes": 136174,
-  "le_pointers": 7083,
+  "routines": 3400,
+  "unique_code_bytes": 136017,
+  "le_pointers": 7071,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -36178,18 +36178,6 @@
       "le_pointers": 100
     },
     {
-      "symbol": "start_sequence_",
-      "source": "src/fate/start_sequence.asm",
-      "binary": "startseq.bin",
-      "sha256": "a3eb1412de15a73667cfd1f93625647f672f9c20c6a1f5fc69c19fda0fab5225",
-      "bytes": 1017,
-      "raw_offset": "0x375dd",
-      "loaded_address": "0x11fdd",
-      "public_entry": "0x11fdd",
-      "binary_offset": 0,
-      "le_pointers": 50
-    },
-    {
       "symbol": "clipmove_asm_5291f",
       "source": "src/engine/clipmove.asm",
       "binary": "clipmove.bin",
@@ -42505,13 +42493,25 @@
       "symbol": "moving_physics_retained_0",
       "source": "src/fate/moving_sprite_physics.asm",
       "binary": "moving_sprite_physics.bin",
-      "sha256": "6c603e8fbb2345b5d8b256827fbf4b3729a278f0223a1eb2aa16b5f13862d8b4",
-      "bytes": 922,
+      "sha256": "83796add0b8f312fea9fc1f3652be8a56030ca11f30242fd0b4a170023360c36",
+      "bytes": 831,
       "raw_offset": "0x38e60",
       "loaded_address": "0x13860",
       "public_entry": "0x13860",
       "binary_offset": 0,
-      "le_pointers": 52
+      "le_pointers": 45
+    },
+    {
+      "symbol": "moving_physics_retained_34f",
+      "source": "src/fate/moving_sprite_physics.asm",
+      "binary": "moving_sprite_physics.bin",
+      "sha256": "556073f0db598c9e4f1283095a3ff5bbee029caa63c11038ae8739fb8ab06521",
+      "bytes": 75,
+      "raw_offset": "0x391af",
+      "loaded_address": "0x13baf",
+      "public_entry": "0x13baf",
+      "binary_offset": 847,
+      "le_pointers": 6
     },
     {
       "symbol": "moving_physics_retained_3b1",
@@ -42560,6 +42560,30 @@
       "public_entry": "0x13d30",
       "binary_offset": 1232,
       "le_pointers": 8
+    },
+    {
+      "symbol": "sequence_start_retained_0",
+      "source": "src/fate/start_sequence.asm",
+      "binary": "startseq.bin",
+      "sha256": "43196b2851d83576309f5d5917c74512741244f9ffa73db811d858e93124a133",
+      "bytes": 84,
+      "raw_offset": "0x375dd",
+      "loaded_address": "0x11fdd",
+      "public_entry": "0x11fdd",
+      "binary_offset": 0,
+      "le_pointers": 3
+    },
+    {
+      "symbol": "sequence_start_retained_e1",
+      "source": "src/fate/start_sequence.asm",
+      "binary": "startseq.bin",
+      "sha256": "15e45394ad1dbe9e4bf2869b03b425ffeaeb66e73b08a833ad18ff8be9c7f268",
+      "bytes": 792,
+      "raw_offset": "0x376be",
+      "loaded_address": "0x120be",
+      "public_entry": "0x120be",
+      "binary_offset": 225,
+      "le_pointers": 36
     }
   ]
 }

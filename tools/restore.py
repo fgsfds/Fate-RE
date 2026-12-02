@@ -77,6 +77,13 @@ def resolve_units(selector):
     normalized = selector.removeprefix('src/').removesuffix('.c')
     units = [unit for unit in load_units()
              if unit.source == normalized or unit.name == Path(selector).stem]
+    if not units and '/' not in normalized and '\\' not in normalized:
+        # Assembly-only production paths may already have an unlinked C draft.
+        # Resolve its source stem before asking for another compiler unit.
+        units = [unit for unit in load_units()
+                 if Path(unit.source).name == normalized.rstrip('_')]
+        if len({unit.source for unit in units}) > 1:
+            raise ValueError(f'Ambiguous build source for {selector}; use its source path')
     if not units:
         raise ValueError(f'No build unit for {selector}; register the candidate in '
                          'tools/data/restoration-units.txt first')

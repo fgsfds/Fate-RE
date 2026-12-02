@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from itertools import product
 from struct import calcsize, pack, unpack
 
-from unicorn import Uc, UC_ARCH_X86, UC_HOOK_CODE, UC_MODE_32
+from unicorn import Uc, UC_ARCH_X86, UC_HOOK_CODE, UC_MODE_32, UC_HOOK_MEM_READ, UC_HOOK_MEM_WRITE, UC_MEM_READ
 from unicorn.x86_const import (
     UC_X86_REG_EAX as AX, UC_X86_REG_EBX as BX,
     UC_X86_REG_ECX as CX, UC_X86_REG_EDX as DX, UC_X86_REG_EBP as BP,
@@ -25,6 +25,7 @@ from verify_c_leaf import TARGET_SHA256,verify_leaf_relocations
 from le_fixups import read_le_fixups
 import bind_moving_sprite_physics as physics
 import bind_moving_sprite_rebound as rebound
+import bind_moving_sprite_kick as kick
 DATA,FUNCTIONS=physics.DATA,physics.FUNCTIONS
 ENTRY,SIZE,BIAS,SYMBOL,PLACE=0x13860,1343,0x25600,physics.PUBLICS[0],0x13bfa
 
@@ -445,6 +446,48 @@ def replay_impact(mapped, candidates):
 
 
 
+def replay_kick(original,private):
+    assert len(original)==16 and private[:16]==original and private[-1:]==b'\xc3'
+    place,entry,caller,return_at=0x13b9f,0x70000,0x71000,0x71005
+    preserved={BX:0x11223344,CX:0x22334455,DX:0x33445566,BP:0x44556677,
+               SI:0x55667788,DI:0x66778899,SP:STACK}
+    phases=(0,1,17,511,512,1024,1536,2047,2048,2560)
+    high=(0,0x4ff0000,0x80000000,0xfff00000)
+    amplitudes=(0,-1,1,-15,15,-32768,32767,14400)
+    for is_private in (False,True):
+        for phase,upper,amplitude in product(phases,high,amplitudes):
+            cpu=Uc(UC_ARCH_X86,UC_MODE_32);cpu.mem_map(0,0x400000)
+            cpu.mem_write(entry if is_private else place,private if is_private else original)
+            cpu.mem_write(caller,b'\xe8'+pack('<i',entry-return_at))
+            sample=SINE+2*(phase&2047);page=sample&~0xfff
+            guard=bytearray((i*29+43)&255 for i in range(4096))
+            guard[sample-page:sample-page+2]=pack('<h',amplitude);cpu.mem_write(page,bytes(guard))
+            frame=bytearray((i*37+13)&255 for i in range(128));cpu.mem_write(STACK-64,bytes(frame))
+            for reg,value in preserved.items():cpu.reg_write(reg,value)
+            cpu.reg_write(AX,upper|phase);cpu.reg_write(FLAGS,0xad7)
+            trace=[]
+            def memory(uc,access,address,width,value,_):
+                reading=access==UC_MEM_READ
+                if address==sample:
+                    assert reading and width==2;trace.append('sample');return
+                assert is_private and address==STACK-4 and width==4
+                if reading:
+                    assert int.from_bytes(uc.mem_read(address,4),'little')==return_at
+                    trace.append('return')
+                else:
+                    assert value==return_at;frame[60:64]=pack('<I',return_at);trace.append('call')
+            cpu.hook_add(UC_HOOK_MEM_READ|UC_HOOK_MEM_WRITE,memory)
+            cpu.emu_start(caller if is_private else place,return_at if is_private else place+16,count=8)
+            quotient=amplitude//16;flags=cpu.reg_read(FLAGS)
+            assert cpu.reg_read(IP)==(return_at if is_private else place+16)
+            assert cpu.reg_read(AX)==quotient&0xffffffff
+            expected=((amplitude>>3)&1)|int((quotient&255).bit_count()%2==0)<<2|int(quotient==0)<<6|int(quotient<0)<<7
+            assert flags&0xc5==expected # SAR count four leaves AF/OF undefined.
+            assert all(cpu.reg_read(reg)==value for reg,value in preserved.items())
+            assert trace==(['call','sample','return'] if is_private else ['sample'])
+            assert bytes(cpu.mem_read(STACK-64,128))==frame and bytes(cpu.mem_read(page,4096))==guard
+    print('PASS: 320 scalar/original/private kick cases; placed bytes exact; full phase mask, signed sample, defined SAR flags, exact read width, all other registers, page/frame guards and native CALL/RET')
+
 def main(exe,build):
     if not __debug__:raise RuntimeError('Assertions must remain enabled')
     reference=exe.read_bytes();assert sha256(reference).hexdigest()==TARGET_SHA256
@@ -452,7 +495,7 @@ def main(exe,build):
     assert sha256(original).hexdigest()=='e365731a3c062930b3a6490acd6ff37dc83bc2fd68e222b35fe6b4fa55637a40'
     pointers=read_le_fixups(reference)['pointers'];assert len(dict(pointers.between(ENTRY,ENTRY+SIZE)))==80
     mapped=image(reference);placed=bytearray(mapped);bounce=None;impacts={}
-    for module,obj in ((physics,'movphys'),(rebound,'movreb')):
+    for module,obj in ((physics,'movphys'),(rebound,'movreb'),(kick,'movkick')):
         blob=(build/(obj+'.obj')).read_bytes();module.verify_context(blob)
         for name,a,b,address in module.SECTIONS:
             body,fields=module.bind_section(blob,name,address,{})
@@ -462,7 +505,7 @@ def main(exe,build):
             for offset,target in fields.items():pack_into('<I',runtime,offset,DS+target)
             placed[address:address+b-a]=runtime
             if module is rebound:bounce=bytes(runtime)
-            else:
+            elif module is physics:
                 key={'moving_sprite_tagged_event':'dispatch_tagged_moving_sprite_event_probe',
                      'moving_sprite_impact_tile':'classify_moving_sprite_impact_tile_probe',
                      'moving_sprite_impact_flag':'flag_moving_sprite_impact_probe'}[name]
@@ -518,8 +561,11 @@ def main(exe,build):
             assert exercise(mapped,code,case,label in ('original','placed'))==oracle(case),(label,case.name)
     replay_slice(mapped,bounce)
     replay_impact(mapped,impacts)
+    helper,_=bind_leaf_details((build/'movkick.obj').read_bytes(),kick.PUBLICS[0],
+                              {k:DS+v for k,v in DATA.items()},address=0x70000)
+    replay_kick(mapped[0x13b9f:0x13baf],helper)
     print(f'PASS: {len(cases)} scalar/original/placed/private physics scenarios; '
-          '76 native bytes, four DATA LE sites, one call and three branches; '
+          '92 native bytes, five DATA LE sites, one call and three branches; '
           'whole 1343-byte owner/80 LE targets; callee saves, argument guards, '
           'actual primitive RET/RET-24; collision, RNG, deletion, animation and blast bodies modeled')
 

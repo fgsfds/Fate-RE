@@ -900,3 +900,5 @@ engine/tile_view_modes tvmodes
 
 fate/moving_sprite_physics movphys
 fate/moving_sprite_rebound movreb
+
+fate/moving_sprite_kick_velocity movkick

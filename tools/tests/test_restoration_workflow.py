@@ -12,7 +12,7 @@ from unittest.mock import patch
 import restoration_build as build
 from restoration_build import Unit
 from restoration_registry import fixtures, switch_groups
-from restore import registrations, routine_context
+from restore import registrations, routine_context, resolve_units
 from restoration_context import reference_span
 from le_fixups import RelocationIndex, pointer_range
 from validation_workflow import StageRunner, run_fixtures
@@ -79,6 +79,19 @@ class Registrations(unittest.TestCase):
         self.assertEqual(context['fixtures'], ['check_run_menu_loop'])
         self.assertTrue(context['attempts']['lines'])
         self.assertLess(len(json.dumps(context)), 10000)
+
+    def test_unlinked_candidate_resolves_by_source_stem_and_path(self):
+        units=[Unit('fate/start_sequence','startseq')]
+        with patch('restore.registrations',return_value={}), patch('restore.mixed_routine',return_value=None), patch('restore.load_units',return_value=units):
+            for selector in ('start_sequence','start_sequence_','fate/start_sequence','startseq'):
+                self.assertEqual(resolve_units(selector),units)
+
+    def test_ambiguous_unlinked_source_stem_requires_explicit_path(self):
+        units=[Unit('fate/shared','one'),Unit('engine/shared','two')]
+        with patch('restore.registrations',return_value={}), patch('restore.mixed_routine',return_value=None), patch('restore.load_units',return_value=units):
+            with self.assertRaisesRegex(ValueError,'Ambiguous build source'):
+                resolve_units('shared')
+            self.assertEqual(resolve_units('fate/shared'),units[:1])
 
     def test_context_supports_unconverted_assembly(self):
         from verify_assembly_suite import ROUTINES

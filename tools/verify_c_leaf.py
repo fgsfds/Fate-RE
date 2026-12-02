@@ -32281,3 +32281,19 @@ for _name,_target in _physics_model['functions'].items():
 for _symbol,_a,_b,_at in _physics_sections:
     LEAVES[_symbol]=(_at+0x25600,_b-_a)
     LEAF_CODE_SLICES[_symbol]=(_physics_model['publics'][0][2],_a,_b,_physics_model['size'])
+
+from bind_moving_sprite_kick import MODEL as _kick_model
+for _symbol,_a,_b,_at in _kick_model['sections']:
+    LEAVES[_symbol]=(_at+0x25600,_b-_a)
+    LEAF_CODE_SLICES[_symbol]=(_kick_model['publics'][0][2],_a,_b,_kick_model['size'])
+
+from bind_sequence_start import MODEL as _sequence_start_model
+for _name,_target in _sequence_start_model['data'].items():
+    if _name in DATA_OFFSETS and DATA_OFFSETS[_name]!=_target:raise ValueError('Sequence DATA alias differs')
+    DATA_OFFSETS[_name]=_target
+for _name,_target in _sequence_start_model['functions'].items():
+    if _name in FUNCTION_ADDRESSES and FUNCTION_ADDRESSES[_name]!=_target:raise ValueError('Sequence CODE alias differs')
+    FUNCTION_ADDRESSES[_name]=_target
+for _symbol,_a,_b,_at in _sequence_start_model['sections']:
+    LEAVES[_symbol]=(_at+0x25600,_b-_a)
+    LEAF_CODE_SLICES[_symbol]=(_sequence_start_model['publics'][0][2],_a,_b,_sequence_start_model['size'])
