@@ -7,7 +7,7 @@ from hashlib import sha256
 import json
 
 from unicorn import (Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE,
-                     UC_HOOK_MEM_READ, UC_HOOK_MEM_WRITE, UC_MEM_READ)
+                     UC_HOOK_MEM_READ, UC_HOOK_MEM_WRITE, UC_MEM_READ, UC_MEM_WRITE)
 from unicorn.x86_const import (UC_X86_REG_EAX, UC_X86_REG_EBX, UC_X86_REG_ECX,
                                UC_X86_REG_EDX, UC_X86_REG_ESI, UC_X86_REG_EDI,
                                UC_X86_REG_EBP, UC_X86_REG_ESP, UC_X86_REG_EIP,
@@ -124,8 +124,9 @@ def replay(program,case,private):
         cpu.mem_write(address,bytes(array))
     for reg,value in zip(REGS,INPUT):
         cpu.reg_write(reg,value)
-    trace=[]
+    trace=[];shadow=[]
     def memory_hook(uc,access,address,size,value,data):
+        if private and address==SP and size==4:shadow.append(access)
         if not STACK<=address<STACK+0x1000:
             trace.append(('read' if access==UC_MEM_READ else 'write',address,size))
     def call_hook(uc,address,size,data):
@@ -159,6 +160,7 @@ def replay(program,case,private):
     reads=[cpu.reg_read(reg) for reg in REGS]
     assert reads[4:6]==list(INPUT[4:6])
     assert reads[7]==SP+(4 if private else 0)
+    assert shadow==([UC_MEM_WRITE,UC_MEM_READ] if private else [])
     assert bytes(cpu.mem_read(SP,len(frame)))==frame
     world,timeline,rendered=expected(case)
     assert trace==timeline,(case,trace,timeline)
@@ -184,6 +186,8 @@ def main(exe,obj_path):
                                   (0x573a3,'83c4045d5f5ec22000')):
         code=bytes.fromhex(expected_bytes)
         assert reference[address+0x25600:address+0x25600+len(code)]==code
+    assert reference[END+0x25600:END+0x25600+5]==bytes.fromhex('a0c4cd1e00')
+    assert pointer_range(pointers,END,5)=={1:0x26cdc4}
     obj=obj_path.read_bytes();verify_context(obj)
     mixed=bytearray(owner);claimed=set();total=data=0
     refs=dict(owner_refs)
@@ -197,7 +201,7 @@ def main(exe,obj_path):
         mixed[at:at+len(body)]=body;total+=len(body);data+=len(fields)
         refs={p:v for p,v in refs.items() if not at<=p<at+len(body)}
         refs.update({at+p:v+0x80000 for p,v in fields.items()})
-    assert (total,data)==(156,12) and mixed==owner and refs==owner_refs
+    assert (total,data)==(158,12) and mixed==owner and refs==owner_refs
     phase=owner[START-ENTRY:END-ENTRY]
     placed=mixed[START-ENTRY:END-ENTRY]
     private,_=bind_leaf_details(obj,'render_gameplay_hud_',DATA,address=START,functions=FUNCTIONS)
@@ -213,7 +217,7 @@ def main(exe,obj_path):
         if rendered:assert original[6]==expected(case)[0][D['window_bottom']][0]
         else:assert corrected[6]==original[6]
     assert len(fixtures())==114 and optional==57
-    print('PASS:156 C bytes,12 DATA,4 calls,3 branches;3376 owner bytes/217 LE exact;114 original/placed/private real CALL scenarios,57 clipped tile and6 callback mutation cases;drawing ABI-stubbed')
+    print('PASS:158 C bytes,12 DATA,4 calls,4 branches;3376 owner bytes/217 LE exact;114 original/placed/private real CALL scenarios,57 clipped tile and6 callback mutation cases;drawing ABI-stubbed')
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)

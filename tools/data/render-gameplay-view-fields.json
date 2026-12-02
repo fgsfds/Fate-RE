@@ -1,0 +1,113 @@
+{
+  "size": 36,
+  "sha256": "f303ede170830f92dbc7188b32bc17b16f6b141812ef47f37dc3d657092f3f00",
+  "publics": [
+    [
+      1,
+      0,
+      "render_view_fields_read_horizon_"
+    ],
+    [
+      1,
+      5,
+      "render_view_fields_read_angle_"
+    ],
+    [
+      1,
+      11,
+      "render_view_fields_read_y_"
+    ],
+    [
+      1,
+      16,
+      "render_view_fields_read_x_"
+    ],
+    [
+      1,
+      21,
+      "render_view_fields_read_z_"
+    ],
+    [
+      1,
+      26,
+      "render_view_fields_reload_y_"
+    ],
+    [
+      1,
+      31,
+      "render_view_fields_reload_x_"
+    ]
+  ],
+  "externals": [
+    null
+  ],
+  "flat_groups": [
+    2
+  ],
+  "fixups": [],
+  "data": {},
+  "functions": {},
+  "owner_bounds": [
+    182709,
+    182745
+  ],
+  "owner_boundaries": [
+    182709,
+    182713,
+    182714,
+    182719,
+    182723,
+    182724,
+    182728,
+    182732,
+    182737,
+    182741,
+    182745
+  ],
+  "continuations": {},
+  "branches": [],
+  "sections": [
+    [
+      "render_view_fields_read_horizon",
+      0,
+      4,
+      182709
+    ],
+    [
+      "render_view_fields_read_angle",
+      5,
+      10,
+      182714
+    ],
+    [
+      "render_view_fields_read_y",
+      11,
+      15,
+      182719
+    ],
+    [
+      "render_view_fields_read_x",
+      16,
+      20,
+      182724
+    ],
+    [
+      "render_view_fields_read_z",
+      21,
+      25,
+      182728
+    ],
+    [
+      "render_view_fields_reload_y",
+      26,
+      30,
+      182737
+    ],
+    [
+      "render_view_fields_reload_x",
+      31,
+      35,
+      182741
+    ]
+  ]
+}

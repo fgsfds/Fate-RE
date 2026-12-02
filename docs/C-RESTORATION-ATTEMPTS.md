@@ -989,3 +989,7 @@ Activation contexts cover 501 of 537 bytes and all 33 DATA sites; eight branches
 ### Vertical damping sign and final store
 
 The remaining 14-byte tail includes an eight-byte ADD/SBB/CMP/ADC sign producer and six-byte SUB [EDX+velocity],EAX. The full-context comparison form emits SETG/SETL. A separate unsigned volatile compound subtraction under Watcom 10.5 `/4r /s /or /bt=dos` emits 13 bytes, saves EBX, materializes the velocity base in EAX and moves the DATA field from +2 to +4. Arithmetic matches, but EAX is clobbered. Next preserve the real EAX sign as a returned value before testing address folding; do not repeat the void compound-store form. Keep the tail assembled. Evidence: `work/player-vertical-damping-store-next/REPORT.md`.
+
+### Split-screen argument scheduling
+
+With `/4r /s /or /bt=dos`, the whole view context saves ESI/EDI and an angle scratch, shifting its inherited frame by 12 bytes. Direct drawrooms arguments remove that frame but load local Z before Y/X and remote horizon before angle; reordering volatile accesses during placement is not accepted. Binding its short angle to `[cx]` also adds a third stack argument and breaks the real RET-8 contract; retain `[ecx]`. Recover the surrounding renderer's actual local lifetimes before another whole-phase probe. Evidence: `work/render-gameplay-view-direct-next/` and `work/render-gameplay-view-angle-next/`.

@@ -6986,6 +6986,12 @@ def verify_compiler_groups(exe, directory, names=None):
     if selected('pusefld'):
         from bind_player_use_fields import verify_context
         verify_context((directory/'pusefld.obj').read_bytes())
+    if selected('rviewfld'):
+        from bind_render_gameplay_view_fields import verify_context
+        verify_context((directory/'rviewfld.obj').read_bytes())
+    if selected('rview'):
+        from bind_render_gameplay_view import verify_context
+        verify_context((directory/'rview.obj').read_bytes())
     if selected('rhud'):
         from bind_render_gameplay_hud import verify_context
         verify_context((directory/'rhud.obj').read_bytes())
@@ -7665,6 +7671,10 @@ OBJECT_NAMES.pop('mouse_check_up',None)
 OBJECT_NAMES.update({'prefix_tail_geometry_player':'pptail','prefix_tail_mouse_delta':'pptail','prefix_tail_lower_horizon':'pptail','prefix_tail_store_horizon':'pptail','player_motion_mouse_horizon_input':'pmfields'})
 
 OBJECT_NAMES.update({'gameplay_hud_toggle': 'rhud', 'gameplay_hud_inventory': 'rhud', 'gameplay_hud_status': 'rhud', 'gameplay_hud_text': 'rhud', 'gameplay_hud_cache_test': 'rhud', 'gameplay_hud_clip_right': 'rhud', 'gameplay_hud_push_right': 'rhud', 'gameplay_hud_clip_top': 'rhud', 'gameplay_hud_push_top': 'rhud', 'gameplay_hud_clip_left': 'rhud', 'gameplay_hud_push_left': 'rhud', 'gameplay_hud_tile': 'rhud', 'gameplay_hud_cache_clear': 'rhud'})
+
+OBJECT_NAMES.update({'gameplay_view_compare': 'rview', 'gameplay_view_local_sector': 'rview', 'gameplay_view_local_rooms': 'rview', 'gameplay_view_remote_sector': 'rview', 'gameplay_view_remote_angle': 'rview', 'gameplay_view_remote_horizon': 'rview', 'gameplay_view_remote_z': 'rview', 'gameplay_view_remote_xy': 'rview', 'gameplay_view_remote_rooms': 'rview', 'gameplay_view_remote_reload_xy': 'rview', 'gameplay_view_sprite_and_masks': 'rview', 'gameplay_hud_cache_bypass': 'rhud'})
+
+OBJECT_NAMES.update({'render_view_fields_read_horizon': 'rviewfld', 'render_view_fields_read_angle': 'rviewfld', 'render_view_fields_read_y': 'rviewfld', 'render_view_fields_read_x': 'rviewfld', 'render_view_fields_read_z': 'rviewfld', 'render_view_fields_reload_y': 'rviewfld', 'render_view_fields_reload_x': 'rviewfld'})
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

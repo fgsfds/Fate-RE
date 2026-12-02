@@ -1,0 +1,224 @@
+{
+  "size": 167,
+  "sha256": "05864cb6626a543017f689ac041fad0f823a86e2303eca1687a2c9e34a2d09ce",
+  "publics": [
+    [
+      1,
+      0,
+      "render_gameplay_view_"
+    ]
+  ],
+  "externals": [
+    null,
+    "_render_view_sector",
+    "drawrooms_",
+    "_render_view_angle",
+    "_render_view_horizon",
+    "_render_view_z",
+    "_render_view_x",
+    "_render_view_y",
+    "update_sprite_view_",
+    "drawmasks_"
+  ],
+  "flat_groups": [
+    2
+  ],
+  "fixups": [
+    [
+      16,
+      "_render_view_sector",
+      false,
+      0
+    ],
+    [
+      59,
+      "drawrooms_",
+      true,
+      0
+    ],
+    [
+      76,
+      "_render_view_sector",
+      false,
+      0
+    ],
+    [
+      85,
+      "_render_view_angle",
+      false,
+      0
+    ],
+    [
+      95,
+      "_render_view_horizon",
+      false,
+      0
+    ],
+    [
+      104,
+      "_render_view_z",
+      false,
+      0
+    ],
+    [
+      111,
+      "_render_view_x",
+      false,
+      0
+    ],
+    [
+      118,
+      "_render_view_y",
+      false,
+      0
+    ],
+    [
+      133,
+      "drawrooms_",
+      true,
+      0
+    ],
+    [
+      140,
+      "_render_view_y",
+      false,
+      0
+    ],
+    [
+      147,
+      "_render_view_x",
+      false,
+      0
+    ],
+    [
+      152,
+      "update_sprite_view_",
+      true,
+      0
+    ],
+    [
+      157,
+      "drawmasks_",
+      true,
+      0
+    ]
+  ],
+  "data": {
+    "_render_view_sector": 371964,
+    "_render_view_angle": 405644,
+    "_render_view_horizon": 405388,
+    "_render_view_z": 371996,
+    "_render_view_x": 372124,
+    "_render_view_y": 372060
+  },
+  "functions": {
+    "drawrooms_": 280470,
+    "update_sprite_view_": 172843,
+    "drawmasks_": 314506
+  },
+  "owner_bounds": [
+    182694,
+    182820
+  ],
+  "owner_boundaries": [
+    182694,
+    182698,
+    182700,
+    182702,
+    182709,
+    182713,
+    182714,
+    182719,
+    182723,
+    182724,
+    182728,
+    182732,
+    182737,
+    182741,
+    182745,
+    182747,
+    182754,
+    182761,
+    182762,
+    182769,
+    182776,
+    182777,
+    182784,
+    182791,
+    182796,
+    182803,
+    182810,
+    182815,
+    182820
+  ],
+  "continuations": {},
+  "branches": [],
+  "sections": [
+    [
+      "gameplay_view_compare",
+      5,
+      11,
+      182694
+    ],
+    [
+      "gameplay_view_local_sector",
+      13,
+      20,
+      182702
+    ],
+    [
+      "gameplay_view_local_rooms",
+      58,
+      63,
+      182732
+    ],
+    [
+      "gameplay_view_remote_sector",
+      73,
+      80,
+      182747
+    ],
+    [
+      "gameplay_view_remote_angle",
+      82,
+      89,
+      182754
+    ],
+    [
+      "gameplay_view_remote_horizon",
+      92,
+      99,
+      182762
+    ],
+    [
+      "gameplay_view_remote_z",
+      101,
+      108,
+      182769
+    ],
+    [
+      "gameplay_view_remote_xy",
+      108,
+      122,
+      182777
+    ],
+    [
+      "gameplay_view_remote_rooms",
+      132,
+      137,
+      182791
+    ],
+    [
+      "gameplay_view_remote_reload_xy",
+      137,
+      151,
+      182796
+    ],
+    [
+      "gameplay_view_sprite_and_masks",
+      151,
+      161,
+      182810
+    ]
+  ]
+}

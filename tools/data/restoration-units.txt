@@ -868,3 +868,5 @@ fate/player_prefix_fields pprefix
 fate/player_horizontal_lane_fields phlane
 fate/player_prefix_tail_fields pptail
 fate/render_gameplay_hud rhud
+fate/render_gameplay_view rview
+fate/render_gameplay_view_fields rviewfld

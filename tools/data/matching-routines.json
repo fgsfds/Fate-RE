@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 7967,
-  "unique_code_bytes": 275850,
-  "le_pointers": 15275,
+  "routines": 7986,
+  "unique_code_bytes": 275970,
+  "le_pointers": 15284,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -13380,6 +13380,186 @@
       "le_pointers": 0
     },
     {
+      "symbol": "gameplay_view_compare",
+      "object": "rview.obj",
+      "object_sha256": "9445ba9b08f7820d638e26f1ada8e3cf74c82e0f46b58b9108b56cc9f565a6db",
+      "sha256": "701354a4e87d7cdfec1ff38d6aba4686318143f9557a6230cdb33a2492d0eb8e",
+      "raw_offset": "0x51fa6",
+      "loaded_address": "0x2c9a6",
+      "bytes": 6,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "gameplay_view_local_sector",
+      "object": "rview.obj",
+      "object_sha256": "9445ba9b08f7820d638e26f1ada8e3cf74c82e0f46b58b9108b56cc9f565a6db",
+      "sha256": "045eda86a9806b88e90bb019cdff88a7bc3440c58fa06cb83cce158875da7fc7",
+      "raw_offset": "0x51fae",
+      "loaded_address": "0x2c9ae",
+      "bytes": 7,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "render_view_fields_read_horizon",
+      "object": "rviewfld.obj",
+      "object_sha256": "d85e269faa4dc3de834c033991c2a41412022fb15d91f7a8a5f726054201046a",
+      "sha256": "7392d6e258906192e119ad352739bafddfcbfc05bb4673b2f5368afee6e852fc",
+      "raw_offset": "0x51fb5",
+      "loaded_address": "0x2c9b5",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "render_view_fields_read_angle",
+      "object": "rviewfld.obj",
+      "object_sha256": "d85e269faa4dc3de834c033991c2a41412022fb15d91f7a8a5f726054201046a",
+      "sha256": "3fff8ff0d2e307c885cac774ce7acfda25874897aa992ffb208f62b9da8df2eb",
+      "raw_offset": "0x51fba",
+      "loaded_address": "0x2c9ba",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "render_view_fields_read_y",
+      "object": "rviewfld.obj",
+      "object_sha256": "d85e269faa4dc3de834c033991c2a41412022fb15d91f7a8a5f726054201046a",
+      "sha256": "4690bb8b6070c1fb441cb3af8bbe43cb115df332762391a7968036816403aa09",
+      "raw_offset": "0x51fbf",
+      "loaded_address": "0x2c9bf",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "render_view_fields_read_x",
+      "object": "rviewfld.obj",
+      "object_sha256": "d85e269faa4dc3de834c033991c2a41412022fb15d91f7a8a5f726054201046a",
+      "sha256": "806aff998d0742923ebcc581278c575d8309c7491dfba5d91a85f93074825a02",
+      "raw_offset": "0x51fc4",
+      "loaded_address": "0x2c9c4",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "render_view_fields_read_z",
+      "object": "rviewfld.obj",
+      "object_sha256": "d85e269faa4dc3de834c033991c2a41412022fb15d91f7a8a5f726054201046a",
+      "sha256": "484a51fea4a5f909e860e718fe9953d7ed7706ec2a0e92ecc76e38f20a40a545",
+      "raw_offset": "0x51fc8",
+      "loaded_address": "0x2c9c8",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "gameplay_view_local_rooms",
+      "object": "rview.obj",
+      "object_sha256": "9445ba9b08f7820d638e26f1ada8e3cf74c82e0f46b58b9108b56cc9f565a6db",
+      "sha256": "ca5d393a72da65cd58d6c2897ae77c05630cc25b00cf0459421f853fba19c7a6",
+      "raw_offset": "0x51fcc",
+      "loaded_address": "0x2c9cc",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "render_view_fields_reload_y",
+      "object": "rviewfld.obj",
+      "object_sha256": "d85e269faa4dc3de834c033991c2a41412022fb15d91f7a8a5f726054201046a",
+      "sha256": "385f97e815188563ce053a07ec494d9c83a5e96f9397444f8833f4c1dbb70b0c",
+      "raw_offset": "0x51fd1",
+      "loaded_address": "0x2c9d1",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "render_view_fields_reload_x",
+      "object": "rviewfld.obj",
+      "object_sha256": "d85e269faa4dc3de834c033991c2a41412022fb15d91f7a8a5f726054201046a",
+      "sha256": "cb778fd97f6ca7a51c92f61ad922c4c9dd2660cfa5d3bd7b5959fac01f8160ad",
+      "raw_offset": "0x51fd5",
+      "loaded_address": "0x2c9d5",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "gameplay_view_remote_sector",
+      "object": "rview.obj",
+      "object_sha256": "9445ba9b08f7820d638e26f1ada8e3cf74c82e0f46b58b9108b56cc9f565a6db",
+      "sha256": "093ac2cfb7d6135b534904f8706b41629981244f1783ee51fb5133e600ac701a",
+      "raw_offset": "0x51fdb",
+      "loaded_address": "0x2c9db",
+      "bytes": 7,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "gameplay_view_remote_angle",
+      "object": "rview.obj",
+      "object_sha256": "9445ba9b08f7820d638e26f1ada8e3cf74c82e0f46b58b9108b56cc9f565a6db",
+      "sha256": "211775e3f24dbc56e4102d26dee95c486805687d68e3c0e7f82389f8564cc6fd",
+      "raw_offset": "0x51fe2",
+      "loaded_address": "0x2c9e2",
+      "bytes": 7,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "gameplay_view_remote_horizon",
+      "object": "rview.obj",
+      "object_sha256": "9445ba9b08f7820d638e26f1ada8e3cf74c82e0f46b58b9108b56cc9f565a6db",
+      "sha256": "9c1823f31ebd359989e27599f0e251a8d5bd1073571eb9700d4e3a3041e7451e",
+      "raw_offset": "0x51fea",
+      "loaded_address": "0x2c9ea",
+      "bytes": 7,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "gameplay_view_remote_z",
+      "object": "rview.obj",
+      "object_sha256": "9445ba9b08f7820d638e26f1ada8e3cf74c82e0f46b58b9108b56cc9f565a6db",
+      "sha256": "4172dfa08158a8d45e67ab19fa546bab959f8274a7677614541988c5eca29a6a",
+      "raw_offset": "0x51ff1",
+      "loaded_address": "0x2c9f1",
+      "bytes": 7,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "gameplay_view_remote_xy",
+      "object": "rview.obj",
+      "object_sha256": "9445ba9b08f7820d638e26f1ada8e3cf74c82e0f46b58b9108b56cc9f565a6db",
+      "sha256": "1e3a85e0b4dfe18ce9f2898c77c2f4114f889ea089c50411745ffcc4e39d05a6",
+      "raw_offset": "0x51ff9",
+      "loaded_address": "0x2c9f9",
+      "bytes": 14,
+      "le_pointers": 2
+    },
+    {
+      "symbol": "gameplay_view_remote_rooms",
+      "object": "rview.obj",
+      "object_sha256": "9445ba9b08f7820d638e26f1ada8e3cf74c82e0f46b58b9108b56cc9f565a6db",
+      "sha256": "a72f8c1ccc48a6a76ffac03ec181b5f2b16539eb659eb37a1f99b91e88589086",
+      "raw_offset": "0x52007",
+      "loaded_address": "0x2ca07",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "gameplay_view_remote_reload_xy",
+      "object": "rview.obj",
+      "object_sha256": "9445ba9b08f7820d638e26f1ada8e3cf74c82e0f46b58b9108b56cc9f565a6db",
+      "sha256": "49ec10c122092e38c9825a5bb7622784dc30b90f9cd5ada9d9b190bcf5f4cdf6",
+      "raw_offset": "0x5200c",
+      "loaded_address": "0x2ca0c",
+      "bytes": 14,
+      "le_pointers": 2
+    },
+    {
+      "symbol": "gameplay_view_sprite_and_masks",
+      "object": "rview.obj",
+      "object_sha256": "9445ba9b08f7820d638e26f1ada8e3cf74c82e0f46b58b9108b56cc9f565a6db",
+      "sha256": "093f4d1545854304d1a3b76d2e6843daa15f18028c6286b9cf98fbe7f261df35",
+      "raw_offset": "0x5201a",
+      "loaded_address": "0x2ca1a",
+      "bytes": 10,
+      "le_pointers": 0
+    },
+    {
       "symbol": "gameplay_hud_toggle",
       "object": "rhud.obj",
       "object_sha256": "f79fa0683645c8b2fd94f8c642043171b92e0b770d1038e6a51e8a7aa6205088",
@@ -13428,6 +13608,16 @@
       "loaded_address": "0x2ceb1",
       "bytes": 7,
       "le_pointers": 1
+    },
+    {
+      "symbol": "gameplay_hud_cache_bypass",
+      "object": "rhud.obj",
+      "object_sha256": "f79fa0683645c8b2fd94f8c642043171b92e0b770d1038e6a51e8a7aa6205088",
+      "sha256": "1a733874bb9ae014df57b7a52078993dec9223fb7af91216d211d3f5788cf4c5",
+      "raw_offset": "0x524b8",
+      "loaded_address": "0x2ceb8",
+      "bytes": 2,
+      "le_pointers": 0
     },
     {
       "symbol": "gameplay_hud_clip_right",

@@ -393,3 +393,5 @@ check_player_prefix_fields {exe} {build} | pprefix
 check_player_horizontal_lane_fields {exe} {build} | phlane pentry pmouse
 check_player_prefix_tail_fields {exe} {build} | pptail pmfields
 check_render_gameplay_hud {exe} {build}/rhud.obj | rhud
+check_render_gameplay_view {exe} {build}/rview.obj | rview rviewfld
+check_render_gameplay_view_fields {exe} {build}/rviewfld.obj | rviewfld

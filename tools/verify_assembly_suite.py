@@ -6677,8 +6677,11 @@ ROUTINES.remove(_hud_original)
 _hud_name,_hud_source,_hud_file,_hud_base,_hud_size,_hud_fields=_hud_original
 _hud_offset,_hud_group_size=GROUP_SLICES.pop(_hud_name)
 _hud_data_sites=DATA_POINTER_SITES.pop(_hud_name,())
-_hud_model=json.loads((Path(__file__).parent/'data/render-gameplay-hud.json').read_text(encoding='utf-8'))
-_hud_sections=sorted((at-_hud_base,at-_hud_base+b-a) for _,a,b,at in _hud_model['sections'])
+_hud_sections=[]
+for _model_name in ('render-gameplay-hud','render-gameplay-view','render-gameplay-view-fields'):
+    _hud_model=json.loads((Path(__file__).parent/f'data/{_model_name}.json').read_text(encoding='utf-8'))
+    _hud_sections.extend((at-_hud_base,at-_hud_base+b-a) for _,a,b,at in _hud_model['sections'])
+_hud_sections.sort()
 _position=0
 for _begin,_end in _hud_sections+[(_hud_size,_hud_size)]:
     if not 0<=_position<=_begin<=_end<=_hud_size:
