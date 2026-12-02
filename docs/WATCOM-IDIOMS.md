@@ -867,3 +867,6 @@ Credit a real outer epilogue only through the same public's already-placed owner
 
 
 Watcom may end a public with a direct jump to another public's shared Boolean normalizer. Verify the complete object, exact public ownership and decoded transfer, and pin both SETcc operations plus the AND/RET tail. The vertical-target wrapper authorizes only its literal terminal jump; model metadata cannot enable the exception. Exclude all private normalization and transfer bytes from placement, and test the private Boolean's AND flags separately from the selected CMP flags. See tools/bind_player_vertical_target_fields.py.
+
+
+Watcom 10.5 can ignore a subregister parameter such as a short with parm[dx], load it from the stack and emit RET 4. Pass the genuine full EDX carrier as unsigned long and narrow explicitly at the two-byte store when upper bits are irrelevant. Verify the actual object ABI and preservation, not just the pragma. See src/fate/player_vertical_water_fields.c.

@@ -860,3 +860,5 @@ fate/player_entry_input pentinp
 fate/player_activation_fields pactfld
 fate/player_activation_tiles pactile
 fate/player_vertical_target_fields pvtarg
+fate/player_vertical_input_fields pvinput
+fate/player_vertical_water_fields pvwater

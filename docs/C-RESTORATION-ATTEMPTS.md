@@ -984,3 +984,8 @@ The late rotation/grouped-motion models emit 244/1,158 private bytes for 183/1,0
 ### Player movement context allocation
 
 Activation contexts cover 501 of 537 bytes and all 33 DATA sites; eight branches retain 36 assembly bytes. With Watcom 10.5 `/4r /s /or /bt=dos`, a full-context trial returning the genuine raw ESI and sequencing coordinate stores before RNG emits 553 bytes. It removes the ESI save, moves the inherited event from ESP+0x14 to +0x10, and chooses EDI rather than EBP for linked X. X/Y stores split across outgoing pushes; no retained branch matches its original displacement. Next recover the actual live save/home and argument staging before retrying branch layout; do not add padding or repeat the raw-ESI-return trial. Evidence: `work/player-activation-flow-next/REPORT.md`.
+
+
+### Vertical damping sign and final store
+
+The remaining 14-byte tail includes an eight-byte ADD/SBB/CMP/ADC sign producer and six-byte SUB [EDX+velocity],EAX. The full-context comparison form emits SETG/SETL. A separate unsigned volatile compound subtraction under Watcom 10.5 `/4r /s /or /bt=dos` emits 13 bytes, saves EBX, materializes the velocity base in EAX and moves the DATA field from +2 to +4. Arithmetic matches, but EAX is clobbered. Next preserve the real EAX sign as a returned value before testing address folding; do not repeat the void compound-store form. Keep the tail assembled. Evidence: `work/player-vertical-damping-store-next/REPORT.md`.

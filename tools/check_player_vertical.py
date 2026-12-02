@@ -10,6 +10,8 @@ from verify_c_leaf import bind_leaf_details,verify_leaf_relocations
 from check_player_entry import load
 import bind_player_vertical_sections as binder
 import bind_player_vertical_target_fields as target_fields
+import bind_player_vertical_input_fields as input_fields
+import bind_player_vertical_water_fields as water_fields
 from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE
 from unicorn.x86_const import *
 from check_start_hook import DS,image
@@ -165,7 +167,7 @@ def main(exe,build):
     blob=(build/'pvert.obj').read_bytes();binder.verify_context(blob)
     pointers=read_le_fixups(reference)['pointers'];refs=pointer_range(pointers,owner_start,owner_size)
     mixed=bytearray(owner);claimed=set();total=data=calls=0
-    for module,unit in ((binder,'pvert'),(target_fields,'pvtarg')):
+    for module,unit in ((binder,'pvert'),(target_fields,'pvtarg'),(input_fields,'pvinput'),(water_fields,'pvwater')):
         obj=(build/(unit+'.obj')).read_bytes();module.verify_context(obj)
         for symbol,a,b,address in module.SECTIONS:
             body,fields=module.bind_section(obj,symbol,address,{})
@@ -178,7 +180,7 @@ def main(exe,build):
             calls+=sum(relative for site,_,relative,_ in module.MODEL['fixups'] if a<=site<b)
             refs={p:v for p,v in refs.items() if not at<=p<at+len(body)}
             refs.update({at+p:v+DS for p,v in fields.items()})
-    assert (total,data,calls)==(465,32,3) and mixed==owner
+    assert (total,data,calls)==(591,43,3) and mixed==owner
     assert refs==pointer_range(pointers,owner_start,owner_size) and len(refs)==305
     memory=image(reference)
     original=load(owner[ENTRY-owner_start:END-owner_start],pointer_range(pointers,ENTRY,END-ENTRY))
@@ -216,7 +218,7 @@ def main(exe,build):
         except AssertionError:pass
         else:raise AssertionError('Vertical oracle accepted mutation')
     assert full_prefix_checks(reference,memory,blob)==22
-    print('PASS:465 C bytes,32 DATA,3 calls;132 original/placed/private phase triples;22 whole-private CALL/RET pairs;4 mutations;private frame ingress projected;actual RNG/RET-8 sound;clipmove ABI-stubbed')
+    print('PASS:591 C bytes,43 DATA,3 calls;132 original/placed/private phase triples;22 whole-private CALL/RET pairs;4 mutations;private frame ingress projected;actual RNG/RET-8 sound;clipmove ABI-stubbed')
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)

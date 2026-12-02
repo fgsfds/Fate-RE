@@ -6974,6 +6974,12 @@ def verify_compiler_groups(exe, directory, names=None):
     if selected('pvtarg'):
         from bind_player_vertical_target_fields import verify_context
         verify_context((directory/'pvtarg.obj').read_bytes())
+    if selected('pvinput'):
+        from bind_player_vertical_input_fields import verify_context
+        verify_context((directory/'pvinput.obj').read_bytes())
+    if selected('pvwater'):
+        from bind_player_vertical_water_fields import verify_context
+        verify_context((directory/'pvwater.obj').read_bytes())
     if selected('pweap'):
         from bind_player_weapon_sections import verify_context
         verify_context((directory/'pweap.obj').read_bytes())
@@ -7617,6 +7623,10 @@ OBJECT_NAMES.update({'activation_midpoint_linked_x': 'pactfld', 'activation_midp
 OBJECT_NAMES.update({'activation_wall_set_567': 'pactile', 'activation_wall_set_568': 'pactile', 'activation_sprite_set_568': 'pactile'})
 
 OBJECT_NAMES.update({'vertical_target_clock_ebp': 'pvtarg', 'vertical_target_deadline_cmp': 'pvtarg', 'vertical_target_z_ebp': 'pvtarg', 'vertical_target_z_cmp': 'pvtarg', 'vertical_target_add_96': 'pvtarg', 'vertical_target_z_delta': 'pvtarg'})
+
+OBJECT_NAMES.update({'vertical_control_player': 'pvinput', 'vertical_control_jump_bit_sign': 'pvinput', 'vertical_control_jump_run_eax': 'pvinput', 'vertical_control_jump_run_test': 'pvinput', 'vertical_control_jump_velocity_load': 'pvinput', 'vertical_control_jump_velocity_sub': 'pvinput', 'vertical_control_jump_fast_sign': 'pvinput', 'vertical_control_jump_velocity_store': 'pvinput', 'vertical_control_jump_velocity_lea': 'pvinput', 'vertical_control_duck_input_eax': 'pvinput', 'vertical_control_duck_bit_widen': 'pvinput', 'vertical_control_duck_clock': 'pvinput', 'vertical_control_duck_deadline_cmp': 'pvinput', 'vertical_control_duck_run_eax': 'pvinput', 'vertical_control_duck_run_test': 'pvinput', 'vertical_control_duck_fast_sign': 'pvinput'})
+
+OBJECT_NAMES.update({'vertical_water_word_offset': 'pvwater', 'vertical_water_read_hit_timer': 'pvwater', 'vertical_water_read_sector': 'pvwater', 'vertical_water_sector_base': 'pvwater', 'vertical_water_z_base': 'pvwater', 'vertical_water_sector_pointer': 'pvwater', 'vertical_water_z_pointer': 'pvwater', 'vertical_water_save_sector': 'pvwater', 'vertical_water_y_base': 'pvwater', 'vertical_water_reload_sector': 'pvwater', 'vertical_water_y_pointer': 'pvwater', 'vertical_water_x_pointer': 'pvwater', 'vertical_water_read_timer': 'pvwater', 'vertical_water_store_timer': 'pvwater', 'vertical_water_timer_carry': 'pvwater'})
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
