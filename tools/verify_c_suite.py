@@ -6959,6 +6959,9 @@ def verify_compiler_groups(exe, directory, names=None):
     if selected('benvpuls'):
         from bind_board_pulse_sections import verify_context
         verify_context((directory/'benvpuls.obj').read_bytes())
+    if selected('ppose'):
+        from bind_player_pose_sections import verify_context
+        verify_context((directory/'ppose.obj').read_bytes())
     if selected('pzmove'):
         from bind_player_z_sections import verify_context
         verify_context((directory/'pzmove.obj').read_bytes())
@@ -7570,6 +7573,8 @@ OBJECT_NAMES.update({'mouse_sample': 'pmouse', 'mouse_player': 'pmouse', 'mouse_
 OBJECT_NAMES.update({'vertical_player': 'pvert', 'vertical_hit_base': 'pvert', 'vertical_timer_scale': 'pvert', 'vertical_sector_tag': 'pvert', 'vertical_floor_kind': 'pvert', 'vertical_water_level': 'pvert', 'vertical_clip_type': 'pvert', 'vertical_clip_floor': 'pvert', 'vertical_clip_ceiling': 'pvert', 'vertical_clip_radius': 'pvert', 'vertical_clip_yvel': 'pvert', 'vertical_clip_xvel': 'pvert', 'vertical_clip_call': 'pvert', 'vertical_water_timer_test': 'pvert', 'vertical_water_timer_decrement': 'pvert', 'vertical_water_timer_read': 'pvert', 'vertical_water_sound': 'pvert', 'vertical_clamp': 'pvert', 'vertical_status': 'pvert', 'vertical_jump_input': 'pvert', 'vertical_jump_clear': 'pvert', 'vertical_jump_bit': 'pvert', 'vertical_jump_test': 'pvert', 'vertical_jump_speed_input': 'pvert', 'vertical_jump_clock': 'pvert', 'vertical_jump_deadline': 'pvert', 'vertical_jump_speed_mask': 'pvert', 'vertical_jump_clock_compare': 'pvert', 'vertical_jump_clearance': 'pvert', 'vertical_jump_target': 'pvert', 'vertical_jump_target_run': 'pvert', 'vertical_jump_velocity_test': 'pvert', 'vertical_jump_velocity_run_store': 'pvert', 'vertical_duck_clear': 'pvert', 'vertical_duck_bit': 'pvert', 'vertical_duck_test': 'pvert', 'vertical_duck_speed_input': 'pvert', 'vertical_duck_player': 'pvert', 'vertical_duck_offset': 'pvert', 'vertical_duck_deadline': 'pvert', 'vertical_duck_speed_mask': 'pvert', 'vertical_duck_target': 'pvert', 'vertical_duck_target_run': 'pvert', 'vertical_duck_velocity': 'pvert', 'vertical_duck_velocity_store': 'pvert', 'vertical_duck_velocity_run': 'pvert', 'vertical_velocity_index': 'pvert', 'vertical_delta_base': 'pvert', 'vertical_delta_store': 'pvert', 'vertical_damping_quarter': 'pvert'})
 
 OBJECT_NAMES.update({'z_integrate_floor': 'pzmove', 'z_global_hit_decay': 'pzmove', 'z_quiet_velocity': 'pzmove', 'z_quiet_defer_clear': 'pzmove'})
+
+OBJECT_NAMES.update({'pose_hit_clamp': 'ppose', 'pose_ceiling_clamp': 'ppose', 'pose_floor_clamp': 'ppose', 'pose_mode_test': 'ppose', 'pose_shrink_clear_high': 'ppose', 'pose_shrink_test_bit': 'ppose', 'pose_shrink_test': 'ppose', 'pose_shrink_offset': 'ppose', 'pose_shrink_view': 'ppose', 'pose_expand_clear_high': 'ppose', 'pose_expand_test_bit': 'ppose', 'pose_expand_test': 'ppose', 'pose_expand_view': 'ppose', 'pose_player_word_offset': 'ppose', 'pose_sprite_index_and_height': 'ppose', 'pose_setsprite_call': 'ppose', 'pose_reload_sprite_angle': 'ppose', 'pose_postcall_sector_test': 'ppose', 'pose_invalid_player_copy': 'ppose', 'pose_invalid_y_base': 'ppose', 'pose_invalid_player_offset': 'ppose', 'pose_invalid_sound_args': 'ppose', 'pose_valid_ceiling_compare': 'ppose', 'pose_valid_y_base_and_kind': 'ppose', 'pose_valid_sound_args': 'ppose', 'pose_valid_sound_call': 'ppose', 'pose_status_delta': 'ppose', 'pose_adjust_status_call': 'ppose'})
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

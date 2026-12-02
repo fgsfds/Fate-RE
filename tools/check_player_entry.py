@@ -11,7 +11,7 @@ from verify_c_leaf import TARGET_SHA256,bind_leaf_details,verify_leaf_relocation
 from bind_player_entry_sections import DATA,FUNCTIONS
 from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE
 from unicorn.x86_const import *
-ENTRY,END,FRAME,PRIVATE,CALLER=0x2b49f,0x2b659,0x3fe100,0x3fe400,0x3fee00
+ENTRY,END,FRAME,PRIVATE,CALLER=0x2b49f,0x2b659,0x3fe100,0x3fc000,0x3fee00
 MASK=0xffffffff
 REG=dict(eax=UC_X86_REG_EAX,ebx=UC_X86_REG_EBX,ecx=UC_X86_REG_ECX,edx=UC_X86_REG_EDX,esi=UC_X86_REG_ESI,edi=UC_X86_REG_EDI,ebp=UC_X86_REG_EBP,esp=UC_X86_REG_ESP,flags=UC_X86_REG_EFLAGS)
 ADDR={k:DS+v for k,v in dict(inputs=0x5ac8c,toggle=0x203e,flags=0x630ac,angles=0x6308c,mapping=0x62f2c,x=0x5ad9c,y=0x5ad5c,z=0x5ad1c,sectors=0x5acfc,sprites=0x2040a0,sine=0x2300a0).items()}
@@ -210,7 +210,9 @@ def state(case,memory):
         pack_into('<I',expected_frame,offset,initial[name])
     return initial,arrays,frame,expected,expected_frame,calls
 
-def replay(memory,code,case,private=False,extra_registers=None,*,state_factory=None,end=None,expected_esi=None,addresses=None):
+def replay(memory,code,case,private=False,extra_registers=None,*,state_factory=None,end=None,expected_esi=None,addresses=None,callback_handler=None):
+    if private and PRIVATE+len(code)>FRAME-256:
+        raise ValueError('Private movement context reaches the replay stack')
     uc=Uc(UC_ARCH_X86,UC_MODE_32);uc.mem_map(0,len(memory));uc.mem_write(0,bytes(memory))
     addresses=ADDR if addresses is None else addresses
     initial,arrays,frame,expected,expected_frame,wanted=(state_factory or state)(case,memory)
@@ -227,6 +229,7 @@ def replay(memory,code,case,private=False,extra_registers=None,*,state_factory=N
     def reg(name):return uc.reg_read(REG[name])
     def word(at):return unpack_from('<I',uc.mem_read(at,4))[0]
     def hook(machine,pc,size,data):
+        if callback_handler is not None and callback_handler(machine,pc,seen):return
         if pc not in (0x5291f,0x1351a,0x53edd,0x562f9):return
         sp=reg('esp');resume=word(sp);player=case.get('player',0)
         if pc==0x5291f:
