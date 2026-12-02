@@ -41,7 +41,7 @@ class PlayerEntrySections(unittest.TestCase):
                 self.assertEqual(module.verified_context_tables(blob,rows),())
                 with self.assertRaises(ValueError):module.verified_context_tables(blob,rows[:-1])
             counts.append((total,data,calls))
-        self.assertEqual(counts,[(96,7,1),(2,0,0)])
+        self.assertEqual(counts,[(98,7,1),(2,0,0)])
 
     def test_nine_byte_entry_and_private_return_are_complete_context(self):
         _,model=fixture(entry)
@@ -94,7 +94,7 @@ class PlayerEntrySections(unittest.TestCase):
 
     def test_outer_return_requires_the_same_real_entry_claim_and_literal_extent(self):
         blob,model=fixture(entry)
-        for sections in (entry.SECTIONS[1:],entry.SECTIONS[:-1],entry.SECTIONS+(entry.EXIT_SECTION,),
+        for sections in (entry.SECTIONS[1:],tuple(r for r in entry.SECTIONS if r!=entry.EXIT_SECTION),entry.SECTIONS+(entry.EXIT_SECTION,),
                          entry.SECTIONS[:-1]+(('player_entry_return_',0x430,0x439,0x2c433),),
                          entry.SECTIONS[:-1]+(('player_entry_return_',0x430,0x43a,0x2c432),)):
             entry.verify_context.cache_clear()

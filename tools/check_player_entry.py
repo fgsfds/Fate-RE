@@ -368,6 +368,7 @@ def main(exe,build):
     total=data=0
     for module,unit in (('bind_player_horizontal_sections','phoriz'),('bind_player_motion_fields','pmfields'),
             ('bind_player_geometry_sections','pgeom'),('bind_player_geometry_fields','pgfields'),
+            ('bind_player_prefix_fields','pprefix'),('bind_player_horizontal_lane_fields','phlane'),
             ('bind_player_entry_sections','pentry'),('bind_player_strafe_sections','pstrafe')):
         binder=import_module(module);blob=(build/(unit+'.obj')).read_bytes();binder.verify_context(blob)
         for symbol,a,b,address in binder.SECTIONS:
@@ -380,7 +381,7 @@ def main(exe,build):
             mixed[at:at+len(body)]=body;total+=len(body);data+=len(fields)
             refs={p:v for p,v in refs.items() if not at<=p<at+len(body)}
             refs.update({at+p:v+DS for p,v in fields.items()})
-    assert (total,data)==(820,60) and mixed==owner
+    assert (total,data)==(909,67) and mixed==owner
     assert refs==pointer_range(pointers,ENTRY,len(owner)) and len(refs)==305
     original=load(owner[:987],pointer_range(pointers,ENTRY,987))
     placed=load(mixed[:987],{p:v for p,v in refs.items() if p<987})
@@ -409,7 +410,7 @@ def main(exe,build):
         except AssertionError:mutations+=1
         else:raise AssertionError('Prefix oracle accepted mutation')
     assert mutations==3
-    print('PASS:98 entry/predicate C bytes including10 genuine return bytes,7 DATA,1 call;820 combined C bytes;22 original/placed/private prefix oracles,3 mutations;8 predicate ABI/flag triples;6 salted original/placed outer-return ABI cases;private locals projected')
+    print('PASS:100 entry/predicate C bytes including10 genuine return bytes,7 DATA,1 call;909 combined C bytes;22 original/placed/private prefix oracles,3 mutations;8 predicate ABI/flag triples;6 salted original/placed outer-return ABI cases;private locals projected')
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)

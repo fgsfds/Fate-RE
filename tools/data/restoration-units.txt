@@ -864,3 +864,5 @@ fate/player_vertical_input_fields pvinput
 fate/player_vertical_water_fields pvwater
 fate/player_pose_fields pposfld
 fate/player_use_fields pusefld
+fate/player_prefix_fields pprefix
+fate/player_horizontal_lane_fields phlane

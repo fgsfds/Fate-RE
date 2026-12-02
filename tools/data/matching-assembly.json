@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3285,
-  "unique_code_bytes": 139056,
-  "le_pointers": 7294,
+  "routines": 3275,
+  "unique_code_bytes": 138964,
+  "le_pointers": 7287,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -39994,64 +39994,28 @@
       "le_pointers": 0
     },
     {
-      "symbol": "player_motion_retained_3f",
+      "symbol": "player_motion_retained_56",
       "source": "src/fate/player_motion.asm",
       "binary": "player_motion.bin",
-      "sha256": "5b5fd41c438626e76257c0650fd6e522fb2b34ebf3ca0d7dc9bbd357bb6f4d98",
-      "bytes": 2,
-      "raw_offset": "0x50a2c",
-      "loaded_address": "0x2b42c",
-      "public_entry": "0x2b42c",
-      "binary_offset": 63,
+      "sha256": "8c2574892063f995fdf756bce07f46c1a5193e54cd52837ed91e32008ccf41ac",
+      "bytes": 1,
+      "raw_offset": "0x50a43",
+      "loaded_address": "0x2b443",
+      "public_entry": "0x2b443",
+      "binary_offset": 86,
       "le_pointers": 0
     },
     {
-      "symbol": "player_motion_retained_46",
+      "symbol": "player_motion_retained_64",
       "source": "src/fate/player_motion.asm",
       "binary": "player_motion.bin",
-      "sha256": "ac6c65ab92af93388dd8a24563b00da5953af3201bf49f90b0815cbe43ee88a2",
-      "bytes": 3,
-      "raw_offset": "0x50a33",
-      "loaded_address": "0x2b433",
-      "public_entry": "0x2b433",
-      "binary_offset": 70,
+      "sha256": "8de0b3c47f112c59745f717a626932264c422a7563954872e237b223af4ad643",
+      "bytes": 1,
+      "raw_offset": "0x50a51",
+      "loaded_address": "0x2b451",
+      "public_entry": "0x2b451",
+      "binary_offset": 100,
       "le_pointers": 0
-    },
-    {
-      "symbol": "player_motion_retained_4e",
-      "source": "src/fate/player_motion.asm",
-      "binary": "player_motion.bin",
-      "sha256": "409d4c75de0bc2ebbf0eeb93b2c199891847a8df909a32b7a7aa0ba763d66e1d",
-      "bytes": 27,
-      "raw_offset": "0x50a3b",
-      "loaded_address": "0x2b43b",
-      "public_entry": "0x2b43b",
-      "binary_offset": 78,
-      "le_pointers": 3
-    },
-    {
-      "symbol": "player_motion_retained_6e",
-      "source": "src/fate/player_motion.asm",
-      "binary": "player_motion.bin",
-      "sha256": "f93a2b52b55b0aed4e21486f9e2bda8bdb2c3cba2937d990a7a972df7594fce7",
-      "bytes": 11,
-      "raw_offset": "0x50a5b",
-      "loaded_address": "0x2b45b",
-      "public_entry": "0x2b45b",
-      "binary_offset": 110,
-      "le_pointers": 1
-    },
-    {
-      "symbol": "player_motion_retained_7e",
-      "source": "src/fate/player_motion.asm",
-      "binary": "player_motion.bin",
-      "sha256": "f980c7d29e96da97bfb91f25a5459f95e876703bea23c1e6eac2ffdcfaff80f9",
-      "bytes": 14,
-      "raw_offset": "0x50a6b",
-      "loaded_address": "0x2b46b",
-      "public_entry": "0x2b46b",
-      "binary_offset": 126,
-      "le_pointers": 2
     },
     {
       "symbol": "player_motion_retained_ad",
@@ -40090,66 +40054,6 @@
       "le_pointers": 0
     },
     {
-      "symbol": "player_motion_retained_e2",
-      "source": "src/fate/player_motion.asm",
-      "binary": "player_motion.bin",
-      "sha256": "634890882d8cef713dc4bf700a66a18f280a296e44773cb613c83450f4660292",
-      "bytes": 3,
-      "raw_offset": "0x50acf",
-      "loaded_address": "0x2b4cf",
-      "public_entry": "0x2b4cf",
-      "binary_offset": 226,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "player_motion_retained_f7",
-      "source": "src/fate/player_motion.asm",
-      "binary": "player_motion.bin",
-      "sha256": "33ad64504a798b37e760508feb58358e2ceaec1a5d0db5af2155a499a007ee1b",
-      "bytes": 5,
-      "raw_offset": "0x50ae4",
-      "loaded_address": "0x2b4e4",
-      "public_entry": "0x2b4e4",
-      "binary_offset": 247,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "player_motion_retained_108",
-      "source": "src/fate/player_motion.asm",
-      "binary": "player_motion.bin",
-      "sha256": "13243734af30b6b3ba615f9127446fb468d55170c26fa5a5ab54aa81aee167dc",
-      "bytes": 2,
-      "raw_offset": "0x50af5",
-      "loaded_address": "0x2b4f5",
-      "public_entry": "0x2b4f5",
-      "binary_offset": 264,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "player_motion_retained_130",
-      "source": "src/fate/player_motion.asm",
-      "binary": "player_motion.bin",
-      "sha256": "4dd493ba4eb49a1b6740b7a85467e9ecafabb401a4405e1b39ed175fbd182190",
-      "bytes": 13,
-      "raw_offset": "0x50b1d",
-      "loaded_address": "0x2b51d",
-      "public_entry": "0x2b51d",
-      "binary_offset": 304,
-      "le_pointers": 1
-    },
-    {
-      "symbol": "player_motion_retained_14e",
-      "source": "src/fate/player_motion.asm",
-      "binary": "player_motion.bin",
-      "sha256": "6a7681e9807a2523589216c4fe90d7cd18f959943ae12dada9c2cb5d64c110bb",
-      "bytes": 3,
-      "raw_offset": "0x50b3b",
-      "loaded_address": "0x2b53b",
-      "public_entry": "0x2b53b",
-      "binary_offset": 334,
-      "le_pointers": 0
-    },
-    {
       "symbol": "player_motion_retained_166",
       "source": "src/fate/player_motion.asm",
       "binary": "player_motion.bin",
@@ -40159,18 +40063,6 @@
       "loaded_address": "0x2b553",
       "public_entry": "0x2b553",
       "binary_offset": 358,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "player_motion_retained_1b2",
-      "source": "src/fate/player_motion.asm",
-      "binary": "player_motion.bin",
-      "sha256": "440db02ad7b1e9748bfb28c0da2ce0c4650406b33bb739f14d922e2efbcdea21",
-      "bytes": 2,
-      "raw_offset": "0x50b9f",
-      "loaded_address": "0x2b59f",
-      "public_entry": "0x2b59f",
-      "binary_offset": 434,
       "le_pointers": 0
     },
     {
@@ -40189,8 +40081,8 @@
       "symbol": "player_motion_retained_1f5",
       "source": "src/fate/player_motion.asm",
       "binary": "player_motion.bin",
-      "sha256": "deca4993bd92e29a7216cfd8d38b3050a9b25e046374ee7d5a449a636c29126b",
-      "bytes": 9,
+      "sha256": "0713227015418cc213ab72663fb7e97eecbd37475376361917869b88e2bf2933",
+      "bytes": 2,
       "raw_offset": "0x50be2",
       "loaded_address": "0x2b5e2",
       "public_entry": "0x2b5e2",
@@ -40219,18 +40111,6 @@
       "loaded_address": "0x2b635",
       "public_entry": "0x2b635",
       "binary_offset": 584,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "player_motion_retained_251",
-      "source": "src/fate/player_motion.asm",
-      "binary": "player_motion.bin",
-      "sha256": "d3d89f0058477409ff2336ec40c70bbc837b77eb30f9aa6f3a17675258a26ab0",
-      "bytes": 2,
-      "raw_offset": "0x50c3e",
-      "loaded_address": "0x2b63e",
-      "public_entry": "0x2b63e",
-      "binary_offset": 593,
       "le_pointers": 0
     },
     {

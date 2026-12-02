@@ -6986,6 +6986,12 @@ def verify_compiler_groups(exe, directory, names=None):
     if selected('pusefld'):
         from bind_player_use_fields import verify_context
         verify_context((directory/'pusefld.obj').read_bytes())
+    if selected('pprefix'):
+        from bind_player_prefix_fields import verify_context
+        verify_context((directory/'pprefix.obj').read_bytes())
+    if selected('phlane'):
+        from bind_player_horizontal_lane_fields import verify_context
+        verify_context((directory/'phlane.obj').read_bytes())
     if selected('pweap'):
         from bind_player_weapon_sections import verify_context
         verify_context((directory/'pweap.obj').read_bytes())
@@ -7641,6 +7647,14 @@ OBJECT_NAMES.update({'pose_invalid_status_delta': 'ppose', 'pose_invalid_status_
 OBJECT_NAMES.update({'pose_valid_sound_sample':'ppose','pose_invalid_sound_call':'ppose'})
 
 OBJECT_NAMES.update({'use_fields_previous_lotag': 'pusefld', 'use_fields_held_input': 'pusefld', 'use_fields_held_use_bit': 'pusefld', 'use_fields_release_held': 'pusefld', 'use_fields_query_input': 'pusefld', 'use_fields_query_use_bit': 'pusefld', 'use_fields_query_lotag': 'pusefld', 'use_fields_query_overpic': 'pusefld', 'use_fields_set_overpic': 'pusefld', 'use_fields_query_pic': 'pusefld', 'use_fields_set_pic': 'pusefld', 'use_fields_heal_word_offset': 'pusefld', 'use_fields_heal_timer_carrier': 'pusefld', 'use_fields_heal_player_offset': 'pusefld', 'use_fields_heal_status_player': 'pusefld'})
+
+OBJECT_NAMES.update({'deferred_clip_fields_player': 'pprefix', 'deferred_clip_fields_coordinate_offset': 'pprefix', 'deferred_clip_fields_read_y': 'pprefix', 'deferred_clip_fields_sector_pointer': 'pprefix', 'deferred_clip_fields_z_base': 'pprefix', 'deferred_clip_fields_read_x': 'pprefix', 'deferred_clip_fields_z_pointer': 'pprefix', 'deferred_clip_fields_save_z': 'pprefix', 'deferred_clip_fields_reload_z': 'pprefix', 'deferred_clip_fields_y_pointer': 'pprefix', 'deferred_clip_fields_x_pointer': 'pprefix', 'deferred_clip_fields_save_hit': 'pprefix', 'deferred_clip_fields_set_active': 'pprefix'})
+
+OBJECT_NAMES.update({'horizontal_lane_input_index': 'phlane', 'horizontal_lane_zero_x': 'phlane', 'horizontal_lane_cosine_product': 'phlane', 'horizontal_lane_angle_word': 'phlane', 'horizontal_lane_project_x': 'phlane', 'horizontal_lane_add_strafe': 'phlane', 'horizontal_lane_velocity_x': 'phlane', 'horizontal_lane_velocity_store_value': 'phlane', 'horizontal_lane_tagged_x': 'phlane'})
+
+OBJECT_NAMES.update({'entry_copy_forward_angle_player': 'pentry', 'mouse_check_up_mask': 'pmouse', 'mouse_check_up_predicate': 'pmouse', 'mouse_horizontal_run_predicate': 'pmouse'})
+
+OBJECT_NAMES.pop('mouse_check_up',None)
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
