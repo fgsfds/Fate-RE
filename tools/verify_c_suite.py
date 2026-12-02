@@ -6986,6 +6986,15 @@ def verify_compiler_groups(exe, directory, names=None):
     if selected('pusefld'):
         from bind_player_use_fields import verify_context
         verify_context((directory/'pusefld.obj').read_bytes())
+    if selected('rselect'):
+        from bind_render_gameplay_selection import verify_context
+        verify_context((directory/'rselect.obj').read_bytes())
+    if selected('rangle'):
+        from bind_render_gameplay_angle import verify_context
+        verify_context((directory/'rangle.obj').read_bytes())
+    if selected('rangsum'):
+        from bind_render_camera_angle_sum import verify_context
+        verify_context((directory/'rangsum.obj').read_bytes())
     if selected('rcamera'):
         from bind_render_gameplay_coordinates import verify_context
         verify_context((directory/'rcamera.obj').read_bytes())
@@ -7704,6 +7713,8 @@ OBJECT_NAMES.update({'viewport_common_inputs': 'vport', 'viewport_common_edges':
 
 OBJECT_NAMES.update({'viewport_case_quad_zero_half_right': 'vport', 'viewport_case_column_zero_left': 'vport', 'viewport_case_quad_one_right': 'vport', 'viewport_case_upper_row_top': 'vport', 'viewport_case_quad_two_left': 'vport', 'viewport_case_quad_three_right': 'vport', 'viewport_case_grid_zero_bounds': 'vport', 'viewport_case_grid_one_bounds': 'vport', 'viewport_case_grid_one_half_right': 'vport', 'viewport_case_grid_two_bounds': 'vport', 'viewport_case_grid_three_bounds': 'vport', 'viewport_case_grid_four_bounds': 'vport', 'viewport_case_grid_five_top': 'vport', 'viewport_case_grid_five_nine_left': 'vport', 'viewport_case_second_column_half_right': 'vport', 'viewport_case_grid_six_bounds': 'vport', 'viewport_case_grid_seven_bounds': 'vport', 'viewport_case_grid_seven_eleven_left': 'vport', 'viewport_case_grid_eight_bounds': 'vport', 'viewport_case_grid_nine_bottom': 'vport', 'viewport_case_grid_ten_bottom': 'vport', 'viewport_case_grid_ten_fourteen_right': 'vport', 'viewport_case_grid_eleven_bounds': 'vport', 'viewport_case_grid_twelve_top': 'vport', 'viewport_case_grid_twelve_horizontal': 'vport', 'viewport_case_grid_thirteen_bounds': 'vport', 'viewport_case_grid_fourteen_top': 'vport', 'viewport_case_grid_fifteen_bounds': 'vport', 'viewport_case_pool_top_origin': 'vpcase', 'viewport_case_pool_quad_two_bottom': 'vpcase', 'viewport_case_pool_last_column_bottom': 'vpcase', 'viewport_case_pool_grid_twelve_bottom': 'vpcase', 'viewport_case_pool_grid_thirteen_bottom': 'vpcase', 'viewport_case_pool_grid_fourteen_bottom': 'vpcase'})
 
+OBJECT_NAMES.update({'selection_mode_test': 'rselect', 'selection_count_test': 'rselect', 'selection_network_test': 'rselect', 'selection_clear_loop': 'rselect', 'selection_focus_xy': 'rselect', 'selection_focus_rounds': 'rselect', 'selection_score_minimum': 'rselect', 'selection_score_first_player': 'rselect', 'selection_score_visible_test': 'rselect', 'selection_score_displacements': 'rselect', 'selection_score_weight_and_motion': 'rselect', 'selection_score_next_test': 'rselect', 'selection_age_loop': 'rselect', 'selection_winner_age_reset': 'rselect', 'selection_winner_mark_view': 'rselect', 'selection_all_set_flag': 'rselect', 'selection_all_first': 'rselect', 'selection_all_next': 'rselect', 'selection_split_first': 'rselect', 'selection_view_visible_test': 'rselect'})
+OBJECT_NAMES.update({'camera_angle_current': 'rangle', 'camera_angle_delta': 'rangle', 'camera_angle_previous_word': 'rangle', 'camera_mode_clear': 'rangle', 'camera_mode_read': 'rangle', 'camera_angle_store': 'rangle', 'camera_angle_sum_value': 'rangsum'})
 OBJECT_NAMES.update({'camera_x_inputs': 'rcamera', 'camera_x_y_stage': 'rcamera', 'camera_y_prior': 'rcamera', 'camera_y_z_stage': 'rcamera', 'camera_y_store': 'rcamera', 'camera_z_horizon': 'rcamera', 'camera_horizon_zoom': 'rcamera', 'camera_zoom_finish': 'rcamera', 'camera_prior_z_read': 'rcamfld', 'camera_z_delta_value': 'rcamfld'})
 OBJECT_NAMES.update({'clamp_temporary': 'rsetup', 'clamp_upper_cmp': 'rsetup', 'clamp_upper_value': 'rsetup', 'clamp_lower_value': 'rsetup', 'fraction_store': 'rsetup', 'interpolation_callbacks': 'rsetup'})
 OBJECT_NAMES.update({'render_ripple_request': 'rmid', 'render_listener_format': 'rmid', 'render_listener_length_scale': 'rmid', 'render_listener_screen_half': 'rmid', 'render_listener_draw': 'rmid'})

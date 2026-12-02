@@ -404,3 +404,5 @@ check_render_gameplay_middle {exe} {build}/rmid.obj | rmid
 check_render_gameplay_setup {exe} {build}/rsetup.obj | rsetup
 check_render_gameplay_coordinates {exe} {build}/rcamera.obj | rcamera
 check_render_camera_z_fields {exe} {build}/rcamfld.obj | rcamfld
+check_render_gameplay_angle {exe} {build}/rangle.obj {build}/rangsum.obj | rangle rangsum
+check_render_gameplay_selection {exe} {build}/rselect.obj | rselect

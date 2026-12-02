@@ -1,0 +1,122 @@
+{
+  "size": 86,
+  "sha256": "51a9c6b3d36572271a801e276b53f7405e6f8f7178f66da291941e9f3a4d7f18",
+  "publics": [
+    [
+      1,
+      0,
+      "render_gameplay_angle_"
+    ]
+  ],
+  "externals": [
+    null,
+    "_player_angle",
+    "_previous_angle",
+    "_smoothratio",
+    "_player_mode"
+  ],
+  "flat_groups": [
+    2
+  ],
+  "data": {
+    "_player_angle": 405644,
+    "_previous_angle": 133628,
+    "_smoothratio": 487612,
+    "_player_mode": 405276
+  },
+  "functions": {},
+  "fixups": [
+    [
+      7,
+      "_player_angle",
+      false,
+      0
+    ],
+    [
+      20,
+      "_previous_angle",
+      false,
+      0
+    ],
+    [
+      33,
+      "_smoothratio",
+      false,
+      0
+    ],
+    [
+      56,
+      "_previous_angle",
+      false,
+      0
+    ],
+    [
+      72,
+      "_player_mode",
+      false,
+      0
+    ]
+  ],
+  "owner_bounds": [
+    181657,
+    181728
+  ],
+  "owner_boundaries": [
+    181657,
+    181665,
+    181669,
+    181674,
+    181682,
+    181684,
+    181689,
+    181695,
+    181700,
+    181702,
+    181706,
+    181714,
+    181716,
+    181718,
+    181724,
+    181728
+  ],
+  "continuations": {},
+  "branches": [],
+  "sections": [
+    [
+      "camera_angle_current",
+      3,
+      11,
+      181657
+    ],
+    [
+      "camera_angle_delta",
+      11,
+      42,
+      181669
+    ],
+    [
+      "camera_angle_previous_word",
+      52,
+      60,
+      181706
+    ],
+    [
+      "camera_mode_clear",
+      66,
+      68,
+      181716
+    ],
+    [
+      "camera_mode_read",
+      70,
+      76,
+      181718
+    ],
+    [
+      "camera_angle_store",
+      78,
+      82,
+      181724
+    ]
+  ]
+}
