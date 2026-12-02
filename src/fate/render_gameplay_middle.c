@@ -45,7 +45,7 @@ extern void draw_screen_text(long, long, long, long, const char *, int);
 #pragma aux draw_screen_text parm routine [eax] [edx] [ebx] [ecx] [] modify exact [eax ebx ecx edx];
 extern int format_string(char *, const char *, ...);
 #pragma aux format_string parm caller [] value [eax] modify exact [eax];
-extern unsigned long measure_message(const char *);
+extern unsigned measure_message(const char *);
 #pragma aux measure_message parm [eax] value [eax] modify exact [eax];
 
 /* Byte and pointer identities name values already held in these registers. */

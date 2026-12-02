@@ -94,4 +94,18 @@ long render_view_fields_world_horizon(volatile RenderViewFrame frame) { return f
 long render_view_fields_world_y(volatile RenderHorizonPushedFrame frame);
 #pragma aux render_view_fields_world_y parm caller [] value [edx] modify exact [edx];
 long render_view_fields_world_y(volatile RenderHorizonPushedFrame frame) { return frame.owner.frame.interpolated_y; }
+
+/* The map calls use the same frame without outgoing room arguments. */
+long render_view_fields_map_angle(volatile RenderViewFrame frame);
+#pragma aux render_view_fields_map_angle parm caller [] value [ecx] modify exact [ecx];
+long render_view_fields_map_angle(volatile RenderViewFrame frame)
+{
+    return frame.interpolated_angle.word;
+}
+long render_view_fields_map_zoom(volatile RenderViewFrame frame);
+#pragma aux render_view_fields_map_zoom parm caller [] value [eax] modify exact [eax];
+long render_view_fields_map_zoom(volatile RenderViewFrame frame)
+{
+    return frame.interpolated_scale;
+}
 #endif

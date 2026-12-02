@@ -9,7 +9,7 @@ class RenderClipWeaponContexts(unittest.TestCase):
     def tearDown(self):
         clip.verify_context.cache_clear();weapon.verify_context.cache_clear()
 
-    def test_complete_contexts_bind211_bytes_with16_data_sites(self):
+    def test_complete_contexts_bind227_bytes_with16_data_sites(self):
         total=data=0
         for module in (clip,weapon):
             blob,model=fixture(module)
@@ -17,7 +17,7 @@ class RenderClipWeaponContexts(unittest.TestCase):
                 for name,a,b,at in module.SECTIONS:
                     body,fields=module.bind_section(blob,name,at,{})
                     total+=len(body);data+=len(fields)
-        self.assertEqual((total,data),(211,16))
+        self.assertEqual((total,data),(227,18))
 
     def test_every_complete_context_byte_is_guarded(self):
         for module in (clip,weapon):

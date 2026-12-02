@@ -78,7 +78,11 @@ CONTRACTS={
  'world_horizon':(0,12,80,4,'edi'),'world_angle':(-4,80,84,2,'ecx'),
  'world_y':(-8,16,88,4,'edx'),'world_x':(-8,20,88,4,'eax'),
  'world_reload_y':(0,16,80,4,'edx'),'world_reload_x':(0,20,80,4,'eax'),
- 'world_z':(-4,8,84,4,'ebx')}
+ 'world_z':(-4,8,84,4,'ebx'),
+ 'map_zoom':(0,4,80,4,'eax'),
+ 'map_angle_before':(0,80,80,2,'ecx'),'map_angle_overlay':(0,80,80,2,'ecx'),
+ 'map_y_before':(0,16,80,4,'edx'),'map_y_overlay':(0,16,80,4,'edx'),
+ 'map_x_before':(0,20,80,4,'eax'),'map_x_overlay':(0,20,80,4,'eax')}
 
 def main(exe,obj_path,z_path):
     if not __debug__: raise RuntimeError('Assertions must remain enabled')
@@ -108,8 +112,8 @@ def main(exe,obj_path,z_path):
                         replay(placed,0,CODE+len(placed),False,cut,slot,value,flags)
                         replay(private,a,RETURN,True,cut,slot,value,flags)
                         count+=1
-    assert count==588
-    print('PASS:58 C frame bytes;588 guarded original/placed/private real CALL triples;80/84/88-byte caller cleanup,exact signed-word/dword reads,all registers andflags;no gameplay callbacks')
+    assert count==882
+    print('PASS:88 C frame bytes;882 guarded original/placed/private real CALL triples;80/84/88-byte caller cleanup,exact signed-word/dword reads,all registers andflags;no gameplay callbacks')
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)

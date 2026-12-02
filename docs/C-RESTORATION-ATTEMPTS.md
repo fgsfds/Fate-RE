@@ -997,7 +997,7 @@ With `/4r /s /or /bt=dos`, the whole view context saves ESI/EDI and an angle scr
 
 ### Renderer middle frame and map scaling
 
-The 565-byte middle phase emits a 584-byte context with Watcom 10.5 `/4r /s /or /bt=dos`. At owner 0x2cf2b, the original `MOVSX EAX,word [ESP]` becomes `MOVSX ECX,word [ESP+8]`: the private return/EBP save shift the frame, and the player lifetime uses a different register. The signed scale surrogate also emits three divisions instead of the original wide multiply/divide. Recover the actual owner frame and player/zoom lifetimes before another whole-phase trial; do not compensate with padding or false callee clobbers. Evidence: `work/render-gameplay-middle-next/REPORT.md` and `attempt-1/bound-virtual.disasm`.
+The 565-byte middle phase emits a 584-byte context with Watcom 10.5 `/4r /s /or /bt=dos`. Separate contexts cover the complete sector-visibility operation and the map frame reads. The remaining map scale still needs the original ESI player and EBP zoom lifetimes: the signed C surrogate emits three divisions instead of the wide multiply/divide. Recover that wide product and surrounding frame before another whole-phase trial; do not compensate with padding or false callee clobbers. Evidence: `work/render-gameplay-middle-next/REPORT.md` and `attempt-1/bound-virtual.disasm`.
 
 
 ### Split-view routing and frame layout
@@ -1007,7 +1007,7 @@ The isolated 518-byte selection model emits 529 bytes under Watcom 10.5 `/4r /s 
 
 ### World frame and argument staging
 
-The 774-byte region emits an 833-byte context with `/4r /s /or /bt=dos`. The split counter read has a four-byte private bias; the single-view body has a 20-byte bias, uses EAX instead of EBP for the cached handle, and explicitly masks shift counts. Recover genuine owner-frame and carrier lifetimes before consolidating the remaining frame accesses, clip loops and call arguments. The separate 76-byte clip suffix restores 107 of 131 loop bytes. The remaining 24 bytes require the original EDX minimum/store lifetime and pre-loop/back-edge layout; preserve the successful trailing width checks. Preserve chronological clip reads and the 200-by-320 rectangular tile orientation. Evidence: `work/render-gameplay-world-next/REPORT.md` and `work/render-gameplay-world-corrected-next/attempt-1/placement.json`.
+The 774-byte region emits an 833-byte context with `/4r /s /or /bt=dos`. The split counter read has a four-byte private bias; the single-view body has a 20-byte bias, uses EAX instead of EBP for the cached handle, and explicitly masks shift counts. Recover genuine owner-frame and carrier lifetimes before consolidating the remaining frame accesses, clip loops and call arguments. The separate clip contexts restore 123 of 131 loop bytes, including the complete 48-byte post-draw loop. The remaining eight bytes are two minimum register transfers and the pre-draw entry/back-edge branches; preserve the successful trailing width checks. Preserve chronological clip reads and the 200-by-320 rectangular tile orientation. Evidence: `work/render-gameplay-world-next/REPORT.md` and `work/render-gameplay-world-corrected-next/attempt-1/placement.json`.
 
 ### Timed-message offset and width registers
 
@@ -1017,3 +1017,8 @@ The 200-byte phase emits 205 bytes with `/4r /s /or /bt=dos`. The natural ESI sa
 ### Weapon-overlay outgoing argument staging
 
 Watcom 10.5 `/4r /s /or /bt=dos` emits 134 bytes for the 115-byte phase; 104 are qualified. The private EDI save and X local keep Y in EDI rather than the original EAX and defer both outgoing pushes. The remaining 11 bytes are the enabled branch and Y/push staging. Recover the real caller argument lifetimes before consolidating this prefix; preserve the ordered signed input/sector reads and the callee's RET 8. Evidence: `work/render-weapon-staging-next/attempt-2/`.
+
+
+### Listener guard routing
+
+Watcom 10.5 `/4r /s /or /bt=dos` emits a 152-byte caller-cleaned context and qualifies 78 of 90 listener-rank bytes. The first guard uses short JGE around a private RET rather than the owner's near JL to 0x2d133; the equality guard similarly inverts the near exit. The two six-byte owner branches remain assembly. Recover their genuine outer continuation before consolidating the guards; keep the exact comparisons, signed link traversal and unsigned ordinal updates. Evidence: `work/render-listener-rank-next/attempt-2/placement.json`.

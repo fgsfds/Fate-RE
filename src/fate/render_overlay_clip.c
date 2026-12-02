@@ -90,3 +90,12 @@ check_width:
         goto draw_column;
     return column;
 }
+
+/* Store the chosen low word at the already computed screen column. */
+extern volatile short startdmost[];
+void render_overlay_clip_store(long column, long edge);
+#pragma aux render_overlay_clip_store parm [eax] [edx] modify exact [];
+void render_overlay_clip_store(long column, long edge)
+{
+    startdmost[column] = (short)edge;
+}

@@ -31,7 +31,7 @@ def images(reference,obj):
         assert body==owner[at-OWNER:at-OWNER+b-a]
         verify_leaf_relocations(body,fields,pointers,at,code_bindings={})
         placed[at-OWNER:at-OWNER+b-a]=body;total+=len(body)
-    assert total==107 and placed==owner
+    assert total==123 and placed==owner
     original=bytearray(owner)
     for at,target in pointers.between(OWNER,END):
         pack_into('<I',original,at-OWNER,target);pack_into('<I',placed,at-OWNER,target)
@@ -119,6 +119,35 @@ def replay(image,kind,case,private=False):
     assert bytes(cpu.mem_read(F-0x80,len(stack)))==expected_stack
     return regs[:7]+regs[8:],events
 
+
+def replay_store(image,kind,column,edge,flags,private=False):
+    cpu=Uc(UC_ARCH_X86,UC_MODE_32);cpu.mem_map(0x10000,0x400000)
+    cpu.mem_write(PRIVATE if private else OWNER,image)
+    stack=bytearray((i*73+43)&255 for i in range(0x200))
+    cpu.mem_write(F-0x80,bytes(stack))
+    table=bytearray((i*37+9)&255 for i in range(1024))
+    cpu.mem_write(address('startdmost'),bytes(table))
+    registers=list(SEED);registers[0]=column;registers[3]=edge;registers[8]=flags
+    for reg,value in zip(REGS,registers):cpu.reg_write(reg,value)
+    events=[]
+    cpu.hook_add(UC_HOOK_MEM_READ|UC_HOOK_MEM_WRITE,
+        lambda uc,access,at,size,value,data:events.append((access,at,size)))
+    start=0x2cba8 if kind=='before' else 0x2ccc1
+    stop=start+8
+    if private:
+        cpu.mem_write(CALLER,b'\xe8'+pack('<i',PRIVATE+145-RETURN))
+        start,stop=CALLER,RETURN
+        pack_into('<I',stack,0x7c,RETURN)
+    cpu.emu_start(start,stop,count=4)
+    assert cpu.reg_read(UC_X86_REG_EIP)==stop
+    assert tuple(cpu.reg_read(r) for r in REGS)==tuple(registers)
+    pack_into('<H',table,column*2,edge&0xffff)
+    assert bytes(cpu.mem_read(address('startdmost'),len(table)))==table
+    assert bytes(cpu.mem_read(F-0x80,len(stack)))==stack
+    expected=[(UC_MEM_WRITE,address('startdmost')+column*2,2)]
+    if private:expected=[(UC_MEM_WRITE,F-4,4)]+expected+[(UC_MEM_READ,F-4,4)]
+    assert events==expected
+
 def main(exe,obj):
     if not __debug__:raise RuntimeError('Assertions must remain enabled')
     original,placed,private=images(exe.read_bytes(),obj.read_bytes())
@@ -127,7 +156,18 @@ def main(exe,obj):
             expected=replay(original,kind,case)
             assert replay(placed,kind,case)==expected
             assert replay(private,kind,case,True)==expected
-    print('PASS:107 native clip bytes;16 scalar/original/placed/private CALL cases;live signed width and bottom, wrap and clamp, full GPRs/flags, frame/table guards, real EBP result and 76-byte cleanup;no callbacks')
+    store_cases=0
+    for kind in ('before','after'):
+        for column in (0,319):
+            for edge in (0xdead8000,0xabc7ffff,0xfff00001,0x7fff7fff):
+                for flags in (0x202,0x246,0xed7):
+                    replay_store(original,kind,column,edge,flags)
+                    replay_store(placed,kind,column,edge,flags)
+                    replay_store(private,kind,column,edge,flags,True)
+                    store_cases+=1
+    assert store_cases==48
+    print('PASS:48 isolated store original/placed/private CALL triples;full EDX carrier,word truncation,all GPRs/flags,table and return guards')
+    print('PASS:123 native clip bytes;16 scalar/original/placed/private CALL cases;live signed width and bottom, wrap and clamp, full GPRs/flags, frame/table guards, real EBP result and 76-byte cleanup;no callbacks')
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)

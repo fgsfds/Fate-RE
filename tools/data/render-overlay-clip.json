@@ -1,6 +1,6 @@
 {
-  "size": 145,
-  "sha256": "8d650706a5f25daf791f9962446ce2b5e9dc9054d058cfd32dd5864b79907b71",
+  "size": 154,
+  "sha256": "15496e0ecd4e59579dd0ff24f33cb282f584b763675401fc69fdd6d73a0a68f4",
   "publics": [
     [
       1,
@@ -11,6 +11,11 @@
       1,
       90,
       "render_overlay_clip_after_"
+    ],
+    [
+      1,
+      145,
+      "render_overlay_clip_store_"
     ]
   ],
   "externals": [
@@ -78,6 +83,12 @@
     [
       135,
       "_overlay_width",
+      false,
+      0
+    ],
+    [
+      149,
+      "_startdmost",
       false,
       0
     ]
@@ -1015,6 +1026,12 @@
       183205
     ],
     [
+      "world_pre_overlay_clip_store",
+      145,
+      153,
+      183208
+    ],
+    [
       "world_pre_overlay_clip_width",
       77,
       86,
@@ -1063,10 +1080,22 @@
       183486
     ],
     [
+      "world_post_overlay_clip_store",
+      145,
+      153,
+      183489
+    ],
+    [
       "world_post_overlay_clip_width_and_branch",
       132,
       143,
       183497
+    ]
+  ],
+  "source_reuse": [
+    [
+      "world_pre_overlay_clip_store",
+      "world_post_overlay_clip_store"
     ]
   ]
 }

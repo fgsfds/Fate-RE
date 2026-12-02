@@ -889,3 +889,6 @@ fate/render_gameplay_player_parameter rparam
 
 fate/render_overlay_clip rclip
 fate/render_gameplay_weapon rweapon
+
+fate/render_listener_rank rlisten
+fate/render_sector_visibility rsector

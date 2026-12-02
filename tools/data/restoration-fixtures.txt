@@ -413,3 +413,6 @@ check_render_player_parameter {exe} {build}/rparam.obj | rparam
 
 check_render_overlay_clip {exe} {build}/rclip.obj | rclip
 check_render_gameplay_weapon {exe} {build}/rweapon.obj | rweapon
+
+check_render_listener_rank {exe} {build}/rlisten.obj | rlisten
+check_render_sector_visibility {exe} {build}/rsector.obj | rsector

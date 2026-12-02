@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3388,
-  "unique_code_bytes": 136520,
-  "le_pointers": 7102,
+  "routines": 3391,
+  "unique_code_bytes": 136338,
+  "le_pointers": 7091,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -41914,18 +41914,6 @@
       "le_pointers": 0
     },
     {
-      "symbol": "gameplay_renderer_retained_71b",
-      "source": "src/fate/gameplay_frame.asm",
-      "binary": "gameplay_frame.bin",
-      "sha256": "ee0eaac9cdc03ed1f028950e070e0848544430e67c7f46837d157dc26fe14501",
-      "bytes": 8,
-      "raw_offset": "0x521a8",
-      "loaded_address": "0x2cba8",
-      "public_entry": "0x2cba8",
-      "binary_offset": 1899,
-      "le_pointers": 1
-    },
-    {
       "symbol": "gameplay_renderer_retained_72c",
       "source": "src/fate/gameplay_frame.asm",
       "binary": "gameplay_frame.bin",
@@ -42056,18 +42044,6 @@
       "public_entry": "0x2cc92",
       "binary_offset": 2133,
       "le_pointers": 0
-    },
-    {
-      "symbol": "gameplay_renderer_retained_834",
-      "source": "src/fate/gameplay_frame.asm",
-      "binary": "gameplay_frame.bin",
-      "sha256": "ee0eaac9cdc03ed1f028950e070e0848544430e67c7f46837d157dc26fe14501",
-      "bytes": 8,
-      "raw_offset": "0x522c1",
-      "loaded_address": "0x2ccc1",
-      "public_entry": "0x2ccc1",
-      "binary_offset": 2180,
-      "le_pointers": 1
     },
     {
       "symbol": "gameplay_renderer_retained_84c",
@@ -42238,28 +42214,76 @@
       "le_pointers": 1
     },
     {
-      "symbol": "gameplay_renderer_retained_aa2",
-      "source": "src/fate/gameplay_frame.asm",
-      "binary": "gameplay_frame.bin",
-      "sha256": "46e9e82d71c724021ceba37a7e46f6e8fc399132813cb3cdb1bbf933041b8865",
-      "bytes": 58,
-      "raw_offset": "0x5252f",
-      "loaded_address": "0x2cf2f",
-      "public_entry": "0x2cf2f",
-      "binary_offset": 2802,
-      "le_pointers": 3
-    },
-    {
       "symbol": "gameplay_renderer_retained_ae0",
       "source": "src/fate/gameplay_frame.asm",
       "binary": "gameplay_frame.bin",
-      "sha256": "04ac1e3fd123dd99b371fd5db4893943b526c580d2883da222b1a2a7c183a688",
-      "bytes": 97,
+      "sha256": "79dea64adb55cac0f39042e941630179e8209309fd439d9ca93b329e90849471",
+      "bytes": 27,
       "raw_offset": "0x5256d",
       "loaded_address": "0x2cf6d",
       "public_entry": "0x2cf6d",
       "binary_offset": 2864,
-      "le_pointers": 3
+      "le_pointers": 2
+    },
+    {
+      "symbol": "gameplay_renderer_retained_aff",
+      "source": "src/fate/gameplay_frame.asm",
+      "binary": "gameplay_frame.bin",
+      "sha256": "9bca65e1f9b6a1205fa42122052a5a7839729a0fedb08850ca0877ba4312a7ea",
+      "bytes": 21,
+      "raw_offset": "0x5258c",
+      "loaded_address": "0x2cf8c",
+      "public_entry": "0x2cf8c",
+      "binary_offset": 2895,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "gameplay_renderer_retained_b19",
+      "source": "src/fate/gameplay_frame.asm",
+      "binary": "gameplay_frame.bin",
+      "sha256": "8359c8f2ab7af5c7569d43a68ce42c771d8e5c6e1349821ed39c1c0234f3785d",
+      "bytes": 2,
+      "raw_offset": "0x525a6",
+      "loaded_address": "0x2cfa6",
+      "public_entry": "0x2cfa6",
+      "binary_offset": 2921,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "gameplay_renderer_retained_b1f",
+      "source": "src/fate/gameplay_frame.asm",
+      "binary": "gameplay_frame.bin",
+      "sha256": "bb183dfde90b3741617f63585ea9e82aded314709d2333c54fa654ada85ea4fb",
+      "bytes": 5,
+      "raw_offset": "0x525ac",
+      "loaded_address": "0x2cfac",
+      "public_entry": "0x2cfac",
+      "binary_offset": 2927,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "gameplay_renderer_retained_b28",
+      "source": "src/fate/gameplay_frame.asm",
+      "binary": "gameplay_frame.bin",
+      "sha256": "23e470ffe7a8a4a909edeea9a08e2aab855a50889b3eb32433f52640a4b37af4",
+      "bytes": 5,
+      "raw_offset": "0x525b5",
+      "loaded_address": "0x2cfb5",
+      "public_entry": "0x2cfb5",
+      "binary_offset": 2936,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "gameplay_renderer_retained_b3a",
+      "source": "src/fate/gameplay_frame.asm",
+      "binary": "gameplay_frame.bin",
+      "sha256": "f35d07986e9f8b1364eb2f5620b04fe7c5a11a2b7c0116255b13ec9b6eeacfde",
+      "bytes": 7,
+      "raw_offset": "0x525c7",
+      "loaded_address": "0x2cfc7",
+      "public_entry": "0x2cfc7",
+      "binary_offset": 2954,
+      "le_pointers": 0
     },
     {
       "symbol": "gameplay_renderer_retained_b48",
@@ -42418,16 +42442,28 @@
       "le_pointers": 0
     },
     {
-      "symbol": "gameplay_renderer_retained_c09",
+      "symbol": "gameplay_renderer_retained_c13",
       "source": "src/fate/gameplay_frame.asm",
       "binary": "gameplay_frame.bin",
-      "sha256": "2838e97b8cf44e97d74ac260a29a570c5d69f17a944cbf4bcb7ad6032bfee96d",
-      "bytes": 90,
-      "raw_offset": "0x52696",
-      "loaded_address": "0x2d096",
-      "public_entry": "0x2d096",
-      "binary_offset": 3161,
-      "le_pointers": 6
+      "sha256": "271ab77afd520e9f10b75888bce029d0a87563dc2a028c870cef4a8048f6ac79",
+      "bytes": 6,
+      "raw_offset": "0x526a0",
+      "loaded_address": "0x2d0a0",
+      "public_entry": "0x2d0a0",
+      "binary_offset": 3171,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "gameplay_renderer_retained_c26",
+      "source": "src/fate/gameplay_frame.asm",
+      "binary": "gameplay_frame.bin",
+      "sha256": "d58d3e0d89e2bc9c08d61b97779d892118b33cb6248228c7a14ee3547aa6703e",
+      "bytes": 6,
+      "raw_offset": "0x526b3",
+      "loaded_address": "0x2d0b3",
+      "public_entry": "0x2d0b3",
+      "binary_offset": 3190,
+      "le_pointers": 0
     },
     {
       "symbol": "gameplay_renderer_retained_d27",

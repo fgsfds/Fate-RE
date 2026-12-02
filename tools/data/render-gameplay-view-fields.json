@@ -1,6 +1,6 @@
 {
-  "size": 46,
-  "sha256": "157f2cca73d7735b95cd567f41fd9b83b720e7505562cef450613c000c4cd15e",
+  "size": 57,
+  "sha256": "91076ca5ce8327fd456dea8af4910a7943ae3bcd37e26318bcf2b19a8f9ff366",
   "publics": [
     [
       1,
@@ -46,6 +46,16 @@
       1,
       41,
       "render_view_fields_world_y_"
+    ],
+    [
+      1,
+      46,
+      "render_view_fields_map_angle_"
+    ],
+    [
+      1,
+      52,
+      "render_view_fields_map_zoom_"
     ]
   ],
   "externals": [
@@ -988,6 +998,48 @@
       31,
       35,
       183271
+    ],
+    [
+      "render_view_fields_map_zoom",
+      52,
+      56,
+      184200
+    ],
+    [
+      "render_view_fields_map_angle_before",
+      46,
+      51,
+      184225
+    ],
+    [
+      "render_view_fields_map_y_before",
+      26,
+      30,
+      184232
+    ],
+    [
+      "render_view_fields_map_x_before",
+      31,
+      35,
+      184241
+    ],
+    [
+      "render_view_fields_map_angle_overlay",
+      46,
+      51,
+      184250
+    ],
+    [
+      "render_view_fields_map_y_overlay",
+      26,
+      30,
+      184255
+    ],
+    [
+      "render_view_fields_map_x_overlay",
+      31,
+      35,
+      184259
     ]
   ],
   "source_reuse": [
@@ -1004,8 +1056,52 @@
       "render_view_fields_world_reload_y"
     ],
     [
+      "render_view_fields_reload_y",
+      "render_view_fields_map_y_before"
+    ],
+    [
+      "render_view_fields_reload_y",
+      "render_view_fields_map_y_overlay"
+    ],
+    [
       "render_view_fields_reload_x",
       "render_view_fields_world_reload_x"
+    ],
+    [
+      "render_view_fields_reload_x",
+      "render_view_fields_map_x_before"
+    ],
+    [
+      "render_view_fields_reload_x",
+      "render_view_fields_map_x_overlay"
+    ],
+    [
+      "render_view_fields_world_reload_y",
+      "render_view_fields_map_y_before"
+    ],
+    [
+      "render_view_fields_world_reload_y",
+      "render_view_fields_map_y_overlay"
+    ],
+    [
+      "render_view_fields_world_reload_x",
+      "render_view_fields_map_x_before"
+    ],
+    [
+      "render_view_fields_world_reload_x",
+      "render_view_fields_map_x_overlay"
+    ],
+    [
+      "render_view_fields_map_angle_before",
+      "render_view_fields_map_angle_overlay"
+    ],
+    [
+      "render_view_fields_map_y_before",
+      "render_view_fields_map_y_overlay"
+    ],
+    [
+      "render_view_fields_map_x_before",
+      "render_view_fields_map_x_overlay"
     ]
   ]
 }
