@@ -7028,6 +7028,12 @@ def verify_compiler_groups(exe, directory, names=None):
     if selected('vwzfld'):
         from bind_render_world_z_field import verify_context
         verify_context((directory/'vwzfld.obj').read_bytes())
+    if selected('rlfinish'):
+        from bind_render_listener_finish import verify_context
+        verify_context((directory/'rlfinish.obj').read_bytes())
+    if selected('act2m2'):
+        from bind_actor_profile_two_mode_two import verify_context
+        verify_context((directory/'act2m2.obj').read_bytes())
     if selected('rlisten'):
         from bind_render_listener_rank import verify_context
         verify_context((directory/'rlisten.obj').read_bytes())
@@ -7753,6 +7759,8 @@ OBJECT_NAMES.update({'world_pre_overlay_clip_height': 'rclip', 'world_pre_overla
 OBJECT_NAMES.update({'world_pre_overlay_clip_height': 'rclip', 'world_pre_overlay_clip_write_left': 'rclip', 'world_pre_overlay_clip_center_row': 'rclip', 'world_pre_overlay_clip_write_row': 'rclip', 'world_pre_overlay_clip_first_counter': 'rclip', 'world_pre_overlay_clip_read_row': 'rclip', 'world_pre_overlay_clip_signed_edges': 'rclip', 'world_pre_overlay_clip_pick_edge': 'rclip', 'world_pre_overlay_clip_read_left': 'rclip', 'world_pre_overlay_clip_advance': 'rclip', 'world_pre_overlay_clip_store': 'rclip', 'world_pre_overlay_clip_width': 'rclip', 'world_post_overlay_clip_limit': 'rclip', 'world_post_overlay_clip_write_limit': 'rclip', 'world_post_overlay_clip_write_left': 'rclip', 'world_post_overlay_clip_read_limit': 'rclip', 'world_post_overlay_clip_enter_test': 'rclip', 'world_post_overlay_clip_read_left': 'rclip', 'world_post_overlay_clip_advance': 'rclip', 'world_post_overlay_clip_store': 'rclip', 'world_post_overlay_clip_width_and_branch': 'rclip', 'render_view_fields_read_horizon': 'rviewfld', 'render_view_fields_read_angle': 'rviewfld', 'render_view_fields_read_y': 'rviewfld', 'render_view_fields_read_x': 'rviewfld', 'render_view_fields_read_z': 'rviewfld', 'render_view_fields_reload_y': 'rviewfld', 'render_view_fields_reload_x': 'rviewfld', 'render_view_fields_world_horizon': 'rviewfld', 'render_view_fields_world_angle': 'rviewfld', 'render_view_fields_world_y': 'rviewfld', 'render_view_fields_world_x': 'rviewfld', 'render_view_fields_world_reload_y': 'rviewfld', 'render_view_fields_world_reload_x': 'rviewfld', 'render_view_fields_map_zoom': 'rviewfld', 'render_view_fields_map_angle_before': 'rviewfld', 'render_view_fields_map_y_before': 'rviewfld', 'render_view_fields_map_x_before': 'rviewfld', 'render_view_fields_map_angle_overlay': 'rviewfld', 'render_view_fields_map_y_overlay': 'rviewfld', 'render_view_fields_map_x_overlay': 'rviewfld', 'listener_rank_player_count': 'rlisten', 'listener_rank_guard': 'rlisten', 'listener_rank_traversal': 'rlisten', 'sector_visibility_lookup': 'rsector', 'sector_visibility_reread': 'rsector', 'sector_visibility_bit': 'rsector', 'sector_visibility_count': 'rsector', 'sector_visibility_finalize': 'rsector'})
 
 OBJECT_NAMES['sector_visibility_widen_byte']='rsector'
+
+OBJECT_NAMES.update({'listener_rank_player_count_exit': 'rlfinish', 'listener_rank_local_player_exit': 'rlfinish', 'mode_two_reaction_kind': 'act2m2', 'mode_two_target_sprite': 'act2m2', 'mode_two_attack_advance': 'act2m2', 'mode_two_random_offset': 'act2m2', 'mode_two_sector_stride': 'act2m2'})
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

@@ -416,3 +416,5 @@ check_render_gameplay_weapon {exe} {build}/rweapon.obj | rweapon
 
 check_render_listener_rank {exe} {build}/rlisten.obj | rlisten
 check_render_sector_visibility {exe} {build}/rsector.obj | rsector
+
+check_render_listener_finish {exe} {build}/rlfinish.obj | rlfinish

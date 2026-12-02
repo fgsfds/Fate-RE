@@ -99,7 +99,7 @@ def scalar(case):
     trace.append(('read',F+0x4c,4,word(ordinal)))
     return trace,player,ordinal,steps
 
-def replay(image,case,private=False):
+def replay(image,case,private=False,*,stop_at_continuation=None,private_returns=None,private_ordinal_read=0x3a):
     cpu=common.Uc(common.UC_ARCH_X86,common.UC_MODE_32);cpu.mem_map(0x10000,0x400000)
     cpu.mem_write(PRIVATE if private else OWNER,image)
     for name,(target,ret,_,_) in CALLS.items():
@@ -131,7 +131,7 @@ def replay(image,case,private=False):
             listener_reads+=1
             if listener_reads==2:uc.mem_write(at,pack('<h',case.listener))
         if (mode=='read' and at==F+0x4c and not override_done
-              and uc.reg_read(UC_X86_REG_EIP)==(PRIVATE+0x3a if private else 0x2d0d6)
+              and uc.reg_read(UC_X86_REG_EIP)==(PRIVATE+private_ordinal_read if private else 0x2d0d6)
               and case.ordinal_override is not None):
             uc.mem_write(at,word(case.ordinal_override));override_done=True
         value=bytes(uc.mem_read(at,size)) if mode=='read' else int(value).to_bytes(size,'little')
@@ -141,7 +141,7 @@ def replay(image,case,private=False):
     def callback(uc,pc,size,data):
         if pc not in targets:return
         name=targets[pc];sp=uc.reg_read(UC_X86_REG_ESP)
-        owner_ret=CALLS[name][2];private_ret=PRIVATE+CALLS[name][3]
+        owner_ret=CALLS[name][2];private_ret=PRIVATE+(private_returns or {}).get(name,CALLS[name][3])
         assert bytes(uc.mem_read(sp,4))==word(private_ret if private else owner_ret)
         status=address('status_message_buffer')
         if name=='format':
@@ -168,7 +168,7 @@ def replay(image,case,private=False):
     start,stop=BEGIN,STOP
     if private:
         cpu.mem_write(CALLER,b'\xe8'+pack('<i',PRIVATE-RETURN)+bytes.fromhex('8d64244c'))
-        cpu.reg_write(UC_X86_REG_ESP,F+4);start,stop=CALLER,RETURN
+        cpu.reg_write(UC_X86_REG_ESP,F+4);start,stop=CALLER,(RETURN if stop_at_continuation is None else PRIVATE+stop_at_continuation)
     cpu.emu_start(start,stop,count=500)
     assert cpu.reg_read(UC_X86_REG_EIP)==stop
     registers=tuple(cpu.reg_read(reg) for reg in REGS)
@@ -179,7 +179,7 @@ def replay(image,case,private=False):
         expected_trace += [('call','format',(address('status_message_buffer'),address('listener_view_format'),ordinal)),
           ('call','length',(address('status_message_buffer'),)),
           ('read',address('presentation_width'),4,word(width)),('call','draw',(x,0,24,0xffffffff))]
-        def ret(name):return PRIVATE+CALLS[name][3] if private else CALLS[name][2]
+        def ret(name):return PRIVATE+(private_returns or {}).get(name,CALLS[name][3]) if private else CALLS[name][2]
         expected_stack_events += [('write',F-4,4,word(ordinal)),
           ('write',F-8,4,word(address('listener_view_format'))),('write',F-12,4,word(address('status_message_buffer'))),
           ('write',F-16,4,word(ret('format'))),('read',F-16,4,word(ret('format'))),
@@ -192,7 +192,7 @@ def replay(image,case,private=False):
         buffer[:len(formatted)+1]=formatted+b'\0'
         if case.late_payload is not None:buffer[:len(visible)+1]=visible+b'\0'
     else:assert registers[6]==SEED[6]
-    if private:expected_stack_events.append(('read',F,4,word(RETURN)))
+    if private and stop_at_continuation is None:expected_stack_events.append(('read',F,4,word(RETURN)))
     assert trace==expected_trace,(case,private,trace,expected_trace)
     assert stack_events==expected_stack_events
     for mode,at,size,value in expected_stack_events:
@@ -200,8 +200,8 @@ def replay(image,case,private=False):
     assert bytes(cpu.mem_read(F-0x80,len(stack)))==stack
     assert bytes(cpu.mem_read(address('status_message_buffer'),len(buffer)))==buffer
     assert bytes(cpu.mem_read(address('next_player'),len(links)))==links
-    assert registers[7]==F+(4 if private else 0)
-    if private:
+    assert registers[7]==F+(4 if private and stop_at_continuation is None else 0)
+    if private and stop_at_continuation is None:
         cpu.emu_start(RETURN,RETURN+4,count=1)
         assert cpu.reg_read(UC_X86_REG_ESP)==F+80
         assert cpu.reg_read(UC_X86_REG_EFLAGS)==registers[8]

@@ -6678,7 +6678,7 @@ _hud_name,_hud_source,_hud_file,_hud_base,_hud_size,_hud_fields=_hud_original
 _hud_offset,_hud_group_size=GROUP_SLICES.pop(_hud_name)
 _hud_data_sites=DATA_POINTER_SITES.pop(_hud_name,())
 _hud_sections=[]
-for _model_name in ('render-gameplay-hud','render-gameplay-view','render-gameplay-view-fields','render-gameplay-viewport','viewport-case-values','render-gameplay-close-hit','render-gameplay-finish','render-gameplay-middle','render-gameplay-setup','render-gameplay-coordinates','render-camera-z-fields','render-gameplay-angle','render-camera-angle-sum','render-gameplay-selection','render-gameplay-world','render-gameplay-timed','render-world-z-field','render-player-parameter','render-overlay-clip','render-gameplay-weapon','render-listener-rank','render-sector-visibility'):
+for _model_name in ('render-gameplay-hud','render-gameplay-view','render-gameplay-view-fields','render-gameplay-viewport','viewport-case-values','render-gameplay-close-hit','render-gameplay-finish','render-gameplay-middle','render-gameplay-setup','render-gameplay-coordinates','render-camera-z-fields','render-gameplay-angle','render-camera-angle-sum','render-gameplay-selection','render-gameplay-world','render-gameplay-timed','render-world-z-field','render-player-parameter','render-overlay-clip','render-gameplay-weapon','render-listener-rank','render-sector-visibility','render-listener-finish'):
     _hud_model=json.loads((Path(__file__).parent/f'data/{_model_name}.json').read_text(encoding='utf-8'))
     _hud_sections.extend((at-_hud_base,at-_hud_base+b-a) for _,a,b,at in _hud_model['sections'])
 _hud_sections.sort()
@@ -6694,6 +6694,29 @@ for _begin,_end in _hud_sections+[(_hud_size,_hud_size)]:
         ROUTINES.append((_symbol,_hud_source,_hud_file,_hud_base+_position,_begin-_position,_fields))
         GROUP_SLICES[_symbol]=(_hud_offset+_position,_hud_group_size)
         DATA_POINTER_SITES[_symbol]=tuple(site-_position for site in _hud_data_sites if _position<=site<_begin)
+    _position=_end
+
+# Preserve the original actor blob and all pointer classes while replacing
+# only the independently verified C operations inside it.
+_actor_two_original=next(row for row in ROUTINES if row[0]=='update_actor_profile_two_mode_two')
+ROUTINES.remove(_actor_two_original)
+_actor_two_name,_actor_two_source,_actor_two_file,_actor_two_base,_actor_two_size,_actor_two_fields=_actor_two_original
+_actor_two_offset,_actor_two_group=GROUP_SLICES.pop(_actor_two_name,(0,_actor_two_size))
+_actor_two_data_sites=DATA_POINTER_SITES.pop(_actor_two_name,())
+_actor_two_model=json.loads((Path(__file__).parent/'data/actor-profile-two-mode-two.json').read_text(encoding='utf-8'))
+_actor_two_cuts=sorted((at-_actor_two_base,at-_actor_two_base+b-a) for _,a,b,at in _actor_two_model['sections'])
+_position=0
+for _begin,_end in _actor_two_cuts+[(_actor_two_size,_actor_two_size)]:
+    if not 0<=_position<=_begin<=_end<=_actor_two_size:
+        raise ValueError('Actor mode-two C/assembly partition differs')
+    if any(site<bound<site+4 for site in _actor_two_fields for bound in (_position,_begin,_end)):
+        raise ValueError('Actor mode-two split crosses a pointer')
+    if _position<_begin:
+        _symbol=f'actor_mode_two_retained_{_position:x}'
+        _fields={site-_position:target for site,target in _actor_two_fields.items() if _position<=site<_begin}
+        ROUTINES.append((_symbol,_actor_two_source,_actor_two_file,_actor_two_base+_position,_begin-_position,_fields))
+        GROUP_SLICES[_symbol]=(_actor_two_offset+_position,_actor_two_group)
+        DATA_POINTER_SITES[_symbol]=tuple(site-_position for site in _actor_two_data_sites if _position<=site<_begin)
     _position=_end
 
 if __name__ == '__main__':
