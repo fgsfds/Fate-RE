@@ -7030,6 +7030,9 @@ def verify_compiler_groups(exe, directory, names=None):
     if selected('vwzfld'):
         from bind_render_world_z_field import verify_context
         verify_context((directory/'vwzfld.obj').read_bytes())
+    if selected('applyvid'):
+        from bind_apply_video import verify_context
+        verify_context((directory/'applyvid.obj').read_bytes())
     if selected('heldbtn'):
         from bind_held_buttons import verify_context
         verify_context((directory/'heldbtn.obj').read_bytes())
@@ -7803,6 +7806,8 @@ OBJECT_NAMES.update({'moving_sprite_tagged_event':'movphys','moving_sprite_impac
 
 OBJECT_NAMES['moving_sprite_random_kick_velocity']='movkick'
 
+from bind_apply_video import SECTIONS as _apply_video_sections
+OBJECT_NAMES.update({name:'applyvid' for name,_,_,_ in _apply_video_sections})
 from bind_held_buttons import SECTIONS as _held_button_sections
 OBJECT_NAMES.update({name:'heldbtn' for name,_,_,_ in _held_button_sections})
 from bind_mouse_held_sprite import SECTIONS as _held_sections

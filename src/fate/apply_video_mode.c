@@ -1,0 +1,173 @@
+struct ResolutionIndices {
+    short width;
+    short height;
+};
+typedef char CheckVideoResolutionPair[sizeof(struct ResolutionIndices)==4 ? 1 : -1];
+
+extern const short apply_video_chain_mode_widths[3], apply_video_chain_mode_heights[3];
+extern const struct ResolutionIndices apply_video_chain_resolution_indices[3];
+extern const short apply_video_vesa_mode_widths[2], apply_video_vesa_mode_heights[2];
+extern const struct ResolutionIndices apply_video_vesa_resolution_indices[2];
+extern const char *apply_video_video_mode_names[6];
+extern long apply_video_text_mode, apply_video_text_width, apply_video_text_height;
+extern short apply_video_selected_resolution, apply_video_resolution_count;
+
+extern const char apply_video_video_switch_hint[], apply_video_video_enter_hint[], apply_video_video_escape_hint[];
+extern const char apply_video_video_default_format[], apply_video_video_arrow_hint[];
+extern const char apply_video_video_mode_hint[], apply_video_video_resolution_hint[];
+
+extern short set_cursor_enabled(short);
+#pragma aux set_cursor_enabled modify exact [eax];
+extern void set_text_window(short, short, short, short);
+#pragma aux set_text_window modify exact [eax edx ebx ecx];
+extern long set_background_color(long);
+#pragma aux set_background_color modify exact [eax];
+extern short set_text_color(short);
+#pragma aux set_text_color modify exact [eax];
+extern void clear_screen(short);
+#pragma aux clear_screen modify exact [eax];
+extern void print_video_text_at(short, short, const char *, ...);
+#pragma aux print_video_text_at parm caller [] modify exact [eax];
+extern void prompt_video_settings(short);
+#pragma aux prompt_video_settings modify exact [eax];
+extern int getch(void);
+#pragma aux getch modify exact [eax];
+
+void apply_video_mode(void);
+#pragma aux apply_video_mode modify exact [eax];
+
+void apply_video_mode(void)
+{
+    /* Watcom narrows to the low word and sign-extends it on promotion.
+     * Escape restores these snapshots even though the live globals are longs.
+     */
+    short saved_width;
+    short saved_mode;
+    short saved_height;
+    unsigned int choosing_resolution = 0;
+    int pending = 1;
+    unsigned int key;
+    long mode, width, height;
+    short resolution;
+
+    saved_mode = (short)apply_video_text_mode;
+    saved_width = (short)apply_video_text_width;
+    saved_height = (short)apply_video_text_height;
+
+    set_cursor_enabled(0);
+    set_text_window(3, 1, 25, 80);
+    set_background_color(0);
+    clear_screen(2);
+    print_video_text_at(-1, 10, apply_video_video_switch_hint);
+    print_video_text_at(-1, 19, apply_video_video_enter_hint);
+    print_video_text_at(-1, 20, apply_video_video_escape_hint);
+    print_video_text_at(-1, 21, apply_video_video_default_format,
+                        apply_video_video_mode_names[saved_mode], (int)saved_width, (int)saved_height);
+
+    do {
+        set_background_color(0);
+        set_text_color(11);
+        if (choosing_resolution == 0) {
+            set_text_color(10);
+            print_video_text_at(-1, 1, apply_video_video_arrow_hint);
+            print_video_text_at(-1, 2, apply_video_video_mode_hint);
+        } else if (choosing_resolution == 1) {
+            set_text_color(13);
+            print_video_text_at(-1, (short)choosing_resolution, apply_video_video_arrow_hint);
+            print_video_text_at(-1, 2, apply_video_video_resolution_hint);
+        }
+        prompt_video_settings((short)!choosing_resolution);
+
+        key = (unsigned int)getch();
+        if (key == 0) {
+            key = (unsigned int)getch();
+            if (key == 0x48) {
+                if (choosing_resolution == 0) {
+                    apply_video_text_mode = (long)((unsigned long)apply_video_text_mode - 1UL);
+                    if (apply_video_text_mode < 0)
+                        apply_video_text_mode = 5;
+                } else if (choosing_resolution == 1) {
+                    apply_video_selected_resolution = (short)(apply_video_selected_resolution - 1);
+                    if (apply_video_selected_resolution < 0)
+                        apply_video_selected_resolution = 0;
+                    mode = apply_video_text_mode;
+                    if (mode == 0)
+                        goto chain_dimensions;
+                    if (mode == 1)
+                        goto vesa_dimensions;
+                    if ((unsigned long)mode <= 5)
+                        goto restore_default_dimensions;
+                }
+            } else if (key == 0x4b) {
+                if (choosing_resolution == 1)
+                    choosing_resolution = 0;
+            } else if (key == 0x4d) {
+                if (choosing_resolution == 0)
+                    choosing_resolution = 1;
+            } else if (key == 0x50) {
+                if (choosing_resolution == 0) {
+                    apply_video_text_mode = (long)((unsigned long)apply_video_text_mode + 1UL);
+                    if (apply_video_text_mode >= 6)
+                        apply_video_text_mode = 0;
+                } else if (choosing_resolution == 1) {
+                    apply_video_selected_resolution = (short)(apply_video_selected_resolution + 1);
+                    if (apply_video_selected_resolution >= apply_video_resolution_count)
+                        apply_video_selected_resolution = (short)(apply_video_resolution_count - 1);
+                    mode = apply_video_text_mode;
+                    if (mode == 0)
+                        goto chain_dimensions;
+                    if (mode == 1)
+                        goto vesa_dimensions;
+                    if ((unsigned long)mode <= 5) {
+                        apply_video_text_width = 320;
+                        apply_video_text_height = 200;
+                    }
+                }
+            }
+        } else if (key == 9) {
+            choosing_resolution ^= 1;
+        } else if (key == 13) {
+            mode = apply_video_text_mode;
+            pending = 0;
+            if (mode == 0)
+                goto chain_dimensions;
+            if (mode == 1)
+                goto vesa_dimensions;
+            if ((unsigned long)mode <= 5)
+                goto restore_default_dimensions;
+        } else if (key == 27) {
+            apply_video_text_mode = saved_mode;
+            apply_video_text_width = saved_width;
+            height = saved_height;
+            pending = 0;
+            goto store_height;
+        }
+        goto next_frame;
+
+    chain_dimensions:
+        resolution = apply_video_selected_resolution;
+        width = apply_video_chain_mode_widths[apply_video_chain_resolution_indices[resolution].width];
+        height = apply_video_chain_mode_heights[apply_video_chain_resolution_indices[resolution].height];
+        goto store_dimensions;
+
+    vesa_dimensions:
+        resolution = apply_video_selected_resolution;
+        width = apply_video_vesa_mode_widths[apply_video_vesa_resolution_indices[resolution].width];
+        height = apply_video_vesa_mode_heights[apply_video_vesa_resolution_indices[resolution].height];
+    store_dimensions:
+        apply_video_text_width = width;
+    store_height:
+        apply_video_text_height = height;
+        goto next_frame;
+
+    restore_default_dimensions:
+        apply_video_text_width = 320;
+        apply_video_text_height = 200;
+    next_frame:
+        ;
+    } while (pending);
+
+    set_background_color(0);
+    set_text_color(14);
+    clear_screen(2);
+}

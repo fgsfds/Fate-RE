@@ -32345,3 +32345,14 @@ for _symbol,_a,_b,_at in _held_button_model['sections']:
             LEAF_CODE_SLICES[_symbol]=(_pub,_a-_lo,_b-_lo,_hi-_lo)
             break
     else:raise ValueError('Held-button public ownership differs')
+
+from bind_apply_video import MODEL as _apply_video_model
+for _name,_target in _apply_video_model['data'].items():
+    if _name in DATA_OFFSETS and DATA_OFFSETS[_name]!=_target:raise ValueError('Video DATA alias differs')
+    DATA_OFFSETS[_name]=_target
+for _name,_target in _apply_video_model['functions'].items():
+    if _name in FUNCTION_ADDRESSES and FUNCTION_ADDRESSES[_name]!=_target:raise ValueError('Video CODE alias differs')
+    FUNCTION_ADDRESSES[_name]=_target
+for _symbol,_a,_b,_at in _apply_video_model['sections']:
+    LEAVES[_symbol]=(_at+0x25600,_b-_a)
+    LEAF_CODE_SLICES[_symbol]=(_apply_video_model['publics'][0][2],_a,_b,_apply_video_model['size'])

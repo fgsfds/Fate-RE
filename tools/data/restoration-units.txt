@@ -913,3 +913,5 @@ fate/numbered_tag_append ntagadd
 fate/mouse_held_sprite heldspr
 
 fate/held_buttons heldbtn
+
+fate/apply_video_mode applyvid

@@ -6808,6 +6808,26 @@ for _begin,_end in sorted((at-_hbase,at-_hbase+b-a) for _,a,b,at in _hsections)+
         DATA_POINTER_SITES[_symbol]=tuple(site-_position for site in _hdata if _position<=site<_begin)
     _position=_end
 
+# Original video dispatch tables and their CODE relocations remain assembled.
+_voriginal=next(row for row in ROUTINES if row[0]=='apply_video_mode')
+ROUTINES.remove(_voriginal)
+_vname,_vsource,_vfile,_vbase,_vsize,_vfields=_voriginal
+_voffset,_vgroup=GROUP_SLICES.pop(_vname,(0,_vsize))
+_vdata=DATA_POINTER_SITES.pop(_vname,())
+_vmodel=json.loads((Path(__file__).parent/'data/apply-video.json').read_text(encoding='utf-8'))
+_position=0
+for _begin,_end in sorted((at-_vbase,at-_vbase+b-a) for _,a,b,at in _vmodel['sections'])+[(_vsize,_vsize)]:
+    if not 0<=_position<=_begin<=_end<=_vsize:raise ValueError('Video partition overlaps')
+    if any(site<bound<site+4 for site in _vfields for bound in (_position,_begin,_end)):
+        raise ValueError('Video split crosses a pointer')
+    if _position<_begin:
+        _symbol=f'apply_video_retained_{_position:x}'
+        _fields={site-_position:target for site,target in _vfields.items() if _position<=site<_begin}
+        ROUTINES.append((_symbol,_vsource,_vfile,_vbase+_position,_begin-_position,_fields))
+        GROUP_SLICES[_symbol]=(_voffset+_position,_vgroup)
+        DATA_POINTER_SITES[_symbol]=tuple(site-_position for site in _vdata if _position<=site<_begin)
+    _position=_end
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
