@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 7646,
-  "unique_code_bytes": 272641,
-  "le_pointers": 15025,
+  "routines": 7656,
+  "unique_code_bytes": 272780,
+  "le_pointers": 15036,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -10298,6 +10298,106 @@
       "loaded_address": "0x2b7c6",
       "bytes": 2,
       "le_pointers": 0
+    },
+    {
+      "symbol": "mouse_sample",
+      "object": "pmouse.obj",
+      "object_sha256": "f3ce1f95635430cee095cef32635e610253cddb79c6cc9d648c3cd10fa1de9c3",
+      "sha256": "d565118f33d8997bb558237962722a9975192fb4721b95afa5993367ba4f0931",
+      "raw_offset": "0x50dc8",
+      "loaded_address": "0x2b7c8",
+      "bytes": 12,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "mouse_player",
+      "object": "pmouse.obj",
+      "object_sha256": "f3ce1f95635430cee095cef32635e610253cddb79c6cc9d648c3cd10fa1de9c3",
+      "sha256": "4363293fed88e525a18040caf6b8ab27c280fc904ceaf41e1cdd04b657ed6eed",
+      "raw_offset": "0x50dd6",
+      "loaded_address": "0x2b7d6",
+      "bytes": 3,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "mouse_angle_add",
+      "object": "pmouse.obj",
+      "object_sha256": "f3ce1f95635430cee095cef32635e610253cddb79c6cc9d648c3cd10fa1de9c3",
+      "sha256": "d5bb3d3514a4a756de69e6c4e7694e21f1b907c4aed749bfda53a237fb69c640",
+      "raw_offset": "0x50dd9",
+      "loaded_address": "0x2b7d9",
+      "bytes": 27,
+      "le_pointers": 3
+    },
+    {
+      "symbol": "mouse_scale_index",
+      "object": "pmouse.obj",
+      "object_sha256": "f3ce1f95635430cee095cef32635e610253cddb79c6cc9d648c3cd10fa1de9c3",
+      "sha256": "70159ac3e947a786243b46fa2404c1efc08d735b0dbfc34eb10b21a87af1389e",
+      "raw_offset": "0x50df4",
+      "loaded_address": "0x2b7f4",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "mouse_wrap_status",
+      "object": "pmouse.obj",
+      "object_sha256": "f3ce1f95635430cee095cef32635e610253cddb79c6cc9d648c3cd10fa1de9c3",
+      "sha256": "b9aadcf1e18a9c710d845282e3c4942056381a656ed0f4f8727f8a69989e8311",
+      "raw_offset": "0x50df6",
+      "loaded_address": "0x2b7f6",
+      "bytes": 20,
+      "le_pointers": 2
+    },
+    {
+      "symbol": "mouse_latch_exit",
+      "object": "pmouse.obj",
+      "object_sha256": "f3ce1f95635430cee095cef32635e610253cddb79c6cc9d648c3cd10fa1de9c3",
+      "sha256": "20e4bb86a1d7057cfd3bf5682e71ba57968d4a81823bb268bb14721468ef78ef",
+      "raw_offset": "0x50e0c",
+      "loaded_address": "0x2b80c",
+      "bytes": 15,
+      "le_pointers": 2
+    },
+    {
+      "symbol": "mouse_check_down",
+      "object": "pmouse.obj",
+      "object_sha256": "f3ce1f95635430cee095cef32635e610253cddb79c6cc9d648c3cd10fa1de9c3",
+      "sha256": "c3fe8d1ca5daf37b9cff2512e34cb7361bb986b0537f035ba4267c872cc73500",
+      "raw_offset": "0x50e20",
+      "loaded_address": "0x2b820",
+      "bytes": 26,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "mouse_check_up",
+      "object": "pmouse.obj",
+      "object_sha256": "f3ce1f95635430cee095cef32635e610253cddb79c6cc9d648c3cd10fa1de9c3",
+      "sha256": "f818edf86e88e7542a2357c3a53a34c6aacd07393d94b0352ac4ea841ab35e1a",
+      "raw_offset": "0x50e47",
+      "loaded_address": "0x2b847",
+      "bytes": 7,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "mouse_read_up",
+      "object": "pmouse.obj",
+      "object_sha256": "f3ce1f95635430cee095cef32635e610253cddb79c6cc9d648c3cd10fa1de9c3",
+      "sha256": "49df8dc48493199e511c4421dd26e966bc3c7d8261055fd8c783cb659532b20e",
+      "raw_offset": "0x50e50",
+      "loaded_address": "0x2b850",
+      "bytes": 18,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "mouse_increase",
+      "object": "pmouse.obj",
+      "object_sha256": "f3ce1f95635430cee095cef32635e610253cddb79c6cc9d648c3cd10fa1de9c3",
+      "sha256": "125687bd5bd2303502300442db4707aa2900dc3feb80f5a2f9040c4b7aae4562",
+      "raw_offset": "0x50e64",
+      "loaded_address": "0x2b864",
+      "bytes": 9,
+      "le_pointers": 1
     },
     {
       "symbol": "snapshot_input_",

@@ -210,16 +210,17 @@ def state(case,memory):
         pack_into('<I',expected_frame,offset,initial[name])
     return initial,arrays,frame,expected,expected_frame,calls
 
-def replay(memory,code,case,private=False,extra_registers=None):
+def replay(memory,code,case,private=False,extra_registers=None,*,state_factory=None,end=None,expected_esi=None,addresses=None):
     uc=Uc(UC_ARCH_X86,UC_MODE_32);uc.mem_map(0,len(memory));uc.mem_write(0,bytes(memory))
-    initial,arrays,frame,expected,expected_frame,wanted=state(case,memory)
-    for name,data in arrays.items():uc.mem_write(ADDR[name],bytes(data))
+    addresses=ADDR if addresses is None else addresses
+    initial,arrays,frame,expected,expected_frame,wanted=(state_factory or state)(case,memory)
+    for name,data in arrays.items():uc.mem_write(addresses[name],bytes(data))
     entry_frame=bytearray(frame)
     pack_into('<I',entry_frame,0x18,0x6b4ca591) # Must be written by the prefix.
     uc.mem_write(FRAME,bytes(entry_frame))
     address=PRIVATE if private else ENTRY;uc.mem_write(address,code)
     uc.mem_write(CALLER,b'\xe8'+pack('<i',address-(CALLER+5)))
-    start,stop=CALLER,(CALLER+5 if private else END)
+    start,stop=CALLER,(CALLER+5 if private else (END if end is None else end))
     if extra_registers:initial.update(extra_registers)
     for name,value in initial.items():uc.reg_write(REG[name],value)
     seen=[]
@@ -233,12 +234,12 @@ def replay(memory,code,case,private=False,extra_registers=None):
             args += [s32(word(sp+4+4*i)) for i in range(6)]
             seen.append(('clip',*args))
             for name,value in (('x',2026+player),('y',-144-player),('z',0x7ffffffe)):
-                machine.mem_write(ADDR[name]+4*player,pack('<i',value))
-            machine.mem_write(ADDR['sectors']+2*player,pack('<h',3))
+                machine.mem_write(addresses[name]+4*player,pack('<i',value))
+            machine.mem_write(addresses['sectors']+2*player,pack('<h',3))
             if case.get('mutate'):
-                machine.mem_write(ADDR['mapping'],pack('<h',4))
-                machine.mem_write(ADDR['angles']+2*player,pack('<h',1111))
-                machine.mem_write(ADDR['inputs']+5*player,b'\xa1')
+                machine.mem_write(addresses['mapping'],pack('<h',4))
+                machine.mem_write(addresses['angles']+2*player,pack('<h',1111))
+                machine.mem_write(addresses['inputs']+5*player,b'\xa1')
             machine.reg_write(REG['eax'],case.get('hit',0)&MASK)
             for name,val in (('ebx',0x9aaa18cb),('ecx',0x8c1532a1),('edx',0x91426532)):
                 machine.reg_write(REG[name],val)
@@ -247,17 +248,17 @@ def replay(memory,code,case,private=False,extra_registers=None):
             seen.append(('move',reg('eax'),s32(reg('edx')),s32(reg('ebx'))))
             for name,val in (('eax',0xa3fd9182),('ebx',0x8bdaf001),('edx',0x914aab00)):
                 machine.reg_write(REG[name],val)
-            machine.mem_write(ADDR['flags']+player,b'\x77')
+            machine.mem_write(addresses['flags']+player,b'\x77')
             machine.reg_write(REG['esp'],sp+4)
         elif pc==0x53edd:
             args=[reg(n) for n in ('eax','edx','ebx','ecx')]+[s32(word(sp+4+4*i)) for i in range(4)]
             seen.append(('push',*args))
-            current=unpack_from('<h',machine.mem_read(ADDR['mapping']+2*player,2))[0]
-            assert not machine.mem_read(ADDR['sprites']+44*current+12,1)[0]&1
+            current=unpack_from('<h',machine.mem_read(addresses['mapping']+2*player,2))[0]
+            assert not machine.mem_read(addresses['sprites']+44*current+12,1)[0]&1
             for name,value in (('x',case.get('after_x',-2147483647+player)),('y',1500+player),('z',45000-player)):
-                machine.mem_write(ADDR[name]+4*player,pack('<i',value))
-            machine.mem_write(ADDR['sectors']+2*player,pack('<h',case.get('sector_after_push',3)))
-            if 'push_map' in case:machine.mem_write(ADDR['mapping']+2*player,pack('<h',case['push_map']))
+                machine.mem_write(addresses[name]+4*player,pack('<i',value))
+            machine.mem_write(addresses['sectors']+2*player,pack('<h',case.get('sector_after_push',3)))
+            if 'push_map' in case:machine.mem_write(addresses['mapping']+2*player,pack('<h',case['push_map']))
             for name,val in (('eax',0x345a9811),('ebx',0xb3a44112),('ecx',0x87aaa9f1),('edx',0x9812aaff)):
                 machine.reg_write(REG[name],val)
             machine.reg_write(REG['esp'],sp+20)
@@ -270,11 +271,11 @@ def replay(memory,code,case,private=False,extra_registers=None):
                 machine.mem_write(pointer,pack('<i',value))
             if 'range_map' in case:
                 target=case['range_map']
-                machine.mem_write(ADDR['mapping']+2*player,pack('<h',target))
-                machine.mem_write(ADDR['sprites']+44*target+12,pack('<H',0xc5e0))
-            if 'after_turn' in case:machine.mem_write(ADDR['inputs']+5*player+2,pack('<b',case['after_turn']))
-            if 'after_buttons' in case:machine.mem_write(ADDR['inputs']+5*player+3,pack('<H',case['after_buttons']))
-            if 'after_index' in case:machine.mem_write(ADDR['turn_index'],pack('<h',case['after_index']))
+                machine.mem_write(addresses['mapping']+2*player,pack('<h',target))
+                machine.mem_write(addresses['sprites']+44*target+12,pack('<H',0xc5e0))
+            if 'after_turn' in case:machine.mem_write(addresses['inputs']+5*player+2,pack('<b',case['after_turn']))
+            if 'after_buttons' in case:machine.mem_write(addresses['inputs']+5*player+3,pack('<H',case['after_buttons']))
+            if 'after_index' in case:machine.mem_write(addresses['turn_index'],pack('<h',case['after_index']))
             for name,val in (('eax',0xa4335a98),('ebx',0x13a42af3),('ecx',0x7814aab3),('edx',0x455a9174)):
                 machine.reg_write(REG[name],val)
             machine.reg_write(REG['esp'],sp+28)
@@ -286,14 +287,14 @@ def replay(memory,code,case,private=False,extra_registers=None):
     if private:
         for name in ('ebx','ecx','edx','esi','edi','ebp'):
             assert reg(name)==initial[name],(case['name'],name,hex(reg(name)),hex(initial[name]))
-    else:assert reg('esi')==case.get('player',0),case['name']
+    else:assert reg('esi')==(case.get('player',0) if expected_esi is None else expected_esi),case['name']
     saved=bytes(uc.mem_read(FRAME+28,28))
     expected_saved=b''.join(pack('<I',initial[name]) for name in ('ebp','edi','esi','edx','ecx','ebx'))+pack('<I',CALLER+5)
     assert saved==expected_saved,(case['name'],'callee saves')
     assert uc.reg_read(UC_X86_REG_EIP)==stop
     assert seen==wanted,(case['name'],seen,wanted)
     for key,value in expected.items():
-        assert uc.mem_read(ADDR[key],len(value))==value,(case['name'],key)
+        assert uc.mem_read(addresses[key],len(value))==value,(case['name'],key)
     observed=bytes(uc.mem_read(FRAME,len(frame)))
     if not private:assert observed==expected_frame,(case['name'],observed.hex(),expected_frame.hex())
     return dict(registers={k:reg(k) for k in REG},frame=observed.hex(),calls=seen,

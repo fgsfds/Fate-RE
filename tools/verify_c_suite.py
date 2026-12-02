@@ -6959,6 +6959,9 @@ def verify_compiler_groups(exe, directory, names=None):
     if selected('benvpuls'):
         from bind_board_pulse_sections import verify_context
         verify_context((directory/'benvpuls.obj').read_bytes())
+    if selected('pmouse'):
+        from bind_player_mouse_sections import verify_context
+        verify_context((directory/'pmouse.obj').read_bytes())
     if selected('pentry'):
         from bind_player_entry_sections import verify_context
         verify_context((directory/'pentry.obj').read_bytes())
@@ -7555,6 +7558,8 @@ OBJECT_NAMES.update({'player_geometry_27d_': 'pgeom', 'player_geometry_280_': 'p
 
 
 OBJECT_NAMES.update({'player_entry_0_': 'pentry', 'player_entry_2a_': 'pentry', 'player_entry_79_': 'pentry', 'player_entry_8c_': 'pentry', 'player_entry_33_': 'pentry', 'player_entry_35_': 'pentry', 'player_entry_3a_': 'pentry', 'player_entry_41_': 'pentry', 'player_entry_49_': 'pentry', 'player_entry_69_': 'pentry', 'player_entry_174_': 'pentry', 'player_entry_3d9_': 'pentry', 'player_strafe_test_': 'pstrafe'})
+
+OBJECT_NAMES.update({'mouse_sample': 'pmouse', 'mouse_player': 'pmouse', 'mouse_angle_add': 'pmouse', 'mouse_scale_index': 'pmouse', 'mouse_wrap_status': 'pmouse', 'mouse_latch_exit': 'pmouse', 'mouse_check_down': 'pmouse', 'mouse_check_up': 'pmouse', 'mouse_read_up': 'pmouse', 'mouse_increase': 'pmouse'})
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
