@@ -6986,6 +6986,9 @@ def verify_compiler_groups(exe, directory, names=None):
     if selected('pusefld'):
         from bind_player_use_fields import verify_context
         verify_context((directory/'pusefld.obj').read_bytes())
+    if selected('closehit'):
+        from bind_render_gameplay_close_hit import verify_context
+        verify_context((directory/'closehit.obj').read_bytes())
     if selected('vpcase'):
         from bind_viewport_case_values import verify_context
         verify_context((directory/'vpcase.obj').read_bytes())
@@ -7685,6 +7688,8 @@ OBJECT_NAMES.update({'render_view_fields_read_horizon': 'rviewfld', 'render_view
 OBJECT_NAMES.update({'viewport_common_inputs': 'vport', 'viewport_common_edges': 'vport', 'viewport_layout_compare': 'vport', 'viewport_quad_bound': 'vport', 'viewport_quad_dispatch_index': 'vport', 'viewport_grid_bound': 'vport', 'viewport_grid_geometry': 'vport', 'viewport_setview': 'vport'})
 
 OBJECT_NAMES.update({'viewport_case_quad_zero_half_right': 'vport', 'viewport_case_column_zero_left': 'vport', 'viewport_case_quad_one_right': 'vport', 'viewport_case_upper_row_top': 'vport', 'viewport_case_quad_two_left': 'vport', 'viewport_case_quad_three_right': 'vport', 'viewport_case_grid_zero_bounds': 'vport', 'viewport_case_grid_one_bounds': 'vport', 'viewport_case_grid_one_half_right': 'vport', 'viewport_case_grid_two_bounds': 'vport', 'viewport_case_grid_three_bounds': 'vport', 'viewport_case_grid_four_bounds': 'vport', 'viewport_case_grid_five_top': 'vport', 'viewport_case_grid_five_nine_left': 'vport', 'viewport_case_second_column_half_right': 'vport', 'viewport_case_grid_six_bounds': 'vport', 'viewport_case_grid_seven_bounds': 'vport', 'viewport_case_grid_seven_eleven_left': 'vport', 'viewport_case_grid_eight_bounds': 'vport', 'viewport_case_grid_nine_bottom': 'vport', 'viewport_case_grid_ten_bottom': 'vport', 'viewport_case_grid_ten_fourteen_right': 'vport', 'viewport_case_grid_eleven_bounds': 'vport', 'viewport_case_grid_twelve_top': 'vport', 'viewport_case_grid_twelve_horizontal': 'vport', 'viewport_case_grid_thirteen_bounds': 'vport', 'viewport_case_grid_fourteen_top': 'vport', 'viewport_case_grid_fifteen_bounds': 'vport', 'viewport_case_pool_top_origin': 'vpcase', 'viewport_case_pool_quad_two_bottom': 'vpcase', 'viewport_case_pool_last_column_bottom': 'vpcase', 'viewport_case_pool_grid_twelve_bottom': 'vpcase', 'viewport_case_pool_grid_thirteen_bottom': 'vpcase', 'viewport_case_pool_grid_fourteen_bottom': 'vpcase'})
+
+OBJECT_NAMES.update({'close_hit_active': 'closehit', 'close_hit_start': 'closehit', 'close_hit_sound_sample': 'closehit', 'close_hit_sound_arguments': 'closehit', 'close_hit_sound_frame': 'closehit', 'close_hit_clip_tile': 'closehit', 'close_hit_draw_angle': 'closehit', 'close_hit_draw_tile': 'closehit', 'close_hit_draw_y': 'closehit', 'close_hit_draw_elapsed': 'closehit', 'close_hit_advance_frame': 'closehit', 'close_hit_clear': 'closehit'})
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

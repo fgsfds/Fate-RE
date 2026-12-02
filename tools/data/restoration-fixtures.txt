@@ -397,3 +397,4 @@ check_render_gameplay_view {exe} {build}/rview.obj | rview rviewfld
 check_render_gameplay_view_fields {exe} {build}/rviewfld.obj | rviewfld
 check_render_gameplay_viewport {exe} {build}/vport.obj | vport vpcase
 check_viewport_case_values {exe} {build}/vpcase.obj | vpcase
+check_render_gameplay_close_hit {exe} {build}/closehit.obj | closehit

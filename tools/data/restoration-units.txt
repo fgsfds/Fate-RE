@@ -872,3 +872,4 @@ fate/render_gameplay_view rview
 fate/render_gameplay_view_fields rviewfld
 fate/render_gameplay_viewport vport
 fate/viewport_case_values vpcase
+fate/render_gameplay_close_hit closehit
