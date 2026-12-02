@@ -6678,7 +6678,7 @@ _hud_name,_hud_source,_hud_file,_hud_base,_hud_size,_hud_fields=_hud_original
 _hud_offset,_hud_group_size=GROUP_SLICES.pop(_hud_name)
 _hud_data_sites=DATA_POINTER_SITES.pop(_hud_name,())
 _hud_sections=[]
-for _model_name in ('render-gameplay-hud','render-gameplay-view','render-gameplay-view-fields','render-gameplay-viewport','viewport-case-values','render-gameplay-close-hit','render-gameplay-finish','render-gameplay-middle','render-gameplay-setup','render-gameplay-coordinates','render-camera-z-fields','render-gameplay-angle','render-camera-angle-sum','render-gameplay-selection','render-gameplay-world','render-gameplay-timed','render-world-z-field','render-player-parameter'):
+for _model_name in ('render-gameplay-hud','render-gameplay-view','render-gameplay-view-fields','render-gameplay-viewport','viewport-case-values','render-gameplay-close-hit','render-gameplay-finish','render-gameplay-middle','render-gameplay-setup','render-gameplay-coordinates','render-camera-z-fields','render-gameplay-angle','render-camera-angle-sum','render-gameplay-selection','render-gameplay-world','render-gameplay-timed','render-world-z-field','render-player-parameter','render-overlay-clip','render-gameplay-weapon'):
     _hud_model=json.loads((Path(__file__).parent/f'data/{_model_name}.json').read_text(encoding='utf-8'))
     _hud_sections.extend((at-_hud_base,at-_hud_base+b-a) for _,a,b,at in _hud_model['sections'])
 _hud_sections.sort()

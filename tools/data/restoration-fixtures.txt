@@ -410,3 +410,6 @@ check_render_gameplay_world {exe} {build}/rworld.obj | rworld
 check_render_gameplay_timed {exe} {build}/rtimed.obj | rtimed
 
 check_render_player_parameter {exe} {build}/rparam.obj | rparam
+
+check_render_overlay_clip {exe} {build}/rclip.obj | rclip
+check_render_gameplay_weapon {exe} {build}/rweapon.obj | rweapon

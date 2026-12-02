@@ -1007,8 +1007,13 @@ The isolated 518-byte selection model emits 529 bytes under Watcom 10.5 `/4r /s 
 
 ### World frame and argument staging
 
-The 774-byte region emits an 833-byte context with `/4r /s /or /bt=dos`. The split counter read has a four-byte private bias; the single-view body has a 20-byte bias, uses EAX instead of EBP for the cached handle, and explicitly masks shift counts. Recover genuine owner-frame and carrier lifetimes before consolidating the remaining frame accesses, clip loops and call arguments. Preserve chronological clip reads and the 200-by-320 rectangular tile orientation. Evidence: `work/render-gameplay-world-next/REPORT.md` and `work/render-gameplay-world-corrected-next/attempt-1/placement.json`.
+The 774-byte region emits an 833-byte context with `/4r /s /or /bt=dos`. The split counter read has a four-byte private bias; the single-view body has a 20-byte bias, uses EAX instead of EBP for the cached handle, and explicitly masks shift counts. Recover genuine owner-frame and carrier lifetimes before consolidating the remaining frame accesses, clip loops and call arguments. The separate 76-byte clip suffix restores 107 of 131 loop bytes. The remaining 24 bytes require the original EDX minimum/store lifetime and pre-loop/back-edge layout; preserve the successful trailing width checks. Preserve chronological clip reads and the 200-by-320 rectangular tile orientation. Evidence: `work/render-gameplay-world-next/REPORT.md` and `work/render-gameplay-world-corrected-next/attempt-1/placement.json`.
 
 ### Timed-message offset and width registers
 
 The 200-byte phase emits 205 bytes with `/4r /s /or /bt=dos`. The natural ESI save aligns the F+8 suffix, but the private width-to-EDI copy shifts the initial JBE displacement by two bytes, and offset/width carriers differ from owner EBP/ESI. A BP-return trial emits 215 bytes: Watcom retains width in EDI and offset in ESI, adding EAX-to-EBP exit copies without increasing the 158 qualified bytes. A return-only ABI change does not solve allocation. Next recover those actual long-lived register roles while preserving callback rereads and the signed deadline comparison; avoid artificial saves or false clobbers. Evidence: `work/render-gameplay-timed-offset-next/`.
+
+
+### Weapon-overlay outgoing argument staging
+
+Watcom 10.5 `/4r /s /or /bt=dos` emits 134 bytes for the 115-byte phase; 104 are qualified. The private EDI save and X local keep Y in EDI rather than the original EAX and defer both outgoing pushes. The remaining 11 bytes are the enabled branch and Y/push staging. Recover the real caller argument lifetimes before consolidating this prefix; preserve the ordered signed input/sector reads and the callee's RET 8. Evidence: `work/render-weapon-staging-next/attempt-2/`.

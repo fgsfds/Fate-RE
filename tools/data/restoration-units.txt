@@ -886,3 +886,6 @@ fate/render_gameplay_world rworld
 fate/render_gameplay_timed rtimed
 fate/render_gameplay_view_fields vwzfld /4r /s /or /bt=dos /dFATE_WORLD_Z_FIELDS
 fate/render_gameplay_player_parameter rparam
+
+fate/render_overlay_clip rclip
+fate/render_gameplay_weapon rweapon

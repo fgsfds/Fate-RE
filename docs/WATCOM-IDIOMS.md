@@ -891,3 +891,12 @@ Keep each truthful argument type and isolate the colliding getter in a separatel
 compiled source variant. Do not weaken unique-public ownership or substitute a
 different field merely because its load encoding matches. The renderer's
 80-byte horizon and 84-byte Z readers demonstrate this case.
+
+
+Choose a phase's by-value suffix from the fields it really consumes. The overlay
+clip loops do not read the player or zoom homes: their 76-byte suffix begins at
+Z (F+8). A private CALL puts its return at F+4 and Watcom's EBX save at F+0,
+so the live F+0x44/F+0x48 fields retain their original encoded displacements.
+Keep those private overwrites outside placed code and check the complete CALL,
+save/restore, argument extent and 76-byte cleanup. Those homes are unused by this phase; the owner can still use them later.
+Constructor writes stay in the private replay, outside production placements.

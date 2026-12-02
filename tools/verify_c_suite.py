@@ -7028,6 +7028,12 @@ def verify_compiler_groups(exe, directory, names=None):
     if selected('vwzfld'):
         from bind_render_world_z_field import verify_context
         verify_context((directory/'vwzfld.obj').read_bytes())
+    if selected('rclip'):
+        from bind_render_overlay_clip import verify_context
+        verify_context((directory/'rclip.obj').read_bytes())
+    if selected('rweapon'):
+        from bind_render_gameplay_weapon import verify_context
+        verify_context((directory/'rweapon.obj').read_bytes())
     if selected('rparam'):
         from bind_render_player_parameter import verify_context
         verify_context((directory/'rparam.obj').read_bytes())
@@ -7735,6 +7741,8 @@ OBJECT_NAMES.update({'clamp_temporary': 'rsetup', 'clamp_upper_cmp': 'rsetup', '
 OBJECT_NAMES.update({'render_ripple_request': 'rmid', 'render_listener_format': 'rmid', 'render_listener_length_scale': 'rmid', 'render_listener_screen_half': 'rmid', 'render_listener_draw': 'rmid'})
 OBJECT_NAMES.update({'render_gameplay_finish_body':'rfinish'})
 OBJECT_NAMES.update({'close_hit_active': 'closehit', 'close_hit_start': 'closehit', 'close_hit_sound_sample': 'closehit', 'close_hit_sound_arguments': 'closehit', 'close_hit_sound_frame': 'closehit', 'close_hit_clip_tile': 'closehit', 'close_hit_draw_angle': 'closehit', 'close_hit_draw_tile': 'closehit', 'close_hit_draw_y': 'closehit', 'close_hit_draw_elapsed': 'closehit', 'close_hit_advance_frame': 'closehit', 'close_hit_clear': 'closehit'})
+
+OBJECT_NAMES.update({'world_pre_overlay_clip_height': 'rclip', 'world_pre_overlay_clip_write_left': 'rclip', 'world_pre_overlay_clip_center_row': 'rclip', 'world_pre_overlay_clip_write_row': 'rclip', 'world_pre_overlay_clip_first_counter': 'rclip', 'world_pre_overlay_clip_read_row': 'rclip', 'world_pre_overlay_clip_signed_edges': 'rclip', 'world_pre_overlay_clip_pick_edge': 'rclip', 'world_pre_overlay_clip_read_left': 'rclip', 'world_pre_overlay_clip_advance': 'rclip', 'world_pre_overlay_clip_width': 'rclip', 'world_post_overlay_clip_limit': 'rclip', 'world_post_overlay_clip_write_limit': 'rclip', 'world_post_overlay_clip_write_left': 'rclip', 'world_post_overlay_clip_read_limit': 'rclip', 'world_post_overlay_clip_enter_test': 'rclip', 'world_post_overlay_clip_read_left': 'rclip', 'world_post_overlay_clip_advance': 'rclip', 'world_post_overlay_clip_width_and_branch': 'rclip', 'weapon_overlay_enabled': 'rweapon', 'weapon_overlay_x': 'rweapon', 'weapon_overlay_listener': 'rweapon', 'weapon_overlay_input': 'rweapon', 'weapon_overlay_sector_stride': 'rweapon', 'weapon_overlay_movement': 'rweapon', 'weapon_overlay_shade_and_tile': 'rweapon', 'weapon_overlay_call': 'rweapon'})
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
