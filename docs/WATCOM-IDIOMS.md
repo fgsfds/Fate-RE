@@ -859,3 +859,8 @@ A raw OMF DATA addend such as 0xfffffffe can represent -2. Preserve that exact r
 Trace stack references with their live push and callee-cleanup bias before naming a home. A separate phase context can receive the original frame suffix by value as explicit input for an inherited scratch word. Align real fields and address-taken locals, and keep the shadow prologue, saved registers, return address and caller cleanup outside credited spans.
 
 The activation context receives a 12-byte suffix and has an eight-byte Y/X local. Its inherited event aligns with owner ESP+0x14. The fixture supplies arbitrary full-dword patterns, checks the dispatcher's preserved ECX separately from the volatile frame reread, and verifies a complete private ESI/stack-argument call and return. See src/fate/player_activation_motion.c and tools/check_player_activation.py.
+
+
+A narrow register result can preserve an inherited upper word: the entry input reader returns unsigned short in DX, while a separate C function stores the full EDX into the genuine 24-byte frame suffix. Check the complete private CALL/RET, actual suffix offsets and caller cleanup rather than inferring preservation from the C result type.
+
+Credit a real outer epilogue only through the same public's already-placed owner prologue. Pin the inverse frame and save order, sole terminal plain RET, exclusive source ownership, fixup exclusion and all incoming transfer targets. Keep the ordinary phase-context return prohibition; a shadow return is not interchangeable with the owner's return. See tools/bind_player_entry_sections.py.

@@ -333,6 +333,32 @@ def predicate_checks(reference,memory,blob):
             assert (actual['flags']^expected['flags'])&~ignore==0
     return 8
 
+def outer_return_checks(owner,mixed,memory):
+    # The same public's genuine nine-byte prologue is already placed and its
+    # complete EAX CALL/RET path is exercised by the 22 prefix cases below.
+    from capstone import Cs,CS_ARCH_X86,CS_MODE_32,CS_GRP_JUMP,CS_GRP_CALL,CS_GRP_BRANCH_RELATIVE,CS_OP_IMM
+    import bind_player_entry_sections as entry
+    assert owner[:9]==entry.PROLOGUE
+    assert owner[-10:]==mixed[-10:]==entry.EPILOGUE
+    machine=Cs(CS_ARCH_X86,CS_MODE_32);machine.detail=True
+    for i in machine.disasm(owner,ENTRY):
+        if any(i.group(g) for g in (CS_GRP_JUMP,CS_GRP_CALL,CS_GRP_BRANCH_RELATIVE)):
+            assert len(i.operands)==1 and i.operands[0].type==CS_OP_IMM
+            assert not 0x2c433<i.operands[0].imm<0x2c43d
+    saved=('ebp','edi','esi','edx','ecx','ebx')
+    for salt in (0,0xffffffff,0xa57c1395):
+        stack=b'\x67'*28+b''.join(pack('<I',(0x1234567*(n+1)^salt)&0xffffffff) for n in range(6))+pack('<I',CALLER)
+        for code in (owner[-10:],mixed[-10:]):
+            uc=Uc(UC_ARCH_X86,UC_MODE_32);uc.mem_map(0,len(memory));uc.mem_write(0,bytes(memory))
+            uc.mem_write(0x2c433,bytes(code));uc.mem_write(FRAME,stack+b'\x93'*32)
+            for n,r in REG.items():uc.reg_write(r,0x846 if n=='flags' else FRAME if n=='esp' else 0xfedcba98)
+            uc.emu_start(0x2c433,CALLER,count=16)
+            assert uc.reg_read(UC_X86_REG_EIP)==CALLER and uc.reg_read(REG['esp'])==FRAME+56
+            for n,name in enumerate(saved):assert uc.reg_read(REG[name])==(0x1234567*(n+1)^salt)&0xffffffff
+            assert uc.reg_read(REG['eax'])==0xfedcba98
+            assert uc.reg_read(REG['flags'])&~0x8d5==0x846&~0x8d5
+            assert bytes(uc.mem_read(FRAME,88))==stack+b'\x93'*32
+
 def main(exe,build):
     reference=exe.read_bytes();assert checksum(reference)==TARGET_SHA256
     owner=reference[0x509ed:0x509ed+4176]
@@ -354,7 +380,7 @@ def main(exe,build):
             mixed[at:at+len(body)]=body;total+=len(body);data+=len(fields)
             refs={p:v for p,v in refs.items() if not at<=p<at+len(body)}
             refs.update({at+p:v+DS for p,v in fields.items()})
-    assert (total,data)==(810,60) and mixed==owner
+    assert (total,data)==(820,60) and mixed==owner
     assert refs==pointer_range(pointers,ENTRY,len(owner)) and len(refs)==305
     original=load(owner[:987],pointer_range(pointers,ENTRY,987))
     placed=load(mixed[:987],{p:v for p,v in refs.items() if p<987})
@@ -367,6 +393,7 @@ def main(exe,build):
         assert pin==after
         assert pin['calls']==proposal['calls'] and pin['tables']==proposal['tables']
     assert len(CASES)==22
+    outer_return_checks(owner,mixed,memory)
     count=predicate_checks(reference,memory,(build/'pstrafe.obj').read_bytes())
     mutations=0
     # Use direct behavioral controls on opcode/immediate fields.
@@ -382,7 +409,7 @@ def main(exe,build):
         except AssertionError:mutations+=1
         else:raise AssertionError('Prefix oracle accepted mutation')
     assert mutations==3
-    print('PASS:88 new C bytes,7 DATA,1 new call;810 combined C bytes;22 original/placed/private prefix oracles,3 mutations;8 predicate ABI/flag triples;private locals projected')
+    print('PASS:98 entry/predicate C bytes including10 genuine return bytes,7 DATA,1 call;820 combined C bytes;22 original/placed/private prefix oracles,3 mutations;8 predicate ABI/flag triples;6 salted original/placed outer-return ABI cases;private locals projected')
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)

@@ -6959,6 +6959,12 @@ def verify_compiler_groups(exe, directory, names=None):
     if selected('benvpuls'):
         from bind_board_pulse_sections import verify_context
         verify_context((directory/'benvpuls.obj').read_bytes())
+    if selected('pentfld'):
+        from bind_player_entry_fields import verify_context
+        verify_context((directory/'pentfld.obj').read_bytes())
+    if selected('pentinp'):
+        from bind_player_entry_input import verify_context
+        verify_context((directory/'pentinp.obj').read_bytes())
     if selected('pweap'):
         from bind_player_weapon_sections import verify_context
         verify_context((directory/'pweap.obj').read_bytes())
@@ -7590,6 +7596,12 @@ OBJECT_NAMES.update({'use_held_check': 'puse', 'use_held_status': 'puse', 'use_p
 OBJECT_NAMES.update({'activation_latch_gate': 'pactiv', 'activation_sector': 'pactiv', 'activation_wall_index': 'pactiv', 'activation_wall_tag': 'pactiv', 'activation_wall_event': 'pactiv', 'activation_wall_frame_input': 'pactiv', 'activation_wall_dispatch': 'pactiv', 'activation_wall_first_reload': 'pactiv', 'activation_wall_frame_compare': 'pactiv', 'activation_wall_second_reload': 'pactiv', 'activation_midpoint_wall_index': 'pactiv', 'activation_midpoint_sound_type': 'pactiv', 'activation_midpoint_point2_and_start': 'pactiv', 'activation_midpoint_end_y': 'pactiv', 'activation_midpoint_y_pointer': 'pactiv', 'activation_midpoint_sum_half': 'pactiv', 'activation_midpoint_push_y': 'pactiv', 'activation_midpoint_rng': 'pactiv', 'activation_midpoint_volume': 'pactiv', 'activation_midpoint_pitch': 'pactiv', 'activation_midpoint_x_pointer': 'pactiv', 'activation_midpoint_sound_call': 'pactiv', 'activation_sprite_index': 'pactiv', 'activation_sprite_tag': 'pactiv', 'activation_sprite_event_arg': 'pactiv', 'activation_sprite_dispatch_and_tile': 'pactiv', 'activation_sprite_store_event': 'pactiv', 'activation_sprite_first_toggle': 'pactiv', 'activation_sprite_frame_compare_567': 'pactiv', 'activation_sprite_second_reload': 'pactiv', 'activation_sprite_frame_compare_3aa': 'pactiv', 'activation_sprite_sound_and_clear': 'pactiv'})
 
 OBJECT_NAMES.update({'weapon_primary_zero_index': 'pweap', 'weapon_primary_key': 'pweap', 'weapon_primary_zero_slot': 'pweap', 'weapon_primary_stock': 'pweap', 'weapon_secondary_zero_index': 'pweap', 'weapon_secondary_key': 'pweap', 'weapon_secondary_stock': 'pweap', 'weapon_charge_zero_index': 'pweap', 'weapon_charge_key': 'pweap', 'weapon_charge_add': 'pweap', 'weapon_charge_read': 'pweap', 'weapon_charge_speed_store': 'pweap', 'weapon_charge_speed_read': 'pweap', 'weapon_charge_finish': 'pweap', 'weapon_mode_edge': 'pweap', 'weapon_mode_status': 'pweap', 'weapon_mode_increment': 'pweap', 'weapon_mode_reread': 'pweap', 'weapon_mode_normalize_and_save': 'pweap'})
+
+OBJECT_NAMES['player_entry_return_']='pentry'
+
+OBJECT_NAMES.update({'entry_copy_raw_player': 'pentfld', 'entry_compute_input_index': 'pentfld', 'entry_double_player_slot': 'pentfld', 'entry_load_deferred_word': 'pentfld'})
+
+OBJECT_NAMES.update({'entry_read_packed_buttons': 'pentinp', 'entry_store_input_home': 'pentinp'})
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

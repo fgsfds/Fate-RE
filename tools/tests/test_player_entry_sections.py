@@ -3,9 +3,17 @@ from hashlib import sha256
 from struct import unpack
 import unittest
 from unittest.mock import patch
-from test_player_geometry_sections import fixture
+from test_player_geometry_sections import fixture as common_fixture
 import bind_player_entry_sections as entry
 import bind_player_strafe_sections as predicate
+
+def fixture(module,**kwargs):
+    mutate=kwargs.pop('mutate',None)
+    def fill(raw):
+        if module is entry:
+            raw[:9]=entry.PROLOGUE;raw[0x430:]=entry.EPILOGUE
+        if mutate:mutate(raw)
+    return common_fixture(module,mutate=fill,**kwargs)
 
 class PlayerEntrySections(unittest.TestCase):
     def setUp(self):
@@ -33,7 +41,7 @@ class PlayerEntrySections(unittest.TestCase):
                 self.assertEqual(module.verified_context_tables(blob,rows),())
                 with self.assertRaises(ValueError):module.verified_context_tables(blob,rows[:-1])
             counts.append((total,data,calls))
-        self.assertEqual(counts,[(86,7,1),(2,0,0)])
+        self.assertEqual(counts,[(96,7,1),(2,0,0)])
 
     def test_nine_byte_entry_and_private_return_are_complete_context(self):
         _,model=fixture(entry)
@@ -83,3 +91,49 @@ class PlayerEntrySections(unittest.TestCase):
         bad,_=fixture(predicate,mutate=lambda raw:raw.__setitem__(predicate.SIZE-1,0x90))
         predicate.verify_context.cache_clear()
         with patch.dict(predicate.MODEL,model),self.assertRaises(ValueError):predicate.verify_context(bad)
+
+    def test_outer_return_requires_the_same_real_entry_claim_and_literal_extent(self):
+        blob,model=fixture(entry)
+        for sections in (entry.SECTIONS[1:],entry.SECTIONS[:-1],entry.SECTIONS+(entry.EXIT_SECTION,),
+                         entry.SECTIONS[:-1]+(('player_entry_return_',0x430,0x439,0x2c433),),
+                         entry.SECTIONS[:-1]+(('player_entry_return_',0x430,0x43a,0x2c432),)):
+            entry.verify_context.cache_clear()
+            with patch.dict(entry.MODEL,model),patch.object(entry,'SECTIONS',sections),self.assertRaises(ValueError):entry.verify_context(blob)
+
+    def test_rehashed_wrong_frame_or_save_order_cannot_claim_real_owner_return(self):
+        for at,value in ((6,0x90),(8,0x20),(0x432,0x20),(0x433,0x5b),(0x439,0x90)):
+            blob,model=fixture(entry,mutate=lambda raw:raw.__setitem__(at,value))
+            with patch.dict(entry.MODEL,model),self.assertRaises(ValueError):entry.verify_context(blob)
+
+    def test_unselected_early_ret_is_rejected_even_with_updated_context_digest(self):
+        blob,model=fixture(entry,mutate=lambda raw:raw.__setitem__(10,0xc3))
+        with patch.dict(entry.MODEL,model),self.assertRaises(ValueError):entry.verify_context(blob)
+
+    def test_unselected_jump_cannot_enter_restore_sequence_interior(self):
+        from struct import pack
+        blob,model=fixture(entry,mutate=lambda raw:raw.__setitem__(slice(10,15),b'\xe9'+pack('<i',0x431-15)))
+        with patch.dict(entry.MODEL,model),self.assertRaises(ValueError):entry.verify_context(blob)
+
+    def test_return_immediate_or_prologue_epilogue_fixups_are_rejected(self):
+        raw=bytearray(b'\x90'*entry.SIZE);raw[:9]=entry.PROLOGUE;raw[0x430:]=entry.EPILOGUE
+        for site in (0,6,0x42f,0x431,0x436):
+            with self.assertRaises(ValueError):entry.verify_outer_return(bytes(raw),((site,'fake',False,0),))
+        raw[-1]=0xc2
+        with self.assertRaises(ValueError):entry.verify_outer_return(bytes(raw),())
+
+    def test_generic_guard_retains_selected_return_ban(self):
+        import player_motion_context as guard
+        blob,model=fixture(entry)
+        with patch.dict(entry.MODEL,model),self.assertRaises(ValueError):
+            guard.verify_context(blob,entry.MODEL,entry.SECTIONS,owner_bounds=entry.OWNER_BOUNDS)
+
+    def test_unrelocated_call_or_indirect_transfer_cannot_bypass_return_ownership(self):
+        from struct import pack
+        for opcode in (b'\xe8'+pack('<i',0x431-15),b'\xff\xd0',b'\xff\xe0'):
+            blob,model=fixture(entry,mutate=lambda raw:raw.__setitem__(slice(10,10+len(opcode)),opcode))
+            with patch.dict(entry.MODEL,model),self.assertRaises(ValueError):entry.verify_context(blob)
+
+    def test_outer_return_source_cannot_be_reused_as_an_ordinary_field_cut(self):
+        blob,model=fixture(entry)
+        sections=entry.SECTIONS+(('forged_exit_prefix_',0x430,0x433,0x2b3f8),)
+        with patch.dict(entry.MODEL,model),patch.object(entry,'SECTIONS',sections),self.assertRaises(ValueError):entry.verify_context(blob)

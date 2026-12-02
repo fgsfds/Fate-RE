@@ -1,0 +1,102 @@
+{
+  "size": 52,
+  "sha256": "6e9abaa0440a5a3985136aa5f5aa47e6d9fa28227415d18a71847d8b57932783",
+  "publics": [
+    [
+      1,
+      0,
+      "entry_save_raw_player_"
+    ],
+    [
+      1,
+      3,
+      "entry_index_input_"
+    ],
+    [
+      1,
+      14,
+      "entry_capture_input_"
+    ],
+    [
+      1,
+      40,
+      "entry_word_slot_"
+    ],
+    [
+      1,
+      44,
+      "entry_deferred_mode_"
+    ]
+  ],
+  "externals": [
+    null,
+    "_entry_setup_inputs",
+    "_entry_setup_deferred"
+  ],
+  "flat_groups": [
+    2
+  ],
+  "fixups": [
+    [
+      20,
+      "_entry_setup_inputs",
+      false,
+      0
+    ],
+    [
+      47,
+      "_entry_setup_deferred",
+      false,
+      0
+    ]
+  ],
+  "data": {
+    "_entry_setup_inputs": 371852,
+    "_entry_setup_deferred": 461244
+  },
+  "functions": {},
+  "owner_bounds": [
+    177142,
+    177175
+  ],
+  "owner_boundaries": [
+    177142,
+    177144,
+    177147,
+    177149,
+    177152,
+    177154,
+    177161,
+    177164,
+    177168,
+    177175
+  ],
+  "continuations": {},
+  "branches": [],
+  "sections": [
+    [
+      "entry_copy_raw_player",
+      0,
+      2,
+      177142
+    ],
+    [
+      "entry_compute_input_index",
+      3,
+      13,
+      177144
+    ],
+    [
+      "entry_double_player_slot",
+      40,
+      43,
+      177161
+    ],
+    [
+      "entry_load_deferred_word",
+      44,
+      51,
+      177168
+    ]
+  ]
+}

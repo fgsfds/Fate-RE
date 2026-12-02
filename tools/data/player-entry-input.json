@@ -1,0 +1,61 @@
+{
+  "size": 13,
+  "sha256": "1495c36f3de0175ca2d001363fb9530dc09a488b44c06d92f7a956ba421f77f1",
+  "publics": [
+    [
+      1,
+      0,
+      "entry_input_word_"
+    ],
+    [
+      1,
+      8,
+      "entry_store_input_"
+    ]
+  ],
+  "externals": [
+    null,
+    "_entry_setup_inputs"
+  ],
+  "flat_groups": [
+    2
+  ],
+  "fixups": [
+    [
+      3,
+      "_entry_setup_inputs",
+      false,
+      3
+    ]
+  ],
+  "data": {
+    "_entry_setup_inputs": 371852
+  },
+  "functions": {},
+  "owner_bounds": [
+    177154,
+    177168
+  ],
+  "owner_boundaries": [
+    177154,
+    177161,
+    177164,
+    177168
+  ],
+  "continuations": {},
+  "branches": [],
+  "sections": [
+    [
+      "entry_read_packed_buttons",
+      0,
+      7,
+      177154
+    ],
+    [
+      "entry_store_input_home",
+      8,
+      12,
+      177164
+    ]
+  ]
+}

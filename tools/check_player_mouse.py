@@ -72,7 +72,7 @@ def main(exe,build):
             mixed[at:at+len(body)]=body;total+=len(body);data+=len(fields)
             refs={p:v for p,v in refs.items() if not at<=p<at+len(body)}
             refs.update({at+p:v+DS for p,v in fields.items()})
-    assert (total,data)==(949,71) and mixed==owner
+    assert (total,data)==(959,71) and mixed==owner
     assert refs==pointer_range(pointers,ENTRY,len(owner)) and len(refs)==305
     size=END-ENTRY
     original=base.load(owner[:size],pointer_range(pointers,ENTRY,size))
@@ -98,7 +98,7 @@ def main(exe,build):
         try:replay(memory,bytes(bad),case)
         except AssertionError:pass
         else:raise AssertionError('Mouse oracle accepted mutation')
-    print('PASS:139 new C bytes,11 DATA;949 combined player C bytes;146 original/placed/private prefix triples;4 mutations;private locals projected;callbacks ABI-stubbed')
+    print('PASS:139 new C bytes,11 DATA;959 combined player C bytes;146 original/placed/private prefix triples;4 mutations;private locals projected;callbacks ABI-stubbed')
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)

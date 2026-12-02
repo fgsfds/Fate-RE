@@ -94,7 +94,8 @@
     ["player_entry_49_", 102, 107, 177206],
     ["player_entry_69_", 117, 122, 177238],
     ["player_entry_174_", 419, 426, 177505],
-    ["player_entry_3d9_", 1070, 1072, 178118]
+    ["player_entry_3d9_", 1070, 1072, 178118],
+    ["player_entry_return_", 1072, 1082, 181299]
   ],
   "continuations": {"1056": 178104},
   "branches": [

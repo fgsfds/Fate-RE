@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 7832,
-  "unique_code_bytes": 275174,
-  "le_pointers": 15222,
+  "routines": 7839,
+  "unique_code_bytes": 275217,
+  "le_pointers": 15224,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -9120,6 +9120,66 @@
       "le_pointers": 0
     },
     {
+      "symbol": "entry_copy_raw_player",
+      "object": "pentfld.obj",
+      "object_sha256": "c307e23daa6eaa849a6b2bf8fe60ac39db6b66575d537c892bcfa95265135293",
+      "sha256": "750468e50b8500dfb8f128039880db2804b753a3ffcba500cbba0621b06a948c",
+      "raw_offset": "0x509f6",
+      "loaded_address": "0x2b3f6",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "entry_compute_input_index",
+      "object": "pentfld.obj",
+      "object_sha256": "c307e23daa6eaa849a6b2bf8fe60ac39db6b66575d537c892bcfa95265135293",
+      "sha256": "ad1282c1028f953a1e9370a4b2339f62bbdee4eacffbff4893719ee8d47af699",
+      "raw_offset": "0x509f8",
+      "loaded_address": "0x2b3f8",
+      "bytes": 10,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "entry_read_packed_buttons",
+      "object": "pentinp.obj",
+      "object_sha256": "ec765d94a99cb3214049dae04d59e20453ce861d9b7626faf949aa029f16ca3d",
+      "sha256": "af33c30145213c8d91b1b6a631b94b3bc2b1aa0fc1ffbe92b23678682df1cfc5",
+      "raw_offset": "0x50a02",
+      "loaded_address": "0x2b402",
+      "bytes": 7,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "entry_double_player_slot",
+      "object": "pentfld.obj",
+      "object_sha256": "c307e23daa6eaa849a6b2bf8fe60ac39db6b66575d537c892bcfa95265135293",
+      "sha256": "85bce7b5f367da434a4f501e73717ec22ab90ec3340dd63bc640652676ed0dab",
+      "raw_offset": "0x50a09",
+      "loaded_address": "0x2b409",
+      "bytes": 3,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "entry_store_input_home",
+      "object": "pentinp.obj",
+      "object_sha256": "ec765d94a99cb3214049dae04d59e20453ce861d9b7626faf949aa029f16ca3d",
+      "sha256": "09f66ae9dfc62e03eb294f3f325559483369e50e09e1ca8eb67b6744b0970f8c",
+      "raw_offset": "0x50a0c",
+      "loaded_address": "0x2b40c",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "entry_load_deferred_word",
+      "object": "pentfld.obj",
+      "object_sha256": "c307e23daa6eaa849a6b2bf8fe60ac39db6b66575d537c892bcfa95265135293",
+      "sha256": "5206a6d3fbd08f237b10bfbe016264687a59b9396cbc552137271ff438764664",
+      "raw_offset": "0x50a10",
+      "loaded_address": "0x2b410",
+      "bytes": 7,
+      "le_pointers": 1
+    },
+    {
       "symbol": "player_entry_2a_",
       "object": "pentry.obj",
       "object_sha256": "3be00a313e9b00d58da6aec875a4846b47d1069bb0b708d9de323184c6e9e180",
@@ -12158,6 +12218,16 @@
       "loaded_address": "0x2c41d",
       "bytes": 22,
       "le_pointers": 2
+    },
+    {
+      "symbol": "player_entry_return_",
+      "object": "pentry.obj",
+      "object_sha256": "3be00a313e9b00d58da6aec875a4846b47d1069bb0b708d9de323184c6e9e180",
+      "sha256": "0f3a54166feaff93f5a3cbdf58c4547ee7ea1b7eb2f943c108d1c8eb1f453934",
+      "raw_offset": "0x51a33",
+      "loaded_address": "0x2c433",
+      "bytes": 10,
+      "le_pointers": 0
     },
     {
       "symbol": "snapshot_input_",

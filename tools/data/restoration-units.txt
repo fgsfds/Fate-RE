@@ -855,3 +855,5 @@ fate/player_pose_motion ppose
 fate/player_use_motion puse
 fate/player_activation_motion pactiv
 fate/player_weapon_tail pweap
+fate/player_entry_fields pentfld
+fate/player_entry_input pentinp
