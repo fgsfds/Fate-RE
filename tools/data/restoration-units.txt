@@ -882,3 +882,5 @@ fate/render_camera_z_fields rcamfld
 fate/render_gameplay_angle rangle
 fate/render_camera_angle_sum rangsum
 fate/render_gameplay_selection rselect
+fate/render_gameplay_world rworld
+fate/render_gameplay_timed rtimed

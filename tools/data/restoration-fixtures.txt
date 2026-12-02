@@ -406,3 +406,5 @@ check_render_gameplay_coordinates {exe} {build}/rcamera.obj | rcamera
 check_render_camera_z_fields {exe} {build}/rcamfld.obj | rcamfld
 check_render_gameplay_angle {exe} {build}/rangle.obj {build}/rangsum.obj | rangle rangsum
 check_render_gameplay_selection {exe} {build}/rselect.obj | rselect
+check_render_gameplay_world {exe} {build}/rworld.obj | rworld
+check_render_gameplay_timed {exe} {build}/rtimed.obj | rtimed

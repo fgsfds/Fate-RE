@@ -1002,4 +1002,13 @@ The 565-byte middle phase emits a 584-byte context with Watcom 10.5 `/4r /s /or 
 
 ### Split-view routing and frame layout
 
-The isolated 518-byte selection model emits 529 bytes under Watcom 10.5 `/4r /s /or /bt=dos`. Its first private short JNE differs from the owner's near JE to the map continuation; a 12-byte private frame bias and spilled best score leave routing, frame and winner operations assembled. Next recover the genuine F+0 homes and ECX score lifetime before another whole-phase probe. Preserve the carried winner when no score improves; keep the original distance island outside native credit. Use the isolated model rather than repeating the whole-prefix limb-arithmetic trial. Evidence: `work/render-gameplay-selection-next/REPORT.md`.
+The isolated 518-byte selection model emits 529 bytes under Watcom 10.5 `/4r /s /or /bt=dos`. Its first private short JNE differs from the owner's near JE to the map continuation; a 12-byte private frame bias and spilled best score leave routing, frame and winner operations assembled. Next recover the genuine F+0 homes and ECX score lifetime before another whole-phase probe. Preserve the carried winner when no score improves; keep the original distance island outside native credit. A whole-owner model must also account for the unwritten F+0x40 home on all-INT_MIN paths; do not replace this input with an uninitialized C local without proving write dominance. Use the isolated model rather than repeating the whole-prefix limb-arithmetic trial. Evidence: `work/render-gameplay-selection-next/REPORT.md`.
+
+
+### World frame and argument staging
+
+The 774-byte region emits an 833-byte context with `/4r /s /or /bt=dos`. The split counter read has a four-byte private bias; the single-view body has a 20-byte bias, uses EAX instead of EBP for the cached handle, and explicitly masks shift counts. Recover genuine owner-frame and carrier lifetimes before consolidating the remaining frame accesses, clip loops and call arguments. Preserve chronological clip reads and the 200-by-320 rectangular tile orientation. Evidence: `work/render-gameplay-world-next/REPORT.md` and `work/render-gameplay-world-corrected-next/attempt-1/placement.json`.
+
+### Timed-message offset and width registers
+
+The 200-byte phase emits 205 bytes with `/4r /s /or /bt=dos`. The natural ESI save aligns the F+8 suffix, but the private width-to-EDI copy shifts the initial JBE displacement by two bytes, and offset/width carriers differ from owner EBP/ESI. Next recover those actual long-lived register roles while preserving callback rereads and the signed deadline comparison; avoid artificial saves or false clobbers. Evidence: `work/render-gameplay-timed-next/REPORT.md`.
