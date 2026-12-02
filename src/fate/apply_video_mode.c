@@ -79,32 +79,19 @@ void apply_video_mode(void)
         prompt_video_settings((short)!choosing_resolution);
 
         key = (unsigned int)getch();
-        if (key == 0) {
+        switch (key) {
+        case 0:
             key = (unsigned int)getch();
-            if (key == 0x48) {
-                if (choosing_resolution == 0) {
-                    apply_video_text_mode = (long)((unsigned long)apply_video_text_mode - 1UL);
-                    if (apply_video_text_mode < 0)
-                        apply_video_text_mode = 5;
-                } else if (choosing_resolution == 1) {
-                    apply_video_selected_resolution = (short)(apply_video_selected_resolution - 1);
-                    if (apply_video_selected_resolution < 0)
-                        apply_video_selected_resolution = 0;
-                    mode = apply_video_text_mode;
-                    if (mode == 0)
-                        goto chain_dimensions;
-                    if (mode == 1)
-                        goto vesa_dimensions;
-                    if ((unsigned long)mode <= 5)
-                        goto restore_default_dimensions;
-                }
-            } else if (key == 0x4b) {
+            switch (key) {
+            case 0x4b:
                 if (choosing_resolution == 1)
                     choosing_resolution = 0;
-            } else if (key == 0x4d) {
+                break;
+            case 0x4d:
                 if (choosing_resolution == 0)
                     choosing_resolution = 1;
-            } else if (key == 0x50) {
+                break;
+            case 0x50:
                 if (choosing_resolution == 0) {
                     apply_video_text_mode = (long)((unsigned long)apply_video_text_mode + 1UL);
                     if (apply_video_text_mode >= 6)
@@ -123,10 +110,31 @@ void apply_video_mode(void)
                         apply_video_text_height = 200;
                     }
                 }
+                break;
+            case 0x48:
+                if (choosing_resolution == 0) {
+                    apply_video_text_mode = (long)((unsigned long)apply_video_text_mode - 1UL);
+                    if (apply_video_text_mode < 0)
+                        apply_video_text_mode = 5;
+                } else if (choosing_resolution == 1) {
+                    apply_video_selected_resolution = (short)(apply_video_selected_resolution - 1);
+                    if (apply_video_selected_resolution < 0)
+                        apply_video_selected_resolution = 0;
+                    mode = apply_video_text_mode;
+                    if (mode == 0)
+                        goto chain_dimensions;
+                    if (mode == 1)
+                        goto vesa_dimensions;
+                    if ((unsigned long)mode <= 5)
+                        goto restore_default_dimensions;
+                }
+                break;
             }
-        } else if (key == 9) {
+            break;
+        case 9:
             choosing_resolution ^= 1;
-        } else if (key == 13) {
+            break;
+        case 13:
             mode = apply_video_text_mode;
             pending = 0;
             if (mode == 0)
@@ -135,7 +143,8 @@ void apply_video_mode(void)
                 goto vesa_dimensions;
             if ((unsigned long)mode <= 5)
                 goto restore_default_dimensions;
-        } else if (key == 27) {
+            break;
+        case 27:
             apply_video_text_mode = saved_mode;
             apply_video_text_width = saved_width;
             height = saved_height;

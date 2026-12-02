@@ -23,7 +23,7 @@ class ApplyVideoContext(unittest.TestCase):
         blob,model=fixture();total=data=calls=0
         with patch.dict(video.MODEL,model):
             raw,fixups=video.verify_context(blob)
-            self.assertEqual((len(raw),len(fixups),len(video.SECTIONS)),(866,66,20))
+            self.assertEqual((len(raw),len(fixups),len(video.SECTIONS)),(904,66,34))
             for symbol,a,b,address in video.SECTIONS:
                 code,refs=video.bind_section(blob,symbol,address,{})
                 total+=len(code);data+=len(refs)
@@ -33,7 +33,7 @@ class ApplyVideoContext(unittest.TestCase):
                         self.assertNotIn(at,refs)
                         self.assertEqual(address+at+4+unpack('<i',code[at:at+4])[0],video.FUNCTIONS[name])
                         calls+=1
-            self.assertEqual((total,data,calls),(434,31,17))
+            self.assertEqual((total,data,calls),(500,32,18))
 
     def test_every_operand_requires_its_target_frame_and_presence(self):
         for site,*_ in video.MODEL['fixups']:

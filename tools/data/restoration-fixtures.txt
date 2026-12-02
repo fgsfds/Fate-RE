@@ -432,3 +432,5 @@ check_numbered_board {exe} {build} | numboard ntagadd
 check_mouse_held_sprite {exe} {build} | heldspr heldbtn
 
 check_held_buttons {exe} {build} | heldbtn
+
+check_apply_video {exe} {build} | applyvid
