@@ -61,9 +61,12 @@ class SequenceExtraContext(unittest.TestCase):
                 argument.verify_context(blob)
 
     def test_retained_interior_targets_are_literal_contracts(self):
-        for module,offset,owner in ((argument,0x46a,0x123b9),(start,0x1b6,0x121a9)):
-            blob=b''
+        for module,name,offset,message in (
+                (argument,'sequence-argument',0x46a,'Sequence shared iterator entry differs'),
+                (start,'sequence-start',0x1b6,'Sequence common floor entry differs')):
+            blob,model=fixture(module,name)
             sections=tuple((symbol,a,b,address+1 if a<=offset<b else address)
                            for symbol,a,b,address in module.SECTIONS)
-            with patch.object(module,'SECTIONS',sections),self.assertRaises(ValueError):
+            with patch.dict(module.MODEL,model),patch.object(module,'SECTIONS',sections),self.assertRaisesRegex(
+                    ValueError,'^'+message+'$'):
                 module.verify_context(blob)

@@ -7030,6 +7030,12 @@ def verify_compiler_groups(exe, directory, names=None):
     if selected('vwzfld'):
         from bind_render_world_z_field import verify_context
         verify_context((directory/'vwzfld.obj').read_bytes())
+    if selected('heldspr'):
+        from bind_mouse_held_sprite import verify_context
+        verify_context((directory/'heldspr.obj').read_bytes())
+    if selected('ntagadd'):
+        from bind_numbered_tag_append import verify_context
+        verify_context((directory/'ntagadd.obj').read_bytes())
     if selected('numboard'):
         from bind_numbered_board import verify_context
         verify_context((directory/'numboard.obj').read_bytes())
@@ -7794,6 +7800,9 @@ OBJECT_NAMES.update({'moving_sprite_tagged_event':'movphys','moving_sprite_impac
 
 OBJECT_NAMES['moving_sprite_random_kick_velocity']='movkick'
 
+from bind_mouse_held_sprite import SECTIONS as _held_sections
+OBJECT_NAMES.update({name:'heldspr' for name,_,_,_ in _held_sections})
+OBJECT_NAMES['numbered_board_append_lotag']='ntagadd'
 OBJECT_NAMES.update({name:'numboard' for name in ('numbered_board_setup','numbered_board_spawn_position','numbered_board_reset_map','numbered_board_player_chain','numbered_board_scan_begin','numbered_board_tag_predicates','numbered_board_scan_advance')})
 OBJECT_NAMES['sequence_start_sound_and_enqueue']='startseq'
 OBJECT_NAMES['sequence_start_floor_place']='startseq'

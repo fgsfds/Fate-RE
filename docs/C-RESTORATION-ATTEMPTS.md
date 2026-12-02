@@ -108,7 +108,7 @@ do not invent register clobbers. Sources/objects: `work/byte-stage-next/` and
 
 ### Numbered-board loader motion and mirror staging
 
-Watcom 10.5 `/4r /s /or /bt=dos`: the 931-byte context qualifies 596 of 935 original bytes. The first normalized divergence remains ECX zero at 0x27894 before spawn; Watcom merges angle reads and keeps the vertical component in EBX. The player-mirror block still groups loads/stores differently, and the lotag-list append uses a different index/count register sequence. Next recover motion and mirror lifetimes; keep the actual spawn clobbers and original loop counter. All tag predicates now qualify through explicit masked-short promotion to int; no further width probe is needed there. Evidence: `work/numbered-tags-next/findings.md`, `work/numbered-motion-next/findings.md` and `work/numbered-tags-build/`.
+Watcom 10.5 `/4r /s /or /bt=dos`: the 931-byte context and ordinary append helper qualify 620 of 935 original bytes. The first normalized divergence remains ECX zero at 0x27894 before spawn; Watcom merges angle reads and keeps the vertical component in EBX. The player-mirror block still groups loads/stores differently. Next recover motion and mirror lifetimes; keep the actual spawn clobbers and original loop counter. All tag predicates and lotag append now qualify; no further width/count probe is needed there. Evidence: `work/numbered-tags-next/findings.md`, `work/numbered-motion-next/findings.md` and `work/held-append-build/`.
 
 ### Encounter spawn-prefix signed product and double-word shift
 
@@ -1025,3 +1025,8 @@ Watcom 10.5 `/4r /s /or /bt=dos` emits 1,158 bytes versus 1,017 for the aggregat
 
 
 The six-tile classifier has the original six CMP EDX/JE pairs under the same flags, but the ordinary-path gap remains 41 instead of 39 bytes in the closest context. First mismatch is the rel8 at 0x120f3 (0x51 versus 0x4f); no branch rewriting is accepted. The next useful probe must recover the ordinary flag-test/clear/sector-load allocation and its 39-byte gap, rather than changing the comparison expression again. All signed-short inputs classify correctly, which does not qualify placement. Evidence: `work/sequence-classify-next/REPORT.md`.
+
+
+### Mouse-held sprite: predicates and motion lifetimes
+
+Watcom 10.5 `/4r /s /or /bt=dos` emits 1,084 bytes versus 1,159 with the same six saved GPRs and 28-byte frame. Qualified operations cover 341 bytes; 818 stay assembled. The first computational mismatch at 0x111c5 is a byte TEST instead of the original word load/mask/test; three private branch displacements also differ and remain unplaced. Recover the original field-width predicates and drag/Z register lifetimes before wider placement. Final-state callback replay passes, but private clamp paths emit extra volatile bias writes, so they are not trace-equivalent and receive no credit. Evidence: `work/held-sprite-next/abi-repair/REPORT.md` and `work/held-append-build/`.

@@ -907,3 +907,7 @@ fate/sequence_positive_tile seqtile
 fate/sequence_argument_context seqarg
 
 fate/numbered_board_loader numboard
+
+fate/numbered_tag_append ntagadd
+
+fate/mouse_held_sprite heldspr

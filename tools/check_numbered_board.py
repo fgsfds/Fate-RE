@@ -9,6 +9,7 @@ import verify_c_leaf
 from verify_c_leaf import TARGET_SHA256,bind_leaf_details,verify_leaf_relocations
 from le_fixups import read_le_fixups
 import bind_numbered_board as board
+import bind_numbered_tag_append as append
 ENTRY, RAW, SIZE, DS, STACK, STOP = 0x276e5, 0x4cce5, 935, 0x80000, 0x3f0000, 0x3fff00
 
 def u32(b,off):return struct.unpack_from('<I',b,off)[0]
@@ -26,7 +27,7 @@ def cases():
         result.append(dict(result[0],x=x,y=y,mapfail=True))
     return result
 
-def bound_images(exe,blob):
+def bound_images(exe,blob,append_blob):
     assert sha256(exe).hexdigest()==TARGET_SHA256
     board.verify_context(blob)
     original=bytearray(exe[RAW:RAW+SIZE])
@@ -41,15 +42,17 @@ def bound_images(exe,blob):
     assert original[0x27a60-ENTRY:0x27a66-ENTRY]==bytes.fromhex('0f8c')+struct.pack('<i',0x279d8-0x27a66)
     placed=bytearray(original)
     count=le=0
-    for symbol,a,b,address in board.SECTIONS:
-        code,refs=board.bind_section(blob,symbol,address,{})
+    for context,object_blob in ((board,blob),(append,append_blob)):
+      context.verify_context(object_blob)
+      for symbol,a,b,address in context.SECTIONS:
+        code,refs=context.bind_section(object_blob,symbol,address,{})
         assert code==exe[RAW+address-ENTRY:RAW+address-ENTRY+len(code)]
         verify_leaf_relocations(code,refs,pointers,address,code_bindings={})
         runtime=bytearray(code)
         for at,target in refs.items():struct.pack_into('<I',runtime,at,DS+target)
         placed[address-ENTRY:address-ENTRY+len(runtime)]=runtime
         count+=len(code);le+=len(refs)
-    assert (count,le)==(596,49) and placed==original
+    assert (count,le)==(620,52) and placed==original
     compiled,_=bind_leaf_details(blob,'load_numbered_board_',
         {name:value+DS for name,value in board.DATA.items()},address=ENTRY,functions=board.FUNCTIONS)
     return bytes(original),bytes(compiled),bytes(placed)
@@ -96,11 +99,15 @@ class Run:
     def fmt():
         esp=m.reg_read(UC_X86_REG_ESP); dst=word(esp+4); fmtp=word(esp+8); num=word(esp+12); b=(f'.G{num:02d}').encode()+b'\0'; m.mem_write(dst,b); self.calls.append(('format',dst,fmtp,num)); m.reg_write(UC_X86_REG_EAX,len(b)-1); m.reg_write(UC_X86_REG_EDX,0xd3d3d3d3)
     def loadmap():
+        filename=m.reg_read(UC_X86_REG_EAX)
+        filename_bytes=rd(filename,64).split(b'\0')[0]
+        assert filename==DS+0x1e5ac
+        assert filename_bytes==b'LEVEL.DAT'+f'.G{self.case["number"]:02d}'.encode()
         esp=m.reg_read(UC_X86_REG_ESP); ptrs=[m.reg_read(r) for r in (UC_X86_REG_EDX,UC_X86_REG_EBX,UC_X86_REG_ECX)]+[word(esp+4),word(esp+8)]
         vals=[casev for casev in (self.case['mapx'],self.case['mapy'],12345,self.case['mapangle'],self.case['sector'])]
         for j,(p,v) in enumerate(zip(ptrs,vals)):
             m.mem_write(p,struct.pack('<I',v&0xffffffff)[:2 if j>=3 else 4])
-        self.calls.append(('load_map',tuple(ptrs),hex(esp),hex(word(esp)))); m.reg_write(UC_X86_REG_EAX,0xffffffff if self.case.get('mapfail') else 0)
+        self.calls.append(('load_map',filename,filename_bytes,tuple(ptrs),hex(esp),hex(word(esp)))); m.reg_write(UC_X86_REG_EAX,0xffffffff if self.case.get('mapfail') else 0)
         for reg in (UC_X86_REG_EBX,UC_X86_REG_ECX,UC_X86_REG_EDX):m.reg_write(reg,0xa1b2c3d4)
     def sector(): self.calls.append(('update_sector',m.reg_read(UC_X86_REG_EAX),m.reg_read(UC_X86_REG_EDX),m.reg_read(UC_X86_REG_EBX))); m.mem_write(DS+0x5acfc,struct.pack('<h',self.case['sector'])); m.reg_write(UC_X86_REG_EBX,0xb2b2b2b2); m.reg_write(UC_X86_REG_EDX,0xd4d4d4d4);m.reg_write(UC_X86_REG_EAX,0xaabbccdd)
     def restore():
@@ -214,10 +221,70 @@ def check_tag_predicates(images,blob):
     assert number==540
     return number
 
+def check_append(images,blob):
+    from unicorn import UC_HOOK_MEM_READ,UC_HOOK_MEM_WRITE
+    entry=0x27a41;size=24;private=0x380000;caller=0x37ff00
+    body,refs=append.bind_section(blob,'numbered_board_append_lotag',entry,{})
+    private_raw,_=append.verify_context(blob)
+    full=bytearray(body+private_raw[24:])
+    for site,target in refs.items():struct.pack_into('<I',full,site,DS+target)
+    original=images[0][entry-ENTRY:entry-ENTRY+size]
+    placed=images[2][entry-ENTRY:entry-ENTRY+size]
+    regs=(UC_X86_REG_EAX,UC_X86_REG_EBX,UC_X86_REG_ECX,UC_X86_REG_EDX,
+          UC_X86_REG_ESI,UC_X86_REG_EDI,UC_X86_REG_EBP)
+    cases=0
+    for count in range(16):
+      for index in (0,1,17,4095):
+       for high in (0,0x11220000,0xffff0000,0xffffffff):
+        region=bytes((i*71+count)&255 for i in range(64))
+        for stream,code in enumerate((original,placed,bytes(full[:24]),bytes(full))):
+            u=Uc(UC_ARCH_X86,UC_MODE_32);u.mem_map(0,0x400000)
+            start=private if stream>=2 else entry
+            u.mem_write(start,code);u.mem_write(DS+0x1cf6c,region)
+            u.mem_write(DS+0x7deca,struct.pack('<h',count))
+            frame=bytes((i*59+index)&255 for i in range(128));u.mem_write(STACK-64,frame)
+            initial={r:0x17283940+i*0x112233 for i,r in enumerate(regs)}
+            initial[UC_X86_REG_EAX]=high;initial[UC_X86_REG_ECX]=index
+            for r,value in initial.items():u.reg_write(r,value)
+            incoming_flags=0xad6|(count&1)
+            u.reg_write(UC_X86_REG_ESP,STACK);u.reg_write(UC_X86_REG_EFLAGS,incoming_flags)
+            reads=[];writes=[]
+            u.hook_add(UC_HOOK_MEM_READ,lambda _u,_a,address,width,_v,_d:reads.append((address,width)))
+            u.hook_add(UC_HOOK_MEM_WRITE,lambda _u,_a,address,width,value,_d:writes.append((address,width,value&((1<<(8*width))-1))))
+            if stream==3:
+                u.mem_write(caller,b"\xe8"+struct.pack('<i',private-caller-5))
+                u.emu_start(caller,caller+5,count=40);stop=caller+5
+            else:
+                u.emu_start(start,start+size,count=40);stop=start+size
+            expected=dict(initial);expected[UC_X86_REG_EAX]=(high&0xffff0000)|(count+1)
+            expected[UC_X86_REG_EDX]=count
+            assert {r:u.reg_read(r) for r in regs}==expected
+            result=expected[UC_X86_REG_EAX]
+            flags=(incoming_flags&1)|(4 if (result&255).bit_count()%2==0 else 0)
+            flags|=(16 if count==15 else 0)|((result>>24)&128)
+            assert u.reg_read(UC_X86_REG_EFLAGS)&0x8d5==flags
+            assert u.reg_read(UC_X86_REG_EIP)==stop and u.reg_read(UC_X86_REG_ESP)==STACK
+            expected_region=bytearray(region);struct.pack_into('<h',expected_region,count*2,index)
+            assert bytes(u.mem_read(DS+0x1cf6c,64))==expected_region
+            assert struct.unpack('<h',u.mem_read(DS+0x7deca,2))[0]==count+1
+            expected_reads=[(DS+0x7deca,2)]
+            expected_writes=[(DS+0x1cf6c+count*2,2,index),(DS+0x7deca,2,count+1)]
+            expected_frame=bytearray(frame)
+            if stream==3:
+                expected_reads.append((STACK-4,4))
+                expected_writes.insert(0,(STACK-4,4,caller+5))
+                struct.pack_into('<I',expected_frame,60,caller+5)
+            assert bytes(u.mem_read(STACK-64,128))==expected_frame
+            assert reads==expected_reads and writes==expected_writes
+        cases+=1
+    return cases
+
 def main(exe,build):
     if not __debug__:raise RuntimeError('Assertions must remain enabled')
     blob=(build/'numboard.obj').read_bytes()
-    images=bound_images(exe.read_bytes(),blob)
+    append_blob=(build/'ntagadd.obj').read_bytes()
+    images=bound_images(exe.read_bytes(),blob,append_blob)
+    assert check_append(images,append_blob)==256
     assert check_tag_predicates(images,blob)==540
     for index,case in enumerate(cases()):
         observed=[]
@@ -235,7 +302,8 @@ def main(exe,build):
         try:Run(mutation,False,cases()[0]).go()
         except AssertionError:pass
         else:raise AssertionError('Numbered replay accepted clear/RET4 mutation')
-    print('PASS:596 compiler-generated bytes,49 DATA LE sites; full935-byte owner/81 LE targets; '
+    print('PASS:620 compiler-generated bytes,52 DATA LE sites; full935-byte owner/81 LE targets; '
+          '256 scalar append cases in four streams,including native CALL/RET; '
           '540 scalar predicate cases in three streams check exact accesses,GPRs,defined CMP flags and retained JNE; '
           '34 original/private/placed cases compare3538944 data bytes,call arguments,executed RET/RET8/RET12,'
           'callee saves,RET4 and stack guards; clear/cleanup mutations rejected; engine/file callbacks modeled,including returning fatal reporter; no actual DOS file I/O')

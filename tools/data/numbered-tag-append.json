@@ -1,0 +1,49 @@
+{
+  "size": 25,
+  "sha256": "6a0df57596fb866ccb82d25ba0b452ac8a944f96d89a469d648075808f52cc3c",
+  "publics": [
+    [
+      1,
+      0,
+      "append_numbered_tag_"
+    ]
+  ],
+  "externals": [
+    null,
+    "_board_state_7deca",
+    "_board_state_1cf6c"
+  ],
+  "flat_groups": [
+    2
+  ],
+  "fixups": [
+    [
+      2,
+      "_board_state_7deca",
+      false,
+      0
+    ],
+    [
+      14,
+      "_board_state_1cf6c",
+      false,
+      0
+    ],
+    [
+      20,
+      "_board_state_7deca",
+      false,
+      0
+    ]
+  ],
+  "sections": [
+    [
+      "numbered_board_append_lotag",
+      0,
+      24,
+      162369
+    ]
+  ],
+  "continuations": {},
+  "branches": []
+}

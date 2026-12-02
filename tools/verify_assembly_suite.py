@@ -6773,8 +6773,9 @@ _nname,_nsource,_nfile,_nbase,_nsize,_nfields=_noriginal
 _noffset,_ngroup=GROUP_SLICES.pop(_nname,(0,_nsize))
 _ndata=DATA_POINTER_SITES.pop(_nname,())
 _nmodel=json.loads((Path(__file__).parent/'data/numbered-board.json').read_text(encoding='utf-8'))
+_nsections=list(_nmodel['sections'])+json.loads((Path(__file__).parent/'data/numbered-tag-append.json').read_text(encoding='utf-8'))['sections']
 _position=0
-for _begin,_end in sorted((at-_nbase,at-_nbase+b-a) for _,a,b,at in _nmodel['sections'])+[(_nsize,_nsize)]:
+for _begin,_end in sorted((at-_nbase,at-_nbase+b-a) for _,a,b,at in _nsections)+[(_nsize,_nsize)]:
     if not 0<=_position<=_begin<=_end<=_nsize:raise ValueError('Numbered-board partition overlaps')
     if any(site<bound<site+4 for site in _nfields for bound in (_position,_begin,_end)):
         raise ValueError('Numbered-board split crosses a pointer')
@@ -6784,6 +6785,26 @@ for _begin,_end in sorted((at-_nbase,at-_nbase+b-a) for _,a,b,at in _nmodel['sec
         ROUTINES.append((_symbol,_nsource,_nfile,_nbase+_position,_begin-_position,_fields))
         GROUP_SLICES[_symbol]=(_noffset+_position,_ngroup)
         DATA_POINTER_SITES[_symbol]=tuple(site-_position for site in _ndata if _position<=site<_begin)
+    _position=_end
+
+# Held-sprite operations keep unmatched predicates, arithmetic and the original RET.
+_horiginal=next(row for row in ROUTINES if row[0]=='update_mouse_held_sprite')
+ROUTINES.remove(_horiginal)
+_hname,_hsource,_hfile,_hbase,_hsize,_hfields=_horiginal
+_hoffset,_hgroup=GROUP_SLICES.pop(_hname,(0,_hsize))
+_hdata=DATA_POINTER_SITES.pop(_hname,())
+_hmodel=json.loads((Path(__file__).parent/'data/mouse-held-sprite.json').read_text(encoding='utf-8'))
+_position=0
+for _begin,_end in sorted((at-_hbase,at-_hbase+b-a) for _,a,b,at in _hmodel['sections'])+[(_hsize,_hsize)]:
+    if not 0<=_position<=_begin<=_end<=_hsize:raise ValueError('Held-sprite partition overlaps')
+    if any(site<bound<site+4 for site in _hfields for bound in (_position,_begin,_end)):
+        raise ValueError('Held-sprite split crosses a pointer')
+    if _position<_begin:
+        _symbol=f'held_sprite_retained_{_position:x}'
+        _fields={site-_position:target for site,target in _hfields.items() if _position<=site<_begin}
+        ROUTINES.append((_symbol,_hsource,_hfile,_hbase+_position,_begin-_position,_fields))
+        GROUP_SLICES[_symbol]=(_hoffset+_position,_hgroup)
+        DATA_POINTER_SITES[_symbol]=tuple(site-_position for site in _hdata if _position<=site<_begin)
     _position=_end
 
 if __name__ == '__main__':

@@ -32315,3 +32315,19 @@ for _name,_target in _numbered_model['functions'].items():
 for _symbol,_a,_b,_at in _numbered_model['sections']:
     LEAVES[_symbol]=(_at+0x25600,_b-_a)
     LEAF_CODE_SLICES[_symbol]=(_numbered_model['publics'][0][2],_a,_b,_numbered_model['size'])
+
+from bind_numbered_tag_append import MODEL as _numbered_append_model
+for _symbol,_a,_b,_at in _numbered_append_model['sections']:
+    LEAVES[_symbol]=(_at+0x25600,_b-_a)
+    LEAF_CODE_SLICES[_symbol]=(_numbered_append_model['publics'][0][2],_a,_b,_numbered_append_model['size'])
+
+from bind_mouse_held_sprite import MODEL as _held_model
+for _name,_target in _held_model['data'].items():
+    if _name in DATA_OFFSETS and DATA_OFFSETS[_name]!=_target:raise ValueError('Held DATA alias differs')
+    DATA_OFFSETS[_name]=_target
+for _name,_target in _held_model['functions'].items():
+    if _name in FUNCTION_ADDRESSES and FUNCTION_ADDRESSES[_name]!=_target:raise ValueError('Held CODE alias differs')
+    FUNCTION_ADDRESSES[_name]=_target
+for _symbol,_a,_b,_at in _held_model['sections']:
+    LEAVES[_symbol]=(_at+0x25600,_b-_a)
+    LEAF_CODE_SLICES[_symbol]=(_held_model['publics'][0][2],_a,_b,_held_model['size'])
