@@ -90,6 +90,8 @@ def switch_groups():
 
 def section_binders():
     """One route for selected switch contexts in linking and attribution."""
+    from bind_player_motion_fields import PUBLICS as player_fields
+    from bind_player_horizontal_sections import PUBLICS as player_horizontal
     from bind_board_late_fields import PUBLICS as late_fields
     from bind_board_late_sections import PUBLICS as late_publics
     from bind_board_hinge_fields import PUBLICS as hinge_fields
@@ -100,7 +102,7 @@ def section_binders():
     from pcm_byte_layout import PUBLICS as pcm_publics
     from bind_board_pulse_planes import PUBLICS as plane_publics
     from bind_board_pulse_primitives import PUBLICS as primitive_publics
-    return (dict.fromkeys(late_fields,'bind_board_late_fields') | dict.fromkeys(late_publics,'bind_board_late_sections') | dict.fromkeys(hinge_fields,'bind_board_hinge_fields') | dict.fromkeys(hinge_publics,'bind_board_hinge_sections') | dict.fromkeys(moving_fields,'bind_board_moving_fields') | dict.fromkeys(moving_publics,'bind_board_moving_sections') | dict.fromkeys(panning_publics,'bind_board_panning_sections') | dict.fromkeys(pcm_publics,'bind_pcm_byte_sections') | dict.fromkeys(plane_publics,'bind_board_pulse_planes') | dict.fromkeys(primitive_publics,'bind_board_pulse_primitives')) | {'dispatch_main_menu_':'bind_main_menu_sections',
+    return (dict.fromkeys(player_fields,'bind_player_motion_fields') | dict.fromkeys(player_horizontal,'bind_player_horizontal_sections') | dict.fromkeys(late_fields,'bind_board_late_fields') | dict.fromkeys(late_publics,'bind_board_late_sections') | dict.fromkeys(hinge_fields,'bind_board_hinge_fields') | dict.fromkeys(hinge_publics,'bind_board_hinge_sections') | dict.fromkeys(moving_fields,'bind_board_moving_fields') | dict.fromkeys(moving_publics,'bind_board_moving_sections') | dict.fromkeys(panning_publics,'bind_board_panning_sections') | dict.fromkeys(pcm_publics,'bind_pcm_byte_sections') | dict.fromkeys(plane_publics,'bind_board_pulse_planes') | dict.fromkeys(primitive_publics,'bind_board_pulse_primitives')) | {'dispatch_main_menu_':'bind_main_menu_sections',
             'draw_menu_entries_':'bind_menu_entries_sections',
             'menu_local52_':'bind_menu_local52_sections',
             'prompt_video_mode_':'bind_video_prompt_sections',

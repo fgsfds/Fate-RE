@@ -368,3 +368,5 @@ check_board_hinge {exe} {build}/bhinge.obj --fields {build}/bhgfield.obj --share
 check_board_hinge_fields {exe} {build}/bhgfield.obj | bhgfield
 check_board_late {exe} {build} | blatemov blatefld benvpuls bplanes bpprims bmfields bhgfield
 check_board_late_fields {exe} {build}/blatefld.obj | blatefld
+check_player_horizontal {exe} {build} | phoriz pmfields
+check_player_motion_fields {exe} {build}/pmfields.obj | pmfields

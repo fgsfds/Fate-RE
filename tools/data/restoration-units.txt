@@ -842,3 +842,5 @@ fate/board_environment_hinge bhinge
 fate/board_environment_hinge_fields bhgfield
 fate/board_environment_late blatemov
 fate/board_environment_late_fields blatefld
+fate/player_horizontal_motion phoriz
+fate/player_motion_fields pmfields

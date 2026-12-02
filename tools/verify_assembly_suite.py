@@ -6647,6 +6647,29 @@ for _,_begin,_end,_address in sorted(_board_environment_sections,key=lambda row:
         DATA_POINTER_SITES[_symbol]=tuple(_fields)
     _position=_end
 
+# Split the remaining player-motion owner around exact C placements.
+_player_original=next(row for row in ROUTINES if row[0]=='update_player_motion')
+ROUTINES.remove(_player_original)
+_player_name,_player_source,_player_file,_player_base,_player_size,_player_fields=_player_original
+DATA_POINTER_SITES.pop(_player_name,None)
+_player_sections=[]
+for _name in ('player-horizontal-context','player-motion-fields'):
+    _model=json.loads((Path(__file__).parent/f'data/{_name}.json').read_text(encoding='utf-8'))
+    _player_sections.extend((name,address-_player_base,address-_player_base+b-a,address) for name,a,b,address in _model['sections'])
+_position=0
+for _,_begin,_end,_address in sorted(_player_sections,key=lambda row:row[1])+[(None,_player_size,_player_size,_player_base+_player_size)]:
+    if not 0<=_position<=_begin<=_end<=_player_size or _address!=_player_base+_begin:
+        raise ValueError('Player motion C/assembly partition differs')
+    if _position<_begin:
+        _symbol=f'player_motion_retained_{_position:x}'
+        _fields={site-_position:target for site,target in _player_fields.items() if _position<=site<_begin}
+        if any(site<bound<site+4 for site in _player_fields for bound in (_position,_begin)):
+            raise ValueError('Player motion split crosses a fixup')
+        ROUTINES.append((_symbol,_player_source,_player_file,_player_base+_position,_begin-_position,_fields))
+        GROUP_SLICES[_symbol]=(_position,_player_size)
+        DATA_POINTER_SITES[_symbol]=tuple(_fields)
+    _position=_end
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

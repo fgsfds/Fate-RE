@@ -1,0 +1,39 @@
+{
+  "publics": [[1, 0, "player_motion_input_"], [1, 5, "player_motion_save_angle_offset_"], [1, 10, "player_motion_read_angle_offset_"], [1, 15, "player_motion_idle_"], [1, 24, "player_motion_player_ebx_"], [1, 28, "player_motion_player_eax_"], [1, 32, "player_motion_sector_offset_"], [1, 36, "player_motion_has_forward_"], [1, 47, "player_motion_has_hit_"], [1, 60, "player_motion_hit_is_sprite_"], [1, 75, "player_motion_sector_pointer_"], [1, 82, "player_motion_strafe_byte_"], [1, 86, "player_motion_scale_forward_"], [1, 90, "player_motion_scale_strafe_"]],
+  "size": 94,
+  "sha256": "328f41f26e10c43143e21700e816ebc6bb788909bf206e16436366bf1b50a993",
+  "externals": [null, "_player_motion_idle_active", "_player_motion_phase_sector"],
+  "flat_groups": [2],
+  "data": {"_player_motion_idle_active": 405676, "_player_motion_phase_sector": 371964},
+  "functions": {},
+  "fixups": [
+    [19, "_player_motion_idle_active", false, 0],
+    [77, "_player_motion_phase_sector", false, 0]
+  ],
+  "owner_bounds": [177311, 177753],
+  "owner_boundaries": [177311, 177318, 177325, 177327, 177333, 177341, 177343, 177348, 177350, 177354, 177356, 177359, 177360, 177362, 177365, 177370, 177372, 177375, 177377, 177380, 177383, 177385, 177391, 177393, 177395, 177397, 177399, 177407, 177413, 177419, 177427, 177434, 177437, 177439, 177442, 177450, 177453, 177456, 177464, 177467, 177470, 177473, 177476, 177478, 177481, 177483, 177489, 177491, 177493, 177496, 177499, 177501, 177505, 177512, 177515, 177518, 177526, 177529, 177533, 177540, 177545, 177550, 177558, 177561, 177564, 177567, 177569, 177571, 177573, 177576, 177581, 177586, 177589, 177594, 177599, 177605, 177610, 177613, 177614, 177616, 177618, 177619, 177624, 177629, 177631, 177634, 177636, 177638, 177641, 177643, 177650, 177653, 177660, 177662, 177665, 177672, 177674, 177681, 177684, 177686, 177693, 177700, 177707, 177709, 177712, 177717, 177719, 177724, 177726, 177728, 177733, 177736, 177743, 177745, 177747, 177753],
+  "sections": [
+    ["player_motion_field_d9_", 0, 4, 177350],
+    ["player_motion_field_170_", 5, 9, 177501],
+    ["player_motion_field_18c_", 10, 14, 177529],
+    ["player_motion_field_264_", 15, 23, 177745],
+    ["player_motion_field_ef_", 24, 27, 177372],
+    ["player_motion_field_154_", 24, 27, 177473],
+    ["player_motion_field_1b8_", 28, 31, 177573],
+    ["player_motion_field_258_", 28, 31, 177733],
+    ["player_motion_field_1c5_", 32, 35, 177586],
+    ["player_motion_field_104_", 36, 38, 177393],
+    ["player_motion_field_1f2_", 48, 51, 177631],
+    ["player_motion_field_243_", 61, 66, 177712],
+    ["player_motion_field_1d2_", 75, 81, 177599],
+    ["player_motion_field_168_", 82, 85, 177493],
+    ["player_motion_field_12d_", 86, 89, 177434],
+    ["player_motion_field_16b_", 90, 93, 177496]
+  ],
+  "branches": [],
+  "continuations": {},
+  "source_reuse": [
+    ["player_motion_field_ef_", "player_motion_field_154_"],
+    ["player_motion_field_1b8_", "player_motion_field_258_"]
+  ]
+}
