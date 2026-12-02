@@ -854,3 +854,4 @@ fate/player_z_motion pzmove
 fate/player_pose_motion ppose
 fate/player_use_motion puse
 fate/player_activation_motion pactiv
+fate/player_weapon_tail pweap

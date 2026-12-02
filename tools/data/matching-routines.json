@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 7813,
-  "unique_code_bytes": 274795,
-  "le_pointers": 15186,
+  "routines": 7832,
+  "unique_code_bytes": 275174,
+  "le_pointers": 15222,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -11968,6 +11968,196 @@
       "loaded_address": "0x2c1fc",
       "bytes": 126,
       "le_pointers": 8
+    },
+    {
+      "symbol": "weapon_primary_zero_index",
+      "object": "pweap.obj",
+      "object_sha256": "60701aee114a5f17a0771df9833aad552991e87b6e96b93a81677256a742da34",
+      "sha256": "8359c8f2ab7af5c7569d43a68ce42c771d8e5c6e1349821ed39c1c0234f3785d",
+      "raw_offset": "0x5187a",
+      "loaded_address": "0x2c27a",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "weapon_primary_key",
+      "object": "pweap.obj",
+      "object_sha256": "60701aee114a5f17a0771df9833aad552991e87b6e96b93a81677256a742da34",
+      "sha256": "23b7c18bb486849c6f3b50d5bdff16b1690030902b86e5ddc6b2d5ba0b649a61",
+      "raw_offset": "0x5187c",
+      "loaded_address": "0x2c27c",
+      "bytes": 5,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "weapon_primary_zero_slot",
+      "object": "pweap.obj",
+      "object_sha256": "60701aee114a5f17a0771df9833aad552991e87b6e96b93a81677256a742da34",
+      "sha256": "7339aaeee35e0deec07eef4dd0dc74f5c3512e86a267842dd9fe3d073ed499de",
+      "raw_offset": "0x5188e",
+      "loaded_address": "0x2c28e",
+      "bytes": 12,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "weapon_primary_stock",
+      "object": "pweap.obj",
+      "object_sha256": "60701aee114a5f17a0771df9833aad552991e87b6e96b93a81677256a742da34",
+      "sha256": "98c4afc7b57e320158c9cd8fa450ca14c11648276180e0a957c9fe5f0ab3c403",
+      "raw_offset": "0x518a0",
+      "loaded_address": "0x2c2a0",
+      "bytes": 119,
+      "le_pointers": 11
+    },
+    {
+      "symbol": "weapon_secondary_zero_index",
+      "object": "pweap.obj",
+      "object_sha256": "60701aee114a5f17a0771df9833aad552991e87b6e96b93a81677256a742da34",
+      "sha256": "8359c8f2ab7af5c7569d43a68ce42c771d8e5c6e1349821ed39c1c0234f3785d",
+      "raw_offset": "0x51917",
+      "loaded_address": "0x2c317",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "weapon_secondary_key",
+      "object": "pweap.obj",
+      "object_sha256": "60701aee114a5f17a0771df9833aad552991e87b6e96b93a81677256a742da34",
+      "sha256": "1774d95a996f2518873ef97636445a2f3134c74322461852b1cc76a34b6f1a71",
+      "raw_offset": "0x51919",
+      "loaded_address": "0x2c319",
+      "bytes": 5,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "weapon_secondary_stock",
+      "object": "pweap.obj",
+      "object_sha256": "60701aee114a5f17a0771df9833aad552991e87b6e96b93a81677256a742da34",
+      "sha256": "ca2db4261589d2b963f3ef37315bc422a621b6f84c308b25a533173ef903c757",
+      "raw_offset": "0x51927",
+      "loaded_address": "0x2c327",
+      "bytes": 85,
+      "le_pointers": 8
+    },
+    {
+      "symbol": "weapon_charge_zero_index",
+      "object": "pweap.obj",
+      "object_sha256": "60701aee114a5f17a0771df9833aad552991e87b6e96b93a81677256a742da34",
+      "sha256": "8359c8f2ab7af5c7569d43a68ce42c771d8e5c6e1349821ed39c1c0234f3785d",
+      "raw_offset": "0x5197c",
+      "loaded_address": "0x2c37c",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "weapon_charge_key",
+      "object": "pweap.obj",
+      "object_sha256": "60701aee114a5f17a0771df9833aad552991e87b6e96b93a81677256a742da34",
+      "sha256": "95ca736664167a0ecad57119b69964ee78d44da21439d15ebd465e111616592f",
+      "raw_offset": "0x5197e",
+      "loaded_address": "0x2c37e",
+      "bytes": 5,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "weapon_charge_add",
+      "object": "pweap.obj",
+      "object_sha256": "60701aee114a5f17a0771df9833aad552991e87b6e96b93a81677256a742da34",
+      "sha256": "01f4456acafcdb6216650df79d9a91e257a6f3133bb0fcf920faeeffaffc0761",
+      "raw_offset": "0x5198c",
+      "loaded_address": "0x2c38c",
+      "bytes": 8,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "weapon_charge_read",
+      "object": "pweap.obj",
+      "object_sha256": "60701aee114a5f17a0771df9833aad552991e87b6e96b93a81677256a742da34",
+      "sha256": "e56774c8d19b634428032bd3aa1ce73b415f0a1c9235a9232c256f7e6b2ba536",
+      "raw_offset": "0x51998",
+      "loaded_address": "0x2c398",
+      "bytes": 6,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "weapon_charge_speed_store",
+      "object": "pweap.obj",
+      "object_sha256": "60701aee114a5f17a0771df9833aad552991e87b6e96b93a81677256a742da34",
+      "sha256": "13316c93491dffa1209087da5d61b01741c252d082b910fe34a6baffc80edf81",
+      "raw_offset": "0x519a5",
+      "loaded_address": "0x2c3a5",
+      "bytes": 11,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "weapon_charge_speed_read",
+      "object": "pweap.obj",
+      "object_sha256": "60701aee114a5f17a0771df9833aad552991e87b6e96b93a81677256a742da34",
+      "sha256": "ea5db0340a1906fddb0f0d93daea88ba7d4c18736a5c9ecbce2bc9aafe5eec05",
+      "raw_offset": "0x519b0",
+      "loaded_address": "0x2c3b0",
+      "bytes": 6,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "weapon_charge_finish",
+      "object": "pweap.obj",
+      "object_sha256": "60701aee114a5f17a0771df9833aad552991e87b6e96b93a81677256a742da34",
+      "sha256": "093ae7b90faaa9d3a5c1cd47f29d759bbd30ee775ccf28563531122327180070",
+      "raw_offset": "0x519bb",
+      "loaded_address": "0x2c3bb",
+      "bytes": 32,
+      "le_pointers": 3
+    },
+    {
+      "symbol": "weapon_mode_edge",
+      "object": "pweap.obj",
+      "object_sha256": "60701aee114a5f17a0771df9833aad552991e87b6e96b93a81677256a742da34",
+      "sha256": "1e5eb7707395625b20c9717ef6d3f0fc0c9d19ebf3a8a94f1732c0d8c5809975",
+      "raw_offset": "0x519db",
+      "loaded_address": "0x2c3db",
+      "bytes": 33,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "weapon_mode_status",
+      "object": "pweap.obj",
+      "object_sha256": "60701aee114a5f17a0771df9833aad552991e87b6e96b93a81677256a742da34",
+      "sha256": "4b674d6260028b4e1c255ae9145a32cb4a2d463f5e65407cf9a9c8c82c60a058",
+      "raw_offset": "0x519fe",
+      "loaded_address": "0x2c3fe",
+      "bytes": 10,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "weapon_mode_increment",
+      "object": "pweap.obj",
+      "object_sha256": "60701aee114a5f17a0771df9833aad552991e87b6e96b93a81677256a742da34",
+      "sha256": "7332682ba63c836a40d353ac07b9465d3c35b43440909548d3d52499f9befc77",
+      "raw_offset": "0x51a0a",
+      "loaded_address": "0x2c40a",
+      "bytes": 8,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "weapon_mode_reread",
+      "object": "pweap.obj",
+      "object_sha256": "60701aee114a5f17a0771df9833aad552991e87b6e96b93a81677256a742da34",
+      "sha256": "b2d1ee2cbcd549f4b245feaf96cc5d3de65edd410310a88feda2d7b12d8fd668",
+      "raw_offset": "0x51a12",
+      "loaded_address": "0x2c412",
+      "bytes": 6,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "weapon_mode_normalize_and_save",
+      "object": "pweap.obj",
+      "object_sha256": "60701aee114a5f17a0771df9833aad552991e87b6e96b93a81677256a742da34",
+      "sha256": "bd5ae350e146b241dde9d218444292345c4710b7f675c36e2fdbeea713374603",
+      "raw_offset": "0x51a1d",
+      "loaded_address": "0x2c41d",
+      "bytes": 22,
+      "le_pointers": 2
     },
     {
       "symbol": "snapshot_input_",

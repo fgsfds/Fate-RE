@@ -379,3 +379,4 @@ check_player_z {exe} {build} | pzmove
 check_player_pose {exe} {build} | ppose
 check_player_use {exe} {build} | puse
 check_player_activation {exe} {build} | pactiv
+check_player_weapon {exe} {build} | pweap
