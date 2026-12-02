@@ -6766,6 +6766,26 @@ for _begin,_end in sorted((at-_sbase,at-_sbase+b-a) for _,a,b,at in _seq_section
         DATA_POINTER_SITES[_symbol]=tuple(site-_position for site in _sdata if _position<=site<_begin)
     _position=_end
 
+# Keep the original numbered-board blob as the authority for unmatched operations.
+_noriginal=next(row for row in ROUTINES if row[0]=='load_numbered_board')
+ROUTINES.remove(_noriginal)
+_nname,_nsource,_nfile,_nbase,_nsize,_nfields=_noriginal
+_noffset,_ngroup=GROUP_SLICES.pop(_nname,(0,_nsize))
+_ndata=DATA_POINTER_SITES.pop(_nname,())
+_nmodel=json.loads((Path(__file__).parent/'data/numbered-board.json').read_text(encoding='utf-8'))
+_position=0
+for _begin,_end in sorted((at-_nbase,at-_nbase+b-a) for _,a,b,at in _nmodel['sections'])+[(_nsize,_nsize)]:
+    if not 0<=_position<=_begin<=_end<=_nsize:raise ValueError('Numbered-board partition overlaps')
+    if any(site<bound<site+4 for site in _nfields for bound in (_position,_begin,_end)):
+        raise ValueError('Numbered-board split crosses a pointer')
+    if _position<_begin:
+        _symbol=f'numbered_board_retained_{_position:x}'
+        _fields={site-_position:target for site,target in _nfields.items() if _position<=site<_begin}
+        ROUTINES.append((_symbol,_nsource,_nfile,_nbase+_position,_begin-_position,_fields))
+        GROUP_SLICES[_symbol]=(_noffset+_position,_ngroup)
+        DATA_POINTER_SITES[_symbol]=tuple(site-_position for site in _ndata if _position<=site<_begin)
+    _position=_end
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

@@ -108,15 +108,7 @@ do not invent register clobbers. Sources/objects: `work/byte-stage-next/` and
 
 ### Numbered-board loader motion and mirror staging
 
-`load_numbered_board_`, Watcom 10.5 `/4r /s /or /bt=dos`:
-`work/numbered-board-next/spawn_abi.c` emits 927 bytes versus 935. It passes
-32 differential cases across 3,538,944 data bytes, but fails exact bytes/LE.
-Use actual array bases for zero-indexed clears and the sprite creator's short
-return with EAX/EBX/EDX clobbers. First normalized divergence is `0x27894`:
-ECX zero is hoisted before sprite creation. Next recover motion-vector stack
-and argument lifetimes; position-struct reuse spills the correct slots but
-changes entry allocation. Player-mirror and tag-width differences remain.
-Evidence and hash-bound behavior report: `work/numbered-board-next/evidence.json`.
+Watcom 10.5 `/4r /s /or /bt=dos`: the horizontal-only position/vector union emits 933 bytes versus 935 and preserves entry allocation plus the first horizontal stack spill. Qualified setup, spawn preparation, map reset and player-chain sections cover 468 bytes; 467 remain assembled. The first normalized divergence remains ECX zero at 0x27894 before spawn, and Watcom merges angle reads while keeping the vertical component in EBX. Next recover that motion scheduling and the later player-mirror/tag widths. Reusing both position components changes entry X/Y allocation; keep the actual spawn clobbers unchanged. Both private and placed models pass the registered bounded replay with modeled callbacks. Evidence: `work/numbered-motion-next/findings.md` and `work/numbered-board-build/`.
 
 ### Encounter spawn-prefix signed product and double-word shift
 

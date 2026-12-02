@@ -426,3 +426,5 @@ check_tile_view_modes {exe} {build} | viewtile tvmodes
 check_moving_sprite_physics {exe} {build} | movphys movreb movkick
 
 check_sequence_start_phase {exe} {build} | startseq seqarg seqtile advance add initseq
+
+check_numbered_board {exe} {build} | numboard

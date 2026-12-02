@@ -7030,6 +7030,9 @@ def verify_compiler_groups(exe, directory, names=None):
     if selected('vwzfld'):
         from bind_render_world_z_field import verify_context
         verify_context((directory/'vwzfld.obj').read_bytes())
+    if selected('numboard'):
+        from bind_numbered_board import verify_context
+        verify_context((directory/'numboard.obj').read_bytes())
     if selected('seqarg'):
         from bind_sequence_argument import verify_context
         verify_context((directory/'seqarg.obj').read_bytes())
@@ -7791,6 +7794,7 @@ OBJECT_NAMES.update({'moving_sprite_tagged_event':'movphys','moving_sprite_impac
 
 OBJECT_NAMES['moving_sprite_random_kick_velocity']='movkick'
 
+OBJECT_NAMES.update({name:'numboard' for name in ('numbered_board_setup','numbered_board_spawn_position','numbered_board_reset_map','numbered_board_player_chain')})
 OBJECT_NAMES['sequence_start_sound_and_enqueue']='startseq'
 OBJECT_NAMES['sequence_start_floor_place']='startseq'
 OBJECT_NAMES['sequence_spawn_source_index']='startseq'

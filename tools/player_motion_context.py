@@ -8,7 +8,7 @@ from verify_c_leaf import parsed_leaf_object
 PHASE_BOUNDS=(0x2b49f,0x2b659)
 
 
-def verify_context(blob,MODEL,SECTIONS,*,owner_bounds=PHASE_BOUNDS,terminal_jumps=()):
+def verify_context(blob,MODEL,SECTIONS,*,owner_bounds=PHASE_BOUNDS,terminal_jumps=(),return_cleanups=()):
     if "shared_private_return" in MODEL:
         raise ValueError("Shared private exits require wrapper-owned authorization")
     SIZE=MODEL["size"];DATA,FUNCTIONS=MODEL["data"],MODEL["functions"]
@@ -59,10 +59,22 @@ def verify_context(blob,MODEL,SECTIONS,*,owner_bounds=PHASE_BOUNDS,terminal_jump
                 or target not in decoded or lo<=target<hi):
             raise ValueError('Player motion terminal jump authorization differs')
         exits[lo,hi]=site
-    if any(lo not in decoded or ((lo,hi) not in exits and
+    # Explicit callee cleanup belongs to the complete private ABI, not a placed RET.
+    returns={}
+    for lo,hi,cleanup in return_cleanups:
+        site=hi-3;ins=decoded.get(site)
+        if ((lo,hi) not in functions or (lo,hi) in exits or (lo,hi) in returns
+                or type(cleanup) is not int or not 0<cleanup<=0xfffc or cleanup%4
+                or ins is None or bytes(ins.bytes)!=b'\xc2'+cleanup.to_bytes(2,'little')
+                or not ins.group(CS_GRP_RET) or site+ins.size!=hi):
+            raise ValueError('Player motion private return cleanup differs')
+        returns[lo,hi]=site
+    if any(lo not in decoded or ((lo,hi) not in exits and (lo,hi) not in returns and
            (hi-1 not in decoded or bytes(decoded[hi-1].bytes)!=b'\xc3'))
            for lo,hi in functions):
         raise ValueError('Player motion decoded public or private RET differs')
+    for lo,hi in functions:
+        if (lo,hi) not in exits and (lo,hi) not in returns:returns[lo,hi]=hi-1
     calls={site-1:name for site,name,relative,_ in observed if relative}
     if any(site not in decoded or not decoded[site].group(CS_GRP_CALL) or decoded[site].size!=5 for site in calls):
         raise ValueError('Player motion relative fixup is not a decoded call')
@@ -127,7 +139,7 @@ def verify_context(blob,MODEL,SECTIONS,*,owner_bounds=PHASE_BOUNDS,terminal_jump
         if len(i.operands)!=1 or i.operands[0].type!=CS_OP_IMM:
             raise ValueError('Player motion requires a direct branch')
         target=i.operands[0].imm
-        if not any(lo<=i.address<hi and lo<=target<hi-1 for lo,hi in functions):
+        if not any(lo<=i.address<hi and lo<=target<returns.get((lo,hi),hi-1) for lo,hi in functions):
             raise ValueError('Player motion branch leaves its C function')
         expected=mapped.get(target,anchors.get(target))
         if expected is None or mapped[i.address]+target-i.address!=expected:

@@ -32304,3 +32304,14 @@ for _model in (_sequence_argument_model,_sequence_positive_model):
     for _symbol,_a,_b,_at in _model['sections']:
         LEAVES[_symbol]=(_at+0x25600,_b-_a)
         LEAF_CODE_SLICES[_symbol]=(_model['publics'][0][2],_a,_b,_model['size'])
+
+from bind_numbered_board import MODEL as _numbered_model
+for _name,_target in _numbered_model['data'].items():
+    if _name in DATA_OFFSETS and DATA_OFFSETS[_name]!=_target:raise ValueError('Numbered DATA alias differs')
+    DATA_OFFSETS[_name]=_target
+for _name,_target in _numbered_model['functions'].items():
+    if _name in FUNCTION_ADDRESSES and FUNCTION_ADDRESSES[_name]!=_target:raise ValueError('Numbered CODE alias differs')
+    FUNCTION_ADDRESSES[_name]=_target
+for _symbol,_a,_b,_at in _numbered_model['sections']:
+    LEAVES[_symbol]=(_at+0x25600,_b-_a)
+    LEAF_CODE_SLICES[_symbol]=(_numbered_model['publics'][0][2],_a,_b,_numbered_model['size'])
