@@ -876,3 +876,18 @@ A compiler-merged call can have two original placements when the actual C source
 
 
 A phase helper may truthfully preserve registers that the owner restores in its epilogue. Declaring the renderer finish helper to modify only EAX/EDX lets Watcom save EBX/ECX and retain its final E8 call followed by ordinary cleanup, without fake post-call work or false callee clobbers. Exclude those private saves and returns from placement; compare the helper output against the actual owner epilogue, not the raw pre-epilogue body state. See src/fate/render_gameplay_finish.c and tools/check_render_gameplay_finish.py. The coordinate helper applies the same contract to EDI: its natural save aligns a genuine 76-byte F+8 suffix with the owner. Keep the F+0 save and F+4 return unplaced, and verify the caller cleanup and restored EDI separately from the body result.
+
+
+A volatile signed-short register parameter can make Watcom create a genuine
+`PUSH EAX` parameter home before `MOVSX reg,word ptr [ESP]`. Credit only the
+matching read when placing it in an owner's existing parameter home. Replay the
+complete private CALL with a poisoned home: the parameter push must initialize
+it, while the separate return slot remains intact. The read preserves flags;
+the private `ADD ESP,4` cleanup does not. See
+`render_gameplay_player_parameter.c` and `check_render_player_parameter.py`.
+
+Watcom can merge identical getters even when their by-value frame extents differ.
+Keep each truthful argument type and isolate the colliding getter in a separately
+compiled source variant. Do not weaken unique-public ownership or substitute a
+different field merely because its load encoding matches. The renderer's
+80-byte horizon and 84-byte Z readers demonstrate this case.

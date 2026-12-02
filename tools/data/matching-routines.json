@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 8151,
-  "unique_code_bytes": 277855,
+  "routines": 8164,
+  "unique_code_bytes": 277908,
   "le_pointers": 15431,
   "non_routine_code_spans": [
     {
@@ -13420,6 +13420,16 @@
       "le_pointers": 0
     },
     {
+      "symbol": "render_parameter_initial_player",
+      "object": "rparam.obj",
+      "object_sha256": "dbcb2948a072fad0d2595f6c7cd8a6c3fd197f4aafcfb0e63d505a8e907a84a8",
+      "sha256": "c4bf6024303fa58580b1e5c49040cf1ee8672c70dfa51602bce878a4d54dfa56",
+      "raw_offset": "0x51abc",
+      "loaded_address": "0x2c4bc",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
       "symbol": "fraction_store",
       "object": "rsetup.obj",
       "object_sha256": "d3f721ce558fcdb3700911722fbb6901157da90f11b76d66fd61f179806f89e7",
@@ -13648,6 +13658,16 @@
       "loaded_address": "0x2c616",
       "bytes": 29,
       "le_pointers": 3
+    },
+    {
+      "symbol": "render_parameter_focus_player",
+      "object": "rparam.obj",
+      "object_sha256": "dbcb2948a072fad0d2595f6c7cd8a6c3fd197f4aafcfb0e63d505a8e907a84a8",
+      "sha256": "1e7b01221905195f4ee6e2cecfef28b5ea7c28c4dbd8d6094abe5e9abda60ed5",
+      "raw_offset": "0x51c33",
+      "loaded_address": "0x2c633",
+      "bytes": 4,
+      "le_pointers": 0
     },
     {
       "symbol": "selection_focus_xy",
@@ -14230,6 +14250,16 @@
       "le_pointers": 0
     },
     {
+      "symbol": "render_parameter_view_player",
+      "object": "rparam.obj",
+      "object_sha256": "dbcb2948a072fad0d2595f6c7cd8a6c3fd197f4aafcfb0e63d505a8e907a84a8",
+      "sha256": "a6371c5ecc291378b90e8b4ae8f31cd8f45378226b490ce9242c2d4494c5ab89",
+      "raw_offset": "0x51fa2",
+      "loaded_address": "0x2c9a2",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
       "symbol": "gameplay_view_compare",
       "object": "rview.obj",
       "object_sha256": "9445ba9b08f7820d638e26f1ada8e3cf74c82e0f46b58b9108b56cc9f565a6db",
@@ -14530,6 +14560,16 @@
       "le_pointers": 1
     },
     {
+      "symbol": "render_parameter_world_player",
+      "object": "rparam.obj",
+      "object_sha256": "dbcb2948a072fad0d2595f6c7cd8a6c3fd197f4aafcfb0e63d505a8e907a84a8",
+      "sha256": "1e7b01221905195f4ee6e2cecfef28b5ea7c28c4dbd8d6094abe5e9abda60ed5",
+      "raw_offset": "0x521bb",
+      "loaded_address": "0x2cbbb",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
       "symbol": "world_room_sector",
       "object": "rworld.obj",
       "object_sha256": "fe84e964040618035338bae3aa4696da0a1b144180c7ea3c4d2d750d395fd2b8",
@@ -14540,6 +14580,56 @@
       "le_pointers": 1
     },
     {
+      "symbol": "render_view_fields_world_horizon",
+      "object": "rviewfld.obj",
+      "object_sha256": "9e5401220fd08ee90b18f2e239c8922904a253b1cbb28ceeed138ae9d21a4903",
+      "sha256": "93de2e94cf83ab0f45172c5f494618b4deeac70de382dc12b83c2f67804b271d",
+      "raw_offset": "0x521c7",
+      "loaded_address": "0x2cbc7",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "render_view_fields_world_angle",
+      "object": "rviewfld.obj",
+      "object_sha256": "9e5401220fd08ee90b18f2e239c8922904a253b1cbb28ceeed138ae9d21a4903",
+      "sha256": "3fff8ff0d2e307c885cac774ce7acfda25874897aa992ffb208f62b9da8df2eb",
+      "raw_offset": "0x521cc",
+      "loaded_address": "0x2cbcc",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "render_view_fields_world_z",
+      "object": "vwzfld.obj",
+      "object_sha256": "d98ed30f67d7099a5be332d03a6740235536ba1d754a8ee784b97c87f3070a5c",
+      "sha256": "7392d6e258906192e119ad352739bafddfcbfc05bb4673b2f5368afee6e852fc",
+      "raw_offset": "0x521d1",
+      "loaded_address": "0x2cbd1",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "render_view_fields_world_y",
+      "object": "rviewfld.obj",
+      "object_sha256": "9e5401220fd08ee90b18f2e239c8922904a253b1cbb28ceeed138ae9d21a4903",
+      "sha256": "0674c9ae21bfdd639e1946581eb6b57636d740018b6be8e14e0581ebd9b721ee",
+      "raw_offset": "0x521d6",
+      "loaded_address": "0x2cbd6",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "render_view_fields_world_x",
+      "object": "rviewfld.obj",
+      "object_sha256": "9e5401220fd08ee90b18f2e239c8922904a253b1cbb28ceeed138ae9d21a4903",
+      "sha256": "806aff998d0742923ebcc581278c575d8309c7491dfba5d91a85f93074825a02",
+      "raw_offset": "0x521da",
+      "loaded_address": "0x2cbda",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
       "symbol": "world_room_call",
       "object": "rworld.obj",
       "object_sha256": "fe84e964040618035338bae3aa4696da0a1b144180c7ea3c4d2d750d395fd2b8",
@@ -14547,6 +14637,26 @@
       "raw_offset": "0x521de",
       "loaded_address": "0x2cbde",
       "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "render_view_fields_world_reload_y",
+      "object": "rviewfld.obj",
+      "object_sha256": "9e5401220fd08ee90b18f2e239c8922904a253b1cbb28ceeed138ae9d21a4903",
+      "sha256": "385f97e815188563ce053a07ec494d9c83a5e96f9397444f8833f4c1dbb70b0c",
+      "raw_offset": "0x521e3",
+      "loaded_address": "0x2cbe3",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "render_view_fields_world_reload_x",
+      "object": "rviewfld.obj",
+      "object_sha256": "9e5401220fd08ee90b18f2e239c8922904a253b1cbb28ceeed138ae9d21a4903",
+      "sha256": "cb778fd97f6ca7a51c92f61ad922c4c9dd2660cfa5d3bd7b5959fac01f8160ad",
+      "raw_offset": "0x521e7",
+      "loaded_address": "0x2cbe7",
+      "bytes": 4,
       "le_pointers": 0
     },
     {
@@ -15078,6 +15188,26 @@
       "loaded_address": "0x2cefe",
       "bytes": 45,
       "le_pointers": 4
+    },
+    {
+      "symbol": "render_parameter_sector_player",
+      "object": "rparam.obj",
+      "object_sha256": "dbcb2948a072fad0d2595f6c7cd8a6c3fd197f4aafcfb0e63d505a8e907a84a8",
+      "sha256": "1e7b01221905195f4ee6e2cecfef28b5ea7c28c4dbd8d6094abe5e9abda60ed5",
+      "raw_offset": "0x5252b",
+      "loaded_address": "0x2cf2b",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "render_parameter_map_player",
+      "object": "rparam.obj",
+      "object_sha256": "dbcb2948a072fad0d2595f6c7cd8a6c3fd197f4aafcfb0e63d505a8e907a84a8",
+      "sha256": "c4bf6024303fa58580b1e5c49040cf1ee8672c70dfa51602bce878a4d54dfa56",
+      "raw_offset": "0x52569",
+      "loaded_address": "0x2cf69",
+      "bytes": 4,
+      "le_pointers": 0
     },
     {
       "symbol": "timed_entry_test",

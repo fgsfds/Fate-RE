@@ -31,6 +31,13 @@ typedef char render_view_frame_size[sizeof(RenderViewFrame)==80 ? 1 : -1];
 typedef char render_sector_frame_size[sizeof(RenderSectorPushedFrame)==84 ? 1 : -1];
 typedef char render_horizon_frame_size[sizeof(RenderHorizonPushedFrame)==88 ? 1 : -1];
 
+/* Keep the 84-byte Z reader in its own object: Watcom otherwise aliases it
+   with the identical 80-byte horizon reader. Both frame contracts are real. */
+#ifdef FATE_WORLD_Z_FIELDS
+long render_view_fields_world_z(volatile RenderSectorPushedFrame frame);
+#pragma aux render_view_fields_world_z parm caller [] value [ebx] modify exact [ebx];
+long render_view_fields_world_z(volatile RenderSectorPushedFrame frame) { return frame.frame.interpolated_z; }
+#else
 long render_view_fields_read_horizon(volatile RenderViewFrame frame);
 #pragma aux render_view_fields_read_horizon parm caller [] value [ebx] modify exact [ebx];
 long render_view_fields_read_horizon(volatile RenderViewFrame frame)
@@ -79,3 +86,12 @@ long render_view_fields_reload_x(volatile RenderViewFrame frame)
 {
     return frame.interpolated_x;
 }
+
+/* Single-view carriers differ from split-view staging. */
+long render_view_fields_world_horizon(volatile RenderViewFrame frame);
+#pragma aux render_view_fields_world_horizon parm caller [] value [edi] modify exact [edi];
+long render_view_fields_world_horizon(volatile RenderViewFrame frame) { return frame.interpolated_horizon; }
+long render_view_fields_world_y(volatile RenderHorizonPushedFrame frame);
+#pragma aux render_view_fields_world_y parm caller [] value [edx] modify exact [edx];
+long render_view_fields_world_y(volatile RenderHorizonPushedFrame frame) { return frame.owner.frame.interpolated_y; }
+#endif

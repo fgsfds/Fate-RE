@@ -5,7 +5,7 @@ from pathlib import Path
 import player_motion_context as guard
 MODEL=json.loads((Path(__file__).parent/'data/render-gameplay-view-fields.json').read_text(encoding='utf-8'))
 PUBLICS=tuple(row[2] for row in MODEL['publics'])
-OWNER_BOUNDS=(0x2c9b5,0x2c9d9)
+OWNER_BOUNDS=(0x2c48d,0x2d1bd)
 SIZE=MODEL['size']
 DATA,FUNCTIONS=MODEL['data'],MODEL['functions']
 SECTIONS=tuple(tuple(row) for row in MODEL['sections'])

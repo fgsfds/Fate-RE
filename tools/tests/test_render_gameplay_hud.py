@@ -72,7 +72,7 @@ class RenderGameplayHud(unittest.TestCase):
     def test_renderer_table_pointers_keep_code_class_and_group_prefix(self):
         import verify_assembly_suite as assembly
         rows=[r for r in assembly.ROUTINES if r[0].startswith('gameplay_renderer_retained_')]
-        self.assertEqual(sum(r[4] for r in rows),1215)
+        self.assertEqual(sum(r[4] for r in rows),1162)
         for site,target in ((936,0x2c43d),(1089,0x2c44d)):
             address=0x2c48d+site
             row=next(r for r in rows if r[3]<=address<r[3]+r[4])

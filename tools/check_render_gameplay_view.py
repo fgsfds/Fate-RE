@@ -183,6 +183,7 @@ def main(exe,obj_path):
     fields_obj=(obj_path.parent/'rviewfld.obj').read_bytes()
     fields_binder.verify_context(fields_obj)
     for name,a,b,address in fields_binder.SECTIONS:
+        if not INGRESS<=address<END:continue
         body,fields=fields_binder.bind_section(fields_obj,name,address,{})
         at=address-ENTRY
         assert body==owner[at:at+len(body)] and not claimed.intersection(range(at,at+len(body)))

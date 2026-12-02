@@ -8,12 +8,12 @@ class RenderGameplayViewFields(unittest.TestCase):
     def setUp(self):fields.verify_context.cache_clear()
     def tearDown(self):self.setUp()
 
-    def test_seven_ordinary_contexts_bind29_nonreturn_bytes(self):
+    def test_thirteen_ordinary_contexts_bind54_nonreturn_bytes(self):
         blob,model=fixture(fields)
         with patch.dict(fields.MODEL,model):
             fields.verify_context(blob)
             parts=[fields.bind_section(blob,n,at,{}) for n,a,b,at in fields.SECTIONS]
-        self.assertEqual(sum(len(body) for body,_ in parts),29)
+        self.assertEqual(sum(len(body) for body,_ in parts),54)
         self.assertTrue(all(not refs for _,refs in parts))
 
     def test_complete_frame_displacements_and_returns_are_frozen(self):

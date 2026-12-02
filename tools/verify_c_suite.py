@@ -7025,6 +7025,12 @@ def verify_compiler_groups(exe, directory, names=None):
     if selected('vport'):
         from bind_render_gameplay_viewport import verify_context
         verify_context((directory/'vport.obj').read_bytes())
+    if selected('vwzfld'):
+        from bind_render_world_z_field import verify_context
+        verify_context((directory/'vwzfld.obj').read_bytes())
+    if selected('rparam'):
+        from bind_render_player_parameter import verify_context
+        verify_context((directory/'rparam.obj').read_bytes())
     if selected('rviewfld'):
         from bind_render_gameplay_view_fields import verify_context
         verify_context((directory/'rviewfld.obj').read_bytes())
@@ -7713,6 +7719,7 @@ OBJECT_NAMES.update({'gameplay_hud_toggle': 'rhud', 'gameplay_hud_inventory': 'r
 
 OBJECT_NAMES.update({'gameplay_view_compare': 'rview', 'gameplay_view_local_sector': 'rview', 'gameplay_view_local_rooms': 'rview', 'gameplay_view_remote_sector': 'rview', 'gameplay_view_remote_angle': 'rview', 'gameplay_view_remote_horizon': 'rview', 'gameplay_view_remote_z': 'rview', 'gameplay_view_remote_xy': 'rview', 'gameplay_view_remote_rooms': 'rview', 'gameplay_view_remote_reload_xy': 'rview', 'gameplay_view_sprite_and_masks': 'rview', 'gameplay_hud_cache_bypass': 'rhud'})
 
+OBJECT_NAMES.update({'render_view_fields_world_horizon': 'rviewfld', 'render_view_fields_world_angle': 'rviewfld', 'render_view_fields_world_y': 'rviewfld', 'render_view_fields_world_x': 'rviewfld', 'render_view_fields_world_reload_y': 'rviewfld', 'render_view_fields_world_reload_x': 'rviewfld', 'render_view_fields_world_z': 'vwzfld', 'render_parameter_initial_player': 'rparam', 'render_parameter_focus_player': 'rparam', 'render_parameter_view_player': 'rparam', 'render_parameter_world_player': 'rparam', 'render_parameter_sector_player': 'rparam', 'render_parameter_map_player': 'rparam'})
 OBJECT_NAMES.update({'render_view_fields_read_horizon': 'rviewfld', 'render_view_fields_read_angle': 'rviewfld', 'render_view_fields_read_y': 'rviewfld', 'render_view_fields_read_x': 'rviewfld', 'render_view_fields_read_z': 'rviewfld', 'render_view_fields_reload_y': 'rviewfld', 'render_view_fields_reload_x': 'rviewfld'})
 
 OBJECT_NAMES.update({'viewport_common_inputs': 'vport', 'viewport_common_edges': 'vport', 'viewport_layout_compare': 'vport', 'viewport_quad_bound': 'vport', 'viewport_quad_dispatch_index': 'vport', 'viewport_grid_bound': 'vport', 'viewport_grid_geometry': 'vport', 'viewport_setview': 'vport'})

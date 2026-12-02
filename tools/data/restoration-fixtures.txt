@@ -394,7 +394,7 @@ check_player_horizontal_lane_fields {exe} {build} | phlane pentry pmouse
 check_player_prefix_tail_fields {exe} {build} | pptail pmfields
 check_render_gameplay_hud {exe} {build}/rhud.obj | rhud
 check_render_gameplay_view {exe} {build}/rview.obj | rview rviewfld
-check_render_gameplay_view_fields {exe} {build}/rviewfld.obj | rviewfld
+check_render_gameplay_view_fields {exe} {build}/rviewfld.obj {build}/vwzfld.obj | rviewfld vwzfld
 check_render_gameplay_viewport {exe} {build}/vport.obj | vport vpcase
 check_viewport_case_values {exe} {build}/vpcase.obj | vpcase
 check_render_gameplay_close_hit {exe} {build}/closehit.obj | closehit
@@ -408,3 +408,5 @@ check_render_gameplay_angle {exe} {build}/rangle.obj {build}/rangsum.obj | rangl
 check_render_gameplay_selection {exe} {build}/rselect.obj | rselect
 check_render_gameplay_world {exe} {build}/rworld.obj | rworld
 check_render_gameplay_timed {exe} {build}/rtimed.obj | rtimed
+
+check_render_player_parameter {exe} {build}/rparam.obj | rparam
