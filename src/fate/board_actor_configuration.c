@@ -92,6 +92,18 @@ extern long actor_destination_offset_in_edx(long);
 #pragma aux actor_destination_offset_in_edx = "" parm [edx] value [edx] modify exact [];
 #endif
 
+#ifdef ACTOR_EAX_CONTEXT
+/* Carry the scaled destination offset in EDX. The allocator can discard
+ * its volatile copies across this binding. */
+extern long actor_105_destination_offset(long);
+#pragma aux actor_105_destination_offset = "" parm [edx] value [edx] modify exact [edi ecx ebx];
+#endif
+
+#ifdef ACTOR_EAX_CONTEXT
+extern long actor_105_zero_in_ebx(long);
+#pragma aux actor_105_zero_in_ebx = "" parm [ebx] value [ebx] modify exact [ebx];
+#endif
+
 /* A character view of the complete array preserves the row's byte offset. */
 #define destination_at(offset) \
     (*(ActorDestination *)((char *)&startup_actor_destinations + (offset)))
@@ -1327,12 +1339,24 @@ void board_actor_configuration_context(void)
         .x = 0;
 #endif
     configured_slot = actor_slot_in_ax(configured_slot);
+#ifdef ACTOR_EAX_CONTEXT
+    destination_at(actor_105_destination_offset((long)configured_slot * 16L))
+        .y = 0;
+#else
     destination_at(actor_destination_offset_in_edx((long)configured_slot * 16L))
         .y = 0;
+#endif
+#ifdef ACTOR_EAX_CONTEXT
+    configured_slot = actor_slot_in_ax(configured_slot);
+    destination_offset = actor_destination_offset_in_edx((long)configured_slot * 16L);
+    destination_zero = actor_105_zero_in_ebx(0L);
+    destination_at(destination_offset).parameter_one = destination_zero;
+#else
     destination_zero = actor_destination_zero_in_ebx(0L);
     configured_slot = actor_slot_in_ax(configured_slot);
     destination_at(actor_destination_offset_in_edx((long)configured_slot * 16L))
         .parameter_one = actor_destination_zero_in_ebx(destination_zero);
+#endif
     configured_slot = actor_slot_in_ax(configured_slot);
     destination_at(actor_destination_offset_in_edx((long)configured_slot * 16L))
         .parameter_two = actor_destination_zero_in_ebx(destination_zero);

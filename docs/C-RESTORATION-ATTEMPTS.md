@@ -155,10 +155,11 @@ before repeating a matrix.
 - **Weapon animation:** tick 1 goes to EBX before 0x29cee; branch-local identities
   drop ESI save. Keep tick/state/save set together, with AX limit transfers and
   signed action promotion. `work/weapon-tail-nov27/placement-evidence.json`.
-- **`initialize_board_actors`:** whole typed model changes store order/raw EAX;
-  contexts are complementary. Actor 105 variant hoists MOV ECX,EBP before shift
-  at 0x20ef7; test truthful ECX clobber on actual EDX-offset identity.
-  `work/actor-eax-nov27/REPORT.md`.
+- **`initialize_board_actors`:** whole typed models change store order/raw EAX;
+  contexts remain complementary. Slot 106 at 0x20f1f reorders enabled/board
+  stores and uses BL/CH instead of the original BH/CL. Recover the actual byte
+  carriers and store order before extending that context.
+  `work/actor-parameter-one-next/HANDOFF.md`.
 - **Actor tile/raw save modes:** actor 500/mode 9 exceeds the 4,509-short object.
   Removing the raw load needs truthful backing storage or a proven input domain.
 - **`collect_input_`:** broad locals spill matched operations; button mask uses
@@ -235,13 +236,12 @@ before repeating a matrix.
 - **Video prompt singleton:** EDI/EAX width/height bases differ from EAX/ESI,
   and invalid mode returns before clamp. Recover registers and invalid edge
   together. `src/fate/prompt_video_mode.c`, `work/video-spill-layout-next/HANDOFF.md`.
-- **`apply_video_mode`:** Tab is one byte short and Left resets focus through
-  EBX rather than EBP. Default-store identities or preserving EBX/ECX across
-  Left can fix those encodings, but lose the preview mode load, CHAIN/VESA
-  width register, or placed height-tail branch. Next constrain the actual
-  preview-mode and table-width uses while preserving all current placements.
-  `work/apply-video-left-lifetime-next/HANDOFF.md`;
-  `work/apply-video-handler-width-next/HANDOFF.md`.
+- **`apply_video_mode`:** Tab is one byte short; Left needs EBP. Default-value
+  identities or EBX/ECX lifetimes recover those encodings but disturb snapshots,
+  table widths or the placed height-tail branch. Pinning width to DI at assignment
+  swaps mode/height homes; at preview it expands the frame from 12 to 16 bytes.
+  Recover snapshot lifetimes/frame before adding more register constraints.
+  `work/apply-video-value-uses-next/HANDOFF.md`.
 - **Split-screen/view routing:** extra saves bias frame by 12; calls reorder
   volatile Z/horizon. [cx] adds a third argument vs real [ecx]/RET8. Selection
   changes near JE to short JNE and spills score; preserve inherited F+0x40 on
