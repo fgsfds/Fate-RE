@@ -156,10 +156,10 @@ before repeating a matrix.
   drop ESI save. Keep tick/state/save set together, with AX limit transfers and
   signed action promotion. `work/weapon-tail-nov27/placement-evidence.json`.
 - **`initialize_board_actors`:** whole typed models change store order/raw EAX;
-  contexts remain complementary. Literal stores in row 109 mode one and row 111
-  mode two use DI/CX instead of immediates. Investigate literal/base-value lifetimes
-  using real consumed values, without false clobbers.
-  `work/actor-111-tile-next/HANDOFF.md`.
+  contexts remain complementary. Literal stores in row 109 mode one, row 111
+  mode two and row 116 base use DI/CX instead of immediates. Investigate
+  literal/base-value lifetimes using real consumed values, without false clobbers.
+  `work/actor-114-tile-next/HANDOFF.md`.
 - **Actor 106 coordinates:** y still materializes its literal in EAX rather than
   storing the immediate; keeping AX live only adds slot save/restore. Inspect the
   saved renewed-index candidate before another probe.

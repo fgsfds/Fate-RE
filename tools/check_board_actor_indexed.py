@@ -39,6 +39,9 @@ TILE_ROWS = {
     111: ((2406,2406,2296,2296,2296,2406),('esi','esi',None,'ecx','ecx','esi')),
     112: ((2672,)*7,('edi',)*7),
     113: ((2488,)*6,('ecx',)*6),
+    114: ((2488,)*6,('esi',)*6),
+    115: ((2488,)*6,('edi',)*6),
+    116: ((2488,)*6,(None,'ecx','ecx','ecx','ecx','ecx')),
 }
 for index,field in enumerate(TILE_FIELDS):
     FIELDS['actor_tiles.'+field] = (0x7abc0+index*2,18,2)
@@ -298,7 +301,7 @@ def main(destinations=False, values=False, clobbers=False, offsets=False, eax=Fa
         'values': (group.VALUE_LAYOUT,27,31347,368,27,6),
         'clobbers': (group.CLOBBER_LAYOUT,6,31425,87,6,1),
         'offsets': (group.OFFSET_LAYOUT,29,31450,433,29,0),
-        'eax': (group.EAX_LAYOUT,191,31748,734,41,0),
+        'eax': (group.EAX_LAYOUT,280,31874,1056,58,0),
     }[mode]
     destinations = mode != 'indexed'
     parser = argparse.ArgumentParser(description=__doc__)
@@ -477,6 +480,7 @@ def main(destinations=False, values=False, clobbers=False, offsets=False, eax=Fa
         for slot,offsets,control in (
             (107,(4,6),'volatile_tile_write_order'),
             (112,(10,12),'volatile_tile_mode_six_write_order'),
+            (114,(0,2),'volatile_tile_114_write_order'),
         ):
             start = next(i.address for i in decoded if i.mnemonic == 'mov'
                          and i.operands[0].type == CS_OP_REG and i.reg_name(i.operands[0].reg) == 'eax'

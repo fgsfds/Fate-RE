@@ -4,24 +4,24 @@ The 741,347-byte executable matches the pinned image, including relocations.
 
 | Attribution | Bytes | CODE |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 255,566 | 61.636% |
+| Compiler-generated instructions | 255,888 | 61.713% |
 | Inline assembly in C objects | 23,570 | 5.684% |
-| Standalone assembly | 133,414 | 32.176% |
+| Standalone assembly | 133,092 | 32.098% |
 | Unattributed instructions and tables | 2,089 | 0.504% |
 
-Remaining assembly including inline: **156,984 bytes (37.860%)**.
+Remaining assembly including inline: **156,662 bytes (37.783%)**.
 Unknowns comprise 1,688 instruction bytes in 61 spans and 401 table bytes;
-they receive no native-C credit. C-object inventory coverage (67.82%) includes
+they receive no native-C credit. C-object inventory coverage (67.90%) includes
 inline assembly and must not be reported as assembly-free C.
 
-Evidence: `work/actor-111-tile-build/validation.json`,
-`work/actor-111-tile-audit-final.json`.
+Evidence: `work/actor-114-tile-build/validation.json`,
+`work/actor-114-tile-audit-final.json`.
 Ignored scratch may be absent in a fresh checkout; regenerate attribution using
 [RECONSTRUCTION.md](RECONSTRUCTION.md#inline-assembly-audit).
 
 ## Continue from here
 
-- Next: tile setup in actors 114–116 of
+- Next: tile setup in actors 117–122 of
   `initialize_board_actors`; see the attempts index for operand constraints.
 - See [unresolved attempts](C-RESTORATION-ATTEMPTS.md) for compiler blockers,
   [workflow](RESTORATION-WORKFLOW.md) for commands, and
