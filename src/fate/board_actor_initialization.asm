@@ -1918,14 +1918,10 @@ section .retained_5 align=1 vstart=0x20dd3 follows=.retained_4
     xor ecx, ecx
     mov [nosplit edx*4 + actor_first_waypoint], cx
 
-section .retained_7 align=1 vstart=0x20f1f follows=.retained_5
-    movsx edx, ax
-    xor bh, bh
-    mov cl, 0x5
-    mov [edx + actor_enabled], bh
-    movsx edx, ax
+section .retained_7 align=1 vstart=0x20f2f follows=.retained_5
     movsx ebx, ax
-    mov [edx + actor_board], cl
+
+section .retained_7_tail align=1 vstart=0x20f38 follows=.retained_7
     mov edx, ebx
     shl edx, byte 0x2
     mov esi, 0x24c0
@@ -2000,7 +1996,7 @@ section .retained_7 align=1 vstart=0x20f1f follows=.retained_5
     xor ecx, ecx
     mov [edx + actor_destination_y], ecx
 
-section .retained_8 align=1 vstart=0x21074 follows=.retained_7
+section .retained_8 align=1 vstart=0x21074 follows=.retained_7_tail
     movsx edx, ax
     xor ch, ch
     mov [edx + actor_enabled], ch

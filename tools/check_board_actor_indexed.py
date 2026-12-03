@@ -19,6 +19,8 @@ FIELDS = {
     'actor_health': (0x7cefa,2,2),
     'saved_actor_lotag': (0x7d6ce,2,2),
     'actor_z_offset': (0x79214,4,4),
+    'actor_enabled': (0x7ecb6,1,1),
+    'actor_board': (0x7eac1,1,1),
     'actor_profile': (0x7e8cc,1,1),
     'actor_projectile_type': (0x7eeab,1,1),
     'actor_mode': (0x7f67f,1,1),
@@ -29,7 +31,8 @@ FIELDS = {
     'actor_destinations.parameter_two': (0x72a08,16,4),
 }
 KINDS = {name:(name,) for name in FIELDS if '.' not in name}
-KINDS['actor_destinations.offset'] = ()
+for kind in ('actor_destinations.offset','actor_slot.index','actor_enabled.zero','actor_board.byte'):
+    KINDS[kind] = ()
 KINDS['saved_actor_positions'] = ('saved_actor_positions.x','saved_actor_positions.y')
 KINDS['actor_waypoints'] = ('actor_waypoints.first',)
 KINDS.update({name:(name,) for name in FIELDS if name.startswith('actor_destinations.')})
@@ -39,14 +42,24 @@ def validate_operations(layout):
     operations = layout['operations']; consumed = set()
     for operation in operations:
         assert tuple(operation['fields']) == KINDS.get(operation['operation']), 'incomplete operation fields'
+        assert len(operation['fields']) == len(operation['writes']), 'incomplete operation writes'
         if 'eax' in operation['live_in_bitmasks']:
             # Indexed entries consume AX; full-EAX masks would hide poisoned upper bits.
             assert operation['live_in_bitmasks']['eax'] == 0xffff, 'destination offset input width'
             assert operation['live_in_values']['eax'] == operation['slot'], 'destination offset slot'
-        if operation['operation'] == 'actor_destinations.offset':
+        if operation['operation'] in ('actor_destinations.offset','actor_slot.index'):
             assert operation['live_in_bitmasks'] == {'eax': 0xffff}, 'destination offset inputs'
+        if operation['operation'] in ('actor_enabled','actor_board'):
+            enabled = operation['operation'] == 'actor_enabled'
+            register,mask = ('ebx',0xff00) if enabled else ('ecx',0xff)
+            value = operation['writes'][0][3] & 255
+            if enabled: value <<= 8
+            assert operation['live_in_bitmasks'] == {'edx':0xffffffff,register:mask}, 'actor byte-store input masks'
+            assert operation['live_in_values'] == {'edx':operation['slot'],register:value}, 'actor byte-store input values'
+        if operation['operation'] in ('actor_enabled.zero','actor_board.byte'):
+            assert operation['live_in_bitmasks'] == {} and operation['live_in_values'] == {}, 'constant byte inputs'
 
-        assert len(operation['fields']) == len(operation['writes']), 'incomplete operation writes'
+
     for phase in layout['phases']:
         start = phase['address']; end = start+phase['end']-phase['begin']
         members = sorted([(n,o) for n,o in enumerate(operations) if start<=o['original_start']<end],key=lambda pair:pair[1]['original_start'])
@@ -108,10 +121,18 @@ def model(memory, operation):
 
 
 def assert_computed_registers(operation, result):
-    if operation['operation'] == 'actor_destinations.offset':
-        # The low AX slot is sign-extended, then scaled by the independent
-        # 16-byte ActorDestination stride. Upper EAX bits are irrelevant.
-        assert result[2][NAMES.index('edx')] == operation['slot'] * 16, 'destination offset result'
+    kind = operation['operation']
+    registers = result[2]
+    if kind == 'actor_destinations.offset':
+        actual,expected = registers[NAMES.index('edx')],operation['slot'] * 16
+    elif kind == 'actor_slot.index':
+        actual,expected = registers[NAMES.index('edx')],operation['slot']
+    elif kind == 'actor_enabled.zero':
+        actual,expected = (registers[NAMES.index('ebx')] >> 8) & 255,0
+    elif kind == 'actor_board.byte':
+        actual,expected = registers[NAMES.index('ecx')] & 255,5
+    else: return
+    assert actual == expected, 'computed actor register result'
 
 
 def watcher(operations, *, private=False):
@@ -176,7 +197,7 @@ def main(destinations=False, values=False, clobbers=False, offsets=False, eax=Fa
         'values': (group.VALUE_LAYOUT,27,31347,368,27,6),
         'clobbers': (group.CLOBBER_LAYOUT,6,31425,87,6,1),
         'offsets': (group.OFFSET_LAYOUT,29,31450,433,29,0),
-        'eax': (group.EAX_LAYOUT,4,31449,40,3,0),
+        'eax': (group.EAX_LAYOUT,10,31479,62,5,0),
     }[mode]
     destinations = mode != 'indexed'
     parser = argparse.ArgumentParser(description=__doc__)
@@ -208,24 +229,51 @@ def main(destinations=False, values=False, clobbers=False, offsets=False, eax=Fa
             assert_computed_registers(operation, placed)
             cases += 1
     offset_controls = []
+    mutations = {
+        'actor_destinations.offset': ('0fbfd0c1e204','0fbfd0c1e203'),
+        'actor_slot.index': ('0fbfd0','89c290'),
+        'actor_enabled.zero': ('30ff','30db'),
+        'actor_board.byte': ('b105','b104'),
+    }
     for operation in operations:
-        if operation['operation'] != 'actor_destinations.offset': continue
+        kind = operation['operation']
+        if kind not in mutations: continue
         address = operation['original_start']
-        code = bytearray(body[address-begin:operation['original_end']-begin])
-        assert code == bytes.fromhex('0fbfd0c1e204')
-        changed = json.loads(json.dumps(layout))
-        setup = next(o for o in changed['operations'] if o['operation'] == 'actor_destinations.offset')
-        setup['live_in_bitmasks']['eax'] = 0xffffffff
-        try: validate_operations(changed)
-        except AssertionError as error: assert 'destination offset input width' in str(error)
-        else: raise AssertionError('Widened AX input mask was accepted')
-        code[-1] = 3
+        code = body[address-begin:operation['original_end']-begin]
+        correct,wrong = (bytes.fromhex(value) for value in mutations[kind])
+        assert code == correct
+        if kind in ('actor_destinations.offset','actor_slot.index'):
+            changed = json.loads(json.dumps(layout))
+            setup = next(o for o in changed['operations'] if o['original_start'] == address)
+            setup['live_in_bitmasks']['eax'] = 0xffffffff
+            try: validate_operations(changed)
+            except AssertionError as error: assert 'destination offset input width' in str(error)
+            else: raise AssertionError('Widened AX input mask was accepted')
+            offset_controls.append(kind+'_AX_width_mask')
         memory,registers = base.seed(original,7)
-        wrong = base.execute(memory,live(registers,operation),0x202,bytes(code),address)
-        try: assert_computed_registers(operation, wrong)
-        except AssertionError as error: assert 'destination offset result' in str(error)
-        else: raise AssertionError('Wrong destination offset shift was accepted')
-        offset_controls += ['AX_width_mask', 'destination_offset_shift']
+        wrong_result = base.execute(memory,live(registers,operation),0x202,wrong,address)
+        try: assert_computed_registers(operation, wrong_result)
+        except AssertionError as error: assert 'computed actor register result' in str(error)
+        else: raise AssertionError('Wrong actor register computation was accepted')
+        offset_controls.append(kind+'_mutation')
+    for operation in operations:
+        kind = operation['operation']
+        if kind not in ('actor_enabled','actor_board'): continue
+        address = operation['original_start']
+        changed = json.loads(json.dumps(layout))
+        store = next(o for o in changed['operations'] if o['original_start'] == address)
+        register = 'ebx' if kind == 'actor_enabled' else 'ecx'
+        store['live_in_bitmasks'][register] = 0xffffffff
+        try: validate_operations(changed)
+        except AssertionError as error: assert 'actor byte-store input masks' in str(error)
+        else: raise AssertionError('Widened byte-store mask was accepted')
+        wrong = bytearray(body[address-begin:operation['original_end']-begin])
+        assert wrong[0] == 0x88
+        wrong[1] ^= 0x20  # BH/BL or CL/CH, retaining the valid memory operand.
+        memory,registers = base.seed(original,7)
+        observed = base.execute(memory,live(registers,operation),0x202,bytes(wrong),address)
+        assert observed[:2] != model(memory,operation), 'Wrong partial-register source was accepted'
+        offset_controls += [kind+'_width_mask',kind+'_partial_register_source']
     whole = []; register_differences = flag_differences = 0
     for number in (0,1,0x7fff,0xdeadbeef,0xffffffff):
         memory,registers = base.seed(original,number)

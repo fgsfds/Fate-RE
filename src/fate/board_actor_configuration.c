@@ -104,6 +104,14 @@ extern long actor_105_zero_in_ebx(long);
 #pragma aux actor_105_zero_in_ebx = "" parm [ebx] value [ebx] modify exact [ebx];
 #endif
 
+#ifdef ACTOR_EAX_CONTEXT
+/* Bind the actual enabled/board byte values to their consumed registers. */
+extern unsigned char actor_106_zero_in_bh(unsigned char);
+#pragma aux actor_106_zero_in_bh = "" parm [bh] value [bh] modify exact [];
+extern unsigned char actor_106_board_in_cl(unsigned char);
+#pragma aux actor_106_board_in_cl = "" parm [cl] value [cl] modify exact [];
+#endif
+
 /* A character view of the complete array preserves the row's byte offset. */
 #define destination_at(offset) \
     (*(ActorDestination *)((char *)&startup_actor_destinations + (offset)))
@@ -157,6 +165,9 @@ void board_actor_configuration_context(void)
 #endif
 {
     short slot, configured_slot;
+#ifdef ACTOR_EAX_CONTEXT
+    unsigned char enabled_byte, board_byte;
+#endif
 #ifdef ACTOR_DESTINATION_CONTEXT
 #ifdef ACTOR_DESTINATION_VALUES
     long destination_offset;
@@ -1368,8 +1379,17 @@ void board_actor_configuration_context(void)
 #endif
 
     configured_slot = actor_slot_in_ax(106);
+#ifdef ACTOR_EAX_CONTEXT
+    enabled_byte = actor_106_zero_in_bh(0);
+    board_byte = actor_106_board_in_cl(5);
+    actor_enabled[configured_slot] = enabled_byte;
+    configured_slot = actor_slot_in_ax(configured_slot);
+    actor_board[configured_slot] = board_byte;
+    configured_slot = actor_slot_in_ax(configured_slot);
+#else
     actor_enabled[configured_slot] = 0;
     actor_board[configured_slot] = 5;
+#endif
     startup_saved_actor_positions[configured_slot].x = 0x24c0L;
     startup_saved_actor_positions[configured_slot].y = -0x3f40L;
     actor_z_offset[configured_slot] = 0;
