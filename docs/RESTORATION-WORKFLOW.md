@@ -157,6 +157,4 @@ not assembly-free C. Observe exact-SHA CI after authorized pushes:
 - `validation.json`: completed exact/full scope; check freshness before reuse.
 - `engine.bat`: complete compiler plan, even after a focused probe.
 
-Keep logs and completed-batch histories out of guides. Update the
-[current snapshot](C-RESTORATION-PROGRESS.md); retain only actionable unresolved
-failures in [attempts](C-RESTORATION-ATTEMPTS.md).
+Follow the [documentation rules](../AGENTS.md#documentation-rules) when saving findings.

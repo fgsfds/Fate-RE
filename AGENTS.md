@@ -20,13 +20,35 @@
   Use the coordination/compiler-research skills only when applicable.
 - After an authorized push, observe all checks for the exact SHA to completion.
   Pending or missing required checks are unverified; preserve live handles across waits.
-- Keep docs small: current metrics and evidence in
-  [progress](docs/C-RESTORATION-PROGRESS.md), reusable techniques in the relevant guide,
-  and one brief entry per unresolved issue in
-  [attempts](docs/C-RESTORATION-ATTEMPTS.md). Record the failed shape and next useful
-  hypothesis; remove resolved entries. Do not append successful batch narratives,
-  historical test counts or redundant logs.
+- Follow the [documentation rules](#documentation-rules) below; do not grow docs
+  as a side effect of every restoration commit.
 - Consult the [pinned Build sources](docs/BUILD-SOURCE-REFERENCES.md) before repeating
   source research. Preserve attribution/licenses; source similarity never overrides
   Fate's instructions or relocations.
 - A bounded docs/configuration request does not resume a paused restoration goal.
+
+## Documentation rules
+
+- Add a fact only if it changes a future restoration decision, prevents a known
+  failed probe, or is needed to reproduce/verify the current build. Otherwise omit it.
+- Give each fact one home: current metrics/evidence in
+  [progress](docs/C-RESTORATION-PROGRESS.md), unresolved failures in
+  [attempts](docs/C-RESTORATION-ATTEMPTS.md), reusable methods in the relevant guide.
+  Link to that home from skills and other docs instead of copying the text.
+- Replace the progress snapshot; never append batch histories. Put completed-work
+  summaries and validation results in commits, detailed logs/replays in ignored
+  `work/`, and implementation/ABI contracts beside the source or verifier.
+- Keep each failed-attempt note to roughly 2–4 sentences: target, nondefault flags
+  or variant, first meaningful mismatch, next useful hypothesis and one evidence
+  path when needed. Merge related failures; do not enumerate equivalent spellings.
+- Update an attempt only when evidence changes the next probe. Check current
+  source/attribution before calling a gap unresolved; delete resolved notes.
+  Preserve exact constraints that still matter, not their successful-fix history.
+- Omit rolling test/fixture counts, per-batch byte totals, long instruction dumps,
+  exhaustive case lists, repeated acceptance caveats and workflow benchmark
+  narratives. Refer to executable tests, inventories and reports for those details.
+- Prefer editing an existing section over adding a document or appendix. Do not
+  update docs on every commit when the decisions, instructions and metrics are unchanged.
+- Before committing, review the docs diff for duplication, stale claims and
+  unnecessary growth; check affected links. Keep essential ABI/domain constraints,
+  reproducible commands, pinned provenance and licenses even when shortening.
