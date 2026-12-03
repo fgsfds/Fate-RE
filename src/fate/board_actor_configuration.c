@@ -112,6 +112,13 @@ extern unsigned char actor_106_board_in_cl(unsigned char);
 #pragma aux actor_106_board_in_cl = "" parm [cl] value [cl] modify exact [];
 #endif
 
+#ifdef ACTOR_EAX_CONTEXT
+extern long actor_106_coordinate_in_ebx(long);
+#pragma aux actor_106_coordinate_in_ebx = "" parm [ebx] value [ebx] modify exact [];
+extern long actor_106_x_in_esi(long);
+#pragma aux actor_106_x_in_esi = "" parm [esi] value [esi] modify exact [];
+#endif
+
 /* A character view of the complete array preserves the row's byte offset. */
 #define destination_at(offset) \
     (*(ActorDestination *)((char *)&startup_actor_destinations + (offset)))
@@ -167,6 +174,7 @@ void board_actor_configuration_context(void)
     short slot, configured_slot;
 #ifdef ACTOR_EAX_CONTEXT
     unsigned char enabled_byte, board_byte;
+    long coordinate_index;
 #endif
 #ifdef ACTOR_DESTINATION_CONTEXT
 #ifdef ACTOR_DESTINATION_VALUES
@@ -1384,14 +1392,21 @@ void board_actor_configuration_context(void)
     board_byte = actor_106_board_in_cl(5);
     actor_enabled[configured_slot] = enabled_byte;
     configured_slot = actor_slot_in_ax(configured_slot);
+    coordinate_index = actor_106_coordinate_in_ebx((long)configured_slot);
+    configured_slot = actor_slot_in_ax(configured_slot);
     actor_board[configured_slot] = board_byte;
     configured_slot = actor_slot_in_ax(configured_slot);
 #else
     actor_enabled[configured_slot] = 0;
     actor_board[configured_slot] = 5;
 #endif
+#ifdef ACTOR_EAX_CONTEXT
+    startup_saved_actor_positions[coordinate_index].x = actor_106_x_in_esi(0x24c0L);
+    startup_saved_actor_positions[coordinate_index].y = -0x3f40L;
+#else
     startup_saved_actor_positions[configured_slot].x = 0x24c0L;
     startup_saved_actor_positions[configured_slot].y = -0x3f40L;
+#endif
     actor_z_offset[configured_slot] = 0;
     actor_sequence_initial[configured_slot] = 16;
     actor_health[configured_slot] = 1000;
