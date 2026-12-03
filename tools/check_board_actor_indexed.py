@@ -30,10 +30,16 @@ FIELDS = {
     'actor_destinations.parameter_one': (0x72a04,16,4),
     'actor_destinations.parameter_two': (0x72a08,16,4),
 }
-TILE_FIELDS = ('base','mode_one','mode_two','mode_three','mode_four','mode_five')
-TILE_VALUES = dict(zip(TILE_FIELDS,(2296,2406,2296,2296,2296,2406)))
-TILE_BASE_REG = {107:'ecx',108:'esi',109:'edi'}
-TILE_ALT_REG = {107:'esi',108:'edi',109:'ebx'}
+TILE_FIELDS = ('base','mode_one','mode_two','mode_three','mode_four','mode_five','mode_six')
+# Independent profile values and consumed word registers; None denotes an immediate.
+TILE_ROWS = {
+    107: ((2296,2406,2296,2296,2296,2406),('ecx','esi','ecx','ecx','ecx','esi')),
+    108: ((2296,2406,2296,2296,2296,2406),('esi','edi','esi','esi','esi','edi')),
+    109: ((2296,2406,2296,2296,2296,2406),('edi',None,'edi','edi','edi','ebx')),
+    111: ((2406,2406,2296,2296,2296,2406),('esi','esi',None,'ecx','ecx','esi')),
+    112: ((2672,)*7,('edi',)*7),
+    113: ((2488,)*6,('ecx',)*6),
+}
 for index,field in enumerate(TILE_FIELDS):
     FIELDS['actor_tiles.'+field] = (0x7abc0+index*2,18,2)
 KINDS = {name:(name,) for name in FIELDS if '.' not in name}
@@ -49,17 +55,24 @@ KINDS.update({name:(name,) for name in FIELDS if name.startswith('actor_destinat
 KINDS.update({name:(name,) for name in FIELDS if name.startswith('actor_tiles.')})
 
 
+def tile_field(slot, field):
+    assert slot in TILE_ROWS and field in TILE_FIELDS, 'tile field/slot'
+    values,registers = TILE_ROWS[slot]
+    index = TILE_FIELDS.index(field)
+    assert index < len(values), 'tile field domain'
+    return values[index],registers[index]
+
+
 def tile_value_output(operation):
-    field = operation['value_for'];slot = operation['slot']
-    assert field in TILE_VALUES and slot in TILE_BASE_REG, 'tile value field'
-    register = TILE_ALT_REG[slot] if field in ('mode_one','mode_five') else TILE_BASE_REG[slot]
-    return register,TILE_VALUES[field]
+    value,register = tile_field(operation['slot'],operation['value_for'])
+    assert register is not None, 'tile value register'
+    return register,value
 
 
 def tile_inputs(operation):
     kind,slot = operation['operation'],operation['slot']
     if not kind.startswith('actor_tiles.'): return None
-    assert slot in TILE_BASE_REG, 'tile slot'
+    assert slot in TILE_ROWS, 'tile slot'
     if kind == 'actor_tiles.index': return {'eax':0xffff},{'eax':slot}
     if kind == 'actor_tiles.copy': return {'ebx':0xffffffff},{'ebx':slot}
     if kind == 'actor_tiles.scale8': return {'edx':0xffffffff},{'edx':slot}
@@ -69,14 +82,18 @@ def tile_inputs(operation):
         tile_value_output(operation)
         return {},{}
     field = kind.removeprefix('actor_tiles.')
-    assert field in TILE_VALUES, 'tile field'
-    register = TILE_ALT_REG[slot] if field in ('mode_one','mode_five') else TILE_BASE_REG[slot]
-    return {'edx':0xffffffff,register:0xffff},{'edx':slot*9,register:TILE_VALUES[field]}
+    value,register = tile_field(slot,field)
+    masks,values = {'edx':0xffffffff},{'edx':slot*9}
+    if register is not None:
+        masks[register] = 0xffff;values[register] = value
+    address = 0x7abc0+slot*18+TILE_FIELDS.index(field)*2
+    assert operation['writes'] == [[0,address,2,value]], 'tile store value/width'
+    return masks,values
 
 
 def tile_trace(writes):
-    expected = [(DS+0x7abc0+slot*18+index*2,2,TILE_VALUES[field])
-                for slot in range(107,110) for index,field in enumerate(TILE_FIELDS)]
+    expected = [(DS+0x7abc0+slot*18+index*2,2,value)
+                for slot,(values,_) in TILE_ROWS.items() for index,value in enumerate(values)]
     addresses = {row[0] for row in expected}
     observed = [row for row in writes if row[0] in addresses]
     assert observed == expected, 'volatile tile write order'
@@ -281,7 +298,7 @@ def main(destinations=False, values=False, clobbers=False, offsets=False, eax=Fa
         'values': (group.VALUE_LAYOUT,27,31347,368,27,6),
         'clobbers': (group.CLOBBER_LAYOUT,6,31425,87,6,1),
         'offsets': (group.OFFSET_LAYOUT,29,31450,433,29,0),
-        'eax': (group.EAX_LAYOUT,99,31841,400,23,0),
+        'eax': (group.EAX_LAYOUT,191,31748,734,41,0),
     }[mode]
     destinations = mode != 'indexed'
     parser = argparse.ArgumentParser(description=__doc__)
@@ -457,28 +474,32 @@ def main(destinations=False, values=False, clobbers=False, offsets=False, eax=Fa
         from capstone import Cs,CS_ARCH_X86,CS_MODE_32,CS_OP_MEM,CS_OP_REG,CS_OP_IMM
         decoder = Cs(CS_ARCH_X86,CS_MODE_32);decoder.detail=True
         decoded = list(decoder.disasm(natural,0))
-        start = next(i.address for i in decoded if i.mnemonic == 'mov'
-                     and i.operands[0].type == CS_OP_REG and i.reg_name(i.operands[0].reg) == 'eax'
-                     and i.operands[1].type == CS_OP_IMM and i.operands[1].imm == 107)
-        end = next(i.address for i in decoded if i.address > start and i.mnemonic == 'mov'
-                   and i.operands[0].type == CS_OP_REG and i.reg_name(i.operands[0].reg) == 'eax'
-                   and i.operands[1].type == CS_OP_IMM and i.operands[1].imm == 108)
-        sites = []
-        for displacement in (DS+0x7abc4,DS+0x7abc6):
-            instruction = next(i for i in decoded if start<=i.address<end and i.mnemonic=='mov'
-                               and i.operands[0].type == CS_OP_MEM and i.operands[0].mem.disp == displacement)
-            assert instruction.disp_size == 4
-            sites.append(instruction.address+instruction.disp_offset)
-        wrong = bytearray(natural);a,b = sites
-        wrong[a:a+4],wrong[b:b+4] = wrong[b:b+4],wrong[a:a+4]
-        memory,registers = base.seed(original,7)
-        correct = base.execute(memory,registers,0xad7,natural,0x50000,function=True,full=True)
-        changed = base.execute(memory,registers,0xad7,bytes(wrong),0x50000,function=True,full=True)
-        assert changed[0] == correct[0] and Counter(changed[1]) == Counter(correct[1])
-        try: tile_trace(changed[1])
-        except AssertionError as error: assert 'volatile tile write order' in str(error)
-        else: raise AssertionError('Reordered volatile tile writes were accepted')
-        tile_controls.append('volatile_tile_write_order')
+        for slot,offsets,control in (
+            (107,(4,6),'volatile_tile_write_order'),
+            (112,(10,12),'volatile_tile_mode_six_write_order'),
+        ):
+            start = next(i.address for i in decoded if i.mnemonic == 'mov'
+                         and i.operands[0].type == CS_OP_REG and i.reg_name(i.operands[0].reg) == 'eax'
+                         and i.operands[1].type == CS_OP_IMM and i.operands[1].imm == slot)
+            end = next(i.address for i in decoded if i.address > start and i.mnemonic == 'mov'
+                       and i.operands[0].type == CS_OP_REG and i.reg_name(i.operands[0].reg) == 'eax'
+                       and i.operands[1].type == CS_OP_IMM and i.operands[1].imm == slot+1)
+            sites = []
+            for displacement in (DS+0x7abc0+n for n in offsets):
+                instruction = next(i for i in decoded if start<=i.address<end and i.mnemonic=='mov'
+                                   and i.operands[0].type == CS_OP_MEM and i.operands[0].mem.disp == displacement)
+                assert instruction.disp_size == 4
+                sites.append(instruction.address+instruction.disp_offset)
+            wrong = bytearray(natural);a,b = sites
+            wrong[a:a+4],wrong[b:b+4] = wrong[b:b+4],wrong[a:a+4]
+            memory,registers = base.seed(original,7)
+            correct = base.execute(memory,registers,0xad7,natural,0x50000,function=True,full=True)
+            changed = base.execute(memory,registers,0xad7,bytes(wrong),0x50000,function=True,full=True)
+            assert changed[0] == correct[0] and Counter(changed[1]) == Counter(correct[1])
+            try: tile_trace(changed[1])
+            except AssertionError as error: assert 'volatile tile write order' in str(error)
+            else: raise AssertionError('Reordered volatile tile writes were accepted')
+            tile_controls.append(control)
     # Wrong byte/word values and wrong 12-byte coordinate stride must affect the model.
     code_controls = []
     for field,width in ([] if destinations else [('actor_sequence_initial',1),('actor_health',2)]):
