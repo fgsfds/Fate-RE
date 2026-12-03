@@ -51,7 +51,7 @@ before repeating a matrix.
 - **Whole `fwrite`:** the default buffered-copy limit loads the remaining count
   into ESI instead of ECX; ECX pinning reverses CMP/Jcc and disturbs request
   allocation. Preserve the [shared C contexts](../src/runtime/stdio_write_items.c)
-  while researching binary setup, loop advancement and text-mode lifetimes.
+  while researching the buffered-copy limit and text-mode lifetimes.
   `work/fwrite-buffer-next/findings.md`.
 - **`strcpy_`:** closest /3r /s /ox or /os pair loop matches allocation but
   changes CMP CL,0 to TEST CL,CL. **`strcat_`:** scalar C loses ES preservation,

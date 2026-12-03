@@ -1,5 +1,5 @@
-/* Only guarded sections of the two contexts are linked. Both use the original
- * 36-byte frame; the post context materializes four volatile local words after
+/* Only guarded sections of the compiler contexts are linked. All use the original
+ * 36-byte frame; the post/advance contexts materialize four volatile local words after
  * the size/source homes. Unselected code preserves the compiler context. */
 #include "rtstream.h"
 
@@ -32,7 +32,7 @@ extern unsigned request_in_ebx(unsigned value);
 extern unsigned current_request(void);
 #pragma aux current_request = value [ebx] modify exact [];
 
-#ifdef FWRITE_POST_CONTEXT
+#if defined(FWRITE_POST_CONTEXT) || defined(FWRITE_ADVANCE_CONTEXT)
 extern unsigned post_chunk_eax(unsigned value);
 #pragma aux post_chunk_eax = "" parm [eax] value [eax] modify exact [];
 extern unsigned char *post_target_esi(unsigned char *value);
@@ -48,8 +48,15 @@ extern unsigned post_count_eax(unsigned value);
 
 #endif
 
+#ifdef FWRITE_ADVANCE_CONTEXT
+extern const unsigned char *advance_source_esi(const unsigned char *value);
+#pragma aux advance_source_esi = "" parm [esi] value [esi] modify exact [];
+#endif
+
 unsigned write_items(const unsigned char *, unsigned, unsigned, RuntimeStream *);
-#ifdef FWRITE_POST_CONTEXT
+#ifdef FWRITE_ADVANCE_CONTEXT
+#pragma aux write_items "fwrite_advance_context_" modify exact [eax ebx ecx edx];
+#elif defined(FWRITE_POST_CONTEXT)
 #pragma aux write_items "fwrite_post_context_" modify exact [eax ebx ecx edx];
 #else
 #pragma aux write_items "fwrite_" modify exact [eax ebx ecx edx];
@@ -57,7 +64,7 @@ unsigned write_items(const unsigned char *, unsigned, unsigned, RuntimeStream *)
 unsigned write_items(const unsigned char *next, unsigned size, unsigned count, RuntimeStream *stream)
 {
     unsigned requested;
-#ifdef FWRITE_POST_CONTEXT
+#if defined(FWRITE_POST_CONTEXT) || defined(FWRITE_ADVANCE_CONTEXT)
     volatile
 #endif
     struct {
@@ -104,7 +111,7 @@ unsigned write_items(const unsigned char *next, unsigned size, unsigned count, R
                 if (frame.chunk > frame.remaining)
                     frame.chunk = frame.remaining;
                 memcpy(stream->next, next, frame.chunk);
-#ifdef FWRITE_POST_CONTEXT
+#if defined(FWRITE_POST_CONTEXT) || defined(FWRITE_ADVANCE_CONTEXT)
                 {
                     unsigned delta, buffered, capacity, updated;
                     unsigned char *target;
@@ -133,10 +140,31 @@ unsigned write_items(const unsigned char *next, unsigned size, unsigned count, R
                     flush_stream(stream);
 #endif
             }
+#ifdef FWRITE_ADVANCE_CONTEXT
+            {
+                unsigned delta, written, remaining;
+                const unsigned char *source;
+
+                delta = post_chunk_eax(frame.chunk);
+                source = advance_source_esi(*(const unsigned char *volatile *)&next);
+                written = post_count_edi(frame.written);
+                remaining = post_capacity_edx(frame.remaining);
+                source = advance_source_esi(source + delta);
+                written = post_count_edi(written + delta);
+                *(const unsigned char *volatile *)&next = source;
+                frame.written = written;
+                remaining = post_capacity_edx(remaining - delta);
+                frame.remaining = remaining;
+                if (!remaining)
+                    break;
+            }
+        } while (!(stream->flags.bytes[0] & STREAM_ERROR));
+#else
             next += frame.chunk;
             frame.written += frame.chunk;
             frame.remaining -= frame.chunk;
         } while (frame.remaining && !(stream->flags.bytes[0] & STREAM_ERROR));
+#endif
     } else {
         volatile unsigned char *buffer_mode = &stream->flags.bytes[1];
         unsigned char mode = *buffer_mode;

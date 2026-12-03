@@ -3949,6 +3949,25 @@ LEAF_CONTEXT_RECORDS['fwrite_post_context_'] = {'fixups': [[1, 22, 4, 9, True, [
  'flat_groups': []}
 
 
+# AL/AH edits and the two ordinary argument loads commute; the following TEST
+# defines flags, and both arguments are loaded before the descriptor call.
+FWRITE_BINARY_PARTS = {'fwrite_binary_checks_': (102, 117, 102), 'fwrite_round_high_': (119, 122, 117), 'fwrite_clear_low_': (117, 119, 120), 'fwrite_chunk_ready_': (122, 138, 122), 'fwrite_source_arg_': (142, 146, 138), 'fwrite_count_arg_': (138, 142, 142), 'fwrite_binary_dispatch_': (146, 196, 146)}
+for _symbol, (_a, _b, _at) in FWRITE_BINARY_PARTS.items():
+    LEAVES[_symbol] = (0x85f44 + _at, _b - _a)
+    LEAF_CODE_SLICES[_symbol] = ('fwrite_', _a, _b, 484)
+LEAF_SECTION_BRANCHES['fwrite_'][2].update({
+    0xa3: (b'\xe9', 0x129, 0x128),
+    0xac: (b'\x0f\x84', 0x129, 0x128),
+})
+
+# Stop before the compiler's extra TEST: retained JE consumes the SUB flags.
+LEAVES['fwrite_binary_advance_'] = (0x8606c, 34)
+LEAF_CODE_SLICES['fwrite_binary_advance_'] = ('fwrite_advance_context_', 0x139, 0x15b, 490)
+LEAF_CONTEXT_SHA256['fwrite_advance_context_'] = '9c3007dd8dc52eb45f5628eb67aa05aa821469dce1ee2cf774b715871fc68a7c'
+FUNCTION_ADDRESSES['fwrite_advance_context_'] = 0x60944
+LEAF_CONTEXT_RECORDS['fwrite_advance_context_'] = {'fixups': [[1, 22, 4, 9, True, [5, None], [2, 1], 0, 'set_errno_'], [1, 62, 4, 9, True, [5, None], [2, 2], 0, 'allocate_stream_buffer_'], [1, 159, 4, 9, True, [5, None], [2, 3], 0, 'write_'], [1, 193, 4, 9, True, [5, None], [2, 1], 0, 'set_errno_'], [1, 309, 4, 9, True, [5, None], [2, 4], 0, 'flush_stream_'], [1, 409, 4, 9, True, [5, None], [2, 5], 0, 'fputc_'], [1, 446, 4, 9, True, [5, None], [2, 4], 0, 'flush_stream_']], 'flat_groups': []}
+
+
 def leaf_public_name(symbol):
     return LEAF_CODE_SLICES.get(symbol, (symbol,))[0]
 

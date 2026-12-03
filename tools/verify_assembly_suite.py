@@ -6881,6 +6881,23 @@ GROUP_SLICES['fwrite_retained_128'] = (_offset + 51, _group)
 DATA_POINTER_SITES['fwrite_retained_128'] = ()
 
 
+# Native direct-write dispatch and loop bookkeeping replace the next retained spans.
+for _old, _new, _expected_base, _consumed in (
+    ('fwrite_retained_66', 'fwrite_retained_c4', 0x609aa, 94),
+    ('fwrite_retained_128', 'fwrite_retained_14a', 0x60a6c, 34),
+):
+    _original = next(row for row in ROUTINES if row[0] == _old)
+    ROUTINES.remove(_original)
+    _name, _source, _file, _base, _size, _fields = _original
+    _offset, _group = GROUP_SLICES.pop(_name)
+    _data = DATA_POINTER_SITES.pop(_name, ())
+    if _base != _expected_base or _size <= _consumed or _fields or _data:
+        raise ValueError('Unexpected fwrite binary partition')
+    ROUTINES.append((_new, _source, _file, _base + _consumed, _size - _consumed, {}))
+    GROUP_SLICES[_new] = (_offset + _consumed, _group)
+    DATA_POINTER_SITES[_new] = ()
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

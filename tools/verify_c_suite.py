@@ -6416,6 +6416,9 @@ from verify_c_leaf import RUNTIME_MEMCPY_REUSED_LEAVES
 OBJECT_NAMES.update(dict.fromkeys(RUNTIME_MEMCPY_REUSED_LEAVES, 'rtmemcpy'))
 from verify_c_leaf import FWRITE_ENTRY_PARTS
 OBJECT_NAMES.update(dict.fromkeys(FWRITE_ENTRY_PARTS, 'rtfwrite'))
+from verify_c_leaf import FWRITE_BINARY_PARTS
+OBJECT_NAMES.update(dict.fromkeys(FWRITE_BINARY_PARTS, 'rtfwrite'))
+OBJECT_NAMES['fwrite_binary_advance_'] = 'rtfwadv'
 from verify_c_leaf import FWRITE_POST_PARTS
 OBJECT_NAMES.update(dict.fromkeys(FWRITE_POST_PARTS, 'rtfpost'))
 
@@ -6951,7 +6954,7 @@ def verify_compiler_groups(exe, directory, names=None):
         if offset != size:
             raise ValueError(f'Unexpected span sizes for {name}')
         verify_group_layout((directory/(name+'.obj')).read_bytes(), size, layout)
-    for name,size,public in (('viewtile',335,'setviewtotile_'),('tvmodes',43,'tile_modes_context_'),('rtfwrite',484,'fwrite_'),('rtfpost',484,'fwrite_post_context_')):
+    for name,size,public in (('viewtile',335,'setviewtotile_'),('tvmodes',43,'tile_modes_context_'),('rtfwrite',484,'fwrite_'),('rtfpost',484,'fwrite_post_context_'),('rtfwadv',490,'fwrite_advance_context_')):
         if selected(name):
             verify_group_layout((directory/(name+'.obj')).read_bytes(),size,[(public,0)])
     # The local insertion candidates are only present to preserve Watcom's shared tail.

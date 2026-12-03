@@ -970,3 +970,5 @@ fate/board_actor_tile_immediates ati025 /3r /s /bt=dos /dS=_187_0 /dN=187 /dM=0 
 fate/board_actor_tile_immediates ati026 /3r /s /bt=dos /dS=_190_0 /dN=190 /dM=0 /dV=2488
 runtime/stdio_write_items rtfwrite /4r /s /or /ms /r /bt=dos
 runtime/stdio_write_items rtfpost /4r /s /or /ms /r /bt=dos /dFWRITE_POST_CONTEXT
+
+runtime/stdio_write_items rtfwadv /4r /s /or /ms /r /bt=dos /dFWRITE_ADVANCE_CONTEXT

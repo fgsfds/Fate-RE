@@ -31,15 +31,18 @@
 
 - Default to no tracked docs change for a code batch. Save only facts that change
   a future restoration decision, prevent a known failed probe, or are necessary
-  to reproduce/verify the build. Routine progress belongs in chat.
+  to reproduce/verify the build. Routine progress belongs in chat. A batch needs
+  no docs entry unless it changes such a fact or a required generated snapshot.
 - Give each fact one home: current metrics/evidence in
   [progress](docs/C-RESTORATION-PROGRESS.md), unresolved failures in
   [attempts](docs/C-RESTORATION-ATTEMPTS.md), reusable methods in the relevant guide,
   and implementation/ABI contracts beside source or verifiers. Link instead of
-  repeating facts, including in skills. Keep inventory schemas free of narrative.
+  repeating facts, including in skills. Prefer executable checks to prose that
+  restates tested behavior. Keep inventory schemas free of narrative.
 - Replace snapshots; never append batch histories. Keep plans, handoffs, session
   chronology, temporary environment issues, probe sequences and full logs in
-  ignored `work/`. Omit generic advice, speculation, exhaustive case lists,
+  ignored `work/`; never copy chat transcripts or compaction summaries into tracked
+  docs. Omit generic advice, speculation, exhaustive case lists,
   rolling test counts, per-batch byte totals and workflow benchmark narratives.
 - Record a failed attempt only if it rules out a plausible approach or provides
   a reproducible mismatch and an evidenced next probe. Use 2-4 sentences: target,
@@ -54,7 +57,8 @@
   constraints, pinned provenance or licenses. Never add per-batch reports, duplicate
   checklists, summaries of summaries, or boilerplate entries saying nothing changed.
 - Apply these rules to subagent assignments and output. Request actionable findings
-  and evidence paths; distill them instead of pasting handoffs. Commit messages
+  and evidence paths; allow "no durable finding" instead of requiring filler.
+  Distill useful findings instead of pasting handoffs. Commit messages
   cover the change, reason, material validation and remaining limitations, without
   intermediate probes, resolved failures, repeated rules or prior accomplishments.
 - Before committing, inspect the docs diff: every addition must answer a concrete
