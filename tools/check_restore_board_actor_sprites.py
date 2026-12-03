@@ -4,6 +4,7 @@ from pathlib import Path
 from struct import pack, unpack
 
 from unicorn import Uc, UC_ARCH_X86, UC_HOOK_CODE, UC_MODE_32
+from unicorn.x86_const import UC_X86_REG_EFLAGS
 from unicorn.x86_const import (
     UC_X86_REG_EAX, UC_X86_REG_EBP, UC_X86_REG_EBX, UC_X86_REG_ECX,
     UC_X86_REG_EDI, UC_X86_REG_EDX, UC_X86_REG_EIP, UC_X86_REG_ESI, UC_X86_REG_ESP,
@@ -23,6 +24,7 @@ OFFSETS = {
     '_saved_actor_mode': 0x7f67f, '_saved_actor_active': 0x7ecb6, '_restored_current_board': 0x7f87e,
     '_restored_actor_sprite': 0x7dab8, '_restored_sprite_actor': 0x709dc, '_saved_actor_lotag': 0x7d6ce,
     '_restored_tile_height': 0x1f4020, '_restored_actor_tiles': 0x7abc0, '_inactive_actor_tiles': 0x68080,
+    '_restored_actor_tile_health_words': 0x7abc0,
     '_saved_actor_x': 0x772c4, '_saved_actor_y': 0x772c8, '_saved_actor_z': 0x772cc,
     '_restored_actor_z_offset': 0x79214, '_restored_sector_floor': 0x27c3a8,
     '_restored_sprite_position': 0x20a2c, '_restored_sprite_interpolated': 0x1ecfa0,
@@ -56,7 +58,7 @@ def signed(value):
     return value - 0x100000000 if value & 0x80000000 else value
 
 
-def exercise(body, actor, kind, actor_board, sector):
+def exercise(body, actor, kind, actor_board, sector, *, mode=2, tile=ACTOR_TILE):
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
     cpu.mem_map(0x10000, 0x3f0000)
     cpu.mem_write(ENTRY, body)
@@ -76,17 +78,27 @@ def exercise(body, actor, kind, actor_board, sector):
     write('_saved_actor_active', '<b', 2, actor)
     write('_saved_actor_board', '<B', actor_board, actor)
     write('_actor_kind', '<B', kind, actor)
-    write('_saved_actor_mode', '<B', 2, actor)
+    write('_saved_actor_mode', '<B', mode, actor)
     write('_saved_actor_lotag', '<h', LOTAG, 2 * actor)
-    write('_restored_actor_tiles', '<h', ACTOR_TILE, 18 * actor + 4)
+    write('_restored_actor_tiles', '<h', tile, 18 * actor + 2 * mode)
     write('_inactive_actor_tiles', '<h', INACTIVE_TILE, 4 * 120)
-    write('_restored_tile_height', '<h', 12, 2 * ACTOR_TILE)
+    write('_restored_tile_height', '<h', 12, 2 * tile)
     write('_restored_actor_z_offset', '<i', 190, 4 * actor)
     write('_restored_sector_floor', '<i', 10000, 40 * SECTOR)
     for axis, value in zip('xyz', ORIGIN):
         write('_saved_actor_' + axis, '<i', value, 12 * actor)
     for field, (_, fmt, value) in TEMPLATE.items():
         write('_restore_template_' + field, fmt, value, 2 * 29)
+
+    # Observe the partial DI update independently of the later signed lookup.
+    backing_before=bytes(cpu.mem_read(DATA['_restored_actor_tile_health_words'],5010*2))
+    observed=[]
+    watched_regs=(UC_X86_REG_EAX,UC_X86_REG_EBX,UC_X86_REG_ECX,UC_X86_REG_EDX,
+                  UC_X86_REG_ESI,UC_X86_REG_EDI,UC_X86_REG_EBP,UC_X86_REG_ESP,UC_X86_REG_EFLAGS)
+    def watch_tile(machine,address,_size,_user):
+        if address in (0x26839,0x26841):
+            observed.append((address,tuple(machine.reg_read(r) for r in watched_regs)))
+    cpu.hook_add(UC_HOOK_CODE,watch_tile,begin=0x26839,end=0x26841)
 
     calls = []
     fatal = False
@@ -141,7 +153,7 @@ def exercise(body, actor, kind, actor_board, sector):
         inactive = kind == 3
         assert saved_z == (ORIGIN[2] if inactive else Z_RESTORED)
         assert unpack('<iii', sprite[:12]) == (*ORIGIN[:2], saved_z)
-        assert unpack('<h', sprite[14:16])[0] == (INACTIVE_TILE if inactive else ACTOR_TILE)
+        assert unpack('<h', sprite[14:16])[0] == (INACTIVE_TILE if inactive else tile)
         assert unpack('<h', sprite[24:26])[0] == sector
         assert unpack('<h', sprite[38:40])[0] == LOTAG and sprite[42:44] == b'\0\0'
         for field, (offset, fmt, value) in TEMPLATE.items():
@@ -149,6 +161,14 @@ def exercise(body, actor, kind, actor_board, sector):
                 value = 0
             assert sprite[offset:offset + len(pack(fmt, value))] == pack(fmt, value)
         assert bytes(cpu.mem_read(DATA['_restored_sprite_position'] + 12 * SPRITE, 12)) == sprite[:12]
+    assert bytes(cpu.mem_read(DATA['_restored_actor_tile_health_words'],5010*2))==backing_before
+    if observed:
+        assert len(observed)==2 and observed[0][0]==0x26839 and observed[1][0]==0x26841
+        before=observed[0][1];after=list(before)
+        assert before[1]==18*actor and before[5]==mode
+        after[5]=tile & 0xffff
+        assert observed[1][1]==tuple(after), 'tile load changed a non-DI register or flags'
+    if kind!=3 and any(call[0]=='insert' for call in calls):assert observed
     return calls
 
 
@@ -169,11 +189,19 @@ def check(executable, obj):
         ((5, 3, BOARD, -1), [locate, ('format', 5, *ORIGIN[:2])]),
         ((5, 1, BOARD, -1), [locate, ('format', 5, *ORIGIN[:2]), ('report',)]),
     )
+    # Two complete serialized fields, with no invented padding or tile resizing.
+    assert OFFSETS['_restored_actor_tiles']+4509*2==0x7cefa
+    assert OFFSETS['_restored_actor_tile_health_words']+5010*2==0x7d2e4
+    assert max(9*actor+mode for actor in range(501) for mode in range(256))==4755<5010
+    boundaries=[(actor,mode,tile) for actor in (0,500) for mode in (0,8,9,255)
+                for tile in (0,ACTOR_TILE,32767,-1,-32768)]
     for body in (original, relocated):
+        for actor,mode,tile in boundaries:
+            assert exercise(body,actor,1,BOARD,SECTOR,mode=mode,tile=tile)==[locate,insert]
         for inputs, expected in cases:
             result = exercise(body, *inputs)
             assert result == expected, (inputs, result, expected)
-    print(f'PASS: {SIZE} exact bytes, {len(refs)} LE relocations, {len(cases)} board actor scenarios for original and C')
+    print(f'PASS: {SIZE} exact bytes, {len(refs)} LE relocations, {len(cases)+len(boundaries)} board actor scenarios for original and C')
 
 
 if __name__ == '__main__':

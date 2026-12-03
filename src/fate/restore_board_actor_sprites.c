@@ -10,8 +10,9 @@ extern unsigned char actor_kind[], saved_actor_board[], saved_actor_mode[];
 extern signed char saved_actor_active[], restored_current_board;
 extern short restored_actor_sprite[], restored_sprite_actor[];
 extern short saved_actor_lotag[], restored_tile_height[], inactive_actor_tiles[];
-/* GAMEDATA serializes all 0x233a bytes of the 501 nine-word tile rows. */
-extern short restored_actor_tiles[501 * 9];
+/* Two consecutive GAMEDATA fields: 4509 tile words followed by 501 health
+ * words. Raw byte modes can read into health; retain the complete backing. */
+extern short restored_actor_tile_health_words[501 * 9 + 501];
 extern long saved_actor_x[], saved_actor_y[], saved_actor_z[], restored_actor_z_offset[], restored_sector_floor[];
 extern long restored_sprite_position[];
 extern unsigned char restored_sprite_interpolated[];
@@ -112,11 +113,11 @@ extern short in_ax(short);
 #pragma aux in_ax = parm [ax] value [ax] modify exact [];
 extern short in_dx(short);
 #pragma aux in_dx = parm [dx] value [dx] modify exact [];
-/* The loader accepts raw mode bytes. Retain this original machine load so
-   a malformed save cannot turn its unchecked address into a new C array UB. */
-extern void load_active_restore_tile(long, long);
-#pragma aux load_active_restore_tile = "mov di,[ebx+edi*2+restored_actor_tiles]" \
-    parm [ebx] [edi] modify exact [edi];
+extern short in_di(short);
+#pragma aux in_di = parm [di] value [di] modify exact [];
+#define load_active_restore_tile(byte_offset, mode) \
+    in_di(((volatile short *)((unsigned char *)&restored_actor_tile_health_words \
+        + (byte_offset)))[(mode)])
 extern unsigned char in_dl(unsigned char);
 #pragma aux in_dl = parm [dl] value [dl] modify exact [];
 extern unsigned char in_al(unsigned char);
@@ -209,8 +210,8 @@ next:
     } else {
         /* The loop bounds the row to 0..500; mode is an unsigned byte.
            Template arithmetic fits even for every raw signed template byte
-           (-1 was skipped above). Keep both unchecked table loads in the
-           original machine helpers, rather than assume validated save data.
+           (-1 was skipped above). The combined tile/health view covers every raw mode; template
+           loads still use their original unchecked machine helper.
            The template byte is in this routine's frame at ESP+14h. */
         in_ebx(in_ebx(ecx_value()) * 8 + ecx_value());
         in_edi(saved_actor_mode[ecx_value()]);

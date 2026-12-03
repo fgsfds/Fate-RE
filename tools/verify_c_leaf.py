@@ -1026,6 +1026,7 @@ DATA_OFFSETS.update({
     '_restored_sprite_actor': 0x709dc,
     '_restored_tile_height': 0x1f4020,
     '_restored_actor_tiles': 0x7abc0,
+    '_restored_actor_tile_health_words': 0x7abc0,
     '_inactive_actor_tiles': 0x68080,
     '_saved_actor_x': 0x772c4,
     '_saved_actor_y': 0x772c8,
