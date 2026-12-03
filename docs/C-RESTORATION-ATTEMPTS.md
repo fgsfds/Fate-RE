@@ -235,11 +235,11 @@ before repeating a matrix.
 - **Video prompt singleton:** EDI/EAX width/height bases differ from EAX/ESI,
   and invalid mode returns before clamp. Recover registers and invalid edge
   together. `src/fate/prompt_video_mode.c`, `work/video-spill-layout-next/HANDOFF.md`.
-- **`apply_video_mode`:** mode home at +0x2a is ESP+4 instead of +8, height
-  reversed. `work/apply-video-focus-next/02-literal-focus-row/` recovers PUSH ECX/
-  repaint routing (975-byte group,903-byte body), but needs union qualification
-  against production. `03-implicit-boolean` is CODE-identical: do not repeat.
-  See `work/fate-paused-handoff.md`.
+- **`apply_video_mode`:** mode home at +0x2a is ESP+4 instead of +8, with height
+  reversed. Removing the explicit short Boolean cast produces identical CODE;
+  next test a defined byte projection/full-width Boolean use for the original
+  AND EAX,0xff, then revisit snapshot lifetimes.
+  `work/apply-video-focus-next/03-implicit-boolean/HANDOFF.md`.
 - **Split-screen/view routing:** extra saves bias frame by 12; calls reorder
   volatile Z/horizon. [cx] adds a third argument vs real [ecx]/RET8. Selection
   changes near JE to short JNE and spills score; preserve inherited F+0x40 on

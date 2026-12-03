@@ -68,14 +68,19 @@ void apply_video_mode(void)
     do {
         set_background_color(0);
         set_text_color(11);
-        if (choosing_resolution == 0) {
+        switch (choosing_resolution) {
+        case 0: {
             set_text_color(10);
             print_video_text_at(-1, 1, apply_video_video_arrow_hint);
             print_video_text_at(-1, 2, apply_video_video_mode_hint);
-        } else if (choosing_resolution == 1) {
+        }
+            break;
+        case 1: {
             set_text_color(13);
-            print_video_text_at(-1, (short)choosing_resolution, apply_video_video_arrow_hint);
+            print_video_text_at(-1, 1, apply_video_video_arrow_hint);
             print_video_text_at(-1, 2, apply_video_video_resolution_hint);
+        }
+            break;
         }
         prompt_video_settings((short)!choosing_resolution);
 
@@ -93,11 +98,14 @@ void apply_video_mode(void)
                     choosing_resolution = 1;
                 break;
             case 0x50:
-                if (choosing_resolution == 0) {
+                switch (choosing_resolution) {
+                case 0: {
                     apply_video_text_mode = (long)((unsigned long)apply_video_text_mode + 1UL);
                     if (apply_video_text_mode >= 6)
                         apply_video_text_mode = 0;
-                } else if (choosing_resolution == 1) {
+                }
+                    break;
+                case 1: {
                     apply_video_selected_resolution = (short)(apply_video_selected_resolution + 1);
                     if (apply_video_selected_resolution >= apply_video_resolution_count)
                         apply_video_selected_resolution = (short)(apply_video_resolution_count - 1);
@@ -116,13 +124,18 @@ void apply_video_mode(void)
                         break;
                     }
                 }
+                    break;
+                }
                 break;
             case 0x48:
-                if (choosing_resolution == 0) {
+                switch (choosing_resolution) {
+                case 0: {
                     apply_video_text_mode = (long)((unsigned long)apply_video_text_mode - 1UL);
                     if (apply_video_text_mode < 0)
                         apply_video_text_mode = 5;
-                } else if (choosing_resolution == 1) {
+                }
+                    break;
+                case 1: {
                     apply_video_selected_resolution = (short)(apply_video_selected_resolution - 1);
                     if (apply_video_selected_resolution < 0)
                         apply_video_selected_resolution = 0;
@@ -138,6 +151,8 @@ void apply_video_mode(void)
                     case 5:
                         goto restore_default_dimensions;
                     }
+                }
+                    break;
                 }
                 break;
             }

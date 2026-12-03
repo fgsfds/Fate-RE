@@ -331,7 +331,7 @@ def streams(reference, build):
         placed[address-ENTRY:address-ENTRY+len(raw)] = loaded
         total += len(raw); data += len(refs)-len(code_bindings); codes += len(code_bindings)
         calls += sum(a <= site < b and relative for site,_,relative,_ in video.MODEL['fixups'])
-    assert (total,data,calls,codes) == (533,32,18,3)
+    assert (total,data,calls,codes) == (612,34,21,3)
     assert placed == memory[ENTRY:END]
     # Compare the private table translation to every original CODE slot before
     # executing it. Production retains the original data prefix.
@@ -382,13 +382,13 @@ def main(exe, build):
     report = dict(cases=tested,streams=[name for name,_,_ in variants],
         rejected_print_mutations=mutations,rejected_table_mutations=table_mutations,
         executed_table_slots={name:sorted(slots) for name,slots in coverage.items()},dispatch_tables=table_targets,
-        placed_bytes=533,selected_data_sites=32,relative_calls=18,selected_code_sites=3,
+        placed_bytes=612,selected_data_sites=34,relative_calls=21,selected_code_sites=3,
         owner_data_sites=46,owner_code_sites=3,table_code_sites=18,
         scope='Eight callback bodies modeled; actual C3 returns, ordered owner writes, '
               'print/key trace, preserved GPRs, poisoned callback flags, owner C3 and bounded stack writes checked.')
     (build/'apply-video-behavior.json').write_text(json.dumps(report,indent=2)+'\n')
     print(f'PASS: {len(tested)} scalar/original/private/placed cases, three print and three table mutations; '
-          '533 exact C bytes, 32 DATA sites, 3 CODE sites, 18 calls; real callback RET and stack guards')
+          '612 exact C bytes, 34 DATA sites, 3 CODE sites, 21 calls; real callback RET and stack guards')
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

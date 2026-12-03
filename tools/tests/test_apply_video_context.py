@@ -30,7 +30,7 @@ class ApplyVideoContext(unittest.TestCase):
         blob,model=fixture();total=data=calls=codes=0
         with patch.dict(video.MODEL,model):
             raw,fixups=video.verify_context(blob)
-            self.assertEqual((len(raw),len(fixups),len(video.SECTIONS)),(976,87,40))
+            self.assertEqual((len(raw),len(fixups),len(video.SECTIONS)),(975,87,39))
             for symbol,a,b,address in video.SECTIONS:
                 code_refs={}
                 code,refs=video.bind_section(blob,symbol,address,code_refs)
@@ -41,7 +41,7 @@ class ApplyVideoContext(unittest.TestCase):
                         self.assertNotIn(at,refs)
                         self.assertEqual(address+at+4+unpack('<i',code[at:at+4])[0],video.FUNCTIONS[name])
                         calls+=1
-            self.assertEqual((total,data,calls,codes),(533,32,18,3))
+            self.assertEqual((total,data,calls,codes),(612,34,21,3))
 
     def test_every_operand_requires_its_target_frame_and_presence(self):
         for site,*_ in video.MODEL['fixups']+video.MODEL['code_fixups']:
@@ -71,9 +71,11 @@ class ApplyVideoContext(unittest.TestCase):
         blob,model=fixture()
         branches=video.MODEL['branches']
         self.assertTrue(branches)
-        changed=[list(row) for row in branches];changed[0][2]+=1
-        with patch.dict(video.MODEL,dict(model,branches=changed)),self.assertRaises(ValueError):
-            video.verify_context(blob)
+        for index in range(len(branches)):
+            video.verify_context.cache_clear()
+            changed=[list(row) for row in branches];changed[index][2]+=1
+            with self.subTest(branch=index),patch.dict(video.MODEL,dict(model,branches=changed)),self.assertRaises(ValueError):
+                video.verify_context(blob)
 
 
     def test_tables_cannot_be_enabled_by_incomplete_metadata(self):
@@ -191,3 +193,13 @@ class ApplyVideoContext(unittest.TestCase):
         missing,_=fixture(missing=4)
         with self.assertRaisesRegex(ValueError,'relocation fields'):
             switch_layout(missing,sizes,tuple(sizes))
+
+
+    def test_focus_zero_anchors_cannot_exchange_up_and_down_handlers(self):
+        blob,_=fixture();model=deepcopy(video.MODEL)
+        keys=[key for key,value in model['continuations'].items() if value in (0x37308,0x373e8)]
+        self.assertEqual(len(keys),2)
+        left,right=keys
+        model['continuations'][left],model['continuations'][right]=model['continuations'][right],model['continuations'][left]
+        with patch.object(video,'MODEL',model),self.assertRaisesRegex(ValueError,'branch continuation'):
+            video.verify_context(blob)

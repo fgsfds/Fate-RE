@@ -50,7 +50,9 @@ mask/RET. Shift/OR rotate stays expanded under all three variants.
   row, emitting INC EBP/RET. Do not generalize either outcome to other wrappers.
 - Hold real values live for natural EBP constant allocation. Truthful full-register
   stages can emit XOR for zero, MOV for literals or INC from a real unsigned
-  value plus one; verify the complete caller. Meaningful outputs
+  value plus one; verify the complete caller. A proven case-value argument can
+  reuse the switch selector register, while narrowing its local may reload it.
+  Meaningful outputs
   can retain fallthrough or avoid a tail JMP. Recheck every affected public:
   multiple macro selectors have truncated the DOS command tail (AC.OBJ instead
   of ACTCLOB.OBJ); consolidating to one selector fixed it.
