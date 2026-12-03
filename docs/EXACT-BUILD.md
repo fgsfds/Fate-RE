@@ -47,11 +47,7 @@ c:
 FATE START
 ```
 
-Choose **New Game** and **Easy** to reach the prison cell. The original and
-rebuilt executables both ran `FATE -HELP` in separate demo copies. Both
-returned exit code zero and produced identical output with SHA-256
-`a19103df99d7bcd78303e7557da8a8fb8d540ca1efe5664bb3c2e3a30baabb6d`.
-See [the recorded gameplay observations](GAMEPLAY.md#dosbox-observations).
+Gameplay observations are in [GAMEPLAY.md](GAMEPLAY.md). Skip smoke runs for the current restoration goal.
 
 ## Verification tools
 

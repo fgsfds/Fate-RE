@@ -3,6 +3,8 @@
 Byte-identical reconstruction of the October 18, 1996 DOS demo of Fate.
 
 - [Exact build and verification](docs/EXACT-BUILD.md)
+- [Current C restoration status](docs/C-RESTORATION-PROGRESS.md)
+- [Unresolved compiler attempts](docs/C-RESTORATION-ATTEMPTS.md)
 - [Matching assembly to C and validating the result](docs/RESTORATION-WORKFLOW.md#choosing-a-matching-c-implementation)
 - [Executable layout and dependency evidence](docs/RECONSTRUCTION.md)
 - [START.MAP movement and object behavior](docs/GAMEPLAY.md)
