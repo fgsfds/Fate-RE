@@ -917,3 +917,4 @@ fate/held_buttons heldbtn
 
 fate/apply_video_mode applyvid
 fate/board_actor_configuration acttail /4r /s /or /bt=dos /dACTOR_EAX_CONTEXT=1 /dACTOR_TILE_TAIL_CONTEXT=1
+fate/board_actor_byte_pairs actpair /3r /s /bt=dos
