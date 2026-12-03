@@ -31,6 +31,12 @@
 
 - Add a fact only if it changes a future restoration decision, prevents a known
   failed probe, or is needed to reproduce/verify the current build. Otherwise omit it.
+  Identify the concrete future question it answers; if source, tests or an existing
+  command already answer it, link there instead of adding explanatory prose.
+- Do not copy chat updates, plans, agent handoffs, session chronology, temporary
+  environment issues or successful probe sequences into tracked docs. Keep them in
+  ignored scratch when needed. Record hypotheses only as a brief next probe tied
+  to an evidenced unresolved blocker; omit speculative tips and generic advice.
 - Give each fact one home: current metrics/evidence in
   [progress](docs/C-RESTORATION-PROGRESS.md), unresolved failures in
   [attempts](docs/C-RESTORATION-ATTEMPTS.md), reusable methods in the relevant guide.
