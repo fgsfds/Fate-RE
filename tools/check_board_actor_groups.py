@@ -56,7 +56,8 @@ def model(memory, phase):
     return bytes(memory[DS:DS+DATA_SIZE]), writes
 
 
-def execute(memory, registers, flags, body, address, *, function=False, full=False, watch=None, borrowed_stack=0):
+def execute(memory, registers, flags, body, address, *, function=False, full=False, watch=None, borrowed_stack=0, stack_bytes=24):
+    assert stack_bytes in (24,28) and (stack_bytes == 24 or function)
     assert borrowed_stack in (0,24) and not (function and borrowed_stack)
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
     cpu.mem_map(0,0x400000); cpu.mem_write(0,bytes(memory)); cpu.mem_write(address,body)
@@ -68,7 +69,7 @@ def execute(memory, registers, flags, body, address, *, function=False, full=Fal
         if DS <= where and where+size <= DS+DATA_SIZE:
             writes.append((where,size,value & ((1 << (size*8))-1)))
         else:
-            assert (function or borrowed_stack) and SP-24 <= where and where+size <= SP
+            assert (function or borrowed_stack) and SP-stack_bytes <= where and where+size <= SP
             lowest = min(lowest,where)
     def instruction(_cpu,where,size,_user):
         if where == STOP: cpu.emu_stop(); return
@@ -86,7 +87,7 @@ def execute(memory, registers, flags, body, address, *, function=False, full=Fal
     assert cpu.reg_read(UC_X86_REG_EIP) == end
     assert cpu.reg_read(UC_X86_REG_ESP) == SP+(4 if function else -borrowed_stack)
     assert bytes(cpu.mem_read(SP+4,64)) == bytes([0xa7])*64
-    assert bytes(cpu.mem_read(SP-128,104)) == bytes([0xa7])*104
+    assert bytes(cpu.mem_read(SP-128,128-stack_bytes)) == bytes([0xa7])*(128-stack_bytes)
     result = (bytes(cpu.mem_read(DS,DATA_SIZE)),writes,
             tuple(cpu.reg_read(r) for r in REGS),cpu.reg_read(UC_X86_REG_EFLAGS),SP-lowest,visited)
     return result+(bytes(cpu.mem_read(SP-borrowed_stack,borrowed_stack)),) if borrowed_stack else result

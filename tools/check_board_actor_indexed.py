@@ -84,6 +84,18 @@ TILE_ROWS = {
     178: ((2406, 2406, 2296, 2296, 2296, 2406, 2406),('esi', 'esi', None, 'ecx', 'ecx', 'esi', 'esi')),
     179: ((2406, 2406, 2296, 2296, 2296, 2406, 2406),(None, 'ecx', 'esi', 'esi', 'esi', 'ecx', 'ecx')),
     180: ((2406, 2406, 2296, 2296, 2296, 2406, 2406),('esi', 'esi', None, 'ecx', 'ecx', 'esi', 'esi')),
+    181: ((2406, 2406, 2296, 2296, 2296, 2406, 2406),(None, 'ecx', 'esi', 'esi', 'esi', 'ecx', 'ecx')),
+    182: ((2672, 0, 2672, 2672, 2672, 0, 0),('esi', 'edi', 'esi', 'esi', 'esi', 'edi', 'edi')),
+    183: ((2672, 0, 2672, 2672, 2672, 0, 0),(None, 'ecx', 'esi', 'esi', 'esi', 'ecx', 'ecx')),
+    184: ((2672, 0, 2672, 2672, 2672, 0, 0),('esi', 'edi', 'esi', 'esi', 'esi', 'edi', 'edi')),
+    185: ((2562, 0, 2562, 2562, 2562, 0, 0),(None, 'ecx', 'esi', 'esi', 'esi', 'ecx', 'ecx')),
+    186: ((2562, 0, 2562, 2562, 2562, 0, 0),('esi', 'edi', 'esi', 'esi', 'esi', 'edi', 'edi')),
+    187: ((2562, 0, 2562, 2562, 2562, 0, 0),(None, 'ecx', 'esi', 'esi', 'esi', 'ecx', 'ecx')),
+    188: ((2488, 2488, 2488, 2488, 2488, 2488),('esi', 'esi', 'esi', 'esi', 'esi', 'esi')),
+    189: ((2488, 2488, 2488, 2488, 2488, 2488),('edi', 'edi', 'edi', 'edi', 'edi', 'edi')),
+    190: ((2488, 2488, 2488, 2488, 2488, 2488),(None, 'ecx', 'ecx', 'ecx', 'ecx', 'ecx')),
+    191: ((2488, 2488, 2488, 2488, 2488, 2488),('ecx', 'ecx', 'ecx', 'ecx', 'ecx', 'ecx')),
+    192: ((2488, 2488, 2488, 2488, 2488, 2488),('esi', 'esi', 'esi', 'esi', 'esi', 'esi')),
 }
 for index,field in enumerate(TILE_FIELDS):
     FIELDS['actor_tiles.'+field] = (0x7abc0+index*2,18,2)
@@ -136,9 +148,10 @@ def tile_inputs(operation):
     return masks,values
 
 
-def tile_trace(writes):
+def tile_trace(writes, slots=None):
     expected = [(DS+0x7abc0+slot*18+index*2,2,value)
-                for slot,(values,_) in TILE_ROWS.items() for index,value in enumerate(values)]
+                for slot,(values,_) in TILE_ROWS.items() if slots is None or slot in slots
+                for index,value in enumerate(values)]
     addresses = {row[0] for row in expected}
     observed = [row for row in writes if row[0] in addresses]
     assert observed == expected, 'volatile tile write order'
@@ -334,9 +347,21 @@ def context_controls(blob, layout):
     return controls
 
 
-def main(destinations=False, values=False, clobbers=False, offsets=False, eax=False):
-    assert sum((destinations,values,clobbers,offsets,eax)) <= 1
-    mode = 'eax' if eax else 'offsets' if offsets else 'clobbers' if clobbers else 'values' if values else 'destinations' if destinations else 'indexed'
+def _operation_mutation(layout, address):
+    """Copy only the row a mutation changes; validators still see the full layout."""
+    from copy import deepcopy
+    operations = list(layout['operations'])
+    for index, operation in enumerate(operations):
+        if operation['original_start'] == address:
+            target = deepcopy(operation)
+            operations[index] = target
+            return dict(layout, operations=operations), target
+    raise KeyError(address)
+
+
+def main(destinations=False, values=False, clobbers=False, offsets=False, eax=False, tail=False):
+    assert sum((destinations,values,clobbers,offsets,eax,tail)) <= 1
+    mode = 'tail' if tail else 'eax' if eax else 'offsets' if offsets else 'clobbers' if clobbers else 'values' if values else 'destinations' if destinations else 'indexed'
     layout,count,context_size,placed_bytes,DATA_sites,expected_setups = {
         'indexed': (group.INDEXED_LAYOUT,281,30235,4271,318,0),
         'destinations': (group.DESTINATION_LAYOUT,18,31119,250,18,8),
@@ -344,7 +369,10 @@ def main(destinations=False, values=False, clobbers=False, offsets=False, eax=Fa
         'clobbers': (group.CLOBBER_LAYOUT,6,31425,87,6,1),
         'offsets': (group.OFFSET_LAYOUT,29,31450,433,29,0),
         'eax': (group.EAX_LAYOUT,1606,31999,5870,310,0),
+        'tail': (group.TILE_TAIL_LAYOUT,388,32087,1387,71,0),
     }[mode]
+    private_stack_bytes = 28 if tail else 24
+    if tail: assert layout['private_stack_bytes'] == 28
     destinations = mode != 'indexed'
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--exe',type=Path,required=True); parser.add_argument('--build',type=Path,required=True); parser.add_argument('--output',type=Path,required=True)
@@ -394,8 +422,7 @@ def main(destinations=False, values=False, clobbers=False, offsets=False, eax=Fa
         correct,wrong = (bytes.fromhex(value) for value in mutations[kind])
         assert code == correct
         if kind in ('actor_destinations.offset','actor_slot.index','actor_coordinates.index'):
-            changed = json.loads(json.dumps(layout))
-            setup = next(o for o in changed['operations'] if o['original_start'] == address)
+            changed, setup = _operation_mutation(layout, address)
             setup['live_in_bitmasks']['eax'] = 0xffffffff
             try: validate_operations(changed)
             except AssertionError as error: assert any(message in str(error) for message in ('destination offset input width','coordinate input masks'))
@@ -411,8 +438,7 @@ def main(destinations=False, values=False, clobbers=False, offsets=False, eax=Fa
         kind = operation['operation']
         if kind not in ('actor_enabled','actor_board'): continue
         address = operation['original_start']
-        changed = json.loads(json.dumps(layout))
-        store = next(o for o in changed['operations'] if o['original_start'] == address)
+        changed, store = _operation_mutation(layout, address)
         register = 'ebx' if kind == 'actor_enabled' else 'ecx'
         store['live_in_bitmasks'][register] = 0xffffffff
         try: validate_operations(changed)
@@ -429,8 +455,7 @@ def main(destinations=False, values=False, clobbers=False, offsets=False, eax=Fa
         kind = operation['operation']
         if not (kind.startswith('actor_coordinates.') or kind == 'saved_actor_positions.x'): continue
         address = operation['original_start']
-        changed = json.loads(json.dumps(layout))
-        target = next(o for o in changed['operations'] if o['original_start'] == address)
+        changed, target = _operation_mutation(layout, address)
         target['live_in_bitmasks']['edi'] = 0xffffffff
         target['live_in_values']['edi'] = 0
         try: validate_operations(changed)
@@ -452,8 +477,7 @@ def main(destinations=False, values=False, clobbers=False, offsets=False, eax=Fa
         kind = operation['operation']
         if not kind.startswith('actor_tiles.'): continue
         address = operation['original_start'];code = body[address-begin:operation['original_end']-begin]
-        changed = json.loads(json.dumps(layout))
-        target = next(o for o in changed['operations'] if o['original_start'] == address)
+        changed, target = _operation_mutation(layout, address)
         target['live_in_bitmasks']['edi'] = 0xffffffff
         target['live_in_values']['edi'] = 0
         if changed['operations'] == operations:
@@ -495,6 +519,7 @@ def main(destinations=False, values=False, clobbers=False, offsets=False, eax=Fa
                 assert result[:2] != model(memory,operation), name
                 tile_controls.append(name)
         tile_controls.append(kind+'_input_and_code')
+    tile_slots = {o['slot'] for o in operations if o['operation'].startswith('actor_tiles.')}
     whole = []; register_differences = flag_differences = 0
     for number in (0,1,0x7fff,0xdeadbeef,0xffffffff):
         memory,registers = base.seed(original,number)
@@ -506,14 +531,15 @@ def main(destinations=False, values=False, clobbers=False, offsets=False, eax=Fa
         placed = base.execute(memory,registers,0xad7,body,begin,function=True,full=True,watch=watch)
         assert placed == expected and len(visited) == len(operations)
         watch,visited = watcher(operations,private=True)
-        native = base.execute(memory,registers,0xad7,natural,0x50000,function=True,full=True,watch=watch)
+        native = base.execute(memory,registers,0xad7,natural,0x50000,function=True,full=True,watch=watch,stack_bytes=private_stack_bytes)
+        if tail: assert native[4] == 28
         assert len(visited) == len(operations) and native[0] == expected[0]
         assert Counter(native[1]) == Counter(expected[1]) and len(native[1]) == 3079
         assert native[1][:501] == expected[1][:501]
         assert native[2][1:] == registers[1:]
         register_differences += native[2] != expected[2]; flag_differences += native[3] != expected[3]
         if tile_controls:
-            tile_trace(expected[1]);tile_trace(placed[1]);tile_trace(native[1])
+            tile_trace(expected[1],tile_slots);tile_trace(placed[1],tile_slots);tile_trace(native[1],tile_slots)
         whole.append(dict(seed=number,ordered_placed_writes=len(placed[1]),private_writes=len(native[1])))
     if tile_controls:
         from capstone import Cs,CS_ARCH_X86,CS_MODE_32,CS_OP_MEM,CS_OP_REG,CS_OP_IMM
@@ -529,7 +555,9 @@ def main(destinations=False, values=False, clobbers=False, offsets=False, eax=Fa
             (159,(6,8),'volatile_tile_159_mixed_profile_order'),
             (164,(4,6),'volatile_tile_164_mixed_profile_order'),
             (178,(10,12),'volatile_tile_178_mode_six_write_order'),
+            (183,(10,12),'volatile_tile_183_zero_mode_order'),
         ):
+            if slot not in tile_slots: continue
             start = next(i.address for i in decoded if i.mnemonic == 'mov'
                          and i.operands[0].type == CS_OP_REG and i.reg_name(i.operands[0].reg) == 'eax'
                          and i.operands[1].type == CS_OP_IMM and i.operands[1].imm == slot)
@@ -545,13 +573,22 @@ def main(destinations=False, values=False, clobbers=False, offsets=False, eax=Fa
             wrong = bytearray(natural);a,b = sites
             wrong[a:a+4],wrong[b:b+4] = wrong[b:b+4],wrong[a:a+4]
             memory,registers = base.seed(original,7)
-            correct = base.execute(memory,registers,0xad7,natural,0x50000,function=True,full=True)
-            changed = base.execute(memory,registers,0xad7,bytes(wrong),0x50000,function=True,full=True)
+            correct = base.execute(memory,registers,0xad7,natural,0x50000,function=True,full=True,stack_bytes=private_stack_bytes)
+            changed = base.execute(memory,registers,0xad7,bytes(wrong),0x50000,function=True,full=True,stack_bytes=private_stack_bytes)
             assert changed[0] == correct[0] and Counter(changed[1]) == Counter(correct[1])
-            try: tile_trace(changed[1])
+            try: tile_trace(changed[1],tile_slots)
             except AssertionError as error: assert 'volatile tile write order' in str(error)
             else: raise AssertionError('Reordered volatile tile writes were accepted')
             tile_controls.append(control)
+    if tail:
+        report = dict(status='PASS',placed_c_bytes=placed_bytes,DATA_sites=DATA_sites,
+                      operations=len(operations),operation_cases=cases,whole_cases=whole,
+                      private_stack_bytes=28,context_controls=context_controls(blob,layout),
+                      tile_controls=tile_controls)
+        args.output.write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+        print(f'PASS: {placed_bytes} exact C bytes; {DATA_sites} DATA sites; '
+              f'{cases} operation cases, {len(whole)} whole traces; 28-byte private frame')
+        return
     # Wrong byte/word values and wrong 12-byte coordinate stride must affect the model.
     code_controls = []
     for field,width in ([] if destinations else [('actor_sequence_initial',1),('actor_health',2)]):
