@@ -1492,6 +1492,8 @@ void board_actor_configuration_context(void)
         tile_index = actor_index_in_ebx((long)configured_slot);
         tile_word_offset = actor_tile_words_in_edx(tile_index * 9L);
         tile_row_at_word_offset(tile_word_offset).mode_two = (short)actor_tile_value_in_ecx(base_tile);
+        configured_slot = actor_slot_in_ax(configured_slot);
+        tile_index = actor_index_in_ebx((long)configured_slot);
         tile_word_offset = actor_tile_words_in_edx(tile_index * 9L);
         tile_row_at_word_offset(tile_word_offset).mode_three = (short)actor_tile_value_in_ecx(base_tile);
         configured_slot = actor_slot_in_ax(configured_slot);

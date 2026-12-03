@@ -156,10 +156,10 @@ before repeating a matrix.
   drop ESI save. Keep tick/state/save set together, with AX limit transfers and
   signed action promotion. `work/weapon-tail-nov27/placement-evidence.json`.
 - **`initialize_board_actors`:** whole typed models change store order/raw EAX;
-  contexts remain complementary. Tile row 107 still uses EBX*2 instead of EDX*2
-  for mode two/three; row 109 misses the immediate alternate-tile store. Try a fresh
-  signed-slot binding before 107 mode three to prevent reuse of the scaled index.
-  `work/actor-tile-final-use-next/01-bound-word-stores/qualification.json`.
+  contexts remain complementary. Tile row 109 mode one still uses a register
+  store instead of the original immediate despite a literal in C. Watcom loads
+  2406 into EDI; investigate keeping the base-tile value live there across this store.
+  `work/actor-tile-final-use-next/02-renew-mode-three-slot/qualification.json`.
 - **Actor 106 coordinates:** y still materializes its literal in EAX rather than
   storing the immediate; keeping AX live only adds slot save/restore. Inspect the
   saved renewed-index candidate before another probe.

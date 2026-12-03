@@ -2027,17 +2027,7 @@ section .retained_8 align=1 vstart=0x21074 follows=.retained_7_tail
 section .retained_8_1 align=1 vstart=0x21112 follows=.retained_8
     movsx ebx, ax
 
-section .retained_8_2 align=1 vstart=0x21139 follows=.retained_8_1
-    add edx, ebx
-
-section .retained_8_3 align=1 vstart=0x2113e follows=.retained_8_2
-    mov [nosplit edx*2 + mode_two_tile], cx
-    mov edx, ebx
-    shl edx, byte 3
-    add edx, ebx
-    mov [nosplit edx*2 + mode_three_tile], cx
-
-section .retained_8_4 align=1 vstart=0x2115f follows=.retained_8_3
+section .retained_8_4 align=1 vstart=0x2115f follows=.retained_8_1
     movsx ebx, ax
 
 section .retained_8_5 align=1 vstart=0x2116a follows=.retained_8_4
