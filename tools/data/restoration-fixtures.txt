@@ -1,5 +1,6 @@
 # Script stem, argument templates, then | dependent object basenames.
 # Full validation runs every entry. Targeted validation uses the dependency list.
+check_loadtile {exe} {build}/loadtile.obj | loadtile
 check_start_hook {exe} --output {build}/start-hook.json | startgrp
 check_palette_fade_tables {exe} {build}/fadetab.obj | fadetab
 check_palette_fade_dispatch {exe} {build}/fadeloop.obj | fadeloop

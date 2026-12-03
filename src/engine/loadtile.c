@@ -2,7 +2,7 @@
 
 extern short tilesizx[], tilesizy[];
 extern unsigned char art_tile_file[], walock[], debug_tile_loads;
-extern unsigned char waloff[], art_tile_offsets[];
+extern long waloff[4096], art_tile_offsets[4096];
 extern long loaded_art_number, art_file_position, shutdown_art_handle;
 extern char art_filename[], tile_load_message[];
 
@@ -67,15 +67,8 @@ extern void print_tile_request(void);
 #pragma aux print_tile_request = "movsx eax,cx" "push eax" "push offset tile_load_message" "call printf" \
     "add esp,8" modify exact [eax];
 
-extern void select_tile_cache_slot(void);
-#pragma aux select_tile_cache_slot = "movsx edx,cx" "mov ebx,edx" "shl ebx,2" modify exact [edx ebx];
 extern long tile_cache_byte_offset(void);
 #pragma aux tile_cache_byte_offset = value [ebx] modify exact [];
-extern void lock_current_art_tile(void);
-#pragma aux lock_current_art_tile = "mov byte ptr [edx+walock],199" modify exact [];
-extern void prepare_tile_allocation(void);
-#pragma aux prepare_tile_allocation = "mov eax,offset waloff" "add edx,offset walock" "add eax,ebx" \
-    "mov ebx,edx" "mov edx,esi" modify exact [eax ebx edx];
 extern void *tile_address_slot(void);
 #pragma aux tile_address_slot = value [eax] modify exact [];
 extern void *tile_lock_slot(void);
@@ -83,33 +76,54 @@ extern void *tile_lock_slot(void);
 extern long tile_allocation_bytes(void);
 #pragma aux tile_allocation_bytes = value [edx] modify exact [];
 
-extern long load_tile_offsets(void);
-#pragma aux load_tile_offsets = "movsx edx,cx" "shl edx,2" "mov eax,art_file_position" \
-    "mov ebx,dword ptr [edx+art_tile_offsets]" value [eax] modify exact [eax edx ebx];
 extern long tile_file_offset(void);
 #pragma aux tile_file_offset = value [ebx] modify exact [];
-extern void prepare_art_seek(void);
-#pragma aux prepare_art_seek = "mov edx,ebx" "mov ebx,1" "sub edx,eax" "mov eax,shutdown_art_handle" \
-    modify exact [eax ebx edx];
 extern long current_art_handle(void);
 #pragma aux current_art_handle = value [eax] modify exact [];
 extern long art_seek_distance(void);
 #pragma aux art_seek_distance = value [edx] modify exact [];
 extern long art_seek_origin(void);
 #pragma aux art_seek_origin = value [ebx] modify exact [];
-extern void setup_tile_read(void);
-#pragma aux setup_tile_read = "mov eax,shutdown_art_handle" "movsx ecx,cx" "mov ebx,esi" \
-    "mov edx,dword ptr [ecx*4+waloff]" modify exact [eax ebx ecx edx];
 extern void *tile_read_destination(void);
 #pragma aux tile_read_destination = value [edx] modify exact [];
 extern long tile_read_bytes(void);
 #pragma aux tile_read_bytes = value [ebx] modify exact [];
-extern long tile_read_start(void);
-#pragma aux tile_read_start = "mov eax,dword ptr [ecx*4+art_tile_offsets]" value [eax] modify exact [eax];
 extern long tile_size_bytes(void);
 #pragma aux tile_size_bytes = value [esi] modify exact [];
 extern long art_position_in_eax(long position);
 #pragma aux art_position_in_eax = "" parm [eax] value [eax] modify exact [];
+extern void select_tile_cache_slot(void);
+#pragma aux select_tile_cache_slot = "movsx edx,cx" "mov ebx,edx" "shl ebx,2" modify exact [edx ebx];
+
+extern void lock_current_art_tile(void);
+#pragma aux lock_current_art_tile = "mov byte ptr [edx+walock],199" modify exact [];
+
+extern void prepare_tile_allocation(void);
+#pragma aux prepare_tile_allocation = "mov eax,offset waloff" "add edx,offset walock" "add eax,ebx" \
+    "mov ebx,edx" "mov edx,esi" modify exact [eax ebx edx];
+
+/* These identities bind real values to the original Watcom argument registers. */
+extern long in_eax(long);
+#pragma aux in_eax = parm [eax] value [eax] modify exact [];
+extern long in_ebx(long);
+#pragma aux in_ebx = parm [ebx] value [ebx] modify exact [];
+extern long in_ecx(long);
+#pragma aux in_ecx = parm [ecx] value [ecx] modify exact [];
+extern long in_edx(long);
+#pragma aux in_edx = parm [edx] value [edx] modify exact [];
+extern long eax_value(void);
+#pragma aux eax_value = value [eax] modify exact [];
+extern long ebx_value(void);
+#pragma aux ebx_value = value [ebx] modify exact [];
+extern long ecx_value(void);
+#pragma aux ecx_value = value [ecx] modify exact [];
+extern long edx_value(void);
+#pragma aux edx_value = value [edx] modify exact [];
+extern long esi_value(void);
+#pragma aux esi_value = value [esi] modify exact [];
+extern short cx_value(void);
+#pragma aux cx_value = value [cx] modify exact [];
+
 #pragma aux loadtile modify exact [eax ebx ecx edx esi edi];
 
 void loadtile(short tile)
@@ -136,20 +150,32 @@ void loadtile(short tile)
         print_tile_request();
 
     select_tile_cache_slot();
-    if (!*(long *)(waloff + tile_cache_byte_offset())) {
+    if (!*(long *)((unsigned char *)&waloff + tile_cache_byte_offset())) {
         lock_current_art_tile();
         prepare_tile_allocation();
         allocache(tile_address_slot(), tile_allocation_bytes(), tile_lock_slot());
     }
-    /* The open ART handle keeps a cached position for consecutive reads. */
-    if (load_tile_offsets() != tile_file_offset()) {
-        prepare_art_seek();
+    /* The entry guard bounds CX to 0..4095. EDX is the four-byte table
+     * offset; file-position subtraction/addition wrap in 32 bits. */
+    in_edx(cx_value());
+    in_edx(edx_value() * 4);
+    in_eax(art_file_position);
+    in_ebx(*(const long *)((const unsigned char *)&art_tile_offsets + edx_value()));
+    if (eax_value() != tile_file_offset()) {
+        in_edx(ebx_value());
+        in_ebx(1);
+        in_edx((long)((unsigned long)edx_value() - (unsigned long)eax_value()));
+        in_eax(shutdown_art_handle);
         seek_tile_art(current_art_handle(), art_seek_distance(), art_seek_origin());
         faketimerhandler();
     }
-    setup_tile_read();
+    in_eax(shutdown_art_handle);
+    in_ecx(cx_value());
+    in_ebx(esi_value());
+    in_edx(waloff[ecx_value()]);
     read_tile_art(current_art_handle(), tile_read_destination(), tile_read_bytes());
     faketimerhandler();
-    art_file_position = art_position_in_eax(tile_read_start() + tile_size_bytes());
+    in_eax(art_tile_offsets[ecx_value()]);
+    art_file_position = art_position_in_eax((long)((unsigned long)eax_value() + (unsigned long)tile_size_bytes()));
     finish_tile_load();
 }
