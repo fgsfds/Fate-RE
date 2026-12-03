@@ -39,8 +39,7 @@ extern void write_ega_shade(void);
 #pragma aux write_ega_shade = "mov dl,[esp]" "inc ebx" "mov [eax],dl" \
     "add eax,100h" modify exact [eax ebx edx];
 
-extern void set_dac_index_zero(void);
-#pragma aux set_dac_index_zero = "mov edx,3c8h" "xor eax,eax" "out dx,al" modify exact [eax edx];
+
 extern void begin_dac_rows(void);
 #pragma aux begin_dac_rows = "xor ebx,ebx" modify exact [ebx];
 extern void begin_dac_colors(void);
@@ -57,16 +56,31 @@ extern void write_ega_red(void);
 #pragma aux write_ega_red = "mov eax,current_brightness" "mov edx,ecx" "shl eax,6" \
     "mov al,[eax+edx*4+brightness_table]" "mov edx,3c9h" "and eax,0ffh" "out dx,al" \
     modify exact [eax edx];
-extern void write_ega_green(void);
-#pragma aux write_ega_green = "xor eax,eax" "out dx,al" modify exact [eax];
+
 extern void write_ega_blue(void);
 #pragma aux write_ega_blue = "mov edx,current_brightness" "mov eax,ebx" "shl edx,6" \
     "mov al,[edx+eax*4+brightness_table]" "mov edx,3c9h" "and eax,0ffh" "out dx,al" \
     modify exact [eax edx];
-extern void write_rgb_channel(void);
-#pragma aux write_rgb_channel = "mov al,[ecx+edi]" "mov edx,current_brightness" \
-    "and eax,0ffh" "shl edx,6" "mov al,[edx+eax*1+brightness_table]" "mov edx,3c9h" \
-    "and eax,0ffh" "out dx,al" modify exact [eax edx];
+/* Register identities carry the live DAC input and row state. */
+extern unsigned char *dac_rgb_source(void);
+#pragma aux dac_rgb_source = value [edi] modify exact [];
+extern unsigned long dac_rgb_column(void);
+#pragma aux dac_rgb_column = value [ecx] modify exact [];
+extern unsigned long dac_value(void);
+#pragma aux dac_value = value [eax] modify exact [];
+extern unsigned long dac_port(void);
+#pragma aux dac_port = value [edx] modify exact [];
+extern void keep_dac_byte(unsigned char value);
+#pragma aux keep_dac_byte = "" parm [al] modify exact [];
+extern void keep_dac_value(unsigned long value);
+#pragma aux keep_dac_value = "" parm [eax] modify exact [];
+extern void keep_dac_port(unsigned long value);
+#pragma aux keep_dac_port = "" parm [edx] modify exact [];
+/* Keep the partial-register table load; C otherwise copies its EAX index to EBX. */
+extern unsigned char load_rgb_brightness(unsigned long index, unsigned long row);
+#pragma aux load_rgb_brightness = "mov al,[edx+eax*1+brightness_table]" parm [eax] [edx] value [al] modify exact [al];
+extern void emit_dac_byte(unsigned long value, unsigned long port);
+#pragma aux emit_dac_byte = "out dx,al" parm [eax] [edx] modify exact [];
 extern void finish_ega_brightness(void);
 #pragma aux finish_ega_brightness aborts modify exact [];
 extern void finish_rgb_brightness(void);
@@ -101,7 +115,9 @@ check_shade_level:;
 check_shade_color:;
     } while (shade_color() < 256);
 
-    set_dac_index_zero();
+    keep_dac_port(0x3c8UL);
+    keep_dac_value(0);
+    emit_dac_byte(dac_value(), dac_port());
     /* Red and blue span a 16-by-16 grid with green fixed at zero. */
     begin_dac_rows();
     goto check_dac_row;
@@ -110,7 +126,8 @@ check_shade_color:;
         goto check_dac_column;
         do {
             write_ega_red();
-            write_ega_green();
+            keep_dac_value(0);
+            emit_dac_byte(dac_value(), dac_port());
             write_ega_blue();
             next_dac_column();
 check_dac_column:;
@@ -121,11 +138,20 @@ check_dac_row:;
     finish_ega_brightness();
 
 rgb_dac:
-    set_dac_index_zero();
+    keep_dac_port(0x3c8UL);
+    keep_dac_value(0);
+    emit_dac_byte(dac_value(), dac_port());
     begin_dac_colors();
     goto check_rgb;
     do {
-        write_rgb_channel();
+        keep_dac_byte(dac_rgb_source()[dac_rgb_column()]);
+        keep_dac_port(*(const volatile long *)&current_brightness);
+        keep_dac_value(dac_value() & 255UL);
+        keep_dac_port(dac_port() << 6);
+        keep_dac_byte(load_rgb_brightness(dac_value(), dac_port()));
+        keep_dac_port(0x3c9UL);
+        keep_dac_value(dac_value() & 255UL);
+        emit_dac_byte(dac_value(), dac_port());
         next_dac_column();
 check_rgb:;
     } while (dac_column() < 768);

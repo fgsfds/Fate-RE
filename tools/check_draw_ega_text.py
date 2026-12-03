@@ -23,7 +23,7 @@ SYMBOL = 'draw_ega_text_'
 ENTRY, STACK, STOP = 0x55e2c, 0x3ff000, 0x3fff00
 TAIL = FUNCTION_ADDRESSES['finish_ega_text_']
 TEXT, VIDEO, VIDEO_SIZE = 0x3a0010, 0xa0000, 4096
-DATA = {name: DS + DATA_OFFSETS['_' + name] for name in ('pow2char', 'textfont', 'smalltextfont')}
+DATA = {name: DS + DATA_OFFSETS['_' + name] for name in ('pow2char', 'textfont', 'smalltextfont', 'engine_data')}
 SAVED = (UC_X86_REG_ESI, UC_X86_REG_EDI, UC_X86_REG_EBP)
 ARGS = (UC_X86_REG_EAX, UC_X86_REG_EDX, UC_X86_REG_EBX, UC_X86_REG_ECX)
 
@@ -48,6 +48,9 @@ CASES = (
     (256, b'\x81q', 3, 2, 15, -1, 0x00),
     (257, b'8Z', 9, 2, 197, 5, 0xff),
 )
+
+CASES += tuple((font, b'Q\xff', 8 + alignment, 2, 0xa5, background, 0x9d)
+               for font in (0, 1) for background in (-1, 7) for alignment in range(8))
 
 
 def model(small, text, x, y, foreground, background, mode):

@@ -1,6 +1,6 @@
 /* Build Engine & Tools copyright (c) 1993-1997 Ken Silverman. See BUILDLIC.TXT. */
 
-extern unsigned char pow2char[], textfont[], smalltextfont[];
+extern unsigned char textfont[], smalltextfont[];
 extern void begin_ega_frame(long x, long y, long foreground, long background);
 #pragma aux begin_ega_frame = "push esi" "push edi" "push ebp" "sub esp,24h" \
     "push edx" "push ebx" "mov esi,ecx" "mov edx,3ceh" "mov [esp+20h],eax" \
@@ -31,9 +31,21 @@ extern void start_ega_characters(void);
 #pragma aux start_ega_characters = "xor ebp, ebp" "mov [esp + 18h], ebp" modify exact [];
 extern unsigned char get_ega_character(void);
 #pragma aux get_ega_character = "mov eax, [esp + 3ch]" "add eax, [esp + 18h]" "mov dl, [eax]" value [dl] modify exact [eax edx];
+/* An aligned glyph reads the byte immediately after the eight-entry table. */
+extern const volatile unsigned char engine_data[];
+#define EGA_MASK_TABLE_OFFSET 0x14029UL
+
+extern unsigned long begin_ega_glyph(unsigned char character);
+#pragma aux begin_ega_glyph = "mov eax, [esp + 20h]" "mov [esp + 28h], dl" parm [dl] value [eax] modify exact [eax];
+/* Carry the byte width in EDX and pass the table result to the shared frame code in CH. */
+extern unsigned long ega_byte_width(unsigned long width);
+#pragma aux ega_byte_width = "" parm [edx] value [edx] modify exact [];
+extern unsigned long ega_mask_index(unsigned long remaining_bits);
+#pragma aux ega_mask_index = "" parm [edx] value [edx] modify exact [];
+extern void keep_ega_mask_base(unsigned char mask_base);
+#pragma aux keep_ega_mask_base = "" parm [ch] modify exact [];
 extern void position_ega_glyph(void);
-#pragma aux position_ega_glyph = "mov eax, [esp + 20h]" "mov [esp + 28h], dl" "mov edx, 8h" "and eax, 7h" \
-    "sub edx, eax" "mov ch, [edx + pow2char]" "mov edx, [esp + 4h]" "mov ebx, [esp + 18h]" \
+#pragma aux position_ega_glyph = "mov edx, [esp + 4h]" "mov ebx, [esp + 18h]" \
     "mov eax, edx" "inc ebx" "shl eax, 2h" "mov [esp + 18h], ebx" \
     "add eax, edx" "mov edx, [esp + 20h]" "shl eax, 4h" "sar edx, 3h" \
     "dec ch" "add eax, edx" "mov dh, [esp + 20h]" "lea ebx, [eax + 0a0000h]" modify exact [eax ebx ecx edx];
@@ -101,6 +113,9 @@ extern void advance_ega_character(void);
 void draw_ega_text(long x, long y, long foreground, long background,
                    const char *text, int small_font)
 {
+    unsigned char character;
+    unsigned long glyph_x, byte_width, mask_index;
+
     /* Switch the controller to write mode 2 until the text ends. */
     begin_ega_frame(x, y, foreground, background);
     write_ega_controller(5);
@@ -113,8 +128,13 @@ void draw_ega_text(long x, long y, long foreground, long background,
     start_ega_characters();
 
 next_character:
-    if (!get_ega_character())
+    character = get_ega_character();
+    if (!character)
         goto done;
+    glyph_x = begin_ega_glyph(character);
+    byte_width = ega_byte_width(8);
+    mask_index = ega_mask_index(byte_width - (glyph_x & 7UL));
+    keep_ega_mask_base(engine_data[EGA_MASK_TABLE_OFFSET + mask_index]);
     position_ega_glyph();
     if (ega_glyph_alignment() & 7)
         goto split;
