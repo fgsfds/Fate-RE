@@ -64,6 +64,10 @@ before repeating a matrix.
 - **Timer vector/DOS paragraphs/real-mode audio services:** C removes dead
   alignment after JMP; aborts does not eliminate the else jump. Allocation also
   needs INT31 carry consumed directly, whereas C materializes it via SBB.
+- **Save-name editor suffix:** named cursor/length and row-offset models spill
+  the title from EBP, growing the frame from 44 to 48 bytes; an EBX getter alone
+  does not fix it. Recover cursor/uppercase lifetimes before replacing the suffix.
+  `work/save-name-frame-next/05-lifetime/qualification.json`.
 - **Startup option prefix:** argument+1 hoists INC EAX before the keyword-table
   load at 0x375a5. Stage addition inside the actual call expression.
   `work/byte-stage-next/parser-pointer-rejected.*`.

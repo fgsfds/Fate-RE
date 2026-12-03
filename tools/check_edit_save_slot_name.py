@@ -37,7 +37,7 @@ SAVED = {
 }
 
 
-def exercise(body, keys):
+def exercise(body, keys, original_name=ORIGINAL_NAME):
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
     cpu.mem_map(0x10000, 0x3f0000)
     cpu.mem_write(ENTRY, body)
@@ -56,19 +56,22 @@ def exercise(body, keys):
                                     UC_X86_REG_ECX, UC_X86_REG_ESP))
         editing = machine.mem_read(DATA['_editing_save_slot_name'], 1)[0]
         if address == COPY:
+            if eax != TEXT:
+                assert (eax, edx) in ((STACK - 40, TEXT), (STACK - 60, STACK - 40))
             source = string(edx)
             write_string(eax, source)
             if eax == TEXT:
                 events.append(('restore', source))
         elif address == TRIM:
-            assert string(eax) == ORIGINAL_NAME
-            write_string(eax, ORIGINAL_NAME.upper())
+            assert eax == STACK - 60 and string(eax) == original_name
+            write_string(eax, original_name.upper())
         elif address == FILL:
-            assert edx == 0 and ebx == 17
+            assert eax == STACK - 60 and edx == 0 and ebx == 17
             machine.mem_write(eax, b'\0' * ebx)
         elif address == FORMAT:
             destination, fmt, source = unpack('<iii', machine.mem_read(esp + 4, 12))
             assert destination == TEXT and fmt == DATA['_save_slot_name_format']
+            assert source in (STACK - 60, STACK - 40)
             assert string(fmt) == b'%-16s'
             new = string(source).ljust(16)
             write_string(destination, new)
@@ -97,7 +100,7 @@ def exercise(body, keys):
     cpu.mem_write(DATA['_save_slot_menu_rows'] + 4 * SLOT, pack('<I', ROW))
     cpu.mem_write(ROW + 3, pack('<I', TEXT))
     cpu.mem_write(DATA['_editing_save_slot'], pack('<I', SLOT))
-    write_string(TEXT, ORIGINAL_NAME)
+    write_string(TEXT, original_name)
     write_string(DATA['_save_slot_name_format'], b'%-16s')
     for key, char in CHARACTERS.items():
         cpu.mem_write(DATA['_save_name_key_ascii'] + key, char)
@@ -106,17 +109,21 @@ def exercise(body, keys):
     cpu.reg_write(UC_X86_REG_EAX, 0x5555fffe)
     cpu.reg_write(UC_X86_REG_EDX, TITLE)
     cpu.reg_write(UC_X86_REG_ESP, STACK)
+    # 20 saved-register bytes + 44 locals/argument + 12 varargs + CALL.
+    cpu.mem_write(STACK - 256, b'\xa7' * 256)
     cpu.mem_write(STACK, pack('<I', STOP) + b'\xa5' * 16)
     cpu.emu_start(ENTRY, STOP, count=7000)
     assert cpu.reg_read(UC_X86_REG_EIP) == STOP and cpu.reg_read(UC_X86_REG_ESP) == STACK + 4
     assert cpu.mem_read(STACK + 4, 16) == b'\xa5' * 16
+    assert cpu.mem_read(STACK - 256, 176) == b'\xa7' * 176
+    assert string(STACK - 40) == original_name
     assert all(cpu.reg_read(register) == value for register, value in SAVED.items())
     assert cpu.mem_read(DATA['_editing_save_slot_name'], 1)[0] == 0
     assert next(pending, None) is None
     return cpu.reg_read(UC_X86_REG_EAX), string(TEXT), events
 
 
-def expected(keys):
+def expected(keys, original_name=ORIGINAL_NAME):
     text = b''
     shown = text.ljust(16)
     events = [('format', shown), ('reset',)]
@@ -125,11 +132,11 @@ def expected(keys):
         if key == 0:
             continue
         if key == 1:
-            events.append(('restore', ORIGINAL_NAME))
-            return 0, ORIGINAL_NAME, events
+            events.append(('restore', original_name))
+            return 0, original_name, events
         if key == 0x1c:
             if not text:
-                shown = ORIGINAL_NAME.ljust(16)
+                shown = original_name.ljust(16)
                 events.append(('format', shown))
             return 1, shown, events
         if key == 0xe:
@@ -159,7 +166,14 @@ def check(executable, obj):
         for body in (original, code):
             result = exercise(body, keys)
             assert result == expected(keys), (keys, result, expected(keys))
-    print(f'PASS: 370 exact bytes, 17 LE pointers, {len(cases)} save editor scenarios for original and C')
+    # Real save-name storage holds 16 characters and its terminator. Exercise
+    # both automatic copies with empty, full-width and space-padded originals.
+    names = (b'', b'abcdefghijklmnop', b'old name        ')
+    for saved_name in names:
+        for keys in ((1,), (0x1c,)):
+            for body in (original, code):
+                assert exercise(body, keys, saved_name) == expected(keys, saved_name)
+    print(f'PASS: 370 exact bytes, 17 LE pointers, {len(cases)+2*len(names)} save editor scenarios for original and C')
 
 
 if __name__ == '__main__':

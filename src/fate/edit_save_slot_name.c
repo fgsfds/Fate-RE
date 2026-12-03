@@ -1,41 +1,56 @@
 #include "menurec.h"
 
-extern char save_slot_name_format[], save_name_key_ascii[];
+#pragma pack(push, 1)
+typedef struct {
+    unsigned char enabled;
+    short kind;
+    char *name;
+    long current, maximum, reserved;
+    short marker;
+} SaveMenuRow;
+#pragma pack(pop)
+typedef char save_menu_row_size[(sizeof(SaveMenuRow) == 21) ? 1 : -1];
+
+extern char save_slot_name_format[];
+extern char save_name_key_ascii[];
 extern MenuRecord *save_slot_menu_rows[];
 extern long editing_save_slot;
 extern unsigned char editing_save_slot_name;
-extern char *strcpy(char *destination, const char *source);
-extern void *memset(void *destination, int value, unsigned length);
-extern int sprintf(char *destination, const char *format, ...);
-extern void trim_and_uppercase(char *text);
+extern char *strcpy(char *, const char *);
+#pragma aux strcpy modify exact [eax edx];
+extern void *memset(void *, int, unsigned);
+#pragma aux memset modify exact [eax edx ebx];
+extern int sprintf(char *, const char *, ...);
+#pragma aux sprintf parm caller [] modify exact [eax];
+extern void trim_and_uppercase(char *);
+#pragma aux trim_and_uppercase modify exact [eax];
+#define ROW_NAME(row) (((SaveMenuRow *)(row))->name)
+
+extern long initial_slot_in_eax(long);
+#pragma aux initial_slot_in_eax = "" parm [eax] value [eax] modify exact [];
+extern MenuRecord *initial_row_in_eax(MenuRecord *);
+#pragma aux initial_row_in_eax = "" parm [eax] value [eax] modify exact [];
 extern void presentation_reset(void);
-extern int presentation_input(void);
-extern void draw_menu_frame(unsigned selection, long count, short background, const char *title,
-                            MenuRecord **rows);
-extern int toupper(int character);
+#pragma aux presentation_reset modify exact [eax];
+extern long presentation_input(void);
+#pragma aux presentation_input modify exact [eax];
 
-/* The original ABI keeps two twenty-byte name buffers and the background on the stack. */
-extern void copy_original_slot_name(int background, const char *title);
-#pragma aux copy_original_slot_name = \
-    "push ebx" "push ecx" "push esi" "push edi" "push ebp" "sub esp,40" "push eax" "mov ebp,edx" \
-    "mov eax,[editing_save_slot]" "mov eax,[eax*4+save_slot_menu_rows]" "mov edx,[eax+3]" \
-    "lea eax,[esp+18h]" "call strcpy" parm [eax] [edx] modify exact [eax edx];
-extern void initialize_edited_name(void);
-#pragma aux initialize_edited_name = \
-    "lea edx,[esp+18h]" "lea eax,[esp+4]" "call strcpy" "lea eax,[esp+4]" "mov ebx,17" \
-    "call trim_and_uppercase" "xor edx,edx" "lea eax,[esp+4]" "call memset" modify exact [eax ebx edx];
-extern void start_editing_slot_name(void);
-#pragma aux start_editing_slot_name = \
-    "lea eax,[esp+4]" "push eax" "mov eax,[editing_save_slot]" "mov eax,[eax*4+save_slot_menu_rows]" \
-    "push offset save_slot_name_format" "mov edx,[eax+3]" "push edx" "call sprintf" \
-    "add esp,12" "lea edi,[esp+4]" "xor esi,esi" "call presentation_reset" modify exact [eax edx esi edi];
-
-extern unsigned editor_read_key(void);
+typedef struct MenuEntry MenuEntry;
+extern void draw_menu_frame(long, long, long, const void *, MenuEntry **);
+extern unsigned editor_read_key(unsigned char, int, long, const char *, MenuRecord **);
 #pragma aux editor_read_key = \
-    "mov ah,1" "push offset save_slot_menu_rows" "movsx ebx,word ptr [esp+4]" "mov edx,10" \
-    "mov ecx,ebp" "mov [editing_save_slot_name],ah" "mov eax,[editing_save_slot]" \
+    "mov [editing_save_slot_name],ah" "mov eax,[editing_save_slot]" \
     "call draw_menu_frame" "xor dl,dl" "mov [editing_save_slot_name],dl" \
-    "call presentation_input" "mov edx,eax" value [eax] modify exact [eax ebx ecx edx];
+    "call presentation_input" "mov edx,eax" \
+    parm routine [ah] [ebx] [edx] [ecx] value [eax] modify exact [eax ebx ecx edx];
+/* The existing editing operations share the buffer cursor and length registers. */
+extern void edit_buffer_in_edi(char *);
+#pragma aux edit_buffer_in_edi = "" parm [edi] modify exact [];
+extern void edit_length_in_esi(int);
+#pragma aux edit_length_in_esi = "" parm [esi] modify exact [];
+extern unsigned char editing_flag(unsigned char);
+#pragma aux editing_flag = "" parm [ah] value [ah] modify exact [];
+
 extern void prepare_edit_slot_offset(void);
 #pragma aux prepare_edit_slot_offset = "mov ebx,[editing_save_slot]" "shl ebx,2" modify exact [ebx];
 extern void restore_original_slot_name(void);
@@ -57,6 +72,7 @@ extern void reuse_original_if_empty(void);
 
 extern unsigned char current_name_character(void);
 #pragma aux current_name_character = "mov bl,[edx+save_name_key_ascii]" value [bl] modify exact [ebx];
+extern int toupper(int);
 extern void append_uppercase_character(unsigned char);
 #pragma aux append_uppercase_character = \
     "xor eax,eax" "mov al,bl" "call toupper" "mov edx,eax" "mov eax,esi" "inc esi" \
@@ -69,28 +85,36 @@ extern void refresh_edited_slot_name(void);
     "lea eax,[esp+4]" "push eax" "mov eax,[editing_save_slot]" "mov eax,[eax*4+save_slot_menu_rows]" \
     "push offset save_slot_name_format" "mov ecx,[eax+3]" "push ecx" \
     "call sprintf" "add esp,12" modify exact [eax ecx];
-extern void finish_slot_name_frame(void);
-#pragma aux finish_slot_name_frame = "add esp,44" "pop ebp" "pop edi" \
-    "pop esi" "pop ecx" "pop ebx" modify exact [];
 extern int return_slot_name_result(int);
 #pragma aux return_slot_name_result = parm [eax] value [eax] modify exact [];
 
 extern int edit_save_slot_name(int, const char *);
-#pragma aux edit_save_slot_name parm [eax] [edx] modify exact [eax ebx ecx edx esi edi];
+#pragma aux edit_save_slot_name parm [eax] [edx] modify exact [eax edx];
 
-int edit_save_slot_name(int background, const char *title)
+int edit_save_slot_name(volatile int background, const char *title)
 {
+    /* Watcom owns 44 bytes: background at ESP, edited at +4, original at +24.
+     * Retained suffix helpers borrow those homes. Like the original strcpy,
+     * this requires a NUL within the saved name's 17-byte field. */
+    char edited[20], original[20];
     char *buffer;
     int length;
     unsigned key;
-    unsigned char character;
+    unsigned char character, enabling;
     int accepted;
 
-    copy_original_slot_name(background, title);
-    initialize_edited_name();
-    start_editing_slot_name();
+    strcpy(original,
+           ROW_NAME(initial_row_in_eax(save_slot_menu_rows[initial_slot_in_eax(editing_save_slot)])));
+    strcpy(edited, original);
+    trim_and_uppercase(edited);
+    memset(edited, 0, 17);
+    sprintf(ROW_NAME(save_slot_menu_rows[editing_save_slot]), save_slot_name_format, edited);
+    edit_buffer_in_edi(edited);
+    edit_length_in_esi(0);
+    presentation_reset();
 draw:
-    key = editor_read_key();
+    enabling = editing_flag(1);
+    key = editor_read_key(enabling, (short)background, 10, title, save_slot_menu_rows);
     if (!key)
         goto draw;
     prepare_edit_slot_offset();
@@ -134,6 +158,5 @@ refresh:
     refresh_edited_slot_name();
     goto draw;
 done:
-    finish_slot_name_frame();
     return accepted;
 }
