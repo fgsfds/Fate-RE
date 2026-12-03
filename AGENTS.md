@@ -29,42 +29,36 @@
 
 ## Documentation rules
 
-- Add a fact only if it changes a future restoration decision, prevents a known
-  failed probe, or is needed to reproduce/verify the current build. Otherwise omit it.
-  Identify the concrete future question it answers; if source, tests or an existing
-  command already answer it, link there instead of adding explanatory prose.
-- Do not copy chat updates, plans, agent handoffs, session chronology, temporary
-  environment issues or successful probe sequences into tracked docs. Keep them in
-  ignored scratch when needed. Record hypotheses only as a brief next probe tied
-  to an evidenced unresolved blocker; omit speculative tips and generic advice.
+- Default to no tracked docs change for a code batch. Add a fact only when it
+  changes a future restoration decision, prevents a known failed probe, or is
+  needed to reproduce/verify the build. A progress report belongs in chat unless
+  updating the existing snapshot is required; it does not justify a new document.
 - Give each fact one home: current metrics/evidence in
   [progress](docs/C-RESTORATION-PROGRESS.md), unresolved failures in
-  [attempts](docs/C-RESTORATION-ATTEMPTS.md), reusable methods in the relevant guide.
-  Link to that home from skills and other docs instead of copying the text.
-- Replace the progress snapshot; never append batch histories. Put completed-work
-  summaries and validation results in commits, detailed logs/replays in ignored
-  `work/`, and implementation/ABI contracts beside the source or verifier.
-- Keep each failed-attempt note to roughly 2–4 sentences: target, nondefault flags
-  or variant, first meaningful mismatch, next useful hypothesis and one evidence
-  path when needed. Merge related failures; do not enumerate equivalent spellings.
-- Update an attempt only when evidence changes the next probe. Check current
-  source/attribution before calling a gap unresolved; delete resolved notes.
-  Preserve exact constraints that still matter, not their successful-fix history.
-- Omit rolling test/fixture counts, per-batch byte totals, long instruction dumps,
-  exhaustive case lists, repeated acceptance caveats and workflow benchmark
-  narratives. Refer to executable tests, inventories and reports for those details.
-- Prefer editing an existing section over adding a document or appendix. Do not
-  update docs on every commit when the decisions, instructions and metrics are unchanged.
-- Default to no tracked documentation change for a code batch. Add only the
-  smallest durable rule or blocker delta; a request to report progress does not
-  authorize storing the report in docs. Generated inventories retain their
-  required schema; do not add narrative fields to them.
-- Keep commit messages to the change, its reason and material validation or
-  remaining limitations. Omit resolved failures, intermediate probes, repeated
-  project rules and previously reported accomplishments.
-- Apply these rules to agent outputs too: request evidence paths and actionable
-  findings, and distill handoffs before integrating them. Do not paste agent
-  reports into tracked docs or create a new summary of an existing summary.
-- Before committing, review the docs diff for duplication, stale claims and
-  unnecessary growth; check affected links. Keep essential ABI/domain constraints,
-  reproducible commands, pinned provenance and licenses even when shortening.
+  [attempts](docs/C-RESTORATION-ATTEMPTS.md), reusable methods in the relevant guide,
+  and implementation/ABI contracts beside source or verifiers. Link to existing
+  source, tests, commands or docs instead of restating them, including in skills.
+- Replace snapshots instead of appending batch histories. Keep chat updates,
+  plans, handoffs, session chronology, temporary environment issues, successful
+  probe sequences and full logs in ignored `work/`. Omit generic advice,
+  speculative tips, long instruction dumps, exhaustive case lists, rolling test
+  counts, per-batch byte totals and workflow benchmark narratives.
+- Keep each unresolved attempt to roughly 2–4 sentences: target, nondefault flags
+  or variant, first meaningful mismatch, next evidenced probe and one evidence
+  path if needed. Merge equivalent failures; update only when evidence changes
+  the next probe. Check current source/attribution before calling a gap unresolved.
+- When a blocker is resolved, remove its temporary note in the same change.
+  Preserve only constraints that still affect future work, in their proper home;
+  omit successful-fix stories and previously failed variants that are now solved.
+- Edit existing sections before creating documents or appendices. Do not add
+  per-batch reports, duplicate checklists or summaries of summaries. Preserve
+  essential ABI/domain constraints, reproducible commands, pinned provenance and
+  licenses. Keep generated inventory schemas unchanged; add no narrative fields.
+- Apply the same filter to agent output: request actionable findings and evidence
+  paths, then distill them. Never paste handoffs into tracked docs. Commit messages
+  cover the change, reason, material validation and remaining limitations, without
+  intermediate probes, resolved failures, repeated rules or prior accomplishments.
+- Before committing, review every added docs paragraph: what future decision or
+  reproducibility need does it serve, and is that information already available?
+  Delete additions without a concrete answer, stale claims and duplicate text;
+  check affected links. Unchanged decisions, instructions and metrics need no update.

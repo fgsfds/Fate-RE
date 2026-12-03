@@ -1,0 +1,3669 @@
+{
+  "context": {
+    "public": "board_actor_word_sequence_",
+    "object": "actwseq",
+    "size": 990,
+    "sha256": "b0e08913e0cbbef6742521a1e715c7c24a73bb8260d4b5844c67d3772e852c94",
+    "publics": [
+      [
+        1,
+        0,
+        "board_actor_word_sequence_"
+      ]
+    ],
+    "segments": [
+      [
+        1,
+        "CODE",
+        990
+      ],
+      [
+        2,
+        "DATA",
+        0
+      ],
+      [
+        3,
+        "DATA",
+        0
+      ],
+      [
+        4,
+        "DATA",
+        0
+      ],
+      [
+        5,
+        "BSS",
+        0
+      ]
+    ],
+    "structure": [
+      [
+        150,
+        "0004434f444504444154410342535304464c4154064447524f5550055f54455854"
+      ],
+      [
+        153,
+        "29de030000070201"
+      ],
+      [
+        150,
+        "05434f4e5354"
+      ],
+      [
+        153,
+        "a900000000080301"
+      ],
+      [
+        150,
+        "06434f4e535432"
+      ],
+      [
+        153,
+        "a900000000090301"
+      ],
+      [
+        150,
+        "055f44415441"
+      ],
+      [
+        153,
+        "a9000000000a0301"
+      ],
+      [
+        150,
+        "045f425353"
+      ],
+      [
+        153,
+        "a9000000000b0401"
+      ],
+      [
+        154,
+        "06ff02ff03ff04ff05"
+      ],
+      [
+        154,
+        "05"
+      ],
+      [
+        140,
+        "0d5f6163746f725f6865616c746800125f73617665645f6163746f725f6c6f74616700"
+      ],
+      [
+        145,
+        "02011a626f6172645f6163746f725f776f72645f73657175656e63655f0000000000"
+      ]
+    ],
+    "records": {
+      "flat_groups": [
+        2
+      ],
+      "fixups": [
+        [
+          1,
+          21,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_health"
+        ],
+        [
+          1,
+          37,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_saved_actor_lotag"
+        ],
+        [
+          1,
+          53,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_health"
+        ],
+        [
+          1,
+          69,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_saved_actor_lotag"
+        ],
+        [
+          1,
+          87,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_health"
+        ],
+        [
+          1,
+          100,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_saved_actor_lotag"
+        ],
+        [
+          1,
+          116,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_health"
+        ],
+        [
+          1,
+          132,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_saved_actor_lotag"
+        ],
+        [
+          1,
+          148,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_health"
+        ],
+        [
+          1,
+          164,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_saved_actor_lotag"
+        ],
+        [
+          1,
+          180,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_health"
+        ],
+        [
+          1,
+          193,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_saved_actor_lotag"
+        ],
+        [
+          1,
+          216,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_health"
+        ],
+        [
+          1,
+          232,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_saved_actor_lotag"
+        ],
+        [
+          1,
+          253,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_health"
+        ],
+        [
+          1,
+          269,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_saved_actor_lotag"
+        ],
+        [
+          1,
+          285,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_health"
+        ],
+        [
+          1,
+          301,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_saved_actor_lotag"
+        ],
+        [
+          1,
+          317,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_health"
+        ],
+        [
+          1,
+          333,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_saved_actor_lotag"
+        ],
+        [
+          1,
+          349,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_health"
+        ],
+        [
+          1,
+          365,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_saved_actor_lotag"
+        ],
+        [
+          1,
+          381,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_health"
+        ],
+        [
+          1,
+          394,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_saved_actor_lotag"
+        ],
+        [
+          1,
+          412,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_health"
+        ],
+        [
+          1,
+          425,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_saved_actor_lotag"
+        ],
+        [
+          1,
+          443,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_health"
+        ],
+        [
+          1,
+          454,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_saved_actor_lotag"
+        ],
+        [
+          1,
+          474,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_health"
+        ],
+        [
+          1,
+          492,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_saved_actor_lotag"
+        ],
+        [
+          1,
+          508,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_health"
+        ],
+        [
+          1,
+          519,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_saved_actor_lotag"
+        ],
+        [
+          1,
+          537,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_saved_actor_lotag"
+        ],
+        [
+          1,
+          553,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_health"
+        ],
+        [
+          1,
+          564,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_saved_actor_lotag"
+        ],
+        [
+          1,
+          580,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_health"
+        ],
+        [
+          1,
+          596,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_saved_actor_lotag"
+        ],
+        [
+          1,
+          612,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_health"
+        ],
+        [
+          1,
+          623,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_saved_actor_lotag"
+        ],
+        [
+          1,
+          639,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_health"
+        ],
+        [
+          1,
+          655,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_saved_actor_lotag"
+        ],
+        [
+          1,
+          676,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_saved_actor_lotag"
+        ],
+        [
+          1,
+          692,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_health"
+        ],
+        [
+          1,
+          708,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_saved_actor_lotag"
+        ],
+        [
+          1,
+          724,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_health"
+        ],
+        [
+          1,
+          740,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_saved_actor_lotag"
+        ],
+        [
+          1,
+          756,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_health"
+        ],
+        [
+          1,
+          772,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_saved_actor_lotag"
+        ],
+        [
+          1,
+          793,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_saved_actor_lotag"
+        ],
+        [
+          1,
+          811,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_saved_actor_lotag"
+        ],
+        [
+          1,
+          827,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_health"
+        ],
+        [
+          1,
+          838,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_saved_actor_lotag"
+        ],
+        [
+          1,
+          854,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_health"
+        ],
+        [
+          1,
+          865,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_saved_actor_lotag"
+        ],
+        [
+          1,
+          881,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_health"
+        ],
+        [
+          1,
+          897,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_saved_actor_lotag"
+        ],
+        [
+          1,
+          915,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_health"
+        ],
+        [
+          1,
+          931,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_health"
+        ],
+        [
+          1,
+          947,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_saved_actor_lotag"
+        ],
+        [
+          1,
+          965,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_health"
+        ],
+        [
+          1,
+          981,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_saved_actor_lotag"
+        ]
+      ]
+    },
+    "addends": {
+      "21": 0,
+      "37": 0,
+      "53": 0,
+      "69": 0,
+      "87": 0,
+      "100": 0,
+      "116": 0,
+      "132": 0,
+      "148": 0,
+      "164": 0,
+      "180": 0,
+      "193": 0,
+      "216": 0,
+      "232": 0,
+      "253": 0,
+      "269": 0,
+      "285": 0,
+      "301": 0,
+      "317": 0,
+      "333": 0,
+      "349": 0,
+      "365": 0,
+      "381": 0,
+      "394": 0,
+      "412": 0,
+      "425": 0,
+      "443": 0,
+      "454": 0,
+      "474": 0,
+      "492": 0,
+      "508": 0,
+      "519": 0,
+      "537": 0,
+      "553": 0,
+      "564": 0,
+      "580": 0,
+      "596": 0,
+      "612": 0,
+      "623": 0,
+      "639": 0,
+      "655": 0,
+      "676": 0,
+      "692": 0,
+      "708": 0,
+      "724": 0,
+      "740": 0,
+      "756": 0,
+      "772": 0,
+      "793": 0,
+      "811": 0,
+      "827": 0,
+      "838": 0,
+      "854": 0,
+      "865": 0,
+      "881": 0,
+      "897": 0,
+      "915": 0,
+      "931": 0,
+      "947": 0,
+      "965": 0,
+      "981": 0
+    },
+    "fixups": {
+      "21": [
+        "_actor_health",
+        false,
+        0
+      ],
+      "37": [
+        "_saved_actor_lotag",
+        false,
+        0
+      ],
+      "53": [
+        "_actor_health",
+        false,
+        0
+      ],
+      "69": [
+        "_saved_actor_lotag",
+        false,
+        0
+      ],
+      "87": [
+        "_actor_health",
+        false,
+        0
+      ],
+      "100": [
+        "_saved_actor_lotag",
+        false,
+        0
+      ],
+      "116": [
+        "_actor_health",
+        false,
+        0
+      ],
+      "132": [
+        "_saved_actor_lotag",
+        false,
+        0
+      ],
+      "148": [
+        "_actor_health",
+        false,
+        0
+      ],
+      "164": [
+        "_saved_actor_lotag",
+        false,
+        0
+      ],
+      "180": [
+        "_actor_health",
+        false,
+        0
+      ],
+      "193": [
+        "_saved_actor_lotag",
+        false,
+        0
+      ],
+      "216": [
+        "_actor_health",
+        false,
+        0
+      ],
+      "232": [
+        "_saved_actor_lotag",
+        false,
+        0
+      ],
+      "253": [
+        "_actor_health",
+        false,
+        0
+      ],
+      "269": [
+        "_saved_actor_lotag",
+        false,
+        0
+      ],
+      "285": [
+        "_actor_health",
+        false,
+        0
+      ],
+      "301": [
+        "_saved_actor_lotag",
+        false,
+        0
+      ],
+      "317": [
+        "_actor_health",
+        false,
+        0
+      ],
+      "333": [
+        "_saved_actor_lotag",
+        false,
+        0
+      ],
+      "349": [
+        "_actor_health",
+        false,
+        0
+      ],
+      "365": [
+        "_saved_actor_lotag",
+        false,
+        0
+      ],
+      "381": [
+        "_actor_health",
+        false,
+        0
+      ],
+      "394": [
+        "_saved_actor_lotag",
+        false,
+        0
+      ],
+      "412": [
+        "_actor_health",
+        false,
+        0
+      ],
+      "425": [
+        "_saved_actor_lotag",
+        false,
+        0
+      ],
+      "443": [
+        "_actor_health",
+        false,
+        0
+      ],
+      "454": [
+        "_saved_actor_lotag",
+        false,
+        0
+      ],
+      "474": [
+        "_actor_health",
+        false,
+        0
+      ],
+      "492": [
+        "_saved_actor_lotag",
+        false,
+        0
+      ],
+      "508": [
+        "_actor_health",
+        false,
+        0
+      ],
+      "519": [
+        "_saved_actor_lotag",
+        false,
+        0
+      ],
+      "537": [
+        "_saved_actor_lotag",
+        false,
+        0
+      ],
+      "553": [
+        "_actor_health",
+        false,
+        0
+      ],
+      "564": [
+        "_saved_actor_lotag",
+        false,
+        0
+      ],
+      "580": [
+        "_actor_health",
+        false,
+        0
+      ],
+      "596": [
+        "_saved_actor_lotag",
+        false,
+        0
+      ],
+      "612": [
+        "_actor_health",
+        false,
+        0
+      ],
+      "623": [
+        "_saved_actor_lotag",
+        false,
+        0
+      ],
+      "639": [
+        "_actor_health",
+        false,
+        0
+      ],
+      "655": [
+        "_saved_actor_lotag",
+        false,
+        0
+      ],
+      "676": [
+        "_saved_actor_lotag",
+        false,
+        0
+      ],
+      "692": [
+        "_actor_health",
+        false,
+        0
+      ],
+      "708": [
+        "_saved_actor_lotag",
+        false,
+        0
+      ],
+      "724": [
+        "_actor_health",
+        false,
+        0
+      ],
+      "740": [
+        "_saved_actor_lotag",
+        false,
+        0
+      ],
+      "756": [
+        "_actor_health",
+        false,
+        0
+      ],
+      "772": [
+        "_saved_actor_lotag",
+        false,
+        0
+      ],
+      "793": [
+        "_saved_actor_lotag",
+        false,
+        0
+      ],
+      "811": [
+        "_saved_actor_lotag",
+        false,
+        0
+      ],
+      "827": [
+        "_actor_health",
+        false,
+        0
+      ],
+      "838": [
+        "_saved_actor_lotag",
+        false,
+        0
+      ],
+      "854": [
+        "_actor_health",
+        false,
+        0
+      ],
+      "865": [
+        "_saved_actor_lotag",
+        false,
+        0
+      ],
+      "881": [
+        "_actor_health",
+        false,
+        0
+      ],
+      "897": [
+        "_saved_actor_lotag",
+        false,
+        0
+      ],
+      "915": [
+        "_actor_health",
+        false,
+        0
+      ],
+      "931": [
+        "_actor_health",
+        false,
+        0
+      ],
+      "947": [
+        "_saved_actor_lotag",
+        false,
+        0
+      ],
+      "965": [
+        "_actor_health",
+        false,
+        0
+      ],
+      "981": [
+        "_saved_actor_lotag",
+        false,
+        0
+      ]
+    }
+  },
+  "DATA": {
+    "_actor_health": 511738,
+    "_saved_actor_lotag": 513742
+  },
+  "phases": [
+    {
+      "symbol": "board_actor_word_sequence_20cda_",
+      "public": "board_actor_word_sequence_",
+      "begin": 14,
+      "end": 17,
+      "address": 134362
+    },
+    {
+      "symbol": "board_actor_word_sequence_20cf7_",
+      "public": "board_actor_word_sequence_",
+      "begin": 30,
+      "end": 33,
+      "address": 134391
+    },
+    {
+      "symbol": "board_actor_word_sequence_20cfc_",
+      "public": "board_actor_word_sequence_",
+      "begin": 33,
+      "end": 41,
+      "address": 134396
+    },
+    {
+      "symbol": "board_actor_word_sequence_20e2b_",
+      "public": "board_actor_word_sequence_",
+      "begin": 46,
+      "end": 49,
+      "address": 134699
+    },
+    {
+      "symbol": "board_actor_word_sequence_20e42_",
+      "public": "board_actor_word_sequence_",
+      "begin": 57,
+      "end": 60,
+      "address": 134722
+    },
+    {
+      "symbol": "board_actor_word_sequence_20f7a_",
+      "public": "board_actor_word_sequence_",
+      "begin": 80,
+      "end": 83,
+      "address": 135034
+    },
+    {
+      "symbol": "board_actor_word_sequence_20f95_",
+      "public": "board_actor_word_sequence_",
+      "begin": 93,
+      "end": 96,
+      "address": 135061
+    },
+    {
+      "symbol": "board_actor_word_sequence_210ca_",
+      "public": "board_actor_word_sequence_",
+      "begin": 109,
+      "end": 112,
+      "address": 135370
+    },
+    {
+      "symbol": "board_actor_word_sequence_210e1_",
+      "public": "board_actor_word_sequence_",
+      "begin": 120,
+      "end": 123,
+      "address": 135393
+    },
+    {
+      "symbol": "board_actor_word_sequence_21211_",
+      "public": "board_actor_word_sequence_",
+      "begin": 141,
+      "end": 144,
+      "address": 135697
+    },
+    {
+      "symbol": "board_actor_word_sequence_2122e_",
+      "public": "board_actor_word_sequence_",
+      "begin": 157,
+      "end": 160,
+      "address": 135726
+    },
+    {
+      "symbol": "board_actor_word_sequence_21233_",
+      "public": "board_actor_word_sequence_",
+      "begin": 160,
+      "end": 168,
+      "address": 135731
+    },
+    {
+      "symbol": "board_actor_word_sequence_21363_",
+      "public": "board_actor_word_sequence_",
+      "begin": 173,
+      "end": 176,
+      "address": 136035
+    },
+    {
+      "symbol": "board_actor_word_sequence_2137a_",
+      "public": "board_actor_word_sequence_",
+      "begin": 184,
+      "end": 187,
+      "address": 136058
+    },
+    {
+      "symbol": "board_actor_word_sequence_214b5_",
+      "public": "board_actor_word_sequence_",
+      "begin": 207,
+      "end": 210,
+      "address": 136373
+    },
+    {
+      "symbol": "board_actor_word_sequence_214ba_",
+      "public": "board_actor_word_sequence_",
+      "begin": 212,
+      "end": 220,
+      "address": 136378
+    },
+    {
+      "symbol": "board_actor_word_sequence_214d0_",
+      "public": "board_actor_word_sequence_",
+      "begin": 225,
+      "end": 228,
+      "address": 136400
+    },
+    {
+      "symbol": "board_actor_word_sequence_214d5_",
+      "public": "board_actor_word_sequence_",
+      "begin": 228,
+      "end": 236,
+      "address": 136405
+    },
+    {
+      "symbol": "board_actor_word_sequence_2160d_",
+      "public": "board_actor_word_sequence_",
+      "begin": 246,
+      "end": 249,
+      "address": 136717
+    },
+    {
+      "symbol": "board_actor_word_sequence_21624_",
+      "public": "board_actor_word_sequence_",
+      "begin": 257,
+      "end": 260,
+      "address": 136740
+    },
+    {
+      "symbol": "board_actor_word_sequence_21758_",
+      "public": "board_actor_word_sequence_",
+      "begin": 278,
+      "end": 281,
+      "address": 137048
+    },
+    {
+      "symbol": "board_actor_word_sequence_21775_",
+      "public": "board_actor_word_sequence_",
+      "begin": 294,
+      "end": 297,
+      "address": 137077
+    },
+    {
+      "symbol": "board_actor_word_sequence_2177a_",
+      "public": "board_actor_word_sequence_",
+      "begin": 297,
+      "end": 305,
+      "address": 137082
+    },
+    {
+      "symbol": "board_actor_word_sequence_218b2_",
+      "public": "board_actor_word_sequence_",
+      "begin": 310,
+      "end": 313,
+      "address": 137394
+    },
+    {
+      "symbol": "board_actor_word_sequence_218c9_",
+      "public": "board_actor_word_sequence_",
+      "begin": 321,
+      "end": 324,
+      "address": 137417
+    },
+    {
+      "symbol": "board_actor_word_sequence_219f5_",
+      "public": "board_actor_word_sequence_",
+      "begin": 342,
+      "end": 345,
+      "address": 137717
+    },
+    {
+      "symbol": "board_actor_word_sequence_21a0c_",
+      "public": "board_actor_word_sequence_",
+      "begin": 353,
+      "end": 356,
+      "address": 137740
+    },
+    {
+      "symbol": "board_actor_word_sequence_21b37_",
+      "public": "board_actor_word_sequence_",
+      "begin": 374,
+      "end": 377,
+      "address": 138039
+    },
+    {
+      "symbol": "board_actor_word_sequence_21b4e_",
+      "public": "board_actor_word_sequence_",
+      "begin": 385,
+      "end": 388,
+      "address": 138062
+    },
+    {
+      "symbol": "board_actor_word_sequence_21c81_",
+      "public": "board_actor_word_sequence_",
+      "begin": 405,
+      "end": 408,
+      "address": 138369
+    },
+    {
+      "symbol": "board_actor_word_sequence_21c9c_",
+      "public": "board_actor_word_sequence_",
+      "begin": 418,
+      "end": 421,
+      "address": 138396
+    },
+    {
+      "symbol": "board_actor_word_sequence_21ca1_",
+      "public": "board_actor_word_sequence_",
+      "begin": 421,
+      "end": 429,
+      "address": 138401
+    },
+    {
+      "symbol": "board_actor_word_sequence_21dd0_",
+      "public": "board_actor_word_sequence_",
+      "begin": 434,
+      "end": 437,
+      "address": 138704
+    },
+    {
+      "symbol": "board_actor_word_sequence_21de7_",
+      "public": "board_actor_word_sequence_",
+      "begin": 447,
+      "end": 450,
+      "address": 138727
+    },
+    {
+      "symbol": "board_actor_word_sequence_21f12_",
+      "public": "board_actor_word_sequence_",
+      "begin": 465,
+      "end": 468,
+      "address": 139026
+    },
+    {
+      "symbol": "board_actor_word_sequence_21f2f_",
+      "public": "board_actor_word_sequence_",
+      "begin": 485,
+      "end": 488,
+      "address": 139055
+    },
+    {
+      "symbol": "board_actor_word_sequence_21f34_",
+      "public": "board_actor_word_sequence_",
+      "begin": 488,
+      "end": 496,
+      "address": 139060
+    },
+    {
+      "symbol": "board_actor_word_sequence_2219f_",
+      "public": "board_actor_word_sequence_",
+      "begin": 501,
+      "end": 504,
+      "address": 139679
+    },
+    {
+      "symbol": "board_actor_word_sequence_221a4_",
+      "public": "board_actor_word_sequence_",
+      "begin": 504,
+      "end": 512,
+      "address": 139684
+    },
+    {
+      "symbol": "board_actor_word_sequence_221ba_",
+      "public": "board_actor_word_sequence_",
+      "begin": 512,
+      "end": 515,
+      "address": 139706
+    },
+    {
+      "symbol": "board_actor_word_sequence_221bf_",
+      "public": "board_actor_word_sequence_",
+      "begin": 515,
+      "end": 523,
+      "address": 139711
+    },
+    {
+      "symbol": "board_actor_word_sequence_22448_",
+      "public": "board_actor_word_sequence_",
+      "begin": 530,
+      "end": 533,
+      "address": 140360
+    },
+    {
+      "symbol": "board_actor_word_sequence_2244d_",
+      "public": "board_actor_word_sequence_",
+      "begin": 533,
+      "end": 541,
+      "address": 140365
+    },
+    {
+      "symbol": "board_actor_word_sequence_226d3_",
+      "public": "board_actor_word_sequence_",
+      "begin": 546,
+      "end": 549,
+      "address": 141011
+    },
+    {
+      "symbol": "board_actor_word_sequence_226d8_",
+      "public": "board_actor_word_sequence_",
+      "begin": 549,
+      "end": 557,
+      "address": 141016
+    },
+    {
+      "symbol": "board_actor_word_sequence_226ee_",
+      "public": "board_actor_word_sequence_",
+      "begin": 557,
+      "end": 560,
+      "address": 141038
+    },
+    {
+      "symbol": "board_actor_word_sequence_226f3_",
+      "public": "board_actor_word_sequence_",
+      "begin": 560,
+      "end": 568,
+      "address": 141043
+    },
+    {
+      "symbol": "board_actor_word_sequence_22c23_",
+      "public": "board_actor_word_sequence_",
+      "begin": 573,
+      "end": 576,
+      "address": 142371
+    },
+    {
+      "symbol": "board_actor_word_sequence_22c28_",
+      "public": "board_actor_word_sequence_",
+      "begin": 576,
+      "end": 584,
+      "address": 142376
+    },
+    {
+      "symbol": "board_actor_word_sequence_22c3e_",
+      "public": "board_actor_word_sequence_",
+      "begin": 589,
+      "end": 592,
+      "address": 142398
+    },
+    {
+      "symbol": "board_actor_word_sequence_22c43_",
+      "public": "board_actor_word_sequence_",
+      "begin": 592,
+      "end": 600,
+      "address": 142403
+    },
+    {
+      "symbol": "board_actor_word_sequence_22ef5_",
+      "public": "board_actor_word_sequence_",
+      "begin": 605,
+      "end": 608,
+      "address": 143093
+    },
+    {
+      "symbol": "board_actor_word_sequence_22efa_",
+      "public": "board_actor_word_sequence_",
+      "begin": 608,
+      "end": 616,
+      "address": 143098
+    },
+    {
+      "symbol": "board_actor_word_sequence_22f10_",
+      "public": "board_actor_word_sequence_",
+      "begin": 616,
+      "end": 619,
+      "address": 143120
+    },
+    {
+      "symbol": "board_actor_word_sequence_22f15_",
+      "public": "board_actor_word_sequence_",
+      "begin": 619,
+      "end": 627,
+      "address": 143125
+    },
+    {
+      "symbol": "board_actor_word_sequence_231c8_",
+      "public": "board_actor_word_sequence_",
+      "begin": 632,
+      "end": 635,
+      "address": 143816
+    },
+    {
+      "symbol": "board_actor_word_sequence_231cd_",
+      "public": "board_actor_word_sequence_",
+      "begin": 635,
+      "end": 643,
+      "address": 143821
+    },
+    {
+      "symbol": "board_actor_word_sequence_231e3_",
+      "public": "board_actor_word_sequence_",
+      "begin": 648,
+      "end": 651,
+      "address": 143843
+    },
+    {
+      "symbol": "board_actor_word_sequence_231e8_",
+      "public": "board_actor_word_sequence_",
+      "begin": 651,
+      "end": 659,
+      "address": 143848
+    },
+    {
+      "symbol": "board_actor_word_sequence_2348a_",
+      "public": "board_actor_word_sequence_",
+      "begin": 669,
+      "end": 672,
+      "address": 144522
+    },
+    {
+      "symbol": "board_actor_word_sequence_2348f_",
+      "public": "board_actor_word_sequence_",
+      "begin": 672,
+      "end": 680,
+      "address": 144527
+    },
+    {
+      "symbol": "board_actor_word_sequence_23716_",
+      "public": "board_actor_word_sequence_",
+      "begin": 685,
+      "end": 688,
+      "address": 145174
+    },
+    {
+      "symbol": "board_actor_word_sequence_2371b_",
+      "public": "board_actor_word_sequence_",
+      "begin": 688,
+      "end": 696,
+      "address": 145179
+    },
+    {
+      "symbol": "board_actor_word_sequence_23731_",
+      "public": "board_actor_word_sequence_",
+      "begin": 701,
+      "end": 704,
+      "address": 145201
+    },
+    {
+      "symbol": "board_actor_word_sequence_23736_",
+      "public": "board_actor_word_sequence_",
+      "begin": 704,
+      "end": 712,
+      "address": 145206
+    },
+    {
+      "symbol": "board_actor_word_sequence_23c6b_",
+      "public": "board_actor_word_sequence_",
+      "begin": 717,
+      "end": 720,
+      "address": 146539
+    },
+    {
+      "symbol": "board_actor_word_sequence_23c70_",
+      "public": "board_actor_word_sequence_",
+      "begin": 720,
+      "end": 728,
+      "address": 146544
+    },
+    {
+      "symbol": "board_actor_word_sequence_23c86_",
+      "public": "board_actor_word_sequence_",
+      "begin": 733,
+      "end": 736,
+      "address": 146566
+    },
+    {
+      "symbol": "board_actor_word_sequence_23c8b_",
+      "public": "board_actor_word_sequence_",
+      "begin": 736,
+      "end": 744,
+      "address": 146571
+    },
+    {
+      "symbol": "board_actor_word_sequence_23f3d_",
+      "public": "board_actor_word_sequence_",
+      "begin": 749,
+      "end": 752,
+      "address": 147261
+    },
+    {
+      "symbol": "board_actor_word_sequence_23f42_",
+      "public": "board_actor_word_sequence_",
+      "begin": 752,
+      "end": 760,
+      "address": 147266
+    },
+    {
+      "symbol": "board_actor_word_sequence_23f58_",
+      "public": "board_actor_word_sequence_",
+      "begin": 765,
+      "end": 768,
+      "address": 147288
+    },
+    {
+      "symbol": "board_actor_word_sequence_23f5d_",
+      "public": "board_actor_word_sequence_",
+      "begin": 768,
+      "end": 776,
+      "address": 147293
+    },
+    {
+      "symbol": "board_actor_word_sequence_241ec_",
+      "public": "board_actor_word_sequence_",
+      "begin": 786,
+      "end": 789,
+      "address": 147948
+    },
+    {
+      "symbol": "board_actor_word_sequence_241f1_",
+      "public": "board_actor_word_sequence_",
+      "begin": 789,
+      "end": 797,
+      "address": 147953
+    },
+    {
+      "symbol": "board_actor_word_sequence_24cc1_",
+      "public": "board_actor_word_sequence_",
+      "begin": 804,
+      "end": 807,
+      "address": 150721
+    },
+    {
+      "symbol": "board_actor_word_sequence_2520d_",
+      "public": "board_actor_word_sequence_",
+      "begin": 820,
+      "end": 823,
+      "address": 152077
+    },
+    {
+      "symbol": "board_actor_word_sequence_25212_",
+      "public": "board_actor_word_sequence_",
+      "begin": 823,
+      "end": 831,
+      "address": 152082
+    },
+    {
+      "symbol": "board_actor_word_sequence_25228_",
+      "public": "board_actor_word_sequence_",
+      "begin": 831,
+      "end": 834,
+      "address": 152104
+    },
+    {
+      "symbol": "board_actor_word_sequence_2522d_",
+      "public": "board_actor_word_sequence_",
+      "begin": 834,
+      "end": 842,
+      "address": 152109
+    },
+    {
+      "symbol": "board_actor_word_sequence_254e5_",
+      "public": "board_actor_word_sequence_",
+      "begin": 847,
+      "end": 850,
+      "address": 152805
+    },
+    {
+      "symbol": "board_actor_word_sequence_254ea_",
+      "public": "board_actor_word_sequence_",
+      "begin": 850,
+      "end": 858,
+      "address": 152810
+    },
+    {
+      "symbol": "board_actor_word_sequence_25500_",
+      "public": "board_actor_word_sequence_",
+      "begin": 858,
+      "end": 861,
+      "address": 152832
+    },
+    {
+      "symbol": "board_actor_word_sequence_25505_",
+      "public": "board_actor_word_sequence_",
+      "begin": 861,
+      "end": 869,
+      "address": 152837
+    },
+    {
+      "symbol": "board_actor_word_sequence_25a5f_",
+      "public": "board_actor_word_sequence_",
+      "begin": 874,
+      "end": 877,
+      "address": 154207
+    },
+    {
+      "symbol": "board_actor_word_sequence_25a64_",
+      "public": "board_actor_word_sequence_",
+      "begin": 877,
+      "end": 885,
+      "address": 154212
+    },
+    {
+      "symbol": "board_actor_word_sequence_25a7a_",
+      "public": "board_actor_word_sequence_",
+      "begin": 890,
+      "end": 893,
+      "address": 154234
+    },
+    {
+      "symbol": "board_actor_word_sequence_25a7f_",
+      "public": "board_actor_word_sequence_",
+      "begin": 893,
+      "end": 901,
+      "address": 154239
+    },
+    {
+      "symbol": "board_actor_word_sequence_25bbb_",
+      "public": "board_actor_word_sequence_",
+      "begin": 906,
+      "end": 909,
+      "address": 154555
+    },
+    {
+      "symbol": "board_actor_word_sequence_25d1c_",
+      "public": "board_actor_word_sequence_",
+      "begin": 924,
+      "end": 927,
+      "address": 154908
+    },
+    {
+      "symbol": "board_actor_word_sequence_25d21_",
+      "public": "board_actor_word_sequence_",
+      "begin": 927,
+      "end": 935,
+      "address": 154913
+    },
+    {
+      "symbol": "board_actor_word_sequence_25d37_",
+      "public": "board_actor_word_sequence_",
+      "begin": 940,
+      "end": 943,
+      "address": 154935
+    },
+    {
+      "symbol": "board_actor_word_sequence_25d3c_",
+      "public": "board_actor_word_sequence_",
+      "begin": 943,
+      "end": 951,
+      "address": 154940
+    },
+    {
+      "symbol": "board_actor_word_sequence_2627d_",
+      "public": "board_actor_word_sequence_",
+      "begin": 958,
+      "end": 961,
+      "address": 156285
+    },
+    {
+      "symbol": "board_actor_word_sequence_26298_",
+      "public": "board_actor_word_sequence_",
+      "begin": 974,
+      "end": 977,
+      "address": 156312
+    },
+    {
+      "symbol": "board_actor_word_sequence_2629d_",
+      "public": "board_actor_word_sequence_",
+      "begin": 977,
+      "end": 985,
+      "address": 156317
+    }
+  ],
+  "operations": [
+    {
+      "slot": 104,
+      "field": "_actor_health",
+      "value": 1000,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_20cda_",
+      "public": "board_actor_word_sequence_",
+      "begin": 14,
+      "end": 17,
+      "address": 134362,
+      "size": 3,
+      "live_in": {
+        "ax": 104
+      }
+    },
+    {
+      "slot": 104,
+      "field": "_saved_actor_lotag",
+      "value": 5888,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_20cf7_",
+      "public": "board_actor_word_sequence_",
+      "begin": 30,
+      "end": 33,
+      "address": 134391,
+      "size": 3,
+      "live_in": {
+        "ax": 104
+      }
+    },
+    {
+      "slot": 104,
+      "field": "_saved_actor_lotag",
+      "value": 5888,
+      "piece": "store",
+      "symbol": "board_actor_word_sequence_20cfc_",
+      "public": "board_actor_word_sequence_",
+      "begin": 33,
+      "end": 41,
+      "address": 134396,
+      "size": 8,
+      "live_in": {
+        "edx": 104,
+        "cx": 5888
+      }
+    },
+    {
+      "slot": 105,
+      "field": "_actor_health",
+      "value": 1000,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_20e2b_",
+      "public": "board_actor_word_sequence_",
+      "begin": 46,
+      "end": 49,
+      "address": 134699,
+      "size": 3,
+      "live_in": {
+        "ax": 105
+      }
+    },
+    {
+      "slot": 105,
+      "field": "_saved_actor_lotag",
+      "value": 1280,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_20e42_",
+      "public": "board_actor_word_sequence_",
+      "begin": 57,
+      "end": 60,
+      "address": 134722,
+      "size": 3,
+      "live_in": {
+        "ax": 105
+      }
+    },
+    {
+      "slot": 106,
+      "field": "_actor_health",
+      "value": 1000,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_20f7a_",
+      "public": "board_actor_word_sequence_",
+      "begin": 80,
+      "end": 83,
+      "address": 135034,
+      "size": 3,
+      "live_in": {
+        "ax": 106
+      }
+    },
+    {
+      "slot": 106,
+      "field": "_saved_actor_lotag",
+      "value": 5888,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_20f95_",
+      "public": "board_actor_word_sequence_",
+      "begin": 93,
+      "end": 96,
+      "address": 135061,
+      "size": 3,
+      "live_in": {
+        "ax": 106
+      }
+    },
+    {
+      "slot": 107,
+      "field": "_actor_health",
+      "value": 1000,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_210ca_",
+      "public": "board_actor_word_sequence_",
+      "begin": 109,
+      "end": 112,
+      "address": 135370,
+      "size": 3,
+      "live_in": {
+        "ax": 107
+      }
+    },
+    {
+      "slot": 107,
+      "field": "_saved_actor_lotag",
+      "value": 1280,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_210e1_",
+      "public": "board_actor_word_sequence_",
+      "begin": 120,
+      "end": 123,
+      "address": 135393,
+      "size": 3,
+      "live_in": {
+        "ax": 107
+      }
+    },
+    {
+      "slot": 108,
+      "field": "_actor_health",
+      "value": 1000,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_21211_",
+      "public": "board_actor_word_sequence_",
+      "begin": 141,
+      "end": 144,
+      "address": 135697,
+      "size": 3,
+      "live_in": {
+        "ax": 108
+      }
+    },
+    {
+      "slot": 108,
+      "field": "_saved_actor_lotag",
+      "value": 1280,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_2122e_",
+      "public": "board_actor_word_sequence_",
+      "begin": 157,
+      "end": 160,
+      "address": 135726,
+      "size": 3,
+      "live_in": {
+        "ax": 108
+      }
+    },
+    {
+      "slot": 108,
+      "field": "_saved_actor_lotag",
+      "value": 1280,
+      "piece": "store",
+      "symbol": "board_actor_word_sequence_21233_",
+      "public": "board_actor_word_sequence_",
+      "begin": 160,
+      "end": 168,
+      "address": 135731,
+      "size": 8,
+      "live_in": {
+        "edx": 108,
+        "cx": 1280
+      }
+    },
+    {
+      "slot": 109,
+      "field": "_actor_health",
+      "value": 1000,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_21363_",
+      "public": "board_actor_word_sequence_",
+      "begin": 173,
+      "end": 176,
+      "address": 136035,
+      "size": 3,
+      "live_in": {
+        "ax": 109
+      }
+    },
+    {
+      "slot": 109,
+      "field": "_saved_actor_lotag",
+      "value": 5888,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_2137a_",
+      "public": "board_actor_word_sequence_",
+      "begin": 184,
+      "end": 187,
+      "address": 136058,
+      "size": 3,
+      "live_in": {
+        "ax": 109
+      }
+    },
+    {
+      "slot": 110,
+      "field": "_actor_health",
+      "value": 4000,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_214b5_",
+      "public": "board_actor_word_sequence_",
+      "begin": 207,
+      "end": 210,
+      "address": 136373,
+      "size": 3,
+      "live_in": {
+        "ax": 110
+      }
+    },
+    {
+      "slot": 110,
+      "field": "_actor_health",
+      "value": 4000,
+      "piece": "store",
+      "symbol": "board_actor_word_sequence_214ba_",
+      "public": "board_actor_word_sequence_",
+      "begin": 212,
+      "end": 220,
+      "address": 136378,
+      "size": 8,
+      "live_in": {
+        "edx": 110,
+        "si": 4000
+      }
+    },
+    {
+      "slot": 110,
+      "field": "_saved_actor_lotag",
+      "value": 6757,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_214d0_",
+      "public": "board_actor_word_sequence_",
+      "begin": 225,
+      "end": 228,
+      "address": 136400,
+      "size": 3,
+      "live_in": {
+        "ax": 110
+      }
+    },
+    {
+      "slot": 110,
+      "field": "_saved_actor_lotag",
+      "value": 6757,
+      "piece": "store",
+      "symbol": "board_actor_word_sequence_214d5_",
+      "public": "board_actor_word_sequence_",
+      "begin": 228,
+      "end": 236,
+      "address": 136405,
+      "size": 8,
+      "live_in": {
+        "edx": 110,
+        "di": 6757
+      }
+    },
+    {
+      "slot": 111,
+      "field": "_actor_health",
+      "value": 1000,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_2160d_",
+      "public": "board_actor_word_sequence_",
+      "begin": 246,
+      "end": 249,
+      "address": 136717,
+      "size": 3,
+      "live_in": {
+        "ax": 111
+      }
+    },
+    {
+      "slot": 111,
+      "field": "_saved_actor_lotag",
+      "value": 4709,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_21624_",
+      "public": "board_actor_word_sequence_",
+      "begin": 257,
+      "end": 260,
+      "address": 136740,
+      "size": 3,
+      "live_in": {
+        "ax": 111
+      }
+    },
+    {
+      "slot": 112,
+      "field": "_actor_health",
+      "value": 4000,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_21758_",
+      "public": "board_actor_word_sequence_",
+      "begin": 278,
+      "end": 281,
+      "address": 137048,
+      "size": 3,
+      "live_in": {
+        "ax": 112
+      }
+    },
+    {
+      "slot": 112,
+      "field": "_saved_actor_lotag",
+      "value": 6757,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_21775_",
+      "public": "board_actor_word_sequence_",
+      "begin": 294,
+      "end": 297,
+      "address": 137077,
+      "size": 3,
+      "live_in": {
+        "ax": 112
+      }
+    },
+    {
+      "slot": 112,
+      "field": "_saved_actor_lotag",
+      "value": 6757,
+      "piece": "store",
+      "symbol": "board_actor_word_sequence_2177a_",
+      "public": "board_actor_word_sequence_",
+      "begin": 297,
+      "end": 305,
+      "address": 137082,
+      "size": 8,
+      "live_in": {
+        "edx": 112,
+        "si": 6757
+      }
+    },
+    {
+      "slot": 113,
+      "field": "_actor_health",
+      "value": 1000,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_218b2_",
+      "public": "board_actor_word_sequence_",
+      "begin": 310,
+      "end": 313,
+      "address": 137394,
+      "size": 3,
+      "live_in": {
+        "ax": 113
+      }
+    },
+    {
+      "slot": 113,
+      "field": "_saved_actor_lotag",
+      "value": 18021,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_218c9_",
+      "public": "board_actor_word_sequence_",
+      "begin": 321,
+      "end": 324,
+      "address": 137417,
+      "size": 3,
+      "live_in": {
+        "ax": 113
+      }
+    },
+    {
+      "slot": 114,
+      "field": "_actor_health",
+      "value": 1000,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_219f5_",
+      "public": "board_actor_word_sequence_",
+      "begin": 342,
+      "end": 345,
+      "address": 137717,
+      "size": 3,
+      "live_in": {
+        "ax": 114
+      }
+    },
+    {
+      "slot": 114,
+      "field": "_saved_actor_lotag",
+      "value": 2149,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_21a0c_",
+      "public": "board_actor_word_sequence_",
+      "begin": 353,
+      "end": 356,
+      "address": 137740,
+      "size": 3,
+      "live_in": {
+        "ax": 114
+      }
+    },
+    {
+      "slot": 115,
+      "field": "_actor_health",
+      "value": 1000,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_21b37_",
+      "public": "board_actor_word_sequence_",
+      "begin": 374,
+      "end": 377,
+      "address": 138039,
+      "size": 3,
+      "live_in": {
+        "ax": 115
+      }
+    },
+    {
+      "slot": 115,
+      "field": "_saved_actor_lotag",
+      "value": 18021,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_21b4e_",
+      "public": "board_actor_word_sequence_",
+      "begin": 385,
+      "end": 388,
+      "address": 138062,
+      "size": 3,
+      "live_in": {
+        "ax": 115
+      }
+    },
+    {
+      "slot": 116,
+      "field": "_actor_health",
+      "value": 1000,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_21c81_",
+      "public": "board_actor_word_sequence_",
+      "begin": 405,
+      "end": 408,
+      "address": 138369,
+      "size": 3,
+      "live_in": {
+        "ax": 116
+      }
+    },
+    {
+      "slot": 116,
+      "field": "_saved_actor_lotag",
+      "value": 18021,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_21c9c_",
+      "public": "board_actor_word_sequence_",
+      "begin": 418,
+      "end": 421,
+      "address": 138396,
+      "size": 3,
+      "live_in": {
+        "ax": 116
+      }
+    },
+    {
+      "slot": 116,
+      "field": "_saved_actor_lotag",
+      "value": 18021,
+      "piece": "store",
+      "symbol": "board_actor_word_sequence_21ca1_",
+      "public": "board_actor_word_sequence_",
+      "begin": 421,
+      "end": 429,
+      "address": 138401,
+      "size": 8,
+      "live_in": {
+        "edx": 116,
+        "di": 18021
+      }
+    },
+    {
+      "slot": 117,
+      "field": "_actor_health",
+      "value": 1000,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_21dd0_",
+      "public": "board_actor_word_sequence_",
+      "begin": 434,
+      "end": 437,
+      "address": 138704,
+      "size": 3,
+      "live_in": {
+        "ax": 117
+      }
+    },
+    {
+      "slot": 117,
+      "field": "_saved_actor_lotag",
+      "value": 18021,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_21de7_",
+      "public": "board_actor_word_sequence_",
+      "begin": 447,
+      "end": 450,
+      "address": 138727,
+      "size": 3,
+      "live_in": {
+        "ax": 117
+      }
+    },
+    {
+      "slot": 118,
+      "field": "_actor_health",
+      "value": 1000,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_21f12_",
+      "public": "board_actor_word_sequence_",
+      "begin": 465,
+      "end": 468,
+      "address": 139026,
+      "size": 3,
+      "live_in": {
+        "ax": 118
+      }
+    },
+    {
+      "slot": 118,
+      "field": "_saved_actor_lotag",
+      "value": 1893,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_21f2f_",
+      "public": "board_actor_word_sequence_",
+      "begin": 485,
+      "end": 488,
+      "address": 139055,
+      "size": 3,
+      "live_in": {
+        "ax": 118
+      }
+    },
+    {
+      "slot": 118,
+      "field": "_saved_actor_lotag",
+      "value": 1893,
+      "piece": "store",
+      "symbol": "board_actor_word_sequence_21f34_",
+      "public": "board_actor_word_sequence_",
+      "begin": 488,
+      "end": 496,
+      "address": 139060,
+      "size": 8,
+      "live_in": {
+        "edx": 118,
+        "cx": 1893
+      }
+    },
+    {
+      "slot": 120,
+      "field": "_actor_health",
+      "value": 1000,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_2219f_",
+      "public": "board_actor_word_sequence_",
+      "begin": 501,
+      "end": 504,
+      "address": 139679,
+      "size": 3,
+      "live_in": {
+        "ax": 120
+      }
+    },
+    {
+      "slot": 120,
+      "field": "_actor_health",
+      "value": 1000,
+      "piece": "store",
+      "symbol": "board_actor_word_sequence_221a4_",
+      "public": "board_actor_word_sequence_",
+      "begin": 504,
+      "end": 512,
+      "address": 139684,
+      "size": 8,
+      "live_in": {
+        "edx": 120,
+        "si": 1000
+      }
+    },
+    {
+      "slot": 120,
+      "field": "_saved_actor_lotag",
+      "value": 18021,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_221ba_",
+      "public": "board_actor_word_sequence_",
+      "begin": 512,
+      "end": 515,
+      "address": 139706,
+      "size": 3,
+      "live_in": {
+        "ax": 120
+      }
+    },
+    {
+      "slot": 120,
+      "field": "_saved_actor_lotag",
+      "value": 18021,
+      "piece": "store",
+      "symbol": "board_actor_word_sequence_221bf_",
+      "public": "board_actor_word_sequence_",
+      "begin": 515,
+      "end": 523,
+      "address": 139711,
+      "size": 8,
+      "live_in": {
+        "edx": 120,
+        "di": 18021
+      }
+    },
+    {
+      "slot": 122,
+      "field": "_saved_actor_lotag",
+      "value": 18021,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_22448_",
+      "public": "board_actor_word_sequence_",
+      "begin": 530,
+      "end": 533,
+      "address": 140360,
+      "size": 3,
+      "live_in": {
+        "ax": 122
+      }
+    },
+    {
+      "slot": 122,
+      "field": "_saved_actor_lotag",
+      "value": 18021,
+      "piece": "store",
+      "symbol": "board_actor_word_sequence_2244d_",
+      "public": "board_actor_word_sequence_",
+      "begin": 533,
+      "end": 541,
+      "address": 140365,
+      "size": 8,
+      "live_in": {
+        "edx": 122,
+        "cx": 18021
+      }
+    },
+    {
+      "slot": 124,
+      "field": "_actor_health",
+      "value": 1000,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_226d3_",
+      "public": "board_actor_word_sequence_",
+      "begin": 546,
+      "end": 549,
+      "address": 141011,
+      "size": 3,
+      "live_in": {
+        "ax": 124
+      }
+    },
+    {
+      "slot": 124,
+      "field": "_actor_health",
+      "value": 1000,
+      "piece": "store",
+      "symbol": "board_actor_word_sequence_226d8_",
+      "public": "board_actor_word_sequence_",
+      "begin": 549,
+      "end": 557,
+      "address": 141016,
+      "size": 8,
+      "live_in": {
+        "edx": 124,
+        "si": 1000
+      }
+    },
+    {
+      "slot": 124,
+      "field": "_saved_actor_lotag",
+      "value": 18021,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_226ee_",
+      "public": "board_actor_word_sequence_",
+      "begin": 557,
+      "end": 560,
+      "address": 141038,
+      "size": 3,
+      "live_in": {
+        "ax": 124
+      }
+    },
+    {
+      "slot": 124,
+      "field": "_saved_actor_lotag",
+      "value": 18021,
+      "piece": "store",
+      "symbol": "board_actor_word_sequence_226f3_",
+      "public": "board_actor_word_sequence_",
+      "begin": 560,
+      "end": 568,
+      "address": 141043,
+      "size": 8,
+      "live_in": {
+        "edx": 124,
+        "di": 18021
+      }
+    },
+    {
+      "slot": 128,
+      "field": "_actor_health",
+      "value": 1000,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_22c23_",
+      "public": "board_actor_word_sequence_",
+      "begin": 573,
+      "end": 576,
+      "address": 142371,
+      "size": 3,
+      "live_in": {
+        "ax": 128
+      }
+    },
+    {
+      "slot": 128,
+      "field": "_actor_health",
+      "value": 1000,
+      "piece": "store",
+      "symbol": "board_actor_word_sequence_22c28_",
+      "public": "board_actor_word_sequence_",
+      "begin": 576,
+      "end": 584,
+      "address": 142376,
+      "size": 8,
+      "live_in": {
+        "edx": 128,
+        "si": 1000
+      }
+    },
+    {
+      "slot": 128,
+      "field": "_saved_actor_lotag",
+      "value": 11877,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_22c3e_",
+      "public": "board_actor_word_sequence_",
+      "begin": 589,
+      "end": 592,
+      "address": 142398,
+      "size": 3,
+      "live_in": {
+        "ax": 128
+      }
+    },
+    {
+      "slot": 128,
+      "field": "_saved_actor_lotag",
+      "value": 11877,
+      "piece": "store",
+      "symbol": "board_actor_word_sequence_22c43_",
+      "public": "board_actor_word_sequence_",
+      "begin": 592,
+      "end": 600,
+      "address": 142403,
+      "size": 8,
+      "live_in": {
+        "edx": 128,
+        "di": 11877
+      }
+    },
+    {
+      "slot": 130,
+      "field": "_actor_health",
+      "value": 1000,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_22ef5_",
+      "public": "board_actor_word_sequence_",
+      "begin": 605,
+      "end": 608,
+      "address": 143093,
+      "size": 3,
+      "live_in": {
+        "ax": 130
+      }
+    },
+    {
+      "slot": 130,
+      "field": "_actor_health",
+      "value": 1000,
+      "piece": "store",
+      "symbol": "board_actor_word_sequence_22efa_",
+      "public": "board_actor_word_sequence_",
+      "begin": 608,
+      "end": 616,
+      "address": 143098,
+      "size": 8,
+      "live_in": {
+        "edx": 130,
+        "si": 1000
+      }
+    },
+    {
+      "slot": 130,
+      "field": "_saved_actor_lotag",
+      "value": 11877,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_22f10_",
+      "public": "board_actor_word_sequence_",
+      "begin": 616,
+      "end": 619,
+      "address": 143120,
+      "size": 3,
+      "live_in": {
+        "ax": 130
+      }
+    },
+    {
+      "slot": 130,
+      "field": "_saved_actor_lotag",
+      "value": 11877,
+      "piece": "store",
+      "symbol": "board_actor_word_sequence_22f15_",
+      "public": "board_actor_word_sequence_",
+      "begin": 619,
+      "end": 627,
+      "address": 143125,
+      "size": 8,
+      "live_in": {
+        "edx": 130,
+        "di": 11877
+      }
+    },
+    {
+      "slot": 146,
+      "field": "_actor_health",
+      "value": 1000,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_231c8_",
+      "public": "board_actor_word_sequence_",
+      "begin": 632,
+      "end": 635,
+      "address": 143816,
+      "size": 3,
+      "live_in": {
+        "ax": 146
+      }
+    },
+    {
+      "slot": 146,
+      "field": "_actor_health",
+      "value": 1000,
+      "piece": "store",
+      "symbol": "board_actor_word_sequence_231cd_",
+      "public": "board_actor_word_sequence_",
+      "begin": 635,
+      "end": 643,
+      "address": 143821,
+      "size": 8,
+      "live_in": {
+        "edx": 146,
+        "si": 1000
+      }
+    },
+    {
+      "slot": 146,
+      "field": "_saved_actor_lotag",
+      "value": 1381,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_231e3_",
+      "public": "board_actor_word_sequence_",
+      "begin": 648,
+      "end": 651,
+      "address": 143843,
+      "size": 3,
+      "live_in": {
+        "ax": 146
+      }
+    },
+    {
+      "slot": 146,
+      "field": "_saved_actor_lotag",
+      "value": 1381,
+      "piece": "store",
+      "symbol": "board_actor_word_sequence_231e8_",
+      "public": "board_actor_word_sequence_",
+      "begin": 651,
+      "end": 659,
+      "address": 143848,
+      "size": 8,
+      "live_in": {
+        "edx": 146,
+        "di": 1381
+      }
+    },
+    {
+      "slot": 148,
+      "field": "_saved_actor_lotag",
+      "value": 13925,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_2348a_",
+      "public": "board_actor_word_sequence_",
+      "begin": 669,
+      "end": 672,
+      "address": 144522,
+      "size": 3,
+      "live_in": {
+        "ax": 148
+      }
+    },
+    {
+      "slot": 148,
+      "field": "_saved_actor_lotag",
+      "value": 13925,
+      "piece": "store",
+      "symbol": "board_actor_word_sequence_2348f_",
+      "public": "board_actor_word_sequence_",
+      "begin": 672,
+      "end": 680,
+      "address": 144527,
+      "size": 8,
+      "live_in": {
+        "edx": 148,
+        "cx": 13925
+      }
+    },
+    {
+      "slot": 150,
+      "field": "_actor_health",
+      "value": 1000,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_23716_",
+      "public": "board_actor_word_sequence_",
+      "begin": 685,
+      "end": 688,
+      "address": 145174,
+      "size": 3,
+      "live_in": {
+        "ax": 150
+      }
+    },
+    {
+      "slot": 150,
+      "field": "_actor_health",
+      "value": 1000,
+      "piece": "store",
+      "symbol": "board_actor_word_sequence_2371b_",
+      "public": "board_actor_word_sequence_",
+      "begin": 688,
+      "end": 696,
+      "address": 145179,
+      "size": 8,
+      "live_in": {
+        "edx": 150,
+        "si": 1000
+      }
+    },
+    {
+      "slot": 150,
+      "field": "_saved_actor_lotag",
+      "value": 18021,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_23731_",
+      "public": "board_actor_word_sequence_",
+      "begin": 701,
+      "end": 704,
+      "address": 145201,
+      "size": 3,
+      "live_in": {
+        "ax": 150
+      }
+    },
+    {
+      "slot": 150,
+      "field": "_saved_actor_lotag",
+      "value": 18021,
+      "piece": "store",
+      "symbol": "board_actor_word_sequence_23736_",
+      "public": "board_actor_word_sequence_",
+      "begin": 704,
+      "end": 712,
+      "address": 145206,
+      "size": 8,
+      "live_in": {
+        "edx": 150,
+        "di": 18021
+      }
+    },
+    {
+      "slot": 154,
+      "field": "_actor_health",
+      "value": 1000,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_23c6b_",
+      "public": "board_actor_word_sequence_",
+      "begin": 717,
+      "end": 720,
+      "address": 146539,
+      "size": 3,
+      "live_in": {
+        "ax": 154
+      }
+    },
+    {
+      "slot": 154,
+      "field": "_actor_health",
+      "value": 1000,
+      "piece": "store",
+      "symbol": "board_actor_word_sequence_23c70_",
+      "public": "board_actor_word_sequence_",
+      "begin": 720,
+      "end": 728,
+      "address": 146544,
+      "size": 8,
+      "live_in": {
+        "edx": 154,
+        "si": 1000
+      }
+    },
+    {
+      "slot": 154,
+      "field": "_saved_actor_lotag",
+      "value": 11877,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_23c86_",
+      "public": "board_actor_word_sequence_",
+      "begin": 733,
+      "end": 736,
+      "address": 146566,
+      "size": 3,
+      "live_in": {
+        "ax": 154
+      }
+    },
+    {
+      "slot": 154,
+      "field": "_saved_actor_lotag",
+      "value": 11877,
+      "piece": "store",
+      "symbol": "board_actor_word_sequence_23c8b_",
+      "public": "board_actor_word_sequence_",
+      "begin": 736,
+      "end": 744,
+      "address": 146571,
+      "size": 8,
+      "live_in": {
+        "edx": 154,
+        "di": 11877
+      }
+    },
+    {
+      "slot": 157,
+      "field": "_actor_health",
+      "value": 1000,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_23f3d_",
+      "public": "board_actor_word_sequence_",
+      "begin": 749,
+      "end": 752,
+      "address": 147261,
+      "size": 3,
+      "live_in": {
+        "ax": 157
+      }
+    },
+    {
+      "slot": 157,
+      "field": "_actor_health",
+      "value": 1000,
+      "piece": "store",
+      "symbol": "board_actor_word_sequence_23f42_",
+      "public": "board_actor_word_sequence_",
+      "begin": 752,
+      "end": 760,
+      "address": 147266,
+      "size": 8,
+      "live_in": {
+        "edx": 157,
+        "si": 1000
+      }
+    },
+    {
+      "slot": 157,
+      "field": "_saved_actor_lotag",
+      "value": 1381,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_23f58_",
+      "public": "board_actor_word_sequence_",
+      "begin": 765,
+      "end": 768,
+      "address": 147288,
+      "size": 3,
+      "live_in": {
+        "ax": 157
+      }
+    },
+    {
+      "slot": 157,
+      "field": "_saved_actor_lotag",
+      "value": 1381,
+      "piece": "store",
+      "symbol": "board_actor_word_sequence_23f5d_",
+      "public": "board_actor_word_sequence_",
+      "begin": 768,
+      "end": 776,
+      "address": 147293,
+      "size": 8,
+      "live_in": {
+        "edx": 157,
+        "di": 1381
+      }
+    },
+    {
+      "slot": 159,
+      "field": "_saved_actor_lotag",
+      "value": 6245,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_241ec_",
+      "public": "board_actor_word_sequence_",
+      "begin": 786,
+      "end": 789,
+      "address": 147948,
+      "size": 3,
+      "live_in": {
+        "ax": 159
+      }
+    },
+    {
+      "slot": 159,
+      "field": "_saved_actor_lotag",
+      "value": 6245,
+      "piece": "store",
+      "symbol": "board_actor_word_sequence_241f1_",
+      "public": "board_actor_word_sequence_",
+      "begin": 789,
+      "end": 797,
+      "address": 147953,
+      "size": 8,
+      "live_in": {
+        "edx": 159,
+        "cx": 6245
+      }
+    },
+    {
+      "slot": 209,
+      "field": "_saved_actor_lotag",
+      "value": 1381,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_24cc1_",
+      "public": "board_actor_word_sequence_",
+      "begin": 804,
+      "end": 807,
+      "address": 150721,
+      "size": 3,
+      "live_in": {
+        "ax": 209
+      }
+    },
+    {
+      "slot": 177,
+      "field": "_actor_health",
+      "value": 1000,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_2520d_",
+      "public": "board_actor_word_sequence_",
+      "begin": 820,
+      "end": 823,
+      "address": 152077,
+      "size": 3,
+      "live_in": {
+        "ax": 177
+      }
+    },
+    {
+      "slot": 177,
+      "field": "_actor_health",
+      "value": 1000,
+      "piece": "store",
+      "symbol": "board_actor_word_sequence_25212_",
+      "public": "board_actor_word_sequence_",
+      "begin": 823,
+      "end": 831,
+      "address": 152082,
+      "size": 8,
+      "live_in": {
+        "edx": 177,
+        "si": 1000
+      }
+    },
+    {
+      "slot": 177,
+      "field": "_saved_actor_lotag",
+      "value": 1381,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_25228_",
+      "public": "board_actor_word_sequence_",
+      "begin": 831,
+      "end": 834,
+      "address": 152104,
+      "size": 3,
+      "live_in": {
+        "ax": 177
+      }
+    },
+    {
+      "slot": 177,
+      "field": "_saved_actor_lotag",
+      "value": 1381,
+      "piece": "store",
+      "symbol": "board_actor_word_sequence_2522d_",
+      "public": "board_actor_word_sequence_",
+      "begin": 834,
+      "end": 842,
+      "address": 152109,
+      "size": 8,
+      "live_in": {
+        "edx": 177,
+        "di": 1381
+      }
+    },
+    {
+      "slot": 179,
+      "field": "_actor_health",
+      "value": 1000,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_254e5_",
+      "public": "board_actor_word_sequence_",
+      "begin": 847,
+      "end": 850,
+      "address": 152805,
+      "size": 3,
+      "live_in": {
+        "ax": 179
+      }
+    },
+    {
+      "slot": 179,
+      "field": "_actor_health",
+      "value": 1000,
+      "piece": "store",
+      "symbol": "board_actor_word_sequence_254ea_",
+      "public": "board_actor_word_sequence_",
+      "begin": 850,
+      "end": 858,
+      "address": 152810,
+      "size": 8,
+      "live_in": {
+        "edx": 179,
+        "si": 1000
+      }
+    },
+    {
+      "slot": 179,
+      "field": "_saved_actor_lotag",
+      "value": 1381,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_25500_",
+      "public": "board_actor_word_sequence_",
+      "begin": 858,
+      "end": 861,
+      "address": 152832,
+      "size": 3,
+      "live_in": {
+        "ax": 179
+      }
+    },
+    {
+      "slot": 179,
+      "field": "_saved_actor_lotag",
+      "value": 1381,
+      "piece": "store",
+      "symbol": "board_actor_word_sequence_25505_",
+      "public": "board_actor_word_sequence_",
+      "begin": 861,
+      "end": 869,
+      "address": 152837,
+      "size": 8,
+      "live_in": {
+        "edx": 179,
+        "di": 1381
+      }
+    },
+    {
+      "slot": 183,
+      "field": "_actor_health",
+      "value": 1000,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_25a5f_",
+      "public": "board_actor_word_sequence_",
+      "begin": 874,
+      "end": 877,
+      "address": 154207,
+      "size": 3,
+      "live_in": {
+        "ax": 183
+      }
+    },
+    {
+      "slot": 183,
+      "field": "_actor_health",
+      "value": 1000,
+      "piece": "store",
+      "symbol": "board_actor_word_sequence_25a64_",
+      "public": "board_actor_word_sequence_",
+      "begin": 877,
+      "end": 885,
+      "address": 154212,
+      "size": 8,
+      "live_in": {
+        "edx": 183,
+        "si": 1000
+      }
+    },
+    {
+      "slot": 183,
+      "field": "_saved_actor_lotag",
+      "value": 6757,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_25a7a_",
+      "public": "board_actor_word_sequence_",
+      "begin": 890,
+      "end": 893,
+      "address": 154234,
+      "size": 3,
+      "live_in": {
+        "ax": 183
+      }
+    },
+    {
+      "slot": 183,
+      "field": "_saved_actor_lotag",
+      "value": 6757,
+      "piece": "store",
+      "symbol": "board_actor_word_sequence_25a7f_",
+      "public": "board_actor_word_sequence_",
+      "begin": 893,
+      "end": 901,
+      "address": 154239,
+      "size": 8,
+      "live_in": {
+        "edx": 183,
+        "di": 6757
+      }
+    },
+    {
+      "slot": 184,
+      "field": "_actor_health",
+      "value": 1000,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_25bbb_",
+      "public": "board_actor_word_sequence_",
+      "begin": 906,
+      "end": 909,
+      "address": 154555,
+      "size": 3,
+      "live_in": {
+        "ax": 184
+      }
+    },
+    {
+      "slot": 185,
+      "field": "_actor_health",
+      "value": 1000,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_25d1c_",
+      "public": "board_actor_word_sequence_",
+      "begin": 924,
+      "end": 927,
+      "address": 154908,
+      "size": 3,
+      "live_in": {
+        "ax": 185
+      }
+    },
+    {
+      "slot": 185,
+      "field": "_actor_health",
+      "value": 1000,
+      "piece": "store",
+      "symbol": "board_actor_word_sequence_25d21_",
+      "public": "board_actor_word_sequence_",
+      "begin": 927,
+      "end": 935,
+      "address": 154913,
+      "size": 8,
+      "live_in": {
+        "edx": 185,
+        "si": 1000
+      }
+    },
+    {
+      "slot": 185,
+      "field": "_saved_actor_lotag",
+      "value": 11877,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_25d37_",
+      "public": "board_actor_word_sequence_",
+      "begin": 940,
+      "end": 943,
+      "address": 154935,
+      "size": 3,
+      "live_in": {
+        "ax": 185
+      }
+    },
+    {
+      "slot": 185,
+      "field": "_saved_actor_lotag",
+      "value": 11877,
+      "piece": "store",
+      "symbol": "board_actor_word_sequence_25d3c_",
+      "public": "board_actor_word_sequence_",
+      "begin": 943,
+      "end": 951,
+      "address": 154940,
+      "size": 8,
+      "live_in": {
+        "edx": 185,
+        "di": 11877
+      }
+    },
+    {
+      "slot": 189,
+      "field": "_actor_health",
+      "value": 1000,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_2627d_",
+      "public": "board_actor_word_sequence_",
+      "begin": 958,
+      "end": 961,
+      "address": 156285,
+      "size": 3,
+      "live_in": {
+        "ax": 189
+      }
+    },
+    {
+      "slot": 189,
+      "field": "_saved_actor_lotag",
+      "value": 13925,
+      "piece": "index",
+      "symbol": "board_actor_word_sequence_26298_",
+      "public": "board_actor_word_sequence_",
+      "begin": 974,
+      "end": 977,
+      "address": 156312,
+      "size": 3,
+      "live_in": {
+        "ax": 189
+      }
+    },
+    {
+      "slot": 189,
+      "field": "_saved_actor_lotag",
+      "value": 13925,
+      "piece": "store",
+      "symbol": "board_actor_word_sequence_2629d_",
+      "public": "board_actor_word_sequence_",
+      "begin": 977,
+      "end": 985,
+      "address": 156317,
+      "size": 8,
+      "live_in": {
+        "edx": 189,
+        "si": 13925
+      }
+    }
+  ]
+}
