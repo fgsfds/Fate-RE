@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3456,
-  "unique_code_bytes": 134187,
-  "le_pointers": 6933,
+  "routines": 3449,
+  "unique_code_bytes": 134148,
+  "le_pointers": 6932,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -42898,66 +42898,6 @@
       "le_pointers": 0
     },
     {
-      "symbol": "apply_video_retained_27",
-      "source": "src/fate/apply_video_mode.asm",
-      "binary": "apply_video_mode.bin",
-      "sha256": "ef9a3e8d762249e9d6cb082c2d3295037692e4588e11a5eecfdc25410b353f1c",
-      "bytes": 4,
-      "raw_offset": "0x5c75d",
-      "loaded_address": "0x3715d",
-      "public_entry": "0x3715d",
-      "binary_offset": 113,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "apply_video_retained_34",
-      "source": "src/fate/apply_video_mode.asm",
-      "binary": "apply_video_mode.bin",
-      "sha256": "b037b13285d97fd6f7a3789cfb3fdd24740642b01ed42d89870ef673dc1fcee9",
-      "bytes": 4,
-      "raw_offset": "0x5c76a",
-      "loaded_address": "0x3716a",
-      "public_entry": "0x3716a",
-      "binary_offset": 126,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "apply_video_retained_8f",
-      "source": "src/fate/apply_video_mode.asm",
-      "binary": "apply_video_mode.bin",
-      "sha256": "7d96ad057519dab8d7963b7a3ebc0688fac8527b97b37bf6f4d55942886cb23d",
-      "bytes": 6,
-      "raw_offset": "0x5c7c5",
-      "loaded_address": "0x371c5",
-      "public_entry": "0x371c5",
-      "binary_offset": 217,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "apply_video_retained_99",
-      "source": "src/fate/apply_video_mode.asm",
-      "binary": "apply_video_mode.bin",
-      "sha256": "e0c549bab6e4b544d04ad81e737549330692f251437ef2718531c611d63f230f",
-      "bytes": 5,
-      "raw_offset": "0x5c7cf",
-      "loaded_address": "0x371cf",
-      "public_entry": "0x371cf",
-      "binary_offset": 227,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "apply_video_retained_12b",
-      "source": "src/fate/apply_video_mode.asm",
-      "binary": "apply_video_mode.bin",
-      "sha256": "64dd0a859562e8fdb11f517b18abe886df82ba88f7a159e7a4bfaeaff2d05657",
-      "bytes": 5,
-      "raw_offset": "0x5c861",
-      "loaded_address": "0x37261",
-      "public_entry": "0x37261",
-      "binary_offset": 373,
-      "le_pointers": 0
-    },
-    {
       "symbol": "apply_video_retained_143",
       "source": "src/fate/apply_video_mode.asm",
       "binary": "apply_video_mode.bin",
@@ -43207,30 +43147,6 @@
       "loaded_address": "0x37463",
       "public_entry": "0x37463",
       "binary_offset": 887,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "apply_video_retained_337",
-      "source": "src/fate/apply_video_mode.asm",
-      "binary": "apply_video_mode.bin",
-      "sha256": "2c7dffa8a7d5b0973681c8b0ff026ca40fdddc74433a38b18357dcc568559e4a",
-      "bytes": 10,
-      "raw_offset": "0x5ca6d",
-      "loaded_address": "0x3746d",
-      "public_entry": "0x3746d",
-      "binary_offset": 897,
-      "le_pointers": 1
-    },
-    {
-      "symbol": "apply_video_retained_349",
-      "source": "src/fate/apply_video_mode.asm",
-      "binary": "apply_video_mode.bin",
-      "sha256": "04204f618a05b9a3d0b067e88cd12b0be161f8bb644d65a3e9db78c749dc110f",
-      "bytes": 5,
-      "raw_offset": "0x5ca7f",
-      "loaded_address": "0x3747f",
-      "public_entry": "0x3747f",
-      "binary_offset": 915,
       "le_pointers": 0
     },
     {

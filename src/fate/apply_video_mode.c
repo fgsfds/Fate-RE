@@ -33,6 +33,10 @@ extern void prompt_video_settings(short);
 extern int getch(void);
 #pragma aux getch modify exact [eax];
 
+/* Materialize the Boolean as an int in EAX before passing its low word. */
+extern int video_boolean_in_eax(int);
+#pragma aux video_boolean_in_eax = "" parm [eax] value [eax] modify exact [];
+
 void apply_video_mode(void);
 #pragma aux apply_video_mode modify exact [eax];
 
@@ -82,7 +86,7 @@ void apply_video_mode(void)
         }
             break;
         }
-        prompt_video_settings((short)!choosing_resolution);
+        prompt_video_settings((short)video_boolean_in_eax(!choosing_resolution));
 
         key = (unsigned int)getch();
         switch (key) {
