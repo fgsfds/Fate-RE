@@ -2100,18 +2100,10 @@ section .retained_8_7 align=1 vstart=0x21179 follows=.retained_8_6
     movsx ebx, ax
     mov [edx + actor_mode], cl
 
-section .retained_8_8 align=1 vstart=0x21257 follows=.retained_8_7
-    mov esi, 0x8f8
-
-section .retained_8_9 align=1 vstart=0x21287 follows=.retained_8_8
-    mov [nosplit edx*2 + mode_two_tile], si
-
-section .retained_8_10 align=1 vstart=0x21299 follows=.retained_8_9
+section .retained_8_10 align=1 vstart=0x21299 follows=.retained_8_7
     movsx ebx, ax
-    mov [nosplit edx*2 + mode_three_tile], si
 
-section .retained_8_11 align=1 vstart=0x212ae follows=.retained_8_10
-    mov [nosplit edx*2 + mode_four_tile], si
+section .retained_8_11 align=1 vstart=0x212b6 follows=.retained_8_10
     mov edx, ebx
 
 section .retained_8_12 align=1 vstart=0x212bb follows=.retained_8_11
@@ -2168,10 +2160,7 @@ section .retained_9 align=1 vstart=0x212e0 follows=.retained_8_13
     xor bl, bl
     mov [edx + actor_mode], bl
 
-section .retained_9_1 align=1 vstart=0x213a4 follows=.retained_9
-    mov edi, 0x8f8
-
-section .retained_9_2 align=1 vstart=0x213ab follows=.retained_9_1
+section .retained_9_2 align=1 vstart=0x213ab follows=.retained_9
     movsx ebx, ax
 
 section .retained_9_3 align=1 vstart=0x213bd follows=.retained_9_2
@@ -2179,13 +2168,8 @@ section .retained_9_3 align=1 vstart=0x213bd follows=.retained_9_2
 
 section .retained_9_4 align=1 vstart=0x213d1 follows=.retained_9_3
     movsx ebx, ax
-    mov [nosplit edx*2 + mode_two_tile], di
 
-section .retained_9_5 align=1 vstart=0x213e6 follows=.retained_9_4
-    mov [nosplit edx*2 + mode_three_tile], di
-
-section .retained_9_6 align=1 vstart=0x213f8 follows=.retained_9_5
-    mov [nosplit edx*2 + mode_four_tile], di
+section .retained_9_6 align=1 vstart=0x21400 follows=.retained_9_4
     mov edx, ebx
 
 section .retained_9_7 align=1 vstart=0x21405 follows=.retained_9_6
