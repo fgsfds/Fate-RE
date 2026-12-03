@@ -2,7 +2,6 @@
 
 Accepted baseline: [c73f85c](https://github.com/fgsfds/Fate-RE/commit/c73f85c911e64d360a5353b0a8fcbea042e993e2).
 The 741,347-byte executable matches the pinned image, including relocations.
-Full validation: 901 tests, 402 fixtures, 899 compiler units.
 
 | Attribution | Bytes | CODE |
 | --- | ---: | ---: |

@@ -119,12 +119,12 @@ def main():
     write_json(build / 'validation.json', dict(status='pending', mode=mode))
     verify_inputs()
     snapshot = validation_inputs()
-    dependencies = ensure_dependencies(args.dependencies) if args.full else None
+    dependencies = ensure_dependencies(args.dependencies, capstone_only=not args.full)
     if dependencies is not None:
         print(f'Dependencies: {dependencies}', flush=True)
-    # Exact builds need only stdlib; emulator dependencies belong to the opt-in
-    # regression suite. Preserve the interpreter's environment without -O.
-    env = python_environment(dependencies) if dependencies is not None else dict(os.environ)
+    # Linking frozen compiler contexts uses Capstone even in exact mode.
+    # Unicorn remains exclusive to the opt-in regression environment.
+    env = python_environment(dependencies)
     env.pop('PYTHONOPTIMIZE', None)
     runner = StageRunner(build, env)
     if args.full:

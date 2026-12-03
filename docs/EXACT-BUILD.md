@@ -15,7 +15,8 @@ It checks the pinned size of 741,347 bytes and SHA-256
 Use `--resume` to rebuild and recheck image identity while reusing only verified compiler and
 NASM outputs, or use `--build work/<new-name>` for another clean build.
 Default validation is exact-image acceptance only: no unit-test suite, behavioral
-fixtures, test-wheel installation, or game smoke. Add `--full --jobs 4` for the
+fixtures or game smoke. Pinned Capstone supports linker context guards;
+Unicorn is installed only for full validation. Add `--full --jobs 4` for the
 broad regression suite on tooling changes or periodic checkpoints; fixtures then
 run concurrently. Smoke requires the separate, explicit `--full --smoke` option
 and is skipped for the current restoration task.

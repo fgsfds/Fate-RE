@@ -103,7 +103,7 @@ class ValidationModes(unittest.TestCase):
     def test_default_exact_skips_regression_suites_and_smoke(self):
         self.run_main()
         self.assertEqual(self.stages(), ['compile', 'assemble', 'link'])
-        for name in ('ensure_dependencies', 'run_fixtures', 'verify_code_inventory'):
+        for name in ('run_fixtures', 'verify_code_inventory'):
             self.mocks[name].assert_not_called()
         self.assertEqual(self.mocks['verify_inputs'].call_count, 2)
         self.assertEqual(self.mocks['assert_fresh'].call_count, 2)
@@ -111,7 +111,8 @@ class ValidationModes(unittest.TestCase):
         self.assertEqual((report['status'], report['mode']), ('passed', 'exact'))
         self.assertTrue(report['whole_image_verified'])
         self.assertFalse(report['regression_checks'])
-        self.assertIsNone(report['dependencies'])
+        self.mocks['ensure_dependencies'].assert_called_once_with(None, capstone_only=True)
+        self.assertEqual(report['dependencies'], str(self.root / 'deps'))
         self.assertNotIn('c.json', report['artifact_hashes'])
         self.assertEqual(report['game_smoke'], 'skipped (opt-in)')
 

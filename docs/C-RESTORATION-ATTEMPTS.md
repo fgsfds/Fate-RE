@@ -27,7 +27,7 @@ before repeating a matrix.
 - **Sign branches:** crusher distance, `getangle` and `initksqrt` C forms use
   JGE rather than JNS, or labs emits CDQ/XOR/SUB. Require a defined TEST/JNS/NEG
   witness before another whole trial. `work/engine-inline-next/notes.md`.
-- **EBP boundaries:** tested proximity-sight, DOS parser cursor and descriptor
+- **EBP boundaries:** tested proximity-sight (`cansee` callers), DOS parser cursor and descriptor
   writer parameter/modify forms fail E1122; the sight-call size variant instead
   consumes live sector ECX. Recover natural allocation and truthful ABI.
   Public EBP results have specific verified exceptions; see the technique guide.
@@ -103,7 +103,8 @@ before repeating a matrix.
 - **`drawmasks`:** whole sort changes entry jump +0x168 and EBP index +0x177.
   Test the older 44-byte comparator's pointer/index lifetimes in the shared
   frame and `transmaskvline2` return. `work/drawmasks-source/v041.dis`.
-- **Plane panning/ceiling scan:** splitting hoists ceiling XOR before X shift,
+- **Plane panning/ceiling scan** (`ceilscan_begin_spans_`, `florscan_begin_spans_`):
+  splitting hoists ceiling XOR before X shift,
   or MOV CL,BL before floor Y shifts; a C clear crosses its preceding store.
   Isolated scan JGE becomes short instead of near. Recover real count/store
   dependencies and branch layout. `work/dsh-r4-tails/`,
@@ -217,7 +218,7 @@ before repeating a matrix.
 
 ## Menus and gameplay rendering
 
-- **Menu entry/glyph/main guard:** staging reorders ESI row/count/EDI/EBP,
+- **Menu loop entry (`run_menu_loop`)/glyph/main guard:** staging reorders ESI row/count/EDI/EBP,
   spills loop/font indices, or merges the false-path two-byte JMP. Keep true row/
   argument lifetimes and branch width. `work/menu-guard-handoff.json`.
 - **Menu entries/loop:** LOCAL52 uses 56 vs 24 locals and Y at ESP+0x34;

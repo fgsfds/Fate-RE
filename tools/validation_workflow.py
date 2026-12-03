@@ -32,7 +32,7 @@ def dependency_files(directory):
             and p.name != 'dependencies.json'}
 
 
-def ensure_dependencies(directory=None):
+def ensure_dependencies(directory=None, *, capstone_only=False):
     wheels = TOOLS / 'inputs/wheels'
     pins = dict(line.split('  ', 1)[::-1] for line in
                 (TOOLS / 'inputs.sha256').read_text(encoding='ascii').splitlines())
@@ -41,6 +41,10 @@ def ensure_dependencies(directory=None):
             raise ValueError('Pinned dependency wheel changed: ' + wheel.name)
     identity = dict(python=sys.implementation.cache_tag, machine=platform.machine(),
                     wheels={p.name: digest(p) for p in sorted(wheels.glob('*.whl'))})
+    full_identity = identity
+    packages = ['capstone==5.0.9'] if capstone_only else ['unicorn==2.1.4', 'capstone==5.0.9']
+    if capstone_only:
+        identity = dict(identity, packages=packages)
     key = sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()[:20]
     directory = Path(directory or ROOT / 'work/cache/python' / key).resolve()
     record = directory / 'dependencies.json'
@@ -48,14 +52,16 @@ def ensure_dependencies(directory=None):
         if not record.is_file():
             raise ValueError(f'Incomplete/unmanaged dependency cache: {directory}; choose another directory')
         state = json.loads(record.read_text(encoding='utf-8'))
-        if state['identity'] != identity or state['files'] != dependency_files(directory):
+        # A fully verified regression cache is a valid superset for exact builds.
+        compatible = state['identity'] == identity or capstone_only and state['identity'] == full_identity
+        if not compatible or state['files'] != dependency_files(directory):
             raise ValueError(f'Dependency cache changed: {directory}; choose another directory')
     else:
         directory.mkdir(parents=True)
         result = subprocess.run(
             [sys.executable, '-m', 'pip', 'install', '--disable-pip-version-check',
              '--no-index', '--find-links', wheels, '--target', directory,
-             'unicorn==2.1.4', 'capstone==5.0.9'],
+             *packages],
             cwd=ROOT, capture_output=True, text=True)
         if result.returncode:
             (directory / 'install.log').write_text(result.stdout + result.stderr, encoding='utf-8')

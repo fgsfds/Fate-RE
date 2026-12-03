@@ -137,7 +137,8 @@ python tools/restore.py doctor --build work/<batch>
 ```
 
 Default validation builds current sources and verifies the pinned whole image,
-including relocations. `--full` adds tests, idioms, inventories and fixtures.
+including relocations. Pinned Capstone is required by linker guards; Unicorn
+is installed only for full validation. `--full` adds tests, idioms, inventories and fixtures.
 `--clean --build work/<new-name>` forces an uncached build. Freeze source/tool
 inputs during gates. Game smoke requires explicit `--full --smoke`; skip it here.
 

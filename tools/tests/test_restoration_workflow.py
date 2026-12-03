@@ -389,6 +389,30 @@ class DependencyReuse(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'Incomplete/unmanaged'):
                 workflow.ensure_dependencies(self.directory)
 
+    def test_exact_cache_installs_capstone_only_and_cannot_certify_full_dependencies(self):
+        with patch.object(workflow, 'TOOLS', self.root), patch.object(
+                workflow, 'subprocess') as dependency_process:
+            dependency_process.run.side_effect = self.install
+            workflow.ensure_dependencies(self.directory, capstone_only=True)
+            command=dependency_process.run.call_args.args[0]
+            self.assertIn('capstone==5.0.9', command)
+            self.assertNotIn('unicorn==2.1.4', command)
+            workflow.ensure_dependencies(self.directory, capstone_only=True)
+            dependency_process.run.assert_called_once()
+            with self.assertRaisesRegex(ValueError, 'Dependency cache changed'):
+                workflow.ensure_dependencies(self.directory)
+
+    def test_exact_mode_can_reuse_a_verified_full_cache(self):
+        with patch.object(workflow, 'TOOLS', self.root), patch.object(
+                workflow, 'subprocess') as dependency_process:
+            dependency_process.run.side_effect = self.install
+            workflow.ensure_dependencies(self.directory)
+            workflow.ensure_dependencies(self.directory, capstone_only=True)
+            dependency_process.run.assert_called_once()
+            (self.directory / 'module.py').write_text('tampered')
+            with self.assertRaisesRegex(ValueError, 'Dependency cache changed'):
+                workflow.ensure_dependencies(self.directory, capstone_only=True)
+
     def test_python_optimization_environment_is_removed(self):
         with patch.dict(os.environ, {'PYTHONOPTIMIZE': '2'}):
             self.assertNotIn('PYTHONOPTIMIZE', workflow.python_environment(Path('deps')))
