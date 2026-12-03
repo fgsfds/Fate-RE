@@ -43,6 +43,9 @@
   probe sequences and full logs in ignored `work/`. Omit generic advice,
   speculative tips, long instruction dumps, exhaustive case lists, rolling test
   counts, per-batch byte totals and workflow benchmark narratives.
+- Record a failed attempt only when it rules out a plausible future approach or
+  gives a reproducible mismatch and an evidenced next probe. Keep inconclusive
+  trials, routine compile errors and superseded variants in ignored `work/`.
 - Keep each unresolved attempt to roughly 2–4 sentences: target, nondefault flags
   or variant, first meaningful mismatch, next evidenced probe and one evidence
   path if needed. Merge equivalent failures; update only when evidence changes
@@ -62,3 +65,6 @@
   reproducibility need does it serve, and is that information already available?
   Delete additions without a concrete answer, stale claims and duplicate text;
   check affected links. Unchanged decisions, instructions and metrics need no update.
+- Do not satisfy a docs checklist by adding boilerplate: no “no changes” entries,
+  repeated validation summaries or new rules restating existing policy. A docs-only
+  cleanup should reduce total narrative text unless preserving a missing constraint.

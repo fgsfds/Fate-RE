@@ -469,7 +469,7 @@ engine/pallook pallook
 fate/record_lookups reclook
 fate/spawn_template_sprite spawn
 fate/teleport_sprite telepspr
-fate/restore_board_actor_sprites boardact
+fate/restore_board_actor_sprites boardact /4r /s /bt=dos
 fate/sprite_blast blast /3r /s /or /bt=dos
 fate/update_palette_fade fadeupd /3r /s /or /bt=dos
 fate/run_recorded_session playrec /3r /s /or /bt=dos

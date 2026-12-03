@@ -58,7 +58,7 @@ def signed(value):
     return value - 0x100000000 if value & 0x80000000 else value
 
 
-def exercise(body, actor, kind, actor_board, sector, *, mode=2, tile=ACTOR_TILE):
+def exercise(body, actor, kind, actor_board, sector, *, mode=2, tile=ACTOR_TILE, sector_seed=None, preserve_sector=False):
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
     cpu.mem_map(0x10000, 0x3f0000)
     cpu.mem_write(ENTRY, body)
@@ -108,8 +108,15 @@ def exercise(body, actor, kind, actor_board, sector, *, mode=2, tile=ACTOR_TILE)
         eax, edx, ebx = (machine.reg_read(reg) for reg in
                          (UC_X86_REG_EAX, UC_X86_REG_EDX, UC_X86_REG_EBX))
         if name == 'updatesector_':
+            # Six saved registers and the 24-byte frame put sector at ESP+4.
+            assert ebx == STACK - 44, 'sector pointer escaped the automatic frame'
             calls.append(('locate', signed(eax), signed(edx)))
-            machine.mem_write(ebx, pack('<h', sector))
+            if sector_seed is not None:
+                assert unpack('<h', machine.mem_read(ebx, 2))[0] == sector_seed
+            if preserve_sector:
+                assert sector_seed == sector
+            else:
+                machine.mem_write(ebx, pack('<h', sector))
         elif name == 'insertsprite_':
             calls.append(('insert', eax, edx))
             write('_restored_sprite', '<h', eax, 44 * SPRITE + 24)
@@ -130,10 +137,15 @@ def exercise(body, actor, kind, actor_board, sector, *, mode=2, tile=ACTOR_TILE)
         cpu.mem_write(address, b'\xc3')
         cpu.hook_add(UC_HOOK_CODE, hook, user_data=name, begin=address, end=address)
     cpu.reg_write(UC_X86_REG_ESP, STACK)
+    # Maximum depth: saves (24), locals (24), diagnostic args (20), CALL (4).
+    cpu.mem_write(STACK - 256, b'\xa7' * 256)
+    if sector_seed is not None:
+        cpu.mem_write(STACK - 44, pack('<h', sector_seed))
     cpu.mem_write(STACK, pack('<I', STOP) + b'\xa5' * 16)
     for i, register in enumerate(REGISTERS, 1):
         cpu.reg_write(register, 0x88880000 | i)
     cpu.emu_start(ENTRY, STOP, count=15000)
+    assert cpu.mem_read(STACK - 256, 184) == b'\xa7' * 184
     if not fatal:
         assert cpu.reg_read(UC_X86_REG_EIP) == STOP
         assert cpu.reg_read(UC_X86_REG_ESP) == STACK + 4
@@ -198,10 +210,15 @@ def check(executable, obj):
     for body in (original, relocated):
         for actor,mode,tile in boundaries:
             assert exercise(body,actor,1,BOARD,SECTOR,mode=mode,tile=tile)==[locate,insert]
+        # Model updatesector's early return retaining the caller's raw slot.
+        assert exercise(body, 5, 1, BOARD, SECTOR, sector_seed=SECTOR,
+                        preserve_sector=True) == [locate, insert]
+        # A negative incoming slot reaches normal write-back, not early return.
+        assert exercise(body, 5, 3, BOARD, -1, sector_seed=-1) == [locate, ('format', 5, *ORIGIN[:2])]
         for inputs, expected in cases:
             result = exercise(body, *inputs)
             assert result == expected, (inputs, result, expected)
-    print(f'PASS: {SIZE} exact bytes, {len(refs)} LE relocations, {len(cases)+len(boundaries)} board actor scenarios for original and C')
+    print(f'PASS: {SIZE} exact bytes, {len(refs)} LE relocations, {len(cases)+len(boundaries)+2} board actor scenarios for original and C')
 
 
 if __name__ == '__main__':

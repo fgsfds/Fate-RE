@@ -164,11 +164,6 @@ before repeating a matrix.
   storing the immediate; keeping AX live only adds slot save/restore. Inspect the
   saved renewed-index candidate before another probe.
   `work/actor-106-y-next/HANDOFF.md`.
-- **Sprite-restore frame:** a behavior-passing automatic-frame model emits 701
-  bytes (target 698); template offset `0x268a0` switches to EAX scratch/LEA.
-  Further staging spills the sprite index and breaks later raw-register reads.
-  Recover named index lifetimes before more allocation probes;
-  `work/restore-native-frame-next/final-template-stages.md`.
 - **`collect_input_`:** broad locals spill matched operations; button mask uses
   AND EAX,0xff instead of AH clear/AL mask/CWDE, toggle uses MOV AL/AND rather
   than XOR/MOV. Recover cursor CH/BL and DL/AL roles, run/turn predicates and

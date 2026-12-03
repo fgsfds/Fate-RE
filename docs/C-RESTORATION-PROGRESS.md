@@ -4,18 +4,18 @@ The 741,347-byte executable matches the pinned image, including relocations.
 
 | Attribution | Bytes | CODE |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 263,890 | 63.643% |
-| Inline assembly in C objects | 23,562 | 5.683% |
+| Compiler-generated instructions | 263,993 | 63.668% |
+| Inline assembly in C objects | 23,459 | 5.658% |
 | Standalone assembly | 125,098 | 30.170% |
 | Unattributed instructions and tables | 2,089 | 0.504% |
 
-Remaining assembly including inline: **148,660 bytes (35.853%)**.
+Remaining assembly including inline: **148,557 bytes (35.828%)**.
 Unknowns comprise 1,688 instruction bytes in 61 spans and 401 table bytes;
 they receive no native-C credit. C-object inventory coverage (69.83%) includes
 inline assembly and must not be reported as assembly-free C.
 
-Evidence: `work/restore-active-tile-build/validation.json`,
-`work/restore-active-tile-audit-final.json`.
+Evidence: `work/restore-natural-frame-build/validation.json`,
+`work/restore-natural-frame-audit-final.json`.
 Ignored scratch may be absent in a fresh checkout; regenerate attribution using
 [RECONSTRUCTION.md](RECONSTRUCTION.md#inline-assembly-audit).
 
