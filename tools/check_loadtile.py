@@ -206,6 +206,8 @@ def check(executable, obj):
     candidate, _ = bind_leaf_details(obj, 'loadtile_', DATA, address=ENTRY, functions=FUNCTIONS)
     mapped = image(executable)
     original = bytes(mapped[ENTRY:ENTRY + SIZE])
+    fmt = DATA['_tile_load_message']
+    assert bytes(mapped[fmt:fmt + 32]).split(b'\0', 1)[0] == b'Tile:%ld\n'
     epilogue = bytes(mapped[FINISH:FINISH + 7])
     assert epilogue == bytes.fromhex('5d5f5e5a595bc3')
     cases = [Case(tile=n) for n in (-32768, -1, 4096, 32767)] + [
@@ -227,7 +229,8 @@ def check(executable, obj):
         for old_handle in (-1, 11):
             case = Case(archive=archive, current=-1, handle=old_handle,
                         tile=4095 if archive & 1 else 0,
-                        cached=bool(archive & 2), offset=archive * 13)
+                        cached=bool(archive & 2), offset=archive * 13,
+                        debug=bool(archive & 4))
             for body in (original, candidate):
                 exercise(body, epilogue, case)
     print(f'PASS: {SIZE} exact bytes, {len(refs)} LE pointers, {len(cases)} ART/cache and 512 archive-byte cases for original and C')

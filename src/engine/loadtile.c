@@ -20,8 +20,8 @@ extern void faketimerhandler(void);
 #pragma aux faketimerhandler modify exact [eax];
 extern void allocache(void *slot, long size, void *lock);
 #pragma aux allocache parm [eax] [edx] [ebx] modify exact [eax edx ebx];
-extern void printf(void);
-#pragma aux printf modify exact [eax];
+extern int printf(const char *, ...);
+#pragma aux printf parm caller [] modify exact [eax];
 
 /* Preserve the shared return frame and reject IDs outside the tile table. */
 extern void begin_tile_load(short tile);
@@ -36,9 +36,6 @@ extern long load_tile_height(long height);
 #pragma aux load_tile_height = "" parm [esi] value [esi] modify exact [];
 extern void validate_tile_bytes(long bytes);
 #pragma aux validate_tile_bytes = "test esi,esi" "jle finish_tile_load" parm [esi] modify exact [];
-extern long read_new_art_number(void);
-#pragma aux read_new_art_number = "mov bl,[ebx+art_tile_file]" "mov edx,loaded_art_number" "and ebx,255" \
-    value [ebx] modify exact [edx ebx];
 extern long current_art_number(void);
 #pragma aux current_art_number = value [edx] modify exact [];
 extern long art_handle_in_edi(long handle);
@@ -56,9 +53,6 @@ extern long begin_art_open(void);
 #pragma aux begin_art_open = "xor edx,edx" "mov art_file_position,ebp" value [edx] modify exact [edx];
 extern const char *art_open_path(void);
 #pragma aux art_open_path = value [eax] modify exact [];
-extern void print_tile_request(void);
-#pragma aux print_tile_request = "movsx eax,cx" "push eax" "push offset tile_load_message" "call printf" \
-    "add esp,8" modify exact [eax];
 
 extern long tile_cache_byte_offset(void);
 #pragma aux tile_cache_byte_offset = value [ebx] modify exact [];
@@ -87,6 +81,8 @@ extern long art_position_in_eax(long position);
 #pragma aux art_position_in_eax = "" parm [eax] value [eax] modify exact [];
 
 /* These identities bind real values to the original Watcom argument registers. */
+extern unsigned char in_bl(unsigned char);
+#pragma aux in_bl = parm [bl] value [bl] modify exact [];
 extern long in_eax(long);
 #pragma aux in_eax = parm [eax] value [eax] modify exact [];
 extern long in_ebx(long);
@@ -122,7 +118,11 @@ void loadtile(short tile)
     width = load_tile_width(tilesizx[tile_index_in_ebx()]);
     height = load_tile_height(tilesizy[tile_index_in_ebx()]);
     validate_tile_bytes(height * width);
-    if (read_new_art_number() != current_art_number()) {
+    /* Preserve the byte write before clearing the inherited index bits. */
+    in_bl(art_tile_file[ebx_value()]);
+    in_edx(loaded_art_number);
+    in_ebx(ebx_value() & 255L);
+    if (ebx_value() != current_art_number()) {
         old_handle = art_handle_in_edi(shutdown_art_handle);
         if (old_handle != -1)
             shutdown_close_art(close_art_argument(old_handle));
@@ -146,8 +146,9 @@ void loadtile(short tile)
         shutdown_art_handle = open_tile_art(art_open_path(), begin_art_open());
         faketimerhandler();
     }
+    /* The format's %ld conversion requires a long argument. */
     if (debug_tile_loads)
-        print_tile_request();
+        printf(tile_load_message, in_eax(cx_value()));
 
     cache_tile = in_edx(cx_value());
     in_ebx(cache_tile);
