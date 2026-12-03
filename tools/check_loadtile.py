@@ -222,7 +222,15 @@ def check(executable, obj):
     for case in cases:
         for body in (original, candidate):
             exercise(body, epilogue, case)
-    print(f'PASS: {SIZE} exact bytes, {len(refs)} LE pointers, {len(cases)} modeled ART/cache cases for original and C')
+    # Every serialized archive byte, with and without an existing ART handle.
+    for archive in range(256):
+        for old_handle in (-1, 11):
+            case = Case(archive=archive, current=-1, handle=old_handle,
+                        tile=4095 if archive & 1 else 0,
+                        cached=bool(archive & 2), offset=archive * 13)
+            for body in (original, candidate):
+                exercise(body, epilogue, case)
+    print(f'PASS: {SIZE} exact bytes, {len(refs)} LE pointers, {len(cases)} ART/cache and 512 archive-byte cases for original and C')
 
 
 if __name__ == '__main__':

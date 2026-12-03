@@ -45,20 +45,13 @@ extern long art_handle_in_edi(long handle);
 #pragma aux art_handle_in_edi = "" parm [edi] value [edi] modify exact [];
 extern long close_art_argument(long handle);
 #pragma aux close_art_argument = "mov eax,edi" parm [edi] value [eax] modify exact [eax];
-/* Build the three decimal digits in the current ART archive name. */
-extern char art_ones_digit(void);
-#pragma aux art_ones_digit = "mov edi,10" "mov edx,ebx" "mov eax,ebx" "sar edx,31" \
-    "idiv edi" "add edx,48" value [dl] modify exact [eax edx edi];
-extern char art_tens_digit(void);
-#pragma aux art_tens_digit = "mov edx,ebx" "mov eax,ebx" "sar edx,31" "idiv edi" \
-    "mov edx,eax" "sar edx,31" "idiv edi" "add edx,48" "mov edi,100" \
-    value [dl] modify exact [eax edx edi];
-extern void start_art_hundreds_digit(void);
-#pragma aux start_art_hundreds_digit = "mov edx,ebx" "mov eax,ebx" "sar edx,31" "idiv edi" \
-    modify exact [eax edx];
-extern char art_hundreds_digit(void);
-#pragma aux art_hundreds_digit = "mov edx,eax" "mov ebx,10" "sar edx,31" "idiv ebx" \
-    "xor ebp,ebp" "add edx,48" "mov eax,offset art_filename" value [dl] modify exact [eax edx ebx];
+/* Keep the hundreds divisor separate from EDI's earlier decimal divisor. */
+extern long art_hundreds_divisor(void);
+#pragma aux art_hundreds_divisor = "mov ebx,10" value [ebx] modify exact [ebx];
+/* The saved EBP register carries zero into begin_art_open below, with no
+ * intervening external call. Retain this original Watcom-only dependency. */
+extern long clear_art_position_base(void);
+#pragma aux clear_art_position_base = "xor ebp,ebp" value [ebp] modify exact [];
 extern long begin_art_open(void);
 #pragma aux begin_art_open = "xor edx,edx" "mov art_file_position,ebp" value [edx] modify exact [edx];
 extern const char *art_open_path(void);
@@ -107,6 +100,10 @@ extern long in_eax(long);
 #pragma aux in_eax = parm [eax] value [eax] modify exact [];
 extern long in_ebx(long);
 #pragma aux in_ebx = parm [ebx] value [ebx] modify exact [];
+extern void in_edi(long);
+#pragma aux in_edi = "" parm [edi] modify exact [];
+extern long edi_value(void);
+#pragma aux edi_value = value [edi] modify exact [];
 extern long in_ecx(long);
 #pragma aux in_ecx = parm [ecx] value [ecx] modify exact [];
 extern long in_edx(long);
@@ -138,11 +135,23 @@ void loadtile(short tile)
         old_handle = art_handle_in_edi(shutdown_art_handle);
         if (old_handle != -1)
             shutdown_close_art(close_art_argument(old_handle));
-        art_filename[7] = art_ones_digit();
-        art_filename[6] = art_tens_digit();
-        start_art_hundreds_digit();
-        loaded_art_number = tile_index_in_ebx();
-        art_filename[5] = art_hundreds_digit();
+        /* The archive number in EBX came from the unsigned tile table byte. */
+        in_edi(10);
+        in_edx(ebx_value() % edi_value());
+        in_edx(edx_value() + '0');
+        art_filename[7] = (char)edx_value();
+        in_eax(ebx_value() / edi_value());
+        in_edx(eax_value() % edi_value());
+        in_edx(edx_value() + '0');
+        in_edi(100);
+        art_filename[6] = (char)edx_value();
+        in_eax(ebx_value() / edi_value());
+        loaded_art_number = ebx_value();
+        in_edx(eax_value() % art_hundreds_divisor());
+        clear_art_position_base();
+        in_edx(edx_value() + '0');
+        in_eax((long)art_filename);
+        art_filename[5] = (char)edx_value();
         shutdown_art_handle = open_tile_art(art_open_path(), begin_art_open());
         faketimerhandler();
     }

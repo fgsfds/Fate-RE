@@ -356,7 +356,7 @@ engine/initialize_color_lookup palinit
 engine/getclosestcol closestc
 engine/makepalookup palookmk
 engine/set_vga_vertical_timing vgavtime
-engine/loadtile loadtile
+engine/loadtile loadtile /4r /s /bt=dos
 engine/setviewback viewback
 engine/setviewtotile viewtile
 engine/slope_heights slopepr
