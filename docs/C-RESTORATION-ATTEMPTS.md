@@ -48,10 +48,10 @@ before repeating a matrix.
 - **`step_interleaved_up/down`:** [di] definition parameter is ignored, adding
   stack load, TEST and RET4. **`report_stack_overflow`:** C saves EDX; noreturn
   fails E1169, aborts uses JMP and the intrinsic keeps an extra RET.
-- **Whole `fwrite`:** `/4r /s /or /ms /r /bt=dos` with a typed mutable cursor
-  and real EBX request binding keeps the frame and intrinsic copy. The first
-  remaining mismatch moves the written-count store before the saved-status AND;
-  recover that ordering and binary/text pointer lifetimes before whole retry.
+- **Whole `fwrite`:** the buffered-copy limit loads the remaining count into
+  ESI instead of ECX; post-copy pointer stores and text-mode lifetimes also differ.
+  Recover ECX count and ESI/EDI cursor roles in the
+  [C model](../src/runtime/stdio_write_items.c) before whole retries.
   `work/fwrite-dec03-next/findings.md`.
 - **`strcpy_`:** closest /3r /s /ox or /os pair loop matches allocation but
   changes CMP CL,0 to TEST CL,CL. **`strcat_`:** scalar C loses ES preservation,

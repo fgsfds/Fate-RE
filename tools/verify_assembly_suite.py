@@ -6855,6 +6855,19 @@ for _owner, _copy in (('fread_', 'fread_buffer_copy_'),
         DATA_POINTER_SITES[_symbol] = tuple(site - _a for site in _data if _a <= site < _b)
 
 
+# The C entry owns the original prologue, error exits and request setup.
+_original = next(row for row in ROUTINES if row[0] == 'fwrite_retained_0')
+ROUTINES.remove(_original)
+_name, _source, _file, _base, _size, _fields = _original
+_offset, _group = GROUP_SLICES.pop(_name)
+_data = DATA_POINTER_SITES.pop(_name, ())
+if _base != 0x60944 or _size != 0xdf or _fields or _data:
+    raise ValueError('Unexpected fwrite entry partition')
+ROUTINES.append(('fwrite_retained_66', _source, _file, _base + 102, _size - 102, {}))
+GROUP_SLICES['fwrite_retained_66'] = (_offset + 102, _group)
+DATA_POINTER_SITES['fwrite_retained_66'] = ()
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

@@ -3896,6 +3896,33 @@ for _symbol, _raw in RUNTIME_MEMCPY_REUSED_LEAVES.items():
     LEAF_CODE_SLICES[_symbol] = ('memcpy_', 9, 31, 37)
 
 
+# Natural stdio C entry, retaining the original caller frame and shared return.
+# AND DL and the nonvolatile local zero store are independent. Keep both
+# original placements; the other status stores and the TEST remain ordered.
+FWRITE_ENTRY_PARTS = {
+    'fwrite_header_': (0, 75, 0),
+    'fwrite_status_mask_': (0x4f, 0x52, 0x4b),
+    'fwrite_written_zero_': (0x4b, 0x4f, 0x4e),
+    'fwrite_mode_setup_': (0x52, 0x66, 0x52),
+}
+for _symbol, (_a, _b, _at) in FWRITE_ENTRY_PARTS.items():
+    LEAVES[_symbol] = (0x85f44 + _at, _b - _a)
+    LEAF_CODE_SLICES[_symbol] = ('fwrite_', _a, _b, 484)
+LEAF_CONTEXT_SHA256['fwrite_'] = 'e0f1d6f7e49ee445daf24e7adedb88b8318a2207b0b0d666611b92ed59032556'
+LEAF_SECTION_BRANCHES['fwrite_'] = (484, 487, {
+    0x20: (b'\xe9', 0x1dd, 0x1e0), 0x2e: (b'\xe9', 0x1dd, 0x1e0),
+    0x5c: (b'\x0f\x84', 0x15d, 0x15c),
+})
+LEAF_CONTEXT_RECORDS['fwrite_'] = {'fixups': [[1, 22, 4, 9, True, [5, None], [2, 1], 0, 'set_errno_'],
+            [1, 60, 4, 9, True, [5, None], [2, 2], 0, 'allocate_stream_buffer_'],
+            [1, 150, 4, 9, True, [5, None], [2, 3], 0, 'write_'],
+            [1, 184, 4, 9, True, [5, None], [2, 1], 0, 'set_errno_'],
+            [1, 293, 4, 9, True, [5, None], [2, 4], 0, 'flush_stream_'],
+            [1, 400, 4, 9, True, [5, None], [2, 5], 0, 'fputc_'],
+            [1, 440, 4, 9, True, [5, None], [2, 4], 0, 'flush_stream_']],
+ 'flat_groups': []}
+
+
 def leaf_public_name(symbol):
     return LEAF_CODE_SLICES.get(symbol, (symbol,))[0]
 
