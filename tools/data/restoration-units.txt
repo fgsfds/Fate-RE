@@ -920,3 +920,24 @@ fate/board_actor_configuration acttail /4r /s /or /bt=dos /dACTOR_EAX_CONTEXT=1 
 fate/board_actor_byte_pairs actpair /3r /s /bt=dos
 fate/board_actor_constant_bytes actconst /3r /s /bt=dos
 fate/board_actor_word_sequence actwseq /4r /s /or /bt=dos
+fate/board_actor_word_immediates awi000 /3r /s /bt=dos /dS=_104_health /dN=104 /dF=actor_health /dV=1000
+fate/board_actor_word_immediates awi001 /3r /s /bt=dos /dS=_105_health /dN=105 /dF=actor_health /dV=1000
+fate/board_actor_word_immediates awi002 /3r /s /bt=dos /dS=_105_lotag /dN=105 /dF=saved_actor_lotag /dV=1280
+fate/board_actor_word_immediates awi003 /3r /s /bt=dos /dS=_107_health /dN=107 /dF=actor_health /dV=1000
+fate/board_actor_word_immediates awi004 /3r /s /bt=dos /dS=_107_lotag /dN=107 /dF=saved_actor_lotag /dV=1280
+fate/board_actor_word_immediates awi005 /3r /s /bt=dos /dS=_108_health /dN=108 /dF=actor_health /dV=1000
+fate/board_actor_word_immediates awi006 /3r /s /bt=dos /dS=_109_health /dN=109 /dF=actor_health /dV=1000
+fate/board_actor_word_immediates awi007 /3r /s /bt=dos /dS=_109_lotag /dN=109 /dF=saved_actor_lotag /dV=5888
+fate/board_actor_word_immediates awi008 /3r /s /bt=dos /dS=_111_health /dN=111 /dF=actor_health /dV=1000
+fate/board_actor_word_immediates awi009 /3r /s /bt=dos /dS=_111_lotag /dN=111 /dF=saved_actor_lotag /dV=4709
+fate/board_actor_word_immediates awi010 /3r /s /bt=dos /dS=_112_health /dN=112 /dF=actor_health /dV=4000
+fate/board_actor_word_immediates awi011 /3r /s /bt=dos /dS=_113_health /dN=113 /dF=actor_health /dV=1000
+fate/board_actor_word_immediates awi012 /3r /s /bt=dos /dS=_113_lotag /dN=113 /dF=saved_actor_lotag /dV=18021
+fate/board_actor_word_immediates awi013 /3r /s /bt=dos /dS=_114_health /dN=114 /dF=actor_health /dV=1000
+fate/board_actor_word_immediates awi014 /3r /s /bt=dos /dS=_114_lotag /dN=114 /dF=saved_actor_lotag /dV=2149
+fate/board_actor_word_immediates awi015 /3r /s /bt=dos /dS=_115_health /dN=115 /dF=actor_health /dV=1000
+fate/board_actor_word_immediates awi016 /3r /s /bt=dos /dS=_115_lotag /dN=115 /dF=saved_actor_lotag /dV=18021
+fate/board_actor_word_immediates awi017 /3r /s /bt=dos /dS=_117_health /dN=117 /dF=actor_health /dV=1000
+fate/board_actor_word_immediates awi018 /3r /s /bt=dos /dS=_117_lotag /dN=117 /dF=saved_actor_lotag /dV=18021
+fate/board_actor_word_immediates awi019 /3r /s /bt=dos /dS=_118_health /dN=118 /dF=actor_health /dV=1000
+fate/board_actor_word_immediates awi020 /3r /s /bt=dos /dS=_184_health /dN=184 /dF=actor_health /dV=1000

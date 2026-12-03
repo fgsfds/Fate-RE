@@ -161,10 +161,9 @@ before repeating a matrix.
   isolated `id3` leaf materializes the address in EAX,
   changing flags and splitting the DATA addend (first mismatch `0x213bd`).
   Investigate address expression lowering; `work/actor-word-immediate-next/qualification.json`.
-- **Startup health/lotag words:** `/4r /s /or` pools 21 immediate stores into BX
-  and chooses different source registers for five other stores (250 bytes remain).
-  Probe narrow value-carrier lifetimes while preserving original BL/BH gaps;
-  `work/actor-word-sequence-next/02-optimized/qualification.json`.
+- **Startup health/lotag register stores:** five stores (40 bytes) change source
+  registers in the `/4r /s /or` context. Probe value-carrier width/lifetimes without
+  moving BL/BH gaps; `work/actor-word-sequence-next/02-optimized/qualification.json`.
 - **Actor 106 coordinates:** y still materializes its literal in EAX rather than
   storing the immediate; keeping AX live only adds slot save/restore. Inspect the
   saved renewed-index candidate before another probe.
