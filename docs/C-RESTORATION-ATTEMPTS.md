@@ -156,11 +156,7 @@ before repeating a matrix.
   drop ESI save. Keep tick/state/save set together, with AX limit transfers and
   signed action promotion. `work/weapon-tail-nov27/placement-evidence.json`.
 - **`initialize_board_actors`:** whole typed models change store order/raw EAX;
-  contexts remain complementary. Some literal tile stores (e.g. 109 mode one,
-  154 base, 159 mode two) still become register stores. For 109 mode one, an
-  isolated `id3` leaf materializes the address in EAX,
-  changing flags and splitting the DATA addend (first mismatch `0x213bd`).
-  Investigate address expression lowering; `work/actor-word-immediate-next/qualification.json`.
+  contexts remain complementary.
 - **Startup health/lotag register stores:** five stores (40 bytes) change source
   registers in the `/4r /s /or` context. Probe value-carrier width/lifetimes without
   moving BL/BH gaps; `work/actor-word-sequence-next/02-optimized/qualification.json`.

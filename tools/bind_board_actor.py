@@ -19,7 +19,8 @@ BYTE_PAIRS_LAYOUT = json.loads((Path(__file__).parent/'data'/LAYOUT['byte_pairs_
 CONSTANT_BYTES_LAYOUT = json.loads((Path(__file__).parent/'data'/LAYOUT['constant_bytes_context_file']).read_text(encoding='utf-8'))
 WORD_SEQUENCE_LAYOUT = json.loads((Path(__file__).parent/'data'/LAYOUT['word_sequence_context_file']).read_text(encoding='utf-8'))
 WORD_IMMEDIATE_LAYOUTS = json.loads((Path(__file__).parent/'data'/LAYOUT['word_immediate_contexts_file']).read_text(encoding='utf-8'))
-CONFIGURATION_LAYOUTS = (INDEXED_LAYOUT, DESTINATION_LAYOUT, VALUE_LAYOUT, DISABLE_LAYOUT, CLOBBER_LAYOUT, OFFSET_LAYOUT, EAX_LAYOUT, SCALAR_LAYOUT, TILE_TAIL_LAYOUT, BYTE_PAIRS_LAYOUT, CONSTANT_BYTES_LAYOUT, WORD_SEQUENCE_LAYOUT) + tuple(WORD_IMMEDIATE_LAYOUTS)
+TILE_IMMEDIATE_LAYOUTS = json.loads((Path(__file__).parent/'data'/LAYOUT['tile_immediate_contexts_file']).read_text(encoding='utf-8'))
+CONFIGURATION_LAYOUTS = (INDEXED_LAYOUT, DESTINATION_LAYOUT, VALUE_LAYOUT, DISABLE_LAYOUT, CLOBBER_LAYOUT, OFFSET_LAYOUT, EAX_LAYOUT, SCALAR_LAYOUT, TILE_TAIL_LAYOUT, BYTE_PAIRS_LAYOUT, CONSTANT_BYTES_LAYOUT, WORD_SEQUENCE_LAYOUT) + tuple(WORD_IMMEDIATE_LAYOUTS) + tuple(TILE_IMMEDIATE_LAYOUTS)
 FRAGMENT_LAYOUT = json.loads((Path(__file__).parent/'data'/LAYOUT['fragment_context_file']).read_text(encoding='utf-8'))
 if FRAGMENT_LAYOUT['context_file'] != LAYOUT['value_context_file']:
     raise ValueError('Fragment compiler context differs')
@@ -46,6 +47,13 @@ CONTEXT_DIGEST_ATTRIBUTES = dict(zip(CONTEXTS, ('INDEXED_SHA256', 'DESTINATION_S
 for _layout in WORD_IMMEDIATE_LAYOUTS:
     _public = _layout['context']['public']
     _attribute = 'WORD_IMMEDIATE_' + _layout['context']['object'].upper() + '_SHA256'
+    globals()[_attribute] = _layout['context']['sha256']
+    CONTEXT_DIGEST_ATTRIBUTES[_public] = _attribute
+
+
+for _layout in TILE_IMMEDIATE_LAYOUTS:
+    _public = _layout['context']['public']
+    _attribute = 'TILE_IMMEDIATE_' + _layout['context']['object'].upper() + '_SHA256'
     globals()[_attribute] = _layout['context']['sha256']
     CONTEXT_DIGEST_ATTRIBUTES[_public] = _attribute
 

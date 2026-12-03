@@ -359,6 +359,18 @@ def _operation_mutation(layout, address):
     raise KeyError(address)
 
 
+def _immutable_seeds(original):
+    """Reuse only frozen input images within one invocation, never executions."""
+    original = bytes(original)
+    images = {}
+    def get(number):
+        if number not in images:
+            memory, registers = base.seed(original,number)
+            images[number] = (bytes(memory), registers)
+        return images[number]
+    return get
+
+
 def main(destinations=False, values=False, clobbers=False, offsets=False, eax=False, tail=False):
     assert sum((destinations,values,clobbers,offsets,eax,tail)) <= 1
     mode = 'tail' if tail else 'eax' if eax else 'offsets' if offsets else 'clobbers' if clobbers else 'values' if values else 'destinations' if destinations else 'indexed'
@@ -379,19 +391,20 @@ def main(destinations=False, values=False, clobbers=False, offsets=False, eax=Fa
     args = parser.parse_args(); exe = args.exe.read_bytes(); assert hashlib.sha256(exe).hexdigest() == TARGET_SHA256
     validate_operations(layout)
     operations = layout['operations']; assert len(operations) == count
-    original = image(exe); _,body,_ = base.bind_production(exe,args.build)
+    original = image(exe); seed_case = _immutable_seeds(original)
+    _,body,_ = base.bind_production(exe,args.build)
     blob = (args.build/(layout['context']['object']+'.obj')).read_bytes(); bindings = {k:DS+n for k,n in v.DATA_OFFSETS.items()}; fields = {}
     natural,data = v.bind_leaf_details(blob,layout['context']['public'],bindings,address=0x50000,code_bindings=fields)
     assert not fields and len(natural) == context_size and len(data) == 2579
     if destinations: validate_destination_instructions(layout,original,natural,expected_setups)
     begin = group.LAYOUT['original_address']; cases = 0
-    seed_registers = base.seed(original,0)[1]
+    seed_registers = seed_case(0)[1]
     for operation in operations:
         address = operation['original_start']; size = operation['original_end']-address
         candidate = body[address-begin:address-begin+size]
         assert candidate == natural[operation['candidate_start']:operation['candidate_end']]
         for number in (0,7):
-            memory,_ = base.seed(original,number)
+            memory,_ = seed_case(number)
             registers = seed_registers if number == 0 else tuple(r ^ 0xffffffff for r in seed_registers)
             registers = live(registers,operation); expected = model(memory,operation)
             flags = 0x202 if number == 0 else 0xad7
@@ -428,7 +441,7 @@ def main(destinations=False, values=False, clobbers=False, offsets=False, eax=Fa
             except AssertionError as error: assert any(message in str(error) for message in ('destination offset input width','coordinate input masks'))
             else: raise AssertionError('Widened AX input mask was accepted')
             offset_controls.append(kind+'_AX_width_mask')
-        memory,registers = base.seed(original,7)
+        memory,registers = seed_case(7)
         wrong_result = base.execute(memory,live(registers,operation),0x202,wrong,address)
         try: assert_computed_registers(operation, wrong_result)
         except AssertionError as error: assert 'computed actor register result' in str(error)
@@ -447,7 +460,7 @@ def main(destinations=False, values=False, clobbers=False, offsets=False, eax=Fa
         wrong = bytearray(body[address-begin:operation['original_end']-begin])
         assert wrong[0] == 0x88
         wrong[1] ^= 0x20  # BH/BL or CL/CH, retaining the valid memory operand.
-        memory,registers = base.seed(original,7)
+        memory,registers = seed_case(7)
         observed = base.execute(memory,live(registers,operation),0x202,bytes(wrong),address)
         assert observed[:2] != model(memory,operation), 'Wrong partial-register source was accepted'
         offset_controls += [kind+'_width_mask',kind+'_partial_register_source']
@@ -467,7 +480,7 @@ def main(destinations=False, values=False, clobbers=False, offsets=False, eax=Fa
         assert code[:3] == bytes.fromhex('893495')
         for name,offset,mask in (('coordinate_stride',2,0x40),('coordinate_source',1,8)):
             wrong = bytearray(code);wrong[offset] ^= mask
-            memory,registers = base.seed(original,7)
+            memory,registers = seed_case(7)
             observed = base.execute(memory,live(registers,operation),0x202,bytes(wrong),address)
             assert observed[:2] != model(memory,operation), name
             offset_controls.append(name)
@@ -486,7 +499,7 @@ def main(destinations=False, values=False, clobbers=False, offsets=False, eax=Fa
         try: validate_operations(changed)
         except AssertionError as error: assert 'tile input masks' in str(error)
         else: raise AssertionError('Widened/extra tile input was accepted')
-        memory,registers = base.seed(original,7)
+        memory,registers = seed_case(7)
         inputs = live(registers,operation)
         if kind in ('actor_tiles.index','actor_tiles.copy','actor_tiles.scale8','actor_tiles.scale9','actor_tiles.value'):
             patterns = {
@@ -522,7 +535,7 @@ def main(destinations=False, values=False, clobbers=False, offsets=False, eax=Fa
     tile_slots = {o['slot'] for o in operations if o['operation'].startswith('actor_tiles.')}
     whole = []; register_differences = flag_differences = 0
     for number in (0,1,0x7fff,0xdeadbeef,0xffffffff):
-        memory,registers = base.seed(original,number)
+        memory,registers = seed_case(number)
         watch,visited = watcher(operations)
         reference = bytes(original[begin:begin+len(body)])
         expected = base.execute(memory,registers,0xad7,reference,begin,function=True,full=True,watch=watch)
@@ -572,7 +585,7 @@ def main(destinations=False, values=False, clobbers=False, offsets=False, eax=Fa
                 sites.append(instruction.address+instruction.disp_offset)
             wrong = bytearray(natural);a,b = sites
             wrong[a:a+4],wrong[b:b+4] = wrong[b:b+4],wrong[a:a+4]
-            memory,registers = base.seed(original,7)
+            memory,registers = seed_case(7)
             correct = base.execute(memory,registers,0xad7,natural,0x50000,function=True,full=True,stack_bytes=private_stack_bytes)
             changed = base.execute(memory,registers,0xad7,bytes(wrong),0x50000,function=True,full=True,stack_bytes=private_stack_bytes)
             assert changed[0] == correct[0] and Counter(changed[1]) == Counter(correct[1])
@@ -597,7 +610,7 @@ def main(destinations=False, values=False, clobbers=False, offsets=False, eax=Fa
         value = operation['writes'][0][3]
         assert code[-width:] == value.to_bytes(width,'little')
         code[-width] ^= 1
-        memory,registers = base.seed(original,7); actual = base.execute(memory,live(registers,operation),0x202,bytes(code),address)
+        memory,registers = seed_case(7); actual = base.execute(memory,live(registers,operation),0x202,bytes(code),address)
         assert actual[0] != model(memory,operation)[0]; code_controls.append(field+'_value')
     operation = next(o for o in operations if ('eax' in o['live_in_bitmasks'] if destinations else len(o['fields']) == 2))
     address = operation['original_start']; code = bytearray(body[address-begin:operation['original_end']-begin])
@@ -606,7 +619,7 @@ def main(destinations=False, values=False, clobbers=False, offsets=False, eax=Fa
     shift = 4 if destinations else 2
     instruction = next(i for i in decoder.disasm(bytes(code),0) if i.mnemonic == 'shl' and i.bytes[-1] == shift)
     code[instruction.address+instruction.size-1] = shift-1
-    memory,registers = base.seed(original,7); actual = base.execute(memory,live(registers,operation),0x202,bytes(code),address)
+    memory,registers = seed_case(7); actual = base.execute(memory,live(registers,operation),0x202,bytes(code),address)
     assert actual[0] != model(memory,operation)[0]; code_controls.append('destination_stride' if destinations else 'saved_position_stride')
     if destinations:
         # A destination store must consume its actual zero register.
@@ -615,7 +628,7 @@ def main(destinations=False, values=False, clobbers=False, offsets=False, eax=Fa
         from capstone import CS_OP_MEM
         instruction = next(i for i in decoder.disasm(bytes(code),0) if i.mnemonic == 'mov' and i.operands[0].type == CS_OP_MEM)
         code[instruction.address+instruction.modrm_offset] ^= 8  # select a different poisoned source register
-        memory,registers = base.seed(original,7)
+        memory,registers = seed_case(7)
         actual = base.execute(memory,live(registers,operation),0x202,bytes(code),address)
         assert actual[0] != model(memory,operation)[0]; code_controls.append('destination_zero_register')
     if expected_setups:
@@ -623,7 +636,7 @@ def main(destinations=False, values=False, clobbers=False, offsets=False, eax=Fa
         operation = next(o for o in operations if o['interleaved_slot_setup'])
         address = operation['original_start']; code = bytearray(body[address-begin:operation['original_end']-begin])
         setup = operation['interleaved_slot_setup'][0]; code[setup['offset']+1] ^= 1
-        memory,registers = base.seed(original,7); registers = live(registers,operation)
+        memory,registers = seed_case(7); registers = live(registers,operation)
         reference = base.execute(memory,registers,0x202,body[address-begin:operation['original_end']-begin],address)
         actual = base.execute(memory,registers,0x202,bytes(code),address)
         assert actual[0:2] == reference[0:2] and actual[2] != reference[2]
@@ -660,7 +673,7 @@ def main(destinations=False, values=False, clobbers=False, offsets=False, eax=Fa
     operation = deepcopy(next(o for o in operations if o['live_in_bitmasks'].get('eax',0) & 1))
     required_bit = operation['live_in_values']['eax'] & 1
     operation['live_in_bitmasks']['eax'] &= ~1; operation['live_in_values']['eax'] &= ~1
-    memory,_ = base.seed(original,7); registers = [r ^ 0xffffffff for r in seed_registers]
+    memory,_ = seed_case(7); registers = [r ^ 0xffffffff for r in seed_registers]
     # Oppose the omitted bit explicitly, including even slot numbers such as104.
     registers[0] = (registers[0] & ~1) | (required_bit ^ 1)
     address = operation['original_start']; code = body[address-begin:operation['original_end']-begin]

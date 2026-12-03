@@ -137,10 +137,11 @@ def _actor_slice_binder(blob, public, values):
 def bind_production(exe, build):
     layout = group.LAYOUT; blob = (build/'actorcfg.obj').read_bytes(); pointers = read_le_fixups(exe)['pointers']
     begin = layout['original_address']; size = layout['original_size']
+    original_region = set(range(begin,begin+size))
     raw_body = bytearray(size); loaded_body = bytearray(size); covered = set(); slices = []
     def install(address, raw, loaded):
         region = set(range(address,address+len(raw)))
-        assert region <= set(range(begin,begin+size)) and not covered & region
+        assert region <= original_region and not covered & region
         covered.update(region); raw_body[address-begin:address-begin+len(raw)] = raw
         loaded_body[address-begin:address-begin+len(raw)] = loaded
     values = {k:DS+n for k,n in v.DATA_OFFSETS.items()}
