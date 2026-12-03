@@ -3137,10 +3137,6 @@ section .retained_40 align=1 vstart=0x22fe5 follows=.retained_39_tiles_5
     shl edx, byte 0x4
     mov eax, 0x83
     mov [edx + actor_destination_parameter_two], edi
-    movsx edx, ax
-    mov byte [edx + actor_enabled], 0x5
-    movsx edx, ax
-    mov byte [edx + actor_board], 0x6
 
 section .retained_41 align=1 vstart=0x23113 follows=.retained_40
     mov ecx, esi
@@ -3473,39 +3469,10 @@ section .retained_47_tiles_1 align=1 vstart=0x23a68 follows=.retained_47
     sub edx, ebx
     mov dword [nosplit edx*4 + saved_actor_y], 0xd580
 
-section .retained_48 align=1 vstart=0x23b48 follows=.retained_47_tiles_1
-    movsx ebx, ax
-    mov edx, ebx
-    shl edx, byte 0x3
-    mov edi, 0x9b8
-    add edx, ebx
-    movsx ebx, ax
-    mov [nosplit edx*2 + actor_base_tile], di
-    mov edx, ebx
-    shl edx, byte 3
-    add edx, ebx
-    movsx ebx, ax
-    mov [nosplit edx*2 + mode_one_tile], di
-    mov edx, ebx
-    shl edx, byte 3
-    add edx, ebx
-    movsx ebx, ax
-    mov [nosplit edx*2 + mode_two_tile], di
-    mov edx, ebx
-    shl edx, byte 3
-    add edx, ebx
-    movsx ebx, ax
-    mov [nosplit edx*2 + mode_three_tile], di
-    mov edx, ebx
-    shl edx, byte 3
-    add edx, ebx
-    movsx ebx, ax
-    mov [nosplit edx*2 + mode_four_tile], di
-    mov edx, ebx
-    shl edx, byte 3
-    add edx, ebx
+section .retained_48 align=1 vstart=0x23bb1 follows=.retained_47_tiles_1
     mov ecx, edi
-    mov [nosplit edx*2 + mode_five_tile], di
+
+section .retained_48_tiles_1 align=1 vstart=0x23bbb follows=.retained_48
     movsx edx, ax
     xor ecx, edi
     mov [nosplit edx*4 + actor_first_waypoint], cx
@@ -3513,7 +3480,7 @@ section .retained_48 align=1 vstart=0x23b48 follows=.retained_47_tiles_1
     shl edx, byte 4
     mov dword [edx + actor_destination_x], 0xffff9e00
 
-section .retained_49 align=1 vstart=0x23be8 follows=.retained_48
+section .retained_49 align=1 vstart=0x23be8 follows=.retained_48_tiles_1
     movsx edx, ax
     mov esi, 0xffffb180
     shl edx, byte 0x4
@@ -3548,47 +3515,22 @@ section .retained_50 align=1 vstart=0x23c66 follows=.retained_49
     movsx edx, ax
     movsx ebx, ax
     mov [edx + actor_mode], cl
-    mov edx, ebx
-    shl edx, byte 3
-    add edx, ebx
+
+section .retained_50_tiles_1 align=1 vstart=0x23cb1 follows=.retained_50
     mov word [nosplit edx*2 + actor_base_tile], 0xa02
+
+section .retained_50_tiles_2 align=1 vstart=0x23cca follows=.retained_50_tiles_1
     movsx ebx, ax
-    mov edx, ebx
-    shl edx, byte 0x3
-    mov ecx, 0xa02
-    add edx, ebx
-    movsx ebx, ax
-    mov [nosplit edx*2 + mode_one_tile], cx
-    mov edx, ebx
-    shl edx, byte 3
-    add edx, ebx
-    movsx ebx, ax
-    mov [nosplit edx*2 + mode_two_tile], cx
-    mov edx, ebx
-    shl edx, byte 3
-    add edx, ebx
-    movsx ebx, ax
-    mov [nosplit edx*2 + mode_three_tile], cx
-    mov edx, ebx
-    shl edx, byte 3
-    add edx, ebx
-    movsx ebx, ax
-    mov [nosplit edx*2 + mode_four_tile], cx
-    mov edx, ebx
-    shl edx, byte 3
-    add edx, ebx
-    movsx ebx, ax
-    mov [nosplit edx*2 + mode_five_tile], cx
-    mov edx, ebx
-    shl edx, byte 3
-    add edx, ebx
+
+section .retained_50_tiles_3 align=1 vstart=0x23d24 follows=.retained_50_tiles_2
     mov edi, ecx
-    mov [nosplit edx*2 + mode_six_tile], cx
+
+section .retained_50_tiles_4 align=1 vstart=0x23d2e follows=.retained_50_tiles_3
     movsx edx, ax
     xor edi, ecx
     mov [nosplit edx*4 + actor_first_waypoint], di
 
-section .retained_51 align=1 vstart=0x23d57 follows=.retained_50
+section .retained_51 align=1 vstart=0x23d57 follows=.retained_50_tiles_4
     movsx edx, ax
     shl edx, byte 4
     mov dword [edx + actor_destination_parameter_one], 0xffffa600
@@ -3601,49 +3543,15 @@ section .retained_51 align=1 vstart=0x23d57 follows=.retained_50
     movsx edx, ax
     mov byte [edx + actor_board], 0x7
 
-section .retained_52 align=1 vstart=0x23e08 follows=.retained_51
-    movsx ebx, ax
-    mov edx, ebx
-    shl edx, byte 0x3
-    mov esi, 0xa02
-    add edx, ebx
-    movsx ebx, ax
-    mov [nosplit edx*2 + actor_base_tile], si
-    mov edx, ebx
-    shl edx, byte 3
-    add edx, ebx
-    movsx ebx, ax
-    mov [nosplit edx*2 + mode_one_tile], si
-    mov edx, ebx
-    shl edx, byte 3
-    add edx, ebx
-    movsx ebx, ax
-    mov [nosplit edx*2 + mode_two_tile], si
-    mov edx, ebx
-    shl edx, byte 3
-    add edx, ebx
-    movsx ebx, ax
-    mov [nosplit edx*2 + mode_three_tile], si
-    mov edx, ebx
-    shl edx, byte 3
-    add edx, ebx
-    movsx ebx, ax
-    mov [nosplit edx*2 + mode_four_tile], si
-    mov edx, ebx
-    shl edx, byte 3
-    add edx, ebx
-    movsx ebx, ax
-    mov [nosplit edx*2 + mode_five_tile], si
-    mov edx, ebx
-    shl edx, byte 3
-    add edx, ebx
+section .retained_52 align=1 vstart=0x23e83 follows=.retained_51
     mov ecx, esi
-    mov [nosplit edx*2 + mode_six_tile], si
+
+section .retained_52_tiles_1 align=1 vstart=0x23e8d follows=.retained_52
     movsx edx, ax
     xor ecx, esi
     mov [nosplit edx*4 + actor_first_waypoint], cx
 
-section .retained_53 align=1 vstart=0x23eaa follows=.retained_52
+section .retained_53 align=1 vstart=0x23eaa follows=.retained_52_tiles_1
     movsx edx, ax
     shl edx, byte 4
     mov dword [edx + actor_destination_y], 0xdf00
@@ -3694,39 +3602,14 @@ section .retained_53 align=1 vstart=0x23eaa follows=.retained_52
     movsx edx, ax
     movsx ebx, ax
     mov [edx + actor_mode], cl
-    mov edx, ebx
-    shl edx, byte 3
-    add edx, ebx
-    mov word [nosplit edx*2 + actor_base_tile], 0x966
-    movsx ebx, ax
-    mov edx, ebx
-    shl edx, byte 0x3
-    mov ecx, 0x966
-    add edx, ebx
-    movsx ebx, ax
-    mov [nosplit edx*2 + mode_one_tile], cx
-    mov edx, ebx
-    shl edx, byte 0x3
-    mov esi, 0x8f8
-    add edx, ebx
-    movsx ebx, ax
-    mov [nosplit edx*2 + mode_two_tile], si
-    mov edx, ebx
-    shl edx, byte 3
-    add edx, ebx
-    movsx ebx, ax
-    mov [nosplit edx*2 + mode_three_tile], si
-    mov edx, ebx
-    shl edx, byte 3
-    add edx, ebx
-    movsx ebx, ax
-    mov [nosplit edx*2 + mode_four_tile], si
-    mov edx, ebx
-    shl edx, byte 3
-    add edx, ebx
-    mov [nosplit edx*2 + mode_five_tile], cx
 
-section .retained_54 align=1 vstart=0x24016 follows=.retained_53
+section .retained_53_tiles_1 align=1 vstart=0x23f83 follows=.retained_53
+    mov word [nosplit edx*2 + actor_base_tile], 0x966
+
+section .retained_53_tiles_2 align=1 vstart=0x23f9c follows=.retained_53_tiles_1
+    movsx ebx, ax
+
+section .retained_54 align=1 vstart=0x24016 follows=.retained_53_tiles_2
     movsx edx, ax
     shl edx, byte 4
     mov [edx + actor_destination_parameter_one], ebp
@@ -3743,41 +3626,7 @@ section .retained_56 align=1 vstart=0x24073 follows=.retained_55
     xor ecx, ecx
     mov [nosplit edx*4 + actor_z_offset], ecx
 
-section .retained_57 align=1 vstart=0x240c1 follows=.retained_56
-    movsx ebx, ax
-    mov edx, ebx
-    shl edx, byte 0x3
-    mov ecx, 0x966
-    add edx, ebx
-    movsx ebx, ax
-    mov [nosplit edx*2 + actor_base_tile], cx
-    mov edx, ebx
-    shl edx, byte 3
-    add edx, ebx
-    movsx ebx, ax
-    mov [nosplit edx*2 + mode_one_tile], cx
-    mov edx, ebx
-    shl edx, byte 0x3
-    mov edi, 0x8f8
-    add edx, ebx
-    movsx ebx, ax
-    mov [nosplit edx*2 + mode_two_tile], di
-    mov edx, ebx
-    shl edx, byte 3
-    add edx, ebx
-    movsx ebx, ax
-    mov [nosplit edx*2 + mode_three_tile], di
-    mov edx, ebx
-    shl edx, byte 3
-    add edx, ebx
-    movsx ebx, ax
-    mov [nosplit edx*2 + mode_four_tile], di
-    mov edx, ebx
-    shl edx, byte 3
-    add edx, ebx
-    mov [nosplit edx*2 + mode_five_tile], cx
-
-section .retained_58 align=1 vstart=0x24144 follows=.retained_57
+section .retained_58 align=1 vstart=0x24144 follows=.retained_56
     movsx edx, ax
     shl edx, byte 4
     xor esi, esi
@@ -3810,37 +3659,14 @@ section .retained_60 align=1 vstart=0x241dc follows=.retained_59
     movsx edx, ax
     movsx ebx, ax
     mov [edx + actor_mode], cl
-    mov edx, ebx
-    shl edx, byte 0x3
-    mov esi, 0x966
-    add edx, ebx
-    movsx ebx, ax
-    mov [nosplit edx*2 + actor_base_tile], si
-    mov edx, ebx
-    shl edx, byte 3
-    add edx, ebx
-    movsx ebx, ax
-    mov [nosplit edx*2 + mode_one_tile], si
-    mov edx, ebx
-    shl edx, byte 3
-    add edx, ebx
+
+section .retained_60_tiles_1 align=1 vstart=0x24240 follows=.retained_60
     mov word [nosplit edx*2 + mode_two_tile], 0x8f8
+
+section .retained_60_tiles_2 align=1 vstart=0x24259 follows=.retained_60_tiles_1
     movsx ebx, ax
-    mov edx, ebx
-    shl edx, byte 0x3
-    mov ecx, 0x8f8
-    add edx, ebx
-    movsx ebx, ax
-    mov [nosplit edx*2 + mode_three_tile], cx
-    mov edx, ebx
-    shl edx, byte 3
-    add edx, ebx
-    movsx ebx, ax
-    mov [nosplit edx*2 + mode_four_tile], cx
-    mov edx, ebx
-    shl edx, byte 3
-    add edx, ebx
-    mov [nosplit edx*2 + mode_five_tile], si
+
+section .retained_60_tiles_3 align=1 vstart=0x24285 follows=.retained_60_tiles_2
     movsx edx, ax
     xor ebx, ebx
     mov [nosplit edx*4 + actor_first_waypoint], bx
@@ -3874,43 +3700,7 @@ section .retained_60 align=1 vstart=0x241dc follows=.retained_59
     sub edx, ebx
     mov dword [nosplit edx*4 + saved_actor_y], 0x7200
 
-section .retained_61 align=1 vstart=0x24361 follows=.retained_60
-    movsx ebx, ax
-    mov edx, ebx
-    shl edx, byte 0x3
-    mov edi, 0xa02
-    add edx, ebx
-    movsx ebx, ax
-    mov [nosplit edx*2 + actor_base_tile], di
-    mov edx, ebx
-    shl edx, byte 3
-    add edx, ebx
-    movsx ebx, ax
-    mov [nosplit edx*2 + mode_one_tile], di
-    mov edx, ebx
-    shl edx, byte 3
-    add edx, ebx
-    movsx ebx, ax
-    mov [nosplit edx*2 + mode_two_tile], di
-    mov edx, ebx
-    shl edx, byte 3
-    add edx, ebx
-    movsx ebx, ax
-    mov [nosplit edx*2 + mode_three_tile], di
-    mov edx, ebx
-    shl edx, byte 3
-    add edx, ebx
-    movsx ebx, ax
-    mov [nosplit edx*2 + mode_four_tile], di
-    mov edx, ebx
-    shl edx, byte 3
-    add edx, ebx
-    movsx ebx, ax
-    mov [nosplit edx*2 + mode_five_tile], di
-    mov edx, ebx
-    shl edx, byte 3
-    add edx, ebx
-    mov [nosplit edx*2 + mode_six_tile], di
+section .retained_61 align=1 vstart=0x243e4 follows=.retained_60_tiles_3
     movsx edx, ax
     xor esi, esi
     mov [nosplit edx*4 + actor_first_waypoint], si
@@ -3944,46 +3734,16 @@ section .retained_63 align=1 vstart=0x244b3 follows=.retained_62
     movsx edx, ax
     movsx ebx, ax
     mov [edx + actor_mode], cl
-    mov edx, ebx
-    shl edx, byte 0x3
-    mov ecx, 0xa02
-    add edx, ebx
+
+section .retained_63_tiles_1 align=1 vstart=0x24532 follows=.retained_63
     movsx ebx, ax
-    mov [nosplit edx*2 + actor_base_tile], cx
-    mov edx, ebx
-    shl edx, byte 3
-    add edx, ebx
-    movsx ebx, ax
-    mov [nosplit edx*2 + mode_one_tile], cx
-    mov edx, ebx
-    shl edx, byte 3
-    add edx, ebx
-    movsx ebx, ax
-    mov [nosplit edx*2 + mode_two_tile], cx
-    mov edx, ebx
-    shl edx, byte 3
-    add edx, ebx
-    movsx ebx, ax
-    mov [nosplit edx*2 + mode_three_tile], cx
-    mov edx, ebx
-    shl edx, byte 3
-    add edx, ebx
-    mov [nosplit edx*2 + mode_four_tile], cx
-    movsx ebx, ax
-    mov edx, ebx
-    shl edx, byte 3
-    add edx, ebx
-    movsx ebx, ax
-    mov [nosplit edx*2 + mode_five_tile], cx
-    mov edx, ebx
-    shl edx, byte 3
-    add edx, ebx
-    mov [nosplit edx*2 + mode_six_tile], cx
+
+section .retained_63_tiles_2 align=1 vstart=0x2454c follows=.retained_63_tiles_1
     movsx edx, ax
     xor ebx, ebx
     mov [nosplit edx*4 + actor_first_waypoint], bx
 
-section .retained_64 align=1 vstart=0x24575 follows=.retained_63
+section .retained_64 align=1 vstart=0x24575 follows=.retained_63_tiles_2
     movsx edx, ax
     shl edx, byte 4
     mov dword [edx + actor_destination_parameter_one], 0xffffda80

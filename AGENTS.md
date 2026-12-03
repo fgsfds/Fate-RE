@@ -55,6 +55,16 @@
   narratives. Refer to executable tests, inventories and reports for those details.
 - Prefer editing an existing section over adding a document or appendix. Do not
   update docs on every commit when the decisions, instructions and metrics are unchanged.
+- Default to no tracked documentation change for a code batch. Add only the
+  smallest durable rule or blocker delta; a request to report progress does not
+  authorize storing the report in docs. Generated inventories retain their
+  required schema; do not add narrative fields to them.
+- Keep commit messages to the change, its reason and material validation or
+  remaining limitations. Omit resolved failures, intermediate probes, repeated
+  project rules and previously reported accomplishments.
+- Apply these rules to agent outputs too: request evidence paths and actionable
+  findings, and distill handoffs before integrating them. Do not paste agent
+  reports into tracked docs or create a new summary of an existing summary.
 - Before committing, review the docs diff for duplication, stale claims and
   unnecessary growth; check affected links. Keep essential ABI/domain constraints,
   reproducible commands, pinned provenance and licenses even when shortening.
