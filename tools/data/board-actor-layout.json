@@ -2216,24 +2216,25 @@
     },
     {
       "symbol": "board_actor_retained_28",
-      "address": 140724,
-      "size": 126,
+      "address": 140793,
+      "size": 3,
       "binary_offset": 12774,
+      "fixups": {}
+    },
+    {
+      "symbol": "board_actor_retained_28_tiles_1",
+      "address": 140837,
+      "size": 13,
+      "binary_offset": 12777,
       "fixups": {
-        "22": 1027008,
-        "40": 1027010,
-        "55": 1027012,
-        "76": 1027014,
-        "94": 1027016,
-        "109": 1027018,
-        "122": 1018432
+        "9": 1018432
       }
     },
     {
       "symbol": "board_actor_retained_29",
       "address": 140867,
-      "size": 334,
-      "binary_offset": 12900,
+      "size": 207,
+      "binary_offset": 12790,
       "fixups": {
         "8": 993792,
         "26": 993796,
@@ -2248,21 +2249,46 @@
         "167": 1044139,
         "180": 1038030,
         "191": 1042636,
-        "203": 1046143,
-        "218": 1027008,
-        "243": 1027010,
-        "264": 1027012,
-        "282": 1027014,
-        "300": 1027016,
-        "317": 1027018,
-        "330": 1018432
+        "203": 1046143
+      }
+    },
+    {
+      "symbol": "board_actor_retained_29_tiles_1",
+      "address": 141081,
+      "size": 10,
+      "binary_offset": 12997,
+      "fixups": {
+        "4": 1027008
+      }
+    },
+    {
+      "symbol": "board_actor_retained_29_tiles_2",
+      "address": 141124,
+      "size": 3,
+      "binary_offset": 13007,
+      "fixups": {}
+    },
+    {
+      "symbol": "board_actor_retained_29_tiles_3",
+      "address": 141178,
+      "size": 2,
+      "binary_offset": 13010,
+      "fixups": {}
+    },
+    {
+      "symbol": "board_actor_retained_29_tiles_4",
+      "address": 141188,
+      "size": 13,
+      "binary_offset": 13012,
+      "fixups": {
+        "9": 1018432
       }
     },
     {
       "symbol": "board_actor_retained_30",
       "address": 141217,
       "size": 32,
-      "binary_offset": 13234,
+      "binary_offset": 13025,
       "fixups": {
         "8": 993792,
         "24": 993796
@@ -2272,7 +2298,7 @@
       "symbol": "board_actor_retained_31",
       "address": 141271,
       "size": 20,
-      "binary_offset": 13266,
+      "binary_offset": 13057,
       "fixups": {
         "5": 1043638,
         "15": 1043137
@@ -2280,24 +2306,32 @@
     },
     {
       "symbol": "board_actor_retained_32",
-      "address": 141412,
-      "size": 128,
-      "binary_offset": 13286,
+      "address": 141445,
+      "size": 3,
+      "binary_offset": 13077,
+      "fixups": {}
+    },
+    {
+      "symbol": "board_actor_retained_32_tiles_1",
+      "address": 141517,
+      "size": 2,
+      "binary_offset": 13080,
+      "fixups": {}
+    },
+    {
+      "symbol": "board_actor_retained_32_tiles_2",
+      "address": 141527,
+      "size": 13,
+      "binary_offset": 13082,
       "fixups": {
-        "19": 1027008,
-        "40": 1027010,
-        "58": 1027012,
-        "76": 1027014,
-        "94": 1027016,
-        "111": 1027018,
-        "124": 1018432
+        "9": 1018432
       }
     },
     {
       "symbol": "board_actor_retained_33",
       "address": 141552,
       "size": 78,
-      "binary_offset": 13414,
+      "binary_offset": 13095,
       "fixups": {
         "8": 993792,
         "24": 993796,
@@ -2309,26 +2343,28 @@
     {
       "symbol": "board_actor_retained_34",
       "address": 141737,
-      "size": 170,
-      "binary_offset": 13492,
+      "size": 14,
+      "binary_offset": 13173,
       "fixups": {
-        "10": 1046143,
-        "33": 1027008,
-        "51": 1027010,
-        "69": 1027012,
-        "87": 1027014,
-        "105": 1027016,
-        "120": 1027018,
-        "133": 1018432,
-        "145": 993788,
-        "166": 993792
+        "10": 1046143
+      }
+    },
+    {
+      "symbol": "board_actor_retained_34_tiles_1",
+      "address": 141861,
+      "size": 46,
+      "binary_offset": 13187,
+      "fixups": {
+        "9": 1018432,
+        "21": 993788,
+        "42": 993792
       }
     },
     {
       "symbol": "board_actor_retained_35",
       "address": 141940,
       "size": 62,
-      "binary_offset": 13662,
+      "binary_offset": 13233,
       "fixups": {
         "5": 1043638,
         "14": 1043137,
@@ -2338,24 +2374,25 @@
     },
     {
       "symbol": "board_actor_retained_36",
-      "address": 142080,
-      "size": 128,
-      "binary_offset": 13724,
+      "address": 142185,
+      "size": 2,
+      "binary_offset": 13295,
+      "fixups": {}
+    },
+    {
+      "symbol": "board_actor_retained_36_tiles_1",
+      "address": 142195,
+      "size": 13,
+      "binary_offset": 13297,
       "fixups": {
-        "22": 1027008,
-        "40": 1027010,
-        "58": 1027012,
-        "76": 1027014,
-        "94": 1027016,
-        "111": 1027018,
-        "124": 1018432
+        "9": 1018432
       }
     },
     {
       "symbol": "board_actor_retained_37",
       "address": 142224,
       "size": 80,
-      "binary_offset": 13852,
+      "binary_offset": 13310,
       "fixups": {
         "8": 993792,
         "34": 993796,
@@ -2367,75 +2404,123 @@
     {
       "symbol": "board_actor_retained_38",
       "address": 142366,
-      "size": 298,
-      "binary_offset": 13932,
+      "size": 68,
+      "binary_offset": 13390,
       "fixups": {
         "14": 1036026,
         "28": 1044139,
         "41": 1038030,
         "52": 1042636,
-        "64": 1046143,
-        "79": 1027008,
-        "107": 1027010,
-        "125": 1027012,
-        "143": 1027014,
-        "161": 1027016,
-        "179": 1027018,
-        "196": 1027020,
-        "209": 1018432,
-        "221": 993788,
-        "233": 993792,
-        "249": 993796,
-        "265": 993800,
-        "283": 1043638,
-        "293": 1043137
+        "64": 1046143
+      }
+    },
+    {
+      "symbol": "board_actor_retained_38_tiles_1",
+      "address": 142441,
+      "size": 10,
+      "binary_offset": 13458,
+      "fixups": {
+        "4": 1027008
+      }
+    },
+    {
+      "symbol": "board_actor_retained_38_tiles_2",
+      "address": 142466,
+      "size": 3,
+      "binary_offset": 13468,
+      "fixups": {}
+    },
+    {
+      "symbol": "board_actor_retained_38_tiles_3",
+      "address": 142556,
+      "size": 2,
+      "binary_offset": 13471,
+      "fixups": {}
+    },
+    {
+      "symbol": "board_actor_retained_38_tiles_4",
+      "address": 142566,
+      "size": 98,
+      "binary_offset": 13473,
+      "fixups": {
+        "9": 1018432,
+        "21": 993788,
+        "33": 993792,
+        "49": 993796,
+        "65": 993800,
+        "83": 1043638,
+        "93": 1043137
       }
     },
     {
       "symbol": "board_actor_retained_39",
-      "address": 142784,
-      "size": 533,
-      "binary_offset": 14230,
+      "address": 142907,
+      "size": 2,
+      "binary_offset": 13571,
+      "fixups": {}
+    },
+    {
+      "symbol": "board_actor_retained_39_tiles_1",
+      "address": 142917,
+      "size": 239,
+      "binary_offset": 13573,
       "fixups": {
-        "22": 1027008,
-        "40": 1027010,
-        "58": 1027012,
-        "76": 1027014,
-        "94": 1027016,
-        "112": 1027018,
-        "129": 1027020,
-        "142": 1018432,
-        "154": 993788,
-        "170": 993792,
-        "186": 993796,
-        "202": 993800,
-        "224": 1043638,
-        "236": 1043137,
-        "258": 1012420,
-        "279": 1012424,
-        "291": 1020436,
-        "305": 1041634,
-        "318": 1036026,
-        "332": 1044139,
-        "345": 1038030,
-        "356": 1042636,
-        "368": 1046143,
-        "383": 1027008,
-        "411": 1027010,
-        "429": 1027012,
-        "447": 1027014,
-        "465": 1027016,
-        "483": 1027018,
-        "500": 1027020,
-        "513": 1018432,
-        "525": 993788
+        "9": 1018432,
+        "21": 993788,
+        "37": 993792,
+        "53": 993796,
+        "69": 993800,
+        "91": 1043638,
+        "103": 1043137,
+        "125": 1012420,
+        "146": 1012424,
+        "158": 1020436,
+        "172": 1041634,
+        "185": 1036026,
+        "199": 1044139,
+        "212": 1038030,
+        "223": 1042636,
+        "235": 1046143
+      }
+    },
+    {
+      "symbol": "board_actor_retained_39_tiles_2",
+      "address": 143163,
+      "size": 10,
+      "binary_offset": 13812,
+      "fixups": {
+        "4": 1027008
+      }
+    },
+    {
+      "symbol": "board_actor_retained_39_tiles_3",
+      "address": 143188,
+      "size": 3,
+      "binary_offset": 13822,
+      "fixups": {}
+    },
+    {
+      "symbol": "board_actor_retained_39_tiles_4",
+      "address": 143278,
+      "size": 2,
+      "binary_offset": 13825,
+      "fixups": {}
+    },
+    {
+      "symbol": "board_actor_retained_39_tiles_5",
+      "address": 143288,
+      "size": 29,
+      "binary_offset": 13827,
+      "fixups": {
+        "9": 1018432,
+        "21": 993788
       }
     },
     {
       "symbol": "board_actor_retained_40",
       "address": 143333,
       "size": 58,
-      "binary_offset": 14763,
+      "binary_offset": 13856,
       "fixups": {
         "8": 993796,
         "34": 993800,
@@ -2447,7 +2532,7 @@
       "symbol": "board_actor_retained_41",
       "address": 143512,
       "size": 623,
-      "binary_offset": 14821,
+      "binary_offset": 13914,
       "fixups": {
         "22": 1027008,
         "40": 1027010,
@@ -2493,7 +2578,7 @@
       "symbol": "board_actor_retained_42",
       "address": 144213,
       "size": 218,
-      "binary_offset": 15444,
+      "binary_offset": 14537,
       "fixups": {
         "22": 1027008,
         "40": 1027010,
@@ -2514,7 +2599,7 @@
       "symbol": "board_actor_retained_43",
       "address": 144506,
       "size": 257,
-      "binary_offset": 15662,
+      "binary_offset": 14755,
       "fixups": {
         "12": 1044139,
         "25": 1038030,
@@ -2539,7 +2624,7 @@
       "symbol": "board_actor_retained_44",
       "address": 144883,
       "size": 497,
-      "binary_offset": 15919,
+      "binary_offset": 15012,
       "fixups": {
         "22": 1027008,
         "40": 1027010,
@@ -2577,7 +2662,7 @@
       "symbol": "board_actor_retained_45",
       "address": 145396,
       "size": 58,
-      "binary_offset": 16416,
+      "binary_offset": 15509,
       "fixups": {
         "8": 993796,
         "34": 993800,
@@ -2589,7 +2674,7 @@
       "symbol": "board_actor_retained_46",
       "address": 145575,
       "size": 218,
-      "binary_offset": 16474,
+      "binary_offset": 15567,
       "fixups": {
         "19": 1027008,
         "40": 1027010,
@@ -2610,7 +2695,7 @@
       "symbol": "board_actor_retained_47",
       "address": 145900,
       "size": 270,
-      "binary_offset": 16692,
+      "binary_offset": 15785,
       "fixups": {
         "10": 1046143,
         "33": 1027008,
@@ -2634,7 +2719,7 @@
       "symbol": "board_actor_retained_48",
       "address": 146248,
       "size": 144,
-      "binary_offset": 16962,
+      "binary_offset": 16055,
       "fixups": {
         "22": 1027008,
         "40": 1027010,
@@ -2650,7 +2735,7 @@
       "symbol": "board_actor_retained_49",
       "address": 146408,
       "size": 64,
-      "binary_offset": 17106,
+      "binary_offset": 16199,
       "fixups": {
         "18": 993796,
         "37": 993800,
@@ -2662,7 +2747,7 @@
       "symbol": "board_actor_retained_50",
       "address": 146534,
       "size": 213,
-      "binary_offset": 17170,
+      "binary_offset": 16263,
       "fixups": {
         "14": 1036026,
         "28": 1044139,
@@ -2683,7 +2768,7 @@
       "symbol": "board_actor_retained_51",
       "address": 146775,
       "size": 57,
-      "binary_offset": 17383,
+      "binary_offset": 16476,
       "fixups": {
         "8": 993796,
         "24": 993800,
@@ -2695,7 +2780,7 @@
       "symbol": "board_actor_retained_52",
       "address": 146952,
       "size": 146,
-      "binary_offset": 17440,
+      "binary_offset": 16533,
       "fixups": {
         "22": 1027008,
         "40": 1027010,
@@ -2711,7 +2796,7 @@
       "symbol": "board_actor_retained_53",
       "address": 147114,
       "size": 327,
-      "binary_offset": 17586,
+      "binary_offset": 16679,
       "fixups": {
         "8": 993792,
         "24": 993796,
@@ -2739,7 +2824,7 @@
       "symbol": "board_actor_retained_54",
       "address": 147478,
       "size": 12,
-      "binary_offset": 17913,
+      "binary_offset": 17006,
       "fixups": {
         "8": 993796
       }
@@ -2748,7 +2833,7 @@
       "symbol": "board_actor_retained_55",
       "address": 147507,
       "size": 21,
-      "binary_offset": 17925,
+      "binary_offset": 17018,
       "fixups": {
         "7": 1043638,
         "16": 1043137
@@ -2758,7 +2843,7 @@
       "symbol": "board_actor_retained_56",
       "address": 147571,
       "size": 12,
-      "binary_offset": 17946,
+      "binary_offset": 17039,
       "fixups": {
         "8": 1020436
       }
@@ -2767,7 +2852,7 @@
       "symbol": "board_actor_retained_57",
       "address": 147649,
       "size": 118,
-      "binary_offset": 17958,
+      "binary_offset": 17051,
       "fixups": {
         "22": 1027008,
         "40": 1027010,
@@ -2781,7 +2866,7 @@
       "symbol": "board_actor_retained_58",
       "address": 147780,
       "size": 14,
-      "binary_offset": 18076,
+      "binary_offset": 17169,
       "fixups": {
         "10": 993788
       }
@@ -2790,7 +2875,7 @@
       "symbol": "board_actor_retained_59",
       "address": 147818,
       "size": 42,
-      "binary_offset": 18090,
+      "binary_offset": 17183,
       "fixups": {
         "15": 993800,
         "26": 1043638,
@@ -2801,7 +2886,7 @@
       "symbol": "board_actor_retained_60",
       "address": 147932,
       "size": 311,
-      "binary_offset": 18132,
+      "binary_offset": 17225,
       "fixups": {
         "12": 1044139,
         "25": 1038030,
@@ -2828,7 +2913,7 @@
       "symbol": "board_actor_retained_61",
       "address": 148321,
       "size": 160,
-      "binary_offset": 18443,
+      "binary_offset": 17536,
       "fixups": {
         "22": 1027008,
         "40": 1027010,
@@ -2845,7 +2930,7 @@
       "symbol": "board_actor_retained_62",
       "address": 148497,
       "size": 64,
-      "binary_offset": 18603,
+      "binary_offset": 17696,
       "fixups": {
         "18": 993796,
         "37": 993800,
@@ -2857,7 +2942,7 @@
       "symbol": "board_actor_retained_63",
       "address": 148659,
       "size": 166,
-      "binary_offset": 18667,
+      "binary_offset": 17760,
       "fixups": {
         "9": 1042636,
         "21": 1046143,
@@ -2875,7 +2960,7 @@
       "symbol": "board_actor_retained_64",
       "address": 148853,
       "size": 57,
-      "binary_offset": 18833,
+      "binary_offset": 17926,
       "fixups": {
         "8": 993796,
         "24": 993800,
@@ -2887,7 +2972,7 @@
       "symbol": "board_actor_retained_65",
       "address": 149030,
       "size": 146,
-      "binary_offset": 18890,
+      "binary_offset": 17983,
       "fixups": {
         "22": 1027008,
         "40": 1027010,
@@ -2903,7 +2988,7 @@
       "symbol": "board_actor_retained_66",
       "address": 149209,
       "size": 64,
-      "binary_offset": 19036,
+      "binary_offset": 18129,
       "fixups": {
         "18": 993796,
         "37": 993800,
@@ -2915,7 +3000,7 @@
       "symbol": "board_actor_retained_67",
       "address": 149366,
       "size": 166,
-      "binary_offset": 19100,
+      "binary_offset": 18193,
       "fixups": {
         "9": 1042636,
         "21": 1046143,
@@ -2933,7 +3018,7 @@
       "symbol": "board_actor_retained_68",
       "address": 149548,
       "size": 75,
-      "binary_offset": 19266,
+      "binary_offset": 18359,
       "fixups": {
         "8": 993792,
         "24": 993796,
@@ -2946,7 +3031,7 @@
       "symbol": "board_actor_retained_69",
       "address": 149744,
       "size": 271,
-      "binary_offset": 19341,
+      "binary_offset": 18434,
       "fixups": {
         "22": 1027008,
         "40": 1027010,
@@ -2970,7 +3055,7 @@
       "symbol": "board_actor_retained_70",
       "address": 150038,
       "size": 11,
-      "binary_offset": 19612,
+      "binary_offset": 18705,
       "fixups": {
         "7": 1044139
       }
@@ -2979,7 +3064,7 @@
       "symbol": "board_actor_retained_71",
       "address": 150072,
       "size": 224,
-      "binary_offset": 19623,
+      "binary_offset": 18716,
       "fixups": {
         "5": 1046143,
         "23": 1027008,
@@ -3001,7 +3086,7 @@
       "symbol": "board_actor_retained_72",
       "address": 150372,
       "size": 11,
-      "binary_offset": 19847,
+      "binary_offset": 18940,
       "fixups": {
         "7": 1044139
       }
@@ -3010,7 +3095,7 @@
       "symbol": "board_actor_retained_73",
       "address": 150406,
       "size": 182,
-      "binary_offset": 19858,
+      "binary_offset": 18951,
       "fixups": {
         "8": 1046143,
         "31": 1027008,
@@ -3029,7 +3114,7 @@
       "symbol": "board_actor_retained_74",
       "address": 150605,
       "size": 25,
-      "binary_offset": 20040,
+      "binary_offset": 19133,
       "fixups": {
         "9": 1043638,
         "21": 1043137
@@ -3039,7 +3124,7 @@
       "symbol": "board_actor_retained_75",
       "address": 150670,
       "size": 12,
-      "binary_offset": 20065,
+      "binary_offset": 19158,
       "fixups": {
         "8": 1020436
       }
@@ -3048,7 +3133,7 @@
       "symbol": "board_actor_retained_76",
       "address": 150705,
       "size": 262,
-      "binary_offset": 20077,
+      "binary_offset": 19170,
       "fixups": {
         "12": 1044139,
         "25": 1038030,
@@ -3073,7 +3158,7 @@
       "symbol": "board_actor_retained_77",
       "address": 151009,
       "size": 12,
-      "binary_offset": 20339,
+      "binary_offset": 19432,
       "fixups": {
         "8": 1020436
       }
@@ -3082,7 +3167,7 @@
       "symbol": "board_actor_retained_78",
       "address": 151044,
       "size": 11,
-      "binary_offset": 20351,
+      "binary_offset": 19444,
       "fixups": {
         "7": 1044139
       }
@@ -3091,7 +3176,7 @@
       "symbol": "board_actor_retained_79",
       "address": 151088,
       "size": 237,
-      "binary_offset": 20362,
+      "binary_offset": 19455,
       "fixups": {
         "22": 1027008,
         "40": 1027010,
@@ -3113,7 +3198,7 @@
       "symbol": "board_actor_retained_80",
       "address": 151423,
       "size": 162,
-      "binary_offset": 20599,
+      "binary_offset": 19692,
       "fixups": {
         "9": 1042636,
         "21": 1046143,
@@ -3131,7 +3216,7 @@
       "symbol": "board_actor_retained_81",
       "address": 151613,
       "size": 85,
-      "binary_offset": 20761,
+      "binary_offset": 19854,
       "fixups": {
         "18": 993800,
         "27": 1043638,
@@ -3144,7 +3229,7 @@
       "symbol": "board_actor_retained_82",
       "address": 151776,
       "size": 146,
-      "binary_offset": 20846,
+      "binary_offset": 19939,
       "fixups": {
         "22": 1027008,
         "40": 1027010,
@@ -3160,7 +3245,7 @@
       "symbol": "board_actor_retained_83",
       "address": 151951,
       "size": 469,
-      "binary_offset": 20992,
+      "binary_offset": 20085,
       "fixups": {
         "8": 993796,
         "31": 993800,
@@ -3197,7 +3282,7 @@
       "symbol": "board_actor_retained_84",
       "address": 152498,
       "size": 239,
-      "binary_offset": 21461,
+      "binary_offset": 20554,
       "fixups": {
         "22": 1027008,
         "40": 1027010,
@@ -3219,7 +3304,7 @@
       "symbol": "board_actor_retained_85",
       "address": 152789,
       "size": 214,
-      "binary_offset": 21700,
+      "binary_offset": 20793,
       "fixups": {
         "12": 1041634,
         "25": 1036026,
@@ -3240,7 +3325,7 @@
       "symbol": "board_actor_retained_86",
       "address": 153071,
       "size": 21,
-      "binary_offset": 21914,
+      "binary_offset": 21007,
       "fixups": {
         "7": 1043638,
         "16": 1043137
@@ -3250,7 +3335,7 @@
       "symbol": "board_actor_retained_87",
       "address": 153186,
       "size": 255,
-      "binary_offset": 21935,
+      "binary_offset": 21028,
       "fixups": {
         "7": 1042636,
         "19": 1046143,
@@ -3274,7 +3359,7 @@
       "symbol": "board_actor_retained_88",
       "address": 153514,
       "size": 11,
-      "binary_offset": 22190,
+      "binary_offset": 21283,
       "fixups": {
         "7": 1044139
       }
@@ -3283,7 +3368,7 @@
       "symbol": "board_actor_retained_89",
       "address": 153548,
       "size": 202,
-      "binary_offset": 22201,
+      "binary_offset": 21294,
       "fixups": {
         "5": 1046143,
         "23": 1027008,
@@ -3303,7 +3388,7 @@
       "symbol": "board_actor_retained_90",
       "address": 153767,
       "size": 20,
-      "binary_offset": 22403,
+      "binary_offset": 21496,
       "fixups": {
         "5": 1043638,
         "15": 1043137
@@ -3313,7 +3398,7 @@
       "symbol": "board_actor_retained_91",
       "address": 153830,
       "size": 10,
-      "binary_offset": 22423,
+      "binary_offset": 21516,
       "fixups": {
         "6": 1020436
       }
@@ -3322,7 +3407,7 @@
       "symbol": "board_actor_retained_92",
       "address": 153863,
       "size": 11,
-      "binary_offset": 22433,
+      "binary_offset": 21526,
       "fixups": {
         "7": 1044139
       }
@@ -3331,7 +3416,7 @@
       "symbol": "board_actor_retained_93",
       "address": 153907,
       "size": 174,
-      "binary_offset": 22444,
+      "binary_offset": 21537,
       "fixups": {
         "22": 1027008,
         "40": 1027010,
@@ -3349,7 +3434,7 @@
       "symbol": "board_actor_retained_94",
       "address": 154093,
       "size": 399,
-      "binary_offset": 22618,
+      "binary_offset": 21711,
       "fixups": {
         "8": 993800,
         "30": 1043638,
@@ -3383,7 +3468,7 @@
       "symbol": "board_actor_retained_95",
       "address": 154535,
       "size": 10,
-      "binary_offset": 23017,
+      "binary_offset": 22110,
       "fixups": {
         "6": 1020436
       }
@@ -3392,7 +3477,7 @@
       "symbol": "board_actor_retained_96",
       "address": 154555,
       "size": 24,
-      "binary_offset": 23027,
+      "binary_offset": 22120,
       "fixups": {
         "7": 1036026,
         "20": 1044139
@@ -3402,7 +3487,7 @@
       "symbol": "board_actor_retained_97",
       "address": 154612,
       "size": 133,
-      "binary_offset": 23051,
+      "binary_offset": 22144,
       "fixups": {
         "22": 1027008,
         "42": 1027010,
@@ -3417,7 +3502,7 @@
       "symbol": "board_actor_retained_98",
       "address": 154758,
       "size": 42,
-      "binary_offset": 23184,
+      "binary_offset": 22277,
       "fixups": {
         "10": 993788,
         "24": 993792,
@@ -3428,7 +3513,7 @@
       "symbol": "board_actor_retained_99",
       "address": 154817,
       "size": 25,
-      "binary_offset": 23226,
+      "binary_offset": 22319,
       "fixups": {
         "9": 1043638,
         "21": 1043137
@@ -3438,7 +3523,7 @@
       "symbol": "board_actor_retained_100",
       "address": 154882,
       "size": 260,
-      "binary_offset": 23251,
+      "binary_offset": 22344,
       "fixups": {
         "8": 1020436,
         "22": 1041634,
@@ -3463,7 +3548,7 @@
       "symbol": "board_actor_retained_101",
       "address": 155154,
       "size": 41,
-      "binary_offset": 23511,
+      "binary_offset": 22604,
       "fixups": {
         "8": 993800,
         "26": 1043638,
@@ -3474,7 +3559,7 @@
       "symbol": "board_actor_retained_102",
       "address": 155318,
       "size": 144,
-      "binary_offset": 23552,
+      "binary_offset": 22645,
       "fixups": {
         "22": 1027008,
         "42": 1027010,
@@ -3490,7 +3575,7 @@
       "symbol": "board_actor_retained_103",
       "address": 155488,
       "size": 54,
-      "binary_offset": 23696,
+      "binary_offset": 22789,
       "fixups": {
         "8": 993796,
         "27": 993800,
@@ -3502,7 +3587,7 @@
       "symbol": "board_actor_retained_104",
       "address": 155582,
       "size": 12,
-      "binary_offset": 23750,
+      "binary_offset": 22843,
       "fixups": {
         "8": 1020436
       }
@@ -3511,7 +3596,7 @@
       "symbol": "board_actor_retained_105",
       "address": 155617,
       "size": 11,
-      "binary_offset": 23762,
+      "binary_offset": 22855,
       "fixups": {
         "7": 1044139
       }
@@ -3520,7 +3605,7 @@
       "symbol": "board_actor_retained_106",
       "address": 155651,
       "size": 144,
-      "binary_offset": 23773,
+      "binary_offset": 22866,
       "fixups": {
         "5": 1046143,
         "23": 1027008,
@@ -3536,7 +3621,7 @@
       "symbol": "board_actor_retained_107",
       "address": 155808,
       "size": 14,
-      "binary_offset": 23917,
+      "binary_offset": 23010,
       "fixups": {
         "10": 993788
       }
@@ -3545,7 +3630,7 @@
       "symbol": "board_actor_retained_108",
       "address": 155863,
       "size": 20,
-      "binary_offset": 23931,
+      "binary_offset": 23024,
       "fixups": {
         "5": 1043638,
         "15": 1043137
@@ -3555,7 +3640,7 @@
       "symbol": "board_actor_retained_109",
       "address": 155926,
       "size": 12,
-      "binary_offset": 23951,
+      "binary_offset": 23044,
       "fixups": {
         "8": 1020436
       }
@@ -3564,7 +3649,7 @@
       "symbol": "board_actor_retained_110",
       "address": 156004,
       "size": 126,
-      "binary_offset": 23963,
+      "binary_offset": 23056,
       "fixups": {
         "22": 1027008,
         "37": 1027010,
@@ -3579,7 +3664,7 @@
       "symbol": "board_actor_retained_111",
       "address": 156170,
       "size": 100,
-      "binary_offset": 24089,
+      "binary_offset": 23182,
       "fixups": {
         "8": 993800,
         "30": 1043638,
@@ -3593,7 +3678,7 @@
       "symbol": "board_actor_retained_112",
       "address": 156280,
       "size": 193,
-      "binary_offset": 24189,
+      "binary_offset": 23282,
       "fixups": {
         "14": 1036026,
         "28": 1044139,
@@ -3613,7 +3698,7 @@
       "symbol": "board_actor_retained_113",
       "address": 156490,
       "size": 70,
-      "binary_offset": 24382,
+      "binary_offset": 23475,
       "fixups": {
         "8": 993792,
         "24": 993796,
@@ -3626,7 +3711,7 @@
       "symbol": "board_actor_retained_114",
       "address": 156681,
       "size": 115,
-      "binary_offset": 24452,
+      "binary_offset": 23545,
       "fixups": {
         "14": 1027008,
         "42": 1027010,
@@ -3640,7 +3725,7 @@
       "symbol": "board_actor_retained_115",
       "address": 156809,
       "size": 78,
-      "binary_offset": 24567,
+      "binary_offset": 23660,
       "fixups": {
         "8": 993788,
         "20": 993792,
@@ -3654,7 +3739,7 @@
       "symbol": "board_actor_retained_116",
       "address": 156962,
       "size": 10,
-      "binary_offset": 24645,
+      "binary_offset": 23738,
       "fixups": {
         "5": 1044139
       }
@@ -3663,7 +3748,7 @@
       "symbol": "board_actor_retained_117",
       "address": 156985,
       "size": 150,
-      "binary_offset": 24655,
+      "binary_offset": 23748,
       "fixups": {
         "9": 1042636,
         "21": 1046143,
@@ -3680,7 +3765,7 @@
       "symbol": "board_actor_retained_118",
       "address": 157149,
       "size": 61,
-      "binary_offset": 24805,
+      "binary_offset": 23898,
       "fixups": {
         "8": 993792,
         "20": 993796,
@@ -3693,7 +3778,7 @@
       "symbol": "board_actor_retained_119",
       "address": 157328,
       "size": 126,
-      "binary_offset": 24866,
+      "binary_offset": 23959,
       "fixups": {
         "22": 1027008,
         "40": 1027010,
@@ -3708,7 +3793,7 @@
       "symbol": "board_actor_retained_120",
       "address": 157468,
       "size": 45,
-      "binary_offset": 24992,
+      "binary_offset": 24085,
       "fixups": {
         "10": 993792,
         "22": 993796,
@@ -3716,7 +3801,7 @@
       }
     }
   ],
-  "assembly_size": 25037,
+  "assembly_size": 24130,
   "structure": [
     [
       150,

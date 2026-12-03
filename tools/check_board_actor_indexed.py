@@ -48,6 +48,14 @@ TILE_ROWS = {
     120: ((2488,)*6,(None,'ecx','ecx','ecx','ecx','ecx')),
     121: ((2488,)*6,('ecx',)*6),
     122: ((2488,)*6,('esi',)*6),
+    123: ((2488,)*6,('edi',)*6),
+    124: ((2488,)*6,(None,'ecx','ecx','ecx','ecx','ecx')),
+    125: ((2488,)*6,('ecx',)*6),
+    126: ((2488,)*6,('esi',)*6),
+    127: ((2488,)*6,('edi',)*6),
+    128: ((2562,)*7,(None,'ecx','ecx','ecx','ecx','ecx','ecx')),
+    129: ((2562,)*7,('esi',)*7),
+    130: ((2562,)*7,(None,'ecx','ecx','ecx','ecx','ecx','ecx')),
 }
 for index,field in enumerate(TILE_FIELDS):
     FIELDS['actor_tiles.'+field] = (0x7abc0+index*2,18,2)
@@ -307,7 +315,7 @@ def main(destinations=False, values=False, clobbers=False, offsets=False, eax=Fa
         'values': (group.VALUE_LAYOUT,27,31347,368,27,6),
         'clobbers': (group.CLOBBER_LAYOUT,6,31425,87,6,1),
         'offsets': (group.OFFSET_LAYOUT,29,31450,433,29,0),
-        'eax': (group.EAX_LAYOUT,460,31749,1711,93,0),
+        'eax': (group.EAX_LAYOUT,711,31768,2618,141,0),
     }[mode]
     destinations = mode != 'indexed'
     parser = argparse.ArgumentParser(description=__doc__)
@@ -488,6 +496,7 @@ def main(destinations=False, values=False, clobbers=False, offsets=False, eax=Fa
             (112,(10,12),'volatile_tile_mode_six_write_order'),
             (114,(0,2),'volatile_tile_114_write_order'),
             (117,(0,2),'volatile_tile_117_write_order'),
+            (128,(10,12),'volatile_tile_128_mode_six_write_order'),
         ):
             start = next(i.address for i in decoded if i.mnemonic == 'mov'
                          and i.operands[0].type == CS_OP_REG and i.reg_name(i.operands[0].reg) == 'eax'
