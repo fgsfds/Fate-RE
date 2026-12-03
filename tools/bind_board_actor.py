@@ -16,7 +16,8 @@ EAX_LAYOUT = json.loads((Path(__file__).parent/'data'/LAYOUT['eax_context_file']
 SCALAR_LAYOUT = json.loads((Path(__file__).parent/'data'/LAYOUT['scalar_context_file']).read_text(encoding='utf-8'))
 TILE_TAIL_LAYOUT = json.loads((Path(__file__).parent/'data'/LAYOUT['tile_tail_context_file']).read_text(encoding='utf-8'))
 BYTE_PAIRS_LAYOUT = json.loads((Path(__file__).parent/'data'/LAYOUT['byte_pairs_context_file']).read_text(encoding='utf-8'))
-CONFIGURATION_LAYOUTS = (INDEXED_LAYOUT, DESTINATION_LAYOUT, VALUE_LAYOUT, DISABLE_LAYOUT, CLOBBER_LAYOUT, OFFSET_LAYOUT, EAX_LAYOUT, SCALAR_LAYOUT, TILE_TAIL_LAYOUT, BYTE_PAIRS_LAYOUT)
+CONSTANT_BYTES_LAYOUT = json.loads((Path(__file__).parent/'data'/LAYOUT['constant_bytes_context_file']).read_text(encoding='utf-8'))
+CONFIGURATION_LAYOUTS = (INDEXED_LAYOUT, DESTINATION_LAYOUT, VALUE_LAYOUT, DISABLE_LAYOUT, CLOBBER_LAYOUT, OFFSET_LAYOUT, EAX_LAYOUT, SCALAR_LAYOUT, TILE_TAIL_LAYOUT, BYTE_PAIRS_LAYOUT, CONSTANT_BYTES_LAYOUT)
 FRAGMENT_LAYOUT = json.loads((Path(__file__).parent/'data'/LAYOUT['fragment_context_file']).read_text(encoding='utf-8'))
 if FRAGMENT_LAYOUT['context_file'] != LAYOUT['value_context_file']:
     raise ValueError('Fragment compiler context differs')
@@ -35,7 +36,8 @@ EAX_SHA256 = EAX_LAYOUT['context']['sha256']
 SCALAR_SHA256 = SCALAR_LAYOUT['context']['sha256']
 TILE_TAIL_SHA256 = TILE_TAIL_LAYOUT['context']['sha256']
 BYTE_PAIRS_SHA256 = BYTE_PAIRS_LAYOUT['context']['sha256']
-CONTEXT_DIGEST_ATTRIBUTES = dict(zip(CONTEXTS, ('INDEXED_SHA256', 'DESTINATION_SHA256', 'VALUE_SHA256', 'DISABLE_SHA256', 'CLOBBER_SHA256', 'OFFSET_SHA256', 'EAX_SHA256', 'SCALAR_SHA256', 'TILE_TAIL_SHA256', 'BYTE_PAIRS_SHA256')))
+CONSTANT_BYTES_SHA256 = CONSTANT_BYTES_LAYOUT['context']['sha256']
+CONTEXT_DIGEST_ATTRIBUTES = dict(zip(CONTEXTS, ('INDEXED_SHA256', 'DESTINATION_SHA256', 'VALUE_SHA256', 'DISABLE_SHA256', 'CLOBBER_SHA256', 'OFFSET_SHA256', 'EAX_SHA256', 'SCALAR_SHA256', 'TILE_TAIL_SHA256', 'BYTE_PAIRS_SHA256', 'CONSTANT_BYTES_SHA256')))
 
 
 def structural_records(blob):

@@ -1799,8 +1799,8 @@ section .retained_4 align=1 vstart=0x20c83 follows=.retained_3
     movsx edx, ax
     xor ecx, ecx
     mov [nosplit edx*4 + actor_z_offset], ecx
-    movsx edx, ax
-    mov byte [edx + actor_sequence_initial], 0x10
+
+section .retained_bytes_20cda align=1 vstart=0x20cda follows=.retained_4
     movsx edx, ax
     mov word [nosplit edx*2 + actor_health], 0x3e8
     mov bl, 0x2
@@ -1851,13 +1851,13 @@ section .retained_4 align=1 vstart=0x20c83 follows=.retained_3
     xor ebx, ebx
     mov [nosplit edx*4 + actor_first_waypoint], bx
 
-section .retained_5 align=1 vstart=0x20dd3 follows=.retained_4
+section .retained_5 align=1 vstart=0x20dd3 follows=.retained_bytes_20cda
     mov eax, 0x69
     movsx edx, ax
     xor ch, ch
     mov [edx + actor_enabled], ch
-    movsx edx, ax
-    mov byte [edx + actor_board], 0x5
+
+section .retained_bytes_20ded align=1 vstart=0x20ded follows=.retained_5
     movsx ebx, ax
     mov edx, ebx
     shl edx, byte 0x2
@@ -1870,16 +1870,16 @@ section .retained_5 align=1 vstart=0x20dd3 follows=.retained_4
     mov dword [nosplit edx*4 + saved_actor_y], 0xffffc000
     movsx edx, ax
     mov [nosplit edx*4 + actor_z_offset], esi
-    movsx edx, ax
-    mov byte [edx + actor_sequence_initial], 0x10
+
+section .retained_bytes_20e2b align=1 vstart=0x20e2b follows=.retained_bytes_20ded
     movsx edx, ax
     mov word [nosplit edx*2 + actor_health], 0x3e8
-    movsx edx, ax
-    mov byte [edx + actor_projectile_type], 0x2
+
+section .retained_bytes_20e42 align=1 vstart=0x20e42 follows=.retained_bytes_20e2b
     movsx edx, ax
     mov word [nosplit edx*2 + saved_actor_lotag], 0x500
-    movsx edx, ax
-    mov byte [edx + actor_profile], 0x1
+
+section .retained_bytes_20e59 align=1 vstart=0x20e59 follows=.retained_bytes_20e42
     movsx edx, ax
     xor bl, bl
     mov [edx + actor_mode], bl
@@ -1918,7 +1918,7 @@ section .retained_5 align=1 vstart=0x20dd3 follows=.retained_4
     xor ecx, ecx
     mov [nosplit edx*4 + actor_first_waypoint], cx
 
-section .retained_7 align=1 vstart=0x20f44 follows=.retained_5
+section .retained_7 align=1 vstart=0x20f44 follows=.retained_bytes_20e59
     movsx ebx, ax
 
 section .retained_7_tail align=1 vstart=0x20f4e follows=.retained_7
@@ -1994,8 +1994,8 @@ section .retained_8 align=1 vstart=0x21074 follows=.retained_7_tail
     movsx edx, ax
     xor ch, ch
     mov [edx + actor_enabled], ch
-    movsx edx, ax
-    mov byte [edx + actor_board], 0x5
+
+section .retained_bytes_21089 align=1 vstart=0x21089 follows=.retained_8
     movsx ebx, ax
     mov edx, ebx
     shl edx, byte 0x2
@@ -2010,21 +2010,21 @@ section .retained_8 align=1 vstart=0x21074 follows=.retained_7_tail
     movsx edx, ax
     xor esi, esi
     mov [nosplit edx*4 + actor_z_offset], esi
-    movsx edx, ax
-    mov byte [edx + actor_sequence_initial], 0x10
+
+section .retained_bytes_210ca align=1 vstart=0x210ca follows=.retained_bytes_21089
     movsx edx, ax
     mov word [nosplit edx*2 + actor_health], 0x3e8
-    movsx edx, ax
-    mov byte [edx + actor_projectile_type], 0x2
+
+section .retained_bytes_210e1 align=1 vstart=0x210e1 follows=.retained_bytes_210ca
     movsx edx, ax
     mov word [nosplit edx*2 + saved_actor_lotag], 0x500
-    movsx edx, ax
-    mov byte [edx + actor_profile], 0x1
+
+section .retained_bytes_210f8 align=1 vstart=0x210f8 follows=.retained_bytes_210e1
     movsx edx, ax
     xor bl, bl
     mov [edx + actor_mode], bl
 
-section .retained_8_1 align=1 vstart=0x21112 follows=.retained_8
+section .retained_8_1 align=1 vstart=0x21112 follows=.retained_bytes_210f8
     movsx ebx, ax
 
 section .retained_8_4 align=1 vstart=0x2115f follows=.retained_8_1
@@ -2072,8 +2072,8 @@ section .retained_8_7 align=1 vstart=0x21179 follows=.retained_8_6
     mov dword [nosplit edx*4 + saved_actor_y], 0xffffccc0
     movsx edx, ax
     mov [nosplit edx*4 + actor_z_offset], esi
-    movsx edx, ax
-    mov byte [edx + actor_sequence_initial], 0x10
+
+section .retained_bytes_21211 align=1 vstart=0x21211 follows=.retained_8_7
     movsx edx, ax
     mov word [nosplit edx*2 + actor_health], 0x3e8
     mov bl, 0x2
@@ -2090,7 +2090,7 @@ section .retained_8_7 align=1 vstart=0x21179 follows=.retained_8_6
     movsx ebx, ax
     mov [edx + actor_mode], cl
 
-section .retained_8_10 align=1 vstart=0x21299 follows=.retained_8_7
+section .retained_8_10 align=1 vstart=0x21299 follows=.retained_bytes_21211
     movsx ebx, ax
 
 section .retained_8_11 align=1 vstart=0x212b6 follows=.retained_8_10
@@ -2121,8 +2121,8 @@ section .retained_9 align=1 vstart=0x212e0 follows=.retained_8_13
     movsx edx, ax
     xor ch, bh
     mov [edx + actor_enabled], ch
-    movsx edx, ax
-    mov byte [edx + actor_board], 0x5
+
+section .retained_bytes_21324 align=1 vstart=0x21324 follows=.retained_9
     movsx ebx, ax
     mov edx, ebx
     shl edx, byte 0x2
@@ -2136,21 +2136,21 @@ section .retained_9 align=1 vstart=0x212e0 follows=.retained_8_13
     mov dword [nosplit edx*4 + saved_actor_y], 0xffffcc40
     movsx edx, ax
     mov [nosplit edx*4 + actor_z_offset], ebp
-    movsx edx, ax
-    mov byte [edx + actor_sequence_initial], 0x10
+
+section .retained_bytes_21363 align=1 vstart=0x21363 follows=.retained_bytes_21324
     movsx edx, ax
     mov word [nosplit edx*2 + actor_health], 0x3e8
-    movsx edx, ax
-    mov byte [edx + actor_projectile_type], 0x2
+
+section .retained_bytes_2137a align=1 vstart=0x2137a follows=.retained_bytes_21363
     movsx edx, ax
     mov word [nosplit edx*2 + saved_actor_lotag], 0x1700
-    movsx edx, ax
-    mov byte [edx + actor_profile], 0x1
+
+section .retained_bytes_21391 align=1 vstart=0x21391 follows=.retained_bytes_2137a
     movsx edx, ax
     xor bl, bl
     mov [edx + actor_mode], bl
 
-section .retained_9_2 align=1 vstart=0x213ab follows=.retained_9
+section .retained_9_2 align=1 vstart=0x213ab follows=.retained_bytes_21391
     movsx ebx, ax
 
 section .retained_9_3 align=1 vstart=0x213bd follows=.retained_9_2
@@ -2265,8 +2265,8 @@ section .retained_11 align=1 vstart=0x215ba follows=.retained_10
     movsx edx, ax
     xor ch, ch
     mov [edx + actor_enabled], ch
-    movsx edx, ax
-    mov byte [edx + actor_board], 0x5
+
+section .retained_bytes_215cf align=1 vstart=0x215cf follows=.retained_11
     movsx ebx, ax
     mov edx, ebx
     shl edx, byte 0x2
@@ -2279,20 +2279,16 @@ section .retained_11 align=1 vstart=0x215ba follows=.retained_10
     mov dword [nosplit edx*4 + saved_actor_y], 0xffff6480
     movsx edx, ax
     mov [nosplit edx*4 + actor_z_offset], esi
-    movsx edx, ax
-    mov byte [edx + actor_sequence_initial], 0x10
+
+section .retained_bytes_2160d align=1 vstart=0x2160d follows=.retained_bytes_215cf
     movsx edx, ax
     mov word [nosplit edx*2 + actor_health], 0x3e8
-    movsx edx, ax
-    mov byte [edx + actor_projectile_type], 0x2
+
+section .retained_bytes_21624 align=1 vstart=0x21624 follows=.retained_bytes_2160d
     movsx edx, ax
     mov word [nosplit edx*2 + saved_actor_lotag], 0x1265
-    movsx edx, ax
-    mov byte [edx + actor_profile], 0x1
-    movsx edx, ax
-    mov byte [edx + actor_mode], 0x3
 
-section .retained_11_tiles_1 align=1 vstart=0x21654 follows=.retained_11
+section .retained_11_tiles_1 align=1 vstart=0x21654 follows=.retained_bytes_21624
     movsx ebx, ax
 
 section .retained_11_tiles_2 align=1 vstart=0x21678 follows=.retained_11_tiles_1
@@ -2338,8 +2334,8 @@ section .retained_11_tiles_4 align=1 vstart=0x216bd follows=.retained_11_tiles_3
     movsx edx, ax
     xor ebp, ebp
     mov [nosplit edx*4 + actor_z_offset], ebp
-    movsx edx, ax
-    mov byte [edx + actor_sequence_initial], 0x10
+
+section .retained_bytes_21758 align=1 vstart=0x21758 follows=.retained_11_tiles_4
     movsx edx, ax
     mov word [nosplit edx*2 + actor_health], 0xfa0
     movsx edx, ax
@@ -2356,7 +2352,7 @@ section .retained_11_tiles_4 align=1 vstart=0x216bd follows=.retained_11_tiles_3
     movsx ebx, ax
     mov [edx + actor_mode], cl
 
-section .retained_11_tiles_5 align=1 vstart=0x2179e follows=.retained_11_tiles_4
+section .retained_11_tiles_5 align=1 vstart=0x2179e follows=.retained_bytes_21758
     mov edi, 0xa70
 
 section .retained_11_tiles_6 align=1 vstart=0x217a5 follows=.retained_11_tiles_5
@@ -2385,12 +2381,12 @@ section .retained_bytes_21871 align=1 vstart=0x21871 follows=.retained_11_tiles_
     movsx edx, ax
     xor ecx, ecx
     mov [nosplit edx*4 + actor_z_offset], ecx
-    movsx edx, ax
-    mov byte [edx + actor_sequence_initial], 0x8
+
+section .retained_bytes_218b2 align=1 vstart=0x218b2 follows=.retained_bytes_21871
     movsx edx, ax
     mov word [nosplit edx*2 + actor_health], 0x3e8
-    movsx edx, ax
-    mov byte [edx + actor_projectile_type], 0x1
+
+section .retained_bytes_218c9 align=1 vstart=0x218c9 follows=.retained_bytes_218b2
     movsx edx, ax
     mov word [nosplit edx*2 + saved_actor_lotag], 0x4665
     movsx edx, ax
@@ -2400,7 +2396,7 @@ section .retained_bytes_21871 align=1 vstart=0x21871 follows=.retained_11_tiles_
     movsx ebx, ax
     mov [edx + actor_mode], ch
 
-section .retained_12_tiles_1 align=1 vstart=0x21953 follows=.retained_bytes_21871
+section .retained_12_tiles_1 align=1 vstart=0x21953 follows=.retained_bytes_218c9
     mov edi, ecx
 
 section .retained_12_tiles_2 align=1 vstart=0x2195d follows=.retained_12_tiles_1
@@ -2437,12 +2433,12 @@ section .retained_13 align=1 vstart=0x21978 follows=.retained_12_tiles_2
     mov dword [nosplit edx*4 + saved_actor_y], 0x3700
     movsx edx, ax
     mov [nosplit edx*4 + actor_z_offset], esi
-    movsx edx, ax
-    mov byte [edx + actor_sequence_initial], 0x8
+
+section .retained_bytes_219f5 align=1 vstart=0x219f5 follows=.retained_13
     movsx edx, ax
     mov word [nosplit edx*2 + actor_health], 0x3e8
-    movsx edx, ax
-    mov byte [edx + actor_projectile_type], 0x1
+
+section .retained_bytes_21a0c align=1 vstart=0x21a0c follows=.retained_bytes_219f5
     movsx edx, ax
     mov word [nosplit edx*2 + saved_actor_lotag], 0x865
     movsx edx, ax
@@ -2451,7 +2447,7 @@ section .retained_13 align=1 vstart=0x21978 follows=.retained_12_tiles_2
     movsx edx, ax
     mov [edx + actor_mode], bh
 
-section .retained_13_tiles_1 align=1 vstart=0x21a9e follows=.retained_13
+section .retained_13_tiles_1 align=1 vstart=0x21a9e follows=.retained_bytes_21a0c
     movsx edx, ax
     xor ebx, ebx
     mov [nosplit edx*4 + actor_first_waypoint], bx
@@ -2483,12 +2479,12 @@ section .retained_bytes_21af8 align=1 vstart=0x21af8 follows=.retained_14
     mov dword [nosplit edx*4 + saved_actor_y], 0x3700
     movsx edx, ax
     mov [nosplit edx*4 + actor_z_offset], ebp
-    movsx edx, ax
-    mov byte [edx + actor_sequence_initial], 0x8
+
+section .retained_bytes_21b37 align=1 vstart=0x21b37 follows=.retained_bytes_21af8
     movsx edx, ax
     mov word [nosplit edx*2 + actor_health], 0x3e8
-    movsx edx, ax
-    mov byte [edx + actor_projectile_type], 0x1
+
+section .retained_bytes_21b4e align=1 vstart=0x21b4e follows=.retained_bytes_21b37
     movsx edx, ax
     mov word [nosplit edx*2 + saved_actor_lotag], 0x4665
     movsx edx, ax
@@ -2498,7 +2494,7 @@ section .retained_bytes_21af8 align=1 vstart=0x21af8 follows=.retained_14
     movsx ebx, ax
     mov [edx + actor_mode], ch
 
-section .retained_14_tiles_1 align=1 vstart=0x21bd8 follows=.retained_bytes_21af8
+section .retained_14_tiles_1 align=1 vstart=0x21bd8 follows=.retained_bytes_21b4e
     mov ecx, edi
 
 section .retained_14_tiles_2 align=1 vstart=0x21be2 follows=.retained_14_tiles_1
@@ -2595,20 +2591,16 @@ section .retained_bytes_21d90 align=1 vstart=0x21d90 follows=.retained_15_tiles_
     movsx edx, ax
     xor esi, esi
     mov [nosplit edx*4 + actor_z_offset], esi
-    movsx edx, ax
-    mov byte [edx + actor_sequence_initial], 0x8
+
+section .retained_bytes_21dd0 align=1 vstart=0x21dd0 follows=.retained_bytes_21d90
     movsx edx, ax
     mov word [nosplit edx*2 + actor_health], 0x3e8
-    movsx edx, ax
-    mov byte [edx + actor_projectile_type], 0x1
+
+section .retained_bytes_21de7 align=1 vstart=0x21de7 follows=.retained_bytes_21dd0
     movsx edx, ax
     mov word [nosplit edx*2 + saved_actor_lotag], 0x4665
-    movsx edx, ax
-    mov byte [edx + actor_profile], 0x2
-    movsx edx, ax
-    mov byte [edx + actor_mode], 0x3
 
-section .retained_15_tiles_4_tiles_1 align=1 vstart=0x21e79 follows=.retained_bytes_21d90
+section .retained_15_tiles_4_tiles_1 align=1 vstart=0x21e79 follows=.retained_bytes_21de7
     movsx edx, ax
     mov word [nosplit edx*4 + actor_first_waypoint], 0x1d
     movsx edx, ax
@@ -2644,8 +2636,8 @@ section .retained_15_tiles_4_tiles_1 align=1 vstart=0x21e79 follows=.retained_by
     movsx edx, ax
     xor ebp, ebp
     mov [nosplit edx*4 + actor_z_offset], ebp
-    movsx edx, ax
-    mov byte [edx + actor_sequence_initial], 0x8
+
+section .retained_bytes_21f12 align=1 vstart=0x21f12 follows=.retained_15_tiles_4_tiles_1
     movsx edx, ax
     mov word [nosplit edx*2 + actor_health], 0x3e8
     mov bl, 0x1
@@ -2662,7 +2654,7 @@ section .retained_15_tiles_4_tiles_1 align=1 vstart=0x21e79 follows=.retained_by
     movsx ebx, ax
     mov [edx + actor_mode], cl
 
-section .retained_15_tiles_4_tiles_2 align=1 vstart=0x21fc1 follows=.retained_15_tiles_4_tiles_1
+section .retained_15_tiles_4_tiles_2 align=1 vstart=0x21fc1 follows=.retained_bytes_21f12
     movsx edx, ax
     mov word [nosplit edx*4 + actor_first_waypoint], 0x21
 
@@ -2687,11 +2679,7 @@ section .retained_bytes_22017 align=1 vstart=0x22017 follows=.retained_16
     xor ecx, ecx
     mov [nosplit edx*4 + actor_z_offset], ecx
 
-section .retained_18 align=1 vstart=0x22065 follows=.retained_bytes_22017
-    movsx edx, ax
-    mov byte [edx + actor_projectile_type], 0x1
-
-section .retained_20 align=1 vstart=0x2211c follows=.retained_18
+section .retained_20 align=1 vstart=0x2211c follows=.retained_bytes_22017
     movsx edx, ax
     shl edx, byte 4
     mov [edx + actor_destination_y], esi
@@ -2932,8 +2920,8 @@ section .retained_34_tiles_1 align=1 vstart=0x22a25 follows=.retained_34
 section .retained_35 align=1 vstart=0x22a74 follows=.retained_34_tiles_1
     movsx edx, ax
     mov [edx + actor_enabled], cl
-    movsx edx, ax
-    mov byte [edx + actor_board], 0x6
+
+section .retained_bytes_22a87 align=1 vstart=0x22a87 follows=.retained_35
     movsx ebx, ax
     mov edx, ebx
     shl edx, byte 0x2
@@ -2946,7 +2934,7 @@ section .retained_35 align=1 vstart=0x22a74 follows=.retained_34_tiles_1
     sub edx, ebx
     mov dword [nosplit edx*4 + saved_actor_y], 0x1880
 
-section .retained_36 align=1 vstart=0x22b69 follows=.retained_35
+section .retained_36 align=1 vstart=0x22b69 follows=.retained_bytes_22a87
     mov ecx, edi
 
 section .retained_36_tiles_1 align=1 vstart=0x22b73 follows=.retained_36
@@ -3195,8 +3183,8 @@ section .retained_41_tiles_4 align=1 vstart=0x2327c follows=.retained_41_tiles_3
     movsx edx, ax
     xor ch, ch
     mov [edx + actor_enabled], ch
-    movsx edx, ax
-    mov byte [edx + actor_board], 0x7
+
+section .retained_bytes_232e0 align=1 vstart=0x232e0 follows=.retained_41_tiles_4
     movsx ebx, ax
     mov edx, ebx
     shl edx, byte 0x2
@@ -3209,7 +3197,7 @@ section .retained_41_tiles_4 align=1 vstart=0x2327c follows=.retained_41_tiles_3
     sub edx, ebx
     mov [nosplit edx*4 + saved_actor_y], ebp
 
-section .retained_42 align=1 vstart=0x233cb follows=.retained_41_tiles_4
+section .retained_42 align=1 vstart=0x233cb follows=.retained_bytes_232e0
     movsx edx, ax
     xor edi, edi
     mov [nosplit edx*4 + actor_first_waypoint], di
@@ -3271,8 +3259,6 @@ section .retained_43_tiles_2 align=1 vstart=0x2351c follows=.retained_43_tiles_1
     mov eax, 0x95
     movsx edx, ax
     mov [edx + actor_enabled], cl
-    movsx edx, ax
-    mov byte [edx + actor_board], 0x7
 
 section .retained_44 align=1 vstart=0x23638 follows=.retained_43_tiles_2
     movsx ebx, ax
@@ -3578,8 +3564,6 @@ section .retained_55 align=1 vstart=0x24033 follows=.retained_54
     movsx edx, ax
     xor ch, ch
     mov [edx + actor_enabled], ch
-    movsx edx, ax
-    mov byte [edx + actor_board], 0x7
 
 section .retained_56 align=1 vstart=0x24073 follows=.retained_55
     movsx edx, ax
@@ -3771,8 +3755,6 @@ section .retained_68 align=1 vstart=0x2482c follows=.retained_67_tiles_2
     movsx edx, ax
     xor ch, ch
     mov [edx + actor_enabled], ch
-    movsx edx, ax
-    mov byte [edx + actor_board], 0x7
 
 section .retained_69 align=1 vstart=0x24966 follows=.retained_68
     movsx edx, ax
@@ -3852,8 +3834,6 @@ section .retained_71_tiles_3 align=1 vstart=0x24ab9 follows=.retained_71_tiles_2
     movsx edx, ax
     xor ch, ch
     mov [edx + actor_enabled], ch
-    movsx edx, ax
-    mov byte [edx + actor_board], 0x7
 
 section .retained_72 align=1 vstart=0x24b64 follows=.retained_71_tiles_3
     movsx edx, ax
@@ -4132,8 +4112,8 @@ section .retained_83_tiles_3 align=1 vstart=0x252d3 follows=.retained_83_tiles_2
     movsx edx, ax
     xor ch, ch
     mov [edx + actor_enabled], ch
-    movsx edx, ax
-    mov byte [edx + actor_board], 0x18
+
+section .retained_bytes_25338 align=1 vstart=0x25338 follows=.retained_83_tiles_3
     movsx ebx, ax
     mov edx, ebx
     shl edx, byte 0x2
@@ -4147,7 +4127,7 @@ section .retained_83_tiles_3 align=1 vstart=0x252d3 follows=.retained_83_tiles_2
     mov edi, 0xffffe800
     mov [nosplit edx*4 + saved_actor_y], edi
 
-section .retained_84 align=1 vstart=0x253e5 follows=.retained_83_tiles_3
+section .retained_84 align=1 vstart=0x253e5 follows=.retained_bytes_25338
     mov word [nosplit edx*2 + mode_two_tile], 0x8f8
 
 section .retained_84_tiles_1 align=1 vstart=0x253fe follows=.retained_84
@@ -4217,8 +4197,6 @@ section .retained_86 align=1 vstart=0x255ef follows=.retained_85_tiles_3
     movsx edx, ax
     xor ch, ch
     mov [edx + actor_enabled], ch
-    movsx edx, ax
-    mov byte [edx + actor_board], 0x18
 
 section .retained_87 align=1 vstart=0x25662 follows=.retained_86
     movsx edx, ax
@@ -4647,11 +4625,7 @@ section .retained_115 align=1 vstart=0x26489 follows=.retained_114_tiles_1
     movsx ebx, ax
     mov [edx + actor_board], cl
 
-section .retained_116 align=1 vstart=0x26522 follows=.retained_115
-    movsx edx, ax
-    mov byte [edx + actor_projectile_type], 0x1
-
-section .retained_117 align=1 vstart=0x26539 follows=.retained_116
+section .retained_117 align=1 vstart=0x26539 follows=.retained_115
     mov bh, 0x2
     movsx edx, ax
     mov cl, 0x1
