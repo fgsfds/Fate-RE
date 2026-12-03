@@ -113,10 +113,30 @@ extern unsigned char actor_106_board_in_cl(unsigned char);
 #endif
 
 #ifdef ACTOR_EAX_CONTEXT
-extern long actor_106_coordinate_in_ebx(long);
-#pragma aux actor_106_coordinate_in_ebx = "" parm [ebx] value [ebx] modify exact [];
+extern long actor_index_in_ebx(long);
+#pragma aux actor_index_in_ebx = "" parm [ebx] value [ebx] modify exact [];
 extern long actor_106_x_in_esi(long);
 #pragma aux actor_106_x_in_esi = "" parm [esi] value [esi] modify exact [];
+#endif
+
+
+#ifdef ACTOR_EAX_CONTEXT
+/* Carry the sign-extended slot and scaled word offset in their address registers. */
+extern long actor_tile_words_in_edx(long);
+#pragma aux actor_tile_words_in_edx = "" parm [edx] value [edx] modify exact [];
+
+/* Keep the actual tile numbers live in the registers read by the word stores. */
+extern long actor_tile_value_in_ecx(long);
+#pragma aux actor_tile_value_in_ecx = "" parm [ecx] value [ecx] modify exact [];
+extern long actor_tile_value_in_esi(long);
+#pragma aux actor_tile_value_in_esi = "" parm [esi] value [esi] modify exact [];
+extern long actor_tile_value_in_edi(long);
+#pragma aux actor_tile_value_in_edi = "" parm [edi] value [edi] modify exact [];
+extern long actor_tile_value_in_ebx(long);
+#pragma aux actor_tile_value_in_ebx = "" parm [ebx] value [ebx] modify exact [];
+
+#define tile_row_at_word_offset(offset) \
+    (*(volatile ActorTiles *)((char *)&startup_actor_tile_rows + (offset) * 2L))
 #endif
 
 /* A character view of the complete array preserves the row's byte offset. */
@@ -1392,7 +1412,7 @@ void board_actor_configuration_context(void)
     board_byte = actor_106_board_in_cl(5);
     actor_enabled[configured_slot] = enabled_byte;
     configured_slot = actor_slot_in_ax(configured_slot);
-    coordinate_index = actor_106_coordinate_in_ebx((long)configured_slot);
+    coordinate_index = actor_index_in_ebx((long)configured_slot);
     configured_slot = actor_slot_in_ax(configured_slot);
     actor_board[configured_slot] = board_byte;
     configured_slot = actor_slot_in_ax(configured_slot);
@@ -1454,12 +1474,43 @@ void board_actor_configuration_context(void)
     saved_actor_lotag[configured_slot] = 0x500;
     actor_profile[configured_slot] = 1;
     actor_mode[configured_slot] = 0;
+#ifdef ACTOR_EAX_CONTEXT
+    {
+        long tile_index, tile_word_offset, base_tile, alternate_tile;
+
+        configured_slot = actor_slot_in_ax(configured_slot);
+        tile_index = actor_index_in_ebx((long)configured_slot);
+        tile_word_offset = actor_tile_words_in_edx(tile_index * 9L);
+        base_tile = actor_tile_value_in_ecx(2296L);
+        tile_row_at_word_offset(tile_word_offset).base = (short)base_tile;
+        configured_slot = actor_slot_in_ax(configured_slot);
+        tile_index = actor_index_in_ebx((long)configured_slot);
+        tile_word_offset = actor_tile_words_in_edx(tile_index * 9L);
+        alternate_tile = actor_tile_value_in_esi(2406L);
+        tile_row_at_word_offset(tile_word_offset).mode_one = (short)alternate_tile;
+        configured_slot = actor_slot_in_ax(configured_slot);
+        tile_index = actor_index_in_ebx((long)configured_slot);
+        tile_word_offset = actor_tile_words_in_edx(tile_index * 9L);
+        tile_row_at_word_offset(tile_word_offset).mode_two = (short)base_tile;
+        tile_word_offset = actor_tile_words_in_edx(tile_index * 9L);
+        tile_row_at_word_offset(tile_word_offset).mode_three = (short)base_tile;
+        configured_slot = actor_slot_in_ax(configured_slot);
+        tile_index = actor_index_in_ebx((long)configured_slot);
+        tile_word_offset = actor_tile_words_in_edx(tile_index * 9L);
+        tile_row_at_word_offset(tile_word_offset).mode_four = (short)base_tile;
+        configured_slot = actor_slot_in_ax(configured_slot);
+        tile_index = actor_index_in_ebx((long)configured_slot);
+        tile_word_offset = actor_tile_words_in_edx(tile_index * 9L);
+        tile_row_at_word_offset(tile_word_offset).mode_five = (short)alternate_tile;
+    }
+#else
     startup_actor_tile_rows[configured_slot].base = 2296;
     startup_actor_tile_rows[configured_slot].mode_one = 2406;
     startup_actor_tile_rows[configured_slot].mode_two = 2296;
     startup_actor_tile_rows[configured_slot].mode_three = 2296;
     startup_actor_tile_rows[configured_slot].mode_four = 2296;
     startup_actor_tile_rows[configured_slot].mode_five = 2406;
+#endif
     startup_actor_waypoints[configured_slot].first = 0;
 #ifdef ACTOR_DESTINATION_CONTEXT
     configured_slot = actor_slot_in_ax(configured_slot);
@@ -1514,12 +1565,45 @@ void board_actor_configuration_context(void)
     saved_actor_lotag[configured_slot] = 0x500;
     actor_profile[configured_slot] = 1;
     actor_mode[configured_slot] = 0;
+#ifdef ACTOR_EAX_CONTEXT
+    {
+        long tile_index, tile_word_offset, base_tile, alternate_tile;
+
+        configured_slot = actor_slot_in_ax(configured_slot);
+        tile_index = actor_index_in_ebx((long)configured_slot);
+        tile_word_offset = actor_tile_words_in_edx(tile_index * 9L);
+        base_tile = actor_tile_value_in_esi(2296L);
+        tile_row_at_word_offset(tile_word_offset).base = (short)base_tile;
+        configured_slot = actor_slot_in_ax(configured_slot);
+        tile_index = actor_index_in_ebx((long)configured_slot);
+        tile_word_offset = actor_tile_words_in_edx(tile_index * 9L);
+        alternate_tile = actor_tile_value_in_edi(2406L);
+        tile_row_at_word_offset(tile_word_offset).mode_one = (short)alternate_tile;
+        configured_slot = actor_slot_in_ax(configured_slot);
+        tile_index = actor_index_in_ebx((long)configured_slot);
+        tile_word_offset = actor_tile_words_in_edx(tile_index * 9L);
+        tile_row_at_word_offset(tile_word_offset).mode_two = (short)base_tile;
+        configured_slot = actor_slot_in_ax(configured_slot);
+        tile_index = actor_index_in_ebx((long)configured_slot);
+        tile_word_offset = actor_tile_words_in_edx(tile_index * 9L);
+        tile_row_at_word_offset(tile_word_offset).mode_three = (short)base_tile;
+        configured_slot = actor_slot_in_ax(configured_slot);
+        tile_index = actor_index_in_ebx((long)configured_slot);
+        tile_word_offset = actor_tile_words_in_edx(tile_index * 9L);
+        tile_row_at_word_offset(tile_word_offset).mode_four = (short)base_tile;
+        configured_slot = actor_slot_in_ax(configured_slot);
+        tile_index = actor_index_in_ebx((long)configured_slot);
+        tile_word_offset = actor_tile_words_in_edx(tile_index * 9L);
+        tile_row_at_word_offset(tile_word_offset).mode_five = (short)alternate_tile;
+    }
+#else
     startup_actor_tile_rows[configured_slot].base = 2296;
     startup_actor_tile_rows[configured_slot].mode_one = 2406;
     startup_actor_tile_rows[configured_slot].mode_two = 2296;
     startup_actor_tile_rows[configured_slot].mode_three = 2296;
     startup_actor_tile_rows[configured_slot].mode_four = 2296;
     startup_actor_tile_rows[configured_slot].mode_five = 2406;
+#endif
     startup_actor_waypoints[configured_slot].first = 0;
 #ifdef ACTOR_DESTINATION_CONTEXT
     configured_slot = actor_slot_in_ax(configured_slot);
@@ -1569,12 +1653,45 @@ void board_actor_configuration_context(void)
     saved_actor_lotag[configured_slot] = 0x1700;
     actor_profile[configured_slot] = 1;
     actor_mode[configured_slot] = 0;
+#ifdef ACTOR_EAX_CONTEXT
+    {
+        long tile_index, tile_word_offset, base_tile, alternate_tile;
+
+        configured_slot = actor_slot_in_ax(configured_slot);
+        tile_index = actor_index_in_ebx((long)configured_slot);
+        tile_word_offset = actor_tile_words_in_edx(tile_index * 9L);
+        base_tile = actor_tile_value_in_edi(2296L);
+        tile_row_at_word_offset(tile_word_offset).base = (short)base_tile;
+        configured_slot = actor_slot_in_ax(configured_slot);
+        tile_index = actor_index_in_ebx((long)configured_slot);
+        tile_word_offset = actor_tile_words_in_edx(tile_index * 9L);
+        tile_row_at_word_offset(tile_word_offset).mode_one = 2406;
+        configured_slot = actor_slot_in_ax(configured_slot);
+        tile_index = actor_index_in_ebx((long)configured_slot);
+        tile_word_offset = actor_tile_words_in_edx(tile_index * 9L);
+        tile_row_at_word_offset(tile_word_offset).mode_two = (short)base_tile;
+        configured_slot = actor_slot_in_ax(configured_slot);
+        tile_index = actor_index_in_ebx((long)configured_slot);
+        tile_word_offset = actor_tile_words_in_edx(tile_index * 9L);
+        tile_row_at_word_offset(tile_word_offset).mode_three = (short)base_tile;
+        configured_slot = actor_slot_in_ax(configured_slot);
+        tile_index = actor_index_in_ebx((long)configured_slot);
+        tile_word_offset = actor_tile_words_in_edx(tile_index * 9L);
+        tile_row_at_word_offset(tile_word_offset).mode_four = (short)base_tile;
+        configured_slot = actor_slot_in_ax(configured_slot);
+        tile_index = actor_index_in_ebx((long)configured_slot);
+        tile_word_offset = actor_tile_words_in_edx(tile_index * 9L);
+        alternate_tile = actor_tile_value_in_ebx(2406L);
+        tile_row_at_word_offset(tile_word_offset).mode_five = (short)alternate_tile;
+    }
+#else
     startup_actor_tile_rows[configured_slot].base = 2296;
     startup_actor_tile_rows[configured_slot].mode_one = 2406;
     startup_actor_tile_rows[configured_slot].mode_two = 2296;
     startup_actor_tile_rows[configured_slot].mode_three = 2296;
     startup_actor_tile_rows[configured_slot].mode_four = 2296;
     startup_actor_tile_rows[configured_slot].mode_five = 2406;
+#endif
     startup_actor_waypoints[configured_slot].first = 0;
 #ifdef ACTOR_DESTINATION_CONTEXT
     configured_slot = actor_slot_in_ax(configured_slot);

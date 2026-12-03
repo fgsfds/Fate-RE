@@ -156,11 +156,14 @@ before repeating a matrix.
   drop ESI save. Keep tick/state/save set together, with AX limit transfers and
   signed action promotion. `work/weapon-tail-nov27/placement-evidence.json`.
 - **`initialize_board_actors`:** whole typed models change store order/raw EAX;
-  contexts remain complementary. Slot 106's late index reload at 0x20f44 and
-  y setup remain: C overwrites EBX with the y literal and uses a register store
-  instead of the original immediate. Renew and retain the actual coordinate
-  index through the y/next-field consumers before revisiting this allocation.
-  `work/actor-106-coordinate-next/HANDOFF.md`.
+  contexts remain complementary. Tile rows 107–109 still miss combined addressing
+  for mode two/three in 107, base-value word carriers in 108/109, and the 109
+  immediate alternate-tile store. Bind values at final stores before widening
+  register contracts. `work/actor-profile-batch-next/HANDOFF.md`.
+- **Actor 106 coordinates:** y still materializes its literal in EAX rather than
+  storing the immediate; keeping AX live only adds slot save/restore. Inspect the
+  saved renewed-index candidate before another probe.
+  `work/actor-106-y-next/HANDOFF.md`.
 - **Actor tile/raw save modes:** actor 500/mode 9 exceeds the 4,509-short object.
   Removing the raw load needs truthful backing storage or a proven input domain.
 - **`collect_input_`:** broad locals spill matched operations; button mask uses

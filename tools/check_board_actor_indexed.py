@@ -30,15 +30,57 @@ FIELDS = {
     'actor_destinations.parameter_one': (0x72a04,16,4),
     'actor_destinations.parameter_two': (0x72a08,16,4),
 }
+TILE_FIELDS = ('base','mode_one','mode_two','mode_three','mode_four','mode_five')
+TILE_VALUES = dict(zip(TILE_FIELDS,(2296,2406,2296,2296,2296,2406)))
+TILE_BASE_REG = {107:'ecx',108:'esi',109:'edi'}
+TILE_ALT_REG = {107:'esi',108:'edi',109:'ebx'}
+for index,field in enumerate(TILE_FIELDS):
+    FIELDS['actor_tiles.'+field] = (0x7abc0+index*2,18,2)
 KINDS = {name:(name,) for name in FIELDS if '.' not in name}
 for kind in ('actor_destinations.offset','actor_slot.index','actor_enabled.zero','actor_board.byte',
              'actor_coordinates.index','actor_coordinates.copy','actor_coordinates.scale4',
-             'actor_coordinates.scale3','actor_coordinates.x_value'):
+             'actor_coordinates.scale3','actor_coordinates.x_value',
+             'actor_tiles.index','actor_tiles.copy','actor_tiles.scale8','actor_tiles.scale9','actor_tiles.value'):
     KINDS[kind] = ()
 KINDS['saved_actor_positions.x'] = ('saved_actor_positions.x',)
 KINDS['saved_actor_positions'] = ('saved_actor_positions.x','saved_actor_positions.y')
 KINDS['actor_waypoints'] = ('actor_waypoints.first',)
 KINDS.update({name:(name,) for name in FIELDS if name.startswith('actor_destinations.')})
+KINDS.update({name:(name,) for name in FIELDS if name.startswith('actor_tiles.')})
+
+
+def tile_value_output(operation):
+    field = operation['value_for'];slot = operation['slot']
+    assert field in TILE_VALUES and slot in TILE_BASE_REG, 'tile value field'
+    register = TILE_ALT_REG[slot] if field in ('mode_one','mode_five') else TILE_BASE_REG[slot]
+    return register,TILE_VALUES[field]
+
+
+def tile_inputs(operation):
+    kind,slot = operation['operation'],operation['slot']
+    if not kind.startswith('actor_tiles.'): return None
+    assert slot in TILE_BASE_REG, 'tile slot'
+    if kind == 'actor_tiles.index': return {'eax':0xffff},{'eax':slot}
+    if kind == 'actor_tiles.copy': return {'ebx':0xffffffff},{'ebx':slot}
+    if kind == 'actor_tiles.scale8': return {'edx':0xffffffff},{'edx':slot}
+    if kind == 'actor_tiles.scale9':
+        return {'edx':0xffffffff,'ebx':0xffffffff},{'edx':slot*8,'ebx':slot}
+    if kind == 'actor_tiles.value':
+        tile_value_output(operation)
+        return {},{}
+    field = kind.removeprefix('actor_tiles.')
+    assert field in TILE_VALUES, 'tile field'
+    register = TILE_ALT_REG[slot] if field in ('mode_one','mode_five') else TILE_BASE_REG[slot]
+    return {'edx':0xffffffff,register:0xffff},{'edx':slot*9,register:TILE_VALUES[field]}
+
+
+def tile_trace(writes):
+    expected = [(DS+0x7abc0+slot*18+index*2,2,TILE_VALUES[field])
+                for slot in range(107,110) for index,field in enumerate(TILE_FIELDS)]
+    addresses = {row[0] for row in expected}
+    observed = [row for row in writes if row[0] in addresses]
+    assert observed == expected, 'volatile tile write order'
+    return observed
 
 
 def validate_operations(layout):
@@ -46,6 +88,11 @@ def validate_operations(layout):
     for operation in operations:
         assert tuple(operation['fields']) == KINDS.get(operation['operation']), 'incomplete operation fields'
         assert len(operation['fields']) == len(operation['writes']), 'incomplete operation writes'
+        tile = tile_inputs(operation)
+        if tile is not None:
+            masks,values = tile
+            assert operation['live_in_bitmasks'] == masks, 'tile input masks'
+            assert operation['live_in_values'] == values, 'tile input values'
         slot = operation['slot']
         coordinate_inputs = {
             'actor_coordinates.index': ({'eax':0xffff},{'eax':slot}),
@@ -157,6 +204,17 @@ def assert_computed_registers(operation, result):
         actual,expected = registers[NAMES.index('edx')],operation['slot'] * 3
     elif kind == 'actor_coordinates.x_value':
         actual,expected = registers[NAMES.index('esi')],0x24c0
+    elif kind == 'actor_tiles.index':
+        actual,expected = registers[NAMES.index('ebx')],operation['slot']
+    elif kind == 'actor_tiles.copy':
+        actual,expected = registers[NAMES.index('edx')],operation['slot']
+    elif kind == 'actor_tiles.scale8':
+        actual,expected = registers[NAMES.index('edx')],operation['slot'] * 8
+    elif kind == 'actor_tiles.scale9':
+        actual,expected = registers[NAMES.index('edx')],operation['slot'] * 9
+    elif kind == 'actor_tiles.value':
+        register,expected = tile_value_output(operation)
+        actual = registers[NAMES.index(register)]
     else: return
     assert actual == expected, 'computed actor register result'
 
@@ -223,7 +281,7 @@ def main(destinations=False, values=False, clobbers=False, offsets=False, eax=Fa
         'values': (group.VALUE_LAYOUT,27,31347,368,27,6),
         'clobbers': (group.CLOBBER_LAYOUT,6,31425,87,6,1),
         'offsets': (group.OFFSET_LAYOUT,29,31450,433,29,0),
-        'eax': (group.EAX_LAYOUT,16,31361,84,6,0),
+        'eax': (group.EAX_LAYOUT,85,31675,317,15,0),
     }[mode]
     destinations = mode != 'indexed'
     parser = argparse.ArgumentParser(description=__doc__)
@@ -326,6 +384,55 @@ def main(destinations=False, values=False, clobbers=False, offsets=False, eax=Fa
             observed = base.execute(memory,live(registers,operation),0x202,bytes(wrong),address)
             assert observed[:2] != model(memory,operation), name
             offset_controls.append(name)
+    tile_controls = []
+    decoder = None
+    for operation in operations:
+        kind = operation['operation']
+        if not kind.startswith('actor_tiles.'): continue
+        address = operation['original_start'];code = body[address-begin:operation['original_end']-begin]
+        changed = json.loads(json.dumps(layout))
+        target = next(o for o in changed['operations'] if o['original_start'] == address)
+        target['live_in_bitmasks']['edi'] = 0xffffffff
+        target['live_in_values']['edi'] = 0
+        if changed['operations'] == operations:
+            target['live_in_bitmasks']['esi'] = 0xffffffff
+            target['live_in_values']['esi'] = 0
+        try: validate_operations(changed)
+        except AssertionError as error: assert 'tile input masks' in str(error)
+        else: raise AssertionError('Widened/extra tile input was accepted')
+        memory,registers = base.seed(original,7)
+        inputs = live(registers,operation)
+        if kind in ('actor_tiles.index','actor_tiles.copy','actor_tiles.scale8','actor_tiles.scale9','actor_tiles.value'):
+            patterns = {
+                'actor_tiles.index': ('0fbfd8','89c390'),
+                'actor_tiles.copy': ('89da','89ca'),
+                'actor_tiles.scale8': ('c1e203','c1e202'),
+                'actor_tiles.scale9': ('01da','29da'),
+            }
+            if kind == 'actor_tiles.value':
+                _,value = tile_value_output(operation)
+                assert len(code) == 5 and code[-4:] == value.to_bytes(4,'little')
+                wrong = code[:-4]+(value+1).to_bytes(4,'little')
+            else:
+                correct,wrong = (bytes.fromhex(part) for part in patterns[kind])
+                assert code == correct
+            result = base.execute(memory,inputs,0x202,wrong,address)
+            try: assert_computed_registers(operation,result)
+            except AssertionError as error: assert 'computed actor register result' in str(error)
+            else: raise AssertionError('Wrong tile computation was accepted')
+        else:
+            from capstone import Cs,CS_ARCH_X86,CS_MODE_32
+            if decoder is None:
+                decoder = Cs(CS_ARCH_X86,CS_MODE_32);decoder.detail=True
+            instruction, = decoder.disasm(bytes(code),0)
+            assert instruction.mnemonic == 'mov' and instruction.operands[0].size == 2
+            for name,offset,mask in (('tile_stride',instruction.modrm_offset+1,0xc0),
+                                     ('tile_word_source',instruction.modrm_offset,8)):
+                wrong = bytearray(code);wrong[offset] ^= mask
+                result = base.execute(memory,inputs,0x202,bytes(wrong),address)
+                assert result[:2] != model(memory,operation), name
+                tile_controls.append(name)
+        tile_controls.append(kind+'_input_and_code')
     whole = []; register_differences = flag_differences = 0
     for number in (0,1,0x7fff,0xdeadbeef,0xffffffff):
         memory,registers = base.seed(original,number)
@@ -343,7 +450,35 @@ def main(destinations=False, values=False, clobbers=False, offsets=False, eax=Fa
         assert native[1][:501] == expected[1][:501]
         assert native[2][1:] == registers[1:]
         register_differences += native[2] != expected[2]; flag_differences += native[3] != expected[3]
+        if tile_controls:
+            tile_trace(expected[1]);tile_trace(placed[1]);tile_trace(native[1])
         whole.append(dict(seed=number,ordered_placed_writes=len(placed[1]),private_writes=len(native[1])))
+    if tile_controls:
+        from capstone import Cs,CS_ARCH_X86,CS_MODE_32,CS_OP_MEM,CS_OP_REG,CS_OP_IMM
+        decoder = Cs(CS_ARCH_X86,CS_MODE_32);decoder.detail=True
+        decoded = list(decoder.disasm(natural,0))
+        start = next(i.address for i in decoded if i.mnemonic == 'mov'
+                     and i.operands[0].type == CS_OP_REG and i.reg_name(i.operands[0].reg) == 'eax'
+                     and i.operands[1].type == CS_OP_IMM and i.operands[1].imm == 107)
+        end = next(i.address for i in decoded if i.address > start and i.mnemonic == 'mov'
+                   and i.operands[0].type == CS_OP_REG and i.reg_name(i.operands[0].reg) == 'eax'
+                   and i.operands[1].type == CS_OP_IMM and i.operands[1].imm == 108)
+        sites = []
+        for displacement in (DS+0x7abc4,DS+0x7abc6):
+            instruction = next(i for i in decoded if start<=i.address<end and i.mnemonic=='mov'
+                               and i.operands[0].type == CS_OP_MEM and i.operands[0].mem.disp == displacement)
+            assert instruction.disp_size == 4
+            sites.append(instruction.address+instruction.disp_offset)
+        wrong = bytearray(natural);a,b = sites
+        wrong[a:a+4],wrong[b:b+4] = wrong[b:b+4],wrong[a:a+4]
+        memory,registers = base.seed(original,7)
+        correct = base.execute(memory,registers,0xad7,natural,0x50000,function=True,full=True)
+        changed = base.execute(memory,registers,0xad7,bytes(wrong),0x50000,function=True,full=True)
+        assert changed[0] == correct[0] and Counter(changed[1]) == Counter(correct[1])
+        try: tile_trace(changed[1])
+        except AssertionError as error: assert 'volatile tile write order' in str(error)
+        else: raise AssertionError('Reordered volatile tile writes were accepted')
+        tile_controls.append('volatile_tile_write_order')
     # Wrong byte/word values and wrong 12-byte coordinate stride must affect the model.
     code_controls = []
     for field,width in ([] if destinations else [('actor_sequence_initial',1),('actor_health',2)]):
@@ -421,9 +556,11 @@ def main(destinations=False, values=False, clobbers=False, offsets=False, eax=Fa
     address = operation['original_start']; code = body[address-begin:operation['original_end']-begin]
     actual = base.execute(memory,live(registers,operation),0x202,code,address)
     assert actual[0] != model(memory,operation)[0]; metadata_controls.append('omitted_AX_bit')
-    report = dict(status='PASS',placed_c_bytes=placed_bytes,DATA_sites=DATA_sites,operations=len(operations),runs=len(layout['phases']),operation_cases=cases,whole_cases=whole,private_register_difference_cases=register_differences,private_flag_difference_cases=flag_differences,context_controls=context_controls(blob,layout),code_controls=code_controls,offset_controls=offset_controls,scope='Independent typed field/slot/width/value and computed-offset models with poisoned unused register bits; original and placed operation DATA/write traces/registers/flags agree. Five whole original/placed runs preserve 3079 ordered writes and all selected entry contracts. Whole private C checks final DATA, write multiset, saved registers and the same masked entries; private raw EAX/flags and full store-order equivalence are not required. No whole-routine byte-exact C claim.')
+    report = dict(status='PASS',placed_c_bytes=placed_bytes,DATA_sites=DATA_sites,operations=len(operations),runs=len(layout['phases']),operation_cases=cases,whole_cases=whole,private_register_difference_cases=register_differences,private_flag_difference_cases=flag_differences,context_controls=context_controls(blob,layout),code_controls=code_controls,offset_controls=offset_controls,tile_controls=tile_controls,scope='Independent typed field/slot/width/value and computed-offset models with poisoned unused register bits; original and placed operation DATA/write traces/registers/flags agree. Five whole original/placed runs preserve 3079 ordered writes and all selected entry contracts. Whole private C checks final DATA, write multiset, saved registers and the same masked entries; private raw EAX/flags and full store-order equivalence are not required. No whole-routine byte-exact C claim.')
     report['metadata_controls'] = metadata_controls
-    args.output.write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8'); print(json.dumps(report))
+    args.output.write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+    print(f'PASS: {placed_bytes} exact C bytes; {DATA_sites} DATA sites; '
+          f'{cases} operation cases, {len(whole)} whole traces; report: {args.output}')
 
 
 if __name__ == '__main__': main()
