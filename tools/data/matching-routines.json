@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 8300,
-  "unique_code_bytes": 280491,
+  "routines": 8301,
+  "unique_code_bytes": 280505,
   "le_pointers": 15617,
   "non_routine_code_spans": [
     {
@@ -22332,11 +22332,11 @@
     {
       "symbol": "apply_video_scan_key_up_compare",
       "object": "applyvid.obj",
-      "object_sha256": "a73a2921db689a4b746714343aae4db25f52b90bc2a2a3b08971bee7c6521566",
-      "sha256": "970952c88a08278e9697226f9d0d0944469077a4eda0f1120bd3b9ec68518478",
+      "object_sha256": "d77b05e5d68c45cf705dbbcf12cb55e973c64aadaedc218d563a6442d2c53c06",
+      "sha256": "14d7037f36915c3025d646492b71bb80a75e610079608902e6776b772cdc932f",
       "raw_offset": "0x5c8c5",
       "loaded_address": "0x372c5",
-      "bytes": 3,
+      "bytes": 9,
       "le_pointers": 0
     },
     {
@@ -22432,11 +22432,11 @@
     {
       "symbol": "apply_video_vesa_dimensions",
       "object": "applyvid.obj",
-      "object_sha256": "0d565f92269a5e1d7328ff6e583daddb1c9c2b4da8fa45984ff6406a128b117e",
-      "sha256": "4fbb3f654752fa93ebf39631d99be0f6463798468e9f2c04b6bea0f82e6440ab",
+      "object_sha256": "d77b05e5d68c45cf705dbbcf12cb55e973c64aadaedc218d563a6442d2c53c06",
+      "sha256": "3b46cbb1f6ec7871ad2accc01701df8389d7e3a83d621332ca6e82cb0e260c53",
       "raw_offset": "0x5c99d",
       "loaded_address": "0x3739d",
-      "bytes": 32,
+      "bytes": 34,
       "le_pointers": 4
     },
     {
@@ -22490,13 +22490,23 @@
       "le_pointers": 1
     },
     {
+      "symbol": "apply_video_default_dimensions_join",
+      "object": "applyvid.obj",
+      "object_sha256": "d77b05e5d68c45cf705dbbcf12cb55e973c64aadaedc218d563a6442d2c53c06",
+      "sha256": "0bfe94314675c0d0ebd7847f6a9876351a5935792ce52ab8401f0971991947ef",
+      "raw_offset": "0x5ca51",
+      "loaded_address": "0x37451",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
       "symbol": "apply_video_toggle_focus",
       "object": "applyvid.obj",
-      "object_sha256": "0d565f92269a5e1d7328ff6e583daddb1c9c2b4da8fa45984ff6406a128b117e",
-      "sha256": "00c8f756e0477f7da20b9b286368fb81610ce3d20a4a2d569472202e80e92abd",
+      "object_sha256": "d77b05e5d68c45cf705dbbcf12cb55e973c64aadaedc218d563a6442d2c53c06",
+      "sha256": "982b38c01c06990c45c3662535230b4b09f2c618e01b3773c4889c6159e9d3a1",
       "raw_offset": "0x5ca53",
       "loaded_address": "0x37453",
-      "bytes": 4,
+      "bytes": 6,
       "le_pointers": 0
     },
     {
@@ -22512,11 +22522,11 @@
     {
       "symbol": "apply_video_enter_mode_compare",
       "object": "applyvid.obj",
-      "object_sha256": "8325c8d5287a93871d4b2d4fefcf0d7ac103bfb88667d2a57740a1ce619d1e29",
-      "sha256": "02c3e9502d128e3f80559af408b3a0a2a8f9d91e2f6e54f352543a48ad898505",
+      "object_sha256": "d77b05e5d68c45cf705dbbcf12cb55e973c64aadaedc218d563a6442d2c53c06",
+      "sha256": "6c827d97aa8e1392f9864ec700df71f5d95b1836390f2b6ddd12395ee744bdad",
       "raw_offset": "0x5ca60",
       "loaded_address": "0x37460",
-      "bytes": 3,
+      "bytes": 5,
       "le_pointers": 0
     },
     {

@@ -235,11 +235,13 @@ before repeating a matrix.
 - **Video prompt singleton:** EDI/EAX width/height bases differ from EAX/ESI,
   and invalid mode returns before clamp. Recover registers and invalid edge
   together. `src/fate/prompt_video_mode.c`, `work/video-spill-layout-next/HANDOFF.md`.
-- **`apply_video_mode`:** first remaining mismatch is the Tab branch at
-  0x37279: its destination is correct, but private body ordering changes the
-  displacement. The first nonbranch difference is EBX versus EBP zeroing at
-  0x372dc. Next investigate handler ordering and focus/pending lifetimes;
-  preserve current placements. `work/apply-video-boolean-next/HANDOFF.md`.
+- **`apply_video_mode`:** Tab is one byte short and Left resets focus through
+  EBX rather than EBP. Default-store identities or preserving EBX/ECX across
+  Left can fix those encodings, but lose the preview mode load, CHAIN/VESA
+  width register, or placed height-tail branch. Next constrain the actual
+  preview-mode and table-width uses while preserving all current placements.
+  `work/apply-video-left-lifetime-next/HANDOFF.md`;
+  `work/apply-video-handler-width-next/HANDOFF.md`.
 - **Split-screen/view routing:** extra saves bias frame by 12; calls reorder
   volatile Z/horizon. [cx] adds a third argument vs real [ecx]/RET8. Selection
   changes near JE to short JNE and spills score; preserve inherited F+0x40 on

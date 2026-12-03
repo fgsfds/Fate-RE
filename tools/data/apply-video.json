@@ -1,6 +1,6 @@
 {
-  "size": 978,
-  "sha256": "791041639292346b6b022c962200762879cfc8fa9288789d46da9a27bb3f0666",
+  "size": 969,
+  "sha256": "e68d946f5d1723b986ef95ae6f1468ba654e427bbee493827b1def7eec7c0953",
   "publics": [
     [
       1,
@@ -271,74 +271,110 @@
       0
     ],
     [
-      643,
+      633,
+      "_apply_video_selected_resolution",
+      false,
+      0
+    ],
+    [
+      642,
+      "_apply_video_chain_resolution_indices",
+      false,
+      0
+    ],
+    [
+      650,
+      "_apply_video_chain_resolution_indices",
+      false,
+      2
+    ],
+    [
+      658,
+      "_apply_video_chain_mode_widths",
+      false,
+      0
+    ],
+    [
+      666,
+      "_apply_video_chain_mode_heights",
+      false,
+      0
+    ],
+    [
+      672,
       "_apply_video_text_width",
       false,
       0
     ],
     [
-      648,
+      683,
+      "_apply_video_selected_resolution",
+      false,
+      0
+    ],
+    [
+      692,
+      "_apply_video_vesa_resolution_indices",
+      false,
+      0
+    ],
+    [
+      700,
+      "_apply_video_vesa_resolution_indices",
+      false,
+      2
+    ],
+    [
+      708,
+      "_apply_video_vesa_mode_widths",
+      false,
+      0
+    ],
+    [
+      716,
+      "_apply_video_vesa_mode_heights",
+      false,
+      0
+    ],
+    [
+      734,
+      "_apply_video_text_width",
+      false,
+      0
+    ],
+    [
+      739,
       "_apply_video_text_height",
       false,
       0
     ],
     [
-      673,
+      764,
       "_apply_video_text_mode",
       false,
       0
     ],
     [
-      680,
+      771,
       "_apply_video_text_mode",
       false,
       0
     ],
     [
-      694,
+      785,
       "_apply_video_text_mode",
       false,
       0
     ],
     [
-      710,
+      801,
       "_apply_video_selected_resolution",
       false,
       0
     ],
     [
-      718,
+      809,
       "_apply_video_selected_resolution",
-      false,
-      0
-    ],
-    [
-      732,
-      "_apply_video_selected_resolution",
-      false,
-      0
-    ],
-    [
-      737,
-      "_apply_video_text_mode",
-      false,
-      0
-    ],
-    [
-      768,
-      "_apply_video_text_mode",
-      false,
-      0
-    ],
-    [
-      797,
-      "_apply_video_text_mode",
-      false,
-      0
-    ],
-    [
-      807,
-      "_apply_video_text_width",
       false,
       0
     ],
@@ -349,91 +385,61 @@
       0
     ],
     [
-      832,
-      "_apply_video_chain_resolution_indices",
-      false,
-      0
-    ],
-    [
-      840,
-      "_apply_video_chain_resolution_indices",
-      false,
-      2
-    ],
-    [
-      848,
-      "_apply_video_chain_mode_widths",
+      828,
+      "_apply_video_text_mode",
       false,
       0
     ],
     [
       856,
-      "_apply_video_chain_mode_heights",
-      false,
-      0
-    ],
-    [
-      864,
-      "_apply_video_selected_resolution",
-      false,
-      0
-    ],
-    [
-      873,
-      "_apply_video_vesa_resolution_indices",
-      false,
-      0
-    ],
-    [
-      881,
-      "_apply_video_vesa_resolution_indices",
-      false,
-      2
-    ],
-    [
-      889,
-      "_apply_video_vesa_mode_widths",
-      false,
-      0
-    ],
-    [
-      897,
-      "_apply_video_vesa_mode_heights",
-      false,
-      0
-    ],
-    [
-      903,
       "_apply_video_text_width",
       false,
       0
     ],
     [
-      923,
-      "_apply_video_text_width",
-      false,
-      0
-    ],
-    [
-      929,
+      862,
       "_apply_video_text_height",
       false,
       0
     ],
     [
-      944,
+      875,
+      "_apply_video_text_mode",
+      false,
+      0
+    ],
+    [
+      900,
+      "_apply_video_text_mode",
+      false,
+      0
+    ],
+    [
+      910,
+      "_apply_video_text_width",
+      false,
+      0
+    ],
+    [
+      920,
+      "_apply_video_text_height",
+      false,
+      0
+    ],
+    [
+      935,
       "set_background_color_",
       true,
       0
     ],
     [
-      954,
+      945,
       "set_text_color_",
       true,
       0
     ],
     [
-      964,
+      955,
       "clear_screen_",
       true,
       0
@@ -442,86 +448,86 @@
   "code_fixups": [
     [
       0,
-      821
+      631
     ],
     [
       4,
-      862
+      681
     ],
     [
       8,
-      631
+      722
     ],
     [
       12,
-      631
+      722
     ],
     [
       16,
-      631
+      722
     ],
     [
       20,
-      631
+      722
     ],
     [
       24,
-      821
+      631
     ],
     [
       28,
-      862
+      681
     ],
     [
       32,
-      912
+      845
     ],
     [
       36,
-      912
+      845
     ],
     [
       40,
-      912
+      845
     ],
     [
       44,
-      912
+      845
     ],
     [
       48,
-      821
+      631
     ],
     [
       52,
-      862
+      681
     ],
     [
       56,
-      912
+      845
     ],
     [
       60,
-      912
+      845
     ],
     [
       64,
-      912
+      845
     ],
     [
       68,
-      912
+      845
     ],
     [
       627,
       0
     ],
     [
-      754,
+      841,
       24
     ],
     [
-      787,
+      890,
       48
     ]
   ],
@@ -809,13 +815,13 @@
     ]
   ],
   "code_targets": {
+    "631": 226148,
+    "681": 226198,
+    "722": 226239,
+    "845": 226363,
     "0": 225518,
     "24": 225542,
-    "48": 225566,
-    "821": 226148,
-    "862": 226198,
-    "631": 226239,
-    "912": 226363
+    "48": 225566
   },
   "sections": [
     [
@@ -905,7 +911,7 @@
     [
       "apply_video_scan_key_up_compare",
       471,
-      474,
+      480,
       225989
     ],
     [
@@ -952,132 +958,138 @@
     ],
     [
       "apply_video_chain_dimensions",
-      828,
-      860,
+      638,
+      670,
       226155
     ],
     [
       "apply_video_width_store",
-      901,
-      907,
+      670,
+      676,
       226187
     ],
     [
       "apply_video_vesa_dimensions",
-      869,
-      901,
+      688,
+      722,
       226205
     ],
     [
       "apply_video_up_focus",
-      657,
-      666,
+      748,
+      757,
       226266
     ],
     [
       "apply_video_mode_wrap_five",
-      692,
-      702,
+      783,
+      793,
       226301
     ],
     [
       "apply_video_resolution_decrease",
-      707,
-      741,
+      798,
+      832,
       226316
     ],
     [
       "apply_video_up_mode_compare",
-      741,
-      744,
+      832,
+      835,
       226350
     ],
     [
       "apply_video_up_mode_jump",
-      750,
-      758,
+      837,
+      845,
       226355
     ],
     [
+      "apply_video_default_dimensions_join",
+      866,
+      868,
+      226385
+    ],
+    [
       "apply_video_toggle_focus",
-      758,
-      762,
+      868,
+      874,
       226387
     ],
     [
       "apply_video_commit_mode",
-      767,
-      774,
+      874,
+      881,
       226393
     ],
     [
       "apply_video_enter_mode_compare",
-      774,
-      777,
+      881,
+      886,
       226400
     ],
     [
       "apply_video_enter_mode_jump",
-      783,
-      791,
+      886,
+      894,
       226405
     ],
     [
       "apply_video_escape_restore_mode",
-      791,
-      801,
+      894,
+      904,
       226413
     ],
     [
       "apply_video_escape_width_extend",
-      801,
-      804,
+      904,
+      907,
       226423
     ],
     [
       "apply_video_escape_width_store",
-      806,
-      811,
+      909,
+      914,
       226426
     ],
     [
       "apply_video_escape_height_extend",
-      811,
-      816,
+      914,
+      919,
       226431
     ],
     [
       "apply_video_escape_pending_zero",
-      804,
-      806,
+      907,
+      909,
       226436
     ],
     [
       "apply_video_height_store",
-      647,
-      652,
+      919,
+      924,
       226438
     ],
     [
       "apply_video_pending_test",
-      933,
-      935,
+      924,
+      926,
       226443
     ],
     [
       "apply_video_console_return",
-      941,
-      977,
+      932,
+      968,
       226451
     ]
   ],
   "continuations": {
     "538": 226056,
-    "671": 226280,
-    "821": 226148,
-    "862": 226198,
-    "631": 226239,
-    "912": 226363
+    "762": 226280,
+    "631": 226148,
+    "681": 226198,
+    "722": 226239,
+    "845": 226363
   },
   "branches": [
     [
@@ -1126,6 +1138,11 @@
       226042
     ],
     [
+      474,
+      748,
+      226266
+    ],
+    [
       526,
       538,
       226056
@@ -1136,19 +1153,39 @@
       226126
     ],
     [
-      659,
-      671,
+      720,
+      670,
+      226187
+    ],
+    [
+      750,
+      762,
       226280
     ],
     [
-      664,
-      707,
+      755,
+      798,
       226316
     ],
     [
-      725,
-      736,
+      816,
+      827,
       226345
+    ],
+    [
+      866,
+      924,
+      226443
+    ],
+    [
+      872,
+      924,
+      226443
+    ],
+    [
+      884,
+      924,
+      226443
     ]
   ]
 }

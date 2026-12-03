@@ -116,9 +116,19 @@ void apply_video_mode(void)
                     mode = apply_video_text_mode;
                     switch (mode) {
                     case 0:
-                        goto chain_dimensions;
+                    chain_dimensions:
+                        resolution = apply_video_selected_resolution;
+                        width = apply_video_chain_mode_widths[apply_video_chain_resolution_indices[resolution].width];
+                        height = apply_video_chain_mode_heights[apply_video_chain_resolution_indices[resolution].height];
+                    store_dimensions:
+                        apply_video_text_width = width;
+                        goto store_height;
                     case 1:
-                        goto vesa_dimensions;
+                    vesa_dimensions:
+                        resolution = apply_video_selected_resolution;
+                        width = apply_video_vesa_mode_widths[apply_video_vesa_resolution_indices[resolution].width];
+                        height = apply_video_vesa_mode_heights[apply_video_vesa_resolution_indices[resolution].height];
+                        goto store_dimensions;
                     case 2:
                     case 3:
                     case 4:
@@ -153,7 +163,10 @@ void apply_video_mode(void)
                     case 3:
                     case 4:
                     case 5:
-                        goto restore_default_dimensions;
+                    restore_default_dimensions:
+                        apply_video_text_width = 320;
+                        apply_video_text_height = 200;
+                        goto next_frame;
                     }
                 }
                     break;
@@ -184,29 +197,12 @@ void apply_video_mode(void)
             apply_video_text_width = saved_width;
             height = saved_height;
             pending = 0;
-            goto store_height;
+        store_height:
+            apply_video_text_height = height;
+            break;
         }
         goto next_frame;
 
-    chain_dimensions:
-        resolution = apply_video_selected_resolution;
-        width = apply_video_chain_mode_widths[apply_video_chain_resolution_indices[resolution].width];
-        height = apply_video_chain_mode_heights[apply_video_chain_resolution_indices[resolution].height];
-        goto store_dimensions;
-
-    vesa_dimensions:
-        resolution = apply_video_selected_resolution;
-        width = apply_video_vesa_mode_widths[apply_video_vesa_resolution_indices[resolution].width];
-        height = apply_video_vesa_mode_heights[apply_video_vesa_resolution_indices[resolution].height];
-    store_dimensions:
-        apply_video_text_width = width;
-    store_height:
-        apply_video_text_height = height;
-        goto next_frame;
-
-    restore_default_dimensions:
-        apply_video_text_width = 320;
-        apply_video_text_height = 200;
     next_frame:
         ;
     } while (pending);
