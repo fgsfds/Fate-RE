@@ -2,9 +2,9 @@
 
 extern short tilesizx[], tilesizy[];
 extern long view_stack_depth, window_left, window_top, window_right, window_bottom;
-extern long saved_window_left[], saved_window_top[], saved_window_right[], saved_window_bottom[];
+extern long saved_window_left[4], saved_window_top[4], saved_window_right[4], saved_window_bottom[4];
 extern long restored_stereo_mode, saved_stereo_mode[], saved_chainstat[], saved_video_backend[];
-extern long saved_tile_width[], saved_tile_height[], frameplace, saved_frameplace[], ylookup[], waloff[];
+extern long saved_tile_width[], saved_tile_height[], frameplace, saved_frameplace[4], ylookup[], waloff[];
 extern unsigned char startumost[], startdmost[], saved_startumost[], saved_startdmost[];
 extern unsigned char chainstat, video_backend;
 
@@ -36,22 +36,43 @@ extern void redirect_tile_framebuffer(void);
 #pragma aux redirect_tile_framebuffer = "xor ebx,ebx" "mov bl,video_backend" \
     "mov [eax*4+saved_video_backend],ebx" "mov bh,2" "mov edx,[edx*4+waloff]" "mov video_backend,bh" \
     "mov ebx,frameplace" "mov frameplace,edx" modify exact [ebx edx];
-extern void save_window_bounds(void);
-#pragma aux save_window_bounds = "mov edx,window_left" "mov edi,offset saved_startumost" \
-    "mov [eax*4+saved_window_left],edx" "mov edx,window_top" "mov ecx,window_left" \
-    "mov [eax*4+saved_window_top],edx" modify exact [ecx edx edi];
-extern void save_end_of_window(void);
-#pragma aux save_end_of_window = "mov edx,window_right" "mov esi,window_left" \
-    "mov [eax*4+saved_window_right],edx" "mov edx,window_bottom" "mov [eax*4+saved_frameplace],ebx" \
-    "mov [eax*4+saved_window_bottom],edx" modify exact [ecx edx esi edi];
-extern void prepare_upper_span(void);
-#pragma aux prepare_upper_span = "mov eax,window_right" "add esi,esi" "sub eax,ecx" \
-    "add edi,esi" "add eax,eax" "add esi,offset startumost" "lea ecx,[eax+2]" "mov ebx,[esp]" \
-    modify exact [eax ebx ecx edx esi edi];
-extern void prepare_lower_span(void);
-#pragma aux prepare_lower_span = "mov eax,window_right" "mov esi,window_left" "dec ebx" "sub eax,esi" \
-    "mov edi,offset saved_startdmost" "add eax,eax" "add esi,esi" "lea ecx,[eax+2]" \
-    "add edi,esi" "add esi,offset startdmost" "xor edx,edx" modify exact [eax ebx ecx edx esi edi];
+/* Snapshot the window and keep its left edge available for the clip copy. */
+extern void keep_window_edge(long edge);
+#pragma aux keep_window_edge = "" parm [edx] modify exact [];
+extern long window_edge(void);
+#pragma aux window_edge = value [edx] modify exact [];
+extern void keep_clip_left_for_count(long left);
+#pragma aux keep_clip_left_for_count = "" parm [ecx] modify exact [];
+extern void keep_clip_left_for_offset(long left);
+#pragma aux keep_clip_left_for_offset = "" parm [esi] modify exact [];
+extern void keep_clip_destination(unsigned long address);
+#pragma aux keep_clip_destination = "" parm [edi] modify exact [];
+extern long prior_tile_frame(void);
+#pragma aux prior_tile_frame = value [ebx] modify exact [];
+/* Keep the old framebuffer store in the shared register frame. */
+extern void save_prior_tile_frame(long slot, long frame);
+#pragma aux save_prior_tile_frame = "mov [eax*4+saved_frameplace],ebx" parm [eax] [ebx] modify exact [];
+/* The string copy consumes ECX bytes from ESI into EDI. */
+extern void keep_clip_work(unsigned long value);
+#pragma aux keep_clip_work = "" parm [eax] modify exact [];
+extern unsigned long clip_work(void);
+#pragma aux clip_work = value [eax] modify exact [];
+extern void keep_clip_count(unsigned long count);
+#pragma aux keep_clip_count = "" parm [ecx] modify exact [];
+extern unsigned long clip_left_for_count(void);
+#pragma aux clip_left_for_count = value [ecx] modify exact [];
+extern void keep_clip_source(unsigned long address);
+#pragma aux keep_clip_source = "" parm [esi] modify exact [];
+extern unsigned long clip_source(void);
+#pragma aux clip_source = value [esi] modify exact [];
+extern unsigned long clip_destination(void);
+#pragma aux clip_destination = value [edi] modify exact [];
+extern void keep_tile_right(unsigned long right);
+#pragma aux keep_tile_right = "" parm [ebx] modify exact [];
+extern unsigned long tile_height_for_window(void);
+#pragma aux tile_height_for_window = value [ebx] modify exact [];
+extern void clear_tile_top(void);
+#pragma aux clear_tile_top = "xor edx,edx" modify exact [edx];
 extern void copy_clip_span(void);
 #pragma aux copy_clip_span = "test cl,1" "je align_word" "movsb" "align_word:" \
     "shr ecx,2" "jae copy_dwords" "movsw" "copy_dwords:" "rep movsd" modify exact [ecx esi edi];
@@ -100,11 +121,39 @@ void setviewtotile(short tile, long width, long height)
     /* Save the old framebuffer and window before redirecting the renderer. */
     /* The linker inserts tile_view_modes.c here between retained owner spans. */
     redirect_tile_framebuffer();
-    save_window_bounds();
-    save_end_of_window();
-    prepare_upper_span();
+    keep_window_edge(*(const volatile long *)&window_left);
+    keep_clip_destination((unsigned long)saved_startumost);
+    *(volatile long *)&saved_window_left[current_tile_stack_index()] = window_edge();
+    keep_window_edge(*(const volatile long *)&window_top);
+    keep_clip_left_for_count(*(const volatile long *)&window_left);
+    *(volatile long *)&saved_window_top[current_tile_stack_index()] = window_edge();
+    keep_window_edge(*(const volatile long *)&window_right);
+    keep_clip_left_for_offset(*(const volatile long *)&window_left);
+    *(volatile long *)&saved_window_right[current_tile_stack_index()] = window_edge();
+    keep_window_edge(*(const volatile long *)&window_bottom);
+    save_prior_tile_frame(current_tile_stack_index(), prior_tile_frame());
+    *(volatile long *)&saved_window_bottom[current_tile_stack_index()] = window_edge();
+    /* Save the 16-bit clip entries across the inclusive window. */
+    keep_clip_work((unsigned long)*(const volatile long *)&window_right);
+    keep_clip_source(2UL * clip_source());
+    keep_clip_work(clip_work() - clip_left_for_count());
+    keep_clip_destination(clip_destination() + clip_source());
+    keep_clip_work(2UL * clip_work());
+    keep_clip_source(clip_source() + (unsigned long)startumost);
+    keep_clip_count(clip_work() + 2UL);
+    keep_tile_right((unsigned long)view_tile_height());
     copy_clip_span();
-    prepare_lower_span();
+    keep_clip_work((unsigned long)*(const volatile long *)&window_right);
+    keep_clip_left_for_offset(*(const volatile long *)&window_left);
+    keep_tile_right(tile_height_for_window() - 1UL);
+    keep_clip_work(clip_work() - clip_source());
+    keep_clip_destination((unsigned long)saved_startdmost);
+    keep_clip_work(2UL * clip_work());
+    keep_clip_source(2UL * clip_source());
+    keep_clip_count(clip_work() + 2UL);
+    keep_clip_destination(clip_destination() + clip_source());
+    keep_clip_source(clip_source() + (unsigned long)startdmost);
+    clear_tile_top();
     copy_clip_span();
     prepare_tile_bounds();
     setview(tile_left_arg(), tile_top_arg(), tile_right_arg(), tile_bottom_arg());
