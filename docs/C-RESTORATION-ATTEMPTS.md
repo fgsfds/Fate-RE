@@ -157,9 +157,9 @@ before repeating a matrix.
   signed action promotion. `work/weapon-tail-nov27/placement-evidence.json`.
 - **`initialize_board_actors`:** whole typed models change store order/raw EAX;
   contexts remain complementary. Literal tile stores (109 mode one, 111 mode two;
-  116/120/124/128/130 base) still use registers despite literals in C. Investigate
+  116/120/124/128/130/146/150 base) use registers despite literals in C. Investigate
   literal/base-value lifetimes using real consumed values, without false clobbers.
-  `work/actor-123-tile-next/01-bound-tiles/qualification.json`.
+  `work/actor-131-tile-next/01-bound-tiles/qualification.json`.
 - **Actor 106 coordinates:** y still materializes its literal in EAX rather than
   storing the immediate; keeping AX live only adds slot save/restore. Inspect the
   saved renewed-index candidate before another probe.
