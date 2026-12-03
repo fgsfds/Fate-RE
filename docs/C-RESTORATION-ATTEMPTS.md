@@ -121,10 +121,6 @@ before repeating a matrix.
 - **`initksqrt` upper error:** error+delta+1 splits LEA [EBX+ESI+1];
   reassociation changes live ESI and the whole Newton model loses ESI/ECX roles.
   Seek a biased LEA or source-backed lifetime change. `work/sqrtinit-next/ordinary.c`.
-- **Tile cache allocation:** raw C carriers reuse EDX for the cache test;
-  keeping the tile live adds ECX transfers and replaces the immediate lock store
-  with AL. Recover tile/slot lifetimes together before another allocation probe.
-  `work/loadtile-cache-next/02-live-tile/qualification.json`.
 - **PCX palette flush:** buffer offset moves EDI to EAX, next offset to ESI.
   Preserve EDI through flush and the capture-frame descriptor load.
   `work/pcx-palette-next/pcxpal2.dis`.

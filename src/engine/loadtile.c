@@ -85,15 +85,6 @@ extern long tile_size_bytes(void);
 #pragma aux tile_size_bytes = value [esi] modify exact [];
 extern long art_position_in_eax(long position);
 #pragma aux art_position_in_eax = "" parm [eax] value [eax] modify exact [];
-extern void select_tile_cache_slot(void);
-#pragma aux select_tile_cache_slot = "movsx edx,cx" "mov ebx,edx" "shl ebx,2" modify exact [edx ebx];
-
-extern void lock_current_art_tile(void);
-#pragma aux lock_current_art_tile = "mov byte ptr [edx+walock],199" modify exact [];
-
-extern void prepare_tile_allocation(void);
-#pragma aux prepare_tile_allocation = "mov eax,offset waloff" "add edx,offset walock" "add eax,ebx" \
-    "mov ebx,edx" "mov edx,esi" modify exact [eax ebx edx];
 
 /* These identities bind real values to the original Watcom argument registers. */
 extern long in_eax(long);
@@ -125,7 +116,7 @@ extern short cx_value(void);
 
 void loadtile(short tile)
 {
-    long width, height, old_handle;
+    long width, height, old_handle, cache_tile;
 
     begin_tile_load(tile);
     width = load_tile_width(tilesizx[tile_index_in_ebx()]);
@@ -158,10 +149,18 @@ void loadtile(short tile)
     if (debug_tile_loads)
         print_tile_request();
 
-    select_tile_cache_slot();
+    cache_tile = in_edx(cx_value());
+    in_ebx(cache_tile);
+    in_ebx(ebx_value() * 4);
     if (!*(long *)((unsigned char *)&waloff + tile_cache_byte_offset())) {
-        lock_current_art_tile();
-        prepare_tile_allocation();
+        /* Replace the old C value with the bound result before reusing EDX. */
+        cache_tile = in_edx(cache_tile);
+        walock[cache_tile] = 199;
+        in_eax((long)waloff);
+        in_edx((long)((unsigned long)cache_tile + (unsigned long)walock));
+        in_eax((long)((unsigned long)eax_value() + (unsigned long)ebx_value()));
+        in_ebx(edx_value());
+        in_edx(esi_value());
         allocache(tile_address_slot(), tile_allocation_bytes(), tile_lock_slot());
     }
     /* The entry guard bounds CX to 0..4095. EDX is the four-byte table
