@@ -6868,6 +6868,19 @@ GROUP_SLICES['fwrite_retained_66'] = (_offset + 102, _group)
 DATA_POINTER_SITES['fwrite_retained_66'] = ()
 
 
+# Post-copy C updates the cursor/count/dirty flag and reaches original loop code.
+_original = next(row for row in ROUTINES if row[0] == 'fwrite_retained_f5')
+ROUTINES.remove(_original)
+_name, _source, _file, _base, _size, _fields = _original
+_offset, _group = GROUP_SLICES.pop(_name)
+_data = DATA_POINTER_SITES.pop(_name, ())
+if _base != 0x60a39 or _size != 487 - 0xf5 or _fields or _data:
+    raise ValueError('Unexpected fwrite post-copy partition')
+ROUTINES.append(('fwrite_retained_128', _source, _file, _base + 51, _size - 51, {}))
+GROUP_SLICES['fwrite_retained_128'] = (_offset + 51, _group)
+DATA_POINTER_SITES['fwrite_retained_128'] = ()
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

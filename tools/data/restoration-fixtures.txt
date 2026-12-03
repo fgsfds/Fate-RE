@@ -447,3 +447,4 @@ check_board_actor_tile_immediates --exe {exe} --build {build} --output {build}/b
 check_setbrightness {exe} {build}/setbrigh.obj | setbrigh
 check_runtime_copy_interiors {exe} {build}/rtmemcpy.obj | rtmemcpy
 check_fwrite_header {exe} {build}/rtfwrite.obj | rtfwrite
+check_fwrite_postcopy {exe} {build}/rtfpost.obj | rtfpost

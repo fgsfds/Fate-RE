@@ -3923,6 +3923,32 @@ LEAF_CONTEXT_RECORDS['fwrite_'] = {'fixups': [[1, 22, 4, 9, True, [5, None], [2,
  'flat_groups': []}
 
 
+# The second context preserves the same six-word local/input frame.
+# Its dirty-bit OR commutes with the nonvolatile buffered-count store.
+FWRITE_POST_PARTS = {
+    'fwrite_postload_': (0x106, 0x11d, 0xf5),
+    'fwrite_store_count_': (0x120, 0x123, 0x10c),
+    'fwrite_set_dirty_': (0x11d, 0x120, 0x10f),
+    'fwrite_flush_dispatch_': (0x123, 0x139, 0x112),
+}
+for _symbol, (_a, _b, _at) in FWRITE_POST_PARTS.items():
+    LEAVES[_symbol] = (0x85f44 + _at, _b - _a)
+    LEAF_CODE_SLICES[_symbol] = ('fwrite_post_context_', _a, _b, 484)
+LEAF_CONTEXT_SHA256['fwrite_post_context_'] = 'e077b25de9eb70cc903f3f18aa80e723e47bd68d80ecf48e2557a8a4bd7ccbde'
+FUNCTION_ADDRESSES['fwrite_post_context_'] = 0x60944
+LEAF_SECTION_BRANCHES['fwrite_post_context_'] = (484, 487, {
+    0x12b: (b'\x74', 0x132, 0x121), 0x130: (b'\x74', 0x139, 0x128),
+})
+LEAF_CONTEXT_RECORDS['fwrite_post_context_'] = {'fixups': [[1, 22, 4, 9, True, [5, None], [2, 1], 0, 'set_errno_'],
+            [1, 62, 4, 9, True, [5, None], [2, 2], 0, 'allocate_stream_buffer_'],
+            [1, 159, 4, 9, True, [5, None], [2, 3], 0, 'write_'],
+            [1, 193, 4, 9, True, [5, None], [2, 1], 0, 'set_errno_'],
+            [1, 309, 4, 9, True, [5, None], [2, 4], 0, 'flush_stream_'],
+            [1, 402, 4, 9, True, [5, None], [2, 5], 0, 'fputc_'],
+            [1, 445, 4, 9, True, [5, None], [2, 4], 0, 'flush_stream_']],
+ 'flat_groups': []}
+
+
 def leaf_public_name(symbol):
     return LEAF_CODE_SLICES.get(symbol, (symbol,))[0]
 
