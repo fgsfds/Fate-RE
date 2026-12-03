@@ -3881,6 +3881,21 @@ def bind_section_branches(code, public, address, functions, fields, kept_start, 
                 raise ValueError('Placed section branch exceeds original width') from error
 
 
+# The native intrinsic copy body is also used in three retained runtime frames.
+# Its complete wrapper remains guarded even where only [9,31) is linked.
+RUNTIME_MEMCPY_REUSED_LEAVES = {
+    'fread_buffer_copy_': 0x85cb1,
+    'fwrite_buffer_copy_': 0x86023,
+    'arguments_buffer_copy_': 0x88a63,
+}
+LEAF_CONTEXT_BYTES['memcpy_'] = bytes.fromhex(
+    '51565789c789d689d9068cd88ec05789c8c1e902f2a58ac880e103f2a45f0789f85f5e59c3')
+LEAF_CONTEXT_RECORDS['memcpy_'] = {'fixups': [], 'flat_groups': []}
+for _symbol, _raw in RUNTIME_MEMCPY_REUSED_LEAVES.items():
+    LEAVES[_symbol] = (_raw, 22)
+    LEAF_CODE_SLICES[_symbol] = ('memcpy_', 9, 31, 37)
+
+
 def leaf_public_name(symbol):
     return LEAF_CODE_SLICES.get(symbol, (symbol,))[0]
 

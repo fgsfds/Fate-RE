@@ -6412,6 +6412,10 @@ OBJECT_NAMES['wallscan_remainder_texture_pointer_'] = 'owraster'
 OBJECT_NAMES['wallscan_remainder_row_offset_'] = 'owraster'
 
 
+from verify_c_leaf import RUNTIME_MEMCPY_REUSED_LEAVES
+OBJECT_NAMES.update(dict.fromkeys(RUNTIME_MEMCPY_REUSED_LEAVES, 'rtmemcpy'))
+
+
 GROUPS = {
     'stdwrap': (462, STDIO_HELPERS),
     'bufseek': (66, ('seek_within_buffer_',)),

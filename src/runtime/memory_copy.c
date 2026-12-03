@@ -1,3 +1,7 @@
+/* The reused intrinsic interior enters with EDI destination, ESI source and
+ * ECX byte count, with DF clear. It restores ES and EDI, advances ESI, consumes
+ * ECX and leaves the original count in EAX. The surrounding C wrapper is not
+ * linked into those retained caller frames. */
 extern void *memcpy(void *, const void *, unsigned);
 #pragma intrinsic(memcpy);
 /* Bind the destination and source before Watcom sets up the copy count. */

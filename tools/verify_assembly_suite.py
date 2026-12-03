@@ -6828,6 +6828,33 @@ for _begin,_end in sorted((at-_vbase,at-_vbase+b-a) for _,a,b,at in _vmodel['sec
         DATA_POINTER_SITES[_symbol]=tuple(site-_position for site in _vdata if _position<=site<_begin)
     _position=_end
 
+# Keep each original caller frame around the reused native memcpy interior.
+from verify_c_leaf import LEAVES as _copy_leaves
+for _owner, _copy in (('fread_', 'fread_buffer_copy_'),
+                      ('fwrite_', 'fwrite_buffer_copy_'),
+                      ('initialize_arguments', 'arguments_buffer_copy_')):
+    _original = next(row for row in ROUTINES if row[0] == _owner)
+    ROUTINES.remove(_original)
+    _name, _source, _file, _base, _size, _fields = _original
+    _offset, _group = GROUP_SLICES.pop(_name, (0, _size))
+    _data = DATA_POINTER_SITES.pop(_name, ())
+    _raw, _length = _copy_leaves[_copy]
+    _begin = _raw - 0x25600 - _base
+    _end = _begin + _length
+    if not 0 < _begin < _end < _size:
+        raise ValueError('Runtime copy partition outside owner')
+    if any(site < bound < site + 4 for site in _fields for bound in (_begin, _end)):
+        raise ValueError('Runtime copy partition splits a pointer')
+    if any(_begin <= site < _end for site in _fields):
+        raise ValueError('Native runtime copy unexpectedly owns a pointer')
+    for _a, _b in ((0, _begin), (_end, _size)):
+        _symbol = _name.rstrip('_') + '_retained_' + format(_a, 'x')
+        _pointers = {site - _a: target for site, target in _fields.items() if _a <= site < _b}
+        ROUTINES.append((_symbol, _source, _file, _base + _a, _b - _a, _pointers))
+        GROUP_SLICES[_symbol] = (_offset + _a, _group)
+        DATA_POINTER_SITES[_symbol] = tuple(site - _a for site in _data if _a <= site < _b)
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

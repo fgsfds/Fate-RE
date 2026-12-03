@@ -4,18 +4,18 @@ The 741,347-byte executable matches the pinned image, including relocations.
 
 | Attribution | Bytes | CODE |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 264,679 | 63.834% |
+| Compiler-generated instructions | 264,745 | 63.850% |
 | Inline assembly in C objects | 22,773 | 5.492% |
-| Standalone assembly | 125,098 | 30.170% |
+| Standalone assembly | 125,032 | 30.154% |
 | Unattributed instructions and tables | 2,089 | 0.504% |
 
-Remaining assembly including inline: **147,871 bytes (35.663%)**.
+Remaining assembly including inline: **147,805 bytes (35.647%)**.
 Unknowns comprise 1,688 instruction bytes in 61 spans and 401 table bytes;
-they receive no native-C credit. C-object inventory coverage (69.83%) includes
+they receive no native-C credit. C-object inventory coverage (69.85%) includes
 inline assembly and must not be reported as assembly-free C.
 
-Evidence: `work/dac-ega-final-build/validation.json`,
-`work/dac-ega-final-audit-final.json`.
+Evidence: `work/runtime-copy-final-build/validation.json`,
+`work/runtime-copy-final-audit-final.json`.
 Ignored scratch may be absent in a fresh checkout; regenerate attribution using
 [RECONSTRUCTION.md](RECONSTRUCTION.md#inline-assembly-audit).
 
