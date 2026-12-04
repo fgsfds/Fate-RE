@@ -80,20 +80,32 @@ extern void append_uppercase_character(unsigned char);
 extern void clamp_name_length(void);
 #pragma aux clamp_name_length = "mov esi,16" modify exact [esi];
 
+#ifdef SAVE_NAME_REFRESH_CONTEXT
+/* Keep the destination for the caller-cleaned formatting call in ECX. */
+extern char *refresh_name_in_ecx(char *);
+#pragma aux refresh_name_in_ecx = parm [ecx] value [ecx] modify exact [];
+#else
 extern void refresh_edited_slot_name(void);
 #pragma aux refresh_edited_slot_name = \
     "lea eax,[esp+4]" "push eax" "mov eax,[editing_save_slot]" "mov eax,[eax*4+save_slot_menu_rows]" \
     "push offset save_slot_name_format" "mov ecx,[eax+3]" "push ecx" \
     "call sprintf" "add esp,12" modify exact [eax ecx];
+#endif
 extern int return_slot_name_result(int);
 #pragma aux return_slot_name_result = parm [eax] value [eax] modify exact [];
 
 extern int edit_save_slot_name(int, const char *);
+#ifdef SAVE_NAME_REFRESH_CONTEXT
+#pragma aux edit_save_slot_name "save_name_refresh_context_" parm [eax] [edx] modify exact [eax edx];
+#else
 #pragma aux edit_save_slot_name parm [eax] [edx] modify exact [eax edx];
+#endif
 
 int edit_save_slot_name(volatile int background, const char *title)
 {
-    /* Watcom owns 44 bytes: background at ESP, edited at +4, original at +24.
+    /* The native refresh context reverses its private array homes. Only its
+     * call phase is linked; the retained LEA supplies placed edited at ESP+4. */
+    /* Placed frame (0x44 bytes): background at ESP, edited at +4, original at +0x24.
      * Retained suffix helpers borrow those homes. Like the original strcpy,
      * this requires a NUL within the saved name's 17-byte field. */
     char edited[20], original[20];
@@ -155,7 +167,13 @@ type_character:
         clamp_name_length();
     edit_name_buffer()[current_name_length()] = 0;
 refresh:
+#ifdef SAVE_NAME_REFRESH_CONTEXT
+    sprintf(refresh_name_in_ecx(ROW_NAME(initial_row_in_eax(
+                save_slot_menu_rows[editing_save_slot]))),
+            save_slot_name_format, edited);
+#else
     refresh_edited_slot_name();
+#endif
     goto draw;
 done:
     return accepted;

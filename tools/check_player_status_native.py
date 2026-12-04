@@ -8,7 +8,7 @@ from unicorn.x86_const import (
     UC_X86_REG_EAX, UC_X86_REG_EBX, UC_X86_REG_ECX, UC_X86_REG_EDX, UC_X86_REG_EDI,
     UC_X86_REG_EIP, UC_X86_REG_ESI, UC_X86_REG_ESP,
 )
-from check_runtime_copy_interiors import mutate_code
+from check_runtime_copy_interiors import mutate_code, mutate_external
 from le_fixups import read_le_fixups
 from verify_c_leaf import (
     DATA_OFFSETS, FUNCTION_ADDRESSES, PLAYER_STATUS_PARTS,
@@ -149,18 +149,7 @@ def bind_status(image,obj,data):
 
 
 def mutate_status_external(blob):
-    result,at,changed=bytearray(),0,False
-    while at<len(blob):
-        kind,length=blob[at],int.from_bytes(blob[at+1:at+3],'little')
-        record=bytearray(blob[at:at+3+length])
-        if kind==0x8c and b'strlen_' in record[3:-1]:
-            record[3:-1]=record[3:-1].replace(b'strlen_',b'strcmp_')
-            record[-1]=(-sum(record[:-1]))&255
-            changed=True
-        result.extend(record)
-        at+=3+length
-    assert changed and at==len(blob)
-    return bytes(result)
+    return mutate_external(blob,b'strlen_',b'strcmp_')
 
 
 def check(image,obj):

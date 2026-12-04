@@ -90,7 +90,7 @@ check_route_sectors {exe} {build}/routesec.obj | routesec
 check_sector_panning {exe} {build}/sectpan.obj | sectpan
 check_update_level_effects {exe} {build}/crushupd.obj | crushupd
 check_crusher_sound {exe} {build}/crushsnd.obj | crushsnd
-check_edit_save_slot_name {exe} {build}/savename.obj | savename
+check_edit_save_slot_name {exe} {build}/savename.obj --refresh-object {build}/svrfrsh.obj | savename svrfrsh
 check_run_save_game_menu {exe} {build}/savmenu.obj | savmenu
 check_run_load_game_menu {exe} {build}/loadmenu.obj | loadmenu
 check_run_key_binding_menu {exe} {build}/keybind.obj | keybind
@@ -455,3 +455,4 @@ check_fwrite_text {exe} {build}/rtfwtxt.obj | rtfwtxt
 check_fwrite_return {exe} {build}/rtfwret.obj | rtfwret
 check_fwrite_text_loop {exe} {build}/rtfwtlp.obj | rtfwtlp
 check_player_status_native {exe} {build}/adjpstat.obj | adjpstat
+check_fread_header {exe} {build}/rtfread.obj | rtfread

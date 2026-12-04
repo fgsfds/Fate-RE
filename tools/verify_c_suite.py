@@ -6740,7 +6740,6 @@ GROUPS = {
     'board5': (435, ('update_board_5_script_',)),
     'savemap': (378, ('save_build_map_',)),
     'loadmap': (401, ('load_build_map_',)),
-    'savename': (370, ('edit_save_slot_name_',)),
     'savmenu': (394, ('run_save_game_menu_',)),
     'loadmenu': (431, ('run_load_game_menu_',)),
     'slphgt': (522, ('getceilzofslope_', 'getflorzofslope_')),
@@ -6931,6 +6930,12 @@ GROUPS = {
 }
 
 
+from verify_c_leaf import FREAD_ENTRY_PARTS, SAVE_EDITOR_DEFAULT_PARTS, SAVE_EDITOR_REFRESH_PARTS
+OBJECT_NAMES.update(dict.fromkeys(FREAD_ENTRY_PARTS, 'rtfread'))
+OBJECT_NAMES.update(dict.fromkeys(SAVE_EDITOR_DEFAULT_PARTS, 'savename'))
+OBJECT_NAMES.update(dict.fromkeys(SAVE_EDITOR_REFRESH_PARTS, 'svrfrsh'))
+
+
 def verify_group_layout(blob, size, layout):
     """Require one complete CODE group and exact public offsets, including tails."""
     segments, publics = read_object(blob)
@@ -6962,7 +6967,7 @@ def verify_compiler_groups(exe, directory, names=None):
         if offset != size:
             raise ValueError(f'Unexpected span sizes for {name}')
         verify_group_layout((directory/(name+'.obj')).read_bytes(), size, layout)
-    for name,size,public in (('viewtile',335,'setviewtotile_'),('tvmodes',43,'tile_modes_context_'),('rtfwrite',484,'fwrite_'),('rtfpost',484,'fwrite_post_context_'),('rtfwadv',490,'fwrite_advance_context_'),('rtfwbuf',476,'fwrite_buffer_context_'),('rtfwtxt',488,'fwrite_text_context_'),('rtfwret',491,'fwrite_return_context_'),('rtfwtlp',497,'fwrite_text_loop_context_'),('adjpstat',308,'adjust_player_status_')):
+    for name,size,public in (('viewtile',335,'setviewtotile_'),('tvmodes',43,'tile_modes_context_'),('rtfwrite',484,'fwrite_'),('rtfpost',484,'fwrite_post_context_'),('rtfwadv',490,'fwrite_advance_context_'),('rtfwbuf',476,'fwrite_buffer_context_'),('rtfwtxt',488,'fwrite_text_context_'),('rtfwret',491,'fwrite_return_context_'),('rtfwtlp',497,'fwrite_text_loop_context_'),('adjpstat',308,'adjust_player_status_'),('rtfread',463,'fread_context_'),('savename',370,'edit_save_slot_name_'),('svrfrsh',370,'save_name_refresh_context_')):
         if selected(name):
             verify_group_layout((directory/(name+'.obj')).read_bytes(),size,[(public,0)])
     # The local insertion candidates are only present to preserve Watcom's shared tail.

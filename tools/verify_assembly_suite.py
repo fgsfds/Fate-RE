@@ -6940,6 +6940,19 @@ if DATA_POINTER_SITES.pop(_original[0], ()):
     raise ValueError('Unexpected fwrite dispatch pointers')
 
 
+# Native permission/request entry retains the original fread local/input frame.
+_original = next(row for row in ROUTINES if row[0] == 'fread_retained_0')
+ROUTINES.remove(_original)
+_name, _source, _file, _base, _size, _fields = _original
+_offset, _group = GROUP_SLICES.pop(_name)
+_data = DATA_POINTER_SITES.pop(_name, ())
+if _base != 0x60638 or _size != 0x79 or _fields or _data:
+    raise ValueError('Unexpected fread entry partition')
+ROUTINES.append(('fread_retained_38', _source, _file, _base + 56, _size - 56, {}))
+GROUP_SLICES['fread_retained_38'] = (_offset + 56, _group)
+DATA_POINTER_SITES['fread_retained_38'] = ()
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

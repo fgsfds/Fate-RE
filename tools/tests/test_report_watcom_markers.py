@@ -53,10 +53,12 @@ class PlacedMarkerMeasurements(unittest.TestCase):
 
 
 class GuardedPartialInline(unittest.TestCase):
+    public = "pushmove_"
+    binding = "pushmove_"
     def context(self):
         from test_match_objects import record
         code=bytes.fromhex('b80100000040c3')
-        name=b'pushmove_'
+        name=self.public.encode('ascii')
         blob=record(0x96,b'\x05_TEXT\x04CODE')
         blob+=record(0x99,b'\x69'+len(code).to_bytes(4,'little')+b'\x01\x02\x00')
         blob+=record(0x91,b'\x00\x01'+bytes((len(name),))+name+b'\x00'*5)
@@ -71,8 +73,12 @@ class GuardedPartialInline(unittest.TestCase):
         for mapping,value in ((leaf.LEAF_CONTEXT_SHA256,sha256(code).hexdigest()),
                               (leaf.LEAF_CONTEXT_FIXUPS,{}),
                               (leaf.LEAF_CONTEXT_RECORDS,{'flat_groups':[],'fixups':[]})):
-            stack.enter_context(patch.dict(mapping,{'pushmove_':value}))
-        stack.enter_context(patch.dict(LEAF_CODE_SLICES,{'view':('pushmove_',5,6,len(code))}))
+            stack.enter_context(patch.dict(mapping,{self.public:value}))
+        binding=self.binding
+        slices={self.public:(self.public,0,6,len(code)),
+                'view':(self.public,5,6,len(code))}
+        slices[binding]=(self.public,0,len(code),len(code))
+        stack.enter_context(patch.dict(LEAF_CODE_SLICES,slices))
         return stack
 
     def test_clips_only_after_full_context_and_image_checks(self):
@@ -86,13 +92,13 @@ class GuardedPartialInline(unittest.TestCase):
 
     def test_rejects_a_cut_inside_an_instruction(self):
         code,_=self.context()
-        with self.guards(code),patch.dict(LEAF_CODE_SLICES,{'view':('pushmove_',1,5,len(code))}):
+        with self.guards(code),patch.dict(LEAF_CODE_SLICES,{'view':(self.public,1,5,len(code))}):
             with self.assertRaisesRegex(ValueError,'instruction boundaries'):
                 placed_measurement('view',4,(7,6,[(0,6)],[],1),[(0,6)],instruction_boundaries={0,5,6,7})
 
     def test_equal_counts_cannot_mask_different_or_overlapping_owners(self):
         code,_=self.context()
-        with self.guards(code),patch.dict(LEAF_CODE_SLICES,{'view':('pushmove_',0,5,len(code))}):
+        with self.guards(code),patch.dict(LEAF_CODE_SLICES,{'view':(self.public,0,5,len(code))}):
             for ranges,invocations,count in (([(0,5),(6,7)],[(0,6)],1),
                                              ([(0,6),(0,1)],[(0,6)],1),
                                              ([(0,6)],[(0,5),(4,5)],2)):
@@ -109,6 +115,11 @@ class GuardedPartialInline(unittest.TestCase):
                 checked_slice_boundaries(blob,'view',image,105,{})
             with patch.dict(leaf.LEAF_CONTEXT_RECORDS,{},clear=True),self.assertRaisesRegex(ValueError,'Complete context guards'):
                 checked_slice_boundaries(blob,'view',bytes(image),105,{})
+
+
+class GuardedEditorPartialInline(GuardedPartialInline):
+    public = 'edit_save_slot_name_'
+    binding = 'save_name_editor_full_context_'
 
 
 class UnlinkedTableContext(unittest.TestCase):

@@ -976,3 +976,5 @@ runtime/stdio_write_items rtfwbuf /4r /s /or /ms /r /bt=dos /dFWRITE_BUFFER_CONT
 runtime/stdio_write_items rtfwtxt /4r /s /or /ms /r /bt=dos /dFWRITE_TEXT_CONTEXT
 runtime/stdio_write_items rtfwret /4r /s /or /ms /r /bt=dos /dFWRITE_RETURN_CONTEXT
 runtime/stdio_write_items rtfwtlp /4r /s /or /ms /r /bt=dos /dFWRITE_TEXT_LOOP_CONTEXT
+runtime/stdio_read_items rtfread /4r /s /or /ms /r /bt=dos
+fate/edit_save_slot_name svrfrsh /4r /s /or /bt=dos /dSAVE_NAME_REFRESH_CONTEXT

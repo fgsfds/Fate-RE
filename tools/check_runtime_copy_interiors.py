@@ -71,6 +71,23 @@ def exercise(body, entry, count, source_alignment, dest_alignment):
     assert cpu.mem_read(STACK, 16) == b'\x93' * 16
 
 
+def mutate_external(blob, before, after):
+    """Change an equal-length OMF external name without corrupting its checksum."""
+    assert len(before)==len(after) and before!=after
+    result,at,changed=bytearray(),0,False
+    while at<len(blob):
+        kind,length=blob[at],int.from_bytes(blob[at+1:at+3],'little')
+        record=bytearray(blob[at:at+3+length])
+        if kind==0x8c and before in record[3:-1]:
+            record[3:-1]=record[3:-1].replace(before,after)
+            record[-1]=(-sum(record[:-1]))&255
+            changed=True
+        result.extend(record)
+        at+=3+length
+    assert changed and at==len(blob)
+    return bytes(result)
+
+
 def mutate_code(blob, offset, replacement):
     result, changed, at = bytearray(), False, 0
     while at < len(blob):

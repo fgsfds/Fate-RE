@@ -32078,6 +32078,45 @@ LEAF_CODE_SLICES.update({'player_geometry_27d_': ('update_player_geometry_', 484
 LEAVES.update({'player_entry_0_': (330221, 9), 'player_entry_2a_': (330263, 3), 'player_entry_79_': (330342, 5), 'player_entry_8c_': (330361, 33), 'player_entry_33_': (330272, 2), 'player_entry_35_': (330274, 5), 'player_entry_3a_': (330279, 5), 'player_entry_41_': (330286, 5), 'player_entry_49_': (330294, 5), 'player_entry_69_': (330326, 5), 'player_entry_174_': (330593, 7), 'player_entry_3d9_': (331206, 2), 'player_strafe_test_': (330577, 2)})
 LEAF_CODE_SLICES.update({'player_entry_0_': ('player_motion_entry_', 0, 9, 1082), 'player_entry_2a_': ('player_motion_entry_', 60, 63, 1082), 'player_entry_79_': ('player_motion_entry_', 136, 141, 1082), 'player_entry_8c_': ('player_motion_entry_', 159, 192, 1082), 'player_entry_33_': ('player_motion_entry_', 69, 71, 1082), 'player_entry_35_': ('player_motion_entry_', 77, 82, 1082), 'player_entry_3a_': ('player_motion_entry_', 93, 98, 1082), 'player_entry_41_': ('player_motion_entry_', 88, 93, 1082), 'player_entry_49_': ('player_motion_entry_', 102, 107, 1082), 'player_entry_69_': ('player_motion_entry_', 117, 122, 1082), 'player_entry_174_': ('player_motion_entry_', 419, 426, 1082), 'player_entry_3d9_': ('player_motion_entry_', 1070, 1072, 1082), 'player_strafe_test_': ('player_strafe_present_', 0, 2, 11)})
 
+# Original fread entry: the private request copy into EDX is unplaced. The
+# retained continuations take request from EBX and overwrite EDX before use.
+FREAD_ENTRY_PARTS = {'fread_header_': (0, 0x2d, 0), 'fread_request_guard_': (0x2f, 0x3a, 0x2d)}
+for _symbol, (_a, _b, _at) in FREAD_ENTRY_PARTS.items():
+    LEAVES[_symbol] = (0x85c38 + _at, _b - _a)
+    LEAF_CODE_SLICES[_symbol] = ('fread_context_', _a, _b, 463)
+FUNCTION_ADDRESSES['fread_context_'] = 0x60638
+LEAF_CONTEXT_SHA256['fread_context_'] = '29e7b08873f814145cd1a94bb25a45cb9fa8d523bcf22a5a56c0c2451d6802ec'
+LEAF_CONTEXT_RECORDS['fread_context_'] = {'fixups': [[1, 22, 4, 9, True, [5, None], [2, 1], 0, 'set_errno_'], [1, 67, 4, 9, True, [5, None], [2, 2], 0, 'allocate_stream_buffer_'], [1, 239, 4, 9, True, [5, None], [2, 3], 0, 'read_descriptor_raw_'], [1, 308, 4, 9, True, [5, None], [2, 4], 0, 'fill_buffer_'], [1, 340, 4, 9, True, [5, None], [2, 4], 0, 'fill_buffer_'], [1, 382, 4, 9, True, [5, None], [2, 4], 0, 'fill_buffer_']], 'flat_groups': []}
+LEAF_SECTION_BRANCHES['fread_context_'] = (463, 458, {
+    0x25: (b'\xe9', 0x1c8, 0x1c3), 0x35: (b'\xe9', 0x1c8, 0x1c3),
+})
+
+# The retained LEA provides the real edited pointer. The immediate format PUSH
+# commutes with a DATA row load that neither addresses nor modifies the stack.
+SAVE_EDITOR_DEFAULT_PARTS = {'edit_save_slot_name_': (0, 0x146, 0), 'save_name_editor_end_': (0x164, 0x172, 0x164)}
+SAVE_EDITOR_REFRESH_PARTS = {
+    'save_name_refresh_slot_': (0x146, 0x14c, 0x146),
+    'save_name_refresh_row_': (0x151, 0x158, 0x14c),
+    'save_name_refresh_format_': (0x14c, 0x151, 0x153),
+    'save_name_refresh_call_': (0x158, 0x164, 0x158),
+}
+for _parts, _public in ((SAVE_EDITOR_DEFAULT_PARTS, 'edit_save_slot_name_'), (SAVE_EDITOR_REFRESH_PARTS, 'save_name_refresh_context_')):
+    for _symbol, (_a, _b, _at) in _parts.items():
+        LEAVES[_symbol] = (0x5ee90 + _at, _b - _a)
+        LEAF_CODE_SLICES[_symbol] = (_public, _a, _b, 370)
+FUNCTION_ADDRESSES['save_name_refresh_context_'] = 0x39890
+LEAF_CONTEXT_SHA256['edit_save_slot_name_'] = 'e7e88e51651378b060ed673c271266e4fea752e5d0eb30cbfc0f3df753ac54af'
+LEAF_CONTEXT_RECORDS['edit_save_slot_name_'] = {'fixups': [[1, 12, 4, 9, False, [1, 2], [2, 1], 0, '_editing_save_slot'], [1, 19, 4, 9, False, [1, 2], [2, 2], 0, '_save_slot_menu_rows'], [1, 31, 4, 9, True, [1, 2], [2, 3], 0, 'strcpy_'], [1, 44, 4, 9, True, [1, 2], [2, 3], 0, 'strcpy_'], [1, 58, 4, 9, True, [1, 2], [2, 4], 0, 'trim_and_uppercase_'], [1, 69, 4, 9, True, [1, 2], [2, 5], 0, 'memset_'], [1, 79, 4, 9, False, [1, 2], [2, 1], 0, '_editing_save_slot'], [1, 86, 4, 9, False, [1, 2], [2, 2], 0, '_save_slot_menu_rows'], [1, 91, 4, 9, False, [1, 2], [2, 6], 0, '_save_slot_name_format'], [1, 100, 4, 9, True, [1, 2], [2, 7], 0, 'sprintf_'], [1, 114, 4, 9, True, [1, 2], [2, 8], 0, 'presentation_reset_'], [1, 121, 4, 9, False, [1, 2], [2, 2], 0, '_save_slot_menu_rows'], [1, 139, 4, 9, False, [1, 2], [2, 9], 0, '_editing_save_slot_name'], [1, 144, 4, 9, False, [1, 2], [2, 1], 0, '_editing_save_slot'], [1, 149, 4, 9, True, [1, 2], [2, 10], 0, 'draw_menu_frame_'], [1, 157, 4, 9, False, [1, 2], [2, 9], 0, '_editing_save_slot_name'], [1, 162, 4, 9, True, [1, 2], [2, 11], 0, 'presentation_input_'], [1, 174, 4, 9, False, [1, 2], [2, 1], 0, '_editing_save_slot'], [1, 202, 4, 9, False, [1, 2], [2, 2], 0, '_save_slot_menu_rows'], [1, 214, 4, 9, True, [1, 2], [2, 3], 0, 'strcpy_'], [1, 253, 4, 9, False, [1, 2], [2, 2], 0, '_save_slot_menu_rows'], [1, 258, 4, 9, False, [1, 2], [2, 6], 0, '_save_slot_name_format'], [1, 267, 4, 9, True, [1, 2], [2, 7], 0, 'sprintf_'], [1, 283, 4, 9, False, [1, 2], [2, 12], 0, '_save_name_key_ascii'], [1, 296, 4, 9, True, [1, 2], [2, 13], 0, 'toupper_'], [1, 328, 4, 9, False, [1, 2], [2, 1], 0, '_editing_save_slot'], [1, 335, 4, 9, False, [1, 2], [2, 2], 0, '_save_slot_menu_rows'], [1, 340, 4, 9, False, [1, 2], [2, 6], 0, '_save_slot_name_format'], [1, 349, 4, 9, True, [1, 2], [2, 7], 0, 'sprintf_']], 'flat_groups': [2]}
+# Full-public binding for guarded marker attribution, not an executable placement.
+LEAF_CODE_SLICES['save_name_editor_full_context_'] = ('edit_save_slot_name_', 0, 370, 370)
+LEAF_CONTEXT_FIXUPS['edit_save_slot_name_'] = {
+    row[1]: (row[-1], row[4], 0)
+    for row in LEAF_CONTEXT_RECORDS['edit_save_slot_name_']['fixups']
+}
+LEAF_CONTEXT_SHA256['save_name_refresh_context_'] = '332f5a411de0afadab05864d095ca57138883b5289ebd72b941677f4ac26c862'
+LEAF_CONTEXT_RECORDS['save_name_refresh_context_'] = {'fixups': [[1, 12, 4, 9, False, [1, 2], [2, 1], 0, '_editing_save_slot'], [1, 19, 4, 9, False, [1, 2], [2, 2], 0, '_save_slot_menu_rows'], [1, 31, 4, 9, True, [1, 2], [2, 3], 0, 'strcpy_'], [1, 44, 4, 9, True, [1, 2], [2, 3], 0, 'strcpy_'], [1, 58, 4, 9, True, [1, 2], [2, 4], 0, 'trim_and_uppercase_'], [1, 69, 4, 9, True, [1, 2], [2, 5], 0, 'memset_'], [1, 79, 4, 9, False, [1, 2], [2, 1], 0, '_editing_save_slot'], [1, 86, 4, 9, False, [1, 2], [2, 2], 0, '_save_slot_menu_rows'], [1, 91, 4, 9, False, [1, 2], [2, 6], 0, '_save_slot_name_format'], [1, 100, 4, 9, True, [1, 2], [2, 7], 0, 'sprintf_'], [1, 114, 4, 9, True, [1, 2], [2, 8], 0, 'presentation_reset_'], [1, 121, 4, 9, False, [1, 2], [2, 2], 0, '_save_slot_menu_rows'], [1, 139, 4, 9, False, [1, 2], [2, 9], 0, '_editing_save_slot_name'], [1, 144, 4, 9, False, [1, 2], [2, 1], 0, '_editing_save_slot'], [1, 149, 4, 9, True, [1, 2], [2, 10], 0, 'draw_menu_frame_'], [1, 157, 4, 9, False, [1, 2], [2, 9], 0, '_editing_save_slot_name'], [1, 162, 4, 9, True, [1, 2], [2, 11], 0, 'presentation_input_'], [1, 174, 4, 9, False, [1, 2], [2, 1], 0, '_editing_save_slot'], [1, 202, 4, 9, False, [1, 2], [2, 2], 0, '_save_slot_menu_rows'], [1, 214, 4, 9, True, [1, 2], [2, 3], 0, 'strcpy_'], [1, 253, 4, 9, False, [1, 2], [2, 2], 0, '_save_slot_menu_rows'], [1, 258, 4, 9, False, [1, 2], [2, 6], 0, '_save_slot_name_format'], [1, 267, 4, 9, True, [1, 2], [2, 7], 0, 'sprintf_'], [1, 283, 4, 9, False, [1, 2], [2, 12], 0, '_save_name_key_ascii'], [1, 296, 4, 9, True, [1, 2], [2, 13], 0, 'toupper_'], [1, 328, 4, 9, False, [1, 2], [2, 1], 0, '_editing_save_slot'], [1, 333, 4, 9, False, [1, 2], [2, 6], 0, '_save_slot_name_format'], [1, 340, 4, 9, False, [1, 2], [2, 2], 0, '_save_slot_menu_rows'], [1, 349, 4, 9, True, [1, 2], [2, 7], 0, 'sprintf_']], 'flat_groups': [2]}
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

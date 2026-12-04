@@ -5,7 +5,9 @@ from struct import pack, unpack
 
 from check_start_hook import image
 from le_fixups import read_le_fixups
-from verify_c_leaf import bind_leaf_details, verify_leaf_relocations
+from verify_c_leaf import (bind_leaf_details, verify_leaf_relocations, SAVE_EDITOR_DEFAULT_PARTS,
+                           SAVE_EDITOR_REFRESH_PARTS)
+from check_runtime_copy_interiors import mutate_code, mutate_external
 from unicorn import Uc, UC_ARCH_X86, UC_HOOK_CODE, UC_MODE_32
 from unicorn.x86_const import (
     UC_X86_REG_EAX, UC_X86_REG_EBP, UC_X86_REG_EBX, UC_X86_REG_ECX,
@@ -148,13 +150,30 @@ def expected(keys, original_name=ORIGINAL_NAME):
     raise AssertionError('Unterminated key sequence')
 
 
-def check(executable, obj):
+def bind_editor(obj,refresh,data):
+    code,refs,covered=bytearray(SIZE),{},set()
+    for parts,blob in ((SAVE_EDITOR_DEFAULT_PARTS,obj),(SAVE_EDITOR_REFRESH_PARTS,refresh)):
+        for name,(a,b,at) in parts.items():
+            part,fields=bind_leaf_details(blob,name,data,address=ENTRY+at,functions=FUNCTIONS)
+            assert len(part)==b-a
+            positions=set(range(at,at+len(part)))
+            assert not positions&covered
+            covered.update(positions)
+            code[at:at+len(part)]=part
+            refs.update((at+offset,target) for offset,target in fields.items())
+    assert covered==set(range(SIZE))
+    # Placed edited is ESP+4, irrespective of the private context's array homes.
+    assert code[0x142:0x146]==bytes.fromhex('8d442404')
+    return bytes(code),refs
+
+
+def check(executable, obj, refresh):
     name = 'edit_save_slot_name_'
-    code, refs = bind_leaf_details(obj, name, OFFSETS, address=ENTRY, functions=FUNCTIONS)
+    code, refs = bind_editor(obj, refresh, OFFSETS)
     raw = ENTRY + 0x25600
     assert len(code) == SIZE and code == executable[raw:raw + SIZE] and len(refs) == 17
     verify_leaf_relocations(code, refs, read_le_fixups(executable)['pointers'], ENTRY)
-    code, _ = bind_leaf_details(obj, name, DATA, address=ENTRY, functions=FUNCTIONS)
+    code, _ = bind_editor(obj, refresh, DATA)
     original = image(executable)[ENTRY:ENTRY + SIZE]
     cases = (
         (1,), (0x1c,), (0, 0, 0xe, 0x44, 0x1c),
@@ -173,12 +192,39 @@ def check(executable, obj):
         for keys in ((1,), (0x1c,)):
             for body in (original, code):
                 assert exercise(body, keys, saved_name) == expected(keys, saved_name)
-    print(f'PASS: 370 exact bytes, 17 LE pointers, {len(cases)+2*len(names)} save editor scenarios for original and C')
+    for blob,which in ((obj,0),(refresh,1)):
+        for offset,replacement in ((0,0x52),(369,0xcb)):
+            corrupted=mutate_code(blob,offset,replacement)
+            try:
+                bind_editor(corrupted if which==0 else obj,corrupted if which==1 else refresh,OFFSETS)
+            except ValueError as error:
+                assert str(error)=='Compiler private context digest differs',str(error)
+            else:
+                raise AssertionError('Unused editor context mutation accepted')
+    for blob,which in ((obj,0),(refresh,1)):
+        corrupted=mutate_external(blob,b'strcpy_',b'strcat_')
+        try:
+            bind_editor(corrupted if which==0 else obj,corrupted if which==1 else refresh,OFFSETS)
+        except ValueError as error:
+            assert str(error)=='Compiler context fixup records differ',str(error)
+        else:
+            raise AssertionError('Unused editor external mutation accepted')
+    wrong=dict(OFFSETS)
+    wrong['_save_slot_name_format']+=1
+    try:
+        bad,fields=bind_editor(obj,refresh,wrong)
+        verify_leaf_relocations(bad,fields,read_le_fixups(executable)['pointers'],ENTRY)
+    except ValueError as error:
+        assert str(error).startswith('Original LE relocation sites or targets differ'),str(error)
+    else:
+        raise AssertionError('Wrong formatter DATA target accepted')
+    print(f'PASS: 370 exact bytes,17 typed LE,{len(cases)+2*len(names)} original/C save editor cases,7 context/DATA negatives;30-byte native refresh')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
     parser.add_argument('object', type=Path)
+    parser.add_argument('--refresh-object', type=Path, required=True)
     args = parser.parse_args()
-    check(args.executable.read_bytes(), args.object.read_bytes())
+    check(args.executable.read_bytes(), args.object.read_bytes(), args.refresh_object.read_bytes())

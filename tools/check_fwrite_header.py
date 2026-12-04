@@ -1,7 +1,7 @@
 """Verify the placed fwrite entry and original shared return, with I/O calls modeled."""
 import argparse
 from unittest.mock import patch
-from check_runtime_copy_interiors import mutate_code
+from check_runtime_copy_interiors import mutate_code, mutate_external
 from le_fixups import read_le_fixups
 from verify_c_leaf import (DATA_OFFSETS, FUNCTION_ADDRESSES,
                            LEAF_SECTION_BRANCHES, FWRITE_ENTRY_PARTS, bind_leaf_details, verify_leaf_relocations)
@@ -79,17 +79,7 @@ def exercise(code,tail,flags,size,count,has_buffer,change_flags):
 
 
 def mutate_private_external(blob):
-    result, at, changed = bytearray(), 0, False
-    while at < len(blob):
-        kind, length = blob[at], int.from_bytes(blob[at+1:at+3], 'little')
-        record = bytearray(blob[at:at+3+length])
-        if kind == 0x8c and b'fputc_' in record[3:-1]:
-            record[3:-1] = record[3:-1].replace(b'fputc_', b'puts__')
-            record[-1] = (-sum(record[:-1])) & 255
-            changed = True
-        result.extend(record); at += 3 + length
-    assert changed and at == len(blob)
-    return bytes(result)
+    return mutate_external(blob,b'fputc_',b'puts__')
 
 
 def check(executable, obj):
