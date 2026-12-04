@@ -1,0 +1,3152 @@
+[
+  {
+    "context": {
+      "public": "board_actor_word_immediate_104_health_",
+      "object": "awi000",
+      "size": 21,
+      "sha256": "4581c8c931a8a4ecfb15ddc316fba523c4ead2f77c49c371db2caeceb778bd99",
+      "publics": [
+        [
+          1,
+          0,
+          "board_actor_word_immediate_104_health_"
+        ]
+      ],
+      "segments": [
+        [
+          1,
+          "CODE",
+          21
+        ],
+        [
+          2,
+          "DATA",
+          0
+        ],
+        [
+          3,
+          "DATA",
+          0
+        ],
+        [
+          4,
+          "DATA",
+          0
+        ],
+        [
+          5,
+          "BSS",
+          0
+        ]
+      ],
+      "structure": [
+        [
+          150,
+          "0004434f444504444154410342535304464c4154064447524f5550055f54455854"
+        ],
+        [
+          153,
+          "2915000000070201"
+        ],
+        [
+          150,
+          "05434f4e5354"
+        ],
+        [
+          153,
+          "a900000000080301"
+        ],
+        [
+          150,
+          "06434f4e535432"
+        ],
+        [
+          153,
+          "a900000000090301"
+        ],
+        [
+          150,
+          "055f44415441"
+        ],
+        [
+          153,
+          "a9000000000a0301"
+        ],
+        [
+          150,
+          "045f425353"
+        ],
+        [
+          153,
+          "a9000000000b0401"
+        ],
+        [
+          154,
+          "06ff02ff03ff04ff05"
+        ],
+        [
+          154,
+          "05"
+        ],
+        [
+          140,
+          "0d5f6163746f725f6865616c746800"
+        ],
+        [
+          145,
+          "020126626f6172645f6163746f725f776f72645f696d6d6564696174655f3130345f6865616c74685f0000000000"
+        ]
+      ],
+      "records": {
+        "flat_groups": [
+          2
+        ],
+        "fixups": [
+          [
+            1,
+            13,
+            4,
+            9,
+            false,
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            0,
+            "_actor_health"
+          ]
+        ]
+      },
+      "addends": {
+        "13": 0
+      },
+      "fixups": {
+        "13": [
+          "_actor_health",
+          false,
+          0
+        ]
+      }
+    },
+    "DATA": {
+      "_actor_health": 511738
+    },
+    "phases": [
+      {
+        "symbol": "board_actor_word_immediate_20cdd_",
+        "public": "board_actor_word_immediate_104_health_",
+        "begin": 9,
+        "end": 19,
+        "address": 134365,
+        "slot": 104,
+        "field": "actor_health",
+        "offset": 511738,
+        "value": 1000
+      }
+    ]
+  },
+  {
+    "context": {
+      "public": "board_actor_word_immediate_105_health_",
+      "object": "awi001",
+      "size": 21,
+      "sha256": "1e46df99de33914f0ba934122a1a723ec707bedbb208f3421fa96a189480eefd",
+      "publics": [
+        [
+          1,
+          0,
+          "board_actor_word_immediate_105_health_"
+        ]
+      ],
+      "segments": [
+        [
+          1,
+          "CODE",
+          21
+        ],
+        [
+          2,
+          "DATA",
+          0
+        ],
+        [
+          3,
+          "DATA",
+          0
+        ],
+        [
+          4,
+          "DATA",
+          0
+        ],
+        [
+          5,
+          "BSS",
+          0
+        ]
+      ],
+      "structure": [
+        [
+          150,
+          "0004434f444504444154410342535304464c4154064447524f5550055f54455854"
+        ],
+        [
+          153,
+          "2915000000070201"
+        ],
+        [
+          150,
+          "05434f4e5354"
+        ],
+        [
+          153,
+          "a900000000080301"
+        ],
+        [
+          150,
+          "06434f4e535432"
+        ],
+        [
+          153,
+          "a900000000090301"
+        ],
+        [
+          150,
+          "055f44415441"
+        ],
+        [
+          153,
+          "a9000000000a0301"
+        ],
+        [
+          150,
+          "045f425353"
+        ],
+        [
+          153,
+          "a9000000000b0401"
+        ],
+        [
+          154,
+          "06ff02ff03ff04ff05"
+        ],
+        [
+          154,
+          "05"
+        ],
+        [
+          140,
+          "0d5f6163746f725f6865616c746800"
+        ],
+        [
+          145,
+          "020126626f6172645f6163746f725f776f72645f696d6d6564696174655f3130355f6865616c74685f0000000000"
+        ]
+      ],
+      "records": {
+        "flat_groups": [
+          2
+        ],
+        "fixups": [
+          [
+            1,
+            13,
+            4,
+            9,
+            false,
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            0,
+            "_actor_health"
+          ]
+        ]
+      },
+      "addends": {
+        "13": 0
+      },
+      "fixups": {
+        "13": [
+          "_actor_health",
+          false,
+          0
+        ]
+      }
+    },
+    "DATA": {
+      "_actor_health": 511738
+    },
+    "phases": [
+      {
+        "symbol": "board_actor_word_immediate_20e2e_",
+        "public": "board_actor_word_immediate_105_health_",
+        "begin": 9,
+        "end": 19,
+        "address": 134702,
+        "slot": 105,
+        "field": "actor_health",
+        "offset": 511738,
+        "value": 1000
+      }
+    ]
+  },
+  {
+    "context": {
+      "public": "board_actor_word_immediate_105_lotag_",
+      "object": "awi002",
+      "size": 21,
+      "sha256": "e2208d0c4e9301b94702b4fde895a6511b4a5fd12e6dc18c88b60a3549ed978a",
+      "publics": [
+        [
+          1,
+          0,
+          "board_actor_word_immediate_105_lotag_"
+        ]
+      ],
+      "segments": [
+        [
+          1,
+          "CODE",
+          21
+        ],
+        [
+          2,
+          "DATA",
+          0
+        ],
+        [
+          3,
+          "DATA",
+          0
+        ],
+        [
+          4,
+          "DATA",
+          0
+        ],
+        [
+          5,
+          "BSS",
+          0
+        ]
+      ],
+      "structure": [
+        [
+          150,
+          "0004434f444504444154410342535304464c4154064447524f5550055f54455854"
+        ],
+        [
+          153,
+          "2915000000070201"
+        ],
+        [
+          150,
+          "05434f4e5354"
+        ],
+        [
+          153,
+          "a900000000080301"
+        ],
+        [
+          150,
+          "06434f4e535432"
+        ],
+        [
+          153,
+          "a900000000090301"
+        ],
+        [
+          150,
+          "055f44415441"
+        ],
+        [
+          153,
+          "a9000000000a0301"
+        ],
+        [
+          150,
+          "045f425353"
+        ],
+        [
+          153,
+          "a9000000000b0401"
+        ],
+        [
+          154,
+          "06ff02ff03ff04ff05"
+        ],
+        [
+          154,
+          "05"
+        ],
+        [
+          140,
+          "125f73617665645f6163746f725f6c6f74616700"
+        ],
+        [
+          145,
+          "020125626f6172645f6163746f725f776f72645f696d6d6564696174655f3130355f6c6f7461675f0000000000"
+        ]
+      ],
+      "records": {
+        "flat_groups": [
+          2
+        ],
+        "fixups": [
+          [
+            1,
+            13,
+            4,
+            9,
+            false,
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            0,
+            "_saved_actor_lotag"
+          ]
+        ]
+      },
+      "addends": {
+        "13": 0
+      },
+      "fixups": {
+        "13": [
+          "_saved_actor_lotag",
+          false,
+          0
+        ]
+      }
+    },
+    "DATA": {
+      "_saved_actor_lotag": 513742
+    },
+    "phases": [
+      {
+        "symbol": "board_actor_word_immediate_20e45_",
+        "public": "board_actor_word_immediate_105_lotag_",
+        "begin": 9,
+        "end": 19,
+        "address": 134725,
+        "slot": 105,
+        "field": "saved_actor_lotag",
+        "offset": 513742,
+        "value": 1280
+      }
+    ]
+  },
+  {
+    "context": {
+      "public": "board_actor_word_immediate_107_health_",
+      "object": "awi003",
+      "size": 21,
+      "sha256": "4269525599cd74b0ab9b81bcc2b8e04a087c3a7f4c469f80d44b8ef7a626f425",
+      "publics": [
+        [
+          1,
+          0,
+          "board_actor_word_immediate_107_health_"
+        ]
+      ],
+      "segments": [
+        [
+          1,
+          "CODE",
+          21
+        ],
+        [
+          2,
+          "DATA",
+          0
+        ],
+        [
+          3,
+          "DATA",
+          0
+        ],
+        [
+          4,
+          "DATA",
+          0
+        ],
+        [
+          5,
+          "BSS",
+          0
+        ]
+      ],
+      "structure": [
+        [
+          150,
+          "0004434f444504444154410342535304464c4154064447524f5550055f54455854"
+        ],
+        [
+          153,
+          "2915000000070201"
+        ],
+        [
+          150,
+          "05434f4e5354"
+        ],
+        [
+          153,
+          "a900000000080301"
+        ],
+        [
+          150,
+          "06434f4e535432"
+        ],
+        [
+          153,
+          "a900000000090301"
+        ],
+        [
+          150,
+          "055f44415441"
+        ],
+        [
+          153,
+          "a9000000000a0301"
+        ],
+        [
+          150,
+          "045f425353"
+        ],
+        [
+          153,
+          "a9000000000b0401"
+        ],
+        [
+          154,
+          "06ff02ff03ff04ff05"
+        ],
+        [
+          154,
+          "05"
+        ],
+        [
+          140,
+          "0d5f6163746f725f6865616c746800"
+        ],
+        [
+          145,
+          "020126626f6172645f6163746f725f776f72645f696d6d6564696174655f3130375f6865616c74685f0000000000"
+        ]
+      ],
+      "records": {
+        "flat_groups": [
+          2
+        ],
+        "fixups": [
+          [
+            1,
+            13,
+            4,
+            9,
+            false,
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            0,
+            "_actor_health"
+          ]
+        ]
+      },
+      "addends": {
+        "13": 0
+      },
+      "fixups": {
+        "13": [
+          "_actor_health",
+          false,
+          0
+        ]
+      }
+    },
+    "DATA": {
+      "_actor_health": 511738
+    },
+    "phases": [
+      {
+        "symbol": "board_actor_word_immediate_210cd_",
+        "public": "board_actor_word_immediate_107_health_",
+        "begin": 9,
+        "end": 19,
+        "address": 135373,
+        "slot": 107,
+        "field": "actor_health",
+        "offset": 511738,
+        "value": 1000
+      }
+    ]
+  },
+  {
+    "context": {
+      "public": "board_actor_word_immediate_107_lotag_",
+      "object": "awi004",
+      "size": 21,
+      "sha256": "25a51e970082df2fe1276512ff34ce72eeeae588c5215e707a229cf2bc26eafd",
+      "publics": [
+        [
+          1,
+          0,
+          "board_actor_word_immediate_107_lotag_"
+        ]
+      ],
+      "segments": [
+        [
+          1,
+          "CODE",
+          21
+        ],
+        [
+          2,
+          "DATA",
+          0
+        ],
+        [
+          3,
+          "DATA",
+          0
+        ],
+        [
+          4,
+          "DATA",
+          0
+        ],
+        [
+          5,
+          "BSS",
+          0
+        ]
+      ],
+      "structure": [
+        [
+          150,
+          "0004434f444504444154410342535304464c4154064447524f5550055f54455854"
+        ],
+        [
+          153,
+          "2915000000070201"
+        ],
+        [
+          150,
+          "05434f4e5354"
+        ],
+        [
+          153,
+          "a900000000080301"
+        ],
+        [
+          150,
+          "06434f4e535432"
+        ],
+        [
+          153,
+          "a900000000090301"
+        ],
+        [
+          150,
+          "055f44415441"
+        ],
+        [
+          153,
+          "a9000000000a0301"
+        ],
+        [
+          150,
+          "045f425353"
+        ],
+        [
+          153,
+          "a9000000000b0401"
+        ],
+        [
+          154,
+          "06ff02ff03ff04ff05"
+        ],
+        [
+          154,
+          "05"
+        ],
+        [
+          140,
+          "125f73617665645f6163746f725f6c6f74616700"
+        ],
+        [
+          145,
+          "020125626f6172645f6163746f725f776f72645f696d6d6564696174655f3130375f6c6f7461675f0000000000"
+        ]
+      ],
+      "records": {
+        "flat_groups": [
+          2
+        ],
+        "fixups": [
+          [
+            1,
+            13,
+            4,
+            9,
+            false,
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            0,
+            "_saved_actor_lotag"
+          ]
+        ]
+      },
+      "addends": {
+        "13": 0
+      },
+      "fixups": {
+        "13": [
+          "_saved_actor_lotag",
+          false,
+          0
+        ]
+      }
+    },
+    "DATA": {
+      "_saved_actor_lotag": 513742
+    },
+    "phases": [
+      {
+        "symbol": "board_actor_word_immediate_210e4_",
+        "public": "board_actor_word_immediate_107_lotag_",
+        "begin": 9,
+        "end": 19,
+        "address": 135396,
+        "slot": 107,
+        "field": "saved_actor_lotag",
+        "offset": 513742,
+        "value": 1280
+      }
+    ]
+  },
+  {
+    "context": {
+      "public": "board_actor_word_immediate_108_health_",
+      "object": "awi005",
+      "size": 21,
+      "sha256": "aa30b089b6d4f95cc3e18176d391ad50ad9b93359c8b6b2af2342826fe027854",
+      "publics": [
+        [
+          1,
+          0,
+          "board_actor_word_immediate_108_health_"
+        ]
+      ],
+      "segments": [
+        [
+          1,
+          "CODE",
+          21
+        ],
+        [
+          2,
+          "DATA",
+          0
+        ],
+        [
+          3,
+          "DATA",
+          0
+        ],
+        [
+          4,
+          "DATA",
+          0
+        ],
+        [
+          5,
+          "BSS",
+          0
+        ]
+      ],
+      "structure": [
+        [
+          150,
+          "0004434f444504444154410342535304464c4154064447524f5550055f54455854"
+        ],
+        [
+          153,
+          "2915000000070201"
+        ],
+        [
+          150,
+          "05434f4e5354"
+        ],
+        [
+          153,
+          "a900000000080301"
+        ],
+        [
+          150,
+          "06434f4e535432"
+        ],
+        [
+          153,
+          "a900000000090301"
+        ],
+        [
+          150,
+          "055f44415441"
+        ],
+        [
+          153,
+          "a9000000000a0301"
+        ],
+        [
+          150,
+          "045f425353"
+        ],
+        [
+          153,
+          "a9000000000b0401"
+        ],
+        [
+          154,
+          "06ff02ff03ff04ff05"
+        ],
+        [
+          154,
+          "05"
+        ],
+        [
+          140,
+          "0d5f6163746f725f6865616c746800"
+        ],
+        [
+          145,
+          "020126626f6172645f6163746f725f776f72645f696d6d6564696174655f3130385f6865616c74685f0000000000"
+        ]
+      ],
+      "records": {
+        "flat_groups": [
+          2
+        ],
+        "fixups": [
+          [
+            1,
+            13,
+            4,
+            9,
+            false,
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            0,
+            "_actor_health"
+          ]
+        ]
+      },
+      "addends": {
+        "13": 0
+      },
+      "fixups": {
+        "13": [
+          "_actor_health",
+          false,
+          0
+        ]
+      }
+    },
+    "DATA": {
+      "_actor_health": 511738
+    },
+    "phases": [
+      {
+        "symbol": "board_actor_word_immediate_21214_",
+        "public": "board_actor_word_immediate_108_health_",
+        "begin": 9,
+        "end": 19,
+        "address": 135700,
+        "slot": 108,
+        "field": "actor_health",
+        "offset": 511738,
+        "value": 1000
+      }
+    ]
+  },
+  {
+    "context": {
+      "public": "board_actor_word_immediate_109_health_",
+      "object": "awi006",
+      "size": 21,
+      "sha256": "d8e9fe19a8689726d0170b4d08cebdc72563341d35daeef42e3e6459511b11f5",
+      "publics": [
+        [
+          1,
+          0,
+          "board_actor_word_immediate_109_health_"
+        ]
+      ],
+      "segments": [
+        [
+          1,
+          "CODE",
+          21
+        ],
+        [
+          2,
+          "DATA",
+          0
+        ],
+        [
+          3,
+          "DATA",
+          0
+        ],
+        [
+          4,
+          "DATA",
+          0
+        ],
+        [
+          5,
+          "BSS",
+          0
+        ]
+      ],
+      "structure": [
+        [
+          150,
+          "0004434f444504444154410342535304464c4154064447524f5550055f54455854"
+        ],
+        [
+          153,
+          "2915000000070201"
+        ],
+        [
+          150,
+          "05434f4e5354"
+        ],
+        [
+          153,
+          "a900000000080301"
+        ],
+        [
+          150,
+          "06434f4e535432"
+        ],
+        [
+          153,
+          "a900000000090301"
+        ],
+        [
+          150,
+          "055f44415441"
+        ],
+        [
+          153,
+          "a9000000000a0301"
+        ],
+        [
+          150,
+          "045f425353"
+        ],
+        [
+          153,
+          "a9000000000b0401"
+        ],
+        [
+          154,
+          "06ff02ff03ff04ff05"
+        ],
+        [
+          154,
+          "05"
+        ],
+        [
+          140,
+          "0d5f6163746f725f6865616c746800"
+        ],
+        [
+          145,
+          "020126626f6172645f6163746f725f776f72645f696d6d6564696174655f3130395f6865616c74685f0000000000"
+        ]
+      ],
+      "records": {
+        "flat_groups": [
+          2
+        ],
+        "fixups": [
+          [
+            1,
+            13,
+            4,
+            9,
+            false,
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            0,
+            "_actor_health"
+          ]
+        ]
+      },
+      "addends": {
+        "13": 0
+      },
+      "fixups": {
+        "13": [
+          "_actor_health",
+          false,
+          0
+        ]
+      }
+    },
+    "DATA": {
+      "_actor_health": 511738
+    },
+    "phases": [
+      {
+        "symbol": "board_actor_word_immediate_21366_",
+        "public": "board_actor_word_immediate_109_health_",
+        "begin": 9,
+        "end": 19,
+        "address": 136038,
+        "slot": 109,
+        "field": "actor_health",
+        "offset": 511738,
+        "value": 1000
+      }
+    ]
+  },
+  {
+    "context": {
+      "public": "board_actor_word_immediate_109_lotag_",
+      "object": "awi007",
+      "size": 21,
+      "sha256": "68b67462be37aff9ddf440b188d67ecf3f704e15191aaa9ddacd47e13110fb93",
+      "publics": [
+        [
+          1,
+          0,
+          "board_actor_word_immediate_109_lotag_"
+        ]
+      ],
+      "segments": [
+        [
+          1,
+          "CODE",
+          21
+        ],
+        [
+          2,
+          "DATA",
+          0
+        ],
+        [
+          3,
+          "DATA",
+          0
+        ],
+        [
+          4,
+          "DATA",
+          0
+        ],
+        [
+          5,
+          "BSS",
+          0
+        ]
+      ],
+      "structure": [
+        [
+          150,
+          "0004434f444504444154410342535304464c4154064447524f5550055f54455854"
+        ],
+        [
+          153,
+          "2915000000070201"
+        ],
+        [
+          150,
+          "05434f4e5354"
+        ],
+        [
+          153,
+          "a900000000080301"
+        ],
+        [
+          150,
+          "06434f4e535432"
+        ],
+        [
+          153,
+          "a900000000090301"
+        ],
+        [
+          150,
+          "055f44415441"
+        ],
+        [
+          153,
+          "a9000000000a0301"
+        ],
+        [
+          150,
+          "045f425353"
+        ],
+        [
+          153,
+          "a9000000000b0401"
+        ],
+        [
+          154,
+          "06ff02ff03ff04ff05"
+        ],
+        [
+          154,
+          "05"
+        ],
+        [
+          140,
+          "125f73617665645f6163746f725f6c6f74616700"
+        ],
+        [
+          145,
+          "020125626f6172645f6163746f725f776f72645f696d6d6564696174655f3130395f6c6f7461675f0000000000"
+        ]
+      ],
+      "records": {
+        "flat_groups": [
+          2
+        ],
+        "fixups": [
+          [
+            1,
+            13,
+            4,
+            9,
+            false,
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            0,
+            "_saved_actor_lotag"
+          ]
+        ]
+      },
+      "addends": {
+        "13": 0
+      },
+      "fixups": {
+        "13": [
+          "_saved_actor_lotag",
+          false,
+          0
+        ]
+      }
+    },
+    "DATA": {
+      "_saved_actor_lotag": 513742
+    },
+    "phases": [
+      {
+        "symbol": "board_actor_word_immediate_2137d_",
+        "public": "board_actor_word_immediate_109_lotag_",
+        "begin": 9,
+        "end": 19,
+        "address": 136061,
+        "slot": 109,
+        "field": "saved_actor_lotag",
+        "offset": 513742,
+        "value": 5888
+      }
+    ]
+  },
+  {
+    "context": {
+      "public": "board_actor_word_immediate_111_health_",
+      "object": "awi008",
+      "size": 21,
+      "sha256": "401d1ef1c52aad39e2818ce2014b9a23298f4d1d4c1b8542fd3aaaae42fca877",
+      "publics": [
+        [
+          1,
+          0,
+          "board_actor_word_immediate_111_health_"
+        ]
+      ],
+      "segments": [
+        [
+          1,
+          "CODE",
+          21
+        ],
+        [
+          2,
+          "DATA",
+          0
+        ],
+        [
+          3,
+          "DATA",
+          0
+        ],
+        [
+          4,
+          "DATA",
+          0
+        ],
+        [
+          5,
+          "BSS",
+          0
+        ]
+      ],
+      "structure": [
+        [
+          150,
+          "0004434f444504444154410342535304464c4154064447524f5550055f54455854"
+        ],
+        [
+          153,
+          "2915000000070201"
+        ],
+        [
+          150,
+          "05434f4e5354"
+        ],
+        [
+          153,
+          "a900000000080301"
+        ],
+        [
+          150,
+          "06434f4e535432"
+        ],
+        [
+          153,
+          "a900000000090301"
+        ],
+        [
+          150,
+          "055f44415441"
+        ],
+        [
+          153,
+          "a9000000000a0301"
+        ],
+        [
+          150,
+          "045f425353"
+        ],
+        [
+          153,
+          "a9000000000b0401"
+        ],
+        [
+          154,
+          "06ff02ff03ff04ff05"
+        ],
+        [
+          154,
+          "05"
+        ],
+        [
+          140,
+          "0d5f6163746f725f6865616c746800"
+        ],
+        [
+          145,
+          "020126626f6172645f6163746f725f776f72645f696d6d6564696174655f3131315f6865616c74685f0000000000"
+        ]
+      ],
+      "records": {
+        "flat_groups": [
+          2
+        ],
+        "fixups": [
+          [
+            1,
+            13,
+            4,
+            9,
+            false,
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            0,
+            "_actor_health"
+          ]
+        ]
+      },
+      "addends": {
+        "13": 0
+      },
+      "fixups": {
+        "13": [
+          "_actor_health",
+          false,
+          0
+        ]
+      }
+    },
+    "DATA": {
+      "_actor_health": 511738
+    },
+    "phases": [
+      {
+        "symbol": "board_actor_word_immediate_21610_",
+        "public": "board_actor_word_immediate_111_health_",
+        "begin": 9,
+        "end": 19,
+        "address": 136720,
+        "slot": 111,
+        "field": "actor_health",
+        "offset": 511738,
+        "value": 1000
+      }
+    ]
+  },
+  {
+    "context": {
+      "public": "board_actor_word_immediate_111_lotag_",
+      "object": "awi009",
+      "size": 21,
+      "sha256": "7736a88cc3ca70bb25c499110be0db6dce361819bae6d931bc670f199adcf1ca",
+      "publics": [
+        [
+          1,
+          0,
+          "board_actor_word_immediate_111_lotag_"
+        ]
+      ],
+      "segments": [
+        [
+          1,
+          "CODE",
+          21
+        ],
+        [
+          2,
+          "DATA",
+          0
+        ],
+        [
+          3,
+          "DATA",
+          0
+        ],
+        [
+          4,
+          "DATA",
+          0
+        ],
+        [
+          5,
+          "BSS",
+          0
+        ]
+      ],
+      "structure": [
+        [
+          150,
+          "0004434f444504444154410342535304464c4154064447524f5550055f54455854"
+        ],
+        [
+          153,
+          "2915000000070201"
+        ],
+        [
+          150,
+          "05434f4e5354"
+        ],
+        [
+          153,
+          "a900000000080301"
+        ],
+        [
+          150,
+          "06434f4e535432"
+        ],
+        [
+          153,
+          "a900000000090301"
+        ],
+        [
+          150,
+          "055f44415441"
+        ],
+        [
+          153,
+          "a9000000000a0301"
+        ],
+        [
+          150,
+          "045f425353"
+        ],
+        [
+          153,
+          "a9000000000b0401"
+        ],
+        [
+          154,
+          "06ff02ff03ff04ff05"
+        ],
+        [
+          154,
+          "05"
+        ],
+        [
+          140,
+          "125f73617665645f6163746f725f6c6f74616700"
+        ],
+        [
+          145,
+          "020125626f6172645f6163746f725f776f72645f696d6d6564696174655f3131315f6c6f7461675f0000000000"
+        ]
+      ],
+      "records": {
+        "flat_groups": [
+          2
+        ],
+        "fixups": [
+          [
+            1,
+            13,
+            4,
+            9,
+            false,
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            0,
+            "_saved_actor_lotag"
+          ]
+        ]
+      },
+      "addends": {
+        "13": 0
+      },
+      "fixups": {
+        "13": [
+          "_saved_actor_lotag",
+          false,
+          0
+        ]
+      }
+    },
+    "DATA": {
+      "_saved_actor_lotag": 513742
+    },
+    "phases": [
+      {
+        "symbol": "board_actor_word_immediate_21627_",
+        "public": "board_actor_word_immediate_111_lotag_",
+        "begin": 9,
+        "end": 19,
+        "address": 136743,
+        "slot": 111,
+        "field": "saved_actor_lotag",
+        "offset": 513742,
+        "value": 4709
+      }
+    ]
+  },
+  {
+    "context": {
+      "public": "board_actor_word_immediate_112_health_",
+      "object": "awi010",
+      "size": 21,
+      "sha256": "8723b20a0a824cff7deacd8d73f3c1ec0bfc4e32eb5f101c66271646b9f33d00",
+      "publics": [
+        [
+          1,
+          0,
+          "board_actor_word_immediate_112_health_"
+        ]
+      ],
+      "segments": [
+        [
+          1,
+          "CODE",
+          21
+        ],
+        [
+          2,
+          "DATA",
+          0
+        ],
+        [
+          3,
+          "DATA",
+          0
+        ],
+        [
+          4,
+          "DATA",
+          0
+        ],
+        [
+          5,
+          "BSS",
+          0
+        ]
+      ],
+      "structure": [
+        [
+          150,
+          "0004434f444504444154410342535304464c4154064447524f5550055f54455854"
+        ],
+        [
+          153,
+          "2915000000070201"
+        ],
+        [
+          150,
+          "05434f4e5354"
+        ],
+        [
+          153,
+          "a900000000080301"
+        ],
+        [
+          150,
+          "06434f4e535432"
+        ],
+        [
+          153,
+          "a900000000090301"
+        ],
+        [
+          150,
+          "055f44415441"
+        ],
+        [
+          153,
+          "a9000000000a0301"
+        ],
+        [
+          150,
+          "045f425353"
+        ],
+        [
+          153,
+          "a9000000000b0401"
+        ],
+        [
+          154,
+          "06ff02ff03ff04ff05"
+        ],
+        [
+          154,
+          "05"
+        ],
+        [
+          140,
+          "0d5f6163746f725f6865616c746800"
+        ],
+        [
+          145,
+          "020126626f6172645f6163746f725f776f72645f696d6d6564696174655f3131325f6865616c74685f0000000000"
+        ]
+      ],
+      "records": {
+        "flat_groups": [
+          2
+        ],
+        "fixups": [
+          [
+            1,
+            13,
+            4,
+            9,
+            false,
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            0,
+            "_actor_health"
+          ]
+        ]
+      },
+      "addends": {
+        "13": 0
+      },
+      "fixups": {
+        "13": [
+          "_actor_health",
+          false,
+          0
+        ]
+      }
+    },
+    "DATA": {
+      "_actor_health": 511738
+    },
+    "phases": [
+      {
+        "symbol": "board_actor_word_immediate_2175b_",
+        "public": "board_actor_word_immediate_112_health_",
+        "begin": 9,
+        "end": 19,
+        "address": 137051,
+        "slot": 112,
+        "field": "actor_health",
+        "offset": 511738,
+        "value": 4000
+      }
+    ]
+  },
+  {
+    "context": {
+      "public": "board_actor_word_immediate_113_health_",
+      "object": "awi011",
+      "size": 21,
+      "sha256": "0ab4e353fbe9f0e231765af4ab6462df17e5d4bd68d724cd85541cf917e91e1b",
+      "publics": [
+        [
+          1,
+          0,
+          "board_actor_word_immediate_113_health_"
+        ]
+      ],
+      "segments": [
+        [
+          1,
+          "CODE",
+          21
+        ],
+        [
+          2,
+          "DATA",
+          0
+        ],
+        [
+          3,
+          "DATA",
+          0
+        ],
+        [
+          4,
+          "DATA",
+          0
+        ],
+        [
+          5,
+          "BSS",
+          0
+        ]
+      ],
+      "structure": [
+        [
+          150,
+          "0004434f444504444154410342535304464c4154064447524f5550055f54455854"
+        ],
+        [
+          153,
+          "2915000000070201"
+        ],
+        [
+          150,
+          "05434f4e5354"
+        ],
+        [
+          153,
+          "a900000000080301"
+        ],
+        [
+          150,
+          "06434f4e535432"
+        ],
+        [
+          153,
+          "a900000000090301"
+        ],
+        [
+          150,
+          "055f44415441"
+        ],
+        [
+          153,
+          "a9000000000a0301"
+        ],
+        [
+          150,
+          "045f425353"
+        ],
+        [
+          153,
+          "a9000000000b0401"
+        ],
+        [
+          154,
+          "06ff02ff03ff04ff05"
+        ],
+        [
+          154,
+          "05"
+        ],
+        [
+          140,
+          "0d5f6163746f725f6865616c746800"
+        ],
+        [
+          145,
+          "020126626f6172645f6163746f725f776f72645f696d6d6564696174655f3131335f6865616c74685f0000000000"
+        ]
+      ],
+      "records": {
+        "flat_groups": [
+          2
+        ],
+        "fixups": [
+          [
+            1,
+            13,
+            4,
+            9,
+            false,
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            0,
+            "_actor_health"
+          ]
+        ]
+      },
+      "addends": {
+        "13": 0
+      },
+      "fixups": {
+        "13": [
+          "_actor_health",
+          false,
+          0
+        ]
+      }
+    },
+    "DATA": {
+      "_actor_health": 511738
+    },
+    "phases": [
+      {
+        "symbol": "board_actor_word_immediate_218b5_",
+        "public": "board_actor_word_immediate_113_health_",
+        "begin": 9,
+        "end": 19,
+        "address": 137397,
+        "slot": 113,
+        "field": "actor_health",
+        "offset": 511738,
+        "value": 1000
+      }
+    ]
+  },
+  {
+    "context": {
+      "public": "board_actor_word_immediate_113_lotag_",
+      "object": "awi012",
+      "size": 21,
+      "sha256": "9bca5ee581becf230f1ef391d79aea1b292f780ea1d4328e7278d8c55deaf2ad",
+      "publics": [
+        [
+          1,
+          0,
+          "board_actor_word_immediate_113_lotag_"
+        ]
+      ],
+      "segments": [
+        [
+          1,
+          "CODE",
+          21
+        ],
+        [
+          2,
+          "DATA",
+          0
+        ],
+        [
+          3,
+          "DATA",
+          0
+        ],
+        [
+          4,
+          "DATA",
+          0
+        ],
+        [
+          5,
+          "BSS",
+          0
+        ]
+      ],
+      "structure": [
+        [
+          150,
+          "0004434f444504444154410342535304464c4154064447524f5550055f54455854"
+        ],
+        [
+          153,
+          "2915000000070201"
+        ],
+        [
+          150,
+          "05434f4e5354"
+        ],
+        [
+          153,
+          "a900000000080301"
+        ],
+        [
+          150,
+          "06434f4e535432"
+        ],
+        [
+          153,
+          "a900000000090301"
+        ],
+        [
+          150,
+          "055f44415441"
+        ],
+        [
+          153,
+          "a9000000000a0301"
+        ],
+        [
+          150,
+          "045f425353"
+        ],
+        [
+          153,
+          "a9000000000b0401"
+        ],
+        [
+          154,
+          "06ff02ff03ff04ff05"
+        ],
+        [
+          154,
+          "05"
+        ],
+        [
+          140,
+          "125f73617665645f6163746f725f6c6f74616700"
+        ],
+        [
+          145,
+          "020125626f6172645f6163746f725f776f72645f696d6d6564696174655f3131335f6c6f7461675f0000000000"
+        ]
+      ],
+      "records": {
+        "flat_groups": [
+          2
+        ],
+        "fixups": [
+          [
+            1,
+            13,
+            4,
+            9,
+            false,
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            0,
+            "_saved_actor_lotag"
+          ]
+        ]
+      },
+      "addends": {
+        "13": 0
+      },
+      "fixups": {
+        "13": [
+          "_saved_actor_lotag",
+          false,
+          0
+        ]
+      }
+    },
+    "DATA": {
+      "_saved_actor_lotag": 513742
+    },
+    "phases": [
+      {
+        "symbol": "board_actor_word_immediate_218cc_",
+        "public": "board_actor_word_immediate_113_lotag_",
+        "begin": 9,
+        "end": 19,
+        "address": 137420,
+        "slot": 113,
+        "field": "saved_actor_lotag",
+        "offset": 513742,
+        "value": 18021
+      }
+    ]
+  },
+  {
+    "context": {
+      "public": "board_actor_word_immediate_114_health_",
+      "object": "awi013",
+      "size": 21,
+      "sha256": "a9de0ff134cb4efbaeecdb49bc4c129d65b01e8e5f7ff7807dd9c45a2818c57b",
+      "publics": [
+        [
+          1,
+          0,
+          "board_actor_word_immediate_114_health_"
+        ]
+      ],
+      "segments": [
+        [
+          1,
+          "CODE",
+          21
+        ],
+        [
+          2,
+          "DATA",
+          0
+        ],
+        [
+          3,
+          "DATA",
+          0
+        ],
+        [
+          4,
+          "DATA",
+          0
+        ],
+        [
+          5,
+          "BSS",
+          0
+        ]
+      ],
+      "structure": [
+        [
+          150,
+          "0004434f444504444154410342535304464c4154064447524f5550055f54455854"
+        ],
+        [
+          153,
+          "2915000000070201"
+        ],
+        [
+          150,
+          "05434f4e5354"
+        ],
+        [
+          153,
+          "a900000000080301"
+        ],
+        [
+          150,
+          "06434f4e535432"
+        ],
+        [
+          153,
+          "a900000000090301"
+        ],
+        [
+          150,
+          "055f44415441"
+        ],
+        [
+          153,
+          "a9000000000a0301"
+        ],
+        [
+          150,
+          "045f425353"
+        ],
+        [
+          153,
+          "a9000000000b0401"
+        ],
+        [
+          154,
+          "06ff02ff03ff04ff05"
+        ],
+        [
+          154,
+          "05"
+        ],
+        [
+          140,
+          "0d5f6163746f725f6865616c746800"
+        ],
+        [
+          145,
+          "020126626f6172645f6163746f725f776f72645f696d6d6564696174655f3131345f6865616c74685f0000000000"
+        ]
+      ],
+      "records": {
+        "flat_groups": [
+          2
+        ],
+        "fixups": [
+          [
+            1,
+            13,
+            4,
+            9,
+            false,
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            0,
+            "_actor_health"
+          ]
+        ]
+      },
+      "addends": {
+        "13": 0
+      },
+      "fixups": {
+        "13": [
+          "_actor_health",
+          false,
+          0
+        ]
+      }
+    },
+    "DATA": {
+      "_actor_health": 511738
+    },
+    "phases": [
+      {
+        "symbol": "board_actor_word_immediate_219f8_",
+        "public": "board_actor_word_immediate_114_health_",
+        "begin": 9,
+        "end": 19,
+        "address": 137720,
+        "slot": 114,
+        "field": "actor_health",
+        "offset": 511738,
+        "value": 1000
+      }
+    ]
+  },
+  {
+    "context": {
+      "public": "board_actor_word_immediate_114_lotag_",
+      "object": "awi014",
+      "size": 21,
+      "sha256": "c8c15a025f235de289e5808d02f00088b1e9d3d950d7b0ceb8589e97812c1bde",
+      "publics": [
+        [
+          1,
+          0,
+          "board_actor_word_immediate_114_lotag_"
+        ]
+      ],
+      "segments": [
+        [
+          1,
+          "CODE",
+          21
+        ],
+        [
+          2,
+          "DATA",
+          0
+        ],
+        [
+          3,
+          "DATA",
+          0
+        ],
+        [
+          4,
+          "DATA",
+          0
+        ],
+        [
+          5,
+          "BSS",
+          0
+        ]
+      ],
+      "structure": [
+        [
+          150,
+          "0004434f444504444154410342535304464c4154064447524f5550055f54455854"
+        ],
+        [
+          153,
+          "2915000000070201"
+        ],
+        [
+          150,
+          "05434f4e5354"
+        ],
+        [
+          153,
+          "a900000000080301"
+        ],
+        [
+          150,
+          "06434f4e535432"
+        ],
+        [
+          153,
+          "a900000000090301"
+        ],
+        [
+          150,
+          "055f44415441"
+        ],
+        [
+          153,
+          "a9000000000a0301"
+        ],
+        [
+          150,
+          "045f425353"
+        ],
+        [
+          153,
+          "a9000000000b0401"
+        ],
+        [
+          154,
+          "06ff02ff03ff04ff05"
+        ],
+        [
+          154,
+          "05"
+        ],
+        [
+          140,
+          "125f73617665645f6163746f725f6c6f74616700"
+        ],
+        [
+          145,
+          "020125626f6172645f6163746f725f776f72645f696d6d6564696174655f3131345f6c6f7461675f0000000000"
+        ]
+      ],
+      "records": {
+        "flat_groups": [
+          2
+        ],
+        "fixups": [
+          [
+            1,
+            13,
+            4,
+            9,
+            false,
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            0,
+            "_saved_actor_lotag"
+          ]
+        ]
+      },
+      "addends": {
+        "13": 0
+      },
+      "fixups": {
+        "13": [
+          "_saved_actor_lotag",
+          false,
+          0
+        ]
+      }
+    },
+    "DATA": {
+      "_saved_actor_lotag": 513742
+    },
+    "phases": [
+      {
+        "symbol": "board_actor_word_immediate_21a0f_",
+        "public": "board_actor_word_immediate_114_lotag_",
+        "begin": 9,
+        "end": 19,
+        "address": 137743,
+        "slot": 114,
+        "field": "saved_actor_lotag",
+        "offset": 513742,
+        "value": 2149
+      }
+    ]
+  },
+  {
+    "context": {
+      "public": "board_actor_word_immediate_115_health_",
+      "object": "awi015",
+      "size": 21,
+      "sha256": "0fe6e82121a46180e4debbfa0c80ae07ea51fc8f3213d0ee902a87c47208380e",
+      "publics": [
+        [
+          1,
+          0,
+          "board_actor_word_immediate_115_health_"
+        ]
+      ],
+      "segments": [
+        [
+          1,
+          "CODE",
+          21
+        ],
+        [
+          2,
+          "DATA",
+          0
+        ],
+        [
+          3,
+          "DATA",
+          0
+        ],
+        [
+          4,
+          "DATA",
+          0
+        ],
+        [
+          5,
+          "BSS",
+          0
+        ]
+      ],
+      "structure": [
+        [
+          150,
+          "0004434f444504444154410342535304464c4154064447524f5550055f54455854"
+        ],
+        [
+          153,
+          "2915000000070201"
+        ],
+        [
+          150,
+          "05434f4e5354"
+        ],
+        [
+          153,
+          "a900000000080301"
+        ],
+        [
+          150,
+          "06434f4e535432"
+        ],
+        [
+          153,
+          "a900000000090301"
+        ],
+        [
+          150,
+          "055f44415441"
+        ],
+        [
+          153,
+          "a9000000000a0301"
+        ],
+        [
+          150,
+          "045f425353"
+        ],
+        [
+          153,
+          "a9000000000b0401"
+        ],
+        [
+          154,
+          "06ff02ff03ff04ff05"
+        ],
+        [
+          154,
+          "05"
+        ],
+        [
+          140,
+          "0d5f6163746f725f6865616c746800"
+        ],
+        [
+          145,
+          "020126626f6172645f6163746f725f776f72645f696d6d6564696174655f3131355f6865616c74685f0000000000"
+        ]
+      ],
+      "records": {
+        "flat_groups": [
+          2
+        ],
+        "fixups": [
+          [
+            1,
+            13,
+            4,
+            9,
+            false,
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            0,
+            "_actor_health"
+          ]
+        ]
+      },
+      "addends": {
+        "13": 0
+      },
+      "fixups": {
+        "13": [
+          "_actor_health",
+          false,
+          0
+        ]
+      }
+    },
+    "DATA": {
+      "_actor_health": 511738
+    },
+    "phases": [
+      {
+        "symbol": "board_actor_word_immediate_21b3a_",
+        "public": "board_actor_word_immediate_115_health_",
+        "begin": 9,
+        "end": 19,
+        "address": 138042,
+        "slot": 115,
+        "field": "actor_health",
+        "offset": 511738,
+        "value": 1000
+      }
+    ]
+  },
+  {
+    "context": {
+      "public": "board_actor_word_immediate_115_lotag_",
+      "object": "awi016",
+      "size": 21,
+      "sha256": "916fce1d5a153828147377eed1ade0aab8a7d15a71535264d090e2432612f4c5",
+      "publics": [
+        [
+          1,
+          0,
+          "board_actor_word_immediate_115_lotag_"
+        ]
+      ],
+      "segments": [
+        [
+          1,
+          "CODE",
+          21
+        ],
+        [
+          2,
+          "DATA",
+          0
+        ],
+        [
+          3,
+          "DATA",
+          0
+        ],
+        [
+          4,
+          "DATA",
+          0
+        ],
+        [
+          5,
+          "BSS",
+          0
+        ]
+      ],
+      "structure": [
+        [
+          150,
+          "0004434f444504444154410342535304464c4154064447524f5550055f54455854"
+        ],
+        [
+          153,
+          "2915000000070201"
+        ],
+        [
+          150,
+          "05434f4e5354"
+        ],
+        [
+          153,
+          "a900000000080301"
+        ],
+        [
+          150,
+          "06434f4e535432"
+        ],
+        [
+          153,
+          "a900000000090301"
+        ],
+        [
+          150,
+          "055f44415441"
+        ],
+        [
+          153,
+          "a9000000000a0301"
+        ],
+        [
+          150,
+          "045f425353"
+        ],
+        [
+          153,
+          "a9000000000b0401"
+        ],
+        [
+          154,
+          "06ff02ff03ff04ff05"
+        ],
+        [
+          154,
+          "05"
+        ],
+        [
+          140,
+          "125f73617665645f6163746f725f6c6f74616700"
+        ],
+        [
+          145,
+          "020125626f6172645f6163746f725f776f72645f696d6d6564696174655f3131355f6c6f7461675f0000000000"
+        ]
+      ],
+      "records": {
+        "flat_groups": [
+          2
+        ],
+        "fixups": [
+          [
+            1,
+            13,
+            4,
+            9,
+            false,
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            0,
+            "_saved_actor_lotag"
+          ]
+        ]
+      },
+      "addends": {
+        "13": 0
+      },
+      "fixups": {
+        "13": [
+          "_saved_actor_lotag",
+          false,
+          0
+        ]
+      }
+    },
+    "DATA": {
+      "_saved_actor_lotag": 513742
+    },
+    "phases": [
+      {
+        "symbol": "board_actor_word_immediate_21b51_",
+        "public": "board_actor_word_immediate_115_lotag_",
+        "begin": 9,
+        "end": 19,
+        "address": 138065,
+        "slot": 115,
+        "field": "saved_actor_lotag",
+        "offset": 513742,
+        "value": 18021
+      }
+    ]
+  },
+  {
+    "context": {
+      "public": "board_actor_word_immediate_117_health_",
+      "object": "awi017",
+      "size": 21,
+      "sha256": "f2afc8c5d143b46abb8f11ceab173bf78ba328e7144986c3034c9003f4b897e7",
+      "publics": [
+        [
+          1,
+          0,
+          "board_actor_word_immediate_117_health_"
+        ]
+      ],
+      "segments": [
+        [
+          1,
+          "CODE",
+          21
+        ],
+        [
+          2,
+          "DATA",
+          0
+        ],
+        [
+          3,
+          "DATA",
+          0
+        ],
+        [
+          4,
+          "DATA",
+          0
+        ],
+        [
+          5,
+          "BSS",
+          0
+        ]
+      ],
+      "structure": [
+        [
+          150,
+          "0004434f444504444154410342535304464c4154064447524f5550055f54455854"
+        ],
+        [
+          153,
+          "2915000000070201"
+        ],
+        [
+          150,
+          "05434f4e5354"
+        ],
+        [
+          153,
+          "a900000000080301"
+        ],
+        [
+          150,
+          "06434f4e535432"
+        ],
+        [
+          153,
+          "a900000000090301"
+        ],
+        [
+          150,
+          "055f44415441"
+        ],
+        [
+          153,
+          "a9000000000a0301"
+        ],
+        [
+          150,
+          "045f425353"
+        ],
+        [
+          153,
+          "a9000000000b0401"
+        ],
+        [
+          154,
+          "06ff02ff03ff04ff05"
+        ],
+        [
+          154,
+          "05"
+        ],
+        [
+          140,
+          "0d5f6163746f725f6865616c746800"
+        ],
+        [
+          145,
+          "020126626f6172645f6163746f725f776f72645f696d6d6564696174655f3131375f6865616c74685f0000000000"
+        ]
+      ],
+      "records": {
+        "flat_groups": [
+          2
+        ],
+        "fixups": [
+          [
+            1,
+            13,
+            4,
+            9,
+            false,
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            0,
+            "_actor_health"
+          ]
+        ]
+      },
+      "addends": {
+        "13": 0
+      },
+      "fixups": {
+        "13": [
+          "_actor_health",
+          false,
+          0
+        ]
+      }
+    },
+    "DATA": {
+      "_actor_health": 511738
+    },
+    "phases": [
+      {
+        "symbol": "board_actor_word_immediate_21dd3_",
+        "public": "board_actor_word_immediate_117_health_",
+        "begin": 9,
+        "end": 19,
+        "address": 138707,
+        "slot": 117,
+        "field": "actor_health",
+        "offset": 511738,
+        "value": 1000
+      }
+    ]
+  },
+  {
+    "context": {
+      "public": "board_actor_word_immediate_117_lotag_",
+      "object": "awi018",
+      "size": 21,
+      "sha256": "2767424c433e6d437692ef0ed86bbb43956263adc4265f482f4d084a19e7d584",
+      "publics": [
+        [
+          1,
+          0,
+          "board_actor_word_immediate_117_lotag_"
+        ]
+      ],
+      "segments": [
+        [
+          1,
+          "CODE",
+          21
+        ],
+        [
+          2,
+          "DATA",
+          0
+        ],
+        [
+          3,
+          "DATA",
+          0
+        ],
+        [
+          4,
+          "DATA",
+          0
+        ],
+        [
+          5,
+          "BSS",
+          0
+        ]
+      ],
+      "structure": [
+        [
+          150,
+          "0004434f444504444154410342535304464c4154064447524f5550055f54455854"
+        ],
+        [
+          153,
+          "2915000000070201"
+        ],
+        [
+          150,
+          "05434f4e5354"
+        ],
+        [
+          153,
+          "a900000000080301"
+        ],
+        [
+          150,
+          "06434f4e535432"
+        ],
+        [
+          153,
+          "a900000000090301"
+        ],
+        [
+          150,
+          "055f44415441"
+        ],
+        [
+          153,
+          "a9000000000a0301"
+        ],
+        [
+          150,
+          "045f425353"
+        ],
+        [
+          153,
+          "a9000000000b0401"
+        ],
+        [
+          154,
+          "06ff02ff03ff04ff05"
+        ],
+        [
+          154,
+          "05"
+        ],
+        [
+          140,
+          "125f73617665645f6163746f725f6c6f74616700"
+        ],
+        [
+          145,
+          "020125626f6172645f6163746f725f776f72645f696d6d6564696174655f3131375f6c6f7461675f0000000000"
+        ]
+      ],
+      "records": {
+        "flat_groups": [
+          2
+        ],
+        "fixups": [
+          [
+            1,
+            13,
+            4,
+            9,
+            false,
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            0,
+            "_saved_actor_lotag"
+          ]
+        ]
+      },
+      "addends": {
+        "13": 0
+      },
+      "fixups": {
+        "13": [
+          "_saved_actor_lotag",
+          false,
+          0
+        ]
+      }
+    },
+    "DATA": {
+      "_saved_actor_lotag": 513742
+    },
+    "phases": [
+      {
+        "symbol": "board_actor_word_immediate_21dea_",
+        "public": "board_actor_word_immediate_117_lotag_",
+        "begin": 9,
+        "end": 19,
+        "address": 138730,
+        "slot": 117,
+        "field": "saved_actor_lotag",
+        "offset": 513742,
+        "value": 18021
+      }
+    ]
+  },
+  {
+    "context": {
+      "public": "board_actor_word_immediate_118_health_",
+      "object": "awi019",
+      "size": 21,
+      "sha256": "7728a72eeb3a348b225e74eb042fa6d59a4bebc62c66b710957261862bf656b0",
+      "publics": [
+        [
+          1,
+          0,
+          "board_actor_word_immediate_118_health_"
+        ]
+      ],
+      "segments": [
+        [
+          1,
+          "CODE",
+          21
+        ],
+        [
+          2,
+          "DATA",
+          0
+        ],
+        [
+          3,
+          "DATA",
+          0
+        ],
+        [
+          4,
+          "DATA",
+          0
+        ],
+        [
+          5,
+          "BSS",
+          0
+        ]
+      ],
+      "structure": [
+        [
+          150,
+          "0004434f444504444154410342535304464c4154064447524f5550055f54455854"
+        ],
+        [
+          153,
+          "2915000000070201"
+        ],
+        [
+          150,
+          "05434f4e5354"
+        ],
+        [
+          153,
+          "a900000000080301"
+        ],
+        [
+          150,
+          "06434f4e535432"
+        ],
+        [
+          153,
+          "a900000000090301"
+        ],
+        [
+          150,
+          "055f44415441"
+        ],
+        [
+          153,
+          "a9000000000a0301"
+        ],
+        [
+          150,
+          "045f425353"
+        ],
+        [
+          153,
+          "a9000000000b0401"
+        ],
+        [
+          154,
+          "06ff02ff03ff04ff05"
+        ],
+        [
+          154,
+          "05"
+        ],
+        [
+          140,
+          "0d5f6163746f725f6865616c746800"
+        ],
+        [
+          145,
+          "020126626f6172645f6163746f725f776f72645f696d6d6564696174655f3131385f6865616c74685f0000000000"
+        ]
+      ],
+      "records": {
+        "flat_groups": [
+          2
+        ],
+        "fixups": [
+          [
+            1,
+            13,
+            4,
+            9,
+            false,
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            0,
+            "_actor_health"
+          ]
+        ]
+      },
+      "addends": {
+        "13": 0
+      },
+      "fixups": {
+        "13": [
+          "_actor_health",
+          false,
+          0
+        ]
+      }
+    },
+    "DATA": {
+      "_actor_health": 511738
+    },
+    "phases": [
+      {
+        "symbol": "board_actor_word_immediate_21f15_",
+        "public": "board_actor_word_immediate_118_health_",
+        "begin": 9,
+        "end": 19,
+        "address": 139029,
+        "slot": 118,
+        "field": "actor_health",
+        "offset": 511738,
+        "value": 1000
+      }
+    ]
+  },
+  {
+    "context": {
+      "public": "board_actor_word_immediate_184_health_",
+      "object": "awi020",
+      "size": 21,
+      "sha256": "690d4b21724617d33619f77c7afc35f29382b74a221b23805f73681b3d8ba471",
+      "publics": [
+        [
+          1,
+          0,
+          "board_actor_word_immediate_184_health_"
+        ]
+      ],
+      "segments": [
+        [
+          1,
+          "CODE",
+          21
+        ],
+        [
+          2,
+          "DATA",
+          0
+        ],
+        [
+          3,
+          "DATA",
+          0
+        ],
+        [
+          4,
+          "DATA",
+          0
+        ],
+        [
+          5,
+          "BSS",
+          0
+        ]
+      ],
+      "structure": [
+        [
+          150,
+          "0004434f444504444154410342535304464c4154064447524f5550055f54455854"
+        ],
+        [
+          153,
+          "2915000000070201"
+        ],
+        [
+          150,
+          "05434f4e5354"
+        ],
+        [
+          153,
+          "a900000000080301"
+        ],
+        [
+          150,
+          "06434f4e535432"
+        ],
+        [
+          153,
+          "a900000000090301"
+        ],
+        [
+          150,
+          "055f44415441"
+        ],
+        [
+          153,
+          "a9000000000a0301"
+        ],
+        [
+          150,
+          "045f425353"
+        ],
+        [
+          153,
+          "a9000000000b0401"
+        ],
+        [
+          154,
+          "06ff02ff03ff04ff05"
+        ],
+        [
+          154,
+          "05"
+        ],
+        [
+          140,
+          "0d5f6163746f725f6865616c746800"
+        ],
+        [
+          145,
+          "020126626f6172645f6163746f725f776f72645f696d6d6564696174655f3138345f6865616c74685f0000000000"
+        ]
+      ],
+      "records": {
+        "flat_groups": [
+          2
+        ],
+        "fixups": [
+          [
+            1,
+            13,
+            4,
+            9,
+            false,
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            0,
+            "_actor_health"
+          ]
+        ]
+      },
+      "addends": {
+        "13": 0
+      },
+      "fixups": {
+        "13": [
+          "_actor_health",
+          false,
+          0
+        ]
+      }
+    },
+    "DATA": {
+      "_actor_health": 511738
+    },
+    "phases": [
+      {
+        "symbol": "board_actor_word_immediate_25bbe_",
+        "public": "board_actor_word_immediate_184_health_",
+        "begin": 9,
+        "end": 19,
+        "address": 154558,
+        "slot": 184,
+        "field": "actor_health",
+        "offset": 511738,
+        "value": 1000
+      }
+    ]
+  }
+]

@@ -1,0 +1,469 @@
+# Script stem, argument templates, then | dependent object basenames.
+# Full validation runs every entry. Targeted validation uses the dependency list.
+check_loadtile {exe} {build}/loadtile.obj | loadtile
+check_setviewback {exe} {build}/viewback.obj | viewback
+check_setviewtotile {exe} {build} | viewtile tvmodes
+check_start_hook {exe} --output {build}/start-hook.json | startgrp
+check_palette_fade_tables {exe} {build}/fadetab.obj | fadetab
+check_palette_fade_dispatch {exe} {build}/fadeloop.obj | fadeloop
+check_update_palette_fade {exe} {build}/fadeupd.obj | fadeupd
+check_audio_sample_controls {exe} | audctrl
+check_pcm_word_readers --exe {exe} --output {build}/pcm-word-readers.json | pcminput pcmbfld
+check_timer_callbacks {exe} | timercb
+check_slope_height {exe} {build}/slphgt.obj | slphgt
+check_projectile_hit {exe} {build}/prjhit.obj | prjhit
+check_update_projectiles {exe} {build}/projup.obj | projup
+check_apply_sprite_blast {exe} {build}/blast.obj | blast
+check_counted_player_effect {exe} {build}/peffspn.obj | peffspn
+check_actor_movement {exe} {build}/actmove.obj | actmove
+check_restore_board_actor_sprites {exe} {build}/boardact.obj | boardact
+check_update_sprite_view {exe} {build}/sprview.obj {asm}/sprite_view.bin | sprview
+check_initialize_board_entry {exe} {build}/boardent.obj {asm}/initialize_board_entry.bin | boardent
+check_format_engine {exe} | prtf fmtconv fmtspc fmtflags radix streamfm numfmt printput
+check_allocate_stream {exe} | alstream
+check_proximity_sprites {exe} {build}/proxupd.obj | proxupd
+check_cansee {exe} {build}/vizporta.obj | vizporta
+check_wallfront {exe} {build}/walfrnt.obj | walfrnt
+check_sector_portal {exe} {build}/sectport.obj | sectport
+check_bunchfront {exe} {build}/bfront.obj | bfront
+check_view_angle_table {exe} {build}/viewang.obj | viewang
+check_prepwall {exe} {build}/prepwall.obj | prepwall
+check_palette_search {exe} {build}/closestc.obj | closestc
+check_palette_lookup_init {exe} {build}/palinit.obj | palinit
+check_preparemirror {exe} {build}/prepmir.obj | prepmir
+check_complete_mirror {exe} {build}/cmpmir.obj | cmpmir
+check_transmaskwallscan {exe} {build}/transwal.obj | transwal
+check_load_art {exe} {build}/loadart.obj | loadart
+check_pushmove {exe} {build}/pushmove.obj --setup-object {build}/pusetup.obj --frame-object {build}/puframe.obj | pushmove pusetup puframe
+check_spawn_search {exe} | spsearch
+check_spawn_environment {exe} | spenv
+check_environment_copy {exe} {build}/envcopy.obj | envcopy
+check_spawn_process {exe} | spawnve
+check_sprite_sequence_state {exe} {build}/sprseq.obj | sprseq
+check_clearallviews {exe} {build}/clrviews.obj | clrviews
+check_clearview {exe} {build}/clrview.obj | clrview
+check_hline {exe} {build}/hline.obj | hline
+check_ceilscan_tail {exe} {build}/ceiltail.obj | ceiltail
+check_florscan_tail {exe} {build}/flortail.obj | flortail
+check_florscan_entry {exe} {build}/florentr.obj | florentr
+check_grouscan_entry {exe} {build}/grouentr.obj | grouentr
+check_grouscan_geometry {exe} {build}/grougeom.obj | grougeom
+check_ceilscan_entry {exe} {build}/ceilentr.obj | ceilentr
+check_owallmost {exe} {build}/owallmst.obj | owallmst
+check_keepaway {exe} {build}/keepaway.obj | keepaway
+check_wallmost_clip {exe} {build}/wallclip.obj | wallclip
+check_wallmost_setup {exe} {build}/wallset.obj | wallset
+check_wallmost_entry {exe} {build}/wallmost.obj | wallmost
+check_dos_search_status {exe} {build}/dossstat.obj | dossstat
+check_dos_dta_copy {exe} {build}/dosdta.obj | dosdta
+check_write_stream_descriptor {exe} {build}/dwrite.obj | dwrite
+check_initksqrt {exe} {asm} {build}/c.json {build}/transcol.obj | sqrtinit transcol
+check_copytilepiece_candidate {exe} {build}/tilecopy.obj | tilecopy
+check_crt_arguments {exe} | crtparse
+check_heap_release {exe} {build}/heapfree.obj | heapfree heapul
+check_heap_resize {exe} {build}/heaprsz.obj | heaprsz heapfree heapul
+check_heap_allocate {exe} {build}/heapall.obj | heapall heapfree heapul
+check_heap_growth {exe} {build}/heapgrow.obj | heapgrow heapall heapul
+check_set_binary {exe} {build}/dosbin.obj | dosbin
+check_dos_access {exe} {build}/dosacc.obj | dosacc
+check_timer_irq_mask {exe} {build}/timerirq.obj | timerirq
+check_program_pit {exe} {build}/timerirq.obj | timerirq
+check_audio_command_wrappers {exe} {build}/audiocmd.obj | audiocmd
+check_read_driver_parameters {exe} {build}/audiocmd.obj | audiocmd
+check_windows_driver_interrupt {exe} {build}/windi.obj | windi
+check_get_driver_tables {exe} {build}/gdt.obj | gdt
+check_query_driver_info {exe} {build}/qwin.obj | qwin
+check_set_driver_callback {exe} {build}/sdc.obj | sdc
+check_release_dos_selector {exe} {build}/rds.obj | rds
+check_configure_fpu {exe} {build}/fpu.obj | fpu
+check_mono_pixel_address {exe} {build}/vgapix.obj | vgapix
+check_float_integer_conversions {exe} | fltint u32float i32float flttrunc fltwiden
+check_spawn_fpu_callbacks {exe} | spnfpu
+check_mouse_binding {exe} | mouseact
+check_mouse_button_menu {exe} {build}/mousebtn.obj | mousebtn
+check_string_search {exe} | strfind rtstrchr
+check_board_5_script {exe} {build}/board5.obj | board5
+check_board_7_script {exe} {build}/board7.obj | board7
+check_level_script_dispatch {exe} {build}/brdsp.obj | brdsp
+check_sprite_route_dispatch {exe} {build}/routedsp.obj | routedsp
+check_route_sectors {exe} {build}/routesec.obj | routesec
+check_sector_panning {exe} {build}/sectpan.obj | sectpan
+check_update_level_effects {exe} {build}/crushupd.obj | crushupd
+check_crusher_sound {exe} {build}/crushsnd.obj | crushsnd
+check_edit_save_slot_name {exe} {build}/savename.obj --refresh-object {build}/svrfrsh.obj | savename svrfrsh
+check_run_save_game_menu {exe} {build}/savmenu.obj | savmenu
+check_run_load_game_menu {exe} {build}/loadmenu.obj | loadmenu
+check_run_key_binding_menu {exe} {build}/keybind.obj | keybind
+check_run_menu_loop {exe} {build}/menuloop.obj {asm}/run_menu_loop.bin | menuloop
+check_save_build_map {exe} {build}/savemap.obj | savemap
+check_load_build_map {exe} {build}/loadmap.obj | loadmap
+check_teleport_terminals {exe} {build}/telterm.obj | telterm
+check_resolve_teleport_destination {exe} {build}/telepdst.obj | telepdst
+check_find_spawn_position {exe} {build}/spawnpos.obj | spawnpos
+check_run_recorded_session {exe} {build}/playrec.obj | playrec
+check_rotatesprite {exe} {build}/rotspr.obj | rotspr
+check_draw_screen_text {exe} {build}/scrntxt.obj | scrntxt
+check_menu_text {exe} {build}/menutext.obj | menutext
+check_draw_ega_text {exe} {build}/egatext.obj | egatext
+check_rotate_network_lead_player {exe} {build}/netlead.obj | netlead
+check_synchronize_network_players {exe} {build}/netrsync.obj | netrsync
+check_finalize_board_state {exe} {build}/boardfin.obj | boardfin
+check_clip_edge {exe} {build}/gfxclip.obj | gfxclip
+check_plain_palookup {exe} {build}/palookmk.obj | palookmk
+check_actor_common {exe} {build}/actcomm.obj | actcomm
+check_actor_dispatch {exe} {build}/actdisp.obj | actdisp
+check_menu_selection {exe} {build}/menusel.obj | menusel
+check_gameplay_frame {exe} {build}/procfram.obj | procfram
+check_gameplay_checksum {exe} {build}/gamesum.obj | gamesum
+
+check_status_panel --exe {exe} --build {build} | statpan statpent
+check_gameplay_update --exe {exe} --build {build} | gamup gamrow
+# Assembly-only caller baseline, checked with the related sample queue/control unit.
+check_play_sound --exe {exe} --build {build} --output {build}/play-sound-behavior.json | audctrl sndopts snddesc sndpos sndqueue sndarch sndcache sndscan sndframe sndlimit
+check_netsend --exe {exe} --object {build}/netsend.obj --output {build}/netsend-behavior.json | netsend
+check_sendpacket --exe {exe} --object {build}/sendpack.obj --output {build}/sendpacket-behavior.json | sendpack
+check_receivepacket --exe {exe} --production-object {build}/netinitc.obj --fragment-object {build}/recvlen.obj --output {build}/receivepacket-behavior.json | netinitc recvlen
+check_netctrl --exe {exe} --object {build}/netinitc.obj --output {build}/netctrl-behavior.json | netinitc
+check_serial_init --exe {exe} --build {build} --output {build}/serial-init-behavior.json | serialin
+check_game_receive_packets --exe {exe} --build {build} --output {build}/game-receive-behavior.json | recvpkt recvcrc recvpar recvhigh recvhead recvsend recvfrag
+check_main_menu --exe {exe} --build {build} --output {build}/main-menu-behavior.json | mainmenu menuprep
+check_sector_puzzle --exe {exe} --build {build} --output {build}/sector-puzzle-behavior.json | sectpuz puzact
+check_encounter_exit --exe {exe} --build {build} --output {build}/encounter-exit-behavior.json | encexit
+check_encounter_latch --exe {exe} --build {build} --output {build}/encounter-latch-behavior.json | enclatch
+check_encounter_frame --exe {exe} --build {build} --output {build}/encounter-frame-behavior.json | encexit encspawn
+check_encounter_spawn --exe {exe} --build {build} --output {build}/encounter-spawn.json | encspawn encclock encshift encbyte encoper encwidth
+check_capture_header --exe {exe} --output {build}/capture-header-behavior.json | pcxhdr capopen capclose pcxstep capflush
+check_setgamemode_init --exe {exe} --object {build}/setdisp.obj --output {build}/setgamemode-init-behavior.json | setinit setdisp plook
+
+check_setgamemode_stereo --exe {exe} --object {build}/ststate.obj --output {build}/setgamemode-stereo-behavior.json | ststate setdisp
+
+check_setgamemode_dispatch --exe {exe} --object {build}/vmoddsp.obj --output {build}/setgamemode-dispatch-behavior.json | vmoddsp
+
+check_ripple_texture --exe {exe} --build {build} --output {build}/ripple-texture-behavior.json | ripsum ripctl ripbord rippart ripout riploop ripbook ripidx riptest ripflow
+
+check_ripple_radial_sample --exe {exe} --build {build} --output {build}/ripple-radial-sample.json | riprad ripinit ripbook
+
+check_ripple_radial_setup --exe {exe} --build {build} --output {build}/ripple-radial-setup.json | riprad ripinit ripbook
+
+check_ripple_packing --exe {exe} --build {build} --output {build}/ripple-packing.json | rippack
+
+check_ripple_vertical --exe {exe} --build {build} --output {build}/ripple-vertical.json | ripbord ripbook
+
+check_ripple_output --exe {exe} --build {build} --output {build}/ripple-output.json | ripout riploop ripidx riptest
+
+check_ripple_stack --exe {exe} --build {build} --output {build}/ripple-stack.json | ripidx riptest riploop
+
+check_ripple_control --exe {exe} --build {build} --output {build}/ripple-control.json | ripflow ripsum ripctl ripbord rippart riprad rippack ripout riploop ripbook ripidx riptest
+
+check_save_field_io --exe {exe} --build {build} --output {build}/save-field-io.json | svread svwrite svbytes
+
+check_save_dynamic_io --exe {exe} --build {build} --output {build}/save-dynamic-io.json | svsect svwall svstep
+
+check_save_restore_steps --exe {exe} --build {build} --output {build}/save-restore-steps.json | svstep
+
+check_save_status_completion --exe {exe} --build {build} --output {build}/save-status-completion.json | svstat
+
+check_save_status_message --exe {exe} --build {build} --output {build}/save-status-message.json | svmsg svfinish crushio stdwrap rtstrlen
+
+check_save_slot_open --exe {exe} --build {build} --output {build}/save-slot-open.json | svoread svowrite
+
+check_save_players_finish --exe {exe} --build {build} --output {build}/save-players-finish.json | svoread svfinish crushio
+check_encounter_actor --exe {exe} --build {build} --output {build}/encounter-actor.json | enclatch actreset
+check_weapon_animation --exe {exe} --build {build} --output {build}/weapon-animation.json | wanim wanstate wanxfer
+check_board_actor_groups --exe {exe} --build {build} --output {build}/board-actor-groups.json | actorcfg actsetup actdest actvalue actdisab actclob actoff acteax actbytes acttail actpair actconst actwseq awi000 awi001 awi002 awi003 awi004 awi005 awi006 awi007 awi008 awi009 awi010 awi011 awi012 awi013 awi014 awi015 awi016 awi017 awi018 awi019 awi020 ati000 ati001 ati002 ati003 ati004 ati005 ati006 ati007 ati008 ati009 ati010 ati011 ati012 ati013 ati014 ati015 ati016 ati017 ati018 ati019 ati020 ati021 ati022 ati023 ati024 ati025 ati026
+check_board_actor_indexed --exe {exe} --build {build} --output {build}/board-actor-indexed.json | actorcfg actsetup actdest actvalue actdisab actclob actoff acteax actbytes acttail actpair actconst actwseq awi000 awi001 awi002 awi003 awi004 awi005 awi006 awi007 awi008 awi009 awi010 awi011 awi012 awi013 awi014 awi015 awi016 awi017 awi018 awi019 awi020 ati000 ati001 ati002 ati003 ati004 ati005 ati006 ati007 ati008 ati009 ati010 ati011 ati012 ati013 ati014 ati015 ati016 ati017 ati018 ati019 ati020 ati021 ati022 ati023 ati024 ati025 ati026
+check_board_actor_destinations --exe {exe} --build {build} --output {build}/board-actor-destinations.json | actorcfg actsetup actdest actvalue actdisab actclob actoff acteax actbytes acttail actpair actconst actwseq awi000 awi001 awi002 awi003 awi004 awi005 awi006 awi007 awi008 awi009 awi010 awi011 awi012 awi013 awi014 awi015 awi016 awi017 awi018 awi019 awi020 ati000 ati001 ati002 ati003 ati004 ati005 ati006 ati007 ati008 ati009 ati010 ati011 ati012 ati013 ati014 ati015 ati016 ati017 ati018 ati019 ati020 ati021 ati022 ati023 ati024 ati025 ati026
+check_board_actor_values --exe {exe} --build {build} --output {build}/board-actor-values.json | actorcfg actsetup actdest actvalue actdisab actclob actoff acteax actbytes acttail actpair actconst actwseq awi000 awi001 awi002 awi003 awi004 awi005 awi006 awi007 awi008 awi009 awi010 awi011 awi012 awi013 awi014 awi015 awi016 awi017 awi018 awi019 awi020 ati000 ati001 ati002 ati003 ati004 ati005 ati006 ati007 ati008 ati009 ati010 ati011 ati012 ati013 ati014 ati015 ati016 ati017 ati018 ati019 ati020 ati021 ati022 ati023 ati024 ati025 ati026
+check_board_actor_disable --exe {exe} --build {build} --output {build}/board-actor-disable.json | actorcfg actsetup actdest actvalue actdisab actclob actoff acteax actbytes acttail actpair actconst actwseq awi000 awi001 awi002 awi003 awi004 awi005 awi006 awi007 awi008 awi009 awi010 awi011 awi012 awi013 awi014 awi015 awi016 awi017 awi018 awi019 awi020 ati000 ati001 ati002 ati003 ati004 ati005 ati006 ati007 ati008 ati009 ati010 ati011 ati012 ati013 ati014 ati015 ati016 ati017 ati018 ati019 ati020 ati021 ati022 ati023 ati024 ati025 ati026
+check_board_actor_clobbers --exe {exe} --build {build} --output {build}/board-actor-clobbers.json | actorcfg actsetup actdest actvalue actdisab actclob actoff acteax actbytes acttail actpair actconst actwseq awi000 awi001 awi002 awi003 awi004 awi005 awi006 awi007 awi008 awi009 awi010 awi011 awi012 awi013 awi014 awi015 awi016 awi017 awi018 awi019 awi020 ati000 ati001 ati002 ati003 ati004 ati005 ati006 ati007 ati008 ati009 ati010 ati011 ati012 ati013 ati014 ati015 ati016 ati017 ati018 ati019 ati020 ati021 ati022 ati023 ati024 ati025 ati026
+check_board_actor_fragments --exe {exe} --build {build} --output {build}/board-actor-fragments.json | actorcfg actsetup actdest actvalue actdisab actclob actoff acteax actbytes acttail actpair actconst actwseq awi000 awi001 awi002 awi003 awi004 awi005 awi006 awi007 awi008 awi009 awi010 awi011 awi012 awi013 awi014 awi015 awi016 awi017 awi018 awi019 awi020 ati000 ati001 ati002 ati003 ati004 ati005 ati006 ati007 ati008 ati009 ati010 ati011 ati012 ati013 ati014 ati015 ati016 ati017 ati018 ati019 ati020 ati021 ati022 ati023 ati024 ati025 ati026
+check_board_actor_offsets --exe {exe} --build {build} --output {build}/board-actor-offsets.json | actorcfg actsetup actdest actvalue actdisab actclob actoff acteax actbytes acttail actpair actconst actwseq awi000 awi001 awi002 awi003 awi004 awi005 awi006 awi007 awi008 awi009 awi010 awi011 awi012 awi013 awi014 awi015 awi016 awi017 awi018 awi019 awi020 ati000 ati001 ati002 ati003 ati004 ati005 ati006 ati007 ati008 ati009 ati010 ati011 ati012 ati013 ati014 ati015 ati016 ati017 ati018 ati019 ati020 ati021 ati022 ati023 ati024 ati025 ati026
+check_input_selection --exe {exe} --build {build} --asm {asm} --output {build}/input-selection.json | inpsel inpcurs inpacts inpfifo inpclamp
+check_board_actor_eax --exe {exe} --build {build} --output {build}/board-actor-eax.json | actorcfg actsetup actdest actvalue actdisab actclob actoff acteax actbytes acttail actpair actconst actwseq awi000 awi001 awi002 awi003 awi004 awi005 awi006 awi007 awi008 awi009 awi010 awi011 awi012 awi013 awi014 awi015 awi016 awi017 awi018 awi019 awi020 ati000 ati001 ati002 ati003 ati004 ati005 ati006 ati007 ati008 ati009 ati010 ati011 ati012 ati013 ati014 ati015 ati016 ati017 ati018 ati019 ati020 ati021 ati022 ati023 ati024 ati025 ati026
+check_input_motion --exe {exe} --build {build} --asm {asm} --output {build}/input-motion.json | inpsel inpcurs inpacts inpfifo inpclamp
+check_input_mouse --exe {exe} --build {build} --asm {asm} --output {build}/input-mouse.json | inpsel inpcurs inpacts inpfifo inpclamp
+check_input_cursor --exe {exe} --build {build} --asm {asm} --output {build}/input-cursor.json | inpsel inpcurs inpacts inpfifo inpclamp
+check_input_actions --exe {exe} --build {build} --asm {asm} --output {build}/input-actions.json | inpsel inpcurs inpacts inpfifo inpclamp
+check_input_fifo --exe {exe} --build {build} --asm {asm} --output {build}/input-fifo.json | inpsel inpcurs inpacts inpfifo inpclamp
+check_input_clamps --exe {exe} --build {build} --asm {asm} --output {build}/input-clamps.json | inpsel inpcurs inpacts inpfifo inpclamp
+check_masked_wall_material --exe {exe} --output {build}/masked-wall-material-behavior.json | mwmat mwdepth mwpick mwupper mwlower mwover mwends mwclip mwportal mwdraw mwvert mwserve mwboot mwtail
+check_drawsprite_entry --exe {exe} --output {build}/drawsprite-entry-behavior.json | spentry spfull spfinal spvfinal
+check_drawsprite_clipping --exe {exe} --output {build}/drawsprite-clipping-behavior.json | spclip spwindow sptex
+check_drawsprite_occlusion --exe {exe} --output {build}/drawsprite-occlusion-behavior.json | spoccl spapply spdsp sppick mwtail
+check_drawsprite_raster_state --exe {exe} --output {build}/drawsprite-raster-state-behavior.json | sprstate spyscale
+check_drawsprite_face_columns --exe {exe} --output {build}/drawsprite-face-columns-behavior.json | spface
+check_drawsprite_wall_basis --exe {exe} --output {build}/drawsprite-wall-basis-behavior.json | spwbasis
+check_drawsprite_wall_winding --exe {exe} --output {build}/drawsprite-wall-winding-behavior.json | spwwind
+check_drawsprite_wall_left --exe {exe} --output {build}/drawsprite-wall-left-behavior.json | spwleft
+check_drawsprite_wall_right --exe {exe} --output {build}/drawsprite-wall-right-behavior.json | spwright
+check_drawsprite_wall_interpolate --exe {exe} --output {build}/drawsprite-wall-interpolate-behavior.json | spwint
+check_drawsprite_wall_column_loop --exe {exe} --output {build}/drawsprite-wall-column-loop-behavior.json | spwcols spwint
+check_drawsprite_wall_vertical --exe {exe} --output {build}/drawsprite-wall-vertical-behavior.json | spwvert sprstate spyscale
+check_drawsprite_wall_bands --exe {exe} --output {build}/drawsprite-wall-bands-behavior.json | spwband sptex spwint
+check_drawsprite_wall_occlude --exe {exe} --output {build}/drawsprite-wall-occlude-behavior.json | spwoccl
+check_drawsprite_wall_cross --exe {exe} --output {build}/drawsprite-wall-cross-behavior.json | spwoccl spwcross
+check_drawsprite_wall_rows --exe {exe} --output {build}/drawsprite-wall-rows-behavior.json | spwrows spapply spdsp spwoccl
+check_drawsprite_wall_pick --exe {exe} --output {build}/drawsprite-wall-pick-behavior.json | spwpick
+check_drawsprite_floor_basis --exe {exe} --output {build}/drawsprite-floor-basis-behavior.json | spfbasis spwbasis
+check_drawsprite_floor_angle --exe {exe} --output {build}/drawsprite-floor-angle-behavior.json | spfangle
+check_drawsprite_floor_quad --exe {exe} --output {build}/drawsprite-floor-quad-behavior.json | spfquad
+check_drawsprite_floor_axis --exe {exe} --output {build}/drawsprite-floor-axis-behavior.json | spfaxis
+check_drawsprite_floor_clip --exe {exe} --output {build}/drawsprite-floor-clip-behavior.json | spfclip spfrght spfhclip
+check_drawsprite_floor_project --exe {exe} --output {build}/drawsprite-floor-project-behavior.json | spfproj spfclip
+check_drawsprite_floor_edge --exe {exe} --output {build}/drawsprite-floor-edge-behavior.json | spfedge spflower spfclip spfhclip
+check_drawsprite_floor_window --exe {exe} --output {build}/drawsprite-floor-window-behavior.json | spfwind spfrght
+check_drawsprite_floor_occ --exe {exe} --output {build}/drawsprite-floor-occlusion-behavior.json | spfoccl spapply spdsp spwoccl spwpick spwrows
+check_drawsprite_floor_material --exe {exe} --output {build}/drawsprite-floor-material-behavior.json | spfmat spwpick
+check_maskwallscan_entry --exe {exe} --output {build}/maskwallscan-entry-behavior.json | mwentry spdsp spfmat
+check_maskwallscan_setup --exe {exe} --output {build}/maskwallscan-setup-behavior.json | mwsetup
+check_maskwallscan_trim --exe {exe} --output {build}/maskwallscan-trim-behavior.json | mwsetup mwtrim
+check_maskwallscan_column_clip --exe {exe} --output {build}/maskwallscan-column-clip-behavior.json | mwcolclp
+check_maskwallscan_column_material --exe {exe} --output {build}/maskwallscan-column-material-behavior.json | mwcolmat
+check_maskwallscan_column_raster --exe {exe} --output {build}/maskwallscan-column-raster-behavior.json | mwcolras
+check_maskwallscan_group_clip --exe {exe} --output {build}/maskwallscan-group-clip-behavior.json | mwcolmat mwgpclip mwgptx
+check_maskwallscan_group_shade --exe {exe} --output {build}/maskwallscan-group-shade-behavior.json | mwcolmat mwgpshd
+check_maskwallscan_group_bounds --exe {exe} --output {build}/maskwallscan-group-bounds-behavior.json | mwgpbd
+check_maskwallscan_group_shared --exe {exe} --output {build}/maskwallscan-group-shared-behavior.json | mwgpband
+check_maskwallscan_group_trailing --exe {exe} --output {build}/maskwallscan-group-trailing-behavior.json | mwgptrl
+check_maskwallscan_remainder --exe {exe} --output {build}/maskwallscan-remainder-behavior.json | mwcolclp mwcolmat mwcolras mwgpshd mwgptx mwrem mwsetup
+check_wallscan_entry --exe {exe} --output {build}/wallscan-entry-behavior.json | mwentry spdsp spfmat
+check_wallscan_setup --exe {exe} --output {build}/wallscan-setup-behavior.json | mwgpbd mwgpshd mwrem mwsetup owsetup
+check_wallscan_clip_raster --exe {exe} --output {build}/wallscan-clip-raster-behavior.json | mwcolclp mwcolmat mwcolras mwgpband mwgpbd mwgpclip mwgpshd mwgptx mwrem owclip owraster spdsp
+check_wallscan_group --exe {exe} --output {build}/wallscan-group-behavior.json | mwcolclp mwcolmat mwgpband mwgpbd mwgpclip mwgptx mwrem owclip owgroup
+check_wallscan_return --exe {exe} --output {build}/wallscan-return-behavior.json | mwcolras mwgpshd mwrem mwsetup owrem
+check_drawalls_entry --exe {exe} --output {build}/drawalls_entry-behavior.json | bunchent
+check_drawalls_plane_select --exe {exe} --output {build}/drawalls_plane_select-behavior.json | bunchsel
+check_drawalls_parallax --exe {exe} --output {build}/drawalls_parallax-behavior.json | bunchpar
+check_drawalls_parallax_texture --exe {exe} --output {build}/drawalls_parallax_texture-behavior.json | bunchtx
+check_drawalls_parallax_coordinate --exe {exe} --output {build}/drawalls_parallax_coordinate-behavior.json | bunchxyz
+check_drawalls_parallax_flush --exe {exe} --output {build}/drawalls_parallax_flush-behavior.json | bunchend
+check_drawalls_parallax_columns --exe {exe} --output {build}/drawalls_parallax_columns-behavior.json | bunchang
+check_drawalls_parallax_depth --exe {exe} --output {build}/drawalls_parallax_depth-behavior.json | bunchdep bunchang
+check_drawalls_parallax_gap --exe {exe} --output {build}/drawalls_parallax_gap-behavior.json | bunchgap bunchend bunchxyz
+check_drawalls_wall_prefix --exe {exe} --output {build}/drawalls_wall_prefix-behavior.json | bunchwal bunchend
+check_drawalls_wall_solid --exe {exe} --output {build}/drawalls_wall_solid-behavior.json | bunchsol bunchtx bunchend bunchwal
+check_drawalls_wall_portal --exe {exe} --output {build}/drawalls_wall_portal-behavior.json | bunchprt bunchend bunchwal
+check_drawalls_portal_profile --exe {exe} --output {build}/drawalls_portal_profile-behavior.json | bunchpro bunchwal
+check_drawalls_wall_upper --exe {exe} --output {build}/drawalls_wall_upper-behavior.json | bunchupr bunchend bunchpro bunchprt bunchsol bunchtx bunchwal
+check_drawalls_wall_lower_portal --exe {exe} --output {build}/drawalls_wall_lower_portal-behavior.json | bunchlpr bunchend bunchpro bunchprt bunchwal
+check_drawalls_wall_lower --exe {exe} --output {build}/drawalls_wall_lower-behavior.json | bunchlow bunchend bunchlpr bunchpar bunchprt bunchsol bunchtx bunchupr bunchwal
+check_drawalls_wall_one_way --exe {exe} --output {build}/drawalls_wall_one_way-behavior.json | bunchone bunchend bunchlow bunchsol bunchtx bunchwal
+check_drawalls_wall_tail --exe {exe} --output {build}/drawalls_wall_tail-behavior.json | bunchtal bunchdep bunchend bunchone bunchprt bunchsol bunchwal
+check_getzrange_entry --exe {exe} --output {build}/getzrange_entry-behavior.json | zrangent
+check_getzrange_wall_gate --exe {exe} --output {build}/getzrange_wall_gate-behavior.json | zrangewl
+check_getzrange_neighbor --exe {exe} --output {build}/getzrange_neighbor-behavior.json | zrangeng
+check_getzrange_face_sprite --exe {exe} --output {build}/getzrange_face_sprite-behavior.json | zrangefs zrangewl
+check_getzrange_wall_sprite --exe {exe} --output {build}/getzrange_wall_sprite-behavior.json | zrangews zrangefs
+check_getzrange_floor_sprite --exe {exe} --output {build}/getzrange_floor_sprite-behavior.json | zrangefl
+check_getzrange_floor_quad --exe {exe} --output {build}/getzrange_floor_quad-behavior.json | zrangeqd
+check_getzrange_sprite_finish --exe {exe} --output {build}/getzrange_sprite_finish-behavior.json | zrangefn
+check_clipmove_entry --exe {exe} --output {build}/clipmove_entry-behavior.json | clipent
+check_clipmove_projection --exe {exe} --output {build}/clipmove_projection-behavior.json | clipproj
+check_clipmove_finish --exe {exe} --output {build}/clipmove_finish-behavior.json | clipstr clipsect
+check_getcliplines_entry --exe {exe} --output {build}/getcliplines_entry-behavior.json | gclentry
+check_getcliplines_facing --exe {exe} --output {build}/getcliplines_facing-behavior.json | gclface
+check_getcliplines_portal --exe {exe} --output {build}/getcliplines_portal-behavior.json | gclport
+check_getcliplines_wall_lines --exe {exe} --output {build}/getcliplines_wall_lines-behavior.json | gclwline
+check_getcliplines_sprite_gates --exe {exe} --output {build}/getcliplines_sprite_gates-behavior.json | gclsprit gclwline zrangefs
+check_getcliplines_wall_sprite --exe {exe} --output {build}/getcliplines_wall_sprite-behavior.json | gclwsprt gclsprit zrangefs
+check_getcliplines_wall_sprite_lines --exe {exe} --output {build}/getcliplines_wall_sprite_lines-behavior.json | gclwslin gclwline
+check_getcliplines_floor_sprite_entry --exe {exe} --output {build}/getcliplines_floor_sprite_entry-behavior.json | gclflent
+check_getcliplines_floor_quad --exe {exe} --output {build}/getcliplines_floor_quad-behavior.json | gclquad
+check_getcliplines_floor_perimeter --exe {exe} --output {build}/getcliplines_floor_perimeter-behavior.json | gclqedge gclquad gclwline
+check_neartag_entry --exe {exe} --output {build}/neartag_entry-behavior.json | ntagentr
+check_neartag_wall_tags --exe {exe} --output {build}/neartag_wall_tags-behavior.json | ntagwall
+check_neartag_wall_hit --exe {exe} --output {build}/neartag_wall_hit-behavior.json | ntagwhit
+check_neartag_sprite_gates --exe {exe} --output {build}/neartag_sprite_gates-behavior.json | ntagsprt ntagwall
+check_neartag_sprite_hit --exe {exe} --output {build}/neartag_sprite_hit-behavior.json | ntagshit ntagwhit
+check_hitscan_entry --exe {exe} --output {build}/hitscan-entry-behavior.json | hitsent
+check_hitscan_floor --exe {exe} --output {build}/hitscan-floor-behavior.json | hitplane hitsent
+check_hitscan_flat --exe {exe} --output {build}/hitscan-flat-behavior.json | hitflat hitsent hitplane hitcalls
+check_hitscan_wall --exe {exe} --output {build}/hitscan-wall-behavior.json | hitwall hitsent hitflat hitcalls
+check_hitscan_face_sprite --exe {exe} --output {build}/hitscan-face-sprite-behavior.json | hitsface hitwall hitsent ntagsprt
+check_hitscan_wall_sprite --exe {exe} --output {build}/hitscan-wall-sprite-behavior.json | hitswall hitsface hitsent ntagsprt hitcalls
+check_hitscan_floor_sprite --exe {exe} --output {build}/hitscan-floor-sprite-behavior.json | hitsflor hitswall hitsent
+check_rotated_sprite_entry --exe {exe} --output {build}/rotated-sprite-entry-behavior.json | rotentry
+check_rotated_sprite_basis --exe {exe} --output {build}/rotated-sprite-basis-behavior.json | rotbasis rotfin
+check_rotated_sprite_scan --exe {exe} --output {build}/rotated-sprite-scan-behavior.json | rotscan rotbasis
+check_rotated_sprite_dispatch --exe {exe} --output {build}/rotated-sprite-dispatch-behavior.json | rotdisp
+check_rotated_sprite_generic_edges --exe {exe} --output {build}/rotated-sprite-generic-edges-behavior.json | rotgedge rotfin
+check_rotated_sprite_generic_tail --exe {exe} --output {build}/rotated-sprite-generic-tail-behavior.json | rotgtail rotgedge rotfin
+check_rotated_sprite_vertical --exe {exe} --output {build}/rotated-sprite-vertical-behavior.json | rotvert rotdisp
+check_rotated_sprite_four_column --exe {exe} --output {build}/rotated-sprite-four-column-behavior.json | rotfour
+check_rotated_sprite_group_sweep --exe {exe} --output {build}/rotated-sprite-group-sweep-behavior.json | rotsweep
+check_rotated_sprite_finish --exe {exe} --output {build}/rotated-sprite-finish-behavior.json | rotfin
+check_automap_entry --exe {exe} --output {build}/automap-entry-behavior.json | mapentry
+check_automap_wall --exe {exe} --output {build}/automap-wall-behavior.json | mapwall mapproj
+check_automap_sector --exe {exe} --output {build}/automap-sector-behavior.json | mapsect spfmat
+check_automap_floor_transform --exe {exe} --output {build}/automap-floor-transform-behavior.json | maptrans sprstate
+check_automap_raster --exe {exe} --output {build}/automap-raster-behavior.json | maprast grougeom owclip
+check_automap_sprites --exe {exe} --output {build}/automap-sprites-behavior.json | mapspr
+check_automap_corners --exe {exe} --output {build}/automap-corners-behavior.json | mapcorn
+check_automap_sprite_material --exe {exe} --output {build}/automap-sprite-material-behavior.json | mapspmat mapsect
+check_automap_sprite_raster --exe {exe} --output {build}/automap-sprite-raster-behavior.json | mapsrast
+check_automap_wall_alignment --exe {exe} --output {build}/automap-wall-alignment-behavior.json | mapalign mapsrast
+check_automap_sprite_projection --exe {exe} --output {build}/automap-sprite-projection-behavior.json | mapproj
+check_clippoly_first_pass --exe {exe} --output {build}/clippoly-first-pass-behavior.json | clippass
+check_clippoly_top_pass --exe {exe} --output {build}/clippoly-top-pass-behavior.json | cliptop clippass
+check_clippoly_opposite_pass --exe {exe} --output {build}/clippoly-opposite-pass-behavior.json | clipopp clippass cliptop
+check_clippoly_stitching --exe {exe} --output {build}/clippoly-stitching-behavior.json | clipjnl clipjnt clipjnr clipjnb
+check_fillpolygon_edges --exe {exe} --output {build}/fillpolygon-edges-behavior.json | polyedge
+check_fillpolygon_spans --exe {exe} --output {build}/fillpolygon-spans-behavior.json | polyspan
+check_fillpolygon_opaque --exe {exe} --output {build}/fillpolygon-opaque-behavior.json | polyopaq polyspan
+check_fillpolygon_masked --exe {exe} --output {build}/fillpolygon-masked-behavior.json | polymask polyopaq polyspan
+check_fillpolygon_planar_masked --exe {exe} --output {build}/fillpolygon-planar-masked-behavior.json | polyplan polymask polyopaq polyspan
+check_draw_2d_map_visibility --exe {exe} --output {build}/draw-2d-map-visibility-behavior.json | mapvis
+check_draw_2d_map_wall_lines --exe {exe} --output {build}/draw-2d-map-wall-lines-behavior.json | maplines mapvis
+check_draw_2d_map_wall_markers --exe {exe} --output {build}/draw-2d-map-wall-markers-behavior.json | mapmark maplines mapvis
+check_draw_2d_map_sprite_markers --exe {exe} --output {build}/draw-2d-map-sprite-markers-behavior.json | mapsmark mapmark mapvis
+check_draw_2d_map_crosshair --exe {exe} --output {build}/draw-2d-map-crosshair-behavior.json | maparrow mapsmark maplines mapvis
+check_drawrooms_view --exe {exe} --output {build}/drawrooms-view-behavior.json | roomview
+check_drawrooms_scan --exe {exe} --output {build}/drawrooms-scan-behavior.json | roomscan roomview
+check_scansector_entry --exe {exe} --output {build}/scansector-entry-behavior.json | scnentry
+check_scansector_portals --exe {exe} --output {build}/scansector-portals-behavior.json | scnporta scnentry
+check_scansector_bunches --exe {exe} --output {build}/scansector-bunches-behavior.json | scnbunch scnporta
+check_scansector_clipping --exe {exe} --output {build}/scansector-clipping-behavior.json | scnclip scnbunch
+check_grouscan_column --exe {exe} --output {build}/grouscan-column-behavior.json | gcolrast
+check_grouscan_shades --exe {exe} --output {build}/grouscan-shades-behavior.json | gcolshad gcolrast
+check_grouscan_axes --exe {exe} --output {build}/grouscan-axes-behavior.json | gaxes gcolshad
+check_grouscan_texture --exe {exe} --output {build}/grouscan-texture-behavior.json | gtexmap gaxes
+check_grouscan_startup --exe {exe} --output {build}/grouscan-startup-behavior.json | grastini gtexmap
+check_grouscan_float_depth --exe {exe} --output {build}/grouscan-float-depth.json | gfloat
+check_map_overlay_sector --exe {exe} --output {build}/map-overlay-sector.json | maptotal
+check_map_overlay_portals --exe {exe} --output {build}/map-overlay-portals.json | mapframe maptotal
+check_map_overlay_floors --exe {exe} --output {build}/map-overlay-floors.json | mapfloor mapframe
+check_map_overlay_projection --exe {exe} --output {build}/map-overlay-projection.json | mapprv2
+check_map_overlay_sprites --exe {exe} --output {build}/map-overlay-sprites.json | ovmapspr
+check_map_overlay_interpolation --exe {exe} --output {build}/map-overlay-interpolation.json | ovinterp ovmapspr
+check_map_overlay_facing --exe {exe} --output {build}/map-overlay-facing.json | ovfacing
+check_map_overlay_arrow --exe {exe} --output {build}/map-overlay-arrow.json | ovarrv3
+check_map_overlay_billboard --exe {exe} --output {build}/map-overlay-billboard.json | ovbill ovarrv3
+check_map_overlay_icon --exe {exe} --output {build}/map-overlay-icon.json | ovicon
+check_map_overlay_wall_sprite --exe {exe} --output {build}/map-overlay-wall-sprite.json | ovwalls
+check_map_overlay_wall_edge --exe {exe} --output {build}/map-overlay-wall-edge.json | ovedges ovwalls
+check_map_overlay_floor_sprite --exe {exe} --output {build}/map-overlay-floor-sprite.json | ovfloor ovwalls
+check_map_overlay_floor_corners --exe {exe} --output {build}/map-overlay-floor-corners.json | ovcorn ovfloor
+check_map_overlay_floor_lines --exe {exe} --output {build}/map-overlay-floor-lines.json | ovflproj ovcorn
+check_map_overlay_floor_draw --exe {exe} --output {build}/map-overlay-floor-draw.json | ovfldr2 mapprv2 ovflproj
+check_map_overlay_traversal --exe {exe} --output {build}/map-overlay-traversal.json | ovtrav mapprv2 ovmapspr ovouter ovebp
+check_map_overlay_basis --exe {exe} | ovbas
+check_map_overlay_branches --exe {exe} | ovbran ovguard
+check_inventory_panel_setup --exe {exe} | invpan
+check_inventory_panel_scroll --exe {exe} | invscrl
+check_inventory_panel_grid --exe {exe} | invgrid invdraw
+check_inventory_panel_render --exe {exe} | invdraw
+check_inventory_panel_drop --exe {exe} | invdrop
+check_inventory_panel_pickup --exe {exe} | invpick invdrop invdraw
+check_save_slot_preview --exe {exe} | svprev
+check_sprite_path_target --exe {exe} | pathtarg
+check_sprite_path_motion --exe {exe} | pathmove
+check_menu_entries --exe {exe} | entdraw menurwy mnplain mnstep mncenter mnslider mnspace mntoggle mnright mnrowadv mnhgtsum mntgrght mnhgtadd mnframe
+check_pushmove_frame {exe} {build}/puframe.obj | puframe
+check_pcm_byte_sections {exe} {build}/pcminput.obj {build}/pcmbfld.obj | pcminput pcmbfld
+check_board_environment_trigger {exe} {build}/benvmdl.obj {build}/asm/board_environment_update.bin | benvmdl
+check_board_pulse {exe} {build}/benvpuls.obj --planes {build}/bplanes.obj --primitives {build}/bpprims.obj | benvpuls bplanes bpprims
+check_board_pulse_setup {exe} {build}/bplanes.obj {build}/bpprims.obj | bplanes bpprims
+check_board_teleport {exe} {build}/bteleprt.obj | bteleprt
+check_board_panning {exe} {build}/bpanctx.obj --pulse {build}/benvpuls.obj --planes {build}/bplanes.obj --primitives {build}/bpprims.obj | bpanctx benvpuls bplanes bpprims
+check_board_moving {exe} {build}/bmovsect.obj --fields {build}/bmfields.obj --pulse {build}/benvpuls.obj | bmovsect bmfields benvpuls
+check_board_moving_fields {exe} {build}/bmfields.obj | bmfields
+check_board_hinge {exe} {build}/bhinge.obj --fields {build}/bhgfield.obj --shared {build}/bmfields.obj | bhinge bhgfield bmfields
+check_board_hinge_fields {exe} {build}/bhgfield.obj | bhgfield
+check_board_late {exe} {build} | blatemov blatefld benvpuls bplanes bpprims bmfields bhgfield
+check_board_late_fields {exe} {build}/blatefld.obj | blatefld
+check_player_horizontal {exe} {build} | phoriz pmfields
+check_player_motion_fields {exe} {build}/pmfields.obj | pmfields
+check_player_geometry {exe} {build} | pgeom pgfields phoriz pmfields
+check_player_geometry_fields {exe} {build}/pgfields.obj | pgfields
+check_player_entry {exe} {build} | pentry pstrafe phoriz pmfields pgeom pgfields pprefix phlane pptail
+check_player_mouse {exe} {build} | pmouse pentry pstrafe phoriz pmfields pgeom pgfields pprefix phlane pptail
+check_player_vertical {exe} {build} | pvert pvtarg pvinput pvwater
+check_player_z {exe} {build} | pzmove
+check_player_pose {exe} {build} | ppose pposfld
+check_player_use {exe} {build} | puse pusefld
+check_player_activation {exe} {build} | pactiv pactfld pactile
+check_player_weapon {exe} {build} | pweap
+check_player_entry_fields {exe} {build} | pentfld
+check_player_entry_input {exe} {build} | pentfld pentinp
+check_player_activation_fields {exe} {build} | pactfld
+check_player_activation_tiles {exe} {build} | pactile
+check_player_vertical_target {exe} {build} | pvtarg
+check_player_vertical_input {exe} {build} | pvinput
+check_player_vertical_water {exe} {build} | pvwater
+check_player_pose_fields {exe} {build} | pposfld
+check_player_use_fields {exe} {build} | pusefld
+check_player_prefix_fields {exe} {build} | pprefix
+check_player_horizontal_lane_fields {exe} {build} | phlane pentry pmouse
+check_player_prefix_tail_fields {exe} {build} | pptail pmfields
+check_render_gameplay_hud {exe} {build}/rhud.obj | rhud
+check_render_gameplay_view {exe} {build}/rview.obj | rview rviewfld
+check_render_gameplay_view_fields {exe} {build}/rviewfld.obj {build}/vwzfld.obj | rviewfld vwzfld
+check_render_gameplay_viewport {exe} {build}/vport.obj | vport vpcase
+check_viewport_case_values {exe} {build}/vpcase.obj | vpcase
+check_render_gameplay_close_hit {exe} {build}/closehit.obj | closehit
+
+check_render_gameplay_finish {exe} {build}/rfinish.obj | rfinish
+check_render_gameplay_middle {exe} {build}/rmid.obj | rmid
+check_render_gameplay_setup {exe} {build}/rsetup.obj | rsetup
+check_render_gameplay_coordinates {exe} {build}/rcamera.obj | rcamera
+check_render_camera_z_fields {exe} {build}/rcamfld.obj | rcamfld
+check_render_gameplay_angle {exe} {build}/rangle.obj {build}/rangsum.obj | rangle rangsum
+check_render_gameplay_selection {exe} {build}/rselect.obj | rselect
+check_render_gameplay_world {exe} {build}/rworld.obj | rworld
+check_render_gameplay_timed {exe} {build}/rtimed.obj | rtimed
+
+check_render_player_parameter {exe} {build}/rparam.obj | rparam
+
+check_render_overlay_clip {exe} {build}/rclip.obj | rclip
+check_render_gameplay_weapon {exe} {build}/rweapon.obj | rweapon
+
+check_render_listener_rank {exe} {build}/rlisten.obj | rlisten
+check_render_sector_visibility {exe} {build}/rsector.obj | rsector
+
+check_render_listener_finish {exe} {build}/rlfinish.obj | rlfinish
+
+check_actor_profile_two_mode_two {exe} {build}/act2m2.obj | act2m2
+
+check_tile_view_modes {exe} {build} | viewtile tvmodes
+
+check_moving_sprite_physics {exe} {build} | movphys movreb movkick
+
+check_sequence_start_phase {exe} {build} | startseq seqarg seqtile advance add initseq
+
+check_numbered_board {exe} {build} | numboard ntagadd
+
+check_mouse_held_sprite {exe} {build} | heldspr heldbtn
+
+check_held_buttons {exe} {build} | heldbtn
+
+check_apply_video {exe} {build} | applyvid
+check_board_actor_startup_bytes --exe {exe} --build {build} --output {build}/board-actor-startup-bytes.json | actorcfg actsetup actdest actvalue actdisab actclob actoff acteax actbytes acttail actpair actconst actwseq awi000 awi001 awi002 awi003 awi004 awi005 awi006 awi007 awi008 awi009 awi010 awi011 awi012 awi013 awi014 awi015 awi016 awi017 awi018 awi019 awi020 ati000 ati001 ati002 ati003 ati004 ati005 ati006 ati007 ati008 ati009 ati010 ati011 ati012 ati013 ati014 ati015 ati016 ati017 ati018 ati019 ati020 ati021 ati022 ati023 ati024 ati025 ati026
+check_board_actor_tile_tail --exe {exe} --build {build} --output {build}/board-actor-tile-tail.json | actorcfg actsetup actdest actvalue actdisab actclob actoff acteax actbytes acttail actpair actconst actwseq awi000 awi001 awi002 awi003 awi004 awi005 awi006 awi007 awi008 awi009 awi010 awi011 awi012 awi013 awi014 awi015 awi016 awi017 awi018 awi019 awi020 ati000 ati001 ati002 ati003 ati004 ati005 ati006 ati007 ati008 ati009 ati010 ati011 ati012 ati013 ati014 ati015 ati016 ati017 ati018 ati019 ati020 ati021 ati022 ati023 ati024 ati025 ati026
+check_board_actor_byte_pairs --exe {exe} --build {build} --output {build}/board-actor-byte-pairs.json | actorcfg actsetup actdest actvalue actdisab actclob actoff acteax actbytes acttail actpair actconst actwseq awi000 awi001 awi002 awi003 awi004 awi005 awi006 awi007 awi008 awi009 awi010 awi011 awi012 awi013 awi014 awi015 awi016 awi017 awi018 awi019 awi020 ati000 ati001 ati002 ati003 ati004 ati005 ati006 ati007 ati008 ati009 ati010 ati011 ati012 ati013 ati014 ati015 ati016 ati017 ati018 ati019 ati020 ati021 ati022 ati023 ati024 ati025 ati026
+check_board_actor_constant_bytes --exe {exe} --build {build} --output {build}/board-actor-constant-bytes.json | actorcfg actsetup actdest actvalue actdisab actclob actoff acteax actbytes acttail actpair actconst actwseq awi000 awi001 awi002 awi003 awi004 awi005 awi006 awi007 awi008 awi009 awi010 awi011 awi012 awi013 awi014 awi015 awi016 awi017 awi018 awi019 awi020 ati000 ati001 ati002 ati003 ati004 ati005 ati006 ati007 ati008 ati009 ati010 ati011 ati012 ati013 ati014 ati015 ati016 ati017 ati018 ati019 ati020 ati021 ati022 ati023 ati024 ati025 ati026
+check_board_actor_word_sequence --exe {exe} --build {build} --output {build}/board-actor-word-sequence.json | actorcfg actsetup actdest actvalue actdisab actclob actoff acteax actbytes acttail actpair actconst actwseq awi000 awi001 awi002 awi003 awi004 awi005 awi006 awi007 awi008 awi009 awi010 awi011 awi012 awi013 awi014 awi015 awi016 awi017 awi018 awi019 awi020 ati000 ati001 ati002 ati003 ati004 ati005 ati006 ati007 ati008 ati009 ati010 ati011 ati012 ati013 ati014 ati015 ati016 ati017 ati018 ati019 ati020 ati021 ati022 ati023 ati024 ati025 ati026
+check_board_actor_word_immediates --exe {exe} --build {build} --output {build}/board-actor-word-immediates.json | actorcfg actsetup actdest actvalue actdisab actclob actoff acteax actbytes acttail actpair actconst actwseq awi000 awi001 awi002 awi003 awi004 awi005 awi006 awi007 awi008 awi009 awi010 awi011 awi012 awi013 awi014 awi015 awi016 awi017 awi018 awi019 awi020 ati000 ati001 ati002 ati003 ati004 ati005 ati006 ati007 ati008 ati009 ati010 ati011 ati012 ati013 ati014 ati015 ati016 ati017 ati018 ati019 ati020 ati021 ati022 ati023 ati024 ati025 ati026
+check_board_actor_tile_immediates --exe {exe} --build {build} --output {build}/board-actor-tile-immediates.json | actorcfg actsetup actdest actvalue actdisab actclob actoff acteax actbytes acttail actpair actconst actwseq awi000 awi001 awi002 awi003 awi004 awi005 awi006 awi007 awi008 awi009 awi010 awi011 awi012 awi013 awi014 awi015 awi016 awi017 awi018 awi019 awi020 ati000 ati001 ati002 ati003 ati004 ati005 ati006 ati007 ati008 ati009 ati010 ati011 ati012 ati013 ati014 ati015 ati016 ati017 ati018 ati019 ati020 ati021 ati022 ati023 ati024 ati025 ati026
+check_setbrightness {exe} {build}/setbrigh.obj | setbrigh
+check_runtime_copy_interiors {exe} {build}/rtmemcpy.obj | rtmemcpy
+check_fwrite_header {exe} {build}/rtfwrite.obj | rtfwrite
+check_fwrite_postcopy {exe} {build}/rtfpost.obj | rtfpost
+check_fwrite_binary {exe} {build}/rtfwrite.obj | rtfwrite
+check_fwrite_advance {exe} {build}/rtfwadv.obj --dispatch-object {build}/rtfwtlp.obj | rtfwadv rtfwtlp
+check_fwrite_buffer {exe} {build}/rtfwbuf.obj | rtfwbuf
+check_fwrite_text {exe} {build}/rtfwtxt.obj | rtfwtxt
+check_fwrite_return {exe} {build}/rtfwret.obj | rtfwret
+check_fwrite_text_loop {exe} {build}/rtfwtlp.obj | rtfwtlp
+check_player_status_native {exe} {build}/adjpstat.obj | adjpstat
+check_fread_header {exe} {build}/rtfread.obj | rtfread
+check_fread_buffer {exe} {build}/rdfbuf.obj {build}/rtfread.obj {build}/rtmemcpy.obj {build}/rdftxt.obj {build}/rdfeof.obj | rdfbuf rtfread rtmemcpy rdftxt rdfeof
+check_board_setup_prefix {exe} {build}/bdsetup.obj {build}/bdmode.obj | bdsetup bdmode
+check_board_postload_extra {exe} {build}/bdpost.obj {build}/bdsetup.obj {build}/bdmode.obj | bdpost bdsetup bdmode
+check_board_maps {exe} {build}/bdpost.obj {build}/bdsetup.obj {build}/bdmode.obj {build}/bdamap.obj {build}/bdsmap.obj | bdpost bdsetup bdmode bdamap bdsmap
+check_board_players {exe} {build}/bdplay.obj | bdplay
+check_board_player_words {exe} {build}/bdwords.obj {build}/bdplay.obj | bdwords bdplay
+check_board_initial_state {exe} {build}/bdinit.obj {build}/bdindex.obj | bdinit bdindex
+check_board_sector_callback {exe} {build}/bdsect.obj | bdsect
+check_board_input_fields {exe} {build}/bdifld.obj {build}/bdinit.obj {build}/bdindex.obj | bdifld bdinit bdindex
+check_board_final_state {exe} {build}/bdfinal.obj {build}/bdvals.obj | bdfinal bdvals
+check_board_wall_height {exe} {build}/bdwscan.obj {build}/bdapnd.obj {build}/bdzmath.obj {build}/bdzfld.obj {build}/bdfinal.obj {build}/bdvals.obj | bdwscan bdapnd bdzmath bdzfld bdfinal bdvals

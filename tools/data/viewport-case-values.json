@@ -1,0 +1,125 @@
+{
+  "size": 6,
+  "sha256": "53bceeaf28a451fa88223b3b439497479cb79c5ec7346db9bcdde4586f0855f9",
+  "publics": [
+    [
+      1,
+      0,
+      "viewport_case_top_origin_"
+    ],
+    [
+      1,
+      3,
+      "viewport_case_max_bottom_"
+    ]
+  ],
+  "externals": [
+    null
+  ],
+  "flat_groups": [
+    2
+  ],
+  "fixups": [],
+  "data": {},
+  "functions": {},
+  "owner_bounds": [
+    182331,
+    182675
+  ],
+  "owner_boundaries": [
+    182331,
+    182333,
+    182345,
+    182347,
+    182354,
+    182356,
+    182644,
+    182646,
+    182665,
+    182667,
+    182673,
+    182675
+  ],
+  "continuations": {},
+  "branches": [],
+  "source_reuse": [
+    [
+      "viewport_case_pool_quad_two_bottom",
+      "viewport_case_pool_last_column_bottom"
+    ],
+    [
+      "viewport_case_pool_quad_two_bottom",
+      "viewport_case_pool_grid_twelve_bottom"
+    ],
+    [
+      "viewport_case_pool_quad_two_bottom",
+      "viewport_case_pool_grid_thirteen_bottom"
+    ],
+    [
+      "viewport_case_pool_quad_two_bottom",
+      "viewport_case_pool_grid_fourteen_bottom"
+    ],
+    [
+      "viewport_case_pool_last_column_bottom",
+      "viewport_case_pool_grid_twelve_bottom"
+    ],
+    [
+      "viewport_case_pool_last_column_bottom",
+      "viewport_case_pool_grid_thirteen_bottom"
+    ],
+    [
+      "viewport_case_pool_last_column_bottom",
+      "viewport_case_pool_grid_fourteen_bottom"
+    ],
+    [
+      "viewport_case_pool_grid_twelve_bottom",
+      "viewport_case_pool_grid_thirteen_bottom"
+    ],
+    [
+      "viewport_case_pool_grid_twelve_bottom",
+      "viewport_case_pool_grid_fourteen_bottom"
+    ],
+    [
+      "viewport_case_pool_grid_thirteen_bottom",
+      "viewport_case_pool_grid_fourteen_bottom"
+    ]
+  ],
+  "sections": [
+    [
+      "viewport_case_pool_top_origin",
+      0,
+      2,
+      182331
+    ],
+    [
+      "viewport_case_pool_quad_two_bottom",
+      3,
+      5,
+      182345
+    ],
+    [
+      "viewport_case_pool_last_column_bottom",
+      3,
+      5,
+      182354
+    ],
+    [
+      "viewport_case_pool_grid_twelve_bottom",
+      3,
+      5,
+      182644
+    ],
+    [
+      "viewport_case_pool_grid_thirteen_bottom",
+      3,
+      5,
+      182665
+    ],
+    [
+      "viewport_case_pool_grid_fourteen_bottom",
+      3,
+      5,
+      182673
+    ]
+  ]
+}

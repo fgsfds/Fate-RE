@@ -1,0 +1,305 @@
+{
+  "size": 166,
+  "sha256": "d6e4d6345f81406cb81c3fa9c8744e9aba4471352f6be0b3d2020b98eee58185",
+  "publics": [
+    [
+      1,
+      0,
+      "render_gameplay_hud_"
+    ]
+  ],
+  "externals": [
+    null,
+    "_gameplay_hud_key",
+    "_gameplay_hud_keys",
+    "_gameplay_hud_cursor_mode",
+    "draw_inventory_panel_",
+    "_gameplay_hud_status_mode",
+    "draw_status_panel_",
+    "_gameplay_hud_error_buffer",
+    "draw_screen_text_",
+    "_gameplay_hud_cachecount",
+    "_gameplay_hud_window_bottom",
+    "_gameplay_hud_window_right",
+    "_gameplay_hud_window_top",
+    "_gameplay_hud_window_left",
+    "rotatesprite_"
+  ],
+  "flat_groups": [
+    2
+  ],
+  "fixups": [
+    [
+      3,
+      "_gameplay_hud_key",
+      false,
+      0
+    ],
+    [
+      9,
+      "_gameplay_hud_keys",
+      false,
+      0
+    ],
+    [
+      20,
+      "_gameplay_hud_keys",
+      false,
+      0
+    ],
+    [
+      26,
+      "_gameplay_hud_cursor_mode",
+      false,
+      0
+    ],
+    [
+      32,
+      "_gameplay_hud_cursor_mode",
+      false,
+      0
+    ],
+    [
+      40,
+      "draw_inventory_panel_",
+      true,
+      0
+    ],
+    [
+      47,
+      "_gameplay_hud_status_mode",
+      false,
+      0
+    ],
+    [
+      55,
+      "draw_status_panel_",
+      true,
+      0
+    ],
+    [
+      72,
+      "_gameplay_hud_error_buffer",
+      false,
+      0
+    ],
+    [
+      84,
+      "draw_screen_text_",
+      true,
+      0
+    ],
+    [
+      90,
+      "_gameplay_hud_cachecount",
+      false,
+      0
+    ],
+    [
+      99,
+      "_gameplay_hud_window_bottom",
+      false,
+      0
+    ],
+    [
+      104,
+      "_gameplay_hud_window_right",
+      false,
+      0
+    ],
+    [
+      110,
+      "_gameplay_hud_window_top",
+      false,
+      0
+    ],
+    [
+      116,
+      "_gameplay_hud_window_left",
+      false,
+      0
+    ],
+    [
+      153,
+      "rotatesprite_",
+      true,
+      0
+    ],
+    [
+      161,
+      "_gameplay_hud_cachecount",
+      false,
+      0
+    ]
+  ],
+  "data": {
+    "_gameplay_hud_key": 79441,
+    "_gameplay_hud_keys": 424252,
+    "_gameplay_hud_cursor_mode": 15333,
+    "_gameplay_hud_status_mode": 8805,
+    "_gameplay_hud_cachecount": 80832,
+    "_gameplay_hud_window_left": 2648988,
+    "_gameplay_hud_window_top": 2648980,
+    "_gameplay_hud_window_right": 2648984,
+    "_gameplay_hud_window_bottom": 2648976,
+    "_gameplay_hud_error_buffer": 425532
+  },
+  "functions": {
+    "draw_inventory_panel_": 71208,
+    "draw_status_panel_": 67194,
+    "draw_screen_text_": 352478,
+    "rotatesprite_": 356737
+  },
+  "owner_bounds": [
+    183897,
+    184062
+  ],
+  "owner_boundaries": [
+    183897,
+    183899,
+    183904,
+    183911,
+    183913,
+    183915,
+    183921,
+    183927,
+    183934,
+    183936,
+    183941,
+    183949,
+    183951,
+    183956,
+    183958,
+    183963,
+    183968,
+    183973,
+    183978,
+    183980,
+    183985,
+    183992,
+    183994,
+    184000,
+    184001,
+    184006,
+    184007,
+    184013,
+    184014,
+    184020,
+    184021,
+    184023,
+    184025,
+    184027,
+    184029,
+    184034,
+    184039,
+    184044,
+    184049,
+    184054,
+    184056,
+    184062
+  ],
+  "continuations": {},
+  "branches": [
+    [
+      14,
+      30,
+      183927
+    ],
+    [
+      37,
+      44,
+      183941
+    ],
+    [
+      52,
+      59,
+      183956
+    ]
+  ],
+  "sections": [
+    [
+      "gameplay_hud_toggle",
+      0,
+      30,
+      183897
+    ],
+    [
+      "gameplay_hud_inventory",
+      30,
+      44,
+      183927
+    ],
+    [
+      "gameplay_hud_status",
+      44,
+      59,
+      183941
+    ],
+    [
+      "gameplay_hud_text",
+      59,
+      88,
+      183956
+    ],
+    [
+      "gameplay_hud_cache_test",
+      88,
+      95,
+      183985
+    ],
+    [
+      "gameplay_hud_clip_right",
+      103,
+      108,
+      184001
+    ],
+    [
+      "gameplay_hud_push_right",
+      121,
+      122,
+      184006
+    ],
+    [
+      "gameplay_hud_clip_top",
+      108,
+      114,
+      184007
+    ],
+    [
+      "gameplay_hud_push_top",
+      122,
+      123,
+      184013
+    ],
+    [
+      "gameplay_hud_clip_left",
+      114,
+      120,
+      184014
+    ],
+    [
+      "gameplay_hud_push_left",
+      123,
+      124,
+      184020
+    ],
+    [
+      "gameplay_hud_tile",
+      124,
+      157,
+      184021
+    ],
+    [
+      "gameplay_hud_cache_clear",
+      157,
+      165,
+      184054
+    ],
+    [
+      "gameplay_hud_cache_bypass",
+      95,
+      97,
+      183992
+    ]
+  ]
+}

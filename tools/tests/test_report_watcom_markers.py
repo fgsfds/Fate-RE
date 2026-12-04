@@ -1,0 +1,314 @@
+import unittest
+from unittest.mock import patch
+from report_watcom_markers import placed_measurement
+from verify_c_leaf import LEAF_CODE_SLICES, LEAF_ENTRY_PREFIXES
+
+
+class PlacedMarkerMeasurements(unittest.TestCase):
+    def test_native_slice_selects_and_rebases_only_its_branch_changes(self):
+        with patch.dict(LEAF_CODE_SLICES, {'view': ('public', 2, 6, 8)}):
+            result = placed_measurement('view', 4, (8, 0, [], [(1, 2, 6), (4, 2, 6)], 0))
+            self.assertEqual(result, (4, 0, [], [(2, 2, 6)], 0))
+
+    def test_slice_rejects_inline_ownership_instead_of_inventing_counts(self):
+        with patch.dict(LEAF_CODE_SLICES, {'view': ('public', 2, 6, 8)}):
+            for measurement in ((8, 1, [(2, 3)], [], 1), (8, 0, [], [], 1)):
+                with self.subTest(measurement=measurement), self.assertRaisesRegex(
+                        ValueError, 'Cannot attribute inline invocations'):
+                    placed_measurement('view', 4, measurement)
+
+    def test_slice_counts_adjacent_invocations_separately_and_rejects_a_split(self):
+        from compare_watcom_markers import compare
+        from test_watcom_marker_retry import object_with_code
+
+        ordinary = object_with_code(bytes.fromhex('904048c3'))
+        marked = object_with_code(bytes.fromhex('90f140cd81f148cd82c3'))
+        invocations = []
+        measurement = compare(ordinary, marked, 'test', invocation_ranges=invocations)
+        with patch.dict(LEAF_CODE_SLICES, {'view': ('test', 2, 4, 4)}):
+            self.assertEqual(placed_measurement('view', 2, measurement, invocations),
+                             (2, 1, [(0, 1)], [], 1))
+
+        ordinary = object_with_code(bytes.fromhex('904048c3'))
+        marked = object_with_code(bytes.fromhex('90f14048f4c3'))
+        invocations = []
+        measurement = compare(ordinary, marked, 'test', invocation_ranges=invocations)
+        with patch.dict(LEAF_CODE_SLICES, {'view': ('test', 2, 4, 4)}):
+            with self.assertRaisesRegex(ValueError, 'crosses a selected slice boundary'):
+                placed_measurement('view', 2, measurement, invocations)
+
+    def test_slice_checks_full_public_and_inventory_extents(self):
+        with patch.dict(LEAF_CODE_SLICES, {'view': ('public', 2, 6, 8)}):
+            with self.assertRaisesRegex(ValueError, 'Compiler public extent'):
+                placed_measurement('view', 4, (9, 0, [], [], 0))
+            with self.assertRaisesRegex(ValueError, 'Inventory extent'):
+                placed_measurement('view', 3, (8, 0, [], [], 0))
+
+    def test_retained_prefix_still_rebases_and_rejects_hidden_markers(self):
+        with patch.dict(LEAF_ENTRY_PREFIXES, {'view': 2}):
+            self.assertEqual(placed_measurement('view', 6, (8, 1, [(3, 4)], [(5, 2, 6)], 1)),
+                             (6, 1, [(1, 2)], [(3, 2, 6)], 1))
+            with self.assertRaisesRegex(ValueError, 'retained prefix'):
+                placed_measurement('view', 6, (8, 1, [(1, 2)], [], 1))
+
+
+class GuardedPartialInline(unittest.TestCase):
+    public = "pushmove_"
+    binding = "pushmove_"
+    def context(self):
+        from test_match_objects import record
+        code=bytes.fromhex('b80100000040c3')
+        name=self.public.encode('ascii')
+        blob=record(0x96,b'\x05_TEXT\x04CODE')
+        blob+=record(0x99,b'\x69'+len(code).to_bytes(4,'little')+b'\x01\x02\x00')
+        blob+=record(0x91,b'\x00\x01'+bytes((len(name),))+name+b'\x00'*5)
+        blob+=record(0xa1,b'\x01'+b'\x00'*4+code)
+        return code,blob
+
+    def guards(self,code):
+        from contextlib import ExitStack
+        from hashlib import sha256
+        import verify_c_leaf as leaf
+        stack=ExitStack()
+        for mapping,value in ((leaf.LEAF_CONTEXT_SHA256,sha256(code).hexdigest()),
+                              (leaf.LEAF_CONTEXT_FIXUPS,{}),
+                              (leaf.LEAF_CONTEXT_RECORDS,{'flat_groups':[],'fixups':[]})):
+            stack.enter_context(patch.dict(mapping,{self.public:value}))
+        binding=self.binding
+        slices={self.public:(self.public,0,6,len(code)),
+                'view':(self.public,5,6,len(code))}
+        slices[binding]=(self.public,0,len(code),len(code))
+        stack.enter_context(patch.dict(LEAF_CODE_SLICES,slices))
+        return stack
+
+    def test_clips_only_after_full_context_and_image_checks(self):
+        from report_watcom_markers import checked_slice_boundaries
+        code,blob=self.context();image=b'\x00'*100+code
+        with self.guards(code):
+            boundaries=checked_slice_boundaries(blob,'view',image,105,{})
+            self.assertEqual(boundaries,{0,5,6,7})
+            result=placed_measurement('view',1,(7,6,[(0,6)],[],1),[(0,6)],instruction_boundaries=boundaries)
+            self.assertEqual(result,(1,1,[(0,1)],[],1))
+
+    def test_rejects_a_cut_inside_an_instruction(self):
+        code,_=self.context()
+        with self.guards(code),patch.dict(LEAF_CODE_SLICES,{'view':(self.public,1,5,len(code))}):
+            with self.assertRaisesRegex(ValueError,'instruction boundaries'):
+                placed_measurement('view',4,(7,6,[(0,6)],[],1),[(0,6)],instruction_boundaries={0,5,6,7})
+
+    def test_equal_counts_cannot_mask_different_or_overlapping_owners(self):
+        code,_=self.context()
+        with self.guards(code),patch.dict(LEAF_CODE_SLICES,{'view':(self.public,0,5,len(code))}):
+            for ranges,invocations,count in (([(0,5),(6,7)],[(0,6)],1),
+                                             ([(0,6),(0,1)],[(0,6)],1),
+                                             ([(0,6)],[(0,5),(4,5)],2)):
+                with self.subTest(ranges=ranges,invocations=invocations),self.assertRaisesRegex(ValueError,'marker ownership'):
+                    placed_measurement('view',5,(7,6,ranges,[],count),invocations,instruction_boundaries={0,5,6,7})
+
+    def test_missing_guard_and_changed_image_cannot_enable_clipping(self):
+        from report_watcom_markers import checked_slice_boundaries
+        import verify_c_leaf as leaf
+        code,blob=self.context();image=bytearray(b'\x00'*100+code)
+        with self.guards(code):
+            image[-1]^=1
+            with self.assertRaisesRegex(ValueError,'context differs from image'):
+                checked_slice_boundaries(blob,'view',image,105,{})
+            with patch.dict(leaf.LEAF_CONTEXT_RECORDS,{},clear=True),self.assertRaisesRegex(ValueError,'Complete context guards'):
+                checked_slice_boundaries(blob,'view',bytes(image),105,{})
+
+
+class GuardedEditorPartialInline(GuardedPartialInline):
+    public = 'edit_save_slot_name_'
+    binding = 'save_name_editor_full_context_'
+
+
+class UnlinkedTableContext(unittest.TestCase):
+    def inventory(self, obj):
+        from hashlib import sha256
+        from bind_main_menu_sections import SECTIONS, bind_section
+        rows=[]
+        for symbol,start,end,address in SECTIONS:
+            code,refs=bind_section(obj,symbol,address=address,code_bindings={})
+            rows.append(dict(symbol=symbol,object='mainmenu.obj',raw_offset=hex(address+0x25600),
+                             bytes=end-start,sha256=sha256(code).hexdigest(),le_pointers=len(refs)))
+        return dict(spans=rows,non_routine_code_spans=[])
+
+    def test_checks_private_table_without_adding_credited_table_bytes(self):
+        from test_main_menu_sections import object_fixture
+        from report_watcom_markers import verified_switch_tables
+        obj=object_fixture(); inventory=self.inventory(obj)
+        self.assertEqual(verified_switch_tables(inventory,'mainmenu.obj',obj),((1,0,32),))
+        self.assertEqual(inventory['non_routine_code_spans'],[])
+        self.assertEqual(sum(r['bytes'] for r in inventory['spans']),444)
+
+    def test_rejects_incomplete_inventory_or_changed_linked_section(self):
+        from test_main_menu_sections import object_fixture
+        from report_watcom_markers import verified_switch_tables
+        obj=object_fixture()
+        inventory=self.inventory(obj);inventory['spans'].pop()
+        with self.assertRaisesRegex(ValueError,'inventory differs'):
+            verified_switch_tables(inventory,'mainmenu.obj',obj)
+        inventory=self.inventory(obj);inventory['spans'][0]['sha256']='0'*64
+        with self.assertRaisesRegex(ValueError,'linked section differs'):
+            verified_switch_tables(inventory,'mainmenu.obj',obj)
+
+
+class SharedContextAttribution(unittest.TestCase):
+    def test_multiple_publics_require_one_verifier_and_complete_context_set(self):
+        from types import SimpleNamespace
+        from unittest.mock import Mock
+        from report_watcom_markers import verified_switch_tables
+        rows=[dict(object='pcm.obj',symbol=name) for name in ('first','second')]
+        inventory=dict(spans=rows,non_routine_code_spans=[])
+        verify=Mock(return_value=())
+        with patch('restoration_registry.section_binders',return_value={'first':'shared','second':'shared'}),patch('importlib.import_module',return_value=SimpleNamespace(verified_context_tables=verify)):
+            self.assertEqual(verified_switch_tables(inventory,'pcm.obj',b'object'),())
+            verify.assert_called_once_with(b'object',rows)
+            verify.side_effect=ValueError('Incomplete ownership')
+            with self.assertRaisesRegex(ValueError,'Incomplete ownership'):
+                verified_switch_tables(inventory,'pcm.obj',b'object')
+        for registered in ({'first':'one','second':'two'},{'first':'one'}):
+            with patch('restoration_registry.section_binders',return_value=registered),self.assertRaisesRegex(ValueError,'Mixed selected'):
+                verified_switch_tables(inventory,'pcm.obj',b'object')
+
+class ReportContextCache(unittest.TestCase):
+    def fixture(self,root,*,short_second=False,two_objects=False):
+        import json
+        from hashlib import sha256
+        from pathlib import Path
+        build=root/'build';primary=root/'primary';retry=root/'retry'
+        for directory in (build,primary,retry):directory.mkdir()
+        image=b'\x90\x40\x48\xc3';digest=sha256(image).hexdigest()
+        (build/'FATE.EXE').write_bytes(image)
+        objects=['unit.obj','second.obj'] if two_objects else ['unit.obj']
+        for name in objects:
+            (build/name).write_bytes(b'ordinary-'+name.encode())
+            for directory in (primary,retry):
+                (directory/name).write_bytes(directory.name.encode()+name.encode())
+                (directory/(Path(name).stem+'.log')).write_text('compiled, 0 errors')
+        for directory in (primary,retry):(directory/'done.txt').write_text('DONE')
+        rows=[]
+        for index,offset in enumerate((0,2)):
+            length=1 if short_second and index else 2
+            name=objects[index] if two_objects else objects[0]
+            rows.append(dict(symbol='cache_view_'+str(index),raw_offset=hex(offset),bytes=length,
+                             sha256=sha256(image[offset:offset+length]).hexdigest(),object=name,
+                             object_sha256=sha256((build/name).read_bytes()).hexdigest()))
+        inventory=dict(target_sha256=digest,unique_code_bytes=sum(r['bytes'] for r in rows),
+                       routines=2,spans=rows,non_routine_code_spans=[])
+        (build/'c.json').write_text(json.dumps(inventory))
+        spans=[dict(raw_offset='0x3',bytes=1)] if short_second else []
+        (build/'assembly.json').write_text(json.dumps(dict(target_sha256=digest,
+            unique_code_bytes=int(short_second),spans=spans,non_routine_code_spans=[])))
+        return build,primary,retry,digest
+
+    def mocks(self,digest,compare=None):
+        from contextlib import ExitStack
+        import report_watcom_markers as audit
+        stack=ExitStack()
+        for key,value in (('TARGET_SHA256',digest),('CODE_RAW',0),('CODE_SIZE',4)):
+            stack.enter_context(patch.object(audit,key,value))
+        stack.enter_context(patch.dict(LEAF_CODE_SLICES,{
+            'cache_view_0':('cache_public_',0,2,4),'cache_view_1':('cache_public_',2,4,4)}))
+        tables=stack.enter_context(patch.object(audit,'verified_switch_tables',return_value=()))
+        measured=stack.enter_context(patch.object(audit,'compare',side_effect=compare,
+            return_value=(4,0,[],[],0)))
+        return stack,tables,measured
+
+    def test_same_public_caches_complete_checks_but_classifies_each_slice(self):
+        import tempfile
+        from pathlib import Path
+        import report_watcom_markers as audit
+        with tempfile.TemporaryDirectory() as temp:
+            build,primary,retry,digest=self.fixture(Path(temp))
+            stack,tables,compared=self.mocks(digest)
+            with stack:result=audit.report(build,primary)
+            self.assertEqual((tables.call_count,compared.call_count),(1,1))
+            self.assertEqual(result['totals']['measured_routines'],2)
+            self.assertEqual(result['code_segment']['compiler_generated']['bytes'],4)
+
+    def test_cached_public_does_not_hide_bad_placement_extent(self):
+        import tempfile
+        from pathlib import Path
+        import report_watcom_markers as audit
+        with tempfile.TemporaryDirectory() as temp:
+            build,primary,retry,digest=self.fixture(Path(temp),short_second=True)
+            stack,tables,compared=self.mocks(digest)
+            with stack:result=audit.report(build,primary)
+            self.assertEqual(compared.call_count,1)
+            self.assertEqual([r['status'] for r in result['routines']],['measured','unknown'])
+            self.assertIn('Inventory extent',result['routines'][1]['detail'])
+
+    def test_retry_marker_public_has_its_own_cached_result(self):
+        import tempfile
+        from pathlib import Path
+        import report_watcom_markers as audit
+        def compare(ordinary,marked,*args,**kwargs):
+            if marked.startswith(b'primary'):raise ValueError('primary instructions differ')
+            return (4,0,[],[],0)
+        with tempfile.TemporaryDirectory() as temp:
+            build,primary,retry,digest=self.fixture(Path(temp))
+            stack,tables,compared=self.mocks(digest,compare)
+            with stack:result=audit.report(build,primary,retry)
+            self.assertEqual((tables.call_count,compared.call_count),(1,3))
+            self.assertEqual(result['totals']['unknown_routines'],0)
+
+    def test_same_public_in_distinct_objects_is_not_shared(self):
+        import tempfile
+        from pathlib import Path
+        import report_watcom_markers as audit
+        with tempfile.TemporaryDirectory() as temp:
+            build,primary,retry,digest=self.fixture(Path(temp),two_objects=True)
+            stack,tables,compared=self.mocks(digest)
+            with stack:result=audit.report(build,primary)
+            self.assertEqual((tables.call_count,compared.call_count),(2,2))
+            self.assertEqual(result['totals']['unknown_routines'],0)
+
+    def test_new_report_rechecks_changed_context_instead_of_reusing_success(self):
+        import tempfile
+        from pathlib import Path
+        import report_watcom_markers as audit
+        with tempfile.TemporaryDirectory() as temp:
+            build,primary,retry,digest=self.fixture(Path(temp))
+            stack,tables,compared=self.mocks(digest)
+            with stack:
+                first=audit.report(build,primary)
+                tables.side_effect=ValueError('context ownership changed')
+                second=audit.report(build,primary)
+            self.assertEqual(first['totals']['unknown_routines'],0)
+            self.assertEqual(second['totals']['unknown_routines'],2)
+            self.assertEqual((tables.call_count,compared.call_count),(3,1))
+
+    def test_diagnostic_log_is_rechecked_even_after_public_cache_hit(self):
+        import tempfile
+        from pathlib import Path
+        import report_watcom_markers as audit
+        with tempfile.TemporaryDirectory() as temp:
+            build,primary,retry,digest=self.fixture(Path(temp))
+            def compare(*args,**kwargs):
+                (primary/'unit.log').write_text('Error! diagnostic failure')
+                return (4,0,[],[],0)
+            stack,tables,compared=self.mocks(digest,compare)
+            with stack:result=audit.report(build,primary)
+            self.assertEqual(compared.call_count,1)
+            self.assertEqual(result['totals']['unknown_routines'],1)
+            self.assertIn('Diagnostic compile failed',result['routines'][1]['detail'])
+
+    def test_filename_aliases_with_different_table_contexts_are_not_shared(self):
+        import json,tempfile
+        from pathlib import Path
+        import report_watcom_markers as audit
+        def compare(ordinary,marked,public,tables,**kwargs):
+            if tables:raise ValueError('invalid jump-table extent')
+            return (4,0,[],[],0)
+        with tempfile.TemporaryDirectory() as temp:
+            build,primary,retry,digest=self.fixture(Path(temp))
+            inventory=json.loads((build/'c.json').read_text())
+            inventory['spans'][1]['object']='./unit.obj'
+            (build/'c.json').write_text(json.dumps(inventory))
+            stack,tables,compared=self.mocks(digest,compare)
+            tables.side_effect=lambda inventory,name,obj: ('invalid',) if name.startswith('./') else ()
+            with stack:result=audit.report(build,primary)
+            self.assertEqual((tables.call_count,compared.call_count),(2,2))
+            self.assertEqual([r['status'] for r in result['routines']],['measured','unknown'])
+            self.assertIn('invalid jump-table extent',result['routines'][1]['detail'])

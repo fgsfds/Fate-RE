@@ -1,0 +1,284 @@
+# Unresolved C restoration attempts
+
+Pinned Watcom 10.5, normally `/4r /s /or /bt=dos`, windowless DOSBox.
+Keep only failed shapes that change the next useful probe. Logs and variants
+stay in ignored `work/`; remove entries when fixed. See
+[compiler techniques](WATCOM-IDIOMS.md) and [source references](BUILD-SOURCE-REFERENCES.md)
+before repeating a matrix.
+
+## Common compiler boundaries
+
+- **Wide products/shifts:** encounter spawn, `rebuild_view_angle_table`, save
+  preview and wall occlusion need EDX:EAX IMUL/SHRD. Watcom rejects tested
+  `__int64`/`long long` forms; narrow products lose EDX, split shifts emit
+  SHR/SHL/OR, limb carry emits CMP/SETB plus ADD instead of ADC. Find a supported
+  wide idiom first. View-angle also retains ADD ESP,8 to discard two locals
+  before the shared graphics epilogue; product fixes do not remove that cleanup.
+  `work/encounter-width-nov27/RESULTS.md`,
+  `work/viewangle-next/NOTES.md`, `work/preview-mul-research/evidence.json`.
+- **`loadtables`:** remaining IDIV consumes signed EDX:EAX. A 32-bit shifted
+  numerator loses the high word; seek a same-version `divscale30` idiom.
+  `work/loadtables-next/NOTES.md`.
+- **CL counts:** plane texture shifts, menu masks, slope reciprocals, float
+  truncation and unsigned-to-float rotate add AND ECX,0xff for byte counts
+  (also `_rotl/_lrotl`). Full ECX can match with undefined C; explicit &31 changes
+  bytes. Preserve hardware masking, live CH and degenerate-wall out-of-range
+  counts; check both truncation entries for merged tails. `work/ceiltail-next/`.
+- **Sign branches:** crusher distance, `getangle` and `initksqrt` C forms use
+  JGE rather than JNS, or labs emits CDQ/XOR/SUB. Require a defined TEST/JNS/NEG
+  witness before another whole trial. `work/engine-inline-next/notes.md`.
+- **EBP boundaries:** tested proximity-sight (`cansee` callers), DOS parser cursor and descriptor
+  writer parameter/modify forms fail E1122; the sight-call size variant instead
+  consumes live sector ECX. Recover natural allocation and truthful ABI.
+  Public EBP results have specific verified exceptions; see the technique guide.
+- **Route shared-frame dispatcher:** `aborts` does not make `void(void)`
+  compatible with `void(long)`. GetSP copies ESP to a GPR; explicit ESP formals
+  fail E1122, and condition plus JMP expands the six-byte JE. Resolve the
+  type-compatible frame interface first.
+
+- **Player initialization EBP zero:** a six-live-value initializer preserves
+  the real inputs but caches the index in EBP, then emits XOR EDX and a DX
+  field store instead of EBP. Nine bytes remain ASM. Next recover index and
+  return-value lifetimes together; do not use unsupported EBP formals.
+  `work/board-player-final-next/code.txt`.
+
+- **Input/table reset control:** partial-byte zero clears still allocate BL/BH;
+  the table next index uses INC ESI rather than LEA EBP. Next constrain the
+  real zero word before its byte clears and preserve next-index lifetime across
+  both table stores. `work/board-initial-state-next/bdinit3/bound.txt`.
+
+- **Final board snapshots:** aggregate assignment emits three MOVSD instructions;
+  typed volatile copy loops still use scalar loads/stores even with ESI/EDI/ECX
+  constraints and `/ol`. REP stays ASM. Next inspect supported block-copy
+  intrinsic contracts before another probe, preserving volatile order and DF=0.
+  `work/board-position-copy-next/trial2/bdcopy.txt`.
+
+## Runtime, DOS and audio
+
+- **Heap marker range (`expand_separate_heap`):** diagnostic markers overflow
+  backward conditional rel8 branches; widening supports only unconditional JMP.
+  The 175 bytes remain unattributed. Test smaller diagnostic units without
+  changing contiguous production placement. `src/runtime/near_heap_growth.c`.
+- **`write_vga_palette`:** outp loops use scalar loads/increments/counters,
+  not LODSB/LOOP/final CLD. **`setuphlineasm4_`:** rotate remains shifts/OR,
+  and masking expands MOV BL,AL. Need isolated string/rotate/partial-write idioms.
+- **`step_interleaved_up/down`:** [di] definition parameter is ignored, adding
+  stack load, TEST and RET4. **`report_stack_overflow`:** C saves EDX; noreturn
+  fails E1169, aborts uses JMP and the intrinsic keeps an extra RET.
+- **`strcpy_`:** closest /3r /s /ox or /os pair loop matches allocation but
+  changes CMP CL,0 to TEST CL,CL. **`strcat_`:** scalar C loses ES preservation,
+  REPNE SCASB and pair copy. Preserve widths and string-operation ABI.
+- **`fill_byte_pattern`:** C adds saves/tests, expands ROR and creates an
+  external fixup instead of an in-segment call. **Map-loader dword fills:**
+  memset selects STOSW/STOSB or indexed C stays scalar; recover REP STOSD with
+  dword count and original live registers.
+- **`copy_driver_record`:** far C chooses GS/scalar copy and extra fixup;
+  intrinsic uses a helper instead of LDS, segment saves and REP MOVSB.
+  **DTA transfers:** /or uses dwords+tail; /os uses REPNE MOVSB and saves EDI,
+  versus original REP MOVSB.
+- **DOS environment selector:** word form adds 66h, dword form hits E1156,
+  hand operand shifts the fixup two bytes. Preserve exact segment operand fields.
+- **Timer vector/DOS paragraphs/real-mode audio services:** C removes dead
+  alignment after JMP; aborts does not eliminate the else jump. Allocation also
+  needs INT31 carry consumed directly, whereas C materializes it via SBB.
+- **Save-name editor suffix:** named cursor/length and row-offset models spill
+  the title from EBP, growing the frame from 44 to 48 bytes; an EBX getter alone
+  does not fix it. Recover cursor/uppercase lifetimes before replacing the suffix.
+  `work/save-name-frame-next/05-lifetime/qualification.json`.
+- **Startup option prefix:** argument+1 hoists INC EAX before the keyword-table
+  load at 0x375a5. Stage addition inside the actual call expression.
+  `work/byte-stage-next/parser-pointer-rejected.*`.
+- **Audio byte-copy/command setup:** copies choose 88 /r instead of 8A /r;
+  literals cross LFS. Preserve encoding and segment-load order with real
+  lifetimes/clobbers. `work/byte-stage-next/`, `work/literal-stage-next/`.
+- **PCM input:** advancement uses INC ESI instead of ADD ESI,1; conversion uses
+  CWDE instead of MOVSX EAX,AX; register copy uses 89 c3 rather than 8b d8.
+  Union getters save/use EDX instead of loading AH directly. Preserve each
+  caller's lifetime. `work/pcminput-next/failed-all-advances.c`,
+  `work/pcm-full-width-caller-next/REPORT.md`.
+- **PCM output:** bias narrows to XOR AH/BH; source/destination advancement
+  crosses stereo stores. Union copies choose 88 e3/88 f8 instead of 8a dc/8a c7.
+  Seek exact byte operations and ordering. `work/pcmoutput-next/`,
+  `work/dsh-r1-pcm-output/RESULT.md`.
+- **Recycled stream flags/heap rounding:** casts and DI binding still widen
+  OR DI,3; rounding moves the DL byte mask to CL and adds ECX saves. Need a
+  truthful partial-register form retaining the following wide value/save set.
+- **Printf decimal/literal byte:** /3r /s chooses MOVZX or EBX temporary instead
+  of zero EDX then load DL; literal staging extends EBX across callback setup.
+  Recover low-byte value and zeroing at the actual use.
+- **Fixed-point formatter/value converter:** /3r /s copies EDX to EDI across
+  the sign test, or ESI to EAX before the type load despite volatile. Keep the
+  original input live through its first store/field read.
+- **DOS spawn/CD lead-out:** spawn loads buffer into EAX instead of adding a
+  stack operand to EDX; lead-out ADD crosses EBX clear despite equal size/LE.
+  Tie operand/push order to actual values.
+- **Signed integer-to-float wrapper:** C emits TEST/near rather than OR/short.
+  Analyze signed and unsigned entries together: a one-wrapper Ghidra span misses
+  the returning CALL and later sign-bit OR.
+- **IPX initialization:** ES modification fails E1122. Keep INT2F boundary;
+  the tried EBX identity disrupts peer-ID partial sums at 0x41804.
+  `work/serial-init-next/compiler/joint4.report.json`.
+
+## Engine, palette and graphics
+
+- **`drawmasks`:** whole sort changes entry jump +0x168 and EBP index +0x177.
+  Test the older 44-byte comparator's pointer/index lifetimes in the shared
+  frame and `transmaskvline2` return. `work/drawmasks-source/v041.dis`.
+- **Plane panning/ceiling scan** (`ceilscan_begin_spans_`, `florscan_begin_spans_`):
+  splitting hoists ceiling XOR before X shift,
+  or MOV CL,BL before floor Y shifts; a C clear crosses its preceding store.
+  Isolated scan JGE becomes short instead of near. Recover real count/store
+  dependencies and branch layout. `work/dsh-r4-tails/`,
+  `work/dsh-r2-ceiling/v3-report.json`.
+- **Sector panning:** short DX/SI identities widen MOV SI,DX to MOV ESI,EDX.
+  Preserve operand prefix and untouched upper word. `work/sectpan-next/NOTES.md`.
+- **Slope length exponent:** C splits SUB BL,44h/JGE into CMP plus late SUB;
+  unsigned range form clobbers live AL. Reuse subtraction flags with EAX intact.
+  `work/dsh-next-slope-branch-recheck/RESULTS.txt`.
+- **`initksqrt` upper error:** error+delta+1 splits LEA [EBX+ESI+1];
+  reassociation changes live ESI and the whole Newton model loses ESI/ECX roles.
+  Seek a biased LEA or source-backed lifetime change. `work/sqrtinit-next/ordinary.c`.
+- **PCX palette flush:** buffer offset moves EDI to EAX, next offset to ESI.
+  Preserve EDI through flush and the capture-frame descriptor load.
+  `work/pcx-palette-next/pcxpal2.dis`.
+- **Whole palette search:** min-based C changes the frame at +6; making red
+  addressable restores a push but disturbs later bounds/allocation. Recover
+  five-slot frame and query lifetimes together. `work/palette-whole-c/`.
+- **Palette stack arithmetic/buckets/weights:** C loads four stack ADD operands
+  into temporaries, splits biased LEA into ADD+LEA, or spills weight before
+  PUSH ECX. Preserve direct operands and real green/blue iteration lifetimes.
+  `work/palette-next/partial.c`, `work/palette-distance-next/iteration.c`.
+- **Display-page/palette-clear alignment:** C tests BL/AL after copying EDI;
+  palette zero preservation also disturbs EDX. Need full-width EDI tests retaining
+  fill/count. `work/palette-clear-control/rawvalue.c`.
+- **VESA draw page:** compiler reuses an earlier EBX zero; clobber recovers
+  clear but changes protected-mode pointer test to memory compare. Model both paths.
+- **Ripple/`plotpixel`:** ripple adds EDI for ESI-scaled index; barriers/memcpy
+  grow it. Pixel consumed-EAX forms spill or change prologue; memset calls a
+  helper. Keep actual index/color through the store. `work/ripple-next/RESULTS.md`,
+  `work/dsh-r1-pixels/RESULTS.md`.
+- **Mirror/wall projection/clip edges:** C stages indexed ceiling in EBX,
+  materializes ESP at 0x477c0, swaps ESI/EDI moves or emits MOVSX EAX,BX instead
+  of CWDE. Target direct operands and inherited pointer/word lifetimes.
+  `work/clip-complete-next/`.
+- **Slope tile lock/board Y:** C uses DH instead of an immediate store, or
+  adds a move before EDI. Recover immediate store and EAX-indexed Y load into EDI.
+- **`pushmove`:** whole model changes reseeding, swaps ESP+0x38/+0x34 queue
+  roles, calls Q30 instead of inline wide arithmetic and loses shared return.
+  Preserve real queue lifetimes. `work/pushmove-live-prefix-next/REPORT.md`.
+
+## Actors and movement
+
+- **Numbered-board loader:** whole motion/mirror models merge angle reads,
+  allocate vertical input to EBX and change spawn counter/mirror store order;
+  first remaining spawn divergence is ECX zero at 0x27894. Use actual spawn
+  clobbers and original counter. `work/numbered-motion-next/findings.md`.
+- **Weapon animation:** tick 1 goes to EBX before 0x29cee; branch-local identities
+  drop ESI save. Keep tick/state/save set together, with AX limit transfers and
+  signed action promotion. `work/weapon-tail-nov27/placement-evidence.json`.
+- **`initialize_board_actors`:** whole typed models change store order/raw EAX;
+  contexts remain complementary.
+- **Startup health/lotag register stores:** five stores (40 bytes) change source
+  registers in the `/4r /s /or` context. Probe value-carrier width/lifetimes without
+  moving BL/BH gaps; `work/actor-word-sequence-next/02-optimized/qualification.json`.
+- **Actor 106 coordinates:** y still materializes its literal in EAX rather than
+  storing the immediate; keeping AX live only adds slot save/restore. Inspect the
+  saved renewed-index candidate before another probe.
+  `work/actor-106-y-next/HANDOFF.md`.
+- **`collect_input_`:** broad locals spill matched operations; button mask uses
+  AND EAX,0xff instead of AH clear/AL mask/CWDE, toggle uses MOV AL/AND rather
+  than XOR/MOV. Recover cursor CH/BL and DL/AL roles, run/turn predicates and
+  private spills, retaining aliases/sample order in `src/fate/input_cursor.c`.
+  `work/input-mouse-nov27/NOTES.md`, `work/input-clamp-abi-nov28/v3/placement-evidence.json`.
+- **Counted effect:** /3r /s /or /oa reorders seven-argument motion staging and
+  uses CWDE rather than SI-to-ESI. A store under a hidden pending push uses
+  ESP instead of ESP+4. Model the whole call. `work/peffspn-next/`.
+- **Actor range/routes:** X subtraction stages EBX; turning state stages DL
+  rather than immediate store. Y bounds load ECX from stack; whole crossing hits
+  E1119 and reduced form expands parallel indexed loads. Preserve direct
+  operands and shared record index.
+- **Teleport sound/destination:** argument setup moves ECX coordinate reload
+  and LE sites; destination widens DI instead of DX and adds a copy at +0x7f.
+  Recover cross-call lifetimes. `work/terminal-native-next/prep.c`.
+- **Sequence coordinates:** /3r /s /or adds EBP/ECX copies before stores.
+  Preserve incoming values and sector load under pending movement arguments.
+- **Sprite path movement/waypoint:** old whole models regress now-matched frame
+  stores/copies despite similar size. Recover remaining visibility/temp lifetimes
+  while retaining the 32-byte waypoint frame
+  and all eight slots. `work/path-movement-frame-next/`,
+  `work/path-target-next/evidence.json`; do not requalify old sptarg23 by size alone.
+- **Board environment frame:** owner needs 0x2c and player ESP+0x24; private has
+  0x28/+0x20. Wide cursor does not grow it; shade home grows to 0x30 without
+  moving player. Recover the missing slot and ordered reads.
+  `work/board-env-frame-next/REPORT.md`.
+- **Board pulse/teleport/panning:** pulse needs carried EAX/EDX/EBX; teleport
+  uses BX instead of AX and folds signed tag compare; panning adds ECX save and
+  uses whole EBX before the original late BL copy. Recover cursor/carry roles.
+  `work/board-teleport-context-next/REPORT.md`, `work/board-panning-context-next/REPORT.md`.
+- **Board moving/hinge/late motion:** private EBP saves bias fields and alter
+  branches, limits and Y. Recover outgoing rotation arguments, signed low-word
+  bound and callback reload order, retaining sound RET8/rotation RET12.
+  `work/board-moving-context-next/REPORT.md`, `work/board-hinge-context-next/REPORT.md`,
+  `work/board-late-motion-next/REPORT.md`.
+- **Activation/vertical damping:** raw ESI return drops ESI save, shifts event
+  ESP+0x14 to +0x10 and uses EDI for X. Damping uses SETG/SETL, and compound
+  subtraction saves EBX/clobbers live EAX. Preserve actual save/home, ordered
+  pushes and sign result. `work/player-activation-flow-next/REPORT.md`,
+  `work/player-vertical-damping-store-next/REPORT.md`.
+- **Actor profile two:** mode-two private frame 64/caller cleanup differs from
+  frame 48/RET12. Inherited ESP+0x20 is read before write; recover real sector seed,
+  including overlapping sectors. `work/actor-profile-two-mode-two-next/attempt-3/`.
+- **Moving-sprite physics:** frame 0x2c vs 0x30 and EDI vs EAX/AX list index/home;
+  volatile union gives frame 0x28/ESI home. Dword reflection loses wide product.
+  Recover complete frame/index width. `work/moving-sprite-physics-next/REPORT.md`.
+- **Sequence start/classifier:** aggregate homes omit EBP save at 0x11fe2;
+  scalar homes differ. Six CMP/JE pairs match, but rel8 at 0x120f3 is 0x51 vs
+  0x4f because ordinary path is two bytes long. Recover save set and flag/sector
+  path. `work/start-sequence-next/argument-home/REPORT.md`,
+  `work/sequence-classify-next/REPORT.md`.
+- **Mouse-held sprite:** AX centered-flag read destroys index product; byte
+  offset adds base/EAX saves. Keep index for DX mask; drag/Z clamps add extra
+  volatile writes. `work/held-sprite-next/abi-repair/REPORT.md`.
+
+## Menus and gameplay rendering
+
+- **Menu loop entry (`run_menu_loop`)/glyph/main guard:** staging reorders ESI row/count/EDI/EBP,
+  spills loop/font indices, or merges the false-path two-byte JMP. Keep true row/
+  argument lifetimes and branch width. `work/menu-guard-handoff.json`.
+- **Menu entries/loop:** LOCAL52 uses 56 vs 24 locals and Y at ESP+0x34;
+  volatile does not fix Y, and EDI getter frees EDI for other loads. Keep Y live
+  through loop test, X/caption/EBP, height entry/compare and row EAX/EDX/EDI roles.
+  `work/menu-whole-frame-next/proof.json`, `work/menu-live-loop-next/static-findings.json`.
+- **Mouse menu/name editor:** narrower clobber hoists XOR; formatting cleans
+  pushes before row load. Name length goes through ESI too early, losing indexed
+  minus-one terminator. Preserve cleanup and clamp/backspace lifetime.
+  `work/dsh-r2-mouse/v3.json`.
+- **Save preview:** closest model keeps frame/listener but reorders camera,
+  horizon and packed overlay pushes; equal-size alternative fails LE.
+  Recover call lifetimes separately from wide arithmetic.
+- **Video prompt singleton:** EDI/EAX width/height bases differ from EAX/ESI,
+  and invalid mode returns before clamp. Recover registers and invalid edge
+  together. `src/fate/prompt_video_mode.c`, `work/video-spill-layout-next/HANDOFF.md`.
+- **`apply_video_mode`:** Tab is one byte short; Left needs EBP. Default-value
+  identities or EBX/ECX lifetimes recover those encodings but disturb snapshots,
+  table widths or the placed height-tail branch. Pinning width to DI at assignment
+  swaps mode/height homes; at preview it expands the frame from 12 to 16 bytes.
+  Recover snapshot lifetimes/frame before adding more register constraints.
+  `work/apply-video-value-uses-next/HANDOFF.md`.
+- **Split-screen/view routing:** extra saves bias frame by 12; calls reorder
+  volatile Z/horizon. [cx] adds a third argument vs real [ecx]/RET8. Selection
+  changes near JE to short JNE and spills score; preserve inherited F+0x40 on
+  all-INT-MIN paths and carried winner. `work/render-gameplay-view-angle-next/`,
+  `work/render-gameplay-selection-next/REPORT.md`.
+- **Renderer middle/world:** map scale loses ESI player/EBP zoom and uses three
+  divides. World biases inherited frame, caches handle in EAX and masks counts.
+  Recover wide scale/owner roles before clip transfers and pre-draw loops;
+  retain original reads and 200-by-320 orientation.
+  `work/render-gameplay-middle-next/REPORT.md`,
+  `work/render-gameplay-world-corrected-next/attempt-1/placement.json`.
+- **Timed message:** width in EDI shifts JBE two bytes; returning BP does not
+  recover EBP offset/ESI width and adds copies. Keep callback rereads/signed
+  deadline. `work/render-gameplay-timed-offset-next/`.
+- **Weapon overlay:** private EDI save/X home keeps Y in EDI and defers pushes.
+  Recover EAX Y and enabled branch with ordered signed reads/RET8.
+  `work/render-weapon-staging-next/attempt-2/`.

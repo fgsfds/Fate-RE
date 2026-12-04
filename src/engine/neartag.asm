@@ -1,6 +1,5 @@
 ; Trace a direction for tagged walls, sectors, and sprites.
 BITS 32
-ORG 0x51fc1
 
 sintable equ 0x2300a0
 clipsectorlist equ 0x195f50
@@ -14,228 +13,110 @@ tilesizx equ 0x1f2020
 nextspritesect equ 0x1f9ca0
 lintersect equ 0x5261d
 
-neartag_:
+; The remaining instructions retain their original virtual addresses.
+neartag_process_sector equ 0x5209c
+neartag_process_wall equ 0x520e5
+neartag_branch_185 equ 0x52146
+neartag_branch_1b1 equ 0x52172
+neartag_branch_1cd equ 0x5218e
+neartag_branch_1e9 equ 0x521aa
+neartag_branch_1fd equ 0x521be
+neartag_branch_293 equ 0x52254
+neartag_branch_2ab equ 0x5226c
+neartag_branch_31c equ 0x522dd
+neartag_find_queued_sector equ 0x522f0
+neartag_branch_339 equ 0x522fa
+neartag_branch_33e equ 0x522ff
+neartag_advance_wall equ 0x5231d
+neartag_test_wall equ 0x52329
+neartag_process_sprite equ 0x5234a
+neartag_branch_3b7 equ 0x52378
+neartag_test_sprite_tags equ 0x52394
+neartag_branch_47a equ 0x5243b
+neartag_branch_4b1 equ 0x52472
+neartag_branch_574 equ 0x52535
+neartag_branch_582 equ 0x52543
+neartag_branch_591 equ 0x52552
+neartag_branch_59f equ 0x52560
+neartag_advance_sprite equ 0x525e0
+neartag_test_sprite equ 0x525ec
+neartag_restore_stack equ 0x52612
+
+section .neartag_51fc1 align=1 vstart=0x51fc1 follows=.text
     push esi
     push edi
     push ebp
     sub esp, 0x5c
-    mov edi, dword [esp + 0x80]
-    mov dword [esp + 0x40], eax
-    mov dword [esp + 0x28], edx
-    mov dword [esp + 0x20], ebx
-    mov eax, dword [esp + 0x70]
-    mov word [eax], 0xffff
-    mov eax, dword [esp + 0x74]
-    mov word [eax], 0xffff
-    mov eax, dword [esp + 0x78]
-    mov word [eax], 0xffff
-    mov eax, dword [esp + 0x7c]
-    mov dword [eax], 0
-    test cx, cx
-    jl near .restore_stack
-    xor eax, eax
-    mov al, byte [esp + 0x84]
-    cmp eax, 1
-    jl near .restore_stack
-    cmp eax, 3
-    jg near .restore_stack
-    movsx esi, word [esp + 0x6c]
-    lea eax, [esi + 0xa00]
-    and eax, 0x7ff
-    mov ax, word [nosplit eax*2 + sintable]
-    mov ebx, edi
-    cwde
+
+section .neartag_52002 align=1 vstart=0x52002 follows=.neartag_51fc1
+    jl near neartag_restore_stack
+
+section .neartag_52014 align=1 vstart=0x52014 follows=.neartag_52002
+    jl near neartag_restore_stack
+
+section .neartag_5201d align=1 vstart=0x5201d follows=.neartag_52014
+    jg near neartag_restore_stack
+
+section .neartag_5203e align=1 vstart=0x5203e follows=.neartag_5201d
     imul ebx
     shrd eax, edx, 0xe
-    mov edx, dword [esp + 0x40]
-    mov dword [esp + 0x3c], eax
-    add edx, eax
-    lea eax, [esi + 0x800]
-    and eax, 0x7ff
-    mov ax, word [nosplit eax*2 + sintable]
-    cwde
-    mov dword [esp + 0x34], edx
+
+section .neartag_52066 align=1 vstart=0x52066 follows=.neartag_5203e
     imul ebx
     shrd eax, edx, 0xe
-    mov edx, dword [esp + 0x28]
-    mov dword [esp + 0xc], eax
-    mov word [clipsectorlist], cx
-    xor ebx, edi
-    add edx, eax
-    mov dword [esp + 0x2c], ebx
-    mov dword [esp + 0x30], edx
-    xor edx, edx
-    mov ebx, 1
-    mov dword [esp + 0x1c], edx
-    xor edx, edx
-    mov dword [esp + 0x44], ebx
-    mov dword [esp + 0x4c], edx
 
-.process_sector:
-    movsx eax, word [esp + 0x4c]
-    mov ax, word [nosplit eax*2 + clipsectorlist]
-    movsx edx, ax
-    mov dword [esp + 0x54], eax
-    mov eax, edx
-    shl eax, 2
-    add eax, edx
-    mov dx, word [eax*8 + sector]
-    mov ax, word [eax*8 + 0x27c3a2]
-    add eax, edx
-    dec eax
-    mov dword [esp + 0x48], eax
-    movsx eax, dx
-    mov ebp, eax
-    shl ebp, 5
-    mov dword [esp + 0x24], eax
-    add ebp, wall
-    jmp near .test_wall
+section .neartag_520e0 align=1 vstart=0x520e0 follows=.neartag_52066
+    jmp near neartag_test_wall
 
-.process_wall:
-    movsx eax, word [ebp + 8]
-    mov edx, dword [ebp]
-    xor ecx, ecx
-    shl eax, 5
-    mov dword [esp + 0x10], edx
-    add eax, wall
-    mov word [esp + 0x50], cx
-    mov edx, dword [ebp + 4]
-    mov edi, dword [eax]
-    mov esi, dword [eax + 4]
-    mov ax, word [ebp + 0xc]
-    mov dword [esp + 0x38], edx
-    mov dword [esp + 0x58], eax
-    test ax, ax
-    jl short .branch_1b1
-    mov al, byte [esp + 0x84]
-    and al, 1
-    and eax, 0xff
-    je short .branch_185
-    movsx edx, word [esp + 0x58]
-    mov eax, edx
-    shl eax, 2
-    add eax, edx
-    cmp word [eax*8 + 0x27c3c2], 0
-    je short .branch_185
-    mov word [esp + 0x50], 1
+section .neartag_52116 align=1 vstart=0x52116 follows=.neartag_520e0
+    jl short neartag_branch_1b1
 
-.branch_185:
-    mov al, byte [esp + 0x84]
-    and al, 2
-    and eax, 0xff
-    je short .branch_1b1
-    movsx edx, word [esp + 0x58]
-    mov eax, edx
-    shl eax, 2
-    add eax, edx
-    cmp word [eax*8 + 0x27c3c4], 0
-    je short .branch_1b1
-    or byte [esp + 0x50], 1
+section .neartag_52126 align=1 vstart=0x52126 follows=.neartag_52116
+    je short neartag_branch_185
 
-.branch_1b1:
-    mov al, byte [esp + 0x84]
-    and al, 1
-    and eax, 0xff
-    je short .branch_1cd
-    cmp word [ebp + 0x1a], 0
-    je short .branch_1cd
-    or byte [esp + 0x50], 2
+section .neartag_5213d align=1 vstart=0x5213d follows=.neartag_52126
+    je short neartag_branch_185
 
-.branch_1cd:
-    mov al, byte [esp + 0x84]
-    and al, 2
-    and eax, 0xff
-    je short .branch_1e9
-    cmp word [ebp + 0x1c], 0
-    je short .branch_1e9
-    or byte [esp + 0x50], 2
+section .neartag_52154 align=1 vstart=0x52154 follows=.neartag_5213d
+    je short neartag_branch_1b1
 
-.branch_1e9:
-    cmp word [esp + 0x50], 0
-    jne short .branch_1fd
-    cmp word [esp + 0x58], 0
-    jl near .advance_wall
+section .neartag_5216b align=1 vstart=0x5216b follows=.neartag_52154
+    je short neartag_branch_1b1
 
-.branch_1fd:
-    mov eax, dword [esp + 0x10]
-    mov edx, dword [esp + 0x40]
-    mov ebx, dword [esp + 0x28]
-    sub eax, edx
-    mov edx, esi
-    sub edx, ebx
-    mov ebx, eax
-    imul ebx, edx
-    mov ecx, dword [esp + 0x40]
-    mov edx, edi
-    mov eax, dword [esp + 0x38]
-    sub edx, ecx
-    sub eax, dword [esp + 0x28]
-    imul eax, edx
-    cmp ebx, eax
-    jl near .advance_wall
-    mov eax, esp
-    push eax
-    lea eax, [esp + 8]
-    push eax
-    lea eax, [esp + 0x10]
-    push eax
-    push esi
-    push edi
-    mov esi, dword [esp + 0x4c]
-    push esi
-    mov edi, dword [esp + 0x28]
-    push edi
-    mov eax, dword [esp + 0x48]
-    mov edx, dword [esp + 0x4c]
-    push eax
-    mov ecx, dword [esp + 0x54]
-    mov ebx, dword [esp + 0x40]
-    push edx
-    mov eax, dword [esp + 0x64]
-    mov edx, dword [esp + 0x4c]
-    call lintersect
-    cmp eax, 1
-    jne near .advance_wall
-    mov esi, dword [esp + 0x50]
-    test si, si
-    je near .branch_31c
-    mov eax, esi
-    xor ah, ah
-    and al, 1
-    cwde
-    test eax, eax
-    je short .branch_293
-    mov edx, dword [esp + 0x70]
-    mov eax, dword [esp + 0x58]
-    mov word [edx], ax
+section .neartag_52180 align=1 vstart=0x52180 follows=.neartag_5216b
+    je short neartag_branch_1cd
 
-.branch_293:
-    mov eax, dword [esp + 0x50]
-    xor ah, ah
-    and al, 2
-    cwde
-    test eax, eax
-    je short .branch_2ab
-    mov edx, dword [esp + 0x74]
-    mov eax, dword [esp + 0x24]
-    mov word [edx], ax
+section .neartag_52187 align=1 vstart=0x52187 follows=.neartag_52180
+    je short neartag_branch_1cd
 
-.branch_2ab:
-    movsx edx, word [esp + 0x6c]
-    lea eax, [edx + 0x800]
-    mov esi, dword [esp + 4]
-    and eax, 0x7ff
-    mov ebx, dword [esp + 0x28]
-    mov ecx, dword [esp + 0x40]
-    mov di, word [nosplit eax*2 + sintable]
-    lea eax, [edx + 0xa00]
-    sub esi, ebx
-    and eax, 0x7ff
-    movsx edi, di
-    mov dx, word [nosplit eax*2 + sintable]
-    mov eax, dword [esp + 8]
-    movsx ebx, dx
-    sub eax, ecx
+section .neartag_5219c align=1 vstart=0x5219c follows=.neartag_52187
+    je short neartag_branch_1e9
+
+section .neartag_521a3 align=1 vstart=0x521a3 follows=.neartag_5219c
+    je short neartag_branch_1e9
+
+section .neartag_521b0 align=1 vstart=0x521b0 follows=.neartag_521a3
+    jne short neartag_branch_1fd
+
+section .neartag_521b8 align=1 vstart=0x521b8 follows=.neartag_521b0
+    jl near neartag_advance_wall
+
+section .neartag_521ea align=1 vstart=0x521ea follows=.neartag_521b8
+    jl near neartag_advance_wall
+
+section .neartag_5222b align=1 vstart=0x5222b follows=.neartag_521ea
+    jne near neartag_advance_wall
+
+section .neartag_52238 align=1 vstart=0x52238 follows=.neartag_5222b
+    je near neartag_branch_31c
+
+section .neartag_52247 align=1 vstart=0x52247 follows=.neartag_52238
+    je short neartag_branch_293
+
+section .neartag_5225f align=1 vstart=0x5225f follows=.neartag_52247
+    je short neartag_branch_2ab
+
+section .neartag_522b1 align=1 vstart=0x522b1 follows=.neartag_5225f
     imul ebx
     xchg esi, eax
     mov ebx, edx
@@ -243,256 +124,102 @@ neartag_:
     add eax, esi
     adc edx, ebx
     shrd eax, edx, 0xe
-    mov edx, dword [esp + 0x7c]
-    mov dword [edx], eax
-    mov eax, dword [esp + 8]
-    mov dword [esp + 0x34], eax
-    mov eax, dword [esp + 4]
-    mov dword [esp + 0x30], eax
-    mov eax, dword [esp]
-    mov dword [esp + 0x2c], eax
 
-.branch_31c:
-    cmp word [esp + 0x58], 0
-    jl short .advance_wall
-    movsx eax, word [esp + 0x44]
-    mov ebx, dword [esp + 0x58]
-    jmp short .branch_339
+section .neartag_522e3 align=1 vstart=0x522e3 follows=.neartag_522b1
+    jl short neartag_advance_wall
 
-.find_queued_sector:
-    cmp bx, word [nosplit eax*2 + clipsectorlist]
-    je short .branch_33e
+section .neartag_522ee align=1 vstart=0x522ee follows=.neartag_522e3
+    jmp short neartag_branch_339
 
-.branch_339:
-    dec eax
-    test eax, eax
-    jge short .find_queued_sector
+section .neartag_522f8 align=1 vstart=0x522f8 follows=.neartag_522ee
+    je short neartag_branch_33e
 
-.branch_33e:
-    test eax, eax
-    jge short .advance_wall
-    movsx eax, word [esp + 0x44]
-    mov ecx, dword [esp + 0x44]
-    mov edx, dword [esp + 0x58]
-    inc ecx
-    mov word [nosplit eax*2 + clipsectorlist], dx
-    mov dword [esp + 0x44], ecx
+section .neartag_522fd align=1 vstart=0x522fd follows=.neartag_522f8
+    jge short neartag_find_queued_sector
 
-.advance_wall:
-    mov ecx, dword [esp + 0x24]
-    inc ecx
-    add ebp, 0x20
-    mov dword [esp + 0x24], ecx
+section .neartag_52301 align=1 vstart=0x52301 follows=.neartag_522fd
+    jge short neartag_advance_wall
 
-.test_wall:
-    movsx eax, word [esp + 0x48]
-    cmp eax, dword [esp + 0x24]
-    jge near .process_wall
-    movsx eax, word [esp + 0x54]
-    movsx eax, word [nosplit eax*2 + headspritesect]
-    jmp near .test_sprite
+section .neartag_52332 align=1 vstart=0x52332 follows=.neartag_52301
+    jge near neartag_process_wall
 
-.process_sprite:
-    imul esi, esi, 0x2c
-    xor ebx, ebx
-    mov al, byte [esp + 0x84]
-    mov word [esp + 0x50], bx
-    and al, 1
-    add esi, sprite
-    and eax, 0xff
-    je short .branch_3b7
-    cmp word [esi + 0x26], 0
-    je short .branch_3b7
-    mov word [esp + 0x50], 1
+section .neartag_52345 align=1 vstart=0x52345 follows=.neartag_52332
+    jmp near neartag_test_sprite
 
-.branch_3b7:
-    mov al, byte [esp + 0x84]
-    and al, 2
-    and eax, 0xff
-    je short .test_sprite_tags
-    cmp word [esi + 0x28], 0
-    je short .test_sprite_tags
-    or byte [esp + 0x50], 1
+section .neartag_52368 align=1 vstart=0x52368 follows=.neartag_52345
+    je short neartag_branch_3b7
 
-.test_sprite_tags:
-    cmp word [esp + 0x50], 0
-    je near .advance_sprite
-    mov eax, dword [esi]
-    mov dword [esp + 0x10], eax
-    mov eax, dword [esi + 4]
-    mov dword [esp + 0x38], eax
-    mov eax, dword [esi + 8]
-    mov ebp, dword [esp + 0x40]
-    mov dword [esp + 0x18], eax
-    mov eax, dword [esp + 0x10]
-    mov edx, dword [esp + 0x3c]
-    sub eax, ebp
-    imul eax, edx
-    mov ebx, dword [esp + 0x28]
-    mov edx, dword [esp + 0x38]
-    mov ecx, dword [esp + 0xc]
-    sub edx, ebx
-    imul edx, ecx
-    lea edi, [eax + edx]
-    test edi, edi
-    jle near .advance_sprite
-    mov eax, dword [esp + 0x3c]
-    imul eax, eax
-    mov ebp, ecx
-    imul ebp, ecx
-    add ebp, eax
-    je near .advance_sprite
-    mov eax, dword [esp + 0x1c]
-    mov ecx, ebp
-    mov ebx, edi
+section .neartag_5236f align=1 vstart=0x5236f follows=.neartag_52368
+    je short neartag_branch_3b7
+
+section .neartag_52386 align=1 vstart=0x52386 follows=.neartag_5236f
+    je short neartag_test_sprite_tags
+
+section .neartag_5238d align=1 vstart=0x5238d follows=.neartag_52386
+    je short neartag_test_sprite_tags
+
+section .neartag_5239a align=1 vstart=0x5239a follows=.neartag_5238d
+    je near neartag_advance_sprite
+
+section .neartag_523db align=1 vstart=0x523db follows=.neartag_5239a
+    jle near neartag_advance_sprite
+
+section .neartag_523ef align=1 vstart=0x523ef follows=.neartag_523db
+    je near neartag_advance_sprite
+
+section .neartag_523fd align=1 vstart=0x523fd follows=.neartag_523ef
     imul ebx
     idiv ecx
-    mov edx, dword [esp + 0x20]
-    add edx, eax
-    mov dword [esp], edx
-    movsx eax, word [esi + 0xe]
-    movsx edx, word [nosplit eax*2 + tilesizy]
-    xor eax, eax
-    mov al, byte [esi + 0x15]
-    imul eax, edx
-    mov dx, word [esi + 0xc]
-    xor dh, dh
-    and dl, 0x80
-    movsx edx, dx
-    test edx, edx
-    je short .branch_47a
-    mov ebx, dword [esp + 0x18]
-    lea edx, [eax + eax]
-    add ebx, edx
-    mov dword [esp + 0x18], ebx
 
-.branch_47a:
-    movsx edx, word [esi + 0xe]
-    shl edx, 2
+section .neartag_5242c align=1 vstart=0x5242c follows=.neartag_523fd
+    je short neartag_branch_47a
+
+section .neartag_52442 align=1 vstart=0x52442 follows=.neartag_5242c
     test byte [edx + picanm+2], 0xff
-    je short .branch_4b1
+    je short neartag_branch_4b1
     mov edx, dword [edx + picanm]
-    sar edx, 0x10
-    xor ebx, ebx
-    and edx, 0xff
-    mov bl, byte [esi + 0x15]
-    movsx edx, dl
-    imul edx, ebx
-    mov ecx, dword [esp + 0x18]
-    shl edx, 2
-    sub ecx, edx
-    mov dword [esp + 0x18], ecx
 
-.branch_4b1:
-    mov edx, dword [esp]
-    mov ebx, dword [esp + 0x18]
-    cmp edx, ebx
-    jg near .advance_sprite
-    shl eax, 2
-    mov edx, ebx
-    mov ecx, dword [esp]
-    sub edx, eax
-    cmp edx, ecx
-    jg near .advance_sprite
-    mov eax, dword [esp + 0x38]
-    mov edx, dword [esp + 0x28]
-    mov ebx, dword [esp + 0x3c]
-    sub eax, edx
-    imul eax, ebx
-    mov ecx, dword [esp + 0x40]
-    mov edx, dword [esp + 0x10]
-    sub edx, ecx
-    imul edx, dword [esp + 0xc]
-    sub eax, edx
-    mov ecx, ebp
-    mov ebx, eax
-    mov eax, dword [esp + 0x3c]
+section .neartag_5247b align=1 vstart=0x5247b follows=.neartag_52442
+    jg near neartag_advance_sprite
+
+section .neartag_5248d align=1 vstart=0x5248d follows=.neartag_5247b
+    jg near neartag_advance_sprite
+
+section .neartag_524bd align=1 vstart=0x524bd follows=.neartag_5248d
     imul ebx
     idiv ecx
-    mov dword [esp + 0x14], eax
-    mov eax, dword [esp + 0xc]
+
+section .neartag_524c9 align=1 vstart=0x524c9 follows=.neartag_524bd
     imul ebx
     idiv ecx
-    imul eax, eax
-    mov ebx, dword [esp + 0x14]
-    imul ebx, ebx
-    add ebx, eax
-    movsx eax, word [esi + 0xe]
-    movsx edx, word [nosplit eax*2 + tilesizx]
-    xor eax, eax
-    mov al, byte [esi + 0x14]
-    imul eax, edx
-    imul eax, eax
-    sar eax, 7
-    cmp ebx, eax
-    jg near .advance_sprite
-    mov eax, dword [esp + 0x3c]
-    mov ebx, edi
+
+section .neartag_524f5 align=1 vstart=0x524f5 follows=.neartag_524c9
+    jg near neartag_advance_sprite
+
+section .neartag_52501 align=1 vstart=0x52501 follows=.neartag_524f5
     imul ebx
     idiv ecx
-    mov edx, dword [esp + 0x40]
-    add edx, eax
-    mov eax, dword [esp + 0xc]
-    mov dword [esp + 8], edx
+
+section .neartag_52513 align=1 vstart=0x52513 follows=.neartag_52501
     imul ebx
     idiv ecx
-    mov edx, dword [esp + 0x28]
-    mov esi, dword [esp + 0x40]
-    add edx, eax
-    mov eax, dword [esp + 8]
-    mov edi, dword [esp + 0x28]
-    sub eax, esi
-    mov dword [esp + 4], edx
-    test eax, eax
-    jns short .branch_574
-    neg eax
 
-.branch_574:
-    mov edx, eax
-    mov eax, dword [esp + 4]
-    sub eax, edi
-    test eax, eax
-    jns short .branch_582
-    neg eax
+section .neartag_52531 align=1 vstart=0x52531 follows=.neartag_52513
+    jns short neartag_branch_574
 
-.branch_582:
-    lea ebx, [edx + eax]
-    mov eax, dword [esp + 0x34]
-    sub eax, esi
-    test eax, eax
-    jns short .branch_591
-    neg eax
+section .neartag_5253f align=1 vstart=0x5253f follows=.neartag_52531
+    jns short neartag_branch_582
 
-.branch_591:
-    mov edx, eax
-    mov eax, dword [esp + 0x30]
-    sub eax, edi
-    test eax, eax
-    jns short .branch_59f
-    neg eax
+section .neartag_5254e align=1 vstart=0x5254e follows=.neartag_5253f
+    jns short neartag_branch_591
 
-.branch_59f:
-    add eax, edx
-    cmp ebx, eax
-    jge short .advance_sprite
-    mov edx, dword [esp + 0x78]
-    mov eax, dword [esp + 0x24]
-    mov word [edx], ax
-    movsx edx, word [esp + 0x6c]
-    lea eax, [edx + 0x800]
-    and eax, 0x7ff
-    mov ebx, dword [esp + 0x40]
-    mov ebp, dword [esp + 4]
-    mov si, word [nosplit eax*2 + sintable]
-    lea eax, [edx + 0xa00]
-    sub ebp, edi
-    and eax, 0x7ff
-    movsx edi, si
-    mov dx, word [nosplit eax*2 + sintable]
-    mov eax, dword [esp + 8]
-    mov esi, ebp
-    sub eax, ebx
-    movsx ebx, dx
+section .neartag_5255c align=1 vstart=0x5255c follows=.neartag_5254e
+    jns short neartag_branch_59f
+
+section .neartag_52564 align=1 vstart=0x52564 follows=.neartag_5255c
+    jge short neartag_advance_sprite
+
+section .neartag_525b4 align=1 vstart=0x525b4 follows=.neartag_52564
     imul ebx
     xchg esi, eax
     mov ebx, edx
@@ -500,33 +227,14 @@ neartag_:
     add eax, esi
     adc edx, ebx
     shrd eax, edx, 0xe
-    mov edx, dword [esp + 0x7c]
-    mov dword [edx], eax
-    mov eax, dword [esp + 8]
-    mov dword [esp + 0x34], eax
-    mov eax, dword [esp + 4]
-    mov dword [esp + 0x30], eax
-    mov eax, dword [esp]
-    mov dword [esp + 0x2c], eax
 
-.advance_sprite:
-    mov eax, dword [esp + 0x24]
-    movsx eax, word [nosplit eax*2 + nextspritesect]
+section .neartag_525f6 align=1 vstart=0x525f6 follows=.neartag_525b4
+    jge near neartag_process_sprite
 
-.test_sprite:
-    mov dword [esp + 0x24], eax
-    mov esi, dword [esp + 0x24]
-    test esi, esi
-    jge near .process_sprite
-    mov eax, dword [esp + 0x4c]
-    inc eax
-    mov edx, dword [esp + 0x44]
-    mov dword [esp + 0x4c], eax
-    cmp ax, dx
-    jl near .process_sector
+section .neartag_5260c align=1 vstart=0x5260c follows=.neartag_525f6
+    jl near neartag_process_sector
 
-.restore_stack:
-    xor eax, eax
+section .neartag_52614 align=1 vstart=0x52614 follows=.neartag_5260c
     add esp, 0x5c
     pop ebp
     pop edi

@@ -60,40 +60,9 @@ drawmaskwall_:
     push esi
     push edi
     push ebp
-    sub esp, 0x14
-    movsx ebp, ax
-    movsx ebp, word [nosplit ebp*2 + maskwall]
-    movsx eax, word [nosplit ebp*2 + scan_sector]
-    mov dword [esp + 8], eax
-    mov edx, eax
-    shl eax, 2
-    movsx edi, word [nosplit ebp*2 + scan_wall]
-    add eax, edx
-    mov edx, sector
-    shl eax, 3
-    shl edi, 5
-    add edx, eax
-    add edi, wall
-    mov dword [esp + 0xc], edx
-    movsx edx, word [edi + 0xc]
-    mov eax, edx
-    shl eax, 2
-    add eax, edx
-    shl eax, 3
-    mov ebx, dword [esp + 0xc]
-    add eax, sector
-    mov ecx, dword [ebx + 4]
-    mov edx, dword [eax + 4]
-    cmp edx, ecx
-    jg short .branch_069
-    mov edx, ecx
 
-.branch_069:
-    mov ebx, dword [esp + 0xc]
-    mov dword [esp], edx
-    mov edx, dword [eax + 8]
-    mov esi, dword [ebx + 8]
-    cmp edx, esi
+; C prepares the original portal frame and computes the height comparison.
+section .portal_upper_wallmost align=1 vstart=0x4d20b follows=.text
     jge short .branch_07e
     mov eax, edx
     jmp short .branch_080
@@ -101,203 +70,46 @@ drawmaskwall_:
 .branch_07e:
     mov eax, esi
 
-.branch_080:
-    mov ebx, dword [esp + 8]
-    mov dword [esp + 4], eax
-    mov edx, ebp
-    xor ecx, ecx
-    mov eax, uwall
-    call wallmost
-    mov eax, engine_1a3e60
-    mov edx, ebp
-    movsx ebx, word [edi + 0xc]
-    xor ecx, ecx
-    call wallmost
-    mov eax, dword [ebp*4 + xb1]
-    jmp short .branch_0cc
-
-.branch_0b1:
-    lea edx, [eax + eax]
-    mov bx, word [edx + engine_1a3e60]
-    cmp bx, word [edx + uwall]
-    jle short .branch_0cb
-    mov word [edx + uwall], bx
-
-.branch_0cb:
-    inc eax
-
-.branch_0cc:
-    mov esi, ebp
-    shl esi, 2
-    cmp eax, dword [esi + xb2]
-    jle short .branch_0b1
-    mov ecx, 1
-    mov ebx, dword [esp + 8]
-    mov eax, dwall
-    mov edx, ebp
-    call wallmost
-    mov ecx, 1
-    mov eax, engine_19f360
-    mov edx, ebp
-    movsx ebx, word [edi + 0xc]
-    call wallmost
-    mov eax, dword [esi + xb1]
-    jmp short .branch_126
-
-.branch_10b:
-    lea edx, [eax + eax]
-    mov bx, word [edx + engine_19f360]
-    cmp bx, word [edx + dwall]
-    jge short .branch_125
-    mov word [edx + dwall], bx
-
-.branch_125:
-    inc eax
-
-.branch_126:
-    cmp eax, dword [ebp*4 + xb2]
-    jle short .branch_10b
-    mov edx, edi
-    mov eax, ebp
-    call prepwall
-    movsx eax, word [edi + 0xe]
-    mov dword [globalorientation], eax
-    mov ax, word [edi + 0x12]
-    mov word [globalpicnum], ax
-    cwde
-    test eax, 0xfffff000
-    je short .branch_15c
-    xor esi, esi
-    mov word [globalpicnum], si
-
-.branch_15c:
-    xor eax, eax
-    mov al, byte [edi + 0x18]
-    mov dword [globalxpanning], eax
-    xor eax, eax
-    mov al, byte [edi + 0x19]
-    mov dword [globalypanning], eax
-    movsx eax, word [globalpicnum]
-    test byte [eax*4 + picanm], 0xc0
+.branch_080 equ 0x4d213
+; C supplies the tile guard, panning, and animation flag test.
+section .animation align=1 vstart=0x4d312 follows=.portal_upper_wallmost
     je short .branch_19b
-    movsx edx, word [nosplit ebp*2 + scan_wall]
-    add edx, 0x4000
-    call animateoffs
-    add word [globalpicnum], ax
 
-.branch_19b:
-    movsx eax, byte [edi + 0x14]
-    mov dword [globalshade], eax
-    mov eax, dword [engine_286a9c]
-    mov dword [globvis], eax
-    mov eax, dword [esp + 0xc]
-    mov bh, byte [eax + 0x20]
-    test bh, bh
+.branch_19b equ 0x4d32e
+; C supplies the base visibility, coefficient, and tile scaling.
+section .visibility_exit align=1 vstart=0x4d34a follows=.animation
     je short .branch_1d1
-    mov al, bh
-    add al, 0x10
-    xor ebx, ebx
-    mov bl, al
-    mov eax, dword [globvis]
+
+section .visibility_product align=1 vstart=0x4d359 follows=.visibility_exit
     imul ebx
     shrd eax, edx, 4
-    mov dword [globvis], eax
 
-.branch_1d1:
-    xor eax, eax
-    mov al, byte [edi + 0x15]
-    mov dword [globalpal], eax
-    movsx eax, word [globalpicnum]
-    xor edx, edx
-    mov dl, byte [eax + picsiz]
-    sar edx, 4
-    mov word [engine_289146], dx
-    movsx edx, word [nosplit eax*2 + move_tile_heights]
-    movsx eax, word [engine_289146]
-    cmp edx, dword [eax*4 + pow2long]
-    je short .branch_213
-    inc word [engine_289146]
-
-.branch_213:
-    mov eax, 0x20
-    mov cx, word [engine_289146]
-    sub eax, ecx
-    mov word [engine_289146], ax
-    movsx ecx, word [engine_289146]
-    xor eax, eax
-    sub ecx, 0x13
-    mov al, byte [edi + 0x17]
-    shl eax, cl
-    mov cl, byte [globalorientation]
-    mov dword [globalyscale], eax
-    test cl, 4
+.branch_1d1 equ 0x4d364
+section .scale_ceiling_entry align=1 vstart=0x4d3d9 follows=.visibility_product
     jne short .branch_25d
-    mov edx, dword [esp]
-    mov eax, dword [engine_286ad8]
-    mov ebx, dword [globalyscale]
-    sub eax, edx
-    imul eax, ebx
+
+section .scale_floor_entry align=1 vstart=0x4d3ee follows=.scale_ceiling_entry
     jmp short .branch_271
 
-.branch_25d:
-    mov esi, dword [esp + 4]
-    mov eax, dword [engine_286ad8]
-    mov edi, dword [globalyscale]
-    sub eax, esi
-    imul eax, edi
+.branch_25d equ 0x4d3f0
 
-.branch_271:
-    shl eax, 8
-    mov dword [globalzd], eax
-    mov eax, dword [globalypanning]
-    mov ecx, dword [globalzd]
-    shl eax, 0x18
-    add ecx, eax
-    mov dword [globalzd], ecx
-    test byte [engine_286a85], 1
-    je short .branch_2b4
-    mov esi, dword [globalyscale]
-    mov edi, dword [globalzd]
-    neg esi
-    neg edi
-    mov dword [globalyscale], esi
-    mov dword [globalzd], edi
-
-.branch_2b4:
-    mov eax, dword [engine_140b1]
-    dec eax
-    mov dword [esp + 0x10], eax
+.branch_271 equ 0x4d404
+; The depth and vertical flip block comes from C.
+.branch_2b4 equ 0x4d447
+section .occlusion align=1 vstart=0x4d451 follows=.scale_floor_entry
     jmp near .branch_452
 
-.branch_2c3:
-    mov esi, dword [eax*4 + engine_1d5560]
-    mov ecx, esi
-    shl ecx, 2
-    mov edx, dword [ebx + xb2]
-    cmp edx, dword [ecx + xb1]
+.branch_2c3 equ 0x4d456
+; C supplies the overlap checks. Preserve their original near exits.
+section .occlusion_left_exit align=1 vstart=0x4d46e follows=.occlusion
     jl near .branch_44e
-    mov eax, dword [ecx + xb2]
-    cmp eax, dword [ebx + xb1]
-    jl near .branch_44e
-    mov edx, ebp
-    mov eax, esi
-    call wallfront
-    test eax, eax
-    jne near .branch_44e
-    mov eax, dword [ecx + xb1]
-    mov edx, dword [ebx + xb1]
-    cmp eax, edx
-    jg short .branch_316
-    mov eax, edx
 
-.branch_316:
-    mov ecx, esi
-    mov edx, ebp
-    shl ecx, 2
-    shl edx, 2
-    mov ebx, dword [ecx + xb2]
-    mov edi, dword [edx + xb2]
-    cmp ebx, edi
+section .occlusion_wallfront align=1 vstart=0x4d480 follows=.occlusion_left_exit
+    jl near .branch_44e
+section .occlusion_wallfront_exit align=1 vstart=0x4d491 follows=.occlusion_wallfront
+    jne near .branch_44e
+; C selects the left endpoint and loads and compares the right bounds.
+section .occlusion_intersection_select align=1 vstart=0x4d4c1 follows=.occlusion_wallfront_exit
     jge short .branch_334
     mov ecx, ebx
     jmp short .branch_336
@@ -305,188 +117,109 @@ drawmaskwall_:
 .branch_334:
     mov ecx, edi
 
-.branch_336:
-    mov edx, dword [esp + 0x10]
-    mov dl, byte [edx + engine_1db5e0]
-    mov edi, ecx
-    cmp dl, 1
+.branch_336 equ 0x4d4c9
+.branch_367 equ 0x4d4fa
+; C supplies the mode predicates and clip profile offsets.
+section .occlusion_zero_dispatch align=1 vstart=0x4d4d8 follows=.occlusion_intersection_select
     jb short .branch_367
-    mov ecx, dword [esp + 0x10]
-    shl esi, 2
-    add ecx, ecx
-    cmp dl, 1
+
+section .occlusion_upper_dispatch align=1 vstart=0x4d4e6 follows=.occlusion_zero_dispatch
     jbe near .branch_3e6
-    cmp dl, 2
+
+section .occlusion_lower_dispatch align=1 vstart=0x4d4ef follows=.occlusion_upper_dispatch
     je near .branch_41b
     jmp near .branch_44e
 
-.branch_367:
-    test dl, dl
+section .occlusion_zero_exit align=1 vstart=0x4d4fc follows=.occlusion_lower_dispatch
     jne near .branch_44e
-    cmp eax, ecx
+
+section .occlusion_empty_exit align=1 vstart=0x4d504 follows=.occlusion_zero_exit
     jg near .branch_44e
-    mov edx, ebp
-    shl edx, 2
-    cmp eax, dword [edx + xb1]
+
+.branch_390 equ 0x4d523
+; C supplies the bounds comparisons and prepares the fill registers.
+section .occlusion_left_coverage_exit align=1 vstart=0x4d515 follows=.occlusion_empty_exit
     jne short .branch_390
-    cmp ecx, dword [edx + xb2]
+
+section .occlusion_right_coverage_exit align=1 vstart=0x4d51d follows=.occlusion_left_coverage_exit
     je near .branch_52f
 
-.branch_390:
-    mov ecx, edi
-    sub ecx, eax
-    mov edi, dwall
-    add ecx, ecx
-    add eax, eax
-    add ecx, 2
-    add edi, eax
-    xor eax, eax
-    cmp ecx, 4
+    ; C supplies the fill count tests and arithmetic.
+.branch_3af equ 0x4d542
+.branch_3b6 equ 0x4d549
+.branch_3cd equ 0x4d560
+.branch_3db equ 0x4d56e
+
+section .occlusion_fill align=1 vstart=0x4d53a follows=.occlusion_right_coverage_exit
     jae short .branch_3b6
-    test cl, 1
+
+section .fill_odd_byte align=1 vstart=0x4d53f follows=.occlusion_fill
     je short .branch_3af
     stosb
 
-.branch_3af:
-    shr ecx, 1
+section .fill_short_words align=1 vstart=0x4d544 follows=.fill_odd_byte
     db 0xf3                       ; REP precedes the operand-size prefix
     stosw
     jmp short .branch_3e1
-
-.branch_3b6:
     test edi, 1
     je short .branch_3c0
     stosb
-    dec ecx
 
+section .fill_align_word align=1 vstart=0x4d553 follows=.fill_short_words
 .branch_3c0:
     test edi, 2
     je short .branch_3cd
     stosw
-    sub ecx, 2
 
-.branch_3cd:
-    mov ebx, ecx
-    shr ecx, 2
+section .fill_dwords align=1 vstart=0x4d565 follows=.fill_align_word
     rep stosd
-    test bl, 2
+
+section .fill_tail_word align=1 vstart=0x4d56a follows=.fill_dwords
     je short .branch_3db
     stosw
 
-.branch_3db:
-    test bl, 1
+section .fill_tail_byte align=1 vstart=0x4d571 follows=.fill_tail_word
     je short .branch_3e1
     stosb
 
 .branch_3e1:
     jmp near .branch_44e
 
-.branch_3e6:
-    movsx ecx, word [ecx + engine_1da560]
-    sub ecx, dword [esi + xb1]
+.branch_3e6 equ 0x4d579
+; C computes the signed profile deltas for both merge loops.
+section .occlusion_upper_merge_jump align=1 vstart=0x4d586 follows=.fill_tail_byte
     jmp short .branch_415
 
-.branch_3f5:
-    lea ebx, [ecx + eax]
-    add ebx, ebx
-    mov si, word [ebx + engine_1a8960]
-    lea edx, [eax + eax]
-    cmp si, word [edx + uwall]
-    jle short .branch_414
-    mov word [edx + uwall], si
-
-.branch_414:
-    inc eax
-
-.branch_415:
-    cmp eax, edi
-    jle short .branch_3f5
+.branch_415 equ 0x4d5a8
+; The upper merge loop is supplied by C.
+section .occlusion_lower_entry align=1 vstart=0x4d5ac follows=.occlusion_upper_merge_jump
     jmp short .branch_44e
 
-.branch_41b:
-    movsx ecx, word [ecx + engine_1da560]
-    sub ecx, dword [esi + xb1]
+.branch_41b equ 0x4d5ae
+section .occlusion_lower_merge_jump align=1 vstart=0x4d5bb follows=.occlusion_lower_entry
     jmp short .branch_44a
 
-.branch_42a:
-    lea edx, [ecx + eax]
-    add edx, edx
-    mov si, word [edx + engine_1a8960]
-    lea ebx, [eax + eax]
-    cmp si, word [ebx + dwall]
-    jge short .branch_449
-    mov word [ebx + dwall], si
-
-.branch_449:
-    inc eax
-
-.branch_44a:
-    cmp eax, edi
-    jle short .branch_42a
-
-.branch_44e:
-    dec dword [esp + 0x10]
-
-.branch_452:
-    mov ebx, ebp
-    mov eax, dword [esp + 0x10]
-    shl ebx, 2
-    test eax, eax
+.branch_44a equ 0x4d5dd
+; The lower merge loop falls through directly to the common advance.
+.branch_44e equ 0x4d5e1
+.branch_452 equ 0x4d5e5
+section .occlusion_advance align=1 vstart=0x4d5f0 follows=.occlusion_lower_merge_jump
     jge near .branch_2c3
-    movsx eax, word [engine_28912a]
-    cmp eax, 1
-    jl short .branch_4d1
-    mov eax, dword [engine_14187]
-    cmp eax, dword [ebx + xb1]
-    jl short .branch_4d1
-    cmp eax, dword [ebx + xb2]
-    jg short .branch_4d1
-    add eax, eax
-    mov esi, dword [engine_2863cc]
-    movsx edx, word [eax + uwall]
-    cmp edx, esi
-    jg short .branch_4d1
-    movsx eax, word [eax + dwall]
-    cmp eax, esi
-    jl short .branch_4d1
-    mov eax, dword [esp + 8]
-    mov word [engine_289124], ax
-    mov ax, word [nosplit ebp*2 + scan_wall]
-    mov edi, 4
-    mov word [engine_289128], ax
-    mov eax, 1
-    mov word [engine_289122], di
-    mov word [engine_28912a], ax
 
-.branch_4d1:
-    mov al, byte [globalorientation]
-    test al, 0x80
+; C checks and records the picked wall and tests the raster flags.
+.branch_4d1 equ 0x4d664
+.branch_503 equ 0x4d696
+.branch_51c equ 0x4d6af
+.branch_52f equ 0x4d6c2
+
+section .raster_select align=1 vstart=0x4d66b follows=.occlusion_advance
     jne short .branch_503
-    push lwall
-    mov ecx, dwall
-    mov ebx, uwall
-    push swall
-    mov edx, dword [ebp*4 + xb2]
-    mov eax, dword [ebp*4 + xb1]
-    call maskwallscan
+
+section .raster_opaque_exit align=1 vstart=0x4d694 follows=.raster_select
     jmp short .branch_52f
 
-.branch_503:
-    test al, 0x80
+section .raster_translucent_check align=1 vstart=0x4d698 follows=.raster_opaque_exit
     je short .branch_51c
-    test byte [engine_286a85], 2
-    je short .branch_517
-    call settransreverse
-    jmp short .branch_51c
 
-.branch_517:
-    call settransnormal
-
-.branch_51c:
-    mov edx, dword [ebp*4 + xb2]
-    mov eax, dword [ebp*4 + xb1]
-    call transmaskwallscan
-
-.branch_52f:
-    add esp, 0x14
+section .raster_return align=1 vstart=0x4d6c5 follows=.raster_translucent_check
     jmp near transmaskvline_restore

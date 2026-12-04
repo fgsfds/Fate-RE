@@ -1,0 +1,152 @@
+{
+  "size": 47,
+  "sha256": "994d226bf3cf4803724c5d26b35427a42713603932cea4c5fa62c6343874cd75",
+  "publics": [
+    [
+      1,
+      0,
+      "vertical_target_load_clock_"
+    ],
+    [
+      1,
+      7,
+      "vertical_target_before_deadline_"
+    ],
+    [
+      1,
+      22,
+      "vertical_target_load_z_"
+    ],
+    [
+      1,
+      29,
+      "vertical_target_above_z_"
+    ],
+    [
+      1,
+      36,
+      "vertical_target_add_acceleration_"
+    ],
+    [
+      1,
+      44,
+      "vertical_target_delta_"
+    ]
+  ],
+  "externals": [
+    null,
+    "_vertical_target_clock",
+    "_vertical_target_deadline",
+    "_vertical_target_z",
+    "_vertical_target_velocity"
+  ],
+  "flat_groups": [
+    2
+  ],
+  "fixups": [
+    [
+      2,
+      "_vertical_target_clock",
+      false,
+      0
+    ],
+    [
+      9,
+      "_vertical_target_deadline",
+      false,
+      0
+    ],
+    [
+      24,
+      "_vertical_target_z",
+      false,
+      0
+    ],
+    [
+      38,
+      "_vertical_target_velocity",
+      false,
+      0
+    ]
+  ],
+  "data": {
+    "_vertical_target_clock": 487608,
+    "_vertical_target_deadline": 405212,
+    "_vertical_target_z": 371996,
+    "_vertical_target_velocity": 405324
+  },
+  "functions": {},
+  "owner_bounds": [
+    178858,
+    178950
+  ],
+  "owner_boundaries": [
+    178858,
+    178864,
+    178870,
+    178872,
+    178878,
+    178880,
+    178882,
+    178889,
+    178891,
+    178893,
+    178895,
+    178897,
+    178900,
+    178902,
+    178905,
+    178911,
+    178913,
+    178919,
+    178925,
+    178928,
+    178930,
+    178936,
+    178938,
+    178940,
+    178942,
+    178944,
+    178950
+  ],
+  "continuations": {},
+  "branches": [],
+  "sections": [
+    [
+      "vertical_target_clock_ebp",
+      0,
+      6,
+      178858
+    ],
+    [
+      "vertical_target_deadline_cmp",
+      7,
+      13,
+      178864
+    ],
+    [
+      "vertical_target_z_ebp",
+      22,
+      28,
+      178872
+    ],
+    [
+      "vertical_target_z_cmp",
+      29,
+      31,
+      178878
+    ],
+    [
+      "vertical_target_add_96",
+      36,
+      43,
+      178882
+    ],
+    [
+      "vertical_target_z_delta",
+      44,
+      46,
+      178893
+    ]
+  ]
+}

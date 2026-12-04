@@ -1,0 +1,36 @@
+{
+  "size": 24,
+  "sha256": "452bbc0753153ba2ebceea4d3c8e4933247e8518f49be2ed4402ddeaec468d04",
+  "publics": [
+    [
+      1,
+      0,
+      "sequence_positive_tile_"
+    ]
+  ],
+  "externals": [
+    null,
+    "_start_sequence_rows"
+  ],
+  "flat_groups": [
+    2
+  ],
+  "fixups": [
+    [
+      11,
+      "_start_sequence_rows",
+      false,
+      0
+    ]
+  ],
+  "sections": [
+    [
+      "sequence_start_tile_predicate",
+      0,
+      18,
+      73923
+    ]
+  ],
+  "continuations": {},
+  "branches": []
+}

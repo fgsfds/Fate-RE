@@ -1,0 +1,1000 @@
+# Source below src/ (without .c), DOS object basename, optional complete flags.
+# Default: /4r /s /or /bt=dos. Placement/ABI evidence stays in the verifiers.
+# Research candidates are compiled, not automatically accepted into coverage.
+# Board initializer variants are expanded by restoration_build.load_units().
+engine/krand krand
+engine/spriteinsert insert
+engine/clipinsidebox clbox
+engine/clipinsideboxline clipline
+engine/inside inside
+engine/animateoffs animate
+engine/getmousevalues mouse
+engine/lastwall lastwall
+engine/spritewallfront sprfront
+engine/updatesector updsect
+engine/alignslopes slopes
+engine/allocatepermanenttile alloctil
+cache/agecache agecache
+cache/allocache allocach
+cache/initcache initcach
+cache/messages cachemsg
+cache/messages_const cachecon /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
+cache/klseek klseek
+cache/kfilelength kfilelen
+cache/kclose kclose
+engine/pixels pixels
+cache/uninitgroupfile uninitgr
+cache/kopen4load kopen4
+cache/kread kread
+cache/initgroupfile initgr
+cache/reportandexit report
+engine/editor16 editor16 /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
+engine/clippoly4 clippoly
+cache/cacheprefix cacheprf /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
+cache/cachelayout cachelay /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
+cache/cacheunit cacheunt /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
+fate/remove_listed_sprite remove
+fate/add_listed_sprite add
+fate/move_listed_sprite movelist
+engine/stereo stereo
+network/initcrc initcrc
+network/convalloc32 convallo
+network/uninstallbicomhandlers uninstbc
+engine/raytrace raytrace
+engine/clipadd clipadd
+engine/ceilscan ceilscan
+engine/ceilspr ceilspr
+fate/advance_sequences advance
+fate/append_sprite_event event
+fate/start_sequence startseq
+fate/melee_trigger melee
+fate/activate_crush_sector crushact
+fate/crush_dispatch crdisp
+fate/interpolation interp
+fate/interpolation_draw intdraw
+fate/interpolation_restore intrest
+fate/update_audio updaudio
+fate/audio_volume avol
+fate/audio_attenuation audatten
+fate/audio_pan audiopan
+fate/audio_shutdown audshut
+fate/restore_keyboard_interrupt kbdrest
+fate/install_keyboard_interrupt kbdinst
+fate/audio_flags audflags
+fate/disabled_positioned_sound sndstub
+fate/game_error gamerr
+fate/device_state devices
+fate/cd_detect cddetect
+fate/cd_requests cdcmds
+fate/cd_playback cdplay
+fate/cd_pause togglect
+fate/serial_shutdown serstop
+fate/network_join_request joinnet
+fate/discard_board_sprites disboard
+fate/save_board_sprites savboard
+fate/restore_level_modifications levrest
+fate/save_level_modifications levsave
+fate/network_socket ipxsock
+fate/network_initialize initnet /4r /s /bt=dos
+fate/parse_video_mode vidparse
+fate/prompt_video_settings prvset
+fate/sprite_navigation_data navdata
+fate/cd_track_play cdlaunch
+fate/cd_track_info cdinfo
+fate/cd_initialize cdinit
+fate/real_mode_interrupt rmsim
+fate/dpmi_real_mode_interrupt dpmirm
+fate/dpmi_real_mode_far_call dpmifar
+fate/cd_track_navigation cdskip
+fate/dos_memory dosmem
+fate/float_sprite_spawn floatnew
+fate/sprite_collision_move mvspr
+fate/float_sprite_update floupd
+runtime/library_helpers rtleaf
+runtime/random randcrt
+runtime/crt_argument_noop crtnop
+runtime/timer_vector_noop tvnoop
+runtime/discard_stack_check_argument discstk
+runtime/graphics_planar_steps gfxstep
+runtime/graphics_byte_steps gfxbyte
+runtime/dos_runtime_state dosstate
+runtime/integer_abs intabs
+runtime/uppercase_strings rtstr
+runtime/string_format_helpers strmore
+runtime/formatted_output printfmt
+runtime/float_fallback fltfback
+runtime/sprintf_putc printput
+runtime/dos_interrupt_helpers rtirq
+runtime/dos_exit exitwrap
+runtime/dos_descriptor_mode iomode
+runtime/stdio_helpers stdwrap
+runtime/allocate_stream alstream
+runtime/seek_within_buffer bufseek /4r /s /bt=dos
+runtime/atoi rtatoi /4r /s /os /bt=dos
+runtime/string_length rtstrlen /4r /s /or /os /ms /r /bt=dos
+runtime/strstr strfind /3r /s /bt=dos
+runtime/memory_copy rtmemcpy /4r /s /or /ot /ms /r /bt=dos
+runtime/far_memory_copy rtfmemcp /4r /s /or /ot /ms /r /bt=dos
+runtime/dos_path_helpers dospath
+runtime/dos_search_status dossstat
+runtime/dos_dta_copy dosdta
+runtime/dos_stream_write dwrite
+runtime/software_u32_float u32float
+runtime/software_i32_float i32float
+runtime/software_float_truncate flttrunc
+runtime/software_float_widen fltwiden /4r /s /or /bt=dos
+runtime/dos_errno doserrno
+runtime/float_integer_conversions fltint /4r /s /bt=dos
+runtime/parse_command_line crtparse /3r /s /bt=dos
+fate/apply_mouse_button_binding mouseact /3r /s /bt=dos
+runtime/restore_graphics_cursor restcur
+runtime/find_legacy_palette_index oldpal
+runtime/delimiter_map delimmap
+runtime/tokenize rttok
+runtime/find_character rtstrchr
+runtime/fatal_error rootfatl
+runtime/notify_debugger rtdbg /4r /s /or /os /bt=dos
+runtime/allocate_stream_buffer strmbuf
+runtime/refill_stream_buffer rtfillb
+runtime/stdio_read_character rtfgetc
+runtime/stdio_write_character rtfputc
+runtime/initialize_standard_streams rtinitst
+runtime/flush_stream rtflush
+runtime/close_streams_from_index rtclidx /4r /s /bt=dos
+runtime/seek_stream rtfseek
+runtime/open_stdio_stream rtdoopen
+runtime/copy_path_part pathpart /4r /s /or /ms /r /bt=dos
+runtime/bounded_far_strlen farstrln /4r /s /or /ms /r /bt=dos
+runtime/format_numeric numfmt /3r /s /bt=dos
+runtime/signed_division rtdiv /4r /s /or /ms /r /bt=dos
+runtime/spawn_wrappers rtspawn
+runtime/environment_lookup rtgetenv /4r /s /or /ms /r /bt=dos
+runtime/run_dos_system rtsystem /4r /s /bt=dos
+runtime/spawnlp rtspawnl
+runtime/seek_dos_descriptor rtlseek /4r /s /bt=dos
+runtime/call_float_formatter rtfmtfp
+runtime/probe_executable rtexepr /4r /s /or /os /bt=dos
+runtime/prepare_spawn rtprep /4r /s /or /os /bt=dos
+runtime/build_command_tail rtdostl /4r /s /or /os /bt=dos
+runtime/stack_available rtstack
+runtime/c_runtime_main rtcmain
+runtime/format_sprintf fmtsp
+runtime/parse_format_flags fmtflags /4r /s /or /os /bt=dos
+runtime/parse_format_specifier fmtspc /3r /s /bt=dos
+runtime/format_radix radix /3r /s /bt=dos
+runtime/format_stream streamfm /3r /s /bt=dos
+runtime/format_engine prtf /3r /s /bt=dos
+runtime/format_value fmtconv /3r /s /bt=dos
+runtime/spawn_path pathutil /3r /s /bt=dos
+runtime/spawn_search spsearch /3r /s /bt=dos
+runtime/spawn_environment spenv /3r /s /bt=dos
+runtime/spawn_process spawnve /3r /s /bt=dos
+runtime/spawn_fpu_callbacks spnfpu
+runtime/compare_ascii_case rtstric
+runtime/move_memory rtmemmv
+runtime/fill_memory rtmemst
+runtime/open_file rtopen
+runtime/close_file rtclose
+runtime/close_stream_resources rtdocls
+runtime/make_temporary_filename rttmp
+runtime/parse_stdio_mode openflag
+runtime/near_heap_bookkeeping heapul /4r /s /or /os /bt=dos
+runtime/near_heap_release heapfree
+runtime/near_heap_resize heaprsz
+runtime/near_heap_allocate heapall
+runtime/near_heap_growth heapgrow
+runtime/dos_file_open_binary dosbin
+runtime/dos_access dosacc
+runtime/timer_irq_mask timerirq
+runtime/audio_command_wrappers audiocmd
+runtime/windows_driver_interrupt windi
+runtime/get_driver_tables gdt
+runtime/query_driver_info qwin
+runtime/set_driver_callback sdc
+runtime/release_dos_selector rds
+runtime/configure_fpu fpu
+runtime/heap_request_rounding heaprnd /4r /s /or /os /bt=dos
+runtime/select_shell_switch rtshell /4r /s /or /os /bt=dos
+runtime/set_text_video_mode txtvmode
+runtime/graphics_mono_detection monodet /4r /s /or /os /bt=dos
+runtime/graphics_planar_drawing plndraw /4r /s /or /os /bt=dos
+runtime/graphics_vga_address vgapix /4r /s /or /os /bt=dos
+runtime/graphics_planar_320 plan320 /4r /s /or /os /bt=dos
+runtime/graphics_dos_buffer gfxdos /4r /s /or /os /bt=dos
+runtime/upload_bios_palette upal /4r /s /or /os /ms /r /bt=dos
+runtime/port_word_io portio
+runtime/dos_runtime_transfers rtthunk
+runtime/dos_interrupt_vectors rtgetvec /4r /s /or /os /bt=dos
+runtime/errno errno
+runtime/error_addresses erraddr
+fate/mouse_scale mouscale
+runtime/graphics_state gfxstate
+runtime/graphics_device gfxdev
+runtime/viewport_bitmap_size vpbits /4r /s /or /os /bt=dos
+runtime/graphics_available gfxavail /4r /s /or /os /bt=dos
+runtime/bitmap_row_bytes bitrow /4r /s /or /os /bt=dos
+runtime/get_text_window gettxtw /4r /s /or /os /bt=dos
+runtime/output_text_string txtstr /4r /s /or /os /ms /bt=dos
+runtime/graphics_aspect gfxasp /4r /s /or /os /bt=dos
+runtime/graphics_clip_helpers gfxclip /4r /s /or /os /bt=dos
+runtime/get_drawing_action drawact /4r /s /or /os /bt=dos
+runtime/graphics_fill_pattern gfxfill /4r /s /or /os /ms /bt=dos
+runtime/get_video_configuration gfxconf /4r /s /or /os /ms /bt=dos
+runtime/set_video_mode vidmode /4r /s /or /os /bt=dos
+runtime/set_standard_text_rows stdrows /4r /s /or /os /ms /r /bt=dos
+runtime/copy_world_bounds wrldbn /4r /s /or /os /ms /bt=dos
+runtime/replace_graphics_palette palrepl /4r /s /or /os /bt=dos
+runtime/coordinate_transforms coordmap /4r /s /or /os /fpc /bt=dos
+runtime/coordinate_pairs coordpr /4r /s /or /os /fpc /bt=dos
+runtime/unmap_coordinate_pair coordun /4r /s /or /os /ms /fpc /bt=dos
+fate/query_vesa_mode vesaq
+fate/show_intro showintr
+fate/draw_intro_screen drawintr
+fate/draw_animated_intro animint
+fate/draw_view_border viewbdf
+fate/draw_status_text sttext
+runtime/print_runtime_message rtprint
+runtime/float_edge_cases fltedge
+runtime/ascii_lowercase asciilow
+fate/exit_callbacks exitcb
+fate/register_exit_callback exitreg
+fate/player_distance plyrdist
+fate/game_timer gametime
+fate/engine_heap engheap
+fate/crush_view crushvw
+fate/check_crushed_player crushply
+fate/check_crushed_sprites crushspr
+fate/crusher_sound crushsnd
+fate/trigger_tagged_crushers crushtag
+fate/dispatch_hit_event hitdisp
+fate/audio_levels audlevel
+fate/palette_adjust paladj
+fate/palette_fade palfade
+fate/palette_fade_start palstart
+fate/run_palette_fade fadeloop /3r /s /bt=dos
+fate/palette_fade_in_entry fadeinen
+engine/frame_timing frmtime
+fate/palette_fade_tables fadetab
+fate/menu_state state
+fate/help_pages helppage
+fate/menu_glyphs menugly
+fate/empty_game_hooks lvlstub
+fate/disabled_menu_hooks menuhook
+fate/sound_stop sndstop
+fate/initialize_sound_slots sndinit
+fate/initialize_game_audio audinit
+fate/pan_sector_registration panreg
+fate/inventory_refresh invref
+fate/command_line_help cmdhelp
+fate/video_text vidtext
+fate/input_snapshot inpsnap
+fate/config_value cfgcopy
+fate/config_open cfgopen
+fate/flatten_sprite flatsp
+fate/config_boolean_write cfgbool
+fate/config_remove cfgrem
+fate/text_selection itemsel
+fate/network_ready netready
+fate/network_shutdown netstop
+fate/vesa_dac dacwidth
+engine/load_palette loadpal
+engine/raster_setup raspatch
+engine/sprite_column_setup sprsetup
+engine/reverse_span_setup revspan
+engine/translucency_mode transmod /4r /s /os /bt=dos
+fate/menu_entries menuinit
+fate/advance_menu_animation menuanim
+fate/update_level_effects crushupd /3r /s /or /bt=dos
+fate/select_vesa_draw_page vesapage
+fate/cache_menu_tiles ctile
+fate/draw_weapon_overlay weapover
+fate/draw_status_banner statusbn
+fate/draw_small_tile_text drawsml
+fate/preload_game_tiles pretiles
+fate/validate_key_binding keyvalid
+fate/run_difficulty_menu diffmenu
+fate/run_help_menu helpmenu /4r /s /bt=dos
+fate/confirm_menu_action cfmact /4r /s /bt=dos
+fate/confirm_reset_key_bindings cfmreset /4r /s /bt=dos
+fate/run_mouse_settings mouseset /4r /s /bt=dos
+fate/run_keyboard_settings keyset /4r /s /bt=dos
+fate/run_settings_menu setmenu /4r /s /bt=dos
+fate/run_audio_menu audmenu /4r /s /bt=dos
+fate/run_control_limits_menu ctlmenu /4r /s /bt=dos
+fate/run_mouse_sensitivity_menu mousesen /4r /s /bt=dos
+fate/run_mouse_button_menu mousebtn
+fate/game_menus gamemenu
+fate/game_config gamecfg
+fate/video_settings_save vidset
+fate/save_preview preview
+fate/read_save_slot_preview readprev
+fate/initialize_game_subsystems gameinit
+fate/initialize_ripple_tables ripinit
+fate/adjust_status_value statadj
+fate/adjust_player_status adjpstat
+fate/initialize_board_sprite_state boardvp
+fate/load_sound_archive sndindex
+fate/config_read cfgread
+fate/config_key cfgkey
+fate/config_section cfgsect
+fate/config_close cfgclose
+fate/append_configuration_section cfgapnd
+fate/load_video_settings vidload
+fate/write_configuration_value cfgvalue
+fate/replace_configuration_value cfgnumb
+fate/append_configuration_integer cfgins
+fate/parse_configuration_integer cfgparse
+fate/text_video textvid
+fate/audio_config audiocfg
+fate/hex_digit hexdigit
+fate/hex_parse hexparse
+fate/crusher_save crushio
+fate/menu_redraw menudraw
+fate/dispatch_presentation dispres
+fate/presentation_group presgrp /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
+fate/animation anim
+fate/advance_animation animstep
+fate/animation_prestep prestep
+fate/animation_defaults animdefs
+fate/mouse_defaults mousedef
+engine/spritechange sprchang
+engine/sprite_position sprpos
+engine/spritelists sprlists
+engine/initspritelists initspr
+engine/loadtables loadtabl
+engine/ksqrt ksqrt
+engine/nsqrt nsqrt
+engine/sectorofwall sectwall
+engine/rebuild_view_angle_table viewang
+engine/setview setview
+engine/cansee vizporta
+engine/pushmove pushmove
+engine/draw_screen_text scrntxt
+engine/draw_ega_text egatext
+engine/rotatesprite rotspr
+engine/initialize_color_lookup palinit
+engine/getclosestcol closestc
+engine/makepalookup palookmk
+engine/set_vga_vertical_timing vgavtime
+engine/loadtile loadtile /4r /s /bt=dos
+engine/setviewback viewback
+engine/setviewtotile viewtile
+engine/slope_heights slopepr
+engine/setbrightness setbrigh
+engine/rintersect rinterc
+fate/projectile_hit prjhit /3r /s /or /bt=dos
+fate/projectile_update projup /3r /s /or /bt=dos
+fate/actor_movement actmove
+fate/run_key_binding_menu keybind
+runtime/environment_copy envcopy
+fate/sprite_route_dispatch routedsp
+fate/route_sectors routesec
+fate/update_sector_panning sectpan
+fate/proximity_sprites proxupd /4r /s /or /os /bt=dos
+fate/sprite_sequence_state sprseq /3r /s /or /bt=dos
+fate/spawn_counted_player_effect peffspn /3r /s /or /oa /bt=dos
+fate/teleport_terminals telterm /4r /s /bt=dos
+fate/level_script_board_7 board7
+fate/level_script_board_5 board5 /4r /s /or /oa /bt=dos
+fate/save_build_map savemap
+fate/load_build_map loadmap
+fate/level_script_dispatch brdsp
+fate/edit_save_slot_name savename
+fate/run_menu_loop menuloop
+fate/run_save_game_menu savmenu
+fate/run_load_game_menu loadmenu
+engine/slope_height slphgt
+fate/parse_startup_arguments launch
+engine/lintersect linterc
+engine/shutdown_video_engine vidshut
+engine/readpixel16 readpix
+engine/squarerotatetile tilerot
+engine/rotatepoint rotpoint
+engine/initksqrt sqrtinit
+engine/copytilepiece tilecopy
+engine/preparemirror prepmir
+engine/load_art_files loadart
+engine/completemirror cmpmir
+engine/wallmost wallmost
+engine/wallmost_setup wallset
+engine/wallmost_clip wallclip
+engine/owallmost owallmst
+engine/ceilscan_entry ceilentr
+engine/grouscan_geometry grougeom
+engine/grouscan_entry grouentr
+engine/florscan_entry florentr
+engine/florscan_tail flortail
+engine/ceilscan_tail ceiltail
+engine/hline hline
+engine/clearview clrview
+engine/clearallviews clrviews
+engine/prepwall prepwall
+engine/transmaskwallscan transwal
+engine/wallfront walfrnt
+engine/neighbor_height neighz
+engine/keepaway keepaway
+engine/bunchfront bfront
+runtime/audio_output_pcm pcmaudio
+runtime/audio_input_pcm pcminput /4r /s /bt=dos
+runtime/audio_sample_controls audctrl /3r /s /od /bt=dos
+runtime/audio_detector hmindet /3r /s /od /bt=dos
+runtime/audio_backend hmilock /3r /s /od /bt=dos
+runtime/timer_callbacks timercb /3r /s /od /bt=dos
+runtime/audio_driver_init drvinit /3r /s /od /bt=dos
+fate/draw_menu_text menutext
+runtime/audio_detector_scan hmiscan /3r /s /od /bt=dos
+runtime/audio_driver_image hmiimage /3r /s /od /bt=dos
+runtime/audio_driver_buffers hmibuf /3r /s /od /bt=dos
+runtime/audio_dpmi_buffers hmidpmi /3r /s /od /bt=dos
+fate/draw_menu_frame mnuframe
+runtime/audio_workspace hmiwork /3r /s /od /bt=dos
+runtime/audio_driver_control hmictrl /3r /s /od /bt=dos
+runtime/audio_range_markers hmimark
+engine/dragpoint dragpt
+fate/draw_menu_selection_marker mkrdraw
+runtime/dos_interrupt dosint
+runtime/segread segread
+engine/getangle getangle
+fate/presentation_input presinp
+fate/dispatch_timing distime
+fate/dispatcher dispatch
+fate/init_crush_bank crushini
+fate/game_loop gameloop
+fate/is_crush_sector crushchk
+fate/clear_crush_bank crushclr
+fate/init_object_sequences initseq
+fate/select_map selmap
+fate/shutdown shutdown
+fate/frame_prefix frameprf /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
+fate/frame_group framegrp /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
+fate/startup_strings maintext
+fate/main fatemain
+fate/main_cleanup maincln
+fate/startup_group startgrp /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
+fate/nearby_force_constants forcecon
+fate/apply_nearby_force force
+network/installbicomhandlers instbico
+network/getcrc getcrc
+network/comsend comsend
+network/startcom startcom
+network/output_queue_depth outqueue
+network/comhandler comhandl
+network/simulateint simint
+network/defaults netdefs
+network/netinitconnection netinitc
+network/netuninitconnection netuninc
+fate/lookup_type_index type
+engine/transcol transcol
+engine/pallook pallook
+fate/record_lookups reclook
+fate/spawn_template_sprite spawn
+fate/teleport_sprite telepspr
+fate/restore_board_actor_sprites boardact /4r /s /bt=dos
+fate/sprite_blast blast /3r /s /or /bt=dos
+fate/update_palette_fade fadeupd /3r /s /or /bt=dos
+fate/run_recorded_session playrec /3r /s /or /bt=dos
+fate/sprite_view sprview
+fate/synchronize_network_players netrsync
+fate/rotate_network_lead_player netlead
+fate/finalize_board_state boardfin /3r /s /or /bt=dos
+fate/initialize_board_entry boardent
+fate/find_spawn_position spawnpos
+fate/resolve_teleport_destination telepdst /3r /s /or /bt=dos
+fate/sectors_share_portal sectport /4r /s /bt=dos
+fate/lookup_record_value lookup
+fate/wait_vertical_retrace waitret
+engine/code_entry_helpers codehelp
+runtime/audio_driver_commands audcmds
+runtime/graphics_planar_scan planar2
+runtime/spawn_fpu spawnfpu
+runtime/graphics_planar_device gfxplane
+runtime/graphics_bitmap_bits gfxbits
+fate/actor_common actcomm /4r /s /bt=dos
+fate/actor_dispatch actdisp /4r /s /bt=dos
+fate/update_menu_selection menusel /4r /s /or /bt=dos
+fate/process_gameplay_frame procfram /4r /s /or /bt=dos
+fate/checksum_gameplay_state gamesum /4r /s /or /bt=dos
+
+fate/status_panel statpan
+fate/gameplay_update gamup
+network/netsend netsend
+network/sendpacket sendpack
+network/serialin serialin
+fate/receive_packets recvpkt
+fate/receive_checksums recvcrc
+fate/receive_parity recvpar
+fate/receive_button_high recvhigh
+fate/receive_ready_head recvhead
+fate/receive_ready_send recvsend
+fate/receive_fragments recvfrag
+network/recvlen recvlen
+fate/mainmenu mainmenu
+fate/menuprep menuprep
+fate/level_sector_puzzle sectpuz
+fate/level_sector_puzzle puzact /4r /s /or /bt=dos /dPUZZLE_ACTIVATION_CONTEXT=1
+fate/encounter_exit encexit
+fate/encounter_exit enclatch /4r /s /or /bt=dos /dENCOUNTER_LATCH_CONTEXT=1
+engine/drawmasks_projection drawproj
+engine/capture_header pcxhdr
+engine/capture_open capopen
+engine/capture_close capclose
+engine/capture_palette_byte pcxstep
+engine/setgamemode_init setinit
+engine/setgamemode_display setdisp
+engine/palette_lookup plook
+
+engine/setgamemode_stereo ststate
+
+engine/setgamemode_dispatch vmoddsp
+
+fate/ripple_neighbor_sum ripsum
+
+fate/ripple_control ripctl
+
+fate/ripple_border ripbord
+
+fate/ripple_particles rippart
+
+fate/ripple_radial riprad
+
+fate/ripple_packing rippack
+
+fate/ripple_output ripout
+
+fate/ripple_output_loop riploop
+
+fate/ripple_bookkeeping ripbook
+
+fate/ripple_index_frame ripidx
+
+fate/ripple_loop_control riptest
+
+fate/ripple_flow_context ripflow
+
+fate/save_read_fields svread
+
+fate/save_write_fields svwrite
+
+fate/save_byte_fields svbytes
+
+fate/save_sized_transfer svsect
+
+fate/save_sized_transfer svwall /4r /s /or /bt=dos /dSAVE_DYNAMIC_WALLS
+
+fate/save_restore_steps svstep
+
+fate/save_status_completion svstat
+
+fate/save_status_message svmsg
+
+fate/save_slot_open svoread /4r /s /or /bt=dos /dSAVE_OPEN_READ
+
+fate/save_slot_open svowrite
+
+fate/save_finish_stream svfinish
+fate/status_panel_entry statpent
+fate/gameplay_row gamrow
+fate/sound_playback_options sndopts
+fate/sound_playback_description snddesc
+fate/encounter_actor_reset actreset
+fate/sound_playback_position sndpos
+fate/sound_playback_queue sndqueue
+fate/sound_playback_archive sndarch
+fate/sound_playback_cache sndcache
+fate/sound_playback_slots sndscan
+fate/sound_playback_frame sndframe
+fate/sound_playback_limit sndlimit
+fate/encounter_spawn encspawn /4r /s /or /bt=dos /dENCOUNTER_LATCH_CONTEXT=1
+fate/encounter_spawn encclock /4r /s /or /bt=dos /dENCOUNTER_LATCH_CONTEXT=1 /dENCOUNTER_CLOCK_CONTEXT=1
+fate/encounter_spawn encshift /4r /s /or /bt=dos /dENCOUNTER_LATCH_CONTEXT=1 /dENCOUNTER_SHIFT_CONTEXT=1
+fate/encounter_byte encbyte
+fate/encounter_spawn encoper /4r /s /or /bt=dos /dENCOUNTER_LATCH_CONTEXT=1 /dENCOUNTER_OPERAND_CONTEXT=1
+fate/encounter_width encwidth
+fate/weapon_animation wanim
+fate/weapon_animation wanstate /4r /s /or /bt=dos /dWEAPON_ACTIVE_STATE_CONTEXT=1
+fate/weapon_animation wanxfer /4r /s /or /bt=dos /dWEAPON_TRANSFER_CONTEXT=1
+fate/board_actor_groups actorcfg
+fate/board_actor_startup_bytes actbytes /3r /s /bt=dos
+fate/board_actor_configuration actsetup
+fate/board_actor_configuration actdest /4r /s /or /bt=dos /dACTOR_DESTINATION_CONTEXT=1
+fate/board_actor_configuration actvalue /4r /s /or /bt=dos /dACTOR_DESTINATION_CONTEXT=1 /dACTOR_DESTINATION_VALUES=1
+fate/board_actor_configuration actdisab /4r /s /or /bt=dos /dACTOR_DISABLE_CONTEXT=1
+fate/board_actor_configuration actclob /4r /s /or /bt=dos /dACTOR_CLOBBER_CONTEXT=1
+fate/board_actor_configuration actoff /4r /s /or /bt=dos /dACTOR_OFFSET_CONTEXT=1
+fate/board_actor_configuration acteax /4r /s /or /bt=dos /dACTOR_EAX_CONTEXT=1
+fate/input_selection inpsel
+fate/input_cursor inpcurs
+fate/input_actions inpacts
+fate/input_fifo inpfifo
+fate/input_clamps inpclamp
+engine/capture_flush capflush
+engine/masked_wall_material mwmat
+engine/masked_wall_depth mwdepth
+engine/masked_wall_picking mwpick
+engine/masked_wall_occlusion mwupper
+engine/masked_wall_occlusion mwlower /4r /s /or /bt=dos /dMASKED_LOWER_BOUND=1
+engine/masked_wall_overlap mwover
+engine/masked_wall_intersection mwends
+engine/masked_wall_clip mwclip
+engine/masked_wall_portal mwportal
+engine/masked_wall_raster mwdraw
+engine/masked_wall_scale mwvert
+engine/masked_wall_service mwserve
+engine/masked_wall_dispatch mwboot
+engine/masked_wall_tail mwtail
+engine/drawsprite_entry spentry
+engine/drawsprite_material spfull
+engine/drawsprite_projection spfinal
+engine/drawsprite_vertical spvfinal
+engine/drawsprite_sector_clip spclip
+engine/drawsprite_columns_clip spwindow
+engine/drawsprite_texture sptex
+engine/drawsprite_occlusion spoccl
+engine/drawsprite_occlusion_rows spapply
+engine/drawsprite_clip_dispatch spdsp
+engine/drawsprite_picking sppick
+engine/drawsprite_raster_state sprstate
+engine/drawsprite_y_scale spyscale
+engine/drawsprite_face_columns spface
+engine/drawsprite_wall_basis spwbasis
+engine/drawsprite_wall_winding spwwind
+engine/drawsprite_wall_left spwleft
+engine/drawsprite_wall_right spwright
+engine/drawsprite_wall_interpolate spwint
+engine/drawsprite_wall_column_loop spwcols
+engine/drawsprite_wall_vertical spwvert
+engine/drawsprite_wall_bands spwband
+engine/drawsprite_wall_occlude spwoccl
+engine/drawsprite_wall_cross spwcross
+engine/drawsprite_wall_rows spwrows
+engine/drawsprite_wall_pick spwpick
+engine/drawsprite_floor_basis spfbasis
+engine/drawsprite_floor_angle spfangle
+engine/drawsprite_floor_quad spfquad
+engine/drawsprite_floor_axis spfaxis
+engine/drawsprite_floor_clip spfclip
+engine/drawsprite_floor_right spfrght
+engine/drawsprite_floor_height_clip spfhclip
+engine/drawsprite_floor_project spfproj
+engine/drawsprite_floor_edge spfedge
+engine/drawsprite_floor_lower spflower
+engine/drawsprite_floor_window spfwind
+engine/drawsprite_floor_occ spfoccl
+engine/drawsprite_floor_material spfmat
+engine/maskwallscan_entry mwentry
+engine/maskwallscan_setup mwsetup
+engine/maskwallscan_trim mwtrim
+engine/maskwallscan_column_clip mwcolclp
+engine/maskwallscan_column_material mwcolmat
+engine/maskwallscan_column_raster mwcolras
+engine/maskwallscan_group_clip mwgpclip
+engine/maskwallscan_group_texture mwgptx
+engine/maskwallscan_group_shade mwgpshd
+engine/maskwallscan_group_bounds mwgpbd
+engine/maskwallscan_group_shared mwgpband
+engine/maskwallscan_group_trailing mwgptrl
+engine/maskwallscan_remainder mwrem
+engine/wallscan_setup owsetup
+engine/wallscan_clip owclip
+engine/wallscan_raster owraster
+engine/wallscan_group owgroup
+engine/wallscan_remainder owrem
+engine/drawalls_entry bunchent
+engine/drawalls_plane_select bunchsel
+engine/drawalls_parallax bunchpar
+engine/drawalls_parallax_texture bunchtx
+engine/drawalls_parallax_coordinate bunchxyz
+engine/drawalls_parallax_flush bunchend
+engine/drawalls_parallax_columns bunchang
+engine/drawalls_parallax_depth bunchdep
+engine/drawalls_parallax_gap bunchgap
+engine/drawalls_wall_prefix bunchwal
+engine/drawalls_wall_solid bunchsol
+engine/drawalls_wall_portal bunchprt
+engine/drawalls_portal_profile bunchpro
+engine/drawalls_wall_upper bunchupr
+engine/drawalls_wall_lower_portal bunchlpr
+engine/drawalls_wall_lower bunchlow
+engine/drawalls_wall_one_way bunchone
+engine/drawalls_wall_tail bunchtal
+engine/getzrange_entry zrangent
+engine/getzrange_wall_gate zrangewl
+engine/getzrange_neighbor zrangeng
+engine/getzrange_face_sprite zrangefs
+engine/getzrange_wall_sprite zrangews
+engine/getzrange_floor_sprite zrangefl
+engine/getzrange_floor_quad zrangeqd
+engine/getzrange_sprite_finish zrangefn
+engine/clipmove_entry clipent
+engine/clipmove_projection clipproj
+engine/clipmove_store clipstr
+engine/clipmove_sector clipsect
+engine/getcliplines_entry gclentry
+engine/getcliplines_facing gclface
+engine/getcliplines_portal gclport
+engine/getcliplines_wall_lines gclwline
+engine/getcliplines_sprite_gates gclsprit
+engine/getcliplines_wall_sprite gclwsprt
+engine/getcliplines_wall_sprite_lines gclwslin
+engine/getcliplines_floor_sprite_entry gclflent
+engine/getcliplines_floor_quad gclquad
+engine/getcliplines_floor_perimeter gclqedge
+engine/neartag_entry ntagentr
+engine/neartag_wall_tags ntagwall
+engine/neartag_wall_hit ntagwhit
+engine/neartag_sprite_gates ntagsprt
+engine/neartag_sprite_hit ntagshit
+engine/hitscan_entry hitsent
+engine/hitscan_planes hitplane
+engine/hitscan_flat hitflat
+engine/hitscan_wall hitwall
+engine/hitscan_face_sprite hitsface
+engine/hitscan_wall_sprite hitswall
+engine/hitscan_floor_sprite hitsflor
+engine/rotated_sprite_entry rotentry
+engine/hitscan_calls hitcalls
+engine/rotated_sprite_basis rotbasis
+engine/rotated_sprite_scan rotscan
+engine/rotated_sprite_dispatch rotdisp
+engine/rotated_sprite_generic_edges rotgedge
+engine/rotated_sprite_generic_tail rotgtail
+engine/rotated_sprite_vertical rotvert
+engine/rotated_sprite_four_column rotfour
+engine/rotated_sprite_group_sweep rotsweep
+engine/rotated_sprite_finish rotfin
+engine/automap_entry mapentry
+engine/automap_wall mapwall
+engine/automap_sector mapsect
+engine/automap_texture maptrans
+engine/automap_raster maprast
+engine/automap_sprites mapspr
+engine/automap_corners mapcorn
+engine/automap_sprite_material mapspmat
+engine/automap_sprite_raster mapsrast
+engine/automap_wall_alignment mapalign
+engine/automap_sprite_projection mapproj
+engine/clippoly_left clippass
+engine/clippoly_top cliptop
+engine/clippoly_opposite clipopp
+engine/clippoly_stitch clipjnl /4r /s /or /bt=dos /dSTITCH_EDGE=0
+engine/clippoly_stitch clipjnt /4r /s /or /bt=dos /dSTITCH_EDGE=1
+engine/clippoly_stitch clipjnr /4r /s /or /bt=dos /dSTITCH_EDGE=2
+engine/clippoly_stitch clipjnb /4r /s /or /bt=dos /dSTITCH_EDGE=3
+engine/fillpolygon_edges polyedge
+engine/fillpolygon_spans polyspan
+engine/fillpolygon_opaque polyopaq
+engine/fillpolygon_masked polymask
+engine/fillpolygon_planar_masked polyplan
+engine/draw_2d_map_visibility mapvis
+engine/draw_2d_map_wall_lines maplines
+engine/draw_2d_map_wall_markers mapmark
+engine/draw_2d_map_sprite_markers mapsmark
+engine/draw_2d_map_arrow_crosshair maparrow
+engine/drawrooms_view roomview
+engine/drawrooms_scan roomscan
+engine/scansector_entry scnentry
+engine/scansector_portals scnporta
+engine/scansector_bunches scnbunch
+engine/scansector_clipping scnclip
+engine/grouscan_columns gcolrast
+engine/grouscan_shades gcolshad
+engine/grouscan_axes gaxes
+engine/grouscan_texture gtexmap
+engine/grouscan_startup grastini
+engine/grouscan_float_depth gfloat
+fate/map_overlay_sector maptotal
+fate/map_overlay_portals mapframe
+fate/map_overlay_floors mapfloor
+fate/map_overlay_projection mapprv2
+fate/map_overlay_sprites ovmapspr
+fate/map_overlay_interpolation ovinterp
+fate/map_overlay_facing ovfacing
+fate/map_overlay_arrow ovarrv3
+fate/map_overlay_billboard ovbill
+fate/map_overlay_icon ovicon
+fate/map_overlay_wall_sprite ovwalls
+fate/map_overlay_wall_edge ovedges
+fate/map_overlay_floor_sprite ovfloor
+fate/map_overlay_floor_corners ovcorn
+fate/map_overlay_floor_projection ovflproj
+fate/map_overlay_floor_draw ovfldr2
+fate/map_overlay_traversal ovtrav
+fate/map_overlay_outer_wall ovouter
+fate/map_overlay_basis ovbas
+fate/map_overlay_registers ovebp
+fate/map_overlay_branches ovbran
+fate/map_overlay_outer_guard ovguard
+fate/inventory_panel_setup invpan
+fate/inventory_panel_scroll invscrl
+fate/inventory_panel_grid invgrid
+fate/inventory_panel_render invdraw
+fate/inventory_panel_drop invdrop
+fate/inventory_panel_pickup invpick
+fate/save_slot_preview svprev
+fate/sprite_path_target pathtarg
+fate/sprite_path_motion pathmove
+fate/draw_menu_entries entdraw
+fate/menu_row_layout menurwy
+fate/menu_plain_row mnplain
+fate/menu_plain_row_step mnstep
+fate/menu_center_row mncenter
+fate/menu_slider_row mnslider
+fate/menu_slider_spacing mnspace
+fate/menu_toggle_row mntoggle
+fate/menu_right_row mnright
+fate/menu_row_advance mnrowadv
+fate/menu_height_prepass mnhgtsum
+fate/menu_toggle_right mntgrght
+fate/menu_height_additions mnhgtadd
+fate/menu_entries_frame_model mnframe
+fate/prompt_video_mode vidprmpt
+engine/pushmove_setup pusetup
+engine/pushmove_frame puframe
+runtime/pcm_byte_fields pcmbfld /4r /s /bt=dos
+fate/board_environment benvmdl
+fate/board_environment_pulse benvpuls
+fate/board_environment_planes bplanes
+fate/board_pulse_primitives bpprims
+fate/board_environment_teleport bteleprt
+fate/board_environment_panning bpanctx
+fate/board_environment_moving bmovsect
+fate/board_environment_fields bmfields
+fate/board_environment_hinge bhinge
+fate/board_environment_hinge_fields bhgfield
+fate/board_environment_late blatemov
+fate/board_environment_late_fields blatefld
+fate/player_horizontal_motion phoriz
+fate/player_motion_fields pmfields
+fate/player_geometry_motion pgeom
+fate/player_geometry_fields pgfields
+fate/player_motion_entry pentry
+fate/player_strafe_predicate pstrafe
+fate/player_mouse_motion pmouse
+fate/player_vertical_motion pvert
+fate/player_z_motion pzmove
+fate/player_pose_motion ppose
+fate/player_use_motion puse
+fate/player_activation_motion pactiv
+fate/player_weapon_tail pweap
+fate/player_entry_fields pentfld
+fate/player_entry_input pentinp
+fate/player_activation_fields pactfld
+fate/player_activation_tiles pactile
+fate/player_vertical_target_fields pvtarg
+fate/player_vertical_input_fields pvinput
+fate/player_vertical_water_fields pvwater
+fate/player_pose_fields pposfld
+fate/player_use_fields pusefld
+fate/player_prefix_fields pprefix
+fate/player_horizontal_lane_fields phlane
+fate/player_prefix_tail_fields pptail
+fate/render_gameplay_hud rhud
+fate/render_gameplay_view rview
+fate/render_gameplay_view_fields rviewfld
+fate/render_gameplay_viewport vport
+fate/viewport_case_values vpcase
+fate/render_gameplay_close_hit closehit
+
+fate/render_gameplay_finish rfinish
+fate/render_gameplay_middle rmid
+fate/render_gameplay_setup rsetup
+fate/render_gameplay_coordinates rcamera
+fate/render_camera_z_fields rcamfld
+fate/render_gameplay_angle rangle
+fate/render_camera_angle_sum rangsum
+fate/render_gameplay_selection rselect
+fate/render_gameplay_world rworld
+fate/render_gameplay_timed rtimed
+fate/render_gameplay_view_fields vwzfld /4r /s /or /bt=dos /dFATE_WORLD_Z_FIELDS
+fate/render_gameplay_player_parameter rparam
+
+fate/render_overlay_clip rclip
+fate/render_gameplay_weapon rweapon
+
+fate/render_listener_rank rlisten
+fate/render_sector_visibility rsector
+
+fate/render_listener_finish rlfinish
+fate/actor_profile_two_mode_two act2m2
+
+engine/tile_view_modes tvmodes
+
+fate/moving_sprite_physics movphys
+fate/moving_sprite_rebound movreb
+
+fate/moving_sprite_kick_velocity movkick
+
+fate/sequence_positive_tile seqtile
+fate/sequence_argument_context seqarg
+
+fate/numbered_board_loader numboard
+
+fate/numbered_tag_append ntagadd
+
+fate/mouse_held_sprite heldspr
+
+fate/held_buttons heldbtn
+
+fate/apply_video_mode applyvid
+fate/board_actor_configuration acttail /4r /s /or /bt=dos /dACTOR_EAX_CONTEXT=1 /dACTOR_TILE_TAIL_CONTEXT=1
+fate/board_actor_byte_pairs actpair /3r /s /bt=dos
+fate/board_actor_constant_bytes actconst /3r /s /bt=dos
+fate/board_actor_word_sequence actwseq /4r /s /or /bt=dos
+fate/board_actor_word_immediates awi000 /3r /s /bt=dos /dS=_104_health /dN=104 /dF=actor_health /dV=1000
+fate/board_actor_word_immediates awi001 /3r /s /bt=dos /dS=_105_health /dN=105 /dF=actor_health /dV=1000
+fate/board_actor_word_immediates awi002 /3r /s /bt=dos /dS=_105_lotag /dN=105 /dF=saved_actor_lotag /dV=1280
+fate/board_actor_word_immediates awi003 /3r /s /bt=dos /dS=_107_health /dN=107 /dF=actor_health /dV=1000
+fate/board_actor_word_immediates awi004 /3r /s /bt=dos /dS=_107_lotag /dN=107 /dF=saved_actor_lotag /dV=1280
+fate/board_actor_word_immediates awi005 /3r /s /bt=dos /dS=_108_health /dN=108 /dF=actor_health /dV=1000
+fate/board_actor_word_immediates awi006 /3r /s /bt=dos /dS=_109_health /dN=109 /dF=actor_health /dV=1000
+fate/board_actor_word_immediates awi007 /3r /s /bt=dos /dS=_109_lotag /dN=109 /dF=saved_actor_lotag /dV=5888
+fate/board_actor_word_immediates awi008 /3r /s /bt=dos /dS=_111_health /dN=111 /dF=actor_health /dV=1000
+fate/board_actor_word_immediates awi009 /3r /s /bt=dos /dS=_111_lotag /dN=111 /dF=saved_actor_lotag /dV=4709
+fate/board_actor_word_immediates awi010 /3r /s /bt=dos /dS=_112_health /dN=112 /dF=actor_health /dV=4000
+fate/board_actor_word_immediates awi011 /3r /s /bt=dos /dS=_113_health /dN=113 /dF=actor_health /dV=1000
+fate/board_actor_word_immediates awi012 /3r /s /bt=dos /dS=_113_lotag /dN=113 /dF=saved_actor_lotag /dV=18021
+fate/board_actor_word_immediates awi013 /3r /s /bt=dos /dS=_114_health /dN=114 /dF=actor_health /dV=1000
+fate/board_actor_word_immediates awi014 /3r /s /bt=dos /dS=_114_lotag /dN=114 /dF=saved_actor_lotag /dV=2149
+fate/board_actor_word_immediates awi015 /3r /s /bt=dos /dS=_115_health /dN=115 /dF=actor_health /dV=1000
+fate/board_actor_word_immediates awi016 /3r /s /bt=dos /dS=_115_lotag /dN=115 /dF=saved_actor_lotag /dV=18021
+fate/board_actor_word_immediates awi017 /3r /s /bt=dos /dS=_117_health /dN=117 /dF=actor_health /dV=1000
+fate/board_actor_word_immediates awi018 /3r /s /bt=dos /dS=_117_lotag /dN=117 /dF=saved_actor_lotag /dV=18021
+fate/board_actor_word_immediates awi019 /3r /s /bt=dos /dS=_118_health /dN=118 /dF=actor_health /dV=1000
+fate/board_actor_word_immediates awi020 /3r /s /bt=dos /dS=_184_health /dN=184 /dF=actor_health /dV=1000
+fate/board_actor_tile_immediates ati000 /3r /s /bt=dos /dS=_105_1 /dN=105 /dM=1 /dV=2406
+fate/board_actor_tile_immediates ati001 /3r /s /bt=dos /dS=_105_5 /dN=105 /dM=5 /dV=2406
+fate/board_actor_tile_immediates ati002 /3r /s /bt=dos /dS=_106_0 /dN=106 /dM=0 /dV=2296
+fate/board_actor_tile_immediates ati003 /3r /s /bt=dos /dS=_109_1 /dN=109 /dM=1 /dV=2406
+fate/board_actor_tile_immediates ati004 /3r /s /bt=dos /dS=_110_0 /dN=110 /dM=0 /dV=2672
+fate/board_actor_tile_immediates ati005 /3r /s /bt=dos /dS=_111_2 /dN=111 /dM=2 /dV=2296
+fate/board_actor_tile_immediates ati006 /3r /s /bt=dos /dS=_116_0 /dN=116 /dM=0 /dV=2488
+fate/board_actor_tile_immediates ati007 /3r /s /bt=dos /dS=_120_0 /dN=120 /dM=0 /dV=2488
+fate/board_actor_tile_immediates ati008 /3r /s /bt=dos /dS=_124_0 /dN=124 /dM=0 /dV=2488
+fate/board_actor_tile_immediates ati009 /3r /s /bt=dos /dS=_128_0 /dN=128 /dM=0 /dV=2562
+fate/board_actor_tile_immediates ati010 /3r /s /bt=dos /dS=_130_0 /dN=130 /dM=0 /dV=2562
+fate/board_actor_tile_immediates ati011 /3r /s /bt=dos /dS=_146_0 /dN=146 /dM=0 /dV=2406
+fate/board_actor_tile_immediates ati012 /3r /s /bt=dos /dS=_150_0 /dN=150 /dM=0 /dV=2488
+fate/board_actor_tile_immediates ati013 /3r /s /bt=dos /dS=_154_0 /dN=154 /dM=0 /dV=2562
+fate/board_actor_tile_immediates ati014 /3r /s /bt=dos /dS=_157_0 /dN=157 /dM=0 /dV=2406
+fate/board_actor_tile_immediates ati015 /3r /s /bt=dos /dS=_159_2 /dN=159 /dM=2 /dV=2296
+fate/board_actor_tile_immediates ati016 /3r /s /bt=dos /dS=_165_0 /dN=165 /dM=0 /dV=2406
+fate/board_actor_tile_immediates ati017 /3r /s /bt=dos /dS=_209_2 /dN=209 /dM=2 /dV=2296
+fate/board_actor_tile_immediates ati018 /3r /s /bt=dos /dS=_177_0 /dN=177 /dM=0 /dV=2406
+fate/board_actor_tile_immediates ati019 /3r /s /bt=dos /dS=_178_2 /dN=178 /dM=2 /dV=2296
+fate/board_actor_tile_immediates ati020 /3r /s /bt=dos /dS=_179_0 /dN=179 /dM=0 /dV=2406
+fate/board_actor_tile_immediates ati021 /3r /s /bt=dos /dS=_180_2 /dN=180 /dM=2 /dV=2296
+fate/board_actor_tile_immediates ati022 /3r /s /bt=dos /dS=_181_0 /dN=181 /dM=0 /dV=2406
+fate/board_actor_tile_immediates ati023 /3r /s /bt=dos /dS=_183_0 /dN=183 /dM=0 /dV=2672
+fate/board_actor_tile_immediates ati024 /3r /s /bt=dos /dS=_185_0 /dN=185 /dM=0 /dV=2562
+fate/board_actor_tile_immediates ati025 /3r /s /bt=dos /dS=_187_0 /dN=187 /dM=0 /dV=2562
+fate/board_actor_tile_immediates ati026 /3r /s /bt=dos /dS=_190_0 /dN=190 /dM=0 /dV=2488
+runtime/stdio_write_items rtfwrite /4r /s /or /ms /r /bt=dos
+runtime/stdio_write_items rtfpost /4r /s /or /ms /r /bt=dos /dFWRITE_POST_CONTEXT
+
+runtime/stdio_write_items rtfwadv /4r /s /or /ms /r /bt=dos /dFWRITE_ADVANCE_CONTEXT
+runtime/stdio_write_items rtfwbuf /4r /s /or /ms /r /bt=dos /dFWRITE_BUFFER_CONTEXT
+runtime/stdio_write_items rtfwtxt /4r /s /or /ms /r /bt=dos /dFWRITE_TEXT_CONTEXT
+runtime/stdio_write_items rtfwret /4r /s /or /ms /r /bt=dos /dFWRITE_RETURN_CONTEXT
+runtime/stdio_write_items rtfwtlp /4r /s /or /ms /r /bt=dos /dFWRITE_TEXT_LOOP_CONTEXT
+runtime/stdio_read_items rtfread /4r /s /or /ms /r /bt=dos
+fate/edit_save_slot_name svrfrsh /4r /s /or /bt=dos /dSAVE_NAME_REFRESH_CONTEXT
+runtime/stdio_read_items rdfbuf /4r /s /or /ms /r /bt=dos /dFREAD_BUFFER_CONTEXT
+runtime/stdio_read_items rdftxt /4r /s /or /ms /r /bt=dos /dFREAD_TEXT_CONTEXT
+runtime/stdio_read_items rdfeof /4r /s /or /ms /r /bt=dos /dFREAD_EOF_CONTEXT
+fate/prepare_loaded_board_prefix bdsetup /4r /s /or /bt=dos
+fate/prepare_loaded_board_prefix bdmode /4r /s /or /bt=dos /dBOARD_INPUT_MODE_CONTEXT
+fate/prepare_loaded_board_postload bdpost /4r /s /or /bt=dos
+fate/prepare_loaded_board_postload bdamap /4r /s /or /bt=dos /dBOARD_ACTOR_MAP_CONTEXT
+fate/prepare_loaded_board_postload bdsmap /4r /s /or /bt=dos /dSPRITE_MAP
+fate/prepare_loaded_board_postload bdplay /4r /s /or /bt=dos /dBOARD_PLAYER_CONTEXT
+fate/prepare_loaded_board_player_words bdwords /4r /s /or /bt=dos
+fate/prepare_loaded_board_initial_state bdinit /4r /s /or /bt=dos
+fate/prepare_loaded_board_initial_state bdindex /4r /s /or /bt=dos /dBOARD_INDEX_CONTEXT
+fate/prepare_loaded_board_sector_callback bdsect /4r /s /or /bt=dos
+fate/prepare_loaded_board_input_fields bdifld /4r /s /or /bt=dos
+fate/prepare_loaded_board_final_state bdfinal /4r /s /or /bt=dos
+fate/prepare_loaded_board_final_state bdvals /4r /s /or /bt=dos /dBOARD_FINAL_VALUES_CONTEXT
+fate/prepare_loaded_board_wall_scan bdwscan /4r /s /or /bt=dos
+fate/prepare_loaded_board_wall_append bdapnd /4r /s /or /bt=dos
+fate/prepare_loaded_board_sprite_adjustment bdzmath /4r /s /or /bt=dos
+fate/prepare_loaded_board_sprite_fields bdzfld /4r /s /or /bt=dos

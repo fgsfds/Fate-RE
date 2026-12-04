@@ -1,0 +1,17 @@
+{
+  "publics": [[1, 0, "player_strafe_present_"]],
+  "size": 11,
+  "sha256": "5a3f8f8e7a09eafe0d9f5ea9bd2a61a3ad5e0bc5608f2ca463b9049e00715f52",
+  "externals": [null],
+  "flat_groups": [2],
+  "data": {},
+  "functions": {},
+  "fixups": [],
+  "owner_bounds": [177489, 177491],
+  "owner_boundaries": [177489, 177491],
+  "sections": [
+    ["player_strafe_test_", 0, 2, 177489]
+  ],
+  "continuations": {},
+  "branches": []
+}

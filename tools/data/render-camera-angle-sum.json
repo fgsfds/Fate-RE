@@ -1,0 +1,52 @@
+{
+  "size": 3,
+  "sha256": "094badbfb20c4415bbc583d8db096630c7fe1d20f796a94e3c6307bc510b35bc",
+  "publics": [
+    [
+      1,
+      0,
+      "camera_angle_sum_"
+    ]
+  ],
+  "externals": [
+    null
+  ],
+  "flat_groups": [
+    2
+  ],
+  "data": {},
+  "functions": {},
+  "fixups": [],
+  "owner_bounds": [
+    181657,
+    181728
+  ],
+  "owner_boundaries": [
+    181657,
+    181665,
+    181669,
+    181674,
+    181682,
+    181684,
+    181689,
+    181695,
+    181700,
+    181702,
+    181706,
+    181714,
+    181716,
+    181718,
+    181724,
+    181728
+  ],
+  "continuations": {},
+  "branches": [],
+  "sections": [
+    [
+      "camera_angle_sum_value",
+      0,
+      2,
+      181714
+    ]
+  ]
+}

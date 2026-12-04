@@ -1,0 +1,36 @@
+{
+  "size": 17,
+  "sha256": "aba5f1bc1ea446b8089e0196a93bd23ad0fdb192f69a28a7e515b9560598b322",
+  "publics": [
+    [
+      1,
+      0,
+      "moving_sprite_kick_velocity_"
+    ]
+  ],
+  "externals": [
+    null,
+    "_sine_table"
+  ],
+  "flat_groups": [
+    2
+  ],
+  "fixups": [
+    [
+      9,
+      "_sine_table",
+      false,
+      0
+    ]
+  ],
+  "sections": [
+    [
+      "moving_sprite_random_kick_velocity",
+      0,
+      16,
+      80799
+    ]
+  ],
+  "continuations": {},
+  "branches": []
+}

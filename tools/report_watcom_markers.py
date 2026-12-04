@@ -1,0 +1,291 @@
+"""Attribute exact-build C inventory bytes by checked Watcom marker pairs."""
+import argparse
+from collections import Counter, defaultdict
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+
+from build_object_images import CODE_RAW, CODE_SIZE
+from compare_exe import TARGET_SHA256
+from compare_watcom_markers import compare
+from verify_c_leaf import (LEAF_ENTRY_PREFIXES, LEAF_CODE_SLICES,
+                           leaf_public_name, leaf_code_bounds)
+from match_objects import read_object
+from le_fixups import read_le_fixups
+
+
+def error_reason(error):
+    if isinstance(error, KeyError):
+        return 'Unresolved local branch or symbol'
+    if isinstance(error, StopIteration):
+        return 'Inventory symbol is not an object public'
+    if isinstance(error, FileNotFoundError):
+        return 'Missing ordinary or marker object'
+    return str(error).split(':', 1)[0].split(' at ', 1)[0]
+
+
+def verified_switch_tables(inventory, filename, obj):
+    table_rows = [row for row in inventory['non_routine_code_spans']
+                  if row['object'] == filename and row['kind'] == 'compiler-generated jump table']
+    routine_rows = [row for row in inventory['spans'] if row['object'] == filename]
+    if any(leaf_public_name(row['symbol']) == 'setgamemode_dispatch_context_' for row in routine_rows):
+        from bind_setgamemode_dispatch import verified_context_tables
+        return verified_context_tables(obj, routine_rows, table_rows)
+    if not table_rows:
+        if any(row['symbol'] == 'setgamemode_display_reset_' for row in routine_rows):
+            from bind_setgamemode_display import verified_context_tables
+            return verified_context_tables(obj, routine_rows)
+        from restoration_registry import section_binders
+        registered=section_binders()
+        contexts={leaf_public_name(row['symbol']) for row in routine_rows}
+        selected=contexts.intersection(registered)
+        if selected:
+            modules={registered[context] for context in selected}
+            if len(modules)!=1 or contexts!=selected:
+                raise ValueError('Mixed selected switch contexts in attribution')
+            from importlib import import_module
+            return import_module(modules.pop()).verified_context_tables(obj,routine_rows)
+        return ()
+    segments, public_rows = read_object(obj)
+    by_name = {name: (seg, offset) for seg, offset, name in public_rows}
+    placement = {(by_name[row['symbol']][0], int(row['raw_offset'], 16) - by_name[row['symbol']][1])
+                 for row in routine_rows}
+    if len(placement) != 1:
+        raise ValueError('Switch tables lack a single verified code-section placement')
+    segment, base = placement.pop()
+    if not segment or segments[segment]['cls'] != 'CODE':
+        raise ValueError('Switch tables do not belong to a CODE section')
+    return tuple((segment, int(row['raw_offset'], 16) - base, row['bytes'])
+                 for row in table_rows)
+
+
+# Splitting a marked helper is allowed only for this completely frozen context.
+PARTIAL_INLINE_CONTEXTS = frozenset({'pushmove_', 'edit_save_slot_name_'})
+PARTIAL_INLINE_BINDINGS = {'edit_save_slot_name_': 'save_name_editor_full_context_'}
+
+
+def checked_slice_boundaries(blob, symbol, image, raw_offset, pointers):
+    public=leaf_public_name(symbol)
+    if public not in PARTIAL_INLINE_CONTEXTS:
+        return None
+    from verify_c_leaf import (LEAF_CONTEXT_SHA256, LEAF_CONTEXT_FIXUPS,
+                              LEAF_CONTEXT_RECORDS, DATA_OFFSETS, FUNCTION_ADDRESSES,
+                              bind_leaf_details, verify_leaf_relocations)
+    if not all(public in guards for guards in (LEAF_CONTEXT_SHA256,LEAF_CONTEXT_FIXUPS,LEAF_CONTEXT_RECORDS)):
+        raise ValueError('Complete context guards required for partial inline attribution')
+    from capstone import Cs,CS_ARCH_X86,CS_MODE_32
+    address=FUNCTION_ADDRESSES[public];codes={}
+    binding=PARTIAL_INLINE_BINDINGS.get(public,public)
+    code,refs=bind_leaf_details(blob,binding,DATA_OFFSETS,address=address,
+                               functions=FUNCTION_ADDRESSES,code_bindings=codes)
+    start,_=leaf_code_bounds(symbol,len(code));base=raw_offset-start
+    if base<0 or image[base:base+len(code)]!=code:
+        raise ValueError('Entire compiler context differs from image')
+    verify_leaf_relocations(code,refs,pointers,address,code_bindings=codes)
+    instructions=list(Cs(CS_ARCH_X86,CS_MODE_32).disasm(code,0))
+    if sum(i.size for i in instructions)!=len(code):
+        raise ValueError('Compiler context has an incomplete instruction stream')
+    return {i.address for i in instructions}|{len(code)}
+
+
+def placed_measurement(symbol, length, measurement, invocation_ranges=None, *, instruction_boundaries=None):
+    size, inline, ranges, widths, invocations = measurement
+    start, end = leaf_code_bounds(symbol, size)
+    if end - start != length:
+        raise ValueError('Inventory extent does not match object public span')
+    if symbol in LEAF_CODE_SLICES:
+        invocation_ranges = invocation_ranges or []
+        if (len(invocation_ranges) != invocations
+                or sum(b - a for a, b in invocation_ranges) != inline
+                or any(not 0 <= a < b <= size for a, b in invocation_ranges)):
+            raise ValueError('Cannot attribute inline invocations in a sliced public')
+        if leaf_public_name(symbol) in PARTIAL_INLINE_CONTEXTS and instruction_boundaries is not None:
+            if start not in instruction_boundaries or end not in instruction_boundaries:
+                raise ValueError('Partial inline slice must use instruction boundaries')
+            if any(not 0<=a<b<=size for a,b in ranges):
+                raise ValueError('Inline marker ownership differs from invocations')
+            covered={i for a,b in ranges for i in range(a,b)}
+            invoked={i for a,b in invocation_ranges for i in range(a,b)}
+            if (sum(b-a for a,b in ranges)!=inline or len(covered)!=inline
+                    or len(invoked)!=inline or covered!=invoked):
+                raise ValueError('Inline marker ownership differs from invocations')
+        selected = [(a, b) for a, b in invocation_ranges if a < end and b > start]
+        if any(a < start or b > end for a, b in selected):
+            if (leaf_public_name(symbol) not in PARTIAL_INLINE_CONTEXTS or instruction_boundaries is None):
+                raise ValueError('An inline invocation crosses a selected slice boundary')
+            if (start not in instruction_boundaries or end not in instruction_boundaries
+                    or any(a not in instruction_boundaries or b not in instruction_boundaries for a,b in selected)):
+                raise ValueError('Partial inline slice must use instruction boundaries')
+            selected=[(max(a,start),min(b,end)) for a,b in selected]
+        placed = [(max(a, start) - start, min(b, end) - start)
+                  for a, b in ranges if a < end and b > start]
+        inline_bytes = sum(b - a for a, b in placed)
+        if inline_bytes != sum(b - a for a, b in selected):
+            raise ValueError('Inline byte coverage differs from selected invocations')
+        return (length, inline_bytes, placed,
+                [(site - start, *details) for site, *details in widths if start <= site < end],
+                len(selected))
+    if any(a < start for a, _ in ranges) or any(site < start for site, *_ in widths):
+        raise ValueError('Cannot attribute a marker or changed branch in the retained prefix')
+    return (length, inline, [(a - start, b - start) for a, b in ranges],
+            [(site - start, *details) for site, *details in widths], invocations)
+
+
+def report(build, marker_dir, retry_dir=None):
+    inventory_file = build / 'c.json'
+    inventory = json.loads(inventory_file.read_text(encoding='utf-8'))
+    image = (build / 'FATE.EXE').read_bytes()
+    image_digest = sha256(image).hexdigest()
+    context_pointers = None
+    for directory in (marker_dir, retry_dir):
+        if directory and (directory / 'done.txt').read_text(encoding='ascii').strip() != 'DONE':
+            raise ValueError(f'Marker compilation did not complete in {directory}')
+    if image_digest != TARGET_SHA256 or image_digest != inventory['target_sha256']:
+        raise ValueError('Inventory executable hash differs')
+    input_spans = inventory['spans'] + inventory['non_routine_code_spans']
+    if sum(row['bytes'] for row in input_spans) != inventory['unique_code_bytes']:
+        raise ValueError('Inventory span total differs')
+
+    files = {}
+    marked_files = {}
+    table_contexts = {}
+    public_measurements = {}
+    result = []
+    spans = []
+    errors = defaultdict(lambda: {'routines': 0, 'bytes': 0})
+    totals = Counter()
+    for row in input_spans:
+        offset = int(row['raw_offset'], 16)
+        length = row['bytes']
+        exe_span = image[offset:offset + length]
+        if len(exe_span) != length or sha256(exe_span).hexdigest() != row['sha256']:
+            raise ValueError(f'Inventory executable span differs at {offset:#x}')
+        spans.append((offset, offset + length))
+        filename = row['object']
+        seen_digest, original = files.get(filename, (None, None))
+        if original is None:
+            original = (build / filename).read_bytes()
+            seen_digest = sha256(original).hexdigest()
+            files[filename] = seen_digest, original
+        if seen_digest != row['object_sha256']:
+            raise ValueError(f'Inventory ordinary object digest differs: {filename}')
+        if 'symbol' not in row:
+            totals['non_routine_code_bytes'] += length
+            continue
+        symbol = row['symbol']
+        identity = {'symbol': symbol, 'object': filename, 'raw_offset': row['raw_offset'], 'bytes': length}
+        def measure(directory):
+            nonlocal context_pointers
+            path = directory / filename
+            log_path = directory / (Path(filename).stem + '.log')
+            if not log_path.is_file():
+                raise ValueError('No diagnostic compiler log')
+            log = log_path.read_text(encoding='ascii', errors='replace')
+            if re.search(r'\bError!', log) or not re.search(r',\s*0 errors', log):
+                detail = next((line.strip() for line in log.splitlines() if 'Error!' in line), log[:120])
+                raise ValueError('Diagnostic compile failed: '+detail)
+            if path not in marked_files:
+                marked_files[path] = path.read_bytes()
+            # Inputs are immutable report-local snapshots. Cache successful
+            # full-public checks only; per-placement checks still run below.
+            if filename not in table_contexts:
+                table_contexts[filename] = verified_switch_tables(inventory, filename, original)
+            public = leaf_public_name(symbol)
+            key = (filename, path, public)
+            if key not in public_measurements:
+                invocation_ranges = []
+                size, inline, ranges, widths, invocations = compare(
+                    original, marked_files[path], public, table_contexts[filename],
+                    invocation_ranges=invocation_ranges)
+                public_measurements[key] = (
+                    (size, inline, tuple(ranges), tuple(widths), invocations),
+                    tuple(invocation_ranges))
+            measurement, invocation_ranges = public_measurements[key]
+            boundaries=None
+            if leaf_public_name(symbol) in PARTIAL_INLINE_CONTEXTS:
+                if context_pointers is None:
+                    context_pointers=read_le_fixups(image)['pointers']
+                boundaries=checked_slice_boundaries(original,symbol,image,offset,context_pointers)
+            return placed_measurement(symbol, length, measurement, invocation_ranges,
+                                      instruction_boundaries=boundaries)
+
+        exceptions = (ValueError, KeyError, StopIteration, OSError)
+        try:
+            try:
+                measurement = measure(marker_dir)
+            except exceptions as primary:
+                if not retry_dir or not (retry_dir / filename).is_file():
+                    raise
+                try:
+                    measurement = measure(retry_dir)
+                except exceptions as retry_failure:
+                    raise primary from retry_failure
+        except exceptions as error:
+            reason = error_reason(error)
+            result.append(identity | {'status': 'unknown', 'reason': reason, 'detail': str(error)})
+            errors[reason]['routines'] += 1
+            errors[reason]['bytes'] += length
+        else:
+            _, inline, inline_ranges, branch_changes, invocations = measurement
+            totals['measured_routines'] += 1
+            totals['inline_bytes'] += inline
+            totals['native_generated_bytes'] += length - inline
+            totals['changed_branch_widths'] += len(branch_changes)
+            result.append(identity | {
+                'status': 'measured', 'inline_bytes': inline, 'native_generated_bytes': length - inline,
+                'inline_invocations': invocations, 'inline_offsets': inline_ranges,
+                'branch_width_changes': branch_changes,
+            })
+    spans.sort()
+    if any(a[1] > b[0] for a, b in zip(spans, spans[1:])):
+        raise ValueError('Inventory span overlap')
+    totals['unknown_routines'] = sum(row['routines'] for row in errors.values())
+    totals['unknown_bytes'] = sum(row['bytes'] for row in errors.values())
+    totals['target_routines'] = inventory['routines']
+    totals['target_c_code_bytes'] = inventory['unique_code_bytes']
+    accounted = sum(totals[k] for k in ('inline_bytes', 'native_generated_bytes',
+                                         'unknown_bytes', 'non_routine_code_bytes'))
+    if accounted != inventory['unique_code_bytes']:
+        raise ValueError('Classified bytes do not sum to verified coverage')
+    assembly = json.loads((build / 'assembly.json').read_text(encoding='utf-8'))
+    if assembly['target_sha256'] != image_digest:
+        raise ValueError('Assembly inventory executable hash differs')
+    for row in assembly['spans'] + assembly['non_routine_code_spans']:
+        offset, length = int(row['raw_offset'], 16), row['bytes']
+        spans.append((offset, offset + length))
+    spans.sort()
+    if (not spans or spans[0][0] != CODE_RAW or spans[-1][1] != CODE_RAW + CODE_SIZE
+            or any(a[1] != b[0] for a, b in zip(spans, spans[1:]))):
+        raise ValueError('Inventories do not partition the CODE segment')
+    categories = {
+        'compiler_generated': totals['native_generated_bytes'],
+        'inline_assembly': totals['inline_bytes'],
+        'standalone_assembly': assembly['unique_code_bytes'],
+        'unattributed': totals['unknown_bytes'] + totals['non_routine_code_bytes'],
+    }
+    if sum(categories.values()) != CODE_SIZE:
+        raise ValueError('Classification does not cover the CODE segment')
+    return {
+        'code_segment': {key: {'bytes': count, 'percent': 100 * count / CODE_SIZE}
+                         for key, count in categories.items()},
+        'target_sha256': image_digest,
+        'inventory_sha256': sha256(inventory_file.read_bytes()).hexdigest(),
+        'totals': dict(totals),
+        'unknown_by_reason': dict(sorted(errors.items(), key=lambda item: -item[1]['bytes'])),
+        'routines': result,
+    }
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('build', type=Path)
+    parser.add_argument('marker_dir', type=Path)
+    parser.add_argument('output', type=Path)
+    parser.add_argument('--retry-marker-dir', type=Path,
+                        help='Retry failures with a targeted distinct-end build')
+    args = parser.parse_args()
+    result = report(args.build, args.marker_dir, args.retry_marker_dir)
+    args.output.write_text(json.dumps(result, indent=2)+'\n', encoding='utf-8')
+    for section in ('code_segment', 'totals', 'unknown_by_reason'):
+        print(json.dumps(result[section], indent=2))

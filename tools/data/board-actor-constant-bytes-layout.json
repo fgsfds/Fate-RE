@@ -1,0 +1,1518 @@
+{
+  "context": {
+    "public": "board_actor_constant_bytes_",
+    "object": "actconst",
+    "size": 534,
+    "sha256": "9af06a907b36f374f1761d680752cbdd8d216599a7801ff065b083a6df624638",
+    "publics": [
+      [
+        1,
+        0,
+        "board_actor_constant_bytes_"
+      ]
+    ],
+    "segments": [
+      [
+        1,
+        "CODE",
+        534
+      ],
+      [
+        2,
+        "DATA",
+        0
+      ],
+      [
+        3,
+        "DATA",
+        0
+      ],
+      [
+        4,
+        "DATA",
+        0
+      ],
+      [
+        5,
+        "BSS",
+        0
+      ]
+    ],
+    "structure": [
+      [
+        150,
+        "0004434f444504444154410342535304464c4154064447524f5550055f54455854"
+      ],
+      [
+        153,
+        "2916020000070201"
+      ],
+      [
+        150,
+        "05434f4e5354"
+      ],
+      [
+        153,
+        "a900000000080301"
+      ],
+      [
+        150,
+        "06434f4e535432"
+      ],
+      [
+        153,
+        "a900000000090301"
+      ],
+      [
+        150,
+        "055f44415441"
+      ],
+      [
+        153,
+        "a9000000000a0301"
+      ],
+      [
+        150,
+        "045f425353"
+      ],
+      [
+        153,
+        "a9000000000b0401"
+      ],
+      [
+        154,
+        "06ff02ff03ff04ff05"
+      ],
+      [
+        154,
+        "05"
+      ],
+      [
+        140,
+        "175f6163746f725f73657175656e63655f696e697469616c000c5f6163746f725f626f61726400165f6163746f725f70726f6a656374696c655f74797065000e5f6163746f725f70726f66696c6500"
+      ],
+      [
+        140,
+        "0b5f6163746f725f6d6f646500"
+      ],
+      [
+        145,
+        "02011b626f6172645f6163746f725f636f6e7374616e745f62797465735f0000000000"
+      ]
+    ],
+    "records": {
+      "flat_groups": [
+        2
+      ],
+      "fixups": [
+        [
+          1,
+          8,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_sequence_initial"
+        ],
+        [
+          1,
+          23,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_actor_board"
+        ],
+        [
+          1,
+          33,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_sequence_initial"
+        ],
+        [
+          1,
+          43,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_actor_projectile_type"
+        ],
+        [
+          1,
+          53,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          0,
+          "_actor_profile"
+        ],
+        [
+          1,
+          70,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_actor_board"
+        ],
+        [
+          1,
+          80,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_sequence_initial"
+        ],
+        [
+          1,
+          90,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_actor_projectile_type"
+        ],
+        [
+          1,
+          100,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          0,
+          "_actor_profile"
+        ],
+        [
+          1,
+          115,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_sequence_initial"
+        ],
+        [
+          1,
+          132,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_actor_board"
+        ],
+        [
+          1,
+          142,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_sequence_initial"
+        ],
+        [
+          1,
+          152,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_actor_projectile_type"
+        ],
+        [
+          1,
+          162,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          0,
+          "_actor_profile"
+        ],
+        [
+          1,
+          179,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_actor_board"
+        ],
+        [
+          1,
+          189,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_sequence_initial"
+        ],
+        [
+          1,
+          199,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_actor_projectile_type"
+        ],
+        [
+          1,
+          209,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          0,
+          "_actor_profile"
+        ],
+        [
+          1,
+          219,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            5
+          ],
+          0,
+          "_actor_mode"
+        ],
+        [
+          1,
+          234,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_sequence_initial"
+        ],
+        [
+          1,
+          251,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_sequence_initial"
+        ],
+        [
+          1,
+          261,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_actor_projectile_type"
+        ],
+        [
+          1,
+          276,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_sequence_initial"
+        ],
+        [
+          1,
+          286,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_actor_projectile_type"
+        ],
+        [
+          1,
+          303,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_sequence_initial"
+        ],
+        [
+          1,
+          313,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_actor_projectile_type"
+        ],
+        [
+          1,
+          328,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_sequence_initial"
+        ],
+        [
+          1,
+          338,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_actor_projectile_type"
+        ],
+        [
+          1,
+          348,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          0,
+          "_actor_profile"
+        ],
+        [
+          1,
+          358,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            5
+          ],
+          0,
+          "_actor_mode"
+        ],
+        [
+          1,
+          375,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_sequence_initial"
+        ],
+        [
+          1,
+          390,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_actor_projectile_type"
+        ],
+        [
+          1,
+          405,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_actor_board"
+        ],
+        [
+          1,
+          420,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_actor_board"
+        ],
+        [
+          1,
+          435,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_actor_board"
+        ],
+        [
+          1,
+          452,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_actor_board"
+        ],
+        [
+          1,
+          467,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_actor_board"
+        ],
+        [
+          1,
+          482,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_actor_board"
+        ],
+        [
+          1,
+          497,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_actor_board"
+        ],
+        [
+          1,
+          512,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_actor_board"
+        ],
+        [
+          1,
+          527,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_actor_projectile_type"
+        ]
+      ]
+    },
+    "addends": {
+      "8": 0,
+      "23": 0,
+      "33": 0,
+      "43": 0,
+      "53": 0,
+      "70": 0,
+      "80": 0,
+      "90": 0,
+      "100": 0,
+      "115": 0,
+      "132": 0,
+      "142": 0,
+      "152": 0,
+      "162": 0,
+      "179": 0,
+      "189": 0,
+      "199": 0,
+      "209": 0,
+      "219": 0,
+      "234": 0,
+      "251": 0,
+      "261": 0,
+      "276": 0,
+      "286": 0,
+      "303": 0,
+      "313": 0,
+      "328": 0,
+      "338": 0,
+      "348": 0,
+      "358": 0,
+      "375": 0,
+      "390": 0,
+      "405": 0,
+      "420": 0,
+      "435": 0,
+      "452": 0,
+      "467": 0,
+      "482": 0,
+      "497": 0,
+      "512": 0,
+      "527": 0
+    },
+    "fixups": {
+      "8": [
+        "_actor_sequence_initial",
+        false,
+        0
+      ],
+      "23": [
+        "_actor_board",
+        false,
+        0
+      ],
+      "33": [
+        "_actor_sequence_initial",
+        false,
+        0
+      ],
+      "43": [
+        "_actor_projectile_type",
+        false,
+        0
+      ],
+      "53": [
+        "_actor_profile",
+        false,
+        0
+      ],
+      "70": [
+        "_actor_board",
+        false,
+        0
+      ],
+      "80": [
+        "_actor_sequence_initial",
+        false,
+        0
+      ],
+      "90": [
+        "_actor_projectile_type",
+        false,
+        0
+      ],
+      "100": [
+        "_actor_profile",
+        false,
+        0
+      ],
+      "115": [
+        "_actor_sequence_initial",
+        false,
+        0
+      ],
+      "132": [
+        "_actor_board",
+        false,
+        0
+      ],
+      "142": [
+        "_actor_sequence_initial",
+        false,
+        0
+      ],
+      "152": [
+        "_actor_projectile_type",
+        false,
+        0
+      ],
+      "162": [
+        "_actor_profile",
+        false,
+        0
+      ],
+      "179": [
+        "_actor_board",
+        false,
+        0
+      ],
+      "189": [
+        "_actor_sequence_initial",
+        false,
+        0
+      ],
+      "199": [
+        "_actor_projectile_type",
+        false,
+        0
+      ],
+      "209": [
+        "_actor_profile",
+        false,
+        0
+      ],
+      "219": [
+        "_actor_mode",
+        false,
+        0
+      ],
+      "234": [
+        "_actor_sequence_initial",
+        false,
+        0
+      ],
+      "251": [
+        "_actor_sequence_initial",
+        false,
+        0
+      ],
+      "261": [
+        "_actor_projectile_type",
+        false,
+        0
+      ],
+      "276": [
+        "_actor_sequence_initial",
+        false,
+        0
+      ],
+      "286": [
+        "_actor_projectile_type",
+        false,
+        0
+      ],
+      "303": [
+        "_actor_sequence_initial",
+        false,
+        0
+      ],
+      "313": [
+        "_actor_projectile_type",
+        false,
+        0
+      ],
+      "328": [
+        "_actor_sequence_initial",
+        false,
+        0
+      ],
+      "338": [
+        "_actor_projectile_type",
+        false,
+        0
+      ],
+      "348": [
+        "_actor_profile",
+        false,
+        0
+      ],
+      "358": [
+        "_actor_mode",
+        false,
+        0
+      ],
+      "375": [
+        "_actor_sequence_initial",
+        false,
+        0
+      ],
+      "390": [
+        "_actor_projectile_type",
+        false,
+        0
+      ],
+      "405": [
+        "_actor_board",
+        false,
+        0
+      ],
+      "420": [
+        "_actor_board",
+        false,
+        0
+      ],
+      "435": [
+        "_actor_board",
+        false,
+        0
+      ],
+      "452": [
+        "_actor_board",
+        false,
+        0
+      ],
+      "467": [
+        "_actor_board",
+        false,
+        0
+      ],
+      "482": [
+        "_actor_board",
+        false,
+        0
+      ],
+      "497": [
+        "_actor_board",
+        false,
+        0
+      ],
+      "512": [
+        "_actor_board",
+        false,
+        0
+      ],
+      "527": [
+        "_actor_projectile_type",
+        false,
+        0
+      ]
+    }
+  },
+  "DATA": {
+    "_actor_sequence_initial": 517346,
+    "_actor_board": 518849,
+    "_actor_projectile_type": 519851,
+    "_actor_profile": 518348,
+    "_actor_mode": 521855
+  },
+  "phases": [
+    {
+      "symbol": "board_actor_constant_byte_20cd0_",
+      "public": "board_actor_constant_bytes_",
+      "begin": 3,
+      "end": 13,
+      "address": 134352,
+      "slot": 104,
+      "field": "actor_sequence_initial",
+      "offset": 517346,
+      "value": 16
+    },
+    {
+      "symbol": "board_actor_constant_byte_20de3_",
+      "public": "board_actor_constant_bytes_",
+      "begin": 18,
+      "end": 28,
+      "address": 134627,
+      "slot": 105,
+      "field": "actor_board",
+      "offset": 518849,
+      "value": 5
+    },
+    {
+      "symbol": "board_actor_constant_byte_20e21_",
+      "public": "board_actor_constant_bytes_",
+      "begin": 28,
+      "end": 38,
+      "address": 134689,
+      "slot": 105,
+      "field": "actor_sequence_initial",
+      "offset": 517346,
+      "value": 16
+    },
+    {
+      "symbol": "board_actor_constant_byte_20e38_",
+      "public": "board_actor_constant_bytes_",
+      "begin": 38,
+      "end": 48,
+      "address": 134712,
+      "slot": 105,
+      "field": "actor_projectile_type",
+      "offset": 519851,
+      "value": 2
+    },
+    {
+      "symbol": "board_actor_constant_byte_20e4f_",
+      "public": "board_actor_constant_bytes_",
+      "begin": 48,
+      "end": 58,
+      "address": 134735,
+      "slot": 105,
+      "field": "actor_profile",
+      "offset": 518348,
+      "value": 1
+    },
+    {
+      "symbol": "board_actor_constant_byte_2107f_",
+      "public": "board_actor_constant_bytes_",
+      "begin": 65,
+      "end": 75,
+      "address": 135295,
+      "slot": 107,
+      "field": "actor_board",
+      "offset": 518849,
+      "value": 5
+    },
+    {
+      "symbol": "board_actor_constant_byte_210c0_",
+      "public": "board_actor_constant_bytes_",
+      "begin": 75,
+      "end": 85,
+      "address": 135360,
+      "slot": 107,
+      "field": "actor_sequence_initial",
+      "offset": 517346,
+      "value": 16
+    },
+    {
+      "symbol": "board_actor_constant_byte_210d7_",
+      "public": "board_actor_constant_bytes_",
+      "begin": 85,
+      "end": 95,
+      "address": 135383,
+      "slot": 107,
+      "field": "actor_projectile_type",
+      "offset": 519851,
+      "value": 2
+    },
+    {
+      "symbol": "board_actor_constant_byte_210ee_",
+      "public": "board_actor_constant_bytes_",
+      "begin": 95,
+      "end": 105,
+      "address": 135406,
+      "slot": 107,
+      "field": "actor_profile",
+      "offset": 518348,
+      "value": 1
+    },
+    {
+      "symbol": "board_actor_constant_byte_21207_",
+      "public": "board_actor_constant_bytes_",
+      "begin": 110,
+      "end": 120,
+      "address": 135687,
+      "slot": 108,
+      "field": "actor_sequence_initial",
+      "offset": 517346,
+      "value": 16
+    },
+    {
+      "symbol": "board_actor_constant_byte_2131a_",
+      "public": "board_actor_constant_bytes_",
+      "begin": 127,
+      "end": 137,
+      "address": 135962,
+      "slot": 109,
+      "field": "actor_board",
+      "offset": 518849,
+      "value": 5
+    },
+    {
+      "symbol": "board_actor_constant_byte_21359_",
+      "public": "board_actor_constant_bytes_",
+      "begin": 137,
+      "end": 147,
+      "address": 136025,
+      "slot": 109,
+      "field": "actor_sequence_initial",
+      "offset": 517346,
+      "value": 16
+    },
+    {
+      "symbol": "board_actor_constant_byte_21370_",
+      "public": "board_actor_constant_bytes_",
+      "begin": 147,
+      "end": 157,
+      "address": 136048,
+      "slot": 109,
+      "field": "actor_projectile_type",
+      "offset": 519851,
+      "value": 2
+    },
+    {
+      "symbol": "board_actor_constant_byte_21387_",
+      "public": "board_actor_constant_bytes_",
+      "begin": 157,
+      "end": 167,
+      "address": 136071,
+      "slot": 109,
+      "field": "actor_profile",
+      "offset": 518348,
+      "value": 1
+    },
+    {
+      "symbol": "board_actor_constant_byte_215c5_",
+      "public": "board_actor_constant_bytes_",
+      "begin": 174,
+      "end": 184,
+      "address": 136645,
+      "slot": 111,
+      "field": "actor_board",
+      "offset": 518849,
+      "value": 5
+    },
+    {
+      "symbol": "board_actor_constant_byte_21603_",
+      "public": "board_actor_constant_bytes_",
+      "begin": 184,
+      "end": 194,
+      "address": 136707,
+      "slot": 111,
+      "field": "actor_sequence_initial",
+      "offset": 517346,
+      "value": 16
+    },
+    {
+      "symbol": "board_actor_constant_byte_2161a_",
+      "public": "board_actor_constant_bytes_",
+      "begin": 194,
+      "end": 204,
+      "address": 136730,
+      "slot": 111,
+      "field": "actor_projectile_type",
+      "offset": 519851,
+      "value": 2
+    },
+    {
+      "symbol": "board_actor_constant_byte_21631_",
+      "public": "board_actor_constant_bytes_",
+      "begin": 204,
+      "end": 214,
+      "address": 136753,
+      "slot": 111,
+      "field": "actor_profile",
+      "offset": 518348,
+      "value": 1
+    },
+    {
+      "symbol": "board_actor_constant_byte_2163b_",
+      "public": "board_actor_constant_bytes_",
+      "begin": 214,
+      "end": 224,
+      "address": 136763,
+      "slot": 111,
+      "field": "actor_mode",
+      "offset": 521855,
+      "value": 3
+    },
+    {
+      "symbol": "board_actor_constant_byte_2174e_",
+      "public": "board_actor_constant_bytes_",
+      "begin": 229,
+      "end": 239,
+      "address": 137038,
+      "slot": 112,
+      "field": "actor_sequence_initial",
+      "offset": 517346,
+      "value": 16
+    },
+    {
+      "symbol": "board_actor_constant_byte_218a8_",
+      "public": "board_actor_constant_bytes_",
+      "begin": 246,
+      "end": 256,
+      "address": 137384,
+      "slot": 113,
+      "field": "actor_sequence_initial",
+      "offset": 517346,
+      "value": 8
+    },
+    {
+      "symbol": "board_actor_constant_byte_218bf_",
+      "public": "board_actor_constant_bytes_",
+      "begin": 256,
+      "end": 266,
+      "address": 137407,
+      "slot": 113,
+      "field": "actor_projectile_type",
+      "offset": 519851,
+      "value": 1
+    },
+    {
+      "symbol": "board_actor_constant_byte_219eb_",
+      "public": "board_actor_constant_bytes_",
+      "begin": 271,
+      "end": 281,
+      "address": 137707,
+      "slot": 114,
+      "field": "actor_sequence_initial",
+      "offset": 517346,
+      "value": 8
+    },
+    {
+      "symbol": "board_actor_constant_byte_21a02_",
+      "public": "board_actor_constant_bytes_",
+      "begin": 281,
+      "end": 291,
+      "address": 137730,
+      "slot": 114,
+      "field": "actor_projectile_type",
+      "offset": 519851,
+      "value": 1
+    },
+    {
+      "symbol": "board_actor_constant_byte_21b2d_",
+      "public": "board_actor_constant_bytes_",
+      "begin": 298,
+      "end": 308,
+      "address": 138029,
+      "slot": 115,
+      "field": "actor_sequence_initial",
+      "offset": 517346,
+      "value": 8
+    },
+    {
+      "symbol": "board_actor_constant_byte_21b44_",
+      "public": "board_actor_constant_bytes_",
+      "begin": 308,
+      "end": 318,
+      "address": 138052,
+      "slot": 115,
+      "field": "actor_projectile_type",
+      "offset": 519851,
+      "value": 1
+    },
+    {
+      "symbol": "board_actor_constant_byte_21dc6_",
+      "public": "board_actor_constant_bytes_",
+      "begin": 323,
+      "end": 333,
+      "address": 138694,
+      "slot": 117,
+      "field": "actor_sequence_initial",
+      "offset": 517346,
+      "value": 8
+    },
+    {
+      "symbol": "board_actor_constant_byte_21ddd_",
+      "public": "board_actor_constant_bytes_",
+      "begin": 333,
+      "end": 343,
+      "address": 138717,
+      "slot": 117,
+      "field": "actor_projectile_type",
+      "offset": 519851,
+      "value": 1
+    },
+    {
+      "symbol": "board_actor_constant_byte_21df4_",
+      "public": "board_actor_constant_bytes_",
+      "begin": 343,
+      "end": 353,
+      "address": 138740,
+      "slot": 117,
+      "field": "actor_profile",
+      "offset": 518348,
+      "value": 2
+    },
+    {
+      "symbol": "board_actor_constant_byte_21dfe_",
+      "public": "board_actor_constant_bytes_",
+      "begin": 353,
+      "end": 363,
+      "address": 138750,
+      "slot": 117,
+      "field": "actor_mode",
+      "offset": 521855,
+      "value": 3
+    },
+    {
+      "symbol": "board_actor_constant_byte_21f08_",
+      "public": "board_actor_constant_bytes_",
+      "begin": 370,
+      "end": 380,
+      "address": 139016,
+      "slot": 118,
+      "field": "actor_sequence_initial",
+      "offset": 517346,
+      "value": 8
+    },
+    {
+      "symbol": "board_actor_constant_byte_22065_",
+      "public": "board_actor_constant_bytes_",
+      "begin": 385,
+      "end": 395,
+      "address": 139365,
+      "slot": 119,
+      "field": "actor_projectile_type",
+      "offset": 519851,
+      "value": 1
+    },
+    {
+      "symbol": "board_actor_constant_byte_22a7d_",
+      "public": "board_actor_constant_bytes_",
+      "begin": 400,
+      "end": 410,
+      "address": 141949,
+      "slot": 127,
+      "field": "actor_board",
+      "offset": 518849,
+      "value": 6
+    },
+    {
+      "symbol": "board_actor_constant_byte_232d6_",
+      "public": "board_actor_constant_bytes_",
+      "begin": 415,
+      "end": 425,
+      "address": 144086,
+      "slot": 147,
+      "field": "actor_board",
+      "offset": 518849,
+      "value": 7
+    },
+    {
+      "symbol": "board_actor_constant_byte_23571_",
+      "public": "board_actor_constant_bytes_",
+      "begin": 430,
+      "end": 440,
+      "address": 144753,
+      "slot": 149,
+      "field": "actor_board",
+      "offset": 518849,
+      "value": 7
+    },
+    {
+      "symbol": "board_actor_constant_byte_2403e_",
+      "public": "board_actor_constant_bytes_",
+      "begin": 447,
+      "end": 457,
+      "address": 147518,
+      "slot": 158,
+      "field": "actor_board",
+      "offset": 518849,
+      "value": 7
+    },
+    {
+      "symbol": "board_actor_constant_byte_2486d_",
+      "public": "board_actor_constant_bytes_",
+      "begin": 462,
+      "end": 472,
+      "address": 149613,
+      "slot": 164,
+      "field": "actor_board",
+      "offset": 518849,
+      "value": 7
+    },
+    {
+      "symbol": "board_actor_constant_byte_24b0e_",
+      "public": "board_actor_constant_bytes_",
+      "begin": 477,
+      "end": 487,
+      "address": 150286,
+      "slot": 166,
+      "field": "actor_board",
+      "offset": 518849,
+      "value": 7
+    },
+    {
+      "symbol": "board_actor_constant_byte_2532e_",
+      "public": "board_actor_constant_bytes_",
+      "begin": 492,
+      "end": 502,
+      "address": 152366,
+      "slot": 178,
+      "field": "actor_board",
+      "offset": 518849,
+      "value": 24
+    },
+    {
+      "symbol": "board_actor_constant_byte_255fa_",
+      "public": "board_actor_constant_bytes_",
+      "begin": 507,
+      "end": 517,
+      "address": 153082,
+      "slot": 180,
+      "field": "actor_board",
+      "offset": 518849,
+      "value": 24
+    },
+    {
+      "symbol": "board_actor_constant_byte_26522_",
+      "public": "board_actor_constant_bytes_",
+      "begin": 522,
+      "end": 532,
+      "address": 156962,
+      "slot": 191,
+      "field": "actor_projectile_type",
+      "offset": 519851,
+      "value": 1
+    }
+  ]
+}

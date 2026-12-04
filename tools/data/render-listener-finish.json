@@ -1,0 +1,351 @@
+{
+  "size": 290,
+  "sha256": "d91a3582da15940f7208404233c28c32c51ecabf994e2dacd17966aa863d21b4",
+  "publics": [
+    [
+      1,
+      0,
+      "render_listener_finish_"
+    ]
+  ],
+  "externals": [
+    null,
+    "_player_count",
+    "_listener_index",
+    "_local_player",
+    "_first_player",
+    "_next_player",
+    "_listener_view_format",
+    "_status_message_buffer",
+    "format_string_",
+    "measure_message_",
+    "_presentation_width",
+    "draw_screen_text_",
+    "_frame_sync_error",
+    "_frame_out_of_sync_text",
+    "_frame_missed_packet",
+    "_frame_missed_packet_text",
+    "_frame_text_message_timeout",
+    "_frame_totalclock",
+    "draw_status_banner_",
+    "nextpage_",
+    "_frame_view_scale_key",
+    "restoreinterpolations_",
+    "_frame_view_scale_shift"
+  ],
+  "flat_groups": [
+    2
+  ],
+  "data": {
+    "_player_count": 81120,
+    "_listener_index": 15610,
+    "_local_player": 81122,
+    "_first_player": 1639050,
+    "_next_player": 1637752,
+    "_listener_view_format": 1392,
+    "_status_message_buffer": 122732,
+    "_presentation_width": 2653840,
+    "_frame_sync_error": 15578,
+    "_frame_missed_packet": 81116,
+    "_frame_out_of_sync_text": 1412,
+    "_frame_missed_packet_text": 1425,
+    "_frame_text_message_timeout": 487688,
+    "_frame_totalclock": 2653832,
+    "_frame_view_scale_key": 424315,
+    "_frame_view_scale_shift": 15592
+  },
+  "functions": {
+    "format_string_": 393715,
+    "measure_message_": 394113,
+    "draw_screen_text_": 352478,
+    "draw_status_banner_": 230670,
+    "nextpage_": 308374,
+    "restoreinterpolations_": 214538
+  },
+  "fixups": [
+    [
+      3,
+      "_player_count",
+      false,
+      0
+    ],
+    [
+      18,
+      "_listener_index",
+      false,
+      0
+    ],
+    [
+      25,
+      "_local_player",
+      false,
+      0
+    ],
+    [
+      43,
+      "_first_player",
+      false,
+      0
+    ],
+    [
+      50,
+      "_listener_index",
+      false,
+      0
+    ],
+    [
+      73,
+      "_next_player",
+      false,
+      0
+    ],
+    [
+      91,
+      "_listener_view_format",
+      false,
+      0
+    ],
+    [
+      96,
+      "_status_message_buffer",
+      false,
+      0
+    ],
+    [
+      101,
+      "format_string_",
+      true,
+      0
+    ],
+    [
+      111,
+      "_status_message_buffer",
+      false,
+      0
+    ],
+    [
+      116,
+      "_status_message_buffer",
+      false,
+      0
+    ],
+    [
+      121,
+      "measure_message_",
+      true,
+      0
+    ],
+    [
+      127,
+      "_presentation_width",
+      false,
+      0
+    ],
+    [
+      153,
+      "draw_screen_text_",
+      true,
+      0
+    ],
+    [
+      160,
+      "_frame_sync_error",
+      false,
+      0
+    ],
+    [
+      180,
+      "_frame_out_of_sync_text",
+      false,
+      0
+    ],
+    [
+      192,
+      "draw_screen_text_",
+      true,
+      0
+    ],
+    [
+      198,
+      "_frame_missed_packet",
+      false,
+      0
+    ],
+    [
+      218,
+      "_frame_missed_packet_text",
+      false,
+      0
+    ],
+    [
+      230,
+      "draw_screen_text_",
+      true,
+      0
+    ],
+    [
+      235,
+      "_frame_text_message_timeout",
+      false,
+      0
+    ],
+    [
+      241,
+      "_frame_totalclock",
+      false,
+      0
+    ],
+    [
+      248,
+      "draw_status_banner_",
+      true,
+      0
+    ],
+    [
+      253,
+      "nextpage_",
+      true,
+      0
+    ],
+    [
+      259,
+      "_frame_view_scale_key",
+      false,
+      0
+    ],
+    [
+      266,
+      "restoreinterpolations_",
+      true,
+      0
+    ],
+    [
+      274,
+      "_frame_view_scale_key",
+      false,
+      0
+    ],
+    [
+      280,
+      "_frame_view_scale_shift",
+      false,
+      0
+    ],
+    [
+      286,
+      "restoreinterpolations_",
+      true,
+      0
+    ]
+  ],
+  "owner_bounds": [
+    184470,
+    184765
+  ],
+  "owner_boundaries": [
+    184470,
+    184477,
+    184480,
+    184486,
+    184492,
+    184499,
+    184505,
+    184510,
+    184517,
+    184524,
+    184528,
+    184530,
+    184532,
+    184534,
+    184538,
+    184539,
+    184547,
+    184551,
+    184553,
+    184555,
+    184559,
+    184560,
+    184565,
+    184570,
+    184575,
+    184578,
+    184580,
+    184585,
+    184590,
+    184595,
+    184601,
+    184604,
+    184606,
+    184611,
+    184613,
+    184618,
+    184620,
+    184622,
+    184627,
+    184635,
+    184637,
+    184639,
+    184644,
+    184649,
+    184654,
+    184659,
+    184661,
+    184666,
+    184673,
+    184675,
+    184677,
+    184682,
+    184687,
+    184692,
+    184697,
+    184699,
+    184704,
+    184709,
+    184715,
+    184717,
+    184722,
+    184727,
+    184734,
+    184736,
+    184738,
+    184744,
+    184751,
+    184756,
+    184759,
+    184760,
+    184761,
+    184762,
+    184763,
+    184764,
+    184765
+  ],
+  "continuations": {
+    "157": 184627
+  },
+  "branches": [
+    [
+      10,
+      157,
+      184627
+    ],
+    [
+      29,
+      157,
+      184627
+    ]
+  ],
+  "sections": [
+    [
+      "listener_rank_player_count_exit",
+      10,
+      16,
+      184480
+    ],
+    [
+      "listener_rank_local_player_exit",
+      29,
+      35,
+      184499
+    ]
+  ]
+}

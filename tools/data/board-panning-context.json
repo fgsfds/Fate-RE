@@ -1,0 +1,63 @@
+{
+  "publics": [
+    [1, 0, "update_board_wall_x_"],
+    [1, 131, "update_board_wall_y_"],
+    [1, 173, "update_board_sprite_angles_"],
+    [1, 224, "update_board_floor_pan_"]
+  ],
+  "size": 285,
+  "sha256": "80c52654278eb28499d40174ab06d67efe9d96d75dd321a409d88a819edc280d",
+  "externals": [null, "_board_panning_wall_x_sectors", "_board_panning_sectors", "_board_panning_clock", "_board_panning_walls", "_board_panning_wall_x_count", "_board_panning_wall_y_walls", "_board_panning_wall_y_count", "_board_panning_sprites_to_rotate", "_board_panning_sprites", "_board_panning_sprite_count", "_board_panning_floor_sectors", "_board_panning_floor_count"],
+  "flat_groups": [2],
+  "data": {"_board_panning_sectors": 2605984, "_board_panning_walls": 2298016, "_board_panning_sprites": 2113696, "_board_panning_clock": 487608, "_board_panning_wall_x_count": 515780, "_board_panning_wall_y_count": 515788, "_board_panning_sprite_count": 515786, "_board_panning_floor_count": 515778, "_board_panning_wall_x_sectors": 117900, "_board_panning_wall_y_walls": 118508, "_board_panning_sprites_to_rotate": 118636, "_board_panning_floor_sectors": 118924},
+  "fixups": [
+    [11, "_board_panning_wall_x_sectors", 0],
+    [37, "_board_panning_sectors", 0],
+    [50, "_board_panning_sectors", 2],
+    [82, "_board_panning_clock", 0],
+    [104, "_board_panning_walls", 24],
+    [121, "_board_panning_wall_x_count", 0],
+    [137, "_board_panning_clock", 0],
+    [145, "_board_panning_wall_y_walls", 0],
+    [157, "_board_panning_walls", 25],
+    [164, "_board_panning_wall_y_count", 0],
+    [181, "_board_panning_sprites_to_rotate", 0],
+    [191, "_board_panning_sprites", 28],
+    [198, "_board_panning_sprites", 29],
+    [208, "_board_panning_sprites", 29],
+    [215, "_board_panning_sprite_count", 0],
+    [229, "_board_panning_clock", 0],
+    [247, "_board_panning_floor_sectors", 0],
+    [261, "_board_panning_sectors", 30],
+    [269, "_board_panning_sectors", 31],
+    [276, "_board_panning_floor_count", 0]
+  ],
+  "sections": [
+    ["board_pan_25b_", 3, 5, 174025],
+    ["board_pan_25f_", 7, 18, 174029],
+    ["board_pan_26e_", 22, 29, 174044],
+    ["board_pan_294_", 79, 108, 174082],
+    ["board_pan_2b6_", 113, 127, 174116],
+    ["board_pan_2c6_", 131, 149, 174132],
+    ["board_pan_2d8_", 150, 155, 174150],
+    ["board_pan_2dd_", 149, 150, 174155],
+    ["board_pan_2de_", 155, 172, 174156],
+    ["board_pan_2ef_", 173, 223, 174173],
+    ["board_pan_321_", 224, 241, 174223],
+    ["board_pan_332_", 243, 251, 174240],
+    ["board_pan_33c_", 251, 284, 174250]
+  ],
+  "branches": [
+    [79, 108, 174111],
+    [115, 81, 174084],
+    [133, 161, 174162],
+    [170, 135, 174136],
+    [175, 212, 174212],
+    [221, 177, 174177],
+    [226, 273, 174272],
+    [282, 228, 174227]
+  ],
+  "continuations": {"108": 174111},
+  "owner_bounds": [174025, 174283],
+  "owner_boundaries": [174025, 174027, 174029, 174037, 174040, 174044, 174046, 174049, 174051, 174059, 174067, 174071, 174073, 174078, 174082, 174084, 174089, 174092, 174097, 174099, 174101, 174104, 174105, 174111, 174116, 174118, 174120, 174121, 174128, 174130, 174132, 174134, 174136, 174142, 174150, 174152, 174155, 174156, 174162, 174169, 174171, 174173, 174175, 174177, 174185, 174188, 174196, 174202, 174205, 174206, 174212, 174219, 174221, 174223, 174225, 174227, 174232, 174235, 174240, 174248, 174250, 174252, 174255, 174257, 174264, 174265, 174272, 174279, 174281, 174283]
+}

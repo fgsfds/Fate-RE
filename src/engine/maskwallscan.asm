@@ -1,1049 +1,407 @@
 ; Render clipped wall columns with transparent texels.
 BITS 32
-ORG 0x49190
 
-picsiz equ 0x1e5fe0
-pow2long equ 0x14031
-tilesizx equ 0x1f2020
-tilesizy equ 0x1f4020
-walock equ 0x1f8ca0
-waloff equ 0x1ffca0
-chainplace equ 0x286b4c
-chainstat equ 0x14003
-frameplace equ 0x286b74
-row_offset equ 0x286bb0
-palookup equ 0x203ca0
-pow2char equ 0x14029
-startdmost equ 0x1f8020
-startumost equ 0x1f13a0
-globalhoriz equ 0x286ae4
-globalpal equ 0x286adc
-globalpicnum equ 0x289144
-globalshade equ 0x286a88
-globalxpanning equ 0x286abc
-globalyscale equ 0x286ab4
-globalzd equ 0x286a8c
-globvis equ 0x286ab8
-viewoffset equ 0x286ae8
-windowx1 equ 0x286b9c
-windowy1 equ 0x286b94
-gotpic equ 0x1ecda0
-projection_scale equ 0x286b00
-tile_y_shift equ 0x2891d6
-engine_286af4 equ 0x286af4
-engine_289146 equ 0x289146
-engine_199010 equ 0x199010
-engine_199040 equ 0x199040
-engine_199020 equ 0x199020
-engine_199030 equ 0x199030
-engine_19901c equ 0x19901c
-engine_199014 equ 0x199014
-engine_199018 equ 0x199018
-engine_199044 equ 0x199044
-engine_199034 equ 0x199034
-engine_199024 equ 0x199024
-engine_199048 equ 0x199048
-engine_199038 equ 0x199038
-engine_199028 equ 0x199028
-engine_19904c equ 0x19904c
-engine_19903c equ 0x19903c
-engine_19902c equ 0x19902c
-engine_286bb4 equ 0x286bb4
-loadtile equ 0x4bb0d
-setupmvlineasm equ 0x742f0
-getpalookup equ 0x5fed7
-mvlineasm1 equ 0x74370
-mvlineasm4 equ 0x74660
 wallscan_timer_tail equ 0x49182
 wallscan_return equ 0x49187
 
-maskwallscan_:
-    push esi
-    push edi
-    push ebp
-    sub esp, 0x64
-    mov esi, eax
-    mov dword [esp + 0x28], edx
-    mov dword [esp + 0x3c], ebx
-    mov dword [esp + 0x40], ecx
-    movsx eax, word [globalpicnum]
-    movsx edx, word [nosplit eax*2 + tilesizx]
-    movsx eax, word [nosplit eax*2 + tilesizy]
-    mov dword [esp + 0x4c], eax
-    mov ax, word [globalpicnum]
-    cwde
-    mov dword [esp + 0x54], edx
-    mov ebx, eax
-    cmp byte [eax + walock], 0xc8
-    jae short .branch_04c
-    mov byte [eax + walock], 0xc7
+; Remaining entry operations at their original virtual addresses.
+check_lower_endpoints equ 0x4922e
+check_texture_cache equ 0x4924f
+begin_column_setup equ 0x49265
 
-.branch_04c:
-    shr eax, 3
-    and ebx, 7
-    mov dl, byte [eax + gotpic]
-    mov bl, byte [ebx + pow2char]
-    or dl, bl
-    mov byte [eax + gotpic], dl
-    cmp dword [esp + 0x54], 0
+section .save_frame_pointer align=1 vstart=0x49192 follows=.text
+    push ebp
+
+section .reject_width align=1 vstart=0x491fb follows=.save_frame_pointer
     jle short wallscan_return
-    cmp dword [esp + 0x4c], 0
+
+section .reject_height align=1 vstart=0x49202 follows=.reject_width
     jle short wallscan_return
-    mov eax, esi
-    mov ecx, dword [esp + 0x3c]
-    add eax, eax
-    add eax, ecx
-    mov edi, dword [engine_286af4]
-    movsx eax, word [eax]
-    cmp eax, edi
-    jle short .branch_09e
-    mov eax, dword [esp + 0x28]
-    add eax, eax
-    add eax, ecx
-    movsx eax, word [eax]
-    cmp eax, edi
+
+section .upper_endpoint_join align=1 vstart=0x49219 follows=.reject_height
+    jle short check_lower_endpoints
+
+section .reject_upper align=1 vstart=0x49228 follows=.upper_endpoint_join
     jg near wallscan_return
 
-.branch_09e:
-    mov ebx, dword [esp + 0x40]
-    lea eax, [esi + esi]
-    add eax, ebx
-    cmp word [eax], 0
-    jge short .branch_0bf
-    mov eax, dword [esp + 0x28]
-    add eax, eax
-    add eax, ebx
-    cmp word [eax], 0
+section .lower_endpoint_join align=1 vstart=0x4923b follows=.reject_upper
+    jge short check_texture_cache
+
+section .reject_lower align=1 vstart=0x49249 follows=.lower_endpoint_join
     jl near wallscan_return
 
-.branch_0bf:
-    movsx eax, word [globalpicnum]
-    cmp dword [eax*4 + waloff], 0
-    jne short .branch_0d5
-    call loadtile
+section .cache_hit align=1 vstart=0x4925e follows=.reject_lower
+    jne short begin_column_setup
 
-.branch_0d5:
-    cmp byte [chainstat], 0
-    je short .branch_138
-    mov eax, dword [viewoffset]
-    add eax, esi
-    and eax, 3
-    mov edx, 4
-    mov al, byte [eax + pow2char]
-    mov ebx, 0xc
-    mov byte [esp + 0x58], al
-    mov byte [esp + 0x5c], al
-    mov eax, dword [esp + 0x28]
-    mov dword [esp + 0x44], edx
-    sub eax, esi
-    mov dword [esp + 0x24], ebx
-    cmp eax, edx
-    jge short .branch_12a
-    mov eax, dword [esp + 0x28]
-    add eax, dword [viewoffset]
-    inc eax
-    and eax, 3
-    mov al, byte [eax + pow2char]
-    mov byte [esp + 0x5c], al
+; Remaining column setup operations at their original virtual addresses.
+write_planar_mask equ 0x492ba
+begin_linear_setup equ 0x492c8
+begin_texture_setup equ 0x492da
+begin_texture_height equ 0x49314
+prepare_masked_raster equ 0x4935d
 
-.branch_12a:
+section .planar_mode_branch align=1 vstart=0x4926c follows=.cache_hit
+    je short begin_linear_setup
+
+section .planar_extent_branch align=1 vstart=0x492a0 follows=.planar_mode_branch
+    jge short write_planar_mask
+
+section .planar_vga_output align=1 vstart=0x492ba follows=.planar_extent_branch
     xor eax, eax
     mov edx, 0x3c5
     mov al, byte [esp + 0x58]
     out dx, al
-    jmp short .branch_14a
+    jmp short begin_texture_setup
 
-.branch_138:
-    mov ebp, 1
-    mov eax, 3
-    mov dword [esp + 0x44], ebp
-    mov dword [esp + 0x24], eax
+section .texture_width_branch align=1 vstart=0x4930b follows=.planar_vga_output
+    je short begin_texture_height
 
-.branch_14a:
-    movsx eax, word [globalpicnum]
-    mov al, byte [eax + picsiz]
-    mov dword [esp + 0x20], esi
-    and al, 0xf
-    and eax, 0xff
-    mov esi, dword [esp + 0x54]
-    mov eax, dword [eax*4 + pow2long]
-    cmp eax, esi
-    sete al
-    and eax, 0xff
-    mov dword [esp + 0x38], eax
-    je short .branch_184
-    lea edi, [esi - 1]
-    mov dword [esp + 0x54], edi
+section .texture_height_branch align=1 vstart=0x49342 follows=.texture_width_branch
+    je short prepare_masked_raster
 
-.branch_184:
-    movsx eax, word [globalpicnum]
-    mov al, byte [eax + picsiz]
-    and eax, 0xff
-    sar eax, 4
-    mov ebp, dword [esp + 0x4c]
-    mov eax, dword [eax*4 + pow2long]
-    cmp eax, ebp
-    sete al
-    and eax, 0xff
-    mov dword [esp + 0x34], eax
-    je short .branch_1cd
-    movsx eax, word [globalpicnum]
-    mov al, byte [eax + picsiz]
-    and eax, 0xff
-    sar eax, 4
-    mov dword [esp + 0x4c], eax
+; Remaining viewport trim operations at their original virtual addresses.
+check_clipped_column equ 0x49385
+locate_column_destination equ 0x493b1
+publish_column_destination equ 0x493cd
+locate_linear_destination equ 0x493d8
+resume_column_draw equ 0x4958c
+begin_viewport_trim equ 0x49379
 
-.branch_1cd:
-    mov eax, dword [globalpal]
-    mov eax, dword [eax*4 + palookup]
-    mov dword [esp + 0x2c], eax
-    movsx eax, word [engine_289146]
-    call setupmvlineasm
+section .open_column_branch align=1 vstart=0x4939f follows=.texture_height_branch
+    jle short locate_column_destination
 
-.branch_1e9:
-    mov eax, dword [esp + 0x20]
-    mov ebx, dword [esp + 0x28]
-    mov dword [esp + 0x50], eax
+section .all_columns_clipped_branch align=1 vstart=0x493a5 follows=.open_column_branch
+    jl short locate_column_destination
 
-.branch_1f5:
-    mov eax, dword [esp + 0x50]
-    add eax, dword [windowx1]
-    mov dx, word [nosplit eax*2 + startumost]
-    cmp dx, word [nosplit eax*2 + startdmost]
-    jle short .branch_221
-    cmp ebx, dword [esp + 0x50]
-    jl short .branch_221
-    mov eax, dword [esp + 0x44]
-    add dword [esp + 0x50], eax
-    jmp short .branch_1f5
+section .advance_clipped_column_branch align=1 vstart=0x493af follows=.all_columns_clipped_branch
+    jmp short check_clipped_column
 
-.branch_221:
-    cmp byte [chainstat], 0
-    je short .branch_248
-    mov eax, dword [esp + 0x50]
-    add eax, dword [viewoffset]
-    mov edx, dword [chainplace]
-    sar eax, 2
+section .linear_destination_branch align=1 vstart=0x493b8 follows=.advance_clipped_column_branch
+    je short locate_linear_destination
 
-.branch_23d:
-    add edx, eax
-    mov dword [esp + 0x48], edx
-    jmp near .branch_3fc
+section .column_scan_continuation align=1 vstart=0x493d3 follows=.linear_destination_branch
+    jmp near resume_column_draw
 
-.branch_248:
-    mov eax, dword [esp + 0x50]
-    mov ecx, dword [frameplace]
-    mov edx, dword [viewoffset]
-    add eax, ecx
-    jmp short .branch_23d
+section .publish_linear_destination_branch align=1 vstart=0x493ea follows=.column_scan_continuation
+    jmp short publish_column_destination
 
-.branch_25c:
-    mov edx, dword [windowx1]
-    mov ecx, dword [esp + 0x3c]
-    add eax, edx
-    mov edx, dword [esp + 0x50]
-    mov ebx, dword [windowy1]
-    add edx, edx
-    movsx eax, word [nosplit eax*2 + startumost]
-    add edx, ecx
-    sub eax, ebx
-    movsx edx, word [edx]
-    cmp edx, eax
-    jle short .branch_289
-    mov eax, edx
+; Remaining single-column clipping branches at their original virtual addresses.
+read_lower_clip equ 0x49419
+publish_column_clip equ 0x4944d
+begin_column_clip equ 0x493ec
+advance_column_raster equ 0x49575
 
-.branch_289:
-    mov esi, dword [windowx1]
-    mov dword [esp], eax
-    mov eax, dword [esp + 0x50]
-    add eax, esi
-    movsx edx, word [nosplit eax*2 + startdmost]
-    mov eax, dword [esp + 0x50]
-    mov ebp, dword [esp + 0x40]
-    add eax, eax
-    mov edi, dword [windowy1]
-    add eax, ebp
-    sub edx, edi
-    movsx eax, word [eax]
-    cmp eax, edx
-    jl short .branch_2bd
-    mov eax, edx
+section .select_top_branch align=1 vstart=0x49415 follows=.publish_linear_destination_branch
+    jle short read_lower_clip
 
-.branch_2bd:
-    mov edx, dword [esp]
-    mov dword [esp + 0x10], eax
-    cmp eax, edx
-    jle near .branch_3e5
-    mov esi, dword [esp + 0x50]
-    mov eax, dword [esp + 0x74]
-    shl esi, 2
-    mov ebx, dword [globvis]
-    mov eax, dword [esi + eax]
-    mov ecx, dword [globalshade]
+section .select_bottom_branch align=1 vstart=0x49449 follows=.select_top_branch
+    jl short publish_column_clip
+
+section .skip_empty_column_branch align=1 vstart=0x49456 follows=.select_bottom_branch
+    jle near advance_column_raster
+
+; Remaining single-column texture branches and multiword operations at their original virtual addresses.
+apply_texture_mask equ 0x494c5
+scale_texture_column equ 0x494cf
+shift_texture_column equ 0x494e9
+prepare_row_raster equ 0x494f3
+
+section .scale_visibility_product align=1 vstart=0x49476 follows=.skip_empty_column_branch
     imul ebx
     shrd eax, edx, 0x10
-    mov edx, ecx
-    call getpalookup
-    mov edx, dword [esp + 0x2c]
-    shl eax, 8
-    mov ebx, dword [esp + 0x78]
-    add edx, eax
-    add esi, ebx
-    mov dword [engine_199010], edx
-    mov ecx, dword [globalxpanning]
-    mov eax, dword [esi]
-    add eax, ecx
-    mov esi, dword [esp + 0x54]
-    mov dword [engine_199040], eax
-    cmp eax, esi
-    jl short .branch_33f
-    cmp dword [esp + 0x38], 0
-    jne short .branch_335
-    mov edx, eax
-    sar edx, 0x1f
+
+section .wrap_texture_x_branch align=1 vstart=0x494ad follows=.scale_visibility_product
+    jl short scale_texture_column
+
+section .texture_mask_branch align=1 vstart=0x494b4 follows=.wrap_texture_x_branch
+    jne short apply_texture_mask
+
+section .texture_column_divide align=1 vstart=0x494bb follows=.texture_mask_branch
     idiv esi
-    mov dword [engine_199040], edx
-    jmp short .branch_33f
 
-.branch_335:
-    mov ebp, eax
-    and ebp, esi
-    mov dword [engine_199040], ebp
+section .texture_scale_join align=1 vstart=0x494c3 follows=.texture_column_divide
+    jmp short scale_texture_column
 
-.branch_33f:
-    cmp dword [esp + 0x34], 0
-    jne short .branch_359
-    mov edi, dword [esp + 0x4c]
-    mov eax, dword [engine_199040]
-    imul eax, edi
-    mov dword [engine_199040], eax
-    jmp short .branch_363
+section .texture_row_shift_branch align=1 vstart=0x494d4 follows=.texture_scale_join
+    jne short shift_texture_column
 
-.branch_359:
-    mov cl, byte [esp + 0x4c]
-    shl dword [engine_199040], cl
+section .texture_row_join align=1 vstart=0x494e7 follows=.texture_row_shift_branch
+    jmp short prepare_row_raster
 
-.branch_363:
-    mov eax, dword [esp + 0x50]
-    mov ebp, dword [esp + 0x74]
-    shl eax, 2
-    add eax, ebp
-    mov edx, dword [globalyscale]
-    mov eax, dword [eax]
-    imul eax, edx
-    mov ebx, dword [globalhoriz]
-    mov dword [engine_199020], eax
-    mov eax, dword [esp]
-    sub eax, ebx
-    mov ecx, dword [engine_199020]
-    inc eax
-    imul eax, ecx
-    mov edi, dword [esp + 0x48]
-    mov edx, dword [globalzd]
-    mov ebx, dword [engine_199010]
-    mov ecx, dword [esp + 0x10]
-    add eax, edx
-    movsx edx, word [globalpicnum]
-    mov dword [engine_199030], eax
-    mov eax, dword [esp]
-    mov ebp, dword [edx*4 + waloff]
-    mov edx, dword [engine_199030]
-    mov esi, dword [eax*4 + row_offset]
-    sub ecx, eax
-    mov eax, dword [engine_199020]
-    add edi, esi
-    mov esi, dword [engine_199040]
-    dec ecx
-    add esi, ebp
-    call mvlineasm1
+; Remaining single-column raster loop branches at their original virtual addresses.
+begin_four_column_groups equ 0x49bb8
 
-.branch_3e5:
-    mov eax, dword [esp + 0x44]
-    mov edx, dword [esp + 0x50]
-    mov ebx, dword [esp + 0x48]
-    add edx, eax
-    inc ebx
-    mov dword [esp + 0x50], edx
-    mov dword [esp + 0x48], ebx
+section .single_column_end_branch align=1 vstart=0x49594 follows=.texture_row_join
+    jg near begin_four_column_groups
 
-.branch_3fc:
-    mov eax, dword [esp + 0x50]
-    cmp eax, dword [esp + 0x28]
-    jg near .branch_a28
-    test byte [esp + 0x50], 3
-    jne near .branch_25c
-    jmp near .branch_a28
+section .single_column_continuation align=1 vstart=0x4959f follows=.single_column_end_branch
+    jne near begin_column_clip
+    jmp near begin_four_column_groups
 
-.branch_41a:
-    xor bl, bl
-    mov edi, 3
-    mov byte [esp + 0x60], bl
-    lea ebx, [esi + ecx]
-    jmp near .branch_54f
+; Remaining four-lane clip and texture branches.
+begin_group_lane_setup equ 0x495aa
+clip_group_lane equ 0x495bd
+save_group_top equ 0x495e5
+save_group_bottom equ 0x49611
+prepare_group_texture equ 0x49632
+mask_group_texture equ 0x49668
+test_group_texture_height equ 0x4966a
+shift_group_texture equ 0x49678
+locate_group_texture equ 0x4967e
+next_group_lane equ 0x496d8
+test_group_lane equ 0x496df
 
-.branch_42d:
-    mov eax, dword [windowx1]
-    add eax, ebx
-    movsx ebp, word [nosplit eax*2 + startumost]
-    mov eax, dword [windowy1]
-    mov edx, dword [esp + 0x3c]
-    sub ebp, eax
-    lea eax, [ebx + ebx]
-    add eax, edx
-    movsx eax, word [eax]
-    cmp eax, ebp
-    jg short .branch_455
-    mov eax, ebp
+section .group_first_lane_branch align=1 vstart=0x495b8 follows=.single_column_continuation
+    jmp near test_group_lane
 
-.branch_455:
-    mov dword [esp + edi*4], eax
-    mov eax, dword [windowx1]
-    add eax, ebx
-    mov esi, dword [esp + 0x40]
-    movsx ebp, word [nosplit eax*2 + startdmost]
-    lea eax, [ebx + ebx]
-    mov ecx, dword [windowy1]
-    add eax, esi
-    sub ebp, ecx
-    movsx eax, word [eax]
-    cmp eax, ebp
-    jge short .branch_481
-    mov ebp, eax
+section .group_upper_bound_branch align=1 vstart=0x495e1 follows=.group_first_lane_branch
+    jg short save_group_top
 
-.branch_481:
-    dec ebp
-    mov edx, dword [esp + edi*4]
-    mov dword [esp + edi*4 + 0x10], ebp
-    cmp ebp, edx
-    jge short .branch_4a2
-    mov dh, byte [esp + 0x60]
-    mov al, byte [edi + pow2char]
-    add dh, al
-    mov byte [esp + 0x60], dh
-    jmp near .branch_548
+section .group_lower_bound_branch align=1 vstart=0x4960d follows=.group_upper_bound_branch
+    jge short save_group_bottom
 
-.branch_4a2:
-    mov ebp, ebx
-    mov ecx, dword [esp + 0x78]
-    shl ebp, 2
-    add ebp, ecx
-    mov esi, dword [globalxpanning]
-    mov ebp, dword [ebp]
-    mov eax, dword [esp + 0x54]
-    add ebp, esi
-    cmp ebp, eax
-    jl short .branch_4da
-    cmp dword [esp + 0x38], 0
-    jne short .branch_4d8
-    mov esi, dword [esp + 0x54]
-    mov edx, ebp
-    mov eax, ebp
-    sar edx, 0x1f
+section .group_visible_lane_branch align=1 vstart=0x4961b follows=.group_lower_bound_branch
+    jge short prepare_group_texture
+
+section .group_invisible_lane_branch align=1 vstart=0x4962d follows=.group_visible_lane_branch
+    jmp near next_group_lane
+
+section .group_width_branch align=1 vstart=0x4964e follows=.group_invisible_lane_branch
+    jl short test_group_texture_height
+
+section .group_mask_branch align=1 vstart=0x49655 follows=.group_width_branch
+    jne short mask_group_texture
+
+section .group_texture_divide align=1 vstart=0x49662 follows=.group_mask_branch
     idiv esi
-    mov ebp, edx
-    jmp short .branch_4da
 
-.branch_4d8:
-    and ebp, eax
+section .group_remainder_branch align=1 vstart=0x49666 follows=.group_texture_divide
+    jmp short test_group_texture_height
 
-.branch_4da:
-    cmp dword [esp + 0x34], 0
-    jne short .branch_4e8
-    imul ebp, dword [esp + 0x4c]
-    jmp short .branch_4ee
+section .group_height_branch align=1 vstart=0x4966f follows=.group_remainder_branch
+    jne short shift_group_texture
 
-.branch_4e8:
-    mov cl, byte [esp + 0x4c]
-    shl ebp, cl
+section .group_multiply_branch align=1 vstart=0x49676 follows=.group_height_branch
+    jmp short locate_group_texture
 
-.branch_4ee:
-    movsx eax, word [globalpicnum]
-    mov ecx, dword [eax*4 + waloff]
-    add ebp, ecx
-    mov dword [edi*4 + engine_199040], ebp
-    mov ebp, ebx
-    mov esi, dword [esp + 0x74]
-    shl ebp, 2
-    add ebp, esi
-    mov edx, dword [globalyscale]
-    mov ebp, dword [ebp]
-    imul ebp, edx
-    mov ecx, dword [globalhoriz]
-    mov dword [edi*4 + engine_199020], ebp
-    mov ebp, dword [esp + edi*4]
-    sub ebp, ecx
-    mov esi, dword [edi*4 + engine_199020]
-    inc ebp
-    imul ebp, esi
-    mov edx, dword [globalzd]
-    add ebp, edx
-    mov dword [edi*4 + engine_199030], ebp
+section .group_next_lane_branch align=1 vstart=0x496e1 follows=.group_multiply_branch
+    jge near clip_group_lane
 
-.branch_548:
-    mov ecx, dword [esp + 0x44]
-    dec edi
-    sub ebx, ecx
+; Remaining palette selection branches and multiword products at their original virtual addresses.
+lookup_inner_group_shades equ 0x4978d
+calculate_group_row_bounds equ 0x49802
+skip_group_raster equ 0x49b9c
 
-.branch_54f:
-    test edi, edi
-    jge near .branch_42d
-    xor eax, eax
-    mov al, byte [esp + 0x60]
-    cmp eax, 0xf
-    je near .branch_a0c
-    mov eax, dword [esp + 0x50]
-    mov esi, dword [esp + 0x74]
-    shl eax, 2
-    add eax, esi
-    mov ebx, dword [globvis]
-    mov eax, dword [eax]
-    mov ecx, dword [globalshade]
+section .skip_fully_clipped_group_branch align=1 vstart=0x496f0 follows=.group_next_lane_branch
+    je near skip_group_raster
+
+section .first_lane_visibility_product align=1 vstart=0x49711 follows=.skip_fully_clipped_group_branch
     imul ebx
     shrd eax, edx, 0x10
-    mov edx, ecx
-    call getpalookup
-    mov edx, dword [esp + 0x2c]
-    shl eax, 8
-    mov edi, dword [esp + 0x24]
-    add edx, eax
-    mov eax, dword [esp + 0x50]
-    add eax, edi
-    shl eax, 2
-    add eax, esi
-    mov dword [engine_199010], edx
-    mov ebx, dword [globvis]
-    mov eax, dword [eax]
-    mov ecx, dword [globalshade]
+
+section .last_lane_visibility_product align=1 vstart=0x4974a follows=.first_lane_visibility_product
     imul ebx
     shrd eax, edx, 0x10
-    mov edx, ecx
-    call getpalookup
-    mov edx, dword [esp + 0x2c]
-    shl eax, 8
-    add edx, eax
-    mov eax, dword [engine_199010]
-    mov dword [engine_19901c], edx
-    cmp eax, edx
-    jne short .branch_5fd
-    mov al, byte [esp + 0x60]
-    and al, 9
-    and eax, 0xff
-    jne short .branch_5fd
-    mov eax, dword [engine_199010]
-    mov dword [engine_199014], eax
-    mov dword [engine_199018], eax
-    jmp short .branch_672
 
-.branch_5fd:
-    mov eax, dword [esp + 0x50]
-    mov esi, dword [esp + 0x44]
-    add eax, esi
-    mov edi, dword [esp + 0x74]
-    shl eax, 2
-    add eax, edi
-    mov ebx, dword [globvis]
-    mov eax, dword [eax]
-    mov ecx, dword [globalshade]
+section .different_edge_shades_branch align=1 vstart=0x4976d follows=.last_lane_visibility_product
+    jne short lookup_inner_group_shades
+
+section .clipped_edge_shade_branch align=1 vstart=0x4977a follows=.different_edge_shades_branch
+    jne short lookup_inner_group_shades
+
+section .shared_shade_join align=1 vstart=0x4978b follows=.clipped_edge_shade_branch
+    jmp short calculate_group_row_bounds
+
+section .first_inner_visibility_product align=1 vstart=0x497ae follows=.shared_shade_join
     imul ebx
     shrd eax, edx, 0x10
-    mov edx, ecx
-    call getpalookup
-    mov edx, dword [esp + 0x2c]
-    shl eax, 8
-    mov ebp, dword [esp + 0x50]
-    add edx, eax
-    lea eax, [esi + esi]
-    add eax, ebp
-    shl eax, 2
-    add eax, edi
-    mov dword [engine_199014], edx
-    mov ebx, dword [globvis]
-    mov eax, dword [eax]
-    mov ecx, dword [globalshade]
+
+section .second_inner_visibility_product align=1 vstart=0x497e6 follows=.first_inner_visibility_product
     imul ebx
     shrd eax, edx, 0x10
-    mov edx, ecx
-    call getpalookup
-    mov edx, dword [esp + 0x2c]
-    shl eax, 8
-    add edx, eax
-    mov dword [engine_199018], edx
 
-.branch_672:
-    mov eax, dword [esp + 8]
-    mov ebx, dword [esp + 0xc]
-    cmp eax, ebx
-    jle short .branch_682
-    mov edx, eax
-    jmp short .branch_684
+; Remaining shared-row bounds and fallback branches at their original virtual addresses.
+take_second_trailing_top equ 0x49812
+read_leading_tops equ 0x49814
+compare_pair_tops equ 0x49821
+take_trailing_top equ 0x49834
+read_trailing_bottoms equ 0x49842
+read_leading_bottoms equ 0x49852
+compare_pair_bottoms equ 0x49860
+take_trailing_bottom equ 0x49874
+store_common_bottom equ 0x49882
+check_first_fallback_lane equ 0x49896
+check_second_fallback_lane equ 0x498d5
+check_third_fallback_lane equ 0x4991a
+check_fourth_fallback_lane equ 0x4995d
+begin_common_raster_rows equ 0x499a8
+draw_last_group_lane equ 0x49b97
+finish_group_fallback equ 0x49b9c
 
-.branch_682:
-    mov edx, ebx
+section .compare_trailing_top_branch align=1 vstart=0x4980c follows=.second_inner_visibility_product
+    jle short take_second_trailing_top
 
-.branch_684:
-    mov eax, dword [esp]
-    mov ecx, dword [esp + 4]
-    cmp eax, ecx
-    jg short .branch_691
-    mov eax, ecx
+section .choose_trailing_top_join align=1 vstart=0x49810 follows=.compare_trailing_top_branch
+    jmp short read_leading_tops
 
-.branch_691:
-    cmp eax, edx
-    jle short .branch_6a4
-    mov eax, dword [esp]
-    mov edi, dword [esp + 4]
-    cmp eax, edi
-    jg short .branch_6b2
-    mov eax, edi
-    jmp short .branch_6b2
+section .compare_leading_top_branch align=1 vstart=0x4981d follows=.choose_trailing_top_join
+    jg short compare_pair_tops
 
-.branch_6a4:
-    mov eax, dword [esp + 8]
-    mov esi, dword [esp + 0xc]
-    cmp eax, esi
-    jg short .branch_6b2
-    mov eax, esi
+section .compare_common_top_branch align=1 vstart=0x49823 follows=.compare_leading_top_branch
+    jle short take_trailing_top
 
-.branch_6b2:
-    mov edx, dword [esp + 0x1c]
-    mov ebp, eax
-    mov eax, dword [esp + 0x18]
-    cmp eax, edx
-    jge short .branch_6c2
-    mov edx, eax
+section .select_leading_top_branch align=1 vstart=0x4982e follows=.compare_common_top_branch
+    jg short read_trailing_bottoms
 
-.branch_6c2:
-    mov eax, dword [esp + 0x10]
-    mov ebx, dword [esp + 0x14]
-    cmp eax, ebx
-    jl short .branch_6d0
-    mov eax, ebx
+section .select_leading_top_join align=1 vstart=0x49832 follows=.select_leading_top_branch
+    jmp short read_trailing_bottoms
 
-.branch_6d0:
-    cmp eax, edx
-    jge short .branch_6e4
-    mov eax, dword [esp + 0x10]
-    mov esi, dword [esp + 0x14]
-    cmp eax, esi
-    jl short .branch_6f2
-    mov eax, esi
-    jmp short .branch_6f2
+section .select_trailing_top_branch align=1 vstart=0x4983e follows=.select_leading_top_join
+    jg short read_trailing_bottoms
 
-.branch_6e4:
-    mov eax, dword [esp + 0x18]
-    mov ecx, dword [esp + 0x1c]
-    cmp eax, ecx
-    jl short .branch_6f2
-    mov eax, ecx
+section .compare_trailing_bottom_branch align=1 vstart=0x4984e follows=.select_trailing_top_branch
+    jge short read_leading_bottoms
 
-.branch_6f2:
-    mov dl, byte [esp + 0x60]
-    mov dword [esp + 0x30], eax
-    test dl, dl
-    ja short .branch_706
-    cmp ebp, eax
-    jl near .branch_818
+section .compare_leading_bottom_branch align=1 vstart=0x4985c follows=.compare_trailing_bottom_branch
+    jl short compare_pair_bottoms
 
-.branch_706:
-    mov al, byte [esp + 0x60]
-    and al, 1
-    and eax, 0xff
-    jne short .branch_745
-    mov eax, dword [esp]
-    mov ecx, dword [esp + 0x48]
-    mov esi, dword [engine_199040]
-    mov edi, dword [eax*4 + row_offset]
-    mov edx, dword [engine_199030]
-    add edi, ecx
-    mov ecx, dword [esp + 0x10]
-    mov ebx, dword [engine_199010]
-    sub ecx, eax
-    mov eax, dword [engine_199020]
-    call mvlineasm1
+section .compare_common_bottom_branch align=1 vstart=0x49862 follows=.compare_leading_bottom_branch
+    jge short take_trailing_bottom
 
-.branch_745:
-    mov al, byte [esp + 0x60]
-    and al, 2
-    and eax, 0xff
-    jne short .branch_78a
-    mov eax, dword [esp + 4]
-    mov ecx, dword [esp + 0x14]
-    mov ebx, dword [esp + 4]
-    mov esi, dword [engine_199044]
-    mov edx, dword [engine_199034]
-    mov edi, dword [eax*4 + row_offset]
-    sub ecx, ebx
-    mov eax, dword [esp + 0x48]
-    mov ebx, dword [engine_199014]
-    add edi, eax
-    mov eax, dword [engine_199024]
-    inc edi
-    call mvlineasm1
+section .select_leading_bottom_branch align=1 vstart=0x4986e follows=.compare_common_bottom_branch
+    jl short store_common_bottom
 
-.branch_78a:
-    mov al, byte [esp + 0x60]
-    and al, 4
-    and eax, 0xff
-    jne short .branch_7cd
-    mov eax, dword [esp + 8]
-    mov ecx, dword [esp + 0x48]
-    mov esi, dword [engine_199048]
-    mov edx, dword [engine_199038]
-    mov edi, dword [eax*4 + row_offset]
-    mov ebx, dword [engine_199018]
-    add edi, ecx
-    mov ecx, dword [esp + 0x18]
-    add edi, 2
-    sub ecx, eax
-    mov eax, dword [engine_199028]
-    call mvlineasm1
+section .select_leading_bottom_join align=1 vstart=0x49872 follows=.select_leading_bottom_branch
+    jmp short store_common_bottom
 
-.branch_7cd:
-    mov al, byte [esp + 0x60]
-    and al, 8
-    and eax, 0xff
-    jne near .branch_a0c
-    mov eax, dword [esp + 0xc]
-    mov ecx, dword [esp + 0x1c]
-    mov ebx, dword [esp + 0xc]
-    mov esi, dword [engine_19904c]
-    mov edx, dword [engine_19903c]
-    mov edi, dword [eax*4 + row_offset]
-    sub ecx, ebx
-    mov eax, dword [esp + 0x48]
-    mov ebx, dword [engine_19901c]
-    add edi, eax
-    mov eax, dword [engine_19902c]
-    add edi, 3
-    jmp near .branch_a07
+section .select_trailing_bottom_branch align=1 vstart=0x4987e follows=.select_leading_bottom_join
+    jl short store_common_bottom
 
-.branch_818:
-    mov edi, dword [esp]
-    cmp ebp, edi
-    jle short .branch_855
-    mov eax, dword [esp + 0x48]
-    mov ebx, dword [esp]
-    mov esi, dword [engine_199040]
-    mov edx, dword [engine_199030]
-    mov edi, dword [edi*4 + row_offset]
-    mov ecx, ebp
-    add edi, eax
-    sub ecx, ebx
-    mov ebx, dword [engine_199010]
-    mov eax, dword [engine_199020]
-    dec ecx
-    call mvlineasm1
-    mov dword [engine_199030], eax
+section .common_clip_mask_branch align=1 vstart=0x4988c follows=.select_trailing_bottom_branch
+    ja short check_first_fallback_lane
 
-.branch_855:
-    mov ecx, dword [esp + 4]
-    cmp ebp, ecx
-    jle short .branch_893
-    mov esi, dword [esp + 0x48]
-    mov edx, dword [engine_199034]
-    mov ebx, dword [engine_199014]
-    mov eax, ecx
-    mov edi, dword [ecx*4 + row_offset]
-    mov ecx, ebp
-    add edi, esi
-    mov esi, dword [engine_199044]
-    inc edi
-    sub ecx, eax
-    mov eax, dword [engine_199024]
-    dec ecx
-    call mvlineasm1
-    mov dword [engine_199034], eax
+section .shared_row_range_branch align=1 vstart=0x49890 follows=.common_clip_mask_branch
+    jl near begin_common_raster_rows
 
-.branch_893:
-    mov edx, dword [esp + 8]
-    cmp ebp, edx
-    jle short .branch_8d3
-    mov ebx, dword [esp + 0x48]
-    mov esi, dword [engine_199048]
-    mov eax, edx
-    mov ecx, ebp
-    mov edi, dword [edx*4 + row_offset]
-    mov edx, dword [engine_199038]
-    add edi, ebx
-    sub ecx, eax
-    mov ebx, dword [engine_199018]
-    mov eax, dword [engine_199028]
-    add edi, 2
-    dec ecx
-    call mvlineasm1
-    mov dword [engine_199038], eax
+section .skip_fallback_lane_zero_branch align=1 vstart=0x498a1 follows=.shared_row_range_branch
+    jne short check_second_fallback_lane
 
-.branch_8d3:
-    mov edx, dword [esp + 0xc]
-    cmp ebp, edx
-    jle short .branch_913
-    mov ebx, dword [esp + 0x48]
-    mov esi, dword [engine_19904c]
-    mov eax, edx
-    mov ecx, ebp
-    mov edi, dword [edx*4 + row_offset]
-    mov edx, dword [engine_19903c]
-    add edi, ebx
-    sub ecx, eax
-    mov ebx, dword [engine_19901c]
-    mov eax, dword [engine_19902c]
-    add edi, 3
-    dec ecx
-    call mvlineasm1
-    mov dword [engine_19903c], eax
+section .skip_fallback_lane_one_branch align=1 vstart=0x498e0 follows=.skip_fallback_lane_zero_branch
+    jne short check_third_fallback_lane
 
-.branch_913:
-    mov edx, dword [esp + 0x30]
-    cmp ebp, edx
-    jg short .branch_932
-    mov ebx, dword [esp + 0x48]
-    mov ecx, edx
-    mov edi, dword [ebp*4 + row_offset]
-    sub ecx, ebp
-    add edi, ebx
-    inc ecx
-    call mvlineasm4
+section .skip_fallback_lane_two_branch align=1 vstart=0x49925 follows=.skip_fallback_lane_one_branch
+    jne short check_fourth_fallback_lane
 
-.branch_932:
-    mov eax, dword [esp + 0x30]
-    mov ebp, dword [esp + 0x48]
-    mov esi, dword [esp + 0x30]
-    mov ecx, dword [eax*4 + engine_286bb4]
-    mov eax, dword [esp + 0x10]
-    add ebp, ecx
-    cmp eax, esi
-    jle short .branch_976
-    mov edi, dword [esp + 0x30]
-    mov esi, dword [engine_199040]
-    mov edx, dword [engine_199030]
-    mov ecx, eax
-    mov ebx, dword [engine_199010]
-    sub ecx, edi
-    mov eax, dword [engine_199020]
-    dec ecx
-    mov edi, ebp
-    call mvlineasm1
+section .skip_fallback_lane_three_branch align=1 vstart=0x49968 follows=.skip_fallback_lane_two_branch
+    jne near finish_group_fallback
 
-.branch_976:
-    mov eax, dword [esp + 0x14]
-    cmp eax, dword [esp + 0x30]
-    jle short .branch_9a8
-    mov ebx, dword [esp + 0x30]
-    mov esi, dword [engine_199044]
-    mov edx, dword [engine_199034]
-    lea edi, [ebp + 1]
-    mov ecx, eax
-    mov eax, dword [engine_199024]
-    sub ecx, ebx
-    mov ebx, dword [engine_199014]
-    dec ecx
-    call mvlineasm1
+section .fallback_last_lane_draw_branch align=1 vstart=0x499a3 follows=.skip_fallback_lane_three_branch
+    jmp near draw_last_group_lane
 
-.branch_9a8:
-    mov eax, dword [esp + 0x18]
-    cmp eax, dword [esp + 0x30]
-    jle short .branch_9da
-    mov esi, dword [engine_199048]
-    mov edx, dword [engine_199038]
-    mov ebx, dword [engine_199018]
-    mov ecx, eax
-    mov eax, dword [esp + 0x30]
-    lea edi, [ebp + 2]
-    sub ecx, eax
-    mov eax, dword [engine_199028]
-    dec ecx
-    call mvlineasm1
+; Remaining leading-lane and shared-band branches at their original virtual addresses.
+test_leading_lane_one equ 0x499e5
+test_leading_lane_two equ 0x49a23
+test_leading_lane_three equ 0x49a63
+test_shared_wall_band equ 0x49aa3
+begin_trailing_wall_rows equ 0x49ac2
 
-.branch_9da:
-    mov eax, dword [esp + 0x1c]
-    cmp eax, dword [esp + 0x30]
-    jle short .branch_a0c
-    mov ebx, dword [esp + 0x30]
-    mov esi, dword [engine_19904c]
-    mov edx, dword [engine_19903c]
-    lea edi, [ebp + 3]
-    mov ecx, eax
-    mov eax, dword [engine_19902c]
-    sub ecx, ebx
-    mov ebx, dword [engine_19901c]
-    dec ecx
+section .skip_group_leading_lane_zero_branch align=1 vstart=0x499ad follows=.fallback_last_lane_draw_branch
+    jle short test_leading_lane_one
 
-.branch_a07:
-    call mvlineasm1
+section .skip_group_leading_lane_one_branch align=1 vstart=0x499eb follows=.skip_group_leading_lane_zero_branch
+    jle short test_leading_lane_two
 
-.branch_a0c:
-    mov eax, dword [esp + 0x44]
-    mov ecx, dword [esp + 0x50]
-    mov esi, dword [esp + 0x48]
-    shl eax, 2
-    add esi, 4
-    add ecx, eax
-    mov dword [esp + 0x48], esi
-    mov dword [esp + 0x50], ecx
+section .skip_group_leading_lane_two_branch align=1 vstart=0x49a29 follows=.skip_group_leading_lane_one_branch
+    jle short test_leading_lane_three
 
-.branch_a28:
-    mov eax, dword [esp + 0x28]
-    mov ecx, dword [esp + 0x24]
-    mov esi, dword [esp + 0x50]
-    sub eax, ecx
-    cmp eax, esi
-    jge near .branch_41a
-    jmp near .branch_bdf
+section .skip_group_leading_lane_three_branch align=1 vstart=0x49a69 follows=.skip_group_leading_lane_two_branch
+    jle short test_shared_wall_band
 
-.branch_a43:
-    add eax, dword [windowx1]
-    movsx edx, word [nosplit eax*2 + startumost]
-    mov eax, dword [esp + 0x50]
-    mov ebp, dword [esp + 0x3c]
-    add eax, eax
-    mov edi, dword [windowy1]
-    add eax, ebp
-    sub edx, edi
-    movsx eax, word [eax]
-    cmp eax, edx
-    jg short .branch_a6e
-    mov eax, edx
+section .skip_shared_group_band_branch align=1 vstart=0x49aa9 follows=.skip_group_leading_lane_three_branch
+    jg short begin_trailing_wall_rows
 
-.branch_a6e:
-    mov edx, dword [windowx1]
-    mov dword [esp], eax
-    mov eax, dword [esp + 0x50]
-    add eax, edx
-    movsx edx, word [nosplit eax*2 + startdmost]
-    mov eax, dword [esp + 0x50]
-    mov ecx, dword [esp + 0x40]
-    add eax, eax
-    mov ebx, dword [windowy1]
-    add eax, ecx
-    sub edx, ebx
-    movsx eax, word [eax]
-    cmp eax, edx
-    jl short .branch_aa2
-    mov eax, edx
+; Remaining trailing-lane and group-loop branches at their original virtual addresses.
+test_trailing_second_lane equ 0x49b06
+test_trailing_third_lane equ 0x49b38
+test_trailing_fourth_lane equ 0x49b6a
+advance_clipped_group equ 0x49b9c
+begin_wall_remainder equ 0x49d6f
 
-.branch_aa2:
-    mov esi, dword [esp]
-    mov dword [esp + 0x10], eax
-    cmp eax, esi
-    jle near .branch_bc8
-    mov ecx, dword [esp + 0x50]
-    mov eax, dword [esp + 0x74]
-    mov ebx, dword [globvis]
-    mov eax, dword [eax + ecx*4]
-    mov esi, dword [globalshade]
+section .skip_trailing_lane_zero_branch align=1 vstart=0x49add follows=.skip_shared_group_band_branch
+    jle short test_trailing_second_lane
+
+section .skip_trailing_lane_one_branch align=1 vstart=0x49b0e follows=.skip_trailing_lane_zero_branch
+    jle short test_trailing_third_lane
+
+section .skip_trailing_lane_two_branch align=1 vstart=0x49b40 follows=.skip_trailing_lane_one_branch
+    jle short test_trailing_fourth_lane
+
+section .skip_trailing_lane_three_branch align=1 vstart=0x49b72 follows=.skip_trailing_lane_two_branch
+    jle short advance_clipped_group
+
+section .next_group_or_remainder_branch align=1 vstart=0x49bc8 follows=.skip_trailing_lane_three_branch
+    jge near begin_group_lane_setup
+    jmp near begin_wall_remainder
+
+; Remaining column exits, division, and VGA output at their original virtual addresses.
+remainder_column_clip equ 0x49bd3
+remainder_bottom_clip equ 0x49bfe
+remainder_publish_clipping equ 0x49c32
+remainder_use_texture_mask equ 0x49cab
+remainder_scale_texture equ 0x49cb1
+remainder_shift_texture equ 0x49ccb
+remainder_raster_mapping equ 0x49cd5
+remainder_advance_column equ 0x49d58
+remainder_write_vga equ 0x49d9e
+remainder_test_planar_step equ 0x49db3
+
+section .remainder_upper_branch align=1 vstart=0x49bfa follows=.next_group_or_remainder_branch
+    jg short remainder_bottom_clip
+
+section .remainder_lower_branch align=1 vstart=0x49c2e follows=.remainder_upper_branch
+    jl short remainder_publish_clipping
+
+section .remainder_empty_branch align=1 vstart=0x49c3b follows=.remainder_lower_branch
+    jle near remainder_advance_column
+
+section .remainder_visibility_product align=1 vstart=0x49c58 follows=.remainder_empty_branch
     imul ebx
     shrd eax, edx, 0x10
-    mov edx, esi
-    call getpalookup
-    mov edx, dword [esp + 0x2c]
-    shl eax, 8
-    add edx, eax
-    mov eax, dword [esp + 0x78]
-    mov dword [engine_199010], edx
-    mov edi, dword [globalxpanning]
-    mov eax, dword [eax + ecx*4]
-    add eax, edi
-    mov ebp, dword [esp + 0x54]
-    mov dword [engine_199040], eax
-    cmp eax, ebp
-    jl short .branch_b21
-    cmp dword [esp + 0x38], 0
-    jne short .branch_b1b
-    mov eax, dword [engine_199040]
-    mov edx, eax
-    sar edx, 0x1f
+
+section .remainder_texture_x_branch align=1 vstart=0x49c8e follows=.remainder_visibility_product
+    jl short remainder_scale_texture
+
+section .remainder_texture_mask_branch align=1 vstart=0x49c95 follows=.remainder_texture_x_branch
+    jne short remainder_use_texture_mask
+
+section .remainder_texture_divide align=1 vstart=0x49ca1 follows=.remainder_texture_mask_branch
     idiv ebp
-    mov dword [engine_199040], edx
-    jmp short .branch_b21
 
-.branch_b1b:
-    and dword [engine_199040], ebp
+section .remainder_texture_remainder_branch align=1 vstart=0x49ca9 follows=.remainder_texture_divide
+    jmp short remainder_scale_texture
 
-.branch_b21:
-    cmp dword [esp + 0x34], 0
-    jne short .branch_b3b
-    mov edi, dword [esp + 0x4c]
-    mov eax, dword [engine_199040]
-    imul eax, edi
-    mov dword [engine_199040], eax
-    jmp short .branch_b45
+section .remainder_texture_height_branch align=1 vstart=0x49cb6 follows=.remainder_texture_remainder_branch
+    jne short remainder_shift_texture
 
-.branch_b3b:
-    mov cl, byte [esp + 0x4c]
-    shl dword [engine_199040], cl
+section .remainder_texture_scale_join align=1 vstart=0x49cc9 follows=.remainder_texture_height_branch
+    jmp short remainder_raster_mapping
 
-.branch_b45:
-    mov eax, dword [esp + 0x50]
-    mov ebp, dword [esp + 0x74]
-    shl eax, 2
-    add eax, ebp
-    mov edx, dword [globalyscale]
-    mov eax, dword [eax]
-    imul eax, edx
-    mov ebx, dword [globalhoriz]
-    mov dword [engine_199020], eax
-    mov eax, dword [esp]
-    sub eax, ebx
-    mov edx, dword [engine_199020]
-    inc eax
-    imul edx, eax
-    mov edi, dword [esp + 0x48]
-    mov ebp, dword [esp]
-    mov eax, dword [globalzd]
-    movsx ebx, word [globalpicnum]
-    add eax, edx
-    mov esi, dword [ebx*4 + waloff]
-    mov dword [engine_199030], eax
-    mov eax, dword [esp]
-    mov ebx, dword [engine_199010]
-    mov edx, dword [engine_199030]
-    mov ecx, dword [eax*4 + row_offset]
-    mov eax, dword [engine_199040]
-    add edi, ecx
-    mov ecx, dword [esp + 0x10]
-    add esi, eax
-    sub ecx, ebp
-    mov eax, dword [engine_199020]
-    dec ecx
-    call mvlineasm1
+section .remainder_column_repeat_branch align=1 vstart=0x49d77 follows=.remainder_texture_scale_join
+    jle near remainder_column_clip
 
-.branch_bc8:
-    mov eax, dword [esp + 0x44]
-    mov edx, dword [esp + 0x50]
-    mov ebx, dword [esp + 0x48]
-    add edx, eax
-    inc ebx
-    mov dword [esp + 0x50], edx
-    mov dword [esp + 0x48], ebx
+section .remainder_planar_test_branch align=1 vstart=0x49d84 follows=.remainder_column_repeat_branch
+    je short remainder_test_planar_step
 
-.branch_bdf:
-    mov eax, dword [esp + 0x50]
-    cmp eax, dword [esp + 0x28]
-    jle near .branch_a43
-    cmp byte [chainstat], 0
-    je short .branch_c23
-    mov cl, byte [esp + 0x58]
-    xor eax, eax
-    add cl, cl
-    mov al, cl
-    mov byte [esp + 0x58], cl
-    cmp eax, 0x10
-    jne short .branch_c0e
+section .remainder_lane_wrap_branch align=1 vstart=0x49d97 follows=.remainder_planar_test_branch
+    jne short remainder_write_vga
     mov byte [esp + 0x58], 1
 
-.branch_c0e:
-    mov edx, 0x3c5
-    xor eax, eax
-    mov ebx, dword [esp + 0x20]
-    mov al, byte [esp + 0x58]
-    inc ebx
+section .remainder_vga_output align=1 vstart=0x49dae follows=.remainder_lane_wrap_branch
     out dx, al
-    mov dword [esp + 0x20], ebx
 
-.branch_c23:
-    cmp dword [esp + 0x44], 4
+section .remainder_planar_step_branch align=1 vstart=0x49db8 follows=.remainder_vga_output
     jne near wallscan_timer_tail
-    mov al, byte [esp + 0x58]
-    cmp al, byte [esp + 0x5c]
-    jne near .branch_1e9
+
+section .remainder_last_lane_branch align=1 vstart=0x49dc6 follows=.remainder_planar_step_branch
+    jne near begin_viewport_trim
     jmp near wallscan_timer_tail

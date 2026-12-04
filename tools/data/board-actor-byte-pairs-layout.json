@@ -1,0 +1,1293 @@
+{
+  "context": {
+    "public": "board_actor_byte_pairs_",
+    "object": "actpair",
+    "size": 537,
+    "sha256": "5a16a9b05c0fc854834226f596dc25d5a86a3e08ede2b4d9f2b9ff6c32bca538",
+    "publics": [
+      [
+        1,
+        0,
+        "board_actor_byte_pairs_"
+      ]
+    ],
+    "segments": [
+      [
+        1,
+        "CODE",
+        537
+      ],
+      [
+        2,
+        "DATA",
+        0
+      ],
+      [
+        3,
+        "DATA",
+        0
+      ],
+      [
+        4,
+        "DATA",
+        0
+      ],
+      [
+        5,
+        "BSS",
+        0
+      ]
+    ],
+    "structure": [
+      [
+        150,
+        "0004434f444504444154410342535304464c4154064447524f5550055f54455854"
+      ],
+      [
+        153,
+        "2919020000070201"
+      ],
+      [
+        150,
+        "05434f4e5354"
+      ],
+      [
+        153,
+        "a900000000080301"
+      ],
+      [
+        150,
+        "06434f4e535432"
+      ],
+      [
+        153,
+        "a900000000090301"
+      ],
+      [
+        150,
+        "055f44415441"
+      ],
+      [
+        153,
+        "a9000000000a0301"
+      ],
+      [
+        150,
+        "045f425353"
+      ],
+      [
+        153,
+        "a9000000000b0401"
+      ],
+      [
+        154,
+        "06ff02ff03ff04ff05"
+      ],
+      [
+        154,
+        "05"
+      ],
+      [
+        140,
+        "0e5f6163746f725f656e61626c6564000c5f6163746f725f626f61726400"
+      ],
+      [
+        145,
+        "020117626f6172645f6163746f725f627974655f70616972735f0000000000"
+      ]
+    ],
+    "records": {
+      "flat_groups": [
+        2
+      ],
+      "fixups": [
+        [
+          1,
+          8,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_enabled"
+        ],
+        [
+          1,
+          18,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_actor_board"
+        ],
+        [
+          1,
+          33,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_enabled"
+        ],
+        [
+          1,
+          43,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_actor_board"
+        ],
+        [
+          1,
+          58,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_enabled"
+        ],
+        [
+          1,
+          68,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_actor_board"
+        ],
+        [
+          1,
+          85,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_enabled"
+        ],
+        [
+          1,
+          95,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_actor_board"
+        ],
+        [
+          1,
+          110,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_enabled"
+        ],
+        [
+          1,
+          120,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_actor_board"
+        ],
+        [
+          1,
+          135,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_enabled"
+        ],
+        [
+          1,
+          145,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_actor_board"
+        ],
+        [
+          1,
+          162,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_enabled"
+        ],
+        [
+          1,
+          172,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_actor_board"
+        ],
+        [
+          1,
+          187,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_enabled"
+        ],
+        [
+          1,
+          197,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_actor_board"
+        ],
+        [
+          1,
+          212,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_enabled"
+        ],
+        [
+          1,
+          222,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_actor_board"
+        ],
+        [
+          1,
+          239,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_enabled"
+        ],
+        [
+          1,
+          249,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_actor_board"
+        ],
+        [
+          1,
+          264,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_enabled"
+        ],
+        [
+          1,
+          274,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_actor_board"
+        ],
+        [
+          1,
+          289,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_enabled"
+        ],
+        [
+          1,
+          299,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_actor_board"
+        ],
+        [
+          1,
+          316,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_enabled"
+        ],
+        [
+          1,
+          326,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_actor_board"
+        ],
+        [
+          1,
+          341,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_enabled"
+        ],
+        [
+          1,
+          351,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_actor_board"
+        ],
+        [
+          1,
+          366,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_enabled"
+        ],
+        [
+          1,
+          376,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_actor_board"
+        ],
+        [
+          1,
+          393,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_enabled"
+        ],
+        [
+          1,
+          403,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_actor_board"
+        ],
+        [
+          1,
+          418,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_enabled"
+        ],
+        [
+          1,
+          428,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_actor_board"
+        ],
+        [
+          1,
+          443,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_enabled"
+        ],
+        [
+          1,
+          453,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_actor_board"
+        ],
+        [
+          1,
+          470,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_enabled"
+        ],
+        [
+          1,
+          480,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_actor_board"
+        ],
+        [
+          1,
+          495,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_enabled"
+        ],
+        [
+          1,
+          505,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_actor_board"
+        ],
+        [
+          1,
+          520,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_actor_enabled"
+        ],
+        [
+          1,
+          530,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_actor_board"
+        ]
+      ]
+    },
+    "addends": {
+      "8": 0,
+      "18": 0,
+      "33": 0,
+      "43": 0,
+      "58": 0,
+      "68": 0,
+      "85": 0,
+      "95": 0,
+      "110": 0,
+      "120": 0,
+      "135": 0,
+      "145": 0,
+      "162": 0,
+      "172": 0,
+      "187": 0,
+      "197": 0,
+      "212": 0,
+      "222": 0,
+      "239": 0,
+      "249": 0,
+      "264": 0,
+      "274": 0,
+      "289": 0,
+      "299": 0,
+      "316": 0,
+      "326": 0,
+      "341": 0,
+      "351": 0,
+      "366": 0,
+      "376": 0,
+      "393": 0,
+      "403": 0,
+      "418": 0,
+      "428": 0,
+      "443": 0,
+      "453": 0,
+      "470": 0,
+      "480": 0,
+      "495": 0,
+      "505": 0,
+      "520": 0,
+      "530": 0
+    },
+    "fixups": {
+      "8": [
+        "_actor_enabled",
+        false,
+        0
+      ],
+      "18": [
+        "_actor_board",
+        false,
+        0
+      ],
+      "33": [
+        "_actor_enabled",
+        false,
+        0
+      ],
+      "43": [
+        "_actor_board",
+        false,
+        0
+      ],
+      "58": [
+        "_actor_enabled",
+        false,
+        0
+      ],
+      "68": [
+        "_actor_board",
+        false,
+        0
+      ],
+      "85": [
+        "_actor_enabled",
+        false,
+        0
+      ],
+      "95": [
+        "_actor_board",
+        false,
+        0
+      ],
+      "110": [
+        "_actor_enabled",
+        false,
+        0
+      ],
+      "120": [
+        "_actor_board",
+        false,
+        0
+      ],
+      "135": [
+        "_actor_enabled",
+        false,
+        0
+      ],
+      "145": [
+        "_actor_board",
+        false,
+        0
+      ],
+      "162": [
+        "_actor_enabled",
+        false,
+        0
+      ],
+      "172": [
+        "_actor_board",
+        false,
+        0
+      ],
+      "187": [
+        "_actor_enabled",
+        false,
+        0
+      ],
+      "197": [
+        "_actor_board",
+        false,
+        0
+      ],
+      "212": [
+        "_actor_enabled",
+        false,
+        0
+      ],
+      "222": [
+        "_actor_board",
+        false,
+        0
+      ],
+      "239": [
+        "_actor_enabled",
+        false,
+        0
+      ],
+      "249": [
+        "_actor_board",
+        false,
+        0
+      ],
+      "264": [
+        "_actor_enabled",
+        false,
+        0
+      ],
+      "274": [
+        "_actor_board",
+        false,
+        0
+      ],
+      "289": [
+        "_actor_enabled",
+        false,
+        0
+      ],
+      "299": [
+        "_actor_board",
+        false,
+        0
+      ],
+      "316": [
+        "_actor_enabled",
+        false,
+        0
+      ],
+      "326": [
+        "_actor_board",
+        false,
+        0
+      ],
+      "341": [
+        "_actor_enabled",
+        false,
+        0
+      ],
+      "351": [
+        "_actor_board",
+        false,
+        0
+      ],
+      "366": [
+        "_actor_enabled",
+        false,
+        0
+      ],
+      "376": [
+        "_actor_board",
+        false,
+        0
+      ],
+      "393": [
+        "_actor_enabled",
+        false,
+        0
+      ],
+      "403": [
+        "_actor_board",
+        false,
+        0
+      ],
+      "418": [
+        "_actor_enabled",
+        false,
+        0
+      ],
+      "428": [
+        "_actor_board",
+        false,
+        0
+      ],
+      "443": [
+        "_actor_enabled",
+        false,
+        0
+      ],
+      "453": [
+        "_actor_board",
+        false,
+        0
+      ],
+      "470": [
+        "_actor_enabled",
+        false,
+        0
+      ],
+      "480": [
+        "_actor_board",
+        false,
+        0
+      ],
+      "495": [
+        "_actor_enabled",
+        false,
+        0
+      ],
+      "505": [
+        "_actor_board",
+        false,
+        0
+      ],
+      "520": [
+        "_actor_enabled",
+        false,
+        0
+      ],
+      "530": [
+        "_actor_board",
+        false,
+        0
+      ]
+    }
+  },
+  "DATA": {
+    "_actor_enabled": 519350,
+    "_actor_board": 518849
+  },
+  "phases": [
+    {
+      "symbol": "board_actor_byte_pair_2185d_",
+      "public": "board_actor_byte_pairs_",
+      "begin": 3,
+      "end": 23,
+      "address": 137309,
+      "slot": 113,
+      "enabled": 4,
+      "board": 6
+    },
+    {
+      "symbol": "board_actor_byte_pair_21ae4_",
+      "public": "board_actor_byte_pairs_",
+      "begin": 28,
+      "end": 48,
+      "address": 137956,
+      "slot": 115,
+      "enabled": 4,
+      "board": 6
+    },
+    {
+      "symbol": "board_actor_byte_pair_21d7c_",
+      "public": "board_actor_byte_pairs_",
+      "begin": 53,
+      "end": 73,
+      "address": 138620,
+      "slot": 117,
+      "enabled": 4,
+      "board": 6
+    },
+    {
+      "symbol": "board_actor_byte_pair_22003_",
+      "public": "board_actor_byte_pairs_",
+      "begin": 80,
+      "end": 100,
+      "address": 139267,
+      "slot": 119,
+      "enabled": 4,
+      "board": 6
+    },
+    {
+      "symbol": "board_actor_byte_pair_22292_",
+      "public": "board_actor_byte_pairs_",
+      "begin": 105,
+      "end": 125,
+      "address": 139922,
+      "slot": 121,
+      "enabled": 4,
+      "board": 6
+    },
+    {
+      "symbol": "board_actor_byte_pair_22528_",
+      "public": "board_actor_byte_pairs_",
+      "begin": 130,
+      "end": 150,
+      "address": 140584,
+      "slot": 123,
+      "enabled": 4,
+      "board": 6
+    },
+    {
+      "symbol": "board_actor_byte_pair_227d7_",
+      "public": "board_actor_byte_pairs_",
+      "begin": 157,
+      "end": 177,
+      "address": 141271,
+      "slot": 125,
+      "enabled": 4,
+      "board": 6
+    },
+    {
+      "symbol": "board_actor_byte_pair_22d34_",
+      "public": "board_actor_byte_pairs_",
+      "begin": 182,
+      "end": 202,
+      "address": 142644,
+      "slot": 129,
+      "enabled": 5,
+      "board": 6
+    },
+    {
+      "symbol": "board_actor_byte_pair_2381a_",
+      "public": "board_actor_byte_pairs_",
+      "begin": 207,
+      "end": 227,
+      "address": 145434,
+      "slot": 151,
+      "enabled": 4,
+      "board": 7
+    },
+    {
+      "symbol": "board_actor_byte_pair_23abb_",
+      "public": "board_actor_byte_pairs_",
+      "begin": 234,
+      "end": 254,
+      "address": 146107,
+      "slot": 153,
+      "enabled": 4,
+      "board": 7
+    },
+    {
+      "symbol": "board_actor_byte_pair_23d7c_",
+      "public": "board_actor_byte_pairs_",
+      "begin": 259,
+      "end": 279,
+      "address": 146812,
+      "slot": 155,
+      "enabled": 5,
+      "board": 7
+    },
+    {
+      "symbol": "board_actor_byte_pair_242d4_",
+      "public": "board_actor_byte_pairs_",
+      "begin": 284,
+      "end": 304,
+      "address": 148180,
+      "slot": 160,
+      "enabled": 5,
+      "board": 7
+    },
+    {
+      "symbol": "board_actor_byte_pair_2459a_",
+      "public": "board_actor_byte_pairs_",
+      "begin": 311,
+      "end": 331,
+      "address": 148890,
+      "slot": 162,
+      "enabled": 5,
+      "board": 7
+    },
+    {
+      "symbol": "board_actor_byte_pair_24da3_",
+      "public": "board_actor_byte_pairs_",
+      "begin": 336,
+      "end": 356,
+      "address": 150947,
+      "slot": 210,
+      "enabled": 2,
+      "board": 10
+    },
+    {
+      "symbol": "board_actor_byte_pair_25053_",
+      "public": "board_actor_byte_pairs_",
+      "begin": 361,
+      "end": 381,
+      "address": 151635,
+      "slot": 212,
+      "enabled": 5,
+      "board": 10
+    },
+    {
+      "symbol": "board_actor_byte_pair_258a7_",
+      "public": "board_actor_byte_pairs_",
+      "begin": 388,
+      "end": 408,
+      "address": 153767,
+      "slot": 182,
+      "enabled": 2,
+      "board": 24
+    },
+    {
+      "symbol": "board_actor_byte_pair_25b68_",
+      "public": "board_actor_byte_pairs_",
+      "begin": 413,
+      "end": 433,
+      "address": 154472,
+      "slot": 184,
+      "enabled": 2,
+      "board": 24
+    },
+    {
+      "symbol": "board_actor_byte_pair_25e27_",
+      "public": "board_actor_byte_pairs_",
+      "begin": 438,
+      "end": 458,
+      "address": 155175,
+      "slot": 186,
+      "enabled": 5,
+      "board": 24
+    },
+    {
+      "symbol": "board_actor_byte_pair_260d7_",
+      "public": "board_actor_byte_pairs_",
+      "begin": 465,
+      "end": 485,
+      "address": 155863,
+      "slot": 188,
+      "enabled": 4,
+      "board": 24
+    },
+    {
+      "symbol": "board_actor_byte_pair_2637c_",
+      "public": "board_actor_byte_pairs_",
+      "begin": 490,
+      "end": 510,
+      "address": 156540,
+      "slot": 190,
+      "enabled": 4,
+      "board": 24
+    },
+    {
+      "symbol": "board_actor_byte_pair_26606_",
+      "public": "board_actor_byte_pairs_",
+      "begin": 515,
+      "end": 535,
+      "address": 157190,
+      "slot": 192,
+      "enabled": 4,
+      "board": 24
+    }
+  ]
+}

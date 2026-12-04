@@ -1,0 +1,79 @@
+{
+  "size": 19,
+  "sha256": "64c52a432bb0eff4ac2e120c0e0b53de4d4ea2dafe7c9277da48ca3c6a12e348",
+  "publics": [
+    [
+      1,
+      0,
+      "activation_linked_wall_x_"
+    ],
+    [
+      1,
+      7,
+      "activation_sum_wall_x_"
+    ],
+    [
+      1,
+      10,
+      "activation_store_wall_midpoint_"
+    ]
+  ],
+  "externals": [
+    null,
+    "_activation_midpoint_walls"
+  ],
+  "flat_groups": [
+    2
+  ],
+  "fixups": [
+    [
+      2,
+      "_activation_midpoint_walls",
+      false,
+      0
+    ]
+  ],
+  "data": {
+    "_activation_midpoint_walls": 2298016
+  },
+  "functions": {},
+  "owner_bounds": [
+    180531,
+    180564
+  ],
+  "owner_boundaries": [
+    180531,
+    180537,
+    180543,
+    180547,
+    180549,
+    180551,
+    180553,
+    180555,
+    180556,
+    180560,
+    180564
+  ],
+  "continuations": {},
+  "branches": [],
+  "sections": [
+    [
+      "activation_midpoint_linked_x",
+      0,
+      6,
+      180531
+    ],
+    [
+      "activation_midpoint_x_sum",
+      7,
+      9,
+      180547
+    ],
+    [
+      "activation_midpoint_store_point",
+      10,
+      18,
+      180556
+    ]
+  ]
+}
