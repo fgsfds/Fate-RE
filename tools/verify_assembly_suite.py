@@ -6972,6 +6972,16 @@ for _old, _ranges in (('fread_retained_38', ((0x57, 0x5b),)),
         DATA_POINTER_SITES[_symbol] = ()
 
 
+# All 458 fread bytes now come from checked C contexts and the shared copy.
+for _name, _base, _size in (('fread_retained_57',0x6068f,4),
+                             ('fread_retained_144',0x6077c,116)):
+    _row = next(row for row in ROUTINES if row[0] == _name)
+    if _row[3:] != (_base,_size,{}) or DATA_POINTER_SITES.pop(_name, ()):
+        raise ValueError('Unexpected final fread assembly partition')
+    ROUTINES.remove(_row)
+    GROUP_SLICES.pop(_name)
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

@@ -1,3 +1,12 @@
+#ifdef FREAD_EOF_CONTEXT
+/* Only the comparison is placed; keep the complete predicate guarded. */
+unsigned is_text_eof(unsigned);
+#pragma aux is_text_eof "fread_eof_context_" parm [eax] modify exact [eax edx];
+unsigned is_text_eof(unsigned character)
+{
+    return character == 26;
+}
+#else
 #include "rtstream.h"
 
 enum { STREAM_READ=1, STREAM_EOF=0x10, STREAM_ERROR=0x20, STREAM_BINARY=0x40,
@@ -31,7 +40,7 @@ extern unsigned read_divisor_esi(unsigned);
     result = (unsigned)*source; \
 } while (0)
 
-#ifdef FREAD_BUFFER_CONTEXT
+#if defined(FREAD_BUFFER_CONTEXT) || defined(FREAD_TEXT_CONTEXT)
 extern unsigned zero_in_esi(unsigned);
 #pragma aux zero_in_esi = "" parm [esi] value [esi] modify exact [];
 extern unsigned char mode_in_dl(unsigned char);
@@ -55,8 +64,25 @@ extern unsigned buffered_in_edi(unsigned);
 
 #endif
 
+#ifdef FREAD_TEXT_CONTEXT
+extern unsigned char *text_cursor_in_edx(unsigned char *);
+#pragma aux text_cursor_in_edx = "" parm [edx] value [edx] modify exact [];
+extern unsigned char *text_end_in_ebx(unsigned char *);
+#pragma aux text_end_in_ebx = "" parm [ebx] value [ebx] modify exact [];
+extern unsigned available_in_ecx(unsigned);
+#pragma aux available_in_ecx = "" parm [ecx] value [ecx] modify exact [];
+extern unsigned char *text_source_in_eax(unsigned char *);
+#pragma aux text_source_in_eax = "" parm [eax] value [eax] modify exact [];
+
+extern unsigned text_character_in_eax(unsigned);
+#pragma aux text_character_in_eax = "" parm [eax] value [eax] modify exact [];
+
+#endif
+
 unsigned read_items(unsigned char *, unsigned, unsigned, RuntimeStream *);
-#ifdef FREAD_BUFFER_CONTEXT
+#ifdef FREAD_TEXT_CONTEXT
+#pragma aux read_items "fread_text_context_" modify exact [eax ebx ecx edx];
+#elif defined(FREAD_BUFFER_CONTEXT)
 #pragma aux read_items "fread_buffer_context_" modify exact [eax ebx ecx edx];
 #else
 #pragma aux read_items "fread_context_" modify exact [eax ebx ecx edx];
@@ -65,7 +91,7 @@ unsigned read_items(unsigned char *next, unsigned size, unsigned count, RuntimeS
 {
     unsigned requested;
     struct { unsigned remaining, written; } frame;
-#ifdef FREAD_BUFFER_CONTEXT
+#if defined(FREAD_BUFFER_CONTEXT) || defined(FREAD_TEXT_CONTEXT)
     frame_address(&frame);
 #endif
     if (!(stream->flags.bytes[0] & STREAM_READ)) {
@@ -80,12 +106,12 @@ unsigned read_items(unsigned char *next, unsigned size, unsigned count, RuntimeS
     if (!requested)
         return current_request();
     if (!stream->buffer) {
-#ifdef FREAD_BUFFER_CONTEXT
+#if defined(FREAD_BUFFER_CONTEXT) || defined(FREAD_TEXT_CONTEXT)
         release_stream_ecx();
 #endif
         allocate_stream_buffer(stream);
     }
-#ifdef FREAD_BUFFER_CONTEXT
+#if defined(FREAD_BUFFER_CONTEXT) || defined(FREAD_TEXT_CONTEXT)
     {
         unsigned zero = zero_in_esi(0);
         unsigned char mode = mode_in_dl(stream->flags.bytes[0]);
@@ -101,7 +127,7 @@ unsigned read_items(unsigned char *next, unsigned size, unsigned count, RuntimeS
             if (chunk) {
                 if (chunk > frame.remaining)
                     chunk = frame.remaining;
-#ifdef FREAD_BUFFER_CONTEXT
+#if defined(FREAD_BUFFER_CONTEXT) || defined(FREAD_TEXT_CONTEXT)
                 {
                 unsigned written = written_in_ebx(frame.written);
                 unsigned remaining;
@@ -155,6 +181,46 @@ unsigned read_items(unsigned char *next, unsigned size, unsigned count, RuntimeS
             }
         }
     } else {
+#ifdef FREAD_TEXT_CONTEXT
+        unsigned text_count = request_in_ebx(requested);
+        unsigned char *cursor = text_cursor_in_edx(next);
+        unsigned char *end = text_end_in_ebx(cursor + text_count);
+        do {
+            unsigned character;
+            if (!stream->buffered && !fill_buffer(stream))
+                break;
+            {
+                unsigned available = available_in_ecx((unsigned)stream->buffered);
+                unsigned char *source = text_source_in_eax(stream->next);
+                unsigned char *advanced;
+                --available;
+                advanced = destination_in_esi(source + 1);
+                stream->buffered = (long)available;
+                stream->next = advanced;
+                character = text_character_in_eax((unsigned)*source);
+            }
+            if (character == 13) {
+                if (!stream->buffered && !fill_buffer(stream))
+                    break;
+                {
+                unsigned available = buffered_in_edi((unsigned)stream->buffered);
+                unsigned char *source = text_source_in_eax(stream->next);
+                unsigned char *advanced;
+                --available;
+                advanced = destination_in_esi(source + 1);
+                stream->buffered = (long)available;
+                stream->next = advanced;
+                character = text_character_in_eax((unsigned)*source);
+            }
+            }
+            if (text_character_in_eax(character) == 26) {
+                stream->flags.bytes[0] |= 0x10;
+                break;
+            }
+            *cursor++ = (unsigned char)text_character_in_eax(character);
+            frame.written = remaining_in_eax(frame.written + 1);
+        } while (cursor != text_end_in_ebx(end));
+#else
         unsigned char *end = next + requested;
         do {
             unsigned character;
@@ -173,9 +239,12 @@ unsigned read_items(unsigned char *next, unsigned size, unsigned count, RuntimeS
             *next++ = (unsigned char)character;
             ++frame.written;
         } while (next != end);
+#endif
     }
-#ifdef FREAD_BUFFER_CONTEXT
+#if defined(FREAD_BUFFER_CONTEXT) || defined(FREAD_TEXT_CONTEXT)
     }
 #endif
     return frame.written / read_divisor_esi(size);
 }
+
+#endif

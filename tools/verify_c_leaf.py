@@ -32173,6 +32173,50 @@ LEAF_SECTION_BRANCHES['fread_buffer_context_'] = (471, 458, {
 })
 
 
+# The private text frame is 32 bytes; the placed owner is 28. Never place its
+# SP+0x10 end-pointer spill/reload over the saved EBP. EAX already holds each
+# fetched character, so the private ESI caches are unplaced. DEC/LEA commute.
+FREAD_TEXT_PARTS = {
+    'fread_text_remaining_': (0x5b, 0x5f, 0x57),
+    'fread_text_end_': (0x148, 0x14e, 0x144),
+    'fread_text_refill_': (0x156, 0x167, 0x14a),
+    'fread_text_first_load_': (0x167, 0x16d, 0x15b),
+    'fread_text_first_decrement_': (0x170, 0x171, 0x161),
+    'fread_text_first_advance_': (0x16d, 0x170, 0x162),
+    'fread_text_first_fetch_': (0x171, 0x17e, 0x165),
+    'fread_text_cr_refill_': (0x180, 0x196, 0x172),
+    'fread_text_second_load_': (0x196, 0x19c, 0x188),
+    'fread_text_second_decrement_': (0x19f, 0x1a0, 0x18e),
+    'fread_text_second_advance_': (0x19c, 0x19f, 0x18f),
+    'fread_text_second_fetch_': (0x1a0, 0x1ad, 0x192),
+    'fread_text_eof_branch_': (0x1b4, 0x1ba, 0x1a2),
+    'fread_text_store_loop_': (0x1ba, 0x1ca, 0x1a8),
+}
+for _symbol, (_a, _b, _at) in FREAD_TEXT_PARTS.items():
+    LEAVES[_symbol] = (0x85c38 + _at, _b - _a)
+    LEAF_CODE_SLICES[_symbol] = ('fread_text_context_', _a, _b, 476)
+FUNCTION_ADDRESSES['fread_text_context_'] = 0x60638
+LEAF_CONTEXT_SHA256['fread_text_context_'] = 'bec912bdda06cca9cef078519dac6afe7578d7b810b97e3ef837bbc3ea5157c5'
+LEAF_CONTEXT_RECORDS['fread_text_context_'] = {'fixups': [[1, 26, 4, 9, True, [5, None], [2, 1], 0, 'set_errno_'], [1, 69, 4, 9, True, [5, None], [2, 2], 0, 'allocate_stream_buffer_'], [1, 242, 4, 9, True, [5, None], [2, 3], 0, 'read_descriptor_raw_'], [1, 311, 4, 9, True, [5, None], [2, 4], 0, 'fill_buffer_'], [1, 351, 4, 9, True, [5, None], [2, 4], 0, 'fill_buffer_'], [1, 398, 4, 9, True, [5, None], [2, 4], 0, 'fill_buffer_']], 'flat_groups': []}
+LEAF_SECTION_BRANCHES['fread_text_context_'] = (476, 458, {
+    0x15a: (b'u', 0x167, 0x15b),
+    0x165: (b't', 0x1ca, 0x1b8),
+    0x183: (b'u', 0x1af, 0x19f),
+    0x189: (b'u', 0x196, 0x188),
+    0x194: (b't', 0x1ca, 0x1b8),
+    0x1b4: (b'\x0f\x84', 0x108, 0x104),
+    0x1c8: (b'u', 0x156, 0x14a),
+})
+
+# A complete C equality predicate supplies only CMP and its live flags; its
+# boolean materialization and return are guarded but never executed here.
+FREAD_EOF_PARTS = {'fread_text_eof_compare_': (0, 3, 0x19f)}
+LEAVES['fread_text_eof_compare_'] = (0x85dd7, 3)
+LEAF_CODE_SLICES['fread_text_eof_compare_'] = ('fread_eof_context_', 0, 3, 12)
+LEAF_CONTEXT_SHA256['fread_eof_context_'] = 'c4f1773396ef940ac29539552fee8980a01d3ce6fa3e8a46f4ab70bfcb3be1c1'
+LEAF_CONTEXT_RECORDS['fread_eof_context_'] = {'fixups': [], 'flat_groups': []}
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
