@@ -47,11 +47,11 @@ before repeating a matrix.
   real zero word before its byte clears and preserve next-index lifetime across
   both table stores. `work/board-initial-state-next/bdinit3/bound.txt`.
 
-- **Final board snapshots:** volatile aggregate assignment emits three MOVSD
-  instructions, while the owner uses REP MOVSD; `/3r` does not recover it.
-  The copy stays ASM. Next isolate a volatile word-copy loop driven by the real
-  count of three and establish DF preservation through the callees.
-  `work/board-final-state-next/bdend2/bound.txt`.
+- **Final board snapshots:** aggregate assignment emits three MOVSD instructions;
+  typed volatile copy loops still use scalar loads/stores even with ESI/EDI/ECX
+  constraints and `/ol`. REP stays ASM. Next inspect supported block-copy
+  intrinsic contracts before another probe, preserving volatile order and DF=0.
+  `work/board-position-copy-next/trial2/bdcopy.txt`.
 
 ## Runtime, DOS and audio
 

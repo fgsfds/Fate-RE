@@ -994,3 +994,7 @@ fate/prepare_loaded_board_sector_callback bdsect /4r /s /or /bt=dos
 fate/prepare_loaded_board_input_fields bdifld /4r /s /or /bt=dos
 fate/prepare_loaded_board_final_state bdfinal /4r /s /or /bt=dos
 fate/prepare_loaded_board_final_state bdvals /4r /s /or /bt=dos /dBOARD_FINAL_VALUES_CONTEXT
+fate/prepare_loaded_board_wall_scan bdwscan /4r /s /or /bt=dos
+fate/prepare_loaded_board_wall_append bdapnd /4r /s /or /bt=dos
+fate/prepare_loaded_board_sprite_adjustment bdzmath /4r /s /or /bt=dos
+fate/prepare_loaded_board_sprite_fields bdzfld /4r /s /or /bt=dos

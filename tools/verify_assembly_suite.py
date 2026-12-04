@@ -7128,8 +7128,9 @@ ROUTINES.remove(_original)
 _name,_source,_file,_base,_size,_fields=_original
 _offset,_group=GROUP_SLICES.pop(_name);_data=DATA_POINTER_SITES.pop(_name)
 if (_base,_size)!=(0x284fd,531):raise ValueError('Unexpected final-state partition')
-from verify_c_leaf import BOARD_FINAL_PARTS as _final, BOARD_FINAL_VALUE_PARTS as _values
-_taken=sorted((at+6,at+6+b-a) for a,b,at in list(_final.values())+list(_values.values()))
+from verify_c_leaf import BOARD_FINAL_PARTS as _final, BOARD_FINAL_VALUE_PARTS as _values, BOARD_WALL_HEIGHT_PARTS as _wall_height
+_taken=sorted([(at+6,at+6+b-a) for a,b,at in list(_final.values())+list(_values.values())]+
+              [(at-_base,at-_base+b-a) for _context,a,b,_size,at,_object in _wall_height.values()])
 _cursor=0
 for _a,_b in _taken+[(_size,_size)]:
     if _a<_cursor:raise ValueError('Overlapping final C spans')

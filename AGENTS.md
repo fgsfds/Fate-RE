@@ -56,8 +56,10 @@
   normally fit within 100 words; exceed this only for necessary commands, ABI/domain
   constraints, pinned provenance or licenses. Never add per-batch reports, duplicate
   checklists, summaries of summaries, or boilerplate entries saying nothing changed.
-- Apply these rules to subagent assignments and output. Request actionable findings
-  and evidence paths; allow "no durable finding" instead of requiring filler.
+- Apply these rules to READMEs, skills, generated docs, code comments and subagent
+  assignments/output. Do not hide batch reports in comments or script docstrings.
+  Request actionable findings and evidence paths; allow "no durable finding"
+  instead of requiring filler.
   Distill useful findings instead of pasting handoffs. Commit messages
   cover the change, reason, material validation and remaining limitations, without
   intermediate probes, resolved failures, repeated rules or prior accomplishments.
@@ -66,3 +68,5 @@
   duplicate text and check affected links. Leave unchanged decisions and metrics
   alone. Docs-only cleanup should reduce narrative text; any net growth must supply
   missing actionable information, not additional policy or reporting ceremony.
+  Delete any sentence whose removal would not change a future action, constraint
+  or reproducible check.

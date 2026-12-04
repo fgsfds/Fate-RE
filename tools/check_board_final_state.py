@@ -26,7 +26,7 @@ def compose(image,algorithm,values):
             verify_leaf_relocations(code,refs,pointers,BASE+at)
             positions=set(range(at,at+len(code)));assert not seen&positions;seen|=positions;sites+=len(refs)
             result[at:at+len(code)]=code
-    assert len(seen)==179 and sites==15,(len(seen),sites)
+    assert len(seen)==173 and sites==15,(len(seen),sites)
     assert result==image[BASE+0x25600:END+0x25600],'Placed final state differs'
     return bytes(result)
 
@@ -159,7 +159,7 @@ def check(image,algorithm,values):
     except AssertionError:pass
     else:raise AssertionError('Wrong clock register escaped oracle')
     negatives+=1
-    print(f'PASS:179 native bytes,15 typed LE,{len(cases)} original/C cases,{events} ordered events,wrap/high tags/list capacities/descending snapshots,owner frame/GPR/RET,{negatives} negatives; 3 callees modeled,REP retained,DF0')
+    print(f'PASS:173 native bytes,15 typed LE,{len(cases)} original/C cases,{events} ordered events,wrap/high tags/list capacities/descending snapshots,owner frame/GPR/RET,{negatives} negatives; 3 callees modeled,REP retained,DF0')
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)

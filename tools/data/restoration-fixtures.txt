@@ -466,3 +466,4 @@ check_board_initial_state {exe} {build}/bdinit.obj {build}/bdindex.obj | bdinit 
 check_board_sector_callback {exe} {build}/bdsect.obj | bdsect
 check_board_input_fields {exe} {build}/bdifld.obj {build}/bdinit.obj {build}/bdindex.obj | bdifld bdinit bdindex
 check_board_final_state {exe} {build}/bdfinal.obj {build}/bdvals.obj | bdfinal bdvals
+check_board_wall_height {exe} {build}/bdwscan.obj {build}/bdapnd.obj {build}/bdzmath.obj {build}/bdzfld.obj {build}/bdfinal.obj {build}/bdvals.obj | bdwscan bdapnd bdzmath bdzfld bdfinal bdvals
