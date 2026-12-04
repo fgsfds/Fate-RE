@@ -990,3 +990,5 @@ fate/prepare_loaded_board_postload bdplay /4r /s /or /bt=dos /dBOARD_PLAYER_CONT
 fate/prepare_loaded_board_player_words bdwords /4r /s /or /bt=dos
 fate/prepare_loaded_board_initial_state bdinit /4r /s /or /bt=dos
 fate/prepare_loaded_board_initial_state bdindex /4r /s /or /bt=dos /dBOARD_INDEX_CONTEXT
+fate/prepare_loaded_board_sector_callback bdsect /4r /s /or /bt=dos
+fate/prepare_loaded_board_input_fields bdifld /4r /s /or /bt=dos

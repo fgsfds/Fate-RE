@@ -463,3 +463,5 @@ check_board_maps {exe} {build}/bdpost.obj {build}/bdsetup.obj {build}/bdmode.obj
 check_board_players {exe} {build}/bdplay.obj | bdplay
 check_board_player_words {exe} {build}/bdwords.obj {build}/bdplay.obj | bdwords bdplay
 check_board_initial_state {exe} {build}/bdinit.obj {build}/bdindex.obj | bdinit bdindex
+check_board_sector_callback {exe} {build}/bdsect.obj | bdsect
+check_board_input_fields {exe} {build}/bdifld.obj {build}/bdinit.obj {build}/bdindex.obj | bdifld bdinit bdindex

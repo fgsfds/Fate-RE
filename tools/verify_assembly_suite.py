@@ -7090,8 +7090,8 @@ ROUTINES.remove(_original)
 _name,_source,_file,_base,_size,_fields=_original
 _offset,_group=GROUP_SLICES.pop(_name);_data=DATA_POINTER_SITES.pop(_name)
 if (_base,_size)!=(0x27d05,2571):raise ValueError('Unexpected input/table partition')
-from verify_c_leaf import BOARD_INITIAL_PARTS as _initial, BOARD_INITIAL_INDEX_PARTS as _indices
-_taken=sorted((at,at+b-a) for a,b,at in list(_initial.values())+list(_indices.values()))
+from verify_c_leaf import BOARD_INITIAL_PARTS as _initial, BOARD_INITIAL_INDEX_PARTS as _indices, BOARD_INPUT_FIELD_PARTS as _input_fields
+_taken=sorted((at,at+b-a) for a,b,at in list(_initial.values())+list(_indices.values())+list(_input_fields.values()))
 _cursor=0
 for _a,_b in _taken+[(_size,_size)]:
     if _a<_cursor:raise ValueError('Overlapping native initialization spans')
@@ -7104,6 +7104,22 @@ for _a,_b in _taken+[(_size,_size)]:
         GROUP_SLICES[_symbol]=(_offset+_cursor,_group)
         DATA_POINTER_SITES[_symbol]=tuple(site-_cursor for site in _data if _cursor<=site<_a)
     _cursor=_b
+
+
+# Keep the initial sector-test jump and final signed JG in their native places.
+_original=next(row for row in ROUTINES if row[0]=='prepare_board_retained_3a6')
+ROUTINES.remove(_original)
+_name,_source,_file,_base,_size,_fields=_original
+_offset,_group=GROUP_SLICES.pop(_name);_data=DATA_POINTER_SITES.pop(_name)
+if (_base,_size)!=(0x27e32,2270):raise ValueError('Unexpected sector callback partition')
+for _a,_b in ((0,0x284c8-_base),(0x284fd-_base,_size)):
+    if any(site<bound<site+4 for site in _fields for bound in (_a,_b)):
+        raise ValueError('Sector callback partition splits a pointer')
+    _symbol='prepare_board_retained_'+format(0x3a6+_a,'x')
+    ROUTINES.append((_symbol,_source,_file,_base+_a,_b-_a,
+                     {site-_a:target for site,target in _fields.items() if _a<=site<_b}))
+    GROUP_SLICES[_symbol]=(_offset+_a,_group)
+    DATA_POINTER_SITES[_symbol]=tuple(site-_a for site in _data if _a<=site<_b)
 
 
 if __name__ == '__main__':
