@@ -7122,6 +7122,28 @@ for _a,_b in ((0,0x284c8-_base),(0x284fd-_base,_size)):
     DATA_POINTER_SITES[_symbol]=tuple(site-_a for site in _data if _a<=site<_b)
 
 
+# Final-state C spans leave the owner's REP transfer and epilogue intact.
+_original=next(row for row in ROUTINES if row[0]=='prepare_board_retained_a71')
+ROUTINES.remove(_original)
+_name,_source,_file,_base,_size,_fields=_original
+_offset,_group=GROUP_SLICES.pop(_name);_data=DATA_POINTER_SITES.pop(_name)
+if (_base,_size)!=(0x284fd,531):raise ValueError('Unexpected final-state partition')
+from verify_c_leaf import BOARD_FINAL_PARTS as _final, BOARD_FINAL_VALUE_PARTS as _values
+_taken=sorted((at+6,at+6+b-a) for a,b,at in list(_final.values())+list(_values.values()))
+_cursor=0
+for _a,_b in _taken+[(_size,_size)]:
+    if _a<_cursor:raise ValueError('Overlapping final C spans')
+    if _cursor<_a:
+        _symbol='prepare_board_retained_'+format(0xa71+_cursor,'x')
+        if any(site<bound<site+4 for site in _fields for bound in (_cursor,_a)):
+            raise ValueError('Final-state partition splits a pointer')
+        ROUTINES.append((_symbol,_source,_file,_base+_cursor,_a-_cursor,
+                         {site-_cursor:target for site,target in _fields.items() if _cursor<=site<_a}))
+        GROUP_SLICES[_symbol]=(_offset+_cursor,_group)
+        DATA_POINTER_SITES[_symbol]=tuple(site-_cursor for site in _data if _cursor<=site<_a)
+    _cursor=_b
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

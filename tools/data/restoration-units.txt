@@ -992,3 +992,5 @@ fate/prepare_loaded_board_initial_state bdinit /4r /s /or /bt=dos
 fate/prepare_loaded_board_initial_state bdindex /4r /s /or /bt=dos /dBOARD_INDEX_CONTEXT
 fate/prepare_loaded_board_sector_callback bdsect /4r /s /or /bt=dos
 fate/prepare_loaded_board_input_fields bdifld /4r /s /or /bt=dos
+fate/prepare_loaded_board_final_state bdfinal /4r /s /or /bt=dos
+fate/prepare_loaded_board_final_state bdvals /4r /s /or /bt=dos /dBOARD_FINAL_VALUES_CONTEXT

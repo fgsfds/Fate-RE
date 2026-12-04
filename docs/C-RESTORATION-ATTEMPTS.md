@@ -47,6 +47,12 @@ before repeating a matrix.
   real zero word before its byte clears and preserve next-index lifetime across
   both table stores. `work/board-initial-state-next/bdinit3/bound.txt`.
 
+- **Final board snapshots:** volatile aggregate assignment emits three MOVSD
+  instructions, while the owner uses REP MOVSD; `/3r` does not recover it.
+  The copy stays ASM. Next isolate a volatile word-copy loop driven by the real
+  count of three and establish DF preservation through the callees.
+  `work/board-final-state-next/bdend2/bound.txt`.
+
 ## Runtime, DOS and audio
 
 - **Heap marker range (`expand_separate_heap`):** diagnostic markers overflow
