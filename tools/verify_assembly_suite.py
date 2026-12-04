@@ -7044,6 +7044,23 @@ for _a,_b in ((40,56),(64,_size)):
     DATA_POINTER_SITES[_symbol]=tuple(site-_a for site in _data if _a<=site<_b)
 
 
+# The third map loop and restore call now use the guarded C context.
+for _symbol,_expected,_cut in (('prepare_board_retained_123',(0x27baf,16),16),
+                               ('prepare_board_retained_13b',(0x27bc7,2889),21)):
+    _row=next(row for row in ROUTINES if row[0]==_symbol)
+    if _row[3:5]!=_expected: raise ValueError('Unexpected sprite-map partition')
+    ROUTINES.remove(_row)
+    _offset,_group=GROUP_SLICES.pop(_symbol)
+    _data=DATA_POINTER_SITES.pop(_symbol)
+    if any(site<_cut for site in _row[5]): raise ValueError('Sprite-map control has DATA pointer')
+    if _cut<_row[4]:
+        _new='prepare_board_retained_150'
+        ROUTINES.append((_new,_row[1],_row[2],_row[3]+_cut,_row[4]-_cut,
+                         {site-_cut:target for site,target in _row[5].items()}))
+        GROUP_SLICES[_new]=(_offset+_cut,_group)
+        DATA_POINTER_SITES[_new]=tuple(site-_cut for site in _data)
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

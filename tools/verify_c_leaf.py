@@ -32266,11 +32266,11 @@ BOARD_EXTRA_PARTS = {
 }
 for _symbol, (_a, _b, _at) in BOARD_EXTRA_PARTS.items():
     LEAVES[_symbol] = (0x4d15e + _at, _b - _a)
-    LEAF_CODE_SLICES[_symbol] = ('prepare_loaded_board_postload_', _a, _b, 457)
+    LEAF_CODE_SLICES[_symbol] = ('prepare_loaded_board_postload_', _a, _b, 453)
 FUNCTION_ADDRESSES['prepare_loaded_board_postload_'] = 0x27b5e
-LEAF_CONTEXT_SHA256['prepare_loaded_board_postload_'] = 'b4daae824d8bdd93fbb632c67025a771f43233db11f4c6f7aad5f340b432044d'
-LEAF_CONTEXT_RECORDS['prepare_loaded_board_postload_'] = {'fixups': [[1, 27, 4, 9, False, [1, 2], [2, 1], 0, '_board_extra_field'], [1, 76, 4, 9, False, [1, 2], [2, 2], 0, '_actor_sprite_index'], [1, 122, 4, 9, False, [1, 2], [2, 3], 0, '_sprite_actor_index'], [1, 150, 4, 9, True, [1, 2], [2, 4], 0, 'restore_board_actor_sprites_'], [1, 171, 4, 9, False, [1, 2], [2, 5], 0, '_player_x'], [1, 178, 4, 9, False, [1, 2], [2, 6], 0, '_player_angle'], [1, 189, 4, 9, False, [1, 2], [2, 7], 0, '_status_right_tenths'], [1, 196, 4, 9, False, [1, 2], [2, 5], 0, '_player_x'], [1, 204, 4, 9, False, [1, 2], [2, 6], 0, '_player_angle'], [1, 213, 4, 9, False, [1, 2], [2, 8], 0, '_board_state_630bc'], [1, 220, 4, 9, False, [1, 2], [2, 9], 0, '_frame_player_height'], [1, 231, 4, 9, False, [1, 2], [2, 10], 0, '_board_state_62edc'], [1, 237, 4, 9, False, [1, 2], [2, 11], 0, '_player_y'], [1, 244, 4, 9, False, [1, 2], [2, 12], 0, '_player_sector'], [1, 251, 4, 9, False, [1, 2], [2, 11], 0, '_player_y'], [1, 259, 4, 9, False, [1, 2], [2, 12], 0, '_player_sector'], [1, 267, 4, 9, False, [1, 2], [2, 13], 0, '_frame_previous_sector'], [1, 273, 4, 9, False, [1, 2], [2, 14], 0, '_player_mode'], [1, 281, 4, 9, False, [1, 2], [2, 15], 0, '_player_horizon'], [1, 292, 4, 9, False, [1, 2], [2, 16], 0, '_presentation_width'], [1, 300, 4, 9, False, [1, 2], [2, 17], 0, '_player_sprite'], [1, 308, 4, 9, False, [1, 2], [2, 18], 0, '_player_z'], [1, 316, 4, 9, False, [1, 2], [2, 19], 0, '_status_minimum_width'], [1, 322, 4, 9, False, [1, 2], [2, 5], 0, '_player_x'], [1, 329, 4, 9, False, [1, 2], [2, 20], 0, '_frame_old_x'], [1, 335, 4, 9, False, [1, 2], [2, 11], 0, '_player_y'], [1, 342, 4, 9, False, [1, 2], [2, 18], 0, '_player_z'], [1, 349, 4, 9, False, [1, 2], [2, 21], 0, '_frame_old_y'], [1, 355, 4, 9, False, [1, 2], [2, 18], 0, '_player_z'], [1, 365, 4, 9, False, [1, 2], [2, 22], 0, '_board_state_6304c'], [1, 372, 4, 9, False, [1, 2], [2, 23], 0, '_frame_old_z'], [1, 378, 4, 9, False, [1, 2], [2, 15], 0, '_player_horizon'], [1, 386, 4, 9, False, [1, 2], [2, 24], 0, '_board_state_6317c'], [1, 393, 4, 9, False, [1, 2], [2, 25], 0, '_frame_old_horizon'], [1, 399, 4, 9, False, [1, 2], [2, 9], 0, '_frame_player_height'], [1, 406, 4, 9, False, [1, 2], [2, 26], 0, '_frame_old_height'], [1, 415, 4, 9, False, [1, 2], [2, 6], 0, '_player_angle'], [1, 424, 4, 9, False, [1, 2], [2, 27], 0, '_frame_old_angle']], 'flat_groups': [2]}
-LEAF_SECTION_BRANCHES['prepare_loaded_board_postload_'] = (457,41,{
+LEAF_CONTEXT_SHA256['prepare_loaded_board_postload_'] = '25dabd2625fe267816eeca1e0f2edc22c0e113732e9cadb97417501336025f51'
+LEAF_CONTEXT_RECORDS['prepare_loaded_board_postload_'] = {'fixups': [[1, 27, 4, 9, False, [1, 2], [2, 1], 0, '_board_extra_field'], [1, 76, 4, 9, False, [1, 2], [2, 2], 0, '_actor_sprite_index'], [1, 118, 4, 9, False, [1, 2], [2, 3], 0, '_sprite_actor_index'], [1, 146, 4, 9, True, [1, 2], [2, 4], 0, 'restore_board_actor_sprites_'], [1, 167, 4, 9, False, [1, 2], [2, 5], 0, '_player_x'], [1, 174, 4, 9, False, [1, 2], [2, 6], 0, '_player_angle'], [1, 185, 4, 9, False, [1, 2], [2, 7], 0, '_status_right_tenths'], [1, 192, 4, 9, False, [1, 2], [2, 5], 0, '_player_x'], [1, 200, 4, 9, False, [1, 2], [2, 6], 0, '_player_angle'], [1, 209, 4, 9, False, [1, 2], [2, 8], 0, '_board_state_630bc'], [1, 216, 4, 9, False, [1, 2], [2, 9], 0, '_frame_player_height'], [1, 227, 4, 9, False, [1, 2], [2, 10], 0, '_board_state_62edc'], [1, 233, 4, 9, False, [1, 2], [2, 11], 0, '_player_y'], [1, 240, 4, 9, False, [1, 2], [2, 12], 0, '_player_sector'], [1, 247, 4, 9, False, [1, 2], [2, 11], 0, '_player_y'], [1, 255, 4, 9, False, [1, 2], [2, 12], 0, '_player_sector'], [1, 263, 4, 9, False, [1, 2], [2, 13], 0, '_frame_previous_sector'], [1, 269, 4, 9, False, [1, 2], [2, 14], 0, '_player_mode'], [1, 277, 4, 9, False, [1, 2], [2, 15], 0, '_player_horizon'], [1, 288, 4, 9, False, [1, 2], [2, 16], 0, '_presentation_width'], [1, 296, 4, 9, False, [1, 2], [2, 17], 0, '_player_sprite'], [1, 304, 4, 9, False, [1, 2], [2, 18], 0, '_player_z'], [1, 312, 4, 9, False, [1, 2], [2, 19], 0, '_status_minimum_width'], [1, 318, 4, 9, False, [1, 2], [2, 5], 0, '_player_x'], [1, 325, 4, 9, False, [1, 2], [2, 20], 0, '_frame_old_x'], [1, 331, 4, 9, False, [1, 2], [2, 11], 0, '_player_y'], [1, 338, 4, 9, False, [1, 2], [2, 18], 0, '_player_z'], [1, 345, 4, 9, False, [1, 2], [2, 21], 0, '_frame_old_y'], [1, 351, 4, 9, False, [1, 2], [2, 18], 0, '_player_z'], [1, 361, 4, 9, False, [1, 2], [2, 22], 0, '_board_state_6304c'], [1, 368, 4, 9, False, [1, 2], [2, 23], 0, '_frame_old_z'], [1, 374, 4, 9, False, [1, 2], [2, 15], 0, '_player_horizon'], [1, 382, 4, 9, False, [1, 2], [2, 24], 0, '_board_state_6317c'], [1, 389, 4, 9, False, [1, 2], [2, 25], 0, '_frame_old_horizon'], [1, 395, 4, 9, False, [1, 2], [2, 9], 0, '_frame_player_height'], [1, 402, 4, 9, False, [1, 2], [2, 26], 0, '_frame_old_height'], [1, 411, 4, 9, False, [1, 2], [2, 6], 0, '_player_angle'], [1, 420, 4, 9, False, [1, 2], [2, 27], 0, '_frame_old_angle']], 'flat_groups': [2]}
+LEAF_SECTION_BRANCHES['prepare_loaded_board_postload_'] = (453,41,{
     0x11: (b'\xeb', 0x26, 0x1d),
     0x32: (b'|', 0x13, 0x8),
 })
@@ -32288,11 +32288,32 @@ BOARD_ACTOR_CONTROL_PARTS = {
 }
 for _symbol, (_a, _b, _at) in BOARD_ACTOR_CONTROL_PARTS.items():
     LEAVES[_symbol] = (0x4d15e+_at,_b-_a)
-    LEAF_CODE_SLICES[_symbol] = ('prepare_loaded_board_postload_',_a,_b,457)
+    LEAF_CODE_SLICES[_symbol] = ('prepare_loaded_board_postload_',_a,_b,453)
 _size,_placed,_branches=LEAF_SECTION_BRANCHES['prepare_loaded_board_postload_']
 LEAF_SECTION_BRANCHES['prepare_loaded_board_postload_'] = (_size,81,{**_branches,
     0x43: (b'\xeb', 0x54, 0x45),
     0x60: (b'~', 0x45, 0x36),
+})
+# The EDX literal is independent of the zero index store. The next value stays
+# in EBP across the real store; the private EAX mirror is not needed by the owner.
+BOARD_SPRITE_CONTROL_PARTS = {
+    'board_sprite_map_zero_': (0x62,0x64,0x51),
+    'board_sprite_map_value_': (0x68,0x6d,0x53),
+    'board_sprite_map_init_': (0x64,0x68,0x58),
+    'board_sprite_map_jump_': (0x6d,0x6f,0x5c),
+    'board_sprite_map_next_': (0x6f,0x72,0x5e),
+    'board_sprite_map_index_': (0x7a,0x7e,0x69),
+    'board_sprite_map_load_': (0x7e,0x82,0x6d),
+    'board_sprite_map_check_': (0x84,0x8c,0x71),
+    'board_restore_actors_call_': (0x91,0x96,0x79),
+}
+for _symbol,(_a,_b,_at) in BOARD_SPRITE_CONTROL_PARTS.items():
+    LEAVES[_symbol]=(0x4d15e+_at,_b-_a)
+    LEAF_CODE_SLICES[_symbol]=('prepare_loaded_board_postload_',_a,_b,453)
+_size,_placed,_branches=LEAF_SECTION_BRANCHES['prepare_loaded_board_postload_']
+LEAF_SECTION_BRANCHES['prepare_loaded_board_postload_']=(_size,126,{**_branches,
+    0x6d:(b'\xeb',0x7e,0x6d),
+    0x8a:(b'|',0x6f,0x5e),
 })
 BOARD_ACTOR_STORE_PARTS = {'board_actor_map_store_':(0,8,0)}
 LEAVES['board_actor_map_store_'] = (0x4d197,8)

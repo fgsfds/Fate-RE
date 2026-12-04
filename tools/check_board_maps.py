@@ -12,7 +12,7 @@ from check_board_setup_prefix import BASE,RAW,DATA,STACK,compose,relocated,exerc
 from check_board_postload_extra import bind_extra
 from check_runtime_copy_interiors import mutate_code,mutate_external
 from le_fixups import read_le_fixups,pointer_range
-from verify_c_leaf import (DATA_OFFSETS,FUNCTION_ADDRESSES,BOARD_ACTOR_CONTROL_PARTS,
+from verify_c_leaf import (DATA_OFFSETS,FUNCTION_ADDRESSES,BOARD_ACTOR_CONTROL_PARTS,BOARD_SPRITE_CONTROL_PARTS,
                            LEAF_SECTION_BRANCHES,bind_leaf_details,verify_leaf_relocations)
 
 STORES=(('board_actor_map_store_',0x27b97,'_actor_sprite_index',501,UC_X86_REG_EDX,UC_X86_REG_EDI),
@@ -41,6 +41,22 @@ def bind_actor(image,obj,actor):
     assert covered==set(range(40))-set(range(16,24))
     result[16:24]=bind_store(image,actor,STORES[0])
     assert result==image[entry+0x25600:entry+0x25600+40],'Placed actor-map loop differs'
+    return bytes(result)
+
+
+def bind_sprite(image,obj,sprite):
+    entry=0x27baf;result=bytearray(45);covered=set()
+    pointers=read_le_fixups(image)['pointers']
+    for symbol,(a,b,at) in BOARD_SPRITE_CONTROL_PARTS.items():
+        code,refs=bind_leaf_details(obj,symbol,DATA_OFFSETS,address=0x27b5e+at,functions=FUNCTION_ADDRESSES)
+        verify_leaf_relocations(code,refs,pointers,0x27b5e+at)
+        assert len(code)==b-a and not refs
+        start=at-0x51;sites=set(range(start,start+len(code)))
+        assert not sites&covered;covered|=sites
+        result[start:start+len(code)]=code
+    assert covered==set(range(45))-set(range(16,24))
+    result[16:24]=bind_store(image,sprite,STORES[1])
+    assert result==image[entry+0x25600:entry+0x25600+45],'Placed sprite-map loop differs'
     return bytes(result)
 
 
@@ -78,14 +94,14 @@ def check(image,post,prefix,mode,actor,sprite):
     first=compose(image,prefix,mode);result[:len(first)]=first
     result[0xd2:0xfb]=bind_extra(image,post)
     result[0xfb:0x123]=bind_actor(image,post,actor)
-    result[0x133:0x13b]=bind_store(image,sprite,STORES[1])
+    result[0x123:0x150]=bind_sprite(image,post,sprite)
     assert result==image[RAW:RAW+length]
     cases=tuple((status,name) for status in (-1,0,7) for name in (0x3512ab,0x36abf1))
     for case in cases:
         for code in (image[RAW:RAW+length],bytes(result)):
             exercise(relocated(image,code),*case,post_extra=True,post_maps=True)
     negatives=0
-    for corrupt in (mutate_code(post,0x3f,0x88),mutate_code(post,456,0xcb),
+    for corrupt in (mutate_code(post,0x3f,0x88),mutate_code(post,452,0xcb),
                     mutate_external(post,b'_frame_old_angle',b'_frame_old_anglf')):
         try:bind_actor(image,corrupt,actor)
         except ValueError as error:
@@ -103,6 +119,21 @@ def check(image,post,prefix,mode,actor,sprite):
                     assert str(error)==('Section branch compiler target differs' if field==1 else 'Placed actor-map loop differs'),str(error)
                 else:raise AssertionError('Incorrect actor control branch accepted')
             negatives+=1
+    for site in targets:
+        if not any(a<=site<b for a,b,_at in BOARD_SPRITE_CONTROL_PARTS.values()):continue
+        for field in (1,2):
+            wrong=dict(targets);entry=list(wrong[site]);entry[field]+=1;wrong[site]=tuple(entry)
+            with patch.dict(LEAF_SECTION_BRANCHES,{'prepare_loaded_board_postload_':(size,placed,wrong)}):
+                try:bind_sprite(image,post,sprite)
+                except (AssertionError,ValueError) as error:
+                    assert str(error)==('Section branch compiler target differs' if field==1 else 'Placed sprite-map loop differs'),str(error)
+                else:raise AssertionError('Incorrect sprite control branch accepted')
+            negatives+=1
+    with patch.dict(FUNCTION_ADDRESSES,{'restore_board_actor_sprites_':0x2674a}):
+        try:bind_sprite(image,post,sprite)
+        except AssertionError as error:assert str(error)=='Placed sprite-map loop differs'
+        else:raise AssertionError('Incorrect restore call target accepted')
+    negatives+=1
     for obj,spec in zip((actor,sprite),STORES):
         code=bind_store(image,obj,spec);mapped=mapped_store(image,code,spec);exercise_store(mapped,spec)
         external=spec[2].encode();changed=external[:-1]+b'y'
@@ -122,7 +153,7 @@ def check(image,post,prefix,mode,actor,sprite):
         except AssertionError:pass
         else:raise AssertionError('Incorrect sentinel register escaped oracle')
         negatives+=1
-    print(f'PASS:48 native bytes,2 typed LE,{len(cases)} original/C owner-frame cases,501/4096 ordered map clears,actor seam/RET,40 scalar cases,{negatives} negatives; loader/restore modeled')
+    print(f'PASS:85 native bytes,2 typed LE,{len(cases)} original/C owner-frame cases,501/4096 ordered map clears,actor seam/RET,40 scalar cases,{negatives} negatives; loader/restore modeled')
 
 
 if __name__=='__main__':

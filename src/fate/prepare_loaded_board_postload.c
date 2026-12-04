@@ -64,6 +64,10 @@ extern short sprite_actor_value(int, int);
 extern void release_loop_scratch(void);
 #pragma aux release_loop_scratch = "" modify exact [eax ebx ecx edx edi];
 
+/* Forget caller scratch assumptions after the real indexed store. */
+extern void release_after_map_store(void);
+#pragma aux release_after_map_store = "" modify exact [eax ebx ecx esi edi];
+
 extern void frame_address(void *);
 #pragma aux frame_address = "" parm [eax] modify exact [eax];
 
@@ -76,7 +80,7 @@ int prepare_loaded_board_postload(void);
 int prepare_loaded_board_postload(void)
 {
     volatile struct { int reserved, index; } frame;
-    int slot, actor_unassigned, sprite_unassigned, status;
+    int slot, actor_unassigned, status;
     frame_address((void *)&frame);
 
     frame.index = in_edx(0);
@@ -115,15 +119,15 @@ check_actor_sprite_index:
     if (slot <= 500)
         goto clear_actor_sprite;
 
-    sprite_unassigned = in_edx(-1);
     frame.index = in_ebx(0);
     goto check_sprite_actor_index;
 
 clear_sprite_actor:
     {
-        int next = in_ecx(slot + 1);
-        sprite_actor_index[slot] = sprite_actor_value(slot, sprite_unassigned);
-        frame.index = in_ecx(next);
+        int next = slot + 1;
+        sprite_actor_index[slot] = sprite_actor_value(slot, -1);
+        release_after_map_store();
+        frame.index = next;
     }
 
 check_sprite_actor_index:

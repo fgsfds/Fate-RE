@@ -35,7 +35,7 @@ def check(image,obj,prefix_obj,mode_obj):
     for case in cases:
         for code in (image[RAW:RAW+len(result)],bytes(result)):
             exercise(relocated(image,code),*case,post_extra=True)
-    for corrupt in (mutate_code(obj,9,0x88),mutate_code(obj,456,0xcb),
+    for corrupt in (mutate_code(obj,9,0x88),mutate_code(obj,452,0xcb),
                     mutate_external(obj,b'_frame_old_angle',b'_frame_old_anglf')):
         try: bind_extra(image,corrupt)
         except ValueError as error:
