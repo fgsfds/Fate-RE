@@ -4034,6 +4034,27 @@ LEAF_SECTION_BRANCHES['fwrite_text_loop_context_'] = (497, 487, {
 })
 
 
+# Immediate label loads commute; the two DATA aliases name the same buffer.
+# Height subtraction commutes with the independent shifts. Final X subtraction
+# defines flags before the renderer. No memory effects or instructions are removed.
+DATA_OFFSETS['_status_render_buffer'] = DATA_OFFSETS['_status_message_buffer']
+PLAYER_STATUS_PARTS = {
+    'adjust_player_status_': (0, 236, 0),
+    'player_status_render_label_': (241, 246, 236),
+    'player_status_length_label_': (236, 241, 241),
+    'player_status_render_size_': (246, 264, 246),
+    'player_status_render_x_': (267, 272, 264),
+    'player_status_render_y_': (264, 267, 269),
+    'player_status_render_finish_': (272, 308, 272),
+}
+for _symbol, (_a, _b, _at) in PLAYER_STATUS_PARTS.items():
+    LEAVES[_symbol] = (0x4e917 + _at, _b - _a)
+    LEAF_CODE_SLICES[_symbol] = ('adjust_player_status_', _a, _b, 308)
+LEAF_CONTEXT_SHA256['adjust_player_status_'] = '9bad50016b86a1294971d0bb0edf64ed6f5042f68f3a1b8c1c008e9ab7fa4879'
+FUNCTION_ADDRESSES['adjust_player_status_'] = 0x29317
+LEAF_CONTEXT_RECORDS['adjust_player_status_'] = {'fixups': [[1, 12, 4, 9, False, [1, 2], [2, 1], 0, '_status_right_tenths'], [1, 32, 4, 9, False, [1, 2], [2, 1], 0, '_status_right_tenths'], [1, 46, 4, 9, False, [1, 2], [2, 1], 0, '_status_right_tenths'], [1, 64, 4, 9, False, [1, 2], [2, 1], 0, '_status_right_tenths'], [1, 77, 4, 9, False, [1, 2], [2, 2], 0, '_player_y'], [1, 86, 4, 9, False, [1, 2], [2, 3], 0, '_player_x'], [1, 95, 4, 9, False, [1, 2], [2, 1], 0, '_status_right_tenths'], [1, 100, 4, 9, True, [1, 2], [2, 4], 0, 'krand_'], [1, 119, 4, 9, False, [1, 2], [2, 5], 0, '_status_depletion_sound'], [1, 124, 4, 9, True, [1, 2], [2, 6], 0, 'play_positioned_sound_'], [1, 132, 4, 9, False, [1, 2], [2, 7], 0, '_player_status_sprite'], [1, 142, 4, 9, False, [1, 2], [2, 8], 0, '_game_sprites'], [1, 151, 4, 9, False, [1, 2], [2, 9], 0, '_viewed_player'], [1, 167, 4, 9, False, [1, 2], [2, 10], 0, '_status_minimum_width'], [1, 173, 4, 9, False, [1, 2], [2, 11], 0, '_presentation_width'], [1, 187, 4, 9, False, [1, 2], [2, 1], 0, '_status_right_tenths'], [1, 197, 4, 9, False, [1, 2], [2, 12], 0, '_active_status_format'], [1, 202, 4, 9, False, [1, 2], [2, 13], 0, '_status_message_buffer'], [1, 207, 4, 9, True, [1, 2], [2, 14], 0, 'sprintf_'], [1, 217, 4, 9, False, [1, 2], [2, 15], 0, '_depleted_status_message'], [1, 222, 4, 9, False, [1, 2], [2, 13], 0, '_status_message_buffer'], [1, 227, 4, 9, True, [1, 2], [2, 14], 0, 'sprintf_'], [1, 237, 4, 9, False, [1, 2], [2, 16], 0, '_status_render_buffer'], [1, 242, 4, 9, False, [1, 2], [2, 13], 0, '_status_message_buffer'], [1, 248, 4, 9, False, [1, 2], [2, 17], 0, '_presentation_height'], [1, 253, 4, 9, True, [1, 2], [2, 18], 0, 'strlen_'], [1, 260, 4, 9, False, [1, 2], [2, 11], 0, '_presentation_width'], [1, 280, 4, 9, True, [1, 2], [2, 19], 0, 'draw_status_message_'], [1, 290, 4, 9, False, [1, 2], [2, 1], 0, '_status_right_tenths']], 'flat_groups': [2]}
+
+
 def leaf_public_name(symbol):
     return LEAF_CODE_SLICES.get(symbol, (symbol,))[0]
 

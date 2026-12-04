@@ -454,3 +454,4 @@ check_fwrite_buffer {exe} {build}/rtfwbuf.obj | rtfwbuf
 check_fwrite_text {exe} {build}/rtfwtxt.obj | rtfwtxt
 check_fwrite_return {exe} {build}/rtfwret.obj | rtfwret
 check_fwrite_text_loop {exe} {build}/rtfwtlp.obj | rtfwtlp
+check_player_status_native {exe} {build}/adjpstat.obj | adjpstat

@@ -6426,6 +6426,8 @@ OBJECT_NAMES.update(dict.fromkeys(FWRITE_RETURN_PARTS, 'rtfwret'))
 from verify_c_leaf import FWRITE_TEXT_LOOP_PARTS
 OBJECT_NAMES.update(dict.fromkeys(FWRITE_TEXT_LOOP_PARTS, 'rtfwtlp'))
 OBJECT_NAMES['fwrite_binary_loop_dispatch_'] = 'rtfwtlp'
+from verify_c_leaf import PLAYER_STATUS_PARTS
+OBJECT_NAMES.update(dict.fromkeys(PLAYER_STATUS_PARTS, 'adjpstat'))
 from verify_c_leaf import FWRITE_POST_PARTS
 OBJECT_NAMES.update(dict.fromkeys(FWRITE_POST_PARTS, 'rtfpost'))
 
@@ -6844,7 +6846,6 @@ GROUPS = {
     'gameinit': (219, ('initialize_game_subsystems_',)),
     'ripinit': (181, ('initialize_ripple_tables_',)),
     'statadj': (203, ('adjust_status_value_',)),
-    'adjpstat': (308, ('adjust_player_status_',)),
     'cfgparse': (174, ('parse_configuration_integer_',)),
     'cfgnumb': (253, ('replace_configuration_value_',)),
     'vidload': (196, ('load_video_settings_',)),
@@ -6961,7 +6962,7 @@ def verify_compiler_groups(exe, directory, names=None):
         if offset != size:
             raise ValueError(f'Unexpected span sizes for {name}')
         verify_group_layout((directory/(name+'.obj')).read_bytes(), size, layout)
-    for name,size,public in (('viewtile',335,'setviewtotile_'),('tvmodes',43,'tile_modes_context_'),('rtfwrite',484,'fwrite_'),('rtfpost',484,'fwrite_post_context_'),('rtfwadv',490,'fwrite_advance_context_'),('rtfwbuf',476,'fwrite_buffer_context_'),('rtfwtxt',488,'fwrite_text_context_'),('rtfwret',491,'fwrite_return_context_'),('rtfwtlp',497,'fwrite_text_loop_context_')):
+    for name,size,public in (('viewtile',335,'setviewtotile_'),('tvmodes',43,'tile_modes_context_'),('rtfwrite',484,'fwrite_'),('rtfpost',484,'fwrite_post_context_'),('rtfwadv',490,'fwrite_advance_context_'),('rtfwbuf',476,'fwrite_buffer_context_'),('rtfwtxt',488,'fwrite_text_context_'),('rtfwret',491,'fwrite_return_context_'),('rtfwtlp',497,'fwrite_text_loop_context_'),('adjpstat',308,'adjust_player_status_')):
         if selected(name):
             verify_group_layout((directory/(name+'.obj')).read_bytes(),size,[(public,0)])
     # The local insertion candidates are only present to preserve Watcom's shared tail.
