@@ -43,6 +43,7 @@ def check(image,obj,prefix_obj,mode_obj):
         else: raise AssertionError('Private extra-reset context mutation accepted')
     total,placed,targets=LEAF_SECTION_BRANCHES['prepare_loaded_board_postload_']
     for site in targets:
+        if not any(a<=site<b for a,b,_at in BOARD_EXTRA_PARTS.values()): continue
         for field in (1,2):
             wrong=dict(targets);entry=list(wrong[site]);entry[field]+=1;wrong[site]=tuple(entry)
             with patch.dict(LEAF_SECTION_BRANCHES,{'prepare_loaded_board_postload_':(total,placed,wrong)}):

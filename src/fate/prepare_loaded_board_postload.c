@@ -1,3 +1,17 @@
+#if defined(BOARD_ACTOR_MAP_CONTEXT) || defined(SPRITE_MAP)
+typedef char BoardMapWidths[sizeof(int)==4 && sizeof(short)==2 ? 1 : -1];
+#ifdef SPRITE_MAP
+extern volatile short sprite_actor_index[4096];
+void set_map_index(int,int);
+#pragma aux set_map_index "board_sprite_map_context_" parm [esi] [edx] modify exact [];
+void set_map_index(int index,int value) { sprite_actor_index[index]=(short)value; }
+#else
+extern volatile short actor_sprite_index[501];
+void set_map_index(int,int);
+#pragma aux set_map_index "board_actor_map_context_" parm [edx] [edi] modify exact [];
+void set_map_index(int index,int value) { actor_sprite_index[index]=(short)value; }
+#endif
+#else
 /* Post-load resets and player initialization; only qualified phases are linked. */
 
 typedef struct { short value; unsigned char stride[42]; } BoardTagField;
@@ -177,3 +191,5 @@ check_sprite_scan_index:
         goto scan_sprite;
     return slot;
 }
+
+#endif

@@ -32276,6 +32276,36 @@ LEAF_SECTION_BRANCHES['prepare_loaded_board_postload_'] = (457,41,{
 })
 
 
+# EDI already holds -1; the private SI cache and EAX index mirror are unplaced.
+# The dedicated C store takes the real EDX index and EDI value directly.
+BOARD_ACTOR_CONTROL_PARTS = {
+    'board_actor_map_init_': (0x34, 0x3f, 0x29),
+    'board_actor_map_jump_': (0x43, 0x45, 0x34),
+    'board_actor_map_next_': (0x45, 0x48, 0x36),
+    'board_actor_map_index_': (0x50, 0x54, 0x41),
+    'board_actor_map_load_': (0x54, 0x58, 0x45),
+    'board_actor_map_check_': (0x5a, 0x62, 0x49),
+}
+for _symbol, (_a, _b, _at) in BOARD_ACTOR_CONTROL_PARTS.items():
+    LEAVES[_symbol] = (0x4d15e+_at,_b-_a)
+    LEAF_CODE_SLICES[_symbol] = ('prepare_loaded_board_postload_',_a,_b,457)
+_size,_placed,_branches=LEAF_SECTION_BRANCHES['prepare_loaded_board_postload_']
+LEAF_SECTION_BRANCHES['prepare_loaded_board_postload_'] = (_size,81,{**_branches,
+    0x43: (b'\xeb', 0x54, 0x45),
+    0x60: (b'~', 0x45, 0x36),
+})
+BOARD_ACTOR_STORE_PARTS = {'board_actor_map_store_':(0,8,0)}
+LEAVES['board_actor_map_store_'] = (0x4d197,8)
+LEAF_CODE_SLICES['board_actor_map_store_'] = ('board_actor_map_context_',0,8,9)
+LEAF_CONTEXT_SHA256['board_actor_map_context_'] = '79c451f214c8facf6e18b10c0d224ae9ec6ed09ebd159c31d7965a7c8d37ec49'
+LEAF_CONTEXT_RECORDS['board_actor_map_context_'] = {'fixups': [[1, 4, 4, 9, False, [1, 2], [2, 1], 0, '_actor_sprite_index']], 'flat_groups': [2]}
+BOARD_SPRITE_STORE_PARTS = {'board_sprite_map_store_':(0,8,0)}
+LEAVES['board_sprite_map_store_'] = (0x4d1bf,8)
+LEAF_CODE_SLICES['board_sprite_map_store_'] = ('board_sprite_map_context_',0,8,9)
+LEAF_CONTEXT_SHA256['board_sprite_map_context_'] = 'a5f61e9b8b1133428c5a11870d42eb14a07b9750e325f3040f692aa6ada0f865'
+LEAF_CONTEXT_RECORDS['board_sprite_map_context_'] = {'fixups': [[1, 4, 4, 9, False, [1, 2], [2, 1], 0, '_sprite_actor_index']], 'flat_groups': [2]}
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

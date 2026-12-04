@@ -50,7 +50,7 @@ def relocated(image,code):
     return bytes(result)
 
 
-def exercise(code,status,filename,cleanup=8,post_extra=False):
+def exercise(code,status,filename,cleanup=8,post_extra=False,post_maps=False):
     cpu=Uc(UC_ARCH_X86,UC_MODE_32);cpu.mem_map(0,0x400000)
     cpu.mem_write(BASE,code)
     cpu.mem_write(LOAD_MAP,b'\xc2'+pack('<H',cleanup))
@@ -62,6 +62,13 @@ def exercise(code,status,filename,cleanup=8,post_extra=False):
     expected=bytearray(initial)
     for i in range(COUNT): expected[i*STRIDE+38:i*STRIDE+44]=b'\0'*6
     cpu.mem_write(SPRITES-8,b'leftleft'+initial+b'edgeedge')
+    map_tables=((DATA+0x7dab8,501),(DATA+0x709dc,4096))
+    map_initial=[]
+    if post_maps:
+        for address,count in map_tables:
+            data=bytes((i*13+41)%251+1 for i in range(count*2))
+            cpu.mem_write(address-8,b'leftleft'+data+b'edgeedge')
+            map_initial.append(data)
     globals_=[(0x3d00,8,((2,b'\0\0'),)),(0x3dfc,20,((8,b'\0'*4),)),
               (0x770b8,32,((8,b'\0'*4),(16,b'\0'*4))),
               (0x7f86c,17,((8,b'\0'),)),(0x287e70,20,((8,pack('<I',17)),))]
@@ -80,7 +87,7 @@ def exercise(code,status,filename,cleanup=8,post_extra=False):
     watched={DATA+0x7f874,DATA+0x3d02,DATA+0x287e78,DATA+0x3e04,
              DATA+0x770c8,DATA+0x770c0,DATA+0x3d03,STACK-48}
     def written(_m,_access,address,size,value,_data):
-        if address in watched or SPRITES<=address<SPRITES+COUNT*STRIDE:
+        if address in watched or SPRITES<=address<SPRITES+COUNT*STRIDE or (post_maps and any(a<=address<a+n*2 for a,n in map_tables)):
             writes.append((address,size,value))
     cpu.hook_add(UC_HOOK_MEM_WRITE,written)
     expected_writes=[(DATA+0x7f874,1,0),(DATA+0x3d02,1,0),(DATA+0x287e78,4,17),
@@ -110,20 +117,48 @@ def exercise(code,status,filename,cleanup=8,post_extra=False):
                 expected_writes.append((STACK-48,4,0))
                 for i in range(COUNT):
                     expected_writes.extend(((SPRITES+i*STRIDE+42,2,0),(STACK-48,4,i+1)))
+                if post_maps:
+                    for address,count in map_tables:
+                        expected_writes.append((STACK-48,4,0))
+                        for i in range(count):
+                            expected_writes.extend(((address+2*i,2,0xffff),(STACK-48,4,i+1)))
         for reg,value in ((UC_X86_REG_EAX,status&0xffffffff),(UC_X86_REG_EBX,0xdead1111),
                           (UC_X86_REG_ECX,0xdead2222),(UC_X86_REG_EDX,0xdead3333)):
             machine.reg_write(reg,value)
         machine.reg_write(UC_X86_REG_EFLAGS,0x202)
     cpu.hook_add(UC_HOOK_CODE,called,begin=LOAD_MAP,end=LOAD_MAP)
+    seams=[];restores=[]
+    def actor_seam(machine,_address,_size,_data):
+        assert tuple(machine.reg_read(r) for r in (UC_X86_REG_EAX,UC_X86_REG_ESI,UC_X86_REG_ECX,UC_X86_REG_EDX,UC_X86_REG_EDI,UC_X86_REG_EBP))==(4096,4096,501,501,0xffffffff,4095)
+        assert machine.reg_read(UC_X86_REG_ESP)==STACK-52
+        assert unpack('<I',machine.mem_read(STACK-48,4))[0]==501
+        assert machine.reg_read(UC_X86_REG_EFLAGS)&0x8d5==subtraction_flags(501,500,1)
+        seams.append(1)
+    def actor_restore(machine,_address,_size,_data):
+        assert machine.reg_read(UC_X86_REG_ESP)==STACK-56
+        assert machine.mem_read(STACK-56,4)==pack('<I',0x27bdc)
+        assert tuple(machine.reg_read(r) for r in (UC_X86_REG_EAX,UC_X86_REG_EBX,UC_X86_REG_ECX,UC_X86_REG_EDX,UC_X86_REG_ESI,UC_X86_REG_EDI,UC_X86_REG_EBP))==(4096,0,501,0xffffffff,4096,0xffffffff,4096)
+        assert writes==expected_writes
+        for address,count in map_tables:
+            assert machine.mem_read(address-8,count*2+16)==b'leftleft'+b'\xff'*(count*2)+b'edgeedge'
+        restores.append(1)
+        machine.reg_write(UC_X86_REG_EAX,0x1234aabb)
+        machine.reg_write(UC_X86_REG_EFLAGS,0x202)
+    if post_maps:
+        assert post_extra
+        cpu.hook_add(UC_HOOK_CODE,actor_seam,begin=0x27baf,end=0x27baf)
+        cpu.mem_write(0x26749,b'\xc3')
+        cpu.hook_add(UC_HOOK_CODE,actor_restore,begin=0x26749,end=0x26749)
+    maps_done=post_maps and status!=-1
     extra_done=post_extra and status!=-1
-    stop=FAILURE if status==-1 else (0x27b87 if post_extra else SUCCESS)
-    cpu.emu_start(BASE,stop,count=100000)
+    stop=FAILURE if status==-1 else (0x27bdc if post_maps else (0x27b87 if post_extra else SUCCESS))
+    cpu.emu_start(BASE,stop,count=160000)
     assert len(calls)==1 and cpu.reg_read(UC_X86_REG_EIP)==stop
     assert cpu.reg_read(UC_X86_REG_ESP)==STACK-52
-    assert cpu.reg_read(UC_X86_REG_EAX)==(4096 if extra_done else status&0xffffffff)
-    assert tuple(cpu.reg_read(r) for r in (UC_X86_REG_EBX,UC_X86_REG_ECX,UC_X86_REG_EDX))==(0xdead1111,0xdead2222,0 if extra_done else 0xdead3333)
+    assert cpu.reg_read(UC_X86_REG_EAX)==(0x1234aabb if maps_done else (4096 if extra_done else status&0xffffffff))
+    assert tuple(cpu.reg_read(r) for r in (UC_X86_REG_EBX,UC_X86_REG_ECX,UC_X86_REG_EDX))==((0,501,0xffffffff) if maps_done else (0xdead1111,0xdead2222,0 if extra_done else 0xdead3333))
     assert cpu.reg_read(UC_X86_REG_ESI)==(4096 if extra_done else filename)
-    assert tuple(cpu.reg_read(r) for r in (UC_X86_REG_EDI,UC_X86_REG_EBP))==(POISON[-2],4095 if extra_done else POISON[-1])
+    assert tuple(cpu.reg_read(r) for r in (UC_X86_REG_EDI,UC_X86_REG_EBP))==((0xffffffff,4096) if maps_done else (POISON[-2],4095 if extra_done else POISON[-1]))
     assert cpu.mem_read(STACK-52,28)==pack('<7I',0x93939393,4096,*([0x93939393]*5))
     assert cpu.mem_read(STACK-24,28)==pack('<7I',*reversed(POISON),0x2000)
     assert cpu.mem_read(STACK-160,96)==b'\x93'*96 and cpu.mem_read(STACK+4,36)==b'\x93'*36
@@ -135,7 +170,12 @@ def exercise(code,status,filename,cleanup=8,post_extra=False):
     assert writes==expected_writes
     assert cpu.mem_read(SPRITES-8,len(expected)+16)==b'leftleft'+expected+b'edgeedge'
     flags=subtraction_flags(4096,4096,0) if extra_done else subtraction_flags(status&0xffffffff,0xffffffff,(status+1)&0xffffffff)
-    assert cpu.reg_read(UC_X86_REG_EFLAGS)&0x8d5==flags
+    assert cpu.reg_read(UC_X86_REG_EFLAGS)&0x8d5==(0 if maps_done else flags)
+    if post_maps:
+        assert seams==([1] if maps_done else []) and restores==([1] if maps_done else [])
+        for (address,count),before in zip(map_tables,map_initial):
+            after=b'\xff'*(count*2) if maps_done else before
+            assert cpu.mem_read(address-8,count*2+16)==b'leftleft'+after+b'edgeedge'
 
 
 def check(image,obj,mode_obj):

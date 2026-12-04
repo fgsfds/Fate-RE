@@ -36,10 +36,11 @@ before repeating a matrix.
   fail E1122, and condition plus JMP expands the six-byte JE. Resolve the
   type-compatible frame interface first.
 
-- **Post-load reverse maps:** two-input sentinel identities still store BX/DI
-  instead of the original DI/DX; an EBP next-index constraint fails E1122. Next
-  probe scalar C stores with full-word index/sentinel arguments, keeping SP+4.
-  `work/board-postload-next/research2/bdpost4/bound.txt`.
+- **Sprite-map next index:** the remaining loop needs LEA EBP,[ESI+1]. EBP aux
+  formals fail E1122; a post-store register release spills the next index at
+  SP+8 because EBP caches the sentinel. Next use the direct full-word store
+  contract without that long-lived sentinel cache.
+  `work/board-postload-next/research2/bdpost6/bound.txt`.
 
 ## Runtime, DOS and audio
 
