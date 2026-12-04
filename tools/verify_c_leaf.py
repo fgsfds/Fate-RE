@@ -32117,6 +32117,62 @@ LEAF_CONTEXT_SHA256['save_name_refresh_context_'] = '332f5a411de0afadab05864d095
 LEAF_CONTEXT_RECORDS['save_name_refresh_context_'] = {'fixups': [[1, 12, 4, 9, False, [1, 2], [2, 1], 0, '_editing_save_slot'], [1, 19, 4, 9, False, [1, 2], [2, 2], 0, '_save_slot_menu_rows'], [1, 31, 4, 9, True, [1, 2], [2, 3], 0, 'strcpy_'], [1, 44, 4, 9, True, [1, 2], [2, 3], 0, 'strcpy_'], [1, 58, 4, 9, True, [1, 2], [2, 4], 0, 'trim_and_uppercase_'], [1, 69, 4, 9, True, [1, 2], [2, 5], 0, 'memset_'], [1, 79, 4, 9, False, [1, 2], [2, 1], 0, '_editing_save_slot'], [1, 86, 4, 9, False, [1, 2], [2, 2], 0, '_save_slot_menu_rows'], [1, 91, 4, 9, False, [1, 2], [2, 6], 0, '_save_slot_name_format'], [1, 100, 4, 9, True, [1, 2], [2, 7], 0, 'sprintf_'], [1, 114, 4, 9, True, [1, 2], [2, 8], 0, 'presentation_reset_'], [1, 121, 4, 9, False, [1, 2], [2, 2], 0, '_save_slot_menu_rows'], [1, 139, 4, 9, False, [1, 2], [2, 9], 0, '_editing_save_slot_name'], [1, 144, 4, 9, False, [1, 2], [2, 1], 0, '_editing_save_slot'], [1, 149, 4, 9, True, [1, 2], [2, 10], 0, 'draw_menu_frame_'], [1, 157, 4, 9, False, [1, 2], [2, 9], 0, '_editing_save_slot_name'], [1, 162, 4, 9, True, [1, 2], [2, 11], 0, 'presentation_input_'], [1, 174, 4, 9, False, [1, 2], [2, 1], 0, '_editing_save_slot'], [1, 202, 4, 9, False, [1, 2], [2, 2], 0, '_save_slot_menu_rows'], [1, 214, 4, 9, True, [1, 2], [2, 3], 0, 'strcpy_'], [1, 253, 4, 9, False, [1, 2], [2, 2], 0, '_save_slot_menu_rows'], [1, 258, 4, 9, False, [1, 2], [2, 6], 0, '_save_slot_name_format'], [1, 267, 4, 9, True, [1, 2], [2, 7], 0, 'sprintf_'], [1, 283, 4, 9, False, [1, 2], [2, 12], 0, '_save_name_key_ascii'], [1, 296, 4, 9, True, [1, 2], [2, 13], 0, 'toupper_'], [1, 328, 4, 9, False, [1, 2], [2, 1], 0, '_editing_save_slot'], [1, 333, 4, 9, False, [1, 2], [2, 6], 0, '_save_slot_name_format'], [1, 340, 4, 9, False, [1, 2], [2, 2], 0, '_save_slot_menu_rows'], [1, 349, 4, 9, True, [1, 2], [2, 7], 0, 'sprintf_']], 'flat_groups': [2]}
 
 
+# The selected binary path borrows the original 28-byte frame. Its retained
+# remaining-count store uses live EBX, not the unplaced private EDI cache.
+# Reordered loads/stores touch disjoint locals; stream accesses retain order.
+# BH/BL masks commute and their flags are dead before the descriptor call.
+FREAD_BUFFER_PARTS = {
+    'fread_buffer_setup_': (0x3e, 0x5d, 0x38),
+    'fread_buffer_count_': (0x61, 0x72, 0x5b),
+    'fread_buffer_source_': (0x76, 0x7f, 0x6c),
+    'fread_buffer_written_': (0x72, 0x76, 0x75),
+    'fread_copy_remaining_': (0x95, 0x99, 0x8f),
+    'fread_copy_source_': (0x9b, 0x9e, 0x93),
+    'fread_copy_destination_': (0x9e, 0xa1, 0x96),
+    'fread_copy_accumulate_': (0x99, 0x9b, 0x99),
+    'fread_copy_save_destination_': (0xb5, 0xb9, 0x9b),
+    'fread_copy_save_written_': (0xa1, 0xa5, 0x9f),
+    'fread_copy_buffered_': (0xa7, 0xaa, 0xa3),
+    'fread_copy_advance_source_': (0xaa, 0xac, 0xa6),
+    'fread_copy_reduce_remaining_': (0xa5, 0xa7, 0xa8),
+    'fread_copy_reduce_buffered_': (0xaf, 0xb1, 0xaa),
+    'fread_copy_save_source_': (0xac, 0xaf, 0xac),
+    'fread_copy_save_remaining_': (0xb1, 0xb5, 0xaf),
+    'fread_copy_save_buffered_': (0xb9, 0xbc, 0xb3),
+    'fread_read_dispatch_': (0xbc, 0xe7, 0xb6),
+    'fread_read_round_high_': (0xe9, 0xec, 0xe1),
+    'fread_read_round_low_': (0xe7, 0xe9, 0xe4),
+    'fread_read_and_refill_': (0xec, 0x14a, 0xe6),
+    'fread_return_items_': (0x1ca, 0x1ce, 0x1b8),
+    'fread_return_divisor_': (0x1c5, 0x1ca, 0x1bc),
+    'fread_return_cleanup_': (0x1ce, 0x1d7, 0x1c1),
+}
+for _symbol, (_a, _b, _at) in FREAD_BUFFER_PARTS.items():
+    LEAVES[_symbol] = (0x85c38 + _at, _b - _a)
+    LEAF_CODE_SLICES[_symbol] = ('fread_buffer_context_', _a, _b, 471)
+FUNCTION_ADDRESSES['fread_buffer_context_'] = 0x60638
+LEAF_CONTEXT_SHA256['fread_buffer_context_'] = '3f670f2bf6994e6612bdfd834301180f1579d4045a2bd2ee39b5049589185100'
+LEAF_CONTEXT_RECORDS['fread_buffer_context_'] = {'fixups': [[1, 26, 4, 9, True, [5, None], [2, 1], 0, 'set_errno_'], [1, 71, 4, 9, True, [5, None], [2, 2], 0, 'allocate_stream_buffer_'], [1, 244, 4, 9, True, [5, None], [2, 3], 0, 'read_descriptor_raw_'], [1, 313, 4, 9, True, [5, None], [2, 4], 0, 'fill_buffer_'], [1, 345, 4, 9, True, [5, None], [2, 4], 0, 'fill_buffer_'], [1, 390, 4, 9, True, [5, None], [2, 4], 0, 'fill_buffer_']], 'flat_groups': []}
+LEAF_SECTION_BRANCHES['fread_buffer_context_'] = (471, 458, {
+    0x42: (b'u', 0x4b, 0x45),
+    0x57: (b'\x0f\x84', 0x14a, 0x144),
+    0x66: (b't', 0xbc, 0xb6),
+    0x6e: (b'v', 0x72, 0x6c),
+    0xc2: (b'\x0f\x84', 0x1c5, 0x1b8),
+    0xcb: (b's', 0xd3, 0xcd),
+    0xd1: (b't', 0x136, 0x130),
+    0xdd: (b'u', 0xec, 0xe6),
+    0xe5: (b'v', 0xec, 0xe6),
+    0xfb: (b'u', 0x106, 0x100),
+    0x101: (b'\xe9', 0x1c5, 0x1b8),
+    0x108: (b'u', 0x113, 0x10d),
+    0x10e: (b'\xe9', 0x1c5, 0x1b8),
+    0x131: (b'\xe9', 0x61, 0x5b),
+    0x13f: (b'\x0f\x84', 0x1c5, 0x1b8),
+    0x145: (b'\xe9', 0x61, 0x5b),
+})
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

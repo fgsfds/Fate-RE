@@ -48,6 +48,11 @@ before repeating a matrix.
 - **`step_interleaved_up/down`:** [di] definition parameter is ignored, adding
   stack load, TEST and RET4. **`report_stack_overflow`:** C saves EDX; noreturn
   fails E1169, aborts uses JMP and the intrinsic keeps an extra RET.
+- **`fread` text path:** the binary context's `/ms /r` addressable two-word frame
+  fixes SP+8/SP+12 homes, but its text cursor still spills and advances through
+  EDI; the original keeps destination in EDX across refill calls. Next constrain
+  that cursor and byte-fetch temporaries before another whole probe.
+  `work/fread-buffer-next/fread5/disassembly-diff.txt`.
 - **`strcpy_`:** closest /3r /s /ox or /os pair loop matches allocation but
   changes CMP CL,0 to TEST CL,CL. **`strcat_`:** scalar C loses ES preservation,
   REPNE SCASB and pair copy. Preserve widths and string-operation ABI.

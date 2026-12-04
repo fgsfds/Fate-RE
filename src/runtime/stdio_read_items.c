@@ -31,12 +31,43 @@ extern unsigned read_divisor_esi(unsigned);
     result = (unsigned)*source; \
 } while (0)
 
+#ifdef FREAD_BUFFER_CONTEXT
+extern unsigned zero_in_esi(unsigned);
+#pragma aux zero_in_esi = "" parm [esi] value [esi] modify exact [];
+extern unsigned char mode_in_dl(unsigned char);
+#pragma aux mode_in_dl = "" parm [dl] value [dl] modify exact [];
+extern void release_stream_ecx(void);
+#pragma aux release_stream_ecx = "" modify exact [ecx];
+/* Empty ABI witness keeps the two-word frame addressable without changing it. */
+extern void frame_address(void *);
+#pragma aux frame_address = "" parm [eax] modify exact [eax];
+
+extern unsigned remaining_in_eax(unsigned);
+#pragma aux remaining_in_eax = "" parm [eax] value [eax] modify exact [];
+extern unsigned written_in_ebx(unsigned);
+#pragma aux written_in_ebx = "" parm [ebx] value [ebx] modify exact [];
+extern unsigned char *source_in_ecx(unsigned char *);
+#pragma aux source_in_ecx = "" parm [ecx] value [ecx] modify exact [];
+extern unsigned char *destination_in_esi(unsigned char *);
+#pragma aux destination_in_esi = "" parm [esi] value [esi] modify exact [];
+extern unsigned buffered_in_edi(unsigned);
+#pragma aux buffered_in_edi = "" parm [edi] value [edi] modify exact [];
+
+#endif
+
 unsigned read_items(unsigned char *, unsigned, unsigned, RuntimeStream *);
+#ifdef FREAD_BUFFER_CONTEXT
+#pragma aux read_items "fread_buffer_context_" modify exact [eax ebx ecx edx];
+#else
 #pragma aux read_items "fread_context_" modify exact [eax ebx ecx edx];
+#endif
 unsigned read_items(unsigned char *next, unsigned size, unsigned count, RuntimeStream *stream)
 {
     unsigned requested;
     struct { unsigned remaining, written; } frame;
+#ifdef FREAD_BUFFER_CONTEXT
+    frame_address(&frame);
+#endif
     if (!(stream->flags.bytes[0] & STREAM_READ)) {
         unsigned char mode;
         set_errno(4);
@@ -48,22 +79,57 @@ unsigned read_items(unsigned char *next, unsigned size, unsigned count, RuntimeS
     requested = request_in_ebx(count * size);
     if (!requested)
         return current_request();
-    if (!stream->buffer)
+    if (!stream->buffer) {
+#ifdef FREAD_BUFFER_CONTEXT
+        release_stream_ecx();
+#endif
         allocate_stream_buffer(stream);
+    }
+#ifdef FREAD_BUFFER_CONTEXT
+    {
+        unsigned zero = zero_in_esi(0);
+        unsigned char mode = mode_in_dl(stream->flags.bytes[0]);
+        frame.written = zero;
+        if (mode & STREAM_BINARY) {
+#else
     frame.written = 0;
     if (stream->flags.bytes[0] & STREAM_BINARY) {
+#endif
         frame.remaining = requested;
         for (;;) {
             unsigned chunk = (unsigned)stream->buffered;
             if (chunk) {
                 if (chunk > frame.remaining)
                     chunk = frame.remaining;
+#ifdef FREAD_BUFFER_CONTEXT
+                {
+                unsigned written = written_in_ebx(frame.written);
+                unsigned remaining;
+                unsigned char *source, *advanced;
+                unsigned buffered;
+                memcpy(next, stream->next, chunk);
+                remaining = remaining_in_eax(frame.remaining);
+                source = source_in_ecx(stream->next);
+                advanced = destination_in_esi(next + chunk);
+                written = written_in_ebx(written + chunk);
+                next = advanced;
+                frame.written = written;
+                buffered = buffered_in_edi((unsigned)stream->buffered);
+                source += chunk;
+                remaining -= chunk;
+                buffered -= chunk;
+                stream->next = source;
+                frame.remaining = remaining;
+                stream->buffered = (long)buffered;
+                }
+#else
                 memcpy(next, stream->next, chunk);
                 next += chunk;
                 frame.written += chunk;
                 stream->next += chunk;
                 frame.remaining -= chunk;
                 stream->buffered = (long)((unsigned)stream->buffered - chunk);
+#endif
             }
             if (!frame.remaining)
                 break;
@@ -108,5 +174,8 @@ unsigned read_items(unsigned char *next, unsigned size, unsigned count, RuntimeS
             ++frame.written;
         } while (next != end);
     }
+#ifdef FREAD_BUFFER_CONTEXT
+    }
+#endif
     return frame.written / read_divisor_esi(size);
 }

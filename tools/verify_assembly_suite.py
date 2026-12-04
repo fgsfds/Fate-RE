@@ -6953,6 +6953,25 @@ GROUP_SLICES['fread_retained_38'] = (_offset + 56, _group)
 DATA_POINTER_SITES['fread_retained_38'] = ()
 
 
+# Binary refill/counter/return phases are native; retain the original request
+# store and the text path at their original addresses.
+for _old, _ranges in (('fread_retained_38', ((0x57, 0x5b),)),
+                       ('fread_retained_8f', ((0x144, 0x1b8),))):
+    _row = next(row for row in ROUTINES if row[0] == _old)
+    ROUTINES.remove(_row)
+    _name, _source, _file, _base, _size, _fields = _row
+    _offset, _group = GROUP_SLICES.pop(_name)
+    if _fields or DATA_POINTER_SITES.pop(_name, ()):
+        raise ValueError('Unexpected fread binary pointers')
+    if (_base, _size) != ((0x60670, 0x41) if _old.endswith('_38') else (0x606c7, 0x13b)):
+        raise ValueError('Unexpected fread binary partition')
+    for _a, _b in _ranges:
+        _symbol = 'fread_retained_' + format(_a, 'x')
+        ROUTINES.append((_symbol, _source, _file, 0x60638 + _a, _b - _a, {}))
+        GROUP_SLICES[_symbol] = (_offset + 0x60638 + _a - _base, _group)
+        DATA_POINTER_SITES[_symbol] = ()
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
