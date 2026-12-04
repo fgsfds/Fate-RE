@@ -32246,6 +32246,36 @@ LEAF_SECTION_BRANCHES['prepare_loaded_board_prefix_'] = (156, 148, {
 })
 
 
+# A full-word union view exposes DH without a shifted/stack byte argument.
+BOARD_MODE_PARTS = {'board_input_mode_store_': (0,6,0x3e)}
+LEAVES['board_input_mode_store_'] = (0x4d0ca,6)
+LEAF_CODE_SLICES['board_input_mode_store_'] = ('board_input_mode_context_',0,6,7)
+LEAF_CONTEXT_SHA256['board_input_mode_context_'] = '47513fdd6c462daab55881d4a1939552a65a2481006fcefdb1ec8782293144cb'
+LEAF_CONTEXT_RECORDS['board_input_mode_context_'] = {'fixups': [[1, 2, 4, 9, False, [1, 2], [2, 1], 0, '_input_mode']], 'flat_groups': [2]}
+
+
+# The old-index copy is placed on the body edge, before ESI becomes zero.
+# CMP defines the loop's flags; only SP+4 is borrowed from the owner frame.
+DATA_OFFSETS.update({'_board_state_630bc': 405692, '_board_state_62edc': 405212, '_board_state_6304c': 405580, '_board_state_6317c': 405884})
+BOARD_EXTRA_PARTS = {
+    'board_post_extra_entry_': (0xb, 0x13, 0x0),
+    'board_post_extra_backup_': (0x2a, 0x2c, 0x8),
+    'board_post_extra_clear_': (0x13, 0x26, 0xa),
+    'board_post_extra_index_': (0x26, 0x2a, 0x1d),
+    'board_post_extra_check_': (0x2c, 0x34, 0x21),
+}
+for _symbol, (_a, _b, _at) in BOARD_EXTRA_PARTS.items():
+    LEAVES[_symbol] = (0x4d15e + _at, _b - _a)
+    LEAF_CODE_SLICES[_symbol] = ('prepare_loaded_board_postload_', _a, _b, 457)
+FUNCTION_ADDRESSES['prepare_loaded_board_postload_'] = 0x27b5e
+LEAF_CONTEXT_SHA256['prepare_loaded_board_postload_'] = 'b4daae824d8bdd93fbb632c67025a771f43233db11f4c6f7aad5f340b432044d'
+LEAF_CONTEXT_RECORDS['prepare_loaded_board_postload_'] = {'fixups': [[1, 27, 4, 9, False, [1, 2], [2, 1], 0, '_board_extra_field'], [1, 76, 4, 9, False, [1, 2], [2, 2], 0, '_actor_sprite_index'], [1, 122, 4, 9, False, [1, 2], [2, 3], 0, '_sprite_actor_index'], [1, 150, 4, 9, True, [1, 2], [2, 4], 0, 'restore_board_actor_sprites_'], [1, 171, 4, 9, False, [1, 2], [2, 5], 0, '_player_x'], [1, 178, 4, 9, False, [1, 2], [2, 6], 0, '_player_angle'], [1, 189, 4, 9, False, [1, 2], [2, 7], 0, '_status_right_tenths'], [1, 196, 4, 9, False, [1, 2], [2, 5], 0, '_player_x'], [1, 204, 4, 9, False, [1, 2], [2, 6], 0, '_player_angle'], [1, 213, 4, 9, False, [1, 2], [2, 8], 0, '_board_state_630bc'], [1, 220, 4, 9, False, [1, 2], [2, 9], 0, '_frame_player_height'], [1, 231, 4, 9, False, [1, 2], [2, 10], 0, '_board_state_62edc'], [1, 237, 4, 9, False, [1, 2], [2, 11], 0, '_player_y'], [1, 244, 4, 9, False, [1, 2], [2, 12], 0, '_player_sector'], [1, 251, 4, 9, False, [1, 2], [2, 11], 0, '_player_y'], [1, 259, 4, 9, False, [1, 2], [2, 12], 0, '_player_sector'], [1, 267, 4, 9, False, [1, 2], [2, 13], 0, '_frame_previous_sector'], [1, 273, 4, 9, False, [1, 2], [2, 14], 0, '_player_mode'], [1, 281, 4, 9, False, [1, 2], [2, 15], 0, '_player_horizon'], [1, 292, 4, 9, False, [1, 2], [2, 16], 0, '_presentation_width'], [1, 300, 4, 9, False, [1, 2], [2, 17], 0, '_player_sprite'], [1, 308, 4, 9, False, [1, 2], [2, 18], 0, '_player_z'], [1, 316, 4, 9, False, [1, 2], [2, 19], 0, '_status_minimum_width'], [1, 322, 4, 9, False, [1, 2], [2, 5], 0, '_player_x'], [1, 329, 4, 9, False, [1, 2], [2, 20], 0, '_frame_old_x'], [1, 335, 4, 9, False, [1, 2], [2, 11], 0, '_player_y'], [1, 342, 4, 9, False, [1, 2], [2, 18], 0, '_player_z'], [1, 349, 4, 9, False, [1, 2], [2, 21], 0, '_frame_old_y'], [1, 355, 4, 9, False, [1, 2], [2, 18], 0, '_player_z'], [1, 365, 4, 9, False, [1, 2], [2, 22], 0, '_board_state_6304c'], [1, 372, 4, 9, False, [1, 2], [2, 23], 0, '_frame_old_z'], [1, 378, 4, 9, False, [1, 2], [2, 15], 0, '_player_horizon'], [1, 386, 4, 9, False, [1, 2], [2, 24], 0, '_board_state_6317c'], [1, 393, 4, 9, False, [1, 2], [2, 25], 0, '_frame_old_horizon'], [1, 399, 4, 9, False, [1, 2], [2, 9], 0, '_frame_player_height'], [1, 406, 4, 9, False, [1, 2], [2, 26], 0, '_frame_old_height'], [1, 415, 4, 9, False, [1, 2], [2, 6], 0, '_player_angle'], [1, 424, 4, 9, False, [1, 2], [2, 27], 0, '_frame_old_angle']], 'flat_groups': [2]}
+LEAF_SECTION_BRANCHES['prepare_loaded_board_postload_'] = (457,41,{
+    0x11: (b'\xeb', 0x26, 0x1d),
+    0x32: (b'|', 0x13, 0x8),
+})
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

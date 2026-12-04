@@ -1,3 +1,16 @@
+#ifdef BOARD_INPUT_MODE_CONTEXT
+extern volatile unsigned char input_mode;
+typedef union { unsigned long word; unsigned char byte[4]; } ModeWord;
+typedef char BoardModeWidth[sizeof(unsigned long)==4 && sizeof(ModeWord)==4 ? 1 : -1];
+void set_board_input_mode(unsigned long);
+#pragma aux set_board_input_mode "board_input_mode_context_" parm [edx] modify exact [];
+void set_board_input_mode(unsigned long value)
+{
+    ModeWord mode;
+    mode.word = value;
+    input_mode = mode.byte[1];
+}
+#else
 /* Reset globals and sprite tags before loading the selected map. */
 
 typedef long BoardWord;
@@ -77,3 +90,5 @@ check_board_slot_reset:
     return load_map(name, &player_x, &player_y, &player_z,
                     &player_angle, &player_sector);
 }
+
+#endif

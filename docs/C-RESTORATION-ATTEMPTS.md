@@ -36,11 +36,10 @@ before repeating a matrix.
   fail E1122, and condition plus JMP expands the six-byte JE. Resolve the
   type-compatible frame interface first.
 
-- **Map setup mode byte:** the reset context reuses AH's zero instead of the
-  original DH store. A `[dh]` byte formal becomes a stack argument/RET4;
-  `(mode >> 8)` with a DWORD EDX formal emits SHR and stores DL under `/4r /s /or`.
-  Next test byte-member access through a full-word union parameter.
-  `work/board-setup-next/bdmode2/bound.txt`.
+- **Post-load reverse maps:** two-input sentinel identities still store BX/DI
+  instead of the original DI/DX; an EBP next-index constraint fails E1122. Next
+  probe scalar C stores with full-word index/sentinel arguments, keeping SP+4.
+  `work/board-postload-next/research2/bdpost4/bound.txt`.
 
 ## Runtime, DOS and audio
 

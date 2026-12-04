@@ -12,7 +12,7 @@ from unicorn.x86_const import (
 from check_runtime_copy_interiors import mutate_code, mutate_external
 from check_fwrite_advance import subtraction_flags
 from le_fixups import read_le_fixups, pointer_range
-from verify_c_leaf import (DATA_OFFSETS, FUNCTION_ADDRESSES, BOARD_PREFIX_PARTS,
+from verify_c_leaf import (DATA_OFFSETS, FUNCTION_ADDRESSES, BOARD_PREFIX_PARTS, BOARD_MODE_PARTS,
                            LEAF_SECTION_BRANCHES, bind_leaf_details, verify_leaf_relocations)
 
 BASE, RAW, PREFIX, DATA, STACK = 0x27a8c, 0x4d08c, 148, 0x80000, 0x3ff000
@@ -22,21 +22,22 @@ SAVED = (UC_X86_REG_EBX,UC_X86_REG_ECX,UC_X86_REG_EDX,UC_X86_REG_ESI,UC_X86_REG_
 POISON = (0x10203040,0x20304050,0x30405060,0x40506070,0x50607080,0x60708090)
 
 
-def compose(image,obj):
+def compose(image,obj,mode_obj):
     pointers=read_le_fixups(image)['pointers']
     result=bytearray(image[RAW:RAW+PREFIX+5]);covered=set();sites=0
     assert result[:9]==bytes.fromhex('53515256575583ec1c')
     assert result[0x3e:0x44]==bytes.fromhex('8835033d0000')
-    for symbol,(a,b,at) in BOARD_PREFIX_PARTS.items():
-        code,refs=bind_leaf_details(obj,symbol,DATA_OFFSETS,address=BASE+at,functions=FUNCTION_ADDRESSES)
-        assert len(code)==b-a
-        verify_leaf_relocations(code,refs,pointers,BASE+at)
-        positions=set(range(at,at+len(code)))
-        assert not covered & positions
-        covered |= positions;sites += len(refs)
-        result[at:at+len(code)] = code
-    assert covered==set(range(9,0x3e))|set(range(0x44,PREFIX)) and len(covered)==133
-    assert sites==14 and len(pointer_range(pointers,BASE,PREFIX))==15
+    for parts,context in ((BOARD_PREFIX_PARTS,obj),(BOARD_MODE_PARTS,mode_obj)):
+        for symbol,(a,b,at) in parts.items():
+            code,refs=bind_leaf_details(context,symbol,DATA_OFFSETS,address=BASE+at,functions=FUNCTION_ADDRESSES)
+            assert len(code)==b-a
+            verify_leaf_relocations(code,refs,pointers,BASE+at)
+            positions=set(range(at,at+len(code)))
+            assert not covered & positions
+            covered |= positions;sites += len(refs)
+            result[at:at+len(code)] = code
+    assert covered==set(range(9,PREFIX)) and len(covered)==139
+    assert sites==15 and len(pointer_range(pointers,BASE,PREFIX))==15
     assert result==image[RAW:RAW+PREFIX+5], 'Placed map setup prefix differs'
     return bytes(result)
 
@@ -49,7 +50,7 @@ def relocated(image,code):
     return bytes(result)
 
 
-def exercise(code,status,filename,cleanup=8):
+def exercise(code,status,filename,cleanup=8,post_extra=False):
     cpu=Uc(UC_ARCH_X86,UC_MODE_32);cpu.mem_map(0,0x400000)
     cpu.mem_write(BASE,code)
     cpu.mem_write(LOAD_MAP,b'\xc2'+pack('<H',cleanup))
@@ -99,19 +100,30 @@ def exercise(code,status,filename,cleanup=8):
         calls.append(args)
         if status!=-1:
             for offset,value in outputs: machine.mem_write(DATA+offset,value)
+            if post_extra:
+                loaded=bytearray(expected)
+                for i in range(COUNT):
+                    loaded[i*STRIDE+38:i*STRIDE+44]=pack('<3H',i%1000+1,(i*11)%30000+1,((i*17)|0x8000)&0xffff)
+                machine.mem_write(SPRITES,bytes(loaded))
+                for i in range(COUNT): loaded[i*STRIDE+42:i*STRIDE+44]=b'\0\0'
+                expected[:]=loaded
+                expected_writes.append((STACK-48,4,0))
+                for i in range(COUNT):
+                    expected_writes.extend(((SPRITES+i*STRIDE+42,2,0),(STACK-48,4,i+1)))
         for reg,value in ((UC_X86_REG_EAX,status&0xffffffff),(UC_X86_REG_EBX,0xdead1111),
                           (UC_X86_REG_ECX,0xdead2222),(UC_X86_REG_EDX,0xdead3333)):
             machine.reg_write(reg,value)
         machine.reg_write(UC_X86_REG_EFLAGS,0x202)
     cpu.hook_add(UC_HOOK_CODE,called,begin=LOAD_MAP,end=LOAD_MAP)
-    stop=FAILURE if status==-1 else SUCCESS
+    extra_done=post_extra and status!=-1
+    stop=FAILURE if status==-1 else (0x27b87 if post_extra else SUCCESS)
     cpu.emu_start(BASE,stop,count=100000)
     assert len(calls)==1 and cpu.reg_read(UC_X86_REG_EIP)==stop
     assert cpu.reg_read(UC_X86_REG_ESP)==STACK-52
-    assert cpu.reg_read(UC_X86_REG_EAX)==status&0xffffffff
-    assert tuple(cpu.reg_read(r) for r in (UC_X86_REG_EBX,UC_X86_REG_ECX,UC_X86_REG_EDX))==(0xdead1111,0xdead2222,0xdead3333)
-    assert cpu.reg_read(UC_X86_REG_ESI)==filename
-    assert tuple(cpu.reg_read(r) for r in (UC_X86_REG_EDI,UC_X86_REG_EBP))==POISON[-2:]
+    assert cpu.reg_read(UC_X86_REG_EAX)==(4096 if extra_done else status&0xffffffff)
+    assert tuple(cpu.reg_read(r) for r in (UC_X86_REG_EBX,UC_X86_REG_ECX,UC_X86_REG_EDX))==(0xdead1111,0xdead2222,0 if extra_done else 0xdead3333)
+    assert cpu.reg_read(UC_X86_REG_ESI)==(4096 if extra_done else filename)
+    assert tuple(cpu.reg_read(r) for r in (UC_X86_REG_EDI,UC_X86_REG_EBP))==(POISON[-2],4095 if extra_done else POISON[-1])
     assert cpu.mem_read(STACK-52,28)==pack('<7I',0x93939393,4096,*([0x93939393]*5))
     assert cpu.mem_read(STACK-24,28)==pack('<7I',*reversed(POISON),0x2000)
     assert cpu.mem_read(STACK-160,96)==b'\x93'*96 and cpu.mem_read(STACK+4,36)==b'\x93'*36
@@ -120,11 +132,14 @@ def exercise(code,status,filename,cleanup=8):
     for offset,value in outputs:
         expected_value=value if status!=-1 else b'\xa5'*len(value)
         assert cpu.mem_read(DATA+offset-8,len(value)+16)==b'leftleft'+expected_value+b'edgeedge'
-    assert cpu.reg_read(UC_X86_REG_EFLAGS)&0x8d5==subtraction_flags(status&0xffffffff,0xffffffff,(status+1)&0xffffffff)
+    assert writes==expected_writes
+    assert cpu.mem_read(SPRITES-8,len(expected)+16)==b'leftleft'+expected+b'edgeedge'
+    flags=subtraction_flags(4096,4096,0) if extra_done else subtraction_flags(status&0xffffffff,0xffffffff,(status+1)&0xffffffff)
+    assert cpu.reg_read(UC_X86_REG_EFLAGS)&0x8d5==flags
 
 
-def check(image,obj):
-    body=compose(image,obj)
+def check(image,obj,mode_obj):
+    body=compose(image,obj,mode_obj)
     original=relocated(image,image[RAW:RAW+PREFIX+5]);restored=relocated(image,body)
     cases=tuple((status,name) for status in (-1,0,7) for name in (0x3512ab,0x36abf1))
     for case in cases:
@@ -132,7 +147,7 @@ def check(image,obj):
     for corrupted in (mutate_code(obj,0,0x52),mutate_code(obj,9,0x88),
                       mutate_code(obj,0x3e,0x89),mutate_code(obj,155,0xcb),
                       mutate_external(obj,b'_input_mode',b'_input_mood')):
-        try: compose(image,corrupted)
+        try: compose(image,corrupted,mode_obj)
         except ValueError as error:
             assert str(error) in ('Compiler private context digest differs','Compiler context fixup records differ'),str(error)
         else: raise AssertionError('Private map context mutation accepted')
@@ -141,21 +156,55 @@ def check(image,obj):
         for field in (1,2):
             wrong=dict(targets);entry=list(wrong[site]);entry[field]+=1;wrong[site]=tuple(entry)
             with patch.dict(LEAF_SECTION_BRANCHES,{'prepare_loaded_board_prefix_':(total,placed,wrong)}):
-                try: compose(image,obj)
+                try: compose(image,obj,mode_obj)
                 except (AssertionError,ValueError) as error:
                     assert str(error)==('Section branch compiler target differs' if field==1 else 'Placed map setup prefix differs'),str(error)
                 else: raise AssertionError('Incorrect map branch metadata accepted')
     with patch.dict(DATA_OFFSETS,{'_board_hitag_field':DATA_OFFSETS['_board_hitag_field']+2}):
-        try: compose(image,obj)
+        try: compose(image,obj,mode_obj)
         except ValueError as error: assert str(error).startswith('Original LE relocation sites or targets differ'),str(error)
         else: raise AssertionError('Incorrect sprite tag DATA target accepted')
     try: exercise(restored,*cases[0],cleanup=4)
     except AssertionError: pass
     else: raise AssertionError('Wrong loader RET cleanup escaped oracle')
-    print(f'PASS:133 native bytes,14 typed LE,{len(cases)} original/C resets of4096 sprites,ordered stores and loader RET8 handoff,11 negatives; loader modeled')
+    for corrupted in (mutate_code(mode_obj,0,0x89),mutate_code(mode_obj,6,0xcb),
+                      mutate_external(mode_obj,b'_input_mode',b'_input_mood')):
+        try: compose(image,obj,corrupted)
+        except ValueError as error:
+            assert str(error) in ('Compiler private context digest differs','Compiler context fixup records differ'),str(error)
+        else: raise AssertionError('Private mode context mutation accepted')
+    with patch.dict(DATA_OFFSETS,{'_input_mode':DATA_OFFSETS['_input_mode']+1}):
+        try: compose(image,obj,mode_obj)
+        except ValueError as error: assert str(error).startswith('Original LE relocation sites or targets differ'),str(error)
+        else: raise AssertionError('Incorrect mode DATA target accepted')
+    mode=restored[0x3e:0x44]
+    exercise_mode(mode)
+    wrong=bytearray(mode);assert wrong[1]==0x35;wrong[1]=0x25
+    try: exercise_mode(bytes(wrong))
+    except AssertionError: pass
+    else: raise AssertionError('AH mode-store mutation escaped oracle')
+    print(f'PASS:139 native bytes,15 typed LE,{len(cases)} original/C resets of4096 sprites,ordered stores and RET8,8 mode projections,16 negatives; loader modeled')
+
+
+def exercise_mode(code):
+    registers=(UC_X86_REG_EAX,UC_X86_REG_EBX,UC_X86_REG_ECX,UC_X86_REG_EDX,
+               UC_X86_REG_ESI,UC_X86_REG_EDI,UC_X86_REG_EBP,UC_X86_REG_ESP)
+    for value in (0,0x100,0xff00,0x12345678,0xffff0000,0xffffffff,0x8000,0x80ff):
+        cpu=Uc(UC_ARCH_X86,UC_MODE_32);cpu.mem_map(0,0x400000)
+        cpu.mem_write(BASE+0x3e,code)
+        cpu.mem_write(DATA+0x3d03-8,b'leftleft'+b'\xa5'+b'edgeedge')
+        state=(0xdeadabef,0x11223344,0x22334455,value,0x44556677,0x55667788,0x66778899,STACK)
+        for reg,before in zip(registers,state): cpu.reg_write(reg,before)
+        cpu.reg_write(UC_X86_REG_EFLAGS,0xad7)
+        cpu.emu_start(BASE+0x3e,BASE+0x44,count=1)
+        assert tuple(cpu.reg_read(reg) for reg in registers)==state
+        assert cpu.reg_read(UC_X86_REG_EFLAGS)==0xad7
+        assert cpu.mem_read(DATA+0x3d03-8,17)==b'leftleft'+bytes(((value>>8)&255,))+b'edgeedge'
+
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable',type=Path);parser.add_argument('object',type=Path)
-    args=parser.parse_args();check(args.executable.read_bytes(),args.object.read_bytes())
+    parser.add_argument('mode_object',type=Path)
+    args=parser.parse_args();check(args.executable.read_bytes(),args.object.read_bytes(),args.mode_object.read_bytes())

@@ -7001,6 +7001,32 @@ for _a,_b in ((0,9),(0x3e,0x44),(0x94,3204)):
     DATA_POINTER_SITES[_symbol] = tuple(site-_a for site in _data if _a<=site<_b)
 
 
+_original = next(row for row in ROUTINES if row[0] == 'prepare_board_retained_3e')
+if _original[3:5] != (0x27aca,6) or len(_original[5]) != 1:
+    raise ValueError('Unexpected map input-mode store partition')
+ROUTINES.remove(_original)
+GROUP_SLICES.pop(_original[0])
+if DATA_POINTER_SITES.pop(_original[0]) != (2,):
+    raise ValueError('Unexpected map input-mode DATA site')
+
+
+_original = next(row for row in ROUTINES if row[0] == 'prepare_board_retained_94')
+ROUTINES.remove(_original)
+_name,_source,_file,_base,_size,_fields = _original
+_offset,_group = GROUP_SLICES.pop(_name)
+_data = DATA_POINTER_SITES.pop(_name)
+if (_base,_size,len(_fields),len(_data)) != (0x27b20,3056,228,228):
+    raise ValueError('Unexpected post-load extra-reset partition')
+for _a,_b in ((0,0x3e),(0x67,_size)):
+    if any(site < bound < site+4 for site in _fields for bound in (_a,_b)):
+        raise ValueError('Extra-reset partition splits a pointer')
+    _symbol = 'prepare_board_retained_' + format(0x94+_a,'x')
+    ROUTINES.append((_symbol,_source,_file,_base+_a,_b-_a,
+                     {site-_a:target for site,target in _fields.items() if _a<=site<_b}))
+    GROUP_SLICES[_symbol] = (_offset+_a,_group)
+    DATA_POINTER_SITES[_symbol] = tuple(site-_a for site in _data if _a<=site<_b)
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
