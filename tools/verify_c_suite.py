@@ -6425,6 +6425,7 @@ OBJECT_NAMES.update(dict.fromkeys(FWRITE_TEXT_PARTS, 'rtfwtxt'))
 OBJECT_NAMES.update(dict.fromkeys(FWRITE_RETURN_PARTS, 'rtfwret'))
 from verify_c_leaf import FWRITE_TEXT_LOOP_PARTS
 OBJECT_NAMES.update(dict.fromkeys(FWRITE_TEXT_LOOP_PARTS, 'rtfwtlp'))
+OBJECT_NAMES['fwrite_binary_loop_dispatch_'] = 'rtfwtlp'
 from verify_c_leaf import FWRITE_POST_PARTS
 OBJECT_NAMES.update(dict.fromkeys(FWRITE_POST_PARTS, 'rtfpost'))
 

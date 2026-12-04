@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 9743,
-  "unique_code_bytes": 290054,
+  "routines": 9744,
+  "unique_code_bytes": 290072,
   "le_pointers": 16165,
   "non_routine_code_spans": [
     {
@@ -90807,6 +90807,16 @@
       "raw_offset": "0x8606c",
       "loaded_address": "0x60a6c",
       "bytes": 34,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "fwrite_binary_loop_dispatch_",
+      "object": "rtfwtlp.obj",
+      "object_sha256": "790168fb7bf115964275f8f196e531b56b63b9728bc448b3718a8396c9b5c835",
+      "sha256": "d716c67de66ca0c2c320599fc891212127509e1ece8b6cae1e74aafe560ce615",
+      "raw_offset": "0x8608e",
+      "loaded_address": "0x60a8e",
+      "bytes": 18,
       "le_pointers": 0
     },
     {

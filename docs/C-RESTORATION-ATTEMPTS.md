@@ -48,10 +48,6 @@ before repeating a matrix.
 - **`step_interleaved_up/down`:** [di] definition parameter is ignored, adding
   stack load, TEST and RET4. **`report_stack_overflow`:** C saves EDX; noreturn
   fails E1169, aborts uses JMP and the intrinsic keeps an extra RET.
-- **`fwrite` binary-loop dispatch:** an extra TEST EDX,EDX follows SUB and the
-  remaining-count store. Removing the post-SUB empty register identity produces
-  identical private CODE. Inspect condition-code reuse across the volatile frame
-  store before trying more expression variants. `work/fwrite-loop-next/findings.md`.
 - **`strcpy_`:** closest /3r /s /ox or /os pair loop matches allocation but
   changes CMP CL,0 to TEST CL,CL. **`strcat_`:** scalar C loses ES preservation,
   REPNE SCASB and pair copy. Preserve widths and string-operation ABI.

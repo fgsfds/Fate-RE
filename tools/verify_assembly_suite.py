@@ -6930,6 +6930,16 @@ if DATA_POINTER_SITES.pop(_original[0], ()):
     raise ValueError('Unexpected fwrite text loop pointers')
 
 
+# Compiler branches consume the accepted C advancement's live zero flag.
+_original = next(row for row in ROUTINES if row[0] == 'fwrite_retained_14a')
+ROUTINES.remove(_original)
+if _original[3:] != (0x60a8e, 18, {}):
+    raise ValueError('Unexpected fwrite dispatch partition')
+GROUP_SLICES.pop(_original[0])
+if DATA_POINTER_SITES.pop(_original[0], ()):
+    raise ValueError('Unexpected fwrite dispatch pointers')
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
