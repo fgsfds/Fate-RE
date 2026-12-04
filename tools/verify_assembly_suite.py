@@ -7084,6 +7084,28 @@ for _a,_b in _taken+[(_size,_size)]:
     _cursor=_b
 
 
+# Input/table initialization: native spans retain the inherited owner frame.
+_original=next(row for row in ROUTINES if row[0]=='prepare_board_retained_279')
+ROUTINES.remove(_original)
+_name,_source,_file,_base,_size,_fields=_original
+_offset,_group=GROUP_SLICES.pop(_name);_data=DATA_POINTER_SITES.pop(_name)
+if (_base,_size)!=(0x27d05,2571):raise ValueError('Unexpected input/table partition')
+from verify_c_leaf import BOARD_INITIAL_PARTS as _initial, BOARD_INITIAL_INDEX_PARTS as _indices
+_taken=sorted((at,at+b-a) for a,b,at in list(_initial.values())+list(_indices.values()))
+_cursor=0
+for _a,_b in _taken+[(_size,_size)]:
+    if _a<_cursor:raise ValueError('Overlapping native initialization spans')
+    if _cursor<_a:
+        _symbol='prepare_board_retained_'+format(0x279+_cursor,'x')
+        if any(site<bound<site+4 for site in _fields for bound in (_cursor,_a)):
+            raise ValueError('Initialization partition splits a pointer')
+        ROUTINES.append((_symbol,_source,_file,_base+_cursor,_a-_cursor,
+                         {site-_cursor:target for site,target in _fields.items() if _cursor<=site<_a}))
+        GROUP_SLICES[_symbol]=(_offset+_cursor,_group)
+        DATA_POINTER_SITES[_symbol]=tuple(site-_cursor for site in _data if _cursor<=site<_a)
+    _cursor=_b
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

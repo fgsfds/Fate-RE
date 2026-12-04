@@ -462,3 +462,4 @@ check_board_postload_extra {exe} {build}/bdpost.obj {build}/bdsetup.obj {build}/
 check_board_maps {exe} {build}/bdpost.obj {build}/bdsetup.obj {build}/bdmode.obj {build}/bdamap.obj {build}/bdsmap.obj | bdpost bdsetup bdmode bdamap bdsmap
 check_board_players {exe} {build}/bdplay.obj | bdplay
 check_board_player_words {exe} {build}/bdwords.obj {build}/bdplay.obj | bdwords bdplay
+check_board_initial_state {exe} {build}/bdinit.obj {build}/bdindex.obj | bdinit bdindex

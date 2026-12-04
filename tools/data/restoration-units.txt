@@ -988,3 +988,5 @@ fate/prepare_loaded_board_postload bdamap /4r /s /or /bt=dos /dBOARD_ACTOR_MAP_C
 fate/prepare_loaded_board_postload bdsmap /4r /s /or /bt=dos /dSPRITE_MAP
 fate/prepare_loaded_board_postload bdplay /4r /s /or /bt=dos /dBOARD_PLAYER_CONTEXT
 fate/prepare_loaded_board_player_words bdwords /4r /s /or /bt=dos
+fate/prepare_loaded_board_initial_state bdinit /4r /s /or /bt=dos
+fate/prepare_loaded_board_initial_state bdindex /4r /s /or /bt=dos /dBOARD_INDEX_CONTEXT

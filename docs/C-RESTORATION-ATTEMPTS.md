@@ -42,6 +42,12 @@ before repeating a matrix.
   return-value lifetimes together; do not use unsupported EBP formals.
   `work/board-player-final-next/code.txt`.
 
+- **Input/table reset allocation:** the explicit byte-offset variant recovers
+  index arithmetic and both tests, but its zero union stays in BL/BX rather
+  than DL/DX; the table body uses INC ESI rather than LEA EBP. Next separate
+  real zero projections from index lifetimes without spilling the owner frame.
+  `work/board-initial-state-next/bdinit3/bound.txt`.
+
 ## Runtime, DOS and audio
 
 - **Heap marker range (`expand_separate_heap`):** diagnostic markers overflow
