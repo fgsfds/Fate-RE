@@ -3968,6 +3968,49 @@ FUNCTION_ADDRESSES['fwrite_advance_context_'] = 0x60944
 LEAF_CONTEXT_RECORDS['fwrite_advance_context_'] = {'fixups': [[1, 22, 4, 9, True, [5, None], [2, 1], 0, 'set_errno_'], [1, 62, 4, 9, True, [5, None], [2, 2], 0, 'allocate_stream_buffer_'], [1, 159, 4, 9, True, [5, None], [2, 3], 0, 'write_'], [1, 193, 4, 9, True, [5, None], [2, 1], 0, 'set_errno_'], [1, 309, 4, 9, True, [5, None], [2, 4], 0, 'flush_stream_'], [1, 409, 4, 9, True, [5, None], [2, 5], 0, 'fputc_'], [1, 446, 4, 9, True, [5, None], [2, 4], 0, 'flush_stream_']], 'flat_groups': []}
 
 
+FWRITE_BUFFER_PARTS = {
+    'fwrite_buffer_limit_': (205, 221, 196),
+    'fwrite_buffer_source_': (225, 229, 212),
+    'fwrite_buffer_count_': (221, 225, 216),
+    'fwrite_buffer_target_': (229, 232, 220),
+}
+for _symbol, (_a, _b, _at) in FWRITE_BUFFER_PARTS.items():
+    LEAVES[_symbol] = (0x85f44 + _at, _b - _a)
+    LEAF_CODE_SLICES[_symbol] = ('fwrite_buffer_context_', _a, _b, 476)
+LEAF_CONTEXT_SHA256['fwrite_buffer_context_'] = '914ca2e92f2714860afa6862638fe283040cabb8cec57f74c5ff3f5a27819584'
+FUNCTION_ADDRESSES['fwrite_buffer_context_'] = 0x60944
+LEAF_CONTEXT_RECORDS['fwrite_buffer_context_'] = {'fixups': [[1, 22, 4, 9, True, [5, None], [2, 1], 0, 'set_errno_'], [1, 62, 4, 9, True, [5, None], [2, 2], 0, 'allocate_stream_buffer_'], [1, 159, 4, 9, True, [5, None], [2, 3], 0, 'write_'], [1, 193, 4, 9, True, [5, None], [2, 1], 0, 'set_errno_'], [1, 301, 4, 9, True, [5, None], [2, 4], 0, 'flush_stream_'], [1, 394, 4, 9, True, [5, None], [2, 5], 0, 'fputc_'], [1, 437, 4, 9, True, [5, None], [2, 4], 0, 'flush_stream_']], 'flat_groups': []}
+LEAF_SECTION_BRANCHES['fwrite_buffer_context_'] = (476, 487, {0xd7: (b'\x76', 0xdd, 0xd4)})
+
+
+FWRITE_TEXT_PARTS = {
+    'fwrite_text_mode_': (361, 391, 348),
+}
+for _symbol, (_a, _b, _at) in FWRITE_TEXT_PARTS.items():
+    LEAVES[_symbol] = (0x85f44 + _at, _b - _a)
+    LEAF_CODE_SLICES[_symbol] = ('fwrite_text_context_', _a, _b, 488)
+LEAF_CONTEXT_SHA256['fwrite_text_context_'] = 'c8b526d31e1c4a4cc2df19472a2fe4bb6bf8c56779f9ffce13cf36b7cb4cd021'
+FUNCTION_ADDRESSES['fwrite_text_context_'] = 0x60944
+LEAF_CONTEXT_RECORDS['fwrite_text_context_'] = {'fixups': [[1, 22, 4, 9, True, [5, None], [2, 1], 0, 'set_errno_'], [1, 60, 4, 9, True, [5, None], [2, 2], 0, 'allocate_stream_buffer_'], [1, 157, 4, 9, True, [5, None], [2, 3], 0, 'write_'], [1, 191, 4, 9, True, [5, None], [2, 1], 0, 'set_errno_'], [1, 307, 4, 9, True, [5, None], [2, 4], 0, 'flush_stream_'], [1, 409, 4, 9, True, [5, None], [2, 5], 0, 'fputc_'], [1, 449, 4, 9, True, [5, None], [2, 4], 0, 'flush_stream_']], 'flat_groups': []}
+
+
+FWRITE_RETURN_PARTS = {
+    'fwrite_result_status_': (449, 471, 445),
+    'fwrite_result_high_': (473, 475, 467),
+    'fwrite_result_merge_': (471, 473, 469),
+    'fwrite_result_count_': (478, 482, 471),
+    'fwrite_result_store_': (475, 478, 475),
+    'fwrite_result_return_': (482, 491, 478),
+}
+for _symbol, (_a, _b, _at) in FWRITE_RETURN_PARTS.items():
+    LEAVES[_symbol] = (0x85f44 + _at, _b - _a)
+    LEAF_CODE_SLICES[_symbol] = ('fwrite_return_context_', _a, _b, 491)
+LEAF_CONTEXT_SHA256['fwrite_return_context_'] = '1deb6d27f6da48f3790837268c74a10d92433c9079a8a190113c2477caa6524a'
+FUNCTION_ADDRESSES['fwrite_return_context_'] = 0x60944
+LEAF_CONTEXT_RECORDS['fwrite_return_context_'] = {'fixups': [[1, 22, 4, 9, True, [5, None], [2, 1], 0, 'set_errno_'], [1, 62, 4, 9, True, [5, None], [2, 2], 0, 'allocate_stream_buffer_'], [1, 159, 4, 9, True, [5, None], [2, 3], 0, 'write_'], [1, 193, 4, 9, True, [5, None], [2, 1], 0, 'set_errno_'], [1, 309, 4, 9, True, [5, None], [2, 4], 0, 'flush_stream_'], [1, 402, 4, 9, True, [5, None], [2, 5], 0, 'fputc_'], [1, 445, 4, 9, True, [5, None], [2, 4], 0, 'flush_stream_']], 'flat_groups': []}
+
+
+
 def leaf_public_name(symbol):
     return LEAF_CODE_SLICES.get(symbol, (symbol,))[0]
 

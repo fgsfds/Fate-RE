@@ -6898,6 +6898,28 @@ for _old, _new, _expected_base, _consumed in (
     DATA_POINTER_SITES[_new] = ()
 
 
+# Buffered setup is entirely C; retain only loop dispatch and the text loop/restore.
+_original = next(row for row in ROUTINES if row[0] == 'fwrite_retained_c4')
+ROUTINES.remove(_original)
+if _original[3:] != (0x60a08, 27, {}):
+    raise ValueError('Unexpected fwrite buffer partition')
+GROUP_SLICES.pop(_original[0])
+if DATA_POINTER_SITES.pop(_original[0], ()):
+    raise ValueError('Unexpected fwrite buffer pointers')
+_original = next(row for row in ROUTINES if row[0] == 'fwrite_retained_14a')
+ROUTINES.remove(_original)
+_name, _source, _file, _base, _size, _fields = _original
+_offset, _group = GROUP_SLICES.pop(_name)
+_data = DATA_POINTER_SITES.pop(_name, ())
+if _base != 0x60a8e or _size != 157 or _fields or _data:
+    raise ValueError('Unexpected fwrite text partition')
+for _a, _b in ((0, 18), (48, 115)):
+    _name = 'fwrite_retained_' + format(0x14a + _a, 'x')
+    ROUTINES.append((_name, _source, _file, _base + _a, _b - _a, {}))
+    GROUP_SLICES[_name] = (_offset + _a, _group)
+    DATA_POINTER_SITES[_name] = ()
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

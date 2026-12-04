@@ -450,3 +450,6 @@ check_fwrite_header {exe} {build}/rtfwrite.obj | rtfwrite
 check_fwrite_postcopy {exe} {build}/rtfpost.obj | rtfpost
 check_fwrite_binary {exe} {build}/rtfwrite.obj | rtfwrite
 check_fwrite_advance {exe} {build}/rtfwadv.obj | rtfwadv
+check_fwrite_buffer {exe} {build}/rtfwbuf.obj | rtfwbuf
+check_fwrite_text {exe} {build}/rtfwtxt.obj | rtfwtxt
+check_fwrite_return {exe} {build}/rtfwret.obj | rtfwret

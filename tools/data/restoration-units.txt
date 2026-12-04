@@ -972,3 +972,6 @@ runtime/stdio_write_items rtfwrite /4r /s /or /ms /r /bt=dos
 runtime/stdio_write_items rtfpost /4r /s /or /ms /r /bt=dos /dFWRITE_POST_CONTEXT
 
 runtime/stdio_write_items rtfwadv /4r /s /or /ms /r /bt=dos /dFWRITE_ADVANCE_CONTEXT
+runtime/stdio_write_items rtfwbuf /4r /s /or /ms /r /bt=dos /dFWRITE_BUFFER_CONTEXT
+runtime/stdio_write_items rtfwtxt /4r /s /or /ms /r /bt=dos /dFWRITE_TEXT_CONTEXT
+runtime/stdio_write_items rtfwret /4r /s /or /ms /r /bt=dos /dFWRITE_RETURN_CONTEXT
