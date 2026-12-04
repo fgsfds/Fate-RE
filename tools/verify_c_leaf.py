@@ -32217,6 +32217,35 @@ LEAF_CONTEXT_SHA256['fread_eof_context_'] = 'c4f1773396ef940ac29539552fee8980a01
 LEAF_CONTEXT_RECORDS['fread_eof_context_'] = {'fixups': [], 'flat_groups': []}
 
 
+# Short-field views preserve the 44-byte sprite stride. Only the reset/load
+# body borrows the original owner frame's index at SP+4. Register-only moves
+# preserve volatile access order; loop CMP defines the branch's live flags.
+DATA_OFFSETS.update({'_board_state_3d02':0x3d02, '_second_player_selection':0x770c0,
+                     '_board_hitag_field':0x2040c8, '_board_lotag_field':0x2040c6,
+                     '_board_extra_field':0x2040ca})
+BOARD_PREFIX_PARTS = {
+    'board_prefix_filename_': (0x7, 0x9, 0x9),
+    'board_prefix_globals_': (0xb, 0x38, 0xb),
+    'board_prefix_clear_dh_': (0x3c, 0x3e, 0x38),
+    'board_prefix_reset_index_': (0x38, 0x3c, 0x3a),
+    'board_prefix_loop_entry_': (0x44, 0x46, 0x44),
+    'board_prefix_tag_stride_': (0x4c, 0x4f, 0x46),
+    'board_prefix_tag_zero_': (0x46, 0x48, 0x49),
+    'board_prefix_tag_index_': (0x48, 0x4c, 0x4b),
+    'board_prefix_tags_and_load_': (0x4f, 0x94, 0x4f),
+}
+for _symbol, (_a, _b, _at) in BOARD_PREFIX_PARTS.items():
+    LEAVES[_symbol] = (0x4d08c + _at, _b - _a)
+    LEAF_CODE_SLICES[_symbol] = ('prepare_loaded_board_prefix_', _a, _b, 156)
+FUNCTION_ADDRESSES['prepare_loaded_board_prefix_'] = 0x27a8c
+LEAF_CONTEXT_SHA256['prepare_loaded_board_prefix_'] = '75305d3a73522740b604880a36ee37fafefb03019547581e767cf0c6651789dd'
+LEAF_CONTEXT_RECORDS['prepare_loaded_board_prefix_'] = {'fixups': [[1, 22, 4, 9, False, [1, 2], [2, 1], 0, '_message_length'], [1, 28, 4, 9, False, [1, 2], [2, 2], 0, '_board_state_3d02'], [1, 34, 4, 9, False, [1, 2], [2, 3], 0, '_randomseed'], [1, 40, 4, 9, False, [1, 2], [2, 4], 0, '_restore_count'], [1, 46, 4, 9, False, [1, 2], [2, 5], 0, '_selection'], [1, 52, 4, 9, False, [1, 2], [2, 6], 0, '_second_player_selection'], [1, 64, 4, 9, False, [1, 2], [2, 7], 0, '_input_mode'], [1, 82, 4, 9, False, [1, 2], [2, 8], 0, '_board_hitag_field'], [1, 90, 4, 9, False, [1, 2], [2, 9], 0, '_board_lotag_field'], [1, 101, 4, 9, False, [1, 2], [2, 10], 0, '_board_extra_field'], [1, 117, 4, 9, False, [1, 2], [2, 11], 0, '_player_sector'], [1, 122, 4, 9, False, [1, 2], [2, 12], 0, '_player_z'], [1, 127, 4, 9, False, [1, 2], [2, 13], 0, '_player_y'], [1, 132, 4, 9, False, [1, 2], [2, 14], 0, '_player_angle'], [1, 137, 4, 9, False, [1, 2], [2, 15], 0, '_player_x'], [1, 144, 4, 9, True, [1, 2], [2, 16], 0, 'load_map_']], 'flat_groups': [2]}
+LEAF_SECTION_BRANCHES['prepare_loaded_board_prefix_'] = (156, 148, {
+    0x44: (b'\xeb', 0x69, 0x69),
+    0x72: (b'|', 0x46, 0x46),
+})
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

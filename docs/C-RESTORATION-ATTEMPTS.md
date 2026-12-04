@@ -36,6 +36,12 @@ before repeating a matrix.
   fail E1122, and condition plus JMP expands the six-byte JE. Resolve the
   type-compatible frame interface first.
 
+- **Map setup mode byte:** the reset context reuses AH's zero instead of the
+  original DH store. A `[dh]` byte formal becomes a stack argument/RET4;
+  `(mode >> 8)` with a DWORD EDX formal emits SHR and stores DL under `/4r /s /or`.
+  Next test byte-member access through a full-word union parameter.
+  `work/board-setup-next/bdmode2/bound.txt`.
+
 ## Runtime, DOS and audio
 
 - **Heap marker range (`expand_separate_heap`):** diagnostic markers overflow

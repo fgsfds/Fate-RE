@@ -981,3 +981,4 @@ fate/edit_save_slot_name svrfrsh /4r /s /or /bt=dos /dSAVE_NAME_REFRESH_CONTEXT
 runtime/stdio_read_items rdfbuf /4r /s /or /ms /r /bt=dos /dFREAD_BUFFER_CONTEXT
 runtime/stdio_read_items rdftxt /4r /s /or /ms /r /bt=dos /dFREAD_TEXT_CONTEXT
 runtime/stdio_read_items rdfeof /4r /s /or /ms /r /bt=dos /dFREAD_EOF_CONTEXT
+fate/prepare_loaded_board_prefix bdsetup /4r /s /or /bt=dos
