@@ -7067,8 +7067,9 @@ ROUTINES.remove(_original)
 _name,_source,_file,_base,_size,_fields=_original
 _offset,_group=GROUP_SLICES.pop(_name);_data=DATA_POINTER_SITES.pop(_name)
 if (_base,_size)!=(0x27bdc,2868):raise ValueError('Unexpected player-loop partition')
-from verify_c_leaf import BOARD_PLAYER_PARTS as _player_parts
-_taken=sorted((at-0x7e,at-0x7e+b-a) for a,b,at in _player_parts.values())
+from verify_c_leaf import BOARD_PLAYER_PARTS as _player_parts, BOARD_PLAYER_WORD_PARTS as _player_words
+_taken=sorted([(at-0x7e,at-0x7e+b-a) for a,b,at in _player_parts.values()]+
+              [(at-_base,at-_base+b-a) for _context,a,b,_size,at in _player_words.values()])
 _cursor=0
 for _a,_b in _taken+[(_size,_size)]:
     if _a<_cursor:raise ValueError('Overlapping native player spans')

@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 9842,
-  "unique_code_bytes": 291021,
-  "le_pointers": 16211,
+  "routines": 9850,
+  "unique_code_bytes": 291061,
+  "le_pointers": 16216,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -21130,6 +21130,16 @@
       "le_pointers": 5
     },
     {
+      "symbol": "board_player_word_scalar_mode_high_",
+      "object": "bdwords.obj",
+      "object_sha256": "fbe4ceb0ead2f23903ebe81129811c68848c2b0c665eb749e14bdf0f944e1142",
+      "sha256": "94b955bb472e553ddfc39f05108536a8cb76c11cf2f96902a955170080d003de",
+      "raw_offset": "0x4d22d",
+      "loaded_address": "0x27c2d",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
       "symbol": "board_player_unassigned_",
       "object": "bdplay.obj",
       "object_sha256": "49dae56aa90994e1bc67fc4c0aa6b663f2966a6a73777f594ac4d70062053e87",
@@ -21150,6 +21160,16 @@
       "le_pointers": 5
     },
     {
+      "symbol": "board_player_word_scalar_mode_",
+      "object": "bdwords.obj",
+      "object_sha256": "1ec3c3b4cedd3c5ed8264a1797abc40ee209cd1b0cb43488825e697e36764ab6",
+      "sha256": "8638468c16cb96143ca77471c38dd1aab21d54034744a65bcf885e96c75c77ae",
+      "raw_offset": "0x4d25d",
+      "loaded_address": "0x27c5d",
+      "bytes": 6,
+      "le_pointers": 1
+    },
+    {
       "symbol": "board_player_horizon_",
       "object": "bdplay.obj",
       "object_sha256": "49dae56aa90994e1bc67fc4c0aa6b663f2966a6a73777f594ac4d70062053e87",
@@ -21160,6 +21180,36 @@
       "le_pointers": 1
     },
     {
+      "symbol": "board_player_word_scalar_width_",
+      "object": "bdwords.obj",
+      "object_sha256": "1ec3c3b4cedd3c5ed8264a1797abc40ee209cd1b0cb43488825e697e36764ab6",
+      "sha256": "653832f48d9f06f603dc7c6da8b277aa1b61c0b0fbabfcd20b4df6db781094ea",
+      "raw_offset": "0x4d26a",
+      "loaded_address": "0x27c6a",
+      "bytes": 7,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "board_player_word_scalar_sprite_",
+      "object": "bdwords.obj",
+      "object_sha256": "1ec3c3b4cedd3c5ed8264a1797abc40ee209cd1b0cb43488825e697e36764ab6",
+      "sha256": "94f2f03f54f90170edd26e0577e081d7dbc8d417bc007c0e7b5228089cb77ab5",
+      "raw_offset": "0x4d271",
+      "loaded_address": "0x27c71",
+      "bytes": 8,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "board_player_word_scalar_next_width_",
+      "object": "bdwords.obj",
+      "object_sha256": "1ec3c3b4cedd3c5ed8264a1797abc40ee209cd1b0cb43488825e697e36764ab6",
+      "sha256": "6b23c0d5f35d1b11f9b683f0b0a617355deb11277d91ae091d399c655b87940d",
+      "raw_offset": "0x4d279",
+      "loaded_address": "0x27c79",
+      "bytes": 1,
+      "le_pointers": 0
+    },
+    {
       "symbol": "board_player_previous_fields_",
       "object": "bdplay.obj",
       "object_sha256": "49dae56aa90994e1bc67fc4c0aa6b663f2966a6a73777f594ac4d70062053e87",
@@ -21168,6 +21218,36 @@
       "loaded_address": "0x27c7a",
       "bytes": 105,
       "le_pointers": 15
+    },
+    {
+      "symbol": "board_player_word_scalar_angle_",
+      "object": "bdwords.obj",
+      "object_sha256": "1ec3c3b4cedd3c5ed8264a1797abc40ee209cd1b0cb43488825e697e36764ab6",
+      "sha256": "a34901e26ee19856195d3491ffe2afc7e71cc613aa8562925354a0b976c99e54",
+      "raw_offset": "0x4d2e3",
+      "loaded_address": "0x27ce3",
+      "bytes": 6,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "board_player_word_scalar_old_angle_",
+      "object": "bdwords.obj",
+      "object_sha256": "1ec3c3b4cedd3c5ed8264a1797abc40ee209cd1b0cb43488825e697e36764ab6",
+      "sha256": "0a35b3afde86922cdfd3ec93249415e3f94749a664eb2c1da0373027aecba88a",
+      "raw_offset": "0x4d2e9",
+      "loaded_address": "0x27ce9",
+      "bytes": 8,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "board_player_word_scalar_index_",
+      "object": "bdwords.obj",
+      "object_sha256": "1ec3c3b4cedd3c5ed8264a1797abc40ee209cd1b0cb43488825e697e36764ab6",
+      "sha256": "bc17fd87d3936cb153f4f11e990e5a72088b725381e89cd341bb8cca51d54a1e",
+      "raw_offset": "0x4d2f1",
+      "loaded_address": "0x27cf1",
+      "bytes": 2,
+      "le_pointers": 0
     },
     {
       "symbol": "board_player_increment_",

@@ -36,12 +36,11 @@ before repeating a matrix.
   fail E1122, and condition plus JMP expands the six-byte JE. Resolve the
   type-compatible frame interface first.
 
-- **Player initialization partial registers:** the `/4r /s /or` constrained-value
-  context restores indexed copies but still spills the mode union and uses
-  ECX/EDX in place of the original CH/BX/DI operations; 49 bytes remain ASM.
-  Probe real full-word scalar contracts for the remaining byte/word accesses,
-  preserving upper-register state and the original SP+4 index.
-  `work/board-postload-next/research2/bdpost9/bound.txt`.
+- **Player initialization EBP zero:** a six-live-value initializer preserves
+  the real inputs but caches the index in EBP, then emits XOR EDX and a DX
+  field store instead of EBP. Nine bytes remain ASM. Next recover index and
+  return-value lifetimes together; do not use unsupported EBP formals.
+  `work/board-player-final-next/code.txt`.
 
 ## Runtime, DOS and audio
 

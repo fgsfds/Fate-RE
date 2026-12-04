@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3657,
-  "unique_code_bytes": 123618,
-  "le_pointers": 6338,
+  "routines": 3654,
+  "unique_code_bytes": 123578,
+  "le_pointers": 6333,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -45613,49 +45613,13 @@
       "symbol": "prepare_board_retained_19a",
       "source": "src/fate/board_setup.asm",
       "binary": "board_setup.bin",
-      "sha256": "58e15285d7ef8034577edb7732334acca87118dcb614e2967beb628158453b19",
-      "bytes": 9,
+      "sha256": "f22fa0fe4de70209b47ccc00cf72c8729d76d53cb794f26b0cce6732279d79df",
+      "bytes": 7,
       "raw_offset": "0x4d226",
       "loaded_address": "0x27c26",
       "public_entry": "0x27c26",
       "binary_offset": 410,
       "le_pointers": 1
-    },
-    {
-      "symbol": "prepare_board_retained_1d1",
-      "source": "src/fate/board_setup.asm",
-      "binary": "board_setup.bin",
-      "sha256": "8638468c16cb96143ca77471c38dd1aab21d54034744a65bcf885e96c75c77ae",
-      "bytes": 6,
-      "raw_offset": "0x4d25d",
-      "loaded_address": "0x27c5d",
-      "public_entry": "0x27c5d",
-      "binary_offset": 465,
-      "le_pointers": 1
-    },
-    {
-      "symbol": "prepare_board_retained_1de",
-      "source": "src/fate/board_setup.asm",
-      "binary": "board_setup.bin",
-      "sha256": "e88eecbdb53a0c11451a74fb3b1aea6da4247b1ab20c18f86bd394c76cc47da9",
-      "bytes": 16,
-      "raw_offset": "0x4d26a",
-      "loaded_address": "0x27c6a",
-      "public_entry": "0x27c6a",
-      "binary_offset": 478,
-      "le_pointers": 2
-    },
-    {
-      "symbol": "prepare_board_retained_257",
-      "source": "src/fate/board_setup.asm",
-      "binary": "board_setup.bin",
-      "sha256": "9ed3067e709173b39b1ee532304acda5022e65fae77cc438be89822aabfcce46",
-      "bytes": 16,
-      "raw_offset": "0x4d2e3",
-      "loaded_address": "0x27ce3",
-      "public_entry": "0x27ce3",
-      "binary_offset": 599,
-      "le_pointers": 2
     },
     {
       "symbol": "prepare_board_retained_279",
