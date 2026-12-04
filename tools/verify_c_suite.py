@@ -6930,7 +6930,7 @@ GROUPS = {
 }
 
 
-from verify_c_leaf import FREAD_ENTRY_PARTS, FREAD_BUFFER_PARTS, FREAD_TEXT_PARTS, FREAD_EOF_PARTS, BOARD_PREFIX_PARTS, BOARD_MODE_PARTS, BOARD_EXTRA_PARTS, BOARD_ACTOR_CONTROL_PARTS, BOARD_SPRITE_CONTROL_PARTS, BOARD_ACTOR_STORE_PARTS, BOARD_SPRITE_STORE_PARTS, SAVE_EDITOR_DEFAULT_PARTS, SAVE_EDITOR_REFRESH_PARTS
+from verify_c_leaf import FREAD_ENTRY_PARTS, FREAD_BUFFER_PARTS, FREAD_TEXT_PARTS, FREAD_EOF_PARTS, BOARD_PREFIX_PARTS, BOARD_MODE_PARTS, BOARD_EXTRA_PARTS, BOARD_ACTOR_CONTROL_PARTS, BOARD_SPRITE_CONTROL_PARTS, BOARD_PLAYER_PARTS, BOARD_ACTOR_STORE_PARTS, BOARD_SPRITE_STORE_PARTS, SAVE_EDITOR_DEFAULT_PARTS, SAVE_EDITOR_REFRESH_PARTS
 OBJECT_NAMES.update(dict.fromkeys(FREAD_ENTRY_PARTS, 'rtfread'))
 OBJECT_NAMES.update(dict.fromkeys(FREAD_BUFFER_PARTS, 'rdfbuf'))
 OBJECT_NAMES.update(dict.fromkeys(FREAD_TEXT_PARTS, 'rdftxt'))
@@ -6940,6 +6940,7 @@ OBJECT_NAMES.update(dict.fromkeys(BOARD_MODE_PARTS, 'bdmode'))
 OBJECT_NAMES.update(dict.fromkeys(BOARD_EXTRA_PARTS, 'bdpost'))
 OBJECT_NAMES.update(dict.fromkeys(BOARD_ACTOR_CONTROL_PARTS, 'bdpost'))
 OBJECT_NAMES.update(dict.fromkeys(BOARD_SPRITE_CONTROL_PARTS, 'bdpost'))
+OBJECT_NAMES.update(dict.fromkeys(BOARD_PLAYER_PARTS, 'bdplay'))
 OBJECT_NAMES.update(dict.fromkeys(BOARD_ACTOR_STORE_PARTS, 'bdamap'))
 OBJECT_NAMES.update(dict.fromkeys(BOARD_SPRITE_STORE_PARTS, 'bdsmap'))
 OBJECT_NAMES.update(dict.fromkeys(SAVE_EDITOR_DEFAULT_PARTS, 'savename'))
@@ -6977,7 +6978,7 @@ def verify_compiler_groups(exe, directory, names=None):
         if offset != size:
             raise ValueError(f'Unexpected span sizes for {name}')
         verify_group_layout((directory/(name+'.obj')).read_bytes(), size, layout)
-    for name,size,public in (('viewtile',335,'setviewtotile_'),('tvmodes',43,'tile_modes_context_'),('rtfwrite',484,'fwrite_'),('rtfpost',484,'fwrite_post_context_'),('rtfwadv',490,'fwrite_advance_context_'),('rtfwbuf',476,'fwrite_buffer_context_'),('rtfwtxt',488,'fwrite_text_context_'),('rtfwret',491,'fwrite_return_context_'),('rtfwtlp',497,'fwrite_text_loop_context_'),('adjpstat',308,'adjust_player_status_'),('rtfread',463,'fread_context_'),('rdfbuf',471,'fread_buffer_context_'),('rdftxt',476,'fread_text_context_'),('rdfeof',12,'fread_eof_context_'),('bdsetup',156,'prepare_loaded_board_prefix_'),('bdmode',7,'board_input_mode_context_'),('bdpost',453,'prepare_loaded_board_postload_'),('bdamap',9,'board_actor_map_context_'),('bdsmap',9,'board_sprite_map_context_'),('savename',370,'edit_save_slot_name_'),('svrfrsh',370,'save_name_refresh_context_')):
+    for name,size,public in (('viewtile',335,'setviewtotile_'),('tvmodes',43,'tile_modes_context_'),('rtfwrite',484,'fwrite_'),('rtfpost',484,'fwrite_post_context_'),('rtfwadv',490,'fwrite_advance_context_'),('rtfwbuf',476,'fwrite_buffer_context_'),('rtfwtxt',488,'fwrite_text_context_'),('rtfwret',491,'fwrite_return_context_'),('rtfwtlp',497,'fwrite_text_loop_context_'),('adjpstat',308,'adjust_player_status_'),('rtfread',463,'fread_context_'),('rdfbuf',471,'fread_buffer_context_'),('rdftxt',476,'fread_text_context_'),('rdfeof',12,'fread_eof_context_'),('bdsetup',156,'prepare_loaded_board_prefix_'),('bdmode',7,'board_input_mode_context_'),('bdplay',475,'board_player_context_'),('bdpost',453,'prepare_loaded_board_postload_'),('bdamap',9,'board_actor_map_context_'),('bdsmap',9,'board_sprite_map_context_'),('savename',370,'edit_save_slot_name_'),('svrfrsh',370,'save_name_refresh_context_')):
         if selected(name):
             verify_group_layout((directory/(name+'.obj')).read_bytes(),size,[(public,0)])
     # The local insertion candidates are only present to preserve Watcom's shared tail.

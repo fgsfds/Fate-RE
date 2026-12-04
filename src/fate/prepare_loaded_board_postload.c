@@ -68,6 +68,10 @@ extern void release_loop_scratch(void);
 extern void release_after_map_store(void);
 #pragma aux release_after_map_store = "" modify exact [eax ebx ecx esi edi];
 
+#ifdef BOARD_PLAYER_CONTEXT
+extern short in_bx(short);
+#pragma aux in_bx = "" parm [bx] value [bx] modify exact [];
+#endif
 extern void frame_address(void *);
 #pragma aux frame_address = "" parm [eax] modify exact [eax];
 
@@ -75,7 +79,11 @@ extern void frame_address(void *);
  * only the shared index at SP+4. The compiler hoists the old-index copy; its
  * placed body edge preserves the original final EBP=4095. */
 int prepare_loaded_board_postload(void);
+#ifdef BOARD_PLAYER_CONTEXT
+#pragma aux prepare_loaded_board_postload "board_player_context_" value [eax] modify exact [eax];
+#else
 #pragma aux prepare_loaded_board_postload value [eax] modify exact [eax];
+#endif
 
 int prepare_loaded_board_postload(void)
 {
@@ -141,6 +149,63 @@ check_sprite_actor_index:
     frame.index = in_edi(0);
     goto check_sprite_scan_index;
 
+#ifdef BOARD_PLAYER_CONTEXT
+scan_sprite:
+    {
+        long x,y,z,horizon,height,zero,other_zero;
+        short angle,sector;
+        union { unsigned long word; unsigned char byte[4]; } mode;
+        union { unsigned long word; unsigned short low; } width;
+        height=in_edi(768);
+        x=in_edx(player_x[0]);
+        angle=in_bx(player_angle[0]);
+        zero=in_ecx(0);
+        other_zero=0;
+        status_right_tenths[in_eax(slot)]=in_esi(status);
+        player_x[in_eax(slot)]=x;
+        player_angle[in_eax(slot)]=angle;
+        board_state_630bc[in_eax(slot)]=zero;
+        frame_player_height[in_eax(slot)]=height;
+        board_state_62edc[in_eax(slot)]=other_zero;
+        mode.word=(unsigned long)zero;
+        mode.byte[1]=3;
+        height=in_edi(-1);
+        y=in_edx(player_y[0]);
+        sector=in_bx(player_sector[0]);
+        player_y[in_eax(slot)]=y;
+        player_sector[in_eax(slot)]=sector;
+        frame_previous_sector[in_eax(slot)]=sector;
+        horizon=in_ebx(100);
+        player_mode[in_eax(slot)]=mode.byte[1];
+        player_horizon[in_eax(slot)]=horizon;
+        width.word=(unsigned long)horizon;
+        width.low=presentation_width.low;
+        player_sprite[in_eax(slot)]=(short)height;
+        width.word=(unsigned long)in_ebx((int)width.word+1);
+        z=in_edx(player_z[0]);
+        *(volatile unsigned short *)&status_minimum_width=width.low;
+        x=in_ebx(player_x[0]);
+        zero=in_ecx(0);
+        frame_old_x[in_eax(slot)]=x;
+        y=in_ebx(player_y[0]);
+        player_z[in_eax(slot)]=z;
+        frame_old_y[in_eax(slot)]=y;
+        z=in_ebx(player_z[0]);
+        board_state_6304c[in_eax(slot)]=(short)zero;
+        frame_old_z[in_eax(slot)]=z;
+        horizon=in_ebx(player_horizon[0]);
+        board_state_6317c[in_eax(slot)]=(short)zero;
+        frame_old_horizon[in_eax(slot)]=horizon;
+        height=in_ebx(frame_player_height[0]);
+        {
+            int angle_slot=in_edx(slot);
+            frame_old_height[in_eax(slot)]=height;
+            frame_old_angle[angle_slot]=player_angle[0];
+            frame.index=in_eax(angle_slot+1);
+        }
+    }
+
+#else
 scan_sprite:
     {
         long x, y, z, horizon;
@@ -188,6 +253,8 @@ scan_sprite:
             frame.index = in_eax(angle_slot + 1);
         }
     }
+
+#endif
 
 check_sprite_scan_index:
     slot = in_eax(frame.index);

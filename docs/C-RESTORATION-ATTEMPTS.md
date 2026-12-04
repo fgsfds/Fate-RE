@@ -36,6 +36,13 @@ before repeating a matrix.
   fail E1122, and condition plus JMP expands the six-byte JE. Resolve the
   type-compatible frame interface first.
 
+- **Player initialization partial registers:** the `/4r /s /or` constrained-value
+  context restores indexed copies but still spills the mode union and uses
+  ECX/EDX in place of the original CH/BX/DI operations; 49 bytes remain ASM.
+  Probe real full-word scalar contracts for the remaining byte/word accesses,
+  preserving upper-register state and the original SP+4 index.
+  `work/board-postload-next/research2/bdpost9/bound.txt`.
+
 ## Runtime, DOS and audio
 
 - **Heap marker range (`expand_separate_heap`):** diagnostic markers overflow

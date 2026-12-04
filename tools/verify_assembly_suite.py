@@ -7061,6 +7061,28 @@ for _symbol,_expected,_cut in (('prepare_board_retained_123',(0x27baf,16),16),
         DATA_POINTER_SITES[_new]=tuple(site-_cut for site in _data)
 
 
+# Preserve only the unqualified partial-register operations in the player loop.
+_original=next(row for row in ROUTINES if row[0]=='prepare_board_retained_150')
+ROUTINES.remove(_original)
+_name,_source,_file,_base,_size,_fields=_original
+_offset,_group=GROUP_SLICES.pop(_name);_data=DATA_POINTER_SITES.pop(_name)
+if (_base,_size)!=(0x27bdc,2868):raise ValueError('Unexpected player-loop partition')
+from verify_c_leaf import BOARD_PLAYER_PARTS as _player_parts
+_taken=sorted((at-0x7e,at-0x7e+b-a) for a,b,at in _player_parts.values())
+_cursor=0
+for _a,_b in _taken+[(_size,_size)]:
+    if _a<_cursor:raise ValueError('Overlapping native player spans')
+    if _cursor<_a:
+        _symbol='prepare_board_retained_'+format(0x150+_cursor,'x')
+        if any(site<bound<site+4 for site in _fields for bound in (_cursor,_a)):
+            raise ValueError('Player partition splits a pointer')
+        ROUTINES.append((_symbol,_source,_file,_base+_cursor,_a-_cursor,
+                         {site-_cursor:target for site,target in _fields.items() if _cursor<=site<_a}))
+        GROUP_SLICES[_symbol]=(_offset+_cursor,_group)
+        DATA_POINTER_SITES[_symbol]=tuple(site-_cursor for site in _data if _cursor<=site<_a)
+    _cursor=_b
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
