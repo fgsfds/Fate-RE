@@ -3,6 +3,10 @@
  * the size/source homes. Unselected code preserves the compiler context. */
 #include "rtstream.h"
 
+#ifdef FWRITE_TEXT_LOOP_CONTEXT
+#define FWRITE_TEXT_CONTEXT
+#endif
+
 enum {
     STREAM_WRITE = 0x02,
     STREAM_EOF_OR_ERROR = 0x30,
@@ -68,6 +72,18 @@ extern unsigned char text_mode_al(unsigned char);
 #pragma aux text_mode_al = "" parm [al] value [al] modify exact [];
 extern unsigned text_changed_edi(unsigned);
 #pragma aux text_changed_edi = "" parm [edi] value [edi] modify exact [];
+#ifdef FWRITE_TEXT_LOOP_CONTEXT
+extern const unsigned char *text_cursor_edx(const unsigned char *);
+#pragma aux text_cursor_edx = "" parm [edx] value [edx] modify exact [];
+extern unsigned text_written_ecx(unsigned);
+#pragma aux text_written_ecx = "" parm [ecx] value [ecx] modify exact [];
+extern unsigned char text_restore_dh(unsigned char);
+#pragma aux text_restore_dh = "" parm [dh] value [dh] modify exact [];
+extern unsigned char text_restore_bl(unsigned char);
+#pragma aux text_restore_bl = "" parm [bl] value [bl] modify exact [];
+extern RuntimeStream *text_stream_eax(RuntimeStream *);
+#pragma aux text_stream_eax = "" parm [eax] value [eax] modify exact [];
+#endif
 #endif
 #ifdef FWRITE_RETURN_CONTEXT
 extern unsigned return_zero_ecx(unsigned);
@@ -83,6 +99,8 @@ extern unsigned return_status_esi(unsigned);
 unsigned write_items(const unsigned char *, unsigned, unsigned, RuntimeStream *);
 #ifdef FWRITE_BUFFER_CONTEXT
 #pragma aux write_items "fwrite_buffer_context_" modify exact [eax ebx ecx edx];
+#elif defined(FWRITE_TEXT_LOOP_CONTEXT)
+#pragma aux write_items "fwrite_text_loop_context_" modify exact [eax ebx ecx edx];
 #elif defined(FWRITE_TEXT_CONTEXT)
 #pragma aux write_items "fwrite_text_context_" modify exact [eax ebx ecx edx];
 #elif defined(FWRITE_RETURN_CONTEXT)
@@ -210,6 +228,9 @@ unsigned write_items(const unsigned char *next, unsigned size, unsigned count, R
 #ifdef FWRITE_TEXT_CONTEXT
         unsigned char mode, unbuffered;
         unsigned line_buffered;
+#ifdef FWRITE_TEXT_LOOP_CONTEXT
+        unsigned written;
+#endif
 
         mode = text_mode_cl(*(volatile unsigned char *)&stream->flags.bytes[1]);
         line_buffered = text_changed_edi(0);
@@ -222,6 +243,33 @@ unsigned write_items(const unsigned char *next, unsigned size, unsigned count, R
             line_buffered = text_changed_edi(1);
             *(volatile unsigned char *)&stream->flags.bytes[1] = unbuffered;
         }
+#ifdef FWRITE_TEXT_LOOP_CONTEXT
+        do {
+            const unsigned char *source = text_cursor_edx(*(const unsigned char *volatile *)&next);
+            unsigned character = post_chunk_eax((unsigned)*(const volatile unsigned char *)source);
+            source = text_cursor_edx(source + 1);
+            *(const unsigned char *volatile *)&next = source;
+            fputc((int)character, stream);
+            if (*(const volatile unsigned char *)&stream->flags.bytes[0] & STREAM_EOF_OR_ERROR)
+                break;
+            written = text_written_ecx(frame.written);
+            written = text_written_ecx(written + 1);
+            frame.written = written;
+        } while (requested != written);
+        if (line_buffered) {
+            RuntimeStream *flush_target;
+            unsigned char restored;
+
+            mode = text_restore_dh(*(volatile unsigned char *)&stream->flags.bytes[1]);
+            mode = text_restore_dh(mode & (unsigned char)~(BUFFER_LINE | BUFFER_UNBUFFERED));
+            restored = text_restore_bl(mode);
+            *(volatile unsigned char *)&stream->flags.bytes[1] = mode;
+            restored = text_restore_bl(restored | BUFFER_LINE);
+            flush_target = text_stream_eax(stream);
+            *(volatile unsigned char *)&stream->flags.bytes[1] = restored;
+            flush_stream(flush_target);
+        }
+#else
         do {
             unsigned char byte = *next++;
             fputc(byte, stream);
@@ -235,6 +283,7 @@ unsigned write_items(const unsigned char *next, unsigned size, unsigned count, R
             *(volatile unsigned char *)&stream->flags.bytes[1] = mode | BUFFER_LINE;
             flush_stream(stream);
         }
+#endif
 #else
         volatile unsigned char *buffer_mode = &stream->flags.bytes[1];
         unsigned char mode = *buffer_mode;

@@ -4011,6 +4011,17 @@ LEAF_CONTEXT_RECORDS['fwrite_return_context_'] = {'fixups': [[1, 22, 4, 9, True,
 
 
 
+# The whole text loop includes cursor advancement, status/count, backedge and
+# ordered mode restoration. Only the binary loop dispatch remains in assembly.
+FWRITE_TEXT_LOOP_PARTS = {'fwrite_text_loop_': (0x18b, 0x1ce, 0x17a)}
+for _symbol, (_a, _b, _at) in FWRITE_TEXT_LOOP_PARTS.items():
+    LEAVES[_symbol] = (0x85f44 + _at, _b - _a)
+    LEAF_CODE_SLICES[_symbol] = ('fwrite_text_loop_context_', _a, _b, 497)
+LEAF_CONTEXT_SHA256['fwrite_text_loop_context_'] = 'f8809791b173e479d4a98dfd58932f250ba6e468f2cd5c7ef1b6cc4e027f123c'
+FUNCTION_ADDRESSES['fwrite_text_loop_context_'] = 0x60944
+LEAF_CONTEXT_RECORDS['fwrite_text_loop_context_'] = {'fixups': [[1, 22, 4, 9, True, [5, None], [2, 1], 0, 'set_errno_'], [1, 60, 4, 9, True, [5, None], [2, 2], 0, 'allocate_stream_buffer_'], [1, 157, 4, 9, True, [5, None], [2, 3], 0, 'write_'], [1, 191, 4, 9, True, [5, None], [2, 1], 0, 'set_errno_'], [1, 307, 4, 9, True, [5, None], [2, 4], 0, 'flush_stream_'], [1, 411, 4, 9, True, [5, None], [2, 5], 0, 'fputc_'], [1, 458, 4, 9, True, [5, None], [2, 4], 0, 'flush_stream_']], 'flat_groups': []}
+
+
 def leaf_public_name(symbol):
     return LEAF_CODE_SLICES.get(symbol, (symbol,))[0]
 

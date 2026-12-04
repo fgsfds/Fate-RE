@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3654,
-  "unique_code_bytes": 124652,
+  "routines": 3653,
+  "unique_code_bytes": 124585,
   "le_pointers": 6384,
   "non_routine_code_spans": [
     {
@@ -45619,18 +45619,6 @@
       "loaded_address": "0x60a8e",
       "public_entry": "0x60a8e",
       "binary_offset": 330,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "fwrite_retained_17a",
-      "source": "src/runtime/stdio_write.asm",
-      "binary": "stdio_write.bin",
-      "sha256": "9d2ea5fb567514eb41d3790a3dc0017b627b734a0da871d0c94a3aeb534cb2f9",
-      "bytes": 67,
-      "raw_offset": "0x860be",
-      "loaded_address": "0x60abe",
-      "public_entry": "0x60abe",
-      "binary_offset": 378,
       "le_pointers": 0
     }
   ]

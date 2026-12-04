@@ -6920,6 +6920,16 @@ for _a, _b in ((0, 18), (48, 115)):
     DATA_POINTER_SITES[_name] = ()
 
 
+# The complete text loop and mode restoration are now C.
+_original = next(row for row in ROUTINES if row[0] == 'fwrite_retained_17a')
+ROUTINES.remove(_original)
+if _original[3:] != (0x60abe, 67, {}):
+    raise ValueError('Unexpected fwrite text loop partition')
+GROUP_SLICES.pop(_original[0])
+if DATA_POINTER_SITES.pop(_original[0], ()):
+    raise ValueError('Unexpected fwrite text loop pointers')
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

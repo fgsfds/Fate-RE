@@ -453,3 +453,4 @@ check_fwrite_advance {exe} {build}/rtfwadv.obj | rtfwadv
 check_fwrite_buffer {exe} {build}/rtfwbuf.obj | rtfwbuf
 check_fwrite_text {exe} {build}/rtfwtxt.obj | rtfwtxt
 check_fwrite_return {exe} {build}/rtfwret.obj | rtfwret
+check_fwrite_text_loop {exe} {build}/rtfwtlp.obj | rtfwtlp

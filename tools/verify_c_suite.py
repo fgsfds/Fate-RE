@@ -6423,6 +6423,8 @@ from verify_c_leaf import FWRITE_BUFFER_PARTS, FWRITE_TEXT_PARTS, FWRITE_RETURN_
 OBJECT_NAMES.update(dict.fromkeys(FWRITE_BUFFER_PARTS, 'rtfwbuf'))
 OBJECT_NAMES.update(dict.fromkeys(FWRITE_TEXT_PARTS, 'rtfwtxt'))
 OBJECT_NAMES.update(dict.fromkeys(FWRITE_RETURN_PARTS, 'rtfwret'))
+from verify_c_leaf import FWRITE_TEXT_LOOP_PARTS
+OBJECT_NAMES.update(dict.fromkeys(FWRITE_TEXT_LOOP_PARTS, 'rtfwtlp'))
 from verify_c_leaf import FWRITE_POST_PARTS
 OBJECT_NAMES.update(dict.fromkeys(FWRITE_POST_PARTS, 'rtfpost'))
 
@@ -6958,7 +6960,7 @@ def verify_compiler_groups(exe, directory, names=None):
         if offset != size:
             raise ValueError(f'Unexpected span sizes for {name}')
         verify_group_layout((directory/(name+'.obj')).read_bytes(), size, layout)
-    for name,size,public in (('viewtile',335,'setviewtotile_'),('tvmodes',43,'tile_modes_context_'),('rtfwrite',484,'fwrite_'),('rtfpost',484,'fwrite_post_context_'),('rtfwadv',490,'fwrite_advance_context_'),('rtfwbuf',476,'fwrite_buffer_context_'),('rtfwtxt',488,'fwrite_text_context_'),('rtfwret',491,'fwrite_return_context_')):
+    for name,size,public in (('viewtile',335,'setviewtotile_'),('tvmodes',43,'tile_modes_context_'),('rtfwrite',484,'fwrite_'),('rtfpost',484,'fwrite_post_context_'),('rtfwadv',490,'fwrite_advance_context_'),('rtfwbuf',476,'fwrite_buffer_context_'),('rtfwtxt',488,'fwrite_text_context_'),('rtfwret',491,'fwrite_return_context_'),('rtfwtlp',497,'fwrite_text_loop_context_')):
         if selected(name):
             verify_group_layout((directory/(name+'.obj')).read_bytes(),size,[(public,0)])
     # The local insertion candidates are only present to preserve Watcom's shared tail.
