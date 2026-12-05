@@ -16,8 +16,7 @@ extern void mode_in_edx(const char *);
 #pragma aux mode_in_edx = parm [edx] modify exact [];
 extern const unsigned char *mode_pointer(void);
 #pragma aux mode_pointer = value [edx] modify exact [];
-extern unsigned clear_eax(void);
-#pragma aux clear_eax = "xor eax,eax" value [eax] modify exact [eax];
+
 extern void set_first_char(unsigned char);
 #pragma aux set_first_char = parm [al] modify exact [];
 extern unsigned eax_value(void);
@@ -51,7 +50,7 @@ unsigned __open_flags(const char *mode)
     volatile unsigned char first;
 
     mode_in_edx(mode);
-    clear_eax();
+    set_eax(0);
     set_first_char(*mode_pointer());
     set_ebx(0);
     first = lower_mode(eax_value());
