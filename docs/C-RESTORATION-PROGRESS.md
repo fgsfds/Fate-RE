@@ -4,15 +4,20 @@ The 741,347-byte executable matches the pinned image, including relocations.
 
 | Attribution | Bytes | CODE |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 266,983 | 64.389% |
-| Inline assembly in C objects | 22,682 | 5.470% |
+| Compiler-generated instructions | 266,991 | 64.391% |
+| Inline assembly in C objects | 22,674 | 5.468% |
 | Standalone assembly | 122,885 | 29.637% |
 | Unattributed instructions and tables | 2,089 | 0.504% |
 
-Remaining assembly including inline: **145,567 bytes (35.107%)**.
+Remaining assembly including inline: **145,559 bytes (35.105%)**.
 Unknowns comprise 1,688 instruction bytes in 61 spans and 401 table bytes;
 they receive no native-C credit. C-object inventory coverage includes inline
 assembly and is not assembly-free C.
+
+`stricmp_` (57 bytes) and `strnicmp_` (87 bytes) now use C zero values.
+Swapping the EAX/EDX register-binding order preserves Watcom evaluation order; both leaves match exactly with no LE fixups.
+The four XORs moved 8 bytes to native C.
+Full validation passed 437 fixtures; gameplay smoke was skipped.
 
 The `__open_flags_` zeroing operation now uses the C register binding
 `set_eax(0)`; Watcom emits the original `xor eax,eax`. All 180 bytes and both

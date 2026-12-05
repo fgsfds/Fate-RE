@@ -3,17 +3,12 @@ extern void left_in_bl(unsigned char);
 #pragma aux left_in_bl = parm [bl] modify exact [];
 extern void right_in_bh(unsigned char);
 #pragma aux right_in_bh = parm [bh] modify exact [];
-extern unsigned int clear_edx(void);
-#pragma aux clear_edx = "xor edx,edx" value [edx] modify exact [];
-extern unsigned int clear_eax(void);
-#pragma aux clear_eax = "xor eax,eax" value [eax] modify exact [];
-
 extern unsigned char folded_left(void);
 #pragma aux folded_left = value [bl] modify exact [];
 extern unsigned char folded_right(void);
 #pragma aux folded_right = value [bh] modify exact [];
 extern void load_left_after_clear(unsigned, unsigned, unsigned char);
-#pragma aux load_left_after_clear = "mov dl,bl" parm [edx] [eax] [bl] modify exact [edx];
+#pragma aux load_left_after_clear = "mov dl,bl" parm [eax] [edx] [bl] modify exact [edx];
 extern void load_right_after_left(unsigned, unsigned char);
 #pragma aux load_right_after_left = "mov al,bh" parm [eax] [bh] modify exact [eax];
 
@@ -40,9 +35,9 @@ int stricmp(const char *left, const char *right)
         ++left;
         ++right;
     }
-    left_value = clear_edx();
-    right_value = clear_eax();
-    load_left_after_clear(left_value, right_value, folded_left());
+    left_value = 0;
+    right_value = 0;
+    load_left_after_clear(right_value, left_value, folded_left());
     load_right_after_left(right_value, folded_right());
     return difference_in_edx(left_number() - right_number());
 }
@@ -55,7 +50,7 @@ extern unsigned char folded_left_cl(void);
 extern unsigned char right_in_ch(unsigned char);
 #pragma aux right_in_ch = parm [ch] value [ch] modify exact [];
 extern void load_left_cl(unsigned, unsigned, unsigned char);
-#pragma aux load_left_cl = "mov dl,cl" parm [edx] [eax] [cl] modify exact [edx];
+#pragma aux load_left_cl = "mov dl,cl" parm [eax] [edx] [cl] modify exact [edx];
 extern void load_right_ch(unsigned, unsigned char);
 #pragma aux load_right_ch = "mov al,ch" parm [eax] [ch] modify exact [eax];
 
@@ -80,9 +75,9 @@ check_length:
         saved_right = right_in_ch(second + ('a' - 'A'));
     second = right_in_ch(saved_right);
     if (folded_left_cl() != second) {
-        left_value = clear_edx();
-        right_value = clear_eax();
-        load_left_cl(left_value, right_value, folded_left_cl());
+        left_value = 0;
+        right_value = 0;
+        load_left_cl(right_value, left_value, folded_left_cl());
         load_right_ch(right_value, second);
         return difference_in_edx(left_number() - right_number());
     }
