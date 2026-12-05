@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 9902,
-  "unique_code_bytes": 291709,
+  "routines": 9903,
+  "unique_code_bytes": 291718,
   "le_pointers": 16274,
   "non_routine_code_spans": [
     {
@@ -94837,6 +94837,16 @@
       "raw_offset": "0x8d6ce",
       "loaded_address": "0x680ce",
       "bytes": 6,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "extend_single_store_",
+      "object": "expstr.obj",
+      "object_sha256": "4dbbc71b9100ee76ed2e2597927768f755256be195a2218a57443edec76f94ae",
+      "sha256": "85fff93e0ea19294256af4bbb9ddbc327921b67c88ac41531780267248939370",
+      "raw_offset": "0x8f3d7",
+      "loaded_address": "0x69dd7",
+      "bytes": 9,
       "le_pointers": 0
     },
     {

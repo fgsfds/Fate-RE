@@ -55,6 +55,10 @@ before repeating a matrix.
 
 ## Runtime, DOS and audio
 
+- **`partial_remainder` zero predicate:** a standalone C test emitted 27 bytes and
+  branches to a local return-one block, not the original 18-byte fall-through
+  guard. Test the complete dispatcher with its original tail before slicing.
+
 - **`sine_extended`:** C emits `XOR ESI,ESI` (`31 f6`) instead of the original
   `SUB ESI,ESI` (`2b f6`); leave it in assembly. Keep cosine/tangent wrappers
   in separate objects because Watcom merges their shared call tails.

@@ -714,6 +714,8 @@ OBJECT_NAMES.update(dict.fromkeys(COORDINATE_PAIRS, 'coordpr'))
 OBJECT_NAMES['reset_graphics_aspect_settings_'] = 'gfxasp'
 OBJECT_NAMES['cosine_extended'] = 'cosine'
 OBJECT_NAMES['tangent_extended'] = 'tanext'
+OBJECT_NAMES['extend_single_store_'] = 'expstr'
+OBJECT_NAMES['extend_single_store_'] = 'expstr'
 
 GRAPHICS_CLIP_HELPERS = (
     'set_cursor_enabled_', 'draw_clipped_graphics_span_', 'graphics_point_outcode_', 'clamp_point_edge_',
@@ -6437,6 +6439,8 @@ from verify_c_leaf import FWRITE_POST_PARTS
 OBJECT_NAMES.update(dict.fromkeys(FWRITE_POST_PARTS, 'rtfpost'))
 
 
+COMPILER_GROUP_PUBLIC_LAYOUTS = {'expstr': (('store_extended_value', 0),)}
+
 GROUPS = {
     'stdwrap': (462, STDIO_HELPERS),
     'bufseek': (66, ('seek_within_buffer_',)),
@@ -6520,6 +6524,8 @@ GROUPS = {
     'absaddr': (6, ('fpu_address_absolute_context_',)),
     'cosine': (13, ('cosine_extended',)),
     'tanext': (13, ('tangent_extended',)),
+    'expstr': (10, ('extend_single_store_',)),
+    'expstr': (10, ('extend_single_store_',)),
     'rtirq': (5, ('__null_int23_exit_', '_disable_', '_enable_')),
     'dosstate': (22, DOS_RUNTIME_STATE),
     'kbdrest': (38, ('restore_keyboard_interrupt_',)),
@@ -6992,6 +6998,9 @@ def verify_compiler_groups(exe, directory, names=None):
         for symbol in symbols:
             layout.append((symbol, offset))
             offset += LEAVES[symbol][1]
+        if name in COMPILER_GROUP_PUBLIC_LAYOUTS:
+            verify_group_layout((directory/(name+'.obj')).read_bytes(), size, list(COMPILER_GROUP_PUBLIC_LAYOUTS[name]))
+            continue
         if offset != size:
             raise ValueError(f'Unexpected span sizes for {name}')
         verify_group_layout((directory/(name+'.obj')).read_bytes(), size, layout)

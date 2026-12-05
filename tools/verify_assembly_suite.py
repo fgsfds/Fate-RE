@@ -7160,6 +7160,18 @@ for _a,_b in ((0,0x8e),(0xbb,_size)):
     GROUP_SLICES[_symbol]=(_offset+_a,_group)
     DATA_POINTER_SITES[_symbol]=tuple(site-_a for site in _data if _a<=site<_b)
 
+_original_extend=next(row for row in ROUTINES if row[0]=='extend_single')
+ROUTINES.remove(_original_extend)
+_name,_source,_file,_base,_size,_fields=_original_extend
+_offset,_group=GROUP_SLICES.pop(_name,(0,_size));_data=DATA_POINTER_SITES.pop(_name,())
+if (_base,_size)!=(0x69d9e,69) or _fields or _data:
+    raise ValueError('Unexpected extend_single context')
+for _a,_b in ((0,0x39),(0x42,_size)):
+    _symbol='extend_single_'+format(_a,'x')
+    ROUTINES.append((_symbol,_source,_file,_base+_a,_b-_a,{}))
+    GROUP_SLICES[_symbol]=(_offset+_a,_group)
+    DATA_POINTER_SITES[_symbol]=()
+
 _address_absolute=next(row for row in ROUTINES if row[0]=='address_absolute')
 ROUTINES.remove(_address_absolute)
 
