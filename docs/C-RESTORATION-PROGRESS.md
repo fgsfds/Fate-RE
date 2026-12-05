@@ -4,12 +4,12 @@ The 741,347-byte executable matches the pinned image, including relocations.
 
 | Attribution | Bytes | CODE |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 266,946 | 64.380% |
+| Compiler-generated instructions | 266,973 | 64.387% |
 | Inline assembly in C objects | 22,692 | 5.473% |
-| Standalone assembly | 122,912 | 29.643% |
+| Standalone assembly | 122,885 | 29.637% |
 | Unattributed instructions and tables | 2,089 | 0.504% |
 
-Remaining assembly including inline: **145,604 bytes (35.116%)**.
+Remaining assembly including inline: **145,577 bytes (35.109%)**.
 Unknowns comprise 1,688 instruction bytes in 61 spans and 401 table bytes;
 they receive no native-C credit. C-object inventory coverage (70.36%) includes
 inline assembly and must not be reported as assembly-free C.

@@ -715,6 +715,7 @@ OBJECT_NAMES['reset_graphics_aspect_settings_'] = 'gfxasp'
 OBJECT_NAMES['cosine_extended'] = 'cosine'
 OBJECT_NAMES['tangent_extended'] = 'tanext'
 OBJECT_NAMES['extend_single_store_'] = 'expstr'
+OBJECT_NAMES.update(dict.fromkeys(('partial_remainder_extended_store_', 'trig_reduce_extended_store_', 'polynomial_in_place_extended_store_'), 'expstr'))
 OBJECT_NAMES['round_single_store_'] = 'rndsst'
 
 GRAPHICS_CLIP_HELPERS = (
@@ -6439,7 +6440,7 @@ from verify_c_leaf import FWRITE_POST_PARTS
 OBJECT_NAMES.update(dict.fromkeys(FWRITE_POST_PARTS, 'rtfpost'))
 
 
-COMPILER_GROUP_PUBLIC_LAYOUTS = {'expstr': (('store_extended_value', 0),), 'rndsst': (('round_single_store', 0),)}
+COMPILER_GROUP_PUBLIC_LAYOUTS = {'expstr': (('store_extended_value', 0), ('store_extended_value_ecx', 10)), 'rndsst': (('round_single_store', 0),)}
 
 GROUPS = {
     'stdwrap': (462, STDIO_HELPERS),
@@ -6524,7 +6525,7 @@ GROUPS = {
     'absaddr': (6, ('fpu_address_absolute_context_',)),
     'cosine': (13, ('cosine_extended',)),
     'tanext': (13, ('tangent_extended',)),
-    'expstr': (10, ('extend_single_store_',)),
+    'expstr': (20, ('extend_single_store_',)),
     'rndsst': (10, ('round_single_store_',)),
     'rtirq': (5, ('__null_int23_exit_', '_disable_', '_enable_')),
     'dosstate': (22, DOS_RUNTIME_STATE),

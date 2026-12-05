@@ -1902,6 +1902,9 @@ LEAVES.update({
     'clip_axis_aligned_line_': (0x98f06, 130),
     'intersect_clip_edge_': (0x98d03, 104),
     'extend_single_store_': (0x8f3d7, 9),
+    'partial_remainder_extended_store_': (0x8f85d, 9),
+    'trig_reduce_extended_store_': (0x8fd0e, 9),
+    'polynomial_in_place_extended_store_': (0x901c4, 9),
     'round_single_store_': (0x8d5b2, 9),
     'cosine_extended': (0x8fecd, 13),
     'tangent_extended': (0x8feda, 13),
@@ -3718,6 +3721,7 @@ LEAF_CONTEXT_FIXUPS = {
 }
 
 LEAF_CONTEXT_SUFFIXES['store_extended_value'] = b'\xC3'
+LEAF_CONTEXT_SUFFIXES['store_extended_value_ecx'] = b'\xC3'
 LEAF_CONTEXT_SUFFIXES['round_single_store'] = b'\xC3'
 
 LEAF_CODE_SLICES = {
@@ -3725,6 +3729,9 @@ LEAF_CODE_SLICES = {
     # The following JNS remains owned by sprite_interaction.asm.
     'sprite_interaction_vertical_distance_test_': ('abs_', 0, 2, 7),
     'extend_single_store_': ('store_extended_value', 0, 9, 10),
+    'partial_remainder_extended_store_': ('store_extended_value_ecx', 0, 9, 10),
+    'trig_reduce_extended_store_': ('store_extended_value_ecx', 0, 9, 10),
+    'polynomial_in_place_extended_store_': ('store_extended_value_ecx', 0, 9, 10),
     'round_single_store_': ('round_single_store', 0, 9, 10),
     'main_menu_resume_guard_': ('dispatch_main_menu_', 0x1d1, 0x1de, 497),
     'main_menu_save_': ('dispatch_main_menu_', 0, 17, 497),

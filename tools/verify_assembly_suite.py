@@ -7196,6 +7196,35 @@ if (_tangent_extended[3],_tangent_extended[4])!=(0x6a8da,13):
     raise ValueError('Unexpected tangent wrapper span')
 ROUTINES.remove(_tangent_extended)
 
+# The native ECX store helper owns these instruction runs; retain both ASM sides.
+_fpu_store_splits = (
+    ('partial_remainder', (0x6a209, 102, 0, 225), 0x54, 0x5d),
+    ('trig_reduce_and_evaluate', (0x6a6cc, 503, 198, 737), 0x42, 0x4b),
+    ('evaluate_polynomial_in_place', (0x6abb0, 32, 204, 236), 0x14, 0x1d),
+)
+for _owner, _expected, _begin, _end in _fpu_store_splits:
+    _original = next(row for row in ROUTINES if row[0] == _owner)
+    ROUTINES.remove(_original)
+    _name, _source, _file, _base, _size, _fields = _original
+    _offset, _group = GROUP_SLICES.pop(_name, (0, _size))
+    _data = DATA_POINTER_SITES.pop(_name, ())
+    if (_base, _size, _offset, _group) != _expected:
+        raise ValueError('Unexpected FPU store owner span: ' + _owner)
+    if any(site < edge < site + 4 for site in _fields for edge in (_begin, _end)):
+        raise ValueError('FPU store split bisects an LE pointer: ' + _owner)
+    if any(_begin <= site < _end for site in _fields):
+        raise ValueError('FPU C store unexpectedly owns an LE pointer: ' + _owner)
+    if any(site < edge < site + 4 for site in _data for edge in (_begin, _end)):
+        raise ValueError('FPU store split bisects a DATA pointer: ' + _owner)
+    if any(_begin <= site < _end for site in _data):
+        raise ValueError('FPU C store unexpectedly owns a DATA pointer: ' + _owner)
+    for _a, _b in ((0, _begin), (_end, _size)):
+        _symbol = _owner + '_retained_' + format(_a, 'x')
+        _pointers = {site - _a: target for site, target in _fields.items() if _a <= site < _b}
+        ROUTINES.append((_symbol, _source, _file, _base + _a, _b - _a, _pointers))
+        GROUP_SLICES[_symbol] = (_offset + _a, _group)
+        DATA_POINTER_SITES[_symbol] = tuple(site - _a for site in _data if _a <= site < _b)
+
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
