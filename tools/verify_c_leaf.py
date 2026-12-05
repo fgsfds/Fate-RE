@@ -32430,6 +32430,7 @@ LEAVES['interact_vertical_prefix_']=(0x4eb2a,43)
 LEAF_CODE_SLICES['interact_vertical_prefix_']=('interact_vertical_prefix_context_',0,43,84)
 LEAF_CONTEXT_SHA256['interact_vertical_prefix_context_']='128b2942a52dc30b41e2d6bbcb46d635dee388daf952caa1719dbf349a8c7c80'
 LEAF_CONTEXT_RECORDS['interact_vertical_prefix_context_']={'fixups':[[1,3,4,9,False,[1,2],[2,1],0,'_sprite_tile_base'],[1,9,4,9,False,[1,2],[2,2],0,'_sprite_z_base'],[1,17,4,9,False,[1,2],[2,3],0,'_tile_height'],[1,32,4,9,False,[1,2],[2,4],0,'_player_z_base'],[1,57,4,9,False,[1,2],[2,5],0,'_sprite_hitag_base'],[1,77,4,9,False,[1,2],[2,6],0,'_interaction_state_729dc']],'flat_groups':[2]}
+LEAVES['fpu_address_absolute_context_']=(0x8d6ce,6)
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

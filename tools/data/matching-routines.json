@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 9898,
-  "unique_code_bytes": 291675,
+  "routines": 9899,
+  "unique_code_bytes": 291681,
   "le_pointers": 16274,
   "non_routine_code_spans": [
     {
@@ -94818,6 +94818,16 @@
       "loaded_address": "0x67a33",
       "bytes": 14,
       "le_pointers": 1
+    },
+    {
+      "symbol": "fpu_address_absolute_context_",
+      "object": "absaddr.obj",
+      "object_sha256": "45cd1337974e0b442714b85b12357dccd94919dc73d674297e373e3d7513c95a",
+      "sha256": "41e703db65eaee54bc22e27604a93d7269bb648d5ca7518185e02ef0f9c41be6",
+      "raw_offset": "0x8d6ce",
+      "loaded_address": "0x680ce",
+      "bytes": 6,
+      "le_pointers": 0
     },
     {
       "symbol": "configure_fpu_",

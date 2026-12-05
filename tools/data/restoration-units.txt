@@ -99,6 +99,7 @@ runtime/graphics_planar_steps gfxstep
 runtime/graphics_byte_steps gfxbyte
 runtime/dos_runtime_state dosstate
 runtime/integer_abs intabs
+runtime/fpu_address_absolute absaddr /4r /s /or /bt=dos
 runtime/uppercase_strings rtstr
 runtime/string_format_helpers strmore
 runtime/formatted_output printfmt

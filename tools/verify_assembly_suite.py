@@ -7160,6 +7160,9 @@ for _a,_b in ((0,0x8e),(0xb9,_size)):
     GROUP_SLICES[_symbol]=(_offset+_a,_group)
     DATA_POINTER_SITES[_symbol]=tuple(site-_a for site in _data if _a<=site<_b)
 
+_address_absolute=next(row for row in ROUTINES if row[0]=='address_absolute')
+ROUTINES.remove(_address_absolute)
+
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
