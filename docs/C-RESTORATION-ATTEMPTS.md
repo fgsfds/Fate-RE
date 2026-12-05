@@ -59,6 +59,7 @@ before repeating a matrix.
 
 ## Runtime, DOS and audio
 
+- **`floor_extended_to_int32`:** Ghidra recovered the 80-byte control flow and Watcom compiled the C draft, but it emitted 122 bytes (first instruction differed) because it saved extra registers and chose different branch/shift forms. No bytes or relocations matched as a complete routine. Revisit only with a compiler-shaped register-lifetime strategy. `work/floor-extended-ghidra/`, `work/floor-c-candidate/`.
 - **`partial_remainder` zero predicate:** a standalone C test emitted 27 bytes and
   branches to a local return-one block, not the original 18-byte fall-through
   guard. Test the complete dispatcher with its original tail before slicing.
