@@ -11,7 +11,7 @@ The 741,347-byte executable matches the pinned image, including relocations.
 
 Remaining assembly including inline: **145,604 bytes (35.116%)**.
 Unknowns comprise 1,688 instruction bytes in 61 spans and 401 table bytes;
-they receive no native-C credit. C-object inventory coverage (70.35%) includes
+they receive no native-C credit. C-object inventory coverage (70.36%) includes
 inline assembly and must not be reported as assembly-free C.
 
 The 13-byte `cosine_extended` and `tangent_extended` wrappers and the 9-byte `extend_single` and `round_single_significand` store blocks now compile as C and match exactly.
