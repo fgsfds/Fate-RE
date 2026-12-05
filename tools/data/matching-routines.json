@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 9901,
-  "unique_code_bytes": 291696,
+  "routines": 9902,
+  "unique_code_bytes": 291709,
   "le_pointers": 16274,
   "non_routine_code_spans": [
     {
@@ -94846,6 +94846,16 @@
       "sha256": "e6526a38dd28981513b62347aca43d92ccbd7b883f0f41991f76fef69b760e4c",
       "raw_offset": "0x8fecd",
       "loaded_address": "0x6a8cd",
+      "bytes": 13,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "tangent_extended",
+      "object": "tanext.obj",
+      "object_sha256": "e6a7fd0b9f97df74879706479dc71a89dbc4a5488735d9378cae5ead75405877",
+      "sha256": "af9ea4beb4e003cea7e33098f7ca406fe49baf6ebf9a437d25f22dfdb4aa23a6",
+      "raw_offset": "0x8feda",
+      "loaded_address": "0x6a8da",
       "bytes": 13,
       "le_pointers": 0
     },

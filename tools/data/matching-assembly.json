@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3668,
-  "unique_code_bytes": 122943,
+  "routines": 3667,
+  "unique_code_bytes": 122930,
   "le_pointers": 6275,
   "non_routine_code_spans": [
     {
@@ -3691,18 +3691,6 @@
       "loaded_address": "0x6a8c3",
       "public_entry": "0x6a8c3",
       "binary_offset": 701,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "tangent_extended",
-      "source": "src/runtime/fpu_trig.asm",
-      "binary": "fpu_trig.bin",
-      "sha256": "af9ea4beb4e003cea7e33098f7ca406fe49baf6ebf9a437d25f22dfdb4aa23a6",
-      "bytes": 13,
-      "raw_offset": "0x8feda",
-      "loaded_address": "0x6a8da",
-      "public_entry": "0x6a8da",
-      "binary_offset": 724,
       "le_pointers": 0
     },
     {

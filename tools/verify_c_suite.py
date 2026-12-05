@@ -713,6 +713,7 @@ OBJECT_NAMES.update(dict.fromkeys(COORDINATE_PAIRS, 'coordpr'))
 
 OBJECT_NAMES['reset_graphics_aspect_settings_'] = 'gfxasp'
 OBJECT_NAMES['cosine_extended'] = 'cosine'
+OBJECT_NAMES['tangent_extended'] = 'tanext'
 
 GRAPHICS_CLIP_HELPERS = (
     'set_cursor_enabled_', 'draw_clipped_graphics_span_', 'graphics_point_outcode_', 'clamp_point_edge_',
@@ -6518,6 +6519,7 @@ GROUPS = {
     'intabs': (7, ('abs_',)),
     'absaddr': (6, ('fpu_address_absolute_context_',)),
     'cosine': (13, ('cosine_extended',)),
+    'tanext': (13, ('tangent_extended',)),
     'rtirq': (5, ('__null_int23_exit_', '_disable_', '_enable_')),
     'dosstate': (22, DOS_RUNTIME_STATE),
     'kbdrest': (38, ('restore_keyboard_interrupt_',)),

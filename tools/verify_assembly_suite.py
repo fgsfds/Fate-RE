@@ -7168,6 +7168,11 @@ if (_cosine_extended[3],_cosine_extended[4])!=(0x6a8cd,13):
     raise ValueError('Unexpected cosine wrapper span')
 ROUTINES.remove(_cosine_extended)
 
+_tangent_extended=next(row for row in ROUTINES if row[0]=='tangent_extended')
+if (_tangent_extended[3],_tangent_extended[4])!=(0x6a8da,13):
+    raise ValueError('Unexpected tangent wrapper span')
+ROUTINES.remove(_tangent_extended)
+
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

@@ -1902,6 +1902,7 @@ LEAVES.update({
     'clip_axis_aligned_line_': (0x98f06, 130),
     'intersect_clip_edge_': (0x98d03, 104),
     'cosine_extended': (0x8fecd, 13),
+    'tangent_extended': (0x8feda, 13),
     'reset_graphics_aspect_settings_': (0x944a9, 96),
     'reset_video_state_': (0x94509, 434),
     'reset_text_display_': (0x946bb, 254),

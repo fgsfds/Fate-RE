@@ -55,6 +55,10 @@ before repeating a matrix.
 
 ## Runtime, DOS and audio
 
+- **`sine_extended`:** C emits `XOR ESI,ESI` (`31 f6`) instead of the original
+  `SUB ESI,ESI` (`2b f6`); leave it in assembly. Keep cosine/tangent wrappers
+  in separate objects because Watcom merges their shared call tails.
+
 - **Heap marker range (`expand_separate_heap`):** diagnostic markers overflow
   backward conditional rel8 branches; widening supports only unconditional JMP.
   The 175 bytes remain unattributed. Test smaller diagnostic units without
