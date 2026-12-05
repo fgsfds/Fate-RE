@@ -31,6 +31,10 @@ before repeating a matrix.
   writer parameter/modify forms fail E1122; the sight-call size variant instead
   consumes live sector ECX. Recover natural allocation and truthful ABI.
   Public EBP results have specific verified exceptions; see the technique guide.
+- **Packed-pixel reads:** `read_mono_pixel` C probes using far-pointer `ES:EDI`
+  and `__segment :>` both fail Watcom 10.5 with E1122 in the flat model. Test a
+  based-pointer form that reads the existing ES without modifying it, or retain
+  the exact ES load. `work/read-mono-pixel-candidate/read.log`.
 - **Route shared-frame dispatcher:** `aborts` does not make `void(void)`
   compatible with `void(long)`. GetSP copies ESP to a GPR; explicit ESP formals
   fail E1122, and condition plus JMP expands the six-byte JE. Resolve the
