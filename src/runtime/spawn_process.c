@@ -108,8 +108,6 @@ extern int int_in_eax(void);
 extern const char *extension_in_eax(void);
 #pragma aux extension_in_eax = value [eax] modify exact [];
 
-extern void clear_spawn_error(void);
-#pragma aux clear_spawn_error = "xor eax,eax" modify exact [eax];
 extern const char *begin_extension_trials(void);
 #pragma aux begin_extension_trials = "mov eax,[ebp+7ah]" "mov edx,[ebp+7ah]" value [eax] modify exact [eax edx];
 
@@ -261,7 +259,7 @@ check_relative_path:
 
 explicit_executable:
     pointer_in_edx(spawn_frame()->path);
-    clear_spawn_error();
+    size_in_eax(int_in_eax() ^ int_in_eax());
     pointer_in_ebx(spawn_frame()->tail);
     set_errno(int_in_eax());
     push_spawn_argv();
@@ -281,7 +279,7 @@ resolve_missing_extension:
     path_segment();
     pointer_in_edi(value_in_edx());
     pointer_in_esi(com_extension);
-    clear_spawn_error();
+    size_in_eax(int_in_eax() ^ int_in_eax());
     pointer_in_edx(spawn_frame()->path);
     copy_extension_bytes();
     set_errno(int_in_eax());
@@ -296,7 +294,7 @@ check_com_result:
         goto release_allocations;
     pointer_in_edi(spawn_frame()->extension_slot);
     pointer_in_edx(spawn_frame()->path);
-    clear_spawn_error();
+    size_in_eax(int_in_eax() ^ int_in_eax());
     pointer_in_ebx(spawn_frame()->tail);
     set_errno(int_in_eax());
     path_segment();
@@ -311,7 +309,7 @@ check_com_result:
         goto release_allocations;
 
     pointer_in_edi(spawn_frame()->extension_slot);
-    clear_spawn_error();
+    size_in_eax(int_in_eax() ^ int_in_eax());
     pointer_in_esi(batch_extension);
     set_errno(int_in_eax());
     extension = pointer_in_eax(spawn_frame()->path);
