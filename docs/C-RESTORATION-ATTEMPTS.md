@@ -121,6 +121,11 @@ before repeating a matrix.
 
 ## Engine, palette and graphics
 
+- **clip_graphics_line whole-function draft:** Watcom emitted 318 bytes for the
+  349-byte span; the size guard stopped before byte/fixup comparison. No exact
+  subset is established. Revisit with explicit C slices and the eight typed LE
+  pointer sites. work/clip-graphics-line-c-probe/gfxclip.obj.
+
 - **`drawmasks`:** whole sort changes entry jump +0x168 and EBP index +0x177.
   Test the older 44-byte comparator's pointer/index lifetimes in the shared
   frame and `transmaskvline2` return. `work/drawmasks-source/v041.dis`.

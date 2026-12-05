@@ -7163,6 +7163,11 @@ for _a,_b in ((0,0x8e),(0xbb,_size)):
 _address_absolute=next(row for row in ROUTINES if row[0]=='address_absolute')
 ROUTINES.remove(_address_absolute)
 
+_cosine_extended=next(row for row in ROUTINES if row[0]=='cosine_extended')
+if (_cosine_extended[3],_cosine_extended[4])!=(0x6a8cd,13):
+    raise ValueError('Unexpected cosine wrapper span')
+ROUTINES.remove(_cosine_extended)
+
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

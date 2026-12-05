@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 9900,
-  "unique_code_bytes": 291683,
+  "routines": 9901,
+  "unique_code_bytes": 291696,
   "le_pointers": 16274,
   "non_routine_code_spans": [
     {
@@ -94837,6 +94837,16 @@
       "raw_offset": "0x8d6ce",
       "loaded_address": "0x680ce",
       "bytes": 6,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "cosine_extended",
+      "object": "cosine.obj",
+      "object_sha256": "203df53b54d928a12bfd8f3c67b90cfa604976ca098389ae967f648b973e7d7a",
+      "sha256": "e6526a38dd28981513b62347aca43d92ccbd7b883f0f41991f76fef69b760e4c",
+      "raw_offset": "0x8fecd",
+      "loaded_address": "0x6a8cd",
+      "bytes": 13,
       "le_pointers": 0
     },
     {

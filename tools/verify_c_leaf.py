@@ -303,6 +303,7 @@ FUNCTION_ADDRESSES = {'netuninitconnection_': 0x4248f, 'getpacket_': 0x42985, 'p
                       'open_': 0x61368, 'exit_': 0x60353, 'kmalloc_': 0x4478c, 'uninitgroupfile_': 0x4124c, 'drawline16_': 0x548ce}
 
 
+FUNCTION_ADDRESSES['trig_reduce_and_evaluate_'] = 0x6a6cc
 FUNCTION_ADDRESSES.update({
     'ceilspritehline_': 0x5034d,
     'faketimerhandler_': 0x31ec4,
@@ -1900,6 +1901,7 @@ LEAVES.update({
     'clamp_point_edge_': (0x98ec8, 62),
     'clip_axis_aligned_line_': (0x98f06, 130),
     'intersect_clip_edge_': (0x98d03, 104),
+    'cosine_extended': (0x8fecd, 13),
     'reset_graphics_aspect_settings_': (0x944a9, 96),
     'reset_video_state_': (0x94509, 434),
     'reset_text_display_': (0x946bb, 254),
