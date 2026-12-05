@@ -7,9 +7,11 @@ Skip gameplay smoke for the current restoration goal.
 
 ## Choosing a matching C implementation
 
-Prefer historical source and a readable whole routine. Recover types, widths,
-aliasing, ABI and control flow before tuning registers. Ghidra drafts and behavior
-are hypotheses; production needs exact instructions and LE classes/sites/targets.
+Use historical source and the pinned binary as complementary evidence; current
+assembly is not a required starting point. If source is missing or misleading,
+decompile the target routine directly from the binary and recover its boundaries,
+types, ABI and control flow from callers and data uses. Ghidra drafts are hypotheses;
+production needs exact instructions and LE classes/sites/targets.
 
 At the first mismatch check load width/promotion, preceding live registers,
 branch destinations and OMF symbol/addend. Distinguish allocation, scheduling
@@ -44,6 +46,16 @@ keep full logs in scratch. Delegate independent questions using the
 [agent profiles](RESTORATION-AGENTS.md).
 
 ## Ghidra and REA
+
+For LE/DOS analysis, optionally use the
+[Ghidra bundle](https://github.com/felipe-dos-santos81/ghidra-bundle), which packages
+an LE/LX loader, GhidraDosToolbox segmentation/interrupt analyzers, Ghidra MCP,
+and REA. Import the hash-verified original LE executable and compare its segment
+bases, permissions and relocations with the existing relocated flat-image context.
+Use direct binary decompilation to propose C when that exposes clearer control flow;
+still verify every credited span and full linked image with the pinned Watcom gate.
+Keep bundle projects and exports in ignored `work/`; the existing headless workflow
+remains available when the bundle or its loader does not fit the host.
 
 Export a new scratch directory containing a relocated flat image and packet:
 

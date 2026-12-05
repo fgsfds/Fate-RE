@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 3669,
-  "unique_code_bytes": 122958,
+  "unique_code_bytes": 122956,
   "le_pointers": 6275,
   "non_routine_code_spans": [
     {
@@ -45802,15 +45802,15 @@
       "le_pointers": 8
     },
     {
-      "symbol": "interact_with_sector_sprites_b9",
+      "symbol": "interact_with_sector_sprites_bb",
       "source": "src/fate/sprite_interaction.asm",
       "binary": "sprite_interaction.bin",
-      "sha256": "44f2afb0249175e9d7ff6dddfbdc7ea326482f69b328f970ded0e678dafe04b5",
-      "bytes": 1919,
-      "raw_offset": "0x4eb55",
-      "loaded_address": "0x29555",
-      "public_entry": "0x29555",
-      "binary_offset": 185,
+      "sha256": "948866005f8ce8bc21428a138d0eea8f957ca3488869c5a52dbebf89eb6d2529",
+      "bytes": 1917,
+      "raw_offset": "0x4eb57",
+      "loaded_address": "0x29557",
+      "public_entry": "0x29557",
+      "binary_offset": 187,
       "le_pointers": 72
     }
   ]

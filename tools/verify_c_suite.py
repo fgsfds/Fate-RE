@@ -732,7 +732,9 @@ OBJECT_NAMES['install_keyboard_interrupt_'] = 'kbdinst'
 DOS_RUNTIME_STATE = ('exchange_runtime_hook_', 'get_psp_selector_')
 OBJECT_NAMES.update(dict.fromkeys(DOS_RUNTIME_STATE, 'dosstate'))
 
-OBJECT_NAMES.update({'abs_': 'intabs', '__null_int23_exit_': 'rtirq', '_disable_': 'rtirq', '_enable_': 'rtirq'})
+OBJECT_NAMES.update({'abs_': 'intabs',
+                     'sprite_interaction_vertical_distance_test_': 'intabs',
+                     '__null_int23_exit_': 'rtirq', '_disable_': 'rtirq', '_enable_': 'rtirq'})
 OBJECT_NAMES['fpu_address_absolute_context_'] = 'absaddr'
 
 UPPERCASE_STRINGS = ('uppercase_output_', 'strupr_')

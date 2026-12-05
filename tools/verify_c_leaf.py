@@ -3713,6 +3713,9 @@ LEAF_CONTEXT_FIXUPS = {
 }
 
 LEAF_CODE_SLICES = {
+    # Reuse the defined TEST prefix from Watcom's native abs() implementation.
+    # The following JNS remains owned by sprite_interaction.asm.
+    'sprite_interaction_vertical_distance_test_': ('abs_', 0, 2, 7),
     'main_menu_resume_guard_': ('dispatch_main_menu_', 0x1d1, 0x1de, 497),
     'main_menu_save_': ('dispatch_main_menu_', 0, 17, 497),
     'main_menu_tick_': ('dispatch_main_menu_', 19, 25, 497),
@@ -32886,3 +32889,5 @@ for _symbol,_a,_b,_at in _apply_video_model['sections']:
     LEAVES[_symbol]=(_at+0x25600,_b-_a)
     _prefix=_apply_video_model['publics'][0][1]
     LEAF_CODE_SLICES[_symbol]=(_apply_video_model['publics'][0][2],_a-_prefix,_b-_prefix,_apply_video_model['size']-_prefix)
+
+LEAVES['sprite_interaction_vertical_distance_test_'] = (0x4eb55, 2)

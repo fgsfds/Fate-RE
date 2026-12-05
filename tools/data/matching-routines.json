@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 9899,
-  "unique_code_bytes": 291681,
+  "routines": 9900,
+  "unique_code_bytes": 291683,
   "le_pointers": 16274,
   "non_routine_code_spans": [
     {
@@ -21838,6 +21838,16 @@
       "loaded_address": "0x2952a",
       "bytes": 43,
       "le_pointers": 4
+    },
+    {
+      "symbol": "sprite_interaction_vertical_distance_test_",
+      "object": "intabs.obj",
+      "object_sha256": "f5bc4175252d8af145b43367100674adeee99d6113c098f13eec5e52fc43af20",
+      "sha256": "043b5c16f0c4129abe8ea534766c2117090a2f144dcc6fe6f25719f50ea562e1",
+      "raw_offset": "0x4eb55",
+      "loaded_address": "0x29555",
+      "bytes": 2,
+      "le_pointers": 0
     },
     {
       "symbol": "weapon_animation_29cd4_",

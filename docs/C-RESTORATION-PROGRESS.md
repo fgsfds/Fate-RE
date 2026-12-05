@@ -4,18 +4,18 @@ The 741,347-byte executable matches the pinned image, including relocations.
 
 | Attribution | Bytes | CODE |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 266,900 | 64.369% |
+| Compiler-generated instructions | 266,902 | 64.370% |
 | Inline assembly in C objects | 22,692 | 5.473% |
-| Standalone assembly | 122,958 | 29.654% |
+| Standalone assembly | 122,956 | 29.654% |
 | Unattributed instructions and tables | 2,089 | 0.504% |
 
-Remaining assembly including inline: **145,650 bytes (35.127%)**.
+Remaining assembly including inline: **145,648 bytes (35.126%)**.
 Unknowns comprise 1,688 instruction bytes in 61 spans and 401 table bytes;
-they receive no native-C credit. C-object inventory coverage (70.34%) includes
+they receive no native-C credit. C-object inventory coverage (70.35%) includes
 inline assembly and must not be reported as assembly-free C.
 
-Evidence: `work/fpu-absolute-address-build/validation.json`,
-`work/fpu-absolute-address-audit-final.json`.
+Evidence: `work/sprite-vertical-sign-test/validation.json`,
+`work/sprite-vertical-sign-audit-final.json`.
 Ignored scratch may be absent in a fresh checkout; regenerate attribution using
 [RECONSTRUCTION.md](RECONSTRUCTION.md#inline-assembly-audit).
 

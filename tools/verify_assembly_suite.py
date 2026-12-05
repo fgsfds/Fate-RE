@@ -7151,7 +7151,7 @@ ROUTINES.remove(_original)
 _name,_source,_file,_base,_size,_fields=_original
 _offset,_group=GROUP_SLICES.pop(_name,(0,_size));_data=DATA_POINTER_SITES.pop(_name,())
 if (_base,_size)!=(0x2949c,2104):raise ValueError('Unexpected sprite interaction routine')
-for _a,_b in ((0,0x8e),(0xb9,_size)):
+for _a,_b in ((0,0x8e),(0xbb,_size)):
     if any(site<bound<site+4 for site in _fields for bound in (_a,_b)):
         raise ValueError('Sprite interaction split divides a fixup')
     _symbol='interact_with_sector_sprites_'+format(_a,'x')
