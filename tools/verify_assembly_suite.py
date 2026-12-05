@@ -7172,6 +7172,17 @@ for _a,_b in ((0,0x39),(0x42,_size)):
     GROUP_SLICES[_symbol]=(_offset+_a,_group)
     DATA_POINTER_SITES[_symbol]=()
 
+_original_round=next(row for row in ROUTINES if row[0]=='round_single_significand')
+ROUTINES.remove(_original_round)
+_name,_source,_file,_base,_size,_fields=_original_round
+_offset,_group=GROUP_SLICES.pop(_name,(0,_size));_data=DATA_POINTER_SITES.pop(_name,())
+if (_base,_size)!=(0x67f84,60) or _fields or _data:
+    raise ValueError('Unexpected round_single_significand context')
+for _a,_b in ((0,0x2e),(0x37,_size)):
+    _symbol='round_single_significand_'+format(_a,'x')
+    ROUTINES.append((_symbol,_source,_file,_base+_a,_b-_a,{}))
+    GROUP_SLICES[_symbol]=(_offset+_a,_group)
+    DATA_POINTER_SITES[_symbol]=()
 _address_absolute=next(row for row in ROUTINES if row[0]=='address_absolute')
 ROUTINES.remove(_address_absolute)
 

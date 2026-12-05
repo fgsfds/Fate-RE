@@ -715,6 +715,7 @@ OBJECT_NAMES['reset_graphics_aspect_settings_'] = 'gfxasp'
 OBJECT_NAMES['cosine_extended'] = 'cosine'
 OBJECT_NAMES['tangent_extended'] = 'tanext'
 OBJECT_NAMES['extend_single_store_'] = 'expstr'
+OBJECT_NAMES['round_single_store_'] = 'rndsst'
 
 GRAPHICS_CLIP_HELPERS = (
     'set_cursor_enabled_', 'draw_clipped_graphics_span_', 'graphics_point_outcode_', 'clamp_point_edge_',
@@ -6438,7 +6439,7 @@ from verify_c_leaf import FWRITE_POST_PARTS
 OBJECT_NAMES.update(dict.fromkeys(FWRITE_POST_PARTS, 'rtfpost'))
 
 
-COMPILER_GROUP_PUBLIC_LAYOUTS = {'expstr': (('store_extended_value', 0),)}
+COMPILER_GROUP_PUBLIC_LAYOUTS = {'expstr': (('store_extended_value', 0),), 'rndsst': (('round_single_store', 0),)}
 
 GROUPS = {
     'stdwrap': (462, STDIO_HELPERS),
@@ -6524,6 +6525,7 @@ GROUPS = {
     'cosine': (13, ('cosine_extended',)),
     'tanext': (13, ('tangent_extended',)),
     'expstr': (10, ('extend_single_store_',)),
+    'rndsst': (10, ('round_single_store_',)),
     'rtirq': (5, ('__null_int23_exit_', '_disable_', '_enable_')),
     'dosstate': (22, DOS_RUNTIME_STATE),
     'kbdrest': (38, ('restore_keyboard_interrupt_',)),

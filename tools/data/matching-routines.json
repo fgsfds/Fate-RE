@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 9903,
-  "unique_code_bytes": 291718,
+  "routines": 9904,
+  "unique_code_bytes": 291727,
   "le_pointers": 16274,
   "non_routine_code_spans": [
     {
@@ -94828,6 +94828,16 @@
       "loaded_address": "0x67a33",
       "bytes": 14,
       "le_pointers": 1
+    },
+    {
+      "symbol": "round_single_store_",
+      "object": "rndsst.obj",
+      "object_sha256": "942ddc8cde1c4ada629556416b3b56ba1174515c1ef1c070bfc77706951692b4",
+      "sha256": "e06ca4e4a45bd4fbcb7a3607bc1735ef744207b459e4f8a4fe19babf4fc4f939",
+      "raw_offset": "0x8d5b2",
+      "loaded_address": "0x67fb2",
+      "bytes": 9,
+      "le_pointers": 0
     },
     {
       "symbol": "fpu_address_absolute_context_",
