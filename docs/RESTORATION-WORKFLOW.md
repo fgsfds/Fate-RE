@@ -45,19 +45,29 @@ focused modes run fixtures only with `--fixtures`. Inspect the first failure and
 keep full logs in scratch. Delegate independent questions using the
 [agent profiles](RESTORATION-AGENTS.md).
 
-## Ghidra and REA
+## Ghidra tools
 
-For LE/DOS analysis, optionally use the
-[Ghidra bundle](https://github.com/felipe-dos-santos81/ghidra-bundle), which packages
-an LE/LX loader, GhidraDosToolbox segmentation/interrupt analyzers, Ghidra MCP,
-and REA. Import the hash-verified original LE executable and compare its segment
-bases, permissions and relocations with the existing relocated flat-image context.
-Use direct binary decompilation to propose C when that exposes clearer control flow;
-still verify every credited span and full linked image with the pinned Watcom gate.
-Keep bundle projects and exports in ignored `work/`; the existing headless workflow
-remains available when the bundle or its loader does not fit the host.
+Use the bundle when its extensions are available; otherwise use the installed
+headless Ghidra scripts. Start with the hash-verified original LE executable in
+the bundle's `lx-loader`. Check object permissions, segment bases and relocation
+targets against the mapped reference before trusting decompilation. Use
+GhidraDosToolbox for DOS stub/interrupt context; keep the LE game code as the
+analysis target.
 
-Export a new scratch directory containing a relocated flat image and packet:
+Use GhidraMCP/ReVa for bounded function, reference and data queries in the
+loaded project. Keep MCP endpoints local; script-running tools execute code in
+the Ghidra process. Export only the function, callers, relevant data and exact
+on-disk bytes needed for a candidate. Save projects and exports in ignored
+`work/`.
+
+REA is optional and does not load LE/LX. Use it only for extracted raw x86 spans
+or comparison inputs it supports; its decompilation and references are hints,
+not LE-aware results. Do not use it to establish relocation classes, function
+boundaries or byte matches. For unsupported inputs, use Ghidra on the original
+LE file and the repository's relocation-aware context export. Verify every C
+candidate with Watcom and the whole linked image as below.
+
+For a headless mapped-image draft:
 
 ```powershell
 python tools/restore.py context <routine> --reference <verified.exe> --dependencies <deps> --ghidra-dir work/<new-dir>
@@ -69,24 +79,9 @@ $packet = Get-Content work/<new-dir>/context.json -Raw | ConvertFrom-Json
   -deleteProject *> work/<new-dir>/ghidra.log
 ```
 
-Use Ghidra with its required JDK. The mapped image starts at zero with LE
-relocations applied; Capstone listings retain on-disk operands. Check flags,
-partial registers, frames and tables against callers and bytes. For Windows
-Felix failures, temporarily add
-`-Dapplication.settingsdir=<scratch>/settings -Dapplication.cachedir=<scratch>/cache`
-to `JAVA_TOOL_OPTIONS` and restore the previous value afterward.
-
-REA is optional on a host supporting raw 32-bit x86. Add `--rea-span` to export:
-
-```text
-rea instructions <rea-span.bin> <entry> --target-format raw-binary --architecture x86 --entry-point <entry> --provider ghidra --json
-```
-
-Both entry arguments come from `rea.entry_point`. The span excludes surrounding
-code/data; use the full mapped image for cross-references. The documented
-[Windows Ghidra provider](https://github.com/morluto/rea/blob/main/docs/providers/windows-ghidra-p0.md)
-excludes raw x86, and its DOS MZ provider excludes LE; use headless Ghidra there.
-See the [raw-binary guide](https://github.com/morluto/rea/blob/main/docs/providers/raw-binary.md).
+The mapped image has LE relocations applied; Capstone listings retain on-disk
+operands. Compare both views. Keep Ghidra drafts, REA output and guessed types
+out of acceptance records until callers, bytes and typed fixups agree.
 
 ## Research patterns from Harvester
 
