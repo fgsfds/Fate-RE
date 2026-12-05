@@ -16,8 +16,8 @@ inline assembly and must not be reported as assembly-free C.
 
 The 13-byte `cosine_extended` and `tangent_extended` wrappers and the 9-byte `extend_single` and `round_single_significand` store blocks now compile as C and match exactly.
 
-Evidence: `work/round-single-store-build/validation.json`, `work/round-single-store-build/c.json`,
-`work/round-single-store-build/assembly.json`.
+Evidence: `work/round-single-store-probe/RNDSST.LOG` and `work/ghidra-round-single-store/disasm.log`;
+the byte hash and placement are recorded in the C and assembly inventories.
 Ignored scratch may be absent in a fresh checkout; regenerate attribution using
 [RECONSTRUCTION.md](RECONSTRUCTION.md#inline-assembly-audit).
 
