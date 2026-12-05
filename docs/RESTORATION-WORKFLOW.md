@@ -47,18 +47,19 @@ keep full logs in scratch. Delegate independent questions using the
 
 ## Ghidra tools
 
-Use the bundle when its extensions are available; otherwise use the installed
-headless Ghidra scripts. Start with the hash-verified original LE executable in
-the bundle's `lx-loader`. Check object permissions, segment bases and relocation
-targets against the mapped reference before trusting decompilation. Use
-GhidraDosToolbox for DOS stub/interrupt context; keep the LE game code as the
-analysis target.
+Prefer the [ghidra-bundle](https://github.com/felipe-dos-santos81/ghidra-bundle)
+when available: it packages Ghidra 12.2 with `lx-loader`, GhidraDosToolbox,
+GhidraMCP and ReVa. Load the hash-verified original `FATE.EXE` with `lx-loader`;
+verify segment bases, object permissions and relocation sites/targets against
+the mapped reference. Use DosToolbox for DOS stub/interrupt context. If the
+bundle is unavailable, use installed headless Ghidra and `FateContext.java`;
+use BinaryLoader only for extracted raw spans, not the LE executable.
 
-Use GhidraMCP/ReVa for bounded function, reference and data queries in the
-loaded project. Keep MCP endpoints local; script-running tools execute code in
-the Ghidra process. Export only the function, callers, relevant data and exact
-on-disk bytes needed for a candidate. Save projects and exports in ignored
-`work/`.
+Use GhidraMCP/ReVa for bounded function, caller, reference and data queries.
+Keep their endpoints on localhost; script tools execute inside Ghidra. Export
+only needed pseudocode, callers, relevant data and on-disk bytes to ignored
+`work/`. Ghidra output guides hypotheses; Watcom and relocation-aware full-image
+checks decide acceptance. Optional LLM/cloud decompilers are not required.
 
 REA is optional and does not load LE/LX. Use it only for extracted raw x86 spans
 or comparison inputs it supports; its decompilation and references are hints,
