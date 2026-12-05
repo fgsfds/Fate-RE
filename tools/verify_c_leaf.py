@@ -3718,7 +3718,7 @@ LEAF_CONTEXT_FIXUPS = {
 }
 
 LEAF_CONTEXT_SUFFIXES['store_extended_value'] = b'\xC3'
-LEAF_CONTEXT_SUFFIXES['round_single_store'] = b'\xE9'
+LEAF_CONTEXT_SUFFIXES['round_single_store'] = b'\xC3'
 
 LEAF_CODE_SLICES = {
     # Reuse the defined TEST prefix from Watcom's native abs() implementation.
