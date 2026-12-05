@@ -16,7 +16,7 @@ void interact_vertical_prefix_context(unsigned long sprite_offset,unsigned long 
  z=in_edx(z>>8); height=in_eax(height>>1); z=in_edx(z-height);
  delta=in_eax(z);
  z=in_edx((*(volatile long *)((volatile unsigned char *)&player_z_base+player_offset))>>8);
- delta=in_eax(delta-z);
+ z=in_edx(z-delta); delta=in_eax(z);
  delta=in_eax(delta<0?-delta:delta);
  if(delta>55)return;
  tag.full=in_eax(delta);

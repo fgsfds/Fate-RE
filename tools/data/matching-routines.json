@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 9898,
-  "unique_code_bytes": 291671,
+  "unique_code_bytes": 291675,
   "le_pointers": 16274,
   "non_routine_code_spans": [
     {
@@ -21832,11 +21832,11 @@
     {
       "symbol": "interact_vertical_prefix_",
       "object": "spihit.obj",
-      "object_sha256": "acdc39fa0e36b043dda778325ff7f447fadcf2b6a5c438d044f2042b0cdecdf0",
-      "sha256": "0dbe5196724d316433f0f559c04240612d7b9728ed09582483684c83da0bcf12",
+      "object_sha256": "cffd1e70eff35e712f42af45495c1b43a94cc866668bcde458aa80da8a564bd9",
+      "sha256": "7a3271cb27b0936ca5632cdc37af418db490023a1dcac9128a66c16a64715525",
       "raw_offset": "0x4eb2a",
       "loaded_address": "0x2952a",
-      "bytes": 39,
+      "bytes": 43,
       "le_pointers": 4
     },
     {
