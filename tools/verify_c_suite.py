@@ -846,6 +846,7 @@ OBJECT_NAMES.update({
     'fnclex_': 'fpuentr',
     'fnstsw_m16_': 'fpuwmem',
     'fcom_sti_': 'fcomsti',
+    'fucom_sti_': 'fucmsti',
     'fnstcw_': 'fpuentr',
 })
 
@@ -6490,6 +6491,7 @@ GROUPS = {
     'fpuentr': (106, ('fxam_', 'frndint_', 'fchs_', 'fabs_', 'fnstsw_ax_', 'fnclex_', 'fnstcw_')),
     'fpuwmem': (14, ('fnstsw_m16_',)),
     'fcomsti': (18, ('fcom_sti_',)),
+    'fucmsti': (18, ('fucom_sti_',)),
     'rtthunk': (32, DOS_RUNTIME_TRANSFERS),
     'exitwrap': (46, DOS_EXIT_WRAPPERS),
     'printfmt': (84, FORMATTED_OUTPUT),

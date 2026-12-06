@@ -32465,6 +32465,7 @@ LEAVES.update({
     'fnstcw_': (0x8d96d, 14),
     'fnstsw_m16_': (0x8dd58, 14),
     'fcom_sti_': (0x8dfe0, 18),
+    'fucom_sti_': (0x8e732, 18),
 })
 FUNCTION_ADDRESSES['decode_next'] = 0x67e50
 FUNCTION_ADDRESSES['compare_extended'] = 0x6973a

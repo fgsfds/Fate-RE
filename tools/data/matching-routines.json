@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 9918,
-  "unique_code_bytes": 291902,
+  "routines": 9919,
+  "unique_code_bytes": 291920,
   "le_pointers": 16274,
   "non_routine_code_spans": [
     {
@@ -94937,6 +94937,16 @@
       "raw_offset": "0x8e637",
       "loaded_address": "0x69037",
       "bytes": 12,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "fucom_sti_",
+      "object": "fucmsti.obj",
+      "object_sha256": "695dd61e7f54b8fcdb4f4e11fc295a2560ff97b235af42498a323d59b6bfee34",
+      "sha256": "742029042d2f94128c63ce13343bf41a3baabd9b426d3ddb414f2fb7d090281c",
+      "raw_offset": "0x8e732",
+      "loaded_address": "0x69132",
+      "bytes": 18,
       "le_pointers": 0
     },
     {

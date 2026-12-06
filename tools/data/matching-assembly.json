@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3661,
-  "unique_code_bytes": 122737,
+  "routines": 3660,
+  "unique_code_bytes": 122719,
   "le_pointers": 6275,
   "non_routine_code_spans": [
     {
@@ -4412,18 +4412,6 @@
       "public_entry": "0x69106",
       "binary_offset": 157,
       "le_pointers": 1
-    },
-    {
-      "symbol": "fucom_sti",
-      "source": "src/runtime/fpu_register_sti.asm",
-      "binary": "fpu_register_sti.bin",
-      "sha256": "742029042d2f94128c63ce13343bf41a3baabd9b426d3ddb414f2fb7d090281c",
-      "bytes": 18,
-      "raw_offset": "0x8e732",
-      "loaded_address": "0x69132",
-      "public_entry": "0x69132",
-      "binary_offset": 201,
-      "le_pointers": 0
     },
     {
       "symbol": "fucomp_sti",

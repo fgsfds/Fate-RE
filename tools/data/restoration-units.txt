@@ -1007,3 +1007,4 @@ fate/interact_vertical_prefix spihit /4r /s /or /bt=dos
 runtime/fpu_register_handlers fpuentr
 runtime/fpu_status_store fpuwmem
 runtime/fpu_compare_sti fcomsti
+runtime/fpu_unordered_compare_sti fucmsti
