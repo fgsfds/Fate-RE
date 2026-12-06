@@ -80,8 +80,11 @@ before repeating a matrix.
 - **`step_interleaved_up/down`:** [di] definition parameter is ignored, adding
   stack load, TEST and RET4. **`report_stack_overflow`:** C saves EDX; noreturn
   fails E1169, aborts uses JMP and the intrinsic keeps an extra RET.
-- **`strcpy_`:** closest /3r /s /ox or /os pair loop matches allocation but
-  changes CMP CL,0 to TEST CL,CL. **`strcat_`:** scalar C loses ES preservation,
+- **`strcpy_`:** C pair loops change `CMP CL,0` to `TEST CL,CL`; equality and
+  unsigned `<=0U`/`>0U` still select TEST. The exact 31-byte sequence occurs at
+  `0x3663b` in pinned WCC 10.5 (`work/strcpy-candidate/build-provenance.json`),
+  without proving source provenance. Revisit compiler/runtime library provenance
+  before more condition-spelling trials. **`strcat_`:** scalar C loses ES preservation,
   REPNE SCASB and pair copy. Preserve widths and string-operation ABI.
 - **`fill_byte_pattern`:** C adds saves/tests, expands ROR and creates an
   external fixup instead of an in-segment call. **Map-loader dword fills:**
