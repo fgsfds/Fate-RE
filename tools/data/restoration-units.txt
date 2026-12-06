@@ -1016,3 +1016,4 @@ runtime/fpu_single_compare fcomsng
 runtime/fpu_double_compare fcomdbl
 runtime/fpu_double_add_mul fpudam
 runtime/fpu_double_sub_div fpudsv
+runtime/fpu_integer_compare fcomint /4r /s /or /bt=dos

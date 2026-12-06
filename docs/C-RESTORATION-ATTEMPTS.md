@@ -57,6 +57,7 @@ before repeating a matrix.
   intrinsic contracts before another probe, preserving volatile order and DF=0.
   `work/board-position-copy-next/trial2/bdcopy.txt`.
 
+- **`__MemAllocator` success slice:** Ghidra recovered the 75-byte list-split/unlink path, but Watcom's C public begins with a frame and register moves instead of the live-register entry bytes; `__declspec(naked)` is unsupported and declaring EBP modified fails E1122. Do not retry this mid-function ABI as a standalone public; model the full entry/DS contract or use a placement with a verified owning prologue. `work/memallocator-ghidra/`, `work/memallocator-candidate/`.
 ## Runtime, DOS and audio
 
 - **Register-zero ordering:** C argument binding in `setbrightness_` moves EBX/ECX clears before `OUT dx,al`; replacing its returned EBX zero also shortens a branch. In `shutdown_video_engine_`, a free-argument move hoists across the null check. Keep these register changes within the original branch and I/O sequence.
