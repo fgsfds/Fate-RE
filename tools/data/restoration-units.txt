@@ -87,6 +87,7 @@ fate/dpmi_real_mode_interrupt dpmirm
 fate/dpmi_real_mode_far_call dpmifar
 fate/cd_track_navigation cdskip
 fate/dos_memory dosmem
+fate/allocate_video_dos_memory allocvid
 fate/map_video_memory mapvido
 fate/float_sprite_spawn floatnew
 fate/sprite_collision_move mvspr

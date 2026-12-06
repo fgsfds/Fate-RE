@@ -385,11 +385,11 @@ def main():
                 raise ValueError('--rea-span requires --ghidra-dir')
             if args.ghidra_dir and not args.reference:
                 raise ValueError('--ghidra-dir requires --reference')
+            if args.dependencies:
+                sys.path.insert(0, str(args.dependencies.resolve()))
             context = routine_context(args.routine)
             if args.reference:
                 from restoration_context import add_reference_context
-                if args.dependencies:
-                    sys.path.insert(0, str(args.dependencies.resolve()))
                 add_reference_context(context, args.routine,
                                       verified_reference(args.reference), args.ghidra_dir,
                                       rea_span=args.rea_span)

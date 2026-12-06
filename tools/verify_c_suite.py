@@ -7974,6 +7974,7 @@ OBJECT_NAMES['sequence_static_debris_floor']='seqarg'
 OBJECT_NAMES['sequence_append_and_advance']='seqarg'
 
 OBJECT_NAMES.update({
+    'get_vesa_mode_info_': 'allocvid',
     'map_video_memory_': 'mapvido',
 })
 

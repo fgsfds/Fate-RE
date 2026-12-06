@@ -32524,8 +32524,24 @@ FUNCTION_ADDRESSES['subtract_extended'] = 0x69566
 FUNCTION_ADDRESSES['divide_extended'] = 0x697d3
 FUNCTION_ADDRESSES['classify_x87'] = 0x6a2ea
 FUNCTION_ADDRESSES['round_to_integer'] = 0x69e63
+FUNCTION_ADDRESSES.update({
+    'print_runtime_message_': 0x40bb4,
+    'register_exit_callback_': 0x40c0d,
+    'free_video_dos_memory_': 0x43a1d,
+    'dpmi_real_mode_far_call_': 0x438f9,
+})
+CODE_OFFSETS['free_video_dos_memory_'] = 0x33a1d
+
+LEAF_CODE_SLICES['get_vesa_mode_info_'] = ('get_vesa_mode_info_', 0, 0x7f, 221)
+LEAF_SECTION_BRANCHES['get_vesa_mode_info_'] = (
+    221, 216, {
+        0x14: (bytes.fromhex('75'), 0x7f, 0x7f),
+        0x48: (bytes.fromhex('74'), 0x5e, 0x5e),
+    })
 
 DATA_OFFSETS.update({
+    '_video_dos_segment': 0x286b80,
+    '_video_dos_allocation_error': 0x1944,
     '_map_video_allocate_error': 0x195f,
     '_map_video_linear_error': 0x197d,
     '_map_video_base_error': 0x19a1,
@@ -32534,6 +32550,7 @@ DATA_OFFSETS.update({
 })
 
 LEAVES.update({
+    'get_vesa_mode_info_': (0x69050, 0x7f),
     'map_video_memory_': (0x69171, 411),
 })
 

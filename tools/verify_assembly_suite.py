@@ -3795,9 +3795,8 @@ PATH_MOVEMENT_PARTS = (
 PATH_MOVEMENT_POINTERS = {104465: 985564, 104476: 1057472, 104482: 2637984, 104535: 1026452, 104543: 2818208, 104566: 2818208, 104573: 1026452, 104744: 1026452, 104771: 1026452, 104787: 1058474, 104800: 1058474, 104809: 1058474, 104848: 2818208, 104881: 2818208, 104994: 2818208, 105027: 2818208, 105190: 1057472, 105203: 1058975, 105215: 1057472, 105229: 1058975, 105241: 1026452, 105251: 1058975, 105272: 1057472, 105315: 1057472, 105337: 1026452, 105344: 2818208, 105375: 1026452, 105382: 2818208, 105455: 3130306, 105508: 2572320, 105540: 3130280, 105547: 1020436}
 
 ROUTINES = [
-    ('allocate_video_dos_memory', 'fate/allocate_video_dos_memory.asm', 'allocate_video_dos_memory.bin', 0x43a50, 216,
-     {15: 0x93fec, 28: 0x93fe8, 75: 0x81944, 102: 0x93fec, 113: 0x306b80, 118: 0x43a1d, 129: 0x306b80, 160:
-      0x93fec, 194: 0x93fec}),
+    ('allocate_video_dos_memory_tail', 'fate/allocate_video_dos_memory.asm', 'allocate_video_dos_memory_tail.bin', 0x43acf, 89,
+     {2: 0x306b80, 33: 0x93fec, 67: 0x93fec}),
     ('map_video_memory', 'fate/map_video_memory.asm', 'map_video_memory.bin', 0x43b71, 411,
      {53: 0x8195f, 194: 0x8197d, 245: 0x306b58, 254: 0x306b58, 299: 0x819a1, 380: 0x819c1}),
     ('initialize_vesa_mode', 'fate/initialize_vesa_mode.asm', 'initialize_vesa_mode.bin', 0x43d0c, 1072,
@@ -5996,7 +5995,7 @@ DATA_POINTER_SITES = {
     **{name: tuple(site + 0x573ac - address for site in ROTATED_SPRITE_POINTERS
                       if address <= site + 0x573ac < address + size)
        for name, address, size in ROTATED_SPRITE_PARTS},
-    'allocate_video_dos_memory': (15, 28, 75, 102, 113, 129, 160, 194,),
+    'allocate_video_dos_memory_tail': (2, 33, 67,),
     'map_video_memory': (53, 194, 245, 254, 299, 380,),
     'initialize_vesa_mode': (17, 36, 42, 47, 82, 112, 117, 131, 149, 155, 174, 206, 212, 218, 319, 341, 521, 532, 568, 575, 580,
      586, 602, 607, 612, 622, 627, 634, 639, 647, 656, 662, 752, 760, 772, 784, 796, 808, 820, 832,

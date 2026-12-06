@@ -34,7 +34,7 @@ before repeating a compiler experiment.
   and await success before the production gate. Do not refresh for every
   source-only edit. Freeze source/tool inputs during gates; use `doctor --build`
   to check artifact/report freshness afterward.
-- Serialize GPG-backed Git operations; assign one signer/pusher and do not run signing jobs concurrently. After the last Git/GPG operation, confirm no `gpg`, `gpgconf`, `gpgsm`, Git signing client or DOSBox job is active, then run `gpgconf --kill keyboxd` from the same installation and verify the idle helper exited. Never stop a daemon while a client is active; leave `gpg-agent` running.
+- Serialize GPG-backed Git operations; assign one signer/pusher and do not run signing jobs concurrently. After the last Git/GPG operation, confirm no `gpg`, `gpgconf`, `gpgsm`, Git signing client or DOSBox job is active. Run `gpgconf --kill keyboxd` from its installation directory and verify the helper exited. If `gpgconf` cannot launch, stop `keyboxd.exe` only after confirming no client is active, then verify it exited. Never stop a daemon while a client is active; leave `gpg-agent` running.
 - Report native instructions, inline ASM, standalone ASM and unknown/table bytes
   from a separate [attribution audit](../../../docs/RECONSTRUCTION.md#inline-assembly-audit).
   Mixed C-object coverage is not assembly-free C; only linked selections count.
