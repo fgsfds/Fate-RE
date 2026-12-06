@@ -820,6 +820,7 @@ RELEASE_DOS_SELECTOR = ('release_dos_selector_',)
 CONFIGURE_FPU = ('configure_fpu_',)
 OBJECT_NAMES.update(dict.fromkeys(CONFIGURE_FPU, 'fpu'))
 OBJECT_NAMES['fistp_m32int_'] = 'fpuimm'
+OBJECT_NAMES['store_integer_low_dword_'] = 'fpwmemc'
 OBJECT_NAMES.update(dict.fromkeys(RELEASE_DOS_SELECTOR, 'rds'))
 OBJECT_NAMES.update(dict.fromkeys(SET_DRIVER_CALLBACK, 'sdc'))
 OBJECT_NAMES.update(dict.fromkeys(QUERY_DRIVER_INFO, 'qwin'))

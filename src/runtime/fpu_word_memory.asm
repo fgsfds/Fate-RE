@@ -179,12 +179,4 @@ load_integer_low_dword:
 pop_without_bcd_store:
     jmp near mark_empty_and_pop
 
-store_integer_low_dword:
-    lea eax, [edi + ebp + 0x1c]
-    mov dx, word ds:[ebp]
-    and dx, 0xc00
-    call round_to_integer
-    lea eax, [edi + ebp + 0x1c]
-    call pack_unsigned
-    mov dword es:[esi], eax
-    jmp near mark_empty_and_pop
+    times 36 db 0 ; store_integer_low_dword is supplied by C.

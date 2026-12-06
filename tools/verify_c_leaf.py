@@ -32485,9 +32485,11 @@ LEAVES.update({
     'fdiv_m64real_': (0x8dbd3, 35),
     'fdivr_m64real_': (0x8dbf6, 35),
     'fistp_m32int_': (0x8dae3, 36),
+    'store_integer_low_dword_': (0x8df60, 36),
 })
 FUNCTION_ADDRESSES['decode_next'] = 0x67e50
 FUNCTION_ADDRESSES['pack_signed_integer'] = 0x69b23
+FUNCTION_ADDRESSES['pack_unsigned_integer'] = 0x69b28
 FUNCTION_ADDRESSES['compare_extended'] = 0x6973a
 FUNCTION_ADDRESSES['update_flags'] = 0x68044
 FUNCTION_ADDRESSES['update_flags_pop'] = 0x67ff2
