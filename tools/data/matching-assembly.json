@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3636,
-  "unique_code_bytes": 122035,
+  "routines": 3630,
+  "unique_code_bytes": 121837,
   "le_pointers": 6275,
   "non_routine_code_spans": [
     {
@@ -4930,30 +4930,6 @@
       "le_pointers": 0
     },
     {
-      "symbol": "fiadd_m16int",
-      "source": "src/runtime/fpu_word_memory.asm",
-      "binary": "fpu_word_memory.bin",
-      "sha256": "f28bcf8c46857bb5ae98454822f32f7f252cd4467201215060efcaea5492fde7",
-      "bytes": 33,
-      "raw_offset": "0x8dd66",
-      "loaded_address": "0x68766",
-      "public_entry": "0x68766",
-      "binary_offset": 0,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "fimul_m16int",
-      "source": "src/runtime/fpu_word_memory.asm",
-      "binary": "fpu_word_memory.bin",
-      "sha256": "f974cd83cd88a0a9f58b8f695d5c76af6ac3b535298b0fbbf43ad4e34558380d",
-      "bytes": 33,
-      "raw_offset": "0x8dd87",
-      "loaded_address": "0x68787",
-      "public_entry": "0x68787",
-      "binary_offset": 33,
-      "le_pointers": 0
-    },
-    {
       "symbol": "ficom_m16int",
       "source": "src/runtime/fpu_word_memory.asm",
       "binary": "fpu_word_memory.bin",
@@ -4975,54 +4951,6 @@
       "loaded_address": "0x687c6",
       "public_entry": "0x687c6",
       "binary_offset": 96,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "fisub_m16int",
-      "source": "src/runtime/fpu_word_memory.asm",
-      "binary": "fpu_word_memory.bin",
-      "sha256": "f61ddca8ea847eb6e0ce729fd5eb645f433bc8c13681ad5307b21a2f3cfdcd33",
-      "bytes": 33,
-      "raw_offset": "0x8dde4",
-      "loaded_address": "0x687e4",
-      "public_entry": "0x687e4",
-      "binary_offset": 126,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "fisubr_m16int",
-      "source": "src/runtime/fpu_word_memory.asm",
-      "binary": "fpu_word_memory.bin",
-      "sha256": "0694186c7a378c228f1c4496cc0a2c907966b86d00435444468568fe95a90be5",
-      "bytes": 33,
-      "raw_offset": "0x8de05",
-      "loaded_address": "0x68805",
-      "public_entry": "0x68805",
-      "binary_offset": 159,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "fidiv_m16int",
-      "source": "src/runtime/fpu_word_memory.asm",
-      "binary": "fpu_word_memory.bin",
-      "sha256": "afd7648b9c008c7567e48dd96e9de91a9598fa3145bb4d8c58a6860dc59fc1ce",
-      "bytes": 33,
-      "raw_offset": "0x8de26",
-      "loaded_address": "0x68826",
-      "public_entry": "0x68826",
-      "binary_offset": 192,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "fidivr_m16int",
-      "source": "src/runtime/fpu_word_memory.asm",
-      "binary": "fpu_word_memory.bin",
-      "sha256": "9b6884670d5f284f1a898222a7b458c7d371954056d8607129e620eee937b830",
-      "bytes": 33,
-      "raw_offset": "0x8de47",
-      "loaded_address": "0x68847",
-      "public_entry": "0x68847",
-      "binary_offset": 225,
       "le_pointers": 0
     },
     {

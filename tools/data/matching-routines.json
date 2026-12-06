@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 9943,
-  "unique_code_bytes": 292604,
+  "routines": 9949,
+  "unique_code_bytes": 292802,
   "le_pointers": 16274,
   "non_routine_code_spans": [
     {
@@ -95087,6 +95087,66 @@
       "raw_offset": "0x8dd58",
       "loaded_address": "0x68758",
       "bytes": 14,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "fiadd_m16int_",
+      "object": "fpuwrd.obj",
+      "object_sha256": "746fbf0ffdd1e5a7db0f32386836cd7ca4d220afa97f153b60ee36489bb1d65d",
+      "sha256": "f28bcf8c46857bb5ae98454822f32f7f252cd4467201215060efcaea5492fde7",
+      "raw_offset": "0x8dd66",
+      "loaded_address": "0x68766",
+      "bytes": 33,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "fimul_m16int_",
+      "object": "fpuwrd.obj",
+      "object_sha256": "746fbf0ffdd1e5a7db0f32386836cd7ca4d220afa97f153b60ee36489bb1d65d",
+      "sha256": "f974cd83cd88a0a9f58b8f695d5c76af6ac3b535298b0fbbf43ad4e34558380d",
+      "raw_offset": "0x8dd87",
+      "loaded_address": "0x68787",
+      "bytes": 33,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "fisub_m16int_",
+      "object": "fpuwrd.obj",
+      "object_sha256": "746fbf0ffdd1e5a7db0f32386836cd7ca4d220afa97f153b60ee36489bb1d65d",
+      "sha256": "f61ddca8ea847eb6e0ce729fd5eb645f433bc8c13681ad5307b21a2f3cfdcd33",
+      "raw_offset": "0x8dde4",
+      "loaded_address": "0x687e4",
+      "bytes": 33,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "fisubr_m16int_",
+      "object": "fpuwrd.obj",
+      "object_sha256": "746fbf0ffdd1e5a7db0f32386836cd7ca4d220afa97f153b60ee36489bb1d65d",
+      "sha256": "0694186c7a378c228f1c4496cc0a2c907966b86d00435444468568fe95a90be5",
+      "raw_offset": "0x8de05",
+      "loaded_address": "0x68805",
+      "bytes": 33,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "fidiv_m16int_",
+      "object": "fpuwrd.obj",
+      "object_sha256": "746fbf0ffdd1e5a7db0f32386836cd7ca4d220afa97f153b60ee36489bb1d65d",
+      "sha256": "afd7648b9c008c7567e48dd96e9de91a9598fa3145bb4d8c58a6860dc59fc1ce",
+      "raw_offset": "0x8de26",
+      "loaded_address": "0x68826",
+      "bytes": 33,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "fidivr_m16int_",
+      "object": "fpuwrd.obj",
+      "object_sha256": "746fbf0ffdd1e5a7db0f32386836cd7ca4d220afa97f153b60ee36489bb1d65d",
+      "sha256": "9b6884670d5f284f1a898222a7b458c7d371954056d8607129e620eee937b830",
+      "raw_offset": "0x8de47",
+      "loaded_address": "0x68847",
+      "bytes": 33,
       "le_pointers": 0
     },
     {
