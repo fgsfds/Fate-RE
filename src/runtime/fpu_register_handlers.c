@@ -44,3 +44,20 @@ void fabs(void)
     ((unsigned char *)address)[9] &= 0x7f;
     decode_next();
 }
+
+unsigned short current_x87_status(void);
+#pragma aux current_x87_status = "db 3eh" "mov ax,word ptr [ebp+4]" value [ax] modify exact [];
+
+RegisterWord use_stack_as_emulator_frame(void);
+#pragma aux use_stack_as_emulator_frame = "db 8bh,0ech" value [ebp] modify exact [];
+
+RegisterWord current_emulator_frame(void);
+#pragma aux current_emulator_frame = "" value [ebp] modify exact [];
+
+void fnstsw_ax(void)
+{
+    unsigned short status = current_x87_status();
+    RegisterWord frame = use_stack_as_emulator_frame();
+    ((volatile unsigned short *)frame)[0x14] = status;
+    decode_next();
+}

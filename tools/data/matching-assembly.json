@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3666,
-  "unique_code_bytes": 122811,
+  "routines": 3665,
+  "unique_code_bytes": 122795,
   "le_pointers": 6275,
   "non_routine_code_spans": [
     {
@@ -4280,18 +4280,6 @@
       "public_entry": "0x694e5",
       "binary_offset": 867,
       "le_pointers": 1
-    },
-    {
-      "symbol": "fnstsw_ax",
-      "source": "src/runtime/fpu_register_pop.asm",
-      "binary": "fpu_register_pop.bin",
-      "sha256": "621d82849174c7c954b91c5d52743ac4aa899f86a7f59456b29c45c261e13e98",
-      "bytes": 16,
-      "raw_offset": "0x8eb56",
-      "loaded_address": "0x69556",
-      "public_entry": "0x69556",
-      "binary_offset": 980,
-      "le_pointers": 0
     },
     {
       "symbol": "dispatch_fucompp",

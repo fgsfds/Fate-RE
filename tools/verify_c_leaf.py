@@ -32460,6 +32460,7 @@ LEAVES.update({
     'frndint_': (0x8eacd, 24),
     'fchs_': (0x8e0f0, 13),
     'fabs_': (0x8e0fd, 13),
+    'fnstsw_ax_': (0x8eb56, 16),
 })
 FUNCTION_ADDRESSES['decode_next'] = 0x67e50
 FUNCTION_ADDRESSES['classify_x87'] = 0x6a2ea
