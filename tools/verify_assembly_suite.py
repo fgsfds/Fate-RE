@@ -6532,7 +6532,8 @@ def verify(exe, directory, c_inventory):
         raise ValueError('Unknown FATE.EXE')
     if c_inventory['target_sha256'] != TARGET_SHA256:
         raise ValueError('C inventory target differs')
-    ranges = c_coverage_ranges(c_inventory)
+    c_ranges = c_coverage_ranges(c_inventory)
+    ranges = list(c_ranges)
     pointers = read_le_fixups(exe)['pointers']
     rows, constants = [], []
     non_routines = {unit[0] for unit in NON_ROUTINE_UNITS}
@@ -6547,6 +6548,8 @@ def verify(exe, directory, c_inventory):
         if not address <= entry < address+size:
             raise ValueError('Public entry outside verified extent: '+symbol)
         raw = address+0x25600
+        if any(start <= raw and raw+size <= end for start, end in c_ranges):
+            continue
         if len(code) != size or code != exe[raw:raw+size]:
             raise ValueError(code_mismatch(symbol, code, exe[raw:raw+size], address))
         actual = pointer_range(pointers, address, size)

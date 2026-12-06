@@ -837,6 +837,7 @@ OBJECT_NAMES.update(dict.fromkeys(DOS_EXIT_WRAPPERS, 'exitwrap'))
 
 DOS_RUNTIME_TRANSFERS = (
     'runtime_init_thunk_', 'runtime_fini_thunk_', 'console_exit_thunk_', 'shutdown_all_streams_',
+    'fnop_', 'skip_register_operation_',
 )
 OBJECT_NAMES.update(dict.fromkeys(DOS_RUNTIME_TRANSFERS, 'rtthunk'))
 
@@ -6440,7 +6441,15 @@ from verify_c_leaf import FWRITE_POST_PARTS
 OBJECT_NAMES.update(dict.fromkeys(FWRITE_POST_PARTS, 'rtfpost'))
 
 
-COMPILER_GROUP_PUBLIC_LAYOUTS = {'expstr': (('store_extended_value', 0), ('store_extended_value_ecx', 10)), 'rndsst': (('round_single_store', 0),)}
+COMPILER_GROUP_PUBLIC_LAYOUTS = {
+    'expstr': (('store_extended_value', 0), ('store_extended_value_ecx', 10)),
+    'rndsst': (('round_single_store', 0),),
+    'rtthunk': (
+        ('runtime_init_thunk_', 0), ('runtime_fini_thunk_', 5),
+        ('console_exit_thunk_', 10), ('shutdown_all_streams_', 15),
+        ('fnop_', 27), ('skip_register_operation_', 27),
+    ),
+}
 
 GROUPS = {
     'stdwrap': (462, STDIO_HELPERS),
@@ -6470,7 +6479,7 @@ GROUPS = {
     'portio': (33, PORT_IO),
     'iomode': (372, DOS_DESCRIPTOR_MODES),
     **{obj: (LEAVES[name][1], (name,)) for name, obj in SPRITE_PATH_OBJECTS.items()},
-    'rtthunk': (27, DOS_RUNTIME_TRANSFERS),
+    'rtthunk': (32, DOS_RUNTIME_TRANSFERS),
     'exitwrap': (46, DOS_EXIT_WRAPPERS),
     'printfmt': (84, FORMATTED_OUTPUT),
     'fltfback': (29, FLOAT_FALLBACK),

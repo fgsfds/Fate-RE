@@ -31,3 +31,15 @@ void shutdown_all_streams(void)
     close_streams_from_index(0);
     free_recycled_streams();
 }
+extern void fnop_decode_next(void);
+#pragma aux fnop_decode_next "decode_next" aborts;
+
+void fnop(void)
+{
+    fnop_decode_next();
+}
+
+void skip_register_operation(void)
+{
+    fnop_decode_next();
+}

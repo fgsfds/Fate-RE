@@ -25,6 +25,22 @@ class CoverageRanges(unittest.TestCase):
         self.assertEqual(len(result['non_routine_code_spans']), 1)
         self.assertNotIn('public_entry', result['non_routine_code_spans'][0])
 
+    def test_c_restored_assembly_routine_is_not_double_counted(self):
+        payload = bytes.fromhex('e99af4ffff')
+        raw = 0x35600
+        exe = bytes(raw) + payload
+        target = hashlib.sha256(exe).hexdigest()
+        inventory = dict(target_sha256=target,
+                         spans=[dict(raw_offset=hex(raw), bytes=len(payload))])
+        routine = ('fnop', 'fpu_register.asm', 'fpu_register.bin', 0x10000, 5, {})
+        with patch.multiple(suite, TARGET_SHA256=target, ROUTINES=[routine],
+                            NON_ROUTINE_UNITS=[], GROUP_SLICES={}), \
+             patch.object(Path, 'read_bytes', return_value=payload), \
+             patch.object(suite, 'read_le_fixups', return_value={'pointers': {}}):
+            result = suite.verify(exe, Path('fixture'), inventory)
+        self.assertEqual(result['spans'], [])
+        self.assertEqual(result['unique_code_bytes'], 0)
+
     def test_declared_code_table_cannot_overlap_c(self):
         with self.assertRaisesRegex(ValueError, 'Overlapping'):
             self.constant_inventory([dict(raw_offset='0x35602', bytes=1)])

@@ -4,15 +4,18 @@ The 741,347-byte executable matches the pinned image, including relocations.
 
 | Attribution | Bytes | CODE |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 267,000 | 64.393% |
-| Inline assembly in C objects | 22,665 | 5.466% |
-| Standalone assembly | 122,885 | 29.637% |
-| Unattributed instructions and tables | 2,089 | 0.504% |
+| Compiler-generated instructions | 266,711 | 64.324% |
+| Inline assembly in C objects | 21,952 | 5.294% |
+| Standalone assembly | 122,875 | 29.634% |
+| Unattributed instructions and tables | 3,101 | 0.748% |
 
-Measured assembly including inline: **145,550 bytes (35.103%)**. Another
-2,089 bytes (0.504%) remain unattributed and receive no native-C credit; this
-includes 1,688 instruction bytes in 61 spans and 401 table bytes. Mixed C-object
+Measured assembly including inline: **144,827 bytes (34.928%)**. Another
+3,101 bytes (0.748%) remain unattributed and receive no native-C credit; this
+includes 2,700 instruction bytes in 64 routines and 401 table bytes. Mixed C-object
 coverage includes inline assembly and is not assembly-free C.
+
+- `fnop_` and `skip_register_operation_` (5 bytes each): C tail transfers to
+  `decode_next`, exact bytes and zero LE targets.
 
 - `stricmp_` (57 bytes) and `strnicmp_` (87 bytes): C zero values, exact bytes,
   8-byte shift to native C.
