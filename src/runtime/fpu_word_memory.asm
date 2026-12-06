@@ -112,12 +112,10 @@ times 72 db 0 ; fist_m16int is supplied by C.
 
 times 48 db 0 ; fistp_m16int is supplied by C.
 
-skip_bcd_load:
-    jmp near decode_next
+times 5 db 0 ; skip_bcd_load is supplied by C.
 
 times 58 db 0 ; load_integer_low_dword is supplied by C.
 
-pop_without_bcd_store:
-    jmp near mark_empty_and_pop
+times 5 db 0 ; pop_without_bcd_store is supplied by C.
 
     times 36 db 0 ; store_integer_low_dword is supplied by C.

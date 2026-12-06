@@ -1020,6 +1020,7 @@ runtime/fpu_integer_compare fcomint /4r /s /or /bt=dos
 runtime/fpu_integer_arithmetic fpuari /4r /s /or /bt=dos
 runtime/fpu_word_memory_restore fpwmemc /4r /s /or /bt=dos
 runtime/fpu_word_memory_m16_restore fpwm16c /4r /s /or /bt=dos
+runtime/fpu_word_memory_dispatch fpwmdsp /4r /s /or /bt=dos
 runtime/fpu_integer_memory fpuimm /4r /s /or /bt=dos
 runtime/fpu_single_arithmetic fpu1ar /4r /s /or /bt=dos
 runtime/fpu_word_integer_arithmetic fpuwrd /4r /s /or /bt=dos

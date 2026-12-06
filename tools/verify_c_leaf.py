@@ -32500,7 +32500,9 @@ LEAVES.update({
     'fistp_m16int_': (0x8deec, 48),
     'fist_m16int_': (0x8dea4, 72),
     'fild_m16int_': (0x8de68, 60),
+    'skip_bcd_load_': (0x8df1c, 5),
     'load_integer_low_dword_': (0x8df21, 58),
+    'pop_without_bcd_store_': (0x8df5b, 5),
     'store_integer_low_dword_': (0x8df60, 36),
 })
 FUNCTION_ADDRESSES['decode_next'] = 0x67e50

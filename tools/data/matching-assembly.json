@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3612,
-  "unique_code_bytes": 121043,
+  "routines": 3610,
+  "unique_code_bytes": 121033,
   "le_pointers": 6260,
   "non_routine_code_spans": [
     {
@@ -4927,30 +4927,6 @@
       "loaded_address": "0x68aa0",
       "public_entry": "0x68aa0",
       "binary_offset": 284,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "skip_bcd_load",
-      "source": "src/runtime/fpu_word_memory.asm",
-      "binary": "fpu_word_memory.bin",
-      "sha256": "ab75928d27fad571823811ad24b795c43e8a14b34be80e6c7fbb9b69328f8583",
-      "bytes": 5,
-      "raw_offset": "0x8df1c",
-      "loaded_address": "0x6891c",
-      "public_entry": "0x6891c",
-      "binary_offset": 438,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "pop_without_bcd_store",
-      "source": "src/runtime/fpu_word_memory.asm",
-      "binary": "fpu_word_memory.bin",
-      "sha256": "b17ba9bb80f15cdb4008471adb53128ff3945d524f5fd363cb212abcaf15aff8",
-      "bytes": 5,
-      "raw_offset": "0x8df5b",
-      "loaded_address": "0x6895b",
-      "public_entry": "0x6895b",
-      "binary_offset": 501,
       "le_pointers": 0
     },
     {

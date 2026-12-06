@@ -829,7 +829,9 @@ OBJECT_NAMES.update(dict.fromkeys((
 OBJECT_NAMES['fistp_m16int_'] = 'fpwm16c'
 OBJECT_NAMES['fist_m16int_'] = 'fpwm16c'
 OBJECT_NAMES['fild_m16int_'] = 'fpwm16c'
+OBJECT_NAMES['skip_bcd_load_'] = 'fpwmdsp'
 OBJECT_NAMES['load_integer_low_dword_'] = 'fpwm16c'
+OBJECT_NAMES['pop_without_bcd_store_'] = 'fpwmdsp'
 OBJECT_NAMES['store_integer_low_dword_'] = 'fpwmemc'
 OBJECT_NAMES.update(dict.fromkeys(RELEASE_DOS_SELECTOR, 'rds'))
 OBJECT_NAMES.update(dict.fromkeys(SET_DRIVER_CALLBACK, 'sdc'))
