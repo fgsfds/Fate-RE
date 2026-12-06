@@ -32958,3 +32958,11 @@ for _symbol,_a,_b,_at in _apply_video_model['sections']:
     LEAF_CODE_SLICES[_symbol]=(_apply_video_model['publics'][0][2],_a-_prefix,_b-_prefix,_apply_video_model['size']-_prefix)
 
 LEAVES['sprite_interaction_vertical_distance_test_'] = (0x4eb55, 2)
+LEAVES.update({
+    'fiadd_m32int_': (0x8d97b, 31),
+    'fimul_m32int_': (0x8d99a, 31),
+    'fisub_m32int_': (0x8d9f1, 31),
+    'fisubr_m32int_': (0x8da10, 31),
+    'fidiv_m32int_': (0x8da2f, 31),
+    'fidivr_m32int_': (0x8da4e, 31),
+})

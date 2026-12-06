@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3642,
-  "unique_code_bytes": 122221,
+  "routines": 3636,
+  "unique_code_bytes": 122035,
   "le_pointers": 6275,
   "non_routine_code_spans": [
     {
@@ -5180,78 +5180,6 @@
       "public_entry": "0x6872d",
       "binary_offset": 550,
       "le_pointers": 1
-    },
-    {
-      "symbol": "fiadd_m32int",
-      "source": "src/runtime/fpu_integer_memory.asm",
-      "binary": "fpu_integer_memory.bin",
-      "sha256": "3c9619a36f470089c8c4250e2fc59edf07ec03187248f010f27b8560dda89f6a",
-      "bytes": 31,
-      "raw_offset": "0x8d97b",
-      "loaded_address": "0x6837b",
-      "public_entry": "0x6837b",
-      "binary_offset": 0,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "fimul_m32int",
-      "source": "src/runtime/fpu_integer_memory.asm",
-      "binary": "fpu_integer_memory.bin",
-      "sha256": "dda25558215f22c997354346002e1690380047c9fc06fa81ef4ebb1443b287f8",
-      "bytes": 31,
-      "raw_offset": "0x8d99a",
-      "loaded_address": "0x6839a",
-      "public_entry": "0x6839a",
-      "binary_offset": 31,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "fisub_m32int",
-      "source": "src/runtime/fpu_integer_memory.asm",
-      "binary": "fpu_integer_memory.bin",
-      "sha256": "bfc99203a3ee2985a2ae6b40f4921c5bfbd220e97910807fd65ab30ed6f5555c",
-      "bytes": 31,
-      "raw_offset": "0x8d9f1",
-      "loaded_address": "0x683f1",
-      "public_entry": "0x683f1",
-      "binary_offset": 118,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "fisubr_m32int",
-      "source": "src/runtime/fpu_integer_memory.asm",
-      "binary": "fpu_integer_memory.bin",
-      "sha256": "5446d0044562cf49fa9b702fd3843f2993dbcb7dd537da2f1fe171f7dca74863",
-      "bytes": 31,
-      "raw_offset": "0x8da10",
-      "loaded_address": "0x68410",
-      "public_entry": "0x68410",
-      "binary_offset": 149,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "fidiv_m32int",
-      "source": "src/runtime/fpu_integer_memory.asm",
-      "binary": "fpu_integer_memory.bin",
-      "sha256": "d3dcd8ccc9d4b95ac721a54089cc4086758799c080517a3364673ce2aa37f07e",
-      "bytes": 31,
-      "raw_offset": "0x8da2f",
-      "loaded_address": "0x6842f",
-      "public_entry": "0x6842f",
-      "binary_offset": 180,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "fidivr_m32int",
-      "source": "src/runtime/fpu_integer_memory.asm",
-      "binary": "fpu_integer_memory.bin",
-      "sha256": "d70ac3aed60eb640591c5d19b42eb55cb6ee06d132af7ef9e18c39f5c187edb9",
-      "bytes": 31,
-      "raw_offset": "0x8da4e",
-      "loaded_address": "0x6844e",
-      "public_entry": "0x6844e",
-      "binary_offset": 211,
-      "le_pointers": 0
     },
     {
       "symbol": "fild_m32int",
