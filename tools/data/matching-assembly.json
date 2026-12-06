@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3625,
-  "unique_code_bytes": 121657,
+  "routines": 3624,
+  "unique_code_bytes": 121597,
   "le_pointers": 6275,
   "non_routine_code_spans": [
     {
@@ -5072,18 +5072,6 @@
       "public_entry": "0x6846d",
       "binary_offset": 242,
       "le_pointers": 3
-    },
-    {
-      "symbol": "fist_m32int",
-      "source": "src/runtime/fpu_integer_memory.asm",
-      "binary": "fpu_integer_memory.bin",
-      "sha256": "fb29b7c9e28f95ad6045ee78d49c5db0dfd25aa48efa39b1db15c79bb7a155e0",
-      "bytes": 60,
-      "raw_offset": "0x8daa7",
-      "loaded_address": "0x684a7",
-      "public_entry": "0x684a7",
-      "binary_offset": 300,
-      "le_pointers": 0
     },
     {
       "symbol": "extend_integer",

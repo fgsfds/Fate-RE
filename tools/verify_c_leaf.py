@@ -32484,6 +32484,7 @@ LEAVES.update({
     'fsubr_m64real_': (0x8dbb0, 35),
     'fdiv_m64real_': (0x8dbd3, 35),
     'fdivr_m64real_': (0x8dbf6, 35),
+    'fist_m32int_': (0x8daa7, 60),
     'fistp_m32int_': (0x8dae3, 36),
     'fistp_m16int_': (0x8deec, 48),
     'store_integer_low_dword_': (0x8df60, 36),

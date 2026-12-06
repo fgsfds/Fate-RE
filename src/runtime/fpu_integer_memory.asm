@@ -108,22 +108,6 @@ fild_m32int:
     call extend_integer
     jmp near decode_next
 
-fist_m32int:
-    lea ebx, [edi + ebp + 0x1c]
-    push dword [ebx]
-    push dword [ebx + 4]
-    push dword [ebx + 6]
-    lea eax, [edi + ebp + 0x1c]
-    mov dx, word ds:[byte ebp]
-    and dx, 0xc00
-    call round_to_integer
-    lea eax, [edi + ebp + 0x1c]
-    call pack_integer
-    mov dword es:[esi], eax
-    lea ebx, [edi + ebp + 0x1c]
-    pop dword [ebx + 6]
-    pop dword [ebx + 4]
-    pop dword [ebx]
-    jmp near decode_next
+    times 60 db 0 ; fist_m32int is supplied by C.
 
     times 36 db 0 ; fistp_m32int is supplied by C.

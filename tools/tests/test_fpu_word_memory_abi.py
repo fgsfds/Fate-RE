@@ -22,6 +22,26 @@ class FpuWordMemoryAbiTests(unittest.TestCase):
             'round_to_integer_with_control(address, rounding_control);', source
         )
 
+    def test_nonpopping_integer_store_preserves_extended_temporary(self):
+        root = Path(__file__).resolve().parents[2]
+        source = (root / 'src/runtime/fpu_integer_memory.c').read_text()
+        self.assertRegex(
+            source,
+            r'#pragma aux save_extended_integer_state =\s*'
+            r'[\s\S]*?"push dword ptr \[ebx\]"[\s\S]*?'
+            r'"push dword ptr \[ebx\+4\]"[\s\S]*?'
+            r'"push dword ptr \[ebx\+6\]"',
+        )
+        self.assertRegex(
+            source,
+            r'#pragma aux restore_extended_integer_state =\s*'
+            r'[\s\S]*?"pop dword ptr \[ebx\+6\]"[\s\S]*?'
+            r'"pop dword ptr \[ebx\+4\]"[\s\S]*?'
+            r'"pop dword ptr \[ebx\]"',
+        )
+        self.assertIn('save_extended_integer_state();', source)
+        self.assertIn('restore_extended_integer_state();', source)
+
 
 if __name__ == '__main__':
     unittest.main()
