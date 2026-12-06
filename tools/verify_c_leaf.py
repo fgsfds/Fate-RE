@@ -32476,6 +32476,12 @@ LEAVES.update({
     'fcomp_m32real_': (0x8d807, 28),
     'fcom_m64real_': (0x8db4d, 32),
     'fcomp_m64real_': (0x8db6d, 32),
+    'fadd_m64real_': (0x8db07, 35),
+    'fmul_m64real_': (0x8db2a, 35),
+    'fsub_m64real_': (0x8db8d, 35),
+    'fsubr_m64real_': (0x8dbb0, 35),
+    'fdiv_m64real_': (0x8dbd3, 35),
+    'fdivr_m64real_': (0x8dbf6, 35),
 })
 FUNCTION_ADDRESSES['decode_next'] = 0x67e50
 FUNCTION_ADDRESSES['compare_extended'] = 0x6973a
@@ -32486,6 +32492,10 @@ FUNCTION_ADDRESSES['mark_empty_and_pop'] = 0x68009
 FUNCTION_ADDRESSES['pack_double'] = 0x69cd7
 FUNCTION_ADDRESSES['extend_single'] = 0x69d9e
 FUNCTION_ADDRESSES['extend_double'] = 0x69bd8
+FUNCTION_ADDRESSES['add_extended'] = 0x69574
+FUNCTION_ADDRESSES['multiply_extended'] = 0x699a8
+FUNCTION_ADDRESSES['subtract_extended'] = 0x69566
+FUNCTION_ADDRESSES['divide_extended'] = 0x697d3
 FUNCTION_ADDRESSES['classify_x87'] = 0x6a2ea
 FUNCTION_ADDRESSES['round_to_integer'] = 0x69e63
 

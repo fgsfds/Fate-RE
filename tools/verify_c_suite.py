@@ -857,6 +857,12 @@ OBJECT_NAMES.update({
     'fcomp_m32real_': 'fcomsng',
     'fcom_m64real_': 'fcomdbl',
     'fcomp_m64real_': 'fcomdbl',
+    'fadd_m64real_': 'fpudam',
+    'fmul_m64real_': 'fpudam',
+    'fsub_m64real_': 'fpudsv',
+    'fsubr_m64real_': 'fpudsv',
+    'fdiv_m64real_': 'fpudsv',
+    'fdivr_m64real_': 'fpudsv',
     'fnstcw_': 'fpuentr',
 })
 
@@ -6508,6 +6514,8 @@ GROUPS = {
     'fpudstr': (42, ('fst_m64real_', 'fstp_m64real_')),
     'fcomsng': (56, ('fcom_m32real_', 'fcomp_m32real_')),
     'fcomdbl': (64, ('fcom_m64real_', 'fcomp_m64real_')),
+    'fpudam': (70, ('fadd_m64real_', 'fmul_m64real_')),
+    'fpudsv': (140, ('fsub_m64real_', 'fsubr_m64real_', 'fdiv_m64real_', 'fdivr_m64real_')),
     'rtthunk': (32, DOS_RUNTIME_TRANSFERS),
     'exitwrap': (46, DOS_EXIT_WRAPPERS),
     'printfmt': (84, FORMATTED_OUTPUT),

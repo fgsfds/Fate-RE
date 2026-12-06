@@ -1014,3 +1014,5 @@ runtime/fpu_single_stores fpustor
 runtime/fpu_double_stores fpudstr
 runtime/fpu_single_compare fcomsng
 runtime/fpu_double_compare fcomdbl
+runtime/fpu_double_add_mul fpudam
+runtime/fpu_double_sub_div fpudsv
