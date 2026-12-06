@@ -70,3 +70,16 @@ void fnclex(void)
     clear_x87_exceptions();
     decode_next();
 }
+
+unsigned short current_control_word(void);
+#pragma aux current_control_word = "db 3eh,66h,8bh,45h,00h" value [ax] modify exact [];
+
+void store_control_word_es_esi(unsigned short value);
+#pragma aux store_control_word_es_esi = "db 26h,66h,89h,06h" parm [ax] modify exact [];
+
+void fnstcw(void)
+{
+    unsigned short control = current_control_word();
+    store_control_word_es_esi(control);
+    decode_next();
+}

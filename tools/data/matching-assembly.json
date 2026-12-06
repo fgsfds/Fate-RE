@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3664,
-  "unique_code_bytes": 122783,
+  "routines": 3663,
+  "unique_code_bytes": 122769,
   "le_pointers": 6275,
   "non_routine_code_spans": [
     {
@@ -5743,18 +5743,6 @@
       "loaded_address": "0x68359",
       "public_entry": "0x68359",
       "binary_offset": 428,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "fnstcw",
-      "source": "src/runtime/fpu_single_memory.asm",
-      "binary": "fpu_single_memory.bin",
-      "sha256": "aea067f51c49945c5ef1c074379b18af78a19e1532db164b7bc12078b6e5a162",
-      "bytes": 14,
-      "raw_offset": "0x8d96d",
-      "loaded_address": "0x6836d",
-      "public_entry": "0x6836d",
-      "binary_offset": 448,
       "le_pointers": 0
     },
     {
