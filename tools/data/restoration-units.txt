@@ -1006,3 +1006,4 @@ fate/prepare_loaded_board_sprite_fields bdzfld /4r /s /or /bt=dos
 fate/interact_vertical_prefix spihit /4r /s /or /bt=dos
 runtime/fpu_register_handlers fpuentr
 runtime/fpu_status_store fpuwmem
+runtime/fpu_compare_sti fcomsti

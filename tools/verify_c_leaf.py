@@ -32464,8 +32464,11 @@ LEAVES.update({
     'fnclex_': (0x8e637, 12),
     'fnstcw_': (0x8d96d, 14),
     'fnstsw_m16_': (0x8dd58, 14),
+    'fcom_sti_': (0x8dfe0, 18),
 })
 FUNCTION_ADDRESSES['decode_next'] = 0x67e50
+FUNCTION_ADDRESSES['compare_extended'] = 0x6973a
+FUNCTION_ADDRESSES['update_flags'] = 0x68044
 FUNCTION_ADDRESSES['classify_x87'] = 0x6a2ea
 FUNCTION_ADDRESSES['round_to_integer'] = 0x69e63
 

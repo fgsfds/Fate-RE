@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 9917,
-  "unique_code_bytes": 291884,
+  "routines": 9918,
+  "unique_code_bytes": 291902,
   "le_pointers": 16274,
   "non_routine_code_spans": [
     {
@@ -94887,6 +94887,16 @@
       "raw_offset": "0x8dfb1",
       "loaded_address": "0x689b1",
       "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "fcom_sti_",
+      "object": "fcomsti.obj",
+      "object_sha256": "d10a2f74fcbf06f3adb5b9b53d0e763a443cb7d0079c20077544b6d03ab4c478",
+      "sha256": "da61399d8e0767876a8b9a185f8f01b694cf98ad68264b1d4f33a9dbf61ebecd",
+      "raw_offset": "0x8dfe0",
+      "loaded_address": "0x689e0",
+      "bytes": 18,
       "le_pointers": 0
     },
     {
