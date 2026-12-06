@@ -32485,6 +32485,7 @@ LEAVES.update({
     'fdiv_m64real_': (0x8dbd3, 35),
     'fdivr_m64real_': (0x8dbf6, 35),
     'fistp_m32int_': (0x8dae3, 36),
+    'fistp_m16int_': (0x8deec, 48),
     'store_integer_low_dword_': (0x8df60, 36),
 })
 FUNCTION_ADDRESSES['decode_next'] = 0x67e50

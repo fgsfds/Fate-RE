@@ -144,22 +144,7 @@ store_word:
     pop dword [ebx]
     jmp near decode_next
 
-fistp_m16int:
-    lea eax, [edi + ebp + 0x1c]
-    mov dx, word ds:[byte ebp]
-    and dx, 0xc00
-    call round_to_integer
-    lea eax, [edi + ebp + 0x1c]
-    call pack_signed
-    db 0x8b, 0xd0 ; MOV edx, eax uses the register-destination opcode.
-    cwde
-    db 0x3b, 0xc2 ; CMP eax, edx uses the register-destination opcode.
-    je short store_word_and_pop
-    mov ax, 0x8000
-
-store_word_and_pop:
-    mov word es:[esi], ax
-    jmp near mark_empty_and_pop
+times 48 db 0 ; fistp_m16int is supplied by C.
 
 skip_bcd_load:
     jmp near decode_next
