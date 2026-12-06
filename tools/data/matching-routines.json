@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 9910,
-  "unique_code_bytes": 291778,
+  "routines": 9911,
+  "unique_code_bytes": 291802,
   "le_pointers": 16274,
   "non_routine_code_spans": [
     {
@@ -94877,6 +94877,16 @@
       "raw_offset": "0x8e13b",
       "loaded_address": "0x68b3b",
       "bytes": 14,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "frndint_",
+      "object": "fpuentr.obj",
+      "object_sha256": "925bfea6cf8df70b8c118b5cfb46636ca2ec50d323a68ab2bb39184e3d86a8ee",
+      "sha256": "626f99eeb02a8150d2111fb2a5ee53c0723d8797036a725506f9fe3877653e35",
+      "raw_offset": "0x8eacd",
+      "loaded_address": "0x694cd",
+      "bytes": 24,
       "le_pointers": 0
     },
     {

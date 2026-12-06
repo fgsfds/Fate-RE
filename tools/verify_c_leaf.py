@@ -32457,9 +32457,11 @@ LEAVES.update({
     'fnop_': (0x8dfb1, 5),
     'skip_register_operation_': (0x8df84, 5),
     'fxam_': (0x8e13b, 14),
+    'frndint_': (0x8eacd, 24),
 })
 FUNCTION_ADDRESSES['decode_next'] = 0x67e50
 FUNCTION_ADDRESSES['classify_x87'] = 0x6a2ea
+FUNCTION_ADDRESSES['round_to_integer'] = 0x69e63
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

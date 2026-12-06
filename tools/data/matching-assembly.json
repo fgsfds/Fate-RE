@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3669,
-  "unique_code_bytes": 122861,
+  "routines": 3668,
+  "unique_code_bytes": 122837,
   "le_pointers": 6275,
   "non_routine_code_spans": [
     {
@@ -4268,18 +4268,6 @@
       "public_entry": "0x694a3",
       "binary_offset": 801,
       "le_pointers": 1
-    },
-    {
-      "symbol": "frndint",
-      "source": "src/runtime/fpu_register_pop.asm",
-      "binary": "fpu_register_pop.bin",
-      "sha256": "626f99eeb02a8150d2111fb2a5ee53c0723d8797036a725506f9fe3877653e35",
-      "bytes": 24,
-      "raw_offset": "0x8eacd",
-      "loaded_address": "0x694cd",
-      "public_entry": "0x694cd",
-      "binary_offset": 843,
-      "le_pointers": 0
     },
     {
       "symbol": "fscale",
