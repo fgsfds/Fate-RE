@@ -105,6 +105,7 @@ runtime/fpu_address_absolute absaddr /4r /s /or /bt=dos
 runtime/cosine_extended cosine /4r /s /or /os /bt=dos
 runtime/tangent_extended tanext /4r /s /or /os /bt=dos
 runtime/extend_single_store expstr /4r /s /or /os /bt=dos
+runtime/fpu_d9_constant_pi d9pi /4r /s /or /bt=dos
 runtime/fpu_round_single_store rndsst /4r /s /or /os /bt=dos
 runtime/uppercase_strings rtstr
 runtime/string_format_helpers strmore

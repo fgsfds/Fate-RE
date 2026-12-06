@@ -31,3 +31,39 @@ void store_extended_value_ecx(volatile ExtendedValue *destination,
     destination->high = high;
     destination->exponent = exponent;
 }
+
+extern void store_d9_l2t(volatile ExtendedValue *destination);
+#pragma aux store_d9_l2t parm routine [esi] modify exact [];
+void store_d9_l2t(volatile ExtendedValue *destination)
+{
+    destination->low = 0xcd1b8afeUL;
+    destination->high = 0xd49a784bUL;
+    destination->exponent = 0x4000U;
+}
+
+extern void store_d9_l2e(volatile ExtendedValue *destination);
+#pragma aux store_d9_l2e parm routine [esi] modify exact [];
+void store_d9_l2e(volatile ExtendedValue *destination)
+{
+    destination->low = 0x5c17f0bcUL;
+    destination->high = 0xb8aa3b29UL;
+    destination->exponent = 0x3fffU;
+}
+
+extern void store_d9_lg2(volatile ExtendedValue *destination);
+#pragma aux store_d9_lg2 parm routine [esi] modify exact [];
+void store_d9_lg2(volatile ExtendedValue *destination)
+{
+    destination->low = 0xfbcff799UL;
+    destination->high = 0x9a209a84UL;
+    destination->exponent = 0x3ffdU;
+}
+
+extern void store_d9_ln2(volatile ExtendedValue *destination);
+#pragma aux store_d9_ln2 parm routine [esi] modify exact [];
+void store_d9_ln2(volatile ExtendedValue *destination)
+{
+    destination->low = 0xd1cf79acUL;
+    destination->high = 0xb17217f7UL;
+    destination->exponent = 0x3ffeU;
+}

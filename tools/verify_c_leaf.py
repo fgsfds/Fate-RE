@@ -33043,3 +33043,20 @@ FUNCTION_ADDRESSES['setup_software_framebuffer_'] = 0x44087
 CODE_OFFSETS['setup_software_framebuffer_'] = 0x69687
 LEAF_CODE_SLICES['setup_software_framebuffer_'] = ('setup_software_framebuffer_', 0, 0x26, 39)
 LEAVES['setup_software_framebuffer_'] = (0x69687, 0x26)
+
+# D9 constant handlers enter through an assembly ABI prefix, then execute the
+# verified Watcom C writeback before returning to an assembly continuation.
+_D9_CONSTANT_STORES = {
+    'store_d9_l2t_': (0x68be1, 0x8e1e1),
+    'store_d9_l2e_': (0x68c26, 0x8e226),
+    'store_d9_pi_': (0x68c6b, 0x8e26b),
+    'store_d9_lg2_': (0x68cb0, 0x8e2b0),
+    'store_d9_ln2_': (0x68cf5, 0x8e2f5),
+}
+for _symbol, (_loaded, _raw) in _D9_CONSTANT_STORES.items():
+    FUNCTION_ADDRESSES[_symbol] = _loaded
+    CODE_OFFSETS[_symbol] = _raw
+    LEAVES[_symbol] = (_raw, 19)
+    LEAF_CODE_SLICES[_symbol] = (_symbol, 0, 19, 20)
+    LEAF_CONTEXT_SUFFIXES[_symbol] = b'\xc3'
+    LEAF_CONTEXT_FIXUPS[_symbol] = {}

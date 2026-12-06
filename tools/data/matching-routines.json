@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 9973,
-  "unique_code_bytes": 294209,
+  "routines": 9978,
+  "unique_code_bytes": 294304,
   "le_pointers": 16307,
   "non_routine_code_spans": [
     {
@@ -95457,6 +95457,56 @@
       "raw_offset": "0x8e13b",
       "loaded_address": "0x68b3b",
       "bytes": 14,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "store_d9_l2t_",
+      "object": "expstr.obj",
+      "object_sha256": "53607095ca79bfcb6e09e773a37cc61f744af2da5a67ce727ab96fcd41ebcf7c",
+      "sha256": "53bf097bd5b0ee7721a62512b43296b03df9f9847d1094b434ed5933172a9cd9",
+      "raw_offset": "0x8e1e1",
+      "loaded_address": "0x68be1",
+      "bytes": 19,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "store_d9_l2e_",
+      "object": "expstr.obj",
+      "object_sha256": "53607095ca79bfcb6e09e773a37cc61f744af2da5a67ce727ab96fcd41ebcf7c",
+      "sha256": "95a90cb823e7c0e3be78619f0f9e51e7630f8cd1df9e90eb04a018404032792c",
+      "raw_offset": "0x8e226",
+      "loaded_address": "0x68c26",
+      "bytes": 19,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "store_d9_pi_",
+      "object": "d9pi.obj",
+      "object_sha256": "7e762543516b93798146316e5eadf6eff2c17bb40165a7437c83ba0bb5a74f76",
+      "sha256": "f16459d7b828b1c6655413d6dca596577752e68d2b89edaa591127734bdf5b79",
+      "raw_offset": "0x8e26b",
+      "loaded_address": "0x68c6b",
+      "bytes": 19,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "store_d9_lg2_",
+      "object": "expstr.obj",
+      "object_sha256": "53607095ca79bfcb6e09e773a37cc61f744af2da5a67ce727ab96fcd41ebcf7c",
+      "sha256": "bb73c0429f3fcbffa0c9149f75dca3d2373343247bba189703c9c41bfee4be11",
+      "raw_offset": "0x8e2b0",
+      "loaded_address": "0x68cb0",
+      "bytes": 19,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "store_d9_ln2_",
+      "object": "expstr.obj",
+      "object_sha256": "53607095ca79bfcb6e09e773a37cc61f744af2da5a67ce727ab96fcd41ebcf7c",
+      "sha256": "249ccccb9436ca50181adfc002c850a3a4aa9b3e6f5357da575fb24e256e24ea",
+      "raw_offset": "0x8e2f5",
+      "loaded_address": "0x68cf5",
+      "bytes": 19,
       "le_pointers": 0
     },
     {

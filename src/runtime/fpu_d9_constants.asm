@@ -74,21 +74,42 @@ fld1:
     mov word [esi + 8], 0x3fff
     jmp near decode_next
 
-%macro load_constant 4
-%1:
+section .fldl2t_prefix align=1 vstart=0x68bb4 follows=.text
+fldl2t:
     push_slot
-    mov dword [esi], %2
-    mov dword [esi + 4], %3
-    mov word [esi + 8], %4
+section .fldl2t_suffix align=1 vstart=0x68bf4 follows=.fldl2t_prefix
+fldl2t_suffix:
     jmp near decode_next
-%endmacro
 
-load_constant fldl2t, 0xcd1b8afe, 0xd49a784b, 0x4000
-load_constant fldl2e, 0x5c17f0bc, 0xb8aa3b29, 0x3fff
-load_constant fldpi,  0x2168c235, 0xc900daa2, 0x4000
-load_constant fldlg2, 0xfbcff799, 0x9a209a84, 0x3ffd
-load_constant fldln2, 0xd1cf79ac, 0xb17217f7, 0x3ffe
+section .fldl2e_prefix align=1 vstart=0x68bf9 follows=.fldl2t_suffix
+fldl2e:
+    push_slot
+section .fldl2e_suffix align=1 vstart=0x68c39 follows=.fldl2e_prefix
+fldl2e_suffix:
+    jmp near decode_next
 
+section .fldpi_prefix align=1 vstart=0x68c3e follows=.fldl2e_suffix
+fldpi:
+    push_slot
+section .fldpi_suffix align=1 vstart=0x68c7e follows=.fldpi_prefix
+fldpi_suffix:
+    jmp near decode_next
+
+section .fldlg2_prefix align=1 vstart=0x68c83 follows=.fldpi_suffix
+fldlg2:
+    push_slot
+section .fldlg2_suffix align=1 vstart=0x68cc3 follows=.fldlg2_prefix
+fldlg2_suffix:
+    jmp near decode_next
+
+section .fldln2_prefix align=1 vstart=0x68cc8 follows=.fldlg2_suffix
+fldln2:
+    push_slot
+section .fldln2_suffix align=1 vstart=0x68d08 follows=.fldln2_prefix
+fldln2_suffix:
+    jmp near decode_next
+
+section .fldz align=1 vstart=0x68d0d follows=.fldln2_suffix
 fldz:
     push_slot
     db 0x2b, 0xc0 ; SUB EAX, EAX uses the register-destination opcode.
