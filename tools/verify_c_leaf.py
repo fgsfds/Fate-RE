@@ -33026,3 +33026,12 @@ LEAVES.update({
     'ficom_m16int_': (0x8dda8, 30),
     'ficomp_m16int_': (0x8ddc6, 30),
 })
+# Ghidra-identified VESA mode-list copy loop.
+FUNCTION_ADDRESSES['copy_vesa_mode_list_'] = 0x43dbe
+CODE_OFFSETS['copy_vesa_mode_list_'] = 0x693be
+LEAF_CODE_SLICES['copy_vesa_mode_list_'] = ('copy_vesa_mode_list_', 0, 0x1b, 28)
+LEAF_SECTION_BRANCHES['copy_vesa_mode_list_'] = (28, 27, {
+    0x06: (b'\x74', 0x16, 0x16),
+    0x14: (b'\xeb', 0, 0),
+})
+LEAVES['copy_vesa_mode_list_'] = (0x693be, 0x1b)

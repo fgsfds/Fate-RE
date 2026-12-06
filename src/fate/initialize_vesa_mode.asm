@@ -1,6 +1,5 @@
 ; Initialize VESA mode.
 BITS 32
-ORG 0x43d0c
 
 vesa_request_signature equ 0x19e2
 vesa_reply_signature equ 0x19e7
@@ -40,6 +39,8 @@ video_height equ 0x286b7c
 use_software_framebuffer equ 0x286b84
 framebuffer_offset equ 0x288116
 framebuffer_selector equ 0x28811a
+
+section .initialize_vesa_prefix align=1 vstart=0x43d0c follows=.text
 
 initialize_vesa_mode:
     push ebx
@@ -90,18 +91,7 @@ initialize_vesa_mode:
     add eax, edx
     mov edx, vesa_mode_list
 
-.branch_43dbe:
-    movsx ebx, word [eax]
-    cmp ebx, -1
-    jz short .branch_43dd4
-    mov bx, [eax]
-    add eax, 0x2
-    mov [edx], bx
-    add edx, 0x2
-    jmp short .branch_43dbe
-
-.branch_43dd4:
-    mov word [edx], 0xffff
+section .initialize_vesa_suffix align=1 vstart=0x43dd9 follows=.initialize_vesa_prefix
 
 .branch_43dd9:
     mov ebx, vesa_mode_list

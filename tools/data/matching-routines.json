@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 9971,
-  "unique_code_bytes": 294144,
+  "routines": 9972,
+  "unique_code_bytes": 294171,
   "le_pointers": 16301,
   "non_routine_code_spans": [
     {
@@ -41038,6 +41038,16 @@
       "loaded_address": "0x43b71",
       "bytes": 411,
       "le_pointers": 6
+    },
+    {
+      "symbol": "copy_vesa_mode_list_",
+      "object": "vesainit.obj",
+      "object_sha256": "7afa38fef47fe58afe24348591c8d89eb197f6b9f8374c10076c7298cfc928bc",
+      "sha256": "1b86c6edca4fb579ceac423483f63b60614f192543ca508fbde364b0e1089551",
+      "raw_offset": "0x693be",
+      "loaded_address": "0x43dbe",
+      "bytes": 27,
+      "le_pointers": 0
     },
     {
       "symbol": "set_vesa_dac_width_",
