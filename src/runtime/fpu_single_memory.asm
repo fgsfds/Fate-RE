@@ -19,44 +19,7 @@ previous_top equ 0x67a50 - 0x10000
 top_bits equ 0x67a52 - 0x10000
 tag_clear equ 0x67a9e - 0x10000
 
-%macro load_operand 0
-    mov eax, es:[esi]
-    lea edx, [ebp + 0x6c]
-    call extend_single
-%endmacro
-
-%macro arithmetic 3
-%1:
-    load_operand
-    %if %3
-        lea eax, [ebp + 0x6c]
-        lea edx, [edi + ebp + 0x1c]
-    %else
-        lea eax, [edi + ebp + 0x1c]
-        lea edx, [ebp + 0x6c]
-    %endif
-    lea ebx, [edi + ebp + 0x1c]
-    call %2
-    jmp dword ds:[ebp + 0x76]
-%endmacro
-
-%macro compare_operand 2
-%1:
-    load_operand
-    lea eax, [edi + ebp + 0x1c]
-    lea edx, [ebp + 0x6c]
-    call compare_extended
-    jmp near %2
-%endmacro
-
-arithmetic fadd_m32real, add_extended, 0
-arithmetic fmul_m32real, multiply_extended, 0
-compare_operand fcom_m32real, update_flags
-compare_operand fcomp_m32real, update_flags_pop
-arithmetic fsub_m32real, subtract_extended, 0
-arithmetic fsubr_m32real, subtract_extended, 1
-arithmetic fdiv_m32real, divide_extended, 0
-arithmetic fdivr_m32real, divide_extended, 1
+    times 242 db 0 ; Single-precision arithmetic handlers are supplied by C.
 
 fld_m32real:
     movzx edi, word cs:[edi + previous_top]

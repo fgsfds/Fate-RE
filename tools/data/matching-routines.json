@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 9955,
-  "unique_code_bytes": 293042,
+  "routines": 9961,
+  "unique_code_bytes": 293228,
   "le_pointers": 16274,
   "non_routine_code_spans": [
     {
@@ -94850,6 +94850,26 @@
       "le_pointers": 0
     },
     {
+      "symbol": "fadd_m32real_",
+      "object": "fpu1ar.obj",
+      "object_sha256": "785b54abd71f74932aa60f15b8cfc5ba38bb60912d29848583d2f520ac999c8b",
+      "sha256": "cf47b32a935ac43e8a691e1a9fd43ff50ea64e903ddd445533f96ef8dcb68770",
+      "raw_offset": "0x8d7ad",
+      "loaded_address": "0x681ad",
+      "bytes": 31,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "fmul_m32real_",
+      "object": "fpu1ar.obj",
+      "object_sha256": "785b54abd71f74932aa60f15b8cfc5ba38bb60912d29848583d2f520ac999c8b",
+      "sha256": "f710f7039e2e31f0ce6d8d7a34f94d62c512e629e7abc8d3bb54e9c28358c9af",
+      "raw_offset": "0x8d7cc",
+      "loaded_address": "0x681cc",
+      "bytes": 31,
+      "le_pointers": 0
+    },
+    {
       "symbol": "fcom_m32real_",
       "object": "fcomsng.obj",
       "object_sha256": "92369918c94308153fd56e6a47edb2dcd1fb8bd84310b2c318b76126cda0e891",
@@ -94867,6 +94887,46 @@
       "raw_offset": "0x8d807",
       "loaded_address": "0x68207",
       "bytes": 28,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "fsub_m32real_",
+      "object": "fpu1ar.obj",
+      "object_sha256": "785b54abd71f74932aa60f15b8cfc5ba38bb60912d29848583d2f520ac999c8b",
+      "sha256": "5e10a8b7a6be77f859f390285a996a87a09db3c88b4d39ea421eeabf38f61165",
+      "raw_offset": "0x8d823",
+      "loaded_address": "0x68223",
+      "bytes": 31,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "fsubr_m32real_",
+      "object": "fpu1ar.obj",
+      "object_sha256": "785b54abd71f74932aa60f15b8cfc5ba38bb60912d29848583d2f520ac999c8b",
+      "sha256": "a6778a6603581c7e3cf3996f4ffa72b70c7175dd9344b4dfcfcf974e9313b573",
+      "raw_offset": "0x8d842",
+      "loaded_address": "0x68242",
+      "bytes": 31,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "fdiv_m32real_",
+      "object": "fpu1ar.obj",
+      "object_sha256": "785b54abd71f74932aa60f15b8cfc5ba38bb60912d29848583d2f520ac999c8b",
+      "sha256": "88af918876e06274c54567e5e9eaae434a41b56431333f650bd864bb25864c7a",
+      "raw_offset": "0x8d861",
+      "loaded_address": "0x68261",
+      "bytes": 31,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "fdivr_m32real_",
+      "object": "fpu1ar.obj",
+      "object_sha256": "785b54abd71f74932aa60f15b8cfc5ba38bb60912d29848583d2f520ac999c8b",
+      "sha256": "989c75cd06dc1606a56573985553084f34af0899e81e15b0fb28e3c78c064400",
+      "raw_offset": "0x8d880",
+      "loaded_address": "0x68280",
+      "bytes": 31,
       "le_pointers": 0
     },
     {

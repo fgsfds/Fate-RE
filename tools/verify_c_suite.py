@@ -821,6 +821,10 @@ CONFIGURE_FPU = ('configure_fpu_',)
 OBJECT_NAMES.update(dict.fromkeys(CONFIGURE_FPU, 'fpu'))
 OBJECT_NAMES['fistp_m32int_'] = 'fpuimm'
 OBJECT_NAMES['fist_m32int_'] = 'fpuimm'
+OBJECT_NAMES.update(dict.fromkeys((
+    'fadd_m32real_', 'fmul_m32real_', 'fsub_m32real_',
+    'fsubr_m32real_', 'fdiv_m32real_', 'fdivr_m32real_',
+), 'fpu1ar'))
 OBJECT_NAMES['fistp_m16int_'] = 'fpwm16c'
 OBJECT_NAMES['store_integer_low_dword_'] = 'fpwmemc'
 OBJECT_NAMES.update(dict.fromkeys(RELEASE_DOS_SELECTOR, 'rds'))
