@@ -828,6 +828,7 @@ OBJECT_NAMES.update(dict.fromkeys((
 ), 'fpu1ar'))
 OBJECT_NAMES['fistp_m16int_'] = 'fpwm16c'
 OBJECT_NAMES['fist_m16int_'] = 'fpwm16c'
+OBJECT_NAMES['fild_m16int_'] = 'fpwm16c'
 OBJECT_NAMES['store_integer_low_dword_'] = 'fpwmemc'
 OBJECT_NAMES.update(dict.fromkeys(RELEASE_DOS_SELECTOR, 'rds'))
 OBJECT_NAMES.update(dict.fromkeys(SET_DRIVER_CALLBACK, 'sdc'))

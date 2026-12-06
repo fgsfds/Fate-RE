@@ -78,3 +78,49 @@ void fist_m16int(void)
     restore_extended_integer_state();
     dispatch_next_fpu_instruction();
 }
+
+extern const unsigned short x87_previous_top[], x87_top_bits[], x87_tag_clear[];
+
+RegisterWord previous_integer_top(RegisterWord top);
+#pragma aux previous_integer_top = \
+    "movzx edi,word ptr cs:[edi+x87_previous_top]" \
+    parm [edi] value [edi] modify exact [edi];
+
+void update_integer_top_status(RegisterWord top);
+#pragma aux update_integer_top_status = "db 2eh" \
+    "mov bx,word ptr [edi+x87_top_bits]" "db 3eh" \
+    "and word ptr [ebp+4],0c7ffh" "db 3eh" \
+    "or word ptr [ebp+4],bx" parm [edi] modify exact [ebx];
+
+void clear_previous_integer_tag(RegisterWord top);
+#pragma aux clear_previous_integer_tag = "db 2eh" \
+    "mov bx,word ptr [edi+x87_tag_clear]" "db 3eh" \
+    "and word ptr [ebp+8],bx" parm [edi] modify exact [ebx];
+
+RegisterWord current_integer_word_operand_from_es(void);
+#pragma aux current_integer_word_operand_from_es = \
+    "db 26h,66h,8bh,06h" "cwde" value [eax] modify exact [eax];
+
+RegisterWord current_integer_top_address_edx(RegisterWord top);
+#pragma aux current_integer_top_address_edx = "lea edx,[edi+ebp*1+1ch]" \
+    parm [edi] value [edx] modify exact [edx];
+
+extern void extend_integer_for_fild(RegisterWord value, RegisterWord destination);
+#pragma aux extend_integer_for_fild "extend_integer" parm [eax] [edx] \
+    modify exact [eax ebx ecx edx];
+
+void fild_m16int(RegisterWord top);
+#pragma aux fild_m16int parm [edi] aborts \
+    modify exact [eax ebx ecx edx edi];
+void fild_m16int(RegisterWord top)
+{
+    RegisterWord operand, destination;
+
+    top = previous_integer_top(top);
+    update_integer_top_status(top);
+    clear_previous_integer_tag(top);
+    operand = current_integer_word_operand_from_es();
+    destination = current_integer_top_address_edx(top);
+    extend_integer_for_fild(operand, destination);
+    dispatch_next_fpu_instruction();
+}

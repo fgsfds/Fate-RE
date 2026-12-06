@@ -4176,7 +4176,6 @@ ROUTINES = [
     ('fisubr_m16int', 'runtime/fpu_word_memory.asm', 'fpu_word_memory.bin', 0x68805, 33, {}),
     ('fidiv_m16int', 'runtime/fpu_word_memory.asm', 'fpu_word_memory.bin', 0x68826, 33, {}),
     ('fidivr_m16int', 'runtime/fpu_word_memory.asm', 'fpu_word_memory.bin', 0x68847, 33, {}),
-    ('fild_m16int', 'runtime/fpu_word_memory.asm', 'fpu_word_memory.bin', 0x68868, 60, {0x4: 0x67a50, 0xc: 0x67a52, 0x20: 0x67a9e}),
     ('skip_bcd_load', 'runtime/fpu_word_memory.asm', 'fpu_word_memory.bin', 0x6891c, 5, {}),
     ('load_integer_low_dword', 'runtime/fpu_word_memory.asm', 'fpu_word_memory.bin', 0x68921, 58, {0x4: 0x67a50, 0xc: 0x67a52, 0x20: 0x67a9e}),
     ('pop_without_bcd_store', 'runtime/fpu_word_memory.asm', 'fpu_word_memory.bin', 0x6895b, 5, {}),
