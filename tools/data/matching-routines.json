@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 9962,
-  "unique_code_bytes": 293286,
-  "le_pointers": 16277,
+  "routines": 9963,
+  "unique_code_bytes": 293344,
+  "le_pointers": 16280,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -95048,6 +95048,16 @@
       "loaded_address": "0x6844e",
       "bytes": 31,
       "le_pointers": 0
+    },
+    {
+      "symbol": "fild_m32int_",
+      "object": "fpuimm.obj",
+      "object_sha256": "6c0f35a5c1ae101560e4bbf5e2a36b1c5c188b125bc0c4d69c2fc8cf2de77116",
+      "sha256": "8587476dc4ff9a35fb409f0d8674fd4919dd1a7f963dc013586194d59999547f",
+      "raw_offset": "0x8da6d",
+      "loaded_address": "0x6846d",
+      "bytes": 58,
+      "le_pointers": 3
     },
     {
       "symbol": "fist_m32int_",

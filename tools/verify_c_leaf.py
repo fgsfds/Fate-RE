@@ -32495,6 +32495,7 @@ LEAVES.update({
     'fdivr_m32real_': (0x8d880, 31),
     'fist_m32int_': (0x8daa7, 60),
     'fistp_m32int_': (0x8dae3, 36),
+    'fild_m32int_': (0x8da6d, 58),
     'fistp_m16int_': (0x8deec, 48),
     'store_integer_low_dword_': (0x8df60, 36),
 })

@@ -96,17 +96,7 @@ fidivr_m32int:
     call divide_extended
     jmp dword ds:[ebp + 0x76]
 
-fild_m32int:
-    movzx edi, word cs:[edi + previous_top]
-    mov bx, word cs:[edi + top_bits]
-    and word ds:[ebp + 4], 0xc7ff
-    or word ds:[ebp + 4], bx
-    mov bx, word cs:[edi + tag_clear]
-    and word ds:[ebp + 8], bx
-    mov eax, dword es:[esi]
-    lea edx, [edi + ebp + 0x1c]
-    call extend_integer
-    jmp near decode_next
+    times 58 db 0 ; fild_m32int is supplied by fpu_integer_memory.c.
 
     times 60 db 0 ; fist_m32int is supplied by C.
 

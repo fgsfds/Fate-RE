@@ -39,6 +39,10 @@ before repeating a matrix.
   compatible with `void(long)`. GetSP copies ESP to a GPR; explicit ESP formals
   fail E1122, and condition plus JMP expands the six-byte JE. Resolve the
   type-compatible frame interface first.
+- **`fldcw`:** A `/4r /s /or /bt=dos` C if/else merged the mutually exclusive DS
+  stores, yielding 57/64 bytes; the first mismatch was the branch displacement
+  at +0x12. Next test a truthful volatile/order constraint that keeps each store
+  within its branch. `work/fldcw-c-probe/fpu1ar.obj`.
 
 - **Player initialization EBP zero:** a six-live-value initializer preserves
   the real inputs but caches the index in EBP, then emits XOR EDX and a DX

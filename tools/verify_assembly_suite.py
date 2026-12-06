@@ -4206,7 +4206,6 @@ ROUTINES = [
     ('fisubr_m32int', 'runtime/fpu_integer_memory.asm', 'fpu_integer_memory.bin', 0x68410, 31, {}),
     ('fidiv_m32int', 'runtime/fpu_integer_memory.asm', 'fpu_integer_memory.bin', 0x6842f, 31, {}),
     ('fidivr_m32int', 'runtime/fpu_integer_memory.asm', 'fpu_integer_memory.bin', 0x6844e, 31, {}),
-    ('fild_m32int', 'runtime/fpu_integer_memory.asm', 'fpu_integer_memory.bin', 0x6846d, 58, {4: 0x67a50, 0xc: 0x67a52, 0x20: 0x67a9e}),
     ('extend_integer', 'runtime/fpu_extend_values.asm', 'fpu_extend_values.bin', 0x69b92, 70, {}),
     ('extend_double', 'runtime/fpu_extend_values.asm', 'fpu_extend_values.bin', 0x69bd8, 128, {}),
     ('pack_signed_integer', 'runtime/fpu_pack_integer.asm', 'fpu_pack_integer.bin', 0x69b23, 5, {}),
