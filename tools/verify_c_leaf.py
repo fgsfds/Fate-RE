@@ -32466,10 +32466,13 @@ LEAVES.update({
     'fnstsw_m16_': (0x8dd58, 14),
     'fcom_sti_': (0x8dfe0, 18),
     'fucom_sti_': (0x8e732, 18),
+    'fcomp_sti_': (0x8dff2, 18),
+    'fucomp_sti_': (0x8e744, 18),
 })
 FUNCTION_ADDRESSES['decode_next'] = 0x67e50
 FUNCTION_ADDRESSES['compare_extended'] = 0x6973a
 FUNCTION_ADDRESSES['update_flags'] = 0x68044
+FUNCTION_ADDRESSES['update_flags_pop'] = 0x67ff2
 FUNCTION_ADDRESSES['classify_x87'] = 0x6a2ea
 FUNCTION_ADDRESSES['round_to_integer'] = 0x69e63
 

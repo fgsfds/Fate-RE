@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 9919,
-  "unique_code_bytes": 291920,
+  "routines": 9921,
+  "unique_code_bytes": 291956,
   "le_pointers": 16274,
   "non_routine_code_spans": [
     {
@@ -94900,6 +94900,16 @@
       "le_pointers": 0
     },
     {
+      "symbol": "fcomp_sti_",
+      "object": "fcpsti.obj",
+      "object_sha256": "ea777e449c27382e739ab28baf06de6d3073aa434672a419e7297ee8018263ce",
+      "sha256": "6ffc2d4fe34abc1c34b8a9279f1260f81e79fb390518b737e7545ce40544b9d4",
+      "raw_offset": "0x8dff2",
+      "loaded_address": "0x689f2",
+      "bytes": 18,
+      "le_pointers": 0
+    },
+    {
       "symbol": "fchs_",
       "object": "fpuentr.obj",
       "object_sha256": "8ae56648337278f85535a59a76bd9cbe8ca60d089135cced385d3a2f524ee9d7",
@@ -94946,6 +94956,16 @@
       "sha256": "742029042d2f94128c63ce13343bf41a3baabd9b426d3ddb414f2fb7d090281c",
       "raw_offset": "0x8e732",
       "loaded_address": "0x69132",
+      "bytes": 18,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "fucomp_sti_",
+      "object": "fucpsti.obj",
+      "object_sha256": "d5e20d396b5d0c6796c2aa8a7f0d2d34a2df63dde2d500e8951e93e0cefbd77d",
+      "sha256": "9dcebd1f698ebe7175628eefa4f2122de0dcfe1d2f33785c3c3417d8c09eb56d",
+      "raw_offset": "0x8e744",
+      "loaded_address": "0x69144",
       "bytes": 18,
       "le_pointers": 0
     },

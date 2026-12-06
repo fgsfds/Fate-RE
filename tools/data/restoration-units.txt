@@ -1008,3 +1008,5 @@ runtime/fpu_register_handlers fpuentr
 runtime/fpu_status_store fpuwmem
 runtime/fpu_compare_sti fcomsti
 runtime/fpu_unordered_compare_sti fucmsti
+runtime/fpu_compare_pop_sti fcpsti
+runtime/fpu_unordered_compare_pop_sti fucpsti
