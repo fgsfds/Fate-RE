@@ -20,8 +20,10 @@ extern void begin_video_shutdown(void);
 #pragma aux begin_video_shutdown = "push ebx" "push ecx" "push edx" "push esi" \
     "push edi" "push ebp" "mov eax,36h" "mov edx,43h" "out dx,al" \
     "mov eax,0ffh" "mov edx,40h" "out dx,al" "out dx,al" modify exact [eax edx];
-extern long active_video_backend(void);
-#pragma aux active_video_backend = "xor eax,eax" "mov al,video_backend" value [eax] modify exact [eax];
+extern void set_video_backend_byte(unsigned char);
+#pragma aux set_video_backend_byte = parm [al] modify exact [];
+extern long backend_value_in_eax(void);
+#pragma aux backend_value_in_eax = value [eax] modify exact [];
 extern long handle_in_edx(long handle);
 #pragma aux handle_in_edx = "" parm [edx] value [edx] modify exact [];
 extern long art_handle_for_close(long handle);
@@ -32,8 +34,10 @@ extern void *framebuffer_in_ebp(void);
 #pragma aux framebuffer_in_ebp = value [ebp] modify exact [];
 extern void *framebuffer_for_free(void);
 #pragma aux framebuffer_for_free = "mov eax,ebp" value [eax] modify exact [eax];
-extern void *zero_eax(void);
-#pragma aux zero_eax = "xor eax,eax" value [eax] modify exact [eax];
+extern void set_eax(unsigned);
+#pragma aux set_eax = parm [eax] modify exact [];
+extern void *value_in_eax(void);
+#pragma aux value_in_eax = value [eax] modify exact [];
 
 extern void begin_palette_cleanup(unsigned long zero);
 #pragma aux begin_palette_cleanup = "" parm [ebx] modify exact [];
@@ -85,7 +89,9 @@ void shutdown_video_engine(void)
     void *buffer;
 
     begin_video_shutdown();
-    if (active_video_backend() == 1)
+    set_eax(0);
+    set_video_backend_byte(video_backend);
+    if (backend_value_in_eax() == 1)
         shutdown_video_backend();
     handle = handle_in_edx(shutdown_art_handle);
     if (handle != -1)
@@ -104,7 +110,8 @@ void shutdown_video_engine(void)
     load_software_framebuffer();
     if (framebuffer_in_ebp()) {
         kfree(framebuffer_for_free());
-        software_framebuffer = zero_eax();
+        set_eax(0);
+        software_framebuffer = value_in_eax();
     }
     buffer = reciprocals_pointer(horizon_reciprocals);
     if (buffer) {

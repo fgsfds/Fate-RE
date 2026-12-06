@@ -46,8 +46,6 @@ extern char *matched_candidate(void);
 #pragma aux matched_candidate = "mov eax,edx" value [eax] modify exact [eax];
 extern void advance_candidate(void);
 #pragma aux advance_candidate = "lea esi,[edx+1]" modify exact [esi];
-extern char *no_match(void);
-#pragma aux no_match = "xor eax,eax" value [eax] modify exact [eax];
 extern char *finish_search(char *);
 #pragma aux finish_search = "add esp,4" "pop ebp" \
     parm [eax] value [eax] modify exact [];
@@ -82,7 +80,7 @@ single_result_path:
         }
         advance_candidate();
     }
-    result = no_match();
+    result = 0;
 
 done:
     return finish_search(result);
