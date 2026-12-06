@@ -124,3 +124,28 @@ void fild_m16int(RegisterWord top)
     extend_integer_for_fild(operand, destination);
     dispatch_next_fpu_instruction();
 }
+
+RegisterWord current_integer_dword_operand_from_es(void);
+#pragma aux current_integer_dword_operand_from_es = \
+    "db 26h,8bh,06h" value [eax] modify exact [eax];
+
+extern void extend_unsigned_integer_for_fild(RegisterWord value,
+                                              RegisterWord destination);
+#pragma aux extend_unsigned_integer_for_fild "extend_unsigned_entry" \
+    parm [eax] [edx] modify exact [eax ebx ecx edx];
+
+void load_integer_low_dword(RegisterWord top);
+#pragma aux load_integer_low_dword parm [edi] aborts \
+    modify exact [eax ebx ecx edx edi];
+void load_integer_low_dword(RegisterWord top)
+{
+    RegisterWord operand, destination;
+
+    top = previous_integer_top(top);
+    update_integer_top_status(top);
+    clear_previous_integer_tag(top);
+    operand = current_integer_dword_operand_from_es();
+    destination = current_integer_top_address_edx(top);
+    extend_unsigned_integer_for_fild(operand, destination);
+    dispatch_next_fpu_instruction();
+}

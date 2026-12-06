@@ -32500,6 +32500,7 @@ LEAVES.update({
     'fistp_m16int_': (0x8deec, 48),
     'fist_m16int_': (0x8dea4, 72),
     'fild_m16int_': (0x8de68, 60),
+    'load_integer_low_dword_': (0x8df21, 58),
     'store_integer_low_dword_': (0x8df60, 36),
 })
 FUNCTION_ADDRESSES['decode_next'] = 0x67e50
@@ -32513,6 +32514,7 @@ FUNCTION_ADDRESSES['mark_empty_and_pop'] = 0x68009
 FUNCTION_ADDRESSES['pack_double'] = 0x69cd7
 FUNCTION_ADDRESSES['extend_single'] = 0x69d9e
 FUNCTION_ADDRESSES['extend_integer'] = 0x69b92
+FUNCTION_ADDRESSES['extend_unsigned_entry'] = 0x69ba3
 FUNCTION_ADDRESSES['extend_double'] = 0x69bd8
 FUNCTION_ADDRESSES['add_extended'] = 0x69574
 FUNCTION_ADDRESSES['multiply_extended'] = 0x699a8

@@ -4177,7 +4177,6 @@ ROUTINES = [
     ('fidiv_m16int', 'runtime/fpu_word_memory.asm', 'fpu_word_memory.bin', 0x68826, 33, {}),
     ('fidivr_m16int', 'runtime/fpu_word_memory.asm', 'fpu_word_memory.bin', 0x68847, 33, {}),
     ('skip_bcd_load', 'runtime/fpu_word_memory.asm', 'fpu_word_memory.bin', 0x6891c, 5, {}),
-    ('load_integer_low_dword', 'runtime/fpu_word_memory.asm', 'fpu_word_memory.bin', 0x68921, 58, {0x4: 0x67a50, 0xc: 0x67a52, 0x20: 0x67a9e}),
     ('pop_without_bcd_store', 'runtime/fpu_word_memory.asm', 'fpu_word_memory.bin', 0x6895b, 5, {}),
     ('reset_emulator', 'runtime/fpu_reset.asm', 'fpu_reset.bin', 0x69043, 38, {0x17: 0x67e50}),
     ('fadd_m64real', 'runtime/fpu_double_memory.asm', 'fpu_double_memory.bin', 0x68507, 35, {}),
@@ -5761,7 +5760,6 @@ GROUP_SLICES = {
     'fist_m16int': (318, 542),
     'fistp_m16int': (390, 542),
     'skip_bcd_load': (438, 542),
-    'load_integer_low_dword': (443, 542),
     'pop_without_bcd_store': (501, 542),
 
     'fadd_m64real': (0, 607),

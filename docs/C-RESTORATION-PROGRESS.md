@@ -5,14 +5,14 @@ SHA-256: `61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f`.
 
 | Attribution | Bytes | CODE |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 267,627 | 64.545% |
-| Inline assembly in C objects | 23,822 | 5.745% |
-| Standalone assembly | 121,101 | 29.206% |
+| Compiler-generated instructions | 267,637 | 64.547% |
+| Inline assembly in C objects | 23,870 | 5.757% |
+| Standalone assembly | 121,043 | 29.192% |
 | Unattributed instructions and tables | 2,089 | 0.504% |
 
-C-object coverage is 293,538 bytes (70.794%). Measured assembly including inline
-assembly is 144,923 bytes (34.952%); counting unattributed bytes as assembly gives
-a 35.455% conservative upper bound. The unattributed bytes include 1,688
+C-object coverage is 293,596 bytes (70.808%). Measured assembly including inline
+assembly is 144,913 bytes (34.949%); counting unattributed bytes as assembly gives
+a 35.453% conservative upper bound. The unattributed bytes include 1,688
 instruction bytes in 61 routines and 401 table bytes.
 
 See [unresolved attempts](C-RESTORATION-ATTEMPTS.md) and the

@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 9966,
-  "unique_code_bytes": 293538,
-  "le_pointers": 16286,
+  "routines": 9967,
+  "unique_code_bytes": 293596,
+  "le_pointers": 16289,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -95308,6 +95308,16 @@
       "loaded_address": "0x688ec",
       "bytes": 48,
       "le_pointers": 0
+    },
+    {
+      "symbol": "load_integer_low_dword_",
+      "object": "fpwm16c.obj",
+      "object_sha256": "826978fd7ef88fde810899966ca3244896bccd8ae94432c1fe35524896357efc",
+      "sha256": "e8381d9556a662f8d09c4e4d87ca133cecb34a8b375b07697dc8862549459710",
+      "raw_offset": "0x8df21",
+      "loaded_address": "0x68921",
+      "bytes": 58,
+      "le_pointers": 3
     },
     {
       "symbol": "store_integer_low_dword_",

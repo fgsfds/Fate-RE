@@ -115,17 +115,7 @@ times 48 db 0 ; fistp_m16int is supplied by C.
 skip_bcd_load:
     jmp near decode_next
 
-load_integer_low_dword:
-    movzx edi, word cs:[edi + previous_top]
-    mov bx, word cs:[edi + top_bits]
-    and word ds:[ebp + 4], 0xc7ff
-    or word ds:[ebp + 4], bx
-    mov bx, word cs:[edi + tag_clear]
-    and word ds:[ebp + 8], bx
-    mov eax, dword es:[esi]
-    lea edx, [edi + ebp + 0x1c]
-    call extend_unsigned_entry
-    jmp near decode_next
+times 58 db 0 ; load_integer_low_dword is supplied by C.
 
 pop_without_bcd_store:
     jmp near mark_empty_and_pop
