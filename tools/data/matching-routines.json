@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 9963,
-  "unique_code_bytes": 293344,
-  "le_pointers": 16280,
+  "routines": 9964,
+  "unique_code_bytes": 293406,
+  "le_pointers": 16283,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -95158,6 +95158,16 @@
       "loaded_address": "0x685f6",
       "bytes": 35,
       "le_pointers": 0
+    },
+    {
+      "symbol": "fld_m64real_",
+      "object": "fpudam.obj",
+      "object_sha256": "5ebfea7e62e8f33d8f5b85e2664a037b495226ed13c2c1017a8704c8075b3f25",
+      "sha256": "147dbc91e29a19f02c1fc7c5bc0783803715c34ca6b96242bcd2cb4753878eba",
+      "raw_offset": "0x8dc60",
+      "loaded_address": "0x68660",
+      "bytes": 62,
+      "le_pointers": 3
     },
     {
       "symbol": "fst_m64real_",

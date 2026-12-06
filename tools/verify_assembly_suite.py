@@ -4191,7 +4191,6 @@ ROUTINES = [
     ('fdiv_m64real', 'runtime/fpu_double_memory.asm', 'fpu_double_memory.bin', 0x685d3, 35, {}),
     ('fdivr_m64real', 'runtime/fpu_double_memory.asm', 'fpu_double_memory.bin', 0x685f6, 35, {}),
     ('fld_m80real', 'runtime/fpu_double_memory.asm', 'fpu_double_memory.bin', 0x68619, 71, {0x4: 0x67a50, 0xc: 0x67a52, 0x20: 0x67a9e}),
-    ('fld_m64real', 'runtime/fpu_double_memory.asm', 'fpu_double_memory.bin', 0x68660, 62, {0x4: 0x67a50, 0xc: 0x67a52, 0x20: 0x67a9e}),
     ('fst_m64real', 'runtime/fpu_double_memory.asm', 'fpu_double_memory.bin', 0x6869e, 21, {}),
     ('fstp_m80real', 'runtime/fpu_double_memory.asm', 'fpu_double_memory.bin', 0x686b3, 30, {}),
     ('fstp_m64real', 'runtime/fpu_double_memory.asm', 'fpu_double_memory.bin', 0x686d1, 21, {}),

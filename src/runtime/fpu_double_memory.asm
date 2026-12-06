@@ -120,18 +120,7 @@ fld_m80real:
     mov word [edi + ebp + 0x24], ax
     jmp near decode_next
 
-fld_m64real:
-    movzx edi, word cs:[edi + previous_top]
-    mov bx, word cs:[edi + top_bits]
-    and word ds:[ebp + 4], 0xc7ff
-    or word ds:[ebp + 4], bx
-    mov bx, word cs:[edi + tag_clear]
-    and word ds:[ebp + 8], bx
-    mov eax, dword es:[esi]
-    mov edx, dword es:[esi + 4]
-    lea ebx, [edi + ebp + 0x1c]
-    call extend_double
-    jmp near decode_next
+    times 62 db 0 ; fld_m64real is supplied by fpu_double_add_mul.c.
 
 fst_m64real:
     lea eax, [edi + ebp + 0x1c]

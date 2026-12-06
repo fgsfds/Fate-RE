@@ -32481,6 +32481,7 @@ LEAVES.update({
     'ficomp_m32int_': (0x8d9d5, 28),
     'fcom_m64real_': (0x8db4d, 32),
     'fcomp_m64real_': (0x8db6d, 32),
+    'fld_m64real_': (0x8dc60, 62),
     'fadd_m64real_': (0x8db07, 35),
     'fmul_m64real_': (0x8db2a, 35),
     'fsub_m64real_': (0x8db8d, 35),
