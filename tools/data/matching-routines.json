@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 9969,
-  "unique_code_bytes": 293606,
-  "le_pointers": 16289,
+  "routines": 9970,
+  "unique_code_bytes": 294017,
+  "le_pointers": 16295,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -41018,6 +41018,16 @@
       "loaded_address": "0x43b28",
       "bytes": 73,
       "le_pointers": 0
+    },
+    {
+      "symbol": "map_video_memory_",
+      "object": "mapvido.obj",
+      "object_sha256": "b30db17cd8b01ad9e6e6e16a1cdda7951faf947245e70efb2084ec6630a4fa41",
+      "sha256": "222dabacde9b8244f375ddd62ab33637b963d9495b8a4fd9e1b7725ba0363e02",
+      "raw_offset": "0x69171",
+      "loaded_address": "0x43b71",
+      "bytes": 411,
+      "le_pointers": 6
     },
     {
       "symbol": "set_vesa_dac_width_",

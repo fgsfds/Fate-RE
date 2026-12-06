@@ -7973,6 +7973,10 @@ OBJECT_NAMES['sequence_start_tile_predicate']='seqtile'
 OBJECT_NAMES['sequence_static_debris_floor']='seqarg'
 OBJECT_NAMES['sequence_append_and_advance']='seqarg'
 
+OBJECT_NAMES.update({
+    'map_video_memory_': 'mapvido',
+})
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

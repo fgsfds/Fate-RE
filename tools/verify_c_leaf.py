@@ -32525,6 +32525,18 @@ FUNCTION_ADDRESSES['divide_extended'] = 0x697d3
 FUNCTION_ADDRESSES['classify_x87'] = 0x6a2ea
 FUNCTION_ADDRESSES['round_to_integer'] = 0x69e63
 
+DATA_OFFSETS.update({
+    '_map_video_allocate_error': 0x195f,
+    '_map_video_linear_error': 0x197d,
+    '_map_video_base_error': 0x19a1,
+    '_map_video_limit_error': 0x19c1,
+    '_mapped_video_base': 0x286b58,
+})
+
+LEAVES.update({
+    'map_video_memory_': (0x69171, 411),
+})
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
