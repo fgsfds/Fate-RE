@@ -843,6 +843,7 @@ OBJECT_NAMES.update(dict.fromkeys(DOS_RUNTIME_TRANSFERS, 'rtthunk'))
 OBJECT_NAMES.update({
     'fxam_': 'fpuentr', 'frndint_': 'fpuentr',
     'fchs_': 'fpuentr', 'fabs_': 'fpuentr', 'fnstsw_ax_': 'fpuentr',
+    'fnclex_': 'fpuentr',
 })
 
 SPRITE_PATH_OBJECTS = {name: f'path{index + 1:02}' for index, name in enumerate(SPRITE_PATH_BOARDS)}
@@ -6483,7 +6484,7 @@ GROUPS = {
     'portio': (33, PORT_IO),
     'iomode': (372, DOS_DESCRIPTOR_MODES),
     **{obj: (LEAVES[name][1], (name,)) for name, obj in SPRITE_PATH_OBJECTS.items()},
-    'fpuentr': (80, ('fxam_', 'frndint_', 'fchs_', 'fabs_', 'fnstsw_ax_')),
+    'fpuentr': (92, ('fxam_', 'frndint_', 'fchs_', 'fabs_', 'fnstsw_ax_', 'fnclex_')),
     'rtthunk': (32, DOS_RUNTIME_TRANSFERS),
     'exitwrap': (46, DOS_EXIT_WRAPPERS),
     'printfmt': (84, FORMATTED_OUTPUT),

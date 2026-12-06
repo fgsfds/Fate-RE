@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3665,
-  "unique_code_bytes": 122795,
+  "routines": 3664,
+  "unique_code_bytes": 122783,
   "le_pointers": 6275,
   "non_routine_code_spans": [
     {
@@ -4316,18 +4316,6 @@
       "public_entry": "0x6900f",
       "binary_offset": 137,
       "le_pointers": 1
-    },
-    {
-      "symbol": "fnclex",
-      "source": "src/runtime/fpu_register_tail.asm",
-      "binary": "fpu_register_tail.bin",
-      "sha256": "4b7173b0641beb0f962b810dc2d49ba16baf514781ffc4b2a3dee6cd6420972a",
-      "bytes": 12,
-      "raw_offset": "0x8e637",
-      "loaded_address": "0x69037",
-      "public_entry": "0x69037",
-      "binary_offset": 177,
-      "le_pointers": 0
     },
     {
       "symbol": "fadd_sti_st0",

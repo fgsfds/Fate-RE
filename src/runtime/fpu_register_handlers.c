@@ -61,3 +61,12 @@ void fnstsw_ax(void)
     ((volatile unsigned short *)frame)[0x14] = status;
     decode_next();
 }
+
+void clear_x87_exceptions(void);
+#pragma aux clear_x87_exceptions = "db 3eh,66h,81h,65h,04h,00h,7fh" modify exact [];
+
+void fnclex(void)
+{
+    clear_x87_exceptions();
+    decode_next();
+}

@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 9914,
-  "unique_code_bytes": 291844,
+  "routines": 9915,
+  "unique_code_bytes": 291856,
   "le_pointers": 16274,
   "non_routine_code_spans": [
     {
@@ -94897,6 +94897,16 @@
       "raw_offset": "0x8e13b",
       "loaded_address": "0x68b3b",
       "bytes": 14,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "fnclex_",
+      "object": "fpuentr.obj",
+      "object_sha256": "fa09b2d4a969f8819f154e67d4c4b4b8a1c956fa7b6daa0390b75947d39a9d3c",
+      "sha256": "4b7173b0641beb0f962b810dc2d49ba16baf514781ffc4b2a3dee6cd6420972a",
+      "raw_offset": "0x8e637",
+      "loaded_address": "0x69037",
+      "bytes": 12,
       "le_pointers": 0
     },
     {
