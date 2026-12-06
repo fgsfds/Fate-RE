@@ -1010,3 +1010,4 @@ runtime/fpu_compare_sti fcomsti
 runtime/fpu_unordered_compare_sti fucmsti
 runtime/fpu_compare_pop_sti fcpsti
 runtime/fpu_unordered_compare_pop_sti fucpsti
+runtime/fpu_single_stores fpustor

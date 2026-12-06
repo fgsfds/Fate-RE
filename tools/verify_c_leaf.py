@@ -32468,11 +32468,15 @@ LEAVES.update({
     'fucom_sti_': (0x8e732, 18),
     'fcomp_sti_': (0x8dff2, 18),
     'fucomp_sti_': (0x8e744, 18),
+    'fst_m32real_': (0x8d8d9, 17),
+    'fstp_m32real_': (0x8d8ea, 17),
 })
 FUNCTION_ADDRESSES['decode_next'] = 0x67e50
 FUNCTION_ADDRESSES['compare_extended'] = 0x6973a
 FUNCTION_ADDRESSES['update_flags'] = 0x68044
 FUNCTION_ADDRESSES['update_flags_pop'] = 0x67ff2
+FUNCTION_ADDRESSES['pack_single'] = 0x69c58
+FUNCTION_ADDRESSES['mark_empty_and_pop'] = 0x68009
 FUNCTION_ADDRESSES['classify_x87'] = 0x6a2ea
 FUNCTION_ADDRESSES['round_to_integer'] = 0x69e63
 
