@@ -1019,3 +1019,4 @@ runtime/fpu_double_sub_div fpudsv
 runtime/fpu_integer_compare fcomint /4r /s /or /bt=dos
 runtime/fpu_integer_arithmetic fpuari /4r /s /or /bt=dos
 runtime/fpu_word_integer_arithmetic fpuwrd /4r /s /or /bt=dos
+runtime/fpu_word_integer_compare fcomwrd /4r /s /or /bt=dos

@@ -32971,4 +32971,6 @@ LEAVES.update({
     'fisubr_m16int_': (0x8de05, 33),
     'fidiv_m16int_': (0x8de26, 33),
     'fidivr_m16int_': (0x8de47, 33),
+    'ficom_m16int_': (0x8dda8, 30),
+    'ficomp_m16int_': (0x8ddc6, 30),
 })
