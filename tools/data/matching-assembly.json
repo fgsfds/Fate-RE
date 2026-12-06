@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3663,
-  "unique_code_bytes": 122769,
+  "routines": 3662,
+  "unique_code_bytes": 122755,
   "le_pointers": 6275,
   "non_routine_code_spans": [
     {
@@ -5348,18 +5348,6 @@
       "public_entry": "0x6872d",
       "binary_offset": 550,
       "le_pointers": 1
-    },
-    {
-      "symbol": "fnstsw_m16",
-      "source": "src/runtime/fpu_double_memory.asm",
-      "binary": "fpu_double_memory.bin",
-      "sha256": "f2ae5535c3bd85ae5dfe751d31134a662b6c43317f1662c233823c33904999ba",
-      "bytes": 14,
-      "raw_offset": "0x8dd58",
-      "loaded_address": "0x68758",
-      "public_entry": "0x68758",
-      "binary_offset": 593,
-      "le_pointers": 0
     },
     {
       "symbol": "fiadd_m32int",
