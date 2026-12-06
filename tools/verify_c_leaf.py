@@ -32458,6 +32458,8 @@ LEAVES.update({
     'skip_register_operation_': (0x8df84, 5),
     'fxam_': (0x8e13b, 14),
     'frndint_': (0x8eacd, 24),
+    'fchs_': (0x8e0f0, 13),
+    'fabs_': (0x8e0fd, 13),
 })
 FUNCTION_ADDRESSES['decode_next'] = 0x67e50
 FUNCTION_ADDRESSES['classify_x87'] = 0x6a2ea

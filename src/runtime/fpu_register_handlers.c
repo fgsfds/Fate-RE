@@ -30,3 +30,17 @@ void frndint(void)
     round_to_integer(address);
     decode_next();
 }
+
+void fchs(void)
+{
+    RegisterWord address = current_fxam_address();
+    ((unsigned char *)address)[9] ^= 0x80;
+    decode_next();
+}
+
+void fabs(void)
+{
+    RegisterWord address = current_fxam_address();
+    ((unsigned char *)address)[9] &= 0x7f;
+    decode_next();
+}
