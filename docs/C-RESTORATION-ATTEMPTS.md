@@ -85,6 +85,16 @@ before repeating a matrix.
 - **`step_interleaved_up/down`:** [di] definition parameter is ignored, adding
   stack load, TEST and RET4. **`report_stack_overflow`:** C saves EDX; noreturn
   fails E1169, aborts uses JMP and the intrinsic keeps an extra RET.
+- **`check_stack_space`:** first C draft is 35 vs 30 bytes; it saves EAX through
+  EDX, copies ESP to EAX, and uses a near JMP instead of the short JE/RET edge.
+  `work/check-stack-space-candidate/`.
+- **`select_bitmap_or`:** plain C pointers emit DS-indirect stores and unadjusted
+  code values; `_STACK`-based pointers emit GS setup/store. A native retry needs
+  SS absolute stores and the `-0x10000` code addend. `work/select_bitmap_or_probe.txt`.
+- **`extend_integer`:** unsigned in-place magnitude and a 32-bit exponent reduce
+  Watcom output to 68 bytes, but it still saves ESI before the target's `mov
+  ebx,edx` and misses the 70-byte span. The sign branch keeps extra register
+  state live; see `work/fld-m32real-full/FPUIMM.LOG`.
 - **`strcpy_`:** C pair loops change `CMP CL,0` to `TEST CL,CL`; equality and
   unsigned `<=0U`/`>0U` still select TEST. The exact 31-byte sequence occurs at
   `0x3663b` in pinned WCC 10.5 (`work/strcpy-candidate/build-provenance.json`),
