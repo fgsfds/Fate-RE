@@ -126,12 +126,4 @@ fist_m32int:
     pop dword [ebx]
     jmp near decode_next
 
-fistp_m32int:
-    lea eax, [edi + ebp + 0x1c]
-    mov dx, word ds:[byte ebp]
-    and dx, 0xc00
-    call round_to_integer
-    lea eax, [edi + ebp + 0x1c]
-    call pack_integer
-    mov dword es:[esi], eax
-    jmp near mark_empty_and_pop
+    times 36 db 0 ; fistp_m32int is supplied by C.

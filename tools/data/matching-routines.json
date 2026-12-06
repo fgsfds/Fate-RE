@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 9951,
-  "unique_code_bytes": 292862,
+  "routines": 9952,
+  "unique_code_bytes": 292898,
   "le_pointers": 16274,
   "non_routine_code_spans": [
     {
@@ -94977,6 +94977,16 @@
       "raw_offset": "0x8da4e",
       "loaded_address": "0x6844e",
       "bytes": 31,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "fistp_m32int_",
+      "object": "fpuimm.obj",
+      "object_sha256": "a19fa038cc12589fd22a2f6d30fbeb373a2474b7dee8f1d4a793ef8cfb1b95af",
+      "sha256": "3650cebebb154ddfea73650842e7cb1b0e8789ffbd9e55f647fa079e41e1cfa6",
+      "raw_offset": "0x8dae3",
+      "loaded_address": "0x684e3",
+      "bytes": 36,
       "le_pointers": 0
     },
     {
