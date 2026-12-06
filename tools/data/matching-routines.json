@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 9961,
-  "unique_code_bytes": 293228,
-  "le_pointers": 16274,
+  "routines": 9962,
+  "unique_code_bytes": 293286,
+  "le_pointers": 16277,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -94928,6 +94928,16 @@
       "loaded_address": "0x68280",
       "bytes": 31,
       "le_pointers": 0
+    },
+    {
+      "symbol": "fld_m32real_",
+      "object": "fpu1ar.obj",
+      "object_sha256": "93a1856f49819459b1cb35759fcd9d6a8e2ea1f87b5881545a774293cc75f477",
+      "sha256": "e428a426e9ddbd7dd7b398c02be0e78f9685bbda2c83541d9fc91e856d1e504b",
+      "raw_offset": "0x8d89f",
+      "loaded_address": "0x6829f",
+      "bytes": 58,
+      "le_pointers": 3
     },
     {
       "symbol": "fst_m32real_",

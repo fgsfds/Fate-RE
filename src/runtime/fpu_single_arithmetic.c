@@ -148,3 +148,51 @@ void fdivr_m32real(void)
     divide_extended_for_single(left, right, destination);
     dispatch_single_arithmetic();
 }
+
+extern const unsigned short x87_previous_top[], x87_top_bits[], x87_tag_clear[];
+
+RegisterWord previous_single_top(RegisterWord top);
+#pragma aux previous_single_top = "movzx edi,word ptr cs:[edi+x87_previous_top]" \
+    parm [edi] value [edi] modify exact [edi];
+
+void update_single_top_status(RegisterWord top);
+#pragma aux update_single_top_status = "db 2eh" \
+    "mov bx,word ptr [edi+x87_top_bits]" "db 3eh" \
+    "and word ptr [ebp+4],0c7ffh" "db 3eh" \
+    "or word ptr [ebp+4],bx" parm [edi] modify exact [ebx];
+
+void clear_previous_single_tag(RegisterWord top);
+#pragma aux clear_previous_single_tag = "db 2eh" \
+    "mov bx,word ptr [edi+x87_tag_clear]" "db 3eh" \
+    "and word ptr [ebp+8],bx" parm [edi] modify exact [ebx];
+
+RegisterWord current_single_operand_from_es(void);
+#pragma aux current_single_operand_from_es = "db 26h,8bh,06h" \
+    value [eax] modify exact [eax];
+
+RegisterWord current_single_top_address_edx(RegisterWord top);
+#pragma aux current_single_top_address_edx = "db 8dh,54h,2fh,1ch" \
+    parm [edi] value [edx] modify exact [edx];
+
+extern void extend_single_for_fld(RegisterWord value, RegisterWord destination);
+#pragma aux extend_single_for_fld "extend_single" parm [eax] [edx] \
+    modify exact [eax edx];
+
+extern void decode_next(void);
+#pragma aux decode_next "decode_next" aborts modify exact [];
+
+void fld_m32real(RegisterWord top);
+#pragma aux fld_m32real parm [edi] aborts \
+    modify exact [eax ebx ecx edx edi];
+void fld_m32real(RegisterWord top)
+{
+    RegisterWord operand, destination;
+
+    top = previous_single_top(top);
+    update_single_top_status(top);
+    clear_previous_single_tag(top);
+    operand = current_single_operand_from_es();
+    destination = current_single_top_address_edx(top);
+    extend_single_for_fld(operand, destination);
+    decode_next();
+}

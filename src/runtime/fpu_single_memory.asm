@@ -21,17 +21,7 @@ tag_clear equ 0x67a9e - 0x10000
 
     times 242 db 0 ; Single-precision arithmetic handlers are supplied by C.
 
-fld_m32real:
-    movzx edi, word cs:[edi + previous_top]
-    mov bx, word cs:[edi + top_bits]
-    and word ds:[ebp + 4], 0xc7ff
-    or word ds:[ebp + 4], bx
-    mov bx, word cs:[edi + tag_clear]
-    and word ds:[ebp + 8], bx
-    mov eax, es:[esi]
-    lea edx, [edi + ebp + 0x1c]
-    call extend_single
-    jmp near decode_next
+    times 58 db 0 ; fld_m32real is supplied by fpu_single_arithmetic.c.
 
 %macro store_operand 2
 %1:

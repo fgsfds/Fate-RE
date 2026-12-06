@@ -149,7 +149,9 @@ DATA_OFFSETS.update({
 })
 
 # Absolute CODE pointers are object-relative, unlike loaded relative-call targets.
-CODE_OFFSETS = {'comhandler_': 0x3215b, '_format_digits': 0x57491, '_integer_digits': 0x52cbf}
+CODE_OFFSETS = {'comhandler_': 0x3215b, '_format_digits': 0x57491, '_integer_digits': 0x52cbf,
+                '_x87_previous_top': 0x57a50, '_x87_top_bits': 0x57a52,
+                '_x87_tag_clear': 0x57a9e}
 CODE_OFFSETS.update({
     'stream_format_putc_': 0x5316b,
     'timer_module_noop_': 0x50b2b,
@@ -32474,6 +32476,7 @@ LEAVES.update({
     'fstp_m64real_': (0x8dcd1, 21),
     'fcom_m32real_': (0x8d7eb, 28),
     'fcomp_m32real_': (0x8d807, 28),
+    'fld_m32real_': (0x8d89f, 58),
     'ficom_m32int_': (0x8d9b9, 28),
     'ficomp_m32int_': (0x8d9d5, 28),
     'fcom_m64real_': (0x8db4d, 32),

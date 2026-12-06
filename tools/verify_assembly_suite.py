@@ -4214,7 +4214,6 @@ ROUTINES = [
     ('round_to_integer', 'runtime/fpu_round_integer.asm', 'fpu_round_integer.bin', 0x69e63, 307, {0x45: 0x69de3, 0xa3: 0x69de3}),
     ('pack_single', 'runtime/fpu_pack_real.asm', 'fpu_pack_real.bin', 0x69c58, 127, {}),
     ('pack_double', 'runtime/fpu_pack_real.asm', 'fpu_pack_real.bin', 0x69cd7, 199, {}),
-    ('fld_m32real', 'runtime/fpu_single_memory.asm', 'fpu_single_memory.bin', 0x6829f, 58, {0x4: 0x67a50, 0xc: 0x67a52, 0x20: 0x67a9e}),
     ('fst_m32real', 'runtime/fpu_single_memory.asm', 'fpu_single_memory.bin', 0x682d9, 17, {}),
     ('fstp_m32real', 'runtime/fpu_single_memory.asm', 'fpu_single_memory.bin', 0x682ea, 17, {}),
     ('fldenv', 'runtime/fpu_single_memory.asm', 'fpu_single_memory.bin', 0x682fb, 30, {}),

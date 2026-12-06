@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3618,
-  "unique_code_bytes": 121411,
-  "le_pointers": 6275,
+  "routines": 3617,
+  "unique_code_bytes": 121353,
+  "le_pointers": 6272,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -5156,18 +5156,6 @@
       "public_entry": "0x69cd7",
       "binary_offset": 127,
       "le_pointers": 0
-    },
-    {
-      "symbol": "fld_m32real",
-      "source": "src/runtime/fpu_single_memory.asm",
-      "binary": "fpu_single_memory.bin",
-      "sha256": "e428a426e9ddbd7dd7b398c02be0e78f9685bbda2c83541d9fc91e856d1e504b",
-      "bytes": 58,
-      "raw_offset": "0x8d89f",
-      "loaded_address": "0x6829f",
-      "public_entry": "0x6829f",
-      "binary_offset": 242,
-      "le_pointers": 3
     },
     {
       "symbol": "fldenv",
