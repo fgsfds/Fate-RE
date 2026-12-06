@@ -119,30 +119,7 @@ fild_m16int:
     call extend_signed
     jmp near decode_next
 
-fist_m16int:
-    lea ebx, [edi + ebp + 0x1c]
-    push dword [ebx]
-    push dword [ebx + 4]
-    push dword [ebx + 6]
-    lea eax, [edi + ebp + 0x1c]
-    mov dx, word ds:[byte ebp]
-    and dx, 0xc00
-    call round_to_integer
-    lea eax, [edi + ebp + 0x1c]
-    call pack_signed
-    db 0x8b, 0xd0 ; MOV edx, eax uses the register-destination opcode.
-    cwde
-    db 0x3b, 0xc2 ; CMP eax, edx uses the register-destination opcode.
-    je short store_word
-    mov ax, 0x8000
-
-store_word:
-    mov word es:[esi], ax
-    lea ebx, [edi + ebp + 0x1c]
-    pop dword [ebx + 6]
-    pop dword [ebx + 4]
-    pop dword [ebx]
-    jmp near decode_next
+times 72 db 0 ; fist_m16int is supplied by C.
 
 times 48 db 0 ; fistp_m16int is supplied by C.
 

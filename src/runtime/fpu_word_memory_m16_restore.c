@@ -46,3 +46,35 @@ void fistp_m16int(void)
     store_integer_word_es(checked_signed_word(packed));
     mark_empty_and_pop();
 }
+
+void save_extended_integer_state(void);
+#pragma aux save_extended_integer_state = \
+    "lea ebx,[edi+ebp*1+1ch]" "push dword ptr [ebx]" \
+    "push dword ptr [ebx+4]" "push dword ptr [ebx+6]" \
+    modify exact [ebx];
+
+void restore_extended_integer_state(void);
+#pragma aux restore_extended_integer_state = \
+    "lea ebx,[edi+ebp*1+1ch]" "pop dword ptr [ebx+6]" \
+    "pop dword ptr [ebx+4]" "pop dword ptr [ebx]" \
+    modify exact [ebx];
+
+extern void dispatch_next_fpu_instruction(void);
+#pragma aux dispatch_next_fpu_instruction "decode_next" aborts modify exact [];
+
+void fist_m16int(void);
+#pragma aux fist_m16int aborts modify exact [eax ebx ecx edx];
+void fist_m16int(void)
+{
+    RegisterWord address, packed, rounding_control;
+
+    save_extended_integer_state();
+    address = current_integer_store_address();
+    rounding_control = set_integer_rounding_control();
+    round_to_integer_with_control(address, rounding_control);
+    address = current_integer_store_address();
+    packed = pack_signed_integer(address);
+    store_integer_word_es(checked_signed_word(packed));
+    restore_extended_integer_state();
+    dispatch_next_fpu_instruction();
+}

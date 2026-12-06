@@ -32498,6 +32498,7 @@ LEAVES.update({
     'fistp_m32int_': (0x8dae3, 36),
     'fild_m32int_': (0x8da6d, 58),
     'fistp_m16int_': (0x8deec, 48),
+    'fist_m16int_': (0x8dea4, 72),
     'store_integer_low_dword_': (0x8df60, 36),
 })
 FUNCTION_ADDRESSES['decode_next'] = 0x67e50

@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3615,
-  "unique_code_bytes": 121233,
+  "routines": 3614,
+  "unique_code_bytes": 121161,
   "le_pointers": 6266,
   "non_routine_code_spans": [
     {
@@ -4940,18 +4940,6 @@
       "public_entry": "0x68868",
       "binary_offset": 258,
       "le_pointers": 3
-    },
-    {
-      "symbol": "fist_m16int",
-      "source": "src/runtime/fpu_word_memory.asm",
-      "binary": "fpu_word_memory.bin",
-      "sha256": "29adfe2812e515e057f6945d7b0f86a729aec57f1d40eafaf4cd10a6cfbd8e64",
-      "bytes": 72,
-      "raw_offset": "0x8dea4",
-      "loaded_address": "0x688a4",
-      "public_entry": "0x688a4",
-      "binary_offset": 318,
-      "le_pointers": 0
     },
     {
       "symbol": "skip_bcd_load",

@@ -66,7 +66,7 @@ before repeating a matrix.
 
 - **Register-zero ordering:** C argument binding in `setbrightness_` moves EBX/ECX clears before `OUT dx,al`; replacing its returned EBX zero also shortens a branch. In `shutdown_video_engine_`, a free-argument move hoists across the null check. Keep these register changes within the original branch and I/O sequence.
 
-- **`floor_extended_to_int32`:** Ghidra recovered the 80-byte control flow and Watcom compiled the C draft, but it emitted 122 bytes (first instruction differed) because it saved extra registers and chose different branch/shift forms. No bytes or relocations matched as a complete routine. Revisit only with a compiler-shaped register-lifetime strategy. `work/floor-extended-ghidra/`, `work/floor-c-candidate/`.
+- **`floor_extended_to_int32`:** the 122-byte C draft first diverges at +1 (`push ecx` vs `mov bh,[eax+9]`), then uses separate exits and SHR/SHL where the target uses carry-coupled saves and SHLD. No full-C retry is justified without a defined SHLD idiom and register-lifetime solution. `work/floor-extended-ghidra/`, `work/floor-c-candidate/`.
 - **`partial_remainder` zero predicate:** a standalone C test emitted 27 bytes and
   branches to a local return-one block, not the original 18-byte fall-through
   guard. Test the complete dispatcher with its original tail before slicing.
