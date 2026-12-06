@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 9909,
-  "unique_code_bytes": 291764,
+  "routines": 9910,
+  "unique_code_bytes": 291778,
   "le_pointers": 16274,
   "non_routine_code_spans": [
     {
@@ -94867,6 +94867,16 @@
       "raw_offset": "0x8dfb1",
       "loaded_address": "0x689b1",
       "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "fxam_",
+      "object": "fpuentr.obj",
+      "object_sha256": "b183c4290d482ca4ac1e6811585a73524aa71b6cf61e3916b54e532ef42607d1",
+      "sha256": "0aa041301e6875ed9351613d933f3b46d4847cc43409f8499f092ee14616a369",
+      "raw_offset": "0x8e13b",
+      "loaded_address": "0x68b3b",
+      "bytes": 14,
       "le_pointers": 0
     },
     {

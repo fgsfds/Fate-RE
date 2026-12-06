@@ -32456,8 +32456,10 @@ LEAVES['fpu_address_absolute_context_']=(0x8d6ce,6)
 LEAVES.update({
     'fnop_': (0x8dfb1, 5),
     'skip_register_operation_': (0x8df84, 5),
+    'fxam_': (0x8e13b, 14),
 })
 FUNCTION_ADDRESSES['decode_next'] = 0x67e50
+FUNCTION_ADDRESSES['classify_x87'] = 0x6a2ea
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

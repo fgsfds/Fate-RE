@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3670,
-  "unique_code_bytes": 122875,
+  "routines": 3669,
+  "unique_code_bytes": 122861,
   "le_pointers": 6275,
   "non_routine_code_spans": [
     {
@@ -4808,18 +4808,6 @@
       "public_entry": "0x68b0a",
       "binary_offset": 66,
       "le_pointers": 3
-    },
-    {
-      "symbol": "fxam",
-      "source": "src/runtime/fpu_d9_constants.asm",
-      "binary": "fpu_d9_constants.bin",
-      "sha256": "0aa041301e6875ed9351613d933f3b46d4847cc43409f8499f092ee14616a369",
-      "bytes": 14,
-      "raw_offset": "0x8e13b",
-      "loaded_address": "0x68b3b",
-      "public_entry": "0x68b3b",
-      "binary_offset": 115,
-      "le_pointers": 0
     },
     {
       "symbol": "dispatch_constant",
