@@ -33035,3 +33035,11 @@ LEAF_SECTION_BRANCHES['copy_vesa_mode_list_'] = (28, 27, {
     0x14: (b'\xeb', 0, 0),
 })
 LEAVES['copy_vesa_mode_list_'] = (0x693be, 0x1b)
+
+# Straight-line VESA software-framebuffer setup.
+DATA_OFFSETS['_video_pitch'] = 0x286b64
+DATA_OFFSETS['_video_height'] = 0x286b7c
+FUNCTION_ADDRESSES['setup_software_framebuffer_'] = 0x44087
+CODE_OFFSETS['setup_software_framebuffer_'] = 0x69687
+LEAF_CODE_SLICES['setup_software_framebuffer_'] = ('setup_software_framebuffer_', 0, 0x26, 39)
+LEAVES['setup_software_framebuffer_'] = (0x69687, 0x26)

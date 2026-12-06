@@ -91,7 +91,7 @@ initialize_vesa_mode:
     add eax, edx
     mov edx, vesa_mode_list
 
-section .initialize_vesa_suffix align=1 vstart=0x43dd9 follows=.initialize_vesa_prefix
+section .initialize_vesa_middle align=1 vstart=0x43dd9 follows=.initialize_vesa_prefix
 
 .branch_43dd9:
     mov ebx, vesa_mode_list
@@ -290,14 +290,9 @@ section .initialize_vesa_suffix align=1 vstart=0x43dd9 follows=.initialize_vesa_
     mov [draw_page_address], ebx
     jmp short .branch_440ad
 
-.branch_44087:
-    mov eax, [video_pitch]
-    imul eax, [video_height]
-    mov edi, 0x1
-    mov [video_page_size], eax
-    mov eax, [software_framebuffer]
-    mov [use_software_framebuffer], edi
-    mov [draw_page_address], eax
+.branch_44087 equ 0x44087
+
+section .initialize_vesa_suffix align=1 vstart=0x440ad follows=.initialize_vesa_middle
 
 .branch_440ad:
     mov dword [video_page_count], 0x1

@@ -7976,6 +7976,7 @@ OBJECT_NAMES['sequence_append_and_advance']='seqarg'
 OBJECT_NAMES.update({
     'get_vesa_mode_info_': 'allocvid',
     'copy_vesa_mode_list_': 'vesainit',
+    'setup_software_framebuffer_': 'vesainit',
     'map_video_memory_': 'mapvido',
 })
 

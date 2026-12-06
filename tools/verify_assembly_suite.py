@@ -3857,9 +3857,24 @@ INITIALIZE_VESA_SUFFIX_POINTERS = {
         0x32b: 0x306b78,
         0x345: 0x819fd,
     }
+_vesa_c_start, _vesa_c_end = 0x2ae, 0x2d4
+_vesa_c_fixups = {0x2af, 0x2b6, 0x2c0, 0x2c5, 0x2cb, 0x2d0}
+if {site for site in INITIALIZE_VESA_SUFFIX_POINTERS
+        if _vesa_c_start <= site < _vesa_c_end} != _vesa_c_fixups:
+    raise ValueError('Unexpected VESA software-framebuffer fixups')
+INITIALIZE_VESA_MIDDLE_POINTERS = {
+    site: target for site, target in INITIALIZE_VESA_SUFFIX_POINTERS.items()
+    if site < _vesa_c_start
+}
+INITIALIZE_VESA_SUFFIX_POINTERS = {
+    site - _vesa_c_end: target
+    for site, target in INITIALIZE_VESA_SUFFIX_POINTERS.items()
+    if site >= _vesa_c_end
+}
 INITIALIZE_VESA_PARTS = (
     ('initialize_vesa_mode_prefix', 0x43d0c, 0xb2, INITIALIZE_VESA_PREFIX_POINTERS),
-    ('initialize_vesa_mode_suffix', 0x43dd9, 0x363, INITIALIZE_VESA_SUFFIX_POINTERS),
+    ('initialize_vesa_mode_middle', 0x43dd9, 0x2ae, INITIALIZE_VESA_MIDDLE_POINTERS),
+    ('initialize_vesa_mode_suffix', 0x440ad, 0x8f, INITIALIZE_VESA_SUFFIX_POINTERS),
 )
 INITIALIZE_VESA_GROUP_PARTS = tuple(
     (name, address, size) for name, address, size, _ in INITIALIZE_VESA_PARTS)
@@ -6059,6 +6074,7 @@ DATA_POINTER_SITES = {
     'allocate_video_dos_memory_tail': (2, 33, 67,),
     'map_video_memory': (53, 194, 245, 254, 299, 380,),
     'initialize_vesa_mode_prefix': tuple(INITIALIZE_VESA_PREFIX_POINTERS),
+    'initialize_vesa_mode_middle': tuple(INITIALIZE_VESA_MIDDLE_POINTERS),
     'initialize_vesa_mode_suffix': tuple(INITIALIZE_VESA_SUFFIX_POINTERS),
     'initialize_ipx': (61, 70, 84, 90, 99, 108, 117, 126, 138, 150, 164, 172, 178, 193, 201, 207, 215, 221, 226,
      245, 261, 289, 321, 327, 337, 342, 349, 357, 362, 404, 414, 422, 432, 441, 450, 460, 481, 487, 507, 528,
