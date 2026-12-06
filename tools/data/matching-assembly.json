@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3652,
-  "unique_code_bytes": 122551,
+  "routines": 3650,
+  "unique_code_bytes": 122487,
   "le_pointers": 6275,
   "non_routine_code_spans": [
     {
@@ -5143,30 +5143,6 @@
       "loaded_address": "0x6852a",
       "public_entry": "0x6852a",
       "binary_offset": 35,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "fcom_m64real",
-      "source": "src/runtime/fpu_double_memory.asm",
-      "binary": "fpu_double_memory.bin",
-      "sha256": "38f6e7c07c7c54fd74522dcd0dc932670f2acf2f3ddfb3c1ef0f77b9dcc65c35",
-      "bytes": 32,
-      "raw_offset": "0x8db4d",
-      "loaded_address": "0x6854d",
-      "public_entry": "0x6854d",
-      "binary_offset": 70,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "fcomp_m64real",
-      "source": "src/runtime/fpu_double_memory.asm",
-      "binary": "fpu_double_memory.bin",
-      "sha256": "71c6f8a9d44cb8aeeec04ec1c445f3899ab7d6fde89c986566b3ef7ecf577670",
-      "bytes": 32,
-      "raw_offset": "0x8db6d",
-      "loaded_address": "0x6856d",
-      "public_entry": "0x6856d",
-      "binary_offset": 102,
       "le_pointers": 0
     },
     {

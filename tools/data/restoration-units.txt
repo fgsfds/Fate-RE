@@ -1013,3 +1013,4 @@ runtime/fpu_unordered_compare_pop_sti fucpsti
 runtime/fpu_single_stores fpustor
 runtime/fpu_double_stores fpudstr
 runtime/fpu_single_compare fcomsng
+runtime/fpu_double_compare fcomdbl

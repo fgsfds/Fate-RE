@@ -32474,6 +32474,8 @@ LEAVES.update({
     'fstp_m64real_': (0x8dcd1, 21),
     'fcom_m32real_': (0x8d7eb, 28),
     'fcomp_m32real_': (0x8d807, 28),
+    'fcom_m64real_': (0x8db4d, 32),
+    'fcomp_m64real_': (0x8db6d, 32),
 })
 FUNCTION_ADDRESSES['decode_next'] = 0x67e50
 FUNCTION_ADDRESSES['compare_extended'] = 0x6973a
@@ -32483,6 +32485,7 @@ FUNCTION_ADDRESSES['pack_single'] = 0x69c58
 FUNCTION_ADDRESSES['mark_empty_and_pop'] = 0x68009
 FUNCTION_ADDRESSES['pack_double'] = 0x69cd7
 FUNCTION_ADDRESSES['extend_single'] = 0x69d9e
+FUNCTION_ADDRESSES['extend_double'] = 0x69bd8
 FUNCTION_ADDRESSES['classify_x87'] = 0x6a2ea
 FUNCTION_ADDRESSES['round_to_integer'] = 0x69e63
 
