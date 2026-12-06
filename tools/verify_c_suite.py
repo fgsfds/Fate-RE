@@ -853,6 +853,8 @@ OBJECT_NAMES.update({
     'fstp_m32real_': 'fpustor',
     'fst_m64real_': 'fpudstr',
     'fstp_m64real_': 'fpudstr',
+    'fcom_m32real_': 'fcomsng',
+    'fcomp_m32real_': 'fcomsng',
     'fnstcw_': 'fpuentr',
 })
 
@@ -6502,6 +6504,7 @@ GROUPS = {
     'fucpsti': (18, ('fucomp_sti_',)),
     'fpustor': (34, ('fst_m32real_', 'fstp_m32real_')),
     'fpudstr': (42, ('fst_m64real_', 'fstp_m64real_')),
+    'fcomsng': (56, ('fcom_m32real_', 'fcomp_m32real_')),
     'rtthunk': (32, DOS_RUNTIME_TRANSFERS),
     'exitwrap': (46, DOS_EXIT_WRAPPERS),
     'printfmt': (84, FORMATTED_OUTPUT),
