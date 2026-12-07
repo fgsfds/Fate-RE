@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 9999,
-  "unique_code_bytes": 294509,
+  "routines": 10002,
+  "unique_code_bytes": 294719,
   "le_pointers": 16307,
   "non_routine_code_spans": [
     {
@@ -2188,6 +2188,36 @@
       "loaded_address": "0x123d6",
       "bytes": 203,
       "le_pointers": 16
+    },
+    {
+      "symbol": "init_player_bolt_sprite_",
+      "object": "sprbolt.obj",
+      "object_sha256": "8ae11ae7875b811f86b4897dadb47d88922cbcb3b97817eba9fa5a42fcba7e53",
+      "sha256": "56fed5d2f0321a3bb2d386f28e4b3fc34dd86d9daf77de24736dc033a89be740",
+      "raw_offset": "0x37cdf",
+      "loaded_address": "0x126df",
+      "bytes": 70,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "init_player_spread_sprite_",
+      "object": "sprsprd.obj",
+      "object_sha256": "aa3b368e59dca93f5f84a41ffab9a90ea046b15e20a06a45bf8c37b0574a656c",
+      "sha256": "851e2cf83591cfa7cf8234dd4e87adca620c48f459c0a4512fa53455a0396d03",
+      "raw_offset": "0x37db2",
+      "loaded_address": "0x127b2",
+      "bytes": 70,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "init_player_heavy_sprite_",
+      "object": "sprheav.obj",
+      "object_sha256": "4e5221c84aa1b4c2024fe3694b7452987a32a9e35b885a75d3c3e108d19aef9e",
+      "sha256": "ab818b7f87282a85563b4b1f5e9cc7bf40fabcdc35c50ab5635e49afd943753b",
+      "raw_offset": "0x37e85",
+      "loaded_address": "0x12885",
+      "bytes": 70,
+      "le_pointers": 0
     },
     {
       "symbol": "apply_projectile_hit_",

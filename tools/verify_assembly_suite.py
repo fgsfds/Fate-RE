@@ -7259,7 +7259,7 @@ if (_tangent_extended[3],_tangent_extended[4])!=(0x6a8da,13):
 ROUTINES.remove(_tangent_extended)
 
 # Native C store helpers own these runs; retain each surrounding ASM slice.
-_fpu_store_splits = (
+_native_c_store_splits = (
     ('partial_remainder', (0x6a209, 102, 0, 225), ((0x54, 0x5d),)),
     ('partial_remainder_retained_0', (0x6a209, 0x54, 0, 225), ((0x29, 0x32),)),
     ('trig_reduce_and_evaluate', (0x6a6cc, 503, 198, 737), ((0x42, 0x4b),)),
@@ -7282,15 +7282,17 @@ _fpu_store_splits = (
     ('fptan', (0x68de0, 76, 124, 266), ((0x38, 0x47),)),
     ('extend_integer', (0x69b92, 70, 0, 198), ((0x3a, 0x43),)),
     ('round_double_significand', (0x67fc0, 50, 60, 298), ((0x20, 0x2d),)),
+    ('fire_player_projectile', (0x124a1, 1347, 0, 1347),
+     ((0x23e, 0x284), (0x311, 0x357), (0x3e4, 0x42a))),
 )
-for _owner, _expected, _cuts in _fpu_store_splits:
+for _owner, _expected, _cuts in _native_c_store_splits:
     _original = next(row for row in ROUTINES if row[0] == _owner)
     ROUTINES.remove(_original)
     _name, _source, _file, _base, _size, _fields = _original
     _offset, _group = GROUP_SLICES.pop(_name, (0, _size))
     _data = DATA_POINTER_SITES.pop(_name, ())
     if (_base, _size, _offset, _group) != _expected:
-        raise ValueError('Unexpected FPU store owner span: ' + _owner)
+        raise ValueError('Unexpected native C store owner span: ' + _owner)
     _previous = 0
     _retained = []
     for _begin, _end in _cuts:
