@@ -67,3 +67,16 @@ void store_d9_ln2(volatile ExtendedValue *destination)
     destination->high = 0xb17217f7UL;
     destination->exponent = 0x3ffeU;
 }
+
+extern void store_extended_value_edi(volatile ExtendedValue *destination,
+                                     unsigned long low, unsigned long high,
+                                     unsigned long exponent);
+#pragma aux store_extended_value_edi parm [edi] [eax] [edx] [esi] modify exact [];
+void store_extended_value_edi(volatile ExtendedValue *destination,
+                              unsigned long low, unsigned long high,
+                              unsigned long exponent)
+{
+    destination->low = low;
+    destination->high = high;
+    destination->exponent = (unsigned short)exponent;
+}

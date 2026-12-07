@@ -7258,13 +7258,21 @@ if (_tangent_extended[3],_tangent_extended[4])!=(0x6a8da,13):
     raise ValueError('Unexpected tangent wrapper span')
 ROUTINES.remove(_tangent_extended)
 
-# The native ECX store helper owns these instruction runs; retain both ASM sides.
+# Native C store helpers own these runs; retain each surrounding ASM slice.
 _fpu_store_splits = (
-    ('partial_remainder', (0x6a209, 102, 0, 225), 0x54, 0x5d),
-    ('trig_reduce_and_evaluate', (0x6a6cc, 503, 198, 737), 0x42, 0x4b),
-    ('evaluate_polynomial_in_place', (0x6abb0, 32, 204, 236), 0x14, 0x1d),
+    ('partial_remainder', (0x6a209, 102, 0, 225), ((0x54, 0x5d),)),
+    ('trig_reduce_and_evaluate', (0x6a6cc, 503, 198, 737), ((0x42, 0x4b),)),
+    ('evaluate_polynomial_in_place', (0x6abb0, 32, 204, 236), ((0x14, 0x1d),)),
+    ('exp2_minus_one', (0x6a910, 468, 40, 508), ((0x168, 0x171), (0x1a3, 0x1ac))),
+    ('log2_multiply', (0x6a3f1, 67, 95, 627), ((0x34, 0x3d),)),
+    ('log2_extended', (0x6a434, 465, 162, 627),
+     ((0x6d, 0x76), (0xc5, 0xce), (0x1c2, 0x1cb))),
+    ('reduced_arctangent', (0x6a0a6, 355, 0, 355), ((0x6c, 0x75), (0xf9, 0x102))),
+    ('evaluate_odd_polynomial', (0x6ac22, 72, 82, 154), ((0x3b, 0x44),)),
+    ('trig_reduce_and_evaluate_retained_4b', (0x6a717, 428, 273, 737),
+     ((0x19b, 0x1a4),)),
 )
-for _owner, _expected, _begin, _end in _fpu_store_splits:
+for _owner, _expected, _cuts in _fpu_store_splits:
     _original = next(row for row in ROUTINES if row[0] == _owner)
     ROUTINES.remove(_original)
     _name, _source, _file, _base, _size, _fields = _original
@@ -7272,15 +7280,23 @@ for _owner, _expected, _begin, _end in _fpu_store_splits:
     _data = DATA_POINTER_SITES.pop(_name, ())
     if (_base, _size, _offset, _group) != _expected:
         raise ValueError('Unexpected FPU store owner span: ' + _owner)
-    if any(site < edge < site + 4 for site in _fields for edge in (_begin, _end)):
-        raise ValueError('FPU store split bisects an LE pointer: ' + _owner)
-    if any(_begin <= site < _end for site in _fields):
-        raise ValueError('FPU C store unexpectedly owns an LE pointer: ' + _owner)
-    if any(site < edge < site + 4 for site in _data for edge in (_begin, _end)):
-        raise ValueError('FPU store split bisects a DATA pointer: ' + _owner)
-    if any(_begin <= site < _end for site in _data):
-        raise ValueError('FPU C store unexpectedly owns a DATA pointer: ' + _owner)
-    for _a, _b in ((0, _begin), (_end, _size)):
+    _previous = 0
+    _retained = []
+    for _begin, _end in _cuts:
+        if not _previous < _begin < _end < _size:
+            raise ValueError('Invalid FPU C store range: ' + _owner)
+        if any(site < edge < site + 4 for site in _fields for edge in (_begin, _end)):
+            raise ValueError('FPU store split bisects an LE pointer: ' + _owner)
+        if any(_begin <= site < _end for site in _fields):
+            raise ValueError('FPU C store unexpectedly owns an LE pointer: ' + _owner)
+        if any(site < edge < site + 4 for site in _data for edge in (_begin, _end)):
+            raise ValueError('FPU store split bisects a DATA pointer: ' + _owner)
+        if any(_begin <= site < _end for site in _data):
+            raise ValueError('FPU C store unexpectedly owns a DATA pointer: ' + _owner)
+        _retained.append((_previous, _begin))
+        _previous = _end
+    _retained.append((_previous, _size))
+    for _a, _b in _retained:
         _symbol = _owner + '_retained_' + format(_a, 'x')
         _pointers = {site - _a: target for site, target in _fields.items() if _a <= site < _b}
         ROUTINES.append((_symbol, _source, _file, _base + _a, _b - _a, _pointers))

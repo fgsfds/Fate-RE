@@ -84,3 +84,31 @@ class CoverageRanges(unittest.TestCase):
         for pair in ((-1, 1), (10, 10), (20, 10)):
             with self.subTest(pair=pair), self.assertRaisesRegex(ValueError, 'Invalid'):
                 require_disjoint([pair])
+
+    def test_edi_extended_store_sites_are_owned_by_c_between_exact_asm_slices(self):
+        expected = {
+            'exp2_minus_one_retained_0': (0x6a910, 0x168, 40, 508),
+            'exp2_minus_one_retained_171': (0x6aa81, 0x32, 409, 508),
+            'exp2_minus_one_retained_1ac': (0x6aabc, 0x28, 468, 508),
+            'log2_multiply_retained_0': (0x6a3f1, 0x34, 95, 627),
+            'log2_multiply_retained_3d': (0x6a42e, 0x06, 156, 627),
+            'log2_extended_retained_0': (0x6a434, 0x6d, 162, 627),
+            'log2_extended_retained_76': (0x6a4aa, 0x4f, 280, 627),
+            'log2_extended_retained_ce': (0x6a502, 0xf4, 368, 627),
+            'log2_extended_retained_1cb': (0x6a5ff, 0x06, 621, 627),
+            'reduced_arctangent_retained_0': (0x6a0a6, 0x6c, 0, 355),
+            'reduced_arctangent_retained_75': (0x6a11b, 0x84, 117, 355),
+            'reduced_arctangent_retained_102': (0x6a1a8, 0x61, 258, 355),
+            'evaluate_odd_polynomial_retained_0': (0x6ac22, 0x3b, 82, 154),
+            'evaluate_odd_polynomial_retained_44': (0x6ac66, 0x04, 150, 154),
+            'trig_reduce_and_evaluate_retained_0': (0x6a6cc, 0x42, 198, 737),
+            'trig_reduce_and_evaluate_retained_4b_retained_0': (0x6a717, 0x19b, 273, 737),
+            'trig_reduce_and_evaluate_retained_4b_retained_1a4': (0x6a8bb, 0x08, 693, 737),
+        }
+        actual = {row[0]: row for row in suite.ROUTINES if row[0] in expected}
+        self.assertEqual(set(actual), set(expected))
+        for symbol, (address, size, offset, group_size) in expected.items():
+            with self.subTest(symbol=symbol):
+                row = actual[symbol]
+                self.assertEqual((row[3], row[4]), (address, size))
+                self.assertEqual(suite.GROUP_SLICES[symbol], (offset, group_size))

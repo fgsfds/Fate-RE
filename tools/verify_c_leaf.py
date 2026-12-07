@@ -33060,3 +33060,24 @@ for _symbol, (_loaded, _raw) in _D9_CONSTANT_STORES.items():
     LEAF_CODE_SLICES[_symbol] = (_symbol, 0, 19, 20)
     LEAF_CONTEXT_SUFFIXES[_symbol] = b'\xc3'
     LEAF_CONTEXT_FIXUPS[_symbol] = {}
+
+# These stores share one exact EDI/EAX/EDX/ESI Watcom public.
+_EDI_EXTENDED_STORE_SITES = {
+    'exp2_division_result_store_': (0x6aa78, 0x90078),
+    'exp2_product_store_': (0x6aab3, 0x900b3),
+    'log2_multiply_result_store_': (0x6a425, 0x8fa25),
+    'log2_lower_reduction_store_': (0x6a4a1, 0x8faa1),
+    'log2_polynomial_input_store_': (0x6a4f9, 0x8faf9),
+    'log2_final_result_store_': (0x6a5f6, 0x8fbf6),
+    'reduced_atan_division_store_': (0x6a112, 0x8f712),
+    'reduced_atan_ratio_store_': (0x6a19f, 0x8f79f),
+    'odd_polynomial_result_store_': (0x6ac5d, 0x9025d),
+    'trig_reduction_result_store_': (0x6a8b2, 0x8feb2),
+}
+LEAF_CONTEXT_SUFFIXES['store_extended_value_edi_'] = b'\xc3'
+LEAF_CONTEXT_FIXUPS['store_extended_value_edi_'] = {}
+for _symbol, (_loaded, _raw) in _EDI_EXTENDED_STORE_SITES.items():
+    FUNCTION_ADDRESSES[_symbol] = _loaded
+    CODE_OFFSETS[_symbol] = _raw
+    LEAVES[_symbol] = (_raw, 9)
+    LEAF_CODE_SLICES[_symbol] = ('store_extended_value_edi_', 0, 9, 10)

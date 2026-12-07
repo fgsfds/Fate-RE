@@ -718,6 +718,13 @@ OBJECT_NAMES['extend_single_store_'] = 'expstr'
 OBJECT_NAMES.update(dict.fromkeys(('partial_remainder_extended_store_', 'trig_reduce_extended_store_', 'polynomial_in_place_extended_store_'), 'expstr'))
 OBJECT_NAMES.update(dict.fromkeys(('store_d9_l2t_', 'store_d9_l2e_', 'store_d9_lg2_', 'store_d9_ln2_'), 'expstr'))
 OBJECT_NAMES['store_d9_pi_'] = 'd9pi'
+OBJECT_NAMES.update(dict.fromkeys((
+    'exp2_division_result_store_', 'exp2_product_store_',
+    'log2_multiply_result_store_', 'log2_lower_reduction_store_',
+    'log2_polynomial_input_store_', 'log2_final_result_store_',
+    'reduced_atan_division_store_', 'reduced_atan_ratio_store_',
+    'odd_polynomial_result_store_', 'trig_reduction_result_store_',
+), 'expstr'))
 OBJECT_NAMES['round_single_store_'] = 'rndsst'
 
 GRAPHICS_CLIP_HELPERS = (
@@ -6504,6 +6511,7 @@ COMPILER_GROUP_PUBLIC_LAYOUTS = {
         ('store_extended_value', 0), ('store_extended_value_ecx', 10),
         ('store_d9_l2t_', 20), ('store_d9_l2e_', 40),
         ('store_d9_lg2_', 60), ('store_d9_ln2_', 80),
+        ('store_extended_value_edi_', 100),
     ),
     'd9pi': (('store_d9_pi_', 0),),
     'rndsst': (('round_single_store', 0),),
@@ -6615,7 +6623,7 @@ GROUPS = {
     'absaddr': (6, ('fpu_address_absolute_context_',)),
     'cosine': (13, ('cosine_extended',)),
     'tanext': (13, ('tangent_extended',)),
-    'expstr': (100, ('extend_single_store_',)),
+    'expstr': (110, ('extend_single_store_',)),
     'd9pi': (20, ('store_d9_pi_',)),
     'rndsst': (10, ('round_single_store_',)),
     'rtirq': (5, ('__null_int23_exit_', '_disable_', '_enable_')),
