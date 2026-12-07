@@ -33136,3 +33136,21 @@ for _symbol, (_loaded, _raw, _public) in _OTHER_EXTENDED_STORE_SITES.items():
 
 LEAVES['allocate_dos_buffer_'] = (0x8bb4a, 54)
 LEAF_CONTEXT_FIXUPS['allocate_dos_buffer_'] = {}
+
+FUNCTION_ADDRESSES['execute_graphics_line_kernel_'] = 0x73988
+FUNCTION_ADDRESSES['end_graphics_device_'] = 0x7005b
+FUNCTION_ADDRESSES['dispatch_device_line_prefix_'] = 0x71d0f
+CODE_OFFSETS['dispatch_device_line_prefix_'] = 0x9730f
+LEAVES['dispatch_device_line_prefix_'] = (0x9730f, 52)
+LEAF_CODE_SLICES['dispatch_device_line_prefix_'] = ('dispatch_device_line_prefix_', 0, 52, 182)
+LEAF_CONTEXT_FIXUPS['dispatch_device_line_prefix_'] = {
+    0x12: ('begin_graphics_device_', True),
+    0x1c: ('_graphics_device', False),
+    0x23: ('_drawing_action', False),
+    0x8e: ('_pixel_mask', False),
+    0x95: ('_pixel_color', False),
+    0x9d: ('_pixel_selector', False),
+    0xa2: ('_pixel_address', False),
+    0xa7: ('execute_graphics_line_kernel_', True),
+    0xac: ('end_graphics_device_', True),
+}

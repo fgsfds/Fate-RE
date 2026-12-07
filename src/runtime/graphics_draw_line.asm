@@ -90,21 +90,9 @@ draw_clipped_patterned_line:
     ret
 
 dispatch_device_line:
-    push esi
-    push edi
-    enter 0x10, 0
-    mov edi, eax
-    mov dword [ebp - 0x10], edx
-    mov dword [ebp - 4], ebx
-    mov dword [ebp - 0xc], ecx
-    call begin_graphics_device
-    movsx ebx, word [ebp + 0x10]
-    mov ecx, dword [graphics_device]
-    movsx eax, word [drawing_action]
-    movsx edx, dx
-    mov esi, dword [ecx + eax*4 + 0x24]
-    movsx eax, di
-    call dword [ecx + 0x10]
+    times 0x34 db 0 ; supplied by matching C
+
+dispatch_device_line_tail:
     mov edx, dword [ebp - 4]
     sub edx, edi
     test dx, dx

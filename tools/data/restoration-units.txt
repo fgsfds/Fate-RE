@@ -1032,3 +1032,4 @@ runtime/fpu_single_arithmetic fpu1ar /4r /s /or /bt=dos
 runtime/fpu_word_integer_arithmetic fpuwrd /4r /s /or /bt=dos
 runtime/fpu_word_integer_compare fcomwrd /4r /s /or /bt=dos
 fate/initialize_vesa_mode vesainit
+runtime/graphics_line_setup gfxlpre /4r /s /or /os /bt=dos

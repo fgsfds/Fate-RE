@@ -1,6 +1,6 @@
 import unittest
 from test_match_objects import record
-from verify_c_suite import verify_group_layout
+from verify_c_suite import COMPILER_GROUP_PUBLIC_LAYOUTS, GROUPS, verify_group_layout
 
 
 def fixture(second=4, size=8):
@@ -12,6 +12,11 @@ def fixture(second=4, size=8):
 
 
 class CompilerGroups(unittest.TestCase):
+    def test_line_prefix_slice_checks_the_full_compiler_public_extent(self):
+        self.assertEqual(GROUPS['gfxlpre'], (182, ('dispatch_device_line_prefix_',)))
+        self.assertEqual(COMPILER_GROUP_PUBLIC_LAYOUTS['gfxlpre'],
+                         (('dispatch_device_line_prefix_', 0),))
+
     def test_exact_layout(self):
         verify_group_layout(fixture(), 8, [('a', 0), ('b', 4)])
 

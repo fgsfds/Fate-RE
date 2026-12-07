@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 10003,
-  "unique_code_bytes": 294773,
-  "le_pointers": 16307,
+  "routines": 10004,
+  "unique_code_bytes": 294825,
+  "le_pointers": 16309,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -99458,6 +99458,16 @@
       "loaded_address": "0x71c23",
       "bytes": 65,
       "le_pointers": 1
+    },
+    {
+      "symbol": "dispatch_device_line_prefix_",
+      "object": "gfxlpre.obj",
+      "object_sha256": "974df2ea7a13904aa19b4332dddc5d9068d7bff8b22edb1bbc068db139a86427",
+      "sha256": "0050385aac748c17dda41d32bd9b9b59d2bf13cb1a060ac0ffec109e448dbf24",
+      "raw_offset": "0x9730f",
+      "loaded_address": "0x71d0f",
+      "bytes": 52,
+      "le_pointers": 2
     },
     {
       "symbol": "bios_mode_supported_",
