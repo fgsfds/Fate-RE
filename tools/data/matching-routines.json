@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 10041,
-  "unique_code_bytes": 295909,
-  "le_pointers": 16434,
+  "routines": 10042,
+  "unique_code_bytes": 295959,
+  "le_pointers": 16442,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -100268,6 +100268,16 @@
       "loaded_address": "0x740e0",
       "bytes": 36,
       "le_pointers": 7
+    },
+    {
+      "symbol": "setuphlineasm4_",
+      "object": "hset.obj",
+      "object_sha256": "2310c2db2479bfe252dc172dc5087c63de7c4cffcd5c1de1bbb6deae66ac9c9a",
+      "sha256": "102047c0881b956249286cf982c222a896aec8c34d44ae8cabf09a1f67dc2590",
+      "raw_offset": "0x99710",
+      "loaded_address": "0x74110",
+      "bytes": 50,
+      "le_pointers": 8
     },
     {
       "symbol": "setupvlineasm_",

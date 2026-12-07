@@ -32574,6 +32574,22 @@ LEAVES.update({
     'map_video_memory_': (0x69171, 411),
 })
 
+LEAVES['setuphlineasm4_'] = (0x99710, 50)
+FUNCTION_ADDRESSES['setuphlineasm4_'] = 0x74110
+LEAF_CONTEXT_FIXUPS['setuphlineasm4_'] = {
+    4: ('_hmach4a', False, 2), 9: ('_hmach4b', False, 2),
+    16: ('_hmach4c', False, 2), 21: ('_hmach4d', False, 2),
+    27: ('_hmach1a', False, 2), 33: ('_hmach1b', False, 2),
+    39: ('_hmach1c', False, 2), 45: ('_hmach1d', False, 2),
+}
+LEAF_CODE_SLICES['setuphlineasm4_'] = ('setuphlineasm4_', 0, 50, 50)
+CODE_OFFSETS.update({
+    '_hmach4a': 0x64238, '_hmach4b': 0x64257,
+    '_hmach4c': 0x64282, '_hmach4d': 0x6429e,
+    '_hmach1a': 0x6423e, '_hmach1b': 0x6425d,
+    '_hmach1c': 0x64288, '_hmach1d': 0x642a4,
+})
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

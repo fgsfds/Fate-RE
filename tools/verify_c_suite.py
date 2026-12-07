@@ -8130,6 +8130,10 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['fpuaddr'] = (
 )
 
 
+OBJECT_NAMES['setuphlineasm4_'] = 'hset'
+GROUPS['hset'] = (50, ('setuphlineasm4_',))
+COMPILER_GROUP_PUBLIC_LAYOUTS['hset'] = (('setuphlineasm4_', 0),)
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

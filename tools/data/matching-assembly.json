@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3637,
-  "unique_code_bytes": 118730,
-  "le_pointers": 6115,
+  "routines": 3636,
+  "unique_code_bytes": 118680,
+  "le_pointers": 6107,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -35324,18 +35324,6 @@
       "public_entry": "0x74ec0",
       "binary_offset": 0,
       "le_pointers": 4
-    },
-    {
-      "symbol": "setuphlineasm4_",
-      "source": "src/engine/hspan.asm",
-      "binary": "hspan.bin",
-      "sha256": "102047c0881b956249286cf982c222a896aec8c34d44ae8cabf09a1f67dc2590",
-      "bytes": 50,
-      "raw_offset": "0x99710",
-      "loaded_address": "0x74110",
-      "public_entry": "0x74110",
-      "binary_offset": 288,
-      "le_pointers": 8
     },
     {
       "symbol": "hlineasm4_",

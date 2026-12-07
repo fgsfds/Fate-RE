@@ -43,18 +43,8 @@ ALIGN_XCHG16
 times 36 db 0                     ; setpalookupaddress_
 
 ALIGN_XCHG16
-setuphlineasm4_:
-machxbits3: rol eax, 6                     ;xbits
-	mov dword [hmach4a+2], eax
-	mov dword [hmach4b+2], eax
-	LOAD_FORM32 0x8a, 3, 0 ; MOV BL, AL
-	mov dword [hmach4c+2], eax
-	mov dword [hmach4d+2], eax
-	mov dword [hmach1a+2], ebx
-	mov dword [hmach1b+2], ebx
-	mov dword [hmach1c+2], ebx
-	mov dword [hmach1d+2], ebx
-	ret
+machxbits3:
+    times 50 db 0 ; supplied by matching C
 
 	;Non-256-stuffed ceiling&floor method with NO SHLD!:
 	;yinc&0xffffff00   lea eax, [edx+0x88888800]           1     1/2

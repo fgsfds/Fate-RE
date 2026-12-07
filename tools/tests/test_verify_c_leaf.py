@@ -601,3 +601,35 @@ class FpuAddressHelperLeaves(unittest.TestCase):
             self.assertGreaterEqual(raw, 0x35600)
         from verify_assembly_suite import ROUTINES
         self.assertFalse(set(FPU_ADDRESS_HELPERS).intersection(row[0] + '_' for row in ROUTINES))
+
+
+class HorizontalLineSetupLeaf(unittest.TestCase):
+    def test_setup_hline_has_exact_c_span_and_code_fixups(self):
+        from verify_c_leaf import (FUNCTION_ADDRESSES, LEAVES, LEAF_CODE_SLICES,
+                                   LEAF_CONTEXT_FIXUPS)
+        from verify_c_suite import (COMPILER_GROUP_PUBLIC_LAYOUTS, GROUPS, OBJECT_NAMES)
+        symbol = 'setuphlineasm4_'
+        self.assertEqual(LEAVES[symbol], (0x99710, 50))
+        self.assertEqual(FUNCTION_ADDRESSES[symbol], 0x74110)
+        self.assertEqual(LEAF_CODE_SLICES[symbol], (symbol, 0, 50, 50))
+        self.assertEqual(LEAF_CONTEXT_FIXUPS[symbol], {
+            4: ('_hmach4a', False, 2), 9: ('_hmach4b', False, 2),
+            16: ('_hmach4c', False, 2), 21: ('_hmach4d', False, 2),
+            27: ('_hmach1a', False, 2), 33: ('_hmach1b', False, 2),
+            39: ('_hmach1c', False, 2), 45: ('_hmach1d', False, 2),
+        })
+        self.assertEqual(OBJECT_NAMES[symbol], 'hset')
+        self.assertEqual(GROUPS['hset'], (50, (symbol,)))
+        self.assertEqual(COMPILER_GROUP_PUBLIC_LAYOUTS['hset'], ((symbol, 0),))
+        from verify_assembly_suite import ROUTINES
+        self.assertNotIn(symbol, {row[0] for row in ROUTINES})
+
+    def test_wall_cross_slice_offsets_match_the_independent_inventory(self):
+        from verify_c_leaf import LEAVES
+        self.assertEqual(LEAVES['drawsprite_wall_cross_intersection_denominator_'],
+                         (0x74282, 2))
+        self.assertEqual(LEAVES['drawsprite_wall_cross_prepare_divide_x_'],
+                         (0x74288, 4))
+        from verify_c_leaf import LEAF_CONTEXT_SHA256
+        self.assertEqual(LEAF_CONTEXT_SHA256['map_portal_wall_is_already_visible_'],
+                         'c492b1d74288365b10a643d3f3ee6af7cbe7386247eda5f6a45439bb892eb99f')

@@ -1041,3 +1041,4 @@ fate/actor_projectile_sprite_stores actpone /4r /s /or /bt=dos /dACTOR_PROJECTIL
 fate/actor_projectile_sprite_stores actpfour /4r /s /or /bt=dos /dACTOR_PROJECTILE_FOUR=1
 fate/actor_projectile_sprite_stores actpfive /4r /s /or /bt=dos /dACTOR_PROJECTILE_FIVE=1
 fate/destination_reset bdrest /4r /s /or /bt=dos
+engine/hline_setup hset /4r /s /or /bt=dos
