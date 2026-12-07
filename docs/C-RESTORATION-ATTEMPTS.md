@@ -170,7 +170,7 @@ before repeating a matrix.
   349-byte span; the size guard stopped before byte/fixup comparison. No exact
   subset is established. Revisit with explicit C slices and the eight typed LE
   pointer sites. work/clip-graphics-line-c-probe/gfxclip.obj.
-- **`dispatch_device_line`:** the 182-byte Watcom draft first differs at +0x35; its first 52 bytes and three fixups match, but other equal runs split instructions. Keep the 129-byte tail in ASM; next test a C lifetime that keeps the X delta in EDX. `work/device-line-c-research/stack-homes/comparison.json`.
+- **`dispatch_device_line`:** the 182-byte draft first differs at +0x35; its first 52 bytes match. A `register int dx` retry still loads `[ebp-4]` into EAX instead of EDX. Keep the 129-byte tail in ASM; next test an addressable `dx` lifetime with the original 44-byte frame. `work/device-line-c-research/register-x-delta/comparison.json`.
 
 - **`drawmasks`:** whole sort changes entry jump +0x168 and EBP index +0x177.
   Test the older 44-byte comparator's pointer/index lifetimes in the shared

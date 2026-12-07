@@ -33154,3 +33154,24 @@ LEAF_CONTEXT_FIXUPS['dispatch_device_line_prefix_'] = {
     0xa7: ('execute_graphics_line_kernel_', True),
     0xac: ('end_graphics_device_', True),
 }
+
+# Slope raster setup writes the six following instruction operands in CODE.
+CODE_OFFSETS.update({
+    '_code_operand_6503a': 0x6503a,
+    '_code_operand_65033': 0x65033,
+    '_code_operand_64f8c': 0x64f8c,
+    '_code_operand_6502b': 0x6502b,
+    '_code_operand_65028': 0x65028,
+    '_code_operand_65023': 0x65023,
+})
+LEAVES['setupslopevlin_'] = (0x9a520, 69)
+LEAF_CONTEXT_FIXUPS['setupslopevlin_'] = {
+    0x02: ('_code_operand_6503a', False),
+    0x08: ('_code_operand_65033', False),
+    0x10: ('_code_operand_64f8c', False),
+    0x24: ('_code_operand_6502b', False),
+    0x2c: ('_code_operand_65028', False),
+    0x34: ('_code_operand_65023', False),
+    0x3a: ('_asm1', False),
+    0x40: ('_asm2', False),
+}

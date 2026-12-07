@@ -24,25 +24,7 @@ data_286b20 equ 0x286b20
 data_1d3160 equ 0x1d3160
 data_286ab0 equ 0x286ab0
 
-setupslopevlin_:
-    mov dword [code_operand_6503a], ebx
-    mov dword [code_operand_65033], ecx
-    neg ecx
-    mov dword [code_operand_64f8c], ecx
-    mov edx, 1
-    LOAD_FORM 0x8a, 1, 0, "mov cl, al"
-    shl edx, cl
-    dec edx
-    LOAD_FORM 0x8a, 1, 4, "mov cl, ah"
-    shl edx, cl
-    mov dword [code_operand_6502b], edx
-    neg ah
-    mov byte [code_operand_65028], ah
-    LOAD_FORM 0x2a, 4, 0, "sub ah, al"
-    mov byte [code_operand_65023], ah
-    fild dword [data_286aa4]
-    fstp dword [data_286aa8]
-    ret
+    times 69 db 0
     times 5 xchg ebx, ebx
     nop
 

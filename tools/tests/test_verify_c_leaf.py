@@ -45,6 +45,22 @@ class CompiledLeaf(unittest.TestCase):
             0xac: ('end_graphics_device_', True),
         })
 
+    def test_slope_setup_is_c_at_original_span_with_typed_fixups(self):
+        symbol = 'setupslopevlin_'
+        self.assertEqual(FUNCTION_ADDRESSES[symbol], 0x74f20)
+        self.assertEqual(LEAVES[symbol], (0x9a520, 69))
+        self.assertEqual(LEAF_CONTEXT_FIXUPS[symbol], {
+            0x02: ('_code_operand_6503a', False),
+            0x08: ('_code_operand_65033', False),
+            0x10: ('_code_operand_64f8c', False),
+            0x24: ('_code_operand_6502b', False),
+            0x2c: ('_code_operand_65028', False),
+            0x34: ('_code_operand_65023', False),
+            0x3a: ('_asm1', False),
+            0x40: ('_asm2', False),
+        })
+        self.assertEqual(CODE_OFFSETS['_code_operand_6503a'], 0x6503a)
+
     def test_float_edge_helpers_are_covered_at_original_spans(self):
         self.assertEqual(LEAVES['float_positive_zero_'], (0x995da, 3))
         self.assertEqual(LEAVES['float_largest_finite_'], (0x995dd, 11))

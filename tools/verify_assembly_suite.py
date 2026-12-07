@@ -2197,7 +2197,6 @@ GROUSCAN_POINTERS = {
     0xc99: 0x306a60, 0xca0: 0x306a70, 0xca6: 0x306a4c, 0xcb2: 0x306a58,
     0xcbe: 0x306a60,
 }
-SETUPSLOPEVLIN_POINTERS = {2: 479290, 8: 479283, 16: 479116, 36: 479275, 44: 479272, 52: 479267, 58: 3173028, 64: 3173032}
 SLOPEVLIN_POINTERS = {2: 3173180, 8: 3173164, 16: 479297, 22: 3173036, 34: 3173032, 40: 3173028, 48: 3172936, 54: 3172948, 82: 3173152, 87: 3173152, 113: 2437472, 123: 3173028, 129: 3172936, 134: 3173028, 142: 3172948, 154: 3173032, 163: 3173040, 232: 3173040, 250: 3173164, 256: 3173180}
 SCANSECTOR_PARTS = (
     ('scansector_asm_44bd6', 0x44bd6, 10),
@@ -4991,7 +4990,6 @@ ROUTINES = [
         if address <= site + 0x44bd6 < address + size})
       for name, address, size in SCANSECTOR_PARTS),
     ('slopevlin_', 'engine/grou_raster.asm', 'grou_raster.bin', 0x74f70, 261, SLOPEVLIN_POINTERS),
-    ('setupslopevlin_', 'engine/grou_raster.asm', 'grou_raster.bin', 0x74f20, 69, SETUPSLOPEVLIN_POINTERS),
     *((name, 'engine/grouscan.asm', 'grouscan.bin', address, size,
        {site + 0x5f1f8 - address: target for site, target in GROUSCAN_POINTERS.items()
         if address <= site + 0x5f1f8 < address + size})
@@ -6006,7 +6004,7 @@ GROUP_SLICES = {
     'fread_': (0, 780),
 
     'strcpy_': (17, 233),
-                'slopevlin_': (80, 341), 'setupslopevlin_': (0, 341), 'sethlinesizes_': (0, 732), 'setuphlineasm4_': (288, 732), 'hlineasm4_': (352, 732), 'mhline_': (0, 305), 'mhlineskipmodify_': (80, 305),
+                'slopevlin_': (80, 341), 'sethlinesizes_': (0, 732), 'setuphlineasm4_': (288, 732), 'hlineasm4_': (352, 732), 'mhline_': (0, 305), 'mhlineskipmodify_': (80, 305),
                 'thline_': (0, 290), 'thlineskipmodify_': (80, 290)}
 
 # The renderers pack their NASM sections in part order.
@@ -6527,7 +6525,6 @@ DATA_POINTER_SITES = {
                                       if address <= site + 0x44bd6 < address + size)
                          for name, address, size in SCANSECTOR_PARTS},
                       'slopevlin_': (2, 8, 22, 34, 40, 48, 54, 82, 87, 113, 123, 129, 134, 142, 154, 163, 232, 250, 256),
-                      'setupslopevlin_': (58, 64),
                       **{name: tuple(site + 0x5f1f8 - address for site in GROUSCAN_POINTERS
                                       if address <= site + 0x5f1f8 < address + size)
                          for name, address, size in GROUSCAN_PARTS},

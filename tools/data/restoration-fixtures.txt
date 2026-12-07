@@ -327,7 +327,7 @@ check_grouscan_column --exe {exe} --output {build}/grouscan-column-behavior.json
 check_grouscan_shades --exe {exe} --output {build}/grouscan-shades-behavior.json | gcolshad gcolrast
 check_grouscan_axes --exe {exe} --output {build}/grouscan-axes-behavior.json | gaxes gcolshad
 check_grouscan_texture --exe {exe} --output {build}/grouscan-texture-behavior.json | gtexmap gaxes
-check_grouscan_startup --exe {exe} --output {build}/grouscan-startup-behavior.json | grastini gtexmap
+check_grouscan_startup --exe {exe} --output {build}/grouscan-startup-behavior.json | grastini gtexmap slpcfg
 check_grouscan_float_depth --exe {exe} --output {build}/grouscan-float-depth.json | gfloat
 check_map_overlay_sector --exe {exe} --output {build}/map-overlay-sector.json | maptotal
 check_map_overlay_portals --exe {exe} --output {build}/map-overlay-portals.json | mapframe maptotal

@@ -46,16 +46,24 @@ def raster_startup(memory, floor, sector_vis, zd, depth_step):
         sp = emu.reg_read(UC_X86_REG_ESP)
         ret, = unpack("<I", emu.mem_read(sp, 4))
         calls.append((ret, *(emu.reg_read(reg) for reg in (UC_X86_REG_EAX, UC_X86_REG_EBX, UC_X86_REG_ECX))))
-        emu.reg_write(UC_X86_REG_ESP, sp + 4)
-        emu.reg_write(UC_X86_REG_EIP, ret)
 
     cpu.hook_add(UC_HOOK_CODE, setup, begin=0x74f20, end=0x74f20)
-    cpu.emu_start(0x5f9d7, 0x5fb65, count=185)
+    cpu.emu_start(0x5f9d7, 0x5fb65, count=250)
     assert cpu.reg_read(UC_X86_REG_EIP) == 0x5fb65
     assert cpu.reg_read(UC_X86_REG_ESP) == FRAME
     assert cpu.reg_read(UC_X86_REG_EAX) == col
     assert calls == [(0x5fa84, 0x706, tile_address, (-stride) & 0xffffffff)]
     assert get(cpu, DS + 0x286aa4) == -(zd >> 13)
+    _, packed_shifts, texture, negative_stride = calls[0]
+    x_shift, y_shift = packed_shifts & 255, (packed_shifts >> 8) & 255
+    assert get(cpu, 0x7503a) == texture
+    assert (get(cpu, 0x75033) & 0xffffffff) == negative_stride
+    assert get(cpu, 0x74f8c) == (-negative_stride) & 0xffffffff
+    assert get(cpu, 0x7502b) == (((1 << x_shift) - 1) << y_shift)
+    assert cpu.mem_read(0x75028, 1)[0] == (-y_shift) & 255
+    assert cpu.mem_read(0x75023, 1)[0] == ((-y_shift - x_shift) & 255)
+    expected_float = unpack("<I", pack("<f", get(cpu, DS + 0x286aa4)))[0]
+    assert (get(cpu, DS + 0x286aa8) & 0xffffffff) == expected_float
     vis = (base_vis * ((sector_vis + 16) & 255) >> 4) if sector_vis else base_vis
     assert get(cpu, DS + 0x286ab8) == ((vis * plane_distance >> 13) * scale >> 16)
     step = depth_step * projection >> 16

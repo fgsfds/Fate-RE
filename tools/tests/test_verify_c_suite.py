@@ -17,6 +17,11 @@ class CompilerGroups(unittest.TestCase):
         self.assertEqual(COMPILER_GROUP_PUBLIC_LAYOUTS['gfxlpre'],
                          (('dispatch_device_line_prefix_', 0),))
 
+    def test_slope_setup_c_public_has_exact_compiler_extent(self):
+        self.assertEqual(GROUPS['slpcfg'], (69, ('setupslopevlin_',)))
+        self.assertEqual(COMPILER_GROUP_PUBLIC_LAYOUTS['slpcfg'],
+                         (('setupslopevlin_', 0),))
+
     def test_exact_layout(self):
         verify_group_layout(fixture(), 8, [('a', 0), ('b', 4)])
 

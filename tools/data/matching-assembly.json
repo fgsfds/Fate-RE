@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3639,
-  "unique_code_bytes": 119814,
-  "le_pointers": 6240,
+  "routines": 3638,
+  "unique_code_bytes": 119745,
+  "le_pointers": 6232,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -23624,18 +23624,6 @@
       "public_entry": "0x74f70",
       "binary_offset": 80,
       "le_pointers": 20
-    },
-    {
-      "symbol": "setupslopevlin_",
-      "source": "src/engine/grou_raster.asm",
-      "binary": "grou_raster.bin",
-      "sha256": "54ec7072502d5711bbd0af3bb4ac718ade978a11f28a1761b8e83219390ada1c",
-      "bytes": 69,
-      "raw_offset": "0x9a520",
-      "loaded_address": "0x74f20",
-      "public_entry": "0x74f20",
-      "binary_offset": 0,
-      "le_pointers": 8
     },
     {
       "symbol": "grouscan_asm_5f4b5",
