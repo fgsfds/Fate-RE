@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 10043,
-  "unique_code_bytes": 295965,
+  "routines": 10045,
+  "unique_code_bytes": 295989,
   "le_pointers": 16443,
   "non_routine_code_spans": [
     {
@@ -94697,6 +94697,26 @@
       "raw_offset": "0x8bffe",
       "loaded_address": "0x669fe",
       "bytes": 46,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "audio_stop_control_stores_",
+      "object": "astopcs.obj",
+      "object_sha256": "ad67aeecffa79804fe443784438cc4820c2efc57cb9326764e2f05bbbd5c4f01",
+      "sha256": "b446e46b13f70278455ffb0bdaa49eba4760b7db0e4fd32c21695aa42b7bb459",
+      "raw_offset": "0x8c0a9",
+      "loaded_address": "0x66aa9",
+      "bytes": 14,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "audio_stop_selector_stores_",
+      "object": "astopcs.obj",
+      "object_sha256": "ad67aeecffa79804fe443784438cc4820c2efc57cb9326764e2f05bbbd5c4f01",
+      "sha256": "2af7799118ae24a9705ea239ba1d3f5e33292b3ca50e2f820b2b04a408fc6039",
+      "raw_offset": "0x8c0bb",
+      "loaded_address": "0x66abb",
+      "bytes": 10,
       "le_pointers": 0
     },
     {

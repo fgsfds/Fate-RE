@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3636,
-  "unique_code_bytes": 118674,
+  "routines": 3638,
+  "unique_code_bytes": 118650,
   "le_pointers": 6106,
   "non_routine_code_spans": [
     {
@@ -3752,18 +3752,6 @@
       "public_entry": "0x66a2c",
       "binary_offset": 1003,
       "le_pointers": 3
-    },
-    {
-      "symbol": "stop_real_mode_audio_service",
-      "source": "src/runtime/audio_driver_commands.asm",
-      "binary": "audio_driver_commands.bin",
-      "sha256": "4551d36e2790b5887251947f6c7616a7e9f56eb29cb29a5aaad2395f2f32c55b",
-      "bytes": 77,
-      "raw_offset": "0x8c098",
-      "loaded_address": "0x66a98",
-      "public_entry": "0x66a98",
-      "binary_offset": 1111,
-      "le_pointers": 2
     },
     {
       "symbol": "map_audio_physical_region",
@@ -45416,6 +45404,42 @@
       "public_entry": "0x746b9",
       "binary_offset": 89,
       "le_pointers": 19
+    },
+    {
+      "symbol": "stop_real_mode_audio_service_retained_0",
+      "source": "src/runtime/audio_driver_commands.asm",
+      "binary": "audio_driver_commands.bin",
+      "sha256": "1a08a6c750cf6d0c911f3f8949b4fe9515c40fcf3f400c1df14f7fadc38c9b96",
+      "bytes": 17,
+      "raw_offset": "0x8c098",
+      "loaded_address": "0x66a98",
+      "public_entry": "0x66a98",
+      "binary_offset": 1111,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "stop_real_mode_audio_service_retained_1f",
+      "source": "src/runtime/audio_driver_commands.asm",
+      "binary": "audio_driver_commands.bin",
+      "sha256": "cc096ed0898d58f2ac0d608a6dc94a3e079dfa442d6137e58592ce1deb02056c",
+      "bytes": 4,
+      "raw_offset": "0x8c0b7",
+      "loaded_address": "0x66ab7",
+      "public_entry": "0x66ab7",
+      "binary_offset": 1142,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "stop_real_mode_audio_service_retained_2d",
+      "source": "src/runtime/audio_driver_commands.asm",
+      "binary": "audio_driver_commands.bin",
+      "sha256": "e8b4fa685a95e8aa1080ef9ffc261a699fb1b44b42ca902c464c3e03ff357adc",
+      "bytes": 32,
+      "raw_offset": "0x8c0c5",
+      "loaded_address": "0x66ac5",
+      "public_entry": "0x66ac5",
+      "binary_offset": 1156,
+      "le_pointers": 1
     }
   ]
 }

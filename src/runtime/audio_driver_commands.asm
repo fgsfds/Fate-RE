@@ -220,11 +220,9 @@ start_real_mode_audio_service:
 stop_real_mode_audio_service:
     save_registers
     mov esi, real_mode_audio_registers
-    mov dword [esi + 0x1c], 0x8108
-    mov dword [esi + 0x14], 0
+    times 14 db 0 ; Native C store slice: audio_stop_set_control.
     mov ax, word [ebp + 8]
-    mov word [esi + 0x22], ax
-    mov dword [esi], 0
+    times 10 db 0 ; Native C store slice: audio_stop_set_selector.
     mov ax, 0x300
     mov bl, 0x4b
     mov bh, 0

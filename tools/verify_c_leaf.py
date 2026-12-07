@@ -4782,6 +4782,19 @@ LEAF_CODE_SLICES.update({
     'puzzle_activate_walls_': ('puzzle_activation_context_', 0x19a, 0x1da, 929),
     'puzzle_key_effect_exit_': ('update_level_sector_puzzle_', 0x1db, 0x3a5, 933),
 })
+
+LEAVES.update({
+    'audio_stop_control_stores_': (0x8c0a9, 14),
+    'audio_stop_selector_stores_': (0x8c0bb, 10),
+})
+LEAF_CODE_SLICES.update({
+    'audio_stop_control_stores_': ('audio_stop_set_control_', 0, 14, 15),
+    'audio_stop_selector_stores_': ('audio_stop_set_selector_', 0, 10, 11),
+})
+LEAF_CONTEXT_SHA256.update({
+    'audio_stop_set_control_': '0ab919ac625f771fe6769ca6f72ecec93af757f6b275709d63decdab0ed759d4',
+    'audio_stop_set_selector_': 'c77c9517c59fc595b42b4abe9745b562c1308cb9aa40b8ada0e5b5dc03972e5b',
+})
 LEAF_SECTION_BRANCHES['update_level_sector_puzzle_'] = (933, 932, {
     0x00d: (bytes.fromhex('0f85'), 0x1db, 0x1da),
     0x12b: (bytes.fromhex('0f8e'), 0x1db, 0x1da),
