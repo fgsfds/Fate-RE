@@ -33215,3 +33215,24 @@ for _symbol, (_raw, _data, _offset, _first_code, _second_code) in _VLINEASM4_PAT
         1: (_data, False, _offset), 7: (_data, False, _offset + 4),
         12: (_first_code, False, 0), 18: (_second_code, False, 0),
     }
+
+
+CODE_OFFSETS.update({
+    '_machmv1_immediate': 0x6478a, '_machmv4_immediate': 0x64769,
+    '_machmv7_immediate': 0x64746, '_machmv10_immediate': 0x64740,
+    '_machmv2_immediate': 0x64794, '_machmv5_immediate': 0x64779,
+    '_machmv8_immediate': 0x64755, '_machmv11_immediate': 0x6475b,
+})
+_MVLINEASM4_PATCHES = {
+    'mvlineasm4_bufplce_pair_0_': (0x99c61, '__bufplce', 0, '_machmv1_immediate', '_machmv4_immediate'),
+    'mvlineasm4_bufplce_pair_1_': (0x99c77, '__bufplce', 8, '_machmv7_immediate', '_machmv10_immediate'),
+    'mvlineasm4_palookup_pair_0_': (0x99c8d, '__palookupoffse', 0, '_machmv2_immediate', '_machmv5_immediate'),
+    'mvlineasm4_palookup_pair_1_': (0x99ca3, '__palookupoffse', 8, '_machmv8_immediate', '_machmv11_immediate'),
+}
+for _symbol, (_raw, _data, _offset, _first_code, _second_code) in _MVLINEASM4_PATCHES.items():
+    LEAVES[_symbol] = (_raw, 22)
+    LEAF_CODE_SLICES[_symbol] = (_symbol, 0, 22, 23)
+    LEAF_CONTEXT_FIXUPS[_symbol] = {
+        1: (_data, False, _offset), 7: (_data, False, _offset + 4),
+        12: (_first_code, False, 0), 18: (_second_code, False, 0),
+    }

@@ -190,7 +190,7 @@ class ActorProjectileSpriteSlices(unittest.TestCase):
 
 
 class Vlineasm4PatchSlices(unittest.TestCase):
-    C_SPANS = {
+    VLINE_SPANS = {
         'vlineasm4_vinc_pair_0_': (0x99b11, 22),
         'vlineasm4_vinc_pair_1_': (0x99b27, 22),
         'vlineasm4_bufplce_pair_0_': (0x99b3d, 22),
@@ -198,36 +198,57 @@ class Vlineasm4PatchSlices(unittest.TestCase):
         'vlineasm4_palookup_pair_0_': (0x99b69, 22),
         'vlineasm4_palookup_pair_1_': (0x99b7f, 22),
     }
+    MVLINE_SPANS = {
+        'mvlineasm4_bufplce_pair_0_': (0x99c61, 22),
+        'mvlineasm4_bufplce_pair_1_': (0x99c77, 22),
+        'mvlineasm4_palookup_pair_0_': (0x99c8d, 22),
+        'mvlineasm4_palookup_pair_1_': (0x99ca3, 22),
+    }
 
-    def test_c_patch_spans_and_relocations_are_separate_from_residual_assembly(self):
-        from verify_c_leaf import (CODE_OFFSETS, DATA_OFFSETS, LEAF_CODE_SLICES,
-                                   LEAF_CONTEXT_FIXUPS, LEAVES)
-        from verify_c_suite import (COMPILER_GROUP_PUBLIC_LAYOUTS, GROUPS, OBJECT_NAMES,
-                                    RASTER_SETUP)
-        self.assertEqual({name: (LEAVES[name][0], LEAVES[name][1])
-                          for name in self.C_SPANS}, self.C_SPANS)
-        self.assertEqual({OBJECT_NAMES[name] for name in self.C_SPANS}, {'raspatch'})
-        self.assertEqual(GROUPS['raspatch'][0], 642)
-        self.assertEqual(RASTER_SETUP[-6:], tuple(self.C_SPANS))
-        self.assertEqual(COMPILER_GROUP_PUBLIC_LAYOUTS['raspatch'][-6:],
-                         tuple((name, 504 + 23 * index)
-                               for index, name in enumerate(self.C_SPANS)))
-        self.assertEqual({LEAF_CODE_SLICES[name] for name in self.C_SPANS},
-                         {(name, 0, 22, 23) for name in self.C_SPANS})
+    def _check_leaf_set(self, spans):
+        from verify_c_leaf import LEAF_CODE_SLICES, LEAF_CONTEXT_FIXUPS, LEAVES
+        from verify_c_suite import OBJECT_NAMES
+        self.assertEqual({name: (LEAVES[name][0], LEAVES[name][1]) for name in spans}, spans)
+        self.assertEqual({OBJECT_NAMES[name] for name in spans}, {'raspatch'})
+        self.assertEqual({LEAF_CODE_SLICES[name] for name in spans},
+                         {(name, 0, 22, 23) for name in spans})
         self.assertTrue(all(set(LEAF_CONTEXT_FIXUPS[name]) == {1, 7, 12, 18}
-                            for name in self.C_SPANS))
+                            for name in spans))
+
+    def test_vlineasm4_c_slices_and_residual_assembly(self):
+        from verify_c_leaf import CODE_OFFSETS, DATA_OFFSETS
+        from verify_c_suite import (COMPILER_GROUP_PUBLIC_LAYOUTS, GROUPS, RASTER_SETUP)
+        self._check_leaf_set(self.VLINE_SPANS)
+        self.assertEqual(GROUPS['raspatch'][0], 734)
+        all_patches = tuple(self.VLINE_SPANS) + tuple(self.MVLINE_SPANS)
+        self.assertEqual(RASTER_SETUP[-10:], all_patches)
+        self.assertEqual(COMPILER_GROUP_PUBLIC_LAYOUTS['raspatch'][-10:],
+                         tuple((name, 504 + 23 * index)
+                               for index, name in enumerate(all_patches)))
         self.assertEqual((DATA_OFFSETS['__vince'], DATA_OFFSETS['__bufplce'],
                           DATA_OFFSETS['__palookupoffse']), (0x199020, 0x199040, 0x199010))
         self.assertEqual((CODE_OFFSETS['_machvinc1_immediate'],
                           CODE_OFFSETS['_machvpal3_immediate']), (0x645da, 0x64620))
-
         retained = [row for row in suite.ROUTINES
                     if row[0].startswith('vlineasm4__retained_')]
         self.assertEqual(sorted((row[3], row[4]) for row in retained),
                          [(0x74510, 1), (0x74595, 198)])
         self.assertEqual(sum(len(row[5]) for row in retained), 10)
-        self.assertEqual(sum(size for _, size in self.C_SPANS.values()), 132)
+        self.assertEqual(sum(size for _, size in self.VLINE_SPANS.values()), 132)
         self.assertIn('times 132 db 0', Path('src/engine/vcol4.asm').read_text(encoding='ascii'))
+
+    def test_mvlineasm4_c_slices_and_residual_assembly(self):
+        from verify_c_leaf import CODE_OFFSETS
+        self._check_leaf_set(self.MVLINE_SPANS)
+        self.assertEqual((CODE_OFFSETS['_machmv1_immediate'],
+                          CODE_OFFSETS['_machmv11_immediate']), (0x6478a, 0x6475b))
+        retained = [row for row in suite.ROUTINES
+                    if row[0].startswith('mvlineasm4__retained_')]
+        self.assertEqual(sorted((row[3], row[4]) for row in retained),
+                         [(0x74660, 1), (0x746b9, 542)])
+        self.assertEqual(sum(len(row[5]) for row in retained), 19)
+        self.assertEqual(sum(size for _, size in self.MVLINE_SPANS.values()), 88)
+        self.assertIn('times 88 db 0', Path('src/engine/mvcol4.asm').read_text(encoding='ascii'))
 
 
 if __name__ == '__main__':

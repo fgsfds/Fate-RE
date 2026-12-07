@@ -8055,20 +8055,28 @@ _VLINEASM4_PATCH_NAMES = (
     'vlineasm4_bufplce_pair_0_', 'vlineasm4_bufplce_pair_1_',
     'vlineasm4_palookup_pair_0_', 'vlineasm4_palookup_pair_1_',
 )
+_MVLINEASM4_PATCH_NAMES = (
+    'mvlineasm4_bufplce_pair_0_', 'mvlineasm4_bufplce_pair_1_',
+    'mvlineasm4_palookup_pair_0_', 'mvlineasm4_palookup_pair_1_',
+)
+_raspatch_original_setup = RASTER_SETUP
 _raspatch_layout = []
 _raspatch_offset = 0
-for _symbol in RASTER_SETUP:
+for _symbol in _raspatch_original_setup:
     _raspatch_layout.append((_symbol, _raspatch_offset))
     _raspatch_offset += LEAVES[_symbol][1]
 if _raspatch_offset != 504:
     raise ValueError('Unexpected original raster setup group size')
-RASTER_SETUP = RASTER_SETUP + _VLINEASM4_PATCH_NAMES
 for _symbol in _VLINEASM4_PATCH_NAMES:
     _raspatch_layout.append((_symbol, _raspatch_offset))
     _raspatch_offset += 23
+for _symbol in _MVLINEASM4_PATCH_NAMES:
+    _raspatch_layout.append((_symbol, _raspatch_offset))
+    _raspatch_offset += 23
+RASTER_SETUP = _raspatch_original_setup + _VLINEASM4_PATCH_NAMES + _MVLINEASM4_PATCH_NAMES
 GROUPS['raspatch'] = (_raspatch_offset, RASTER_SETUP)
 COMPILER_GROUP_PUBLIC_LAYOUTS['raspatch'] = tuple(_raspatch_layout)
-OBJECT_NAMES.update(dict.fromkeys(_VLINEASM4_PATCH_NAMES, 'raspatch'))
+OBJECT_NAMES.update(dict.fromkeys(_VLINEASM4_PATCH_NAMES + _MVLINEASM4_PATCH_NAMES, 'raspatch'))
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

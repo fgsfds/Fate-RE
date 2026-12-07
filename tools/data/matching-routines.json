@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 10017,
-  "unique_code_bytes": 295266,
-  "le_pointers": 16341,
+  "routines": 10021,
+  "unique_code_bytes": 295354,
+  "le_pointers": 16357,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -100216,6 +100216,46 @@
       "sha256": "43cd8b23ea51087610478cf7bd1bceb440af61e761e347b91e7df1a9d2af8925",
       "raw_offset": "0x99b7f",
       "loaded_address": "0x7457f",
+      "bytes": 22,
+      "le_pointers": 4
+    },
+    {
+      "symbol": "mvlineasm4_bufplce_pair_0_",
+      "object": "raspatch.obj",
+      "object_sha256": "5c9bd1cf2cf8d717d1a083079bc749f832c7563febb2a68334c445ef822b1578",
+      "sha256": "2608b1a53a4a3ab712b1126cc345279ebf5fceb0ce3cc2474a2485eb5e83d658",
+      "raw_offset": "0x99c61",
+      "loaded_address": "0x74661",
+      "bytes": 22,
+      "le_pointers": 4
+    },
+    {
+      "symbol": "mvlineasm4_bufplce_pair_1_",
+      "object": "raspatch.obj",
+      "object_sha256": "5c9bd1cf2cf8d717d1a083079bc749f832c7563febb2a68334c445ef822b1578",
+      "sha256": "d0142715ef1355b7f747965db1dac9e1ab343011e9d7daba712fb9095b865e67",
+      "raw_offset": "0x99c77",
+      "loaded_address": "0x74677",
+      "bytes": 22,
+      "le_pointers": 4
+    },
+    {
+      "symbol": "mvlineasm4_palookup_pair_0_",
+      "object": "raspatch.obj",
+      "object_sha256": "5c9bd1cf2cf8d717d1a083079bc749f832c7563febb2a68334c445ef822b1578",
+      "sha256": "5b7512a0487d3db58a24cb66ca9d368fac85a27219bd6995cba3c5679f4765a8",
+      "raw_offset": "0x99c8d",
+      "loaded_address": "0x7468d",
+      "bytes": 22,
+      "le_pointers": 4
+    },
+    {
+      "symbol": "mvlineasm4_palookup_pair_1_",
+      "object": "raspatch.obj",
+      "object_sha256": "5c9bd1cf2cf8d717d1a083079bc749f832c7563febb2a68334c445ef822b1578",
+      "sha256": "61bcd3c9572abc5d31ece1f38fcf107c13211783e74b2a97608662a5ca8535e4",
+      "raw_offset": "0x99ca3",
+      "loaded_address": "0x746a3",
       "bytes": 22,
       "le_pointers": 4
     },

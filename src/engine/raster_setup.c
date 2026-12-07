@@ -317,3 +317,50 @@ unsigned long vlineasm4_palookup_pair_1(void)
     machvpal3_immediate = second;
     return second;
 }
+
+
+extern unsigned long volatile machmv1_immediate;
+extern unsigned long volatile machmv2_immediate;
+extern unsigned long volatile machmv4_immediate;
+extern unsigned long volatile machmv5_immediate;
+extern unsigned long volatile machmv7_immediate;
+extern unsigned long volatile machmv8_immediate;
+extern unsigned long volatile machmv10_immediate;
+extern unsigned long volatile machmv11_immediate;
+
+#pragma aux mvlineasm4_bufplce_pair_0 parm nomemory value [ebx] modify exact [eax ebx];
+unsigned long mvlineasm4_bufplce_pair_0(void)
+{
+    unsigned long first = _bufplce[0];
+    unsigned long second = _bufplce[1];
+    machmv1_immediate = first;
+    machmv4_immediate = second;
+    return second;
+}
+#pragma aux mvlineasm4_bufplce_pair_1 parm nomemory value [ebx] modify exact [eax ebx];
+unsigned long mvlineasm4_bufplce_pair_1(void)
+{
+    unsigned long first = _bufplce[2];
+    unsigned long second = _bufplce[3];
+    machmv7_immediate = first;
+    machmv10_immediate = second;
+    return second;
+}
+#pragma aux mvlineasm4_palookup_pair_0 parm nomemory value [ebx] modify exact [eax ebx];
+unsigned long mvlineasm4_palookup_pair_0(void)
+{
+    unsigned long first = _palookupoffse[0];
+    unsigned long second = _palookupoffse[1];
+    machmv2_immediate = first;
+    machmv5_immediate = second;
+    return second;
+}
+#pragma aux mvlineasm4_palookup_pair_1 parm nomemory value [ebx] modify exact [eax ebx];
+unsigned long mvlineasm4_palookup_pair_1(void)
+{
+    unsigned long first = _palookupoffse[2];
+    unsigned long second = _palookupoffse[3];
+    machmv8_immediate = first;
+    machmv11_immediate = second;
+    return second;
+}

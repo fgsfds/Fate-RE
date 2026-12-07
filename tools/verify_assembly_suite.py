@@ -7365,6 +7365,23 @@ for _a, _b in ((0, _vline_begin), (_vline_end, _size)):
     GROUP_SLICES[_symbol] = (_offset + _a, _group)
     DATA_POINTER_SITES[_symbol] = tuple(site - _a for site in _data if _a <= site < _b)
 
+
+_original = next(row for row in ROUTINES if row[0] == 'mvlineasm4_')
+ROUTINES.remove(_original)
+_name, _source, _file, _base, _size, _fields = _original
+_offset, _group = GROUP_SLICES.pop(_name, (0, _size))
+_data = DATA_POINTER_SITES.pop(_name, ())
+_mvline_begin, _mvline_end = 1, 89
+_mvline_sites = {2, 8, 13, 19, 24, 30, 35, 41, 46, 52, 57, 63, 68, 74, 79, 85}
+if (_base, _size) != (0x74660, 631) or _fields.keys() & set(range(_mvline_begin, _mvline_end)) != _mvline_sites:
+    raise ValueError('Unexpected mvlineasm4 C patch boundary/fixups')
+for _a, _b in ((0, _mvline_begin), (_mvline_end, _size)):
+    _symbol = _name + '_retained_' + format(_a, 'x')
+    ROUTINES.append((_symbol, _source, _file, _base + _a, _b - _a,
+                     {site - _a: target for site, target in _fields.items() if _a <= site < _b}))
+    GROUP_SLICES[_symbol] = (_offset + _a, _group)
+    DATA_POINTER_SITES[_symbol] = tuple(site - _a for site in _data if _a <= site < _b)
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

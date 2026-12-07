@@ -23,23 +23,7 @@ _asm3 equ 0x286aac
 mvlineasm4_:
 	push ebp
 
-	mov eax, dword [_bufplce+0]
-	mov ebx, dword [_bufplce+4]
-	mov dword [machmv1+2], eax
-	mov dword [machmv4+2], ebx
-	mov eax, dword [_bufplce+8]
-	mov ebx, dword [_bufplce+12]
-	mov dword [machmv7+2], eax
-	mov dword [machmv10+2], ebx
-
-	mov eax, dword [_palookupoffse+0]
-	mov ebx, dword [_palookupoffse+4]
-	mov dword [machmv2+2], eax
-	mov dword [machmv5+2], ebx
-	mov eax, dword [_palookupoffse+8]
-	mov ebx, dword [_palookupoffse+12]
-	mov dword [machmv8+2], eax
-	mov dword [machmv11+2], ebx
+	times 88 db 0
 
 	mov eax, dword [_vince+0]        ;vince
 	mov ebx, dword [_vince+4]
