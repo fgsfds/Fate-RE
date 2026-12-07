@@ -8027,6 +8027,28 @@ OBJECT_NAMES.update({
     'map_video_memory_': 'mapvido',
 })
 
+
+OBJECT_NAMES.update({
+    'actor_projectile_type_zero_': 'actpcmn',
+    'actor_projectile_type_one_': 'actpone',
+    'actor_projectile_type_two_': 'actpcmn',
+    'actor_projectile_type_three_': 'actpcmn',
+    'actor_projectile_type_four_': 'actpfour',
+    'actor_projectile_type_five_': 'actpfive',
+})
+COMPILER_GROUP_PUBLIC_LAYOUTS.update({
+    'actpcmn': (('actor_projectile_sprite_common', 0),),
+    'actpone': (('actor_projectile_sprite_type_one', 0),),
+    'actpfour': (('actor_projectile_sprite_type_four', 0),),
+    'actpfive': (('actor_projectile_sprite_type_five', 0),),
+})
+GROUPS.update({
+    'actpcmn': (27, ()),
+    'actpone': (53, ()),
+    'actpfour': (53, ()),
+    'actpfive': (59, ()),
+})
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

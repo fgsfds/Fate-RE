@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 10005,
-  "unique_code_bytes": 294894,
+  "routines": 10011,
+  "unique_code_bytes": 295134,
   "le_pointers": 16317,
   "non_routine_code_spans": [
     {
@@ -2217,6 +2217,66 @@
       "raw_offset": "0x37e85",
       "loaded_address": "0x12885",
       "bytes": 70,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "actor_projectile_type_zero_",
+      "object": "actpcmn.obj",
+      "object_sha256": "4559f3062db657af6ccac7cb564ceb616b23550d64f6e6cf1fef4cd47866bc3c",
+      "sha256": "17268f698ebf73674d0cd884da1d8454bd25b2dda65bbd5764d24c55cb6272f7",
+      "raw_offset": "0x3821d",
+      "loaded_address": "0x12c1d",
+      "bytes": 26,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "actor_projectile_type_one_",
+      "object": "actpone.obj",
+      "object_sha256": "9a30119af301b85a4f665651215b79659873180a3bf98d7becc7e633947beb84",
+      "sha256": "75141c469043b963ebe8dc2b83e7127dc8258ba4ecb99ba1588af5917bcf5ae0",
+      "raw_offset": "0x382e3",
+      "loaded_address": "0x12ce3",
+      "bytes": 52,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "actor_projectile_type_two_",
+      "object": "actpcmn.obj",
+      "object_sha256": "4559f3062db657af6ccac7cb564ceb616b23550d64f6e6cf1fef4cd47866bc3c",
+      "sha256": "17268f698ebf73674d0cd884da1d8454bd25b2dda65bbd5764d24c55cb6272f7",
+      "raw_offset": "0x383a2",
+      "loaded_address": "0x12da2",
+      "bytes": 26,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "actor_projectile_type_three_",
+      "object": "actpcmn.obj",
+      "object_sha256": "4559f3062db657af6ccac7cb564ceb616b23550d64f6e6cf1fef4cd47866bc3c",
+      "sha256": "17268f698ebf73674d0cd884da1d8454bd25b2dda65bbd5764d24c55cb6272f7",
+      "raw_offset": "0x3848c",
+      "loaded_address": "0x12e8c",
+      "bytes": 26,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "actor_projectile_type_four_",
+      "object": "actpfour.obj",
+      "object_sha256": "8c165af3e939f11387b63a83ca04a7626281458549aac7991ce3ae76ff947c9e",
+      "sha256": "b5e3023e437984f86543a0ccab4b0cf7fca6b559c45ea6ba417cd6e2e4eb328a",
+      "raw_offset": "0x38525",
+      "loaded_address": "0x12f25",
+      "bytes": 52,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "actor_projectile_type_five_",
+      "object": "actpfive.obj",
+      "object_sha256": "e52a844c4df838fa0ab15a645c34d5c266944c3072e59e0909a3a53e31702c6d",
+      "sha256": "e8b6a13117dc515331aabe5ce2815c49d0bfc9705168bcf0550a28bdc5bf3fa8",
+      "raw_offset": "0x38614",
+      "loaded_address": "0x13014",
+      "bytes": 58,
       "le_pointers": 0
     },
     {

@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3638,
-  "unique_code_bytes": 119745,
+  "routines": 3644,
+  "unique_code_bytes": 119505,
   "le_pointers": 6232,
   "non_routine_code_spans": [
     {
@@ -7532,18 +7532,6 @@
       "public_entry": "0x11e54",
       "binary_offset": 254,
       "le_pointers": 0
-    },
-    {
-      "symbol": "activate_sprite_at_position",
-      "source": "src/fate/actor_projectile.asm",
-      "binary": "actor_projectile.bin",
-      "sha256": "553afd18b8244490a523cb218078991b2c7c0ed28700dfe57db606d46b94a902",
-      "bytes": 1817,
-      "raw_offset": "0x37ffc",
-      "loaded_address": "0x129fc",
-      "public_entry": "0x129fc",
-      "binary_offset": 24,
-      "le_pointers": 56
     },
     {
       "symbol": "update_actor_profile_two_mode_one",
@@ -45440,6 +45428,90 @@
       "public_entry": "0x128cb",
       "binary_offset": 1066,
       "le_pointers": 15
+    },
+    {
+      "symbol": "activate_sprite_at_position_retained_0",
+      "source": "src/fate/actor_projectile.asm",
+      "binary": "actor_projectile.bin",
+      "sha256": "54d02396ca11033850d705f177b668fe2497bf5d64c24472da2088e1354e851b",
+      "bytes": 545,
+      "raw_offset": "0x37ffc",
+      "loaded_address": "0x129fc",
+      "public_entry": "0x129fc",
+      "binary_offset": 24,
+      "le_pointers": 21
+    },
+    {
+      "symbol": "activate_sprite_at_position_retained_23b",
+      "source": "src/fate/actor_projectile.asm",
+      "binary": "actor_projectile.bin",
+      "sha256": "9dc91a070ab1b86a25a8d5123f51fd4d0b90127eef77fcd14327a99e24fbd612",
+      "bytes": 172,
+      "raw_offset": "0x38237",
+      "loaded_address": "0x12c37",
+      "public_entry": "0x12c37",
+      "binary_offset": 595,
+      "le_pointers": 5
+    },
+    {
+      "symbol": "activate_sprite_at_position_retained_31b",
+      "source": "src/fate/actor_projectile.asm",
+      "binary": "actor_projectile.bin",
+      "sha256": "ef6ca24115d23840b2e1753e04fdcd87977476909497f7a3a6e4ff14dc328e5f",
+      "bytes": 139,
+      "raw_offset": "0x38317",
+      "loaded_address": "0x12d17",
+      "public_entry": "0x12d17",
+      "binary_offset": 819,
+      "le_pointers": 4
+    },
+    {
+      "symbol": "activate_sprite_at_position_retained_3c0",
+      "source": "src/fate/actor_projectile.asm",
+      "binary": "actor_projectile.bin",
+      "sha256": "33cc4d7076240d5426501052a9e9939be1c6da24867112e60958ceca4dacd0b3",
+      "bytes": 208,
+      "raw_offset": "0x383bc",
+      "loaded_address": "0x12dbc",
+      "public_entry": "0x12dbc",
+      "binary_offset": 984,
+      "le_pointers": 6
+    },
+    {
+      "symbol": "activate_sprite_at_position_retained_4aa",
+      "source": "src/fate/actor_projectile.asm",
+      "binary": "actor_projectile.bin",
+      "sha256": "6a2cfc4cba7dc07bf8b15af26f1d86aacb951e821a6b62372b32ebd376ff2bf9",
+      "bytes": 127,
+      "raw_offset": "0x384a6",
+      "loaded_address": "0x12ea6",
+      "public_entry": "0x12ea6",
+      "binary_offset": 1218,
+      "le_pointers": 4
+    },
+    {
+      "symbol": "activate_sprite_at_position_retained_55d",
+      "source": "src/fate/actor_projectile.asm",
+      "binary": "actor_projectile.bin",
+      "sha256": "de5121adf1268f2f1837e4f57223418b47442ec3dde7cbe466346e70da127446",
+      "bytes": 187,
+      "raw_offset": "0x38559",
+      "loaded_address": "0x12f59",
+      "public_entry": "0x12f59",
+      "binary_offset": 1397,
+      "le_pointers": 6
+    },
+    {
+      "symbol": "activate_sprite_at_position_retained_652",
+      "source": "src/fate/actor_projectile.asm",
+      "binary": "actor_projectile.bin",
+      "sha256": "1b659467215893306988f94a910a0dfea966484d943031f6945d988bed8e98ff",
+      "bytes": 199,
+      "raw_offset": "0x3864e",
+      "loaded_address": "0x1304e",
+      "public_entry": "0x1304e",
+      "binary_offset": 1642,
+      "le_pointers": 10
     }
   ]
 }

@@ -7312,6 +7312,41 @@ for _owner, _expected, _cuts in _native_c_store_splits:
         DATA_POINTER_SITES[_symbol] = tuple(site - _a for site in _data if _a <= site < _b)
 
 
+
+
+_original = next(row for row in ROUTINES if row[0] == 'activate_sprite_at_position')
+ROUTINES.remove(_original)
+_name, _source, _file, _base, _size, _fields = _original
+_offset, _group = GROUP_SLICES.pop(_name, (0, _size))
+_data = DATA_POINTER_SITES.pop(_name, ())
+_actor_cuts = ((0x221, 0x23b), (0x2e7, 0x31b), (0x3a6, 0x3c0),
+               (0x490, 0x4aa), (0x529, 0x55d), (0x618, 0x652))
+if (_base, _size) != (0x129fc, 1817) or len(_fields) != 56:
+    raise ValueError('Unexpected actor projectile parent span')
+_cursor = 0
+for _a, _b in _actor_cuts:
+    if not _cursor < _a < _b < _size:
+        raise ValueError('Invalid actor projectile C store range')
+    if any(site < edge < site + 4 for site in _fields for edge in (_a, _b)):
+        raise ValueError('Actor projectile split bisects an LE fixup')
+    if any(_a <= site < _b for site in _fields) or any(_a <= site < _b for site in _data):
+        raise ValueError('Actor projectile C store unexpectedly owns a fixup')
+    _symbol = _name + '_retained_' + format(_cursor, 'x')
+    ROUTINES.append((_symbol, _source, _file, _base + _cursor, _a - _cursor,
+                     {site - _cursor: target for site, target in _fields.items()
+                      if _cursor <= site < _a}))
+    GROUP_SLICES[_symbol] = (_offset + _cursor, _group)
+    DATA_POINTER_SITES[_symbol] = tuple(site - _cursor for site in _data
+                                        if _cursor <= site < _a)
+    _cursor = _b
+_symbol = _name + '_retained_' + format(_cursor, 'x')
+ROUTINES.append((_symbol, _source, _file, _base + _cursor, _size - _cursor,
+                 {site - _cursor: target for site, target in _fields.items()
+                  if _cursor <= site < _size}))
+GROUP_SLICES[_symbol] = (_offset + _cursor, _group)
+DATA_POINTER_SITES[_symbol] = tuple(site - _cursor for site in _data
+                                    if _cursor <= site < _size)
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

@@ -186,12 +186,7 @@ activate_sprite_at_position:
     movsx edx, ax
     imul esi, edx, 0x2c
     add esi, sprite_x
-    mov word [esi + 0xc], 0x80
-    mov byte [esi + 0x10], 0xc0
-    mov byte [esi + 0x11], 0
-    mov byte [esi + 0x12], 0
-    mov byte [esi + 0x14], 8
-    mov byte [esi + 0x15], 8
+    times 26 db 0
     mov word [esp + 0x40], ax
     mov byte [esi + 0x16], 0
     mov eax, dword [esp + 0x1c]
@@ -236,17 +231,7 @@ activate_sprite_at_position:
     movsx edx, ax
     imul esi, edx, 0x2c
     add esi, sprite_x
-    mov word [esi + 0xc], 0x80
-    mov byte [esi + 0x10], 0xc0
-    mov byte [esi + 0x11], 0
-    mov byte [esi + 0x12], 0
-    mov byte [esi + 0x14], 6
-    mov byte [esi + 0x15], 6
-    mov byte [esi + 0x16], 0
-    mov byte [esi + 0x17], 0
-    mov word [esi + 0xe], 0x30b
-    mov word [esi + 0x1c], 0
-    mov word [esi + 0x1e], 2
+    times 52 db 0
     mov edi, projectile_positions
     mov word [esi + 0x26], 0xa00
     mov ebx, dword [esp + 0x20]
@@ -284,12 +269,7 @@ activate_sprite_at_position:
     movsx edx, ax
     imul esi, edx, 0x2c
     add esi, sprite_x
-    mov word [esi + 0xc], 0x80
-    mov byte [esi + 0x10], 0xc0
-    mov byte [esi + 0x11], 0
-    mov byte [esi + 0x12], 0
-    mov byte [esi + 0x14], 8
-    mov byte [esi + 0x15], 8
+    times 26 db 0
     mov word [esp + 0x40], ax
     mov byte [esi + 0x16], 0
     mov eax, dword [esp + 0x1c]
@@ -349,12 +329,7 @@ activate_sprite_at_position:
     movsx edx, ax
     imul esi, edx, 0x2c
     add esi, sprite_x
-    mov word [esi + 0xc], 0x80
-    mov byte [esi + 0x10], 0xc0
-    mov byte [esi + 0x11], 0
-    mov byte [esi + 0x12], 0
-    mov byte [esi + 0x14], 8
-    mov byte [esi + 0x15], 8
+    times 26 db 0
     mov word [esp + 0x40], ax
     mov byte [esi + 0x16], 0
     mov eax, dword [esp + 0x1c]
@@ -387,17 +362,7 @@ activate_sprite_at_position:
     movsx edx, ax
     imul esi, edx, 0x2c
     add esi, sprite_x
-    mov word [esi + 0xc], 0x80
-    mov byte [esi + 0x10], 0xc0
-    mov byte [esi + 0x11], 0
-    mov byte [esi + 0x12], 0
-    mov byte [esi + 0x14], 8
-    mov byte [esi + 0x15], 8
-    mov byte [esi + 0x16], 0
-    mov byte [esi + 0x17], 0
-    mov word [esi + 0xe], 0x30e
-    mov word [esi + 0x1c], 0
-    mov word [esi + 0x1e], 2
+    times 52 db 0
     mov edi, projectile_positions
     mov word [esi + 0x26], 0x100
     mov ebx, dword [esp + 0x20]
@@ -450,18 +415,7 @@ activate_sprite_at_position:
     movsx edx, ax
     imul esi, edx, 0x2c
     add esi, sprite_x
-    mov word [esi + 0xc], 0x80
-    mov byte [esi + 0x10], 0xc0
-    mov byte [esi + 0x11], 0
-    mov byte [esi + 0x12], 0
-    mov byte [esi + 0x14], 0x12
-    mov byte [esi + 0x15], 0x12
-    mov byte [esi + 0x16], 0
-    mov byte [esi + 0x17], 0
-    mov word [esi + 0xe], 0x366
-    mov word [esi + 0x1c], 0
-    mov word [esi + 0x26], 0x4200
-    mov word [esi + 0x28], 0
+    times 58 db 0
     mov word [esp + 0x40], ax
     mov word [esi + 0x2a], 0
     mov eax, dword [esp + 0x1c]

@@ -131,3 +131,63 @@ class CoverageRanges(unittest.TestCase):
                 row = actual[symbol]
                 self.assertEqual((row[3], row[4]), (address, size))
                 self.assertEqual(suite.GROUP_SLICES[symbol], (offset, group_size))
+
+
+class ActorProjectileSpriteSlices(unittest.TestCase):
+    C_SPANS = {
+        'actor_projectile_type_zero_': (0x3821d, 26, 'actpcmn'),
+        'actor_projectile_type_one_': (0x382e3, 52, 'actpone'),
+        'actor_projectile_type_two_': (0x383a2, 26, 'actpcmn'),
+        'actor_projectile_type_three_': (0x3848c, 26, 'actpcmn'),
+        'actor_projectile_type_four_': (0x38525, 52, 'actpfour'),
+        'actor_projectile_type_five_': (0x38614, 58, 'actpfive'),
+    }
+
+    def test_sprite_store_spans_are_c_owned_and_parent_relocations_are_retained(self):
+        from verify_c_leaf import LEAF_CODE_SLICES, LEAVES
+        from verify_c_suite import COMPILER_GROUP_PUBLIC_LAYOUTS, GROUPS, OBJECT_NAMES
+        actual = {name: (LEAVES[name][0], LEAVES[name][1], OBJECT_NAMES[name])
+                  for name in self.C_SPANS if name in LEAVES and name in OBJECT_NAMES}
+        self.assertEqual(actual, self.C_SPANS)
+        self.assertFalse(any(row[0] == 'activate_sprite_at_position'
+                             for row in suite.ROUTINES))
+
+        expected_retained = [
+            (0x129fc, 0x221), (0x12c37, 0xac), (0x12d17, 0x8b),
+            (0x12dbc, 0xd0), (0x12ea6, 0x7f), (0x12f59, 0xbb),
+            (0x1304e, 0xc7),
+        ]
+        retained_rows = [row for row in suite.ROUTINES
+                         if row[0].startswith('activate_sprite_at_position_retained_')]
+        retained = sorted((row[3], row[4]) for row in retained_rows)
+        self.assertEqual(retained, expected_retained)
+        self.assertEqual(sum(size for _, size in retained), 1817 - 240)
+        self.assertEqual(sum(len(row[5]) for row in retained_rows), 56)
+
+        expected_slices = {
+            'actor_projectile_type_zero_': ('actor_projectile_sprite_common', 0, 26, 27),
+            'actor_projectile_type_one_': ('actor_projectile_sprite_type_one', 0, 52, 53),
+            'actor_projectile_type_two_': ('actor_projectile_sprite_common', 0, 26, 27),
+            'actor_projectile_type_three_': ('actor_projectile_sprite_common', 0, 26, 27),
+            'actor_projectile_type_four_': ('actor_projectile_sprite_type_four', 0, 52, 53),
+            'actor_projectile_type_five_': ('actor_projectile_sprite_type_five', 0, 58, 59),
+        }
+        self.assertEqual({name: LEAF_CODE_SLICES[name] for name in expected_slices},
+                         expected_slices)
+        expected_groups = {
+            'actpcmn': (27, ()), 'actpone': (53, ()),
+            'actpfour': (53, ()), 'actpfive': (59, ()),
+        }
+        self.assertEqual({name: GROUPS[name] for name in expected_groups}, expected_groups)
+        expected_layouts = {
+            'actpcmn': (('actor_projectile_sprite_common', 0),),
+            'actpone': (('actor_projectile_sprite_type_one', 0),),
+            'actpfour': (('actor_projectile_sprite_type_four', 0),),
+            'actpfive': (('actor_projectile_sprite_type_five', 0),),
+        }
+        self.assertEqual({name: COMPILER_GROUP_PUBLIC_LAYOUTS[name]
+                          for name in expected_layouts}, expected_layouts)
+
+
+if __name__ == '__main__':
+    unittest.main()

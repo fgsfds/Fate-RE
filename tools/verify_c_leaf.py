@@ -33175,3 +33175,15 @@ LEAF_CONTEXT_FIXUPS['setupslopevlin_'] = {
     0x3a: ('_asm1', False),
     0x40: ('_asm2', False),
 }
+
+ACTOR_PROJECTILE_SPRITE_STORES = {
+    'actor_projectile_type_zero_': (0x3821d, 26, 'actor_projectile_sprite_common', 27, 'actpcmn'),
+    'actor_projectile_type_one_': (0x382e3, 52, 'actor_projectile_sprite_type_one', 53, 'actpone'),
+    'actor_projectile_type_two_': (0x383a2, 26, 'actor_projectile_sprite_common', 27, 'actpcmn'),
+    'actor_projectile_type_three_': (0x3848c, 26, 'actor_projectile_sprite_common', 27, 'actpcmn'),
+    'actor_projectile_type_four_': (0x38525, 52, 'actor_projectile_sprite_type_four', 53, 'actpfour'),
+    'actor_projectile_type_five_': (0x38614, 58, 'actor_projectile_sprite_type_five', 59, 'actpfive'),
+}
+for _symbol, (_raw, _size, _public, _public_size, _object) in ACTOR_PROJECTILE_SPRITE_STORES.items():
+    LEAVES[_symbol] = (_raw, _size)
+    LEAF_CODE_SLICES[_symbol] = (_public, 0, _size, _public_size)
