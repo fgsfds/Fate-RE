@@ -66,6 +66,13 @@ before repeating a matrix.
 
 - **Register-zero ordering:** C argument binding in `setbrightness_` moves EBX/ECX clears before `OUT dx,al`; replacing its returned EBX zero also shortens a branch. In `shutdown_video_engine_`, a free-argument move hoists across the null check. Keep these register changes within the original branch and I/O sequence.
 
+- **`fst_sti`/`fstp_sti` register copies** (loaded `0x69106`/`0x69156`, raw
+  `0x8e706`/`0x8e756`): 26-byte copy spans have no fixups; the parent handlers'
+  tag-table fixups are outside them. Three Watcom C forms either hoisted the
+  destination base into EDX and reused ESI for values, or added EAX/EDX setup.
+  Preserve both live indices and seek direct EBP+index lvalues. Probe evidence:
+  `work/fpu-register-copy-probe/`, `work/fpu-register-copy-probe-v2/`,
+  `work/fpu-register-copy-probe-v3/`.
 - **`floor_extended_to_int32`:** the 122-byte C draft first diverges at +1 (`push ecx` vs `mov bh,[eax+9]`), then uses separate exits and SHR/SHL where the target uses carry-coupled saves and SHLD. No full-C retry is justified without a defined SHLD idiom and register-lifetime solution. `work/floor-extended-ghidra/`, `work/floor-c-candidate/`.
 - **`partial_remainder` zero predicate:** a standalone C test emitted 27 bytes and
   branches to a local return-one block, not the original 18-byte fall-through
