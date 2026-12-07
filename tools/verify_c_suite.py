@@ -736,6 +736,7 @@ OBJECT_NAMES.update(dict.fromkeys((
     'partial_remainder_store_',
 ), 'expstr'))
 OBJECT_NAMES['round_single_store_'] = 'rndsst'
+OBJECT_NAMES['round_double_overflow_mask_'] = 'rndsst'
 
 GRAPHICS_CLIP_HELPERS = (
     'set_cursor_enabled_', 'draw_clipped_graphics_span_', 'graphics_point_outcode_', 'clamp_point_edge_',
@@ -6529,7 +6530,7 @@ COMPILER_GROUP_PUBLIC_LAYOUTS = {
         ('store_extended_value_eax_edx_', 150),
     ),
     'd9pi': (('store_d9_pi_', 0), ('store_d9_unity_', 20)),
-    'rndsst': (('round_single_store', 0),),
+    'rndsst': (('round_single_store', 0), ('round_double_overflow_mask', 10)),
     'rtthunk': (
         ('runtime_init_thunk_', 0), ('runtime_fini_thunk_', 5),
         ('console_exit_thunk_', 10), ('shutdown_all_streams_', 15),
@@ -6640,7 +6641,7 @@ GROUPS = {
     'tanext': (13, ('tangent_extended',)),
     'expstr': (160, ('extend_single_store_',)),
     'd9pi': (36, ('store_d9_pi_',)),
-    'rndsst': (10, ('round_single_store_',)),
+    'rndsst': (24, ('round_single_store_', 'round_double_overflow_mask_')),
     'rtirq': (5, ('__null_int23_exit_', '_disable_', '_enable_')),
     'dosstate': (22, DOS_RUNTIME_STATE),
     'kbdrest': (38, ('restore_keyboard_interrupt_',)),

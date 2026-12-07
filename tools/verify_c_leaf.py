@@ -1908,6 +1908,7 @@ LEAVES.update({
     'trig_reduce_extended_store_': (0x8fd0e, 9),
     'polynomial_in_place_extended_store_': (0x901c4, 9),
     'round_single_store_': (0x8d5b2, 9),
+    'round_double_overflow_mask_': (0x8d5e0, 13),
     'cosine_extended': (0x8fecd, 13),
     'tangent_extended': (0x8feda, 13),
     'reset_graphics_aspect_settings_': (0x944a9, 96),
@@ -3725,6 +3726,7 @@ LEAF_CONTEXT_FIXUPS = {
 LEAF_CONTEXT_SUFFIXES['store_extended_value'] = b'\xC3'
 LEAF_CONTEXT_SUFFIXES['store_extended_value_ecx'] = b'\xC3'
 LEAF_CONTEXT_SUFFIXES['round_single_store'] = b'\xC3'
+LEAF_CONTEXT_SUFFIXES['round_double_overflow_mask'] = b'\xC3'
 
 LEAF_CODE_SLICES = {
     # Reuse the defined TEST prefix from Watcom's native abs() implementation.
@@ -3735,6 +3737,7 @@ LEAF_CODE_SLICES = {
     'trig_reduce_extended_store_': ('store_extended_value_ecx', 0, 9, 10),
     'polynomial_in_place_extended_store_': ('store_extended_value_ecx', 0, 9, 10),
     'round_single_store_': ('round_single_store', 0, 9, 10),
+    'round_double_overflow_mask_': ('round_double_overflow_mask', 0, 13, 14),
     'main_menu_resume_guard_': ('dispatch_main_menu_', 0x1d1, 0x1de, 497),
     'main_menu_save_': ('dispatch_main_menu_', 0, 17, 497),
     'main_menu_tick_': ('dispatch_main_menu_', 19, 25, 497),

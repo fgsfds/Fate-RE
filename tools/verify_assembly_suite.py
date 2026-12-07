@@ -7281,6 +7281,7 @@ _fpu_store_splits = (
     ('fld1', (0x68b71, 67, 169, 573), ((0x2f, 0x3e),)),
     ('fptan', (0x68de0, 76, 124, 266), ((0x38, 0x47),)),
     ('extend_integer', (0x69b92, 70, 0, 198), ((0x3a, 0x43),)),
+    ('round_double_significand', (0x67fc0, 50, 60, 298), ((0x20, 0x2d),)),
 )
 for _owner, _expected, _cuts in _fpu_store_splits:
     _original = next(row for row in ROUTINES if row[0] == _owner)
