@@ -2,7 +2,7 @@ import unittest
 from unittest.mock import patch
 from test_match_objects import record
 from verify_c_leaf import (
-    INTERNAL_EPILOGUE_ALIASES, INTERNAL_LEAF_JUMPS, INTERNAL_SHORT_RETURNS, LEAVES, LEAF_ENTRY_PREFIXES, LEAF_ENTRY_PREFIX_FIXUPS, LEAF_CODE_SLICES, leaf_public_name,
+    INTERNAL_EPILOGUE_ALIASES, INTERNAL_LEAF_JUMPS, INTERNAL_SHORT_RETURNS, LEAVES, LEAF_ENTRY_PREFIXES, LEAF_ENTRY_PREFIX_FIXUPS, LEAF_CODE_SLICES, LEAF_CONTEXT_FIXUPS, leaf_public_name,
     bind_leaf, bind_leaf_details, bind_short_returns, verify_leaf_relocations,
 )
 
@@ -21,6 +21,10 @@ def fixture(fixup=bytes.fromhex('e4 00 14 01 01'), code=b'\x04\x00\x00\x00',
 
 
 class CompiledLeaf(unittest.TestCase):
+    def test_allocate_dos_buffer_exact_span_has_no_relocations(self):
+        self.assertEqual(LEAVES['allocate_dos_buffer_'], (0x8bb4a, 54))
+        self.assertEqual(LEAF_CONTEXT_FIXUPS['allocate_dos_buffer_'], {})
+
     def test_float_edge_helpers_are_covered_at_original_spans(self):
         self.assertEqual(LEAVES['float_positive_zero_'], (0x995da, 3))
         self.assertEqual(LEAVES['float_largest_finite_'], (0x995dd, 11))

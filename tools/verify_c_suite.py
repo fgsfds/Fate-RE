@@ -834,7 +834,7 @@ OBJECT_NAMES.update(dict.fromkeys(DOS_BINARY_MODE, 'dosbin'))
 DOS_ACCESS = ('access_', 'access_translate_')
 OBJECT_NAMES.update(dict.fromkeys(DOS_ACCESS, 'dosacc'))
 TIMER_IRQ_MASK = ('mask_timer_irq_', 'unmask_timer_irq_', 'program_pit_')
-AUDIO_COMMAND_WRAPPERS = ('driver_command_5_', 'driver_command_0_', 'read_driver_parameters_', 'driver_command_3_', 'driver_secondary_command_1_', 'driver_configure_secondary_', 'driver_secondary_command_4_', 'driver_secondary_command_2_', 'driver_secondary_command_3_')
+AUDIO_COMMAND_WRAPPERS = ('driver_command_5_', 'driver_command_0_', 'read_driver_parameters_', 'driver_command_3_', 'driver_secondary_command_1_', 'driver_configure_secondary_', 'driver_secondary_command_4_', 'driver_secondary_command_2_', 'driver_secondary_command_3_', 'allocate_dos_buffer_')
 WINDOWS_DRIVER_INTERRUPT = ('windows_driver_interrupt_', 'windows_driver_interrupt_stop_')
 GET_DRIVER_TABLES = ('get_driver_tables_',)
 QUERY_DRIVER_INFO = ('query_dpmi_memory_', 'query_windows_version_')
@@ -6620,7 +6620,7 @@ GROUPS = {
     'dosbin': (101, DOS_BINARY_MODE),
     'dosacc': (59, DOS_ACCESS),
     'timerirq': (158, TIMER_IRQ_MASK),
-    'audiocmd': (392, AUDIO_COMMAND_WRAPPERS),
+    'audiocmd': (446, AUDIO_COMMAND_WRAPPERS),
     'windi': (106, WINDOWS_DRIVER_INTERRUPT),
     'gdt': (63, GET_DRIVER_TABLES),
     'qwin': (72, QUERY_DRIVER_INFO),

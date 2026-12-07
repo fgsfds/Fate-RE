@@ -33133,3 +33133,6 @@ for _symbol, (_loaded, _raw, _public) in _OTHER_EXTENDED_STORE_SITES.items():
     LEAF_CODE_SLICES[_symbol] = (_public, 0, 9, 10)
     LEAF_CONTEXT_SUFFIXES[_public] = b'\xc3'
     LEAF_CONTEXT_FIXUPS[_public] = {}
+
+LEAVES['allocate_dos_buffer_'] = (0x8bb4a, 54)
+LEAF_CONTEXT_FIXUPS['allocate_dos_buffer_'] = {}

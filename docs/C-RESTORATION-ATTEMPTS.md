@@ -64,6 +64,8 @@ before repeating a matrix.
 - **`__MemAllocator` success slice:** Ghidra recovered the 75-byte list-split/unlink path, but Watcom's C public begins with a frame and register moves instead of the live-register entry bytes; `__declspec(naked)` is unsupported and declaring EBP modified fails E1122. Do not retry this mid-function ABI as a standalone public; model the full entry/DS contract or use a placement with a verified owning prologue. `work/memallocator-ghidra/`, `work/memallocator-candidate/`.
 ## Runtime, DOS and audio
 
+- **`allocate_dos_buffer` direct C pointer parameters:** Watcom addresses caller parameters from ESP, producing 56 bytes instead of the exact 54-byte EBP-based span; the first mismatch is at +0x1e. Keep the verified EBP-based pointer-load helpers unless a frame-compatible C ABI can preserve those bytes. `work/alloc-dos-probe-cargs/comparison.json`.
+
 - **Register-zero ordering:** C argument binding in `setbrightness_` moves EBX/ECX clears before `OUT dx,al`; replacing its returned EBX zero also shortens a branch. In `shutdown_video_engine_`, a free-argument move hoists across the null check. Keep these register changes within the original branch and I/O sequence.
 
 - **`fst_sti`/`fstp_sti` register copies** (loaded `0x69106`/`0x69156`, raw

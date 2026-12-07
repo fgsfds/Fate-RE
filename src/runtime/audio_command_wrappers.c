@@ -212,3 +212,30 @@ void driver_secondary_command_3(void)
     call_driver();
     restore_registers();
 }
+
+/* Store the real-mode segment in a 16-bit caller-owned selector slot. */
+extern void dos_buffer_prepare(void);
+#pragma aux dos_buffer_prepare = "db 33h,0c0h" "mov ax,100h" "mov ebx,[ebp+8]" "add ebx,100h" "int 31h" modify exact [eax ebx edx];
+extern unsigned long *dos_buffer_linear_output(void);
+#pragma aux dos_buffer_linear_output = "mov esi,[ebp+0ch]" value [esi] modify exact [esi];
+extern unsigned long *dos_buffer_selector_output(void);
+#pragma aux dos_buffer_selector_output = "mov esi,[ebp+10h]" value [esi] modify exact [esi];
+extern unsigned long dos_buffer_eax(void);
+#pragma aux dos_buffer_eax = "" value [eax] modify exact [];
+extern unsigned short dos_buffer_dx(void);
+#pragma aux dos_buffer_dx = "" value [dx] modify exact [];
+
+void allocate_dos_buffer(unsigned, unsigned long *, unsigned long *);
+#pragma aux allocate_dos_buffer parm caller [] aborts;
+void allocate_dos_buffer(unsigned paragraphs, unsigned long *linear, unsigned long *selector)
+{
+    unsigned long *linear_pointer;
+    unsigned long *selector_pointer;
+    save_registers();
+    dos_buffer_prepare();
+    linear_pointer = dos_buffer_linear_output();
+    *linear_pointer = dos_buffer_eax() << 4;
+    selector_pointer = dos_buffer_selector_output();
+    *(unsigned short *)selector_pointer = dos_buffer_dx();
+    restore_registers();
+}

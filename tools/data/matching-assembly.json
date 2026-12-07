@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3640,
-  "unique_code_bytes": 119920,
+  "routines": 3639,
+  "unique_code_bytes": 119866,
   "le_pointers": 6242,
   "non_routine_code_spans": [
     {
@@ -3850,18 +3850,6 @@
       "le_pointers": 0
     },
     {
-      "symbol": "allocate_dos_buffer",
-      "source": "src/runtime/dpmi_audio_buffer.asm",
-      "binary": "dpmi_audio_buffer.bin",
-      "sha256": "b09b617fec43f227e9b9843a3f1f3696f2183a31e338039dc515114d02a72d3c",
-      "bytes": 54,
-      "raw_offset": "0x8bb4a",
-      "loaded_address": "0x6654a",
-      "public_entry": "0x6654a",
-      "binary_offset": 0,
-      "le_pointers": 0
-    },
-    {
       "symbol": "release_dos_buffer",
       "source": "src/runtime/dpmi_audio_buffer.asm",
       "binary": "dpmi_audio_buffer.bin",
@@ -3870,7 +3858,7 @@
       "raw_offset": "0x8bb80",
       "loaded_address": "0x66580",
       "public_entry": "0x66580",
-      "binary_offset": 54,
+      "binary_offset": 0,
       "le_pointers": 0
     },
     {
@@ -3882,7 +3870,7 @@
       "raw_offset": "0x8bbab",
       "loaded_address": "0x665ab",
       "public_entry": "0x665ab",
-      "binary_offset": 97,
+      "binary_offset": 43,
       "le_pointers": 0
     },
     {

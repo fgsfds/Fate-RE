@@ -1,4 +1,4 @@
-; Allocate and release an audio buffer in DOS conventional memory.
+; Release and copy DOS audio buffers and far driver interfaces.
 BITS 32
 ORG 0x6654a
 
@@ -25,20 +25,6 @@ ORG 0x6654a
     pop ebp
     ret
 %endmacro
-
-allocate_dos_buffer:
-    save_registers
-    db 0x33, 0xc0 ; XOR EAX, EAX, register-destination encoding.
-    mov ax, 0x100
-    mov ebx, [ebp + 8]
-    add ebx, 0x100
-    int 0x31
-    mov esi, [ebp + 0xc]
-    shl eax, 4
-    mov [esi], eax
-    mov esi, [ebp + 0x10]
-    mov [esi], dx
-    restore_registers
 
 release_dos_buffer:
     mov ax, ds

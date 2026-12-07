@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 10002,
-  "unique_code_bytes": 294719,
+  "routines": 10003,
+  "unique_code_bytes": 294773,
   "le_pointers": 16307,
   "non_routine_code_spans": [
     {
@@ -94437,6 +94437,16 @@
       "raw_offset": "0x8b990",
       "loaded_address": "0x66390",
       "bytes": 1,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "allocate_dos_buffer_",
+      "object": "audiocmd.obj",
+      "object_sha256": "01c5b07d42a0419db229e76432c7f6ee7ef0697f0f49adea096fc8eb61e0d785",
+      "sha256": "b09b617fec43f227e9b9843a3f1f3696f2183a31e338039dc515114d02a72d3c",
+      "raw_offset": "0x8bb4a",
+      "loaded_address": "0x6654a",
+      "bytes": 54,
       "le_pointers": 0
     },
     {
