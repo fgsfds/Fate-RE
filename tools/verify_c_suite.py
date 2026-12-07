@@ -35,9 +35,12 @@ OBJECT_NAMES = {'processreservedmessage_': 'netinitc', 'getpacket_head_': 'netin
                 'draw2dgrid_': 'editor16', 'uninitgroupfile_': 'uninitgr',
                 'kopen4load_': 'kopen4', 'initgroupfile_': 'initgr', 'reportandexit_': 'report'}
 OBJECT_NAMES.update(dict.fromkeys((
+    'audio_start_control_stores_',
+    'audio_start_selector_stores_',
     'audio_stop_control_stores_',
     'audio_stop_selector_stores_',
 ), 'astopcs'))
+OBJECT_NAMES['audio_start_control_stores_'] = 'astartc'
 # The cache/archive spans are checked from their jointly compiled prefix.
 OBJECT_NAMES.update({'ceilspritescan_': 'ceilspr',
  'ceilspritehline_': 'ceilspr',

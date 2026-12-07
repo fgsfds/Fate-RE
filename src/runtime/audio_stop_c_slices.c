@@ -9,7 +9,6 @@ void audio_stop_set_control(AudioDword *registers)
     registers[7] = 0x8108UL;
     registers[5] = 0UL;
 }
-
 extern void audio_stop_set_selector(AudioDword *registers, AudioDword selector);
 #pragma aux audio_stop_set_selector parm [esi] [eax] modify exact [];
 void audio_stop_set_selector(AudioDword *registers, AudioDword selector)

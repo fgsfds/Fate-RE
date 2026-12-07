@@ -1043,3 +1043,4 @@ fate/actor_projectile_sprite_stores actpfive /4r /s /or /bt=dos /dACTOR_PROJECTI
 fate/destination_reset bdrest /4r /s /or /bt=dos
 engine/hline_setup hset /4r /s /or /bt=dos
 runtime/audio_stop_c_slices astopcs
+runtime/audio_start_c_slices astartc

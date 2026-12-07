@@ -4784,14 +4784,19 @@ LEAF_CODE_SLICES.update({
 })
 
 LEAVES.update({
+    'audio_start_control_stores_': (0x8c03d, 14),
+    'audio_start_selector_stores_': (0x8c04f, 10),
     'audio_stop_control_stores_': (0x8c0a9, 14),
     'audio_stop_selector_stores_': (0x8c0bb, 10),
 })
 LEAF_CODE_SLICES.update({
+    'audio_start_control_stores_': ('audio_start_set_control_', 0, 14, 15),
+    'audio_start_selector_stores_': ('audio_stop_set_selector_', 0, 10, 11),
     'audio_stop_control_stores_': ('audio_stop_set_control_', 0, 14, 15),
     'audio_stop_selector_stores_': ('audio_stop_set_selector_', 0, 10, 11),
 })
 LEAF_CONTEXT_SHA256.update({
+    'audio_start_set_control_': 'f5a622a5553b672926c8b61638ee499b63ef411e2fdaf772d8e55502a8287703',
     'audio_stop_set_control_': '0ab919ac625f771fe6769ca6f72ecec93af757f6b275709d63decdab0ed759d4',
     'audio_stop_set_selector_': 'c77c9517c59fc595b42b4abe9745b562c1308cb9aa40b8ada0e5b5dc03972e5b',
 })

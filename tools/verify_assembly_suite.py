@@ -7421,6 +7421,41 @@ for _a, _b in ((0, _mvline_begin), (_mvline_end, _size)):
     DATA_POINTER_SITES[_symbol] = tuple(site - _a for site in _data if _a <= site < _b)
 
 
+_original = next(row for row in ROUTINES if row[0] == 'start_real_mode_audio_service')
+ROUTINES.remove(_original)
+_name, _source, _file, _base, _size, _fields = _original
+_offset, _group = GROUP_SLICES.pop(_name)
+_data = DATA_POINTER_SITES.pop(_name)
+_audio_start_cuts = ((0x11, 0x1f), (0x23, 0x2d))
+if ((_base, _size, _offset, _group) != (0x66a2c, 108, 1003, 1331)
+        or _fields != {0x0d: 0x96ba0, 0x3a: 0x96ba0, 0x43: 0x96ba0}
+        or _data != (0x0d, 0x3a, 0x43)):
+    raise ValueError('Unexpected real-mode audio start owner/fixups')
+_cursor = 0
+for _a, _b in _audio_start_cuts:
+    if not _cursor < _a < _b < _size:
+        raise ValueError('Invalid real-mode audio start C slice')
+    if any(site < edge < site + 4 for site in _fields for edge in (_a, _b)):
+        raise ValueError('Real-mode audio start split bisects an LE fixup')
+    if any(_a <= site < _b for site in _fields) or any(_a <= site < _b for site in _data):
+        raise ValueError('Real-mode audio start C slice unexpectedly owns a fixup')
+    _symbol = _name + '_retained_' + format(_cursor, 'x')
+    ROUTINES.append((_symbol, _source, _file, _base + _cursor, _a - _cursor,
+                     {site - _cursor: target for site, target in _fields.items()
+                      if _cursor <= site < _a}))
+    GROUP_SLICES[_symbol] = (_offset + _cursor, _group)
+    DATA_POINTER_SITES[_symbol] = tuple(site - _cursor for site in _data
+                                        if _cursor <= site < _a)
+    _cursor = _b
+_symbol = _name + '_retained_' + format(_cursor, 'x')
+ROUTINES.append((_symbol, _source, _file, _base + _cursor, _size - _cursor,
+                 {site - _cursor: target for site, target in _fields.items()
+                  if _cursor <= site < _size}))
+GROUP_SLICES[_symbol] = (_offset + _cursor, _group)
+DATA_POINTER_SITES[_symbol] = tuple(site - _cursor for site in _data
+                                    if _cursor <= site < _size)
+
+
 _original = next(row for row in ROUTINES if row[0] == 'stop_real_mode_audio_service')
 ROUTINES.remove(_original)
 _name, _source, _file, _base, _size, _fields = _original
