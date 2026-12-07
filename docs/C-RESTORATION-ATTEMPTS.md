@@ -191,6 +191,11 @@ before repeating a matrix.
   fill/count. `work/palette-clear-control/rawvalue.c`.
 - **VESA draw page:** compiler reuses an earlier EBX zero; clobber recovers
   clear but changes protected-mode pointer test to memory compare. Model both paths.
+- **VESA page-table loop** (`initialize_vesa_mode_middle+0x1b6`, loaded
+  `0x43f8f`, raw `0x6958f`): default-flags `while`, explicit-`goto`, and
+  volatile-count probes changed entry allocation and shifted DATA fixups from
+  `+4/+0xd/+0x13`. Retry only with a truthful ABI preserving EAX/ESI and access
+  order; see `work/vesa-page-loop-probe/`.
 - **Ripple/`plotpixel`:** ripple adds EDI for ESI-scaled index; barriers/memcpy
   grow it. Pixel consumed-EAX forms spill or change prologue; memset calls a
   helper. Keep actual index/color through the store. `work/ripple-next/RESULTS.md`,
