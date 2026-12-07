@@ -32,10 +32,11 @@ before repeating a matrix.
   EBP and shift ESP loads. The flat model forbids EBP clobbers; keep the rewind
   in assembly. Evidence: `work/projectile-rewind-probe2/prjrewd.obj`.
   Public EBP results have specific verified exceptions; see the technique guide.
-- **Packed-pixel reads:** `read_mono_pixel` C probes using far-pointer `ES:EDI`
-  and `__segment :>` both fail Watcom 10.5 with E1122 in the flat model. Test a
-  based-pointer form that reads the existing ES without modifying it, or retain
-  the exact ES load. `work/read-mono-pixel-candidate/read.log`.
+- **Packed-pixel ES:EDI access:** `read_mono_pixel` and a C write-mask helper
+  fail Watcom 10.5 with E1122 in the flat model for far-pointer and `__segment` forms;
+  direct byte-register parameters spill to the stack. Next test a based pointer
+  using the existing ES. `work/read-mono-pixel-candidate/read.log`,
+  `work/and-mask-c-probe/GFBITSC.LOG`.
 - **Route shared-frame dispatcher:** `aborts` does not make `void(void)`
   compatible with `void(long)`. GetSP copies ESP to a GPR; explicit ESP formals
   fail E1122, and condition plus JMP expands the six-byte JE. Resolve the
