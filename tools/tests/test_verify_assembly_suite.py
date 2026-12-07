@@ -288,5 +288,35 @@ class HorizontalLineSizeSplitTests(unittest.TestCase):
         self.assertEqual(sum(len(row[5]) for row in retained), 0)
 
 
+class HLineSetupStoreSplitTests(unittest.TestCase):
+    def test_native_c_prefixes_transfer_fixups_and_retain_short_jumps(self):
+        expected = {
+            'mhline_': {
+                0: {1: 0x74b4a, 6: 0x74b63, 11: 0x74aec, 16: 0x306aac,
+                    21: 0x74b24, 26: 0x74b75, 31: 0x74b7d,
+                    36: 0x74b9d, 41: 0x74b00, 46: 0x306aa4, 51: 0x74b37,
+                    56: 0x74b50, 61: 0x306aa8, 66: 0x74b44, 71: 0x74b5d},
+            },
+            'thline_': {
+                0: {1: 0x74cb0, 6: 0x74cc9, 11: 0x74c5e, 16: 0x306aac,
+                    21: 0x74cdf, 26: 0x74cf6, 31: 0x74c72, 36: 0x306aa4,
+                    41: 0x74c9d, 46: 0x74cb6, 51: 0x306aa8, 56: 0x74caa,
+                    61: 0x74cc3},
+            },
+        }
+        self.assertEqual({name: suite._native_c_store_c_fixups[name] for name in expected}, expected)
+        self.assertEqual(suite._native_c_store_data_sites, {
+            'mhline_': {0: {16, 46, 61}},
+            'thline_': {0: {16, 36, 51}},
+            'sethlinesizes_': {0: set(), 17: set(), 132: set()},
+        })
+        retained = [row for row in suite.ROUTINES
+                    if row[0].startswith(('mhline__retained_', 'thline__retained_'))]
+        self.assertEqual(sorted((row[3], row[4]) for row in retained), [
+            (0x74acb, 5), (0x74c31, 15),
+        ])
+        self.assertEqual(sum(len(row[5]) for row in retained), 0)
+
+
 if __name__ == '__main__':
     unittest.main()

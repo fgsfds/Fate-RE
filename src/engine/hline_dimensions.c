@@ -51,3 +51,55 @@ void hline_mask_stores(unsigned long mask)
     *(volatile unsigned long *)(hmach2c + 1) = mask;
     *(volatile unsigned long *)(hmach2d + 1) = mask;
 }
+
+
+extern volatile unsigned char mmach1d[], mmach5d[], mmach9d[];
+extern volatile unsigned char mmach2d[], mmach2da[], mmach2db[];
+extern volatile unsigned char mmach6d[], mmach10d[], mmach3d[], mmach7d[];
+extern volatile unsigned char mmach4d[], mmach8d[];
+extern volatile unsigned char tmach1d[], tmach5d[], tmach9d[];
+extern volatile unsigned char tmach2d[], tmach6d[], tmach10d[];
+extern volatile unsigned char tmach3d[], tmach7d[], tmach4d[], tmach8d[];
+extern volatile unsigned long asm1, asm2, asm3;
+
+unsigned long masked_hline_setup_stores(unsigned long pixel_offset);
+#pragma aux masked_hline_setup_stores parm [eax] value [eax] modify exact [];
+unsigned long masked_hline_setup_stores(unsigned long pixel_offset)
+{
+    *(volatile unsigned long *)(mmach1d + 2) = pixel_offset;
+    *(volatile unsigned long *)(mmach5d + 2) = pixel_offset;
+    *(volatile unsigned long *)(mmach9d + 2) = pixel_offset;
+    pixel_offset = asm3;
+    *(volatile unsigned long *)(mmach2d + 2) = pixel_offset;
+    *(volatile unsigned long *)(mmach2da + 2) = pixel_offset;
+    *(volatile unsigned long *)(mmach2db + 2) = pixel_offset;
+    *(volatile unsigned long *)(mmach6d + 2) = pixel_offset;
+    *(volatile unsigned long *)(mmach10d + 2) = pixel_offset;
+    pixel_offset = asm1;
+    *(volatile unsigned long *)(mmach3d + 2) = pixel_offset;
+    *(volatile unsigned long *)(mmach7d + 2) = pixel_offset;
+    pixel_offset = asm2;
+    *(volatile unsigned long *)(mmach4d + 2) = pixel_offset;
+    *(volatile unsigned long *)(mmach8d + 2) = pixel_offset;
+    return pixel_offset;
+}
+
+unsigned long translucent_hline_setup_stores(unsigned long pixel_offset);
+#pragma aux translucent_hline_setup_stores parm [eax] value [eax] modify exact [];
+unsigned long translucent_hline_setup_stores(unsigned long pixel_offset)
+{
+    *(volatile unsigned long *)(tmach1d + 2) = pixel_offset;
+    *(volatile unsigned long *)(tmach5d + 2) = pixel_offset;
+    *(volatile unsigned long *)(tmach9d + 2) = pixel_offset;
+    pixel_offset = asm3;
+    *(volatile unsigned long *)(tmach2d + 2) = pixel_offset;
+    *(volatile unsigned long *)(tmach6d + 2) = pixel_offset;
+    *(volatile unsigned long *)(tmach10d + 2) = pixel_offset;
+    pixel_offset = asm1;
+    *(volatile unsigned long *)(tmach3d + 2) = pixel_offset;
+    *(volatile unsigned long *)(tmach7d + 2) = pixel_offset;
+    pixel_offset = asm2;
+    *(volatile unsigned long *)(tmach4d + 2) = pixel_offset;
+    *(volatile unsigned long *)(tmach8d + 2) = pixel_offset;
+    return pixel_offset;
+}

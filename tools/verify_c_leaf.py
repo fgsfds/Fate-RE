@@ -33186,6 +33186,43 @@ for _symbol, (_raw, _size) in {
 }.items():
     LEAVES[_symbol] = (_raw, _size)
     LEAF_CODE_SLICES[_symbol] = (_symbol, 0, _size, _size + 1)
+CODE_OFFSETS.update({
+    '_mmach1d': 0x64b48, '_mmach5d': 0x64b61, '_mmach9d': 0x64aea,
+    '_mmach2d': 0x64b22, '_mmach2da': 0x64b73, '_mmach2db': 0x64b7b,
+    '_mmach6d': 0x64b9b, '_mmach10d': 0x64afe, '_mmach3d': 0x64b35,
+    '_mmach7d': 0x64b4e, '_mmach4d': 0x64b42, '_mmach8d': 0x64b5b,
+    '_tmach1d': 0x64cae, '_tmach5d': 0x64cc7, '_tmach9d': 0x64c5c,
+    '_tmach2d': 0x64cdd, '_tmach6d': 0x64cf4, '_tmach10d': 0x64c70,
+    '_tmach3d': 0x64c9b, '_tmach7d': 0x64cb4, '_tmach4d': 0x64ca8,
+    '_tmach8d': 0x64cc1,
+})
+for _symbol, (_raw, _size) in {
+    'masked_hline_setup_stores_': (0x9a080, 75),
+    'translucent_hline_setup_stores_': (0x9a1f0, 65),
+}.items():
+    LEAVES[_symbol] = (_raw, _size)
+    LEAF_CODE_SLICES[_symbol] = (_symbol, 0, _size, _size + 1)
+LEAF_CONTEXT_FIXUPS.update({
+    'masked_hline_setup_stores_': {
+        1: ('_mmach1d', False, 2), 6: ('_mmach5d', False, 2),
+        11: ('_mmach9d', False, 2), 16: ('_asm3', False),
+        21: ('_mmach2d', False, 2), 26: ('_mmach2da', False, 2),
+        31: ('_mmach2db', False, 2), 36: ('_mmach6d', False, 2),
+        41: ('_mmach10d', False, 2), 46: ('_asm1', False),
+        51: ('_mmach3d', False, 2), 56: ('_mmach7d', False, 2),
+        61: ('_asm2', False), 66: ('_mmach4d', False, 2),
+        71: ('_mmach8d', False, 2),
+    },
+    'translucent_hline_setup_stores_': {
+        1: ('_tmach1d', False, 2), 6: ('_tmach5d', False, 2),
+        11: ('_tmach9d', False, 2), 16: ('_asm3', False),
+        21: ('_tmach2d', False, 2), 26: ('_tmach6d', False, 2),
+        31: ('_tmach10d', False, 2), 36: ('_asm1', False),
+        41: ('_tmach3d', False, 2), 46: ('_tmach7d', False, 2),
+        51: ('_asm2', False), 56: ('_tmach4d', False, 2),
+        61: ('_tmach8d', False, 2),
+    },
+})
 LEAF_CONTEXT_FIXUPS.update({
     'hline_x_bits_stores_': {
         1: ('_machxbits1', False, 2), 6: ('_machxbits2', False, 2),

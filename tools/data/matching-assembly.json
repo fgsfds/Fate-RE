@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 3638,
-  "unique_code_bytes": 118941,
-  "le_pointers": 6152,
+  "unique_code_bytes": 118801,
+  "le_pointers": 6124,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -35482,18 +35482,6 @@
       "le_pointers": 1
     },
     {
-      "symbol": "mhline_",
-      "source": "src/engine/mhline.asm",
-      "binary": "mhline.bin",
-      "sha256": "09ec05051be2f4700c264b76c128d055dae6207a03dca92c3a7e9fa0cbcacdb1",
-      "bytes": 80,
-      "raw_offset": "0x9a080",
-      "loaded_address": "0x74a80",
-      "public_entry": "0x74a80",
-      "binary_offset": 0,
-      "le_pointers": 15
-    },
-    {
       "symbol": "mhlineskipmodify_",
       "source": "src/engine/mhline.asm",
       "binary": "mhline.bin",
@@ -35504,18 +35492,6 @@
       "public_entry": "0x74ad0",
       "binary_offset": 80,
       "le_pointers": 2
-    },
-    {
-      "symbol": "thline_",
-      "source": "src/engine/thline.asm",
-      "binary": "thline.bin",
-      "sha256": "e8490e8a8d6c6ced75e63aac6b81c2e3ba9bcbe5075b50030f97d6d89a7c9f66",
-      "bytes": 80,
-      "raw_offset": "0x9a1f0",
-      "loaded_address": "0x74bf0",
-      "public_entry": "0x74bf0",
-      "binary_offset": 0,
-      "le_pointers": 13
     },
     {
       "symbol": "thlineskipmodify_",
@@ -44695,6 +44671,30 @@
       "loaded_address": "0x67fbb",
       "public_entry": "0x67fbb",
       "binary_offset": 55,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "mhline__retained_4b",
+      "source": "src/engine/mhline.asm",
+      "binary": "mhline.bin",
+      "sha256": "c9b33f6bbf5b26e75a3bb23be5b6d3604ac0093795392406953394dd519a5de7",
+      "bytes": 5,
+      "raw_offset": "0x9a0cb",
+      "loaded_address": "0x74acb",
+      "public_entry": "0x74acb",
+      "binary_offset": 75,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "thline__retained_41",
+      "source": "src/engine/thline.asm",
+      "binary": "thline.bin",
+      "sha256": "94302c9bc751b5042bf04937d52b2888b647881ef8aeea9b89bb6500ed097237",
+      "bytes": 15,
+      "raw_offset": "0x9a231",
+      "loaded_address": "0x74c31",
+      "public_entry": "0x74c31",
+      "binary_offset": 65,
       "le_pointers": 0
     },
     {

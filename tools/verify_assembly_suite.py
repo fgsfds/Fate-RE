@@ -7250,6 +7250,18 @@ _native_c_store_c_fixups = {
                 0x43d: 0xfdec6, 0x444: 0xfdebe, 0x44b: 0xfdec0,
                 0x452: 0xfdebc, 0x459: 0x82bea, 0x460: 0x9ba64},
     },
+    'mhline_': {
+        0x00: {1: 0x74b4a, 6: 0x74b63, 11: 0x74aec, 16: 0x306aac,
+               21: 0x74b24, 26: 0x74b75, 31: 0x74b7d,
+               36: 0x74b9d, 41: 0x74b00, 46: 0x306aa4, 51: 0x74b37,
+               56: 0x74b50, 61: 0x306aa8, 66: 0x74b44, 71: 0x74b5d},
+    },
+    'thline_': {
+        0x00: {1: 0x74cb0, 6: 0x74cc9, 11: 0x74c5e, 16: 0x306aac,
+               21: 0x74cdf, 26: 0x74cf6, 31: 0x74c72, 36: 0x306aa4,
+               41: 0x74c9d, 46: 0x74cb6, 51: 0x306aa8, 56: 0x74caa,
+               61: 0x74cc3},
+    },
     'sethlinesizes_': {
         0x00: {1: 475604, 6: 475630, 11: 475410},
         0x11: {18: 475484, 23: 475524, 28: 475557, 33: 475607,
@@ -7262,10 +7274,14 @@ _native_c_store_c_fixups = {
 }
 
 _native_c_store_data_sites = {
+    'mhline_': {0x00: {16, 46, 61}},
+    'thline_': {0x00: {16, 36, 51}},
     'sethlinesizes_': {0x00: set(), 0x11: set(), 0x84: set()},
 }
 
 _native_c_store_splits = (
+    ('mhline_', (0x74a80, 80, 0, 305), ((0x00, 0x4b),)),
+    ('thline_', (0x74bf0, 80, 0, 290), ((0x00, 0x41),)),
     ('partial_remainder', (0x6a209, 102, 0, 225), ((0x54, 0x5d),)),
     ('partial_remainder_retained_0', (0x6a209, 0x54, 0, 225), ((0x29, 0x32),)),
     ('trig_reduce_and_evaluate', (0x6a6cc, 503, 198, 737), ((0x42, 0x4b),)),

@@ -491,17 +491,38 @@ class HorizontalLineSizeLeaves(unittest.TestCase):
                 2: ('_hmach2a', False, 1), 8: ('_hmach2b', False, 1),
                 14: ('_hmach2c', False, 1), 20: ('_hmach2d', False, 1),
             }),
+            'masked_hline_setup_stores_': (0x9a080, 75, {
+                1: ('_mmach1d', False, 2), 6: ('_mmach5d', False, 2),
+                11: ('_mmach9d', False, 2), 16: ('_asm3', False),
+                21: ('_mmach2d', False, 2), 26: ('_mmach2da', False, 2),
+                31: ('_mmach2db', False, 2), 36: ('_mmach6d', False, 2),
+                41: ('_mmach10d', False, 2), 46: ('_asm1', False),
+                51: ('_mmach3d', False, 2), 56: ('_mmach7d', False, 2),
+                61: ('_asm2', False), 66: ('_mmach4d', False, 2),
+                71: ('_mmach8d', False, 2),
+            }),
+            'translucent_hline_setup_stores_': (0x9a1f0, 65, {
+                1: ('_tmach1d', False, 2), 6: ('_tmach5d', False, 2),
+                11: ('_tmach9d', False, 2), 16: ('_asm3', False),
+                21: ('_tmach2d', False, 2), 26: ('_tmach6d', False, 2),
+                31: ('_tmach10d', False, 2), 36: ('_asm1', False),
+                41: ('_tmach3d', False, 2), 46: ('_tmach7d', False, 2),
+                51: ('_asm2', False), 56: ('_tmach4d', False, 2),
+                61: ('_tmach8d', False, 2),
+            }),
         }
         for symbol, (raw, size, fixups) in expected.items():
             self.assertEqual(LEAVES[symbol], (raw, size))
             self.assertEqual(LEAF_CODE_SLICES[symbol], (symbol, 0, size, size + 1))
             self.assertEqual(LEAF_CONTEXT_FIXUPS[symbol], fixups)
             self.assertEqual(OBJECT_NAMES[symbol], 'hldim')
-        self.assertEqual(GROUPS['hldim'], (146, tuple(expected)))
+        self.assertEqual(GROUPS['hldim'], (288, tuple(expected)))
         self.assertEqual(COMPILER_GROUP_PUBLIC_LAYOUTS['hldim'], (
             ('hline_x_bits_stores_', 0),
             ('hline_dimension_stores_', 16),
             ('hline_mask_stores_', 121),
+            ('masked_hline_setup_stores_', 146),
+            ('translucent_hline_setup_stores_', 222),
         ))
         expected_code_offsets = {
             '_machxbits1': 0x641d2, '_machxbits2': 0x641ec,
@@ -517,6 +538,17 @@ class HorizontalLineSizeLeaves(unittest.TestCase):
             '_hoffs7': 0x642b0, '_hmach2a': 0x64233,
             '_hmach2b': 0x64252, '_hmach2c': 0x6427a,
             '_hmach2d': 0x64299,
+            '_mmach1d': 0x64b48, '_mmach5d': 0x64b61,
+            '_mmach9d': 0x64aea, '_mmach2d': 0x64b22,
+            '_mmach2da': 0x64b73, '_mmach2db': 0x64b7b,
+            '_mmach6d': 0x64b9b, '_mmach10d': 0x64afe,
+            '_mmach3d': 0x64b35, '_mmach7d': 0x64b4e,
+            '_mmach4d': 0x64b42, '_mmach8d': 0x64b5b,
+            '_tmach1d': 0x64cae, '_tmach5d': 0x64cc7,
+            '_tmach9d': 0x64c5c, '_tmach2d': 0x64cdd,
+            '_tmach6d': 0x64cf4, '_tmach10d': 0x64c70,
+            '_tmach3d': 0x64c9b, '_tmach7d': 0x64cb4,
+            '_tmach4d': 0x64ca8, '_tmach8d': 0x64cc1,
         }
         self.assertEqual({name: CODE_OFFSETS[name] for name in expected_code_offsets},
                          expected_code_offsets)
