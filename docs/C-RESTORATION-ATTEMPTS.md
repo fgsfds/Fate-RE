@@ -108,10 +108,13 @@ before repeating a matrix.
   without proving source provenance. Revisit compiler/runtime library provenance
   before more condition-spelling trials. **`strcat_`:** scalar C loses ES preservation,
   REPNE SCASB and pair copy. Preserve widths and string-operation ABI.
-- **`fill_byte_pattern`:** C adds saves/tests, expands ROR and creates an
-  external fixup instead of an in-segment call. **Map-loader dword fills:**
-  memset selects STOSW/STOSB or indexed C stays scalar; recover REP STOSD with
-  dword count and original live registers.
+- **`fill_byte_pattern` / `fill_dword_pattern`:** C adds saves/tests and expands
+  ROR. Combining both routines in one `/4r /s /or` object, with a public or
+  static helper, still starts each span with `PUSH EBX` instead of `OR ECX,ECX`
+  and retains an external self-relative call fixup. Revisit only with a different
+  linkage or code-generation approach; evidence: `work/fill-pair-static/comparison.json`.
+- **Map-loader dword fills:** `memset` selects STOSW/STOSB or indexed C stays
+  scalar; recover REP STOSD with dword count and original live registers.
 - **`copy_driver_record`:** far C chooses GS/scalar copy and extra fixup;
   intrinsic uses a helper instead of LDS, segment saves and REP MOVSB.
   **DTA transfers:** /or uses dwords+tail; /os uses REPNE MOVSB and saves EDI,
