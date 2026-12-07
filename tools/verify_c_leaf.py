@@ -33236,3 +33236,34 @@ for _symbol, (_raw, _data, _offset, _first_code, _second_code) in _MVLINEASM4_PA
         1: (_data, False, _offset), 7: (_data, False, _offset + 4),
         12: (_first_code, False, 0), 18: (_second_code, False, 0),
     }
+
+
+LEAVES.update({
+    'reset_destination_counters_': (0x4c382, 36),
+    'reset_destination_sector_counts_': (0x4c44f, 63),
+})
+LEAF_CODE_SLICES.update({
+    'reset_destination_counters_': ('reset_destination_counters_', 0, 36, 37),
+    'reset_destination_sector_counts_': ('reset_destination_sector_counts_', 0, 63, 64),
+})
+LEAF_CONTEXT_FIXUPS.update({
+    'reset_destination_counters_': {
+        0x02: ('_board_init_input_read_index', False),
+        0x08: ('_board_init_input_frame', False),
+        0x0e: ('_board_init_event_write_index', False),
+        0x14: ('_board_init_received_write_index', False),
+        0x1a: ('_board_init_event_read_index', False),
+        0x20: ('_board_init_numinterpolations', False),
+    },
+    'reset_destination_sector_counts_': {
+        0x03: ('_board_init_teleport_count', False),
+        0x0a: ('_board_init_board_state_7dec4', False),
+        0x11: ('_board_init_board_state_7dec2', False),
+        0x18: ('_board_init_board_state_7dec6', False),
+        0x1f: ('_board_init_board_state_7debe', False),
+        0x26: ('_board_init_rotating_sector_count', False),
+        0x2d: ('_board_init_board_state_7debc', False),
+        0x34: ('_board_init_pan_sector_count', False),
+        0x3b: ('_board_init_board_state_1ba64', False),
+    },
+})

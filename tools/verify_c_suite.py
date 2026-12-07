@@ -333,6 +333,8 @@ OBJECT_NAMES['getzsofslope_'] = 'slopepr'
 OBJECT_NAMES['setbrightness_'] = 'setbrigh'
 OBJECT_NAMES['rintersect_'] = 'rinterc'
 OBJECT_NAMES['apply_projectile_hit_'] = 'prjhit'
+OBJECT_NAMES['reset_destination_counters_'] = 'bdrest'
+OBJECT_NAMES['reset_destination_sector_counts_'] = 'bdrest'
 OBJECT_NAMES['move_actor_'] = 'actmove'
 OBJECT_NAMES['update_proximity_sprites_'] = 'proxupd'
 OBJECT_NAMES['update_sprite_sequence_state_'] = 'sprseq'
@@ -8077,6 +8079,8 @@ RASTER_SETUP = _raspatch_original_setup + _VLINEASM4_PATCH_NAMES + _MVLINEASM4_P
 GROUPS['raspatch'] = (_raspatch_offset, RASTER_SETUP)
 COMPILER_GROUP_PUBLIC_LAYOUTS['raspatch'] = tuple(_raspatch_layout)
 OBJECT_NAMES.update(dict.fromkeys(_VLINEASM4_PATCH_NAMES + _MVLINEASM4_PATCH_NAMES, 'raspatch'))
+GROUPS['bdrest'] = (101, ('reset_destination_counters_', 'reset_destination_sector_counts_'))
+COMPILER_GROUP_PUBLIC_LAYOUTS['bdrest'] = (('reset_destination_counters_', 0), ('reset_destination_sector_counts_', 37))
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

@@ -27,9 +27,10 @@ before repeating a matrix.
 - **Sign branches:** crusher distance, `getangle` and `initksqrt` C forms use
   JGE rather than JNS, or labs emits CDQ/XOR/SUB. Require a defined TEST/JNS/NEG
   witness before another whole trial. `work/engine-inline-next/notes.md`.
-- **EBP boundaries:** tested proximity-sight (`cansee` callers), DOS parser cursor and descriptor
-  writer parameter/modify forms fail E1122; the sight-call size variant instead
-  consumes live sector ECX. Recover natural allocation and truthful ABI.
+- **EBP boundaries:** tested proximity-sight (`cansee` callers), DOS parser cursor,
+  descriptor writer and the 65-byte player-projectile rewind fail E1122 or save
+  EBP and shift ESP loads. The flat model forbids EBP clobbers; keep the rewind
+  in assembly. Evidence: `work/projectile-rewind-probe2/prjrewd.obj`.
   Public EBP results have specific verified exceptions; see the technique guide.
 - **Packed-pixel reads:** `read_mono_pixel` C probes using far-pointer `ES:EDI`
   and `__segment :>` both fail Watcom 10.5 with E1122 in the flat model. Test a

@@ -432,3 +432,35 @@ class CompiledLeaf(unittest.TestCase):
         blob = blob.replace(record(0x9a, b'\x03'), record(0x9a, b'\x03\xff\x01'))
         with self.assertRaisesRegex(ValueError, 'frame'):
             bind_leaf(blob, 'leaf', {'global': 100})
+
+
+class DestinationResetLeaves(unittest.TestCase):
+    def test_register_bound_resets_have_original_spans_and_data_fixups(self):
+        from verify_c_suite import OBJECT_NAMES
+        expected = {
+            'reset_destination_counters_': (0x4c382, 36, {
+                2: ('_board_init_input_read_index', False),
+                8: ('_board_init_input_frame', False),
+                14: ('_board_init_event_write_index', False),
+                20: ('_board_init_received_write_index', False),
+                26: ('_board_init_event_read_index', False),
+                32: ('_board_init_numinterpolations', False),
+            }),
+            'reset_destination_sector_counts_': (0x4c44f, 63, {
+                3: ('_board_init_teleport_count', False),
+                10: ('_board_init_board_state_7dec4', False),
+                17: ('_board_init_board_state_7dec2', False),
+                24: ('_board_init_board_state_7dec6', False),
+                31: ('_board_init_board_state_7debe', False),
+                38: ('_board_init_rotating_sector_count', False),
+                45: ('_board_init_board_state_7debc', False),
+                52: ('_board_init_pan_sector_count', False),
+                59: ('_board_init_board_state_1ba64', False),
+            }),
+        }
+        for symbol, (raw, size, fixups) in expected.items():
+            self.assertIn(symbol, LEAVES)
+            self.assertEqual(LEAVES[symbol], (raw, size))
+            self.assertEqual(LEAF_CODE_SLICES[symbol], (symbol, 0, size, size + 1))
+            self.assertEqual(LEAF_CONTEXT_FIXUPS[symbol], fixups)
+            self.assertEqual(OBJECT_NAMES[symbol], 'bdrest')

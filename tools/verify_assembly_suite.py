@@ -7254,6 +7254,16 @@ if (_tangent_extended[3],_tangent_extended[4])!=(0x6a8da,13):
 ROUTINES.remove(_tangent_extended)
 
 # Native C store helpers own these runs; retain each surrounding ASM slice.
+_native_c_store_c_fixups = {
+    'initialize_destination': {
+        0x358: {0x35a: 0xf70cc, 0x360: 0xf70c4, 0x366: 0x83cdc,
+                0x36c: 0x83ce0, 0x372: 0x83ce4, 0x378: 0x83cf2},
+        0x425: {0x428: 0xfdece, 0x42f: 0xfdec4, 0x436: 0xfdec2,
+                0x43d: 0xfdec6, 0x444: 0xfdebe, 0x44b: 0xfdec0,
+                0x452: 0xfdebc, 0x459: 0x82bea, 0x460: 0x9ba64},
+    },
+}
+
 _native_c_store_splits = (
     ('partial_remainder', (0x6a209, 102, 0, 225), ((0x54, 0x5d),)),
     ('partial_remainder_retained_0', (0x6a209, 0x54, 0, 225), ((0x29, 0x32),)),
@@ -7279,6 +7289,8 @@ _native_c_store_splits = (
     ('round_double_significand', (0x67fc0, 50, 60, 298), ((0x20, 0x2d),)),
     ('fire_player_projectile', (0x124a1, 1347, 0, 1347),
      ((0x23e, 0x284), (0x311, 0x357), (0x3e4, 0x42a))),
+    ('initialize_destination', (0x26a2a, 3259, 0, 3259),
+     ((0x358, 0x37c), (0x425, 0x464))),
 )
 for _owner, _expected, _cuts in _native_c_store_splits:
     _original = next(row for row in ROUTINES if row[0] == _owner)
@@ -7292,15 +7304,19 @@ for _owner, _expected, _cuts in _native_c_store_splits:
     _retained = []
     for _begin, _end in _cuts:
         if not _previous < _begin < _end < _size:
-            raise ValueError('Invalid FPU C store range: ' + _owner)
+            raise ValueError('Invalid native C store range: ' + _owner)
         if any(site < edge < site + 4 for site in _fields for edge in (_begin, _end)):
-            raise ValueError('FPU store split bisects an LE pointer: ' + _owner)
-        if any(_begin <= site < _end for site in _fields):
-            raise ValueError('FPU C store unexpectedly owns an LE pointer: ' + _owner)
+            raise ValueError('Native C store split bisects an LE pointer: ' + _owner)
+        _expected_c_fixups = _native_c_store_c_fixups.get(_owner, {}).get(_begin, {})
+        _actual_c_fixups = {site: target for site, target in _fields.items()
+                            if _begin <= site < _end}
+        if _actual_c_fixups != _expected_c_fixups:
+            raise ValueError('Unexpected C-owned LE fixup set: ' + _owner)
         if any(site < edge < site + 4 for site in _data for edge in (_begin, _end)):
-            raise ValueError('FPU store split bisects a DATA pointer: ' + _owner)
-        if any(_begin <= site < _end for site in _data):
-            raise ValueError('FPU C store unexpectedly owns a DATA pointer: ' + _owner)
+            raise ValueError('Native C store split bisects a DATA pointer: ' + _owner)
+        _actual_c_data_sites = {site for site in _data if _begin <= site < _end}
+        if _actual_c_data_sites != set(_expected_c_fixups):
+            raise ValueError('Unexpected C-owned DATA fixup set: ' + _owner)
         _retained.append((_previous, _begin))
         _previous = _end
     _retained.append((_previous, _size))

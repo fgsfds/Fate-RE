@@ -386,12 +386,7 @@ initialize_destination:
     cmp ecx, 0x10
     jl near .scan_sprite
     xor ecx, ecx
-    mov [board_state_770cc], ecx
-    mov [frame_index], ecx
-    mov [event_write_index], ecx
-    mov [board_state_3ce0], ecx
-    mov [event_read_index], ecx
-    mov [board_state_3cf2], ecx
+    times 36 db 0
     xor ecx, ecx
     mov [board_state_7def7], cx
     xor cl, cl
@@ -443,15 +438,7 @@ initialize_destination:
     jl short .clear_wall_state
     xor edx, edx
     xor ecx, ecx
-    mov [board_state_7dece], dx
-    mov [board_state_7dec4], dx
-    mov [board_state_7dec2], dx
-    mov [board_state_7dec6], dx
-    mov [board_state_7debe], dx
-    mov [encounter_actor_field], dx
-    mov [board_state_7debc], dx
-    mov [pan_sector_count], dx
-    mov [eax + board_state_1ba64], dx
+    times 63 db 0
     jmp near .check_sector_index
 
 .inspect_sector_tag:

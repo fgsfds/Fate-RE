@@ -251,5 +251,23 @@ class Vlineasm4PatchSlices(unittest.TestCase):
         self.assertIn('times 88 db 0', Path('src/engine/mvcol4.asm').read_text(encoding='ascii'))
 
 
+class DestinationResetSplitTests(unittest.TestCase):
+    def test_c_store_fixups_are_transferred_and_other_owner_bytes_retained(self):
+        rows = [row for row in suite.ROUTINES
+                if row[0].startswith('initialize_destination_retained_')]
+        self.assertEqual(sorted((row[3], row[4]) for row in rows), [
+            (0x26a2a, 0x358), (0x26da6, 0xa9), (0x26e8e, 0x857),
+        ])
+        self.assertEqual(sum(len(row[5]) for row in rows), 244)
+        expected = {
+            0x358: {0x35a: 0xf70cc, 0x360: 0xf70c4, 0x366: 0x83cdc,
+                    0x36c: 0x83ce0, 0x372: 0x83ce4, 0x378: 0x83cf2},
+            0x425: {0x428: 0xfdece, 0x42f: 0xfdec4, 0x436: 0xfdec2,
+                    0x43d: 0xfdec6, 0x444: 0xfdebe, 0x44b: 0xfdec0,
+                    0x452: 0xfdebc, 0x459: 0x82bea, 0x460: 0x9ba64},
+        }
+        self.assertEqual(suite._native_c_store_c_fixups['initialize_destination'], expected)
+
+
 if __name__ == '__main__':
     unittest.main()
