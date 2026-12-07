@@ -61,6 +61,38 @@ class CompiledLeaf(unittest.TestCase):
         })
         self.assertEqual(CODE_OFFSETS['_code_operand_6503a'], 0x6503a)
 
+    def test_second_slope_setup_is_c_with_all_nine_typed_code_fixups(self):
+        from verify_c_suite import COMPILER_GROUP_PUBLIC_LAYOUTS, GROUPS, OBJECT_NAMES
+        symbol = 'setupslopevlin2_'
+        self.assertEqual(FUNCTION_ADDRESSES[symbol], 0x74e70)
+        self.assertEqual(LEAVES[symbol], (0x9a470, 71))
+        self.assertEqual(LEAF_CODE_SLICES[symbol], (symbol, 0, 71, 71))
+        self.assertEqual(LEAF_CONTEXT_FIXUPS[symbol], {
+            2: ('_code_operand_64edc', False),
+            8: ('_code_operand_64ef9', False),
+            14: ('_code_operand_64ee4', False),
+            20: ('_code_operand_64f05', False),
+            26: ('_code_operand_64ecd', False),
+            32: ('_code_operand_64ef0', False),
+            38: ('_code_operand_64f10', False),
+            60: ('_code_operand_64ec7', False),
+            66: ('_code_operand_64eea', False),
+        })
+        expected_code_offsets = {
+            '_code_operand_64edc': 0x64edc, '_code_operand_64ef9': 0x64ef9,
+            '_code_operand_64ee4': 0x64ee4, '_code_operand_64f05': 0x64f05,
+            '_code_operand_64ecd': 0x64ecd, '_code_operand_64ef0': 0x64ef0,
+            '_code_operand_64f10': 0x64f10, '_code_operand_64ec7': 0x64ec7,
+            '_code_operand_64eea': 0x64eea,
+        }
+        self.assertEqual({name: CODE_OFFSETS[name] for name in expected_code_offsets},
+                         expected_code_offsets)
+        self.assertEqual(OBJECT_NAMES[symbol], 'slpcfg')
+        self.assertEqual(GROUPS['slpcfg'], (140, ('setupslopevlin_', symbol)))
+        self.assertEqual(COMPILER_GROUP_PUBLIC_LAYOUTS['slpcfg'], (
+            ('setupslopevlin_', 0), (symbol, 69),
+        ))
+
     def test_float_edge_helpers_are_covered_at_original_spans(self):
         self.assertEqual(LEAVES['float_positive_zero_'], (0x995da, 3))
         self.assertEqual(LEAVES['float_largest_finite_'], (0x995dd, 11))

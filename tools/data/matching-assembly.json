@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3638,
-  "unique_code_bytes": 118801,
-  "le_pointers": 6124,
+  "routines": 3637,
+  "unique_code_bytes": 118730,
+  "le_pointers": 6115,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -35312,18 +35312,6 @@
       "public_entry": "0x52c7f",
       "binary_offset": 154,
       "le_pointers": 0
-    },
-    {
-      "symbol": "setupslopevlin2_",
-      "source": "src/engine/slope2set.asm",
-      "binary": "slope2set.bin",
-      "sha256": "3e2f183496c8fba158cb5ee4c7cac7050603f0c791d3ae8ce3e6af6cf62a22f1",
-      "bytes": 71,
-      "raw_offset": "0x9a470",
-      "loaded_address": "0x74e70",
-      "public_entry": "0x74e70",
-      "binary_offset": 0,
-      "le_pointers": 9
     },
     {
       "symbol": "slopevlin2_",

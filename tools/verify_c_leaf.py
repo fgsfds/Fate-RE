@@ -28085,6 +28085,14 @@ LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
 
 DATA_OFFSETS['_slope_row_stride'] = 0x286bb4
 FUNCTION_ADDRESSES['setupslopevlin_'] = 0x74f20
+FUNCTION_ADDRESSES['setupslopevlin2_'] = 0x74e70
+CODE_OFFSETS.update({
+    '_code_operand_64edc': 0x64edc, '_code_operand_64ef9': 0x64ef9,
+    '_code_operand_64ee4': 0x64ee4, '_code_operand_64f05': 0x64f05,
+    '_code_operand_64ecd': 0x64ecd, '_code_operand_64ef0': 0x64ef0,
+    '_code_operand_64f10': 0x64f10, '_code_operand_64ec7': 0x64ec7,
+    '_code_operand_64eea': 0x64eea,
+})
 LEAVES.update({
     'grouscan_startup_5f9d7_': (0x84fd7, 38),
     'grouscan_startup_5f9ff_': (0x84fff, 13),
@@ -33246,6 +33254,19 @@ LEAF_CONTEXT_FIXUPS.update({
     },
 })
 LEAVES['setupslopevlin_'] = (0x9a520, 69)
+LEAVES['setupslopevlin2_'] = (0x9a470, 71)
+LEAF_CODE_SLICES['setupslopevlin2_'] = ('setupslopevlin2_', 0, 71, 71)
+LEAF_CONTEXT_FIXUPS['setupslopevlin2_'] = {
+    0x02: ('_code_operand_64edc', False),
+    0x08: ('_code_operand_64ef9', False),
+    0x0e: ('_code_operand_64ee4', False),
+    0x14: ('_code_operand_64f05', False),
+    0x1a: ('_code_operand_64ecd', False),
+    0x20: ('_code_operand_64ef0', False),
+    0x26: ('_code_operand_64f10', False),
+    0x3c: ('_code_operand_64ec7', False),
+    0x42: ('_code_operand_64eea', False),
+}
 LEAF_CONTEXT_FIXUPS['setupslopevlin_'] = {
     0x02: ('_code_operand_6503a', False),
     0x08: ('_code_operand_65033', False),

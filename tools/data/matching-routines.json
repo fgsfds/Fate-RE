@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 10040,
-  "unique_code_bytes": 295838,
-  "le_pointers": 16425,
+  "routines": 10041,
+  "unique_code_bytes": 295909,
+  "le_pointers": 16434,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -100508,6 +100508,16 @@
       "loaded_address": "0x74d20",
       "bytes": 35,
       "le_pointers": 6
+    },
+    {
+      "symbol": "setupslopevlin2_",
+      "object": "slpcfg.obj",
+      "object_sha256": "9e6423b44982c9e1d2e172da924128a17ef3c78f755fbf5a951d2ada9ea62bcc",
+      "sha256": "3e2f183496c8fba158cb5ee4c7cac7050603f0c791d3ae8ce3e6af6cf62a22f1",
+      "raw_offset": "0x9a470",
+      "loaded_address": "0x74e70",
+      "bytes": 71,
+      "le_pointers": 9
     },
     {
       "symbol": "setupslopevlin_",

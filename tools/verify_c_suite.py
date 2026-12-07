@@ -752,6 +752,7 @@ GRAPHICS_CLIP_HELPERS = (
 OBJECT_NAMES.update(dict.fromkeys(GRAPHICS_CLIP_HELPERS, 'gfxclip'))
 OBJECT_NAMES['dispatch_device_line_prefix_'] = 'gfxlpre'
 OBJECT_NAMES['setupslopevlin_'] = 'slpcfg'
+OBJECT_NAMES['setupslopevlin2_'] = 'slpcfg'
 
 OBJECT_NAMES['disabled_positioned_sound_'] = 'sndstub'
 
@@ -6548,7 +6549,7 @@ COMPILER_GROUP_PUBLIC_LAYOUTS = {
     ),
 }
 COMPILER_GROUP_PUBLIC_LAYOUTS['gfxlpre'] = (('dispatch_device_line_prefix_', 0),)
-COMPILER_GROUP_PUBLIC_LAYOUTS['slpcfg'] = (('setupslopevlin_', 0),)
+COMPILER_GROUP_PUBLIC_LAYOUTS['slpcfg'] = (('setupslopevlin_', 0), ('setupslopevlin2_', 69))
 
 GROUPS = {
     'stdwrap': (462, STDIO_HELPERS),
@@ -6665,7 +6666,7 @@ GROUPS = {
     'sndstub': (8, ('disabled_positioned_sound_',)),
     'gfxclip': (1080, GRAPHICS_CLIP_HELPERS),
     'gfxlpre': (182, ('dispatch_device_line_prefix_',)),
-    'slpcfg': (69, ('setupslopevlin_',)),
+    'slpcfg': (140, ('setupslopevlin_', 'setupslopevlin2_')),
     'gfxasp': (96, ('reset_graphics_aspect_settings_',)),
     'coordpr': (126, COORDINATE_PAIRS),
     'coordmap': (370, COORDINATE_TRANSFORMS),
