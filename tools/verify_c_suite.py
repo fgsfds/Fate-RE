@@ -8090,6 +8090,40 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['hldim'] = (
     ('hline_mask_stores_', 121),
 )
 
+
+
+FPU_ADDRESS_SYMBOLS = (
+    'address_eax_disp8_',
+    'address_ecx_disp8_',
+    'address_edx_disp8_',
+    'address_ebx_disp8_',
+    'address_esi_disp8_',
+    'address_edi_disp8_',
+    'address_eax_disp32_',
+    'address_ecx_disp32_',
+    'address_edx_disp32_',
+    'address_ebx_disp32_',
+    'address_esi_disp32_',
+    'address_edi_disp32_',
+)
+OBJECT_NAMES.update(dict.fromkeys(FPU_ADDRESS_SYMBOLS, 'fpuaddr'))
+GROUPS['fpuaddr'] = (102, FPU_ADDRESS_SYMBOLS)
+COMPILER_GROUP_PUBLIC_LAYOUTS['fpuaddr'] = (
+    ('address_eax_disp8_', 0),
+    ('address_ecx_disp8_', 8),
+    ('address_edx_disp8_', 16),
+    ('address_ebx_disp8_', 24),
+    ('address_esi_disp8_', 32),
+    ('address_edi_disp8_', 40),
+    ('address_eax_disp32_', 48),
+    ('address_ecx_disp32_', 57),
+    ('address_edx_disp32_', 66),
+    ('address_ebx_disp32_', 75),
+    ('address_esi_disp32_', 84),
+    ('address_edi_disp32_', 93),
+)
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

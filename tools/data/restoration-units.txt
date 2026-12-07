@@ -288,6 +288,7 @@ fate/vesa_dac dacwidth
 engine/load_palette loadpal
 engine/raster_setup raspatch
 engine/hline_dimensions hldim /4r /s /or /bt=dos
+runtime/fpu_addressing fpuaddr /3r /s /or /bt=dos
 engine/sprite_column_setup sprsetup
 engine/reverse_span_setup revspan
 engine/translucency_mode transmod /4r /s /os /bt=dos

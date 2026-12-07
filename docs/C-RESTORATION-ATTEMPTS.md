@@ -89,8 +89,7 @@ before repeating a matrix.
   backward conditional rel8 branches; widening supports only unconditional JMP.
   The 175 bytes remain unattributed. Test smaller diagnostic units without
   changing contiguous production placement. `src/runtime/near_heap_growth.c`.
-- **`write_vga_palette`:** outp loops use scalar loads/increments/counters,
-  not LODSB/LOOP/final CLD. **`setuphlineasm4_`:** rotate remains shifts/OR,
+- **`write_vga_palette`:** Watcom requires a named LOOP label; `$-6` is invalid. A labeled C draft is 28 vs 27 bytes (setup scheduling and ECX/CX width); earlier `outp` loops also miss LODSB/LOOP/CLD. **`setuphlineasm4_`:** rotate remains shifts/OR,
   and masking expands MOV BL,AL. Need isolated string/rotate/partial-write idioms.
 - **`step_interleaved_up/down`:** [di] definition parameter is ignored, adding
   stack load, TEST and RET4. **`report_stack_overflow`:** C saves EDX; noreturn

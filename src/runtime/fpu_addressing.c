@@ -1,0 +1,55 @@
+typedef unsigned long Dword;
+
+extern Dword ebx(Dword), esi(Dword), from_esi(void), from_ebp(void);
+#pragma aux ebx = "" parm [ebx] value [ebx] modify exact [];
+#pragma aux esi = "" parm [esi] value [esi] modify exact [];
+#pragma aux from_esi = "" value [esi] modify exact [];
+#pragma aux from_ebp = "" value [ebp] modify exact [];
+
+#define DISP8_ADDRESS(offset) do { \
+    long displacement = *(signed char *)from_esi(); \
+    esi(from_esi() + 1); \
+    return ebx((Dword)displacement + *(Dword *)(from_ebp() + (offset))); \
+} while (0)
+#define DISP32_ADDRESS(offset) do { \
+    Dword displacement = *(Dword *)from_esi(); \
+    esi(from_esi() + 4); \
+    return ebx(displacement + *(Dword *)(from_ebp() + (offset))); \
+} while (0)
+
+Dword address_eax_disp8(void);
+#pragma aux address_eax_disp8 value [ebx] modify exact [ebx esi];
+Dword address_eax_disp8(void) { DISP8_ADDRESS(0x28); }
+Dword address_ecx_disp8(void);
+#pragma aux address_ecx_disp8 value [ebx] modify exact [ebx esi];
+Dword address_ecx_disp8(void) { DISP8_ADDRESS(0x24); }
+Dword address_edx_disp8(void);
+#pragma aux address_edx_disp8 value [ebx] modify exact [ebx esi];
+Dword address_edx_disp8(void) { DISP8_ADDRESS(0x20); }
+Dword address_ebx_disp8(void);
+#pragma aux address_ebx_disp8 value [ebx] modify exact [ebx esi];
+Dword address_ebx_disp8(void) { DISP8_ADDRESS(0x1c); }
+Dword address_esi_disp8(void);
+#pragma aux address_esi_disp8 value [ebx] modify exact [ebx esi];
+Dword address_esi_disp8(void) { DISP8_ADDRESS(0x10); }
+Dword address_edi_disp8(void);
+#pragma aux address_edi_disp8 value [ebx] modify exact [ebx esi];
+Dword address_edi_disp8(void) { DISP8_ADDRESS(0x0c); }
+Dword address_eax_disp32(void);
+#pragma aux address_eax_disp32 value [ebx] modify exact [ebx esi];
+Dword address_eax_disp32(void) { DISP32_ADDRESS(0x28); }
+Dword address_ecx_disp32(void);
+#pragma aux address_ecx_disp32 value [ebx] modify exact [ebx esi];
+Dword address_ecx_disp32(void) { DISP32_ADDRESS(0x24); }
+Dword address_edx_disp32(void);
+#pragma aux address_edx_disp32 value [ebx] modify exact [ebx esi];
+Dword address_edx_disp32(void) { DISP32_ADDRESS(0x20); }
+Dword address_ebx_disp32(void);
+#pragma aux address_ebx_disp32 value [ebx] modify exact [ebx esi];
+Dword address_ebx_disp32(void) { DISP32_ADDRESS(0x1c); }
+Dword address_esi_disp32(void);
+#pragma aux address_esi_disp32 value [ebx] modify exact [ebx esi];
+Dword address_esi_disp32(void) { DISP32_ADDRESS(0x10); }
+Dword address_edi_disp32(void);
+#pragma aux address_edi_disp32 value [ebx] modify exact [ebx esi];
+Dword address_edi_disp32(void) { DISP32_ADDRESS(0x0c); }
