@@ -245,3 +245,75 @@ void setup_sprite_horizontal_unrolled(unsigned long u_step, long texture_step, u
     unrolled_span_v_step_3 = v_step;
     unrolled_span_v_step_4 = v_step;
 }
+
+extern unsigned long volatile _vince[4];
+extern unsigned long volatile _bufplce[4];
+extern unsigned long volatile _palookupoffse[4];
+extern unsigned long volatile machvinc1_immediate;
+extern unsigned long volatile machvinc2_immediate;
+extern unsigned long volatile machvinc3_immediate;
+extern unsigned long volatile machvinc4_immediate;
+extern unsigned long volatile machvbuf1_immediate;
+extern unsigned long volatile machvbuf2_immediate;
+extern unsigned long volatile machvbuf3_immediate;
+extern unsigned long volatile machvbuf4_immediate;
+extern unsigned long volatile machvpal1_immediate;
+extern unsigned long volatile machvpal2_immediate;
+extern unsigned long volatile machvpal3_immediate;
+extern unsigned long volatile machvpal4_immediate;
+
+/* Returning the second value in EBX pins Watcom's patch-load register. */
+#pragma aux vlineasm4_vinc_pair_0 parm nomemory value [ebx] modify exact [eax ebx];
+unsigned long vlineasm4_vinc_pair_0(void)
+{
+    unsigned long first = _vince[0];
+    unsigned long second = _vince[1];
+    machvinc1_immediate = first;
+    machvinc2_immediate = second;
+    return second;
+}
+#pragma aux vlineasm4_vinc_pair_1 parm nomemory value [ebx] modify exact [eax ebx];
+unsigned long vlineasm4_vinc_pair_1(void)
+{
+    unsigned long first = _vince[2];
+    unsigned long second = _vince[3];
+    machvinc4_immediate = first;
+    machvinc3_immediate = second;
+    return second;
+}
+#pragma aux vlineasm4_bufplce_pair_0 parm nomemory value [ebx] modify exact [eax ebx];
+unsigned long vlineasm4_bufplce_pair_0(void)
+{
+    unsigned long first = _bufplce[0];
+    unsigned long second = _bufplce[1];
+    machvbuf2_immediate = first;
+    machvbuf1_immediate = second;
+    return second;
+}
+#pragma aux vlineasm4_bufplce_pair_1 parm nomemory value [ebx] modify exact [eax ebx];
+unsigned long vlineasm4_bufplce_pair_1(void)
+{
+    unsigned long first = _bufplce[2];
+    unsigned long second = _bufplce[3];
+    machvbuf4_immediate = first;
+    machvbuf3_immediate = second;
+    return second;
+}
+#pragma aux vlineasm4_palookup_pair_0 parm nomemory value [ebx] modify exact [eax ebx];
+unsigned long vlineasm4_palookup_pair_0(void)
+{
+    unsigned long first = _palookupoffse[0];
+    unsigned long second = _palookupoffse[1];
+    machvpal2_immediate = first;
+    machvpal1_immediate = second;
+    return second;
+}
+#pragma aux vlineasm4_palookup_pair_1 parm nomemory value [ebx] modify exact [eax ebx];
+unsigned long vlineasm4_palookup_pair_1(void)
+{
+    unsigned long first = _palookupoffse[2];
+    unsigned long second = _palookupoffse[3];
+    machvpal4_immediate = first;
+    machvpal3_immediate = second;
+    return second;
+}

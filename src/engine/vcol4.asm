@@ -23,32 +23,7 @@ _ylookup equ 0x286bb0
 vlineasm4_:
 	push ebp
 
-	mov eax, dword [_vince+0]
-	mov ebx, dword [_vince+4]
-	mov dword [machvinc1+2], eax
-	mov dword [machvinc2+2], ebx
-	mov eax, dword [_vince+8]
-	mov ebx, dword [_vince+12]
-	mov dword [machvinc4+2], eax
-	mov dword [machvinc3+2], ebx
-
-	mov eax, dword [_bufplce+0]
-	mov ebx, dword [_bufplce+4]
-	mov dword [machvbuf2+2], eax
-	mov dword [machvbuf1+2], ebx
-	mov eax, dword [_bufplce+8]
-	mov ebx, dword [_bufplce+12]
-	mov dword [machvbuf4+2], eax
-	mov dword [machvbuf3+2], ebx
-
-	mov eax, dword [_palookupoffse+0]
-	mov ebx, dword [_palookupoffse+4]
-	mov dword [machvpal2+2], eax
-	mov dword [machvpal1+2], ebx
-	mov eax, dword [_palookupoffse+8]
-	mov ebx, dword [_palookupoffse+12]
-	mov dword [machvpal4+2], eax
-	mov dword [machvpal3+2], ebx
+	times 132 db 0
 
 	LOAD_FORM32 0x8b, 0, 7 ; MOV EAX,EDI
 	LOAD_FORM32 0x33, 7, 7 ; XOR EDI,EDI

@@ -33187,3 +33187,31 @@ ACTOR_PROJECTILE_SPRITE_STORES = {
 for _symbol, (_raw, _size, _public, _public_size, _object) in ACTOR_PROJECTILE_SPRITE_STORES.items():
     LEAVES[_symbol] = (_raw, _size)
     LEAF_CODE_SLICES[_symbol] = (_public, 0, _size, _public_size)
+
+
+# Six vlineasm4 setup pairs are compiled from C; the load intrinsic pins EBX.
+DATA_OFFSETS.update({'__vince': 0x199020, '__bufplce': 0x199040,
+                     '__palookupoffse': 0x199010})
+CODE_OFFSETS.update({
+    '_machvinc1_immediate': 0x645da, '_machvinc2_immediate': 0x645e6,
+    '_machvinc4_immediate': 0x64614, '_machvinc3_immediate': 0x6460e,
+    '_machvbuf2_immediate': 0x645ec, '_machvbuf1_immediate': 0x645e0,
+    '_machvbuf4_immediate': 0x6461a, '_machvbuf3_immediate': 0x64608,
+    '_machvpal2_immediate': 0x645fd, '_machvpal1_immediate': 0x645f2,
+    '_machvpal4_immediate': 0x64626, '_machvpal3_immediate': 0x64620,
+})
+_VLINEASM4_PATCHES = {
+    'vlineasm4_vinc_pair_0_': (0x99b11, '__vince', 0, '_machvinc1_immediate', '_machvinc2_immediate'),
+    'vlineasm4_vinc_pair_1_': (0x99b27, '__vince', 8, '_machvinc4_immediate', '_machvinc3_immediate'),
+    'vlineasm4_bufplce_pair_0_': (0x99b3d, '__bufplce', 0, '_machvbuf2_immediate', '_machvbuf1_immediate'),
+    'vlineasm4_bufplce_pair_1_': (0x99b53, '__bufplce', 8, '_machvbuf4_immediate', '_machvbuf3_immediate'),
+    'vlineasm4_palookup_pair_0_': (0x99b69, '__palookupoffse', 0, '_machvpal2_immediate', '_machvpal1_immediate'),
+    'vlineasm4_palookup_pair_1_': (0x99b7f, '__palookupoffse', 8, '_machvpal4_immediate', '_machvpal3_immediate'),
+}
+for _symbol, (_raw, _data, _offset, _first_code, _second_code) in _VLINEASM4_PATCHES.items():
+    LEAVES[_symbol] = (_raw, 22)
+    LEAF_CODE_SLICES[_symbol] = (_symbol, 0, 22, 23)
+    LEAF_CONTEXT_FIXUPS[_symbol] = {
+        1: (_data, False, _offset), 7: (_data, False, _offset + 4),
+        12: (_first_code, False, 0), 18: (_second_code, False, 0),
+    }

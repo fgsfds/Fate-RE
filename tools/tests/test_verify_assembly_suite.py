@@ -189,5 +189,46 @@ class ActorProjectileSpriteSlices(unittest.TestCase):
                           for name in expected_layouts}, expected_layouts)
 
 
+class Vlineasm4PatchSlices(unittest.TestCase):
+    C_SPANS = {
+        'vlineasm4_vinc_pair_0_': (0x99b11, 22),
+        'vlineasm4_vinc_pair_1_': (0x99b27, 22),
+        'vlineasm4_bufplce_pair_0_': (0x99b3d, 22),
+        'vlineasm4_bufplce_pair_1_': (0x99b53, 22),
+        'vlineasm4_palookup_pair_0_': (0x99b69, 22),
+        'vlineasm4_palookup_pair_1_': (0x99b7f, 22),
+    }
+
+    def test_c_patch_spans_and_relocations_are_separate_from_residual_assembly(self):
+        from verify_c_leaf import (CODE_OFFSETS, DATA_OFFSETS, LEAF_CODE_SLICES,
+                                   LEAF_CONTEXT_FIXUPS, LEAVES)
+        from verify_c_suite import (COMPILER_GROUP_PUBLIC_LAYOUTS, GROUPS, OBJECT_NAMES,
+                                    RASTER_SETUP)
+        self.assertEqual({name: (LEAVES[name][0], LEAVES[name][1])
+                          for name in self.C_SPANS}, self.C_SPANS)
+        self.assertEqual({OBJECT_NAMES[name] for name in self.C_SPANS}, {'raspatch'})
+        self.assertEqual(GROUPS['raspatch'][0], 642)
+        self.assertEqual(RASTER_SETUP[-6:], tuple(self.C_SPANS))
+        self.assertEqual(COMPILER_GROUP_PUBLIC_LAYOUTS['raspatch'][-6:],
+                         tuple((name, 504 + 23 * index)
+                               for index, name in enumerate(self.C_SPANS)))
+        self.assertEqual({LEAF_CODE_SLICES[name] for name in self.C_SPANS},
+                         {(name, 0, 22, 23) for name in self.C_SPANS})
+        self.assertTrue(all(set(LEAF_CONTEXT_FIXUPS[name]) == {1, 7, 12, 18}
+                            for name in self.C_SPANS))
+        self.assertEqual((DATA_OFFSETS['__vince'], DATA_OFFSETS['__bufplce'],
+                          DATA_OFFSETS['__palookupoffse']), (0x199020, 0x199040, 0x199010))
+        self.assertEqual((CODE_OFFSETS['_machvinc1_immediate'],
+                          CODE_OFFSETS['_machvpal3_immediate']), (0x645da, 0x64620))
+
+        retained = [row for row in suite.ROUTINES
+                    if row[0].startswith('vlineasm4__retained_')]
+        self.assertEqual(sorted((row[3], row[4]) for row in retained),
+                         [(0x74510, 1), (0x74595, 198)])
+        self.assertEqual(sum(len(row[5]) for row in retained), 10)
+        self.assertEqual(sum(size for _, size in self.C_SPANS.values()), 132)
+        self.assertIn('times 132 db 0', Path('src/engine/vcol4.asm').read_text(encoding='ascii'))
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3644,
-  "unique_code_bytes": 119505,
-  "le_pointers": 6232,
+  "routines": 3645,
+  "unique_code_bytes": 119373,
+  "le_pointers": 6208,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -35554,18 +35554,6 @@
       "le_pointers": 35
     },
     {
-      "symbol": "vlineasm4_",
-      "source": "src/engine/vcol4.asm",
-      "binary": "vcol4.bin",
-      "sha256": "a27623b6bbb0265201901e5c8e409d6a9a7842275962d2b31abcc3bd015ea23c",
-      "bytes": 331,
-      "raw_offset": "0x99b10",
-      "loaded_address": "0x74510",
-      "public_entry": "0x74510",
-      "binary_offset": 0,
-      "le_pointers": 34
-    },
-    {
       "symbol": "prevlineasm1_",
       "source": "src/engine/pvcol1.asm",
       "binary": "pvcol1.bin",
@@ -45511,6 +45499,30 @@
       "loaded_address": "0x1304e",
       "public_entry": "0x1304e",
       "binary_offset": 1642,
+      "le_pointers": 10
+    },
+    {
+      "symbol": "vlineasm4__retained_0",
+      "source": "src/engine/vcol4.asm",
+      "binary": "vcol4.bin",
+      "sha256": "a25513c7e0f6eaa80a3337ee18081b9e2ed09e00af8531c8f7bb2542764027e7",
+      "bytes": 1,
+      "raw_offset": "0x99b10",
+      "loaded_address": "0x74510",
+      "public_entry": "0x74510",
+      "binary_offset": 0,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "vlineasm4__retained_85",
+      "source": "src/engine/vcol4.asm",
+      "binary": "vcol4.bin",
+      "sha256": "bff9b05434cfbb9e3f60a705f14406c0677ca7f34bd211c2faf0b832ea492f68",
+      "bytes": 198,
+      "raw_offset": "0x99b95",
+      "loaded_address": "0x74595",
+      "public_entry": "0x74595",
+      "binary_offset": 133,
       "le_pointers": 10
     }
   ]

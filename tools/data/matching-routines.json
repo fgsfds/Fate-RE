@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 10011,
-  "unique_code_bytes": 295134,
-  "le_pointers": 16317,
+  "routines": 10017,
+  "unique_code_bytes": 295266,
+  "le_pointers": 16341,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -100158,6 +100158,66 @@
       "loaded_address": "0x74450",
       "bytes": 127,
       "le_pointers": 18
+    },
+    {
+      "symbol": "vlineasm4_vinc_pair_0_",
+      "object": "raspatch.obj",
+      "object_sha256": "b2e3dd5550de349543a24070046a5e0dc56291605882644abbea1a4303ffd69b",
+      "sha256": "01130b2027cfc9448a815a5976fac598daea1035a19563b39f7bf887ccc78408",
+      "raw_offset": "0x99b11",
+      "loaded_address": "0x74511",
+      "bytes": 22,
+      "le_pointers": 4
+    },
+    {
+      "symbol": "vlineasm4_vinc_pair_1_",
+      "object": "raspatch.obj",
+      "object_sha256": "b2e3dd5550de349543a24070046a5e0dc56291605882644abbea1a4303ffd69b",
+      "sha256": "af7c0c8efd5e0951691c3212ee7f2593cb1adecdf76546db5c1854b19c24ed35",
+      "raw_offset": "0x99b27",
+      "loaded_address": "0x74527",
+      "bytes": 22,
+      "le_pointers": 4
+    },
+    {
+      "symbol": "vlineasm4_bufplce_pair_0_",
+      "object": "raspatch.obj",
+      "object_sha256": "b2e3dd5550de349543a24070046a5e0dc56291605882644abbea1a4303ffd69b",
+      "sha256": "9bda4845687677c75625d29c249bfac62fb841bf9e7a78d2aa20970baaf0ecfb",
+      "raw_offset": "0x99b3d",
+      "loaded_address": "0x7453d",
+      "bytes": 22,
+      "le_pointers": 4
+    },
+    {
+      "symbol": "vlineasm4_bufplce_pair_1_",
+      "object": "raspatch.obj",
+      "object_sha256": "b2e3dd5550de349543a24070046a5e0dc56291605882644abbea1a4303ffd69b",
+      "sha256": "130b58da4229c192315e340c98de5982a97e9e1c2510b99e665b9fcc772925a7",
+      "raw_offset": "0x99b53",
+      "loaded_address": "0x74553",
+      "bytes": 22,
+      "le_pointers": 4
+    },
+    {
+      "symbol": "vlineasm4_palookup_pair_0_",
+      "object": "raspatch.obj",
+      "object_sha256": "b2e3dd5550de349543a24070046a5e0dc56291605882644abbea1a4303ffd69b",
+      "sha256": "47b9630d688fc7d9959786dc8e62cf5d101b5d04baeacc50c7471fb6ba4ade01",
+      "raw_offset": "0x99b69",
+      "loaded_address": "0x74569",
+      "bytes": 22,
+      "le_pointers": 4
+    },
+    {
+      "symbol": "vlineasm4_palookup_pair_1_",
+      "object": "raspatch.obj",
+      "object_sha256": "b2e3dd5550de349543a24070046a5e0dc56291605882644abbea1a4303ffd69b",
+      "sha256": "43cd8b23ea51087610478cf7bd1bceb440af61e761e347b91e7df1a9d2af8925",
+      "raw_offset": "0x99b7f",
+      "loaded_address": "0x7457f",
+      "bytes": 22,
+      "le_pointers": 4
     },
     {
       "symbol": "setupspritevline_",
