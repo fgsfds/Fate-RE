@@ -33061,6 +33061,18 @@ for _symbol, (_loaded, _raw) in _D9_CONSTANT_STORES.items():
     LEAF_CONTEXT_SUFFIXES[_symbol] = b'\xc3'
     LEAF_CONTEXT_FIXUPS[_symbol] = {}
 
+_UNITY_STORE_SITES = {
+    'fld1_unity_store_': (0x68ba0, 0x8e1a0),
+    'fptan_unity_store_': (0x68e18, 0x8e418),
+}
+LEAF_CONTEXT_SUFFIXES['store_d9_unity_'] = b'\xc3'
+LEAF_CONTEXT_FIXUPS['store_d9_unity_'] = {}
+for _symbol, (_loaded, _raw) in _UNITY_STORE_SITES.items():
+    FUNCTION_ADDRESSES[_symbol] = _loaded
+    CODE_OFFSETS[_symbol] = _raw
+    LEAVES[_symbol] = (_raw, 15)
+    LEAF_CODE_SLICES[_symbol] = ('store_d9_unity_', 0, 15, 16)
+
 # These stores share one exact EDI/EAX/EDX/ESI Watcom public.
 _EDI_EXTENDED_STORE_SITES = {
     'exp2_division_result_store_': (0x6aa78, 0x90078),

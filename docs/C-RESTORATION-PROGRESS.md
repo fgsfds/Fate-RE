@@ -5,20 +5,21 @@ SHA-256: `61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f`.
 
 | Attribution | Bytes | CODE |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 268,339 | 64.716% |
+| Compiler-generated instructions | 268,369 | 64.724% |
 | Inline assembly in C objects | 24,038 | 5.797% |
-| Standalone assembly | 120,173 | 28.983% |
+| Standalone assembly | 120,143 | 28.975% |
 | Unattributed instructions and tables | 2,089 | 0.504% |
 
-C-object coverage is 294,466 bytes (71.017%). In `initialize_vesa_mode`, the
+C-object coverage is 294,496 bytes (71.025%). In `initialize_vesa_mode`, the
 mode-list loop matches 27 C bytes and the software-framebuffer setup matches
 38 C bytes (12 inline-assembly, 26 compiler-generated). Five D9 constant
 handlers now each use 19 bytes of native C for the extended-value store; their
 45-byte setup prefixes and 5-byte continuations remain assembly. Eighteen
 additional FPU stores now use 9-byte native C leaves: ten through EDI, four
-through EBX, and four using BX, CX, EAX or EDX inputs.
-Measured assembly including inline assembly is 144,211 bytes (34.780%); counting
-unattributed bytes as assembly gives a 35.284% conservative upper bound. The
+through EBX, and four using BX, CX, EAX or EDX inputs. Two more D9 handlers use
+a shared 15-byte native C store for the low, high, and exponent fields.
+Measured assembly including inline assembly is 144,181 bytes (34.773%); counting
+unattributed bytes as assembly gives a 35.276% conservative upper bound. The
 unattributed bytes include 1,688 instruction bytes in 61 routines and 401 table
 bytes.
 

@@ -718,6 +718,8 @@ OBJECT_NAMES['extend_single_store_'] = 'expstr'
 OBJECT_NAMES.update(dict.fromkeys(('partial_remainder_extended_store_', 'trig_reduce_extended_store_', 'polynomial_in_place_extended_store_'), 'expstr'))
 OBJECT_NAMES.update(dict.fromkeys(('store_d9_l2t_', 'store_d9_l2e_', 'store_d9_lg2_', 'store_d9_ln2_'), 'expstr'))
 OBJECT_NAMES['store_d9_pi_'] = 'd9pi'
+OBJECT_NAMES['store_d9_unity_'] = 'd9pi'
+OBJECT_NAMES.update(dict.fromkeys(('fld1_unity_store_', 'fptan_unity_store_'), 'd9pi'))
 OBJECT_NAMES.update(dict.fromkeys((
     'exp2_division_result_store_', 'exp2_product_store_',
     'log2_multiply_result_store_', 'log2_lower_reduction_store_',
@@ -6526,7 +6528,7 @@ COMPILER_GROUP_PUBLIC_LAYOUTS = {
         ('store_extended_value_esi_eax_', 140),
         ('store_extended_value_eax_edx_', 150),
     ),
-    'd9pi': (('store_d9_pi_', 0),),
+    'd9pi': (('store_d9_pi_', 0), ('store_d9_unity_', 20)),
     'rndsst': (('round_single_store', 0),),
     'rtthunk': (
         ('runtime_init_thunk_', 0), ('runtime_fini_thunk_', 5),
@@ -6637,7 +6639,7 @@ GROUPS = {
     'cosine': (13, ('cosine_extended',)),
     'tanext': (13, ('tangent_extended',)),
     'expstr': (160, ('extend_single_store_',)),
-    'd9pi': (20, ('store_d9_pi_',)),
+    'd9pi': (36, ('store_d9_pi_',)),
     'rndsst': (10, ('round_single_store_',)),
     'rtirq': (5, ('__null_int23_exit_', '_disable_', '_enable_')),
     'dosstate': (22, DOS_RUNTIME_STATE),

@@ -7278,6 +7278,8 @@ _fpu_store_splits = (
     ('add_extended', (0x69574, 42, 14, 468), ((0x1e, 0x27),)),
     ('add_extended_stack', (0x6959e, 48, 56, 468), ((0x22, 0x2b),)),
     ('fldz', (0x68d0d, 87, 486, 573), ((0x2f, 0x38),)),
+    ('fld1', (0x68b71, 67, 169, 573), ((0x2f, 0x3e),)),
+    ('fptan', (0x68de0, 76, 124, 266), ((0x38, 0x47),)),
     ('extend_integer', (0x69b92, 70, 0, 198), ((0x3a, 0x43),)),
 )
 for _owner, _expected, _cuts in _fpu_store_splits:
