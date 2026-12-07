@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 10042,
-  "unique_code_bytes": 295959,
-  "le_pointers": 16442,
+  "routines": 10043,
+  "unique_code_bytes": 295965,
+  "le_pointers": 16443,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -41128,6 +41128,16 @@
       "loaded_address": "0x43a50",
       "bytes": 127,
       "le_pointers": 6
+    },
+    {
+      "symbol": "load_video_dos_segment_",
+      "object": "allocvid.obj",
+      "object_sha256": "8cce3c2faed7d45c50326b14a96f930425d6a712ca057838b17486c9bcd24697",
+      "sha256": "41896e1d208ffd051ce587fb784487fa0a7a2067b0c84dc3e7b7250717a5bc5c",
+      "raw_offset": "0x690cf",
+      "loaded_address": "0x43acf",
+      "bytes": 6,
+      "le_pointers": 1
     },
     {
       "symbol": "query_vesa_mode_",

@@ -8024,6 +8024,7 @@ OBJECT_NAMES['sequence_static_debris_floor']='seqarg'
 OBJECT_NAMES['sequence_append_and_advance']='seqarg'
 
 OBJECT_NAMES.update({
+    'load_video_dos_segment_': 'allocvid',
     'get_vesa_mode_info_': 'allocvid',
     'copy_vesa_mode_list_': 'vesainit',
     'setup_software_framebuffer_': 'vesainit',

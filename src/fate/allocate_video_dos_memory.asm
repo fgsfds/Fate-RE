@@ -1,14 +1,12 @@
 ; Assembly tail after the exact C-restored entry/allocation prefix.
 BITS 32
-ORG 0x43acf
+ORG 0x43ad5
 
 frame_state_13fec equ 0x13fec
 dpmi_real_mode_far_call equ 0x438f9
 copy_far_memory equ 0x63272
-frame_state_286b80 equ 0x286b80
 
 allocate_video_dos_memory_tail:
-    mov ax, [frame_state_286b80]
     push ebp
     mov word [esp + 0x28], ds
     mov ebx, edi

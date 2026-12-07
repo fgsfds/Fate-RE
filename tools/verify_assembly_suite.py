@@ -3879,8 +3879,8 @@ INITIALIZE_VESA_GROUP_PARTS = tuple(
     (name, address, size) for name, address, size, _ in INITIALIZE_VESA_PARTS)
 
 ROUTINES = [
-    ('allocate_video_dos_memory_tail', 'fate/allocate_video_dos_memory.asm', 'allocate_video_dos_memory_tail.bin', 0x43acf, 89,
-     {2: 0x306b80, 33: 0x93fec, 67: 0x93fec}),
+    ('allocate_video_dos_memory_tail', 'fate/allocate_video_dos_memory.asm', 'allocate_video_dos_memory_tail.bin', 0x43ad5, 83,
+     {27: 0x93fec, 61: 0x93fec}),
     ('map_video_memory', 'fate/map_video_memory.asm', 'map_video_memory.bin', 0x43b71, 411,
      {53: 0x8195f, 194: 0x8197d, 245: 0x306b58, 254: 0x306b58, 299: 0x819a1, 380: 0x819c1}),
     *((name, 'fate/initialize_vesa_mode.asm', 'initialize_vesa_mode.bin', address, size, expected)
@@ -6064,7 +6064,7 @@ DATA_POINTER_SITES = {
     **{name: tuple(site + 0x573ac - address for site in ROTATED_SPRITE_POINTERS
                       if address <= site + 0x573ac < address + size)
        for name, address, size in ROTATED_SPRITE_PARTS},
-    'allocate_video_dos_memory_tail': (2, 33, 67,),
+    'allocate_video_dos_memory_tail': (27, 61,),
     'map_video_memory': (53, 194, 245, 254, 299, 380,),
     'initialize_vesa_mode_prefix': tuple(INITIALIZE_VESA_PREFIX_POINTERS),
     'initialize_vesa_mode_middle': tuple(INITIALIZE_VESA_MIDDLE_POINTERS),

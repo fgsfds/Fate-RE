@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 3636,
-  "unique_code_bytes": 118680,
-  "le_pointers": 6107,
+  "unique_code_bytes": 118674,
+  "le_pointers": 6106,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -1789,13 +1789,13 @@
       "symbol": "allocate_video_dos_memory_tail",
       "source": "src/fate/allocate_video_dos_memory.asm",
       "binary": "allocate_video_dos_memory_tail.bin",
-      "sha256": "cf1ba51361182fe14e396833d762a1941912dad65d42eac4359b87e6d4366009",
-      "bytes": 89,
-      "raw_offset": "0x690cf",
-      "loaded_address": "0x43acf",
-      "public_entry": "0x43acf",
+      "sha256": "e3aecd1562df8aaa5849f715344a6ba164284675803cf5adfa55ecb2f480ff04",
+      "bytes": 83,
+      "raw_offset": "0x690d5",
+      "loaded_address": "0x43ad5",
+      "public_entry": "0x43ad5",
       "binary_offset": 0,
-      "le_pointers": 3
+      "le_pointers": 2
     },
     {
       "symbol": "initialize_vesa_mode_prefix",

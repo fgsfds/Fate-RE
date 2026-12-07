@@ -32573,6 +32573,10 @@ LEAVES.update({
     'get_vesa_mode_info_': (0x69050, 0x7f),
     'map_video_memory_': (0x69171, 411),
 })
+FUNCTION_ADDRESSES['load_video_dos_segment_'] = 0x43acf
+CODE_OFFSETS['load_video_dos_segment_'] = 0x690cf
+LEAVES['load_video_dos_segment_'] = (0x690cf, 6)
+LEAF_CODE_SLICES['load_video_dos_segment_'] = ('get_vesa_mode_info_', 0x7f, 0x85, 221)
 
 LEAVES['setuphlineasm4_'] = (0x99710, 50)
 FUNCTION_ADDRESSES['setuphlineasm4_'] = 0x74110

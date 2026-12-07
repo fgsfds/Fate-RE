@@ -633,3 +633,18 @@ class HorizontalLineSetupLeaf(unittest.TestCase):
         from verify_c_leaf import LEAF_CONTEXT_SHA256
         self.assertEqual(LEAF_CONTEXT_SHA256['map_portal_wall_is_already_visible_'],
                          'c492b1d74288365b10a643d3f3ee6af7cbe7386247eda5f6a45439bb892eb99f')
+
+class VesaTailSlice(unittest.TestCase):
+    def test_segment_load_is_c_and_assembly_starts_after_it(self):
+        from verify_c_leaf import CODE_OFFSETS, FUNCTION_ADDRESSES, LEAVES, LEAF_CODE_SLICES
+        from verify_c_suite import OBJECT_NAMES
+        from verify_assembly_suite import ROUTINES
+        symbol = 'load_video_dos_segment_'
+        self.assertEqual(LEAVES[symbol], (0x690cf, 6))
+        self.assertEqual(CODE_OFFSETS[symbol], 0x690cf)
+        self.assertEqual(FUNCTION_ADDRESSES[symbol], 0x43acf)
+        self.assertEqual(LEAF_CODE_SLICES[symbol], ('get_vesa_mode_info_', 0x7f, 0x85, 221))
+        self.assertEqual(OBJECT_NAMES[symbol], 'allocvid')
+        tail = next(row for row in ROUTINES if row[0] == 'allocate_video_dos_memory_tail')
+        self.assertEqual(tail[3:5], (0x43ad5, 83))
+        self.assertEqual(tail[5], {27: 0x93fec, 61: 0x93fec})
