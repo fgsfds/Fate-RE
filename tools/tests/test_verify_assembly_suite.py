@@ -85,7 +85,7 @@ class CoverageRanges(unittest.TestCase):
             with self.subTest(pair=pair), self.assertRaisesRegex(ValueError, 'Invalid'):
                 require_disjoint([pair])
 
-    def test_edi_extended_store_sites_are_owned_by_c_between_exact_asm_slices(self):
+    def test_extended_value_stores_are_owned_by_c_between_exact_asm_slices(self):
         expected = {
             'exp2_minus_one_retained_0': (0x6a910, 0x168, 40, 508),
             'exp2_minus_one_retained_171': (0x6aa81, 0x32, 409, 508),
@@ -104,6 +104,14 @@ class CoverageRanges(unittest.TestCase):
             'trig_reduce_and_evaluate_retained_0': (0x6a6cc, 0x42, 198, 737),
             'trig_reduce_and_evaluate_retained_4b_retained_0': (0x6a717, 0x19b, 273, 737),
             'trig_reduce_and_evaluate_retained_4b_retained_1a4': (0x6a8bb, 0x08, 693, 737),
+            'divide_extended_retained_0': (0x697d3, 0x1e, 0, 763),
+            'divide_extended_retained_27': (0x697fa, 0x03, 39, 763),
+            'multiply_extended_retained_0': (0x699a8, 0x1e, 469, 763),
+            'multiply_extended_retained_27': (0x699cf, 0x03, 508, 763),
+            'add_extended_retained_0': (0x69574, 0x1e, 14, 468),
+            'add_extended_retained_27': (0x6959b, 0x03, 53, 468),
+            'add_extended_stack_retained_0': (0x6959e, 0x22, 56, 468),
+            'add_extended_stack_retained_2b': (0x695c9, 0x05, 99, 468),
         }
         actual = {row[0]: row for row in suite.ROUTINES if row[0] in expected}
         self.assertEqual(set(actual), set(expected))

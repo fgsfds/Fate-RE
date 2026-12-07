@@ -80,3 +80,16 @@ void store_extended_value_edi(volatile ExtendedValue *destination,
     destination->high = high;
     destination->exponent = (unsigned short)exponent;
 }
+
+extern void store_extended_value_ebx_esi(volatile ExtendedValue *destination,
+                                         unsigned long low, unsigned long high,
+                                         unsigned long exponent);
+#pragma aux store_extended_value_ebx_esi parm [ebx] [eax] [edx] [esi] modify exact [];
+void store_extended_value_ebx_esi(volatile ExtendedValue *destination,
+                                  unsigned long low, unsigned long high,
+                                  unsigned long exponent)
+{
+    destination->low = low;
+    destination->high = high;
+    destination->exponent = (unsigned short)exponent;
+}

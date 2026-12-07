@@ -7271,6 +7271,10 @@ _fpu_store_splits = (
     ('evaluate_odd_polynomial', (0x6ac22, 72, 82, 154), ((0x3b, 0x44),)),
     ('trig_reduce_and_evaluate_retained_4b', (0x6a717, 428, 273, 737),
      ((0x19b, 0x1a4),)),
+    ('divide_extended', (0x697d3, 42, 0, 763), ((0x1e, 0x27),)),
+    ('multiply_extended', (0x699a8, 42, 469, 763), ((0x1e, 0x27),)),
+    ('add_extended', (0x69574, 42, 14, 468), ((0x1e, 0x27),)),
+    ('add_extended_stack', (0x6959e, 48, 56, 468), ((0x22, 0x2b),)),
 )
 for _owner, _expected, _cuts in _fpu_store_splits:
     _original = next(row for row in ROUTINES if row[0] == _owner)
