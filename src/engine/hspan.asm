@@ -24,39 +24,15 @@ ORG 0x63ff0
 _asm1 equ 0x286aa4
 _asm2 equ 0x286aa8
 sethlinesizes_:
-	mov byte [machxbits1+2], al
-	mov byte [machxbits2+2], al
-	mov byte [machxbits3+2], al
+	times 15 db 0
 	neg al
-	mov byte [hxsiz1+2], al
-	mov byte [hxsiz2+2], al
-	mov byte [hxsiz3+2], al
-	mov byte [machnegxbits1+2], al
-
-	mov byte [hysiz1+3], bl
-	mov byte [hysiz2+3], bl
-	mov byte [hysiz3+3], bl
-	mov byte [hmach3a+2], bl
-	mov byte [hmach3b+2], bl
-	mov byte [hmach3c+2], bl
-	mov byte [hmach3d+2], bl
-
-	mov dword [hoffs1+2], ecx
-	mov dword [hoffs2+2], ecx
-	mov dword [hoffs3+2], ecx
-	mov dword [hoffs4+2], ecx
-	mov dword [hoffs5+2], ecx
-	mov dword [hoffs6+2], ecx
-	mov dword [hoffs7+2], ecx
+	times 104 db 0
 
 	mov edx, -1
 	LOAD_FORM32 0x8a, 1, 0 ; MOV CL, AL
 	LOAD_FORM32 0x2a, 1, 3 ; SUB CL, BL
 	shr edx, cl
-	mov dword [hmach2a+1], edx
-	mov dword [hmach2b+1], edx
-	mov dword [hmach2c+1], edx
-	mov dword [hmach2d+1], edx
+	times 24 db 0
 
 	ret
 

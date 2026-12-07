@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3648,
-  "unique_code_bytes": 119186,
-  "le_pointers": 6177,
+  "routines": 3650,
+  "unique_code_bytes": 119043,
+  "le_pointers": 6152,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -35482,18 +35482,6 @@
       "le_pointers": 4
     },
     {
-      "symbol": "sethlinesizes_",
-      "source": "src/engine/hspan.asm",
-      "binary": "hspan.bin",
-      "sha256": "f20a23d0121eb64a3fc1edb515bd4fbd9461e260e6806569b4f357949d5cc5cb",
-      "bytes": 157,
-      "raw_offset": "0x995f0",
-      "loaded_address": "0x73ff0",
-      "public_entry": "0x73ff0",
-      "binary_offset": 0,
-      "le_pointers": 25
-    },
-    {
       "symbol": "setuphlineasm4_",
       "source": "src/engine/hspan.asm",
       "binary": "hspan.bin",
@@ -45428,6 +45416,42 @@
       "public_entry": "0x26e8e",
       "binary_offset": 1124,
       "le_pointers": 150
+    },
+    {
+      "symbol": "sethlinesizes__retained_f",
+      "source": "src/engine/hspan.asm",
+      "binary": "hspan.bin",
+      "sha256": "7bd621192ccd419a4b9f87e863003f22f242d39ab22ce393caa4c93298e150c9",
+      "bytes": 2,
+      "raw_offset": "0x995ff",
+      "loaded_address": "0x73fff",
+      "public_entry": "0x73fff",
+      "binary_offset": 15,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "sethlinesizes__retained_79",
+      "source": "src/engine/hspan.asm",
+      "binary": "hspan.bin",
+      "sha256": "030227c3cf60e281aa465b9d67330b31d271f5b746be88acfd090cec546f38f8",
+      "bytes": 11,
+      "raw_offset": "0x99669",
+      "loaded_address": "0x74069",
+      "public_entry": "0x74069",
+      "binary_offset": 121,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "sethlinesizes__retained_9c",
+      "source": "src/engine/hspan.asm",
+      "binary": "hspan.bin",
+      "sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "bytes": 1,
+      "raw_offset": "0x9968c",
+      "loaded_address": "0x7408c",
+      "public_entry": "0x7408c",
+      "binary_offset": 156,
+      "le_pointers": 0
     },
     {
       "symbol": "activate_sprite_at_position_retained_0",

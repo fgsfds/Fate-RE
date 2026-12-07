@@ -7262,6 +7262,19 @@ _native_c_store_c_fixups = {
                 0x43d: 0xfdec6, 0x444: 0xfdebe, 0x44b: 0xfdec0,
                 0x452: 0xfdebc, 0x459: 0x82bea, 0x460: 0x9ba64},
     },
+    'sethlinesizes_': {
+        0x00: {1: 475604, 6: 475630, 11: 475410},
+        0x11: {18: 475484, 23: 475524, 28: 475557, 33: 475607,
+               39: 475488, 45: 475528, 51: 475561, 57: 475698,
+               63: 475729, 69: 475763, 75: 475800, 81: 475491,
+               87: 475531, 93: 475564, 99: 475721, 105: 475755,
+               111: 475792, 117: 475826},
+        0x84: {134: 475700, 140: 475731, 146: 475771, 152: 475802},
+    },
+}
+
+_native_c_store_data_sites = {
+    'sethlinesizes_': {0x00: set(), 0x11: set(), 0x84: set()},
 }
 
 _native_c_store_splits = (
@@ -7291,6 +7304,8 @@ _native_c_store_splits = (
      ((0x23e, 0x284), (0x311, 0x357), (0x3e4, 0x42a))),
     ('initialize_destination', (0x26a2a, 3259, 0, 3259),
      ((0x358, 0x37c), (0x425, 0x464))),
+    ('sethlinesizes_', (0x73ff0, 157, 0, 732),
+     ((0x00, 0x0f), (0x11, 0x79), (0x84, 0x9c))),
 )
 for _owner, _expected, _cuts in _native_c_store_splits:
     _original = next(row for row in ROUTINES if row[0] == _owner)
@@ -7303,7 +7318,7 @@ for _owner, _expected, _cuts in _native_c_store_splits:
     _previous = 0
     _retained = []
     for _begin, _end in _cuts:
-        if not _previous < _begin < _end < _size:
+        if not _previous <= _begin < _end < _size:
             raise ValueError('Invalid native C store range: ' + _owner)
         if any(site < edge < site + 4 for site in _fields for edge in (_begin, _end)):
             raise ValueError('Native C store split bisects an LE pointer: ' + _owner)
@@ -7315,11 +7330,15 @@ for _owner, _expected, _cuts in _native_c_store_splits:
         if any(site < edge < site + 4 for site in _data for edge in (_begin, _end)):
             raise ValueError('Native C store split bisects a DATA pointer: ' + _owner)
         _actual_c_data_sites = {site for site in _data if _begin <= site < _end}
-        if _actual_c_data_sites != set(_expected_c_fixups):
+        _expected_data_sites = _native_c_store_data_sites.get(_owner, {}).get(
+            _begin, set(_expected_c_fixups))
+        if _actual_c_data_sites != _expected_data_sites:
             raise ValueError('Unexpected C-owned DATA fixup set: ' + _owner)
-        _retained.append((_previous, _begin))
+        if _previous < _begin:
+            _retained.append((_previous, _begin))
         _previous = _end
-    _retained.append((_previous, _size))
+    if _previous < _size:
+        _retained.append((_previous, _size))
     for _a, _b in _retained:
         _symbol = _owner + '_retained_' + format(_a, 'x')
         _pointers = {site - _a: target for site, target in _fields.items() if _a <= site < _b}

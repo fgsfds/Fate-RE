@@ -8081,6 +8081,14 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['raspatch'] = tuple(_raspatch_layout)
 OBJECT_NAMES.update(dict.fromkeys(_VLINEASM4_PATCH_NAMES + _MVLINEASM4_PATCH_NAMES, 'raspatch'))
 GROUPS['bdrest'] = (101, ('reset_destination_counters_', 'reset_destination_sector_counts_'))
 COMPILER_GROUP_PUBLIC_LAYOUTS['bdrest'] = (('reset_destination_counters_', 0), ('reset_destination_sector_counts_', 37))
+OBJECT_NAMES.update(dict.fromkeys((
+    'hline_x_bits_stores_', 'hline_dimension_stores_', 'hline_mask_stores_'), 'hldim'))
+GROUPS['hldim'] = (146, ('hline_x_bits_stores_', 'hline_dimension_stores_', 'hline_mask_stores_'))
+COMPILER_GROUP_PUBLIC_LAYOUTS['hldim'] = (
+    ('hline_x_bits_stores_', 0),
+    ('hline_dimension_stores_', 16),
+    ('hline_mask_stores_', 121),
+)
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

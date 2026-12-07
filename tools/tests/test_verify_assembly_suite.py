@@ -269,5 +269,24 @@ class DestinationResetSplitTests(unittest.TestCase):
         self.assertEqual(suite._native_c_store_c_fixups['initialize_destination'], expected)
 
 
+class HorizontalLineSizeSplitTests(unittest.TestCase):
+    def test_c_store_spans_transfer_every_code_fixup_and_keep_asm_gaps(self):
+        expected = {
+            0: {1: 475604, 6: 475630, 11: 475410},
+            17: {18: 475484, 23: 475524, 28: 475557, 33: 475607,
+                 39: 475488, 45: 475528, 51: 475561, 57: 475698,
+                 63: 475729, 69: 475763, 75: 475800, 81: 475491,
+                 87: 475531, 93: 475564, 99: 475721, 105: 475755,
+                 111: 475792, 117: 475826},
+            132: {134: 475700, 140: 475731, 146: 475771, 152: 475802},
+        }
+        self.assertEqual(suite._native_c_store_c_fixups['sethlinesizes_'], expected)
+        retained = [row for row in suite.ROUTINES
+                    if row[0].startswith('sethlinesizes__retained_')]
+        self.assertEqual(sorted((row[3], row[4]) for row in retained),
+                         [(0x73fff, 2), (0x74069, 11), (0x7408c, 1)])
+        self.assertEqual(sum(len(row[5]) for row in retained), 0)
+
+
 if __name__ == '__main__':
     unittest.main()

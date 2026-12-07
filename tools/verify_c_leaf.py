@@ -33164,6 +33164,50 @@ CODE_OFFSETS.update({
     '_code_operand_65028': 0x65028,
     '_code_operand_65023': 0x65023,
 })
+CODE_OFFSETS.update({
+    '_machxbits1': 0x641d2, '_machxbits2': 0x641ec,
+    '_machxbits3': 0x64110, '_hxsiz1': 0x6415a,
+    '_hxsiz2': 0x64182, '_hxsiz3': 0x641a3,
+    '_machnegxbits1': 0x641d5, '_hysiz1': 0x6415d,
+    '_hysiz2': 0x64185, '_hysiz3': 0x641a6,
+    '_hmach3a': 0x64230, '_hmach3b': 0x6424f,
+    '_hmach3c': 0x64271, '_hmach3d': 0x64296,
+    '_hoffs1': 0x64161, '_hoffs2': 0x64189,
+    '_hoffs3': 0x641aa, '_hoffs4': 0x64247,
+    '_hoffs5': 0x64269, '_hoffs6': 0x6428e,
+    '_hoffs7': 0x642b0, '_hmach2a': 0x64233,
+    '_hmach2b': 0x64252, '_hmach2c': 0x6427a,
+    '_hmach2d': 0x64299,
+})
+for _symbol, (_raw, _size) in {
+    'hline_x_bits_stores_': (0x995f0, 15),
+    'hline_dimension_stores_': (0x99601, 104),
+    'hline_mask_stores_': (0x99674, 24),
+}.items():
+    LEAVES[_symbol] = (_raw, _size)
+    LEAF_CODE_SLICES[_symbol] = (_symbol, 0, _size, _size + 1)
+LEAF_CONTEXT_FIXUPS.update({
+    'hline_x_bits_stores_': {
+        1: ('_machxbits1', False, 2), 6: ('_machxbits2', False, 2),
+        11: ('_machxbits3', False, 2),
+    },
+    'hline_dimension_stores_': {
+        1: ('_hxsiz1', False, 2), 6: ('_hxsiz2', False, 2),
+        11: ('_hxsiz3', False, 2), 16: ('_machnegxbits1', False, 2),
+        22: ('_hysiz1', False, 3), 28: ('_hysiz2', False, 3),
+        34: ('_hysiz3', False, 3), 40: ('_hmach3a', False, 2),
+        46: ('_hmach3b', False, 2), 52: ('_hmach3c', False, 2),
+        58: ('_hmach3d', False, 2),
+        64: ('_hoffs1', False, 2), 70: ('_hoffs2', False, 2),
+        76: ('_hoffs3', False, 2), 82: ('_hoffs4', False, 2),
+        88: ('_hoffs5', False, 2), 94: ('_hoffs6', False, 2),
+        100: ('_hoffs7', False, 2),
+    },
+    'hline_mask_stores_': {
+        2: ('_hmach2a', False, 1), 8: ('_hmach2b', False, 1),
+        14: ('_hmach2c', False, 1), 20: ('_hmach2d', False, 1),
+    },
+})
 LEAVES['setupslopevlin_'] = (0x9a520, 69)
 LEAF_CONTEXT_FIXUPS['setupslopevlin_'] = {
     0x02: ('_code_operand_6503a', False),
