@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 9992,
-  "unique_code_bytes": 294430,
+  "routines": 9996,
+  "unique_code_bytes": 294466,
   "le_pointers": 16307,
   "non_routine_code_spans": [
     {
@@ -95510,6 +95510,16 @@
       "le_pointers": 0
     },
     {
+      "symbol": "fldz_zero_store_",
+      "object": "expstr.obj",
+      "object_sha256": "a083e523a3c1ae9d2504733792bc0e213a7b843006c3a3e6e5f805453f5798d1",
+      "sha256": "0b17adf0daf456989d2577342271744a4d7052345ab48b2b1f17905acbf3a8ee",
+      "raw_offset": "0x8e33c",
+      "loaded_address": "0x68d3c",
+      "bytes": 9,
+      "le_pointers": 0
+    },
+    {
       "symbol": "fnclex_",
       "object": "fpuentr.obj",
       "object_sha256": "fa09b2d4a969f8819f154e67d4c4b4b8a1c956fa7b6daa0390b75947d39a9d3c",
@@ -95600,6 +95610,16 @@
       "le_pointers": 0
     },
     {
+      "symbol": "extend_integer_exponent_store_",
+      "object": "expstr.obj",
+      "object_sha256": "a083e523a3c1ae9d2504733792bc0e213a7b843006c3a3e6e5f805453f5798d1",
+      "sha256": "48b00b00ced200a42171410ac27f8d3792b755b43de180a9c433f0e5594fc0e4",
+      "raw_offset": "0x8f1cc",
+      "loaded_address": "0x69bcc",
+      "bytes": 9,
+      "le_pointers": 0
+    },
+    {
       "symbol": "extend_single_store_",
       "object": "expstr.obj",
       "object_sha256": "4dbbc71b9100ee76ed2e2597927768f755256be195a2218a57443edec76f94ae",
@@ -95626,6 +95646,16 @@
       "sha256": "ee3cd5bebff947c6acbf1b306e889015b6bf2cf0810b866c63a44d4c4c1bb7bd",
       "raw_offset": "0x8f79f",
       "loaded_address": "0x6a19f",
+      "bytes": 9,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "partial_remainder_store_",
+      "object": "expstr.obj",
+      "object_sha256": "a083e523a3c1ae9d2504733792bc0e213a7b843006c3a3e6e5f805453f5798d1",
+      "sha256": "9170742496738df48acd27ec2f2ef22c76ca29be92f80ec9b9bfe670dd9cf36c",
+      "raw_offset": "0x8f832",
+      "loaded_address": "0x6a232",
       "bytes": 9,
       "le_pointers": 0
     },
@@ -95717,6 +95747,16 @@
       "raw_offset": "0x8feda",
       "loaded_address": "0x6a8da",
       "bytes": 13,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "exp2_fraction_store_",
+      "object": "expstr.obj",
+      "object_sha256": "a083e523a3c1ae9d2504733792bc0e213a7b843006c3a3e6e5f805453f5798d1",
+      "sha256": "a4ed259d3b4d30d2734db017fbf324152c993962b06f51bcfb462d3b45a461c5",
+      "raw_offset": "0x8ff8f",
+      "loaded_address": "0x6a98f",
+      "bytes": 9,
       "le_pointers": 0
     },
     {

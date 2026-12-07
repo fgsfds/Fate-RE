@@ -7261,9 +7261,11 @@ ROUTINES.remove(_tangent_extended)
 # Native C store helpers own these runs; retain each surrounding ASM slice.
 _fpu_store_splits = (
     ('partial_remainder', (0x6a209, 102, 0, 225), ((0x54, 0x5d),)),
+    ('partial_remainder_retained_0', (0x6a209, 0x54, 0, 225), ((0x29, 0x32),)),
     ('trig_reduce_and_evaluate', (0x6a6cc, 503, 198, 737), ((0x42, 0x4b),)),
     ('evaluate_polynomial_in_place', (0x6abb0, 32, 204, 236), ((0x14, 0x1d),)),
     ('exp2_minus_one', (0x6a910, 468, 40, 508), ((0x168, 0x171), (0x1a3, 0x1ac))),
+    ('exp2_minus_one_retained_0', (0x6a910, 0x168, 40, 508), ((0x7f, 0x88),)),
     ('log2_multiply', (0x6a3f1, 67, 95, 627), ((0x34, 0x3d),)),
     ('log2_extended', (0x6a434, 465, 162, 627),
      ((0x6d, 0x76), (0xc5, 0xce), (0x1c2, 0x1cb))),
@@ -7275,6 +7277,8 @@ _fpu_store_splits = (
     ('multiply_extended', (0x699a8, 42, 469, 763), ((0x1e, 0x27),)),
     ('add_extended', (0x69574, 42, 14, 468), ((0x1e, 0x27),)),
     ('add_extended_stack', (0x6959e, 48, 56, 468), ((0x22, 0x2b),)),
+    ('fldz', (0x68d0d, 87, 486, 573), ((0x2f, 0x38),)),
+    ('extend_integer', (0x69b92, 70, 0, 198), ((0x3a, 0x43),)),
 )
 for _owner, _expected, _cuts in _fpu_store_splits:
     _original = next(row for row in ROUTINES if row[0] == _owner)

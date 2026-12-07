@@ -87,7 +87,6 @@ class CoverageRanges(unittest.TestCase):
 
     def test_extended_value_stores_are_owned_by_c_between_exact_asm_slices(self):
         expected = {
-            'exp2_minus_one_retained_0': (0x6a910, 0x168, 40, 508),
             'exp2_minus_one_retained_171': (0x6aa81, 0x32, 409, 508),
             'exp2_minus_one_retained_1ac': (0x6aabc, 0x28, 468, 508),
             'log2_multiply_retained_0': (0x6a3f1, 0x34, 95, 627),
@@ -112,6 +111,14 @@ class CoverageRanges(unittest.TestCase):
             'add_extended_retained_27': (0x6959b, 0x03, 53, 468),
             'add_extended_stack_retained_0': (0x6959e, 0x22, 56, 468),
             'add_extended_stack_retained_2b': (0x695c9, 0x05, 99, 468),
+            'fldz_retained_0': (0x68d0d, 0x2f, 486, 573),
+            'fldz_retained_38': (0x68d45, 0x1f, 542, 573),
+            'extend_integer_retained_0': (0x69b92, 0x3a, 0, 198),
+            'extend_integer_retained_43': (0x69bd5, 0x03, 67, 198),
+            'partial_remainder_retained_0_retained_0': (0x6a209, 0x29, 0, 225),
+            'partial_remainder_retained_0_retained_32': (0x6a23b, 0x22, 50, 225),
+            'exp2_minus_one_retained_0_retained_0': (0x6a910, 0x7f, 40, 508),
+            'exp2_minus_one_retained_0_retained_88': (0x6a998, 0xe0, 176, 508),
         }
         actual = {row[0]: row for row in suite.ROUTINES if row[0] in expected}
         self.assertEqual(set(actual), set(expected))

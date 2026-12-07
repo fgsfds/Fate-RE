@@ -729,6 +729,10 @@ OBJECT_NAMES.update(dict.fromkeys((
     'divide_extended_result_store_', 'multiply_extended_result_store_',
     'add_extended_result_store_', 'add_extended_stack_result_store_',
 ), 'expstr'))
+OBJECT_NAMES.update(dict.fromkeys((
+    'extend_integer_exponent_store_', 'exp2_fraction_store_', 'fldz_zero_store_',
+    'partial_remainder_store_',
+), 'expstr'))
 OBJECT_NAMES['round_single_store_'] = 'rndsst'
 
 GRAPHICS_CLIP_HELPERS = (
@@ -6517,6 +6521,10 @@ COMPILER_GROUP_PUBLIC_LAYOUTS = {
         ('store_d9_lg2_', 60), ('store_d9_ln2_', 80),
         ('store_extended_value_edi_', 100),
         ('store_extended_value_ebx_esi_', 110),
+        ('store_extended_value_ebx_ecx_', 120),
+        ('store_extended_value_edi_ebx_', 130),
+        ('store_extended_value_esi_eax_', 140),
+        ('store_extended_value_eax_edx_', 150),
     ),
     'd9pi': (('store_d9_pi_', 0),),
     'rndsst': (('round_single_store', 0),),
@@ -6628,7 +6636,7 @@ GROUPS = {
     'absaddr': (6, ('fpu_address_absolute_context_',)),
     'cosine': (13, ('cosine_extended',)),
     'tanext': (13, ('tangent_extended',)),
-    'expstr': (120, ('extend_single_store_',)),
+    'expstr': (160, ('extend_single_store_',)),
     'd9pi': (20, ('store_d9_pi_',)),
     'rndsst': (10, ('round_single_store_',)),
     'rtirq': (5, ('__null_int23_exit_', '_disable_', '_enable_')),

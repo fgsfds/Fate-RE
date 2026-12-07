@@ -93,3 +93,51 @@ void store_extended_value_ebx_esi(volatile ExtendedValue *destination,
     destination->high = high;
     destination->exponent = (unsigned short)exponent;
 }
+
+extern void store_extended_value_ebx_ecx(volatile ExtendedValue *destination,
+                                         unsigned long low, unsigned long high,
+                                         unsigned long exponent);
+#pragma aux store_extended_value_ebx_ecx parm [ebx] [eax] [edx] [ecx] modify exact [];
+void store_extended_value_ebx_ecx(volatile ExtendedValue *destination,
+                                  unsigned long low, unsigned long high,
+                                  unsigned long exponent)
+{
+    destination->low = low;
+    destination->high = high;
+    destination->exponent = (unsigned short)exponent;
+}
+
+extern void store_extended_value_edi_ebx(volatile ExtendedValue *destination,
+                                         unsigned long low, unsigned long high,
+                                         unsigned long exponent);
+#pragma aux store_extended_value_edi_ebx parm [edi] [eax] [edx] [ebx] modify exact [];
+void store_extended_value_edi_ebx(volatile ExtendedValue *destination,
+                                  unsigned long low, unsigned long high,
+                                  unsigned long exponent)
+{
+    destination->low = low;
+    destination->high = high;
+    destination->exponent = (unsigned short)exponent;
+}
+
+extern void store_extended_value_esi_eax(volatile ExtendedValue *destination,
+                                         unsigned long value);
+#pragma aux store_extended_value_esi_eax parm [esi] [eax] modify exact [];
+void store_extended_value_esi_eax(volatile ExtendedValue *destination,
+                                  unsigned long value)
+{
+    destination->low = value;
+    destination->high = value;
+    destination->exponent = (unsigned short)value;
+}
+
+extern void store_extended_value_eax_edx(volatile ExtendedValue *destination,
+                                         unsigned long value);
+#pragma aux store_extended_value_eax_edx parm [eax] [edx] modify exact [];
+void store_extended_value_eax_edx(volatile ExtendedValue *destination,
+                                  unsigned long value)
+{
+    destination->low = value;
+    destination->high = value;
+    destination->exponent = (unsigned short)value;
+}

@@ -33095,3 +33095,17 @@ for _symbol, (_loaded, _raw) in _EBX_EXTENDED_STORE_SITES.items():
     CODE_OFFSETS[_symbol] = _raw
     LEAVES[_symbol] = (_raw, 9)
     LEAF_CODE_SLICES[_symbol] = ('store_extended_value_ebx_esi_', 0, 9, 10)
+
+_OTHER_EXTENDED_STORE_SITES = {
+    'extend_integer_exponent_store_': (0x69bcc, 0x8f1cc, 'store_extended_value_ebx_ecx_'),
+    'exp2_fraction_store_': (0x6a98f, 0x8ff8f, 'store_extended_value_edi_ebx_'),
+    'fldz_zero_store_': (0x68d3c, 0x8e33c, 'store_extended_value_esi_eax_'),
+    'partial_remainder_store_': (0x6a232, 0x8f832, 'store_extended_value_eax_edx_'),
+}
+for _symbol, (_loaded, _raw, _public) in _OTHER_EXTENDED_STORE_SITES.items():
+    FUNCTION_ADDRESSES[_symbol] = _loaded
+    CODE_OFFSETS[_symbol] = _raw
+    LEAVES[_symbol] = (_raw, 9)
+    LEAF_CODE_SLICES[_symbol] = (_public, 0, 9, 10)
+    LEAF_CONTEXT_SUFFIXES[_public] = b'\xc3'
+    LEAF_CONTEXT_FIXUPS[_public] = {}
