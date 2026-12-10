@@ -97,3 +97,14 @@ Dword address_edi(void)
 {
     return zero_ebx() + *(Dword *)(from_ebp() + 0xc);
 }
+
+void select_stack_segment(void);
+#pragma aux select_stack_segment = 0x8b 0xca modify exact [ecx];
+Dword address_esp(void);
+#pragma aux address_esp value [ebx] modify exact [ebx ecx];
+Dword address_esp(void)
+{
+    Dword value = zero_ebx() + *(Dword *)(from_ebp() + 0x18);
+    select_stack_segment();
+    return ebx(value);
+}

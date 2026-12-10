@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 10054,
-  "unique_code_bytes": 296143,
+  "routines": 10055,
+  "unique_code_bytes": 296151,
   "le_pointers": 16449,
   "non_routine_code_spans": [
     {
@@ -95107,6 +95107,16 @@
       "raw_offset": "0x8d6c0",
       "loaded_address": "0x680c0",
       "bytes": 6,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "address_esp_",
+      "object": "fpuaddr.obj",
+      "object_sha256": "efcdaf97c66f89f3a2540d3e6f3a5c4ac42425a25d5eb038246bfc726431166b",
+      "sha256": "24d6f358f60f16c92d8a4912500fd3263a900ca7263ca61c88d53ea1b45a4935",
+      "raw_offset": "0x8d6c6",
+      "loaded_address": "0x680c6",
+      "bytes": 8,
       "le_pointers": 0
     },
     {

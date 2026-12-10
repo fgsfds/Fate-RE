@@ -590,8 +590,8 @@ class FpuAddressHelperLeaves(unittest.TestCase):
     def test_displacement_helpers_are_exact_c_group_spans(self):
         from verify_c_suite import COMPILER_GROUP_PUBLIC_LAYOUTS, GROUPS, OBJECT_NAMES
         from verify_c_leaf import FPU_ADDRESS_HELPERS, FPU_ADDRESS_PUBLIC_OFFSETS, LEAF_CODE_SLICES
-        self.assertEqual(sum(size for _, size in FPU_ADDRESS_HELPERS.values()), 138)
-        self.assertEqual(GROUPS['fpuaddr'], (138, tuple(FPU_ADDRESS_HELPERS)))
+        self.assertEqual(sum(size for _, size in FPU_ADDRESS_HELPERS.values()), 146)
+        self.assertEqual(GROUPS['fpuaddr'], (146, tuple(FPU_ADDRESS_HELPERS)))
         self.assertEqual(COMPILER_GROUP_PUBLIC_LAYOUTS['fpuaddr'], tuple(
             (name, FPU_ADDRESS_PUBLIC_OFFSETS[name]) for name in FPU_ADDRESS_HELPERS))
         for name, (raw, size) in FPU_ADDRESS_HELPERS.items():

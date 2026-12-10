@@ -33,7 +33,8 @@ address_edx:
     times 6 db 0 ; supplied by C
 address_ebx:
     times 6 db 0 ; supplied by C
-base_address address_esp, 0, 0x18
+address_esp:
+    times 8 db 0 ; supplied by C
 base_address address_absolute, 4, 0
 address_esi:
     times 6 db 0 ; supplied by C
