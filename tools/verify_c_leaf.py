@@ -33430,6 +33430,7 @@ FPU_ADDRESS_HELPERS = {
     'address_ebx_disp32_': (0x8d73f, 9),
     'address_esi_disp32_': (0x8d75e, 9),
     'address_edi_disp32_': (0x8d767, 9),
+    'address_eax_': (0x8d6ae, 6),
 }
 FPU_ADDRESS_PUBLIC_OFFSETS = {
     'address_eax_disp8_': 0,
@@ -33444,6 +33445,7 @@ FPU_ADDRESS_PUBLIC_OFFSETS = {
     'address_ebx_disp32_': 75,
     'address_esi_disp32_': 84,
     'address_edi_disp32_': 93,
+    'address_eax_': 102,
 }
 LEAVES.update(FPU_ADDRESS_HELPERS)
 LEAF_CODE_SLICES.update({
@@ -33459,6 +33461,7 @@ LEAF_CODE_SLICES.update({
     'address_ebx_disp32_': ('address_ebx_disp32_', 0, 9, 9),
     'address_esi_disp32_': ('address_esi_disp32_', 0, 9, 9),
     'address_edi_disp32_': ('address_edi_disp32_', 0, 9, 9),
+    'address_eax_': ('address_eax_', 0, 6, 6),
 })
 FUNCTION_ADDRESSES.update({
     'address_eax_disp8_': 0x680e0,
@@ -33473,8 +33476,10 @@ FUNCTION_ADDRESSES.update({
     'address_ebx_disp32_': 0x6813f,
     'address_esi_disp32_': 0x6815e,
     'address_edi_disp32_': 0x68167,
+    'address_eax_': 0x680ae,
 })
 CODE_OFFSETS.update({
+    'address_eax_': 0x680ae,
     'address_eax_disp8_': 0x680e0,
     'address_ecx_disp8_': 0x680e8,
     'address_edx_disp8_': 0x680f0,

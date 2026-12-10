@@ -25,7 +25,8 @@ decode_next_instruction equ 0x67e50
     ret
 %endmacro
 
-base_address address_eax, 0, 0x28
+address_eax:
+    times 6 db 0 ; supplied by C
 base_address address_ecx, 0, 0x24
 base_address address_edx, 0, 0x20
 base_address address_ebx, 0, 0x1c

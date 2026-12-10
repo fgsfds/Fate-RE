@@ -318,5 +318,19 @@ class HLineSetupStoreSplitTests(unittest.TestCase):
         self.assertEqual(sum(len(row[5]) for row in retained), 0)
 
 
+class AddressEaxRestoration(unittest.TestCase):
+    def test_address_eax_has_c_ownership_and_no_assembly_ownership(self):
+        from verify_c_leaf import CODE_OFFSETS, FUNCTION_ADDRESSES, LEAVES, LEAF_CODE_SLICES
+        from verify_c_suite import COMPILER_GROUP_PUBLIC_LAYOUTS, GROUPS, OBJECT_NAMES
+        symbol = 'address_eax_'
+        self.assertEqual(LEAVES.get(symbol), (0x8d6ae, 6))
+        self.assertEqual(LEAF_CODE_SLICES.get(symbol), (symbol, 0, 6, 6))
+        self.assertEqual((FUNCTION_ADDRESSES.get(symbol), CODE_OFFSETS.get(symbol)),
+                         (0x680ae, 0x680ae))
+        self.assertEqual(OBJECT_NAMES.get(symbol), 'fpuaddr')
+        self.assertEqual(GROUPS['fpuaddr'], (108, tuple(
+            name for name, _ in COMPILER_GROUP_PUBLIC_LAYOUTS['fpuaddr'])))
+        self.assertNotIn('address_eax', {row[0] for row in suite.ROUTINES})
+
 if __name__ == '__main__':
     unittest.main()

@@ -53,3 +53,12 @@ Dword address_esi_disp32(void) { DISP32_ADDRESS(0x10); }
 Dword address_edi_disp32(void);
 #pragma aux address_edi_disp32 value [ebx] modify exact [ebx esi];
 Dword address_edi_disp32(void) { DISP32_ADDRESS(0x0c); }
+
+Dword zero_ebx(void);
+#pragma aux zero_ebx = 0x33 0xdb value [ebx] modify exact [ebx];
+Dword address_eax(void);
+#pragma aux address_eax value [ebx] modify exact [ebx];
+Dword address_eax(void)
+{
+    return zero_ebx() + *(Dword *)(from_ebp() + 0x28);
+}

@@ -7487,6 +7487,12 @@ GROUP_SLICES[_symbol] = (_offset + _cursor, _group)
 DATA_POINTER_SITES[_symbol] = tuple(site - _cursor for site in _data
                                     if _cursor <= site < _size)
 
+# address_eax is supplied by the matching C group; the ASM unit keeps its six-byte slot.
+_address_eax_row = next(row for row in ROUTINES if row[0] == 'address_eax')
+ROUTINES.remove(_address_eax_row)
+GROUP_SLICES.pop('address_eax', None)
+DATA_POINTER_SITES.pop('address_eax', None)
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
