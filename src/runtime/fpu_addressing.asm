@@ -27,13 +27,18 @@ decode_next_instruction equ 0x67e50
 
 address_eax:
     times 6 db 0 ; supplied by C
-base_address address_ecx, 0, 0x24
-base_address address_edx, 0, 0x20
-base_address address_ebx, 0, 0x1c
+address_ecx:
+    times 6 db 0 ; supplied by C
+address_edx:
+    times 6 db 0 ; supplied by C
+address_ebx:
+    times 6 db 0 ; supplied by C
 base_address address_esp, 0, 0x18
 base_address address_absolute, 4, 0
-base_address address_esi, 0, 0x10
-base_address address_edi, 0, 0xc
+address_esi:
+    times 6 db 0 ; supplied by C
+address_edi:
+    times 6 db 0 ; supplied by C
 
 base_address address_eax_disp8, 1, 0x28
 base_address address_ecx_disp8, 1, 0x24

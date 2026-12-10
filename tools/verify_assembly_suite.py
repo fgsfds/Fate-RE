@@ -7487,11 +7487,13 @@ GROUP_SLICES[_symbol] = (_offset + _cursor, _group)
 DATA_POINTER_SITES[_symbol] = tuple(site - _cursor for site in _data
                                     if _cursor <= site < _size)
 
-# address_eax is supplied by the matching C group; the ASM unit keeps its six-byte slot.
-_address_eax_row = next(row for row in ROUTINES if row[0] == 'address_eax')
-ROUTINES.remove(_address_eax_row)
-GROUP_SLICES.pop('address_eax', None)
-DATA_POINTER_SITES.pop('address_eax', None)
+# Register-base address helpers are supplied by the matching C group.
+for _name in ('address_eax', 'address_ecx', 'address_edx', 'address_ebx',
+              'address_esi', 'address_edi'):
+    _row = next(row for row in ROUTINES if row[0] == _name)
+    ROUTINES.remove(_row)
+    GROUP_SLICES.pop(_name, None)
+    DATA_POINTER_SITES.pop(_name, None)
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

@@ -33431,6 +33431,11 @@ FPU_ADDRESS_HELPERS = {
     'address_esi_disp32_': (0x8d75e, 9),
     'address_edi_disp32_': (0x8d767, 9),
     'address_eax_': (0x8d6ae, 6),
+    'address_ecx_': (0x8d6b4, 6),
+    'address_edx_': (0x8d6ba, 6),
+    'address_ebx_': (0x8d6c0, 6),
+    'address_esi_': (0x8d6d4, 6),
+    'address_edi_': (0x8d6da, 6),
 }
 FPU_ADDRESS_PUBLIC_OFFSETS = {
     'address_eax_disp8_': 0,
@@ -33446,6 +33451,11 @@ FPU_ADDRESS_PUBLIC_OFFSETS = {
     'address_esi_disp32_': 84,
     'address_edi_disp32_': 93,
     'address_eax_': 102,
+    'address_ecx_': 108,
+    'address_edx_': 114,
+    'address_ebx_': 120,
+    'address_esi_': 126,
+    'address_edi_': 132,
 }
 LEAVES.update(FPU_ADDRESS_HELPERS)
 LEAF_CODE_SLICES.update({
@@ -33462,6 +33472,11 @@ LEAF_CODE_SLICES.update({
     'address_esi_disp32_': ('address_esi_disp32_', 0, 9, 9),
     'address_edi_disp32_': ('address_edi_disp32_', 0, 9, 9),
     'address_eax_': ('address_eax_', 0, 6, 6),
+    'address_ecx_': ('address_ecx_', 0, 6, 6),
+    'address_edx_': ('address_edx_', 0, 6, 6),
+    'address_ebx_': ('address_ebx_', 0, 6, 6),
+    'address_esi_': ('address_esi_', 0, 6, 6),
+    'address_edi_': ('address_edi_', 0, 6, 6),
 })
 FUNCTION_ADDRESSES.update({
     'address_eax_disp8_': 0x680e0,
@@ -33477,6 +33492,11 @@ FUNCTION_ADDRESSES.update({
     'address_esi_disp32_': 0x6815e,
     'address_edi_disp32_': 0x68167,
     'address_eax_': 0x680ae,
+    'address_ecx_': 0x680b4,
+    'address_edx_': 0x680ba,
+    'address_ebx_': 0x680c0,
+    'address_esi_': 0x680d4,
+    'address_edi_': 0x680da,
 })
 CODE_OFFSETS.update({
     'address_eax_': 0x680ae,
@@ -33492,4 +33512,9 @@ CODE_OFFSETS.update({
     'address_ebx_disp32_': 0x6813f,
     'address_esi_disp32_': 0x6815e,
     'address_edi_disp32_': 0x68167,
+    'address_ecx_': 0x680b4,
+    'address_edx_': 0x680ba,
+    'address_ebx_': 0x680c0,
+    'address_esi_': 0x680d4,
+    'address_edi_': 0x680da,
 })

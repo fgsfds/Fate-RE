@@ -328,9 +328,26 @@ class AddressEaxRestoration(unittest.TestCase):
         self.assertEqual((FUNCTION_ADDRESSES.get(symbol), CODE_OFFSETS.get(symbol)),
                          (0x680ae, 0x680ae))
         self.assertEqual(OBJECT_NAMES.get(symbol), 'fpuaddr')
-        self.assertEqual(GROUPS['fpuaddr'], (108, tuple(
+        self.assertEqual(GROUPS['fpuaddr'], (138, tuple(
             name for name, _ in COMPILER_GROUP_PUBLIC_LAYOUTS['fpuaddr'])))
         self.assertNotIn('address_eax', {row[0] for row in suite.ROUTINES})
+
+    def test_register_address_helpers_have_c_ownership(self):
+        from verify_c_leaf import CODE_OFFSETS, LEAVES
+        from verify_c_suite import GROUPS
+        expected = {
+            'address_ecx_': (0x8d6b4, 0x680b4),
+            'address_edx_': (0x8d6ba, 0x680ba),
+            'address_ebx_': (0x8d6c0, 0x680c0),
+            'address_esi_': (0x8d6d4, 0x680d4),
+            'address_edi_': (0x8d6da, 0x680da),
+        }
+        for symbol, (raw, loaded) in expected.items():
+            with self.subTest(symbol=symbol):
+                self.assertEqual(LEAVES.get(symbol), (raw, 6))
+                self.assertEqual(CODE_OFFSETS.get(symbol), loaded)
+                self.assertNotIn(symbol[:-1], {row[0] for row in suite.ROUTINES})
+        self.assertEqual(GROUPS['fpuaddr'][0], 138)
 
 if __name__ == '__main__':
     unittest.main()

@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 10049,
-  "unique_code_bytes": 296113,
+  "routines": 10054,
+  "unique_code_bytes": 296143,
   "le_pointers": 16449,
   "non_routine_code_spans": [
     {
@@ -95080,12 +95080,62 @@
       "le_pointers": 0
     },
     {
+      "symbol": "address_ecx_",
+      "object": "fpuaddr.obj",
+      "object_sha256": "2b04c92422ce16cf98579c2240055ad6eb089106a5b483d21a1c585d27400176",
+      "sha256": "8121da3427996b4a8b0ca81caed72b3efa6a871b7bffe623fdc58068dc3b8c76",
+      "raw_offset": "0x8d6b4",
+      "loaded_address": "0x680b4",
+      "bytes": 6,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "address_edx_",
+      "object": "fpuaddr.obj",
+      "object_sha256": "2b04c92422ce16cf98579c2240055ad6eb089106a5b483d21a1c585d27400176",
+      "sha256": "072c9ec5e5525a3b962e08dcb9a5c5e5910b049a8b9552957677becf6ef26378",
+      "raw_offset": "0x8d6ba",
+      "loaded_address": "0x680ba",
+      "bytes": 6,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "address_ebx_",
+      "object": "fpuaddr.obj",
+      "object_sha256": "2b04c92422ce16cf98579c2240055ad6eb089106a5b483d21a1c585d27400176",
+      "sha256": "79ad809dd86677d1b97ad3332ecdc11bb11575740a11b6f4683c28b0bd2fef5d",
+      "raw_offset": "0x8d6c0",
+      "loaded_address": "0x680c0",
+      "bytes": 6,
+      "le_pointers": 0
+    },
+    {
       "symbol": "fpu_address_absolute_context_",
       "object": "absaddr.obj",
       "object_sha256": "45cd1337974e0b442714b85b12357dccd94919dc73d674297e373e3d7513c95a",
       "sha256": "41e703db65eaee54bc22e27604a93d7269bb648d5ca7518185e02ef0f9c41be6",
       "raw_offset": "0x8d6ce",
       "loaded_address": "0x680ce",
+      "bytes": 6,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "address_esi_",
+      "object": "fpuaddr.obj",
+      "object_sha256": "2b04c92422ce16cf98579c2240055ad6eb089106a5b483d21a1c585d27400176",
+      "sha256": "2cc4dec835a6f131d4fa1734458a7336860a1433da8ffc2f7c2c25d0711bebee",
+      "raw_offset": "0x8d6d4",
+      "loaded_address": "0x680d4",
+      "bytes": 6,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "address_edi_",
+      "object": "fpuaddr.obj",
+      "object_sha256": "2b04c92422ce16cf98579c2240055ad6eb089106a5b483d21a1c585d27400176",
+      "sha256": "63b162756fe5269de07577196c7169439c511e4a23f06a3326b66a24ef740c08",
+      "raw_offset": "0x8d6da",
+      "loaded_address": "0x680da",
       "bytes": 6,
       "le_pointers": 0
     },

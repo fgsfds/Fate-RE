@@ -62,3 +62,38 @@ Dword address_eax(void)
 {
     return zero_ebx() + *(Dword *)(from_ebp() + 0x28);
 }
+
+Dword address_ecx(void);
+#pragma aux address_ecx value [ebx] modify exact [ebx];
+Dword address_ecx(void)
+{
+    return zero_ebx() + *(Dword *)(from_ebp() + 0x24);
+}
+
+Dword address_edx(void);
+#pragma aux address_edx value [ebx] modify exact [ebx];
+Dword address_edx(void)
+{
+    return zero_ebx() + *(Dword *)(from_ebp() + 0x20);
+}
+
+Dword address_ebx(void);
+#pragma aux address_ebx value [ebx] modify exact [ebx];
+Dword address_ebx(void)
+{
+    return zero_ebx() + *(Dword *)(from_ebp() + 0x1c);
+}
+
+Dword address_esi(void);
+#pragma aux address_esi value [ebx] modify exact [ebx];
+Dword address_esi(void)
+{
+    return zero_ebx() + *(Dword *)(from_ebp() + 0x10);
+}
+
+Dword address_edi(void);
+#pragma aux address_edi value [ebx] modify exact [ebx];
+Dword address_edi(void)
+{
+    return zero_ebx() + *(Dword *)(from_ebp() + 0xc);
+}
