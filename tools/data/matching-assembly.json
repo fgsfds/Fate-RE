@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3640,
-  "unique_code_bytes": 118626,
-  "le_pointers": 6106,
+  "routines": 3639,
+  "unique_code_bytes": 118532,
+  "le_pointers": 6100,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -8600,18 +8600,6 @@
       "public_entry": "0x615f7",
       "binary_offset": 0,
       "le_pointers": 0
-    },
-    {
-      "symbol": "free_",
-      "source": "src/runtime/dos_read_free.asm",
-      "binary": "dos_read_free.bin",
-      "sha256": "4dc943aee93494e07d450c1a4b229ab433adddba1a5c6ab4ae36b91ea14a58bd",
-      "bytes": 94,
-      "raw_offset": "0x86d0a",
-      "loaded_address": "0x6170a",
-      "public_entry": "0x6170a",
-      "binary_offset": 275,
-      "le_pointers": 6
     },
     {
       "symbol": "sopen_",

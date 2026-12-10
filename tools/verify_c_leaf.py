@@ -2380,6 +2380,8 @@ DATA_OFFSETS.update({
     '_status_character_width': 0x12df4,
     '_near_heap_head': 0x141b8,
     '_near_heap_rover': 0x141bc,
+    '_largest_prior_free_block': 0x141c0,
+    '_near_heap_clean': 0x2891e5,
     '_memory_limit': 0x1446c,
     '_dos_reserve_bytes': 0x2892dc,
     '_dos_reserve_high_word': 0x2892de,
@@ -3203,6 +3205,11 @@ FUNCTION_ADDRESSES.update({
     'parse_hexadecimal_': 0x361da,
     'atoi_': 0x62c68,
     'free_': 0x6170a,
+    '__MemFree': 0x65046,
+    # `dos_free.c` is qualified against the existing `free_` entry.
+    # Keep its six absolute references typed through the ordinary leaf binder.
+    # See LEAVES below for the exact placed span.
+
     'round_heap_request_': 0x65679,
     'write_': 0x62a97,
     'strupr_': 0x62efc,
@@ -33067,6 +33074,7 @@ for _symbol,_a,_b,_at in _apply_video_model['sections']:
     _prefix=_apply_video_model['publics'][0][1]
     LEAF_CODE_SLICES[_symbol]=(_apply_video_model['publics'][0][2],_a-_prefix,_b-_prefix,_apply_video_model['size']-_prefix)
 
+LEAVES['free_'] = (0x86d0a, 94)
 LEAVES['sprite_interaction_vertical_distance_test_'] = (0x4eb55, 2)
 LEAVES.update({
     'fiadd_m32int_': (0x8d97b, 31),

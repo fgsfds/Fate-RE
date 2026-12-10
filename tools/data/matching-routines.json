@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 10047,
-  "unique_code_bytes": 296013,
-  "le_pointers": 16443,
+  "routines": 10048,
+  "unique_code_bytes": 296107,
+  "le_pointers": 16449,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -92808,6 +92808,16 @@
       "loaded_address": "0x615b6",
       "bytes": 65,
       "le_pointers": 0
+    },
+    {
+      "symbol": "free_",
+      "object": "dosfree.obj",
+      "object_sha256": "0b0620cca944812cc4984eb354329a1a857ea59a3ec9e946fbf0638cd93468ab",
+      "sha256": "4dc943aee93494e07d450c1a4b229ab433adddba1a5c6ab4ae36b91ea14a58bd",
+      "raw_offset": "0x86d0a",
+      "loaded_address": "0x6170a",
+      "bytes": 94,
+      "le_pointers": 6
     },
     {
       "symbol": "audio_init_noop_",

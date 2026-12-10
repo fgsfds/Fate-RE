@@ -634,6 +634,19 @@ class HorizontalLineSetupLeaf(unittest.TestCase):
         self.assertEqual(LEAF_CONTEXT_SHA256['map_portal_wall_is_already_visible_'],
                          'c492b1d74288365b10a643d3f3ee6af7cbe7386247eda5f6a45439bb892eb99f')
 
+class FreeRestorationCoverage(unittest.TestCase):
+    def test_free_is_compiler_generated_and_leaves_no_assembly_span(self):
+        from verify_c_leaf import FUNCTION_ADDRESSES, LEAVES
+        from verify_c_suite import OBJECT_NAMES
+        from verify_assembly_suite import DATA_POINTER_SITES, ROUTINES
+        symbol = 'free_'
+        self.assertEqual(LEAVES[symbol], (0x86d0a, 94))
+        self.assertEqual(FUNCTION_ADDRESSES[symbol], 0x6170a)
+        self.assertEqual(OBJECT_NAMES[symbol], 'dosfree')
+        self.assertFalse(any(row[0] == symbol for row in ROUTINES))
+        self.assertNotIn(symbol, DATA_POINTER_SITES)
+
+
 class VesaTailSlice(unittest.TestCase):
     def test_segment_load_is_c_and_assembly_starts_after_it(self):
         from verify_c_leaf import CODE_OFFSETS, FUNCTION_ADDRESSES, LEAVES, LEAF_CODE_SLICES

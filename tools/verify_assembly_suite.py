@@ -4910,7 +4910,6 @@ ROUTINES = [
     ('fill_dword_pattern', 'runtime/runtime_text_and_fill.asm', 'runtime_text_and_fill.bin', 0x62e17, 108, {}),
     ('write_', 'runtime/dos_write_and_convert.asm', 'dos_write_and_convert.bin', 0x62a97, 465, {}),
     ('read_', 'runtime/dos_read_free.asm', 'dos_read_free.bin', 0x615f7, 275, {}),
-    ('free_', 'runtime/dos_read_free.asm', 'dos_read_free.bin', 0x6170a, 94, {0x8: 0x941b8, 0x21: 0x941b8, 0x38: 0x941bc, 0x40: 0x941c0, 0x4d: 0x941c0, 0x55: 0x3091e5}),
     ('sopen_', 'runtime/dos_file_open.asm', 'dos_file_open.bin', 0x6138c, 453, {0xee: 0x96ab0, 0x1a7: 0x9445d}),
     ('__MemAllocator', 'runtime/memallocator.asm', 'memallocator.bin', 0x64f9e, 168, {}),
     ('__MemFree', 'runtime/memallocator.asm', 'memallocator.bin', 0x65046, 267, {}),
@@ -5971,8 +5970,7 @@ GROUP_SLICES = {
 
 
 
-    'read_': (0, 369),
-    'free_': (275, 369),
+    'read_': (0, 275),
 
     'sopen_': (0, 619),
 
@@ -6470,7 +6468,6 @@ DATA_POINTER_SITES = {
 
 
 
-    'free_': (8, 33, 56, 64, 77, 85),
 
     'sopen_': (238, 423),
 

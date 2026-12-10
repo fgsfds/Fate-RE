@@ -186,6 +186,7 @@ runtime/close_file rtclose
 runtime/close_stream_resources rtdocls
 runtime/make_temporary_filename rttmp
 runtime/parse_stdio_mode openflag
+runtime/dos_free dosfree
 runtime/near_heap_bookkeeping heapul /4r /s /or /os /bt=dos
 runtime/near_heap_release heapfree
 runtime/near_heap_resize heaprsz
