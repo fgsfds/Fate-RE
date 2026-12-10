@@ -314,12 +314,11 @@ before repeating a matrix.
 - **Save preview:** closest model keeps frame/listener but reorders camera,
   horizon and packed overlay pushes; equal-size alternative fails LE.
   Recover call lifetimes separately from wide arithmetic.
-- **Video prompt:** a pointer-order/register-index probe matches 40/44 row bytes
-  at `0x36ed9`; only the four-byte EDI spill is missing. The full compiler
-  context still differs, including the invalid-mode edge. Next isolate the EDI
-  lifetime, then regenerate and verify the complete OMF/fixup context.
-  `work/video-row-pointer-order-next/ghidra.log`,
-  `work/video-spill-layout-next/HANDOFF.md`.
+- **Video prompt `0x36ed9`:** adding the EDI spill makes the 44-byte slice exact,
+  but changes the OMF group from 651 to 635 bytes and loses neighboring exact C
+  spans (113 bytes); expression-only spill and declaration-order variants also
+  fail. Next isolate the row code in a separate C object while preserving
+  `vidprmpt` context. Evidence: `work/video-edi-integration/vidprmpt.obj`.
 - **`apply_video_mode`:** Tab is one byte short; Left needs EBP. Default-value
   identities or EBX/ECX lifetimes recover those encodings but disturb snapshots,
   table widths or the placed height-tail branch. Pinning width to DI at assignment
