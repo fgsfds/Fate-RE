@@ -7,16 +7,17 @@ SHA-256: `61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f`.
 | --- | ---: | ---: |
 | Compiler-generated instructions | 269,957 | 65.106% |
 | Inline assembly in C objects | 24,147 | 5.824% |
-| Standalone assembly | 118,371 | 28.548% |
-| Unattributed instructions and tables | 2,164 | 0.522% |
+| Standalone assembly | 118,292 | 28.529% |
+| Unattributed instructions and tables | 2,243 | 0.541% |
 
-C-object coverage is 296,268 bytes (71.45%), including mixed C/inline-assembly
-objects. Known remaining assembly, including inline assembly, is 142,518 bytes
-(34.372%); counting the unattributed 2,164 bytes as assembly gives 144,682
-bytes (34.894%). The unknown portion is 1,763 bytes in 62 routines and 401
-table bytes. `__InitRtns` now builds from C and matches its 75-byte span and two
-LE targets exactly; the marker audit cannot attribute its short local branch,
-so those bytes are counted as unknown rather than native C or inline assembly.
+C-object coverage is 296,347 bytes (71.47%), including mixed C/inline-assembly
+objects. Known remaining assembly, including inline assembly, is 142,439 bytes
+(34.353%); counting the unattributed 2,243 bytes as assembly gives 144,682
+bytes (34.893%). The unknown portion is 1,842 bytes in 63 routines and 401
+table bytes. `__InitRtns` (75 bytes, two DATA targets) and `__FiniRtns` (79
+bytes, two DATA targets) now build from C with exact spans and fixups. The
+marker audit cannot attribute their short local branches, so those 154 bytes
+remain in the unknown bucket rather than native C or inline assembly.
 
 `address_eax`, `address_ecx`, `address_edx`, `address_ebx`, `address_esi`,
 `address_edi`, `address_esp`, and the ESP/EBP disp8/disp32 helpers are restored
@@ -25,6 +26,7 @@ inline-assembly bytes. C and assembly inventory checks, the full byte-identical
 build, 955 unit tests, and 437 behavioral fixtures pass. Gameplay smoke was
 skipped.
 
-At the measured rate of 137.3 restored native bytes/hour, about 1,039 hours
-(29.7 35-hour work weeks) remain for known assembly, or 1,053 hours
-(30.1 weeks) including unattributed bytes. The estimate varies by routine.
+At the previously measured 137.3 restored native bytes/hour, about 1,037 hours
+(29.6 35-hour work weeks) remain for known assembly, or 1,054 hours
+(30.1 weeks) including unattributed bytes. This is a rough extrapolation; the
+remaining routines vary substantially in difficulty.

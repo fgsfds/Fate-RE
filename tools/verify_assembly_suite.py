@@ -4903,7 +4903,6 @@ ROUTINES = [
       0x57: 0x97404, 0x5d: 0x97400, 0x64: 0x97406, 0x6a: 0x973e0, 0x85: 0x94494,
       0x97: 0x97404, 0x9d: 0x97400, 0xa4: 0x97406, 0xab: 0x94494}),
     ('initialize_arguments', 'runtime/crt_arguments.asm', 'crt_arguments.bin', 0x63415, 189, {0xc: 0x94470, 0x1f: 0x94470, 0x41: 0x94470, 0x4a: 0x941a0, 0x66: 0x941a0, 0x6b: 0x94474, 0x85: 0x941a0, 0x8d: 0x9419c, 0x9a: 0x941a0, 0x9f: 0x9419c, 0xa4: 0x941a0, 0xaa: 0x30924c, 0xaf: 0x309250}),
-    ('__FiniRtns', 'runtime/crt_entry.asm', 'crt_entry.bin', 0x633c5, 79, {0xa: 0x999d8, 0x10: 0x999e4}),
     ('far_memmove', 'runtime/dos_interrupt_wrappers.asm', 'dos_interrupt_wrappers.bin', 0x630ce, 98, {}),
     ('fill_byte_pattern', 'runtime/runtime_text_and_fill.asm', 'runtime_text_and_fill.bin', 0x62de0, 49, {}),
     ('fill_dword_pattern', 'runtime/runtime_text_and_fill.asm', 'runtime_text_and_fill.bin', 0x62e17, 108, {}),
@@ -5950,7 +5949,6 @@ GROUP_SLICES = {
 
     'initialize_arguments': (1, 423),
 
-    '__FiniRtns': (154, 233),
 
 
     'far_memmove': (92, 399),
@@ -6433,7 +6431,6 @@ DATA_POINTER_SITES = {
                  0x57, 0x5d, 0x64, 0x6a, 0x85, 0x97, 0x9d, 0xa4, 0xab),
     'initialize_arguments': (12, 31, 65, 74, 102, 107, 133, 141, 154, 159, 164, 170, 175),
 
-    '__FiniRtns': (10, 16),
 
 
 

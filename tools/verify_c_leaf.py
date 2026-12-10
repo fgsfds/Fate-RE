@@ -1776,6 +1776,7 @@ LEAVES.update({
     'stackavail_': (0x8c606, 9),
     '__CMain': (0x8892b, 79),
     '__InitRtns': (0x8897a, 75),
+    '__FiniRtns': (0x889c5, 79),
     'system_': (0x8585a, 105),
     'spawnlp_': (0x89985, 22),
     'lseek_': (0x86bb6, 65),
@@ -33545,4 +33546,5 @@ CODE_OFFSETS.update({
 })
 
 
-DATA_OFFSETS.update({'_init_table': 0x199b4, '_fini_table': 0x199d8})
+DATA_OFFSETS.update({'_init_table': 0x199b4, '_fini_table': 0x199d8,
+                     '_fini_table_end': 0x199e4})
