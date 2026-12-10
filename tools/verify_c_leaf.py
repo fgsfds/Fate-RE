@@ -33437,6 +33437,8 @@ FPU_ADDRESS_HELPERS = {
     'address_esi_': (0x8d6d4, 6),
     'address_edi_': (0x8d6da, 6),
     'address_esp_': (0x8d6c6, 8),
+    'address_esp_disp8_': (0x8d700, 10),
+    'address_ebp_disp8_': (0x8d70a, 10),
 }
 FPU_ADDRESS_PUBLIC_OFFSETS = {
     'address_eax_disp8_': 0,
@@ -33458,6 +33460,8 @@ FPU_ADDRESS_PUBLIC_OFFSETS = {
     'address_esi_': 126,
     'address_edi_': 132,
     'address_esp_': 138,
+    'address_esp_disp8_': 146,
+    'address_ebp_disp8_': 156,
 }
 LEAVES.update(FPU_ADDRESS_HELPERS)
 LEAF_CODE_SLICES.update({
@@ -33480,6 +33484,8 @@ LEAF_CODE_SLICES.update({
     'address_esi_': ('address_esi_', 0, 6, 6),
     'address_edi_': ('address_edi_', 0, 6, 6),
     'address_esp_': ('address_esp_', 0, 8, 8),
+    'address_esp_disp8_': ('address_esp_disp8_', 0, 10, 10),
+    'address_ebp_disp8_': ('address_ebp_disp8_', 0, 10, 10),
 })
 FUNCTION_ADDRESSES.update({
     'address_eax_disp8_': 0x680e0,
@@ -33501,6 +33507,8 @@ FUNCTION_ADDRESSES.update({
     'address_esi_': 0x680d4,
     'address_edi_': 0x680da,
     'address_esp_': 0x680c6,
+    'address_esp_disp8_': 0x68100,
+    'address_ebp_disp8_': 0x6810a,
 })
 CODE_OFFSETS.update({
     'address_eax_': 0x680ae,
@@ -33522,4 +33530,6 @@ CODE_OFFSETS.update({
     'address_esi_': 0x680d4,
     'address_edi_': 0x680da,
     'address_esp_': 0x680c6,
+    'address_esp_disp8_': 0x68100,
+    'address_ebp_disp8_': 0x6810a,
 })

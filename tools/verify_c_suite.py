@@ -8126,9 +8126,11 @@ FPU_ADDRESS_SYMBOLS = (
     'address_esi_',
     'address_edi_',
     'address_esp_',
+    'address_esp_disp8_',
+    'address_ebp_disp8_',
 )
 OBJECT_NAMES.update(dict.fromkeys(FPU_ADDRESS_SYMBOLS, 'fpuaddr'))
-GROUPS['fpuaddr'] = (146, FPU_ADDRESS_SYMBOLS)
+GROUPS['fpuaddr'] = (166, FPU_ADDRESS_SYMBOLS)
 COMPILER_GROUP_PUBLIC_LAYOUTS['fpuaddr'] = (
     ('address_eax_disp8_', 0),
     ('address_ecx_disp8_', 8),
@@ -8149,6 +8151,8 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['fpuaddr'] = (
     ('address_esi_', 126),
     ('address_edi_', 132),
     ('address_esp_', 138),
+    ('address_esp_disp8_', 146),
+    ('address_ebp_disp8_', 156),
 )
 
 

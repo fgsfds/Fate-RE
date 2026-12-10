@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3632,
-  "unique_code_bytes": 118488,
+  "routines": 3630,
+  "unique_code_bytes": 118468,
   "le_pointers": 6100,
   "non_routine_code_spans": [
     {
@@ -5024,30 +5024,6 @@
       "public_entry": "0x68060",
       "binary_offset": 220,
       "le_pointers": 1
-    },
-    {
-      "symbol": "address_esp_disp8",
-      "source": "src/runtime/fpu_addressing.asm",
-      "binary": "fpu_addressing.bin",
-      "sha256": "0f45de4ee23d4d31431e8bee9238bfd51c86d80b068d65dc6defc5f23462250e",
-      "bytes": 10,
-      "raw_offset": "0x8d700",
-      "loaded_address": "0x68100",
-      "public_entry": "0x68100",
-      "binary_offset": 82,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "address_ebp_disp8",
-      "source": "src/runtime/fpu_addressing.asm",
-      "binary": "fpu_addressing.bin",
-      "sha256": "e9a1e2e1329d92a5e921265ce038c7d0bba8f302fa3d681795b1e3ae94b50056",
-      "bytes": 10,
-      "raw_offset": "0x8d70a",
-      "loaded_address": "0x6810a",
-      "public_entry": "0x6810a",
-      "binary_offset": 92,
-      "le_pointers": 0
     },
     {
       "symbol": "address_esp_disp32",

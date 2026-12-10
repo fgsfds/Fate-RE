@@ -108,3 +108,29 @@ Dword address_esp(void)
     select_stack_segment();
     return ebx(value);
 }
+
+Dword address_esp_disp8(void);
+#pragma aux address_esp_disp8 value [ebx] modify exact [ebx esi ecx];
+Dword address_esp_disp8(void)
+{
+    long displacement;
+    Dword value;
+    displacement = *(signed char *)from_esi();
+    esi(from_esi() + 1);
+    value = ebx((Dword)displacement + *(Dword *)(from_ebp() + 0x18));
+    select_stack_segment();
+    return value;
+}
+
+Dword address_ebp_disp8(void);
+#pragma aux address_ebp_disp8 value [ebx] modify exact [ebx esi ecx];
+Dword address_ebp_disp8(void)
+{
+    long displacement;
+    Dword value;
+    displacement = *(signed char *)from_esi();
+    esi(from_esi() + 1);
+    value = ebx((Dword)displacement + *(Dword *)(from_ebp() + 0x14));
+    select_stack_segment();
+    return value;
+}

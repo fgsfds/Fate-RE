@@ -328,7 +328,7 @@ class AddressEaxRestoration(unittest.TestCase):
         self.assertEqual((FUNCTION_ADDRESSES.get(symbol), CODE_OFFSETS.get(symbol)),
                          (0x680ae, 0x680ae))
         self.assertEqual(OBJECT_NAMES.get(symbol), 'fpuaddr')
-        self.assertEqual(GROUPS['fpuaddr'], (146, tuple(
+        self.assertEqual(GROUPS['fpuaddr'], (166, tuple(
             name for name, _ in COMPILER_GROUP_PUBLIC_LAYOUTS['fpuaddr'])))
         self.assertNotIn('address_eax', {row[0] for row in suite.ROUTINES})
 
@@ -347,7 +347,7 @@ class AddressEaxRestoration(unittest.TestCase):
                 self.assertEqual(LEAVES.get(symbol), (raw, 6))
                 self.assertEqual(CODE_OFFSETS.get(symbol), loaded)
                 self.assertNotIn(symbol[:-1], {row[0] for row in suite.ROUTINES})
-        self.assertEqual(GROUPS['fpuaddr'][0], 146)
+        self.assertEqual(GROUPS['fpuaddr'][0], 166)
 
     def test_stack_address_helper_has_c_ownership(self):
         from verify_c_leaf import CODE_OFFSETS, LEAVES, LEAF_CODE_SLICES
@@ -357,8 +357,22 @@ class AddressEaxRestoration(unittest.TestCase):
         self.assertEqual(CODE_OFFSETS.get(symbol), 0x680c6)
         self.assertEqual(LEAF_CODE_SLICES.get(symbol), (symbol, 0, 8, 8))
         self.assertEqual(OBJECT_NAMES.get(symbol), 'fpuaddr')
-        self.assertEqual(GROUPS['fpuaddr'][0], 146)
+        self.assertEqual(GROUPS['fpuaddr'][0], 166)
         self.assertNotIn('address_esp', {row[0] for row in suite.ROUTINES})
+
+    def test_stack_displacement_helpers_have_c_ownership(self):
+        from verify_c_leaf import CODE_OFFSETS, LEAVES
+        from verify_c_suite import GROUPS
+        expected = {
+            'address_esp_disp8_': (0x8d700, 0x68100, 10),
+            'address_ebp_disp8_': (0x8d70a, 0x6810a, 10),
+        }
+        for symbol, (raw, loaded, size) in expected.items():
+            with self.subTest(symbol=symbol):
+                self.assertEqual(LEAVES.get(symbol), (raw, size))
+                self.assertEqual(CODE_OFFSETS.get(symbol), loaded)
+                self.assertNotIn(symbol[:-1], {row[0] for row in suite.ROUTINES})
+        self.assertEqual(GROUPS['fpuaddr'][0], 166)
 
 if __name__ == '__main__':
     unittest.main()

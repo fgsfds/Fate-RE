@@ -45,8 +45,10 @@ base_address address_eax_disp8, 1, 0x28
 base_address address_ecx_disp8, 1, 0x24
 base_address address_edx_disp8, 1, 0x20
 base_address address_ebx_disp8, 1, 0x1c
-base_address address_esp_disp8, 1, 0x18
-base_address address_ebp_disp8, 1, 0x14
+address_esp_disp8:
+    times 10 db 0 ; supplied by C
+address_ebp_disp8:
+    times 10 db 0 ; supplied by C
 base_address address_esi_disp8, 1, 0x10
 base_address address_edi_disp8, 1, 0xc
 
