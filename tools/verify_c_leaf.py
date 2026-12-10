@@ -32511,6 +32511,7 @@ LEAVES.update({
     'fsqrt_': (0x8e507, 13),
     'fsin_': (0x8e56c, 13),
     'fcos_': (0x8e579, 13),
+    'fadd_sti_st0_': (0x8e669, 21),
     'frndint_': (0x8eacd, 24),
     'fchs_': (0x8e0f0, 13),
     'fabs_': (0x8e0fd, 13),

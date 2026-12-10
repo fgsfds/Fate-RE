@@ -124,3 +124,28 @@ void fcos(void)
     cosine_x87(current_fxam_address());
     dispatch_x87_continuation();
 }
+
+RegisterWord current_sti_address_eax(void);
+#pragma aux current_sti_address_eax = "db 8dh,44h,2eh,1ch" value [eax] modify exact [eax];
+
+RegisterWord current_st0_address_edx(void);
+#pragma aux current_st0_address_edx = "db 8dh,54h,2fh,1ch" value [edx] modify exact [edx];
+
+RegisterWord current_sti_address_ebx(void);
+#pragma aux current_sti_address_ebx = "db 8dh,5ch,2eh,1ch" value [ebx] modify exact [ebx];
+
+extern void add_extended_x87(RegisterWord left, RegisterWord right,
+                             RegisterWord destination);
+#pragma aux add_extended_x87 "add_extended" parm [eax] [edx] [ebx] \
+    modify exact [eax ebx ecx edx];
+
+#pragma aux fadd_sti_st0 aborts modify exact [eax ebx ecx edx];
+void fadd_sti_st0(void)
+{
+    RegisterWord left, right, destination;
+    left = current_sti_address_eax();
+    right = current_st0_address_edx();
+    destination = current_sti_address_ebx();
+    add_extended_x87(left, right, destination);
+    dispatch_x87_continuation();
+}
