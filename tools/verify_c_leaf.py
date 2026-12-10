@@ -32506,6 +32506,7 @@ LEAVES.update({
     'fnop_': (0x8dfb1, 5),
     'skip_register_operation_': (0x8df84, 5),
     'fxam_': (0x8e13b, 14),
+    'f2xm1_': (0x8e38c, 13),
     'frndint_': (0x8eacd, 24),
     'fchs_': (0x8e0f0, 13),
     'fabs_': (0x8e0fd, 13),
@@ -32571,6 +32572,7 @@ FUNCTION_ADDRESSES['subtract_extended'] = 0x69566
 FUNCTION_ADDRESSES['divide_extended'] = 0x697d3
 FUNCTION_ADDRESSES['classify_x87'] = 0x6a2ea
 FUNCTION_ADDRESSES['round_to_integer'] = 0x69e63
+FUNCTION_ADDRESSES['exp2_minus_one'] = 0x6a910
 FUNCTION_ADDRESSES.update({
     'print_runtime_message_': 0x40bb4,
     'register_exit_callback_': 0x40c0d,

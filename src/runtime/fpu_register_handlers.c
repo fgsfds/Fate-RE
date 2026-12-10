@@ -83,3 +83,16 @@ void fnstcw(void)
     store_control_word_es_esi(control);
     decode_next();
 }
+
+extern void exp2_minus_one_x87(RegisterWord address);
+#pragma aux exp2_minus_one_x87 "exp2_minus_one" parm [eax] modify exact [eax];
+
+void dispatch_x87_continuation(void);
+#pragma aux dispatch_x87_continuation = "db 3eh,0ffh,65h,76h" aborts modify exact [];
+
+#pragma aux f2xm1 aborts modify exact [eax];
+void f2xm1(void)
+{
+    exp2_minus_one_x87(current_fxam_address());
+    dispatch_x87_continuation();
+}

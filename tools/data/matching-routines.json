@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 10061,
-  "unique_code_bytes": 296347,
+  "routines": 10062,
+  "unique_code_bytes": 296360,
   "le_pointers": 16453,
   "non_routine_code_spans": [
     {
@@ -95967,6 +95967,16 @@
       "raw_offset": "0x8e33c",
       "loaded_address": "0x68d3c",
       "bytes": 9,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "f2xm1_",
+      "object": "fpuentr.obj",
+      "object_sha256": "b23904c13db73062485757bf5d1b73f82b4c825b3b029c3ca807c4da980c52c2",
+      "sha256": "822d85a45a5f49eac423d956f64466ea34732fef29365f39f162bd6ed583a680",
+      "raw_offset": "0x8e38c",
+      "loaded_address": "0x68d8c",
+      "bytes": 13,
       "le_pointers": 0
     },
     {

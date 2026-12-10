@@ -891,6 +891,7 @@ DOS_RUNTIME_TRANSFERS = (
 OBJECT_NAMES.update(dict.fromkeys(DOS_RUNTIME_TRANSFERS, 'rtthunk'))
 OBJECT_NAMES.update({
     'fxam_': 'fpuentr', 'frndint_': 'fpuentr',
+    'f2xm1_': 'fpuentr',
     'fchs_': 'fpuentr', 'fabs_': 'fpuentr', 'fnstsw_ax_': 'fpuentr',
     'fnclex_': 'fpuentr',
     'fnstsw_m16_': 'fpuwmem',
@@ -6586,7 +6587,7 @@ GROUPS = {
     'portio': (33, PORT_IO),
     'iomode': (372, DOS_DESCRIPTOR_MODES),
     **{obj: (LEAVES[name][1], (name,)) for name, obj in SPRITE_PATH_OBJECTS.items()},
-    'fpuentr': (106, ('fxam_', 'frndint_', 'fchs_', 'fabs_', 'fnstsw_ax_', 'fnclex_', 'fnstcw_')),
+    'fpuentr': (119, ('fxam_', 'frndint_', 'fchs_', 'fabs_', 'fnstsw_ax_', 'fnclex_', 'fnstcw_', 'f2xm1_')),
     'fpuwmem': (14, ('fnstsw_m16_',)),
     'fcomsti': (18, ('fcom_sti_',)),
     'fucmsti': (18, ('fucom_sti_',)),

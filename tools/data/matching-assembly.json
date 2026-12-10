@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3626,
-  "unique_code_bytes": 118292,
+  "routines": 3625,
+  "unique_code_bytes": 118279,
   "le_pointers": 6096,
   "non_routine_code_spans": [
     {
@@ -4496,18 +4496,6 @@
       "public_entry": "0x68d64",
       "binary_offset": 0,
       "le_pointers": 1
-    },
-    {
-      "symbol": "f2xm1",
-      "source": "src/runtime/fpu_d9_stack.asm",
-      "binary": "fpu_d9_stack.bin",
-      "sha256": "822d85a45a5f49eac423d956f64466ea34732fef29365f39f162bd6ed583a680",
-      "bytes": 13,
-      "raw_offset": "0x8e38c",
-      "loaded_address": "0x68d8c",
-      "public_entry": "0x68d8c",
-      "binary_offset": 40,
-      "le_pointers": 0
     },
     {
       "symbol": "fyl2x",
