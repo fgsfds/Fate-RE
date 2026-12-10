@@ -105,12 +105,12 @@ before repeating a matrix.
   Watcom output to 68 bytes, but it still saves ESI before the target's `mov
   ebx,edx` and misses the 70-byte span. The sign branch keeps extra register
   state live; see `work/fld-m32real-full/FPUIMM.LOG`.
-- **`strcpy_`:** C pair loops change `CMP CL,0` to `TEST CL,CL`; equality and
-  unsigned `<=0U`/`>0U` still select TEST. The exact 31-byte sequence occurs at
-  `0x3663b` in pinned WCC 10.5 (`work/strcpy-candidate/build-provenance.json`),
-  without proving source provenance. Revisit compiler/runtime library provenance
-  before more condition-spelling trials. **`strcat_`:** scalar C loses ES preservation,
-  REPNE SCASB and pair copy. Preserve widths and string-operation ABI.
+- **`strcpy_`:** The 31-byte sequence at WCC386+`0x3663b` decompiles as a paired
+  copy loop with one signed `char` temporary. That C form still emits 47 bytes;
+  first mismatch is `PUSH EBX` vs `PUSH ECX` (`work/strcpy-wcc-context/ghidra.log`,
+  `work/strcpy-preserve-eax-probe/targeted-validation.json`). Recover register
+  allocation/provenance before another source-form trial. **`strcat_`:** scalar C
+  loses ES preservation, REPNE SCASB and pair copy; retain the string-operation ABI.
 - **`fill_byte_pattern` / `fill_dword_pattern`:** C adds saves/tests and expands
   ROR. Combining both routines in one `/4r /s /or` object, with a public or
   static helper, still starts each span with `PUSH EBX` instead of `OR ECX,ECX`
