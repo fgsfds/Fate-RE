@@ -21,17 +21,28 @@ class SequenceStartContext(unittest.TestCase):
     tearDown=setUp
 
     def test_complete_context_binds_all_sound_and_queue_fields(self):
-        blob,model=fixture();symbol,a,b,address=seq.SECTIONS[0]
+        blob,model=fixture()
+        symbol,a,b,address=next(row for row in seq.SECTIONS
+                                if row[0]=='sequence_start_sound_and_enqueue')
+        sound_a,sound_b=a,b
+        sound_address=address
         with patch.dict(seq.MODEL,model):
             raw,fixups=seq.verify_context(blob)
             self.assertEqual((len(raw),len(fixups)),(971,63))
             body,fields=seq.bind_section(blob,symbol,address,{})
             self.assertEqual((len(body),len(fields)),(141,11))
+            sound_body=body
+            symbol,a,b,address=next(row for row in seq.SECTIONS
+                                    if row[0]=='sequence_start_entry_lotag')
+            body,fields=seq.bind_section(blob,symbol,address,{})
+            self.assertEqual((len(body),len(fields)),(29,1))
+            self.assertEqual(body.hex(),'53515256575583ec2050986bc02c0fbf80c64020002500ff0000c1f808')
+            self.assertEqual(fields,{17:0x2040c6})
             calls=0
             for site,name,relative,_ in seq.MODEL['fixups']:
-                if relative and a<=site<b:
-                    at=site-a;calls+=1
-                    self.assertEqual(address+at+4+unpack('<i',body[at:at+4])[0],seq.FUNCTIONS[name])
+                if relative and sound_a<=site<sound_b:
+                    at=site-sound_a;calls+=1
+                    self.assertEqual(sound_address+at+4+unpack('<i',sound_body[at:at+4])[0],seq.FUNCTIONS[name])
             self.assertEqual(calls,4)
             rows=[]
             for symbol,a,b,address in seq.SECTIONS:
