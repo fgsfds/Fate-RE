@@ -7490,7 +7490,8 @@ DATA_POINTER_SITES[_symbol] = tuple(site - _cursor for site in _data
 # Register-base address helpers are supplied by the matching C group.
 for _name in ('address_eax', 'address_ecx', 'address_edx', 'address_ebx',
               'address_esi', 'address_edi', 'address_esp',
-              'address_esp_disp8', 'address_ebp_disp8'):
+              'address_esp_disp8', 'address_ebp_disp8', 'address_esp_disp32',
+              'address_ebp_disp32'):
     _row = next(row for row in ROUTINES if row[0] == _name)
     ROUTINES.remove(_row)
     GROUP_SLICES.pop(_name, None)

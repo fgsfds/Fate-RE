@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 10057,
-  "unique_code_bytes": 296171,
+  "routines": 10059,
+  "unique_code_bytes": 296193,
   "le_pointers": 16449,
   "non_routine_code_spans": [
     {
@@ -95267,6 +95267,26 @@
       "raw_offset": "0x8d73f",
       "loaded_address": "0x6813f",
       "bytes": 9,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "address_esp_disp32_",
+      "object": "fpu32esp.obj",
+      "object_sha256": "c84f81e60b210d09306300cedd0667312a00ce5873c30318e9e276f418afa604",
+      "sha256": "66146f94c9d7d6c29df8d3ba530603e50dba498b16770acd6cad74745a03f12f",
+      "raw_offset": "0x8d748",
+      "loaded_address": "0x68148",
+      "bytes": 11,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "address_ebp_disp32_",
+      "object": "fpu32ebp.obj",
+      "object_sha256": "0031fce2c14d167dda23332e1d62eafb5f024a27f7c79056f6a5d8c91641ea3f",
+      "sha256": "1cacb63173f8301e4948c54aecfc5a7428aed863af66400aa9944f08a2bf261b",
+      "raw_offset": "0x8d753",
+      "loaded_address": "0x68153",
+      "bytes": 11,
       "le_pointers": 0
     },
     {

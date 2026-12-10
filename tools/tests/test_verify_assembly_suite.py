@@ -374,5 +374,29 @@ class AddressEaxRestoration(unittest.TestCase):
                 self.assertNotIn(symbol[:-1], {row[0] for row in suite.ROUTINES})
         self.assertEqual(GROUPS['fpuaddr'][0], 166)
 
+    def test_esp_disp32_uses_an_isolated_c_unit(self):
+        from verify_c_leaf import CODE_OFFSETS, LEAVES, LEAF_CODE_SLICES
+        from verify_c_suite import COMPILER_GROUP_PUBLIC_LAYOUTS, GROUPS, OBJECT_NAMES
+        symbol = 'address_esp_disp32_'
+        self.assertEqual(LEAVES.get(symbol), (0x8d748, 11))
+        self.assertEqual(CODE_OFFSETS.get(symbol), 0x68148)
+        self.assertEqual(LEAF_CODE_SLICES.get(symbol), (symbol, 0, 11, 11))
+        self.assertEqual(OBJECT_NAMES.get(symbol), 'fpu32esp')
+        self.assertEqual(GROUPS['fpu32esp'], (11, (symbol,)))
+        self.assertEqual(COMPILER_GROUP_PUBLIC_LAYOUTS['fpu32esp'], ((symbol, 0),))
+        self.assertNotIn('address_esp_disp32', {row[0] for row in suite.ROUTINES})
+
+    def test_ebp_disp32_uses_an_isolated_c_unit(self):
+        from verify_c_leaf import CODE_OFFSETS, LEAVES, LEAF_CODE_SLICES
+        from verify_c_suite import COMPILER_GROUP_PUBLIC_LAYOUTS, GROUPS, OBJECT_NAMES
+        symbol = 'address_ebp_disp32_'
+        self.assertEqual(LEAVES.get(symbol), (0x8d753, 11))
+        self.assertEqual(CODE_OFFSETS.get(symbol), 0x68153)
+        self.assertEqual(LEAF_CODE_SLICES.get(symbol), (symbol, 0, 11, 11))
+        self.assertEqual(OBJECT_NAMES.get(symbol), 'fpu32ebp')
+        self.assertEqual(GROUPS['fpu32ebp'], (11, (symbol,)))
+        self.assertEqual(COMPILER_GROUP_PUBLIC_LAYOUTS['fpu32ebp'], ((symbol, 0),))
+        self.assertNotIn('address_ebp_disp32', {row[0] for row in suite.ROUTINES})
+
 if __name__ == '__main__':
     unittest.main()

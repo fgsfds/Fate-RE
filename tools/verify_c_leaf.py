@@ -33139,6 +33139,15 @@ for _symbol, (_loaded, _raw) in _UNITY_STORE_SITES.items():
     LEAVES[_symbol] = (_raw, 15)
     LEAF_CODE_SLICES[_symbol] = ('store_d9_unity_', 0, 15, 16)
 
+LEAVES['address_esp_disp32_'] = (0x8d748, 11)
+CODE_OFFSETS['address_esp_disp32_'] = 0x68148
+FUNCTION_ADDRESSES['address_esp_disp32_'] = 0x68148
+LEAF_CODE_SLICES['address_esp_disp32_'] = ('address_esp_disp32_', 0, 11, 11)
+LEAVES['address_ebp_disp32_'] = (0x8d753, 11)
+CODE_OFFSETS['address_ebp_disp32_'] = 0x68153
+FUNCTION_ADDRESSES['address_ebp_disp32_'] = 0x68153
+LEAF_CODE_SLICES['address_ebp_disp32_'] = ('address_ebp_disp32_', 0, 11, 11)
+
 # These stores share one exact EDI/EAX/EDX/ESI Watcom public.
 _EDI_EXTENDED_STORE_SITES = {
     'exp2_division_result_store_': (0x6aa78, 0x90078),

@@ -8131,6 +8131,12 @@ FPU_ADDRESS_SYMBOLS = (
 )
 OBJECT_NAMES.update(dict.fromkeys(FPU_ADDRESS_SYMBOLS, 'fpuaddr'))
 GROUPS['fpuaddr'] = (166, FPU_ADDRESS_SYMBOLS)
+OBJECT_NAMES['address_esp_disp32_'] = 'fpu32esp'
+GROUPS['fpu32esp'] = (11, ('address_esp_disp32_',))
+COMPILER_GROUP_PUBLIC_LAYOUTS['fpu32esp'] = (('address_esp_disp32_', 0),)
+OBJECT_NAMES['address_ebp_disp32_'] = 'fpu32ebp'
+GROUPS['fpu32ebp'] = (11, ('address_ebp_disp32_',))
+COMPILER_GROUP_PUBLIC_LAYOUTS['fpu32ebp'] = (('address_ebp_disp32_', 0),)
 COMPILER_GROUP_PUBLIC_LAYOUTS['fpuaddr'] = (
     ('address_eax_disp8_', 0),
     ('address_ecx_disp8_', 8),

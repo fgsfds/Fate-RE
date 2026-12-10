@@ -86,8 +86,6 @@ before repeating a matrix.
   `SUB ESI,ESI` (`2b f6`); leave it in assembly. Keep cosine/tangent wrappers
   in separate objects because Watcom merges their shared call tails.
 
-- **`address_esp_disp32` / `address_ebp_disp32`:** In the combined `fpuaddr` C unit, Watcom tail-merges `MOV ECX,EDX; RET`, making each 11-byte target a 7-byte body with a short jump to the shared tail. Try separate compiler units to preserve the inline MOV/RET layout; evidence: `work/stack-displacements-build/FPUADDR.OBJ`.
-
 - **Heap marker range (`expand_separate_heap`):** diagnostic markers overflow
   backward conditional rel8 branches; widening supports only unconditional JMP.
   The 175 bytes remain unattributed. Test smaller diagnostic units without

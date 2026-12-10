@@ -56,8 +56,10 @@ base_address address_eax_disp32, 4, 0x28
 base_address address_ecx_disp32, 4, 0x24
 base_address address_edx_disp32, 4, 0x20
 base_address address_ebx_disp32, 4, 0x1c
-base_address address_esp_disp32, 4, 0x18
-base_address address_ebp_disp32, 4, 0x14
+address_esp_disp32:
+    times 11 db 0 ; supplied by C
+address_ebp_disp32:
+    times 11 db 0 ; supplied by C
 base_address address_esi_disp32, 4, 0x10
 base_address address_edi_disp32, 4, 0xc
 
