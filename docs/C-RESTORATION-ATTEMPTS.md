@@ -77,6 +77,7 @@ before repeating a matrix.
   Preserve both live indices and seek direct EBP+index lvalues. Probe evidence:
   `work/fpu-register-copy-probe/`, `work/fpu-register-copy-probe-v2/`,
   `work/fpu-register-copy-probe-v3/`.
+- **`double_to_float`:** Plain C with explicit EDX:EAX limbs compiled to 110 vs 76 bytes; `register` did not change allocation, and the first instruction still saves ECX instead of EBX. Rework register/carry lifetimes before retry. `work/double-to-float-cprobe/targeted-validation.json`.
 - **`floor_extended_to_int32`:** the 122-byte C draft first diverges at +1 (`push ecx` vs `mov bh,[eax+9]`), then uses separate exits and SHR/SHL where the target uses carry-coupled saves and SHLD. No full-C retry is justified without a defined SHLD idiom and register-lifetime solution. `work/floor-extended-ghidra/`, `work/floor-c-candidate/`.
 - **`partial_remainder` zero predicate:** a standalone C test emitted 27 bytes and
   branches to a local return-one block, not the original 18-byte fall-through
