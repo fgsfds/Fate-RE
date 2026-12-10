@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 3615,
-  "unique_code_bytes": 118109,
-  "le_pointers": 6096,
+  "unique_code_bytes": 118094,
+  "le_pointers": 6094,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -35401,13 +35401,13 @@
       "symbol": "weapon_animation_retained_19",
       "source": "src/fate/weapon_animation.asm",
       "binary": "weapon_animation.bin",
-      "sha256": "a0867bbc07d5c8351621cc9951137e59e4bf707a99e683540bbaeecc057e1dee",
-      "bytes": 83,
-      "raw_offset": "0x4f713",
-      "loaded_address": "0x2a113",
-      "public_entry": "0x2a113",
+      "sha256": "7804cd796a956649d8fb9731443c4ab02857773f0c9bbe96a1dcd0843198707c",
+      "bytes": 68,
+      "raw_offset": "0x4f722",
+      "loaded_address": "0x2a122",
+      "public_entry": "0x2a122",
       "binary_offset": 690,
-      "le_pointers": 9
+      "le_pointers": 7
     },
     {
       "symbol": "weapon_animation_retained_20",
@@ -35418,7 +35418,7 @@
       "raw_offset": "0x4f775",
       "loaded_address": "0x2a175",
       "public_entry": "0x2a175",
-      "binary_offset": 773,
+      "binary_offset": 758,
       "le_pointers": 1
     },
     {

@@ -34,8 +34,11 @@ before repeating a matrix.
   Public EBP results have specific verified exceptions; see the technique guide.
 - **Packed-pixel ES:EDI access:** `read_mono_pixel` and a C write-mask helper
   fail Watcom 10.5 with E1122 in the flat model for far-pointer and `__segment` forms;
-  direct byte-register parameters spill to the stack. Next test a based pointer
-  using the existing ES. `work/read-mono-pixel-candidate/read.log`,
+  direct byte-register parameters spill to the stack. An ES-based pointer still
+  emits 26 bytes vs 15: Watcom saves GS, addresses through GS, and computes the
+  shift in EAX instead of CL. A retry needs a fixed ES:EDI access and byte-width
+  shift idiom. `work/read-mono-pixel-candidate/read.log`,
+  `work/read-packed-pixels-cprobe1/readpix.log`,
   `work/and-mask-c-probe/GFBITSC.LOG`.
 - **Route shared-frame dispatcher:** `aborts` does not make `void(void)`
   compatible with `void(long)`. GetSP copies ESP to a GPR; explicit ESP formals

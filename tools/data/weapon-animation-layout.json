@@ -654,6 +654,49 @@
       "memory_order": []
     },
     {
+      "symbol": "weapon_animation_2a113_",
+      "public": "update_weapon_animation_",
+      "address": 172307,
+      "begin": 912,
+      "end": 927,
+      "meaning": "Load the requested weapon ready tile and set the animation state before joining the original short branch.",
+      "entry_contract": "EAX holds three times the requested weapon slot and SI holds the idle-state value. Load the ready-tile word into AX, then store SI to the animation state. Other register bits and flags are preserved.",
+      "memory_order": [
+        {
+          "reference_instruction": 172307,
+          "compiler_instruction": 172132,
+          "text": "mov ax, word ptr [eax*8 + 0x12b6a]",
+          "operands": [
+            {
+              "operand": 1,
+              "access": 1,
+              "bytes": 2,
+              "base": null,
+              "index": "eax",
+              "scale": 8,
+              "displacement": 76650
+            }
+          ]
+        },
+        {
+          "reference_instruction": 172315,
+          "compiler_instruction": 172140,
+          "text": "mov word ptr [0x2bde], si",
+          "operands": [
+            {
+              "operand": 0,
+              "access": 2,
+              "bytes": 2,
+              "base": null,
+              "index": null,
+              "scale": 1,
+              "displacement": 11230
+            }
+          ]
+        }
+      ]
+    },
+    {
       "symbol": "weapon_animation_2a166_",
       "address": 172390,
       "begin": 992,
@@ -961,32 +1004,30 @@
     },
     {
       "symbol": "weapon_animation_retained_19",
-      "address": 172307,
-      "size": 83,
+      "address": 172322,
+      "size": 68,
       "binary_offset": 690,
       "fixups": {
-        "4": 600938,
-        "11": 535518,
-        "20": 535524,
-        "27": 1069634,
-        "41": 1069630,
-        "48": 535524,
-        "64": 535518,
-        "70": 1069638,
-        "79": 535522
+        "5": 535524,
+        "12": 1069634,
+        "26": 1069630,
+        "33": 535524,
+        "49": 535518,
+        "55": 1069638,
+        "64": 535522
       }
     },
     {
       "symbol": "weapon_animation_retained_20",
       "address": 172405,
       "size": 6,
-      "binary_offset": 773,
+      "binary_offset": 758,
       "fixups": {
         "2": 535524
       }
     }
   ],
-  "assembly_size": 779,
+  "assembly_size": 764,
   "contexts": [
     {
       "public": "update_weapon_animation_",

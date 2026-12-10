@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 10072,
-  "unique_code_bytes": 296530,
-  "le_pointers": 16453,
+  "routines": 10073,
+  "unique_code_bytes": 296545,
+  "le_pointers": 16455,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -22248,6 +22248,16 @@
       "loaded_address": "0x2a10c",
       "bytes": 7,
       "le_pointers": 0
+    },
+    {
+      "symbol": "weapon_animation_2a113_",
+      "object": "wanim.obj",
+      "object_sha256": "5edd13f4479e007adae6aed10061aab212fb3b8181ab33cadccc037fe7e4941b",
+      "sha256": "4f41a79f003bdd46c581ca39b993b174546c4b98b1d42af209acadf4d6644b3b",
+      "raw_offset": "0x4f713",
+      "loaded_address": "0x2a113",
+      "bytes": 15,
+      "le_pointers": 2
     },
     {
       "symbol": "weapon_animation_2a166_",

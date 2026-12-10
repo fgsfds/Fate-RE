@@ -228,9 +228,7 @@ section .retained_18 align=1 vstart=0x2a0e5 follows=.retained_17
     movsx edx, ax
     mov [displayed_weapon], ax
 
-section .retained_19 align=1 vstart=0x2a113 follows=.retained_18
-    mov ax, [nosplit eax*8 + weapon_ready_tile]
-    mov [weapon_animation_state], si
+section .retained_19 align=1 vstart=0x2a122 follows=.retained_18
     jmp short .branch_2a175
     mov dx, [weapon_tile]
     cmp dx, [animation_limit]

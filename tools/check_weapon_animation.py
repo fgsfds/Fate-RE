@@ -199,7 +199,7 @@ def bind_production(exe,build):
   for site,target in fields.items():loaded[site:site+4]=target.to_bytes(4,'little')
   install(address,exact,loaded)
  assert covered==set(range(ENTRY,ENTRY+SIZE)) and exact_body==exe[ENTRY+0x25600:ENTRY+0x25600+SIZE]
- assert sum(r['bytes'] for r in reports)==528 and sum(r['DATA_sites'] for r in reports)==40
+ assert sum(r['bytes'] for r in reports)==543 and sum(r['DATA_sites'] for r in reports)==42
  return blobs,bytes(run_body),reports
 
 def bind_natural(blob,context):
