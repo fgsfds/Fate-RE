@@ -77,6 +77,10 @@ before repeating a matrix.
   Preserve both live indices and seek direct EBP+index lvalues. Probe evidence:
   `work/fpu-register-copy-probe/`, `work/fpu-register-copy-probe-v2/`,
   `work/fpu-register-copy-probe-v3/`.
+- **`current_fxam_address`:** replacing the 4-byte inline LEA with C base-plus-index
+  expands `fpuentr` from 106 to 120 bytes; pointer indexing still emits two
+  instructions and grows it to 108. A retry needs a different C expression for
+  `[ebp+edi+0x1c]`. `work/fpu-fabs-native-lea/`, `work/fpu-fabs-native-index/`.
 - **`double_to_float`:** Plain C with explicit EDX:EAX limbs compiled to 110 vs 76 bytes; `register` did not change allocation, and the first instruction still saves ECX instead of EBX. Rework register/carry lifetimes before retry. `work/double-to-float-cprobe/targeted-validation.json`.
 - **`floor_extended_to_int32`:** the 122-byte C draft first diverges at +1 (`push ecx` vs `mov bh,[eax+9]`), then uses separate exits and SHR/SHL where the target uses carry-coupled saves and SHLD. No full-C retry is justified without a defined SHLD idiom and register-lifetime solution. `work/floor-extended-ghidra/`, `work/floor-c-candidate/`.
 - **`partial_remainder` zero predicate:** a standalone C test emitted 27 bytes and
@@ -314,11 +318,11 @@ before repeating a matrix.
 - **Save preview:** closest model keeps frame/listener but reorders camera,
   horizon and packed overlay pushes; equal-size alternative fails LE.
   Recover call lifetimes separately from wide arithmetic.
-- **Video prompt `0x36ed9`:** adding the EDI spill makes the 44-byte slice exact,
-  but changes the OMF group from 651 to 635 bytes and loses neighboring exact C
-  spans (113 bytes); expression-only spill and declaration-order variants also
-  fail. Next isolate the row code in a separate C object while preserving
-  `vidprmpt` context. Evidence: `work/video-edi-integration/vidprmpt.obj`.
+- **Video prompt `0x36ed9`:** the in-context C form emits all 44 bytes but shrinks
+  the `vidprmpt` OMF group from 651 to 635 bytes and loses 113 adjacent exact C
+  bytes. A separate 76-byte C helper emits only the first 15 target bytes; do not
+  repeat this helper shape until EBP/EDI and stack lifetimes can be preserved.
+  `work/video-edi-integration/vidprmpt.obj`, `work/row-helper-standalone/vprow.obj`.
 - **`apply_video_mode`:** Tab is one byte short; Left needs EBP. Default-value
   identities or EBX/ECX lifetimes recover those encodings but disturb snapshots,
   table widths or the placed height-tail branch. Pinning width to DI at assignment
