@@ -96,3 +96,31 @@ void f2xm1(void)
     exp2_minus_one_x87(current_fxam_address());
     dispatch_x87_continuation();
 }
+
+extern void square_root_x87(RegisterWord address);
+#pragma aux square_root_x87 "square_root" parm [eax] modify exact [eax];
+extern void sine_x87(RegisterWord address);
+#pragma aux sine_x87 "sine" parm [eax] modify exact [eax];
+extern void cosine_x87(RegisterWord address);
+#pragma aux cosine_x87 "cosine" parm [eax] modify exact [eax];
+
+#pragma aux fsqrt aborts modify exact [eax];
+void fsqrt(void)
+{
+    square_root_x87(current_fxam_address());
+    dispatch_x87_continuation();
+}
+
+#pragma aux fsin aborts modify exact [eax];
+void fsin(void)
+{
+    sine_x87(current_fxam_address());
+    dispatch_x87_continuation();
+}
+
+#pragma aux fcos aborts modify exact [eax];
+void fcos(void)
+{
+    cosine_x87(current_fxam_address());
+    dispatch_x87_continuation();
+}
