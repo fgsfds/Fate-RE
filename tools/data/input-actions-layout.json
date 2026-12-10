@@ -6633,10 +6633,17 @@
   },
   "original_address": 185626,
   "original_size": 3097,
-  "selected_bytes": 514,
-  "combined_selected_bytes": 1719,
-  "assembly_size": 1378,
+  "selected_bytes": 565,
+  "combined_selected_bytes": 1770,
+  "assembly_size": 1327,
   "phases": [
+    {
+      "symbol": "input_keyboard_strafe_right_",
+      "begin": 580,
+      "end": 631,
+      "address": 186523,
+      "public": "collect_input_actions_context_"
+    },
     {
       "symbol": "input_action_selection_0_",
       "begin": 2390,
@@ -6765,6 +6772,81 @@
     }
   ],
   "instructions": [
+    {
+      "original": 186523,
+      "private": 580,
+      "size": 7
+    },
+    {
+      "original": 186530,
+      "private": 587,
+      "size": 2
+    },
+    {
+      "original": 186532,
+      "private": 589,
+      "size": 6
+    },
+    {
+      "original": 186538,
+      "private": 595,
+      "size": 2
+    },
+    {
+      "original": 186540,
+      "private": 597,
+      "size": 3
+    },
+    {
+      "original": 186543,
+      "private": 600,
+      "size": 2
+    },
+    {
+      "original": 186545,
+      "private": 602,
+      "size": 6
+    },
+    {
+      "original": 186551,
+      "private": 608,
+      "size": 2
+    },
+    {
+      "original": 186553,
+      "private": 610,
+      "size": 2
+    },
+    {
+      "original": 186555,
+      "private": 612,
+      "size": 6
+    },
+    {
+      "original": 186561,
+      "private": 618,
+      "size": 2
+    },
+    {
+      "original": 186563,
+      "private": 620,
+      "size": 2
+    },
+    {
+      "original": 186565,
+      "private": 622,
+      "size": 2
+    },
+    {
+      "original": 186567,
+      "private": 624,
+      "size": 2
+    },
+    {
+      "original": 186569,
+      "private": 626,
+      "size": 5
+    },
     {
       "original": 187916,
       "private": 2390,
@@ -7471,6 +7553,16 @@
       "7e",
       3126,
       3021
+    ],
+    "587": [
+      "76",
+      631,
+      948
+    ],
+    "622": [
+      "7f",
+      626,
+      943
     ]
   },
   "retained": [

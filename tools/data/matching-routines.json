@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 10073,
-  "unique_code_bytes": 296545,
-  "le_pointers": 16455,
+  "routines": 10074,
+  "unique_code_bytes": 296596,
+  "le_pointers": 16460,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -31988,6 +31988,16 @@
       "loaded_address": "0x2d837",
       "bytes": 39,
       "le_pointers": 4
+    },
+    {
+      "symbol": "input_keyboard_strafe_right_",
+      "object": "inpacts.obj",
+      "object_sha256": "6218fd1d43a21a751b8d5ef0b75f6bd732dda8799b23e54b9dee27750b2713ed",
+      "sha256": "0731fc64727a5623a32e69f609a2a43b1916c8558d5f989d23729dba4b9ba370",
+      "raw_offset": "0x52e9b",
+      "loaded_address": "0x2d89b",
+      "bytes": 51,
+      "le_pointers": 5
     },
     {
       "symbol": "input_mouse_strafe_decay_",

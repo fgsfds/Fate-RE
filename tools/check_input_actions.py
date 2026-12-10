@@ -139,14 +139,14 @@ def main():
     assert all(layout['DATA']['_'+n]==address for n,(address,_) in FIELDS.items())
     assert all(layout['DATA']['_'+n]==address for n,address in KEY_FIELDS.items())
     old,new=decode(original),decode(private)
-    expected=((0x8f2,0x901,0x956),(0x901,0x922,0x965),(0x924,0x937,0x98b),
+    expected=((0x381,0x3b4,0x244),(0x8f2,0x901,0x956),(0x901,0x922,0x965),(0x924,0x937,0x98b),
               (0x937,0x9b3,0x99e),(0x9fc,0xa2b,0xa63),(0xa2b,0xa45,0xa94),
               (0xa45,0xa47,0xa92),(0xa47,0xa4c,0xaae),(0xaa8,0xae3,0xb11),
               (0xb2a,0xb4e,0xb95),(0xb4e,0xb62,0xbb9),(0xb64,0xb71,0xbcd),
               (0xb71,0xb9d,0xbda),(0xb9d,0xba8,0xc06),(0xba8,0xbad,0xc18),
               (0xbad,0xbb4,0xc11),(0xbb4,0xbde,0xc1d),(0xc13,0xc19,0xc75))
     def validate(candidate):
-        assert candidate['selected_bytes']==514 and candidate['combined_selected_bytes']==1719 and candidate['assembly_size']==1378
+        assert candidate['selected_bytes']==565 and candidate['combined_selected_bytes']==1770 and candidate['assembly_size']==1327
         mapping={};owned=[];source_bytes=[]
         for row in candidate['instructions']:
             off=row['original']-BASE;source=row['private'];size=row['size']
@@ -154,9 +154,9 @@ def main():
             mapping[off]=source;owned.extend(range(off,off+size));source_bytes.extend(range(source,source+size))
             assert all(new[source].reg_name(op.mem.base)!='esp' and new[source].reg_name(op.mem.index)!='esp' for op in new[source].operands if op.type==CS_OP_MEM),'action private stack operand'
         assert owned==[i for lo,hi,_ in expected for i in range(lo,hi)],'action complete partition'
-        assert len(set(source_bytes))==len(source_bytes)==514
+        assert len(set(source_bytes))==len(source_bytes)==565
         records={int(k):value for k,value in candidate['branches'].items()}
-        entries={source:off for off,source in mapping.items()};entries.update({0xb70:0xb06,0xc47:0xbde})
+        entries={source:off for off,source in mapping.items()};entries.update({0x277:0x3b4,0xb70:0xb06,0xc47:0xbde})
         assert set(records)=={source for source in mapping.values() if branch(new[source]) is not None},'action branch inventory'
         calls=[]
         for off,source in mapping.items():
@@ -339,7 +339,7 @@ def main():
     digest=group.ACTIONS_CONTEXT_SHA256;leaf=v.LEAF_CONTEXT_SHA256.pop(public);group.ACTIONS_CONTEXT_SHA256=None
     try:reject('call_addend_without_digests',lambda:bind(mutate_public_byte(blob,public,brightness_call.offset)),'fixup addends')
     finally:group.ACTIONS_CONTEXT_SHA256=digest;v.LEAF_CONTEXT_SHA256[public]=leaf
-    report=dict(status='PASS',new_native_bytes=514,new_DATA_sites=52,relative_CODE_calls=1,operations=10,cases=len(all_cases),poison_seeds=2,terminating_cases_per_seed=4051,cyclic_cases_per_seed=2015,
+    report=dict(status='PASS',new_native_bytes=565,new_DATA_sites=57,relative_CODE_calls=1,operations=10,cases=len(all_cases),poison_seeds=2,terminating_cases_per_seed=4051,cyclic_cases_per_seed=2015,
                 live_contracts=sorted(contracts),return_edges=[hex(BASE+x) for x in return_edges],controls=controls,
                 scope='Independent original/placed action packing, latch aliases, wrapped signed brightness and FIFO-read/write model. Brightness stub checks typed arguments and stresses all six allowed register clobbers; no palette hardware I/O modeled. Real six-save frame and borrowed five-pop/RET suffix verified through return sentinel; malformed stable FIFO states are checked for 64 updates and repeated 32-step cycles, not normalized or claimed terminating. All phase-boundary GPRs and masked arithmetic flags, DATA writes and protected frame agree. No whole private-function ABI substitution or asynchronous producer model.')
     args.output.write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))

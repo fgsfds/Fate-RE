@@ -122,7 +122,6 @@ collect_input_ equ 0x2d51a
 .loc_344 equ 0x2d85e
 .loc_375 equ 0x2d88f
 .loc_37a equ 0x2d894
-.loc_3af equ 0x2d8c9
 .decay_motion equ 0x2d8ce
 .loc_3c6 equ 0x2d8e0
 .loc_3cb equ 0x2d8e5
@@ -244,21 +243,7 @@ section .retained_3 align=1 vstart=0x2d85e follows=.retained_2
     mov dword [keyboard_strafe], eax
     xor eax, eax
     mov al, byte [key_strafe_right]
-    cmp byte [eax + key_state], 0
-    jbe short .decay_motion
-    mov ebx, dword [strafe_step]
-    mov eax, ebx
-    shl eax, 2
-    sub eax, ebx
-    mov ebx, dword [keyboard_strafe]
-    sub ebx, eax
-    mov eax, ebx
-    mov ebx, dword [strafe_limit]
-    neg ebx
-    cmp eax, ebx
-    jg short .loc_3af
-    mov eax, ebx
-    mov dword [keyboard_strafe], eax
+section .retained_3_tail align=1 vstart=0x2d8ce follows=.retained_3
     mov eax, dword [keyboard_turn]
     test eax, eax
     jge short .loc_3cb
@@ -276,7 +261,7 @@ section .retained_3 align=1 vstart=0x2d85e follows=.retained_2
     xor eax, eax
     mov dword [keyboard_turn], eax
 
-section .retained_4 align=1 vstart=0x2d92d follows=.retained_3
+section .retained_4 align=1 vstart=0x2d92d follows=.retained_3_tail
     mov esi, dword [keyboard_forward]
     test esi, esi
     jge short .loc_42b

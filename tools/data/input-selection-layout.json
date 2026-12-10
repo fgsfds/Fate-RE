@@ -3017,7 +3017,7 @@
   "original_size": 3097,
   "prefix_size": 699,
   "selected_bytes": 817,
-  "assembly_size": 1097,
+  "assembly_size": 1046,
   "phases": [
     {
       "public": "collect_input_mouse_",
@@ -3235,7 +3235,7 @@
     {
       "symbol": "input_selection_retained_3",
       "address": 186462,
-      "size": 159,
+      "size": 61,
       "binary_offset": 67,
       "fixups": {
         "3": 603722,
@@ -3244,23 +3244,26 @@
         "29": 1011940,
         "37": 605087,
         "50": 1011940,
-        "57": 603723,
-        "63": 948540,
-        "72": 605091,
-        "85": 1011940,
-        "95": 605087,
-        "108": 1011940,
-        "113": 1011948,
-        "131": 1011948,
-        "137": 1011948,
-        "155": 1011948
+        "57": 603723
+      }
+    },
+    {
+      "symbol": "input_selection_retained_3_tail",
+      "address": 186574,
+      "size": 47,
+      "binary_offset": 128,
+      "fixups": {
+        "1": 1011948,
+        "19": 1011948,
+        "25": 1011948,
+        "43": 1011948
       }
     },
     {
       "symbol": "input_selection_retained_4",
       "address": 186669,
       "size": 238,
-      "binary_offset": 226,
+      "binary_offset": 175,
       "fixups": {
         "2": 1011944,
         "20": 1011944,
@@ -3283,7 +3286,7 @@
       "symbol": "input_selection_retained_5",
       "address": 187134,
       "size": 59,
-      "binary_offset": 464,
+      "binary_offset": 413,
       "fixups": {
         "3": 1040098,
         "27": 539621,
@@ -3294,7 +3297,7 @@
       "symbol": "input_selection_retained_6",
       "address": 187295,
       "size": 62,
-      "binary_offset": 523,
+      "binary_offset": 472,
       "fixups": {
         "16": 535536,
         "38": 535536,
@@ -3305,7 +3308,7 @@
       "symbol": "input_selection_retained_7",
       "address": 187440,
       "size": 45,
-      "binary_offset": 585,
+      "binary_offset": 534,
       "fixups": {
         "3": 535548,
         "13": 1040090,
@@ -3318,7 +3321,7 @@
       "symbol": "input_selection_retained_8",
       "address": 187551,
       "size": 21,
-      "binary_offset": 630,
+      "binary_offset": 579,
       "fixups": {
         "4": 603714,
         "10": 948540
@@ -3328,14 +3331,14 @@
       "symbol": "input_selection_retained_9",
       "address": 187669,
       "size": 9,
-      "binary_offset": 651,
+      "binary_offset": 600,
       "fixups": {}
     },
     {
       "symbol": "input_selection_retained_10",
       "address": 187720,
       "size": 196,
-      "binary_offset": 660,
+      "binary_offset": 609,
       "fixups": {
         "8": 929676,
         "17": 929676,
@@ -3354,14 +3357,14 @@
       "symbol": "input_selection_retained_11",
       "address": 187964,
       "size": 2,
-      "binary_offset": 856,
+      "binary_offset": 805,
       "fixups": {}
     },
     {
       "symbol": "input_selection_retained_12",
       "address": 188109,
       "size": 73,
-      "binary_offset": 858,
+      "binary_offset": 807,
       "fixups": {
         "2": 948540,
         "18": 603719,
@@ -3376,7 +3379,7 @@
       "symbol": "input_selection_retained_13",
       "address": 188262,
       "size": 92,
-      "binary_offset": 931,
+      "binary_offset": 880,
       "fixups": {
         "2": 1069712,
         "13": 1040124,
@@ -3391,7 +3394,7 @@
       "symbol": "input_selection_retained_14",
       "address": 188413,
       "size": 71,
-      "binary_offset": 1023,
+      "binary_offset": 972,
       "fixups": {
         "3": 603715,
         "9": 948540,
@@ -3407,14 +3410,14 @@
       "symbol": "input_selection_retained_15",
       "address": 188540,
       "size": 2,
-      "binary_offset": 1094,
+      "binary_offset": 1043,
       "fixups": {}
     },
     {
       "symbol": "input_selection_retained_16",
       "address": 188716,
       "size": 1,
-      "binary_offset": 1096,
+      "binary_offset": 1045,
       "fixups": {}
     }
   ],
@@ -4628,7 +4631,7 @@
     ]
   },
   "cursor_context_file": "input-cursor-layout.json",
-  "combined_selected_bytes": 2000,
+  "combined_selected_bytes": 2051,
   "actions_context_file": "input-actions-layout.json",
   "fifo_context_file": "input-fifo-layout.json",
   "clamp_context_file": "input-clamp-layout.json"
