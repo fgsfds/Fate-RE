@@ -81,6 +81,11 @@ before repeating a matrix.
   expands `fpuentr` from 106 to 120 bytes; pointer indexing still emits two
   instructions and grows it to 108. A retry needs a different C expression for
   `[ebp+edi+0x1c]`. `work/fpu-fabs-native-lea/`, `work/fpu-fabs-native-index/`.
+- **ST(i) arithmetic wrappers:** a C body bound directly to EBP fails E1122;
+  the EBP getter plus pointer arithmetic splits the LEAs and reuses EAX for the
+  duplicate destination, while indexed-byte syntax omits EBP. Retain the exact
+  inline LEAs unless a different Watcom register constraint is found.
+  `work/sti-reg-c/`.
 - **`double_to_float`:** Plain C with explicit EDX:EAX limbs compiled to 110 vs 76 bytes; `register` did not change allocation, and the first instruction still saves ECX instead of EBX. Rework register/carry lifetimes before retry. `work/double-to-float-cprobe/targeted-validation.json`.
 - **`floor_extended_to_int32`:** the 122-byte C draft first diverges at +1 (`push ecx` vs `mov bh,[eax+9]`), then uses separate exits and SHR/SHL where the target uses carry-coupled saves and SHLD. No full-C retry is justified without a defined SHLD idiom and register-lifetime solution. `work/floor-extended-ghidra/`, `work/floor-c-candidate/`.
 - **`partial_remainder` zero predicate:** a standalone C test emitted 27 bytes and

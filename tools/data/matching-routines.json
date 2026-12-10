@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 10067,
-  "unique_code_bytes": 296425,
+  "routines": 10072,
+  "unique_code_bytes": 296530,
   "le_pointers": 16453,
   "non_routine_code_spans": [
     {
@@ -96046,6 +96046,56 @@
       "sha256": "7290f6b5e9596e23967a2ad44d09d27d2edef0e91ab742d94961ba0b4dcf315e",
       "raw_offset": "0x8e669",
       "loaded_address": "0x69069",
+      "bytes": 21,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "fmul_sti_st0_",
+      "object": "fpuentr.obj",
+      "object_sha256": "9802ace5cdb82c04079e24ae7e794cf1d439b980343d96a7626f32f5f98f7ac4",
+      "sha256": "4cf9c61d491b0fb666ec08e1a86b78077ee6dc91830ef5c50fb6416f0e010926",
+      "raw_offset": "0x8e67e",
+      "loaded_address": "0x6907e",
+      "bytes": 21,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "fsubr_sti_st0_",
+      "object": "fpuentr.obj",
+      "object_sha256": "9802ace5cdb82c04079e24ae7e794cf1d439b980343d96a7626f32f5f98f7ac4",
+      "sha256": "b9a9c1d1b14ff5911e101e9895a704da1e3ccdfea6d2434e5e3828b31c34a286",
+      "raw_offset": "0x8e693",
+      "loaded_address": "0x69093",
+      "bytes": 21,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "fsub_sti_st0_",
+      "object": "fpuentr.obj",
+      "object_sha256": "9802ace5cdb82c04079e24ae7e794cf1d439b980343d96a7626f32f5f98f7ac4",
+      "sha256": "cd150cb9c4e32fc6f87338cc3ce08d0b0fe7ec558ca1f9386ff284650db7d243",
+      "raw_offset": "0x8e6a8",
+      "loaded_address": "0x690a8",
+      "bytes": 21,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "fdivr_sti_st0_",
+      "object": "fpuentr.obj",
+      "object_sha256": "9802ace5cdb82c04079e24ae7e794cf1d439b980343d96a7626f32f5f98f7ac4",
+      "sha256": "0e851fdb69de309e397827ddae1e09efdc11fd8033704aa4fb02fd0117b5285f",
+      "raw_offset": "0x8e6bd",
+      "loaded_address": "0x690bd",
+      "bytes": 21,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "fdiv_sti_st0_",
+      "object": "fpuentr.obj",
+      "object_sha256": "9802ace5cdb82c04079e24ae7e794cf1d439b980343d96a7626f32f5f98f7ac4",
+      "sha256": "e2614149250a1f56184113f374a917e837781a6f5131fc5fb6336cbb30d5a468",
+      "raw_offset": "0x8e6d2",
+      "loaded_address": "0x690d2",
       "bytes": 21,
       "le_pointers": 0
     },

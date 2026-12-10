@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3620,
-  "unique_code_bytes": 118214,
+  "routines": 3615,
+  "unique_code_bytes": 118109,
   "le_pointers": 6096,
   "non_routine_code_spans": [
     {
@@ -4232,66 +4232,6 @@
       "public_entry": "0x6900f",
       "binary_offset": 137,
       "le_pointers": 1
-    },
-    {
-      "symbol": "fmul_sti_st0",
-      "source": "src/runtime/fpu_register_sti.asm",
-      "binary": "fpu_register_sti.bin",
-      "sha256": "4cf9c61d491b0fb666ec08e1a86b78077ee6dc91830ef5c50fb6416f0e010926",
-      "bytes": 21,
-      "raw_offset": "0x8e67e",
-      "loaded_address": "0x6907e",
-      "public_entry": "0x6907e",
-      "binary_offset": 21,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "fsubr_sti_st0",
-      "source": "src/runtime/fpu_register_sti.asm",
-      "binary": "fpu_register_sti.bin",
-      "sha256": "b9a9c1d1b14ff5911e101e9895a704da1e3ccdfea6d2434e5e3828b31c34a286",
-      "bytes": 21,
-      "raw_offset": "0x8e693",
-      "loaded_address": "0x69093",
-      "public_entry": "0x69093",
-      "binary_offset": 42,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "fsub_sti_st0",
-      "source": "src/runtime/fpu_register_sti.asm",
-      "binary": "fpu_register_sti.bin",
-      "sha256": "cd150cb9c4e32fc6f87338cc3ce08d0b0fe7ec558ca1f9386ff284650db7d243",
-      "bytes": 21,
-      "raw_offset": "0x8e6a8",
-      "loaded_address": "0x690a8",
-      "public_entry": "0x690a8",
-      "binary_offset": 63,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "fdivr_sti_st0",
-      "source": "src/runtime/fpu_register_sti.asm",
-      "binary": "fpu_register_sti.bin",
-      "sha256": "0e851fdb69de309e397827ddae1e09efdc11fd8033704aa4fb02fd0117b5285f",
-      "bytes": 21,
-      "raw_offset": "0x8e6bd",
-      "loaded_address": "0x690bd",
-      "public_entry": "0x690bd",
-      "binary_offset": 84,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "fdiv_sti_st0",
-      "source": "src/runtime/fpu_register_sti.asm",
-      "binary": "fpu_register_sti.bin",
-      "sha256": "e2614149250a1f56184113f374a917e837781a6f5131fc5fb6336cbb30d5a468",
-      "bytes": 21,
-      "raw_offset": "0x8e6d2",
-      "loaded_address": "0x690d2",
-      "public_entry": "0x690d2",
-      "binary_offset": 105,
-      "le_pointers": 0
     },
     {
       "symbol": "ffree_sti",
