@@ -88,6 +88,9 @@ before repeating a matrix.
   `work/sti-reg-c/`.
 - **`double_to_float`:** Plain C with explicit EDX:EAX limbs compiled to 110 vs 76 bytes; `register` did not change allocation, and the first instruction still saves ECX instead of EBX. Rework register/carry lifetimes before retry. `work/double-to-float-cprobe/targeted-validation.json`.
 - **`floor_extended_to_int32`:** the 122-byte C draft first diverges at +1 (`push ecx` vs `mov bh,[eax+9]`), then uses separate exits and SHR/SHL where the target uses carry-coupled saves and SHLD. No full-C retry is justified without a defined SHLD idiom and register-lifetime solution. `work/floor-extended-ghidra/`, `work/floor-c-candidate/`.
+- **`evaluate_polynomial`:** Three C-body drafts with narrow inline primitives (register getters, parameter use, volatile home frame) emitted 110, 116, and 133 bytes vs 82; the last first diverges at offset 0 (`push ecx` vs `push ebp`). Park equivalent loop rewrites until a distinct prologue/stack-home strategy is demonstrated. `work/poly-evaluate-cprobe1/`, `work/poly-evaluate-cprobe3/`.
+- **`scan_byte_pixels_right`:** The three-register C body with CLD/REP helpers is 26 vs 22 bytes; it uses alternate MOV/SUB encodings, ADD ECX,2 and TEST DL,DL, then duplicates the shared scan suffix. Retry only with a demonstrably shared branch tail and exact setup, without restoring the full routine as inline assembly. `work/scan-byte-right-cprobe1/`, `cprobe2/`, `cprobe3/`.
+- **`read_byte_pixel`:** The `/4r` C return draft is six bytes, but emits XOR AH,AH as `30 e4` where the target uses `32 e4`; the ES:[EDI] load needs one explicit segment-aware primitive. A retry needs a C idiom that changes the XOR encoding. `work/read-byte-pixel-cprobe1/`.
 - **`partial_remainder` zero predicate:** a standalone C test emitted 27 bytes and
   branches to a local return-one block, not the original 18-byte fall-through
   guard. Test the complete dispatcher with its original tail before slicing.
@@ -100,8 +103,8 @@ before repeating a matrix.
   backward conditional rel8 branches; widening supports only unconditional JMP.
   The 175 bytes remain unattributed. Test smaller diagnostic units without
   changing contiguous production placement. `src/runtime/near_heap_growth.c`.
-- **`write_vga_palette`:** Watcom requires a named LOOP label; `$-6` is invalid. A labeled C draft is 28 vs 27 bytes (setup scheduling and ECX/CX width); earlier `outp` loops also miss LODSB/LOOP/CLD. **`setuphlineasm4_`:** rotate remains shifts/OR,
-  and masking expands MOV BL,AL. Need isolated string/rotate/partial-write idioms.
+- **`write_vga_palette`:** Under canonical `/4r`, the C loop is 32 vs 27 bytes and starts with `push ebx; mov ebx,256`; the labeled inline-loop draft is 28 bytes and starts `mov edx,0x3c8` before XOR, then uses `mov ecx,0x100` instead of `mov cx,0x100`. Retry only with a distinct counter-lifetime/ordering strategy. `work/write-palette-cprobe4/`, `work/write-palette-cprobe5/`.
+- **`setuphlineasm4_`:** rotate remains shifts/OR and masking expands MOV BL,AL. Need isolated string, rotate, and partial-write idioms.
 - **`step_interleaved_up/down`:** [di] definition parameter is ignored, adding
   stack load, TEST and RET4. **`report_stack_overflow`:** C saves EDX; noreturn
   fails E1169, aborts uses JMP and the intrinsic keeps an extra RET.
