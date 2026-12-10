@@ -32505,6 +32505,7 @@ LEAVES['fpu_address_absolute_context_']=(0x8d6ce,6)
 LEAVES.update({
     'fnop_': (0x8dfb1, 5),
     'skip_register_operation_': (0x8df84, 5),
+    'skip_memory_operation_': (0x8d7a8, 5),
     'fxam_': (0x8e13b, 14),
     'f2xm1_': (0x8e38c, 13),
     'frndint_': (0x8eacd, 24),

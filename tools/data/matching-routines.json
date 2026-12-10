@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 10062,
-  "unique_code_bytes": 296360,
+  "routines": 10063,
+  "unique_code_bytes": 296365,
   "le_pointers": 16453,
   "non_routine_code_spans": [
     {
@@ -95327,6 +95327,16 @@
       "raw_offset": "0x8d767",
       "loaded_address": "0x68167",
       "bytes": 9,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "skip_memory_operation_",
+      "object": "rtthunk.obj",
+      "object_sha256": "58f1aed81c33cbe72cf00338467bf330be0056d29ff815f2196402bdbc42fae0",
+      "sha256": "4005ba4b1283ac39af4040c7c969171e70ba23ac5863f5f841ef678f913d769d",
+      "raw_offset": "0x8d7a8",
+      "loaded_address": "0x681a8",
+      "bytes": 5,
       "le_pointers": 0
     },
     {

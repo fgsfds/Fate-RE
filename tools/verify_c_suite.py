@@ -886,7 +886,7 @@ OBJECT_NAMES.update(dict.fromkeys(DOS_EXIT_WRAPPERS, 'exitwrap'))
 
 DOS_RUNTIME_TRANSFERS = (
     'runtime_init_thunk_', 'runtime_fini_thunk_', 'console_exit_thunk_', 'shutdown_all_streams_',
-    'fnop_', 'skip_register_operation_',
+    'fnop_', 'skip_register_operation_', 'skip_memory_operation_',
 )
 OBJECT_NAMES.update(dict.fromkeys(DOS_RUNTIME_TRANSFERS, 'rtthunk'))
 OBJECT_NAMES.update({
@@ -6553,7 +6553,7 @@ COMPILER_GROUP_PUBLIC_LAYOUTS = {
     'rtthunk': (
         ('runtime_init_thunk_', 0), ('runtime_fini_thunk_', 5),
         ('console_exit_thunk_', 10), ('shutdown_all_streams_', 15),
-        ('fnop_', 27), ('skip_register_operation_', 27),
+        ('fnop_', 27), ('skip_register_operation_', 27), ('skip_memory_operation_', 27),
     ),
 }
 COMPILER_GROUP_PUBLIC_LAYOUTS['gfxlpre'] = (('dispatch_device_line_prefix_', 0),)

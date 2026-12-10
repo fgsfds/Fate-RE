@@ -43,3 +43,8 @@ void skip_register_operation(void)
 {
     fnop_decode_next();
 }
+
+void skip_memory_operation(void)
+{
+    fnop_decode_next();
+}

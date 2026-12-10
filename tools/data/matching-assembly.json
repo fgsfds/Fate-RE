@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3625,
-  "unique_code_bytes": 118279,
+  "routines": 3624,
+  "unique_code_bytes": 118274,
   "le_pointers": 6096,
   "non_routine_code_spans": [
     {
@@ -5024,18 +5024,6 @@
       "public_entry": "0x68170",
       "binary_offset": 194,
       "le_pointers": 1
-    },
-    {
-      "symbol": "skip_memory_operation",
-      "source": "src/runtime/fpu_addressing.asm",
-      "binary": "fpu_addressing.bin",
-      "sha256": "4005ba4b1283ac39af4040c7c969171e70ba23ac5863f5f841ef678f913d769d",
-      "bytes": 5,
-      "raw_offset": "0x8d7a8",
-      "loaded_address": "0x681a8",
-      "public_entry": "0x681a8",
-      "binary_offset": 250,
-      "le_pointers": 0
     },
     {
       "symbol": "emulate_x87_instruction",
