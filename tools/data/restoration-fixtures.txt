@@ -356,6 +356,7 @@ check_inventory_panel_drop --exe {exe} | invdrop
 check_inventory_panel_pickup --exe {exe} | invpick invdrop invdraw
 check_save_slot_preview --exe {exe} | svprev
 check_sprite_path_target --exe {exe} | pathtarg
+check_waypoint_index_sign_extension {exe} {build}/ptidx.obj | ptidx
 check_sprite_path_motion --exe {exe} | pathmove
 check_movement_sign_extend {exe} {build}/movcwde.obj | movcwde
 check_movement_sector_tag_guard {exe} {build}/pathmove.obj | pathmove

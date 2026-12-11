@@ -829,6 +829,7 @@ fate/inventory_panel_pickup invpick
 fate/save_slot_preview svprev
 fate/sprite_path_target pathtarg
 fate/sprite_path_motion pathmove
+fate/path_target_waypoint_index ptidx
 fate/draw_menu_entries entdraw
 fate/menu_row_layout menurwy
 fate/menu_plain_row mnplain
