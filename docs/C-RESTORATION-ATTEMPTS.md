@@ -79,6 +79,9 @@ before repeating a matrix.
   preserves upper EDI, and saves only EBX. Further C trials need a credible way
   to hold the bank bit in EBX and keep low-word operations in EDI.
   `work/cga-step-cprobe5/`.
+  Headless Ghidra decodes all ten instructions, but its default `void(void)`
+  prototype yields an empty C body; model the DI/EDI register ABI before using
+  that pseudocode. `work/ghidra-cga-step-headless/`.
 
 
 - **`arctangent` (182 B, zero LE fixups):** C drafts do not match; the
