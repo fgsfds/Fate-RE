@@ -1,5 +1,6 @@
 /* Build four tint levels for each primary color. Each level contains 256
- * RGB triplets. The shared frame preserves the original operand order.
+ * RGB triplets. Divide signed channel deltas by eight to truncate toward zero.
+ * The shared frame preserves the original operand order.
  */
 extern unsigned char palette_red_fade[], palette_green_fade[], palette_blue_fade[], saved_palette[];
 #define FRAME(type, offset) (*(volatile type *)((char *)&frame_slot + (offset)))
@@ -43,9 +44,6 @@ extern void begin_fade_frame(void);
 #pragma aux begin_fade_frame = "push ebx" "push ecx" "push edx" "push esi" "push edi" "push ebp" "sub esp,14h" modify exact [ecx];
 extern void finish_fade_frame(void);
 #pragma aux finish_fade_frame = "add esp,14h" "pop ebp" "pop edi" "pop esi" "pop edx" "pop ecx" "pop ebx" "ret" aborts modify exact [];
-/* Keep the original signed truncation toward zero when scaling by 1/8. */
-extern void divide_fade_product(void);
-#pragma aux divide_fade_product = "sar edx,31" "shl edx,3" "db 1bh,0c2h" "sar eax,3" modify exact [eax edx];
 extern void point_at_blue_channel(void);
 #pragma aux point_at_blue_channel = "lea ebp, [esi + 2]" modify exact [];
 extern void advance_blue_into_red_table(void);
@@ -84,8 +82,7 @@ red_color:
     put_eax(0x40);
     put_eax(get_eax() - FRAME(long, 0x8));
     put_eax(get_eax() * get_edi());
-    put_edx(get_eax());
-    divide_fade_product();
+    put_eax(get_eax() / 8);
     add_original_channel();
     FRAME(unsigned char, 0x10) = get_al();
     put_eax(get_ecx());
@@ -100,10 +97,7 @@ red_color:
     put_esi(FRAME(long, 0x4));
     put_esi(saved_palette[get_esi()]);
     put_edx(get_esi());
-    put_edx(-get_edx());
-    put_edx(get_edx() * get_edi());
-    put_eax(get_edx());
-    divide_fade_product();
+    put_eax((-get_edx() * get_edi()) / 8);
     put_eax(get_eax() + get_esi());
     put_esi(FRAME(long, 0x4));
     put_dl(get_al());
@@ -112,10 +106,7 @@ red_color:
     put_esi(saved_palette[get_ebp()]);
     palette_red_fade[get_eax()] = get_dl();
     put_edx(get_esi());
-    put_edx(-get_edx());
-    put_edx(get_edx() * get_edi());
-    put_eax(get_edx());
-    divide_fade_product();
+    put_eax((-get_edx() * get_edi()) / 8);
     put_edx(FRAME(long, 0x8));
     advance_blue_into_red_table();
     put_eax(get_eax() + get_esi());
@@ -143,8 +134,7 @@ green_color:
     put_edx(get_edx() - get_eax());
     put_edx(get_edx() * get_edi());
     FRAME(long, 0x8) = get_eax();
-    put_eax(get_edx());
-    divide_fade_product();
+    put_eax(get_edx() / 8);
     add_original_channel();
     FRAME(unsigned char, 0x10) = get_al();
     put_eax(get_ecx());
@@ -162,8 +152,7 @@ green_color:
     put_edx(-get_edx());
     put_edx(get_edx() * get_edi());
     FRAME(long, 0x8) = get_eax();
-    put_eax(get_edx());
-    divide_fade_product();
+    put_eax(get_edx() / 8);
     put_edx(FRAME(long, 0x8));
     point_at_blue_channel();
     put_eax(get_eax() + get_edx());
@@ -171,10 +160,7 @@ green_color:
     palette_green_fade[get_esi()] = get_al();
     put_esi(saved_palette[get_ebp()]);
     put_edx(get_esi());
-    put_edx(-get_edx());
-    put_edx(get_edx() * get_edi());
-    put_eax(get_edx());
-    divide_fade_product();
+    put_eax((-get_edx() * get_edi()) / 8);
     put_eax(get_eax() + get_esi());
     advance_blue_into_green_table();
     put_ebx(get_ebx() + 1);
@@ -202,8 +188,7 @@ blue_color:
     put_edx(get_edx() - get_eax());
     put_edx(get_edx() * get_edi());
     FRAME(long, 0x8) = get_eax();
-    put_eax(get_edx());
-    divide_fade_product();
+    put_eax(get_edx() / 8);
     add_original_channel();
     FRAME(unsigned char, 0x10) = get_al();
     put_eax(get_ecx());
@@ -221,17 +206,13 @@ blue_color:
     put_edx(-get_edx());
     put_edx(get_edx() * get_edi());
     FRAME(long, 0xc) = get_eax();
-    put_eax(get_edx());
-    divide_fade_product();
+    put_eax(get_edx() / 8);
     put_eax(get_eax() + FRAME(long, 0xc));
     advance_green_into_blue_table();
     palette_blue_fade[get_ebp()] = get_al();
     read_red_channel_in_ebp();
     put_edx(get_ebp());
-    put_edx(-get_edx());
-    put_edx(get_edx() * get_edi());
-    put_eax(get_edx());
-    divide_fade_product();
+    put_eax((-get_edx() * get_edi()) / 8);
     put_eax(get_eax() + get_ebp());
     apply_blue_table_offset();
     put_ebx(get_ebx() + 1);
