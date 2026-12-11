@@ -100,7 +100,7 @@ section .keep_19ed5 align=1 vstart=0x19ed5 follows=.keep_19d8c
     mov [esp + 0x4], edx
     mov di, [edi]
     mov eax, [ebp + eax*8 + 0x4]
-    movsx edx, di
+    times 3 db 0 ; C-owned signed waypoint-sector conversion
 
 section .keep_19ef6 align=1 vstart=0x19ef6 follows=.keep_19ed5
     mov eax, edx
@@ -113,7 +113,7 @@ section .keep_19f08 align=1 vstart=0x19f08 follows=.keep_19efd
     add eax, edi
 
 section .keep_19f10 align=1 vstart=0x19f10 follows=.keep_19f08
-    movsx ecx, word [esp + 0x24]
+    times 5 db 0 ; C-owned origin-sector load and sign extension
 
 section .keep_19f1b align=1 vstart=0x19f1b follows=.keep_19f10
     mov edx, [esp + 0x10]
