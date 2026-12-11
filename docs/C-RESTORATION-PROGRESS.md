@@ -20,5 +20,5 @@ remaining assembly is roughly 1,028 hours (29.4 35-hour work weeks); resolving
 all unattributed bytes brings the estimate to 1,045 hours (29.8 weeks). This
 extrapolation does not account for harder remaining routines.
 
-The latest full validation passed: 1,032 Watcom units, exact C/ASM and relocation
-verification, and 437 fixtures. Gameplay smoke was skipped.
+The latest full validation passed: 1,033 Watcom units, exact C/ASM and relocation
+verification, and 438 fixtures. Gameplay smoke was skipped.
