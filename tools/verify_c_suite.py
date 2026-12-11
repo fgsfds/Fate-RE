@@ -6087,6 +6087,8 @@ OBJECT_NAMES['waypoint_index_sign_extension_'] = 'ptidx'
 OBJECT_NAMES['waypoint_index_scale_'] = 'ptidx'
 OBJECT_NAMES['waypoint_sector_sign_extension_'] = 'ptidx'
 OBJECT_NAMES['waypoint_origin_sector_'] = 'ptidx'
+OBJECT_NAMES['movement_add_avoidance_offset_600_'] = 'mvoff'
+OBJECT_NAMES['movement_add_avoidance_offset_200_'] = 'mvoff'
 OBJECT_NAMES.update(dict.fromkeys((
     'map_overlay_traversal_33842_',
     'map_overlay_traversal_3387e_',

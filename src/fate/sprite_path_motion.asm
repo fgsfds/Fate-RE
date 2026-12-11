@@ -116,7 +116,7 @@ section .keep_19967 align=1 vstart=0x19967 follows=.keep_19941
     lea edx, [ecx + 0x800]
 
 section .keep_199a1 align=1 vstart=0x199a1 follows=.keep_19967
-    lea edx, [ecx + 0x600]
+    times 6 db 0 ; C-owned avoidance heading offset
 
 section .keep_199c7 align=1 vstart=0x199c7 follows=.keep_199a1
     mov edx, eax
@@ -144,7 +144,7 @@ section .keep_19a0d align=1 vstart=0x19a0d follows=.keep_199f2
     lea edx, [ecx + 0x400]
 
 section .keep_19a33 align=1 vstart=0x19a33 follows=.keep_19a0d
-    lea edx, [ecx + 0x200]
+    times 6 db 0 ; C-owned avoidance heading offset
 
 section .keep_19a47 align=1 vstart=0x19a47 follows=.keep_19a33
     mov ebx, eax

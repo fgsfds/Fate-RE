@@ -358,6 +358,7 @@ check_save_slot_preview --exe {exe} | svprev
 check_sprite_path_target --exe {exe} | pathtarg
 check_waypoint_index_sign_extension {exe} {build}/ptidx.obj | ptidx
 check_sprite_path_motion --exe {exe} | pathmove
+check_path_motion_offset {exe} {build}/mvoff.obj | mvoff
 check_movement_sign_extend {exe} {build}/movcwde.obj | movcwde
 check_movement_sector_tag_guard {exe} {build}/pathmove.obj | pathmove
 check_sprite_path_motion_reject_store {exe} {build}/movrej.obj | movrej
