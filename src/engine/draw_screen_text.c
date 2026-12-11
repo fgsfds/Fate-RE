@@ -19,23 +19,52 @@ extern void begin_planar_text(void);
 extern unsigned char next_planar_character(void);
 #pragma aux next_planar_character = "mov eax,[esp+34h]" "add eax,[esp+18h]" "mov bl,[eax]" \
     value [bl] modify exact [eax ebx];
-extern void prepare_planar_glyph(void);
-#pragma aux prepare_planar_glyph = "mov al,bl" "mov ebp,[esp+14h]" "mov edi,[esp+8]" "mov esi,7" \
-    "and eax,0ffh" "mov ebx,chainplace" "shl eax,3" "mov edi,[edi*4+ylookup+1ch]" \
-    "add ebp,eax" "add edi,ebx" modify exact [eax ebx esi edi];
+extern long planar_glyph_y(void);
+#pragma aux planar_glyph_y = "mov al,bl" "mov ebp,[esp+14h]" "mov edi,[esp+8]" "mov esi,7" value [edi] modify exact [eax edi esi];
+extern long select_planar_glyph(long offset, long scanline);
+#pragma aux select_planar_glyph = "add ebp,eax" parm [eax] [edi] value [edi] modify exact [];
 extern void begin_glyph_columns(void);
 #pragma aux begin_glyph_columns = "mov ebx,[esp+1ch]" modify exact [ebx];
-extern long preceding_glyph_column(void);
-#pragma aux preceding_glyph_column = "dec ebx" value [ebx] modify exact [ebx];
-extern long glyph_row(void);
-#pragma aux glyph_row = value [esi] modify exact [];
-extern void preceding_glyph_row(void);
-#pragma aux preceding_glyph_row = "mov eax,dword ptr [ylookup+4]" "dec esi" "sub edi,eax" \
-    modify exact [eax esi edi];
-extern void advance_screen_character(void);
-#pragma aux advance_screen_character = "mov eax,[esp+1ch]" "mov ecx,[esp+20h]" \
-    "mov esi,[esp+18h]" "add ecx,eax" "inc esi" "mov [esp+20h],ecx" "mov [esp+18h],esi" \
-    modify exact [eax ecx esi];
+extern long get_eax(void);
+#pragma aux get_eax = value [eax] modify exact [];
+extern long put_eax(long);
+#pragma aux put_eax = parm [eax] value [eax] modify exact [];
+extern long get_ebx(void);
+#pragma aux get_ebx = value [ebx] modify exact [];
+extern long put_ebx(long);
+#pragma aux put_ebx = parm [ebx] value [ebx] modify exact [];
+extern long get_ecx(void);
+#pragma aux get_ecx = value [ecx] modify exact [];
+extern long put_ecx(long);
+#pragma aux put_ecx = parm [ecx] value [ecx] modify exact [];
+extern long get_edx(void);
+#pragma aux get_edx = value [edx] modify exact [];
+extern long put_edx(long);
+#pragma aux put_edx = parm [edx] value [edx] modify exact [];
+extern long get_edi(void);
+#pragma aux get_edi = value [edi] modify exact [];
+extern long put_edi(long);
+#pragma aux put_edi = parm [edi] value [edi] modify exact [];
+extern long get_esi(void);
+#pragma aux get_esi = value [esi] modify exact [];
+extern long put_esi(long);
+#pragma aux put_esi = parm [esi] value [esi] modify exact [];
+extern void load_text_cursor(void);
+#pragma aux load_text_cursor = "mov eax,[esp+1ch]" "mov ecx,[esp+20h]" "mov esi,[esp+18h]" modify exact [eax ecx esi];
+extern void save_text_cursor(long x, long index);
+#pragma aux save_text_cursor = "mov [esp+20h],ecx" "mov [esp+18h],esi" parm [ecx] [esi] modify exact [];
+#define ADVANCE_CHARACTER() do { \
+    long next_x, index; \
+    load_text_cursor(); \
+    next_x = put_ecx(get_ecx() + get_eax()); \
+    index = put_esi(get_esi() + 1); \
+    save_text_cursor(next_x, index); \
+} while (0)
+#define PRECEDING_ROW() do { \
+    long stride = put_eax(ylookup[1]); \
+    put_esi(get_esi() - 1); \
+    put_edi(get_edi() - stride); \
+} while (0)
 
 extern void prepare_planar_text_pixel(void);
 #pragma aux prepare_planar_text_pixel = "xor eax,eax" "mov ecx,7" "mov al,[esp+38h]" "sub ecx,eax" \
@@ -56,11 +85,14 @@ extern void begin_linear_text(void);
 extern unsigned char next_linear_character(void);
 #pragma aux next_linear_character = "mov eax,[esp+34h]" "add eax,[esp+18h]" "mov dh,[eax]" \
     value [dh] modify exact [eax edx];
-extern void prepare_linear_glyph(void);
-#pragma aux prepare_linear_glyph = "mov al,dh" "mov ebp,[esp+14h]" "mov ebx,[esp+20h]" "and eax,0ffh" \
-    "xor edx,edx" "shl eax,3" "mov dl,[esp+38h]" "add ebp,eax" "sub ebx,edx" "mov eax,[esp+8]" \
-    "mov edx,ebx" "mov ebx,[eax*4+ylookup+1ch]" "mov edi,draw_page_address" "add edx,ebx" "mov esi,7" \
-    "add edi,edx" modify exact [eax ebx edx esi edi];
+extern long linear_glyph_x(void);
+#pragma aux linear_glyph_x = "mov al,dh" "mov ebp,[esp+14h]" "mov ebx,[esp+20h]" value [ebx] modify exact [eax ebx];
+extern long linear_font_shift(long glyph, long shift);
+#pragma aux linear_font_shift = "mov dl,[esp+38h]" "add ebp,eax" parm [eax] [edx] value [edx] modify exact [edx];
+extern long linear_glyph_y(void);
+#pragma aux linear_glyph_y = "mov eax,[esp+8]" value [eax] modify exact [eax];
+extern void begin_linear_rows(long address);
+#pragma aux begin_linear_rows = "mov esi,7" parm [edx] modify exact [esi];
 extern void prepare_linear_text_pixel(void);
 #pragma aux prepare_linear_text_pixel = "xor eax,eax" "mov edx,7" "mov al,[esp+38h]" \
     "sub edx,eax" "mov eax,edx" "sub eax,ebx" "xor ecx,ecx" "xor edx,edx" \
@@ -87,7 +119,17 @@ void draw_screen_text(long x, long y, long foreground, long background,
     begin_planar_text();
     goto check_planar_character;
     do {
-        prepare_planar_glyph();
+        {
+            long row = planar_glyph_y();
+            long glyph, base, scanline;
+
+            glyph = put_eax(get_eax() & 255);
+            base = put_ebx(chainplace);
+            glyph = put_eax(glyph << 3);
+            scanline = put_edi(ylookup[row + 7]);
+            scanline = select_planar_glyph(glyph, scanline);
+            put_edi(scanline + base);
+        }
         goto check_planar_row;
         do {
             begin_glyph_columns();
@@ -96,11 +138,11 @@ void draw_screen_text(long x, long y, long foreground, long background,
                 prepare_planar_text_pixel();
                 plot_planar_text_pixel();
 check_planar_column:;
-            } while (preceding_glyph_column() >= 0);
-            preceding_glyph_row();
+            } while (put_ebx(get_ebx() - 1) >= 0);
+            PRECEDING_ROW();
 check_planar_row:;
-        } while (glyph_row() >= 0);
-        advance_screen_character();
+        } while (get_esi() >= 0);
+        ADVANCE_CHARACTER();
 check_planar_character:;
     } while (next_planar_character());
     goto done;
@@ -109,7 +151,23 @@ linear:
     begin_linear_text();
     goto check_linear_character;
     do {
-        prepare_linear_glyph();
+        {
+            long column = linear_glyph_x();
+            long glyph, shift, row, base;
+
+            glyph = put_eax(get_eax() & 255);
+            shift = put_edx(0);
+            glyph = put_eax(glyph << 3);
+            shift = linear_font_shift(glyph, shift);
+            put_ebx(column - shift);
+            row = linear_glyph_y();
+            column = put_edx(get_ebx());
+            row = put_ebx(ylookup[row + 7]);
+            base = put_edi(draw_page_address);
+            column = put_edx(column + row);
+            begin_linear_rows(column);
+            put_edi(base + get_edx());
+        }
         goto check_linear_row;
         do {
             begin_glyph_columns();
@@ -118,11 +176,11 @@ linear:
                 prepare_linear_text_pixel();
                 plot_linear_text_pixel();
 check_linear_column:;
-            } while (preceding_glyph_column() >= 0);
-            preceding_glyph_row();
+            } while (put_ebx(get_ebx() - 1) >= 0);
+            PRECEDING_ROW();
 check_linear_row:;
-        } while (glyph_row() >= 0);
-        advance_screen_character();
+        } while (get_esi() >= 0);
+        ADVANCE_CHARACTER();
 check_linear_character:;
     } while (next_linear_character());
 done:

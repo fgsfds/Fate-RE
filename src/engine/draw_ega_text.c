@@ -23,10 +23,10 @@ extern void split_ega_row_start(void);
 
 extern long ega_font_type(void);
 #pragma aux ega_font_type = "xor eax,eax" "mov al,[esp+40h]" value [eax] modify exact [eax];
-extern void select_small_ega_font(void);
-#pragma aux select_small_ega_font = "mov ecx, offset smalltextfont" "mov edi, 4h" "mov [esp + 1ch], ecx" "mov [esp + 0ch], edi" modify exact [ecx edi];
-extern void select_regular_ega_font(void);
-#pragma aux select_regular_ega_font = "mov edx, offset textfont" "mov ebx, 8h" "mov [esp + 1ch], edx" "mov [esp + 0ch], ebx" modify exact [edx ebx];
+extern void select_small_ega_font(long, unsigned char *);
+#pragma aux select_small_ega_font = "mov [esp + 1ch], ecx" "mov [esp + 0ch], edi" parm [edi] [ecx] modify exact [];
+extern void select_regular_ega_font(long, unsigned char *);
+#pragma aux select_regular_ega_font = "mov [esp + 1ch], edx" "mov [esp + 0ch], ebx" parm [ebx] [edx] modify exact [];
 extern void start_ega_characters(void);
 #pragma aux start_ega_characters = "xor ebp, ebp" "mov [esp + 18h], ebp" modify exact [];
 extern unsigned char get_ega_character(void);
@@ -44,11 +44,24 @@ extern unsigned long ega_mask_index(unsigned long remaining_bits);
 #pragma aux ega_mask_index = "" parm [edx] value [edx] modify exact [];
 extern void keep_ega_mask_base(unsigned char mask_base);
 #pragma aux keep_ega_mask_base = "" parm [ch] modify exact [];
-extern void position_ega_glyph(void);
-#pragma aux position_ega_glyph = "mov edx, [esp + 4h]" "mov ebx, [esp + 18h]" \
-    "mov eax, edx" "inc ebx" "shl eax, 2h" "mov [esp + 18h], ebx" \
-    "add eax, edx" "mov edx, [esp + 20h]" "shl eax, 4h" "sar edx, 3h" \
-    "dec ch" "add eax, edx" "mov dh, [esp + 20h]" "lea ebx, [eax + 0a0000h]" modify exact [eax ebx ecx edx];
+extern unsigned long ega_row(void);
+#pragma aux ega_row = "mov edx,[esp+4]" "mov ebx,[esp+18h]" value [edx] modify exact [edx ebx];
+extern unsigned long row_offset(unsigned long);
+#pragma aux row_offset = parm [eax] value [eax] modify exact [];
+extern unsigned long character_index(void);
+#pragma aux character_index = value [ebx] modify exact [];
+extern unsigned long next_index(unsigned long);
+#pragma aux next_index = parm [ebx] value [ebx] modify exact [];
+extern unsigned long save_index(unsigned long, unsigned long);
+#pragma aux save_index = "mov [esp+18h],ebx" parm [ebx] [eax] value [eax] modify exact [];
+extern long pixel_x(void);
+#pragma aux pixel_x = "mov edx,[esp+20h]" value [edx] modify exact [edx];
+extern long byte_x(long);
+#pragma aux byte_x = parm [edx] value [edx] modify exact [];
+extern void position_ega_glyph(unsigned long);
+#pragma aux position_ega_glyph = "mov dh,[esp+20h]" "lea ebx,[eax+0a0000h]" parm [eax] modify exact [ebx edx];
+extern unsigned long decrement_mask(unsigned long, long);
+#pragma aux decrement_mask = "dec ch" parm [eax] [edx] value [eax] modify exact [ecx];
 extern unsigned char ega_glyph_alignment(void);
 #pragma aux ega_glyph_alignment = value [dh] modify exact [];
 extern short ega_background(void);
@@ -122,9 +135,9 @@ void draw_ega_text(long x, long y, long foreground, long background,
     write_ega_controller((read_ega_controller() & 0xfc) + 2);
     select_ega_controller(8);
     if (ega_font_type() == 1)
-        select_small_ega_font();
+        select_small_ega_font(4, smalltextfont);
     else
-        select_regular_ega_font();
+        select_regular_ega_font(8, textfont);
     start_ega_characters();
 
 next_character:
@@ -135,7 +148,23 @@ next_character:
     byte_width = ega_byte_width(8);
     mask_index = ega_mask_index(byte_width - (glyph_x & 7UL));
     keep_ega_mask_base(engine_data[EGA_MASK_TABLE_OFFSET + mask_index]);
-    position_ega_glyph();
+    {
+        unsigned long y_pos, offset, index;
+        long column;
+
+        /* Each EGA scanline occupies 80 bytes per plane. */
+        y_pos = ega_row();
+        offset = row_offset(y_pos);
+        index = next_index(character_index() + 1);
+        offset = row_offset(offset << 2);
+        offset = save_index(index, offset);
+        offset = row_offset(offset + y_pos);
+        column = pixel_x();
+        offset = row_offset(offset << 4);
+        column = byte_x(column >> 3);
+        offset = decrement_mask(offset, column);
+        position_ega_glyph(offset + column);
+    }
     if (ega_glyph_alignment() & 7)
         goto split;
     draw_aligned_ega_glyph();
