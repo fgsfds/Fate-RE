@@ -74,6 +74,24 @@ before repeating a matrix.
 - **`__MemAllocator` success slice:** Ghidra recovered the 75-byte list-split/unlink path, but Watcom's C public begins with a frame and register moves instead of the live-register entry bytes; `__declspec(naked)` is unsupported and declaring EBP modified fails E1122. Do not retry this mid-function ABI as a standalone public; model the full entry/DS contract or use a placement with a verified owning prologue. `work/memallocator-ghidra/`, `work/memallocator-candidate/`.
 ## Runtime, DOS and audio
 
+- **`arctangent` (182 B, zero LE fixups):** C drafts do not match; the
+  CH-preserving version emits 169 B and starts with `push ecx` instead of
+  `push edi`. Retry only after resolving the register/stack-home mismatch.
+  `work/arctangent-cprobe1/probe5.log`, `probe7.log`.
+- **`configure_text_rows_in_text_mode` (324 B):** three C layouts emitted
+  334–361 B; the closest is 340 B and first diverges at +9 in default-row
+  branch layout. Revisit only with a control-flow layout hypothesis.
+  `work/text-mode-rows-probe5.log`.
+- **`bitmap_rectangle_size_` (63 B):** Replacing `INC EBX` with C `long`
+  arithmetic emitted 65 B with an extra `MOVSX EBX,AX`; removing the BX
+  constraint emitted 62 B with a different width carrier. Keep the assembly
+  helper until the full-width EBX value can be modeled without changing code.
+  `work/bitmap-rectangle-c-probe.log`, `probe2.log`, `probe3.log`.
+
+- **`pack_single` (127 B, zero LE fixups):** Three readable C forms emitted
+  157–168 B; the closest still starts with different saved registers and
+  replaces carry-dependent rounding plus `SHRD`/`RCR` packing. Retry only with
+  a concrete register/flag idiom for those operations. `work/pack-single-probe*.log`.
 - **`allocate_dos_buffer` direct C pointer parameters:** Watcom addresses caller parameters from ESP, producing 56 bytes instead of the exact 54-byte EBP-based span; the first mismatch is at +0x1e. Keep the verified EBP-based pointer-load helpers unless a frame-compatible C ABI can preserve those bytes. `work/alloc-dos-probe-cargs/comparison.json`.
 
 - **Register-zero ordering:** C argument binding in `setbrightness_` moves EBX/ECX clears before `OUT dx,al`; replacing its returned EBX zero also shortens a branch. In `shutdown_video_engine_`, a free-argument move hoists across the null check. Keep these register changes within the original branch and I/O sequence.
