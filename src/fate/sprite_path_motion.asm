@@ -215,7 +215,6 @@ section .keep_19bf8 align=1 vstart=0x19bf8 follows=.keep_19beb
     cmp eax, strict dword 0x100
     jnz short .commit_position
 .reject_tagged_sector:
-    mov dword [esp + 0x1c], 0xffffffff
 
 section .keep_19c58 align=1 vstart=0x19c58 follows=.keep_19bf8
     mov bx, [esi + 0x18]

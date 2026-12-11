@@ -357,6 +357,7 @@ check_inventory_panel_pickup --exe {exe} | invpick invdrop invdraw
 check_save_slot_preview --exe {exe} | svprev
 check_sprite_path_target --exe {exe} | pathtarg
 check_sprite_path_motion --exe {exe} | pathmove
+check_sprite_path_motion_reject_store {exe} {build}/movrej.obj | movrej
 check_menu_entries --exe {exe} | entdraw menurwy mnplain mnstep mncenter mnslider mnspace mntoggle mnright mnrowadv mnhgtsum mntgrght mnhgtadd mnframe
 check_pushmove_frame {exe} {build}/puframe.obj | puframe
 check_pcm_byte_sections {exe} {build}/pcminput.obj {build}/pcmbfld.obj | pcminput pcmbfld

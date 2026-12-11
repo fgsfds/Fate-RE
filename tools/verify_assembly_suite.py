@@ -3787,7 +3787,7 @@ PATH_MOVEMENT_PARTS = (
     ('path_movement_asm_19b40', 105280, 4),
     ('path_movement_asm_19b58', 105304, 17),
     ('path_movement_asm_19beb', 105451, 11),
-    ('path_movement_asm_19bf8', 105464, 15),
+    ('path_movement_asm_19bf8', 105464, 7),
     ('path_movement_asm_19c58', 105560, 4),
     ('path_movement_asm_19c60', 105568, 3),
 )

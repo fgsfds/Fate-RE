@@ -33606,5 +33606,7 @@ DATA_OFFSETS.update({'_init_table': 0x199b4, '_fini_table': 0x199d8,
                      '_fini_table_end': 0x199e4})
 LEAVES['spritevline_pixel_stride_'] = (0x99f1e, 14)
 LEAF_CODE_SLICES['spritevline_pixel_stride_'] = ('spritevline_pixel_stride_', 0, 14, 15)
+LEAVES['movement_reject_tag_store_'] = (0x3f1ff, 8)
+LEAF_CODE_SLICES['movement_reject_tag_store_'] = ('movement_reject_tag_store_', 0, 8, 11)
 LEAVES['mspritevline_pixel_stride_'] = (0x99f8e, 18)
 LEAF_CODE_SLICES['mspritevline_pixel_stride_'] = ('mspritevline_pixel_stride_', 0, 18, 19)

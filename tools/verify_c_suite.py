@@ -8193,6 +8193,7 @@ OBJECT_NAMES['board_actor_clobber_initialization_actor105_modes_'] = 'actclob'
 
 OBJECT_NAMES['mspritevline_pixel_stride_'] = 'msprpix'
 OBJECT_NAMES['spritevline_pixel_stride_'] = 'sprpix'
+OBJECT_NAMES['movement_reject_tag_store_'] = 'movrej'
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

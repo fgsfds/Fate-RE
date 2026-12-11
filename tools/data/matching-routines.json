@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 10099,
-  "unique_code_bytes": 297777,
+  "routines": 10100,
+  "unique_code_bytes": 297785,
   "le_pointers": 16558,
   "non_routine_code_spans": [
     {
@@ -3637,6 +3637,16 @@
       "raw_offset": "0x3f1f6",
       "loaded_address": "0x19bf6",
       "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "movement_reject_tag_store_",
+      "object": "movrej.obj",
+      "object_sha256": "5e4a179595d605cb4725b5c8c3f838dfc79c92977f6e6eb59ba461e1570dce6c",
+      "sha256": "39a32e47e1845e1ea91f528cf07228e9d4805dee40dcd6b505a7ee03b725b878",
+      "raw_offset": "0x3f1ff",
+      "loaded_address": "0x19bff",
+      "bytes": 8,
       "le_pointers": 0
     },
     {
