@@ -128,11 +128,11 @@ before repeating a matrix.
   Watcom output to 68 bytes, but it still saves ESI before the target's `mov
   ebx,edx` and misses the 70-byte span. The sign branch keeps extra register
   state live; see `work/fld-m32real-full/FPUIMM.LOG`.
-- **`strcpy_`:** The 31-byte sequence at WCC386+`0x3663b` decompiles as a paired
-  copy loop with one signed `char` temporary. That C form still emits 47 bytes;
-  first mismatch is `PUSH EBX` vs `PUSH ECX` (`work/strcpy-wcc-context/ghidra.log`,
-  `work/strcpy-preserve-eax-probe/targeted-validation.json`). Recover register
-  allocation/provenance before another source-form trial. **`strcat_`:** scalar C
+- **`strcpy_`:** Correcting the prior multi-character `'\\0'` literal to `'\0'` and
+  constraining the byte temporary to CL reduces the C probe to 33 vs 31 bytes.
+  Control-flow shape agrees, but Watcom keeps the return pointer in EBX instead of
+  saving EAX; first mismatch is `PUSH EBX` vs `PUSH ECX` (`work/strcpy-cl-hint-20261211/`).
+  Resume only with a new pointer-lifetime/register hypothesis. **`strcat_`:** scalar C
   loses ES preservation, REPNE SCASB and pair copy; retain the string-operation ABI.
 - **`fill_byte_pattern` / `fill_dword_pattern`:** C adds saves/tests and expands
   ROR. Combining both routines in one `/4r /s /or` object, with a public or
