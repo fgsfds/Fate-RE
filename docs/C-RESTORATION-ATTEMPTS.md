@@ -185,6 +185,9 @@ before repeating a matrix.
 
 ## Engine, palette and graphics
 
+- **`interact_with_sector_sprites` distance:** three C forms fused/reordered loads and emitted JGE instead of JNS. Keep the EAX/EDX/ESI lifetimes and probe TEST/JNS separately. `work/sprite-interaction-probe/`.
+- **Encoded raster lookup:** integer-address C adds SUB; negative pointer indexing matches but escapes object bounds. Keep the palette load as one six-byte Watcom auxiliary; setup patches the operands at `0x74994` and `0x7499c`. `work/mspritevline-c/`.
+
 - **clip_graphics_line whole-function draft:** Watcom emitted 318 bytes for the
   349-byte span; the size guard stopped before byte/fixup comparison. No exact
   subset is established. Revisit with explicit C slices and the eight typed LE

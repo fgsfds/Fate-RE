@@ -1050,3 +1050,4 @@ runtime/audio_stop_c_slices astopcs
 runtime/audio_start_c_slices astartc
 runtime/crt_initializers crtinit /4r /s /or /bt=dos
 runtime/crt_finalizers crtfinal /4r /s /or /bt=dos
+engine/mspritevline_pixel_stride msprpix

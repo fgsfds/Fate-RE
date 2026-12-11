@@ -33604,3 +33604,5 @@ CODE_OFFSETS.update({
 
 DATA_OFFSETS.update({'_init_table': 0x199b4, '_fini_table': 0x199d8,
                      '_fini_table_end': 0x199e4})
+LEAVES['mspritevline_pixel_stride_'] = (0x99f8e, 18)
+LEAF_CODE_SLICES['mspritevline_pixel_stride_'] = ('mspritevline_pixel_stride_', 0, 18, 19)
