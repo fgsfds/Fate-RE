@@ -244,7 +244,7 @@ extern void reverse_linear_bytes(void);
     "local_branch_46e:" modify exact [eax ecx edi esi];
 
 extern void read_linear_row_cursor(void);
-#pragma aux read_linear_row_cursor = "mov edi, dword ptr [esp + 4]" "mov esi, dword ptr [ylookup + 4]" "call faketimerhandler" modify exact [edi esi eax];
+#pragma aux read_linear_row_cursor = "mov edi, dword ptr [esp + 4]" modify exact [edi];
 
 extern void finish_linear_row_loop(void);
 #pragma aux finish_linear_row_loop = "mov dword ptr [esp + 4], edi" "cmp dword ptr [esp + 4], 0" "jge reverse_linear_row" \
@@ -538,6 +538,8 @@ linear_backend:
         } while (--remaining != 0);
     }
     read_linear_row_cursor();
+    in_si(ylookup[1]);
+    faketimerhandler();
     in_di(from_di() - 1);
     in_dx(from_dx() + from_si());
     finish_linear_row_loop();
