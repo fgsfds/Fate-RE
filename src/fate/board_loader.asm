@@ -275,54 +275,9 @@ initialize_destination:
     jl short .clear_default_sprite_extra
 
 .resolve_player_sector:
-    mov ebx, player_sector
-    mov edx, [player_y]
-    mov eax, [player_x]
-    call update_sector
-    movsx edx, word [player_sector]
-    mov eax, edx
-    shl eax, byte 0x2
-    add eax, edx
-    mov eax, [nosplit eax*8 + sector_floor_z]
-    mov esi, 0xffffffff
-    sub eax, strict dword 0x2000
-    xor ecx, ecx
-    mov [player_z], eax
-    jmp short .check_actor_sprite_index
-
-.clear_actor_sprite:
-    inc ecx
-    mov [nosplit ecx*2 + board_state_7dab6], si
-
-.check_actor_sprite_index:
-    cmp ecx, strict dword 0x1f4
-    jng short .clear_actor_sprite
-    mov ebx, 0xffffffff
-    xor ecx, ecx
-    jmp short .check_sprite_actor_index
-
-.clear_sprite_actor:
-    inc ecx
-    mov [nosplit ecx*2 + board_state_709da], bx
-
-.check_sprite_actor_index:
-    cmp ecx, strict dword 0x1000
-    jl short .clear_sprite_actor
-    call restore_board_actor_sprites
-    cmp word [map_mode], 0x0
+    times 0x75 db 0
     jz near .prepare_sprite_scan
-    movsx eax, word [button_latch_disabled]
-    call find_sprite_type
-    mov edx, eax
-    mov eax, [player_x]
-    mov [esp], eax
-    mov eax, [player_y]
-    mov [esp + 0x4], eax
-    mov eax, [player_z]
-    movsx ebx, word [player_sector]
-    mov [esp + 0x8], eax
-    movsx eax, dx
-    mov edx, esp
+    times 0x34 db 0
     call spawn_sprite_at_position
     movsx edx, word [player_angle]
     add edx, strict dword 0x200

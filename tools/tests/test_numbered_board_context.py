@@ -17,7 +17,9 @@ def fixture(**kwargs):
     return blob,model
 
 class NumberedBoardContext(unittest.TestCase):
-    def setUp(self):board.verify_context.cache_clear()
+    def setUp(self):
+        board.verify_context.cache_clear()
+        board.verify_destination_context.cache_clear()
     tearDown=setUp
 
     def test_complete_context_and_four_selected_operations(self):
@@ -78,3 +80,32 @@ class NumberedBoardContext(unittest.TestCase):
         with patch.dict(board.MODEL,model),patch.object(board,'SECTIONS',sections),self.assertRaisesRegex(
                 ValueError,'^Numbered scan initial CMP entry differs$'):
             board.verify_context(blob)
+
+    def test_destination_owner_slices_and_combined_attribution(self):
+        blob,_=fixture();rows=[]
+        raw,fields=board.verify_destination_context(blob)
+        self.assertEqual((len(raw),len(fields)),(931,95))
+        for (symbol,a,b,address),expected in zip(
+                board.DESTINATION_SECTIONS,((117,9),(52,5))):
+            body,refs=board.bind_section(blob,symbol,address,{})
+            self.assertEqual((len(body),len(refs)),expected)
+            rows.append(dict(symbol=symbol,bytes=len(body),
+                raw_offset=hex(address+0x25600),sha256=sha256(body).hexdigest(),
+                le_pointers=len(refs)))
+        primary=[]
+        for symbol,a,b,address in board.SECTIONS:
+            body,refs=board.bind_section(blob,symbol,address,{})
+            primary.append(dict(symbol=symbol,bytes=len(body),
+                raw_offset=hex(address+0x25600),sha256=sha256(body).hexdigest(),
+                le_pointers=len(refs)))
+        self.assertEqual(board.verified_context_tables(blob,primary+rows),())
+
+    def test_destination_branch_and_placement_guards(self):
+        blob,_=fixture();model=copy.deepcopy(board.DESTINATION_MODEL)
+        model['branches'][0][2]+=1
+        with patch.dict(board.DESTINATION_MODEL,model),self.assertRaises(ValueError):
+            board.verify_destination_context(blob)
+        board.verify_destination_context.cache_clear()
+        symbol,a,b,address=board.DESTINATION_SECTIONS[0]
+        with self.assertRaisesRegex(ValueError,'placement'):
+            board.bind_section(blob,symbol,address+1,{})

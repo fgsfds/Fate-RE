@@ -8034,7 +8034,7 @@ OBJECT_NAMES.update({name:'heldbtn' for name,_,_,_ in _held_button_sections})
 from bind_mouse_held_sprite import SECTIONS as _held_sections
 OBJECT_NAMES.update({name:'heldspr' for name,_,_,_ in _held_sections})
 OBJECT_NAMES['numbered_board_append_lotag']='ntagadd'
-OBJECT_NAMES.update({name:'numboard' for name in ('numbered_board_setup','numbered_board_spawn_position','numbered_board_reset_map','numbered_board_player_chain','numbered_board_scan_begin','numbered_board_tag_predicates','numbered_board_scan_advance')})
+OBJECT_NAMES.update({name:'numboard' for name in ('numbered_board_setup','numbered_board_spawn_position','numbered_board_reset_map','numbered_board_player_chain','numbered_board_scan_begin','numbered_board_tag_predicates','numbered_board_scan_advance','initialize_destination_sector_and_actor_indices_','initialize_destination_map_spawn_prefix_')})
 OBJECT_NAMES['sequence_start_sound_and_enqueue']='startseq'
 OBJECT_NAMES['sequence_start_entry_lotag']='startseq'
 OBJECT_NAMES['sequence_start_epilogue']='startseq'
