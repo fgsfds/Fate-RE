@@ -70,10 +70,6 @@ extern void begin_actor_move(int actor, long x, long y, int target);
     "imul edx,edx,44" "mov [esp+4],eax" \
     parm [eax] [edx] [ebx] [ecx] modify exact [eax ecx edx esi edi];
 
-extern long horizontal_distance(void);
-#pragma aux horizontal_distance = "mov eax,esi" "sub eax,[edx+movement_sprite_x]" \
-    "call absolute_long" value [eax] modify exact [eax];
-
 /* When no turning point is supplied, clear the actor state and leave through the shared tail. */
 extern void require_turning_point(void);
 #pragma aux require_turning_point = \
@@ -100,9 +96,12 @@ extern void move_actor(int, long, long, int, long, long);
 void move_actor(int actor, long x, long y, int attack_target, long turn_x, long turn_y)
 {
     int step;
+    long target_y;
 
     begin_actor_move(actor, x, y, attack_target);
-    if (horizontal_distance() > 512 || absolute_long(into_eax(from_ebx()) - POSITION(y, from_edx())) > 512)
+    target_y = from_ebx();
+    if (absolute_long((long)((unsigned long)into_eax(from_esi()) - POSITION(x, from_edx()))) > 512 ||
+        absolute_long((long)((unsigned long)into_eax(target_y) - POSITION(y, from_edx()))) > 512)
         goto request;
     require_turning_point();
     if (!advance_clock)
