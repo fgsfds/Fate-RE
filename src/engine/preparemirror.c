@@ -53,7 +53,7 @@ extern unsigned long from_bp(void);
 
 extern void begin_mirror(void);
 #pragma aux begin_mirror = "push esi" "push edi" "push ebp" "sub esp, 0xc" "push eax" "push edx" "push ebx" "push ecx" \
-    "movsx eax, word ptr [esp + 0x30]" "shl eax, 5" modify exact [eax];
+    "movsx eax, word ptr [esp + 0x30]" modify exact [eax];
 
 extern void save_wall_origin_y(void);
 #pragma aux save_wall_origin_y = "mov [esp + 0x14], eax" modify exact [edi];
@@ -66,19 +66,19 @@ extern void read_projection_x(void);
 #pragma aux read_projection_x = "mov esi, dword ptr [esp + 0xc]" "mov eax, dword ptr [esp + 0x18]" modify exact [esi eax];
 
 extern void read_projection_y(void);
-#pragma aux read_projection_y = "mov eax, edx" "sub eax, dword ptr [esp + 0x14]" modify exact [eax];
+#pragma aux read_projection_y = "sub eax, dword ptr [esp + 0x14]" modify exact [eax];
 
 extern void save_wall_origin_x(void);
 #pragma aux save_wall_origin_x = "mov dword ptr [esp + 0x10], ecx" modify exact [];
 
-extern void scale_projection_x(void);
-#pragma aux scale_projection_x = "mov eax, dword ptr [esp + 0x18]" "mov ebx, esi" "imul ebx" "idiv ecx" modify exact [eax ebx edx];
+extern long scale_projection_x(long dx, long projection, long length_squared);
+#pragma aux scale_projection_x = "imul ebx" "idiv ecx" parm [eax] [ebx] [ecx] value [eax] modify exact [eax edx];
 
 extern void read_reflected_x_offsets(void);
 #pragma aux read_reflected_x_offsets = "mov ebx, dword ptr [esp + 0x10]" "mov ecx, dword ptr [esp + 0xc]" modify exact [ebx ecx];
 
 extern void read_reflected_x_output(void);
-#pragma aux read_reflected_x_output = "mov ecx, dword ptr [esp + 0x38]" "mov ebx, esi" modify exact [ecx ebx];
+#pragma aux read_reflected_x_output = "mov ecx, dword ptr [esp + 0x38]" modify exact [ecx];
 
 extern void read_wall_origin_y(void);
 #pragma aux read_wall_origin_y = "mov eax, dword ptr [esp + 0x14]" modify exact [eax];
@@ -108,8 +108,8 @@ extern void read_mirror_sector(void);
 extern void read_viewport_height_inputs(void);
 #pragma aux read_viewport_height_inputs = "mov eax, [esp + 0x2c]" "mov ebp, [window_top]" modify exact [eax ebx ecx edi];
 
-extern void load_viewport_left(void);
-#pragma aux load_viewport_left = "mov edi, [window_left]" modify exact [eax edi];
+extern void keep_linear_fill_count(void);
+#pragma aux keep_linear_fill_count = "mov ecx, esi" modify exact [ecx];
 
 extern void add_viewport_middle(void);
 #pragma aux add_viewport_middle = "add ebp, ecx" modify exact [ecx];
@@ -120,9 +120,10 @@ extern void scale_marker_horizon(void);
 extern void load_aperture_heights(void);
 #pragma aux load_aperture_heights = "mov ebp, dword ptr [esi + sector + 8]" "mov eax, dword ptr [esp + 4]" modify exact [eax];
 
-extern void read_chain_mode(void);
-#pragma aux read_chain_mode = "mov ah, [chainstat]" modify exact [eax];
-
+extern void set_chain_mode(unsigned char);
+#pragma aux set_chain_mode = parm [ah] modify exact [];
+extern void read_marker_plane_bit(void);
+#pragma aux read_marker_plane_bit = "mov al, byte ptr [eax + pow2char]" modify exact [eax edx];
 extern unsigned char marker_chain_mode(void);
 #pragma aux marker_chain_mode = value [ah] modify exact [];
 
@@ -136,16 +137,11 @@ extern void read_planar_row_offset(void);
 extern void advance_planar_row_address(void);
 #pragma aux advance_planar_row_address = "add ebp, eax" modify exact [eax];
 
-extern void read_marker_plane_bit(void);
-#pragma aux read_marker_plane_bit = "mov al, byte ptr [eax + pow2char]" modify exact [eax edx];
-
 /* Preserve the original EDI alignment tests and leading stores. */
 extern void align_marker_destination(void);
 #pragma aux align_marker_destination = "test edi, 1" "jz word_align" "stosb" "dec ecx" \
     "word_align:" "test edi, 2" "jz aligned" "stosw" "sub ecx, 2" "aligned:" modify exact [edi ecx];
 
-extern void keep_linear_fill_count(void);
-#pragma aux keep_linear_fill_count = "mov ecx, esi" modify exact [ecx];
 extern unsigned char marker_remainder_low_byte(void);
 #pragma aux marker_remainder_low_byte = value [bl] modify exact [];
 extern void store_marker_byte(void);
@@ -155,14 +151,11 @@ extern void store_marker_word(void);
 extern void store_marker_dwords(void);
 #pragma aux store_marker_dwords = "rep stosd" modify exact [ecx edi];
 
-extern void load_linear_fill_bounds(void);
-#pragma aux load_linear_fill_bounds = "mov eax, dword ptr [window_right]" "mov edi, dword ptr [window_left]" modify exact [eax edi];
+extern unsigned long linear_fill_width(unsigned long right, unsigned long left);
+#pragma aux linear_fill_width = "sub eax, edi" parm [eax] [edi] value [eax] modify exact [eax];
 
-extern void subtract_linear_fill_bounds(void);
-#pragma aux subtract_linear_fill_bounds = "sub eax, edi" modify exact [eax];
-
-extern void load_linear_fill_base(void);
-#pragma aux load_linear_fill_base = "mov ebp, dword ptr [ecx*4 + ylookup]" "mov eax, dword ptr [frameplace]" modify exact [eax];
+extern void load_linear_row(void);
+#pragma aux load_linear_row = "mov ebp, dword ptr [ecx*4 + ylookup]" modify exact [];
 
 extern void finish_mirror(void);
 #pragma aux finish_mirror = "add esp, 0x1c" "jmp near preparemirror_restore" aborts modify exact [];
@@ -193,6 +186,7 @@ void preparemirror(void);
 void preparemirror(void)
 {
     begin_mirror();
+    in_ax(from_ax() << 5);
     /* Read both endpoints through the 32-byte wall records. */
     in_cx(*(const long *)(wall + from_ax()));
     in_di(*(const short *)(wall + from_ax() + 8));
@@ -208,6 +202,7 @@ void preparemirror(void)
     /* Project twice onto the wall direction, then subtract the camera coordinates. */
     read_projection_x();
     in_si((from_si() - from_cx()) * from_ax());
+    in_ax(from_dx());
     read_projection_y();
     in_ax(from_ax() * from_di());
     in_cx(from_cx() * 2);
@@ -215,10 +210,12 @@ void preparemirror(void)
     in_si(from_si() + from_ax());
     in_cx(from_bp());
     in_si(from_si() * 2);
-    scale_projection_x();
+    load_wall_delta_x();
+    scale_projection_x(from_ax(), from_si(), from_cx());
     read_reflected_x_offsets();
     in_ax(from_ax() + from_bx() - from_cx());
     read_reflected_x_output();
+    in_bx(from_si());
     *(long *)from_cx() = from_ax();
     read_wall_origin_y();
     in_cx(from_bp());
@@ -250,7 +247,7 @@ void preparemirror(void)
     read_viewport_height_inputs();
     in_cx(window_bottom);
     in_bx(window_right);
-    load_viewport_left();
+    in_di(window_left);
     in_ax(from_ax() - 100);
     add_viewport_middle();
     in_bx(from_bx() - from_di());
@@ -279,7 +276,7 @@ void preparemirror(void)
         else
             in_cx(from_si());
     }
-    read_chain_mode();
+    set_chain_mode(chainstat);
     mirror_row = from_cx();
     if (!marker_chain_mode())
         goto linear_marker;
@@ -319,10 +316,11 @@ test_marker_plane:
     goto marker_done;
 linear_marker:
     /* Linear video memory stores the marker row contiguously. */
-    load_linear_fill_bounds();
-    subtract_linear_fill_bounds();
-    in_si(from_ax() + 1);
-    load_linear_fill_base();
+    in_ax(window_right);
+    in_di(window_left);
+    in_si(linear_fill_width(from_ax(), from_di()) + 1);
+    load_linear_row();
+    in_ax(frameplace);
     in_ax(from_ax() + from_bp());
     keep_linear_fill_count();
     in_di(from_di() + from_ax());
