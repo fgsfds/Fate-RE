@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 10100,
-  "unique_code_bytes": 297785,
+  "routines": 10101,
+  "unique_code_bytes": 297789,
   "le_pointers": 16558,
   "non_routine_code_spans": [
     {
@@ -3658,6 +3658,16 @@
       "loaded_address": "0x19c07",
       "bytes": 81,
       "le_pointers": 3
+    },
+    {
+      "symbol": "movement_read_sprite_sector_",
+      "object": "movsec.obj",
+      "object_sha256": "45d86673165536ded69743c932afc8ed3cdfa455acdeabc1edead6b44605702d",
+      "sha256": "3c217f79bfd05b531a7027d6f13c24fbbd16b82b3e4a34288180ef7c18fc0bcd",
+      "raw_offset": "0x3f258",
+      "loaded_address": "0x19c58",
+      "bytes": 4,
+      "le_pointers": 0
     },
     {
       "symbol": "path_target_19c5c_",

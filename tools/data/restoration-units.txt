@@ -1053,3 +1053,4 @@ runtime/crt_finalizers crtfinal /4r /s /or /bt=dos
 engine/mspritevline_pixel_stride msprpix
 engine/spritevline_pixel_stride sprpix
 fate/movement_reject_tag_store movrej
+fate/movement_read_sprite_sector movsec
