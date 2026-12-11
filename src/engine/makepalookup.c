@@ -45,12 +45,18 @@ extern void *palette_cache_lock(void);
 /* The build flag is checked in place before jumping to frame cleanup. */
 extern void require_palette_generation(void);
 #pragma aux require_palette_generation = "cmp byte ptr [esp+2ch],0" "je done_palookup" modify exact [];
-extern long tint_validity_mask(void);
-#pragma aux tint_validity_mask = "movsx eax,byte ptr [esp+14h]" "movsx edx,byte ptr [esp+10h]" \
-    "or eax,edx" "movsx edx,byte ptr [esp+28h]" "or eax,edx" "mov edx,eax" "or dl,3fh" \
-    value [edx] modify exact [eax edx];
-extern long tint_mask(void);
-#pragma aux tint_mask = value [eax] modify exact [];
+extern long load_red_green_tints(void);
+#pragma aux load_red_green_tints = "movsx eax,byte ptr [esp+14h]" "movsx edx,byte ptr [esp+10h]" value [eax] modify exact [eax edx];
+extern long load_blue_tint(void);
+#pragma aux load_blue_tint = "movsx edx,byte ptr [esp+28h]" value [edx] modify exact [edx];
+extern long channel_edx(void);
+#pragma aux channel_edx = value [edx] modify exact [];
+extern long channel_ebx(void);
+#pragma aux channel_ebx = value [ebx] modify exact [];
+extern long validate_tint(long mask);
+#pragma aux validate_tint = "or dl,3fh" parm [edx] value [edx] modify exact [edx];
+extern long channel_eax(void);
+#pragma aux channel_eax = value [eax] modify exact [];
 extern void begin_plain_remap(void);
 #pragma aux begin_plain_remap = "mov [esp+8],eax" modify exact [];
 /* Only the existing frame reads remain instructions; table indexing is C. */
@@ -95,39 +101,53 @@ extern void next_palookup_index(void);
 extern long remap_column_index(void);
 #pragma aux remap_column_index = "mov ecx,[esp+8]" value [ecx] modify exact [ecx];
 
-extern void begin_tinted_remap(void);
-#pragma aux begin_tinted_remap = "xor ebx,ebx" "mov esi,dword ptr [ebp*4+palookup]" \
-    "mov [esp+8],ebx" modify exact [ebx esi];
+extern long tint_ebx(long);
+#pragma aux tint_ebx = parm [ebx] value [ebx] modify exact [];
+extern void save_shade_index(long);
+#pragma aux save_shade_index = "mov [esp+8],ebx" parm [ebx] modify exact [];
 extern long tinted_shade_index(void);
 #pragma aux tinted_shade_index = "mov edi,[esp+8]" value [edi] modify exact [edi];
-extern void begin_tinted_shade(void);
-#pragma aux begin_tinted_shade = "mov ax,numpalookups" "movsx ebx,ax" "mov eax,edi" "mov edx,eax" \
-    "sar edx,10h" "shl eax,10h" "idiv ebx" "mov ebp,eax" "xor edi,edi" modify exact [eax ebx edx edi];
+extern short tint_shade_count(void);
+#pragma aux tint_shade_count = "mov ax,numpalookups" value [ax] modify exact [ax];
+extern void set_tint_fraction(long shade, long count);
+#pragma aux set_tint_fraction = "mov edx,eax" "sar edx,10h" "shl eax,10h" "idiv ebx" "mov ebp,eax" "xor edi,edi" \
+    parm [eax] [ebx] modify exact [eax edx edi];
 extern long tinted_color_index(void);
 #pragma aux tinted_color_index = value [edi] modify exact [];
-extern void prepare_tint_color(void);
-#pragma aux prepare_tint_color = "mov eax,[esp+0ch]" "mov al,[edi+eax*1]" "and eax,0ffh" \
-    "mov ecx,eax" "shl ecx,2" "sub ecx,eax" "add ecx,offset palette" modify exact [eax ecx];
-extern void blend_blue_channel(void);
-#pragma aux blend_blue_channel = "xor eax,eax" "mov al,[ecx+2]" "mov [esp],eax" "movsx eax,byte ptr [esp+28h]" \
-    "mov edx,[esp]" "mov ebx,ebp" "sub eax,edx" "imul ebx" "shrd eax,edx,10h" \
-    "mov edx,[esp]" "add edx,eax" modify exact [eax ebx edx];
-extern void blend_green_channel(void);
-#pragma aux blend_green_channel = "xor eax,eax" "mov al,[ecx+1]" "mov [esp+4],eax" "movsx eax,byte ptr [esp+10h]" \
-    "sub eax,[esp+4]" "mov ebx,ebp" "mov [esp],edx" "imul ebx" "shrd eax,edx,10h" \
-    "mov edx,[esp+4]" "add edx,eax" modify exact [eax ebx edx];
-extern void blend_red_channel(void);
-#pragma aux blend_red_channel = "mov cl,[ecx]" "mov [esp+4],edx" "movsx eax,byte ptr [esp+14h]" "and ecx,0ffh" \
-    "sub eax,ecx" "imul ebx" "shrd eax,edx,10h" "mov ebx,[esp]" "mov edx,[esp+4]" "add eax,ecx" "inc edi" \
-    modify exact [eax ebx ecx edx edi];
+extern long tint_eax(long);
+#pragma aux tint_eax = parm [eax] value [eax] modify exact [];
+extern long tint_edx(long);
+#pragma aux tint_edx = parm [edx] value [edx] modify exact [];
+extern long tint_ecx(long);
+#pragma aux tint_ecx = parm [ecx] value [ecx] modify exact [];
+extern long tint_fraction(void);
+#pragma aux tint_fraction = "mov ebx,ebp" value [ebx] modify exact [ebx];
+extern long scale_channel(long delta, long fraction);
+#pragma aux scale_channel = "imul ebx" "shrd eax,edx,10h" parm [eax] [ebx] value [eax] modify exact [eax edx];
+extern long remapped_index(void);
+#pragma aux remapped_index = "mov eax,[esp+0ch]" "mov al,[edi+eax*1]" value [eax] modify exact [eax];
+extern long blue_target(long source);
+#pragma aux blue_target = "mov [esp],eax" "movsx eax,byte ptr [esp+28h]" parm [eax] value [eax] modify exact [eax];
+extern long saved_blue(void);
+#pragma aux saved_blue = "mov edx,[esp]" value [edx] modify exact [edx];
+extern long green_delta(long source);
+#pragma aux green_delta = "mov [esp+4],eax" "movsx eax,byte ptr [esp+10h]" "sub eax,[esp+4]" parm [eax] value [eax] modify exact [eax];
+extern void save_blue_result(long blue);
+#pragma aux save_blue_result = "mov [esp],edx" parm [edx] modify exact [];
+extern long saved_green(void);
+#pragma aux saved_green = "mov edx,[esp+4]" value [edx] modify exact [edx];
+extern long red_target(long green);
+#pragma aux red_target = "mov cl,[ecx]" "mov [esp+4],edx" "movsx eax,byte ptr [esp+14h]" parm [edx] value [eax] modify exact [eax ecx];
+extern void load_blended_channels(void);
+#pragma aux load_blended_channels = "mov ebx,[esp]" "mov edx,[esp+4]" modify exact [ebx edx];
+extern void advance_color(long red);
+#pragma aux advance_color = "inc edi" parm [eax] modify exact [edi];
 extern long tinted_red(void);
 #pragma aux tinted_red = value [eax] modify exact [];
 extern long tinted_green(void);
 #pragma aux tinted_green = value [edx] modify exact [];
 extern long tinted_blue(void);
 #pragma aux tinted_blue = value [ebx] modify exact [];
-extern void next_tinted_output(void);
-#pragma aux next_tinted_output = "inc esi" modify exact [esi];
 extern void discard_palette_frame(void);
 #pragma aux discard_palette_frame = "add esp,18h" modify exact [];
 #pragma aux makepalookup modify exact [eax ebx ecx edx esi edi];
@@ -154,9 +174,14 @@ void makepalookup(long slot, const unsigned char *remap, int r, int g, int b, in
         }
     }
     require_palette_generation();
-    if (tint_validity_mask() != 63)
+    /* Each signed tint must fit in six bits. Keep the unmodified mask for
+     * the zero-tint shortcut and the plain remap's initial column. */
+    value = load_red_green_tints();
+    value = tint_eax(value | channel_edx());
+    value = tint_eax(value | load_blue_tint());
+    if (validate_tint(value) != 63)
         goto done;
-    if (tint_mask())
+    if (channel_eax())
         goto tinted;
 
     /* An untinted remap copies the matching columns from the base shade table. */
@@ -193,19 +218,46 @@ check_remap_column:;
 
 tinted:
     /* Each shade interpolates the remapped color toward the tint in 16.16. */
-    begin_tinted_remap();
+    value = tint_ebx(0);
+    set_plain_output_address((unsigned long)palookup[current_palookup_slot()]);
+    save_shade_index(value);
     goto check_tinted_shade;
     do {
-        begin_tinted_shade();
+        value = tint_ebx(tint_shade_count());
+        set_tint_fraction(shade, value);
         goto check_tinted_color;
         do {
-            prepare_tint_color();
-            blend_blue_channel();
-            blend_green_channel();
-            blend_red_channel();
+            long index, offset, source, target, delta, fraction, blue, green;
+            unsigned char *rgb;
+
+            index = tint_eax(remapped_index() & 255);
+            offset = tint_ecx(index);
+            offset = tint_ecx(offset << 2);
+            offset = tint_ecx(offset - index);
+            rgb = (unsigned char *)tint_ecx((long)(palette + offset));
+
+            target = blue_target(rgb[2]);
+            /* EDX holds the original blue until the signed multiply. */
+            saved_blue();
+            fraction = tint_fraction();
+            delta = scale_channel(target - channel_edx(), fraction);
+            blue = tint_edx(saved_blue() + delta);
+
+            delta = green_delta(rgb[1]);
+            fraction = tint_fraction();
+            save_blue_result(blue);
+            delta = scale_channel(delta, fraction);
+            green = tint_edx(saved_green() + delta);
+
+            /* The green multiply leaves the 16.16 fraction in EBX. */
+            target = red_target(green);
+            source = tint_ecx(plain_source_address() & 255);
+            scale_channel(target - source, channel_ebx());
+            load_blended_channels();
+            advance_color(channel_eax() + source);
             pixel = (unsigned char)getclosestcol(tinted_red(), tinted_green(), tinted_blue());
             *palookup_output() = pixel;
-            next_tinted_output();
+            set_plain_output_address(plain_output_address() + 1);
 check_tinted_color:;
         } while (tinted_color_index() < 256);
         next_palookup_index();
