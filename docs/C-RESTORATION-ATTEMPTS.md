@@ -74,6 +74,13 @@ before repeating a matrix.
 - **`__MemAllocator` success slice:** Ghidra recovered the 75-byte list-split/unlink path, but Watcom's C public begins with a frame and register moves instead of the live-register entry bytes; `__declspec(naked)` is unsupported and declaring EBP modified fails E1122. Do not retry this mid-function ABI as a standalone public; model the full entry/DS contract or use a placement with a verified owning prologue. `work/memallocator-ghidra/`, `work/memallocator-candidate/`.
 ## Runtime, DOS and audio
 
+- **`step_cga_up` (31-byte body):** C return type `unsigned short` is rejected for `[edi]` (E1121); a pointer/union
+  overlay emits 36 bytes and saves EAX/EDX, while the target operates on DI,
+  preserves upper EDI, and saves only EBX. Further C trials need a credible way
+  to hold the bank bit in EBX and keep low-word operations in EDI.
+  `work/cga-step-cprobe5/`.
+
+
 - **`arctangent` (182 B, zero LE fixups):** C drafts do not match; the
   CH-preserving version emits 169 B and starts with `push ecx` instead of
   `push edi`. Retry only after resolving the register/stack-home mismatch.
