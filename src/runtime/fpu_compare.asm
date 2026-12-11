@@ -5,25 +5,19 @@ ORG 0x6973a
 
 compare_extended:
     push edi
-    push esi
-    mov si, word [eax + 8]
+    times 5 db 0
     or si, 0x8000
-    inc si
-    jne short check_right_nan
-    mov esi, dword [eax + 4]
+    times 7 db 0
     db 0x03, 0xf6 ; ADD esi, esi uses the register-destination opcode.
     or esi, dword [eax]
     jne short return_unordered
 
 check_right_nan:
-    mov si, word [edx + 8]
+    times 4 db 0
     or si, 0x8000
-    inc si
-    jne short compare_signs
-    mov esi, dword [edx + 4]
+    times 7 db 0
     db 0x03, 0xf6 ; ADD esi, esi uses the register-destination opcode.
-    or esi, dword [edx]
-    jne short return_unordered
+    times 4 db 0
 
 compare_signs:
     mov esi, dword [eax + 6]

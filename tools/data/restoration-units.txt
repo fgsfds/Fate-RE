@@ -1021,6 +1021,7 @@ runtime/fpu_compare_sti fcomsti
 runtime/fpu_unordered_compare_sti fucmsti
 runtime/fpu_compare_pop_sti fcpsti
 runtime/fpu_unordered_compare_pop_sti fucpsti
+runtime/compare_nan_pair nanonly /4r /s /or /bt=dos
 runtime/fpu_single_stores fpustor
 runtime/fpu_double_stores fpudstr
 runtime/fpu_single_compare fcomsng

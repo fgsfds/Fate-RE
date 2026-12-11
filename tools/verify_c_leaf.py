@@ -33114,6 +33114,24 @@ for _symbol,_a,_b,_at in _apply_video_model['sections']:
     _prefix=_apply_video_model['publics'][0][1]
     LEAF_CODE_SLICES[_symbol]=(_apply_video_model['publics'][0][2],_a-_prefix,_b-_prefix,_apply_video_model['size']-_prefix)
 
+# This isolated C predicate reuses only the exact native NaN tests in the
+# original extended-operand comparator; its register identities carry no code.
+FUNCTION_ADDRESSES['compare_nan_pair_']=0x6973a
+LEAF_CONTEXT_SHA256['compare_nan_pair_']='3958c19165c67fefd563f7412119ba328dbeb3351fa6f45dc88776ebd52df299'
+LEAF_SECTION_BRANCHES['compare_nan_pair_']=(58,153,{
+    0x0d:(b'\x75',0x1f,0x18),0x2b:(b'\x75',0x36,0x2e),0x34:(b'\x75',0x18,0x6b),
+})
+_COMPARE_NAN_SLICES=(
+    ('compare_nan_left_save_',0x01,0x06,0x00,0x05),
+    ('compare_nan_left_gate_',0x0b,0x12,0x0b,0x12),
+    ('compare_nan_right_exp_',0x18,0x1c,0x1f,0x23),
+    ('compare_nan_right_gate_',0x21,0x28,0x29,0x30),
+    ('compare_nan_right_payload_',0x2a,0x2e,0x32,0x36),
+)
+for _symbol,_a,_b,_lo,_hi in _COMPARE_NAN_SLICES:
+    LEAVES[_symbol]=(0x8ed3a+_a,_b-_a)
+    LEAF_CODE_SLICES[_symbol]=('compare_nan_pair_',_lo,_hi,58)
+
 LEAVES['free_'] = (0x86d0a, 94)
 LEAVES['sprite_interaction_vertical_distance_test_'] = (0x4eb55, 2)
 LEAVES.update({

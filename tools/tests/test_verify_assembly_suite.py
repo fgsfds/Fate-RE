@@ -275,6 +275,17 @@ class DestinationResetSplitTests(unittest.TestCase):
         self.assertEqual(suite._native_c_store_c_fixups['initialize_destination'], expected)
 
 
+class ExtendedComparatorSplitTests(unittest.TestCase):
+    def test_nan_predicates_transfer_native_slices_and_keep_assembly_gaps(self):
+        rows = [row for row in suite.ROUTINES
+                if row[0].startswith('compare_extended_retained_')]
+        self.assertEqual(sorted((row[3], row[4]) for row in rows), [
+            (0x6973a, 1), (0x69740, 5), (0x6974c, 6),
+            (0x69756, 5), (0x69762, 2), (0x69768, 107),
+        ])
+        self.assertEqual(sum(len(row[5]) for row in rows), 0)
+
+
 class HorizontalLineSizeSplitTests(unittest.TestCase):
     def test_c_store_spans_transfer_every_code_fixup_and_keep_asm_gaps(self):
         expected = {
