@@ -1,7 +1,7 @@
 /* Build Engine & Tools copyright (c) 1993-1997 Ken Silverman. See BUILDLIC.TXT. */
 
 extern unsigned char sector[];
-extern unsigned short sqrtable[];
+#include "slpsqrt.h"
 
 /* Preserve the frame used by the shared return and resolve the sector. */
 extern void begin_combined_height(short sector_index, long x, long y, long *ceiling);
@@ -55,16 +55,8 @@ extern unsigned long save_dx(unsigned long);
 #pragma aux save_dx = "mov [esp+16],edx" parm [edx] value [edx] modify exact [];
 extern void set_square(unsigned long, unsigned long, const slope_wall *);
 #pragma aux set_square = "test eax,eax" "jns square_ready" "neg eax" "square_ready:" parm [eax] [edi] [esi] modify exact [eax];
-extern long combined_wall_squared(void);
-#pragma aux combined_wall_squared = value [eax] modify exact [];
 extern signed char combined_sqrt_width(long square);
 #pragma aux combined_sqrt_width = "bsr ecx,eax" parm [eax] value [cl] modify exact [ecx];
-extern long load_combined_sqrt(long index);
-#pragma aux load_combined_sqrt = "movzx eax,word ptr [eax*2+sqrtable]" parm [eax] value [eax] modify exact [eax];
-extern long shrink_combined_square(void);
-#pragma aux shrink_combined_square = "sub cl,9" "and cl,0feh" "sar eax,cl" value [eax] modify exact [eax ecx];
-extern long expand_combined_root(long root);
-#pragma aux expand_combined_root = "sar cl,1" "shl eax,cl" parm [eax] value [eax] modify exact [eax ecx];
 extern long save_combined_length(long root);
 #pragma aux save_combined_length = "mov [esp+12],eax" parm [eax] value [eax] modify exact [];
 /* The square root leaves the wall and its Y delta live in ESI and EDI. */
@@ -128,10 +120,7 @@ void getzsofslope(short sector_index, long x, long y, long *ceiling, long *floor
     dy = slope_edi(slope_edi(end->y) - y0);
     set_square(dy * dy + squared_x, dy, start);
     /* The table is exact for small squares. Normalize larger squares first. */
-    if (combined_sqrt_width(combined_wall_squared()) < 11)
-        root = load_combined_sqrt(combined_wall_squared());
-    else
-        root = expand_combined_root(load_combined_sqrt(shrink_combined_square()));
+    LOOKUP_ROOT(combined_sqrt_width(square_value()), root);
     distance = save_combined_length((root >> 10) << 5);
     if (distance == 0)
         goto done;
