@@ -289,15 +289,15 @@ def bind_production(exe,build,*,stop=699,asm=None):
             assert not fields and code==original[phase['address']-START:phase['address']-START+len(code)]
             v.verify_leaf_relocations(code,data,pointers,phase['address'],code_bindings=fields)
             install(phase['address'],code);C_sites+=len(data)
-    assembly=((asm or build/'asm')/'collect_input.bin').read_bytes();assert len(assembly)==1046
+    assembly=((asm or build/'asm')/'collect_input.bin').read_bytes();assert len(assembly)==999
     for row in layout['retained']:
         code=assembly[row['binary_offset']:row['binary_offset']+row['size']]
         assert code==original[row['address']-START:row['address']-START+row['size']]
         assert {site-row['address']:target for site,target in pointers.between(row['address'],row['address']+row['size'])}=={int(k):value for k,value in row['fixups'].items()}
         install(row['address'],code)
-    assert len(covered)==SIZE and output==original and C_sites==200
+    assert len(covered)==SIZE and output==original and C_sites==204
     fields={};natural,data=v.bind_leaf_details(blob,group.PUBLIC,layout['DATA'],address=START,functions=functions(),code_bindings=fields)
-    assert not fields and len(natural)==1300 and len(data)==121
+    assert not fields and len(natural)==1297 and len(data)==121
     sites={site-START:target for site,target in pointers.between(START,START+stop)}
     if stop==699:assert len(sites)==73
     return blob,bytes(original[:stop]),bytes(output[:stop]),natural,sites,{off:DATA_BASE+target for off,target in data.items()}
@@ -316,7 +316,7 @@ def context_controls(blob):
         controls.append(label)
     unchanged,changed=rewrite_fixup(blob,lambda f:False,lambda f:f)
     assert not changed and bind(unchanged)==bind(blob)
-    for label,off in [('private_save',0),('excluded_index_producer',18),('excluded_return',1299)]:
+    for label,off in [('private_save',0),('excluded_index_producer',18),('excluded_return',group.LAYOUT['context']['size']-1)]:
         reject(label,mutate_public_byte(blob,group.PUBLIC,off),'complete context digest')
     _,_,names,_,fixups=v.parsed_leaf_object(blob);excluded=next(f for f in fixups if f.offset==19)
     other=next(n for n in range(1,len(names)) if n!=excluded.target[1])
@@ -398,7 +398,7 @@ def main():
         assert str(error).startswith('Original LE relocation sites or targets differ from bound leaf:'),str(error)
         controls.append('DATA_as_CODE')
     else:raise AssertionError('Input DATA-as-CODE mutation escaped')
-    report=dict(status='PASS',placed_c_bytes=398,DATA_sites=42,branches=24,cases=len(all_cases),branch_outcomes={hex(START+k):sorted(v) for k,v in outcomes.items()},code_metadata_controls=controls,context_controls=context_controls(blob),
+    report=dict(status='PASS',placed_c_bytes=445,DATA_sites=46,branches=24,cases=len(all_cases),branch_outcomes={hex(START+k):sorted(v) for k,v in outcomes.items()},code_metadata_controls=controls,context_controls=context_controls(blob),
         scope='Independent stable-memory model for one-shot toggle and ordered selection eligibility. Original and placed prefixes retain six saves; the private prefix retains five and stops at keyboard-motion entry. All ordered writes, key bytes, mode/selection, entry EAX, exit GPRs, guarded frames and defined EFLAGS mask0x8c5 agree. No keyboard/mouse continuation, interrupt interleavings or full collect_input C claim.')
     args.output.write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))
 

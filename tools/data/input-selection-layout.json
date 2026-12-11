@@ -2,8 +2,8 @@
   "context": {
     "object": "inpsel",
     "public": "collect_input_mouse_",
-    "size": 1300,
-    "sha256": "90de9d96c198a7ca1cc03555ba5d4cee3fb3f390eae9f3657377a6f1ef55b57e",
+    "size": 1297,
+    "sha256": "231d1cf4d32f95566d7d11e78f72328b5c6d3a09d8b5920389903162e955e35f",
     "publics": [
       [
         1,
@@ -15,7 +15,7 @@
       [
         1,
         "CODE",
-        1300
+        1297
       ],
       [
         2,
@@ -45,7 +45,7 @@
       ],
       [
         153,
-        "2914050000070201"
+        "2911050000070201"
       ],
       [
         150,
@@ -1576,7 +1576,7 @@
         ],
         [
           1,
-          797,
+          802,
           4,
           9,
           false,
@@ -1593,7 +1593,7 @@
         ],
         [
           1,
-          804,
+          809,
           4,
           9,
           false,
@@ -1610,7 +1610,7 @@
         ],
         [
           1,
-          810,
+          815,
           4,
           9,
           false,
@@ -1627,7 +1627,7 @@
         ],
         [
           1,
-          818,
+          823,
           4,
           9,
           false,
@@ -1644,7 +1644,7 @@
         ],
         [
           1,
-          836,
+          841,
           4,
           9,
           false,
@@ -1661,7 +1661,7 @@
         ],
         [
           1,
-          843,
+          848,
           4,
           9,
           false,
@@ -1678,7 +1678,7 @@
         ],
         [
           1,
-          849,
+          854,
           4,
           9,
           false,
@@ -1695,7 +1695,7 @@
         ],
         [
           1,
-          858,
+          863,
           4,
           9,
           false,
@@ -1712,7 +1712,7 @@
         ],
         [
           1,
-          871,
+          876,
           4,
           9,
           false,
@@ -1729,7 +1729,7 @@
         ],
         [
           1,
-          877,
+          882,
           4,
           9,
           false,
@@ -1746,7 +1746,7 @@
         ],
         [
           1,
-          890,
+          895,
           4,
           9,
           false,
@@ -1763,7 +1763,7 @@
         ],
         [
           1,
-          897,
+          902,
           4,
           9,
           false,
@@ -1780,7 +1780,7 @@
         ],
         [
           1,
-          903,
+          908,
           4,
           9,
           false,
@@ -1797,7 +1797,7 @@
         ],
         [
           1,
-          912,
+          917,
           4,
           9,
           false,
@@ -1814,7 +1814,7 @@
         ],
         [
           1,
-          925,
+          930,
           4,
           9,
           false,
@@ -1831,7 +1831,7 @@
         ],
         [
           1,
-          937,
+          942,
           4,
           9,
           false,
@@ -1848,7 +1848,7 @@
         ],
         [
           1,
-          953,
+          958,
           4,
           9,
           false,
@@ -1865,7 +1865,7 @@
         ],
         [
           1,
-          958,
+          963,
           4,
           9,
           false,
@@ -1916,7 +1916,7 @@
         ],
         [
           1,
-          1010,
+          1005,
           4,
           9,
           false,
@@ -1933,7 +1933,7 @@
         ],
         [
           1,
-          1016,
+          1011,
           4,
           9,
           false,
@@ -1950,7 +1950,7 @@
         ],
         [
           1,
-          1034,
+          1029,
           4,
           9,
           false,
@@ -1967,7 +1967,7 @@
         ],
         [
           1,
-          1040,
+          1035,
           4,
           9,
           false,
@@ -1984,7 +1984,7 @@
         ],
         [
           1,
-          1058,
+          1053,
           4,
           9,
           false,
@@ -2001,7 +2001,7 @@
         ],
         [
           1,
-          1064,
+          1059,
           4,
           9,
           false,
@@ -2018,7 +2018,7 @@
         ],
         [
           1,
-          1087,
+          1082,
           4,
           9,
           false,
@@ -2035,7 +2035,24 @@
         ],
         [
           1,
-          1093,
+          1088,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            38
+          ],
+          0,
+          "_keyboard_forward"
+        ],
+        [
+          1,
+          1111,
           4,
           9,
           false,
@@ -2069,7 +2086,7 @@
         ],
         [
           1,
-          1121,
+          1136,
           4,
           9,
           false,
@@ -2086,24 +2103,7 @@
         ],
         [
           1,
-          1141,
-          4,
-          9,
-          false,
-          [
-            1,
-            2
-          ],
-          [
-            2,
-            38
-          ],
-          0,
-          "_keyboard_forward"
-        ],
-        [
-          1,
-          1166,
+          1161,
           4,
           9,
           false,
@@ -2120,7 +2120,7 @@
         ],
         [
           1,
-          1174,
+          1169,
           4,
           9,
           false,
@@ -2137,7 +2137,7 @@
         ],
         [
           1,
-          1199,
+          1194,
           4,
           9,
           false,
@@ -2154,7 +2154,7 @@
         ],
         [
           1,
-          1226,
+          1223,
           4,
           9,
           false,
@@ -2171,7 +2171,7 @@
         ],
         [
           1,
-          1234,
+          1231,
           4,
           9,
           false,
@@ -2188,7 +2188,7 @@
         ],
         [
           1,
-          1259,
+          1256,
           4,
           9,
           false,
@@ -2205,7 +2205,7 @@
         ],
         [
           1,
-          1290,
+          1287,
           4,
           9,
           false,
@@ -2308,44 +2308,44 @@
       "754": 0,
       "763": 0,
       "779": 0,
-      "797": 0,
-      "804": 0,
-      "810": 0,
-      "818": 0,
-      "836": 0,
-      "843": 0,
-      "849": 0,
-      "858": 0,
-      "871": 0,
-      "877": 0,
-      "890": 0,
-      "897": 0,
-      "903": 0,
-      "912": 0,
-      "925": 0,
-      "937": 0,
-      "953": 0,
+      "802": 0,
+      "809": 0,
+      "815": 0,
+      "823": 0,
+      "841": 0,
+      "848": 0,
+      "854": 0,
+      "863": 0,
+      "876": 0,
+      "882": 0,
+      "895": 0,
+      "902": 0,
+      "908": 0,
+      "917": 0,
+      "930": 0,
+      "942": 0,
       "958": 0,
+      "963": 0,
       "981": 0,
       "987": 0,
-      "1010": 0,
-      "1016": 0,
-      "1034": 0,
-      "1040": 0,
-      "1058": 0,
-      "1064": 0,
-      "1087": 0,
-      "1093": 0,
+      "1005": 0,
+      "1011": 0,
+      "1029": 0,
+      "1035": 0,
+      "1053": 0,
+      "1059": 0,
+      "1082": 0,
+      "1088": 0,
+      "1111": 0,
       "1116": 0,
-      "1121": 0,
-      "1141": 0,
-      "1166": 0,
-      "1174": 0,
-      "1199": 0,
-      "1226": 0,
-      "1234": 0,
-      "1259": 0,
-      "1290": 0
+      "1136": 0,
+      "1161": 0,
+      "1169": 0,
+      "1194": 0,
+      "1223": 0,
+      "1231": 0,
+      "1256": 0,
+      "1287": 0
     },
     "fixups": {
       "7": [
@@ -2773,92 +2773,92 @@
         false,
         0
       ],
-      "797": [
+      "802": [
         "_keyboard_forward",
         false,
         0
       ],
-      "804": [
+      "809": [
         "_key_backward",
         false,
         0
       ],
-      "810": [
+      "815": [
         "_key_state",
         false,
         0
       ],
-      "818": [
+      "823": [
         "_keyboard_forward",
         false,
         0
       ],
-      "836": [
+      "841": [
         "_keyboard_forward",
         false,
         0
       ],
-      "843": [
+      "848": [
         "_key_strafe_left",
         false,
         0
       ],
-      "849": [
+      "854": [
         "_key_state",
         false,
         0
       ],
-      "858": [
+      "863": [
         "_strafe_step",
         false,
         0
       ],
-      "871": [
+      "876": [
         "_keyboard_strafe",
         false,
         0
       ],
-      "877": [
+      "882": [
         "_strafe_limit",
         false,
         0
       ],
-      "890": [
+      "895": [
         "_keyboard_strafe",
         false,
         0
       ],
-      "897": [
+      "902": [
         "_key_strafe_right",
         false,
         0
       ],
-      "903": [
+      "908": [
         "_key_state",
         false,
         0
       ],
-      "912": [
+      "917": [
         "_strafe_step",
         false,
         0
       ],
-      "925": [
+      "930": [
         "_keyboard_strafe",
         false,
         0
       ],
-      "937": [
+      "942": [
         "_strafe_limit",
         false,
         0
       ],
-      "953": [
+      "958": [
         "_keyboard_strafe",
         false,
         0
       ],
-      "958": [
+      "963": [
         "_keyboard_turn",
         false,
         0
@@ -2873,42 +2873,47 @@
         false,
         0
       ],
-      "1010": [
+      "1005": [
         "_keyboard_turn",
         false,
         0
       ],
-      "1016": [
+      "1011": [
         "_keyboard_strafe",
         false,
         0
       ],
-      "1034": [
+      "1029": [
         "_keyboard_strafe",
         false,
         0
       ],
-      "1040": [
+      "1035": [
         "_keyboard_strafe",
         false,
         0
       ],
-      "1058": [
+      "1053": [
         "_keyboard_strafe",
         false,
         0
       ],
-      "1064": [
+      "1059": [
         "_keyboard_forward",
         false,
         0
       ],
-      "1087": [
+      "1082": [
         "_keyboard_forward",
         false,
         0
       ],
-      "1093": [
+      "1088": [
+        "_keyboard_forward",
+        false,
+        0
+      ],
+      "1111": [
         "_keyboard_forward",
         false,
         0
@@ -2918,47 +2923,42 @@
         false,
         0
       ],
-      "1121": [
+      "1136": [
         "_keyboard_forward",
         false,
         0
       ],
-      "1141": [
-        "_keyboard_forward",
-        false,
-        0
-      ],
-      "1166": [
+      "1161": [
         "_keyboard_strafe",
         false,
         0
       ],
-      "1174": [
+      "1169": [
         "_input_forward",
         false,
         0
       ],
-      "1199": [
+      "1194": [
         "_keyboard_strafe",
         false,
         0
       ],
-      "1226": [
+      "1223": [
         "_keyboard_turn",
         false,
         0
       ],
-      "1234": [
+      "1231": [
         "_input_strafe",
         false,
         0
       ],
-      "1259": [
+      "1256": [
         "_keyboard_turn",
         false,
         0
       ],
-      "1290": [
+      "1287": [
         "_input_turn",
         false,
         0
@@ -3016,8 +3016,8 @@
   "original_address": 185626,
   "original_size": 3097,
   "prefix_size": 699,
-  "selected_bytes": 817,
-  "assembly_size": 1046,
+  "selected_bytes": 864,
+  "assembly_size": 999,
   "phases": [
     {
       "public": "collect_input_mouse_",
@@ -3189,15 +3189,22 @@
     },
     {
       "symbol": "input_mouse_backward_",
-      "begin": 801,
-      "end": 840,
+      "begin": 806,
+      "end": 845,
       "address": 186423,
       "public": "collect_input_mouse_"
     },
     {
+      "public": "collect_input_mouse_",
+      "begin": 962,
+      "end": 1009,
+      "address": 186574,
+      "symbol": "input_selection_turn_decay_"
+    },
+    {
       "symbol": "input_mouse_strafe_decay_",
-      "begin": 1014,
-      "end": 1062,
+      "begin": 1009,
+      "end": 1057,
       "address": 186621,
       "public": "collect_input_mouse_"
     }
@@ -3248,22 +3255,10 @@
       }
     },
     {
-      "symbol": "input_selection_retained_3_tail",
-      "address": 186574,
-      "size": 47,
-      "binary_offset": 128,
-      "fixups": {
-        "1": 1011948,
-        "19": 1011948,
-        "25": 1011948,
-        "43": 1011948
-      }
-    },
-    {
       "symbol": "input_selection_retained_4",
       "address": 186669,
       "size": 238,
-      "binary_offset": 175,
+      "binary_offset": 128,
       "fixups": {
         "2": 1011944,
         "20": 1011944,
@@ -3286,7 +3281,7 @@
       "symbol": "input_selection_retained_5",
       "address": 187134,
       "size": 59,
-      "binary_offset": 413,
+      "binary_offset": 366,
       "fixups": {
         "3": 1040098,
         "27": 539621,
@@ -3297,7 +3292,7 @@
       "symbol": "input_selection_retained_6",
       "address": 187295,
       "size": 62,
-      "binary_offset": 472,
+      "binary_offset": 425,
       "fixups": {
         "16": 535536,
         "38": 535536,
@@ -3308,7 +3303,7 @@
       "symbol": "input_selection_retained_7",
       "address": 187440,
       "size": 45,
-      "binary_offset": 534,
+      "binary_offset": 487,
       "fixups": {
         "3": 535548,
         "13": 1040090,
@@ -3321,7 +3316,7 @@
       "symbol": "input_selection_retained_8",
       "address": 187551,
       "size": 21,
-      "binary_offset": 579,
+      "binary_offset": 532,
       "fixups": {
         "4": 603714,
         "10": 948540
@@ -3331,14 +3326,14 @@
       "symbol": "input_selection_retained_9",
       "address": 187669,
       "size": 9,
-      "binary_offset": 600,
+      "binary_offset": 553,
       "fixups": {}
     },
     {
       "symbol": "input_selection_retained_10",
       "address": 187720,
       "size": 196,
-      "binary_offset": 609,
+      "binary_offset": 562,
       "fixups": {
         "8": 929676,
         "17": 929676,
@@ -3357,14 +3352,14 @@
       "symbol": "input_selection_retained_11",
       "address": 187964,
       "size": 2,
-      "binary_offset": 805,
+      "binary_offset": 758,
       "fixups": {}
     },
     {
       "symbol": "input_selection_retained_12",
       "address": 188109,
       "size": 73,
-      "binary_offset": 807,
+      "binary_offset": 760,
       "fixups": {
         "2": 948540,
         "18": 603719,
@@ -3379,7 +3374,7 @@
       "symbol": "input_selection_retained_13",
       "address": 188262,
       "size": 92,
-      "binary_offset": 880,
+      "binary_offset": 833,
       "fixups": {
         "2": 1069712,
         "13": 1040124,
@@ -3394,7 +3389,7 @@
       "symbol": "input_selection_retained_14",
       "address": 188413,
       "size": 71,
-      "binary_offset": 972,
+      "binary_offset": 925,
       "fixups": {
         "3": 603715,
         "9": 948540,
@@ -3410,14 +3405,14 @@
       "symbol": "input_selection_retained_15",
       "address": 188540,
       "size": 2,
-      "binary_offset": 1043,
+      "binary_offset": 996,
       "fixups": {}
     },
     {
       "symbol": "input_selection_retained_16",
       "address": 188716,
       "size": 1,
-      "binary_offset": 1045,
+      "binary_offset": 998,
       "fixups": {}
     }
   ],
@@ -4259,132 +4254,212 @@
     },
     {
       "original": 186423,
-      "private": 801,
+      "private": 806,
       "size": 2
     },
     {
       "original": 186425,
-      "private": 803,
+      "private": 808,
       "size": 5
     },
     {
       "original": 186430,
-      "private": 808,
+      "private": 813,
       "size": 7
     },
     {
       "original": 186437,
-      "private": 815,
+      "private": 820,
       "size": 2
     },
     {
       "original": 186439,
-      "private": 817,
+      "private": 822,
       "size": 5
     },
     {
       "original": 186444,
-      "private": 822,
+      "private": 827,
       "size": 3
     },
     {
       "original": 186447,
-      "private": 825,
+      "private": 830,
       "size": 3
     },
     {
       "original": 186450,
-      "private": 828,
+      "private": 833,
       "size": 2
     },
     {
       "original": 186452,
-      "private": 830,
-      "size": 5
-    },
-    {
-      "original": 186457,
       "private": 835,
       "size": 5
     },
     {
+      "original": 186457,
+      "private": 840,
+      "size": 5
+    },
+    {
+      "original": 186574,
+      "private": 962,
+      "size": 5
+    },
+    {
+      "original": 186579,
+      "private": 967,
+      "size": 2
+    },
+    {
+      "original": 186581,
+      "private": 969,
+      "size": 2
+    },
+    {
+      "original": 186583,
+      "private": 971,
+      "size": 3
+    },
+    {
+      "original": 186586,
+      "private": 974,
+      "size": 2
+    },
+    {
+      "original": 186588,
+      "private": 976,
+      "size": 2
+    },
+    {
+      "original": 186590,
+      "private": 978,
+      "size": 2
+    },
+    {
+      "original": 186592,
+      "private": 980,
+      "size": 5
+    },
+    {
+      "original": 186597,
+      "private": 985,
+      "size": 6
+    },
+    {
+      "original": 186603,
+      "private": 991,
+      "size": 2
+    },
+    {
+      "original": 186605,
+      "private": 993,
+      "size": 2
+    },
+    {
+      "original": 186607,
+      "private": 995,
+      "size": 3
+    },
+    {
+      "original": 186610,
+      "private": 998,
+      "size": 2
+    },
+    {
+      "original": 186612,
+      "private": 1000,
+      "size": 2
+    },
+    {
+      "original": 186614,
+      "private": 1002,
+      "size": 2
+    },
+    {
+      "original": 186616,
+      "private": 1004,
+      "size": 5
+    },
+    {
       "original": 186621,
-      "private": 1014,
+      "private": 1009,
       "size": 6
     },
     {
       "original": 186627,
-      "private": 1020,
+      "private": 1015,
       "size": 2
     },
     {
       "original": 186629,
-      "private": 1022,
+      "private": 1017,
       "size": 2
     },
     {
       "original": 186631,
-      "private": 1024,
+      "private": 1019,
       "size": 3
     },
     {
       "original": 186634,
-      "private": 1027,
+      "private": 1022,
       "size": 2
     },
     {
       "original": 186636,
-      "private": 1029,
+      "private": 1024,
       "size": 2
     },
     {
       "original": 186638,
-      "private": 1031,
+      "private": 1026,
       "size": 2
     },
     {
       "original": 186640,
-      "private": 1033,
+      "private": 1028,
       "size": 5
     },
     {
       "original": 186645,
-      "private": 1038,
+      "private": 1033,
       "size": 6
     },
     {
       "original": 186651,
-      "private": 1044,
+      "private": 1039,
       "size": 2
     },
     {
       "original": 186653,
-      "private": 1046,
+      "private": 1041,
       "size": 2
     },
     {
       "original": 186655,
-      "private": 1048,
+      "private": 1043,
       "size": 3
     },
     {
       "original": 186658,
-      "private": 1051,
+      "private": 1046,
       "size": 2
     },
     {
       "original": 186660,
-      "private": 1053,
+      "private": 1048,
       "size": 2
     },
     {
       "original": 186662,
-      "private": 1055,
+      "private": 1050,
       "size": 2
     },
     {
       "original": 186664,
-      "private": 1057,
+      "private": 1052,
       "size": 5
     }
   ],
@@ -4599,39 +4674,59 @@
       701,
       699
     ],
-    "815": [
+    "820": [
       "76",
-      840,
+      845,
       836
     ],
-    "828": [
+    "833": [
       "7f",
-      835,
+      840,
       831
     ],
-    "1022": [
+    "969": [
       "7d",
-      1038,
+      985,
+      971
+    ],
+    "976": [
+      "7c",
+      980,
+      966
+    ],
+    "993": [
+      "7e",
+      1009,
+      995
+    ],
+    "1000": [
+      "7f",
+      1004,
+      990
+    ],
+    "1017": [
+      "7d",
+      1033,
       1019
     ],
-    "1029": [
+    "1024": [
       "7c",
-      1033,
+      1028,
       1014
     ],
-    "1046": [
+    "1041": [
       "7e",
-      1062,
+      1057,
       1043
     ],
-    "1053": [
+    "1048": [
       "7f",
-      1057,
+      1052,
       1038
     ]
   },
   "cursor_context_file": "input-cursor-layout.json",
-  "combined_selected_bytes": 2051,
+  "combined_selected_bytes": 2098,
   "actions_context_file": "input-actions-layout.json",
   "fifo_context_file": "input-fifo-layout.json",
   "clamp_context_file": "input-clamp-layout.json"

@@ -97,12 +97,12 @@ def main():
     GET,SCALE=0x54424,0x3a96d
     blob,original,placed,private,sites,private_sites=bind_production(exe,args.build,stop=0x4ef,asm=args.asm)
     validate_layout(group.LAYOUT,original,private)
-    ranges=((699,743,701,745),(797,836,801,840),(995,1043,1014,1062))
+    ranges=((699,743,701,745),(797,836,806,845),(948,995,962,1009),(995,1043,1009,1057))
     old,new=decode(original),decode(private)
 
     def validate(layout):
         assert layout['CODE']=={'getmousevalues_':GET,'scale_mouse_':SCALE},'mouse call targets'
-        assert layout['selected_bytes']==817 and layout['assembly_size']==1046
+        assert layout['selected_bytes']==864 and layout['assembly_size']==999
         records={int(k):value for k,value in layout['branches'].items()}
         selected=[r for r in layout['instructions'] if r['original']>=POLL]
         mapping={};owned=[];sources=[]
@@ -156,7 +156,7 @@ def main():
     class Replay:
         def __init__(self,code,private=False):
             self.begin=START+701 if private else POLL
-            self.end=START+1294 if private else END
+            self.end=START+1291 if private else END
             self.returns=[START+730,START+745] if private else [START+728,START+743]
             self.cpu=Uc(UC_ARCH_X86,UC_MODE_32);self.cpu.mem_map(0,0x210000)
             self.cpu.mem_write(START,code)
@@ -223,7 +223,7 @@ def main():
                 if here in outcomes:
                     taken=next_pc==branch(old[here]);assert taken or next_pc==here+old[here].size
                     outcomes[here].add(taken)
-    assert len(all_cases)==5766 and len(outcomes)==6 and all(v=={False,True} for v in outcomes.values())
+    assert len(all_cases)==5766 and len(outcomes)==10 and all(v=={False,True} for v in outcomes.values())
 
     controls=[]
     def reject(label,fn,expected=None):
@@ -279,8 +279,8 @@ def main():
     digest=group.CONTEXT_SHA256;leaf=v.LEAF_CONTEXT_SHA256.pop(group.PUBLIC);group.CONTEXT_SHA256=None
     try:reject('CODE_addend_without_digests',lambda:bind(mutate_public_byte(blob,group.PUBLIC,calls[0].offset)),'fixup addends')
     finally:group.CONTEXT_SHA256=digest;v.LEAF_CONTEXT_SHA256[group.PUBLIC]=leaf
-    report=dict(status='PASS',new_native_bytes=131,new_DATA_sites=14,relative_CODE_calls=2,cases=len(all_cases),poison_seeds=2,
-                selected_branches=6,branch_outcomes={hex(START+k):sorted(v) for k,v in outcomes.items()},controls=controls,
+    report=dict(status='PASS',new_native_bytes=178,new_DATA_sites=18,relative_CODE_calls=2,cases=len(all_cases),poison_seeds=2,
+                selected_branches=10,branch_outcomes={hex(START+k):sorted(v) for k,v in outcomes.items()},controls=controls,
                 private_register_difference_cases=reg_differences,private_flag_difference_cases=flag_differences,
                 scope='Original and placed polling/movement/decay/packing agree on modeled DATA, ordered writes/calls, all GPRs, flags and checked call-return stack. Full private post-poll C matches DATA/write/call model; its raw registers/flags are diagnostic. Mouse BIOS and x87 scaling are stubbed with checked pointer arguments and outputs. Stable memory; no interrupt interleavings, cursor/map continuation or complete input-routine C replacement claimed.')
     args.output.write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))

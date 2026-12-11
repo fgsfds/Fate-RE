@@ -243,25 +243,7 @@ section .retained_3 align=1 vstart=0x2d85e follows=.retained_2
     mov dword [keyboard_strafe], eax
     xor eax, eax
     mov al, byte [key_strafe_right]
-section .retained_3_tail align=1 vstart=0x2d8ce follows=.retained_3
-    mov eax, dword [keyboard_turn]
-    test eax, eax
-    jge short .loc_3cb
-    add eax, 0x24
-    test eax, eax
-    jl short .loc_3c6
-    xor eax, eax
-    mov dword [keyboard_turn], eax
-    mov edx, dword [keyboard_turn]
-    test edx, edx
-    jle short .loc_3e3
-    lea eax, [edx - 0x24]
-    test eax, eax
-    jg short .loc_3de
-    xor eax, eax
-    mov dword [keyboard_turn], eax
-
-section .retained_4 align=1 vstart=0x2d92d follows=.retained_3_tail
+section .retained_4 align=1 vstart=0x2d92d follows=.retained_3
     mov esi, dword [keyboard_forward]
     test esi, esi
     jge short .loc_42b

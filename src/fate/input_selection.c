@@ -180,9 +180,7 @@ void collect_input_mouse(void)
         long motion;
 
         motion = input_selection_in_eax((long)((unsigned long)keyboard_forward - 12UL));
-        if (motion <= -128)
-            motion = -128;
-        keyboard_forward = input_selection_in_eax(motion);
+        keyboard_forward = input_selection_in_eax(motion <= -128 ? -128L : motion);
     }
     if (key_state[input_selection_in_eax(key_strafe_left)] > 0) {
         long motion;
@@ -218,9 +216,7 @@ void collect_input_mouse(void)
         long motion = input_selection_in_eax(keyboard_turn);
         if (motion < 0) {
             motion = input_selection_in_eax((long)((unsigned long)motion + 36UL));
-            if (motion >= 0)
-                motion = 0;
-            keyboard_turn = input_selection_in_eax(motion);
+            keyboard_turn = input_selection_in_eax(motion < 0 ? motion : 0L);
         }
     }
 
@@ -228,9 +224,7 @@ void collect_input_mouse(void)
         long next = input_selection_in_edx(keyboard_turn);
         if (next > 0) {
             long motion = input_selection_in_eax((long)((unsigned long)next - 36UL));
-            if (motion <= 0)
-                motion = 0;
-            keyboard_turn = input_selection_in_eax(motion);
+            keyboard_turn = input_selection_in_eax(motion > 0 ? motion : 0L);
         }
     }
 
