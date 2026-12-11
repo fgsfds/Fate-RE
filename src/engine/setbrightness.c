@@ -24,13 +24,27 @@ extern long shade_level(void);
 extern void next_shade_color(void);
 #pragma aux next_shade_color = "inc ecx" modify exact [ecx];
 /* Keep half the RGB sum in ESI and the current shade-table column in EAX. */
-extern void begin_color_shades(void);
-#pragma aux begin_color_shades = "mov eax,ecx" "shl eax,2" "mov edx,ecx" "sub eax,ecx" \
-    "xor edx,ecx" "xor ebx,ebx" "mov dl,[edi+eax*1+1]" "mov bl,[edi+eax]" \
-    "movzx esi,byte ptr [edi+eax*1+2]" "add edx,ebx" "mov eax,palookup" \
-    "add esi,edx" "add eax,ecx" "xor ebx,ebx" "sar esi,1" modify exact [eax ebx edx esi];
+extern long rgb_offset(long);
+#pragma aux rgb_offset = parm [eax] value [eax] modify exact [];
+extern long green_channel(void);
+#pragma aux green_channel = value [edx] modify exact [];
+extern long red_channel(void);
+#pragma aux red_channel = value [ebx] modify exact [];
+extern long channel_sum(long);
+#pragma aux channel_sum = parm [edx] value [edx] modify exact [];
+extern long color_intensity(long);
+#pragma aux color_intensity = parm [esi] value [esi] modify exact [];
+extern void set_shade_level(long);
+#pragma aux set_shade_level = parm [ebx] modify exact [];
+extern long copy_color(long offset);
+#pragma aux copy_color = "mov edx,ecx" parm [eax] value [eax] modify exact [edx];
+extern void read_rgb_channels(long offset);
+#pragma aux read_rgb_channels = "xor edx,ecx" "xor ebx,ebx" "mov dl,[edi+eax*1+1]" "mov bl,[edi+eax]" \
+    "movzx esi,byte ptr [edi+eax*1+2]" parm [eax] modify exact [edx ebx esi];
 extern long shade_intensity(void);
 #pragma aux shade_intensity = value [esi] modify exact [];
+extern long remaining_levels(long);
+#pragma aux remaining_levels = parm [edx] value [edx] modify exact [];
 extern long save_ega_shade(long shade);
 #pragma aux save_ega_shade = "mov [esp],edx" parm [edx] value [edx] modify exact [];
 extern void limit_ega_shade(void);
@@ -52,15 +66,10 @@ extern void next_dac_row(void);
 #pragma aux next_dac_row = "inc ebx" modify exact [ebx];
 extern void next_dac_column(void);
 #pragma aux next_dac_column = "inc ecx" modify exact [ecx];
-extern void write_ega_red(void);
-#pragma aux write_ega_red = "mov eax,current_brightness" "mov edx,ecx" "shl eax,6" \
-    "mov al,[eax+edx*4+brightness_table]" "mov edx,3c9h" "and eax,0ffh" "out dx,al" \
-    modify exact [eax edx];
-
-extern void write_ega_blue(void);
-#pragma aux write_ega_blue = "mov edx,current_brightness" "mov eax,ebx" "shl edx,6" \
-    "mov al,[edx+eax*4+brightness_table]" "mov edx,3c9h" "and eax,0ffh" "out dx,al" \
-    modify exact [eax edx];
+extern unsigned char red_brightness(unsigned long, unsigned long);
+#pragma aux red_brightness = "mov al,[eax+edx*4+brightness_table]" parm [eax] [edx] value [al] modify exact [al];
+extern unsigned char blue_brightness(unsigned long, unsigned long);
+#pragma aux blue_brightness = "mov al,[edx+eax*4+brightness_table]" parm [edx] [eax] value [al] modify exact [al];
 /* Register identities carry the live DAC input and row state. */
 extern unsigned char *dac_rgb_source(void);
 #pragma aux dac_rgb_source = value [edi] modify exact [];
@@ -101,10 +110,24 @@ void setbrightness(long level, const unsigned char *rgb)
     begin_ega_shades();
     goto check_shade_color;
     do {
-        begin_color_shades();
+        {
+            long offset, red_green, total;
+            unsigned long column;
+
+            /* RGB triples share one shade column per palette entry. */
+            offset = rgb_offset(shade_color());
+            offset = copy_color(offset << 2);
+            read_rgb_channels(offset - shade_color());
+            red_green = channel_sum(green_channel() + red_channel());
+            column = rgb_offset((long)palookup[0]);
+            total = color_intensity(shade_intensity() + red_green);
+            rgb_offset(column + shade_color());
+            set_shade_level(0);
+            color_intensity(total >> 1);
+        }
         goto check_shade_level;
         do {
-            long shade = ((31 - shade_level()) * shade_intensity()) >> 7;
+            long shade = (remaining_levels(31 - shade_level()) * shade_intensity()) >> 7;
 
             if (save_ega_shade(shade) > 15)
                 limit_ega_shade();
@@ -125,10 +148,22 @@ check_shade_color:;
         begin_dac_colors();
         goto check_dac_column;
         do {
-            write_ega_red();
+            keep_dac_value(*(const volatile long *)&current_brightness);
+            keep_dac_port(dac_column());
+            keep_dac_value(dac_value() << 6);
+            keep_dac_byte(red_brightness(dac_value(), dac_port()));
+            keep_dac_port(0x3c9UL);
+            keep_dac_value(dac_value() & 255UL);
+            emit_dac_byte(dac_value(), dac_port());
             keep_dac_value(0);
             emit_dac_byte(dac_value(), dac_port());
-            write_ega_blue();
+            keep_dac_port(*(const volatile long *)&current_brightness);
+            keep_dac_value(dac_row());
+            keep_dac_port(dac_port() << 6);
+            keep_dac_byte(blue_brightness(dac_port(), dac_value()));
+            keep_dac_port(0x3c9UL);
+            keep_dac_value(dac_value() & 255UL);
+            emit_dac_byte(dac_value(), dac_port());
             next_dac_column();
 check_dac_column:;
         } while (dac_column() < 16);
