@@ -7925,6 +7925,28 @@
       "expected_data": {
         "10": "_startup_actor_destinations"
       }
+    },
+    {
+      "symbol": "board_actor_clobber_initialization_actor105_modes_",
+      "begin": 28164,
+      "end": 28228,
+      "address": 134799,
+      "context_size": 31425,
+      "expected_bytes": "0fbfd889dac1e20301da0fbfd866893c55c4ab070089dac1e20301da0fbfd866893c55c6ab070089dac1e20301da0fbfd866893c55c8ab070089dac1e20301da",
+      "expected_data": {
+        "17": {
+          "symbol": "_startup_actor_tile_rows",
+          "addend": 4
+        },
+        "35": {
+          "symbol": "_startup_actor_tile_rows",
+          "addend": 6
+        },
+        "53": {
+          "symbol": "_startup_actor_tile_rows",
+          "addend": 8
+        }
+      }
     }
   ],
   "operations": [

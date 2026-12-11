@@ -8182,6 +8182,7 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['hset'] = (('setuphlineasm4_', 0),)
 
 OBJECT_NAMES['board_actor_disable_z_offset_store_'] = 'actdisab'
 OBJECT_NAMES['board_actor_clobber_actor103_x_'] = 'actclob'
+OBJECT_NAMES['board_actor_clobber_initialization_actor105_modes_'] = 'actclob'
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

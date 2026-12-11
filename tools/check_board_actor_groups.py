@@ -134,6 +134,17 @@ def _actor_slice_binder(blob, public, values):
     return extract
 
 
+def _expected_actor_data(layout):
+    expected = {}
+    for site, binding in layout.items():
+        if isinstance(binding, str):
+            symbol, addend = binding, 0
+        else:
+            symbol, addend = binding['symbol'], binding.get('addend', 0)
+        expected[int(site)] = v.DATA_OFFSETS[symbol] + addend
+    return expected
+
+
 def bind_production(exe, build):
     layout = group.LAYOUT; blob = (build/'actorcfg.obj').read_bytes(); pointers = read_le_fixups(exe)['pointers']
     begin = layout['original_address']; size = layout['original_size']
@@ -173,8 +184,7 @@ def bind_production(exe, build):
             fields = {}; address = phase['address']; symbol = phase['symbol']
             raw,data = bind_raw(symbol,address,fields)
             assert raw == bytes.fromhex(phase['expected_bytes'])
-            assert data == {int(site):v.DATA_OFFSETS[name]
-                            for site,name in phase['expected_data'].items()}
+            assert data == _expected_actor_data(phase['expected_data'])
             assert not fields and raw == exe[address+0x25600:address+0x25600+len(raw)]
             v.verify_leaf_relocations(raw,data,pointers,address,code_bindings=fields)
             fields = {}; loaded,bindings = bind_loaded(symbol,address,fields)
