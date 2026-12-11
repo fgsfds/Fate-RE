@@ -113,9 +113,11 @@ section .keep_19967 align=1 vstart=0x19967 follows=.keep_19941
     cmp eax, 0x2
     jl near .check_avoidance
     movsx ecx, word [esi + 0x1c]
-    lea edx, [ecx + 0x800]
 
-section .keep_199a1 align=1 vstart=0x199a1 follows=.keep_19967
+section .keep_1997f align=1 vstart=0x1997f follows=.keep_19967
+    times 6 db 0 ; C-owned avoidance heading offset
+
+section .keep_199a1 align=1 vstart=0x199a1 follows=.keep_1997f
     times 6 db 0 ; C-owned avoidance heading offset
 
 section .keep_199c7 align=1 vstart=0x199c7 follows=.keep_199a1
@@ -141,9 +143,11 @@ section .keep_199f2 align=1 vstart=0x199f2 follows=.keep_199e1
 section .keep_19a0d align=1 vstart=0x19a0d follows=.keep_199f2
 .probe_opposite_side:
     movsx ecx, word [esi + 0x1c]
-    lea edx, [ecx + 0x400]
 
-section .keep_19a33 align=1 vstart=0x19a33 follows=.keep_19a0d
+section .keep_19a11 align=1 vstart=0x19a11 follows=.keep_19a0d
+    times 6 db 0 ; C-owned opposite-side heading offset
+
+section .keep_19a33 align=1 vstart=0x19a33 follows=.keep_19a11
     times 6 db 0 ; C-owned avoidance heading offset
 
 section .keep_19a47 align=1 vstart=0x19a47 follows=.keep_19a33

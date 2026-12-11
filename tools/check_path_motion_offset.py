@@ -10,6 +10,8 @@ CODE = 0x00100000
 CASES = (
     ('add_avoidance_offset_600_', 0x3efa1, 0x600, bytes.fromhex('8d 91 00 06 00 00')),
     ('add_avoidance_offset_200_', 0x3f033, 0x200, bytes.fromhex('8d 91 00 02 00 00')),
+    ('add_avoidance_offset_800_', 0x3ef7f, 0x800, bytes.fromhex('8d 91 00 08 00 00')),
+    ('add_avoidance_offset_400_', 0x3f011, 0x400, bytes.fromhex('8d 91 00 04 00 00')),
 )
 
 
@@ -53,7 +55,7 @@ def main():
     for value in (0, 1, 0x7fffffff, 0xfffffa00, 0xffffffff):
         for _, _, offset, expected in CASES:
             check(value, offset, expected)
-    print('PASS: exact 6-byte ECX-to-EDX offset LEAs; ten wraparound cases verified')
+    print(f'PASS: exact 6-byte ECX-to-EDX offset LEAs; {len(CASES) * 5} wraparound cases verified')
 
 
 if __name__ == '__main__':
