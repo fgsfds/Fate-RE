@@ -20,12 +20,14 @@ extern unsigned long squared_distance_value(void);
 #pragma aux squared_distance_value = value [edi] modify exact [];
 extern unsigned long retain_red_product(unsigned long value);
 #pragma aux retain_red_product = "" parm [ebx] value [ebx] modify exact [];
-extern long green_distance_value(void);
-#pragma aux green_distance_value = "mov ecx,edi" "imul ecx,esi" value [ecx] modify exact [ecx];
-extern long blue_distance_value(void);
-#pragma aux blue_distance_value = "mov ecx,edi" "imul ecx,ebp" value [ecx] modify exact [ecx];
-extern void prepare_mirror_distance_index(void);
-#pragma aux prepare_mirror_distance_index = "mov eax,80h" "sub eax,edx" modify exact [eax];
+extern unsigned long green_factor(void);
+#pragma aux green_factor = value [esi] modify exact [];
+extern long blue_distance_value(unsigned long);
+#pragma aux blue_distance_value = "imul ecx,ebp" parm [ecx] value [ecx] modify exact [ecx];
+extern unsigned long distance_product(unsigned long);
+#pragma aux distance_product = parm [ecx] value [ecx] modify exact [];
+extern void prepare_mirror_distance_index(long);
+#pragma aux prepare_mirror_distance_index = "sub eax,edx" parm [eax] modify exact [eax];
 extern long active_mirror_distance_index(void);
 #pragma aux active_mirror_distance_index = value [eax] modify exact [];
 
@@ -103,8 +105,8 @@ extern void align_palette_to_dword(unsigned long value, unsigned long address, u
     prefix##_done:; \
 } while (0)
 
-extern void begin_palette_buckets(void);
-#pragma aux begin_palette_buckets = "mov eax,offset lookup_palette_end" modify exact [eax];
+extern void begin_palette_buckets(unsigned char *end);
+#pragma aux begin_palette_buckets = parm [eax] modify exact [];
 extern long palette_color_index(void);
 #pragma aux palette_color_index = value [edx] modify exact [];
 /* Register-only contracts for the bucket phase; these emit no instructions. */
@@ -118,25 +120,30 @@ extern long bucket_channel_ebx(long);
 extern long bucket_green_ecx(long);
 #pragma aux bucket_green_ecx = parm [ecx] value [ecx] modify exact [];
 
-extern void prepare_color_bucket(void);
-#pragma aux prepare_color_bucket = "mov ebx,edi" "sar ebx,3" "xor ecx,ecx" \
-    "mov cl,[ebx+occupied_palette_buckets]" "mov ebx,edi" "and ebx,7" \
-    "movzx esi,byte ptr [ebx+pow2char]" "mov ebx,edx" "shl ebx,2" modify exact [ebx ecx esi];
+extern long bucket_number(void);
+#pragma aux bucket_number = value [edi] modify exact [];
+extern void bucket_mask(long);
+#pragma aux bucket_mask = parm [esi] modify exact [];
 extern long occupied_bucket_byte(void);
 #pragma aux occupied_bucket_byte = value [ecx] modify exact [];
 extern long current_bucket_bit(void);
 #pragma aux current_bucket_bit = value [esi] modify exact [];
 extern long current_bucket_link_slot(void);
 #pragma aux current_bucket_link_slot = value [ebx] modify exact [];
-extern long current_bucket_head(void);
-#pragma aux current_bucket_head = "xor ecx,ecx" "mov cl,[edi+palette_bucket_head]" \
-    value [ecx] modify exact [ecx];
 extern void mark_palette_bucket_end(void);
 #pragma aux mark_palette_bucket_end = "mov dword ptr [ebx+palette_bucket_next],-1" modify exact [];
-extern void advance_palette_bucket(void);
-#pragma aux advance_palette_bucket = "mov ebx,edi" "mov [edi+palette_bucket_head],dl" "and edi,7" \
-    "sar ebx,3" "mov cl,[edi+pow2char]" "mov ch,[ebx+occupied_palette_buckets]" \
-    "sub eax,3" "or ch,cl" "dec edx" "mov [ebx+occupied_palette_buckets],ch" modify exact [eax ebx ecx edx edi];
+extern unsigned char palette_index_byte(void);
+#pragma aux palette_index_byte = value [dl] modify exact [];
+extern long bucket_bit_index(long);
+#pragma aux bucket_bit_index = parm [edi] value [edi] modify exact [];
+extern unsigned char low_mask(unsigned char);
+#pragma aux low_mask = parm [cl] value [cl] modify exact [];
+extern unsigned char high_mask(unsigned char);
+#pragma aux high_mask = parm [ch] value [ch] modify exact [];
+extern void previous_palette_rgb(unsigned char flags);
+#pragma aux previous_palette_rgb = "sub eax,3" parm [ch] modify exact [eax];
+extern void previous_palette_color(unsigned char flags);
+#pragma aux previous_palette_color = "dec edx" parm [ch] modify exact [edx];
 
 /* Empty auxiliaries keep the neighbor counters and sum in the original registers. */
 extern void set_blue_neighbor(long);
@@ -187,12 +194,12 @@ void initialize_color_lookup(long red_weight, long green_weight, long blue_weigh
     do {
         /* Use the low 32 bits of the product, as with the original IMUL. */
         load_red_weight();
-        red = (long)retain_red_product(red_product_input() * squared_distance_value());
-        green = green_distance_value();
-        prepare_mirror_distance_index();
+        red = (long)retain_red_product(squared_distance_value() * red_product_input());
+        green = (long)distance_product(distance_product(squared_distance_value()) * green_factor());
+        prepare_mirror_distance_index(128);
         green_color_distance[active_mirror_distance_index()] = green;
         green_color_distance[distance_index()] = green;
-        blue = blue_distance_value();
+        blue = blue_distance_value(squared_distance_value());
         red_color_distance[active_mirror_distance_index()] = red;
         red_color_distance[distance_index()] = red;
         keep_distance_step(129UL);
@@ -211,7 +218,7 @@ check_distance:;
     prepare_bucket_heads();
     CLEAR_PALETTE_MEMORY(heads);
     /* Walk backward so each occupied bucket links to the previous palette entry. */
-    begin_palette_buckets();
+    begin_palette_buckets(lookup_palette_end);
     goto check_bucket;
     do {
         {
@@ -227,12 +234,37 @@ check_distance:;
             blue_channel = bucket_channel_ebx(blue_channel >> 3);
             finish_color_bucket(green_channel, blue_channel);
         }
-        prepare_color_bucket();
+        {
+            long byte_index = bucket_channel_ebx(bucket_number());
+            long bit, slot;
+
+            byte_index = bucket_channel_ebx(byte_index >> 3);
+            bucket_green_ecx(occupied_palette_buckets[byte_index]);
+            bit = bucket_channel_ebx(bucket_number());
+            bit = bucket_channel_ebx(bit & 7);
+            bucket_mask(pow2char[bit]);
+            slot = bucket_channel_ebx(palette_color_index());
+            bucket_channel_ebx(slot << 2);
+        }
         if (occupied_bucket_byte() & current_bucket_bit())
-            *(long *)((unsigned char *)palette_bucket_next + current_bucket_link_slot()) = current_bucket_head();
+            *(long *)((unsigned char *)palette_bucket_next + current_bucket_link_slot()) = bucket_green_ecx(palette_bucket_head[bucket_number()]);
         else
             mark_palette_bucket_end();
-        advance_palette_bucket();
+        {
+            long byte_index = bucket_channel_ebx(bucket_number());
+            long bit;
+            unsigned char mask, occupied;
+
+            palette_bucket_head[bucket_number()] = palette_index_byte();
+            bit = bucket_bit_index(bucket_number() & 7);
+            byte_index = bucket_channel_ebx(byte_index >> 3);
+            mask = low_mask(pow2char[bit]);
+            occupied = high_mask(occupied_palette_buckets[byte_index]);
+            previous_palette_rgb(occupied);
+            occupied = high_mask(occupied | mask);
+            previous_palette_color(occupied);
+            occupied_palette_buckets[byte_index] = occupied;
+        }
 check_bucket:;
     } while (palette_color_index() >= 0);
 
