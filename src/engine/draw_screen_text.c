@@ -66,12 +66,15 @@ extern void save_text_cursor(long x, long index);
     put_edi(get_edi() - stride); \
 } while (0)
 
-extern void prepare_planar_text_pixel(void);
-#pragma aux prepare_planar_text_pixel = "xor eax,eax" "mov ecx,7" "mov al,[esp+38h]" "sub ecx,eax" \
-    "sub ecx,ebx" "xor edx,edx" "mov dl,[ecx+pow2char]" "mov [esp+10h],edx" \
-    "xor edx,edx" "mov dl,[esi+ebp]" "mov [esp+0ch],edx" "mov edx,[esp+20h]" "add edx,ebx" \
-    "sub edx,eax" "mov eax,edx" "sar eax,2" "and edx,3" "lea ecx,[edi+eax*1]" "mov eax,edx" \
-    "mov edx,[esp+0ch]" "shl eax,2" modify exact [eax ecx edx];
+extern long planar_font_shift(void);
+#pragma aux planar_font_shift = "xor eax,eax" "mov ecx,7" "mov al,[esp+38h]" value [eax] modify exact [eax ecx];
+extern long planar_pixel_origin(long bit);
+#pragma aux planar_pixel_origin = "xor edx,edx" "mov dl,[ecx+pow2char]" "mov [esp+10h],edx" "xor edx,edx" "mov dl,[esi+ebp]" \
+    "mov [esp+0ch],edx" "mov edx,[esp+20h]" parm [ecx] value [edx] modify exact [edx];
+extern void select_screen_byte(long offset);
+#pragma aux select_screen_byte = "lea ecx,[edi+eax*1]" parm [eax] modify exact [ecx];
+extern void planar_row_bits(void);
+#pragma aux planar_row_bits = "mov edx,[esp+0ch]" modify exact [edx];
 /* Select the VGA plane before writing an opaque or foreground pixel. */
 extern void plot_planar_text_pixel(void);
 #pragma aux plot_planar_text_pixel = "test [esp+10h],edx" "jz planar_background" \
@@ -93,10 +96,11 @@ extern long linear_glyph_y(void);
 #pragma aux linear_glyph_y = "mov eax,[esp+8]" value [eax] modify exact [eax];
 extern void begin_linear_rows(long address);
 #pragma aux begin_linear_rows = "mov esi,7" parm [edx] modify exact [esi];
-extern void prepare_linear_text_pixel(void);
-#pragma aux prepare_linear_text_pixel = "xor eax,eax" "mov edx,7" "mov al,[esp+38h]" \
-    "sub edx,eax" "mov eax,edx" "sub eax,ebx" "xor ecx,ecx" "xor edx,edx" \
-    "mov cl,[eax+pow2char]" "mov dl,[esi+ebp]" "lea eax,[edi+ebx*1]" modify exact [eax ecx edx];
+extern long linear_pixel_shift(void);
+#pragma aux linear_pixel_shift = "xor eax,eax" "mov edx,7" "mov al,[esp+38h]" value [eax] modify exact [eax edx];
+extern void linear_pixel_mask(long bit);
+#pragma aux linear_pixel_mask = "xor ecx,ecx" "xor edx,edx" \
+    "mov cl,[eax+pow2char]" "mov dl,[esi+ebp]" "lea eax,[edi+ebx*1]" parm [eax] modify exact [eax ecx edx];
 /* Foreground and opaque background share a single byte store. */
 extern void plot_linear_text_pixel(void);
 #pragma aux plot_linear_text_pixel = "test edx,ecx" "jz linear_background" \
@@ -135,7 +139,23 @@ void draw_screen_text(long x, long y, long foreground, long background,
             begin_glyph_columns();
             goto check_planar_column;
             do {
-                prepare_planar_text_pixel();
+                {
+                    long shift = planar_font_shift();
+                    long bit, pixel, offset, plane;
+
+                    bit = put_ecx(get_ecx() - shift);
+                    bit = put_ecx(bit - get_ebx());
+                    pixel = planar_pixel_origin(bit);
+                    pixel = put_edx(pixel + get_ebx());
+                    pixel = put_edx(pixel - shift);
+                    offset = put_eax(pixel);
+                    offset = put_eax(offset >> 2);
+                    plane = put_edx(pixel & 3);
+                    select_screen_byte(offset);
+                    put_eax(plane);
+                    planar_row_bits();
+                    put_eax(get_eax() << 2);
+                }
                 plot_planar_text_pixel();
 check_planar_column:;
             } while (put_ebx(get_ebx() - 1) >= 0);
@@ -173,7 +193,12 @@ linear:
             begin_glyph_columns();
             goto check_linear_column;
             do {
-                prepare_linear_text_pixel();
+                {
+                    long shift = linear_pixel_shift();
+                    long bit = put_edx(get_edx() - shift);
+                    bit = put_eax(bit);
+                    linear_pixel_mask(bit - get_ebx());
+                }
                 plot_linear_text_pixel();
 check_linear_column:;
             } while (put_ebx(get_ebx() - 1) >= 0);
