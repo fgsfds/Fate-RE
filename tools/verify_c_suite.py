@@ -8253,3 +8253,5 @@ if __name__ == '__main__':
     if args.output:
         args.output.write_text(json.dumps(result, indent=2)+'\n', encoding='utf-8')
     print(f"PASS: {result['routines']} routines, {len(covered)} unique bytes, {result['le_pointers']} LE targets")
+
+OBJECT_NAMES['board_actor_disable_z_offset_store_'] = 'actdisab'

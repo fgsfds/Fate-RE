@@ -59435,7 +59435,11 @@
       "begin": 25463,
       "end": 25477,
       "address": 136386,
-      "context_size": 32087
+      "context_size": 32087,
+      "expected_bytes": "0fbfd0bf651a0000889aabee0700",
+      "expected_data": {
+        "10": "_actor_projectile_type"
+      }
     }
   ],
   "DATA": {

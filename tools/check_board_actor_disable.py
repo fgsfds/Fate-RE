@@ -29,6 +29,9 @@ def main():
     blob=(args.build/'actdisab.obj').read_bytes();values={k:DS+n for k,n in v.DATA_OFFSETS.items()}
     fields={};native,data=v.bind_leaf_details(blob,ctx['public'],values,address=0x50000,code_bindings=fields)
     assert not fields and len(native)==30234 and len(data)==2579
+    assert native[0x5cf5:0x5cfb] == bytes.fromhex('0fbfd0893495')
+    assert native[0x5cfb:0x5cff] == (DS + v.DATA_OFFSETS['_actor_z_offset']).to_bytes(4, 'little')
+    assert data[0x5cfb] == DS + v.DATA_OFFSETS['_actor_z_offset']
     prefix=body[:33];reference=original[address:address+33]
     assert prefix==native[:33]==reference
     assert branches(native)==branches(prefix)==layout['branches']==[[10,'eb0a',22],[31,'7eeb',12]]

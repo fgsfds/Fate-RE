@@ -7884,5 +7884,18 @@
       "end": 33,
       "address": 125210
     }
+  ],
+  "exact_sections": [
+    {
+      "symbol": "board_actor_disable_z_offset_store_",
+      "begin": 23797,
+      "end": 23807,
+      "address": 153830,
+      "context_size": 30234,
+      "expected_bytes": "0fbfd089349514920700",
+      "expected_data": {
+        "6": "_actor_z_offset"
+      }
+    }
   ]
 }
