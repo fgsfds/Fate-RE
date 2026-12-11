@@ -7584,6 +7584,33 @@ for _a, _b in _ipx_retained:
     DATA_POINTER_SITES[_symbol] = tuple(site - _a for site in _ipx_data if _a <= site < _b)
 
 
+# The two 36-byte sprite snapshots are verified from move_listed_sprite_.
+_profile_name = 'update_actor_profile_two_mode_one'
+_profile_index = next(index for index, row in enumerate(ROUTINES)
+                      if row[0] == _profile_name)
+_profile_row = ROUTINES[_profile_index]
+_profile_size = _profile_row[4]
+_profile_spans = (
+    ('update_actor_profile_two_mode_one_prefix', 0, 0x272),
+    ('update_actor_profile_two_mode_one_between_snapshots', 0x296, 0x63f),
+    ('update_actor_profile_two_mode_one_tail', 0x663, _profile_size),
+)
+_profile_sites = DATA_POINTER_SITES.pop(_profile_name)
+GROUP_SLICES.pop(_profile_name, (0, _profile_size))
+_profile_rows = []
+for _symbol, _start, _end in _profile_spans:
+    _profile_rows.append((
+        _symbol, _profile_row[1], _profile_row[2], _profile_row[3] + _start,
+        _end - _start,
+        {site - _start: target for site, target in _profile_row[5].items()
+         if _start <= site < _end},
+    ))
+    GROUP_SLICES[_symbol] = (_start, _profile_size)
+    DATA_POINTER_SITES[_symbol] = tuple(site - _start for site in _profile_sites
+                                        if _start <= site < _end)
+ROUTINES[_profile_index:_profile_index + 1] = _profile_rows
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 10118,
-  "unique_code_bytes": 297882,
-  "le_pointers": 16562,
+  "routines": 10120,
+  "unique_code_bytes": 297954,
+  "le_pointers": 16570,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -2518,6 +2518,26 @@
       "loaded_address": "0x14897",
       "bytes": 697,
       "le_pointers": 41
+    },
+    {
+      "symbol": "mode_two_sprite_snapshot_a_",
+      "object": "movelist.obj",
+      "object_sha256": "7dc5931cb01f9c95b7029ee7ead4dcc744cfdbe7390e3accd9f95ba4594cf1ce",
+      "sha256": "76fde522f738ae0a3f48d69ab7d49667ea977b005510f784345f719fbb5252d9",
+      "raw_offset": "0x3a3c2",
+      "loaded_address": "0x14dc2",
+      "bytes": 36,
+      "le_pointers": 4
+    },
+    {
+      "symbol": "mode_two_sprite_snapshot_b_",
+      "object": "movelist.obj",
+      "object_sha256": "7dc5931cb01f9c95b7029ee7ead4dcc744cfdbe7390e3accd9f95ba4594cf1ce",
+      "sha256": "76fde522f738ae0a3f48d69ab7d49667ea977b005510f784345f719fbb5252d9",
+      "raw_offset": "0x3a78f",
+      "loaded_address": "0x1518f",
+      "bytes": 36,
+      "le_pointers": 4
     },
     {
       "symbol": "mode_two_reaction_kind",

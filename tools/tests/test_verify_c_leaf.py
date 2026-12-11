@@ -21,6 +21,19 @@ def fixture(fixup=bytes.fromhex('e4 00 14 01 01'), code=b'\x04\x00\x00\x00',
 
 
 class CompiledLeaf(unittest.TestCase):
+    def test_actor_profile_coordinate_snapshots_are_registered_c_slices(self):
+        from verify_c_suite import OBJECT_NAMES
+        expected = {
+            'mode_two_sprite_snapshot_a_': (0x3a3c2, 36),
+            'mode_two_sprite_snapshot_b_': (0x3a78f, 36),
+        }
+        for symbol, span in expected.items():
+            self.assertEqual(LEAVES[symbol], span)
+            self.assertEqual(LEAF_CODE_SLICES[symbol],
+                             ('move_listed_sprite_', 0x54, 0x78, 405))
+            self.assertEqual(leaf_public_name(symbol), 'move_listed_sprite_')
+            self.assertEqual(OBJECT_NAMES[symbol], 'movelist')
+
     def test_allocate_dos_buffer_exact_span_has_no_relocations(self):
         self.assertEqual(LEAVES['allocate_dos_buffer_'], (0x8bb4a, 54))
         self.assertEqual(LEAF_CONTEXT_FIXUPS['allocate_dos_buffer_'], {})

@@ -224,13 +224,7 @@ update_actor_profile_two_mode_one:
 .move_toward_target:
     movsx ebp, word [esp + 0x28]
     imul esi, ebp, 0x2c
-    mov eax, dword [esi + sprite_x]
-    mov dword [esp + 8], eax
-    mov eax, dword [esi + sprite_y]
-    mov dword [esp + 4], eax
-    mov eax, dword [esi + sprite_z]
-    mov dword [esp], eax
-    mov ax, word [esi + sprite_sector]
+    times 36 db 0 ; C-owned sprite snapshot
     push 0
     mov dword [esp + 0x24], eax
     xor eax, eax
@@ -471,13 +465,7 @@ update_actor_profile_two_mode_one:
     movsx eax, word [esp + 0x28]
     mov dword [esp + 0x10], eax
     imul esi, eax, 0x2c
-    mov eax, dword [esi + sprite_x]
-    mov dword [esp + 8], eax
-    mov eax, dword [esi + sprite_y]
-    mov dword [esp + 4], eax
-    mov eax, dword [esi + sprite_z]
-    mov dword [esp], eax
-    mov ax, word [esi + sprite_sector]
+    times 36 db 0 ; C-owned sprite snapshot
     push 0
     mov dword [esp + 0x24], eax
     xor eax, eax

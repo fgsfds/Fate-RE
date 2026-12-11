@@ -1301,6 +1301,8 @@ DATA_OFFSETS.update({'_radarang': 0x287e94, '_column_angles': 0x1dcde0,
 
 
 LEAVES['move_listed_sprite_'] = (0x38b1a, 405)
+LEAVES.update({'mode_two_sprite_snapshot_a_': (0x3a3c2, 36),
+               'mode_two_sprite_snapshot_b_': (0x3a78f, 36)})
 LEAVES['move_sprite_'] = (0x58fb9, 311)
 DATA_OFFSETS.update({'_move_sprites': 0x2040a0, '_move_tile_heights': 0x1f4020})
 DATA_OFFSETS.update({'_move_ceiling_z': 0x770a4, '_move_ceiling_hit': 0x770a8,
@@ -32651,6 +32653,12 @@ CODE_OFFSETS.update({
     '_hmach1a': 0x6423e, '_hmach1b': 0x6425d,
     '_hmach1c': 0x64288, '_hmach1d': 0x642a4,
 })
+
+LEAF_CODE_SLICES.update({
+    'mode_two_sprite_snapshot_a_': ('move_listed_sprite_', 0x54, 0x78, 405),
+    'mode_two_sprite_snapshot_b_': ('move_listed_sprite_', 0x54, 0x78, 405),
+})
+
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
