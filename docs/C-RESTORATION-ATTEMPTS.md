@@ -114,6 +114,7 @@ before repeating a matrix.
   The 175 bytes remain unattributed. Test smaller diagnostic units without
   changing contiguous production placement. `src/runtime/near_heap_growth.c`.
 - **`write_vga_palette`:** Under canonical `/4r`, the C loop is 32 vs 27 bytes and starts with `push ebx; mov ebx,256`; the labeled inline-loop draft is 28 bytes and starts `mov edx,0x3c8` before XOR, then uses `mov ecx,0x100` instead of `mov cx,0x100`. Retry only with a distinct counter-lifetime/ordering strategy. `work/write-palette-cprobe4/`, `work/write-palette-cprobe5/`.
+- **`read_two_bit_pixel`:** With one ES:[EDI] load, C emits 27 bytes using a stack argument; the routine ECX ABI reduces it to 21 but adds `AND ECX,0xff` and moves `SUB CL,6` before the load. The target is 15 bytes; preserve byte-count width and load order. `work/graphics-pixel-read-ecx-20261211/`.
 - **`setuphlineasm4_`:** rotate remains shifts/OR and masking expands MOV BL,AL. Need isolated string, rotate, and partial-write idioms.
 - **`step_interleaved_up/down`:** [di] definition parameter is ignored, adding
   stack load, TEST and RET4. **`report_stack_overflow`:** C saves EDX; noreturn
@@ -132,7 +133,9 @@ before repeating a matrix.
   constraining the byte temporary to CL reduces the C probe to 33 vs 31 bytes.
   Control-flow shape agrees, but Watcom keeps the return pointer in EBX instead of
   saving EAX; first mismatch is `PUSH EBX` vs `PUSH ECX` (`work/strcpy-cl-hint-20261211/`).
-  Resume only with a new pointer-lifetime/register hypothesis. **`strcat_`:** scalar C
+  The native `strcpy` intrinsic emits a 21-byte LODSB/STOSB loop, not the target's
+  paired copy (`work/strcpy-intrinsic-20261211/`). Resume only with a new pointer-
+  lifetime/register hypothesis. **`strcat_`:** scalar C
   loses ES preservation, REPNE SCASB and pair copy; retain the string-operation ABI.
 - **`fill_byte_pattern` / `fill_dword_pattern`:** C adds saves/tests and expands
   ROR. Combining both routines in one `/4r /s /or` object, with a public or
