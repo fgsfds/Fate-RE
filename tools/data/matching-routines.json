@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 10081,
-  "unique_code_bytes": 296674,
-  "le_pointers": 16463,
+  "routines": 10082,
+  "unique_code_bytes": 296688,
+  "le_pointers": 16464,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -14277,6 +14277,16 @@
       "raw_offset": "0x49737",
       "loaded_address": "0x24137",
       "bytes": 13,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "board_actor_clobber_actor103_x_",
+      "object": "actclob.obj",
+      "object_sha256": "d6ca80a7cd85ba1a55d7bbad37ed7edb3f8acd3ba39c75d09277197b51093a28",
+      "sha256": "4d3d49cbc4c2efc32db01f8ec83afd9f685105b9a1b5870406f10b9f08d61826",
+      "raw_offset": "0x49744",
+      "loaded_address": "0x24144",
+      "bytes": 14,
       "le_pointers": 1
     },
     {

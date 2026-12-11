@@ -3289,15 +3289,6 @@
       }
     },
     {
-      "symbol": "board_actor_retained_58",
-      "address": 147780,
-      "size": 14,
-      "binary_offset": 14403,
-      "fixups": {
-        "10": 993788
-      }
-    },
-    {
       "symbol": "board_actor_retained_59",
       "address": 147818,
       "size": 42,

@@ -7914,6 +7914,19 @@
       "operation_count": 1
     }
   ],
+  "exact_sections": [
+    {
+      "symbol": "board_actor_clobber_actor103_x_",
+      "begin": 11340,
+      "end": 11354,
+      "address": 147780,
+      "context_size": 31425,
+      "expected_bytes": "0fbfd0c1e20431f689b2fc290700",
+      "expected_data": {
+        "10": "_startup_actor_destinations"
+      }
+    }
+  ],
   "operations": [
     {
       "slot": 104,

@@ -8180,6 +8180,9 @@ OBJECT_NAMES['setuphlineasm4_'] = 'hset'
 GROUPS['hset'] = (50, ('setuphlineasm4_',))
 COMPILER_GROUP_PUBLIC_LAYOUTS['hset'] = (('setuphlineasm4_', 0),)
 
+OBJECT_NAMES['board_actor_disable_z_offset_store_'] = 'actdisab'
+OBJECT_NAMES['board_actor_clobber_actor103_x_'] = 'actclob'
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
@@ -8253,5 +8256,3 @@ if __name__ == '__main__':
     if args.output:
         args.output.write_text(json.dumps(result, indent=2)+'\n', encoding='utf-8')
     print(f"PASS: {result['routines']} routines, {len(covered)} unique bytes, {result['le_pointers']} LE targets")
-
-OBJECT_NAMES['board_actor_disable_z_offset_store_'] = 'actdisab'
