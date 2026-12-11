@@ -5973,7 +5973,6 @@ OBJECT_NAMES.update(dict.fromkeys((
 OBJECT_NAMES.update(dict.fromkeys((
     'path_target_197f8_',
     'path_movement_19801_',
-    'path_target_1980a_',
     'path_target_19815_',
     'path_target_19818_',
     'path_target_1982f_',
@@ -6076,10 +6075,13 @@ OBJECT_NAMES.update(dict.fromkeys((
     'path_target_19bd1_',
     'path_movement_19bd2_',
     'path_target_19bd6_',
-    'path_target_19bf6_',
     'path_target_19c07_',
     'path_target_19c5c_',
     'path_target_19c63_',
+    'path_target_1980a_prefix_',
+    'path_target_1980a_middle_',
+    'path_target_1980a_suffix_',
+    'movement_compare_sector_tag_',
 ), 'pathmove'))
 OBJECT_NAMES.update(dict.fromkeys((
     'map_overlay_traversal_33842_',

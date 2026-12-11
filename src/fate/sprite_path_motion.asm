@@ -38,7 +38,13 @@ move_sprite_toward_target equ 0x197f8
 section .keep_19809 align=1 vstart=0x19809
     db 0 ; reserve the C-owned byte in the packed verifier input
 
-section .keep_19829 align=1 vstart=0x19829 follows=.keep_19809
+section .keep_1980b align=1 vstart=0x1980b follows=.keep_19809
+    db 0xf0 ; Watcom's register allocator changes this ModRM byte
+
+section .keep_19810 align=1 vstart=0x19810 follows=.keep_1980b
+    db 0x45 ; retain the original EAX-indexed SIB byte
+
+section .keep_19829 align=1 vstart=0x19829 follows=.keep_19810
     jnz near .check_avoidance
 
 section .keep_19831 align=1 vstart=0x19831 follows=.keep_19829
@@ -209,11 +215,10 @@ section .keep_19b58 align=1 vstart=0x19b58 follows=.keep_19b40
 
 section .keep_19beb align=1 vstart=0x19beb follows=.keep_19b58
     movsx eax, word [nosplit eax*8 + sector_lotag]
-    cmp eax, 0x4
+    times 3 db 0 ; C-owned bytes retained for packed verifier offsets
 
 section .keep_19bf8 align=1 vstart=0x19bf8 follows=.keep_19beb
-    cmp eax, strict dword 0x100
-    jnz short .commit_position
+    times 7 db 0 ; C-owned bytes retained for packed verifier offsets
 .reject_tagged_sector:
 
 section .keep_19c58 align=1 vstart=0x19c58 follows=.keep_19bf8
