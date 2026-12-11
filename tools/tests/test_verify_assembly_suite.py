@@ -7,6 +7,19 @@ from verify_assembly_suite import require_disjoint, verify_pointer_operands, c_c
 
 
 class CoverageRanges(unittest.TestCase):
+    def test_actor_common_c_spans_are_removed_from_assembly_coverage(self):
+        from verify_c_leaf import ACTOR_COMMON_REUSED_SPANS
+        for symbol, address, size, _ in ACTOR_COMMON_REUSED_SPANS:
+            with self.subTest(symbol=symbol):
+                self.assertFalse(any(row[3] <= address < row[3] + row[4]
+                                     for row in suite.ROUTINES))
+                self.assertFalse(any(row[3] < address + size and address < row[3] + row[4]
+                                     for row in suite.ROUTINES))
+        retained = [row for row in suite.ROUTINES
+                    if row[0].startswith(('update_actor_profile_two_mode_four_',
+                                          'update_actor_profile_one_mode_four_'))]
+        self.assertEqual(sum(row[4] for row in retained), 2 * (0x669 - 28))
+
     def constant_inventory(self, c_spans=()):
         payload = bytes.fromhex('01000200')
         raw = 0x35600

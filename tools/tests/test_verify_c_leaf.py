@@ -48,6 +48,19 @@ class CompiledLeaf(unittest.TestCase):
             self.assertEqual(leaf_public_name(symbol), 'update_actor_common_')
             self.assertEqual(OBJECT_NAMES[symbol], 'actcomm')
 
+    def test_actor_common_compiler_spans_are_registered_at_profile_placements(self):
+        from verify_c_suite import OBJECT_NAMES
+        expected = {
+            'actor_common_mode_two_four_1735b_': (0x1735b, 0x114),
+            'actor_common_mode_one_four_1860e_': (0x1860e, 0x114),
+        }
+        for symbol, (address, c_start) in expected.items():
+            self.assertEqual(LEAVES[symbol], (address + 0x25600, 28))
+            self.assertEqual(LEAF_CODE_SLICES[symbol],
+                             ('update_actor_common_', c_start, c_start + 28, 697))
+            self.assertEqual(leaf_public_name(symbol), 'update_actor_common_')
+            self.assertEqual(OBJECT_NAMES[symbol], 'actcomm')
+
     def test_allocate_dos_buffer_exact_span_has_no_relocations(self):
         self.assertEqual(LEAVES['allocate_dos_buffer_'], (0x8bb4a, 54))
         self.assertEqual(LEAF_CONTEXT_FIXUPS['allocate_dos_buffer_'], {})

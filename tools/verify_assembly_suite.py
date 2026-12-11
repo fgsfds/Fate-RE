@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+from verify_c_leaf import ACTOR_COMMON_REUSED_SPANS
 from compare_exe import TARGET_SHA256
 from le_fixups import read_le_fixups, pointer_range
 from verification_diagnostics import code_mismatch, relocation_mismatch
@@ -7640,6 +7641,34 @@ for _name, _loaded in _actor_angle_spans:
         DATA_POINTER_SITES[_symbol] = tuple(site - _begin for site in _sites
                                             if _begin <= site < _finish)
     ROUTINES[_index:_index + 1] = _rows
+
+
+# These C slices include `.check_view_cone` at byte 25; NASM retains that
+# branch target while reserving the complete 28-byte placement.
+for _symbol, _address, _size, _c_start in ACTOR_COMMON_REUSED_SPANS:
+    _index = next(index for index, row in enumerate(ROUTINES)
+                  if row[3] <= _address < row[3] + row[4])
+    _row = ROUTINES[_index]
+    _begin = _address - _row[3]
+    _end = _begin + _size
+    if _end > _row[4]:
+        raise ValueError('Actor-common C slice crosses an assembly span: ' + _symbol)
+    _base, _group_size = GROUP_SLICES.pop(_row[0], (0, _row[4]))
+    _sites = DATA_POINTER_SITES.pop(_row[0], ())
+    _replacement = []
+    for _suffix, _start, _finish in (('before', 0, _begin), ('after', _end, _row[4])):
+        if _start == _finish:
+            continue
+        _name = _row[0] + '_actor_common_' + _suffix
+        _replacement.append((
+            _name, _row[1], _row[2], _row[3] + _start, _finish - _start,
+            {site - _start: target for site, target in _row[5].items()
+             if _start <= site < _finish},
+        ))
+        GROUP_SLICES[_name] = (_base + _start, _group_size)
+        DATA_POINTER_SITES[_name] = tuple(site - _start for site in _sites
+                                          if _start <= site < _finish)
+    ROUTINES[_index:_index + 1] = _replacement
 
 
 if __name__ == '__main__':

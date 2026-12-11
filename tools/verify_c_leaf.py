@@ -32670,6 +32670,15 @@ LEAF_CODE_SLICES.update({
     'actor_angle_normalize_mode_one_six_': ('update_actor_common_', 0x10a, 0x130, 697),
 })
 
+ACTOR_COMMON_REUSED_SPANS = (
+    ('actor_common_mode_two_four_1735b_', 0x1735b, 28, 0x114),
+    ('actor_common_mode_one_four_1860e_', 0x1860e, 28, 0x114),
+)
+for _symbol, _address, _size, _c_start in ACTOR_COMMON_REUSED_SPANS:
+    LEAVES[_symbol] = (_address + 0x25600, _size)
+    LEAF_CODE_SLICES[_symbol] = ('update_actor_common_', _c_start,
+                                 _c_start + _size, 697)
+
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

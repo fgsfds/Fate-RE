@@ -205,16 +205,9 @@ update_actor_profile_one_mode_four:
     cwde
     movsx edx, dx
     sub eax, edx
-    call absolute_int
-    movsx ecx, ax
-    mov edx, eax
-    cmp ecx, strict dword 0x400
-    jng short .check_view_cone
-    mov edx, 0x7ff
-    sub edx, eax
-
+    times 0x19 db 0 ; C-owned update_actor_common_ slice
 .check_view_cone:
-    movsx eax, dx
+    times 3 db 0
     cmp eax, strict dword 0x2aa
     jnl near .check_player_action
     movsx eax, bx

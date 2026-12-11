@@ -34,6 +34,10 @@ OBJECT_NAMES = {'__InitRtns': 'crtinit', '__FiniRtns': 'crtfinal', 'free_': 'dos
                 'qsetmode640350_': 'editor16', 'qsetmode640480_': 'editor16',
                 'draw2dgrid_': 'editor16', 'uninitgroupfile_': 'uninitgr',
                 'kopen4load_': 'kopen4', 'initgroupfile_': 'initgr', 'reportandexit_': 'report'}
+OBJECT_NAMES.update({
+    'actor_common_mode_two_four_1735b_': 'actcomm',
+    'actor_common_mode_one_four_1860e_': 'actcomm',
+})
 OBJECT_NAMES.update(dict.fromkeys((
     'audio_start_control_stores_',
     'audio_start_selector_stores_',
