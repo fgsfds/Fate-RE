@@ -2554,6 +2554,8 @@ OBJECT_NAMES['drawsprite_clear_split_count_'] = 'mwtail'
 OBJECT_NAMES['drawsprite_clear_tail_word_'] = 'mwtail'
 OBJECT_NAMES['drawsprite_clear_tail_byte_'] = 'mwtail'
 OBJECT_NAMES['drawmasks_projection_'] = 'drawproj'
+OBJECT_NAMES['drawmasks_sort_exit_and_draw_checks_'] = 'drawproj'
+OBJECT_NAMES['drawmasks_horizontal_bounds_checks_'] = 'drawproj'
 OBJECT_NAMES['drawmasks_compaction_exit_'] = 'drawproj'
 OBJECT_NAMES['level_encounter_exit_'] = 'encexit'
 OBJECT_NAMES.update(dict.fromkeys(('encounter_entry_save_', 'encounter_initialize_',

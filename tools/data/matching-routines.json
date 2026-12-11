@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 10084,
-  "unique_code_bytes": 296808,
-  "le_pointers": 16471,
+  "routines": 10086,
+  "unique_code_bytes": 296879,
+  "le_pointers": 16476,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -55068,6 +55068,26 @@
       "loaded_address": "0x4cc8a",
       "bytes": 359,
       "le_pointers": 25
+    },
+    {
+      "symbol": "drawmasks_sort_exit_and_draw_checks_",
+      "object": "drawproj.obj",
+      "object_sha256": "d1a4939f0dafe1dff8fb409b4b483a2669c24c49b7926ee3b7e9852d39dde65f",
+      "sha256": "8e6b8109a3931ff85eb4222f4314537bf2daf83931fe59b752bba819c97d39cd",
+      "raw_offset": "0x725bc",
+      "loaded_address": "0x4cfbc",
+      "bytes": 49,
+      "le_pointers": 3
+    },
+    {
+      "symbol": "drawmasks_horizontal_bounds_checks_",
+      "object": "drawproj.obj",
+      "object_sha256": "d1a4939f0dafe1dff8fb409b4b483a2669c24c49b7926ee3b7e9852d39dde65f",
+      "sha256": "c9e4f1e049db1df4d1c2939a13cd64ca5b868ea14f06552dd5d8985bcc75b9e0",
+      "raw_offset": "0x7264a",
+      "loaded_address": "0x4d04a",
+      "bytes": 22,
+      "le_pointers": 2
     },
     {
       "symbol": "drawmasks_compaction_exit_",

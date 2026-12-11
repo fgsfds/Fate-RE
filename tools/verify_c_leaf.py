@@ -4886,9 +4886,18 @@ LEAF_CODE_SLICES.update({
 
 LEAVES['drawmasks_projection_'] = (0x7228a, 0x167)
 LEAF_CODE_SLICES['drawmasks_projection_'] = ('drawmasks_', 0, 0x167, 1259)
+LEAVES['drawmasks_sort_exit_and_draw_checks_'] = (0x725bc, 0x31)
+LEAF_CODE_SLICES['drawmasks_sort_exit_and_draw_checks_'] = ('drawmasks_', 0x31e, 0x34f, 1259)
+LEAVES['drawmasks_horizontal_bounds_checks_'] = (0x7264a, 0x16)
+LEAF_CODE_SLICES['drawmasks_horizontal_bounds_checks_'] = ('drawmasks_', 0x3a8, 0x3be, 1259)
 LEAVES['drawmasks_compaction_exit_'] = (0x4d11e + 0x25600, 0x38)
 LEAF_CODE_SLICES['drawmasks_compaction_exit_'] = ('drawmasks_', 0x46d, 0x4a5, 1259)
 LEAF_SECTION_BRANCHES['drawmasks_'] = (1259, 1289, {
+    0x323: (b'\x0f\x8f', 0x16c, 0x16c),
+    0x330: (b'\x0f\x8e', 0x4a5, 0x4cc),
+    0x340: (b'\x0f\x8e', 0x4a5, 0x4cc),
+    0x3b4: (b'\x7c', 0x3fb, 0x415),
+    0x3bc: (b'\x7f', 0x3fb, 0x415),
     0x47d: (b'\x7c', 0x415, 0x433),
     0x4a0: (b'\xe9', 0x329, 0x33d),
 })
