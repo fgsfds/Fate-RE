@@ -4,7 +4,6 @@ Both branch opcodes and the compiler-local shared epilogue are validated.
 Only relative displacement operands change when that epilogue moves to the
 original assembly IPX routine. No instruction is replaced or synthesized.
 """
-from bind_melee_group import bind_switch_groups
 from omf_fixups import read_fixups
 
 BASE, SIZE, PREFIX = 0x41a46, 664, 16
@@ -65,6 +64,21 @@ CALLS = {
     '_enable_': 0x60409,
 }
 
+IPX_CONTEXT_SLICES = {
+    'ipx_context_allocate_layout_': (0x34, 0xf4, 0x416c6),
+    'ipx_context_packet_indices_': (0x1ad, 0x1ce, 0x41843),
+    'ipx_context_peer_receive_setup_': (0x1d8, 0x2e1, 0x4186e),
+    'ipx_context_receive_ecb_tail_': (0x2f6, 0x3aa, 0x4198b),
+}
+PUBLICS = ('ipx_compilation_context_',)
+FUNCTIONS = CALLS
+EXTERNAL_CODE = {}
+
+
+def bind_switch_groups(*args, **kwargs):
+    from bind_melee_group import bind_switch_groups as bind
+    return bind(*args, **kwargs)
+
 
 def bind(blob, loaded=False):
     context_base = BASE - CONTEXT_END
@@ -95,3 +109,31 @@ def bind(blob, loaded=False):
                 if site >= CONTEXT_END}
     return (bytes(code[CONTEXT_END:]), selected(data_refs), selected(code_refs),
             selected(calls))
+
+
+def bind_section(blob, symbol, *, address=None, code_bindings=None):
+    """Bind one exact IPX context slice for C attribution and leaf probes."""
+    if symbol not in IPX_CONTEXT_SLICES or code_bindings is None or code_bindings:
+        raise ValueError('Unknown IPX section or stale CODE bindings')
+    start, end, expected_address = IPX_CONTEXT_SLICES[symbol]
+    if address != expected_address:
+        raise ValueError('IPX section placement differs')
+    code, data_refs, code_refs, _ = bind_switch_groups(
+        blob, base=address - start, loaded=False,
+        tables=((0, 0, CONTEXT_END, 'ipx_compilation_context_'),
+                (CONTEXT_END, PREFIX, None, 'initialize_serial_network_')),
+        data_targets=DATA, call_targets=CALLS)
+    if len(code) != CONTEXT_END + SIZE:
+        raise ValueError('Serial compiler group extent differs')
+    if code[EPILOGUE:EPILOGUE + 6] != bytes.fromhex('5d5e5a595bc3'):
+        raise ValueError('Serial shared epilogue differs')
+    for fix in read_fixups(blob):
+        if fix.segment == 1 and (
+                fix.offset < start < fix.offset + fix.width
+                or fix.offset < end < fix.offset + fix.width):
+            raise ValueError('IPX section boundary splits a relocation')
+    def selected(refs):
+        return {site - start: value for site, value in refs.items()
+                if start <= site < end}
+    code_bindings.update(selected(code_refs))
+    return bytes(code[start:end]), selected(data_refs)

@@ -1,7 +1,6 @@
-/* Unlinked historical MULTI.C compilation context. Only serialin.c's serial
- * initializer is selected by bind_serial_init.py. This real adjacent routine
- * lets Watcom share its five-pop return; it is NOT an accepted IPX restoration.
- * Keep the segment-preserving discovery wrapper out of the production image.
+/* Historical MULTI.C compilation context included by serialin.c. Verified
+ * allocation, buffer-layout, and receive-ECB slices are linked from this
+ * function; the discovery wrapper and shared return remain in assembly.
  */
 // "Build Engine & Tools" Copyright (c) 1993-1997 Ken Silverman
 // See ../engine/BUILDLIC.TXT. Modified from the pinned historical MULTI.C.

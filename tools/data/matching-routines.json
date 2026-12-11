@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 10086,
-  "unique_code_bytes": 296879,
-  "le_pointers": 16476,
+  "routines": 10090,
+  "unique_code_bytes": 297549,
+  "le_pointers": 16544,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -40968,6 +40968,46 @@
       "loaded_address": "0x4164f",
       "bytes": 69,
       "le_pointers": 4
+    },
+    {
+      "symbol": "ipx_context_allocate_layout_",
+      "object": "serialin.obj",
+      "object_sha256": "4eb0932ba5570e391f2f1c185d6d6ef85f9062c54b1cbeafa1bf0e4eee0a9883",
+      "sha256": "2739887a2e55bba686ad1dc880ed4ca8123a276d8632b219507a182601090c5f",
+      "raw_offset": "0x66cc6",
+      "loaded_address": "0x416c6",
+      "bytes": 192,
+      "le_pointers": 19
+    },
+    {
+      "symbol": "ipx_context_packet_indices_",
+      "object": "serialin.obj",
+      "object_sha256": "4eb0932ba5570e391f2f1c185d6d6ef85f9062c54b1cbeafa1bf0e4eee0a9883",
+      "sha256": "313dc77c8cf4a2bf93392595019eba3064fefd8960c66d6825c66d87dd358619",
+      "raw_offset": "0x66e43",
+      "loaded_address": "0x41843",
+      "bytes": 33,
+      "le_pointers": 4
+    },
+    {
+      "symbol": "ipx_context_peer_receive_setup_",
+      "object": "serialin.obj",
+      "object_sha256": "4eb0932ba5570e391f2f1c185d6d6ef85f9062c54b1cbeafa1bf0e4eee0a9883",
+      "sha256": "f6b491dacc7140f3d144b6268ac606d7a0bd0f89f07401e015de2c9fcc655c17",
+      "raw_offset": "0x66e6e",
+      "loaded_address": "0x4186e",
+      "bytes": 265,
+      "le_pointers": 26
+    },
+    {
+      "symbol": "ipx_context_receive_ecb_tail_",
+      "object": "serialin.obj",
+      "object_sha256": "4eb0932ba5570e391f2f1c185d6d6ef85f9062c54b1cbeafa1bf0e4eee0a9883",
+      "sha256": "d32dc323c00b2284beeeffe49d91b64c21ad32906fc811b27bccca013d6efd30",
+      "raw_offset": "0x66f8b",
+      "loaded_address": "0x4198b",
+      "bytes": 180,
+      "le_pointers": 19
     },
     {
       "symbol": "initialize_serial_network_",

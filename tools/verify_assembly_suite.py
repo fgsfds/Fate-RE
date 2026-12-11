@@ -7512,6 +7512,28 @@ for _name in ('address_eax', 'address_ecx', 'address_edx', 'address_ebx',
     GROUP_SLICES.pop(_name, None)
     DATA_POINTER_SITES.pop(_name, None)
 
+_ipx_name = 'initialize_ipx'
+_ipx_original = next(row for row in ROUTINES if row[0] == _ipx_name)
+ROUTINES.remove(_ipx_original)
+_ipx_name, _ipx_source, _ipx_file, _ipx_base, _ipx_size, _ipx_fields = _ipx_original
+_ipx_offset, _ipx_group = GROUP_SLICES.pop(_ipx_name, (0, _ipx_size))
+_ipx_data = DATA_POINTER_SITES.pop(_ipx_name, tuple(_ipx_fields))
+_ipx_retained = ((0, 0x32), (0xf2, 0x1af), (0x1d0, 0x1da),
+                 (0x2e3, 0x2f7), (0x3ab, 0x3b1))
+if (_ipx_base, _ipx_size, _ipx_offset, _ipx_group) != (0x41694, 945, 0, 945):
+    raise ValueError('Unexpected IPX assembly extent')
+if any(site < boundary < site + 4 for site in _ipx_fields
+       for a, b in _ipx_retained for boundary in (a, b)):
+    raise ValueError('IPX assembly slice splits a relocation')
+for _a, _b in _ipx_retained:
+    _symbol = 'initialize_ipx_retained_' + format(_a, 'x')
+    ROUTINES.append((_symbol, _ipx_source, _ipx_file, _ipx_base + _a, _b - _a,
+                     {site - _a: target for site, target in _ipx_fields.items()
+                      if _a <= site < _b}))
+    GROUP_SLICES[_symbol] = (_ipx_offset + _a, _ipx_group)
+    DATA_POINTER_SITES[_symbol] = tuple(site - _a for site in _ipx_data if _a <= site < _b)
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

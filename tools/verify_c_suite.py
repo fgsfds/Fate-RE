@@ -2557,6 +2557,9 @@ OBJECT_NAMES['drawmasks_projection_'] = 'drawproj'
 OBJECT_NAMES['drawmasks_sort_exit_and_draw_checks_'] = 'drawproj'
 OBJECT_NAMES['drawmasks_horizontal_bounds_checks_'] = 'drawproj'
 OBJECT_NAMES['drawmasks_compaction_exit_'] = 'drawproj'
+OBJECT_NAMES.update(dict.fromkeys((
+    'ipx_context_allocate_layout_', 'ipx_context_packet_indices_',
+    'ipx_context_peer_receive_setup_', 'ipx_context_receive_ecb_tail_'), 'serialin'))
 OBJECT_NAMES['level_encounter_exit_'] = 'encexit'
 OBJECT_NAMES.update(dict.fromkeys(('encounter_entry_save_', 'encounter_initialize_',
                                   'encounter_release_frame_', 'encounter_restore_return_'), 'encexit'))

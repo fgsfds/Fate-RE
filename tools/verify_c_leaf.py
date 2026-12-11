@@ -4901,6 +4901,10 @@ LEAF_SECTION_BRANCHES['drawmasks_'] = (1259, 1289, {
     0x47d: (b'\x7c', 0x415, 0x433),
     0x4a0: (b'\xe9', 0x329, 0x33d),
 })
+from bind_serial_init import IPX_CONTEXT_SLICES as _IPX_CONTEXT_SLICES
+for _symbol, (_begin, _end, _address) in _IPX_CONTEXT_SLICES.items():
+    LEAVES[_symbol] = (_address + 0x25600, _end - _begin)
+    LEAF_CODE_SLICES[_symbol] = ('ipx_compilation_context_', _begin, _end, 944)
 DATA_OFFSETS.update({
     '_vidoption': 0x14004, '_spritesortcnt': 0x287e84, '_globalposx': 0x286ad0,
     '_globalposy': 0x286ad4, '_globalposz': 0x286ad8, '_cosviewingrangeglobalang': 0x286ac8,
