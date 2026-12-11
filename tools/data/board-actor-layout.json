@@ -1865,15 +1865,6 @@
       "fixups": {}
     },
     {
-      "symbol": "board_actor_retained_bytes_214c2",
-      "address": 136386,
-      "size": 14,
-      "binary_offset": 10160,
-      "fixups": {
-        "10": 1044139
-      }
-    },
-    {
       "symbol": "board_actor_retained_bytes_214d3",
       "address": 136403,
       "size": 2,

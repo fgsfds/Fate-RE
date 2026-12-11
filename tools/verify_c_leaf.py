@@ -5476,6 +5476,9 @@ for _actor_layout in BOARD_ACTOR_PLACEMENT_LAYOUTS:
     for _phase in _actor_layout['phases']:
         LEAVES[_phase['symbol']] = (_phase['address']+0x25600, _phase['end']-_phase['begin'])
         LEAF_CODE_SLICES[_phase['symbol']] = (_actor_public, _phase['begin'], _phase['end'], _actor_context['size'])
+    for _phase in _actor_layout.get('exact_sections', []):
+        LEAVES[_phase['symbol']] = (_phase['address']+0x25600, _phase['end']-_phase['begin'])
+        LEAF_CODE_SLICES[_phase['symbol']] = (_actor_public, _phase['begin'], _phase['end'], _phase['context_size'])
 
 from bind_input_selection import LAYOUT as INPUT_SELECTION_LAYOUT, CURSOR_LAYOUT as INPUT_CURSOR_LAYOUT, ACTIONS_LAYOUT as INPUT_ACTIONS_LAYOUT, FIFO_LAYOUT as INPUT_FIFO_LAYOUT, CLAMP_LAYOUT as INPUT_CLAMP_LAYOUT, PLACEMENT_LAYOUTS as INPUT_PLACEMENT_LAYOUTS
 for _input_layout in INPUT_PLACEMENT_LAYOUTS:

@@ -59429,6 +59429,15 @@
       ]
     }
   },
+  "exact_sections": [
+    {
+      "symbol": "board_actor_tile_tail_projectile_store_",
+      "begin": 25463,
+      "end": 25477,
+      "address": 136386,
+      "context_size": 32087
+    }
+  ],
   "DATA": {
     "_actor_enabled": 519350,
     "_actor_board": 518849,

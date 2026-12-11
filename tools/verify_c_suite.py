@@ -7657,6 +7657,7 @@ OBJECT_NAMES.update({p['symbol']: next(c['object'] for c in WEAPON_ANIMATION_LAY
 OBJECT_NAMES.update({p['symbol']: 'actorcfg' for p in BOARD_ACTOR_LAYOUT['phases']})
 for _actor_layout in BOARD_ACTOR_PLACEMENT_LAYOUTS:
     OBJECT_NAMES.update({p['symbol']: _actor_layout['context']['object'] for p in _actor_layout['phases']})
+    OBJECT_NAMES.update({p['symbol']: _actor_layout['context']['object'] for p in _actor_layout.get('exact_sections', [])})
 OBJECT_NAMES.update({'menu_entries_heading_':'entdraw','menu_entries_title_':'entdraw','menu_entries_saved_regs_':'entdraw'})
 
 OBJECT_NAMES.update({

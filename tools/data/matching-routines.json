@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 10079,
-  "unique_code_bytes": 296650,
-  "le_pointers": 16461,
+  "routines": 10080,
+  "unique_code_bytes": 296664,
+  "le_pointers": 16462,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -6437,6 +6437,16 @@
       "raw_offset": "0x46aba",
       "loaded_address": "0x214ba",
       "bytes": 8,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "board_actor_tile_tail_projectile_store_",
+      "object": "acttail.obj",
+      "object_sha256": "7cbbf77d03ed313fca2fa2e960af2bcbb3238efcac5f03c4c4a9d9563c8c30a8",
+      "sha256": "8948e7a7c6e5deb6364ea436581056872fc3eea10b86ab56690f156d9a4930a1",
+      "raw_offset": "0x46ac2",
+      "loaded_address": "0x214c2",
+      "bytes": 14,
       "le_pointers": 1
     },
     {

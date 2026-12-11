@@ -169,6 +169,16 @@ def bind_production(exe, build):
             fields = {}; loaded,bindings = bind_loaded(symbol,address,fields)
             assert not fields and bindings == {k:DS+n for k,n in data.items()}
             install(address,raw,loaded)
+        for phase in actor_layout.get('exact_sections', []):
+            fields = {}; address = phase['address']; symbol = phase['symbol']
+            raw,data = bind_raw(symbol,address,fields)
+            assert raw == bytes.fromhex('0fbfd0bf651a0000889aabee0700')
+            assert data == {10:v.DATA_OFFSETS['_actor_projectile_type']}
+            assert not fields and raw == exe[address+0x25600:address+0x25600+len(raw)]
+            v.verify_leaf_relocations(raw,data,pointers,address,code_bindings=fields)
+            fields = {}; loaded,bindings = bind_loaded(symbol,address,fields)
+            assert not fields and bindings == {k:DS+n for k,n in data.items()}
+            install(address,raw,loaded)
     assembly = (build/'asm/board_actor_initialization.bin').read_bytes()
     assert len(assembly) == layout['assembly_size']
     for row in layout['retained']:
