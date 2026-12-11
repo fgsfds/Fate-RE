@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 10117,
-  "unique_code_bytes": 297876,
-  "le_pointers": 16561,
+  "routines": 10118,
+  "unique_code_bytes": 297882,
+  "le_pointers": 16562,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -55127,6 +55127,16 @@
       "raw_offset": "0x71b0f",
       "loaded_address": "0x4c50f",
       "bytes": 19,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "capture_pixel_mode_load_",
+      "object": "capset.obj",
+      "object_sha256": "9637b8b932c98d98a9830655ed2f8db471f65c3a90d67310e999953ac3f6c5b2",
+      "sha256": "5f289b48b86f3ded0a9a861f022d3b3b5599a4fea3c777398052fd2dd80152a1",
+      "raw_offset": "0x71b22",
+      "loaded_address": "0x4c522",
+      "bytes": 6,
       "le_pointers": 1
     },
     {

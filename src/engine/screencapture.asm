@@ -50,7 +50,7 @@ section .header_join align=1 vstart=0x4c4a9 follows=.after_open
 section .capture_body align=1 vstart=0x4c50f follows=.header_join
 .branch_1a7:
     times 19 db 0 ; C-owned capture_pixel_setup
-    mov ebx, dword [qsetmode]
+    times 6 db 0 ; C-owned capture_pixel_mode_load
     cmp ebx, 0xc8
     jne short .branch_1f8
     cmp byte [chainstat], 0

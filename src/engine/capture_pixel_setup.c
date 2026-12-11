@@ -29,6 +29,14 @@ void capture_pixel_setup(void)
           (int)capture_get_ebx());
 }
 
+extern unsigned long qsetmode;
+void capture_pixel_mode_load(void);
+#pragma aux capture_pixel_mode_load aborts modify exact [ebx];
+void capture_pixel_mode_load(void)
+{
+    capture_ebx(qsetmode);
+}
+
 extern unsigned long capture_edi(unsigned long value);
 #pragma aux capture_edi = "" parm [edi] value [edi] modify exact [];
 extern unsigned long capture_ecx(unsigned long value);

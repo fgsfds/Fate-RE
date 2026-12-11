@@ -18,6 +18,10 @@ LOOP_RAW_OFFSET = 0x71b72
 LOOP_ADDRESS = 0x4c572
 LOOP_SIZE = 4
 LOOP_PUBLIC = 'capture_pixel_loop_init_'
+MODE_RAW_OFFSET = 0x71b22
+MODE_ADDRESS = 0x4c522
+MODE_SIZE = 6
+MODE_PUBLIC = 'capture_pixel_mode_load_'
 
 
 def main():
@@ -53,6 +57,15 @@ def main():
         loop, loop_bindings, read_le_fixups(exe)['pointers'], LOOP_ADDRESS)
     print(f'PASS: {LOOP_PUBLIC} matches all {LOOP_SIZE} target bytes at {LOOP_ADDRESS:#x}')
 
+    expected_mode = exe[MODE_RAW_OFFSET:MODE_RAW_OFFSET + MODE_SIZE]
+    mode, mode_bindings = bind_leaf_details(
+        args.object.read_bytes(), MODE_PUBLIC, DATA_OFFSETS, address=MODE_ADDRESS,
+        functions=FUNCTION_ADDRESSES, absolute_code=CODE_OFFSETS)
+    if mode != expected_mode:
+        raise AssertionError(f'{MODE_PUBLIC} differs at {MODE_ADDRESS:#x}: {mode.hex(" ")}')
+    verify_leaf_relocations(
+        mode, mode_bindings, read_le_fixups(exe)['pointers'], MODE_ADDRESS)
+    print(f'PASS: {MODE_PUBLIC} matches all {MODE_SIZE} target bytes at {MODE_ADDRESS:#x}')
 
 if __name__ == '__main__':
     main()
