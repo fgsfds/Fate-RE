@@ -6082,9 +6082,9 @@ OBJECT_NAMES.update(dict.fromkeys((
     'path_target_1980a_middle_',
     'path_target_1980a_suffix_',
     'movement_compare_sector_tag_',
-    'waypoint_index_sign_extension_',
 ), 'pathmove'))
 OBJECT_NAMES['waypoint_index_sign_extension_'] = 'ptidx'
+OBJECT_NAMES['waypoint_index_scale_'] = 'ptidx'
 OBJECT_NAMES.update(dict.fromkeys((
     'map_overlay_traversal_33842_',
     'map_overlay_traversal_3387e_',

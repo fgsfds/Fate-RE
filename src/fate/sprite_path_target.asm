@@ -94,7 +94,7 @@ section .keep_19d8c align=1 vstart=0x19d8c follows=.keep_19d6f
 section .keep_19ed5 align=1 vstart=0x19ed5 follows=.keep_19d8c
     times 3 db 0 ; C-owned signed waypoint-index conversion
     mov ecx, [esp + 0x38]
-    lea edi, [eax + eax]
+    times 3 db 0 ; C-owned doubled waypoint-index offset
     mov edx, [ebp + eax*8 + 0x0]
     add edi, ecx
     mov [esp + 0x4], edx

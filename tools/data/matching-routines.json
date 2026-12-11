@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 10106,
-  "unique_code_bytes": 297804,
+  "routines": 10107,
+  "unique_code_bytes": 297807,
   "le_pointers": 16558,
   "non_routine_code_spans": [
     {
@@ -3956,6 +3956,16 @@
       "sha256": "9ebeabfed9cbf666812ef7e9ba30b8c2dfafa1213d9d40fe7f12eb307ac92d1b",
       "raw_offset": "0x3f4d5",
       "loaded_address": "0x19ed5",
+      "bytes": 3,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "waypoint_index_scale_",
+      "object": "ptidx.obj",
+      "object_sha256": "c3630cc21b5162ad167a7daf51eaa61b88ae2344f404c86602a7ae7265c7f5d1",
+      "sha256": "0434a62c6b002157d40d34a2f903388ec17fbe18a51494e7113ef15552c03be1",
+      "raw_offset": "0x3f4dc",
+      "loaded_address": "0x19edc",
       "bytes": 3,
       "le_pointers": 0
     },
