@@ -1055,3 +1055,4 @@ engine/spritevline_pixel_stride sprpix
 fate/movement_reject_tag_store movrej
 fate/movement_read_sprite_sector movsec
 fate/movement_compare_sector_registers movcmp
+fate/movement_sign_extend_short movcwde

@@ -357,6 +357,7 @@ check_inventory_panel_pickup --exe {exe} | invpick invdrop invdraw
 check_save_slot_preview --exe {exe} | svprev
 check_sprite_path_target --exe {exe} | pathtarg
 check_sprite_path_motion --exe {exe} | pathmove
+check_movement_sign_extend {exe} {build}/movcwde.obj | movcwde
 check_sprite_path_motion_reject_store {exe} {build}/movrej.obj | movrej
 check_movement_read_sprite_sector {exe} {build}/movsec.obj | movsec
 check_movement_compare_sector {exe} {build}/movcmp.obj | movcmp

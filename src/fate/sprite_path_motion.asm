@@ -36,7 +36,7 @@ move_sprite_toward_target equ 0x197f8
 
 
 section .keep_19809 align=1 vstart=0x19809
-    cwde
+    db 0 ; reserve the C-owned byte in the packed verifier input
 
 section .keep_19829 align=1 vstart=0x19829 follows=.keep_19809
     jnz near .check_avoidance

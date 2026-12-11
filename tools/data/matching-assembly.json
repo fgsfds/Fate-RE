@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3630,
-  "unique_code_bytes": 116847,
+  "routines": 3629,
+  "unique_code_bytes": 116846,
   "le_pointers": 5991,
   "non_routine_code_spans": [
     {
@@ -7196,18 +7196,6 @@
       "public_entry": "0x190aa",
       "binary_offset": 0,
       "le_pointers": 93
-    },
-    {
-      "symbol": "path_movement_asm_19809",
-      "source": "src/fate/sprite_path_motion.asm",
-      "binary": "sprite_path_motion.bin",
-      "sha256": "79bec7ff3e69d1b470eb8684f2005a867a7980222474cbc1afd26a9a4f206d4a",
-      "bytes": 1,
-      "raw_offset": "0x3ee09",
-      "loaded_address": "0x19809",
-      "public_entry": "0x19809",
-      "binary_offset": 0,
-      "le_pointers": 0
     },
     {
       "symbol": "path_movement_asm_19829",
