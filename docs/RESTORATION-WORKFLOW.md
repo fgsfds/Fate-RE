@@ -23,9 +23,17 @@ authorized shared tails.
 
 ## Discover and probe
 
+For a fresh checkout, install the pinned wheels in scratch. Use the same Python
+interpreter for the context command and marker reports.
+
+```powershell
+python -m pip install --no-index --no-deps --target work/deps --find-links tools/inputs/wheels capstone unicorn
+$env:PYTHONPATH = (Resolve-Path work/deps).Path
+```
+
 ```powershell
 python tools/restore.py doctor
-python tools/restore.py context <routine>
+python tools/restore.py context <routine> --dependencies work/deps
 python tools/restore.py doctor --build work/restoration-build
 python tools/restore.py probe <routine> --build work/<batch> --reference <verified.exe> --fixtures
 ```
@@ -42,8 +50,7 @@ need whole-image validation. Source/flag/header keys control cache reuse.
 Use `validate --changed` against an existing provenance baseline for the edit
 loop. It checks changed compiler units, not all assembler/tool changes. Both
 focused modes run fixtures only with `--fixtures`. Inspect the first failure and
-keep full logs in scratch. Delegate independent questions using the
-[agent profiles](RESTORATION-AGENTS.md).
+keep full logs in scratch.
 
 ## Ghidra tools
 
@@ -153,8 +160,15 @@ inputs during gates. Game smoke requires explicit `--full --smoke`; skip it here
 Refresh updates the generated coverage block in `RECONSTRUCTION.md`. Run separate
 [marker attribution](RECONSTRUCTION.md#inline-assembly-audit) for native C,
 inline ASM, standalone ASM and unknown/data bytes; mixed C-object coverage is
-not assembly-free C. Observe exact-SHA CI after authorized pushes:
-[CI procedure](RESTORATION-AGENTS.md#ci-observation).
+not assembly-free C. Observe exact-SHA CI after authorized pushes.
+
+After a default exact build, generate fresh marker inputs from the verified
+reference and current objects. Keep these reports in the build directory.
+
+```powershell
+python tools/verify_c_suite.py <verified.exe> work/<batch> --output work/<batch>/c.json
+python tools/verify_assembly_suite.py <verified.exe> work/<batch>/asm work/<batch>/c.json --output work/<batch>/assembly.json
+```
 
 ## Artifacts
 
