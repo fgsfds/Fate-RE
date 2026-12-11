@@ -78,8 +78,7 @@ section .capture_body align=1 vstart=0x4c50f follows=.header_join
     shl ebp, 7
 
 .branch_20a:
-    xor edi, edi
-    xor ecx, ecx
+    times 4 db 0 ; C-owned capture_pixel_loop_init
 
 .branch_20e:
     cmp ecx, ebp

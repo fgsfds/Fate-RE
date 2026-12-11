@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3628,
-  "unique_code_bytes": 116781,
+  "routines": 3629,
+  "unique_code_bytes": 116777,
   "le_pointers": 5990,
   "non_routine_code_spans": [
     {
@@ -12193,13 +12193,25 @@
       "symbol": "capture_pixels_asm_4c522",
       "source": "src/engine/screencapture.asm",
       "binary": "screencapture.bin",
-      "sha256": "263aee040d60e8b4689b6ad69004cfd1a24773d2da26d91e3ca27169b4b7c39e",
-      "bytes": 520,
+      "sha256": "c9e7ad80599e4e123c7056ad12c2d78c261109707394ce2258a95a4398fa0b45",
+      "bytes": 80,
       "raw_offset": "0x71b22",
       "loaded_address": "0x4c522",
       "public_entry": "0x4c522",
       "binary_offset": 48,
-      "le_pointers": 15
+      "le_pointers": 7
+    },
+    {
+      "symbol": "capture_pixels_asm_4c576",
+      "source": "src/engine/screencapture.asm",
+      "binary": "screencapture.bin",
+      "sha256": "d0a059188ab0a813ff05b0c3415c302f2aa08e80de0a19c17487a28742ea351c",
+      "bytes": 436,
+      "raw_offset": "0x71b76",
+      "loaded_address": "0x4c576",
+      "public_entry": "0x4c576",
+      "binary_offset": 132,
+      "le_pointers": 8
     },
     {
       "symbol": "capture_pixels_tail",

@@ -14,6 +14,10 @@ RAW_OFFSET = 0x71b0f
 LOADED_ADDRESS = 0x4c50f
 SIZE = 19
 PUBLIC = 'capture_pixel_setup_'
+LOOP_RAW_OFFSET = 0x71b72
+LOOP_ADDRESS = 0x4c572
+LOOP_SIZE = 4
+LOOP_PUBLIC = 'capture_pixel_loop_init_'
 
 
 def main():
@@ -38,6 +42,16 @@ def main():
     verify_leaf_relocations(
         actual, bindings, read_le_fixups(exe)['pointers'], LOADED_ADDRESS)
     print(f'PASS: {PUBLIC} matches all {SIZE} target bytes at {LOADED_ADDRESS:#x}')
+
+    expected_loop = exe[LOOP_RAW_OFFSET:LOOP_RAW_OFFSET + LOOP_SIZE]
+    loop, loop_bindings = bind_leaf_details(
+        args.object.read_bytes(), LOOP_PUBLIC, DATA_OFFSETS, address=LOOP_ADDRESS,
+        functions=FUNCTION_ADDRESSES, absolute_code=CODE_OFFSETS)
+    if loop != expected_loop:
+        raise AssertionError(f'{LOOP_PUBLIC} differs at {LOOP_ADDRESS:#x}: {loop.hex(" ")}')
+    verify_leaf_relocations(
+        loop, loop_bindings, read_le_fixups(exe)['pointers'], LOOP_ADDRESS)
+    print(f'PASS: {LOOP_PUBLIC} matches all {LOOP_SIZE} target bytes at {LOOP_ADDRESS:#x}')
 
 
 if __name__ == '__main__':

@@ -28,3 +28,16 @@ void capture_pixel_setup(void)
     write(capture_get_eax(), (const void *)capture_get_edx(),
           (int)capture_get_ebx());
 }
+
+extern unsigned long capture_edi(unsigned long value);
+#pragma aux capture_edi = "" parm [edi] value [edi] modify exact [];
+extern unsigned long capture_ecx(unsigned long value);
+#pragma aux capture_ecx = "" parm [ecx] value [ecx] modify exact [];
+
+void capture_pixel_loop_init(void);
+#pragma aux capture_pixel_loop_init aborts modify exact [edi ecx];
+void capture_pixel_loop_init(void)
+{
+    capture_edi(0UL);
+    capture_ecx(0UL);
+}
