@@ -3367,6 +3367,7 @@ CLIPPOLY_PARTS = (
     ('clippoly_asm_5bf98', 0x5bf98, 6),
     ('clippoly_asm_5bf9f', 0x5bf9f, 24),
 )
+CLIPPOLY_C_OWNED_PARTS = frozenset(('clippoly_asm_5bc36', 'clippoly_asm_5bc4b'))
 CLIPPOLY_POINTERS = {
     0x00b: 0x306b9c, 0x014: 0x306b94, 0x028: 0x306b98, 0x03d: 0x306b90,
     0x07d: 0x24d160, 0x08f: 0x245160, 0x099: 0x245160, 0x0a0: 0x24d160,
@@ -4935,7 +4936,7 @@ ROUTINES = [
     *((name, 'engine/clippoly.asm', 'clippoly.bin', address, size,
        {site + 0x5b230 - address: target for site, target in CLIPPOLY_POINTERS.items()
         if address <= site + 0x5b230 < address + size})
-      for name, address, size in CLIPPOLY_PARTS),
+      for name, address, size in CLIPPOLY_PARTS if name not in CLIPPOLY_C_OWNED_PARTS),
     *((name, 'engine/drawmapview.asm', 'drawmapview.bin', address, size,
        {site + 0x59d2c - address: target for site, target in DRAWMAPVIEW_POINTERS.items()
         if address <= site + 0x59d2c < address + size})
@@ -6501,7 +6502,8 @@ DATA_POINTER_SITES = {
                          for name, address, size in FILLPOLYGON_PARTS},
                       **{name: tuple(site + 0x5b230 - address for site in CLIPPOLY_POINTERS
                                       if address <= site + 0x5b230 < address + size)
-                         for name, address, size in CLIPPOLY_PARTS},
+                         for name, address, size in CLIPPOLY_PARTS
+                         if name not in CLIPPOLY_C_OWNED_PARTS},
                       **{name: tuple(site + 0x59d2c - address for site in DRAWMAPVIEW_POINTERS
                                       if address <= site + 0x59d2c < address + size)
                          for name, address, size in DRAWMAPVIEW_PARTS},

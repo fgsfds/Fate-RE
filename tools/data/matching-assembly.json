@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3629,
-  "unique_code_bytes": 116777,
-  "le_pointers": 5990,
+  "routines": 3627,
+  "unique_code_bytes": 116763,
+  "le_pointers": 5988,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -10028,30 +10028,6 @@
       "public_entry": "0x5bc1e",
       "binary_offset": 370,
       "le_pointers": 0
-    },
-    {
-      "symbol": "clippoly_asm_5bc36",
-      "source": "src/engine/clippoly.asm",
-      "binary": "clippoly.bin",
-      "sha256": "af5d8159eb63f2dc79f6fe773a1043f0f12d44a26c76fb63e0737c85674b3e95",
-      "bytes": 7,
-      "raw_offset": "0x81236",
-      "loaded_address": "0x5bc36",
-      "public_entry": "0x5bc36",
-      "binary_offset": 372,
-      "le_pointers": 1
-    },
-    {
-      "symbol": "clippoly_asm_5bc4b",
-      "source": "src/engine/clippoly.asm",
-      "binary": "clippoly.bin",
-      "sha256": "14b7c0daf93b105eb039b5cbc9768a469fee71151fd229cc1cc3a67234e272e5",
-      "bytes": 7,
-      "raw_offset": "0x8124b",
-      "loaded_address": "0x5bc4b",
-      "public_entry": "0x5bc4b",
-      "binary_offset": 379,
-      "le_pointers": 1
     },
     {
       "symbol": "clippoly_asm_5bc55",

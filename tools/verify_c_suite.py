@@ -8209,6 +8209,8 @@ OBJECT_NAMES['movement_sign_extend_short_'] = 'movcwde'
 OBJECT_NAMES['movement_compare_sector_registers_'] = 'movcmp'
 OBJECT_NAMES['capture_pixel_setup_'] = 'capset'
 OBJECT_NAMES['capture_pixel_loop_init_'] = 'capset'
+OBJECT_NAMES['clippoly_successor_load_'] = 'clpstfr'
+OBJECT_NAMES['clippoly_successor_store_'] = 'clpstfr'
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

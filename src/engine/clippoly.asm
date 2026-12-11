@@ -410,10 +410,10 @@ section .clippoly_5bc1e align=1 vstart=0x5bc1e follows=.clippoly_5bc12
     jge short .branch_a22
 
 section .clippoly_5bc36 align=1 vstart=0x5bc36 follows=.clippoly_5bc1e
-    mov eax, dword [edx*4 + engine_1c3160]
+    times 7 db 0 ; C-owned clippoly_successor_load
 
 section .clippoly_5bc4b align=1 vstart=0x5bc4b follows=.clippoly_5bc36
-    mov dword [edx*4 + engine_1c3160], esi
+    times 7 db 0 ; C-owned clippoly_successor_store
 
 section .clippoly_5bc55 align=1 vstart=0x5bc55 follows=.clippoly_5bc4b
     jl near .branch_89e

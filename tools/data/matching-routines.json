@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 10115,
-  "unique_code_bytes": 297862,
-  "le_pointers": 16559,
+  "routines": 10117,
+  "unique_code_bytes": 297876,
+  "le_pointers": 16561,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -87850,6 +87850,16 @@
       "le_pointers": 2
     },
     {
+      "symbol": "clippoly_successor_load_",
+      "object": "clpstfr.obj",
+      "object_sha256": "5f6e027f574bf9b00a52e2893882c0d5714580803ef7b1eb566e9b0e2f9b7a48",
+      "sha256": "af5d8159eb63f2dc79f6fe773a1043f0f12d44a26c76fb63e0737c85674b3e95",
+      "raw_offset": "0x81236",
+      "loaded_address": "0x5bc36",
+      "bytes": 7,
+      "le_pointers": 1
+    },
+    {
       "symbol": "clippoly_stitch_5bc3d_",
       "object": "clipjnr.obj",
       "object_sha256": "ad279a4c36881fe8e5bd002d99af77d74a362796ee51cb38772569d8778f6f7f",
@@ -87858,6 +87868,16 @@
       "loaded_address": "0x5bc3d",
       "bytes": 14,
       "le_pointers": 2
+    },
+    {
+      "symbol": "clippoly_successor_store_",
+      "object": "clpstfr.obj",
+      "object_sha256": "5f6e027f574bf9b00a52e2893882c0d5714580803ef7b1eb566e9b0e2f9b7a48",
+      "sha256": "14b7c0daf93b105eb039b5cbc9768a469fee71151fd229cc1cc3a67234e272e5",
+      "raw_offset": "0x8124b",
+      "loaded_address": "0x5bc4b",
+      "bytes": 7,
+      "le_pointers": 1
     },
     {
       "symbol": "clippoly_stitch_5bc52_",
