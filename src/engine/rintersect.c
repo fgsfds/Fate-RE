@@ -42,12 +42,15 @@ extern void read_wall_start_y(void);
 #pragma aux read_wall_start_y = "mov edx,[esp+48]" modify exact [edx];
 extern void save_wall_ray_y(void);
 #pragma aux save_wall_ray_y = "mov [esp+12],edx" modify exact [];
-extern long calculate_ray_numerators(void);
-#pragma aux calculate_ray_numerators = \
-    "mov edx,[esp+44]" "mov ebx,[esp+36]" "sub edx,edi" "imul ebx,edx" "imul edx,ecx" "mov [esp+8],ebx" \
-    "mov ebx,[esp+12]" "imul ebx,esi" "mov [esp+4],ebx" "imul ebp,[esp+12]" \
-    "mov ecx,[esp+4]" "mov ebx,[esp+8]" "sub edx,ebp" "sub ecx,ebx" \
-    value [eax] modify exact [ebx ecx edx];
+extern unsigned long from_di(void);
+#pragma aux from_di = value [edi] modify exact [];
+extern void load_ray_offsets(void);
+#pragma aux load_ray_offsets = "mov edx,[esp+44]" "mov ebx,[esp+36]" modify exact [edx ebx];
+extern void exchange_ray_products(void);
+#pragma aux exchange_ray_products = "mov [esp+8],ebx" "mov ebx,[esp+12]" modify exact [ebx];
+extern long load_ray_products(long);
+#pragma aux load_ray_products = "mov [esp+4],ebx" "imul ebp,[esp+12]" \
+    "mov ecx,[esp+4]" "mov ebx,[esp+8]" parm [edx] value [edx] modify exact [ecx ebx];
 extern long save_ray_numerator(void);
 #pragma aux save_ray_numerator = "mov ebp,edx" value [edx] modify exact [];
 extern long segment_numerator(void);
@@ -100,7 +103,7 @@ int rintersect(long x1, long y1, long z1, long dx, long dy, long dz,
     load_wall_y_endpoints();
     in_ax(from_si());
     in_cx((unsigned long)from_cx() - (unsigned long)from_bx());
-    in_ax((unsigned long)from_ax() * (unsigned long)from_cx());
+    in_ax((unsigned long)from_cx() * (unsigned long)from_ax());
     load_wall_x_span();
     load_ray_y_span();
     in_dx((unsigned long)from_dx() * (unsigned long)from_bp());
@@ -109,7 +112,16 @@ int rintersect(long x1, long y1, long z1, long dx, long dy, long dz,
     read_wall_start_y();
     in_dx((unsigned long)from_dx() - (unsigned long)from_bx());
     save_wall_ray_y();
-    denominator = calculate_ray_numerators();
+    /* Form C x B and A x C with the saved wall-to-ray Y offset. */
+    load_ray_offsets();
+    in_dx((unsigned long)from_dx() - from_di());
+    in_bx((unsigned long)from_bx() * from_dx());
+    in_dx((unsigned long)from_dx() * from_cx());
+    exchange_ray_products();
+    in_bx((unsigned long)from_bx() * from_si());
+    in_dx((unsigned long)load_ray_products(from_dx()) - from_bp());
+    in_cx((unsigned long)from_cx() - from_bx());
+    denominator = from_ax();
     /* The ray starts at zero. The wall includes its start and excludes its end. */
     if (denominator < 0)
         goto negative;
