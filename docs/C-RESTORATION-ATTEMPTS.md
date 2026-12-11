@@ -8,6 +8,11 @@ before repeating a matrix.
 
 ## Common compiler boundaries
 
+- **`log2_one_plus` standalone C wrapper:** With `/4r /s /or /bt=dos`, a wrapper
+  around `add_extended_stack` emits 24 bytes ending in RET; the original 25-byte
+  entry preserves EAX and falls through into `log2_multiply`. Do not register it
+  alone; a future C attempt must preserve the shared entry/fallthrough. Evidence:
+  `work/log2-one-plus-probe/`.
 - **Wide products/shifts:** encounter spawn, `rebuild_view_angle_table`, save
   preview and wall occlusion need EDX:EAX IMUL/SHRD. Watcom rejects tested
   `__int64`/`long long` forms; narrow products lose EDX, split shifts emit
