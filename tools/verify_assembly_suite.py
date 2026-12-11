@@ -7611,6 +7611,37 @@ for _symbol, _start, _end in _profile_spans:
 ROUTINES[_profile_index:_profile_index + 1] = _profile_rows
 
 
+# Reuse the compiler-generated angle normalization from update_actor_common_.
+_actor_angle_spans = (
+    ('update_actor_profile_two_mode_three', 0x16cda),
+    ('update_actor_profile_one_mode_three', 0x18c69),
+    ('update_actor_profile_one_mode_six', 0x192be),
+)
+for _name, _loaded in _actor_angle_spans:
+    _index = next(index for index, row in enumerate(ROUTINES) if row[0] == _name)
+    _row = ROUTINES[_index]
+    _start = _loaded - _row[3]
+    _end = _start + 38
+    _source, _binary, _size = _row[1], _row[2], _row[4]
+    _group_offset, _group_size = GROUP_SLICES.pop(_name, (0, _size))
+    _sites = DATA_POINTER_SITES.pop(_name)
+    _split = (
+        (_name + '_before_angle_c', 0, _start),
+        (_name + '_after_angle_c', _end, _size),
+    )
+    _rows = []
+    for _symbol, _begin, _finish in _split:
+        _rows.append((
+            _symbol, _source, _binary, _row[3] + _begin, _finish - _begin,
+            {site - _begin: target for site, target in _row[5].items()
+             if _begin <= site < _finish},
+        ))
+        GROUP_SLICES[_symbol] = (_group_offset + _begin, _group_size)
+        DATA_POINTER_SITES[_symbol] = tuple(site - _begin for site in _sites
+                                            if _begin <= site < _finish)
+    ROUTINES[_index:_index + 1] = _rows
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

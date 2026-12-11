@@ -193,20 +193,7 @@ update_actor_profile_two_mode_three:
     sub eax, edi
     call get_angle
     mov dx, [esi + sprite_angle]
-    movsx ecx, ax
-    movsx eax, dx
-    sub ecx, eax
-    mov eax, ecx
-    call absolute_int
-    movsx ecx, ax
-    mov edx, eax
-    cmp ecx, strict dword 0x400
-    jng short .check_view_cone
-    mov edx, 0x7ff
-    sub edx, eax
-
-.check_view_cone:
-    movsx eax, dx
+    times 38 db 0 ; C-owned angle normalization
     cmp eax, strict dword 0x2aa
     jg near .check_player_action
     movsx eax, bx

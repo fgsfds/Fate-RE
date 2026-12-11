@@ -212,6 +212,34 @@ class ActorProfileSnapshotSlices(unittest.TestCase):
         self.assertEqual(source.count('times 36 db 0 ; C-owned sprite snapshot'), 2)
 
 
+class ActorAngleNormalizationSlices(unittest.TestCase):
+    def test_exact_c_spans_are_split_from_three_actor_profiles(self):
+        from verify_assembly_suite import DATA_POINTER_SITES, GROUP_SLICES, ROUTINES
+        profiles = (
+            ('update_actor_profile_two_mode_three', 0x16aa8, 1651, 0x232, 106,
+             'src/fate/actor_profile_two_mode_three.asm'),
+            ('update_actor_profile_one_mode_three', 0x18a37, 1651, 0x232, 106,
+             'src/fate/actor_profile_one_mode_three.asm'),
+            ('update_actor_profile_one_mode_six', 0x190aa, 1544, 0x214, 93,
+             'src/fate/actor_profile_one_mode_six.asm'),
+        )
+        for name, base, size, start, fixups, source_path in profiles:
+            with self.subTest(name=name):
+                before, after = name + '_before_angle_c', name + '_after_angle_c'
+                rows = {row[0]: row for row in ROUTINES
+                        if row[0] in (name, before, after)}
+                self.assertEqual(set(rows), {before, after})
+                self.assertEqual(rows[before][3:5], (base, start))
+                self.assertEqual(rows[after][3:5], (base + start + 38, size - start - 38))
+                self.assertEqual(GROUP_SLICES[before], (0, size))
+                self.assertEqual(GROUP_SLICES[after], (start + 38, size))
+                self.assertEqual(len(rows[before][5]) + len(rows[after][5]), fixups)
+                self.assertEqual(len(DATA_POINTER_SITES[before]) +
+                                 len(DATA_POINTER_SITES[after]), fixups)
+                source = Path(source_path).read_text(encoding='ascii')
+                self.assertEqual(source.count('times 38 db 0 ; C-owned angle normalization'), 1)
+
+
 class Vlineasm4PatchSlices(unittest.TestCase):
     VLINE_SPANS = {
         'vlineasm4_vinc_pair_0_': (0x99b11, 22),

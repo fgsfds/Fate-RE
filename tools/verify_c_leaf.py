@@ -1301,6 +1301,11 @@ DATA_OFFSETS.update({'_radarang': 0x287e94, '_column_angles': 0x1dcde0,
 
 
 LEAVES['move_listed_sprite_'] = (0x38b1a, 405)
+LEAVES.update({
+    'actor_angle_normalize_mode_two_three_': (0x3c2da, 38),
+    'actor_angle_normalize_mode_one_three_': (0x3e269, 38),
+    'actor_angle_normalize_mode_one_six_': (0x3e8be, 38),
+})
 LEAVES.update({'mode_two_sprite_snapshot_a_': (0x3a3c2, 36),
                'mode_two_sprite_snapshot_b_': (0x3a78f, 36)})
 LEAVES['move_sprite_'] = (0x58fb9, 311)
@@ -32657,6 +32662,12 @@ CODE_OFFSETS.update({
 LEAF_CODE_SLICES.update({
     'mode_two_sprite_snapshot_a_': ('move_listed_sprite_', 0x54, 0x78, 405),
     'mode_two_sprite_snapshot_b_': ('move_listed_sprite_', 0x54, 0x78, 405),
+})
+
+LEAF_CODE_SLICES.update({
+    'actor_angle_normalize_mode_two_three_': ('update_actor_common_', 0x10a, 0x130, 697),
+    'actor_angle_normalize_mode_one_three_': ('update_actor_common_', 0x10a, 0x130, 697),
+    'actor_angle_normalize_mode_one_six_': ('update_actor_common_', 0x10a, 0x130, 697),
 })
 
 

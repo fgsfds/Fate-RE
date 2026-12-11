@@ -34,6 +34,20 @@ class CompiledLeaf(unittest.TestCase):
             self.assertEqual(leaf_public_name(symbol), 'move_listed_sprite_')
             self.assertEqual(OBJECT_NAMES[symbol], 'movelist')
 
+    def test_actor_angle_normalization_slices_are_registered_c(self):
+        from verify_c_suite import OBJECT_NAMES
+        expected = {
+            'actor_angle_normalize_mode_two_three_': (0x3c2da, 38),
+            'actor_angle_normalize_mode_one_three_': (0x3e269, 38),
+            'actor_angle_normalize_mode_one_six_': (0x3e8be, 38),
+        }
+        for symbol, span in expected.items():
+            self.assertEqual(LEAVES[symbol], span)
+            self.assertEqual(LEAF_CODE_SLICES[symbol],
+                             ('update_actor_common_', 0x10a, 0x130, 697))
+            self.assertEqual(leaf_public_name(symbol), 'update_actor_common_')
+            self.assertEqual(OBJECT_NAMES[symbol], 'actcomm')
+
     def test_allocate_dos_buffer_exact_span_has_no_relocations(self):
         self.assertEqual(LEAVES['allocate_dos_buffer_'], (0x8bb4a, 54))
         self.assertEqual(LEAF_CONTEXT_FIXUPS['allocate_dos_buffer_'], {})
