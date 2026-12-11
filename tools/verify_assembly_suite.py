@@ -4940,8 +4940,12 @@ ROUTINES = [
      {site - 0x3cc: target for site, target in SCREENCAPTURE_POINTERS.items() if 0x3cc <= site < 0x495}),
     ('capture_palette_flush', 'engine/screencapture.asm', 'screencapture.bin', 0x4c81e, 51,
      {site - 0x4b6: target for site, target in SCREENCAPTURE_POINTERS.items() if 0x4b6 <= site < 0x4e9}),
-    ('drawmasks_sort_and_draw', 'engine/drawmasks.asm', 'drawmasks.bin', 0x4cdf1, 930,
-     {site - 0x167: target for site, target in DRAWMASKS_POINTERS.items() if site >= 0x167}),
+    ('drawmasks_sort_and_draw', 'engine/drawmasks.asm', 'drawmasks.bin', 0x4cdf1, 0x32d,
+     {site - 0x167: target for site, target in DRAWMASKS_POINTERS.items()
+      if 0x167 <= site < 0x494}),
+    ('drawmasks_sort_and_draw_retained_365', 'engine/drawmasks.asm', 'drawmasks.bin', 0x4d156, 0x3d,
+     {site - 0x4cc: target for site, target in DRAWMASKS_POINTERS.items()
+      if 0x4cc <= site < 0x509}),
     *((name, 'engine/drawsprite.asm', 'drawsprite.bin', address, size,
        {site + 0x4d6ca - address: target for site, target in DRAWSPRITE_POINTERS.items()
         if address <= site + 0x4d6ca < address + size})
@@ -6488,7 +6492,10 @@ DATA_POINTER_SITES = {
                       'capture_pixels': tuple(site - 0x1a7 for site in SCREENCAPTURE_POINTERS if 0x1a7 <= site < 0x3c2),
                       'capture_pixels_tail': tuple(site - 0x3cc for site in SCREENCAPTURE_POINTERS if 0x3cc <= site < 0x495),
                       'capture_palette_flush': tuple(site - 0x4b6 for site in SCREENCAPTURE_POINTERS if 0x4b6 <= site < 0x4e9),
-                      'drawmasks_sort_and_draw': tuple(site - 0x167 for site in DRAWMASKS_POINTERS if site >= 0x167),
+                      'drawmasks_sort_and_draw': tuple(site - 0x167 for site in DRAWMASKS_POINTERS
+                                                       if 0x167 <= site < 0x494),
+                      'drawmasks_sort_and_draw_retained_365': tuple(site - 0x4cc for site in DRAWMASKS_POINTERS
+                                                                    if 0x4cc <= site < 0x509),
                       **{name: tuple(site + 0x4d6ca - address for site in DRAWSPRITE_POINTERS
                                      if address <= site + 0x4d6ca < address + size)
                          for name, address, size in DRAWSPRITE_PARTS},
@@ -6612,6 +6619,8 @@ def verify(exe, directory, c_inventory):
 
 
 # Retain only uncovered original spawn instructions and the two literal arrays.
+GROUP_SLICES['drawmasks_sort_and_draw'] = (0, 930)
+GROUP_SLICES['drawmasks_sort_and_draw_retained_365'] = (0x365, 930)
 _spawn_layout = json.loads((Path(__file__).parent/'data/encounter-spawn-layout.json').read_text(encoding='utf-8'))
 _old_spawn = {'encounter_spawn_prefix', 'encounter_save_ebp', 'encounter_restore_ebp'}
 ROUTINES[:] = [r for r in ROUTINES if r[0] not in _old_spawn]

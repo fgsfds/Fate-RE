@@ -4886,6 +4886,12 @@ LEAF_CODE_SLICES.update({
 
 LEAVES['drawmasks_projection_'] = (0x7228a, 0x167)
 LEAF_CODE_SLICES['drawmasks_projection_'] = ('drawmasks_', 0, 0x167, 1259)
+LEAVES['drawmasks_compaction_exit_'] = (0x4d11e + 0x25600, 0x38)
+LEAF_CODE_SLICES['drawmasks_compaction_exit_'] = ('drawmasks_', 0x46d, 0x4a5, 1259)
+LEAF_SECTION_BRANCHES['drawmasks_'] = (1259, 1289, {
+    0x47d: (b'\x7c', 0x415, 0x433),
+    0x4a0: (b'\xe9', 0x329, 0x33d),
+})
 DATA_OFFSETS.update({
     '_vidoption': 0x14004, '_spritesortcnt': 0x287e84, '_globalposx': 0x286ad0,
     '_globalposy': 0x286ad4, '_globalposz': 0x286ad8, '_cosviewingrangeglobalang': 0x286ac8,

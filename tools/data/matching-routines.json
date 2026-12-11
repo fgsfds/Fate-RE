@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 10083,
-  "unique_code_bytes": 296752,
-  "le_pointers": 16467,
+  "routines": 10084,
+  "unique_code_bytes": 296808,
+  "le_pointers": 16471,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -55068,6 +55068,16 @@
       "loaded_address": "0x4cc8a",
       "bytes": 359,
       "le_pointers": 25
+    },
+    {
+      "symbol": "drawmasks_compaction_exit_",
+      "object": "drawproj.obj",
+      "object_sha256": "d1a4939f0dafe1dff8fb409b4b483a2669c24c49b7926ee3b7e9852d39dde65f",
+      "sha256": "ceb49690e64d1b92a608720372f07b68f6293e2b2768990be6f75b72c8a2c788",
+      "raw_offset": "0x7271e",
+      "loaded_address": "0x4d11e",
+      "bytes": 56,
+      "le_pointers": 4
     },
     {
       "symbol": "masked_wall_service_allocate_frame_",
