@@ -43,6 +43,16 @@ class SequenceStartContext(unittest.TestCase):
             body,fields=seq.bind_section(blob,symbol,address,{})
             self.assertEqual(body.hex(),'83c4245d5f5e5a595b')
             self.assertEqual(fields,{})
+            expected={
+                'sequence_start_spawn_index':'0fbfc26bc02c',
+                'sequence_start_default_speed_a':'6800040000',
+                'sequence_start_default_speed_b':'6800040000',
+            }
+            for name,code in expected.items():
+                symbol,a,b,address=next(row for row in seq.SECTIONS if row[0]==name)
+                body,fields=seq.bind_section(blob,symbol,address,{})
+                self.assertEqual(body.hex(),code)
+                self.assertEqual(fields,{})
             calls=0
             for site,name,relative,_ in seq.MODEL['fixups']:
                 if relative and sound_a<=site<sound_b:

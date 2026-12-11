@@ -707,6 +707,24 @@
       74700
     ],
     [
+      "sequence_start_spawn_index",
+      658,
+      664,
+      74372
+    ],
+    [
+      "sequence_start_default_speed_a",
+      807,
+      812,
+      74541
+    ],
+    [
+      "sequence_start_default_speed_b",
+      818,
+      823,
+      74552
+    ],
+    [
       "sequence_start_sound_and_enqueue",
       87,
       228,

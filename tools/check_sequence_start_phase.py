@@ -242,6 +242,9 @@ def main(exe,build):
     native=sites=0;compiled_sections={}
     assert ('sequence_start_entry_lotag',0,29,0x11fdd) in phase.SECTIONS
     assert ('sequence_start_epilogue',961,970,0x123cc) in phase.SECTIONS
+    assert ('sequence_start_spawn_index',658,664,0x12284) in phase.SECTIONS
+    assert ('sequence_start_default_speed_a',807,812,0x1232d) in phase.SECTIONS
+    assert ('sequence_start_default_speed_b',818,823,0x12338) in phase.SECTIONS
     for context,filename in ((phase,'startseq'),(argument,'seqarg'),(positive,'seqtile')):
         object_blob=(build/(filename+'.obj')).read_bytes()
         context.verify_context(object_blob)
@@ -254,13 +257,21 @@ def main(exe,build):
             if symbol=='sequence_start_epilogue':
                 assert body==bytes.fromhex('83c4245d5f5e5a595b')
                 assert fields=={}
+            expected={
+                'sequence_start_spawn_index':'0fbfc26bc02c',
+                'sequence_start_default_speed_a':'6800040000',
+                'sequence_start_default_speed_b':'6800040000',
+            }
+            if symbol in expected:
+                assert body==bytes.fromhex(expected[symbol])
+                assert fields=={}
             verify_leaf_relocations(body,fields,pointers,address,code_bindings={})
             runtime=bytearray(body)
             for at,target in fields.items():struct.pack_into('<I',runtime,at,0x80000+target)
             placed[address-ADDRESS:address-ADDRESS+b-a]=runtime
             compiled_sections[symbol]=bytes(runtime)
             native+=len(body);sites+=len(fields)
-    assert (native,sites)==(354,24)
+    assert (native,sites)==(370,24)
     # Retained branches enter these C slices after their prefixes.
     assert owner[0x12141-ADDRESS:0x12141-ADDRESS+2]==b'\xeb'+bytes([0x66])
     assert owner[0x122de-ADDRESS:0x122de-ADDRESS+5]==b'\xe9'+struct.pack('<i',0x123b9-(0x122de+5))
@@ -297,7 +308,7 @@ def main(exe,build):
     argument_cases=legacy_fixtures(reference,argblob,(build/'advance.obj').read_bytes(),
         (build/'add.obj').read_bytes(),descriptors,public='sequence_argument_context_')
     assert len(argument_cases)==28
-    print('PASS:354 native bytes,24 DATA LE sites,five typed calls,two retained interior entries; '
+    print('PASS:370 native bytes,24 DATA LE sites,five typed calls,two retained interior entries; '
           'complete1017-byte owner/50 LE targets; 48 scalar position/shade/descriptor cases in three streams; eight scalar/original/private/placed cases with '
           'native callback RETs,GPR/stack guards and modeled reporter returns; '
           '28 original/scalar-context,28 original/argument-context and28 original/placed legacy scenarios with compiled dependencies; '
