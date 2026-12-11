@@ -1,10 +1,10 @@
 /* Build Engine & Tools copyright (c) 1993-1997 Ken Silverman. See BUILDLIC.TXT. */
-extern int sector_wallptr, wall_point2;
-extern long wall_x, wall_y;
-extern short ceiling_flags, ceiling_heinum;
-extern long ceiling_z;
-extern short floor_flags, floor_heinum;
-extern long floor_z;
+extern short sector_wallptr[], wall_point2[];
+extern long wall_x[], wall_y[];
+extern short ceiling_flags[], ceiling_heinum[];
+extern long ceiling_z[];
+extern short floor_flags[], floor_heinum[];
+extern long floor_z[];
 extern unsigned short sqrtable[];
 
 extern void slope_frame(int sector, long x, long y);
@@ -13,22 +13,52 @@ extern void slope_frame(int sector, long x, long y);
     "cwde" "mov ebp,eax" "shl ebp,2" "add ebp,eax" "shl ebp,3" \
     parm [eax] [edx] [ebx] modify exact [eax];
 
-extern int ceiling_is_sloped(void);
-#pragma aux ceiling_is_sloped = "mov ax,[ebp+ceiling_flags]" "xor ah,ah" "and al,2" "cwde" \
-    value [eax] modify exact [eax];
+/* The shared frame keeps the byte offset of the 40-byte sector in EBP. */
+extern unsigned long sector_offset(void);
+#pragma aux sector_offset = value [ebp] modify exact [];
+extern short slope_flags(short);
+#pragma aux slope_flags = parm [ax] value [ax] modify exact [];
+extern long slope_bit(long);
+#pragma aux slope_bit = parm [eax] value [eax] modify exact [];
+#define SHORT_AT(field, offset) (*(const short *)((const unsigned char *)(field) + (offset)))
+#define LONG_AT(field, offset) (*(const long *)((const unsigned char *)(field) + (offset)))
 
-extern long base_ceiling_height(void);
-#pragma aux base_ceiling_height = "mov eax,[ebp+ceiling_z]" value [eax] modify exact [eax];
+/* Empty register bindings keep values live across the shared frame and wide arithmetic. */
+extern unsigned long slope_esi(unsigned long);
+#pragma aux slope_esi = parm [esi] value [esi] modify exact [];
+extern unsigned long slope_eax(unsigned long);
+#pragma aux slope_eax = parm [eax] value [eax] modify exact [];
+extern unsigned long first_wall_offset(void);
+#pragma aux first_wall_offset = value [esi] modify exact [];
+extern unsigned long second_wall_offset(void);
+#pragma aux second_wall_offset = value [eax] modify exact [];
+extern unsigned long slope_edx(unsigned long);
+#pragma aux slope_edx = parm [edx] value [edx] modify exact [];
+extern unsigned long slope_edi(unsigned long);
+#pragma aux slope_edi = parm [edi] value [edi] modify exact [];
+extern void save_wall_dx(unsigned long);
+#pragma aux save_wall_dx = "mov [esp+8],edi" parm [edi] modify exact [];
 
-/* Preserve signed wall deltas in the original scratch slots and calculate dx^2 + dy^2. */
-extern long first_wall_length_squared(void);
-#pragma aux first_wall_length_squared = \
-    "movsx esi,word ptr [ebp+sector_wallptr]" "shl esi,5" \
-    "movsx eax,word ptr [esi+wall_point2]" "shl eax,5" \
-    "mov edx,[esi+wall_x]" "mov edi,[eax+wall_x]" "sub edi,edx" "mov [esp+8],edi" \
-    "mov edi,[eax+wall_y]" "mov eax,[esp+8]" "imul eax,eax" "mov ebx,[esi+wall_y]" \
-    "sub edi,ebx" "mov edx,edi" "imul edx,edi" "add eax,edx" \
-    value [eax] modify exact [eax ebx edx esi edi];
+extern unsigned long wall_scratch(void);
+#pragma aux wall_scratch = "mov eax,[esp+8]" value [eax] modify exact [eax];
+extern unsigned long slope_ebx(unsigned long);
+#pragma aux slope_ebx = parm [ebx] value [ebx] modify exact [];
+
+/* Preserve the original 32-bit wraparound and keep dy in EDI for projection. */
+#define MEASURE_WALL(length, dy) do { \
+    unsigned long origin, endpoint, dx, squared_x; \
+    slope_esi((unsigned long)SHORT_AT(sector_wallptr, sector_offset()) << 5); \
+    slope_eax((unsigned long)SHORT_AT(wall_point2, first_wall_offset()) << 5); \
+    origin = slope_edx(LONG_AT(wall_x, first_wall_offset())); \
+    endpoint = slope_edi(LONG_AT(wall_x, second_wall_offset())); \
+    save_wall_dx(endpoint - origin); \
+    endpoint = slope_edi(LONG_AT(wall_y, second_wall_offset())); \
+    dx = wall_scratch(); \
+    squared_x = slope_eax(dx * dx); \
+    origin = slope_ebx(LONG_AT(wall_y, first_wall_offset())); \
+    (dy) = slope_edi(endpoint - origin); \
+    (length) = slope_wall_length(squared_x + (dy) * (dy)); \
+} while (0)
 
 /* The same table-based square-root sequence as ksqrt(). */
 extern long slope_wall_length(long squared_length);
@@ -40,22 +70,49 @@ extern long slope_wall_length(long squared_length);
     parm [eax] value [eax] modify exact [eax ecx];
 
 /* The sector coefficient is normalized by the measured wall length in 15 fractional bits. */
-extern long normalize_ceiling_coefficient(long length);
-#pragma aux normalize_ceiling_coefficient = \
-    "mov dx,[ebp+ceiling_heinum]" "mov ebx,eax" "movsx eax,dx" \
-    "mov edx,eax" "sar edx,17" "shl eax,15" "idiv ebx" \
-    parm [eax] value [eax] modify exact [eax ebx edx];
+extern short slope_heinum(short);
+#pragma aux slope_heinum = parm [dx] value [dx] modify exact [];
+extern long normalize_coefficient(long heinum, long length);
+#pragma aux normalize_coefficient = "mov edx,eax" "sar edx,17" "shl eax,15" "idiv ebx" \
+    parm [eax] [ebx] value [eax] modify exact [eax edx];
+
+extern unsigned long scaled_dy(void);
+#pragma aux scaled_dy = value [edi] modify exact [];
+extern unsigned long wall_dx(void);
+#pragma aux wall_dx = "mov edx,[esp+8]" value [edx] modify exact [edx];
+extern unsigned long slope_y(void);
+#pragma aux slope_y = "mov ebx,[esp]" value [ebx] modify exact [ebx];
+extern void save_scaled_dx(unsigned long);
+#pragma aux save_scaled_dx = "mov [esp+8],edx" parm [edx] modify exact [];
+extern unsigned long slope_x(void);
+#pragma aux slope_x = "mov edx,[esp+4]" value [edx] modify exact [edx];
+extern unsigned long slope_ecx(unsigned long);
+#pragma aux slope_ecx = parm [ecx] value [ecx] modify exact [];
+
+/* The wide dot product needs both halves of each signed product. */
+extern long slope_dot(unsigned long ny, unsigned long py, unsigned long nx, unsigned long px);
+#pragma aux slope_dot = \
+    "imul ebx" "xchg esi,eax" "mov ebx,edx" "imul edi" "add eax,esi" "adc edx,ebx" \
+    "shrd eax,edx,23" parm [eax] [ebx] [esi] [edi] value [eax] modify exact [eax ebx edx esi];
 
 /* Project the location relative to the wall onto its signed normal. */
-extern long slope_height_offset(long coefficient);
-#pragma aux slope_height_offset = \
-    "imul edi,eax" "mov edx,[esp+8]" "imul edx,eax" "mov ebx,[esp]" "mov [esp+8],edx" \
-    "mov eax,[esi+wall_x]" "mov edx,[esp+4]" "mov ecx,[esi+wall_y]" "sub edx,eax" \
-    "mov eax,edi" "sub ebx,ecx" "neg eax" "mov edi,edx" "mov esi,eax" "mov eax,[esp+8]" \
-    "imul ebx" "xchg esi,eax" "mov ebx,edx" "imul edi" "add eax,esi" "adc edx,ebx" \
-    "shrd eax,edx,23" parm [eax] value [eax] modify exact [eax ebx ecx edx esi edi];
-extern long add_base_ceiling_height(long offset);
-#pragma aux add_base_ceiling_height = "add eax,[ebp+ceiling_z]" parm [eax] value [eax] modify exact [eax];
+#define PROJECT_WALL(coefficient, dy, offset) do { \
+    unsigned long nx, ny, px, py, x0, y0; \
+    slope_edi((dy) * (coefficient)); \
+    ny = slope_edx(wall_dx() * (unsigned long)(coefficient)); \
+    py = slope_y(); \
+    save_scaled_dx(ny); \
+    x0 = slope_eax(LONG_AT(wall_x, first_wall_offset())); \
+    px = slope_x(); \
+    y0 = slope_ecx(LONG_AT(wall_y, first_wall_offset())); \
+    px = slope_edx(px - x0); \
+    nx = slope_eax(scaled_dy()); \
+    py = slope_ebx(py - y0); \
+    nx = slope_eax(0UL - nx); \
+    px = slope_edi(px); \
+    nx = slope_esi(nx); \
+    (offset) = slope_dot(wall_scratch(), py, nx, px); \
+} while (0)
 
 extern long finish_slope_height(long height);
 #pragma aux finish_slope_height aborts parm [eax] modify exact [eax];
@@ -64,49 +121,49 @@ extern long getceilzofslope(int, long, long);
 
 long getceilzofslope(int sector, long x, long y)
 {
-    long length;
+    long length, coefficient;
+    short flags, heinum;
+    unsigned long dy, offset;
+
     slope_frame(sector, x, y);
-    if (ceiling_is_sloped())
+    flags = slope_flags(SHORT_AT(ceiling_flags, sector_offset()));
+    if (slope_bit(slope_flags(flags & 2)))
         goto measure;
 flat:
-    return finish_slope_height(base_ceiling_height());
+    return finish_slope_height(LONG_AT(ceiling_z, sector_offset()));
 measure:
-    length = slope_wall_length(first_wall_length_squared());
+    MEASURE_WALL(length, dy);
     if (length == 0)
         goto flat;
-    return finish_slope_height(add_base_ceiling_height(slope_height_offset(normalize_ceiling_coefficient(length))));
+    heinum = slope_heinum(SHORT_AT(ceiling_heinum, sector_offset()));
+    length = slope_ebx(length);
+    coefficient = normalize_coefficient(heinum, length);
+    PROJECT_WALL(coefficient, dy, offset);
+    return finish_slope_height((long)(offset + LONG_AT(ceiling_z, sector_offset())));
 }
-
-extern int floor_is_sloped(void);
-#pragma aux floor_is_sloped = "mov ax,[ebp+floor_flags]" "xor ah,ah" "and al,2" "cwde" \
-    value [eax] modify exact [eax];
-
-extern long base_floor_height(void);
-#pragma aux base_floor_height = "mov eax,[ebp+floor_z]" value [eax] modify exact [eax];
-
-extern long normalize_floor_coefficient(long length);
-#pragma aux normalize_floor_coefficient = \
-    "mov dx,[ebp+floor_heinum]" "mov ebx,eax" "movsx eax,dx" \
-    "mov edx,eax" "sar edx,17" "shl eax,15" "idiv ebx" \
-    parm [eax] value [eax] modify exact [eax ebx edx];
-
-extern long add_base_floor_height(long offset);
-#pragma aux add_base_floor_height = "add eax,[ebp+floor_z]" parm [eax] value [eax] modify exact [eax];
 
 extern long getflorzofslope(int, long, long);
 #pragma aux getflorzofslope parm [eax] [edx] [ebx] modify exact [eax ebx ecx edx esi edi];
 
 long getflorzofslope(int sector, long x, long y)
 {
-    long length;
+    long length, coefficient;
+    short flags, heinum;
+    unsigned long dy, offset;
+
     slope_frame(sector, x, y);
-    if (floor_is_sloped())
+    flags = slope_flags(SHORT_AT(floor_flags, sector_offset()));
+    if (slope_bit(slope_flags(flags & 2)))
         goto measure;
 flat:
-    return finish_slope_height(base_floor_height());
+    return finish_slope_height(LONG_AT(floor_z, sector_offset()));
 measure:
-    length = slope_wall_length(first_wall_length_squared());
+    MEASURE_WALL(length, dy);
     if (length == 0)
         goto flat;
-    return finish_slope_height(add_base_floor_height(slope_height_offset(normalize_floor_coefficient(length))));
+    heinum = slope_heinum(SHORT_AT(floor_heinum, sector_offset()));
+    length = slope_ebx(length);
+    coefficient = normalize_coefficient(heinum, length);
+    PROJECT_WALL(coefficient, dy, offset);
+    return finish_slope_height((long)(offset + LONG_AT(floor_z, sector_offset())));
 }
