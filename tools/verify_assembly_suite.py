@@ -4941,8 +4941,8 @@ ROUTINES = [
         if address <= site + 0x59d2c < address + size})
       for name, address, size in DRAWMAPVIEW_PARTS),
     ('screencapture_', 'engine/screencapture.asm', 'screencapture.bin', 0x4c368, 14, {}),
-    ('capture_pixels', 'engine/screencapture.asm', 'screencapture.bin', 0x4c50f, 539,
-     {site - 0x1a7: target for site, target in SCREENCAPTURE_POINTERS.items() if 0x1a7 <= site < 0x3c2}),
+    ('capture_pixels_asm_4c522', 'engine/screencapture.asm', 'screencapture.bin', 0x4c522, 520,
+     {site - 0x1ba: target for site, target in SCREENCAPTURE_POINTERS.items() if 0x1ba <= site < 0x3c2}),
     ('capture_pixels_tail', 'engine/screencapture.asm', 'screencapture.bin', 0x4c734, 201,
      {site - 0x3cc: target for site, target in SCREENCAPTURE_POINTERS.items() if 0x3cc <= site < 0x495}),
     ('capture_palette_flush', 'engine/screencapture.asm', 'screencapture.bin', 0x4c81e, 51,
@@ -5475,7 +5475,7 @@ GROUP_SLICES = {
     'screencapture_': (0, 848),
     'capture_after_open': (14, 848),
     'capture_header_join': (27, 848),
-    'capture_pixels': (29, 848),
+    'capture_pixels_asm_4c522': (48, 848),
     'capture_pixels_tail': (568, 848),
     'capture_palette_choose': (769, 848),
     'capture_palette_join': (771, 848),
@@ -6502,7 +6502,7 @@ DATA_POINTER_SITES = {
                       **{name: tuple(site + 0x59d2c - address for site in DRAWMAPVIEW_POINTERS
                                       if address <= site + 0x59d2c < address + size)
                          for name, address, size in DRAWMAPVIEW_PARTS},
-                      'capture_pixels': tuple(site - 0x1a7 for site in SCREENCAPTURE_POINTERS if 0x1a7 <= site < 0x3c2),
+                      'capture_pixels_asm_4c522': tuple(site - 0x1ba for site in SCREENCAPTURE_POINTERS if 0x1ba <= site < 0x3c2),
                       'capture_pixels_tail': tuple(site - 0x3cc for site in SCREENCAPTURE_POINTERS if 0x3cc <= site < 0x495),
                       'capture_palette_flush': tuple(site - 0x4b6 for site in SCREENCAPTURE_POINTERS if 0x4b6 <= site < 0x4e9),
                       'drawmasks_sort_and_draw': tuple(site - 0x167 for site in DRAWMASKS_POINTERS

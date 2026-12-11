@@ -33635,4 +33635,5 @@ LEAF_CODE_SLICES['movement_sign_extend_short_'] = ('movement_sign_extend_short_'
 LEAVES['movement_compare_sector_registers_'] = (0x3f260, 3)
 LEAF_CODE_SLICES['movement_compare_sector_registers_'] = ('movement_compare_sector_registers_', 0, 3, 12)
 LEAVES['mspritevline_pixel_stride_'] = (0x99f8e, 18)
+LEAVES['capture_pixel_setup_'] = (0x71b0f, 19)
 LEAF_CODE_SLICES['mspritevline_pixel_stride_'] = ('mspritevline_pixel_stride_', 0, 18, 19)

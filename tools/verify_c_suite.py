@@ -8207,6 +8207,7 @@ OBJECT_NAMES['movement_reject_tag_store_'] = 'movrej'
 OBJECT_NAMES['movement_read_sprite_sector_'] = 'movsec'
 OBJECT_NAMES['movement_sign_extend_short_'] = 'movcwde'
 OBJECT_NAMES['movement_compare_sector_registers_'] = 'movcmp'
+OBJECT_NAMES['capture_pixel_setup_'] = 'capset'
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

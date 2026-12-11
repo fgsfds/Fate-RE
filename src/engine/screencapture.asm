@@ -49,10 +49,7 @@ section .header_join align=1 vstart=0x4c4a9 follows=.after_open
 
 section .capture_body align=1 vstart=0x4c50f follows=.header_join
 .branch_1a7:
-    mov ebx, 0x80
-    mov edx, engine_140d5
-    mov eax, dword [esp + 8]
-    call runtime_write
+    times 19 db 0 ; C-owned capture_pixel_setup
     mov ebx, dword [qsetmode]
     cmp ebx, 0xc8
     jne short .branch_1f8
