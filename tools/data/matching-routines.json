@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 10098,
-  "unique_code_bytes": 297763,
+  "routines": 10099,
+  "unique_code_bytes": 297777,
   "le_pointers": 16558,
   "non_routine_code_spans": [
     {
@@ -100998,6 +100998,16 @@
       "loaded_address": "0x748e0",
       "bytes": 46,
       "le_pointers": 6
+    },
+    {
+      "symbol": "spritevline_pixel_stride_",
+      "object": "sprpix.obj",
+      "object_sha256": "4a064e1275ef24ce9fbc7609b839dca62edb1bcb4abdcba3fc1c5a1d31d6c358",
+      "sha256": "8043429155326d93d09cfd7d376dd920096e1568f3d7f0c7baa619a917e9e7ae",
+      "raw_offset": "0x99f1e",
+      "loaded_address": "0x7491e",
+      "bytes": 14,
+      "le_pointers": 0
     },
     {
       "symbol": "msetupspritevline_",

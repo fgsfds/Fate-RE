@@ -471,3 +471,4 @@ check_interact_vertical_prefix {exe} {build}/spihit.obj | spihit
 check_compare_nan_pair {exe} {build}/nanonly.obj | nanonly
 check_fpu_address_absolute {exe} {build}/absaddr.obj | absaddr
 check_mspritevline_pixel_stride {exe} {build}/msprpix.obj | msprpix
+check_spritevline_pixel_stride {exe} {build}/sprpix.obj | sprpix

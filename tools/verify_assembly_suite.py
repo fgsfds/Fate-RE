@@ -7216,6 +7216,21 @@ for _a,_b in ((0,0x8e),(0xbb,_size)):
     GROUP_SLICES[_symbol]=(_offset+_a,_group)
     DATA_POINTER_SITES[_symbol]=tuple(site-_a for site in _data if _a<=site<_b)
 
+_original=next(row for row in ROUTINES if row[0]=='spritevline_')
+ROUTINES.remove(_original)
+_name,_source,_file,_base,_size,_fields=_original
+_offset,_group=GROUP_SLICES.pop(_name,(0,_size));_data=DATA_POINTER_SITES.pop(_name,())
+if (_base,_size,_fields,_data)!=(0x74910,56,{},()):
+    raise ValueError('Unexpected spritevline split context')
+for _a,_b in ((0,0x0e),(0x1c,_size)):
+    if any(site<bound<site+4 for site in _fields for bound in (_a,_b)):
+        raise ValueError('Spritevline split divides a fixup')
+    _symbol='spritevline_asm_'+format(_a,'x')
+    ROUTINES.append((_symbol,_source,_file,_base+_a,_b-_a,
+                     {site-_a:target for site,target in _fields.items() if _a<=site<_b}))
+    GROUP_SLICES[_symbol]=(_offset+_a,_group)
+    DATA_POINTER_SITES[_symbol]=tuple(site-_a for site in _data if _a<=site<_b)
+
 _original=next(row for row in ROUTINES if row[0]=='mspritevline_')
 ROUTINES.remove(_original)
 _name,_source,_file,_base,_size,_fields=_original

@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3631,
-  "unique_code_bytes": 116876,
+  "routines": 3632,
+  "unique_code_bytes": 116862,
   "le_pointers": 5991,
   "non_routine_code_spans": [
     {
@@ -35074,18 +35074,6 @@
       "le_pointers": 0
     },
     {
-      "symbol": "spritevline_",
-      "source": "src/engine/sprcol.asm",
-      "binary": "sprcol.bin",
-      "sha256": "e02562b5c2ee07d323c783c18515e95cea53d8d7fd59a2ab7eb3af4ff008efca",
-      "bytes": 56,
-      "raw_offset": "0x99f10",
-      "loaded_address": "0x74910",
-      "public_entry": "0x7492c",
-      "binary_offset": 0,
-      "le_pointers": 0
-    },
-    {
       "symbol": "tspritevline_",
       "source": "src/engine/tsprcol.asm",
       "binary": "tsprcol.bin",
@@ -44288,6 +44276,30 @@
       "public_entry": "0x29557",
       "binary_offset": 187,
       "le_pointers": 72
+    },
+    {
+      "symbol": "spritevline_asm_0",
+      "source": "src/engine/sprcol.asm",
+      "binary": "sprcol.bin",
+      "sha256": "0dfb1dde09af7ede6fdb789009d840b880140787a806105154b5f8b11eb911e8",
+      "bytes": 14,
+      "raw_offset": "0x99f10",
+      "loaded_address": "0x74910",
+      "public_entry": "0x74910",
+      "binary_offset": 0,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "spritevline_asm_1c",
+      "source": "src/engine/sprcol.asm",
+      "binary": "sprcol.bin",
+      "sha256": "75a6b4ff746401030da673e01005b125e310ab334433e597c0ab9aa872bc8fd1",
+      "bytes": 28,
+      "raw_offset": "0x99f2c",
+      "loaded_address": "0x7492c",
+      "public_entry": "0x7492c",
+      "binary_offset": 28,
+      "le_pointers": 0
     },
     {
       "symbol": "mspritevline_asm_0",
