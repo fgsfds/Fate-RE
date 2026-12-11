@@ -38,6 +38,11 @@ class SequenceStartContext(unittest.TestCase):
             self.assertEqual((len(body),len(fields)),(29,1))
             self.assertEqual(body.hex(),'53515256575583ec2050986bc02c0fbf80c64020002500ff0000c1f808')
             self.assertEqual(fields,{17:0x2040c6})
+            symbol,a,b,address=next(row for row in seq.SECTIONS
+                                    if row[0]=='sequence_start_epilogue')
+            body,fields=seq.bind_section(blob,symbol,address,{})
+            self.assertEqual(body.hex(),'83c4245d5f5e5a595b')
+            self.assertEqual(fields,{})
             calls=0
             for site,name,relative,_ in seq.MODEL['fixups']:
                 if relative and sound_a<=site<sound_b:

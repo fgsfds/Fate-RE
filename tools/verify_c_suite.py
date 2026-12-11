@@ -8030,6 +8030,7 @@ OBJECT_NAMES['numbered_board_append_lotag']='ntagadd'
 OBJECT_NAMES.update({name:'numboard' for name in ('numbered_board_setup','numbered_board_spawn_position','numbered_board_reset_map','numbered_board_player_chain','numbered_board_scan_begin','numbered_board_tag_predicates','numbered_board_scan_advance')})
 OBJECT_NAMES['sequence_start_sound_and_enqueue']='startseq'
 OBJECT_NAMES['sequence_start_entry_lotag']='startseq'
+OBJECT_NAMES['sequence_start_epilogue']='startseq'
 OBJECT_NAMES['sequence_start_floor_place']='startseq'
 OBJECT_NAMES['sequence_spawn_source_index']='startseq'
 OBJECT_NAMES['sequence_spawn_position']='startseq'

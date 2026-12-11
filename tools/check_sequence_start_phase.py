@@ -241,6 +241,7 @@ def main(exe,build):
     memory=image(reference);placed=bytearray(memory[ADDRESS:ADDRESS+1017])
     native=sites=0;compiled_sections={}
     assert ('sequence_start_entry_lotag',0,29,0x11fdd) in phase.SECTIONS
+    assert ('sequence_start_epilogue',961,970,0x123cc) in phase.SECTIONS
     for context,filename in ((phase,'startseq'),(argument,'seqarg'),(positive,'seqtile')):
         object_blob=(build/(filename+'.obj')).read_bytes()
         context.verify_context(object_blob)
@@ -250,13 +251,16 @@ def main(exe,build):
             if symbol=='sequence_start_entry_lotag':
                 assert body==bytes.fromhex('53515256575583ec2050986bc02c0fbf80c64020002500ff0000c1f808')
                 assert fields=={17:0x2040c6}
+            if symbol=='sequence_start_epilogue':
+                assert body==bytes.fromhex('83c4245d5f5e5a595b')
+                assert fields=={}
             verify_leaf_relocations(body,fields,pointers,address,code_bindings={})
             runtime=bytearray(body)
             for at,target in fields.items():struct.pack_into('<I',runtime,at,0x80000+target)
             placed[address-ADDRESS:address-ADDRESS+b-a]=runtime
             compiled_sections[symbol]=bytes(runtime)
             native+=len(body);sites+=len(fields)
-    assert (native,sites)==(345,24)
+    assert (native,sites)==(354,24)
     # Retained branches enter these C slices after their prefixes.
     assert owner[0x12141-ADDRESS:0x12141-ADDRESS+2]==b'\xeb'+bytes([0x66])
     assert owner[0x122de-ADDRESS:0x122de-ADDRESS+5]==b'\xe9'+struct.pack('<i',0x123b9-(0x122de+5))
@@ -293,7 +297,7 @@ def main(exe,build):
     argument_cases=legacy_fixtures(reference,argblob,(build/'advance.obj').read_bytes(),
         (build/'add.obj').read_bytes(),descriptors,public='sequence_argument_context_')
     assert len(argument_cases)==28
-    print('PASS:345 native bytes,24 DATA LE sites,five typed calls,two retained interior entries; '
+    print('PASS:354 native bytes,24 DATA LE sites,five typed calls,two retained interior entries; '
           'complete1017-byte owner/50 LE targets; 48 scalar position/shade/descriptor cases in three streams; eight scalar/original/private/placed cases with '
           'native callback RETs,GPR/stack guards and modeled reporter returns; '
           '28 original/scalar-context,28 original/argument-context and28 original/placed legacy scenarios with compiled dependencies; '

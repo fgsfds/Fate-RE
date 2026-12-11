@@ -701,6 +701,12 @@
       73693
     ],
     [
+      "sequence_start_epilogue",
+      961,
+      970,
+      74700
+    ],
+    [
       "sequence_start_sound_and_enqueue",
       87,
       228,
