@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 10101,
-  "unique_code_bytes": 297789,
+  "routines": 10102,
+  "unique_code_bytes": 297792,
   "le_pointers": 16558,
   "non_routine_code_spans": [
     {
@@ -3677,6 +3677,16 @@
       "raw_offset": "0x3f25c",
       "loaded_address": "0x19c5c",
       "bytes": 4,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "movement_compare_sector_registers_",
+      "object": "movcmp.obj",
+      "object_sha256": "eab385071abb85ba58db2a0868f69e4cd1a22bbad10b52f2cf83951e27526960",
+      "sha256": "a3fab7856919ed60bc4979e01a546a95211876f260e099505075bfc983d7492b",
+      "raw_offset": "0x3f260",
+      "loaded_address": "0x19c60",
+      "bytes": 3,
       "le_pointers": 0
     },
     {

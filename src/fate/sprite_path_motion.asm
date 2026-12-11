@@ -219,4 +219,3 @@ section .keep_19bf8 align=1 vstart=0x19bf8 follows=.keep_19beb
 section .keep_19c58 align=1 vstart=0x19c58 follows=.keep_19bf8
 
 section .keep_19c60 align=1 vstart=0x19c60 follows=.keep_19c58
-    cmp ax, bx

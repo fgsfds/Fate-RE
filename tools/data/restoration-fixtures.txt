@@ -359,6 +359,7 @@ check_sprite_path_target --exe {exe} | pathtarg
 check_sprite_path_motion --exe {exe} | pathmove
 check_sprite_path_motion_reject_store {exe} {build}/movrej.obj | movrej
 check_movement_read_sprite_sector {exe} {build}/movsec.obj | movsec
+check_movement_compare_sector {exe} {build}/movcmp.obj | movcmp
 check_menu_entries --exe {exe} | entdraw menurwy mnplain mnstep mncenter mnslider mnspace mntoggle mnright mnrowadv mnhgtsum mntgrght mnhgtadd mnframe
 check_pushmove_frame {exe} {build}/puframe.obj | puframe
 check_pcm_byte_sections {exe} {build}/pcminput.obj {build}/pcmbfld.obj | pcminput pcmbfld
