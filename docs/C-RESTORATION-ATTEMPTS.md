@@ -285,6 +285,8 @@ before repeating a matrix.
   while retaining the 32-byte waypoint frame
   and all eight slots. `work/path-movement-frame-next/`,
   `work/path-target-next/evidence.json`; do not requalify old sptarg23 by size alone.
+- **Path-motion `INC EBP` at 0x19b29:** Watcom rejects EBP as a modified C pragma
+  register (E1122); retry only if the compiler frame pointer can be freed.
 - **Board environment frame:** owner needs 0x2c and player ESP+0x24; private has
   0x28/+0x20. Wide cursor does not grow it; shade home grows to 0x30 without
   moving player. Recover the missing slot and ordered reads.
