@@ -33112,6 +33112,8 @@ for _symbol,_a,_b,_at in _held_model['sections']:
     LEAVES[_symbol]=(_at+0x25600,_b-_a)
     LEAF_CODE_SLICES[_symbol]=(_held_model['publics'][0][2],_a,_b,_held_model['size'])
 
+LEAVES['held_sprite_snapshot_']=(0x368bb,29)
+
 from bind_held_buttons import MODEL as _held_button_model
 _held_pubs=_held_button_model['publics']
 for _name,_target in _held_button_model['data'].items():

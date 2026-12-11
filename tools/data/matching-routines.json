@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 10125,
-  "unique_code_bytes": 298124,
-  "le_pointers": 16570,
+  "routines": 10126,
+  "unique_code_bytes": 298153,
+  "le_pointers": 16575,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -458,6 +458,16 @@
       "loaded_address": "0x112b1",
       "bytes": 10,
       "le_pointers": 1
+    },
+    {
+      "symbol": "held_sprite_snapshot_",
+      "object": "heldsnap.obj",
+      "object_sha256": "4e7b4a51751a4d3d69c6e1123574539fe5dc337b7f1589f2f0e36b9b4a4894eb",
+      "sha256": "21a4c581769c88ad2a7277a648ef96102e316d8037824beceae3ef9e1073fd0e",
+      "raw_offset": "0x368bb",
+      "loaded_address": "0x112bb",
+      "bytes": 29,
+      "le_pointers": 5
     },
     {
       "symbol": "held_right_button_value",
