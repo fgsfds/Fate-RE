@@ -72,10 +72,21 @@ extern short duplicate_left(short);
 
 /* Twice the signed product high word, truncated and sign-extended. */
 extern volatile short pcm_left_gain, pcm_right_gain;
-extern long scale_left(short);
-#pragma aux scale_left = "movzx eax,ax" "imul word ptr pcm_left_gain" 0x03 0xd2 "movsx edx,dx" parm [ax] value [edx] modify exact [eax edx];
-extern long scale_right(short);
-#pragma aux scale_right = "movzx eax,bx" "imul word ptr pcm_right_gain" 0x03 0xd2 "movsx edx,dx" parm [bx] value [edx] modify exact [eax edx];
+extern long scaled_result(long);
+#pragma aux scaled_result = parm [edx] value [edx] modify exact [];
+extern short scale_left_word(short);
+#pragma aux scale_left_word = "movzx eax,ax" "imul word ptr pcm_left_gain" 0x03 0xd2 parm [ax] value [dx] modify exact [eax edx];
+extern short scale_right_word(short);
+#pragma aux scale_right_word = "movzx eax,bx" "imul word ptr pcm_right_gain" 0x03 0xd2 parm [bx] value [dx] modify exact [eax edx];
+
+#define scale_left(v) scaled_result((long)scale_left_word(v))
+#define scale_right(v) scaled_result((long)scale_right_word(v))
+/* Keep the combined operation where a separate cast changes how
+   Watcom preserves the incoming low sample bytes in stereo readers. */
+extern long scale_left_pinned(short);
+#pragma aux scale_left_pinned = "movzx eax,ax" "imul word ptr pcm_left_gain" 0x03 0xd2 "movsx edx,dx" parm [ax] value [edx] modify exact [eax edx];
+extern long scale_right_pinned(short);
+#pragma aux scale_right_pinned = "movzx eax,bx" "imul word ptr pcm_right_gain" 0x03 0xd2 "movsx edx,dx" parm [bx] value [edx] modify exact [eax edx];
 
 /* ECX holds the fractional cursor. Its carry selects the source step. */
 extern unsigned long pcm_fractional_step, pcm_source_step[2];
@@ -100,7 +111,11 @@ extern long incoming_right_full_word(void);
 #define read_swapped_left_byte_full_c(p) load_left_full_byte((p)+1)
 #define read_swapped_right_byte_full_c(p) load_right_full_byte(p)
 
-#define MIX_PCM(name, read_left, read_right, step, advance_output, \
+#define MIX_PCM(name, left, right, step, advance, u, in2, out2, scaled, swap) \
+    MIX_PCM_IMPL(scale_left, scale_right, name, left, right, step, advance, u, in2, out2, scaled, swap)
+#define MIX_PCM_PINNED(name, left, right, step, advance, u, in2, out2, scaled, swap) \
+    MIX_PCM_IMPL(scale_left_pinned, scale_right_pinned, name, left, right, step, advance, u, in2, out2, scaled, swap)
+#define MIX_PCM_IMPL(apply_left, apply_right, name, read_left, read_right, step, advance_output, \
                 unsigned_pcm, stereo_in, stereo_out, scaled, swapped) \
     void name(const unsigned char *src, unsigned long *dst) \
     { \
@@ -126,9 +141,9 @@ extern long incoming_right_full_word(void);
             if (scaled) { \
                 if (stereo_out && !stereo_in) \
                     right = duplicate_left(left); \
-                mix_destination()[0] += scale_left(left); \
+                mix_destination()[0] += apply_left(left); \
                 if (stereo_out) \
-                    mix_destination()[1] += scale_right(right); \
+                    mix_destination()[1] += apply_right(right); \
             } else { \
                 sample = extend_left(left); \
                 mix_destination()[0] += sample; \
@@ -348,7 +363,7 @@ MIX_PCM(mix_scaled_stereo_to_mono_signed_8, read_left_byte_c, read_right_byte_c,
 
 void mix_scaled_stereo_to_mono_unsigned_8(const unsigned char *, unsigned long *);
 #pragma aux mix_scaled_stereo_to_mono_unsigned_8 parm [esi] [edi] modify exact [eax esi edi ebx edx];
-MIX_PCM(mix_scaled_stereo_to_mono_unsigned_8, read_left_byte_c, read_right_byte_c,
+MIX_PCM_PINNED(mix_scaled_stereo_to_mono_unsigned_8, read_left_byte_c, read_right_byte_c,
         advance_word_src, advance_dst, 1, 1, 0, 1, 0)
 
 void mix_scaled_stereo_to_mono_signed_16(const unsigned char *, unsigned long *);
@@ -368,7 +383,7 @@ MIX_PCM(mix_scaled_stereo_to_stereo_signed_8, read_left_byte, read_right_byte,
 
 void mix_scaled_stereo_to_stereo_unsigned_8(const unsigned char *, unsigned long *);
 #pragma aux mix_scaled_stereo_to_stereo_unsigned_8 parm [esi] [edi] modify exact [eax esi edi ebx edx];
-MIX_PCM(mix_scaled_stereo_to_stereo_unsigned_8, read_left_byte_c, read_right_byte_c,
+MIX_PCM_PINNED(mix_scaled_stereo_to_stereo_unsigned_8, read_left_byte_c, read_right_byte_c,
         advance_word_src, advance_stereo_dst, 1, 1, 1, 1, 0)
 
 void mix_scaled_stereo_to_stereo_signed_16(const unsigned char *, unsigned long *);
@@ -423,12 +438,12 @@ MIX_PCM(resample_scaled_mono_to_stereo_unsigned_16, read_left_word, read_right_w
 
 void resample_scaled_stereo_to_mono_signed_8(const unsigned char *, unsigned long *);
 #pragma aux resample_scaled_stereo_to_mono_signed_8 parm [esi] [edi] modify exact [eax esi edi ebx edx ecx];
-MIX_PCM(resample_scaled_stereo_to_mono_signed_8, read_left_byte, read_right_byte_c,
+MIX_PCM_PINNED(resample_scaled_stereo_to_mono_signed_8, read_left_byte, read_right_byte_c,
         step_frame, advance_dst, 0, 1, 0, 1, 0)
 
 void resample_scaled_stereo_to_mono_unsigned_8(const unsigned char *, unsigned long *);
 #pragma aux resample_scaled_stereo_to_mono_unsigned_8 parm [esi] [edi] modify exact [eax esi edi ebx edx ecx];
-MIX_PCM(resample_scaled_stereo_to_mono_unsigned_8, read_left_byte_c, read_right_byte_c,
+MIX_PCM_PINNED(resample_scaled_stereo_to_mono_unsigned_8, read_left_byte_c, read_right_byte_c,
         step_frame, advance_dst, 1, 1, 0, 1, 0)
 
 void resample_scaled_stereo_to_mono_signed_16(const unsigned char *, unsigned long *);
@@ -448,7 +463,7 @@ MIX_PCM(resample_scaled_stereo_to_stereo_signed_8, read_left_byte, read_right_by
 
 void resample_scaled_stereo_to_stereo_unsigned_8(const unsigned char *, unsigned long *);
 #pragma aux resample_scaled_stereo_to_stereo_unsigned_8 parm [esi] [edi] modify exact [eax esi edi ebx edx ecx];
-MIX_PCM(resample_scaled_stereo_to_stereo_unsigned_8, read_left_byte_c, read_right_byte_c,
+MIX_PCM_PINNED(resample_scaled_stereo_to_stereo_unsigned_8, read_left_byte_c, read_right_byte_c,
         step_frame, advance_stereo_dst, 1, 1, 1, 1, 0)
 
 void resample_scaled_stereo_to_stereo_signed_16(const unsigned char *, unsigned long *);
@@ -668,7 +683,7 @@ MIX_PCM(mix_scaled_swapped_stereo_to_mono_signed_8, read_swapped_left_byte, read
 
 void mix_scaled_swapped_stereo_to_mono_unsigned_8(const unsigned char *, unsigned long *);
 #pragma aux mix_scaled_swapped_stereo_to_mono_unsigned_8 parm [esi] [edi] modify exact [eax esi edi ebx edx];
-MIX_PCM(mix_scaled_swapped_stereo_to_mono_unsigned_8, read_swapped_left_byte_c, read_swapped_right_byte_c,
+MIX_PCM_PINNED(mix_scaled_swapped_stereo_to_mono_unsigned_8, read_swapped_left_byte_c, read_swapped_right_byte_c,
         advance_word_src, advance_dst, 1, 1, 0, 1, 1)
 
 void mix_scaled_swapped_stereo_to_mono_signed_16(const unsigned char *, unsigned long *);
@@ -688,7 +703,7 @@ MIX_PCM(mix_scaled_swapped_stereo_to_stereo_signed_8, read_swapped_left_byte_ful
 
 void mix_scaled_swapped_stereo_to_stereo_unsigned_8(const unsigned char *, unsigned long *);
 #pragma aux mix_scaled_swapped_stereo_to_stereo_unsigned_8 parm [esi] [edi] modify exact [eax esi edi ebx edx];
-MIX_PCM(mix_scaled_swapped_stereo_to_stereo_unsigned_8, read_swapped_left_byte_c, read_swapped_right_byte_c,
+MIX_PCM_PINNED(mix_scaled_swapped_stereo_to_stereo_unsigned_8, read_swapped_left_byte_c, read_swapped_right_byte_c,
         advance_word_src, advance_stereo_dst, 1, 1, 1, 1, 1)
 
 void mix_scaled_swapped_stereo_to_stereo_signed_16(const unsigned char *, unsigned long *);
@@ -748,7 +763,7 @@ MIX_PCM(resample_scaled_swapped_stereo_to_mono_signed_8, read_swapped_left_byte,
 
 void resample_scaled_swapped_stereo_to_mono_unsigned_8(const unsigned char *, unsigned long *);
 #pragma aux resample_scaled_swapped_stereo_to_mono_unsigned_8 parm [esi] [edi] modify exact [eax esi edi ebx edx ecx];
-MIX_PCM(resample_scaled_swapped_stereo_to_mono_unsigned_8, read_swapped_left_byte_c, read_swapped_right_byte_c,
+MIX_PCM_PINNED(resample_scaled_swapped_stereo_to_mono_unsigned_8, read_swapped_left_byte_c, read_swapped_right_byte_c,
         step_frame, advance_dst, 1, 1, 0, 1, 1)
 
 void resample_scaled_swapped_stereo_to_mono_signed_16(const unsigned char *, unsigned long *);
@@ -768,7 +783,7 @@ MIX_PCM(resample_scaled_swapped_stereo_to_stereo_signed_8, read_swapped_left_byt
 
 void resample_scaled_swapped_stereo_to_stereo_unsigned_8(const unsigned char *, unsigned long *);
 #pragma aux resample_scaled_swapped_stereo_to_stereo_unsigned_8 parm [esi] [edi] modify exact [eax esi edi ebx edx ecx];
-MIX_PCM(resample_scaled_swapped_stereo_to_stereo_unsigned_8, read_swapped_left_byte_c, read_swapped_right_byte_c,
+MIX_PCM_PINNED(resample_scaled_swapped_stereo_to_stereo_unsigned_8, read_swapped_left_byte_c, read_swapped_right_byte_c,
         step_frame, advance_stereo_dst, 1, 1, 1, 1, 1)
 
 void resample_scaled_swapped_stereo_to_stereo_signed_16(const unsigned char *, unsigned long *);
