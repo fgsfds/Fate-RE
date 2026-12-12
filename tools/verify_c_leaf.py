@@ -986,7 +986,6 @@ LEAVES['save_build_map_'] = (0x6f71a, 378)
 LEAVES['load_build_map_'] = (0x6f589, 401)
 LEAVES['getceilzofslope_'] = (0x83470, 261)
 LEAVES['getflorzofslope_'] = (0x83575, 261)
-LEAVES['activate_sector_'] = (0x4dd10, 822)
 LEAVES['lintersect_'] = (0x77c1d, 271)
 LEAVES['shutdown_video_engine_'] = (0x70990, 236)
 LEAVES['readpixel16_'] = (0x71893, 213)
@@ -2974,8 +2973,9 @@ FUNCTION_ADDRESSES.update({
     'print_command_line_help_': 0x374b8,
     'strtok_': 0x62fdd,
     'strstr_': 0x62f1b,
-    'check_floor_activation_': 0x28bd8,
-    'activation_return_': 0x2930d,
+    'getanimationgoal_': 0x2efa1,
+    'setanimation_': 0x2efc0,
+    'nextsectorneighborz_': 0x50c63,
     'finish_lintersect_': 0x51fbb,
     'finish_video_shutdown_': 0x4abbe,
     'shutdown_video_backend_': 0x4476c,
@@ -3706,6 +3706,7 @@ DATA_OFFSETS.update({'_syncstate': 81116, '_netincnt': 1600824, '_comescape': 16
 LEAVES.update({'update_gameplay_head_': (0x39733, 550),
                'update_gameplay_tail_': (0x3996b, 677)})
 FUNCTION_ADDRESSES.update({'select_item_': 229592, 'refresh_inventory_': 169035, 'check_teleport_terminals_': 81311, 'absolute_long_': 393923, 'activate_sector_': 165648, 'update_sector_events_': 171220, 'update_periodic_sequences_': 74710, 'update_proximity_sprites_': 66250, 'update_float_sprites_': 79535, 'update_moving_sprite_physics_': 79968, 'update_projectiles_': 78391, 'update_sector_panning_': 73358, 'update_fall_triggers_': 68495, 'update_level_effects_': 263778, 'save_level_and_load_board_': 81645, 'initialize_destination_': 158250, 'update_actor_states_': 124848, 'update_gameplay_': 82227})
+DATA_OFFSETS['_door_sound'] = 0x504
 DATA_OFFSETS.update({'_inventory_override_request': 424318, '_inventory_override': 19732, '_previous_override': 19734, '_status_right_tenths': 405916, '_saved_status_right': 19736, '_item_enabled': 8807, '_item_stock': 8823, '_item_alternate_stock': 8839, '_saved_item_enabled': 522574, '_saved_item_stock': 522558, '_saved_item_alternate_stock': 522542, '_left_icon': 8248, '_middle_icon': 8250, '_right_icon': 8252, '_effect_count': 8797, '_status_flag': 8801, '_saved_left_icon': 522540, '_saved_middle_icon': 522538, '_saved_right_icon': 522536, '_saved_effect_count': 522534, '_saved_status_flag': 522532, '_game_clock': 2653832, '_last_step_clock': 502160, '_advance_clock': 8859, '_level_sector_ids': 484252, '_level_sector_active': 484254, '_sector_hitag': 2606020, '_level_sector_x': 477596, '_level_sector_y': 477600, '_player_x': 372124, '_player_y': 372060, '_actor_active': 519350, '_actor_level': 518849, '_actor_sprite': 514744, '_sprite_x': 2113696, '_sprite_y': 2113700, '_current_level': 522366, '_level_sector_count': 502332, '_player_sector': 371964, '_special_sector': 515812, '_last_sequence_clock': 8240, '_destination_level': 8256, '_loaded_level': 522365, '_level_left_icon': 502176, '_level_middle_icon': 502178, '_level_right_icon': 502180, '_modified_levels': 515746, '_mod_extension': 720, '_destination_entry': 515822, '_destination_x': 502168, '_destination_y': 502172})
 
 # These main-public entries are supplied separately: menu-loop assembly and
@@ -33768,6 +33769,14 @@ for _symbol, _address, _length, _path, _skip in _goal.placements():
     LEAVES[_symbol] = (_address + 0x25600, _length)
     LEAF_CODE_SLICES[_symbol] = (_public, _skip, _skip + _length, _goal.EXTENTS[_path])
     LEAF_CONTEXT_FIXUPS[_public] = _goal.fixups(_path)
+
+import sector_activation as _activation
+for _public, _size, _digest in _activation.PUBLICS.values():
+    LEAF_CONTEXT_SHA256[_public] = _digest
+for _symbol, _unit, _start, _end in _activation.placements():
+    _public, _size, _ = _activation.PUBLICS[_unit]
+    LEAVES[_symbol] = (_activation.ENTRY + 0x25600 + _start, _end - _start)
+    LEAF_CODE_SLICES[_symbol] = (_public, _start, _end, _size)
 
 import actor_profile_one as _actor_one
 DATA_OFFSETS.update({

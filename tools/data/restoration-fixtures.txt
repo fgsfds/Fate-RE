@@ -27,7 +27,7 @@ check_format_engine {exe} | prtf fmtconv fmtspc fmtflags radix streamfm numfmt p
 check_allocate_stream {exe} | alstream
 check_proximity_sprites {exe} {build}/proxupd.obj | proxupd
 check_cansee {exe} {build}/vizporta.obj | vizporta
-check_sector_activation {exe} {build}/actsect.obj {asm}/sector_activation.bin | actsect
+check_sector_activation {exe} {build} | actsect actframe
 check_intersections {exe} {build}/linterc.obj {build}/rinterc.obj | linterc rinterc
 check_wallfront {exe} {build}/walfrnt.obj | walfrnt
 check_sector_portal {exe} {build}/sectport.obj | sectport

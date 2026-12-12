@@ -1,10 +1,12 @@
-"""Link the unchanged historical Build objects and a restored game callback."""
+"""Link the unchanged historical Build objects and restored game functions."""
 import argparse
 from pathlib import Path
 import re
 import json
 import sys
 import shutil
+import subprocess
+import tempfile
 
 from probe_legacy import ROOT, report, require, run_dos, sha, stage
 
@@ -37,25 +39,55 @@ int main(void) { faketimerhandler(); return 0; }
 """
 
 
-def build(watcom, external):
+DOOR_HOST = """\
+struct sector_slot { short id, active; };
+struct position { long x, y; };
+struct sector_slot level_sector_ids[26][32];
+struct position level_sector_x[26][32];
+short level_sector_count[26], left_icon, middle_icon, right_icon;
+signed char current_board;
+const char door_sound[] = "updowndr.wav";
+long animatecnt, animategoal[512], animateacc[512], animatevel[512], *animateptr[512];
+long numinterpolations, startofdynamicinterpolations, *curipos[1024], oldipos[1024], bakipos[1024];
+void play_sound(int sound, long x, long y, int count) {}
+void play_positioned_sound(const char *name, int hz, int gain, long *x, long *y, int follow) {}
+void select_item(int item) {}
+"""
+
+DOOR_MODULES = {'door': 'sector_activation', 'anim': 'animation', 'interp': 'interpolation'}
+
+
+def build(watcom, external, doors=False):
     d = stage(watcom)
     for name, pin in BUILD.items():
         payload = (external / name).read_bytes()
         require(sha(payload) == pin, f'Wrong historical object {name}')
         (d / name).write_bytes(payload)
-    (d / 'host.c').write_text(HOST, encoding='ascii')
-    shutil.copyfile(ROOT / 'src/fate/faketimerhandler.c', d / 'tick.c')
+    (d / 'host.c').write_text(HOST + (DOOR_HOST if doors else ''), encoding='ascii')
+    sources = {'tick': 'faketimerhandler'}
+    if doors:
+        sources.update(DOOR_MODULES)
+    for dest, source in sources.items():
+        shutil.copyfile(ROOT / f'src/fate/{source}.c', d / f'{dest}.c')
+    objects = ['host.obj', *(key + '.obj' for key in sources), *BUILD]
     (d / 'engine.lnk').write_text(
         'system dos4g\noption map=engine.map\nname engine.exe\nlibpath .\n'
-        'file host.obj,tick.obj,' + ','.join(BUILD) + '\nlibrary graph.lib\n', encoding='ascii')
-    run_dos(d, ['@echo off', 'set WATCOM=C:', 'wcc386 host.c /4r /s /or /bt=dos /fo=host.obj > host.log',
-                'if errorlevel 1 goto end', 'wcc386 tick.c /4r /s /or /bt=dos /fo=tick.obj > tick.log',
-                'if errorlevel 1 goto end', 'wlink @engine.lnk > link.log', 'if errorlevel 1 goto end'])
+        'file ' + ','.join(objects) + '\nlibrary graph.lib\n', encoding='ascii')
+    commands = ['@echo off', 'set WATCOM=C:']
+    for key in ('host', *sources):
+        commands.extend([f'wcc386 {key}.c /4r /s /or /bt=dos /fo={key}.obj > {key}.log',
+                         'if errorlevel 1 goto end'])
+    run_dos(d, commands + ['wlink @engine.lnk > link.log', 'if errorlevel 1 goto end'])
     return d
 
 
-def measured(d, rekit, path, link_map=None):
-    modules = ('tick.obj', *BUILD)
+def measured(d, rekit, path, link_map=None, *, doors=False):
+    game = ['tick.obj']
+    if doors:
+        # Check the default sector object separately against Fate. A stack
+        # discrepancy is not a complete historical object match.
+        game.extend(key + '.obj' for key in DOOR_MODULES if key != 'door' or link_map is not None)
+    modules = (*game, *BUILD)
     scan = report(rekit, 'omf-candidates', path, *(d / key for key in modules), '--companions', '--fold-case')
     require(not scan['correlations']['conflicts'] and not scan['correlations']['competing_starts'],
             'Conflicting Build symbols or placements')
@@ -94,7 +126,10 @@ def measured(d, rekit, path, link_map=None):
         rows[key] = dict(sha256=match['sha256'], code_address=pos['address'], code_bytes=unit['size'],
                          references=len(pos['bindings']), companions=pos['companions'])
     require((code, data, virtual) == (132731, 2688, 1107510), 'Unexpected Build coverage')
-    require(len(definitions) == 457 and len(references) == 435, 'Unexpected symbol totals')
+    totals = (457, 435)
+    if doors:
+        totals = (463, 461) if link_map is not None else (462, 446)
+    require((len(definitions), len(references)) == totals, 'Unexpected symbol totals')
     for symbol in definitions.keys() & references.keys():
         require(definitions[symbol] == references[symbol], f'Wrong internal target {symbol}')
     if link_map is not None:
@@ -104,13 +139,13 @@ def measured(d, rekit, path, link_map=None):
             require(symbols.get(name) == address, f'Wrong linked public or binding {name}')
     else:
         check_other_symbols(d, rekit, path, scan['base'],
-                            {k: v for k, v in references.items() if k not in definitions})
+                            {k: v for k, v in references.items() if k not in definitions}, doors=doors)
     print(f'{path.name}: {code} Build CODE, {data} stored DATA, {virtual} virtual BSS, '
           f'{len(definitions)} public definitions, {len(references)} referenced names')
     return rows
 
 
-def check_other_symbols(d, rekit, path, code_base, outside):
+def check_other_symbols(d, rekit, path, code_base, outside, *, doors=False):
     """Only used after linking, against the pinned reference."""
     sys.path.insert(0, str(ROOT / 'tools'))
     from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES
@@ -129,25 +164,62 @@ def check_other_symbols(d, rekit, path, code_base, outside):
                 if name in outside:
                     pos = 1, base + pub['offset']
                     require(established.setdefault(name, pos) == pos, f'Inconsistent runtime name {name}')
-    require(len(outside) == 47, 'Unexpected external names')
+    require(len(outside) == (57 if doors else 47), 'Unexpected external names')
     for name, address in outside.items():
         require(established.get(aliases.get(name, name)) == address, f'Wrong reference target {name}')
 
 
-def verify(d, rekit, reference=None):
+def check_door(d, rekit, path):
+    """Diagnose the single-object gap strictly after the independent link."""
+    from le_fixups import read_le_fixups
+    from sector_activation import ENTRY, LENGTH
+    from verify_c_leaf import (DATA_OFFSETS, FUNCTION_ADDRESSES, LEAVES,
+                               bind_leaf_details, verify_leaf_relocations)
+
+    original = path.read_bytes()
+    raw, _ = LEAVES['sector_activation_entry_']
+    blob = (d / 'door.obj').read_bytes()
+    code, bindings = bind_leaf_details(blob, 'activate_sector_', DATA_OFFSETS,
+                                       address=ENTRY, functions=FUNCTION_ADDRESSES)
+    require(len(code) == LENGTH and len(bindings) == 141, 'Unexpected door layout')
+    verify_leaf_relocations(code, bindings, read_le_fixups(original)['pointers'], ENTRY)
+    with tempfile.TemporaryDirectory(dir=d) as folder:
+        left, right = Path(folder) / 'expected.bin', Path(folder) / 'compiled.bin'
+        left.write_bytes(original[raw:raw + LENGTH])
+        right.write_bytes(code)
+        result = subprocess.run([sys.executable, rekit, 'diff', left, right, '--arch', 'x86',
+                                 '--base', hex(ENTRY), '--runs', '12'], capture_output=True)
+        require(result.returncode == 1, 'Expected a diagnosed single-object mismatch')
+        delta = json.loads(result.stdout)['instruction_runs']['stack_displacements']
+    require(delta['only_differences'] and delta['changed_bytes'] == 6
+            and sorted((p['expected'], p['actual'], p['uses']) for p in delta['pairs'])
+            == [(44, 48, 4), (48, 44, 2)], 'Unexpected stack discrepancy')
+    print('door.obj differs at six stack displacements. All 141 absolute bindings agree.')
+    return dict(sha256=sha(blob), bytes_equal=False, stack_displacements=delta,
+                verified_le_fields=len(bindings))
+
+
+def verify(d, rekit, reference=None, doors=False):
     image = d / 'engine.exe'
     summary = report(rekit, 'le-summary', image)
-    require(not summary['issues'] and summary['records'] == 6873, 'Unexpected control fixups')
-    require(summary['sha256'] == '464207c560bf888ee2429bf136000c3f358baf9d5ae16ad05652510c513a8264',
-            'Unexpected control output')
-    linked = measured(d, rekit, image, (d / 'engine.map').read_text(encoding='ascii'))
+    records, digest = (6873, '464207c560bf888ee2429bf136000c3f358baf9d5ae16ad05652510c513a8264')
+    if doors:
+        records, digest = (7041, 'fc428a3f1e000d32bf36838f504e75e1bf4e400a84eea65fec7eb23c43b19be4')
+    require(not summary['issues'] and summary['records'] == records, 'Unexpected control fixups')
+    require(summary['sha256'] == digest, 'Unexpected control output')
+    linked = measured(d, rekit, image, (d / 'engine.map').read_text(encoding='ascii'), doors=doors)
+    if doors:
+        require(linked['door.obj']['references'] == 170, 'Unexpected door fixup count')
     audit = dict(control=summary, linked=linked)
     if reference:
         sys.path.insert(0, str(ROOT / 'tools'))
         from compare_exe import TARGET_SHA256
         require(sha(reference.read_bytes()) == TARGET_SHA256, 'Wrong comparison image')
-        original = measured(d, rekit, reference)
-        for key in linked:
+        original = measured(d, rekit, reference, doors=doors)
+        if doors:
+            audit['near_match'] = check_door(d, rekit, reference)
+            require(linked['door.obj']['sha256'] == audit['near_match']['sha256'], 'Door object drift')
+        for key in original:
             require(linked[key]['sha256'] == original[key]['sha256'], f'Member drift {key}')
         audit.update(target_sha256=TARGET_SHA256, reference=original)
     (d / 'build-comparison.json').write_text(json.dumps(audit, indent=2) + '\n', encoding='ascii')
@@ -159,5 +231,7 @@ if __name__ == '__main__':
     parser.add_argument('objects', type=Path)
     parser.add_argument('rekit', type=Path)
     parser.add_argument('--reference', type=Path, help='Optional post-link comparison only')
+    parser.add_argument('--doors', action='store_true',
+                        help='Also compile sector activation, animation and interpolation')
     args = parser.parse_args()
-    verify(build(args.watcom, args.objects), args.rekit, args.reference)
+    verify(build(args.watcom, args.objects, args.doors), args.rekit, args.reference, args.doors)

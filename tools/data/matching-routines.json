@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13362,
-  "unique_code_bytes": 330255,
-  "le_pointers": 19151,
+  "routines": 13371,
+  "unique_code_bytes": 332512,
+  "le_pointers": 19265,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -54510,14 +54510,104 @@
       "le_pointers": 5
     },
     {
-      "symbol": "activate_sector_",
-      "object": "actsect.obj",
-      "object_sha256": "34d52190239d24a51e8bd0c2bf63af2db92330f18b0e3277e59b57135f25919e",
-      "sha256": "f13d43b349ca20732ea078c8f5c56076bbdec45bfbb18cee5c7ad8bd382dbbda",
+      "symbol": "sector_activation_entry_",
+      "object": "actframe.obj",
+      "object_sha256": "35d08ae3366ea3828dda25807fe828dd57eb35cdbb35a3e90e13e15dabe1604b",
+      "sha256": "7cb2dd43c6804ebf05d171203603cfe380af9a0f4cbbb1d1c1e029e39f178e8c",
       "raw_offset": "0x4dd10",
       "loaded_address": "0x28710",
-      "bytes": 822,
-      "le_pointers": 27
+      "bytes": 51,
+      "le_pointers": 2
+    },
+    {
+      "symbol": "sector_activation_lookup_",
+      "object": "actsect.obj",
+      "object_sha256": "85ce6d7e4c17acb13dcd1e918ee9c8ae5ecc89c435840be93efd8769c31216f3",
+      "sha256": "0d8f39fb0179dd13a2c81bc774d7cefa619498b209e8a4ee8b78bebc333ca188",
+      "raw_offset": "0x4dd43",
+      "loaded_address": "0x28743",
+      "bytes": 58,
+      "le_pointers": 3
+    },
+    {
+      "symbol": "sector_activation_doors_",
+      "object": "actframe.obj",
+      "object_sha256": "35d08ae3366ea3828dda25807fe828dd57eb35cdbb35a3e90e13e15dabe1604b",
+      "sha256": "0c411b47f2f85d20c297d1624e2354222fcd6bdcc89284555d6e1c009972f97a",
+      "raw_offset": "0x4dd7d",
+      "loaded_address": "0x2877d",
+      "bytes": 1644,
+      "le_pointers": 65
+    },
+    {
+      "symbol": "sector_activation_wall_lock_",
+      "object": "actsect.obj",
+      "object_sha256": "85ce6d7e4c17acb13dcd1e918ee9c8ae5ecc89c435840be93efd8769c31216f3",
+      "sha256": "84ddf186c4e07ad7900895caddf593ab2cfe7dba55f16de0ff20a3f9cd7d374c",
+      "raw_offset": "0x4e3e9",
+      "loaded_address": "0x28de9",
+      "bytes": 67,
+      "le_pointers": 3
+    },
+    {
+      "symbol": "sector_activation_find_panels_",
+      "object": "actframe.obj",
+      "object_sha256": "35d08ae3366ea3828dda25807fe828dd57eb35cdbb35a3e90e13e15dabe1604b",
+      "sha256": "afa443efd7a988772d8d2a71a628038406a31692a2466269002ce51d95ddec72",
+      "raw_offset": "0x4e42c",
+      "loaded_address": "0x28e2c",
+      "bytes": 170,
+      "le_pointers": 9
+    },
+    {
+      "symbol": "sector_activation_panel_limit_",
+      "object": "actsect.obj",
+      "object_sha256": "85ce6d7e4c17acb13dcd1e918ee9c8ae5ecc89c435840be93efd8769c31216f3",
+      "sha256": "ccda636d944d3725c0aa0a5d53e37ab2eafc7d27fb7a40dc6a832e8fef18b37f",
+      "raw_offset": "0x4e4d6",
+      "loaded_address": "0x28ed6",
+      "bytes": 20,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "sector_activation_midpoint_",
+      "object": "actframe.obj",
+      "object_sha256": "35d08ae3366ea3828dda25807fe828dd57eb35cdbb35a3e90e13e15dabe1604b",
+      "sha256": "e47fc859f766e23662c65abe0f21ca963a835cbc3dae3b60a33ac0510df81e28",
+      "raw_offset": "0x4e4ea",
+      "loaded_address": "0x28eea",
+      "bytes": 122,
+      "le_pointers": 8
+    },
+    {
+      "symbol": "sector_activation_open_panels_",
+      "object": "actsect.obj",
+      "object_sha256": "85ce6d7e4c17acb13dcd1e918ee9c8ae5ecc89c435840be93efd8769c31216f3",
+      "sha256": "8cd618ab78fcf8c99a6cf2473be7ad7206784e2631feec3ce4b7ae5bd081c5b9",
+      "raw_offset": "0x4e564",
+      "loaded_address": "0x28f64",
+      "bytes": 486,
+      "le_pointers": 33
+    },
+    {
+      "symbol": "sector_activation_previous_wall_",
+      "object": "actframe.obj",
+      "object_sha256": "35d08ae3366ea3828dda25807fe828dd57eb35cdbb35a3e90e13e15dabe1604b",
+      "sha256": "2b5c984ca782f9e6ed4275894bca7d8496f13376b4e4736697ae5db6e3564894",
+      "raw_offset": "0x4e74a",
+      "loaded_address": "0x2914a",
+      "bytes": 25,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "sector_activation_close_panels_",
+      "object": "actsect.obj",
+      "object_sha256": "85ce6d7e4c17acb13dcd1e918ee9c8ae5ecc89c435840be93efd8769c31216f3",
+      "sha256": "1b1db39696593d44f3e641c9f0ba1f5a3951b6a16090b2a886eb8ef9725da018",
+      "raw_offset": "0x4e763",
+      "loaded_address": "0x29163",
+      "bytes": 436,
+      "le_pointers": 18
     },
     {
       "symbol": "adjust_player_status_",

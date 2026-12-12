@@ -363,7 +363,6 @@ OBJECT_NAMES['run_load_game_menu_'] = 'loadmenu'
 OBJECT_NAMES['getceilzofslope_'] = 'slphgt'
 OBJECT_NAMES['getflorzofslope_'] = 'slphgt'
 OBJECT_NAMES['parse_startup_arguments_'] = 'launch'
-OBJECT_NAMES['activate_sector_'] = 'actsect'
 OBJECT_NAMES['lintersect_'] = 'linterc'
 OBJECT_NAMES['shutdown_video_engine_'] = 'vidshut'
 OBJECT_NAMES['readpixel16_'] = 'readpix'
@@ -6931,7 +6930,6 @@ GROUPS = {
     'loadmenu': (431, ('run_load_game_menu_',)),
     'slphgt': (522, ('getceilzofslope_', 'getflorzofslope_')),
     'launch': (197, ('parse_startup_arguments_',)),
-    'actsect': (822, ('activate_sector_',)),
     'linterc': (271, ('lintersect_',)),
     'vidshut': (236, ('shutdown_video_engine_',)),
     'readpix': (213, ('readpixel16_',)),
@@ -8276,6 +8274,13 @@ for _symbol, *_ in _actor_one.placements():
     OBJECT_NAMES[_symbol] = 'act1m1'
 GROUPS['act1m1'] = (_actor_one.COMPILED_SIZE, ())
 COMPILER_GROUP_PUBLIC_LAYOUTS['act1m1'] = ((_actor_one.PUBLIC, 0),)
+
+import sector_activation as _activation
+for _unit, (_public, _size, _) in _activation.PUBLICS.items():
+    GROUPS[_unit] = (_size, ())
+    COMPILER_GROUP_PUBLIC_LAYOUTS[_unit] = ((_public, 0),)
+for _symbol, _unit, *_ in _activation.placements():
+    OBJECT_NAMES[_symbol] = _unit
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

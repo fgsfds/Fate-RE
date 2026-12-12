@@ -198,6 +198,42 @@ checks the other 47 against existing symbols and runtime members. It
 stores a comparison beside the map. OMF references include relative
 calls that need no LE record. Full executable equivalence remains open.
 
+### Door and animation control
+
+Use matching-decomp 2.5.19 and the pinned Capstone environment for this
+optional extension. The same command without `--reference` constructs and
+checks the isolated link without reading any game image.
+
+```powershell
+$rekit = "$HOME/.codex/plugins/cache/decomp-tools/matching-decomp/2.5.19/scripts/rekit.py"
+python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --doors --reference work/reference.exe
+```
+
+This run compiles the timer, [sector activation](../src/fate/sector_activation.c),
+[animation](../src/fate/animation.c) and [interpolation](../src/fate/interpolation.c)
+with DOS WCC386 10.0a. The link-only host declares 26 boards with 32 slots,
+consistent with the [saved array lengths](../src/fate/save_read_fields.c).
+It supplies state and empty sound and item callbacks. The linker uses the
+four unchanged Build objects for engine symbols, including `_sector`,
+`_wall`, `krand_` and `nextsectorneighborz_`. The game objects resolve
+`getanimationgoal_`, `setanimation_` and `setinterpolation_` between them.
+
+The 228,353-byte control has 7,041 LE records and SHA-256
+`fc428a3f1e000d32bf36838f504e75e1bf4e400a84eea65fec7eb23c43b19be4`.
+The map and OMF checks cover 463 public definitions, 461 referenced
+names and 7,597 fixups across eight objects. In the post-link comparison,
+seven complete objects match the game after binding. The eighth,
+`door.obj`, has all 141 absolute sites and targets and the same call
+destinations. Six stack displacements differ. Four first-wall accesses
+and two tag accesses exchange ESP+44 and ESP+48. The comparison records
+this separately as `near_match` with `bytes_equal` false.
+
+The production build uses [ten unchanged blocks](../tools/sector_activation.py)
+from two compilations of the same function. The frame variant gets the
+stack slots right but adds two bytes to the closing path. Both whole
+objects also run in the [sector fixture](../tools/check_sector_activation.py).
+Recovering a single exact compiler layout remains a separate task.
+
 ## Reproducing the library survey
 
 Run this optional verification with matching-decomp 2.5.17. Each binary
