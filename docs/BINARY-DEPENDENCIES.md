@@ -446,6 +446,46 @@ bounds keep the two comparisons in SI. The default player, actor and
 motion objects then reproduce the 10.5 CODE and ordered symbolic records
 under 10.0a after accounting for the shared names.
 
+### Frame and table control
+
+The `--frames` control adds `wanim.obj` and `framedat.obj` to the
+[sprite motion control](#sprite-motion-control). It requires the
+`omf-candidates --data` command in matching-decomp 2.5.29 or later.
+The control uses temporary definitions of outside state and callbacks.
+Keep its executable in the private stage and never run it.
+
+```powershell
+python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --frames
+python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --frames --reference work/reference.exe
+```
+
+Both links produced 270,647 bytes with SHA-256
+`fa80abba4112ebc5c021774eeae0a37a27125390aff6abcc229f5a73d5d22bfb`.
+WLINK emitted 8,384 LE records at 8,379 sites. Its map corroborates 485
+public definitions, 671 referenced names and 8,612 OMF bindings across
+18 game CODE objects and four Build objects. The separate DATA scan
+confirms all ten public definitions from the 1,076-byte table object.
+It excludes the unstored tail of the LE object.
+
+The [animation function](../src/fate/weapon_animation.c) compiles to
+1,307 bytes with 119 DATA references and one call resolved by
+`playproj.obj`. Its two frame lookups use the board 7 array symbol with
+addends of 30 and 32. The first reads the final trigger sector and the
+second reads the first Y coordinate. The other 16 table references
+resolve to the animation definitions. All 18 agree with the independently
+located [table object](../src/fate/level_animation_data.c) in both images.
+
+| Input | WLINK trial | Original |
+| --- | --- | --- |
+| `wanim.obj` CODE address | `0x14149` | `0x29cd4` |
+| `framedat.obj` DATA offset | `0x51c` | `0x127f4` |
+
+Thirteen game CODE objects match complete segments in the original,
+totaling 6,887 bytes. Five retain the layout differences described above.
+The post-link comparison checks the clock, action and displayed-slot
+aliases against the original. The new control adds no production binary
+input or extra source credit.
+
 ## Reproducing the library survey
 
 Use the same plugin for this optional verification. Each binary
