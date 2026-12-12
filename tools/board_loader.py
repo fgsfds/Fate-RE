@@ -7,22 +7,22 @@ come from their symbolic FIXUPP records.
 ENTRY, LENGTH = 0x26a2a, 3259
 PUBLICS = {
     'destload': ('initialize_destination_', 3258,
-                  '06633db20afbad69fe8184e4ba8508441cf776956bf14357a2c0ef56bb12fb52'),
+                  'ff3211940adfc0a5cde917aba85bf2fd1672dba94549b7f31408ab28c09f242b'),
     'destavg': ('destination_door_center_', 3271,
-                 'bf8470447d9bd3c95d6c143d3ee43643632682c719be0bd35a3aba8274065ec4'),
+                 '2b6589262cf76f6747af4a322353ddab821c1d0cb1705c2abbb176bc20e708db'),
     'destaxis': ('destination_pivot_', 3268,
-                  '936c45f187c49e01b35f7cda140384e80abf49a14347ab0fcf0928d86a8d94e5'),
+                  '074895967c72e5fafa5f115614d2b7861da535a639cfec73525b4f2617ce6852'),
     'destcopy': ('destination_players_', 3255,
-                  'b00813c0e105571bafc66699896e6a48f981742bb11763bf174c30d48f803695'),
+                  'f222286ef19d6aa9767b7aef08a083dedd3b2b689c5ad7c3d0a36674adbce5b2'),
     'desttags': ('destination_tags_', 3271,
-                  '537652a904502fe8aac83f191980c1833c7472bb93d44922e3026840e6d7bca6'),
+                  '29cbf4b110a19bc0e685efd4765d3eed45f48e7ba800e341cb9e6944dd672d82'),
 }
 RECORDS = {
-    'initialize_destination_': '14189549e1fb9ec49d2ccc66d76bfd223a91664d11b0a8f23752a9272606c55f',
-    'destination_door_center_': '5039dbbd0c63b706dfb657fc7c4aeb748ae128905c07bb6e816c56dc70f135df',
-    'destination_pivot_': '51691b384edb48dda321653973d0fb3037acb110a7bc447fba9b2fa4c65e030f',
-    'destination_players_': '32e6760bb1ab08b3087f8c576df278964ae06d9d8806ebb74c0d76c9b3ac5b66',
-    'destination_tags_': 'e9daf9d77697d3706998377eb4e50914d89f8d6d75e73e6ecb9b79f1aa630933',
+    'initialize_destination_': '1a3250a702cb9e92e92653d2190439551af39a61d4da224ebd7942d9fc2c0b06',
+    'destination_door_center_': '8c9fc0c06c34198ced586e479a1dc3736753cc433832b8b4de425fdcecad92f8',
+    'destination_pivot_': '2ccb1df7cb6a2ae3917578188d98ccb2d6a7aa6ebdabfae631fcd7c90aa50526',
+    'destination_players_': '2ce9ea030c8e169dd26de00616e79efa4f56492edc677e131a76bf46905e75ef',
+    'destination_tags_': '7a15882c09a96531418dddf217c2bace07a06a6563fb9dcc8e3ea7cf0246a96c',
 }
 
 # Function offset, compiler offset and object. The next offset ends the run.

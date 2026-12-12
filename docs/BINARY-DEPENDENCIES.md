@@ -175,8 +175,15 @@ These instructions are outside CODE.
 Run with an authorized local copy of the four files and
 [the pinned DOS toolchain](HISTORICAL-LINKING.md#dos4g-controls-with-watcom-100a).
 
+These controls were verified with matching-decomp 2.5.25. Set `$rekit`
+once for all examples below. Use the active release of the local plugin.
+
 ```powershell
-$rekit = "$HOME/.codex/plugins/cache/decomp-tools/matching-decomp/2.5.23/scripts/rekit.py"
+$cache = "$HOME/.codex/plugins/cache/decomp-tools/matching-decomp"
+$release = Get-ChildItem -LiteralPath $cache -Directory |
+    Where-Object { $_.Name -match '^\d+\.\d+\.\d+$' } |
+    Sort-Object { [version]$_.Name } -Descending | Select-Object -First 1
+$rekit = Join-Path $release.FullName 'scripts/rekit.py'
 python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --reference work/reference.exe
 ```
 
@@ -200,12 +207,11 @@ calls that need no LE record. Full executable equivalence remains open.
 
 ### Door and animation control
 
-Use matching-decomp 2.5.23 and the pinned Capstone environment for this
+Use the same plugin and the pinned Capstone environment for this
 optional extension. The same command without `--reference` constructs and
 checks the isolated link without reading any game image.
 
 ```powershell
-$rekit = "$HOME/.codex/plugins/cache/decomp-tools/matching-decomp/2.5.23/scripts/rekit.py"
 python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --doors --reference work/reference.exe
 ```
 
@@ -241,7 +247,6 @@ command needs no Fate executable. The optional comparison runs only after
 the independent link.
 
 ```powershell
-$rekit = "$HOME/.codex/plugins/cache/decomp-tools/matching-decomp/2.5.23/scripts/rekit.py"
 python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --actors
 python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --actors --reference work/reference.exe
 ```
@@ -299,11 +304,10 @@ evidence distinguishes the two sites.
 ### Pickup and text archive control
 
 This control adds eight whole objects to the timer and the four unmodified
-Build objects. It requires the pinned 10.0a distribution and matching-decomp
-2.5.23. The optional comparison runs after WLINK exits.
+Build objects. Use the same pinned 10.0a distribution and plugin.
+The optional comparison runs after WLINK exits.
 
 ```powershell
-$rekit = "$HOME/.codex/plugins/cache/decomp-tools/matching-decomp/2.5.23/scripts/rekit.py"
 python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --pickups
 python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --pickups --reference work/reference.exe
 ```
@@ -349,9 +353,51 @@ map. The noefgfmt hit lacks a checkable CODE public and the nomem public
 is absent. Retain all three findings for review. The control's map does
 not identify the original game's runtime providers.
 
+### Initial and destination map control
+
+With the same `$rekit` and inputs as the [direct link](#direct-use-of-build-objects),
+add both map loaders, interpolation and pan registration to the pickup
+control. The [additional host](../experiments/board_host.c) supplies test
+storage and unresolved callbacks. Never ship or run this executable.
+
+```powershell
+python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --boards
+python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --boards --reference work/reference.exe
+```
+
+Both commands produce a 241,665-byte DOS/4G image with SHA-256
+`97e55dc972f3a684d3caf718f41467b2fd5ff7d96e9eb026ee948f03a9398514`.
+The 7,610 LE records cover 7,608 distinct sites, including two fields
+that cross pages. WLINK resolves 8,255 OMF references across four original
+Build and 13 complete game objects. The map confirms 480 public definitions,
+637 referenced names and 58 of 61 runtime candidates. The three outstanding
+runtime cases are the same as in the pickup control.
+
+| Added object | Compiled CODE | FIXUPP | Original comparison |
+| --- | ---: | ---: | --- |
+| interp | 200 | 20 | Whole segment matches |
+| panreg | 73 | 9 | Whole segment matches |
+| boardset | 3,203 | 269 | 3,204 original bytes, all 243 data targets and 26 calls agree |
+| destload | 3,258 | 287 | 3,259 original bytes, all 259 data targets and 27 calls agree, one extra load of the revolving-sector count |
+
+The [initial](../src/fate/board_setup.c) and
+[destination](../src/fate/board_loader.c) loaders use the actual
+`loadboard_` public from ENGINE.OBJ at 0x49f89 in Fate. The destination
+loop increments its index before subscripting. It shares ordinary player
+arrays with startup. Watcom supplies nine −4 and seven −2 OMF addends
+for those accesses. This removes the separate symbols previously used
+for addresses just before the arrays.
+
+All 11 smaller game objects match as complete segments, totaling 5,499
+bytes. The two default loader objects have matching CODE and symbolic
+fixup records across Watcom 10.0a and 10.5. Neither reproduces its original
+instruction layout in one compilation. The exact build still selects
+whole instructions from multiple complete compilations. These experiments
+supply no additional source coverage.
+
 ## Reproducing the library survey
 
-Run this optional verification with matching-decomp 2.5.23. Each binary
+Use the same plugin for this optional verification. Each binary
 path is local. Neither the survey nor the four Build OBJs are production
 link inputs.
 

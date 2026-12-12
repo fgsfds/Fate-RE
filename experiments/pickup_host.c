@@ -2,7 +2,12 @@
 long player_x[16], player_y[16], player_z[16], player_horizon[16];
 unsigned char left_icon, middle_icon, right_icon;
 short effect_count, status_flag, status_left_tenths, difficulty_divisor;
-long status_right_tenths, selected_inventory_slot;
+#ifdef BOARD_CONTROL
+long status_right_tenths[16];
+#else
+long status_right_tenths;
+#endif
+long selected_inventory_slot;
 short interaction_state_729dc[16], inventory_grid[6][6];
 short item_enabled[8], item_stock[8], item_alternate_stock[8];
 short listed_sprite_count, listed_sprites[4096];

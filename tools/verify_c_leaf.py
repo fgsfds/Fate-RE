@@ -33565,6 +33565,8 @@ DATA_OFFSETS.update({
 })
 LEAF_CONTEXT_RECORD_SHA256.update(_two_ranged.RECORDS)
 FUNCTION_ADDRESSES['lookup_type_index_'] = FUNCTION_ADDRESSES['find_sprite_type_']
+# The pinned historical ENGINE.OBJ exports this entry at the DOS load_map address.
+FUNCTION_ADDRESSES['loadboard_'] = FUNCTION_ADDRESSES['load_map_']
 DATA_OFFSETS.update({
     '_destination_map_extension': 0x410, '_modified_map_extension': 0x415,
     '_numbered_board_extension': 0x41a, '_custom_start_missing_board': 0x421,

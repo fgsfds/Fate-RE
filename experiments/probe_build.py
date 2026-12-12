@@ -66,8 +66,12 @@ PICKUP_MODULES = {'statadj': 'adjust_status_value', 'reclook': 'record_lookups',
                   'frameprf': 'frame_prefix', 'crushvw': 'crush_view'}
 
 
-def build(watcom, external, doors=False, actors=False, pickups=False):
-    require(sum((doors, actors, pickups)) <= 1, 'Select one control at a time')
+BOARD_MODULES = {'interp': 'interpolation', 'panreg': 'pan_sector_registration',
+                 'boardset': 'board_setup', 'destload': 'board_loader'}
+
+
+def build(watcom, external, doors=False, actors=False, pickups=False, boards=False):
+    require(sum((doors, actors, pickups, boards)) <= 1, 'Select one control at a time')
     d = stage(watcom)
     for name, pin in BUILD.items():
         payload = (external / name).read_bytes()
@@ -76,20 +80,25 @@ def build(watcom, external, doors=False, actors=False, pickups=False):
     extra = DOOR_HOST if doors else ''
     if actors:
         extra = Path(__file__).with_name('actor_host.c').read_text(encoding='ascii')
-    if pickups:
+    if pickups or boards:
         extra = Path(__file__).with_name('pickup_host.c').read_text(encoding='ascii')
+    if boards:
+        extra = '#define BOARD_CONTROL\n' + extra + Path(__file__).with_name(
+            'board_host.c').read_text(encoding='ascii')
     (d / 'host.c').write_text(HOST + extra, encoding='ascii')
     sources = {'tick': 'faketimerhandler'}
     if doors:
         sources.update(DOOR_MODULES)
     if actors:
         sources.update(ACTOR_MODULES)
-    if pickups:
+    if pickups or boards:
         sources.update(PICKUP_MODULES)
         includes = [('shutdown.c', 'shutdown.c'), ('selmap.c', 'select_map.c'),
                     ('gameloop.c', 'game_loop.c'), ('dosio.h', 'dosio.h')]
         for short_name, source_name in includes:
             shutil.copyfile(ROOT / 'src/fate' / source_name, d / short_name)
+    if boards:
+        sources.update(BOARD_MODULES)
     for dest, source in sources.items():
         shutil.copyfile(ROOT / f'src/fate/{source}.c', d / f'{dest}.c')
     objects = ['host.obj', *(key + '.obj' for key in sources), *BUILD]
@@ -107,7 +116,7 @@ def build(watcom, external, doors=False, actors=False, pickups=False):
     return d
 
 
-def measured(d, rekit, path, link_map=None, *, doors=False, actors=False, pickups=False):
+def measured(d, rekit, path, link_map=None, *, doors=False, actors=False, pickups=False, boards=False):
     game = ['tick.obj']
     if doors:
         # Check the default sector object separately against Fate. A stack
@@ -115,8 +124,11 @@ def measured(d, rekit, path, link_map=None, *, doors=False, actors=False, pickup
         game.extend(key + '.obj' for key in DOOR_MODULES if key != 'door' or link_map is not None)
     if actors:
         game.extend(key + '.obj' for key in ACTOR_MODULES if key == 'disp' or link_map is not None)
-    if pickups:
+    if pickups or boards:
         game.extend(key + '.obj' for key in PICKUP_MODULES)
+    if boards:
+        game.extend(key + '.obj' for key in BOARD_MODULES
+                    if link_map is not None or key not in ('boardset', 'destload'))
     modules = (*game, *BUILD)
     map_option = ['--wlink-map', link_map] if link_map is not None else []
     scan = report(rekit, 'omf-candidates', path, *(d / key for key in modules),
@@ -159,6 +171,13 @@ def measured(d, rekit, path, link_map=None, *, doors=False, actors=False, pickup
             addends = [f['addend'] for f in pos['bindings']
                        if f['target'].get('external') == '_text_archive_record']
             require(sorted(addends) == [0, 0, 4], 'Expected message view at record + 4')
+        if boards and key in ('boardset.obj', 'destload.obj'):
+            loads = sum(f['target'].get('external') == 'loadboard_' and f['relative']
+                        for f in pos['bindings'])
+            require(loads == (1 if key == 'boardset.obj' else 2), f'{key} engine map calls')
+            backwards = Counter(f['addend'] for f in pos['bindings'] if f['addend'] < 0)
+            require(backwards == ({} if key == 'boardset.obj' else {-4: 9, -2: 7}),
+                    f'{key} player array displacements')
         rows[key] = dict(sha256=match['sha256'], code_address=pos['address'], code_bytes=unit['size'],
                          references=len(pos['bindings']), companions=pos['companions'])
     require((code, data, virtual) == (132731, 2688, 1107510), 'Unexpected Build coverage')
@@ -171,6 +190,14 @@ def measured(d, rekit, path, link_map=None, *, doors=False, actors=False, pickup
         totals = (474, 529)
         require(sum(rows[key]['code_bytes'] for key in game) == 5226, 'Unexpected game coverage')
         require(sum(row['references'] for row in rows.values()) == 7670, 'Pickup fixup count')
+    if boards:
+        totals = (480, 637) if link_map is not None else (478, 539)
+        game_bytes, records = (11960, 8255) if link_map is not None else (5499, 7699)
+        require(sum(rows[key]['code_bytes'] for key in game) == game_bytes, 'Board game coverage')
+        require(sum(row['references'] for row in rows.values()) == records, 'Board fixup count')
+        if link_map is not None:
+            # ENGINE.OBJ publishes the loader. Verify both game objects use it.
+            require(definitions['loadboard_'] == references['loadboard_'], 'Wrong map loader provider')
     require((len(definitions), len(references)) == totals, 'Unexpected symbol totals')
     for symbol in definitions.keys() & references.keys():
         require(definitions[symbol] == references[symbol], f'Wrong internal target {symbol}')
@@ -184,13 +211,13 @@ def measured(d, rekit, path, link_map=None, *, doors=False, actors=False, pickup
     else:
         outside = {k: v for k, v in references.items() if k not in definitions}
         check_other_symbols(d, rekit, path, scan['base'], outside,
-                            doors=doors, actors=actors, pickups=pickups)
+                            doors=doors, actors=actors, pickups=pickups, boards=boards)
     print(f'{path.name}: {code} Build CODE, {data} stored DATA, {virtual} virtual BSS, '
           f'{len(definitions)} public definitions, {len(references)} referenced names')
     return rows
 
 
-def check_other_symbols(d, rekit, path, code_base, outside, *, doors=False, actors=False, pickups=False):
+def check_other_symbols(d, rekit, path, code_base, outside, *, doors=False, actors=False, pickups=False, boards=False):
     """Only used after linking, against the pinned reference."""
     sys.path.insert(0, str(ROOT / 'tools'))
     from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES
@@ -209,7 +236,7 @@ def check_other_symbols(d, rekit, path, code_base, outside, *, doors=False, acto
                 if name in outside:
                     pos = 1, base + pub['offset']
                     require(established.setdefault(name, pos) == pos, f'Inconsistent runtime name {name}')
-    external_count = 129 if pickups else 73 if actors else 57 if doors else 47
+    external_count = 139 if boards else 129 if pickups else 73 if actors else 57 if doors else 47
     require(len(outside) == external_count, 'Unexpected external names')
     for name, address in outside.items():
         require(established.get(aliases.get(name, name)) == address, f'Wrong reference target {name}')
@@ -245,28 +272,20 @@ def check_door(d, rekit, path):
                 verified_le_fields=len(bindings))
 
 
-def check_actors(d, rekit, reference, linked):
-    """Post-link comparison of the nonmatching complete compiler outputs."""
+def check_layouts(d, rekit, reference, linked, modules, extra_data=None):
+    """Compare external targets for complete objects with differing layouts."""
     from capstone import Cs, CS_ARCH_X86, CS_MODE_32
-    from actor_profile_one import BASE, SIZE
-    import actor_profile_one_ranged as first
-    import actor_profile_two_ranged as second
-    import actor_profile_two_movement as movement
     from check_start_hook import DS
     from le_fixups import read_le_fixups
-    from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES, bind_leaf_details
+    from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES
 
     original = reference.read_bytes()
     fields = read_le_fixups(original)['pointers']
     md = Cs(CS_ARCH_X86, CS_MODE_32)
-    modules = {'close.obj': (BASE, SIZE, 156, 23),
-               'ranged.obj': (first.ENTRY, first.LENGTH, 89, 14),
-               'walk.obj': (movement.ENTRY, movement.LENGTH, 132, 21),
-               'pursuit.obj': (second.ENTRY, second.LENGTH, 83, 12)}
     files = [d / key for key in modules]
     outcome = {}
     negative = report(rekit, 'omf-candidates', reference, *files)
-    require(not any(source['matches'] for source in negative['inputs']), 'Recheck actor layout')
+    require(not any(source['matches'] for source in negative['inputs']), 'Recheck complete object layout')
     actual = report(rekit, 'omf-candidates', d / 'engine.exe', *files)
     for key, source in zip(modules, actual['inputs'], strict=True):
         start, size, data_count, call_count = modules[key]
@@ -284,9 +303,55 @@ def check_actors(d, rekit, reference, linked):
         target_calls = [int(args, 0) for _, _, op, args in md.disasm_lite(code, start) if op == 'call']
         targets = [target for _, target in fields.between(start, start + size)]
         require(len(calls) == call_count and calls == target_calls, f'{key} call sequence')
-        require(len(data) == data_count and Counter(data) == Counter(targets), f'{key} data references')
+        required = Counter(targets)
+        if extra_data and key in extra_data:
+            required.update(extra_data[key])
+        require(len(data) == data_count and Counter(data) == required, f'{key} data references')
         outcome[key] = dict(bytes_equal=False, original_bytes=size, compiled_bytes=linked[key]['code_bytes'],
                             data_target_multiset=data_count, ordered_calls=call_count)
+    return outcome
+
+
+def check_boards(d, rekit, reference, linked):
+    """Use the Fate comparison only after WLINK has produced its own LE image."""
+    import board_loader
+    import board_setup
+    from check_start_hook import DS
+    from verify_c_leaf import DATA_OFFSETS, bind_leaf_details, FUNCTION_ADDRESSES
+
+    modules = {'boardset.obj': (board_setup.ENTRY, board_setup.LENGTH, 243, 26),
+               'destload.obj': (board_loader.ENTRY, board_loader.LENGTH, 260, 27)}
+    reload = DS + DATA_OFFSETS['_rotating_sector_count']
+    outcome = check_layouts(d, rekit, reference, linked, modules, {'destload.obj': [reload]})
+    for unit, layout in (('boardset', board_setup), ('destload', board_loader)):
+        key = unit + '.obj'
+        # Watcom 10.0a and 10.5 have different object headers. Verify the
+        # full code and symbolic records against the pinned source context.
+        public, size, _ = layout.PUBLICS[unit]
+        body, refs = bind_leaf_details((d / key).read_bytes(), public, DATA_OFFSETS,
+                                       address=layout.ENTRY, functions=FUNCTION_ADDRESSES)
+        require(len(body) == size and len(refs) == modules[key][2], f'{key} compiler output')
+        outcome[key]['extra_data_targets'] = [reload] if unit == 'destload' else []
+    print('Both board loaders call ENGINE.OBJ. Their layout differs. Destination reloads one count.')
+    return outcome
+
+
+def check_actors(d, rekit, reference, linked):
+    """Post-link comparison of the nonmatching complete compiler outputs."""
+    from actor_profile_one import BASE, SIZE
+    import actor_profile_one_ranged as first
+    import actor_profile_two_ranged as second
+    import actor_profile_two_movement as movement
+    from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES, bind_leaf_details
+
+    modules = {'close.obj': (BASE, SIZE, 156, 23),
+               'ranged.obj': (first.ENTRY, first.LENGTH, 89, 14),
+               'walk.obj': (movement.ENTRY, movement.LENGTH, 132, 21),
+               'pursuit.obj': (second.ENTRY, second.LENGTH, 83, 12)}
+    outcome = check_layouts(d, rekit, reference, linked, modules)
+    original = reference.read_bytes()
+    for key, (start, size, data_count, _) in modules.items():
+        code = original[0x25600 + start:0x25600 + start + size]
         if key in ('pursuit.obj', 'walk.obj'):
             public, expected = (('profile_two_mode_one_', 1010) if key == 'walk.obj' else
                                 (second.PUBLICS['act2m2'][0], 40))
@@ -315,7 +380,7 @@ def check_actors(d, rekit, reference, linked):
     return dict(behaviors=outcome, runtime_candidates=locations)
 
 
-def runtime_providers(d, rekit, path):
+def runtime_providers(d, rekit, path, *, boards=False):
     """The map identifies providers for this link only. Retain weak matches."""
     result = report(rekit, 'omf-candidates', path, d / 'clib3r.lib', '--segment', '_TEXT',
                     '--wlink-map', d / 'engine.map', '--fold-case')
@@ -331,13 +396,14 @@ def runtime_providers(d, rekit, path):
                                  code_address=place['address'], code_bytes=match['segment']['size']))
             else:
                 unresolved[member['name']] = evidence['issues']
-    require(len(hits) == 57 and source['counts']['placements'] == 60 and
+    expected = (58, 61) if boards else (57, 60)
+    require((len(hits), source['counts']['placements']) == expected and
             set(unresolved) == {'cstrt386', 'noefgfmt', 'nomem'}, 'Recheck control runtime members')
     return dict(map=result['wlink_map'], library_sha256=source['sha256'], counts=source['counts'],
                 corroborated=hits, unresolved=unresolved)
 
 
-def verify(d, rekit, reference=None, doors=False, actors=False, pickups=False):
+def verify(d, rekit, reference=None, doors=False, actors=False, pickups=False, boards=False):
     image = d / 'engine.exe'
     summary = report(rekit, 'le-summary', image)
     records, digest = (6873, '464207c560bf888ee2429bf136000c3f358baf9d5ae16ad05652510c513a8264')
@@ -347,20 +413,24 @@ def verify(d, rekit, reference=None, doors=False, actors=False, pickups=False):
         records, digest = (7360, 'ea0711625bb50ff5a7a4eedacfa49b691fc98c465a08f2dc1c2e9c9966014884')
     if pickups:
         records, digest = (7084, '435f6987740ccd80676a3b4c9cfbc9210fc23e0b4bc41c2c363ee30dc75f60c9')
+    if boards:
+        records, digest = (7610, '97e55dc972f3a684d3caf718f41467b2fd5ff7d96e9eb026ee948f03a9398514')
     require(not summary['issues'] and summary['records'] == records, 'Unexpected control fixups')
     require(summary['sha256'] == digest, 'Unexpected control output')
     linked = measured(d, rekit, image, d / 'engine.map',
-                      doors=doors, actors=actors, pickups=pickups)
+                      doors=doors, actors=actors, pickups=pickups, boards=boards)
     if doors:
         require(linked['door.obj']['references'] == 170, 'Unexpected door fixup count')
     audit = dict(control=summary, linked=linked)
-    if pickups:
-        audit['control_runtime'] = runtime_providers(d, rekit, image)
+    if pickups or boards:
+        audit['control_runtime'] = runtime_providers(d, rekit, image, boards=boards)
     if reference:
         sys.path.insert(0, str(ROOT / 'tools'))
         from compare_exe import TARGET_SHA256
         require(sha(reference.read_bytes()) == TARGET_SHA256, 'Wrong comparison image')
-        original = measured(d, rekit, reference, doors=doors, actors=actors, pickups=pickups)
+        original = measured(d, rekit, reference, doors=doors, actors=actors, pickups=pickups, boards=boards)
+        if boards:
+            audit["board_comparison"] = check_boards(d, rekit, reference, linked)
         if actors:
             audit["actor_comparison"] = check_actors(d, rekit, reference, linked)
         if doors:
@@ -379,6 +449,8 @@ if __name__ == '__main__':
     parser.add_argument('rekit', type=Path)
     parser.add_argument('--reference', type=Path, help='Optional post-link comparison only')
     extra = parser.add_mutually_exclusive_group()
+    extra.add_argument('--boards', action='store_true',
+                       help='Link the pickup control, both map loaders, interpolation and pan registration')
     extra.add_argument('--pickups', action='store_true',
                        help='Also link inventory, text, frame and sprite record modules')
     extra.add_argument('--actors', action='store_true',
@@ -386,5 +458,5 @@ if __name__ == '__main__':
     extra.add_argument('--doors', action='store_true',
                        help='Also compile sector activation, animation and interpolation')
     args = parser.parse_args()
-    stage_dir = build(args.watcom, args.objects, args.doors, args.actors, args.pickups)
-    verify(stage_dir, args.rekit, args.reference, args.doors, args.actors, args.pickups)
+    stage_dir = build(args.watcom, args.objects, args.doors, args.actors, args.pickups, args.boards)
+    verify(stage_dir, args.rekit, args.reference, args.doors, args.actors, args.pickups, args.boards)

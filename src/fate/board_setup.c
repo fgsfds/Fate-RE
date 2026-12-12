@@ -98,8 +98,8 @@ extern long rotating_x[], rotating_y[], rotating_wall_x[][16], rotating_wall_y[]
 
 extern int sprintf(char *, const char *, ...);
 #pragma aux sprintf parm caller [] value [eax] modify exact [eax edx];
-extern int load_map(const char *, BoardWord *, BoardWord *, BoardWord *, short *, short *);
-#pragma aux load_map parm routine [eax] [edx] [ebx] [ecx] value [eax] modify exact [eax ebx ecx edx];
+extern int loadboard(const char *, BoardWord *, BoardWord *, BoardWord *, short *, short *);
+#pragma aux loadboard parm routine [eax] [edx] [ebx] [ecx] value [eax] modify exact [eax ebx ecx edx];
 extern void report_game_error(const char *);
 #pragma aux report_game_error parm [eax] modify exact [eax];
 extern void restore_board_actor_sprites(void);
@@ -203,7 +203,7 @@ void prepare_loaded_board(const char *path)
         sprite[index].lotag = 0;
         sprite[index].extra = 0;
     }
-    if (load_map(path, &player_x[0], &player_y[0], &player_z[0],
+    if (loadboard(path, &player_x[0], &player_y[0], &player_z[0],
                  &player_angle[0], &player_sector[0]) == -1) {
         uninitmultiplayers();
         shutdown_step_b();

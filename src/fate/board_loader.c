@@ -71,15 +71,13 @@ extern const char default_start_missing_board[], level_names[][20];
 extern char board_filename[];
 extern signed char current_board;
 extern short trigger_count, map_mode, button_latch_disabled, held_sprite;
-extern short map_x, map_scale_or_y, player_sector;
-extern SLOT_INPUT short player_angle;
-extern SLOT_INPUT BoardWord player_x, player_y, player_z, player_horizon, board_state_5ae1c;
-extern short actor_sprite_index[], sprite_actor_index[], board_state_62f2a[];
-extern short board_state_6308a[], board_state_5acfa[], board_state_5acda[];
-extern short board_state_209fa[], board_state_7494c[], board_state_1cf6c[];
-extern BoardWord board_state_5ad98[], board_state_5ad58[], board_state_62ed8[];
-extern BoardWord board_state_2caa8[], board_state_2cae8[], board_state_5ad18[];
-extern BoardWord board_state_2ca28[], board_state_2ca68[], board_state_2cb28[];
+extern short map_x, map_scale_or_y, player_sector[];
+extern SLOT_INPUT short player_angle[];
+extern SLOT_INPUT BoardWord player_x[], player_y[], player_z[], player_horizon[], frame_player_height[];
+extern short actor_sprite_index[], sprite_actor_index[], player_sprite[];
+extern short frame_previous_sector[], frame_old_angle[], board_state_7494c[], board_state_1cf6c[];
+extern BoardWord board_state_62edc[], frame_old_x[], frame_old_y[], frame_old_z[];
+extern BoardWord frame_old_horizon[], frame_old_height[];
 extern short activation_sprite_count, board_state_7deca, activation_sprite_index[];
 extern unsigned char activation_counter[];
 extern short sintable[], connecthead, connectpoint2[];
@@ -106,9 +104,9 @@ extern char *strcat(char *, const char *);
 #pragma aux strcat parm [eax] [edx] value [eax] modify exact [eax];
 extern int sprintf(char *, const char *, ...);
 #pragma aux sprintf parm caller [] value [eax] modify exact [eax edx];
-extern int load_map(const char *, SLOT_INPUT BoardWord *, SLOT_INPUT BoardWord *,
+extern int loadboard(const char *, SLOT_INPUT BoardWord *, SLOT_INPUT BoardWord *,
                     SLOT_INPUT BoardWord *, SLOT_INPUT short *, short *);
-#pragma aux load_map parm routine [eax] [edx] [ebx] [ecx] value [eax] modify exact [eax ebx ecx edx];
+#pragma aux loadboard parm routine [eax] [edx] [ebx] [ecx] value [eax] modify exact [eax ebx ecx edx];
 extern void report_game_error(const char *);
 #pragma aux report_game_error parm [eax] modify exact [eax];
 extern void updatesector(BoardWord, BoardWord, short *);
@@ -194,22 +192,22 @@ void initialize_destination(long board_number, BoardWord start_x, BoardWord star
 
     if (start_x != 0 && start_y != 0) {
         /* All five outputs intentionally alias the same four-byte stack cell. */
-        if (load_map(board_filename, &ignored_origin.word, &ignored_origin.word,
+        if (loadboard(board_filename, &ignored_origin.word, &ignored_origin.word,
                      &ignored_origin.word, &ignored_origin.half, &ignored_origin.half) == -1)
             report_game_error(custom_start_missing_board);
-        player_x = start_x;
-        player_y = start_y;
-        player_angle = (short)start_angle;
+        player_x[0] = start_x;
+        player_y[0] = start_y;
+        player_angle[0] = (short)start_angle;
     } else {
-        if (load_map(board_filename, &player_x, &player_y, &player_z,
-                     &player_angle, &player_sector) == -1)
+        if (loadboard(board_filename, &player_x[0], &player_y[0], &player_z[0],
+                     &player_angle[0], &player_sector[0]) == -1)
             report_game_error(default_start_missing_board);
     }
     if (board_number == -1)
         for (index = 0; index < 4096; index++)
             sprite[index].extra = 0;
-    updatesector(player_x, player_y, &player_sector);
-    player_z = sector[player_sector].floorz - 8192UL;
+    updatesector(player_x[0], player_y[0], &player_sector[0]);
+    player_z[0] = sector[player_sector[0]].floorz - 8192UL;
 
     for (index = 0; index <= 500; ++index)
         actor_sprite_index[index] = -1;
@@ -219,20 +217,20 @@ void initialize_destination(long board_number, BoardWord start_x, BoardWord star
 
     if (map_mode != 0) {
         sprite_id = (short)lookup_type_index(button_latch_disabled);
-        position.x = player_x;
-        position.y = player_y;
-        position.z = player_z;
-        sprite_id = spawn_sprite_at_position(sprite_id, &position, player_sector);
+        position.x = player_x[0];
+        position.y = player_y[0];
+        position.z = player_z[0];
+        sprite_id = spawn_sprite_at_position(sprite_id, &position, player_sector[0]);
         /* Use unsigned shifts for negative sine values, reusing the position storage. */
         held_sprite = sprite_id;
-        position.x = (BoardWord)sintable[((unsigned)player_angle + 512U) & 2047U] << 9;
-        position.y = (BoardWord)sintable[player_angle & 2047] << 9;
+        position.x = (BoardWord)sintable[((unsigned)player_angle[0] + 512U) & 2047U] << 9;
+        position.y = (BoardWord)sintable[player_angle[0] & 2047] << 9;
         set_sprite_motion(sprite_id, position.x, position.y, 0, 1024, 1024, 0);
         map_x = 0;
         map_scale_or_y = 0;
     }
 
-    /* Slot 1 aliases the live player. The player-copy context keeps
+    /* The first iteration copies slot zero to itself. The player-copy context keeps
      * the original loads between stores even for the shared fields. */
     index = 0;
     /* An explicit bottom test preserves Watcom's backward JL. */
@@ -244,47 +242,47 @@ mirror_player:
         short angle, saved_angle, sector;
 
         ++index;
-        x = in_edx(player_x);
-        angle = in_bx(player_angle);
-        board_state_62f2a[index] = -1;
-        board_state_5ad98[index] = x;
-        board_state_6308a[index] = angle;
-        y = in_edx(player_y);
-        sector = in_bx(player_sector);
-        saved_angle = in_ax(player_angle);
-        board_state_5acfa[index] = sector;
-        board_state_5acda[index] = sector;
+        x = in_edx(player_x[0]);
+        angle = in_bx(player_angle[0]);
+        player_sprite[index - 1] = -1;
+        player_x[index - 1] = x;
+        player_angle[index - 1] = angle;
+        y = in_edx(player_y[0]);
+        sector = in_bx(player_sector[0]);
+        saved_angle = in_ax(player_angle[0]);
+        player_sector[index - 1] = sector;
+        frame_previous_sector[index - 1] = sector;
         zero = in_ebx(0);
-        board_state_5ad58[index] = y;
-        board_state_62ed8[index] = zero;
+        player_y[index - 1] = y;
+        board_state_62edc[index - 1] = zero;
 
-        x = in_ebx(player_x);
-        board_state_209fa[index] = saved_angle;
-        board_state_2caa8[index] = x;
-        y = in_ebx(player_y);
-        z = in_edx(player_z);
-        board_state_2cae8[index] = y;
-        horizon = in_ebx(player_horizon);
-        board_state_5ad18[index] = z;
-        board_state_2ca28[index] = horizon;
-        extra = in_ebx(board_state_5ae1c);
-        board_state_2ca68[index] = z;
-        board_state_2cb28[index] = extra;
+        x = in_ebx(player_x[0]);
+        frame_old_angle[index - 1] = saved_angle;
+        frame_old_x[index - 1] = x;
+        y = in_ebx(player_y[0]);
+        z = in_edx(player_z[0]);
+        frame_old_y[index - 1] = y;
+        horizon = in_ebx(player_horizon[0]);
+        player_z[index - 1] = z;
+        frame_old_horizon[index - 1] = horizon;
+        extra = in_ebx(frame_player_height[0]);
+        frame_old_z[index - 1] = z;
+        frame_old_height[index - 1] = extra;
 #else
         ++index;
-        board_state_62f2a[index] = -1;
-        board_state_5ad98[index] = player_x;
-        board_state_6308a[index] = player_angle;
-        board_state_5acfa[index] = player_sector;
-        board_state_5acda[index] = player_sector;
-        board_state_5ad58[index] = player_y;
-        board_state_62ed8[index] = 0;
-        board_state_209fa[index] = player_angle;
-        board_state_2caa8[index] = player_x;
-        board_state_2cae8[index] = player_y;
-        board_state_5ad18[index] = board_state_2ca68[index] = player_z;
-        board_state_2ca28[index] = player_horizon;
-        board_state_2cb28[index] = board_state_5ae1c;
+        player_sprite[index - 1] = -1;
+        player_x[index - 1] = player_x[0];
+        player_angle[index - 1] = player_angle[0];
+        player_sector[index - 1] = player_sector[0];
+        frame_previous_sector[index - 1] = player_sector[0];
+        player_y[index - 1] = player_y[0];
+        board_state_62edc[index - 1] = 0;
+        frame_old_angle[index - 1] = player_angle[0];
+        frame_old_x[index - 1] = player_x[0];
+        frame_old_y[index - 1] = player_y[0];
+        player_z[index - 1] = frame_old_z[index - 1] = player_z[0];
+        frame_old_horizon[index - 1] = player_horizon[0];
+        frame_old_height[index - 1] = frame_player_height[0];
 #endif
     }
 mirror_check:

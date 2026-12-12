@@ -30,7 +30,7 @@ def reject_corruption(objects):
         size = board_setup.PUBLICS[unit][1]
         for altered in (mutate_code(blob, 0, 0xcb), mutate_code(blob, size - 1, 0xcb),
                         mutate_external(blob, b'_input_mode', b'_input_mood'),
-                        mutate_external(blob, b'load_map_', b'load_mac_')):
+                        mutate_external(blob, b'loadboard_', b'loadboart_')):
             try:
                 bind_leaf_details(altered, symbol, DATA_OFFSETS, address=board_setup.ENTRY + start,
                                   functions=FUNCTION_ADDRESSES)

@@ -70,7 +70,7 @@ def scenario(memory, code, names, blocks, entry, number=-1, start=(0, 0), angle=
     custom = all(start)
     calls = []
     for address, name in names.items():
-        pop = {'load_map': 8, 'set_sprite_motion': 12}.get(name)
+        pop = {'loadboard': 8, 'set_sprite_motion': 12}.get(name)
         cpu.mem_write(address, pack('<BH', 0xc2, pop) if pop else b'\xc3')
 
     def put(address, fmt, *values):
@@ -100,7 +100,7 @@ def scenario(memory, code, names, blocks, entry, number=-1, start=(0, 0), angle=
     put(d('button_latch_disabled'), 'h', -8)
     put(d('level_sector_count') + 2 * board, 'h', 0 if initial else 17)
     put(d('player_horizon'), 'I', 0x87655432)
-    put(d('board_state_5ae1c'), 'I', 0x1234abcd)
+    put(d('frame_player_height'), 'I', 0x1234abcd)
     put(d('connecthead'), 'h', chain[0] if chain else -1)
     for i, j in zip(chain, chain[1:] + (-1,)):
         put(d('connectpoint2') + 2 * i, 'h', j)
@@ -164,7 +164,7 @@ def scenario(memory, code, names, blocks, entry, number=-1, start=(0, 0), angle=
             text = string(fmt) % value
             uc.mem_write(buf, text + b'\0')
             uc.reg_write(ARGS[0], len(text))
-        elif name == 'load_map':
+        elif name == 'loadboard':
             assert a == d('board_filename')
             ext = b'.G%02d' % number if number != -1 else (b'.mod' if modified else b'.map')
             info = string(a)
@@ -240,7 +240,7 @@ def scenario(memory, code, names, blocks, entry, number=-1, start=(0, 0), angle=
     cpu.hook_add(UC_HOOK_BLOCK, hook)
     cpu.emu_start(entry, STOP, count=500000)
     if error == 'missing':
-        assert tuple(n for n, v in calls) == ('load_map', *SHUTDOWN, 'text_mode', 'printf', 'exit')
+        assert tuple(n for n, v in calls) == ('loadboard', *SHUTDOWN, 'text_mode', 'printf', 'exit')
     elif error:
         assert calls[-1][0] == 'report_game_error'
     else:
@@ -266,9 +266,9 @@ def scenario(memory, code, names, blocks, entry, number=-1, start=(0, 0), angle=
         z = 2222 if initial else 9000 - min(1, len(tags) - 1) * 888 - 8192
         assert get(d('player_z'), 'i') == z
         assert get(d('randomseed'), 'i') == 17
-        for name, reference in (('board_state_5ad98', 'player_x'), ('board_state_5ad58', 'player_y'),
-                                ('board_state_5ad18', 'player_z'), ('board_state_2ca28', 'player_horizon')):
-            assert cpu.mem_read(d(name) + 4, 64) == cpu.mem_read(d(reference), 4) * 16
+        for destination, source in (('player_x', 'player_x'), ('player_y', 'player_y'),
+                                    ('player_z', 'player_z'), ('frame_old_horizon', 'player_horizon')):
+            assert cpu.mem_read(d(destination), 64) == cpu.mem_read(d(source), 4) * 16
         assert get(d('activation_sprite_count'), 'h') == 4
         assert unpack('<4h', cpu.mem_read(d('activation_sprite_index') + 2, 8)) == (3, 6, 8, 15)
         assert get(d('sprite') + 44 * 3 + 8, 'i') == -16384 - (0 if modified else 255 * 77 * 2)
@@ -283,7 +283,7 @@ def scenario(memory, code, names, blocks, entry, number=-1, start=(0, 0), angle=
 
 
 def trace(memory, code, entry=ENTRY):
-    common = ('sprintf', 'load_map', 'report_game_error', 'restore_board_actor_sprites',
+    common = ('sprintf', 'loadboard', 'report_game_error', 'restore_board_actor_sprites',
               'setinterpolation', 'register_pan_sector', 'init_crush_bank', 'activate_initial_crushers')
     initial = entry != ENTRY
     extra = ((*SHUTDOWN, 'printf', 'exit', 'initialize_board_sprite_state', 'finalize_board_state')
