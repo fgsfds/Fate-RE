@@ -21,18 +21,30 @@ def fixture(fixup=bytes.fromhex('e4 00 14 01 01'), code=b'\x04\x00\x00\x00',
 
 
 class CompiledLeaf(unittest.TestCase):
-    def test_actor_profile_coordinate_snapshots_are_registered_c_slices(self):
+    def test_profile_two_movement_uses_complete_contexts_and_no_snapshot_aliases(self):
+        import actor_profile_two_movement as movement
+        from verify_c_leaf import LEAF_CONTEXT_RECORD_SHA256
         from verify_c_suite import OBJECT_NAMES
-        expected = {
-            'mode_two_sprite_snapshot_a_': (0x3a3c2, 36),
-            'mode_two_sprite_snapshot_b_': (0x3a78f, 36),
-        }
-        for symbol, span in expected.items():
-            self.assertEqual(LEAVES[symbol], span)
-            self.assertEqual(LEAF_CODE_SLICES[symbol],
-                             ('move_listed_sprite_', 0x54, 0x78, 405))
-            self.assertEqual(leaf_public_name(symbol), 'move_listed_sprite_')
-            self.assertEqual(OBJECT_NAMES[symbol], 'movelist')
+
+        previous = 0
+        objects = set()
+        for symbol, unit, start, offset, size in movement.placements():
+            self.assertEqual(previous, start)
+            self.assertGreater(size, 0)
+            public, length, _ = movement.PUBLICS[unit]
+            self.assertLessEqual(offset + size, length)
+            self.assertEqual(LEAVES[symbol], (0x3a150 + start, size))
+            self.assertEqual(LEAF_CODE_SLICES[symbol], (public, offset, offset + size, length))
+            self.assertEqual(OBJECT_NAMES[symbol], unit)
+            self.assertEqual(LEAF_CONTEXT_RECORD_SHA256[public], movement.RECORDS[public])
+            objects.add(unit)
+            previous += size
+        self.assertEqual(previous, 2241)
+        self.assertEqual(objects, set(movement.PUBLICS))
+        for old in ('mode_two_sprite_snapshot_a_', 'mode_two_sprite_snapshot_b_'):
+            self.assertNotIn(old, LEAVES)
+            self.assertNotIn(old, LEAF_CODE_SLICES)
+            self.assertNotIn(old, OBJECT_NAMES)
 
     def test_actor_angle_normalization_slices_are_registered_c(self):
         from verify_c_suite import OBJECT_NAMES

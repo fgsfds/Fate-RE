@@ -1,6 +1,7 @@
 /* Link-only stand-ins for Fate state and unlinked behaviors. */
 short actor_sprite_index[501], actor_sector[501], actor_action[501];
-short actor_tiles[501][9];
+short actor_tiles[501][9], profile_two_action[501];
+long profile_two_last_frame_clock[501], profile_two_frame_counter[501];
 long actor_x[501], actor_y[501], actor_last_frame_clock[501], actor_frame_counter[501];
 long actor_z_offset[501];
 unsigned char actor_kind[501], actor_mode[501], previous_mode[501], actor_profile[501];
@@ -20,7 +21,6 @@ void profile_one_mode_three(int actor, int tile) {}
 void profile_one_mode_four(int actor, int tile) {}
 void profile_one_mode_five(int actor, int tile) {}
 void profile_one_mode_six(int actor, int tile) {}
-void profile_two_mode_one(int actor, int tile) {}
 void profile_two_mode_three(int actor, int tile) {}
 void profile_two_mode_four(int actor, int tile) {}
 void profile_two_mode_five(int actor, int tile) {}

@@ -1310,8 +1310,6 @@ LEAVES.update({
     'actor_angle_normalize_mode_one_three_': (0x3e269, 38),
     'actor_angle_normalize_mode_one_six_': (0x3e8be, 38),
 })
-LEAVES.update({'mode_two_sprite_snapshot_a_': (0x3a3c2, 36),
-               'mode_two_sprite_snapshot_b_': (0x3a78f, 36)})
 LEAVES['move_sprite_'] = (0x58fb9, 311)
 DATA_OFFSETS.update({'_move_sprites': 0x2040a0, '_move_tile_heights': 0x1f4020})
 DATA_OFFSETS.update({'_move_ceiling_z': 0x770a4, '_move_ceiling_hit': 0x770a8,
@@ -32682,11 +32680,6 @@ CODE_OFFSETS.update({
 })
 
 LEAF_CODE_SLICES.update({
-    'mode_two_sprite_snapshot_a_': ('move_listed_sprite_', 0x54, 0x78, 405),
-    'mode_two_sprite_snapshot_b_': ('move_listed_sprite_', 0x54, 0x78, 405),
-})
-
-LEAF_CODE_SLICES.update({
     'actor_angle_normalize_mode_two_three_': ('update_actor_common_', 0x10a, 0x130, 697),
     'actor_angle_normalize_mode_one_three_': ('update_actor_common_', 0x10a, 0x130, 697),
     'actor_angle_normalize_mode_one_six_': ('update_actor_common_', 0x10a, 0x130, 697),
@@ -33797,9 +33790,16 @@ for _symbol, _address, _length, _public, _start in _actor_one.placements():
 
 import actor_profile_one_ranged as _one_ranged
 import actor_profile_two_ranged as _two_ranged
+import actor_profile_two_movement as _movement
 FUNCTION_ADDRESSES['getzrange_'] = FUNCTION_ADDRESSES['get_z_range_']
+DATA_OFFSETS.update({
+    '_profile_two_last_frame_clock': 0x7fb64,
+    '_profile_two_frame_counter': 0x80338,
+    '_profile_two_action': 0x80b0c,
+})
 LEAF_CONTEXT_RECORD_SHA256.update(_two_ranged.RECORDS)
-for _ranged in (_one_ranged, _two_ranged):
+LEAF_CONTEXT_RECORD_SHA256.update(_movement.RECORDS)
+for _ranged in (_one_ranged, _two_ranged, _movement):
     for _public, _size, _digest in _ranged.PUBLICS.values():
         LEAF_CONTEXT_SHA256[_public] = _digest
     for _symbol, _unit, _start, _offset, _length in _ranged.placements():

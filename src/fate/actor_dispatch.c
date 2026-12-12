@@ -38,7 +38,7 @@ extern void profile_one_mode_five(int, int);
 #pragma aux profile_one_mode_five parm [eax] [edx] modify exact [eax edx];
 extern void profile_one_mode_six(int, int);
 #pragma aux profile_one_mode_six parm [eax] [edx] modify exact [eax edx];
-extern void profile_two_mode_one(int, int);
+extern void profile_two_mode_one(short, short);
 #pragma aux profile_two_mode_one parm [eax] [edx] modify exact [eax edx];
 extern void profile_two_mode_two(short, short, long, long, long, short, short);
 #pragma aux profile_two_mode_two parm routine [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
@@ -194,7 +194,7 @@ void dispatch_actor_update(short actor, short flags, long x, long y, long z, sho
             if (selected_mode == 1) {
                 update_actor_common(index);
                 dispatch_stage_actor(index);
-                profile_two_mode_one(dispatch_current_actor(), DISPATCH_TILE(1, offset));
+                profile_two_mode_one(actor, DISPATCH_TILE(1, offset));
             } else if (selected_mode == 2) {
                 update_actor_common(index);
                 /* This call loads Z into EDX before staging EAX and flags.

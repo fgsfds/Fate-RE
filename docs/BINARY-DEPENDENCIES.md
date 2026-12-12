@@ -241,19 +241,19 @@ command needs no Fate executable. The optional comparison runs only after
 the independent link.
 
 ```powershell
-$rekit = "$HOME/.codex/plugins/cache/decomp-tools/matching-decomp/2.5.20/scripts/rekit.py"
+$rekit = "$HOME/.codex/plugins/cache/decomp-tools/matching-decomp/2.5.22/scripts/rekit.py"
 python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --actors
 python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --actors --reference work/reference.exe
 ```
 
 WCC386 10.0a compiles the timer, [dispatcher](../src/fate/actor_dispatch.c)
-and three restored behavior modules. [The host](../experiments/actor_host.c)
+and four restored behavior modules. [The host](../experiments/actor_host.c)
 provides link-only storage and callbacks for the rest of the game.
 The original four Build objects supply the engine data and functions.
-Both commands produced the same 233,989-byte control with 7,230 LE records
-and SHA-256 `068a2c98f7675a20579e7f7975fd3d1b565342bce036a5f6e1aa06c399fff9dc`.
-Across nine objects the checks cover 461 public definitions, 493 referenced
-names and 7,826 fixups. The Build palette ends where the sector array begins.
+Both commands produced the same 235,013-byte control with 7,360 LE records
+and SHA-256 `ea0711625bb50ff5a7a4eedacfa49b691fc98c465a08f2dc1c2e9c9966014884`.
+Across ten objects the checks cover 462 public definitions, 496 referenced
+names and 7,979 fixups. The Build palette ends where the sector array begins.
 Neither the control image nor its host contributes game source credit.
 
 Six complete objects match the pinned game after binding. The dispatcher
@@ -264,7 +264,7 @@ comparisons in AH. Without the casts 10.0a widens AH into EDI and emits
 bytes, 31 DATA sites and 22 calls. The [dispatcher fixture](../tools/check_actor_dispatch.py)
 also checks the external names, field offsets and 368 behavior cases.
 
-Three complete behavior objects still differ. The post-link comparison
+Four complete behavior objects still differ. The post-link comparison
 checks the following target counts with multiplicity and the exact call
 sequence. Neither test establishes identical locations for the operands.
 
@@ -272,7 +272,16 @@ sequence. Neither test establishes identical locations for the operands.
 | --- | ---: | ---: | ---: | ---: |
 | [Close movement](../src/fate/actor_profile_one_mode_one.c) | 2,550 | 2,564 | 156 | 23 |
 | [Ranged movement](../src/fate/actor_profile_one_mode_two.c) | 1,718 | 1,713 | 89 | 14 |
+| [Profile-two movement](../src/fate/actor_profile_two_mode_one.c) | 2,241 | 2,241 | 132 | 21 |
 | [Profile-two pursuit](../src/fate/actor_profile_two_mode_two.c) | 1,515 | 1,515 | 83 | 12 |
+
+The movement object has the right size and 1,010 differing byte positions
+after binding. Small shifts in instruction offsets affect many subsequent
+positions. The [five complete compilations](../tools/actor_profile_two_movement.py)
+use separate symbols for profile two's action, last frame clock and frame
+counter. The [fixture](../tools/check_actor_profile_two_movement.py) exercises
+these arrays and checks every conditional branch site. The independent
+control links only the default compilation.
 
 The complete pursuit object has 40 differing bytes after binding. The
 two compilers agree on its CODE and symbolic fixups. The unmatched

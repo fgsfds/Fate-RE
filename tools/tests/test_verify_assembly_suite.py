@@ -255,27 +255,16 @@ class ActorProjectileSpriteSlices(unittest.TestCase):
                           for name in expected_layouts}, expected_layouts)
 
 
-class ActorProfileSnapshotSlices(unittest.TestCase):
-    def test_coordinate_snapshots_are_removed_from_assembly_inventory(self):
+class ActorProfileMovement(unittest.TestCase):
+    def test_profile_two_movement_no_longer_needs_manual_assembly_fixups(self):
         from verify_assembly_suite import DATA_POINTER_SITES, GROUP_SLICES, ROUTINES
-        spans = [
-            ('update_actor_profile_two_mode_one_prefix', 0x14b50, 626, 0),
-            ('update_actor_profile_two_mode_one_between_snapshots', 0x14de6, 937, 662),
-            ('update_actor_profile_two_mode_one_tail', 0x151b3, 606, 1635),
-        ]
-        rows = {row[0]: row for row in ROUTINES
-                if row[0].startswith('update_actor_profile_two_mode_one_')}
-        self.assertEqual(set(rows), {row[0] for row in spans})
-        self.assertEqual([(rows[name][3], rows[name][4]) for name, *_ in spans],
-                         [(address, size) for _, address, size, _ in spans])
-        self.assertEqual([GROUP_SLICES[name] for name, *_ in spans],
-                         [(offset, 2241) for _, _, _, offset in spans])
-        self.assertEqual(sum(len(rows[name][5]) for name, *_ in spans), 124)
-        self.assertEqual(sum(size for _, _, size, _ in spans), 2169)
-        self.assertEqual([len(DATA_POINTER_SITES[name]) for name, *_ in spans],
-                         [sum(1 for site in rows[name][5]) for name, *_ in spans])
-        source = Path('src/fate/actor_profile_two_mode_one.asm').read_text(encoding='ascii')
-        self.assertEqual(source.count('times 36 db 0 ; C-owned sprite snapshot'), 2)
+
+        owner = 'update_actor_profile_two_mode_one'
+        self.assertFalse(any(name.startswith(owner) for name in DATA_POINTER_SITES))
+        self.assertFalse(any(name.startswith(owner) for name in GROUP_SLICES))
+        self.assertFalse(any(row[0].startswith(owner) or
+                             row[3] < 0x14b50 + 2241 and row[3] + row[4] > 0x14b50
+                             for row in ROUTINES))
 
 
 class ActorAngleNormalizationSlices(unittest.TestCase):

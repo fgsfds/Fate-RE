@@ -16,15 +16,15 @@ including all 23,359 LE relocations. The C restoration is still in progress.
 
 | Attribution | Bytes | Share of code segment |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 313,810 | 75.683% |
+| Compiler-generated instructions | 315,979 | 76.206% |
 | Inline assembly in C objects | 20,361 | 4.911% |
-| Standalone assembly | 78,970 | 19.045% |
+| Standalone assembly | 76,801 | 18.522% |
 | Unattributed instructions and tables | 1,498 | 0.361% |
 
-Assembly accounts for **23.956%** of the 414,639-byte code segment,
+Assembly accounts for **23.433%** of the 414,639-byte code segment,
 including inline assembly and 5,406 bytes of tables and alignment.
 The standalone count includes 768 bytes of executable interrupt thunks.
-Counting only assembly instructions in CODE gives **22.652%**.
+Counting only assembly instructions in CODE gives **22.129%**.
 Two real-mode callbacks contain another 263 instruction bytes in DATA.
 See the [restoration report](docs/C-RESTORATION-PROGRESS.md) for the
 measurement details and unresolved ranges.
@@ -42,7 +42,8 @@ libraries may remain permanent inputs. Extracted game objects are temporary.
 The three complete Watcom font members supply 9,406 stored DATA bytes and
 earn no source credit. The [direct object test](docs/BINARY-DEPENDENCIES.md#direct-use-of-build-objects)
 links the unchanged historical Build engine, cache, multiplayer and raster
-objects with the restored Fate timer. It is a separate DOS/4G control.
+objects with the restored Fate timer. The [actor control](docs/BINARY-DEPENDENCIES.md#actor-control)
+also links the dispatcher and four behavior routines under WLINK.
 [Component accounting](docs/BINARY-DEPENDENCIES.md#component-inventory)
 tracks each file byte and separates candidate matches from actual inputs.
 

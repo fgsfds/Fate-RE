@@ -4536,26 +4536,6 @@ ROUTINES = [
       1075: 0x82be8, 1081: 0x2840cb, 1088: 0x82be8, 1097: 0xefcbc, 1104: 0x82be8, 1112: 0xefcbc, 1143: 0x2840c8,
       1182: 0x2840ae, 1227: 0x2840cb, 1262: 0x82be8, 1269: 0x82be8, 1278: 0xefcbc, 1284: 0x2840cb, 1291: 0x82be8,
       1302: 0xefcbc, 1308: 0x2840cb, 1323: 0x82be8}),
-    ('update_actor_profile_two_mode_one', 'fate/actor_profile_two_mode_one.asm', 'actor_profile_two_mode_one.bin', 0x14b50, 2241,
-     {19: 0xfdab8, 31: 0xff0a0, 63: 0x2840ae, 73: 0xff0a0, 96: 0x2840ae, 105: 0xff0a0, 131: 0xf09bc,
-      145: 0xff0a0, 151: 0xff295, 182: 0xff0a0, 208: 0x2840a4, 214: 0x2840a0, 221: 0x2840ae, 268: 0x2840ae,
-      276: 0x2840a0, 282: 0xff0a0, 288: 0x2840a4, 331: 0xdad9c, 337: 0x2840a0, 352: 0xdad5c, 358: 0x2840a4,
-      392: 0xe308c, 414: 0x2840ae, 513: 0xf70b8, 519: 0xffb64, 530: 0xf70b8, 537: 0xffb64, 547: 0x2840ae,
-      565: 0xf70b8, 571: 0xffb64, 582: 0xf70b8, 589: 0xffb64, 599: 0x2840ae, 614: 0x2840ae, 628: 0x2840a0,
-      638: 0x2840a4, 648: 0x2840a8, 658: 0x2840b8, 677: 0x2840b2, 693: 0xfa994, 699: 0xfa994, 742: 0x2840b8,
-      774: 0x2fc3a8, 780: 0x2fc3a8, 810: 0x2fc3c4, 829: 0x2840a0, 839: 0x2840a4, 846: 0x2840ae, 854: 0x274020,
-      870: 0x2840b5, 889: 0xf9214, 895: 0x2fc3a8, 910: 0x2840b8, 916: 0x2840a8, 971: 0xf70b8, 978: 0xffb64,
-      1002: 0x2840ae, 1010: 0xff0a0, 1041: 0xf70b8, 1047: 0xffb64, 1062: 0xf70b8, 1068: 0xffb64, 1083: 0x2840ae,
-      1094: 0x2840ae, 1109: 0x2840ae, 1148: 0xf70b8, 1154: 0xffb64, 1169: 0xf70b8, 1175: 0xffb64, 1190: 0x2840ae,
-      1201: 0x2840ae, 1223: 0x2840ae, 1243: 0x100b0c, 1266: 0x2840ae, 1292: 0x2840ae, 1303: 0x100338, 1319: 0x100338,
-      1329: 0xfe4e2, 1343: 0x100338, 1352: 0xfe4e2, 1367: 0x2840ae, 1374: 0x8229b, 1389: 0x100b0c, 1436: 0x100b0c,
-      1445: 0xf70b8, 1452: 0xffb64, 1465: 0x100b0c, 1478: 0xf70b8, 1485: 0xffb64, 1509: 0x2840bc, 1527: 0xfa994,
-      1535: 0x2b00a0, 1558: 0x2b00a0, 1568: 0x100b0c, 1601: 0x2840a0, 1611: 0x2840a4, 1621: 0x2840a8, 1631: 0x2840b8,
-      1650: 0x2840b2, 1689: 0x2840b8, 1718: 0x2fc3a8, 1731: 0x2fc3a8, 1768: 0x2fc3c4, 1787: 0x2840a0, 1797: 0x2840a4,
-      1804: 0x2840ae, 1812: 0x274020, 1828: 0x2840b5, 1846: 0x2fc3a8, 1853: 0xf9214, 1868: 0x2840b8, 1874: 0x2840a8,
-      1903: 0x100b0c, 1928: 0xfdede, 1937: 0xdacfc, 1943: 0xdad5c, 1949: 0xdad9c, 1966: 0xfdede, 1973: 0x8229b,
-      2006: 0xdad1c, 2012: 0x2840a8, 2062: 0x100b0c, 2095: 0x2840ae, 2100: 0xf70b8, 2106: 0xffb64, 2122: 0x2840a4,
-      2128: 0x2840a0, 2166: 0x2840ae, 2171: 0xf70b8, 2177: 0xffb64, 2193: 0x2840a4, 2199: 0x2840a0}),
     ('update_actor_profile_one_mode_one', 'fate/actor_profile_one_mode_one.asm', 'actor_profile_one_mode_one.bin', 0x15411, 2550,
      {385: 0xe308c, 497: 0xef87c, 814: 0xf70b8, 820: 0x100efc, 843: 0xf70b8, 849: 0x100efc,
       856: 0x2840ae, 867: 0x2840ae, 885: 0xf70b8, 891: 0x100efc, 910: 0xf70b8, 916: 0x100efc,
@@ -6148,17 +6128,6 @@ DATA_POINTER_SITES = {
                                      929, 941, 948, 960, 971, 1003, 1032, 1041, 1047, 1058, 1065, 1075, 1081,
                                      1088, 1097, 1104, 1112, 1143, 1182, 1227, 1262, 1269, 1278, 1284, 1291, 1302,
                                      1308, 1323),
-    'update_actor_profile_two_mode_one': (19, 31, 63, 73, 96, 105, 131, 145, 151, 182, 208, 214, 221,
-                                         268, 276, 282, 288, 331, 337, 352, 358, 392, 414, 513, 519, 530,
-                                         537, 547, 565, 571, 582, 589, 599, 614, 628, 638, 648, 658, 677,
-                                         693, 699, 742, 774, 780, 810, 829, 839, 846, 854, 870, 889, 895,
-                                         910, 916, 971, 978, 1002, 1010, 1041, 1047, 1062, 1068, 1083, 1094, 1109,
-                                         1148, 1154, 1169, 1175, 1190, 1201, 1223, 1243, 1266, 1292, 1303, 1319, 1329,
-                                         1343, 1352, 1367, 1374, 1389, 1436, 1445, 1452, 1465, 1478, 1485, 1509, 1527,
-                                         1535, 1558, 1568, 1601, 1611, 1621, 1631, 1650, 1689, 1718, 1731, 1768, 1787,
-                                         1797, 1804, 1812, 1828, 1846, 1853, 1868, 1874, 1903, 1928, 1937, 1943, 1949,
-                                         1966, 1973, 2006, 2012, 2062, 2095, 2100, 2106, 2122, 2128, 2166, 2171, 2177,
-                                         2193, 2199),
     'update_actor_profile_one_mode_one': (385, 497, 814, 820, 843, 849, 856, 867, 885, 891, 910, 916,
         923, 931, 960, 1139, 1330, 1341, 1359, 1437, 1448, 1758, 1776, 1784, 2137, 2219, 2336),
     'update_actor_profile_two_mode_three': (15, 27, 53, 59, 67, 73, 80, 86, 103, 118, 125, 132,
@@ -7413,33 +7382,6 @@ for _a, _b in _ipx_retained:
                       if _a <= site < _b}))
     GROUP_SLICES[_symbol] = (_ipx_offset + _a, _ipx_group)
     DATA_POINTER_SITES[_symbol] = tuple(site - _a for site in _ipx_data if _a <= site < _b)
-
-
-# The two 36-byte sprite snapshots are verified from move_listed_sprite_.
-_profile_name = 'update_actor_profile_two_mode_one'
-_profile_index = next(index for index, row in enumerate(ROUTINES)
-                      if row[0] == _profile_name)
-_profile_row = ROUTINES[_profile_index]
-_profile_size = _profile_row[4]
-_profile_spans = (
-    ('update_actor_profile_two_mode_one_prefix', 0, 0x272),
-    ('update_actor_profile_two_mode_one_between_snapshots', 0x296, 0x63f),
-    ('update_actor_profile_two_mode_one_tail', 0x663, _profile_size),
-)
-_profile_sites = DATA_POINTER_SITES.pop(_profile_name)
-GROUP_SLICES.pop(_profile_name, (0, _profile_size))
-_profile_rows = []
-for _symbol, _start, _end in _profile_spans:
-    _profile_rows.append((
-        _symbol, _profile_row[1], _profile_row[2], _profile_row[3] + _start,
-        _end - _start,
-        {site - _start: target for site, target in _profile_row[5].items()
-         if _start <= site < _end},
-    ))
-    GROUP_SLICES[_symbol] = (_start, _profile_size)
-    DATA_POINTER_SITES[_symbol] = tuple(site - _start for site in _profile_sites
-                                        if _start <= site < _end)
-ROUTINES[_profile_index:_profile_index + 1] = _profile_rows
 
 
 # Reuse the compiler-generated angle normalization from update_actor_common_.

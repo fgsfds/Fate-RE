@@ -58,7 +58,8 @@ void select_item(int item) {}
 DOOR_MODULES = {'door': 'sector_activation', 'anim': 'animation', 'interp': 'interpolation'}
 
 ACTOR_MODULES = {'disp': 'actor_dispatch', 'close': 'actor_profile_one_mode_one',
-                 'ranged': 'actor_profile_one_mode_two', 'pursuit': 'actor_profile_two_mode_two'}
+                 'ranged': 'actor_profile_one_mode_two', 'walk': 'actor_profile_two_mode_one',
+                 'pursuit': 'actor_profile_two_mode_two'}
 
 
 def build(watcom, external, doors=False, actors=False):
@@ -143,7 +144,7 @@ def measured(d, rekit, path, link_map=None, *, doors=False, actors=False):
     if doors:
         totals = (463, 461) if link_map is not None else (462, 446)
     if actors:
-        totals = (461, 493) if link_map is not None else (458, 461)
+        totals = (462, 496) if link_map is not None else (458, 461)
     require((len(definitions), len(references)) == totals, 'Unexpected symbol totals')
     for symbol in definitions.keys() & references.keys():
         require(definitions[symbol] == references[symbol], f'Wrong internal target {symbol}')
@@ -154,7 +155,7 @@ def measured(d, rekit, path, link_map=None, *, doors=False, actors=False):
             require(symbols.get(name) == address, f'Wrong linked public or binding {name}')
         if actors:
             require(symbols['_palette'][1] + 768 == symbols['_sector'][1], 'Palette/sector adjacency')
-            require(sum(row['references'] for row in rows.values()) == 7826, 'Actor fixup count')
+            require(sum(row['references'] for row in rows.values()) == 7979, 'Actor fixup count')
     else:
         check_other_symbols(d, rekit, path, scan['base'],
                             {k: v for k, v in references.items() if k not in definitions}, doors=doors, actors=actors)
@@ -223,6 +224,7 @@ def check_actors(d, rekit, reference, linked):
     from actor_profile_one import BASE, SIZE
     import actor_profile_one_ranged as first
     import actor_profile_two_ranged as second
+    import actor_profile_two_movement as movement
     from check_start_hook import DS
     from le_fixups import read_le_fixups
     from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES, bind_leaf_details
@@ -232,6 +234,7 @@ def check_actors(d, rekit, reference, linked):
     md = Cs(CS_ARCH_X86, CS_MODE_32)
     modules = {'close.obj': (BASE, SIZE, 156, 23),
                'ranged.obj': (first.ENTRY, first.LENGTH, 89, 14),
+               'walk.obj': (movement.ENTRY, movement.LENGTH, 132, 21),
                'pursuit.obj': (second.ENTRY, second.LENGTH, 83, 12)}
     files = [d / key for key in modules]
     outcome = {}
@@ -257,14 +260,16 @@ def check_actors(d, rekit, reference, linked):
         require(len(data) == data_count and Counter(data) == Counter(targets), f'{key} data references')
         outcome[key] = dict(bytes_equal=False, original_bytes=size, compiled_bytes=linked[key]['code_bytes'],
                             data_target_multiset=data_count, ordered_calls=call_count)
-        if key == 'pursuit.obj':
+        if key in ('pursuit.obj', 'walk.obj'):
+            public, expected = (('profile_two_mode_one_', 1010) if key == 'walk.obj' else
+                                (second.PUBLICS['act2m2'][0], 40))
             # Same size as the original. Verify the entire compiler context
             # and count literal differences after independent symbol binding.
-            body, refs = bind_leaf_details((d / key).read_bytes(), second.PUBLICS['act2m2'][0],
+            body, refs = bind_leaf_details((d / key).read_bytes(), public,
                                            DATA_OFFSETS, address=start, functions=FUNCTION_ADDRESSES)
-            require(len(body) == size and len(refs) == data_count, 'Unexpected pursuit extent')
+            require(len(body) == size and len(refs) == data_count, f'Unexpected {key} extent')
             differences = sum(x != y for x, y in zip(body, code, strict=True))
-            require(differences == 40, 'Recheck pursuit register and stack layout')
+            require(differences == expected, f'Recheck {key} register and stack layout')
             outcome[key]['different_bytes'] = differences
     # These two seven-byte members have identical instructions. Do not
     # promote either occurrence to a unique historical assignment.
@@ -279,7 +284,7 @@ def check_actors(d, rekit, reference, linked):
     require(locations['abs_'] == locations['labs_'] ==
             sorted([FUNCTION_ADDRESSES['abs_'], FUNCTION_ADDRESSES['labs_']]), 'Ambiguous abs/labs sites')
     require(locations['rand_'] == [FUNCTION_ADDRESSES['rand_']], 'Unique rand entry')
-    print('Dispatcher matches. Three behaviors differ in layout. DATA targets and call order agree.')
+    print('Dispatcher matches. Four behaviors differ in layout. DATA targets and call order agree.')
     return dict(behaviors=outcome, runtime_candidates=locations)
 
 
@@ -290,7 +295,7 @@ def verify(d, rekit, reference=None, doors=False, actors=False):
     if doors:
         records, digest = (7041, 'fc428a3f1e000d32bf36838f504e75e1bf4e400a84eea65fec7eb23c43b19be4')
     if actors:
-        records, digest = (7230, '068a2c98f7675a20579e7f7975fd3d1b565342bce036a5f6e1aa06c399fff9dc')
+        records, digest = (7360, 'ea0711625bb50ff5a7a4eedacfa49b691fc98c465a08f2dc1c2e9c9966014884')
     require(not summary['issues'] and summary['records'] == records, 'Unexpected control fixups')
     require(summary['sha256'] == digest, 'Unexpected control output')
     linked = measured(d, rekit, image, (d / 'engine.map').read_text(encoding='ascii'),
@@ -322,7 +327,7 @@ if __name__ == '__main__':
     parser.add_argument('--reference', type=Path, help='Optional post-link comparison only')
     extra = parser.add_mutually_exclusive_group()
     extra.add_argument('--actors', action='store_true',
-                       help='Also compile the actor dispatcher and three behavior modules')
+                       help='Also compile the actor dispatcher and four behavior modules')
     extra.add_argument('--doors', action='store_true',
                        help='Also compile sector activation, animation and interpolation')
     args = parser.parse_args()

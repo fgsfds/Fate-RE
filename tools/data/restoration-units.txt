@@ -923,6 +923,11 @@ fate/actor_profile_one_mode_one act1m1
 fate/actor_profile_one_mode_two act1m2
 fate/actor_profile_one_mode_two act1step /4r /s /or /bt=dos /dPROFILE_STEP
 fate/actor_profile_one_mode_two act1aim /4r /s /or /bt=dos /dPROFILE_SAMPLE
+fate/actor_profile_two_mode_one act2m1
+fate/actor_profile_two_mode_one act2side /4r /s /or /bt=dos /dPROFILE_SIDE
+fate/actor_profile_two_mode_one act2clk /4r /s /or /bt=dos /dPROFILE_CLOCK
+fate/actor_profile_two_mode_one act2walk /4r /s /orl /bt=dos /dPROFILE_WALK
+fate/actor_profile_two_mode_one act2ang /4r /s /or /bt=dos /dPROFILE_ANGLE
 fate/actor_profile_two_mode_two act2m2
 fate/actor_profile_two_mode_two act2aim /4r /s /or /bt=dos /dPROFILE_SAMPLE
 fate/actor_profile_two_mode_two act2z /4r /s /or /bt=dos /dPROFILE_HEIGHT
