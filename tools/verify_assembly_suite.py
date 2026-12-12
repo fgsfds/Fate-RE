@@ -7713,6 +7713,34 @@ for _owner in _sounds.OWNERS:
     _split_profile_operations(*_owner)
 
 
+import board_slot as _slot
+
+
+def _split_board_slot(address):
+    index, row = next((i, r) for i, r in enumerate(ROUTINES)
+                      if r[3] < address < r[3] + r[4])
+    name, source, filename, base, size, fields = row
+    start = address - base
+    end = start + _slot.SIZE
+    offset, total = GROUP_SLICES.pop(name)
+    sites = DATA_POINTER_SITES.pop(name)
+    if end >= size or any(k < b < k + 4 for k in fields for b in (start, end)):
+        raise ValueError('Invalid board slot boundary')
+    if {k - start for k in sites if start <= k < end} != set(_slot.FIELDS):
+        raise ValueError('Board slot data references changed')
+    kept = []
+    for lo, hi in ((0, start), (end, size)):
+        symbol = name.rsplit('_', 1)[0] + f'_{offset + lo:x}'
+        pointers = {k - lo: v for k, v in fields.items() if lo <= k < hi}
+        kept.append((symbol, source, filename, base + lo, hi - lo, pointers))
+        GROUP_SLICES[symbol] = (offset + lo, total)
+        DATA_POINTER_SITES[symbol] = tuple(k - lo for k in sites if lo <= k < hi)
+    ROUTINES[index:index + 1] = kept
+
+
+for _, _address, _, _ in _slot.SLOTS:
+    _split_board_slot(_address)
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

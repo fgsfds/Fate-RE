@@ -360,10 +360,10 @@ class DestinationResetSplitTests(unittest.TestCase):
         rows = [row for row in suite.ROUTINES
                 if row[0].startswith('initialize_destination_retained_')]
         self.assertEqual(sorted((row[3], row[4]) for row in rows), [
-            (0x26a2a, 0x17a), (0x26c19, 6), (0x26c53, 0x12f),
+            (0x26a2a, 0x17a), (0x26c19, 6), (0x26c53, 0x7c), (0x26d77, 11),
             (0x26da6, 0xa9), (0x26e8e, 0x857),
         ])
-        self.assertEqual(sum(len(row[5]) for row in rows), 230)
+        self.assertEqual(sum(len(row[5]) for row in rows), 206)
         expected = {
             0x17a: {0x17b: 0xdacfc, 0x181: 0xdad5c, 0x186: 0xdad9c,
                     0x192: 0xdacfc, 0x1a0: 0x2fc3a8, 0x1b1: 0xdad1c,

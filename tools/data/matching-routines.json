@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13347,
-  "unique_code_bytes": 319360,
-  "le_pointers": 18455,
+  "routines": 13349,
+  "unique_code_bytes": 319696,
+  "le_pointers": 18503,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -53280,6 +53280,16 @@
       "le_pointers": 5
     },
     {
+      "symbol": "destination_slot_",
+      "object": "destslot.obj",
+      "object_sha256": "66df3a04f8c670dfe35b984bc9a2ed5c06d7138158c5541bcb83ae1b515a2ffe",
+      "sha256": "f6c64f43ec3cec3140e092094701c37159b7887bd94d92599a07516766fada82",
+      "raw_offset": "0x4c2cf",
+      "loaded_address": "0x26ccf",
+      "bytes": 168,
+      "le_pointers": 24
+    },
+    {
       "symbol": "reset_destination_counters_",
       "object": "bdrest.obj",
       "object_sha256": "ca952ec7b5dbe00f02bbe930b267a4d4acd4c013fb87f46cc3fe9f01596fbb2b",
@@ -53328,6 +53338,16 @@
       "loaded_address": "0x278f6",
       "bytes": 14,
       "le_pointers": 2
+    },
+    {
+      "symbol": "numbered_slot_",
+      "object": "numslot.obj",
+      "object_sha256": "2d728a0da76cdd9795a2d689832d6a7bd1e6d9a330bcd7887b62aa449572922b",
+      "sha256": "025e24faf58fd35a08bd1d71a23688f9540dfff67f4556fe647a2a87fe7a2fed",
+      "raw_offset": "0x4cf10",
+      "loaded_address": "0x27910",
+      "bytes": 168,
+      "le_pointers": 24
     },
     {
       "symbol": "numbered_board_scan_begin",

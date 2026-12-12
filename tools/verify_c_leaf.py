@@ -33711,3 +33711,14 @@ for _public, _fields in zip(_response.PUBLICS, _response.FIELDS, strict=True):
     LEAF_CONTEXT_FIXUPS[_public] = {
         site: (name, False) for site, name in zip(_fields, _response.DATA, strict=True)
     }
+
+import board_slot as _slot
+for _field in _slot.FIELDS.values():
+    if _field.startswith('board_state_'):
+        DATA_OFFSETS['_' + _field] = int(_field.removeprefix('board_state_'), 16)
+for _public, _address, _unit, _skip in _slot.SLOTS:
+    LEAVES[_public] = (_address + 0x25600, _slot.SIZE)
+    LEAF_CODE_SLICES[_public] = (_public, _skip, _skip + _slot.SIZE, _skip + _slot.SIZE + 1)
+    LEAF_CONTEXT_FIXUPS[_public] = {
+        site + _skip: ('_' + name, False) for site, name in _slot.FIELDS.items()
+    }

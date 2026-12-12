@@ -8238,6 +8238,12 @@ for _symbol, _, _size, _public, _unit in _response.placements():
     GROUPS[_unit] = (_size + 1, ())
     COMPILER_GROUP_PUBLIC_LAYOUTS[_unit] = ((_public, 0),)
 
+import board_slot as _slot
+for _public, _, _unit, _skip in _slot.SLOTS:
+    OBJECT_NAMES[_public] = _unit
+    GROUPS[_unit] = (_skip + _slot.SIZE + 1, ())
+    COMPILER_GROUP_PUBLIC_LAYOUTS[_unit] = ((_public, 0),)
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

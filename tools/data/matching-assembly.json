@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3628,
-  "unique_code_bytes": 95279,
-  "le_pointers": 4094,
+  "routines": 3630,
+  "unique_code_bytes": 94943,
+  "le_pointers": 4046,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -43453,13 +43453,25 @@
       "symbol": "numbered_board_retained_21f",
       "source": "src/fate/numbered_board_loader.asm",
       "binary": "numbered_board_loader.bin",
-      "sha256": "4ec3d5047e208d9eec88dd0c644207d518c6bcc14a2e87090974cef6266136f5",
-      "bytes": 189,
+      "sha256": "1d8e201a3b76a229b52ddf6f2abb75ef0a7cd68b4a6612cf61cd9cfd8e3a6fb7",
+      "bytes": 12,
       "raw_offset": "0x4cf04",
       "loaded_address": "0x27904",
       "public_entry": "0x27904",
       "binary_offset": 543,
-      "le_pointers": 24
+      "le_pointers": 0
+    },
+    {
+      "symbol": "numbered_board_retained_2d3",
+      "source": "src/fate/numbered_board_loader.asm",
+      "binary": "numbered_board_loader.bin",
+      "sha256": "e461cad68388fd529fbf8ab2c4fcacbf8c6b3c74e8770096d231f55b50daca7b",
+      "bytes": 9,
+      "raw_offset": "0x4cfb8",
+      "loaded_address": "0x279b8",
+      "public_entry": "0x279b8",
+      "binary_offset": 723,
+      "le_pointers": 0
     },
     {
       "symbol": "numbered_board_retained_2ee",
@@ -44989,13 +45001,25 @@
       "symbol": "initialize_destination_retained_229",
       "source": "src/fate/board_loader.asm",
       "binary": "board_loader.bin",
-      "sha256": "6a5035cbefbe60011380cc74baf3ce77ec33de340ae5b62535b98840100e15c3",
-      "bytes": 303,
+      "sha256": "600d1e27f980b28f782ec0def182081edcbee0c24286e1872c17dd90ad9e7542",
+      "bytes": 124,
       "raw_offset": "0x4c253",
       "loaded_address": "0x26c53",
       "public_entry": "0x26c53",
       "binary_offset": 553,
-      "le_pointers": 31
+      "le_pointers": 7
+    },
+    {
+      "symbol": "initialize_destination_retained_34d",
+      "source": "src/fate/board_loader.asm",
+      "binary": "board_loader.bin",
+      "sha256": "3bfa4de1ba11492cde4468786b4be64fb0d2ce4b1be85532cc035a6f3bf6f0c4",
+      "bytes": 11,
+      "raw_offset": "0x4c377",
+      "loaded_address": "0x26d77",
+      "public_entry": "0x26d77",
+      "binary_offset": 845,
+      "le_pointers": 0
     },
     {
       "symbol": "initialize_destination_retained_37c",

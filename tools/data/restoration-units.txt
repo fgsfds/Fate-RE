@@ -1081,3 +1081,5 @@ fate/actor_response ar2 /3r /s /or /bt=dos /dBOTH_REGISTERS=1
 fate/actor_response ar3 /3r /s /or /bt=dos /dINDEX_ESI=1
 fate/actor_response ar4 /3r /s /or /bt=dos /dINDEX_ESI=1 /dTIMER_REGISTER=1
 fate/actor_response ar5 /3r /s /or /bt=dos /dINDEX_ESI=1 /dBOTH_REGISTERS=1
+fate/board_slot destslot /3r /s /or /bt=dos
+fate/board_slot numslot /3r /s /or /bt=dos /dNUMBERED=1
