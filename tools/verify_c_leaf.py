@@ -33790,3 +33790,12 @@ LEAF_CONTEXT_SHA256[_actor_one.PUBLIC] = '41d68ce5027b1158c196d99bf00f45b0bec068
 for _symbol, _address, _length, _public, _start in _actor_one.placements():
     LEAVES[_symbol] = (_address + 0x25600, _length)
     LEAF_CODE_SLICES[_symbol] = (_public, _start, _start + _length, _actor_one.COMPILED_SIZE)
+
+import actor_profile_one_ranged as _ranged
+FUNCTION_ADDRESSES['getzrange_'] = FUNCTION_ADDRESSES['get_z_range_']
+for _public, _size, _digest in _ranged.PUBLICS.values():
+    LEAF_CONTEXT_SHA256[_public] = _digest
+for _symbol, _unit, _start, _offset, _length in _ranged.placements():
+    _public, _size, _ = _ranged.PUBLICS[_unit]
+    LEAVES[_symbol] = (_ranged.ENTRY + 0x25600 + _start, _length)
+    LEAF_CODE_SLICES[_symbol] = (_public, _offset, _offset + _length, _size)

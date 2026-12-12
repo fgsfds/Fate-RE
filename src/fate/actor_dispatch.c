@@ -27,7 +27,7 @@ extern void update_actor_common(int);
 #pragma aux update_actor_common parm [eax] modify exact [eax];
 extern void profile_one_mode_one(short, short);
 #pragma aux profile_one_mode_one parm [eax] [edx] modify exact [eax edx];
-extern void profile_one_mode_two(int, int, long, long, long, int, int);
+extern void profile_one_mode_two(short, short, long, long, long, short, short);
 #pragma aux profile_one_mode_two parm routine [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
 extern void profile_one_mode_three(int, int);
 #pragma aux profile_one_mode_three parm [eax] [edx] modify exact [eax edx];
@@ -164,8 +164,8 @@ void dispatch_actor_update(short actor, short flags, long x, long y, long z, sho
             } else if (selected_mode == 2) {
                 actor_sequence_initial[index] = 0x10;
                 update_actor_common(index);
-                profile_one_mode_two(index, flags, x, y, dispatch_stack_in_edi(z), dispatch_stack_in_eax(sector),
-                                     dispatch_stack_in_eax(DISPATCH_TILE(mode_two_tile, offset)));
+                profile_one_mode_two(actor, flags, x, y, dispatch_stack_in_edi(z), sector,
+                                     DISPATCH_TILE(mode_two_tile, offset));
             } else if (selected_mode == 3) {
                 update_actor_common(index);
                 dispatch_stage_actor(index);

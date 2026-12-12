@@ -8275,6 +8275,13 @@ for _symbol, *_ in _actor_one.placements():
 GROUPS['act1m1'] = (_actor_one.COMPILED_SIZE, ())
 COMPILER_GROUP_PUBLIC_LAYOUTS['act1m1'] = ((_actor_one.PUBLIC, 0),)
 
+import actor_profile_one_ranged as _ranged
+for _unit, (_public, _size, _) in _ranged.PUBLICS.items():
+    GROUPS[_unit] = (_size, ())
+    COMPILER_GROUP_PUBLIC_LAYOUTS[_unit] = ((_public, 0),)
+for _symbol, _unit, *_ in _ranged.placements():
+    OBJECT_NAMES[_symbol] = _unit
+
 import sector_activation as _activation
 for _unit, (_public, _size, _) in _activation.PUBLICS.items():
     GROUPS[_unit] = (_size, ())

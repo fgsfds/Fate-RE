@@ -94,7 +94,7 @@ def s32(bits):
     return bits if bits <= 0x7fffffff else bits - (1 << 32)
 
 
-def run(case, code, pointers, jumps, private):
+def run(case, code, pointers, jumps, private, *, entry=ENTRY, dual=False):
     machine = Uc(UC_ARCH_X86, UC_MODE_32)
     machine.mem_map(0x8000, 0x3f8000)
     machine.mem_map(0x400000, 0x10000)
@@ -108,8 +108,8 @@ def run(case, code, pointers, jumps, private):
     machine.mem_write(STOP, bytes.fromhex('8d642410'))
     relocated = bytearray(code)
     for site, target in pointers.items():
-        pack_into("<I", relocated, site - ENTRY, target)
-    machine.mem_write(ENTRY, bytes(relocated))
+        pack_into("<I", relocated, site - entry, target)
+    machine.mem_write(entry, bytes(relocated))
 
     def address(name, offset=0):
         return DATA[name] + DATA_BASE + offset
@@ -143,9 +143,10 @@ def run(case, code, pointers, jumps, private):
         store(where + 18, 9, 1)
         store(where + 21, 64, 1)
         store(where + 24, 1, 2)
-    for tile in (100, 105, 125, 205):
+    tiles = (100, 135, 155, 175, 205) if dual else (100, 105, 125, 205)
+    for tile in tiles:
         store(address("_tile_height", tile * 2), 31 if tile != 205 else -12, 2)
-    for sector in (0, 1, 2):
+    for sector in range(-1 if dual else 0, 3):
         store(address("_mode_two_sectors", sector * 40 + 8), 10800, 4)
         store(address("_mode_two_sectors", sector * 40 + 36), 0x8000 if case.get("hitag") == sector else 0, 2)
 
@@ -154,7 +155,8 @@ def run(case, code, pointers, jumps, private):
     if private:
         words.append(seed)
     else:
-        store(SP - 0x3c + 0x20, seed, 4)
+        # Both mode-two routines use the incoming word at entry ESP-28.
+        store(SP - 28, seed, 4)
     machine.mem_write(SP, pack("<" + "I" * len(words), *words))
     argument_guard=bytes(machine.mem_read(SP,0x100))
     machine.reg_write(UC_X86_REG_ESP, SP)
@@ -165,6 +167,7 @@ def run(case, code, pointers, jumps, private):
         machine.reg_write(register, value)
 
     random = cycle(case.get("random", [512, 0]))
+    visibility = cycle(case.get('visibility', [case.get('visible', 1)]))
     candidate_sectors = cycle(case.get("candidates", [(1,)]))
     callbacks = {value: name for name, value in FUNCTIONS.items()}
     order = []
@@ -185,7 +188,7 @@ def run(case, code, pointers, jumps, private):
         assert RETURN_PINS[name][1]==stack_count*4
         sp = uc.reg_read(UC_X86_REG_ESP)
         return_at=read(sp,4)
-        assert ENTRY < return_at <= ENTRY+len(code)
+        assert entry < return_at <= entry+len(code)
         assert bytes(uc.mem_read(return_at-5,5))==b'\xe8'+pack('<i',place-return_at)
         callback_returns.append((sp,return_at))
         register_args = [uc.reg_read(register) for register in CALL_REGISTERS[:reg_count]]
@@ -197,8 +200,10 @@ def run(case, code, pointers, jumps, private):
         elif name == "integer_square_root_":
             result = isqrt(abs(s32(args[0])))
         elif name == "cansee_":
-            result = case.get("visible", 1)
+            result = next(visibility)
         elif name == "updatesector_":
+            if dual:
+                assert args[2] == SP - 28
             seed_word = read(args[2], 2, signed=True)
             sectors = next(candidate_sectors)
             resolved = seed_word if seed_word in sectors else max(sectors, default=-1)
@@ -206,6 +211,8 @@ def run(case, code, pointers, jumps, private):
                 store(args[2], resolved, 2)
             args[2] = seed_word
         elif name == "get_z_range_":
+            if dual:
+                assert read(sprite + 12, 2) == 0x9124 and args[8:] == [36, 0]
             for ptr, value in zip(args[4:8], [-30000, 0x4001, 10800, case.get("floor_hit", 0x4001)]):
                 store(ptr, value, 4)
             args[4:8] = ["ceiling_z", "ceiling_hit", "floor_z", "floor_hit"]
@@ -233,7 +240,7 @@ def run(case, code, pointers, jumps, private):
     machine.hook_add(UC_HOOK_CODE, code_hook)
     machine.hook_add(UC_HOOK_MEM_READ | UC_HOOK_MEM_WRITE, data_hook,
                      begin=DATA_BASE, end=0x3fffff)
-    machine.emu_start(ENTRY, STOP, count=5000)
+    machine.emu_start(entry, STOP, count=5000)
     assert machine.reg_read(UC_X86_REG_EIP) == STOP, "instruction cap before return"
     assert machine.reg_read(UC_X86_REG_ESP) == SP + (4 if private else 16)
     assert [machine.reg_read(register) for register in PRESERVED] == list(REGISTER_SENTINELS)
@@ -241,13 +248,19 @@ def run(case, code, pointers, jumps, private):
     assert bytes(machine.mem_read(SP-0x300,0x100))==lower_guard
     assert bytes(machine.mem_read(SP+0x100,0x100))==upper_guard
     arguments=bytes(machine.mem_read(SP,0x100))
-    # The original rewrites its homed target-sector argument after retargeting.
-    assert arguments[:8]==argument_guard[:8] and arguments[12:]==argument_guard[12:]
+    # A sprite target replaces the sector argument and, for the dual strips, Z.
+    assert arguments[:4] == argument_guard[:4] and arguments[12:] == argument_guard[12:]
     sector_home=int.from_bytes(arguments[8:12],'little')
     assert sector_home in (0x45670002,1)
     if not private:
-        assert sector_home==(1 if case.get('target_actor',0) and case.get('kind',0) not in (3,4,5) else 0x45670002)
-    if private:
+        retarget = case.get('target_actor', 0) and case.get('kind', 0) not in (3, 4, 5)
+        if dual:
+            tile = case.get('tile', 108) - case.get('base_tile', BASE_TILE)
+            retarget = retarget and not (60 <= tile <= 70 or 80 <= tile <= 90)
+        assert sector_home == (1 if retarget else 0x45670002)
+        assert read(SP + 4, 4) == (9500 + 12*64 if dual and retarget else 6700)
+    else:
+        assert arguments[4:8] == argument_guard[4:8]
         machine.emu_start(STOP,STOP+4,count=1)
         assert machine.reg_read(UC_X86_REG_ESP)==SP+20
     result_data = {
@@ -264,9 +277,9 @@ def run(case, code, pointers, jumps, private):
     return {"initial_case": case, "trace": order, "result": result_data}, branch_outcomes
 
 
-def branches(code):
+def branches(code, entry=ENTRY):
     md=Cs(CS_ARCH_X86,CS_MODE_32);md.detail=True
-    ins=list(md.disasm(code,ENTRY));assert sum(i.size for i in ins)==len(code)
+    ins=list(md.disasm(code,entry));assert sum(i.size for i in ins)==len(code)
     return {i.address:i.operands[0].imm for i in ins if i.group(CS_GRP_JUMP)}
 
 def images(exe,obj):
