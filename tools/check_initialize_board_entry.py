@@ -16,7 +16,7 @@ from verify_c_leaf import bind_leaf_details, verify_leaf_relocations
 TABLE, ENTRY, END, DATA_BASE = 0x2e133, 0x2e14f, 0x2e350, 0x80000
 STACK, STOP = 0x3e0000, 0x3ff000
 INSERT, MAKE_PALOOKUP = 0x508b8, 0x593b4
-SPRITE, SECTOR, ANGLE = 17, 5, 612
+SECTOR, ANGLE = 5, 612
 POSITION = (1234, -5432, 2000)
 RAMP = (0x80, 0x20, 0xe0, 0x40, 0x60, 0xa0, 0xc0)
 STAGES = (ENTRY, 0x2e274, 0x2e28e, 0x2e2a8, 0x2e2c2, 0x2e2d9, 0x2e2f0, 0x2e307, 0x2e31e, END)
@@ -37,7 +37,7 @@ TABLE_SYMBOL = '_board_player_palette_dispatch'
 PRESERVED = (UC_X86_REG_EBX, UC_X86_REG_ECX, UC_X86_REG_EDX, UC_X86_REG_ESI, UC_X86_REG_EDI)
 
 
-def exercise(code, table, player, already_present):
+def exercise(code, table, player, already_present, sprite=17, initial=0xff):
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
     cpu.mem_map(0x10000, 0x3f0000)
     cpu.mem_write(ENTRY, code)
@@ -49,12 +49,13 @@ def exercise(code, table, player, already_present):
     def get(field, fmt, offset=0):
         return unpack(fmt, cpu.mem_read(DATA[field] + offset, len(pack(fmt, 0))))[0]
 
-    sprites = DATA['_board_player_sprites'] + 44 * SPRITE
+    sprites = DATA['_board_player_sprites'] + 44 * sprite
     palette = DATA['_board_player_palette']
     cpu.mem_write(sprites, b'\xa5' * 44)
     cpu.mem_write(palette, b'\x91' * 256)
-    put('_board_sprite_visibility', '<B', 0xff, SPRITE // 8)
-    put('_board_player_sprite', '<h', SPRITE if already_present else -1, player * 2)
+    visibility = DATA['_board_sprite_visibility'] + sprite // 8
+    cpu.mem_write(visibility - 1, bytes((0xa5, initial, 0x5a)))
+    put('_board_player_sprite', '<h', sprite if already_present else -1, player * 2)
     put('_board_player_sector', '<h', SECTOR, player * 2)
     put('_board_player_angle', '<h', ANGLE, player * 2)
     for axis, value in zip('xyz', POSITION):
@@ -65,7 +66,7 @@ def exercise(code, table, player, already_present):
         args = machine.reg_read(UC_X86_REG_EAX), machine.reg_read(UC_X86_REG_EDX)
         calls.append(('insert', *args))
         cpu.mem_write(sprites + 24, pack('<hh', *args))
-        machine.reg_write(UC_X86_REG_EAX, SPRITE)
+        machine.reg_write(UC_X86_REG_EAX, sprite)
 
     def on_palookup(machine, _address, _size, _data):
         eax, edx, ebx, ecx, esp = (machine.reg_read(reg) for reg in
@@ -90,9 +91,11 @@ def exercise(code, table, player, already_present):
     assert cpu.mem_read(STACK + 4, 16) == b'\xa5' * 16
     for i, register in enumerate(PRESERVED, 1):
         assert cpu.reg_read(register) == 0x88440000 | i
-    assert get('_board_player_sprite', '<h', 2 * player) == SPRITE
+    assert get('_board_player_sprite', '<h', 2 * player) == sprite
     actual_sprite = bytes(cpu.mem_read(sprites, 44))
     actual_palette = bytes(cpu.mem_read(palette, 256))
+    expected = initial if already_present else initial & ~(1 << (sprite & 7))
+    assert bytes(cpu.mem_read(visibility - 1, 3)) == bytes((0xa5, expected, 0x5a))
     if already_present:
         assert calls == [] and actual_sprite == b'\xa5' * 44 and actual_palette == b'\x91' * 256
         return
@@ -102,8 +105,7 @@ def exercise(code, table, player, already_present):
     expected_sprite = pack('<iiiHH8B10h', *pos, 0x101, 120, *visual,
                            SECTOR, 8, ANGLE, 0x1000 + player, 0, 0, 0, 0, 0, 0)
     assert actual_sprite == expected_sprite
-    assert bytes(cpu.mem_read(DATA['_board_player_positions'] + SPRITE * 12, 12)) == pack('<iii', *pos)
-    assert get('_board_sprite_visibility', '<B', SPRITE // 8) == 0xfd
+    assert bytes(cpu.mem_read(DATA['_board_player_positions'] + sprite * 12, 12)) == pack('<iii', *pos)
     expected_palette = bytes(range(256)) if player == 0 else (
         b'\x91' * 192 + bytes(range(RAMP[player - 1], RAMP[player - 1] + 32)) + b'\x91' * 32
     )
@@ -136,8 +138,10 @@ def check(executable, obj, table):
     for body in (original, b''.join(relocated)):
         for player in range(8):
             exercise(body, loaded_table, player, False)
+            for initial in (0xff, 0x55):
+                exercise(body, loaded_table, player, False, 256 + player, initial)
         exercise(body, loaded_table, 5, True)
-    print(f'PASS: {END - ENTRY} exact bytes, {count} LE relocations, 7 table targets, 9 board-entry scenarios')
+    print(f'PASS: {END - ENTRY} exact bytes, {count} LE relocations, 7 table targets, 25 board-entry scenarios')
 
 
 if __name__ == '__main__':

@@ -42,12 +42,13 @@ extern short make_board_player_owner(void);
 #pragma aux make_board_player_owner = "add ah,10h" value [ax] modify exact [eax];
 extern void backup_board_player_position(void);
 #pragma aux backup_board_player_position = "rep movsd" modify exact [ecx esi edi];
-extern void reveal_board_player(void);
-#pragma aux reveal_board_player = \
-    "movsx eax,word ptr [ebx+board_player_sprite]" "mov cl,byte ptr [ebx+board_player_sprite]" \
-    "mov bl,1" "and cl,7" "sar eax,3" "shl bl,cl" \
-    "mov dl,[eax+board_sprite_visibility]" "not bl" "and dl,bl" \
-    "mov [eax+board_sprite_visibility],dl" modify exact [eax ebx ecx edx];
+/* Keep the sprite index live until the shift count is in CL. */
+extern long sprite_with_shift(long, unsigned char);
+#pragma aux sprite_with_shift = parm [eax] [cl] value [eax] modify exact [];
+extern unsigned char in_cl(unsigned char);
+#pragma aux in_cl = parm [cl] value [cl] modify exact [];
+extern unsigned char in_dl(unsigned char);
+#pragma aux in_dl = parm [dl] value [dl] modify exact [];
 extern void board_player_palette_finish(void);
 #pragma aux board_player_palette_finish aborts modify exact [];
 extern void set_board_player_palette_args(void);
@@ -154,7 +155,21 @@ void initialize_board_entry(int player_index)
     in_ecx(3);
     in_edi(edi_value() + eax_value());
     backup_board_player_position();
-    reveal_board_player();
+    /* Clear only this sprite's visibility bit on entry. */
+    {
+        long sprite = in_eax(*(const short *)((const char *)board_player_sprite + ebx_value()));
+        unsigned char bit = in_cl(*(const unsigned char *)((const char *)board_player_sprite + ebx_value()));
+        unsigned char mask = in_bl(1);
+        unsigned char flags;
+
+        bit = in_cl(bit & 7);
+        index = in_eax(sprite_with_shift(sprite, bit) >> 3);
+        mask = in_bl((unsigned long)mask << bit);
+        flags = in_dl(board_sprite_visibility[index]);
+        mask = in_bl(~mask);
+        flags = in_dl(flags & mask);
+        board_sprite_visibility[index] = flags;
+    }
     dispatch_board_entry_palette(in_eax(read_board_player() - 1));
 }
 
