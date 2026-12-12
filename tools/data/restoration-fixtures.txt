@@ -15,6 +15,7 @@ check_vga_modes {exe} {build}/setxmode.obj {build}/vgavtime.obj | setxmode vgavt
 check_faketimerhandler {exe} {build}/faketick.obj | faketick
 check_timer_callbacks {exe} | timercb
 check_slope_height {exe} {build}/slphgt.obj | slphgt
+check_actor_projectile {exe} {build} | actshot apaim apfloor apcall
 check_projectile_hit {exe} {build}/prjhit.obj | prjhit
 check_update_projectiles {exe} {build}/projup.obj | projup
 check_apply_sprite_blast {exe} {build}/blast.obj | blast

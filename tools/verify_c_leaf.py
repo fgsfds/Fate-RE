@@ -4235,6 +4235,10 @@ def bind_leaf_details(blob, symbol, values, *, address=None, functions=None,
             raise ValueError('Compiler context fixup records differ')
         if record_digest is not None and context_record_digest(actual) != record_digest:
             raise ValueError('Compiler context fixup records differ')
+    if public_name in LEAF_SWITCH_PREFIXES:
+        from switch_context import bind_slice
+        return bind_slice(blob, public_name, leaf_code_bounds(symbol, len(code)), address,
+                          values, functions, code_bindings, *LEAF_SWITCH_PREFIXES[public_name])
     context_fixups = LEAF_CONTEXT_FIXUPS.get(public_name)
     if context_fixups is not None:
         observed = [f for f in fixups if f.segment == seg and start <= f.offset < end]
@@ -33200,17 +33204,7 @@ LEAF_CONTEXT_FIXUPS['setupslopevlin_'] = {
     0x40: ('_asm2', False),
 }
 
-ACTOR_PROJECTILE_SPRITE_STORES = {
-    'actor_projectile_type_zero_': (0x3821d, 26, 'actor_projectile_sprite_common', 27, 'actpcmn'),
-    'actor_projectile_type_one_': (0x382e3, 52, 'actor_projectile_sprite_type_one', 53, 'actpone'),
-    'actor_projectile_type_two_': (0x383a2, 26, 'actor_projectile_sprite_common', 27, 'actpcmn'),
-    'actor_projectile_type_three_': (0x3848c, 26, 'actor_projectile_sprite_common', 27, 'actpcmn'),
-    'actor_projectile_type_four_': (0x38525, 52, 'actor_projectile_sprite_type_four', 53, 'actpfour'),
-    'actor_projectile_type_five_': (0x38614, 58, 'actor_projectile_sprite_type_five', 59, 'actpfive'),
-}
-for _symbol, (_raw, _size, _public, _public_size, _object) in ACTOR_PROJECTILE_SPRITE_STORES.items():
-    LEAVES[_symbol] = (_raw, _size)
-    LEAF_CODE_SLICES[_symbol] = (_public, 0, _size, _public_size)
+DATA_OFFSETS.update({'_actor_projectile_overflow': 0x1f8, '_player_action': 0x2297})
 
 
 # Six vlineasm4 setup pairs are compiled from C; the load intrinsic pins EBX.
@@ -33531,6 +33525,7 @@ import actor_profile_two_movement as _movement
 import board_loader as _destination
 import board_setup as _setup
 import moving_sprite_motion as _physics
+import actor_projectile as _shot
 FUNCTION_ADDRESSES['getzrange_'] = FUNCTION_ADDRESSES['get_z_range_']
 DATA_OFFSETS.update({
     '_profile_two_last_frame_clock': 0x7fb64,
@@ -33560,7 +33555,10 @@ LEAF_CONTEXT_RECORD_SHA256.update(_destination.RECORDS)
 LEAF_CONTEXT_RECORD_SHA256.update(_setup.RECORDS)
 FUNCTION_ADDRESSES['append_sprite_event_'] = 0x10f4e
 LEAF_CONTEXT_RECORD_SHA256.update(_physics.RECORDS)
-for _ranged in (_one_ranged, _two_ranged, _movement, _destination, _setup, _physics):
+LEAF_CONTEXT_RECORD_SHA256.update(_shot.RECORDS)
+LEAF_SWITCH_PREFIXES = {name: (_shot.BASE, _shot.SIZE, digest)
+                        for name, digest in _shot.PREFIXES.items()}
+for _ranged in (_one_ranged, _two_ranged, _movement, _destination, _setup, _physics, _shot):
     for _public, _size, _digest in _ranged.PUBLICS.values():
         LEAF_CONTEXT_SHA256[_public] = _digest
     for _symbol, _unit, _start, _offset, _length in _ranged.placements():

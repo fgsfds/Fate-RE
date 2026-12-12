@@ -29,6 +29,10 @@ def verified_switch_tables(inventory, filename, obj):
     table_rows = [row for row in inventory['non_routine_code_spans']
                   if row['object'] == filename and row['kind'] == 'compiler-generated jump table']
     routine_rows = [row for row in inventory['spans'] if row['object'] == filename]
+    import actor_projectile
+    if filename in {name + '.obj' for name in actor_projectile.PUBLICS}:
+        from switch_context import check_tables
+        return check_tables(obj, actor_projectile, filename, routine_rows, table_rows)
     if table_rows and filename == 'serialin.obj':
         from bind_serial_init import IPX_CONTEXT_SLICES
         # These aliases select slices from the earlier IPX public. The serial

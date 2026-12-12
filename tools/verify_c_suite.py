@@ -8039,28 +8039,6 @@ OBJECT_NAMES.update({
 })
 
 
-OBJECT_NAMES.update({
-    'actor_projectile_type_zero_': 'actpcmn',
-    'actor_projectile_type_one_': 'actpone',
-    'actor_projectile_type_two_': 'actpcmn',
-    'actor_projectile_type_three_': 'actpcmn',
-    'actor_projectile_type_four_': 'actpfour',
-    'actor_projectile_type_five_': 'actpfive',
-})
-COMPILER_GROUP_PUBLIC_LAYOUTS.update({
-    'actpcmn': (('actor_projectile_sprite_common', 0),),
-    'actpone': (('actor_projectile_sprite_type_one', 0),),
-    'actpfour': (('actor_projectile_sprite_type_four', 0),),
-    'actpfive': (('actor_projectile_sprite_type_five', 0),),
-})
-GROUPS.update({
-    'actpcmn': (27, ()),
-    'actpone': (53, ()),
-    'actpfour': (53, ()),
-    'actpfive': (59, ()),
-})
-
-
 _VLINEASM4_PATCH_NAMES = (
     'vlineasm4_vinc_pair_0_', 'vlineasm4_vinc_pair_1_',
     'vlineasm4_bufplce_pair_0_', 'vlineasm4_bufplce_pair_1_',
@@ -8239,10 +8217,12 @@ import actor_profile_two_movement as _movement
 import board_loader as _destination
 import board_setup as _setup
 import moving_sprite_motion as _physics
-for _ranged in (_one_ranged, _two_ranged, _movement, _destination, _setup, _physics):
+import actor_projectile as _shot
+for _ranged in (_one_ranged, _two_ranged, _movement, _destination, _setup, _physics, _shot):
+    _prefix = _ranged.SIZE if hasattr(_ranged, 'PREFIXES') else 0
     for _unit, (_public, _size, _) in _ranged.PUBLICS.items():
-        GROUPS[_unit] = (_size, ())
-        COMPILER_GROUP_PUBLIC_LAYOUTS[_unit] = ((_public, 0),)
+        GROUPS[_unit] = (_prefix + _size, ())
+        COMPILER_GROUP_PUBLIC_LAYOUTS[_unit] = ((_public, _prefix),)
     for _symbol, _unit, *_ in _ranged.placements():
         OBJECT_NAMES[_symbol] = _unit
 

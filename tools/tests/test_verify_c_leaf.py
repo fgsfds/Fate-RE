@@ -519,6 +519,22 @@ class CompiledLeaf(unittest.TestCase):
 
 
 class WholeRoutineLeaves(unittest.TestCase):
+    def test_complete_actor_projectile_and_switch_table(self):
+        import actor_projectile as shot
+        from restoration_registry import switch_groups
+        from verify_assembly_suite import DATA_POINTER_SITES, GROUP_SLICES, ROUTINES
+        from verify_c_suite import GROUPS, COMPILER_GROUP_PUBLIC_LAYOUTS
+        self.check_placements(shot)
+        self.assertEqual((shot.BASE, shot.SIZE, shot.ENTRY, shot.LENGTH), (0x129e4, 24, 0x129fc, 1817))
+        self.assertEqual(switch_groups()[shot.OWNER + '.obj'][1:3], (shot.BASE, shot.SIZE))
+        for unit, (public, length, _) in shot.PUBLICS.items():
+            self.assertEqual(GROUPS[unit], (length + shot.SIZE, ()))
+            self.assertEqual(COMPILER_GROUP_PUBLIC_LAYOUTS[unit], ((public, shot.SIZE),))
+        self.assertFalse(any(row[1] == 'fate/actor_projectile.asm' for row in ROUTINES))
+        for symbol in ('activate_sprite_at_position', 'projectile_dispatch'):
+            self.assertNotIn(symbol, DATA_POINTER_SITES)
+            self.assertNotIn(symbol, GROUP_SLICES)
+
     def test_complete_moving_sprite_physics(self):
         import moving_sprite_motion
         from verify_assembly_suite import ROUTINES

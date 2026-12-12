@@ -4514,15 +4514,6 @@ ROUTINES = [
       909: 0xa0a2c, 937: 0x26cfa0, 947: 0x26cfa0, 992: 0x2840a0, 1120: 0xa0a2c, 1150: 0x26cfa0, 1189: 0x2840a0,
       1195: 0x2840a4, 1201: 0x2840a8, 1214: 0x2840a0, 1227: 0x2840a4, 1235: 0x2840a8, 1268: 0x82bee, 1279: 0x82bee,
       1291: 0x801d4, 1296: 0xe7e3c, 1309: 0xe7e3c, 1321: 0x82bee, 1333: 0xf053c}),
-    ('activate_sprite_at_position', 'fate/actor_projectile.asm', 'actor_projectile.bin', 0x129fc, 1817,
-     {10: 0xdad9c, 18: 0xdad5c, 27: 0x82297, 41: 0x2840a0, 51: 0x2840a4, 62: 0x2840ae, 70: 0x274020,
-      86: 0x2840b5, 95: 0x2840a8, 259: 0xdad9c, 273: 0xdad5c, 285: 0xdad1c, 308: 0xe2f1c, 332: 0x82be6,
-      355: 0x82be6, 379: 0x82be6, 402: 0x82be6, 487: 0x129e4, 506: 0x2840a4, 512: 0x2840a0, 541: 0x2840a0,
-      618: 0x2840bc, 678: 0xa0a2c, 697: 0x2840a4, 703: 0x2840a0, 739: 0x2840a0, 796: 0xa0a2c, 895: 0x2840a4,
-      901: 0x2840a0, 930: 0x2840a0, 1007: 0x2840bc, 1067: 0xa0a2c, 1105: 0x26cfa0, 1129: 0x2840a4, 1135: 0x2840a0,
-      1164: 0x2840a0, 1241: 0x2840bc, 1282: 0x2840a4, 1288: 0x2840a0, 1317: 0x2840a0, 1374: 0xa0a2c, 1485: 0x26cfa0,
-      1495: 0x26cfa0, 1514: 0x2840a4, 1520: 0x2840a0, 1556: 0x2840a0, 1657: 0xa0a2c, 1722: 0x26cfa0, 1732: 0x26cfa0,
-      1739: 0x82bee, 1750: 0x82bee, 1762: 0x801f8, 1767: 0xe7e3c, 1780: 0xe7e3c, 1792: 0x82bee, 1804: 0xf053c}),
     ('update_actor_profile_one_mode_one', 'fate/actor_profile_one_mode_one.asm', 'actor_profile_one_mode_one.bin', 0x15411, 2550,
      {385: 0xe308c, 497: 0xef87c, 814: 0xf70b8, 820: 0x100efc, 843: 0xf70b8, 849: 0x100efc,
       856: 0x2840ae, 867: 0x2840ae, 885: 0xf70b8, 891: 0x100efc, 910: 0xf70b8, 916: 0x100efc,
@@ -4990,8 +4981,6 @@ NON_ROUTINE_UNITS = [
       28: 0x1d51c, 32: 0x1d53a, 36: 0x1d558, 40: 0x1d576, 44: 0x1d594, 48: 0x1d5b2, 52: 0x1d5d0,
       56: 0x1d5ee, 60: 0x1d60c, 64: 0x1d62a, 68: 0x1d648, 72: 0x1d666, 76: 0x1d684, 80: 0x1d6a2,
       84: 0x1d6bd, 88: 0x1d6d8, 92: 0x1d6f3, 96: 0x1d70e}),
-    ('projectile_dispatch', 'fate/actor_projectile.asm', 'actor_projectile.bin', 0x129e4, 24,
-     {0: 0x12be7, 4: 0x12cab, 8: 0x12d6c, 12: 0x12e56, 16: 0x12eef, 20: 0x12fdc}),
     ('sector_panning_dispatch', 'fate/sector_panning.asm', 'sector_panning.bin', 0x11e5e, 48,
      {0: 0x11ef6, 4: 0x11f04, 8: 0x11ef9, 12: 0x11f0f, 16: 0x11f1a, 20: 0x11f22,
       24: 0x11f28, 28: 0x11f50, 32: 0x11f58, 36: 0x11f60, 40: 0x11f8c, 44: 0x11f6f}),
@@ -5336,8 +5325,6 @@ GROUP_SLICES = {
     'encounter_spawn_prefix': (161, 759),
     'encounter_restore_ebp': (758, 759),
     'encounter_save_ebp': (160, 759),
-    'projectile_dispatch': (0, 1841),
-    'activate_sprite_at_position': (24, 1841),
     'write_text_window': (0, 686),
     'scroll_text_window': (291, 746),
     'move_graphics_rows': (0, 531),
@@ -5966,10 +5953,6 @@ DATA_POINTER_SITES = {
                                237, 245, 295, 570, 698, 726, 736, 781, 909, 937, 947, 992, 1120,
                                1150, 1189, 1195, 1201, 1214, 1227, 1235, 1268, 1279, 1291, 1296, 1309, 1321,
                                1333),
-    'activate_sprite_at_position': (10, 18, 27, 41, 51, 62, 70, 86, 95, 259, 273, 285, 308, 332,
-                                    355, 379, 402, 506, 512, 541, 618, 678, 697, 703, 739, 796, 895, 901,
-                                    930, 1007, 1067, 1105, 1129, 1135, 1164, 1241, 1282, 1288, 1317, 1374, 1485, 1495,
-                                    1514, 1520, 1556, 1657, 1722, 1732, 1739, 1750, 1762, 1767, 1780, 1792, 1804),
     'update_actor_profile_one_mode_one': (385, 497, 814, 820, 843, 849, 856, 867, 885, 891, 910, 916,
         923, 931, 960, 1139, 1330, 1341, 1359, 1437, 1448, 1758, 1776, 1784, 2137, 2219, 2336),
     'update_actor_profile_two_mode_three': (15, 27, 53, 59, 67, 73, 80, 86, 103, 118, 125, 132,
@@ -6838,40 +6821,6 @@ for _owner, _expected, _cuts in _native_c_store_splits:
         DATA_POINTER_SITES[_symbol] = tuple(site - _a for site in _data if _a <= site < _b)
 
 
-
-
-_original = next(row for row in ROUTINES if row[0] == 'activate_sprite_at_position')
-ROUTINES.remove(_original)
-_name, _source, _file, _base, _size, _fields = _original
-_offset, _group = GROUP_SLICES.pop(_name, (0, _size))
-_data = DATA_POINTER_SITES.pop(_name, ())
-_actor_cuts = ((0x221, 0x23b), (0x2e7, 0x31b), (0x3a6, 0x3c0),
-               (0x490, 0x4aa), (0x529, 0x55d), (0x618, 0x652))
-if (_base, _size) != (0x129fc, 1817) or len(_fields) != 56:
-    raise ValueError('Unexpected actor projectile parent span')
-_cursor = 0
-for _a, _b in _actor_cuts:
-    if not _cursor < _a < _b < _size:
-        raise ValueError('Invalid actor projectile C store range')
-    if any(site < edge < site + 4 for site in _fields for edge in (_a, _b)):
-        raise ValueError('Actor projectile split bisects an LE fixup')
-    if any(_a <= site < _b for site in _fields) or any(_a <= site < _b for site in _data):
-        raise ValueError('Actor projectile C store unexpectedly owns a fixup')
-    _symbol = _name + '_retained_' + format(_cursor, 'x')
-    ROUTINES.append((_symbol, _source, _file, _base + _cursor, _a - _cursor,
-                     {site - _cursor: target for site, target in _fields.items()
-                      if _cursor <= site < _a}))
-    GROUP_SLICES[_symbol] = (_offset + _cursor, _group)
-    DATA_POINTER_SITES[_symbol] = tuple(site - _cursor for site in _data
-                                        if _cursor <= site < _a)
-    _cursor = _b
-_symbol = _name + '_retained_' + format(_cursor, 'x')
-ROUTINES.append((_symbol, _source, _file, _base + _cursor, _size - _cursor,
-                 {site - _cursor: target for site, target in _fields.items()
-                  if _cursor <= site < _size}))
-GROUP_SLICES[_symbol] = (_offset + _cursor, _group)
-DATA_POINTER_SITES[_symbol] = tuple(site - _cursor for site in _data
-                                    if _cursor <= site < _size)
 
 
 _original = next(row for row in ROUTINES if row[0] == 'vlineasm4_')

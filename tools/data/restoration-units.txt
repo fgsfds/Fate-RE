@@ -1051,10 +1051,10 @@ runtime/fpu_word_integer_compare fcomwrd /4r /s /or /bt=dos
 fate/initialize_vesa_mode vesainit
 runtime/graphics_line_setup gfxlpre /4r /s /or /os /bt=dos
 engine/slope_setup slpcfg /4r /s /or /bt=dos
-fate/actor_projectile_sprite_stores actpcmn /4r /s /or /bt=dos /dACTOR_PROJECTILE_COMMON=1
-fate/actor_projectile_sprite_stores actpone /4r /s /or /bt=dos /dACTOR_PROJECTILE_ONE=1
-fate/actor_projectile_sprite_stores actpfour /4r /s /or /bt=dos /dACTOR_PROJECTILE_FOUR=1
-fate/actor_projectile_sprite_stores actpfive /4r /s /or /bt=dos /dACTOR_PROJECTILE_FIVE=1
+fate/actor_projectile actshot
+fate/actor_projectile apaim /4r /s /or /bt=dos /dACTOR_AIM
+fate/actor_projectile apfloor /4r /s /or /bt=dos /dACTOR_ORIGIN
+fate/actor_projectile apcall /4r /s /or /bt=dos /dACTOR_CALLS
 fate/board_loader destload
 fate/board_loader destavg /4r /s /or /bt=dos /dBOARD_CENTER
 fate/board_loader destaxis /4r /s /or /bt=dos /dBOARD_PIVOT
