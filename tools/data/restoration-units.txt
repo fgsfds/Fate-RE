@@ -355,6 +355,7 @@ fate/advance_animation animstep
 fate/animation_prestep prestep
 fate/animation_defaults animdefs
 fate/level_animation_data framedat
+fate/sequence_messages seqtexts
 fate/mouse_defaults mousedef
 engine/spritechange sprchang
 engine/sprite_position sprpos

@@ -60,6 +60,12 @@ def verify(exe, directory, binaries):
                      object_sha256=frames['object_sha256'], bytes=frames['bytes'],
                      payload_sha256=frames['payload_sha256'],
                      raw_offset=frames['raw_offset'], ds_offset=frames['ds_offset']))
+    from verify_sequence_messages import verify as verify_messages
+    messages = verify_messages(exe, (directory/'seqtexts.obj').read_bytes())
+    rows.append(dict(kind='sequence and sprite diagnostics', object='seqtexts.obj',
+                     object_sha256=messages['object_sha256'], bytes=messages['bytes'],
+                     payload_sha256=messages['payload_sha256'],
+                     raw_offset=messages['raw_offset'], ds_offset=messages['ds_offset']))
     from check_start_hook import image
     loaded = image(exe)
     pointers = read_le_fixups(exe)['pointers']
@@ -118,11 +124,6 @@ def verify(exe, directory, binaries):
         ('sprite navigation diagnostics', 'sprite_navigation_messages.bin', 0x9b978, 0x378, 103),
         ('sprite path diagnostics', 'sprite_path_messages.bin', 0x9b8d8, 0x2d8, 158),
         ('level board transition diagnostics', 'level_board_transition_messages.bin', 0x9b888, 0x288, 71),
-        ('teleport terminal diagnostic', 'teleport_terminal_message.bin', 0x9b868, 0x268, 29),
-        ('float sprite list overflow diagnostic', 'float_sprites_message.bin', 0x9b844, 0x244, 34),
-        ('actor projectile list overflow diagnostic', 'actor_projectile_message.bin', 0x9b7f8, 0x1f8, 33),
-        ('projectile list overflow diagnostic', 'player_projectile_message.bin', 0x9b7d4, 0x1d4, 34),
-        ('sector panning overflow diagnostic', 'sector_panning_message.bin', 0x9b78c, 0x18c, 36),
         ('graphics vendor mode numbers', 'graphics_vendor_modes.bin', 0xb2748, 0x17148, 132),
         ('graphics two-plane color map', 'graphics_two_plane_colors.bin', 0xb24c4, 0x16ec4, 4),
         ('planar graphics logical operation bits', 'graphics_planar_actions.bin', 0xb24c0, 0x16ec0, 4),
@@ -336,12 +337,6 @@ def verify(exe, directory, binaries):
     for ds, size, sites in (
         (0x0, 4, ()),
         (0x56, 2, ()),
-        (0x108, 132, ()),
-        (0x1b0, 36, ()),
-        (0x1f6, 2, ()),
-        (0x219, 43, ()),
-        (0x266, 2, ()),
-        (0x285, 3, ()),
         (0x2cf, 1, ()),
         (0x2d5, 3, ()),
         (0x376, 2, ()),

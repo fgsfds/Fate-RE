@@ -20,7 +20,7 @@ extern FloatingSprite sprite[];
 extern FloatingSector sector[];
 extern short float_sprite_list[], float_sprite_count, tilesizy[];
 extern char error_buffer[];
-extern const char float_sprite_overflow[];
+extern char float_sprite_overflow[];
 extern int random_value(void);
 #pragma aux random_value modify exact [eax];
 extern void updatesector(long, long, short *);

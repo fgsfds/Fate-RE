@@ -1,6 +1,6 @@
 extern short pan_sector_count, pan_sectors[];
 extern char error_buffer[];
-extern const char pan_overflow[];
+extern char pan_overflow[];
 extern int format_game_error(char *, const char *, ...);
 #pragma aux format_game_error "sprintf_" parm caller [] modify exact [eax];
 extern void report_game_error(const char *);

@@ -36,7 +36,7 @@ extern SequenceSector start_sequence_sectors[];
 extern short start_sequence_rows[][60], start_sequence_count, start_sequence_list[];
 extern short start_sequence_tile_heights[];
 extern char start_sequence_error_buffer[];
-extern const char start_sequence_overflow_text[];
+extern char start_sequence_overflow_text[];
 
 extern int sequence_random(void);
 #pragma aux sequence_random parm [] value [eax] modify exact [eax];

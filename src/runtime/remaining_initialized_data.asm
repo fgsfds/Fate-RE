@@ -8,32 +8,6 @@ game_flags:
 data_56:
     times 2 db 0x00
 
-data_108:
-    db ' FALLTRIG: MAXFALLTRIG EXCEEDED! '
-    times 3 db 0x00
-    db ' GET_ICON: CANT FIND ICON_PIC IN LOOKUP TABLE.'
-    times 2 db 0x00
-    db ' GET_TYPE: CANT FIND SPRTYPE IN LOOKUP TABLE.'
-    times 3 db 0x00
-
-data_1b0:
-    db ' STARTSEQ: MAX_SEQ_LIST EXCEEDED! '
-    times 2 db 0x00
-
-data_1f6:
-    times 2 db 0x00
-
-data_219:
-    times 3 db 0x00
-    db ' SPRMVLST: MAX_SPRUD_LIST EXCEEDED! '
-    times 4 db 0x00
-
-data_266:
-    times 2 db 0x00
-
-data_285:
-    times 3 db 0x00
-
 data_2cf:
     db 0x00
 

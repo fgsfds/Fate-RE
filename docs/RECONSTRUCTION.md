@@ -51,11 +51,14 @@ from reconstructed operands.
   9,406 stored bytes from the pinned `GRAPH.LIB`.
 <!-- restoration-coverage:end -->
 
-C objects supply 57,881 initialized DATA bytes, including 56,008 bytes of
-board navigation layouts and 1,076 bytes of [board scripts and animation
-tables](../src/fate/level_animation_data.c). The animation offsets start
-at the final board 7 trigger sector. The object stores that shared word
-once. [Verification](../tools/verify_animation_defaults.py) checks all ten
+C objects supply 58,265 initialized DATA bytes, including 56,008 bytes of
+board navigation layouts, 384 bytes of [aligned diagnostics](../src/fate/sequence_messages.c)
+and 1,076 bytes of [board scripts and animation tables](../src/fate/level_animation_data.c).
+The [diagnostic check](../tools/verify_sequence_messages.py) verifies all ten
+array starts, nine compiler objects and one LE reference per message.
+
+The animation offsets start at the final board 7 trigger sector.
+The object stores that shared word once. [Verification](../tools/verify_animation_defaults.py) checks all ten
 public offsets. It accepts bounded, single-byte Watcom LIDATA fills in this
 object and requires every byte to have an explicit initializer. No BSS
 bytes enter the total. Three pinned `GRAPH.LIB` members supply the fonts.
