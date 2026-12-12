@@ -33731,3 +33731,10 @@ for _symbol, _address, _length, _public in _post.placements():
     _end = _skip + _length
     LEAF_CODE_SLICES[_symbol] = (_public, _skip, _end, _end + (4 if _skip else 1))
     LEAF_CONTEXT_FIXUPS[_public] = {site: ('_' + name, False) for site, name in _fields.items()}
+
+import actor_visibility as _visibility
+for _symbol, _address, _length, _path, _skip in _visibility.placements():
+    _public = _visibility.PUBLICS[_path]
+    LEAVES[_symbol] = (_address + 0x25600, _length)
+    LEAF_CODE_SLICES[_symbol] = (_public, _skip, _skip + _length, _visibility.EXTENTS[_path])
+    LEAF_CONTEXT_FIXUPS[_public] = _visibility.fixups(_path)

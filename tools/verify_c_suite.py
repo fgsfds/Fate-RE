@@ -8251,6 +8251,13 @@ GROUPS['sndstate'] = (379, ())
 COMPILER_GROUP_PUBLIC_LAYOUTS['sndstate'] = tuple(
     (public, context[0]) for public, context in _post.CONTEXTS.items())
 
+import actor_visibility as _visibility
+for _symbol, _, _, _path, _ in _visibility.placements():
+    OBJECT_NAMES[_symbol] = f'avis{_path}'
+for _path, _public in enumerate(_visibility.PUBLICS):
+    GROUPS[f'avis{_path}'] = (_visibility.EXTENTS[_path], ())
+    COMPILER_GROUP_PUBLIC_LAYOUTS[f'avis{_path}'] = ((_public, 0),)
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

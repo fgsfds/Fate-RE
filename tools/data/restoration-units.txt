@@ -1088,3 +1088,10 @@ fate/actor_profile_sounds actedx /4r /s /or /bt=dos /dOFFSET_EDX=1
 fate/actor_response ar6 /3r /s /or /bt=dos /dSAVE_EDX=1
 fate/actor_response ar7 /3r /s /or /bt=dos /dINDEX_EDX=1 /dTIMER_REGISTER=1
 fate/actor_sound_state sndstate /3r /s /or /bt=dos
+fate/actor_visibility avis0 /3r /s /or /bt=dos /dPATH=0
+fate/actor_visibility avis1 /3r /s /or /bt=dos /dPATH=1
+fate/actor_visibility avis2 /3r /s /or /bt=dos /dPATH=2
+fate/actor_visibility avis3 /3r /s /or /bt=dos /dPATH=3
+fate/actor_visibility avis4 /3r /s /or /bt=dos /dPATH=4
+fate/actor_visibility avis5 /3r /s /or /bt=dos /dPATH=5
+fate/actor_visibility avis6 /3r /s /or /bt=dos /dPATH=6

@@ -7744,6 +7744,43 @@ def _split_board_slot(address):
 for _, _address, _, _ in _slot.SLOTS:
     _split_board_slot(_address)
 
+import actor_visibility as _visibility
+
+
+def _split_actor_visibility():
+    # Preserve complete NASM inputs and their group-relative positions.
+    pending = {at: n for _, at, n, _, _ in _visibility.placements()}
+    result = []
+    for row in ROUTINES:
+        name, source, filename, base, length, fields = row
+        cuts = sorted(at for at in pending if base <= at < base + length)
+        if not cuts:
+            result.append(row)
+            continue
+        offset, total = GROUP_SLICES.pop(name, (0, length))
+        sites = DATA_POINTER_SITES.pop(name)
+        cursor = base
+        for at in cuts + [base + length]:
+            stop = at + pending.pop(at) if at < base + length else at
+            if not cursor <= at <= stop <= base + length:
+                raise ValueError('Actor sight placement exceeds owner or overlaps')
+            if any(base + k < b < base + k + 4 for k in fields for b in (at, stop)):
+                raise ValueError('Actor sight split crosses a pointer')
+            if cursor < at:
+                lo, hi = cursor - base, at - base
+                symbol = name if not lo else f'{name}_sight_gap_{lo:x}'
+                pointers = {k - lo: v for k, v in fields.items() if lo <= k < hi}
+                result.append((symbol, source, filename, cursor, at - cursor, pointers))
+                GROUP_SLICES[symbol] = (offset + lo, total)
+                DATA_POINTER_SITES[symbol] = tuple(k - lo for k in sites if lo <= k < hi)
+            cursor = stop
+    if pending:
+        raise ValueError('Missing actor visibility assembly owner')
+    ROUTINES[:] = result
+
+
+_split_actor_visibility()
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

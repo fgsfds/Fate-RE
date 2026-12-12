@@ -492,3 +492,4 @@ check_board_actor_inputs --exe {exe} --build {build} --output {build}/board-acto
 check_actor_profile_sounds {exe} {build} | m5sight m5act sndstk sndalt actstack actedx sndstate
 check_actor_action_distances {exe} {build} | actdist actdsts ar0 ar1 ar2 ar3 ar4 ar5 ar6 ar7
 check_board_slot {exe} {build} | destslot numslot
+check_actor_visibility {exe} {build} | avis0 avis1 avis2 avis3 avis4 avis5 avis6
