@@ -4562,19 +4562,6 @@ ROUTINES = [
       923: 0x2840ae, 931: 0x2840ae, 960: 0xfa994, 1139: 0x2fc3c4, 1330: 0x2840ae, 1341: 0x2840ae,
       1359: 0x2840ae, 1437: 0x2840ae, 1448: 0x2840ae, 1758: 0x2840bc, 1776: 0xfa994, 1784: 0x2b00a0,
       2137: 0x101ea4, 2219: 0x101ea4, 2336: 0x2840ae}),
-    ('update_actor_profile_two_mode_two', 'fate/actor_profile_two_mode_two.asm', 'actor_profile_two_mode_two.bin', 0x15e07, 1515,
-     {25: 0xfdab8, 37: 0xff0a0, 87: 0x2840a0, 94: 0x2840ae, 101: 0xf99e8, 107: 0x2840a4, 114: 0x2840b8,
-      121: 0xfa1bc, 129: 0xfd2e4, 150: 0xfdab8, 160: 0x2840a0, 171: 0x2840ae, 179: 0x274020, 187: 0x2840b5,
-      196: 0x2840a4, 202: 0x2840a8, 209: 0x2840b8, 238: 0x2840ae, 264: 0x8229b, 278: 0x2840ae, 288: 0x2840ae,
-      308: 0xfeeab, 330: 0xfdab8, 341: 0xfdf03, 365: 0x2840ae, 387: 0x2840ae, 403: 0xff0a0, 417: 0x8229b,
-      452: 0x2840b8, 458: 0x2840a8, 464: 0x2840a4, 470: 0x2840a0, 505: 0xfdf03, 538: 0xfd2e4, 568: 0x2840ae,
-      621: 0x2840ae, 632: 0xff295, 648: 0xfd2e4, 666: 0x2fc3a8, 696: 0xfa1bc, 707: 0xf99e8, 737: 0x2840ac,
-      750: 0x2840ac, 758: 0x2840b2, 796: 0xfa1bc, 804: 0xfd2e4, 810: 0xf99e8, 826: 0x2840ac, 957: 0x2840a0,
-      963: 0x2840a4, 1011: 0x2fc3c4, 1026: 0xdad9c, 1032: 0x2840a0, 1043: 0xdad5c, 1049: 0x2840a4, 1067: 0xdad9c,
-      1077: 0xdad5c, 1121: 0xfdf03, 1128: 0xf99e8, 1135: 0xfa1bc, 1143: 0xfd2e4, 1176: 0xfd2e4, 1189: 0xff0a0,
-      1214: 0xfa1bc, 1221: 0xf99e8, 1234: 0xff0a0, 1261: 0x2840ae, 1272: 0xff295, 1285: 0xff0a0, 1312: 0x2840ae,
-      1334: 0x2840ae, 1345: 0x274020, 1353: 0x2840b5, 1365: 0x2840b8, 1381: 0x2fc3a8, 1431: 0x2840ae, 1439: 0xff295,
-      1451: 0x274020, 1459: 0x2840b5, 1471: 0x2840b8, 1487: 0x2fc3a8, 1494: 0x2840ae, 1502: 0x2840a8}),
     ('update_actor_profile_two_mode_three', 'fate/actor_profile_two_mode_three.asm', 'actor_profile_two_mode_three.bin', 0x16aa8, 1651,
      {15: 0xfdab8, 27: 0xfe0f8, 53: 0xfabc4, 59: 0xdad5c, 67: 0xdacfc, 73: 0xfe4e2, 80: 0xdad1c,
       86: 0xdad9c, 103: 0xdacfc, 118: 0xdad1c, 125: 0xdad5c, 132: 0xdad9c, 140: 0x2840b8, 146: 0x2840a8,
@@ -6174,13 +6161,6 @@ DATA_POINTER_SITES = {
                                          2193, 2199),
     'update_actor_profile_one_mode_one': (385, 497, 814, 820, 843, 849, 856, 867, 885, 891, 910, 916,
         923, 931, 960, 1139, 1330, 1341, 1359, 1437, 1448, 1758, 1776, 1784, 2137, 2219, 2336),
-    'update_actor_profile_two_mode_two': (25, 37, 87, 94, 101, 107, 114, 121, 129, 150, 160, 171,
-                                         179, 187, 196, 202, 209, 238, 264, 278, 288, 308, 330, 341,
-                                         365, 387, 403, 417, 452, 458, 464, 470, 505, 538, 568, 621,
-                                         632, 648, 666, 696, 707, 737, 750, 758, 796, 804, 810, 826,
-                                         957, 963, 1011, 1026, 1032, 1043, 1049, 1067, 1077, 1121, 1128, 1135,
-                                         1143, 1176, 1189, 1214, 1221, 1234, 1261, 1272, 1285, 1312, 1334, 1345,
-                                         1353, 1365, 1381, 1431, 1439, 1451, 1459, 1471, 1487, 1494, 1502),
     'update_actor_profile_two_mode_three': (15, 27, 53, 59, 67, 73, 80, 86, 103, 118, 125, 132,
                                          140, 146, 152, 158, 175, 185, 194, 204, 219, 230, 239, 276,
                                          303, 315, 325, 331, 343, 350, 357, 363, 376, 382, 394, 407,
@@ -6637,29 +6617,6 @@ for _begin,_end in _hud_sections+[(_hud_size,_hud_size)]:
         ROUTINES.append((_symbol,_hud_source,_hud_file,_hud_base+_position,_begin-_position,_fields))
         GROUP_SLICES[_symbol]=(_hud_offset+_position,_hud_group_size)
         DATA_POINTER_SITES[_symbol]=tuple(site-_position for site in _hud_data_sites if _position<=site<_begin)
-    _position=_end
-
-# Preserve the original actor blob and all pointer classes while replacing
-# only the independently verified C operations inside it.
-_actor_two_original=next(row for row in ROUTINES if row[0]=='update_actor_profile_two_mode_two')
-ROUTINES.remove(_actor_two_original)
-_actor_two_name,_actor_two_source,_actor_two_file,_actor_two_base,_actor_two_size,_actor_two_fields=_actor_two_original
-_actor_two_offset,_actor_two_group=GROUP_SLICES.pop(_actor_two_name,(0,_actor_two_size))
-_actor_two_data_sites=DATA_POINTER_SITES.pop(_actor_two_name,())
-_actor_two_model=json.loads((Path(__file__).parent/'data/actor-profile-two-mode-two.json').read_text(encoding='utf-8'))
-_actor_two_cuts=sorted((at-_actor_two_base,at-_actor_two_base+b-a) for _,a,b,at in _actor_two_model['sections'])
-_position=0
-for _begin,_end in _actor_two_cuts+[(_actor_two_size,_actor_two_size)]:
-    if not 0<=_position<=_begin<=_end<=_actor_two_size:
-        raise ValueError('Actor mode-two C/assembly partition differs')
-    if any(site<bound<site+4 for site in _actor_two_fields for bound in (_position,_begin,_end)):
-        raise ValueError('Actor mode-two split crosses a pointer')
-    if _position<_begin:
-        _symbol=f'actor_mode_two_retained_{_position:x}'
-        _fields={site-_position:target for site,target in _actor_two_fields.items() if _position<=site<_begin}
-        ROUTINES.append((_symbol,_actor_two_source,_actor_two_file,_actor_two_base+_position,_begin-_position,_fields))
-        GROUP_SLICES[_symbol]=(_actor_two_offset+_position,_actor_two_group)
-        DATA_POINTER_SITES[_symbol]=tuple(site-_position for site in _actor_two_data_sites if _position<=site<_begin)
     _position=_end
 
 # Preserve the complete original physics blob while linking only exact C operations.

@@ -1,19 +1,9 @@
 """Exercise the dual firing strips, sector hints and movement with modeled Build calls."""
 import argparse
-from collections import Counter
-from hashlib import sha256
-from itertools import groupby
 from pathlib import Path
 
-from capstone import Cs, CS_ARCH_X86, CS_MODE_32
-
-from actor_profile_one_ranged import ENTRY, LENGTH, PUBLICS, placements
-from check_actor_profile_two_mode_two import (BIAS, DATA_BASE, RETURN_PINS, TARGET_ACTOR,
-                                              branches, run)
-from le_fixups import read_le_fixups
-from omf_fixups import read_fixups
-from verify_c_leaf import (DATA_OFFSETS, FUNCTION_ADDRESSES, TARGET_SHA256, bind_leaf_details,
-                           verify_leaf_relocations)
+import actor_profile_one_ranged as model
+from actor_ranged_fixture import TARGET_ACTOR, check
 
 
 def cases():
@@ -54,84 +44,10 @@ def cases():
                    random=[512, 0])
 
 
-def observations(result):
-    # The alternate units can schedule independent ordinary loads differently.
-    # Keep addresses, sizes, values and multiplicity. Every write or callback
-    # ends a read group, so no observation can move past a side effect.
-    trace = []
-    for reads, events in groupby(result['trace'], lambda e: e[0] == 'read'):
-        trace.extend(sorted(events) if reads else events)
-    return result['result'], trace
-
-
-def check(exe, build):
-    if not __debug__:
-        raise RuntimeError("Assertions must remain enabled")
-    assert sha256(exe).hexdigest() == TARGET_SHA256
-    original = exe[ENTRY + BIAS:ENTRY + BIAS + LENGTH]
-    for ret, cleanup in RETURN_PINS.values():
-        instruction = bytes((0xc2, cleanup, 0)) if cleanup else bytes((0xc3,))
-        assert exe[ret + BIAS:ret + BIAS + len(instruction)] == instruction
-    pointers = read_le_fixups(exe)['pointers']
-    fields = dict(pointers.between(ENTRY, ENTRY + LENGTH))
-    assert len(fields) == 89
-    md = Cs(CS_ARCH_X86, CS_MODE_32)
-
-    def calls(code):
-        return [int(o, 0) for _, _, m, o in md.disasm_lite(code, ENTRY) if m == 'call']
-
-    assert len(calls(original)) == 14
-    objects = {unit: (build / (unit + '.obj')).read_bytes() for unit in PUBLICS}
-    blocks = []
-    boundaries = {}
-    for unit, (symbol, size, _) in PUBLICS.items():
-        blob = objects[unit]
-        code, refs = bind_leaf_details(blob, symbol, DATA_OFFSETS, address=ENTRY,
-                                       functions=FUNCTION_ADDRESSES)
-        assert len(code) == size and len(read_fixups(blob)) == 103
-        assert calls(code) == calls(original)
-        mapping = {ENTRY + k: DATA_BASE + v for k, v in refs.items()}
-        assert Counter(mapping.values()) == Counter(fields.values())
-        blocks.append((unit, code, mapping))
-        boundaries[unit] = {a for a, *_ in md.disasm_lite(code, 0)} | {len(code)}
-    original_boundaries = {a for a, *_ in md.disasm_lite(original, 0)} | {len(original)}
-    placed, sites = bytearray(), {}
-    for symbol, unit, start, offset, length in placements():
-        assert {start, start + length} <= original_boundaries
-        assert {offset, offset + length} <= boundaries[unit]
-        assert len(placed) == start
-        address = ENTRY + start
-        part, refs = bind_leaf_details(objects[unit], symbol, DATA_OFFSETS, address=address,
-                                       functions=FUNCTION_ADDRESSES)
-        assert part == original[start:start+length], symbol
-        verify_leaf_relocations(part, refs, pointers, address)
-        sites.update({address + k: DATA_BASE + v for k, v in refs.items()})
-        placed.extend(part)
-    assert placed == original and sites == fields
-    blocks.insert(0, ('placed', bytes(placed), sites))
-    blocks.insert(0, ('reference', original, fields))
-    expected = []
-    for name, code, mapping in blocks:
-        jumps = branches(code, ENTRY)
-        reached = set()
-        for i, case in enumerate(cases()):
-            result, edges = run(case, code, mapping, jumps, False, entry=ENTRY, dual=True)
-            reached.update(a for a, _ in edges)
-            if name == 'reference':
-                expected.append(result)
-            elif name == 'placed':
-                assert result == expected[i], (name, case)
-            else:
-                assert observations(result) == observations(expected[i]), (name, case)
-        assert reached == jumps.keys(), (name, jumps.keys() - reached)
-    assert [r['result']['sector'] for r in expected[-3:]] == [1, 2, 2]
-    print(f'PASS: {len(expected)} cases per image, all branch sites, {LENGTH} placed bytes, '
-          f'{len(fields)} LE references and 14 calls. Real callback cleanup, engine calls modeled.')
-
-
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
     parser.add_argument('build', type=Path)
     args = parser.parse_args()
-    check(args.executable.read_bytes(), args.build)
+    check(args.executable.read_bytes(), args.build, model, cases,
+          dual=True, data_count=89, call_count=14)

@@ -439,7 +439,7 @@ check_render_sector_visibility {exe} {build}/rsector.obj | rsector
 
 check_render_listener_finish {exe} {build}/rlfinish.obj | rlfinish
 
-check_actor_profile_two_mode_two {exe} {build}/act2m2.obj | act2m2
+check_actor_profile_two_mode_two {exe} {build} | act2m2 act2aim act2z
 
 check_tile_view_modes {exe} {build} | viewtile tvmodes
 

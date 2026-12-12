@@ -40,7 +40,7 @@ extern void profile_one_mode_six(int, int);
 #pragma aux profile_one_mode_six parm [eax] [edx] modify exact [eax edx];
 extern void profile_two_mode_one(int, int);
 #pragma aux profile_two_mode_one parm [eax] [edx] modify exact [eax edx];
-extern void profile_two_mode_two(int, int, long, long, long, int, int);
+extern void profile_two_mode_two(short, short, long, long, long, short, short);
 #pragma aux profile_two_mode_two parm routine [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
 extern void profile_two_mode_three(int, int);
 #pragma aux profile_two_mode_three parm [eax] [edx] modify exact [eax edx];
@@ -65,8 +65,6 @@ extern void dispatch_stage_actor(int);
 #pragma aux dispatch_stage_actor = "" parm [eax] modify exact [];
 extern int dispatch_current_actor(void);
 #pragma aux dispatch_current_actor = value [eax] modify exact [];
-extern int dispatch_stack_in_eax(int);
-#pragma aux dispatch_stack_in_eax = "" parm [eax] value [eax] modify exact [];
 extern long dispatch_stack_in_edi(long);
 #pragma aux dispatch_stack_in_edi = "" parm [edi] value [edi] modify exact [];
 extern long dispatch_stack_in_edx(long);
@@ -199,13 +197,10 @@ void dispatch_actor_update(short actor, short flags, long x, long y, long z, sho
                 profile_two_mode_one(dispatch_current_actor(), DISPATCH_TILE(1, offset));
             } else if (selected_mode == 2) {
                 update_actor_common(index);
-                /* Watcom-specific evaluation: after outgoing stack arguments,
-                 * stage EAX before loading flags into EDX. The pinned compiler's
-                 * exact output and call-trace fixture verify sibling ordering. */
-                profile_two_mode_two(dispatch_current_actor(),
-                                     (dispatch_stage_actor(index), flags), x, y,
-                                     dispatch_stack_in_edx(z), dispatch_stack_in_eax(sector),
-                                     dispatch_stack_in_eax(DISPATCH_TILE(2, offset)));
+                /* This call loads Z into EDX before staging EAX and flags.
+                 * Both pinned compilers preserve this argument order. */
+                profile_two_mode_two(actor, (dispatch_stage_actor(index), flags), x, y,
+                                     dispatch_stack_in_edx(z), sector, DISPATCH_TILE(2, offset));
             } else if (selected_mode == 3) {
                 update_actor_common(index);
                 dispatch_stage_actor(index);

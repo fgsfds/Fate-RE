@@ -247,13 +247,13 @@ python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --actors --ref
 ```
 
 WCC386 10.0a compiles the timer, [dispatcher](../src/fate/actor_dispatch.c)
-and both profile-one behavior modules. [The host](../experiments/actor_host.c)
+and three restored behavior modules. [The host](../experiments/actor_host.c)
 provides link-only storage and callbacks for the rest of the game.
 The original four Build objects supply the engine data and functions.
-Both commands produced the same 228,869-byte control with 7,148 LE records
-and SHA-256 `6e6d6c544e05ccb36c7ff7b35b76f392adea5f026fe8f0cc302d1182c6032e9f`.
-Across eight objects the checks cover 460 public definitions, 493 referenced
-names and 7,731 fixups. The Build palette ends where the sector array begins.
+Both commands produced the same 233,989-byte control with 7,230 LE records
+and SHA-256 `068a2c98f7675a20579e7f7975fd3d1b565342bce036a5f6e1aa06c399fff9dc`.
+Across nine objects the checks cover 461 public definitions, 493 referenced
+names and 7,826 fixups. The Build palette ends where the sector array begins.
 Neither the control image nor its host contributes game source credit.
 
 Six complete objects match the pinned game after binding. The dispatcher
@@ -264,7 +264,7 @@ comparisons in AH. Without the casts 10.0a widens AH into EDI and emits
 bytes, 31 DATA sites and 22 calls. The [dispatcher fixture](../tools/check_actor_dispatch.py)
 also checks the external names, field offsets and 368 behavior cases.
 
-Two complete behavior objects still differ. The post-link comparison
+Three complete behavior objects still differ. The post-link comparison
 checks the following target counts with multiplicity and the exact call
 sequence. Neither test establishes identical locations for the operands.
 
@@ -272,6 +272,14 @@ sequence. Neither test establishes identical locations for the operands.
 | --- | ---: | ---: | ---: | ---: |
 | [Close movement](../src/fate/actor_profile_one_mode_one.c) | 2,550 | 2,564 | 156 | 23 |
 | [Ranged movement](../src/fate/actor_profile_one_mode_two.c) | 1,718 | 1,713 | 89 | 14 |
+| [Profile-two pursuit](../src/fate/actor_profile_two_mode_two.c) | 1,515 | 1,515 | 83 | 12 |
+
+The complete pursuit object has 40 differing bytes after binding. The
+two compilers agree on its CODE and symbolic fixups. The unmatched
+register assignments and stack offsets therefore survive the compiler
+version change. In the exact build, two other compilations provide
+the remaining instruction runs. The [behavior checks](../tools/check_actor_profile_two_mode_two.py)
+also cover the original stack slot for the sector hint and the two-attempt limit.
 
 The pinned CLIB3R member for `rand_` has one placement at a public address
 of `0x602d0`. The seven-byte `abs_` and `labs_` implementations both match

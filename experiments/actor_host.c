@@ -21,7 +21,6 @@ void profile_one_mode_four(int actor, int tile) {}
 void profile_one_mode_five(int actor, int tile) {}
 void profile_one_mode_six(int actor, int tile) {}
 void profile_two_mode_one(int actor, int tile) {}
-void profile_two_mode_two(int actor, int flags, long x, long y, long z, int sector, int tile) {}
 void profile_two_mode_three(int actor, int tile) {}
 void profile_two_mode_four(int actor, int tile) {}
 void profile_two_mode_five(int actor, int tile) {}

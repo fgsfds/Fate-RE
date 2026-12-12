@@ -1,262 +1,239 @@
-/* Private whole-routine compiler context for FATE address 0x15e07.
- * The final argument supplies the inherited low word at original local
- * ESP+0x20. Its transfer into the defined C local is private setup.
- */
-typedef unsigned long Dword;
+/* Movement and projectile selection for profile two, mode two.
+ * Watcom's local allocation differs between the shot, height-check
+ * and retry paths. Each build has the complete seven-argument ABI. */
+typedef unsigned long U32;
+#pragma pack(1)
+typedef struct {
+    long x, y, z;
+    short cstat, picnum;
+    signed char shade;
+    unsigned char pal, clipdist, filler, xrepeat, yrepeat;
+    signed char xoffset, yoffset;
+    short sectnum, statnum, ang, owner, xvel, yvel, zvel, lotag, hitag, extra;
+} Sprite;
 
-/* Each external names field zero and advances by the real record stride.
- * Only its typed value member is accessed. The other fields leave that same
- * stride available for each distinct original DATA base.
- */
-#pragma pack(push, 1)
-typedef struct { long value; unsigned char rest[40]; } SpriteDword;
-typedef struct { short value; unsigned char rest[42]; } SpriteWord;
-typedef struct { unsigned short value; unsigned char rest[42]; } SpriteBits;
-typedef struct { unsigned char value; unsigned char rest[43]; } SpriteByte;
-typedef struct { long value; unsigned char rest[36]; } SectorDword;
-typedef struct { unsigned short value; unsigned char rest[38]; } SectorBits;
-#pragma pack(pop)
+typedef struct {
+    short wallptr, wallnum;
+    long ceilingz, floorz;
+    unsigned char surfaces[22];
+    short lotag, hitag, extra;
+} Sector;
+#pragma pack()
+typedef char check_strides[sizeof(Sprite) == 44 && sizeof(Sector) == 40 ? 1 : -1];
 
-typedef char check_sprite_stride[
-    sizeof(SpriteDword) == 44 && sizeof(SpriteWord) == 44 &&
-    sizeof(SpriteBits) == 44 && sizeof(SpriteByte) == 44 ? 1 : -1
-];
-typedef char check_sector_stride[
-    sizeof(SectorDword) == 40 && sizeof(SectorBits) == 40 ? 1 : -1
-];
+extern Sprite sprite[];
 
-extern volatile SpriteDword mode_two_sprite_x[], mode_two_sprite_y[], mode_two_sprite_z[];
-extern volatile SpriteWord mode_two_sprite_tile[], mode_two_sprite_sector[];
-extern volatile SpriteBits mode_two_sprite_cstat[];
-extern volatile SpriteByte mode_two_sprite_repeat[], mode_two_sprite_clip_distance[];
-extern volatile SectorDword mode_two_sector_floor_z[];
-extern volatile SectorBits mode_two_sector_hitag[];
-#define SPRITE(slot, field) (mode_two_sprite_##field[(slot)].value)
-#define SECTOR(slot, field) (mode_two_sector_##field[(slot)].value)
-extern volatile short actor_sprite_index[], actor_sector[], tile_height[];
-extern volatile unsigned char actor_kind[], actor_projectile_type[];
-extern volatile unsigned char actor_has_fired[], actor_recovery_counter[];
-extern volatile long actor_x[], actor_y[], player_x, player_y;
-extern volatile short advance_clock;
+/* A destination of -1 is possible before the final move check. Build
+ * places its 768-byte palette directly before the sectors. Include its
+ * last 40 bytes as entry zero to keep that floor read inside this
+ * view of the original object. No sector is written through this view. */
+typedef struct {
+    unsigned char prefix[768 - sizeof(Sector)];
+    Sector entries[1025];
+} SectorView;
+extern union { unsigned char colors[768]; SectorView world; } palette;
+#define sector (&palette.world.entries[1])
 
+extern short tilesizy[], actor_sprite_index[], actor_sector[], advance_clock;
+extern unsigned char actor_kind[], actor_projectile_type[];
+extern unsigned char actor_has_fired[], actor_recovery_counter[];
+extern long actor_x[], actor_y[];
+
+extern int rand(void);
+extern int ksqrt(long);
+extern long player_x, player_y;
 extern void activate_sprite_at_position(int, long, long, long, int, int);
-#pragma aux activate_sprite_at_position parm routine [eax] [edx] [ebx] [ecx] \
-    modify exact [eax ebx ecx edx];
 extern int cansee(long, long, long, short, long, long, long, short);
-#pragma aux cansee parm routine [eax] [edx] [ebx] [ecx] value [eax] \
-    modify exact [eax ebx ecx edx];
-extern void get_z_range(long, long, long, short, long *, long *, long *, long *, long, unsigned long);
-#pragma aux get_z_range parm routine [eax] [edx] [ebx] [ecx] \
-    modify exact [eax ebx ecx edx];
-extern int updatesector(long, long, short *);
-#pragma aux updatesector parm [eax] [edx] [ebx] modify exact [eax ebx edx];
-extern int random_value(void);
-#pragma aux random_value parm [] value [eax] modify exact [eax];
-extern int integer_square_root(long);
-#pragma aux integer_square_root parm [eax] value [eax] modify exact [eax];
+extern void getzrange(long, long, long, short, long *, long *, long *, long *, long, unsigned long);
+extern void updatesector(long, long, short *);
 extern void move_actor(int, long, long, int, long, long);
-#pragma aux move_actor parm routine [eax] [edx] [ebx] [ecx] \
-    modify exact [eax ebx ecx edx];
 
-/* Watcom's signed conversions keep the low word/dword. Its signed right
- * shift is arithmetic. Do wraparound arithmetic as unsigned before casting.
- */
-#define WRAPPED_ADD(x, y) ((long)((Dword)(x) + (Dword)(y)))
-#define WRAPPED_SUB(x, y) ((long)((Dword)(x) - (Dword)(y)))
-#define SQUARE(x) ((Dword)(x) * (Dword)(x))
-#define SAMPLE_OFFSET(bits) ((short)(((short)((bits) * 2UL) >> 3) & 0xf880U))
+#define SQUARE(a) ((U32)(a) * (U32)(a))
+#define FRAME sprite[slot].picnum
+#define FLOOR(sector_id) sector[sector_id].floorz
+#define PLACE_FRAME() sprite[slot].z = (long)((U32)FLOOR(sprite[slot].sectnum) - \
+                                       tilesizy[FRAME] * sprite[slot].yrepeat * 2L)
+#define SAMPLE(shift) ((short)(((short)(rand() * 2UL) >> (shift)) & 0xf880U))
 
-void profile_two_mode_two_context(int, int, long, long, long, int, int, int);
-#pragma aux profile_two_mode_two_context parm caller [eax] [edx] [ebx] [ecx] \
-    modify exact [eax ebx ecx edx];
+/* Parameter and return constraints only. These identities emit no opcodes. */
+extern short in_bx(short);
+#pragma aux in_bx = parm [bx] value [bx] modify exact [];
+extern short in_dx(short);
+#pragma aux in_dx = parm [dx] value [dx] modify exact [];
+extern long in_ecx(long);
+#pragma aux in_ecx = parm [ecx] value [ecx] modify exact [];
+extern long in_ebx(long);
+#pragma aux in_ebx = parm [ebx] value [ebx] modify exact [];
+extern unsigned char in_cl(unsigned char);
+#pragma aux in_cl = parm [cl] value [cl] modify exact [];
+extern short in_di(short);
+#pragma aux in_di = parm [di] value [di] modify exact [];
+extern long in_edx(long);
+#pragma aux in_edx = parm [edx] value [edx] modify exact [];
+extern int in_eax(int);
+#pragma aux in_eax = parm [eax] value [eax] modify exact [];
 
-void profile_two_mode_two_context(int actor_word, int target_actor_word,
-                                  long target_x, long target_y, long target_z,
-                                  int target_sector_word, int base_tile_word,
-                                  int inherited_sector_word)
+#if defined(PROFILE_SAMPLE)
+#define profile_two_mode_two profile_two_sample
+#elif defined(PROFILE_HEIGHT)
+#define profile_two_mode_two profile_two_height
+#endif
+
+void profile_two_mode_two(short actor, short target, long target_x, long target_y,
+                          long target_z, short target_sector, short base)
 {
-    int actor = (short)actor_word;
-    short slot = actor_sprite_index[actor];
-    unsigned kind = actor_kind[actor];
-    int base_tile = (short)base_tile_word;
-    int base_idle_tile = base_tile + 25;
-    short target_sector = (short)target_sector_word;
-    int current_tile;
-    int retarget = 0;
+#if defined(PROFILE_SAMPLE)
+    short slot, visible, dx, saved_cstat, retarget, other, attempt, dy, dest;
+    int kind, index;
+    long x, y, z, current_distance, ceiling_z, ceiling_hit, floor_z, floor_hit;
+    unsigned char state;
+    long delta_x, delta_y;
+#elif defined(PROFILE_HEIGHT)
+    int kind, index;
+    unsigned char state;
+    short attempt, retarget, dx, dy, visible, other, dest, saved_cstat, slot;
+    long x, y, z, current_distance, ceiling_z, ceiling_hit, floor_z, floor_hit;
+    long delta_x, delta_y;
+#else
+    long x, y, z, current_distance, ceiling_z, ceiling_hit, floor_z, floor_hit;
+    long delta_x, delta_y;
+    int kind, index;
+    short slot, visible, dx, saved_cstat, retarget, other, attempt, dy, dest;
+    unsigned char state;
+#endif
 
+    retarget = 0;
+    slot = actor_sprite_index[actor];
+    kind = in_eax(actor_kind[actor]);
     if (kind == 3)
         return;
     if (kind == 4 || kind == 5) {
-        long x = SPRITE(slot, x);
-        long y;
-        short sector;
-        SPRITE(slot, tile) = (short)((unsigned)base_tile_word + 59U);
-        actor_x[actor] = x;
-        y = SPRITE(slot, y);
-        sector = SPRITE(slot, sector);
-        actor_y[actor] = y;
-        actor_sector[actor] = sector;
+        FRAME = base + 59;
+        actor_x[actor] = sprite[slot].x;
+        actor_y[actor] = sprite[slot].y;
+        actor_sector[actor] = sprite[slot].sectnum;
         return;
     }
 
-    if ((short)target_actor_word != 0) {
-        short target_slot = actor_sprite_index[(short)target_actor_word];
-        long height;
-        target_x = SPRITE(target_slot, x);
-        height = tile_height[SPRITE(target_slot, tile)];
-        height *= SPRITE(target_slot, repeat);
-        target_y = SPRITE(target_slot, y);
-        target_z = SPRITE(target_slot, z);
-        target_sector = SPRITE(target_slot, sector);
-        target_z = WRAPPED_SUB(target_z, height);
+    if (target) {
+        other = actor_sprite_index[target];
+        target_x = sprite[other].x;
+        target_y = sprite[other].y;
+        target_z = (long)((U32)sprite[other].z - tilesizy[sprite[other].picnum] * sprite[other].yrepeat);
+        target_sector = sprite[other].sectnum;
     }
 
-    current_tile = SPRITE(slot, tile);
-    if (current_tile >= base_tile + 30 && current_tile <= base_tile + 40) {
-        if (advance_clock != 0) {
-            short next_tile = (short)((unsigned short)SPRITE(slot, tile) + 5U);
-            SPRITE(slot, tile) = next_tile;
-            if (next_tile == base_tile + 40) {
-                int type = actor_projectile_type[actor];
-                int shooter = actor_sprite_index[actor];
-                activate_sprite_at_position(shooter, target_x, target_y, target_z, 512, type);
+    if (FRAME >= base + 30 && FRAME <= base + 40) {
+        if (advance_clock) {
+            FRAME += 5;
+            if (FRAME == base + 40) {
+                activate_sprite_at_position(actor_sprite_index[actor], target_x, target_y,
+                                            target_z, 512, actor_projectile_type[actor]);
                 actor_has_fired[actor] = 1;
             }
-            if (SPRITE(slot, tile) > base_tile + 40)
-                SPRITE(slot, tile) = (short)base_idle_tile;
+            if (FRAME > base + 40)
+                FRAME = base + 25;
         }
         return;
     }
 
-    if (actor_kind[actor] == 0) {
-        if (advance_clock != 0) {
-            short sector = SPRITE(slot, sector);
-            long z = SPRITE(slot, z);
-            long y = SPRITE(slot, y);
-            long x = SPRITE(slot, x);
-            short visible = (short)cansee(x, y, z, sector, target_x, target_y,
-                                          target_z, target_sector);
-            Dword random = random_value();
-            retarget = ((random & 15UL) == 7UL && actor_has_fired[actor] == 1)
-                       || visible != 1 || actor_sector[actor] == -1;
+    if (!actor_kind[actor]) {
+        if (advance_clock) {
+            visible = in_di(cansee(sprite[slot].x, sprite[slot].y, sprite[slot].z, sprite[slot].sectnum,
+                                   target_x, target_y, target_z, target_sector));
+            if ((in_eax(in_dx(rand() & 15)) == 7 && in_eax(actor_has_fired[actor]) == 1) ||
+                in_eax(visible) != 1)
+                retarget = 1;
+            else if (actor_sector[actor] == -1)
+                retarget = 1;
+            else
+                retarget = 0;
 
-            if (SPRITE(slot, tile) == base_idle_tile) {
-                random = random_value();
-                if ((random & 255UL) < 80UL && visible == 1) {
-                    SPRITE(slot, tile) = (short)(base_tile + 30);
-                    actor_recovery_counter[actor] = 1;
-                }
+            if (FRAME == in_edx(base + 25) && in_eax((short)(rand() & 255)) < 80 && in_eax(visible) == 1) {
+                FRAME = base + 30;
+                actor_recovery_counter[actor] = 1;
             }
         }
     } else {
-        short sector = actor_sector[actor];
-        long z = WRAPPED_SUB(SECTOR(sector, floor_z), 3000);
-        long y = actor_y[actor];
-        long x = actor_x[actor];
-
-        retarget = 1;
-        if ((short)cansee(x, y, z, sector, target_x, target_y, target_z,
-                          target_sector) == 1) {
-            unsigned short saved_cstat = SPRITE(slot, cstat);
-            long radius, ceiling_z, ceiling_hit, floor_z, floor_hit;
-            SPRITE(slot, cstat) = saved_cstat & 0xfffeU;
-            radius = (long)SPRITE(slot, clip_distance) * 2L;
-            y = actor_y[actor];
-            sector = actor_sector[actor];
-            x = actor_x[actor];
-            get_z_range(x, y, z, sector, &ceiling_z, &ceiling_hit, &floor_z,
-                        &floor_hit, radius, 0UL);
-            SPRITE(slot, cstat) = saved_cstat;
-            if ((Dword)floor_hit < 0xc000UL
-                || (Dword)floor_hit - 0xc000UL == (Dword)(long)slot)
+        z = (long)((U32)FLOOR(actor_sector[actor]) - 3000);
+        if (in_eax((short)cansee(actor_x[actor], actor_y[actor], z, actor_sector[actor],
+                          target_x, target_y, target_z, target_sector)) == 1) {
+            saved_cstat = sprite[slot].cstat;
+            sprite[slot].cstat &= ~1;
+            getzrange(actor_x[actor], actor_y[actor], z, actor_sector[actor],
+                      &ceiling_z, &ceiling_hit, &floor_z, &floor_hit,
+                      sprite[slot].clipdist * 2L, 0);
+            sprite[slot].cstat = saved_cstat;
+            if ((U32)floor_hit < 0xc000UL || (U32)floor_hit - 0xc000UL == (U32)slot)
                 retarget = 0;
-        }
+            else
+                retarget = 1;
+        } else
+            retarget = 1;
     }
 
-    if (retarget) {
-        short sector = (short)inherited_sector_word;
-        int attempt;
-        for (attempt = 0; attempt < 2; ++attempt) {
-            Dword random = random_value();
-            short offset_x = SAMPLE_OFFSET(random);
-            short offset_y;
-            long x, y, dx, dy, player, current_distance, candidate_distance;
-
-            random = random_value();
-            offset_y = SAMPLE_OFFSET(random);
-            if (offset_x == 0 && offset_y == 0)
+    /* Try at most two offsets. A candidate must be no farther from
+     * the player than the current sprite, including at equality. */
+    if (in_eax(in_bx(retarget)) == 1) {
+        for (attempt = 0; in_eax(attempt) <= 1; attempt++) {
+#if defined(PROFILE_HEIGHT)
+            dx = (short)((in_dx(rand() * 2UL) >> 3) & 0xf880U);
+#else
+            dx = (short)((in_eax(in_dx(rand() * 2UL)) >> 3) & 0xf880U);
+#endif
+            dy = SAMPLE(3);
+            if (dx == 0 && dy == 0)
                 continue;
-
-            x = WRAPPED_ADD(SPRITE(slot, x), offset_x);
-            y = WRAPPED_ADD(SPRITE(slot, y), offset_y);
-            updatesector(x, y, &sector);
-            if (sector < 0 || (SECTOR(sector, hitag) & 0x8000U) != 0)
+            x = (long)((U32)sprite[slot].x + dx);
+            y = (long)((U32)sprite[slot].y + dy);
+            /* First hint is the word left at entry ESP-28. A failed
+             * candidate leaves the lookup result for the next try. */
+            updatesector(x, y, &dest);
+            if (dest < 0 || (sector[dest].hitag & 0x8000))
                 continue;
-
-            player = player_x;
-            dx = WRAPPED_SUB(SPRITE(slot, x), player);
-            player = player_y;
-            dy = WRAPPED_SUB(SPRITE(slot, y), player);
-            current_distance = integer_square_root((long)(SQUARE(dx) + SQUARE(dy)));
-
-            player = player_x;
-            dx = WRAPPED_SUB(x, player);
-            player = player_y;
-            dy = WRAPPED_SUB(y, player);
-            candidate_distance = integer_square_root((long)(SQUARE(dx) + SQUARE(dy)));
-            if (candidate_distance > current_distance)
+            delta_x = (long)((U32)sprite[slot].x - player_x);
+            delta_y = in_ecx((long)((U32)sprite[slot].y - player_y));
+            current_distance = ksqrt((long)(SQUARE(delta_x) + SQUARE(delta_y)));
+            delta_x = (long)((U32)x - player_x);
+            delta_y = (long)((U32)y - player_y);
+            if (ksqrt((long)((U32)in_ebx(delta_x) * (U32)delta_x +
+                             (U32)in_eax(delta_y) * (U32)delta_y)) > current_distance)
                 continue;
-
+#if defined(PROFILE_SAMPLE) || defined(PROFILE_HEIGHT)
             actor_has_fired[actor] = 0;
             actor_x[actor] = x;
             actor_y[actor] = y;
-            actor_sector[actor] = sector;
+            actor_sector[actor] = dest;
+#else
+            index = in_edx(actor);
+            actor_has_fired[index] = 0;
+            actor_x[index] = x;
+            actor_y[index] = y;
+            actor_sector[index] = dest;
+#endif
             break;
         }
     }
 
-    {
-        int sector = actor_sector[actor];
-        if (sector != -1) {
-            kind = actor_kind[actor];
-            if (kind != 4 && kind != 5) {
-                long y = actor_y[actor];
-                long x = actor_x[actor];
-                move_actor(actor, x, y, sector, target_x, target_y);
-                if (actor_kind[actor] == 1)
-                    SPRITE(slot, tile) = (short)((unsigned)base_tile_word + 5U);
-            }
-        }
+    if ((index = actor_sector[actor]) != -1 &&
+        (kind = in_eax(actor_kind[actor])) != 4 && kind != 5) {
+        move_actor(actor, actor_x[actor], actor_y[actor], index, target_x, target_y);
+        if (in_eax(actor_kind[actor]) == 1)
+            FRAME = base + 5;
     }
 
-    if (actor_recovery_counter[actor] == 0) {
-        long height, floor;
-        short frame;
-        int sector;
-
-        kind = actor_kind[actor];
-        if (kind == 1) {
-            SPRITE(slot, tile) = (short)((unsigned)base_tile_word + 5U);
-            return;
-        }
-        if (kind == 0) {
-            if (SPRITE(slot, tile) == base_idle_tile)
-                return;
-            frame = (short)base_idle_tile;
-            SPRITE(slot, tile) = frame;
-        } else {
-            frame = (short)base_tile_word;
-            if (frame == SPRITE(slot, tile))
-                return;
+    if (!actor_recovery_counter[actor]) {
+        if ((state = in_cl(actor_kind[actor])) == 0) {
+            if (FRAME != base + 25) {
+                FRAME = base + 25;
+                PLACE_FRAME();
+            }
+        } else if (in_eax(in_cl(state)) == 1) {
+            FRAME = base + 5;
+        } else if (FRAME != base) {
             actor_recovery_counter[actor] = 1;
+            FRAME = base;
+            PLACE_FRAME();
         }
-
-        height = tile_height[frame];
-        height *= SPRITE(slot, repeat);
-        sector = SPRITE(slot, sector);
-        floor = SECTOR(sector, floor_z);
-        if (kind != 0)
-            SPRITE(slot, tile) = frame;
-        SPRITE(slot, z) = WRAPPED_SUB(floor, height * 2L);
     }
 }

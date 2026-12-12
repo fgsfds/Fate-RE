@@ -7304,9 +7304,6 @@ def verify_compiler_groups(exe, directory, names=None):
     if selected('rlfinish'):
         from bind_render_listener_finish import verify_context
         verify_context((directory/'rlfinish.obj').read_bytes())
-    if selected('act2m2'):
-        from bind_actor_profile_two_mode_two import verify_context
-        verify_context((directory/'act2m2.obj').read_bytes())
     if selected('rlisten'):
         from bind_render_listener_rank import verify_context
         verify_context((directory/'rlisten.obj').read_bytes())
@@ -8034,7 +8031,7 @@ OBJECT_NAMES.update({'world_pre_overlay_clip_height': 'rclip', 'world_pre_overla
 
 OBJECT_NAMES['sector_visibility_widen_byte']='rsector'
 
-OBJECT_NAMES.update({'listener_rank_player_count_exit': 'rlfinish', 'listener_rank_local_player_exit': 'rlfinish', 'mode_two_reaction_kind': 'act2m2', 'mode_two_target_sprite': 'act2m2', 'mode_two_attack_advance': 'act2m2', 'mode_two_random_offset': 'act2m2', 'mode_two_sector_stride': 'act2m2'})
+OBJECT_NAMES.update({'listener_rank_player_count_exit': 'rlfinish', 'listener_rank_local_player_exit': 'rlfinish'})
 
 OBJECT_NAMES.update({'tile_view_retained_prefix':'viewtile',
                      'tile_view_native_modes':'tvmodes',
@@ -8275,12 +8272,14 @@ for _symbol, *_ in _actor_one.placements():
 GROUPS['act1m1'] = (_actor_one.COMPILED_SIZE, ())
 COMPILER_GROUP_PUBLIC_LAYOUTS['act1m1'] = ((_actor_one.PUBLIC, 0),)
 
-import actor_profile_one_ranged as _ranged
-for _unit, (_public, _size, _) in _ranged.PUBLICS.items():
-    GROUPS[_unit] = (_size, ())
-    COMPILER_GROUP_PUBLIC_LAYOUTS[_unit] = ((_public, 0),)
-for _symbol, _unit, *_ in _ranged.placements():
-    OBJECT_NAMES[_symbol] = _unit
+import actor_profile_one_ranged as _one_ranged
+import actor_profile_two_ranged as _two_ranged
+for _ranged in (_one_ranged, _two_ranged):
+    for _unit, (_public, _size, _) in _ranged.PUBLICS.items():
+        GROUPS[_unit] = (_size, ())
+        COMPILER_GROUP_PUBLIC_LAYOUTS[_unit] = ((_public, 0),)
+    for _symbol, _unit, *_ in _ranged.placements():
+        OBJECT_NAMES[_symbol] = _unit
 
 import sector_activation as _activation
 for _unit, (_public, _size, _) in _activation.PUBLICS.items():

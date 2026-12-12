@@ -3743,6 +3743,7 @@ LEAF_CONTEXT_BYTES = {}
 # Digest guards keep larger complete contexts compact.
 LEAF_CONTEXT_SHA256 = {}
 LEAF_CONTEXT_RECORDS = {}
+LEAF_CONTEXT_RECORD_SHA256 = {}
 
 LEAF_CONTEXT_FIXUPS = {
     'main_caption_setup_': {2: ('_loading_caption_columns', False),
@@ -4144,6 +4145,12 @@ def parsed_leaf_object(blob):
             frozenset(flat_frame_groups(blob)), tuple(read_fixups(blob)))
 
 
+def context_record_digest(records):
+    """Pin all symbolic FIXUPP metadata without keeping a site list."""
+    data = json.dumps(records, sort_keys=True, separators=(',', ':')).encode('ascii')
+    return hashlib.sha256(data).hexdigest()
+
+
 def bind_leaf_details(blob, symbol, values, *, address=None, functions=None,
                       absolute_code=None, code_bindings=None):
     """Return unchanged (code, all_absolute_bindings), plus optional CODE metadata.
@@ -4220,16 +4227,20 @@ def bind_leaf_details(blob, symbol, values, *, address=None, functions=None,
             and (code[:3] != bytes.fromhex('5689d6')
                  or code[5:7] != bytes.fromhex('89f2'))):
         raise ValueError('Unlinked ripple pixel copy differs')
-    if public_name in LEAF_CONTEXT_RECORDS:
-        expected_records = LEAF_CONTEXT_RECORDS[public_name]
+    if public_name in LEAF_CONTEXT_RECORDS or public_name in LEAF_CONTEXT_RECORD_SHA256:
+        expected_records = LEAF_CONTEXT_RECORDS.get(public_name)
+        record_digest = LEAF_CONTEXT_RECORD_SHA256.get(public_name)
         if any(f.target[0] == 2 and not 0 < f.target[1] < len(externals) for f in fixups):
             raise ValueError('Compiler context external index out of range')
         observed_records = [[f.segment, f.offset, f.width, f.location, f.relative,
                              list(f.frame), list(f.target), f.displacement,
                              externals[f.target[1]] if f.target[0] == 2 else None]
                             for f in fixups]
-        if (observed_records != expected_records['fixups']
-                or sorted(flat_groups) != expected_records['flat_groups']):
+        actual = dict(fixups=observed_records, flat_groups=sorted(flat_groups))
+        if expected_records is not None and any(
+                actual[key] != expected_records[key] for key in ('fixups', 'flat_groups')):
+            raise ValueError('Compiler context fixup records differ')
+        if record_digest is not None and context_record_digest(actual) != record_digest:
             raise ValueError('Compiler context fixup records differ')
     context_fixups = LEAF_CONTEXT_FIXUPS.get(public_name)
     if context_fixups is not None:
@@ -33030,10 +33041,10 @@ LEAF_CODE_SLICES.update({'world_pre_overlay_clip_height': ('render_overlay_clip_
 LEAVES['sector_visibility_widen_byte']=(0x52556,6)
 LEAF_CODE_SLICES['sector_visibility_widen_byte']=('render_sector_visibility_mask_',0,6,7)
 
-DATA_OFFSETS.update({'_player_count': 81120, '_listener_index': 15610, '_local_player': 81122, '_first_player': 1639050, '_next_player': 1637752, '_listener_view_format': 1392, '_status_message_buffer': 122732, '_presentation_width': 2653840, '_frame_sync_error': 15578, '_frame_missed_packet': 81116, '_frame_out_of_sync_text': 1412, '_frame_missed_packet_text': 1425, '_frame_text_message_timeout': 487688, '_frame_totalclock': 2653832, '_frame_view_scale_key': 424315, '_frame_view_scale_shift': 15592, '_actor_sprite_index': 514744, '_actor_kind': 520352, '_mode_two_sprite_x': 2113696, '_mode_two_sprite_tile': 2113710, '_actor_x': 498152, '_mode_two_sprite_y': 2113700, '_mode_two_sprite_sector': 2113720, '_actor_y': 500156, '_actor_sector': 512740, '_tile_height': 2048032, '_mode_two_sprite_repeat': 2113717, '_mode_two_sprite_z': 2113704, '_advance_clock': 8859, '_actor_projectile_type': 519851, '_actor_has_fired': 515843, '_actor_recovery_counter': 520853, '_mode_two_sector_floor_z': 2605992, '_mode_two_sprite_cstat': 2113708, '_mode_two_sprite_clip_distance': 2113714, '_mode_two_sector_hitag': 2606020, '_player_x': 372124, '_player_y': 372060})
+DATA_OFFSETS.update({'_player_count': 81120, '_listener_index': 15610, '_local_player': 81122, '_first_player': 1639050, '_next_player': 1637752, '_listener_view_format': 1392, '_status_message_buffer': 122732, '_presentation_width': 2653840, '_frame_sync_error': 15578, '_frame_missed_packet': 81116, '_frame_out_of_sync_text': 1412, '_frame_missed_packet_text': 1425, '_frame_text_message_timeout': 487688, '_frame_totalclock': 2653832, '_frame_view_scale_key': 424315, '_frame_view_scale_shift': 15592, '_actor_sprite_index': 514744, '_actor_kind': 520352, '_actor_x': 498152, '_actor_y': 500156, '_actor_sector': 512740, '_tile_height': 2048032, '_advance_clock': 8859, '_actor_projectile_type': 519851, '_actor_has_fired': 515843, '_actor_recovery_counter': 520853, '_player_x': 372124, '_player_y': 372060})
 FUNCTION_ADDRESSES.update({'format_string_': 393715, 'measure_message_': 394113, 'draw_screen_text_': 352478, 'draw_status_banner_': 230670, 'nextpage_': 308374, 'restoreinterpolations_': 214538, 'activate_sprite_at_position_': 76284, 'cansee_': 331059, 'random_value_': 393936, 'get_z_range_': 353017, 'updatesector_': 344772, 'integer_square_root_': 313912, 'move_actor_': 104114})
-LEAVES.update({'listener_rank_player_count_exit': (337568, 6), 'listener_rank_local_player_exit': (337587, 6), 'mode_two_reaction_kind': (242750, 8), 'mode_two_target_sprite': (242838, 21), 'mode_two_attack_advance': (242970, 20), 'mode_two_random_offset': (243584, 20), 'mode_two_sector_stride': (243695, 7)})
-LEAF_CODE_SLICES.update({'listener_rank_player_count_exit': ('render_listener_finish_', 10, 16, 290), 'listener_rank_local_player_exit': ('render_listener_finish_', 29, 35, 290), 'mode_two_reaction_kind': ('profile_two_mode_two_context_', 66, 74, 1455), 'mode_two_target_sprite': ('profile_two_mode_two_context_', 149, 170, 1455), 'mode_two_attack_advance': ('profile_two_mode_two_context_', 275, 295, 1455), 'mode_two_random_offset': ('profile_two_mode_two_context_', 893, 913, 1455), 'mode_two_sector_stride': ('profile_two_mode_two_context_', 1006, 1013, 1455)})
+LEAVES.update({'listener_rank_player_count_exit': (337568, 6), 'listener_rank_local_player_exit': (337587, 6)})
+LEAF_CODE_SLICES.update({'listener_rank_player_count_exit': ('render_listener_finish_', 10, 16, 290), 'listener_rank_local_player_exit': ('render_listener_finish_', 29, 35, 290)})
 
 # The ordinary C mode accumulator replaces the removed inline helper.
 _tile_mode_contexts=json.loads((Path(__file__).parent/'data/tile-view-modes.json').read_text(encoding='utf-8'))
@@ -33784,11 +33795,14 @@ for _symbol, _address, _length, _public, _start in _actor_one.placements():
     LEAVES[_symbol] = (_address + 0x25600, _length)
     LEAF_CODE_SLICES[_symbol] = (_public, _start, _start + _length, _actor_one.COMPILED_SIZE)
 
-import actor_profile_one_ranged as _ranged
+import actor_profile_one_ranged as _one_ranged
+import actor_profile_two_ranged as _two_ranged
 FUNCTION_ADDRESSES['getzrange_'] = FUNCTION_ADDRESSES['get_z_range_']
-for _public, _size, _digest in _ranged.PUBLICS.values():
-    LEAF_CONTEXT_SHA256[_public] = _digest
-for _symbol, _unit, _start, _offset, _length in _ranged.placements():
-    _public, _size, _ = _ranged.PUBLICS[_unit]
-    LEAVES[_symbol] = (_ranged.ENTRY + 0x25600 + _start, _length)
-    LEAF_CODE_SLICES[_symbol] = (_public, _offset, _offset + _length, _size)
+LEAF_CONTEXT_RECORD_SHA256.update(_two_ranged.RECORDS)
+for _ranged in (_one_ranged, _two_ranged):
+    for _public, _size, _digest in _ranged.PUBLICS.values():
+        LEAF_CONTEXT_SHA256[_public] = _digest
+    for _symbol, _unit, _start, _offset, _length in _ranged.placements():
+        _public, _size, _ = _ranged.PUBLICS[_unit]
+        LEAVES[_symbol] = (_ranged.ENTRY + 0x25600 + _start, _length)
+        LEAF_CODE_SLICES[_symbol] = (_public, _offset, _offset + _length, _size)

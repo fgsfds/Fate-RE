@@ -924,6 +924,8 @@ fate/actor_profile_one_mode_two act1m2
 fate/actor_profile_one_mode_two act1step /4r /s /or /bt=dos /dPROFILE_STEP
 fate/actor_profile_one_mode_two act1aim /4r /s /or /bt=dos /dPROFILE_SAMPLE
 fate/actor_profile_two_mode_two act2m2
+fate/actor_profile_two_mode_two act2aim /4r /s /or /bt=dos /dPROFILE_SAMPLE
+fate/actor_profile_two_mode_two act2z /4r /s /or /bt=dos /dPROFILE_HEIGHT
 
 engine/tile_view_modes tvmodes
 
