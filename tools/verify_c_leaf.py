@@ -1231,14 +1231,6 @@ DATA_OFFSETS.update({
     '_teleport_sound_name': 0x5a8,
     '_teleport_sectors': 0x1ccac,
     '_teleport_count': 0x7dece,
-    '_teleport_wall_x': 0x2310a0,
-    '_teleport_wall_y': 0x2310a4,
-    '_teleport_wall_next': 0x2310a8,
-    '_teleport_wall_link': 0x2310ac,
-    '_teleport_sector_wall_starts': 0x27c3a0,
-    '_teleport_sector_wall_counts': 0x27c3a2,
-    '_teleport_sector_floors': 0x27c3a8,
-    '_teleport_sector_tags': 0x27c3c4,
 })
 LEAVES['sectors_share_portal_'] = (0x549ce, 157)
 LEAVES['preload_game_tiles_'] = (0x6074b, 295)
@@ -2488,12 +2480,7 @@ DATA_OFFSETS.update({
     '_activation_sprite_count': 0x7def0,
     '_activation_counter': 0x7496c,
     '_effect_count': 0x225d,
-    '_terminal_x': 0x3e74,
-    '_terminal_y': 0x3e78,
-    '_terminal_destination_x': 0x3e7c,
-    '_terminal_destination_y': 0x3e80,
-    '_terminal_destination_level': 0x3e84,
-    '_terminal_destination_entry': 0x3e88,
+    '_teleport_terminals': 0x3e74,
     '_destination_level': 0x2040,
     '_destination_entry': 0x7deee,
     '_terminal_special_case': 0x6793d,

@@ -394,7 +394,7 @@ fate/update_sector_panning sectpan
 fate/proximity_sprites proxupd /4r /s /or /os /bt=dos
 fate/sprite_sequence_state sprseq /3r /s /or /bt=dos
 fate/spawn_counted_player_effect peffspn /3r /s /or /oa /bt=dos
-fate/teleport_terminals telterm /4r /s /bt=dos
+fate/teleport_terminals telterm
 fate/level_script_board_7 board7
 fate/level_script_board_5 board5 /4r /s /or /oa /bt=dos
 fate/save_build_map savemap
@@ -500,7 +500,7 @@ fate/rotate_network_lead_player netlead
 fate/finalize_board_state boardfin /3r /s /or /bt=dos
 fate/initialize_board_entry boardent
 fate/find_spawn_position spawnpos
-fate/resolve_teleport_destination telepdst /3r /s /or /bt=dos
+fate/resolve_teleport_destination telepdst
 fate/sectors_share_portal sectport /4r /s /bt=dos
 fate/lookup_record_value lookup
 fate/wait_vertical_retrace waitret

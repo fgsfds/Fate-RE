@@ -3,9 +3,7 @@ import argparse
 from pathlib import Path
 from struct import pack, unpack
 
-from check_start_hook import image
-from le_fixups import read_le_fixups
-from verify_c_leaf import bind_leaf_details, verify_leaf_relocations
+from standalone_fixture import verify_standalone
 from unicorn import Uc, UC_ARCH_X86, UC_HOOK_CODE, UC_MODE_32
 from unicorn.x86_const import (
     UC_X86_REG_EAX, UC_X86_REG_EBP, UC_X86_REG_EBX, UC_X86_REG_ECX,
@@ -14,11 +12,9 @@ from unicorn.x86_const import (
 
 ENTRY, SIZE, DATA_BASE = 0x13d9f, 334, 0x80000
 ABSOLUTE, DELETE, SPECIAL, REPORT = 0x602c3, 0x50a09, 0x38800, 0x26a03
-STACK, STOP = 0x3f0000, 0x3ff000
+STACK, STOP, PRIVATE = 0x3f0000, 0x3ff000, 0x360000
 OFFSETS = {
-    '_current_level': 0x7f87e, '_terminal_x': 0x3e74, '_terminal_y': 0x3e78,
-    '_terminal_destination_x': 0x3e7c, '_terminal_destination_y': 0x3e80,
-    '_terminal_destination_level': 0x3e84, '_terminal_destination_entry': 0x3e88,
+    '_current_level': 0x7f87e, '_teleport_terminals': 0x3e74,
     '_destination_level': 0x2040, '_destination_entry': 0x7deee, '_terminal_special_case': 0x6793d,
     '_terminal_projectiles': 0x7053c, '_projectile_count': 0x2bee, '_moving_sprite_count': 0x2be8,
     '_float_sprite_count': 0x2bec, '_active_sequence_count': 0x7dee0, '_player_x': 0x5ad9c,
@@ -40,18 +36,16 @@ OLD_DESTINATION = (40, 60, 17, 8)
 OLD_SPECIAL = (7, 345, 12345)
 DESTINATION_FIELDS = (('_destination_x', '<i'), ('_destination_y', '<i'),
                       ('_destination_level', '<B'), ('_destination_entry', '<h'))
-TERMINAL_FIELDS = (('_terminal_x', '<i'), ('_terminal_y', '<i'),
-                   ('_terminal_destination_x', '<i'), ('_terminal_destination_y', '<i'),
-                   ('_terminal_destination_level', '<B'), ('_terminal_destination_entry', '<h'))
+TERMINAL_FIELDS = ((0, '<i'), (4, '<i'), (8, '<i'), (12, '<i'), (16, '<B'), (20, '<h'))
 LIST_FIELDS = ('_moving_sprite_count', '_float_sprite_count', '_active_sequence_count')
 SPECIAL_FIELDS = (('_terminal_special_case', '<B'), ('_status_right_tenths', '<i'),
                   ('_terminal_special_counter', '<i'))
 
 
-def exercise(body, level, terminals, projectiles, blockers):
+def exercise(body, level, terminals, projectiles, blockers, *, entry=ENTRY):
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
     cpu.mem_map(0x10000, 0x3f0000)
-    cpu.mem_write(ENTRY, body)
+    cpu.mem_write(entry, body)
     events = []
 
     def write(name, fmt, value, offset=0):
@@ -96,20 +90,24 @@ def exercise(body, level, terminals, projectiles, blockers):
     for slot in range(6):
         offset = 144 * level + 24 * slot
         record = terminals[slot] if slot < len(terminals) else (-1, 1, 0, 0, 0, 0)
-        for field, value in zip(TERMINAL_FIELDS, record):
-            write(*field, value, offset)
+        for (field, fmt), value in zip(TERMINAL_FIELDS, record):
+            write('_teleport_terminals', fmt, value, offset + field)
 
     for register, value in SAVED.items():
         cpu.reg_write(register, value)
     cpu.reg_write(UC_X86_REG_ESP, STACK)
     cpu.mem_write(STACK, pack('<I', STOP) + b'\xa5' * 16)
-    cpu.emu_start(ENTRY, STOP, count=1500)
+    cpu.emu_start(entry, STOP, count=1500)
     assert cpu.reg_read(UC_X86_REG_EIP) == STOP and cpu.reg_read(UC_X86_REG_ESP) == STACK + 4
     assert cpu.mem_read(STACK + 4, 16) == b'\xa5' * 16
     assert all(cpu.reg_read(register) == value for register, value in SAVED.items())
     assert tuple(read(name, '<h') for name in LIST_FIELDS) == blockers
     return (read('_projectile_count', '<h'), tuple(read(*field) for field in DESTINATION_FIELDS),
             tuple(read(*field) for field in SPECIAL_FIELDS), events)
+
+
+def signed_difference(value, player):
+    return ((value - player + 0x80000000) & 0xffffffff) - 0x80000000
 
 
 def expected(level, terminals, projectiles, blockers):
@@ -121,7 +119,7 @@ def expected(level, terminals, projectiles, blockers):
         x, y, *options = terminals[index]
         if x == -1:
             break
-        dx, dy = x - PLAYER[0], y - PLAYER[1]
+        dx, dy = (signed_difference(v, p) for v, p in zip((x, y), PLAYER))
         events.append(('distance', dx))
         if abs(dx) >= 256:
             continue
@@ -143,12 +141,13 @@ def expected(level, terminals, projectiles, blockers):
 
 def check(executable, obj):
     name = 'check_teleport_terminals_'
-    code, refs = bind_leaf_details(obj, name, OFFSETS, address=ENTRY, functions=FUNCTIONS)
-    raw = ENTRY + 0x25600
-    assert len(code) == SIZE and code == executable[raw:raw + SIZE] and len(refs) == 24
-    verify_leaf_relocations(code, refs, read_le_fixups(executable)['pointers'], ENTRY)
-    code, _ = bind_leaf_details(obj, name, DATA, address=ENTRY, functions=FUNCTIONS)
-    original = image(executable)[ENTRY:ENTRY + SIZE]
+    counts = dict.fromkeys(OFFSETS, 1)
+    counts.update(_teleport_terminals=6, _current_level=2, _projectile_count=2)
+    assert sum(counts.values()) == 24
+    calls = ['absolute_long_', 'absolute_long_', 'remove_engine_sprite_', 'apply_terminal_special_case_',
+             'report_game_error_']
+    bodies = verify_standalone(executable, obj, name, ENTRY, SIZE, offsets=OFFSETS, counts=counts,
+                               functions=FUNCTIONS, calls=calls, private=PRIVATE)
 
     nearby = (PLAYER[0] + 255, PLAYER[1] - 255, 9000, -4321, 12, -200)
     other = (PLAYER[0], PLAYER[1], 735, -547, 16, 50)
@@ -158,6 +157,9 @@ def check(executable, obj):
     projectiles, clear = (-7, 21), (0, 0, 0)
     cases = [
         (4, (), projectiles, clear),
+        (4, ((-0x80000000, *nearby[1:]), (PLAYER[0], 0x7fffffff, *nearby[2:])), projectiles, clear),
+        (5, (nearby, other, nearby), projectiles, clear),
+        (3, (nearby,), projectiles, (32767, 32767, 2)),
         (4, (far_x, far_y), projectiles, clear),
         (4, (nearby,), projectiles, clear),
         (4, (nearby,), projectiles, (2, -2, 0)),
@@ -171,10 +173,10 @@ def check(executable, obj):
     cases.extend((4, (nearby,), projectiles, blockers)
                  for blockers in ((1, 0, 0), (0, 1, 0), (0, 0, 1)))
     for args in cases:
-        for body in (original, code):
-            match = exercise(body, *args)
+        for body, entry in bodies:
+            match = exercise(body, *args, entry=entry)
             assert match == expected(*args), (args, match, expected(*args))
-    print(f'PASS: 334 exact bytes, 24 LE pointers, {len(cases)} terminal scenarios for original and C')
+    print(f'PASS: 334 exact bytes, 24 LE pointers, {len(cases)} terminal scenarios at both load addresses')
 
 
 if __name__ == '__main__':

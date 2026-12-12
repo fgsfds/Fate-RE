@@ -1,6 +1,5 @@
 """Verify spawn sector filtering, bounds, retry budget, and clipping ABI."""
 import argparse
-from collections import Counter
 from pathlib import Path
 from struct import pack, unpack
 
@@ -10,9 +9,7 @@ from unicorn.x86_const import (
     UC_X86_REG_EDI, UC_X86_REG_EDX, UC_X86_REG_EIP, UC_X86_REG_ESI, UC_X86_REG_ESP,
 )
 
-from check_start_hook import image
-from le_fixups import read_le_fixups
-from verify_c_leaf import bind_leaf_details, parsed_leaf_object, verify_leaf_relocations
+from standalone_fixture import verify_standalone
 
 SYMBOL = 'find_spawn_position_'
 ENTRY, SIZE, BASE = 0x2e5fc, 507, 0x80000
@@ -115,30 +112,10 @@ def exercise(body, room_changes, samples, inside_results, clip_results, *, entry
 
 
 def check(executable, obj):
-    if not __debug__:
-        raise RuntimeError('Assertions must remain enabled')
-    _, publics, names, groups, fixups = parsed_leaf_object(obj)
-    assert publics == ((1, 0, SYMBOL),)
-    assert all(f.segment == 1 and (f.location, f.width) == (9, 4)
-               and f.frame[0] == 1 and f.frame[1] in groups and not f.displacement
-               and f.target[0] == 2 and 0 < f.target[1] < len(names) for f in fixups)
-    assert Counter(names[f.target[1]] for f in fixups if not f.relative) == {
-        '_numsectors': 1, '_sector': 8, '_wall': 6}
-    assert [names[f.target[1]] for f in fixups if f.relative] == ['krand_', 'inside_', 'pushmove_']
-    code, refs = bind_leaf_details(obj, SYMBOL, OBJECT_DATA, address=ENTRY, functions=CALLBACKS)
-    raw = ENTRY + 0x25600
-    assert len(refs) == 15 and len(code) == SIZE and code == executable[raw:raw + SIZE]
-    verify_leaf_relocations(code, refs, read_le_fixups(executable)['pointers'], ENTRY)
-    loaded = {name: BASE + offset for name, offset in OBJECT_DATA.items()}
-    linked, _ = bind_leaf_details(obj, SYMBOL, loaded, address=ENTRY, functions=CALLBACKS)
-    original = bytes(image(executable)[ENTRY:ENTRY + SIZE])
-    assert linked == original
-    relocated, _ = bind_leaf_details(obj, SYMBOL, loaded, address=PRIVATE, functions=CALLBACKS)
-    for fix in fixups:
-        if fix.relative:
-            site = fix.offset
-            assert relocated[site - 1] == 0xe8
-            assert PRIVATE + site + 4 + unpack('<i', relocated[site:site+4])[0] == CALLBACKS[names[fix.target[1]]]
+    counts = {'_numsectors': 1, '_sector': 8, '_wall': 6}
+    calls = ['krand_', 'inside_', 'pushmove_']
+    bodies = verify_standalone(executable, obj, SYMBOL, ENTRY, SIZE, offsets=OBJECT_DATA, counts=counts,
+                               functions=CALLBACKS, calls=calls, private=PRIVATE)
 
     def accepted(sector):
         return (CENTER[0] + 9, CENTER[1] - 5, sector + 1)
@@ -171,11 +148,11 @@ def check(executable, obj):
         ({0: {'ceiling': 2147483000}}, [0], [1], [0],
          (accepted(0), [('sample', 0), ('inside', CENTER, 0), ('clip', CENTER, 0)])),
     )
-    for body, entry in ((original, ENTRY), (linked, ENTRY), (relocated, PRIVATE)):
+    for body, entry in bodies:
         for *inputs, expected in cases:
             result = exercise(body, *inputs, entry=entry)
             assert result == expected, (inputs, result, expected)
-    print(f'PASS: {SIZE} exact bytes, {len(refs)} LE relocations, {len(cases)} spawn scenarios at original and private addresses')
+    print(f'PASS: {SIZE} exact bytes, {sum(counts.values())} LE relocations, {len(cases)} spawn scenarios at original and private addresses')
 
 
 if __name__ == '__main__':
