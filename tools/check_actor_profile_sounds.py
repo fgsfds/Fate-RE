@@ -1,4 +1,4 @@
-"""Exercise both profiles' sound choices through the retained jumps to playback."""
+"""Exercise both profiles' sight choices and action switches through playback."""
 import argparse
 from pathlib import Path
 from struct import pack
@@ -49,13 +49,31 @@ def exercise(body, base, mode):
         cpu.mem_write(routine, b'\xc3')
         cpu.hook_add(UC_HOOK_CODE, record, begin=routine, end=routine)
     for path, (offsets, end) in enumerate(PATHS[mode]):
-        for slot, (offset, (first, count)) in enumerate(zip(offsets, SLOTS, strict=True)):
+        # Test each branch directly as well as via the action switch.
+        trials = [(slot, offset, None) for slot, offset in enumerate(offsets)]
+        if path:
+            entry = offsets[0] - 57
+            tiles = {0x8f8: 0, 0x966: 0, 0x9b8: 1, 0xa02: 2, 0xa70: 3}
+            trials.extend((slot, entry, tile) for tile, slot in tiles.items())
+            invalid = {0, 0xffff} | {tile + delta for tile in tiles for delta in (-1, 1)}
+            for tile in sorted(invalid):
+                calls.clear()
+                cpu.reg_write(AX, 0xdead0000 | tile)
+                cpu.reg_write(x86.UC_X86_REG_ESP, STACK)
+                cpu.emu_start(base + entry, base + end, count=20)
+                assert not calls and cpu.reg_read(x86.UC_X86_REG_EIP) == base + end
+                assert cpu.reg_read(AX) == 0xdead0000 | tile
+                assert cpu.reg_read(x86.UC_X86_REG_ESP) == STACK
+        for slot, offset, tile in trials:
+            first, count = SLOTS[slot]
             for value in VALUES:
                 index = 123 + slot * 11 + path
                 x, y = 0xf0000040 + index, 0x11223344 - index
                 cpu.mem_write(DS + 0x2040a0 + index * 44, pack('<II', x, y))
                 for reg in (AX, BX, CX, DX, x86.UC_X86_REG_ESI):
                     cpu.reg_write(reg, 0xbaad0000 + reg)
+                if tile is not None:
+                    cpu.reg_write(AX, 0xdead0000 | tile)
                 # Action choices after the first inherit the scaled byte offset.
                 scaled = path != 0 and slot != 0
                 stacked = mode in ('three', 'six') and not scaled
@@ -97,10 +115,10 @@ def check(exe, build):
             restored[address - base:address - base + len(body)] = body
             total += len(body)
             sites += len(refs)
-        assert (total, sites) == (468 if mode in ('three', 'six') else 456, 24) and original == restored
+        assert (total, sites) == (594 if mode in ('three', 'six') else 582, 24) and original == restored
         exercise(original, base, mode)
         exercise(bytes(restored), base, mode)
-    print('PASS: 3228 exact bytes, 168 LE sites, 672 sound choices on original and restored paths')
+    print('PASS: 4110 exact bytes, 168 LE sites, 672 direct and 728 switch cases on original and restored paths')
 
 
 if __name__ == '__main__':

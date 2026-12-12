@@ -18,15 +18,15 @@ class CoverageRanges(unittest.TestCase):
         retained = [row for row in suite.ROUTINES
                     if row[1] in ('fate/actor_profile_two_mode_four.asm',
                                   'fate/actor_profile_one_mode_four.asm')]
-        self.assertEqual(sum(row[4] for row in retained), 2 * (0x669 - 28 - 456 - 76 - 59))
+        self.assertEqual(sum(row[4] for row in retained), 2 * (0x669 - 28 - 582 - 76 - 59))
 
     def test_actor_action_partitions(self):
-        from actor_profile_sounds import OWNERS, placements
+        from actor_profile_sounds import OWNERS, placements, extent
         from verify_c_leaf import LEAVES, LEAF_CODE_SLICES
         from verify_c_suite import OBJECT_NAMES
 
         self.assertEqual(len(OWNERS), 7)
-        self.assertEqual(len(list(placements())), 105)
+        self.assertEqual(len(list(placements())), 49)
         for profile, mode, base, length in OWNERS:
             with self.subTest(profile=profile, mode=mode):
                 ranges = []
@@ -35,10 +35,10 @@ class CoverageRanges(unittest.TestCase):
                         offset, size = LEAVES[symbol]
                         self.assertEqual(offset, address + 0x25600)
                         self.assertEqual(OBJECT_NAMES[symbol], unit)
-                        self.assertEqual(LEAF_CODE_SLICES[symbol], (public, 0, size, size + 1))
+                        self.assertEqual(LEAF_CODE_SLICES[symbol], (public, 0, size, extent(public)))
                         ranges.append((address, size))
-                self.assertEqual(len(ranges), 15)
-                self.assertEqual(sum(n for _, n in ranges), 468 if mode in ('three', 'six') else 456)
+                self.assertEqual(len(ranges), 7)
+                self.assertEqual(sum(n for _, n in ranges), 594 if mode in ('three', 'six') else 582)
                 from actor_action_distances import placements as distances
                 checks = [(at, n) for _, at, n, _, _ in distances() if base <= at < base + length]
                 self.assertEqual(len(checks), 4)
@@ -51,7 +51,7 @@ class CoverageRanges(unittest.TestCase):
                 self.assertEqual(sum(n for _, n in state), expected[mode])
                 ranges.extend(state)
                 rows = [r for r in suite.ROUTINES if base <= r[3] < base + length]
-                self.assertEqual(len(rows), 19)
+                self.assertEqual(len(rows), 11)
                 ranges.extend(r[3:5] for r in rows)
                 cursor = base
                 for address, n in sorted(ranges):
@@ -279,11 +279,11 @@ class ActorAngleNormalizationSlices(unittest.TestCase):
             with self.subTest(name=name):
                 rows = sorted((row for row in ROUTINES if row[1] == source_path[4:]),
                               key=lambda row: row[3])
-                self.assertEqual(len(rows), 20)
+                self.assertEqual(len(rows), 12)
                 self.assertEqual(rows[0][0], name + '_before_angle_c')
                 self.assertEqual(rows[0][3:5], (base, start))
                 self.assertEqual(rows[1][3], base + start + 38)
-                self.assertEqual(sum(row[4] for row in rows), size - 38 - 468 - 80 - (60 if size == 1544 else 59))
+                self.assertEqual(sum(row[4] for row in rows), size - 38 - 594 - 80 - (60 if size == 1544 else 59))
                 for row in rows:
                     self.assertEqual(GROUP_SLICES[row[0]], (row[3] - base, size))
                 # 32 sound and distance fields plus six response fields move to C.

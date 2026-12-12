@@ -33680,8 +33680,17 @@ import actor_profile_sounds as _sounds
 for _symbol, _address, _public, _unit in _sounds.placements():
     _length = _sounds.size(_public)
     LEAVES[_symbol] = (_address + 0x25600, _length)
-    LEAF_CODE_SLICES[_symbol] = (_public, 0, _length, _length + 1)
-    if _public == 'emit_actor_sound_':
+    LEAF_CODE_SLICES[_symbol] = (_public, 0, _length, _sounds.extent(_public))
+    if _public.endswith('_dispatch_'):
+        # Four coordinate pairs and random calls, shared playback and the
+        # private fallthrough store. Check the private context too.
+        _fields = {_length - 4: ('play_sound_', True), _length + 9: ('_actor_has_fired', False)}
+        for _at in range(_length - 146, _length - 12, 34):
+            _fields[_at + 2] = ('_sprite_y', False)
+            _fields[_at + 8] = ('_sprite_x', False)
+            _fields[_at + 13] = ('random_value_', True)
+        LEAF_CONTEXT_FIXUPS[_public] = _fields
+    elif _public == 'emit_actor_sound_':
         LEAF_CONTEXT_FIXUPS[_public] = {8: ('play_sound_', True)}
     else:
         _prefix = _length - 32
