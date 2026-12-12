@@ -5,6 +5,11 @@ Use windowless DOSBox, serialize launches owned by this checkout, and confirm
 exit before another launch. Leave isolated builds for other repos alone.
 Skip gameplay smoke for the current restoration goal.
 
+Keep the [historical linker experiments](HISTORICAL-LINKING.md) separate
+from the accepted build. Spend roughly 80% of effort on source recovery
+and 20% on toolchain research. Record provisional ABI scaffolding and
+test natural unit boundaries before introducing new register constraints.
+
 ## Choosing a matching C implementation
 
 Use historical source and the pinned binary as complementary evidence; current

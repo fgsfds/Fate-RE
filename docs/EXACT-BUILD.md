@@ -36,6 +36,9 @@ Target offsets and their encoding widths come from the generated operands.
 The packer accounts for nine cross-page records and the implicit high zero
 byte of the final CRT relocation.
 
+See the [independent WLINK experiment](HISTORICAL-LINKING.md) for the
+separate source-only probe and the criteria for retiring the packer.
+
 ## Running the result
 
 Copy the demo directory, then replace `FATE.EXE` in that copy with the rebuilt

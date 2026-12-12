@@ -26,6 +26,13 @@ including inline assembly and 6,174 bytes of tables in assembly files.
 See the [restoration report](docs/C-RESTORATION-PROGRESS.md) for the
 measurement details and unresolved ranges.
 
+## Historical build
+
+The exact build currently uses a custom packer and relocation inventory.
+[Independent WLINK reproduction](docs/HISTORICAL-LINKING.md) is experimental.
+A source-built probe generates both relocations for one engine function
+automatically. The complete historical link remains open.
+
 ## Documentation
 
 - [Exact build and verification](docs/EXACT-BUILD.md)

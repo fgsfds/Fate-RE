@@ -9,3 +9,6 @@
   Run `python tools/restore.py validate --build work/<batch>` on frozen inputs.
   Report [inline assembly separately](docs/RECONSTRUCTION.md#inline-assembly-audit).
   Preserve source attribution and licenses.
+- Follow [historical build priorities](docs/HISTORICAL-LINKING.md).
+  Preserve symbolic OMF fixups. Keep experimental WLINK inputs independent
+  of the reference image and placement inventories.
