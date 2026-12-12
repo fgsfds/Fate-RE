@@ -9,11 +9,11 @@ from unicorn.x86_const import (
     UC_X86_REG_EDX, UC_X86_REG_EIP, UC_X86_REG_ESI, UC_X86_REG_ESP,
 )
 
+from bind_sprite_view import bind
 from check_start_hook import image
 from le_fixups import read_le_fixups
-from verify_c_leaf import bind_leaf_details, verify_leaf_relocations
+from verify_c_leaf import verify_leaf_relocations
 
-SYMBOL = 'update_sprite_view_'
 TILES, DISPATCH, ENTRY = 0x2a1ef, 0x2a257, 0x2a32b
 SIZE, BASE = 579, 0x80000
 STACK, STOP = 0x3e0000, 0x3ff000
@@ -27,8 +27,6 @@ OFFSETS = {
     '_view_sector_ceiling_shade': 0x27c3b4, '_view_sector_floor_shade': 0x27c3bc,
 }
 DATA = {name: BASE + offset for name, offset in OFFSETS.items()}
-TABLES = {'_directional_sprite_tiles': TILES, '_sprite_view_dispatch': DISPATCH}
-FUNCTIONS = {'getangle_': ANGLE}
 CAMERA, CURRENT, PRIOR = (25, 40), (100, -20, 200), (-300, 120, 200)
 OWNER, SECTOR, FRACTION, CLOCK = 7, 4, 32768, 18
 
@@ -37,11 +35,10 @@ def signed(value):
     return value - 0x100000000 if value & 0x80000000 else value
 
 
-def exercise(body, tables, count, tile, angle_value, status, mode, ceiling):
+def exercise(code, base, count, tile, angle_value, status, mode, ceiling, animation=0x45):
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
     cpu.mem_map(0x10000, 0x3f0000)
-    cpu.mem_write(TILES, tables)
-    cpu.mem_write(ENTRY, body)
+    cpu.mem_write(base, code)
     cpu.mem_write(ANGLE, b'\xc3')
     sprite = DATA['_temporary_view_sprites']
     start = pack('<iiiHHb7B4h6h', *CURRENT, 0x107, tile, -12, 2, 10, 0, 22, 24, 0, 0,
@@ -53,7 +50,7 @@ def exercise(body, tables, count, tile, angle_value, status, mode, ceiling):
         cpu.mem_write(DATA[field] + offset, pack(fmt, value))
 
     put('_view_sprite_count', '<i', count)
-    put('_view_tile_animation_flags', '<I', 0x45, 4 * tile)
+    put('_view_tile_animation_flags', '<I', animation, 4 * tile)
     put('_view_interpolation_modes', '<b', mode, status)
     put('_view_interpolation_fraction', '<i', FRACTION)
     put('_view_interpolation_clock', '<i', CLOCK)
@@ -74,7 +71,7 @@ def exercise(body, tables, count, tile, angle_value, status, mode, ceiling):
     for i, reg in enumerate(PRESERVED, 1):
         cpu.reg_write(reg, 0x88880000 | i)
     cpu.mem_write(STACK, pack('<I', STOP) + b'\xa5' * 16)
-    cpu.emu_start(ENTRY, STOP, count=3000)
+    cpu.emu_start(base + ENTRY - TILES, STOP, count=3000)
     assert cpu.reg_read(UC_X86_REG_EIP) == STOP
     assert cpu.reg_read(UC_X86_REG_ESP) == STACK + 4
     assert cpu.mem_read(STACK + 4, 16) == b'\xa5' * 16
@@ -95,7 +92,7 @@ def exercise(body, tables, count, tile, angle_value, status, mode, ceiling):
         if mirrored:
             direction = 8 - direction
         cstat = (cstat | 4) if mirrored else (cstat & ~4)
-        expected[14:16] = pack('<H', tile + direction * 6)
+        expected[14:16] = pack('<H', tile + direction * (1 + (animation & 63)))
     else:
         assert angles == []
     position = CURRENT
@@ -111,42 +108,49 @@ def exercise(body, tables, count, tile, angle_value, status, mode, ceiling):
     assert actual == bytes(expected), (unpack('<iiiHHb', actual[:17]), unpack('<iiiHHb', expected[:17]))
 
 
-def check(executable, obj, tables):
+def check(executable, obj):
     raw = TILES + 0x25600
-    assert len(tables) == ENTRY - TILES and tables == executable[raw:raw + len(tables)]
+    total = ENTRY - TILES + SIZE
+    code, data_refs, code_refs, calls = bind(obj)
+    assert len(code) == total and code == executable[raw:raw + total]
+    assert len(data_refs) == 14 and len(code_refs) == 55 and calls == {397: ANGLE}
     pointers = read_le_fixups(executable)['pointers']
+    verify_leaf_relocations(code, data_refs | code_refs, pointers, TILES, code_bindings=code_refs)
     destinations = (ORDINARY, *([DIRECTIONAL] * 52))
     assert tuple(pointers[DISPATCH + i * 4] for i in range(53)) == destinations
-    assert unpack('<53I', tables[DISPATCH - TILES:]) == tuple(target - 0x10000 for target in destinations)
-    code_refs = {}
-    code, refs = bind_leaf_details(obj, SYMBOL, OFFSETS, address=ENTRY, functions=FUNCTIONS,
-                                   absolute_code={name: value - 0x10000 for name, value in TABLES.items()},
-                                   code_bindings=code_refs)
-    raw = ENTRY + 0x25600
-    assert len(refs) == 16 and len(code_refs) == 2 and code == executable[raw:raw + SIZE]
-    verify_leaf_relocations(code, refs, pointers, ENTRY, code_bindings=code_refs)
-    linked, _ = bind_leaf_details(obj, SYMBOL, DATA, address=ENTRY, functions=FUNCTIONS,
-                                  absolute_code=TABLES, code_bindings={})
+    keys = unpack('<52H', code[:DISPATCH - TILES])
+    assert all(left > right for left, right in zip(keys, keys[1:]))
+
     mapped = image(executable)
-    original = bytes(mapped[ENTRY:ENTRY + SIZE])
-    loaded_tables = bytes(mapped[TILES:ENTRY])
+    original = bytes(mapped[TILES:ENTRY + SIZE])
+    linked = bind(obj, loaded=True)[0]
+    assert linked == original
+    moved_base = 0x150000
+    moved = bind(obj, loaded=True, base=moved_base)[0]
+    assert unpack('<53I', moved[DISPATCH - TILES:ENTRY - TILES]) == tuple(
+        target + moved_base - TILES for target in destinations)
+    masks = unpack('<11b', mapped[DATA['_view_interpolation_modes']:DATA['_view_interpolation_modes'] + 11])
+    assert set(masks) <= {-1, 0, 1, 3, 7, 15}
     cases = (
         (0, 2767, None, 0, -1, False),
         (1, 120, None, 3, -1, True),
         (1, 2767, 512, 0, -1, False),
         (1, 165, 1792, 3, -1, True),
         *((1, 120, None, 4, mode, False) for mode in (0, 1, 3, 7, 15)),
+        *((1, tile, (i % 8) * 256, 3, -1, i % 2, 0xc00000ff) for i, tile in enumerate(keys)),
+        *((1, 166, None, status, mask, True) for status, mask in enumerate(masks)),
+        (1, 165, 0, 5, 0, False, 0x80),
     )
-    for body in (original, linked):
+    for body, base in ((original, TILES), (linked, TILES), (moved, moved_base)):
         for inputs in cases:
-            exercise(body, loaded_tables, *inputs)
-    print(f'PASS: {SIZE} exact bytes, {len(refs)} LE relocations, 53 retained dispatch targets, {len(cases)} view scenarios')
+            exercise(body, base, *inputs)
+    print(f'PASS: {total} exact bytes, 69 LE relocations, 52 keys, 53 targets, '
+          f'{len(cases)} sprite scenarios at original and relocated addresses')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
     parser.add_argument('object', type=Path)
-    parser.add_argument('tables', type=Path)
     args = parser.parse_args()
-    check(args.executable.read_bytes(), args.object.read_bytes(), args.tables.read_bytes())
+    check(args.executable.read_bytes(), args.object.read_bytes())

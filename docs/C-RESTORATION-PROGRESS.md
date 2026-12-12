@@ -4,27 +4,31 @@ The 741,347-byte executable remains byte-identical to the pinned image, includin
 
 | Attribution | Bytes | CODE |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 328,678 | 79.268% |
-| Inline assembly in C objects | 19,994 | 4.822% |
-| Standalone assembly | 64,445 | 15.542% |
-| Unattributed instructions and tables | 1,522 | 0.367% |
+| Compiler-generated instructions | 328,830 | 79.305% |
+| Inline assembly in C objects | 19,842 | 4.785% |
+| Standalone assembly instructions | 59,063 | 14.244% |
+| Assembly tables and alignment | 5,066 | 1.222% |
+| Compiler tables and alignment | 741 | 0.179% |
+| Unmeasured instructions | 1,097 | 0.265% |
 
-The C inventory covers 13,613 placements and 350,194 bytes (84.46%). The marker audit measured 13,555 placements. The 58 unresolved placements cover 1,097 bytes, and non-routine C spans account for another 425 bytes.
+The C inventory covers 13,613 placements and 350,510 bytes (84.53%). The marker audit measured 13,555 placements. The 58 unresolved placements cover 1,097 bytes, and compiler tables and alignment account for another 741 bytes.
 
-Remaining assembly including inline assembly totals 84,439 bytes (20.364%). Including unattributed ranges gives 85,961 bytes (20.732%). After excluding 5,382 bytes of tables and alignment, 79,057 bytes (19.066%) are assembly instructions in CODE. This includes 768 bytes of indexed interrupt thunks. The two real-mode handlers in DATA contain another 263 instruction bytes.
+Remaining assembly including inline assembly totals 83,971 bytes (20.252%). If all unmeasured instructions were assembly, the upper bound would be 85,068 bytes (20.516%). After excluding 5,066 bytes of tables and alignment, 78,905 bytes (19.030%) are assembly instructions in CODE. This includes 768 bytes of indexed interrupt thunks. The two real-mode handlers in DATA contain another 263 instruction bytes.
 
-The [component inventory](BINARY-DEPENDENCIES.md#component-inventory) groups the 79,057 instruction bytes by next step. The totals refer to the current implementation. Alternative vendor and engine inputs earn no credit here.
+The [component inventory](BINARY-DEPENDENCIES.md#component-inventory) groups the 78,905 instruction bytes by next step. The totals refer to the current implementation. Alternative vendor and engine inputs earn no credit here.
 
 | Assembly work | CODE bytes |
 | --- | ---: |
-| Review Fate code for C restoration | 11,730 |
+| Review Fate code for C restoration | 11,578 |
 | Review Build C-origin modules for source restoration | 27,444 |
 | Qualify historical library members | 15,538 |
 | Identify the provider before rewriting | 17,122 |
 | Preserve supported original assembly | 7,221 |
 | Investigate origin | 2 |
 
-Since the audit at `2195367`, 4,284 fewer measured inline bytes and 51,994 fewer standalone bytes remain. These net changes include attribution updates.
+Since the audit at `2195367`, 4,436 fewer measured inline bytes and 52,310 fewer standalone bytes remain. These net changes include attribution updates.
+
+The [sprite view](../src/fate/sprite_view.c) matches all 895 bytes under Watcom 10.0a and 10.5. Its C switch generates 52 tile IDs and 53 jump targets, replacing 316 bytes of NASM tables. The 579-byte routine keeps all 397 previously compiler-generated instruction bytes and adds 152 more. The two `klabs` and three `mulscale16` operations account for the remaining 30 inline bytes. Empty register constraints still guide Watcom's instruction scheduling. The [fixture](../tools/check_update_sprite_view.py) verifies all 69 LE pointers, the call to `getangle` and 73 scenarios at the original and relocated addresses.
 
 The [terminal and inventory defaults](../src/fate/terminal_and_inventory_defaults.c) supply 3,864 initialized DATA bytes under Watcom 10.0a and 10.5. They replace the same NASM block without changing CODE coverage. The terminal scan shares the 24-byte [record definition](../src/fate/terminal.h) with the table for all 26 boards. The [board writer](../src/fate/save_board_sprites.c) now references the same animation count as the animation routines. All 56 LE references into the block and all 11 public offsets match. The meaning of the unreferenced word after the release timer remains unknown.
 

@@ -65,8 +65,17 @@ def verified_switch_tables(inventory, filename, obj):
     segment, base = placement.pop()
     if not segment or segments[segment]['cls'] != 'CODE':
         raise ValueError('Switch tables do not belong to a CODE section')
-    return tuple((segment, int(row['raw_offset'], 16) - base, row['bytes'])
-                 for row in table_rows)
+    keys = {int(row['raw_offset'], 16) + row['bytes']: row['bytes']
+            for row in inventory['non_routine_code_spans']
+            if row['object'] == filename and row['kind'] == 'compiler-generated switch keys'}
+    result = []
+    for row in table_rows:
+        address = int(row['raw_offset'], 16)
+        extent = (segment, address - base, row['bytes'])
+        result.append(extent + (keys.pop(address),) if address in keys else extent)
+    if keys:
+        raise ValueError('Switch keys must immediately precede their table')
+    return tuple(result)
 
 
 # Splitting a marked helper is allowed only for this completely frozen context.

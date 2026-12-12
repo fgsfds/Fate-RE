@@ -1,6 +1,7 @@
 import unittest
 
-from bind_melee_group import bind_switch_groups
+from bind_melee_group import bind_switch_group, bind_switch_groups
+from compare_watcom_markers import compare
 from test_match_objects import record
 
 
@@ -48,6 +49,61 @@ class SwitchGroupBindings(unittest.TestCase):
     def test_rejects_table_target_in_next_function(self):
         with self.assertRaisesRegex(ValueError, 'inside its function'):
             self.bind(fixture(first_target=16))
+
+
+class SparseSwitchBindings(unittest.TestCase):
+    @staticmethod
+    def fixture(*, first_target=16, table=4, sites=(4, 8, 12, 22, 37),
+                marked=False, keys=2, count=3, key_offset=0):
+        # Two 16-bit keys, a default, two cases, then the scan and jump references.
+        offset = lambda n: n.to_bytes(4, 'little')
+        code = offset(keys) + offset(first_target) + offset(41) * 2
+        code += b'\xb9' + offset(count) + b'\xbf' + offset(key_offset)
+        code += bytes.fromhex('66 8b 46 0e f2 66 af 2e ff 24 8d') + offset(table)
+        code += b'\xf1\xc3\xf4' if marked else b'\xc3'
+        blob = record(0x96, b'\x05_TEXT\x04CODE\x04FLAT')
+        blob += record(0x99, b'\x69' + offset(len(code)) + b'\x01\x02\x00')
+        blob += record(0x9a, b'\x03')
+        blob += record(0xa1, b'\x01' + offset(0) + code)
+        blob += record(0x91, b'\x00\x01\x05first' + offset(16) + b'\x00')
+        return blob + record(0x9d, b''.join(bytes((0xe4, site, 0x14, 1, 1)) for site in sites))
+
+    def bind(self, blob, *, keys=2, loaded=False):
+        return bind_switch_group(blob, base=BASE, loaded=loaded, symbol='first',
+                                 prefix_size=16, word_keys=keys, data_targets={}, call_targets={})
+
+    def test_keys_stay_literal_and_both_addresses_relocate(self):
+        for loaded in (True, False):
+            code, data, refs, calls = self.bind(self.fixture(), loaded=loaded)
+            base = BASE if loaded else BASE - 0x10000
+            self.assertEqual(code[:4], bytes.fromhex('02 00 00 00'))
+            self.assertEqual(refs, {4: base + 16, 8: base + 41, 12: base + 41, 22: base, 37: base + 4})
+            self.assertEqual((data, calls), ({}, {}))
+
+    def test_markers_preserve_scan_keys_and_case_targets(self):
+        verified = ((1, 4, 12, 4),)
+        result = compare(self.fixture(), self.fixture(marked=True), 'first', verified)
+        self.assertEqual(result, (26, 1, [(25, 26)], [], 1))
+        for change in (dict(keys=3), dict(first_target=41), dict(key_offset=4),
+                       dict(count=4), dict(sites=(4, 8, 12, 37))):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                compare(self.fixture(), self.fixture(marked=True, **change), 'first', verified)
+        with self.assertRaises(ValueError):
+            compare(self.fixture(), self.fixture(marked=True), 'first', ((1, 4, 12),))
+
+    def test_rejects_malformed_key_or_dispatch_layout(self):
+        with self.assertRaisesRegex(ValueError, 'key count'):
+            self.bind(self.fixture(), keys=1)
+        with self.assertRaisesRegex(ValueError, 'fixup in switch keys'):
+            self.bind(self.fixture(sites=(0, 4, 8, 12, 22, 37)))
+        with self.assertRaisesRegex(ValueError, 'table slots'):
+            self.bind(self.fixture(sites=(4, 8, 22, 37)))
+        with self.assertRaisesRegex(ValueError, 'table start'):
+            self.bind(self.fixture(table=0))
+        with self.assertRaisesRegex(ValueError, 'Swapped'):
+            self.bind(self.fixture(table=0, key_offset=4))
+        with self.assertRaisesRegex(ValueError, 'inside its function'):
+            self.bind(self.fixture(first_target=12))
 
 
 class CompanionBindings(unittest.TestCase):

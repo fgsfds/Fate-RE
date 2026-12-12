@@ -1165,19 +1165,6 @@ DATA_OFFSETS.update({
     '_final_visibility_dirty': 0x2891d8,
     '_final_walls': 0x2310a0,
 })
-LEAVES['update_sprite_view_'] = (0x4f92b, 579)
-DATA_OFFSETS.update({
-    '_temporary_view_sprites': 0x2710a0,
-    '_view_tile_animation_flags': 0x1ed3a0,
-    '_view_interpolation_modes': 0x3ccb,
-    '_view_previous_positions': 0x20a2c,
-    '_view_interpolation_fraction': 0x770bc,
-    '_view_interpolation_clock': 0x770d4,
-    '_view_sprite_count': 0x287e84,
-    '_view_sector_ceiling_flags': 0x27c3ac,
-    '_view_sector_ceiling_shade': 0x27c3b4,
-    '_view_sector_floor_shade': 0x27c3bc,
-})
 LEAVES['initialize_board_entry_'] = (0x5374f, 293)
 LEAVES['board_entry_palette_1_'] = (0x53874, 26)
 LEAVES['board_entry_palette_2_'] = (0x5388e, 26)
@@ -4412,8 +4399,6 @@ def verify_leaf_relocations(code, bindings, pointers, address, *, code_bindings=
 CODE_OFFSETS['_clearallviews_dispatch_table'] = 0x4d08a
 CODE_OFFSETS['_route_navigation_dispatch'] = 0xd38a
 CODE_OFFSETS['_pan_dispatch'] = 0x1e5e
-CODE_OFFSETS['_directional_sprite_tiles'] = 0x1a1ef
-CODE_OFFSETS['_sprite_view_dispatch'] = 0x1a257
 CODE_OFFSETS['_board_player_palette_dispatch'] = 0x1e133
 FUNCTION_ADDRESSES.update({
     'pan_check_count_': 0x11f76,

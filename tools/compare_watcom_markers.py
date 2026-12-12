@@ -71,10 +71,12 @@ class JumpTable:
     offset: int
     dispatch_field: int
     targets: tuple
+    key_field: int | None = None
+    keys: bytes = b''
 
 
-def switch_layout(blob, verified_sizes, expected_offsets=None):
-    """Recognize only direct-indexed, FLAT same-CODE-segment switch tables."""
+def switch_layout(blob, verified_sizes, expected_offsets=None, *, key_sizes=None):
+    """Recognize FLAT same-CODE-segment switches with optional word-key scans."""
     segments, publics = read_object(blob)
     flat = flat_frame_groups(blob)
     fixes = read_fixups(blob)
@@ -104,11 +106,12 @@ def switch_layout(blob, verified_sizes, expected_offsets=None):
         if tuple(sorted((seg, off) for seg, _, off in dispatches)) != tuple(sorted(expected_offsets)):
             raise ValueError('Switch dispatch targets differ from verified table inventory')
         verified_sizes = tuple(verified_sizes[(seg, off)] for seg, _, off in dispatches)
+        key_sizes = tuple((key_sizes or {}).get((seg, off), 0) for seg, _, off in dispatches)
 
     extents={(segment,offset):size for (segment,_,offset),size in zip(dispatches,verified_sizes)}
     if len(extents)!=len(dispatches):raise ValueError('Duplicate switch table dispatch')
     tables = []
-    for (segment, field, offset), size in zip(dispatches, verified_sizes):
+    for i, ((segment, field, offset), size) in enumerate(zip(dispatches, verified_sizes)):
         if size<=0 or size % 4 or offset % 4 or offset + size > len(segments[segment]['data']):
             raise ValueError('Invalid switch table extent')
         following_public = min((off for seg, off, _ in publics if seg == segment and off >= offset),
@@ -127,14 +130,32 @@ def switch_layout(blob, verified_sizes, expected_offsets=None):
         if (sorted(fix.offset for fix in table_fixes) != list(range(offset, offset + size, 4))
                 or not all(local_dword(fix) for fix in table_fixes)):
             raise ValueError('Switch table relocation fields differ')
-        tables.append(JumpTable(segment, offset, field, tuple(
-            word(segment, site) for site in range(offset, offset + size, 4)
-        )))
+        targets = tuple(word(segment, site) for site in range(offset, offset + size, 4))
+        key_size = key_sizes[i] if key_sizes else 0
+        key_field, keys = None, b''
+        if key_size:
+            # mov ecx,N+1 / mov edi,keys / mov ax,[...] / repne scasw /
+            # jmp cs:[ecx*4+targets]. Slot zero is the default.
+            code = segments[segment]['data']
+            start = offset - key_size
+            if (key_size != 2 * (len(targets) - 1) or start < 0 or
+                    code[field - 7:field] != bytes.fromhex('f2 66 af 2e ff 24 8d')):
+                raise ValueError('Invalid word-key switch scan')
+            if any(f.segment == segment and f.offset < offset and f.offset + f.width > start
+                   for f in fixes):
+                raise ValueError('Relocation in switch keys')
+            loads = [f.offset for f in fixes if f.segment == segment and local_dword(f)
+                     and offset + size < f.offset < field - 7 and word(segment, f.offset) == start
+                     and code[f.offset - 6:f.offset] == b'\xb9' + len(targets).to_bytes(4, 'little') + b'\xbf']
+            if len(loads) != 1:
+                raise ValueError('Expected one load of the switch keys')
+            key_field, keys = loads[0], bytes(code[start:offset])
+        tables.append(JumpTable(segment, offset, field, targets, key_field, keys))
 
-    intervals = sorted((t.segment, t.offset, t.offset + 4 * len(t.targets)) for t in tables)
+    intervals = sorted((t.segment, t.offset - len(t.keys), t.offset + 4 * len(t.targets)) for t in tables)
     if any(a[0] == b[0] and a[2] > b[1] for a, b in zip(intervals, intervals[1:])):
         raise ValueError('Switch tables overlap')
-    if any(t.segment == seg and t.offset <= field < t.offset + 4 * len(t.targets)
+    if any(t.segment == seg and t.offset - len(t.keys) <= field < t.offset + 4 * len(t.targets)
            for t in tables for seg, field, _ in dispatches):
         raise ValueError('Switch dispatch field overlaps table data')
     return tuple(tables)
@@ -146,7 +167,8 @@ def decode(blob, symbol, marked, tables=()):
     segment, start = next((seg, off) for seg, off, name in publics if name == symbol)
     stop = min((off for seg, off, name in publics if seg == segment and off > start),
                default=len(segments[segment]['data']))
-    table_stop = min((t.offset for t in tables if t.segment == segment and start <= t.offset < stop),
+    table_stop = min((t.offset - len(t.keys) for t in tables
+                      if t.segment == segment and start <= t.offset < stop),
                      default=stop)
     literal_sites = {}
     if symbol in LEAF_CONTEXT_LITERALS:
@@ -227,6 +249,11 @@ def decode(blob, symbol, marked, tables=()):
             raise ValueError('Fixup spans opcode or marker boundary')
         if item.target[0] == 2:
             target = externals[item.target[1]]
+        elif any(t.segment == segment and t.key_field == item.offset for t in tables):
+            if insn.size != 5 or insn.bytes[0] != 0xbf or site != insn.address + 1:
+                raise ValueError('Switch key pointer is not a mov edi instruction')
+            target = ('keys', next(i for i, t in enumerate(tables)
+                                   if t.segment == segment and t.key_field == item.offset))
         elif site in literal_sites:
             if (item.target != (0, segment) or insn.size != 5
                     or insn.bytes[0] != 0xbe or site != insn.address+1):
@@ -328,9 +355,16 @@ def branch_target_pair(ordinary, marked, symbol, base, probe, before, after,
 def compare(ordinary, marked, symbol, verified_tables=(), *, invocation_ranges=None, linked_end=None):
     ordinary_tables, marked_tables = (), ()
     if verified_tables:
-        sizes = {(segment, offset): size for segment, offset, size in verified_tables}
-        ordinary_tables = switch_layout(ordinary, sizes, tuple(sizes))
-        marked_tables = switch_layout(marked, tuple(4 * len(t.targets) for t in ordinary_tables))
+        sizes, keys = {}, {}
+        for seg, off, size, *prefix in verified_tables:
+            if (seg, off) in sizes or len(prefix) > 1:
+                raise ValueError('Invalid switch inventory extent')
+            sizes[seg, off] = size
+            if prefix:
+                keys[seg, off] = prefix[0]
+        ordinary_tables = switch_layout(ordinary, sizes, tuple(sizes), key_sizes=keys)
+        marked_tables = switch_layout(marked, tuple(4 * len(t.targets) for t in ordinary_tables),
+                                      key_sizes=tuple(len(t.keys) for t in ordinary_tables))
     base = decode(ordinary, symbol, False, ordinary_tables)
     probe = decode(marked, symbol, True, marked_tables)
     if len(base.instructions) != len(probe.instructions):
@@ -362,12 +396,14 @@ def compare(ordinary, marked, symbol, verified_tables=(), *, invocation_ranges=N
         elif any(isinstance(ref[5], tuple) for ref in base.references.get(index, ())):
             if len(base.references[index]) != 1:
                 raise ValueError('Ambiguous switch dispatch instruction')
-            slot = base.references[index][0][5][1]
+            kind, slot = base.references[index][0][5]
             a = ordinary_tables[slot]
             b = marked_tables[slot]
             target_a = tuple(base.positions.get(target - base.offset, -1) for target in a.targets)
             target_b = tuple(probe.positions.get(target - probe.offset, -1) for target in b.targets)
-            unchanged = (original.bytes[:4] == counting.bytes[:4] and target_a == target_b
+            opcode_size = 1 if kind == 'keys' else 4
+            unchanged = (original.bytes[:opcode_size] == counting.bytes[:opcode_size]
+                         and a.keys == b.keys and target_a == target_b
                          and all(0 <= entry < len(base.instructions) for entry in target_a))
         else:
             unchanged = original.bytes == counting.bytes

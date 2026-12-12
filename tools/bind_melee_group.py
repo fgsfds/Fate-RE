@@ -23,15 +23,17 @@ def bind(blob, loaded=False, base=BASE):
                              prefix_size=32, data_targets=DATA, call_targets=FUNCTIONS)
 
 
-def bind_switch_group(blob, *, base, loaded, symbol, prefix_size, data_targets, call_targets):
+def bind_switch_group(blob, *, base, loaded, symbol, prefix_size, data_targets, call_targets,
+                      word_keys=0):
     """Bind a single Watcom function with a leading same-segment switch table."""
     return bind_switch_groups(blob, base=base, loaded=loaded,
                               tables=((0, prefix_size, None, symbol),),
+                              word_keys={0: word_keys} if word_keys else {},
                               data_targets=data_targets, call_targets=call_targets)
 
 
-def bind_switch_groups(blob, *, base, loaded, tables, data_targets, call_targets):
-    """Bind adjacent publics; a zero prefix marks an ordinary companion."""
+def bind_switch_groups(blob, *, base, loaded, tables, data_targets, call_targets, word_keys=None):
+    """Bind adjacent publics. Optional word-key counts are indexed by prefix start."""
     segments, publics = read_object(blob)
     if publics != [(1, start + size, symbol) for start, size, _, symbol in tables]:
         raise ValueError('Unexpected switch-group public layout')
@@ -82,17 +84,39 @@ def bind_switch_groups(blob, *, base, loaded, tables, data_targets, call_targets
            for start, size, end in pairs):
         raise ValueError('Invalid switch-group table/function extent')
     pairs = [row for row in pairs if row[1]]
-    table_slots = {site for start, size, _ in pairs for site in range(start, start + size, 4)}
-    if len(code_refs) != len(table_slots) + len(pairs) or table_slots - code_refs.keys():
-        raise ValueError('Expected generated table slots and one dispatch pointer per table')
+    # A sparse switch scans N word keys followed by N + 1 dword targets.
+    # The default is slot zero. The scan and the indirect jump each have a
+    # CODE fixup, whereas a dense switch only needs the indirect jump.
+    word_keys = word_keys or {}
+    if word_keys.keys() - {start for start, _, _ in pairs}:
+        raise ValueError('Unknown switch key table')
+    layouts = []
+    for start, size, end in pairs:
+        count = word_keys.get(start, 0)
+        jump = start + 2 * count
+        if count and (count < 0 or size != 2 * count + 4 * (count + 1)):
+            raise ValueError('Invalid switch key count')
+        if occupied.intersection(range(start, jump)):
+            raise ValueError('Unexpected fixup in switch keys')
+        layouts.append((start, jump, start + size, end))
+    table_slots = {site for _, jump, entry, _ in layouts for site in range(jump, entry, 4)}
+    expected_refs = len(table_slots) + sum(1 + (start != jump) for start, jump, _, _ in layouts)
+    if len(code_refs) != expected_refs or table_slots - code_refs.keys():
+        raise ValueError('Expected generated table slots and dispatch pointers')
     internal_base = base - (0 if loaded else 0x10000)
     dispatches = code_refs.keys() - table_slots
-    for start, size, end in pairs:
-        entry = start + size
+    for start, jump, entry, end in layouts:
         if any(not internal_base + entry <= code_refs[site] < internal_base + end
-               for site in range(start, entry, 4)):
+               for site in range(jump, entry, 4)):
             raise ValueError('Switch table target is not inside its function')
-        dispatch = {site for site in dispatches if entry <= site < end}
-        if len(dispatch) != 1 or code_refs[next(iter(dispatch))] != internal_base + start:
+        targets = sorted(code_refs[site] - internal_base for site in dispatches if entry <= site < end)
+        if targets != sorted({start, jump}):
             raise ValueError('Switch dispatch does not target its table start')
+        if start != jump:
+            # Distinguish the scan base in EDI from the jump base indexed by ECX.
+            for site in dispatches:
+                if entry <= site < end:
+                    prefix = b'\xbf' if code_refs[site] == internal_base + start else bytes.fromhex('2e ff 24 8d')
+                    if code[site - len(prefix):site] != prefix:
+                        raise ValueError('Swapped or malformed switch pointers')
     return bytes(code), data_refs, code_refs, calls

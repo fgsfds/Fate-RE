@@ -4947,9 +4947,6 @@ NON_ROUTINE_UNITS = [
     ('grid_view_dispatch', 'fate/gameplay_frame.asm', 'gameplay_frame.bin', 0x2c44d, 64,
      {0: 0x2c8d2, 4: 0x2c8df, 8: 0x2c8ee, 12: 0x2c8fb, 16: 0x2c90c, 20: 0x2c919, 24: 0x2c928, 28: 0x2c935, 32:
       0x2c946, 36: 0x2c953, 40: 0x2c959, 44: 0x2c966, 48: 0x2c970, 52: 0x2c981, 56: 0x2c98d, 60: 0x2c995}),
-    ('directional_sprite_tiles', 'fate/sprite_view.asm', 'sprite_view.bin', 0x2a1ef, 104, {}),
-    ('sprite_view_dispatch', 'fate/sprite_view.asm', 'sprite_view.bin', 0x2a257, 212,
-     {0: 0x2a3df, **{4 * i: 0x2a35e for i in range(1, 53)}}),
     ('encounter_save_ebp', 'fate/level_encounter.asm', 'level_encounter.bin', 0x1df33, 1, {}),
     ('encounter_restore_ebp', 'fate/level_encounter.asm', 'level_encounter.bin', 0x1e416, 1, {}),
     ('level_encounter_spawn_positions', 'fate/level_encounter.asm', 'level_encounter.bin', 0x1de8e, 128, {}),
@@ -5296,8 +5293,6 @@ GROUP_SLICES = {
     'quadrant_view_dispatch': (0, 3456),
     'grid_view_dispatch': (16, 3456),
     'render_gameplay_frame': (80, 3456),
-    'directional_sprite_tiles': (0, 316),
-    'sprite_view_dispatch': (104, 316),
     'level_encounter_spawn_positions': (0, 759),
     'level_encounter_spawn_counts': (128, 759),
     'encounter_spawn_prefix': (161, 759),

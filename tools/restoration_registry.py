@@ -74,6 +74,10 @@ def switch_groups():
         ('brdsp', 'bind_level_script_dispatch', [(0, 100, None, table, 25),
                                                 (100, None, 'update_board_actors_and_script_', None, 9)],
          (8, 26, 26)),
+        ('sprview', 'bind_sprite_view', [(0, 104, None, 'compiler-generated switch keys', 0),
+                                       (104, 316, None, table, 53),
+                                       (316, None, 'update_sprite_view_', None, 16)],
+         (14, 55, 1)),
     )
     rows = {}
     for name, module_name, parts, counts in specs:
