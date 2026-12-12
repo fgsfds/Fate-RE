@@ -4754,20 +4754,6 @@ ROUTINES = [
       2944: 0xfdef0, 2952: 0xfdef0, 2967: 0xf497c, 2975: 0xf496c, 2987: 0x2840c8, 3012: 0xf494c, 3024: 0x2840c6,
       3038: 0xfdeca, 3054: 0x9cf6c, 3060: 0xfdeca, 3107: 0xa0a2c, 3123: 0x2840a0, 3147: 0x21028a, 3155: 0xdacfc,
       3167: 0x83cf2, 3173: 0xf70b8, 3179: 0x83cea, 3185: 0x83cee, 3190: 0x83cf6}),
-    ('interact_with_sector_sprites', 'fate/sprite_interaction.asm', 'sprite_interaction.bin', 0x2949c, 2104,
-     {20: 0x309154, 37: 0x30891e, 53: 0x279ca0, 67: 0x2840ac, 89: 0x2840a0, 95: 0xdad9c, 111: 0x2840a4,
-      117: 0xdad5c, 145: 0x2840ae, 151: 0x2840a8, 159: 0x274020, 174: 0xdad1c, 203: 0x2840c8, 224: 0xf29dc,
-      239: 0x2840ae, 936: 0x2840ae, 977: 0x83b9d, 991: 0x83b9d, 1040: 0x82261, 1068: 0x82038, 1081: 0x82038,
-      1109: 0x8203a, 1122: 0x8203a, 1130: 0x8203c, 1143: 0x8203c, 1171: 0xe319c, 1223: 0xe319c, 1260: 0xe319c,
-      1303: 0x82263, 1320: 0x82263, 1337: 0x8225d, 1351: 0x8225d, 1380: 0x8225d, 1392: 0x8225d, 1419: 0x8225d,
-      1435: 0x8225d, 1464: 0x82279, 1473: 0xf70c8, 1483: 0x82269, 1493: 0xf70c8, 1499: 0x82279, 1516: 0x82279,
-      1532: 0x8227b, 1541: 0xf70c8, 1551: 0x8226b, 1562: 0xf70c8, 1572: 0x8227b, 1589: 0x8227b, 1608: 0x8227b,
-      1617: 0xf70c8, 1627: 0x8226b, 1638: 0xf70c8, 1654: 0x8227b, 1668: 0x8227b, 1687: 0x8227d, 1696: 0xf70c8,
-      1706: 0x8226d, 1717: 0xf70c8, 1733: 0x8227d, 1749: 0x8227d, 1768: 0x8227d, 1777: 0xf70c8, 1787: 0x8226d,
-      1798: 0xf70c8, 1814: 0x8227d, 1831: 0x8227d, 1843: 0x82269, 1852: 0xf70c8, 1861: 0xf70c8, 1876: 0x82279,
-      1893: 0x82279, 1905: 0x82269, 1917: 0x8226b, 1926: 0xf70c8, 1935: 0xf70c8, 1956: 0x8227b, 1968: 0x8226b,
-      1975: 0x8227b, 1994: 0x8226d, 2003: 0xf70c8, 2012: 0xf70c8, 2033: 0x8227d, 2045: 0x8226d, 2052: 0x8227d}),
-
     ('configure_text_rows_in_text_mode', 'runtime/graphics_text_rows.asm', 'graphics_text_rows.bin', 0x70f1d, 324,
      {12: 0x30920c, 53: 0x30920e, 89: 0x30920c, 203: 0x96c66, 215: 0x30920e, 315: 0x96c66}),
     ('configure_text_rows_in_graphics_mode', 'runtime/graphics_text_rows.asm', 'graphics_text_rows.bin', 0x71061, 238,
@@ -6036,13 +6022,6 @@ DATA_POINTER_SITES = {
      3105, 3133, 3139, 3150, 3162, 3172, 3178, 3251, 3269, 3278, 3300, 3309, 3324, 3367, 3400, 3415, 3434, 3443,
      3458, 3464, 3474, 3481, 3496, 3502, 3512, 3519, 3525, 3543, 3549, 3557),
 
-    'interact_with_sector_sprites': (20, 37, 53, 67, 89, 95, 111, 117, 145, 151, 159, 174,
-                                     203, 224, 239, 936, 977, 991, 1040, 1068, 1081, 1109, 1122, 1130,
-                                     1143, 1171, 1223, 1260, 1303, 1320, 1337, 1351, 1380, 1392, 1419, 1435,
-                                     1464, 1473, 1483, 1493, 1499, 1516, 1532, 1541, 1551, 1562, 1572, 1589,
-                                     1608, 1617, 1627, 1638, 1654, 1668, 1687, 1696, 1706, 1717, 1733, 1749,
-                                     1768, 1777, 1787, 1798, 1814, 1831, 1843, 1852, 1861, 1876, 1893, 1905,
-                                     1917, 1926, 1935, 1956, 1968, 1975, 1994, 2003, 2012, 2033, 2045, 2052),
     'prepare_loaded_board': (22, 28, 34, 40, 46, 52, 64, 82, 90, 101, 117, 122,
                                127, 132, 137, 191, 228, 271, 311, 359, 366, 377, 384, 392,
                                399, 406, 413, 426, 433, 440, 448, 456, 467, 474, 481, 489,
@@ -7013,21 +6992,6 @@ for _a,_b in _taken+[(_size,_size)]:
         DATA_POINTER_SITES[_symbol]=tuple(site-_cursor for site in _data if _cursor<=site<_a)
     _cursor=_b
 
-
-# The C prefix is independently bound; retain every surrounding ASM byte.
-_original=next(row for row in ROUTINES if row[0]=='interact_with_sector_sprites')
-ROUTINES.remove(_original)
-_name,_source,_file,_base,_size,_fields=_original
-_offset,_group=GROUP_SLICES.pop(_name,(0,_size));_data=DATA_POINTER_SITES.pop(_name,())
-if (_base,_size)!=(0x2949c,2104):raise ValueError('Unexpected sprite interaction routine')
-for _a,_b in ((0,0x8e),(0xbb,_size)):
-    if any(site<bound<site+4 for site in _fields for bound in (_a,_b)):
-        raise ValueError('Sprite interaction split divides a fixup')
-    _symbol='interact_with_sector_sprites_'+format(_a,'x')
-    ROUTINES.append((_symbol,_source,_file,_base+_a,_b-_a,
-                     {site-_a:target for site,target in _fields.items() if _a<=site<_b}))
-    GROUP_SLICES[_symbol]=(_offset+_a,_group)
-    DATA_POINTER_SITES[_symbol]=tuple(site-_a for site in _data if _a<=site<_b)
 
 _original=next(row for row in ROUTINES if row[0]=='spritevline_')
 ROUTINES.remove(_original)

@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13471,
-  "unique_code_bytes": 337838,
-  "le_pointers": 19557,
+  "routines": 13470,
+  "unique_code_bytes": 339897,
+  "le_pointers": 19637,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -55690,24 +55690,14 @@
       "le_pointers": 5
     },
     {
-      "symbol": "interact_vertical_prefix_",
-      "object": "spihit.obj",
-      "object_sha256": "cffd1e70eff35e712f42af45495c1b43a94cc866668bcde458aa80da8a564bd9",
-      "sha256": "7a3271cb27b0936ca5632cdc37af418db490023a1dcac9128a66c16a64715525",
-      "raw_offset": "0x4eb2a",
-      "loaded_address": "0x2952a",
-      "bytes": 43,
-      "le_pointers": 4
-    },
-    {
-      "symbol": "sprite_interaction_vertical_distance_test_",
-      "object": "intabs.obj",
-      "object_sha256": "f5bc4175252d8af145b43367100674adeee99d6113c098f13eec5e52fc43af20",
-      "sha256": "043b5c16f0c4129abe8ea534766c2117090a2f144dcc6fe6f25719f50ea562e1",
-      "raw_offset": "0x4eb55",
-      "loaded_address": "0x29555",
-      "bytes": 2,
-      "le_pointers": 0
+      "symbol": "interact_with_sector_sprites_",
+      "object": "pickup.obj",
+      "object_sha256": "d244c90ebf4b9355c65e1b2d24af98316af108b483099921ad9f83a5765d1abb",
+      "sha256": "a08f30540860896e69180c1f43094f1d3612190cdde1b0f08244ccbc22311a33",
+      "raw_offset": "0x4ea9c",
+      "loaded_address": "0x2949c",
+      "bytes": 2104,
+      "le_pointers": 84
     },
     {
       "symbol": "weapon_animation_29cd4_",

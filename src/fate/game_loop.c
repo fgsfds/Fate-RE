@@ -1,5 +1,5 @@
 /* Frame-loop orchestration at loaded0x3b496; subsystem roles remain provisional. */
-#pragma pack(push, 1)
+#pragma pack(1)
 typedef struct {
     short wallptr, wallnum;
     char remainder[36];
@@ -9,7 +9,7 @@ typedef struct {
     short point2, nextwall, nextsector;
     char remainder[18];
 } LoopWall;
-#pragma pack(pop)
+#pragma pack()
 extern char loop_running, loop_exit;
 extern short loop_candidate, loop_request_a, loop_request_b, loop_candidate_b;
 extern short loop_toggle_a, loop_toggle_b, loop_skip_neighbors, loop_sector, loop_scale;
@@ -18,7 +18,8 @@ extern volatile long totalclock;
 extern LoopSector sector[];
 extern LoopWall wall[];
 extern void loop_poll(void), loop_process(void), loop_special(void);
-extern void loop_mark(long, short), loop_render(void), loop_timing(long, long), loop_finish(void);
+extern void interact_with_sector_sprites(short, short);
+extern void loop_render(void), loop_timing(long, long), loop_finish(void);
 
 void game_loop(void)
 {
@@ -45,11 +46,11 @@ void game_loop(void)
         }
         if ((long)loop_request_b == 3) loop_special();
         if (!loop_skip_neighbors) {
-            loop_mark(0, loop_sector);
+            interact_with_sector_sprites(0, loop_sector);
             start = sector[loop_sector].wallptr;
             end = start + sector[loop_sector].wallnum;
             for (i = start, cursor = &wall[i]; i < end; i++, cursor++)
-                if (cursor->nextsector >= 0) loop_mark(0, cursor->nextsector);
+                if (cursor->nextsector >= 0) interact_with_sector_sprites(0, cursor->nextsector);
         }
         loop_render();
         loop_timing((long)loop_scale, (totalclock-main_state_b)*21845);

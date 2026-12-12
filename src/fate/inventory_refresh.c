@@ -1,14 +1,14 @@
-extern short inventory_available[], inventory_primary_count[], inventory_secondary_count[];
+extern short item_enabled[], item_stock[], item_alternate_stock[];
 extern long selected_inventory_slot;
 
 void refresh_inventory(void)
 {
     short slot;
     for (slot = 7; slot >= 0; --slot) {
-        long available = inventory_available[slot];
+        long available = item_enabled[slot];
         if (available != 1)
             continue;
-        if (inventory_primary_count[slot] > 0 || inventory_secondary_count[slot] > 0) {
+        if (item_stock[slot] > 0 || item_alternate_stock[slot] > 0) {
             selected_inventory_slot = slot;
             break;
         }

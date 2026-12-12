@@ -298,7 +298,7 @@ DATA_OFFSETS.update({
 })
 
 # Error/printing dependencies remain identified bindings, not reconstructed code.
-FUNCTION_ADDRESSES = {'netuninitconnection_': 0x4248f, 'getpacket_': 0x42985, 'processreservedmessage_': 0x432c1, 'netinitconnection_': 0x42319, 'sendpacket_': 0x424ec, 'comsend_': 0x41fce, 'getcrc_': 0x42f73, 'netsend_': 0x41d59, 'simulate_network_interrupt_': 0x42ffc, 'convalloc32_': 0x42fbb, 'sequence_remove_sprite_': 0x10f9f, 'int386_': 0x630b3, 'int386x_': 0x6309a, 'format_listed_sprite_error_': 0x601f3, 'report_listed_sprite_error_': 0x26a03, 'insertspritesect_': 0x508cd, 'insertspritestat_': 0x5096b, 'insert_template_sprite_': 0x508b8, 'record_lookup_error_': 0x26a03, 'memcpy_': 0x63245, 'type_lookup_error_': 0x26a03, 'getpalookup_': 0x5fed7, 'tvlineasm1_': 0x744d0, 'lookup_error_': 0x26a03, 'setverts_': 0x599c5, 'remove_engine_sprite_': 0x50a09, 'inside_': 0x4c88f, 'allocache_': 0x40c73,
+FUNCTION_ADDRESSES = {'netuninitconnection_': 0x4248f, 'getpacket_': 0x42985, 'processreservedmessage_': 0x432c1, 'netinitconnection_': 0x42319, 'sendpacket_': 0x424ec, 'comsend_': 0x41fce, 'getcrc_': 0x42f73, 'netsend_': 0x41d59, 'simulate_network_interrupt_': 0x42ffc, 'convalloc32_': 0x42fbb, 'sequence_remove_sprite_': 0x10f9f, 'int386_': 0x630b3, 'int386x_': 0x6309a, 'format_listed_sprite_error_': 0x601f3, 'report_listed_sprite_error_': 0x26a03, 'insertspritesect_': 0x508cd, 'insertspritestat_': 0x5096b, 'insert_template_sprite_': 0x508b8, 'memcpy_': 0x63245, 'type_lookup_error_': 0x26a03, 'getpalookup_': 0x5fed7, 'tvlineasm1_': 0x744d0, 'lookup_error_': 0x26a03, 'setverts_': 0x599c5, 'remove_engine_sprite_': 0x50a09, 'inside_': 0x4c88f, 'allocache_': 0x40c73,
                       'printf_': 0x40bb4, 'reportandexit_': 0x40f9e,
                       'lseek_': 0x615b6, 'filelength_': 0x63208, 'close_': 0x6219a, 'outpw_': 0x63320,
                       'kfree_': 0x44791, 'read_': 0x615f7, 'min_': 0x63201,
@@ -557,7 +557,9 @@ FUNCTION_ADDRESSES.update({
     'loop_poll_': 0x111a1,
     'loop_process_': 0x2d23e,
     'loop_special_': 0x109f9,
-    'loop_mark_': 0x2949c,
+    'interact_with_sector_sprites_': 0x2949c,
+    'lookup_record_value_': 0x10ff3,
+    'remove_listed_sprite_': 0x10f9f,
     'loop_render_': 0x14133,
     'loop_timing_': 0x2c48d,
     'loop_finish_': 0x3526c,
@@ -2135,9 +2137,6 @@ DATA_OFFSETS.update({
     '_pan_floor_x': 0x27c3be,
     '_pan_floor_y': 0x27c3bf,
     '_pan_overflow': 0x18c,
-    '_inventory_available': 0x2267,
-    '_inventory_primary_count': 0x2277,
-    '_inventory_secondary_count': 0x2287,
     '_selected_inventory_slot': 0x770c8,
     '_video_newline': 0xa51,
     '_command_line_title': 0xb4d,
@@ -3763,7 +3762,6 @@ LEAF_CONTEXT_SUFFIXES['init_player_heavy_sprite'] = b'\xC3'
 LEAF_CODE_SLICES = {
     # Reuse the defined TEST prefix from Watcom's native abs() implementation.
     # The following JNS remains owned by sprite_interaction.asm.
-    'sprite_interaction_vertical_distance_test_': ('abs_', 0, 2, 7),
     'extend_single_store_': ('store_extended_value', 0, 9, 10),
     'partial_remainder_extended_store_': ('store_extended_value_ecx', 0, 9, 10),
     'trig_reduce_extended_store_': ('store_extended_value_ecx', 0, 9, 10),
@@ -32538,12 +32536,9 @@ LEAF_SECTION_BRANCHES['board_wall_scan_context_']=(91,72,{14: (b'\xeb', 69, 57),
 
 
 
-# Exact vertical-distance prefix from sprite interaction; later branches remain ASM.
-DATA_OFFSETS.update({'_sprite_tile_base':0x2040ae,'_sprite_z_base':0x2040a8,'_player_z_base':0x5ad1c,'_sprite_hitag_base':0x2040c8,'_interaction_state_729dc':0x729dc})
-LEAVES['interact_vertical_prefix_']=(0x4eb2a,43)
-LEAF_CODE_SLICES['interact_vertical_prefix_']=('interact_vertical_prefix_context_',0,43,84)
-LEAF_CONTEXT_SHA256['interact_vertical_prefix_context_']='128b2942a52dc30b41e2d6bbcb46d635dee388daf952caa1719dbf349a8c7c80'
-LEAF_CONTEXT_RECORDS['interact_vertical_prefix_context_']={'fixups':[[1,3,4,9,False,[1,2],[2,1],0,'_sprite_tile_base'],[1,9,4,9,False,[1,2],[2,2],0,'_sprite_z_base'],[1,17,4,9,False,[1,2],[2,3],0,'_tile_height'],[1,32,4,9,False,[1,2],[2,4],0,'_player_z_base'],[1,57,4,9,False,[1,2],[2,5],0,'_sprite_hitag_base'],[1,77,4,9,False,[1,2],[2,6],0,'_interaction_state_729dc']],'flat_groups':[2]}
+# Whole sector pickup loop, including Build's three inline klabs expansions.
+DATA_OFFSETS.update({'_sprite_z_base': 0x2040a8, '_interaction_state_729dc': 0x729dc})
+LEAVES['interact_with_sector_sprites_'] = (0x4ea9c, 2104)
 LEAVES['fpu_address_absolute_context_']=(0x8d6ce,6)
 
 
@@ -33174,7 +33169,6 @@ for _symbol,_a,_b,_lo,_hi in _COMPARE_NAN_SLICES:
     LEAF_CODE_SLICES[_symbol]=('compare_nan_pair_',_lo,_hi,58)
 
 LEAVES['free_'] = (0x86d0a, 94)
-LEAVES['sprite_interaction_vertical_distance_test_'] = (0x4eb55, 2)
 LEAVES.update({
     'fiadd_m32int_': (0x8d97b, 31),
     'fimul_m32int_': (0x8d99a, 31),

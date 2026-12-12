@@ -1034,7 +1034,7 @@ fate/prepare_loaded_board_wall_scan bdwscan /4r /s /or /bt=dos
 fate/prepare_loaded_board_wall_append bdapnd /4r /s /or /bt=dos
 fate/prepare_loaded_board_sprite_adjustment bdzmath /4r /s /or /bt=dos
 fate/prepare_loaded_board_sprite_fields bdzfld /4r /s /or /bt=dos
-fate/interact_vertical_prefix spihit /4r /s /or /bt=dos
+fate/sprite_interaction pickup
 runtime/fpu_register_handlers fpuentr
 runtime/fpu_status_store fpuwmem
 runtime/fpu_compare_sti fcomsti

@@ -10,7 +10,7 @@ from verify_c_leaf import bind_leaf_details, verify_leaf_relocations
 
 ADDRESS, SIZE = 0x10f9f, 84
 DATA = {'_listed_sprite_count': 0x2be8, '_listed_sprites': 0x6fcbc}
-FUNCTIONS = {'remove_engine_sprite_': 0x50a09}
+FUNCTIONS = {'deletesprite_': 0x50a09}
 
 
 def bind(blob, loaded=False):

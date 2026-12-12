@@ -3,12 +3,12 @@
  * The loop deliberately continues forward after replacement.
  */
 extern short listed_sprite_count, listed_sprites[];
-extern int remove_engine_sprite(short);
+extern int deletesprite(short);
 
 void remove_listed_sprite(short sprite)
 {
     short i;
-    remove_engine_sprite(sprite);
+    deletesprite(sprite);
     for (i = 1; i <= listed_sprite_count; i++)
         if (listed_sprites[i] == sprite) {
             listed_sprites[i] = listed_sprites[listed_sprite_count];

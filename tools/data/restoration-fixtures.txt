@@ -485,7 +485,7 @@ check_board_sector_callback {exe} {build}/bdsect.obj | bdsect
 check_board_input_fields {exe} {build}/bdifld.obj {build}/bdinit.obj {build}/bdindex.obj | bdifld bdinit bdindex
 check_board_final_state {exe} {build}/bdfinal.obj {build}/bdvals.obj | bdfinal bdvals
 check_board_wall_height {exe} {build}/bdwscan.obj {build}/bdapnd.obj {build}/bdzmath.obj {build}/bdzfld.obj {build}/bdfinal.obj {build}/bdvals.obj | bdwscan bdapnd bdzmath bdzfld bdfinal bdvals
-check_interact_vertical_prefix {exe} {build}/spihit.obj | spihit
+check_sprite_interaction {exe} {build}/pickup.obj | pickup
 check_compare_nan_pair {exe} {build}/nanonly.obj | nanonly
 check_fpu_address_absolute {exe} {build}/absaddr.obj | absaddr
 check_capture_pixel_setup {exe} {build}/capset.obj | capset
