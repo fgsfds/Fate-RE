@@ -122422,7 +122422,7 @@
     {
       "symbol": "preparemirror_",
       "object": "prepmir.obj",
-      "object_sha256": "40ee33a7657b49b61d4c33977441047ee4eeb26f4ce0df027b72ed03d7104fb1",
+      "object_sha256": "8951847b0319af6e42cbd1e0a83461bca601956fe994004479a340614259fd4a",
       "sha256": "aebacd91360785c4b523f3e30a9c6dce364b4e5bf164f9c2a8e155002288406f",
       "raw_offset": "0x82c56",
       "loaded_address": "0x5d656",
@@ -122432,7 +122432,7 @@
     {
       "symbol": "completemirror_",
       "object": "cmpmir.obj",
-      "object_sha256": "cf53fdb93bfa5186ff94c0547ad16820db1efad05ada7752d12475b3ffd38a05",
+      "object_sha256": "4e993df85761d4093307ecaa26e9b886cf50ddd3b9d027cbb79fc89bd8c4cdad",
       "sha256": "6a2bf846252bc5de1fe4c406835617e33a433049e196f38a1674631da9a3811a",
       "raw_offset": "0x82f1e",
       "loaded_address": "0x5d91e",

@@ -53,60 +53,23 @@ extern unsigned long from_bp(void);
 
 extern void begin_mirror(void);
 #pragma aux begin_mirror = "push esi" "push edi" "push ebp" "sub esp, 0xc" "push eax" "push edx" "push ebx" "push ecx" \
-    "movsx eax, word ptr [esp + 0x30]" modify exact [eax];
-
-extern void save_wall_origin_y(void);
-#pragma aux save_wall_origin_y = "mov [esp + 0x14], eax" modify exact [edi];
+    modify exact [];
 
 extern void save_wall_length(void);
 #pragma aux save_wall_length = "mov ebp, edi" "imul ebp, edi" "mov dword ptr [esp + 0x18], esi" "add ebp, eax" \
     "je preparemirror_finish" modify exact [];
 
-extern void read_projection_x(void);
-#pragma aux read_projection_x = "mov esi, dword ptr [esp + 0xc]" "mov eax, dword ptr [esp + 0x18]" modify exact [esi eax];
-
 extern void read_projection_y(void);
 #pragma aux read_projection_y = "sub eax, dword ptr [esp + 0x14]" modify exact [eax];
 
-extern void save_wall_origin_x(void);
-#pragma aux save_wall_origin_x = "mov dword ptr [esp + 0x10], ecx" modify exact [];
+extern long scale_projection(long dx, long projection, long length_squared);
+#pragma aux scale_projection = "imul ebx" "idiv ecx" parm [eax] [ebx] [ecx] value [eax] modify exact [eax edx];
 
-extern long scale_projection_x(long dx, long projection, long length_squared);
-#pragma aux scale_projection_x = "imul ebx" "idiv ecx" parm [eax] [ebx] [ecx] value [eax] modify exact [eax edx];
+extern void load_camera_y(void);
+#pragma aux load_camera_y = "mov ebp, dword ptr [esp + 8]" modify exact [];
 
-extern void read_reflected_x_offsets(void);
-#pragma aux read_reflected_x_offsets = "mov ebx, dword ptr [esp + 0x10]" "mov ecx, dword ptr [esp + 0xc]" modify exact [ebx ecx];
-
-extern void read_reflected_x_output(void);
-#pragma aux read_reflected_x_output = "mov ecx, dword ptr [esp + 0x38]" modify exact [ecx];
-
-extern void read_wall_origin_y(void);
-#pragma aux read_wall_origin_y = "mov eax, dword ptr [esp + 0x14]" modify exact [eax];
-
-extern void scale_projection_y(void);
-#pragma aux scale_projection_y = "mov ebp, dword ptr [esp + 8]" "mov dword ptr [esp + 0x10], eax" "mov eax, edi" \
-    "mov esi, dword ptr [esp + 0x10]" "imul ebx" "idiv ecx" modify exact [eax ebx esi edx];
-
-extern void read_reflected_y_output(void);
-#pragma aux read_reflected_y_output = "mov ecx, dword ptr [esp + 0x3c]" modify exact [ecx];
-
-extern void load_wall_delta_x(void);
-#pragma aux load_wall_delta_x = "mov eax, [esp + 0x18]" modify exact [eax];
-
-extern void read_camera_angle(void);
-#pragma aux read_camera_angle = "mov edx, dword ptr [esp]" modify exact [edx];
-
-extern void read_reflected_angle_output(void);
-#pragma aux read_reflected_angle_output = "mov ecx, dword ptr [esp + 0x40]" modify exact [ecx];
-
-extern void read_camera_height(void);
-#pragma aux read_camera_height = "mov eax, dword ptr [esp + 4]" modify exact [eax];
-
-extern void read_mirror_sector(void);
-#pragma aux read_mirror_sector = "mov eax, dword ptr [esp + 0x34]" modify exact [eax];
-
-extern void read_viewport_height_inputs(void);
-#pragma aux read_viewport_height_inputs = "mov eax, [esp + 0x2c]" "mov ebp, [window_top]" modify exact [eax ebx ecx edi];
+extern void load_viewport_top(void);
+#pragma aux load_viewport_top = "mov ebp, [window_top]" modify exact [ebx ecx edi];
 
 extern void keep_linear_fill_count(void);
 #pragma aux keep_linear_fill_count = "mov ecx, esi" modify exact [ecx];
@@ -117,8 +80,8 @@ extern void add_viewport_middle(void);
 extern void scale_marker_horizon(void);
 #pragma aux scale_marker_horizon = "sar ebp, 1" "imul ebx" "idiv ecx" "add eax, ebp" modify exact [eax edx];
 
-extern void load_aperture_heights(void);
-#pragma aux load_aperture_heights = "mov ebp, dword ptr [esi + sector + 8]" "mov eax, dword ptr [esp + 4]" modify exact [eax];
+extern void load_floor_height(void);
+#pragma aux load_floor_height = "mov ebp, dword ptr [esi + sector + 8]" modify exact [];
 
 extern void set_chain_mode(unsigned char);
 #pragma aux set_chain_mode = parm [ah] modify exact [];
@@ -180,19 +143,31 @@ extern void fill_short_marker(void);
     } \
 } while (0)
 
-void preparemirror(void);
-#pragma aux preparemirror aborts;
+/* The overlay starts at ESP after the four register arguments are
+ * saved. The original caller supplies the remaining stack arguments. */
+struct mirror_frame {
+    long angle, z, y, x;
+    long doubled_origin, origin_y, delta_x;
+    long saved_registers[3], return_address;
+    long horizon;
+    short wall_index, padding;
+    long sector_index, output_x, output_y, output_angle;
+};
 
-void preparemirror(void)
+void preparemirror(volatile struct mirror_frame frame);
+#pragma aux preparemirror parm caller [] aborts;
+
+void preparemirror(volatile struct mirror_frame frame)
 {
     begin_mirror();
+    in_ax(frame.wall_index);
     in_ax(from_ax() << 5);
     /* Read both endpoints through the 32-byte wall records. */
     in_cx(*(const long *)(wall + from_ax()));
     in_di(*(const short *)(wall + from_ax() + 8));
     in_ax(*(const long *)(wall + from_ax() + 4));
     in_di(from_di() << 5);
-    save_wall_origin_y();
+    frame.origin_y = from_ax();
     in_si(*(const long *)(wall + from_di()));
     in_di(*(const long *)(wall + from_di() + 4));
     in_si(from_si() - from_cx());
@@ -200,51 +175,58 @@ void preparemirror(void)
     in_ax(from_si() * from_si());
     save_wall_length();
     /* Project twice onto the wall direction, then subtract the camera coordinates. */
-    read_projection_x();
+    in_si(frame.x);
+    in_ax(frame.delta_x);
     in_si((from_si() - from_cx()) * from_ax());
     in_ax(from_dx());
     read_projection_y();
     in_ax(from_ax() * from_di());
     in_cx(from_cx() * 2);
-    save_wall_origin_x();
+    frame.doubled_origin = from_cx();
     in_si(from_si() + from_ax());
     in_cx(from_bp());
     in_si(from_si() * 2);
-    load_wall_delta_x();
-    scale_projection_x(from_ax(), from_si(), from_cx());
-    read_reflected_x_offsets();
+    in_ax(frame.delta_x);
+    scale_projection(from_ax(), from_si(), from_cx());
+    in_bx(frame.doubled_origin);
+    in_cx(frame.x);
     in_ax(from_ax() + from_bx() - from_cx());
-    read_reflected_x_output();
+    in_cx(frame.output_x);
     in_bx(from_si());
     *(long *)from_cx() = from_ax();
-    read_wall_origin_y();
+    in_ax(frame.origin_y);
     in_cx(from_bp());
     in_ax(from_ax() * 2);
-    scale_projection_y();
+    load_camera_y();
+    frame.doubled_origin = from_ax();
+    in_ax(from_di());
+    in_si(frame.doubled_origin);
+    scale_projection(from_ax(), from_bx(), from_cx());
     in_ax(from_ax() + from_si());
-    read_reflected_y_output();
+    in_cx(frame.output_y);
     in_ax(from_ax() - from_bp());
     in_dx(from_di());
     *(long *)from_cx() = from_ax();
     /* Reflect the angle in the 2048-step engine circle. */
-    load_wall_delta_x();
+    in_ax(frame.delta_x);
     in_ax(getangle(from_ax(), from_dx()));
-    read_camera_angle();
+    in_dx(frame.angle);
     in_ax(from_ax() * 2 - from_dx());
-    read_reflected_angle_output();
+    in_cx(frame.output_angle);
     *(short *)from_cx() = from_ax() & 2047;
-    read_camera_height();
+    in_ax(frame.z);
     mirror_z = from_ax();
-    read_mirror_sector();
+    in_ax(frame.sector_index);
     mirror_sector = (short)from_ax();
     in_ax((long)(short)from_ax());
     in_si(from_ax() * 40);
-    read_camera_height();
+    in_ax(frame.z);
     /* The camera height must lie strictly between ceiling and floor. */
     if ((long)from_ax() <= *(const long *)(sector + from_si() + 4) ||
         (long)from_ax() >= *(const long *)(sector + from_si() + 8))
         preparemirror_finish();
-    read_viewport_height_inputs();
+    in_ax(frame.horizon);
+    load_viewport_top();
     in_cx(window_bottom);
     in_bx(window_right);
     in_di(window_left);
@@ -255,7 +237,8 @@ void preparemirror(void)
     scale_marker_horizon();
     in_cx(*(const long *)(sector + from_si() + 4));
     mirror_row = from_ax();
-    load_aperture_heights();
+    load_floor_height();
+    in_ax(frame.z);
     in_cx(from_cx() + from_bp());
     in_ax(from_ax() * 2);
     /* Mark adjacent to the center so the reverse pass can determine the span. */

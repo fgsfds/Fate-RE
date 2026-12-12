@@ -13,16 +13,16 @@ extern void completemirror_restore(void);
 #pragma aux completemirror_restore aborts modify exact [];
 
 extern void check_planar_bounds(void);
-#pragma aux check_planar_bounds modify exact [];
+#pragma aux check_planar_bounds aborts modify exact [];
 
 extern void check_linear_bounds(void);
-#pragma aux check_linear_bounds modify exact [];
+#pragma aux check_linear_bounds aborts modify exact [];
 
 extern void check_linear_row(void);
 #pragma aux check_linear_row modify exact [];
 
 extern void reverse_linear_row(void);
-#pragma aux reverse_linear_row modify exact [];
+#pragma aux reverse_linear_row aborts modify exact [];
 
 /* Register bindings emit no instructions and preserve values shared with the
  * original stack-resident bounds and planar pixel-copy kernels. */
@@ -77,36 +77,20 @@ extern void begin_mirror_reversal(void);
 #pragma aux begin_mirror_reversal = "push ebx" "push ecx" "push edx" "push esi" "push edi" "push ebp" "sub esp, 0x10" \
     modify exact [eax edx];
 
-extern void save_initial_left(void);
-#pragma aux save_initial_left = "mov [esp + 8], eax" modify exact [eax];
-extern void check_planar_aperture(void);
-#pragma aux check_planar_aperture = "cmp edx, dword ptr [eax + sector + 4]" "jle check_planar_bounds" \
-    "cmp edx, dword ptr [eax + sector + 8]" "jge check_planar_bounds" modify exact [eax edx];
-
 /* The original mirror cursor slots survive the VGA port and byte reads. */
-extern void read_planar_left_bounds(void);
-#pragma aux read_planar_left_bounds = "mov eax, [esp + 0xc]" "mov ebp, [esp + 8]" modify exact [eax];
 extern void advance_planar_left_bound(void);
 #pragma aux advance_planar_left_bound = "lea ecx, [ebp + 1]" "mov [esp + 8], ecx" modify exact [ecx];
 
-extern void check_planar_edge_order(void);
-#pragma aux check_planar_edge_order = "mov eax, dword ptr [esp + 0xc]" "mov edi, dword ptr [esp + 8]" "cmp eax, edi" \
-    "jl near completemirror_restore" modify exact [eax edi];
-
+/* The source span is in EAX before EDX becomes the VGA port. */
+extern void plane_span(long);
+#pragma aux plane_span = parm [eax] modify exact [edx];
 extern void begin_plane_iteration(void);
-#pragma aux begin_plane_iteration = "mov ebx, [esp + 0xc]" "sub ebx, [esp + 8]" "xor ebp, ebp" modify exact [ebx eax ecx];
-
-extern void stage_planar_read_port(void);
-#pragma aux stage_planar_read_port = "mov [esp], eax" "mov eax, ecx" "mov edx, 0x3cf" modify exact [eax edx];
-
-extern void load_planar_read_addresses(void);
-#pragma aux load_planar_read_addresses = "mov eax, dword ptr [esp + 4]" "mov edi, offset mirror_scanline" \
-    "mov edx, dword ptr [chainplace]" "mov esi, dword ptr [eax*4 + ylookup]" modify exact [eax edi edx esi ecx];
+#pragma aux begin_plane_iteration = "xor ebp, ebp" modify exact [eax ecx];
 
 extern void read_planar_bytes(void);
-#pragma aux read_planar_bytes = "mov ecx, dword ptr [esp]" "test cl, 1" "je local_branch_1b6" "movsb" "local_branch_1b6:" \
+#pragma aux read_planar_bytes = "test cl, 1" "je local_branch_1b6" "movsb" "local_branch_1b6:" \
     "shr ecx, 2" "jae local_branch_1bd" "movsw" "local_branch_1bd:" "rep movsd" \
-    "mov edi, dword ptr [esp]" modify exact [edi esi ecx ebx];
+    modify exact [edi esi ecx ebx];
 
 extern void advance_plane_buffer(void);
 #pragma aux advance_plane_buffer = "add ebp, edi" modify exact [eax ebx ecx];
@@ -128,36 +112,19 @@ extern void reverse_bytes_on_plane(void);
 extern void read_next_planar_row(void);
 #pragma aux read_next_planar_row = "mov ebp, [esp + 4]" "inc ebp" modify exact [eax];
 
-extern void finish_planar_mirror(void);
-#pragma aux finish_planar_mirror = "jmp near completemirror_restore" aborts modify exact [];
-
-extern void check_linear_aperture(void);
-#pragma aux check_linear_aperture = "cmp edx, dword ptr [eax + sector + 4]" "jle check_linear_bounds" \
-    "cmp edx, dword ptr [eax + sector + 8]" "jge check_linear_bounds" modify exact [];
-
 /* Cursor slots are shared with the later reversal loops. */
 extern void advance_right_cursor(void);
-#pragma aux advance_right_cursor = "lea ebp, [eax - 1]" "mov [esp + 0xc], ebp" modify exact [eax];
+#pragma aux advance_right_cursor = "lea ebp, [eax - 1]" modify exact [eax];
 extern void read_marker_byte(void);
 #pragma aux read_marker_byte = "mov al, byte ptr [edx + eax]" modify exact [eax];
 
 extern void load_left_clamp(void);
 #pragma aux load_left_clamp = "mov ebp, [esp + 8]" modify exact [];
 
-extern void load_right_alignment_byte(void);
-#pragma aux load_right_alignment_byte = "mov dl, [esp + 0xc]" modify exact [edx];
 extern unsigned char read_right_alignment_byte(void);
 #pragma aux read_right_alignment_byte = value [dl] modify exact [];
 extern void keep_right_alignment_byte(unsigned char value);
 #pragma aux keep_right_alignment_byte = "" parm [dl] modify exact [];
-extern void save_right_alignment_byte(void);
-#pragma aux save_right_alignment_byte = "mov [esp + 0xc], dl" modify exact [];
-extern void cap_right_alignment(void);
-#pragma aux cap_right_alignment = "cmp eax, [esp + 0xc]" "jge aligned_bounds" "mov [esp + 0xc], eax" "aligned_bounds:" modify exact [];
-
-extern void check_linear_edge_order(void);
-#pragma aux check_linear_edge_order = "mov eax, dword ptr [esp + 0xc]" "mov edx, dword ptr [esp + 8]" "cmp eax, edx" \
-    "jl near completemirror_restore" modify exact [eax edx];
 
 extern void load_linear_window_top(void);
 #pragma aux load_linear_window_top = "mov esi, [window_top]" modify exact [ebx ecx esi];
@@ -167,8 +134,8 @@ extern void load_linear_y_offset(void);
 extern void save_linear_row_count(void);
 #pragma aux save_linear_row_count = "mov [esp + 4], ecx" modify exact [edi];
 
-extern void save_linear_span(void);
-#pragma aux save_linear_span = "mov ebp, dword ptr [window_right]" "mov dword ptr [esp + 0xc], ebx" modify exact [];
+extern void load_window_right(void);
+#pragma aux load_window_right = "mov ebp, dword ptr [window_right]" modify exact [];
 
 extern void reflect_linear_destination_start(void);
 #pragma aux reflect_linear_destination_start = "sub ebp, esi" modify exact [ebx];
@@ -180,9 +147,6 @@ extern void copy_linear_row_to_scratch(void);
 #pragma aux copy_linear_row_to_scratch = "test cl, 1" "je local_branch_426" "movsb" "local_branch_426:" "shr ecx, 2" \
     "jae local_branch_42d" "movsw" "local_branch_42d:" "rep movsd" modify exact [ecx edi esi];
 
-extern void load_replicated_pixel_slots(void);
-#pragma aux load_replicated_pixel_slots = "mov eax, [esp + 0xc]" "mov ecx, [esp + 0xc]" modify exact [eax ecx esi];
-
 extern void reverse_linear_bytes(void);
 #pragma aux reverse_linear_bytes = "shr ecx, 1" "jae local_branch_459" "mov al, byte ptr [esi]" "dec esi" \
     "mov byte ptr [edi], al" "inc edi" "local_branch_459:" "shr ecx, 1" "jae local_branch_46e" \
@@ -190,8 +154,7 @@ extern void reverse_linear_bytes(void);
     "local_branch_46e:" modify exact [eax ecx edi esi];
 
 extern void finish_linear_row_loop(void);
-#pragma aux finish_linear_row_loop = "mov dword ptr [esp + 4], edi" "cmp dword ptr [esp + 4], 0" "jge reverse_linear_row" \
-    "jmp near completemirror_restore" aborts modify exact [eax];
+#pragma aux finish_linear_row_loop = "jmp near completemirror_restore" aborts modify exact [eax];
 
 /* This entry reserves 16 bytes itself in begin_mirror_reversal. Watcom
  * models an aborts routine's first stack argument at ESP+0, so this
@@ -211,16 +174,20 @@ void completemirror(volatile struct mirror_slots slots)
     write_vga_byte(0x3c4, 2);
     /* Find the marked bounds in the four VGA planes. */
     in_ax(window_left);
-    save_initial_left();
+    slots.left = from_ax();
     in_ax(window_right);
     in_dx(mirror_sector);
     slots.right = from_ax();
     in_ax(40 * from_dx());
     in_dx(mirror_z);
-    check_planar_aperture();
+    if (from_dx() <= *(const long *)(sector + from_ax() + 4))
+        check_planar_bounds();
+    if (from_dx() >= *(const long *)(sector + from_ax() + 8))
+        check_planar_bounds();
     /* Locate the first visible pixel using the planar read selector. */
     for (;;) {
-        read_planar_left_bounds();
+        in_ax(slots.right);
+        load_left_clamp();
         if (from_ax() < from_bp())
             break;
         in_ax(from_bp());
@@ -276,7 +243,10 @@ void completemirror(volatile struct mirror_slots slots)
         slots.right = from_si();
     }
     /* Account for the visible mirror rectangle. */
-    check_planar_edge_order();
+    in_ax(slots.right);
+    in_di(slots.left);
+    if (from_ax() < from_di())
+        completemirror_restore();
     in_bx(window_top);
     in_dx(from_ax());
     in_ax(window_bottom);
@@ -290,6 +260,8 @@ void completemirror(volatile struct mirror_slots slots)
     goto test_planar_row;
 planar_row:
     /* Read the row into scratch one plane at a time. */
+    in_bx(slots.right);
+    in_bx(from_bx() - slots.left);
     begin_plane_iteration();
     if (from_bx() >= 3)
         in_bx(3);
@@ -300,24 +272,34 @@ copy_plane_in:
     in_ax(from_ax() + 1);
     in_cx(from_cx() + from_bx());
     in_ax(from_ax() - from_cx());
+    plane_span(from_ax());
     in_ax(from_ax() + 3);
     in_ax(from_ax() >> 2);
     /* Retain the original read count across the port selection. */
-    stage_planar_read_port();
+    slots.scratch = from_ax();
+    in_ax(from_cx());
+    in_dx(0x3cf);
     in_ax(from_ax() & 3);
     write_vga_byte(from_dx(), from_ax());
-    load_planar_read_addresses();
+    in_ax(slots.row);
+    in_di((long)mirror_scanline);
+    in_dx(chainplace);
+    in_si(ylookup[from_ax()]);
     in_cx(from_cx() >> 2);
     in_si(from_si() + from_dx());
     in_di(from_di() + from_bp());
     in_si(from_si() + from_cx());
+    in_cx(slots.scratch);
     read_planar_bytes();
+    in_di(slots.scratch);
     in_bx(from_bx() - 1);
     advance_plane_buffer();
 test_plane_read:
     if (from_bx() >= 0)
         goto copy_plane_in;
     /* Recalculate the destination plane and write pixels in reverse order. */
+    in_bx(slots.right);
+    in_bx(from_bx() - slots.left);
     begin_plane_iteration();
     if (from_bx() >= 3)
         in_bx(3);
@@ -376,7 +358,7 @@ test_planar_row:
     in_ax(slots.row);
     if (from_ax() <= window_bottom)
         goto planar_row;
-    finish_planar_mirror();
+    completemirror_restore();
 
 linear_backend:
     /* The linear framebuffer uses byte offsets and the row stride. */
@@ -389,7 +371,10 @@ linear_backend:
     slots.right = from_ax();
     in_ax(40 * from_dx());
     in_dx(mirror_z);
-    check_linear_aperture();
+    if (from_dx() <= *(const long *)(sector + from_ax() + 4))
+        check_linear_bounds();
+    if (from_dx() >= *(const long *)(sector + from_ax() + 8))
+        check_linear_bounds();
     in_dx(mirror_row);
     in_ax(frameplace);
     in_ax(from_ax() + ylookup[from_dx()]);
@@ -418,6 +403,7 @@ linear_backend:
         if (from_ax() < from_di())
             break;
         advance_right_cursor();
+        slots.right = from_bp();
     }
 
     load_left_clamp();
@@ -433,14 +419,18 @@ linear_backend:
         in_cx(from_bx() + 1);
         slots.right = from_cx();
     }
-    load_right_alignment_byte();
+    keep_right_alignment_byte((unsigned char)slots.right);
     in_ax(window_right);
     keep_right_alignment_byte(read_right_alignment_byte() | 3);
     in_si(window_left);
-    save_right_alignment_byte();
+    *(volatile unsigned char *)&slots.right = read_right_alignment_byte();
     in_ax(from_ax() - from_si());
-    cap_right_alignment();
-    check_linear_edge_order();
+    if (from_ax() < slots.right)
+        slots.right = from_ax();
+    in_ax(slots.right);
+    in_dx(slots.left);
+    if (from_ax() < from_dx())
+        completemirror_restore();
     in_cx(window_bottom);
     in_bx(from_ax());
     load_linear_window_top();
@@ -457,7 +447,8 @@ linear_backend:
     transarea = from_di();
     in_di(slots.right);
     in_ax(from_ax() + from_bp());
-    save_linear_span();
+    load_window_right();
+    slots.right = from_bx();
     in_dx(from_dx() + from_ax());
     reflect_linear_destination_start();
     in_bx(from_bx() + 1);
@@ -469,7 +460,8 @@ linear_backend:
     in_cx(from_bx());
     in_si(from_si() + from_dx());
     copy_linear_row_to_scratch();
-    load_replicated_pixel_slots();
+    in_ax(slots.right);
+    in_cx(slots.right);
     in_si((long)mirror_scanline);
     in_di(from_dx() + from_bp());
     in_al(mirror_scanline[from_ax() - 1]);
@@ -493,5 +485,8 @@ linear_backend:
     faketimerhandler();
     in_di(from_di() - 1);
     in_dx(from_dx() + from_si());
+    slots.row = from_di();
+    if (slots.row >= 0)
+        reverse_linear_row();
     finish_linear_row_loop();
 }
