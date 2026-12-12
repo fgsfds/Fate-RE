@@ -29,7 +29,11 @@ FRAGMENT_LAYOUT = json.loads((Path(__file__).parent/'data'/LAYOUT['fragment_cont
 if FRAGMENT_LAYOUT['context_file'] != LAYOUT['value_context_file']:
     raise ValueError('Fragment compiler context differs')
 FRAGMENT_LAYOUT.update(context=VALUE_LAYOUT['context'], DATA=VALUE_LAYOUT['DATA'])
-PLACEMENT_LAYOUTS = CONFIGURATION_LAYOUTS + (FRAGMENT_LAYOUT,)
+INPUT_LAYOUTS = json.loads((Path(__file__).parent/'data'/LAYOUT['input_fragments_file']).read_text(encoding='utf-8'))
+for _inputs in INPUT_LAYOUTS:
+    _owner, = (item for item in CONFIGURATION_LAYOUTS if item['context']['public'] == _inputs['public'])
+    _inputs.update(context=_owner['context'], DATA=_owner['DATA'])
+PLACEMENT_LAYOUTS = CONFIGURATION_LAYOUTS + (FRAGMENT_LAYOUT,) + tuple(INPUT_LAYOUTS)
 CONTEXTS = {layout['context']['public']: layout['context'] for layout in CONFIGURATION_LAYOUTS}
 PUBLICS = frozenset([p[2] for p in LAYOUT['publics']] + list(CONTEXTS))
 GROUP_SHA256 = LAYOUT['sha256']
