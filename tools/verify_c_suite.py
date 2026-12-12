@@ -8232,6 +8232,12 @@ for _unit, (_size, _layout) in _distances.LAYOUT.items():
     GROUPS[_unit] = (_size, ())
     COMPILER_GROUP_PUBLIC_LAYOUTS[_unit] = _layout
 
+import actor_response as _response
+for _symbol, _, _size, _public, _unit in _response.placements():
+    OBJECT_NAMES[_symbol] = _unit
+    GROUPS[_unit] = (_size + 1, ())
+    COMPILER_GROUP_PUBLIC_LAYOUTS[_unit] = ((_public, 0),)
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

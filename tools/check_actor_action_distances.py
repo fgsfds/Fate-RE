@@ -7,6 +7,7 @@ from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE
 from unicorn import x86_const as reg
 
 from actor_action_distances import PATHS, placements
+from actor_response import placements as responses
 from check_start_hook import DS, image
 from le_fixups import read_le_fixups
 from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES, bind_leaf_details, verify_leaf_relocations
@@ -31,21 +32,29 @@ def exercise(memory):
         calls.append(machine.reg_read(reg.UC_X86_REG_EAX))
 
     cpu.hook_add(UC_HOOK_CODE, record, begin=ABS, end=ABS)
-    for number, (_, x, y) in enumerate(PATHS):
+    for number, ((_, x, y), (_, at, size, _, _)) in enumerate(zip(PATHS, responses(), strict=True)):
         end = y + 27
         limit = 4000 if number % 2 else 3000
         reject = RETURNS[number // 2]
-        cpu.mem_write(x, bytes(memory[x:end]))
+        assert at == end + 4
+        cpu.mem_write(x, bytes(memory[x:at + size]))
+        actor = 2 + number
+        active = DS + 0x7e0f8 + actor
+        timer = DS + 0x7f48a + actor
+        tile = 0x910 + number
+        cpu.mem_write(DS + 0x7abca + 18 * actor, pack('<H', tile))
         index = number + 31
         stacked = number in (0, 1, 10, 11, 12, 13)
         di = 0xaaaa0000 | (index + 1 if stacked else index)
-        frame = pack('<III', 9, 0x55550000 | (index if stacked else index + 1), 11)
+        frame = pack('<III', 0xcccc0000 | actor, 0x55550000 | (index if stacked else index + 1), 11)
         sx, sy = 0x7ffffff3, 0x80000011
         cpu.mem_write(DS + 0x2040a0 + index * 44, pack('<II', sx, sy))
         for dx, dy in ((0, 0), (limit, -limit), (-limit, limit), (limit + 1, 0),
                        (-limit - 1, 1), (1, limit + 1), (-2, -limit - 1),
                        (-0x80000000, 1), (4, -0x80000000)):
             calls.clear()
+            for where in (active, timer):
+                cpu.mem_write(where - 1, b'\xa5\x00\x5a')
             cpu.mem_write(DS + 0x5ad9c, pack('<I', (sx + dx) & MASK))
             cpu.mem_write(DS + 0x5ad5c, pack('<I', (sy + dy) & MASK))
             cpu.mem_write(STACK, frame)
@@ -58,6 +67,16 @@ def exercise(memory):
             assert cpu.reg_read(reg.UC_X86_REG_EIP) == target
             assert calls == ([dx & MASK] if early else [dx & MASK, dy & MASK])
             assert cpu.reg_read(reg.UC_X86_REG_EAX) == (magnitude(dx if early else dy) & MASK)
+            if target == end:
+                cpu.emu_start(end, at + size, count=14)
+                assert cpu.reg_read(reg.UC_X86_REG_EIP) == at + size
+                assert cpu.reg_read(reg.UC_X86_REG_AX) == tile
+                if stacked:
+                    assert cpu.reg_read(reg.UC_X86_REG_EBX) == actor
+                else:
+                    assert cpu.reg_read(reg.UC_X86_REG_ESI) == actor * 9
+            for where, expected in ((active, 1), (timer, 30)):
+                assert cpu.mem_read(where - 1, 3) == bytes((0xa5, expected if target == end else 0, 0x5a))
             assert cpu.reg_read(reg.UC_X86_REG_EDX) == index * 44
             assert cpu.reg_read(reg.UC_X86_REG_EDI) == di
             assert cpu.reg_read(reg.UC_X86_REG_ESP) == STACK and cpu.mem_read(STACK, len(frame)) == frame
@@ -69,7 +88,7 @@ def check(exe, build):
     pointers = read_le_fixups(exe)['pointers']
     loaded = {name: DS + value for name, value in DATA_OFFSETS.items()}
     total = sites = 0
-    for symbol, address, size, _, unit in placements():
+    for symbol, address, size, _, unit in (*placements(), *responses()):
         blob = (build / (unit + '.obj')).read_bytes()
         code, refs = bind_leaf_details(blob, symbol, DATA_OFFSETS, address=address, functions=FUNCTION_ADDRESSES)
         start = address + 0x25600
@@ -79,10 +98,10 @@ def check(exe, build):
         restored[address:address + size] = live
         total += size
         sites += len(refs)
-    assert (total, sites) == (544, 56) and restored == original
+    assert (total, sites) == (962, 98) and restored == original
     exercise(original)
     exercise(restored)
-    print('PASS: 544 exact bytes, 56 LE sites, 126 original and restored distance cases')
+    print('PASS: 962 exact bytes, 98 LE sites, 126 original and restored distance and response cases')
 
 
 if __name__ == '__main__':

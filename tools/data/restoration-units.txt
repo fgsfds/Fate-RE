@@ -1075,3 +1075,9 @@ fate/actor_profile_sounds sndstk /4r /s /or /bt=dos /dSTACK_SOUND=1
 fate/actor_profile_sounds sndalt /4r /s /or /bt=dos /dALT_INDEX_SOUND=1
 fate/actor_action_distances actdist /4r /s /or /bt=dos
 fate/actor_action_distances actdsts /4r /s /or /bt=dos /dSTACK_INDEX=1
+fate/actor_response ar0 /3r /s /or /bt=dos
+fate/actor_response ar1 /3r /s /or /bt=dos /dTIMER_REGISTER=1
+fate/actor_response ar2 /3r /s /or /bt=dos /dBOTH_REGISTERS=1
+fate/actor_response ar3 /3r /s /or /bt=dos /dINDEX_ESI=1
+fate/actor_response ar4 /3r /s /or /bt=dos /dINDEX_ESI=1 /dTIMER_REGISTER=1
+fate/actor_response ar5 /3r /s /or /bt=dos /dINDEX_ESI=1 /dBOTH_REGISTERS=1

@@ -33701,3 +33701,13 @@ for _symbol, _address, _length, _public, _unit in _distances.placements():
         _prefix + 7: ('_sprite_' + _axis, False),
         _prefix + 12: ('absolute_long_', True),
     }
+
+import actor_response as _response
+DATA_OFFSETS.update(_response.DATA)
+for _symbol, _address, _length, _public, _unit in _response.placements():
+    LEAVES[_symbol] = (_address + 0x25600, _length)
+    LEAF_CODE_SLICES[_symbol] = (_public, 0, _length, _length + 1)
+for _public, _fields in zip(_response.PUBLICS, _response.FIELDS, strict=True):
+    LEAF_CONTEXT_FIXUPS[_public] = {
+        site: (name, False) for site, name in zip(_fields, _response.DATA, strict=True)
+    }
