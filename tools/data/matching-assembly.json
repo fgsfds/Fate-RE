@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3549,
-  "unique_code_bytes": 66987,
-  "le_pointers": 2431,
+  "routines": 3545,
+  "unique_code_bytes": 65850,
+  "le_pointers": 2391,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -44097,54 +44097,6 @@
       "public_entry": "0x69768",
       "binary_offset": 46,
       "le_pointers": 0
-    },
-    {
-      "symbol": "fire_player_projectile_retained_0",
-      "source": "src/fate/player_projectile.asm",
-      "binary": "player_projectile.bin",
-      "sha256": "ee1e134fea270787e5530c29c7dec2b418eb23a9ece2cddb575622f27a604ea7",
-      "bytes": 574,
-      "raw_offset": "0x37aa1",
-      "loaded_address": "0x124a1",
-      "public_entry": "0x124a1",
-      "binary_offset": 0,
-      "le_pointers": 17
-    },
-    {
-      "symbol": "fire_player_projectile_retained_284",
-      "source": "src/fate/player_projectile.asm",
-      "binary": "player_projectile.bin",
-      "sha256": "cf714cafca30bb6d3ca9b4ce260abca6a850fd9600bec37cfa91192bb17cd5bc",
-      "bytes": 141,
-      "raw_offset": "0x37d25",
-      "loaded_address": "0x12725",
-      "public_entry": "0x12725",
-      "binary_offset": 644,
-      "le_pointers": 4
-    },
-    {
-      "symbol": "fire_player_projectile_retained_357",
-      "source": "src/fate/player_projectile.asm",
-      "binary": "player_projectile.bin",
-      "sha256": "6f4bb989e0d993bb400f3a9f53f825e94300b9daeefe8e3fe7dd2fefe65b40eb",
-      "bytes": 141,
-      "raw_offset": "0x37df8",
-      "loaded_address": "0x127f8",
-      "public_entry": "0x127f8",
-      "binary_offset": 855,
-      "le_pointers": 4
-    },
-    {
-      "symbol": "fire_player_projectile_retained_42a",
-      "source": "src/fate/player_projectile.asm",
-      "binary": "player_projectile.bin",
-      "sha256": "226fbe3c5d5312703089c9b218e45643885fa242f73a75f413c6d2cd50babab2",
-      "bytes": 281,
-      "raw_offset": "0x37ecb",
-      "loaded_address": "0x128cb",
-      "public_entry": "0x128cb",
-      "binary_offset": 1066,
-      "le_pointers": 15
     },
     {
       "symbol": "sethlinesizes__retained_f",

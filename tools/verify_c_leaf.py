@@ -1922,9 +1922,6 @@ LEAVES.update({
     'polynomial_in_place_extended_store_': (0x901c4, 9),
     'round_single_store_': (0x8d5b2, 9),
     'round_double_overflow_mask_': (0x8d5e0, 13),
-    'init_player_bolt_sprite_': (0x37cdf, 70),
-    'init_player_spread_sprite_': (0x37db2, 70),
-    'init_player_heavy_sprite_': (0x37e85, 70),
     'cosine_extended': (0x8fecd, 13),
     'tangent_extended': (0x8feda, 13),
     'reset_graphics_aspect_settings_': (0x944a9, 96),
@@ -3752,9 +3749,6 @@ LEAF_CONTEXT_SUFFIXES['store_extended_value'] = b'\xC3'
 LEAF_CONTEXT_SUFFIXES['store_extended_value_ecx'] = b'\xC3'
 LEAF_CONTEXT_SUFFIXES['round_single_store'] = b'\xC3'
 LEAF_CONTEXT_SUFFIXES['round_double_overflow_mask'] = b'\xC3'
-LEAF_CONTEXT_SUFFIXES['init_player_bolt_sprite'] = b'\xC3'
-LEAF_CONTEXT_SUFFIXES['init_player_spread_sprite'] = b'\xC3'
-LEAF_CONTEXT_SUFFIXES['init_player_heavy_sprite'] = b'\xC3'
 
 LEAF_CODE_SLICES = {
     # Reuse the defined TEST prefix from Watcom's native abs() implementation.
@@ -3765,9 +3759,6 @@ LEAF_CODE_SLICES = {
     'polynomial_in_place_extended_store_': ('store_extended_value_ecx', 0, 9, 10),
     'round_single_store_': ('round_single_store', 0, 9, 10),
     'round_double_overflow_mask_': ('round_double_overflow_mask', 0, 13, 14),
-    'init_player_bolt_sprite_': ('init_player_bolt_sprite', 0, 70, 71),
-    'init_player_spread_sprite_': ('init_player_spread_sprite', 0, 70, 71),
-    'init_player_heavy_sprite_': ('init_player_heavy_sprite', 0, 70, 71),
     'main_menu_resume_guard_': ('dispatch_main_menu_', 0x1d1, 0x1de, 497),
     'main_menu_save_': ('dispatch_main_menu_', 0, 17, 497),
     'main_menu_tick_': ('dispatch_main_menu_', 19, 25, 497),
@@ -33526,6 +33517,7 @@ import board_loader as _destination
 import board_setup as _setup
 import moving_sprite_motion as _physics
 import actor_projectile as _shot
+import player_projectile as _player_shot
 FUNCTION_ADDRESSES['getzrange_'] = FUNCTION_ADDRESSES['get_z_range_']
 DATA_OFFSETS.update({
     '_profile_two_last_frame_clock': 0x7fb64,
@@ -33556,9 +33548,12 @@ LEAF_CONTEXT_RECORD_SHA256.update(_setup.RECORDS)
 FUNCTION_ADDRESSES['append_sprite_event_'] = 0x10f4e
 LEAF_CONTEXT_RECORD_SHA256.update(_physics.RECORDS)
 LEAF_CONTEXT_RECORD_SHA256.update(_shot.RECORDS)
+DATA_OFFSETS['_player_projectile_overflow'] = 0x1d4
+FUNCTION_ADDRESSES['hitscan_'] = 0x50f15
+LEAF_CONTEXT_RECORD_SHA256.update(_player_shot.RECORDS)
 LEAF_SWITCH_PREFIXES = {name: (_shot.BASE, _shot.SIZE, digest)
                         for name, digest in _shot.PREFIXES.items()}
-for _ranged in (_one_ranged, _two_ranged, _movement, _destination, _setup, _physics, _shot):
+for _ranged in (_one_ranged, _two_ranged, _movement, _destination, _setup, _physics, _shot, _player_shot):
     for _public, _size, _digest in _ranged.PUBLICS.values():
         LEAF_CONTEXT_SHA256[_public] = _digest
     for _symbol, _unit, _start, _offset, _length in _ranged.placements():

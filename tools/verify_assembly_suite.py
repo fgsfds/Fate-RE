@@ -4507,13 +4507,6 @@ ROUTINES = [
        {site + 0x11628 - address: target for site, target in INVENTORY_PANEL_POINTERS.items()
         if address <= site + 0x11628 < address + size})
       for name, address, size in INVENTORY_PANEL_PARTS),
-    ('fire_player_projectile', 'fate/player_projectile.asm', 'player_projectile.bin', 0x124a1, 1347,
-     {19: 0xfdee6, 31: 0xdad1c, 47: 0xe308c, 54: 0x82297, 74: 0x2b00a0, 88: 0xe308c, 102: 0x2b00a0,
-      112: 0xe2f8c, 132: 0xdad9c, 143: 0x82be2, 149: 0xdad5c, 182: 0x2b00a0, 190: 0x2b00a0, 237: 0x82be2,
-      245: 0x82277, 295: 0xdacfc, 570: 0x2840a0, 698: 0xa0a2c, 726: 0x26cfa0, 736: 0x26cfa0, 781: 0x2840a0,
-      909: 0xa0a2c, 937: 0x26cfa0, 947: 0x26cfa0, 992: 0x2840a0, 1120: 0xa0a2c, 1150: 0x26cfa0, 1189: 0x2840a0,
-      1195: 0x2840a4, 1201: 0x2840a8, 1214: 0x2840a0, 1227: 0x2840a4, 1235: 0x2840a8, 1268: 0x82bee, 1279: 0x82bee,
-      1291: 0x801d4, 1296: 0xe7e3c, 1309: 0xe7e3c, 1321: 0x82bee, 1333: 0xf053c}),
     ('update_actor_profile_one_mode_one', 'fate/actor_profile_one_mode_one.asm', 'actor_profile_one_mode_one.bin', 0x15411, 2550,
      {385: 0xe308c, 497: 0xef87c, 814: 0xf70b8, 820: 0x100efc, 843: 0xf70b8, 849: 0x100efc,
       856: 0x2840ae, 867: 0x2840ae, 885: 0xf70b8, 891: 0x100efc, 910: 0xf70b8, 916: 0x100efc,
@@ -5949,10 +5942,6 @@ DATA_POINTER_SITES = {
     **{name: tuple(site + 0x11628 - address for site in INVENTORY_PANEL_POINTERS
                    if address <= site + 0x11628 < address + size)
        for name, address, size in INVENTORY_PANEL_PARTS},
-    'fire_player_projectile': (19, 31, 47, 54, 74, 88, 102, 112, 132, 143, 149, 182, 190,
-                               237, 245, 295, 570, 698, 726, 736, 781, 909, 937, 947, 992, 1120,
-                               1150, 1189, 1195, 1201, 1214, 1227, 1235, 1268, 1279, 1291, 1296, 1309, 1321,
-                               1333),
     'update_actor_profile_one_mode_one': (385, 497, 814, 820, 843, 849, 856, 867, 885, 891, 910, 916,
         923, 931, 960, 1139, 1330, 1341, 1359, 1437, 1448, 1758, 1776, 1784, 2137, 2219, 2336),
     'update_actor_profile_two_mode_three': (15, 27, 53, 59, 67, 73, 80, 86, 103, 118, 125, 132,
@@ -6776,8 +6765,6 @@ _native_c_store_splits = (
     ('round_double_significand', (0x67fc0, 50, 60, 298), ((0x20, 0x2d),)),
     ('compare_extended', (0x6973a, 153, 0, 153),
      ((0x01, 0x06), (0x0b, 0x12), (0x18, 0x1c), (0x21, 0x28), (0x2a, 0x2e))),
-    ('fire_player_projectile', (0x124a1, 1347, 0, 1347),
-     ((0x23e, 0x284), (0x311, 0x357), (0x3e4, 0x42a))),
     ('sethlinesizes_', (0x73ff0, 157, 0, 732),
      ((0x00, 0x0f), (0x11, 0x79), (0x84, 0x9c))),
 )

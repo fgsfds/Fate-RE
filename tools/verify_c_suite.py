@@ -750,9 +750,6 @@ OBJECT_NAMES.update(dict.fromkeys((
 ), 'expstr'))
 OBJECT_NAMES['round_single_store_'] = 'rndsst'
 OBJECT_NAMES['round_double_overflow_mask_'] = 'rndsst'
-OBJECT_NAMES['init_player_bolt_sprite_'] = 'sprbolt'
-OBJECT_NAMES['init_player_spread_sprite_'] = 'sprsprd'
-OBJECT_NAMES['init_player_heavy_sprite_'] = 'sprheav'
 
 GRAPHICS_CLIP_HELPERS = (
     'set_cursor_enabled_', 'draw_clipped_graphics_span_', 'graphics_point_outcode_', 'clamp_point_edge_',
@@ -6571,9 +6568,6 @@ COMPILER_GROUP_PUBLIC_LAYOUTS = {
     ),
     'd9pi': (('store_d9_pi_', 0), ('store_d9_unity_', 20)),
     'rndsst': (('round_single_store', 0), ('round_double_overflow_mask', 10)),
-    'sprbolt': (('init_player_bolt_sprite', 0),),
-    'sprsprd': (('init_player_spread_sprite', 0),),
-    'sprheav': (('init_player_heavy_sprite', 0),),
     'rtthunk': (
         ('runtime_init_thunk_', 0), ('runtime_fini_thunk_', 5),
         ('console_exit_thunk_', 10), ('shutdown_all_streams_', 15),
@@ -6687,9 +6681,6 @@ GROUPS = {
     'expstr': (160, ('extend_single_store_',)),
     'd9pi': (36, ('store_d9_pi_',)),
     'rndsst': (24, ('round_single_store_', 'round_double_overflow_mask_')),
-    'sprbolt': (71, ('init_player_bolt_sprite_',)),
-    'sprsprd': (71, ('init_player_spread_sprite_',)),
-    'sprheav': (71, ('init_player_heavy_sprite_',)),
     'rtirq': (5, ('__null_int23_exit_', '_disable_', '_enable_')),
     'dosstate': (22, DOS_RUNTIME_STATE),
     'kbdrest': (38, ('restore_keyboard_interrupt_',)),
@@ -8218,7 +8209,8 @@ import board_loader as _destination
 import board_setup as _setup
 import moving_sprite_motion as _physics
 import actor_projectile as _shot
-for _ranged in (_one_ranged, _two_ranged, _movement, _destination, _setup, _physics, _shot):
+import player_projectile as _player_shot
+for _ranged in (_one_ranged, _two_ranged, _movement, _destination, _setup, _physics, _shot, _player_shot):
     _prefix = _ranged.SIZE if hasattr(_ranged, 'PREFIXES') else 0
     for _unit, (_public, _size, _) in _ranged.PUBLICS.items():
         GROUPS[_unit] = (_prefix + _size, ())

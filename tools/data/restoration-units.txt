@@ -324,9 +324,12 @@ fate/initialize_game_subsystems gameinit
 fate/initialize_ripple_tables ripinit
 fate/adjust_status_value statadj
 fate/adjust_player_status adjpstat
-fate/projectile_sprite_init sprbolt /4r /s /or /bt=dos /dPROJECTILE_BOLT=1
-fate/projectile_sprite_init sprsprd /4r /s /or /bt=dos /dPROJECTILE_SPREAD=1
-fate/projectile_sprite_init sprheav /4r /s /or /bt=dos /dPROJECTILE_HEAVY=1
+fate/player_projectile playproj
+fate/player_projectile ppstore /4r /s /or /bt=dos /dPLAYER_SHOT_STORE=1
+fate/player_projectile pporig /4r /s /or /bt=dos /dPLAYER_SHOT_ORIGIN=1
+fate/player_projectile pptrace /4r /s /or /bt=dos /dPLAYER_SHOT_TRACE=1
+fate/player_projectile ppsector /4r /s /or /bt=dos /dPLAYER_SHOT_SECTOR=1
+fate/player_projectile ppaim /4r /s /or /bt=dos /dPLAYER_SHOT_AIM=1
 fate/initialize_board_sprite_state boardvp
 fate/load_sound_archive sndindex
 fate/config_read cfgread

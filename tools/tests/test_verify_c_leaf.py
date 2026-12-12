@@ -519,6 +519,18 @@ class CompiledLeaf(unittest.TestCase):
 
 
 class WholeRoutineLeaves(unittest.TestCase):
+    def test_complete_player_projectile(self):
+        import player_projectile as shot
+        from verify_assembly_suite import DATA_POINTER_SITES, GROUP_SLICES, ROUTINES
+        from verify_c_suite import GROUPS
+        self.check_placements(shot)
+        self.assertEqual((shot.ENTRY, shot.LENGTH), (0x124a1, 1347))
+        self.assertFalse(any(row[1] == 'fate/player_projectile.asm' for row in ROUTINES))
+        self.assertNotIn('fire_player_projectile', DATA_POINTER_SITES)
+        self.assertNotIn('fire_player_projectile', GROUP_SLICES)
+        for old_unit in ('sprbolt', 'sprsprd', 'sprheav'):
+            self.assertNotIn(old_unit, GROUPS)
+
     def test_complete_actor_projectile_and_switch_table(self):
         import actor_projectile as shot
         from restoration_registry import switch_groups
