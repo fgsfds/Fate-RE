@@ -486,6 +486,48 @@ The post-link comparison checks the clock, action and displayed-slot
 aliases against the original. The new control adds no production binary
 input or extra source credit.
 
+### Sequence and diagnostic control
+
+The `--sequences` control extends [the frame control](#frame-and-table-control).
+It compiles the sequence starter, advancement, movement-list insertion,
+sequence initialization and ten diagnostic arrays. The link-only host
+provides outside state. The control uses the real starter and diagnostic
+symbols in place of the host's earlier stand-ins.
+
+```powershell
+python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --sequences
+python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --sequences --reference work/reference.exe
+```
+
+Both invocations produced 301,751 bytes with SHA-256
+`8fdddb3437d04ceb9b59b5290a8424b3f6b859569242f48153455e9ac14a7604`.
+WLINK emitted 10,422 LE records at 10,410 sites. The CODE scan verifies
+10,660 OMF bindings, 489 public definitions and 677 referenced names
+across 22 game objects and four unmodified Build objects. The 22 game
+objects supply 37,309 bytes in the test image. Sixteen of them also
+match complete CODE segments in the game, totaling 25,292 bytes.
+
+| New object | WLINK trial | Game | Result |
+| --- | ---: | ---: | --- |
+| `startseq.obj` | `0x1464d` | `0x11fdd` | 1,025 compiled bytes versus 1,017 in the game |
+| `advance.obj` | `0x14a4e` | `0x123d6` | 203 bytes and 17 bindings match |
+| `add.obj` | `0x14b19` | `0x134c2` | 88 bytes and 10 bindings match |
+| `initseq.obj` | `0x14b71` | `0x3b609` | 18,114 bytes and 1,956 bindings match |
+| `seqtexts.obj` | DATA + `0x950` | DATA + `0x108` | 384 bytes and all ten public offsets match |
+
+Watcom 10.0a issues one extra reference to the sprite flags at offset 12.
+The post-link check verifies the other 50 DATA targets with multiplicity
+and all 14 calls in order. The starter differs in layout and contributes
+zero to the complete-object match count. The production build uses
+Watcom 10.5 and retains six NASM bytes for the argument moves.
+
+Together the two DATA objects match 1,460 initialized bytes. Seven
+linked CODE objects address eight messages. Five references remain
+in the complete CODE matches against the game. The separate production
+[check](../tools/verify_sequence_messages.py) covers all ten messages
+in nine objects, including the floating sprite and terminal callers
+outside this link. These results overlap the existing production counts.
+
 ## Reproducing the library survey
 
 Use the same plugin for this optional verification. Each binary

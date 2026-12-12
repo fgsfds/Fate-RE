@@ -102,8 +102,35 @@ FRAME_NAMES = {
 }
 
 
-def build(watcom, external, doors=False, actors=False, pickups=False, boards=False, motion=False, frames=False):
-    require(sum((doors, actors, pickups, boards, motion, frames)) <= 1, 'Select one control at a time')
+SEQUENCE_MODULES = {'startseq': 'start_sequence', 'advance': 'advance_sequences',
+                    'add': 'add_listed_sprite', 'initseq': 'init_object_sequences'}
+SEQUENCE_NAMES = {
+    'startseq': {
+        'start_sequence_sprites': 'sprite', 'start_sequence_sectors': 'sector',
+        'start_sequence_rows': 'object_sequence_definitions',
+        'start_sequence_count': 'active_sequence_count',
+        'start_sequence_list': 'active_sequence_sprites',
+        'start_sequence_tile_heights': 'tilesizy', 'start_sequence_error_buffer': 'error_buffer',
+        'sequence_random': 'rand', 'sequence_sound': 'play_sound',
+        'format_sequence_error': 'sprintf', 'report_sequence_error': 'report_game_error',
+        'sequence_spawn': 'spawn_sprite_at_position', 'sequence_move': 'set_sprite_motion',
+        'sequence_append_movement': 'add_listed_sprite',
+    },
+    'advance': {'sequence_sprites': 'sprite', 'object_sequences': 'object_sequence_definitions',
+                'sequence_remove_sprite': 'remove_listed_sprite'},
+    'add': {'listed_sprite_records': 'sprite', 'listed_sprite_error_buffer': 'error_buffer',
+            'format_listed_sprite_error': 'sprintf', 'report_listed_sprite_error': 'report_game_error'},
+}
+
+SEQUENCE_HOST = """\
+short active_sequence_count, active_sequence_sprites[512];
+short object_sequence_definitions[256][60];
+"""
+
+
+def build(watcom, external, doors=False, actors=False, pickups=False, boards=False, motion=False, frames=False, sequences=False):
+    require(sum((doors, actors, pickups, boards, motion, frames, sequences)) <= 1, 'Select one control at a time')
+    frames = frames or sequences
     motion = motion or frames
     boards = boards or motion
     d = stage(watcom)
@@ -124,6 +151,9 @@ def build(watcom, external, doors=False, actors=False, pickups=False, boards=Fal
     if frames:
         extra += FRAME_HOST
         shutil.copyfile(ROOT / 'src/fate/animrow.h', d / 'animrow.h')
+    if sequences:
+        extra = '#define SEQUENCE_CONTROL\n' + extra + SEQUENCE_HOST
+        shutil.copyfile(ROOT / 'src/fate/seqctx.h', d / 'seqctx.h')
     (d / 'host.c').write_text(HOST + extra, encoding='ascii')
     sources = {'tick': 'faketimerhandler'}
     if doors:
@@ -142,11 +172,16 @@ def build(watcom, external, doors=False, actors=False, pickups=False, boards=Fal
         sources.update(MOTION_MODULES)
     if frames:
         sources.update(wanim='weapon_animation', framedat='level_animation_data')
+    if sequences:
+        sources.update(SEQUENCE_MODULES, seqtexts='sequence_messages')
     for dest, source in sources.items():
         path = ROOT / f'src/fate/{source}.c'
-        if motion and (dest in MOTION_MODULES or dest == 'wanim'):
-            macros = {'event': EVENT_NAMES, 'wanim': FRAME_NAMES}.get(dest, MOTION_NAMES)
-            aliases = ''.join(f'#define {key} {value}\n' for key, value in macros.items())
+        if motion and (dest in MOTION_MODULES or dest == 'wanim' or dest in SEQUENCE_NAMES):
+            macros = {'event': EVENT_NAMES, 'wanim': FRAME_NAMES, **SEQUENCE_NAMES}.get(dest, MOTION_NAMES)
+            # The engine exports sprite and sector. Preserve local variables
+            # with those names by changing only the external spelling.
+            aliases = ''.join(f'#pragma aux {key} "_{value}";\n' if value in ('sprite', 'sector')
+                              else f'#define {key} {value}\n' for key, value in macros.items())
             (d / f'{dest}.c').write_text(aliases + path.read_text(encoding='ascii'), encoding='ascii')
         else:
             shutil.copyfile(path, d / f'{dest}.c')
@@ -165,9 +200,9 @@ def build(watcom, external, doors=False, actors=False, pickups=False, boards=Fal
     return d
 
 
-def frame_tables(d, rekit, path, link_map, code):
-    """Resolve both array bases from the compiled DATA object independently."""
-    blob = d / 'framedat.obj'
+def scalar_table(d, rekit, path, link_map, name, size):
+    """Locate one complete scalar block independently of any CODE placement."""
+    blob = d / name
     extra = ['--wlink-map', link_map] if link_map else []
     scan = report(rekit, 'omf-candidates', path, blob, '--object', '2', '--data',
                   '--fold-case', *extra)
@@ -176,15 +211,56 @@ def frame_tables(d, rekit, path, link_map, code):
     placement, = match['placements']
     require(scan['object_kind'] == 'data' and source['data_object'] == 2
             and match['sha256'] == sha(blob.read_bytes())
-            and match['literal_bytes'] == match['segment']['size'] == 1076
-            and not placement['bindings'], 'Expected one initialized scalar DATA object')
+            and match['literal_bytes'] == match['segment']['size'] == size
+            and not placement['bindings'], f'Expected one initialized scalar block in {name}')
     if link_map:
         require(placement['wlink']['supported'] and scan['wlink_map']['public_names'] == 10,
-                'Missing frame DATA provider')
+                f'Missing DATA map evidence for {name}')
     base = placement['offset']
     publics = {p['name']: base + p['offset'] for p in match['publics']
                if p['segment'] == match['segment']['segment'] and not p['local']}
-    require(len(publics) == 10 and publics['_board7_trigger_sectors'] + 32 == publics['_weapon_frame_tail']
+    require(len(publics) == len(set(publics.values())) == 10, f'Duplicate or missing {name} publics')
+    return dict(object=blob.name, sha256=match['sha256'], data_bytes=size, offset=base,
+                publics=publics, map=scan.get('wlink_map'))
+
+
+def sequence_tables(d, rekit, path, link_map, code):
+    """Verify the data provider independently of the CODE placements."""
+    sys.path.insert(0, str(ROOT / 'tools'))
+    from verify_sequence_messages import CONSUMERS, SIZE, check_consumer, verify
+
+    row = scalar_table(d, rekit, path, link_map, 'seqtexts.obj', SIZE)
+    publics = row['publics']
+    require(set(publics) == {sym for names in CONSUMERS.values() for sym in names},
+            'Missing diagnostic definitions')
+    if not link_map:
+        checked = verify(path.read_bytes(), (d / row['object']).read_bytes())
+        require({name: int(value, 16) for name, value in checked['publics'].items()} == publics,
+                'Reference diagnostic placement')
+    used = {}
+    for key, pos in code.items():
+        unit = Path(key).stem
+        actual = []
+        for fix in pos['bindings']:
+            symbol = fix['target'].get('external')
+            if symbol in publics:
+                require(not fix['relative'] and not fix['addend']
+                        and (fix['object'], fix['inferred_base']) == (2, publics[symbol]),
+                        f'Wrong diagnostic provider {symbol}')
+                actual.append(symbol)
+        require(tuple(actual) == CONSUMERS.get(unit, ()), f'Unexpected {key} diagnostics')
+        if actual:
+            check_consumer(unit, (d / key).read_bytes())
+            used[key] = actual
+    require(sum(map(len, used.values())) == (8 if link_map else 5), 'Diagnostic reference count')
+    return dict(row, consumers=used)
+
+
+def frame_tables(d, rekit, path, link_map, code):
+    """Resolve both array bases from the compiled DATA object independently."""
+    row = scalar_table(d, rekit, path, link_map, 'framedat.obj', 1076)
+    base, publics = row['offset'], row['publics']
+    require(publics['_board7_trigger_sectors'] + 32 == publics['_weapon_frame_tail']
             and publics['_weapon_animations'] + 8 * 24 == base + 1076, 'Frame table layout')
     fields = code['bindings']
     calls = [f['target'].get('external') for f in fields if f['relative']]
@@ -207,16 +283,16 @@ def frame_tables(d, rekit, path, link_map, code):
         for local, shared in FRAME_NAMES.items():
             require(DATA_OFFSETS['_' + local] == DATA_OFFSETS['_' + shared],
                     f'Conflicting frame alias {shared}')
-        report_data = verify_frames(path.read_bytes(), blob.read_bytes())
+        report_data = verify_frames(path.read_bytes(), (d / row['object']).read_bytes())
         require({name: int(value, 16) for name, value in report_data['publics'].items()} == publics,
                 'Reference table placement')
         require(code['address'] == FUNCTION_ADDRESSES['update_weapon_animation_'],
                 'Reference animation function')
-    return dict(object=blob.name, sha256=match['sha256'], data_bytes=1076, offset=base,
-                publics=publics, table_references=table_refs, map=scan.get('wlink_map'))
+    return dict(row, table_references=table_refs)
 
 
-def measured(d, rekit, path, link_map=None, *, doors=False, actors=False, pickups=False, boards=False, motion=False, frames=False):
+def measured(d, rekit, path, link_map=None, *, doors=False, actors=False, pickups=False, boards=False, motion=False, frames=False, sequences=False):
+    frames = frames or sequences
     motion = motion or frames
     boards = boards or motion
     game = ['tick.obj']
@@ -235,18 +311,21 @@ def measured(d, rekit, path, link_map=None, *, doors=False, actors=False, pickup
         game.extend(key + '.obj' for key in MOTION_MODULES if link_map is not None or key == 'event')
     if frames:
         game.append('wanim.obj')
+    if sequences:
+        game.extend(key + '.obj' for key in SEQUENCE_MODULES if link_map is not None or key != 'startseq')
     modules = (*game, *BUILD)
     map_option = ['--wlink-map', link_map] if link_map is not None else []
     scan = report(rekit, 'omf-candidates', path, *(d / key for key in modules),
                   '--companions', '--fold-case', *map_option)
     require(not scan['correlations']['conflicts'] and not scan['correlations']['competing_starts'],
             'Conflicting Build symbols or placements')
-    definitions, references, rows = {}, {}, {}
+    definitions, references, rows, positions = {}, {}, {}, {}
     code = data = virtual = 0
     for key, source in zip(modules, scan['inputs'], strict=True):
         require(len(source['matches']) == 1, f'{key} CODE not found')
         match, = source['matches']
         pos, = match['placements']
+        positions[key] = pos
         unit = match['segment']
         bases = {unit['segment']: (scan['object'], pos['offset'])}
         if key in BUILD:
@@ -316,6 +395,18 @@ def measured(d, rekit, path, link_map=None, *, doors=False, actors=False, pickup
             if link_map is not None:
                 require(definitions['fire_player_projectile_'] == references['fire_player_projectile_'],
                         'Wrong animation callback provider')
+        if sequences:
+            totals = (489, 677) if link_map is not None else (483, 562)
+            game_bytes, records = (37309, 10660) if link_map is not None else (25292, 9812)
+            rows['add.obj']['messages'] = sequence_tables(d, rekit, path, link_map, positions)
+            if link_map is not None:
+                for name in ('start_sequence_', 'add_listed_sprite_', 'remove_listed_sprite_',
+                             '_sprite', '_sector', '_tilesizy'):
+                    require(definitions[name] == references[name], f'Wrong sequence provider {name}')
+                starter = rows['startseq.obj']
+                require(starter['code_bytes'] == 1025 and starter['references'] == 65
+                        and starter['code_address'] + 1025 == rows['advance.obj']['code_address'],
+                        'Unexpected sequence starter layout')
         require(sum(rows[key]['code_bytes'] for key in game) == game_bytes, 'Motion game coverage')
         require(sum(row['references'] for row in rows.values()) == records, 'Motion fixup count')
         if link_map is not None:
@@ -342,13 +433,13 @@ def measured(d, rekit, path, link_map=None, *, doors=False, actors=False, pickup
     else:
         outside = {k: v for k, v in references.items() if k not in definitions}
         check_other_symbols(d, rekit, path, scan['base'], outside,
-                            doors=doors, actors=actors, pickups=pickups, boards=boards, motion=motion, frames=frames)
+                            doors=doors, actors=actors, pickups=pickups, boards=boards, motion=motion, frames=frames, sequences=sequences)
     print(f'{path.name}: {code} Build CODE, {data} stored DATA, {virtual} virtual BSS, '
           f'{len(definitions)} public definitions, {len(references)} referenced names')
     return rows
 
 
-def check_other_symbols(d, rekit, path, code_base, outside, *, doors=False, actors=False, pickups=False, boards=False, motion=False, frames=False):
+def check_other_symbols(d, rekit, path, code_base, outside, *, doors=False, actors=False, pickups=False, boards=False, motion=False, frames=False, sequences=False):
     """Only used after linking, against the pinned reference."""
     sys.path.insert(0, str(ROOT / 'tools'))
     from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES
@@ -367,7 +458,7 @@ def check_other_symbols(d, rekit, path, code_base, outside, *, doors=False, acto
                 if name in outside:
                     pos = 1, base + pub['offset']
                     require(established.setdefault(name, pos) == pos, f'Inconsistent runtime name {name}')
-    external_count = (158 if frames else 142 if motion else 139 if boards else
+    external_count = (162 if sequences else 158 if frames else 142 if motion else 139 if boards else
                       129 if pickups else 73 if actors else 57 if doors else 47)
     require(len(outside) == external_count, 'Unexpected external names')
     for name, address in outside.items():
@@ -529,6 +620,28 @@ def check_motion(d, rekit, reference, linked):
     return outcome
 
 
+def check_sequences(d, rekit, reference, linked):
+    """Compare the nonmatching 10.0a sequence starter after linking."""
+    from check_start_hook import DS
+    from check_start_sequence import ADDRESS, SIZE
+    from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES
+
+    for names in SEQUENCE_NAMES.values():
+        for local, shared in names.items():
+            if local + '_' in FUNCTION_ADDRESSES:
+                require(FUNCTION_ADDRESSES[local + '_'] == FUNCTION_ADDRESSES[shared + '_'],
+                        f'Conflicting sequence callback {shared}')
+            else:
+                require(DATA_OFFSETS['_' + local] == DATA_OFFSETS['_' + shared],
+                        f'Conflicting sequence data {shared}')
+    flags = DS + DATA_OFFSETS['_sprite'] + 12
+    outcome = check_layouts(d, rekit, reference, linked, {'startseq.obj': (ADDRESS, SIZE, 51, 14)},
+                            extra_data={'startseq.obj': [flags]})
+    outcome['startseq.obj']['extra_data_targets'] = [flags]
+    print('Sequence starter differs in layout. All 14 calls agree. One extra sprite flag reference.')
+    return outcome
+
+
 def check_actors(d, rekit, reference, linked):
     """Post-link comparison of the nonmatching complete compiler outputs."""
     from actor_profile_one import BASE, SIZE
@@ -596,7 +709,8 @@ def runtime_providers(d, rekit, path, *, boards=False, motion=False):
                 corroborated=hits, unresolved=unresolved)
 
 
-def verify(d, rekit, reference=None, doors=False, actors=False, pickups=False, boards=False, motion=False, frames=False):
+def verify(d, rekit, reference=None, doors=False, actors=False, pickups=False, boards=False, motion=False, frames=False, sequences=False):
+    frames = frames or sequences
     motion = motion or frames
     boards = boards or motion
     image = d / 'engine.exe'
@@ -610,7 +724,10 @@ def verify(d, rekit, reference=None, doors=False, actors=False, pickups=False, b
         records, digest = (7084, '435f6987740ccd80676a3b4c9cfbc9210fc23e0b4bc41c2c363ee30dc75f60c9')
     if boards:
         records, digest = (7610, '97e55dc972f3a684d3caf718f41467b2fd5ff7d96e9eb026ee948f03a9398514')
-    if frames:
+    if sequences:
+        records, digest = (10422, '8fdddb3437d04ceb9b59b5290a8424b3f6b859569242f48153455e9ac14a7604')
+        require(summary['unique_sites'] == 10410 and image.stat().st_size == 301751, 'Sequence layout')
+    elif frames:
         records, digest = (8384, 'fa80abba4112ebc5c021774eeae0a37a27125390aff6abcc229f5a73d5d22bfb')
         require(summary['unique_sites'] == 8379 and image.stat().st_size == 270647, 'Frame layout')
     elif motion:
@@ -619,7 +736,7 @@ def verify(d, rekit, reference=None, doors=False, actors=False, pickups=False, b
     require(not summary['issues'] and summary['records'] == records, 'Unexpected control fixups')
     require(summary['sha256'] == digest, 'Unexpected control output')
     linked = measured(d, rekit, image, d / 'engine.map',
-                      doors=doors, actors=actors, pickups=pickups, boards=boards, motion=motion, frames=frames)
+                      doors=doors, actors=actors, pickups=pickups, boards=boards, motion=motion, frames=frames, sequences=sequences)
     if doors:
         require(linked['door.obj']['references'] == 170, 'Unexpected door fixup count')
     audit = dict(control=summary, linked=linked)
@@ -630,11 +747,15 @@ def verify(d, rekit, reference=None, doors=False, actors=False, pickups=False, b
         from compare_exe import TARGET_SHA256
         require(sha(reference.read_bytes()) == TARGET_SHA256, 'Wrong comparison image')
         original = measured(d, rekit, reference, doors=doors, actors=actors, pickups=pickups,
-                            boards=boards, motion=motion, frames=frames)
+                            boards=boards, motion=motion, frames=frames, sequences=sequences)
         if boards:
             audit["board_comparison"] = check_boards(d, rekit, reference, linked)
         if motion:
             audit["motion_comparison"] = check_motion(d, rekit, reference, linked)
+        if sequences:
+            audit["sequence_comparison"] = check_sequences(d, rekit, reference, linked)
+            require(original['add.obj']['messages']['sha256'] == linked['add.obj']['messages']['sha256'],
+                    'Diagnostic DATA object drift')
         if actors:
             audit["actor_comparison"] = check_actors(d, rekit, reference, linked)
         if doors:
@@ -656,6 +777,8 @@ if __name__ == '__main__':
     parser.add_argument('rekit', type=Path)
     parser.add_argument('--reference', type=Path, help='Optional post-link comparison only')
     extra = parser.add_mutually_exclusive_group()
+    extra.add_argument('--sequences', action='store_true',
+                       help='Extend the frame control with object sequences and diagnostic arrays')
     extra.add_argument('--frames', action='store_true',
                        help='Extend the motion control with animation CODE and its compiled tables')
     extra.add_argument('--motion', action='store_true',
@@ -669,6 +792,6 @@ if __name__ == '__main__':
     extra.add_argument('--doors', action='store_true',
                        help='Also compile sector activation, animation and interpolation')
     args = parser.parse_args()
-    modes = (args.doors, args.actors, args.pickups, args.boards, args.motion, args.frames)
+    modes = (args.doors, args.actors, args.pickups, args.boards, args.motion, args.frames, args.sequences)
     stage_dir = build(args.watcom, args.objects, *modes)
     verify(stage_dir, args.rekit, args.reference, *modes)

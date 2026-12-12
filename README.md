@@ -75,7 +75,11 @@ The exact build currently uses a custom packer and relocation inventory.
 [Independent WLINK reproduction](docs/HISTORICAL-LINKING.md) is experimental.
 A Watcom 10.0a control links restored C and symbolic Build assembly with
 unmodified libraries. It reproduces the DOS prefix and the relocation order
-for one engine function. The full historical link remains open.
+for one engine function. A [larger link test](docs/BINARY-DEPENDENCIES.md#sequence-and-diagnostic-control)
+checks the four Build objects alongside restored game code. Sixteen game
+objects match 25,292 CODE bytes and two more match 1,460 DATA bytes.
+These bytes are already included in the restoration totals. The full
+historical link remains open.
 
 The [dependency policy](docs/BINARY-DEPENDENCIES.md) permits verified
 historical libraries as permanent inputs. Extracted game objects are

@@ -12,7 +12,9 @@ short interaction_state_729dc[16], inventory_grid[6][6];
 short item_enabled[8], item_stock[8], item_alternate_stock[8];
 short listed_sprite_count, listed_sprites[4096];
 unsigned char record_lookup_entries[129][31];
+#ifndef SEQUENCE_CONTROL
 char record_icon_error[32], record_type_error[32];
+#endif
 const char invalid_difficulty_message[] = "difficulty";
 unsigned char crush_view_kick;
 long crush_view_before, crush_view_after;

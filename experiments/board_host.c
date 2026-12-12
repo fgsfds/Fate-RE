@@ -5,7 +5,11 @@ struct center { long x, y; } level_sector_x[26][32];
 short level_sector_count[26], pan_sectors[64];
 signed char current_board;
 char error_buffer[256], board_filename[128], level_names[26][20];
+#ifdef SEQUENCE_CONTROL
+const char board_not_found_message[] = "missing";
+#else
 const char pan_overflow[] = "pan", board_not_found_message[] = "missing";
+#endif
 const char board_door_limit_message[] = "initial", door_limit_message[] = "doors";
 const char destination_map_extension[] = ".map", modified_map_extension[] = ".mod";
 const char numbered_board_extension[] = "%d.map", custom_start_missing_board[] = "custom";

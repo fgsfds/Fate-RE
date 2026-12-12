@@ -209,6 +209,13 @@ game in separate passes. Nine game objects contribute 5,226 bytes and
 from target-image candidate matches. Link-only state remains outside the
 production build.
 
+The [sequence and diagnostic control](BINARY-DEPENDENCIES.md#sequence-and-diagnostic-control)
+links 22 game CODE objects and two DATA objects with the four unmodified
+Build objects. Sixteen game CODE segments match 25,292 original bytes and
+the two DATA segments match 1,460. The comparison records Watcom 10.0a's
+extra sprite flag reference in the starter and excludes all six differing
+CODE segments from these totals.
+
 ## Next controls and acceptance
 
 1. Test adjacent game units and additional library members. Change one ordering,
