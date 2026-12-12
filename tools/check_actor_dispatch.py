@@ -1,5 +1,8 @@
 """Differential dispatcher behavior against the pinned independent binary."""
+from collections import defaultdict
 from pathlib import Path
+from match_objects import read_object
+from omf_fixups import read_externals, read_fixups
 import argparse,hashlib,json,itertools
 from le_fixups import pointer_range,read_le_fixups
 from verify_c_leaf import verify_leaf_relocations
@@ -21,7 +24,7 @@ def exercise(memory,body,c):
     slot,mode,prev,profile,kind,defer,mutate=c
     cpu=Uc(UC_ARCH_X86,UC_MODE_32);cpu.mem_map(0,len(memory));cpu.mem_write(0,memory);cpu.mem_write(ENTRY,body)
     def put(name,fmt,v,off=0):cpu.mem_write(DS+ALIASES[name]+off,pack('<'+fmt,v))
-    for name,v in [('actor_mode',mode),('previous_mode',prev),('actor_profile',profile),('actor_kind',kind),('actor_state_byte',0xa7),('actor_delay_byte',0xb8),('actor_recovery_counter',0xc9),('actor_sequence_initial',0xda)]:put(name,'B',v,slot)
+    for name,v in [('actor_mode',mode),('previous_mode',prev),('actor_profile',profile),('actor_kind',kind),('actor_engaged',0xa7),('actor_has_fired',0xb8),('actor_recovery_counter',0xc9),('actor_sequence_initial',0xda)]:put(name,'B',v,slot)
     put('defer_mode_change','h',defer);put('actor_sprite_index','h',7,slot*2)
     put('sprite_x','i',123456,7*44);put('sprite_y','i',-345678,7*44);put('sprite_sector','h',17,7*44);put('sprite_tile','h',-81,7*44)
     put('actor_x','i',-9,slot*4);put('actor_y','i',-10,slot*4);put('actor_sector','h',-11,slot*2)
@@ -59,6 +62,25 @@ def exercise(memory,body,c):
     # Compare all game data, including adjacent sentinel bytes and callee mutations.
     return trace,bytes(cpu.mem_read(DS,len(memory)-DS-0x10000))
 
+def check_shared_symbols(blob):
+    """Require linkable Build fields and nine-word rows in the object itself."""
+    segments, _ = read_object(blob)
+    names = read_externals(blob)
+    addends = defaultdict(list)
+    for fix in read_fixups(blob):
+        if fix.relative:
+            continue
+        assert fix.width == 4 and fix.target[0] == 2 and fix.displacement == 0
+        data = segments[fix.segment]['data']
+        addends[names[fix.target[1]]].append(unpack('<I', data[fix.offset:fix.offset+4])[0])
+    # The mode-change path indexes a row dynamically. Profiles one and
+    # two read columns 1..6 and 1..5 respectively.
+    modes = [0, *range(1, 7), *range(1, 6)]
+    assert sorted(addends['_actor_tiles']) == sorted(2 * mode for mode in modes)
+    assert sorted(addends['_sprite']) == [0, 4, 14, 24]
+    assert addends['_actor_engaged'] == addends['_actor_has_fired'] == [0]
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable',type=Path)
@@ -74,13 +96,15 @@ def main():
     original_fixups=pointer_range(pointers,ENTRY,SIZE)
     if len(original_fixups)!=EXPECTED_LE_SITES:
         raise ValueError(f'Expected {EXPECTED_LE_SITES} original LE sites, got {len(original_fixups)}')
+    blob = args.object.read_bytes()
+    check_shared_symbols(blob)
     code_bindings={}
-    raw_body,bindings=bind_leaf_details(args.object.read_bytes(),'dispatch_actor_update_',DATA,
+    raw_body,bindings=bind_leaf_details(blob,'dispatch_actor_update_',DATA,
         address=ENTRY,functions=FUNCS,code_bindings=code_bindings)
     if len(raw_body)!=SIZE or raw_body!=raw_reference:
         raise ValueError('Candidate actor-dispatch raw bytes differ from the pinned 647-byte reference')
     verify_leaf_relocations(raw_body,bindings,pointers,ENTRY,code_bindings=code_bindings)
-    body,_=bind_leaf_details(args.object.read_bytes(),'dispatch_actor_update_',
+    body,_=bind_leaf_details(blob,'dispatch_actor_update_',
         {key:DS+offset for key,offset in DATA.items()},address=ENTRY,functions=FUNCS)
     if body!=original:
         raise ValueError('Relocated actor-dispatch bytes differ from the loaded reference')

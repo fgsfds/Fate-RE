@@ -234,6 +234,51 @@ stack slots right but adds two bytes to the closing path. Both whole
 objects also run in the [sector fixture](../tools/check_sector_activation.py).
 Recovering a single exact compiler layout remains a separate task.
 
+### Actor control
+
+Run this control separately with the same local dependencies. The first
+command needs no Fate executable. The optional comparison runs only after
+the independent link.
+
+```powershell
+$rekit = "$HOME/.codex/plugins/cache/decomp-tools/matching-decomp/2.5.20/scripts/rekit.py"
+python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --actors
+python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --actors --reference work/reference.exe
+```
+
+WCC386 10.0a compiles the timer, [dispatcher](../src/fate/actor_dispatch.c)
+and both profile-one behavior modules. [The host](../experiments/actor_host.c)
+provides link-only storage and callbacks for the rest of the game.
+The original four Build objects supply the engine data and functions.
+Both commands produced the same 228,869-byte control with 7,148 LE records
+and SHA-256 `6e6d6c544e05ccb36c7ff7b35b76f392adea5f026fe8f0cc302d1182c6032e9f`.
+Across eight objects the checks cover 460 public definitions, 493 referenced
+names and 7,731 fixups. The Build palette ends where the sector array begins.
+Neither the control image nor its host contributes game source credit.
+
+Six complete objects match the pinned game after binding. The dispatcher
+uses `_sprite` with four field addends and one `_actor_tiles` table of 501
+nine-word rows. Its unsigned byte thresholds preserve the three profile
+comparisons in AH. Without the casts 10.0a widens AH into EDI and emits
+649 bytes. The corrected 10.0a and 10.5 objects reproduce the same 647
+bytes, 31 DATA sites and 22 calls. The [dispatcher fixture](../tools/check_actor_dispatch.py)
+also checks the external names, field offsets and 368 behavior cases.
+
+Two complete behavior objects still differ. The post-link comparison
+checks the following target counts with multiplicity and the exact call
+sequence. Neither test establishes identical locations for the operands.
+
+| Source | Original bytes | 10.0a bytes | DATA references | Calls |
+| --- | ---: | ---: | ---: | ---: |
+| [Close movement](../src/fate/actor_profile_one_mode_one.c) | 2,550 | 2,564 | 156 | 23 |
+| [Ranged movement](../src/fate/actor_profile_one_mode_two.c) | 1,718 | 1,713 | 89 | 14 |
+
+The pinned CLIB3R member for `rand_` has one placement at a public address
+of `0x602d0`. The seven-byte `abs_` and `labs_` implementations both match
+`0x602c3` and `0x6032c`. WLINK identifies each provider in the control
+map. Keep the original names provisional until independent caller or order
+evidence distinguishes the two sites.
+
 ## Reproducing the library survey
 
 Run this optional verification with matching-decomp 2.5.17. Each binary

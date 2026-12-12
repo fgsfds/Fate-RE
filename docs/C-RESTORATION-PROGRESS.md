@@ -28,4 +28,6 @@ Since the audit at `2195367`, 3,917 fewer measured inline bytes and 36,030 fewer
 
 [Profile one, mode two](../src/fate/actor_profile_one_mode_two.c) now supplies all 1,718 bytes from C. The [placement list](../tools/actor_profile_one_ranged.py) uses 18 unchanged instruction blocks from three complete compilations. The build resolves 89 DATA references and 14 calls from symbolic OMF records, replacing all 89 manual sites. No whole compilation matches alone. The dispatcher now uses the signed low-word argument types for this profile.
 
+The [actor WLINK control](BINARY-DEPENDENCIES.md#actor-control) links the unmodified Build objects and both restored behaviors. The dispatcher now resolves a single tile table and the original engine sprite symbol. It matches in full under both Watcom versions.
+
 All 468 fixtures passed. The [actor check](../tools/check_actor_profile_one_ranged.py) covers every branch site across 197 cases per image, including overlapping sectors and retained search hints. The placed routine reproduces the exact trace. The independent compiler contexts preserve all writes and calls and can reorder ordinary reads between them. The marker audit confirmed 437 instructions transferred to C. Gameplay smoke was skipped.

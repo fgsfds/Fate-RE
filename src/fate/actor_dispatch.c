@@ -2,7 +2,7 @@
  * EAX actor, EDX flags, EBX/ECX target x/y, then stack z and sector. Actor,
  * flags and sector are consumed as signed low words. Dispatcher pops 8 bytes;
  * the mode-two callees pop three stack dwords. No inline instructions. */
-#pragma pack(push, 1)
+#pragma pack(1)
 typedef struct DispatchSprite {
     long x, y, z;
     short cstat, tile;
@@ -10,18 +10,19 @@ typedef struct DispatchSprite {
     short sector;
     unsigned char bytes26_43[18];
 } DispatchSprite;
-#pragma pack(pop)
+#pragma pack()
 
-extern DispatchSprite sprite_x[];
+typedef char check_sprite_stride[sizeof(DispatchSprite) == 44 ? 1 : -1];
+extern DispatchSprite sprite[];
 extern unsigned char actor_kind[], actor_mode[], previous_mode[];
-extern unsigned char actor_state_byte[], actor_delay_byte[];
+extern unsigned char actor_engaged[], actor_has_fired[];
 extern unsigned char actor_recovery_counter[], actor_profile[];
 extern unsigned char actor_sequence_initial[];
 extern short defer_mode_change, actor_sprite_index[];
 extern long actor_x[], actor_y[];
-extern short actor_sector[], actor_tiles[];
-extern short mode_one_tile[], mode_two_tile[], mode_three_tile[];
-extern short mode_four_tile[], mode_five_tile[], mode_six_tile[];
+extern short actor_sector[];
+typedef short ModeTiles[9];
+extern ModeTiles actor_tiles[501];
 
 extern void update_actor_common(int);
 #pragma aux update_actor_common parm [eax] modify exact [eax];
@@ -81,7 +82,7 @@ extern void dispatch_stage_dl(unsigned char);
  * whose verified body preserves EDX. No result or clobber is invented. */
 extern int dispatch_offset_in_edx(int);
 #pragma aux dispatch_offset_in_edx = "" parm [edx] value [edx] modify exact [];
-#define DISPATCH_TILE(base, offset) (*(short *)((unsigned char *)(base) + (offset)))
+#define DISPATCH_TILE(mode, offset) ((*(ModeTiles *)((unsigned char *)&actor_tiles + (offset)))[mode])
 
 void dispatch_actor_update(short actor, short flags, long x, long y, long z, short sector);
 #pragma aux dispatch_actor_update parm routine [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
@@ -114,15 +115,15 @@ void dispatch_actor_update(short actor, short flags, long x, long y, long z, sho
                 if (kind != 3)
                     actor_kind[index] = 2;
                 index = actor;
-                actor_state_byte[index] = 0;
-                actor_delay_byte[index] = 0;
+                actor_engaged[index] = 0;
+                actor_has_fired[index] = 0;
                 actor_recovery_counter[index] = 0;
                 if (mode != 0) {
-                    position_x = sprite_x[slot].x;
-                    saved_sector = dispatch_sector_in_di(sprite_x[slot].sector);
+                    position_x = sprite[slot].x;
+                    saved_sector = dispatch_sector_in_di(sprite[slot].sector);
                     actor_x[index] = position_x;
                     actor_sector[index] = saved_sector;
-                    position_y = sprite_x[slot].y;
+                    position_y = sprite[slot].y;
                     /* Rows are 18 bytes. Stage the original actor*9, then its
                      * byte offset, while AL retains the selected mode. */
                     dispatch_stage_edx(index);
@@ -133,7 +134,7 @@ void dispatch_actor_update(short actor, short flags, long x, long y, long z, sho
                     dispatch_stage_edx(0);
                     tile_row = dispatch_row_in_edi(tile_row * 2);
                     dispatch_stage_dl(mode);
-                    sprite_x[slot].tile = *(short *)((unsigned char *)actor_tiles +
+                    sprite[slot].tile = *(short *)((unsigned char *)&actor_tiles +
                         tile_row + (unsigned)dispatch_raw_edx() * 2U);
                 }
             } else {
@@ -144,12 +145,14 @@ void dispatch_actor_update(short actor, short flags, long x, long y, long z, sho
     {
         int index = actor;
         profile = actor_profile[index];
-        if (profile < 1)
+        /* Typed thresholds keep these comparisons byte-wide in both
+         * 10.0a and 10.5. The mode selector remains in AL. */
+        if (profile < (unsigned char)1)
             return;
-        offset = dispatch_offset_in_edx(index * 18);
-        if (profile <= 1)
+        offset = dispatch_offset_in_edx(index * (int)sizeof(ModeTiles));
+        if (profile <= (unsigned char)1)
             goto profile_one;
-        if (profile == 2)
+        if (profile == (unsigned char)2)
             goto profile_two;
         return;
     profile_one:
@@ -160,28 +163,28 @@ void dispatch_actor_update(short actor, short flags, long x, long y, long z, sho
             if (selected_mode == 1) {
                 update_actor_common(index);
                 dispatch_stage_actor(index);
-                profile_one_mode_one(actor, DISPATCH_TILE(mode_one_tile, offset));
+                profile_one_mode_one(actor, DISPATCH_TILE(1, offset));
             } else if (selected_mode == 2) {
                 actor_sequence_initial[index] = 0x10;
                 update_actor_common(index);
                 profile_one_mode_two(actor, flags, x, y, dispatch_stack_in_edi(z), sector,
-                                     DISPATCH_TILE(mode_two_tile, offset));
+                                     DISPATCH_TILE(2, offset));
             } else if (selected_mode == 3) {
                 update_actor_common(index);
                 dispatch_stage_actor(index);
-                profile_one_mode_three(dispatch_current_actor(), DISPATCH_TILE(mode_three_tile, offset));
+                profile_one_mode_three(dispatch_current_actor(), DISPATCH_TILE(3, offset));
             } else if (selected_mode == 4) {
                 update_actor_common(index);
                 dispatch_stage_actor(index);
-                profile_one_mode_four(dispatch_current_actor(), DISPATCH_TILE(mode_four_tile, offset));
+                profile_one_mode_four(dispatch_current_actor(), DISPATCH_TILE(4, offset));
             } else if (selected_mode == 5) {
                 update_actor_common(index);
                 dispatch_stage_actor(index);
-                profile_one_mode_five(dispatch_current_actor(), DISPATCH_TILE(mode_five_tile, offset));
+                profile_one_mode_five(dispatch_current_actor(), DISPATCH_TILE(5, offset));
             } else if (selected_mode == 6) {
                 update_actor_common(index);
                 dispatch_stage_actor(index);
-                profile_one_mode_six(dispatch_current_actor(), DISPATCH_TILE(mode_six_tile, offset));
+                profile_one_mode_six(dispatch_current_actor(), DISPATCH_TILE(6, offset));
             }
         }
         return;
@@ -193,7 +196,7 @@ void dispatch_actor_update(short actor, short flags, long x, long y, long z, sho
             if (selected_mode == 1) {
                 update_actor_common(index);
                 dispatch_stage_actor(index);
-                profile_two_mode_one(dispatch_current_actor(), DISPATCH_TILE(mode_one_tile, offset));
+                profile_two_mode_one(dispatch_current_actor(), DISPATCH_TILE(1, offset));
             } else if (selected_mode == 2) {
                 update_actor_common(index);
                 /* Watcom-specific evaluation: after outgoing stack arguments,
@@ -202,19 +205,19 @@ void dispatch_actor_update(short actor, short flags, long x, long y, long z, sho
                 profile_two_mode_two(dispatch_current_actor(),
                                      (dispatch_stage_actor(index), flags), x, y,
                                      dispatch_stack_in_edx(z), dispatch_stack_in_eax(sector),
-                                     dispatch_stack_in_eax(DISPATCH_TILE(mode_two_tile, offset)));
+                                     dispatch_stack_in_eax(DISPATCH_TILE(2, offset)));
             } else if (selected_mode == 3) {
                 update_actor_common(index);
                 dispatch_stage_actor(index);
-                profile_two_mode_three(dispatch_current_actor(), DISPATCH_TILE(mode_three_tile, offset));
+                profile_two_mode_three(dispatch_current_actor(), DISPATCH_TILE(3, offset));
             } else if (selected_mode == 4) {
                 update_actor_common(index);
                 dispatch_stage_actor(index);
-                profile_two_mode_four(dispatch_current_actor(), DISPATCH_TILE(mode_four_tile, offset));
+                profile_two_mode_four(dispatch_current_actor(), DISPATCH_TILE(4, offset));
             } else if (selected_mode == 5) {
                 update_actor_common(index);
                 dispatch_stage_actor(index);
-                profile_two_mode_five(dispatch_current_actor(), DISPATCH_TILE(mode_five_tile, offset));
+                profile_two_mode_five(dispatch_current_actor(), DISPATCH_TILE(5, offset));
             }
         }
     }

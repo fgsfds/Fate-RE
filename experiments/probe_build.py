@@ -1,5 +1,6 @@
 """Link the unchanged historical Build objects and restored game functions."""
 import argparse
+from collections import Counter
 from pathlib import Path
 import re
 import json
@@ -56,17 +57,26 @@ void select_item(int item) {}
 
 DOOR_MODULES = {'door': 'sector_activation', 'anim': 'animation', 'interp': 'interpolation'}
 
+ACTOR_MODULES = {'disp': 'actor_dispatch', 'close': 'actor_profile_one_mode_one',
+                 'ranged': 'actor_profile_one_mode_two'}
 
-def build(watcom, external, doors=False):
+
+def build(watcom, external, doors=False, actors=False):
+    require(not (doors and actors), 'Select one control at a time')
     d = stage(watcom)
     for name, pin in BUILD.items():
         payload = (external / name).read_bytes()
         require(sha(payload) == pin, f'Wrong historical object {name}')
         (d / name).write_bytes(payload)
-    (d / 'host.c').write_text(HOST + (DOOR_HOST if doors else ''), encoding='ascii')
+    extra = DOOR_HOST if doors else ''
+    if actors:
+        extra = Path(__file__).with_name('actor_host.c').read_text(encoding='ascii')
+    (d / 'host.c').write_text(HOST + extra, encoding='ascii')
     sources = {'tick': 'faketimerhandler'}
     if doors:
         sources.update(DOOR_MODULES)
+    if actors:
+        sources.update(ACTOR_MODULES)
     for dest, source in sources.items():
         shutil.copyfile(ROOT / f'src/fate/{source}.c', d / f'{dest}.c')
     objects = ['host.obj', *(key + '.obj' for key in sources), *BUILD]
@@ -75,18 +85,21 @@ def build(watcom, external, doors=False):
         'file ' + ','.join(objects) + '\nlibrary graph.lib\n', encoding='ascii')
     commands = ['@echo off', 'set WATCOM=C:']
     for key in ('host', *sources):
-        commands.extend([f'wcc386 {key}.c /4r /s /or /bt=dos /fo={key}.obj > {key}.log',
+        opt = '' if key == 'disp' else '/or'
+        commands.extend([f'wcc386 {key}.c /4r /s {opt} /bt=dos /fo={key}.obj > {key}.log',
                          'if errorlevel 1 goto end'])
     run_dos(d, commands + ['wlink @engine.lnk > link.log', 'if errorlevel 1 goto end'])
     return d
 
 
-def measured(d, rekit, path, link_map=None, *, doors=False):
+def measured(d, rekit, path, link_map=None, *, doors=False, actors=False):
     game = ['tick.obj']
     if doors:
         # Check the default sector object separately against Fate. A stack
         # discrepancy is not a complete historical object match.
         game.extend(key + '.obj' for key in DOOR_MODULES if key != 'door' or link_map is not None)
+    if actors:
+        game.extend(key + '.obj' for key in ACTOR_MODULES if key == 'disp' or link_map is not None)
     modules = (*game, *BUILD)
     scan = report(rekit, 'omf-candidates', path, *(d / key for key in modules), '--companions', '--fold-case')
     require(not scan['correlations']['conflicts'] and not scan['correlations']['competing_starts'],
@@ -129,6 +142,8 @@ def measured(d, rekit, path, link_map=None, *, doors=False):
     totals = (457, 435)
     if doors:
         totals = (463, 461) if link_map is not None else (462, 446)
+    if actors:
+        totals = (460, 493) if link_map is not None else (458, 461)
     require((len(definitions), len(references)) == totals, 'Unexpected symbol totals')
     for symbol in definitions.keys() & references.keys():
         require(definitions[symbol] == references[symbol], f'Wrong internal target {symbol}')
@@ -137,15 +152,18 @@ def measured(d, rekit, path, link_map=None, *, doors=False):
                    re.findall(r'^([0-9a-f]+):([0-9a-f]+)[+* ]*\s+(\w+)\s*$', link_map, re.I | re.M)}
         for name, address in (definitions | references).items():
             require(symbols.get(name) == address, f'Wrong linked public or binding {name}')
+        if actors:
+            require(symbols['_palette'][1] + 768 == symbols['_sector'][1], 'Palette/sector adjacency')
+            require(sum(row['references'] for row in rows.values()) == 7731, 'Actor fixup count')
     else:
         check_other_symbols(d, rekit, path, scan['base'],
-                            {k: v for k, v in references.items() if k not in definitions}, doors=doors)
+                            {k: v for k, v in references.items() if k not in definitions}, doors=doors, actors=actors)
     print(f'{path.name}: {code} Build CODE, {data} stored DATA, {virtual} virtual BSS, '
           f'{len(definitions)} public definitions, {len(references)} referenced names')
     return rows
 
 
-def check_other_symbols(d, rekit, path, code_base, outside, *, doors=False):
+def check_other_symbols(d, rekit, path, code_base, outside, *, doors=False, actors=False):
     """Only used after linking, against the pinned reference."""
     sys.path.insert(0, str(ROOT / 'tools'))
     from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES
@@ -164,7 +182,7 @@ def check_other_symbols(d, rekit, path, code_base, outside, *, doors=False):
                 if name in outside:
                     pos = 1, base + pub['offset']
                     require(established.setdefault(name, pos) == pos, f'Inconsistent runtime name {name}')
-    require(len(outside) == (57 if doors else 47), 'Unexpected external names')
+    require(len(outside) == (73 if actors else 57 if doors else 47), 'Unexpected external names')
     for name, address in outside.items():
         require(established.get(aliases.get(name, name)) == address, f'Wrong reference target {name}')
 
@@ -199,15 +217,72 @@ def check_door(d, rekit, path):
                 verified_le_fields=len(bindings))
 
 
-def verify(d, rekit, reference=None, doors=False):
+def check_actors(d, rekit, reference, linked):
+    """Post-link comparison of two nonmatching complete compiler outputs."""
+    from capstone import Cs, CS_ARCH_X86, CS_MODE_32
+    from actor_profile_one import BASE, SIZE
+    from actor_profile_one_ranged import ENTRY, LENGTH
+    from check_start_hook import DS
+    from le_fixups import read_le_fixups
+    from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES
+
+    original = reference.read_bytes()
+    fields = read_le_fixups(original)['pointers']
+    md = Cs(CS_ARCH_X86, CS_MODE_32)
+    modules = {'close.obj': (BASE, SIZE, 156, 23), 'ranged.obj': (ENTRY, LENGTH, 89, 14)}
+    files = [d / key for key in modules]
+    outcome = {}
+    negative = report(rekit, 'omf-candidates', reference, *files)
+    require(not any(source['matches'] for source in negative['inputs']), 'Recheck actor layout')
+    actual = report(rekit, 'omf-candidates', d / 'engine.exe', *files)
+    for key, source in zip(modules, actual['inputs'], strict=True):
+        start, size, data_count, call_count = modules[key]
+        match, = source['matches']
+        place, = match['placements']
+        require(match['sha256'] == linked[key]['sha256'], f'{key} drift')
+        data, calls = [], []
+        for fix in sorted(place['bindings'], key=lambda x: x['site']):
+            symbol = fix['target']['external']
+            if fix['relative']:
+                calls.append(FUNCTION_ADDRESSES[symbol] + fix['addend'])
+            else:
+                data.append(DS + DATA_OFFSETS[symbol] + fix['addend'])
+        code = original[0x25600 + start:0x25600 + start + size]
+        target_calls = [int(args, 0) for _, _, op, args in md.disasm_lite(code, start) if op == 'call']
+        targets = [target for _, target in fields.between(start, start + size)]
+        require(len(calls) == call_count and calls == target_calls, f'{key} call sequence')
+        require(len(data) == data_count and Counter(data) == Counter(targets), f'{key} data references')
+        outcome[key] = dict(bytes_equal=False, original_bytes=size, compiled_bytes=linked[key]['code_bytes'],
+                            data_target_multiset=data_count, ordered_calls=call_count)
+    # These two seven-byte members have identical instructions. Do not
+    # promote either occurrence to a unique historical assignment.
+    runtime = report(rekit, 'omf-candidates', reference, d / 'clib3r.lib',
+                     '--segment', '_TEXT', '--min-literal-bytes', '7')
+    locations = {}
+    for match in runtime['inputs'][0]['matches']:
+        for pub in match['publics']:
+            name = pub['name']
+            if name in ('abs_', 'labs_', 'rand_') and not pub['local']:
+                locations[name] = sorted(t['address'] + pub['offset'] for t in match['placements'])
+    require(locations['abs_'] == locations['labs_'] ==
+            sorted([FUNCTION_ADDRESSES['abs_'], FUNCTION_ADDRESSES['labs_']]), 'Ambiguous abs/labs sites')
+    require(locations['rand_'] == [FUNCTION_ADDRESSES['rand_']], 'Unique rand entry')
+    print('Dispatcher matches. Two behaviors differ in layout. DATA targets and call order agree.')
+    return dict(behaviors=outcome, runtime_candidates=locations)
+
+
+def verify(d, rekit, reference=None, doors=False, actors=False):
     image = d / 'engine.exe'
     summary = report(rekit, 'le-summary', image)
     records, digest = (6873, '464207c560bf888ee2429bf136000c3f358baf9d5ae16ad05652510c513a8264')
     if doors:
         records, digest = (7041, 'fc428a3f1e000d32bf36838f504e75e1bf4e400a84eea65fec7eb23c43b19be4')
+    if actors:
+        records, digest = (7148, '6e6d6c544e05ccb36c7ff7b35b76f392adea5f026fe8f0cc302d1182c6032e9f')
     require(not summary['issues'] and summary['records'] == records, 'Unexpected control fixups')
     require(summary['sha256'] == digest, 'Unexpected control output')
-    linked = measured(d, rekit, image, (d / 'engine.map').read_text(encoding='ascii'), doors=doors)
+    linked = measured(d, rekit, image, (d / 'engine.map').read_text(encoding='ascii'),
+                      doors=doors, actors=actors)
     if doors:
         require(linked['door.obj']['references'] == 170, 'Unexpected door fixup count')
     audit = dict(control=summary, linked=linked)
@@ -215,7 +290,9 @@ def verify(d, rekit, reference=None, doors=False):
         sys.path.insert(0, str(ROOT / 'tools'))
         from compare_exe import TARGET_SHA256
         require(sha(reference.read_bytes()) == TARGET_SHA256, 'Wrong comparison image')
-        original = measured(d, rekit, reference, doors=doors)
+        original = measured(d, rekit, reference, doors=doors, actors=actors)
+        if actors:
+            audit["actor_comparison"] = check_actors(d, rekit, reference, linked)
         if doors:
             audit['near_match'] = check_door(d, rekit, reference)
             require(linked['door.obj']['sha256'] == audit['near_match']['sha256'], 'Door object drift')
@@ -231,7 +308,11 @@ if __name__ == '__main__':
     parser.add_argument('objects', type=Path)
     parser.add_argument('rekit', type=Path)
     parser.add_argument('--reference', type=Path, help='Optional post-link comparison only')
-    parser.add_argument('--doors', action='store_true',
-                        help='Also compile sector activation, animation and interpolation')
+    extra = parser.add_mutually_exclusive_group()
+    extra.add_argument('--actors', action='store_true',
+                       help='Also compile the actor dispatcher and two behavior modules')
+    extra.add_argument('--doors', action='store_true',
+                       help='Also compile sector activation, animation and interpolation')
     args = parser.parse_args()
-    verify(build(args.watcom, args.objects, args.doors), args.rekit, args.reference, args.doors)
+    stage_dir = build(args.watcom, args.objects, args.doors, args.actors)
+    verify(stage_dir, args.rekit, args.reference, args.doors, args.actors)
