@@ -109912,7 +109912,7 @@
     {
       "symbol": "draw_ega_text_",
       "object": "egatext.obj",
-      "object_sha256": "210f38d2316b40d6803a3a62eca9e72961a47510a5b3b2d9612a25174576a4ed",
+      "object_sha256": "02afcf67857849d74a7ef3fed4ae5e8bacd21aa20a5f648cb52af0269633456c",
       "sha256": "82dc14138415cc19f0257a2766052d39b379c4592a06913461bf7b7b15fa3ec5",
       "raw_offset": "0x7b42c",
       "loaded_address": "0x55e2c",
