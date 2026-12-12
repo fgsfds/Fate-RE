@@ -121072,7 +121072,7 @@
     {
       "symbol": "squarerotatetile_",
       "object": "tilerot.obj",
-      "object_sha256": "6ac11b9cf19d806d0f5433eeee7dfe7642a361bb8e84b2433b8fb3bb78bc11fb",
+      "object_sha256": "644bd2013a8669795677e45fe2ab54c588d31c59a815a48ef0df2c231795e96c",
       "sha256": "268d2552886829111bd793585a660696b90a0fbe4a49ab376ab38c672cfc194c",
       "raw_offset": "0x82ba2",
       "loaded_address": "0x5d5a2",

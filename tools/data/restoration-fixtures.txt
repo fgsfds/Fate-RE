@@ -1,6 +1,7 @@
 # Script stem, argument templates, then | dependent object basenames.
 # Full validation runs every entry. Targeted validation uses the dependency list.
 check_loadtile {exe} {build}/loadtile.obj | loadtile
+check_tile_transpose {exe} {build}/tilerot.obj | tilerot
 check_view_dimensions {exe} {build}/setview.obj | setview
 check_setviewback {exe} {build}/viewback.obj | viewback
 check_setviewtotile {exe} {build} | viewtile tvmodes
