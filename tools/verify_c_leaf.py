@@ -32862,23 +32862,33 @@ LEAF_CODE_SLICES.update({'tile_view_retained_prefix':('setviewtotile_',0,58,335)
                         'tile_view_native_modes':('tile_modes_context_',0,42,43),
                         'tile_view_retained_suffix':('setviewtotile_',58,335,335)})
 
-from bind_sequence_start import MODEL as _sequence_start_model
-for _name,_target in _sequence_start_model['data'].items():
-    if _name in DATA_OFFSETS and DATA_OFFSETS[_name]!=_target:raise ValueError('Sequence DATA alias differs')
-    DATA_OFFSETS[_name]=_target
-for _name,_target in _sequence_start_model['functions'].items():
-    if _name in FUNCTION_ADDRESSES and FUNCTION_ADDRESSES[_name]!=_target:raise ValueError('Sequence CODE alias differs')
-    FUNCTION_ADDRESSES[_name]=_target
-for _symbol,_a,_b,_at in _sequence_start_model['sections']:
-    LEAVES[_symbol]=(_at+0x25600,_b-_a)
-    LEAF_CODE_SLICES[_symbol]=(_sequence_start_model['publics'][0][2],_a,_b,_sequence_start_model['size'])
-
-from bind_sequence_argument import MODEL as _sequence_argument_model
-from bind_sequence_positive import MODEL as _sequence_positive_model
-for _model in (_sequence_argument_model,_sequence_positive_model):
-    for _symbol,_a,_b,_at in _model['sections']:
-        LEAVES[_symbol]=(_at+0x25600,_b-_a)
-        LEAF_CODE_SLICES[_symbol]=(_model['publics'][0][2],_a,_b,_model['size'])
+# Both placements use the same intact compiler object. Only the two register
+# moves at +0x355 have a different order. All fixups and branch operands are intact.
+_SEQUENCE_DATA = {
+    '_start_sequence_sprites': 0x2040a0, '_start_sequence_sectors': 0x27c3a0,
+    '_start_sequence_rows': 0x6807c, '_start_sequence_count': 0x7dee0,
+    '_start_sequence_list': 0x67a3c, '_start_sequence_tile_heights': 0x1f4020,
+    '_start_sequence_error_buffer': 0x67e3c, '_start_sequence_overflow_text': 0x1b0,
+}
+_SEQUENCE_FUNCTIONS = {
+    'sequence_random_': 0x602d0, 'sequence_sound_': 0x34f79,
+    'format_sequence_error_': 0x601f3, 'report_sequence_error_': 0x26a03,
+    'sequence_spawn_': 0x11073, 'sequence_move_': 0x339b9,
+    'sequence_append_movement_': 0x134c2,
+}
+for _table, _symbols in ((DATA_OFFSETS, _SEQUENCE_DATA), (FUNCTION_ADDRESSES, _SEQUENCE_FUNCTIONS)):
+    for _name, _target in _symbols.items():
+        if _table.setdefault(_name, _target) != _target:
+            raise ValueError('Sequence alias differs for ' + _name)
+LEAF_CONTEXT_LITERALS['start_sequence_'] = (0, hashlib.sha256(b'').hexdigest(), {})
+LEAF_CONTEXT_SHA256['start_sequence_'] = (
+    'ec5ca74795b064234dc15b2bb38b6308e43d6e205a8687f42f66d10912d3797c')
+LEAF_CONTEXT_RECORD_SHA256['start_sequence_'] = (
+    '6df9d93455a3d8e41ceddff95d8fbc6acc41ad0bbb04f4f263241d4122b6042e')
+for _symbol, _first, _last in (('sequence_start_before_move', 0, 853),
+                               ('sequence_start_move_and_finish', 859, 1017)):
+    LEAVES[_symbol] = (0x375dd + _first, _last - _first)
+    LEAF_CODE_SLICES[_symbol] = ('start_sequence_', _first, _last, 1017)
 
 from bind_numbered_board import MODEL as _numbered_model
 for _name,_target in _numbered_model['data'].items():

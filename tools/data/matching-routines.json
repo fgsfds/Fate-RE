@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13625,
-  "unique_code_bytes": 349553,
-  "le_pointers": 20235,
+  "routines": 13613,
+  "unique_code_bytes": 350194,
+  "le_pointers": 20261,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -2110,144 +2110,24 @@
       "le_pointers": 7
     },
     {
-      "symbol": "sequence_start_entry_lotag",
+      "symbol": "sequence_start_before_move",
       "object": "startseq.obj",
-      "object_sha256": "697027d06e4aabbcc67b5a47fe6412fc23d4446f52b3139eb85c181a1eb970c5",
-      "sha256": "7ac27899271676a1ee09909d29d1002bb0d429a3490a96d5d252d3f499a12ad4",
+      "object_sha256": "197e644166c5da894dd76157e32c99ab57cab7a1f1cd25a47050f396d5fea9b6",
+      "sha256": "82804f39790147ecefbaf2427ed3ad0294c1d8973c545b43e679096448362e1a",
       "raw_offset": "0x375dd",
       "loaded_address": "0x11fdd",
-      "bytes": 29,
-      "le_pointers": 1
+      "bytes": 853,
+      "le_pointers": 44
     },
     {
-      "symbol": "sequence_start_sound_and_enqueue",
+      "symbol": "sequence_start_move_and_finish",
       "object": "startseq.obj",
-      "object_sha256": "aa4e8bc5cde33b7a4a258c2c8ff0a58f5c118b057f9680ce5838a9ae11d94040",
-      "sha256": "00e833e6e1af9c9e60b8d5506d371b094edabd446861236640effc2112599629",
-      "raw_offset": "0x37631",
-      "loaded_address": "0x12031",
-      "bytes": 141,
-      "le_pointers": 11
-    },
-    {
-      "symbol": "sequence_start_tile_predicate",
-      "object": "seqtile.obj",
-      "object_sha256": "8db0962938a360d4660d7cb0ef4a28a9ee9f066c3e2374cd9f947db951c2cb28",
-      "sha256": "26b19b922afb2396a94b30c3385b959d7d568e81be14e78786375801caff4169",
-      "raw_offset": "0x376c3",
-      "loaded_address": "0x120c3",
-      "bytes": 18,
-      "le_pointers": 1
-    },
-    {
-      "symbol": "sequence_special_shade",
-      "object": "startseq.obj",
-      "object_sha256": "697027d06e4aabbcc67b5a47fe6412fc23d4446f52b3139eb85c181a1eb970c5",
-      "sha256": "4ae4c579f3262ec0b83bd9bf1e4243dd3a1b6006f53b6c48dd934449d07b9611",
-      "raw_offset": "0x37743",
-      "loaded_address": "0x12143",
-      "bytes": 14,
-      "le_pointers": 1
-    },
-    {
-      "symbol": "sequence_start_floor_place",
-      "object": "startseq.obj",
-      "object_sha256": "697027d06e4aabbcc67b5a47fe6412fc23d4446f52b3139eb85c181a1eb970c5",
-      "sha256": "612e0c92111392f353afb43b6e11eed86f1dc9da44f4f79ea7a4c92009437ba7",
-      "raw_offset": "0x37799",
-      "loaded_address": "0x12199",
-      "bytes": 36,
-      "le_pointers": 4
-    },
-    {
-      "symbol": "sequence_debris_begin",
-      "object": "seqarg.obj",
-      "object_sha256": "135e8486971bf89e12aad6a8ca3b47f0ccca2851e09017cac500e91aa5692fc8",
-      "sha256": "5976e9fbabb0f6b07cedc2058862481e56dd2863b552c694bc24b7cccc4559f0",
-      "raw_offset": "0x377bd",
-      "loaded_address": "0x121bd",
-      "bytes": 8,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "sequence_spawn_source_index",
-      "object": "startseq.obj",
-      "object_sha256": "697027d06e4aabbcc67b5a47fe6412fc23d4446f52b3139eb85c181a1eb970c5",
-      "sha256": "817a7eec3d4ec2d9ed6796b28a398c62c58a5d4ebff21b03dae7c766dfca3ed1",
-      "raw_offset": "0x3781f",
-      "loaded_address": "0x1221f",
-      "bytes": 7,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "sequence_spawn_position",
-      "object": "startseq.obj",
-      "object_sha256": "697027d06e4aabbcc67b5a47fe6412fc23d4446f52b3139eb85c181a1eb970c5",
-      "sha256": "63cf9b2ec2fd4e68257d2dcbed56760ecf65bf3b116bb2eb531e900aa9dc6d63",
-      "raw_offset": "0x37826",
-      "loaded_address": "0x12226",
-      "bytes": 44,
-      "le_pointers": 4
-    },
-    {
-      "symbol": "sequence_start_spawn_index",
-      "object": "startseq.obj",
-      "object_sha256": "697027d06e4aabbcc67b5a47fe6412fc23d4446f52b3139eb85c181a1eb970c5",
-      "sha256": "ad7a21b6016dd1ab2df49de9654476e8c849b95f9f256fa3a3c4178b190943c5",
-      "raw_offset": "0x37884",
-      "loaded_address": "0x12284",
-      "bytes": 6,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "sequence_static_debris_floor",
-      "object": "seqarg.obj",
-      "object_sha256": "135e8486971bf89e12aad6a8ca3b47f0ccca2851e09017cac500e91aa5692fc8",
-      "sha256": "4d2e01e46223e0e5563dab99f7bd1e88c2a1fefde57ff7ea77ddd8dd7f351f3b",
-      "raw_offset": "0x378bd",
-      "loaded_address": "0x122bd",
-      "bytes": 33,
-      "le_pointers": 2
-    },
-    {
-      "symbol": "sequence_start_default_speed_a",
-      "object": "startseq.obj",
-      "object_sha256": "697027d06e4aabbcc67b5a47fe6412fc23d4446f52b3139eb85c181a1eb970c5",
-      "sha256": "185416322b4a4189d57dad1ae0a9bfb2cd877b99f05420d47e1c3774135dcf2f",
-      "raw_offset": "0x3792d",
-      "loaded_address": "0x1232d",
-      "bytes": 5,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "sequence_start_default_speed_b",
-      "object": "startseq.obj",
-      "object_sha256": "697027d06e4aabbcc67b5a47fe6412fc23d4446f52b3139eb85c181a1eb970c5",
-      "sha256": "185416322b4a4189d57dad1ae0a9bfb2cd877b99f05420d47e1c3774135dcf2f",
+      "object_sha256": "197e644166c5da894dd76157e32c99ab57cab7a1f1cd25a47050f396d5fea9b6",
+      "sha256": "435121173a82521916d9319fbc2570caac04a4e52ca4eb03f88cdd2aedb20956",
       "raw_offset": "0x37938",
       "loaded_address": "0x12338",
-      "bytes": 5,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "sequence_append_and_advance",
-      "object": "seqarg.obj",
-      "object_sha256": "135e8486971bf89e12aad6a8ca3b47f0ccca2851e09017cac500e91aa5692fc8",
-      "sha256": "570a2c4dee814fbb77a08e8e9bf06d4f26a4c50cc9dee6a6200e35242f8f678a",
-      "raw_offset": "0x379af",
-      "loaded_address": "0x123af",
-      "bytes": 15,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "sequence_start_epilogue",
-      "object": "startseq.obj",
-      "object_sha256": "697027d06e4aabbcc67b5a47fe6412fc23d4446f52b3139eb85c181a1eb970c5",
-      "sha256": "bfb6b45f4862786b8e9ec2e272148b982d1923ae37411b31266cf389edd487df",
-      "raw_offset": "0x379cc",
-      "loaded_address": "0x123cc",
-      "bytes": 9,
-      "le_pointers": 0
+      "bytes": 158,
+      "le_pointers": 6
     },
     {
       "symbol": "advance_sequences_",

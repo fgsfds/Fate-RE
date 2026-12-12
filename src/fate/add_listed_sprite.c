@@ -1,7 +1,7 @@
 /* Provisional names for the inverse of the listed-sprite removal helper. */
-#pragma pack(push, 1)
+#pragma pack(1)
 typedef struct { char unknown[42]; short extra; } ListedSprite;
-#pragma pack(pop)
+#pragma pack()
 extern ListedSprite listed_sprite_records[];
 extern short listed_sprite_count, listed_sprites[];
 extern char listed_sprite_error_buffer[], listed_sprite_overflow_text[];

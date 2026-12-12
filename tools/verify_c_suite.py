@@ -7251,15 +7251,6 @@ def verify_compiler_groups(exe, directory, names=None):
     if selected('numboard'):
         from bind_numbered_board import verify_context
         verify_context((directory/'numboard.obj').read_bytes())
-    if selected('seqarg'):
-        from bind_sequence_argument import verify_context
-        verify_context((directory/'seqarg.obj').read_bytes())
-    if selected('seqtile'):
-        from bind_sequence_positive import verify_context
-        verify_context((directory/'seqtile.obj').read_bytes())
-    if selected('startseq'):
-        from bind_sequence_start import verify_context
-        verify_context((directory/'startseq.obj').read_bytes())
     if selected('rlfinish'):
         from bind_render_listener_finish import verify_context
         verify_context((directory/'rlfinish.obj').read_bytes())
@@ -8004,20 +7995,10 @@ OBJECT_NAMES['held_sprite_snapshot_']='heldsnap'
 OBJECT_NAMES['numbered_board_append_lotag']='ntagadd'
 OBJECT_NAMES.update({name:'numboard' for name in ('numbered_board_setup','numbered_board_spawn_position','numbered_board_reset_map','numbered_board_player_chain','numbered_board_scan_begin','numbered_board_tag_predicates','numbered_board_scan_advance')})
 OBJECT_NAMES.update({name:'nanonly' for name in ('compare_nan_left_save_','compare_nan_left_gate_','compare_nan_right_exp_','compare_nan_right_gate_','compare_nan_right_payload_')})
-OBJECT_NAMES['sequence_start_sound_and_enqueue']='startseq'
-OBJECT_NAMES['sequence_start_entry_lotag']='startseq'
-OBJECT_NAMES['sequence_start_epilogue']='startseq'
-OBJECT_NAMES['sequence_start_spawn_index']='startseq'
-OBJECT_NAMES['sequence_start_default_speed_a']='startseq'
-OBJECT_NAMES['sequence_start_default_speed_b']='startseq'
-OBJECT_NAMES['sequence_start_floor_place']='startseq'
-OBJECT_NAMES['sequence_spawn_source_index']='startseq'
-OBJECT_NAMES['sequence_spawn_position']='startseq'
-OBJECT_NAMES['sequence_special_shade']='startseq'
-OBJECT_NAMES['sequence_debris_begin']='seqarg'
-OBJECT_NAMES['sequence_start_tile_predicate']='seqtile'
-OBJECT_NAMES['sequence_static_debris_floor']='seqarg'
-OBJECT_NAMES['sequence_append_and_advance']='seqarg'
+OBJECT_NAMES['sequence_start_before_move'] = 'startseq'
+OBJECT_NAMES['sequence_start_move_and_finish'] = 'startseq'
+GROUPS['startseq'] = (1017, ())
+COMPILER_GROUP_PUBLIC_LAYOUTS['startseq'] = (('start_sequence_', 0),)
 
 OBJECT_NAMES.update({
     'load_video_dos_segment_': 'allocvid',

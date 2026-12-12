@@ -39,6 +39,15 @@ def mixed_routine(selector):
     layouts = {'initialize_board_actors': BOARD_ACTOR_LAYOUT,
                'collect_input': INPUT_SELECTION_LAYOUT}
     name = selector.rstrip('_')
+    if Path(name).stem in ('start_sequence', 'startseq'):
+        from verify_assembly_suite import ROUTINES
+        from verify_c_leaf import LEAF_CODE_SLICES, FUNCTION_ADDRESSES
+        parts = [part for part in LEAF_CODE_SLICES.values() if part[0] == 'start_sequence_']
+        retained = [row for row in ROUTINES if row[2] == 'startseq.bin']
+        return dict(symbol='start_sequence', loaded_address=hex(FUNCTION_ADDRESSES['start_sequence_']),
+                    bytes=parts[0][3], compiler_bytes=sum(end - begin for _, begin, end, _ in parts),
+                    assembly_bytes=sum(row[4] for row in retained), objects={'startseq'},
+                    assembly_symbols={row[0] for row in retained})
     if name not in layouts:
         return None
     layout = layouts[name]

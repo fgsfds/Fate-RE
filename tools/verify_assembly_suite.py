@@ -47,20 +47,6 @@ CLIPMOVE_POINTERS = {
     389: 0x216b50, 486: 0x216750, 507: 0x211748, 578: 0x215f50,
     601: 0x215f50, 617: 0x30912e, 637: 0x309154, 691: 0x2fc3ac,
     736: 0x2fc3a4, 769: 0x2fc3ae, 817: 0x2fc3a8}
-START_SEQUENCE_POINTERS = {
-    17: 0x2840c6, 59: 0xe7a3c, 73: 0xfdee0, 99: 0xe80e4, 118: 0xe80e4,
-    131: 0x2840a4, 137: 0x2840a0, 157: 0xfdee0, 168: 0xfdee0,
-    180: 0x801b0, 185: 0xe7e3c, 198: 0xe7e3c, 210: 0xfdee0, 221: 0xe7a3c,
-    241: 0xe807c, 264: 0x2840ae, 322: 0x2840ac, 344: 0x2840ac,
-    352: 0x2840b8, 367: 0x2840b0, 375: 0x2840be, 386: 0x2840b4,
-    394: 0x2840b4, 400: 0x2840b5, 408: 0x2840b5, 422: 0x2840ca,
-    440: 0x2840ac, 450: 0x2840b8, 456: 0x2840ac, 470: 0x2fc3a8,
-    476: 0x2840a8, 511: 0xe807c, 587: 0x2840a0, 594: 0x2840b8,
-    604: 0x2840a4, 617: 0x2840a8, 670: 0xe8080, 688: 0x2840ac,
-    707: 0x2840ae, 717: 0x274020, 723: 0x2840b5, 749: 0x2fc3a8,
-    765: 0x2840a8, 782: 0xe807e, 904: 0x2840c0, 924: 0x2840c2,
-    945: 0xe8082, 952: 0x2840c4, 964: 0x2840ca, 974: 0x2840ca,
-}
 INPUT_COLLECTOR_POINTERS = {
     0x008: 0x83d03, 0x016: 0x93650, 0x01c: 0xe793c, 0x027: 0xe793c,
     0x02d: 0x82265, 0x034: 0xe793e, 0x03f: 0xe793e, 0x047: 0xf70c8,
@@ -4815,8 +4801,7 @@ ROUTINES = [
       1462: 0x940cf, 1477: 0x940cf, 1524: 0x306a74, 1562: 0x306a74, 1569: 0x306a74, 1579: 0x306b34,
       1588: 0x307e88, 1595: 0x307e88, 1601: 0x306b34, 1608: 0x307e88, 1613: 0x306b34,
       1629: 0x307e74, 1637: 0x94010, 1643: 0x307e74}),
-    ('start_sequence_', 'fate/start_sequence.asm', 'startseq.bin', 0x11fdd, 1017,
-     START_SEQUENCE_POINTERS),
+    ('sequence_start_retained_355', 'fate/start_sequence.asm', 'startseq.bin', 0x12332, 6, {}),
     *((name, 'engine/clipmove.asm', 'clipmove.bin', address, size,
        {site + 0x5291f - address: target for site, target in CLIPMOVE_POINTERS.items()
         if address <= site + 0x5291f < address + size})
@@ -6194,7 +6179,7 @@ DATA_POINTER_SITES = {
                       **{name: tuple(site + 0x52c88 - address for site in GETCLIPLINES_POINTERS
                                       if address <= site + 0x52c88 < address + size)
                          for name, address, size in GETCLIPLINES_PARTS},
-                      'start_sequence_': START_SEQUENCE_POINTERS.keys(), 'slopevlin2_': {16, 22, 51, 63}, 'hlineasm4_': {37, 71, 104, 77, 110, 182, 152, 31}, 'mvlineasm4_': {2, 8, 141, 147, 24, 153, 30, 159, 171, 46, 52, 68, 74, 338, 90, 350, 96, 356, 362, 368, 116, 122}, 'vlineasm4_': {2, 8, 140, 24, 153, 30, 159, 165, 171, 46, 307, 52, 313, 319, 68, 325, 74, 90, 96, 112, 118}, 'tvlineasm2_': {10, 32, 274, 280}, 'mhline_': {16, 46, 61}, 'mhlineskipmodify_': {22, 34},
+                      'slopevlin2_': {16, 22, 51, 63}, 'hlineasm4_': {37, 71, 104, 77, 110, 182, 152, 31}, 'mvlineasm4_': {2, 8, 141, 147, 24, 153, 30, 159, 171, 46, 52, 68, 74, 338, 90, 350, 96, 356, 362, 368, 116, 122}, 'vlineasm4_': {2, 8, 140, 24, 153, 30, 159, 165, 171, 46, 307, 52, 313, 319, 68, 325, 74, 90, 96, 112, 118}, 'tvlineasm2_': {10, 32, 274, 280}, 'mhline_': {16, 46, 61}, 'mhlineskipmodify_': {22, 34},
                       'thline_': {16, 36, 51}, 'thlineskipmodify_': {24, 36}}
 
 
@@ -6393,29 +6378,6 @@ for _begin,_end in _hud_sections+[(_hud_size,_hud_size)]:
         ROUTINES.append((_symbol,_hud_source,_hud_file,_hud_base+_position,_begin-_position,_fields))
         GROUP_SLICES[_symbol]=(_hud_offset+_position,_hud_group_size)
         DATA_POINTER_SITES[_symbol]=tuple(site-_position for site in _hud_data_sites if _position<=site<_begin)
-    _position=_end
-
-# The sound/enqueue C phase replaces the middle of the original sequence blob.
-_seq_original=next(row for row in ROUTINES if row[0]=='start_sequence_')
-ROUTINES.remove(_seq_original)
-_sname,_ssource,_sfile,_sbase,_ssize,_sfields=_seq_original
-_soffset,_sgroup=GROUP_SLICES.pop(_sname,(0,_ssize))
-_sdata=DATA_POINTER_SITES.pop(_sname,())
-_seq_model=json.loads((Path(__file__).parent/'data/sequence-start.json').read_text(encoding='utf-8'))
-_seq_sections=list(_seq_model['sections'])
-for _filename in ('sequence-argument.json','sequence-positive-tile.json'):
-    _seq_sections.extend(json.loads((Path(__file__).parent/'data'/_filename).read_text(encoding='utf-8'))['sections'])
-_position=0
-for _begin,_end in sorted((at-_sbase,at-_sbase+b-a) for _,a,b,at in _seq_sections)+[(_ssize,_ssize)]:
-    if not 0<=_position<=_begin<=_end<=_ssize:raise ValueError('Sequence phase partition overlaps')
-    if any(site<bound<site+4 for site in _sfields for bound in (_position,_begin,_end)):
-        raise ValueError('Sequence split crosses a pointer')
-    if _position<_begin:
-        _symbol=f'sequence_start_retained_{_position:x}'
-        _fields={site-_position:target for site,target in _sfields.items() if _position<=site<_begin}
-        ROUTINES.append((_symbol,_ssource,_sfile,_sbase+_position,_begin-_position,_fields))
-        GROUP_SLICES[_symbol]=(_soffset+_position,_sgroup)
-        DATA_POINTER_SITES[_symbol]=tuple(site-_position for site in _sdata if _position<=site<_begin)
     _position=_end
 
 # Keep the original numbered-board blob as the authority for unmatched operations.

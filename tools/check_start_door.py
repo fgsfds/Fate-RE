@@ -20,7 +20,7 @@ from check_start_hook import image
 from check_move_listed_sprite import map_evidence
 from le_fixups import read_le_fixups
 from verify_assembly_suite import (
-    START_SEQUENCE_POINTERS, GROUP_SLICES, HITSCAN_PARTS, HITSCAN_POINTERS,
+    GROUP_SLICES, HITSCAN_PARTS, HITSCAN_POINTERS,
 )
 from verify_c_leaf import (
     bind_leaf_details, verify_leaf_relocations, DATA_OFFSETS, FUNCTION_ADDRESSES,
@@ -56,9 +56,8 @@ def check(exe, objects, binaries, inventory, archive, rand_object, map_path, art
     rows_obj = (objects/'initseq.obj').read_bytes()
     descriptors.verify(exe,rows_obj)
     rows = descriptors.compiled_descriptors(rows_obj)
-    starter = bytearray((binaries/'startseq.bin').read_bytes())
-    for site,target in START_SEQUENCE_POINTERS.items():
-        struct.pack_into('<I',starter,site,target)
+    starter = sequence.verified_placement(
+        exe, (objects/'startseq.obj').read_bytes(), (binaries/'startseq.bin').read_bytes(), loaded=True)
     bodies = {
         melee.BASE:melee.bind(melee_obj,loaded=True)[0], init.ENTRY:initializer, init.TAIL:tail,
         sqrt.ADDRESS:sqrt_code, sequence.ADDRESS:bytes(starter),

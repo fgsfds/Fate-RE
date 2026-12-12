@@ -1,7 +1,7 @@
 #ifndef FATE_SEQUENCE_CONTEXT_H
 #define FATE_SEQUENCE_CONTEXT_H
 
-#pragma pack(push, 1)
+#pragma pack(1)
 typedef struct {
     long x, y, z;
     short cstat, picnum;
@@ -24,7 +24,7 @@ typedef struct {
 } SequenceSector;
 
 typedef struct { long x, y, z; } SequencePosition;
-#pragma pack(pop)
+#pragma pack()
 
 typedef char CheckSequenceSprite[sizeof(StartSequenceSprite) == 44 ? 1 : -1];
 typedef char CheckSequenceSector[sizeof(SequenceSector) == 40 ? 1 : -1];
@@ -46,7 +46,8 @@ extern int format_sequence_error(char *, const char *, ...);
 #pragma aux format_sequence_error parm caller [] value [eax] modify exact [eax];
 extern void report_sequence_error(const char *);
 #pragma aux report_sequence_error parm [eax] modify exact [eax];
-extern short sequence_spawn(short, const SequencePosition *, short);
+/* The caller saves the returned EAX, then uses only its signed low word. */
+extern int sequence_spawn(short, const SequencePosition *, short);
 #pragma aux sequence_spawn parm [eax] [edx] [ebx] modify exact [eax edx ebx];
 extern int sequence_move(short, long, long, long, int, int, int);
 #pragma aux sequence_move parm routine [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];

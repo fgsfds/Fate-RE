@@ -1,4 +1,4 @@
-"""Check sequence sound and active-list effects against a scalar model."""
+"""Verify the sequence starter at two placements and check its effects."""
 from dataclasses import dataclass
 from pathlib import Path
 import struct
@@ -13,15 +13,12 @@ from unicorn.x86_const import (
 from check_start_hook import image
 import argparse
 from hashlib import sha256
-from check_start_sequence import ADDRESS, FUNCTIONS, bind, check as legacy_check, fixtures as legacy_fixtures
+from check_start_sequence import (ADDRESS, FUNCTIONS, SIZE, bind, check as check_dependencies,
+                                  fixtures, placed as bind_placement, verified_placement)
 from verify_init_object_sequences import compiled_descriptors
 from verify_c_leaf import TARGET_SHA256,verify_leaf_relocations
 from le_fixups import read_le_fixups
-import bind_sequence_start as phase
-import bind_sequence_argument as argument
-import bind_sequence_positive as positive
-from verify_c_leaf import bind_leaf_details
-from check_start_sequence import DATA
+from verify_c_leaf import parsed_leaf_object
 
 SPRITE = 44
 SPRITE_ADDRESS = 0x2840a0 + SPRITE * 44
@@ -231,90 +228,132 @@ def check_position_stream(memory,placed,compiled):
             cases+=1
     return cases
 
-def main(exe,build):
-    if not __debug__:raise RuntimeError("Assertions must remain enabled")
-    reference=exe.read_bytes();assert sha256(reference).hexdigest()==TARGET_SHA256
-    blob=(build/'startseq.obj').read_bytes();phase.verify_context(blob)
-    owner=reference[ADDRESS+0x25600:ADDRESS+0x25600+1017]
-    assert sha256(owner).hexdigest()=='a3eb1412de15a73667cfd1f93625647f672f9c20c6a1f5fc69c19fda0fab5225'
-    pointers=read_le_fixups(reference)['pointers'];assert len(dict(pointers.between(ADDRESS,ADDRESS+1017)))==50
-    memory=image(reference);placed=bytearray(memory[ADDRESS:ADDRESS+1017])
-    native=sites=0;compiled_sections={}
-    assert ('sequence_start_entry_lotag',0,29,0x11fdd) in phase.SECTIONS
-    assert ('sequence_start_epilogue',961,970,0x123cc) in phase.SECTIONS
-    assert ('sequence_start_spawn_index',658,664,0x12284) in phase.SECTIONS
-    assert ('sequence_start_default_speed_a',807,812,0x1232d) in phase.SECTIONS
-    assert ('sequence_start_default_speed_b',818,823,0x12338) in phase.SECTIONS
-    for context,filename in ((phase,'startseq'),(argument,'seqarg'),(positive,'seqtile')):
-        object_blob=(build/(filename+'.obj')).read_bytes()
-        context.verify_context(object_blob)
-        for symbol,a,b,address in context.SECTIONS:
-            body,fields=context.bind_section(object_blob,symbol,address,{})
-            assert body==owner[address-ADDRESS:address-ADDRESS+b-a]
-            if symbol=='sequence_start_entry_lotag':
-                assert body==bytes.fromhex('53515256575583ec2050986bc02c0fbf80c64020002500ff0000c1f808')
-                assert fields=={17:0x2040c6}
-            if symbol=='sequence_start_epilogue':
-                assert body==bytes.fromhex('83c4245d5f5e5a595b')
-                assert fields=={}
-            expected={
-                'sequence_start_spawn_index':'0fbfc26bc02c',
-                'sequence_start_default_speed_a':'6800040000',
-                'sequence_start_default_speed_b':'6800040000',
-            }
-            if symbol in expected:
-                assert body==bytes.fromhex(expected[symbol])
-                assert fields=={}
-            verify_leaf_relocations(body,fields,pointers,address,code_bindings={})
-            runtime=bytearray(body)
-            for at,target in fields.items():struct.pack_into('<I',runtime,at,0x80000+target)
-            placed[address-ADDRESS:address-ADDRESS+b-a]=runtime
-            compiled_sections[symbol]=bytes(runtime)
-            native+=len(body);sites+=len(fields)
-    assert (native,sites)==(370,24)
-    # Retained branches enter these C slices after their prefixes.
-    assert owner[0x12141-ADDRESS:0x12141-ADDRESS+2]==b'\xeb'+bytes([0x66])
-    assert owner[0x122de-ADDRESS:0x122de-ADDRESS+5]==b'\xe9'+struct.pack('<i',0x123b9-(0x122de+5))
-    assert placed==memory[ADDRESS:ADDRESS+1017]
-    compiled_streams=dict(
-        position=compiled_sections['sequence_spawn_source_index']+compiled_sections['sequence_spawn_position'],
-        shade=compiled_sections['sequence_special_shade'],
-        descriptor=compiled_sections['sequence_debris_begin'])
-    position_cases=check_position_stream(memory,bytes(placed),compiled_streams)
-    assert position_cases==48
-    for name,before,after in (('position',bytes.fromhex('0fbfd9'),bytes.fromhex('0fb7d9')),
-                              ('descriptor',bytes.fromhex('2420'),bytes.fromhex('241c'))):
-        changed=dict(compiled_streams);assert changed[name].count(before)==1
-        changed[name]=changed[name].replace(before,after)
-        try:check_position_stream(memory,bytes(placed),changed)
-        except AssertionError:pass
-        else:raise AssertionError('Scalar fixture accepted '+name+' semantic mutation')
-    print('PASS:48 scalar position/shade/descriptor cases in original,placed and selected-C streams; exact accesses,GPRs,defined flags and complete frame/source guards; signed-sector and wrong-home mutations rejected')
-    full,_=bind(blob,True,PRIVATE)
-    argblob=(build/'seqarg.obj').read_bytes()
-    argfull,_=bind_leaf_details(argblob,'sequence_argument_context_',
-        {k:v+0x80000 for k,v in DATA.items()},address=PRIVATE,functions=FUNCTIONS)
+def context_controls(blob, moves, reference):
+    """Re-encode the real OMF records, then damage one property per case."""
+    from dataclasses import replace
+    from check_encounter_actor import rewrite_fixup
+    from check_encounter_spawn import move_zero_public
+    from check_ripple_stack import mutate_public_byte
+    from check_ripple_control import rename_external
+
+    public = 'start_sequence_'
+    _, _, externals, _, fixups = parsed_leaf_object(blob)
+    assert len(fixups) == 64 and sum(f.relative for f in fixups) == 14
+    clean, changed = rewrite_fixup(blob, lambda f: False, lambda f: f)
+    assert not changed and bind(clean) == bind(blob)
+    checks = 0
+
+    def reject(damaged, reason):
+        nonlocal checks
+        try:
+            bind_placement(damaged, moves)
+        except ValueError as error:
+            assert reason in str(error), str(error)
+        else:
+            raise AssertionError('Sequence OMF mutation escaped ' + reason)
+        checks += 1
+
+    for site in (0, 5, 17, 30, 31, 852, *range(853, 859), 859, SIZE - 1):
+        reject(mutate_public_byte(blob, public, site), 'context digest')
+    reject(move_zero_public(blob, public, shift=SIZE), 'literal prefix')
+    reject(rename_external(blob, b'sequence_move_', b'sequence_movx_'), 'fixup records')
+    for fix in fixups:
+        # An identical-looking literal or displacement cannot replace a FIXUPP.
+        bad, changed = rewrite_fixup(blob, lambda f: f.offset == fix.offset,
+                                     lambda f: replace(f, relative=not f.relative))
+        assert changed
+        reject(bad, 'fixup records')
+        reject(mutate_public_byte(blob, public, fix.offset), 'context digest')
+    for relative, name in ((True, 'sequence_move_'), (False, '_start_sequence_count')):
+        index = externals.index(name)
+        for change in (lambda f: replace(f, target=(2, index)),
+                       lambda f: replace(f, displacement=f.displacement + 1),
+                       lambda f: replace(f, frame=(5, None))):
+            bad, changed = rewrite_fixup(
+                blob, lambda f: f.relative == relative and f.target != (2, index), change)
+            assert changed
+            reject(bad, 'fixup records')
+    for bad in (moves[:-1], moves + b'\x90', moves[4:] + moves[:4]):
+        try:
+            verified_placement(reference, blob, bad)
+        except ValueError as error:
+            assert 'fragment length' in str(error) or 'bytes or field count' in str(error)
+        else:
+            raise AssertionError('Sequence movement mutation escaped')
+        checks += 1
+    return checks
+
+
+def main(exe, build, movement=None):
+    if not __debug__:
+        raise RuntimeError('Assertions must remain enabled')
+    reference = exe.read_bytes()
+    assert sha256(reference).hexdigest() == TARGET_SHA256
+    blob = (build/'startseq.obj').read_bytes()
+    moves = (movement or build/'asm/startseq.bin').read_bytes()
+    owner = reference[ADDRESS + 0x25600:ADDRESS + 0x25600 + SIZE]
+    assert sha256(owner).hexdigest() == 'a3eb1412de15a73667cfd1f93625647f672f9c20c6a1f5fc69c19fda0fab5225'
+    raw, fields = bind(blob)
+    assert len(raw) == SIZE and len(fields) == 50
+    assert raw[:853] == owner[:853] and raw[859:] == owner[859:]
+    assert moves == owner[853:859] == bytes.fromhex('8b54240c89e8')
+    assert raw[853:859] == bytes.fromhex('89e88b54240c')
+    pointers = read_le_fixups(reference)['pointers']
+    verify_leaf_relocations(raw, fields, pointers, ADDRESS, code_bindings={})
+    memory = image(reference)
+    placed = verified_placement(reference, blob, moves, loaded=True)
+    assert placed == memory[ADDRESS:ADDRESS + SIZE]
+    full, _ = bind(blob, True, PRIVATE)
+    relocated, _ = bind_placement(blob, moves, True, PRIVATE)
+    for base, body in ((ADDRESS, placed), (PRIVATE, full), (PRIVATE, relocated)):
+        for fix in parsed_leaf_object(blob)[4]:
+            if fix.relative:
+                i = fix.offset
+                name = parsed_leaf_object(blob)[2][fix.target[1]]
+                assert body[i - 1] == 0xe8
+                assert base + i + 4 + struct.unpack_from('<i', body, i)[0] == FUNCTIONS[name]
+            else:
+                assert struct.unpack_from('<I', body, fix.offset)[0] == fields[fix.offset] + 0x80000
+    checks = context_controls(blob, moves, reference)
+    compiled_streams = {
+        name: full[entry - ADDRESS:entry - ADDRESS + size]
+        for name, entry, size in (('position', 0x1221f, 51), ('shade', 0x12143, 14),
+                                  ('descriptor', 0x121bd, 8))
+    }
+    assert check_position_stream(memory, placed, compiled_streams) == 48
+    for name, before, after in (('position', bytes.fromhex('0fbfd9'), bytes.fromhex('0fb7d9')),
+                                ('descriptor', bytes.fromhex('2420'), bytes.fromhex('241c'))):
+        changed = dict(compiled_streams)
+        assert changed[name].count(before) == 1
+        changed[name] = changed[name].replace(before, after)
+        try:
+            check_position_stream(memory, placed, changed)
+        except AssertionError:
+            checks += 1
+        else:
+            raise AssertionError('Scalar fixture accepted ' + name + ' semantic mutation')
     for case in CASES:
-        expected=scalar(case)
-        for entry,code in ((ADDRESS,None),(PRIVATE,full),(PRIVATE,argfull),(ADDRESS,bytes(placed))):
-            observed=execute(memory,case,entry,entry,code)
-            assert observed==expected,(case.name,observed[-1],expected[-1])
-    result=legacy_check(exe,build/'startseq.obj',build/'advance.obj',build/'add.obj',build/'initseq.obj')
-    assert not result['c_candidate_exact'] and len(result['cases'])==28
-    descriptors=compiled_descriptors((build/'initseq.obj').read_bytes())
-    graft=legacy_fixtures(reference,blob,(build/'advance.obj').read_bytes(),
-                          (build/'add.obj').read_bytes(),descriptors,bytes(placed))
-    assert len(graft)==28
-    argument_cases=legacy_fixtures(reference,argblob,(build/'advance.obj').read_bytes(),
-        (build/'add.obj').read_bytes(),descriptors,public='sequence_argument_context_')
-    assert len(argument_cases)==28
-    print('PASS:370 native bytes,24 DATA LE sites,five typed calls,two retained interior entries; '
-          'complete1017-byte owner/50 LE targets; 48 scalar position/shade/descriptor cases in three streams; eight scalar/original/private/placed cases with '
-          'native callback RETs,GPR/stack guards and modeled reporter returns; '
-          '28 original/scalar-context,28 original/argument-context and28 original/placed legacy scenarios with compiled dependencies; '
-          'legacy callbacks simulated,GS/audio and actual fatal exit untested')
+        expected = scalar(case)
+        for entry, code in ((ADDRESS, None), (PRIVATE, full), (PRIVATE, relocated), (ADDRESS, placed)):
+            observed = execute(memory, case, entry, entry, code)
+            assert observed == expected, (case.name, observed[-1], expected[-1])
+    result = check_dependencies(exe, build/'startseq.obj', build/'advance.obj',
+                                build/'add.obj', build/'initseq.obj')
+    assert not result['c_candidate_exact'] and result['compiler_bytes'] == 1011
+    descriptors = compiled_descriptors((build/'initseq.obj').read_bytes())
+    advance, append = (build/'advance.obj').read_bytes(), (build/'add.obj').read_bytes()
+    for entry, code in ((ADDRESS, placed), (PRIVATE, relocated)):
+        rows = fixtures(reference, blob, advance, append, descriptors, code, address=entry)
+        assert rows == result['cases'] and len(rows) == 30
+    print(f'PASS: 1011 compiler bytes and 6 retained movement bytes. '
+          f'50 DATA sites, 14 calls, {checks} negative controls, 48 position cases, '
+          '8 scalar cases, 30 original/compiled/placed/relocated comparisons. '
+          'Callbacks modeled with real returns. No gameplay or fatal exit exercised.')
+
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('exe',type=Path);parser.add_argument('build',type=Path)
-    args=parser.parse_args();main(args.exe,args.build)
+    parser.add_argument('--moves', type=Path, help='Assembled movement arguments for a staged build')
+    args = parser.parse_args()
+    main(args.exe, args.build, args.moves)

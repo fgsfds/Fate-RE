@@ -16,15 +16,15 @@ including all 23,359 LE relocations. The C restoration is still in progress.
 
 | Attribution | Bytes | Share of code segment |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 327,600 | 79.008% |
+| Compiler-generated instructions | 328,241 | 79.163% |
 | Inline assembly in C objects | 20,431 | 4.927% |
-| Standalone assembly | 65,086 | 15.697% |
+| Standalone assembly | 64,445 | 15.542% |
 | Unattributed instructions and tables | 1,522 | 0.367% |
 
-Assembly accounts for **20.624%** of the 414,639-byte code segment,
+Assembly accounts for **20.470%** of the 414,639-byte code segment,
 including inline assembly and 5,382 bytes of tables and alignment.
 The standalone count includes 768 bytes of executable interrupt thunks.
-Counting only assembly instructions in CODE gives **19.326%**.
+Counting only assembly instructions in CODE gives **19.172%**.
 Two real-mode callbacks contain another 263 instruction bytes in DATA.
 See the [restoration report](docs/C-RESTORATION-PROGRESS.md) for the
 measurement details and unresolved ranges.

@@ -352,11 +352,14 @@ before repeating a matrix.
 - **Moving-sprite physics:** frame 0x2c vs 0x30 and EDI vs EAX/AX list index/home;
   volatile union gives frame 0x28/ESI home. Dword reflection loses wide product.
   Recover complete frame/index width. `work/moving-sprite-physics-next/REPORT.md`.
-- **Sequence start/classifier:** aggregate homes omit EBP save at 0x11fe2;
-  scalar homes differ. Six CMP/JE pairs match, but rel8 at 0x120f3 is 0x51 vs
-  0x4f because ordinary path is two bytes long. Recover save set and flag/sector
-  path. `work/start-sequence-next/argument-home/REPORT.md`,
-  `work/sequence-classify-next/REPORT.md`.
+- **Start sequence movement arguments** at 0x12332 retain six NASM bytes. The
+  1,017-byte Watcom object has the correct entry, branches, all 50 DATA sites
+  and all 14 calls. With `/4r /s /or` WCC386 10.5 copies EBP to EAX before
+  loading EDX from `[ESP+12]`. The original loads EDX first. Disabling
+  scheduling changes stack offsets and push order. The same order persisted
+  with register parameter permutations and the 10.0a probe. Compare the
+  pressure on EDX across the spawn, rolls and movement call as a unit.
+  Keep both pushes, the Z store, and the callee's twelve-byte cleanup.
 - **Mouse-held sprite:** AX centered-flag read destroys index product; byte
   offset adds base/EAX saves. Keep index for DX mask; drag/Z clamps add extra
   volatile writes. `work/held-sprite-next/abi-repair/REPORT.md`.

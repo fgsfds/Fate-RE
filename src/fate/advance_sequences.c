@@ -1,5 +1,5 @@
 /* Provisional names for the original active object-sequence advancement pass. */
-#pragma pack(push, 1)
+#pragma pack(1)
 typedef struct {
     char before_picnum[14];
     short picnum;
@@ -11,7 +11,7 @@ typedef struct {
     short start, end, final, next;
     short remaining_fields[56];
 } ObjectSequence;
-#pragma pack(pop)
+#pragma pack()
 extern SequenceSprite sequence_sprites[];
 extern ObjectSequence object_sequences[];
 extern short active_sequence_count, active_sequence_sprites[];

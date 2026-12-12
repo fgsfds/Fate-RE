@@ -1,123 +1,117 @@
-"""Sound/enqueue boundaries, complete OMF inventory and relative calls."""
-from pathlib import Path
+"""Sequence placement and OMF regressions with no stored game object or CODE dump."""
+from contextlib import contextmanager
 from hashlib import sha256
-from struct import unpack
+from struct import unpack_from
 import unittest
 from unittest.mock import patch
-from test_player_motion_sections import fixture as common_fixture
-import bind_sequence_start as seq
 
-def fixture(**kwargs):
-    mutation=kwargs.pop('mutate',None)
-    def fill(raw):
-        raw[:]=bytes.fromhex((Path(__file__).parent/'fixtures/sequence-start.hex').read_text())
-        if mutation:mutation(raw)
-    blob,model=common_fixture(seq,mutate=fill,**kwargs)
-    model['sha256']=seq.MODEL['sha256']
-    return blob,model
+import check_start_sequence as seq
+from test_verify_c_leaf import fixture
+import verify_c_leaf as leaf
+
+PUBLIC = 'start_sequence_'
+FIRST = 'sequence_start_before_move'
+LAST = 'sequence_start_move_and_finish'
+SLOT = '_start_sequence_count'
+
+
+def synthetic(sites, name=SLOT, relative=False, size=1017):
+    data = bytearray(size)
+    fixups = bytearray()
+    for site in sites:
+        if relative:
+            data[site - 1] = 0xe8
+        fixups += bytes([(0xa4 if relative else 0xe4) | (site >> 8), site & 255, 0x16, 1, 1])
+    return fixture(bytes(fixups), bytes(data), name=PUBLIC.encode(), external=name.encode())
+
+
+@contextmanager
+def pin(blob):
+    segments, _, externals, groups, fixups = leaf.parsed_leaf_object(blob)
+    code = sha256(segments[1]['data']).hexdigest()
+    records = leaf.context_record_digest(leaf.context_records(externals, groups, fixups))
+    with patch.dict(leaf.LEAF_CONTEXT_SHA256, {PUBLIC: code}), \
+            patch.dict(leaf.LEAF_CONTEXT_RECORD_SHA256, {PUBLIC: records}):
+        yield
+
 
 class SequenceStartContext(unittest.TestCase):
-    def setUp(self):seq.verify_context.cache_clear()
-    tearDown=setUp
+    def test_public_and_placements_share_one_verified_context(self):
+        from verify_assembly_suite import ROUTINES
+        from verify_c_suite import COMPILER_GROUP_PUBLIC_LAYOUTS, GROUPS, OBJECT_NAMES
 
-    def test_complete_context_binds_all_sound_and_queue_fields(self):
-        blob,model=fixture()
-        symbol,a,b,address=next(row for row in seq.SECTIONS
-                                if row[0]=='sequence_start_sound_and_enqueue')
-        sound_a,sound_b=a,b
-        sound_address=address
-        with patch.dict(seq.MODEL,model):
-            raw,fixups=seq.verify_context(blob)
-            self.assertEqual((len(raw),len(fixups)),(971,63))
-            body,fields=seq.bind_section(blob,symbol,address,{})
-            self.assertEqual((len(body),len(fields)),(141,11))
-            sound_body=body
-            symbol,a,b,address=next(row for row in seq.SECTIONS
-                                    if row[0]=='sequence_start_entry_lotag')
-            body,fields=seq.bind_section(blob,symbol,address,{})
-            self.assertEqual((len(body),len(fields)),(29,1))
-            self.assertEqual(body.hex(),'53515256575583ec2050986bc02c0fbf80c64020002500ff0000c1f808')
-            self.assertEqual(fields,{17:0x2040c6})
-            symbol,a,b,address=next(row for row in seq.SECTIONS
-                                    if row[0]=='sequence_start_epilogue')
-            body,fields=seq.bind_section(blob,symbol,address,{})
-            self.assertEqual(body.hex(),'83c4245d5f5e5a595b')
-            self.assertEqual(fields,{})
-            expected={
-                'sequence_start_spawn_index':'0fbfc26bc02c',
-                'sequence_start_default_speed_a':'6800040000',
-                'sequence_start_default_speed_b':'6800040000',
-            }
-            for name,code in expected.items():
-                symbol,a,b,address=next(row for row in seq.SECTIONS if row[0]==name)
-                body,fields=seq.bind_section(blob,symbol,address,{})
-                self.assertEqual(body.hex(),code)
-                self.assertEqual(fields,{})
-            calls=0
-            for site,name,relative,_ in seq.MODEL['fixups']:
-                if relative and sound_a<=site<sound_b:
-                    at=site-sound_a;calls+=1
-                    self.assertEqual(sound_address+at+4+unpack('<i',sound_body[at:at+4])[0],seq.FUNCTIONS[name])
-            self.assertEqual(calls,4)
-            rows=[]
-            for symbol,a,b,address in seq.SECTIONS:
-                body,fields=seq.bind_section(blob,symbol,address,{})
-                rows.append(dict(symbol=symbol,bytes=len(body),raw_offset=hex(address+0x25600),sha256=sha256(body).hexdigest(),le_pointers=len(fields)))
-            self.assertEqual(seq.verified_context_tables(blob,rows),())
-            with self.assertRaises(ValueError):seq.verified_context_tables(blob,[])
+        self.assertEqual(leaf.FUNCTION_ADDRESSES[PUBLIC], seq.ADDRESS)
+        self.assertEqual(GROUPS['startseq'], (1017, ()))
+        self.assertEqual(COMPILER_GROUP_PUBLIC_LAYOUTS['startseq'], ((PUBLIC, 0),))
+        self.assertEqual({k for k, v in OBJECT_NAMES.items() if v == 'startseq'}, {FIRST, LAST})
+        self.assertEqual(leaf.LEAF_CONTEXT_LITERALS[PUBLIC], (0, sha256(b'').hexdigest(), {}))
+        self.assertIn(PUBLIC, leaf.LEAF_CONTEXT_RECORD_SHA256)
+        self.assertIn(PUBLIC, leaf.LEAF_CONTEXT_SHA256)
+        for symbol, left, right in ((FIRST, 0, 853), (LAST, 859, 1017)):
+            self.assertEqual(leaf.LEAF_CODE_SLICES[symbol], (PUBLIC, left, right, 1017))
+            self.assertEqual(leaf.LEAVES[symbol], (0x375dd + left, right - left))
+        self.assertEqual([r[3:] for r in ROUTINES if r[2] == 'startseq.bin'], [(0x12332, 6, {})])
+        self.assertFalse({'seqtile', 'seqarg'} & set(OBJECT_NAMES.values()))
+        for expected, actual in ((seq.DATA, leaf.DATA_OFFSETS), (seq.FUNCTIONS, leaf.FUNCTION_ADDRESSES)):
+            self.assertEqual({k: actual[k] for k in expected}, expected)
 
-    def test_every_selected_call_keeps_target_frame_presence_opcode_and_zero_addend(self):
-        for site,_,relative,_ in seq.MODEL['fixups']:
-            if not relative or not 87<=site<228:continue
-            for kwargs in (dict(missing=site),dict(wrong_target=site),dict(wrong_frame=site),
-                           dict(mutate=lambda raw:raw.__setitem__(site-1,0xe9)),
-                           dict(mutate=lambda raw:raw.__setitem__(site,1))):
-                seq.verify_context.cache_clear();blob,model=fixture(**kwargs)
-                with patch.dict(seq.MODEL,model),self.assertRaises(ValueError):seq.verify_context(blob)
+    def test_focused_probe_requests_assembly_and_reports_the_handoff(self):
+        from restoration_registry import fixtures
+        from restore import routine_context
 
-    def test_excluded_context_fields_are_still_guarded(self):
-        site=next(r[0] for r in seq.MODEL['fixups'] if r[0]<87)
-        for kwargs in (dict(missing=site),dict(wrong_target=site),dict(wrong_frame=site),
-                       dict(mutate=lambda raw:raw.__setitem__(site,39))):
-            seq.verify_context.cache_clear();blob,model=fixture(**kwargs)
-            with patch.dict(seq.MODEL,model),self.assertRaises(ValueError):seq.verify_context(blob)
+        check, = [f for f in fixtures({'startseq'}) if f.script == 'check_sequence_start_phase']
+        self.assertIn('{asm}/startseq.bin', check.arguments)
+        self.assertEqual(check.objects, {'startseq', 'advance', 'add', 'initseq'})
+        ctx = routine_context('start_sequence')
+        self.assertEqual(ctx['enclosing_routine'], dict(
+            symbol='start_sequence', loaded_address='0x11fdd', bytes=1017,
+            compiler_bytes=1011, assembly_bytes=6))
+        self.assertEqual([row['binary'] for row in ctx['assembly']], ['startseq.bin'])
+        self.assertTrue(ctx['attempts']['lines'])
 
-    def test_private_entry_sequence_home_and_return_are_frozen(self):
-        _,model=fixture()
-        for at in (0,82,seq.SIZE-1):
-            blob,_=fixture(mutate=lambda raw:raw.__setitem__(at,raw[at]^1))
-            with patch.dict(seq.MODEL,model),self.assertRaises(ValueError):seq.verify_context(blob)
+    def test_two_data_sites_rebase_without_moving_the_assembly(self):
+        obj = synthetic((17, 900))
+        with pin(obj):
+            for loaded in (True, False):
+                code, sites = seq.placed(obj, b'ABCDEF', loaded)
+                expected = seq.DATA[SLOT] + (0x80000 if loaded else 0)
+                self.assertEqual(code[853:859], b'ABCDEF')
+                self.assertEqual(sites, {17: expected, 900: expected})
+                for site in sites:
+                    self.assertEqual(unpack_from('<I', code, site)[0], expected)
 
-    def test_internal_sound_and_overflow_branches_cannot_be_redirected(self):
-        blob,model=fixture();self.assertEqual(len(seq.MODEL['branches']),2)
-        import copy
-        branches=copy.deepcopy(seq.MODEL['branches']);branches[0][2]+=1
-        with patch.dict(seq.MODEL,dict(model,branches=branches)),self.assertRaises(ValueError):seq.verify_context(blob)
+    def test_relative_calls_on_both_sides_share_the_public_base(self):
+        obj = synthetic((91, 924), 'sequence_move_', True)
+        with pin(obj):
+            for entry in (seq.ADDRESS, 0x380000):
+                code, sites = seq.placed(obj, b'ABCDEF', address=entry)
+                self.assertFalse(sites)
+                for site in (91, 924):
+                    self.assertEqual(entry + site + 4 + unpack_from('<i', code, site)[0],
+                                     seq.FUNCTIONS['sequence_move_'])
 
-    def test_extra_public_and_foreign_owner_rejected(self):
-        blob,model=fixture(extra_public=True)
-        with patch.dict(seq.MODEL,model),self.assertRaises(ValueError):seq.verify_context(blob)
-        blob,model=fixture()
-        with patch.dict(seq.MODEL,dict(model,owner_bounds=[0x11fdd,0x12400])),self.assertRaises(ValueError):seq.verify_context(blob)
+    def test_both_intersections_and_bad_sizes_are_rejected(self):
+        for site in (850, 851, 852, 856, 857, 858):
+            obj = synthetic((site,))
+            with self.subTest(site=site), pin(obj), self.assertRaisesRegex(ValueError, 'crosses'):
+                seq.placed(obj, b'ABCDEF')
+        for size in (1016, 1018):
+            obj = synthetic((17,), size=size)
+            with self.subTest(size=size), pin(obj), self.assertRaisesRegex(ValueError, 'extent'):
+                seq.placed(obj, b'ABCDEF')
+        for length in (0, 5, 7):
+            with self.assertRaisesRegex(ValueError, 'fragment length'):
+                seq.placed(b'', bytes(length))
 
+    def test_compiler_record_or_excluded_byte_drift_is_rejected(self):
+        from check_ripple_stack import mutate_public_byte
 
-    def test_spawn_and_shade_operations_have_exact_lengths_and_data_fields(self):
-        blob,model=fixture()
-        expected={'sequence_spawn_source_index':(7,0),
-                  'sequence_spawn_position':(44,4),'sequence_special_shade':(14,1)}
-        with patch.dict(seq.MODEL,model):
-            for symbol,a,b,address in seq.SECTIONS:
-                if symbol not in expected:continue
-                body,fields=seq.bind_section(blob,symbol,address,{})
-                self.assertEqual((len(body),len(fields)),expected[symbol])
-            raw,_=seq.verify_context(blob)
-            self.assertEqual(raw[551:558],bytes.fromhex('0fbf14246bd22c'))
-            self.assertEqual(raw[562:568],bytes.fromhex('8b8200000000'))
-
-    def test_every_selected_spawn_frame_and_shade_byte_is_frozen(self):
-        for a,b in ((551,558),(562,606),(317,331)):
-            for at in range(a,b):
-                seq.verify_context.cache_clear()
-                blob,model=fixture(mutate=lambda raw:raw.__setitem__(at,raw[at]^1))
-                with patch.dict(seq.MODEL,model),self.assertRaises(ValueError):
-                    seq.verify_context(blob)
+        obj = synthetic((17, 900))
+        with pin(obj):
+            for other in (synthetic((17,)), synthetic((17, 901)), synthetic((17, 900), 'unknown'),
+                          synthetic((17, 853, 900))):
+                with self.assertRaisesRegex(ValueError, 'fixup records'):
+                    seq.placed(other, b'ABCDEF')
+            for site in (0, 852, *range(853, 859), 859, 1016):
+                with self.subTest(site=site), self.assertRaisesRegex(ValueError, 'context digest'):
+                    seq.placed(mutate_public_byte(obj, PUBLIC, site), b'ABCDEF')
