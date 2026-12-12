@@ -8258,6 +8258,13 @@ for _path, _public in enumerate(_visibility.PUBLICS):
     GROUPS[f'avis{_path}'] = (_visibility.EXTENTS[_path], ())
     COMPILER_GROUP_PUBLIC_LAYOUTS[f'avis{_path}'] = ((_public, 0),)
 
+import actor_goal as _goal
+for _symbol, _, _, _path, _ in _goal.placements():
+    OBJECT_NAMES[_symbol] = f'agoal{_path}'
+for _path, _public in enumerate(_goal.PUBLICS):
+    GROUPS[f'agoal{_path}'] = (_goal.EXTENTS[_path], ())
+    COMPILER_GROUP_PUBLIC_LAYOUTS[f'agoal{_path}'] = ((_public, 0),)
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

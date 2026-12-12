@@ -33738,3 +33738,16 @@ for _symbol, _address, _length, _path, _skip in _visibility.placements():
     LEAVES[_symbol] = (_address + 0x25600, _length)
     LEAF_CODE_SLICES[_symbol] = (_public, _skip, _skip + _length, _visibility.EXTENTS[_path])
     LEAF_CONTEXT_FIXUPS[_public] = _visibility.fixups(_path)
+
+DATA_OFFSETS.update({
+    '_route_first': 0x78a40, '_route_current': 0x78a42,
+    '_route_x': 0x229d, '_route_y': 0x22a1,
+    '_goal_x': 0x729fc, '_goal_y': 0x72a00,
+    '_goal_arg1': 0x72a04, '_goal_arg2': 0x72a08,
+})
+import actor_goal as _goal
+for _symbol, _address, _length, _path, _skip in _goal.placements():
+    _public = _goal.PUBLICS[_path]
+    LEAVES[_symbol] = (_address + 0x25600, _length)
+    LEAF_CODE_SLICES[_symbol] = (_public, _skip, _skip + _length, _goal.EXTENTS[_path])
+    LEAF_CONTEXT_FIXUPS[_public] = _goal.fixups(_path)

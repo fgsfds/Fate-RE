@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13323,
-  "unique_code_bytes": 323409,
-  "le_pointers": 18747,
+  "routines": 13334,
+  "unique_code_bytes": 324611,
+  "le_pointers": 18855,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -2610,6 +2610,16 @@
       "le_pointers": 11
     },
     {
+      "symbol": "actor_goal_16bc5_",
+      "object": "agoal0.obj",
+      "object_sha256": "228a703c1affb08d49e0126ae3c6fd9b7a0e85bf530710caee1956ed3ac5b5cf",
+      "sha256": "d11d0a62d73be07a2f512e77093e65a85a1319633898476379afdd645092082f",
+      "raw_offset": "0x3c1c5",
+      "loaded_address": "0x16bc5",
+      "bytes": 170,
+      "le_pointers": 16
+    },
+    {
       "symbol": "actor_sight_16c6f_",
       "object": "avis4.obj",
       "object_sha256": "8fd704f5b173d079402f355b14db9def8e4973fe654ea01ccf9fe31adbd52cf0",
@@ -2788,6 +2798,26 @@
       "loaded_address": "0x171be",
       "bytes": 36,
       "le_pointers": 3
+    },
+    {
+      "symbol": "actor_goal_17239_",
+      "object": "agoal1.obj",
+      "object_sha256": "e302fed3ada78cafe71772e71464a46a95beee34d5567c822a136e966e308085",
+      "sha256": "8a2762766582cbf3c0271c0fd9e8b035526c03cbef1e0695ea15e6ec5d4f3332",
+      "raw_offset": "0x3c839",
+      "loaded_address": "0x17239",
+      "bytes": 37,
+      "le_pointers": 2
+    },
+    {
+      "symbol": "actor_goal_17262_",
+      "object": "agoal1.obj",
+      "object_sha256": "e302fed3ada78cafe71772e71464a46a95beee34d5567c822a136e966e308085",
+      "sha256": "8c4a56fed2c2c1b4706601b9ae7efef88e6a275554416d22ed9c037f6660b2a2",
+      "raw_offset": "0x3c862",
+      "loaded_address": "0x17262",
+      "bytes": 136,
+      "le_pointers": 13
     },
     {
       "symbol": "actor_sight_172ea_",
@@ -2990,6 +3020,26 @@
       "le_pointers": 3
     },
     {
+      "symbol": "actor_goal_17884_",
+      "object": "agoal2.obj",
+      "object_sha256": "23e6315a7a3cd7d921cb5f12d572197644d06efcf687c157b131e5f05596064e",
+      "sha256": "8a2762766582cbf3c0271c0fd9e8b035526c03cbef1e0695ea15e6ec5d4f3332",
+      "raw_offset": "0x3ce84",
+      "loaded_address": "0x17884",
+      "bytes": 37,
+      "le_pointers": 2
+    },
+    {
+      "symbol": "actor_goal_178ad_",
+      "object": "agoal2.obj",
+      "object_sha256": "23e6315a7a3cd7d921cb5f12d572197644d06efcf687c157b131e5f05596064e",
+      "sha256": "fa7d22981465990e5ed20f01750f5664c6fd3d09c9b0a1018f7d2e40be3b0656",
+      "raw_offset": "0x3cead",
+      "loaded_address": "0x178ad",
+      "bytes": 136,
+      "le_pointers": 13
+    },
+    {
       "symbol": "actor_sight_17935_",
       "object": "avis6.obj",
       "object_sha256": "a5030567ebbd24d22b515c9798501a16284b12f58948a9e27933408d7cc3875c",
@@ -3190,6 +3240,26 @@
       "le_pointers": 3
     },
     {
+      "symbol": "actor_goal_17ea9_",
+      "object": "agoal2.obj",
+      "object_sha256": "23e6315a7a3cd7d921cb5f12d572197644d06efcf687c157b131e5f05596064e",
+      "sha256": "8a2762766582cbf3c0271c0fd9e8b035526c03cbef1e0695ea15e6ec5d4f3332",
+      "raw_offset": "0x3d4a9",
+      "loaded_address": "0x17ea9",
+      "bytes": 37,
+      "le_pointers": 2
+    },
+    {
+      "symbol": "actor_goal_17ed2_",
+      "object": "agoal2.obj",
+      "object_sha256": "23e6315a7a3cd7d921cb5f12d572197644d06efcf687c157b131e5f05596064e",
+      "sha256": "5e3b28a5eee4f9db68bf13100a16af74d0a4300f2086b489dc6535894e33b317",
+      "raw_offset": "0x3d4d2",
+      "loaded_address": "0x17ed2",
+      "bytes": 136,
+      "le_pointers": 13
+    },
+    {
       "symbol": "actor_sight_17f5a_",
       "object": "avis6.obj",
       "object_sha256": "a5030567ebbd24d22b515c9798501a16284b12f58948a9e27933408d7cc3875c",
@@ -3380,6 +3450,26 @@
       "le_pointers": 3
     },
     {
+      "symbol": "actor_goal_184ec_",
+      "object": "agoal1.obj",
+      "object_sha256": "e302fed3ada78cafe71772e71464a46a95beee34d5567c822a136e966e308085",
+      "sha256": "8a2762766582cbf3c0271c0fd9e8b035526c03cbef1e0695ea15e6ec5d4f3332",
+      "raw_offset": "0x3daec",
+      "loaded_address": "0x184ec",
+      "bytes": 37,
+      "le_pointers": 2
+    },
+    {
+      "symbol": "actor_goal_18515_",
+      "object": "agoal1.obj",
+      "object_sha256": "e302fed3ada78cafe71772e71464a46a95beee34d5567c822a136e966e308085",
+      "sha256": "037e35f3d18bbd3f9d117ee279ed0359e522f5a1b7bbdf62d39735dd9eab39a7",
+      "raw_offset": "0x3db15",
+      "loaded_address": "0x18515",
+      "bytes": 136,
+      "le_pointers": 13
+    },
+    {
       "symbol": "actor_sight_1859d_",
       "object": "avis5.obj",
       "object_sha256": "13734fa17814bf0ce924b2a4ccdbcbedd512a83bc9343b63f7f1a0f64bceb264",
@@ -3550,6 +3640,16 @@
       "le_pointers": 11
     },
     {
+      "symbol": "actor_goal_18b54_",
+      "object": "agoal0.obj",
+      "object_sha256": "228a703c1affb08d49e0126ae3c6fd9b7a0e85bf530710caee1956ed3ac5b5cf",
+      "sha256": "91434f5543d2f21059ede59d175e4bc7b9335bf330665d6ea22d1e5996b67489",
+      "raw_offset": "0x3e154",
+      "loaded_address": "0x18b54",
+      "bytes": 170,
+      "le_pointers": 16
+    },
+    {
       "symbol": "actor_sight_18bfe_",
       "object": "avis4.obj",
       "object_sha256": "8fd704f5b173d079402f355b14db9def8e4973fe654ea01ccf9fe31adbd52cf0",
@@ -3708,6 +3808,16 @@
       "loaded_address": "0x190f0",
       "bytes": 98,
       "le_pointers": 11
+    },
+    {
+      "symbol": "actor_goal_191a9_",
+      "object": "agoal0.obj",
+      "object_sha256": "228a703c1affb08d49e0126ae3c6fd9b7a0e85bf530710caee1956ed3ac5b5cf",
+      "sha256": "09e6f27a3aecb692bf87a24b6c482bf18d235d5eba5da9b09396f52cba757868",
+      "raw_offset": "0x3e7a9",
+      "loaded_address": "0x191a9",
+      "bytes": 170,
+      "le_pointers": 16
     },
     {
       "symbol": "actor_sight_19253_",

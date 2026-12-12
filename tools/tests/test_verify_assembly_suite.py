@@ -18,7 +18,7 @@ class CoverageRanges(unittest.TestCase):
         retained = [row for row in suite.ROUTINES
                     if row[1] in ('fate/actor_profile_two_mode_four.asm',
                                   'fate/actor_profile_one_mode_four.asm')]
-        self.assertEqual(sum(row[4] for row in retained), 2 * (0x669 - 28 - 649 - 76 - 101 - 112 - 197))
+        self.assertEqual(sum(row[4] for row in retained), 2 * (0x669 - 28 - 649 - 76 - 101 - 112 - 197 - 173))
 
     def test_actor_action_partitions(self):
         from actor_profile_sounds import OWNERS, placements, extent
@@ -61,7 +61,11 @@ class CoverageRanges(unittest.TestCase):
                 sight = [(at, n) for _, at, n, _, _ in visibility() if base <= at < base + length]
                 self.assertEqual(sum(n for _, n in sight), 222 if mode == 'five' else 0)
                 ranges.extend(sight)
-                self.assertEqual(len(rows), 14 if mode == 'five' else 8)
+                from actor_goal import placements as goals
+                movement = [(at, n) for _, at, n, _, _ in goals() if base <= at < base + length]
+                self.assertEqual(sum(n for _, n in movement), 173 if mode == 'five' else 0)
+                ranges.extend(movement)
+                self.assertEqual(len(rows), 15 if mode == 'five' else 8)
                 ranges.extend(r[3:5] for r in rows)
                 cursor = base
                 for address, n in sorted(ranges):
@@ -296,16 +300,20 @@ class ActorAngleNormalizationSlices(unittest.TestCase):
                 self.assertEqual(len(sight), 2)
                 self.assertEqual(sum(n for _, n in sight), 205)
                 cursor = base
-                for address, count in sorted(sight + [row[3:5] for row in rows[:2]]):
+                from actor_goal import placements as goals
+                movement = [(at, n) for _, at, n, _, _ in goals() if base <= at < base + start]
+                self.assertEqual(len(movement), 1)
+                self.assertEqual(movement[0][1], 170)
+                for address, count in sorted(sight + movement + [row[3:5] for row in rows[:2]]):
                     self.assertEqual(address, cursor)
                     cursor += count
                 self.assertEqual(cursor, base + start)
                 self.assertEqual(rows[2][3], base + start + 38)
-                self.assertEqual(sum(row[4] for row in rows), size - 38 - 205 - 664 - 80 - (132 if size == 1544 else 209))
+                self.assertEqual(sum(row[4] for row in rows), size - 38 - 205 - 170 - 664 - 80 - (132 if size == 1544 else 209))
                 for row in rows:
                     self.assertEqual(GROUP_SLICES[row[0]], (row[3] - base, size))
                 # Include the post-sound writes and toggle reads.
-                moved = 41 + 24 + (3 if size == 1544 else 12)
+                moved = 41 + 24 + 16 + (3 if size == 1544 else 12)
                 self.assertEqual(sum(len(row[5]) for row in rows), fixups - moved)
                 self.assertEqual(sum(len(DATA_POINTER_SITES[row[0]]) for row in rows), fixups - moved)
                 source = Path(source_path).read_text(encoding='ascii')

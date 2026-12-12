@@ -493,3 +493,4 @@ check_actor_profile_sounds {exe} {build} | m5sight m5act sndstk sndalt actstack 
 check_actor_action_distances {exe} {build} | actdist actdsts ar0 ar1 ar2 ar3 ar4 ar5 ar6 ar7
 check_board_slot {exe} {build} | destslot numslot
 check_actor_visibility {exe} {build} | avis0 avis1 avis2 avis3 avis4 avis5 avis6
+check_actor_goal {exe} {build} | agoal0 agoal1 agoal2

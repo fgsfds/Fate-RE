@@ -1095,3 +1095,6 @@ fate/actor_visibility avis3 /3r /s /or /bt=dos /dPATH=3
 fate/actor_visibility avis4 /3r /s /or /bt=dos /dPATH=4
 fate/actor_visibility avis5 /3r /s /or /bt=dos /dPATH=5
 fate/actor_visibility avis6 /3r /s /or /bt=dos /dPATH=6
+fate/actor_goal agoal0 /3r /s /or /bt=dos /dPATH=0
+fate/actor_goal agoal1 /3r /s /or /bt=dos /dPATH=1
+fate/actor_goal agoal2 /3r /s /or /bt=dos /dPATH=2
