@@ -345,8 +345,6 @@ OBJECT_NAMES['getzsofslope_'] = 'slopepr'
 OBJECT_NAMES['setbrightness_'] = 'setbrigh'
 OBJECT_NAMES['rintersect_'] = 'rinterc'
 OBJECT_NAMES['apply_projectile_hit_'] = 'prjhit'
-OBJECT_NAMES['reset_destination_counters_'] = 'bdrest'
-OBJECT_NAMES['reset_destination_sector_counts_'] = 'bdrest'
 OBJECT_NAMES['move_actor_'] = 'actmove'
 OBJECT_NAMES['update_proximity_sprites_'] = 'proxupd'
 OBJECT_NAMES['update_sprite_sequence_state_'] = 'sprseq'
@@ -8049,7 +8047,7 @@ from bind_mouse_held_sprite import SECTIONS as _held_sections
 OBJECT_NAMES.update({name:'heldspr' for name,_,_,_ in _held_sections})
 OBJECT_NAMES['held_sprite_snapshot_']='heldsnap'
 OBJECT_NAMES['numbered_board_append_lotag']='ntagadd'
-OBJECT_NAMES.update({name:'numboard' for name in ('numbered_board_setup','numbered_board_spawn_position','numbered_board_reset_map','numbered_board_player_chain','numbered_board_scan_begin','numbered_board_tag_predicates','numbered_board_scan_advance','initialize_destination_sector_and_actor_indices_','initialize_destination_map_spawn_prefix_')})
+OBJECT_NAMES.update({name:'numboard' for name in ('numbered_board_setup','numbered_board_spawn_position','numbered_board_reset_map','numbered_board_player_chain','numbered_board_scan_begin','numbered_board_tag_predicates','numbered_board_scan_advance')})
 OBJECT_NAMES.update({name:'nanonly' for name in ('compare_nan_left_save_','compare_nan_left_gate_','compare_nan_right_exp_','compare_nan_right_gate_','compare_nan_right_payload_')})
 OBJECT_NAMES['sequence_start_sound_and_enqueue']='startseq'
 OBJECT_NAMES['sequence_start_entry_lotag']='startseq'
@@ -8124,8 +8122,6 @@ RASTER_SETUP = _raspatch_original_setup + _VLINEASM4_PATCH_NAMES + _MVLINEASM4_P
 GROUPS['raspatch'] = (_raspatch_offset, RASTER_SETUP)
 COMPILER_GROUP_PUBLIC_LAYOUTS['raspatch'] = tuple(_raspatch_layout)
 OBJECT_NAMES.update(dict.fromkeys(_VLINEASM4_PATCH_NAMES + _MVLINEASM4_PATCH_NAMES, 'raspatch'))
-GROUPS['bdrest'] = (101, ('reset_destination_counters_', 'reset_destination_sector_counts_'))
-COMPILER_GROUP_PUBLIC_LAYOUTS['bdrest'] = (('reset_destination_counters_', 0), ('reset_destination_sector_counts_', 37))
 OBJECT_NAMES.update(dict.fromkeys((
     'hline_x_bits_stores_', 'hline_dimension_stores_', 'hline_mask_stores_',
     'masked_hline_setup_stores_', 'translucent_hline_setup_stores_'), 'hldim'))
@@ -8274,7 +8270,8 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['act1m1'] = ((_actor_one.PUBLIC, 0),)
 import actor_profile_one_ranged as _one_ranged
 import actor_profile_two_ranged as _two_ranged
 import actor_profile_two_movement as _movement
-for _ranged in (_one_ranged, _two_ranged, _movement):
+import board_loader as _destination
+for _ranged in (_one_ranged, _two_ranged, _movement, _destination):
     for _unit, (_public, _size, _) in _ranged.PUBLICS.items():
         GROUPS[_unit] = (_size, ())
         COMPILER_GROUP_PUBLIC_LAYOUTS[_unit] = ((_public, 0),)

@@ -518,36 +518,28 @@ class CompiledLeaf(unittest.TestCase):
             bind_leaf(blob, 'leaf', {'global': 100})
 
 
-class DestinationResetLeaves(unittest.TestCase):
-    def test_register_bound_resets_have_original_spans_and_data_fixups(self):
+class BoardLoaderLeaves(unittest.TestCase):
+    def test_contexts_cover_the_whole_destination_loader(self):
+        import board_loader
         from verify_c_suite import OBJECT_NAMES
-        expected = {
-            'reset_destination_counters_': (0x4c382, 36, {
-                2: ('_board_init_input_read_index', False),
-                8: ('_board_init_input_frame', False),
-                14: ('_board_init_event_write_index', False),
-                20: ('_board_init_received_write_index', False),
-                26: ('_board_init_event_read_index', False),
-                32: ('_board_init_numinterpolations', False),
-            }),
-            'reset_destination_sector_counts_': (0x4c44f, 63, {
-                3: ('_board_init_teleport_count', False),
-                10: ('_board_init_board_state_7dec4', False),
-                17: ('_board_init_board_state_7dec2', False),
-                24: ('_board_init_board_state_7dec6', False),
-                31: ('_board_init_board_state_7debe', False),
-                38: ('_board_init_rotating_sector_count', False),
-                45: ('_board_init_board_state_7debc', False),
-                52: ('_board_init_pan_sector_count', False),
-                59: ('_board_init_board_state_1ba64', False),
-            }),
-        }
-        for symbol, (raw, size, fixups) in expected.items():
-            self.assertIn(symbol, LEAVES)
-            self.assertEqual(LEAVES[symbol], (raw, size))
-            self.assertEqual(LEAF_CODE_SLICES[symbol], (symbol, 0, size, size + 1))
-            self.assertEqual(LEAF_CONTEXT_FIXUPS[symbol], fixups)
-            self.assertEqual(OBJECT_NAMES[symbol], 'bdrest')
+        from verify_c_leaf import LEAF_CONTEXT_SHA256, LEAF_CONTEXT_RECORD_SHA256
+        cursor = 0
+        used = set()
+        for symbol, unit, start, position, size in board_loader.placements():
+            public, total, digest = board_loader.PUBLICS[unit]
+            self.assertEqual(start, cursor)
+            self.assertGreater(size, 0)
+            self.assertGreaterEqual(position, 0)
+            self.assertLessEqual(position + size, total)
+            self.assertEqual(OBJECT_NAMES[symbol], unit)
+            self.assertEqual(LEAVES[symbol], (0x4c02a + start, size))
+            self.assertEqual(LEAF_CODE_SLICES[symbol], (public, position, position + size, total))
+            self.assertEqual(LEAF_CONTEXT_SHA256[public], digest)
+            self.assertEqual(LEAF_CONTEXT_RECORD_SHA256[public], board_loader.RECORDS[public])
+            cursor += size
+            used.add(unit)
+        self.assertEqual(cursor, 3259)
+        self.assertEqual(used, set(board_loader.PUBLICS))
 
 
 class HorizontalLineSizeLeaves(unittest.TestCase):

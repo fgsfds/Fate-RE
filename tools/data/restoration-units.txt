@@ -1062,7 +1062,11 @@ fate/actor_projectile_sprite_stores actpcmn /4r /s /or /bt=dos /dACTOR_PROJECTIL
 fate/actor_projectile_sprite_stores actpone /4r /s /or /bt=dos /dACTOR_PROJECTILE_ONE=1
 fate/actor_projectile_sprite_stores actpfour /4r /s /or /bt=dos /dACTOR_PROJECTILE_FOUR=1
 fate/actor_projectile_sprite_stores actpfive /4r /s /or /bt=dos /dACTOR_PROJECTILE_FIVE=1
-fate/destination_reset bdrest /4r /s /or /bt=dos
+fate/board_loader destload
+fate/board_loader destavg /4r /s /or /bt=dos /dBOARD_CENTER
+fate/board_loader destaxis /4r /s /or /bt=dos /dBOARD_PIVOT
+fate/board_loader destcopy /4r /s /or /bt=dos /dBOARD_PLAYERS
+fate/board_loader desttags /4r /s /or /bt=dos /dBOARD_TAGS
 engine/hline_setup hset /4r /s /or /bt=dos
 runtime/audio_stop_c_slices astopcs
 runtime/audio_start_c_slices astartc
@@ -1094,8 +1098,7 @@ fate/actor_response ar2 /3r /s /or /bt=dos /dBOTH_REGISTERS=1
 fate/actor_response ar3 /3r /s /or /bt=dos /dINDEX_ESI=1
 fate/actor_response ar4 /3r /s /or /bt=dos /dINDEX_ESI=1 /dTIMER_REGISTER=1
 fate/actor_response ar5 /3r /s /or /bt=dos /dINDEX_ESI=1 /dBOTH_REGISTERS=1
-fate/board_slot destslot /3r /s /or /bt=dos
-fate/board_slot numslot /3r /s /or /bt=dos /dNUMBERED=1
+fate/board_slot numslot /3r /s /or /bt=dos
 fate/actor_profile_sounds actstack /4r /s /or /bt=dos /dSTACK_ACTION=1
 fate/actor_profile_sounds actedx /4r /s /or /bt=dos /dOFFSET_EDX=1
 fate/actor_response ar6 /3r /s /or /bt=dos /dSAVE_EDX=1

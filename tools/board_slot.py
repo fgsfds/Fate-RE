@@ -1,8 +1,5 @@
-"""Board slot copies. The enclosing loops own the sentinel and index setup."""
-# Symbol, address, unit, private prefix length. Watcom generates a redundant
-# ESI to EAX copy only for the destination context. Neither loop uses RET.
+"""Numbered board slot copy. The destination loader now owns its complete loop."""
 SLOTS = (
-    ('destination_slot_', 0x26ccf, 'destslot', 2),
     ('numbered_slot_', 0x27910, 'numslot', 0),
 )
 SIZE = 168

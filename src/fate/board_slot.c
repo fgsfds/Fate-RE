@@ -10,7 +10,7 @@ extern volatile BoardWord board_state_2caa8[], board_state_2cae8[], board_state_
 extern volatile BoardWord board_state_2ca28[], board_state_2ca68[], board_state_2cb28[];
 
 /* Register constraints only. The surrounding loop holds the index in ECX
- * and the empty sprite sentinel in ESI or EDI. */
+ * and the empty sprite sentinel in EDI. */
 extern BoardWord in_ebx(BoardWord), in_edx(BoardWord);
 extern short in_ax(short), in_bx(short);
 #pragma aux in_ebx = parm [ebx] value [ebx] modify exact [];
@@ -18,11 +18,7 @@ extern short in_ax(short), in_bx(short);
 #pragma aux in_ax = parm [ax] value [ax] modify exact [];
 #pragma aux in_bx = parm [bx] value [bx] modify exact [];
 
-#ifdef NUMBERED
 #pragma aux copy_board_slot "numbered_slot_" parm [ecx] [edi] modify exact [eax ebx ecx edx]
-#else
-#pragma aux copy_board_slot "destination_slot_" parm [ecx] [esi] modify exact [eax ebx ecx edx]
-#endif
 void copy_board_slot(int index, int empty)
 {
     BoardWord x, y, z, horizon, extra, zero;

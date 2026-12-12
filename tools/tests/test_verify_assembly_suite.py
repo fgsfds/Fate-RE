@@ -371,28 +371,12 @@ class Vlineasm4PatchSlices(unittest.TestCase):
         self.assertIn('times 88 db 0', Path('src/engine/mvcol4.asm').read_text(encoding='ascii'))
 
 
-class DestinationResetSplitTests(unittest.TestCase):
-    def test_c_store_fixups_are_transferred_and_other_owner_bytes_retained(self):
-        rows = [row for row in suite.ROUTINES
-                if row[0].startswith('initialize_destination_retained_')]
-        self.assertEqual(sorted((row[3], row[4]) for row in rows), [
-            (0x26a2a, 0x17a), (0x26c19, 6), (0x26c53, 0x7c), (0x26d77, 11),
-            (0x26da6, 0xa9), (0x26e8e, 0x857),
-        ])
-        self.assertEqual(sum(len(row[5]) for row in rows), 206)
-        expected = {
-            0x17a: {0x17b: 0xdacfc, 0x181: 0xdad5c, 0x186: 0xdad9c,
-                    0x192: 0xdacfc, 0x1a0: 0x2fc3a8, 0x1b1: 0xdad1c,
-                    0x1bc: 0xfdab6, 0x1d6: 0xf09da, 0x1ea: 0x82bfa},
-            0x1f5: {0x1f8: 0x82bf6, 0x204: 0xdad9c, 0x20c: 0xdad5c,
-                    0x215: 0xdad1c, 0x21c: 0xdacfc},
-            0x358: {0x35a: 0xf70cc, 0x360: 0xf70c4, 0x366: 0x83cdc,
-                    0x36c: 0x83ce0, 0x372: 0x83ce4, 0x378: 0x83cf2},
-            0x425: {0x428: 0xfdece, 0x42f: 0xfdec4, 0x436: 0xfdec2,
-                    0x43d: 0xfdec6, 0x444: 0xfdebe, 0x44b: 0xfdec0,
-                    0x452: 0xfdebc, 0x459: 0x82bea, 0x460: 0x9ba64},
-        }
-        self.assertEqual(suite._native_c_store_c_fixups['initialize_destination'], expected)
+class BoardLoaderOwnershipTests(unittest.TestCase):
+    def test_loader_uses_no_assembly_or_manual_sites(self):
+        self.assertFalse(any(row[3] < 0x276e5 and 0x26a2a < row[3] + row[4]
+                             for row in suite.ROUTINES))
+        self.assertNotIn('initialize_destination', suite.DATA_POINTER_SITES)
+        self.assertNotIn('initialize_destination', suite._native_c_store_c_fixups)
 
 
 class ExtendedComparatorSplitTests(unittest.TestCase):

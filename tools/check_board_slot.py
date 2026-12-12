@@ -1,4 +1,4 @@
-"""Exercise both original board loops with all sixteen player slots."""
+"""Exercise the original numbered-board loop with all sixteen player slots."""
 import argparse
 from pathlib import Path
 from struct import pack_into
@@ -59,10 +59,10 @@ def check(exe, build):
         restored[address:address + size] = live
         total += size
         sites += len(refs)
-    assert (total, sites) == (336, 48) and restored == original
+    assert (total, sites) == (168, 24) and restored == original
     exercise(original)
     exercise(restored)
-    print('PASS: 336 exact bytes, 48 LE sites, six original and restored 16-slot loops')
+    print('PASS: 168 exact bytes, 24 LE sites, three original and restored 16-slot loops')
 
 
 if __name__ == '__main__':

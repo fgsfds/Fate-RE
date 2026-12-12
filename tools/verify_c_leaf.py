@@ -33089,7 +33089,7 @@ for _model in (_sequence_argument_model,_sequence_positive_model):
         LEAVES[_symbol]=(_at+0x25600,_b-_a)
         LEAF_CODE_SLICES[_symbol]=(_model['publics'][0][2],_a,_b,_model['size'])
 
-from bind_numbered_board import MODEL as _numbered_model, DESTINATION_SECTIONS as _destination_sections
+from bind_numbered_board import MODEL as _numbered_model
 for _name,_target in _numbered_model['data'].items():
     if _name in DATA_OFFSETS and DATA_OFFSETS[_name]!=_target:raise ValueError('Numbered DATA alias differs')
     DATA_OFFSETS[_name]=_target
@@ -33097,9 +33097,6 @@ for _name,_target in _numbered_model['functions'].items():
     if _name in FUNCTION_ADDRESSES and FUNCTION_ADDRESSES[_name]!=_target:raise ValueError('Numbered CODE alias differs')
     FUNCTION_ADDRESSES[_name]=_target
 for _symbol,_a,_b,_at in _numbered_model['sections']:
-    LEAVES[_symbol]=(_at+0x25600,_b-_a)
-    LEAF_CODE_SLICES[_symbol]=(_numbered_model['publics'][0][2],_a,_b,_numbered_model['size'])
-for _symbol,_a,_b,_at in _destination_sections:
     LEAVES[_symbol]=(_at+0x25600,_b-_a)
     LEAF_CODE_SLICES[_symbol]=(_numbered_model['publics'][0][2],_a,_b,_numbered_model['size'])
 
@@ -33485,37 +33482,6 @@ for _symbol, (_raw, _data, _offset, _first_code, _second_code) in _MVLINEASM4_PA
     }
 
 
-LEAVES.update({
-    'reset_destination_counters_': (0x4c382, 36),
-    'reset_destination_sector_counts_': (0x4c44f, 63),
-})
-LEAF_CODE_SLICES.update({
-    'reset_destination_counters_': ('reset_destination_counters_', 0, 36, 37),
-    'reset_destination_sector_counts_': ('reset_destination_sector_counts_', 0, 63, 64),
-})
-LEAF_CONTEXT_FIXUPS.update({
-    'reset_destination_counters_': {
-        0x02: ('_board_init_input_read_index', False),
-        0x08: ('_board_init_input_frame', False),
-        0x0e: ('_board_init_event_write_index', False),
-        0x14: ('_board_init_received_write_index', False),
-        0x1a: ('_board_init_event_read_index', False),
-        0x20: ('_board_init_numinterpolations', False),
-    },
-    'reset_destination_sector_counts_': {
-        0x03: ('_board_init_teleport_count', False),
-        0x0a: ('_board_init_board_state_7dec4', False),
-        0x11: ('_board_init_board_state_7dec2', False),
-        0x18: ('_board_init_board_state_7dec6', False),
-        0x1f: ('_board_init_board_state_7debe', False),
-        0x26: ('_board_init_rotating_sector_count', False),
-        0x2d: ('_board_init_board_state_7debc', False),
-        0x34: ('_board_init_pan_sector_count', False),
-        0x3b: ('_board_init_board_state_1ba64', False),
-    },
-})
-
-
 FPU_ADDRESS_HELPERS = {
     'address_eax_disp8_': (0x8d6e0, 8),
     'address_ecx_disp8_': (0x8d6e8, 8),
@@ -33782,6 +33748,7 @@ for _symbol, _address, _length, _public, _start in _actor_one.placements():
 import actor_profile_one_ranged as _one_ranged
 import actor_profile_two_ranged as _two_ranged
 import actor_profile_two_movement as _movement
+import board_loader as _destination
 FUNCTION_ADDRESSES['getzrange_'] = FUNCTION_ADDRESSES['get_z_range_']
 DATA_OFFSETS.update({
     '_profile_two_last_frame_clock': 0x7fb64,
@@ -33789,8 +33756,24 @@ DATA_OFFSETS.update({
     '_profile_two_action': 0x80b0c,
 })
 LEAF_CONTEXT_RECORD_SHA256.update(_two_ranged.RECORDS)
+FUNCTION_ADDRESSES['lookup_type_index_'] = FUNCTION_ADDRESSES['find_sprite_type_']
+DATA_OFFSETS.update({
+    '_destination_map_extension': 0x410, '_modified_map_extension': 0x415,
+    '_numbered_board_extension': 0x41a, '_custom_start_missing_board': 0x421,
+    '_default_start_missing_board': 0x440, '_door_limit_message': 0x45f,
+    '_fountain_wall': 0x199e4, '_fountain_count': 0x1ba44, '_slime_sound_count': 0x1ba64,
+    '_rotating_y': 0x1ba94, '_rotating_x': 0x1baa4, '_rotating_sectors': 0x1bab4,
+    '_rotating_wall_y': 0x1c1fc, '_rotating_wall_x': 0x1c2fc, '_rotating_angle': 0x1cc44,
+    '_drag_dx': 0x1cc4c, '_drag_dy': 0x1cc6c, '_wall_pan_sectors': 0x1cc8c,
+    '_drag_z': 0x1cd2c, '_drag_max_x': 0x1cdec, '_drag_min_x': 0x1ce2c,
+    '_drag_max_y': 0x1ce6c, '_drag_min_y': 0x1ceac, '_pan_walls': 0x1ceec,
+    '_floor_pan_sectors': 0x1d08c, '_drag_sectors': 0x1d10c, '_subway_count': 0x7debc,
+    '_swing_count': 0x7debe, '_floor_pan_count': 0x7dec2, '_wall_pan_count': 0x7dec4,
+    '_drag_count': 0x7dec6, '_pan_wall_count': 0x7decc,
+})
 LEAF_CONTEXT_RECORD_SHA256.update(_movement.RECORDS)
-for _ranged in (_one_ranged, _two_ranged, _movement):
+LEAF_CONTEXT_RECORD_SHA256.update(_destination.RECORDS)
+for _ranged in (_one_ranged, _two_ranged, _movement, _destination):
     for _public, _size, _digest in _ranged.PUBLICS.values():
         LEAF_CONTEXT_SHA256[_public] = _digest
     for _symbol, _unit, _start, _offset, _length in _ranged.placements():
