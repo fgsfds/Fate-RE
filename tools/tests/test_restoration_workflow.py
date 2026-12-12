@@ -183,6 +183,30 @@ class IncrementalCompiler(CompilerCacheContract, unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Stale/missing'):
             build.assert_fresh(self.scratch)
 
+    def test_batch_failure_stops_next_launch_and_preserves_full_marker_plan(self):
+        self.units[:] = [Unit('engine/sample', f's{i}', staged='sample') for i in range(385)]
+        sentinel = self.scratch / 'matrix.txt'
+        commands = []
+
+        def interrupted(*args, **kwargs):
+            self.assertEqual(sentinel.read_text(), 'PENDING')
+            self.assertEqual(kwargs['env']['SDL_VIDEODRIVER'], 'dummy')
+            self.assertIn('-noconsole', args[0])
+            commands.append([line for line in (self.scratch / 'compile.bat').read_text().splitlines()
+                             if line.startswith('wcc386 ')])
+            if len(commands) == 1:
+                sentinel.write_text('PASS')
+            # Second process exits without reporting completion.
+            return SimpleNamespace(returncode=0)
+
+        self.process.side_effect = interrupted
+        with self.assertRaisesRegex(ValueError, 'marker PENDING'):
+            self.run_build(incremental=False)
+        self.assertEqual(commands, [[unit.command for unit in self.units[a:a + 192]]
+                                    for a in (0, 192)])
+        self.assertEqual(build.read_provenance(self.scratch)['units'], {})
+        self.assertIn(self.units[-1].command, (self.scratch / 'engine.bat').read_text())
+
     def test_noop_skips_compiler_and_retains_complete_marker_plan(self):
         self.assertEqual(self.run_build()['compiled'], ['sample'])
         self.process.reset_mock()

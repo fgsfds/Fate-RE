@@ -102,9 +102,12 @@ def data_images(objects, binaries, library):
                 offset = network[row['symbol']]
                 payload = verify_object(blob)[offset:offset + row['bytes']]
             else:
-                segments, _ = read_object(blob)
+                scalar_size = row['bytes'] if name == 'framedat.obj' else None
+                segments, _ = read_object(blob, scalar_size=scalar_size)
                 payload, = (bytes(s['data']) for s in segments[1:]
                              if s['cls'] == 'DATA' and s['data'])
+                if 'payload_sha256' in row and digest(payload) != row['payload_sha256']:
+                    raise ValueError(f'Verified DATA payload changed: {name}')
         if len(payload) != row['bytes']:
             raise ValueError(f'Verified DATA span size differs at {row["raw_offset"]}')
         yield int(row['raw_offset'], 16), payload

@@ -15,27 +15,44 @@ PUBLICS = [('_prestep_value', 0), ('_prestep_direction', 4),
            ('_prestep_speed', 8), ('_prestep_hold', 12)]
 
 
+FRAME_RAW, FRAME_DS, FRAME_BYTES = 0xaddf4, 0x127f4, 1076
+FRAME_PUBLICS = [
+    ('_encounter_defaults', 0), ('_board5_actors', 36), ('_board5_destinations', 44),
+    ('_board7_key_consumed', 76), ('_board7_reset', 80), ('_board7_present', 82),
+    ('_board7_previous_present', 84), ('_board7_trigger_sectors', 86),
+    ('_weapon_frame_tail', 118), ('_weapon_animations', 884),
+]
+
+
+def verify_frames(exe, blob):
+    return verify_scalars(exe, blob, FRAME_RAW, FRAME_DS, FRAME_BYTES, FRAME_PUBLICS,
+                          allow_fills=True)
+
+
 def verify(exe, blob):
     return verify_scalars(exe, blob, RAW, DS, SIZE, PUBLICS)
 
 
-def verify_scalars(exe, blob, raw, ds, size, symbols):
+def verify_scalars(exe, blob, raw, ds, size, symbols, *, allow_fills=False):
     if hashlib.sha256(exe).hexdigest() != TARGET_SHA256:
         raise ValueError('Unknown FATE.EXE')
-    segments, publics = read_object(blob)
+    # For iterated records the bounded reader itself requires full, contiguous
+    # storage and rejects external symbol and fixup records before expansion.
+    segments, publics = read_object(blob, scalar_size=size if allow_fills else None)
     allocated = [(i, s) for i, s in enumerate(segments[1:], 1) if s['data']]
     if len(allocated) != 1:
         raise ValueError('Expected one initialized scalar segment')
     index, segment = allocated[0]
-    initialized, _ = layout(blob)
     if (segment['name'], segment['cls'], len(segment['data'])) != ('_DATA', 'DATA', size):
         raise ValueError('Unexpected scalar storage')
-    if initialized != {index: set(range(size))}:
-        raise ValueError('Scalar payload must be entirely initialized')
+    if not allow_fills:
+        initialized, _ = layout(blob)
+        if initialized != {index: set(range(size))}:
+            raise ValueError('Scalar payload must be entirely initialized')
+        if read_fixups(blob) or read_externals(blob) != [None]:
+            raise ValueError('Unexpected scalar dependency or fixup')
     if publics != [(index, offset, name) for name, offset in symbols]:
         raise ValueError('Scalar public layout differs')
-    if read_fixups(blob) or read_externals(blob) != [None]:
-        raise ValueError('Unexpected scalar dependency or fixup')
     payload = bytes(segment['data'])
     if payload != exe[raw:raw+size] or payload != image(exe)[0x80000+ds:0x80000+ds+size]:
         raise ValueError('Scalars differ from original DATA')

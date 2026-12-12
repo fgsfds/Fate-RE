@@ -19,7 +19,26 @@ def index(data, offset):
     return value, offset+1
 
 
-def read_object(blob):
+def _data_fill(payload, width, remaining):
+    """Read Watcom's single repeated byte in a fixup-free DATA record."""
+    if len(payload) != width + 4 or payload[width:-1] != b'\0\0\1':
+        raise ValueError('Expected a single one-byte LIDATA leaf')
+    count = int.from_bytes(payload[:width], 'little')
+    if not 0 < count <= remaining:
+        raise ValueError('Invalid LIDATA repeat count')
+    return payload[-1:] * count
+
+
+def read_object(blob, *, scalar_size=None):
+    """Optionally require one complete initialized DATA segment.
+
+    Only this mode accepts iterated fills. Reject external symbols,
+    FIXUPP records and any gap or overlap, including implicit BSS zeros.
+    """
+    scalar_segment = None
+    written = 0
+    if scalar_size is not None and (type(scalar_size) is not int or not 0 < scalar_size <= 0x28a300):
+        raise ValueError('Expected a positive scalar extent within DATA')
     names = ['']
     segments = [None]
     publics = []
@@ -33,6 +52,14 @@ def read_object(blob):
         if blob[end-1] and sum(blob[offset:end]) & 255:
             raise ValueError('Invalid OMF checksum')
         data = blob[offset+3:end-1]
+        if scalar_size is not None:
+            if kind not in (0x80, 0x88, 0x96, 0x98, 0x99, 0x9a, 0x90, 0x91,
+                            0xa0, 0xa1, 0xa2, 0xa3, 0x8a, 0x8b):
+                raise ValueError('Unexpected dependency, fixup or record in scalar object')
+            if (kind == 0x80) != (offset == 0) or (kind in (0x8a, 0x8b)) != (end == len(blob)):
+                raise ValueError('Expected one complete scalar module')
+            if kind in (0x8a, 0x8b) and data != b'\0':
+                raise ValueError('Unexpected scalar module entry')
         if kind == 0x96:
             cursor = 0
             while cursor < len(data):
@@ -48,12 +75,27 @@ def read_object(blob):
             cursor += width
             name, cursor = index(data, cursor)
             cls, cursor = index(data, cursor)
+            if scalar_size is not None and data[0] & 2:
+                raise ValueError('Unexpected big scalar segment')
+            if scalar_size is not None and size:
+                if (scalar_segment is not None or size != scalar_size
+                        or (names[name], names[cls]) != ('_DATA', 'DATA')):
+                    raise ValueError('Unexpected scalar storage')
+                scalar_segment = len(segments)
             segments.append(dict(name=names[name], cls=names[cls], data=bytearray(size)))
-        elif kind in (0xa0, 0xa1):
+        elif kind in (0xa0, 0xa1, 0xa2, 0xa3):
+            if kind in (0xa2, 0xa3) and scalar_size is None:
+                raise ValueError('LIDATA not supported')
             seg, cursor = index(data, 0)
             width = 4 if kind & 1 else 2
             start = int.from_bytes(data[cursor:cursor+width], 'little')
             payload = data[cursor+width:]
+            if scalar_size is not None:
+                if seg != scalar_segment or not payload or start != written:
+                    raise ValueError('Noncontiguous or misplaced scalar data')
+                if kind in (0xa2, 0xa3):
+                    payload = _data_fill(payload, width, scalar_size - written)
+                written += len(payload)
             if start+len(payload) > len(segments[seg]['data']):
                 raise ValueError('LEDATA exceeds segment')
             segments[seg]['data'][start:start+len(payload)] = payload
@@ -71,9 +113,9 @@ def read_object(blob):
                 cursor += width
                 type_index, cursor = index(data, cursor)
                 publics.append((seg, address, name))
-        elif kind in (0xa2, 0xa3):
-            raise ValueError('LIDATA not supported')
         offset = end
+    if scalar_size is not None and written != scalar_size:
+        raise ValueError('Incomplete scalar data')
     return segments, publics
 
 

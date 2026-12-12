@@ -39,7 +39,7 @@ def verify(exe, directory, binaries):
     rows.append(dict(kind='startup strings', object='maintext.obj',
                      object_sha256=strings['object_sha256'], bytes=strings['bytes'],
                      raw_offset=strings['raw_offset'], ds_offset=strings['ds_offset']))
-    from verify_animation_defaults import verify as animation_verify, verify_scalars
+    from verify_animation_defaults import verify as animation_verify, verify_frames, verify_scalars
     animation = animation_verify(exe, (directory/'animdefs.obj').read_bytes())
     rows.append(dict(kind='animation defaults', object='animdefs.obj',
                      object_sha256=animation['object_sha256'], bytes=animation['bytes'],
@@ -55,6 +55,11 @@ def verify(exe, directory, binaries):
                      object_sha256=navigation['object_sha256'], bytes=navigation['bytes'],
                      payload_sha256=navigation['payload_sha256'],
                      raw_offset=navigation['raw_offset'], ds_offset=navigation['ds_offset']))
+    frames = verify_frames(exe, (directory/'framedat.obj').read_bytes())
+    rows.append(dict(kind='board scripts and animation tables', object='framedat.obj',
+                     object_sha256=frames['object_sha256'], bytes=frames['bytes'],
+                     payload_sha256=frames['payload_sha256'],
+                     raw_offset=frames['raw_offset'], ds_offset=frames['ds_offset']))
     from check_start_hook import image
     loaded = image(exe)
     pointers = read_le_fixups(exe)['pointers']
@@ -100,8 +105,6 @@ def verify(exe, directory, binaries):
         ('player health messages', 'player_health_messages.bin', 0x9bb1e, 0x51e, 24),
         ('board loader extensions and diagnostics', 'board_loader_messages.bin', 0x9ba10, 0x410, 115),
         ('actor restoration diagnostic', 'restore_actor_message.bin', 0x9b9e0, 0x3e0, 43),
-        ('weapon animation tables after shared offset', 'weapon_animation_tables.bin', 0xade6a, 0x1286a, 958),
-        ('board script configuration and defaults', 'level_script_defaults.bin', 0xaddf4, 0x127f4, 118),
         ('navigation and puzzle state defaults', 'navigation_puzzle_defaults.bin', 0xadde4, 0x127e4, 16),
         ('level transition defaults and board names', 'level_name_defaults.bin', 0x9d62c, 0x202c, 561),
         ('inventory, actor waypoints and sprite templates', 'actor_initial_state.bin', 0x9d85d, 0x225d, 2431),

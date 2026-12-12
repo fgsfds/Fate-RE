@@ -4,18 +4,11 @@
  * before the nominal frame table. Lookups must stay inside DATA.
  * Definition slots and displayed/selected/requested slots must be 0..7.
  */
-typedef struct {
-    short base_tile, ready_tile;
-    short lower_start, lower_end;
-    short primary_start, primary_end, primary_fire, primary_projectile;
-    short secondary_start, secondary_end, secondary_fire, secondary_projectile;
-} WeaponAnimation;
+#include "animrow.h"
 
 enum {
-    WEAPON_COUNT = 8,
     ROW_UNIT = 8,
     ROW_UNITS = sizeof(WeaponAnimation) / ROW_UNIT,
-    FRAME_OFFSET_BASE = 0x12868,
     DEFAULT_WEAPON_TILE = 1053,
     IDLE = 0,
     LOWERING = 1,
@@ -24,10 +17,6 @@ enum {
     FIRING = 4
 };
 
-typedef char animation_size_check[sizeof(WeaponAnimation) == 24 ? 1 : -1];
-extern const WeaponAnimation weapon_animations[WEAPON_COUNT];
-/* A complete DATA-image view keeps reachable non-table reads in bounds. */
-extern short weapon_frame_words[0x28a300UL / sizeof(short)];
 extern volatile unsigned long game_clock;
 extern unsigned long last_frame_tick;
 extern volatile short weapon_input_bits, weapon_action, weapon_animation_state;
@@ -294,8 +283,11 @@ offsets:
     /* Each slot holds 24 pairs of signed words, or 96 bytes. */
     index = in_edx((int)displayed_weapon * 3);
     offset = (int)frame * 4 + index * 32;
-    x = in_dx(*(short *)((char *)&weapon_frame_words + FRAME_OFFSET_BASE + offset));
-    y = *(short *)((char *)&weapon_frame_words + FRAME_OFFSET_BASE + 2 + offset);
+    /* In the flat DOS image the final trigger word is frame zero's X.
+     * Negative frames can land before both arrays. Compute the byte
+     * address as a 32-bit integer and read only within loaded DATA. */
+    x = in_dx(*(short *)((unsigned long)&board7_trigger_sectors[15] + (unsigned long)offset));
+    y = *(short *)((unsigned long)&board7_trigger_sectors[15] + 2 + (unsigned long)offset);
     weapon_x_offset = x;
     weapon_y_offset = y;
 }

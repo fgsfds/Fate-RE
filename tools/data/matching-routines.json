@@ -57572,7 +57572,7 @@
     {
       "symbol": "update_weapon_animation_",
       "object": "wanim.obj",
-      "object_sha256": "807e6253854900049f242bc5bdd84f3ce854949919c3146be3598061663d1802",
+      "object_sha256": "b7f747558c2d59ccdd0289908ae0adaeaccf4a40a8458c6c40fc6dcac53b0c6a",
       "sha256": "cbd383ac647d14f9903fa0d273b370b2a59e6045bc8d161111f5f350bcdf88ba",
       "raw_offset": "0x4f2d4",
       "loaded_address": "0x29cd4",

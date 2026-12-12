@@ -5471,7 +5471,6 @@ for _phase in ENCOUNTER_SPAWN_LAYOUT['phases']:
     LEAVES[_phase['symbol']] = (_phase['address']+0x25600, _phase['end']-_phase['begin'])
     LEAF_CODE_SLICES[_phase['symbol']] = (_phase['public'], _phase['begin'], _phase['end'], _size)
 
-# Weapon animation phases retain the full private context and every OMF record.
 # The complete frame state machine is one Watcom public. Every internal
 # branch is supplied unchanged. Bind only the object's symbolic externals.
 for _name, _offset in {
@@ -5491,7 +5490,6 @@ for _name, _offset in {
     '_requested_weapon': 0x85246,
     '_game_clock': 0x287e88,
     '_weapon_animations': 0x12b68,
-    '_weapon_frame_words': 0x0,
 }.items():
     if _name in DATA_OFFSETS and DATA_OFFSETS[_name] != _offset:
         raise ValueError('Conflicting weapon DATA binding: ' + _name)
@@ -5500,9 +5498,9 @@ FUNCTION_ADDRESSES.update({'fire_player_projectile_': 0x124a1, 'update_weapon_an
 LEAVES['update_weapon_animation_'] = (0x4f2d4, 1307)
 LEAF_CONTEXT_LITERALS['update_weapon_animation_'] = (0, hashlib.sha256(b'').hexdigest(), {})
 LEAF_CONTEXT_SHA256['update_weapon_animation_'] = (
-    '258adcc2bf773491a19674e0d6b370b25089ada1867e481a2c020b3f48847e63')
+    'fe1603c0bf87501b7e158154b0812da2dbcbeca6351966fa2a22cb2adf9698bb')
 LEAF_CONTEXT_RECORD_SHA256['update_weapon_animation_'] = (
-    'df7c4d4c041f78a3e2bba15df2143cd849a450e1457b98eabcbab070374d0167')
+    '6e538b9ec35fa179d714754ca9f1b7bb496d0d05067f6e12e3260898b2fc37c7')
 
 from bind_board_actor import LAYOUT as BOARD_ACTOR_LAYOUT, INDEXED_LAYOUT as BOARD_ACTOR_INDEXED_LAYOUT, DESTINATION_LAYOUT as BOARD_ACTOR_DESTINATION_LAYOUT, CONFIGURATION_LAYOUTS as BOARD_ACTOR_CONFIGURATION_LAYOUTS, PLACEMENT_LAYOUTS as BOARD_ACTOR_PLACEMENT_LAYOUTS
 for _name, _offset in BOARD_ACTOR_LAYOUT['DATA'].items():

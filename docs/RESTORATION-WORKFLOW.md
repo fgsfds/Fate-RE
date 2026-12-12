@@ -5,6 +5,12 @@ Use windowless DOSBox, serialize launches owned by this checkout, and confirm
 exit before another launch. Leave isolated builds for other repos alone.
 Skip gameplay smoke for the current restoration goal.
 
+The build driver runs up to 192 pending Watcom units per DOSBox process.
+Each process must exit with status zero and write a fresh `PASS` marker.
+A stopped batch leaves pending objects unverified. Check `active.txt`,
+`matrix.txt`, the named compiler log and the exit code before retrying.
+The complete plan stays in `engine.bat` for the marker audit.
+
 Keep the [historical linker experiments](HISTORICAL-LINKING.md) separate
 from the accepted build. Spend roughly 80% of effort on source recovery
 and 20% on toolchain research. Record provisional ABI scaffolding and

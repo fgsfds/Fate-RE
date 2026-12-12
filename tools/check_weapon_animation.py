@@ -204,6 +204,29 @@ def bind_production(exe, build):
     return blob, loaded, replay, offsets
 
 
+def verify_frame_object(exe, build):
+    from match_objects import read_object
+    from verify_animation_defaults import FRAME_BYTES, FRAME_DS, verify_frames
+    from verify_c_leaf import DATA_OFFSETS
+
+    blob = (build / 'framedat.obj').read_bytes()
+    report = verify_frames(exe, blob)
+    addresses = {name: int(value, 16) for name, value in report['publics'].items()}
+    for name, address in addresses.items():
+        if name in DATA_OFFSETS:
+            assert address == DATA_OFFSETS[name], name
+    assert addresses['_board5_destinations'] == DATA_OFFSETS['_board5_target_x']
+    assert addresses['_board5_destinations'] + 4 == DATA_OFFSETS['_board5_target_y']
+    assert addresses['_board7_trigger_sectors'] + 15 * 2 == FRAMES
+    assert addresses['_weapon_frame_tail'] == FRAMES + 2
+    assert addresses['_weapon_animations'] == DEFS == FRAMES + 8 * 24 * 4
+    segments, _ = read_object(blob, scalar_size=FRAME_BYTES)
+    data, = (s['data'] for s in segments[1:] if s['data'])
+    assert struct.unpack_from('<hh', data, FRAMES - FRAME_DS) == (159, 106)
+    assert len(data) == DEFS - FRAME_DS + 8 * 24
+    return report['payload_sha256']
+
+
 def context_controls(blob):
     import verify_c_leaf as v
     from dataclasses import replace
@@ -214,7 +237,7 @@ def context_controls(blob):
 
     controls = []
     _, _, externals, _, fixups = v.parsed_leaf_object(blob)
-    frame_symbol = '_weapon_frame_words'
+    frame_symbol = '_board7_trigger_sectors'
 
     def bind(b):
         return v.bind_leaf_details(b, PUBLIC, v.DATA_OFFSETS, address=ENTRY,
@@ -238,7 +261,7 @@ def context_controls(blob):
                        ('branch_opcode', 19), ('branch_target', 20)]:
         reject(name, mutate_public_byte(blob, PUBLIC, site), 'context digest')
     reject('frame_external', rename_external(blob, frame_symbol.encode(),
-                                           b'_weapon_frame_wordx'), 'fixup records')
+                                           b'_board7_trigger_sectorx'), 'fixup records')
     clock = externals.index('_game_clock')
     last = externals.index('_last_frame_tick')
     fire = externals.index('fire_player_projectile_')
@@ -303,6 +326,7 @@ def main():
     exe = args.exe.read_bytes()
     assert hashlib.sha256(exe).hexdigest() == TARGET_SHA256
     verify_data_extent(exe)
+    frame_hash = verify_frame_object(exe, args.build)
     original = image(exe)
     reference = bytes(original[ENTRY:ENTRY + SIZE])
     blob, body, replay, offsets = bind_production(exe, args.build)
@@ -320,6 +344,7 @@ def main():
         assert covered == offsets, sorted(offsets ^ covered)
     report = dict(status='PASS', cases=len(rows), projectile_calls=calls, object='wanim.obj',
                   instructions=len(offsets), placed_c_bytes=SIZE, DATA_sites=119,
+                  frame_data_sha256=frame_hash,
                   context_controls=controls, code_controls=code_controls(original, body, rows),
                   replay_controls=natural_code_controls(original, replay, REPLAY, rows),
                   scope='Reference, placed and relocated full object vs independent final DATA, '

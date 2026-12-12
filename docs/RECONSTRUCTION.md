@@ -51,8 +51,14 @@ from reconstructed operands.
   9,406 stored bytes from the pinned `GRAPH.LIB`.
 <!-- restoration-coverage:end -->
 
-Source DATA includes 56,008 bytes of board navigation layouts built from C;
-the font dependency comes from three complete pinned `GRAPH.LIB` members.
+C objects supply 57,881 initialized DATA bytes, including 56,008 bytes of
+board navigation layouts and 1,076 bytes of [board scripts and animation
+tables](../src/fate/level_animation_data.c). The animation offsets start
+at the final board 7 trigger sector. The object stores that shared word
+once. [Verification](../tools/verify_animation_defaults.py) checks all ten
+public offsets. It accepts bounded, single-byte Watcom LIDATA fills in this
+object and requires every byte to have an explicit initializer. No BSS
+bytes enter the total. Three pinned `GRAPH.LIB` members supply the fonts.
 Full validation generates `components.json` with disjoint coverage of the
 entire file. See the [component inventory](BINARY-DEPENDENCIES.md#component-inventory)
 for the optional measured attribution, dependencies and outstanding work.

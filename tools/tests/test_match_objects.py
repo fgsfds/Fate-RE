@@ -41,3 +41,66 @@ class ObjectMatching(unittest.TestCase):
         changed[4] ^= 1
         with self.assertRaises(ValueError):
             read_object(changed)
+
+
+def scalar_module(width=4, *, start=1, count=5, leaf=b'\0\0\1Z',
+                  extent=7, extra=b'', segment=1):
+    """A complete scalar initializer: one literal, a short fill and a literal."""
+    wide = int(width == 4)
+
+    def field(value):
+        return value.to_bytes(width, 'little')
+
+    return (record(0x80, b'\x01s') +
+            record(0x96, b'\x05_DATA\x04DATA') +
+            record(0x98 + wide, b'\x69' + field(extent) + b'\x01\x02\0') +
+            record(0xa0 + wide, b'\x01' + field(0) + b'A') +
+            record(0xa2 + wide, bytes([segment]) + field(start) + field(count) + leaf) +
+            record(0xa0 + wide, b'\x01' + field(6) + b'B') +
+            extra + record(0x8a, b'\0'))
+
+
+class InitializedData(unittest.TestCase):
+    def test_single_byte_leaf_16_and_32(self):
+        for width in (2, 4):
+            for fill in (b'\0', b'Z'):
+                with self.subTest(width=width, fill=fill):
+                    blob = scalar_module(width, leaf=b'\0\0\1' + fill)
+                    segments, publics = read_object(blob, scalar_size=7)
+                    self.assertEqual(segments[1]['data'], b'A' + 5 * fill + b'B')
+                    self.assertEqual(publics, [])
+                    with self.assertRaisesRegex(ValueError, 'LIDATA not supported'):
+                        read_object(blob)
+
+    def test_bounds_before_repeat_and_storage_allocation(self):
+        for params in [dict(count=0), dict(count=0xffffffff), dict(extent=0xffffffff),
+                       dict(extent=0), dict(segment=2)]:
+            with self.subTest(params=params), self.assertRaises(ValueError):
+                read_object(scalar_module(**params), scalar_size=7)
+        for limit in (0, -1, True, 0xffffffff):
+            with self.subTest(limit=limit), self.assertRaisesRegex(ValueError, 'extent'):
+                read_object(scalar_module(), scalar_size=limit)
+
+    def test_reject_implicit_zeros_overlaps_and_multiple_leaves(self):
+        for params in [dict(start=0), dict(start=2), dict(count=4), dict(count=6),
+                       dict(leaf=b'\0\0\1'), dict(leaf=b'\0\0\2ab'),
+                       dict(leaf=b'\1\0\1Z'), dict(leaf=b'\0\0\1Z\0'*2)]:
+            with self.subTest(params=params), self.assertRaises(ValueError):
+                read_object(scalar_module(**params), scalar_size=7)
+        with self.assertRaisesRegex(ValueError, 'Incomplete'):
+            read_object(scalar_module(extent=8), scalar_size=8)
+
+    def test_reject_fixups_externals_and_extra_storage(self):
+        for kind in (0x8c, 0x9c, 0x9d, 0xb0, 0xc2, 0xc3):
+            with self.subTest(kind=kind), self.assertRaisesRegex(ValueError, 'Unexpected'):
+                read_object(scalar_module(extra=record(kind, b'\x01a\0')), scalar_size=7)
+        extra = record(0x99, b'\x69\x07\0\0\0\x01\x02\0')
+        with self.assertRaisesRegex(ValueError, 'storage'):
+            read_object(scalar_module(extra=extra), scalar_size=7)
+
+    def test_module_boundaries_and_checksum(self):
+        module = scalar_module()
+        for blob in (module[:-1], module + module, module[6:], module[:-5],
+                     module[:4] + b'X' + module[5:]):
+            with self.subTest(length=len(blob)), self.assertRaises(ValueError):
+                read_object(blob, scalar_size=7)

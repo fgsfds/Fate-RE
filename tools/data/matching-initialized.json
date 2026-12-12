@@ -451,18 +451,11 @@
       "ds_offset": "0x3e0"
     },
     {
-      "kind": "weapon animation tables after shared offset",
-      "binary": "weapon_animation_tables.bin",
-      "bytes": 958,
-      "payload_sha256": "4dfa519eb803f04c84c41ef66b9bac42c37f98c11d1f4e795a9d9df7c71c9a34",
-      "raw_offset": "0xade6a",
-      "ds_offset": "0x1286a"
-    },
-    {
-      "kind": "board script configuration and defaults",
-      "binary": "level_script_defaults.bin",
-      "bytes": 118,
-      "payload_sha256": "7ee557fd0a94494fad7b0442085abd3d5c051af216b7e5e51d5802a919f68a54",
+      "kind": "board scripts and animation tables",
+      "object": "framedat.obj",
+      "object_sha256": "0fecfa4ada8d128439de1080f60d9543a80af079ea8c84d18a4ecfaf62f7ce7d",
+      "bytes": 1076,
+      "payload_sha256": "c57a6f11c7213c08d61289df01f01b474aedb75fefcd21e53bc8b0c63bf04b67",
       "raw_offset": "0xaddf4",
       "ds_offset": "0x127f4"
     },
