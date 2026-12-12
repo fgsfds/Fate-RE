@@ -22,7 +22,7 @@ COMPILERS = {
 RUNNER_HASH = 'f3b2864d171319728baaf95c1188e7b98d5b9ce2bb13768b5272e3ec5c94f4f4'
 DOSBOX_HASH = 'dcfd46fa521f5ce89dce3bf026056f3a1d15533f80321ee887403e30d7949f5e'
 HEADERS = ('engine/slpsqrt.h fate/seqctx.h fate/copybuf.h fate/menurec.h fate/menucall.h fate/cfgabi.h fate/dosio.h '
-           'fate/animrow.h fate/navdata.h fate/sndslot.h fate/levmods.h fate/dpmiregs.h fate/saveio.h runtime/rtstream.h').split()
+           'fate/animrow.h fate/navdata.h fate/sndslot.h fate/levmods.h fate/dpmiregs.h fate/saveio.h fate/terminal.h runtime/rtstream.h').split()
 INCLUDES = dict(zip(
     'ceilhl cacheglo msgconst line256 line16 lines modes16 clear2d grid2d'.split(),
     ('engine/ceilhl cache/globals cache/messages_const engine/drawline256 engine/drawline16 '
@@ -32,6 +32,7 @@ INCLUDES.update({'getpkt': 'network/getpkt', 'netctrl': 'network/netctrl',
 # Preserve existing initialized-DATA object provenance. CODE comparisons ignore
 # volatile OMF timestamps; these historical DATA hashes still require them.
 SOURCE_TIMES = {
+    **dict.fromkeys(('terminal.h', 'termdata.c'), '2026-12-12T23:10:58'),
     'seqtexts.c': '2026-12-12T22:16:00',
     **dict.fromkeys(('animrow.h', 'framedat.c'), '2026-12-12T21:03:45'),
     **dict.fromkeys(('animdefs.c', 'navdata.c', 'navdata.h'), '2026-11-13T04:23:26'),

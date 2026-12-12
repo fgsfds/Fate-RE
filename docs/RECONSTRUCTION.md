@@ -51,9 +51,14 @@ from reconstructed operands.
   9,406 stored bytes from the pinned `GRAPH.LIB`.
 <!-- restoration-coverage:end -->
 
-C objects supply 58,265 initialized DATA bytes, including 56,008 bytes of
-board navigation layouts, 384 bytes of [aligned diagnostics](../src/fate/sequence_messages.c)
-and 1,076 bytes of [board scripts and animation tables](../src/fate/level_animation_data.c).
+C objects supply 62,129 initialized DATA bytes. The largest groups are
+56,008 bytes of board navigation layouts, 3,864 bytes of [terminal and inventory
+defaults](../src/fate/terminal_and_inventory_defaults.c), 1,076 bytes of
+[board scripts and animation tables](../src/fate/level_animation_data.c)
+and 384 bytes of [aligned diagnostics](../src/fate/sequence_messages.c).
+The [terminal check](../tools/verify_terminal_defaults.py) verifies eleven
+public offsets and all 56 references into the block. The first four bytes
+hold the counter shared by animation and board saving.
 The [diagnostic check](../tools/verify_sequence_messages.py) verifies all ten
 array starts, nine compiler objects and one LE reference per message.
 

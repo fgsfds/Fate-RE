@@ -87,7 +87,6 @@ def build(nasm, destination, incremental=False):
     units['actor_initial_state.bin'] = 'fate/actor_initial_state.asm'
     units['interaction_configuration.bin'] = 'fate/interaction_configuration.asm'
     units['interaction_sprite_templates.bin'] = 'fate/interaction_sprite_templates.asm'
-    units['terminal_and_inventory_defaults.bin'] = 'fate/terminal_and_inventory_defaults.asm'
     units['key_binding_captions.bin'] = 'fate/key_binding_captions.asm'
     units['key_scan_name_pointers.bin'] = 'fate/key_scan_name_pointers.asm'
     units['key_binding_action_table.bin'] = 'fate/key_binding_action_table.asm'

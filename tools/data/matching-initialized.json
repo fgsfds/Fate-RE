@@ -150,6 +150,15 @@
       "ds_offset": "0x108"
     },
     {
+      "kind": "terminal records and inventory defaults",
+      "object": "termdata.obj",
+      "object_sha256": "c7c6fdad2b9d428853977a0fd024522cf4a4a738dbf2d23bc845f6770f988a88",
+      "bytes": 3864,
+      "payload_sha256": "b09c89db678fcc20d7dca0dcc96b215922a5faaa70ddf29a158ae79c990a8cfe",
+      "raw_offset": "0x9f404",
+      "ds_offset": "0x3e04"
+    },
+    {
       "kind": "level modification and status strings",
       "binary": "level_modification_strings.bin",
       "bytes": 160,
@@ -516,14 +525,6 @@
       "payload_sha256": "58bb272ef2f9fca10b258e3098adde00f4e506f649805e6cfaf1ae0b74684f4b",
       "raw_offset": "0x9e1dc",
       "ds_offset": "0x2bdc"
-    },
-    {
-      "kind": "terminal records and inventory defaults",
-      "binary": "terminal_and_inventory_defaults.bin",
-      "bytes": 3864,
-      "payload_sha256": "b09c89db678fcc20d7dca0dcc96b215922a5faaa70ddf29a158ae79c990a8cfe",
-      "raw_offset": "0x9f404",
-      "ds_offset": "0x3e04"
     },
     {
       "kind": "key names and action captions",

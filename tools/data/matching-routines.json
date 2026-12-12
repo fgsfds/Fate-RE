@@ -4012,7 +4012,7 @@
     {
       "symbol": "check_teleport_terminals_",
       "object": "telterm.obj",
-      "object_sha256": "8062588f9e644962e1cbf4920b4cd97011bcbc20aeba8e59b3845f184be99389",
+      "object_sha256": "60810392937d9d494e042e2d038561ad25199a2ba6db945f93d05f9c4b9d241e",
       "sha256": "7956d36555f8156d9dc74f905370a282c55409a170b0d02361174abd5d9565e6",
       "raw_offset": "0x3939f",
       "loaded_address": "0x13d9f",
@@ -4022,7 +4022,7 @@
     {
       "symbol": "save_level_and_load_board_",
       "object": "savboard.obj",
-      "object_sha256": "a2b0a30c904c5b339c193e870ac4fe9f0d048cbe79f313aa340db587a2450706",
+      "object_sha256": "26d3fe2925ac7d0117f2f8be75804066c4d601e934d7cf65f56315b4fbbaacd9",
       "sha256": "d46aa709e3f3aa379b2a5cbed4c5e63b5c9d8e3a7ea8ec99d05a49d30c9b4b5f",
       "raw_offset": "0x394ed",
       "loaded_address": "0x13eed",

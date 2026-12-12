@@ -1,13 +1,5 @@
 /* Six packed terminals per level. The scan expects a sentinel within five. */
-#pragma pack(1)
-typedef struct {
-    long x, y, destination_x, destination_y;
-    unsigned char level, reserved[3];
-    short entry, extra;
-} Terminal;
-#pragma pack()
-
-typedef char CheckTerminal[sizeof(Terminal) == 24 ? 1 : -1];
+#include "terminal.h"
 
 extern Terminal teleport_terminals[][6];
 extern signed char current_level;

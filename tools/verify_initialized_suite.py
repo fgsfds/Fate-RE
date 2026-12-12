@@ -66,6 +66,12 @@ def verify(exe, directory, binaries):
                      object_sha256=messages['object_sha256'], bytes=messages['bytes'],
                      payload_sha256=messages['payload_sha256'],
                      raw_offset=messages['raw_offset'], ds_offset=messages['ds_offset']))
+    from verify_terminal_defaults import verify as verify_terminals
+    terminals = verify_terminals(exe, (directory/'termdata.obj').read_bytes())
+    rows.append(dict(kind='terminal records and inventory defaults', object='termdata.obj',
+                     object_sha256=terminals['object_sha256'], bytes=terminals['bytes'],
+                     payload_sha256=terminals['payload_sha256'],
+                     raw_offset=terminals['raw_offset'], ds_offset=terminals['ds_offset']))
     from check_start_hook import image
     loaded = image(exe)
     pointers = read_le_fixups(exe)['pointers']
@@ -116,7 +122,6 @@ def verify(exe, directory, binaries):
         ('inventory, actor waypoints and sprite templates', 'actor_initial_state.bin', 0x9d85d, 0x225d, 2431),
         ('interaction configuration and defaults', 'interaction_configuration.bin', 0x9f1ec, 0x3bec, 280),
         ('interaction defaults and sprite templates', 'interaction_sprite_templates.bin', 0x9e1dc, 0x2bdc, 4112),
-        ('terminal records and inventory defaults', 'terminal_and_inventory_defaults.bin', 0x9f404, 0x3e04, 3864),
         ('key names and action captions', 'key_binding_captions.bin', 0x9c384, 0xd84, 719),
         ('main menu captions', 'main_menu_captions.bin', 0x9c206, 0xc06, 222),
         ('configuration menu captions', 'configuration_menu_captions.bin', 0x9c653, 0x1053, 713),

@@ -2688,7 +2688,6 @@ DATA_OFFSETS.update({
     '_save_error': 0x288,
     '_saved_actor_positions': 0x772c4,
     '_saved_actor_lotag': 0x7d6ce,
-    '_restore_count': 0x3e04,
     '_restore_addresses': 0x1a234,
     '_restore_values': 0x1b234,
     '_crusher_bad_sector': 0x145c,

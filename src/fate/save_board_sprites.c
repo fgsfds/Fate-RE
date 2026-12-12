@@ -1,4 +1,4 @@
-#pragma pack(push, 1)
+#pragma pack(1)
 typedef struct {
     long x, y, z;
     char reserved[26];
@@ -6,12 +6,12 @@ typedef struct {
     char tail[4];
 } SavedBoardSprite;
 typedef struct { long x, y, z; } SavedActorPosition;
-#pragma pack(pop)
+#pragma pack()
 
 extern SavedBoardSprite sprite[];
 extern SavedActorPosition saved_actor_positions[];
 extern short saved_actor_lotag[];
-extern int restore_count;
+extern long animatecnt;
 extern long *restore_addresses[], restore_values[];
 
 extern short first_player_sprite, holding_sprite, held_sprite;
@@ -84,7 +84,7 @@ int save_level_and_load_board(short level, const char *extension)
         } while (actor <= 500);
     }
     /* Revert transient changes before writing the board. */
-    for (actor = restore_count - 1; actor >= 0; --actor)
+    for (actor = animatecnt - 1; actor >= 0; --actor)
         *restore_addresses[actor] = restore_values[actor];
     /* The shared board writer records the remaining sprites in the new file. */
     strcpy(filename, level_names[level]);
