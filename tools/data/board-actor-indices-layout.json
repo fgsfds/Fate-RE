@@ -1,0 +1,4281 @@
+[
+  {
+    "context": {
+      "public": "actor_slot_index_",
+      "object": "aidx0",
+      "size": 4,
+      "sha256": "3fa26a842c2a1496268dfcb82cb4ea9720f375e5846bee50f1562dd89c98f0bd",
+      "publics": [
+        [
+          1,
+          0,
+          "actor_slot_index_"
+        ]
+      ],
+      "segments": [
+        [
+          1,
+          "CODE",
+          4
+        ],
+        [
+          2,
+          "DATA",
+          0
+        ],
+        [
+          3,
+          "DATA",
+          0
+        ],
+        [
+          4,
+          "DATA",
+          0
+        ],
+        [
+          5,
+          "BSS",
+          0
+        ]
+      ],
+      "structure": [
+        [
+          150,
+          "0004434f444504444154410342535304464c4154064447524f5550055f54455854"
+        ],
+        [
+          153,
+          "2904000000070201"
+        ],
+        [
+          150,
+          "05434f4e5354"
+        ],
+        [
+          153,
+          "a900000000080301"
+        ],
+        [
+          150,
+          "06434f4e535432"
+        ],
+        [
+          153,
+          "a900000000090301"
+        ],
+        [
+          150,
+          "055f44415441"
+        ],
+        [
+          153,
+          "a9000000000a0301"
+        ],
+        [
+          150,
+          "045f425353"
+        ],
+        [
+          153,
+          "a9000000000b0401"
+        ],
+        [
+          154,
+          "06ff02ff03ff04ff05"
+        ],
+        [
+          154,
+          "05"
+        ],
+        [
+          145,
+          "0201116163746f725f736c6f745f696e6465785f0000000000"
+        ]
+      ],
+      "records": {
+        "flat_groups": [
+          2
+        ],
+        "fixups": []
+      },
+      "addends": {},
+      "fixups": {}
+    },
+    "DATA": {},
+    "phases": [
+      {
+        "symbol": "board_actor_index_20c83_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 134275,
+        "slot": 104
+      },
+      {
+        "symbol": "board_actor_index_20c90_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 134288,
+        "slot": 104
+      },
+      {
+        "symbol": "board_actor_index_20ce9_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 134377,
+        "slot": 104
+      },
+      {
+        "symbol": "board_actor_index_20d04_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 134404,
+        "slot": 104
+      },
+      {
+        "symbol": "board_actor_index_20d0f_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 134415,
+        "slot": 104
+      },
+      {
+        "symbol": "board_actor_index_20f60_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 135008,
+        "slot": 106
+      },
+      {
+        "symbol": "board_actor_index_20f6c_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 135020,
+        "slot": 106
+      },
+      {
+        "symbol": "board_actor_index_20f87_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 135047,
+        "slot": 106
+      },
+      {
+        "symbol": "board_actor_index_20fa2_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 135074,
+        "slot": 106
+      },
+      {
+        "symbol": "board_actor_index_20fad_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 135085,
+        "slot": 106
+      },
+      {
+        "symbol": "board_actor_index_211ac_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 135596,
+        "slot": 107
+      },
+      {
+        "symbol": "board_actor_index_211bf_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 135615,
+        "slot": 108
+      },
+      {
+        "symbol": "board_actor_index_211ca_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 135626,
+        "slot": 108
+      },
+      {
+        "symbol": "board_actor_index_21220_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 135712,
+        "slot": 108
+      },
+      {
+        "symbol": "board_actor_index_2123b_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 135739,
+        "slot": 108
+      },
+      {
+        "symbol": "board_actor_index_21246_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 135750,
+        "slot": 108
+      },
+      {
+        "symbol": "board_actor_index_212fc_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 135932,
+        "slot": 108
+      },
+      {
+        "symbol": "board_actor_index_2130f_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 135951,
+        "slot": 109
+      },
+      {
+        "symbol": "board_actor_index_21416_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 136214,
+        "slot": 109
+      },
+      {
+        "symbol": "board_actor_index_21447_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 136263,
+        "slot": 109
+      },
+      {
+        "symbol": "board_actor_index_2145a_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 136282,
+        "slot": 110
+      },
+      {
+        "symbol": "board_actor_index_21465_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 136293,
+        "slot": 110
+      },
+      {
+        "symbol": "board_actor_index_214a7_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 136359,
+        "slot": 110
+      },
+      {
+        "symbol": "board_actor_index_214dd_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 136413,
+        "slot": 110
+      },
+      {
+        "symbol": "board_actor_index_214e8_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 136424,
+        "slot": 110
+      },
+      {
+        "symbol": "board_actor_index_216f0_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 136944,
+        "slot": 111
+      },
+      {
+        "symbol": "board_actor_index_21703_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 136963,
+        "slot": 112
+      },
+      {
+        "symbol": "board_actor_index_2170e_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 136974,
+        "slot": 112
+      },
+      {
+        "symbol": "board_actor_index_21742_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 137026,
+        "slot": 112
+      },
+      {
+        "symbol": "board_actor_index_21765_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 137061,
+        "slot": 112
+      },
+      {
+        "symbol": "board_actor_index_21782_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 137090,
+        "slot": 112
+      },
+      {
+        "symbol": "board_actor_index_2178d_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 137101,
+        "slot": 112
+      },
+      {
+        "symbol": "board_actor_index_218e1_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 137441,
+        "slot": 113
+      },
+      {
+        "symbol": "board_actor_index_2195d_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 137565,
+        "slot": 113
+      },
+      {
+        "symbol": "board_actor_index_21990_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 137616,
+        "slot": 113
+      },
+      {
+        "symbol": "board_actor_index_219a3_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 137635,
+        "slot": 114
+      },
+      {
+        "symbol": "board_actor_index_219ae_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 137646,
+        "slot": 114
+      },
+      {
+        "symbol": "board_actor_index_21b66_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 138086,
+        "slot": 115
+      },
+      {
+        "symbol": "board_actor_index_21be2_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 138210,
+        "slot": 115
+      },
+      {
+        "symbol": "board_actor_index_21c26_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 138278,
+        "slot": 116
+      },
+      {
+        "symbol": "board_actor_index_21c31_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 138289,
+        "slot": 116
+      },
+      {
+        "symbol": "board_actor_index_21c73_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 138355,
+        "slot": 116
+      },
+      {
+        "symbol": "board_actor_index_21c8e_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 138382,
+        "slot": 116
+      },
+      {
+        "symbol": "board_actor_index_21ca9_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 138409,
+        "slot": 116
+      },
+      {
+        "symbol": "board_actor_index_21cb4_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 138420,
+        "slot": 116
+      },
+      {
+        "symbol": "board_actor_index_21d32_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 138546,
+        "slot": 116
+      },
+      {
+        "symbol": "board_actor_index_21eaa_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 138922,
+        "slot": 117
+      },
+      {
+        "symbol": "board_actor_index_21ebd_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 138941,
+        "slot": 118
+      },
+      {
+        "symbol": "board_actor_index_21ec8_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 138952,
+        "slot": 118
+      },
+      {
+        "symbol": "board_actor_index_21efc_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 139004,
+        "slot": 118
+      },
+      {
+        "symbol": "board_actor_index_21f21_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 139041,
+        "slot": 118
+      },
+      {
+        "symbol": "board_actor_index_21f3c_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 139068,
+        "slot": 118
+      },
+      {
+        "symbol": "board_actor_index_21f47_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 139079,
+        "slot": 118
+      },
+      {
+        "symbol": "board_actor_index_22134_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 139572,
+        "slot": 119
+      },
+      {
+        "symbol": "board_actor_index_22147_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 139591,
+        "slot": 120
+      },
+      {
+        "symbol": "board_actor_index_22152_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 139602,
+        "slot": 120
+      },
+      {
+        "symbol": "board_actor_index_22185_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 139653,
+        "slot": 120
+      },
+      {
+        "symbol": "board_actor_index_22191_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 139665,
+        "slot": 120
+      },
+      {
+        "symbol": "board_actor_index_221ac_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 139692,
+        "slot": 120
+      },
+      {
+        "symbol": "board_actor_index_221c7_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 139719,
+        "slot": 120
+      },
+      {
+        "symbol": "board_actor_index_221d2_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 139730,
+        "slot": 120
+      },
+      {
+        "symbol": "board_actor_index_223d6_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 140246,
+        "slot": 122
+      },
+      {
+        "symbol": "board_actor_index_223e1_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 140257,
+        "slot": 122
+      },
+      {
+        "symbol": "board_actor_index_2243a_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 140346,
+        "slot": 122
+      },
+      {
+        "symbol": "board_actor_index_22455_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 140373,
+        "slot": 122
+      },
+      {
+        "symbol": "board_actor_index_22460_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 140384,
+        "slot": 122
+      },
+      {
+        "symbol": "board_actor_index_22661_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 140897,
+        "slot": 123
+      },
+      {
+        "symbol": "board_actor_index_22677_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 140919,
+        "slot": 124
+      },
+      {
+        "symbol": "board_actor_index_22682_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 140930,
+        "slot": 124
+      },
+      {
+        "symbol": "board_actor_index_226b9_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 140985,
+        "slot": 124
+      },
+      {
+        "symbol": "board_actor_index_226c5_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 140997,
+        "slot": 124
+      },
+      {
+        "symbol": "board_actor_index_226e0_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 141024,
+        "slot": 124
+      },
+      {
+        "symbol": "board_actor_index_226fb_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 141051,
+        "slot": 124
+      },
+      {
+        "symbol": "board_actor_index_22706_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 141062,
+        "slot": 124
+      },
+      {
+        "symbol": "board_actor_index_22784_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 141188,
+        "slot": 124
+      },
+      {
+        "symbol": "board_actor_index_228d7_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 141527,
+        "slot": 125
+      },
+      {
+        "symbol": "board_actor_index_22927_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 141607,
+        "slot": 126
+      },
+      {
+        "symbol": "board_actor_index_22932_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 141618,
+        "slot": 126
+      },
+      {
+        "symbol": "board_actor_index_229ab_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 141739,
+        "slot": 126
+      },
+      {
+        "symbol": "board_actor_index_22b73_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 142195,
+        "slot": 127
+      },
+      {
+        "symbol": "board_actor_index_22ba0_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 142240,
+        "slot": 127
+      },
+      {
+        "symbol": "board_actor_index_22bb6_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 142262,
+        "slot": 127
+      },
+      {
+        "symbol": "board_actor_index_22bc9_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 142281,
+        "slot": 128
+      },
+      {
+        "symbol": "board_actor_index_22bd4_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 142292,
+        "slot": 128
+      },
+      {
+        "symbol": "board_actor_index_22c30_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 142384,
+        "slot": 128
+      },
+      {
+        "symbol": "board_actor_index_22c4b_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 142411,
+        "slot": 128
+      },
+      {
+        "symbol": "board_actor_index_22c56_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 142422,
+        "slot": 128
+      },
+      {
+        "symbol": "board_actor_index_22ce6_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 142566,
+        "slot": 128
+      },
+      {
+        "symbol": "board_actor_index_22e45_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 142917,
+        "slot": 129
+      },
+      {
+        "symbol": "board_actor_index_22e99_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 143001,
+        "slot": 130
+      },
+      {
+        "symbol": "board_actor_index_22ea4_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 143012,
+        "slot": 130
+      },
+      {
+        "symbol": "board_actor_index_22edb_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 143067,
+        "slot": 130
+      },
+      {
+        "symbol": "board_actor_index_22ee7_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 143079,
+        "slot": 130
+      },
+      {
+        "symbol": "board_actor_index_22f02_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 143106,
+        "slot": 130
+      },
+      {
+        "symbol": "board_actor_index_22f1d_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 143133,
+        "slot": 130
+      },
+      {
+        "symbol": "board_actor_index_22f28_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 143144,
+        "slot": 130
+      },
+      {
+        "symbol": "board_actor_index_22fb8_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 143288,
+        "slot": 130
+      },
+      {
+        "symbol": "board_actor_index_22ff5_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 143349,
+        "slot": 130
+      },
+      {
+        "symbol": "board_actor_index_2311d_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 143645,
+        "slot": 131
+      },
+      {
+        "symbol": "board_actor_index_2316d_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 143725,
+        "slot": 146
+      },
+      {
+        "symbol": "board_actor_index_23178_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 143736,
+        "slot": 146
+      },
+      {
+        "symbol": "board_actor_index_231ae_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 143790,
+        "slot": 146
+      },
+      {
+        "symbol": "board_actor_index_231ba_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 143802,
+        "slot": 146
+      },
+      {
+        "symbol": "board_actor_index_231d5_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 143829,
+        "slot": 146
+      },
+      {
+        "symbol": "board_actor_index_231f0_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 143856,
+        "slot": 146
+      },
+      {
+        "symbol": "board_actor_index_231fb_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 143867,
+        "slot": 146
+      },
+      {
+        "symbol": "board_actor_index_23405_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 144389,
+        "slot": 147
+      },
+      {
+        "symbol": "board_actor_index_23418_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 144408,
+        "slot": 148
+      },
+      {
+        "symbol": "board_actor_index_23423_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 144419,
+        "slot": 148
+      },
+      {
+        "symbol": "board_actor_index_2347c_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 144508,
+        "slot": 148
+      },
+      {
+        "symbol": "board_actor_index_23497_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 144535,
+        "slot": 148
+      },
+      {
+        "symbol": "board_actor_index_234a2_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 144546,
+        "slot": 148
+      },
+      {
+        "symbol": "board_actor_index_23691_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 145041,
+        "slot": 149
+      },
+      {
+        "symbol": "board_actor_index_236a7_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 145063,
+        "slot": 149
+      },
+      {
+        "symbol": "board_actor_index_236ba_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 145082,
+        "slot": 150
+      },
+      {
+        "symbol": "board_actor_index_236c5_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 145093,
+        "slot": 150
+      },
+      {
+        "symbol": "board_actor_index_236fc_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 145148,
+        "slot": 150
+      },
+      {
+        "symbol": "board_actor_index_23708_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 145160,
+        "slot": 150
+      },
+      {
+        "symbol": "board_actor_index_23723_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 145187,
+        "slot": 150
+      },
+      {
+        "symbol": "board_actor_index_2373e_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 145214,
+        "slot": 150
+      },
+      {
+        "symbol": "board_actor_index_23749_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 145225,
+        "slot": 150
+      },
+      {
+        "symbol": "board_actor_index_237c7_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 145351,
+        "slot": 150
+      },
+      {
+        "symbol": "board_actor_index_23804_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 145412,
+        "slot": 150
+      },
+      {
+        "symbol": "board_actor_index_2391a_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 145690,
+        "slot": 151
+      },
+      {
+        "symbol": "board_actor_index_2396a_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 145770,
+        "slot": 152
+      },
+      {
+        "symbol": "board_actor_index_23975_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 145781,
+        "slot": 152
+      },
+      {
+        "symbol": "board_actor_index_239ee_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 145902,
+        "slot": 152
+      },
+      {
+        "symbol": "board_actor_index_23aa5_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 146085,
+        "slot": 152
+      },
+      {
+        "symbol": "board_actor_index_23bbb_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 146363,
+        "slot": 153
+      },
+      {
+        "symbol": "board_actor_index_23be8_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 146408,
+        "slot": 153
+      },
+      {
+        "symbol": "board_actor_index_23bfe_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 146430,
+        "slot": 153
+      },
+      {
+        "symbol": "board_actor_index_23c11_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 146449,
+        "slot": 154
+      },
+      {
+        "symbol": "board_actor_index_23c1c_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 146460,
+        "slot": 154
+      },
+      {
+        "symbol": "board_actor_index_23c78_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 146552,
+        "slot": 154
+      },
+      {
+        "symbol": "board_actor_index_23c93_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 146579,
+        "slot": 154
+      },
+      {
+        "symbol": "board_actor_index_23c9e_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 146590,
+        "slot": 154
+      },
+      {
+        "symbol": "board_actor_index_23d2e_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 146734,
+        "slot": 154
+      },
+      {
+        "symbol": "board_actor_index_23e8d_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 147085,
+        "slot": 155
+      },
+      {
+        "symbol": "board_actor_index_23ee1_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 147169,
+        "slot": 157
+      },
+      {
+        "symbol": "board_actor_index_23eec_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 147180,
+        "slot": 157
+      },
+      {
+        "symbol": "board_actor_index_23f23_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 147235,
+        "slot": 157
+      },
+      {
+        "symbol": "board_actor_index_23f2f_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 147247,
+        "slot": 157
+      },
+      {
+        "symbol": "board_actor_index_23f4a_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 147274,
+        "slot": 157
+      },
+      {
+        "symbol": "board_actor_index_23f65_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 147301,
+        "slot": 157
+      },
+      {
+        "symbol": "board_actor_index_23f70_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 147312,
+        "slot": 157
+      },
+      {
+        "symbol": "board_actor_index_2416a_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 147818,
+        "slot": 158
+      },
+      {
+        "symbol": "board_actor_index_2417d_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 147837,
+        "slot": 159
+      },
+      {
+        "symbol": "board_actor_index_24188_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 147848,
+        "slot": 159
+      },
+      {
+        "symbol": "board_actor_index_241de_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 147934,
+        "slot": 159
+      },
+      {
+        "symbol": "board_actor_index_241f9_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 147961,
+        "slot": 159
+      },
+      {
+        "symbol": "board_actor_index_24204_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 147972,
+        "slot": 159
+      },
+      {
+        "symbol": "board_actor_index_24411_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 148497,
+        "slot": 160
+      },
+      {
+        "symbol": "board_actor_index_24427_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 148519,
+        "slot": 160
+      },
+      {
+        "symbol": "board_actor_index_2443a_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 148538,
+        "slot": 161
+      },
+      {
+        "symbol": "board_actor_index_24445_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 148549,
+        "slot": 161
+      },
+      {
+        "symbol": "board_actor_index_244b5_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 148661,
+        "slot": 161
+      },
+      {
+        "symbol": "board_actor_index_244c0_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 148672,
+        "slot": 161
+      },
+      {
+        "symbol": "board_actor_index_246ab_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 149163,
+        "slot": 162
+      },
+      {
+        "symbol": "board_actor_index_246d9_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 149209,
+        "slot": 162
+      },
+      {
+        "symbol": "board_actor_index_246ef_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 149231,
+        "slot": 162
+      },
+      {
+        "symbol": "board_actor_index_24702_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 149250,
+        "slot": 163
+      },
+      {
+        "symbol": "board_actor_index_2470d_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 149261,
+        "slot": 163
+      },
+      {
+        "symbol": "board_actor_index_24778_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 149368,
+        "slot": 163
+      },
+      {
+        "symbol": "board_actor_index_24783_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 149379,
+        "slot": 163
+      },
+      {
+        "symbol": "board_actor_index_2484c_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 149580,
+        "slot": 163
+      },
+      {
+        "symbol": "board_actor_index_249b2_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 149938,
+        "slot": 165
+      },
+      {
+        "symbol": "board_actor_index_249bd_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 149949,
+        "slot": 165
+      },
+      {
+        "symbol": "board_actor_index_249f3_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 150003,
+        "slot": 165
+      },
+      {
+        "symbol": "board_actor_index_24af0_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 150256,
+        "slot": 165
+      },
+      {
+        "symbol": "board_actor_index_24b86_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 150406,
+        "slot": 166
+      },
+      {
+        "symbol": "board_actor_index_24c4d_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 150605,
+        "slot": 209
+      },
+      {
+        "symbol": "board_actor_index_24c5a_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 150618,
+        "slot": 209
+      },
+      {
+        "symbol": "board_actor_index_24cb3_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 150707,
+        "slot": 209
+      },
+      {
+        "symbol": "board_actor_index_24cce_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 150734,
+        "slot": 209
+      },
+      {
+        "symbol": "board_actor_index_24cd9_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 150745,
+        "slot": 209
+      },
+      {
+        "symbol": "board_actor_index_24eb5_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 151221,
+        "slot": 210
+      },
+      {
+        "symbol": "board_actor_index_24f06_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 151302,
+        "slot": 211
+      },
+      {
+        "symbol": "board_actor_index_24f11_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 151313,
+        "slot": 211
+      },
+      {
+        "symbol": "board_actor_index_24f81_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 151425,
+        "slot": 211
+      },
+      {
+        "symbol": "board_actor_index_24f8c_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 151436,
+        "slot": 211
+      },
+      {
+        "symbol": "board_actor_index_25008_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 151560,
+        "slot": 211
+      },
+      {
+        "symbol": "board_actor_index_2503d_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 151613,
+        "slot": 211
+      },
+      {
+        "symbol": "board_actor_index_25165_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 151909,
+        "slot": 212
+      },
+      {
+        "symbol": "board_actor_index_2519f_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 151967,
+        "slot": 212
+      },
+      {
+        "symbol": "board_actor_index_251b2_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 151986,
+        "slot": 177
+      },
+      {
+        "symbol": "board_actor_index_251bd_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 151997,
+        "slot": 177
+      },
+      {
+        "symbol": "board_actor_index_251f3_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 152051,
+        "slot": 177
+      },
+      {
+        "symbol": "board_actor_index_251ff_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 152063,
+        "slot": 177
+      },
+      {
+        "symbol": "board_actor_index_2521a_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 152090,
+        "slot": 177
+      },
+      {
+        "symbol": "board_actor_index_25235_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 152117,
+        "slot": 177
+      },
+      {
+        "symbol": "board_actor_index_25240_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 152128,
+        "slot": 177
+      },
+      {
+        "symbol": "board_actor_index_2530d_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 152333,
+        "slot": 177
+      },
+      {
+        "symbol": "board_actor_index_25477_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 152695,
+        "slot": 178
+      },
+      {
+        "symbol": "board_actor_index_2548a_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 152714,
+        "slot": 179
+      },
+      {
+        "symbol": "board_actor_index_25495_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 152725,
+        "slot": 179
+      },
+      {
+        "symbol": "board_actor_index_254d7_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 152791,
+        "slot": 179
+      },
+      {
+        "symbol": "board_actor_index_254f2_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 152818,
+        "slot": 179
+      },
+      {
+        "symbol": "board_actor_index_2550d_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 152845,
+        "slot": 179
+      },
+      {
+        "symbol": "board_actor_index_25518_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 152856,
+        "slot": 179
+      },
+      {
+        "symbol": "board_actor_index_2566d_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 153197,
+        "slot": 180
+      },
+      {
+        "symbol": "board_actor_index_25748_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 153416,
+        "slot": 181
+      },
+      {
+        "symbol": "board_actor_index_25755_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 153429,
+        "slot": 181
+      },
+      {
+        "symbol": "board_actor_index_259b8_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 154040,
+        "slot": 182
+      },
+      {
+        "symbol": "board_actor_index_25a04_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 154116,
+        "slot": 183
+      },
+      {
+        "symbol": "board_actor_index_25a0f_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 154127,
+        "slot": 183
+      },
+      {
+        "symbol": "board_actor_index_25a45_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 154181,
+        "slot": 183
+      },
+      {
+        "symbol": "board_actor_index_25a51_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 154193,
+        "slot": 183
+      },
+      {
+        "symbol": "board_actor_index_25a6c_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 154220,
+        "slot": 183
+      },
+      {
+        "symbol": "board_actor_index_25a87_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 154247,
+        "slot": 183
+      },
+      {
+        "symbol": "board_actor_index_25a92_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 154258,
+        "slot": 183
+      },
+      {
+        "symbol": "board_actor_index_25cc3_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 154819,
+        "slot": 185
+      },
+      {
+        "symbol": "board_actor_index_25cce_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 154830,
+        "slot": 185
+      },
+      {
+        "symbol": "board_actor_index_25d02_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 154882,
+        "slot": 185
+      },
+      {
+        "symbol": "board_actor_index_25d0e_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 154894,
+        "slot": 185
+      },
+      {
+        "symbol": "board_actor_index_25d29_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 154921,
+        "slot": 185
+      },
+      {
+        "symbol": "board_actor_index_25d44_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 154948,
+        "slot": 185
+      },
+      {
+        "symbol": "board_actor_index_25d4f_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 154959,
+        "slot": 185
+      },
+      {
+        "symbol": "board_actor_index_25f6c_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 155500,
+        "slot": 186
+      },
+      {
+        "symbol": "board_actor_index_25f7f_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 155519,
+        "slot": 187
+      },
+      {
+        "symbol": "board_actor_index_25f8a_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 155530,
+        "slot": 187
+      },
+      {
+        "symbol": "board_actor_index_25fbe_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 155582,
+        "slot": 187
+      },
+      {
+        "symbol": "board_actor_index_26221_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 156193,
+        "slot": 189
+      },
+      {
+        "symbol": "board_actor_index_2622c_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 156204,
+        "slot": 189
+      },
+      {
+        "symbol": "board_actor_index_26262_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 156258,
+        "slot": 189
+      },
+      {
+        "symbol": "board_actor_index_2628a_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 156298,
+        "slot": 189
+      },
+      {
+        "symbol": "board_actor_index_262a5_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 156325,
+        "slot": 189
+      },
+      {
+        "symbol": "board_actor_index_262b0_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 156336,
+        "slot": 189
+      },
+      {
+        "symbol": "board_actor_index_2632c_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 156460,
+        "slot": 189
+      },
+      {
+        "symbol": "board_actor_index_26366_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 156518,
+        "slot": 189
+      },
+      {
+        "symbol": "board_actor_index_264ad_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 156845,
+        "slot": 190
+      },
+      {
+        "symbol": "board_actor_index_264c0_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 156864,
+        "slot": 191
+      },
+      {
+        "symbol": "board_actor_index_264cb_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 156875,
+        "slot": 191
+      },
+      {
+        "symbol": "board_actor_index_2653b_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 156987,
+        "slot": 191
+      },
+      {
+        "symbol": "board_actor_index_26546_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 156998,
+        "slot": 191
+      },
+      {
+        "symbol": "board_actor_index_265c2_",
+        "public": "actor_slot_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 157122,
+        "slot": 191
+      }
+    ]
+  },
+  {
+    "context": {
+      "public": "actor_row_index_",
+      "object": "aidx1",
+      "size": 4,
+      "sha256": "400d2b53615521289a53658b7b0e261a5aad335c8971c3c12c9db4ec83921818",
+      "publics": [
+        [
+          1,
+          0,
+          "actor_row_index_"
+        ]
+      ],
+      "segments": [
+        [
+          1,
+          "CODE",
+          4
+        ],
+        [
+          2,
+          "DATA",
+          0
+        ],
+        [
+          3,
+          "DATA",
+          0
+        ],
+        [
+          4,
+          "DATA",
+          0
+        ],
+        [
+          5,
+          "BSS",
+          0
+        ]
+      ],
+      "structure": [
+        [
+          150,
+          "0004434f444504444154410342535304464c4154064447524f5550055f54455854"
+        ],
+        [
+          153,
+          "2904000000070201"
+        ],
+        [
+          150,
+          "05434f4e5354"
+        ],
+        [
+          153,
+          "a900000000080301"
+        ],
+        [
+          150,
+          "06434f4e535432"
+        ],
+        [
+          153,
+          "a900000000090301"
+        ],
+        [
+          150,
+          "055f44415441"
+        ],
+        [
+          153,
+          "a9000000000a0301"
+        ],
+        [
+          150,
+          "045f425353"
+        ],
+        [
+          153,
+          "a9000000000b0401"
+        ],
+        [
+          154,
+          "06ff02ff03ff04ff05"
+        ],
+        [
+          154,
+          "05"
+        ],
+        [
+          145,
+          "0201106163746f725f726f775f696e6465785f0000000000"
+        ]
+      ],
+      "records": {
+        "flat_groups": [
+          2
+        ],
+        "fixups": []
+      },
+      "addends": {},
+      "fixups": {}
+    },
+    "DATA": {},
+    "phases": [
+      {
+        "symbol": "board_actor_index_20c93_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 134291,
+        "slot": 104
+      },
+      {
+        "symbol": "board_actor_index_20ca8_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 134312,
+        "slot": 104
+      },
+      {
+        "symbol": "board_actor_index_20d12_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 134418,
+        "slot": 104
+      },
+      {
+        "symbol": "board_actor_index_20d27_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 134439,
+        "slot": 104
+      },
+      {
+        "symbol": "board_actor_index_20d3e_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 134462,
+        "slot": 104
+      },
+      {
+        "symbol": "board_actor_index_20d50_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 134480,
+        "slot": 104
+      },
+      {
+        "symbol": "board_actor_index_20d62_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 134498,
+        "slot": 104
+      },
+      {
+        "symbol": "board_actor_index_20d74_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 134516,
+        "slot": 104
+      },
+      {
+        "symbol": "board_actor_index_20ded_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 134637,
+        "slot": 105
+      },
+      {
+        "symbol": "board_actor_index_20e02_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 134658,
+        "slot": 105
+      },
+      {
+        "symbol": "board_actor_index_20e64_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 134756,
+        "slot": 105
+      },
+      {
+        "symbol": "board_actor_index_20e73_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 134771,
+        "slot": 105
+      },
+      {
+        "symbol": "board_actor_index_20f44_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 134980,
+        "slot": 106
+      },
+      {
+        "symbol": "board_actor_index_20fb0_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 135088,
+        "slot": 106
+      },
+      {
+        "symbol": "board_actor_index_20fca_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 135114,
+        "slot": 106
+      },
+      {
+        "symbol": "board_actor_index_20fd9_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 135129,
+        "slot": 106
+      },
+      {
+        "symbol": "board_actor_index_20ff0_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 135152,
+        "slot": 106
+      },
+      {
+        "symbol": "board_actor_index_21002_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 135170,
+        "slot": 106
+      },
+      {
+        "symbol": "board_actor_index_2101c_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 135196,
+        "slot": 106
+      },
+      {
+        "symbol": "board_actor_index_21089_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 135305,
+        "slot": 107
+      },
+      {
+        "symbol": "board_actor_index_21098_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 135320,
+        "slot": 107
+      },
+      {
+        "symbol": "board_actor_index_21112_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 135442,
+        "slot": 107
+      },
+      {
+        "symbol": "board_actor_index_2115f_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 135519,
+        "slot": 107
+      },
+      {
+        "symbol": "board_actor_index_211cd_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 135629,
+        "slot": 108
+      },
+      {
+        "symbol": "board_actor_index_211e8_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 135656,
+        "slot": 108
+      },
+      {
+        "symbol": "board_actor_index_21249_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 135753,
+        "slot": 108
+      },
+      {
+        "symbol": "board_actor_index_21299_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 135833,
+        "slot": 108
+      },
+      {
+        "symbol": "board_actor_index_21324_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 135972,
+        "slot": 109
+      },
+      {
+        "symbol": "board_actor_index_21333_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 135987,
+        "slot": 109
+      },
+      {
+        "symbol": "board_actor_index_213ab_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 136107,
+        "slot": 109
+      },
+      {
+        "symbol": "board_actor_index_213d1_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 136145,
+        "slot": 109
+      },
+      {
+        "symbol": "board_actor_index_21468_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 136296,
+        "slot": 110
+      },
+      {
+        "symbol": "board_actor_index_2147d_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 136317,
+        "slot": 110
+      },
+      {
+        "symbol": "board_actor_index_214eb_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 136427,
+        "slot": 110
+      },
+      {
+        "symbol": "board_actor_index_21505_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 136453,
+        "slot": 110
+      },
+      {
+        "symbol": "board_actor_index_21514_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 136468,
+        "slot": 110
+      },
+      {
+        "symbol": "board_actor_index_21526_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 136486,
+        "slot": 110
+      },
+      {
+        "symbol": "board_actor_index_21538_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 136504,
+        "slot": 110
+      },
+      {
+        "symbol": "board_actor_index_2154a_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 136522,
+        "slot": 110
+      },
+      {
+        "symbol": "board_actor_index_2155c_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 136540,
+        "slot": 110
+      },
+      {
+        "symbol": "board_actor_index_215cf_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 136655,
+        "slot": 111
+      },
+      {
+        "symbol": "board_actor_index_215e4_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 136676,
+        "slot": 111
+      },
+      {
+        "symbol": "board_actor_index_21654_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 136788,
+        "slot": 111
+      },
+      {
+        "symbol": "board_actor_index_21691_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 136849,
+        "slot": 111
+      },
+      {
+        "symbol": "board_actor_index_21711_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 136977,
+        "slot": 112
+      },
+      {
+        "symbol": "board_actor_index_21726_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 136998,
+        "slot": 112
+      },
+      {
+        "symbol": "board_actor_index_21790_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 137104,
+        "slot": 112
+      },
+      {
+        "symbol": "board_actor_index_217a5_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 137125,
+        "slot": 112
+      },
+      {
+        "symbol": "board_actor_index_21871_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 137329,
+        "slot": 113
+      },
+      {
+        "symbol": "board_actor_index_21880_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 137344,
+        "slot": 113
+      },
+      {
+        "symbol": "board_actor_index_218e4_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 137444,
+        "slot": 113
+      },
+      {
+        "symbol": "board_actor_index_219b1_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 137649,
+        "slot": 114
+      },
+      {
+        "symbol": "board_actor_index_219cc_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 137676,
+        "slot": 114
+      },
+      {
+        "symbol": "board_actor_index_21af8_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 137976,
+        "slot": 115
+      },
+      {
+        "symbol": "board_actor_index_21b07_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 137991,
+        "slot": 115
+      },
+      {
+        "symbol": "board_actor_index_21b69_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 138089,
+        "slot": 115
+      },
+      {
+        "symbol": "board_actor_index_21c34_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 138292,
+        "slot": 116
+      },
+      {
+        "symbol": "board_actor_index_21c49_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 138313,
+        "slot": 116
+      },
+      {
+        "symbol": "board_actor_index_21cb7_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 138423,
+        "slot": 116
+      },
+      {
+        "symbol": "board_actor_index_21ce0_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 138464,
+        "slot": 116
+      },
+      {
+        "symbol": "board_actor_index_21d90_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 138640,
+        "slot": 117
+      },
+      {
+        "symbol": "board_actor_index_21da5_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 138661,
+        "slot": 117
+      },
+      {
+        "symbol": "board_actor_index_21ecb_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 138955,
+        "slot": 118
+      },
+      {
+        "symbol": "board_actor_index_21ee0_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 138976,
+        "slot": 118
+      },
+      {
+        "symbol": "board_actor_index_21f4a_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 139082,
+        "slot": 118
+      },
+      {
+        "symbol": "board_actor_index_22017_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 139287,
+        "slot": 119
+      },
+      {
+        "symbol": "board_actor_index_22026_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 139302,
+        "slot": 119
+      },
+      {
+        "symbol": "board_actor_index_22155_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 139605,
+        "slot": 120
+      },
+      {
+        "symbol": "board_actor_index_221d5_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 139733,
+        "slot": 120
+      },
+      {
+        "symbol": "board_actor_index_221fe_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 139774,
+        "slot": 120
+      },
+      {
+        "symbol": "board_actor_index_223e4_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 140260,
+        "slot": 122
+      },
+      {
+        "symbol": "board_actor_index_22463_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 140387,
+        "slot": 122
+      },
+      {
+        "symbol": "board_actor_index_224c0_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 140480,
+        "slot": 122
+      },
+      {
+        "symbol": "board_actor_index_225f9_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 140793,
+        "slot": 123
+      },
+      {
+        "symbol": "board_actor_index_22685_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 140933,
+        "slot": 124
+      },
+      {
+        "symbol": "board_actor_index_2269a_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 140954,
+        "slot": 124
+      },
+      {
+        "symbol": "board_actor_index_22709_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 141065,
+        "slot": 124
+      },
+      {
+        "symbol": "board_actor_index_22744_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 141124,
+        "slot": 124
+      },
+      {
+        "symbol": "board_actor_index_22885_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 141445,
+        "slot": 125
+      },
+      {
+        "symbol": "board_actor_index_22935_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 141621,
+        "slot": 126
+      },
+      {
+        "symbol": "board_actor_index_229ae_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 141742,
+        "slot": 126
+      },
+      {
+        "symbol": "board_actor_index_22a87_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 141959,
+        "slot": 127
+      },
+      {
+        "symbol": "board_actor_index_22a96_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 141974,
+        "slot": 127
+      },
+      {
+        "symbol": "board_actor_index_22bd7_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 142295,
+        "slot": 128
+      },
+      {
+        "symbol": "board_actor_index_22c59_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 142425,
+        "slot": 128
+      },
+      {
+        "symbol": "board_actor_index_22c82_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 142466,
+        "slot": 128
+      },
+      {
+        "symbol": "board_actor_index_22ea7_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 143015,
+        "slot": 130
+      },
+      {
+        "symbol": "board_actor_index_22ebc_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 143036,
+        "slot": 130
+      },
+      {
+        "symbol": "board_actor_index_22f2b_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 143147,
+        "slot": 130
+      },
+      {
+        "symbol": "board_actor_index_22f54_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 143188,
+        "slot": 130
+      },
+      {
+        "symbol": "board_actor_index_2317b_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 143739,
+        "slot": 146
+      },
+      {
+        "symbol": "board_actor_index_23196_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 143766,
+        "slot": 146
+      },
+      {
+        "symbol": "board_actor_index_231fe_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 143870,
+        "slot": 146
+      },
+      {
+        "symbol": "board_actor_index_23227_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 143911,
+        "slot": 146
+      },
+      {
+        "symbol": "board_actor_index_232e0_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 144096,
+        "slot": 147
+      },
+      {
+        "symbol": "board_actor_index_232ef_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 144111,
+        "slot": 147
+      },
+      {
+        "symbol": "board_actor_index_23426_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 144422,
+        "slot": 148
+      },
+      {
+        "symbol": "board_actor_index_234a5_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 144549,
+        "slot": 148
+      },
+      {
+        "symbol": "board_actor_index_23502_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 144642,
+        "slot": 148
+      },
+      {
+        "symbol": "board_actor_index_23638_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 144952,
+        "slot": 149
+      },
+      {
+        "symbol": "board_actor_index_236c8_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 145096,
+        "slot": 150
+      },
+      {
+        "symbol": "board_actor_index_236dd_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 145117,
+        "slot": 150
+      },
+      {
+        "symbol": "board_actor_index_2374c_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 145228,
+        "slot": 150
+      },
+      {
+        "symbol": "board_actor_index_23787_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 145287,
+        "slot": 150
+      },
+      {
+        "symbol": "board_actor_index_238c8_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 145608,
+        "slot": 151
+      },
+      {
+        "symbol": "board_actor_index_23978_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 145784,
+        "slot": 152
+      },
+      {
+        "symbol": "board_actor_index_239f1_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 145905,
+        "slot": 152
+      },
+      {
+        "symbol": "board_actor_index_23acf_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 146127,
+        "slot": 153
+      },
+      {
+        "symbol": "board_actor_index_23ade_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 146142,
+        "slot": 153
+      },
+      {
+        "symbol": "board_actor_index_23c1f_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 146463,
+        "slot": 154
+      },
+      {
+        "symbol": "board_actor_index_23ca1_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 146593,
+        "slot": 154
+      },
+      {
+        "symbol": "board_actor_index_23cca_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 146634,
+        "slot": 154
+      },
+      {
+        "symbol": "board_actor_index_23eef_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 147183,
+        "slot": 157
+      },
+      {
+        "symbol": "board_actor_index_23f04_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 147204,
+        "slot": 157
+      },
+      {
+        "symbol": "board_actor_index_23f73_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 147315,
+        "slot": 157
+      },
+      {
+        "symbol": "board_actor_index_23f9c_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 147356,
+        "slot": 157
+      },
+      {
+        "symbol": "board_actor_index_2418b_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 147851,
+        "slot": 159
+      },
+      {
+        "symbol": "board_actor_index_24207_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 147975,
+        "slot": 159
+      },
+      {
+        "symbol": "board_actor_index_24259_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 148057,
+        "slot": 159
+      },
+      {
+        "symbol": "board_actor_index_242e8_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 148200,
+        "slot": 160
+      },
+      {
+        "symbol": "board_actor_index_242f7_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 148215,
+        "slot": 160
+      },
+      {
+        "symbol": "board_actor_index_24448_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 148552,
+        "slot": 161
+      },
+      {
+        "symbol": "board_actor_index_244c3_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 148675,
+        "slot": 161
+      },
+      {
+        "symbol": "board_actor_index_24532_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 148786,
+        "slot": 161
+      },
+      {
+        "symbol": "board_actor_index_2466b_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 149099,
+        "slot": 162
+      },
+      {
+        "symbol": "board_actor_index_24710_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 149264,
+        "slot": 163
+      },
+      {
+        "symbol": "board_actor_index_24786_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 149382,
+        "slot": 163
+      },
+      {
+        "symbol": "board_actor_index_247ad_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 149421,
+        "slot": 163
+      },
+      {
+        "symbol": "board_actor_index_249c0_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 149952,
+        "slot": 165
+      },
+      {
+        "symbol": "board_actor_index_249db_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 149979,
+        "slot": 165
+      },
+      {
+        "symbol": "board_actor_index_24a64_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 150116,
+        "slot": 165
+      },
+      {
+        "symbol": "board_actor_index_24b89_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 150409,
+        "slot": 166
+      },
+      {
+        "symbol": "board_actor_index_24c5d_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 150621,
+        "slot": 209
+      },
+      {
+        "symbol": "board_actor_index_24cdc_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 150748,
+        "slot": 209
+      },
+      {
+        "symbol": "board_actor_index_24d2e_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 150830,
+        "slot": 209
+      },
+      {
+        "symbol": "board_actor_index_24e30_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 151088,
+        "slot": 210
+      },
+      {
+        "symbol": "board_actor_index_24e3f_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 151103,
+        "slot": 210
+      },
+      {
+        "symbol": "board_actor_index_24e51_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 151121,
+        "slot": 210
+      },
+      {
+        "symbol": "board_actor_index_24e63_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 151139,
+        "slot": 210
+      },
+      {
+        "symbol": "board_actor_index_24e75_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 151157,
+        "slot": 210
+      },
+      {
+        "symbol": "board_actor_index_24e87_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 151175,
+        "slot": 210
+      },
+      {
+        "symbol": "board_actor_index_24e99_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 151193,
+        "slot": 210
+      },
+      {
+        "symbol": "board_actor_index_24f14_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 151316,
+        "slot": 211
+      },
+      {
+        "symbol": "board_actor_index_24f8f_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 151439,
+        "slot": 211
+      },
+      {
+        "symbol": "board_actor_index_25067_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 151655,
+        "slot": 212
+      },
+      {
+        "symbol": "board_actor_index_25076_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 151670,
+        "slot": 212
+      },
+      {
+        "symbol": "board_actor_index_251c0_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 152000,
+        "slot": 177
+      },
+      {
+        "symbol": "board_actor_index_251db_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 152027,
+        "slot": 177
+      },
+      {
+        "symbol": "board_actor_index_25243_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 152131,
+        "slot": 177
+      },
+      {
+        "symbol": "board_actor_index_2526c_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 152172,
+        "slot": 177
+      },
+      {
+        "symbol": "board_actor_index_25338_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 152376,
+        "slot": 178
+      },
+      {
+        "symbol": "board_actor_index_25347_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 152391,
+        "slot": 178
+      },
+      {
+        "symbol": "board_actor_index_253fe_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 152574,
+        "slot": 178
+      },
+      {
+        "symbol": "board_actor_index_25422_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 152610,
+        "slot": 178
+      },
+      {
+        "symbol": "board_actor_index_25498_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 152728,
+        "slot": 179
+      },
+      {
+        "symbol": "board_actor_index_2551b_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 152859,
+        "slot": 179
+      },
+      {
+        "symbol": "board_actor_index_25544_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 152900,
+        "slot": 179
+      },
+      {
+        "symbol": "board_actor_index_2556d_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 152941,
+        "slot": 179
+      },
+      {
+        "symbol": "board_actor_index_25670_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 153200,
+        "slot": 180
+      },
+      {
+        "symbol": "board_actor_index_25697_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 153239,
+        "slot": 180
+      },
+      {
+        "symbol": "board_actor_index_256c2_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 153282,
+        "slot": 180
+      },
+      {
+        "symbol": "board_actor_index_25758_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 153432,
+        "slot": 181
+      },
+      {
+        "symbol": "board_actor_index_257f8_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 153592,
+        "slot": 181
+      },
+      {
+        "symbol": "board_actor_index_25a12_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 154130,
+        "slot": 183
+      },
+      {
+        "symbol": "board_actor_index_25a2d_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 154157,
+        "slot": 183
+      },
+      {
+        "symbol": "board_actor_index_25a95_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 154261,
+        "slot": 183
+      },
+      {
+        "symbol": "board_actor_index_25abb_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 154299,
+        "slot": 183
+      },
+      {
+        "symbol": "board_actor_index_25cd1_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 154833,
+        "slot": 185
+      },
+      {
+        "symbol": "board_actor_index_25d52_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 154962,
+        "slot": 185
+      },
+      {
+        "symbol": "board_actor_index_25d78_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 155000,
+        "slot": 185
+      },
+      {
+        "symbol": "board_actor_index_25f8d_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 155533,
+        "slot": 187
+      },
+      {
+        "symbol": "board_actor_index_2602c_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 155692,
+        "slot": 187
+      },
+      {
+        "symbol": "board_actor_index_26067_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 155751,
+        "slot": 187
+      },
+      {
+        "symbol": "board_actor_index_26197_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 156055,
+        "slot": 188
+      },
+      {
+        "symbol": "board_actor_index_2622f_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 156207,
+        "slot": 189
+      },
+      {
+        "symbol": "board_actor_index_2624a_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 156234,
+        "slot": 189
+      },
+      {
+        "symbol": "board_actor_index_262b3_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 156339,
+        "slot": 189
+      },
+      {
+        "symbol": "board_actor_index_262da_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 156378,
+        "slot": 189
+      },
+      {
+        "symbol": "board_actor_index_2642c_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 156716,
+        "slot": 190
+      },
+      {
+        "symbol": "board_actor_index_264ce_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 156878,
+        "slot": 191
+      },
+      {
+        "symbol": "board_actor_index_26549_",
+        "public": "actor_row_index_",
+        "begin": 0,
+        "end": 3,
+        "address": 157001,
+        "slot": 191
+      }
+    ]
+  },
+  {
+    "context": {
+      "public": "actor_destination_offset_",
+      "object": "aidx2",
+      "size": 7,
+      "sha256": "6fe4013a6db8e74522a5136e78fc5212855f5205ffdc4830cbb6a4f276c7f752",
+      "publics": [
+        [
+          1,
+          0,
+          "actor_destination_offset_"
+        ]
+      ],
+      "segments": [
+        [
+          1,
+          "CODE",
+          7
+        ],
+        [
+          2,
+          "DATA",
+          0
+        ],
+        [
+          3,
+          "DATA",
+          0
+        ],
+        [
+          4,
+          "DATA",
+          0
+        ],
+        [
+          5,
+          "BSS",
+          0
+        ]
+      ],
+      "structure": [
+        [
+          150,
+          "0004434f444504444154410342535304464c4154064447524f5550055f54455854"
+        ],
+        [
+          153,
+          "2907000000070201"
+        ],
+        [
+          150,
+          "05434f4e5354"
+        ],
+        [
+          153,
+          "a900000000080301"
+        ],
+        [
+          150,
+          "06434f4e535432"
+        ],
+        [
+          153,
+          "a900000000090301"
+        ],
+        [
+          150,
+          "055f44415441"
+        ],
+        [
+          153,
+          "a9000000000a0301"
+        ],
+        [
+          150,
+          "045f425353"
+        ],
+        [
+          153,
+          "a9000000000b0401"
+        ],
+        [
+          154,
+          "06ff02ff03ff04ff05"
+        ],
+        [
+          154,
+          "05"
+        ],
+        [
+          145,
+          "0201196163746f725f64657374696e6174696f6e5f6f66667365745f0000000000"
+        ]
+      ],
+      "records": {
+        "flat_groups": [
+          2
+        ],
+        "fixups": []
+      },
+      "addends": {},
+      "fixups": {}
+    },
+    "DATA": {},
+    "phases": [
+      {
+        "symbol": "board_actor_index_212e0_",
+        "public": "actor_destination_offset_",
+        "begin": 0,
+        "end": 6,
+        "address": 135904,
+        "slot": 108
+      },
+      {
+        "symbol": "board_actor_index_212ee_",
+        "public": "actor_destination_offset_",
+        "begin": 0,
+        "end": 6,
+        "address": 135918,
+        "slot": 108
+      },
+      {
+        "symbol": "board_actor_index_21ab9_",
+        "public": "actor_destination_offset_",
+        "begin": 0,
+        "end": 6,
+        "address": 137913,
+        "slot": 114
+      },
+      {
+        "symbol": "board_actor_index_21ad3_",
+        "public": "actor_destination_offset_",
+        "begin": 0,
+        "end": 6,
+        "address": 137939,
+        "slot": 114
+      },
+      {
+        "symbol": "board_actor_index_22281_",
+        "public": "actor_destination_offset_",
+        "begin": 0,
+        "end": 6,
+        "address": 139905,
+        "slot": 120
+      },
+      {
+        "symbol": "board_actor_index_22653_",
+        "public": "actor_destination_offset_",
+        "begin": 0,
+        "end": 6,
+        "address": 140883,
+        "slot": 123
+      },
+      {
+        "symbol": "board_actor_index_22a42_",
+        "public": "actor_destination_offset_",
+        "begin": 0,
+        "end": 6,
+        "address": 141890,
+        "slot": 126
+      },
+      {
+        "symbol": "board_actor_index_23299_",
+        "public": "actor_destination_offset_",
+        "begin": 0,
+        "end": 6,
+        "address": 144025,
+        "slot": 146
+      },
+      {
+        "symbol": "board_actor_index_232ba_",
+        "public": "actor_destination_offset_",
+        "begin": 0,
+        "end": 6,
+        "address": 144058,
+        "slot": 146
+      },
+      {
+        "symbol": "board_actor_index_242a2_",
+        "public": "actor_destination_offset_",
+        "begin": 0,
+        "end": 6,
+        "address": 148130,
+        "slot": 159
+      },
+      {
+        "symbol": "board_actor_index_242c3_",
+        "public": "actor_destination_offset_",
+        "begin": 0,
+        "end": 6,
+        "address": 148163,
+        "slot": 159
+      },
+      {
+        "symbol": "board_actor_index_24ad4_",
+        "public": "actor_destination_offset_",
+        "begin": 0,
+        "end": 6,
+        "address": 150228,
+        "slot": 165
+      },
+      {
+        "symbol": "board_actor_index_24d92_",
+        "public": "actor_destination_offset_",
+        "begin": 0,
+        "end": 6,
+        "address": 150930,
+        "slot": 209
+      },
+      {
+        "symbol": "board_actor_index_24ed2_",
+        "public": "actor_destination_offset_",
+        "begin": 0,
+        "end": 6,
+        "address": 151250,
+        "slot": 210
+      },
+      {
+        "symbol": "board_actor_index_25466_",
+        "public": "actor_destination_offset_",
+        "begin": 0,
+        "end": 6,
+        "address": 152678,
+        "slot": 178
+      },
+      {
+        "symbol": "board_actor_index_2571b_",
+        "public": "actor_destination_offset_",
+        "begin": 0,
+        "end": 6,
+        "address": 153371,
+        "slot": 180
+      },
+      {
+        "symbol": "board_actor_index_25737_",
+        "public": "actor_destination_offset_",
+        "begin": 0,
+        "end": 6,
+        "address": 153399,
+        "slot": 180
+      },
+      {
+        "symbol": "board_actor_index_25b3b_",
+        "public": "actor_destination_offset_",
+        "begin": 0,
+        "end": 6,
+        "address": 154427,
+        "slot": 183
+      },
+      {
+        "symbol": "board_actor_index_265f5_",
+        "public": "actor_destination_offset_",
+        "begin": 0,
+        "end": 6,
+        "address": 157173,
+        "slot": 191
+      },
+      {
+        "symbol": "board_actor_index_2671c_",
+        "public": "actor_destination_offset_",
+        "begin": 0,
+        "end": 6,
+        "address": 157468,
+        "slot": 192
+      }
+    ]
+  },
+  {
+    "context": {
+      "public": "actor_position_index_",
+      "object": "aidx3",
+      "size": 8,
+      "sha256": "665d42be680fdd6d4889cb21b9530ad57ab5fa088d86ffd337679c51c027e269",
+      "publics": [
+        [
+          1,
+          0,
+          "actor_position_index_"
+        ]
+      ],
+      "segments": [
+        [
+          1,
+          "CODE",
+          8
+        ],
+        [
+          2,
+          "DATA",
+          0
+        ],
+        [
+          3,
+          "DATA",
+          0
+        ],
+        [
+          4,
+          "DATA",
+          0
+        ],
+        [
+          5,
+          "BSS",
+          0
+        ]
+      ],
+      "structure": [
+        [
+          150,
+          "0004434f444504444154410342535304464c4154064447524f5550055f54455854"
+        ],
+        [
+          153,
+          "2908000000070201"
+        ],
+        [
+          150,
+          "05434f4e5354"
+        ],
+        [
+          153,
+          "a900000000080301"
+        ],
+        [
+          150,
+          "06434f4e535432"
+        ],
+        [
+          153,
+          "a900000000090301"
+        ],
+        [
+          150,
+          "055f44415441"
+        ],
+        [
+          153,
+          "a9000000000a0301"
+        ],
+        [
+          150,
+          "045f425353"
+        ],
+        [
+          153,
+          "a9000000000b0401"
+        ],
+        [
+          154,
+          "06ff02ff03ff04ff05"
+        ],
+        [
+          154,
+          "05"
+        ],
+        [
+          145,
+          "0201156163746f725f706f736974696f6e5f696e6465785f0000000000"
+        ]
+      ],
+      "records": {
+        "flat_groups": [
+          2
+        ],
+        "fixups": []
+      },
+      "addends": {},
+      "fixups": {}
+    },
+    "DATA": {},
+    "phases": [
+      {
+        "symbol": "board_actor_index_226a4_",
+        "public": "actor_position_index_",
+        "begin": 0,
+        "end": 7,
+        "address": 140964,
+        "slot": 124
+      },
+      {
+        "symbol": "board_actor_index_22ec6_",
+        "public": "actor_position_index_",
+        "begin": 0,
+        "end": 7,
+        "address": 143046,
+        "slot": 130
+      },
+      {
+        "symbol": "board_actor_index_23199_",
+        "public": "actor_position_index_",
+        "begin": 0,
+        "end": 7,
+        "address": 143769,
+        "slot": 146
+      },
+      {
+        "symbol": "board_actor_index_232f9_",
+        "public": "actor_position_index_",
+        "begin": 0,
+        "end": 7,
+        "address": 144121,
+        "slot": 147
+      },
+      {
+        "symbol": "board_actor_index_236e7_",
+        "public": "actor_position_index_",
+        "begin": 0,
+        "end": 7,
+        "address": 145127,
+        "slot": 150
+      },
+      {
+        "symbol": "board_actor_index_23f0e_",
+        "public": "actor_position_index_",
+        "begin": 0,
+        "end": 7,
+        "address": 147214,
+        "slot": 157
+      },
+      {
+        "symbol": "board_actor_index_249de_",
+        "public": "actor_position_index_",
+        "begin": 0,
+        "end": 7,
+        "address": 149982,
+        "slot": 165
+      },
+      {
+        "symbol": "board_actor_index_251de_",
+        "public": "actor_position_index_",
+        "begin": 0,
+        "end": 7,
+        "address": 152030,
+        "slot": 177
+      },
+      {
+        "symbol": "board_actor_index_25351_",
+        "public": "actor_position_index_",
+        "begin": 0,
+        "end": 7,
+        "address": 152401,
+        "slot": 178
+      },
+      {
+        "symbol": "board_actor_index_25a30_",
+        "public": "actor_position_index_",
+        "begin": 0,
+        "end": 7,
+        "address": 154160,
+        "slot": 183
+      },
+      {
+        "symbol": "board_actor_index_2624d_",
+        "public": "actor_position_index_",
+        "begin": 0,
+        "end": 7,
+        "address": 156237,
+        "slot": 189
+      }
+    ]
+  },
+  {
+    "context": {
+      "public": "actor_tile_index_",
+      "object": "aidx4",
+      "size": 8,
+      "sha256": "fb15ea0073f23b64b89cbf99284a78ee960c94527aa933776e66a05b4cbc5837",
+      "publics": [
+        [
+          1,
+          0,
+          "actor_tile_index_"
+        ]
+      ],
+      "segments": [
+        [
+          1,
+          "CODE",
+          8
+        ],
+        [
+          2,
+          "DATA",
+          0
+        ],
+        [
+          3,
+          "DATA",
+          0
+        ],
+        [
+          4,
+          "DATA",
+          0
+        ],
+        [
+          5,
+          "BSS",
+          0
+        ]
+      ],
+      "structure": [
+        [
+          150,
+          "0004434f444504444154410342535304464c4154064447524f5550055f54455854"
+        ],
+        [
+          153,
+          "2908000000070201"
+        ],
+        [
+          150,
+          "05434f4e5354"
+        ],
+        [
+          153,
+          "a900000000080301"
+        ],
+        [
+          150,
+          "06434f4e535432"
+        ],
+        [
+          153,
+          "a900000000090301"
+        ],
+        [
+          150,
+          "055f44415441"
+        ],
+        [
+          153,
+          "a9000000000a0301"
+        ],
+        [
+          150,
+          "045f425353"
+        ],
+        [
+          153,
+          "a9000000000b0401"
+        ],
+        [
+          154,
+          "06ff02ff03ff04ff05"
+        ],
+        [
+          154,
+          "05"
+        ],
+        [
+          145,
+          "0201116163746f725f74696c655f696e6465785f0000000000"
+        ]
+      ],
+      "records": {
+        "flat_groups": [
+          2
+        ],
+        "fixups": []
+      },
+      "addends": {},
+      "fixups": {}
+    },
+    "DATA": {},
+    "phases": [
+      {
+        "symbol": "board_actor_index_20d49_",
+        "public": "actor_tile_index_",
+        "begin": 0,
+        "end": 7,
+        "address": 134473,
+        "slot": 104
+      },
+      {
+        "symbol": "board_actor_index_20d5b_",
+        "public": "actor_tile_index_",
+        "begin": 0,
+        "end": 7,
+        "address": 134491,
+        "slot": 104
+      },
+      {
+        "symbol": "board_actor_index_20d6d_",
+        "public": "actor_tile_index_",
+        "begin": 0,
+        "end": 7,
+        "address": 134509,
+        "slot": 104
+      },
+      {
+        "symbol": "board_actor_index_20d7f_",
+        "public": "actor_tile_index_",
+        "begin": 0,
+        "end": 7,
+        "address": 134527,
+        "slot": 104
+      },
+      {
+        "symbol": "board_actor_index_20e7e_",
+        "public": "actor_tile_index_",
+        "begin": 0,
+        "end": 7,
+        "address": 134782,
+        "slot": 105
+      },
+      {
+        "symbol": "board_actor_index_20fb9_",
+        "public": "actor_tile_index_",
+        "begin": 0,
+        "end": 7,
+        "address": 135097,
+        "slot": 106
+      },
+      {
+        "symbol": "board_actor_index_20ffb_",
+        "public": "actor_tile_index_",
+        "begin": 0,
+        "end": 7,
+        "address": 135163,
+        "slot": 106
+      },
+      {
+        "symbol": "board_actor_index_2100d_",
+        "public": "actor_tile_index_",
+        "begin": 0,
+        "end": 7,
+        "address": 135181,
+        "slot": 106
+      },
+      {
+        "symbol": "board_actor_index_2101f_",
+        "public": "actor_tile_index_",
+        "begin": 0,
+        "end": 7,
+        "address": 135199,
+        "slot": 106
+      },
+      {
+        "symbol": "board_actor_index_214f4_",
+        "public": "actor_tile_index_",
+        "begin": 0,
+        "end": 7,
+        "address": 136436,
+        "slot": 110
+      },
+      {
+        "symbol": "board_actor_index_2151f_",
+        "public": "actor_tile_index_",
+        "begin": 0,
+        "end": 7,
+        "address": 136479,
+        "slot": 110
+      },
+      {
+        "symbol": "board_actor_index_21531_",
+        "public": "actor_tile_index_",
+        "begin": 0,
+        "end": 7,
+        "address": 136497,
+        "slot": 110
+      },
+      {
+        "symbol": "board_actor_index_21543_",
+        "public": "actor_tile_index_",
+        "begin": 0,
+        "end": 7,
+        "address": 136515,
+        "slot": 110
+      },
+      {
+        "symbol": "board_actor_index_21555_",
+        "public": "actor_tile_index_",
+        "begin": 0,
+        "end": 7,
+        "address": 136533,
+        "slot": 110
+      },
+      {
+        "symbol": "board_actor_index_21567_",
+        "public": "actor_tile_index_",
+        "begin": 0,
+        "end": 7,
+        "address": 136551,
+        "slot": 110
+      },
+      {
+        "symbol": "board_actor_index_24e4a_",
+        "public": "actor_tile_index_",
+        "begin": 0,
+        "end": 7,
+        "address": 151114,
+        "slot": 210
+      },
+      {
+        "symbol": "board_actor_index_24e5c_",
+        "public": "actor_tile_index_",
+        "begin": 0,
+        "end": 7,
+        "address": 151132,
+        "slot": 210
+      },
+      {
+        "symbol": "board_actor_index_24e6e_",
+        "public": "actor_tile_index_",
+        "begin": 0,
+        "end": 7,
+        "address": 151150,
+        "slot": 210
+      },
+      {
+        "symbol": "board_actor_index_24e80_",
+        "public": "actor_tile_index_",
+        "begin": 0,
+        "end": 7,
+        "address": 151168,
+        "slot": 210
+      },
+      {
+        "symbol": "board_actor_index_24e92_",
+        "public": "actor_tile_index_",
+        "begin": 0,
+        "end": 7,
+        "address": 151186,
+        "slot": 210
+      },
+      {
+        "symbol": "board_actor_index_24ea4_",
+        "public": "actor_tile_index_",
+        "begin": 0,
+        "end": 7,
+        "address": 151204,
+        "slot": 210
+      }
+    ]
+  }
+]

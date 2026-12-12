@@ -4,15 +4,15 @@ The 741,347-byte executable remains byte-identical to the pinned image, includin
 
 | Attribution | Bytes | CODE |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 278,296 | 67.118% |
+| Compiler-generated instructions | 279,888 | 67.502% |
 | Inline assembly in C objects | 23,239 | 5.605% |
-| Standalone assembly | 110,861 | 26.737% |
+| Standalone assembly | 109,269 | 26.353% |
 | Unattributed instructions and tables | 2,243 | 0.541% |
 
-The C inventory covers 10,697 placements and 303,778 bytes (73.26%). The marker audit measured 10,634 placements. The 63 unresolved placements cover 1,842 bytes, and non-routine C spans account for another 401 bytes.
+The C inventory covers 11,165 placements and 305,370 bytes (73.65%). The marker audit measured 11,102 placements. The 63 unresolved placements cover 1,842 bytes, and non-routine C spans account for another 401 bytes.
 
-Remaining assembly including inline assembly totals 134,100 bytes (32.341%). Including unattributed ranges gives 136,343 bytes (32.882%). The standalone total includes assembler-owned tables.
+Remaining assembly including inline assembly totals 132,508 bytes (31.957%). Including unattributed ranges gives 134,751 bytes (32.498%). The standalone total includes assembler-owned tables.
 
-Since the audit at `2195367`, 1,039 inline bytes and 5,578 standalone bytes moved to compiler-generated C. The actor initializer now uses 101 compiled literal stores and 469 additional register-sourced assignments. Four duplicate NASM sections totaling 102 bytes already had compiled providers and contribute no new credit.
+Since the audit at `2195367`, 1,039 inline bytes and 7,170 standalone bytes moved to compiler-generated C. Five typed C helpers now supply 468 slot promotions and scaled offsets in the actor initializer. Only the arithmetic bodies are placed. The standalone returns remain covered by the object guards.
 
-Full validation passed for 1,046 Watcom units, 451 fixtures and 23,359 LE fixups. Three initializer replays verified all 3,079 ordered writes, the live input registers and the return state. Gameplay smoke was skipped.
+Full validation passed for 1,051 Watcom units, 452 fixtures and 23,359 LE fixups. Three initializer replays verified the live slots, 3,079 ordered writes and return state. Gameplay smoke was skipped.

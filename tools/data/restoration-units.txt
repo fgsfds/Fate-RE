@@ -1063,3 +1063,8 @@ fate/movement_compare_sector_registers movcmp
 fate/movement_sign_extend_short movcwde
 fate/board_actor_literals actlit /3r /s /bt=dos
 fate/board_actor_registers actreg /3r /s /bt=dos
+fate/board_actor_indices aidx0 /3r /s /bt=dos /dPROMOTE_SLOT
+fate/board_actor_indices aidx1 /3r /s /bt=dos /dPROMOTE_ROW
+fate/board_actor_indices aidx2 /3r /s /bt=dos /dDEST_OFFSET
+fate/board_actor_indices aidx3 /3r /s /bt=dos /dSAVED_OFFSET
+fate/board_actor_indices aidx4 /3r /s /bt=dos /dTILE_OFFSET

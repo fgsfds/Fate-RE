@@ -22,7 +22,8 @@ WORD_IMMEDIATE_LAYOUTS = json.loads((Path(__file__).parent/'data'/LAYOUT['word_i
 TILE_IMMEDIATE_LAYOUTS = json.loads((Path(__file__).parent/'data'/LAYOUT['tile_immediate_contexts_file']).read_text(encoding='utf-8'))
 LITERAL_LAYOUT = json.loads((Path(__file__).parent/'data'/LAYOUT['literal_context_file']).read_text(encoding='utf-8'))
 REGISTER_LAYOUT = json.loads((Path(__file__).parent/'data'/LAYOUT['register_context_file']).read_text(encoding='utf-8'))
-CONFIGURATION_LAYOUTS = (INDEXED_LAYOUT, DESTINATION_LAYOUT, VALUE_LAYOUT, DISABLE_LAYOUT, CLOBBER_LAYOUT, OFFSET_LAYOUT, EAX_LAYOUT, SCALAR_LAYOUT, TILE_TAIL_LAYOUT, BYTE_PAIRS_LAYOUT, CONSTANT_BYTES_LAYOUT, WORD_SEQUENCE_LAYOUT) + tuple(WORD_IMMEDIATE_LAYOUTS) + tuple(TILE_IMMEDIATE_LAYOUTS) + (LITERAL_LAYOUT, REGISTER_LAYOUT)
+INDEX_LAYOUTS = json.loads((Path(__file__).parent/'data'/LAYOUT['index_contexts_file']).read_text(encoding='utf-8'))
+CONFIGURATION_LAYOUTS = (INDEXED_LAYOUT, DESTINATION_LAYOUT, VALUE_LAYOUT, DISABLE_LAYOUT, CLOBBER_LAYOUT, OFFSET_LAYOUT, EAX_LAYOUT, SCALAR_LAYOUT, TILE_TAIL_LAYOUT, BYTE_PAIRS_LAYOUT, CONSTANT_BYTES_LAYOUT, WORD_SEQUENCE_LAYOUT) + tuple(WORD_IMMEDIATE_LAYOUTS) + tuple(TILE_IMMEDIATE_LAYOUTS) + (LITERAL_LAYOUT, REGISTER_LAYOUT) + tuple(INDEX_LAYOUTS)
 FRAGMENT_LAYOUT = json.loads((Path(__file__).parent/'data'/LAYOUT['fragment_context_file']).read_text(encoding='utf-8'))
 if FRAGMENT_LAYOUT['context_file'] != LAYOUT['value_context_file']:
     raise ValueError('Fragment compiler context differs')
@@ -50,6 +51,11 @@ CONTEXT_DIGEST_ATTRIBUTES[LITERAL_LAYOUT['context']['public']] = 'LITERAL_SHA256
 
 REGISTER_SHA256 = REGISTER_LAYOUT['context']['sha256']
 CONTEXT_DIGEST_ATTRIBUTES[REGISTER_LAYOUT['context']['public']] = 'REGISTER_SHA256'
+
+for _layout in INDEX_LAYOUTS:
+    _attribute = 'INDEX_' + _layout['context']['object'].upper() + '_SHA256'
+    globals()[_attribute] = _layout['context']['sha256']
+    CONTEXT_DIGEST_ATTRIBUTES[_layout['context']['public']] = _attribute
 
 # Each independently compiled initializer keeps its own complete context guard.
 for _layout in WORD_IMMEDIATE_LAYOUTS:
