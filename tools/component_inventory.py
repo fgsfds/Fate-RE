@@ -1,0 +1,328 @@
+"""Audit physical ownership independently of historical provenance and virtual layout."""
+import argparse
+from bisect import bisect_right
+from collections import Counter, defaultdict
+from hashlib import sha256
+import json
+from pathlib import Path
+
+from compare_exe import TARGET_SHA256
+from restoration_build import ROOT, assert_fresh, load_units
+
+CODE, DATA, END = 0x35600, 0x9b600, 741347
+CODE_END = CODE + 414639
+STUB = 0x2a50
+VIRTUAL_END = DATA + 0x28a300
+HISTORY = ROOT / 'tools/data/historical-members.json'
+# The source defines the header, handler ending in IRET or RETF, and zero tail.
+CALLBACKS = {'realcom.bin': (14, 199, 0xcf), 'ipx_receive_callback.bin': (0, 78, 0xcb)}
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def number(value):
+    return int(value, 0) if isinstance(value, str) else value
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def digest(blob):
+    return sha256(blob).hexdigest()
+
+
+def check_cover(spans, start, end):
+    cursor = start
+    for row in spans:
+        off = number(row['raw_offset'])
+        require(off == cursor and type(row['bytes']) is int and row['bytes'] > 0,
+                f'Gap, overlap or invalid length at {cursor:#x}')
+        cursor += row['bytes']
+    require(cursor == end, f'Coverage ends at {cursor:#x}, expected {end:#x}')
+
+
+def marker_index(path, inventory):
+    if path is None:
+        return None
+    report = read(path)
+    require(report['target_sha256'] == TARGET_SHA256 and report['inventory_sha256'] == digest(inventory),
+            'Markers must pin this image and the exact compiler inventory')
+    index = {number(row['raw_offset']): row for row in report['routines']}
+    require(len(index) == len(report['routines']), 'Duplicate marker placements')
+    return index
+
+
+def instructions(row, markers):
+    size, offset = row['bytes'], number(row['raw_offset'])
+    if markers is None:
+        yield 0, size, 'C object unmeasured'
+        return
+    marker = markers.pop(offset, None)
+    require(marker and all(marker[k] == row[k] for k in ('bytes', 'symbol', 'object')),
+            f'Wrong marker placement at {offset:#x}')
+    if marker['status'] == 'unknown':
+        yield 0, size, 'unmeasured instructions'
+        return
+    require(marker['status'] == 'measured', 'Bad marker status')
+    pos = inline = 0
+    for lo, hi in marker['inline_offsets']:
+        require(type(lo) is int and type(hi) is int and pos <= lo < hi <= size, 'Bad inline boundaries')
+        if lo > pos:
+            yield pos, lo, 'compiler instructions'
+        yield lo, hi, 'inline assembly'
+        inline += hi - lo
+        pos = hi
+    require(inline == marker['inline_bytes'] and size - inline == marker['native_generated_bytes'],
+            'Marker attribution does not balance')
+    if pos < size:
+        yield pos, size, 'compiler instructions'
+
+
+def implementation(row, group, area, image, markers):
+    size = row['bytes']
+    if group == 'c' and area == 'spans':
+        yield from instructions(row, markers)
+        return
+    if group == 'data' and row.get('binary') in CALLBACKS:
+        start, end, last = CALLBACKS[row['binary']]
+        raw = number(row['raw_offset'])
+        require(size == 384 and image[raw + end - 1] == last and not any(image[raw + end:raw + size]),
+                'Unexpected real-mode callback layout')
+        if start:
+            yield 0, start, 'assembly data'
+        yield start, end, 'assembly in DATA'
+        yield end, size, 'assembly data'
+        return
+    if group == 'a':
+        code = area == 'spans' or row.get('content') == 'instructions'
+        kind = 'standalone assembly' if code else 'assembly table or alignment'
+    elif group == 'c':
+        kind = 'compiler table or alignment'
+    elif group == 'fonts':
+        kind = 'historical library data'
+    elif row.get('binary') == 'remaining_initialized_data.bin':
+        kind = 'unidentified data'
+    else:
+        kind = 'C data' if 'object' in row else 'assembly data'
+    yield 0, size, kind
+
+
+def candidate_ranges(evidence):
+    """An alternative input never displaces a production owner in this report."""
+    require(evidence['target_sha256'] == TARGET_SHA256, 'Wrong historical comparison image')
+    spans = defaultdict(list)
+    virtual = []
+    rejected = []
+    for row in evidence['members']:
+        name = row['package']
+        package = evidence['packages'][name]
+        key = name + '/' + str(row['ordinal'] or row['member'])
+        require(len(row['member_sha256']) == 64 and len(package['sha256']) == 64, 'Missing OMF hash')
+        if row['status'] != 'candidate':
+            require(row['status'] in ('companion-conflict', 'symbol-conflict'), 'Unrecognized decision')
+            rejected.append(key)
+            continue
+        start = CODE + number(row['address']) - 0x10000
+        end = start + row['size']
+        require(CODE <= start < end <= CODE_END, 'Invalid historical CODE span')
+        spans[start, end].append((key, package['role'], row['member']))
+        for sibling in row.get('companions', []):
+            if sibling['status'] not in ('bytes_equal', 'virtual_reservation'):
+                continue
+            if sibling['object'] == 1 and sibling['status'] == 'bytes_equal':
+                lo = CODE + number(sibling['offset'])
+                hi = lo + sibling['size']
+                require(CODE <= lo < hi <= CODE_END, 'Invalid companion CODE span')
+                spans[lo, hi].append((key, package['role'], row['member']))
+                continue
+            require(sibling['object'] == 2, 'Unexpected companion object')
+            lo = DATA + number(sibling['offset'])
+            hi = lo + sibling['size']
+            if sibling['status'] == 'virtual_reservation':
+                require(END <= lo < hi <= VIRTUAL_END, 'Invalid BSS reservation')
+                virtual.append(dict(candidate=key, ds_offset=sibling['offset'], bytes=sibling['size']))
+            else:
+                require(DATA <= lo < hi <= END, 'Invalid historical DATA span')
+                spans[lo, hi].append((key, package['role'], row['member']))
+    bounds = sorted(spans)
+    require(all(a[1] <= b[0] for a, b in zip(bounds, bounds[1:])), 'Partial historical overlap')
+    return spans, virtual, rejected
+
+
+def infer_role(path, kind):
+    """Fallback roles indicate present source organization, never a proven SDK."""
+    stem = Path(path).stem
+    if kind == 'unidentified data' or stem in ('remaining_code_padding', 'code_entry_helpers'):
+        return 'unidentified'
+    if path.startswith('src/fate/'):
+        return 'Fate'
+    if path.startswith('src/engine/'):
+        return 'Build engine'
+    if path.startswith('src/network/'):
+        return 'network'
+    if path.startswith('src/cache/'):
+        return 'Build cache'
+    if stem.startswith(('graphics_', 'bitmap_', 'viewport_')):
+        return 'graphics'
+    if stem.startswith(('hmi_', 'audio_', 'pcm_', 'timer_', 'irq_')):
+        return 'audio and timer'
+    if stem.startswith(('fpu_', 'float_', 'software_float', 'crt_', 'dos_', 'runtime_', 'stdio_')):
+        return 'runtime'
+    return 'unidentified'
+
+
+def split_regions(parts, claims):
+    by_start = {lo: (hi, owners) for (lo, hi), owners in claims.items()}
+    boundaries = sorted({value for pair in claims for value in pair})
+    for part in parts:
+        lo = part['raw_offset']
+        end = lo + part['bytes']
+        index = bisect_right(boundaries, lo)
+        while lo < end:
+            hi = min(end, boundaries[index]) if index < len(boundaries) else end
+            row = dict(part, raw_offset=hex(lo), bytes=hi - lo)
+            found = by_start.get(boundaries[index - 1]) if index else None
+            if found and found[0] >= hi:
+                _, owners = found
+                labels = {item[1] for item in owners}
+                role = next(iter(labels)) if len(labels) == 1 else 'shared Watcom helpers'
+                row.update(component=role, evidence='OMF comparison', alternatives=[r[0] for r in owners])
+                if part['region'] == 'CODE' and all(r[2].lower().endswith(('.asm', 'a.obj')) for r in owners):
+                    row['historical_assembly'] = True
+            yield row
+            lo = hi
+            index += 1
+
+
+def source_inputs(build):
+    """Reject unregistered object or binary substitutions instead of assuming origin by suffix."""
+    assert_fresh(build)
+    compiled = {unit.name.lower() + '.obj': unit for unit in load_units()}
+    assembled = {}
+    for row in read(build / 'asm/assembly-build.json')['units']:
+        path = ROOT / row['source']
+        require(path.suffix == '.asm' and digest(path.read_bytes()) == row['source_sha256'],
+                f'Stale assembly source {path.name}')
+        require(row['binary'] not in assembled and
+                digest((build / 'asm' / row['binary']).read_bytes()) == row['binary_sha256'],
+                'Stale or duplicated assembly output')
+        for name, expected in row['dependencies'].items():
+            require(digest((ROOT / name).read_bytes()) == expected, 'Stale assembly dependency ' + name)
+        assembled[row['binary']] = row['source']
+    return compiled, assembled
+
+
+def next_step(row):
+    """Prioritize original format evidence independently of current source ownership."""
+    component, kind = row['component'], row['implementation']
+    if row.get('historical_assembly'):
+        return 'preserve original assembly'
+    if kind in ('historical library data', 'prepared vendor stub'):
+        return 'retain verified dependency'
+    if component == 'container':
+        return 'generate with linker'
+    if component == 'unidentified' or kind == 'unidentified data':
+        return 'investigate origin'
+    if component.startswith('Watcom') or component in ('shared Watcom helpers', 'HMI audio'):
+        return 'qualify historical library'
+    if component in ('runtime', 'graphics', 'network', 'audio and timer'):
+        return 'identify provider'
+    if kind in ('unmeasured instructions', 'C object unmeasured'):
+        return 'measure implementation'
+    if kind in ('inline assembly', 'standalone assembly'):
+        return 'review for C restoration'
+    if kind == 'assembly in DATA':
+        return 'preserve real-mode callback'
+    return 'verify source and conventional link'
+
+
+def inventory(build, marker_path=None):
+    image = (build / 'FATE.EXE').read_bytes()
+    require(len(image) == END and digest(image) == TARGET_SHA256, 'Expected exact demo build')
+    code_blob = (build / 'c.json').read_bytes()
+    markers = marker_index(marker_path, code_blob)
+    compiled, assembled = source_inputs(build)
+    evidence = read(HISTORY)
+    claims, virtual, rejected = candidate_ranges(evidence)
+    rows = []
+    for start, stop, kind, owner, source in (
+            (0, STUB, 'prepared vendor stub', 'DOS extender', 'tools/inputs/demo/dos-stub.bin'),
+            (STUB, CODE, 'LE header, tables and alignment', 'container', 'tools/build_fate_exe.py'),
+            (CODE_END, DATA, 'page padding', 'container', 'tools/build_fate_exe.py')):
+        rows.append(dict(raw_offset=start, bytes=stop-start, region='container', implementation=kind,
+                         component=owner, evidence='production input', source=source))
+    for group, dataset in (('c', json.loads(code_blob)), ('a', read(build / 'assembly.json')),
+                           ('data', read(build / 'initialized.json')), ('fonts', read(build / 'fonts.json'))):
+        require(dataset['target_sha256'] == TARGET_SHA256, 'Inventory target differs')
+        for area in ('spans', 'non_routine_code_spans'):
+            for entry in dataset.get(area, []):
+                start, n = number(entry['raw_offset']), entry['bytes']
+                is_code = group in ('c', 'a')
+                lower, upper = (CODE, CODE_END) if is_code else (DATA, END)
+                require(lower <= start < start + n <= upper, 'Span outside its declared image region')
+                payload = image[start:start + n]
+                if is_code or 'payload_sha256' in entry:
+                    loaded = entry.get('loaded_bytes', n)
+                    require(loaded >= n and digest(payload + bytes(loaded - n)) ==
+                            entry['sha256' if is_code else 'payload_sha256'], f'Bad span at {start:#x}')
+                origin = {}
+                if group == 'fonts':
+                    source = dataset['library']
+                    origin['member'] = entry['member']
+                elif 'object' in entry:
+                    unit = compiled.get(entry['object'].lower())
+                    require(unit is not None, f"No source for {entry['object']}")
+                    source = 'src/' + unit.source + '.c'
+                    origin.update(object=entry['object'], flags=unit.flags)
+                else:
+                    source = assembled[entry['binary']]
+                    require(entry.get('source', source) == source, 'Assembly owner differs')
+                require((ROOT / source).is_file(), 'Source path missing ' + source)
+                for a, b, kind in implementation(entry, group, area, image, markers):
+                    if group == 'fonts':
+                        role, basis = 'Watcom graphics', 'pinned dependency'
+                    else:
+                        role, basis = infer_role(source, kind), 'source role only'
+                    rows.append(dict(raw_offset=start+a, bytes=b-a, region='CODE' if is_code else 'DATA',
+                                     source=source, component=role, evidence=basis, implementation=kind, **origin))
+    require(not markers, 'Extra marker placements')
+    rows.sort(key=lambda r: r['raw_offset'])
+    check_cover(rows, 0, END)
+    final = list(split_regions(rows, claims))
+    check_cover(final, 0, END)
+    totals = defaultdict(Counter)
+    roles = defaultdict(Counter)
+    methods = defaultdict(Counter)
+    hand, work = Counter(), Counter()
+    for row in final:
+        part, n = row['region'], row['bytes']
+        totals[part][row['implementation']] += n
+        roles[part][row['component']] += n
+        methods[part][row['evidence']] += n
+        row['next_step'] = next_step(row)
+        if row['implementation'] in ('standalone assembly', 'inline assembly'):
+            work[row['next_step']] += n
+        if row.get('historical_assembly'):
+            hand[row['implementation']] += n
+    return dict(target_sha256=TARGET_SHA256, image_bytes=END, implementation=totals,
+                roles=roles, provenance=methods, original_assembly_evidence=hand,
+                marker_report_sha256=digest(marker_path.read_bytes()) if marker_path else None,
+                historical_ledger_sha256=digest(HISTORY.read_bytes()), assembly_work=work,
+                temporary_object_bytes=sum(r['bytes'] for r in final if r['implementation'] == 'temporary object'),
+                unbacked_data_bytes=VIRTUAL_END - END, bss_candidates=virtual,
+                rejected_candidates=rejected, spans=final)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('build', type=Path)
+    parser.add_argument('--markers', type=Path, help='Optional complete paired marker report')
+    parser.add_argument('--output', type=Path, required=True)
+    args = parser.parse_args()
+    result = inventory(args.build, args.markers)
+    args.output.write_text(json.dumps(result, separators=(',', ':')) + '\n', encoding='utf-8')
+    print(json.dumps({k: v for k, v in result.items() if k not in ('spans', 'bss_candidates')}, indent=2))

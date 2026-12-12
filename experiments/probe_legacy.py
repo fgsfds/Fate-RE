@@ -33,7 +33,7 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def build(watcom):
+def stage(watcom):
     pins = {name: value for value, name in
             (line.split() for line in (ROOT / 'tools/inputs.sha256').read_text().splitlines()
              if line.strip() and not line.startswith('#'))}
@@ -48,6 +48,11 @@ def build(watcom):
         dest = d / (name if name.endswith('wlsystem.lnk') else Path(name).name)
         dest.parent.mkdir(exist_ok=True)
         dest.write_bytes(payload)
+    return d
+
+
+def build(watcom):
+    d = stage(watcom)
     for name in ('pvcol1.asm', 'vcol1.asm', 'krand.c'):
         shutil.copyfile(ROOT / 'src/engine' / name, d / name)
     (d / 'request.asm').write_text(

@@ -309,7 +309,7 @@ FUNCTION_ADDRESSES['trig_reduce_and_evaluate_'] = 0x6a6cc
 FUNCTION_ADDRESSES.update({
     'ceilspritehline_': 0x5034d,
     'collect_input_': 0x2d51a,
-    'output_queue_depth_': 0x436fa,
+    'getoutputcirclesize_': 0x436fa,
     'faketimerhandler_': 0x31ec4,
 })
 FUNCTION_ADDRESSES.update({'format_sprite_event_error_': 0x601f3,
@@ -1564,7 +1564,7 @@ LEAVES.update({
     'prompt_video_settings_': (0x5c573, 268),
     'faketimerhandler_': (0x574c4, 1347),
     'snapshot_input_': (0x527bd, 129),
-    'output_queue_depth_': (0x68cfa, 58),
+    'getoutputcirclesize_': (0x68cfa, 58),
     'copy_configuration_value_': (0x5b066, 147),
     'broadcast_network_ready_': (0x68c7c, 126),
     'select_item_': (0x5d6d8, 180),

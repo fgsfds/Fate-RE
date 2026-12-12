@@ -135,11 +135,12 @@ class ValidationModes(unittest.TestCase):
         self.assertEqual(self.stages(), ['unit-tests', 'watcom-idioms', 'compile',
                                          'assemble', 'link', 'verify-c',
                                          'verify-assembly', 'verify-initialized',
-                                         'verify-fonts', 'coverage-docs'])
+                                         'verify-fonts', 'components', 'coverage-docs'])
         self.mocks['run_fixtures'].assert_called_once()
         self.assertEqual(self.mocks['verify_code_inventory'].call_count, 2)
         self.assertEqual(self.mocks['verify_data_inventory'].call_count, 2)
         self.assertIn('fonts.json', self.report()['artifact_hashes'])
+        self.assertIn('components.json', self.report()['artifact_hashes'])
         self.assertIn('initialized.json', self.report()['artifact_hashes'])
         self.assertEqual(self.report()['mode'], 'full')
         self.assertIn('c.json', self.report()['artifact_hashes'])

@@ -6580,6 +6580,8 @@ def verify(exe, directory, c_inventory):
         if symbol in non_routines:
             row.pop('public_entry')
             row['kind'] = NON_ROUTINE_KINDS.get(symbol, 'declared read-only tables in CODE')
+            if symbol == 'interrupt_vector_thunks':
+                row['content'] = 'instructions'
             constants.append(row)
         else:
             rows.append(row)

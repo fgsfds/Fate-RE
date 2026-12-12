@@ -52,7 +52,10 @@ from reconstructed operands.
 <!-- restoration-coverage:end -->
 
 Source DATA includes 56,008 bytes of board navigation layouts built from C;
-the font dependency comes from three pinned `GRAPH.LIB` members.
+the font dependency comes from three complete pinned `GRAPH.LIB` members.
+Full validation generates `components.json` with disjoint coverage of the
+entire file. See the [component inventory](BINARY-DEPENDENCIES.md#component-inventory)
+for the optional measured attribution, dependencies and outstanding work.
 
 - The DOS prefix matches the first 10,832 bytes of the demo's `EDITART.EXE` and
   the June 6, 1996 archive copy. Its SHA-256 is

@@ -168,10 +168,12 @@ def main():
                       ROOT / GRAPH_LIBRARY, '--output', build / 'fonts.json')
         verify_data_inventory(build / 'initialized.json', TOOLS / 'data/matching-initialized.json')
         verify_data_inventory(build / 'fonts.json', TOOLS / 'data/matching-graphics-font-dependency.json')
+        runner.python('components', TOOLS / 'component_inventory.py', build,
+                      '--output', build / 'components.json')
         runner.python('coverage-docs', TOOLS / 'restoration_coverage.py', '--check')
         checks = run_fixtures(runner, executable, jobs=args.jobs)
         extra_artifacts = ['c.json', 'assembly.json', 'initialized.json', 'fonts.json',
-                           'watcom-idioms/report.json']
+                           'components.json', 'watcom-idioms/report.json']
     if args.smoke:
         runner.python('smoke', __file__, '--build', build, '--smoke-only')
     assert_fresh(build)

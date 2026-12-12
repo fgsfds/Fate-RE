@@ -193,6 +193,15 @@ It leaves the compiler for each Fate unit, complete runtime configuration,
 original object order and full link unresolved. In particular the client
 object flags include 0x40, absent from Fate, and the data base differs.
 
+## Direct object linking
+
+The [Build object experiment](BINARY-DEPENDENCIES.md#direct-use-of-build-objects)
+uses the same DOS/4G stage and the unmodified CACHE1D, MULTI, ENGINE and A
+objects. It resolves the game's timer callback, includes real library
+selection and checks companion data, BSS and symbols separately. This
+establishes that the engine inputs can be linked directly. Existing source
+work remains available in the exact production build.
+
 ## Next controls and acceptance
 
 1. Test adjacent game units and additional library members. Change one ordering,

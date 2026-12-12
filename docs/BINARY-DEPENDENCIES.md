@@ -101,3 +101,143 @@ link recipe.
   Reconstructed runtime code stays in the measured implementation totals
   while it is built. Treat compatible library members as alternatives
   until they actually replace those sources in the production link.
+
+## Component inventory
+
+Full validation saves a disjoint, byte-addressed inventory in the build
+directory as `components.json`. It checks every file byte from zero to
+741,347. C objects remain unmeasured until a
+[marker report](RECONSTRUCTION.md#inline-assembly-audit) pins the exact
+compiler inventory from that build. Run the measured audit separately.
+
+```powershell
+python tools/component_inventory.py work/restoration-build --markers work/inline-final.json --output work/measured-components.json
+```
+
+The [auditor](../tools/component_inventory.py) requires a current source
+manifest and fresh assembly binaries. It splits intervals at marker,
+component and file boundaries. Each interval identifies a production
+source or dependency, implementation, component, basis and remaining work.
+Compiler flags are the current build flags. They establish no historical
+version. The generated file includes an independent list of virtual claims.
+The [coverage report](C-RESTORATION-PROGRESS.md) tracks changing measurements.
+
+| Stored region | File offset | Bytes | How produced |
+| --- | ---: | ---: | --- |
+| Prepared DOS stub | 0 | 10,832 | Pinned binary, reproduced by the 10.0a control |
+| LE metadata and alignment | 0x2a50 | 207,792 | Production packer, including fixup tables |
+| CODE | 0x35600 | 414,639 | Verified C and assembler placements |
+| CODE page padding | 0x9a9af | 3,153 | Packer |
+| DATA | 0x9b600 | 104,931 | 95,525 source-supplied bytes and 9,406 retained library bytes |
+
+The 2,558,237 virtual bytes beyond stored DATA include reservations and
+stack. They contribute zero file bytes. The production build has no
+extracted game OBJ input. Unidentified declarations and raw fields still
+need review. A source file path is a role hint unless other evidence
+establishes provenance. A source role alone cannot identify a vendor.
+
+## Direct use of Build objects
+
+A supplied engine OBJ can be used directly when the distribution and
+project terms allow it. This is a different case from lifting a function
+out of FATE.EXE. Prefer the closest available source for the restoration
+track. Keep verified external inputs eligible for the historical link,
+especially when a corresponding source revision is unavailable. They
+receive zero source credit in a build using them. Keep the existing
+readable Build sources and their licenses.
+
+The following unmodified objects come from the
+[pinned Witchaven II source release](https://github.com/willtate/whaven2/tree/e7d4cdcc9f0d515e6f6393194471233379beca5c/SRC).
+The local Git blob IDs match that revision. The
+[member ledger](../tools/data/historical-members.json) pins SHA-256
+values and the [link test](../experiments/probe_build.py) checks all
+four inputs. The available engine releases provide related source, but
+the exact build settings and original source snapshot remain unproven.
+
+| Object | Fate CODE start | CODE | FIXUPP | CONST | DATA | BSS base in DGROUP | BSS |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| CACHE1D.OBJ | 0x40c49 | 2,273 | 180 | 387 | 281 | 0x17aba4 | 49,428 |
+| MULTI.OBJ | 0x4152a | 8,928 | 623 | 118 | 778 | 0x186cb8 | 38,406 |
+| ENGINE.OBJ | 0x4380a | 116,475 | 6,054 | 696 | 428 | 0x1902c0 | 1,019,676 |
+| A.OBJ | 0x73ff0 | 5,055 | 399 | 0 | 0 | none | 0 |
+
+The module headers name cache1d.c, multi.c, engine.c and a.asm.
+A.OBJ is assembly evidence, including alignment and self-references.
+Its OMF frames explicitly name their segment or external target. The
+first three objects supply six initialized segments at bases inferred
+from the references. Each segment matches at that base. The 281-byte
+cache block alone occurs twice, so a substring search cannot place it.
+The 1,107,510 BSS bytes are reservations inferred from symbols, extents
+and references. MULTI's 384-byte serial and IPX buffers contain 185 and
+78 instruction bytes respectively. The remainder is state and padding.
+These instructions are outside CODE.
+
+Run with an authorized local copy of the four files and
+[the pinned DOS toolchain](HISTORICAL-LINKING.md#dos4g-controls-with-watcom-100a).
+
+```powershell
+$rekit = "$HOME/.codex/plugins/cache/decomp-tools/matching-decomp/2.5.17/scripts/rekit.py"
+python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --reference work/reference.exe
+```
+
+The command compiles the unchanged 1,347-byte
+[Fate timer](../src/fate/faketimerhandler.c) with /4r /s /or /bt=dos.
+The callback uses the declared multiplayer globals and getoutputcirclesize.
+Watcom 10.0a requires the older pack(1) and pack() directives. The
+production 10.5 compiler accepts them as well. A separate link-only test
+host supplies main, state and three empty I/O callbacks. These fixtures
+are outside the release. Never run the test executable.
+
+WLINK loads the supplied modules with system dos4g. The result is a
+222,721-byte control with 6,873 LE records. All 457 public definitions
+and 435 external names across the four inputs and timer resolve in its
+map. The optional reference is read only after linking. It confirms the
+same 7,396 OMF fields, including 140 from the timer, in a different layout.
+The verifier resolves 388 external names within the five inputs and
+checks the other 47 against existing symbols and runtime members. It
+stores a comparison beside the map. OMF references include relative
+calls that need no LE record. Full executable equivalence remains open.
+
+## Reproducing the library survey
+
+Run this optional verification with matching-decomp 2.5.17. Each binary
+path is local. Neither the survey nor the four Build OBJs are production
+link inputs.
+
+```powershell
+python experiments/survey_members.py work/reference.exe $rekit C:\WATCOM100A C:\WH2\SRC C:\CORR8\Libs\Sos40\LIB\SOSW1CR.LIB C:\RR\SOS\SOSW1CR.LIB
+```
+
+[Survey code](../experiments/survey_members.py) checks the pinned ledger.
+Use `--output work/new-survey.json` to create a separate comparison. The
+ledger records archive and member hashes, ordinals, sizes, CODE starts,
+FIXUPP counts, companion-segment results and excluded candidates. The nine
+inputs yield 189 candidates before exclusions. Reject three 18-byte
+graphics routines whose inferred globals disagree with setvideor, and
+the nomem member whose associated constant differs. The remaining 185
+entries cover 189,590 unique CODE bytes including startup BEGTEXT, and
+3,628 stored data bytes. They overlap current source owners. The ledger
+also retains competing explanations such as atoi and atol and four
+floating-point helpers present in multiple archives.
+
+- The DOS subset of Watcom 10.0a gives 110 CLIB3R.LIB results with the
+  _TEXT selector, 47 GRAPH.LIB results and two MATH387R.LIB results.
+  The GA archive fails both the startup and grownear member checks.
+  A CODE-class scan of the 10.5 CLIB3R.LIB gives 45 and its stack ABI
+  counterpart gives ten. A common member cannot establish the compiler
+  used for the game. Preserve varying selectors, skipped members and
+  patch evidence when comparing counts.
+- The local Corridor 8 SOS40 tree has HMI headers and the register
+  archive SOSW1CR.LIB. Fourteen of its members fit whole CODE segments.
+  The [Redneck Rampage archive](https://github.com/NBlood/Redneck-Rampage-RE/blob/main/sos/SOSW1CR.LIB)
+  yields twelve. Ten coincide. The union covers 19,294 CODE bytes.
+  The exact original HMI release, rights, driver versions and remaining
+  initializer bindings are open. A header or matching member alone
+  cannot identify the precise package. Keep both external.
+- The tested AUDIO_WF, MACT386 and SMACK variants gave no complete CODE
+  matches under the tested profile. Several Build snapshots and the
+  reference projects' engine libraries also failed complete comparison.
+  Truncation, unsupported encodings, compiler changes and skipped segments
+  limit these negative results. Do not assign the remaining code by
+  elimination. Unverified runtime and graphics roles are explicit in the
+  generated inventory.

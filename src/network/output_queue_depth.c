@@ -3,7 +3,7 @@ extern volatile short *outbufend, *outbufplc;
 extern void startcom(void);
 #pragma aux startcom modify exact [eax];
 
-long output_queue_depth(void)
+long getoutputcirclesize(void)
 {
     long mode = transport;
     if (mode >= 1 && mode <= 4) {

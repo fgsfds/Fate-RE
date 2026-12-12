@@ -489,7 +489,7 @@ OBJECT_NAMES.update({'menu_glyph_tile_': 'menugly',
                      'refresh_inventory_': 'invref', 'load_palette_tables_': 'loadpal',
                      'set_vesa_dac_width_': 'dacwidth',
                      'faketimerhandler_': 'faketick',
-                     'snapshot_input_': 'inpsnap', 'output_queue_depth_': 'outqueue',
+                     'snapshot_input_': 'inpsnap', 'getoutputcirclesize_': 'outqueue',
                      'copy_configuration_value_': 'cfgcopy', 'broadcast_network_ready_': 'netready',
                      'write_configuration_boolean_': 'cfgbool'})
 OBJECT_NAMES.update({symbol: 'vidtext' for symbol in VIDEO_TEXT})
@@ -6985,7 +6985,7 @@ GROUPS = {
     'prvset': (268, ('prompt_video_settings_',)),
     'faketick': (1347, ('faketimerhandler_',)),
     'inpsnap': (129, ('snapshot_input_',)),
-    'outqueue': (58, ('output_queue_depth_',)),
+    'outqueue': (58, ('getoutputcirclesize_',)),
     'cfgcopy': (147, ('copy_configuration_value_',)),
     'netready': (126, ('broadcast_network_ready_',)),
     'itemsel': (298, TEXT_ARCHIVE),

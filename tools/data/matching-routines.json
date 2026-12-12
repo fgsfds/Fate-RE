@@ -73560,7 +73560,7 @@
       "le_pointers": 7
     },
     {
-      "symbol": "output_queue_depth_",
+      "symbol": "getoutputcirclesize_",
       "object": "outqueue.obj",
       "object_sha256": "9b03bdae53b8e1bc9323ee1367cae63460a7db70b8af3d94791bc2808beadbc8",
       "sha256": "9c9cdda7b8b29cd65218230eb46a889e08a4b65cdd35cb4923044a714da46fb4",

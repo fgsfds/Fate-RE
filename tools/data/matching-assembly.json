@@ -1310,7 +1310,8 @@
       "loaded_address": "0x67174",
       "binary_offset": 284,
       "le_pointers": 0,
-      "kind": "indexed interrupt instruction thunks"
+      "kind": "indexed interrupt instruction thunks",
+      "content": "instructions"
     },
     {
       "symbol": "audio_input_dispatch",

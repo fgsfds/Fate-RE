@@ -10,6 +10,11 @@ from the accepted build. Spend roughly 80% of effort on source recovery
 and 20% on toolchain research. Record provisional ABI scaffolding and
 test natural unit boundaries before introducing new register constraints.
 
+Before selecting a target, check its [component and original language](BINARY-DEPENDENCIES.md).
+Prioritize game-specific source. Test original vendor members before
+rewriting runtime or SDK routines. Preserve supported hand assembly and
+assess real Build objects separately from the source track.
+
 ## Choosing a matching C implementation
 
 Use historical source and the pinned binary as complementary evidence; current

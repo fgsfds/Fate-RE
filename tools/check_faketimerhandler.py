@@ -20,7 +20,7 @@ ENTRY = FUNCTION_ADDRESSES[SYMBOL]
 STACK, STOP = 0x3ff000, 0x3fff00
 SAVED = (UC_X86_REG_EBX, UC_X86_REG_ECX, UC_X86_REG_EDX,
          UC_X86_REG_ESI, UC_X86_REG_EDI, UC_X86_REG_EBP)
-CALLEES = ('receive_packets', 'output_queue_depth', 'collect_input', 'sendpacket', 'snapshot_input')
+CALLEES = ('receive_packets', 'getoutputcirclesize', 'collect_input', 'sendpacket', 'snapshot_input')
 
 
 def data(name):
@@ -97,7 +97,7 @@ def run_case(machine, *, clock=103, last=100, depth=0, enabled=1, local=0,
 
     def record(cpu, address, size, callee):
         calls.append(callee)
-        if callee == 'output_queue_depth':
+        if callee == 'getoutputcirclesize':
             cpu.reg_write(UC_X86_REG_EAX, depth)
         elif callee == 'sendpacket':
             assert cpu.reg_read(UC_X86_REG_EDX) == data('packet')
@@ -126,7 +126,7 @@ def run_case(machine, *, clock=103, last=100, depth=0, enabled=1, local=0,
     due = enabled and signed(clock) >= signed(last + 3)
     tick = (last + 3) & 0xffffffff if due else last
     assert read('last_tick', 4) == pack('<I', tick)
-    expected = ['receive_packets', 'output_queue_depth'] if due else []
+    expected = ['receive_packets', 'getoutputcirclesize'] if due else []
     expected_sends = []
     packet = b''
     cursor = 255

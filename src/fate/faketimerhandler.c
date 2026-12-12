@@ -4,17 +4,17 @@
  * player, then appends the generated checksums in little-endian order.
  * The tick accumulator wraps modulo 2^32. The tick test is signed.
  * The keyboard and clock can change in interrupt handlers. */
-#pragma pack(push, 1)
+#pragma pack(1)
 typedef struct {
     unsigned char forward, strafe, turn;
     short buttons;
 } Input;
-#pragma pack(pop)
+#pragma pack()
 
 extern volatile long totalclock;
 extern unsigned long last_tick;
 extern unsigned char timer_enabled, network_enabled, packet[546];
-extern short player_count, local_player, connecthead, connectpoint2[16];
+extern short numplayers, myconnectindex, connecthead, connectpoint2[16];
 extern Input local_input, previous_local_input, second_player_input;
 extern Input current_input[16], previous_input[16];
 extern long event_write_index, event_read_index;
@@ -22,7 +22,7 @@ extern short event_queue[256];
 extern volatile unsigned char key_state[];
 extern long second_player_selection, second_player_forward, second_player_strafe, second_player_turn;
 extern void receive_packets(void);
-extern long output_queue_depth(void);
+extern long getoutputcirclesize(void);
 extern void collect_input(void);
 extern void snapshot_input(void);
 extern void sendpacket(long, unsigned char *, long);
@@ -38,18 +38,18 @@ void faketimerhandler(void)
     if (totalclock < (long)(last_tick + 3UL) || !timer_enabled) return;
     last_tick += 3UL;
     receive_packets();
-    if (output_queue_depth() >= 16) return;
+    if (getoutputcirclesize() >= 16) return;
     collect_input();
 
-    if (local_player == connecthead || !network_enabled) {
-        current_input[local_player].forward = local_input.forward;
-        current_input[local_player].strafe = local_input.strafe;
-        current_input[local_player].turn = local_input.turn;
-        current_input[local_player].buttons = local_input.buttons;
+    if (myconnectindex == connecthead || !network_enabled) {
+        current_input[myconnectindex].forward = local_input.forward;
+        current_input[myconnectindex].strafe = local_input.strafe;
+        current_input[myconnectindex].turn = local_input.turn;
+        current_input[myconnectindex].buttons = local_input.buttons;
         /* Each byte after the type holds two four-bit change masks. */
         if (network_enabled) {
             packet[0] = 0;
-            length = ((player_count + 1) >> 1) + 1;
+            length = ((numplayers + 1) >> 1) + 1;
             for (bit = 1; bit < length; ++bit)
                 packet[bit] = 0;
             bit = 8;
@@ -87,7 +87,7 @@ void faketimerhandler(void)
             }
             for (player = connectpoint2[connecthead]; player >= 0; player = connectpoint2[player])
                 sendpacket(player, packet, length);
-        } else if ((long)player_count == 2) {
+        } else if ((long)numplayers == 2) {
             /* Local split-screen input uses a second set of keys. */
             if (key_state[0xb5] > 0) {
                 key_state[0xb5] = 0;
@@ -104,7 +104,7 @@ void faketimerhandler(void)
             second_player_input.buttons |= key_state[0x37] << 3;
             second_player_input.buttons |= key_state[0x50] << 10;
             second_player_input.buttons |= key_state[0x52] << 11;
-            other = connectpoint2[local_player];
+            other = connectpoint2[myconnectindex];
             if (other < 0) other = connecthead;
             current_input[other].forward = second_player_input.forward;
             current_input[other].strafe = second_player_input.strafe;
