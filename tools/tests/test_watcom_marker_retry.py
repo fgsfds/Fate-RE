@@ -33,6 +33,18 @@ def shared_call_object(marked=False, *, callee=b'callee', relocated=True, addend
 
 
 class MarkerRetryTests(unittest.TestCase):
+    def test_linked_end_requires_two_exact_jump_targets(self):
+        ordinary = object_with_code(b'\x75\x01\x90')
+        marked = object_with_code(b'\x75\x03\xf1\x90\xf4')
+        self.assertEqual(compare(ordinary, marked, 'test', linked_end=3)[:2], (3, 1))
+        for end in (None, 4):
+            with self.assertRaises(KeyError):
+                compare(ordinary, marked, 'test', linked_end=end)
+        for delta in (2, 4):
+            with self.assertRaises(ValueError):
+                compare(ordinary, object_with_code(bytes([0x75, delta, 0xf1, 0x90, 0xf4])),
+                        'test', linked_end=3)
+
     def test_branch_to_mov_inside_test_immediate(self):
         body = bytes.fromhex('75 02 66 a9 89 cf 07 c3')
         def tagged(code):

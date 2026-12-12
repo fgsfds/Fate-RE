@@ -318,7 +318,7 @@ def branch_target_pair(ordinary, marked, symbol, base, probe, before, after,
     return not external_call or (not unverified_transfer and bytes(suffix_a[-1].bytes) == b'\xc3')
 
 
-def compare(ordinary, marked, symbol, verified_tables=(), *, invocation_ranges=None):
+def compare(ordinary, marked, symbol, verified_tables=(), *, invocation_ranges=None, linked_end=None):
     ordinary_tables, marked_tables = (), ()
     if verified_tables:
         sizes = {(segment, offset): size for segment, offset, size in verified_tables}
@@ -340,10 +340,18 @@ def compare(ordinary, marked, symbol, verified_tables=(), *, invocation_ranges=N
             unchanged = (probe.inline[index] and index not in base.references
                          and original.bytes == counting.bytes == fixed)
         elif direct_branch(original) and index not in base.references:
-            unchanged = (direct_branch(counting) and
-                         branch_target_pair(ordinary, marked, symbol, base, probe,
-                                            original.operands[0].imm, counting.operands[0].imm,
-                                            ordinary_tables, marked_tables))
+            # A split C prefix can branch directly to a verified adjacent
+            # assembly entry. Only jumps to both exact ends qualify.
+            before = original.operands[0].imm
+            if (linked_end is not None and before == linked_end == max(base.positions)
+                    and original.group(CS_GRP_JUMP) and not verified_tables):
+                unchanged = (direct_branch(counting) and counting.group(CS_GRP_JUMP)
+                             and counting.operands[0].imm == max(probe.positions))
+            else:
+                unchanged = (direct_branch(counting) and
+                             branch_target_pair(ordinary, marked, symbol, base, probe,
+                                                before, counting.operands[0].imm,
+                                                ordinary_tables, marked_tables))
         elif any(isinstance(ref[5], tuple) for ref in base.references.get(index, ())):
             if len(base.references[index]) != 1:
                 raise ValueError('Ambiguous switch dispatch instruction')

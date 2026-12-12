@@ -137,6 +137,19 @@ def placed_measurement(symbol, length, measurement, invocation_ranges=None, *, i
             [(site - start, *details) for site, *details in widths], invocations)
 
 
+def verified_assembly_entries(inventory, image):
+    entries = set()
+    for row in inventory['spans']:
+        offset = int(row['raw_offset'], 16)
+        size = row['bytes']
+        if (row.get('public_entry') is not None and row['public_entry'] == row.get('loaded_address')
+                and int(row['loaded_address'], 16) == offset - 0x25600
+                and 0 < size <= len(image) - offset and offset >= CODE_RAW
+                and sha256(image[offset:offset + size]).hexdigest() == row['sha256']):
+            entries.add(offset)
+    return entries
+
+
 def report(build, marker_dir, retry_dir=None):
     inventory_file = build / 'c.json'
     inventory = json.loads(inventory_file.read_text(encoding='utf-8'))
@@ -148,6 +161,10 @@ def report(build, marker_dir, retry_dir=None):
             raise ValueError(f'Marker compilation did not complete in {directory}')
     if image_digest != TARGET_SHA256 or image_digest != inventory['target_sha256']:
         raise ValueError('Inventory executable hash differs')
+    assembly = json.loads((build / 'assembly.json').read_text(encoding='utf-8'))
+    if assembly['target_sha256'] != image_digest:
+        raise ValueError('Assembly inventory executable hash differs')
+    assembly_entries = verified_assembly_entries(assembly, image)
     input_spans = inventory['spans'] + inventory['non_routine_code_spans']
     if sum(row['bytes'] for row in input_spans) != inventory['unique_code_bytes']:
         raise ValueError('Inventory span total differs')
@@ -197,12 +214,15 @@ def report(build, marker_dir, retry_dir=None):
             if filename not in table_contexts:
                 table_contexts[filename] = verified_switch_tables(inventory, filename, original)
             public = leaf_public_name(symbol)
-            key = (filename, path, public)
+            handoff = {}
+            if public == symbol and offset + length in assembly_entries:
+                handoff['linked_end'] = length
+            key = (filename, path, public, handoff.get('linked_end'))
             if key not in public_measurements:
                 invocation_ranges = []
                 size, inline, ranges, widths, invocations = compare(
                     original, marked_files[path], public, table_contexts[filename],
-                    invocation_ranges=invocation_ranges)
+                    invocation_ranges=invocation_ranges, **handoff)
                 public_measurements[key] = (
                     (size, inline, tuple(ranges), tuple(widths), invocations),
                     tuple(invocation_ranges))
@@ -253,9 +273,6 @@ def report(build, marker_dir, retry_dir=None):
                                          'unknown_bytes', 'non_routine_code_bytes'))
     if accounted != inventory['unique_code_bytes']:
         raise ValueError('Classified bytes do not sum to verified coverage')
-    assembly = json.loads((build / 'assembly.json').read_text(encoding='utf-8'))
-    if assembly['target_sha256'] != image_digest:
-        raise ValueError('Assembly inventory executable hash differs')
     for row in assembly['spans'] + assembly['non_routine_code_spans']:
         offset, length = int(row['raw_offset'], 16), row['bytes']
         spans.append((offset, offset + length))
