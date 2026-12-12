@@ -110432,7 +110432,7 @@
     {
       "symbol": "setview_",
       "object": "setview.obj",
-      "object_sha256": "48827dceb0bcd3293f309150522d2ffadfdbf0b0583dc17720b7ef6972ca4fe0",
+      "object_sha256": "f267a3c6122a28d961895afb4c2d7cedeef5ef33950c37dfc2f421f04082ee31",
       "sha256": "fc4f5c2097ec5c5df38008883aac06014d7e56b4e92da341e85c9f6b146a1ee3",
       "raw_offset": "0x7c50a",
       "loaded_address": "0x56f0a",
@@ -110442,7 +110442,7 @@
     {
       "symbol": "setaspect_",
       "object": "setview.obj",
-      "object_sha256": "48827dceb0bcd3293f309150522d2ffadfdbf0b0583dc17720b7ef6972ca4fe0",
+      "object_sha256": "f267a3c6122a28d961895afb4c2d7cedeef5ef33950c37dfc2f421f04082ee31",
       "sha256": "d5d73798e9d90fb209474acebe40396d4ac2f569cd8f2603aac87c1028b728df",
       "raw_offset": "0x7c68a",
       "loaded_address": "0x5708a",

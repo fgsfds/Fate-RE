@@ -20,7 +20,8 @@ def stage(build, marker_dir, retry_report=None):
             raise ValueError('Retry report belongs to a different exact build inventory')
         retry_objects = {
             row['object'].lower() for row in previous['routines']
-            if row.get('reason', '').startswith(('Conflicting marker', 'Unbalanced markers'))
+            if row.get('reason', '').startswith(('Conflicting marker', 'Unbalanced markers',
+                                                   'Instruction count changed'))
         }
         if not retry_objects:
             raise ValueError('Retry report has no unresolved marker pairs')

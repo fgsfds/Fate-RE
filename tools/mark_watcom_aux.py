@@ -47,7 +47,31 @@ def adjust_short_branches(body, unique_ends):
     return adjusted
 
 
+def distinguish_cleanup_calls(source):
+    """Give repeated simple POP helpers separate end tags in diagnostic builds."""
+    cleanup = re.compile(
+        r'^extern void (?P<name>\w+)\(void\);\r?\n'
+        r'#pragma aux (?P=name) = "pop e(?:bp|si|di|bx)" modify exact \[\];(?=\r?$)', re.M)
+    for decl in list(cleanup.finditer(source)):
+        name = decl['name']
+        call = re.compile(r'^([ \t]+)' + re.escape(name) + r'(?=\(\);[ \t]*\r?$)', re.M)
+        calls = list(call.finditer(source))
+        if len(calls) < 2:
+            continue
+        copies = []
+        for index, match in reversed(list(enumerate(calls[1:], 1))):
+            alias = f'{name}_marker_{index}'
+            if alias in source:
+                raise ValueError(f'Duplicate diagnostic helper {alias}')
+            copies.append(re.sub(r'\b' + name + r'\b', alias, decl[0]))
+            source = source[:match.start()+len(match[1])] + alias + source[match.end():]
+        source = source.replace(decl[0], '\n'.join([decl[0], *copies]), 1)
+    return source
+
+
 def instrument(source, unique_ends=False):
+    if unique_ends:
+        source = distinguish_cleanup_calls(source)
     units = 0
 
     def wrap(match):

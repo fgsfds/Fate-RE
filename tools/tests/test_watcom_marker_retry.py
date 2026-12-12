@@ -33,6 +33,21 @@ def shared_call_object(marked=False, *, callee=b'callee', relocated=True, addend
 
 
 class MarkerRetryTests(unittest.TestCase):
+    def test_duplicate_cleanup_only_split_in_retry(self):
+        source = ('extern void leave(void);\n#pragma aux leave = "pop ebp" modify exact [];\n'
+                  'void f(void) {\n    leave();\n    leave();\n}\n')
+        plain, count = instrument(source)
+        self.assertEqual(count, 1)
+        self.assertNotIn('_marker_', plain)
+        marked, count = instrument(source, unique_ends=True)
+        self.assertEqual(count, 2)
+        self.assertIn('    leave();\n    leave_marker_1();', marked)
+        self.assertIn('"pop ebp" 0xcd 0x81', marked)
+        self.assertIn('"pop ebp" 0xcd 0x82', marked)
+        with self.assertRaises(ValueError):
+            instrument(source + 'int leave_marker_1;', unique_ends=True)
+        self.assertEqual(instrument(source.replace('pop ebp', 'push ebp'), unique_ends=True)[1], 1)
+
     def test_instruction_bodies_get_distinct_end_markers(self):
         source = (
             '#pragma aux one = "inc eax" modify exact [eax];\n'

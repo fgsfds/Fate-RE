@@ -23,34 +23,16 @@ extern long chain_offset(void);
 extern long enter_setview(long);
 #pragma aux enter_setview = "push ebp" "mov esi, edx" parm [edx] value [esi] modify exact [esi];
 
-/* Publish the derived dimensions using the original 2^32/width division.
- * Refresh the per-column angle table only when the inclusive width changes.
- */
-extern void set_view_dimensions(long width_minus_one, long bottom, long top, long old_width);
-#pragma aux set_view_dimensions = \
-    "inc ebx" \
-    "lea edx,[ecx+1]" \
-    "mov [xdimen],ebx" \
-    "mov eax,ebx" \
-    "shl edx,12" \
-    "sar eax,1" \
-    "sub ecx,esi" \
-    "mov [view_bottom_scaled],edx" \
-    "mov [half_view_width],eax" \
-    "mov edx,1" \
-    "inc ecx" \
-    "xor eax,eax" \
-    "idiv ebx" \
-    "mov edx,[xdimen]" \
-    "mov [view_width_reciprocal],eax" \
-    "mov [view_height],ecx" \
-    "cmp edi,edx" \
-    "je short exact_width" \
-    "mov eax,edx" \
-    "call rebuild_view_angle_table" \
-    "exact_width:" \
-    parm [ebx] [ecx] [esi] [edi] modify exact [eax ebx ecx edx];
+/* Divide the original 64-bit numerator 1:0 by the inclusive width. */
+extern long reciprocal_width(long width, long high, long low);
+#pragma aux reciprocal_width = "idiv ebx" parm [ebx] [edx] [eax] value [eax] modify exact [eax edx];
 
+extern long dimension_in_edx(long);
+#pragma aux dimension_in_edx = parm [edx] value [edx] modify exact [edx];
+extern long dimension_in_eax(long);
+#pragma aux dimension_in_eax = parm [eax] value [eax] modify exact [eax];
+extern long height_in_ecx(long);
+#pragma aux height_in_ecx = parm [ecx] value [ecx] modify exact [ecx];
 extern long keep_left(long);
 #pragma aux keep_left = parm [ebx] value [ebx] modify exact [];
 extern long keep_right(long);
@@ -73,7 +55,27 @@ void setview(long x1, long y1, long x2, long y2)
     view_top_scaled = y1 << 12;
     window_bottom = y2;
     view_right_scaled = (x2 + 1) << 12;
-    set_view_dimensions(x2 - x1, y2, y1, previous_width);
+    {
+        /* Inclusive clip bounds become exclusive before fixed-point scaling. */
+        long width = x2 - x1 + 1;
+        long bottom;
+        long half, height, high;
+
+        xdimen = width;
+        bottom = dimension_in_edx(y2 + 1);
+        half = dimension_in_eax(width);
+        bottom = dimension_in_edx(bottom << 12);
+        half = dimension_in_eax(half >> 1);
+        height = height_in_ecx(y2 - y1);
+        view_bottom_scaled = bottom;
+        half_view_width = half;
+        high = dimension_in_edx(1);
+        height = height_in_ecx(height + 1);
+        view_width_reciprocal = reciprocal_width(width, high, 0);
+        view_height = height;
+        if (previous_width != xdimen)
+            rebuild_view_angle_table(xdimen);
+    }
     setaspect(divscale16(ydim * 320, xdim * 200));
 
     /* Close columns outside the viewport and apply its vertical clip inside. */
@@ -118,8 +120,8 @@ extern long aspect_old_range(void);
 extern long aspect_range_in_edx(long reciprocal);
 #pragma aux aspect_range_in_edx = "" parm [edx] value [edx] modify exact [];
 
-extern void prepare_screen_range_denominator(long reciprocal);
-#pragma aux prepare_screen_range_denominator = "mov edi,edx" "shl edi,2" "add edi,edx" "shl edi,6" parm [edx] modify exact [edi];
+extern void prepare_screen_range_denominator(unsigned long denominator);
+#pragma aux prepare_screen_range_denominator = parm [edi] modify exact [edi];
 extern long *aspect_table_in_ecx(long *table);
 #pragma aux aspect_table_in_ecx = "" parm [ecx] value [ecx] modify exact [];
 extern long aspect_value_in_ebx(long value);
@@ -130,8 +132,8 @@ extern long aspect_row_in_ecx(long value);
 #pragma aux aspect_row_in_ecx = "" parm [ecx] value [ecx] modify exact [];
 extern long aspect_range_in_use(void);
 #pragma aux aspect_range_in_use = value [edx] modify exact [];
-extern long three_times_ydim(long height);
-#pragma aux three_times_ydim = "mov eax,ebx" "shl eax,2" "sub eax,ebx" parm [ebx] value [eax] modify exact [eax];
+extern long screen_height(long height);
+#pragma aux screen_height = parm [ebx] value [ebx] modify exact [];
 extern long first_horizon_reciprocal(void);
 #pragma aux first_horizon_reciprocal = "mov eax,20000h" "mov ebx,edi" "mov edx,eax" "sar edx,4" "shl eax,28" "idiv ebx" value [eax] modify exact [eax ebx edx];
 extern long horizon_row_reciprocal(long row, long offset);
@@ -186,12 +188,12 @@ void setaspect(long range)
         finish_engine_aspect();
 
     /* Rebuild horizon tables when the viewing range reciprocal changes. */
-    prepare_screen_range_denominator(aspect_range_in_use());
+    prepare_screen_range_denominator((unsigned long)aspect_range_in_use() * 320UL);
     value = first_horizon_reciprocal();
     table = aspect_table_in_ecx(horizon_aspect);
     value = aspect_value_in_ebx(value);
     table[aspect_value_in_eax(horizycent) - 1] = value;
-    aspect_row_in_ecx(three_times_ydim(ydim) - 1);
+    aspect_row_in_ecx(screen_height(ydim) * 3 - 1);
     goto check_row;
     do {
         center = aspect_value_in_ebx(horizycent - 1);
