@@ -122432,7 +122432,7 @@
     {
       "symbol": "completemirror_",
       "object": "cmpmir.obj",
-      "object_sha256": "95dff92008d5b314e5176a8a5594264f16e883097868b31fe3fde468fcec70ef",
+      "object_sha256": "cf53fdb93bfa5186ff94c0547ad16820db1efad05ada7752d12475b3ffd38a05",
       "sha256": "6a2bf846252bc5de1fe4c406835617e33a433049e196f38a1674631da9a3811a",
       "raw_offset": "0x82f1e",
       "loaded_address": "0x5d91e",
