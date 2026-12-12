@@ -3593,10 +3593,6 @@ FILLPOLYGON_POINTERS = {
     0x781: 0x94008, 0x79e: 0x306a80, 0x7a4: 0x306ad0, 0x7aa: 0x306ad4,
     0x7b5: 0x306a58, 0x7bb: 0x306ad0, 0x7cb: 0x306ad4,
 }
-SETXMODE_POINTERS = {
-    0x036: 0x307e90, 0x19c: 0x307e90, 0x1b3: 0x307e90,
-    0x1c3: 0x307e90, 0x1d3: 0x307e8c, 0x558: 0x307e8c,
-}
 CLEARALLVIEWS_DISPATCH_POINTERS = {
     0x000: 0x5d135, 0x004: 0x5d14f, 0x008: 0x5d1ae, 0x00c: 0x5d1cb,
     0x010: 0x5d1ed, 0x014: 0x5d216, 0x018: 0x5d23d, 0x01c: 0x5d23d,
@@ -4891,7 +4887,6 @@ ROUTINES = [
     ('fread_', 'runtime/stdio_read_close.asm', 'stdio_read_close.bin', 0x60638, 458, {}),
     ('strcpy_', 'runtime/dos_helpers.asm', 'dos_helpers.bin', 0x60333, 31, {}),
     ('_cstart_', 'runtime/cstart.asm', 'cstart.bin', 0x5ff08, 716, CSTART_POINTERS),
-    ('setxmode_', 'engine/setxmode.asm', 'setxmode.bin', 0x5c7a1, 1528, SETXMODE_POINTERS),
     *((name, 'engine/fillpolygon.asm', 'fillpolygon.bin', address, size,
        {site + 0x5bfb7 - address: target for site, target in FILLPOLYGON_POINTERS.items()
         if address <= site + 0x5bfb7 < address + size})
@@ -6454,7 +6449,6 @@ DATA_POINTER_SITES = {
 
 
                       '_cstart_': CSTART_POINTERS.keys() - {0x070, 0x19e, 0x294},
-                      'setxmode_': SETXMODE_POINTERS.keys(),
                       **{name: tuple(site + 0x5bfb7 - address for site in FILLPOLYGON_POINTERS
                                       if address <= site + 0x5bfb7 < address + size)
                          for name, address, size in FILLPOLYGON_PARTS},

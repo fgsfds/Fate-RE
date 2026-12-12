@@ -372,6 +372,7 @@ engine/rotatesprite rotspr
 engine/initialize_color_lookup palinit
 engine/getclosestcol closestc
 engine/makepalookup palookmk
+engine/setxmode setxmode
 engine/set_vga_vertical_timing vgavtime
 engine/loadtile loadtile /4r /s /bt=dos
 engine/setviewback viewback

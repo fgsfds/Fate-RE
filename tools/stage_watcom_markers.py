@@ -46,6 +46,9 @@ def stage(build, marker_dir, retry_report=None):
                                 for arg in line.split() if arg.lower().startswith('/fo='))]
     if not compile_lines:
         raise ValueError('Build command file has no compilations')
+    if not retry_objects:
+        from measure_port_markers import stage_ports
+        stage_ports(build, marker_dir, compile_lines)
     commands.extend(compile_lines)
     commands.append('echo DONE > done.txt')
     (marker_dir / 'count.bat').write_text('\n'.join(commands)+'\n', encoding='ascii')

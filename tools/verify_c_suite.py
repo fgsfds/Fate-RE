@@ -325,6 +325,7 @@ OBJECT_NAMES['rotatesprite_'] = 'rotspr'
 OBJECT_NAMES['makepalookup_'] = 'palookmk'
 OBJECT_NAMES['getclosestcol_'] = 'closestc'
 OBJECT_NAMES['initialize_color_lookup_'] = 'palinit'
+OBJECT_NAMES['setxmode_'] = 'setxmode'
 OBJECT_NAMES['set_vga_vertical_timing_'] = 'vgavtime'
 OBJECT_NAMES['loadtile_'] = 'loadtile'
 OBJECT_NAMES['setviewtotile_'] = 'viewtile'
@@ -6909,6 +6910,7 @@ GROUPS = {
     'palookmk': (462, ('makepalookup_',)),
     'closestc': (478, ('getclosestcol_',)),
     'palinit': (490, ('initialize_color_lookup_',)),
+    'setxmode': (1528, ('setxmode_',)),
     'vgavtime': (403, ('set_vga_vertical_timing_',)),
     'loadtile': (385, ('loadtile_',)),
     'viewback': (309, ('setviewback_',)),

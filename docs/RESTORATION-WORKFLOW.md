@@ -175,6 +175,25 @@ python tools/verify_c_suite.py <verified.exe> work/<batch> --output work/<batch>
 python tools/verify_assembly_suite.py <verified.exe> work/<batch>/asm work/<batch>/c.json --output work/<batch>/assembly.json
 ```
 
+### Mode X diagnostic builds
+
+The standard marker staging command also builds `sxbyte.obj` and
+`sxword.obj` from the same verified `setxmode.c` and flags. Adding
+delimiters around every port operation widens the first width dispatch
+and moves a block. The full marker build has 412 instructions instead of
+413. Only when that instruction count changes, the reporter tries two
+complementary probes. One marks byte reads and writes and one marks word
+writes. Each must preserve the ordinary instruction stream, branches
+and fixups. Their disjoint union must cover every decoded port operation
+and no other instruction. The diagnostic objects never enter the link.
+
+Mode X takes width and height in EAX and EDX, then reloads the globals.
+Widths outside the switch return -1. The original requires a supported
+height and otherwise uses an undefined scanline repeat value. The port
+fixture checks all supported heights in CPU emulation. The vertical
+timing helper retains a provisional zero-byte register constraint for
+the first data write and a shared return.
+
 ## Artifacts
 
 - `build-provenance.json`: identities, input/output hashes and cache decisions.

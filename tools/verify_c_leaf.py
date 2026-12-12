@@ -940,6 +940,7 @@ LEAVES['rotatesprite_'] = (0x7c781, 555)
 LEAVES['makepalookup_'] = (0x7e9b4, 462)
 LEAVES['getclosestcol_'] = (0x7ed6c, 478)
 LEAVES['initialize_color_lookup_'] = (0x7eb82, 490)
+LEAVES['setxmode_'] = (0x81da1, 1528)
 LEAVES['set_vga_vertical_timing_'] = (0x7efc5, 403)
 LEAVES['loadtile_'] = (0x7110d, 385)
 LEAVES['setviewtotile_'] = (0x828f4, 377)
@@ -2943,6 +2944,8 @@ FUNCTION_ADDRESSES.update({
     'shared_graphics_epilogue_': 0x4abbf,
     'finish_palette_lookup_': 0x4bd3e,
     'finish_color_search_': 0x47f04,
+    'setxmode_': 0x5c7a1,
+    'set_vga_vertical_timing_': 0x599c5,
     'finish_vertical_timing_': 0x4918a,
     'finish_save_map_': 0x4918a,
     'kopen4load_': 0x41281,
