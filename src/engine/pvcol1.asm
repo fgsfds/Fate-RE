@@ -8,8 +8,11 @@
  db %1, 0xc0 | (%2 << 3) | %3
 %endmacro
 BITS 32
-ORG 0x64320
-vlineasm1_ equ 0x64340
+%ifidn __OUTPUT_FORMAT__,obj
+segment _TEXT public align=16 class=CODE use32
+global prevlineasm1_
+extern vlineasm1_
+%endif
 
 prevlineasm1_:
 	test ecx, ecx
@@ -21,3 +24,11 @@ premach3a: shr edx, 32
 	mov cl, byte [ebx+edx]
 	mov byte [edi], cl
 	ret
+
+%ifidn __OUTPUT_FORMAT__,obj
+; The next column entry begins on a paragraph boundary.
+times ((-($ - $$)) & 15) / 2 xchg ebx, ebx
+%else
+; The flat build supplies its alignment separately.
+vlineasm1_ equ $$ + (($ - $$ + 15) & ~15)
+%endif

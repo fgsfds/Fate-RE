@@ -9,6 +9,10 @@
   Run `python tools/restore.py validate --build work/<batch>` on frozen inputs.
   Report [inline assembly separately](docs/RECONSTRUCTION.md#inline-assembly-audit).
   Preserve source attribution and licenses.
+- Apply the [binary dependency policy](docs/BINARY-DEPENDENCIES.md).
+  Keep source-built objects distinct from verified vendor dependencies.
+  Extracted game objects are temporary. Count neither extracts nor reused
+  binaries as recovered source. Preserve supported original hand assembly.
 - Follow [historical build priorities](docs/HISTORICAL-LINKING.md).
   Preserve symbolic OMF fixups. Keep experimental WLINK inputs independent
   of the reference image and placement inventories.

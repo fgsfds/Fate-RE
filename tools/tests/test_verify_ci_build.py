@@ -11,6 +11,20 @@ import verify_ci_build as ci
 from verify_ci_build import verify_code_inventory
 
 
+class DataInventory(unittest.TestCase):
+    def test_permit_reporting_order_only(self):
+        with TemporaryDirectory() as directory:
+            expected, actual = [Path(directory) / name for name in ('expected', 'actual')]
+            rows = [dict(raw_offset=hex(i), bytes=4, object_sha256='pinned') for i in (8, 12)]
+            expected.write_text(json.dumps(dict(spans=rows)))
+            actual.write_text(json.dumps(dict(spans=rows[::-1])))
+            ci.verify_data_inventory(actual, expected)
+            rows[1]['object_sha256'] = 'wrong'
+            actual.write_text(json.dumps(dict(spans=rows)))
+            with self.assertRaisesRegex(ValueError, 'DATA differs'):
+                ci.verify_data_inventory(actual, expected)
+
+
 class CodeInventory(unittest.TestCase):
     def compare(self, observed, expected):
         with TemporaryDirectory() as directory:
@@ -75,7 +89,7 @@ class ValidationModes(unittest.TestCase):
         self.mocks = {}
         for name in ('verify_inputs', 'assert_fresh', 'read_provenance', 'load_units',
                      'validation_inputs', 'ensure_dependencies', 'run_fixtures',
-                     'verify_code_inventory', 'digest'):
+                     'verify_code_inventory', 'verify_data_inventory', 'digest'):
             self.mocks[name] = self.stack.enter_context(patch.object(ci, name))
         self.mocks['validation_inputs'].return_value = {'source.c': 'current'}
         self.mocks['ensure_dependencies'].return_value = self.root / 'deps'
@@ -103,7 +117,7 @@ class ValidationModes(unittest.TestCase):
     def test_default_exact_skips_regression_suites_and_smoke(self):
         self.run_main()
         self.assertEqual(self.stages(), ['compile', 'assemble', 'link'])
-        for name in ('run_fixtures', 'verify_code_inventory'):
+        for name in ('run_fixtures', 'verify_code_inventory', 'verify_data_inventory'):
             self.mocks[name].assert_not_called()
         self.assertEqual(self.mocks['verify_inputs'].call_count, 2)
         self.assertEqual(self.mocks['assert_fresh'].call_count, 2)
@@ -120,9 +134,13 @@ class ValidationModes(unittest.TestCase):
         self.run_main('--full')
         self.assertEqual(self.stages(), ['unit-tests', 'watcom-idioms', 'compile',
                                          'assemble', 'link', 'verify-c',
-                                         'verify-assembly', 'coverage-docs'])
+                                         'verify-assembly', 'verify-initialized',
+                                         'verify-fonts', 'coverage-docs'])
         self.mocks['run_fixtures'].assert_called_once()
         self.assertEqual(self.mocks['verify_code_inventory'].call_count, 2)
+        self.assertEqual(self.mocks['verify_data_inventory'].call_count, 2)
+        self.assertIn('fonts.json', self.report()['artifact_hashes'])
+        self.assertIn('initialized.json', self.report()['artifact_hashes'])
         self.assertEqual(self.report()['mode'], 'full')
         self.assertIn('c.json', self.report()['artifact_hashes'])
         self.assertEqual(self.report()['game_smoke'], 'skipped (opt-in)')

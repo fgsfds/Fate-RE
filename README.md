@@ -30,8 +30,14 @@ measurement details and unresolved ranges.
 
 The exact build currently uses a custom packer and relocation inventory.
 [Independent WLINK reproduction](docs/HISTORICAL-LINKING.md) is experimental.
-A source-built probe generates both relocations for one engine function
-automatically. The complete historical link remains open.
+A Watcom 10.0a control links restored C and symbolic Build assembly with
+unmodified libraries. It reproduces the DOS prefix and the relocation order
+for one engine function. The full historical link remains open.
+
+Under the [dependency policy](docs/BINARY-DEPENDENCIES.md), verified vendor
+libraries may remain permanent inputs. Extracted game objects are temporary.
+The three complete Watcom font members supply 9,406 stored DATA bytes and
+earn no source credit.
 
 ## Documentation
 

@@ -53,7 +53,7 @@ def datum(reader, method, frame):
     raise ValueError(f'Unsupported OMF {"frame" if frame else "target"} method {method}')
 
 
-def decode(data, big, context, threads):
+def decode(data, big, context, threads, *, metaware=False):
     reader = Reader(data)
     result = []
     while reader.pos < len(data):
@@ -66,6 +66,9 @@ def decode(data, big, context, threads):
             threads[frame, op & 3] = datum(reader, method, frame)
             continue
         location = (op >> 2) & 15
+        # The 80386 extension uses LOC=5 for a 32-bit offset in 16-bit records.
+        if metaware and location == 5:
+            location = 9
         if location not in WIDTHS:
             raise ValueError('Unsupported fixup location')
         offset = ((op & 3) << 8) | reader.number()

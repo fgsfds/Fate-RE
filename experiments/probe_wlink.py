@@ -91,6 +91,12 @@ def build(linker, librarian=None):
         commands.extend([f"wlink @{name}.lnk > {name}.log", "if errorlevel 1 goto end"])
     if librarian:
         stage_library(d, librarian, commands)
+    run_dos(d, commands)
+    return d
+
+
+def run_dos(d, commands):
+    """Serialize DOS-only tool runs and mount only a private stage."""
     (d / "run.bat").write_text("\n".join(commands + ["echo PASS > done.txt", ":end", ""]), encoding="ascii")
     config = d / "run.conf"
     config.write_text("[sdl]\nfullscreen=false\noutput=surface\n[dosbox]\nmemsize=31\n"
@@ -103,8 +109,8 @@ def build(linker, librarian=None):
     subprocess.run([INPUTS / "dosbox/DOSBox.exe", "-conf", config, "-noconsole"], cwd=d,
                    env=dict(os.environ, SDL_VIDEODRIVER="dummy", SDL_AUDIODRIVER="dummy"),
                    creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0), check=True, timeout=90)
-    require((d / "done.txt").read_text().strip() == "PASS", "Inspect compiler and linker logs")
-    return d
+    require((d / "done.txt").is_file() and (d / "done.txt").read_text().strip() == "PASS",
+            f"Inspect compiler and linker logs under {d}")
 
 
 def verify_library(d, rekit, extract, sites):

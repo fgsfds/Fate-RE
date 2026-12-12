@@ -108,7 +108,7 @@ def data_images(objects, binaries, library):
         if len(payload) != row['bytes']:
             raise ValueError(f'Verified DATA span size differs at {row["raw_offset"]}')
         yield int(row['raw_offset'], 16), payload
-    for _, _, ds, payload in load_fonts(library):
+    for _, _, ds, payload, _ in load_fonts(library):
         yield DATA_RAW + ds, payload
 
 

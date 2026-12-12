@@ -46,9 +46,9 @@ from reconstructed operands.
 - [Assembly CODE inventory](../tools/data/matching-assembly.json) covers
   86,331 bytes (20.82% of CODE).
 - [Source DATA inventory](../tools/data/matching-initialized.json) covers
-  95,547 stored bytes.
+  95,525 stored bytes.
 - [Watcom font dependency](../tools/data/matching-graphics-font-dependency.json) supplies
-  9,384 stored bytes from the pinned `GRAPH.LIB`.
+  9,406 stored bytes from the pinned `GRAPH.LIB`.
 <!-- restoration-coverage:end -->
 
 Source DATA includes 56,008 bytes of board navigation layouts built from C;

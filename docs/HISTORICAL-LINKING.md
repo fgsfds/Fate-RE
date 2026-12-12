@@ -50,13 +50,13 @@ remain research questions. NASM 3.02 is a reconstruction tool.
 ## Reproduce the isolated link
 
 Use the repository Python 3.12 environment on Windows and matching-decomp
-2.5.14. Supply the DOS BINW WLINK.EXE from Watcom 10.5 with SHA-256
+2.5.16. Supply the DOS BINW WLINK.EXE from Watcom 10.5 with SHA-256
 `a0f1162b3e68a80bdee2cf6d10db9b33235fb1f074146e3d0a08f928f4a1685c`.
 The linker is external. Do not use the BINNT version. The tested Windows
 10.5 candidate exited with access violation 0xC0000005 before producing a map.
 
 ```powershell
-$rekit = "$HOME/.codex/plugins/cache/decomp-tools/matching-decomp/2.5.14/scripts/rekit.py"
+$rekit = "$HOME/.codex/plugins/cache/decomp-tools/matching-decomp/2.5.16/scripts/rekit.py"
 python experiments/probe_wlink.py C:\WATCOM\BINW\WLINK.EXE $rekit
 ```
 
@@ -138,15 +138,70 @@ WCC386 and the correct object. The controls exercise these two symbols
 only. Verify selection again for real archives, including any transitive
 references.
 
+## DOS/4G controls with Watcom 10.0a
+
+Use [probe_legacy.py](../experiments/probe_legacy.py) with a locally
+authorized toolchain and matching-decomp 2.5.16 or newer. The
+[distribution collection](https://archive.org/details/watcom-c-cpp-compilers-collection)
+provided the Watcom 10.0 GA media used in the local recovery. Its ZIP
+SHA-256 is `8e5869e78cda5c42b1fd5aa0675abe52ed03217b4f835bfe4a9dc133d26158aa`.
+The A update archive c_a.zip has recorded SHA-256
+`9db9ce47d00f49a981b38239b75b3d10fe30a0fbce67be092c84dd5f0bfd3ab3`.
+The tested DOS subset includes the update to CLIB3R.LIB applied with
+WLIB and PTCH787.A. The script checks each actual input, including the
+linker initialization and system files. The compiler identifies as
+10.0a and the DOS linker as 10.0. Keep all external inputs out of Git.
+
+```powershell
+$rekit = "$HOME/.codex/plugins/cache/decomp-tools/matching-decomp/2.5.16/scripts/rekit.py"
+python experiments/probe_legacy.py C:\WATCOM100A $rekit --reference work/reference.exe
+```
+
+Omit the optional reference to repeat the self-checks without a game image.
+Both links finish in a fresh private directory before the script reads
+any comparison file. The stage contains the source copies, generated
+responses, objects, maps and logs. Never execute the control images.
+
+| Control | Verified result |
+| --- | --- |
+| trial | 15,454 bytes, 19 LE records, nine selected members. Explicit calls pull in rand, strlen and the math library's fchop. The map also contains six transitive members, including chk8087 and ini87386. |
+| client | 56,733 bytes, 1,266 LE records and 68 selected members. A small C client requests mode setting, text output and random numbers. The original system dos4g directive selects the startup, CRT, graphics helpers and all three font members. |
+
+Both links compile [krand](../src/engine/krand.c) using /4r /s /or /bt=dos
+and assemble [prevlineasm1](../src/engine/pvcol1.asm) and
+[vlineasm1](../src/engine/vcol1.asm) as NASM OMF. The first routine's
+conditional jump names the second through a self-relative external fixup.
+The 22-byte routine, ten bytes of register-exchange alignment and 39-byte
+second routine match the contiguous 71 bytes at 0x74320. The existing flat
+build uses the same instruction sources and supplies its padding separately.
+
+The two absolute seed references appear at offsets 12 then 2 under 10.0,
+the same order as Fate. The 10.5 probe produces 2 then 12. The 10.0
+WLINK rejects OPTION START on this LE format. The first test uses a NASM
+entry and the second relies on ordinary runtime startup. Use the linker
+map to check for extra symbols even with explicit library inputs.
+
+Each control checks its whole-file digest, prepared vendor stub, selected
+members, public offsets, mapped references and LE consistency. The optional
+comparison checks eight complete CODE segments per control against Fate,
+including startup and two graphics members for the client. The tested
+CLIB3R.LIB startup member cstrt386 has a 727-byte _TEXT and 34 bindings
+at the original entry 0x5ff08. The tested GA and 10.5 members fail this
+complete segment comparison. Select _TEXT explicitly since the startup
+object also contains BEGTEXT. This supports the 10.0a library hypothesis.
+It leaves the compiler for each Fate unit, complete runtime configuration,
+original object order and full link unresolved. In particular the client
+object flags include 0x40, absent from Fate, and the data base differs.
+
 ## Next controls and acceptance
 
-1. Test adjacent units and a real Watcom library. Change one ordering,
+1. Test adjacent game units and additional library members. Change one ordering,
    segment alignment or grouping choice at a time. Compare SEGDEF, GRPDEF,
    PUBDEF, EXTDEF and FIXUPP with maps and linker padding. Record failures.
 2. Recover startup, runtime, stub, stack and extender configuration. Test
    DOS4G responses and compare headers, objects, page maps and encoded
    relocation streams. Rebuild libraries where source is available and
-   document versions and provenance of retained historical inputs.
+   follow the [binary dependency policy](BINARY-DEPENDENCIES.md).
 3. Promote only after a clean checkout builds with conventional tools and
    approved libraries, without the original executable, extracted layout,
    enumerated relocation sites, targets or order, or post-link patches.

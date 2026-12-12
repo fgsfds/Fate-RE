@@ -8,7 +8,10 @@
  db %1, 0xc0 | (%2 << 3) | %3
 %endmacro
 BITS 32
-ORG 0x64340
+%ifidn __OUTPUT_FORMAT__,obj
+segment _TEXT public align=16 class=CODE use32
+global vlineasm1_
+%endif
 
 vlineasm1_:
 	push ebp

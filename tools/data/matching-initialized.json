@@ -1,6 +1,6 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "initialized_data_bytes": 95547,
+  "initialized_data_bytes": 95525,
   "bss_initialized_coverage": 0,
   "final_linked_placement_verified": false,
   "complete_original_modules": 0,
@@ -345,14 +345,6 @@
       "payload_sha256": "38723a2e5e8a17aa7950dc008209944e898f69a7bd10a23c839d341e935fd5ca",
       "raw_offset": "0xb2a10",
       "ds_offset": "0x17410"
-    },
-    {
-      "kind": "graphics font descriptor defaults",
-      "binary": "graphics_font_descriptor_defaults.bin",
-      "bytes": 14,
-      "payload_sha256": "e7ecebbc590bc88b3761fa6cd03d749f87463dabb67021a5c6768c25ec68b3f2",
-      "raw_offset": "0xb414e",
-      "ds_offset": "0x18b4e"
     },
     {
       "kind": "HMI status messages",
@@ -829,15 +821,6 @@
       "raw_offset": "0xae2f0",
       "ds_offset": "0x12cf0",
       "le_targets": 1
-    },
-    {
-      "kind": "graphics font descriptors",
-      "binary": "graphics_font_descriptors.bin",
-      "bytes": 8,
-      "payload_sha256": "2ef263cdee453facd7758dfaaafa60bf3be77f2fd2fae763600f441c2769e253",
-      "raw_offset": "0xb4146",
-      "ds_offset": "0x18b46",
-      "le_targets": 2
     },
     {
       "kind": "HMI status message pointers",
