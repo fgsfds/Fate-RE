@@ -33,6 +33,22 @@ def shared_call_object(marked=False, *, callee=b'callee', relocated=True, addend
 
 
 class MarkerRetryTests(unittest.TestCase):
+    def test_branch_to_mov_inside_test_immediate(self):
+        body = bytes.fromhex('75 02 66 a9 89 cf 07 c3')
+        def tagged(code):
+            return object_with_code(b'\xf1' + code[:-1] + b'\xf4\xc3')
+
+        plain = object_with_code(body)
+        self.assertEqual(compare(plain, tagged(body), 'test')[:2], (8, 7))
+        for changed in ('75 03 66 a9 89 cf 07 c3', '75 02 66 a9 89 ce 07 c3',
+                        '75 00 66 a9 89 cf 07 c3'):
+            with self.assertRaises((ValueError, KeyError)):
+                compare(plain, tagged(bytes.fromhex(changed)), 'test')
+        other = bytes.fromhex('75 02 66 a9 89 ce 07 c3')
+        with self.assertRaises((ValueError, KeyError)):
+            compare(object_with_code(other), tagged(other), 'test')
+
+
     def test_duplicate_cleanup_only_split_in_retry(self):
         source = ('extern void leave(void);\n#pragma aux leave = "pop ebp" modify exact [];\n'
                   'void f(void) {\n    leave();\n    leave();\n}\n')

@@ -83,7 +83,7 @@ check_float_integer_conversions {exe} | fltint u32float i32float flttrunc fltwid
 check_spawn_fpu_callbacks {exe} | spnfpu
 check_mouse_binding {exe} | mouseact
 check_mouse_button_menu {exe} {build}/mousebtn.obj | mousebtn
-check_string_search {exe} | strfind rtstrchr
+check_string_search {exe} {build}/strfind.obj | strfind rtstrchr
 check_board_5_script {exe} {build}/board5.obj | board5
 check_board_7_script {exe} {build}/board7.obj | board7
 check_level_script_dispatch {exe} {build}/brdsp.obj | brdsp

@@ -124532,7 +124532,7 @@
     {
       "symbol": "strstr_",
       "object": "strfind.obj",
-      "object_sha256": "a83665970946e4969805fa80a4ae2a8b9c11436567e8bece519b9a330762385c",
+      "object_sha256": "d5a19cde9998b53128877a08c108739e81e494fa9fb3ce29f34abb758e067977",
       "sha256": "171be38107a07f478f46485f7b5d88044ead4db1ef28a95470bef8d3c5200f35",
       "raw_offset": "0x8851b",
       "loaded_address": "0x62f1b",

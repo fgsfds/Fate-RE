@@ -12,7 +12,7 @@ from unicorn.x86_const import (
 )
 
 from check_start_hook import image
-from verify_c_leaf import FUNCTION_ADDRESSES
+from verify_c_leaf import FUNCTION_ADDRESSES, bind_leaf_details
 
 HAYSTACK, NEEDLE = 0x3fa000, 0x3fb000
 STACK, STOP = 0x3ff000, 0x3fff00
@@ -35,6 +35,11 @@ CASES = (
     (b'\xff\xfe', b'\xfe', 1),
     (b'a\xff\xfe', b'\xff\xfe', 1),
     (b'a\0z', b'z', None),
+    (b'abababac', b'ababac', 2),
+    (b'abc', b'abc\0def', 0),
+    (b'abcde', b'def', None),
+    (b'xy' * 8 + b'xz', b'xyz', None),
+    (b'xy' * 8 + b'xz', b'xyxz', 14),
 )
 
 
@@ -71,7 +76,14 @@ def check(memory, haystack, needle, match):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
-    memory = image(parser.parse_args().executable.read_bytes())
+    parser.add_argument('obj', type=Path)
+    args = parser.parse_args()
+    exe = args.executable.read_bytes()
+    start = FUNCTION_ADDRESSES['strstr_']
+    code, refs = bind_leaf_details(args.obj.read_bytes(), 'strstr_', {}, address=start)
+    assert not refs and len(code) == 194 and exe[start + 0x25600:start + 0x25600 + 194] == code
+    memory = image(exe)
+    assert memory[start:start + len(code)] == code
     for case in CASES:
         check(memory, *case)
     print(f'PASS: {len(CASES)} near-string search scenarios')

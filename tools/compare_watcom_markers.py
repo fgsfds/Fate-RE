@@ -253,6 +253,19 @@ def branch_target_pair(ordinary, marked, symbol, base, probe, before, after,
             and probe.positions.get(after, len(probe.instructions)) < len(probe.instructions)):
         return base.positions[before] == probe.positions[after]
 
+    # Watcom can skip MOV EDI,ECX by consuming its two bytes as the
+    # immediate of TEST AX,imm16. Both paths rejoin at the next instruction.
+    # Prove the exact two decodings at the same inline instruction index.
+    if before not in base.positions and after not in probe.positions:
+        i = base.positions.get(before - 2)
+        if (i is not None and i == probe.positions.get(after - 2)
+                and i + 1 < len(base.instructions) and probe.inline[i]
+                and i not in base.references and i not in probe.references):
+            a, b = base.instructions[i], probe.instructions[i]
+            if (a.address == before - 2 and b.address == after - 2
+                    and a.bytes == b.bytes == bytes.fromhex('66 a9 89 cf')):
+                return True
+
     def owner(blob, span, address, is_marked, tables):
         absolute = (span.offset + address) & 0xffffffff
         offset, name = max((item for item in span.publics if item[0] <= absolute), default=(0, None))
