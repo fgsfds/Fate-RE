@@ -528,6 +528,48 @@ in the complete CODE matches against the game. The separate production
 in nine objects, including the floating sprite and terminal callers
 outside this link. These results overlap the existing production counts.
 
+### Teleport and board saving control
+
+The `--teleports` control extends the [sequence link](#sequence-and-diagnostic-control).
+Use matching-decomp 2.5.32 or later. Its `omf-candidates --with-data`
+option checks references and separately compiled providers in one scan.
+The host supplies unlinked state and callbacks. The animation count now
+comes from the initialized table. Build supplies `saveboard_`, collision,
+angle and sector routines. The two terminal distance calls use Watcom
+`labs_`. The map proves the provider in this test image. An identical
+`abs_` body leaves the game's historical library assignment open.
+
+```powershell
+python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --teleports
+python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --teleports --reference work/reference.exe
+```
+
+Both commands produced 310,735 bytes with SHA-256
+`0c9342ed2fe0a51be54a49175096c073a974fc5bbc749ba3850367ce568ce7b8`.
+WLINK wrote 10,502 LE records at 10,495 sites. The map corroborates
+26 game CODE objects, four Build objects and three game DATA objects.
+The CODE scan checks 10,766 OMF bindings, 493 public definitions and
+699 referenced names. The three DATA objects add 31 public definitions.
+
+| New object | WLINK trial | Game | Match |
+| --- | ---: | ---: | --- |
+| `telterm.obj` | `0x19244` | `0x13d9f` | 334 bytes and 29 bindings |
+| `savboard.obj` | `0x19392` | `0x13eed` | 349 bytes and 33 bindings |
+| `spawnpos.obj` | `0x194ef` | `0x2e5fc` | 507 bytes and 18 bindings |
+| `telepdst.obj` | `0x196ea` | `0x2e7f7` | 501 bytes and 26 bindings |
+| `termdata.obj` | DATA + `0xad0` | DATA + `0x3e04` | 3,864 bytes and 11 public offsets |
+
+The first two functions are adjacent in both images, as are the last
+two. The scan resolves all six record fields to the terminal array
+and the board writer's counter to `_animatecnt`. Both map loaders use
+that same counter in the trial. Their layouts still differ in the game.
+
+The 26 game CODE objects contribute 39,000 bytes to the trial. Twenty
+match complete CODE segments in the game, totaling 26,983 bytes. The
+two map loaders, three motion modules and sequence starter remain
+partial comparisons. The three DATA objects match 5,324 initialized
+bytes. These results overlap the production source totals.
+
 ## Reproducing the library survey
 
 Use the same plugin for this optional verification. Each binary

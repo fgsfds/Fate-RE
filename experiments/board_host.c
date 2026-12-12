@@ -23,7 +23,11 @@ short frame_old_angle[16];
 short activation_sprite_count, board_state_7deca, activation_sprite_index[4097];
 unsigned char activation_counter[4097];
 unsigned char message_length, board_state_3d02, input_mode;
+#ifdef TELEPORT_CONTROL
+long numinterpolations, startofdynamicinterpolations;
+#else
 long animatecnt, numinterpolations, startofdynamicinterpolations;
+#endif
 long *curipos[1024], oldipos[1024], bakipos[1024];
 long input_read_index, input_frame, received_write_index;
 Input frame_current_input[16];

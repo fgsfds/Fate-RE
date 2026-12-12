@@ -128,8 +128,40 @@ short object_sequence_definitions[256][60];
 """
 
 
-def build(watcom, external, doors=False, actors=False, pickups=False, boards=False, motion=False, frames=False, sequences=False):
-    require(sum((doors, actors, pickups, boards, motion, frames, sequences)) <= 1, 'Select one control at a time')
+TELEPORT_MODULES = {
+    'telterm': 'teleport_terminals', 'savboard': 'save_board_sprites',
+    'spawnpos': 'find_spawn_position', 'telepdst': 'resolve_teleport_destination',
+}
+TELEPORT_NAMES = {
+    'telterm': {
+        'absolute_long': 'labs', 'current_level': 'current_board', 'moving_sprite_count': 'listed_sprite_count',
+        'terminal_projectiles': 'projectile_list', 'remove_engine_sprite': 'deletesprite',
+        'terminal_special_case': 'loop_exit',
+    },
+    'savboard': {
+        'first_player_sprite': 'player_sprite', 'holding_sprite': 'map_mode', 'actor_sprite': 'actor_sprite_index',
+        'restore_addresses': 'animateptr', 'restore_values': 'animategoal', 'save_build_map': 'saveboard',
+    },
+}
+
+TELEPORT_HOST = """\
+long destination_x, destination_y, terminal_special_counter;
+short float_sprite_count, destination_entry;
+unsigned char destination_level;
+void apply_terminal_special_case(void) {}
+unsigned char actor_active[501], actor_level[501];
+long saved_actor_positions[501][3], *animateptr[1024], animategoal[1024];
+short saved_actor_lotag[501];
+const char save_error[] = "save", teleport_sound_name[] = "teleport";
+void play_positioned_sound(const char *name, int hz, int gain, long *x, long *y, int follow) {}
+"""
+
+
+def build(watcom, external, doors=False, actors=False, pickups=False, boards=False,
+          motion=False, frames=False, sequences=False, teleports=False):
+    require(sum((doors, actors, pickups, boards, motion, frames, sequences, teleports)) <= 1,
+            'Select one control at a time')
+    sequences = sequences or teleports
     frames = frames or sequences
     motion = motion or frames
     boards = boards or motion
@@ -154,6 +186,9 @@ def build(watcom, external, doors=False, actors=False, pickups=False, boards=Fal
     if sequences:
         extra = '#define SEQUENCE_CONTROL\n' + extra + SEQUENCE_HOST
         shutil.copyfile(ROOT / 'src/fate/seqctx.h', d / 'seqctx.h')
+    if teleports:
+        extra = '#define TELEPORT_CONTROL\n' + extra + TELEPORT_HOST
+        shutil.copyfile(ROOT / 'src/fate/terminal.h', d / 'terminal.h')
     (d / 'host.c').write_text(HOST + extra, encoding='ascii')
     sources = {'tick': 'faketimerhandler'}
     if doors:
@@ -174,10 +209,13 @@ def build(watcom, external, doors=False, actors=False, pickups=False, boards=Fal
         sources.update(wanim='weapon_animation', framedat='level_animation_data')
     if sequences:
         sources.update(SEQUENCE_MODULES, seqtexts='sequence_messages')
+    if teleports:
+        sources.update(TELEPORT_MODULES, termdata='terminal_and_inventory_defaults')
     for dest, source in sources.items():
         path = ROOT / f'src/fate/{source}.c'
-        if motion and (dest in MOTION_MODULES or dest == 'wanim' or dest in SEQUENCE_NAMES):
-            macros = {'event': EVENT_NAMES, 'wanim': FRAME_NAMES, **SEQUENCE_NAMES}.get(dest, MOTION_NAMES)
+        if motion and (dest in MOTION_MODULES or dest == 'wanim' or dest in SEQUENCE_NAMES or dest in TELEPORT_NAMES):
+            overrides = {'event': EVENT_NAMES, 'wanim': FRAME_NAMES, **SEQUENCE_NAMES, **TELEPORT_NAMES}
+            macros = overrides.get(dest, MOTION_NAMES)
             # The engine exports sprite and sector. Preserve local variables
             # with those names by changing only the external spelling.
             aliases = ''.join(f'#pragma aux {key} "_{value}";\n' if value in ('sprite', 'sector')
@@ -200,36 +238,40 @@ def build(watcom, external, doors=False, actors=False, pickups=False, boards=Fal
     return d
 
 
-def scalar_table(d, rekit, path, link_map, name, size):
+def scalar_table(d, rekit, path, link_map, name, size, *, paired=None, count=10):
     """Locate one complete scalar block independently of any CODE placement."""
     blob = d / name
-    extra = ['--wlink-map', link_map] if link_map else []
-    scan = report(rekit, 'omf-candidates', path, blob, '--object', '2', '--data',
-                  '--fold-case', *extra)
-    source, = scan['inputs']
+    if paired is None:
+        extra = ['--wlink-map', link_map] if link_map else []
+        scan = report(rekit, 'omf-candidates', path, blob, '--object', '2', '--data',
+                      '--fold-case', *extra)
+        require(scan['object_kind'] == 'data', 'Expected DATA scan')
+    else:
+        scan = paired
+    source, = (row for row in scan['inputs'] if Path(row['path']) == blob)
     match, = source['matches']
     placement, = match['placements']
-    require(scan['object_kind'] == 'data' and source['data_object'] == 2
+    require(source['data_object'] == 2
             and match['sha256'] == sha(blob.read_bytes())
             and match['literal_bytes'] == match['segment']['size'] == size
             and not placement['bindings'], f'Expected one initialized scalar block in {name}')
     if link_map:
-        require(placement['wlink']['supported'] and scan['wlink_map']['public_names'] == 10,
+        require(placement['wlink']['supported'] and (paired is not None or scan['wlink_map']['public_names'] == count),
                 f'Missing DATA map evidence for {name}')
     base = placement['offset']
     publics = {p['name']: base + p['offset'] for p in match['publics']
                if p['segment'] == match['segment']['segment'] and not p['local']}
-    require(len(publics) == len(set(publics.values())) == 10, f'Duplicate or missing {name} publics')
+    require(len(publics) == len(set(publics.values())) == count, f'Duplicate or missing {name} publics')
     return dict(object=blob.name, sha256=match['sha256'], data_bytes=size, offset=base,
                 publics=publics, map=scan.get('wlink_map'))
 
 
-def sequence_tables(d, rekit, path, link_map, code):
+def sequence_tables(d, rekit, path, link_map, code, *, paired=None):
     """Verify the data provider independently of the CODE placements."""
     sys.path.insert(0, str(ROOT / 'tools'))
     from verify_sequence_messages import CONSUMERS, SIZE, check_consumer, verify
 
-    row = scalar_table(d, rekit, path, link_map, 'seqtexts.obj', SIZE)
+    row = scalar_table(d, rekit, path, link_map, 'seqtexts.obj', SIZE, paired=paired)
     publics = row['publics']
     require(set(publics) == {sym for names in CONSUMERS.values() for sym in names},
             'Missing diagnostic definitions')
@@ -252,13 +294,14 @@ def sequence_tables(d, rekit, path, link_map, code):
         if actual:
             check_consumer(unit, (d / key).read_bytes())
             used[key] = actual
-    require(sum(map(len, used.values())) == (8 if link_map else 5), 'Diagnostic reference count')
+    expected = (8 if link_map else 5) + int('telterm.obj' in code)
+    require(sum(map(len, used.values())) == expected, 'Diagnostic reference count')
     return dict(row, consumers=used)
 
 
-def frame_tables(d, rekit, path, link_map, code):
+def frame_tables(d, rekit, path, link_map, code, *, paired=None):
     """Resolve both array bases from the compiled DATA object independently."""
-    row = scalar_table(d, rekit, path, link_map, 'framedat.obj', 1076)
+    row = scalar_table(d, rekit, path, link_map, 'framedat.obj', 1076, paired=paired)
     base, publics = row['offset'], row['publics']
     require(publics['_board7_trigger_sectors'] + 32 == publics['_weapon_frame_tail']
             and publics['_weapon_animations'] + 8 * 24 == base + 1076, 'Frame table layout')
@@ -291,7 +334,55 @@ def frame_tables(d, rekit, path, link_map, code):
     return dict(row, table_references=table_refs)
 
 
-def measured(d, rekit, path, link_map=None, *, doors=False, actors=False, pickups=False, boards=False, motion=False, frames=False, sequences=False):
+def terminal_tables(d, rekit, path, link_map, scan, code, rows):
+    """Cross-check independently placed DATA, including the animation count shared by board saving."""
+    sys.path.insert(0, str(ROOT / 'tools'))
+    from verify_terminal_defaults import CONSUMERS, PUBLICS, SIZE, check_consumer, verify
+
+    table = scalar_table(d, rekit, path, link_map, 'termdata.obj', SIZE, paired=scan, count=len(PUBLICS))
+    expected = {name: table['offset'] + delta for name, delta in PUBLICS}
+    require(table['publics'] == expected, 'Terminal DATA layout')
+    if not link_map:
+        check = verify(path.read_bytes(), (d / table['object']).read_bytes())
+        require(int(check['ds_offset'], 16) == table['offset'], 'Wrong terminal DATA placement')
+    for unit in CONSUMERS:
+        check_consumer(unit, (d / f'{unit}.obj').read_bytes())
+
+    # The two table consumers and the adjacent spawn/teleport pair keep
+    # their original order even though the two pairs move independently.
+    for left, right in (('telterm.obj', 'savboard.obj'), ('spawnpos.obj', 'telepdst.obj')):
+        require(rows[left]['code_address'] + rows[left]['code_bytes'] == rows[right]['code_address'],
+                f'Unexpected gap between {left} and {right}')
+    extents = {'telterm.obj': (334, 29), 'savboard.obj': (349, 33),
+               'spawnpos.obj': (507, 18), 'telepdst.obj': (501, 26)}
+    for name, layout in extents.items():
+        require((rows[name]['code_bytes'], rows[name]['references']) == layout, f'{name} extent or fixups')
+    links = scan['correlations']['data_links']
+    used = {}
+    for item in links:
+        symbol = item['symbol']
+        if symbol not in expected:
+            continue
+        provider, = item['providers']
+        source = scan['inputs'][provider['input'] - 1]
+        require(Path(source['path']).name == table['object'] and item['object'] == 2
+                and item['offset'] == expected[symbol], f'Conflicting provider for {symbol}')
+        for ref in item['references']:
+            module = Path(scan['inputs'][ref['input'] - 1]['path']).name
+            sites = [f['site'] for f in code[module]['bindings'] if f['target'].get('external') == symbol]
+            require(sites == ref['sites'], f'Operand evidence for {module} and {symbol}')
+            used.setdefault(symbol, {})[module] = sites
+    users = {'savboard.obj': 1}
+    if link_map:
+        users.update({'boardset.obj': 1, 'destload.obj': 1})
+    require({name: {k: len(v) for k, v in calls.items()} for name, calls in used.items()} ==
+            {'_animatecnt': users, '_teleport_terminals': {'telterm.obj': 6}}, 'Terminal DATA consumers')
+    return dict(table, consumers=used)
+
+
+def measured(d, rekit, path, link_map=None, *, doors=False, actors=False, pickups=False, boards=False,
+             motion=False, frames=False, sequences=False, teleports=False):
+    sequences = sequences or teleports
     frames = frames or sequences
     motion = motion or frames
     boards = boards or motion
@@ -313,15 +404,22 @@ def measured(d, rekit, path, link_map=None, *, doors=False, actors=False, pickup
         game.append('wanim.obj')
     if sequences:
         game.extend(key + '.obj' for key in SEQUENCE_MODULES if link_map is not None or key != 'startseq')
+    if teleports:
+        game.extend(key + '.obj' for key in TELEPORT_MODULES)
     modules = (*game, *BUILD)
-    map_option = ['--wlink-map', link_map] if link_map is not None else []
+    scan_options = ['--wlink-map', link_map] if link_map is not None else []
+    if teleports:
+        for name in ('termdata.obj', 'seqtexts.obj', 'framedat.obj'):
+            scan_options.extend(['--with-data', '2', d / name])
     scan = report(rekit, 'omf-candidates', path, *(d / key for key in modules),
-                  '--companions', '--fold-case', *map_option)
+                  '--companions', '--fold-case', *scan_options)
     require(not scan['correlations']['conflicts'] and not scan['correlations']['competing_starts'],
             'Conflicting Build symbols or placements')
     definitions, references, rows, positions = {}, {}, {}, {}
     code = data = virtual = 0
-    for key, source in zip(modules, scan['inputs'], strict=True):
+    paired = scan if teleports else None
+    require(len(scan['inputs']) == len(modules) + (3 if teleports else 0), 'Unexpected input count')
+    for key, source in zip(modules, scan['inputs'][:len(modules)], strict=True):
         require(len(source['matches']) == 1, f'{key} CODE not found')
         match, = source['matches']
         pos, = match['placements']
@@ -366,7 +464,7 @@ def measured(d, rekit, path, link_map=None, *, doors=False, actors=False, pickup
         rows[key] = dict(sha256=match['sha256'], code_address=pos['address'], code_bytes=unit['size'],
                          references=len(pos['bindings']), companions=pos['companions'])
         if key == 'wanim.obj':
-            rows[key]['tables'] = frame_tables(d, rekit, path, link_map, pos)
+            rows[key]['tables'] = frame_tables(d, rekit, path, link_map, pos, paired=paired)
     require((code, data, virtual) == (132731, 2688, 1107510), 'Unexpected Build coverage')
     totals = (457, 435)
     if doors:
@@ -398,7 +496,7 @@ def measured(d, rekit, path, link_map=None, *, doors=False, actors=False, pickup
         if sequences:
             totals = (489, 677) if link_map is not None else (483, 562)
             game_bytes, records = (37309, 10660) if link_map is not None else (25292, 9812)
-            rows['add.obj']['messages'] = sequence_tables(d, rekit, path, link_map, positions)
+            rows['add.obj']['messages'] = sequence_tables(d, rekit, path, link_map, positions, paired=paired)
             if link_map is not None:
                 for name in ('start_sequence_', 'add_listed_sprite_', 'remove_listed_sprite_',
                              '_sprite', '_sector', '_tilesizy'):
@@ -407,6 +505,14 @@ def measured(d, rekit, path, link_map=None, *, doors=False, actors=False, pickup
                 require(starter['code_bytes'] == 1025 and starter['references'] == 65
                         and starter['code_address'] + 1025 == rows['advance.obj']['code_address'],
                         'Unexpected sequence starter layout')
+        if teleports:
+            totals = (493, 699) if link_map is not None else (487, 597)
+            game_bytes += 1691
+            records += 106
+            rows['telterm.obj']['tables'] = terminal_tables(d, rekit, path, link_map, scan, positions, rows)
+            for symbol in ('saveboard_', 'deletesprite_', 'krand_', 'inside_', 'pushmove_', '_wall', '_sector',
+                           'updatesector_', 'getangle_', 'report_game_error_'):
+                require(definitions[symbol] == references[symbol], f'Wrong teleport provider {symbol}')
         require(sum(rows[key]['code_bytes'] for key in game) == game_bytes, 'Motion game coverage')
         require(sum(row['references'] for row in rows.values()) == records, 'Motion fixup count')
         if link_map is not None:
@@ -425,21 +531,24 @@ def measured(d, rekit, path, link_map=None, *, doors=False, actors=False, pickup
         require(definitions[symbol] == references[symbol], f'Wrong internal target {symbol}')
     if link_map is not None:
         proof = scan['wlink_map']
-        require(not proof['unsupported_inputs'] and proof['supported_placements'] == len(modules)
-                and (proof['public_names'], proof['referenced_names']) == totals, 'WLINK map evidence')
+        require(not proof['unsupported_inputs'] and proof['supported_placements'] == len(scan['inputs'])
+                and proof['public_names'] == totals[0] + (31 if teleports else 0)
+                and proof['referenced_names'] == totals[1], 'WLINK map evidence')
         if actors:
             require(definitions['_palette'][1] + 768 == definitions['_sector'][1], 'Palette/sector adjacency')
             require(sum(row['references'] for row in rows.values()) == 7979, 'Actor fixup count')
     else:
         outside = {k: v for k, v in references.items() if k not in definitions}
         check_other_symbols(d, rekit, path, scan['base'], outside,
-                            doors=doors, actors=actors, pickups=pickups, boards=boards, motion=motion, frames=frames, sequences=sequences)
+                            doors=doors, actors=actors, pickups=pickups, boards=boards,
+                            motion=motion, frames=frames, sequences=sequences, teleports=teleports)
     print(f'{path.name}: {code} Build CODE, {data} stored DATA, {virtual} virtual BSS, '
           f'{len(definitions)} public definitions, {len(references)} referenced names')
     return rows
 
 
-def check_other_symbols(d, rekit, path, code_base, outside, *, doors=False, actors=False, pickups=False, boards=False, motion=False, frames=False, sequences=False):
+def check_other_symbols(d, rekit, path, code_base, outside, *, doors=False, actors=False, pickups=False, boards=False,
+                        motion=False, frames=False, sequences=False, teleports=False):
     """Only used after linking, against the pinned reference."""
     sys.path.insert(0, str(ROOT / 'tools'))
     from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES
@@ -458,8 +567,8 @@ def check_other_symbols(d, rekit, path, code_base, outside, *, doors=False, acto
                 if name in outside:
                     pos = 1, base + pub['offset']
                     require(established.setdefault(name, pos) == pos, f'Inconsistent runtime name {name}')
-    external_count = (162 if sequences else 158 if frames else 142 if motion else 139 if boards else
-                      129 if pickups else 73 if actors else 57 if doors else 47)
+    external_count = (194 if teleports else 162 if sequences else 158 if frames else 142 if motion else
+                      139 if boards else 129 if pickups else 73 if actors else 57 if doors else 47)
     require(len(outside) == external_count, 'Unexpected external names')
     for name, address in outside.items():
         require(established.get(aliases.get(name, name)) == address, f'Wrong reference target {name}')
@@ -709,7 +818,9 @@ def runtime_providers(d, rekit, path, *, boards=False, motion=False):
                 corroborated=hits, unresolved=unresolved)
 
 
-def verify(d, rekit, reference=None, doors=False, actors=False, pickups=False, boards=False, motion=False, frames=False, sequences=False):
+def verify(d, rekit, reference=None, doors=False, actors=False, pickups=False, boards=False,
+           motion=False, frames=False, sequences=False, teleports=False):
+    sequences = sequences or teleports
     frames = frames or sequences
     motion = motion or frames
     boards = boards or motion
@@ -724,7 +835,10 @@ def verify(d, rekit, reference=None, doors=False, actors=False, pickups=False, b
         records, digest = (7084, '435f6987740ccd80676a3b4c9cfbc9210fc23e0b4bc41c2c363ee30dc75f60c9')
     if boards:
         records, digest = (7610, '97e55dc972f3a684d3caf718f41467b2fd5ff7d96e9eb026ee948f03a9398514')
-    if sequences:
+    if teleports:
+        records, digest = (10502, '0c9342ed2fe0a51be54a49175096c073a974fc5bbc749ba3850367ce568ce7b8')
+        require(summary['unique_sites'] == 10495 and image.stat().st_size == 310735, 'Teleport layout')
+    elif sequences:
         records, digest = (10422, '8fdddb3437d04ceb9b59b5290a8424b3f6b859569242f48153455e9ac14a7604')
         require(summary['unique_sites'] == 10410 and image.stat().st_size == 301751, 'Sequence layout')
     elif frames:
@@ -736,7 +850,8 @@ def verify(d, rekit, reference=None, doors=False, actors=False, pickups=False, b
     require(not summary['issues'] and summary['records'] == records, 'Unexpected control fixups')
     require(summary['sha256'] == digest, 'Unexpected control output')
     linked = measured(d, rekit, image, d / 'engine.map',
-                      doors=doors, actors=actors, pickups=pickups, boards=boards, motion=motion, frames=frames, sequences=sequences)
+                      doors=doors, actors=actors, pickups=pickups, boards=boards,
+                      motion=motion, frames=frames, sequences=sequences, teleports=teleports)
     if doors:
         require(linked['door.obj']['references'] == 170, 'Unexpected door fixup count')
     audit = dict(control=summary, linked=linked)
@@ -747,7 +862,8 @@ def verify(d, rekit, reference=None, doors=False, actors=False, pickups=False, b
         from compare_exe import TARGET_SHA256
         require(sha(reference.read_bytes()) == TARGET_SHA256, 'Wrong comparison image')
         original = measured(d, rekit, reference, doors=doors, actors=actors, pickups=pickups,
-                            boards=boards, motion=motion, frames=frames, sequences=sequences)
+                            boards=boards, motion=motion, frames=frames, sequences=sequences,
+                            teleports=teleports)
         if boards:
             audit["board_comparison"] = check_boards(d, rekit, reference, linked)
         if motion:
@@ -766,6 +882,9 @@ def verify(d, rekit, reference=None, doors=False, actors=False, pickups=False, b
         if frames:
             require(original['wanim.obj']['tables']['sha256'] == linked['wanim.obj']['tables']['sha256'],
                     'Frame DATA object drift')
+        if teleports:
+            require(original['telterm.obj']['tables']['sha256'] == linked['telterm.obj']['tables']['sha256'],
+                    'Terminal DATA object drift')
         audit.update(target_sha256=TARGET_SHA256, reference=original)
     (d / 'build-comparison.json').write_text(json.dumps(audit, indent=2) + '\n', encoding='ascii')
 
@@ -777,6 +896,8 @@ if __name__ == '__main__':
     parser.add_argument('rekit', type=Path)
     parser.add_argument('--reference', type=Path, help='Optional post-link comparison only')
     extra = parser.add_mutually_exclusive_group()
+    extra.add_argument('--teleports', action='store_true',
+                       help='Include terminal and board saving, spawn, teleport destinations and their data')
     extra.add_argument('--sequences', action='store_true',
                        help='Extend the frame control with object sequences and diagnostic arrays')
     extra.add_argument('--frames', action='store_true',
@@ -792,6 +913,7 @@ if __name__ == '__main__':
     extra.add_argument('--doors', action='store_true',
                        help='Also compile sector activation, animation and interpolation')
     args = parser.parse_args()
-    modes = (args.doors, args.actors, args.pickups, args.boards, args.motion, args.frames, args.sequences)
+    modes = (args.doors, args.actors, args.pickups, args.boards, args.motion, args.frames,
+             args.sequences, args.teleports)
     stage_dir = build(args.watcom, args.objects, *modes)
     verify(stage_dir, args.rekit, args.reference, *modes)
