@@ -2,8 +2,33 @@
 
 Byte-identical reconstruction of the October 18, 1996 DOS demo of Fate.
 
+**AI disclosure** — AI performed the entire restoration of this demo.
+The original game and engine are the work of their credited authors.
+
+The `main` branch tracks the ongoing C restoration. The
+[`assembly` branch](https://github.com/fgsfds/Fate-RE/tree/assembly) preserves
+the earlier assembly reconstruction.
+
+## Restoration progress
+
+The rebuilt executable matches **all 741,347 bytes** of the original demo,
+including all 23,359 LE relocations. The C restoration is still in progress.
+
+| Attribution | Bytes | Share of code segment |
+| --- | ---: | ---: |
+| Compiler-generated instructions | 302,737 | 73.012% |
+| Inline assembly in C objects | 20,376 | 4.914% |
+| Standalone assembly | 90,028 | 21.712% |
+| Unattributed instructions and tables | 1,498 | 0.361% |
+
+Assembly accounts for **26.627%** of the 414,639-byte code segment,
+including inline assembly and 6,174 bytes of tables in assembly files.
+See the [restoration report](docs/C-RESTORATION-PROGRESS.md) for the
+measurement details and unresolved ranges.
+
+## Documentation
+
 - [Exact build and verification](docs/EXACT-BUILD.md)
-- [Current C restoration status](docs/C-RESTORATION-PROGRESS.md)
 - [Unresolved compiler attempts](docs/C-RESTORATION-ATTEMPTS.md)
 - [Matching assembly to C and validating the result](docs/RESTORATION-WORKFLOW.md#choosing-a-matching-c-implementation)
 - [Executable layout and dependency evidence](docs/RECONSTRUCTION.md)
@@ -11,6 +36,8 @@ Byte-identical reconstruction of the October 18, 1996 DOS demo of Fate.
 - [START dispatcher and hook](docs/START-HOOK.md)
 - [wcdatool and wdump verification](docs/WCDATOOL-FULL.md)
 - [Watcom 10.5 compiler recovery](docs/WATCOM-105-RECOVERY.md)
+
+## Licenses and assets
 
 License references include [BUILDLIC.TXT](BUILDLIC.TXT) and
 [GPL-2.0.TXT](GPL-2.0.TXT). For the bundled tools, see the
