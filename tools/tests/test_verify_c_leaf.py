@@ -519,27 +519,33 @@ class CompiledLeaf(unittest.TestCase):
 
 
 class BoardLoaderLeaves(unittest.TestCase):
-    def test_contexts_cover_the_whole_destination_loader(self):
+    def test_contexts_cover_both_board_loaders(self):
         import board_loader
+        import board_setup
+        for module in (board_loader, board_setup):
+            with self.subTest(module=module.__name__):
+                self.check_placements(module)
+
+    def check_placements(self, module):
         from verify_c_suite import OBJECT_NAMES
         from verify_c_leaf import LEAF_CONTEXT_SHA256, LEAF_CONTEXT_RECORD_SHA256
         cursor = 0
         used = set()
-        for symbol, unit, start, position, size in board_loader.placements():
-            public, total, digest = board_loader.PUBLICS[unit]
+        for symbol, unit, start, position, size in module.placements():
+            public, total, digest = module.PUBLICS[unit]
             self.assertEqual(start, cursor)
             self.assertGreater(size, 0)
             self.assertGreaterEqual(position, 0)
             self.assertLessEqual(position + size, total)
             self.assertEqual(OBJECT_NAMES[symbol], unit)
-            self.assertEqual(LEAVES[symbol], (0x4c02a + start, size))
+            self.assertEqual(LEAVES[symbol], (0x25600 + module.ENTRY + start, size))
             self.assertEqual(LEAF_CODE_SLICES[symbol], (public, position, position + size, total))
             self.assertEqual(LEAF_CONTEXT_SHA256[public], digest)
-            self.assertEqual(LEAF_CONTEXT_RECORD_SHA256[public], board_loader.RECORDS[public])
+            self.assertEqual(LEAF_CONTEXT_RECORD_SHA256[public], module.RECORDS[public])
             cursor += size
             used.add(unit)
-        self.assertEqual(cursor, 3259)
-        self.assertEqual(used, set(board_loader.PUBLICS))
+        self.assertEqual(cursor, module.LENGTH)
+        self.assertEqual(used, set(module.PUBLICS))
 
 
 class HorizontalLineSizeLeaves(unittest.TestCase):

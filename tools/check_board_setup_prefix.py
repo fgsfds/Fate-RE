@@ -1,53 +1,19 @@
-"""Check map setup resets, all sprite-tag slots and the original loader handoff."""
-import argparse
-from pathlib import Path
+"""Exercise map setup resets, all sprite-tag slots and the original loader handoff."""
 from struct import pack, unpack
-from unittest.mock import patch
+from check_fwrite_advance import subtraction_flags
 from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_HOOK_MEM_WRITE
 from unicorn.x86_const import (
     UC_X86_REG_EAX, UC_X86_REG_EBX, UC_X86_REG_ECX, UC_X86_REG_EDX,
     UC_X86_REG_ESI, UC_X86_REG_EDI, UC_X86_REG_EBP, UC_X86_REG_ESP,
     UC_X86_REG_EIP, UC_X86_REG_EFLAGS,
 )
-from check_runtime_copy_interiors import mutate_code, mutate_external
-from check_fwrite_advance import subtraction_flags
-from le_fixups import read_le_fixups, pointer_range
-from verify_c_leaf import (DATA_OFFSETS, FUNCTION_ADDRESSES, BOARD_PREFIX_PARTS, BOARD_MODE_PARTS,
-                           LEAF_SECTION_BRANCHES, bind_leaf_details, verify_leaf_relocations)
+from verify_c_leaf import DATA_OFFSETS
 
-BASE, RAW, PREFIX, DATA, STACK = 0x27a8c, 0x4d08c, 148, 0x80000, 0x3ff000
+BASE, PREFIX, DATA, STACK = 0x27a8c, 148, 0x80000, 0x3ff000
 LOAD_MAP, FAILURE, SUCCESS = 0x49f89, 0x27b25, 0x27b5e
 SPRITES, COUNT, STRIDE = DATA+0x2040a0, 4096, 44
 SAVED = (UC_X86_REG_EBX,UC_X86_REG_ECX,UC_X86_REG_EDX,UC_X86_REG_ESI,UC_X86_REG_EDI,UC_X86_REG_EBP)
 POISON = (0x10203040,0x20304050,0x30405060,0x40506070,0x50607080,0x60708090)
-
-
-def compose(image,obj,mode_obj):
-    pointers=read_le_fixups(image)['pointers']
-    result=bytearray(image[RAW:RAW+PREFIX+5]);covered=set();sites=0
-    assert result[:9]==bytes.fromhex('53515256575583ec1c')
-    assert result[0x3e:0x44]==bytes.fromhex('8835033d0000')
-    for parts,context in ((BOARD_PREFIX_PARTS,obj),(BOARD_MODE_PARTS,mode_obj)):
-        for symbol,(a,b,at) in parts.items():
-            code,refs=bind_leaf_details(context,symbol,DATA_OFFSETS,address=BASE+at,functions=FUNCTION_ADDRESSES)
-            assert len(code)==b-a
-            verify_leaf_relocations(code,refs,pointers,BASE+at)
-            positions=set(range(at,at+len(code)))
-            assert not covered & positions
-            covered |= positions;sites += len(refs)
-            result[at:at+len(code)] = code
-    assert covered==set(range(9,PREFIX)) and len(covered)==139
-    assert sites==15 and len(pointer_range(pointers,BASE,PREFIX))==15
-    assert result==image[RAW:RAW+PREFIX+5], 'Placed map setup prefix differs'
-    return bytes(result)
-
-
-def relocated(image,code):
-    result=bytearray(code)
-    for site,target in pointer_range(read_le_fixups(image)['pointers'],BASE,len(code)).items():
-        assert target>=DATA
-        result[site:site+4]=pack('<I',target)
-    return bytes(result)
 
 
 def exercise(code,status,filename,cleanup=8,post_extra=False,post_maps=False):
@@ -178,54 +144,6 @@ def exercise(code,status,filename,cleanup=8,post_extra=False,post_maps=False):
             assert cpu.mem_read(address-8,count*2+16)==b'leftleft'+after+b'edgeedge'
 
 
-def check(image,obj,mode_obj):
-    body=compose(image,obj,mode_obj)
-    original=relocated(image,image[RAW:RAW+PREFIX+5]);restored=relocated(image,body)
-    cases=tuple((status,name) for status in (-1,0,7) for name in (0x3512ab,0x36abf1))
-    for case in cases:
-        for code in (original,restored): exercise(code,*case)
-    for corrupted in (mutate_code(obj,0,0x52),mutate_code(obj,9,0x88),
-                      mutate_code(obj,0x3e,0x89),mutate_code(obj,155,0xcb),
-                      mutate_external(obj,b'_input_mode',b'_input_mood')):
-        try: compose(image,corrupted,mode_obj)
-        except ValueError as error:
-            assert str(error) in ('Compiler private context digest differs','Compiler context fixup records differ'),str(error)
-        else: raise AssertionError('Private map context mutation accepted')
-    total,placed,targets=LEAF_SECTION_BRANCHES['prepare_loaded_board_prefix_']
-    for site in targets:
-        for field in (1,2):
-            wrong=dict(targets);entry=list(wrong[site]);entry[field]+=1;wrong[site]=tuple(entry)
-            with patch.dict(LEAF_SECTION_BRANCHES,{'prepare_loaded_board_prefix_':(total,placed,wrong)}):
-                try: compose(image,obj,mode_obj)
-                except (AssertionError,ValueError) as error:
-                    assert str(error)==('Section branch compiler target differs' if field==1 else 'Placed map setup prefix differs'),str(error)
-                else: raise AssertionError('Incorrect map branch metadata accepted')
-    with patch.dict(DATA_OFFSETS,{'_board_hitag_field':DATA_OFFSETS['_board_hitag_field']+2}):
-        try: compose(image,obj,mode_obj)
-        except ValueError as error: assert str(error).startswith('Original LE relocation sites or targets differ'),str(error)
-        else: raise AssertionError('Incorrect sprite tag DATA target accepted')
-    try: exercise(restored,*cases[0],cleanup=4)
-    except AssertionError: pass
-    else: raise AssertionError('Wrong loader RET cleanup escaped oracle')
-    for corrupted in (mutate_code(mode_obj,0,0x89),mutate_code(mode_obj,6,0xcb),
-                      mutate_external(mode_obj,b'_input_mode',b'_input_mood')):
-        try: compose(image,obj,corrupted)
-        except ValueError as error:
-            assert str(error) in ('Compiler private context digest differs','Compiler context fixup records differ'),str(error)
-        else: raise AssertionError('Private mode context mutation accepted')
-    with patch.dict(DATA_OFFSETS,{'_input_mode':DATA_OFFSETS['_input_mode']+1}):
-        try: compose(image,obj,mode_obj)
-        except ValueError as error: assert str(error).startswith('Original LE relocation sites or targets differ'),str(error)
-        else: raise AssertionError('Incorrect mode DATA target accepted')
-    mode=restored[0x3e:0x44]
-    exercise_mode(mode)
-    wrong=bytearray(mode);assert wrong[1]==0x35;wrong[1]=0x25
-    try: exercise_mode(bytes(wrong))
-    except AssertionError: pass
-    else: raise AssertionError('AH mode-store mutation escaped oracle')
-    print(f'PASS:139 native bytes,15 typed LE,{len(cases)} original/C resets of4096 sprites,ordered stores and RET8,8 mode projections,16 negatives; loader modeled')
-
-
 def exercise_mode(code):
     registers=(UC_X86_REG_EAX,UC_X86_REG_EBX,UC_X86_REG_ECX,UC_X86_REG_EDX,
                UC_X86_REG_ESI,UC_X86_REG_EDI,UC_X86_REG_EBP,UC_X86_REG_ESP)
@@ -242,9 +160,43 @@ def exercise_mode(code):
         assert cpu.mem_read(DATA+0x3d03-8,17)==b'leftleft'+bytes(((value>>8)&255,))+b'edgeedge'
 
 
+STORES=(('board_actor_map_store_',0x27b97,'_actor_sprite_index',501,UC_X86_REG_EDX,UC_X86_REG_EDI),
+        ('board_sprite_map_store_',0x27bbf,'_sprite_actor_index',4096,UC_X86_REG_ESI,UC_X86_REG_EDX))
 
-if __name__=='__main__':
-    parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('executable',type=Path);parser.add_argument('object',type=Path)
-    parser.add_argument('mode_object',type=Path)
-    args=parser.parse_args();check(args.executable.read_bytes(),args.object.read_bytes(),args.mode_object.read_bytes())
+
+def exercise_store(code,spec):
+    _symbol,entry,name,count,index_reg,value_reg=spec
+    registers=(UC_X86_REG_EAX,UC_X86_REG_EBX,UC_X86_REG_ECX,UC_X86_REG_EDX,
+               UC_X86_REG_ESI,UC_X86_REG_EDI,UC_X86_REG_EBP,UC_X86_REG_ESP)
+    for index in (0,1,count//2,count-1):
+        for value in (0,1,32767,-32768,-1):
+            cpu=Uc(UC_ARCH_X86,UC_MODE_32);cpu.mem_map(0,0x400000);cpu.mem_write(entry,code)
+            address=DATA+DATA_OFFSETS[name]
+            before=bytes((i*13+41)%251+1 for i in range(count*2));expected=bytearray(before)
+            expected[index*2:index*2+2]=pack('<h',value)
+            cpu.mem_write(address-8,b'leftleft'+before+b'edgeedge')
+            state={r:0x11223344+i*0x1010101 for i,r in enumerate(registers)}
+            state[index_reg]=index;state[value_reg]=value&0xffffffff;state[UC_X86_REG_ESP]=STACK
+            for reg,initial in state.items():cpu.reg_write(reg,initial)
+            cpu.reg_write(UC_X86_REG_EFLAGS,0xad7)
+            cpu.emu_start(entry,entry+8,count=1)
+            assert all(cpu.reg_read(reg)==initial for reg,initial in state.items())
+            assert cpu.reg_read(UC_X86_REG_EFLAGS)==0xad7
+            assert cpu.mem_read(address-8,count*2+16)==b'leftleft'+expected+b'edgeedge'
+
+
+def check(memory, reject):
+    native = memory[BASE:0x27bdc]
+    for status in (-1, 0, 7):
+        for filename in (0x3512ab, 0x36abf1):
+            exercise(native, status, filename, post_extra=True, post_maps=True)
+    reject(exercise, native, -1, 0x3512ab, cleanup=4)
+    mode = native[0x3e:0x44]
+    exercise_mode(mode)
+    reject(exercise_mode, mode[:1] + b'\x25' + mode[2:])
+    for spec in STORES:
+        entry = spec[1]
+        store = memory[entry:entry + 8]
+        exercise_store(store, spec)
+        change = 0x34 if spec == STORES[0] else 0x1c
+        reject(exercise_store, store[:2] + bytes([change]) + store[3:], spec)

@@ -1,41 +1,14 @@
-"""Check final board-state spans with an independent ordered-access model."""
-import argparse
-from pathlib import Path
+"""Exercise final board-state spans with an independent ordered-access model."""
 from struct import pack
-from unittest.mock import patch
+import board_final_state_model as model
 from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_HOOK_MEM_READ,UC_HOOK_MEM_WRITE,UC_MEM_WRITE
 from unicorn.x86_const import *
-import board_final_state_model as model
-from le_fixups import read_le_fixups
-from check_runtime_copy_interiors import mutate_code,mutate_external
-from verify_c_leaf import BOARD_FINAL_PARTS,BOARD_FINAL_VALUE_PARTS,DATA_OFFSETS,FUNCTION_ADDRESSES,LEAF_SECTION_BRANCHES,bind_leaf_details,verify_leaf_relocations
-from verify_c_suite import verify_group_layout
+
 BASE=0x28503;BODY_END=0x28706;END=0x28710;DATA=0x80000;STACK=0x3ff000;STOP=0x10000
 SAVED=(UC_X86_REG_EBX,UC_X86_REG_ECX,UC_X86_REG_EDX,UC_X86_REG_ESI,UC_X86_REG_EDI,UC_X86_REG_EBP)
 SAVE_VALUES=tuple(0x10203040+i*0x1010101 for i in range(6))
 RETURNS={model.INIT_CRUSH:0x2850f,model.ACTIVATE_CRUSH:0x2851d,model.FINALIZE:0x286ea}
 
-
-def compose(image,algorithm,values):
-    verify_group_layout(algorithm,522,[('prepare_board_final_state_',0)])
-    verify_group_layout(values,524,[('board_final_values_context_',0)])
-    result=bytearray(image[BASE+0x25600:END+0x25600]);seen=set();sites=0;pointers=read_le_fixups(image)['pointers']
-    for blob,parts in ((algorithm,BOARD_FINAL_PARTS),(values,BOARD_FINAL_VALUE_PARTS)):
-        for name,(a,b,at) in parts.items():
-            code,refs=bind_leaf_details(blob,name,DATA_OFFSETS,address=BASE+at,functions=FUNCTION_ADDRESSES)
-            verify_leaf_relocations(code,refs,pointers,BASE+at)
-            positions=set(range(at,at+len(code)));assert not seen&positions;seen|=positions;sites+=len(refs)
-            result[at:at+len(code)]=code
-    assert len(seen)==173 and sites==15,(len(seen),sites)
-    assert result==image[BASE+0x25600:END+0x25600],'Placed final state differs'
-    return bytes(result)
-
-
-def mapped(image,code):
-    result=bytearray(code)
-    for site,target in read_le_fixups(image)['pointers'].items():
-        if BASE<=site<END:result[site-BASE:site-BASE+4]=pack('<I',target)
-    return bytes(result)
 
 def exercise(code,initial,stubs,cleanup=0,clobber_final=False,clobber_activation=False,force_df=False):
  expected,eax,trace=model.expected_events(initial,stubs)
@@ -110,58 +83,69 @@ def boundary_case(wall_count,capacity=False):
     return initial,{model.INIT_CRUSH:init,model.ACTIVATE_CRUSH:activate,model.FINALIZE:finalize}
 
 
-def check(image,algorithm,values):
-    code=compose(image,algorithm,values);native=mapped(image,code);original=mapped(image,image[BASE+0x25600:END+0x25600])
-    cases=(model.fixture(),boundary_case(0),boundary_case(-1),boundary_case(8192,True));events=[]
-    for case in cases:
-        events.append(exercise(original,*case));assert exercise(native,*case)==events[-1]
-    negatives=0
-    for blob,is_values,offsets in ((algorithm,False,(0,0x1c0,521)),(values,True,(0x8,523))):
-        for offset in offsets:
-            bad=mutate_code(blob,offset,0xcb)
-            try:compose(image,algorithm if is_values else bad,bad if is_values else values)
-            except ValueError as error:assert str(error)=='Compiler private context digest differs',str(error)
-            else:raise AssertionError('Private final CODE mutation accepted')
-            negatives+=1
-        bad=mutate_external(blob,b'_board_final_actor_clock',b'_board_final_actor_clocm')
-        try:compose(image,algorithm if is_values else bad,bad if is_values else values)
-        except ValueError as error:assert str(error)=='Compiler context fixup records differ',str(error)
-        else:raise AssertionError('Private final OMF mutation accepted')
-        negatives+=1
-    for context in ('prepare_board_final_state_','board_final_values_context_'):
-        total,placed,targets=LEAF_SECTION_BRANCHES[context]
-        for site in targets:
-            for field in (1,2):
-                wrong=dict(targets);entry=list(wrong[site]);entry[field]+=1;wrong[site]=tuple(entry)
-                with patch.dict(LEAF_SECTION_BRANCHES,{context:(total,placed,wrong)}):
-                    try:compose(image,algorithm,values)
-                    except (AssertionError,ValueError) as error:assert str(error)==('Section branch compiler target differs' if field==1 else 'Placed final state differs'),str(error)
-                    else:raise AssertionError('Wrong final branch accepted')
-                negatives+=1
-    with patch.dict(DATA_OFFSETS,{'_board_final_current_level':DATA_OFFSETS['_board_final_current_level']+1}):
-        try:compose(image,algorithm,values)
-        except ValueError as error:assert str(error).startswith('Original LE relocation sites or targets differ'),str(error)
-        else:raise AssertionError('Wrong final DATA accepted')
-    negatives+=1
-    for name in ('init_crush_bank_','activate_initial_crushers_','finalize_board_state_'):
-        with patch.dict(FUNCTION_ADDRESSES,{name:FUNCTION_ADDRESSES[name]+1}):
-            try:compose(image,algorithm,values)
-            except AssertionError as error:assert str(error)=='Placed final state differs'
-            else:raise AssertionError('Wrong final call accepted')
-        negatives+=1
-    for kwargs in ({'cleanup':4},{'clobber_final':True},{'clobber_activation':True},{'force_df':True}):
-        try:exercise(native,*cases[0],**kwargs)
-        except AssertionError:pass
-        else:raise AssertionError('Wrong final ABI/DF escaped oracle')
-        negatives+=1
-    wrong=bytearray(native);wrong[0x1ec+1]=0x1d
-    try:exercise(bytes(wrong),*cases[0])
-    except AssertionError:pass
-    else:raise AssertionError('Wrong clock register escaped oracle')
-    negatives+=1
-    print(f'PASS:173 native bytes,15 typed LE,{len(cases)} original/C cases,{events} ordered events,wrap/high tags/list capacities/descending snapshots,owner frame/GPR/RET,{negatives} negatives; 3 callees modeled,REP retained,DF0')
+REGS=(UC_X86_REG_EAX,UC_X86_REG_EBX,UC_X86_REG_ECX,UC_X86_REG_EDX,UC_X86_REG_ESI,UC_X86_REG_EDI,UC_X86_REG_EBP,UC_X86_REG_ESP)
 
-if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__)
-    for name in ('executable','algorithm','values'):p.add_argument(name,type=Path)
-    a=p.parse_args();check(a.executable.read_bytes(),a.algorithm.read_bytes(),a.values.read_bytes())
+
+def append_cases(code):
+    count=0
+    for index in (0,8191):
+        for old in (0,2,63):
+            for seed in (1,0x7fff0001,0x80000001,0xffff0001):
+                cpu=Uc(UC_ARCH_X86,UC_MODE_32);cpu.mem_map(0,0x400000);cpu.mem_write(0x10000,code)
+                memory=bytearray(b'\xa5'*model.DATA_SIZE);memory[model.WALL_COUNT:model.WALL_COUNT+2]=pack('<h',old);cpu.mem_write(DATA,bytes(memory))
+                memory[model.WALL_COUNT:model.WALL_COUNT+2]=pack('<h',old+1);memory[model.WALL_LIST+old*2:model.WALL_LIST+old*2+2]=pack('<h',index)
+                state=(seed,index,0x22334455,0x33445566,0x44556677,0x55667788,0x66778899,STACK)
+                for reg,value in zip(REGS,state):cpu.reg_write(reg,value)
+                flags=0xad6 if index==0 else 0xad7;cpu.reg_write(UC_X86_REG_EFLAGS,flags);cpu.emu_start(0x10000,0x10000+24,count=6)
+                before=(seed&0xffff0000)|old;value=(before+1)&0xffffffff
+                expected=(value,index,state[2],old,*state[4:])
+                assert tuple(cpu.reg_read(r) for r in REGS)==expected
+                assert cpu.mem_read(DATA,len(memory))==memory
+                wanted=(flags&1)|(4 if (value&255).bit_count()%2==0 else 0)|(16 if (before&15)==15 else 0)|(64 if value==0 else 0)|(128 if value&0x80000000 else 0)|(2048 if before==0x7fffffff else 0)
+                assert cpu.reg_read(UC_X86_REG_EFLAGS)&0x8d5==wanted
+                count+=1
+    return count
+
+
+def height_cases(code):
+    count=0
+    for index in (0,4095):
+        for hindex,height in enumerate((-32768,-1,0,1,32767)):
+            for rindex,repeat in enumerate((0,1,127,255)):
+                tile=4095 if (hindex+rindex)%2 else 0;z=(0,1,0x7fffffff,0x80000000,0xffffffff)[(hindex+rindex)%5];cstat=0xffff if rindex%2 else 0
+                cpu=Uc(UC_ARCH_X86,UC_MODE_32);cpu.mem_map(0,0x400000);cpu.mem_write(0x28588,code);memory=bytearray(b'\xa5'*model.DATA_SIZE)
+                at=model.SPRITE+index*44
+                for offset,n,value in ((8,4,z),(12,2,cstat),(14,2,tile),(21,1,repeat)):
+                    memory[at+offset:at+offset+n]=value.to_bytes(n,'little')
+                memory[model.HEIGHTS+tile*2:model.HEIGHTS+tile*2+2]=pack('<h',height);cpu.mem_write(DATA,bytes(memory))
+                delta=(height*repeat*2)&0xffffffff;new_z=(z-delta)&0xffffffff;status=((delta&0xffff0000)|cstat)|0x181
+                memory[at+8:at+12]=pack('<I',new_z);memory[at+12:at+14]=pack('<H',status&0xffff)
+                state=(index*44,0x11223344,0x22334455,0x33445566,0x44556677,0x55667788,0x66778899,STACK)
+                for reg,value in zip(REGS,state):cpu.reg_write(reg,value)
+                cpu.reg_write(UC_X86_REG_EFLAGS,0xad7);cpu.emu_start(0x28588,0x285c6,count=20)
+                assert tuple(cpu.reg_read(r) for r in REGS)==(state[0],new_z,state[2],status,*state[4:])
+                assert cpu.mem_read(DATA,len(memory))==memory
+                wanted=(128 if status&0x80000000 else 0)|(4 if (status&255).bit_count()%2==0 else 0)
+                assert cpu.reg_read(UC_X86_REG_EFLAGS)&0x8c5==wanted
+                count+=1
+    return count
+
+
+def check(memory, reject):
+    native = memory[BASE:END]
+    for case in (model.fixture(), boundary_case(0), boundary_case(-1), boundary_case(8192, True)):
+        exercise(native, *case)
+    for kwargs in (dict(cleanup=4), dict(clobber_final=True), dict(clobber_activation=True),
+                   dict(force_df=True)):
+        reject(exercise, native, *model.fixture(), **kwargs)
+    wrong = bytearray(native)
+    wrong[0x1ec + 1] = 0x1d
+    reject(exercise, bytes(wrong), *model.fixture())
+
+    # Probe the count and append operations with the index already live.
+    append = memory[0x2853d:0x28543] + memory[0x28547:0x28559]
+    height = native[0x85:0xc3]
+    assert append_cases(append)
+    assert height_cases(height)
+    reject(append_cases, append[:8] + b'\xd3' + append[9:])
+    reject(height_cases, height[:0x2c] + b'\x90' + height[0x2d:])

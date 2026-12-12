@@ -1015,23 +1015,14 @@ fate/edit_save_slot_name svrfrsh /4r /s /or /bt=dos /dSAVE_NAME_REFRESH_CONTEXT
 runtime/stdio_read_items rdfbuf /4r /s /or /ms /r /bt=dos /dFREAD_BUFFER_CONTEXT
 runtime/stdio_read_items rdftxt /4r /s /or /ms /r /bt=dos /dFREAD_TEXT_CONTEXT
 runtime/stdio_read_items rdfeof /4r /s /or /ms /r /bt=dos /dFREAD_EOF_CONTEXT
-fate/prepare_loaded_board_prefix bdsetup /4r /s /or /bt=dos
-fate/prepare_loaded_board_prefix bdmode /4r /s /or /bt=dos /dBOARD_INPUT_MODE_CONTEXT
-fate/prepare_loaded_board_postload bdpost /4r /s /or /bt=dos
-fate/prepare_loaded_board_postload bdamap /4r /s /or /bt=dos /dBOARD_ACTOR_MAP_CONTEXT
-fate/prepare_loaded_board_postload bdsmap /4r /s /or /bt=dos /dSPRITE_MAP
-fate/prepare_loaded_board_postload bdplay /4r /s /or /bt=dos /dBOARD_PLAYER_CONTEXT
-fate/prepare_loaded_board_player_words bdwords /4r /s /or /bt=dos
-fate/prepare_loaded_board_initial_state bdinit /4r /s /or /bt=dos
-fate/prepare_loaded_board_initial_state bdindex /4r /s /or /bt=dos /dBOARD_INDEX_CONTEXT
-fate/prepare_loaded_board_sector_callback bdsect /4r /s /or /bt=dos
-fate/prepare_loaded_board_input_fields bdifld /4r /s /or /bt=dos
-fate/prepare_loaded_board_final_state bdfinal /4r /s /or /bt=dos
-fate/prepare_loaded_board_final_state bdvals /4r /s /or /bt=dos /dBOARD_FINAL_VALUES_CONTEXT
-fate/prepare_loaded_board_wall_scan bdwscan /4r /s /or /bt=dos
-fate/prepare_loaded_board_wall_append bdapnd /4r /s /or /bt=dos
-fate/prepare_loaded_board_sprite_adjustment bdzmath /4r /s /or /bt=dos
-fate/prepare_loaded_board_sprite_fields bdzfld /4r /s /or /bt=dos
+fate/board_setup boardset
+fate/board_setup bsslots /4r /s /or /bt=dos /dSETUP_SLOTS
+fate/board_setup bsdepth /4r /s /or /bt=dos /dSETUP_DEPTH
+fate/board_setup bswalls /4r /s /or /bt=dos /dSETUP_WALLS
+fate/board_setup bscenter /4r /s /or /bt=dos /dSETUP_CENTER
+fate/board_setup bsmode /4r /s /or /bt=dos /dSETUP_MODE
+fate/board_setup bsheight /4r /s /or /bt=dos /dSETUP_HEIGHT
+fate/board_setup bsangle /4r /s /or /bt=dos /dSETUP_ANGLE
 fate/sprite_interaction pickup
 runtime/fpu_register_handlers fpuentr
 runtime/fpu_status_store fpuwmem

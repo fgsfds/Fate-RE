@@ -1,14 +1,8 @@
-"""Check native player-loop spans against ordered state access and owner registers."""
-import argparse
-from pathlib import Path
+"""Exercise the complete player loop against ordered state access and owner registers."""
 from struct import pack,unpack
-from unittest.mock import patch
+from check_fwrite_advance import subtraction_flags
 from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_MEM_READ,UC_HOOK_MEM_WRITE,UC_MEM_WRITE
 from unicorn.x86_const import *
-from check_fwrite_advance import subtraction_flags
-from check_runtime_copy_interiors import mutate_code,mutate_external
-from le_fixups import read_le_fixups
-from verify_c_leaf import BOARD_PLAYER_PARTS,DATA_OFFSETS,FUNCTION_ADDRESSES,LEAF_SECTION_BRANCHES,bind_leaf_details,verify_leaf_relocations
 
 BASE=0x27bdc;END=0x27d05;DATA=0x80000;STACK=0x3ff000
 FIELDS={'x':0x5ad9c,'y':0x5ad5c,'z':0x5ad1c,'angle':0x6308c,'sector':0x5acfc,
@@ -18,26 +12,6 @@ FIELDS={'x':0x5ad9c,'y':0x5ad5c,'z':0x5ad1c,'angle':0x6308c,'sector':0x5acfc,
         'short_b':0x6317c,'old_horizon':0x2ca2c,'old_height':0x2cb2c,'old_angle':0x209fc,
         'presentation':0x287e90,'minimum':0x7ded8}
 SHORT={'angle','sector','previous_sector','sprite','short_a','short_b','old_angle','presentation','minimum'}
-
-def compose(image,obj):
-    result=bytearray(image[BASE+0x25600:END+0x25600]);seen=set();pointers=read_le_fixups(image)['pointers'];sites=0
-    for symbol,(a,b,at) in BOARD_PLAYER_PARTS.items():
-        address=0x27b5e+at
-        code,refs=bind_leaf_details(obj,symbol,DATA_OFFSETS,address=address,functions=FUNCTION_ADDRESSES)
-        verify_leaf_relocations(code,refs,pointers,address)
-        offset=address-BASE;covered=set(range(offset,offset+len(code)))
-        assert not seen&covered;seen|=covered;sites+=len(refs)
-        result[offset:offset+len(code)]=code
-    assert len(seen)==248 and sites==28,(len(seen),sites)
-    assert result==image[BASE+0x25600:END+0x25600],'Placed player-loop differs'
-    return bytes(result)
-
-
-def mapped(image,code):
-    result=bytearray(code)
-    for at,value in read_le_fixups(image)['pointers'].items():
-        if BASE<=at<END:result[at-BASE:at-BASE+4]=pack('<I',value)
-    return bytes(result)
 
 
 def exercise(code,width,values):
@@ -88,37 +62,70 @@ def exercise(code,width,values):
     assert cpu.reg_read(UC_X86_REG_EFLAGS)&0x8d5==subtraction_flags(16,16,0)
 
 
-def check(image,obj):
-    code=compose(image,obj);native=mapped(image,code);original=mapped(image,image[BASE+0x25600:END+0x25600])
-    cases=[(w,v) for w in (0,1,99,32767,32768,65534,65535) for v in ((-12345,67890,-8192,1536,17),(0,0,0,-32768,-1),(-2147483648,2147483647,-1,32767,0))]
-    for w,v in cases:
-        for version in (original,native):exercise(version,w,v)
-    negatives=0
-    for corrupt in (mutate_code(obj,0x98,0x88),mutate_code(obj,474,0xcb),mutate_external(obj,b'_frame_old_angle',b'_frame_old_anglf')):
-        try:compose(image,corrupt)
-        except ValueError as e:assert str(e) in ('Compiler private context digest differs','Compiler context fixup records differ'),str(e)
-        else:raise AssertionError('Private player context mutation accepted')
-        negatives+=1
-    total,placed,targets=LEAF_SECTION_BRANCHES['board_player_context_']
-    for site in targets:
-        for field in (1,2):
-            wrong=dict(targets);entry=list(wrong[site]);entry[field]+=1;wrong[site]=tuple(entry)
-            with patch.dict(LEAF_SECTION_BRANCHES,{'board_player_context_':(total,placed,wrong)}):
-                try:compose(image,obj)
-                except (AssertionError,ValueError) as e:assert str(e)==('Section branch compiler target differs' if field==1 else 'Placed player-loop differs'),str(e)
-                else:raise AssertionError('Wrong player branch accepted')
-            negatives+=1
-    with patch.dict(DATA_OFFSETS,{'_frame_old_height':DATA_OFFSETS['_frame_old_height']+4}):
-        try:compose(image,obj)
-        except ValueError as e:assert str(e).startswith('Original LE relocation sites or targets differ'),str(e)
-        else:raise AssertionError('Wrong old-height DATA accepted')
-    negatives+=1
-    wrong=bytearray(native);wrong[0x27c26-BASE+1]=0x14
-    try:exercise(bytes(wrong),*cases[0])
-    except AssertionError:pass
-    else:raise AssertionError('Wrong zero register escaped oracle')
-    negatives+=1
-    print(f'PASS:248 native player bytes,28 typed LE,{len(cases)} original/C cases,16 slots,ordered reads/writes,whole DATA canaries,owner frame/registers,{negatives} negatives; 49 partial-register bytes retained ASM')
+def projections(memory):
+    registers=(UC_X86_REG_EAX,UC_X86_REG_EBX,UC_X86_REG_ECX,UC_X86_REG_EDX,UC_X86_REG_ESI,UC_X86_REG_EDI,UC_X86_REG_EBP,UC_X86_REG_ESP)
+    cases=0
+    # Entry, instruction size and expected partial-register operation.
+    for at, size, op in (
+        (0x27c5d, 6, 'mode'),
+        (0x27c71, 8, 'sprite'),
+        (0x27c6a, 7, 'width'),
+        (0x27c79, 1, 'next_width'),
+        (0x27ce3, 6, 'angle'),
+        (0x27ce9, 8, 'old_angle'),
+        (0x27cf1, 2, 'index'),
+    ):
+        code = memory[at:at + size]
+        tests=(0,1,0x7fffffff,0x80000000,0xffffffff) if op in ('next_width','index') else (0,1,0x12345678,0xffff0000,0xffffffff)
+        if op=='sprite':tests=(0,1,32767,0xffff8000,0xffffffff)
+        for index in (0,1,15):
+            for value in tests:
+                cpu=Uc(UC_ARCH_X86,UC_MODE_32);cpu.mem_map(0,0x400000)
+                cpu.mem_write(at, code)
+                state={r:(0x11223344+i*0x1010101)&0xffffffff for i,r in enumerate(registers)};state[UC_X86_REG_ESP]=STACK
+                before=b'\xa5'*0x290000;expected=bytearray(before);cpu.mem_write(DATA,before)
+                initial_flags=0xad7 if index==0 else 0xad6
+                flags=initial_flags
+                if op=='mode':
+                    state[UC_X86_REG_EAX]=index;state[UC_X86_REG_ECX]=value;expected[0x62f1c+index]=(value>>8)&255
+                elif op=='sprite':
+                    state[UC_X86_REG_EAX]=index;state[UC_X86_REG_EDI]=value;offset=0x62f2c+index*2;expected[offset:offset+2]=pack('<H',value&0xffff)
+                elif op in ('width','angle'):
+                    reg=UC_X86_REG_EBX if op=='width' else UC_X86_REG_EAX;state[reg]=value
+                    offset=0x287e90 if op=='width' else 0x6308c;low=(index*4091+0x8001)&0xffff
+                    cpu.mem_write(DATA+offset,pack('<H',low));expected[offset:offset+2]=pack('<H',low)
+                elif op=='old_angle':
+                    state[UC_X86_REG_EDX]=index;state[UC_X86_REG_EAX]=value;offset=0x209fc+index*2;expected[offset:offset+2]=pack('<H',value&0xffff)
+                elif op=='next_width':state[UC_X86_REG_EBX]=value
+                elif op=='mode_high':state[UC_X86_REG_ECX]=value
+                elif op=='index':state[UC_X86_REG_EDX]=value
+                else:raise AssertionError(op)
+                final=dict(state)
+                if op in ('width','angle'):final[reg]=(value&0xffff0000)|low
+                elif op=='index':final[UC_X86_REG_EAX]=value
+                elif op=='mode_high':final[UC_X86_REG_ECX]=(value&0xffff00ff)|0x300
+                elif op=='next_width':
+                    result=(value+1)&0xffffffff;final[UC_X86_REG_EBX]=result
+                    flags=(flags&~0x8d4)|(4 if (result&255).bit_count()%2==0 else 0)|(16 if (value&15)==15 else 0)|(64 if result==0 else 0)|(128 if result&0x80000000 else 0)|(2048 if value==0x7fffffff else 0)
+                for reg,v in state.items():cpu.reg_write(reg,v)
+                cpu.reg_write(UC_X86_REG_EFLAGS,initial_flags);cpu.emu_start(at,at+len(code),count=3)
+                assert all(cpu.reg_read(r)==v for r,v in final.items()),op
+                assert cpu.reg_read(UC_X86_REG_EFLAGS)&0x8d5==flags&0x8d5,op
+                assert cpu.mem_read(DATA,len(expected))==expected,op
+                cases+=1
+    return cases
 
-if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('executable',type=Path);p.add_argument('object',type=Path);a=p.parse_args();check(a.executable.read_bytes(),a.object.read_bytes())
+
+def check(memory, reject):
+    native = memory[BASE:END]
+    for width in (0, 1, 99, 32767, 32768, 65534, 65535):
+        for values in ((-12345, 67890, -8192, 1536, 17), (0, 0, 0, -32768, -1),
+                       (-2147483648, 2147483647, -1, 32767, 0)):
+            exercise(native, width, values)
+    assert projections(memory) == 105
+    wrong = bytearray(native)
+    wrong[0x27c26 - BASE + 1] = 0x14
+    reject(exercise, bytes(wrong), 0, (-12345, 67890, -8192, 1536, 17))
+    bad = bytearray(memory)
+    bad[0x27c5d + 1] = 0x88
+    reject(projections, bytes(bad))

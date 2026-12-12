@@ -32326,211 +32326,18 @@ LEAF_CONTEXT_SHA256['fread_eof_context_'] = 'c4f1773396ef940ac29539552fee8980a01
 LEAF_CONTEXT_RECORDS['fread_eof_context_'] = {'fixups': [], 'flat_groups': []}
 
 
-# Short-field views preserve the 44-byte sprite stride. Only the reset/load
-# body borrows the original owner frame's index at SP+4. Register-only moves
-# preserve volatile access order; loop CMP defines the branch's live flags.
-DATA_OFFSETS.update({'_board_state_3d02':0x3d02, '_second_player_selection':0x770c0,
-                     '_board_hitag_field':0x2040c8, '_board_lotag_field':0x2040c6,
-                     '_board_extra_field':0x2040ca})
-BOARD_PREFIX_PARTS = {
-    'board_prefix_filename_': (0x7, 0x9, 0x9),
-    'board_prefix_globals_': (0xb, 0x38, 0xb),
-    'board_prefix_clear_dh_': (0x3c, 0x3e, 0x38),
-    'board_prefix_reset_index_': (0x38, 0x3c, 0x3a),
-    'board_prefix_loop_entry_': (0x44, 0x46, 0x44),
-    'board_prefix_tag_stride_': (0x4c, 0x4f, 0x46),
-    'board_prefix_tag_zero_': (0x46, 0x48, 0x49),
-    'board_prefix_tag_index_': (0x48, 0x4c, 0x4b),
-    'board_prefix_tags_and_load_': (0x4f, 0x94, 0x4f),
-}
-for _symbol, (_a, _b, _at) in BOARD_PREFIX_PARTS.items():
-    LEAVES[_symbol] = (0x4d08c + _at, _b - _a)
-    LEAF_CODE_SLICES[_symbol] = ('prepare_loaded_board_prefix_', _a, _b, 156)
-FUNCTION_ADDRESSES['prepare_loaded_board_prefix_'] = 0x27a8c
-LEAF_CONTEXT_SHA256['prepare_loaded_board_prefix_'] = '75305d3a73522740b604880a36ee37fafefb03019547581e767cf0c6651789dd'
-LEAF_CONTEXT_RECORDS['prepare_loaded_board_prefix_'] = {'fixups': [[1, 22, 4, 9, False, [1, 2], [2, 1], 0, '_message_length'], [1, 28, 4, 9, False, [1, 2], [2, 2], 0, '_board_state_3d02'], [1, 34, 4, 9, False, [1, 2], [2, 3], 0, '_randomseed'], [1, 40, 4, 9, False, [1, 2], [2, 4], 0, '_restore_count'], [1, 46, 4, 9, False, [1, 2], [2, 5], 0, '_selection'], [1, 52, 4, 9, False, [1, 2], [2, 6], 0, '_second_player_selection'], [1, 64, 4, 9, False, [1, 2], [2, 7], 0, '_input_mode'], [1, 82, 4, 9, False, [1, 2], [2, 8], 0, '_board_hitag_field'], [1, 90, 4, 9, False, [1, 2], [2, 9], 0, '_board_lotag_field'], [1, 101, 4, 9, False, [1, 2], [2, 10], 0, '_board_extra_field'], [1, 117, 4, 9, False, [1, 2], [2, 11], 0, '_player_sector'], [1, 122, 4, 9, False, [1, 2], [2, 12], 0, '_player_z'], [1, 127, 4, 9, False, [1, 2], [2, 13], 0, '_player_y'], [1, 132, 4, 9, False, [1, 2], [2, 14], 0, '_player_angle'], [1, 137, 4, 9, False, [1, 2], [2, 15], 0, '_player_x'], [1, 144, 4, 9, True, [1, 2], [2, 16], 0, 'load_map_']], 'flat_groups': [2]}
-LEAF_SECTION_BRANCHES['prepare_loaded_board_prefix_'] = (156, 148, {
-    0x44: (b'\xeb', 0x69, 0x69),
-    0x72: (b'|', 0x46, 0x46),
+# Globals shared by the startup and destination loaders.
+DATA_OFFSETS.update({
+    '_board_state_3d02': 0x3d02, '_second_player_selection': 0x770c0,
+    '_board_state_630bc': 0x630bc, '_board_state_62edc': 0x62edc,
+    '_board_state_6304c': 0x6304c, '_board_state_6317c': 0x6317c,
+    '_board_not_found_message': 0x4cc, '_board_door_limit_message': 0x4dd,
 })
-
-
-# A full-word union view exposes DH without a shifted/stack byte argument.
-BOARD_MODE_PARTS = {'board_input_mode_store_': (0,6,0x3e)}
-LEAVES['board_input_mode_store_'] = (0x4d0ca,6)
-LEAF_CODE_SLICES['board_input_mode_store_'] = ('board_input_mode_context_',0,6,7)
-LEAF_CONTEXT_SHA256['board_input_mode_context_'] = '47513fdd6c462daab55881d4a1939552a65a2481006fcefdb1ec8782293144cb'
-LEAF_CONTEXT_RECORDS['board_input_mode_context_'] = {'fixups': [[1, 2, 4, 9, False, [1, 2], [2, 1], 0, '_input_mode']], 'flat_groups': [2]}
-
-
-# The old-index copy is placed on the body edge, before ESI becomes zero.
-# CMP defines the loop's flags; only SP+4 is borrowed from the owner frame.
-DATA_OFFSETS.update({'_board_state_630bc': 405692, '_board_state_62edc': 405212, '_board_state_6304c': 405580, '_board_state_6317c': 405884})
-BOARD_EXTRA_PARTS = {
-    'board_post_extra_entry_': (0xb, 0x13, 0x0),
-    'board_post_extra_backup_': (0x2a, 0x2c, 0x8),
-    'board_post_extra_clear_': (0x13, 0x26, 0xa),
-    'board_post_extra_index_': (0x26, 0x2a, 0x1d),
-    'board_post_extra_check_': (0x2c, 0x34, 0x21),
-}
-for _symbol, (_a, _b, _at) in BOARD_EXTRA_PARTS.items():
-    LEAVES[_symbol] = (0x4d15e + _at, _b - _a)
-    LEAF_CODE_SLICES[_symbol] = ('prepare_loaded_board_postload_', _a, _b, 453)
-FUNCTION_ADDRESSES['prepare_loaded_board_postload_'] = 0x27b5e
-LEAF_CONTEXT_SHA256['prepare_loaded_board_postload_'] = '25dabd2625fe267816eeca1e0f2edc22c0e113732e9cadb97417501336025f51'
-LEAF_CONTEXT_RECORDS['prepare_loaded_board_postload_'] = {'fixups': [[1, 27, 4, 9, False, [1, 2], [2, 1], 0, '_board_extra_field'], [1, 76, 4, 9, False, [1, 2], [2, 2], 0, '_actor_sprite_index'], [1, 118, 4, 9, False, [1, 2], [2, 3], 0, '_sprite_actor_index'], [1, 146, 4, 9, True, [1, 2], [2, 4], 0, 'restore_board_actor_sprites_'], [1, 167, 4, 9, False, [1, 2], [2, 5], 0, '_player_x'], [1, 174, 4, 9, False, [1, 2], [2, 6], 0, '_player_angle'], [1, 185, 4, 9, False, [1, 2], [2, 7], 0, '_status_right_tenths'], [1, 192, 4, 9, False, [1, 2], [2, 5], 0, '_player_x'], [1, 200, 4, 9, False, [1, 2], [2, 6], 0, '_player_angle'], [1, 209, 4, 9, False, [1, 2], [2, 8], 0, '_board_state_630bc'], [1, 216, 4, 9, False, [1, 2], [2, 9], 0, '_frame_player_height'], [1, 227, 4, 9, False, [1, 2], [2, 10], 0, '_board_state_62edc'], [1, 233, 4, 9, False, [1, 2], [2, 11], 0, '_player_y'], [1, 240, 4, 9, False, [1, 2], [2, 12], 0, '_player_sector'], [1, 247, 4, 9, False, [1, 2], [2, 11], 0, '_player_y'], [1, 255, 4, 9, False, [1, 2], [2, 12], 0, '_player_sector'], [1, 263, 4, 9, False, [1, 2], [2, 13], 0, '_frame_previous_sector'], [1, 269, 4, 9, False, [1, 2], [2, 14], 0, '_player_mode'], [1, 277, 4, 9, False, [1, 2], [2, 15], 0, '_player_horizon'], [1, 288, 4, 9, False, [1, 2], [2, 16], 0, '_presentation_width'], [1, 296, 4, 9, False, [1, 2], [2, 17], 0, '_player_sprite'], [1, 304, 4, 9, False, [1, 2], [2, 18], 0, '_player_z'], [1, 312, 4, 9, False, [1, 2], [2, 19], 0, '_status_minimum_width'], [1, 318, 4, 9, False, [1, 2], [2, 5], 0, '_player_x'], [1, 325, 4, 9, False, [1, 2], [2, 20], 0, '_frame_old_x'], [1, 331, 4, 9, False, [1, 2], [2, 11], 0, '_player_y'], [1, 338, 4, 9, False, [1, 2], [2, 18], 0, '_player_z'], [1, 345, 4, 9, False, [1, 2], [2, 21], 0, '_frame_old_y'], [1, 351, 4, 9, False, [1, 2], [2, 18], 0, '_player_z'], [1, 361, 4, 9, False, [1, 2], [2, 22], 0, '_board_state_6304c'], [1, 368, 4, 9, False, [1, 2], [2, 23], 0, '_frame_old_z'], [1, 374, 4, 9, False, [1, 2], [2, 15], 0, '_player_horizon'], [1, 382, 4, 9, False, [1, 2], [2, 24], 0, '_board_state_6317c'], [1, 389, 4, 9, False, [1, 2], [2, 25], 0, '_frame_old_horizon'], [1, 395, 4, 9, False, [1, 2], [2, 9], 0, '_frame_player_height'], [1, 402, 4, 9, False, [1, 2], [2, 26], 0, '_frame_old_height'], [1, 411, 4, 9, False, [1, 2], [2, 6], 0, '_player_angle'], [1, 420, 4, 9, False, [1, 2], [2, 27], 0, '_frame_old_angle']], 'flat_groups': [2]}
-LEAF_SECTION_BRANCHES['prepare_loaded_board_postload_'] = (453,41,{
-    0x11: (b'\xeb', 0x26, 0x1d),
-    0x32: (b'|', 0x13, 0x8),
+FUNCTION_ADDRESSES.update({
+    'initialize_board_sprite_state_': 0x2e52b, 'register_pan_sector_': 0x11f94,
+    'init_crush_bank_': 0x3fe1b, 'activate_initial_crushers_': 0x40268,
+    'finalize_board_state_': 0x34211,
 })
-
-
-# EDI already holds -1; the private SI cache and EAX index mirror are unplaced.
-# The dedicated C store takes the real EDX index and EDI value directly.
-BOARD_ACTOR_CONTROL_PARTS = {
-    'board_actor_map_init_': (0x34, 0x3f, 0x29),
-    'board_actor_map_jump_': (0x43, 0x45, 0x34),
-    'board_actor_map_next_': (0x45, 0x48, 0x36),
-    'board_actor_map_index_': (0x50, 0x54, 0x41),
-    'board_actor_map_load_': (0x54, 0x58, 0x45),
-    'board_actor_map_check_': (0x5a, 0x62, 0x49),
-}
-for _symbol, (_a, _b, _at) in BOARD_ACTOR_CONTROL_PARTS.items():
-    LEAVES[_symbol] = (0x4d15e+_at,_b-_a)
-    LEAF_CODE_SLICES[_symbol] = ('prepare_loaded_board_postload_',_a,_b,453)
-_size,_placed,_branches=LEAF_SECTION_BRANCHES['prepare_loaded_board_postload_']
-LEAF_SECTION_BRANCHES['prepare_loaded_board_postload_'] = (_size,81,{**_branches,
-    0x43: (b'\xeb', 0x54, 0x45),
-    0x60: (b'~', 0x45, 0x36),
-})
-# The EDX literal is independent of the zero index store. The next value stays
-# in EBP across the real store; the private EAX mirror is not needed by the owner.
-BOARD_SPRITE_CONTROL_PARTS = {
-    'board_sprite_map_zero_': (0x62,0x64,0x51),
-    'board_sprite_map_value_': (0x68,0x6d,0x53),
-    'board_sprite_map_init_': (0x64,0x68,0x58),
-    'board_sprite_map_jump_': (0x6d,0x6f,0x5c),
-    'board_sprite_map_next_': (0x6f,0x72,0x5e),
-    'board_sprite_map_index_': (0x7a,0x7e,0x69),
-    'board_sprite_map_load_': (0x7e,0x82,0x6d),
-    'board_sprite_map_check_': (0x84,0x8c,0x71),
-    'board_restore_actors_call_': (0x91,0x96,0x79),
-}
-for _symbol,(_a,_b,_at) in BOARD_SPRITE_CONTROL_PARTS.items():
-    LEAVES[_symbol]=(0x4d15e+_at,_b-_a)
-    LEAF_CODE_SLICES[_symbol]=('prepare_loaded_board_postload_',_a,_b,453)
-_size,_placed,_branches=LEAF_SECTION_BRANCHES['prepare_loaded_board_postload_']
-LEAF_SECTION_BRANCHES['prepare_loaded_board_postload_']=(_size,126,{**_branches,
-    0x6d:(b'\xeb',0x7e,0x6d),
-    0x8a:(b'|',0x6f,0x5e),
-})
-BOARD_ACTOR_STORE_PARTS = {'board_actor_map_store_':(0,8,0)}
-LEAVES['board_actor_map_store_'] = (0x4d197,8)
-LEAF_CODE_SLICES['board_actor_map_store_'] = ('board_actor_map_context_',0,8,9)
-LEAF_CONTEXT_SHA256['board_actor_map_context_'] = '79c451f214c8facf6e18b10c0d224ae9ec6ed09ebd159c31d7965a7c8d37ec49'
-LEAF_CONTEXT_RECORDS['board_actor_map_context_'] = {'fixups': [[1, 4, 4, 9, False, [1, 2], [2, 1], 0, '_actor_sprite_index']], 'flat_groups': [2]}
-BOARD_SPRITE_STORE_PARTS = {'board_sprite_map_store_':(0,8,0)}
-LEAVES['board_sprite_map_store_'] = (0x4d1bf,8)
-LEAF_CODE_SLICES['board_sprite_map_store_'] = ('board_sprite_map_context_',0,8,9)
-LEAF_CONTEXT_SHA256['board_sprite_map_context_'] = 'a5f61e9b8b1133428c5a11870d42eb14a07b9750e325f3040f692aa6ada0f865'
-LEAF_CONTEXT_RECORDS['board_sprite_map_context_'] = {'fixups': [[1, 4, 4, 9, False, [1, 2], [2, 1], 0, '_sprite_actor_index']], 'flat_groups': [2]}
-
-
-# Player values are constrained at actual accesses, leaving EAX unscaled.
-# Private status/height spills, index mirror and mismatching partial-register
-# operations stay unplaced; retained ASM supplies their original owner behavior.
-BOARD_PLAYER_PARTS = {'board_player_zero_': (150, 152, 126), 'board_player_status_': (140, 145, 128), 'board_player_init_': (156, 160, 133), 'board_player_jump_': (164, 169, 137), 'board_player_height_': (169, 174, 142), 'board_player_inputs_': (178, 193, 147), 'board_player_first_fields_': (193, 229, 164), 'board_player_unassigned_': (236, 241, 209), 'board_player_sector_fields_': (245, 286, 214), 'board_player_horizon_': (296, 303, 261), 'board_player_previous_fields_': (325, 430, 284), 'board_player_increment_': (437, 438, 405), 'board_player_index_': (446, 454, 406), 'board_player_check_': (456, 465, 414)}
-for _symbol,(_a,_b,_at) in BOARD_PLAYER_PARTS.items():
-    LEAVES[_symbol]=(0x4d15e+_at,_b-_a)
-    LEAF_CODE_SLICES[_symbol]=('board_player_context_',_a,_b,475)
-FUNCTION_ADDRESSES['board_player_context_']=0x27b5e
-LEAF_CONTEXT_SHA256['board_player_context_']='7ae8069faabe01a4a486cc93f53fc046b1e0e436d3f808f59a71a898c09cf69b'
-LEAF_CONTEXT_RECORDS['board_player_context_']={'fixups': [[1, 27, 4, 9, False, [1, 2], [2, 1], 0, '_board_extra_field'], [1, 76, 4, 9, False, [1, 2], [2, 2], 0, '_actor_sprite_index'], [1, 118, 4, 9, False, [1, 2], [2, 3], 0, '_sprite_actor_index'], [1, 146, 4, 9, True, [1, 2], [2, 4], 0, 'restore_board_actor_sprites_'], [1, 180, 4, 9, False, [1, 2], [2, 5], 0, '_player_x'], [1, 187, 4, 9, False, [1, 2], [2, 6], 0, '_player_angle'], [1, 196, 4, 9, False, [1, 2], [2, 7], 0, '_status_right_tenths'], [1, 203, 4, 9, False, [1, 2], [2, 5], 0, '_player_x'], [1, 211, 4, 9, False, [1, 2], [2, 6], 0, '_player_angle'], [1, 218, 4, 9, False, [1, 2], [2, 8], 0, '_board_state_630bc'], [1, 225, 4, 9, False, [1, 2], [2, 9], 0, '_frame_player_height'], [1, 232, 4, 9, False, [1, 2], [2, 10], 0, '_board_state_62edc'], [1, 247, 4, 9, False, [1, 2], [2, 11], 0, '_player_y'], [1, 254, 4, 9, False, [1, 2], [2, 12], 0, '_player_sector'], [1, 261, 4, 9, False, [1, 2], [2, 11], 0, '_player_y'], [1, 269, 4, 9, False, [1, 2], [2, 12], 0, '_player_sector'], [1, 277, 4, 9, False, [1, 2], [2, 13], 0, '_frame_previous_sector'], [1, 292, 4, 9, False, [1, 2], [2, 14], 0, '_player_mode'], [1, 299, 4, 9, False, [1, 2], [2, 15], 0, '_player_horizon'], [1, 306, 4, 9, False, [1, 2], [2, 16], 0, '_presentation_width'], [1, 318, 4, 9, False, [1, 2], [2, 17], 0, '_player_sprite'], [1, 327, 4, 9, False, [1, 2], [2, 18], 0, '_player_z'], [1, 334, 4, 9, False, [1, 2], [2, 19], 0, '_status_minimum_width'], [1, 340, 4, 9, False, [1, 2], [2, 5], 0, '_player_x'], [1, 349, 4, 9, False, [1, 2], [2, 20], 0, '_frame_old_x'], [1, 355, 4, 9, False, [1, 2], [2, 11], 0, '_player_y'], [1, 362, 4, 9, False, [1, 2], [2, 18], 0, '_player_z'], [1, 369, 4, 9, False, [1, 2], [2, 21], 0, '_frame_old_y'], [1, 375, 4, 9, False, [1, 2], [2, 18], 0, '_player_z'], [1, 383, 4, 9, False, [1, 2], [2, 22], 0, '_board_state_6304c'], [1, 390, 4, 9, False, [1, 2], [2, 23], 0, '_frame_old_z'], [1, 396, 4, 9, False, [1, 2], [2, 15], 0, '_player_horizon'], [1, 404, 4, 9, False, [1, 2], [2, 24], 0, '_board_state_6317c'], [1, 411, 4, 9, False, [1, 2], [2, 25], 0, '_frame_old_horizon'], [1, 417, 4, 9, False, [1, 2], [2, 9], 0, '_frame_player_height'], [1, 426, 4, 9, False, [1, 2], [2, 26], 0, '_frame_old_height'], [1, 433, 4, 9, False, [1, 2], [2, 6], 0, '_player_angle'], [1, 442, 4, 9, False, [1, 2], [2, 27], 0, '_frame_old_angle']], 'flat_groups': [2]}
-LEAF_SECTION_BRANCHES['board_player_context_']=(475,423,{0xa4:(b'\xe9',0x1c2,0x19a),0x1cb:(b'\x0f\x8c',0xa9,0x8e)})
-
-# Full-word C contracts retain low-byte/word projections and upper bits.
-BOARD_PLAYER_WORD_PUBLICS = [('board_player_mode_context_', 0), ('board_player_sprite_context_', 7), ('board_width_read_context_', 16), ('board_width_next_context_', 24), ('board_angle_read_context_', 26), ('board_angle_store_context_', 33), ('board_index_restore_context_', 46)]
-BOARD_PLAYER_WORD_PARTS = {'board_player_word_scalar_mode_': ['board_player_mode_context_', 0, 6, 7, 162909], 'board_player_word_scalar_sprite_': ['board_player_sprite_context_', 0, 8, 9, 162929], 'board_player_word_scalar_width_': ['board_width_read_context_', 0, 7, 8, 162922], 'board_player_word_scalar_next_width_': ['board_width_next_context_', 0, 1, 2, 162937], 'board_player_word_scalar_angle_': ['board_angle_read_context_', 0, 6, 7, 163043], 'board_player_word_scalar_old_angle_': ['board_angle_store_context_', 3, 11, 13, 163049], 'board_player_word_scalar_index_': ['board_index_restore_context_', 0, 2, 3, 163057]}
-_board_word_records = {'fixups': [[1, 2, 4, 9, False, [1, 2], [2, 1], 0, '_player_mode'], [1, 11, 4, 9, False, [1, 2], [2, 2], 0, '_player_sprite'], [1, 19, 4, 9, False, [1, 2], [2, 3], 0, '_presentation_width'], [1, 28, 4, 9, False, [1, 2], [2, 4], 0, '_player_angle'], [1, 40, 4, 9, False, [1, 2], [2, 5], 0, '_frame_old_angle']], 'flat_groups': [2]}
-for _symbol,(_context,_a,_b,_size,_at) in BOARD_PLAYER_WORD_PARTS.items():
-    LEAVES[_symbol]=(_at+0x25600,_b-_a)
-    LEAF_CODE_SLICES[_symbol]=(_context,_a,_b,_size)
-    LEAF_CONTEXT_RECORDS[_context]=_board_word_records
-LEAF_CONTEXT_SHA256.update({'board_player_mode_context_': 'bc59022c06581338283a502fc78edf6b7870e972bf6ba428837ed186c325525e', 'board_player_sprite_context_': 'afe23bf8a2e27bb45e30e66ab2d399b29e0d4e984ce7d616719785d2b7fba192', 'board_width_read_context_': '04744bb8cc39d24695fca474d69f73e13a70a75ea0313c4f0bd4a718b7af3168', 'board_width_next_context_': 'c7ef70b464c91c66e9bd03cb687da55cf864679a5126958960baa501295527d3', 'board_angle_read_context_': '2b02bcdcc966c28cf98192d67a5c081a1b6ab2b3d0b99ff6fde7c26a888f5ce7', 'board_angle_store_context_': '8d822eaeeb4b8e62a27392003642d08697fabdb5537294de52d79768a443a86d', 'board_index_restore_context_': '9dbdd75a2520874388427ea903f2a414435e178f0eb872d390d8b5369b840f91'})
-
-BOARD_PLAYER_WORD_PUBLICS.append(('board_mode_high_byte_context_',49))
-BOARD_PLAYER_WORD_PARTS['board_player_word_scalar_mode_high_']=('board_mode_high_byte_context_',0,2,3,0x27c2d)
-LEAVES['board_player_word_scalar_mode_high_']=(0x4d22d,2)
-LEAF_CODE_SLICES['board_player_word_scalar_mode_high_']=('board_mode_high_byte_context_',0,2,3)
-LEAF_CONTEXT_SHA256['board_mode_high_byte_context_']='1b4a611b9ee0a2c0f5e45e90a092b80465653e8f470abc65e4411a6ec11e0284'
-LEAF_CONTEXT_RECORDS['board_mode_high_byte_context_']=_board_word_records
-
-# Typed phase-specific views avoid conflicting global declarations elsewhere.
-FUNCTION_ADDRESSES['initialize_board_sprite_state_']=0x2e52b
-FUNCTION_ADDRESSES['board_initial_index_context_']=0x27d05
-DATA_OFFSETS.update({'_board_init_input_read_index': 487628, '_board_init_input_frame': 487620, '_board_init_event_write_index': 15580, '_board_init_received_write_index': 15584, '_board_init_event_read_index': 15588, '_board_init_numinterpolations': 15602, '_board_init_rotate_saved_local_a': 515828, '_board_init_rotate_previous_a': 351084, '_board_init_frame_current_input': 371852, '_board_init_current_input': 371772, '_board_init_fini_table_end': 104932, '_board_init_board_state_1ba44': 113220, '_board_init_teleport_count': 515790, '_board_init_board_state_7dec4': 515780, '_board_init_board_state_7dec2': 515778, '_board_init_board_state_7dec6': 515782, '_board_init_board_state_7debe': 515774, '_board_init_rotating_sector_count': 515776, '_board_init_board_state_7debc': 515772, '_board_init_pan_sector_count': 11242, '_board_init_board_state_1ba64': 113252})
-BOARD_INITIAL_PARTS = {'initial_zero_registers_': [10, 16, 0], 'initial_queue_resets_': [20, 56, 6], 'initial_viewport_call_': [56, 61, 42], 'initial_frame_zero_': [61, 65, 49], 'initial_counter_zero_': [267, 269, 241], 'initial_counter_first_': [269, 283, 245], 'initial_counter_rest_': [285, 327, 259]}
-BOARD_INITIAL_INDEX_PARTS = {'initial_input_offset_': (100, 111, 86), 'initial_input_increment_': (117, 118, 99), 'initial_input_index_': (140, 144, 120), 'initial_input_check_': (201, 210, 181), 'initial_table_check_': (244, 259, 226)}
-for _symbol,(_a,_b,_at) in BOARD_INITIAL_PARTS.items():
-    LEAVES[_symbol]=(0x4d305+_at,_b-_a)
-    LEAF_CODE_SLICES[_symbol]=('prepare_board_initial_state_',_a,_b,349)
-LEAF_CONTEXT_SHA256['prepare_board_initial_state_']='0bd50af874ba472f33dc6d7ffffca3ee54650c108dd590f29e2ffcae5a1bc86f'
-LEAF_CONTEXT_RECORDS['prepare_board_initial_state_']={'fixups': [[1, 22, 4, 9, False, [1, 2], [2, 1], 0, '_board_init_input_read_index'], [1, 28, 4, 9, False, [1, 2], [2, 2], 0, '_board_init_input_frame'], [1, 34, 4, 9, False, [1, 2], [2, 3], 0, '_board_init_event_write_index'], [1, 40, 4, 9, False, [1, 2], [2, 4], 0, '_board_init_received_write_index'], [1, 46, 4, 9, False, [1, 2], [2, 5], 0, '_board_init_event_read_index'], [1, 52, 4, 9, False, [1, 2], [2, 6], 0, '_board_init_numinterpolations'], [1, 57, 4, 9, True, [1, 2], [2, 7], 0, 'initialize_board_sprite_state_'], [1, 71, 4, 9, False, [1, 2], [2, 8], 0, '_board_init_rotate_saved_local_a'], [1, 80, 4, 9, False, [1, 2], [2, 8], 0, '_board_init_rotate_saved_local_a'], [1, 86, 4, 9, False, [1, 2], [2, 8], 0, '_board_init_rotate_saved_local_a'], [1, 95, 4, 9, False, [1, 2], [2, 8], 0, '_board_init_rotate_saved_local_a'], [1, 113, 4, 9, False, [1, 2], [2, 9], 0, '_board_init_rotate_previous_a'], [1, 122, 4, 9, False, [1, 2], [2, 10], 0, '_board_init_frame_current_input'], [1, 129, 4, 9, False, [1, 2], [2, 11], 0, '_board_init_current_input'], [1, 140, 4, 9, False, [1, 2], [2, 9], 0, '_board_init_rotate_previous_a'], [1, 149, 4, 9, False, [1, 2], [2, 10], 0, '_board_init_frame_current_input'], [1, 158, 4, 9, False, [1, 2], [2, 11], 0, '_board_init_current_input'], [1, 165, 4, 9, False, [1, 2], [2, 9], 0, '_board_init_rotate_previous_a'], [1, 172, 4, 9, False, [1, 2], [2, 10], 0, '_board_init_frame_current_input'], [1, 179, 4, 9, False, [1, 2], [2, 11], 0, '_board_init_current_input'], [1, 187, 4, 9, False, [1, 2], [2, 9], 0, '_board_init_rotate_previous_a'], [1, 195, 4, 9, False, [1, 2], [2, 10], 0, '_board_init_frame_current_input'], [1, 205, 4, 9, False, [1, 2], [2, 11], 0, '_board_init_current_input'], [1, 234, 4, 9, False, [1, 2], [2, 12], 0, '_board_init_fini_table_end'], [1, 248, 4, 9, False, [1, 2], [2, 13], 0, '_board_init_board_state_1ba44'], [1, 272, 4, 9, False, [1, 2], [2, 14], 0, '_board_init_teleport_count'], [1, 279, 4, 9, False, [1, 2], [2, 15], 0, '_board_init_board_state_7dec4'], [1, 288, 4, 9, False, [1, 2], [2, 16], 0, '_board_init_board_state_7dec2'], [1, 295, 4, 9, False, [1, 2], [2, 17], 0, '_board_init_board_state_7dec6'], [1, 302, 4, 9, False, [1, 2], [2, 18], 0, '_board_init_board_state_7debe'], [1, 309, 4, 9, False, [1, 2], [2, 19], 0, '_board_init_rotating_sector_count'], [1, 316, 4, 9, False, [1, 2], [2, 20], 0, '_board_init_board_state_7debc'], [1, 323, 4, 9, False, [1, 2], [2, 21], 0, '_board_init_pan_sector_count'], [1, 336, 4, 9, False, [1, 2], [2, 22], 0, '_board_init_board_state_1ba64']], 'flat_groups': [2]}
-for _symbol,(_a,_b,_at) in BOARD_INITIAL_INDEX_PARTS.items():
-    LEAVES[_symbol]=(0x4d305+_at,_b-_a)
-    LEAF_CODE_SLICES[_symbol]=('board_initial_index_context_',_a,_b,338)
-LEAF_CONTEXT_SHA256['board_initial_index_context_']='2fe0766f66d1ed8506a76d2597dde299a6a17430aea47d2c0b1718142fa3f5ae'
-LEAF_CONTEXT_RECORDS['board_initial_index_context_']={'fixups': [[1, 21, 4, 9, False, [1, 2], [2, 1], 0, '_board_init_input_read_index'], [1, 27, 4, 9, False, [1, 2], [2, 2], 0, '_board_init_input_frame'], [1, 33, 4, 9, False, [1, 2], [2, 3], 0, '_board_init_event_write_index'], [1, 39, 4, 9, False, [1, 2], [2, 4], 0, '_board_init_received_write_index'], [1, 45, 4, 9, False, [1, 2], [2, 5], 0, '_board_init_event_read_index'], [1, 51, 4, 9, False, [1, 2], [2, 6], 0, '_board_init_numinterpolations'], [1, 56, 4, 9, True, [1, 2], [2, 7], 0, 'initialize_board_sprite_state_'], [1, 70, 4, 9, False, [1, 2], [2, 8], 0, '_board_init_rotate_saved_local_a'], [1, 79, 4, 9, False, [1, 2], [2, 8], 0, '_board_init_rotate_saved_local_a'], [1, 85, 4, 9, False, [1, 2], [2, 8], 0, '_board_init_rotate_saved_local_a'], [1, 94, 4, 9, False, [1, 2], [2, 8], 0, '_board_init_rotate_saved_local_a'], [1, 120, 4, 9, False, [1, 2], [2, 9], 0, '_board_init_rotate_previous_a'], [1, 126, 4, 9, False, [1, 2], [2, 10], 0, '_board_init_frame_current_input'], [1, 132, 4, 9, False, [1, 2], [2, 11], 0, '_board_init_current_input'], [1, 146, 4, 9, False, [1, 2], [2, 9], 0, '_board_init_rotate_previous_a'], [1, 152, 4, 9, False, [1, 2], [2, 10], 0, '_board_init_frame_current_input'], [1, 158, 4, 9, False, [1, 2], [2, 11], 0, '_board_init_current_input'], [1, 164, 4, 9, False, [1, 2], [2, 9], 0, '_board_init_rotate_previous_a'], [1, 170, 4, 9, False, [1, 2], [2, 10], 0, '_board_init_frame_current_input'], [1, 176, 4, 9, False, [1, 2], [2, 11], 0, '_board_init_current_input'], [1, 183, 4, 9, False, [1, 2], [2, 9], 0, '_board_init_rotate_previous_a'], [1, 190, 4, 9, False, [1, 2], [2, 10], 0, '_board_init_frame_current_input'], [1, 197, 4, 9, False, [1, 2], [2, 11], 0, '_board_init_current_input'], [1, 226, 4, 9, False, [1, 2], [2, 12], 0, '_board_init_fini_table_end'], [1, 240, 4, 9, False, [1, 2], [2, 13], 0, '_board_init_board_state_1ba44'], [1, 264, 4, 9, False, [1, 2], [2, 14], 0, '_board_init_teleport_count'], [1, 271, 4, 9, False, [1, 2], [2, 15], 0, '_board_init_board_state_7dec4'], [1, 278, 4, 9, False, [1, 2], [2, 16], 0, '_board_init_board_state_7dec2'], [1, 285, 4, 9, False, [1, 2], [2, 17], 0, '_board_init_board_state_7dec6'], [1, 292, 4, 9, False, [1, 2], [2, 18], 0, '_board_init_board_state_7debe'], [1, 299, 4, 9, False, [1, 2], [2, 19], 0, '_board_init_rotating_sector_count'], [1, 306, 4, 9, False, [1, 2], [2, 20], 0, '_board_init_board_state_7debc'], [1, 313, 4, 9, False, [1, 2], [2, 21], 0, '_board_init_pan_sector_count'], [1, 326, 4, 9, False, [1, 2], [2, 22], 0, '_board_init_board_state_1ba64']], 'flat_groups': [2]}
-LEAF_SECTION_BRANCHES['board_initial_index_context_']=(338,312,{0xd0:(b'|',0x64,0x56),0x101:(b'|',0xdf,0xcb)})
-
-# The shared callback and test preserve both native entry addresses.
-DATA_OFFSETS.update({'_board_callback_sectors':0x27c3a0,'_board_callback_count':0x289154})
-FUNCTION_ADDRESSES['register_pan_sector_']=0x11f94
-FUNCTION_ADDRESSES['prepare_board_sector_callback_']=0x284c8
-BOARD_SECTOR_CALLBACK_PARTS = {'board_setup_sector_tag_': (12, 41, 0), 'board_setup_pan_arg_': (41, 43, 29), 'board_setup_pan_call_': (46, 51, 31), 'board_setup_sector_next_': (51, 68, 36)}
-for _symbol,(_a,_b,_at) in BOARD_SECTOR_CALLBACK_PARTS.items():
-    LEAVES[_symbol]=(0x4dac8+_at,_b-_a)
-    LEAF_CODE_SLICES[_symbol]=('prepare_board_sector_callback_',_a,_b,81)
-LEAF_CONTEXT_SHA256['prepare_board_sector_callback_']='6e470e231d2bdd82170c840acb404ef1b372bcdcb3c8e33276b14eb8f0505940'
-LEAF_CONTEXT_RECORDS['prepare_board_sector_callback_']={'fixups': [[1, 27, 4, 9, False, [1, 2], [2, 1], 0, '_board_callback_sectors'], [1, 47, 4, 9, True, [1, 2], [2, 2], 0, 'register_pan_sector_'], [1, 62, 4, 9, False, [1, 2], [2, 3], 0, '_board_callback_count']], 'flat_groups': [2]}
-LEAF_SECTION_BRANCHES['prepare_board_sector_callback_']=(81,53,{0x22:(b'|',0x33,0x24),0x27:(b'\x7f',0x33,0x24)})
-
-# The owner's index write separates these ordered field-store groups.
-BOARD_INPUT_FIELD_PARTS = {'board_input_first_fields_':(0,18,0x64),'board_input_other_fields_':(18,75,0x7c)}
-for _symbol,(_a,_b,_at) in BOARD_INPUT_FIELD_PARTS.items():
-    LEAVES[_symbol]=(0x4d305+_at,_b-_a)
-    LEAF_CODE_SLICES[_symbol]=('clear_board_input_fields_',_a,_b,76)
-LEAF_CONTEXT_SHA256['clear_board_input_fields_']='8d6fdbf4fe521c8fda8fd44957fc6a3c1a0b96020067d96074ac0d33ccc2998d'
-LEAF_CONTEXT_RECORDS['clear_board_input_fields_']={'fixups': [[1, 2, 4, 9, False, [1, 2], [2, 1], 0, '_board_init_rotate_previous_a'], [1, 8, 4, 9, False, [1, 2], [2, 2], 0, '_board_init_frame_current_input'], [1, 14, 4, 9, False, [1, 2], [2, 3], 0, '_board_init_current_input'], [1, 20, 4, 9, False, [1, 2], [2, 1], 0, '_board_init_rotate_previous_a'], [1, 26, 4, 9, False, [1, 2], [2, 2], 0, '_board_init_frame_current_input'], [1, 32, 4, 9, False, [1, 2], [2, 3], 0, '_board_init_current_input'], [1, 38, 4, 9, False, [1, 2], [2, 1], 0, '_board_init_rotate_previous_a'], [1, 44, 4, 9, False, [1, 2], [2, 2], 0, '_board_init_frame_current_input'], [1, 50, 4, 9, False, [1, 2], [2, 3], 0, '_board_init_current_input'], [1, 57, 4, 9, False, [1, 2], [2, 1], 0, '_board_init_rotate_previous_a'], [1, 64, 4, 9, False, [1, 2], [2, 2], 0, '_board_init_frame_current_input'], [1, 71, 4, 9, False, [1, 2], [2, 3], 0, '_board_init_current_input']], 'flat_groups': [2]}
-
-DATA_OFFSETS.update({'_board_final_current_level': 522366, '_board_final_board_state_7decc': 515788, '_board_final_wall': 2298016, '_board_final_board_state_1ceec': 118508, '_board_final_numwalls': 2658642, '_board_final_sprite': 2113696, '_board_final_tile_height': 2048032, '_board_final_activation_sprite_count': 515824, '_board_final_board_state_7deca': 515786, '_board_final_activation_sprite_index': 477564, '_board_final_activation_counter': 477548, '_board_final_board_state_7494c': 477516, '_board_final_board_state_1cf6c': 118636, '_board_final_frame_sprite_positions': 133676, '_board_final_first_player': 1639050, '_board_final_player_sector': 371964, '_board_final_numinterpolations': 15602, '_board_final_actor_clock': 487608, '_board_final_last_tick': 15594, '_board_final_rotate_saved_clock': 15598, '_board_final_startofdynamicinterpolations': 15606})
-FUNCTION_ADDRESSES.update({'prepare_board_final_state_':0x28503,'board_final_values_context_':0x28503,'init_crush_bank_':0x3fe1b,'activate_initial_crushers_':0x40268,'finalize_board_state_':0x34211})
-BOARD_FINAL_PARTS={'final_sprite_init_': [109, 117, 105], 'final_sprite_lotag_': [120, 129, 116], 'final_cstat_and_index_': [193, 210, 182], 'final_hitag_load_': [306, 320, 300], 'final_lotag_load_': [349, 363, 337], 'final_lotag_count_index_': [389, 399, 379], 'final_activation_exit_': [408, 424, 399], 'final_snapshot_edge_': [461, 463, 463]}
-for _symbol,(_a,_b,_at) in BOARD_FINAL_PARTS.items():
-    LEAVES[_symbol]=(0x4db03+_at,_b-_a)
-    LEAF_CODE_SLICES[_symbol]=('prepare_board_final_state_',_a,_b,522)
-LEAF_CONTEXT_SHA256['prepare_board_final_state_']='431666fd1a4402bb59a58ea9c7b6daafc29c0b4ff71f5d87ad809d5087633e30'
-LEAF_CONTEXT_RECORDS['prepare_board_final_state_']={'fixups': [[1, 13, 4, 9, False, [1, 2], [2, 1], 0, '_board_final_current_level'], [1, 18, 4, 9, True, [1, 2], [2, 2], 0, 'init_crush_bank_'], [1, 25, 4, 9, False, [1, 2], [2, 1], 0, '_board_final_current_level'], [1, 32, 4, 9, True, [1, 2], [2, 3], 0, 'activate_initial_crushers_'], [1, 39, 4, 9, False, [1, 2], [2, 4], 0, '_board_final_board_state_7decc'], [1, 57, 4, 9, False, [1, 2], [2, 5], 0, '_board_final_wall'], [1, 67, 4, 9, False, [1, 2], [2, 4], 0, '_board_final_board_state_7decc'], [1, 79, 4, 9, False, [1, 2], [2, 6], 0, '_board_final_board_state_1ceec'], [1, 86, 4, 9, False, [1, 2], [2, 4], 0, '_board_final_board_state_7decc'], [1, 101, 4, 9, False, [1, 2], [2, 7], 0, '_board_final_numwalls'], [1, 123, 4, 9, False, [1, 2], [2, 8], 0, '_board_final_sprite'], [1, 138, 4, 9, False, [1, 2], [2, 8], 0, '_board_final_sprite'], [1, 149, 4, 9, False, [1, 2], [2, 9], 0, '_board_final_tile_height'], [1, 155, 4, 9, False, [1, 2], [2, 8], 0, '_board_final_sprite'], [1, 161, 4, 9, False, [1, 2], [2, 8], 0, '_board_final_sprite'], [1, 168, 4, 9, False, [1, 2], [2, 8], 0, '_board_final_sprite'], [1, 187, 4, 9, False, [1, 2], [2, 8], 0, '_board_final_sprite'], [1, 202, 4, 9, False, [1, 2], [2, 8], 0, '_board_final_sprite'], [1, 226, 4, 9, False, [1, 2], [2, 10], 0, '_board_final_activation_sprite_count'], [1, 233, 4, 9, False, [1, 2], [2, 11], 0, '_board_final_board_state_7deca'], [1, 254, 4, 9, False, [1, 2], [2, 8], 0, '_board_final_sprite'], [1, 273, 4, 9, False, [1, 2], [2, 10], 0, '_board_final_activation_sprite_count'], [1, 280, 4, 9, False, [1, 2], [2, 10], 0, '_board_final_activation_sprite_count'], [1, 294, 4, 9, False, [1, 2], [2, 12], 0, '_board_final_activation_sprite_index'], [1, 302, 4, 9, False, [1, 2], [2, 13], 0, '_board_final_activation_counter'], [1, 314, 4, 9, False, [1, 2], [2, 8], 0, '_board_final_sprite'], [1, 345, 4, 9, False, [1, 2], [2, 14], 0, '_board_final_board_state_7494c'], [1, 357, 4, 9, False, [1, 2], [2, 8], 0, '_board_final_sprite'], [1, 372, 4, 9, False, [1, 2], [2, 11], 0, '_board_final_board_state_7deca'], [1, 384, 4, 9, False, [1, 2], [2, 15], 0, '_board_final_board_state_1cf6c'], [1, 391, 4, 9, False, [1, 2], [2, 11], 0, '_board_final_board_state_7deca'], [1, 437, 4, 9, False, [1, 2], [2, 16], 0, '_board_final_frame_sprite_positions'], [1, 443, 4, 9, False, [1, 2], [2, 8], 0, '_board_final_sprite'], [1, 466, 4, 9, False, [1, 2], [2, 17], 0, '_board_final_first_player'], [1, 474, 4, 9, False, [1, 2], [2, 18], 0, '_board_final_player_sector'], [1, 479, 4, 9, True, [1, 2], [2, 19], 0, 'finalize_board_state_'], [1, 484, 4, 9, False, [1, 2], [2, 20], 0, '_board_final_numinterpolations'], [1, 492, 4, 9, False, [1, 2], [2, 21], 0, '_board_final_actor_clock'], [1, 498, 4, 9, False, [1, 2], [2, 22], 0, '_board_final_last_tick'], [1, 504, 4, 9, False, [1, 2], [2, 23], 0, '_board_final_rotate_saved_clock'], [1, 509, 4, 9, False, [1, 2], [2, 24], 0, '_board_final_startofdynamicinterpolations']], 'flat_groups': [2]}
-LEAF_SECTION_BRANCHES['prepare_board_final_state_']=(522,515,{115: (b'\xeb', 210, 199), 408: (b'\x0f\x8c', 248, 238), 422: (b'\xeb', 455, 457), 461: (b'}', 424, 415)})
-BOARD_FINAL_VALUE_PARTS={'final_level_one_': [10, 17, 0], 'final_init_call_': [19, 24, 7], 'final_level_two_': [24, 31, 12], 'final_activation_zero_': [17, 19, 19], 'final_activate_call_': [31, 36, 21], 'final_wall_count_': [36, 43, 26], 'final_player_sector_': [467, 482, 465], 'final_clock_zero_': [465, 467, 480], 'final_visibility_and_clocks_': [482, 515, 482]}
-for _symbol,(_a,_b,_at) in BOARD_FINAL_VALUE_PARTS.items():
-    LEAVES[_symbol]=(0x4db03+_at,_b-_a)
-    LEAF_CODE_SLICES[_symbol]=('board_final_values_context_',_a,_b,524)
-LEAF_CONTEXT_SHA256['board_final_values_context_']='935b2db7bc6fea0e49837d58d6736c2be77a7d45412d0003cee9fb65f4a2b3b8'
-LEAF_CONTEXT_RECORDS['board_final_values_context_']={'fixups': [[1, 13, 4, 9, False, [1, 2], [2, 1], 0, '_board_final_current_level'], [1, 20, 4, 9, True, [1, 2], [2, 2], 0, 'init_crush_bank_'], [1, 27, 4, 9, False, [1, 2], [2, 1], 0, '_board_final_current_level'], [1, 32, 4, 9, True, [1, 2], [2, 3], 0, 'activate_initial_crushers_'], [1, 39, 4, 9, False, [1, 2], [2, 4], 0, '_board_final_board_state_7decc'], [1, 55, 4, 9, False, [1, 2], [2, 5], 0, '_board_final_wall'], [1, 68, 4, 9, False, [1, 2], [2, 4], 0, '_board_final_board_state_7decc'], [1, 80, 4, 9, False, [1, 2], [2, 6], 0, '_board_final_board_state_1ceec'], [1, 88, 4, 9, False, [1, 2], [2, 4], 0, '_board_final_board_state_7decc'], [1, 103, 4, 9, False, [1, 2], [2, 7], 0, '_board_final_numwalls'], [1, 125, 4, 9, False, [1, 2], [2, 8], 0, '_board_final_sprite'], [1, 140, 4, 9, False, [1, 2], [2, 8], 0, '_board_final_sprite'], [1, 151, 4, 9, False, [1, 2], [2, 9], 0, '_board_final_tile_height'], [1, 157, 4, 9, False, [1, 2], [2, 8], 0, '_board_final_sprite'], [1, 163, 4, 9, False, [1, 2], [2, 8], 0, '_board_final_sprite'], [1, 170, 4, 9, False, [1, 2], [2, 8], 0, '_board_final_sprite'], [1, 189, 4, 9, False, [1, 2], [2, 8], 0, '_board_final_sprite'], [1, 204, 4, 9, False, [1, 2], [2, 8], 0, '_board_final_sprite'], [1, 228, 4, 9, False, [1, 2], [2, 10], 0, '_board_final_activation_sprite_count'], [1, 235, 4, 9, False, [1, 2], [2, 11], 0, '_board_final_board_state_7deca'], [1, 256, 4, 9, False, [1, 2], [2, 8], 0, '_board_final_sprite'], [1, 275, 4, 9, False, [1, 2], [2, 10], 0, '_board_final_activation_sprite_count'], [1, 282, 4, 9, False, [1, 2], [2, 10], 0, '_board_final_activation_sprite_count'], [1, 296, 4, 9, False, [1, 2], [2, 12], 0, '_board_final_activation_sprite_index'], [1, 304, 4, 9, False, [1, 2], [2, 13], 0, '_board_final_activation_counter'], [1, 316, 4, 9, False, [1, 2], [2, 8], 0, '_board_final_sprite'], [1, 347, 4, 9, False, [1, 2], [2, 14], 0, '_board_final_board_state_7494c'], [1, 359, 4, 9, False, [1, 2], [2, 8], 0, '_board_final_sprite'], [1, 374, 4, 9, False, [1, 2], [2, 11], 0, '_board_final_board_state_7deca'], [1, 386, 4, 9, False, [1, 2], [2, 15], 0, '_board_final_board_state_1cf6c'], [1, 393, 4, 9, False, [1, 2], [2, 11], 0, '_board_final_board_state_7deca'], [1, 439, 4, 9, False, [1, 2], [2, 16], 0, '_board_final_frame_sprite_positions'], [1, 445, 4, 9, False, [1, 2], [2, 8], 0, '_board_final_sprite'], [1, 470, 4, 9, False, [1, 2], [2, 17], 0, '_board_final_first_player'], [1, 478, 4, 9, False, [1, 2], [2, 18], 0, '_board_final_player_sector'], [1, 483, 4, 9, True, [1, 2], [2, 19], 0, 'finalize_board_state_'], [1, 488, 4, 9, False, [1, 2], [2, 20], 0, '_board_final_numinterpolations'], [1, 494, 4, 9, False, [1, 2], [2, 21], 0, '_board_final_actor_clock'], [1, 500, 4, 9, False, [1, 2], [2, 22], 0, '_board_final_last_tick'], [1, 506, 4, 9, False, [1, 2], [2, 23], 0, '_board_final_rotate_saved_clock'], [1, 511, 4, 9, False, [1, 2], [2, 24], 0, '_board_final_startofdynamicinterpolations']], 'flat_groups': [2]}
-LEAF_SECTION_BRANCHES['board_final_values_context_']=(524,515,{})
-
-# The append read precedes the owner index reload; EBX is used by commit only.
-DATA_OFFSETS.update({'_board_adjustment_sprites':0x2040a0,'_board_adjustment_heights':0x1f4020})
-FUNCTION_ADDRESSES['board_wall_scan_context_']=0x28524
-BOARD_WALL_HEIGHT_PARTS={'board_core_wall_prefix_': ('board_wall_scan_context_', 8, 33, 91, 165156, 'bdwscan'), 'board_core_wall_index_': ('board_wall_scan_context_', 42, 46, 91, 165187, 'bdwscan'), 'board_core_wall_test_': ('board_wall_scan_context_', 65, 84, 91, 165209, 'bdwscan'), 'board_core_wall_count_': ('board_wall_append_context_', 0, 6, 25, 165181, 'bdapnd'), 'board_core_wall_append_': ('board_wall_append_context_', 6, 24, 25, 165191, 'bdapnd'), 'board_core_adjust_tile_': ('board_sprite_adjust_context_', 1, 8, 74, 165256, 'bdzmath'), 'board_core_adjust_zero_': ('board_sprite_adjust_context_', 18, 20, 74, 165271, 'bdzmath'), 'board_core_adjust_arithmetic_': ('board_sprite_adjust_context_', 30, 43, 74, 165279, 'bdzmath'), 'board_core_adjust_z_store_': ('board_sprite_adjust_context_', 52, 58, 74, 165299, 'bdzmath'), 'board_core_adjust_repeat_': ('board_sprite_repeat_context_', 0, 6, 7, 165273, 'bdzfld'), 'board_core_adjust_status_': ('board_sprite_status_context_', 0, 7, 8, 165292, 'bdzfld'), 'board_core_adjust_height_': ('board_sprite_height_context_', 0, 8, 9, 165263, 'bdzfld')}
-for _symbol,(_context,_a,_b,_size,_at,_object) in BOARD_WALL_HEIGHT_PARTS.items():
-    LEAVES[_symbol]=(_at+0x25600,_b-_a)
-    LEAF_CODE_SLICES[_symbol]=(_context,_a,_b,_size)
-LEAF_CONTEXT_SHA256.update({'board_wall_scan_context_': 'f5abaa83235db1e7a238ebb8b2dff15f0aebe61c2ed3bfff53e47c6854ff9f79', 'board_wall_append_context_': '425dfe43980aeb33b15568308a56d41cb080a96762a878b12bce4ae0eb7378fd', 'board_sprite_adjust_context_': '9211a5c1afad469013b053c4ce494bc92053a21118a16d8bf783a2e68548df72', 'board_sprite_repeat_context_': '6bd14dfb7e7c64e22a8f38a7712a7a8e8bb4c843e4c3ce0da2a59bd81f1e4509', 'board_sprite_status_context_': '024f4517b669ce0e70f707428babc7e7c4984e51886e0d0696bbabf9b3b93424', 'board_sprite_height_context_': '062c47bbff27f98afa842a1756971abecf2564d6db6afe1e7d6012f4f2e0ae59'})
-LEAF_CONTEXT_RECORDS.update({'board_wall_scan_context_': {'fixups': [[1, 24, 4, 9, False, [1, 2], [2, 1], 0, '_board_final_wall'], [1, 38, 4, 9, False, [1, 2], [2, 2], 0, '_board_final_board_state_7decc'], [1, 55, 4, 9, False, [1, 2], [2, 3], 0, '_board_final_board_state_1ceec'], [1, 61, 4, 9, False, [1, 2], [2, 2], 0, '_board_final_board_state_7decc'], [1, 76, 4, 9, False, [1, 2], [2, 4], 0, '_board_final_numwalls']], 'flat_groups': [2]}, 'board_wall_append_context_': {'fixups': [[1, 2, 4, 9, False, [1, 2], [2, 1], 0, '_board_final_board_state_7decc'], [1, 14, 4, 9, False, [1, 2], [2, 2], 0, '_board_final_board_state_1ceec'], [1, 20, 4, 9, False, [1, 2], [2, 1], 0, '_board_final_board_state_7decc']], 'flat_groups': [2]}, 'board_sprite_adjust_context_': {'fixups': [[1, 4, 4, 9, False, [1, 2], [2, 1], 0, '_board_adjustment_sprites'], [1, 14, 4, 9, False, [1, 2], [2, 2], 0, '_board_adjustment_heights'], [1, 24, 4, 9, False, [1, 2], [2, 1], 0, '_board_adjustment_sprites'], [1, 35, 4, 9, False, [1, 2], [2, 1], 0, '_board_adjustment_sprites'], [1, 48, 4, 9, False, [1, 2], [2, 1], 0, '_board_adjustment_sprites'], [1, 54, 4, 9, False, [1, 2], [2, 1], 0, '_board_adjustment_sprites'], [1, 68, 4, 9, False, [1, 2], [2, 1], 0, '_board_adjustment_sprites']], 'flat_groups': [2]}, 'board_sprite_repeat_context_': {'fixups': [[1, 2, 4, 9, False, [1, 2], [2, 1], 0, '_board_adjustment_sprites'], [1, 10, 4, 9, False, [1, 2], [2, 1], 0, '_board_adjustment_sprites'], [1, 19, 4, 9, False, [1, 2], [2, 2], 0, '_board_adjustment_heights']], 'flat_groups': [2]}, 'board_sprite_status_context_': {'fixups': [[1, 2, 4, 9, False, [1, 2], [2, 1], 0, '_board_adjustment_sprites'], [1, 10, 4, 9, False, [1, 2], [2, 1], 0, '_board_adjustment_sprites'], [1, 19, 4, 9, False, [1, 2], [2, 2], 0, '_board_adjustment_heights']], 'flat_groups': [2]}, 'board_sprite_height_context_': {'fixups': [[1, 2, 4, 9, False, [1, 2], [2, 1], 0, '_board_adjustment_sprites'], [1, 10, 4, 9, False, [1, 2], [2, 1], 0, '_board_adjustment_sprites'], [1, 19, 4, 9, False, [1, 2], [2, 2], 0, '_board_adjustment_heights']], 'flat_groups': [2]}})
-LEAF_SECTION_BRANCHES['board_wall_scan_context_']=(91,72,{14: (b'\xeb', 69, 57), 31: (b'u', 65, 53), 82: (b'\x7f', 16, 8)})
-
 
 
 # Whole sector pickup loop, including Build's three inline klabs expansions.
@@ -33749,6 +33556,7 @@ import actor_profile_one_ranged as _one_ranged
 import actor_profile_two_ranged as _two_ranged
 import actor_profile_two_movement as _movement
 import board_loader as _destination
+import board_setup as _setup
 FUNCTION_ADDRESSES['getzrange_'] = FUNCTION_ADDRESSES['get_z_range_']
 DATA_OFFSETS.update({
     '_profile_two_last_frame_clock': 0x7fb64,
@@ -33773,7 +33581,8 @@ DATA_OFFSETS.update({
 })
 LEAF_CONTEXT_RECORD_SHA256.update(_movement.RECORDS)
 LEAF_CONTEXT_RECORD_SHA256.update(_destination.RECORDS)
-for _ranged in (_one_ranged, _two_ranged, _movement, _destination):
+LEAF_CONTEXT_RECORD_SHA256.update(_setup.RECORDS)
+for _ranged in (_one_ranged, _two_ranged, _movement, _destination, _setup):
     for _public, _size, _digest in _ranged.PUBLICS.values():
         LEAF_CONTEXT_SHA256[_public] = _digest
     for _symbol, _unit, _start, _offset, _length in _ranged.placements():

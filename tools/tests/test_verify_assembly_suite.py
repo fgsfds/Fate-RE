@@ -372,11 +372,13 @@ class Vlineasm4PatchSlices(unittest.TestCase):
 
 
 class BoardLoaderOwnershipTests(unittest.TestCase):
-    def test_loader_uses_no_assembly_or_manual_sites(self):
-        self.assertFalse(any(row[3] < 0x276e5 and 0x26a2a < row[3] + row[4]
-                             for row in suite.ROUTINES))
-        self.assertNotIn('initialize_destination', suite.DATA_POINTER_SITES)
-        self.assertNotIn('initialize_destination', suite._native_c_store_c_fixups)
+    def test_loaders_have_no_standalone_assembly_or_manual_sites(self):
+        for name, start, end in (('initialize_destination', 0x26a2a, 0x276e5),
+                                 ('prepare_loaded_board', 0x27a8c, 0x28710)):
+            self.assertFalse(any(row[3] < end and start < row[3] + row[4]
+                                 for row in suite.ROUTINES))
+            self.assertNotIn(name, suite.DATA_POINTER_SITES)
+            self.assertNotIn(name, suite._native_c_store_c_fixups)
 
 
 class ExtendedComparatorSplitTests(unittest.TestCase):
