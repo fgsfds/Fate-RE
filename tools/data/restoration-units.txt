@@ -1062,3 +1062,4 @@ fate/movement_read_sprite_sector movsec
 fate/movement_compare_sector_registers movcmp
 fate/movement_sign_extend_short movcwde
 fate/board_actor_literals actlit /3r /s /bt=dos
+fate/board_actor_registers actreg /3r /s /bt=dos
