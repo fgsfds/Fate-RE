@@ -32851,33 +32851,6 @@ LEAF_CODE_SLICES.update({'tile_view_retained_prefix':('setviewtotile_',0,58,335)
                         'tile_view_native_modes':('tile_modes_context_',0,42,43),
                         'tile_view_retained_suffix':('setviewtotile_',58,335,335)})
 
-from bind_moving_sprite_physics import MODEL as _physics_model, SECTIONS as _physics_sections
-for _name,_target in _physics_model['data'].items():
-    if _name in DATA_OFFSETS and DATA_OFFSETS[_name]!=_target:raise ValueError('Physics DATA alias differs')
-    DATA_OFFSETS[_name]=_target
-for _name,_target in _physics_model['functions'].items():
-    if _name in FUNCTION_ADDRESSES and FUNCTION_ADDRESSES[_name]!=_target:raise ValueError('Physics CODE alias differs')
-    FUNCTION_ADDRESSES[_name]=_target
-for _symbol,_a,_b,_at in _physics_sections:
-    LEAVES[_symbol]=(_at+0x25600,_b-_a)
-    LEAF_CODE_SLICES[_symbol]=(_physics_model['publics'][0][2],_a,_b,_physics_model['size'])
-
-from bind_moving_sprite_rebound import MODEL as _physics_model, SECTIONS as _physics_sections
-for _name,_target in _physics_model['data'].items():
-    if _name in DATA_OFFSETS and DATA_OFFSETS[_name]!=_target:raise ValueError('Physics DATA alias differs')
-    DATA_OFFSETS[_name]=_target
-for _name,_target in _physics_model['functions'].items():
-    if _name in FUNCTION_ADDRESSES and FUNCTION_ADDRESSES[_name]!=_target:raise ValueError('Physics CODE alias differs')
-    FUNCTION_ADDRESSES[_name]=_target
-for _symbol,_a,_b,_at in _physics_sections:
-    LEAVES[_symbol]=(_at+0x25600,_b-_a)
-    LEAF_CODE_SLICES[_symbol]=(_physics_model['publics'][0][2],_a,_b,_physics_model['size'])
-
-from bind_moving_sprite_kick import MODEL as _kick_model
-for _symbol,_a,_b,_at in _kick_model['sections']:
-    LEAVES[_symbol]=(_at+0x25600,_b-_a)
-    LEAF_CODE_SLICES[_symbol]=(_kick_model['publics'][0][2],_a,_b,_kick_model['size'])
-
 from bind_sequence_start import MODEL as _sequence_start_model
 for _name,_target in _sequence_start_model['data'].items():
     if _name in DATA_OFFSETS and DATA_OFFSETS[_name]!=_target:raise ValueError('Sequence DATA alias differs')
@@ -33557,6 +33530,7 @@ import actor_profile_two_ranged as _two_ranged
 import actor_profile_two_movement as _movement
 import board_loader as _destination
 import board_setup as _setup
+import moving_sprite_motion as _physics
 FUNCTION_ADDRESSES['getzrange_'] = FUNCTION_ADDRESSES['get_z_range_']
 DATA_OFFSETS.update({
     '_profile_two_last_frame_clock': 0x7fb64,
@@ -33584,7 +33558,9 @@ DATA_OFFSETS.update({
 LEAF_CONTEXT_RECORD_SHA256.update(_movement.RECORDS)
 LEAF_CONTEXT_RECORD_SHA256.update(_destination.RECORDS)
 LEAF_CONTEXT_RECORD_SHA256.update(_setup.RECORDS)
-for _ranged in (_one_ranged, _two_ranged, _movement, _destination, _setup):
+FUNCTION_ADDRESSES['append_sprite_event_'] = 0x10f4e
+LEAF_CONTEXT_RECORD_SHA256.update(_physics.RECORDS)
+for _ranged in (_one_ranged, _two_ranged, _movement, _destination, _setup, _physics):
     for _public, _size, _digest in _ranged.PUBLICS.values():
         LEAF_CONTEXT_SHA256[_public] = _digest
     for _symbol, _unit, _start, _offset, _length in _ranged.placements():

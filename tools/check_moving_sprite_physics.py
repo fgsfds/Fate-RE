@@ -16,24 +16,24 @@ from unicorn.x86_const import (
     UC_X86_REG_EIP as IP, UC_X86_REG_EFLAGS as FLAGS,
 )
 from check_start_hook import image
-from verify_c_leaf import bind_leaf_details
+from check_compiled_runs import check_runs, instructions, reject_corruption
 import argparse
 from pathlib import Path
 from struct import pack_into
 from hashlib import sha256
-from verify_c_leaf import TARGET_SHA256,verify_leaf_relocations
-from le_fixups import read_le_fixups
-import bind_moving_sprite_physics as physics
-import bind_moving_sprite_rebound as rebound
-import bind_moving_sprite_kick as kick
-DATA,FUNCTIONS=physics.DATA,physics.FUNCTIONS
-ENTRY,SIZE,BIAS,SYMBOL,PLACE=0x13860,1343,0x25600,physics.PUBLICS[0],0x13bfa
+from verify_c_leaf import TARGET_SHA256, DATA_OFFSETS as DATA, FUNCTION_ADDRESSES
+import moving_sprite_motion as physics
+
+ENTRY, SIZE, BIAS, PLACE = physics.ENTRY, physics.LENGTH, 0x25600, 0x13bfa
+FUNCTIONS = {name: FUNCTION_ADDRESSES[name] for name in (
+    'clipmove_', 'getangle_', 'changespritesect_', 'getzrange_', 'rand_', 'abs_',
+    'remove_listed_sprite_', 'start_sequence_', 'append_sprite_event_', 'apply_sprite_blast_')}
 
 DS, STACK, STOP = 0x80000, 0x3fe000, 0x3fff00
 SPRITES, WALLS, HEIGHT, SINE = (DS + DATA[key] for key in (
-    '_moving_sprite_records', '_moving_sprite_walls', '_tile_height', '_sine_table'))
+    '_sprite', '_wall', '_tilesizy', '_sintable'))
 COUNT, LIST, TICKS = (DS + DATA[key] for key in (
-    '_moving_sprite_count', '_moving_sprites', '_ticks_per_step'))
+    '_listed_sprite_count', '_listed_sprites', '_ticks_per_step'))
 EVENT_COUNT, EVENT_LIST = DS + 0x3be6, DS + 0x77124
 SAVED = (BX, CX, DX, SI, DI, BP)
 SENTINELS = tuple(0x12345670 + i for i in range(len(SAVED)))
@@ -169,11 +169,14 @@ def oracle(case):
     return count, order, sprites, events, calls
 
 
-def exercise(mapped, body, case, check_owner=False):
+def exercise(mapped, body, case, check_owner=False, visited=None):
     order, sprites = create_state(case)
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
     cpu.mem_map(0, 0x400000)
     cpu.mem_write(ENTRY, body)
+    if visited is not None:
+        cpu.hook_add(UC_HOOK_CODE, lambda _c, pc, _size, _u: visited.add(pc),
+                     begin=ENTRY, end=ENTRY + len(body) - 1)
     events, calls = [], []
 
     def put(address, fmt, *values):
@@ -217,7 +220,7 @@ def exercise(mapped, body, case, check_owner=False):
                 put(ecx, 'h', case.motion.sector)
             clobber(BX, CX, DX)
             cpu.reg_write(AX, 0x9abc0000 | case.motion.hit)
-        elif name == 'get_z_range_':
+        elif name == 'getzrange_':
             stack = cpu.reg_read(SP)
             ceil_z, ceil_hit, floor_z, floor_hit, radius, mask = read(stack + 4, '6I')
             matches = [n for n in sprites if read(sprite_address(n), 'iii') ==
@@ -236,16 +239,16 @@ def exercise(mapped, body, case, check_owner=False):
             calls.append(('angle', signed(eax), signed(edx)))
             cpu.reg_write(AX, case.wall_angle)
             clobber(DX)
-        elif name == 'change_sprite_sector_':
+        elif name == 'changespritesect_':
             calls.append(('sector', index, signed(edx, 16)))
             put(pointer + 24, 'h', signed(edx, 16))
             clobber(AX, BX, CX, DX)
-        elif name == 'random_value_':
+        elif name == 'rand_':
             calls.append(('random',))
             cpu.reg_write(AX, case.roll)
-        elif name == 'absolute_int_':
+        elif name == 'abs_':
             calls.append(('abs', signed(eax)))
-        elif name == 'remove_sprite_':
+        elif name == 'remove_listed_sprite_':
             calls.append(('remove', index))
             put(pointer + 26, 'h', -1)
             count = read(COUNT, 'h')
@@ -281,11 +284,11 @@ def exercise(mapped, body, case, check_owner=False):
     if check_owner:cpu.hook_add(UC_HOOK_CODE,rebound_ingress,begin=PLACE,end=PLACE)
 
     for name, address in FUNCTIONS.items():
-        if name == 'absolute_int_':
+        if name == 'abs_':
             cpu.mem_write(address, mapped[address:address + 7])
         elif name == 'append_sprite_event_':
             cpu.mem_write(address, mapped[address:address + 81])
-        elif name in ('clipmove_', 'get_z_range_'):
+        elif name in ('clipmove_', 'getzrange_'):
             cpu.mem_write(address, bytes.fromhex('c21800'))
         else:
             cpu.mem_write(address, b'\xc3')
@@ -353,12 +356,10 @@ def replay_slice(mapped, placed):
 
 
 IMPACT_PARTS = {
-    # Placed address, private context start, size, absolute placements.
-    'dispatch_tagged_moving_sprite_event_probe': (0x13ce5, 0x13c83 - ENTRY, 14, {}),
-    'classify_moving_sprite_impact_tile_probe': (0x13cf8, 0x13c94 - ENTRY, 29, {6: 0x2840ae}),
-    'flag_moving_sprite_impact_probe': (0x13d26, 0x13cc0 - ENTRY, 10, {5: 0x2840cb}),
+    'dispatch_tagged_moving_sprite_event_probe': (0x13ce5, 14),
+    'classify_moving_sprite_impact_tile_probe': (0x13cf8, 29),
+    'flag_moving_sprite_impact_probe': (0x13d26, 10),
 }
-STACK, SPRITES, EVENT_COUNT, EVENT_LIST = 0x3fe000, 0x2840a0, 0x83be6, 0xf7124
 APPEND = FUNCTIONS['append_sprite_event_']
 IMPACT_SAVED = {BX: 0xb2048033, CX: 0xc1234567, SI: 0xdeadbeef, DI: 0x348772ce, BP: 0x19993330}
 ZERO_FLAG = 1 << 6
@@ -388,7 +389,7 @@ def impact_guard(cpu, frame, target):
 def replay_impact(mapped, candidates):
     count = 0
     for name, placed in candidates.items():
-        address, _, size, _ = IMPACT_PARTS[name]
+        address, size = IMPACT_PARTS[name]
         original = mapped[address:address + size]
         assert placed == original
         for code in (original, placed):
@@ -446,19 +447,18 @@ def replay_impact(mapped, candidates):
 
 
 
-def replay_kick(original,private):
-    assert len(original)==16 and private[:16]==original and private[-1:]==b'\xc3'
-    place,entry,caller,return_at=0x13b9f,0x70000,0x71000,0x71005
+def replay_kick(original, placed):
+    assert len(original) == 16 and placed == original
+    place = 0x13b9f
     preserved={BX:0x11223344,CX:0x22334455,DX:0x33445566,BP:0x44556677,
                SI:0x55667788,DI:0x66778899,SP:STACK}
     phases=(0,1,17,511,512,1024,1536,2047,2048,2560)
     high=(0,0x4ff0000,0x80000000,0xfff00000)
     amplitudes=(0,-1,1,-15,15,-32768,32767,14400)
-    for is_private in (False,True):
+    for code in (original, placed):
         for phase,upper,amplitude in product(phases,high,amplitudes):
             cpu=Uc(UC_ARCH_X86,UC_MODE_32);cpu.mem_map(0,0x400000)
-            cpu.mem_write(entry if is_private else place,private if is_private else original)
-            cpu.mem_write(caller,b'\xe8'+pack('<i',entry-return_at))
+            cpu.mem_write(place, code)
             sample=SINE+2*(phase&2047);page=sample&~0xfff
             guard=bytearray((i*29+43)&255 for i in range(4096))
             guard[sample-page:sample-page+2]=pack('<h',amplitude);cpu.mem_write(page,bytes(guard))
@@ -468,54 +468,31 @@ def replay_kick(original,private):
             trace=[]
             def memory(uc,access,address,width,value,_):
                 reading=access==UC_MEM_READ
-                if address==sample:
-                    assert reading and width==2;trace.append('sample');return
-                assert is_private and address==STACK-4 and width==4
-                if reading:
-                    assert int.from_bytes(uc.mem_read(address,4),'little')==return_at
-                    trace.append('return')
-                else:
-                    assert value==return_at;frame[60:64]=pack('<I',return_at);trace.append('call')
+                assert address == sample and reading and width == 2
+                trace.append('sample')
             cpu.hook_add(UC_HOOK_MEM_READ|UC_HOOK_MEM_WRITE,memory)
-            cpu.emu_start(caller if is_private else place,return_at if is_private else place+16,count=8)
+            cpu.emu_start(place, place + 16, count=8)
             quotient=amplitude//16;flags=cpu.reg_read(FLAGS)
-            assert cpu.reg_read(IP)==(return_at if is_private else place+16)
+            assert cpu.reg_read(IP) == place + 16
             assert cpu.reg_read(AX)==quotient&0xffffffff
             expected=((amplitude>>3)&1)|int((quotient&255).bit_count()%2==0)<<2|int(quotient==0)<<6|int(quotient<0)<<7
             assert flags&0xc5==expected # SAR count four leaves AF/OF undefined.
             assert all(cpu.reg_read(reg)==value for reg,value in preserved.items())
-            assert trace==(['call','sample','return'] if is_private else ['sample'])
+            assert trace == ['sample']
             assert bytes(cpu.mem_read(STACK-64,128))==frame and bytes(cpu.mem_read(page,4096))==guard
-    print('PASS: 320 scalar/original/private kick cases; placed bytes exact; full phase mask, signed sample, defined SAR flags, exact read width, all other registers, page/frame guards and native CALL/RET')
+    print('PASS: 320 kick cases per stream with signed samples, exact read width, SAR flags and guards.')
 
 def main(exe,build):
     if not __debug__:raise RuntimeError('Assertions must remain enabled')
     reference=exe.read_bytes();assert sha256(reference).hexdigest()==TARGET_SHA256
     original=reference[ENTRY+BIAS:ENTRY+BIAS+SIZE]
     assert sha256(original).hexdigest()=='e365731a3c062930b3a6490acd6ff37dc83bc2fd68e222b35fe6b4fa55637a40'
-    pointers=read_le_fixups(reference)['pointers'];assert len(dict(pointers.between(ENTRY,ENTRY+SIZE)))==80
-    mapped=image(reference);placed=bytearray(mapped);bounce=None;impacts={}
-    for module,obj in ((physics,'movphys'),(rebound,'movreb'),(kick,'movkick')):
-        blob=(build/(obj+'.obj')).read_bytes();module.verify_context(blob)
-        for name,a,b,address in module.SECTIONS:
-            body,fields=module.bind_section(blob,name,address,{})
-            assert body==reference[address+BIAS:address+BIAS+b-a]
-            verify_leaf_relocations(body,fields,pointers,address,code_bindings={})
-            runtime=bytearray(body)
-            for offset,target in fields.items():pack_into('<I',runtime,offset,DS+target)
-            placed[address:address+b-a]=runtime
-            if module is rebound:bounce=bytes(runtime)
-            elif module is physics:
-                key={'moving_sprite_tagged_event':'dispatch_tagged_moving_sprite_event_probe',
-                     'moving_sprite_impact_tile':'classify_moving_sprite_impact_tile_probe',
-                     'moving_sprite_impact_flag':'flag_moving_sprite_impact_probe'}[name]
-                impacts[key]=bytes(runtime)
-    assert bytes(placed)==mapped
-    private,_=bind_leaf_details((build/'movphys.obj').read_bytes(),SYMBOL,
-                               {k:DS+v for k,v in DATA.items()},address=ENTRY,functions=FUNCTIONS)
+    mapped = image(reference)
+    placed, objects, blobs = check_runs(reference, mapped, build, physics, (330, 80, 11))
+    reject_corruption(physics, blobs, (b'_sintable', b'_sintablf'), (b'clipmove_', b'clipmode_'))
     # The original clipmove/getzrange shared RET consumes six stack arguments.
     assert reference[0x52c85+BIAS:0x52c88+BIAS]==bytes.fromhex('c21800')
-    candidates={'original':mapped[ENTRY:ENTRY+SIZE],'placed':bytes(placed[ENTRY:ENTRY+SIZE]),'private':private}
+    candidates = {'original': mapped[ENTRY:ENTRY + SIZE], 'placed': placed[ENTRY:ENTRY + SIZE], **objects}
     cases = (
         Case('empty', entries=()),
         Case('upward+sector', motion=Motion(sector=4)),
@@ -556,18 +533,20 @@ def main(exe,build):
              motion=Motion(hit=0x7fff)),
         Case('live-count-traversal', entries=((5, {'x': 12}), (6, {'x': 99}), (10, {'x': -859}))),
     )
-    for label,code in candidates.items():
+    for label, code in candidates.items():
+        visited = set()
         for case in cases:
-            assert exercise(mapped,code,case,label in ('original','placed'))==oracle(case),(label,case.name)
-    replay_slice(mapped,bounce)
-    replay_impact(mapped,impacts)
-    helper,_=bind_leaf_details((build/'movkick.obj').read_bytes(),kick.PUBLICS[0],
-                              {k:DS+v for k,v in DATA.items()},address=0x70000)
-    replay_kick(mapped[0x13b9f:0x13baf],helper)
-    print(f'PASS: {len(cases)} scalar/original/placed/private physics scenarios; '
-          '92 native bytes, five DATA LE sites, one call and three branches; '
-          'whole 1343-byte owner/80 LE targets; callee saves, argument guards, '
-          'actual primitive RET/RET-24; collision, RNG, deletion, animation and blast bodies modeled')
+            result = exercise(mapped, code, case, label in ('original', 'placed'), visited)
+            assert result == oracle(case), (label, case.name)
+        missing = [hex(pc) for pc, *_ in instructions(code, ENTRY) if pc not in visited]
+        assert not missing, (label, missing)
+    replay_slice(mapped, placed[PLACE:PLACE + 23])
+    replay_impact(mapped, {key: placed[address:address + size]
+                           for key, (address, size) in IMPACT_PARTS.items()})
+    replay_kick(mapped[0x13b9f:0x13baf], placed[0x13b9f:0x13baf])
+    print(f'PASS: {len(cases)} physics cases on {len(candidates)} images, all instructions, '
+          f'{SIZE} bytes, 80 LE targets, 11 calls, callee saves, argument guards and OMF mutations.')
+
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)

@@ -4523,19 +4523,6 @@ ROUTINES = [
       1164: 0x2840a0, 1241: 0x2840bc, 1282: 0x2840a4, 1288: 0x2840a0, 1317: 0x2840a0, 1374: 0xa0a2c, 1485: 0x26cfa0,
       1495: 0x26cfa0, 1514: 0x2840a4, 1520: 0x2840a0, 1556: 0x2840a0, 1657: 0xa0a2c, 1722: 0x26cfa0, 1732: 0x26cfa0,
       1739: 0x82bee, 1750: 0x82bee, 1762: 0x801f8, 1767: 0xe7e3c, 1780: 0xe7e3c, 1792: 0x82bee, 1804: 0xf053c}),
-    ('update_moving_sprite_physics', 'fate/moving_sprite_physics.asm', 'moving_sprite_physics.bin', 0x13860, 1343,
-     {27: 0xefcbc, 56: 0x2840ac, 75: 0x2840ae, 83: 0x274020, 89: 0x2840b5, 123: 0xfa994, 130: 0x2840c4,
-      139: 0x2840a8, 146: 0xfa994, 158: 0x2840c4, 169: 0x2840b8, 186: 0x2840b2, 197: 0x2840c2, 211: 0x2840c0,
-      223: 0x2840a0, 231: 0x2840a8, 248: 0x2840c4, 278: 0x2840c0, 296: 0x2840c2, 334: 0x2b10a8, 340: 0x2b10a4,
-      349: 0x2b10a0, 355: 0x2b10a0, 361: 0x2b10a4, 393: 0x2b00a0, 418: 0x2b00a0, 449: 0x2b00a0, 456: 0x2840c2,
-      467: 0x2840c0, 523: 0x2840c0, 552: 0x2840c2, 576: 0x2840b8, 603: 0x2840c4, 617: 0x2840ac, 628: 0x2840ac,
-      636: 0x2840b2, 662: 0x2840b8, 673: 0x2840a8, 680: 0x2840a4, 686: 0x2840a0, 698: 0x2840c4, 705: 0x2840ac,
-      712: 0xfa994, 726: 0x2840a8, 768: 0x2840ae, 840: 0x2b00a0, 853: 0x2840c0, 869: 0x2b00a0, 876: 0x2840c4,
-      890: 0x2840c2, 902: 0x2840a8, 914: 0x2840c4, 929: 0x2840c4, 941: 0x2840a8, 948: 0x2840c6, 960: 0x2840c4,
-      971: 0xfa994, 1003: 0x2840ca, 1032: 0x2840c0, 1041: 0x2840c2, 1047: 0x2840a8, 1058: 0x2840cb, 1065: 0x2840c4,
-      1075: 0x82be8, 1081: 0x2840cb, 1088: 0x82be8, 1097: 0xefcbc, 1104: 0x82be8, 1112: 0xefcbc, 1143: 0x2840c8,
-      1182: 0x2840ae, 1227: 0x2840cb, 1262: 0x82be8, 1269: 0x82be8, 1278: 0xefcbc, 1284: 0x2840cb, 1291: 0x82be8,
-      1302: 0xefcbc, 1308: 0x2840cb, 1323: 0x82be8}),
     ('update_actor_profile_one_mode_one', 'fate/actor_profile_one_mode_one.asm', 'actor_profile_one_mode_one.bin', 0x15411, 2550,
      {385: 0xe308c, 497: 0xef87c, 814: 0xf70b8, 820: 0x100efc, 843: 0xf70b8, 849: 0x100efc,
       856: 0x2840ae, 867: 0x2840ae, 885: 0xf70b8, 891: 0x100efc, 910: 0xf70b8, 916: 0x100efc,
@@ -5983,13 +5970,6 @@ DATA_POINTER_SITES = {
                                     355, 379, 402, 506, 512, 541, 618, 678, 697, 703, 739, 796, 895, 901,
                                     930, 1007, 1067, 1105, 1129, 1135, 1164, 1241, 1282, 1288, 1317, 1374, 1485, 1495,
                                     1514, 1520, 1556, 1657, 1722, 1732, 1739, 1750, 1762, 1767, 1780, 1792, 1804),
-    'update_moving_sprite_physics': (27, 56, 75, 83, 89, 123, 130, 139, 146, 158, 169, 186, 197,
-                                     211, 223, 231, 248, 278, 296, 334, 340, 349, 355, 361, 393, 418,
-                                     449, 456, 467, 523, 552, 576, 603, 617, 628, 636, 662, 673, 680,
-                                     686, 698, 705, 712, 726, 768, 840, 853, 869, 876, 890, 902, 914,
-                                     929, 941, 948, 960, 971, 1003, 1032, 1041, 1047, 1058, 1065, 1075, 1081,
-                                     1088, 1097, 1104, 1112, 1143, 1182, 1227, 1262, 1269, 1278, 1284, 1291, 1302,
-                                     1308, 1323),
     'update_actor_profile_one_mode_one': (385, 497, 814, 820, 843, 849, 856, 867, 885, 891, 910, 916,
         923, 931, 960, 1139, 1330, 1341, 1359, 1437, 1448, 1758, 1776, 1784, 2137, 2219, 2336),
     'update_actor_profile_two_mode_three': (15, 27, 53, 59, 67, 73, 80, 86, 103, 118, 125, 132,
@@ -6449,30 +6429,6 @@ for _begin,_end in _hud_sections+[(_hud_size,_hud_size)]:
         GROUP_SLICES[_symbol]=(_hud_offset+_position,_hud_group_size)
         DATA_POINTER_SITES[_symbol]=tuple(site-_position for site in _hud_data_sites if _position<=site<_begin)
     _position=_end
-
-# Preserve the complete original physics blob while linking only exact C operations.
-_physics_original=next(row for row in ROUTINES if row[0]=='update_moving_sprite_physics')
-ROUTINES.remove(_physics_original)
-_pname,_psource,_pfile,_pbase,_psize,_pfields=_physics_original
-_poffset,_pgroup=GROUP_SLICES.pop(_pname,(0,_psize))
-_pdata=DATA_POINTER_SITES.pop(_pname,())
-_pcuts=[]
-for _model_name in ('moving-sprite-physics','moving-sprite-rebound','moving-sprite-kick'):
-    _model=json.loads((Path(__file__).parent/f'data/{_model_name}.json').read_text(encoding='utf-8'))
-    _pcuts.extend((at-_pbase,at-_pbase+b-a) for _,a,b,at in _model['sections'])
-_position=0
-for _begin,_end in sorted(_pcuts)+[(_psize,_psize)]:
-    if not 0<=_position<=_begin<=_end<=_psize:raise ValueError('Physics partition overlaps')
-    if any(site<bound<site+4 for site in _pfields for bound in (_position,_begin,_end)):
-        raise ValueError('Physics split crosses a pointer')
-    if _position<_begin:
-        _symbol=f'moving_physics_retained_{_position:x}'
-        _fields={site-_position:target for site,target in _pfields.items() if _position<=site<_begin}
-        ROUTINES.append((_symbol,_psource,_pfile,_pbase+_position,_begin-_position,_fields))
-        GROUP_SLICES[_symbol]=(_poffset+_position,_pgroup)
-        DATA_POINTER_SITES[_symbol]=tuple(site-_position for site in _pdata if _position<=site<_begin)
-    _position=_end
-
 
 # The sound/enqueue C phase replaces the middle of the original sequence blob.
 _seq_original=next(row for row in ROUTINES if row[0]=='start_sequence_')

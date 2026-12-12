@@ -1,0 +1,112 @@
+"""Full Watcom inputs and instruction boundaries for moving sprite physics.
+
+Each alternate uses the same ABI and source. The map selects whole
+instructions from those objects. Data references and external calls
+come from their symbolic FIXUPP records.
+"""
+ENTRY, LENGTH = 0x13860, 1343
+PUBLICS = {
+    'movphys': ('update_moving_sprite_physics_', 1343,
+                 '3535d30e74a06b15d447dd73f5d022ed4b639996a0ca58c41454bc1395717408'),
+    'mpkick': ('motion_kick_', 1341,
+                '25177967702d77748e60391fa621fc9f7726c04352d93b63426d68d382a42d14'),
+    'mpfall': ('motion_fall_', 1365,
+                '518edccb85614870cc49930bdce1c8621d7b632c4e36e2a2f1b8e00c1c7f3c04'),
+    'mpwall': ('motion_wall_', 1358,
+                '3f8860ec7d1bf117a6eeab0cd94b0ffb8eabbbf51dae2b237f93051b4fe0c7d0'),
+    'mploop': ('motion_loop_', 1326,
+                '9131efb4b14299dbd2eda0eddfa4fa74664441e4a77e32091d455222bd697f92'),
+    'mpfloor': ('motion_floor_', 1338,
+                 'cccc7cb01fa18703062b8dac9f10494c39a5ad44e26d5d96d2d10221edb4cd60'),
+}
+RECORDS = {
+    'update_moving_sprite_physics_': '747e1bd7fbd68b0cdb219ac8d579384c987ef122eb0c732352ae9f0b322b5ca6',
+    'motion_kick_': '8ccff9110d310314227f6cf1d81a677835c5e41405a62ac57fb0e54709936b0a',
+    'motion_fall_': '62dc45f9d70d6dbe40aaa4d064710c4e7f0c90488187908d2080bd3c5e2b38a2',
+    'motion_wall_': '32ef8b57b582bdd41338aa20dc3a5223eb8af7666330412c1662344f1bc5e384',
+    'motion_loop_': '04ce0392f89e5dae58ea61d6128471a2f0eeb080edd2ce80bd4a4014df959277',
+    'motion_floor_': '7178d926e311f882b2f867f3ca01e123a0ad6eba3c72f6ffa0364b2477c2bf94',
+}
+
+# Function offset, compiler offset and object. The next offset ends the run.
+BLOCKS = (
+    (0, 0, 'movphys'),
+    (31, 31, 'mpfall'),
+    (143, 174, 'mpfloor'),
+    (150, 143, 'movphys'),
+    (152, 187, 'mpfloor'),
+    (155, 145, 'mpfall'),
+    (162, 173, 'movphys'),
+    (164, 170, 'mpfall'),
+    (166, 174, 'mpfall'),
+    (193, 202, 'movphys'),
+    (221, 243, 'movphys'),
+    (222, 231, 'mploop'),
+    (229, 160, 'movphys'),
+    (235, 239, 'mpfloor'),
+    (245, 195, 'movphys'),
+    (252, 249, 'mpfloor'),
+    (266, 264, 'movphys'),
+    (286, 291, 'movphys'),
+    (293, 284, 'movphys'),
+    (300, 298, 'movphys'),
+    (314, 304, 'mploop'),
+    (320, 318, 'mpkick'),
+    (389, 396, 'mpwall'),
+    (411, 401, 'mpkick'),
+    (414, 418, 'mpwall'),
+    (422, 409, 'mpkick'),
+    (428, 428, 'mpwall'),
+    (429, 423, 'mpkick'),
+    (441, 432, 'movphys'),
+    (445, 435, 'mpkick'),
+    (453, 467, 'mpwall'),
+    (460, 454, 'mpkick'),
+    (464, 436, 'movphys'),
+    (471, 486, 'mpwall'),
+    (474, 471, 'mpkick'),
+    (556, 553, 'mpfloor'),
+    (565, 579, 'mpfall'),
+    (573, 570, 'mpfloor'),
+    (585, 603, 'mpfall'),
+    (608, 623, 'mpwall'),
+    (695, 695, 'mpkick'),
+    (736, 751, 'mpwall'),
+    (747, 765, 'mpfall'),
+    (777, 792, 'mpwall'),
+    (813, 831, 'mpfall'),
+    (844, 867, 'mpfall'),
+    (860, 851, 'movphys'),
+    (865, 861, 'mpkick'),
+    (906, 901, 'mpfloor'),
+    (911, 909, 'movphys'),
+    (955, 950, 'mpfloor'),
+    (957, 968, 'movphys'),
+    (969, 966, 'mpwall'),
+    (975, 964, 'mpfloor'),
+    (977, 972, 'mpfloor'),
+    (997, 982, 'mploop'),
+    (1010, 1005, 'mpfloor'),
+    (1023, 1019, 'mpkick'),
+    (1029, 1014, 'mploop'),
+    (1051, 1098, 'mpfloor'),
+    (1056, 1036, 'mploop'),
+    (1072, 1071, 'movphys'),
+    (1079, 1052, 'mploop'),
+    (1085, 1075, 'mpfloor'),
+    (1108, 1103, 'mpfloor'),
+    (1215, 1237, 'mpfall'),
+    (1246, 1264, 'mploop'),
+    (1249, 1284, 'movphys'),
+    (1254, 1268, 'mpfall'),
+    (1282, 1311, 'mpfall'),
+    (1288, 1296, 'mpfall'),
+    (1295, 1317, 'mpfall'),
+    (1327, 1327, 'movphys'),
+)
+
+
+def placements():
+    for i, (start, offset, unit) in enumerate(BLOCKS):
+        end = BLOCKS[i + 1][0] if i + 1 < len(BLOCKS) else LENGTH
+        yield f'moving_physics_{start:03x}_', unit, start, offset, end - start

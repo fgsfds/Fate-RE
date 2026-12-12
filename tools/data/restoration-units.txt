@@ -933,9 +933,11 @@ fate/actor_profile_two_mode_two act2z /4r /s /or /bt=dos /dPROFILE_HEIGHT
 engine/tile_view_modes tvmodes
 
 fate/moving_sprite_physics movphys
-fate/moving_sprite_rebound movreb
-
-fate/moving_sprite_kick_velocity movkick
+fate/moving_sprite_physics mpkick /4r /s /or /bt=dos /dMOTION_KICK
+fate/moving_sprite_physics mpfall /4r /s /or /bt=dos /dMOTION_FALL
+fate/moving_sprite_physics mpwall /4r /s /or /bt=dos /dMOTION_WALL
+fate/moving_sprite_physics mploop /4r /s /or /bt=dos /dMOTION_LOOP
+fate/moving_sprite_physics mpfloor /4r /s /or /bt=dos /dMOTION_FLOOR
 
 fate/sequence_positive_tile seqtile
 fate/sequence_argument_context seqarg

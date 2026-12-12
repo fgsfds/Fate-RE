@@ -444,7 +444,7 @@ check_actor_profile_two_mode_two {exe} {build} | act2m2 act2aim act2z
 
 check_tile_view_modes {exe} {build} | viewtile tvmodes
 
-check_moving_sprite_physics {exe} {build} | movphys movreb movkick
+check_moving_sprite_physics {exe} {build} | movphys mpkick mpfall mpwall mploop mpfloor
 
 check_sequence_start_phase {exe} {build} | startseq seqarg seqtile advance add initseq
 

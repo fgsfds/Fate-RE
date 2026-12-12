@@ -518,7 +518,15 @@ class CompiledLeaf(unittest.TestCase):
             bind_leaf(blob, 'leaf', {'global': 100})
 
 
-class BoardLoaderLeaves(unittest.TestCase):
+class WholeRoutineLeaves(unittest.TestCase):
+    def test_complete_moving_sprite_physics(self):
+        import moving_sprite_motion
+        from verify_assembly_suite import ROUTINES
+        self.check_placements(moving_sprite_motion)
+        self.assertEqual((moving_sprite_motion.ENTRY, moving_sprite_motion.LENGTH), (0x13860, 1343))
+        self.assertFalse(any('moving_physics_retained' in row[0] or 'moving_sprite_physics' in row[1]
+                             for row in ROUTINES))
+
     def test_contexts_cover_both_board_loaders(self):
         import board_loader
         import board_setup

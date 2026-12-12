@@ -1,17 +1,15 @@
 """Run whole board loaders with modeled file, engine and game callbacks."""
 import argparse
-from collections import Counter
 from hashlib import sha256
 from pathlib import Path
 from struct import calcsize, pack, pack_into, unpack, unpack_from
 
-from capstone import Cs, CS_ARCH_X86, CS_MODE_32
 from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_BLOCK, UC_HOOK_INTR
 from unicorn import x86_const as reg
 
 from check_start_hook import DS, image
-from le_fixups import read_le_fixups
-from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES, bind_leaf_details, verify_leaf_relocations
+from check_compiled_runs import check_runs, instructions, targets
+from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES
 import board_loader
 from board_loader import ENTRY
 
@@ -49,14 +47,6 @@ def cases(initial):
 
 def d(name):
     return DS + DATA_OFFSETS['_' + name]
-
-
-def instructions(code, entry=ENTRY):
-    return list(Cs(CS_ARCH_X86, CS_MODE_32).disasm_lite(code, entry))
-
-
-def targets(code, entry=ENTRY):
-    return [int(op, 0) for _, _, m, op in instructions(code, entry) if m == 'call']
 
 
 def scenario(memory, code, names, blocks, entry, number=-1, start=(0, 0), angle=1023, modified=0,
@@ -304,53 +294,18 @@ def check(executable, build, layout=board_loader):
     initial = entry != ENTRY
     counts = (8, 763, 243, 26) if initial else (11, 775, 259, 27)
     memory = image(executable)
-    original = executable[entry + 0x25600:entry + 0x25600 + length]
     expected = trace(memory, memory[entry:entry + length], entry)
-    fields = read_le_fixups(executable)['pointers']
-    required = dict(fields.between(entry, entry + length))
-    assert (len(expected), len(instructions(original, entry)), len(required), len(targets(original, entry))) == counts
-    objects = {unit: (build / (unit + '.obj')).read_bytes() for unit in layout.PUBLICS}
-    boundaries = {}
-    for unit, (public, size, _) in layout.PUBLICS.items():
-        code, refs = bind_leaf_details(objects[unit], public, DATA_OFFSETS, address=entry,
-                                       functions=FUNCTION_ADDRESSES)
-        assert len(code) == size and targets(code, entry) == targets(original, entry)
-        boundaries[unit] = {pc - entry for pc, *_ in instructions(code, entry)} | {size}
-        # Some complete contexts reload the revolving sector count. Only
-        # the selected runs contribute references to the exact link.
-        more = len(refs) - len(required)
-        assert 0 <= more <= (0 if initial else 2)
-        assert Counter(DS + v for v in refs.values()) == (
-            Counter(required.values()) + Counter({d('rotating_sector_count'): more}))
-        candidate = bytearray(code)
-        for site, target in refs.items():
-            pack_into('<I', candidate, site, DS + target)
-        actual = trace(memory, bytes(candidate), entry)
+    assert len(expected) == counts[0]
+    placed, candidates, objects = check_runs(
+        executable, memory, build, layout, counts[1:],
+        extra_load=None if initial else d('rotating_sector_count'))
+    for unit, code in candidates.items():
+        actual = trace(memory, code, entry)
         for i, (left, right) in enumerate(zip(expected, actual, strict=True)):
             assert left == right, (unit, i, left, right)
-
-    expected_bounds = {pc - entry for pc, *_ in instructions(original, entry)} | {length}
-    part_code = bytearray()
-    bound = {}
-    for symbol, unit, start, offset, size in layout.placements():
-        assert start == len(part_code)
-        assert start in expected_bounds and start + size in expected_bounds
-        assert offset in boundaries[unit] and offset + size in boundaries[unit]
-        address = entry + start
-        part, refs = bind_leaf_details(objects[unit], symbol, DATA_OFFSETS, address=address,
-                                       functions=FUNCTION_ADDRESSES)
-        assert part == original[start:start + size], symbol
-        verify_leaf_relocations(part, refs, fields, address)
-        bound.update({address + k: DS + v for k, v in refs.items()})
-        part_code.extend(part)
-    assert part_code == original and bound == required
-    memory = bytearray(memory)
-    memory[entry:entry + length] = part_code
-    for site, target in bound.items():
-        pack_into('<I', memory, site, target)
     print(f'PASS: {len(expected)} cases per image, all instructions, modeled calls and final data, '
-          f'{len(part_code)} placed bytes, {len(bound)} LE references and {counts[3]} calls.')
-    return bytes(memory), objects
+          f'{length} placed bytes, {counts[2]} LE references and {counts[3]} calls.')
+    return placed, objects
 
 
 if __name__ == '__main__':

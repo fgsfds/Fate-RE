@@ -7269,15 +7269,6 @@ def verify_compiler_groups(exe, directory, names=None):
     if selected('startseq'):
         from bind_sequence_start import verify_context
         verify_context((directory/'startseq.obj').read_bytes())
-    if selected('movkick'):
-        from bind_moving_sprite_kick import verify_context
-        verify_context((directory/'movkick.obj').read_bytes())
-    if selected('movphys'):
-        from bind_moving_sprite_physics import verify_context
-        verify_context((directory/'movphys.obj').read_bytes())
-    if selected('movreb'):
-        from bind_moving_sprite_rebound import verify_context
-        verify_context((directory/'movreb.obj').read_bytes())
     if selected('rlfinish'):
         from bind_render_listener_finish import verify_context
         verify_context((directory/'rlfinish.obj').read_bytes())
@@ -8014,11 +8005,6 @@ OBJECT_NAMES.update({'tile_view_retained_prefix':'viewtile',
                      'tile_view_native_modes':'tvmodes',
                      'tile_view_retained_suffix':'viewtile'})
 
-OBJECT_NAMES.update({'moving_sprite_tagged_event':'movphys','moving_sprite_impact_tile':'movphys',
-                     'moving_sprite_impact_flag':'movphys','moving_sprite_floor_rebound':'movreb'})
-
-OBJECT_NAMES['moving_sprite_random_kick_velocity']='movkick'
-
 from bind_apply_video import SECTIONS as _apply_video_sections
 OBJECT_NAMES.update({name:'applyvid' for name,_,_,_ in _apply_video_sections})
 from bind_held_buttons import SECTIONS as _held_button_sections
@@ -8252,7 +8238,8 @@ import actor_profile_two_ranged as _two_ranged
 import actor_profile_two_movement as _movement
 import board_loader as _destination
 import board_setup as _setup
-for _ranged in (_one_ranged, _two_ranged, _movement, _destination, _setup):
+import moving_sprite_motion as _physics
+for _ranged in (_one_ranged, _two_ranged, _movement, _destination, _setup, _physics):
     for _unit, (_public, _size, _) in _ranged.PUBLICS.items():
         GROUPS[_unit] = (_size, ())
         COMPILER_GROUP_PUBLIC_LAYOUTS[_unit] = ((_public, 0),)
