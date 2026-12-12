@@ -13,14 +13,13 @@ extern void select_screen_text_font(void);
     "mov ecx,offset smalltextfont" "mov esi,4" "mov [esp+14h],ecx" "mov [esp+1ch],esi" "jmp font_ready" \
     "large_font:" "mov edx,offset textfont" "mov ebx,8" "mov [esp+14h],edx" "mov [esp+1ch],ebx" "font_ready:" \
     modify exact [ebx ecx edx esi];
-extern void begin_planar_text(void);
-#pragma aux begin_planar_text = "mov eax,2" "mov edx,3c4h" "xor ebp,ebp" "out dx,al" \
-    "mov [esp+18h],ebp" modify exact [eax edx];
+extern void begin_planar_text(long port, long index);
+#pragma aux begin_planar_text = "xor ebp,ebp" "out dx,al" "mov [esp+18h],ebp" parm [edx] [eax] modify exact [];
 extern unsigned char next_planar_character(void);
 #pragma aux next_planar_character = "mov eax,[esp+34h]" "add eax,[esp+18h]" "mov bl,[eax]" \
     value [bl] modify exact [eax ebx];
-extern long planar_glyph_y(void);
-#pragma aux planar_glyph_y = "mov al,bl" "mov ebp,[esp+14h]" "mov edi,[esp+8]" "mov esi,7" value [edi] modify exact [eax edi esi];
+extern long planar_glyph_y(unsigned char);
+#pragma aux planar_glyph_y = "mov ebp,[esp+14h]" "mov edi,[esp+8]" "mov esi,7" parm [al] value [edi] modify exact [eax edi esi];
 extern long select_planar_glyph(long offset, long scanline);
 #pragma aux select_planar_glyph = "add ebp,eax" parm [eax] [edi] value [edi] modify exact [];
 extern void begin_glyph_columns(void);
@@ -68,9 +67,16 @@ extern void save_text_cursor(long x, long index);
 
 extern long planar_font_shift(void);
 #pragma aux planar_font_shift = "xor eax,eax" "mov ecx,7" "mov al,[esp+38h]" value [eax] modify exact [eax ecx];
-extern long planar_pixel_origin(long bit);
-#pragma aux planar_pixel_origin = "xor edx,edx" "mov dl,[ecx+pow2char]" "mov [esp+10h],edx" "xor edx,edx" "mov dl,[esi+ebp]" \
-    "mov [esp+0ch],edx" "mov edx,[esp+20h]" parm [ecx] value [edx] modify exact [edx];
+/* The planar path saves the column mask and the glyph row separately.
+ * Linear mode keeps them in CL and DL until the shared pixel test. */
+extern void clear_plane_bit(long);
+#pragma aux clear_plane_bit = "xor edx,edx" parm [ecx] modify exact [edx];
+extern void clear_linear_bit(long);
+#pragma aux clear_linear_bit = "xor ecx,ecx" "xor edx,edx" parm [eax] modify exact [ecx edx];
+extern void save_plane_bit(long);
+#pragma aux save_plane_bit = "mov [esp+10h],edx" parm [edx] modify exact [];
+extern long planar_pixel_origin(long);
+#pragma aux planar_pixel_origin = "mov [esp+0ch],edx" "mov edx,[esp+20h]" parm [edx] value [edx] modify exact [edx];
 extern void select_screen_byte(long offset);
 #pragma aux select_screen_byte = "lea ecx,[edi+eax*1]" parm [eax] modify exact [ecx];
 extern void planar_row_bits(void);
@@ -88,8 +94,10 @@ extern void begin_linear_text(void);
 extern unsigned char next_linear_character(void);
 #pragma aux next_linear_character = "mov eax,[esp+34h]" "add eax,[esp+18h]" "mov dh,[eax]" \
     value [dh] modify exact [eax edx];
-extern long linear_glyph_x(void);
-#pragma aux linear_glyph_x = "mov al,dh" "mov ebp,[esp+14h]" "mov ebx,[esp+20h]" value [ebx] modify exact [eax ebx];
+extern unsigned char current_character(void);
+#pragma aux current_character = value [dh] modify exact [];
+extern long linear_glyph_x(unsigned char);
+#pragma aux linear_glyph_x = "mov ebp,[esp+14h]" "mov ebx,[esp+20h]" parm [al] value [ebx] modify exact [eax ebx];
 extern long linear_font_shift(long glyph, long shift);
 #pragma aux linear_font_shift = "mov dl,[esp+38h]" "add ebp,eax" parm [eax] [edx] value [edx] modify exact [edx];
 extern long linear_glyph_y(void);
@@ -98,9 +106,14 @@ extern void begin_linear_rows(long address);
 #pragma aux begin_linear_rows = "mov esi,7" parm [edx] modify exact [esi];
 extern long linear_pixel_shift(void);
 #pragma aux linear_pixel_shift = "xor eax,eax" "mov edx,7" "mov al,[esp+38h]" value [eax] modify exact [eax edx];
-extern void linear_pixel_mask(long bit);
-#pragma aux linear_pixel_mask = "xor ecx,ecx" "xor edx,edx" \
-    "mov cl,[eax+pow2char]" "mov dl,[esi+ebp]" "lea eax,[edi+ebx*1]" parm [eax] modify exact [eax ecx edx];
+extern void set_mask_bit(unsigned char);
+#pragma aux set_mask_bit = parm [cl] modify exact [cl];
+extern void set_row_bits(unsigned char);
+#pragma aux set_row_bits = parm [dl] modify exact [dl];
+extern unsigned char *active_glyph(void);
+#pragma aux active_glyph = value [ebp] modify exact [];
+extern void select_linear_pixel(void);
+#pragma aux select_linear_pixel = "lea eax,[edi+ebx*1]" modify exact [eax];
 /* Foreground and opaque background share a single byte store. */
 extern void plot_linear_text_pixel(void);
 #pragma aux plot_linear_text_pixel = "test edx,ecx" "jz linear_background" \
@@ -120,11 +133,12 @@ void draw_screen_text(long x, long y, long foreground, long background,
 
     if (!chainstat)
         goto linear;
-    begin_planar_text();
+    /* Select the VGA sequencer map mask register for planar writes. */
+    begin_planar_text(0x3c4, 2);
     goto check_planar_character;
     do {
         {
-            long row = planar_glyph_y();
+            long row = planar_glyph_y((unsigned char)get_ebx());
             long glyph, base, scanline;
 
             glyph = put_eax(get_eax() & 255);
@@ -145,7 +159,12 @@ void draw_screen_text(long x, long y, long foreground, long background,
 
                     bit = put_ecx(get_ecx() - shift);
                     bit = put_ecx(bit - get_ebx());
-                    pixel = planar_pixel_origin(bit);
+                    clear_plane_bit(bit);
+                    set_row_bits(pow2char[bit]);
+                    save_plane_bit(get_edx());
+                    put_edx(0);
+                    set_row_bits(active_glyph()[get_esi()]);
+                    pixel = planar_pixel_origin(get_edx());
                     pixel = put_edx(pixel + get_ebx());
                     pixel = put_edx(pixel - shift);
                     offset = put_eax(pixel);
@@ -172,7 +191,7 @@ linear:
     goto check_linear_character;
     do {
         {
-            long column = linear_glyph_x();
+            long column = linear_glyph_x(current_character());
             long glyph, shift, row, base;
 
             glyph = put_eax(get_eax() & 255);
@@ -197,7 +216,11 @@ linear:
                     long shift = linear_pixel_shift();
                     long bit = put_edx(get_edx() - shift);
                     bit = put_eax(bit);
-                    linear_pixel_mask(bit - get_ebx());
+                    bit = put_eax(bit - get_ebx());
+                    clear_linear_bit(bit);
+                    set_mask_bit(pow2char[bit]);
+                    set_row_bits(active_glyph()[get_esi()]);
+                    select_linear_pixel();
                 }
                 plot_linear_text_pixel();
 check_linear_column:;
