@@ -22,104 +22,98 @@ extern long from_bp(void);
 #pragma aux from_bp = value [ebp] modify exact [];
 
 /* Save the origin and preserve the frame consumed by the shared return. */
+/* Overlay after the three register saves and 20-byte local allocation. */
+struct ray_frame {
+    long z1, dx_times_y, dy_times_x, offset_y, y1;
+    long saved_registers[3], return_address;
+    long dy, dz, x2, y2, x3, y3;
+    long *xout, *yout, *zout;
+};
 extern void begin_ray_intersection(long x1, long y1, long z1, long dx);
 #pragma aux begin_ray_intersection = "push esi" "push edi" "push ebp" "sub esp,20" \
-    "mov edi,eax" "mov [esp+16],edx" "mov [esp],ebx" "mov esi,ecx" \
     parm [eax] [edx] [ebx] [ecx] modify exact [esi edi];
 /* With A = ray direction, B = wall start - wall end, and C = wall start - origin,
  * leave A x B in EAX, C x B in EDX, and A x C in ECX.
  */
 
-extern void load_wall_y_endpoints(void);
-#pragma aux load_wall_y_endpoints = "mov ecx,[esp+48]" "mov ebx,[esp+56]" modify exact [ebx ecx];
+extern void save_origin_x(long);
+#pragma aux save_origin_x = parm [edi] modify exact [];
+extern void save_ray_dx(long);
+#pragma aux save_ray_dx = parm [esi] modify exact [];
 extern void load_wall_x_span(void);
 #pragma aux load_wall_x_span = "mov ebp,[esp+44]" "sub ebp,[esp+52]" modify exact [];
-extern void load_ray_y_span(void);
-#pragma aux load_ray_y_span = "mov edx,[esp+36]" modify exact [edx];
-extern void load_ray_y_origin(void);
-#pragma aux load_ray_y_origin = "mov ebx,[esp+16]" modify exact [ebx];
-extern void read_wall_start_y(void);
-#pragma aux read_wall_start_y = "mov edx,[esp+48]" modify exact [edx];
-extern void save_wall_ray_y(void);
-#pragma aux save_wall_ray_y = "mov [esp+12],edx" modify exact [];
 extern unsigned long from_di(void);
 #pragma aux from_di = value [edi] modify exact [];
-extern void load_ray_offsets(void);
-#pragma aux load_ray_offsets = "mov edx,[esp+44]" "mov ebx,[esp+36]" modify exact [edx ebx];
-extern void exchange_ray_products(void);
-#pragma aux exchange_ray_products = "mov [esp+8],ebx" "mov ebx,[esp+12]" modify exact [ebx];
-extern long load_ray_products(long);
-#pragma aux load_ray_products = "mov [esp+4],ebx" "imul ebp,[esp+12]" \
-    "mov ecx,[esp+4]" "mov ebx,[esp+8]" parm [edx] value [edx] modify exact [ecx ebx];
+extern void multiply_wall_dx(void);
+#pragma aux multiply_wall_dx = "imul ebp,[esp+12]" modify exact [];
 extern long save_ray_numerator(void);
 #pragma aux save_ray_numerator = "mov ebp,edx" value [edx] modify exact [];
 extern long segment_numerator(void);
 #pragma aux segment_numerator = value [ecx] modify exact [];
 extern long ray_denominator(void);
 #pragma aux ray_denominator = value [eax] modify exact [];
-extern long ray_distance_16(long denominator);
-#pragma aux ray_distance_16 = "mov ebx,eax" "mov eax,ebp" "mov edx,eax" \
-    "sar edx,16" "shl eax,16" "idiv ebx" "mov ebx,eax" \
-    parm [eax] value [ebx] modify exact [eax ebx edx];
+extern long ray_distance_16(long numerator, long denominator);
+#pragma aux ray_distance_16 = "mov edx,eax" \
+    "sar edx,16" "shl eax,16" "idiv ebx" \
+    parm [eax] [ebx] value [eax] modify exact [eax edx];
 extern long ray_mulscale16(long delta, long distance);
 #pragma aux ray_mulscale16 = "imul ebx" "shrd eax,edx,16" \
     parm [eax] [ebx] value [eax] modify exact [eax edx];
 extern long ray_delta_x(void);
 #pragma aux ray_delta_x = value [esi] modify exact [];
-extern long ray_delta_y(void);
-#pragma aux ray_delta_y = "mov eax,[esp+36]" value [eax] modify exact [eax];
-extern long ray_delta_z(void);
-#pragma aux ray_delta_z = "mov eax,[esp+40]" value [eax] modify exact [eax];
 extern long ray_origin_x(void);
 #pragma aux ray_origin_x = value [edi] modify exact [];
-extern long ray_origin_y(void);
-#pragma aux ray_origin_y = "mov edx,[esp+16]" value [edx] modify exact [edx];
-extern long ray_origin_z(void);
-#pragma aux ray_origin_z = "mov edx,[esp]" value [edx] modify exact [edx];
+extern long origin_coordinate(long);
+#pragma aux origin_coordinate = parm [edx] value [edx] modify exact [];
 extern long ray_projected_x(long coordinate);
 #pragma aux ray_projected_x = "" parm [edi] value [edi] modify exact [];
 extern long ray_projected_yz(long coordinate);
 #pragma aux ray_projected_yz = "" parm [edx] value [edx] modify exact [];
-extern long *ray_result_x(void);
-#pragma aux ray_result_x = "mov eax,[esp+60]" value [eax] modify exact [eax];
-extern long *ray_result_y(void);
-#pragma aux ray_result_y = "mov eax,[esp+64]" value [eax] modify exact [eax];
-extern long *ray_result_z(void);
-#pragma aux ray_result_z = "mov eax,[esp+68]" value [eax] modify exact [eax];
 extern void drop_ray_locals(void);
 #pragma aux drop_ray_locals = "add esp,20" modify exact [];
 extern int finish_rintersect(long result);
 #pragma aux finish_rintersect aborts parm [eax] modify exact [eax];
-#pragma aux rintersect modify exact [eax ebx ecx edx esi edi];
+#pragma aux rintersect parm caller [eax] [edx] [ebx] [ecx] aborts modify exact [eax ebx ecx edx esi edi];
 
-int rintersect(long x1, long y1, long z1, long dx, long dy, long dz,
-               long x2, long y2, long x3, long y3, long *xout, long *yout, long *zout)
+int rintersect(long x1, long y1, long z1, long dx,
+               volatile struct ray_frame frame)
 {
     long denominator, distance, offset, coordinate;
 
     begin_ray_intersection(x1, y1, z1, dx);
+    save_origin_x(from_ax());
+    frame.y1 = from_dx();
+    frame.z1 = from_bx();
+    save_ray_dx(from_cx());
 
     /* Form the determinant and wall-to-ray Y offset in 32-bit arithmetic. */
-    load_wall_y_endpoints();
+    in_cx(frame.y2);
+    in_bx(frame.y3);
     in_ax(from_si());
     in_cx((unsigned long)from_cx() - (unsigned long)from_bx());
     in_ax((unsigned long)from_cx() * (unsigned long)from_ax());
     load_wall_x_span();
-    load_ray_y_span();
+    in_dx(frame.dy);
     in_dx((unsigned long)from_dx() * (unsigned long)from_bp());
-    load_ray_y_origin();
+    in_bx(frame.y1);
     in_ax((unsigned long)from_ax() - (unsigned long)from_dx());
-    read_wall_start_y();
+    in_dx(frame.y2);
     in_dx((unsigned long)from_dx() - (unsigned long)from_bx());
-    save_wall_ray_y();
+    frame.offset_y = from_dx();
     /* Form C x B and A x C with the saved wall-to-ray Y offset. */
-    load_ray_offsets();
+    in_dx(frame.x2);
+    in_bx(frame.dy);
     in_dx((unsigned long)from_dx() - from_di());
-    in_bx((unsigned long)from_bx() * from_dx());
+    in_bx((unsigned long)from_dx() * from_bx());
     in_dx((unsigned long)from_dx() * from_cx());
-    exchange_ray_products();
+    frame.dy_times_x = from_bx();
+    in_bx(frame.offset_y);
     in_bx((unsigned long)from_bx() * from_si());
-    in_dx((unsigned long)load_ray_products(from_dx()) - from_bp());
+    frame.dx_times_y = from_bx();
+    multiply_wall_dx();
+    in_cx(frame.dx_times_y);
+    in_bx(frame.dy_times_x);
+    in_dx((unsigned long)from_dx() - from_bp());
     in_cx((unsigned long)from_cx() - from_bx());
     denominator = from_ax();
     /* The ray starts at zero. The wall includes its start and excludes its end. */
@@ -144,16 +138,18 @@ negative:
         goto miss;
 intersection:
     /* Project each coordinate with the same signed 16.16 ray distance. */
-    distance = ray_distance_16(ray_denominator());
+    in_bx(ray_denominator());
+    distance = ray_distance_16(from_bp(), from_bx());
+    in_bx(distance);
     offset = ray_mulscale16(ray_delta_x(), distance);
     coordinate = ray_projected_x(ray_origin_x() + offset);
-    *ray_result_x() = coordinate;
-    offset = ray_mulscale16(ray_delta_y(), distance);
-    coordinate = ray_projected_yz(ray_origin_y() + offset);
-    *ray_result_y() = coordinate;
-    offset = ray_mulscale16(ray_delta_z(), distance);
-    coordinate = ray_projected_yz(ray_origin_z() + offset);
-    *ray_result_z() = coordinate;
+    *frame.xout = coordinate;
+    offset = ray_mulscale16(frame.dy, distance);
+    coordinate = ray_projected_yz(origin_coordinate(frame.y1) + offset);
+    *frame.yout = coordinate;
+    offset = ray_mulscale16(frame.dz, distance);
+    coordinate = ray_projected_yz(origin_coordinate(frame.z1) + offset);
+    *frame.zout = coordinate;
     in_ax(1);
 done:
     drop_ray_locals();
