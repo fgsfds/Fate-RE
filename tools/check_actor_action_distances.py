@@ -7,7 +7,7 @@ from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE
 from unicorn import x86_const as reg
 
 from actor_action_distances import PATHS, placements
-from actor_response import placements as responses
+from actor_response import actions, sightings, placements as responses
 from check_start_hook import DS, image
 from le_fixups import read_le_fixups
 from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES, bind_leaf_details, verify_leaf_relocations
@@ -32,11 +32,11 @@ def exercise(memory):
         calls.append(machine.reg_read(reg.UC_X86_REG_EAX))
 
     cpu.hook_add(UC_HOOK_CODE, record, begin=ABS, end=ABS)
-    for number, ((_, x, y), (_, at, size, _, _)) in enumerate(zip(PATHS, responses(), strict=True)):
+    for number, ((_, x, y), (_, at, size, _, _)) in enumerate(zip(PATHS, actions(), strict=True)):
         end = y + 27
         limit = 4000 if number % 2 else 3000
         reject = RETURNS[number // 2]
-        assert at == end + 4
+        assert at == end
         cpu.mem_write(x, bytes(memory[x:at + size]))
         actor = 2 + number
         active = DS + 0x7e0f8 + actor
@@ -82,6 +82,32 @@ def exercise(memory):
             assert cpu.reg_read(reg.UC_X86_REG_ESP) == STACK and cpu.mem_read(STACK, len(frame)) == frame
 
 
+def exercise_sight(memory):
+    cpu = Uc(UC_ARCH_X86, UC_MODE_32)
+    cpu.mem_map(0, 0x400000)
+    for _, at, size, _, unit in sightings():
+        cpu.mem_write(at, bytes(memory[at:at + size]))
+        for actor in (-1, 0, 47):
+            frame = pack('<III', 0xaaaa0000 | (actor & 0xffff), 0x11112222, 0x33334444)
+            cpu.mem_write(STACK, frame)
+            cpu.reg_write(reg.UC_X86_REG_ESP, STACK)
+            cpu.reg_write(reg.UC_X86_REG_EDI, 0x12345678)
+            cpu.reg_write(reg.UC_X86_REG_EAX, 0xff)
+            cpu.reg_write(reg.UC_X86_REG_EDX, 0xfe)
+            cpu.mem_write(DS + 0x7abca + actor * 18, pack('<H', 0x9b8 + actor))
+            stores = ((DS + 0x7e0f8 + actor, 1), (DS + 0x7f48a + actor, 30))
+            for where, _ in stores:
+                cpu.mem_write(where - 1, bytes((0xa5, 0, 0x5a)))
+            cpu.emu_start(at, at + size, count=12)
+            assert cpu.reg_read(reg.UC_X86_REG_EIP) == at + size
+            assert cpu.reg_read(reg.UC_X86_REG_AX) == 0x9b8 + actor
+            assert cpu.reg_read(reg.UC_X86_REG_EDX) == (actor * (1 if unit == 'ar6' else 9)) & MASK
+            assert cpu.reg_read(reg.UC_X86_REG_EDI) == 0x12345678
+            assert cpu.reg_read(reg.UC_X86_REG_ESP) == STACK and cpu.mem_read(STACK, len(frame)) == frame
+            for where, expected in stores:
+                assert cpu.mem_read(where - 1, 3) == bytes((0xa5, expected, 0x5a))
+
+
 def check(exe, build):
     original = image(exe)
     restored = bytearray(original)
@@ -98,10 +124,12 @@ def check(exe, build):
         restored[address:address + size] = live
         total += size
         sites += len(refs)
-    assert (total, sites) == (962, 98) and restored == original
+    assert (total, sites) == (1253, 119) and restored == original
     exercise(original)
     exercise(restored)
-    print('PASS: 962 exact bytes, 98 LE sites, 126 original and restored distance and response cases')
+    exercise_sight(original)
+    exercise_sight(restored)
+    print('PASS: 1253 exact bytes, 119 LE sites, 147 original and restored distance and response cases')
 
 
 if __name__ == '__main__':

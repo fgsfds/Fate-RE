@@ -18,7 +18,7 @@ class CoverageRanges(unittest.TestCase):
         retained = [row for row in suite.ROUTINES
                     if row[1] in ('fate/actor_profile_two_mode_four.asm',
                                   'fate/actor_profile_one_mode_four.asm')]
-        self.assertEqual(sum(row[4] for row in retained), 2 * (0x669 - 28 - 649 - 76 - 59))
+        self.assertEqual(sum(row[4] for row in retained), 2 * (0x669 - 28 - 649 - 76 - 101))
 
     def test_actor_action_partitions(self):
         from actor_profile_sounds import OWNERS, placements, extent
@@ -46,8 +46,8 @@ class CoverageRanges(unittest.TestCase):
                 ranges.extend(checks)
                 from actor_response import placements as responses
                 state = [(at, n) for _, at, n, _, _ in responses() if base <= at < base + length]
-                self.assertEqual(len(state), 2)
-                expected = {'three': 59, 'four': 59, 'five': 61, 'six': 60}
+                self.assertEqual(len(state), 3)
+                expected = {'three': 100, 'four': 101, 'five': 103, 'six': 101}
                 self.assertEqual(sum(n for _, n in state), expected[mode])
                 ranges.extend(state)
                 rows = [r for r in suite.ROUTINES if base <= r[3] < base + length]
@@ -283,12 +283,12 @@ class ActorAngleNormalizationSlices(unittest.TestCase):
                 self.assertEqual(rows[0][0], name + '_before_angle_c')
                 self.assertEqual(rows[0][3:5], (base, start))
                 self.assertEqual(rows[1][3], base + start + 38)
-                self.assertEqual(sum(row[4] for row in rows), size - 38 - 664 - 80 - (60 if size == 1544 else 59))
+                self.assertEqual(sum(row[4] for row in rows), size - 38 - 664 - 80 - (101 if size == 1544 else 100))
                 for row in rows:
                     self.assertEqual(GROUP_SLICES[row[0]], (row[3] - base, size))
-                # 32 sound and distance fields plus six response fields move to C.
-                self.assertEqual(sum(len(row[5]) for row in rows), fixups - 38)
-                self.assertEqual(sum(len(DATA_POINTER_SITES[row[0]]) for row in rows), fixups - 38)
+                # 32 sound and distance fields plus nine response fields move to C.
+                self.assertEqual(sum(len(row[5]) for row in rows), fixups - 41)
+                self.assertEqual(sum(len(DATA_POINTER_SITES[row[0]]) for row in rows), fixups - 41)
                 source = Path(source_path).read_text(encoding='ascii')
                 self.assertEqual(source.count('times 38 db 0 ; C-owned angle normalization'), 1)
 

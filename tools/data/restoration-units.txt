@@ -1085,3 +1085,5 @@ fate/board_slot destslot /3r /s /or /bt=dos
 fate/board_slot numslot /3r /s /or /bt=dos /dNUMBERED=1
 fate/actor_profile_sounds actstack /4r /s /or /bt=dos /dSTACK_ACTION=1
 fate/actor_profile_sounds actedx /4r /s /or /bt=dos /dOFFSET_EDX=1
+fate/actor_response ar6 /3r /s /or /bt=dos /dSAVE_EDX=1
+fate/actor_response ar7 /3r /s /or /bt=dos /dINDEX_EDX=1 /dTIMER_REGISTER=1

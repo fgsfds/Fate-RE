@@ -8235,7 +8235,7 @@ for _unit, (_size, _layout) in _distances.LAYOUT.items():
 import actor_response as _response
 for _symbol, _, _size, _public, _unit in _response.placements():
     OBJECT_NAMES[_symbol] = _unit
-    GROUPS[_unit] = (_size + 1, ())
+    GROUPS[_unit] = (_size + 10, ())
     COMPILER_GROUP_PUBLIC_LAYOUTS[_unit] = ((_public, 0),)
 
 import board_slot as _slot
