@@ -1,7 +1,8 @@
 /* Provisional names for the event-table producer consumed by START's hook. */
-#pragma pack(push, 1)
+#pragma pack(1)
 typedef struct { short sprite; unsigned short encoded; } SpriteEvent;
-#pragma pack(pop)
+#pragma pack()
+typedef char event_stride_check[sizeof(SpriteEvent) == 4 ? 1 : -1];
 extern SpriteEvent sprite_events[];
 extern short sprite_event_count;
 extern char sprite_event_error_buffer[], sprite_event_overflow_text[];

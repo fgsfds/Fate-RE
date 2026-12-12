@@ -395,6 +395,57 @@ instruction layout in one compilation. The exact build still selects
 whole instructions from multiple complete compilations. These experiments
 supply no additional source coverage.
 
+### Sprite motion control
+
+The motion control adds four restored modules to the map control. Use
+the same local toolchain, unmodified Build objects and plugin as for
+[direct linking](#direct-use-of-build-objects). This is a link-only test.
+The [host](../experiments/motion_host.c) supplies missing state and callbacks.
+Do not run or distribute its executable.
+
+```powershell
+python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --motion
+python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --motion --reference work/reference.exe
+```
+
+Both runs produced a 263,939-byte DOS/4G image with SHA-256
+`899e012ced7eb1f1155a8febd446213337d379ad91a7fdb40763c8bb0973c950`.
+Its 8,262 LE records cover 8,260 sites. The WLINK map confirmed 484
+public definitions, 656 referenced names and 8,492 OMF bindings across
+17 game and four Build objects. The map corroborates 63 of 66 candidate
+CLIB3R placements. The three exceptions are unchanged from the board
+control. The linker also resolved `__CHP` to MATH387R's 29-byte
+`fchop` member. It matches Fate at 0x60304.
+
+| Added object | CODE | FIXUPP | Comparison with Fate |
+| --- | ---: | ---: | --- |
+| `event.obj` | 81 | 10 | Whole segment matches at 0x10f4e |
+| `playproj.obj` | 1,347 | 54 | 40 data targets and 14 calls agree |
+| `actshot.obj` | 1,841 | 82 | 55 data targets, 20 calls and all seven local CODE references agree, including the 24-byte switch table |
+| `movphys.obj` | 1,343 | 91 | 80 data targets and 11 calls agree |
+
+Twelve game objects now match whole segments totaling 5,580 bytes.
+Both map loaders and the three longer sprite routines still differ in
+instruction layout. The comparison checks the ordered calls and the
+multiset of external data targets. The seven local references also match
+at the original sites. The exact build continues to use complete compiler
+contexts for those routines. The control earns no additional source credit.
+
+The [probe](../experiments/probe_build.py) gives nine shared globals and
+callbacks common C names before compiling. For example, the two sprite
+producers clear bits in ENGINE.OBJ's `show2dsprite` and save the initial
+position in the board loader's `frame_sprite_positions`. The reference
+comparison validates those names after linking. Renaming is scoped to
+the relevant source files. No object or executable is patched.
+
+Watcom 10.0a rejects the push/pop form of the packing pragma here. A
+one-byte packing setting and a four-byte event size assertion work on
+both versions. With unsigned int bounds the older compiler widens
+the player selector and emits 1,344 CODE bytes. Explicit unsigned short
+bounds keep the two comparisons in SI. The default player, actor and
+motion objects then reproduce the 10.5 CODE and ordered symbolic records
+under 10.0a after accounting for the shared names.
+
 ## Reproducing the library survey
 
 Use the same plugin for this optional verification. Each binary

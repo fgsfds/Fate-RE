@@ -80,7 +80,9 @@ for one engine function. The full historical link remains open.
 The [dependency policy](docs/BINARY-DEPENDENCIES.md) permits verified
 historical libraries as permanent inputs. Extracted game objects are
 temporary. The [actor control](docs/BINARY-DEPENDENCIES.md#actor-control)
-links restored Fate routines with external Build objects.
+links restored Fate routines with external Build objects. The
+[motion control](docs/BINARY-DEPENDENCIES.md#sprite-motion-control)
+links 17 game objects and confirms 12 match complete original segments.
 [Component accounting](docs/BINARY-DEPENDENCIES.md#component-inventory)
 tracks every file byte and separates candidate matches from actual inputs.
 

@@ -4129,6 +4129,17 @@ def parsed_leaf_object(blob):
             frozenset(flat_frame_groups(blob)), tuple(read_fixups(blob)))
 
 
+def context_records(externals, flat_groups, fixups):
+    """Return all symbolic compiler records in their original order."""
+    if any(f.target[0] == 2 and not 0 < f.target[1] < len(externals) for f in fixups):
+        raise ValueError('Compiler context external index out of range')
+    observed_records = [[f.segment, f.offset, f.width, f.location, f.relative,
+                         list(f.frame), list(f.target), f.displacement,
+                         externals[f.target[1]] if f.target[0] == 2 else None]
+                        for f in fixups]
+    return dict(fixups=observed_records, flat_groups=sorted(flat_groups))
+
+
 def context_record_digest(records):
     """Pin all symbolic FIXUPP metadata without keeping a site list."""
     data = json.dumps(records, sort_keys=True, separators=(',', ':')).encode('ascii')
@@ -4214,13 +4225,7 @@ def bind_leaf_details(blob, symbol, values, *, address=None, functions=None,
     if public_name in LEAF_CONTEXT_RECORDS or public_name in LEAF_CONTEXT_RECORD_SHA256:
         expected_records = LEAF_CONTEXT_RECORDS.get(public_name)
         record_digest = LEAF_CONTEXT_RECORD_SHA256.get(public_name)
-        if any(f.target[0] == 2 and not 0 < f.target[1] < len(externals) for f in fixups):
-            raise ValueError('Compiler context external index out of range')
-        observed_records = [[f.segment, f.offset, f.width, f.location, f.relative,
-                             list(f.frame), list(f.target), f.displacement,
-                             externals[f.target[1]] if f.target[0] == 2 else None]
-                            for f in fixups]
-        actual = dict(fixups=observed_records, flat_groups=sorted(flat_groups))
+        actual = context_records(externals, flat_groups, fixups)
         if expected_records is not None and any(
                 actual[key] != expected_records[key] for key in ('fixups', 'flat_groups')):
             raise ValueError('Compiler context fixup records differ')
