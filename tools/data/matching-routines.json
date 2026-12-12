@@ -110452,7 +110452,7 @@
     {
       "symbol": "rotatesprite_",
       "object": "rotspr.obj",
-      "object_sha256": "61dad4b18718e76698522a964da33564639d64554f6e23ed92c2efc538cb32f2",
+      "object_sha256": "29e56c8ee165971204e09da410756df430d8eaccb3869fa1178a508823a62968",
       "sha256": "8f658af7cd4beba1c12ef67a7a67ece2f852304e81fab6eba4530aa6e1ead9fa",
       "raw_offset": "0x7c781",
       "loaded_address": "0x57181",

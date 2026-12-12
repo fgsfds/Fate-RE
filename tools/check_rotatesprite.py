@@ -46,6 +46,10 @@ CASES = (
     (256, CLIP, (12, 17), True, 1, 192, 2, 2, True),
     (256, CLIP, (12, 17), True, 2, 128, 511, 3, True),
     (256, CLIP, (12, 17), False, 3, 192, 1, 0, True),
+    (256, CLIP, (7, 9), False, 2, 192, 511, 1, True),
+    (256, CLIP, (6, 9), False, 2, 192, 3, 0, True),
+    (256, CLIP, (7, 8), False, 2, 192, 4, 0, True),
+    (256, CLIP, (7, 9), True, 2, 192, 0, 1, False),
     (256, CLIP, (6, 8), False, 3, 192, 81, 1, True),
     (256, (-2, -3, 5, 7), (32, 29), True, 6, 192, 1, 2, True),
 )
@@ -76,7 +80,22 @@ def check_case(code, zoom, clip, dimensions, animated, page_count, flags, tail, 
     for index, (width, height) in ((drawn_tile, dimensions), (old_tile, old_dimensions)):
         put('tilesizx', 'h', width, offset=2 * index)
         put('tilesizy', 'h', height, offset=2 * index)
-    head = (tail - 5) % QUEUE_SIZE if scan_records else tail
+    # Vary one predicate at a time, including equality on all four edges.
+    left, top, right, bottom = clip
+    variants = (
+        (x, y, zoom, angle, 3, (left + 1, top + 2, right - 1, bottom - 2)),
+        (x, y, zoom, angle, 0x81, clip),
+        (x + 1, y, zoom, angle, 3, clip),
+        (x, y + 5, zoom, angle, 3, clip),
+        (x, y, zoom + 1, angle, 3, clip),
+        (x, y, zoom, angle + 1, 3, clip),
+        (x, y, zoom, angle, 0x80, clip),
+        (x, y, zoom, angle, 3, (left - 1, top, right, bottom)),
+        (x, y, zoom, angle, 3, (left, top - 1, right, bottom)),
+        (x, y, zoom, angle, 3, (left, top, right + 1, bottom)),
+        (x, y, zoom, angle, 3, (left, top, right, bottom + 1)),
+    ) if scan_records else ()
+    head = (tail - len(variants)) % QUEUE_SIZE
     put('display_page_count', 'i', page_count)
     put('permanent_sprite_tail', 'i', tail)
     put('permanent_sprite_head', 'i', head)
@@ -84,22 +103,10 @@ def check_case(code, zoom, clip, dimensions, animated, page_count, flags, tail, 
     put('draw_single_page_sprite', 'B', 77)
 
     queue = [b'\x99' * RECORD_SIZE for _ in range(QUEUE_SIZE)]
-    prior_entries = []
-    if scan_records:
-        left, top, right, bottom = clip
-        variants = (
-            (y, angle, 3, (left + 1, top + 2, right - 1, bottom - 2)),
-            (y + 5, angle, 3, clip),
-            (y, angle + 1, 3, clip),
-            (y, angle, 0x80, clip),
-            (y, angle, 3, (left - 1, top, right, bottom)),
+    for i, (ox, oy, scale, rotation, active, bounds) in enumerate(variants):
+        queue[(head + i) % QUEUE_SIZE] = pack_sprite(
+            ox, oy, scale, rotation, old_tile, shade, palette, flags, active, bounds,
         )
-        for i, (old_y, old_angle, active_pages, old_clip) in enumerate(variants):
-            index = (head + i) % QUEUE_SIZE
-            prior_entries.append((index, old_y, old_angle, active_pages, old_clip))
-            queue[index] = pack_sprite(
-                x, old_y, zoom, old_angle, old_tile, shade, palette, flags, active_pages, old_clip,
-            )
     machine.mem_write(DATA['permanent_sprite_queue'] - 4, b'left' + b''.join(queue) + b'edge')
 
     calls = []
@@ -142,10 +149,12 @@ def check_case(code, zoom, clip, dimensions, animated, page_count, flags, tail, 
             pages = (page_count + ((phase & 1) << 7)) & 255
             queue[tail] = pack_sprite(x, y, zoom, angle, drawn_tile, shade, palette, flags, pages, clip)
             if flags & 64 and all(old <= new for old, new in zip(old_dimensions, dimensions)):
-                for index, old_y, old_angle, active_pages, old_clip in prior_entries:
+                for i, (ox, oy, scale, rotation, active_pages, old_clip) in enumerate(variants):
+                    index = (head + i) % QUEUE_SIZE
+                    same = (ox, oy, scale, rotation) == (x, y, zoom, angle)
                     covered = (all(old >= new for old, new in zip(old_clip[:2], clip[:2]))
                                and all(old <= new for old, new in zip(old_clip[2:], clip[2:])))
-                    if active_pages & 127 and old_y == y and old_angle == angle and covered:
+                    if active_pages & 127 and same and covered:
                         queue[index] = queue[index][:19] + b'\0' + queue[index][20:]
             next_tail = (tail + 1) % QUEUE_SIZE
 
