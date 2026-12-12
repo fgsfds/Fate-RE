@@ -23,7 +23,7 @@ from verify_c_leaf import (LEAVES, EMPTY_GAME_HOOKS, DISABLED_MENU_HOOKS, DATA_O
                            SPRITE_PATH_BOARDS, WALLSCAN_SHARED_C, WALLSCAN_SHARED_C_SUBSLICES,
                            bind_leaf_details, verify_leaf_relocations)
 
-OBJECT_NAMES = {'__InitRtns': 'crtinit', '__FiniRtns': 'crtfinal', 'free_': 'dosfree', 'processreservedmessage_': 'netinitc', 'getpacket_head_': 'netinitc', 'getpacket_tail_': 'netinitc', 'sendpacket_': 'sendpack', 'netsend_': 'netsend', 'update_gameplay_head_': 'gamup', 'update_gameplay_tail_': 'gamup', 'draw_status_panel_': 'statpan', 'checksum_gameplay_state_': 'gamesum', 'process_gameplay_frame_': 'procfram', 'update_menu_selection_': 'menusel', 'dispatch_actor_update_': 'actdisp', 'update_actor_common_': 'actcomm', 'activate_crush_sector_': 'crushact', 'deletesprite_': 'sprlists', 'loadtables_': 'loadtabl', 'changespritesect_': 'sprchang', 'changespritestat_': 'sprchang', 'animation_prestep_': 'prestep', 'audio_volume_': 'avol', 'move_listed_sprite_': 'movelist', 'actor_angle_normalize_mode_two_three_': 'actcomm', 'actor_angle_normalize_mode_one_three_': 'actcomm', 'actor_angle_normalize_mode_one_six_': 'actcomm', 'netuninitconnection_': 'netuninc', 'convalloc32_': 'convallo', 'uninstallbicomhandlers_': 'uninstbc', 'add_listed_sprite_': 'add', 'insertsprite_': 'insert', 'spawn_template_sprite_': 'spawn', 'getpalookup_': 'pallook', 'netinitconnection_': 'netinitc', 'lookup_type_index_': 'reclook', 'transmaskvline_': 'transcol', 'lookup_record_value_': 'reclook', 'stereoinit_': 'stereo', 'stereoblit_': 'stereo', 'remove_listed_sprite_': 'remove', 'clippoly4_': 'clippoly', 'clipinsideboxline_': 'clipline', 'clipinsidebox_': 'clbox',
+OBJECT_NAMES = {'__InitRtns': 'crtinit', '__FiniRtns': 'crtfinal', 'free_': 'dosfree', 'processreservedmessage_': 'netinitc', 'getpacket_head_': 'netinitc', 'getpacket_tail_': 'netinitc', 'sendpacket_': 'sendpack', 'netsend_': 'netsend', 'update_gameplay_head_': 'gamup', 'update_gameplay_tail_': 'gamup', 'draw_status_panel_': 'statpan', 'checksum_gameplay_state_': 'gamesum', 'process_gameplay_frame_': 'procfram', 'update_menu_selection_': 'menusel', 'dispatch_actor_update_': 'actdisp', 'update_actor_common_': 'actcomm', 'activate_crush_sector_': 'crushact', 'deletesprite_': 'sprlists', 'loadtables_': 'loadtabl', 'changespritesect_': 'sprchang', 'changespritestat_': 'sprchang', 'animation_prestep_': 'prestep', 'audio_volume_': 'avol', 'move_listed_sprite_': 'movelist', 'actor_angle_normalize_mode_two_three_': 'actcomm', 'actor_angle_normalize_mode_one_three_': 'actcomm', 'actor_angle_normalize_mode_one_six_': 'actcomm', 'netuninitconnection_': 'netuninc', 'convalloc32_': 'convallo', 'uninstallbicomhandlers_': 'uninstbc', 'add_listed_sprite_': 'add', 'insertsprite_': 'insert', 'spawn_template_sprite_': 'spawn', 'getpalookup_': 'pallook', 'netinitconnection_': 'netinitc', 'lookup_type_index_': 'reclook', 'transmaskvline_': 'transcol', 'lookup_record_value_': 'reclook', 'stereoinit_': 'stereo', 'stereoblit_': 'stereo', 'remove_listed_sprite_': 'reclook', 'clippoly4_': 'clippoly', 'clipinsideboxline_': 'clipline', 'clipinsidebox_': 'clbox',
                 'animateoffs_': 'animate', 'getmousevalues_': 'mouse', 'initialize_mouse_': 'mouse',
                 'spritewallfront_': 'sprfront', 'updatesector_': 'updsect',
                 'alignceilslope_': 'slopes', 'alignflorslope_': 'slopes',
@@ -113,7 +113,7 @@ SOUND_STOP = ('stop_sound_', 'stop_sprite_sound_')
 COMMAND_LINE_HELP = ('print_command_line_help_', 'print_video_settings_help_')
 VIDEO_TEXT = ('print_video_text_', 'print_video_text_at_', 'initialize_video_console_')
 PLAYER_DISTANCE = ('player_within_512_xy_', 'player_within_4096_xy_')
-TEXT_ARCHIVE = ('select_item_', 'open_text_archive_')
+TEXT_ARCHIVE = ('open_text_archive_', 'close_text_archive_', 'select_item_')
 CONFIG_REMOVERS = ('remove_configuration_key_', 'remove_configuration_section_')
 DOS_MEMORY = ('allocate_dos_memory_', 'free_video_dos_memory_')
 RUNTIME_HELPERS = ('graphics_stack_limit_', 'labs_', 'min_', 'tell_')
@@ -485,7 +485,7 @@ OBJECT_NAMES.update({symbol: 'transmod' for symbol in TRANSLUCENCY_MODES})
 OBJECT_NAMES.update({symbol: 'sndstop' for symbol in SOUND_STOP})
 OBJECT_NAMES.update({'trigger_crusher_on_entry_': 'crdisp', 'register_pan_sector_': 'panreg'})
 OBJECT_NAMES.update({'menu_glyph_tile_': 'menugly',
-                     'refresh_inventory_': 'invref', 'load_palette_tables_': 'loadpal',
+                     'refresh_inventory_': 'pickup', 'load_palette_tables_': 'loadpal',
                      'set_vesa_dac_width_': 'dacwidth',
                      'faketimerhandler_': 'faketick',
                      'snapshot_input_': 'inpsnap', 'getoutputcirclesize_': 'outqueue',
@@ -606,7 +606,7 @@ OBJECT_NAMES.update({symbol: 'preview' for symbol in SAVE_PREVIEW})
 OBJECT_NAMES['read_save_slot_preview_'] = 'readprev'
 OBJECT_NAMES['save_video_settings_'] = 'vidset'
 DEVICE_STATE = ('stop_cd_music_', 'shutdown_cd_audio_', 'reset_cd_disc_state_',
-                'close_text_archive_', 'advance_timer_clock_')
+                'advance_timer_clock_')
 OBJECT_NAMES.update({symbol: 'devices' for symbol in DEVICE_STATE})
 GAME_TIMER = ('initialize_game_timer_', 'shutdown_game_timer_')
 ENGINE_HEAP = ('engine_malloc_', 'engine_free_')
@@ -6974,7 +6974,7 @@ GROUPS = {
     'transmod': (254, TRANSLUCENCY_MODES),
     'sndstop': (308, SOUND_STOP),
     'panreg': (73, ('register_pan_sector_',)),
-    'invref': (81, ('refresh_inventory_',)),
+    'pickup': (2185, ('refresh_inventory_', 'interact_with_sector_sprites_')),
     'cmdhelp': (217, COMMAND_LINE_HELP),
     'loadpal': (281, ('load_palette_tables_',)),
     'mouse': (90, ('getmousevalues_', 'initialize_mouse_')),
@@ -6985,7 +6985,7 @@ GROUPS = {
     'outqueue': (58, ('getoutputcirclesize_',)),
     'cfgcopy': (147, ('copy_configuration_value_',)),
     'netready': (126, ('broadcast_network_ready_',)),
-    'itemsel': (298, TEXT_ARCHIVE),
+    'itemsel': (334, TEXT_ARCHIVE),
     'cfgbool': (86, ('write_configuration_boolean_',)),
     'cfgrem': (203, CONFIG_REMOVERS),
     'cddetect': (95, ('detect_cd_drives_',)),
@@ -7093,7 +7093,7 @@ GROUPS = {
     'preview': (181, SAVE_PREVIEW),
     'readprev': (155, ('read_save_slot_preview_',)),
     'vidset': (172, ('save_video_settings_',)),
-    'devices': (227, DEVICE_STATE),
+    'devices': (191, DEVICE_STATE),
     'gametime': (124, GAME_TIMER),
     'engheap': (10, ENGINE_HEAP),
     'crushvw': (109, CRUSH_VIEW),
@@ -7109,7 +7109,7 @@ GROUPS = {
     'frameprf': (700, ('main_run_', 'main_load_selection_', 'game_loop_')),
     'startgrp': (272, ('main_prepare_callback_', 'main_')),
     'ceilspr': (1157, ('ceilspritescan_', 'ceilspritehline_')),
-    'reclook': (128, ('lookup_record_value_', 'lookup_type_index_')),
+    'reclook': (212, ('remove_listed_sprite_', 'lookup_record_value_', 'lookup_type_index_')),
     'slopes': (425, ('alignceilslope_', 'alignflorslope_')),
     'editor16': (3516, ('drawline256_', 'drawline16_', 'qsetmode640350_',
                        'qsetmode640480_', 'clear2dscreen_', 'draw2dgrid_')),

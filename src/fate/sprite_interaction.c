@@ -1,4 +1,4 @@
-/* Pick up visible sprites within the player's reach in a single sector. */
+/* Inventory slot selection and pickups in the player's sector and its neighbors. */
 typedef unsigned long U32;
 #pragma pack(1)
 typedef struct {
@@ -19,7 +19,7 @@ extern unsigned char left_icon, middle_icon, right_icon;
 extern short effect_count, status_flag, status_left_tenths;
 extern long status_right_tenths, selected_inventory_slot;
 extern short interaction_state_729dc[16], inventory_grid[6][6];
-extern short item_enabled[8], item_stock[8];
+extern short item_enabled[8], item_stock[8], item_alternate_stock[8];
 
 extern int lookup_record_value(short);
 extern int select_item(int);
@@ -39,6 +39,22 @@ extern long in_edx(long);
 #pragma aux in_edx = parm [edx] value [edx] modify exact [];
 
 #define DELTA(x, y) ((long)((U32)(x) - (U32)(y)))
+
+void refresh_inventory(void)
+{
+    short slot;
+    for (slot = 7; slot >= 0; --slot) {
+        long available = item_enabled[slot];
+        if (available != 1)
+            continue;
+        if (item_stock[slot] > 0 || item_alternate_stock[slot] > 0) {
+            selected_inventory_slot = slot;
+            break;
+        }
+    }
+    if ((int)slot == -1)
+        selected_inventory_slot = 0;
+}
 
 void interact_with_sector_sprites(short player, short sector)
 {

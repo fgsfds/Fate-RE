@@ -3,8 +3,8 @@ extern long status_right_tenths;
 extern const char invalid_difficulty_message[];
 extern void report_game_error(const char *);
 #pragma aux report_game_error modify exact [eax];
-extern void start_negative_delta_effect(int);
-#pragma aux start_negative_delta_effect modify exact [eax];
+extern void schedule_crush_view_kick(short);
+#pragma aux schedule_crush_view_kick modify exact [eax];
 
 /* These identities preserve the original Watcom register assignments. */
 extern short keep_delta(short);
@@ -51,7 +51,7 @@ void adjust_status_value(short delta)
     }
 
     scaled = delta / (int)difficulty_divisor;
-    start_negative_delta_effect((short)scaled);
+    schedule_crush_view_kick((short)scaled);
     reserve = keep_status_left(status_left_tenths);
     if (reserve > 0 && (short)scaled < 0) {
         int half = ((short)scaled) >> 1;

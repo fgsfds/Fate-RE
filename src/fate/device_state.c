@@ -36,15 +36,6 @@ void reset_cd_disc_state(void)
     format_cd_status(cd_status_buffer, cd_reset_message);
 }
 
-extern int text_archive_handle, text_archive_open;
-int close_text_archive(void)
-{
-    if (text_archive_handle != -1)
-        close(text_archive_handle);
-    text_archive_open = 0;
-    return 1;
-}
-
 extern volatile unsigned long totalclock;
 extern int outp(unsigned, unsigned);
 void advance_timer_clock(void)

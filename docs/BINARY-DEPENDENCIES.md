@@ -176,7 +176,7 @@ Run with an authorized local copy of the four files and
 [the pinned DOS toolchain](HISTORICAL-LINKING.md#dos4g-controls-with-watcom-100a).
 
 ```powershell
-$rekit = "$HOME/.codex/plugins/cache/decomp-tools/matching-decomp/2.5.17/scripts/rekit.py"
+$rekit = "$HOME/.codex/plugins/cache/decomp-tools/matching-decomp/2.5.23/scripts/rekit.py"
 python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --reference work/reference.exe
 ```
 
@@ -200,12 +200,12 @@ calls that need no LE record. Full executable equivalence remains open.
 
 ### Door and animation control
 
-Use matching-decomp 2.5.19 and the pinned Capstone environment for this
+Use matching-decomp 2.5.23 and the pinned Capstone environment for this
 optional extension. The same command without `--reference` constructs and
 checks the isolated link without reading any game image.
 
 ```powershell
-$rekit = "$HOME/.codex/plugins/cache/decomp-tools/matching-decomp/2.5.19/scripts/rekit.py"
+$rekit = "$HOME/.codex/plugins/cache/decomp-tools/matching-decomp/2.5.23/scripts/rekit.py"
 python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --doors --reference work/reference.exe
 ```
 
@@ -241,7 +241,7 @@ command needs no Fate executable. The optional comparison runs only after
 the independent link.
 
 ```powershell
-$rekit = "$HOME/.codex/plugins/cache/decomp-tools/matching-decomp/2.5.22/scripts/rekit.py"
+$rekit = "$HOME/.codex/plugins/cache/decomp-tools/matching-decomp/2.5.23/scripts/rekit.py"
 python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --actors
 python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --actors --reference work/reference.exe
 ```
@@ -296,9 +296,62 @@ of `0x602d0`. The seven-byte `abs_` and `labs_` implementations both match
 map. Keep the original names provisional until independent caller or order
 evidence distinguishes the two sites.
 
+### Pickup and text archive control
+
+This control adds eight whole objects to the timer and the four unmodified
+Build objects. It requires the pinned 10.0a distribution and matching-decomp
+2.5.23. The optional comparison runs after WLINK exits.
+
+```powershell
+$rekit = "$HOME/.codex/plugins/cache/decomp-tools/matching-decomp/2.5.23/scripts/rekit.py"
+python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --pickups
+python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --pickups --reference work/reference.exe
+```
+
+Both commands produce a 228,353-byte DOS/4G image with 7,084 LE records and
+SHA-256 `435f6987740ccd80676a3b4c9cfbc9210fc23e0b4bc41c2c363ee30dc75f60c9`.
+The [host](../experiments/pickup_host.c) provides link-only state and empty
+callbacks. Never ship or execute the control. The independent link checks
+the providers and addresses of 474 public definitions and 529 referenced
+names in the WLINK map. The optional comparison confirms 13 whole CODE
+segments with 7,670 symbolic references, including 129 names resolved
+outside these objects. It uses the game's own bindings for that comparison.
+
+| Game object | Target address | CODE bytes | FIXUPP |
+| --- | ---: | ---: | ---: |
+| statadj | 0x1092e | 203 | 16 |
+| reclook | 0x10f9f | 212 | 14 |
+| gamerr | 0x26a03 | 39 | 5 |
+| pickup | 0x2944b | 2,185 | 114 |
+| tick | 0x31ec4 | 1,347 | 140 |
+| distime | 0x35415 | 97 | 0 |
+| itemsel | 0x3803e | 334 | 32 |
+| frameprf | 0x3b34d | 700 | 81 |
+| crushvw | 0x40b14 | 109 | 12 |
+
+The [text archive](../src/fate/text_selection.c) was split across different
+units. Ordering open, close and select together yields all 334 bytes.
+The compiler now refers to one 46-byte record and uses a +4 addend for its
+message. The [test](../tools/check_text_archive.py) exercises the inclusive
+upper bound, cached selections, short reads and the real timer conversion.
+Grouping inventory refresh with [sector pickups](../src/fate/sprite_interaction.c)
+and list removal with [record lookup](../src/fate/record_lookups.c) yields
+two more contiguous objects. The frame loop shares timer enable state with
+the real tick callback. Both 10.0a and 10.5 accept these arrangements.
+Their byte equality supports the grouping. Original file boundaries remain
+unconfirmed.
+
+The control's `build-comparison.json` records a separate CLIB3R audit.
+Of 394 members, 333 had comparable _TEXT segments. Sixty produced candidate
+placements and 57 had matching WLINK providers and symbol addresses.
+The startup code references _edata and _end, which are absent from this
+map. The noefgfmt hit lacks a checkable CODE public and the nomem public
+is absent. Retain all three findings for review. The control's map does
+not identify the original game's runtime providers.
+
 ## Reproducing the library survey
 
-Run this optional verification with matching-decomp 2.5.17. Each binary
+Run this optional verification with matching-decomp 2.5.23. Each binary
 path is local. Neither the survey nor the four Build OBJs are production
 link inputs.
 

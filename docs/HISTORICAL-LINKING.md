@@ -202,6 +202,13 @@ selection and checks companion data, BSS and symbols separately. This
 establishes that the engine inputs can be linked directly. Existing source
 work remains available in the exact production build.
 
+The [pickup and archive control](BINARY-DEPENDENCIES.md#pickup-and-text-archive-control)
+now verifies 13 whole objects against both the linker's map and the pinned
+game in separate passes. Nine game objects contribute 5,226 bytes and
+414 OMF fixups. Inspect the map's object and library providers separately
+from target-image candidate matches. Link-only state remains outside the
+production build.
+
 ## Next controls and acceptance
 
 1. Test adjacent game units and additional library members. Change one ordering,

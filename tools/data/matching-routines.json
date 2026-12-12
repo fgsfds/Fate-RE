@@ -361,8 +361,8 @@
     },
     {
       "symbol": "remove_listed_sprite_",
-      "object": "remove.obj",
-      "object_sha256": "5fffb29fe24b03ca4b9f9dc674dcc40fba86823a6823cfaf02515818aa2d8266",
+      "object": "reclook.obj",
+      "object_sha256": "9cd34360268a8bd7b32fc404576f106ab51d60abd7566b80a52a002788abcaa2",
       "sha256": "217a2c8b821c42e0df79e5b7b668fe3d872e9e0f32864a52e6203f4857a3ea9e",
       "raw_offset": "0x3659f",
       "loaded_address": "0x10f9f",
@@ -55681,8 +55681,8 @@
     },
     {
       "symbol": "refresh_inventory_",
-      "object": "invref.obj",
-      "object_sha256": "f70b30e6177b4ff903b1a9b2cc8e2f9edf6e69eed1a22aa20167a4d32871fa38",
+      "object": "pickup.obj",
+      "object_sha256": "407700ebb238030875079ece1d03096761c8a422634b15c1db064b2315ffd841",
       "sha256": "72ed1dd14670fd9a1a1d0e98fca176a1e946ad6283f7e150d74d7b36c8c15db2",
       "raw_offset": "0x4ea4b",
       "loaded_address": "0x2944b",
@@ -71961,8 +71961,8 @@
     },
     {
       "symbol": "close_text_archive_",
-      "object": "devices.obj",
-      "object_sha256": "ecbc18d2e5d19145fade9d22ecf39116715e4f9ffc192844225a9bfbced7a235",
+      "object": "itemsel.obj",
+      "object_sha256": "3a8dd9455aa7a13ece5229f41c63e00a3fd912d1f5a607c0a57f57a56acceee7",
       "sha256": "c767f37aa80f9752b434923d3038bdc7325661862f9118ec005156d145f9bc4e",
       "raw_offset": "0x5d6b4",
       "loaded_address": "0x380b4",

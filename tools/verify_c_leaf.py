@@ -533,7 +533,6 @@ FUNCTION_ADDRESSES.update({
 })
 LEAVES['game_loop_'] = (0x60a96, 371)
 DATA_OFFSETS.update({
-    '_loop_running': 0x3ce9,
     '_loop_exit': 0x6793d,
     '_loop_candidate': 0x7dee4,
     '_loop_request_a': 0x3be6,
@@ -2591,7 +2590,6 @@ DATA_OFFSETS.update({
     '_text_archive_index': 0x12d9c,
     '_text_archive_records': 0x12da0,
     '_text_archive_record': 0x12da4,
-    '_text_archive_message': 0x12da8,
     '_active_text_message': 0x7711c,
     '_text_message_timeout': 0x77108,
     '_mouse_records': 0x13a42,
@@ -2762,7 +2760,6 @@ FUNCTION_ADDRESSES.update({
     'spawn_try_sector_': 0x2e613,
     'spawn_test_retry_budget_': 0x2e7e4,
     'pushmove_': 0x53edd,
-    'shutdown_game_': 0x3b34d,
     'run_menu_loop_': 0x3963b,
     'truncate_magnitude_': 0x73f0c,
     'truncate_for_i32_': 0x73f00,
@@ -3089,7 +3086,7 @@ FUNCTION_ADDRESSES.update({
     'krand_': 0x562e5,
     'play_positioned_sound_': 0x34f76,
     'draw_status_message_': 0x3462d,
-    'start_negative_delta_effect_': 0x40b14,
+    'schedule_crush_view_kick_': 0x40b14,
     'start_sequence_': 0x11fdd,
     'update_projectiles_': 0x13237,
     'dispatch_hit_event_': 0x2b369,

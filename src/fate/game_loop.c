@@ -1,4 +1,4 @@
-/* Frame-loop orchestration at loaded0x3b496; subsystem roles remain provisional. */
+/* Frame-loop orchestration at 0x3b496; subsystem roles remain provisional. */
 #pragma pack(1)
 typedef struct {
     short wallptr, wallnum;
@@ -10,7 +10,8 @@ typedef struct {
     char remainder[18];
 } LoopWall;
 #pragma pack()
-extern char loop_running, loop_exit;
+extern unsigned char timer_enabled;
+extern char loop_exit;
 extern short loop_candidate, loop_request_a, loop_request_b, loop_candidate_b;
 extern short loop_toggle_a, loop_toggle_b, loop_skip_neighbors, loop_sector, loop_scale;
 extern long loop_last_tick, loop_queue_read, loop_queue_write, loop_updates, main_state_b;
@@ -26,7 +27,7 @@ void game_loop(void)
     long i;
     short start, end;
     LoopWall *cursor;
-    loop_running = 1;
+    timer_enabled = 1;
     while (!loop_exit) {
         loop_candidate = -1;
         loop_request_a = 0;
@@ -56,5 +57,5 @@ void game_loop(void)
         loop_timing((long)loop_scale, (totalclock-main_state_b)*21845);
         loop_finish();
     }
-    loop_running = 0;
+    timer_enabled = 0;
 }
