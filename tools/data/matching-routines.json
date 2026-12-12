@@ -124722,7 +124722,7 @@
     {
       "symbol": "__InitRtns",
       "object": "crtinit.obj",
-      "object_sha256": "f20c885fe0cbffd018dee51feff4e9106e5cf5f794efea8599c7d6bb2d02514a",
+      "object_sha256": "ce58313ccb338a12771f3aa09115c82b80a96393ed360481867bc034ee1dea44",
       "sha256": "d261c8a7a0709df00d8925a8b23858fabed2a63423c6e51ebac9024de97d19a5",
       "raw_offset": "0x8897a",
       "loaded_address": "0x6337a",
@@ -124732,7 +124732,7 @@
     {
       "symbol": "__FiniRtns",
       "object": "crtfinal.obj",
-      "object_sha256": "dd4c49ba90fcddd19b6d6b0ea18ca4c7d99549aaa1789ba5d33d1f3051d559ce",
+      "object_sha256": "0f675e07e01517492550c55353f63cb59bef7a17e167d660504241b1ac81aab0",
       "sha256": "abf3fbf8b9681baf0bed3963cd99086d926a73a6f887e5b1c86c80edc1b61dd3",
       "raw_offset": "0x889c5",
       "loaded_address": "0x633c5",
