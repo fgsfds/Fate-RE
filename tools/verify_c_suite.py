@@ -487,6 +487,7 @@ OBJECT_NAMES.update({'trigger_crusher_on_entry_': 'crdisp', 'register_pan_sector
 OBJECT_NAMES.update({'menu_glyph_tile_': 'menugly',
                      'refresh_inventory_': 'invref', 'load_palette_tables_': 'loadpal',
                      'set_vesa_dac_width_': 'dacwidth',
+                     'faketimerhandler_': 'faketick',
                      'snapshot_input_': 'inpsnap', 'output_queue_depth_': 'outqueue',
                      'copy_configuration_value_': 'cfgcopy', 'broadcast_network_ready_': 'netready',
                      'write_configuration_boolean_': 'cfgbool'})
@@ -6980,6 +6981,7 @@ GROUPS = {
     'mouse': (90, ('getmousevalues_', 'initialize_mouse_')),
     'vidtext': (277, VIDEO_TEXT),
     'prvset': (268, ('prompt_video_settings_',)),
+    'faketick': (1347, ('faketimerhandler_',)),
     'inpsnap': (129, ('snapshot_input_',)),
     'outqueue': (58, ('output_queue_depth_',)),
     'cfgcopy': (147, ('copy_configuration_value_',)),

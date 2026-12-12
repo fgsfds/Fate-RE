@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13335,
-  "unique_code_bytes": 325433,
-  "le_pointers": 18882,
+  "routines": 13336,
+  "unique_code_bytes": 326780,
+  "le_pointers": 19016,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -66358,6 +66358,16 @@
       "loaded_address": "0x31ebb",
       "bytes": 9,
       "le_pointers": 0
+    },
+    {
+      "symbol": "faketimerhandler_",
+      "object": "faketick.obj",
+      "object_sha256": "656a2d554725a246c19a405acdb13ab756ef95aa4fac85b06f38bb268728046b",
+      "sha256": "111357aab977c47122e705ea21176ff62c898e9ff2c8c4b1bed780dd4a258eaa",
+      "raw_offset": "0x574c4",
+      "loaded_address": "0x31ec4",
+      "bytes": 1347,
+      "le_pointers": 134
     },
     {
       "symbol": "receive_packets_entry_",

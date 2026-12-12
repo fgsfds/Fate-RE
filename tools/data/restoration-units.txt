@@ -276,6 +276,7 @@ fate/pan_sector_registration panreg
 fate/inventory_refresh invref
 fate/command_line_help cmdhelp
 fate/video_text vidtext
+fate/faketimerhandler faketick
 fate/input_snapshot inpsnap
 fate/config_value cfgcopy
 fate/config_open cfgopen

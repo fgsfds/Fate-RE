@@ -43,7 +43,7 @@ commit `e75bb067c0d3eba8f716b7781a5c5b6ec93cc2d4`:
 | Member | SHA-256 | Local consumers |
 | --- | --- | --- |
 | `MULTI.C` | `1dae938eb772e05e424c0185ef6ea83745ea62ba8bb7528846f3a82a77bf467f` | `src/network/netsend.c`, `sendpacket.c`, `getpkt.c`, `netctrl.c`, `serialin.c` |
-| `GAME.C` | `054f06aa497958293fe2224064d25ab752d21fc313c1dd3755ec53999ba3b67d` | `src/fate/receive_packets.c`, `receive_checksums.c`, `receive_parity.c` |
+| `GAME.C` | `054f06aa497958293fe2224064d25ab752d21fc313c1dd3755ec53999ba3b67d` | `src/fate/receive_packets.c`, `receive_checksums.c`, `receive_parity.c`, `faketimerhandler.c` |
 
 Preserve ordinary-char alias reloads and unsigned wrapping before signed shifts.
 History peer -1 uses proven target DS overlays, not separate portable arrays.
@@ -52,3 +52,11 @@ local-0xff broadcast path is outside the valid domain because historical `j`
 is uninitialized. Keep GS-preservation contracts, packet/ring bounds and truncated
 length semantics from the source. Receiver provenance is also recorded under
 `work/receive-packets-next/`.
+
+The timer adapts the input loop in GAME.C at line 5408. Fate uses packed
+five-byte inputs, a signed tick test after a wrapping addition, and
+interrupt-updated clock and key state. For the queued checksum word, store
+both bytes at the current index and its successor before advancing by two.
+Separate post-increments change instruction order. The client updates the
+previous movement fields as it writes them and compares each half of the
+button word independently. The timer fixture checks both images.

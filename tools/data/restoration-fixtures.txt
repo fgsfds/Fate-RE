@@ -11,6 +11,7 @@ check_palette_fade_dispatch {exe} {build}/fadeloop.obj | fadeloop
 check_update_palette_fade {exe} {build}/fadeupd.obj | fadeupd
 check_audio_sample_controls {exe} | audctrl
 check_pcm_word_readers --exe {exe} --output {build}/pcm-word-readers.json | pcminput pcmbfld
+check_faketimerhandler {exe} {build}/faketick.obj | faketick
 check_timer_callbacks {exe} | timercb
 check_slope_height {exe} {build}/slphgt.obj | slphgt
 check_projectile_hit {exe} {build}/prjhit.obj | prjhit

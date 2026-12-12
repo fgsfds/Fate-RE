@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3580,
-  "unique_code_bytes": 89206,
-  "le_pointers": 3667,
+  "routines": 3579,
+  "unique_code_bytes": 87859,
+  "le_pointers": 3533,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -35528,18 +35528,6 @@
       "public_entry": "0x53bdc",
       "binary_offset": 494,
       "le_pointers": 0
-    },
-    {
-      "symbol": "faketimerhandler_",
-      "source": "src/fate/faketimerhandler.asm",
-      "binary": "faketimerhandler.bin",
-      "sha256": "111357aab977c47122e705ea21176ff62c898e9ff2c8c4b1bed780dd4a258eaa",
-      "bytes": 1347,
-      "raw_offset": "0x574c4",
-      "loaded_address": "0x31ec4",
-      "public_entry": "0x31ec4",
-      "binary_offset": 0,
-      "le_pointers": 134
     },
     {
       "symbol": "__CHP",

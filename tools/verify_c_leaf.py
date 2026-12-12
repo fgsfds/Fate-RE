@@ -308,6 +308,8 @@ FUNCTION_ADDRESSES = {'netuninitconnection_': 0x4248f, 'getpacket_': 0x42985, 'p
 FUNCTION_ADDRESSES['trig_reduce_and_evaluate_'] = 0x6a6cc
 FUNCTION_ADDRESSES.update({
     'ceilspritehline_': 0x5034d,
+    'collect_input_': 0x2d51a,
+    'output_queue_depth_': 0x436fa,
     'faketimerhandler_': 0x31ec4,
 })
 FUNCTION_ADDRESSES.update({'format_sprite_event_error_': 0x601f3,
@@ -348,6 +350,14 @@ DATA_OFFSETS.update({
     '_connecthead': 0x19028a,
     '_connectpoint2': 0x18fd78,
     '_frame_current_input': 0x5ac8c,
+    '_timer_enabled': 0x3ce9,
+    '_local_input': 0x7def9,
+    '_previous_local_input': 0x7def4,
+    '_previous_input': 0x55b6c,
+    '_second_player_input': 0x7defe,
+    '_second_player_forward': 0x770f0,
+    '_second_player_strafe': 0x770dc,
+    '_second_player_turn': 0x770d8,
     '_event_queue': 0x1f7fc,
     '_event_write_index': 0x3cdc,
     '_frame_network_enabled': 0x3c98,
@@ -1551,6 +1561,7 @@ LEAVES.update({
     'print_video_text_at_': (0x5c10e, 92),
     'initialize_video_console_': (0x5c16a, 138),
     'prompt_video_settings_': (0x5c573, 268),
+    'faketimerhandler_': (0x574c4, 1347),
     'snapshot_input_': (0x527bd, 129),
     'output_queue_depth_': (0x68cfa, 58),
     'copy_configuration_value_': (0x5b066, 147),
