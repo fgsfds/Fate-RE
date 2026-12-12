@@ -7671,6 +7671,40 @@ for _symbol, _address, _size, _c_start in ACTOR_COMMON_REUSED_SPANS:
     ROUTINES[_index:_index + 1] = _replacement
 
 
+# Keep the complete NASM reference for both profiles. Only the gaps between
+# independently bound sound choices and playback calls enter the final link.
+import actor_mode_five_sounds as _sounds
+
+
+def _split_mode_five_sounds(profile, base):
+    name = f'update_actor_profile_{profile}_mode_five'
+    index = next(i for i, row in enumerate(ROUTINES) if row[0] == name)
+    _, source, filename, address, length, fields = ROUTINES[index]
+    if address != base or length != 1573:
+        raise ValueError('Mode-five assembly extent changed')
+    sites = DATA_POINTER_SITES.pop(name)
+    offset, total = GROUP_SLICES.pop(name, (0, length))
+    retained = []
+    cursor = 0
+    for start, public in (*_sounds.CHOICES, (length, None)):
+        end = start + (_sounds.size(public) if public else 0)
+        if not cursor <= start <= end <= length:
+            raise ValueError('Overlapping mode-five sound placements')
+        if any(site < bound < site + 4 for site in fields for bound in (start, end)):
+            raise ValueError('Mode-five split crosses an LE pointer')
+        if cursor < start:
+            symbol = f'mode_five_{profile}_retained_{cursor:x}'
+            pointers = {k - cursor: v for k, v in fields.items() if cursor <= k < start}
+            retained.append((symbol, source, filename, base + cursor, start - cursor, pointers))
+            GROUP_SLICES[symbol] = (offset + cursor, total)
+            DATA_POINTER_SITES[symbol] = tuple(k - cursor for k in sites if cursor <= k < start)
+        cursor = end
+    ROUTINES[index:index + 1] = retained
+
+
+for _profile, _base in _sounds.PROFILES.items():
+    _split_mode_five_sounds(_profile, _base)
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

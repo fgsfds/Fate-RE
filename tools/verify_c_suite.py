@@ -8218,6 +8218,13 @@ OBJECT_NAMES['capture_pixel_loop_init_'] = 'capset'
 OBJECT_NAMES['clippoly_successor_load_'] = 'clpstfr'
 OBJECT_NAMES['clippoly_successor_store_'] = 'clpstfr'
 
+import actor_mode_five_sounds as _sounds
+for _symbol, _, _, _unit in _sounds.placements():
+    OBJECT_NAMES[_symbol] = _unit
+for _unit, (_size, _layout) in _sounds.LAYOUT.items():
+    GROUPS[_unit] = (_size, ())
+    COMPILER_GROUP_PUBLIC_LAYOUTS[_unit] = _layout
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

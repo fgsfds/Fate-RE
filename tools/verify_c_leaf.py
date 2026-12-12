@@ -33673,3 +33673,19 @@ LEAF_CODE_SLICES['clippoly_successor_load_'] = ('clippoly_successor_load_', 0, 7
 LEAVES['clippoly_successor_store_'] = (0x8124b, 7)
 LEAF_CODE_SLICES['clippoly_successor_store_'] = ('clippoly_successor_store_', 0, 7, 8)
 LEAF_CODE_SLICES['mspritevline_pixel_stride_'] = ('mspritevline_pixel_stride_', 0, 18, 19)
+
+# Only the private RET is omitted. All position loads and calls must bind
+# with the exact OMF field, target, displacement and address class.
+import actor_mode_five_sounds as _sounds
+for _symbol, _address, _public, _unit in _sounds.placements():
+    _length = _sounds.size(_public)
+    LEAVES[_symbol] = (_address + 0x25600, _length)
+    LEAF_CODE_SLICES[_symbol] = (_public, 0, _length, _length + 1)
+    if _public == 'emit_actor_sound_':
+        LEAF_CONTEXT_FIXUPS[_public] = {8: ('play_sound_', True)}
+    else:
+        _prefix = _length - 32
+        LEAF_CONTEXT_FIXUPS[_public] = {
+            _prefix + 2: ('_sprite_y', False), _prefix + 8: ('_sprite_x', False),
+            _prefix + 13: ('random_value_', True),
+        }
