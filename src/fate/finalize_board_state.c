@@ -24,16 +24,22 @@ extern void begin_board_finalization(long);
     "sub esp,10h" "mov ebx,eax" parm [eax] modify exact [ebx];
 extern void finish_board_finalization(void);
 #pragma aux finish_board_finalization = "add esp,10h" "pop ebp" "pop edi" "pop esi" "pop edx" "pop ecx" "pop ebx" modify exact [];
-extern void mark_initial_sector(void);
-#pragma aux mark_initial_sector = \
-    "xor ch,ch" "movsx edx,bx" "mov [final_visibility_dirty],ch" "mov cl,bl" "mov eax,edx" "and cl,7" \
-    "mov esi,edx" "mov ch,1" "sar eax,3" "shl ch,cl" "shl edx,2" "mov cl,ch" "add edx,esi" \
-    "mov ch,[eax+final_sectors_visible]" "mov [final_sector_seed],bx" "or ch,cl" \
-    "movsx edx,word ptr [edx*8+final_sector_lotag]" "mov [eax+final_sectors_visible],ch" \
-    modify exact [eax ecx edx esi];
-extern void hide_initial_sector(void);
-#pragma aux hide_initial_sector = "mov dl,cl" "not dl" "mov dh,ch" "and dh,dl" \
-    "mov [eax+final_sectors_visible],dh" modify exact [edx];
+/* The mask shift also scales the sector in EDX by four. Adding the
+ * saved sector then gives the five groups of eight bytes per record. */
+extern long select_byte_index(long sector, unsigned char shift);
+#pragma aux select_byte_index = "mov eax,edx" parm [edx] [cl] value [eax] modify exact [eax];
+extern long retain_sector(long sector, unsigned char shift);
+#pragma aux retain_sector = "mov esi,edx" parm [edx] [cl] value [esi] modify exact [esi];
+extern unsigned char mask_and_scale_sector(unsigned char bit, unsigned char shift);
+#pragma aux mask_and_scale_sector = "shl ch,cl" "shl edx,2" parm [ch] [cl] value [ch] modify exact [ch edx];
+extern unsigned char neighbor_mask(unsigned char);
+#pragma aux neighbor_mask = parm [cl] value [cl] modify exact [cl];
+extern unsigned char in_ch(unsigned char);
+#pragma aux in_ch = parm [ch] value [ch] modify exact [ch];
+extern unsigned char in_dl(unsigned char);
+#pragma aux in_dl = parm [dl] value [dl] modify exact [dl];
+extern unsigned char in_dh(unsigned char);
+#pragma aux in_dh = parm [dh] value [dh] modify exact [dh];
 extern void store_queue_position(long);
 #pragma aux store_queue_position = "mov [esp+4],edi" parm [edi] modify exact [];
 extern void read_queue_position(void);
@@ -48,23 +54,23 @@ extern void store_wall_limit(long);
 #pragma aux store_wall_limit = "mov [esp+8],edx" parm [edx] modify exact [];
 extern long read_wall_limit(void);
 #pragma aux read_wall_limit = "mov eax,[esp+8]" value [eax] modify exact [eax];
-extern void calculate_wall_mask(void);
-#pragma aux calculate_wall_mask = "mov cl,dl" "mov bl,1" "and cl,7" modify exact [ebx ecx];
-extern unsigned char shift_wall_mask(long);
-#pragma aux shift_wall_mask = "shl bl,cl" parm [eax] value [bl] modify exact [ebx];
 /* Test the saved visibility bits and skip the existing neighbor entry. */
-extern void skip_visible_neighbor(void);
+extern void clear_visibility_byte(long);
+#pragma aux clear_visibility_byte = parm [ecx] modify exact [ecx];
+extern void save_sector_bits(unsigned char);
+#pragma aux save_sector_bits = "mov [esp],ecx" parm [cl] modify exact [];
+extern long bit_position(long);
+#pragma aux bit_position = parm [ecx] value [ecx] modify exact [ecx];
+extern void begin_neighbor_bit(long);
+#pragma aux begin_neighbor_bit = "mov ebp,1" parm [ecx] modify exact [];
+extern void skip_visible_neighbor(long);
 #pragma aux skip_visible_neighbor = \
-    "xor ecx,ecx" "mov cl,[eax+final_sectors_visible]" "mov [esp],ecx" \
-    "mov ecx,ebx" "mov ebp,1" "and ecx,7" "shl ebp,cl" "mov ecx,ebp" \
-    "test [esp],ecx" "db 75h, 58h" /* marker-rel8 +1,+2 */ modify exact [ecx];
-extern void mark_neighbor_visible(void);
-#pragma aux mark_neighbor_visible = \
-    "mov cl,bl" "and cl,7" "mov ch,1" "shl ch,cl" "mov cl,ch" \
-    "or [eax+final_sectors_visible],cl" modify exact [ecx];
-extern void mark_player_visible(void);
-#pragma aux mark_player_visible = "mov edx,[esp+4]" "mov ch,[eax+final_sprites_visible]" "inc edx" \
-    "or ch,bl" "mov [esp+4],edx" "mov [eax+final_sprites_visible],ch" modify exact [ecx edx];
+    "shl ebp,cl" "mov ecx,ebp" \
+    "test [esp],ecx" "db 75h, 58h" /* marker-rel8 0,+1 */ parm [ecx] modify exact [ecx];
+extern long queue_position(void);
+#pragma aux queue_position = "mov edx,[esp+4]" value [edx] modify exact [edx];
+extern void update_queue_position(long);
+#pragma aux update_queue_position = "mov [esp+4],edx" parm [edx] modify exact [];
 /* Zero-byte bindings preserve Watcom register assignments. */
 extern long in_eax(long);
 #pragma aux in_eax = parm [eax] value [eax] modify exact [];
@@ -147,9 +153,35 @@ check_clear_sprites:
     if (edx_value() < 512)
         goto clear_sprites;
     /* Tag 99 suppresses visibility without suppressing tile loading. */
-    mark_initial_sector();
-    if (edx_value() == 99)
-        hide_initial_sector();
+    {
+        long sector, byte_index, saved, tag;
+        unsigned char dirty, shift, flags;
+
+        dirty = in_ch(0);
+        sector = in_edx(bx_value());
+        final_visibility_dirty = dirty;
+        shift = in_cl(bl_value());
+        byte_index = select_byte_index(sector, shift);
+        shift = in_cl(shift & 7);
+        saved = retain_sector(sector, shift);
+        bit = in_ch(1);
+        byte_index = in_eax(byte_index >> 3);
+        bit = mask_and_scale_sector(bit, shift);
+        sector = edx_value();
+        bit = in_cl(bit);
+        sector = in_edx(sector + saved);
+        flags = in_ch(final_sectors_visible[byte_index]);
+        final_sector_seed[0] = bx_value();
+        flags = in_ch(flags | cl_value());
+        tag = in_edx(final_sector_lotag[sector * 4]);
+        final_sectors_visible[byte_index] = flags;
+        if (tag == 99) {
+            bit = in_dl(bit);
+            bit = in_dl(~bit);
+            flags = in_dh(flags);
+            final_sectors_visible[byte_index] = in_dh(flags & bit);
+        }
+    }
     row = in_edx(bx_value());
     in_ax(final_ceiling_tile[(in_eax(row) * 4 + row) * 4]);
     in_eax(ax_value());
@@ -218,8 +250,19 @@ wall_neighbor:
     if (in_ebx(((const FinalWall *)esi_value())->next_sector) < 0)
         goto after_neighbor;
     in_eax(in_eax(ebx_value()) >> 3);
-    skip_visible_neighbor();
-    mark_neighbor_visible();
+    /* Save the visibility byte before reusing ECX for the neighbor bit. */
+    clear_visibility_byte(0);
+    save_sector_bits(final_sectors_visible[eax_value()]);
+    row = bit_position(ebx_value());
+    begin_neighbor_bit(row);
+    skip_visible_neighbor(row & 7);
+    {
+        unsigned char shift = in_cl(bl_value());
+        shift = in_cl(shift & 7);
+        bit = in_ch(1);
+        bit = in_ch((unsigned long)bit << shift);
+        final_sectors_visible[eax_value()] |= neighbor_mask(bit);
+    }
     row = in_eax(in_eax(ebx_value()) * 4 + ebx_value());
     in_ax(final_ceiling_tile[row * 4]);
     in_eax(ax_value());
@@ -248,13 +291,24 @@ after_neighbor:
     in_edx(edx_value() + 1);
     in_esi(esi_value() + 32);
 check_walls:
-    calculate_wall_mask();
+    in_cl(dl_value());
+    in_bl(1);
+    bit = in_cl(cl_value() & 7);
     end_wall = read_wall_limit();
-    shift_wall_mask(end_wall);
+    in_bl((unsigned long)bl_value() << bit);
     if (edx_value() < end_wall)
         goto visit_wall;
+    /* The final wall mask is live in BL when the queue advances. */
     in_eax(in_eax(final_player_sprite) >> 3);
-    mark_player_visible();
+    {
+        long next = queue_position();
+        unsigned char flags = in_ch(final_sprites_visible[eax_value()]);
+
+        next = in_edx(next + 1);
+        flags = in_ch(flags | bl_value());
+        update_queue_position(next);
+        final_sprites_visible[eax_value()] = flags;
+    }
 
 check_queue:
     read_queue_position();

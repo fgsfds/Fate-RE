@@ -67382,7 +67382,7 @@
     {
       "symbol": "finalize_board_state_",
       "object": "boardfin.obj",
-      "object_sha256": "fffcd417ce6ab2a6b1e52e0444320b750f5177e2de7f9b2cfaf70ca60dd3bd07",
+      "object_sha256": "0ffc240c12fa58d78deceffd79bec18a9c9b5f86d41fb84d7d7bf0c28b787322",
       "sha256": "906816eedfef90d94816327bd2bb4fdd9c7eb8313cf0b159425bfbd92983e221",
       "raw_offset": "0x59811",
       "loaded_address": "0x34211",
