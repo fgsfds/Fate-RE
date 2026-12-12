@@ -1,4 +1,4 @@
-/* Sound choice shared by sight and action paths in both mode-five profiles.
+/* Sound choice shared by sight and action paths in multiple actor profiles.
    The enclosing code joins the choices with ID in EAX and position in ESI:EBX. */
 typedef struct { long value; char rest[40]; } SpriteCoordinate;
 extern SpriteCoordinate sprite_x[], sprite_y[];
@@ -17,12 +17,21 @@ extern int indexed_choice(int, long, long, int);
 #pragma aux indexed_choice = parm [eax] [esi] [ebx] [edi] value [eax] modify exact [];
 extern int index_offset(int);
 #pragma aux index_offset = parm [eax] value [eax] modify exact [];
+/* The shared choices read the index in DI or in the inherited stack
+   slot at ESP+4. The two contexts must keep distinct calling conventions. */
+#ifdef STACK_SOUND
+#pragma aux indexed_sound parm caller [] modify exact [eax ebx ecx edx esi]
+#define INDEX_RESULT(id, x, y, index) choice(id, x, y)
+#else
+#pragma aux indexed_sound parm [edi] modify exact [eax ebx ecx edx esi]
+#define INDEX_RESULT(id, x, y, index) indexed_choice(id, x, y, index)
+#endif
 #define FROM_INDEX(name, base, count) \
 int name(int index) { \
     int offset = index_offset((int)(short)index * (int)sizeof(SpriteCoordinate)); \
     long y = sound_y(*(long *)((char *)sprite_y + offset)); \
     long x = sound_x(*(long *)((char *)sprite_x + offset)); \
-    return indexed_choice(base + random_value() % count, x, y, index); \
+    return INDEX_RESULT(base + random_value() % count, x, y, index); \
 }
 #define FROM_OFFSET(name, base, count) \
 int name(int offset) { \
@@ -30,9 +39,27 @@ int name(int offset) { \
     long x = sound_x(*(long *)((char *)sprite_x + offset)); \
     return choice(base + random_value() % count, x, y); \
 }
-#pragma aux indexed_sound parm [edi] modify exact [eax ebx ecx edx esi]
 #pragma aux offset_sound parm [edx] modify exact [eax ebx ecx edx esi]
-#ifdef SIGHT_SOUND
+#if defined(STACK_SOUND)
+#pragma aux (indexed_sound) stack_sound_31
+FROM_INDEX(stack_sound_31, 31, 5)
+#pragma aux (indexed_sound) stack_sound_56
+FROM_INDEX(stack_sound_56, 56, 2)
+#pragma aux (indexed_sound) stack_sound_84
+FROM_INDEX(stack_sound_84, 84, 3)
+#pragma aux (indexed_sound) stack_sound_70
+FROM_INDEX(stack_sound_70, 70, 3)
+#elif defined(ALT_INDEX_SOUND)
+/* One sight choice uses EDX for the scaled index instead of EAX. */
+#pragma aux (indexed_sound) alternate_sound_56
+int alternate_sound_56(int index)
+{
+    int sprite = (short)index;
+    long y = sound_y(sprite_y[sprite].value);
+    long x = sound_x(sprite_x[sprite].value);
+    return indexed_choice(56 + random_value() % 2, x, y, index);
+}
+#elif defined(SIGHT_SOUND)
 #pragma aux (indexed_sound) sight_sound_31
 FROM_INDEX(sight_sound_31, 31, 5)
 #pragma aux (indexed_sound) sight_sound_56

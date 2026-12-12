@@ -16,9 +16,37 @@ class CoverageRanges(unittest.TestCase):
                 self.assertFalse(any(row[3] < address + size and address < row[3] + row[4]
                                      for row in suite.ROUTINES))
         retained = [row for row in suite.ROUTINES
-                    if row[0].startswith(('update_actor_profile_two_mode_four_',
-                                          'update_actor_profile_one_mode_four_'))]
-        self.assertEqual(sum(row[4] for row in retained), 2 * (0x669 - 28))
+                    if row[1] in ('fate/actor_profile_two_mode_four.asm',
+                                  'fate/actor_profile_one_mode_four.asm')]
+        self.assertEqual(sum(row[4] for row in retained), 2 * (0x669 - 28 - 456))
+
+    def test_actor_sound_partitions(self):
+        from actor_profile_sounds import OWNERS, placements
+        from verify_c_leaf import LEAVES, LEAF_CODE_SLICES
+        from verify_c_suite import OBJECT_NAMES
+
+        self.assertEqual(len(OWNERS), 7)
+        self.assertEqual(len(list(placements())), 105)
+        for profile, mode, base, length in OWNERS:
+            with self.subTest(profile=profile, mode=mode):
+                ranges = []
+                for symbol, address, public, unit in placements():
+                    if base <= address < base + length:
+                        offset, size = LEAVES[symbol]
+                        self.assertEqual(offset, address + 0x25600)
+                        self.assertEqual(OBJECT_NAMES[symbol], unit)
+                        self.assertEqual(LEAF_CODE_SLICES[symbol], (public, 0, size, size + 1))
+                        ranges.append((address, size))
+                self.assertEqual(len(ranges), 15)
+                self.assertEqual(sum(n for _, n in ranges), 468 if mode in ('three', 'six') else 456)
+                rows = [r for r in suite.ROUTINES if base <= r[3] < base + length]
+                self.assertEqual(len(rows), 13)
+                ranges.extend(r[3:5] for r in rows)
+                cursor = base
+                for address, n in sorted(ranges):
+                    self.assertEqual(address, cursor)
+                    cursor += n
+                self.assertEqual(cursor, base + length)
 
     def constant_inventory(self, c_spans=()):
         payload = bytes.fromhex('01000200')
@@ -238,17 +266,18 @@ class ActorAngleNormalizationSlices(unittest.TestCase):
         )
         for name, base, size, start, fixups, source_path in profiles:
             with self.subTest(name=name):
-                before, after = name + '_before_angle_c', name + '_after_angle_c'
-                rows = {row[0]: row for row in ROUTINES
-                        if row[0] in (name, before, after)}
-                self.assertEqual(set(rows), {before, after})
-                self.assertEqual(rows[before][3:5], (base, start))
-                self.assertEqual(rows[after][3:5], (base + start + 38, size - start - 38))
-                self.assertEqual(GROUP_SLICES[before], (0, size))
-                self.assertEqual(GROUP_SLICES[after], (start + 38, size))
-                self.assertEqual(len(rows[before][5]) + len(rows[after][5]), fixups)
-                self.assertEqual(len(DATA_POINTER_SITES[before]) +
-                                 len(DATA_POINTER_SITES[after]), fixups)
+                rows = sorted((row for row in ROUTINES if row[1] == source_path[4:]),
+                              key=lambda row: row[3])
+                self.assertEqual(len(rows), 14)
+                self.assertEqual(rows[0][0], name + '_before_angle_c')
+                self.assertEqual(rows[0][3:5], (base, start))
+                self.assertEqual(rows[1][3], base + start + 38)
+                self.assertEqual(sum(row[4] for row in rows), size - 38 - 468)
+                for row in rows:
+                    self.assertEqual(GROUP_SLICES[row[0]], (row[3] - base, size))
+                # Twelve sound choices each move two DATA fields into C.
+                self.assertEqual(sum(len(row[5]) for row in rows), fixups - 24)
+                self.assertEqual(sum(len(DATA_POINTER_SITES[row[0]]) for row in rows), fixups - 24)
                 source = Path(source_path).read_text(encoding='ascii')
                 self.assertEqual(source.count('times 38 db 0 ; C-owned angle normalization'), 1)
 

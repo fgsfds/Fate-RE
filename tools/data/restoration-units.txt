@@ -1069,5 +1069,7 @@ fate/board_actor_indices aidx2 /3r /s /bt=dos /dDEST_OFFSET
 fate/board_actor_indices aidx3 /3r /s /bt=dos /dSAVED_OFFSET
 fate/board_actor_indices aidx4 /3r /s /bt=dos /dTILE_OFFSET
 fate/board_actor_direct actdir /3r /s /bt=dos
-fate/actor_mode_five_sounds m5sight /4r /s /or /bt=dos /dSIGHT_SOUND=1
-fate/actor_mode_five_sounds m5act /4r /s /or /bt=dos
+fate/actor_profile_sounds m5sight /4r /s /or /bt=dos /dSIGHT_SOUND=1
+fate/actor_profile_sounds m5act /4r /s /or /bt=dos
+fate/actor_profile_sounds sndstk /4r /s /or /bt=dos /dSTACK_SOUND=1
+fate/actor_profile_sounds sndalt /4r /s /or /bt=dos /dALT_INDEX_SOUND=1

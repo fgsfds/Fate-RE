@@ -8218,7 +8218,7 @@ OBJECT_NAMES['capture_pixel_loop_init_'] = 'capset'
 OBJECT_NAMES['clippoly_successor_load_'] = 'clpstfr'
 OBJECT_NAMES['clippoly_successor_store_'] = 'clpstfr'
 
-import actor_mode_five_sounds as _sounds
+import actor_profile_sounds as _sounds
 for _symbol, _, _, _unit in _sounds.placements():
     OBJECT_NAMES[_symbol] = _unit
 for _unit, (_size, _layout) in _sounds.LAYOUT.items():

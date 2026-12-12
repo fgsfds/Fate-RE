@@ -6,7 +6,7 @@ from struct import pack
 from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE
 from unicorn import x86_const as x86
 
-from actor_mode_five_sounds import placements, size
+from actor_profile_sounds import OWNERS, placements, size
 from check_start_hook import DS, image
 from le_fixups import read_le_fixups
 from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES, bind_leaf_details, verify_leaf_relocations
@@ -15,15 +15,24 @@ RANDOM, PLAY = 0x602d0, 0x34f79
 STACK = 0x3ff000
 AX, BX, CX, DX = (x86.UC_X86_REG_EAX, x86.UC_X86_REG_EBX, x86.UC_X86_REG_ECX, x86.UC_X86_REG_EDX)
 SLOTS = ((31, 5), (56, 2), (84, 3), (70, 3))
-PATHS = (
-    ((0x2b8, 0x2e0, 0x308, 0x330), 0x362),
-    ((0x415, 0x43d, 0x45f, 0x481), 0x4ad),
-    ((0x569, 0x591, 0x5b3, 0x5d5), 0x601),
-)
+# Model the original branch destinations independently of the C layout.
+SIGHT_STACK = ((0x75, 0xa2, 0xcc, 0xf6), 0x12a)
+PATHS = {
+    'five': (((0x2b8, 0x2e0, 0x308, 0x330), 0x362),
+             ((0x415, 0x43d, 0x45f, 0x481), 0x4ad),
+             ((0x569, 0x591, 0x5b3, 0x5d5), 0x601)),
+    'four': (((0x76, 0x9e, 0xc6, 0xee), 0x120),
+             ((0x20a, 0x232, 0x254, 0x276), 0x2a2),
+             ((0x359, 0x381, 0x3a3, 0x3c5), 0x3f1)),
+    'three': (SIGHT_STACK, ((0x219, 0x243, 0x265, 0x287), 0x2b3),
+              ((0x366, 0x390, 0x3b2, 0x3d4), 0x400)),
+    'six': (SIGHT_STACK, ((0x1d4, 0x1fe, 0x220, 0x242), 0x26e),
+            ((0x320, 0x34a, 0x36c, 0x38e), 0x3ba)),
+}
 VALUES = (0, 1, 2, 3, 4, 5, 0x7fff, -7)
 
 
-def exercise(body, base):
+def exercise(body, base, mode):
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
     cpu.mem_map(0, 0x400000)
     cpu.mem_write(base, body)
@@ -39,7 +48,7 @@ def exercise(body, base):
     for routine in (RANDOM, PLAY):
         cpu.mem_write(routine, b'\xc3')
         cpu.hook_add(UC_HOOK_CODE, record, begin=routine, end=routine)
-    for path, (offsets, end) in enumerate(PATHS):
+    for path, (offsets, end) in enumerate(PATHS[mode]):
         for slot, (offset, (first, count)) in enumerate(zip(offsets, SLOTS, strict=True)):
             for value in VALUES:
                 index = 123 + slot * 11 + path
@@ -49,7 +58,10 @@ def exercise(body, base):
                     cpu.reg_write(reg, 0xbaad0000 + reg)
                 # Action choices after the first inherit the scaled byte offset.
                 scaled = path != 0 and slot != 0
-                di = 0xabcd0000 | (index + 1 if scaled else index)
+                stacked = mode in ('three', 'six') and not scaled
+                di = 0xabcd0000 | (index + 1 if scaled or stacked else index)
+                frame = pack('<III', 0xabcdef01, 0xbeef0000 | (index if stacked else index + 2), 123)
+                cpu.mem_write(STACK, frame)
                 cpu.reg_write(x86.UC_X86_REG_EDI, di)
                 if scaled:
                     cpu.reg_write(DX, index * 44)
@@ -62,18 +74,19 @@ def exercise(body, base):
                 assert cpu.reg_read(x86.UC_X86_REG_EIP) == base + end
                 assert cpu.reg_read(x86.UC_X86_REG_ESP) == STACK
                 assert cpu.reg_read(x86.UC_X86_REG_EDI) == di
+                assert cpu.mem_read(STACK, len(frame)) == frame
 
 
 def check(exe, build):
     mapped = image(exe)
     pointers = read_le_fixups(exe)['pointers']
     loaded = {name: DS + value for name, value in DATA_OFFSETS.items()}
-    for base in (0x17784, 0x17da9):
-        original = bytes(mapped[base:base + 1573])
+    for _, mode, base, length in OWNERS:
+        original = bytes(mapped[base:base + length])
         restored = bytearray(original)
         total = sites = 0
         for symbol, address, public, unit in placements():
-            if not base <= address < base + 1573:
+            if not base <= address < base + length:
                 continue
             blob = (build / (unit + '.obj')).read_bytes()
             raw, refs = bind_leaf_details(blob, symbol, DATA_OFFSETS, address=address, functions=FUNCTION_ADDRESSES)
@@ -84,10 +97,10 @@ def check(exe, build):
             restored[address - base:address - base + len(body)] = body
             total += len(body)
             sites += len(refs)
-        assert (total, sites) == (456, 24) and original == restored
-        exercise(original, base)
-        exercise(bytes(restored), base)
-    print('PASS: 912 exact bytes, 48 LE sites, 192 sound choices on original and restored paths')
+        assert (total, sites) == (468 if mode in ('three', 'six') else 456, 24) and original == restored
+        exercise(original, base, mode)
+        exercise(bytes(restored), base, mode)
+    print('PASS: 3228 exact bytes, 168 LE sites, 672 sound choices on original and restored paths')
 
 
 if __name__ == '__main__':

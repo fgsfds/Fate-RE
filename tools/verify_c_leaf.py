@@ -33676,7 +33676,7 @@ LEAF_CODE_SLICES['mspritevline_pixel_stride_'] = ('mspritevline_pixel_stride_', 
 
 # Only the private RET is omitted. All position loads and calls must bind
 # with the exact OMF field, target, displacement and address class.
-import actor_mode_five_sounds as _sounds
+import actor_profile_sounds as _sounds
 for _symbol, _address, _public, _unit in _sounds.placements():
     _length = _sounds.size(_public)
     LEAVES[_symbol] = (_address + 0x25600, _length)
