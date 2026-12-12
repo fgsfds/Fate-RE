@@ -33768,3 +33768,16 @@ for _symbol, _address, _length, _path, _skip in _goal.placements():
     LEAVES[_symbol] = (_address + 0x25600, _length)
     LEAF_CODE_SLICES[_symbol] = (_public, _skip, _skip + _length, _goal.EXTENTS[_path])
     LEAF_CONTEXT_FIXUPS[_public] = _goal.fixups(_path)
+
+import actor_profile_one as _actor_one
+DATA_OFFSETS.update({
+    '_target_distance': 0x81ea4, '_actor_last_frame_clock': 0x80efc,
+    '_force_attack_frame': 0x6f87c, '_player_hit_x': 0x7097c, '_player_hit_y': 0x7093c,
+    '_actor_action': 0x81ea8, '_actor_frame_counter': 0x816d0,
+    '_actor_target': 0x7dede, '_player_hit_timer': 0x6f89c,
+})
+FUNCTION_ADDRESSES.update({'rand_': 0x602d0, 'abs_': 0x6032c})
+LEAF_CONTEXT_SHA256[_actor_one.PUBLIC] = '41d68ce5027b1158c196d99bf00f45b0bec068bb52307612caec3642a2296279'
+for _symbol, _address, _length, _public, _start in _actor_one.placements():
+    LEAVES[_symbol] = (_address + 0x25600, _length)
+    LEAF_CODE_SLICES[_symbol] = (_public, _start, _start + _length, _actor_one.COMPILED_SIZE)

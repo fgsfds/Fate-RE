@@ -25,7 +25,7 @@ extern short mode_four_tile[], mode_five_tile[], mode_six_tile[];
 
 extern void update_actor_common(int);
 #pragma aux update_actor_common parm [eax] modify exact [eax];
-extern void profile_one_mode_one(int, int);
+extern void profile_one_mode_one(short, short);
 #pragma aux profile_one_mode_one parm [eax] [edx] modify exact [eax edx];
 extern void profile_one_mode_two(int, int, long, long, long, int, int);
 #pragma aux profile_one_mode_two parm routine [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
@@ -160,7 +160,7 @@ void dispatch_actor_update(short actor, short flags, long x, long y, long z, sho
             if (selected_mode == 1) {
                 update_actor_common(index);
                 dispatch_stage_actor(index);
-                profile_one_mode_one(dispatch_current_actor(), DISPATCH_TILE(mode_one_tile, offset));
+                profile_one_mode_one(actor, DISPATCH_TILE(mode_one_tile, offset));
             } else if (selected_mode == 2) {
                 actor_sequence_initial[index] = 0x10;
                 update_actor_common(index);

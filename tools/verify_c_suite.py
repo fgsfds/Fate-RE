@@ -8271,6 +8271,12 @@ for _path, _public in enumerate(_goal.PUBLICS):
     GROUPS[f'agoal{_path}'] = (_goal.EXTENTS[_path], ())
     COMPILER_GROUP_PUBLIC_LAYOUTS[f'agoal{_path}'] = ((_public, 0),)
 
+import actor_profile_one as _actor_one
+for _symbol, *_ in _actor_one.placements():
+    OBJECT_NAMES[_symbol] = 'act1m1'
+GROUPS['act1m1'] = (_actor_one.COMPILED_SIZE, ())
+COMPILER_GROUP_PUBLIC_LAYOUTS['act1m1'] = ((_actor_one.PUBLIC, 0),)
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

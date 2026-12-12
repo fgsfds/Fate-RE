@@ -918,6 +918,7 @@ fate/render_listener_rank rlisten
 fate/render_sector_visibility rsector
 
 fate/render_listener_finish rlfinish
+fate/actor_profile_one_mode_one act1m1
 fate/actor_profile_two_mode_two act2m2
 
 engine/tile_view_modes tvmodes
