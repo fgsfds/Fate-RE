@@ -1,4 +1,4 @@
-"""Exercise both profiles' sight choices and action switches through playback."""
+"""Exercise both profiles' sight and action switches through playback."""
 import argparse
 from pathlib import Path
 from struct import pack
@@ -49,21 +49,20 @@ def exercise(body, base, mode):
         cpu.mem_write(routine, b'\xc3')
         cpu.hook_add(UC_HOOK_CODE, record, begin=routine, end=routine)
     for path, (offsets, end) in enumerate(PATHS[mode]):
-        # Test each branch directly as well as via the action switch.
+        # Test each branch directly as well as via the switch.
         trials = [(slot, offset, None) for slot, offset in enumerate(offsets)]
-        if path:
-            entry = offsets[0] - 57
-            tiles = {0x8f8: 0, 0x966: 0, 0x9b8: 1, 0xa02: 2, 0xa70: 3}
-            trials.extend((slot, entry, tile) for tile, slot in tiles.items())
-            invalid = {0, 0xffff} | {tile + delta for tile in tiles for delta in (-1, 1)}
-            for tile in sorted(invalid):
-                calls.clear()
-                cpu.reg_write(AX, 0xdead0000 | tile)
-                cpu.reg_write(x86.UC_X86_REG_ESP, STACK)
-                cpu.emu_start(base + entry, base + end, count=20)
-                assert not calls and cpu.reg_read(x86.UC_X86_REG_EIP) == base + end
-                assert cpu.reg_read(AX) == 0xdead0000 | tile
-                assert cpu.reg_read(x86.UC_X86_REG_ESP) == STACK
+        entry = offsets[0] - (57 if path else 61)
+        tiles = {0x8f8: 0, 0x966: 0, 0x9b8: 1, 0xa02: 2, 0xa70: 3}
+        trials.extend((slot, entry, tile) for tile, slot in tiles.items())
+        invalid = {0, 0xffff} | {tile + delta for tile in tiles for delta in (-1, 1)}
+        for tile in sorted(invalid):
+            calls.clear()
+            cpu.reg_write(AX, 0xdead0000 | tile)
+            cpu.reg_write(x86.UC_X86_REG_ESP, STACK)
+            cpu.emu_start(base + entry, base + end, count=20)
+            assert not calls and cpu.reg_read(x86.UC_X86_REG_EIP) == base + end
+            assert cpu.reg_read(AX) == 0xdead0000 | tile
+            assert cpu.reg_read(x86.UC_X86_REG_ESP) == STACK
         for slot, offset, tile in trials:
             first, count = SLOTS[slot]
             for value in VALUES:
@@ -115,10 +114,10 @@ def check(exe, build):
             restored[address - base:address - base + len(body)] = body
             total += len(body)
             sites += len(refs)
-        assert (total, sites) == (594 if mode in ('three', 'six') else 582, 24) and original == restored
+        assert (total, sites) == (664 if mode in ('three', 'six') else 649, 24) and original == restored
         exercise(original, base, mode)
         exercise(bytes(restored), base, mode)
-    print('PASS: 4110 exact bytes, 168 LE sites, 672 direct and 728 switch cases on original and restored paths')
+    print('PASS: 4588 exact bytes, 168 LE sites, 672 direct and 1092 switch cases on original and restored paths')
 
 
 if __name__ == '__main__':

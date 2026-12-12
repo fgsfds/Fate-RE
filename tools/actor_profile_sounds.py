@@ -1,22 +1,12 @@
-"""Private sound-choice compiler groups and their exact actor placements."""
+"""Complete tile sound switches through playback in both actor profiles."""
 
-# Offsets are relative to the enclosing assembly span. Sight choices
-# retain their jumps. Each action switch includes all paths and playback.
-DI_SIGHT = ('sight_sound_31_', 'sight_sound_56_', 'sight_sound_84_', 'sight_sound_70_')
-STACK_SIGHT = tuple(name.replace('sight_', 'stack_') for name in DI_SIGHT)
-ALT_SIGHT = (DI_SIGHT[0], 'alternate_sound_56_', *DI_SIGHT[2:])
-PLAY = 'emit_actor_sound_'
-SIGHT = {
-    'five': (DI_SIGHT, (0x2b8, 0x2e0, 0x308, 0x330, 0x356)),
-    'four': (ALT_SIGHT, (0x76, 0x9e, 0xc6, 0xee, 0x114)),
-    'three': (STACK_SIGHT, (0x75, 0xa2, 0xcc, 0xf6, 0x11e)),
-    'six': (STACK_SIGHT, (0x75, 0xa2, 0xcc, 0xf6, 0x11e)),
-}
+# Each row holds the sight switch and the two action switches. Locations
+# are relative to the start of the enclosing assembly span.
 DISPATCH = {
-    'five': ((0x3dc, 'action_dispatch_'), (0x530, 'alternate_dispatch_')),
-    'four': ((0x1d1, 'action_dispatch_'), (0x320, 'action_dispatch_')),
-    'three': ((0x1e0, 'stack_dispatch_'), (0x32d, 'stack_dispatch_')),
-    'six': ((0x19b, 'stack_dispatch_'), (0x2e7, 'stack_dispatch_')),
+    'five': ((0x27b, 'sight_dispatch_'), (0x3dc, 'action_dispatch_'), (0x530, 'alternate_dispatch_')),
+    'four': ((0x39, 'alt_sight_dispatch_'), (0x1d1, 'action_dispatch_'), (0x320, 'action_dispatch_')),
+    'three': ((0x38, 'stack_sight_dispatch_'), (0x1e0, 'stack_dispatch_'), (0x32d, 'stack_dispatch_')),
+    'six': ((0x38, 'stack_sight_dispatch_'), (0x19b, 'stack_dispatch_'), (0x2e7, 'stack_dispatch_')),
 }
 # These spans begin after any earlier angle or common-actor replacements.
 OWNERS = (
@@ -25,43 +15,36 @@ OWNERS = (
     ('one', 'four', 0x1862a, 1037), ('one', 'three', 0x18c8f, 1051),
     ('one', 'six', 0x192e4, 974),
 )
-LAYOUT = {
-    'm5sight': (169, (('sight_sound_31_', 0), ('sight_sound_56_', 39),
-                      ('sight_sound_84_', 78), ('sight_sound_70_', 117),
-                      ('emit_actor_sound_', 156))),
-    'm5act': (225, (('action_dispatch_', 0),)),
-    'actstack': (227, (('stack_dispatch_', 0),)),
-    'actedx': (225, (('alternate_dispatch_', 0),)),
-    'sndstk': (164, (('stack_sound_31_', 0), ('stack_sound_56_', 41),
-                     ('stack_sound_84_', 82), ('stack_sound_70_', 123))),
-    'sndalt': (39, (('alternate_sound_56_', 0),)),
+# Unit, placed length, and offsets of the four coordinate-load pairs.
+# Stack sight uses a near jump after the first case.
+CONTEXTS = {
+    'sight_dispatch_': ('m5sight', 231, (67, 107, 147, 187)),
+    'alt_sight_dispatch_': ('sndalt', 231, (67, 107, 147, 187)),
+    'stack_sight_dispatch_': ('sndstk', 242, (69, 114, 156, 198)),
+    'action_dispatch_': ('m5act', 209, (63, 97, 131, 165)),
+    'alternate_dispatch_': ('actedx', 209, (63, 97, 131, 165)),
+    'stack_dispatch_': ('actstack', 211, (65, 99, 133, 167)),
 }
-UNITS = {public: unit for unit, (_, layout) in LAYOUT.items() for public, _ in layout}
 
 
 def size(public):
-    if public == PLAY:
-        return 12
-    if public in STACK_SIGHT:
-        return 40
-    if public.endswith('_dispatch_'):
-        return 211 if public == 'stack_dispatch_' else 209
-    return 38
+    return CONTEXTS[public][1]
 
 
 def extent(public):
-    return size(public) + (16 if public.endswith('_dispatch_') else 1)
+    # The private fallthrough store and return are never placed.
+    return size(public) + 16
+
+
+LAYOUT = {unit: (extent(public), ((public, 0),)) for public, (unit, _, _) in CONTEXTS.items()}
 
 
 def choices(mode):
-    alternatives, offsets = SIGHT[mode]
-    yield from zip(offsets, (*alternatives, PLAY), strict=True)
-    yield from DISPATCH[mode]
+    return DISPATCH[mode]
 
 
 def placements():
-    for profile, mode, base, _ in OWNERS:
+    for _, mode, base, _ in OWNERS:
         for offset, public in choices(mode):
-            symbol = (f'action_tile_{base + offset:x}_' if public.endswith('_dispatch_')
-                      else f'mode_{mode}_{profile}_sound_{offset:x}_')
-            yield symbol, base + offset, public, UNITS[public]
+            prefix = 'sight' if 'sight' in public else 'action'
+            yield f'{prefix}_tile_{base + offset:x}_', base + offset, public, CONTEXTS[public][0]

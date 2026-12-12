@@ -33681,23 +33681,14 @@ for _symbol, _address, _public, _unit in _sounds.placements():
     _length = _sounds.size(_public)
     LEAVES[_symbol] = (_address + 0x25600, _length)
     LEAF_CODE_SLICES[_symbol] = (_public, 0, _length, _sounds.extent(_public))
-    if _public.endswith('_dispatch_'):
-        # Four coordinate pairs and random calls, shared playback and the
-        # private fallthrough store. Check the private context too.
-        _fields = {_length - 4: ('play_sound_', True), _length + 9: ('_actor_has_fired', False)}
-        for _at in range(_length - 146, _length - 12, 34):
-            _fields[_at + 2] = ('_sprite_y', False)
-            _fields[_at + 8] = ('_sprite_x', False)
-            _fields[_at + 13] = ('random_value_', True)
-        LEAF_CONTEXT_FIXUPS[_public] = _fields
-    elif _public == 'emit_actor_sound_':
-        LEAF_CONTEXT_FIXUPS[_public] = {8: ('play_sound_', True)}
-    else:
-        _prefix = _length - 32
-        LEAF_CONTEXT_FIXUPS[_public] = {
-            _prefix + 2: ('_sprite_y', False), _prefix + 8: ('_sprite_x', False),
-            _prefix + 13: ('random_value_', True),
-        }
+    # Four coordinate pairs and random calls, shared playback and the
+    # private fallthrough store. Check the private context too.
+    _fields = {_length - 4: ('play_sound_', True), _length + 9: ('_actor_has_fired', False)}
+    for _at in _sounds.CONTEXTS[_public][2]:
+        _fields[_at + 2] = ('_sprite_y', False)
+        _fields[_at + 8] = ('_sprite_x', False)
+        _fields[_at + 13] = ('random_value_', True)
+    LEAF_CONTEXT_FIXUPS[_public] = _fields
 
 import actor_action_distances as _distances
 for _symbol, _address, _length, _public, _unit in _distances.placements():
