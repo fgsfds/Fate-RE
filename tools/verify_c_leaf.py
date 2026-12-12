@@ -5472,24 +5472,37 @@ for _phase in ENCOUNTER_SPAWN_LAYOUT['phases']:
     LEAF_CODE_SLICES[_phase['symbol']] = (_phase['public'], _phase['begin'], _phase['end'], _size)
 
 # Weapon animation phases retain the full private context and every OMF record.
-WEAPON_ANIMATION_LAYOUT = json.loads((Path(__file__).parent/'data/weapon-animation-layout.json').read_text(encoding='utf-8'))
-for _name, _offset in WEAPON_ANIMATION_LAYOUT['DATA'].items():
+# The complete frame state machine is one Watcom public. Every internal
+# branch is supplied unchanged. Bind only the object's symbolic externals.
+for _name, _offset in {
+    '_last_frame_tick': 0x2034,
+    '_weapon_action': 0x2bdc,
+    '_weapon_animation_state': 0x2bde,
+    '_selected_weapon': 0x2be0,
+    '_displayed_weapon': 0x2be2,
+    '_weapon_tile': 0x2be4,
+    '_weapon_input_bits': 0x5ac8f,
+    '_weapon_x_offset': 0x7dee8,
+    '_weapon_y_offset': 0x7deea,
+    '_projectile_type': 0x8523c,
+    '_projectile_frame': 0x8523e,
+    '_frame_direction': 0x85240,
+    '_animation_limit': 0x85242,
+    '_requested_weapon': 0x85246,
+    '_game_clock': 0x287e88,
+    '_weapon_animations': 0x12b68,
+    '_weapon_frame_words': 0x0,
+}.items():
     if _name in DATA_OFFSETS and DATA_OFFSETS[_name] != _offset:
-        raise ValueError('Conflicting weapon DATA binding: '+_name)
+        raise ValueError('Conflicting weapon DATA binding: ' + _name)
     DATA_OFFSETS[_name] = _offset
-FUNCTION_ADDRESSES.update(WEAPON_ANIMATION_LAYOUT['functions'])
-for _weapon_context in WEAPON_ANIMATION_LAYOUT['contexts']:
-    _weapon_public = _weapon_context['public']
-    FUNCTION_ADDRESSES[_weapon_public] = _weapon_context['address']
-    LEAF_CONTEXT_SHA256[_weapon_public] = _weapon_context['sha256']
-    LEAF_CONTEXT_LITERALS[_weapon_public] = (0, _weapon_context['literal_sha256'], {})
-    LEAF_CONTEXT_RECORDS[_weapon_public] = _weapon_context['records']
-    LEAF_CONTEXT_FIXUPS[_weapon_public] = {int(k): tuple(v) for k,v in _weapon_context['fixups'].items()}
-    LEAF_SECTION_BRANCHES[_weapon_public] = (_weapon_context['size'], WEAPON_ANIMATION_LAYOUT['original_size'], {int(k): (bytes.fromhex(v[0]),v[1],v[2]) for k,v in _weapon_context['branches'].items()})
-for _phase in WEAPON_ANIMATION_LAYOUT['phases']:
-    _weapon_context = next(c for c in WEAPON_ANIMATION_LAYOUT['contexts'] if c['public'] == _phase['public'])
-    LEAVES[_phase['symbol']] = (_phase['address']+0x25600, _phase['end']-_phase['begin'])
-    LEAF_CODE_SLICES[_phase['symbol']] = (_phase['public'], _phase['begin'], _phase['end'], _weapon_context['size'])
+FUNCTION_ADDRESSES.update({'fire_player_projectile_': 0x124a1, 'update_weapon_animation_': 0x29cd4})
+LEAVES['update_weapon_animation_'] = (0x4f2d4, 1307)
+LEAF_CONTEXT_LITERALS['update_weapon_animation_'] = (0, hashlib.sha256(b'').hexdigest(), {})
+LEAF_CONTEXT_SHA256['update_weapon_animation_'] = (
+    '258adcc2bf773491a19674e0d6b370b25089ada1867e481a2c020b3f48847e63')
+LEAF_CONTEXT_RECORD_SHA256['update_weapon_animation_'] = (
+    'df7c4d4c041f78a3e2bba15df2143cd849a450e1457b98eabcbab070374d0167')
 
 from bind_board_actor import LAYOUT as BOARD_ACTOR_LAYOUT, INDEXED_LAYOUT as BOARD_ACTOR_INDEXED_LAYOUT, DESTINATION_LAYOUT as BOARD_ACTOR_DESTINATION_LAYOUT, CONFIGURATION_LAYOUTS as BOARD_ACTOR_CONFIGURATION_LAYOUTS, PLACEMENT_LAYOUTS as BOARD_ACTOR_PLACEMENT_LAYOUTS
 for _name, _offset in BOARD_ACTOR_LAYOUT['DATA'].items():

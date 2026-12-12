@@ -7434,9 +7434,6 @@ def verify_compiler_groups(exe, directory, names=None):
         if selected(context['object']):
             prefix = context.get('prefix', 160)
             verify_group_layout((directory/(context['object']+'.obj')).read_bytes(), prefix+context['size'], [(context['public'], prefix)])
-    for context in WEAPON_ANIMATION_LAYOUT['contexts']:
-        if selected(context['object']):
-            verify_group_layout((directory/(context['object']+'.obj')).read_bytes(), context['size'], [(context['public'], 0)])
     if selected('actorcfg'):
         verify_group_layout((directory/'actorcfg.obj').read_bytes(), BOARD_ACTOR_LAYOUT['size'], [(p[2], p[1]) for p in BOARD_ACTOR_LAYOUT['publics']])
     for layout in BOARD_ACTOR_CONFIGURATION_LAYOUTS:
@@ -7629,11 +7626,12 @@ OBJECT_NAMES['sound_frame_limit_'] = 'sndlimit'
 from verify_c_leaf import ENCOUNTER_SPAWN_LAYOUT
 OBJECT_NAMES.update({p['symbol']: p['object'] for p in ENCOUNTER_SPAWN_LAYOUT['phases']})
 
-from verify_c_leaf import WEAPON_ANIMATION_LAYOUT, BOARD_ACTOR_LAYOUT, BOARD_ACTOR_CONFIGURATION_LAYOUTS, BOARD_ACTOR_PLACEMENT_LAYOUTS
+from verify_c_leaf import BOARD_ACTOR_LAYOUT, BOARD_ACTOR_CONFIGURATION_LAYOUTS, BOARD_ACTOR_PLACEMENT_LAYOUTS
 from verify_c_leaf import INPUT_SELECTION_LAYOUT, INPUT_CURSOR_LAYOUT, INPUT_ACTIONS_LAYOUT, INPUT_FIFO_LAYOUT, INPUT_CLAMP_LAYOUT, INPUT_PLACEMENT_LAYOUTS
 for _input_layout in INPUT_PLACEMENT_LAYOUTS:
     OBJECT_NAMES.update({p['symbol']:_input_layout['context']['object'] for p in _input_layout['phases']})
-OBJECT_NAMES.update({p['symbol']: next(c['object'] for c in WEAPON_ANIMATION_LAYOUT['contexts'] if c['public'] == p['public']) for p in WEAPON_ANIMATION_LAYOUT['phases']})
+OBJECT_NAMES['update_weapon_animation_'] = 'wanim'
+GROUPS['wanim'] = (1307, ('update_weapon_animation_',))
 OBJECT_NAMES.update({p['symbol']: 'actorcfg' for p in BOARD_ACTOR_LAYOUT['phases']})
 for _actor_layout in BOARD_ACTOR_PLACEMENT_LAYOUTS:
     OBJECT_NAMES.update({p['symbol']: _actor_layout['context']['object'] for p in _actor_layout['phases']})

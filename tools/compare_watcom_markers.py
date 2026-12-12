@@ -152,6 +152,13 @@ def decode(blob, symbol, marked, tables=()):
     if symbol in LEAF_CONTEXT_LITERALS:
         # Both ordinary and marker objects must pass the production context guards.
         aliases = [name for name, spec in LEAF_CODE_SLICES.items() if spec[0] == symbol]
+        # A whole linked public can pin an empty prefix to reject an
+        # unexpected leading literal pool. Require the complete verified
+        # extent and rebind the object just as for an individual slice.
+        if (not aliases and symbol in LEAVES and symbol not in LEAF_CODE_SLICES
+                and not start and table_stop == stop == LEAVES[symbol][1]
+                and not LEAF_CONTEXT_LITERALS[symbol][0]):
+            aliases = [symbol]
         if not aliases:
             raise ValueError('Literal context lacks verified linked slices')
         for name in aliases:

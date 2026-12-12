@@ -108,13 +108,21 @@ class Registrations(unittest.TestCase):
         context = routine_context('initialize_board_actors')
         self.assertEqual(reference_span(context, 'initialize_board_actors'), (0x1e91a, 32303))
 
+    def test_whole_animation_preserves_reference_span(self):
+        symbol = 'update_weapon_animation'
+        context = routine_context(symbol)
+        self.assertEqual(reference_span(context, symbol), (0x29cd4, 1307))
+        self.assertIsNone(context['enclosing_routine'])
+        self.assertFalse(context['assembly'])
+        self.assertEqual([r['object'] for r in context['routines']], ['wanim'])
+        self.assertEqual(context['fixtures'], ['check_weapon_animation'])
+
     def test_reference_context_requires_routine_symbol(self):
         with self.assertRaisesRegex(ValueError, 'unambiguous routine symbol'):
             reference_span(routine_context('dwrite'), 'dwrite')
 
     def test_mixed_context_keeps_original_span_without_claiming_whole_c_coverage(self):
         for symbol, span in [('initialize_board_actors',(0x1e91a,32303)),
-                             ('update_weapon_animation',(0x29cd4,1307)),
                              ('collect_input',(0x2d51a,3097))]:
             context = routine_context(symbol)
             self.assertEqual(reference_span(context,symbol),span)

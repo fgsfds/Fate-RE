@@ -5,6 +5,27 @@ from verify_c_leaf import LEAF_CODE_SLICES, LEAF_ENTRY_PREFIXES
 
 
 class PlacedMarkerMeasurements(unittest.TestCase):
+    def test_whole_public_requires_layout_and_rebinding(self):
+        from hashlib import sha256
+        from compare_watcom_markers import compare, decode
+        from test_watcom_marker_retry import object_with_code
+        from verify_c_leaf import LEAF_CONTEXT_LITERALS, LEAF_CONTEXT_SHA256, LEAVES
+
+        raw = bytes.fromhex('904048c3')
+        blob = object_with_code(raw)
+        self.addCleanup(decode.cache_clear)
+        with patch.dict(LEAF_CONTEXT_LITERALS, {'test': (0, sha256(b'').hexdigest(), {})}), \
+             patch.dict(LEAF_CONTEXT_SHA256, {'test': sha256(raw).hexdigest()}), \
+             patch.dict(LEAVES, {'test': (0x35600, 4)}):
+            decode.cache_clear()
+            self.assertEqual(compare(blob, blob, 'test'), (4, 0, [], [], 0))
+            with self.assertRaisesRegex(ValueError, 'context digest'):
+                compare(blob, object_with_code(bytes.fromhex('904148c3')), 'test')
+            decode.cache_clear()
+            LEAVES['test'] = (0x35600, 3)
+            with self.assertRaisesRegex(ValueError, 'lacks verified linked slices'):
+                compare(blob, blob, 'test')
+
     def test_native_slice_selects_and_rebases_only_its_branch_changes(self):
         with patch.dict(LEAF_CODE_SLICES, {'view': ('public', 2, 6, 8)}):
             result = placed_measurement('view', 4, (8, 0, [], [(1, 2, 6), (4, 2, 6)], 0))

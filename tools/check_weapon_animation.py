@@ -1,7 +1,6 @@
 """Independent weapon state-machine model; projectile behavior is stubbed."""
 from pathlib import Path
-import sys,struct,json,hashlib,itertools
-ROOT=Path(__file__).resolve().parents[1]
+import struct, json, hashlib, itertools
 from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_HOOK_MEM_WRITE
 from unicorn.x86_const import *
 from check_start_hook import image,DS
@@ -60,6 +59,10 @@ def cases():
  # transitions above, whose frame is always -1053. Seed both pairs explicitly.
  add('slot_zero_negative_frame',state=-1,displayed=0,tile=1052,
      data_patch={FRAMES-4:(-1234,2345),FRAMES-1053*4:(3141,-2718)})
+ # Force both directions even when the shipped row has only one frame.
+ for start,end in [(1044,1034),(1034,1044)]:
+  add(f'lower_direction_{start}',selected=1,input=2<<13,defs_patch={1:{2:start,3:end}})
+  add(f'raise_direction_{start}',state=2,requested=1,defs_patch={1:{0:start,1:end}})
  return rows
 
 def seed(original,case):
@@ -121,7 +124,7 @@ def expected(initial,case):
  x,y=struct.unpack_from('<hh',m,address);setv('x',x);setv('y',y)
  return bytes(m[DS:DS+DATA_SIZE]),tuple(calls),(u32(offset)&0xffff0000)|(y&65535),flags_add(frame*4,displayed*96)
 
-def exercise(original,body,case,entry=ENTRY,*,native=False):
+def exercise(original,body,case,entry=ENTRY,*,visited=None):
  initial=seed(original,case);model=expected(initial,case)
  cpu=Uc(UC_ARCH_X86,UC_MODE_32);cpu.mem_map(0,0x400000);cpu.mem_write(0,bytes(initial));cpu.mem_write(entry,body);cpu.mem_write(FIRE,b'\xc3')
  for reg,value in zip(REGS,GP):cpu.reg_write(reg,value)
@@ -129,7 +132,9 @@ def exercise(original,body,case,entry=ENTRY,*,native=False):
  calls=[];lowest=CALLER_SP
  def hook(_cpu,address,size,_user):
   if address==STOP:cpu.emu_stop();return
-  if entry<=address<entry+len(body):return
+  if entry<=address<entry+len(body):
+   if visited is not None:visited.add(address-entry)
+   return
   assert address==FIRE,f'escaped {address:x}'
   argument=cpu.reg_read(UC_X86_REG_EAX);calls.append(argument)
   cpu.mem_write(DS+MARKER,struct.pack('<I',u32(argument^len(calls))))
@@ -140,129 +145,117 @@ def exercise(original,body,case,entry=ENTRY,*,native=False):
  def writes(_cpu,_kind,address,size,_value,_user):
   nonlocal lowest
   if DS<=address and address+size<=DS+DATA_SIZE:return
-  assert CALLER_SP-(128 if native else 24)<=address and address+size<=CALLER_SP,f'write {address:x}'
+  assert CALLER_SP-24<=address and address+size<=CALLER_SP,f'write {address:x}'
   lowest=min(lowest,address)
  cpu.hook_add(UC_HOOK_CODE,hook);cpu.hook_add(UC_HOOK_MEM_WRITE,writes)
  cpu.emu_start(entry,STOP,count=5000)
  assert cpu.reg_read(UC_X86_REG_EIP)==STOP and cpu.reg_read(UC_X86_REG_ESP)==CALLER_SP+4,case['name']
  assert tuple(cpu.reg_read(reg) for reg in REGS[1:])==GP[1:],case['name']
  assert bytes(cpu.mem_read(CALLER_SP+4,64))==bytes([0xa7])*64
- if not native:assert bytes(cpu.mem_read(CALLER_SP-96,72))==bytes([0xa7])*72
+ assert bytes(cpu.mem_read(CALLER_SP-96,72))==bytes([0xa7])*72
  observed=(bytes(cpu.mem_read(DS,DATA_SIZE)),tuple(calls))
  assert observed==model[:2],case['name']
  regs=tuple(cpu.reg_read(reg) for reg in REGS);flags=cpu.reg_read(UC_X86_REG_EFLAGS)&0x8d5
- if not native:assert (regs[0],flags)==model[2:],case['name']
+ assert (regs[0],flags)==model[2:],case['name']
  return observed,regs,flags,CALLER_SP-lowest
 
-def bind_production(exe,build):
- import verify_c_leaf as v
- from verify_c_suite import OBJECT_NAMES
- from verify_assembly_suite import ROUTINES,GROUP_SLICES,DATA_POINTER_SITES,verify_pointer_operands
- from capstone import Cs,CS_ARCH_X86,CS_MODE_32
- layout=v.WEAPON_ANIMATION_LAYOUT;contexts={c['public']:c for c in layout['contexts']};blobs={};boundaries={}
- for public,context in contexts.items():
-  blob=(build/(context['object']+'.obj')).read_bytes();blobs[public]=blob
-  parsed=v.parsed_leaf_object(blob);raw_context=bytes(parsed[0][1]['data'])
-  assert parsed[1]==((1,0,public),) and len(raw_context)==context['size']
-  instructions=tuple(Cs(CS_ARCH_X86,CS_MODE_32).disasm(raw_context,0))
-  boundaries[public]={i.address for i in instructions}|{len(raw_context)}
-  assert sum(i.size for i in instructions)==len(raw_context)
- pointers=read_le_fixups(exe)['pointers'];covered=set();exact_body=bytearray(SIZE);run_body=bytearray(SIZE);reports=[]
- def install(address,exact,loaded):
-  region=set(range(address,address+len(exact)))
-  assert region<=set(range(ENTRY,ENTRY+SIZE)) and not covered.intersection(region)
-  covered.update(region);exact_body[address-ENTRY:address-ENTRY+len(exact)]=exact;run_body[address-ENTRY:address-ENTRY+len(loaded)]=loaded
- for phase in layout['phases']:
-  name=phase['symbol'];address=phase['address'];size=phase['end']-phase['begin']
-  context=contexts[phase['public']];blob=blobs[context['public']]
-  assert OBJECT_NAMES[name]==context['object'] and v.LEAVES[name]==(address+0x25600,size)
-  assert v.LEAF_CODE_SLICES[name]==(context['public'],phase['begin'],phase['end'],context['size'])
-  assert phase['begin'] in boundaries[context['public']] and phase['end'] in boundaries[context['public']]
-  fields={}
-  exact,bindings=v.bind_leaf_details(blob,name,v.DATA_OFFSETS,address=address,functions=v.FUNCTION_ADDRESSES,absolute_code=v.CODE_OFFSETS,code_bindings=fields)
-  assert not fields and exact==exe[address+0x25600:address+0x25600+size]
-  v.verify_leaf_relocations(exact,bindings,pointers,address,code_bindings=fields)
-  loaded_fields={}
-  loaded,loaded_bindings=v.bind_leaf_details(blob,name,{k:DS+n for k,n in v.DATA_OFFSETS.items()},address=address,functions=v.FUNCTION_ADDRESSES,absolute_code=v.CODE_OFFSETS,code_bindings=loaded_fields)
-  assert not loaded_fields and loaded_bindings=={k:DS+n for k,n in bindings.items()}
-  install(address,exact,loaded);reports.append(dict(symbol=name,bytes=size,DATA_sites=len(bindings)))
- binary=(build/'asm/weapon_animation.bin').read_bytes();assert len(binary)==layout['assembly_size']
- for row in layout['retained']:
-  name=row['symbol'];address=row['address'];size=row['size'];offset,total=GROUP_SLICES[name]
-  fields={int(k):n for k,n in row['fixups'].items()}
-  assert next(r for r in ROUTINES if r[0]==name)[3:]==(address,size,fields)
-  assert offset==row['binary_offset'] and total==len(binary)
-  exact=binary[offset:offset+size];assert exact==exe[address+0x25600:address+0x25600+size]
-  assert dict(pointers.between(address,address+size))=={address+k:n for k,n in fields.items()}
-  assert set(DATA_POINTER_SITES[name])==set(fields)
-  verify_pointer_operands(exact,fields,DATA_POINTER_SITES[name]);loaded=bytearray(exact)
-  for site,target in fields.items():loaded[site:site+4]=target.to_bytes(4,'little')
-  install(address,exact,loaded)
- assert covered==set(range(ENTRY,ENTRY+SIZE)) and exact_body==exe[ENTRY+0x25600:ENTRY+0x25600+SIZE]
- assert sum(r['bytes'] for r in reports)==543 and sum(r['DATA_sites'] for r in reports)==42
- return blobs,bytes(run_body),reports
+PUBLIC = 'update_weapon_animation_'
+REPLAY = 0x40000
 
-def bind_natural(blob,context):
- import verify_c_leaf as v
- public=context['public'];base=0x40000
- # Natural replay keeps compiler branch destinations; production binding
- # separately checks their original encodings and places selected edges.
- branches=v.LEAF_SECTION_BRANCHES.pop(public)
- try:
-  fields={}
-  code,bindings=v.bind_leaf_details(blob,public,{k:DS+n for k,n in v.DATA_OFFSETS.items()},address=base,functions=v.FUNCTION_ADDRESSES,absolute_code=v.CODE_OFFSETS,code_bindings=fields)
-  expected_DATA=sum(not row[4] for row in context['records']['fixups'])
-  assert not fields and len(code)==context['size'] and len(bindings)==expected_DATA
- finally:v.LEAF_SECTION_BRANCHES[public]=branches
- return code,base
 
-def context_controls(blob,context):
- import verify_c_leaf as v
- from dataclasses import replace
- from check_encounter_actor import rewrite_fixup
- from check_encounter_spawn import move_zero_public
- from check_ripple_stack import mutate_public_byte
- from check_ripple_control import rename_external
- layout=v.WEAPON_ANIMATION_LAYOUT;public=context['public'];phase=next(p for p in layout['phases'] if p['public']==public);controls=[]
- _,_,externals,_,fixups=v.parsed_leaf_object(blob)
- frame_symbol=next(n for n in externals if n and n.startswith('_weapon_frame_') and n.endswith('_words'))
- def bind(b):return v.bind_leaf_details(b,phase['symbol'],v.DATA_OFFSETS,address=phase['address'],functions=v.FUNCTION_ADDRESSES,absolute_code=v.CODE_OFFSETS,code_bindings={})
- def reject(b,message):
-  try:bind(b)
-  except ValueError as error:assert message in str(error),str(error)
-  else:raise AssertionError('Context mutation escaped: '+message)
- baseline=bind(blob);roundtrip,changed=rewrite_fixup(blob,lambda f:False,lambda f:f)
- assert not changed and bind(roundtrip)==baseline
- reject(mutate_public_byte(blob,public,context['size']-1),'context digest');controls.append('private_return')
- reject(rename_external(blob,frame_symbol.encode(),(frame_symbol[:-1]+'x').encode()),'fixup records');controls.append('excluded_frame_external')
- clock=externals.index('_game_clock');last=externals.index('_last_frame_tick');fire=externals.index('fire_player_projectile_')
- for name,predicate,change in [
-  ('valid_DATA_target',lambda f:f.target==(2,clock),lambda f:replace(f,target=(2,last))),
-  ('DATA_to_call_symbol',lambda f:f.target==(2,clock),lambda f:replace(f,target=(2,fire))),
-  ('call_to_DATA_symbol',lambda f:f.relative,lambda f:replace(f,target=(2,clock))),
-  ('frame',lambda f:True,lambda f:replace(f,frame=(1,1))),
-  ('displacement',lambda f:True,lambda f:replace(f,displacement=1)),
-  ('external_index',lambda f:True,lambda f:replace(f,target=(2,127)))]:
-  bad,changed=rewrite_fixup(blob,predicate,change);assert changed
-  if name=='external_index':
-   try:bind(bad)
-   except ValueError as error:assert 'external index' in str(error) or 'fixup records' in str(error),str(error)
-   else:raise AssertionError('Invalid external index escaped')
-  else:reject(bad,'fixup records')
-  controls.append(name)
- saved_digest=v.LEAF_CONTEXT_SHA256.pop(public)
- try:
-  excluded=next(f for f in fixups if externals[f.target[1]]==frame_symbol and not phase['begin']<=f.offset<phase['end'])
-  reject(mutate_public_byte(blob,public,excluded.offset),'target/form/addend');controls.append('excluded_addend_without_digest')
-  site=int(next(iter(context['branches'])));opcode=bytes.fromhex(context['branches'][str(site)][0])
-  reject(mutate_public_byte(blob,public,site+len(opcode)),'compiler target');controls.append('branch_target_without_digest')
-  reject(mutate_public_byte(blob,public,site),'opcode/fixup');controls.append('branch_opcode_without_digest')
- finally:v.LEAF_CONTEXT_SHA256[public]=saved_digest
- saved_fixups=v.LEAF_CONTEXT_FIXUPS.pop(public)
- try:reject(move_zero_public(blob,public,shift=context['size']),'literal prefix')
- finally:v.LEAF_CONTEXT_FIXUPS[public]=saved_fixups
- controls.append('moved_public_with_fixup_inventory_suspended')
- return controls
+def bind_production(exe, build):
+    import verify_c_leaf as v
+    from check_compiled_runs import instructions, targets
+    from verify_c_suite import OBJECT_NAMES, verify_group_layout
+
+    assert OBJECT_NAMES[PUBLIC] == 'wanim'
+    assert v.LEAVES[PUBLIC] == (ENTRY + 0x25600, SIZE)
+    assert PUBLIC not in v.LEAF_CODE_SLICES and PUBLIC not in v.LEAF_SECTION_BRANCHES
+    blob = (build / 'wanim.obj').read_bytes()
+    verify_group_layout(blob, SIZE, [(PUBLIC, 0)])
+    segments, publics, _, _, fixups = v.parsed_leaf_object(blob)
+    assert publics == ((1, 0, PUBLIC),)
+    raw = bytes(segments[1]['data'])
+    assert len(fixups) == 120 and sum(f.relative for f in fixups) == 1
+    assert all(f.segment == 1 and f.width == 4 and f.target[0] == 2 for f in fixups)
+    operands = {i for f in fixups for i in range(f.offset, f.offset + f.width)}
+    assert len(operands) == 4 * len(fixups)
+
+    def bind(entry, data_base):
+        fields = {}
+        code, refs = v.bind_leaf_details(
+            blob, PUBLIC, {k: data_base + n for k, n in v.DATA_OFFSETS.items()},
+            address=entry, functions=v.FUNCTION_ADDRESSES, code_bindings=fields)
+        assert not fields and len(code) == SIZE and len(refs) == 119
+        assert targets(code, entry) == [FIRE]
+        assert all(x == y or i in operands for i, (x, y) in enumerate(zip(raw, code)))
+        return code, refs
+
+    exact, bindings = bind(ENTRY, 0)
+    assert exact == exe[ENTRY + 0x25600:ENTRY + 0x25600 + SIZE]
+    pointers = read_le_fixups(exe)['pointers']
+    v.verify_leaf_relocations(exact, bindings, pointers, ENTRY, code_bindings={})
+    loaded, refs = bind(ENTRY, DS)
+    replay, replay_refs = bind(REPLAY, DS)
+    assert refs == replay_refs == {i: DS + n for i, n in bindings.items()}
+    offsets = {pc - ENTRY for pc, *_ in instructions(loaded, ENTRY)}
+    assert len(offsets) == 289
+    assert offsets == {pc - REPLAY for pc, *_ in instructions(replay, REPLAY)}
+    return blob, loaded, replay, offsets
+
+
+def context_controls(blob):
+    import verify_c_leaf as v
+    from dataclasses import replace
+    from check_encounter_actor import rewrite_fixup
+    from check_encounter_spawn import move_zero_public
+    from check_ripple_stack import mutate_public_byte
+    from check_ripple_control import rename_external
+
+    controls = []
+    _, _, externals, _, fixups = v.parsed_leaf_object(blob)
+    frame_symbol = '_weapon_frame_words'
+
+    def bind(b):
+        return v.bind_leaf_details(b, PUBLIC, v.DATA_OFFSETS, address=ENTRY,
+                                   functions=v.FUNCTION_ADDRESSES, code_bindings={})
+
+    def reject(name, b, message):
+        try:
+            bind(b)
+        except ValueError as error:
+            assert message in str(error), str(error)
+        else:
+            raise AssertionError('Object mutation escaped ' + name)
+        controls.append(name)
+
+    baseline = bind(blob)
+    roundtrip, changed = rewrite_fixup(blob, lambda f: False, lambda f: f)
+    assert not changed and bind(roundtrip) == baseline
+    frame = externals.index(frame_symbol)
+    lookup = next(f.offset for f in fixups if f.target == (2, frame))
+    for name, site in [('return', SIZE - 1), ('frame_addend', lookup),
+                       ('branch_opcode', 19), ('branch_target', 20)]:
+        reject(name, mutate_public_byte(blob, PUBLIC, site), 'context digest')
+    reject('frame_external', rename_external(blob, frame_symbol.encode(),
+                                           b'_weapon_frame_wordx'), 'fixup records')
+    clock = externals.index('_game_clock')
+    last = externals.index('_last_frame_tick')
+    fire = externals.index('fire_player_projectile_')
+    for name, predicate, change in [
+        ('valid_DATA_target', lambda f: f.target == (2, clock), lambda f: replace(f, target=(2, last))),
+        ('DATA_to_call_symbol', lambda f: f.target == (2, clock), lambda f: replace(f, target=(2, fire))),
+        ('call_to_DATA_symbol', lambda f: f.relative, lambda f: replace(f, target=(2, clock))),
+        ('frame', lambda f: True, lambda f: replace(f, frame=(1, 1))),
+        ('displacement', lambda f: True, lambda f: replace(f, displacement=1)),
+        ('external_index', lambda f: True, lambda f: replace(f, target=(2, 127))),
+    ]:
+        bad, changed = rewrite_fixup(blob, predicate, change)
+        assert changed
+        reject(name, bad, 'external index' if name == 'external_index' else 'fixup records')
+    reject('moved_public', move_zero_public(blob, PUBLIC, shift=SIZE), 'literal prefix')
+    return controls
+
 
 def code_controls(original,body,rows):
  controls=[]
@@ -287,43 +280,55 @@ def code_controls(original,body,rows):
  return controls
 
 def natural_code_controls(original,body,base,rows):
- # After binding the guarded private context, redirect frame -1 to -1053.
+ # After relocating the whole function, redirect frame -1 to -1053.
  # The distinct seeded pairs make the final-DATA oracle detect the wrong read.
- # Register allocation differs between the guarded compiler contexts.
  instructions=[bytes.fromhex(s) for s in ('81ea1d040000','81e81d040000','81eb1d040000')]
  assert sum(body.count(i) for i in instructions)==1
  instruction=next(i for i in instructions if i in body)
  site=body.index(instruction);bad=bytearray(body)
  bad[site+2:site+6]=(2105).to_bytes(4,'little')
  case=next(c for c in rows if c['name']=='slot_zero_negative_frame')
- try:exercise(original,bytes(bad),case,base,native=True)
+ try:exercise(original,bytes(bad),case,base)
  except AssertionError as error:assert str(error)==case['name'],str(error)
  else:raise AssertionError('Native negative-frame alias escaped')
  return ['slot_zero_negative_frame_alias']
 
 def main():
- import argparse
- parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--exe',type=Path,required=True);parser.add_argument('--build',type=Path,required=True);parser.add_argument('--output',type=Path,required=True);a=parser.parse_args()
- exe=a.exe.read_bytes();assert hashlib.sha256(exe).hexdigest()==TARGET_SHA256;verify_data_extent(exe)
- original=image(exe);reference=bytes(original[ENTRY:ENTRY+SIZE]);blobs,body,spans=bind_production(exe,a.build)
- import verify_c_leaf as v
- contexts=v.WEAPON_ANIMATION_LAYOUT['contexts'];rows=cases();calls=0
- natural_contexts=[]
- for context in contexts:
-  code,base=bind_natural(blobs[context['public']],context)
-  natural_contexts.append(dict(context=context,code=code,base=base,register_differences=0,flag_differences=0))
- for case in rows:
-  observed=exercise(original,reference,case);placed=exercise(original,body,case);assert placed==observed,case['name']
-  calls+=len(observed[0][1])
-  for row in natural_contexts:
-   native=exercise(original,row['code'],case,row['base'],native=True);assert native[0]==observed[0],case['name']
-   if row['context'].get('exact_boundary'):
-    assert native[1:]==observed[1:],case['name']
-   row['register_differences']+=native[1]!=observed[1];row['flag_differences']+=native[2]!=observed[2]
- private=[]
- for row in natural_contexts:
-  context=row['context']
-  private.append(dict(public=context['public'],cases=len(rows),exact_boundary_required=context.get('exact_boundary',False),register_difference_cases=row['register_differences'],flag_difference_cases=row['flag_differences'],context_controls=context_controls(blobs[context['public']],context),code_controls=natural_code_controls(original,row['code'],row['base'],rows)))
- report=dict(status='PASS',cases=len(rows),projectile_calls=calls,private_contexts=private,placed_c_bytes=sum(s['bytes'] for s in spans),DATA_sites=sum(s['DATA_sites'] for s in spans),spans=spans,code_controls=code_controls(original,body,rows),scope='Original and placed full routine vs independent final-DATA/ordered-callback model, saved registers/stack/raw EAX/arithmetic flags. Complete private C contexts check modeled effects and saved ABI. Contexts marked exact_boundary additionally require original raw EAX/arithmetic flags and maximum stack depth; other private contexts remain diagnostic for those outputs. Valid definition slots0..7 and actual LE DATA lookup bounds, including slot-zero negative frames. Projectile is stubbed; no volatile access trace, clock-ISR interleavings or projectile gameplay validation.')
- a.output.write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8');print(json.dumps(report))
-if __name__=='__main__':main()
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--exe', type=Path, required=True)
+    parser.add_argument('--build', type=Path, required=True)
+    parser.add_argument('--output', type=Path, required=True)
+    args = parser.parse_args()
+    exe = args.exe.read_bytes()
+    assert hashlib.sha256(exe).hexdigest() == TARGET_SHA256
+    verify_data_extent(exe)
+    original = image(exe)
+    reference = bytes(original[ENTRY:ENTRY + SIZE])
+    blob, body, replay, offsets = bind_production(exe, args.build)
+    assert body == reference
+    controls = context_controls(blob)
+    rows = cases()
+    calls = 0
+    visited = [set(), set(), set()]
+    for case in rows:
+        observed = exercise(original, reference, case, visited=visited[0])
+        assert exercise(original, body, case, visited=visited[1]) == observed, case['name']
+        assert exercise(original, replay, case, REPLAY, visited=visited[2]) == observed, case['name']
+        calls += len(observed[0][1])
+    for covered in visited:
+        assert covered == offsets, sorted(offsets ^ covered)
+    report = dict(status='PASS', cases=len(rows), projectile_calls=calls, object='wanim.obj',
+                  instructions=len(offsets), placed_c_bytes=SIZE, DATA_sites=119,
+                  context_controls=controls, code_controls=code_controls(original, body, rows),
+                  replay_controls=natural_code_controls(original, replay, REPLAY, rows),
+                  scope='Reference, placed and relocated full object vs independent final DATA, '
+                        'ordered callbacks, saved registers, stack, EAX and arithmetic flags. '
+                        'Definition slots 0..7 and actual LE DATA bounds include negative frames. '
+                        'The callback is modeled. Clock interrupts and gameplay are outside this test.')
+    args.output.write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
+    print(json.dumps(report))
+
+
+if __name__ == '__main__':
+    main()

@@ -295,9 +295,6 @@ before repeating a matrix.
   allocate vertical input to EBX and change spawn counter/mirror store order;
   first remaining spawn divergence is ECX zero at 0x27894. Use actual spawn
   clobbers and original counter. `work/numbered-motion-next/findings.md`.
-- **Weapon animation:** tick 1 goes to EBX before 0x29cee; branch-local identities
-  drop ESI save. Keep tick/state/save set together, with AX limit transfers and
-  signed action promotion. `work/weapon-tail-nov27/placement-evidence.json`.
 - **`initialize_board_actors`:** whole typed models change store order/raw EAX;
   contexts remain complementary.
 - **Startup health/lotag register stores:** five stores (40 bytes) change source

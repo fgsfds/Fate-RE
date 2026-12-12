@@ -161,10 +161,10 @@ extern long use_edi(long);
         sprite_visibility[VISIBILITY_INDEX >> 3] &= ~(1 << (index & 7)); \
     } while (0)
 
-void fire_player_projectile(unsigned short);
+void fire_player_projectile(short);
 #pragma aux fire_player_projectile parm [eax] modify exact [eax];
 
-void fire_player_projectile(unsigned short type)
+void fire_player_projectile(short type)
 {
     long x, y, z, z0, distance, hit_x, hit_y, hit_z;
     long dx, dy;
@@ -202,8 +202,9 @@ void fire_player_projectile(unsigned short type)
         aim_x = vx;
         aim_y = vy;
     }
-    /* Keep the range check in SI on both Watcom 10.0a and 10.5. */
-    if (type >= (unsigned short)1 && type <= (unsigned short)3)
+    /* The caller sign-extends the word. Compare its unsigned value in SI. */
+    if ((unsigned short)type >= (unsigned short)1 &&
+        (unsigned short)type <= (unsigned short)3)
         --item_stock[projectile_selected_weapon];
     hitscan(x, y, WRAP_ADD(z0, 2048), player_sector, vx, vy, vz,
             &hit_sector, &hit_wall, &hit_sprite, &hit_x, &hit_y, &hit_z);

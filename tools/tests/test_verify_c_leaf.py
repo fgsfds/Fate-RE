@@ -519,6 +519,20 @@ class CompiledLeaf(unittest.TestCase):
 
 
 class WholeRoutineLeaves(unittest.TestCase):
+    def test_whole_animation_object(self):
+        from verify_assembly_suite import ROUTINES
+        from verify_c_suite import GROUPS, OBJECT_NAMES
+        from verify_c_leaf import LEAF_CONTEXT_RECORD_SHA256, LEAF_SECTION_BRANCHES
+        symbol = 'update_weapon_animation_'
+        self.assertEqual(LEAVES[symbol], (0x4f2d4, 1307))
+        self.assertEqual(OBJECT_NAMES[symbol], 'wanim')
+        self.assertEqual(GROUPS['wanim'], (1307, (symbol,)))
+        self.assertIn(symbol, LEAF_CONTEXT_RECORD_SHA256)
+        self.assertNotIn(symbol, LEAF_CODE_SLICES)
+        self.assertNotIn(symbol, LEAF_SECTION_BRANCHES)
+        self.assertFalse(any(r[1] == 'fate/weapon_animation.asm' for r in ROUTINES))
+        self.assertTrue({'wanstate', 'wanxfer'}.isdisjoint(OBJECT_NAMES.values()))
+
     def test_complete_player_projectile(self):
         import player_projectile as shot
         from verify_assembly_suite import DATA_POINTER_SITES, GROUP_SLICES, ROUTINES
