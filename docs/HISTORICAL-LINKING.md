@@ -57,10 +57,10 @@ The linker is external. Do not use the BINNT version. The tested Windows
 
 ```powershell
 $rekit = "$HOME/.codex/plugins/cache/decomp-tools/matching-decomp/2.5.14/scripts/rekit.py"
-python tools/probe_wlink.py C:\WATCOM\BINW\WLINK.EXE $rekit
+python experiments/probe_wlink.py C:\WATCOM\BINW\WLINK.EXE $rekit
 ```
 
-The [probe](../tools/probe_wlink.py) stages pinned tools and
+The [probe](../experiments/probe_wlink.py) stages pinned tools and
 [krand.c](../src/engine/krand.c), compiles with the project defaults, and
 assembles six symbolic controls using NASM -f obj. It writes a
 fresh set of response files, links in one hidden DOSBox session and
@@ -113,9 +113,34 @@ Nine operands cross a page boundary. Of the target offsets, 2,058 use two
 bytes and 21,301 use four. Page consistency does not establish ordering
 or full file identity. Keep the raw image and relocation comparisons.
 
+## Archive selection and reference frames
+
+Add `--librarian C:\WATCOM\BINW\WLIB.EXE` to the command above for five
+more links. Use the DOS Watcom 10.5 librarian with SHA-256
+`2e8a9e945d8c739dfbf851c056fa5db985629ede05908d6ce36930c49afab3a8`.
+The probe builds two archives from identical objects, checks their member
+hashes and physical order, then checks the maps and ordered LE records.
+With these two `-+` commands in a new library, physical order was the
+reverse of command order. The names in the archive come from THEADR.
+
+| Control | Observed object 1 source offsets and object 2 target offsets |
+| --- | --- |
+| eager | Naming both data objects explicitly keeps the unused word at offset 0. Seed references at 2 and 12 target offset 4. |
+| lazy | Only the seed member is selected. Sites 2 and 12 target offset 0. |
+| both, bothrev | The seed is selected first for either physical member order. Sites 2 and 12 target 0, then site 21 targets 4. |
+| refrev | Swapping the requesting objects selects the extra member first. Site 1 targets 0. Sites 8 and 18 target 4. |
+
+Check the OMF frame as well as the external symbol. With a plain NASM
+`[_extra]` reference, the frame was `_TEXT`. WLINK placed the symbol in
+object 2 but emitted an LE reference to object 1 at the same offset. Using
+`[_extra wrt FLAT]` with an explicit FLAT group gives the same frame as
+WCC386 and the correct object. The controls exercise these two symbols
+only. Verify selection again for real archives, including any transitive
+references.
+
 ## Next controls and acceptance
 
-1. Introduce multiple units and a WLIB archive. Change one ordering,
+1. Test adjacent units and a real Watcom library. Change one ordering,
    segment alignment or grouping choice at a time. Compare SEGDEF, GRPDEF,
    PUBDEF, EXTDEF and FIXUPP with maps and linker padding. Record failures.
 2. Recover startup, runtime, stub, stack and extender configuration. Test

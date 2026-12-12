@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -24,7 +25,38 @@ CASES = (("base", 0, 0), ("shift", 4, 0), ("narrow", 65532, 0),
          ("wide", 65536, 0), ("cross", 0, 4092), ("reverse", 0, 4092))
 
 
-def build(linker):
+LIBRARIAN = '2e8a9e945d8c739dfbf851c056fa5db985629ede05908d6ce36930c49afab3a8'
+LIB_CASES = {
+    'eager': 'file krand.obj,extra.obj,base.obj',
+    'lazy': 'file krand.obj\nlibrary order.lib',
+    'both': 'file krand.obj,force.obj\nlibrary order.lib',
+    'bothrev': 'file krand.obj,force.obj\nlibrary rev.lib',
+    'refrev': 'file force.obj,krand.obj\nlibrary order.lib',
+}
+
+
+def stage_library(d, librarian, commands):
+    require(hashlib.sha256(librarian.read_bytes()).hexdigest() == LIBRARIAN, 'Expected DOS WLIB 10.5')
+    shutil.copyfile(librarian, d / 'wlib.exe')
+    for name, text in {
+            'extra': 'segment _DATA public align=4 class=DATA use32\nglobal _extra\n_extra dd 2\n',
+            'force': 'segment _TEXT public align=4 class=CODE use32\ngroup FLAT\nextern _extra\n'
+                     'global force_\nforce_: mov eax, [_extra wrt FLAT]\nret\n',
+    }.items():
+        (d / (name + '.asm')).write_text(text, encoding='ascii')
+        subprocess.run([INPUTS / 'nasm/nasm.exe', '-f', 'obj', name + '.asm', '-o', name + '.obj'],
+                       cwd=d, check=True)
+    for library, members in (('order', ('extra', 'base')), ('rev', ('base', 'extra'))):
+        (d / (library + '.lst')).write_text(''.join(f'-+{m}.obj\n' for m in members), encoding='ascii')
+        commands.extend([f'wlib {library}.lib /n /b @{library}.lst > {library}.log', 'if errorlevel 1 goto end'])
+    for name, inputs in LIB_CASES.items():
+        (d / (name + '.lnk')).write_text(
+            f'format os2 le\noption map={name}.map\noption nodefaultlibs\noption start=krand_\n'
+            f'name {name}.exe\n{inputs}\n', encoding='ascii')
+        commands.extend([f'wlink @{name}.lnk > {name}.log', 'if errorlevel 1 goto end'])
+
+
+def build(linker, librarian=None):
     hashes = {name: digest for digest, name in
               (line.split() for line in (ROOT / "tools/inputs.sha256").read_text().splitlines()
                if line.strip() and not line.startswith("#"))}
@@ -57,6 +89,8 @@ def build(linker):
             f"format os2 le\noption map={name}.map\noption nodefaultlibs\noption start=krand_\n"
             f"name {name}.exe\nfile {objects}\n", encoding="ascii")
         commands.extend([f"wlink @{name}.lnk > {name}.log", "if errorlevel 1 goto end"])
+    if librarian:
+        stage_library(d, librarian, commands)
     (d / "run.bat").write_text("\n".join(commands + ["echo PASS > done.txt", ":end", ""]), encoding="ascii")
     config = d / "run.conf"
     config.write_text("[sdl]\nfullscreen=false\noutput=surface\n[dosbox]\nmemsize=31\n"
@@ -73,6 +107,51 @@ def build(linker):
     return d
 
 
+def verify_library(d, rekit, extract, sites):
+    # The physical order in these new libraries is opposite the two -+
+    # commands. Record it independently from the selection order in maps.
+    contents = {}
+    for name, expected in (('order', ['seed.asm', 'extra.asm']), ('rev', ['extra.asm', 'seed.asm'])):
+        members = json.loads(subprocess.check_output(
+            [sys.executable, rekit, 'relocs', d / (name + '.lib'), '--members']))
+        (d / (name + '.json')).write_text(json.dumps(members, indent=2))
+        require([row['name'] for row in members] == expected, f'{name} physical order')
+        for row in members:
+            require(contents.setdefault(row['name'], row['sha256']) == row['sha256'],
+                    f'{name} different object payload')
+    force, = extract('force.obj')
+    require(force['target'].get('external') == '_extra' and force['width'] == 4\
+            and force['frame']['name'] == 'FLAT', 'Control fixup')
+    for name in LIB_CASES:
+        text = (d / (name + '.map')).read_text(encoding='ascii')
+        symbols = {key: (int(obj, 16), int(off, 16)) for obj, off, key in
+                   re.findall(r'^([0-9a-f]+):([0-9a-f]+)[+* ]*\s+(\w+)\s*$', text, re.I | re.M)}
+        seed = 4 if name in ('eager', 'refrev') else 0
+        start = 6 if name == 'refrev' else 0
+        require(symbols.get('krand_') == (1, start) and symbols.get('_randomseed') == (2, seed),
+                f'{name} symbol placement')
+        expected = [(start + site, seed) for site in sites]
+        if name == 'lazy':
+            require('_extra' not in symbols and 'extra.asm' not in text, 'Unreferenced member selected')
+        else:
+            require(symbols.get('_extra') == (2, 4 - seed), f'{name} extra placement')
+        if name not in ('eager', 'lazy'):
+            force_start = 0 if name == 'refrev' else 20
+            require(symbols.get('force_') == (1, force_start), f'{name} control placement')
+            expected.append((force_start + force['site'], 4 - seed))
+        if name != 'eager':
+            library = 'rev' if name == 'bothrev' else 'order'
+            selected = re.findall(r'^Module: ' + library + r'\.lib\((\w+\.asm)\)', text, re.M)
+            order = ['seed.asm'] if name == 'lazy' else ['seed.asm', 'extra.asm']
+            require(selected == (order[::-1] if name == 'refrev' else order), f'{name} member selection')
+        rows = extract(name + '.exe')
+        require(all(r['object'] == 1 and r['target']['object'] == 2 and r['kind'] == 'LE:7'
+                    and r['width'] == 4 and r['flags'] == 0 for r in rows), f'{name} record type')
+        actual = [(r['object_offset'], r['target']['offset']) for r in rows]
+        require(actual == sorted(expected), f'{name} fixups {actual}')
+        print(name, actual)
+
+
 def verify(d, rekit):
     def extract(name):
         rows = json.loads(subprocess.check_output([sys.executable, rekit, "relocs", d / name]))
@@ -85,6 +164,8 @@ def verify(d, rekit):
                                   and not row["relative"] for row in obj), "Unexpected compiler references")
     sites = sorted(row["site"] for row in obj)
     require(len(set(sites)) == 2, "Duplicate OMF site")
+    if (d / 'wlib.exe').exists():
+        verify_library(d, rekit, extract, sites)
     for name, displacement, code_bytes in CASES:
         rows = extract(name + ".exe")
         code, data = (2, 1) if name == "reverse" else (1, 2)
@@ -108,5 +189,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("linker", type=Path)
     parser.add_argument("rekit", type=Path)
+    parser.add_argument("--librarian", type=Path)
     args = parser.parse_args()
-    verify(build(args.linker), args.rekit)
+    verify(build(args.linker, args.librarian), args.rekit)
