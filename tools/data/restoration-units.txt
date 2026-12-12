@@ -1068,3 +1068,4 @@ fate/board_actor_indices aidx1 /3r /s /bt=dos /dPROMOTE_ROW
 fate/board_actor_indices aidx2 /3r /s /bt=dos /dDEST_OFFSET
 fate/board_actor_indices aidx3 /3r /s /bt=dos /dSAVED_OFFSET
 fate/board_actor_indices aidx4 /3r /s /bt=dos /dTILE_OFFSET
+fate/board_actor_direct actdir /3r /s /bt=dos
