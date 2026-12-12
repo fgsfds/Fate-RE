@@ -29,6 +29,46 @@ Two real-mode callbacks contain another 263 instruction bytes in DATA.
 See the [restoration report](docs/C-RESTORATION-PROGRESS.md) for the
 measurement details and unresolved ranges.
 
+## Precompiled inputs
+
+**No precompiled object or library supplies any of the 414,639 bytes in
+the protected-mode CODE segment.** The exact build compiles C and assembles
+NASM for this region. It uses no objects extracted from the game. The
+following [pinned files](tools/inputs.sha256) supply **20,238 bytes
+(2.730% of FATE.EXE)** outside CODE. None counts as reconstructed source.
+
+| Input in `tools/inputs/` | What goes into FATE.EXE | Bytes | Share of file |
+| --- | --- | ---: | ---: |
+| `demo/dos-stub.bin` | DOS/4G launcher from `EDITART.EXE`, before the LE header | 10,832 | 1.461% |
+| `watcom/lib386/dos/GRAPH.LIB` | Watcom 10.5 [font data](tools/data/matching-graphics-font-dependency.json) from `std` (2,598), `font8x8` (3,224) and `hercfont` (3,584) | 9,406 | 1.269% |
+
+The launcher contains real-mode code. `DOS4GW.EXE` runs separately.
+The [build tools](docs/EXACT-BUILD.md) and external runner contribute zero
+file bytes. The rest of the file also includes generated headers, relocation
+tables, padding and game data. File share and source coverage use different
+denominators.
+
+### Historical objects tested separately
+
+The [WLINK experiments](docs/BINARY-DEPENDENCIES.md#direct-use-of-build-objects)
+link four unmodified Build objects directly. Their matching ranges total
+**132,731 bytes (32.011% of CODE)**. The exact build still rebuilds
+these ranges from source.
+
+| Build object | Matching CODE bytes | Share of CODE |
+| --- | ---: | ---: |
+| `ENGINE.OBJ` | 116,475 | 28.091% |
+| `MULTI.OBJ` | 8,928 | 2.153% |
+| `A.OBJ` | 5,055 | 1.219% |
+| `CACHE1D.OBJ` | 2,273 | 0.548% |
+
+The [library survey](docs/BINARY-DEPENDENCIES.md#reproducing-the-library-survey)
+also found 37,565 matching CODE bytes in Watcom 10.0a `CLIB3R.LIB`,
+`GRAPH.LIB` and `MATH387R.LIB`, plus 19,294 in HMI `SOSW1CR.LIB`.
+Including the four objects, these alternatives cover 189,590 unique CODE
+bytes (45.724%). They overlap the source totals above and earn no extra
+credit.
+
 ## Historical build
 
 The exact build currently uses a custom packer and relocation inventory.
@@ -37,15 +77,12 @@ A Watcom 10.0a control links restored C and symbolic Build assembly with
 unmodified libraries. It reproduces the DOS prefix and the relocation order
 for one engine function. The full historical link remains open.
 
-Under the [dependency policy](docs/BINARY-DEPENDENCIES.md), verified vendor
-libraries may remain permanent inputs. Extracted game objects are temporary.
-The three complete Watcom font members supply 9,406 stored DATA bytes and
-earn no source credit. The [direct object test](docs/BINARY-DEPENDENCIES.md#direct-use-of-build-objects)
-links the unchanged historical Build engine, cache, multiplayer and raster
-objects with the restored Fate timer. The [actor control](docs/BINARY-DEPENDENCIES.md#actor-control)
-also links the dispatcher and four behavior routines under WLINK.
+The [dependency policy](docs/BINARY-DEPENDENCIES.md) permits verified
+historical libraries as permanent inputs. Extracted game objects are
+temporary. The [actor control](docs/BINARY-DEPENDENCIES.md#actor-control)
+links restored Fate routines with external Build objects.
 [Component accounting](docs/BINARY-DEPENDENCIES.md#component-inventory)
-tracks each file byte and separates candidate matches from actual inputs.
+tracks every file byte and separates candidate matches from actual inputs.
 
 ## Documentation
 
