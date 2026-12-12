@@ -1226,17 +1226,6 @@ DATA_OFFSETS.update({
     '_playback_quit': 0x6793d,
 })
 LEAVES['find_spawn_position_'] = (0x53bfc, 507)
-DATA_OFFSETS.update({
-    '_spawn_hitag': 0x27c3c4,
-    '_spawn_lotag': 0x27c3c2,
-    '_spawn_floor_flags': 0x27c3ae,
-    '_spawn_first_wall': 0x27c3a0,
-    '_spawn_wall_count': 0x27c3a2,
-    '_spawn_ceiling': 0x27c3a4,
-    '_spawn_floor': 0x27c3a8,
-    '_spawn_wall_x': 0x2310a0,
-    '_spawn_wall_y': 0x2310a4,
-})
 LEAVES['resolve_teleport_destination_'] = (0x53df7, 501)
 DATA_OFFSETS.update({
     '_teleport_sound_name': 0x5a8,
@@ -2754,8 +2743,6 @@ FUNCTION_ADDRESSES.update({
     'render_playback_frame_': 0x2c48d,
     'shutdown_engine_': 0x4b390,
     'find_spawn_position_': 0x2e5fc,
-    'spawn_try_sector_': 0x2e613,
-    'spawn_test_retry_budget_': 0x2e7e4,
     'pushmove_': 0x53edd,
     'run_menu_loop_': 0x3963b,
     'truncate_magnitude_': 0x73f0c,

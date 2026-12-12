@@ -1,5 +1,6 @@
 """Verify spawn sector filtering, bounds, retry budget, and clipping ABI."""
 import argparse
+from collections import Counter
 from pathlib import Path
 from struct import pack, unpack
 
@@ -11,11 +12,11 @@ from unicorn.x86_const import (
 
 from check_start_hook import image
 from le_fixups import read_le_fixups
-from verify_c_leaf import bind_leaf_details, verify_leaf_relocations
+from verify_c_leaf import bind_leaf_details, parsed_leaf_object, verify_leaf_relocations
 
 SYMBOL = 'find_spawn_position_'
 ENTRY, SIZE, BASE = 0x2e5fc, 507, 0x80000
-STACK, STOP, COORDS = 0x3e0000, 0x3ff000, 0x380000
+STACK, STOP, COORDS, PRIVATE = 0x3e0000, 0x3ff000, 0x380000, 0x360000
 X, Y, SECTOR = (COORDS + 4 * i for i in range(3))
 INSIDE, PUSHMOVE, KRAND = 0x4c88f, 0x53edd, 0x562e5
 PRESERVED = (UC_X86_REG_ECX, UC_X86_REG_EBP, UC_X86_REG_ESI, UC_X86_REG_EDI)
@@ -26,9 +27,9 @@ OFFSETS = {
     '_spawn_wall_x': 0x2310a0, '_spawn_wall_y': 0x2310a4,
 }
 DATA = {name: BASE + offset for name, offset in OFFSETS.items()}
+OBJECT_DATA = {'_numsectors': 0x289154, '_sector': 0x27c3a0, '_wall': 0x2310a0}
 CALLBACKS = {
     'inside_': INSIDE, 'pushmove_': PUSHMOVE, 'krand_': KRAND,
-    'spawn_try_sector_': 0x2e613, 'spawn_test_retry_budget_': 0x2e7e4,
 }
 ORIGIN = (111, -222, 7)
 CENTER = (-70, -29)
@@ -38,10 +39,10 @@ def signed(value):
     return value - 0x100000000 if value & 0x80000000 else value
 
 
-def exercise(body, room_changes, samples, inside_results, clip_results):
+def exercise(body, room_changes, samples, inside_results, clip_results, *, entry=ENTRY):
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
     cpu.mem_map(0x10000, 0x3f0000)
-    cpu.mem_write(ENTRY, body)
+    cpu.mem_write(entry, body)
     cpu.mem_write(X, pack('<iih', *ORIGIN))
 
     def read(address, fmt):
@@ -103,23 +104,41 @@ def exercise(body, room_changes, samples, inside_results, clip_results):
     for i, register in enumerate(PRESERVED, 1):
         cpu.reg_write(register, 0x77770000 | i)
     cpu.mem_write(STACK, pack('<I', STOP) + b'\x99' * 16)
-    cpu.emu_start(ENTRY, STOP, count=20000)
+    cpu.emu_start(entry, STOP, count=100000)
     assert cpu.reg_read(UC_X86_REG_EIP) == STOP
     assert cpu.reg_read(UC_X86_REG_ESP) == STACK + 4
     assert cpu.mem_read(STACK + 4, 16) == b'\x99' * 16
     for i, register in enumerate(PRESERVED, 1):
         assert cpu.reg_read(register) == 0x77770000 | i
-    assert next(random_samples, None) is None
+    assert all(next(stream, None) is None for stream in (random_samples, inside_results, clip_results))
     return (read(X, '<i'), read(Y, '<i'), read(SECTOR, '<h')), seen
 
 
 def check(executable, obj):
-    code, refs = bind_leaf_details(obj, SYMBOL, OFFSETS, address=ENTRY, functions=CALLBACKS)
+    if not __debug__:
+        raise RuntimeError('Assertions must remain enabled')
+    _, publics, names, groups, fixups = parsed_leaf_object(obj)
+    assert publics == ((1, 0, SYMBOL),)
+    assert all(f.segment == 1 and (f.location, f.width) == (9, 4)
+               and f.frame[0] == 1 and f.frame[1] in groups and not f.displacement
+               and f.target[0] == 2 and 0 < f.target[1] < len(names) for f in fixups)
+    assert Counter(names[f.target[1]] for f in fixups if not f.relative) == {
+        '_numsectors': 1, '_sector': 8, '_wall': 6}
+    assert [names[f.target[1]] for f in fixups if f.relative] == ['krand_', 'inside_', 'pushmove_']
+    code, refs = bind_leaf_details(obj, SYMBOL, OBJECT_DATA, address=ENTRY, functions=CALLBACKS)
     raw = ENTRY + 0x25600
     assert len(refs) == 15 and len(code) == SIZE and code == executable[raw:raw + SIZE]
     verify_leaf_relocations(code, refs, read_le_fixups(executable)['pointers'], ENTRY)
-    relocated, _ = bind_leaf_details(obj, SYMBOL, DATA, address=ENTRY, functions=CALLBACKS)
+    loaded = {name: BASE + offset for name, offset in OBJECT_DATA.items()}
+    linked, _ = bind_leaf_details(obj, SYMBOL, loaded, address=ENTRY, functions=CALLBACKS)
     original = bytes(image(executable)[ENTRY:ENTRY + SIZE])
+    assert linked == original
+    relocated, _ = bind_leaf_details(obj, SYMBOL, loaded, address=PRIVATE, functions=CALLBACKS)
+    for fix in fixups:
+        if fix.relative:
+            site = fix.offset
+            assert relocated[site - 1] == 0xe8
+            assert PRIVATE + site + 4 + unpack('<i', relocated[site:site+4])[0] == CALLBACKS[names[fix.target[1]]]
 
     def accepted(sector):
         return (CENTER[0] + 9, CENTER[1] - 5, sector + 1)
@@ -137,12 +156,26 @@ def check(executable, obj):
          (accepted(2), [('sample', 0), ('inside', CENTER, 0), ('sample', 1), ('inside', CENTER, 1),
                         ('clip', CENTER, 1), ('sample', 2), ('inside', CENTER, 2), ('clip', CENTER, 2)])),
         ({0: {'wall_count': 0}}, [0] * 257, [], [], (ORIGIN, [('sample', 0)] * 257)),
+        # Unacceptable sector attributes stay inside the random selection loop.
+        ({0: {'hitag': 1}, 1: {'lotag': -1}, 2: {'floor_flags': 2, 'floor': 2049}},
+         [0] * 258 + [1, 2], [1], [1],
+         (accepted(2), [('sample', 0)] * 258 + [('sample', 1), ('sample', 2),
+                                                ('inside', CENTER, 2), ('clip', CENTER, 2)])),
+        # A missing wall list consumes the budget. The final try can still succeed.
+        ({0: {'wall_count': -1}}, [0] * 256 + [1], [1], [0],
+         (accepted(1), [('sample', 0)] * 256 + [('sample', 1), ('inside', CENTER, 1),
+                                                ('clip', CENTER, 1)])),
+        # A 257-wide sector is admissible. Signed division truncates toward zero.
+        ({1: {'width': 257, 'height': 257}}, [1], [1], [0],
+         ((-142, -85, 2), [('sample', 1), ('inside', (-151, -80), 1), ('clip', (-151, -80), 1)])),
+        ({0: {'ceiling': 2147483000}}, [0], [1], [0],
+         (accepted(0), [('sample', 0), ('inside', CENTER, 0), ('clip', CENTER, 0)])),
     )
-    for body in (original, relocated):
+    for body, entry in ((original, ENTRY), (linked, ENTRY), (relocated, PRIVATE)):
         for *inputs, expected in cases:
-            result = exercise(body, *inputs)
+            result = exercise(body, *inputs, entry=entry)
             assert result == expected, (inputs, result, expected)
-    print(f'PASS: {SIZE} exact bytes, {len(refs)} LE relocations, {len(cases)} spawn scenarios for original and C')
+    print(f'PASS: {SIZE} exact bytes, {len(refs)} LE relocations, {len(cases)} spawn scenarios at original and private addresses')
 
 
 if __name__ == '__main__':

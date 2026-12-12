@@ -67662,7 +67662,7 @@
     {
       "symbol": "find_spawn_position_",
       "object": "spawnpos.obj",
-      "object_sha256": "11674e0825cac59c901405599ca41aec1988659feaf91ff1dfc159b7dfb8ab56",
+      "object_sha256": "1193c505e1b24ac44679a7886c1ecb1744aa4fc3edbb83955be82d51c181a6a7",
       "sha256": "dfcda4d9976eaa0accc21d45d74fcb57508d6af8a4be3db08bdde05d60e3f39f",
       "raw_offset": "0x53bfc",
       "loaded_address": "0x2e5fc",

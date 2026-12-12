@@ -4,27 +4,29 @@ The 741,347-byte executable remains byte-identical to the pinned image, includin
 
 | Attribution | Bytes | CODE |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 328,241 | 79.163% |
-| Inline assembly in C objects | 20,431 | 4.927% |
+| Compiler-generated instructions | 328,431 | 79.209% |
+| Inline assembly in C objects | 20,241 | 4.882% |
 | Standalone assembly | 64,445 | 15.542% |
 | Unattributed instructions and tables | 1,522 | 0.367% |
 
 The C inventory covers 13,613 placements and 350,194 bytes (84.46%). The marker audit measured 13,555 placements. The 58 unresolved placements cover 1,097 bytes, and non-routine C spans account for another 425 bytes.
 
-Remaining assembly including inline assembly totals 84,876 bytes (20.470%). Including unattributed ranges gives 86,398 bytes (20.837%). After excluding 5,382 bytes of tables and alignment, 79,494 bytes (19.172%) are assembly instructions in CODE. This includes 768 bytes of indexed interrupt thunks. The two real-mode handlers in DATA contain another 263 instruction bytes.
+Remaining assembly including inline assembly totals 84,686 bytes (20.424%). Including unattributed ranges gives 86,208 bytes (20.791%). After excluding 5,382 bytes of tables and alignment, 79,304 bytes (19.126%) are assembly instructions in CODE. This includes 768 bytes of indexed interrupt thunks. The two real-mode handlers in DATA contain another 263 instruction bytes.
 
-The [component inventory](BINARY-DEPENDENCIES.md#component-inventory) groups the 79,494 instruction bytes by next step. The totals refer to the current implementation. Alternative vendor and engine inputs earn no credit here.
+The [component inventory](BINARY-DEPENDENCIES.md#component-inventory) groups the 79,304 instruction bytes by next step. The totals refer to the current implementation. Alternative vendor and engine inputs earn no credit here.
 
 | Assembly work | CODE bytes |
 | --- | ---: |
-| Review Fate code for C restoration | 12,167 |
+| Review Fate code for C restoration | 11,977 |
 | Review Build C-origin modules for source restoration | 27,444 |
 | Qualify historical library members | 15,538 |
 | Identify the provider before rewriting | 17,122 |
 | Preserve supported original assembly | 7,221 |
 | Investigate origin | 2 |
 
-Since the audit at `2195367`, 3,847 fewer measured inline bytes and 51,994 fewer standalone bytes remain. These net changes include attribution updates.
+Since the audit at `2195367`, 4,037 fewer measured inline bytes and 51,994 fewer standalone bytes remain. These net changes include attribution updates.
+
+The [spawn position search](../src/fate/find_spawn_position.c) matches all 507 bytes under Watcom 10.0a and 10.5. C now handles sector selection, bounds, centroid division, the call to `pushmove` and all loop branches. The Build `mulscale16` operation accounts for six inline bytes, down from 196 inline bytes in the function. Its [nine scenarios](../tools/check_find_spawn_position.py) exercise the original, compiled and relocated bodies, including the final retry and signed integer wrap.
 
 The [sequence and sprite diagnostics](../src/fate/sequence_messages.c) occupy 384 initialized DATA bytes. Ten named C arrays replace 166 bytes of standalone strings and 218 bytes of residual strings and padding. Nine CODE objects each refer to their expected messages. This change affects no CODE counts.
 
