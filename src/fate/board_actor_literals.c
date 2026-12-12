@@ -1,5 +1,5 @@
 /* Literal actor fields in startup order. The enclosing initializer supplies
- * EDX at each store. The standalone compilation recomputes the same index. */
+ * the slot in AX or EBX. Each selected range computes EDX and stores one field. */
 enum { ACTOR_SLOTS = 501 };
 typedef struct { long x, y, parameter_one, parameter_two; } Destination;
 typedef struct { short first, next; } Waypoint;
@@ -7,15 +7,26 @@ extern Destination startup_actor_destinations[ACTOR_SLOTS];
 extern long startup_saved_actor_positions[3 * ACTOR_SLOTS];
 extern Waypoint startup_actor_waypoints[ACTOR_SLOTS];
 
+extern short slot_in_ax(short);
+#pragma aux slot_in_ax = parm [ax] value [ax] modify exact [];
+extern long slot_in_ebx(long);
+#pragma aux slot_in_ebx = parm [ebx] value [ebx] modify exact [];
+extern long slot_value(void);
+#pragma aux slot_value = value [ebx] modify exact [];
 extern long row_index(long);
 #pragma aux row_index = parm [edx] value [edx] modify exact [];
-#define POSITION(slot, axis, value) \
-    ((volatile long *)startup_saved_actor_positions)[row_index(3L * (slot)) + (axis)] = (value)
+/* A saved position occupies three consecutive longs. */
+#define POSITION(slot, axis, value) do { \
+    long index = row_index(slot_in_ebx(slot)); \
+    index = row_index(index << 2); \
+    index = row_index(index - slot_value()); \
+    ((volatile long *)startup_saved_actor_positions)[index + (axis)] = (value); \
+} while (0)
 #define DESTINATION(slot, field, value) \
     ((volatile Destination *)((char *)&startup_actor_destinations + \
-        row_index(sizeof(Destination) * (slot))))->field = (value)
+        row_index(sizeof(Destination) * (long)slot_in_ax(slot))))->field = (value)
 #define WAYPOINT(slot, value) \
-    ((volatile Waypoint *)startup_actor_waypoints)[row_index(slot)].first = (value)
+    ((volatile Waypoint *)startup_actor_waypoints)[row_index((long)slot_in_ax(slot))].first = (value)
 
 void board_actor_literal_context(void)
 {

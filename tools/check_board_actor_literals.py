@@ -5,7 +5,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-from unicorn.x86_const import UC_X86_REG_EDX
+from unicorn.x86_const import UC_X86_REG_EAX, UC_X86_REG_EBX, UC_X86_REG_EDX
 
 import bind_board_actor as group
 import check_board_actor_groups as base
@@ -47,13 +47,17 @@ def main():
     assert len(bindings) == len(phases)
     expected = []
     live = {}
+    inputs = {}
     total = 0
     for row in phases:
         addr, slot = row['address'], row['slot']
         field, stride, index, width = FIELDS[row['field']]
-        assert 0 <= slot < 501 and addr not in live
-        live[addr] = slot * index
-        site = 4 if width == 2 else 3 if stride == 12 else 2
+        prefix = 3 if width == 2 else 7 if stride == 12 else 6
+        assert 0 <= slot < 501 and addr not in inputs
+        assert row['store'] == addr + prefix
+        inputs[addr] = (UC_X86_REG_EBX, 0xffffffff, slot) if stride == 12 else (UC_X86_REG_EAX, 0xffff, slot)
+        live[row['store']] = slot * index
+        site = prefix + (4 if width == 2 else 3 if stride == 12 else 2)
         size = site + 4 + width
         raw, data = v.bind_leaf_details(blob, row['symbol'], v.DATA_OFFSETS, address=addr)
         assert data == {site: field} and len(raw) == size
@@ -63,7 +67,7 @@ def main():
         assert natural[row['begin']:row['end']] == original[addr:addr+size]
         expected.append((DS + field + stride*slot, width, row['value'] % (1 << (8*width))))
         total += size
-    assert total == 1040
+    assert total == 1661
     _, placed, _ = base.bind_production(exe, args.build)
     begin = group.LAYOUT['original_address']
     size = group.LAYOUT['original_size']
@@ -74,19 +78,29 @@ def main():
         for where, width, value in expected:
             model[where-DS:where-DS+width] = value.to_bytes(width, 'little')
         result = base.execute(memory, regs, flags, natural, 0x50000, function=True, full=True)
-        assert result[:5] == (bytes(model), expected, regs, flags, 4)
+        # The private C context saves EBX and EDX. EAX holds the final slot.
+        # Its last SHL by four defines CF, ZF, SF and PF. AF and OF are undefined.
+        assert phases[-1]['slot'] == 189 and phases[-1]['field'] == 'y'
+        assert result[:3] == (bytes(model), expected, (189, *regs[1:]))
+        assert result[4] == 8
+        assert result[3] & 0xc5 == 0  # 189 << 4 is positive, with odd low-byte parity.
+        assert (result[3] ^ flags) & ~0x8d5 == 0
         results = []
         for body in (original[begin:begin+size], placed):
-            seen = []
+            seen, entries = [], []
 
             def watch(cpu, address):
+                if address in inputs:
+                    register, mask, slot = inputs[address]
+                    assert cpu.reg_read(register) & mask == slot
+                    entries.append(address)
                 if address in live:
                     assert cpu.reg_read(UC_X86_REG_EDX) == live[address]
                     seen.append(address)
 
             results.append(base.execute(memory, regs, flags, body, begin, function=True,
                                         full=True, watch=watch))
-            assert seen == list(live)
+            assert entries == list(inputs) and seen == list(live)
         assert results[0] == results[1] and len(results[0][1]) == 3079
         cases.append(dict(seed=seed, flags=flags, writes=len(results[0][1])))
 
