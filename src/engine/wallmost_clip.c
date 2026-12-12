@@ -1,4 +1,14 @@
 /* Build Engine & Tools copyright (c) 1993-1997 Ken Silverman. See BUILDLIC.TXT. */
+/* The clipping continuations reuse the projection frame. Watcom 10.5
+ * addresses the first field at ESP+0 on these non-returning entries.
+ * Scratch slots now carry intersection coordinates instead of slopes. */
+struct wall_slots {
+    long output, left_height, top_right, spare3[2];
+    long width, top_left, top_flags, bottom_left, right_depth;
+    long bottom_right, spare11, left_depth, spare13, right_height;
+    long spare15[4], intersection_height, right_column, left_column;
+    long intersection_depth, spare23[3], clip_flags, height;
+};
 extern long globalhoriz, view_height, viewingrange_scaled;
 extern long xb1[], xb2[], yb1[], yb2[];
 
@@ -6,13 +16,13 @@ extern long xb1[], xb2[], yb1[], yb2[];
 
 /* The paths below share the register save and clipping coordinates. */
 extern void wallmost_fill_clipped(void);
-extern void wallmost_check_bottom(void);
-extern void wallmost_clip_top(void);
+extern void wallmost_check_bottom(volatile struct wall_slots slots);
+extern void wallmost_clip_top(volatile struct wall_slots slots);
 extern void wallmost_fill_top(void);
-extern void wallmost_clip_bottom(void);
+extern void wallmost_clip_bottom(volatile struct wall_slots slots);
 extern void wallmost_fill_bottom(void);
-extern void wallmost_interpolate(void);
-extern void wallmost_read_flags(void);
+extern void wallmost_interpolate(volatile struct wall_slots slots);
+extern void wallmost_read_flags(volatile struct wall_slots slots);
 extern void wallmost_restore(void);
 
 extern long from_ax(void);
@@ -107,22 +117,19 @@ void wallmost_fill_clipped(void)
     finish_fully_clipped_wall();
 }
 
-extern void read_bottom_clip_flags(void);
-#pragma aux read_bottom_clip_flags = "mov eax, dword ptr [esp + 0x68]" modify exact [eax];
-
 extern void select_full_height_destination(void);
 #pragma aux select_full_height_destination = "mov edi, ebx" modify exact [eax edi];
 
 extern void fill_bottom_clipped_wall(void);
-#pragma aux fill_bottom_clipped_wall = "db 0ebh, 9eh" /* marker-rel8 -10,-9 */ aborts modify exact [];
+#pragma aux fill_bottom_clipped_wall = "db 0ebh, 9eh" /* marker-rel8 -9,-8 */ aborts modify exact [];
 
-void wallmost_check_bottom(void);
-#pragma aux wallmost_check_bottom aborts;
+void wallmost_check_bottom(volatile struct wall_slots slots);
+#pragma aux wallmost_check_bottom parm caller [] aborts;
 
-void wallmost_check_bottom(void)
+void wallmost_check_bottom(volatile struct wall_slots slots)
 {
     /* Use the full pixel height when both ends are below the viewport. */
-    read_bottom_clip_flags();
+    in_ax(slots.clip_flags);
     in_ax(from_ax() & 0xc);
     if (from_ax() == 0xc) {
         in_ax(view_height);
@@ -144,20 +151,8 @@ extern void divide_top_clip_fraction(void);
 extern void read_top_height_difference(void);
 #pragma aux read_top_height_difference = "mov dword ptr [esp + 0x58], edx" "mov eax, esi" "sub eax, dword ptr [esp + 0x6c]" modify exact [edx eax];
 
-extern void read_second_top_height(void);
-#pragma aux read_second_top_height = "mov edx, dword ptr [esp + 0x6c]" modify exact [eax edx];
-
-extern void save_top_intersection(void);
-#pragma aux save_top_intersection = "mov dword ptr [esp + 0x4c], edx" "mov dword ptr [esp + 0x14], eax" modify exact [eax edx];
-
-extern void read_top_intersection_depth(void);
-#pragma aux read_top_intersection_depth = "mov ecx, dword ptr [esp + 0x58]" modify exact [ecx];
-
 extern void project_top_intersection(void);
 #pragma aux project_top_intersection = "mov ebx, dword ptr [esp + 0x14]" "imul ebx" "idiv ecx" modify exact [eax ebx edx];
-
-extern void read_top_clip_edge(void);
-#pragma aux read_top_clip_edge = "mov edx, dword ptr [esp + 0x1c]" modify exact [edx];
 
 extern void adjust_top_right_boundary(void);
 #pragma aux adjust_top_right_boundary = "cmp edx, 2" "db 75h, 2bh" /* marker-rel8 +4 */ "cmp eax, ecx" "jl branch_6cf" "mov esi, dword ptr [esp + 0x4c]" \
@@ -181,10 +176,10 @@ extern void adjust_top_left_boundary(void);
 extern void locate_top_left_clip(void);
 #pragma aux locate_top_left_clip = "add edi, dword ptr [esp]" modify exact [edi];
 
-void wallmost_clip_top(void);
-#pragma aux wallmost_clip_top aborts;
+void wallmost_clip_top(volatile struct wall_slots slots);
+#pragma aux wallmost_clip_top parm caller [] aborts;
 
-void wallmost_clip_top(void)
+void wallmost_clip_top(volatile struct wall_slots slots)
 {
     /* Intersect the sloped edge with the top clip plane and trim the output range. */
     read_top_boundary();
@@ -204,19 +199,20 @@ void wallmost_clip_top(void)
     in_dx(from_dx() + from_ax());
     read_top_height_difference();
     in_ax(scale30(from_ax(), from_bx()));
-    read_second_top_height();
+    in_dx(slots.height);
     in_bx(AT_BYTE_OFFSET(xb1, from_di()));
     in_dx(from_dx() + from_ax());
     in_ax(AT_BYTE_OFFSET(xb2, from_di()));
     in_ax(from_ax() - from_bx());
-    save_top_intersection();
+    slots.intersection_height = from_dx();
+    slots.width = from_ax();
     in_bx(from_cx());
     in_ax(AT_BYTE_OFFSET(yb1, from_di()));
-    read_top_intersection_depth();
+    in_cx(slots.intersection_depth);
     in_ax(scale30(from_ax(), from_bx()));
     project_top_intersection();
     in_cx(AT_BYTE_OFFSET(xb1, from_di()));
-    read_top_clip_edge();
+    in_dx(slots.top_flags);
     in_ax(from_ax() + from_cx());
     adjust_top_right_boundary();
     in_cx(xb2[from_bp()]);
@@ -254,27 +250,6 @@ extern void read_bottom_boundary(void);
 extern void divide_bottom_clip_fraction(void);
 #pragma aux divide_bottom_clip_fraction = "mov edx, eax" "sar edx, 2" "shl eax, 0x1e" "idiv ebx" modify exact [eax edx];
 
-extern void read_first_bottom_height(void);
-#pragma aux read_first_bottom_height = "mov ebx, dword ptr [esp + 0x38]" modify exact [ebx];
-
-extern void read_second_bottom_height(void);
-#pragma aux read_second_bottom_height = "mov eax, dword ptr [esp + 4]" modify exact [eax];
-
-extern void save_bottom_intersection_depth(void);
-#pragma aux save_bottom_intersection_depth = "mov dword ptr [esp + 0x58], edx" modify exact [eax edx];
-
-extern void read_first_height_for_projection(void);
-#pragma aux read_first_height_for_projection = "mov edx, dword ptr [esp + 0x38]" modify exact [edx];
-
-extern void save_bottom_intersection_height(void);
-#pragma aux save_bottom_intersection_height = "mov dword ptr [esp + 0x4c], edx" modify exact [eax edx];
-
-extern void save_bottom_span_width(void);
-#pragma aux save_bottom_span_width = "mov dword ptr [esp + 0x14], eax" modify exact [eax];
-
-extern void read_bottom_intersection_depth(void);
-#pragma aux read_bottom_intersection_depth = "mov ecx, dword ptr [esp + 0x58]" modify exact [ecx];
-
 extern void project_bottom_intersection(void);
 #pragma aux project_bottom_intersection = "mov ebx, dword ptr [esp + 0x14]" "imul ebx" "idiv ecx" "mov edx, dword ptr [esp + 0x68]" modify exact [eax ebx edx];
 
@@ -296,10 +271,10 @@ extern void adjust_bottom_left_boundary(void);
 extern void load_bottom_left_output(void);
 #pragma aux load_bottom_left_output = "mov ebp, dword ptr [esp]" "sub eax, ebx" modify exact [eax];
 
-void wallmost_clip_bottom(void);
-#pragma aux wallmost_clip_bottom aborts;
+void wallmost_clip_bottom(volatile struct wall_slots slots);
+#pragma aux wallmost_clip_bottom parm caller [] aborts;
 
-void wallmost_clip_bottom(void)
+void wallmost_clip_bottom(volatile struct wall_slots slots)
 {
     /* Intersect the sloped edge with the bottom clip plane and trim the output range. */
     read_bottom_boundary();
@@ -318,22 +293,22 @@ void wallmost_clip_bottom(void)
     in_ax(from_ax() - from_dx());
     in_ax(scale30(from_ax(), from_bx()));
     in_dx(AT_BYTE_OFFSET(yb2, from_di()));
-    read_first_bottom_height();
+    in_bx(slots.right_height);
     in_dx(from_dx() + from_ax());
-    read_second_bottom_height();
+    in_ax(slots.left_height);
     in_ax(from_ax() - from_bx());
     in_bx(from_cx());
-    save_bottom_intersection_depth();
+    slots.intersection_depth = from_dx();
     in_ax(scale30(from_ax(), from_bx()));
-    read_first_height_for_projection();
+    in_dx(slots.right_height);
     in_dx(from_dx() + from_ax());
-    save_bottom_intersection_height();
+    slots.intersection_height = from_dx();
     in_ax(AT_BYTE_OFFSET(xb2, from_di()));
     in_dx(AT_BYTE_OFFSET(xb1, from_di()));
     in_ax(from_ax() - from_dx());
-    save_bottom_span_width();
+    slots.width = from_ax();
     in_ax(AT_BYTE_OFFSET(yb1, from_di()));
-    read_bottom_intersection_depth();
+    in_cx(slots.intersection_depth);
     in_ax(scale30(from_ax(), from_bx()));
     project_bottom_intersection();
     in_bx(AT_BYTE_OFFSET(xb1, from_di()));
@@ -356,6 +331,7 @@ void wallmost_clip_bottom(void)
     in_di(view_height);
     in_bx(xb1[from_bp()]);
     load_bottom_left_output();
+    in_dx(from_dx());
     in_dx((unsigned long)from_dx() << 16);
     in_ax(from_ax() * 2);
     in_dx(from_dx() + from_di());
@@ -374,17 +350,11 @@ void wallmost_fill_bottom(void)
     FILL_CLIPPED_COLUMNS();
 }
 
-extern void read_projection_start(void);
-#pragma aux read_projection_start = "mov ecx, dword ptr [esp + 0x24]" "mov eax, dword ptr [esp + 0x6c]" modify exact [eax ecx];
-
 extern void project_right_endpoint(void);
 #pragma aux project_right_endpoint = "imul ebx" "idiv ecx" "mov ecx, dword ptr [esp + 0x30]" modify exact [eax ecx edx];
 
 extern void project_left_endpoint(void);
 #pragma aux project_left_endpoint = "imul ebx" "idiv ecx" "mov ecx, dword ptr [esp + 0x50]" modify exact [eax ecx edx];
-
-extern void read_left_column(void);
-#pragma aux read_left_column = "mov eax, dword ptr [esp + 0x54]" modify exact [eax];
 
 extern void compute_column_step(void);
 #pragma aux compute_column_step = "mov eax, edx" "sar edx, 0x1f" "idiv ecx" "mov ebp, dword ptr [esp + 0x54]" "add ebp, ebp" \
@@ -425,13 +395,14 @@ extern void clamp_right_endpoint(void);
 #pragma aux clamp_right_endpoint = "movsx edx, word ptr [eax]" "cmp edx, ebx" "db 7eh, 0ah" /* marker-rel8 0,+1 */ "mov dx, word ptr [view_height]" \
     "mov word ptr [eax], dx" modify exact [eax edx];
 
-void wallmost_interpolate(void);
-#pragma aux wallmost_interpolate aborts;
+void wallmost_interpolate(volatile struct wall_slots slots);
+#pragma aux wallmost_interpolate parm caller [] aborts;
 
-void wallmost_interpolate(void)
+void wallmost_interpolate(volatile struct wall_slots slots)
 {
     /* Interpolate sloped projected screen heights and clamp the endpoint columns. */
-    read_projection_start();
+    in_cx(slots.right_depth);
+    in_ax(slots.height);
     in_bx(viewingrange_scaled);
     project_right_endpoint();
     in_bx(viewingrange_scaled);
@@ -440,7 +411,7 @@ void wallmost_interpolate(void)
     in_di((unsigned long)from_di() << 4);
     project_left_endpoint();
     in_dx(from_ax());
-    read_left_column();
+    in_ax(slots.left_column);
     in_dx((unsigned long)from_dx() << 4);
     in_cx(from_cx() - from_ax());
     in_dx(from_dx() - from_di());
@@ -490,16 +461,13 @@ void wallmost_interpolate(void)
     clamp_right_endpoint();
 }
 
-extern void read_clip_flags(void);
-#pragma aux read_clip_flags = "mov eax, dword ptr [esp + 0x68]" modify exact [eax];
+void wallmost_read_flags(volatile struct wall_slots slots);
+#pragma aux wallmost_read_flags parm caller [] aborts;
 
-void wallmost_read_flags(void);
-#pragma aux wallmost_read_flags aborts;
-
-void wallmost_read_flags(void)
+void wallmost_read_flags(volatile struct wall_slots slots)
 {
     /* Return the viewport clipping flags. */
-    read_clip_flags();
+    in_ax(slots.clip_flags);
 }
 
 extern void restore_wall_projection_frame(void);
