@@ -362,6 +362,7 @@ OBJECT_NAMES['run_load_game_menu_'] = 'loadmenu'
 OBJECT_NAMES['getceilzofslope_'] = 'slphgt'
 OBJECT_NAMES['getflorzofslope_'] = 'slphgt'
 OBJECT_NAMES['parse_startup_arguments_'] = 'launch'
+OBJECT_NAMES['activate_sector_'] = 'actsect'
 OBJECT_NAMES['lintersect_'] = 'linterc'
 OBJECT_NAMES['shutdown_video_engine_'] = 'vidshut'
 OBJECT_NAMES['readpixel16_'] = 'readpix'
@@ -6927,6 +6928,7 @@ GROUPS = {
     'loadmenu': (431, ('run_load_game_menu_',)),
     'slphgt': (522, ('getceilzofslope_', 'getflorzofslope_')),
     'launch': (197, ('parse_startup_arguments_',)),
+    'actsect': (173, ('activate_sector_',)),
     'linterc': (271, ('lintersect_',)),
     'vidshut': (236, ('shutdown_video_engine_',)),
     'readpix': (213, ('readpixel16_',)),

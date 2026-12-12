@@ -975,6 +975,7 @@ LEAVES['save_build_map_'] = (0x6f71a, 378)
 LEAVES['load_build_map_'] = (0x6f589, 401)
 LEAVES['getceilzofslope_'] = (0x83470, 261)
 LEAVES['getflorzofslope_'] = (0x83575, 261)
+LEAVES['activate_sector_'] = (0x4dd10, 173)
 LEAVES['lintersect_'] = (0x77c1d, 271)
 LEAVES['shutdown_video_engine_'] = (0x70990, 236)
 LEAVES['readpixel16_'] = (0x71893, 213)
@@ -2959,6 +2960,7 @@ FUNCTION_ADDRESSES.update({
     'print_command_line_help_': 0x374b8,
     'strtok_': 0x62fdd,
     'strstr_': 0x62f1b,
+    'activation_return_': 0x2930d,
     'finish_lintersect_': 0x51fbb,
     'finish_video_shutdown_': 0x4abbe,
     'shutdown_video_backend_': 0x4476c,

@@ -1,6 +1,6 @@
 ; Activate a registered sector using its tag, wall bounds and animation state.
 BITS 32
-ORG 0x28710
+ORG 0x287bd
 
 activation_state_504 equ 0x504
 left_icon equ 0x2038
@@ -15,79 +15,20 @@ play_sound equ 0x34f79
 select_item equ 0x380d8
 neighbor_sector_at_z equ 0x50c63
 interpolation_hook equ 0x562e5
-activation_state_7499c equ 0x7499c
-activation_state_749a0 equ 0x749a0
-level_sector_ids equ 0x7639c
 level_sector_active equ 0x7639e
-activation_state_7aa3c equ 0x7aa3c
 current_board equ 0x7f87e
 activation_state_2310a0 equ 0x2310a0
 activation_state_2310a4 equ 0x2310a4
 activation_state_2310a8 equ 0x2310a8
 activation_state_2310ba equ 0x2310ba
 sector_wall_start equ 0x27c3a0
-sector_wall_count equ 0x27c3a2
 activation_state_27c3a4 equ 0x27c3a4
 sector_floor_z equ 0x27c3a8
-sector_lotag equ 0x27c3c2
-sector_hitag equ 0x27c3c4
 
-activate_sector:
-    push ebx
-    push ecx
-    push edx
-    push esi
-    push edi
-    push ebp
-    sub esp, 0x34
-    push eax
-    movsx edx, ax
-    mov eax, edx
-    shl eax, byte 0x2
-    add eax, edx
-    movsx edi, word [nosplit eax*8 + sector_lotag]
-    mov ax, [nosplit eax*8 + sector_hitag]
-    mov edx, 0x1
-    xor ah, ah
-    mov [esp + 0x34], edx
-    mov [esp + 0x30], eax
-    jmp short .check_registered_sector_index
-
-.inspect_registered_sector:
-    mov edx, eax
-    movsx ebx, bx
-    shl edx, byte 0x7
-    mov esi, ebx
-    mov dx, [edx + esi*4 + level_sector_ids]
-    mov esi, [esp]
-    cmp dx, si
-    jz short .read_registered_sector
-    inc dword [esp + 0x34]
-
-.check_registered_sector_index:
-    movsx eax, byte [current_board]
-    mov ebx, [esp + 0x34]
-    cmp bx, [nosplit eax*2 + activation_state_7aa3c]
-    jng short .inspect_registered_sector
-    jmp near .return
-
-.read_registered_sector:
-    movsx esi, si
-    mov edx, esi
-    shl edx, byte 0x2
-    add edx, esi
-    mov si, [nosplit edx*8 + sector_wall_start]
-    mov [esp + 0x2c], esi
-    add si, [nosplit edx*8 + sector_wall_count]
-    mov edx, ebx
-    shl eax, byte 0x8
-    shl edx, byte 0x3
-    add edx, eax
-    mov eax, [edx + activation_state_7499c]
-    mov [esp + 0xc], eax
-    mov eax, [edx + activation_state_749a0]
-    mov [esp + 0x28], esi
-    mov [esp + 0x8], eax
+; The C registration loop falls through with EDI holding the signed
+; lotag and ESP pointing at its 56-byte frame. Its miss path jumps
+; directly to .return. Both paths share the register restore below.
+dispatch_sector_tag:
     cmp edi, 0x10
     jc short .branch_28818
     jna near .branch_288c1
