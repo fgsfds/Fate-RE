@@ -33689,3 +33689,15 @@ for _symbol, _address, _public, _unit in _sounds.placements():
             _prefix + 2: ('_sprite_y', False), _prefix + 8: ('_sprite_x', False),
             _prefix + 13: ('random_value_', True),
         }
+
+import actor_action_distances as _distances
+for _symbol, _address, _length, _public, _unit in _distances.placements():
+    LEAVES[_symbol] = (_address + 0x25600, _length)
+    LEAF_CODE_SLICES[_symbol] = (_public, 0, _length, _length + 1)
+    _prefix = _length - 16
+    _axis = 'y' if _public == 'action_distance_y_' else 'x'
+    LEAF_CONTEXT_FIXUPS[_public] = {
+        _prefix + 1: ('_player_' + _axis, False),
+        _prefix + 7: ('_sprite_' + _axis, False),
+        _prefix + 12: ('absolute_long_', True),
+    }

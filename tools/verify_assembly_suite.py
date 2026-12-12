@@ -7672,25 +7672,32 @@ for _symbol, _address, _size, _c_start in ACTOR_COMMON_REUSED_SPANS:
 
 
 # Keep the complete NASM reference for both profiles. Only the gaps between
-# independently bound sound choices and playback calls enter the final link.
+# independently bound distance checks, sound choices and playback calls enter the final link.
 import actor_profile_sounds as _sounds
+import actor_action_distances as _distances
 
 
-def _split_profile_sounds(profile, mode, base, expected_size):
+def _split_profile_operations(profile, mode, base, expected_size):
     index = next(i for i, row in enumerate(ROUTINES) if row[3] == base)
     name, source, filename, address, length, fields = ROUTINES[index]
     if not name.startswith(f'update_actor_profile_{profile}_mode_{mode}') or length != expected_size:
-        raise ValueError('Actor sound assembly extent changed')
+        raise ValueError('Actor assembly extent changed')
     sites = DATA_POINTER_SITES.pop(name)
     offset, total = GROUP_SLICES.pop(name, (0, length))
+    cuts = [(at, _sounds.size(public)) for at, public in _sounds.choices(mode)]
+    for owner, x, y in _distances.PATHS:
+        if base <= x < base + length and not base <= owner < x < y < base + length:
+            raise ValueError('Actor distance pair crosses its owner')
+    cuts.extend((at - base, size) for _, at, size, _, _ in _distances.placements()
+                if base <= at < base + length)
     retained = []
     cursor = 0
-    for start, public in (*_sounds.choices(mode), (length, None)):
-        end = start + (_sounds.size(public) if public else 0)
+    for start, count in sorted(cuts) + [(length, 0)]:
+        end = start + count
         if not cursor <= start <= end <= length:
-            raise ValueError('Overlapping actor sound placements')
+            raise ValueError('Overlapping actor placements')
         if any(site < bound < site + 4 for site in fields for bound in (start, end)):
-            raise ValueError('Actor sound split crosses an LE pointer')
+            raise ValueError('Actor split crosses an LE pointer')
         if cursor < start:
             symbol = f'mode_{mode}_{profile}_retained_{cursor:x}'
             pointers = {k - cursor: v for k, v in fields.items() if cursor <= k < start}
@@ -7702,7 +7709,8 @@ def _split_profile_sounds(profile, mode, base, expected_size):
 
 
 for _owner in _sounds.OWNERS:
-    _split_profile_sounds(*_owner)
+    _split_profile_operations(*_owner)
+
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

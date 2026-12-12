@@ -8225,6 +8225,13 @@ for _unit, (_size, _layout) in _sounds.LAYOUT.items():
     GROUPS[_unit] = (_size, ())
     COMPILER_GROUP_PUBLIC_LAYOUTS[_unit] = _layout
 
+import actor_action_distances as _distances
+for _symbol, _, _, _, _unit in _distances.placements():
+    OBJECT_NAMES[_symbol] = _unit
+for _unit, (_size, _layout) in _distances.LAYOUT.items():
+    GROUPS[_unit] = (_size, ())
+    COMPILER_GROUP_PUBLIC_LAYOUTS[_unit] = _layout
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

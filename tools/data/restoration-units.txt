@@ -1073,3 +1073,5 @@ fate/actor_profile_sounds m5sight /4r /s /or /bt=dos /dSIGHT_SOUND=1
 fate/actor_profile_sounds m5act /4r /s /or /bt=dos
 fate/actor_profile_sounds sndstk /4r /s /or /bt=dos /dSTACK_SOUND=1
 fate/actor_profile_sounds sndalt /4r /s /or /bt=dos /dALT_INDEX_SOUND=1
+fate/actor_action_distances actdist /4r /s /or /bt=dos
+fate/actor_action_distances actdsts /4r /s /or /bt=dos /dSTACK_INDEX=1

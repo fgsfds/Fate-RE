@@ -1,0 +1,93 @@
+"""Compare both distance computations through the original action gates."""
+import argparse
+from pathlib import Path
+from struct import pack
+
+from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE
+from unicorn import x86_const as reg
+
+from actor_action_distances import PATHS, placements
+from check_start_hook import DS, image
+from le_fixups import read_le_fixups
+from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES, bind_leaf_details, verify_leaf_relocations
+
+RETURNS = (0x17113, 0x1777b, 0x17da0, 0x183c5, 0x18a2e, 0x190a2, 0x196aa)
+STACK, ABS = 0x3ff000, 0x602c3
+MASK = 0xffffffff
+
+
+def magnitude(value):
+    wrapped = (value + 0x80000000) % (1 << 32) - 0x80000000
+    return wrapped if wrapped == -0x80000000 else abs(wrapped)
+
+
+def exercise(memory):
+    cpu = Uc(UC_ARCH_X86, UC_MODE_32)
+    cpu.mem_map(0, 0x400000)
+    cpu.mem_write(ABS, bytes(memory[ABS:ABS + 7]))
+    calls = []
+
+    def record(machine, address, size, data):
+        calls.append(machine.reg_read(reg.UC_X86_REG_EAX))
+
+    cpu.hook_add(UC_HOOK_CODE, record, begin=ABS, end=ABS)
+    for number, (_, x, y) in enumerate(PATHS):
+        end = y + 27
+        limit = 4000 if number % 2 else 3000
+        reject = RETURNS[number // 2]
+        cpu.mem_write(x, bytes(memory[x:end]))
+        index = number + 31
+        stacked = number in (0, 1, 10, 11, 12, 13)
+        di = 0xaaaa0000 | (index + 1 if stacked else index)
+        frame = pack('<III', 9, 0x55550000 | (index if stacked else index + 1), 11)
+        sx, sy = 0x7ffffff3, 0x80000011
+        cpu.mem_write(DS + 0x2040a0 + index * 44, pack('<II', sx, sy))
+        for dx, dy in ((0, 0), (limit, -limit), (-limit, limit), (limit + 1, 0),
+                       (-limit - 1, 1), (1, limit + 1), (-2, -limit - 1),
+                       (-0x80000000, 1), (4, -0x80000000)):
+            calls.clear()
+            cpu.mem_write(DS + 0x5ad9c, pack('<I', (sx + dx) & MASK))
+            cpu.mem_write(DS + 0x5ad5c, pack('<I', (sy + dy) & MASK))
+            cpu.mem_write(STACK, frame)
+            cpu.reg_write(reg.UC_X86_REG_ESP, STACK)
+            cpu.reg_write(reg.UC_X86_REG_EDI, di)
+            cpu.reg_write(reg.UC_X86_REG_EDX, 0x123456)
+            early = magnitude(dx) > limit
+            target = reject if early or magnitude(dy) > limit else end
+            cpu.emu_start(x, target, count=32)
+            assert cpu.reg_read(reg.UC_X86_REG_EIP) == target
+            assert calls == ([dx & MASK] if early else [dx & MASK, dy & MASK])
+            assert cpu.reg_read(reg.UC_X86_REG_EAX) == (magnitude(dx if early else dy) & MASK)
+            assert cpu.reg_read(reg.UC_X86_REG_EDX) == index * 44
+            assert cpu.reg_read(reg.UC_X86_REG_EDI) == di
+            assert cpu.reg_read(reg.UC_X86_REG_ESP) == STACK and cpu.mem_read(STACK, len(frame)) == frame
+
+
+def check(exe, build):
+    original = image(exe)
+    restored = bytearray(original)
+    pointers = read_le_fixups(exe)['pointers']
+    loaded = {name: DS + value for name, value in DATA_OFFSETS.items()}
+    total = sites = 0
+    for symbol, address, size, _, unit in placements():
+        blob = (build / (unit + '.obj')).read_bytes()
+        code, refs = bind_leaf_details(blob, symbol, DATA_OFFSETS, address=address, functions=FUNCTION_ADDRESSES)
+        start = address + 0x25600
+        assert len(code) == size and code == exe[start:start + size]
+        verify_leaf_relocations(code, refs, pointers, address)
+        live, _ = bind_leaf_details(blob, symbol, loaded, address=address, functions=FUNCTION_ADDRESSES)
+        restored[address:address + size] = live
+        total += size
+        sites += len(refs)
+    assert (total, sites) == (544, 56) and restored == original
+    exercise(original)
+    exercise(restored)
+    print('PASS: 544 exact bytes, 56 LE sites, 126 original and restored distance cases')
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('executable', type=Path)
+    parser.add_argument('build', type=Path)
+    args = parser.parse_args()
+    check(args.executable.read_bytes(), args.build)
