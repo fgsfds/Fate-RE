@@ -109922,7 +109922,7 @@
     {
       "symbol": "draw_screen_text_",
       "object": "scrntxt.obj",
-      "object_sha256": "c7aa2b943447cfe65d12d14679ddea499069b6715f1fe0d23266c0f746de1853",
+      "object_sha256": "d2bc8a0a7dea7624ddfe0c886e344fd2378783ed3a856f5547c75b31179f76c6",
       "sha256": "4cbe7753ea431bb858a65c9d290d11ca7c02182b5ac25e61166ab50f56c88763",
       "raw_offset": "0x7b6de",
       "loaded_address": "0x560de",

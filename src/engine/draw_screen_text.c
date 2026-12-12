@@ -1,29 +1,50 @@
 /* Build Engine & Tools copyright (c) 1993-1997 Ken Silverman. See BUILDLIC.TXT. */
 
+/* The frame starts at ESP after begin_screen_text. The two stack
+ * arguments follow the saved registers and return address. */
+struct screen_frame {
+    short background, padding;
+    long foreground, y;
+    long bits, mask;
+    unsigned char *font;
+    long index, width, x;
+    long saved_registers[3], return_address;
+    const unsigned char *text;
+    unsigned char small_font;
+};
+
 extern unsigned char chainstat, textfont[], smalltextfont[], pow2char[];
 extern long chainplace, draw_page_address, ylookup[], pow2long[];
 
 /* Preserve the coordinates and colors in the frame used by the shared return. */
 extern void begin_screen_text(long x, long y, long foreground, long background);
 #pragma aux begin_screen_text = "push esi" "push edi" "push ebp" "sub esp,18h" \
-    "push edx" "push ebx" "push ecx" "mov [esp+20h],eax" \
+    "push edx" "push ebx" "push ecx" \
     parm [eax] [edx] [ebx] [ecx] modify exact [];
-extern void select_screen_text_font(void);
-#pragma aux select_screen_text_font = "cmp byte ptr [esp+38h],0" "jz large_font" \
-    "mov ecx,offset smalltextfont" "mov esi,4" "mov [esp+14h],ecx" "mov [esp+1ch],esi" "jmp font_ready" \
-    "large_font:" "mov edx,offset textfont" "mov ebx,8" "mov [esp+14h],edx" "mov [esp+1ch],ebx" "font_ready:" \
-    modify exact [ebx ecx edx esi];
 extern void begin_planar_text(long port, long index);
-#pragma aux begin_planar_text = "xor ebp,ebp" "out dx,al" "mov [esp+18h],ebp" parm [edx] [eax] modify exact [];
-extern unsigned char next_planar_character(void);
-#pragma aux next_planar_character = "mov eax,[esp+34h]" "add eax,[esp+18h]" "mov bl,[eax]" \
-    value [bl] modify exact [eax ebx];
-extern long planar_glyph_y(unsigned char);
-#pragma aux planar_glyph_y = "mov ebp,[esp+14h]" "mov edi,[esp+8]" "mov esi,7" parm [al] value [edi] modify exact [eax edi esi];
+#pragma aux begin_planar_text = "xor ebp,ebp" "out dx,al" parm [edx] [eax] modify exact [];
 extern long select_planar_glyph(long offset, long scanline);
 #pragma aux select_planar_glyph = "add ebp,eax" parm [eax] [edi] value [edi] modify exact [];
-extern void begin_glyph_columns(void);
-#pragma aux begin_glyph_columns = "mov ebx,[esp+1ch]" modify exact [ebx];
+extern const unsigned char *text_cursor(const unsigned char *);
+#pragma aux text_cursor = parm [eax] value [eax] modify exact [eax];
+extern unsigned char planar_character(unsigned char);
+#pragma aux planar_character = parm [bl] value [bl] modify exact [bl];
+extern unsigned char linear_character(unsigned char);
+#pragma aux linear_character = parm [dh] value [dh] modify exact [dh];
+/* These bindings end the previous register lifetimes before the
+ * mask bytes are cleared or the linear row counter is initialized. */
+extern void column_bit(long);
+#pragma aux column_bit = parm [ecx] modify exact [edx];
+extern void linear_bit(long);
+#pragma aux linear_bit = parm [eax] modify exact [ecx edx];
+extern void row_origin(long);
+#pragma aux row_origin = parm [edx] modify exact [esi];
+extern long initial_index(void);
+#pragma aux initial_index = value [ebp] modify exact [];
+extern void load_font(unsigned char character);
+#pragma aux load_font = "mov ebp,[esp+14h]" parm [al] modify exact [eax];
+extern void add_glyph_offset(long);
+#pragma aux add_glyph_offset = "add ebp,eax" parm [eax] modify exact [];
 extern long get_eax(void);
 #pragma aux get_eax = value [eax] modify exact [];
 extern long put_eax(long);
@@ -48,16 +69,15 @@ extern long get_esi(void);
 #pragma aux get_esi = value [esi] modify exact [];
 extern long put_esi(long);
 #pragma aux put_esi = parm [esi] value [esi] modify exact [];
-extern void load_text_cursor(void);
-#pragma aux load_text_cursor = "mov eax,[esp+1ch]" "mov ecx,[esp+20h]" "mov esi,[esp+18h]" modify exact [eax ecx esi];
-extern void save_text_cursor(long x, long index);
-#pragma aux save_text_cursor = "mov [esp+20h],ecx" "mov [esp+18h],esi" parm [ecx] [esi] modify exact [];
 #define ADVANCE_CHARACTER() do { \
     long next_x, index; \
-    load_text_cursor(); \
+    put_eax(frame.width); \
+    put_ecx(frame.x); \
+    put_esi(frame.index); \
     next_x = put_ecx(get_ecx() + get_eax()); \
     index = put_esi(get_esi() + 1); \
-    save_text_cursor(next_x, index); \
+    frame.x = next_x; \
+    frame.index = index; \
 } while (0)
 #define PRECEDING_ROW() do { \
     long stride = put_eax(ylookup[1]); \
@@ -65,81 +85,59 @@ extern void save_text_cursor(long x, long index);
     put_edi(get_edi() - stride); \
 } while (0)
 
-extern long planar_font_shift(void);
-#pragma aux planar_font_shift = "xor eax,eax" "mov ecx,7" "mov al,[esp+38h]" value [eax] modify exact [eax ecx];
-/* The planar path saves the column mask and the glyph row separately.
- * Linear mode keeps them in CL and DL until the shared pixel test. */
-extern void clear_plane_bit(long);
-#pragma aux clear_plane_bit = "xor edx,edx" parm [ecx] modify exact [edx];
-extern void clear_linear_bit(long);
-#pragma aux clear_linear_bit = "xor ecx,ecx" "xor edx,edx" parm [eax] modify exact [ecx edx];
-extern void save_plane_bit(long);
-#pragma aux save_plane_bit = "mov [esp+10h],edx" parm [edx] modify exact [];
-extern long planar_pixel_origin(long);
-#pragma aux planar_pixel_origin = "mov [esp+0ch],edx" "mov edx,[esp+20h]" parm [edx] value [edx] modify exact [edx];
-extern void select_screen_byte(long offset);
-#pragma aux select_screen_byte = "lea ecx,[edi+eax*1]" parm [eax] modify exact [ecx];
-extern void planar_row_bits(void);
-#pragma aux planar_row_bits = "mov edx,[esp+0ch]" modify exact [edx];
-/* Select the VGA plane before writing an opaque or foreground pixel. */
-extern void plot_planar_text_pixel(void);
-#pragma aux plot_planar_text_pixel = "test [esp+10h],edx" "jz planar_background" \
-    "mov edx,3c5h" "mov eax,[eax+pow2long]" "out dx,al" "mov al,[esp+4]" "jmp planar_write" \
-    "planar_background:" "cmp word ptr [esp],0" "jl planar_skip" \
-    "mov edx,3c5h" "mov eax,[eax+pow2long]" "out dx,al" "mov al,[esp]" \
-    "planar_write:" "mov [ecx],al" "planar_skip:" modify exact [eax edx];
+/* The plane mask is indexed by byte offset into pow2long. */
+extern void select_plane(long port, long mask);
+#pragma aux select_plane = "out dx,al" parm [edx] [eax] modify exact [];
+extern unsigned char bind_al(unsigned char);
+#pragma aux bind_al = parm [al] value [al] modify exact [al];
+extern unsigned char bind_dl(unsigned char);
+#pragma aux bind_dl = parm [dl] value [dl] modify exact [dl];
 
-extern void begin_linear_text(void);
-#pragma aux begin_linear_text = "xor edi,edi" "mov [esp+18h],edi" modify exact [edi];
-extern unsigned char next_linear_character(void);
-#pragma aux next_linear_character = "mov eax,[esp+34h]" "add eax,[esp+18h]" "mov dh,[eax]" \
-    value [dh] modify exact [eax edx];
 extern unsigned char current_character(void);
 #pragma aux current_character = value [dh] modify exact [];
-extern long linear_glyph_x(unsigned char);
-#pragma aux linear_glyph_x = "mov ebp,[esp+14h]" "mov ebx,[esp+20h]" parm [al] value [ebx] modify exact [eax ebx];
-extern long linear_font_shift(long glyph, long shift);
-#pragma aux linear_font_shift = "mov dl,[esp+38h]" "add ebp,eax" parm [eax] [edx] value [edx] modify exact [edx];
-extern long linear_glyph_y(void);
-#pragma aux linear_glyph_y = "mov eax,[esp+8]" value [eax] modify exact [eax];
-extern void begin_linear_rows(long address);
-#pragma aux begin_linear_rows = "mov esi,7" parm [edx] modify exact [esi];
-extern long linear_pixel_shift(void);
-#pragma aux linear_pixel_shift = "xor eax,eax" "mov edx,7" "mov al,[esp+38h]" value [eax] modify exact [eax edx];
 extern void set_mask_bit(unsigned char);
 #pragma aux set_mask_bit = parm [cl] modify exact [cl];
 extern void set_row_bits(unsigned char);
 #pragma aux set_row_bits = parm [dl] modify exact [dl];
 extern unsigned char *active_glyph(void);
 #pragma aux active_glyph = value [ebp] modify exact [];
-extern void select_linear_pixel(void);
-#pragma aux select_linear_pixel = "lea eax,[edi+ebx*1]" modify exact [eax];
-/* Foreground and opaque background share a single byte store. */
-extern void plot_linear_text_pixel(void);
-#pragma aux plot_linear_text_pixel = "test edx,ecx" "jz linear_background" \
-    "mov dl,[esp+4]" "jmp linear_write" "linear_background:" "cmp word ptr [esp],0" \
-    "jl linear_skip" "mov dl,[esp]" "linear_write:" "mov [eax],dl" "linear_skip:" modify exact [edx];
 extern void drop_text_frame(void);
 #pragma aux drop_text_frame = "add esp,24h" modify exact [];
 extern void finish_screen_text(void);
 #pragma aux finish_screen_text aborts modify exact [];
-#pragma aux draw_screen_text modify exact [eax ebx ecx edx esi edi];
+#pragma aux draw_screen_text parm caller [eax] [edx] [ebx] [ecx] aborts modify exact [eax ebx ecx edx esi edi];
 
 void draw_screen_text(long x, long y, long foreground, long background,
-                      const char *text, int small_font)
+                      volatile struct screen_frame frame)
 {
     begin_screen_text(x, y, foreground, background);
-    select_screen_text_font();
+    frame.x = get_eax();
+    if (frame.small_font) {
+        long font = put_ecx((long)smalltextfont);
+        long width = put_esi(4);
+        frame.font = (unsigned char *)font;
+        frame.width = width;
+    } else {
+        long font = put_edx((long)textfont);
+        long width = put_ebx(8);
+        frame.font = (unsigned char *)font;
+        frame.width = width;
+    }
 
     if (!chainstat)
         goto linear;
     /* Select the VGA sequencer map mask register for planar writes. */
     begin_planar_text(0x3c4, 2);
+    frame.index = initial_index();
     goto check_planar_character;
     do {
         {
-            long row = planar_glyph_y((unsigned char)get_ebx());
+            long row;
             long glyph, base, scanline;
+
+            load_font((unsigned char)get_ebx());
+            row = put_edi(frame.y);
+            put_esi(7);
 
             glyph = put_eax(get_eax() & 255);
             base = put_ebx(chainplace);
@@ -150,32 +148,53 @@ void draw_screen_text(long x, long y, long foreground, long background,
         }
         goto check_planar_row;
         do {
-            begin_glyph_columns();
+            put_ebx(frame.width);
             goto check_planar_column;
             do {
                 {
-                    long shift = planar_font_shift();
+                    long shift;
                     long bit, pixel, offset, plane;
 
+                    put_eax(0);
+                    put_ecx(7);
+                    bind_al(frame.small_font);
+                    shift = get_eax();
                     bit = put_ecx(get_ecx() - shift);
                     bit = put_ecx(bit - get_ebx());
-                    clear_plane_bit(bit);
+                    column_bit(bit);
+                    put_edx(0);
                     set_row_bits(pow2char[bit]);
-                    save_plane_bit(get_edx());
+                    frame.mask = get_edx();
                     put_edx(0);
                     set_row_bits(active_glyph()[get_esi()]);
-                    pixel = planar_pixel_origin(get_edx());
+                    frame.bits = get_edx();
+                    pixel = put_edx(frame.x);
                     pixel = put_edx(pixel + get_ebx());
                     pixel = put_edx(pixel - shift);
                     offset = put_eax(pixel);
                     offset = put_eax(offset >> 2);
                     plane = put_edx(pixel & 3);
-                    select_screen_byte(offset);
+                    put_ecx(get_edi() + get_eax());
                     put_eax(plane);
-                    planar_row_bits();
+                    put_edx(frame.bits);
                     put_eax(get_eax() << 2);
                 }
-                plot_planar_text_pixel();
+                {
+                    unsigned char color;
+                    if (frame.mask & get_edx()) {
+                        long port = put_edx(0x3c5);
+                        select_plane(port, *(long *)((char *)pow2long + get_eax()));
+                        color = bind_al((unsigned char)frame.foreground);
+                    } else {
+                        long port;
+                        if (frame.background < 0)
+                            goto check_planar_column;
+                        port = put_edx(0x3c5);
+                        select_plane(port, *(long *)((char *)pow2long + get_eax()));
+                        color = bind_al((unsigned char)frame.background);
+                    }
+                    *(unsigned char *)get_ecx() = color;
+                }
 check_planar_column:;
             } while (put_ebx(get_ebx() - 1) >= 0);
             PRECEDING_ROW();
@@ -183,46 +202,70 @@ check_planar_row:;
         } while (get_esi() >= 0);
         ADVANCE_CHARACTER();
 check_planar_character:;
-    } while (next_planar_character());
+    } while (planar_character(*text_cursor(frame.text + frame.index)));
     goto done;
 
 linear:
-    begin_linear_text();
+    frame.index = put_edi(0);
     goto check_linear_character;
     do {
         {
-            long column = linear_glyph_x(current_character());
+            long column;
             long glyph, shift, row, base;
 
+            load_font(current_character());
+            column = put_ebx(frame.x);
+
             glyph = put_eax(get_eax() & 255);
-            shift = put_edx(0);
+            put_edx(0);
             glyph = put_eax(glyph << 3);
-            shift = linear_font_shift(glyph, shift);
+            set_row_bits(frame.small_font);
+            add_glyph_offset(glyph);
+            shift = get_edx();
             put_ebx(column - shift);
-            row = linear_glyph_y();
+            row = put_eax(frame.y);
             column = put_edx(get_ebx());
             row = put_ebx(ylookup[row + 7]);
             base = put_edi(draw_page_address);
             column = put_edx(column + row);
-            begin_linear_rows(column);
+            row_origin(column);
+            put_esi(7);
             put_edi(base + get_edx());
         }
         goto check_linear_row;
         do {
-            begin_glyph_columns();
+            put_ebx(frame.width);
             goto check_linear_column;
             do {
                 {
-                    long shift = linear_pixel_shift();
-                    long bit = put_edx(get_edx() - shift);
+                    long shift;
+                    long bit;
+
+                    put_eax(0);
+                    put_edx(7);
+                    bind_al(frame.small_font);
+                    shift = get_eax();
+                    bit = put_edx(get_edx() - shift);
                     bit = put_eax(bit);
                     bit = put_eax(bit - get_ebx());
-                    clear_linear_bit(bit);
+                    linear_bit(bit);
+                    put_ecx(0);
+                    put_edx(0);
                     set_mask_bit(pow2char[bit]);
                     set_row_bits(active_glyph()[get_esi()]);
-                    select_linear_pixel();
+                    put_eax(get_edi() + get_ebx());
                 }
-                plot_linear_text_pixel();
+                {
+                    unsigned char color;
+                    if (get_edx() & get_ecx())
+                        color = bind_dl((unsigned char)frame.foreground);
+                    else {
+                        if (frame.background < 0)
+                            goto check_linear_column;
+                        color = bind_dl((unsigned char)frame.background);
+                    }
+                    *(unsigned char *)get_eax() = color;
+                }
 check_linear_column:;
             } while (put_ebx(get_ebx() - 1) >= 0);
             PRECEDING_ROW();
@@ -230,7 +273,7 @@ check_linear_row:;
         } while (get_esi() >= 0);
         ADVANCE_CHARACTER();
 check_linear_character:;
-    } while (next_linear_character());
+    } while (linear_character(*text_cursor(frame.text + frame.index)));
 done:
     drop_text_frame();
     finish_screen_text();
