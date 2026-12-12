@@ -7,6 +7,7 @@ from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE
 from unicorn import x86_const as x86
 
 from actor_profile_sounds import OWNERS, placements, size
+from actor_sound_state import placements as updates
 from check_start_hook import DS, image
 from le_fixups import read_le_fixups
 from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES, bind_leaf_details, verify_leaf_relocations
@@ -94,6 +95,62 @@ def exercise(body, base, mode):
                 assert cpu.mem_read(STACK, len(frame)) == frame
 
 
+    # Continue through the stores on both the silent path and a played tile.
+    extents = {'three': (78, 12, 19), 'four': (74, 19, 19),
+               'five': (19, 22, 27), 'six': (7, 12, 12)}
+    for path, (offsets, end) in enumerate(PATHS[mode]):
+        entry = offsets[0] - (57 if path else 61)
+        stop = base + end + extents[mode][path]
+        for tile in (0xffff, 0x966):
+            for actor, toggle in ((-1, -3), (12, 1), (43, 2)):
+                index = 150 + path
+                x, y, sector = 0xffff4321, 0x81234567, -7
+                cpu.mem_write(DS + 0x2040a0 + index * 44, pack('<II', x, y))
+                cpu.mem_write(DS + 0x2040b8 + index * 44, pack('<h', sector))
+                cpu.mem_write(DS + 0x2297, pack('<h', toggle))
+                stacked = mode in ('three', 'six')
+                di = 0x88880000 | (index + 1 if stacked else index)
+                frame = pack('<III', 0xaaaa0000 | (actor & 0xffff),
+                             0xbbbb0000 | (index if stacked else index + 2), 0x12345678)
+                cpu.mem_write(STACK, frame)
+                cpu.reg_write(x86.UC_X86_REG_ESP, STACK)
+                cpu.reg_write(x86.UC_X86_REG_EDI, di)
+                cpu.reg_write(AX, 0xdead0000 | tile)
+                value = 3
+                calls.clear()
+                writes = {}
+                if mode in ('three', 'four'):
+                    writes[0x7df03] = bytes([0])
+                    if mode == 'four' or path != 1:
+                        writes[0x7f0a0] = bytes([2])
+                    if path == 0:
+                        writes.update({0x799e8: pack('<I', x), 0x7a1bc: pack('<I', y),
+                                       0x7d2e4: pack('<h', sector)})
+                elif mode == 'five':
+                    writes[0x7f0a0] = bytes([0])
+                    if path:
+                        writes[0x7d2e4] = pack('<h', -1)
+                elif path:
+                    writes[0x7f0a0] = bytes([0])
+                guards = {}
+                for field, width in ((0x799e8, 4), (0x7a1bc, 4), (0x7d2e4, 2),
+                                     (0x7df03, 1), (0x7f0a0, 1)):
+                    address = DS + field + actor * width
+                    initial = bytes([0x55]) * width
+                    cpu.mem_write(address - 1, b'\xaa' + initial + b'\xcc')
+                    guards[address - 1] = b'\xaa' + writes.get(field, initial) + b'\xcc'
+                cpu.emu_start(base + entry, stop, count=80)
+                assert cpu.reg_read(x86.UC_X86_REG_EIP) == stop
+                assert calls == ([] if tile == 0xffff else ['random', (34, x, y, 4)])
+                if path == 0:
+                    assert cpu.reg_read(AX) == toggle & 0xffffffff
+                assert cpu.reg_read(x86.UC_X86_REG_EDI) == di
+                assert cpu.reg_read(x86.UC_X86_REG_ESP) == STACK
+                assert cpu.mem_read(STACK, len(frame)) == frame
+                for address, expected in guards.items():
+                    assert cpu.mem_read(address, len(expected)) == expected, (mode, path, address)
+
+
 def check(exe, build):
     mapped = image(exe)
     pointers = read_le_fixups(exe)['pointers']
@@ -102,22 +159,25 @@ def check(exe, build):
         original = bytes(mapped[base:base + length])
         restored = bytearray(original)
         total = sites = 0
-        for symbol, address, public, unit in placements():
+        choices = [(sym, at, size(public), unit) for sym, at, public, unit in placements()]
+        choices.extend((sym, at, n, 'sndstate') for sym, at, n, _ in updates())
+        for symbol, address, count, unit in choices:
             if not base <= address < base + length:
                 continue
             blob = (build / (unit + '.obj')).read_bytes()
             raw, refs = bind_leaf_details(blob, symbol, DATA_OFFSETS, address=address, functions=FUNCTION_ADDRESSES)
             start = address + 0x25600
-            assert len(raw) == size(public) and raw == exe[start:start + len(raw)]
+            assert len(raw) == count and raw == exe[start:start + len(raw)]
             verify_leaf_relocations(raw, refs, pointers, address)
             body, _ = bind_leaf_details(blob, symbol, loaded, address=address, functions=FUNCTION_ADDRESSES)
             restored[address - base:address - base + len(body)] = body
             total += len(body)
             sites += len(refs)
-        assert (total, sites) == (664 if mode in ('three', 'six') else 649, 24) and original == restored
+        expected = {'three': (773, 36), 'four': (761, 37), 'five': (717, 30), 'six': (695, 27)}
+        assert (total, sites) == expected[mode] and original == restored
         exercise(original, base, mode)
         exercise(bytes(restored), base, mode)
-    print('PASS: 4588 exact bytes, 168 LE sites, 672 direct and 1092 switch cases on original and restored paths')
+    print('PASS: 5197 exact bytes, 233 LE sites, 672 direct, 1092 switch and 126 state cases on original and restored paths')
 
 
 if __name__ == '__main__':

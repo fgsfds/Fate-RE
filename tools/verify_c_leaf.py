@@ -33722,3 +33722,12 @@ for _public, _address, _unit, _skip in _slot.SLOTS:
     LEAF_CONTEXT_FIXUPS[_public] = {
         site + _skip: ('_' + name, False) for site, name in _slot.FIELDS.items()
     }
+
+import actor_sound_state as _post
+DATA_OFFSETS['_lost_actor_kind'] = DATA_OFFSETS['_actor_kind']
+for _symbol, _address, _length, _public in _post.placements():
+    _, _skip, _, _fields = _post.CONTEXTS[_public]
+    LEAVES[_symbol] = (_address + 0x25600, _length)
+    _end = _skip + _length
+    LEAF_CODE_SLICES[_symbol] = (_public, _skip, _end, _end + (4 if _skip else 1))
+    LEAF_CONTEXT_FIXUPS[_public] = {site: ('_' + name, False) for site, name in _fields.items()}

@@ -8244,6 +8244,13 @@ for _public, _, _unit, _skip in _slot.SLOTS:
     GROUPS[_unit] = (_skip + _slot.SIZE + 1, ())
     COMPILER_GROUP_PUBLIC_LAYOUTS[_unit] = ((_public, 0),)
 
+import actor_sound_state as _post
+for _symbol, _, _, _ in _post.placements():
+    OBJECT_NAMES[_symbol] = 'sndstate'
+GROUPS['sndstate'] = (379, ())
+COMPILER_GROUP_PUBLIC_LAYOUTS['sndstate'] = tuple(
+    (public, context[0]) for public, context in _post.CONTEXTS.items())
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

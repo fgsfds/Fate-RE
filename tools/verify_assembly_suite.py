@@ -7676,6 +7676,7 @@ for _symbol, _address, _size, _c_start in ACTOR_COMMON_REUSED_SPANS:
 import actor_profile_sounds as _sounds
 import actor_action_distances as _distances
 import actor_response as _response
+import actor_sound_state as _post
 
 
 def _split_profile_operations(profile, mode, base, expected_size):
@@ -7690,6 +7691,8 @@ def _split_profile_operations(profile, mode, base, expected_size):
         if base <= x < base + length and not base <= owner < x < y < base + length:
             raise ValueError('Actor distance pair crosses its owner')
     cuts.extend((at - base, size) for _, at, size, _, _ in (*_distances.placements(), *_response.placements())
+                if base <= at < base + length)
+    cuts.extend((at - base, size) for _, at, size, _ in _post.placements()
                 if base <= at < base + length)
     retained = []
     cursor = 0
