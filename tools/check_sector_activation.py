@@ -17,7 +17,7 @@ from verify_c_leaf import (
 
 
 ENTRY, LOOKUP_END, DISPATCH, CLEANUP = 0x28710, 0x287bd, 0x288e7, 0x2930d
-CEILING = 0x289d2
+CEILING, ACTIVATE, FLOOR = 0x289d2, 0x28a46, 0x28bd8
 STACK, STOP = 0x3ff000, 0x3fff00
 SAVED = (UC_X86_REG_EBX, UC_X86_REG_ECX, UC_X86_REG_EDX,
          UC_X86_REG_ESI, UC_X86_REG_EDI, UC_X86_REG_EBP)
@@ -96,6 +96,14 @@ def run_case(m, board, ids, kind, active=0, tag=0x34, icons=0):
                 expected = [('play', sound, (-9000 - index) & 0xffffffff, 8000 + index, 2)]
         assert events == expected, (board, kind, tag, icons, events, expected)
         assert m.reg_read(UC_X86_REG_ESP) == STACK - 80
+        ceiling = kind in (6, 8) or (kind in (61, 62, 63, 81, 82, 83)
+                                    and icons & (1 << (kind % 10 - 1)))
+        target = ACTIVATE if ceiling else FLOOR
+        # Trap both destinations so a wrong path cannot execute a handler.
+        for boundary in (ACTIVATE, FLOOR):
+            m.hook_add(UC_HOOK_CODE, lambda cpu, *_: cpu.emu_stop(), begin=boundary, end=boundary)
+        m.emu_start(CEILING, STOP, count=18)
+        assert m.reg_read(UC_X86_REG_EIP) == target
         m.emu_start(CLEANUP, STOP, count=12)
     assert m.reg_read(UC_X86_REG_EIP) == STOP
     assert m.reg_read(UC_X86_REG_ESP) == STACK + 4
@@ -106,14 +114,14 @@ def check(executable, obj, tail):
     original = image(executable)
     symbol = 'activate_sector_'
     raw, size = LEAVES[symbol]
-    assert ENTRY + size == CEILING
+    assert ENTRY + size == ACTIVATE
     code, bindings = bind_leaf_details(obj, symbol, DATA_OFFSETS, address=ENTRY, functions=FUNCTION_ADDRESSES)
     assert len(code) == size and code == executable[raw:raw + size]
     verify_leaf_relocations(code, bindings, read_le_fixups(executable)['pointers'], ENTRY)
-    assert len(tail) == 2373 and tail == executable[raw + size:raw + size + len(tail)]
+    assert len(tail) == 2257 and tail == executable[raw + size:raw + size + len(tail)]
     data = {name: DS + addr for name, addr in DATA_OFFSETS.items()}
     restored, _ = bind_leaf_details(obj, symbol, data, address=ENTRY, functions=FUNCTION_ADDRESSES)
-    for source in (original[ENTRY:CEILING], restored):
+    for source in (original[ENTRY:ACTIVATE], restored):
         for case in ALL_CASES:
             machine = Uc(UC_ARCH_X86, UC_MODE_32)
             machine.mem_map(0x10000, 0x3f0000)

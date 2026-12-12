@@ -1,6 +1,6 @@
 ; Activate a registered sector using its tag, wall bounds and animation state.
 BITS 32
-ORG 0x289d2
+ORG 0x28a46
 
 activation_state_504 equ 0x504
 left_icon equ 0x2038
@@ -23,50 +23,10 @@ sector_wall_start equ 0x27c3a0
 activation_state_27c3a4 equ 0x27c3a4
 sector_floor_z equ 0x27c3a8
 
-; C handles registration, sound and icon checks. EDI holds the signed
+; C handles registration, sound, icons and the ceiling test. EDI holds the signed
 ; lotag and ESP points to the shared 56-byte frame. A registration
 ; miss jumps directly to .return.
-check_ceiling_activation:
-    cmp edi, 0x6
-    jz near .activate_ceiling
-    cmp edi, 0x8
-    jz near .activate_ceiling
-    cmp edi, 0x3d
-    jnz short .branch_289f3
-    cmp word [left_icon], 0x0
-    jnz short .activate_ceiling
-
-.branch_289f3:
-    cmp edi, 0x3e
-    jnz short .branch_28a02
-    cmp word [middle_icon], 0x0
-    jnz short .activate_ceiling
-
-.branch_28a02:
-    cmp edi, 0x3f
-    jnz short .branch_28a11
-    cmp word [right_icon], 0x0
-    jnz short .activate_ceiling
-
-.branch_28a11:
-    cmp edi, 0x51
-    jnz short .branch_28a20
-    cmp word [left_icon], 0x0
-    jnz short .activate_ceiling
-
-.branch_28a20:
-    cmp edi, 0x52
-    jnz short .branch_28a2f
-    cmp word [middle_icon], 0x0
-    jnz short .activate_ceiling
-
-.branch_28a2f:
-    cmp edi, 0x53
-    jnz near .check_floor_activation
-    cmp word [right_icon], 0x0
-    jz near .check_floor_activation
-
-.activate_ceiling:
+activate_ceiling:
     movsx edx, byte [current_board]
     movsx eax, word [esp + 0x34]
     shl edx, byte 0x7

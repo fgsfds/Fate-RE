@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 3580,
-  "unique_code_bytes": 89322,
-  "le_pointers": 3673,
+  "unique_code_bytes": 89206,
+  "le_pointers": 3667,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -9058,16 +9058,16 @@
       "le_pointers": 0
     },
     {
-      "symbol": "check_ceiling_activation",
+      "symbol": "activate_ceiling",
       "source": "src/fate/sector_activation.asm",
       "binary": "sector_activation.bin",
-      "sha256": "717dc0b716f50f5b1016d9405e2f17c21e886798f5bb3feae1f96db52c921609",
-      "bytes": 2373,
-      "raw_offset": "0x4dfd2",
-      "loaded_address": "0x289d2",
-      "public_entry": "0x289d2",
+      "sha256": "32f7c06ddbe23a1192215a203bc7527bff1f72e42cea49c542370606ae7c7f63",
+      "bytes": 2257,
+      "raw_offset": "0x4e046",
+      "loaded_address": "0x28a46",
+      "public_entry": "0x28a46",
       "binary_offset": 0,
-      "le_pointers": 120
+      "le_pointers": 114
     },
     {
       "symbol": "configure_text_rows_in_text_mode",

@@ -28,8 +28,10 @@ extern void save_activation(void);
 #pragma aux save_activation = "push ebx" "push ecx" "push edx" "push esi" "push edi" "push ebp" "sub esp,34h" "push eax" modify exact [];
 extern void activation_return(void);
 #pragma aux activation_return aborts modify exact [];
-extern void check_ceiling_activation(unsigned long);
-#pragma aux check_ceiling_activation = "" parm [edi] aborts modify exact [];
+extern void check_floor_activation(void);
+#pragma aux check_floor_activation aborts modify exact [];
+extern void activate_ceiling(unsigned long);
+#pragma aux activate_ceiling = "" parm [edi] aborts modify exact [];
 extern short current_si(void);
 #pragma aux current_si = value [si] modify exact [];
 extern short slot_index(void);
@@ -187,5 +189,13 @@ play:
         select_item(ax(current_board) == 7 ? 24 : 17);
         break;
     }
-    check_ceiling_activation(kind);
+
+    /* Ceiling doors include both halves of a split door. A missing
+     * icon leaves the corresponding door unchanged. */
+    if (!(kind == 6 || kind == 8 ||
+        (kind == 61 && left_icon) || (kind == 62 && middle_icon) ||
+        (kind == 63 && right_icon) || (kind == 81 && left_icon) ||
+        (kind == 82 && middle_icon) || (kind == 83 && right_icon)))
+        check_floor_activation();
+    activate_ceiling(kind);
 }
