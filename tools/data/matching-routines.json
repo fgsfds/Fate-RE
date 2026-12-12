@@ -98642,7 +98642,7 @@
     {
       "symbol": "cansee_",
       "object": "vizporta.obj",
-      "object_sha256": "0909d15beefe931ec6bfc9439339bc123de323357cdc360dfc88e4d7a4f3f8eb",
+      "object_sha256": "70193f3d6568ce437e827026b61b283b19cedc6dcfa9f66c2d767815c33f5e84",
       "sha256": "6175c90fe728d0550050f499c929466f9200f64e57029f90821083341bbd7256",
       "raw_offset": "0x76333",
       "loaded_address": "0x50d33",

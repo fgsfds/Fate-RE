@@ -4,15 +4,15 @@ The 741,347-byte executable remains byte-identical to the pinned image, includin
 
 | Attribution | Bytes | CODE |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 302,345 | 72.918% |
-| Inline assembly in C objects | 20,768 | 5.009% |
+| Compiler-generated instructions | 302,522 | 72.960% |
+| Inline assembly in C objects | 20,591 | 4.966% |
 | Standalone assembly | 90,028 | 21.712% |
 | Unattributed instructions and tables | 1,498 | 0.361% |
 
 The C inventory covers 13,334 placements and 324,611 bytes (78.29%). The marker audit measured 13,276 placements. The 58 unresolved placements cover 1,097 bytes, and non-routine C spans account for another 401 bytes.
 
-Remaining assembly including inline assembly totals 110,796 bytes (26.721%). Including unattributed ranges gives 112,294 bytes (27.082%). The standalone total includes assembler-owned tables.
+Remaining assembly including inline assembly totals 110,619 bytes (26.678%). Including unattributed ranges gives 112,117 bytes (27.040%). The standalone total includes assembler-owned tables.
 
-Since the audit at `2195367`, 3,510 fewer measured inline bytes and 26,411 fewer standalone bytes remain. These net changes include attribution updates. Mirror preparation and reversal moved 282 inline bytes to C across 66 instructions in 36 intervals. Both marker formats agree on 185 and 188 remaining inline bytes, respectively.
+Since the audit at `2195367`, 3,687 fewer measured inline bytes and 26,411 fewer standalone bytes remain. These net changes include attribution updates. The visibility routine moved 177 inline bytes to C across 44 instructions in 13 intervals. Both diagnostic marker formats agree on the remaining 78 inline bytes.
 
-All 462 fixtures and 23,359 LE fixups passed. The mirror fixtures verified 10 preparation and 8 reversal cases per image. Gameplay smoke was skipped.
+All 462 fixtures and 23,359 LE fixups passed. The visibility fixture verified 16 cases per image. Gameplay smoke was skipped.
