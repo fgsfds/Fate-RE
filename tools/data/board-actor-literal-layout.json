@@ -1,0 +1,3455 @@
+{
+  "context": {
+    "public": "board_actor_literal_context_",
+    "object": "actlit",
+    "size": 1363,
+    "sha256": "dcce499ddd971f10b9c69bd21f232b5963794d35447abed347f1e8ec6ef5df79",
+    "publics": [
+      [
+        1,
+        0,
+        "board_actor_literal_context_"
+      ]
+    ],
+    "segments": [
+      [
+        1,
+        "CODE",
+        1363
+      ],
+      [
+        2,
+        "DATA",
+        0
+      ],
+      [
+        3,
+        "DATA",
+        0
+      ],
+      [
+        4,
+        "DATA",
+        0
+      ],
+      [
+        5,
+        "BSS",
+        0
+      ]
+    ],
+    "structure": [
+      [
+        150,
+        "0004434f444504444154410342535304464c4154064447524f5550055f54455854"
+      ],
+      [
+        153,
+        "2953050000070201"
+      ],
+      [
+        150,
+        "05434f4e5354"
+      ],
+      [
+        153,
+        "a900000000080301"
+      ],
+      [
+        150,
+        "06434f4e535432"
+      ],
+      [
+        153,
+        "a900000000090301"
+      ],
+      [
+        150,
+        "055f44415441"
+      ],
+      [
+        153,
+        "a9000000000a0301"
+      ],
+      [
+        150,
+        "045f425353"
+      ],
+      [
+        153,
+        "a9000000000b0401"
+      ],
+      [
+        154,
+        "06ff02ff03ff04ff05"
+      ],
+      [
+        154,
+        "05"
+      ],
+      [
+        140,
+        "1e5f737461727475705f73617665645f6163746f725f706f736974696f6e7300185f737461727475705f6163746f725f776179706f696e747300"
+      ],
+      [
+        140,
+        "1b5f737461727475705f6163746f725f64657374696e6174696f6e7300"
+      ],
+      [
+        145,
+        "02011c626f6172645f6163746f725f6c69746572616c5f636f6e746578745f0000000000"
+      ]
+    ],
+    "records": {
+      "flat_groups": [
+        2
+      ],
+      "fixups": [
+        [
+          1,
+          9,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_startup_saved_actor_positions"
+        ],
+        [
+          1,
+          25,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_startup_saved_actor_positions"
+        ],
+        [
+          1,
+          36,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_startup_saved_actor_positions"
+        ],
+        [
+          1,
+          52,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_startup_saved_actor_positions"
+        ],
+        [
+          1,
+          68,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_startup_saved_actor_positions"
+        ],
+        [
+          1,
+          84,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_startup_saved_actor_positions"
+        ],
+        [
+          1,
+          95,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_startup_saved_actor_positions"
+        ],
+        [
+          1,
+          111,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_startup_saved_actor_positions"
+        ],
+        [
+          1,
+          127,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_startup_saved_actor_positions"
+        ],
+        [
+          1,
+          144,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_startup_actor_waypoints"
+        ],
+        [
+          1,
+          158,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_startup_saved_actor_positions"
+        ],
+        [
+          1,
+          169,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_startup_saved_actor_positions"
+        ],
+        [
+          1,
+          186,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_startup_actor_waypoints"
+        ],
+        [
+          1,
+          200,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_startup_saved_actor_positions"
+        ],
+        [
+          1,
+          217,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_startup_actor_waypoints"
+        ],
+        [
+          1,
+          231,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_startup_saved_actor_positions"
+        ],
+        [
+          1,
+          247,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_startup_saved_actor_positions"
+        ],
+        [
+          1,
+          258,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_startup_saved_actor_positions"
+        ],
+        [
+          1,
+          274,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_startup_saved_actor_positions"
+        ],
+        [
+          1,
+          290,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_startup_saved_actor_positions"
+        ],
+        [
+          1,
+          305,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          315,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          331,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_startup_saved_actor_positions"
+        ],
+        [
+          1,
+          342,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_startup_saved_actor_positions"
+        ],
+        [
+          1,
+          359,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_startup_actor_waypoints"
+        ],
+        [
+          1,
+          373,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_startup_saved_actor_positions"
+        ],
+        [
+          1,
+          390,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          0,
+          "_startup_actor_waypoints"
+        ],
+        [
+          1,
+          404,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_startup_saved_actor_positions"
+        ],
+        [
+          1,
+          419,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          429,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          444,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          459,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          469,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          484,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          494,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          504,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          519,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          535,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_startup_saved_actor_positions"
+        ],
+        [
+          1,
+          550,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          565,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          575,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          585,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          600,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          610,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          620,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          630,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          645,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          655,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          670,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          680,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          690,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          706,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_startup_saved_actor_positions"
+        ],
+        [
+          1,
+          721,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          731,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          746,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          761,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          771,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          781,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          796,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          806,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          821,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          831,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          846,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          856,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          866,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          881,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          891,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          901,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          917,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_startup_saved_actor_positions"
+        ],
+        [
+          1,
+          932,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          947,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          957,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          972,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          982,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          992,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          1007,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          1017,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          1033,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_startup_saved_actor_positions"
+        ],
+        [
+          1,
+          1048,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          1063,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          1073,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          1088,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          1098,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          1113,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          1123,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          1139,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_startup_saved_actor_positions"
+        ],
+        [
+          1,
+          1154,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          1169,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          1179,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          1195,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_startup_saved_actor_positions"
+        ],
+        [
+          1,
+          1210,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          1226,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_startup_saved_actor_positions"
+        ],
+        [
+          1,
+          1241,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          1256,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          1266,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          1282,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_startup_saved_actor_positions"
+        ],
+        [
+          1,
+          1297,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          1307,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          1322,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ],
+        [
+          1,
+          1338,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          0,
+          "_startup_saved_actor_positions"
+        ],
+        [
+          1,
+          1353,
+          4,
+          9,
+          false,
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          0,
+          "_startup_actor_destinations"
+        ]
+      ]
+    },
+    "addends": {
+      "9": 4,
+      "25": 0,
+      "36": 4,
+      "52": 4,
+      "68": 4,
+      "84": 0,
+      "95": 4,
+      "111": 4,
+      "127": 4,
+      "144": 0,
+      "158": 0,
+      "169": 4,
+      "186": 0,
+      "200": 4,
+      "217": 0,
+      "231": 4,
+      "247": 0,
+      "258": 4,
+      "274": 4,
+      "290": 4,
+      "305": 4,
+      "315": 12,
+      "331": 0,
+      "342": 4,
+      "359": 0,
+      "373": 4,
+      "390": 0,
+      "404": 4,
+      "419": 8,
+      "429": 12,
+      "444": 4,
+      "459": 4,
+      "469": 8,
+      "484": 4,
+      "494": 8,
+      "504": 12,
+      "519": 0,
+      "535": 4,
+      "550": 4,
+      "565": 4,
+      "575": 8,
+      "585": 12,
+      "600": 0,
+      "610": 4,
+      "620": 8,
+      "630": 12,
+      "645": 0,
+      "655": 8,
+      "670": 4,
+      "680": 8,
+      "690": 12,
+      "706": 0,
+      "721": 0,
+      "731": 8,
+      "746": 8,
+      "761": 4,
+      "771": 8,
+      "781": 12,
+      "796": 0,
+      "806": 4,
+      "821": 0,
+      "831": 8,
+      "846": 4,
+      "856": 8,
+      "866": 12,
+      "881": 0,
+      "891": 4,
+      "901": 8,
+      "917": 4,
+      "932": 0,
+      "947": 8,
+      "957": 12,
+      "972": 4,
+      "982": 8,
+      "992": 12,
+      "1007": 0,
+      "1017": 8,
+      "1033": 4,
+      "1048": 0,
+      "1063": 8,
+      "1073": 12,
+      "1088": 4,
+      "1098": 8,
+      "1113": 4,
+      "1123": 12,
+      "1139": 0,
+      "1154": 8,
+      "1169": 0,
+      "1179": 8,
+      "1195": 4,
+      "1210": 8,
+      "1226": 0,
+      "1241": 4,
+      "1256": 4,
+      "1266": 12,
+      "1282": 0,
+      "1297": 4,
+      "1307": 12,
+      "1322": 12,
+      "1338": 0,
+      "1353": 4
+    },
+    "fixups": {
+      "9": [
+        "_startup_saved_actor_positions",
+        false,
+        4
+      ],
+      "25": [
+        "_startup_saved_actor_positions",
+        false,
+        0
+      ],
+      "36": [
+        "_startup_saved_actor_positions",
+        false,
+        4
+      ],
+      "52": [
+        "_startup_saved_actor_positions",
+        false,
+        4
+      ],
+      "68": [
+        "_startup_saved_actor_positions",
+        false,
+        4
+      ],
+      "84": [
+        "_startup_saved_actor_positions",
+        false,
+        0
+      ],
+      "95": [
+        "_startup_saved_actor_positions",
+        false,
+        4
+      ],
+      "111": [
+        "_startup_saved_actor_positions",
+        false,
+        4
+      ],
+      "127": [
+        "_startup_saved_actor_positions",
+        false,
+        4
+      ],
+      "144": [
+        "_startup_actor_waypoints",
+        false,
+        0
+      ],
+      "158": [
+        "_startup_saved_actor_positions",
+        false,
+        0
+      ],
+      "169": [
+        "_startup_saved_actor_positions",
+        false,
+        4
+      ],
+      "186": [
+        "_startup_actor_waypoints",
+        false,
+        0
+      ],
+      "200": [
+        "_startup_saved_actor_positions",
+        false,
+        4
+      ],
+      "217": [
+        "_startup_actor_waypoints",
+        false,
+        0
+      ],
+      "231": [
+        "_startup_saved_actor_positions",
+        false,
+        4
+      ],
+      "247": [
+        "_startup_saved_actor_positions",
+        false,
+        0
+      ],
+      "258": [
+        "_startup_saved_actor_positions",
+        false,
+        4
+      ],
+      "274": [
+        "_startup_saved_actor_positions",
+        false,
+        4
+      ],
+      "290": [
+        "_startup_saved_actor_positions",
+        false,
+        4
+      ],
+      "305": [
+        "_startup_actor_destinations",
+        false,
+        4
+      ],
+      "315": [
+        "_startup_actor_destinations",
+        false,
+        12
+      ],
+      "331": [
+        "_startup_saved_actor_positions",
+        false,
+        0
+      ],
+      "342": [
+        "_startup_saved_actor_positions",
+        false,
+        4
+      ],
+      "359": [
+        "_startup_actor_waypoints",
+        false,
+        0
+      ],
+      "373": [
+        "_startup_saved_actor_positions",
+        false,
+        4
+      ],
+      "390": [
+        "_startup_actor_waypoints",
+        false,
+        0
+      ],
+      "404": [
+        "_startup_saved_actor_positions",
+        false,
+        4
+      ],
+      "419": [
+        "_startup_actor_destinations",
+        false,
+        8
+      ],
+      "429": [
+        "_startup_actor_destinations",
+        false,
+        12
+      ],
+      "444": [
+        "_startup_actor_destinations",
+        false,
+        4
+      ],
+      "459": [
+        "_startup_actor_destinations",
+        false,
+        4
+      ],
+      "469": [
+        "_startup_actor_destinations",
+        false,
+        8
+      ],
+      "484": [
+        "_startup_actor_destinations",
+        false,
+        4
+      ],
+      "494": [
+        "_startup_actor_destinations",
+        false,
+        8
+      ],
+      "504": [
+        "_startup_actor_destinations",
+        false,
+        12
+      ],
+      "519": [
+        "_startup_actor_destinations",
+        false,
+        0
+      ],
+      "535": [
+        "_startup_saved_actor_positions",
+        false,
+        4
+      ],
+      "550": [
+        "_startup_actor_destinations",
+        false,
+        4
+      ],
+      "565": [
+        "_startup_actor_destinations",
+        false,
+        4
+      ],
+      "575": [
+        "_startup_actor_destinations",
+        false,
+        8
+      ],
+      "585": [
+        "_startup_actor_destinations",
+        false,
+        12
+      ],
+      "600": [
+        "_startup_actor_destinations",
+        false,
+        0
+      ],
+      "610": [
+        "_startup_actor_destinations",
+        false,
+        4
+      ],
+      "620": [
+        "_startup_actor_destinations",
+        false,
+        8
+      ],
+      "630": [
+        "_startup_actor_destinations",
+        false,
+        12
+      ],
+      "645": [
+        "_startup_actor_destinations",
+        false,
+        0
+      ],
+      "655": [
+        "_startup_actor_destinations",
+        false,
+        8
+      ],
+      "670": [
+        "_startup_actor_destinations",
+        false,
+        4
+      ],
+      "680": [
+        "_startup_actor_destinations",
+        false,
+        8
+      ],
+      "690": [
+        "_startup_actor_destinations",
+        false,
+        12
+      ],
+      "706": [
+        "_startup_saved_actor_positions",
+        false,
+        0
+      ],
+      "721": [
+        "_startup_actor_destinations",
+        false,
+        0
+      ],
+      "731": [
+        "_startup_actor_destinations",
+        false,
+        8
+      ],
+      "746": [
+        "_startup_actor_destinations",
+        false,
+        8
+      ],
+      "761": [
+        "_startup_actor_destinations",
+        false,
+        4
+      ],
+      "771": [
+        "_startup_actor_destinations",
+        false,
+        8
+      ],
+      "781": [
+        "_startup_actor_destinations",
+        false,
+        12
+      ],
+      "796": [
+        "_startup_actor_destinations",
+        false,
+        0
+      ],
+      "806": [
+        "_startup_actor_destinations",
+        false,
+        4
+      ],
+      "821": [
+        "_startup_actor_destinations",
+        false,
+        0
+      ],
+      "831": [
+        "_startup_actor_destinations",
+        false,
+        8
+      ],
+      "846": [
+        "_startup_actor_destinations",
+        false,
+        4
+      ],
+      "856": [
+        "_startup_actor_destinations",
+        false,
+        8
+      ],
+      "866": [
+        "_startup_actor_destinations",
+        false,
+        12
+      ],
+      "881": [
+        "_startup_actor_destinations",
+        false,
+        0
+      ],
+      "891": [
+        "_startup_actor_destinations",
+        false,
+        4
+      ],
+      "901": [
+        "_startup_actor_destinations",
+        false,
+        8
+      ],
+      "917": [
+        "_startup_saved_actor_positions",
+        false,
+        4
+      ],
+      "932": [
+        "_startup_actor_destinations",
+        false,
+        0
+      ],
+      "947": [
+        "_startup_actor_destinations",
+        false,
+        8
+      ],
+      "957": [
+        "_startup_actor_destinations",
+        false,
+        12
+      ],
+      "972": [
+        "_startup_actor_destinations",
+        false,
+        4
+      ],
+      "982": [
+        "_startup_actor_destinations",
+        false,
+        8
+      ],
+      "992": [
+        "_startup_actor_destinations",
+        false,
+        12
+      ],
+      "1007": [
+        "_startup_actor_destinations",
+        false,
+        0
+      ],
+      "1017": [
+        "_startup_actor_destinations",
+        false,
+        8
+      ],
+      "1033": [
+        "_startup_saved_actor_positions",
+        false,
+        4
+      ],
+      "1048": [
+        "_startup_actor_destinations",
+        false,
+        0
+      ],
+      "1063": [
+        "_startup_actor_destinations",
+        false,
+        8
+      ],
+      "1073": [
+        "_startup_actor_destinations",
+        false,
+        12
+      ],
+      "1088": [
+        "_startup_actor_destinations",
+        false,
+        4
+      ],
+      "1098": [
+        "_startup_actor_destinations",
+        false,
+        8
+      ],
+      "1113": [
+        "_startup_actor_destinations",
+        false,
+        4
+      ],
+      "1123": [
+        "_startup_actor_destinations",
+        false,
+        12
+      ],
+      "1139": [
+        "_startup_saved_actor_positions",
+        false,
+        0
+      ],
+      "1154": [
+        "_startup_actor_destinations",
+        false,
+        8
+      ],
+      "1169": [
+        "_startup_actor_destinations",
+        false,
+        0
+      ],
+      "1179": [
+        "_startup_actor_destinations",
+        false,
+        8
+      ],
+      "1195": [
+        "_startup_saved_actor_positions",
+        false,
+        4
+      ],
+      "1210": [
+        "_startup_actor_destinations",
+        false,
+        8
+      ],
+      "1226": [
+        "_startup_saved_actor_positions",
+        false,
+        0
+      ],
+      "1241": [
+        "_startup_actor_destinations",
+        false,
+        4
+      ],
+      "1256": [
+        "_startup_actor_destinations",
+        false,
+        4
+      ],
+      "1266": [
+        "_startup_actor_destinations",
+        false,
+        12
+      ],
+      "1282": [
+        "_startup_saved_actor_positions",
+        false,
+        0
+      ],
+      "1297": [
+        "_startup_actor_destinations",
+        false,
+        4
+      ],
+      "1307": [
+        "_startup_actor_destinations",
+        false,
+        12
+      ],
+      "1322": [
+        "_startup_actor_destinations",
+        false,
+        12
+      ],
+      "1338": [
+        "_startup_saved_actor_positions",
+        false,
+        0
+      ],
+      "1353": [
+        "_startup_actor_destinations",
+        false,
+        4
+      ]
+    }
+  },
+  "DATA": {
+    "_startup_saved_actor_positions": 488132,
+    "_startup_actor_waypoints": 494144,
+    "_startup_actor_destinations": 469500
+  },
+  "phases": [
+    {
+      "symbol": "board_actor_literal_20cb9_",
+      "public": "board_actor_literal_context_",
+      "begin": 6,
+      "end": 17,
+      "address": 134329,
+      "slot": 104,
+      "field": "saved_y",
+      "value": -17024
+    },
+    {
+      "symbol": "board_actor_literal_20df7_",
+      "public": "board_actor_literal_context_",
+      "begin": 22,
+      "end": 33,
+      "address": 134647,
+      "slot": 105,
+      "field": "saved_x",
+      "value": 8000
+    },
+    {
+      "symbol": "board_actor_literal_20e0c_",
+      "public": "board_actor_literal_context_",
+      "begin": 33,
+      "end": 44,
+      "address": 134668,
+      "slot": 105,
+      "field": "saved_y",
+      "value": -16384
+    },
+    {
+      "symbol": "board_actor_literal_20f55_",
+      "public": "board_actor_literal_context_",
+      "begin": 49,
+      "end": 60,
+      "address": 134997,
+      "slot": 106,
+      "field": "saved_y",
+      "value": -16192
+    },
+    {
+      "symbol": "board_actor_literal_210a9_",
+      "public": "board_actor_literal_context_",
+      "begin": 65,
+      "end": 76,
+      "address": 135337,
+      "slot": 107,
+      "field": "saved_y",
+      "value": -12480
+    },
+    {
+      "symbol": "board_actor_literal_211dd_",
+      "public": "board_actor_literal_context_",
+      "begin": 81,
+      "end": 92,
+      "address": 135645,
+      "slot": 108,
+      "field": "saved_x",
+      "value": 8064
+    },
+    {
+      "symbol": "board_actor_literal_211f2_",
+      "public": "board_actor_literal_context_",
+      "begin": 92,
+      "end": 103,
+      "address": 135666,
+      "slot": 108,
+      "field": "saved_y",
+      "value": -13120
+    },
+    {
+      "symbol": "board_actor_literal_21344_",
+      "public": "board_actor_literal_context_",
+      "begin": 108,
+      "end": 119,
+      "address": 136004,
+      "slot": 109,
+      "field": "saved_y",
+      "value": -13248
+    },
+    {
+      "symbol": "board_actor_literal_2148e_",
+      "public": "board_actor_literal_context_",
+      "begin": 124,
+      "end": 135,
+      "address": 136334,
+      "slot": 110,
+      "field": "saved_y",
+      "value": -25536
+    },
+    {
+      "symbol": "board_actor_literal_21579_",
+      "public": "board_actor_literal_context_",
+      "begin": 140,
+      "end": 150,
+      "address": 136569,
+      "slot": 110,
+      "field": "first",
+      "value": 89
+    },
+    {
+      "symbol": "board_actor_literal_215d9_",
+      "public": "board_actor_literal_context_",
+      "begin": 155,
+      "end": 166,
+      "address": 136665,
+      "slot": 111,
+      "field": "saved_x",
+      "value": 11392
+    },
+    {
+      "symbol": "board_actor_literal_215ee_",
+      "public": "board_actor_literal_context_",
+      "begin": 166,
+      "end": 177,
+      "address": 136686,
+      "slot": 111,
+      "field": "saved_y",
+      "value": -39808
+    },
+    {
+      "symbol": "board_actor_literal_216c0_",
+      "public": "board_actor_literal_context_",
+      "begin": 182,
+      "end": 192,
+      "address": 136896,
+      "slot": 111,
+      "field": "first",
+      "value": 95
+    },
+    {
+      "symbol": "board_actor_literal_21737_",
+      "public": "board_actor_literal_context_",
+      "begin": 197,
+      "end": 208,
+      "address": 137015,
+      "slot": 112,
+      "field": "saved_y",
+      "value": -19456
+    },
+    {
+      "symbol": "board_actor_literal_2181c_",
+      "public": "board_actor_literal_context_",
+      "begin": 213,
+      "end": 223,
+      "address": 137244,
+      "slot": 112,
+      "field": "first",
+      "value": 100
+    },
+    {
+      "symbol": "board_actor_literal_21891_",
+      "public": "board_actor_literal_context_",
+      "begin": 228,
+      "end": 239,
+      "address": 137361,
+      "slot": 113,
+      "field": "saved_y",
+      "value": 14080
+    },
+    {
+      "symbol": "board_actor_literal_219c1_",
+      "public": "board_actor_literal_context_",
+      "begin": 244,
+      "end": 255,
+      "address": 137665,
+      "slot": 114,
+      "field": "saved_x",
+      "value": -2048
+    },
+    {
+      "symbol": "board_actor_literal_219d6_",
+      "public": "board_actor_literal_context_",
+      "begin": 255,
+      "end": 266,
+      "address": 137686,
+      "slot": 114,
+      "field": "saved_y",
+      "value": 14080
+    },
+    {
+      "symbol": "board_actor_literal_21b18_",
+      "public": "board_actor_literal_context_",
+      "begin": 271,
+      "end": 282,
+      "address": 138008,
+      "slot": 115,
+      "field": "saved_y",
+      "value": 14080
+    },
+    {
+      "symbol": "board_actor_literal_21c5a_",
+      "public": "board_actor_literal_context_",
+      "begin": 287,
+      "end": 298,
+      "address": 138330,
+      "slot": 116,
+      "field": "saved_y",
+      "value": -3072
+    },
+    {
+      "symbol": "board_actor_literal_21d51_",
+      "public": "board_actor_literal_context_",
+      "begin": 303,
+      "end": 313,
+      "address": 138577,
+      "slot": 116,
+      "field": "y",
+      "value": -3072
+    },
+    {
+      "symbol": "board_actor_literal_21d6d_",
+      "public": "board_actor_literal_context_",
+      "begin": 313,
+      "end": 323,
+      "address": 138605,
+      "slot": 116,
+      "field": "parameter_two",
+      "value": -7680
+    },
+    {
+      "symbol": "board_actor_literal_21d9a_",
+      "public": "board_actor_literal_context_",
+      "begin": 328,
+      "end": 339,
+      "address": 138650,
+      "slot": 117,
+      "field": "saved_x",
+      "value": 3328
+    },
+    {
+      "symbol": "board_actor_literal_21daf_",
+      "public": "board_actor_literal_context_",
+      "begin": 339,
+      "end": 350,
+      "address": 138671,
+      "slot": 117,
+      "field": "saved_y",
+      "value": -4608
+    },
+    {
+      "symbol": "board_actor_literal_21e7c_",
+      "public": "board_actor_literal_context_",
+      "begin": 355,
+      "end": 365,
+      "address": 138876,
+      "slot": 117,
+      "field": "first",
+      "value": 29
+    },
+    {
+      "symbol": "board_actor_literal_21ef1_",
+      "public": "board_actor_literal_context_",
+      "begin": 370,
+      "end": 381,
+      "address": 138993,
+      "slot": 118,
+      "field": "saved_y",
+      "value": -9216
+    },
+    {
+      "symbol": "board_actor_literal_21fc4_",
+      "public": "board_actor_literal_context_",
+      "begin": 386,
+      "end": 396,
+      "address": 139204,
+      "slot": 118,
+      "field": "first",
+      "value": 33
+    },
+    {
+      "symbol": "board_actor_literal_22037_",
+      "public": "board_actor_literal_context_",
+      "begin": 401,
+      "end": 412,
+      "address": 139319,
+      "slot": 119,
+      "field": "saved_y",
+      "value": 3840
+    },
+    {
+      "symbol": "board_actor_literal_22509_",
+      "public": "board_actor_literal_context_",
+      "begin": 417,
+      "end": 427,
+      "address": 140553,
+      "slot": 122,
+      "field": "parameter_one",
+      "value": 17024
+    },
+    {
+      "symbol": "board_actor_literal_22519_",
+      "public": "board_actor_literal_context_",
+      "begin": 427,
+      "end": 437,
+      "address": 140569,
+      "slot": 122,
+      "field": "parameter_two",
+      "value": 26752
+    },
+    {
+      "symbol": "board_actor_literal_22649_",
+      "public": "board_actor_literal_context_",
+      "begin": 442,
+      "end": 452,
+      "address": 140873,
+      "slot": 123,
+      "field": "y",
+      "value": 15104
+    },
+    {
+      "symbol": "board_actor_literal_227a7_",
+      "public": "board_actor_literal_context_",
+      "begin": 457,
+      "end": 467,
+      "address": 141223,
+      "slot": 124,
+      "field": "y",
+      "value": -13312
+    },
+    {
+      "symbol": "board_actor_literal_227b7_",
+      "public": "board_actor_literal_context_",
+      "begin": 467,
+      "end": 477,
+      "address": 141239,
+      "slot": 124,
+      "field": "parameter_one",
+      "value": -896
+    },
+    {
+      "symbol": "board_actor_literal_228f6_",
+      "public": "board_actor_literal_context_",
+      "begin": 482,
+      "end": 492,
+      "address": 141558,
+      "slot": 125,
+      "field": "y",
+      "value": -2944
+    },
+    {
+      "symbol": "board_actor_literal_22906_",
+      "public": "board_actor_literal_context_",
+      "begin": 492,
+      "end": 502,
+      "address": 141574,
+      "slot": 125,
+      "field": "parameter_one",
+      "value": 512
+    },
+    {
+      "symbol": "board_actor_literal_22916_",
+      "public": "board_actor_literal_context_",
+      "begin": 502,
+      "end": 512,
+      "address": 141590,
+      "slot": 125,
+      "field": "parameter_two",
+      "value": -1108
+    },
+    {
+      "symbol": "board_actor_literal_22a38_",
+      "public": "board_actor_literal_context_",
+      "begin": 517,
+      "end": 527,
+      "address": 141880,
+      "slot": 126,
+      "field": "x",
+      "value": 8576
+    },
+    {
+      "symbol": "board_actor_literal_22aa7_",
+      "public": "board_actor_literal_context_",
+      "begin": 532,
+      "end": 543,
+      "address": 141991,
+      "slot": 127,
+      "field": "saved_y",
+      "value": 6272
+    },
+    {
+      "symbol": "board_actor_literal_22b96_",
+      "public": "board_actor_literal_context_",
+      "begin": 548,
+      "end": 558,
+      "address": 142230,
+      "slot": 127,
+      "field": "y",
+      "value": 6272
+    },
+    {
+      "symbol": "board_actor_literal_22d05_",
+      "public": "board_actor_literal_context_",
+      "begin": 563,
+      "end": 573,
+      "address": 142597,
+      "slot": 128,
+      "field": "y",
+      "value": 1152
+    },
+    {
+      "symbol": "board_actor_literal_22d15_",
+      "public": "board_actor_literal_context_",
+      "begin": 573,
+      "end": 583,
+      "address": 142613,
+      "slot": 128,
+      "field": "parameter_one",
+      "value": 6656
+    },
+    {
+      "symbol": "board_actor_literal_22d25_",
+      "public": "board_actor_literal_context_",
+      "begin": 583,
+      "end": 593,
+      "address": 142629,
+      "slot": 128,
+      "field": "parameter_two",
+      "value": 5760
+    },
+    {
+      "symbol": "board_actor_literal_22e58_",
+      "public": "board_actor_literal_context_",
+      "begin": 598,
+      "end": 608,
+      "address": 142936,
+      "slot": 129,
+      "field": "x",
+      "value": 5888
+    },
+    {
+      "symbol": "board_actor_literal_22e68_",
+      "public": "board_actor_literal_context_",
+      "begin": 608,
+      "end": 618,
+      "address": 142952,
+      "slot": 129,
+      "field": "y",
+      "value": 896
+    },
+    {
+      "symbol": "board_actor_literal_22e78_",
+      "public": "board_actor_literal_context_",
+      "begin": 618,
+      "end": 628,
+      "address": 142968,
+      "slot": 129,
+      "field": "parameter_one",
+      "value": 2048
+    },
+    {
+      "symbol": "board_actor_literal_22e88_",
+      "public": "board_actor_literal_context_",
+      "begin": 628,
+      "end": 638,
+      "address": 142984,
+      "slot": 129,
+      "field": "parameter_two",
+      "value": 6272
+    },
+    {
+      "symbol": "board_actor_literal_22fcb_",
+      "public": "board_actor_literal_context_",
+      "begin": 643,
+      "end": 653,
+      "address": 143307,
+      "slot": 130,
+      "field": "x",
+      "value": -8192
+    },
+    {
+      "symbol": "board_actor_literal_22feb_",
+      "public": "board_actor_literal_context_",
+      "begin": 653,
+      "end": 663,
+      "address": 143339,
+      "slot": 130,
+      "field": "parameter_one",
+      "value": -12288
+    },
+    {
+      "symbol": "board_actor_literal_2313c_",
+      "public": "board_actor_literal_context_",
+      "begin": 668,
+      "end": 678,
+      "address": 143676,
+      "slot": 131,
+      "field": "y",
+      "value": 17920
+    },
+    {
+      "symbol": "board_actor_literal_2314c_",
+      "public": "board_actor_literal_context_",
+      "begin": 678,
+      "end": 688,
+      "address": 143692,
+      "slot": 131,
+      "field": "parameter_one",
+      "value": 11776
+    },
+    {
+      "symbol": "board_actor_literal_2315c_",
+      "public": "board_actor_literal_context_",
+      "begin": 688,
+      "end": 698,
+      "address": 143708,
+      "slot": 131,
+      "field": "parameter_two",
+      "value": 27648
+    },
+    {
+      "symbol": "board_actor_literal_2318b_",
+      "public": "board_actor_literal_context_",
+      "begin": 703,
+      "end": 714,
+      "address": 143755,
+      "slot": 146,
+      "field": "saved_x",
+      "value": -7424
+    },
+    {
+      "symbol": "board_actor_literal_2328f_",
+      "public": "board_actor_literal_context_",
+      "begin": 719,
+      "end": 729,
+      "address": 144015,
+      "slot": 146,
+      "field": "x",
+      "value": -7424
+    },
+    {
+      "symbol": "board_actor_literal_232b0_",
+      "public": "board_actor_literal_context_",
+      "begin": 729,
+      "end": 739,
+      "address": 144048,
+      "slot": 146,
+      "field": "parameter_one",
+      "value": -3072
+    },
+    {
+      "symbol": "board_actor_literal_233fb_",
+      "public": "board_actor_literal_context_",
+      "begin": 744,
+      "end": 754,
+      "address": 144379,
+      "slot": 147,
+      "field": "parameter_one",
+      "value": -7424
+    },
+    {
+      "symbol": "board_actor_literal_23539_",
+      "public": "board_actor_literal_context_",
+      "begin": 759,
+      "end": 769,
+      "address": 144697,
+      "slot": 148,
+      "field": "y",
+      "value": 49664
+    },
+    {
+      "symbol": "board_actor_literal_23549_",
+      "public": "board_actor_literal_context_",
+      "begin": 769,
+      "end": 779,
+      "address": 144713,
+      "slot": 148,
+      "field": "parameter_one",
+      "value": 12544
+    },
+    {
+      "symbol": "board_actor_literal_23559_",
+      "public": "board_actor_literal_context_",
+      "begin": 779,
+      "end": 789,
+      "address": 144729,
+      "slot": 148,
+      "field": "parameter_two",
+      "value": 47616
+    },
+    {
+      "symbol": "board_actor_literal_23677_",
+      "public": "board_actor_literal_context_",
+      "begin": 794,
+      "end": 804,
+      "address": 145015,
+      "slot": 149,
+      "field": "x",
+      "value": 9344
+    },
+    {
+      "symbol": "board_actor_literal_23687_",
+      "public": "board_actor_literal_context_",
+      "begin": 804,
+      "end": 814,
+      "address": 145031,
+      "slot": 149,
+      "field": "y",
+      "value": 37120
+    },
+    {
+      "symbol": "board_actor_literal_237da_",
+      "public": "board_actor_literal_context_",
+      "begin": 819,
+      "end": 829,
+      "address": 145370,
+      "slot": 150,
+      "field": "x",
+      "value": 10112
+    },
+    {
+      "symbol": "board_actor_literal_237fa_",
+      "public": "board_actor_literal_context_",
+      "begin": 829,
+      "end": 839,
+      "address": 145402,
+      "slot": 150,
+      "field": "parameter_one",
+      "value": 1024
+    },
+    {
+      "symbol": "board_actor_literal_23939_",
+      "public": "board_actor_literal_context_",
+      "begin": 844,
+      "end": 854,
+      "address": 145721,
+      "slot": 151,
+      "field": "y",
+      "value": 37504
+    },
+    {
+      "symbol": "board_actor_literal_23949_",
+      "public": "board_actor_literal_context_",
+      "begin": 854,
+      "end": 864,
+      "address": 145737,
+      "slot": 151,
+      "field": "parameter_one",
+      "value": 4864
+    },
+    {
+      "symbol": "board_actor_literal_23959_",
+      "public": "board_actor_literal_context_",
+      "begin": 864,
+      "end": 874,
+      "address": 145753,
+      "slot": 151,
+      "field": "parameter_two",
+      "value": 38784
+    },
+    {
+      "symbol": "board_actor_literal_23a7b_",
+      "public": "board_actor_literal_context_",
+      "begin": 879,
+      "end": 889,
+      "address": 146043,
+      "slot": 152,
+      "field": "x",
+      "value": -15616
+    },
+    {
+      "symbol": "board_actor_literal_23a8b_",
+      "public": "board_actor_literal_context_",
+      "begin": 889,
+      "end": 899,
+      "address": 146059,
+      "slot": 152,
+      "field": "y",
+      "value": 47360
+    },
+    {
+      "symbol": "board_actor_literal_23a9b_",
+      "public": "board_actor_literal_context_",
+      "begin": 899,
+      "end": 909,
+      "address": 146075,
+      "slot": 152,
+      "field": "parameter_one",
+      "value": -17920
+    },
+    {
+      "symbol": "board_actor_literal_23aef_",
+      "public": "board_actor_literal_context_",
+      "begin": 914,
+      "end": 925,
+      "address": 146159,
+      "slot": 153,
+      "field": "saved_y",
+      "value": 54656
+    },
+    {
+      "symbol": "board_actor_literal_23bce_",
+      "public": "board_actor_literal_context_",
+      "begin": 930,
+      "end": 940,
+      "address": 146382,
+      "slot": 153,
+      "field": "x",
+      "value": -25088
+    },
+    {
+      "symbol": "board_actor_literal_23d5d_",
+      "public": "board_actor_literal_context_",
+      "begin": 945,
+      "end": 955,
+      "address": 146781,
+      "slot": 154,
+      "field": "parameter_one",
+      "value": -23040
+    },
+    {
+      "symbol": "board_actor_literal_23d6d_",
+      "public": "board_actor_literal_context_",
+      "begin": 955,
+      "end": 965,
+      "address": 146797,
+      "slot": 154,
+      "field": "parameter_two",
+      "value": 55168
+    },
+    {
+      "symbol": "board_actor_literal_23eb0_",
+      "public": "board_actor_literal_context_",
+      "begin": 970,
+      "end": 980,
+      "address": 147120,
+      "slot": 155,
+      "field": "y",
+      "value": 57088
+    },
+    {
+      "symbol": "board_actor_literal_23ec0_",
+      "public": "board_actor_literal_context_",
+      "begin": 980,
+      "end": 990,
+      "address": 147136,
+      "slot": 155,
+      "field": "parameter_one",
+      "value": -23296
+    },
+    {
+      "symbol": "board_actor_literal_23ed0_",
+      "public": "board_actor_literal_context_",
+      "begin": 990,
+      "end": 1000,
+      "address": 147152,
+      "slot": 155,
+      "field": "parameter_two",
+      "value": 54144
+    },
+    {
+      "symbol": "board_actor_literal_24298_",
+      "public": "board_actor_literal_context_",
+      "begin": 1005,
+      "end": 1015,
+      "address": 148120,
+      "slot": 159,
+      "field": "x",
+      "value": -8704
+    },
+    {
+      "symbol": "board_actor_literal_242b9_",
+      "public": "board_actor_literal_context_",
+      "begin": 1015,
+      "end": 1025,
+      "address": 148153,
+      "slot": 159,
+      "field": "parameter_one",
+      "value": 1408
+    },
+    {
+      "symbol": "board_actor_literal_24308_",
+      "public": "board_actor_literal_context_",
+      "begin": 1030,
+      "end": 1041,
+      "address": 148232,
+      "slot": 160,
+      "field": "saved_y",
+      "value": 29184
+    },
+    {
+      "symbol": "board_actor_literal_243f7_",
+      "public": "board_actor_literal_context_",
+      "begin": 1046,
+      "end": 1056,
+      "address": 148471,
+      "slot": 160,
+      "field": "x",
+      "value": -5504
+    },
+    {
+      "symbol": "board_actor_literal_2457b_",
+      "public": "board_actor_literal_context_",
+      "begin": 1061,
+      "end": 1071,
+      "address": 148859,
+      "slot": 161,
+      "field": "parameter_one",
+      "value": -9600
+    },
+    {
+      "symbol": "board_actor_literal_2458b_",
+      "public": "board_actor_literal_context_",
+      "begin": 1071,
+      "end": 1081,
+      "address": 148875,
+      "slot": 161,
+      "field": "parameter_two",
+      "value": 42240
+    },
+    {
+      "symbol": "board_actor_literal_24832_",
+      "public": "board_actor_literal_context_",
+      "begin": 1086,
+      "end": 1096,
+      "address": 149554,
+      "slot": 163,
+      "field": "y",
+      "value": 41728
+    },
+    {
+      "symbol": "board_actor_literal_24842_",
+      "public": "board_actor_literal_context_",
+      "begin": 1096,
+      "end": 1106,
+      "address": 149570,
+      "slot": 163,
+      "field": "parameter_one",
+      "value": 10112
+    },
+    {
+      "symbol": "board_actor_literal_24985_",
+      "public": "board_actor_literal_context_",
+      "begin": 1111,
+      "end": 1121,
+      "address": 149893,
+      "slot": 164,
+      "field": "y",
+      "value": 44800
+    },
+    {
+      "symbol": "board_actor_literal_249a1_",
+      "public": "board_actor_literal_context_",
+      "begin": 1121,
+      "end": 1131,
+      "address": 149921,
+      "slot": 164,
+      "field": "parameter_two",
+      "value": 42112
+    },
+    {
+      "symbol": "board_actor_literal_249d0_",
+      "public": "board_actor_literal_context_",
+      "begin": 1136,
+      "end": 1147,
+      "address": 149968,
+      "slot": 165,
+      "field": "saved_x",
+      "value": -256
+    },
+    {
+      "symbol": "board_actor_literal_24d88_",
+      "public": "board_actor_literal_context_",
+      "begin": 1152,
+      "end": 1162,
+      "address": 150920,
+      "slot": 209,
+      "field": "parameter_one",
+      "value": -3072
+    },
+    {
+      "symbol": "board_actor_literal_24ec8_",
+      "public": "board_actor_literal_context_",
+      "begin": 1167,
+      "end": 1177,
+      "address": 151240,
+      "slot": 210,
+      "field": "x",
+      "value": -1920
+    },
+    {
+      "symbol": "board_actor_literal_24ee9_",
+      "public": "board_actor_literal_context_",
+      "begin": 1177,
+      "end": 1187,
+      "address": 151273,
+      "slot": 210,
+      "field": "parameter_one",
+      "value": -13056
+    },
+    {
+      "symbol": "board_actor_literal_25087_",
+      "public": "board_actor_literal_context_",
+      "begin": 1192,
+      "end": 1203,
+      "address": 151687,
+      "slot": 212,
+      "field": "saved_y",
+      "value": 36096
+    },
+    {
+      "symbol": "board_actor_literal_25195_",
+      "public": "board_actor_literal_context_",
+      "begin": 1208,
+      "end": 1218,
+      "address": 151957,
+      "slot": 212,
+      "field": "parameter_one",
+      "value": -1280
+    },
+    {
+      "symbol": "board_actor_literal_251d0_",
+      "public": "board_actor_literal_context_",
+      "begin": 1223,
+      "end": 1234,
+      "address": 152016,
+      "slot": 177,
+      "field": "saved_x",
+      "value": -27008
+    },
+    {
+      "symbol": "board_actor_literal_252f7_",
+      "public": "board_actor_literal_context_",
+      "begin": 1239,
+      "end": 1249,
+      "address": 152311,
+      "slot": 177,
+      "field": "y",
+      "value": 8064
+    },
+    {
+      "symbol": "board_actor_literal_259d7_",
+      "public": "board_actor_literal_context_",
+      "begin": 1254,
+      "end": 1264,
+      "address": 154071,
+      "slot": 182,
+      "field": "y",
+      "value": 2944
+    },
+    {
+      "symbol": "board_actor_literal_259f3_",
+      "public": "board_actor_literal_context_",
+      "begin": 1264,
+      "end": 1274,
+      "address": 154099,
+      "slot": 182,
+      "field": "parameter_two",
+      "value": -1664
+    },
+    {
+      "symbol": "board_actor_literal_25a22_",
+      "public": "board_actor_literal_context_",
+      "begin": 1279,
+      "end": 1290,
+      "address": 154146,
+      "slot": 183,
+      "field": "saved_x",
+      "value": -14464
+    },
+    {
+      "symbol": "board_actor_literal_25dfc_",
+      "public": "board_actor_literal_context_",
+      "begin": 1295,
+      "end": 1305,
+      "address": 155132,
+      "slot": 185,
+      "field": "y",
+      "value": 6912
+    },
+    {
+      "symbol": "board_actor_literal_25e18_",
+      "public": "board_actor_literal_context_",
+      "begin": 1305,
+      "end": 1315,
+      "address": 155160,
+      "slot": 185,
+      "field": "parameter_two",
+      "value": -3072
+    },
+    {
+      "symbol": "board_actor_literal_26210_",
+      "public": "board_actor_literal_context_",
+      "begin": 1320,
+      "end": 1330,
+      "address": 156176,
+      "slot": 188,
+      "field": "parameter_two",
+      "value": -6912
+    },
+    {
+      "symbol": "board_actor_literal_2623f_",
+      "public": "board_actor_literal_context_",
+      "begin": 1335,
+      "end": 1346,
+      "address": 156223,
+      "slot": 189,
+      "field": "saved_x",
+      "value": 18816
+    },
+    {
+      "symbol": "board_actor_literal_26350_",
+      "public": "board_actor_literal_context_",
+      "begin": 1351,
+      "end": 1361,
+      "address": 156496,
+      "slot": 189,
+      "field": "y",
+      "value": 3072
+    }
+  ]
+}

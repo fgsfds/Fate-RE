@@ -124,6 +124,9 @@ class Registrations(unittest.TestCase):
             self.assertGreater(enclosing['compiler_bytes'],0)
             self.assertGreater(enclosing['assembly_bytes'],0)
             self.assertEqual(enclosing['compiler_bytes']+enclosing['assembly_bytes'],span[1])
+            if symbol == 'initialize_board_actors':
+                from bind_board_actor import LAYOUT
+                self.assertEqual(enclosing['assembly_bytes'], sum(r['size'] for r in LAYOUT['retained']))
             self.assertNotIn(symbol.rstrip('_')+'_',registrations())
 
 

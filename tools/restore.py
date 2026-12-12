@@ -59,6 +59,7 @@ def mixed_routine(selector):
         for actor_layout in BOARD_ACTOR_PLACEMENT_LAYOUTS:
             objects.add(actor_layout['context']['object'])
             phases += actor_layout['phases']
+            phases += actor_layout.get('exact_sections', [])
     return dict(symbol=name, loaded_address=hex(layout['original_address']),
                 bytes=layout['original_size'],
                 compiler_bytes=sum(p['end']-p['begin'] for p in phases),
