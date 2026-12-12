@@ -19,6 +19,11 @@ def require(condition, message):
         raise ValueError(message)
 
 
+# Data bytes before the seed and code bytes before krand_.
+CASES = (("base", 0, 0), ("shift", 4, 0), ("narrow", 65532, 0),
+         ("wide", 65536, 0), ("cross", 0, 4092), ("reverse", 0, 4092))
+
+
 def build(linker):
     hashes = {name: digest for digest, name in
               (line.split() for line in (ROOT / "tools/inputs.sha256").read_text().splitlines()
@@ -35,15 +40,22 @@ def build(linker):
     shutil.copyfile(ROOT / "src/engine/krand.c", d / "krand.c")
     commands = ["@echo off", "set WATCOM=C:\\", "wcc386 krand.c /4r /s /or /bt=dos /fo=krand.obj > cc.log",
                 "if errorlevel 1 goto end"]
-    for name, prefix in (("base", ""), ("shift", "guard dd 2\n")):
-        (d / "seed.asm").write_text("segment _DATA public align=4 class=DATA use32\n"
-                                    "global _randomseed\n" + prefix + "_randomseed dd 1\n", encoding="ascii")
+    for name, data_bytes, code_bytes in CASES:
+        text = "segment _DATA public align=4 class=DATA use32\n"
+        if data_bytes:
+            text += f"guard times {data_bytes // 4} dd 2\n"
+        text += "global _randomseed\n_randomseed dd 1\n"
+        if code_bytes:
+            padding = f"segment _TEXT public align=4 class=CODE use32\ntimes {code_bytes} nop\n"
+            text = text + padding if name == "reverse" else padding + text
+        (d / "seed.asm").write_text(text, encoding="ascii")
+        objects = f"{name}.obj,krand.obj" if code_bytes else f"krand.obj,{name}.obj"
         subprocess.run([INPUTS / "nasm/nasm.exe", "-f", "obj", "seed.asm", "-o", name + ".obj"],
                        cwd=d, check=True)
         (d / "seed.asm").rename(d / (name + ".asm"))
         (d / (name + ".lnk")).write_text(
             f"format os2 le\noption map={name}.map\noption nodefaultlibs\noption start=krand_\n"
-            f"name {name}.exe\nfile krand.obj,{name}.obj\n", encoding="ascii")
+            f"name {name}.exe\nfile {objects}\n", encoding="ascii")
         commands.extend([f"wlink @{name}.lnk > {name}.log", "if errorlevel 1 goto end"])
     (d / "run.bat").write_text("\n".join(commands + ["echo PASS > done.txt", ":end", ""]), encoding="ascii")
     config = d / "run.conf"
@@ -73,13 +85,23 @@ def verify(d, rekit):
                                   and not row["relative"] for row in obj), "Unexpected compiler references")
     sites = sorted(row["site"] for row in obj)
     require(len(set(sites)) == 2, "Duplicate OMF site")
-    for name, displacement in (("base", 0), ("shift", 4)):
+    for name, displacement, code_bytes in CASES:
         rows = extract(name + ".exe")
-        require(sorted(row["object_offset"] for row in rows) == sites, "Unexpected LE sites")
-        require(all(row["kind"] == "LE:7" and row["object"] == 1 and row["width"] == 4
-                    and row["target"] == {"object": 2, "offset": displacement} for row in rows),
-                "LE targets did not follow _randomseed")
-        print(name, sites, rows[0]["target"])
+        code, data = (2, 1) if name == "reverse" else (1, 2)
+        first_page = int(name == "reverse")
+        expected = []
+        for site in sites:
+            position = code_bytes + site
+            for page in range(position // 4096, (position + 3) // 4096 + 1):
+                expected.append((position, page + first_page, position - page * 4096))
+        actual = [(row["object_offset"], row["page"], row["page_offset"]) for row in rows]
+        require(actual == sorted(expected, key=lambda item: item[1]), f"{name} page records {actual}")
+        width = 4 if displacement >= 65536 else 2
+        require(all(row["kind"] == "LE:7" and row["object"] == code and row["width"] == 4
+                    and row["target_width"] == width and row["flags"] == (16 if width == 4 else 0)
+                    and row["target"] == {"object": data, "offset": displacement} for row in rows),
+                f"{name} incorrect LE target or encoding")
+        print(name, actual, rows[0]["target"], "target width", width)
 
 
 if __name__ == "__main__":

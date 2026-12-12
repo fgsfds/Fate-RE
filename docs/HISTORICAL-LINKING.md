@@ -50,23 +50,23 @@ remain research questions. NASM 3.02 is a reconstruction tool.
 ## Reproduce the isolated link
 
 Use the repository Python 3.12 environment on Windows and matching-decomp
-2.5.13. Supply the DOS BINW WLINK.EXE from Watcom 10.5 with SHA-256
+2.5.14. Supply the DOS BINW WLINK.EXE from Watcom 10.5 with SHA-256
 `a0f1162b3e68a80bdee2cf6d10db9b33235fb1f074146e3d0a08f928f4a1685c`.
 The linker is external. Do not use the BINNT version. The tested Windows
 10.5 candidate exited with access violation 0xC0000005 before producing a map.
 
 ```powershell
-$rekit = "$HOME/.codex/plugins/cache/decomp-tools/matching-decomp/2.5.13/scripts/rekit.py"
-python experiments/probe_wlink.py C:\WATCOM\BINW\WLINK.EXE $rekit
+$rekit = "$HOME/.codex/plugins/cache/decomp-tools/matching-decomp/2.5.14/scripts/rekit.py"
+python tools/probe_wlink.py C:\WATCOM\BINW\WLINK.EXE $rekit
 ```
 
-The [probe](../experiments/probe_wlink.py) stages pinned tools and
+The [probe](../tools/probe_wlink.py) stages pinned tools and
 [krand.c](../src/engine/krand.c), compiles with the project defaults, and
-assembles two symbolic seed definitions using NASM -f obj. It writes a
-fresh pair of response files, links in one hidden DOSBox session and
+assembles six symbolic controls using NASM -f obj. It writes a
+fresh set of response files, links in one hidden DOSBox session and
 waits for exit. Inspect the printed directory for OMF, responses, logs,
 maps, LE files and extracted JSON. No Fate executable, layout inventory
-or manually specified relocation participates in either link.
+or manually specified relocation participates in any link.
 
 These are link-only controls using format os2 le, no default libraries
 and krand_ as entry. Warning 1014 is expected because there is no stack
@@ -87,21 +87,42 @@ LE records. Both followed the symbol when its DGROUP offset changed.
 The base image uses two-byte target offsets. Fate's seed requires four.
 The instruction bytes outside the two operands match. This is evidence
 for automatic fixups in one function. It leaves the DOS stub, startup,
-archive selection, page boundaries and full relocation order unresolved.
+archive selection and full relocation order unresolved.
+
+## Width, page and segment controls
+
+All six cases use the same compiler object. The verifier reads its two
+fixups, predicts page membership and checks ordered LE records, source
+objects, target objects, offsets, flags and target widths.
+
+| Control | Change and observed result |
+| --- | --- |
+| narrow | A preceding 65,532-byte array gives a two-byte target with flags 0. |
+| wide | Increasing that array to 65,536 bytes gives a four-byte target with flags 0x10. |
+| cross | Put 4,092 bytes of test code before krand_. Its first operand starts at 4,094. WLINK emits offsets 4,094 and -2 on consecutive pages, then 8 on the second page for the next operand. |
+| reverse | Keep the same link order as cross but declare _DATA before _TEXT in the first object. Data becomes object 1 and code becomes object 2. The same three records move one page later. |
+
+The padding exists only in these controlled inputs. Keep it out of the
+production sources. The reverse control shows why segment declaration order
+inside the first object matters even with an unchanged response file order.
+
+For independent verification after linking, run
+`python $rekit le-summary work/trial/FATE.EXE` with the actual build path.
+The reference has 23,359 records and 23,350 unique object-relative sites.
+Nine operands cross a page boundary. Of the target offsets, 2,058 use two
+bytes and 21,301 use four. Page consistency does not establish ordering
+or full file identity. Keep the raw image and relocation comparisons.
 
 ## Next controls and acceptance
 
-1. Move a symbolic datum across 64 KiB and an operand across a page.
-   Compare OMF frames and addends, map addresses, raw LE record widths,
-   order and cross-page duplicates with the [reference layout](RECONSTRUCTION.md).
-2. Introduce multiple units and a WLIB archive. Change one ordering,
+1. Introduce multiple units and a WLIB archive. Change one ordering,
    segment alignment or grouping choice at a time. Compare SEGDEF, GRPDEF,
    PUBDEF, EXTDEF and FIXUPP with maps and linker padding. Record failures.
-3. Recover startup, runtime, stub, stack and extender configuration. Test
+2. Recover startup, runtime, stub, stack and extender configuration. Test
    DOS4G responses and compare headers, objects, page maps and encoded
    relocation streams. Rebuild libraries where source is available and
    document versions and provenance of retained historical inputs.
-4. Promote only after a clean checkout builds with conventional tools and
+3. Promote only after a clean checkout builds with conventional tools and
    approved libraries, without the original executable, extracted layout,
    enumerated relocation sites, targets or order, or post-link patches.
    Keep all necessary LE relocations. Verify independently afterward against
