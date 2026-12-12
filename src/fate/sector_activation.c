@@ -1,8 +1,10 @@
-/* Look up a board's registered sector and prepare its tag dispatch.
+/* Look up a board's registered sector and prepare its activation sound.
  * EAX holds the sector number on entry. The overlay starts at ESP after
  * save_activation. The assembly dispatcher shares this frame and restores
  * the six registers on both the match and miss paths. */
-extern unsigned char sector[], level_sector_ids[];
+extern unsigned char sector[];
+struct sector_slot { short id, active; };
+extern struct sector_slot level_sector_ids[][32];
 extern signed char current_board;
 extern short level_sector_count[];
 extern unsigned char level_sector_x[], level_sector_y[];
@@ -26,8 +28,8 @@ extern void save_activation(void);
 #pragma aux save_activation = "push ebx" "push ecx" "push edx" "push esi" "push edi" "push ebp" "sub esp,34h" "push eax" modify exact [];
 extern void activation_return(void);
 #pragma aux activation_return aborts modify exact [];
-extern void dispatch_sector_tag(void);
-#pragma aux dispatch_sector_tag = "" aborts modify exact [];
+extern void check_ceiling_activation(unsigned long);
+#pragma aux check_ceiling_activation = "" parm [edi] aborts modify exact [];
 extern short current_si(void);
 #pragma aux current_si = value [si] modify exact [];
 extern short slot_index(void);
@@ -44,8 +46,8 @@ extern long si(long);
 #pragma aux si = parm [esi] value [esi] modify exact [esi];
 extern void load_hitag(short);
 #pragma aux load_hitag = parm [ax] modify exact [ax];
-extern void keep_kind(long);
-#pragma aux keep_kind = parm [edi] modify exact [edi];
+extern unsigned long keep_kind(long);
+#pragma aux keep_kind = parm [edi] value [edi] modify exact [edi];
 extern void set_ah(unsigned char);
 #pragma aux set_ah = parm [ah] modify exact [ah];
 extern long current_eax(void);
@@ -53,11 +55,20 @@ extern long current_eax(void);
 extern short sector_id(short);
 #pragma aux sector_id = parm [dx] value [dx] modify exact [dx];
 
+/* The sound dispatcher consumes ECX for recognized tags and EDI for all tags. */
+extern short left_icon, middle_icon, right_icon;
+extern void play_sound(int sound, long x, long y, int repeat);
+extern void select_item(int);
+extern short sound_number(void);
+#pragma aux sound_number = value [cx] modify exact [];
+extern void set_sound(long);
+#pragma aux set_sound = parm [ecx] modify exact [ecx];
 void activate_sector(volatile struct activation_frame frame);
 #pragma aux activate_sector parm caller [] aborts;
 void activate_sector(volatile struct activation_frame frame)
 {
     long offset, id, board, index, start, record;
+    unsigned long kind;
     short registered;
 
     save_activation();
@@ -65,7 +76,7 @@ void activate_sector(volatile struct activation_frame frame)
     offset = ax(id);
     offset = ax(offset << 2);
     offset = ax(offset + id);
-    keep_kind(*(short *)(sector + offset * 8 + 34));
+    kind = keep_kind(*(short *)(sector + offset * 8 + 34));
     load_hitag(*(short *)(sector + offset * 8 + 36));
     start = dx(1);
     set_ah(0);
@@ -79,7 +90,7 @@ void activate_sector(volatile struct activation_frame frame)
         index = bx(slot_index());
         offset = dx((unsigned long)offset << 7);
         record = si(index);
-        registered = sector_id(*(short *)(level_sector_ids + offset + record * 4));
+        registered = sector_id(*(short *)((unsigned char *)level_sector_ids + offset + record * 4));
         id = si(frame.sector_index);
         if (registered == (short)id)
             goto found;
@@ -108,6 +119,73 @@ found:
     record = ax(*(long *)(level_sector_y + offset));
     frame.wall_end = wall_cursor();
     frame.y = record;
-    /* Fall through to the retained comparison at 0x287bd. */
-    dispatch_sector_tag();
+
+    /* The four families share the same open and close sounds. Preserve
+     * the separate case entries and common tails emitted by Watcom. */
+    switch (kind) {
+    case 6: case 61: case 62: case 63:
+        board = current_board;
+        offset = dx(board);
+        index = ax((short)frame.index);
+        if (level_sector_ids[offset][index].active == 0) {
+            if (board <= 5) goto open_early;
+open_late:
+            set_sound(117);
+            break;
+        }
+        if (board <= 5) goto close_early;
+close_late:
+        set_sound(118);
+        break;
+    case 7: case 71: case 72: case 73:
+        board = current_board;
+        offset = dx(board);
+        index = ax((short)frame.index);
+        if (level_sector_ids[offset][index].active == 0) {
+open:
+            if (board > 5) goto open_late;
+open_early:
+            set_sound(115);
+            break;
+        }
+close:
+        if (board > 5) goto close_late;
+        set_sound(116);
+        break;
+    case 8: case 81: case 82: case 83:
+        board = current_board;
+        offset = dx(board);
+        index = ax((short)frame.index);
+        if (level_sector_ids[offset][index].active == 0) goto open;
+        goto close;
+    case 16: case 161: case 162: case 163:
+        board = current_board;
+        offset = dx(board);
+        index = ax((short)frame.index);
+        if (level_sector_ids[offset][index].active == 0) goto open;
+        if (board > 5) goto close_late;
+close_early:
+        set_sound(116);
+    }
+
+    switch (kind) {
+    case 6: case 7: case 8: case 16:
+        if (ax((short)frame.tag) == 2) break;
+play:
+        play_sound(sound_number(), frame.x, frame.y, 2);
+        break;
+    case 61: case 71: case 81: case 161:
+        if (left_icon) goto play;
+        select_item(15);
+        break;
+    case 62: case 72: case 82: case 162:
+        if (middle_icon) goto play;
+        select_item(16);
+        break;
+    case 63: case 73: case 83: case 163:
+        if (right_icon) goto play;
+        select_item(ax(current_board) == 7 ? 24 : 17);
+        break;
+    }
+    check_ceiling_activation(kind);
 }

@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 13335,
-  "unique_code_bytes": 324784,
-  "le_pointers": 18864,
+  "unique_code_bytes": 325317,
+  "le_pointers": 18876,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -54262,12 +54262,12 @@
     {
       "symbol": "activate_sector_",
       "object": "actsect.obj",
-      "object_sha256": "89cb5c7993743dc2745fb0519779733df9d8e212522c998b98c5054c5d2cd91e",
-      "sha256": "593ff96c63b84d2fc05f9018ff3483b52f4440603ef5252bd8f21298eabdc0af",
+      "object_sha256": "83823a6853fbf12b167a0ecacf9ee4cf484bd247b8b2e26f25f95b8fc616022d",
+      "sha256": "617e5a2ede4f2e87767b35fe59414465770d7c53710a0a55db5cea37e1c81c25",
       "raw_offset": "0x4dd10",
       "loaded_address": "0x28710",
-      "bytes": 173,
-      "le_pointers": 9
+      "bytes": 706,
+      "le_pointers": 21
     },
     {
       "symbol": "adjust_player_status_",

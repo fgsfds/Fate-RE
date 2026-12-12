@@ -1,6 +1,6 @@
 ; Activate a registered sector using its tag, wall bounds and animation state.
 BITS 32
-ORG 0x287bd
+ORG 0x289d2
 
 activation_state_504 equ 0x504
 left_icon equ 0x2038
@@ -11,8 +11,6 @@ activation_state_1b234 equ 0x1b234
 find_sector_animation equ 0x2efa1
 set_sector_animation equ 0x2efc0
 play_positioned_sound equ 0x34f76
-play_sound equ 0x34f79
-select_item equ 0x380d8
 neighbor_sector_at_z equ 0x50c63
 interpolation_hook equ 0x562e5
 level_sector_active equ 0x7639e
@@ -25,203 +23,10 @@ sector_wall_start equ 0x27c3a0
 activation_state_27c3a4 equ 0x27c3a4
 sector_floor_z equ 0x27c3a8
 
-; The C registration loop falls through with EDI holding the signed
-; lotag and ESP pointing at its 56-byte frame. Its miss path jumps
-; directly to .return. Both paths share the register restore below.
-dispatch_sector_tag:
-    cmp edi, 0x10
-    jc short .branch_28818
-    jna near .branch_288c1
-    cmp edi, 0x47
-    jc short .branch_28805
-    cmp edi, 0x49
-    jna near .branch_28874
-    cmp edi, 0x51
-    jc near .dispatch_sector_sound
-    cmp edi, 0x53
-    jna near .branch_288a3
-    cmp edi, strict dword 0xa1
-    jc near .dispatch_sector_sound
-    cmp edi, strict dword 0xa3
-    jna near .branch_288c1
-    jmp near .dispatch_sector_sound
-
-.branch_28805:
-    cmp edi, 0x3d
-    jc near .dispatch_sector_sound
-    cmp edi, 0x3f
-    jna short .branch_28836
-    jmp near .dispatch_sector_sound
-
-.branch_28818:
-    cmp edi, 0x7
-    jc short .branch_2882d
-    jna short .branch_28874
-    cmp edi, 0x8
-    jz near .branch_288a3
-    jmp near .dispatch_sector_sound
-
-.branch_2882d:
-    cmp edi, 0x6
-    jnz near .dispatch_sector_sound
-
-.branch_28836:
-    movsx ecx, byte [current_board]
-    mov edx, ecx
-    movsx eax, word [esp + 0x34]
-    shl edx, byte 0x7
-    cmp word [edx + eax*4 + level_sector_active], 0x0
-    jnz short .branch_28861
-    cmp ecx, 0x5
-    jng short .branch_28895
-
-.branch_28857:
-    mov ecx, 0x75
-    jmp near .dispatch_sector_sound
-
-.branch_28861:
-    cmp ecx, 0x5
-    jng near .branch_288e2
-
-.branch_2886a:
-    mov ecx, 0x76
-    jmp near .dispatch_sector_sound
-
-.branch_28874:
-    movsx ecx, byte [current_board]
-    mov edx, ecx
-    movsx eax, word [esp + 0x34]
-    shl edx, byte 0x7
-    cmp word [edx + eax*4 + level_sector_active], 0x0
-    jnz short .branch_2889c
-
-.branch_28890:
-    cmp ecx, 0x5
-    jg short .branch_28857
-
-.branch_28895:
-    mov ecx, 0x73
-    jmp short .dispatch_sector_sound
-
-.branch_2889c:
-    cmp ecx, 0x5
-    jg short .branch_2886a
-    jmp short .branch_288e2
-
-.branch_288a3:
-    movsx ecx, byte [current_board]
-    mov edx, ecx
-    movsx eax, word [esp + 0x34]
-    shl edx, byte 0x7
-    cmp word [edx + eax*4 + level_sector_active], 0x0
-    jz short .branch_28890
-    jmp short .branch_2889c
-
-.branch_288c1:
-    movsx ecx, byte [current_board]
-    mov edx, ecx
-    movsx eax, word [esp + 0x34]
-    shl edx, byte 0x7
-    cmp word [edx + eax*4 + level_sector_active], 0x0
-    jz short .branch_28890
-    cmp ecx, 0x5
-    jg short .branch_2886a
-
-.branch_288e2:
-    mov ecx, 0x74
-
-.dispatch_sector_sound:
-    cmp edi, 0x48
-    jc short .branch_2893e
-    jna near .check_middle_icon_sound
-    cmp edi, 0x53
-    jc short .branch_2892d
-    jna near .check_right_icon_sound
-    cmp edi, strict dword 0xa2
-    jc short .branch_2891c
-    jna near .check_middle_icon_sound
-    cmp edi, strict dword 0xa3
-
-.branch_28911:
-    jz near .check_right_icon_sound
-    jmp near .check_ceiling_activation
-
-.branch_2891c:
-    cmp edi, strict dword 0xa1
-
-.branch_28922:
-    jz near .check_left_icon_sound
-    jmp near .check_ceiling_activation
-
-.branch_2892d:
-    cmp edi, 0x51
-    jc short .branch_28939
-    jna short .check_left_icon_sound
-    jmp near .check_middle_icon_sound
-
-.branch_28939:
-    cmp edi, 0x49
-    jmp short .branch_28911
-
-.branch_2893e:
-    cmp edi, 0x3d
-    jc short .branch_28951
-    jna short .check_left_icon_sound
-    cmp edi, 0x3f
-    jc short .check_middle_icon_sound
-    jna short .check_right_icon_sound
-    cmp edi, 0x47
-    jmp short .branch_28922
-
-.branch_28951:
-    cmp edi, 0x6
-    jc near .check_ceiling_activation
-    cmp edi, 0x8
-    jna short .branch_28968
-    cmp edi, 0x10
-    jnz near .check_ceiling_activation
-
-.branch_28968:
-    movsx eax, word [esp + 0x30]
-    cmp eax, 0x2
-    jz short .check_ceiling_activation
-
-.play_activation_sound:
-    mov ebx, [esp + 0x8]
-    mov edx, [esp + 0xc]
-    movsx eax, cx
-    mov ecx, 0x2
-    call play_sound
-    jmp short .check_ceiling_activation
-
-.check_left_icon_sound:
-    cmp word [left_icon], 0x0
-    jnz short .play_activation_sound
-    mov eax, 0xf
-    jmp short .show_required_item
-
-.check_middle_icon_sound:
-    cmp word [middle_icon], 0x0
-    jnz short .play_activation_sound
-    mov eax, 0x10
-    jmp short .show_required_item
-
-.check_right_icon_sound:
-    cmp word [right_icon], 0x0
-    jnz short .play_activation_sound
-    movsx eax, byte [current_board]
-    cmp eax, 0x7
-    jnz short .branch_289c8
-    mov eax, 0x18
-    jmp short .show_required_item
-
-.branch_289c8:
-    mov eax, 0x11
-
-.show_required_item:
-    call select_item
-
-.check_ceiling_activation:
+; C handles registration, sound and icon checks. EDI holds the signed
+; lotag and ESP points to the shared 56-byte frame. A registration
+; miss jumps directly to .return.
+check_ceiling_activation:
     cmp edi, 0x6
     jz near .activate_ceiling
     cmp edi, 0x8

@@ -8,6 +8,14 @@ before repeating a matrix.
 
 ## Common compiler boundaries
 
+- **Sector activation.** With the ceiling condition included, direct access
+  through a 40-byte sector structure changed the index register at +14
+  for the tags or +113 for the wall bounds. Each isolated substitution
+  preserved length but changed five bytes. Binding an extra copy to EAX
+  or EDX before the array subscript did not fix both sites. Recheck after
+  extending the lifetime of the sector index through the animation calls.
+  The typed four-byte registration slots already match in the sound switch.
+
 - **`log2_one_plus` standalone C wrapper:** With `/4r /s /or /bt=dos`, a wrapper
   around `add_extended_stack` emits 24 bytes ending in RET; the original 25-byte
   entry preserves EAX and falls through into `log2_multiply`. Do not register it
