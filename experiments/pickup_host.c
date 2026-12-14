@@ -40,10 +40,17 @@ void shutdown_step_h(void) {}
 
 char loop_exit;
 short loop_candidate, loop_request_a, loop_request_b, loop_candidate_b;
+#ifdef VIEW_CONTROL
+short loop_toggle_a, loop_toggle_b, loop_skip_neighbors;
+long loop_last_tick, loop_updates;
+#else
 short loop_toggle_a, loop_toggle_b, loop_skip_neighbors, loop_sector, loop_scale;
 long loop_last_tick, loop_queue_read, loop_queue_write, loop_updates, main_state_b;
+#endif
 void loop_poll(void) {}
+#ifndef VIEW_CONTROL
 void loop_process(void) {}
+#endif
 void loop_special(void) {}
 void loop_render(void) {}
 void loop_timing(long scale, long elapsed) {}

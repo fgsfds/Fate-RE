@@ -28,9 +28,10 @@ extern void frame_copy_position(const void *,void *,unsigned);
 #pragma aux frame_copy_position = "rep movsd" parm [esi] [edi] [ecx] modify exact [ecx esi edi];
 extern int checksum_gameplay_state(void);
 #pragma aux checksum_gameplay_state modify exact [eax];
-extern void update_interpolations(void), update_player_motion(int), do_animations(void);
+extern int updateinterpolations(void);
+extern void update_player_motion(int), do_animations(void);
 extern void update_board_environment(void), rotate_network_lead_player(void);
-#pragma aux update_interpolations modify exact [eax];
+#pragma aux updateinterpolations modify exact [eax];
 #pragma aux update_player_motion parm [eax] modify exact [eax];
 #pragma aux do_animations modify exact [eax];
 #pragma aux update_board_environment modify exact [eax];
@@ -86,7 +87,7 @@ void process_gameplay_frame(void)
     }
     for(current=connecthead;(short)current>=0;current=connectpoint2[(short)current])
         frame_previous_sector[(short)current]=frame_player_sector[(short)current];
-    update_interpolations();
+    updateinterpolations();
     if(frame_integer_eax(player_count)<=2 && frame_recording_mode==1) {
         slot=0;
         for(current=connecthead;current>=0;current=connectpoint2[current],++slot) {

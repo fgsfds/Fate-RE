@@ -24,14 +24,14 @@ PUBLICS = {
                  '8a160ddf1d60be8a6cbf678d4ab5d264fb7dbbe232ebe761606c896b8614e2c2'),
 }
 RECORDS = {
-    'prepare_loaded_board_': '64f5415241a61d6ce828d9441a609bb4c09b851ecb9cb686ed7e9ec301fc2a01',
-    'setup_slots_': '476fb365159fb2315c0b5d4377d004d25d00952c019e0e4ac51022000a76723c',
-    'setup_depth_': 'fb836c17acccac060a428118d72b3eef9dbcd85db30b17a01963beee705d91e5',
-    'setup_walls_': '0587c7196911ba0635506e2a90f53bf0225379fa6d56934289b48be8d823d93e',
-    'setup_center_': 'd1e770270ce6b7bae98eb3f25d22fcb038c1b4d3b6fed9b99c3e345f8b4d0368',
-    'setup_mode_': 'f7622fcf1036b769a046c7ffc29ef880f06efdac6afc6134ef644d4503cc0196',
-    'setup_height_': '76cb71c1bd11238b5c3bb5c51020af4f1ef54932aedc7ea6fc7d6215fb28efc5',
-    'setup_angle_': '882fdd8cb9d6c459b839db338263e91271a1a1c36008a7e324aa0ee5939e76eb',
+    'prepare_loaded_board_': '295fe14aa3323b10327bce4abee68d2de1620021d52a35c7f37e3888d3f3c28c',
+    'setup_slots_': '480a2946bc032162969ff3a8f23ec082ef7cf0001980549c0b5d06ad20fa017c',
+    'setup_depth_': 'c5525b5fb31f3545091242c146b6de3a052512e8ecd8c8f5bb2a7560e26d61f5',
+    'setup_walls_': '88bd36967837fcbf333dad253d1080a5894d40b2563e5e94e0efc320fb2218e1',
+    'setup_center_': 'd040ea956d4bab72a8dc252a2962c369dbea9eb08a6ebbcd925696b49a47468b',
+    'setup_mode_': 'bc4bd183fd68ca2097532ad95bee8e1bf9e1dbf059dc65a651231fcdf762fdd8',
+    'setup_height_': '95d0aeee8b56ae9aa3ec545ceed4cbe608815fed656e87d2db833a58095a784a',
+    'setup_angle_': '294efa1f0c3a62dea2d70c999125013314d88b261d47c73952dced5ceabd0a94',
 }
 
 # Function offset, compiler offset and object. The next offset ends the run.

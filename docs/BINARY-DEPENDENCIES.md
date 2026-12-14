@@ -570,6 +570,43 @@ two map loaders, three motion modules and sequence starter remain
 partial comparisons. The three DATA objects match 5,324 initialized
 bytes. These results overlap the production source totals.
 
+## Sprite view and gameplay frame control
+
+The `--sprite-view` control extends the [teleport and board saving control](#teleport-and-board-saving-control).
+Use matching-decomp 2.5.34 or later to check storage aliases. The compiler
+and linker have no access to the reference image through the DOS mount.
+The optional comparison runs after the link.
+
+```powershell
+python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --sprite-view
+python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --sprite-view --reference work/reference.exe
+```
+
+Both commands produce 315,623 bytes with SHA-256
+`2088b61b81fce1b57be7800ab93761efa31ddb7b17aed73ac4bf46cc1df874c9`.
+The LE image contains 10,635 records at 10,628 sites. The map corroborates
+36 placements, 554 public definitions and 708 referenced names. The CODE
+scan checks 10,906 OMF bindings.
+
+| New object | WLINK trial | Game | Match |
+| --- | ---: | ---: | --- |
+| `sprview.obj` | `0x198df` | `0x2a1ef` | 895 bytes including both switch tables, 70 bindings |
+| `procfram.obj` | `0x19c5e` | `0x2d23e` | 732 bytes and 70 bindings |
+| `cfgdata.obj` | DATA + `0x19e8` | DATA + `0x3bec` | 280 bytes and 28 public offsets |
+
+The loop calls `process_gameplay_frame_`, which calls the restored
+`updateinterpolations_`. Both sprite routines read one status mask.
+Seven trial objects use 43 operands in the configuration block. Five
+complete objects retain 27 of those operands in the original. The other
+16 belong to the two map loaders. The host still supplies callbacks for
+checksums, player motion, animations, board updates and network rotation.
+
+The trial links four unmodified Build objects and 28 game CODE objects
+totaling 40,627 game bytes. Of these, 22 complete game objects match 28,610
+CODE bytes in the original. The six partial comparisons remain separate.
+Four game DATA objects match 5,604 bytes. These counts overlap the exact
+build and add no new source credit.
+
 ## Reproducing the library survey
 
 Use the same plugin for this optional verification. Each binary

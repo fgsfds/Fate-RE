@@ -82,7 +82,7 @@ def scenario(memory, code, names, blocks, entry, number=-1, start=(0, 0), angle=
         cpu.reg_write(ARGS[0], d('board_filename'))
         cpu.mem_write(d('board_filename'), b'fixture.map\0')
         put(d('xdim'), 'I', width)
-        for name in ('actor_clock', 'last_tick', 'rotate_saved_clock', 'selection',
+        for name in ('actor_clock', 'last_tick', 'input_clock', 'selection',
                      'second_player_selection', 'startofdynamicinterpolations'):
             put(d(name), 'i', -8888)
     put(d('current_board'), 'b', board)
@@ -240,7 +240,7 @@ def scenario(memory, code, names, blocks, entry, number=-1, start=(0, 0), angle=
         if initial:
             assert [cpu.reg_read(r) for r in ARGS[1:]] == [0, 0, 0x5a5a03ff]
             assert all(get(d(name), 'I') == 0 for name in (
-                'actor_clock', 'last_tick', 'rotate_saved_clock', 'selection', 'second_player_selection'))
+                'actor_clock', 'last_tick', 'input_clock', 'selection', 'second_player_selection'))
             assert get(d('startofdynamicinterpolations'), 'I') == 0x80000103
             assert get(d('status_minimum_width'), 'H') == (width + 1) & 0xffff
             assert cpu.mem_read(d('status_right_tenths'), 64) == pack('<I', 1000) * 16

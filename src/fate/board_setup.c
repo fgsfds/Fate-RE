@@ -126,7 +126,7 @@ extern short frame_previous_sector[], player_sprite[], status_minimum_width;
 extern short board_state_6304c[], board_state_6317c[];
 extern long xdim;
 extern BoardPosition frame_sprite_positions[];
-extern long actor_clock, last_tick, rotate_saved_clock, startofdynamicinterpolations;
+extern long actor_clock, last_tick, input_clock, startofdynamicinterpolations;
 
 extern void initialize_board_sprite_state(void);
 #pragma aux initialize_board_sprite_state modify exact [eax];
@@ -521,6 +521,6 @@ void prepare_loaded_board(const char *path)
     finalize_board_state(player_sector[connecthead]);
     actor_clock = 0;
     last_tick = 0;
-    rotate_saved_clock = 0;
+    input_clock = 0;
     startofdynamicinterpolations = numinterpolations;
 }

@@ -222,6 +222,33 @@ class IncrementalCompiler(CompilerCacheContract, unittest.TestCase):
             build.assert_fresh(self.scratch)
         self.assertEqual(self.run_build()['compiled'], ['sample'])
 
+    def test_pinned_source_and_nested_header_times_have_local_effects(self):
+        (self.source.parent / 'other.h').write_text('/* unrelated */')
+        build.HEADERS.extend(['engine/nested.h', 'engine/other.h'])
+        self.run_build()
+        build.SOURCE_TIMES['other.h'] = '2026-11-12T12:34:00'
+        build.assert_fresh(self.scratch)
+        self.assertEqual(self.run_build()['compiled'], [])
+        for name in ('sample.c', 'nested.h'):
+            build.SOURCE_TIMES[name] = '2026-11-12T12:34:02'
+            self.cache_assert_invalid()
+            self.assertEqual(self.run_build()['compiled'], ['sample'])
+            self.assertEqual(self.run_build()['compiled'], [])
+        state = build.assert_fresh(self.scratch)['sample']
+        self.assertEqual(set(state['source_times']), {'sample.c', 'nested.h'})
+        build.SOURCE_TIMES['nested.h'] = '2026-11-12T12:34:04'
+        self.cache_assert_invalid()
+        self.assertEqual(self.run_build()['compiled'], ['sample'])
+        del build.SOURCE_TIMES['nested.h']
+        self.cache_assert_invalid()
+        self.assertEqual(self.run_build()['cache_hits'], ['sample'])
+
+    def test_pin_must_name_a_staged_file(self):
+        build.SOURCE_TIMES['../other.c'] = '2026-11-12T12:34:00'
+        with self.assertRaisesRegex(ValueError, 'Unknown staged timestamp input'):
+            self.run_build()
+        self.process.assert_not_called()
+
     def test_timestamp_only_change_does_not_recompile(self):
         self.run_build()
         os.utime(self.source, (1234567890, 1234567890))

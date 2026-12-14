@@ -31,23 +31,7 @@ INCLUDES.update({'getpkt': 'network/getpkt', 'netctrl': 'network/netctrl',
                  'ipxctx': 'network/ipxctx'})
 # Preserve existing initialized-DATA object provenance. CODE comparisons ignore
 # volatile OMF timestamps; these historical DATA hashes still require them.
-SOURCE_TIMES = {
-    'cfgdata.c': '2026-12-15T00:10:48',
-    **dict.fromkeys(('terminal.h', 'termdata.c'), '2026-12-12T23:10:58'),
-    'seqtexts.c': '2026-12-12T22:16:00',
-    **dict.fromkeys(('animrow.h', 'framedat.c'), '2026-12-12T21:03:45'),
-    **dict.fromkeys(('animdefs.c', 'navdata.c', 'navdata.h'), '2026-11-13T04:23:26'),
-    'cacheunt.c': '2026-11-13T00:54:54', 'cacheprf.c': '2026-11-13T00:11:44',
-    'initcach.c': '2026-11-12T23:48:20', 'allocach.c': '2026-11-12T23:46:18',
-    'agecache.c': '2026-11-12T23:42:00', 'report.c': '2026-11-13T00:07:36',
-    'initgr.c': '2026-11-13T00:03:20', 'uninitgr.c': '2026-11-12T23:57:48',
-    'kopen4.c': '2026-11-12T23:58:30', 'kread.c': '2026-11-12T23:57:48',
-    'klseek.c': '2026-11-12T23:52:34', 'kfilelen.c': '2026-11-12T23:52:34',
-    'kclose.c': '2026-11-12T23:55:20', 'msgconst.c': '2026-11-13T00:50:50',
-    'cachemsg.c': '2026-11-13T00:35:06', 'cacheglo.c': '2026-11-13T00:38:36',
-    'forcecon.c': '2026-11-13T02:41:10', 'maintext.c': '2026-11-13T03:37:10',
-    'mousedef.c': '2026-11-13T10:47:10', 'netdefs.c': '2026-11-13T02:05:40',
-}
+SOURCE_TIMES = json.loads((TOOLS / 'data/restoration-source-times.json').read_text(encoding='utf-8'))
 
 
 def digest(path):
@@ -155,10 +139,12 @@ def tool_identity(compiler, dosbox, version):
     return {path.name.lower(): expected for path, expected in paths.items()}
 
 
-def unit_state(unit, staged, identity):
+def unit_state(unit, staged, identity, stamps):
+    inputs = dependencies(ROOT / 'src' / (unit.source + '.c'), staged)
     state = {
         'source': unit.source, 'staged': unit.filename, 'flags': unit.flags,
-        'inputs': dependencies(ROOT / 'src' / (unit.source + '.c'), staged),
+        'inputs': inputs,
+        'source_times': {name: stamp for name, (path, stamp) in stamps.items() if path in inputs},
         'tools': identity, 'driver_sha256': digest(__file__),
         # Hash this unit's registration, not the entire manifest: adding an
         # unrelated restoration must not invalidate every existing object.
@@ -177,7 +163,14 @@ def read_provenance(build):
 
 def current_states(units, identity):
     staged = staged_sources(load_units())
-    return {unit.name: unit_state(unit, staged, identity) for unit in units}
+    # Pin DOS timestamps only for dependencies of this unit. Adding a new
+    # initialized table must not invalidate unrelated compiler objects.
+    stamps = {}
+    for name, value in SOURCE_TIMES.items():
+        if name not in staged:
+            raise ValueError(f'Unknown staged timestamp input: {name}')
+        stamps[name] = (staged[name].resolve().relative_to(ROOT.resolve()).as_posix(), value)
+    return {unit.name: unit_state(unit, staged, identity, stamps) for unit in units}
 
 
 def is_current(build, name, state, previous):

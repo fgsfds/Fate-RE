@@ -22,14 +22,22 @@ long frame_old_x[16], frame_old_y[16], frame_old_z[16], frame_old_horizon[16], f
 short frame_old_angle[16];
 short activation_sprite_count, board_state_7deca, activation_sprite_index[4097];
 unsigned char activation_counter[4097];
+#ifdef VIEW_CONTROL
+unsigned char message_length;
+#else
 unsigned char message_length, board_state_3d02, input_mode;
 #ifdef TELEPORT_CONTROL
 long numinterpolations, startofdynamicinterpolations;
 #else
 long animatecnt, numinterpolations, startofdynamicinterpolations;
 #endif
+#endif
 long *curipos[1024], oldipos[1024], bakipos[1024];
+#ifdef VIEW_CONTROL
+long input_read_index, input_frame;
+#else
 long input_read_index, input_frame, received_write_index;
+#endif
 Input frame_current_input[16];
 short fountain_wall[16], fountain_count[16], slime_sound_count[17];
 short teleport_count, wall_pan_count, floor_pan_count, drag_count;
@@ -43,7 +51,14 @@ long selection, board_state_630bc[16], board_state_62edc[16], frame_player_heigh
 unsigned char player_mode[16];
 short frame_previous_sector[16], player_sprite[16], status_minimum_width;
 short board_state_6304c[16], board_state_6317c[16];
+#ifdef VIEW_CONTROL
+long frame_sprite_positions[4096][3], actor_clock;
+#else
+/* Retain the original host's BSS order. Watcom orders these scratch
+ * definitions by C identifier before applying the external spelling. */
+#pragma aux rotate_saved_clock "_input_clock";
 long frame_sprite_positions[4096][3], actor_clock, rotate_saved_clock;
+#endif
 
 void restore_board_actor_sprites(void) {}
 void initialize_board_sprite_state(void) {}

@@ -61,7 +61,11 @@ and artifact freshness. Follow those locations rather than reading all registrie
 Keep probes in ignored `work/` and the hash-verified reference separate from
 output. New candidates need a compiler-unit entry and supported bindings;
 research spans can use `--symbol`, `--raw-offset` and `--size`. DATA-only objects
-need whole-image validation. Source/flag/header keys control cache reuse.
+need whole-image validation. Source, flag and header changes invalidate the affected objects.
+The [timestamp manifest](../tools/data/restoration-source-times.json) pins
+DOS local times for objects whose initialized DATA hashes include them.
+Use staged names, including headers. Only units depending on a changed
+pin need recompilation. A compiler or driver change invalidates all units.
 
 Use `validate --changed` against an existing provenance baseline for the edit
 loop. It checks changed compiler units, not all assembler/tool changes. Both

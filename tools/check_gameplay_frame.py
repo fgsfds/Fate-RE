@@ -66,7 +66,7 @@ CALLS = {
     0x2eeae: 'do_animations',
     0x2f035: 'rotate_network_lead_player',
     0x33c3f: 'checksum_gameplay_state',
-    0x34589: 'update_interpolations',
+    0x34589: 'updateinterpolations',
 }
 
 

@@ -23,11 +23,17 @@ HOST = """\
 #pragma pack(1)
 typedef struct { unsigned char forward, strafe, turn; short buttons; } Input;
 #pragma pack()
+#ifdef VIEW_CONTROL
+unsigned char packet[546];
+#else
 unsigned long last_tick;
 unsigned char timer_enabled, network_enabled, packet[546];
+#endif
 Input local_input, previous_local_input, second_player_input;
 Input current_input[16], previous_input[16];
+#ifndef VIEW_CONTROL
 long event_write_index, event_read_index;
+#endif
 short event_queue[256];
 volatile unsigned char key_state[256];
 long second_player_selection, second_player_forward, second_player_strafe, second_player_turn;
@@ -157,10 +163,36 @@ void play_positioned_sound(const char *name, int hz, int gain, long *x, long *y,
 """
 
 
+VIEW_MODULES = {'sprview': 'sprite_view', 'procfram': 'process_gameplay_frame'}
+VIEW_NAMES = {
+    'frameprf': {'loop_process': 'process_gameplay_frame', 'loop_scale': 'viewed_player',
+                 'loop_queue_read': 'input_read_index', 'loop_queue_write': 'input_frame',
+                 'main_state_b': 'input_clock', 'loop_sector': 'player_sector'},
+    'sprview': {'sprite_old_positions': 'frame_sprite_positions'},
+    'procfram': {
+        'frame_sprite': 'sprite', 'player_count': 'numplayers',
+        **{'frame_player_' + field: 'player_' + field
+           for field in ('x', 'y', 'z', 'horizon', 'angle', 'sector')},
+    },
+}
+
+VIEW_HOST = """\
+long smoothratio, recorded_frame_count;
+unsigned long processed_frame_count;
+Input frame_recorded_input[16384][2], input_history[256][16];
+int checksum_gameplay_state(void) { return 0; }
+void update_player_motion(int player) {}
+void do_animations(void) {}
+void update_board_environment(void) {}
+void rotate_network_lead_player(void) {}
+"""
+
+
 def build(watcom, external, doors=False, actors=False, pickups=False, boards=False,
-          motion=False, frames=False, sequences=False, teleports=False):
-    require(sum((doors, actors, pickups, boards, motion, frames, sequences, teleports)) <= 1,
+          motion=False, frames=False, sequences=False, teleports=False, sprite_view=False):
+    require(sum((doors, actors, pickups, boards, motion, frames, sequences, teleports, sprite_view)) <= 1,
             'Select one control at a time')
+    teleports = teleports or sprite_view
     sequences = sequences or teleports
     frames = frames or sequences
     motion = motion or frames
@@ -189,7 +221,10 @@ def build(watcom, external, doors=False, actors=False, pickups=False, boards=Fal
     if teleports:
         extra = '#define TELEPORT_CONTROL\n' + extra + TELEPORT_HOST
         shutil.copyfile(ROOT / 'src/fate/terminal.h', d / 'terminal.h')
-    (d / 'host.c').write_text(HOST + extra, encoding='ascii')
+    host = HOST + extra
+    if sprite_view:
+        host = '#define VIEW_CONTROL\n' + host + VIEW_HOST
+    (d / 'host.c').write_text(host, encoding='ascii')
     sources = {'tick': 'faketimerhandler'}
     if doors:
         sources.update(DOOR_MODULES)
@@ -211,10 +246,14 @@ def build(watcom, external, doors=False, actors=False, pickups=False, boards=Fal
         sources.update(SEQUENCE_MODULES, seqtexts='sequence_messages')
     if teleports:
         sources.update(TELEPORT_MODULES, termdata='terminal_and_inventory_defaults')
+    if sprite_view:
+        sources.update(VIEW_MODULES, cfgdata='interaction_configuration')
+    overrides = {'event': EVENT_NAMES, 'wanim': FRAME_NAMES, **SEQUENCE_NAMES, **TELEPORT_NAMES}
+    if sprite_view:
+        overrides.update(VIEW_NAMES)
     for dest, source in sources.items():
         path = ROOT / f'src/fate/{source}.c'
-        if motion and (dest in MOTION_MODULES or dest == 'wanim' or dest in SEQUENCE_NAMES or dest in TELEPORT_NAMES):
-            overrides = {'event': EVENT_NAMES, 'wanim': FRAME_NAMES, **SEQUENCE_NAMES, **TELEPORT_NAMES}
+        if motion and (dest in MOTION_MODULES or dest in overrides):
             macros = overrides.get(dest, MOTION_NAMES)
             # The engine exports sprite and sector. Preserve local variables
             # with those names by changing only the external spelling.
@@ -334,6 +373,62 @@ def frame_tables(d, rekit, path, link_map, code, *, paired=None):
     return dict(row, table_references=table_refs)
 
 
+def table_consumers(scan, code, table):
+    """Verify a single public provider and every reported consumer site."""
+    expected = table['publics']
+    links = scan['correlations']['data_links']
+    used = {}
+    for item in links:
+        symbol = item['symbol']
+        if symbol not in expected:
+            continue
+        provider, = item['providers']
+        source = scan['inputs'][provider['input'] - 1]
+        require(Path(source['path']).name == table['object'] and item['object'] == 2
+                and item['offset'] == expected[symbol], f'Conflicting provider for {symbol}')
+        for ref in item['references']:
+            module = Path(scan['inputs'][ref['input'] - 1]['path']).name
+            sites = [f['site'] for f in code[module]['bindings'] if f['target'].get('external') == symbol]
+            require(sites == ref['sites'], f'Operand evidence for {module} and {symbol}')
+            used.setdefault(symbol, {})[module] = sites
+    return used
+
+
+def interaction_tables(d, rekit, path, link_map, scan, code, rows):
+    """Confirm the gameplay tick, loop, interpolation and sprite view share configuration storage."""
+    sys.path.insert(0, str(ROOT / 'tools'))
+    from verify_interaction_configuration import CONSUMERS, PUBLICS, SIZE, check_consumer, verify
+
+    table = scalar_table(d, rekit, path, link_map, 'cfgdata.obj', SIZE, paired=scan, count=len(PUBLICS))
+    require(table['publics'] == {name: table['offset'] + delta for name, delta in PUBLICS},
+            'Interaction DATA layout')
+    if not link_map:
+        check = verify(path.read_bytes(), (d / table['object']).read_bytes())
+        require(int(check['ds_offset'], 16) == table['offset'], 'Wrong configuration DATA placement')
+    for key, size in [('sprview.obj', 895), ('procfram.obj', 732)]:
+        require((rows[key]['code_bytes'], rows[key]['references']) == (size, 70), f'{key} extent or fixups')
+    expected = {}
+    for unit in ('faketick', 'procfram', 'sprview', 'interp'):
+        name = 'tick.obj' if unit == 'faketick' else unit + '.obj'
+        check_consumer(unit, (d / name).read_bytes())
+        expected[name] = Counter(symbol for symbol, _ in CONSUMERS[unit])
+    expected['frameprf.obj'] = Counter(_timer_enabled=2, _viewed_player=1, _input_clock=1)
+    if link_map:
+        common = Counter(_board_state_3d02=1, _input_mode=1, _event_write_index=1,
+                         _received_write_index=1, _event_read_index=1, _numinterpolations=1)
+        expected['destload.obj'] = common
+        expected['boardset.obj'] = common + Counter(_numinterpolations=1, _last_tick=1,
+                                                   _input_clock=1, _startofdynamicinterpolations=1)
+    used = table_consumers(scan, code, table)
+    actual = {}
+    for symbol, modules in used.items():
+        for name, sites in modules.items():
+            actual.setdefault(name, Counter())[symbol] = len(sites)
+    require(actual == expected, 'Configuration DATA consumers')
+    require(not scan['correlations']['data_aliases'], 'Unresolved storage aliases')
+    return dict(table, consumers=used)
+
+
 def terminal_tables(d, rekit, path, link_map, scan, code, rows):
     """Cross-check independently placed DATA, including the animation count shared by board saving."""
     sys.path.insert(0, str(ROOT / 'tools'))
@@ -357,21 +452,7 @@ def terminal_tables(d, rekit, path, link_map, scan, code, rows):
                'spawnpos.obj': (507, 18), 'telepdst.obj': (501, 26)}
     for name, layout in extents.items():
         require((rows[name]['code_bytes'], rows[name]['references']) == layout, f'{name} extent or fixups')
-    links = scan['correlations']['data_links']
-    used = {}
-    for item in links:
-        symbol = item['symbol']
-        if symbol not in expected:
-            continue
-        provider, = item['providers']
-        source = scan['inputs'][provider['input'] - 1]
-        require(Path(source['path']).name == table['object'] and item['object'] == 2
-                and item['offset'] == expected[symbol], f'Conflicting provider for {symbol}')
-        for ref in item['references']:
-            module = Path(scan['inputs'][ref['input'] - 1]['path']).name
-            sites = [f['site'] for f in code[module]['bindings'] if f['target'].get('external') == symbol]
-            require(sites == ref['sites'], f'Operand evidence for {module} and {symbol}')
-            used.setdefault(symbol, {})[module] = sites
+    used = table_consumers(scan, code, table)
     users = {'savboard.obj': 1}
     if link_map:
         users.update({'boardset.obj': 1, 'destload.obj': 1})
@@ -381,7 +462,8 @@ def terminal_tables(d, rekit, path, link_map, scan, code, rows):
 
 
 def measured(d, rekit, path, link_map=None, *, doors=False, actors=False, pickups=False, boards=False,
-             motion=False, frames=False, sequences=False, teleports=False):
+             motion=False, frames=False, sequences=False, teleports=False, sprite_view=False):
+    teleports = teleports or sprite_view
     sequences = sequences or teleports
     frames = frames or sequences
     motion = motion or frames
@@ -406,11 +488,15 @@ def measured(d, rekit, path, link_map=None, *, doors=False, actors=False, pickup
         game.extend(key + '.obj' for key in SEQUENCE_MODULES if link_map is not None or key != 'startseq')
     if teleports:
         game.extend(key + '.obj' for key in TELEPORT_MODULES)
+    if sprite_view:
+        game.extend(key + '.obj' for key in VIEW_MODULES)
     modules = (*game, *BUILD)
     scan_options = ['--wlink-map', link_map] if link_map is not None else []
     if teleports:
         for name in ('termdata.obj', 'seqtexts.obj', 'framedat.obj'):
             scan_options.extend(['--with-data', '2', d / name])
+    if sprite_view:
+        scan_options.extend(['--with-data', '2', d / 'cfgdata.obj'])
     scan = report(rekit, 'omf-candidates', path, *(d / key for key in modules),
                   '--companions', '--fold-case', *scan_options)
     require(not scan['correlations']['conflicts'] and not scan['correlations']['competing_starts'],
@@ -418,7 +504,7 @@ def measured(d, rekit, path, link_map=None, *, doors=False, actors=False, pickup
     definitions, references, rows, positions = {}, {}, {}, {}
     code = data = virtual = 0
     paired = scan if teleports else None
-    require(len(scan['inputs']) == len(modules) + (3 if teleports else 0), 'Unexpected input count')
+    require(len(scan['inputs']) == len(modules) + (4 if sprite_view else 3 if teleports else 0), 'Unexpected input count')
     for key, source in zip(modules, scan['inputs'][:len(modules)], strict=True):
         require(len(source['matches']) == 1, f'{key} CODE not found')
         match, = source['matches']
@@ -513,6 +599,14 @@ def measured(d, rekit, path, link_map=None, *, doors=False, actors=False, pickup
             for symbol in ('saveboard_', 'deletesprite_', 'krand_', 'inside_', 'pushmove_', '_wall', '_sector',
                            'updatesector_', 'getangle_', 'report_game_error_'):
                 require(definitions[symbol] == references[symbol], f'Wrong teleport provider {symbol}')
+        if sprite_view:
+            totals = (495, 708) if link_map is not None else (489, 620)
+            game_bytes += 1627
+            records += 140
+            rows['procfram.obj']['tables'] = interaction_tables(d, rekit, path, link_map, scan, positions, rows)
+            for symbol in ('process_gameplay_frame_', 'updateinterpolations_', '_numplayers', '_sprite',
+                           '_tsprite', '_sector', '_spritesortcnt', '_picanm', 'getangle_'):
+                require(definitions[symbol] == references[symbol], f'Wrong gameplay provider {symbol}')
         require(sum(rows[key]['code_bytes'] for key in game) == game_bytes, 'Motion game coverage')
         require(sum(row['references'] for row in rows.values()) == records, 'Motion fixup count')
         if link_map is not None:
@@ -532,7 +626,7 @@ def measured(d, rekit, path, link_map=None, *, doors=False, actors=False, pickup
     if link_map is not None:
         proof = scan['wlink_map']
         require(not proof['unsupported_inputs'] and proof['supported_placements'] == len(scan['inputs'])
-                and proof['public_names'] == totals[0] + (31 if teleports else 0)
+                and proof['public_names'] == totals[0] + (59 if sprite_view else 31 if teleports else 0)
                 and proof['referenced_names'] == totals[1], 'WLINK map evidence')
         if actors:
             require(definitions['_palette'][1] + 768 == definitions['_sector'][1], 'Palette/sector adjacency')
@@ -541,14 +635,14 @@ def measured(d, rekit, path, link_map=None, *, doors=False, actors=False, pickup
         outside = {k: v for k, v in references.items() if k not in definitions}
         check_other_symbols(d, rekit, path, scan['base'], outside,
                             doors=doors, actors=actors, pickups=pickups, boards=boards,
-                            motion=motion, frames=frames, sequences=sequences, teleports=teleports)
+                            motion=motion, frames=frames, sequences=sequences, teleports=teleports, sprite_view=sprite_view)
     print(f'{path.name}: {code} Build CODE, {data} stored DATA, {virtual} virtual BSS, '
           f'{len(definitions)} public definitions, {len(references)} referenced names')
     return rows
 
 
 def check_other_symbols(d, rekit, path, code_base, outside, *, doors=False, actors=False, pickups=False, boards=False,
-                        motion=False, frames=False, sequences=False, teleports=False):
+                        motion=False, frames=False, sequences=False, teleports=False, sprite_view=False):
     """Only used after linking, against the pinned reference."""
     sys.path.insert(0, str(ROOT / 'tools'))
     from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES
@@ -567,7 +661,7 @@ def check_other_symbols(d, rekit, path, code_base, outside, *, doors=False, acto
                 if name in outside:
                     pos = 1, base + pub['offset']
                     require(established.setdefault(name, pos) == pos, f'Inconsistent runtime name {name}')
-    external_count = (194 if teleports else 162 if sequences else 158 if frames else 142 if motion else
+    external_count = (215 if sprite_view else 194 if teleports else 162 if sequences else 158 if frames else 142 if motion else
                       139 if boards else 129 if pickups else 73 if actors else 57 if doors else 47)
     require(len(outside) == external_count, 'Unexpected external names')
     for name, address in outside.items():
@@ -819,7 +913,8 @@ def runtime_providers(d, rekit, path, *, boards=False, motion=False):
 
 
 def verify(d, rekit, reference=None, doors=False, actors=False, pickups=False, boards=False,
-           motion=False, frames=False, sequences=False, teleports=False):
+           motion=False, frames=False, sequences=False, teleports=False, sprite_view=False):
+    teleports = teleports or sprite_view
     sequences = sequences or teleports
     frames = frames or sequences
     motion = motion or frames
@@ -835,7 +930,10 @@ def verify(d, rekit, reference=None, doors=False, actors=False, pickups=False, b
         records, digest = (7084, '435f6987740ccd80676a3b4c9cfbc9210fc23e0b4bc41c2c363ee30dc75f60c9')
     if boards:
         records, digest = (7610, '97e55dc972f3a684d3caf718f41467b2fd5ff7d96e9eb026ee948f03a9398514')
-    if teleports:
+    if sprite_view:
+        records, digest = (10635, '2088b61b81fce1b57be7800ab93761efa31ddb7b17aed73ac4bf46cc1df874c9')
+        require(summary['unique_sites'] == 10628 and image.stat().st_size == 315623, 'Sprite view layout')
+    elif teleports:
         records, digest = (10502, '0c9342ed2fe0a51be54a49175096c073a974fc5bbc749ba3850367ce568ce7b8')
         require(summary['unique_sites'] == 10495 and image.stat().st_size == 310735, 'Teleport layout')
     elif sequences:
@@ -851,7 +949,7 @@ def verify(d, rekit, reference=None, doors=False, actors=False, pickups=False, b
     require(summary['sha256'] == digest, 'Unexpected control output')
     linked = measured(d, rekit, image, d / 'engine.map',
                       doors=doors, actors=actors, pickups=pickups, boards=boards,
-                      motion=motion, frames=frames, sequences=sequences, teleports=teleports)
+                      motion=motion, frames=frames, sequences=sequences, teleports=teleports, sprite_view=sprite_view)
     if doors:
         require(linked['door.obj']['references'] == 170, 'Unexpected door fixup count')
     audit = dict(control=summary, linked=linked)
@@ -863,7 +961,7 @@ def verify(d, rekit, reference=None, doors=False, actors=False, pickups=False, b
         require(sha(reference.read_bytes()) == TARGET_SHA256, 'Wrong comparison image')
         original = measured(d, rekit, reference, doors=doors, actors=actors, pickups=pickups,
                             boards=boards, motion=motion, frames=frames, sequences=sequences,
-                            teleports=teleports)
+                            teleports=teleports, sprite_view=sprite_view)
         if boards:
             audit["board_comparison"] = check_boards(d, rekit, reference, linked)
         if motion:
@@ -885,6 +983,9 @@ def verify(d, rekit, reference=None, doors=False, actors=False, pickups=False, b
         if teleports:
             require(original['telterm.obj']['tables']['sha256'] == linked['telterm.obj']['tables']['sha256'],
                     'Terminal DATA object drift')
+        if sprite_view:
+            require(original['procfram.obj']['tables']['sha256'] == linked['procfram.obj']['tables']['sha256'],
+                    'Configuration DATA object drift')
         audit.update(target_sha256=TARGET_SHA256, reference=original)
     (d / 'build-comparison.json').write_text(json.dumps(audit, indent=2) + '\n', encoding='ascii')
 
@@ -896,6 +997,8 @@ if __name__ == '__main__':
     parser.add_argument('rekit', type=Path)
     parser.add_argument('--reference', type=Path, help='Optional post-link comparison only')
     extra = parser.add_mutually_exclusive_group()
+    extra.add_argument('--sprite-view', action='store_true',
+                       help='Include gameplay frame processing, sprite view and shared interaction state')
     extra.add_argument('--teleports', action='store_true',
                        help='Include terminal and board saving, spawn, teleport destinations and their data')
     extra.add_argument('--sequences', action='store_true',
@@ -914,6 +1017,6 @@ if __name__ == '__main__':
                        help='Also compile sector activation, animation and interpolation')
     args = parser.parse_args()
     modes = (args.doors, args.actors, args.pickups, args.boards, args.motion, args.frames,
-             args.sequences, args.teleports)
+             args.sequences, args.teleports, args.sprite_view)
     stage_dir = build(args.watcom, args.objects, *modes)
     verify(stage_dir, args.rekit, args.reference, *modes)

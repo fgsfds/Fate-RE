@@ -393,7 +393,7 @@ FUNCTION_ADDRESSES.update({
     'process_gameplay_frame_': 0x2d23e,
     'rotate_network_lead_player_': 0x2f035,
     'update_board_environment_': 0x2a56e,
-    'update_interpolations_': 0x34589,
+    'updateinterpolations_': 0x34589,
     'update_player_motion_': 0x2b3ed,
 })
 
