@@ -64,6 +64,17 @@ def check_case(code, destinations, clock, count):
         assert actual == tuple(expected), (clock, count, index, actual, expected)
 
 
+def check_generated(group):
+    """Use only the new object's generated table, instruction stream and fixups."""
+    assert len(group) == 48 + 262
+    destinations = [value + 0x10000 for value in unpack_from('<12I', group)]
+    scenarios = ((0x12b, 14), (-19, 14), (0x12b, 0), (7, -1), (0, 1),
+                 (0x7fffffff, 14), (-0x80000000, 14), (0xff, 6), (0x400, 12))
+    for clock, count in scenarios:
+        check_case(group[48:], destinations, clock, count)
+    print(f'PASS: generated panning table and code, {len(scenarios)} scenarios')
+
+
 def check(executable, obj):
     expected, restored = bytearray(), bytearray()
     pointers = read_le_fixups(executable)['pointers']

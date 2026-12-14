@@ -54,9 +54,12 @@ def checked_slice(payload, row, hash_field):
     return value
 
 
-def code_images(objects, binaries):
+def code_images(objects, binaries, *, exclude=()):
+    """Select source owners before reading objects, including whole-unit alternatives."""
     read_blob = lru_cache(maxsize=None)(lambda path: path.read_bytes())
     for row in read_inventory('matching-assembly'):
+        if row['binary'] in exclude:
+            continue
         yield int(row['raw_offset'], 16), checked_slice(
             read_blob(binaries / row['binary']), row, 'sha256')
     groups = switch_groups()
@@ -64,6 +67,8 @@ def code_images(objects, binaries):
     for row in read_inventory('matching-routines'):
         address = int(row['raw_offset'], 16)
         name = row['object']
+        if name in exclude:
+            continue
         blob = read_blob(objects / name)
         group = groups.get(name)
         # One object may supply a generated table and separately placed leaves.

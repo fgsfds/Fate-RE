@@ -247,8 +247,10 @@ before repeating a matrix.
   Isolated scan JGE becomes short instead of near. Recover real count/store
   dependencies and branch layout. `work/dsh-r4-tails/`,
   `work/dsh-r2-ceiling/v3-report.json`.
-- **Sector panning:** short DX/SI identities widen MOV SI,DX to MOV ESI,EDX.
-  Preserve operand prefix and untouched upper word. `work/sectpan-next/NOTES.md`.
+- **Sector panning** is solved with [Watcom 10.0a](EXACT-BUILD.md#optional-watcom-100a-modules).
+  The complete short-index loop and switch produce all 310 bytes. Watcom
+  10.5 reloads the clock for more cases and emits 292 instruction bytes
+  instead of 262. Keep the bundled fragments for the 10.5 build.
 - **Slope length exponent:** C splits SUB BL,44h/JGE into CMP plus late SUB;
   unsigned range form clobbers live AL. Reuse subtraction flags with EAX intact.
   `work/dsh-next-slope-branch-recheck/RESULTS.txt`.

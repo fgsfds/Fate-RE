@@ -39,6 +39,35 @@ byte of the final CRT relocation.
 See the [independent WLINK experiment](HISTORICAL-LINKING.md) for the
 separate source-only probe and the criteria for retiring the packer.
 
+## Optional Watcom 10.0a modules
+
+To build a second exact executable, supply a local copy of the DOS Watcom
+10.0a kit. Keep it outside version control. The builder checks
+[`bin/w32run.exe`, `bin/dos4gw.exe` and `binb/wcc386.exe`](../tools/data/watcom100a-compiler.json)
+by SHA-256. These programs run the compiler and contribute no file bytes.
+
+```powershell
+python tools/restore.py validate --build work/restoration-build --full --jobs 4 --watcom100a C:\WATCOM100A
+python tools/restore.py doctor --build work/restoration-build
+```
+
+The bundled build remains at `work/restoration-build/FATE.EXE`.
+The [module registry](../tools/build_watcom100a.py) selects complete C
+objects for a second link. It omits the corresponding bundled objects and
+assembly ranges before reading the remaining inputs. Both builds use the
+same LE packer and must match byte for byte. The second executable,
+objects and `report.json` live in `work/restoration-build/wat100a/`.
+Add `--reference <original.exe>` to compare directly to the pinned original.
+
+After the [marker audit](RECONSTRUCTION.md#inline-assembly-audit), calculate
+the second build's totals with the same marker report. The inventory checks
+the full validation record, source and object hashes, exact placement and
+relocations before assigning the replacement ranges.
+
+```powershell
+python tools/component_inventory.py work/restoration-build --markers work/inline-final.json --watcom100a --output work/measured-100a.json
+```
+
 ## Running the result
 
 Copy the demo directory, then replace `FATE.EXE` in that copy with the rebuilt

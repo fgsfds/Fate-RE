@@ -13,15 +13,13 @@ from probe_wlink import ROOT, INPUTS, require, run_dos
 
 
 PINS = {
+    **json.loads((ROOT / 'tools/data/watcom100a-compiler.json').read_text(encoding='ascii')),
     'bin/wlink.lnk': 'f312c29d7fadd5823c0c64746ebc71845fa83198b591f8f3aae763deec990145',
     'binb/wlsystem.lnk': '7efebd9bc495b68c1edcb4674e8d6fb188cbcdf355df8cd91f193a9a752c7bb9',
     'lib386/dos/graph.lib': '93701eb6ae0d6bed268dc2b3217b5fe0b1da6ce43a9bea4b94c223b7ec4cc85e',
     'lib386/dos/emu387.lib': '5b150d1cdca625eb27747b7ac182e36f5a66571e4441ccc19caccc6fbf773b5c',
     'lib386/math3r.lib': 'db3afad55044d3b2ac7cf485936c4e7b86741ddda03774a34ed91c855b546814',
     'bin/wlink.exe': '33379379fe3034b0083c4455b61600a841c7e97d9bd2dbb016176fd4536fb797',
-    'bin/w32run.exe': 'd9028582ce7d2d7b0990d677e1947c10e0b0deaefb32d78319fbd2cea603cfcf',
-    'bin/dos4gw.exe': 'dd9f4f342533f99570475b62e53231a468de2e3d83e4fc31e80c27d3a7d6b49c',
-    'binb/wcc386.exe': 'c3666de94f6fa6800f452dae8acf45505ecdb62f0ade2cc27cc86c2d9e8e2b6b',
     'binb/wstub.exe': '304f5f20b24894489363228d30ea8756025922eb9aecd929f10c2e3ac3e319f3',
     'lib386/dos/clib3r.lib': '8241274ed4fd62f81b1524025cf0207245690241a340ba7388624145518a3eca',
     'lib386/math387r.lib': '0317ecaae6a4f993f991885466a15277c966c0b7e2be64ff9b0fc9812617a889',

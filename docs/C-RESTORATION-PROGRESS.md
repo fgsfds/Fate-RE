@@ -2,31 +2,33 @@
 
 The 741,347-byte executable remains byte-identical to the pinned image, including LE relocations. SHA-256: `61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f`.
 
-| Attribution | Bytes | CODE |
+| CODE attribution | Bundled 10.5 | With local 10.0a modules |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 328,830 | 79.305% |
-| Inline assembly in C objects | 19,842 | 4.785% |
-| Standalone assembly instructions | 59,063 | 14.244% |
-| Assembly tables and alignment | 5,066 | 1.222% |
-| Compiler tables and alignment | 741 | 0.179% |
-| Unmeasured instructions | 1,097 | 0.265% |
+| Compiler-generated instructions | 328,830 (79.305%) | 328,908 (79.324%) |
+| Inline assembly in C objects | 19,842 (4.785%) | 19,764 (4.767%) |
+| Standalone assembly instructions | 59,063 (14.244%) | 59,063 (14.244%) |
+| Assembly tables and alignment | 5,066 (1.222%) | 5,018 (1.210%) |
+| Compiler tables and alignment | 741 (0.179%) | 789 (0.190%) |
+| Unmeasured instructions | 1,097 (0.265%) | 1,097 (0.265%) |
+| **Assembly including inline and tables** | **83,971 (20.252%)** | **83,845 (20.221%)** |
+| Assembly instructions only | 78,905 (19.030%) | 78,827 (19.011%) |
 
-The C inventory covers 13,613 placements and 350,510 bytes (84.53%). The marker audit measured 13,555 placements. The 58 unresolved placements cover 1,097 bytes, and compiler tables and alignment account for another 741 bytes.
+Both columns account for the same 414,639 CODE bytes. The bundled build has 13,613 C placements covering 350,510 bytes (84.53%). The marker audit measured 13,555 placements. The remaining 58 cover 1,097 bytes in both builds. Counting all of them as assembly would raise the totals to 85,068 bytes (20.516%) and 84,942 bytes (20.486%) respectively. The standalone instructions include 768 bytes of indexed interrupt thunks. Another 263 instruction bytes belong to two real-mode handlers in DATA.
 
-Remaining assembly including inline assembly totals 83,971 bytes (20.252%). If all unmeasured instructions were assembly, the upper bound would be 85,068 bytes (20.516%). After excluding 5,066 bytes of tables and alignment, 78,905 bytes (19.030%) are assembly instructions in CODE. This includes 768 bytes of indexed interrupt thunks. The two real-mode handlers in DATA contain another 263 instruction bytes.
+The [component inventory](BINARY-DEPENDENCIES.md#component-inventory) groups the assembly instructions by next step. Alternative vendor and engine inputs earn no credit here.
 
-The [component inventory](BINARY-DEPENDENCIES.md#component-inventory) groups the 78,905 instruction bytes by next step. The totals refer to the current implementation. Alternative vendor and engine inputs earn no credit here.
+| Assembly work | Bundled 10.5 | With local 10.0a modules |
+| --- | ---: | ---: |
+| Review Fate code for C restoration | 11,578 | 11,500 |
+| Review Build C-origin modules for source restoration | 27,444 | 27,444 |
+| Qualify historical library members | 15,538 | 15,538 |
+| Identify the provider before rewriting | 17,122 | 17,122 |
+| Preserve supported original assembly | 7,221 | 7,221 |
+| Investigate origin | 2 | 2 |
 
-| Assembly work | CODE bytes |
-| --- | ---: |
-| Review Fate code for C restoration | 11,578 |
-| Review Build C-origin modules for source restoration | 27,444 |
-| Qualify historical library members | 15,538 |
-| Identify the provider before rewriting | 17,122 |
-| Preserve supported original assembly | 7,221 |
-| Investigate origin | 2 |
+Since the audit at `2195367`, the bundled build has 4,436 fewer measured inline bytes and 52,310 fewer standalone bytes. The net changes include attribution updates.
 
-Since the audit at `2195367`, 4,436 fewer measured inline bytes and 52,310 fewer standalone bytes remain. These net changes include attribution updates.
+The [optional 10.0a build](EXACT-BUILD.md#optional-watcom-100a-modules) compiles [sector panning](../src/fate/sector_panning.c) into a single object. Its 262 instruction bytes retain the 184 bytes already generated from C and recover the other 78 from inline assembly. The compiler also emits the 48-byte dispatch table. The [nine scenarios](../tools/check_sector_panning.py) exercise the generated table and loop, including tag 23 falling through to tag 24. A separate rebuild matched the entire executable with both former panning inputs absent.
 
 The [interaction configuration](../src/fate/interaction_configuration.c) supplies 280 initialized DATA bytes under Watcom 10.0a and 10.5. The gameplay and replay functions share the configuration symbols. Replay reads two elements of a single key array. Both functions retain all 1,207 code bytes and 104 LE references. The [configuration check](../tools/verify_interaction_configuration.py) covers all 28 public offsets and 140 incoming references. Names for unused fields are provisional. This changes DATA ownership only.
 

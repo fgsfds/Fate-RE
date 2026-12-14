@@ -240,7 +240,27 @@ def next_step(row):
     return 'verify source and conventional link'
 
 
-def inventory(build, marker_path=None):
+def replace_owners(rows, modules):
+    """Swap each complete owner set once, before computing provenance or totals."""
+    for m in modules:
+        removed = [r for r in rows if r['region'] == 'CODE'
+                   and r.get('object', r.get('binary')) in m.replaces]
+        require({r.get('object', r.get('binary')) for r in removed} == set(m.replaces),
+                'Missing or reused 10.0a replacement owner')
+        check_cover(removed, m.raw, m.raw + m.prefix + m.instructions)
+        rows = [r for r in rows if not m.raw <= r['raw_offset'] < m.raw + m.prefix + m.instructions]
+        source = 'src/' + m.unit.source + '.c'
+        for offset, size, kind in ((m.raw, m.prefix, 'compiler table or alignment'),
+                                   (m.raw + m.prefix, m.instructions, 'compiler instructions')):
+            if size:
+                rows.append(dict(raw_offset=offset, bytes=size, region='CODE', implementation=kind,
+                                 object=m.name, flags=m.unit.flags, source=source, component=infer_role(source, kind),
+                                 evidence='source role only', compiler='Watcom 10.0a'))
+        rows.sort(key=lambda r: r['raw_offset'])
+    return rows
+
+
+def inventory(build, marker_path=None, *, watcom100a=False):
     image = (build / 'FATE.EXE').read_bytes()
     require(len(image) == END and digest(image) == TARGET_SHA256, 'Expected exact demo build')
     code_blob = (build / 'c.json').read_bytes()
@@ -279,6 +299,8 @@ def inventory(build, marker_path=None):
                     source = 'src/' + unit.source + '.c'
                     origin.update(object=entry['object'], flags=unit.flags)
                 else:
+                    if watcom100a and is_code:
+                        origin['binary'] = entry['binary']
                     source = assembled[entry['binary']]
                     require(entry.get('source', source) == source, 'Assembly owner differs')
                 require((ROOT / source).is_file(), 'Source path missing ' + source)
@@ -292,6 +314,10 @@ def inventory(build, marker_path=None):
     require(not markers, 'Extra marker placements')
     rows.sort(key=lambda r: r['raw_offset'])
     check_cover(rows, 0, END)
+    if watcom100a:
+        from build_watcom100a import inventory_modules
+        rows = replace_owners(rows, inventory_modules(build))
+        check_cover(rows, 0, END)
     final = list(split_regions(rows, claims))
     check_cover(final, 0, END)
     totals = defaultdict(Counter)
@@ -322,7 +348,8 @@ if __name__ == '__main__':
     parser.add_argument('build', type=Path)
     parser.add_argument('--markers', type=Path, help='Optional complete paired marker report')
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--watcom100a', action='store_true', help='Credit the validated second image')
     args = parser.parse_args()
-    result = inventory(args.build, args.markers)
+    result = inventory(args.build, args.markers, watcom100a=args.watcom100a)
     args.output.write_text(json.dumps(result, separators=(',', ':')) + '\n', encoding='utf-8')
     print(json.dumps({k: v for k, v in result.items() if k not in ('spans', 'bss_candidates')}, indent=2))

@@ -114,6 +114,25 @@ class ValidationModes(unittest.TestCase):
     def stages(self):
         return [call.args[0] for call in self.runner.python.call_args_list]
 
+    def test_optional_compiler_requires_a_new_identical_executable(self):
+        def alternate(name, *args):
+            self.stage(name, *args)
+            if name == 'watcom100a':
+                target = self.build / 'wat100a/FATE.EXE'
+                target.parent.mkdir(exist_ok=True)
+                target.write_bytes(payload)
+
+        self.runner.python.side_effect = alternate
+        payload = b'fresh linked executable'
+        self.run_main('--full', '--watcom100a', 'local-kit')
+        self.assertIn('watcom100a', self.stages())
+        for file in ('FATE.EXE', 'pan100.obj', 'report.json'):
+            self.assertIn('wat100a/' + file, self.report()['artifact_hashes'])
+        payload = b'wrong alternative'
+        with self.assertRaisesRegex(ValueError, '10.0a image differs'):
+            self.run_main('--resume', '--watcom100a', 'local-kit')
+        self.assertEqual(self.report()['status'], 'pending')
+
     def test_default_exact_skips_regression_suites_and_smoke(self):
         self.run_main()
         self.assertEqual(self.stages(), ['compile', 'assemble', 'link'])

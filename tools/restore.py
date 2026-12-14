@@ -347,6 +347,8 @@ def main():
     modes.add_argument('--changed', action='store_true', help='Requires an existing provenance baseline')
     modes.add_argument('--full', action='store_true',
                        help='Also run tooling tests, compiler regressions, inventories and fixtures')
+    validate.add_argument('--watcom100a', type=Path,
+                          help='Also build with the specified DOS Watcom 10.0a kit for supported units')
     validate.add_argument('--clean', action='store_true', help='Uncached exact/full build in a NEW directory')
     validate.add_argument('--smoke', action='store_true',
                           help='Opt into DOSBox game smoke (requires --full)')
@@ -409,6 +411,8 @@ def main():
             raise ValueError('--build must be a named directory directly under work/')
         if args.command == 'validate' and args.smoke and not args.full:
             raise ValueError('--smoke requires --full')
+        if args.command == 'validate' and args.changed and args.watcom100a:
+            raise ValueError('--watcom100a requires whole-image validation')
         if args.command == 'validate' and not args.changed:
             if args.fixtures:
                 raise ValueError('--fixtures requires probe or validate --changed; use --full for all fixtures')
@@ -416,6 +420,8 @@ def main():
             options.append('--full' if args.full else '--exact')
             if args.reference:
                 options.extend(('--reference', str(args.reference.resolve())))
+            if args.watcom100a:
+                options.extend(('--watcom100a', str(args.watcom100a.resolve())))
             if args.smoke:
                 options.append('--smoke')
             if args.dependencies:

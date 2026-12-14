@@ -29,6 +29,12 @@ decompile the target routine directly from the binary and recover its boundaries
 types, ABI and control flow from callers and data uses. Ghidra drafts are hypotheses;
 production needs exact instructions and LE classes/sites/targets.
 
+For a whole routine that misses under the bundled compiler, test ordinary
+C with the [optional Watcom 10.0a kit](EXACT-BUILD.md#optional-watcom-100a-modules)
+before splitting it into fragments. Keep the bundled implementation usable.
+Credit only the measured change within the same range, with the previous
+inputs excluded from the second link and a complete byte and fixup match.
+
 At the first mismatch check load width/promotion, preceding live registers,
 branch destinations and OMF symbol/addend. Distinguish allocation, scheduling
 and encoding failures. Read [Watcom techniques](WATCOM-IDIOMS.md) and

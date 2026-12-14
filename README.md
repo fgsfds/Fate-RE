@@ -14,19 +14,24 @@ the earlier assembly reconstruction.
 The rebuilt executable matches **all 741,347 bytes** of the original demo,
 including all 23,359 LE relocations. The C restoration is still in progress.
 
-| Attribution | Bytes | Share of code segment |
-| --- | ---: | ---: |
-| Compiler-generated instructions | 328,830 | 79.305% |
-| Inline assembly in C objects | 19,842 | 4.785% |
-| Standalone assembly instructions | 59,063 | 14.244% |
-| Assembly tables and alignment | 5,066 | 1.222% |
-| Compiler tables and alignment | 741 | 0.179% |
-| Unmeasured instructions | 1,097 | 0.265% |
+Both builds produce the same 414,639-byte CODE segment. The optional
+[Watcom 10.0a build](docs/EXACT-BUILD.md#optional-watcom-100a-modules)
+compiles the entire [sector panning loop and table](src/fate/sector_panning.c)
+from ordinary C. The bundled build keeps the previous C fragments and
+NASM table so it can run without the external kit.
 
-Assembly accounts for **83,971 bytes (20.252%)** of the 414,639-byte code segment,
-including inline assembly and 5,066 bytes of tables and alignment.
-The standalone instructions include 768 bytes of interrupt thunks.
-Counting only assembly instructions in CODE gives **19.030%**.
+| CODE attribution | Bundled 10.5 | With local 10.0a modules |
+| --- | ---: | ---: |
+| Compiler-generated instructions | 328,830 (79.305%) | 328,908 (79.324%) |
+| Inline assembly in C objects | 19,842 (4.785%) | 19,764 (4.767%) |
+| Standalone assembly instructions | 59,063 (14.244%) | 59,063 (14.244%) |
+| Assembly tables and alignment | 5,066 (1.222%) | 5,018 (1.210%) |
+| Compiler tables and alignment | 741 (0.179%) | 789 (0.190%) |
+| Unmeasured instructions | 1,097 (0.265%) | 1,097 (0.265%) |
+| **Assembly including inline and tables** | **83,971 (20.252%)** | **83,845 (20.221%)** |
+| Assembly instructions only | 78,905 (19.030%) | 78,827 (19.011%) |
+
+Standalone instructions include 768 bytes of interrupt thunks.
 Two real-mode callbacks contain another 263 instruction bytes in DATA.
 See the [restoration report](docs/C-RESTORATION-PROGRESS.md) for the
 measurement details and unresolved ranges.
