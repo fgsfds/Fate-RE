@@ -108,6 +108,7 @@ check_save_build_map {exe} {build}/savemap.obj | savemap
 check_load_build_map {exe} {build}/loadmap.obj | loadmap
 check_teleport_terminals {exe} {build}/telterm.obj | telterm
 verify_terminal_defaults {exe} {build} | termdata telterm savboard
+verify_interaction_configuration {exe} {build} | cfgdata playrec procfram sprview faketick interp
 check_resolve_teleport_destination {exe} {build}/telepdst.obj | telepdst
 check_find_spawn_position {exe} {build}/spawnpos.obj | spawnpos
 check_run_recorded_session {exe} {build}/playrec.obj | playrec

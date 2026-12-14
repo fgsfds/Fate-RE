@@ -159,6 +159,15 @@
       "ds_offset": "0x3e04"
     },
     {
+      "kind": "interaction configuration and defaults",
+      "object": "cfgdata.obj",
+      "object_sha256": "5554ab8ad0c3888c1a9d72f5ca5da01637fe0b0938d13786d82936ecc0922a05",
+      "bytes": 280,
+      "payload_sha256": "9f5feb3af4cd9fd1a876119e317a71131e038d1cd20c0bac9dbffc9411152353",
+      "raw_offset": "0x9f1ec",
+      "ds_offset": "0x3bec"
+    },
+    {
       "kind": "level modification and status strings",
       "binary": "level_modification_strings.bin",
       "bytes": 160,
@@ -509,14 +518,6 @@
       "payload_sha256": "98075e53c3e11f2645bd9ca9596817b9b5eb3310115833e570ac8c959abf81b2",
       "raw_offset": "0x9d85d",
       "ds_offset": "0x225d"
-    },
-    {
-      "kind": "interaction configuration and defaults",
-      "binary": "interaction_configuration.bin",
-      "bytes": 280,
-      "payload_sha256": "9f5feb3af4cd9fd1a876119e317a71131e038d1cd20c0bac9dbffc9411152353",
-      "raw_offset": "0x9f1ec",
-      "ds_offset": "0x3bec"
     },
     {
       "kind": "interaction defaults and sprite templates",

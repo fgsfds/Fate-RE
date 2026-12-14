@@ -66932,7 +66932,7 @@
     {
       "symbol": "process_gameplay_frame_",
       "object": "procfram.obj",
-      "object_sha256": "fef1cd061b297fa57a3059e96d37c5ffa4ae737a988c67c25783e0744bfbf57d",
+      "object_sha256": "832e3e95e23905f620b0f00602e97bf7075348d20f1a9d8a511b24d9352e0e31",
       "sha256": "10476998898e092631744dd83747f0dfe50da90a09777a61722618b2862f52fa",
       "raw_offset": "0x5283e",
       "loaded_address": "0x2d23e",
@@ -67662,7 +67662,7 @@
     {
       "symbol": "run_recorded_session_",
       "object": "playrec.obj",
-      "object_sha256": "55c8d77ab4ccfbfa7f85308dc79e7b24052d5a1ea9013488b47457871ac8f02d",
+      "object_sha256": "17ed4ade62052502a9a04765db83daefb8a2efc2d36bada8d62fe3f40a37f14a",
       "sha256": "120c44409618cfd8cb993b1a411618381296b2ffa97eb2495c2dc6bd30bfdcc2",
       "raw_offset": "0x53950",
       "loaded_address": "0x2e350",

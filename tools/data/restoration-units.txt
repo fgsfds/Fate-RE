@@ -357,6 +357,7 @@ fate/animation_defaults animdefs
 fate/level_animation_data framedat
 fate/sequence_messages seqtexts
 fate/terminal_and_inventory_defaults termdata
+fate/interaction_configuration cfgdata
 fate/mouse_defaults mousedef
 engine/spritechange sprchang
 engine/sprite_position sprpos

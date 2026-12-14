@@ -1,19 +1,20 @@
 /* Consume one queued input frame, snapshot interpolation state, and advance play. */
-#pragma pack(push,1)
+#pragma pack(1)
 typedef struct FrameInput {
     unsigned char forward, strafe, turn;
     unsigned short buttons;
 } FrameInput;
-#pragma pack(pop)
+#pragma pack()
 typedef struct FrameSprite {
     long x,y,z;
     unsigned char rest[32];
 } FrameSprite;
 extern short connecthead, connectpoint2[], player_count;
 extern short headspritestat[], nextspritestat[];
-extern unsigned long processed_frame_count, actor_clock, input_read_index, event_write_index;
+extern unsigned long processed_frame_count, actor_clock, input_read_index;
+extern long event_write_index;
 extern short event_queue[];
-extern unsigned char frame_network_enabled;
+extern unsigned char network_enabled;
 extern long recorded_frame_count, frame_recording_mode;
 extern FrameInput input_history[][16], frame_current_input[], frame_recorded_input[][2];
 extern long frame_player_x[], frame_player_y[], frame_player_z[], frame_player_horizon[], frame_player_height[];
@@ -58,7 +59,7 @@ void process_gameplay_frame(void)
         frame_current_input[(short)current].buttons=input_history[input_read_index][(short)current].buttons;
     }
     input_read_index=(input_read_index+1U)&255U;
-    if(frame_network_enabled) {
+    if(network_enabled) {
         event_queue[event_write_index]=(short)checksum_gameplay_state();
         event_write_index=(event_write_index+1U)&255U;
     }

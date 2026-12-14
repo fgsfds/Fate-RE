@@ -5,7 +5,8 @@ from pathlib import Path
 
 from le_fixups import read_le_fixups
 from verify_animation_defaults import verify_scalars
-from verify_c_leaf import DATA_OFFSETS, parsed_leaf_object
+from verify_c_leaf import DATA_OFFSETS
+from verify_shared_data import check_bindings
 
 DS = 0x3e04
 RAW = 0x9b600 + DS
@@ -43,27 +44,7 @@ def verify(exe, blob):
 
 
 def check_consumer(unit, blob):
-    segments, _, names, groups, fixups = parsed_leaf_object(blob)
-    publics = dict(PUBLICS)
-    actual = []
-    for fix in fixups:
-        if fix.target[0] != 2:
-            continue
-        if not 0 < fix.target[1] < len(names):
-            raise ValueError('Invalid external index')
-        name = names[fix.target[1]]
-        if name not in publics:
-            continue
-        seg = segments[fix.segment]
-        if (seg['cls'] != 'CODE' or fix.relative or (fix.location, fix.width) != (9, 4)
-                or fix.frame[0] != 1 or fix.frame[1] not in groups or fix.displacement):
-            raise ValueError(f'Invalid {unit} DATA fixup for {name}')
-        addend = seg['data'][fix.offset:fix.offset + 4]
-        if len(addend) != 4:
-            raise ValueError('Partial DATA operand')
-        actual.append((name, int.from_bytes(addend, 'little')))
-    if actual != CONSUMERS[unit]:
-        raise ValueError(f'Unexpected {unit} shared DATA bindings')
+    check_bindings(unit, blob, DS, SIZE, PUBLICS, CONSUMERS[unit])
 
 
 if __name__ == '__main__':

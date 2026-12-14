@@ -72,6 +72,12 @@ def verify(exe, directory, binaries):
                      object_sha256=terminals['object_sha256'], bytes=terminals['bytes'],
                      payload_sha256=terminals['payload_sha256'],
                      raw_offset=terminals['raw_offset'], ds_offset=terminals['ds_offset']))
+    from verify_interaction_configuration import verify as verify_configuration
+    config = verify_configuration(exe, (directory/'cfgdata.obj').read_bytes())
+    rows.append(dict(kind='interaction configuration and defaults', object='cfgdata.obj',
+                     object_sha256=config['object_sha256'], bytes=config['bytes'],
+                     payload_sha256=config['payload_sha256'],
+                     raw_offset=config['raw_offset'], ds_offset=config['ds_offset']))
     from check_start_hook import image
     loaded = image(exe)
     pointers = read_le_fixups(exe)['pointers']
@@ -120,7 +126,6 @@ def verify(exe, directory, binaries):
         ('navigation and puzzle state defaults', 'navigation_puzzle_defaults.bin', 0xadde4, 0x127e4, 16),
         ('level transition defaults and board names', 'level_name_defaults.bin', 0x9d62c, 0x202c, 561),
         ('inventory, actor waypoints and sprite templates', 'actor_initial_state.bin', 0x9d85d, 0x225d, 2431),
-        ('interaction configuration and defaults', 'interaction_configuration.bin', 0x9f1ec, 0x3bec, 280),
         ('interaction defaults and sprite templates', 'interaction_sprite_templates.bin', 0x9e1dc, 0x2bdc, 4112),
         ('key names and action captions', 'key_binding_captions.bin', 0x9c384, 0xd84, 719),
         ('main menu captions', 'main_menu_captions.bin', 0x9c206, 0xc06, 222),

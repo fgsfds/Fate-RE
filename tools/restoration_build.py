@@ -32,6 +32,7 @@ INCLUDES.update({'getpkt': 'network/getpkt', 'netctrl': 'network/netctrl',
 # Preserve existing initialized-DATA object provenance. CODE comparisons ignore
 # volatile OMF timestamps; these historical DATA hashes still require them.
 SOURCE_TIMES = {
+    'cfgdata.c': '2026-12-15T00:10:48',
     **dict.fromkeys(('terminal.h', 'termdata.c'), '2026-12-12T23:10:58'),
     'seqtexts.c': '2026-12-12T22:16:00',
     **dict.fromkeys(('animrow.h', 'framedat.c'), '2026-12-12T21:03:45'),

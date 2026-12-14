@@ -20,9 +20,9 @@ PLAYERS = (3, 1)
 SAVED = (UC_X86_REG_EBX, UC_X86_REG_ECX, UC_X86_REG_EDX,
          UC_X86_REG_ESI, UC_X86_REG_EDI, UC_X86_REG_EBP)
 OFFSET = {
-    '_playback_view_key': 0x3cab, '_playback_mode_key': 0x3caa, '_playback_timer_enabled': 0x3ce9,
-    '_playback_pending_time': 0x3cd6, '_playback_last_tick': 0x3cea, '_playback_saved_clock': 0x3cee,
-    '_playback_listener': 0x3cfa, '_playback_first_player': 0x19028a, '_playback_next_player': 0x18fd78,
+    '_session_key_bindings': 0x3c9c, '_timer_enabled': 0x3ce9,
+    '_frame_recording_mode': 0x3cd6, '_last_tick': 0x3cea, '_input_clock': 0x3cee,
+    '_viewed_player': 0x3cfa, '_playback_first_player': 0x19028a, '_playback_next_player': 0x18fd78,
     '_playback_actor_clock': 0x770b8, '_playback_frame_count': 0x770d0, '_totalclock': 0x287e88,
     '_playback_keys': 0x6793c, '_playback_player_mode': 0x62f1c, '_playback_board_name': 0x1e5ac,
     '_recorded_input_a': 0x2db6c, '_recorded_input_b': 0x2db6d, '_recorded_input_c': 0x2db6e,
@@ -57,14 +57,15 @@ def exercise(body, tick, listener, *, quit_now=False, controls=False, mode=2):
         return unpack(fmt, cpu.mem_read(DATA[field] + offset, len(pack(fmt, 0))))[0]
 
     for field, fmt, val in (
-        ('_playback_timer_enabled', '<B', 1), ('_playback_pending_time', '<i', 40),
-        ('_playback_last_tick', '<i', 91), ('_playback_saved_clock', '<i', 92),
-        ('_playback_first_player', '<h', PLAYERS[0]), ('_playback_listener', '<h', listener),
+        ('_timer_enabled', '<B', 1), ('_frame_recording_mode', '<i', 40),
+        ('_last_tick', '<i', 91), ('_input_clock', '<i', 92),
+        ('_playback_first_player', '<h', PLAYERS[0]), ('_viewed_player', '<h', listener),
         ('_playback_actor_clock', '<i', 50), ('_totalclock', '<i', tick),
         ('_playback_frame_count', '<i', len(RECORDS)), ('_playback_quit', '<B', quit_now),
-        ('_playback_view_key', '<B', 49), ('_playback_mode_key', '<B', 80),
     ):
         write(field, fmt, val)
+    write('_session_key_bindings', '<B', 49, 15)
+    write('_session_key_bindings', '<B', 80, 14)
     write('_playback_next_player', '<h', PLAYERS[1], 2 * PLAYERS[0])
     write('_playback_next_player', '<h', -1, 2 * PLAYERS[1])
     for key in (49, 80):
@@ -116,13 +117,13 @@ def exercise(body, tick, listener, *, quit_now=False, controls=False, mode=2):
     assert cpu.mem_read(STACK + 4, 16) == b'\xa5' * 16
     for i, register in enumerate(SAVED, 1):
         assert cpu.reg_read(register) == 0x77770000 | i
-    assert read('_playback_timer_enabled', '<B') == 0
-    assert read('_playback_pending_time', '<i') == 0
+    assert read('_timer_enabled', '<B') == 0
+    assert read('_frame_recording_mode', '<i') == 0
 
-    active = read('_playback_listener', '<h')
+    active = read('_viewed_player', '<h')
     current_mode = read('_playback_player_mode', '<B', active)
     keys = tuple(read('_playback_keys', '<B', key) for key in (49, 80))
-    clocks = tuple(read(field, '<i') for field in ('_playback_last_tick', '_playback_saved_clock'))
+    clocks = tuple(read(field, '<i') for field in ('_last_tick', '_input_clock'))
     return seen, active, current_mode, keys, clocks
 
 

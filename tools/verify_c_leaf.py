@@ -360,7 +360,6 @@ DATA_OFFSETS.update({
     '_second_player_turn': 0x770d8,
     '_event_queue': 0x1f7fc,
     '_event_write_index': 0x3cdc,
-    '_frame_network_enabled': 0x3c98,
     '_frame_old_angle': 0x209fc,
     '_frame_old_height': 0x2cb2c,
     '_frame_old_horizon': 0x2ca2c,
@@ -1188,13 +1187,7 @@ DATA_OFFSETS.update({
     '_board_player_ramp': 0x1e02b,
 })
 DATA_OFFSETS.update({
-    '_playback_view_key': 0x3cab,
-    '_playback_mode_key': 0x3caa,
-    '_playback_timer_enabled': 0x3ce9,
-    '_playback_pending_time': 0x3cd6,
-    '_playback_last_tick': 0x3cea,
-    '_playback_saved_clock': 0x3cee,
-    '_playback_listener': 0x3cfa,
+    '_session_key_bindings': 0x3c9c,
     '_playback_first_player': 0x19028a,
     '_playback_next_player': 0x18fd78,
     '_playback_actor_clock': 0x770b8,

@@ -1,7 +1,8 @@
 /* Replay recorded input and render the session until the quit key is pressed. */
-extern unsigned char playback_view_key, playback_mode_key, playback_timer_enabled;
-extern long playback_pending_time, playback_last_tick, playback_saved_clock;
-extern short playback_listener, playback_first_player, playback_next_player[];
+extern unsigned char session_key_bindings[19], timer_enabled;
+extern long frame_recording_mode, input_clock;
+extern unsigned long last_tick;
+extern short viewed_player, playback_first_player, playback_next_player[];
 extern long playback_actor_clock, playback_frame_count, totalclock;
 extern unsigned char playback_keys[], playback_player_mode[];
 extern char playback_board_name[];
@@ -107,8 +108,8 @@ void run_recorded_session(void)
     timer = zero_playback_timer();
     keep_incoming_edx(edx_value());
     in_edx(0);
-    playback_timer_enabled = timer;
-    playback_pending_time = edx_value();
+    timer_enabled = timer;
+    frame_recording_mode = edx_value();
 
 check_quit:
     if (playback_quit)
@@ -132,8 +133,8 @@ check_player:
     zero_playback_clocks();
     keep_incoming_ebx(ebx_value());
     in_ebx(0);
-    playback_last_tick = previous_playback_clock();
-    playback_saved_clock = previous_playback_clock();
+    last_tick = previous_playback_clock();
+    input_clock = previous_playback_clock();
 start_inputs:
     in_esi(playback_first_player);
     in_edi(0);
@@ -177,25 +178,25 @@ draw_frame:
     in_edx(eax_value());
     in_eax(eax_value() * 256);
     in_edx(edx_value() + eax_value());
-    render_playback_frame(in_eax(playback_listener), edx_value());
+    render_playback_frame(in_eax(viewed_player), edx_value());
 
     in_eax(0);
-    in_al(playback_view_key);
+    in_al(session_key_bindings[15]);
     if (playback_keys[eax_value()] > 0) {
         field = in_cl(0);
         playback_keys[eax_value()] = field;
-        next = in_ax(playback_next_player[in_eax(playback_listener)]);
-        playback_listener = next;
+        next = in_ax(playback_next_player[in_eax(viewed_player)]);
+        viewed_player = next;
         if (next < 0)
-            playback_listener = in_ax(playback_first_player);
+            viewed_player = in_ax(playback_first_player);
     }
     in_eax(0);
-    in_al(playback_mode_key);
+    in_al(session_key_bindings[14]);
     if (playback_keys[eax_value()] <= 0)
         goto check_quit;
     field = in_dl(0);
     playback_keys[eax_value()] = field;
-    in_eax(playback_listener);
+    in_eax(viewed_player);
     ++playback_player_mode[eax_value()];
     zero_mode_register();
     in_dl(playback_player_mode[eax_value()]);
