@@ -944,6 +944,9 @@ OBJECT_NAMES.update(dict.fromkeys(STDIO_HELPERS, 'stdwrap'))
 OBJECT_NAMES['seek_within_buffer_'] = 'bufseek'
 OBJECT_NAMES.update({'atoi_': 'rtatoi', 'strlen_': 'rtstrlen', 'memcpy_': 'rtmemcpy',
                      '_fmemcpy_': 'rtfmemcp'})
+from verify_c_leaf import GRAPHICS_LINE_COPY_ALIASES
+OBJECT_NAMES.update({alias['symbol']: 'rtfmemcp'
+                     for alias in GRAPHICS_LINE_COPY_ALIASES})
 DOS_PATH_HELPERS = ('copy_c_string_', 'normalize_separator_', 'dos_find_close_',
                     'dos_find_next_', 'dos_find_first_')
 OBJECT_NAMES.update(dict.fromkeys(DOS_PATH_HELPERS, 'dospath'))

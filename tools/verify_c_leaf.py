@@ -3703,6 +3703,17 @@ LEAF_CODE_SLICES = {
     'update_gameplay_tail_': ('update_gameplay_', 568, 1245, 1245),
 }
 
+GRAPHICS_LINE_COPY_ALIASES = tuple(
+    dict(symbol=f'graphics_line_fmemcpy_slice_{index}_',
+         address=address, begin=14, end=32, public='_fmemcpy_')
+    for index, address in enumerate((0x73a4a, 0x73a96, 0x73aff))
+)
+for _alias in GRAPHICS_LINE_COPY_ALIASES:
+    LEAVES[_alias['symbol']] = (_alias['address'] + 0x25600,
+                                _alias['end'] - _alias['begin'])
+    LEAF_CODE_SLICES[_alias['symbol']] = (
+        _alias['public'], _alias['begin'], _alias['end'], 40)
+
 
 
 LEAVES.update({

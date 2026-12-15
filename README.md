@@ -24,14 +24,14 @@ without that kit.
 
 | CODE attribution | Bundled 10.5 | With local 10.0a modules |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 331,293 (79.899%) | 334,698 (80.720%) |
+| Compiler-generated instructions | 331,347 (79.912%) | 334,698 (80.720%) |
 | Inline assembly in C objects | 18,791 (4.532%) | 18,764 (4.525%) |
-| Standalone assembly, tables and alignment | 62,770 (15.138%) | 59,741 (14.408%) |
+| Standalone assembly, tables and alignment | 62,716 (15.125%) | 59,741 (14.408%) |
 | Compiler-generated tables in CODE | 160 (0.039%) | 160 (0.039%) |
 | Unattributed tables and C bytes | 1,625 (0.392%) | 1,276 (0.308%) |
-| **Assembly including inline and tables** | **81,561 (19.670%)** | **78,505 (18.933%)** |
+| **Assembly including inline and tables** | **81,507 (19.657%)** | **78,505 (18.933%)** |
 
-The bundled column has 13,551 C placements covering 351,869 bytes (84.86%).
+The bundled column has 13,554 C placements covering 351,923 bytes (84.87%).
 The last full marker audit left 688 C bytes across 15 routines unresolved,
 in addition to 937 compiler-table bytes. The optional
 10.0a column carries forward its last audited split and applies both verified
@@ -43,8 +43,9 @@ delta clamps, the CGA pixel-address prefix and 160 bytes of encounter tables.
 Treating every unattributed byte as assembly raises the conservative
 remainders to 83,186 bytes (20.062%) bundled and 79,781 bytes (19.241%) with
 local 10.0a modules.
-The bundled build also reuses a 17-byte keyboard-turn clamp slice. The
-optional 10.0a estimate retains its last audited split for this newer slice.
+The bundled build also reuses a 17-byte keyboard-turn clamp slice and three
+18-byte graphics-line copy slices. The optional 10.0a estimate retains its
+last audited split for these newer slices.
 See the [restoration report](docs/C-RESTORATION-PROGRESS.md) for the
 measurement details and unresolved ranges.
 

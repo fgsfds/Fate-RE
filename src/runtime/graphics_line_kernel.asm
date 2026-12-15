@@ -78,14 +78,7 @@ execute_graphics_line_kernel:
     add ebx, dword [ebp - 0x20]
     push ds
     push es
-    mov ds, eax
-    mov es, edx
-    mov eax, ecx
-    shr ecx, 2
-    repne movsd
-    db 0x8a, 0xc8 ; mov cl, al, register-destination encoding.
-    and cl, 3
-    repne movsb
+    times 18 db 0 ; C graphics_line_fmemcpy_slice_
     pop es
     pop ds
     mov al, byte [ebp - 8]
@@ -112,14 +105,7 @@ execute_graphics_line_kernel:
     add ebx, dword [ebp - 0x20]
     push ds
     push es
-    mov ds, eax
-    mov es, edx
-    mov eax, ecx
-    shr ecx, 2
-    repne movsd
-    db 0x8a, 0xc8 ; mov cl, al, register-destination encoding.
-    and cl, 3
-    repne movsb
+    times 18 db 0 ; C graphics_line_fmemcpy_slice_
     pop es
     pop ds
     mov byte [ebx], 0x81
@@ -158,14 +144,7 @@ execute_graphics_line_kernel:
     add ebx, dword [ebp - 0x20]
     push ds
     push es
-    mov ds, eax
-    mov es, edx
-    mov eax, ecx
-    shr ecx, 2
-    repne movsd
-    db 0x8a, 0xc8 ; mov cl, al, register-destination encoding.
-    and cl, 3
-    repne movsb
+    times 18 db 0 ; C graphics_line_fmemcpy_slice_
     pop es
     pop ds
     mov al, byte [ebp - 0x28]
