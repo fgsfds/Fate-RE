@@ -24,14 +24,14 @@ without that kit.
 
 | CODE attribution | Bundled 10.5 | With local 10.0a modules |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 331,512 (79.952%) | 334,698 (80.720%) |
+| Compiler-generated instructions | 331,557 (79.963%) | 334,698 (80.720%) |
 | Inline assembly in C objects | 18,795 (4.533%) | 18,764 (4.525%) |
-| Standalone assembly, tables and alignment | 62,547 (15.085%) | 59,741 (14.408%) |
+| Standalone assembly, tables and alignment | 62,502 (15.074%) | 59,741 (14.408%) |
 | Compiler-generated tables in CODE | 160 (0.039%) | 160 (0.039%) |
 | Unattributed tables and C bytes | 1,625 (0.392%) | 1,276 (0.308%) |
-| **Assembly including inline and tables** | **81,342 (19.618%)** | **78,505 (18.933%)** |
+| **Assembly including inline and tables** | **81,297 (19.607%)** | **78,505 (18.933%)** |
 
-The bundled column has 13,562 C placements covering 352,092 bytes (84.92%).
+The bundled column has 13,564 C placements covering 352,137 bytes (84.93%).
 The last full marker audit left 688 C bytes across 15 routines unresolved,
 in addition to 937 compiler-table bytes. The optional
 10.0a column carries forward its last audited split and applies both verified
@@ -41,7 +41,7 @@ the inventory-panel epilogue, the reused 52-byte BIOS setup slice, the
 discovery guard, the profile-one short-walk range check, the two mouse-input
 delta clamps, the CGA pixel-address prefix and 160 bytes of encounter tables.
 Treating every unattributed byte as assembly raises the conservative
-remainders to 82,967 bytes (20.009%) bundled and 79,781 bytes (19.241%) with
+remainders to 82,922 bytes (19.999%) bundled and 79,781 bytes (19.241%) with
 local 10.0a modules.
 The bundled build also reuses a 17-byte keyboard-turn clamp slice, three
 18-byte graphics-line copy slices, and seven additional IPX slices from the existing
@@ -52,6 +52,10 @@ driver result check, a 9-byte socket-open setup, a 17-byte peer-ID decode, a
 bytes across the socket-open and socket-failure slices are inline `int 0x7a`
 instructions; the other 133 bytes are compiler-generated. The
 optional 10.0a estimate retains its last audited split for these newer slices.
+The existing `collect_input_actions_context_` object also supplies an
+18-byte forward upper clamp and a 27-byte strafe-left key guard. Their four
+data relocations resolve to the pinned addresses; these slices are not yet
+credited to the optional 10.0a estimate.
 The existing `get_vesa_mode_info_` object also supplies a 32-byte compiler
 generated copy and DPMI-call sequence inside the video DOS allocation routine;
 its data relocation and both calls match the pinned image. The optional 10.0a

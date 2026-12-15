@@ -219,20 +219,10 @@ section .retained_2 align=1 vstart=0x2d801 follows=.retained_1
     test eax, eax
     je short .loc_31d
     mov eax, dword [keyboard_forward]
-    add eax, 0xc
-    cmp eax, 0x7f
-    jl short .loc_318
-    mov eax, 0x7f
-    mov dword [keyboard_forward], eax
+    times 18 db 0 ; C input_selection_forward_upper_clamp_
 
 section .retained_3 align=1 vstart=0x2d85e follows=.retained_2
-    xor eax, eax
-    mov al, byte [key_strafe_left]
-    cmp byte [eax + key_state], 0
-    jbe short .loc_37a
-    mov ebx, dword [strafe_step]
-    mov eax, ebx
-    shl eax, 2
+    times 27 db 0 ; C input_selection_strafe_left_guard_
     mov edi, dword [keyboard_strafe]
     sub eax, ebx
     mov ebp, dword [strafe_limit]

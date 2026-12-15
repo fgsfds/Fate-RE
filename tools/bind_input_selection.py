@@ -25,6 +25,10 @@ PUBLICS=frozenset((PUBLIC,CURSOR_PUBLIC,ACTIONS_PUBLIC,FIFO_PUBLIC,CLAMP_PUBLIC)
 # Reused compiler-generated spans whose placements are outside the behavioral
 # phase map. begin/end are offsets in the verified complete CODE context.
 ATTRIBUTION_ALIASES = (
+    dict(symbol='input_selection_forward_upper_clamp_', begin=0x312, end=0x324,
+         address=0x2d825, public=ACTIONS_PUBLIC),
+    dict(symbol='input_selection_strafe_left_guard_', begin=0x34b, end=0x366,
+         address=0x2d85e, public=ACTIONS_PUBLIC),
     dict(symbol='input_forward_delta_lower_clamp_', begin=0x8b4, end=0x8c6,
          address=0x2dd7c, public=ACTIONS_PUBLIC),
     dict(symbol='mouse_turn_delta_lower_clamp_', begin=0x913, end=0x920,

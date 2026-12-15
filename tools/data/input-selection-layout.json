@@ -3229,29 +3229,25 @@
     {
       "symbol": "input_selection_retained_2",
       "address": 186369,
-      "size": 54,
+      "size": 36,
       "binary_offset": 13,
       "fixups": {
         "3": 603709,
         "9": 948540,
         "18": 1069712,
-        "32": 1011944,
-        "50": 1011944
+        "32": 1011944
       }
     },
     {
-      "symbol": "input_selection_retained_3",
-      "address": 186462,
-      "size": 61,
-      "binary_offset": 67,
+      "symbol": "input_selection_retained_3_879",
+      "address": 186489,
+      "size": 34,
+      "binary_offset": 94,
       "fixups": {
-        "3": 603722,
-        "9": 948540,
-        "18": 605091,
-        "29": 1011940,
-        "37": 605087,
-        "50": 1011940,
-        "57": 603723
+        "2": 1011940,
+        "10": 605087,
+        "23": 1011940,
+        "30": 603723
       }
     },
     {

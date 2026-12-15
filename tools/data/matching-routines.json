@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13562,
-  "unique_code_bytes": 352092,
-  "le_pointers": 20414,
+  "routines": 13564,
+  "unique_code_bytes": 352137,
+  "le_pointers": 20418,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -67144,6 +67144,16 @@
       "le_pointers": 6
     },
     {
+      "symbol": "input_selection_forward_upper_clamp_",
+      "object": "inpacts.obj",
+      "object_sha256": "c36b967e47ff92486985358fd9a2ae0206416333b78f4057e258e574b57149a5",
+      "sha256": "fb94a2a8d1574bebf2a45ba626c484ea4f8f54b71eabb3986e9654684593ccc2",
+      "raw_offset": "0x52e25",
+      "loaded_address": "0x2d825",
+      "bytes": 18,
+      "le_pointers": 1
+    },
+    {
       "symbol": "input_mouse_backward_",
       "object": "inpsel.obj",
       "object_sha256": "0366364b376ace5ec456c3cb79efb32c041cb949b8fb751a810af5d958164f7f",
@@ -67152,6 +67162,16 @@
       "loaded_address": "0x2d837",
       "bytes": 39,
       "le_pointers": 4
+    },
+    {
+      "symbol": "input_selection_strafe_left_guard_",
+      "object": "inpacts.obj",
+      "object_sha256": "c36b967e47ff92486985358fd9a2ae0206416333b78f4057e258e574b57149a5",
+      "sha256": "2761ca515567bde85e13afab5f5cae654909920ac287241fb657afb74fc5d403",
+      "raw_offset": "0x52e5e",
+      "loaded_address": "0x2d85e",
+      "bytes": 27,
+      "le_pointers": 3
     },
     {
       "symbol": "input_keyboard_strafe_right_",
