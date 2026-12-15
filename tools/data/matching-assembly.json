@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 3471,
-  "unique_code_bytes": 63230,
-  "le_pointers": 2148,
+  "unique_code_bytes": 63205,
+  "le_pointers": 2145,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -42407,16 +42407,16 @@
       "le_pointers": 90
     },
     {
-      "symbol": "nextpage_retained_656",
+      "symbol": "nextpage_retained_66f",
       "source": "src/engine/nextpage.asm",
       "binary": "nextpage.bin",
-      "sha256": "975ee38967d840dea481d2fce0ad270f7b007ad394993013edc9cbebda70d7fb",
-      "bytes": 33,
-      "raw_offset": "0x710ec",
-      "loaded_address": "0x4baec",
-      "public_entry": "0x4baec",
-      "binary_offset": 1622,
-      "le_pointers": 3
+      "sha256": "fcf213ad27e9abd646eba792241415122f84b432ad0093c343630a252af00935",
+      "bytes": 8,
+      "raw_offset": "0x71105",
+      "loaded_address": "0x4bb05",
+      "public_entry": "0x4bb05",
+      "binary_offset": 1647,
+      "le_pointers": 0
     },
     {
       "symbol": "initialize_arguments_retained_0",

@@ -225,13 +225,12 @@ before repeating a matrix.
 
 ## Engine, palette and graphics
 
-- **`nextpage_` remainder (loaded `0x4b496`, raw `0x70a96`):** the isolated
-  `nextpage_clock_tail.c` object now matches the 54-byte clock-aging span at
-  raw `0x710b6`, including seven LE targets and two relative calls. The other
-  1,601 bytes remain assembly; continue with the Fate-specific software
-  framebuffer and multi-backend page presentation paths. The pinned Witchaven
-  II `ENGINE.OBJ` remains a temporary code-generation oracle, not a drop-in
-  implementation. Evidence: `work/nextpage-clock-tail-exact/`.
+- **`nextpage_` remainder (loaded `0x4b496`, raw `0x70a96`):** C owns the exact
+  54-byte clock-aging slice and adjacent 25-byte frame-state update; all ten LE
+  targets and both clock calls match. The remaining 1,576 bytes still include
+  Fate's software framebuffer and multi-backend presentation. Keep the pinned
+  Witchaven II `ENGINE.OBJ` as a temporary code-generation oracle, not a
+  drop-in implementation. Evidence: `work/nextpage-clock-tail-exact/`.
 
 - **`interact_with_sector_sprites` distance:** three C forms fused/reordered loads and emitted JGE instead of JNS. Keep the EAX/EDX/ESI lifetimes and probe TEST/JNS separately. `work/sprite-interaction-probe/`.
 - **Encoded raster lookup:** integer-address C adds SUB; negative pointer indexing matches but escapes object bounds. Keep the palette load as one six-byte Watcom auxiliary; setup patches the operands at `0x74994` and `0x7499c`. `work/mspritevline-c/`.

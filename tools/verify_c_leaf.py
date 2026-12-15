@@ -32775,6 +32775,15 @@ LEAF_CONTEXT_FIXUPS['nextpage_clock_tail_'] = {
     47: ('_lastageclock', False),
     52: ('agecache_', True),
 }
+DATA_OFFSETS.update({'_save_state_287e74': 0x287e74, '_new_frame_flag': 0x14010})
+LEAVES['nextpage_frame_tail'] = (0x710ec, 25)
+LEAF_CODE_SLICES['nextpage_frame_tail'] = (
+    'nextpage_frame_tail_', 0, 25, 26)
+LEAF_CONTEXT_FIXUPS['nextpage_frame_tail_'] = {
+    7: ('_save_state_287e74', False),
+    15: ('_new_frame_flag', False),
+    21: ('_save_state_287e74', False),
+}
 
 from bind_held_buttons import MODEL as _held_button_model
 _held_pubs=_held_button_model['publics']

@@ -24,17 +24,18 @@ without that kit.
 
 | CODE attribution | Bundled 10.5 | With local 10.0a modules |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 331,026 (79.835%) | 334,448 (80.660%) |
+| Compiler-generated instructions | 331,051 (79.841%) | 334,473 (80.666%) |
 | Inline assembly in C objects | 18,758 (4.524%) | 18,731 (4.517%) |
-| Standalone assembly, tables and alignment | 63,230 (15.249%) | 60,184 (14.515%) |
+| Standalone assembly, tables and alignment | 63,205 (15.243%) | 60,159 (14.509%) |
 | Unattributed tables and C bytes | 1,625 (0.392%) | 1,276 (0.308%) |
-| **Assembly including inline and tables** | **81,988 (19.773%)** | **78,915 (19.032%)** |
+| **Assembly including inline and tables** | **81,963 (19.767%)** | **78,890 (19.026%)** |
 
 The bundled column uses the latest marker audit. It leaves 688 C bytes across
 15 routines unresolved, in addition to 937 compiler-table bytes. The optional
-10.0a column carries forward its last audited split and applies the verified
-54-byte C replacement. Treating every unattributed byte as assembly raises the
-conservative bundled remainder to 83,613 bytes (20.165%).
+10.0a column carries forward its last audited split and applies both verified
+`nextpage_` C slices. Treating every unattributed byte as assembly raises the
+conservative remainders to 83,588 bytes (20.159%) bundled and 80,166 bytes
+(19.334%) with local 10.0a modules.
 See the [restoration report](docs/C-RESTORATION-PROGRESS.md) for the
 measurement details and unresolved ranges.
 

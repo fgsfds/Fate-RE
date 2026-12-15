@@ -4,19 +4,19 @@ The 741,347-byte executable remains byte-identical to the pinned image, includin
 
 | CODE attribution | Bundled 10.5 | With local 10.0a modules |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 331,026 (79.835%) | 334,448 (80.660%) |
+| Compiler-generated instructions | 331,051 (79.841%) | 334,473 (80.666%) |
 | Inline assembly in C objects | 18,758 (4.524%) | 18,731 (4.517%) |
-| Standalone assembly, tables and alignment | 63,230 (15.249%) | 60,184 (14.515%) |
+| Standalone assembly, tables and alignment | 63,205 (15.243%) | 60,159 (14.509%) |
 | Unattributed tables and C bytes | 1,625 (0.392%) | 1,276 (0.308%) |
-| **Assembly including inline and tables** | **81,988 (19.773%)** | **78,915 (19.032%)** |
+| **Assembly including inline and tables** | **81,963 (19.767%)** | **78,890 (19.026%)** |
 
-Both columns account for the same 414,639 CODE bytes. The bundled C inventory has 13,535 placements covering 351,409 bytes (84.75%). Its fresh marker audit measured 13,520 routines and left 688 bytes across 15 routines unresolved; 937 additional bytes are compiler tables. The optional 10.0a figures carry forward its last audit, subtracting the verified 54-byte C slice from assembly. Treating all unattributed bytes as assembly gives conservative remainders of 83,613 bytes (20.165%) and 80,191 bytes (19.340%).
+Both columns account for the same 414,639 CODE bytes. The bundled C inventory has 13,536 placements covering 351,434 bytes (84.76%). Its fresh marker audit measured 13,521 routines and left 688 bytes across 15 routines unresolved; 937 additional bytes are compiler tables. The optional 10.0a figures carry forward its last audit and subtract both verified `nextpage_` C slices from assembly. Treating all unattributed bytes as assembly gives conservative remainders of 83,588 bytes (20.159%) and 80,166 bytes (19.334%).
 
 The planar line renderer now supplies 62 bytes of `dispatch_device_line` from C, up from 52. Empty Watcom register bindings reproduce the x-delta load in EDX and the selected step pointer in EAX without emitting inline assembly. The remaining 119-byte tail starts at the next target instruction; both compiler builds and the full executable retain their exact bytes and relocations.
 
 The held-sprite routine now supplies one additional 30-byte C slice for the Z-range argument loads and call. It is compiled as an isolated helper so the previously accepted `heldspr.obj` sections and source remain unchanged. The target slice's four sprite relocations and relative call match exactly.
 
-The `nextpage_` routine now supplies a 54-byte C clock-aging slice at raw `0x710b6`; all seven LE sites and both relative calls match. Its 1,601-byte assembly remainder is still open.
+The `nextpage_` routine now supplies a 54-byte clock-aging slice and a 25-byte frame-state slice from C. All ten LE targets match; the clock slice also retains its two exact relative calls. Its remaining assembly spans total 1,576 bytes.
 
 The [component inventory](BINARY-DEPENDENCIES.md#component-inventory) groups the assembly instructions by next step. Alternative vendor and engine inputs earn no credit here.
 
