@@ -225,6 +225,21 @@ before repeating a matrix.
 
 ## Engine, palette and graphics
 
+- **`nextpage_` (0x4b496, 1,655 bytes):** the pinned public Witchaven II source
+  archive includes a verified `ENGINE.OBJ` whose 1,655-byte public extent has
+  all 1,219 non-fixup bytes identical to Fate; its 109 OMF fixups cover the
+  other 436 bytes. Keep it as a temporary code-generation oracle. The local
+  Duke `ENGINE.C` `nextpage()` draft compiles to 751 bytes with the usual
+  profile, and 961 bytes under Witchaven II's recorded `/s /4r /d2 /or`
+  flags. The image coordinates are raw `0x70a96` and loaded `0x4b496`. Both
+  sweeps stop before byte/fixup comparison on unbound `_permtail`; these sizes
+  are evidence only. Neither spans Fate's complete range. The missing paths
+  include Fate's software framebuffer and multi-backend page presentation.
+  Continue from those paths and retain the target's complete symbolic fixup
+  inventory.
+  Evidence: `work/motion/wh2/engine.obj`, `work/nextpage-trial.c`,
+  `work/nextpage-d2/sweep.json`.
+
 - **`interact_with_sector_sprites` distance:** three C forms fused/reordered loads and emitted JGE instead of JNS. Keep the EAX/EDX/ESI lifetimes and probe TEST/JNS separately. `work/sprite-interaction-probe/`.
 - **Encoded raster lookup:** integer-address C adds SUB; negative pointer indexing matches but escapes object bounds. Keep the palette load as one six-byte Watcom auxiliary; setup patches the operands at `0x74994` and `0x7499c`. `work/mspritevline-c/`.
 

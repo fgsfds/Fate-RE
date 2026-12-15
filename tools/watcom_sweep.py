@@ -15,6 +15,14 @@ DOSBOX = rb.TOOLS / 'inputs/dosbox/DOSBox.exe'
 COMPILER = rb.TOOLS / 'inputs/watcom/binw'
 
 
+DEBUG_ONLY_SEGMENT_CLASSES = frozenset({'DEBSYM', 'DEBTYP'})
+
+
+def has_non_code_payload(segments):
+    """Reject initialized data while allowing compiler-only OMF debug records."""
+    return any(segment and segment['cls'] not in DEBUG_ONLY_SEGMENT_CLASSES
+               and segment['data'] for segment in segments[2:])
+
 def configure(command):
     command.add_argument('sources', nargs='+', type=Path, help='Standalone C files or flat directories, control first')
     command.add_argument('--rekit', type=Path, required=True, help='Trusted matching-decomp scripts/rekit.py')
@@ -137,7 +145,7 @@ def comparison(args, signature):
         try:
             segments, publics, _, _, _ = parsed_leaf_object(blob)
             if (publics != ((1, 0, args.symbol),) or args.symbol in LEAF_CODE_SLICES
-                    or any(s and s['data'] for s in segments[2:])):
+                    or has_non_code_payload(segments)):
                 raise ValueError('Expected one complete CODE public at offset zero, with no other payload')
             codes = {}
             body, refs = bind_leaf_details(blob, args.symbol, DATA_OFFSETS, address=address,

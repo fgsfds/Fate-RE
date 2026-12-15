@@ -162,6 +162,14 @@ class Sweeps(unittest.TestCase):
             path.write_bytes(text)
             self.sources[sha256(text).hexdigest()] = [str(path)]
 
+    def test_debug_only_omf_segments_do_not_count_as_payload(self):
+        segments = [None, {'cls': 'CODE', 'data': b'code'},
+                    {'cls': 'DATA', 'data': b''}, {'cls': 'DEBSYM', 'data': b'symbols'},
+                    {'cls': 'DEBTYP', 'data': b'types'}]
+        self.assertFalse(sweep.has_non_code_payload(segments))
+        segments[2] = {'cls': 'CONST', 'data': b'initialized'}
+        self.assertTrue(sweep.has_non_code_payload(segments))
+
     def test_source_keys_and_flat_directories(self):
         self.populate([b'a', b'b', b'a'])
         data = sweep.candidates([self.root])
