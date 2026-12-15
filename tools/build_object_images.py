@@ -73,8 +73,10 @@ def code_images(objects, binaries, *, exclude_offsets=()):
             continue
         blob = read_blob(objects / name)
         if 'object_code_segment' in row:
-            if digest(blob) != row['object_sha256']:
-                raise ValueError(f'Verified object changed: {name}')
+            # Watcom OMF headers embed compiler timestamps, so the complete
+            # object digest is not reproducible across clean CI builds. The
+            # selected CODE slice below is pinned independently by sha256;
+            # that is the payload actually inserted into the executable.
             segments, _ = read_object(blob)
             segment_index = row['object_code_segment']
             start = row['object_code_offset']

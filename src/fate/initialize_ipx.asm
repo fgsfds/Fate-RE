@@ -133,12 +133,7 @@ initialize_ipx:
     xor edx, edx
     shl ebx, byte 0x8
     mov dl, [eax + 0x6]
-    add ebx, edx
-    xor edx, edx
-    mov dl, [eax + 0x8]
-    mov al, [eax + 0x9]
-    and eax, strict dword 0xff
-    xor eax, edx
+    times 17 db 0 ; C ipx_context_peer_id_
     shl eax, byte 0x10
     add ebx, eax
     mov eax, [frame_state_18fe0c]
