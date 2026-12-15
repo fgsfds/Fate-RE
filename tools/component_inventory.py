@@ -81,6 +81,7 @@ def instructions(row, markers):
             'input_selection_strafe_left_guard_': (),
             'drawmasks_copybuf_count_setup_': (),
             'drawmasks_copybuf_source_setup_': (),
+            'held_sprite_entry_type_cursor_gate': (),
         }
         spans = inline_by_symbol.get(row['symbol'])
         if spans is None:

@@ -377,7 +377,7 @@ def main(exe,build):
         verify_leaf_relocations(code,refs,pointers,address,code_bindings={})
         placed[address-ENTRY:address-ENTRY+len(code)]=code
         count+=len(code);fields+=len(refs)
-    assert (count,fields)==(423,37) and placed==orig
+    assert (count,fields)==(434,37) and placed==orig
     for case in CASES:
         wanted=oracle(case)
         for code,sites in ((orig,original_le),(candidate,candidate_le),(bytes(placed),original_le)):
@@ -386,7 +386,7 @@ def main(exe,build):
     release=next(case for case in CASES if case['name'].startswith('release low'))
     changed=bytearray(orig);at=orig.index(bytes.fromhex('c1e204'),0x36e);changed[at+2]=3
     observed,_=replay(memory,changed,original_le,release);assert observed!=oracle(release)
-    print('PASS:423 raw-branch-identical C bytes,37 DATA LE sites,four relative calls; '
+    print('PASS:434 raw-branch-identical C bytes,37 DATA LE sites,four relative calls; '
           'full1159-byte owner/97 LE targets; 18 scalar/original/private/placed callback cases,'
           'actual RET/RET12/RET24,GPR/frame/stack guards and rejected release mutation; '
           'engine callbacks modeled,unplaced private volatile-write trace not equivalent')

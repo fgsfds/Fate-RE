@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13566,
-  "unique_code_bytes": 352151,
+  "routines": 13567,
+  "unique_code_bytes": 352162,
   "le_pointers": 20418,
   "non_routine_code_spans": [
     {
@@ -532,6 +532,16 @@
       "loaded_address": "0x111c5",
       "bytes": 11,
       "le_pointers": 1
+    },
+    {
+      "symbol": "held_sprite_entry_type_cursor_gate",
+      "object": "heldspr.obj",
+      "object_sha256": "2d3829dcdee634e7ec5ee708e2ad7ea19dda7d3e4c0677a1d71b8c5679230b74",
+      "sha256": "03dcf3c9451aecc602a8ed24ee4763c37cce0bff16eb73994d79e1c510dbafdf",
+      "raw_offset": "0x367e2",
+      "loaded_address": "0x111e2",
+      "bytes": 11,
+      "le_pointers": 0
     },
     {
       "symbol": "held_sprite_mouse_reset",
