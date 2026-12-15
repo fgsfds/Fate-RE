@@ -11,6 +11,9 @@ from pathlib import Path
 import struct
 from compare_exe import TARGET_SHA256
 
+MAX_LIDATA_DEPTH = 32
+MAX_LIDATA_EXPANSION = 1 << 24
+
 
 def index(data, offset):
     value = data[offset]
@@ -27,6 +30,45 @@ def _data_fill(payload, width, remaining):
     if not 0 < count <= remaining:
         raise ValueError('Invalid LIDATA repeat count')
     return payload[-1:] * count
+
+
+def _expand_lidata(payload, width, limit):
+    """Expand nested OMF LIDATA blocks with a strict output bound."""
+    if width not in (2, 4) or limit < 0:
+        raise ValueError('Invalid LIDATA parameters')
+    limit = min(limit, MAX_LIDATA_EXPANSION)
+    cursor = 0
+
+    def take(size):
+        nonlocal cursor
+        if size < 0 or cursor + size > len(payload):
+            raise ValueError('Truncated LIDATA block')
+        result = payload[cursor:cursor+size]
+        cursor += size
+        return result
+
+    def block(base, depth):
+        if depth >= MAX_LIDATA_DEPTH:
+            raise ValueError('LIDATA nesting is too deep')
+        repeats = int.from_bytes(take(width), 'little')
+        children = int.from_bytes(take(2), 'little')
+        if children:
+            if children > (len(payload) - cursor) // (width + 3):
+                raise ValueError('Truncated LIDATA children')
+            chunk = bytearray()
+            for _ in range(children):
+                chunk.extend(block(base + len(chunk), depth + 1))
+        else:
+            length = take(1)[0]
+            chunk = bytearray(take(length))
+        if len(chunk) * repeats > limit - base:
+            raise ValueError('LIDATA exceeds segment extent or expansion limit')
+        return bytes(chunk) * repeats
+
+    output = bytearray()
+    while cursor < len(payload):
+        output.extend(block(len(output), 0))
+    return bytes(output)
 
 
 def read_object(blob, *, scalar_size=None):
@@ -84,8 +126,6 @@ def read_object(blob, *, scalar_size=None):
                 scalar_segment = len(segments)
             segments.append(dict(name=names[name], cls=names[cls], data=bytearray(size)))
         elif kind in (0xa0, 0xa1, 0xa2, 0xa3):
-            if kind in (0xa2, 0xa3) and scalar_size is None:
-                raise ValueError('LIDATA not supported')
             seg, cursor = index(data, 0)
             width = 4 if kind & 1 else 2
             start = int.from_bytes(data[cursor:cursor+width], 'little')
@@ -96,6 +136,8 @@ def read_object(blob, *, scalar_size=None):
                 if kind in (0xa2, 0xa3):
                     payload = _data_fill(payload, width, scalar_size - written)
                 written += len(payload)
+            elif kind in (0xa2, 0xa3):
+                payload = _expand_lidata(payload, width, len(segments[seg]['data']) - start)
             if start+len(payload) > len(segments[seg]['data']):
                 raise ValueError('LEDATA exceeds segment')
             segments[seg]['data'][start:start+len(payload)] = payload

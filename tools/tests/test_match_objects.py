@@ -69,8 +69,43 @@ class InitializedData(unittest.TestCase):
                     segments, publics = read_object(blob, scalar_size=7)
                     self.assertEqual(segments[1]['data'], b'A' + 5 * fill + b'B')
                     self.assertEqual(publics, [])
-                    with self.assertRaisesRegex(ValueError, 'LIDATA not supported'):
-                        read_object(blob)
+                    segments, publics = read_object(blob)
+                    self.assertEqual(segments[1]['data'], b'A' + 5 * fill + b'B')
+                    self.assertEqual(publics, [])
+
+    def test_nested_and_adjacent_iterated_data(self):
+        for width in (2, 4):
+            field = lambda value: value.to_bytes(width, 'little')
+            nested = (field(2) + b'\x01\x00' + field(3) + b'\x00\x00\x02AB')
+            adjacent = field(1) + b'\x00\x00\x03xyz'
+            blob = (record(0x96, b'\x05_TEXT\x04CODE') +
+                    record(0x99, b'\x69\x10\x00\x00\x00\x01\x02\0') +
+                    record(0xa0 + int(width == 4), b'\x01' + field(0) + b'!') +
+                    record(0xa2 + int(width == 4), b'\x01' + field(1) + nested + adjacent))
+            segments, _ = read_object(blob)
+            self.assertEqual(bytes(segments[1]['data']), b'!ABABABABABABxyz')
+
+    def test_iterated_data_rejects_truncation_and_expansion(self):
+        width = 2
+        field = lambda value: value.to_bytes(width, 'little')
+        prefix = (record(0x96, b'\x05_TEXT\x04CODE') +
+                  record(0x98, b'\x69\x04\x00\x01\x02\0'))
+        for payload in (field(1), field(1) + b'\x00',
+                        field(0xffff) + b'\x00\x00\x01Z',
+                        field(1) + b'\x01\x00' + field(1) + b'\x00\x00'):
+            with self.subTest(payload=payload), self.assertRaises(ValueError):
+                read_object(prefix + record(0xa2, b'\x01' + field(0) + payload))
+
+    def test_iterated_data_nesting_limit(self):
+        width = 2
+        field = lambda value: value.to_bytes(width, 'little')
+        block = field(1) + b'\x00\x00\x01Z'
+        for _ in range(32):
+            block = field(1) + b'\x01\x00' + block
+        prefix = (record(0x96, b'\x05_TEXT\x04CODE') +
+                  record(0x98, b'\x69\x01\x00\x01\x02\0'))
+        with self.assertRaisesRegex(ValueError, 'nesting'):
+            read_object(prefix + record(0xa2, b'\x01' + field(0) + block))
 
     def test_bounds_before_repeat_and_storage_allocation(self):
         for params in [dict(count=0), dict(count=0xffffffff), dict(extent=0xffffffff),
