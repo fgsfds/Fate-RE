@@ -6309,6 +6309,30 @@ for _begin,_end in sorted((at-_hbase,at-_hbase+b-a) for _,a,b,at in _hsections)+
         DATA_POINTER_SITES[_symbol]=tuple(site-_position for site in _hdata if _position<=site<_begin)
     _position=_end
 
+# Keep the untouched nextpage entry and epilogue in assembly around the exact
+# Watcom C clock-aging slice at offsets 0x620..0x656.
+_nporiginal = next(row for row in ROUTINES if row[0] == 'nextpage_')
+ROUTINES.remove(_nporiginal)
+_npname, _npsource, _npfile, _npbase, _npsize, _npfields = _nporiginal
+_npoffset, _npgroup = GROUP_SLICES.pop(_npname, (0, _npsize))
+_npdata = DATA_POINTER_SITES.pop(_npname, ())
+_npbegin, _npend = 0x620, 0x656
+if (_npbase != 0x4b496 or _npsize != 1655
+        or not 0 < _npbegin < _npend < _npsize):
+    raise ValueError('Unexpected nextpage clock-tail partition')
+if any(site < bound < site + 4 for site in _npfields
+       for bound in (_npbegin, _npend)):
+    raise ValueError('nextpage clock-tail split crosses a relocation')
+for _a, _b in ((0, _npbegin), (_npend, _npsize)):
+    _fields = {site - _a: target for site, target in _npfields.items()
+               if _a <= site < _b}
+    _symbol = 'nextpage_retained_' + format(_a, 'x')
+    ROUTINES.append((_symbol, _npsource, _npfile, _npbase + _a,
+                     _b - _a, _fields))
+    GROUP_SLICES[_symbol] = (_npoffset + _a, _npgroup)
+    DATA_POINTER_SITES[_symbol] = tuple(
+        site - _a for site in _npdata if _a <= site < _b)
+
 # Keep each original caller frame around the reused native memcpy interior.
 from verify_c_leaf import LEAVES as _copy_leaves
 for _owner, _copy in (('fread_', 'fread_buffer_copy_'),

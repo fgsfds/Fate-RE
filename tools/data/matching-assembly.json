@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3470,
-  "unique_code_bytes": 63284,
-  "le_pointers": 2155,
+  "routines": 3471,
+  "unique_code_bytes": 63230,
+  "le_pointers": 2148,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -35495,18 +35495,6 @@
       "le_pointers": 0
     },
     {
-      "symbol": "nextpage_",
-      "source": "src/engine/nextpage.asm",
-      "binary": "nextpage.bin",
-      "sha256": "4bdcf3f7a55c2f68bacd1abdd4021e543524f0e08f1edf8b8c0df55d933beaae",
-      "bytes": 1655,
-      "raw_offset": "0x70a96",
-      "loaded_address": "0x4b496",
-      "public_entry": "0x4b496",
-      "binary_offset": 0,
-      "le_pointers": 100
-    },
-    {
       "symbol": "sequence_start_retained_355",
       "source": "src/fate/start_sequence.asm",
       "binary": "startseq.bin",
@@ -42405,6 +42393,30 @@
       "public_entry": "0x11627",
       "binary_offset": 1158,
       "le_pointers": 0
+    },
+    {
+      "symbol": "nextpage_retained_0",
+      "source": "src/engine/nextpage.asm",
+      "binary": "nextpage.bin",
+      "sha256": "59f605461c7472bfe018bf4e31f87f0b97b16c0a368ee818fea36393ac8af52a",
+      "bytes": 1568,
+      "raw_offset": "0x70a96",
+      "loaded_address": "0x4b496",
+      "public_entry": "0x4b496",
+      "binary_offset": 0,
+      "le_pointers": 90
+    },
+    {
+      "symbol": "nextpage_retained_656",
+      "source": "src/engine/nextpage.asm",
+      "binary": "nextpage.bin",
+      "sha256": "975ee38967d840dea481d2fce0ad270f7b007ad394993013edc9cbebda70d7fb",
+      "bytes": 33,
+      "raw_offset": "0x710ec",
+      "loaded_address": "0x4baec",
+      "public_entry": "0x4baec",
+      "binary_offset": 1622,
+      "le_pointers": 3
     },
     {
       "symbol": "initialize_arguments_retained_0",

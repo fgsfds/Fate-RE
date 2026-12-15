@@ -24,17 +24,17 @@ without that kit.
 
 | CODE attribution | Bundled 10.5 | With local 10.0a modules |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 331,318 (79.905%) | 334,394 (80.647%) |
-| Inline assembly in C objects | 18,809 (4.536%) | 18,731 (4.517%) |
-| Standalone assembly instructions | 58,414 (14.088%) | 55,416 (13.365%) |
-| Assembly tables and alignment | 4,870 (1.175%) | 4,822 (1.163%) |
-| Compiler tables and alignment | 937 (0.226%) | 985 (0.238%) |
-| Unmeasured instructions | 291 (0.070%) | 291 (0.070%) |
-| **Assembly including inline and tables** | **82,093 (19.799%)** | **78,969 (19.045%)** |
-| Assembly instructions only | 77,223 (18.624%) | 74,147 (17.882%) |
+| Compiler-generated instructions | 331,026 (79.835%) | 334,448 (80.660%) |
+| Inline assembly in C objects | 18,758 (4.524%) | 18,731 (4.517%) |
+| Standalone assembly, tables and alignment | 63,230 (15.249%) | 60,184 (14.515%) |
+| Unattributed tables and C bytes | 1,625 (0.392%) | 1,276 (0.308%) |
+| **Assembly including inline and tables** | **81,988 (19.773%)** | **78,915 (19.032%)** |
 
-Standalone instructions include 768 bytes of interrupt thunks.
-Two real-mode callbacks contain another 263 instruction bytes in DATA.
+The bundled column uses the latest marker audit. It leaves 688 C bytes across
+15 routines unresolved, in addition to 937 compiler-table bytes. The optional
+10.0a column carries forward its last audited split and applies the verified
+54-byte C replacement. Treating every unattributed byte as assembly raises the
+conservative bundled remainder to 83,613 bytes (20.165%).
 See the [restoration report](docs/C-RESTORATION-PROGRESS.md) for the
 measurement details and unresolved ranges.
 

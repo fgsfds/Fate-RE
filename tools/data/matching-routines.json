@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13534,
-  "unique_code_bytes": 351355,
-  "le_pointers": 20394,
+  "routines": 13535,
+  "unique_code_bytes": 351409,
+  "le_pointers": 20401,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -89238,6 +89238,16 @@
       "loaded_address": "0x4b390",
       "bytes": 236,
       "le_pointers": 14
+    },
+    {
+      "symbol": "nextpage_clock_tail",
+      "object": "nptail.obj",
+      "object_sha256": "fd6e58a6e2f4193d39845763bfde5ad653d9f3183d6f8a6606d33d71ba12fa2a",
+      "sha256": "da3a27ee4a1dfa3b07cf563c657c2a496ce4ba30e313f53f817ed7d039cb1e7b",
+      "raw_offset": "0x710b6",
+      "loaded_address": "0x4bab6",
+      "bytes": 54,
+      "le_pointers": 7
     },
     {
       "symbol": "loadtile_",

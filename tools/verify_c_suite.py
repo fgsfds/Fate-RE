@@ -7940,6 +7940,9 @@ OBJECT_NAMES.update({name:'heldspr' for name,_,_,_ in _held_sections})
 OBJECT_NAMES['held_sprite_retained_297'] = 'heldzrg'
 GROUPS['heldzrg'] = (47, ())
 COMPILER_GROUP_PUBLIC_LAYOUTS['heldzrg'] = (('held_sprite_zrange_index_', 0),)
+OBJECT_NAMES['nextpage_clock_tail'] = 'nptail'
+GROUPS['nptail'] = (59, ())
+COMPILER_GROUP_PUBLIC_LAYOUTS['nptail'] = (('nextpage_clock_tail_', 0),)
 OBJECT_NAMES['held_sprite_snapshot_']='heldsnap'
 OBJECT_NAMES['load_numbered_board_'] = 'numboard'
 GROUPS['numboard'] = (935, ('load_numbered_board_',))

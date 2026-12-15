@@ -946,6 +946,7 @@ fate/numbered_tag_append ntagadd
 
 fate/mouse_held_sprite heldspr
 fate/mouse_held_sprite_zrange heldzrg /4r /s /or /bt=dos
+engine/nextpage_clock_tail nptail /4r /s /or /bt=dos
 fate/held_sprite_snapshot heldsnap
 
 fate/held_buttons heldbtn

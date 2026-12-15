@@ -32758,6 +32758,24 @@ LEAF_CONTEXT_FIXUPS['held_sprite_zrange_index_'] = {
     35: ('get_z_range_', True, 0x00),
 }
 
+# This Watcom object replaces only the exact clock-aging tail in nextpage_.
+DATA_OFFSETS['_lastageclock'] = 0x286b34
+FUNCTION_ADDRESSES['agecache_'] = 0x40f2d
+LEAVES['nextpage_clock_tail'] = (0x710b6, 54)
+LEAF_CODE_SLICES['nextpage_clock_tail'] = (
+    'nextpage_clock_tail_', 2, 56, 59)
+LEAF_CONTEXT_FIXUPS['nextpage_clock_tail_'] = {
+    3: ('_pageoffset', False),
+    8: ('faketimerhandler_', True),
+    13: ('_lastageclock', False),
+    22: ('_totalclock', False),
+    29: ('_totalclock', False),
+    35: ('_lastageclock', False),
+    42: ('_totalclock', False),
+    47: ('_lastageclock', False),
+    52: ('agecache_', True),
+}
+
 from bind_held_buttons import MODEL as _held_button_model
 _held_pubs=_held_button_model['publics']
 for _name,_target in _held_button_model['data'].items():
