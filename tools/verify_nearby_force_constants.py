@@ -41,7 +41,7 @@ def verify(executable,obj):
         bytes=SIZE,exact_initialized_data=True,code_bytes=0,fixups=0,
         source_values=list(struct.unpack('<4f',data)),payload_sha256=hashlib.sha256(data).hexdigest(),
         publics={name:hex(OFFSET+off) for name,off in SYMBOLS},
-        original_function_still_unmatched=True,placement_pragma_is_reconstruction_choice=True)
+        function_checked_by_this_report=False,placement_pragma_is_reconstruction_choice=True)
 
 
 if __name__=='__main__':

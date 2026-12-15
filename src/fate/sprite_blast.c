@@ -13,24 +13,24 @@ typedef struct {
 typedef char check_stride[sizeof(Sprite) == 44 ? 1 : -1];
 
 extern Sprite sprite[];
-extern long blast_player_x, blast_player_y;
-extern short blast_head_sprite_status, blast_next_sprite_status[], blast_sprite_actor[];
+extern long player_x[], player_y[];
+extern short headspritestat[], nextspritestat[], sprite_actor_index[];
 extern unsigned char actor_kind[];
-extern const float blast_horizontal_scale, blast_vertical_scale, blast_vertical_limit, blast_vertical_velocity;
+extern const float force_normalizer, force_numerator, force_cap, force_vertical;
 
-extern long absolute_long(long);
-#pragma aux absolute_long parm [eax] modify exact [eax];
-extern void adjust_blast_player_status(long);
-#pragma aux adjust_blast_player_status parm [eax] modify exact [eax];
-extern int blast_random(void);
-#pragma aux blast_random parm [] modify exact [eax];
-extern void play_sound(long, long, long, long);
-#pragma aux play_sound parm [eax] [edx] [ebx] [ecx] modify exact [eax];
-extern long blast_distance_root(long);
-#pragma aux blast_distance_root parm [eax] modify exact [eax];
-extern void start_blast_sequence(int);
-#pragma aux start_blast_sequence parm [eax] modify exact [eax];
-extern void add_listed_sprite(int);
+extern long labs(long);
+#pragma aux labs parm [eax] modify exact [eax];
+extern void adjust_status_value(short);
+#pragma aux adjust_status_value parm [eax] modify exact [eax];
+extern int rand(void);
+#pragma aux rand parm [] modify exact [eax];
+extern void play_sound(int, long, long, int);
+#pragma aux play_sound parm [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
+extern long ksqrt(long);
+#pragma aux ksqrt parm [eax] modify exact [eax];
+extern void start_sequence(short);
+#pragma aux start_sequence parm [eax] modify exact [eax];
+extern void add_listed_sprite(short);
 #pragma aux add_listed_sprite parm [eax] modify exact [eax];
 
 #define DELTA(a, b) ((long)((U32)(a) - (U32)(b)))
@@ -44,34 +44,34 @@ void apply_sprite_blast(short source)
     long x, y, distance;
     float horizontal, vertical;
 
-    x = DELTA(blast_player_x, sprite[source].x);
-    y = DELTA(blast_player_y, sprite[source].y);
-    if (absolute_long(x) < 1024 && absolute_long(y) < 1024) {
-        adjust_blast_player_status(-400);
-        play_sound(15 + blast_random() % 2, 0, 0, 0);
+    x = DELTA(player_x[0], sprite[source].x);
+    y = DELTA(player_y[0], sprite[source].y);
+    if (labs(x) < 1024 && labs(y) < 1024) {
+        adjust_status_value(-400);
+        play_sound(15 + rand() % 2, 0, 0, 0);
     }
 
-    for (i = blast_head_sprite_status; i >= 0; i = next) {
+    for (i = headspritestat[0]; i >= 0; i = next) {
         /* A callback can unlink the current sprite. */
-        next = blast_next_sprite_status[i];
+        next = nextspritestat[i];
         x = DELTA(sprite[i].x, sprite[source].x);
         y = DELTA(sprite[i].y, sprite[source].y);
-        if (absolute_long(x) < 1024 && absolute_long(y) < 1024) {
+        if (labs(x) < 1024 && labs(y) < 1024) {
             int tag = sprite[i].lotag & 255;
             if (tag == 100 || tag == 101) {
-                distance = blast_distance_root((long)((U32)x * x + (U32)y * y));
+                distance = ksqrt((long)((U32)x * x + (U32)y * y));
                 /* Keep the original float stores and the direct short conversions.
                  * Watcom uses the x87 truncation helper at each assignment. */
-                horizontal = blast_horizontal_scale / distance;
-                vertical = blast_vertical_scale / (distance * distance);
-                if (vertical > blast_vertical_limit)
+                horizontal = force_normalizer / distance;
+                vertical = force_numerator / (distance * distance);
+                if (vertical > force_cap)
                     vertical = 3.0f;
                 sprite[i].xvel = (short)(x * horizontal * vertical);
                 sprite[i].yvel = (short)(y * horizontal * vertical);
-                sprite[i].zvel = (short)(vertical * blast_vertical_velocity);
-                start_blast_sequence(i);
+                sprite[i].zvel = (short)(vertical * force_vertical);
+                start_sequence(i);
                 {
-                    short actor = blast_sprite_actor[i];
+                    short actor = sprite_actor_index[i];
                     if (actor != -1) {
                         unsigned char clip;
                         actor_kind[actor] = 3;
@@ -83,7 +83,7 @@ void apply_sprite_blast(short source)
                 add_listed_sprite(i);
             }
             if ((long)sprite[i].picnum == 0x154)
-                start_blast_sequence(i);
+                start_sequence(i);
         }
     }
 }

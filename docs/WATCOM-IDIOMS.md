@@ -41,6 +41,10 @@ mask/RET. Shift/OR rotate stays expanded under all three variants.
   declarations are ABI metadata. Empty identities constrain a use: bind the
   final store/comparison when needed. Conservative clobbers can constrain
   scheduling; false clobbers or results are invalid.
+- Keep the same identifier in the declaration, `#pragma aux` and calls.
+  A macro renaming a blast callee left its clobber declaration behind
+  under Watcom 10.0a. The extra saves and restores changed four bytes.
+  Check the external name and the caller prologue after any rename.
 - Getter/consumer pairs can carry incoming state. Repeated naked getters do not
   preserve a C lifetime across allocation/calls. Scope locals narrowly before
   introducing identities or spills.

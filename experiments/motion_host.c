@@ -8,4 +8,6 @@ const char sprite_event_overflow_text[] = "event";
 void start_sequence(short slot) {}
 #endif
 void apply_projectile_hit(int target, int slot) {}
+#ifndef BLAST_CONTROL
 void apply_sprite_blast(long slot) {}
+#endif

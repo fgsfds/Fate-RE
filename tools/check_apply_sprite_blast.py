@@ -24,23 +24,23 @@ SOURCE, ORIGIN = 5, (1000, -200)
 SAVED = (UC_X86_REG_EBX, UC_X86_REG_ECX, UC_X86_REG_EDX,
          UC_X86_REG_ESI, UC_X86_REG_EDI, UC_X86_REG_EBP)
 OFFSET = {
-    '_blast_horizontal_scale': 0xf8, '_blast_vertical_scale': 0xfc,
-    '_blast_vertical_limit': 0x100, '_blast_vertical_velocity': 0x104,
-    '_blast_player_x': 0x5ad9c, '_blast_player_y': 0x5ad5c,
-    '_blast_sprite_actor': 0x709dc, '_actor_kind': 0x7f0a0,
-    '_blast_next_sprite_status': 0x1fbca0, '_blast_sprite_x': 0x2040a0,
+    '_force_normalizer': 0xf8, '_force_numerator': 0xfc,
+    '_force_cap': 0x100, '_force_vertical': 0x104,
+    '_player_x': 0x5ad9c, '_player_y': 0x5ad5c,
+    '_sprite_actor_index': 0x709dc, '_actor_kind': 0x7f0a0,
+    '_nextspritestat': 0x1fbca0, '_blast_sprite_x': 0x2040a0,
     '_sprite': 0x2040a0, '_blast_sprite_xrepeat': 0x2040b4,
     '_blast_sprite_y': 0x2040a4, '_blast_sprite_cstat': 0x2040ac,
     '_blast_sprite_tile': 0x2040ae, '_blast_sprite_clipdist': 0x2040b2,
     '_blast_sprite_xvel': 0x2040c0, '_blast_sprite_yvel': 0x2040c2,
     '_blast_sprite_zvel': 0x2040c4, '_blast_sprite_lotag': 0x2040c6,
-    '_blast_head_sprite_status': 0x28811c,
+    '_headspritestat': 0x28811c,
 }
 DATA = {name: BASE + offset for name, offset in OFFSET.items()}
 CALLBACK = {
-    'adjust_blast_player_status_': 0x1092e, 'blast_random_': 0x602d0, 'absolute_long_': 0x602c3,
-    'play_sound_': 0x34f79, 'blast_distance_root_': 0x4ca38, '__CHP': 0x60304,
-    'start_blast_sequence_': 0x11fdd, 'add_listed_sprite_': 0x134c2,
+    'adjust_status_value_': 0x1092e, 'rand_': 0x602d0, 'labs_': 0x602c3,
+    'play_sound_': 0x34f79, 'ksqrt_': 0x4ca38, '__CHP': 0x60304,
+    'start_sequence_': 0x11fdd, 'add_listed_sprite_': 0x134c2,
 }
 TRUNCATE = CALLBACK['__CHP']
 SENTINEL = (101, -102, 103)
@@ -70,7 +70,7 @@ def exercise(mapped, body, targets, player_dx, player_dy, roll, *, entry=ENTRY):
     cpu.mem_map(0x10000, 0x3f0000)
     cpu.mem_write(entry, body)
     cpu.mem_write(TRUNCATE, bytes(mapped[TRUNCATE:TRUNCATE + 0x1d]))
-    cpu.mem_write(DATA['_blast_horizontal_scale'], bytes(mapped[BASE + 0xf8:BASE + 0x108]))
+    cpu.mem_write(DATA['_force_normalizer'], bytes(mapped[BASE + 0xf8:BASE + 0x108]))
 
     def put(field, fmt, value, offset=0):
         cpu.mem_write(DATA[field] + offset, pack(fmt, value))
@@ -78,15 +78,15 @@ def exercise(mapped, body, targets, player_dx, player_dy, roll, *, entry=ENTRY):
     def read(field, fmt, offset=0):
         return unpack(fmt, cpu.mem_read(DATA[field] + offset, len(pack(fmt, 0))))[0]
 
-    put('_blast_player_x', '<i', ORIGIN[0] + player_dx)
-    put('_blast_player_y', '<i', ORIGIN[1] + player_dy)
-    put('_blast_head_sprite_status', '<h', targets[0][0] if targets else -1)
+    put('_player_x', '<i', ORIGIN[0] + player_dx)
+    put('_player_y', '<i', ORIGIN[1] + player_dy)
+    put('_headspritestat', '<h', targets[0][0] if targets else -1)
     put('_blast_sprite_x', '<i', ORIGIN[0], 44 * SOURCE)
     put('_blast_sprite_y', '<i', ORIGIN[1], 44 * SOURCE)
     for i, (sprite, dx, dy, tag, tile, actor) in enumerate(targets):
         offset = 44 * sprite
-        put('_blast_next_sprite_status', '<h', targets[i + 1][0] if i + 1 < len(targets) else -1, 2 * sprite)
-        put('_blast_sprite_actor', '<h', actor, 2 * sprite)
+        put('_nextspritestat', '<h', targets[i + 1][0] if i + 1 < len(targets) else -1, 2 * sprite)
+        put('_sprite_actor_index', '<h', actor, 2 * sprite)
         put('_blast_sprite_x', '<i', ORIGIN[0] + dx, offset)
         put('_blast_sprite_y', '<i', ORIGIN[1] + dy, offset)
         put('_blast_sprite_lotag', '<h', tag, offset)
@@ -104,23 +104,23 @@ def exercise(mapped, body, targets, player_dx, player_dy, roll, *, entry=ENTRY):
     def hook(machine, _address, _size, name):
         eax, edx, ebx, ecx = (machine.reg_read(reg) for reg in
                               (UC_X86_REG_EAX, UC_X86_REG_EDX, UC_X86_REG_EBX, UC_X86_REG_ECX))
-        if name == 'absolute_long_':
+        if name == 'labs_':
             machine.reg_write(UC_X86_REG_EAX, abs(signed(eax)))
-        elif name == 'blast_random_':
+        elif name == 'rand_':
             seen.append(('random',))
             machine.reg_write(UC_X86_REG_EAX, roll & 0xffffffff)
-        elif name == 'blast_distance_root_':
+        elif name == 'ksqrt_':
             seen.append(('distance_square', eax))
             machine.reg_write(UC_X86_REG_EAX, isqrt(eax))
         elif name == 'play_sound_':
             seen.append(('sound', eax, edx, ebx, ecx))
-        elif name == 'start_blast_sequence_':
+        elif name == 'start_sequence_':
             seen.append(('sequence', eax))
         elif name == 'add_listed_sprite_':
             seen.append(('add', eax))
             # The loop must already have read its next link.
-            put('_blast_next_sprite_status', '<h', -1, 2 * eax)
-        elif name == 'adjust_blast_player_status_':
+            put('_nextspritestat', '<h', -1, 2 * eax)
+        elif name == 'adjust_status_value_':
             seen.append(('damage', signed(eax)))
 
     for name, address in CALLBACK.items():

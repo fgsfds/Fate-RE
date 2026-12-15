@@ -222,6 +222,12 @@ the two DATA segments match 1,460. The comparison records Watcom 10.0a's
 extra sprite flag reference in the starter and excludes all six differing
 CODE segments from these totals.
 
+The [sprite blast control](BINARY-DEPENDENCIES.md#sprite-blast-and-x87-control)
+replaces a host callback with the matching 532-byte C routine. Its four
+float operands resolve to a restored constant block. All three x87
+conversions resolve to the same 29-byte Watcom library member in the
+trial and the game.
+
 ## Next controls and acceptance
 
 1. Test adjacent game units and additional library members. Change one ordering,

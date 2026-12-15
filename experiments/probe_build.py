@@ -193,10 +193,11 @@ void rotate_network_lead_player(void) {}
 
 
 def build(watcom, external, doors=False, actors=False, pickups=False, boards=False,
-          motion=False, frames=False, sequences=False, teleports=False, sprite_view=False, patrols=False):
-    require(sum((doors, actors, pickups, boards, motion, frames, sequences, teleports, sprite_view, patrols)) <= 1,
+          motion=False, frames=False, sequences=False, teleports=False, sprite_view=False, patrols=False, blast=False):
+    require(sum((doors, actors, pickups, boards, motion, frames, sequences, teleports, sprite_view, patrols, blast)) <= 1,
             'Select one control at a time')
     actors = actors or patrols
+    sprite_view = sprite_view or blast
     teleports = teleports or sprite_view
     sequences = sequences or teleports
     frames = frames or sequences
@@ -233,6 +234,8 @@ def build(watcom, external, doors=False, actors=False, pickups=False, boards=Fal
     host = HOST + extra
     if sprite_view:
         host = '#define VIEW_CONTROL\n' + host + VIEW_HOST
+    if blast:
+        host = '#define BLAST_CONTROL\n' + host + 'unsigned char actor_kind[501];\n'
     (d / 'host.c').write_text(host, encoding='ascii')
     sources = {'tick': 'faketimerhandler'}
     if doors:
@@ -262,6 +265,8 @@ def build(watcom, external, doors=False, actors=False, pickups=False, boards=Fal
     overrides = {'event': EVENT_NAMES, 'wanim': FRAME_NAMES, **SEQUENCE_NAMES, **TELEPORT_NAMES}
     if sprite_view:
         overrides.update(VIEW_NAMES)
+    if blast:
+        sources.update(blast='sprite_blast', forcecon='nearby_force_constants')
     for dest, source in sources.items():
         path = ROOT / f'src/fate/{source}.c'
         if motion and (dest in MOTION_MODULES or dest in overrides):
@@ -276,10 +281,15 @@ def build(watcom, external, doors=False, actors=False, pickups=False, boards=Fal
     objects = ['host.obj', *(key + '.obj' for key in sources), *BUILD]
     (d / 'engine.lnk').write_text(
         'system dos4g\noption map=engine.map\nname engine.exe\nlibpath .\n'
-        'file ' + ','.join(objects) + '\nlibrary graph.lib\n', encoding='ascii')
+        'file ' + ','.join(objects) + '\nlibrary graph.lib\n' +
+        ('library math387r.lib\n' if blast else ''), encoding='ascii')
     commands = ['@echo off', 'set WATCOM=C:']
     for key in ('host', *sources):
         opt = '' if key == 'disp' else '/or'
+        if key == 'blast':
+            # Emit x87 instructions and request the math archive explicitly.
+            # Suppress the extra automatic NOEMU387 search for this unit.
+            opt += ' /fpi87 /zl'
         if key in PATROL_UNITS:
             profile, mode = PATROL_UNITS[key]
             opt += f' /dPROFILE={profile} /dMODE={mode}'
@@ -448,6 +458,50 @@ def patrol_tables(d, rekit, path, link_map, scan, code):
     return dict(table, consumers=used)
 
 
+def blast_providers(d, rekit, path, link_map, scan, code):
+    """Trace the four float operands and all three conversion calls to their providers."""
+    sys.path.insert(0, str(ROOT / 'tools'))
+    from verify_nearby_force_constants import SIZE, SYMBOLS, extract, verify
+
+    table = scalar_table(d, rekit, path, link_map, 'forcecon.obj', SIZE, paired=scan, count=len(SYMBOLS))
+    require(table['publics'] == {name: table['offset'] + delta for name, delta in SYMBOLS},
+            'Force constant layout')
+    blob = (d / table['object']).read_bytes()
+    if link_map:
+        extract(blob)
+        caller, = (f for f in code['movphys.obj']['bindings']
+                   if f['target'].get('external') == 'apply_sprite_blast_')
+        require(caller['relative'] and not caller['addend'] and caller['object'] == 1
+                and caller['offset'] == code['blast.obj']['offset'], 'Wrong motion target')
+    else:
+        check = verify(path, blob)
+        require(int(check['data_object_offset'], 16) == table['offset'], 'Wrong force DATA placement')
+
+    used = table_consumers(scan, code, table)
+    fixes = code['blast.obj']['bindings']
+    require(len(fixes) == 38 and sum(f['relative'] for f in fixes) == 14, 'Unexpected blast fixups')
+    for symbol, offset in table['publics'].items():
+        field, = (f for f in fixes if f['target'].get('external') == symbol)
+        require(not field['relative'] and not field['addend'] and field['object'] == 2
+                and field['offset'] == offset and used[symbol] == {'blast.obj': [field['site']]},
+                f'Wrong force operand {symbol}')
+
+    options = ['--wlink-map', link_map, '--fold-case'] if link_map else []
+    math = report(rekit, 'omf-candidates', path, d / 'math387r.lib', '--segment', '_TEXT', *options)
+    member, = (m for m in math['inputs'][0]['matches'] if m['member']['name'] == 'fchop')
+    place, = member['placements']
+    public, = member['publics']
+    require(public['name'] == '__CHP' and public['offset'] == 0 and not public['local']
+            and member['literal_bytes'] == member['segment']['size'] == 29 and not place['bindings']
+            and (not link_map or place['wlink']['supported']), 'Unconfirmed x87 conversion helper')
+    calls = [f for f in fixes if f['target'].get('external') == '__CHP']
+    require(len(calls) == 3 and all(f['relative'] and not f['addend'] and f['object'] == 1
+                                    and f['offset'] == place['offset'] for f in calls), 'Wrong __CHP calls')
+    return dict(constants=dict(table, consumers=used),
+                fchop=dict(sha256=member['sha256'], ordinal=member['member']['ordinal'], code_bytes=29,
+                           code_address=place['address'], sites=[f['site'] for f in calls]))
+
+
 def interaction_tables(d, rekit, path, link_map, scan, code, rows):
     """Confirm the gameplay tick, loop, interpolation and sprite view share configuration storage."""
     sys.path.insert(0, str(ROOT / 'tools'))
@@ -516,8 +570,9 @@ def terminal_tables(d, rekit, path, link_map, scan, code, rows):
 
 
 def measured(d, rekit, path, link_map=None, *, doors=False, actors=False, pickups=False, boards=False,
-             motion=False, frames=False, sequences=False, teleports=False, sprite_view=False, patrols=False):
+             motion=False, frames=False, sequences=False, teleports=False, sprite_view=False, patrols=False, blast=False):
     actors = actors or patrols
+    sprite_view = sprite_view or blast
     teleports = teleports or sprite_view
     sequences = sequences or teleports
     frames = frames or sequences
@@ -547,13 +602,20 @@ def measured(d, rekit, path, link_map=None, *, doors=False, actors=False, pickup
         game.extend(key + '.obj' for key in TELEPORT_MODULES)
     if sprite_view:
         game.extend(key + '.obj' for key in VIEW_MODULES)
+    if blast:
+        game.append('blast.obj')
     modules = (*game, *BUILD)
     scan_options = ['--wlink-map', link_map] if link_map is not None else []
+    if blast and link_map is not None:
+        scan_options.append('--require-clean-map')
     if teleports:
         for name in ('termdata.obj', 'seqtexts.obj', 'framedat.obj'):
             scan_options.extend(['--with-data', '2', d / name])
     if sprite_view:
         scan_options.extend(['--with-data', '2', d / 'cfgdata.obj'])
+    if blast:
+        # The compiler creates an empty CONST before this populated CONST.
+        scan_options.extend(['--with-data-segment', '2', '5', d / 'forcecon.obj'])
     if patrols:
         scan_options.extend(['--with-data', '2', d / 'actstate.obj'])
     scan = report(rekit, 'omf-candidates', path, *(d / key for key in modules),
@@ -563,7 +625,7 @@ def measured(d, rekit, path, link_map=None, *, doors=False, actors=False, pickup
     definitions, references, rows, positions = {}, {}, {}, {}
     code = data = virtual = 0
     paired = scan if teleports else None
-    tables = 4 if sprite_view else 3 if teleports else int(patrols)
+    tables = 5 if blast else 4 if sprite_view else 3 if teleports else int(patrols)
     require(len(scan['inputs']) == len(modules) + tables, 'Unexpected input count')
     for key, source in zip(modules, scan['inputs'][:len(modules)], strict=True):
         require(len(source['matches']) == 1, f'{key} CODE not found')
@@ -684,6 +746,18 @@ def measured(d, rekit, path, link_map=None, *, doors=False, actors=False, pickup
             for symbol in ('process_gameplay_frame_', 'updateinterpolations_', '_numplayers', '_sprite',
                            '_tsprite', '_sector', '_spritesortcnt', '_picanm', 'getangle_'):
                 require(definitions[symbol] == references[symbol], f'Wrong gameplay provider {symbol}')
+        if blast:
+            totals = (496, 713) if link_map is not None else (490, 631)
+            game_bytes += 532
+            records += 38
+            require(rows['blast.obj']['code_bytes'] == 532, 'Unexpected blast size')
+            rows['blast.obj']['providers'] = blast_providers(d, rekit, path, link_map, scan, positions)
+            for symbol in ('ksqrt_', '_sprite', '_headspritestat', '_nextspritestat',
+                           'adjust_status_value_', 'add_listed_sprite_'):
+                require(definitions[symbol] == references[symbol], f'Wrong blast provider {symbol}')
+            if link_map:
+                for symbol in ('apply_sprite_blast_', 'start_sequence_'):
+                    require(definitions[symbol] == references[symbol], f'Wrong blast call {symbol}')
         require(sum(rows[key]['code_bytes'] for key in game) == game_bytes, 'Motion game coverage')
         require(sum(row['references'] for row in rows.values()) == records, 'Motion fixup count')
         if link_map is not None:
@@ -703,7 +777,7 @@ def measured(d, rekit, path, link_map=None, *, doors=False, actors=False, pickup
     if link_map is not None:
         proof = scan['wlink_map']
         require(not proof['unsupported_inputs'] and proof['supported_placements'] == len(scan['inputs'])
-                and proof['public_names'] == totals[0] + (59 if sprite_view else 31 if teleports else 13 if patrols else 0)
+                and proof['public_names'] == totals[0] + (63 if blast else 59 if sprite_view else 31 if teleports else 13 if patrols else 0)
                 and proof['referenced_names'] == totals[1], 'WLINK map evidence')
         if actors:
             require(definitions['_palette'][1] + 768 == definitions['_sector'][1], 'Palette/sector adjacency')
@@ -714,14 +788,14 @@ def measured(d, rekit, path, link_map=None, *, doors=False, actors=False, pickup
         check_other_symbols(d, rekit, path, scan['base'], outside,
                             doors=doors, actors=actors, pickups=pickups, boards=boards,
                             motion=motion, frames=frames, sequences=sequences, teleports=teleports,
-                            sprite_view=sprite_view, patrols=patrols)
+                            sprite_view=sprite_view, patrols=patrols, blast=blast)
     print(f'{path.name}: {code} Build CODE, {data} stored DATA, {virtual} virtual BSS, '
           f'{len(definitions)} public definitions, {len(references)} referenced names')
     return rows
 
 
 def check_other_symbols(d, rekit, path, code_base, outside, *, doors=False, actors=False, pickups=False, boards=False,
-                        motion=False, frames=False, sequences=False, teleports=False, sprite_view=False, patrols=False):
+                        motion=False, frames=False, sequences=False, teleports=False, sprite_view=False, patrols=False, blast=False):
     """Only used after linking, against the pinned reference."""
     sys.path.insert(0, str(ROOT / 'tools'))
     from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES
@@ -740,7 +814,7 @@ def check_other_symbols(d, rekit, path, code_base, outside, *, doors=False, acto
                 if name in outside:
                     pos = 1, base + pub['offset']
                     require(established.setdefault(name, pos) == pos, f'Inconsistent runtime name {name}')
-    external_count = (215 if sprite_view else 194 if teleports else 162 if sequences else 158 if frames else 142 if motion else
+    external_count = (224 if blast else 215 if sprite_view else 194 if teleports else 162 if sequences else 158 if frames else 142 if motion else
                       139 if boards else 129 if pickups else 81 if patrols else 73 if actors else 57 if doors else 47)
     require(len(outside) == external_count, 'Unexpected external names')
     for name, address in outside.items():
@@ -992,8 +1066,9 @@ def runtime_providers(d, rekit, path, *, boards=False, motion=False):
 
 
 def verify(d, rekit, reference=None, doors=False, actors=False, pickups=False, boards=False,
-           motion=False, frames=False, sequences=False, teleports=False, sprite_view=False, patrols=False):
+           motion=False, frames=False, sequences=False, teleports=False, sprite_view=False, patrols=False, blast=False):
     actors = actors or patrols
+    sprite_view = sprite_view or blast
     teleports = teleports or sprite_view
     sequences = sequences or teleports
     frames = frames or sequences
@@ -1013,7 +1088,10 @@ def verify(d, rekit, reference=None, doors=False, actors=False, pickups=False, b
         records, digest = (7084, '435f6987740ccd80676a3b4c9cfbc9210fc23e0b4bc41c2c363ee30dc75f60c9')
     if boards:
         records, digest = (7610, '97e55dc972f3a684d3caf718f41467b2fd5ff7d96e9eb026ee948f03a9398514')
-    if sprite_view:
+    if blast:
+        records, digest = (10659, '2b54c923b35e962f934fd374e57a25bd27acf7138921514f7c2e7356a3764181')
+        require(summary['unique_sites'] == 10652 and image.stat().st_size == 316151, 'Blast layout')
+    elif sprite_view:
         records, digest = (10635, '2088b61b81fce1b57be7800ab93761efa31ddb7b17aed73ac4bf46cc1df874c9')
         require(summary['unique_sites'] == 10628 and image.stat().st_size == 315623, 'Sprite view layout')
     elif teleports:
@@ -1033,7 +1111,7 @@ def verify(d, rekit, reference=None, doors=False, actors=False, pickups=False, b
     linked = measured(d, rekit, image, d / 'engine.map',
                       doors=doors, actors=actors, pickups=pickups, boards=boards,
                       motion=motion, frames=frames, sequences=sequences, teleports=teleports,
-                      sprite_view=sprite_view, patrols=patrols)
+                      sprite_view=sprite_view, patrols=patrols, blast=blast)
     if doors:
         require(linked['door.obj']['references'] == 170, 'Unexpected door fixup count')
     audit = dict(control=summary, linked=linked)
@@ -1045,7 +1123,7 @@ def verify(d, rekit, reference=None, doors=False, actors=False, pickups=False, b
         require(sha(reference.read_bytes()) == TARGET_SHA256, 'Wrong comparison image')
         original = measured(d, rekit, reference, doors=doors, actors=actors, pickups=pickups,
                             boards=boards, motion=motion, frames=frames, sequences=sequences,
-                            teleports=teleports, sprite_view=sprite_view, patrols=patrols)
+                            teleports=teleports, sprite_view=sprite_view, patrols=patrols, blast=blast)
         if boards:
             audit["board_comparison"] = check_boards(d, rekit, reference, linked)
         if motion:
@@ -1073,6 +1151,10 @@ def verify(d, rekit, reference=None, doors=False, actors=False, pickups=False, b
         if sprite_view:
             require(original['procfram.obj']['tables']['sha256'] == linked['procfram.obj']['tables']['sha256'],
                     'Configuration DATA object drift')
+        if blast:
+            for name in ('constants', 'fchop'):
+                require(original['blast.obj']['providers'][name]['sha256'] ==
+                        linked['blast.obj']['providers'][name]['sha256'], f'Blast {name} drift')
         audit.update(target_sha256=TARGET_SHA256, reference=original)
     (d / 'build-comparison.json').write_text(json.dumps(audit, indent=2) + '\n', encoding='ascii')
 
@@ -1084,6 +1166,8 @@ if __name__ == '__main__':
     parser.add_argument('rekit', type=Path)
     parser.add_argument('--reference', type=Path, help='Optional post-link comparison only')
     extra = parser.add_mutually_exclusive_group()
+    extra.add_argument('--blast', action='store_true',
+                       help='Include sprite blast, its four floats and the x87 runtime in the view control')
     extra.add_argument('--sprite-view', action='store_true',
                        help='Include gameplay frame processing, sprite view and shared interaction state')
     extra.add_argument('--teleports', action='store_true',
@@ -1106,6 +1190,6 @@ if __name__ == '__main__':
                        help='Also compile sector activation, animation and interpolation')
     args = parser.parse_args()
     modes = (args.doors, args.actors, args.pickups, args.boards, args.motion, args.frames,
-             args.sequences, args.teleports, args.sprite_view, args.patrols)
+             args.sequences, args.teleports, args.sprite_view, args.patrols, args.blast)
     stage_dir = build(args.watcom, args.objects, *modes)
     verify(stage_dir, args.rekit, args.reference, *modes)

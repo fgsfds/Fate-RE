@@ -639,6 +639,42 @@ CODE bytes in the original. The six partial comparisons remain separate.
 Four game DATA objects match 5,604 bytes. These counts overlap the exact
 build and add no new source credit.
 
+## Sprite blast and x87 control
+
+The `--blast` control extends the [sprite view test](#sprite-view-and-gameplay-frame-control).
+Use matching-decomp 2.5.43 or later. Both commands require a clean WLINK
+map and link without access to the reference. The second also compares
+the finished image to the game.
+
+```powershell
+python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --blast
+python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --blast --reference work/reference.exe
+```
+
+Both produce 316,151 bytes with SHA-256
+`2b54c923b35e962f934fd374e57a25bd27acf7138921514f7c2e7356a3764181`.
+The image has 10,659 LE records at 10,652 sites. WLINK confirms 38
+placements, 559 public definitions and 713 referenced names. The CODE
+scan checks 10,944 OMF bindings.
+
+| Provider | WLINK trial | Game | Evidence |
+| --- | ---: | ---: | --- |
+| `blast.obj` | `0x19f3a` | `0x10d3a` | 532 bytes, 14 calls and 24 absolute references |
+| `forcecon.obj` | DATA + `0x4` | DATA + `0xf8` | Four floats, 16 bytes, one operand each |
+| `MATH387R.LIB` member `fchop` | `0x39bae` | `0x60304` | 29 bytes, all three casts call `__CHP` |
+
+The motion routine calls the restored function directly. The host still
+supplies actor state and sound. Watcom emits two segments named `CONST`
+in the float object. The test selects segment 5 and verifies that it is
+the only populated segment. For this link, `/fpi87 /zl` on `blast.c` and
+an explicit math library avoid an implicit search for `NOEMU387`.
+The same C compiles with default library records in the exact build.
+
+The trial links four unmodified Build objects and 29 game CODE objects
+totaling 41,159 game bytes. In the original, 23 complete game objects
+match 29,142 CODE bytes and five match 5,620 DATA bytes. Six partial
+comparisons remain separate. These checks add no source credit.
+
 ## Reproducing the library survey
 
 Use the same plugin for this optional verification. Each binary

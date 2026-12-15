@@ -1046,15 +1046,10 @@ DATA_OFFSETS.update({
 })
 LEAVES['apply_sprite_blast_'] = (0x3633a, 532)
 DATA_OFFSETS.update({
-    '_blast_horizontal_scale': 0xf8,
-    '_blast_vertical_scale': 0xfc,
-    '_blast_vertical_limit': 0x100,
-    '_blast_vertical_velocity': 0x104,
-    '_blast_player_x': 0x5ad9c,
-    '_blast_player_y': 0x5ad5c,
-    '_blast_sprite_actor': 0x709dc,
-    '_blast_next_sprite_status': 0x1fbca0,
-    '_blast_head_sprite_status': 0x28811c,
+    '_force_normalizer': 0xf8,
+    '_force_numerator': 0xfc,
+    '_force_cap': 0x100,
+    '_force_vertical': 0x104,
 })
 LEAVES['update_palette_fade_'] = (0x5bcf2, 574)
 DATA_OFFSETS.update({
@@ -2709,10 +2704,6 @@ FUNCTION_ADDRESSES.update({
     'initialize_ripple_tables_': 0x2eaa2,
     'play_sound_': 0x34f79,
     'apply_sprite_blast_': 0x10d3a,
-    'adjust_blast_player_status_': 0x1092e,
-    'blast_random_': 0x602d0,
-    'blast_distance_root_': 0x4ca38,
-    'start_blast_sequence_': 0x11fdd,
     'move_sprite_': 0x339b9,
     'deletesprite_': 0x50a09,
     'save_build_map_': 0x4a11a,
