@@ -1054,15 +1054,6 @@ DATA_OFFSETS.update({
     '_blast_player_y': 0x5ad5c,
     '_blast_sprite_actor': 0x709dc,
     '_blast_next_sprite_status': 0x1fbca0,
-    '_blast_sprite_x': 0x2040a0,
-    '_blast_sprite_y': 0x2040a4,
-    '_blast_sprite_cstat': 0x2040ac,
-    '_blast_sprite_tile': 0x2040ae,
-    '_blast_sprite_xrepeat': 0x2040b2,
-    '_blast_sprite_xvel': 0x2040c0,
-    '_blast_sprite_yvel': 0x2040c2,
-    '_blast_sprite_zvel': 0x2040c4,
-    '_blast_sprite_lotag': 0x2040c6,
     '_blast_head_sprite_status': 0x28811c,
 })
 LEAVES['update_palette_fade_'] = (0x5bcf2, 574)
@@ -2738,7 +2729,6 @@ FUNCTION_ADDRESSES.update({
     'adjust_blast_player_status_': 0x1092e,
     'blast_random_': 0x602d0,
     'blast_distance_root_': 0x4ca38,
-    'truncate_st0_': 0x60304,
     'start_blast_sequence_': 0x11fdd,
     'move_sprite_': 0x339b9,
     'deletesprite_': 0x50a09,

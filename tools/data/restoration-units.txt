@@ -489,7 +489,7 @@ fate/record_lookups reclook
 fate/spawn_template_sprite spawn
 fate/teleport_sprite telepspr
 fate/restore_board_actor_sprites boardact /4r /s /bt=dos
-fate/sprite_blast blast /3r /s /or /bt=dos
+fate/sprite_blast blast /4r /s /or /bt=dos /fpi87
 fate/update_palette_fade fadeupd
 fate/run_recorded_session playrec /3r /s /or /bt=dos
 fate/sprite_view sprview

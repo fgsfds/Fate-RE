@@ -11,6 +11,9 @@ from unicorn.x86_const import (
 )
 
 from check_start_hook import image
+from check_runtime_copy_interiors import mutate_code
+from match_objects import read_object
+from omf_fixups import read_externals, read_fixups
 from le_fixups import read_le_fixups
 from verify_c_leaf import bind_leaf_details, verify_leaf_relocations
 
@@ -26,8 +29,9 @@ OFFSET = {
     '_blast_player_x': 0x5ad9c, '_blast_player_y': 0x5ad5c,
     '_blast_sprite_actor': 0x709dc, '_actor_kind': 0x7f0a0,
     '_blast_next_sprite_status': 0x1fbca0, '_blast_sprite_x': 0x2040a0,
+    '_sprite': 0x2040a0, '_blast_sprite_xrepeat': 0x2040b4,
     '_blast_sprite_y': 0x2040a4, '_blast_sprite_cstat': 0x2040ac,
-    '_blast_sprite_tile': 0x2040ae, '_blast_sprite_xrepeat': 0x2040b2,
+    '_blast_sprite_tile': 0x2040ae, '_blast_sprite_clipdist': 0x2040b2,
     '_blast_sprite_xvel': 0x2040c0, '_blast_sprite_yvel': 0x2040c2,
     '_blast_sprite_zvel': 0x2040c4, '_blast_sprite_lotag': 0x2040c6,
     '_blast_head_sprite_status': 0x28811c,
@@ -35,10 +39,10 @@ OFFSET = {
 DATA = {name: BASE + offset for name, offset in OFFSET.items()}
 CALLBACK = {
     'adjust_blast_player_status_': 0x1092e, 'blast_random_': 0x602d0, 'absolute_long_': 0x602c3,
-    'play_sound_': 0x34f79, 'blast_distance_root_': 0x4ca38, 'truncate_st0_': 0x60304,
+    'play_sound_': 0x34f79, 'blast_distance_root_': 0x4ca38, '__CHP': 0x60304,
     'start_blast_sequence_': 0x11fdd, 'add_listed_sprite_': 0x134c2,
 }
-TRUNCATE = CALLBACK['truncate_st0_']
+TRUNCATE = CALLBACK['__CHP']
 SENTINEL = (101, -102, 103)
 
 
@@ -52,15 +56,19 @@ def float32(value):
 
 def velocity(dx, dy):
     distance = isqrt(dx * dx + dy * dy)
+    if not distance:
+        # With masked x87 exceptions the two invalid conversions produce
+        # integer indefinites. Their low words are both zero.
+        return 0, 0, -1200
     horizontal = float32(1024.0 / distance)
     vertical = min(3.0, float32(1248576.0 / (distance * distance)))
     return trunc(horizontal * dx * vertical), trunc(horizontal * dy * vertical), trunc(-400.0 * vertical)
 
 
-def exercise(mapped, body, targets, player_dx, player_dy, roll):
+def exercise(mapped, body, targets, player_dx, player_dy, roll, *, entry=ENTRY):
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
     cpu.mem_map(0x10000, 0x3f0000)
-    cpu.mem_write(ENTRY, body)
+    cpu.mem_write(entry, body)
     cpu.mem_write(TRUNCATE, bytes(mapped[TRUNCATE:TRUNCATE + 0x1d]))
     cpu.mem_write(DATA['_blast_horizontal_scale'], bytes(mapped[BASE + 0xf8:BASE + 0x108]))
 
@@ -84,7 +92,8 @@ def exercise(mapped, body, targets, player_dx, player_dy, roll):
         put('_blast_sprite_lotag', '<h', tag, offset)
         put('_blast_sprite_tile', '<h', tile, offset)
         put('_blast_sprite_cstat', '<h', 0x101, offset)
-        put('_blast_sprite_xrepeat', '<B', 20, offset)
+        put('_blast_sprite_clipdist', '<B', 227 if sprite == 15 else 20, offset)
+        put('_blast_sprite_xrepeat', '<B', 0x59, offset)
         for coord, value in zip('xyz', SENTINEL):
             put('_blast_sprite_' + coord + 'vel', '<h', value, offset)
         if actor >= 0:
@@ -125,7 +134,9 @@ def exercise(mapped, body, targets, player_dx, player_dy, roll):
     cpu.mem_write(STACK, pack('<I', STOP) + b'\xa5' * 16)
     for i, register in enumerate(SAVED, 1):
         cpu.reg_write(register, 0x77770000 | i)
-    cpu.emu_start(ENTRY, STOP, count=1500)
+    cpu.mem_write(STACK - 128, b'\x5c' * 16)
+    cpu.emu_start(entry, STOP, count=1500, timeout=1_000_000)
+    assert cpu.mem_read(STACK - 128, 16) == b'\x5c' * 16
     assert cpu.reg_read(UC_X86_REG_EIP) == STOP
     assert cpu.reg_read(UC_X86_REG_ESP) == STACK + 4
     assert cpu.mem_read(STACK + 4, 16) == b'\xa5' * 16
@@ -138,20 +149,30 @@ def exercise(mapped, body, targets, player_dx, player_dy, roll):
         offset = 44 * sprite
         speed = tuple(read('_blast_sprite_' + coord + 'vel', '<h', offset) for coord in 'xyz')
         cstat = read('_blast_sprite_cstat', '<h', offset)
-        repeat = read('_blast_sprite_xrepeat', '<B', offset)
+        clip = read('_blast_sprite_clipdist', '<B', offset)
+        assert read('_blast_sprite_xrepeat', '<B', offset) == 0x59
         kind = read('_actor_kind', '<B', actor) if actor >= 0 else None
-        state.append((speed, cstat, repeat, kind))
+        state.append((speed, cstat, clip, kind))
     return state, seen
 
 
 def check(executable, obj):
+    if not __debug__:
+        raise RuntimeError('Assertions must remain enabled')
     code, refs = bind_leaf_details(obj, SYMBOL, OFFSET, address=ENTRY, functions=CALLBACK)
     raw = ENTRY + 0x25600
     assert len(refs) == 24 and len(code) == SIZE and code == executable[raw:raw + SIZE]
-    verify_leaf_relocations(code, refs, read_le_fixups(executable)['pointers'], ENTRY)
-    relocated, _ = bind_leaf_details(obj, SYMBOL, DATA, address=ENTRY, functions=CALLBACK)
+    pointers = read_le_fixups(executable)['pointers']
+    verify_leaf_relocations(code, refs, pointers, ENTRY)
+    externals = read_externals(obj)
+    calls = [externals[f.target[1]] for f in read_fixups(obj) if f.relative]
+    assert len(calls) == 14 and calls.count('__CHP') == 3
+    compiled, _ = bind_leaf_details(obj, SYMBOL, DATA, address=ENTRY, functions=CALLBACK)
+    other = 0x340000
+    relocated, _ = bind_leaf_details(obj, SYMBOL, DATA, address=other, functions=CALLBACK)
     mapped = image(executable)
     original = bytes(mapped[ENTRY:ENTRY + SIZE])
+    assert compiled == original
 
     targets = ((8, 3, 4, 0x664, 0x154, 11), (9, 600, 800, 101, 0, -1),
                (10, 1024, 0, 100, 0x154, -1), (12, -80, -60, 0, 0x154, -1))
@@ -171,11 +192,34 @@ def check(executable, obj):
         # Y boundary neither the impulse tag nor the tile has an effect.
         ((y_boundary, 1024, 0, 0), ([(SENTINEL, 0x101, 20, None)] * 3, [('sequence', 8)])),
     )
-    for body in (original, relocated):
+    for dx, dy in ((0, 0), (0, 1), (-645, 0), (646, 0), (-1001, -933), (1023, -1023)):
+        args = (((15, dx, dy, -155, 0, 33),), 1023, -1023, 29)
+        calls = [('damage', -400), ('random',), ('sound', 16, 0, 0, 0),
+                 ('distance_square', dx * dx + dy * dy), ('sequence', 15), ('add', 15)]
+        cases += ((args, ([(velocity(dx, dy), 0, 198, 3)], calls)),)
+    for entry, body in ((ENTRY, original), (ENTRY, compiled), (other, relocated)):
         for args, expected in cases:
-            result = exercise(mapped, body, *args)
+            result = exercise(mapped, body, *args, entry=entry)
             assert result == expected, (args, result, expected)
-    print(f'PASS: {SIZE} exact bytes, {len(refs)} LE relocations, {len(cases)} blast scenarios for original and C')
+
+    # Both accesses use a field addend on the sprite base. An adjacent
+    # field must fail the LE check even though it is a valid byte field.
+    raw_code = read_object(obj)[0][1]['data']
+    clip_sites = [site for site, target in refs.items() if target == OFFSET['_blast_sprite_clipdist']]
+    assert len(clip_sites) == 2
+    for site in clip_sites:
+        assert raw_code[site] == 18
+        changed = mutate_code(obj, site, 20)
+        wrong, fields = bind_leaf_details(changed, SYMBOL, OFFSET, address=ENTRY, functions=CALLBACK)
+        assert fields[site] == OFFSET['_blast_sprite_xrepeat']
+        try:
+            verify_leaf_relocations(wrong, fields, pointers, ENTRY)
+        except ValueError as error:
+            assert 'LE relocation sites or targets differ' in str(error)
+        else:
+            raise AssertionError('Accepted xrepeat in place of clipdist')
+    print(f'PASS: {SIZE} exact bytes, {len(refs)} LE relocations, {len(cases)} cases at three '
+          'placements, three x87 truncations and two rejected field mutations')
 
 
 if __name__ == '__main__':

@@ -63,6 +63,11 @@ mask/RET. Shift/OR rotate stays expanded under all three variants.
   and signed low-word reloads. Volatile unions can retain shared integer/x87
   scratch accesses. Keep full-width wrap unsigned before signed interpretation,
   clamps or stores; widening a local may change allocation.
+- In [the sprite effect](../src/fate/sprite_blast.c), `/4r /s /or /bt=dos /fpi87`
+  with float scale locals and direct casts to short produces the original
+  28-byte frame and three `__CHP` calls. Intermediate long values changed
+  the scratch slots. Check the x87 control word and zero-distance case
+  in the [fixture](../tools/check_apply_sprite_blast.py).
 - Explicit promotion controls operand selection: `(short)(hitag & 0xff)` can
   recover a word load, AH clear and signed promotion. Ordinary signed `/ 32`
   can recover the bias/SAR idiom.

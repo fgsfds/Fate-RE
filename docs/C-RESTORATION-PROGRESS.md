@@ -4,29 +4,31 @@ The 741,347-byte executable remains byte-identical to the pinned image, includin
 
 | CODE attribution | Bundled 10.5 | With local 10.0a modules |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 330,724 (79.762%) | 332,801 (80.263%) |
-| Inline assembly in C objects | 19,216 (4.634%) | 19,138 (4.616%) |
+| Compiler-generated instructions | 330,932 (79.812%) | 333,009 (80.313%) |
+| Inline assembly in C objects | 19,008 (4.584%) | 18,930 (4.565%) |
 | Standalone assembly instructions | 58,601 (14.133%) | 56,602 (13.651%) |
 | Assembly tables and alignment | 4,970 (1.199%) | 4,922 (1.187%) |
 | Compiler tables and alignment | 837 (0.202%) | 885 (0.213%) |
 | Unmeasured instructions | 291 (0.070%) | 291 (0.070%) |
-| **Assembly including inline and tables** | **82,787 (19.966%)** | **80,662 (19.454%)** |
-| Assembly instructions only | 77,817 (18.767%) | 75,740 (18.266%) |
+| **Assembly including inline and tables** | **82,579 (19.916%)** | **80,454 (19.403%)** |
+| Assembly instructions only | 77,609 (18.717%) | 75,532 (18.216%) |
 
-Both columns account for the same 414,639 CODE bytes. The bundled build has 13,550 C placements covering 351,068 bytes (84.67%). The marker audit measured 13,537 placements. The remaining 13 cover 291 bytes in both builds. Counting all of them as assembly would raise the totals to 83,078 bytes (20.036%) and 80,953 bytes (19.524%) respectively. The standalone instructions include 768 bytes of indexed interrupt thunks. Another 263 instruction bytes belong to two real-mode handlers in DATA.
+Both columns account for the same 414,639 CODE bytes. The bundled build has 13,550 C placements covering 351,068 bytes (84.67%). The marker audit measured 13,537 placements. The remaining 13 cover 291 bytes in both builds. Counting all of them as assembly would raise the totals to 82,870 bytes (19.986%) and 80,745 bytes (19.474%) respectively. The standalone instructions include 768 bytes of indexed interrupt thunks. Another 263 instruction bytes belong to two real-mode handlers in DATA.
 
 The [component inventory](BINARY-DEPENDENCIES.md#component-inventory) groups the assembly instructions by next step. Alternative vendor and engine inputs earn no credit here.
 
 | Assembly work | Bundled 10.5 | With local 10.0a modules |
 | --- | ---: | ---: |
-| Review Fate code for C restoration | 10,490 | 8,413 |
+| Review Fate code for C restoration | 10,282 | 8,205 |
 | Review Build C-origin modules for source restoration | 27,444 | 27,444 |
 | Qualify historical library members | 15,538 | 15,538 |
 | Identify the provider before rewriting | 17,122 | 17,122 |
 | Preserve supported original assembly | 7,221 | 7,221 |
 | Investigate origin | 2 | 2 |
 
-Since the audit at `2195367`, the bundled build has 5,062 fewer measured inline bytes and 52,772 fewer standalone bytes. The net changes include attribution updates.
+Since the audit at `2195367`, the bundled build has 5,270 fewer measured inline bytes and 52,772 fewer standalone bytes. The net changes include attribution updates.
+
+The [sprite effect](../src/fate/sprite_blast.c) now matches all 532 bytes from ordinary C under Watcom 10.0a and 10.5. It retains 324 compiler bytes and replaces 208 inline bytes, including the frame setup, coordinate handling and x87 conversions. Watcom emits the three `__CHP` calls for the casts to the velocity fields. The original doubles `clipdist` at byte 18 of the sprite and leaves `xrepeat` at byte 20 unchanged. The [fixture](../tools/check_apply_sprite_blast.py) covers ten cases at three placements, including coincident coordinates and both sides of the scale clamp. It rejects both accesses when redirected to the adjacent field.
 
 The [resolution prompt](../src/fate/prompt_video_mode.c) matches all 617 instruction bytes and its 24-byte switch table. It retains the 388 compiler bytes previously spread across 17 placements. C replaces 229 standalone instruction bytes and all six table entries. The [prompt checks](../tools/check_prompt_video_mode.py) cover 108 cases at three placements, both directly and through the compiled settings screen. The external default record stays fixed when the code and switch table move.
 
