@@ -138,9 +138,22 @@ class GuardedPartialInline(unittest.TestCase):
                 checked_slice_boundaries(blob,'view',bytes(image),105,{})
 
 
-class GuardedEditorPartialInline(GuardedPartialInline):
-    public = 'edit_save_slot_name_'
-    binding = 'save_name_editor_full_context_'
+class WholeEditorAttribution(unittest.TestCase):
+    def test_editor_has_one_full_public(self):
+        from report_watcom_markers import PARTIAL_INLINE_CONTEXTS
+        from verify_c_leaf import LEAVES
+
+        name = 'edit_save_slot_name_'
+        self.assertEqual(LEAVES[name], (0x5ee90, 370))
+        self.assertNotIn(name, PARTIAL_INLINE_CONTEXTS)
+        self.assertNotIn(name, LEAF_CODE_SLICES)
+        whole = (370, 0, [], [], 0)
+        self.assertEqual(placed_measurement(name, 370, whole), whole)
+
+    def test_editor_rejects_stale_partial_inventory(self):
+        for size in (326, 30, 14):
+            with self.subTest(size=size), self.assertRaisesRegex(ValueError, 'Inventory extent'):
+                placed_measurement('edit_save_slot_name_', size, (370, 0, [], [], 0))
 
 
 class UnlinkedTableContext(unittest.TestCase):

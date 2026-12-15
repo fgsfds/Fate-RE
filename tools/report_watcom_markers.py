@@ -79,8 +79,7 @@ def verified_switch_tables(inventory, filename, obj):
 
 
 # Splitting a marked helper is allowed only for this completely frozen context.
-PARTIAL_INLINE_CONTEXTS = frozenset({'pushmove_', 'edit_save_slot_name_'})
-PARTIAL_INLINE_BINDINGS = {'edit_save_slot_name_': 'save_name_editor_full_context_'}
+PARTIAL_INLINE_CONTEXTS = frozenset({'pushmove_'})
 
 
 def checked_slice_boundaries(blob, symbol, image, raw_offset, pointers):
@@ -94,8 +93,7 @@ def checked_slice_boundaries(blob, symbol, image, raw_offset, pointers):
         raise ValueError('Complete context guards required for partial inline attribution')
     from capstone import Cs,CS_ARCH_X86,CS_MODE_32
     address=FUNCTION_ADDRESSES[public];codes={}
-    binding=PARTIAL_INLINE_BINDINGS.get(public,public)
-    code,refs=bind_leaf_details(blob,binding,DATA_OFFSETS,address=address,
+    code,refs=bind_leaf_details(blob,public,DATA_OFFSETS,address=address,
                                functions=FUNCTION_ADDRESSES,code_bindings=codes)
     start,_=leaf_code_bounds(symbol,len(code));base=raw_offset-start
     if base<0 or image[base:base+len(code)]!=code:

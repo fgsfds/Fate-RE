@@ -32147,32 +32147,6 @@ LEAF_SECTION_BRANCHES['fread_context_'] = (463, 458, {
     0x25: (b'\xe9', 0x1c8, 0x1c3), 0x35: (b'\xe9', 0x1c8, 0x1c3),
 })
 
-# The retained LEA provides the real edited pointer. The immediate format PUSH
-# commutes with a DATA row load that neither addresses nor modifies the stack.
-SAVE_EDITOR_DEFAULT_PARTS = {'edit_save_slot_name_': (0, 0x146, 0), 'save_name_editor_end_': (0x164, 0x172, 0x164)}
-SAVE_EDITOR_REFRESH_PARTS = {
-    'save_name_refresh_slot_': (0x146, 0x14c, 0x146),
-    'save_name_refresh_row_': (0x151, 0x158, 0x14c),
-    'save_name_refresh_format_': (0x14c, 0x151, 0x153),
-    'save_name_refresh_call_': (0x158, 0x164, 0x158),
-}
-for _parts, _public in ((SAVE_EDITOR_DEFAULT_PARTS, 'edit_save_slot_name_'), (SAVE_EDITOR_REFRESH_PARTS, 'save_name_refresh_context_')):
-    for _symbol, (_a, _b, _at) in _parts.items():
-        LEAVES[_symbol] = (0x5ee90 + _at, _b - _a)
-        LEAF_CODE_SLICES[_symbol] = (_public, _a, _b, 370)
-FUNCTION_ADDRESSES['save_name_refresh_context_'] = 0x39890
-LEAF_CONTEXT_SHA256['edit_save_slot_name_'] = 'e7e88e51651378b060ed673c271266e4fea752e5d0eb30cbfc0f3df753ac54af'
-LEAF_CONTEXT_RECORDS['edit_save_slot_name_'] = {'fixups': [[1, 12, 4, 9, False, [1, 2], [2, 1], 0, '_editing_save_slot'], [1, 19, 4, 9, False, [1, 2], [2, 2], 0, '_save_slot_menu_rows'], [1, 31, 4, 9, True, [1, 2], [2, 3], 0, 'strcpy_'], [1, 44, 4, 9, True, [1, 2], [2, 3], 0, 'strcpy_'], [1, 58, 4, 9, True, [1, 2], [2, 4], 0, 'trim_and_uppercase_'], [1, 69, 4, 9, True, [1, 2], [2, 5], 0, 'memset_'], [1, 79, 4, 9, False, [1, 2], [2, 1], 0, '_editing_save_slot'], [1, 86, 4, 9, False, [1, 2], [2, 2], 0, '_save_slot_menu_rows'], [1, 91, 4, 9, False, [1, 2], [2, 6], 0, '_save_slot_name_format'], [1, 100, 4, 9, True, [1, 2], [2, 7], 0, 'sprintf_'], [1, 114, 4, 9, True, [1, 2], [2, 8], 0, 'presentation_reset_'], [1, 121, 4, 9, False, [1, 2], [2, 2], 0, '_save_slot_menu_rows'], [1, 139, 4, 9, False, [1, 2], [2, 9], 0, '_editing_save_slot_name'], [1, 144, 4, 9, False, [1, 2], [2, 1], 0, '_editing_save_slot'], [1, 149, 4, 9, True, [1, 2], [2, 10], 0, 'draw_menu_frame_'], [1, 157, 4, 9, False, [1, 2], [2, 9], 0, '_editing_save_slot_name'], [1, 162, 4, 9, True, [1, 2], [2, 11], 0, 'presentation_input_'], [1, 174, 4, 9, False, [1, 2], [2, 1], 0, '_editing_save_slot'], [1, 202, 4, 9, False, [1, 2], [2, 2], 0, '_save_slot_menu_rows'], [1, 214, 4, 9, True, [1, 2], [2, 3], 0, 'strcpy_'], [1, 253, 4, 9, False, [1, 2], [2, 2], 0, '_save_slot_menu_rows'], [1, 258, 4, 9, False, [1, 2], [2, 6], 0, '_save_slot_name_format'], [1, 267, 4, 9, True, [1, 2], [2, 7], 0, 'sprintf_'], [1, 283, 4, 9, False, [1, 2], [2, 12], 0, '_save_name_key_ascii'], [1, 296, 4, 9, True, [1, 2], [2, 13], 0, 'toupper_'], [1, 328, 4, 9, False, [1, 2], [2, 1], 0, '_editing_save_slot'], [1, 335, 4, 9, False, [1, 2], [2, 2], 0, '_save_slot_menu_rows'], [1, 340, 4, 9, False, [1, 2], [2, 6], 0, '_save_slot_name_format'], [1, 349, 4, 9, True, [1, 2], [2, 7], 0, 'sprintf_']], 'flat_groups': [2]}
-# Full-public binding for guarded marker attribution, not an executable placement.
-LEAF_CODE_SLICES['save_name_editor_full_context_'] = ('edit_save_slot_name_', 0, 370, 370)
-LEAF_CONTEXT_FIXUPS['edit_save_slot_name_'] = {
-    row[1]: (row[-1], row[4], 0)
-    for row in LEAF_CONTEXT_RECORDS['edit_save_slot_name_']['fixups']
-}
-LEAF_CONTEXT_SHA256['save_name_refresh_context_'] = '332f5a411de0afadab05864d095ca57138883b5289ebd72b941677f4ac26c862'
-LEAF_CONTEXT_RECORDS['save_name_refresh_context_'] = {'fixups': [[1, 12, 4, 9, False, [1, 2], [2, 1], 0, '_editing_save_slot'], [1, 19, 4, 9, False, [1, 2], [2, 2], 0, '_save_slot_menu_rows'], [1, 31, 4, 9, True, [1, 2], [2, 3], 0, 'strcpy_'], [1, 44, 4, 9, True, [1, 2], [2, 3], 0, 'strcpy_'], [1, 58, 4, 9, True, [1, 2], [2, 4], 0, 'trim_and_uppercase_'], [1, 69, 4, 9, True, [1, 2], [2, 5], 0, 'memset_'], [1, 79, 4, 9, False, [1, 2], [2, 1], 0, '_editing_save_slot'], [1, 86, 4, 9, False, [1, 2], [2, 2], 0, '_save_slot_menu_rows'], [1, 91, 4, 9, False, [1, 2], [2, 6], 0, '_save_slot_name_format'], [1, 100, 4, 9, True, [1, 2], [2, 7], 0, 'sprintf_'], [1, 114, 4, 9, True, [1, 2], [2, 8], 0, 'presentation_reset_'], [1, 121, 4, 9, False, [1, 2], [2, 2], 0, '_save_slot_menu_rows'], [1, 139, 4, 9, False, [1, 2], [2, 9], 0, '_editing_save_slot_name'], [1, 144, 4, 9, False, [1, 2], [2, 1], 0, '_editing_save_slot'], [1, 149, 4, 9, True, [1, 2], [2, 10], 0, 'draw_menu_frame_'], [1, 157, 4, 9, False, [1, 2], [2, 9], 0, '_editing_save_slot_name'], [1, 162, 4, 9, True, [1, 2], [2, 11], 0, 'presentation_input_'], [1, 174, 4, 9, False, [1, 2], [2, 1], 0, '_editing_save_slot'], [1, 202, 4, 9, False, [1, 2], [2, 2], 0, '_save_slot_menu_rows'], [1, 214, 4, 9, True, [1, 2], [2, 3], 0, 'strcpy_'], [1, 253, 4, 9, False, [1, 2], [2, 2], 0, '_save_slot_menu_rows'], [1, 258, 4, 9, False, [1, 2], [2, 6], 0, '_save_slot_name_format'], [1, 267, 4, 9, True, [1, 2], [2, 7], 0, 'sprintf_'], [1, 283, 4, 9, False, [1, 2], [2, 12], 0, '_save_name_key_ascii'], [1, 296, 4, 9, True, [1, 2], [2, 13], 0, 'toupper_'], [1, 328, 4, 9, False, [1, 2], [2, 1], 0, '_editing_save_slot'], [1, 333, 4, 9, False, [1, 2], [2, 6], 0, '_save_slot_name_format'], [1, 340, 4, 9, False, [1, 2], [2, 2], 0, '_save_slot_menu_rows'], [1, 349, 4, 9, True, [1, 2], [2, 7], 0, 'sprintf_']], 'flat_groups': [2]}
-
-
 # The selected binary path borrows the original 28-byte frame. Its retained
 # remaining-count store uses live EBX, not the unplaced private EDI cache.
 # Reordered loads/stores touch disjoint locals; stream accesses retain order.

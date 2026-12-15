@@ -5,8 +5,8 @@ from struct import pack, unpack
 
 from check_start_hook import image
 from le_fixups import read_le_fixups
-from verify_c_leaf import (bind_leaf_details, verify_leaf_relocations, SAVE_EDITOR_DEFAULT_PARTS,
-                           SAVE_EDITOR_REFRESH_PARTS)
+from bind_melee_group import bind_switch_group
+from verify_c_leaf import verify_leaf_relocations
 from check_runtime_copy_interiors import mutate_code, mutate_external
 from unicorn import Uc, UC_ARCH_X86, UC_HOOK_CODE, UC_MODE_32
 from unicorn.x86_const import (
@@ -30,7 +30,7 @@ FUNCTIONS = {
     'toupper_': UPPER,
 }
 DATA = {name: DATA_BASE + offset for name, offset in OFFSETS.items()}
-CHARACTERS = {2: b'a', 0x20: b'd', 0x21: b'f', 0x81: b'z'}
+CHARACTERS = {2: b'a', 0x20: b'd', 0x21: b'f', 0x81: b'z', 0x82: b'\xe1'}
 ORIGINAL_NAME = b'Old slot 4'
 SAVED = {
     register: 0x13570000 + index
@@ -39,10 +39,10 @@ SAVED = {
 }
 
 
-def exercise(body, keys, original_name=ORIGINAL_NAME):
+def exercise(body, keys, original_name=ORIGINAL_NAME, *, entry=ENTRY):
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
     cpu.mem_map(0x10000, 0x3f0000)
-    cpu.mem_write(ENTRY, body)
+    cpu.mem_write(entry, body)
     events = []
     pending = iter(keys)
 
@@ -114,7 +114,7 @@ def exercise(body, keys, original_name=ORIGINAL_NAME):
     # 20 saved-register bytes + 44 locals/argument + 12 varargs + CALL.
     cpu.mem_write(STACK - 256, b'\xa7' * 256)
     cpu.mem_write(STACK, pack('<I', STOP) + b'\xa5' * 16)
-    cpu.emu_start(ENTRY, STOP, count=7000)
+    cpu.emu_start(entry, STOP, count=7000)
     assert cpu.reg_read(UC_X86_REG_EIP) == STOP and cpu.reg_read(UC_X86_REG_ESP) == STACK + 4
     assert cpu.mem_read(STACK + 4, 16) == b'\xa5' * 16
     assert cpu.mem_read(STACK - 256, 176) == b'\xa7' * 176
@@ -150,81 +150,69 @@ def expected(keys, original_name=ORIGINAL_NAME):
     raise AssertionError('Unterminated key sequence')
 
 
-def bind_editor(obj,refresh,data):
-    code,refs,covered=bytearray(SIZE),{},set()
-    for parts,blob in ((SAVE_EDITOR_DEFAULT_PARTS,obj),(SAVE_EDITOR_REFRESH_PARTS,refresh)):
-        for name,(a,b,at) in parts.items():
-            part,fields=bind_leaf_details(blob,name,data,address=ENTRY+at,functions=FUNCTIONS)
-            assert len(part)==b-a
-            positions=set(range(at,at+len(part)))
-            assert not positions&covered
-            covered.update(positions)
-            code[at:at+len(part)]=part
-            refs.update((at+offset,target) for offset,target in fields.items())
-    assert covered==set(range(SIZE))
-    # Placed edited is ESP+4, irrespective of the private context's array homes.
-    assert code[0x142:0x146]==bytes.fromhex('8d442404')
-    return bytes(code),refs
+def bind_editor(obj, *, base=ENTRY, loaded=False, offsets=OFFSETS):
+    body, refs, local, calls = bind_switch_group(
+        obj, base=base, loaded=loaded, symbol='edit_save_slot_name_', prefix_size=0,
+        data_targets=offsets, call_targets=FUNCTIONS)
+    expected_calls = [COPY, COPY, TRIM, FILL, FORMAT, RESET, DRAW, INPUT, COPY, FORMAT, UPPER, FORMAT]
+    if local or len(refs) != 17 or [calls[site] for site in sorted(calls)] != expected_calls:
+        raise ValueError('Editor references or calls differ')
+    return body, refs
 
 
-def check(executable, obj, refresh):
-    name = 'edit_save_slot_name_'
-    code, refs = bind_editor(obj, refresh, OFFSETS)
+def verify_editor(executable, obj, pointers, offsets=OFFSETS):
+    body, refs = bind_editor(obj, offsets=offsets)
+    verify_leaf_relocations(body, refs, pointers, ENTRY)
     raw = ENTRY + 0x25600
-    assert len(code) == SIZE and code == executable[raw:raw + SIZE] and len(refs) == 17
-    verify_leaf_relocations(code, refs, read_le_fixups(executable)['pointers'], ENTRY)
-    code, _ = bind_editor(obj, refresh, DATA)
+    if body != executable[raw:raw + SIZE]:
+        raise ValueError('Editor bytes differ')
+
+
+def check(executable, obj):
+    pointers = read_le_fixups(executable)['pointers']
+    verify_editor(executable, obj, pointers)
     original = image(executable)[ENTRY:ENTRY + SIZE]
+    relocated = 0x340000
+    placements = [(ENTRY, original), (ENTRY, bind_editor(obj, loaded=True)[0]),
+                  (relocated, bind_editor(obj, base=relocated, loaded=True)[0])]
     cases = (
         (1,), (0x1c,), (0, 0, 0xe, 0x44, 0x1c),
         (2, 0x20, 0x1c), (2, 0x20, 0xe, 0x21, 0x1c), (2, 0x20, 0xe, 1),
         (2,) * 16 + (0x20, 0x81, 0x1c), (2,) * 16 + (0x20, 0xe, 0x81, 0x1c),
-        (0x81, 0xe, 0xe, 0x1c),
+        (0x81, 0xe, 0xe, 0x1c), (0x82, 2, 0x1c), (2,) * 32 + (0xe,) * 17 + (0x1c,),
     )
-    for keys in cases:
-        for body in (original, code):
-            result = exercise(body, keys)
-            assert result == expected(keys), (keys, result, expected(keys))
-    # Real save-name storage holds 16 characters and its terminator. Exercise
-    # both automatic copies with empty, full-width and space-padded originals.
-    names = (b'', b'abcdefghijklmnop', b'old name        ')
+    # Both automatic buffers hold 16 characters and their terminating NUL.
+    names = (ORIGINAL_NAME, b'', b'abcdefghijklmnop', b'old name        ')
     for saved_name in names:
-        for keys in ((1,), (0x1c,)):
-            for body in (original, code):
-                assert exercise(body, keys, saved_name) == expected(keys, saved_name)
-    for blob,which in ((obj,0),(refresh,1)):
-        for offset,replacement in ((0,0x52),(369,0xcb)):
-            corrupted=mutate_code(blob,offset,replacement)
-            try:
-                bind_editor(corrupted if which==0 else obj,corrupted if which==1 else refresh,OFFSETS)
-            except ValueError as error:
-                assert str(error)=='Compiler private context digest differs',str(error)
-            else:
-                raise AssertionError('Unused editor context mutation accepted')
-    for blob,which in ((obj,0),(refresh,1)):
-        corrupted=mutate_external(blob,b'strcpy_',b'strcat_')
+        for keys in cases:
+            want = expected(keys, saved_name)
+            for entry, body in placements:
+                result = exercise(body, keys, saved_name, entry=entry)
+                assert result == want, (hex(entry), keys, result, want)
+
+    def reject(candidate, reason, offsets=OFFSETS):
         try:
-            bind_editor(corrupted if which==0 else obj,corrupted if which==1 else refresh,OFFSETS)
+            verify_editor(executable, candidate, pointers, offsets)
         except ValueError as error:
-            assert str(error)=='Compiler context fixup records differ',str(error)
+            assert str(error).startswith(reason), str(error)
         else:
-            raise AssertionError('Unused editor external mutation accepted')
-    wrong=dict(OFFSETS)
-    wrong['_save_slot_name_format']+=1
-    try:
-        bad,fields=bind_editor(obj,refresh,wrong)
-        verify_leaf_relocations(bad,fields,read_le_fixups(executable)['pointers'],ENTRY)
-    except ValueError as error:
-        assert str(error).startswith('Original LE relocation sites or targets differ'),str(error)
-    else:
-        raise AssertionError('Wrong formatter DATA target accepted')
-    print(f'PASS: 370 exact bytes,17 typed LE,{len(cases)+2*len(names)} original/C save editor cases,7 context/DATA negatives;30-byte native refresh')
+            raise AssertionError(f'Editor mutation accepted: {reason}')
+
+    # Check the prologue, length clamp, former refresh boundary and return.
+    for offset in (0, 0x13a, 0x142, SIZE - 1):
+        reject(mutate_code(obj, offset, original[offset] ^ 1), 'Editor bytes differ')
+    for name, other in ((b'strcpy_', b'strcat_'), (b'toupper_', b'tolower_')):
+        reject(mutate_external(obj, name, other), 'Unbound switch-group call')
+    wrong = dict(OFFSETS)
+    wrong['_save_slot_name_format'] += 1
+    reject(obj, 'Original LE relocation sites or targets differ', wrong)
+    print(f'PASS: 370 exact editor bytes, 17 LE targets, 12 calls, '
+          f'{len(cases) * len(names)} cases at {len(placements)} placements, 7 negatives')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
     parser.add_argument('object', type=Path)
-    parser.add_argument('--refresh-object', type=Path, required=True)
     args = parser.parse_args()
-    check(args.executable.read_bytes(), args.object.read_bytes(), args.refresh_object.read_bytes())
+    check(args.executable.read_bytes(), args.object.read_bytes())
