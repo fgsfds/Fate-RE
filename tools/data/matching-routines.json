@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13550,
-  "unique_code_bytes": 351852,
+  "routines": 13551,
+  "unique_code_bytes": 351869,
   "le_pointers": 20406,
   "non_routine_code_spans": [
     {
@@ -67182,6 +67182,16 @@
       "loaded_address": "0x2d8fd",
       "bytes": 48,
       "le_pointers": 4
+    },
+    {
+      "symbol": "keyboard_turn_lower_clamp_",
+      "object": "inpsel.obj",
+      "object_sha256": "b04cf75e0a53141b0433dbc006949fb3404b0abf23afe7bc6d367e2e022a7cd5",
+      "sha256": "96fe379b6e29beb7d0e4643d5abf7a6a79f01c23499e539b9ef87848b903ffca",
+      "raw_offset": "0x52fd0",
+      "loaded_address": "0x2d9d0",
+      "bytes": 17,
+      "le_pointers": 0
     },
     {
       "symbol": "input_cursor_dispatch_0_",

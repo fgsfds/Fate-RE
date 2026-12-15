@@ -293,12 +293,7 @@ section .retained_4 align=1 vstart=0x2d92d follows=.retained_3
     mov eax, 0x77
     mov ecx, dword [keyboard_turn]
     mov byte [input_strafe], al
-    cmp ecx, -0x70
-    jle short .loc_4bf
-    mov eax, ecx
-    jmp short .loc_4c4
-    mov eax, 0xffffff90
-    cmp eax, 0x6f
+    times 17 db 0 ; C keyboard_turn_lower_clamp_
     jge short .loc_4df
     mov esi, dword [keyboard_turn]
     cmp esi, -0x70

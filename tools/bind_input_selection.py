@@ -29,6 +29,8 @@ ATTRIBUTION_ALIASES = (
          address=0x2dd7c, public=ACTIONS_PUBLIC),
     dict(symbol='mouse_turn_delta_lower_clamp_', begin=0x913, end=0x920,
          address=0x2ddcf, public=ACTIONS_PUBLIC),
+    dict(symbol='keyboard_turn_lower_clamp_', begin=0x4d3, end=0x4e4,
+         address=0x2d9d0, public=PUBLIC),
 )
 
 
