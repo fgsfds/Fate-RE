@@ -110,12 +110,7 @@ initialize_ipx:
 .branch_417b1:
     push strict byte 0x0
     mov ebx, [frame_state_18fd9c]
-    push ebx
-    mov eax, 0x7a
-    xor ecx, ecx
-    push strict byte 0x0
-    xor edx, edx
-    mov ebx, 0x9
+    times 17 db 0 ; C ipx_context_interrupt_args_
     call simulate_network_interrupt
     mov ebx, 0xa
     mov eax, frame_state_18fdc4
