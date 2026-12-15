@@ -91,8 +91,9 @@ historical link remains open.
 
 The [dependency policy](docs/BINARY-DEPENDENCIES.md) permits verified
 historical libraries as permanent inputs. Extracted game objects are
-temporary. The [actor control](docs/BINARY-DEPENDENCIES.md#actor-control)
-links restored Fate routines with external Build objects. The
+temporary. The [actor patrol control](docs/BINARY-DEPENDENCIES.md#actor-patrol-and-movement-control)
+matches ten complete game objects (13,594 CODE bytes) and 2,431 actor
+DATA bytes alongside the four external Build objects. The
 [frame and table control](docs/BINARY-DEPENDENCIES.md#frame-and-table-control)
 links 18 game CODE objects and one DATA object. Thirteen complete CODE
 segments (6,887 bytes) and all 1,076 table bytes match the original.

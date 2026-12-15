@@ -202,6 +202,12 @@ selection and checks companion data, BSS and symbols separately. This
 establishes that the engine inputs can be linked directly. Existing source
 work remains available in the exact production build.
 
+The [patrol control](BINARY-DEPENDENCIES.md#actor-patrol-and-movement-control)
+uses WLINK to resolve the dispatcher, all seven patrols and their common
+movement routine. Ten whole game objects match 13,594 CODE bytes. The
+linked actor state matches 2,431 DATA bytes and shares its fields with
+the patrol code. Four additional behavior objects still differ.
+
 The [pickup and archive control](BINARY-DEPENDENCIES.md#pickup-and-text-archive-control)
 now verifies 13 whole objects against both the linker's map and the pinned
 game in separate passes. Nine game objects contribute 5,226 bytes and

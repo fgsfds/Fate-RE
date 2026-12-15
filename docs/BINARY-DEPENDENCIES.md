@@ -301,6 +301,38 @@ of `0x602d0`. The seven-byte `abs_` and `labs_` implementations both match
 map. Keep the original names provisional until independent caller or order
 evidence distinguishes the two sites.
 
+### Actor patrol and movement control
+
+```powershell
+python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --patrols
+python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --patrols --reference work/reference.exe
+```
+
+This extends the [actor control](#actor-control) with the seven
+[patrol functions](../src/fate/actor_patrol.c), [movement and turning](../src/fate/actor_movement.c)
+and [initialized actor state](../src/fate/actor_initial_state.c).
+The link-only host still provides other callbacks and uninitialized arrays.
+Both invocations produced the same 255,365-byte DOS/4G control with
+8,082 LE records at 8,077 sites and SHA-256
+`20507898d08995a7f68963ceb5870f60e8f67d2c66a52bfde670cdb1b0fbd8ba`.
+The game executable is read only after the link when requested.
+
+| Evidence | WLINK control | Complete matches in Fate |
+| --- | ---: | ---: |
+| Game CODE objects | 14 | 10 |
+| Game CODE bytes | 21,627 | 13,594 |
+| Actor DATA bytes | 2,431 | 2,431 |
+| OMF fixups including four Build objects | 8,886 | 8,356 |
+
+The map confirms 19 placements, 483 publics including 13 DATA names,
+and 501 referenced names. The dispatcher calls each compiled patrol
+once. All seven patrols and two ranged routines call the compiled
+movement function. The check follows 30 references to shared DATA,
+including both coordinates of each waypoint. In the original, 21 of
+those references belong to the ten matching objects. The four differing
+behaviors remain subject to the [separate layout checks](#actor-control).
+These figures overlap the exact build and add no source credit.
+
 ### Pickup and text archive control
 
 This control adds eight whole objects to the timer and the four unmodified
