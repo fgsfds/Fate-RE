@@ -133,7 +133,7 @@ dispatch_device_line_tail:
 .draw:
     movsx ebx, word [screen_pixel_mask]
     push eax
-    movsx eax, word [screen_pixel_shift]
+    times 7 db 0 ; supplied by matching C
     mov dx, word [screen_selector]
     push eax
     movsx ecx, word [ebp + 0x14]

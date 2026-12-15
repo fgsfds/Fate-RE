@@ -32959,6 +32959,11 @@ LEAF_CONTEXT_FIXUPS['dispatch_device_line_prefix_'] = {
     0xa9: ('execute_graphics_line_kernel_', True),
     0xae: ('end_graphics_device_', True),
 }
+FUNCTION_ADDRESSES['dispatch_device_line_pixel_shift_'] = 0x71d9c
+CODE_OFFSETS['dispatch_device_line_pixel_shift_'] = 0x9739c
+LEAVES['dispatch_device_line_pixel_shift_'] = (0x9739c, 7)
+LEAF_CODE_SLICES['dispatch_device_line_pixel_shift_'] = (
+    'dispatch_device_line_prefix_', 0x8d, 0x94, 184)
 
 # Slope raster setup writes the six following instruction operands in CODE.
 CODE_OFFSETS.update({

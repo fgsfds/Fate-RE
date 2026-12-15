@@ -742,6 +742,7 @@ GRAPHICS_CLIP_HELPERS = (
 )
 OBJECT_NAMES.update(dict.fromkeys(GRAPHICS_CLIP_HELPERS, 'gfxclip'))
 OBJECT_NAMES['dispatch_device_line_prefix_'] = 'gfxlpre'
+OBJECT_NAMES['dispatch_device_line_pixel_shift_'] = 'gfxlpre'
 OBJECT_NAMES['setupslopevlin_'] = 'slpcfg'
 OBJECT_NAMES['setupslopevlin2_'] = 'slpcfg'
 
