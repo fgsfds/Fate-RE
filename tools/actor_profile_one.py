@@ -20,6 +20,7 @@ SPANS = (
     ('walk_position', 0x3c4, 0x3bb, 76),
     ('walk_clip', 0x415, 0x413, 73),
     ('walk_floor', 0x480, 0x47e, 87),
+    ('walk_short_cycle_range', 0x4eb, 0x4e9, 20),
     ('strike_age', 0x4ff, 0x4fd, 22),
     ('strike_tick', 0x51b, 0x519, 20),
     ('swing_age', 0x566, 0x564, 26),
