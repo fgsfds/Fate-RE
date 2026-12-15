@@ -1,6 +1,7 @@
 """Build a second exact executable with complete DOS Watcom 10.0a source modules."""
 import argparse
 from dataclasses import dataclass
+from functools import cached_property, lru_cache
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -11,7 +12,14 @@ from tempfile import TemporaryDirectory
 
 from compare_exe import TARGET_SHA256
 from mark_watcom_aux import instrument
-from restoration_build import ROOT, TOOLS, Unit, digest, run_compiler_batch, write_json
+from restoration_build import DEFAULT_FLAGS, ROOT, TOOLS, Unit, digest, run_compiler_batch, write_json
+
+
+@lru_cache(maxsize=1)
+def bundled_owners():
+    from build_object_images import read_inventory
+    return sorted((int(r['raw_offset'], 16), r['bytes'], r.get('object') or r['binary'])
+                  for group in ('matching-assembly', 'matching-routines') for r in read_inventory(group))
 
 
 @dataclass(frozen=True)
@@ -20,25 +28,48 @@ class Module:
     symbol: str
     instructions: int
     prefix: int
-    replaces: tuple
     data: tuple
     fixture: str
     calls: tuple = ()
 
-    @property
+    @cached_property
     def raw(self):
-        from verify_c_leaf import LEAVES
-        return LEAVES[self.symbol][0] - self.prefix
+        from verify_c_leaf import FUNCTION_ADDRESSES
+        return FUNCTION_ADDRESSES[self.symbol] + 0x25600 - self.prefix
+
+    @property
+    def end(self):
+        return self.raw + self.prefix + self.instructions
+
+    @cached_property
+    def prior(self):
+        """An object may also supply other functions. Only omit complete spans here."""
+        cursor = self.raw
+        result = {}
+        for pos, length, owner in bundled_owners():
+            if pos >= self.end or pos + length <= self.raw:
+                continue
+            if pos != cursor or length <= 0 or pos + length > self.end:
+                raise ValueError(f'Incomplete or overlapping input at {cursor:#x} in {self.name}')
+            result[pos] = owner
+            cursor += length
+        if cursor != self.end:
+            raise ValueError(f'Incomplete input for {self.name} at {cursor:#x}')
+        return result
+
+    @property
+    def replaces(self):
+        return tuple(sorted(set(self.prior.values())))
 
     @property
     def name(self):
         return self.unit.name + '.obj'
 
-    def bind(self, blob):
+    def bind(self, blob, *, base=None, loaded=False):
         from bind_melee_group import bind_switch_group
         from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES
         result = bind_switch_group(
-            blob, base=self.raw - 0x25600, loaded=False, symbol=self.symbol,
+            blob, base=self.raw - 0x25600 if base is None else base, loaded=loaded, symbol=self.symbol,
             prefix_size=self.prefix, data_targets={n: DATA_OFFSETS[n] for n in self.data},
             call_targets={n: FUNCTION_ADDRESSES[n] for n in self.calls})
         if len(result[0]) != self.instructions + self.prefix:
@@ -46,10 +77,28 @@ class Module:
         return result
 
 
+def patrol(profile, mode):
+    number = ('zero', 'one', 'two', 'three', 'four', 'five', 'six')
+    role = f'profile_{number[profile]}_mode_'
+    flags = f'{DEFAULT_FLAGS} /dPROFILE={profile} /dMODE={mode}'
+    data = ('_actor_engaged', '_actor_sprite_index', '_actor_sequence_initial', '_actor_tiles',
+            '_player_sector', '_player_z', '_player_y', '_player_x', '_sprite', '_actor_visibility_timer',
+            '_advance_clock', '_actor_kind', '_actor_x', '_actor_sector', '_actor_y', '_player_action')
+    data += ('_actor_destinations',) if mode in (4, 5) else ('_startup_actor_waypoints', '_route_x')
+    if mode in (3, 4):
+        data += ('_actor_has_fired',)
+    calls = (role + ('two_' if mode in (3, 4) else 'one_'), 'cansee_', 'updatesector_', 'move_actor_',
+             'getangle_', 'abs_', 'rand_', 'play_sound_', 'labs_')
+    unit = Unit('fate/actor_patrol', f'patrol{profile}{mode}', flags)
+    return Module(unit, role + number[mode] + '_', {3: 1651, 4: 1641, 5: 1573, 6: 1544}[mode],
+                  0, data, 'check_actor_patrol', calls)
+
+
 MODULES = (
     Module(Unit('fate/sector_panning', 'pan100'), 'update_sector_panning_', 262, 48,
-           ('sectpan.obj', 'sector_panning.bin'),
            ('_sector', '_pan_sectors', '_pan_sector_count', '_actor_clock'), 'check_sector_panning'),
+    *(patrol(1, mode) for mode in (3, 4, 5, 6)),
+    *(patrol(2, mode) for mode in (3, 4, 5)),
 )
 
 
@@ -92,15 +141,15 @@ def compile_modules(kit, stage):
 
 
 def link(build, alternatives):
-    """Exclude both former owners before opening their files. No image is edited."""
+    """Omit replaced spans before reading inputs. Shared objects still supply other functions."""
     from build_fate_exe import pack
     from build_object_images import CODE_RAW, CODE_SIZE, DATA_RAW, DATA_SIZE, code_images, data_images, place
     from graphics_font_dependency import GRAPH_LIBRARY
 
-    omitted = [name for module in alternatives for name in module.replaces]
+    omitted = [pos for module in alternatives for pos in module.prior]
     if len(omitted) != len(set(omitted)):
         raise ValueError('Competing alternative owners')
-    parts = list(code_images(build, build / 'asm', exclude=set(omitted)))
+    parts = list(code_images(build, build / 'asm', exclude_offsets=set(omitted)))
     parts.extend((module.raw, result[0]) for module, result in alternatives.items())
     code = place(parts, CODE_RAW, CODE_SIZE)
     library = (ROOT / GRAPH_LIBRARY).read_bytes()
@@ -167,8 +216,8 @@ def rebuild(build, kit, fixtures):
         verify(image, alternatives, report['modules'])
         if fixtures:
             from importlib import import_module
-            for module, (body, *_) in alternatives.items():
-                import_module(module.fixture).check_generated(body)
+            for module in MODULES:
+                import_module(module.fixture).check_generated(module, (stage / module.name).read_bytes())
         for module in MODULES:
             shutil.copyfile(stage / module.name, out / module.name)
     (out / 'FATE.EXE').write_bytes(image)

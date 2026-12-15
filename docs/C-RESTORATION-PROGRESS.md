@@ -4,22 +4,22 @@ The 741,347-byte executable remains byte-identical to the pinned image, includin
 
 | CODE attribution | Bundled 10.5 | With local 10.0a modules |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 328,830 (79.305%) | 328,908 (79.324%) |
+| Compiler-generated instructions | 328,830 (79.305%) | 330,907 (79.806%) |
 | Inline assembly in C objects | 19,842 (4.785%) | 19,764 (4.767%) |
-| Standalone assembly instructions | 59,063 (14.244%) | 59,063 (14.244%) |
+| Standalone assembly instructions | 59,063 (14.244%) | 57,064 (13.762%) |
 | Assembly tables and alignment | 5,066 (1.222%) | 5,018 (1.210%) |
 | Compiler tables and alignment | 741 (0.179%) | 789 (0.190%) |
 | Unmeasured instructions | 1,097 (0.265%) | 1,097 (0.265%) |
-| **Assembly including inline and tables** | **83,971 (20.252%)** | **83,845 (20.221%)** |
-| Assembly instructions only | 78,905 (19.030%) | 78,827 (19.011%) |
+| **Assembly including inline and tables** | **83,971 (20.252%)** | **81,846 (19.739%)** |
+| Assembly instructions only | 78,905 (19.030%) | 76,828 (18.529%) |
 
-Both columns account for the same 414,639 CODE bytes. The bundled build has 13,613 C placements covering 350,510 bytes (84.53%). The marker audit measured 13,555 placements. The remaining 58 cover 1,097 bytes in both builds. Counting all of them as assembly would raise the totals to 85,068 bytes (20.516%) and 84,942 bytes (20.486%) respectively. The standalone instructions include 768 bytes of indexed interrupt thunks. Another 263 instruction bytes belong to two real-mode handlers in DATA.
+Both columns account for the same 414,639 CODE bytes. The bundled build has 13,613 C placements covering 350,510 bytes (84.53%). The marker audit measured 13,555 placements. The remaining 58 cover 1,097 bytes in both builds. Counting all of them as assembly would raise the totals to 85,068 bytes (20.516%) and 82,943 bytes (20.004%) respectively. The standalone instructions include 768 bytes of indexed interrupt thunks. Another 263 instruction bytes belong to two real-mode handlers in DATA.
 
 The [component inventory](BINARY-DEPENDENCIES.md#component-inventory) groups the assembly instructions by next step. Alternative vendor and engine inputs earn no credit here.
 
 | Assembly work | Bundled 10.5 | With local 10.0a modules |
 | --- | ---: | ---: |
-| Review Fate code for C restoration | 11,578 | 11,500 |
+| Review Fate code for C restoration | 11,578 | 9,501 |
 | Review Build C-origin modules for source restoration | 27,444 | 27,444 |
 | Qualify historical library members | 15,538 | 15,538 |
 | Identify the provider before rewriting | 17,122 | 17,122 |
@@ -27,6 +27,8 @@ The [component inventory](BINARY-DEPENDENCIES.md#component-inventory) groups the
 | Investigate origin | 2 | 2 |
 
 Since the audit at `2195367`, the bundled build has 4,436 fewer measured inline bytes and 52,310 fewer standalone bytes. The net changes include attribution updates.
+
+The [actor patrols](../src/fate/actor_patrol.c) compile as seven whole functions under Watcom 10.0a. Of the 11,274 matching bytes, 9,275 were already generated from C. The other 1,999 replace standalone assembly. All seven functions use symbolic fixups for 707 DATA references and 182 calls. The [fixture](../tools/check_actor_patrol.py) reaches all 2,799 instructions across 945 scenarios at each placement. It checks the waypoint loop, the inclusive and exclusive view angles, sound selection, movement arguments, timer wrap and state changes. External calls are modeled.
 
 The [optional 10.0a build](EXACT-BUILD.md#optional-watcom-100a-modules) compiles [sector panning](../src/fate/sector_panning.c) into a single object. Its 262 instruction bytes retain the 184 bytes already generated from C and recover the other 78 from inline assembly. The compiler also emits the 48-byte dispatch table. The [nine scenarios](../tools/check_sector_panning.py) exercise the generated table and loop, including tag 23 falling through to tag 24. A separate rebuild matched the entire executable with both former panning inputs absent.
 

@@ -244,11 +244,11 @@ def replace_owners(rows, modules):
     """Swap each complete owner set once, before computing provenance or totals."""
     for m in modules:
         removed = [r for r in rows if r['region'] == 'CODE'
-                   and r.get('object', r.get('binary')) in m.replaces]
+                   and m.raw <= r['raw_offset'] < m.end]
         require({r.get('object', r.get('binary')) for r in removed} == set(m.replaces),
                 'Missing or reused 10.0a replacement owner')
-        check_cover(removed, m.raw, m.raw + m.prefix + m.instructions)
-        rows = [r for r in rows if not m.raw <= r['raw_offset'] < m.raw + m.prefix + m.instructions]
+        check_cover(removed, m.raw, m.end)
+        rows = [r for r in rows if not m.raw <= r['raw_offset'] < m.end]
         source = 'src/' + m.unit.source + '.c'
         for offset, size, kind in ((m.raw, m.prefix, 'compiler table or alignment'),
                                    (m.raw + m.prefix, m.instructions, 'compiler instructions')):

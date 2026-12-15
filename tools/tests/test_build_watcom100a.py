@@ -1,4 +1,5 @@
 """Focused checks for optional 10.0a builds. No external kit is needed."""
+from dataclasses import replace
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -15,13 +16,35 @@ class HistoricalModules(unittest.TestCase):
                   'matching-assembly': [dict(binary='old.bin', raw_offset='0x3745e')]}
         with TemporaryDirectory() as tmp, patch.object(images, 'read_inventory', groups.__getitem__), \
                 patch.object(images, 'switch_groups', return_value={}):
-            excluded = {'old.obj', 'old.bin'}
-            self.assertEqual(list(images.code_images(Path(tmp), Path(tmp), exclude=excluded)), [])
+            excluded = {0x3745e, 0x3748e}
+            self.assertEqual(list(images.code_images(Path(tmp), Path(tmp), exclude_offsets=excluded)), [])
             with self.assertRaises(FileNotFoundError):
-                list(images.code_images(Path(tmp), Path(tmp), exclude={'old.bin'}))
+                list(images.code_images(Path(tmp), Path(tmp), exclude_offsets={0x3745e}))
         for start in (4, 6):
             with self.assertRaisesRegex(ValueError, 'Gap or overlap'):
                 images.place([(0, b'first'), (start, b'other')], 0, 10)
+
+        # The same object still has to supply another routine outside the replacement.
+        groups['matching-routines'].append(dict(object='old.obj', raw_offset='0x40000'))
+        with TemporaryDirectory() as tmp, patch.object(images, 'read_inventory', groups.__getitem__), \
+                patch.object(images, 'switch_groups', return_value={}):
+            with self.assertRaises(FileNotFoundError):
+                list(images.code_images(Path(tmp), Path(tmp), exclude_offsets=excluded))
+
+    def test_whole_routine_must_be_a_partition_of_previous_inputs(self):
+        for ranges in ([(0x3745d, 311)], [(0x3745e, 311)], [(0x3745e, 309)],
+                       [(0x3745e, 48), (0x3748d, 263)]):
+            with patch.object(alt, 'bundled_owners', return_value=[(p, n, 'old.obj') for p, n in ranges]):
+                with self.assertRaisesRegex(ValueError, 'Incomplete'):
+                    replace(alt.MODULES[0]).prior
+
+    def test_patrol_fixtures_watch_exactly_the_replaced_objects(self):
+        from restoration_registry import fixtures
+        watch = next(f.objects for f in fixtures() if f.script == 'check_actor_patrol')
+        old = {Path(n).stem for m in alt.MODULES if m.fixture == 'check_actor_patrol'
+               for n in m.replaces if n.endswith('.obj')}
+        self.assertEqual(watch, old)
+        self.assertEqual(len({m.name for m in alt.MODULES}), len(alt.MODULES))
 
     def test_wrong_kit_rejected_before_launch(self):
         with TemporaryDirectory() as tmp:

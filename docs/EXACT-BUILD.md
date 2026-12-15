@@ -53,8 +53,9 @@ python tools/restore.py doctor --build work/restoration-build
 
 The bundled build remains at `work/restoration-build/FATE.EXE`.
 The [module registry](../tools/build_watcom100a.py) selects complete C
-objects for a second link. It omits the corresponding bundled objects and
-assembly ranges before reading the remaining inputs. Both builds use the
+objects for a second link. Before reading the remaining inputs, it omits
+the previous C and assembly ranges covered by each complete function.
+A shared object can still supply bytes elsewhere. Both builds use the
 same LE packer and must match byte for byte. The second executable,
 objects and `report.json` live in `work/restoration-build/wat100a/`.
 Add `--reference <original.exe>` to compare directly to the pinned original.

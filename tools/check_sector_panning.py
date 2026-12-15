@@ -64,8 +64,9 @@ def check_case(code, destinations, clock, count):
         assert actual == tuple(expected), (clock, count, index, actual, expected)
 
 
-def check_generated(group):
+def check_generated(module, blob):
     """Use only the new object's generated table, instruction stream and fixups."""
+    group = module.bind(blob)[0]
     assert len(group) == 48 + 262
     destinations = [value + 0x10000 for value in unpack_from('<12I', group)]
     scenarios = ((0x12b, 14), (-19, 14), (0x12b, 0), (7, -1), (0, 1),
