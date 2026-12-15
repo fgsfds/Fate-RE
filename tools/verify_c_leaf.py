@@ -32747,6 +32747,16 @@ for _symbol,_a,_b,_at in _held_model['sections']:
     LEAF_CODE_SLICES[_symbol]=(_held_model['publics'][0][2],_a,_b,_held_model['size'])
 
 LEAVES['held_sprite_snapshot_']=(0x368bb,29)
+LEAVES['held_sprite_retained_297'] = (0x36a38, 30)
+LEAF_CODE_SLICES['held_sprite_retained_297'] = (
+    'held_sprite_zrange_index_', 9, 39, 47)
+LEAF_CONTEXT_FIXUPS['held_sprite_zrange_index_'] = {
+    12: ('_sprite', False, 0x18),
+    18: ('_sprite', False, 0x08),
+    24: ('_sprite', False, 0x04),
+    30: ('_sprite', False, 0x00),
+    35: ('get_z_range_', True, 0x00),
+}
 
 from bind_held_buttons import MODEL as _held_button_model
 _held_pubs=_held_button_model['publics']

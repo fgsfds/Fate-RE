@@ -6293,6 +6293,9 @@ _hoffset,_hgroup=GROUP_SLICES.pop(_hname,(0,_hsize))
 _hdata=DATA_POINTER_SITES.pop(_hname,())
 _hmodel=json.loads((Path(__file__).parent/'data/mouse-held-sprite.json').read_text(encoding='utf-8'))
 _hsections=list(_hmodel['sections'])+json.loads((Path(__file__).parent/'data/held-buttons.json').read_text(encoding='utf-8'))['sections']
+# This standalone C object supplies only the exact 30-byte target instruction
+# slice; keep the larger held-sprite C context object and its section model intact.
+_hsections.append(['held_sprite_retained_297',0,30,0x11438])
 _position=0
 for _begin,_end in sorted((at-_hbase,at-_hbase+b-a) for _,a,b,at in _hsections)+[(_hsize,_hsize)]:
     if not 0<=_position<=_begin<=_end<=_hsize:raise ValueError('Held-sprite partition overlaps')

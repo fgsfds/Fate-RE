@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3471,
-  "unique_code_bytes": 63314,
-  "le_pointers": 2159,
+  "routines": 3470,
+  "unique_code_bytes": 63284,
+  "le_pointers": 2155,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -42320,18 +42320,6 @@
       "loaded_address": "0x113da",
       "public_entry": "0x113da",
       "binary_offset": 569,
-      "le_pointers": 4
-    },
-    {
-      "symbol": "held_sprite_retained_297",
-      "source": "src/fate/mouse_held_sprite.asm",
-      "binary": "mouse_held_sprite.bin",
-      "sha256": "5d79a82320a19c50f971798d12222e5c79e6f32ad7b127f23b0043c6a4b986c5",
-      "bytes": 30,
-      "raw_offset": "0x36a38",
-      "loaded_address": "0x11438",
-      "public_entry": "0x11438",
-      "binary_offset": 663,
       "le_pointers": 4
     },
     {

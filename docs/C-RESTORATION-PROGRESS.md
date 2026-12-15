@@ -4,18 +4,20 @@ The 741,347-byte executable remains byte-identical to the pinned image, includin
 
 | CODE attribution | Bundled 10.5 | With local 10.0a modules |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 331,288 (79.898%) | 334,364 (80.640%) |
+| Compiler-generated instructions | 331,318 (79.905%) | 334,394 (80.647%) |
 | Inline assembly in C objects | 18,809 (4.536%) | 18,731 (4.517%) |
-| Standalone assembly instructions | 58,444 (14.095%) | 55,446 (13.372%) |
+| Standalone assembly instructions | 58,414 (14.088%) | 55,416 (13.365%) |
 | Assembly tables and alignment | 4,870 (1.175%) | 4,822 (1.163%) |
 | Compiler tables and alignment | 937 (0.226%) | 985 (0.238%) |
 | Unmeasured instructions | 291 (0.070%) | 291 (0.070%) |
-| **Assembly including inline and tables** | **82,123 (19.806%)** | **78,999 (19.052%)** |
-| Assembly instructions only | 77,253 (18.631%) | 74,177 (17.890%) |
+| **Assembly including inline and tables** | **82,093 (19.799%)** | **78,969 (19.045%)** |
+| Assembly instructions only | 77,223 (18.624%) | 74,147 (17.882%) |
 
-Both columns account for the same 414,639 CODE bytes. The bundled build has 13,533 C placements covering 351,325 bytes (84.73%). The marker audit measured 13,520 placements. The remaining 13 cover 291 bytes in both builds. Counting all of them as assembly would raise the totals to 82,424 bytes (19.878%) and 79,300 bytes (19.125%) respectively. The standalone instructions include 768 bytes of indexed interrupt thunks. Another 263 instruction bytes belong to two real-mode handlers in DATA.
+Both columns account for the same 414,639 CODE bytes. The bundled build has 13,534 C placements covering 351,355 bytes (84.74%). The marker audit measured 13,520 placements. The remaining 14 cover 291 bytes in both builds. Counting all of them as assembly would raise the totals to 82,384 bytes (19.871%) and 79,260 bytes (19.115%) respectively. The standalone instructions include 768 bytes of indexed interrupt thunks. Another 263 instruction bytes belong to two real-mode handlers in DATA.
 
 The planar line renderer now supplies 62 bytes of `dispatch_device_line` from C, up from 52. Empty Watcom register bindings reproduce the x-delta load in EDX and the selected step pointer in EAX without emitting inline assembly. The remaining 119-byte tail starts at the next target instruction; both compiler builds and the full executable retain their exact bytes and relocations.
+
+The held-sprite routine now supplies one additional 30-byte C slice for the Z-range argument loads and call. It is compiled as an isolated helper so the previously accepted `heldspr.obj` sections and source remain unchanged. The target slice's four sprite relocations and relative call match exactly.
 
 The [component inventory](BINARY-DEPENDENCIES.md#component-inventory) groups the assembly instructions by next step. Alternative vendor and engine inputs earn no credit here.
 

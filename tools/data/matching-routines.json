@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13533,
-  "unique_code_bytes": 351325,
-  "le_pointers": 20390,
+  "routines": 13534,
+  "unique_code_bytes": 351355,
+  "le_pointers": 20394,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -588,6 +588,16 @@
       "loaded_address": "0x1142e",
       "bytes": 10,
       "le_pointers": 1
+    },
+    {
+      "symbol": "held_sprite_retained_297",
+      "object": "heldzrg.obj",
+      "object_sha256": "6bd7a219efb38a56ae70bd98fa8245737b25780e1f71eac26e62bbb7ccb6ccc4",
+      "sha256": "5d79a82320a19c50f971798d12222e5c79e6f32ad7b127f23b0043c6a4b986c5",
+      "raw_offset": "0x36a38",
+      "loaded_address": "0x11438",
+      "bytes": 30,
+      "le_pointers": 4
     },
     {
       "symbol": "held_sprite_index_11456",

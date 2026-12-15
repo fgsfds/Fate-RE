@@ -7937,6 +7937,9 @@ from bind_held_buttons import SECTIONS as _held_button_sections
 OBJECT_NAMES.update({name:'heldbtn' for name,_,_,_ in _held_button_sections})
 from bind_mouse_held_sprite import SECTIONS as _held_sections
 OBJECT_NAMES.update({name:'heldspr' for name,_,_,_ in _held_sections})
+OBJECT_NAMES['held_sprite_retained_297'] = 'heldzrg'
+GROUPS['heldzrg'] = (47, ())
+COMPILER_GROUP_PUBLIC_LAYOUTS['heldzrg'] = (('held_sprite_zrange_index_', 0),)
 OBJECT_NAMES['held_sprite_snapshot_']='heldsnap'
 OBJECT_NAMES['load_numbered_board_'] = 'numboard'
 GROUPS['numboard'] = (935, ('load_numbered_board_',))
