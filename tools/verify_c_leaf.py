@@ -1570,6 +1570,9 @@ LEAVES.update({
     'hide_graphics_cursor_': (0x954bd, 105),
     'apply_graphics_mode_state_': (0x9541e, 113),
     'configure_ega_text_font_': (0x9681e, 149),
+    # Reuse the exact BIOS setup sequence emitted inside the adjacent EGA
+    # font routine. The target's other-font path has the same three calls.
+    'configure_other_text_font_bios_setup_': (0x968bc, 52),
     'get_background_color_': (0x947b9, 6),
     'set_background_color_': (0x947bf, 109),
     'flatten_sprite_': (0x65f91, 183),
@@ -3646,6 +3649,7 @@ LEAF_CONTEXT_SUFFIXES['round_single_store'] = b'\xC3'
 LEAF_CONTEXT_SUFFIXES['round_double_overflow_mask'] = b'\xC3'
 
 LEAF_CODE_SLICES = {
+    'configure_other_text_font_bios_setup_': ('configure_ega_text_font_', 10, 62, 149),
     # The switch binder verifies the whole object before placing the setup.
     'route_actor_toward_target_': ('route_actor_toward_target_', 0, 1032, 1787),
     # Reuse the defined TEST prefix from Watcom's native abs() implementation.

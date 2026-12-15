@@ -631,6 +631,7 @@ STANDARD_TEXT_ROWS = (
     'detect_legacy_display_adapters_', 'program_hercules_graphics_', 'clear_text_region_',
 )
 OBJECT_NAMES.update(dict.fromkeys(STANDARD_TEXT_ROWS, 'stdrows'))
+OBJECT_NAMES['configure_other_text_font_bios_setup_'] = 'stdrows'
 OBJECT_NAMES['unmap_coordinate_pair_'] = 'coordun'
 PALETTE_REPLACEMENT = (
     'replace_palette_entry_', 'replace_palette_', 'set_background_color_', 'upload_palette_entries_',

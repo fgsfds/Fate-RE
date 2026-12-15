@@ -4,13 +4,15 @@ The 741,347-byte executable remains byte-identical to the pinned image, includin
 
 | CODE attribution | Bundled 10.5 | With local 10.0a modules |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 331,110 (79.855%) | 334,532 (80.680%) |
+| Compiler-generated instructions | 331,162 (79.868%) | 334,584 (80.693%) |
 | Inline assembly in C objects | 18,758 (4.524%) | 18,731 (4.517%) |
-| Standalone assembly, tables and alignment | 63,146 (15.229%) | 60,100 (14.495%) |
+| Standalone assembly, tables and alignment | 63,094 (15.217%) | 60,048 (14.482%) |
 | Unattributed tables and C bytes | 1,625 (0.392%) | 1,276 (0.308%) |
-| **Assembly including inline and tables** | **81,904 (19.753%)** | **78,831 (19.012%)** |
+| **Assembly including inline and tables** | **81,852 (19.741%)** | **78,779 (18.999%)** |
 
-Both columns account for the same 414,639 CODE bytes. The bundled C inventory has 13,542 placements covering 351,493 bytes (84.77%). Its fresh marker audit measured 13,521 routines and left 688 bytes across 15 routines unresolved; 937 additional bytes are compiler tables. The optional 10.0a figures carry forward its last audit and subtract both verified `nextpage_` C slices, the two line-renderer slices, three profile-one slices and the inventory-panel epilogue from assembly. Treating all unattributed bytes as assembly gives conservative remainders of 83,529 bytes (20.145%) and 80,107 bytes (19.320%).
+Both columns account for the same 414,639 CODE bytes. The bundled C inventory has 13,543 placements covering 351,545 bytes (84.78%). Its fresh marker audit measured 13,521 routines and left 688 bytes across 15 routines unresolved; 937 additional bytes are compiler tables. The optional 10.0a figures carry forward its last audit and subtract both verified `nextpage_` C slices, the two line-renderer slices, three profile-one slices, the inventory-panel epilogue and the reused BIOS setup slice from assembly. Treating all unattributed bytes as assembly gives conservative remainders of 83,477 bytes (20.132%) and 80,055 bytes (19.307%).
+
+The other-font configuration now reuses a 52-byte slice from the already reconstructed `configure_ega_text_font_` Watcom object. It contains the same `mov esi,ebx` input preservation and three BIOS service sequences, has no fixups, and matches the target at `0x712bc`. The assembly verifier splits the original routine into its 9-byte prologue and 151-byte suffix so C and assembly coverage do not overlap. The C suite, relocation inventory and exact executable all pass.
 
 The planar line renderer now supplies 74 bytes of `dispatch_device_line` from C, up from 62. The five-byte positive-X branch/load and seven-byte `movsx` load of `screen_pixel_shift` compile exactly at their linked addresses; the latter retains its LE relocation. The remaining assembly is split around these C spans, preserving exact bytes and relocations in both compiler builds and the full executable.
 

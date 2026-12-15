@@ -24,18 +24,20 @@ without that kit.
 
 | CODE attribution | Bundled 10.5 | With local 10.0a modules |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 331,110 (79.855%) | 334,532 (80.680%) |
+| Compiler-generated instructions | 331,162 (79.868%) | 334,584 (80.693%) |
 | Inline assembly in C objects | 18,758 (4.524%) | 18,731 (4.517%) |
-| Standalone assembly, tables and alignment | 63,146 (15.229%) | 60,100 (14.495%) |
+| Standalone assembly, tables and alignment | 63,094 (15.217%) | 60,048 (14.482%) |
 | Unattributed tables and C bytes | 1,625 (0.392%) | 1,276 (0.308%) |
-| **Assembly including inline and tables** | **81,904 (19.753%)** | **78,831 (19.012%)** |
+| **Assembly including inline and tables** | **81,852 (19.741%)** | **78,779 (18.999%)** |
 
-The bundled column uses the latest marker audit. It leaves 688 C bytes across
+The bundled column has 13,543 C placements covering 351,545 bytes (84.78%).
+The latest marker audit leaves 688 C bytes across
 15 routines unresolved, in addition to 937 compiler-table bytes. The optional
 10.0a column carries forward its last audited split and applies both verified
-`nextpage_` C slices, the line-renderer C slices and three profile-one C slices.
+`nextpage_` C slices, the line-renderer C slices, three profile-one C slices,
+the inventory-panel epilogue and the reused 52-byte BIOS setup slice.
 Treating every unattributed byte as assembly raises the conservative
-remainders to 83,529 bytes (20.145%) bundled and 80,107 bytes (19.320%) with
+remainders to 83,477 bytes (20.132%) bundled and 80,055 bytes (19.307%) with
 local 10.0a modules.
 See the [restoration report](docs/C-RESTORATION-PROGRESS.md) for the
 measurement details and unresolved ranges.

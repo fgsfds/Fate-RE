@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13542,
-  "unique_code_bytes": 351493,
+  "routines": 13543,
+  "unique_code_bytes": 351545,
   "le_pointers": 20406,
   "non_routine_code_spans": [
     {
@@ -134378,6 +134378,16 @@
       "loaded_address": "0x7121e",
       "bytes": 149,
       "le_pointers": 3
+    },
+    {
+      "symbol": "configure_other_text_font_bios_setup_",
+      "object": "stdrows.obj",
+      "object_sha256": "d0abf96eb5f94b8308a685cf16741e9d3ea8e7edfcd46548cefbbed95c106827",
+      "sha256": "527a5d22be98b11e56c452217f43c25d926a0fca273e46cb93eabb9102b48aaf",
+      "raw_offset": "0x968bc",
+      "loaded_address": "0x712bc",
+      "bytes": 52,
+      "le_pointers": 0
     },
     {
       "symbol": "set_video_mode_and_text_rows_",

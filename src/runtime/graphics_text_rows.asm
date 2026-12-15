@@ -287,10 +287,7 @@ configure_other_text_font:
     mov ebp, esp
     push eax
     push edx
-    mov esi, ebx
-    mov eax, 0x500
-    video_bios_without_arguments
-    reload_current_video_mode
+    times 52 db 0 ; C configure_other_text_font_bios_setup_
     push es
     mov eax, 0xa000
     mov es, ax
