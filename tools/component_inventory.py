@@ -79,6 +79,8 @@ def instructions(row, markers):
             'allocate_video_dos_copy_far_call_': (),
             'input_selection_forward_upper_clamp_': (),
             'input_selection_strafe_left_guard_': (),
+            'drawmasks_copybuf_count_setup_': (),
+            'drawmasks_copybuf_source_setup_': (),
         }
         spans = inline_by_symbol.get(row['symbol'])
         if spans is None:

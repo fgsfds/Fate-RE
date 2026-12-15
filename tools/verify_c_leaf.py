@@ -4824,6 +4824,10 @@ LEAF_CODE_SLICES.update({
 
 LEAVES['drawmasks_projection_'] = (0x7228a, 0x167)
 LEAF_CODE_SLICES['drawmasks_projection_'] = ('drawmasks_', 0, 0x167, 1259)
+LEAVES['drawmasks_copybuf_count_setup_'] = (0x7251b, 5)
+LEAF_CODE_SLICES['drawmasks_copybuf_count_setup_'] = ('drawmasks_', 0x283, 0x288, 1259)
+LEAVES['drawmasks_copybuf_source_setup_'] = (0x72533, 9)
+LEAF_CODE_SLICES['drawmasks_copybuf_source_setup_'] = ('drawmasks_', 0x29b, 0x2a4, 1259)
 LEAVES['drawmasks_sort_exit_and_draw_checks_'] = (0x725bc, 0x31)
 LEAF_CODE_SLICES['drawmasks_sort_exit_and_draw_checks_'] = ('drawmasks_', 0x31e, 0x34f, 1259)
 LEAVES['drawmasks_horizontal_bounds_checks_'] = (0x7264a, 0x16)

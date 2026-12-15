@@ -4666,9 +4666,13 @@ ROUTINES = [
      {site - 0x3cc: target for site, target in SCREENCAPTURE_POINTERS.items() if 0x3cc <= site < 0x495}),
     ('capture_palette_flush', 'engine/screencapture.asm', 'screencapture.bin', 0x4c81e, 51,
      {site - 0x4b6: target for site, target in SCREENCAPTURE_POINTERS.items() if 0x4b6 <= site < 0x4e9}),
-    ('drawmasks_sort_and_draw', 'engine/drawmasks.asm', 'drawmasks.bin', 0x4cdf1, 0x1cb,
+    ('drawmasks_sort_and_draw', 'engine/drawmasks.asm', 'drawmasks.bin', 0x4cdf1, 0x12a,
      {site - 0x167: target for site, target in DRAWMASKS_POINTERS.items()
-      if 0x167 <= site < 0x332}),
+      if 0x167 <= site < 0x291}),
+    ('drawmasks_sort_and_draw_retained_12f', 'engine/drawmasks.asm', 'drawmasks.bin', 0x4cf20, 0x13, {}),
+    ('drawmasks_sort_and_draw_retained_14b', 'engine/drawmasks.asm', 'drawmasks.bin', 0x4cf3c, 0x80,
+     {site - 0x2b2: target for site, target in DRAWMASKS_POINTERS.items()
+      if 0x2b2 <= site < 0x332}),
     ('drawmasks_sort_and_draw_retained_332', 'engine/drawmasks.asm', 'drawmasks.bin', 0x4cfed, 0x5d,
      {site - 0x363: target for site, target in DRAWMASKS_POINTERS.items()
       if 0x363 <= site < 0x3c0}),
@@ -6056,7 +6060,9 @@ DATA_POINTER_SITES = {
                       'capture_pixels_tail': tuple(site - 0x3cc for site in SCREENCAPTURE_POINTERS if 0x3cc <= site < 0x495),
                       'capture_palette_flush': tuple(site - 0x4b6 for site in SCREENCAPTURE_POINTERS if 0x4b6 <= site < 0x4e9),
                       'drawmasks_sort_and_draw': tuple(site - 0x167 for site in DRAWMASKS_POINTERS
-                                                       if 0x167 <= site < 0x332),
+                                                       if 0x167 <= site < 0x291),
+                      'drawmasks_sort_and_draw_retained_14b': tuple(site - 0x2b2 for site in DRAWMASKS_POINTERS
+                                                                    if 0x2b2 <= site < 0x332),
                       'drawmasks_sort_and_draw_retained_332': tuple(site - 0x363 for site in DRAWMASKS_POINTERS
                                                                     if 0x363 <= site < 0x3c0),
                       'drawmasks_sort_and_draw_retained_3d6': tuple(site - 0x3d6 for site in DRAWMASKS_POINTERS
@@ -6209,6 +6215,8 @@ def verify(exe, directory, c_inventory):
 
 # Retain only uncovered original spawn instructions and the two literal arrays.
 GROUP_SLICES['drawmasks_sort_and_draw'] = (0, 930)
+GROUP_SLICES['drawmasks_sort_and_draw_retained_12f'] = (0x12f, 930)
+GROUP_SLICES['drawmasks_sort_and_draw_retained_14b'] = (0x14b, 930)
 GROUP_SLICES['drawmasks_sort_and_draw_retained_332'] = (0x1fc, 930)
 GROUP_SLICES['drawmasks_sort_and_draw_retained_3d6'] = (0x26f, 930)
 GROUP_SLICES['drawmasks_sort_and_draw_retained_365'] = (0x365, 930)

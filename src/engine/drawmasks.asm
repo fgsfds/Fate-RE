@@ -135,7 +135,7 @@ drawmasks_:
 
 .branch_28f:
     rep movsd
-    mov ecx, 0x2c
+    times 5 db 0
     mov edi, ebx
     mov esi, edx
     test cl, 1
@@ -149,8 +149,7 @@ drawmasks_:
 
 .branch_2a7:
     rep movsd
-    mov ecx, 0x2c
-    mov esi, dword [esp + 0x14]
+    times 9 db 0
     mov ebx, dword [esp + 0x18]
     mov edi, edx
     add ebx, ebp
