@@ -289,6 +289,16 @@ def bind_production(exe,build,*,stop=699,asm=None):
             assert not fields and code==original[phase['address']-START:phase['address']-START+len(code)]
             v.verify_leaf_relocations(code,data,pointers,phase['address'],code_bindings=fields)
             install(phase['address'],code);C_sites+=len(data)
+    for alias in group.ATTRIBUTION_ALIASES:
+        context_layout=next(layout for layout in group.PLACEMENT_LAYOUTS
+                            if layout['context']['public']==alias['public'])
+        current=(build/(context_layout['context']['object']+'.obj')).read_bytes()
+        calls={alias['public']:START,**context_layout['CODE']}
+        fields={};code,data=v.bind_leaf_details(current,alias['symbol'],context_layout['DATA'],
+            address=alias['address'],functions=calls,code_bindings=fields)
+        assert not fields and code==original[alias['address']-START:alias['address']-START+len(code)]
+        v.verify_leaf_relocations(code,data,pointers,alias['address'],code_bindings=fields)
+        install(alias['address'],code);C_sites+=len(data)
     assembly=((asm or build/'asm')/'collect_input.bin').read_bytes();assert len(assembly)==999
     for row in layout['retained']:
         code=assembly[row['binary_offset']:row['binary_offset']+row['size']]

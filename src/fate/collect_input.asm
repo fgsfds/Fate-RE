@@ -390,12 +390,7 @@ section .retained_10 align=1 vstart=0x2dd48 follows=.retained_9
     jmp near .pack_actions
     movsx ecx, ax
     movsx ebx, byte [input_forward]
-    shl ecx, 3
-    sub ebx, ecx
-    cmp ebx, -0x80
-    jg short .loc_871
-    mov ebx, 0xffffff80
-    cmp ebx, 0x7f
+    times 18 db 0 ; C input_forward_delta_lower_clamp_
     jge short .loc_891
     cwde
     mov ebx, eax

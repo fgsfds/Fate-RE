@@ -22,6 +22,13 @@ CLAMP_CONTEXT_SHA256=CLAMP_LAYOUT['context']['sha256']
 PLACEMENT_LAYOUTS=(LAYOUT,CURSOR_LAYOUT,ACTIONS_LAYOUT,FIFO_LAYOUT,CLAMP_LAYOUT)
 PUBLICS=frozenset((PUBLIC,CURSOR_PUBLIC,ACTIONS_PUBLIC,FIFO_PUBLIC,CLAMP_PUBLIC))
 
+# Reused compiler-generated spans whose placements are outside the behavioral
+# phase map. begin/end are offsets in the verified complete CODE context.
+ATTRIBUTION_ALIASES = (
+    dict(symbol='input_forward_delta_lower_clamp_', begin=0x8b4, end=0x8c6,
+         address=0x2dd7c, public=ACTIONS_PUBLIC),
+)
+
 
 def verify_context(blob,public_name=None):
     from verify_c_leaf import parsed_leaf_object

@@ -7593,6 +7593,10 @@ from verify_c_leaf import BOARD_ACTOR_LAYOUT, BOARD_ACTOR_CONFIGURATION_LAYOUTS,
 from verify_c_leaf import INPUT_SELECTION_LAYOUT, INPUT_CURSOR_LAYOUT, INPUT_ACTIONS_LAYOUT, INPUT_FIFO_LAYOUT, INPUT_CLAMP_LAYOUT, INPUT_PLACEMENT_LAYOUTS
 for _input_layout in INPUT_PLACEMENT_LAYOUTS:
     OBJECT_NAMES.update({p['symbol']:_input_layout['context']['object'] for p in _input_layout['phases']})
+from bind_input_selection import ATTRIBUTION_ALIASES as _INPUT_ATTRIBUTION_ALIASES
+OBJECT_NAMES.update({alias['symbol']: next(layout['context']['object'] for layout in INPUT_PLACEMENT_LAYOUTS
+                                           if layout['context']['public'] == alias['public'])
+                     for alias in _INPUT_ATTRIBUTION_ALIASES})
 OBJECT_NAMES['update_weapon_animation_'] = 'wanim'
 GROUPS['wanim'] = (1307, ('update_weapon_animation_',))
 OBJECT_NAMES.update({p['symbol']: 'actorcfg' for p in BOARD_ACTOR_LAYOUT['phases']})

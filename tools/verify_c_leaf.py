@@ -5462,6 +5462,13 @@ for _input_layout in INPUT_PLACEMENT_LAYOUTS:
     for _phase in _input_layout['phases']:
         LEAVES[_phase['symbol']] = (_phase['address']+0x25600,_phase['end']-_phase['begin'])
         LEAF_CODE_SLICES[_phase['symbol']] = (_input_public,_phase['begin'],_phase['end'],_input_context['size'])
+from bind_input_selection import ATTRIBUTION_ALIASES as _INPUT_ATTRIBUTION_ALIASES
+for _alias in _INPUT_ATTRIBUTION_ALIASES:
+    _input_context = next(layout['context'] for layout in INPUT_PLACEMENT_LAYOUTS
+                          if layout['context']['public'] == _alias['public'])
+    LEAVES[_alias['symbol']] = (_alias['address']+0x25600, _alias['end']-_alias['begin'])
+    LEAF_CODE_SLICES[_alias['symbol']] = (
+        _alias['public'], _alias['begin'], _alias['end'], _input_context['size'])
 
 LEAVES.update({
     'capture_flush_test_': (0x71e51, 2),
