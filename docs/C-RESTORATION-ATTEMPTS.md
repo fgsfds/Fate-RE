@@ -377,6 +377,14 @@ before repeating a matrix.
   with register parameter permutations and the 10.0a probe. Compare the
   pressure on EDX across the spawn, rolls and movement call as a unit.
   Keep both pushes, the Z store, and the callee's twelve-byte cleanup.
+- **Actor profile one walk branch** (`0x15711..0x157bd`, 172 bytes): the
+  current C slice uses ESI for the base and EBP for the frame while the target
+  keeps the base in EDX and frame in ESI. Two private 10.5 variants added
+  `in_edx`/cross-register hints, grew the public from 2,546 to 2,581/2,586
+  bytes, and invalidated all 25 current slice extents (1,947 placed bytes).
+  They recovered no complete new branch span. Keep the existing C/assembly split
+  unless a source form preserves the public extent and prior placements. Evidence:
+  `work/actor-walk-candidates/sweep.json`.
 - **Mouse-held sprite:** AX centered-flag read destroys index product; byte
   offset adds base/EAX saves. Keep index for DX mask; drag/Z clamps add extra
   volatile writes. `work/held-sprite-next/abi-repair/REPORT.md`.
