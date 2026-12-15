@@ -64,6 +64,17 @@ def instructions(row, markers):
         inline_by_symbol = {
             'configure_other_text_font_bios_setup_': ((13, 19), (30, 40), (46, 52)),
             'sbrk_dpmi_allocation_slice_': ((2, 13),),
+            'ipx_missing_driver_guard_': (),
+            'ipx_context_driver_probe_args_': (),
+            'ipx_context_driver_probe_result_': (),
+            'ipx_context_allocate_layout_': (),
+            'ipx_context_interrupt_args_': (),
+            'ipx_context_peer_id_': (),
+            'ipx_context_socket_open_args_': ((2, 4),),
+            'ipx_context_socket_failure_': ((4, 6),),
+            'ipx_context_packet_indices_': (),
+            'ipx_context_peer_receive_setup_': (),
+            'ipx_context_receive_ecb_tail_': (),
         }
         spans = inline_by_symbol.get(row['symbol'])
         if spans is None:
