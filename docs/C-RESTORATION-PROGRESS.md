@@ -4,29 +4,31 @@ The 741,347-byte executable remains byte-identical to the pinned image, includin
 
 | CODE attribution | Bundled 10.5 | With local 10.0a modules |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 331,131 (79.860%) | 334,207 (80.602%) |
+| Compiler-generated instructions | 331,278 (79.896%) | 334,354 (80.637%) |
 | Inline assembly in C objects | 18,809 (4.536%) | 18,731 (4.517%) |
-| Standalone assembly instructions | 58,601 (14.133%) | 55,603 (13.410%) |
+| Standalone assembly instructions | 58,454 (14.098%) | 55,456 (13.375%) |
 | Assembly tables and alignment | 4,870 (1.175%) | 4,822 (1.163%) |
 | Compiler tables and alignment | 937 (0.226%) | 985 (0.238%) |
 | Unmeasured instructions | 291 (0.070%) | 291 (0.070%) |
-| **Assembly including inline and tables** | **82,280 (19.844%)** | **79,156 (19.090%)** |
-| Assembly instructions only | 77,410 (18.669%) | 74,334 (17.927%) |
+| **Assembly including inline and tables** | **82,133 (19.808%)** | **79,009 (19.055%)** |
+| Assembly instructions only | 77,263 (18.634%) | 74,187 (17.892%) |
 
-Both columns account for the same 414,639 CODE bytes. The bundled build has 13,541 C placements covering 351,168 bytes (84.69%). The marker audit measured 13,528 placements. The remaining 13 cover 291 bytes in both builds. Counting all of them as assembly would raise the totals to 82,571 bytes (19.914%) and 79,447 bytes (19.161%) respectively. The standalone instructions include 768 bytes of indexed interrupt thunks. Another 263 instruction bytes belong to two real-mode handlers in DATA.
+Both columns account for the same 414,639 CODE bytes. The bundled build has 13,533 C placements covering 351,315 bytes (84.73%). The marker audit measured 13,520 placements. The remaining 13 cover 291 bytes in both builds. Counting all of them as assembly would raise the totals to 82,424 bytes (19.878%) and 79,300 bytes (19.125%) respectively. The standalone instructions include 768 bytes of indexed interrupt thunks. Another 263 instruction bytes belong to two real-mode handlers in DATA.
 
 The [component inventory](BINARY-DEPENDENCIES.md#component-inventory) groups the assembly instructions by next step. Alternative vendor and engine inputs earn no credit here.
 
 | Assembly work | Bundled 10.5 | With local 10.0a modules |
 | --- | ---: | ---: |
-| Review Fate code for C restoration | 10,083 | 7,007 |
+| Review Fate code for C restoration | 9,936 | 6,860 |
 | Review Build C-origin modules for source restoration | 27,444 | 27,444 |
 | Qualify historical library members | 15,538 | 15,538 |
 | Identify the provider before rewriting | 17,122 | 17,122 |
 | Preserve supported original assembly | 7,221 | 7,221 |
 | Investigate origin | 2 | 2 |
 
-Since the audit at `2195367`, the bundled build has 5,469 fewer measured inline bytes and 52,772 fewer standalone bytes. The net changes include attribution updates.
+Since the audit at `2195367`, the bundled build has 5,469 fewer measured inline bytes and 52,919 fewer standalone bytes. The net changes include attribution updates.
+
+Both builds use one 935-byte [numbered-board loader](../src/fate/numbered_board_loader.c) compiled by Watcom 10.5. It keeps 788 previously restored bytes and replaces 147 assembly bytes. The [slot copy](../src/fate/board_slot.c) and [tag append](../src/fate/numbered_tag_append.c) still compile as independent checks. Their 168 and 24 matching bytes are counted once inside the loader. The [loader tests](../tools/check_numbered_board.py) check all 81 DATA references, 13 calls and both angle reads after spawning a sprite.
 
 Watcom 10.0a compiles [the whole input routine](../src/fate/collect_input.c) into 3,097 matching bytes. The bundled build still uses all five existing C files and the assembly fragments. The optional build retains their 2,098 compiler bytes and replaces the remaining 999 assembly bytes. All 278 DATA references and three calls agree. The [whole-function test](../tools/check_collect_input.py) checks 200 scenarios across the bundled routine and two placements of the new object. Each run visits all 776 instructions. Mouse and brightness callbacks are modeled.
 

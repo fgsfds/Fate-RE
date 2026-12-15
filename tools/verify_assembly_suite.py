@@ -4603,19 +4603,6 @@ ROUTINES = [
       221: 0x309154, 231: 0x83be6, 244: 0x92814, 260: 0x8229b, 273: 0x92814,
       417: 0x2840ae, 487: 0x2840b4, 508: 0x2840b5, 515: 0x2840ae, 523: 0x272020,
       529: 0x2840b4, 555: 0x2840b2, 575: 0xfa994}),
-    ('load_numbered_board', 'fate/numbered_board_loader.asm', 'numbered_board_loader.bin', 0x276e5, 935,
-     {28: 0x2840c8, 35: 0x2840c6, 43: 0x2840ca, 60: 0x83be6, 67: 0xff87e, 79: 0x82041, 89: 0x9e5ac,
-      100: 0x80484, 122: 0x9e5ac, 158: 0x9e5ac, 173: 0x8048b, 188: 0xdad9c, 194: 0xdad5c, 200: 0xe308c,
-      207: 0xdacfc, 212: 0xdad1c, 217: 0xdad5c, 222: 0xe308c, 227: 0xdad9c, 232: 0x9e5ac, 247: 0x804aa,
-      257: 0xdacfc, 263: 0xdad5c, 268: 0xdad9c, 280: 0xdacfc, 294: 0x2fc3a8, 311: 0xdad1c, 322: 0xfdab6,
-      348: 0xf09da, 368: 0x82bfa, 382: 0x82bf6, 394: 0xdad9c, 402: 0xdad5c, 411: 0xdad1c, 418: 0xdacfc,
-      439: 0xe308c, 459: 0x2b00a0, 474: 0xe308c, 485: 0x82bf8, 501: 0x2b00a0, 533: 0x82bf0, 539: 0x82bf2,
-      558: 0xdad9c, 565: 0xe308c, 573: 0xe2f2a, 580: 0xdad98, 588: 0xe308a, 594: 0xdad5c, 601: 0xdacfc,
-      607: 0xe308c, 615: 0xdacfa, 623: 0xdacda, 632: 0xdad58, 639: 0xe2ed8, 645: 0xdad9c, 653: 0xa09fa,
-      660: 0xacaa8, 666: 0xdad5c, 672: 0xdad1c, 679: 0xacae8, 685: 0xe2f8c, 692: 0xdad18, 699: 0xaca28,
-      705: 0xdae1c, 712: 0xaca68, 719: 0xacb28, 737: 0xfdef0, 744: 0xfdeca, 761: 0x2840ae, 781: 0xfdef0,
-      788: 0xfdef0, 801: 0xf497c, 807: 0xf496c, 817: 0x2840c8, 838: 0xf494c, 848: 0x2840c6, 862: 0xfdeca,
-      874: 0x9cf6c, 880: 0xfdeca, 900: 0x21028a, 918: 0x20fd78}),
     ('configure_text_rows_in_text_mode', 'runtime/graphics_text_rows.asm', 'graphics_text_rows.bin', 0x70f1d, 324,
      {12: 0x30920c, 53: 0x30920e, 89: 0x30920c, 203: 0x96c66, 215: 0x30920e, 315: 0x96c66}),
     ('configure_text_rows_in_graphics_mode', 'runtime/graphics_text_rows.asm', 'graphics_text_rows.bin', 0x71061, 238,
@@ -5825,13 +5812,6 @@ DATA_POINTER_SITES = {
      3105, 3133, 3139, 3150, 3162, 3172, 3178, 3251, 3269, 3278, 3300, 3309, 3324, 3367, 3400, 3415, 3434, 3443,
      3458, 3464, 3474, 3481, 3496, 3502, 3512, 3519, 3525, 3543, 3549, 3557),
 
-    'load_numbered_board': (28, 35, 43, 60, 67, 79, 89, 100, 122, 158, 173, 188,
-                            194, 200, 207, 212, 217, 222, 227, 232, 247, 257, 263, 268,
-                            280, 294, 311, 322, 348, 368, 382, 394, 402, 411, 418, 439,
-                            459, 474, 485, 501, 533, 539, 558, 565, 573, 580, 588, 594,
-                            601, 607, 615, 623, 632, 639, 645, 653, 660, 666, 672, 679,
-                            685, 692, 699, 705, 712, 719, 737, 744, 761, 781, 788, 801,
-                            807, 817, 838, 848, 862, 874, 880, 900, 918),
     'encounter_spawn_prefix': (106, 76, 58, 47, 19, 3, 143, 273, 260, 244, 231, 221, 213, 199, 175, 417, 575, 555, 529, 523, 515, 508, 487),
     'write_text_window': (49, 55, 61, 68, 91, 119, 156, 166, 178, 193, 200, 233, 245, 255, 266,
                           273, 282, 291, 297, 303, 310, 333, 341, 349, 375, 382, 397),
@@ -6303,27 +6283,6 @@ for _begin,_end in _hud_sections+[(_hud_size,_hud_size)]:
         ROUTINES.append((_symbol,_hud_source,_hud_file,_hud_base+_position,_begin-_position,_fields))
         GROUP_SLICES[_symbol]=(_hud_offset+_position,_hud_group_size)
         DATA_POINTER_SITES[_symbol]=tuple(site-_position for site in _hud_data_sites if _position<=site<_begin)
-    _position=_end
-
-# Keep the original numbered-board blob as the authority for unmatched operations.
-_noriginal=next(row for row in ROUTINES if row[0]=='load_numbered_board')
-ROUTINES.remove(_noriginal)
-_nname,_nsource,_nfile,_nbase,_nsize,_nfields=_noriginal
-_noffset,_ngroup=GROUP_SLICES.pop(_nname,(0,_nsize))
-_ndata=DATA_POINTER_SITES.pop(_nname,())
-_nmodel=json.loads((Path(__file__).parent/'data/numbered-board.json').read_text(encoding='utf-8'))
-_nsections=list(_nmodel['sections'])+json.loads((Path(__file__).parent/'data/numbered-tag-append.json').read_text(encoding='utf-8'))['sections']
-_position=0
-for _begin,_end in sorted((at-_nbase,at-_nbase+b-a) for _,a,b,at in _nsections)+[(_nsize,_nsize)]:
-    if not 0<=_position<=_begin<=_end<=_nsize:raise ValueError('Numbered-board partition overlaps')
-    if any(site<bound<site+4 for site in _nfields for bound in (_position,_begin,_end)):
-        raise ValueError('Numbered-board split crosses a pointer')
-    if _position<_begin:
-        _symbol=f'numbered_board_retained_{_position:x}'
-        _fields={site-_position:target for site,target in _nfields.items() if _position<=site<_begin}
-        ROUTINES.append((_symbol,_nsource,_nfile,_nbase+_position,_begin-_position,_fields))
-        GROUP_SLICES[_symbol]=(_noffset+_position,_ngroup)
-        DATA_POINTER_SITES[_symbol]=tuple(site-_position for site in _ndata if _position<=site<_begin)
     _position=_end
 
 # Held-sprite operations keep unmatched predicates, arithmetic and the original RET.
@@ -6909,34 +6868,6 @@ def _split_profile_operations(profile, mode, base, expected_size):
 for _owner in _sounds.OWNERS:
     _split_profile_operations(*_owner)
 
-
-import board_slot as _slot
-
-
-def _split_board_slot(address):
-    index, row = next((i, r) for i, r in enumerate(ROUTINES)
-                      if r[3] < address < r[3] + r[4])
-    name, source, filename, base, size, fields = row
-    start = address - base
-    end = start + _slot.SIZE
-    offset, total = GROUP_SLICES.pop(name)
-    sites = DATA_POINTER_SITES.pop(name)
-    if end >= size or any(k < b < k + 4 for k in fields for b in (start, end)):
-        raise ValueError('Invalid board slot boundary')
-    if {k - start for k in sites if start <= k < end} != set(_slot.FIELDS):
-        raise ValueError('Board slot data references changed')
-    kept = []
-    for lo, hi in ((0, start), (end, size)):
-        symbol = name.rsplit('_', 1)[0] + f'_{offset + lo:x}'
-        pointers = {k - lo: v for k, v in fields.items() if lo <= k < hi}
-        kept.append((symbol, source, filename, base + lo, hi - lo, pointers))
-        GROUP_SLICES[symbol] = (offset + lo, total)
-        DATA_POINTER_SITES[symbol] = tuple(k - lo for k in sites if lo <= k < hi)
-    ROUTINES[index:index + 1] = kept
-
-
-for _, _address, _, _ in _slot.SLOTS:
-    _split_board_slot(_address)
 
 import actor_visibility as _visibility
 

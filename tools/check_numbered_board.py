@@ -8,8 +8,9 @@ from unicorn.x86_const import *
 import verify_c_leaf
 from verify_c_leaf import TARGET_SHA256,bind_leaf_details,verify_leaf_relocations
 from le_fixups import read_le_fixups
-import bind_numbered_board as board
-import bind_numbered_tag_append as append
+from verify_c_suite import verify_group_layout
+
+PUBLIC = 'load_numbered_board_'
 ENTRY, RAW, SIZE, DS, STACK, STOP = 0x276e5, 0x4cce5, 935, 0x80000, 0x3f0000, 0x3fff00
 
 def u32(b,off):return struct.unpack_from('<I',b,off)[0]
@@ -25,11 +26,14 @@ def cases():
             chain=([0] if i%3==0 else [0,2,4] if i%3==1 else [])))
     for x,y in ((0,0),(1000,2000)):
         result.append(dict(result[0],x=x,y=y,mapfail=True))
+    # The callback can change the angle, including bits beyond the 11-bit table index.
+    for angle in (0x7ff, 0x800, 0x8000, 0xffff):
+        result.append(dict(result[7], mode=1, spawn_angle=angle, spawnid=0x7a5c8001))
     return result
 
-def bound_images(exe,blob,append_blob):
+def bound_images(exe,blob):
     assert sha256(exe).hexdigest()==TARGET_SHA256
-    board.verify_context(blob)
+    verify_group_layout(blob, SIZE, [(PUBLIC, 0)])
     original=bytearray(exe[RAW:RAW+SIZE])
     pointers=read_le_fixups(exe)['pointers']
     sites=dict(pointers.between(ENTRY,ENTRY+SIZE))
@@ -40,22 +44,21 @@ def bound_images(exe,blob,append_blob):
         struct.pack_into('<I',original,offset,u32(original,offset)+DS)
     assert original[0x279d3-ENTRY:0x279d8-ENTRY]==b'\xe9'+struct.pack('<i',0x27a5a-0x279d8)
     assert original[0x27a60-ENTRY:0x27a66-ENTRY]==bytes.fromhex('0f8c')+struct.pack('<i',0x279d8-0x27a66)
-    placed=bytearray(original)
-    count=le=0
-    for context,object_blob in ((board,blob),(append,append_blob)):
-      context.verify_context(object_blob)
-      for symbol,a,b,address in context.SECTIONS:
-        code,refs=context.bind_section(object_blob,symbol,address,{})
-        assert code==exe[RAW+address-ENTRY:RAW+address-ENTRY+len(code)]
-        verify_leaf_relocations(code,refs,pointers,address,code_bindings={})
-        runtime=bytearray(code)
-        for at,target in refs.items():struct.pack_into('<I',runtime,at,DS+target)
-        placed[address-ENTRY:address-ENTRY+len(runtime)]=runtime
-        count+=len(code);le+=len(refs)
-    assert (count,le)==(620,52) and placed==original
-    compiled,_=bind_leaf_details(blob,'load_numbered_board_',
-        {name:value+DS for name,value in board.DATA.items()},address=ENTRY,functions=board.FUNCTIONS)
-    return bytes(original),bytes(compiled),bytes(placed)
+    # Bind the full object twice. No byte in either candidate comes from the EXE.
+    code, refs = bind_leaf_details(blob, PUBLIC, verify_c_leaf.DATA_OFFSETS, address=ENTRY,
+                                   functions=verify_c_leaf.FUNCTION_ADDRESSES)
+    assert len(refs) == 81 and code == exe[RAW:RAW+SIZE]
+    verify_leaf_relocations(code, refs, pointers, ENTRY)
+    placed = bytearray(code)
+    for at, target in refs.items():
+        struct.pack_into('<I', placed, at, DS + target)
+    live = {name: value + DS for name, value in verify_c_leaf.DATA_OFFSETS.items()}
+    compiled, _ = bind_leaf_details(blob, PUBLIC, live, address=ENTRY,
+                                    functions=verify_c_leaf.FUNCTION_ADDRESSES)
+    assert compiled == placed == original
+    return bytes(original), bytes(compiled), bytes(placed)
+
+
 class Run:
  def __init__(self, code, original, case):
     self.m=Uc(UC_ARCH_X86,UC_MODE_32); self.m.mem_map(0,0x400000)
@@ -122,9 +125,29 @@ class Run:
                 m.mem_write(DS+off+44*i,struct.pack('<H',val&0xffff))
         self.calls.append(('restore_actor_sprites', (0,17,4095)));m.reg_write(UC_X86_REG_EAX,0xacacacac)
     def find(): self.calls.append(('find_sprite_type',m.reg_read(UC_X86_REG_EAX))); m.reg_write(UC_X86_REG_EAX,self.case['tiletype'])
+    angle_reads = []
     def spawn():
+        from unicorn import UC_HOOK_MEM_READ
+        address = DS + 0x6308c
+        if 'spawn_angle' in self.case:
+            m.mem_write(address, struct.pack('<H', self.case['spawn_angle']))
+        m.hook_add(UC_HOOK_MEM_READ, lambda u, kind, at, width, value, context:
+                   angle_reads.append((at, width)), begin=address, end=address+1)
         pos=m.reg_read(UC_X86_REG_EDX); coords=struct.unpack('<3I',rd(pos,12)); self.calls.append(('spawn',m.reg_read(UC_X86_REG_EAX),coords,m.reg_read(UC_X86_REG_EBX))); m.reg_write(UC_X86_REG_EAX,self.case['spawnid']); m.reg_write(UC_X86_REG_EDX,0xd5d5d5d5); m.reg_write(UC_X86_REG_EBX,0xb3b3b3b3)
     def motion():
+        assert angle_reads == [(DS + 0x6308c, 2)] * 2
+        custom = self.case['x'] and self.case['y']
+        angle = self.case.get('spawn_angle', self.case['angle'] if custom else self.case['mapangle'])
+        def velocity(index):
+            sample = ((index & 2047) * 97) % 2048 - 1024
+            return (sample * 512) & 0xffffffff
+        sprite = self.case['spawnid'] & 0xffff
+        assert rd(DS + 0x2bf8, 2) == struct.pack('<H', sprite)
+        assert m.reg_read(UC_X86_REG_EAX) == (((sprite ^ 0x8000) - 0x8000) & 0xffffffff)
+        assert m.reg_read(UC_X86_REG_EDX) == velocity(angle + 512)
+        assert m.reg_read(UC_X86_REG_EBX) == velocity(angle)
+        assert m.reg_read(UC_X86_REG_ECX) == 0
+        assert struct.unpack('<III', rd(m.reg_read(UC_X86_REG_ESP) + 4, 12)) == (1024, 1024, 0)
         self.calls.append(('setmotion',m.reg_read(UC_X86_REG_EAX),m.reg_read(UC_X86_REG_EDX),m.reg_read(UC_X86_REG_EBX),m.reg_read(UC_X86_REG_ECX),word(m.reg_read(UC_X86_REG_ESP)+4),word(m.reg_read(UC_X86_REG_ESP)+8),word(m.reg_read(UC_X86_REG_ESP)+12)))
         for reg in (UC_X86_REG_EAX,UC_X86_REG_EBX,UC_X86_REG_ECX,UC_X86_REG_EDX):m.reg_write(reg,0xabad1dea)
     def init(): self.calls.append(('init',m.reg_read(UC_X86_REG_EAX)));m.reg_write(UC_X86_REG_EAX,0xdedede01)
@@ -147,6 +170,7 @@ class Run:
     assert bytes(self.m.mem_read(STACK-0x200,0x100))==self.lower
     assert bytes(self.m.mem_read(STACK+8,0x100))==self.upper
     def half(offset):return struct.unpack('<h',self.m.mem_read(DS+offset,2))[0]
+    assert sum(call[0] == 'setmotion' for call in self.calls) == int(bool(self.case['mode']))
     assert half(0x7def0)==3
     assert [half(0x7497c+2*i) for i in (1,2,3)]==[0,17,4095]
     assert bytes(self.m.mem_read(DS+0x7496c+1,3))==bytes(3)
@@ -156,14 +180,12 @@ class Run:
 
     return bytes(self.m.mem_read(DS,0x360000)),self.calls
 
-def check_tag_predicates(images,blob):
-    """Independent bounded scalar oracle for the new 103-byte C operation."""
+def check_tag_predicates(images):
+    """Independent bounded scalar oracle for the 103-byte predicate block."""
     entry,size=0x279d8,103
     original=images[0][entry-ENTRY:entry-ENTRY+size]
     placed=images[2][entry-ENTRY:entry-ENTRY+size]
-    compiled,refs=board.bind_section(blob,'numbered_board_tag_predicates',entry,{})
-    compiled=bytearray(compiled)
-    for at,target in refs.items():struct.pack_into('<I',compiled,at,DS+target)
+    compiled=images[1][entry-ENTRY:entry-ENTRY+size]
     assert images[0][entry-ENTRY+size:entry-ENTRY+size+2]==bytes.fromhex('7518')
     registers=(UC_X86_REG_EAX,UC_X86_REG_EBX,UC_X86_REG_ECX,UC_X86_REG_EDX,
                UC_X86_REG_ESI,UC_X86_REG_EDI,UC_X86_REG_EBP)
@@ -221,15 +243,20 @@ def check_tag_predicates(images,blob):
     assert number==540
     return number
 
-def check_append(images,blob):
+def check_append(images,blob,reference):
     from unicorn import UC_HOOK_MEM_READ,UC_HOOK_MEM_WRITE
     entry=0x27a41;size=24;private=0x380000;caller=0x37ff00
-    body,refs=append.bind_section(blob,'numbered_board_append_lotag',entry,{})
-    private_raw,_=append.verify_context(blob)
-    full=bytearray(body+private_raw[24:])
+    # The standalone implementation is independent evidence, never an extra placement.
+    symbol = 'append_numbered_tag_'
+    verify_group_layout(blob, size + 1, [(symbol, 0)])
+    helper, refs = bind_leaf_details(blob, symbol, verify_c_leaf.DATA_OFFSETS, address=entry)
+    assert len(refs) == 3 and len(helper) == size + 1 and helper[-1] == 0xc3
+    verify_leaf_relocations(helper[:size], refs, read_le_fixups(reference)['pointers'], entry)
+    full=bytearray(helper)
     for site,target in refs.items():struct.pack_into('<I',full,site,DS+target)
     original=images[0][entry-ENTRY:entry-ENTRY+size]
     placed=images[2][entry-ENTRY:entry-ENTRY+size]
+    assert full[:size] == original == placed
     regs=(UC_X86_REG_EAX,UC_X86_REG_EBX,UC_X86_REG_ECX,UC_X86_REG_EDX,
           UC_X86_REG_ESI,UC_X86_REG_EDI,UC_X86_REG_EBP)
     cases=0
@@ -283,9 +310,10 @@ def main(exe,build):
     if not __debug__:raise RuntimeError('Assertions must remain enabled')
     blob=(build/'numboard.obj').read_bytes()
     append_blob=(build/'ntagadd.obj').read_bytes()
-    images=bound_images(exe.read_bytes(),blob,append_blob)
-    assert check_append(images,append_blob)==256
-    assert check_tag_predicates(images,blob)==540
+    reference=exe.read_bytes()
+    images=bound_images(reference,blob)
+    assert check_append(images,append_blob,reference)==256
+    assert check_tag_predicates(images)==540
     for index,case in enumerate(cases()):
         observed=[]
         for stream,code in enumerate(images):
@@ -302,11 +330,11 @@ def main(exe,build):
         try:Run(mutation,False,cases()[0]).go()
         except AssertionError:pass
         else:raise AssertionError('Numbered replay accepted clear/RET4 mutation')
-    print('PASS:620 compiler-generated bytes,52 DATA LE sites; full935-byte owner/81 LE targets; '
-          '256 scalar append cases in four streams,including native CALL/RET; '
-          '540 scalar predicate cases in three streams check exact accesses,GPRs,defined CMP flags and retained JNE; '
-          '34 original/private/placed cases compare3538944 data bytes,call arguments,executed RET/RET8/RET12,'
-          'callee saves,RET4 and stack guards; clear/cleanup mutations rejected; engine/file callbacks modeled,including returning fatal reporter; no actual DOS file I/O')
+    print('PASS: 935 compiler-generated bytes, 81 DATA LE targets, 13 calls. '
+          '256 append cases including CALL/RET, 540 predicates with access, register and flag checks. '
+          '38 full runs per image include post-spawn angle changes, signed sprite handles and both origins. '
+          'Compared 3,538,944 DATA bytes, arguments, RET/RET8/RET12, callee saves, RET4 and stack guards. '
+          'Clear and cleanup mutations rejected. Engine and file callbacks modeled.')
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('exe',type=Path);parser.add_argument('build',type=Path)

@@ -32710,21 +32710,30 @@ for _symbol, _first, _last in (('sequence_start_before_move', 0, 853),
     LEAVES[_symbol] = (0x375dd + _first, _last - _first)
     LEAF_CODE_SLICES[_symbol] = ('start_sequence_', _first, _last, 1017)
 
-from bind_numbered_board import MODEL as _numbered_model
-for _name,_target in _numbered_model['data'].items():
-    if _name in DATA_OFFSETS and DATA_OFFSETS[_name]!=_target:raise ValueError('Numbered DATA alias differs')
-    DATA_OFFSETS[_name]=_target
-for _name,_target in _numbered_model['functions'].items():
-    if _name in FUNCTION_ADDRESSES and FUNCTION_ADDRESSES[_name]!=_target:raise ValueError('Numbered CODE alias differs')
-    FUNCTION_ADDRESSES[_name]=_target
-for _symbol,_a,_b,_at in _numbered_model['sections']:
-    LEAVES[_symbol]=(_at+0x25600,_b-_a)
-    LEAF_CODE_SLICES[_symbol]=(_numbered_model['publics'][0][2],_a,_b,_numbered_model['size'])
-
-from bind_numbered_tag_append import MODEL as _numbered_append_model
-for _symbol,_a,_b,_at in _numbered_append_model['sections']:
-    LEAVES[_symbol]=(_at+0x25600,_b-_a)
-    LEAF_CODE_SLICES[_symbol]=(_numbered_append_model['publics'][0][2],_a,_b,_numbered_append_model['size'])
+# One complete numbered-board loader. The two smaller C objects are compiled
+# independently for the slot and tag replays and have no additional placement.
+DATA_OFFSETS.update({
+    '_board_filename': 0x1e5ac, '_numbered_extension': 0x484,
+    '_custom_start_missing_numbered_board': 0x48b,
+    '_default_start_missing_numbered_board': 0x4aa,
+    '_numbered_actor_sprite': 0x7dab8, '_numbered_sprite_actor': 0x709dc,
+    '_board_state_7deca': 0x7deca, '_board_state_7494c': 0x7494c, '_board_state_1cf6c': 0x1cf6c,
+})
+FUNCTION_ADDRESSES.update({
+    'load_numbered_board_': 0x276e5, 'copy_string_': 0x60333, 'append_string_': 0x60223,
+    'load_map_': 0x49f89, 'find_sprite_type_': 0x11035,
+})
+LEAVES['load_numbered_board_'] = (0x4cce5, 935)
+LEAF_CONTEXT_SHA256.update({
+    'load_numbered_board_': '3fff98afadf517a4e2d7499a206691ab67159737113bc3224dbc3c8d6805e687',
+    'numbered_slot_': '5345a95fdc3a029deccfaa2d53c2d81c7510cbb96a86eebb7afb1f4da1210f42',
+    'append_numbered_tag_': '6a0df57596fb866ccb82d25ba0b452ac8a944f96d89a469d648075808f52cc3c',
+})
+LEAF_CONTEXT_RECORD_SHA256.update({
+    'load_numbered_board_': 'fe2f040a174f76148ba3df5f474a70f30180d160868c7de8920eaa998f9a7d70',
+    'numbered_slot_': '87cce33fb09f0146beee4bc3622876121ff7ebb404a31e7528ca617647f16654',
+    'append_numbered_tag_': 'd10b7f2f272fa0931b3fa138f91545f705fb030e6ea4db57be8f984de1277348',
+})
 
 from bind_mouse_held_sprite import MODEL as _held_model
 for _name,_target in _held_model['data'].items():
@@ -33281,17 +33290,6 @@ for _symbol, _address, _length, _public, _unit in _response.placements():
 for _public, _fields in zip(_response.PUBLICS, _response.FIELDS, strict=True):
     LEAF_CONTEXT_FIXUPS[_public] = {
         10 + site: (name, False) for site, name in zip(_fields, _response.DATA, strict=True)
-    }
-
-import board_slot as _slot
-for _field in _slot.FIELDS.values():
-    if _field.startswith('board_state_'):
-        DATA_OFFSETS['_' + _field] = int(_field.removeprefix('board_state_'), 16)
-for _public, _address, _unit, _skip in _slot.SLOTS:
-    LEAVES[_public] = (_address + 0x25600, _slot.SIZE)
-    LEAF_CODE_SLICES[_public] = (_public, _skip, _skip + _slot.SIZE, _skip + _slot.SIZE + 1)
-    LEAF_CONTEXT_FIXUPS[_public] = {
-        site + _skip: ('_' + name, False) for site, name in _slot.FIELDS.items()
     }
 
 import actor_sound_state as _post

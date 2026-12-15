@@ -289,10 +289,13 @@ before repeating a matrix.
 
 ## Actors and movement
 
-- **Numbered-board loader:** whole motion/mirror models merge angle reads,
-  allocate vertical input to EBX and change spawn counter/mirror store order;
-  first remaining spawn divergence is ECX zero at 0x27894. Use actual spawn
-  clobbers and original counter. `work/numbered-motion-next/findings.md`.
+- **`load_numbered_board_`** matches as one 935-byte 10.5 object. Reuse the
+  position record for both motion components and narrow the second masked
+  angle to a short. The volatile frame arrays make slot zero's aliasing
+  explicit without changing scheduling in the earlier map load. Keep the
+  bottom-tested loops and the local count before indexing. The register
+  identities emit no instructions. The former slot and tag C objects are
+  independent regression tests. See [the loader](../src/fate/numbered_board_loader.c).
 - **`initialize_board_actors`:** whole typed models change store order/raw EAX;
   contexts remain complementary.
 - **Startup health/lotag register stores:** five stores (40 bytes) change source

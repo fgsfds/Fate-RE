@@ -7217,12 +7217,6 @@ def verify_compiler_groups(exe, directory, names=None):
     if selected('heldspr'):
         from bind_mouse_held_sprite import verify_context
         verify_context((directory/'heldspr.obj').read_bytes())
-    if selected('ntagadd'):
-        from bind_numbered_tag_append import verify_context
-        verify_context((directory/'ntagadd.obj').read_bytes())
-    if selected('numboard'):
-        from bind_numbered_board import verify_context
-        verify_context((directory/'numboard.obj').read_bytes())
     if selected('rlfinish'):
         from bind_render_listener_finish import verify_context
         verify_context((directory/'rlfinish.obj').read_bytes())
@@ -7943,8 +7937,12 @@ OBJECT_NAMES.update({name:'heldbtn' for name,_,_,_ in _held_button_sections})
 from bind_mouse_held_sprite import SECTIONS as _held_sections
 OBJECT_NAMES.update({name:'heldspr' for name,_,_,_ in _held_sections})
 OBJECT_NAMES['held_sprite_snapshot_']='heldsnap'
-OBJECT_NAMES['numbered_board_append_lotag']='ntagadd'
-OBJECT_NAMES.update({name:'numboard' for name in ('numbered_board_setup','numbered_board_spawn_position','numbered_board_reset_map','numbered_board_player_chain','numbered_board_scan_begin','numbered_board_tag_predicates','numbered_board_scan_advance')})
+OBJECT_NAMES['load_numbered_board_'] = 'numboard'
+GROUPS['numboard'] = (935, ('load_numbered_board_',))
+# These standalone C checks retain their private RET. Neither adds CODE coverage.
+for _unit, _size, _public in (('numslot', 169, 'numbered_slot_'), ('ntagadd', 25, 'append_numbered_tag_')):
+    GROUPS[_unit] = (_size, ())
+    COMPILER_GROUP_PUBLIC_LAYOUTS[_unit] = ((_public, 0),)
 OBJECT_NAMES.update({name:'nanonly' for name in ('compare_nan_left_save_','compare_nan_left_gate_','compare_nan_right_exp_','compare_nan_right_gate_','compare_nan_right_payload_')})
 OBJECT_NAMES['sequence_start_before_move'] = 'startseq'
 OBJECT_NAMES['sequence_start_move_and_finish'] = 'startseq'
@@ -8097,12 +8095,6 @@ import actor_response as _response
 for _symbol, _, _size, _public, _unit in _response.placements():
     OBJECT_NAMES[_symbol] = _unit
     GROUPS[_unit] = (_size + 10, ())
-    COMPILER_GROUP_PUBLIC_LAYOUTS[_unit] = ((_public, 0),)
-
-import board_slot as _slot
-for _public, _, _unit, _skip in _slot.SLOTS:
-    OBJECT_NAMES[_public] = _unit
-    GROUPS[_unit] = (_skip + _slot.SIZE + 1, ())
     COMPILER_GROUP_PUBLIC_LAYOUTS[_unit] = ((_public, 0),)
 
 import actor_sound_state as _post
