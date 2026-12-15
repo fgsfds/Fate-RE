@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3490,
-  "unique_code_bytes": 62420,
+  "routines": 3489,
+  "unique_code_bytes": 62414,
   "le_pointers": 2124,
   "non_routine_code_spans": [
     {
@@ -6969,18 +6969,6 @@
       "public_entry": "0x159ab",
       "binary_offset": 1434,
       "le_pointers": 2
-    },
-    {
-      "symbol": "update_actor_profile_one_mode_one_movement_gap_6b7",
-      "source": "src/fate/actor_profile_one_mode_one.asm",
-      "binary": "actor_profile_one_mode_one.bin",
-      "sha256": "9974b866c3b6172714935047c701849dfb039b1a54425aa6db5dd9cbcc113846",
-      "bytes": 6,
-      "raw_offset": "0x3b0c8",
-      "loaded_address": "0x15ac8",
-      "public_entry": "0x15ac8",
-      "binary_offset": 1719,
-      "le_pointers": 0
     },
     {
       "symbol": "update_actor_profile_one_mode_one_movement_gap_6d3",

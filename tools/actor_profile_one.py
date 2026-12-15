@@ -28,6 +28,7 @@ SPANS = (
     ('swing_tick', 0x586, 0x584, 20),
     ('choose_action', 0x5b0, 0x5ae, 263),
     ('sidestep_age', 0x6bd, 0x6bb, 22),
+    ('sidestep_branch_greater_equal', 0x6b7, 0x6b5, 6),
     ('ticks_per_step_load', 0x6ee, 0x6ec, 6),
     ('sidestep_direction', 0x705, 0x703, 24),
     ('sidestep_position', 0x72a, 0x728, 76),

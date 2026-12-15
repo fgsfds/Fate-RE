@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13574,
-  "unique_code_bytes": 352219,
+  "routines": 13575,
+  "unique_code_bytes": 352225,
   "le_pointers": 20425,
   "non_routine_code_spans": [
     {
@@ -5092,6 +5092,16 @@
       "loaded_address": "0x159c1",
       "bytes": 263,
       "le_pointers": 19
+    },
+    {
+      "symbol": "profile_one_sidestep_branch_greater_equal_",
+      "object": "act1m1.obj",
+      "object_sha256": "dd2fbf0e84a6115c0f708ec0a386fb7ab46ebfac1382917aedfd1c64b5c23102",
+      "sha256": "9974b866c3b6172714935047c701849dfb039b1a54425aa6db5dd9cbcc113846",
+      "raw_offset": "0x3b0c8",
+      "loaded_address": "0x15ac8",
+      "bytes": 6,
+      "le_pointers": 0
     },
     {
       "symbol": "profile_one_sidestep_age_",
