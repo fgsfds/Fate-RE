@@ -6956,6 +6956,25 @@ _split_actor_paths(_goal.placements, 'goal')
 import actor_profile_one as _actor_one
 _split_actor_paths(_actor_one.placements, 'movement')
 
+# The C-generated prefix of the CGA two-bit address routine is reused from the
+# verified monochrome pixel routine. Keep both placements against one flat bin.
+_cga_symbol = 'address_cga_two_bit_pixel'
+_cga_row = next(row for row in ROUTINES if row[0] == _cga_symbol)
+ROUTINES.remove(_cga_row)
+_cga_source, _cga_binary = _cga_row[1:3]
+ROUTINES.extend((
+    (_cga_symbol + '_c_prefix', _cga_source, _cga_binary,
+     _cga_row[3], 22, {}),
+    (_cga_symbol + '_retained_suffix', _cga_source, _cga_binary,
+     _cga_row[3] + 22, _cga_row[4] - 22,
+     {site - 22: target for site, target in _cga_row[5].items()}),
+))
+GROUP_SLICES[_cga_symbol + '_c_prefix'] = (0, _cga_row[4])
+GROUP_SLICES[_cga_symbol + '_retained_suffix'] = (22, _cga_row[4])
+DATA_POINTER_SITES[_cga_symbol + '_c_prefix'] = ()
+DATA_POINTER_SITES[_cga_symbol + '_retained_suffix'] = tuple(
+    site - 22 for site in _cga_row[5])
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

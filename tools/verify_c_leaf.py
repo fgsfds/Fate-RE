@@ -1930,6 +1930,7 @@ EMPTY_LEVEL_SCRIPTS = {
     for board, raw, count in ((1, 0x430e8, 2), (6, 0x43bd0, 1), (8, 0x43d3a, 18))
     for index in range(count)
 }
+LEAVES['address_cga_two_bit_prefix_'] = (0x9575e, 22)
 EMPTY_GAME_HOOKS = {**EMPTY_LEVEL_SCRIPTS, 'empty_menu_hook_': (0x5ff20, 1)}
 DISABLED_MENU_HOOKS = {'disabled_menu_hook_': (0x5ff21, 3), 'new_game_disabled_': (0x5fce5, 3)}
 LEAVES.update(EMPTY_GAME_HOOKS)
@@ -33463,3 +33464,5 @@ for _ranged in (_one_ranged, _two_ranged, _movement, _destination, _setup, _phys
         _public, _size, _ = _ranged.PUBLICS[_unit]
         LEAVES[_symbol] = (_ranged.ENTRY + 0x25600 + _start, _length)
         LEAF_CODE_SLICES[_symbol] = (_public, _offset, _offset + _length, _size)
+LEAF_CODE_SLICES['address_cga_two_bit_prefix_'] = (
+    'address_cga_mono_pixel_', 0, 22, 126)

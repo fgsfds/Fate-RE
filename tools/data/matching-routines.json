@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13549,
-  "unique_code_bytes": 351830,
+  "routines": 13550,
+  "unique_code_bytes": 351852,
   "le_pointers": 20406,
   "non_routine_code_spans": [
     {
@@ -134202,6 +134202,16 @@
       "loaded_address": "0x700e0",
       "bytes": 126,
       "le_pointers": 8
+    },
+    {
+      "symbol": "address_cga_two_bit_prefix_",
+      "object": "vgapix.obj",
+      "object_sha256": "85b2545b57200e4c73f961eabef53f77ef5e315983bfeb32c5679fb12975f1c9",
+      "sha256": "5a555f72c45c9d36a2c4c6735420926b72bde3298520b4b9063e793d9fe58b3b",
+      "raw_offset": "0x9575e",
+      "loaded_address": "0x7015e",
+      "bytes": 22,
+      "le_pointers": 0
     },
     {
       "symbol": "set_text_video_mode_",

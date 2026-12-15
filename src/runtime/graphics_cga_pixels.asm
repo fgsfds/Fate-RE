@@ -11,14 +11,7 @@ pixel_selector equ 0x2891f0
 pixel_bit_offset equ 0x2891f6
 
 address_cga_two_bit_pixel:
-    push ecx
-    enter 4, 0
-    mov ecx, eax
-    mov word [ebp - 4], dx
-    movsx eax, dx
-    sar eax, 1
-    imul edx, eax, 0x50
-    movsx eax, cx
+    times 22 db 0 ; C address_cga_two_bit_prefix_
     sar eax, 2
     add eax, edx
     test byte [ebp - 4], 1
