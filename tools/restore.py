@@ -109,28 +109,53 @@ def resolve_units(selector):
 
 
 def routine_context(selector):
+    from restoration_batch import historical_choices
     from verify_assembly_suite import ROUTINES, NON_ROUTINE_UNITS
-    mixed = mixed_routine(selector)
-    assembly = [row for row in ROUTINES + NON_ROUTINE_UNITS
-                if row[0].rstrip('_') == selector.rstrip('_')
-                or mixed and row[0] in mixed['assembly_symbols']]
-    try:
-        units = resolve_units(selector)
-    except ValueError:
-        if not assembly:
-            raise
-        units = []
+    selector_stem = Path(selector).stem.rstrip('_')
+    by_assembly = selector.lower().endswith('.asm')
+    mixed = mixed_routine(selector_stem if by_assembly else selector)
+    assembly_scope = None
+    if by_assembly:
+        # A planner source can own scattered remnants, including several different
+        # routines. Use the final physical inventory after C overlaps are removed.
+        source = 'src/' + Path(selector).as_posix().removeprefix('src/')
+        inventory = json.loads((TOOLS / 'data/matching-assembly.json').read_bytes())
+        retained = [r for r in inventory['spans'] if r['source'] == source]
+        if not retained:
+            raise ValueError('No registered assembly spans for ' + source)
+        assembly_scope = dict(source=source, spans=len(retained), bytes=sum(r['bytes'] for r in retained),
+                              first_symbol=retained[0]['symbol'], last_symbol=retained[-1]['symbol'],
+                              first_raw_offset=retained[0]['raw_offset'])
+        retained_symbols = {r['symbol'] for r in retained}
+        assembly = [row for row in ROUTINES + NON_ROUTINE_UNITS if row[0] in retained_symbols]
+        # Surface related C without confusing a basename with an unrelated DOS alias.
+        if mixed and not retained_symbols.intersection(mixed['assembly_symbols']):
+            mixed = None
+        if mixed:
+            units = select_units(load_units(), sorted(mixed['objects']))
+        else:
+            units = [u for u in load_units() if 'src/' + u.source + '.asm' == source]
+    else:
+        assembly = [row for row in ROUTINES + NON_ROUTINE_UNITS
+                    if row[0].rstrip('_') == selector.rstrip('_')
+                    or mixed and row[0] in mixed['assembly_symbols']]
+        try:
+            units = resolve_units(selector)
+        except ValueError:
+            if not assembly:
+                raise
+            units = []
     names = {unit.name for unit in units}
     registered = registrations()
     entries = [(symbol, row) for symbol, row in registered.items() if row['object'] in names]
-    wanted = selector.rstrip('_') + '_'
+    wanted = selector_stem + '_'
     entries.sort(key=lambda item: (item[0] != wanted, item[1]['raw_offset']))
     attempts_path = ROOT / 'docs/C-RESTORATION-ATTEMPTS.md'
     attempts = attempts_path.read_text(encoding='utf-8').splitlines()
     def normalize(text):
-        return text.lower().replace('_', ' ').replace('`', '')
-    terms = normalize(selector.rstrip('_')).split()
-    needles = {normalize(selector.rstrip('_')),
+        return text.lower().replace('_', ' ').replace('-', ' ').replace('`', '')
+    terms = normalize(selector_stem).split()
+    needles = {normalize(selector_stem),
                *(normalize(Path(unit.source).name) for unit in units)}
     if len(terms) >= 3:
         needles.add(' '.join(terms[-2:]))
@@ -146,7 +171,6 @@ def routine_context(selector):
             path = ROOT / 'src' / (unit.source + '.c')
             paths.append(path)
             paths.extend(ROOT / name for name in dependencies(path, staged) if name.endswith('.c'))
-    selector_stem = Path(selector).stem.rstrip('_')
     paths = sorted(dict.fromkeys(paths), key=lambda p: p.stem != selector_stem)
     for path in paths[:4]:
         lines = path.read_text(encoding='latin-1').splitlines()
@@ -157,7 +181,8 @@ def routine_context(selector):
                                  lines=[dict(line=i+1, text=lines[i][:180]) for i in matching]))
     inventory = json.loads((TOOLS / 'data/matching-routines.json').read_text())
     spans = sorted(inventory['spans'], key=lambda row: int(row['raw_offset'], 16))
-    address = (entries[0][1]['raw_offset'] if entries else
+    address = (int(assembly_scope['first_raw_offset'], 16) if assembly_scope else
+               entries[0][1]['raw_offset'] if entries else
                assembly[0][3] + 0x25600 if assembly else 0)
     neighbors = sorted(spans, key=lambda row: abs(int(row['raw_offset'], 16) - address))[:3]
     return dict(
@@ -172,7 +197,10 @@ def routine_context(selector):
                                           in sorted(pointers.items())[:12]})
                   for symbol, source, binary, address, size, pointers in assembly[:2]],
         omitted_routines=max(0, len(entries)-12), source_hints=source_hints,
-        omitted_assembly=max(0, len(assembly)-2),
+        omitted_assembly=max(0, len(assembly)-2), assembly_source=assembly_scope,
+        optional_watcom100a=[dict(symbol=m.symbol, source='src/'+m.unit.source+'.c', object=m.name,
+                                  instruction_bytes=m.instructions, table_bytes=m.prefix, fixture=m.fixture)
+                             for m in historical_choices(selector, names)],
         fixtures=[fixture.script for fixture in fixtures(names)],
         behavior_fixtures=[BEHAVIOR_FIXTURES[name] for name in sorted(names)
                            if name in BEHAVIOR_FIXTURES],
@@ -192,9 +220,8 @@ def verified_reference(path):
 
 def verify_objects(reference, build, names):
     from le_fixups import read_le_fixups
-    from verify_c_leaf import (
-        bind_leaf_details, verify_leaf_relocations, DATA_OFFSETS, CODE_OFFSETS, FUNCTION_ADDRESSES,
-    )
+    from leaf_batch import production_binder
+    from verify_c_leaf import verify_leaf_relocations, DATA_OFFSETS, CODE_OFFSETS, FUNCTION_ADDRESSES
     from verify_c_suite import verify_compiler_groups
     exe = verified_reference(reference)
     pointers = read_le_fixups(exe)['pointers']
@@ -203,6 +230,7 @@ def verify_objects(reference, build, names):
     entries = registrations()
     rows = []
     groups = switch_groups()
+    bind = production_binder(DATA_OFFSETS, FUNCTION_ADDRESSES, CODE_OFFSETS)
     for name in sorted(names):
         blob = (build / (name + '.obj')).read_bytes()
         selected = [(symbol, row) for symbol, row in entries.items() if row['object'] == name]
@@ -222,9 +250,7 @@ def verify_objects(reference, build, names):
             for symbol, row in selected:
                 offset, size = row['raw_offset'], row['bytes']
                 code_refs = {}
-                code, refs = bind_leaf_details(
-                    blob, symbol, DATA_OFFSETS, address=offset-0x25600,
-                    functions=FUNCTION_ADDRESSES, absolute_code=CODE_OFFSETS, code_bindings=code_refs)
+                code, refs = bind(blob, symbol, offset-0x25600, code_refs)
                 expected = exe[offset:offset+size]
                 if code != expected:
                     raise ValueError(code_mismatch(symbol, code, expected, offset-0x25600))
@@ -288,17 +314,19 @@ def targeted(args, names):
     assert_fresh(args.build, build_names)
     if validation_inputs() != snapshot:
         raise ValueError('Sources or validation tools changed during the probe; rerun it')
-    write_json(report_path, dict(
+    report = dict(
         status='passed', mode='targeted', whole_image_verified=False,
         reference_sha256=TARGET_SHA256, routines=rows, fixtures=checks,
         fixtures_requested=args.fixtures, compile=result,
         validation_inputs=snapshot,
-        unit_keys={name: row['key'] for name, row in assert_fresh(args.build, build_names).items()}))
+        unit_keys={name: row['key'] for name, row in assert_fresh(args.build, build_names).items()})
+    write_json(report_path, report)
     print(f'PASS: {len(rows)} exact CODE spans, {len(checks)} fixtures; {report_path}')
     if not checks:
         print('Bytes and LE sites/targets only; '
               + ('no behavioral fixture registered.' if args.fixtures
                  else 'behavioral fixtures skipped (opt in with --fixtures).'))
+    return report
 
 
 def behavior(args):
@@ -331,6 +359,22 @@ def behavior(args):
     print(f'PASS: behavior only; exact bytes/LE sites are NOT qualified. Report: {report}')
 
 
+def whole_build(args):
+    options = ['--resume'] if args.build.exists() and not args.clean else []
+    options.append('--full' if args.full else '--exact')
+    if args.reference:
+        options.extend(('--reference', str(args.reference.resolve())))
+    if args.watcom100a:
+        options.extend(('--watcom100a', str(args.watcom100a.resolve())))
+    if args.smoke:
+        options.append('--smoke')
+    if args.dependencies:
+        options.extend(('--dependencies', str(args.dependencies)))
+    return subprocess.call([
+        sys.executable, str(TOOLS / 'verify_ci_build.py'), '--build', str(args.build),
+        '--jobs', str(args.jobs), *options], cwd=ROOT)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest='command', required=True)
@@ -357,6 +401,14 @@ def main():
     behavioral.add_argument('--seed', type=lambda value: int(value, 0), default=0xFACE)
     behavioral.add_argument('--random-cases', type=int, default=48)
     behavioral.add_argument('--case-file', type=Path)
+    import watcom_sweep
+    sweep = commands.add_parser('sweep', help='Group private whole-unit Watcom candidates and stop on repeats')
+    watcom_sweep.configure(sweep)
+    batch_check = commands.add_parser('batch', help='Accumulate focused checks, then run one full validation')
+    batch_check.add_argument('routines', nargs='*', help='One or more routine or object selectors')
+    batch_check.add_argument('--finish', action='store_true', help='Run all tests on the frozen batch')
+    batch_check.add_argument('--watcom100a', type=Path, help='Include the pinned local historical kit')
+    batch_check.set_defaults(full=True, clean=False, smoke=False, fixtures=True)
     validate = commands.add_parser('validate')
     modes = validate.add_mutually_exclusive_group()
     modes.add_argument('--exact', action='store_true',
@@ -372,7 +424,9 @@ def main():
     for command in (probe, validate):
         command.add_argument('--fixtures', action='store_true',
                              help='Run affected behavioral fixtures with probe/--changed')
-    for command in (probe, validate, behavioral):
+    sweep.add_argument('--build', type=Path, required=True, help='Separate research directory under work/')
+    sweep.add_argument('--reference', type=Path)
+    for command in (probe, validate, behavioral, batch_check):
         command.add_argument('--build', type=Path, default=ROOT / 'work/restoration-build')
         command.add_argument('--reference', type=Path,
                              help='Pinned original or a previously verified FATE.EXE (required for probes)')
@@ -426,6 +480,8 @@ def main():
         args.build = args.build.resolve()
         if args.build.parent != ROOT / 'work' or not re.fullmatch(r'[A-Za-z0-9_-]+', args.build.name):
             raise ValueError('--build must be a named directory directly under work/')
+        if args.command == 'sweep':
+            raise SystemExit(watcom_sweep.run(args))
         if args.command == 'validate' and args.smoke and not args.full:
             raise ValueError('--smoke requires --full')
         if args.command == 'validate' and args.changed and args.watcom100a:
@@ -433,22 +489,15 @@ def main():
         if args.command == 'validate' and not args.changed:
             if args.fixtures:
                 raise ValueError('--fixtures requires probe or validate --changed; use --full for all fixtures')
-            options = ['--resume'] if args.build.exists() and not args.clean else []
-            options.append('--full' if args.full else '--exact')
-            if args.reference:
-                options.extend(('--reference', str(args.reference.resolve())))
-            if args.watcom100a:
-                options.extend(('--watcom100a', str(args.watcom100a.resolve())))
-            if args.smoke:
-                options.append('--smoke')
-            if args.dependencies:
-                options.extend(('--dependencies', str(args.dependencies)))
-            raise SystemExit(subprocess.call([
-                sys.executable, str(TOOLS / 'verify_ci_build.py'), '--build', str(args.build),
-                '--jobs', str(args.jobs), *options], cwd=ROOT))
+            raise SystemExit(whole_build(args))
         if args.reference is None:
             raise ValueError('--reference is required for targeted checks')
         args.reference = args.reference.resolve()
+        if args.command == 'batch':
+            from restoration_batch import batch
+            from verify_ci_build import reference_bytes
+            reference_bytes(args.reference, args.build / 'FATE.EXE')
+            raise SystemExit(batch(args, resolve_units, targeted, whole_build))
         if args.command == 'behavior':
             behavior(args)
             return

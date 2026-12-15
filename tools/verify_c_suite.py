@@ -21,7 +21,8 @@ from verify_c_leaf import (LEAVES, EMPTY_GAME_HOOKS, DISABLED_MENU_HOOKS, DATA_O
                            AUTOMAP_REUSED_LEAVES,
                            CODE_OFFSETS, FUNCTION_ADDRESSES,
                            SPRITE_PATH_BOARDS, WALLSCAN_SHARED_C, WALLSCAN_SHARED_C_SUBSLICES,
-                           bind_leaf_details, verify_leaf_relocations)
+                           verify_leaf_relocations)
+from leaf_batch import production_binder
 
 OBJECT_NAMES = {'__InitRtns': 'crtinit', '__FiniRtns': 'crtfinal', 'free_': 'dosfree', 'processreservedmessage_': 'netinitc', 'getpacket_head_': 'netinitc', 'getpacket_tail_': 'netinitc', 'sendpacket_': 'sendpack', 'netsend_': 'netsend', 'update_gameplay_head_': 'gamup', 'update_gameplay_tail_': 'gamup', 'draw_status_panel_': 'statpan', 'checksum_gameplay_state_': 'gamesum', 'process_gameplay_frame_': 'procfram', 'update_menu_selection_': 'menusel', 'dispatch_actor_update_': 'actdisp', 'update_actor_common_': 'actcomm', 'activate_crush_sector_': 'crushact', 'deletesprite_': 'sprlists', 'loadtables_': 'loadtabl', 'changespritesect_': 'sprchang', 'changespritestat_': 'sprchang', 'animation_prestep_': 'prestep', 'audio_volume_': 'avol', 'move_listed_sprite_': 'movelist', 'actor_angle_normalize_mode_two_three_': 'actcomm', 'actor_angle_normalize_mode_one_three_': 'actcomm', 'actor_angle_normalize_mode_one_six_': 'actcomm', 'netuninitconnection_': 'netuninc', 'convalloc32_': 'convallo', 'uninstallbicomhandlers_': 'uninstbc', 'add_listed_sprite_': 'add', 'insertsprite_': 'insert', 'spawn_template_sprite_': 'spawn', 'getpalookup_': 'pallook', 'netinitconnection_': 'netinitc', 'lookup_type_index_': 'reclook', 'transmaskvline_': 'transcol', 'lookup_record_value_': 'reclook', 'stereoinit_': 'stereo', 'stereoblit_': 'stereo', 'remove_listed_sprite_': 'reclook', 'clippoly4_': 'clippoly', 'clipinsideboxline_': 'clipline', 'clipinsidebox_': 'clbox',
                 'animateoffs_': 'animate', 'getmousevalues_': 'mouse', 'initialize_mouse_': 'mouse',
@@ -8160,13 +8161,12 @@ if __name__ == '__main__':
     verify_compiler_groups(exe, args.directory)
     rows, covered = [], set()
     read_blob = lru_cache(maxsize=None)(lambda name: (args.directory/name).read_bytes())
+    bind = production_binder(DATA_OFFSETS, FUNCTION_ADDRESSES, CODE_OFFSETS)
     for symbol, (offset, size) in sorted(LEAVES.items(), key=lambda item: item[1][0]):
         filename = OBJECT_NAMES.get(symbol, symbol[:-1])+'.obj'
         blob = read_blob(filename)
         code_bindings = {}
-        code, bindings = bind_leaf_details(blob, symbol, DATA_OFFSETS,
-                                            address=offset-0x25600, functions=FUNCTION_ADDRESSES,
-                                            absolute_code=CODE_OFFSETS, code_bindings=code_bindings)
+        code, bindings = bind(blob, symbol, offset-0x25600, code_bindings)
         if code != exe[offset:offset+size]:
             raise ValueError(code_mismatch(symbol, code, exe[offset:offset+size], offset-0x25600))
         verify_leaf_relocations(code, bindings, pointers, offset-0x25600,

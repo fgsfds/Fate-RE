@@ -9,6 +9,7 @@ from check_board_actor_groups import DS, _actor_slice_binder
 from check_encounter_actor import rewrite_fixup
 from check_ripple_stack import mutate_public_byte
 import verify_c_leaf as leaf
+from leaf_batch import production_binder
 
 
 # actbytes.obj with its header and compiler comments stripped. The 21-byte
@@ -31,6 +32,44 @@ TAIL = 'board_actor_batch_test_tail_'
 
 
 class BoardActorBatch(unittest.TestCase):
+    def test_production_reuse_is_local_to_a_single_pass_and_object(self):
+        values = dict(DATA)
+        expected = leaf.bind_leaf_details(OBJECT, SYMBOL, values, address=ADDRESS, code_bindings={})
+        altered = mutate_public_byte(OBJECT, PUBLIC, SIZE - 1)
+        with patch.object(actor, 'verify_context', wraps=actor.verify_context) as guard:
+            bind = production_binder(values, {}, {})
+            output = bind(OBJECT, SYMBOL, ADDRESS, {})
+            self.assertEqual(output, expected)
+            output[1].clear()
+            values['_actor_board'] += 1
+            self.assertEqual(bind(OBJECT, SYMBOL, ADDRESS + 4096, {}), expected)
+            guard.assert_called_once_with(OBJECT, PUBLIC)
+            with self.assertRaisesRegex(ValueError, 'complete context digest'):
+                bind(altered, SYMBOL, ADDRESS, {})
+            later = production_binder(values, {}, {})
+            self.assertNotEqual(later(OBJECT, SYMBOL, ADDRESS, {}), expected)
+            self.assertEqual(guard.call_count, 3)
+            with patch.dict(CONTEXT['addends'], {'5': 1}), self.assertRaisesRegex(ValueError, 'addends'):
+                production_binder(DATA, {}, {})(OBJECT, SYMBOL, ADDRESS, {})
+
+    def test_production_rejects_stale_fields_and_conflicting_classes(self):
+        bind = production_binder(DATA, {}, {})
+        bind(OBJECT, SYMBOL, ADDRESS, {})
+        with self.assertRaisesRegex(ValueError, 'stale metadata'):
+            bind(OBJECT, SYMBOL, ADDRESS, {5: 1})
+        with self.assertRaisesRegex(ValueError, 'Ambiguous absolute DATA/CODE'):
+            production_binder(DATA, {}, {'_actor_enabled': 1})(OBJECT, SYMBOL, ADDRESS, {})
+
+    def test_production_fallback_preserves_address_and_symbol_tables(self):
+        functions = {'callee_': 0x12345}
+        code = {'table_': 0x2000}
+        fields = {}
+        bind = production_binder(DATA, functions, code)
+        with patch.object(leaf, 'bind_leaf_details', return_value=(b'ordinary', {})) as full:
+            self.assertEqual(bind(OBJECT, 'other_', ADDRESS, fields), full.return_value)
+            full.assert_called_once_with(OBJECT, 'other_', DATA, address=ADDRESS,
+                                         functions=functions, absolute_code=code, code_bindings=fields)
+
     def test_raw_and_loaded_slices_use_one_full_validation_each(self):
         slices = ((SYMBOL, ADDRESS), (TAIL, ADDRESS + 10))
         with patch.dict(leaf.LEAF_CODE_SLICES, {TAIL: (PUBLIC, 10, 20, SIZE)}):

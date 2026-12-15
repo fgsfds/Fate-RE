@@ -5,8 +5,12 @@
   `python tools/restore.py context <routine>`. Keep probes and logs in ignored work/.
 - Follow the [build workflow](docs/RESTORATION-WORKFLOW.md). Serialize pinned
   windowless DOSBox launches in this checkout. Skip gameplay smoke.
+- [Plan a batch](docs/RESTORATION-WORKFLOW.md#plan-a-batch) across Fate and Build.
+  Try whole units first. Use `restore.py batch` for focused checks and
+  `batch --finish` for full validation. Group plugin fixes by checkpoint.
 - Prefer readable C. Require exact bytes and LE sites, classes and targets.
-  Run `python tools/restore.py validate --build work/<batch>` on frozen inputs.
+  Freeze inputs before acceptance. For a single exact check use
+  `python tools/restore.py validate --build work/<batch>`.
   Report [inline assembly separately](docs/RECONSTRUCTION.md#inline-assembly-audit).
   Preserve source attribution and licenses.
 - Apply the [binary dependency policy](docs/BINARY-DEPENDENCIES.md).

@@ -8,7 +8,8 @@ from pathlib import Path
 from compare_exe import TARGET_SHA256
 from graphics_font_dependency import GRAPH_LIBRARY, load_fonts
 from match_objects import read_object
-from verify_c_leaf import CODE_OFFSETS, DATA_OFFSETS, FUNCTION_ADDRESSES, bind_leaf_details
+from verify_c_leaf import CODE_OFFSETS, DATA_OFFSETS, FUNCTION_ADDRESSES
+from leaf_batch import production_binder
 from verify_cache_unit import verify_unit_layout
 from verify_network_defaults import SCALARS, verify_object
 from restoration_registry import switch_groups
@@ -64,6 +65,7 @@ def code_images(objects, binaries, *, exclude_offsets=()):
             read_blob(binaries / row['binary']), row, 'sha256')
     groups = switch_groups()
     bound_groups = {}
+    bind = production_binder(DATA_OFFSETS, FUNCTION_ADDRESSES, CODE_OFFSETS)
     for row in read_inventory('matching-routines'):
         address = int(row['raw_offset'], 16)
         name = row['object']
@@ -82,9 +84,7 @@ def code_images(objects, binaries, *, exclude_offsets=()):
             local = address - CODE_RAW - (base - 0x10000)
             payload = code[local:local + row['bytes']]
         else:
-            payload, _ = bind_leaf_details(blob, row['symbol'], DATA_OFFSETS,
-                                           address=address - 0x25600, functions=FUNCTION_ADDRESSES,
-                                           absolute_code=CODE_OFFSETS, code_bindings={})
+            payload, _ = bind(blob, row['symbol'], address - 0x25600, {})
         if len(payload) != row['bytes'] or digest(payload) != row['sha256']:
             raise ValueError(f'Verified CODE span differs in {name} at {address:#x}')
         yield address, payload

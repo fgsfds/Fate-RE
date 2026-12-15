@@ -89,6 +89,82 @@ loop. It checks changed compiler units, not all assembler/tool changes. Both
 focused modes run fixtures only with `--fixtures`. Inspect the first failure and
 keep full logs in scratch.
 
+## Plan a batch
+
+Select work from a [measured component inventory](BINARY-DEPENDENCIES.md#component-inventory).
+Use the latest verified build and its paired marker report. Include `--watcom100a`
+only for an accepted second image. Without it, the queue describes the bundled
+build and can include routines already restored under the historical compiler.
+Use your active plugin path for `$rekit` (2.5.45 or later).
+
+```powershell
+$rekit = "$HOME/.codex/plugins/cache/decomp-tools/matching-decomp/2.5.45/scripts/rekit.py"
+python tools/component_inventory.py work/restoration-build --markers work/inline-final.json --watcom100a --output work/measured-components.json
+python $rekit plan work/reference.exe work/measured-components.json --step "review for C restoration" --lane Fate --lane Build --minutes 26 --gap-seconds 10 --limit 8
+python tools/restore.py context src/engine/nextpage.asm
+python tools/restore.py context nextpage_ --reference work/reference.exe --dependencies work/deps
+```
+
+Keep Fate as the first choice. Review a [large Build unit](BUILD-SOURCE-REFERENCES.md#whole-unit-controls)
+alongside it when further variants stop improving the game code. The queue
+alternates components, counts only eligible assembly instructions and assumes
+a whole-unit trial unless an estimate specifies a partial trial. The
+26-minute budget uses 12 gains in measured compiler instructions over
+311 elapsed minutes from `9c8a99d4` to `c522962f`. Ten seconds per extra
+range is an adjustable review allowance. These are planning assumptions. The
+default rates are ceilings. The first eligible offset can be inside a function.
+Confirm full bounds from public symbols or a verified enclosing routine.
+Use the queued source path with `context` to see retained spans, existing C
+with the same path stem, registered mixed routines and previous trials.
+Use a specific symbol for `--reference` and Ghidra exports.
+
+For measured estimates, add `--estimates work/costs.json` to the plan command.
+For example, a source with 707 eligible bytes and 501 promising probe
+bytes could use
+`{"src/fate/mouse_held_sprite.asm":{"minutes":30,"expected_bytes":501,"scope":"partial"}}`.
+An explicit time replaces the default and gap allowance. Partial trials
+follow whole-unit trials. Set expected bytes to zero to defer a source. Edit
+scratch estimates as evidence changes. Recheck ownership after acceptance.
+
+### Bound compiler searches
+
+Use one source family per sweep. Start with the complete function under
+the likely compiler and the bundled control. Test a partial placement only
+after investigating the remaining whole-function mismatch. These commands
+use the trusted local plugin for research. Normal builds have no plugin dependency.
+
+```powershell
+python tools/restore.py sweep src/fate/collect_input.c --build work/input-search --rekit $rekit --watcom100a work/historical-kit --reference work/reference.exe --symbol collect_input_ --raw-offset 0x52b1a --size 3097
+python tools/restore.py sweep src/engine/wallmost_clip.c --build work/clip-search --rekit $rekit --watcom100a work/historical-kit --control work/restoration-build/wallclip.obj
+python tools/restore.py sweep work/variants --build work/variant-search --rekit $rekit --chunk 16 --patience 32
+python $rekit omf-groups work/previous-objects --segment CODE --summary
+```
+
+- Supply trusted, self-contained C files or flat directories, control first.
+  Keep sources with includes or time macros in the registered build. Use one
+  flag string per run. Without the optional kit, only 10.5 runs.
+- The driver deduplicates source contents before compiling. It pins each
+  compiler, runner, flags, driver, source and staged name and checks cached
+  source, object and log hashes. Each windowless batch exits before the next.
+- Only one representative per CODE byte sequence, public layout and ordered
+  fixup set is scored per profile. The executable check expects one complete
+  public at offset zero and verifies LE sites, classes and targets when the
+  length matches. The OMF control compares the CODE segment only. Neither
+  comparison qualifies production or proves source quality.
+- Check `sweep.json` for representatives, source paths, cache hits and
+  unvisited input hashes. After a chunk ends with at least the requested
+  number of consecutive repeated outputs, that compiler stops and the next
+  profile still runs. A stopped sweep exits 1. Check the report and change
+  the hypothesis or rerun with `--patience 0` for exhaustive coverage.
+  Keep search directories separate from validation directories.
+
+In a 123-source Watcom 10.5 trial, `--chunk 8 --patience 12` stopped after
+24 inputs with six distinct CODE results. An exhaustive resume reused all
+24 objects and found another 12 distinct outputs. Repeating the complete
+trial needed zero launches. The 10.0a control also had 18 groups, yet all
+123 typed CODE results differed between compilers. Compare actual outputs
+within each profile. Disable early stopping when ruling out a hypothesis.
+
 ## Ghidra tools
 
 Prefer the [ghidra-bundle](https://github.com/felipe-dos-santos81/ghidra-bundle)
@@ -208,6 +284,45 @@ python tools/verify_c_suite.py <verified.exe> work/<batch> --output work/<batch>
 python tools/verify_assembly_suite.py <verified.exe> work/<batch>/asm work/<batch>/c.json --output work/<batch>/assembly.json
 ```
 
+### Check several changes together
+
+Use the same build directory and reference throughout a batch. Each focused
+command rechecks the union of selected units and runs their registered
+fixtures once per command. With the kit, selecting a replaced bundled object
+also checks its historical replacement. Use a historical object name such
+as `inp100` to check that module directly. For a bundled-only run, omit
+`--watcom100a` and historical-only names throughout.
+
+```powershell
+$common = @('--build', 'work/restoration-build', '--reference', 'work/reference.exe', '--jobs', '6', '--watcom100a', 'work/historical-kit')
+python tools/restore.py batch numboard wallclip @common
+python tools/restore.py batch heldspr heldbtn inp100 @common
+```
+
+Each link, C verification or focused check uses a fresh [binder](../tools/leaf_batch.py).
+For eligible single-public actor objects it validates the complete object
+once, then selects ranges from the same bound bytes. The shortcut is limited
+to address-independent DATA fixups. A changed blob needs fresh validation.
+Slice boundaries, individual hashes or reference bytes and placement-specific
+LE checks still apply. Test new cases against the ordinary binder as in the
+[actor batch tests](../tools/tests/test_board_actor_batch.py).
+
+Fix a failed check before adding more work. If registration or coverage
+changed, compile and refresh inventories as shown above. Freeze sources,
+registries and tools. Finish once at the checkpoint without listing selectors.
+
+```powershell
+python tools/restore.py batch --finish @common
+python tools/restore.py doctor --build work/restoration-build
+```
+
+Only a successful full validation closes the batch. Inspect the receipt
+and rerun the failed step if interrupted. The next selection after closure
+starts a new batch. A focused result never establishes whole-image coverage.
+Group reusable plugin fixes into one tested release per checkpoint. Record
+the installed version with the research results. Keep the game build and CI
+independent of the plugin.
+
 ### Mode X diagnostic builds
 
 The standard marker staging command also builds `sxbyte.obj` and
@@ -231,9 +346,11 @@ the first data write and a shared return.
 
 - `build-provenance.json`: identities, input/output hashes and cache decisions.
 - `stages.json` and `logs/`: commands, diagnostics and timings.
+- `batch-validation.json` records pending, focused or closed status and the final validation hash on closure.
+- `sweep.json` records research comparisons and unvisited inputs separately for each compiler.
 - `targeted-validation.json`: focused scope only.
 - `behavior-validation.json` / `behavior-failure.json`: nonexact results/replay input.
 - `validation.json`: completed exact/full scope; check freshness before reuse.
 - `engine.bat`: complete compiler plan, even after a focused probe.
 
-Follow the [documentation rules](../AGENTS.md#documentation-rules) when saving findings.
+Follow the [project instructions](../AGENTS.md) when saving findings.

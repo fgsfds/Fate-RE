@@ -33,6 +33,53 @@ The raster readme calls `A.C` a nonexact C port of `A.ASM`: four-column variants
 are omitted, and its ksqrt/krecip can desynchronize demos/network games.
 Use it to understand behavior, not as a drop-in replacement.
 
+## Whole-unit controls
+
+For the [historical Build objects](BINARY-DEPENDENCIES.md#direct-use-of-build-objects),
+use the unmodified Witchaven II `ENGINE.OBJ` with SHA-256
+`42559c74a9cd3bc22e11e6e123f3c72ac345326b66076250eab9c1915e4d8561`.
+The following samples start at public CODE offsets plus `0x4380a` and end
+at the next public. Each extent can include private routines and shared
+continuations. Every byte outside OMF fixup fields agreed with Fate in
+these five samples. Absolute fixup sites also agree with the LE site sets.
+Check binding classes and targets before claiming an exact match.
+
+| Public | Loaded start | Extent in bytes | Assembly instruction bytes left | OMF fixups | LE sites |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `nextpage_` | 0x4b496 | 1,655 | 1,655 | 109 | 100 |
+| `drawsprite_` | 0x4d6ca | 11,175 | 1,719 | 596 | 582 |
+| `hitscan_` | 0x50f15 | 4,268 | 1,091 | 40 | 35 |
+| `dorotatesprite_` | 0x573ac | 7,561 | 1,288 | 340 | 275 |
+| `drawmapview_` | 0x59d2c | 5,380 | 1,071 | 301 | 289 |
+
+Remaining bytes use the measured 10.0a build at `c522962f` and count
+inline assembly. It accounts for 36 bytes in `drawmapview_`. Prefer a whole
+`nextpage_` trial first. It has one contiguous range. The larger
+`drawsprite_` already has 9,456 bytes of C and its remaining assembly is
+spread across 387 ranges. Remeasure when owners change.
+
+For [nextpage](../src/engine/nextpage.asm), compare `_TEXT+0x7c8c` through
+the byte before `loadtile_` at `_TEXT+0x8303` with raw offset `0x70a96`.
+Lines 2264–2358 of the pinned Vanilla Duke `ENGINE.C` above describe two
+permanent sprite passes around presentation, the 350/480 page offsets,
+cache aging and frame bookkeeping. Check Fate's video dispatch and hardware
+waits independently. The epilogue jumps to `restore_ebp_edi_esi_edx_ecx_ebx`.
+Preserve that frame contract and the symbolic port operations. Keep the
+external object in scratch as a comparison control.
+
+The other nine `nextpage_` fixups are relative calls. Decoding each call
+in Fate gives the following targets for the historical external names.
+Use these when checking the compiler's symbolic calls.
+
+| OMF external | Target in Fate | Calls |
+| --- | ---: | ---: |
+| `stereoblit_` | 0x59b58 | 1 |
+| `dorotatesprite_` | 0x573ac | 2 |
+| `faketimerhandler_` | 0x31ec4 | 3 |
+| `setvisualpage_` | 0x44220 | 1 |
+| `setactivepage_` | 0x4417c | 1 |
+| `agecache_` | 0x40f2d | 1 |
+
 ## Networking and packet provenance
 
 [commercial-game-sources/duke_nukem_3d](https://github.com/commercial-game-sources/duke_nukem_3d),

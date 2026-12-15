@@ -138,10 +138,10 @@ def stage_compiler(kit, stage):
     return pins
 
 
-def compile_modules(kit, stage):
+def compile_modules(kit, stage, modules=MODULES):
     pins = stage_compiler(kit, stage)
     rows = {}
-    for module in MODULES:
+    for module in modules:
         unit = module.unit
         source = ROOT / 'src' / (unit.source + '.c')
         staged = stage / unit.filename
@@ -153,8 +153,8 @@ def compile_modules(kit, stage):
             raise ValueError(f'Review {source} dependencies or inline instructions')
         rows[module.name] = dict(source=source.relative_to(ROOT).as_posix(), source_sha256=digest(staged),
                                  command=unit.command)
-    run_compiler_batch(stage, [m.unit for m in MODULES], TOOLS / 'inputs/dosbox/DOSBox.exe')
-    for module in MODULES:
+    run_compiler_batch(stage, [m.unit for m in modules], TOOLS / 'inputs/dosbox/DOSBox.exe')
+    for module in modules:
         log = (stage / (module.unit.name + '.log')).read_text(encoding='ascii')
         if 'Version 10.0a' not in log or not re.search(r',\s*0 errors', log) or 'Error!' in log:
             raise ValueError(f'Compiler diagnostics for {module.name}: {log[-512:]}')
@@ -222,6 +222,22 @@ def inventory_modules(build):
         alternatives[m] = m.bind((out / m.name).read_bytes())
     verify((out / 'FATE.EXE').read_bytes(), alternatives, report['modules'])
     return MODULES
+
+
+def probe_modules(reference, kit, modules):
+    """Test selected complete historical objects without replacing either executable."""
+    from importlib import import_module
+    from verify_ci_build import verify_inputs
+    verify_inputs()
+    with TemporaryDirectory(prefix='probe100-', dir=ROOT / 'work') as tmp:
+        stage = Path(tmp)
+        rows = compile_modules(kit, stage, modules)['modules']
+        objects = {m: (stage / m.name).read_bytes() for m in modules}
+        verify(reference.read_bytes(), {m: m.bind(blob) for m, blob in objects.items()}, rows)
+        for m, blob in objects.items():
+            import_module(m.fixture).check_generated(m, blob)
+            rows[m.name]['fixture'] = m.fixture
+        return rows
 
 
 def rebuild(build, kit, fixtures):
