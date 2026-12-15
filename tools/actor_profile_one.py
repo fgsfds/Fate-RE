@@ -13,6 +13,7 @@ SPANS = (
     ('reaction', 0x04f, 0x04f, 162),
     ('distance', 0x0f6, 0x0f6, 136),
     ('angle_wrap', 0x19d, 0x199, 39),
+    ('close_attack_range', 0x1c4, 0x1c0, 17),
     ('attack_age', 0x1d5, 0x1d1, 23),
     ('impact', 0x212, 0x20e, 238),
     ('last_walk_step', 0x3ac, 0x3aa, 17),

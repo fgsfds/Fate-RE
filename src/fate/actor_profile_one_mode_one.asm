@@ -53,10 +53,7 @@ update_actor_profile_one_mode_one:
 
 .check_close_attack:
     times 26 db 0 ; C angle_wrap
-    jl near .check_walk_range
-    add edx, 0x46
-    cmp esi, edx
-    jg near .check_walk_range
+    times 17 db 0 ; C close_attack_range
     times 23 db 0 ; C attack_age
     jg short .check_last_attack_frame
     cmp word [force_attack_frame], 0

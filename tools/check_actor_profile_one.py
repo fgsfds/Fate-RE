@@ -76,7 +76,7 @@ def check(executable, build):
         verify_leaf_relocations(part, fields, pointers, address)
         nbytes += size
         nsites += len(fields)
-    assert (nbytes, nsites) == (1947, 129)
+    assert (nbytes, nsites) == (1971, 130)
     count = 0
     reference = fixture.execute(memory, original, BASE, cases)
     trial = fixture.execute(memory, bytes(candidate), BASE, cases)
