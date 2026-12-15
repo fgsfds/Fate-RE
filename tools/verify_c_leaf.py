@@ -33365,12 +33365,19 @@ for _symbol, _address, _length, _path, _skip in _goal.placements():
     LEAF_CODE_SLICES[_symbol] = (_public, _skip, _skip + _length, _goal.EXTENTS[_path])
 
 import sector_activation as _activation
+import inventory_panel_epilogue as _inventory_epilogue
 for _public, _size, _digest in _activation.PUBLICS.values():
     LEAF_CONTEXT_SHA256[_public] = _digest
 for _symbol, _unit, _start, _end in _activation.placements():
     _public, _size, _ = _activation.PUBLICS[_unit]
     LEAVES[_symbol] = (_activation.ENTRY + 0x25600 + _start, _end - _start)
     LEAF_CODE_SLICES[_symbol] = (_public, _start, _end, _size)
+LEAVES[_inventory_epilogue.SYMBOL] = (
+    _inventory_epilogue.RAW_OFFSET, _inventory_epilogue.SIZE)
+LEAF_CODE_SLICES[_inventory_epilogue.SYMBOL] = (
+    _inventory_epilogue.PUBLIC, _inventory_epilogue.OBJECT_OFFSET,
+    _inventory_epilogue.OBJECT_OFFSET + _inventory_epilogue.SIZE,
+    _inventory_epilogue.PUBLIC_SIZE)
 
 import actor_profile_one as _actor_one
 import actor_profile_one_sidestep as _actor_sidestep

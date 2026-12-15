@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13541,
-  "unique_code_bytes": 351483,
+  "routines": 13542,
+  "unique_code_bytes": 351493,
   "le_pointers": 20406,
   "non_routine_code_spans": [
     {
@@ -2118,6 +2118,16 @@
       "loaded_address": "0x11e29",
       "bytes": 43,
       "le_pointers": 2
+    },
+    {
+      "symbol": "inventory_panel_c_epilogue_",
+      "object": "actsect.obj",
+      "object_sha256": "40f900712676758570c08ae69354a20ba8a1ed75d816ebbe4f819eeb1bf3502a",
+      "sha256": "cc815abf7fbe0fddcce77256a37d137de4b1f4d6c2ab8f1f141d186eb0a0238b",
+      "raw_offset": "0x37454",
+      "loaded_address": "0x11e54",
+      "bytes": 10,
+      "le_pointers": 0
     },
     {
       "symbol": "update_sector_panning_",

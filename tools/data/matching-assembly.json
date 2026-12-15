@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3471,
-  "unique_code_bytes": 63156,
+  "routines": 3470,
+  "unique_code_bytes": 63146,
   "le_pointers": 2143,
   "non_routine_code_spans": [
     {
@@ -6836,18 +6836,6 @@
       "loaded_address": "0x11dc7",
       "public_entry": "0x11dc7",
       "binary_offset": 252,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "inventory_panel_asm_11e54",
-      "source": "src/fate/inventory_panel.asm",
-      "binary": "inventory_panel.bin",
-      "sha256": "cc815abf7fbe0fddcce77256a37d137de4b1f4d6c2ab8f1f141d186eb0a0238b",
-      "bytes": 10,
-      "raw_offset": "0x37454",
-      "loaded_address": "0x11e54",
-      "public_entry": "0x11e54",
-      "binary_offset": 254,
       "le_pointers": 0
     },
     {

@@ -280,11 +280,4 @@ section .keep_11dc7 align=1 vstart=0x11dc7 follows=.keep_11dae
     jmp short .clear_held_item
 
 section .keep_11e54 align=1 vstart=0x11e54 follows=.keep_11dc7
-    add esp, 0x38
-    pop ebp
-    pop edi
-    pop esi
-    pop edx
-    pop ecx
-    pop ebx
-    ret
+    times 10 db 0 ; C inventory_panel_c_epilogue

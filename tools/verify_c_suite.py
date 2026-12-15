@@ -8155,6 +8155,8 @@ for _ranged in (_one_ranged, _two_ranged, _movement, _destination, _setup, _phys
         OBJECT_NAMES[_symbol] = _unit
 
 import sector_activation as _activation
+import inventory_panel_epilogue as _inventory_epilogue
+OBJECT_NAMES[_inventory_epilogue.SYMBOL] = _inventory_epilogue.OBJECT
 for _unit, (_public, _size, _) in _activation.PUBLICS.items():
     GROUPS[_unit] = (_size, ())
     COMPILER_GROUP_PUBLIC_LAYOUTS[_unit] = ((_public, 0),)

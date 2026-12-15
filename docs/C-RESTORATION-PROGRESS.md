@@ -4,17 +4,19 @@ The 741,347-byte executable remains byte-identical to the pinned image, includin
 
 | CODE attribution | Bundled 10.5 | With local 10.0a modules |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 331,100 (79.853%) | 334,522 (80.678%) |
+| Compiler-generated instructions | 331,110 (79.855%) | 334,532 (80.680%) |
 | Inline assembly in C objects | 18,758 (4.524%) | 18,731 (4.517%) |
-| Standalone assembly, tables and alignment | 63,156 (15.232%) | 60,110 (14.497%) |
+| Standalone assembly, tables and alignment | 63,146 (15.229%) | 60,100 (14.495%) |
 | Unattributed tables and C bytes | 1,625 (0.392%) | 1,276 (0.308%) |
-| **Assembly including inline and tables** | **81,914 (19.755%)** | **78,841 (19.014%)** |
+| **Assembly including inline and tables** | **81,904 (19.753%)** | **78,831 (19.012%)** |
 
-Both columns account for the same 414,639 CODE bytes. The bundled C inventory has 13,541 placements covering 351,483 bytes (84.77%). Its fresh marker audit measured 13,521 routines and left 688 bytes across 15 routines unresolved; 937 additional bytes are compiler tables. The optional 10.0a figures carry forward its last audit and subtract both verified `nextpage_` C slices, the two line-renderer slices and three profile-one slices from assembly. Treating all unattributed bytes as assembly gives conservative remainders of 83,539 bytes (20.147%) and 80,117 bytes (19.322%).
+Both columns account for the same 414,639 CODE bytes. The bundled C inventory has 13,542 placements covering 351,493 bytes (84.77%). Its fresh marker audit measured 13,521 routines and left 688 bytes across 15 routines unresolved; 937 additional bytes are compiler tables. The optional 10.0a figures carry forward its last audit and subtract both verified `nextpage_` C slices, the two line-renderer slices, three profile-one slices and the inventory-panel epilogue from assembly. Treating all unattributed bytes as assembly gives conservative remainders of 83,529 bytes (20.145%) and 80,107 bytes (19.320%).
 
 The planar line renderer now supplies 74 bytes of `dispatch_device_line` from C, up from 62. The five-byte positive-X branch/load and seven-byte `movsx` load of `screen_pixel_shift` compile exactly at their linked addresses; the latter retains its LE relocation. The remaining assembly is split around these C spans, preserving exact bytes and relocations in both compiler builds and the full executable.
 
 The profile-one movement routine now supplies C for the 17-byte close-attack range checks and branches, the seven-byte sprite-tile store and a 13-byte sidestep transform. The comparison and transform slices have no relocations; their relative branches keep the original destinations. The store's `_sprite` relocation resolves to the original address. The following two-byte `xor eax,eax` remains assembly.
+
+The inventory-panel return now uses a ten-byte C-generated epilogue from the existing sector-activation object. Both routines save the same six registers and reserve 0x38 stack bytes; the epilogue contains no relocations.
 
 The held-sprite routine now supplies one additional 30-byte C slice for the Z-range argument loads and call. It is compiled as an isolated helper so the previously accepted `heldspr.obj` sections and source remain unchanged. The target slice's four sprite relocations and relative call match exactly.
 
@@ -24,7 +26,7 @@ The [component inventory](BINARY-DEPENDENCIES.md#component-inventory) groups the
 
 | Assembly work | Bundled 10.5 | With local 10.0a modules |
 | --- | ---: | ---: |
-| Review Fate code for C restoration | 9,906 | 6,830 |
+| Review Fate code for C restoration | 9,896 | 6,820 |
 | Review Build C-origin modules for source restoration | 27,444 | 27,444 |
 | Qualify historical library members | 15,538 | 15,538 |
 | Identify the provider before rewriting | 17,122 | 17,122 |
