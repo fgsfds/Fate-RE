@@ -32,6 +32,7 @@ SPANS = (
     ('attack_height', 0x8b9, 0x8b7, 32),
     ('attack_roll', 0x8df, 0x8dd, 13),
     ('grab', 0x8f6, 0x8f2, 39),
+    ('grab_sprite_tile_store', 0x91d, 0x91b, 7),
     ('strikes', 0x926, 0x922, 208),
 )
 

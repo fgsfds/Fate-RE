@@ -272,7 +272,7 @@ update_actor_profile_one_mode_one:
     movsx eax, word [esp + 0x14]
     cmp eax, 0x3c
     times 39 db 0 ; C grab
-    mov word [edx + sprite_tile], di
+    times 7 db 0 ; C grab_sprite_tile_store
     xor eax, eax
     times 39 db 0 ; C strikes
 

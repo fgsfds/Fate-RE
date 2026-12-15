@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13538,
-  "unique_code_bytes": 351446,
-  "le_pointers": 20405,
+  "routines": 13539,
+  "unique_code_bytes": 351453,
+  "le_pointers": 20406,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -5068,6 +5068,16 @@
       "loaded_address": "0x15d07",
       "bytes": 39,
       "le_pointers": 2
+    },
+    {
+      "symbol": "profile_one_grab_sprite_tile_store_",
+      "object": "act1m1.obj",
+      "object_sha256": "dd2fbf0e84a6115c0f708ec0a386fb7ab46ebfac1382917aedfd1c64b5c23102",
+      "sha256": "32bca2fcdda6d70fd59e2bd7a23a04d8157aa0321b375038708e8526b36bcd07",
+      "raw_offset": "0x3b32e",
+      "loaded_address": "0x15d2e",
+      "bytes": 7,
+      "le_pointers": 1
     },
     {
       "symbol": "profile_one_strikes_",
