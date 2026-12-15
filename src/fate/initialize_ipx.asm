@@ -36,17 +36,10 @@ frame_state_18fe0c equ 0x18fe0c
 frame_state_18fe30 equ 0x18fe30
 
 initialize_ipx:
-    push ebx
-    push ecx
-    push edx
-    push esi
-    push ebp
-    mov eax, 0x1e8
-    cmp dword [eax], 0x0
-    jnz short .branch_416ad
-
+    times 15 db 0 ; C ipx_missing_driver_guard_ prologue and conditional
 .branch_416a3:
-    mov eax, 0xffffffff
+    times 5 db 0 ; C failure value
+    ; The C slice stops before the relative jump so its target stays local here.
     jmp near .branch_41a3f
 
 .branch_416ad:

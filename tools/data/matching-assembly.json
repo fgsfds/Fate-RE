@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 3473,
-  "unique_code_bytes": 62880,
+  "unique_code_bytes": 62860,
   "le_pointers": 2143,
   "non_routine_code_spans": [
     {
@@ -43283,15 +43283,15 @@
       "le_pointers": 1
     },
     {
-      "symbol": "initialize_ipx_retained_0",
+      "symbol": "initialize_ipx_retained_14",
       "source": "src/fate/initialize_ipx.asm",
       "binary": "initialize_ipx.bin",
-      "sha256": "117330fffc492e1225d9d71398ca369824546db17ba4cc39780ab88255422710",
-      "bytes": 50,
-      "raw_offset": "0x66c94",
-      "loaded_address": "0x41694",
-      "public_entry": "0x41694",
-      "binary_offset": 0,
+      "sha256": "634429776c5d719ae6932cbf1f734ed487d057f70942e91b94299aca9085b1e9",
+      "bytes": 30,
+      "raw_offset": "0x66ca8",
+      "loaded_address": "0x416a8",
+      "public_entry": "0x416a8",
+      "binary_offset": 20,
       "le_pointers": 0
     },
     {

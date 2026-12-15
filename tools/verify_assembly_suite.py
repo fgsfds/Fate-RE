@@ -6795,7 +6795,7 @@ ROUTINES.remove(_ipx_original)
 _ipx_name, _ipx_source, _ipx_file, _ipx_base, _ipx_size, _ipx_fields = _ipx_original
 _ipx_offset, _ipx_group = GROUP_SLICES.pop(_ipx_name, (0, _ipx_size))
 _ipx_data = DATA_POINTER_SITES.pop(_ipx_name, tuple(_ipx_fields))
-_ipx_retained = ((0, 0x32), (0xf2, 0x1af), (0x1d0, 0x1da),
+_ipx_retained = ((0x14, 0x32), (0xf2, 0x1af), (0x1d0, 0x1da),
                  (0x2e3, 0x2f7), (0x3ab, 0x3b1))
 if (_ipx_base, _ipx_size, _ipx_offset, _ipx_group) != (0x41694, 945, 0, 945):
     raise ValueError('Unexpected IPX assembly extent')

@@ -315,7 +315,10 @@ before repeating a matrix.
 - **`collect_input_`** matches completely under 10.0a in
   [one C function](../src/fate/collect_input.c). Volatile key reads,
   signed mouse masks and separate horizontal, vertical and button assignments
-  recover the original ordering. The same source differs under 10.5.
+  recover the original ordering. A fresh whole-function 10.5 compile emitted
+  3,043 bytes against the 3,097-byte target and differed in 2,835 byte positions.
+  Keep the split 10.5 implementation unless a specific code-generation
+  hypothesis recovers exact spans.
   Keep the five bundled C contexts and their assembly until a complete
   replacement passes the [input fixture](../tools/check_collect_input.py).
 - **Counted effect:** /3r /s /or /oa reorders seven-argument motion staging and
