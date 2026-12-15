@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3472,
-  "unique_code_bytes": 62909,
+  "routines": 3473,
+  "unique_code_bytes": 62880,
   "le_pointers": 2143,
   "non_routine_code_spans": [
     {
@@ -3683,16 +3683,28 @@
       "le_pointers": 6
     },
     {
-      "symbol": "sbrk_",
+      "symbol": "sbrk_prefix",
       "source": "src/runtime/dos_break.asm",
       "binary": "dos_break.bin",
-      "sha256": "7dd69b2b8a17bc21c0964f14aa3cede0853ad514ad072e9e8b20bedd34462375",
-      "bytes": 191,
+      "sha256": "f030a8ab7c6a7cf9eaf167a678e6a4c44eb6c02d830df7f53bc997b6e153beac",
+      "bytes": 69,
       "raw_offset": "0x90569",
       "loaded_address": "0x6af69",
       "public_entry": "0x6af69",
       "binary_offset": 0,
-      "le_pointers": 6
+      "le_pointers": 4
+    },
+    {
+      "symbol": "sbrk_suffix",
+      "source": "src/runtime/dos_break.asm",
+      "binary": "dos_break.bin",
+      "sha256": "a3297c898cb64b60bf430cecbf0c2abce22d67e7f2b989c3f1f624a795910824",
+      "bytes": 93,
+      "raw_offset": "0x905cb",
+      "loaded_address": "0x6afcb",
+      "public_entry": "0x6afcb",
+      "binary_offset": 98,
+      "le_pointers": 2
     },
     {
       "symbol": "evaluate_polynomial",

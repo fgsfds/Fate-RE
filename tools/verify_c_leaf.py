@@ -1575,6 +1575,8 @@ LEAVES.update({
     'configure_other_text_font_bios_setup_': (0x968bc, 52),
     # The row mover uses the same compiler-emitted far-copy kernel.
     'move_text_rows_far_copy_': (0x94f80, 25),
+    # Reuse the DPMI allocation core inside the C heap allocator.
+    'sbrk_dpmi_allocation_slice_': (0x905ae, 29),
     'get_background_color_': (0x947b9, 6),
     'set_background_color_': (0x947bf, 109),
     'flatten_sprite_': (0x65f91, 183),
@@ -3653,6 +3655,7 @@ LEAF_CONTEXT_SUFFIXES['round_double_overflow_mask'] = b'\xC3'
 LEAF_CODE_SLICES = {
     'configure_other_text_font_bios_setup_': ('configure_ega_text_font_', 10, 62, 149),
     'move_text_rows_far_copy_': ('_fmemcpy_', 10, 35, 40),
+    'sbrk_dpmi_allocation_slice_': ('allocate_dpmi_heap_', 20, 49, 49),
     # The switch binder verifies the whole object before placing the setup.
     'route_actor_toward_target_': ('route_actor_toward_target_', 0, 1032, 1787),
     # Reuse the defined TEST prefix from Watcom's native abs() implementation.

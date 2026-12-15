@@ -59,7 +59,25 @@ def marker_index(path, inventory):
 def instructions(row, markers):
     size, offset = row['bytes'], number(row['raw_offset'])
     if markers is None:
-        yield 0, size, 'C object unmeasured'
+        # These are aliases into audited public functions. Preserve their
+        # known inline boundaries even when a marker report is not requested.
+        inline_by_symbol = {
+            'configure_other_text_font_bios_setup_': ((13, 19), (30, 40), (46, 52)),
+            'sbrk_dpmi_allocation_slice_': ((2, 13),),
+        }
+        spans = inline_by_symbol.get(row['symbol'])
+        if spans is None:
+            yield 0, size, 'C object unmeasured'
+            return
+        pos = 0
+        for lo, hi in spans:
+            require(pos <= lo < hi <= size, 'Bad pinned inline boundaries')
+            if pos < lo:
+                yield pos, lo, 'compiler instructions'
+            yield lo, hi, 'inline assembly'
+            pos = hi
+        if pos < size:
+            yield pos, size, 'compiler instructions'
         return
     marker = markers.pop(offset, None)
     require(marker and all(marker[k] == row[k] for k in ('bytes', 'symbol', 'object')),

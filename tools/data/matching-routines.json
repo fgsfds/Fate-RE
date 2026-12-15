@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13544,
-  "unique_code_bytes": 351730,
+  "routines": 13545,
+  "unique_code_bytes": 351759,
   "le_pointers": 20406,
   "non_routine_code_spans": [
     {
@@ -131232,6 +131232,16 @@
       "loaded_address": "0x6af59",
       "bytes": 16,
       "le_pointers": 2
+    },
+    {
+      "symbol": "sbrk_dpmi_allocation_slice_",
+      "object": "heapall.obj",
+      "object_sha256": "8d8adc1cb7e556057d2269396033171a4ddef98f4fa7f9bc794c1d3775f71882",
+      "sha256": "92d18f379243fccd7eca1f7a6a56f775198cce40de67a3db9b24d5eab5155fac",
+      "raw_offset": "0x905ae",
+      "loaded_address": "0x6afae",
+      "bytes": 29,
+      "le_pointers": 0
     },
     {
       "symbol": "audio_detection_noop_",

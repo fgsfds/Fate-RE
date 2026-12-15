@@ -35,18 +35,7 @@ sbrk_:
     jne short .allocate_dos_pages
     mov eax, ecx
     sar eax, 0x10
-    mov ebx, eax
-    mov ah, 5
-    mov al, 1
-    int 0x31
-    sbb eax, eax
-    inc eax
-    je short .finish_dpmi_allocate
-    mov ax, bx
-    shl eax, 0x10
-    mov ax, cx
-    mov word [eax], di
-    mov word [eax + 2], si
+    times 29 db 0 ; C sbrk_dpmi_allocation_slice_
 
 .finish_dpmi_allocate:
     jmp short .check_allocation

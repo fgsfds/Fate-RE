@@ -24,21 +24,23 @@ without that kit.
 
 | CODE attribution | Bundled 10.5 | With local 10.0a modules |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 331,347 (79.912%) | 334,769 (80.737%) |
-| Inline assembly in C objects | 18,758 (4.524%) | 18,731 (4.517%) |
-| Standalone assembly, tables and alignment | 62,909 (15.172%) | 59,863 (14.437%) |
+| Compiler-generated instructions | 331,183 (79.873%) | 334,605 (80.698%) |
+| Inline assembly in C objects | 18,791 (4.532%) | 18,764 (4.525%) |
+| Standalone assembly, tables and alignment | 62,880 (15.165%) | 59,834 (14.430%) |
+| Compiler-generated tables in CODE | 160 (0.039%) | 160 (0.039%) |
 | Unattributed tables and C bytes | 1,625 (0.392%) | 1,276 (0.308%) |
-| **Assembly including inline and tables** | **81,667 (19.696%)** | **78,594 (18.955%)** |
+| **Assembly including inline and tables** | **81,671 (19.697%)** | **78,598 (18.956%)** |
 
-The bundled column has 13,544 C placements covering 351,730 bytes (84.83%).
-The latest marker audit leaves 688 C bytes across
-15 routines unresolved, in addition to 937 compiler-table bytes. The optional
+The bundled column has 13,545 C placements covering 351,759 bytes (84.84%).
+The last full marker audit left 688 C bytes across 15 routines unresolved,
+in addition to 937 compiler-table bytes. The optional
 10.0a column carries forward its last audited split and applies both verified
 `nextpage_` C slices, the line-renderer C slices, three profile-one C slices,
 the inventory-panel epilogue, the reused 52-byte BIOS setup slice, the
-25-byte far-copy kernel and 160 bytes of encounter tables.
+25-byte far-copy kernel, the 29-byte DPMI allocation slice and 160 bytes of
+encounter tables.
 Treating every unattributed byte as assembly raises the conservative
-remainders to 83,292 bytes (20.088%) bundled and 79,870 bytes (19.263%) with
+remainders to 83,296 bytes (20.089%) bundled and 79,874 bytes (19.264%) with
 local 10.0a modules.
 See the [restoration report](docs/C-RESTORATION-PROGRESS.md) for the
 measurement details and unresolved ranges.
