@@ -116,7 +116,11 @@ specific guard diagnostic, not merely any parser exception.
 
 ### Generated switch tables
 
-See `player_motion_context.py`, `context_switch_tables.py` and `bind_apply_video.py`.
+See `player_motion_context.py` and `context_switch_tables.py` for partial placements.
+For a complete object, `bind_apply_video.py` checks three adjacent tables before
+one public. It derives all slots and dispatch references from OMF. The parser
+following the help routine branches back to the menu's register restores.
+Compile all three sources together before trying to reproduce a tail jump.
 Freeze prefix data and every internal fixup; decode only after the checked
 prefix. Each CS/EAX dispatch needs an adjacent unsigned bound, no bypassing
 transfer and owned targets. Install private tables during private replay and

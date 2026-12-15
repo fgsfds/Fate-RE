@@ -15,3 +15,5 @@ fate/draw_small_tile_text drawsml
 fate/run_palette_fade fadeloop
 fate/palette_fade_start palstart
 fate/palette_fade_in_entry fadeinen
+fate/command_line_help cmdhelp
+fate/parse_startup_arguments launch

@@ -3922,14 +3922,6 @@ ROUTINES = [
 
 
     ('draw_menu_entries_asm_390a8', 'fate/draw_menu_entries.asm', 'draw_menu_entries.bin', 233640, 20, {}),
-    ('apply_video_mode', 'fate/apply_video_mode.asm', 'apply_video_mode.bin', 0x37136, 898,
-     {26: 0x92d70, 33: 0x92d74, 45: 0x92d78, 93: 0x80a89, 110: 0x80a91, 127: 0x80aba, 161: 0x92d30, 167:
-      0x80ae8, 225: 0x80af6, 242: 0x80b13, 259: 0x80af6, 275: 0x80b30, 468: 0x92d70, 475: 0x92d70, 491: 0x92d70,
-      503: 0x1f3d54, 511: 0x1f3d56, 518: 0x1f3d54, 532: 0x1f3d54, 537: 0x92d70, 554: 0x370ee, 561: 0x1f3d54,
-      569: 0x92d54, 577: 0x92d56, 585: 0x92d48, 593: 0x92d4e, 599: 0x92d74, 611: 0x1f3d54, 619: 0x92d68, 627:
-      0x92d6a, 635: 0x92d60, 643: 0x92d64, 661: 0x92d74, 667: 0x92d78, 692: 0x92d70, 699: 0x92d70, 713: 0x92d70,
-      729: 0x1f3d54, 737: 0x1f3d54, 751: 0x1f3d54, 756: 0x92d70, 769: 0x37106, 785: 0x92d74, 791: 0x92d78, 804:
-      0x92d70, 819: 0x3711e, 829: 0x92d70, 837: 0x92d74, 849: 0x92d78}),
     ('prompt_video_mode_asm_36d36', 'fate/prompt_video_mode.asm', 'prompt_video_mode.bin', 224566, 2, {}),
     ('prompt_video_mode_asm_36d45', 'fate/prompt_video_mode.asm', 'prompt_video_mode.bin', 224581, 48, {1: 601428, 6: 601416, 11: 601422, 27: 2047318, 34: 601448, 39: 601440, 44: 601444}),
     ('prompt_video_mode_asm_36d7a', 'fate/prompt_video_mode.asm', 'prompt_video_mode.bin', 224634, 4, {}),
@@ -4927,12 +4919,6 @@ NON_ROUTINE_UNITS = [
      {0: 0x38d76, 4: 0x38fec, 8: 0x38eac, 12: 0x38e1d, 16: 0x38e1d, 20: 0x38e77, 24: 0x38fb2}),
     ('apply_video_mode_alignment', 'fate/apply_video_mode.asm', 'apply_video_mode.bin', 0x370ec, 2,
      {}),
-    ('video_mode_dispatch', 'fate/apply_video_mode.asm', 'apply_video_mode.bin', 0x370ee, 24,
-     {0: 0x37364, 4: 0x37396, 8: 0x373bf, 12: 0x373bf, 16: 0x373bf, 20: 0x373bf}),
-    ('video_width_dispatch', 'fate/apply_video_mode.asm', 'apply_video_mode.bin', 0x37106, 24,
-     {0: 0x37364, 4: 0x37396, 8: 0x3743b, 12: 0x3743b, 16: 0x3743b, 20: 0x3743b}),
-    ('video_height_dispatch', 'fate/apply_video_mode.asm', 'apply_video_mode.bin', 0x3711e, 24,
-     {0: 0x37364, 4: 0x37396, 8: 0x3743b, 12: 0x3743b, 16: 0x3743b, 20: 0x3743b}),
     ('parse_video_mode_alignment', 'fate/parse_video_mode.asm', 'parse_video_mode.bin', 0x36bfc, 2,
      {}),
     ('prompt_video_mode_alignment', 'fate/prompt_video_mode.asm', 'prompt_video_mode.bin', 0x36cf1, 1,
@@ -5285,11 +5271,6 @@ GROUP_SLICES = {
     'main_menu_alignment': (0, 33),
     'main_menu_dispatch': (1, 33),
     'settings_dispatch_alignment': (0, 2),
-    'apply_video_mode_alignment': (0, 972),
-    'apply_video_mode': (74, 972),
-    'video_mode_dispatch': (2, 972),
-    'video_width_dispatch': (26, 972),
-    'video_height_dispatch': (50, 972),
     'quadrant_view_dispatch': (0, 3456),
     'grid_view_dispatch': (16, 3456),
     'render_gameplay_frame': (80, 3456),
@@ -5842,9 +5823,6 @@ DATA_POINTER_SITES = {
     'menu_entries_asm_39026': (),
     'menu_entries_asm_3902c': (1,),
     'menu_entries_asm_39033': (1,),
-    'apply_video_mode': (26, 33, 45, 93, 110, 127, 161, 167, 225, 242, 259, 275, 468, 475, 491, 503, 511, 518,
-     532, 537, 561, 569, 577, 585, 593, 599, 611, 619, 627, 635, 643, 661, 667, 692, 699, 713, 729, 737, 751,
-     756, 785, 791, 804, 829, 837, 849,),
     'load_video_settings': (18, 44, 83, 95, 125, 143, 148, 153, 158, 163, 168, 174,),
     **{name: tuple(site + 0x3279b - address for site in MAP_OVERLAY_DATA_SITES
                    if address <= site + 0x3279b < address + size)
@@ -6415,26 +6393,6 @@ for _begin,_end in sorted((at-_hbase,at-_hbase+b-a) for _,a,b,at in _hsections)+
         ROUTINES.append((_symbol,_hsource,_hfile,_hbase+_position,_begin-_position,_fields))
         GROUP_SLICES[_symbol]=(_hoffset+_position,_hgroup)
         DATA_POINTER_SITES[_symbol]=tuple(site-_position for site in _hdata if _position<=site<_begin)
-    _position=_end
-
-# Original video dispatch tables and their CODE relocations remain assembled.
-_voriginal=next(row for row in ROUTINES if row[0]=='apply_video_mode')
-ROUTINES.remove(_voriginal)
-_vname,_vsource,_vfile,_vbase,_vsize,_vfields=_voriginal
-_voffset,_vgroup=GROUP_SLICES.pop(_vname,(0,_vsize))
-_vdata=DATA_POINTER_SITES.pop(_vname,())
-_vmodel=json.loads((Path(__file__).parent/'data/apply-video.json').read_text(encoding='utf-8'))
-_position=0
-for _begin,_end in sorted((at-_vbase,at-_vbase+b-a) for _,a,b,at in _vmodel['sections'])+[(_vsize,_vsize)]:
-    if not 0<=_position<=_begin<=_end<=_vsize:raise ValueError('Video partition overlaps')
-    if any(site<bound<site+4 for site in _vfields for bound in (_position,_begin,_end)):
-        raise ValueError('Video split crosses a pointer')
-    if _position<_begin:
-        _symbol=f'apply_video_retained_{_position:x}'
-        _fields={site-_position:target for site,target in _vfields.items() if _position<=site<_begin}
-        ROUTINES.append((_symbol,_vsource,_vfile,_vbase+_position,_begin-_position,_fields))
-        GROUP_SLICES[_symbol]=(_voffset+_position,_vgroup)
-        DATA_POINTER_SITES[_symbol]=tuple(site-_position for site in _vdata if _position<=site<_begin)
     _position=_end
 
 # Keep each original caller frame around the reused native memcpy interior.

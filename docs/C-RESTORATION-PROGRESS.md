@@ -4,29 +4,33 @@ The 741,347-byte executable remains byte-identical to the pinned image, includin
 
 | CODE attribution | Bundled 10.5 | With local 10.0a modules |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 330,195 (79.634%) | 332,272 (80.135%) |
-| Inline assembly in C objects | 19,283 (4.651%) | 19,205 (4.632%) |
-| Standalone assembly instructions | 59,063 (14.244%) | 57,064 (13.762%) |
-| Assembly tables and alignment | 5,066 (1.222%) | 5,018 (1.210%) |
-| Compiler tables and alignment | 741 (0.179%) | 789 (0.190%) |
+| Compiler-generated instructions | 330,495 (79.707%) | 332,572 (80.208%) |
+| Inline assembly in C objects | 19,216 (4.634%) | 19,138 (4.616%) |
+| Standalone assembly instructions | 58,830 (14.188%) | 56,831 (13.706%) |
+| Assembly tables and alignment | 4,994 (1.204%) | 4,946 (1.193%) |
+| Compiler tables and alignment | 813 (0.196%) | 861 (0.208%) |
 | Unmeasured instructions | 291 (0.070%) | 291 (0.070%) |
-| **Assembly including inline and tables** | **83,412 (20.117%)** | **81,287 (19.604%)** |
-| Assembly instructions only | 78,346 (18.895%) | 76,269 (18.394%) |
+| **Assembly including inline and tables** | **83,040 (20.027%)** | **80,915 (19.515%)** |
+| Assembly instructions only | 78,046 (18.823%) | 75,969 (18.322%) |
 
-Both columns account for the same 414,639 CODE bytes. The bundled build has 13,608 C placements covering 350,510 bytes (84.53%). The marker audit measured 13,595 placements. The remaining 13 cover 291 bytes in both builds. Counting all of them as assembly would raise the totals to 83,703 bytes (20.187%) and 81,578 bytes (19.674%) respectively. The standalone instructions include 768 bytes of indexed interrupt thunks. Another 263 instruction bytes belong to two real-mode handlers in DATA.
+Both columns account for the same 414,639 CODE bytes. The bundled build has 13,566 C placements covering 350,815 bytes (84.61%). The marker audit measured 13,553 placements. The remaining 13 cover 291 bytes in both builds. Counting all of them as assembly would raise the totals to 83,331 bytes (20.097%) and 81,206 bytes (19.585%) respectively. The standalone instructions include 768 bytes of indexed interrupt thunks. Another 263 instruction bytes belong to two real-mode handlers in DATA.
 
 The [component inventory](BINARY-DEPENDENCIES.md#component-inventory) groups the assembly instructions by next step. Alternative vendor and engine inputs earn no credit here.
 
 | Assembly work | Bundled 10.5 | With local 10.0a modules |
 | --- | ---: | ---: |
-| Review Fate code for C restoration | 11,019 | 8,942 |
+| Review Fate code for C restoration | 10,719 | 8,642 |
 | Review Build C-origin modules for source restoration | 27,444 | 27,444 |
 | Qualify historical library members | 15,538 | 15,538 |
 | Identify the provider before rewriting | 17,122 | 17,122 |
 | Preserve supported original assembly | 7,221 | 7,221 |
 | Investigate origin | 2 | 2 |
 
-Since the audit at `2195367`, the bundled build has 4,995 fewer measured inline bytes and 52,310 fewer standalone bytes. The net changes include attribution updates.
+Since the audit at `2195367`, the bundled build has 5,062 fewer measured inline bytes and 52,543 fewer standalone bytes. The net changes include attribution updates.
+
+The [video menu](../src/fate/apply_video_mode.c), [command-line help](../src/fate/command_line_help.c) and [startup parser](../src/fate/parse_startup_arguments.c) compile together into 1,275 exact bytes. Watcom generates three six-entry tables and shares the last seven bytes of the menu with the parser. All 903 previous compiler instruction bytes remain covered. C replaces 233 standalone instruction bytes, 67 inline bytes and 72 table bytes. The adjacent [video settings help](../src/fate/video_settings_help.c) still matches all 109 bytes as a separate object.
+
+The [menu replay](../tools/check_apply_video.py) exercises all 18 table slots across 94 cases. The [argument replay](../tools/check_startup_arguments.py) checks 30 cases including option order, map names, help output and register restoration. Both check original, compiled and relocated code. The tests model external calls and deliberately let the exit stub return to exercise cleanup.
 
 The [marker audit](../tools/compare_watcom_markers.py) now verifies loops that jump between public symbols when the entire code group, public offsets, external symbols and fixups agree and the diagnostic build contains no markers. It checks instruction boundaries and external calls across the group. This identified 806 previously unmeasured compiler bytes across 45 placements in 15 objects. The code itself was unchanged.
 

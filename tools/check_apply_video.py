@@ -12,12 +12,11 @@ from unicorn.x86_const import (
 
 import argparse
 from hashlib import sha256
-import verify_c_leaf
 from verify_c_leaf import verify_leaf_relocations, TARGET_SHA256
 import bind_apply_video as video
 from le_fixups import read_le_fixups, pointer_range
 from verify_assembly_suite import verify_pointer_operands
-ENTRY, END, RAW_BIAS, DATA_BIAS = 0x37136, 0x374b8, 0x25600, 0x80000
+ENTRY, END, RAW_BIAS = 0x37136, 0x374b8, 0x25600
 from check_start_hook import image
 
 STACK, STOP = 0x3ff000, 0x3fff00
@@ -155,11 +154,11 @@ def prediction(case):
     return calls, stores, (mode, width, height, selected, count)
 
 
-def execute(memory, code, case, table_reads=None):
+def execute(memory, code, case, table_reads=None, entry=ENTRY):
     uc = Uc(UC_ARCH_X86, UC_MODE_32)
     uc.mem_map(0, len(memory))
     uc.mem_write(0, memory)
-    uc.mem_write(ENTRY, code)
+    uc.mem_write(entry, code)
     for address in EVENTS:
         uc.mem_write(address, b'\xc3')
     uc.mem_write(STACK, pack('<I', STOP) + PATTERN)
@@ -197,7 +196,7 @@ def execute(memory, code, case, table_reads=None):
     def called(emulator, address, _size, _user):
         name = EVENTS.get(address)
         if name is None:
-            assert ENTRY <= address < ENTRY + len(code), hex(address)
+            assert entry <= address < entry + len(code), hex(address)
             owner_trace.append(address)
             return
         eax = emulator.reg_read(UC_X86_REG_EAX)
@@ -235,7 +234,7 @@ def execute(memory, code, case, table_reads=None):
         emulator.reg_write(UC_X86_REG_EFLAGS, (flags & ~0x8d5) | poison)
         # Execute the physical stub RET: do not emulate its stack cleanup.
         caller = get(sp, 'I')
-        assert ENTRY <= caller - 5 < caller <= ENTRY + len(code)
+        assert entry <= caller - 5 < caller <= entry + len(code)
         assert bytes(emulator.mem_read(caller - 5, 1)) == b'\xe8'
         delta = get(caller - 4)
         assert caller + delta == address
@@ -249,17 +248,17 @@ def execute(memory, code, case, table_reads=None):
             assert STACK - 64 <= address < address + size <= STACK, (hex(address), size)
 
     def read_table(_emulator, _access, address, size, _value, _user):
-        base=ENTRY-video.MODEL['table_prefix']
-        if base<=address<ENTRY:
+        base=entry-video.PREFIX
+        if base<=address<entry:
             assert size==4 and (address-base)%4==0
             if table_reads is not None:table_reads.add(address-base)
 
     uc.hook_add(UC_HOOK_MEM_READ, read_table)
     uc.hook_add(UC_HOOK_CODE, called)
     uc.hook_add(UC_HOOK_MEM_WRITE, wrote)
-    uc.emu_start(ENTRY, STOP, timeout=1_000_000, count=4000)
+    uc.emu_start(entry, STOP, timeout=1_000_000, count=4000)
     assert code[-1:] == b'\xc3'
-    assert owner_trace[-1] == ENTRY + len(code) - 1
+    assert owner_trace[-1] == entry + len(code) - 1
     assert uc.reg_read(UC_X86_REG_EIP) == STOP
     assert uc.reg_read(UC_X86_REG_ESP) == STACK + 4
     assert all(uc.reg_read(reg) == value for reg, value in seed.items())
@@ -302,93 +301,82 @@ def streams(reference, build):
     original = reference[ENTRY+RAW_BIAS:END+RAW_BIAS]
     pointers = read_le_fixups(reference)['pointers']
     owner = pointer_range(pointers, ENTRY, END-ENTRY)
-    code_sites = {0x22a:0x370ee, 0x301:0x37106, 0x333:0x3711e}
-    assert len(owner) == 49
-    assert {site:owner[site] for site in code_sites} == code_sites
-    verify_pointer_operands(original, owner, set(owner)-set(code_sites))
+    blob = (build / 'applyvid.obj').read_bytes()
+    code, data, refs, calls = video.bind(blob)
+    offset = video.BASE + RAW_BIAS
+    assert code == reference[offset:offset + video.SIZE]
+    verify_leaf_relocations(code, data | refs, pointers, video.BASE, code_bindings=refs)
+    assert ENTRY == video.BASE + video.PREFIX and END == video.BASE + video.HELP
+    data_sites = {site - video.PREFIX for site in data if video.PREFIX <= site < video.HELP}
+    code_sites = {site - video.PREFIX for site in refs if video.PREFIX <= site < video.HELP}
+    assert (len(data_sites), len(code_sites)) == (46, 3)
+    assert sum(video.PREFIX <= site < video.HELP for site in calls) == 21
+    assert owner.keys() == data_sites | code_sites
+    verify_pointer_operands(original, owner, data_sites)
     table_targets = []
-    for at in (0x370ee,0x37106,0x3711e):
-        raw = reference[at+RAW_BIAS:at+RAW_BIAS+24]
+    for at in range(video.BASE, ENTRY, 24):
+        raw = reference[at + RAW_BIAS:at + RAW_BIAS + 24]
         sites = pointer_range(pointers, at, 24)
-        assert set(sites) == set(range(0,24,4))
+        assert set(sites) == set(range(0, 24, 4))
         assert all(ENTRY <= target < END for target in sites.values())
         verify_pointer_operands(raw, sites)
         table_targets.append([sites[site] for site in sorted(sites)])
     assert table_targets[1] == table_targets[2]
-    blob = (build/'applyvid.obj').read_bytes()
-    video.verify_context(blob)
-    generated, private_tables = video.bind_private(blob)
-    placed = bytearray(memory[ENTRY:END])
-    total = data = calls = codes = 0
-    for symbol,a,b,address in video.SECTIONS:
-        code_bindings={}
-        raw,refs = video.bind_section(blob, symbol, address, code_bindings)
-        assert raw == original[address-ENTRY:address-ENTRY+len(raw)]
-        verify_leaf_relocations(raw, refs, pointers, address, code_bindings=code_bindings)
-        loaded = bytearray(raw)
-        for site,target in refs.items():
-            loaded[site:site+4] = pack('<I', target+(0x10000 if site in code_bindings else DATA_BIAS))
-        placed[address-ENTRY:address-ENTRY+len(raw)] = loaded
-        total += len(raw); data += len(refs)-len(code_bindings); codes += len(code_bindings)
-        calls += sum(a <= site < b and relative for site,_,relative,_ in video.MODEL['fixups'])
-    assert (total,data,calls,codes) == (665,35,21,3)
-    assert placed == memory[ENTRY:END]
-    # Compare the private table translation to every original CODE slot before
-    # executing it. Production retains the original data prefix.
-    prefix=video.MODEL['table_prefix'];base=ENTRY-prefix
-    for offset,size,address in video.MODEL['tables']:
-        for site in range(offset,offset+size,4):
-            private_target=int.from_bytes(private_tables[site:site+4],'little')-base
-            assert video.MODEL['code_targets'][str(private_target)]==pointers[address+site-offset]
-    private_memory=bytearray(memory)
-    private_memory[base:ENTRY]=private_tables
-    return memory, (('original',memory[ENTRY:END],memory),
-        ('private',generated,bytes(private_memory)),('placed',bytes(placed),memory)), table_targets
+    variants = [('original', memory[ENTRY:END], memory, ENTRY)]
+    for name, base in (('compiled', video.BASE), ('relocated', 0x340000)):
+        group = video.bind(blob, loaded=True, base=base)[0]
+        if base == video.BASE:
+            assert group == memory[base:base + video.SIZE]
+        placed = bytearray(memory)
+        placed[video.BASE:video.BASE + video.SIZE] = b'\xcc' * video.SIZE
+        placed[base:base + video.SIZE] = group
+        variants.append((name, group[video.PREFIX:video.HELP], bytes(placed), base + video.PREFIX))
+    return variants, table_targets
 
 
 def main(exe, build):
     if not __debug__:raise RuntimeError('Assertions must remain enabled')
     reference = exe.read_bytes()
     assert sha256(reference).hexdigest() == TARGET_SHA256
-    memory, variants, table_targets = streams(reference, build)
+    variants, table_targets = streams(reference, build)
     tested = []
-    coverage={name:set() for name,_,_ in variants}
+    coverage={name:set() for name,_,_,_ in variants}
     for case in cases():
         expected = prediction(case)
-        for name,code,stream_memory in variants:
+        for name,code,stream_memory,entry in variants:
             try:
-                assert_observation(expected, execute(stream_memory,code,case,coverage[name]))
+                assert_observation(expected, execute(stream_memory,code,case,coverage[name],entry))
             except AssertionError as error:
                 raise AssertionError(f'{case.name} {name}: {error}') from error
         tested.append(case.name)
-    expected_slots=set(range(0,video.MODEL['table_prefix'],4))
+    expected_slots=set(range(0,video.PREFIX,4))
     assert all(slots==expected_slots for slots in coverage.values()),coverage
     mutations = []
-    for name,code,stream_memory in variants:
+    for name,code,stream_memory,entry in variants:
         case = Case('mutated-setup-hint',0,320,200,0,(27,))
         old = bytes.fromhex('68890a0800')
         assert code.count(old) == 1
         wrong = code.replace(old,bytes.fromhex('68910a0800'))
-        assert execute(stream_memory,wrong,case)[0] != prediction(case)[0]
+        assert execute(stream_memory,wrong,case,entry=entry)[0] != prediction(case)[0]
         mutations.append(name)
     table_mutations=[]
     case=Case('wrong-mode-table-slot',0,833,611,0,(0,0x4d,0,0x50,13),scrambled=True)
-    base=ENTRY-video.MODEL['table_prefix']
-    for name,code,stream_memory in variants:
+    for name,code,stream_memory,entry in variants:
+        base = entry - video.PREFIX
         wrong=bytearray(stream_memory)
         wrong[base:base+4]=wrong[base+4:base+8]
-        assert execute(bytes(wrong),code,case)!=prediction(case)
+        assert execute(bytes(wrong),code,case,entry=entry)!=prediction(case)
         table_mutations.append(name)
-    report = dict(cases=tested,streams=[name for name,_,_ in variants],
+    report = dict(cases=tested,streams=[name for name,_,_,_ in variants],
         rejected_print_mutations=mutations,rejected_table_mutations=table_mutations,
         executed_table_slots={name:sorted(slots) for name,slots in coverage.items()},dispatch_tables=table_targets,
-        placed_bytes=665,selected_data_sites=35,relative_calls=21,selected_code_sites=3,
+        placed_bytes=898,selected_data_sites=46,relative_calls=21,selected_code_sites=3,
         owner_data_sites=46,owner_code_sites=3,table_code_sites=18,
         scope='Eight callback bodies modeled; actual C3 returns, ordered owner writes, '
               'print/key trace, preserved GPRs, poisoned callback flags, owner C3 and bounded stack writes checked.')
     (build/'apply-video-behavior.json').write_text(json.dumps(report,indent=2)+'\n')
-    print(f'PASS: {len(tested)} scalar/original/private/placed cases, three print and three table mutations; '
-          '665 exact C bytes, 35 DATA sites, 3 CODE sites, 21 calls; real callback RET and stack guards')
+    print(f'PASS: {len(tested)} scalar/original/compiled/relocated cases, three print and three table mutations; '
+          '898 exact C bytes, 46 DATA sites, 3 CODE sites, 21 calls; real callback RET and stack guards')
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

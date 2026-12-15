@@ -1490,8 +1490,6 @@ LEAVES.update({
     'tsethlineshift_': (0x9a1c0, 36),
     'setup_sprite_horizontal_unrolled_': (0x9a680, 146),
     'refresh_inventory_': (0x4ea4b, 81),
-    'print_command_line_help_': (0x5cab8, 108),
-    'parse_startup_arguments_': (0x5cb24, 197),
     'load_palette_tables_': (0x6f967, 281),
     'initialize_mouse_': (0x79a0e, 22),
     'print_video_settings_help_': (0x5c67f, 109),
@@ -2886,7 +2884,7 @@ FUNCTION_ADDRESSES.update({
     'finish_rgb_brightness_': 0x50344,
     'finish_rintersect_': 0x51fbb,
     'finish_slope_height_': 0x4c944,
-    'finish_startup_arguments_': 0x374b1,
+    'getch_': 0x62edf,
     'print_command_line_help_': 0x374b8,
     'strtok_': 0x62fdd,
     'strstr_': 0x62f1b,
@@ -32840,18 +32838,6 @@ for _symbol,_a,_b,_at in _held_button_model['sections']:
             LEAF_CODE_SLICES[_symbol]=(_pub,_a-_lo,_b-_lo,_hi-_lo)
             break
     else:raise ValueError('Held-button public ownership differs')
-
-from bind_apply_video import MODEL as _apply_video_model
-for _name,_target in _apply_video_model['data'].items():
-    if _name in DATA_OFFSETS and DATA_OFFSETS[_name]!=_target:raise ValueError('Video DATA alias differs')
-    DATA_OFFSETS[_name]=_target
-for _name,_target in _apply_video_model['functions'].items():
-    if _name in FUNCTION_ADDRESSES and FUNCTION_ADDRESSES[_name]!=_target:raise ValueError('Video CODE alias differs')
-    FUNCTION_ADDRESSES[_name]=_target
-for _symbol,_a,_b,_at in _apply_video_model['sections']:
-    LEAVES[_symbol]=(_at+0x25600,_b-_a)
-    _prefix=_apply_video_model['publics'][0][1]
-    LEAF_CODE_SLICES[_symbol]=(_apply_video_model['publics'][0][2],_a-_prefix,_b-_prefix,_apply_video_model['size']-_prefix)
 
 # This isolated C predicate reuses only the exact native NaN tests in the
 # original extended-operand comparator; its register identities carry no code.

@@ -269,7 +269,7 @@ fate/sound_stop sndstop
 fate/initialize_sound_slots sndinit
 fate/initialize_game_audio audinit
 fate/pan_sector_registration panreg
-fate/command_line_help cmdhelp
+fate/video_settings_help vidhelp
 fate/video_text vidtext
 fate/faketimerhandler faketick
 fate/input_snapshot inpsnap
@@ -404,7 +404,6 @@ fate/run_menu_loop menuloop
 fate/run_save_game_menu savmenu
 fate/run_load_game_menu loadmenu
 engine/slope_height slphgt
-fate/parse_startup_arguments launch
 engine/lintersect linterc
 engine/shutdown_video_engine vidshut
 engine/readpixel16 readpix
@@ -950,7 +949,7 @@ fate/held_sprite_snapshot heldsnap
 
 fate/held_buttons heldbtn
 
-fate/apply_video_mode applyvid
+fate/apply_video_mode applyvid /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
 fate/board_actor_configuration acttail /4r /s /or /bt=dos /dACTOR_EAX_CONTEXT=1 /dACTOR_TILE_TAIL_CONTEXT=1
 fate/board_actor_byte_pairs actpair /3r /s /bt=dos
 fate/board_actor_constant_bytes actconst /3r /s /bt=dos

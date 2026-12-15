@@ -32,8 +32,9 @@ def bind_switch_group(blob, *, base, loaded, symbol, prefix_size, data_targets, 
                               data_targets=data_targets, call_targets=call_targets)
 
 
-def bind_switch_groups(blob, *, base, loaded, tables, data_targets, call_targets, word_keys=None):
-    """Bind adjacent publics. Optional word-key counts are indexed by prefix start."""
+def bind_switch_groups(blob, *, base, loaded, tables, data_targets, call_targets, word_keys=None,
+                       dense_counts=None):
+    """Bind adjacent publics. Optional key or dense table counts use the prefix start."""
     segments, publics = read_object(blob)
     if publics != [(1, start + size, symbol) for start, size, _, symbol in tables]:
         raise ValueError('Unexpected switch-group public layout')
@@ -88,9 +89,11 @@ def bind_switch_groups(blob, *, base, loaded, tables, data_targets, call_targets
     # The default is slot zero. The scan and the indirect jump each have a
     # CODE fixup, whereas a dense switch only needs the indirect jump.
     word_keys = word_keys or {}
-    if word_keys.keys() - {start for start, _, _ in pairs}:
+    dense_counts = dense_counts or {}
+    if (word_keys.keys() | dense_counts.keys()) - {start for start, _, _ in pairs}:
         raise ValueError('Unknown switch key table')
     layouts = []
+    dispatch_targets = {}
     for start, size, end in pairs:
         count = word_keys.get(start, 0)
         jump = start + 2 * count
@@ -98,9 +101,24 @@ def bind_switch_groups(blob, *, base, loaded, tables, data_targets, call_targets
             raise ValueError('Invalid switch key count')
         if occupied.intersection(range(start, jump)):
             raise ValueError('Unexpected fixup in switch keys')
+        # One public can own several contiguous dense tables. All slots
+        # must land in the function after the *entire* table prefix.
+        if start in dense_counts:
+            lengths = dense_counts[start]
+            if (count or not lengths or any(type(n) is not int or n <= 0 for n in lengths)
+                    or sum(lengths) * 4 != size):
+                raise ValueError('Invalid dense switch table sizes')
+            cursor = start
+            targets = []
+            for slots in lengths:
+                targets.append(cursor)
+                cursor += 4 * slots
+            dispatch_targets[start] = targets
+        else:
+            dispatch_targets[start] = sorted({start, jump})
         layouts.append((start, jump, start + size, end))
     table_slots = {site for _, jump, entry, _ in layouts for site in range(jump, entry, 4)}
-    expected_refs = len(table_slots) + sum(1 + (start != jump) for start, jump, _, _ in layouts)
+    expected_refs = len(table_slots) + sum(map(len, dispatch_targets.values()))
     if len(code_refs) != expected_refs or table_slots - code_refs.keys():
         raise ValueError('Expected generated table slots and dispatch pointers')
     internal_base = base - (0 if loaded else 0x10000)
@@ -110,7 +128,7 @@ def bind_switch_groups(blob, *, base, loaded, tables, data_targets, call_targets
                for site in range(jump, entry, 4)):
             raise ValueError('Switch table target is not inside its function')
         targets = sorted(code_refs[site] - internal_base for site in dispatches if entry <= site < end)
-        if targets != sorted({start, jump}):
+        if targets != dispatch_targets[start]:
             raise ValueError('Switch dispatch does not target its table start')
         if start != jump:
             # Distinguish the scan base in EDI from the jump base indexed by ECX.

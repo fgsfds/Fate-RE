@@ -384,12 +384,6 @@ before repeating a matrix.
   bytes. A separate 76-byte C helper emits only the first 15 target bytes; do not
   repeat this helper shape until EBP/EDI and stack lifetimes can be preserved.
   `work/video-edi-integration/vidprmpt.obj`, `work/row-helper-standalone/vprow.obj`.
-- **`apply_video_mode`:** Tab is one byte short; Left needs EBP. Default-value
-  identities or EBX/ECX lifetimes recover those encodings but disturb snapshots,
-  table widths or the placed height-tail branch. Pinning width to DI at assignment
-  swaps mode/height homes; at preview it expands the frame from 12 to 16 bytes.
-  Recover snapshot lifetimes/frame before adding more register constraints.
-  `work/apply-video-value-uses-next/HANDOFF.md`.
 - **Split-screen/view routing:** extra saves bias frame by 12; calls reorder
   volatile Z/horizon. [cx] adds a third argument vs real [ecx]/RET8. Selection
   changes near JE to short JNE and spills score; preserve inherited F+0x40 on

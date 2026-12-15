@@ -7,7 +7,7 @@ import unittest
 from unittest.mock import patch
 from types import SimpleNamespace
 from test_guarded_switch_sections import fixture as object_fixture
-import bind_apply_video as video
+import video_context_fixture as video
 
 def fixture(**kwargs):
     mutation=kwargs.pop('mutate',None)

@@ -110,7 +110,7 @@ RASTER_SETUP = (
     'setup_sprite_horizontal_unrolled_',
 )
 SOUND_STOP = ('stop_sound_', 'stop_sprite_sound_')
-COMMAND_LINE_HELP = ('print_command_line_help_', 'print_video_settings_help_')
+VIDEO_SETTINGS_HELP = ('print_video_settings_help_',)
 VIDEO_TEXT = ('print_video_text_', 'print_video_text_at_', 'initialize_video_console_')
 PLAYER_DISTANCE = ('player_within_512_xy_', 'player_within_4096_xy_')
 TEXT_ARCHIVE = ('open_text_archive_', 'close_text_archive_', 'select_item_')
@@ -356,7 +356,6 @@ OBJECT_NAMES['run_save_game_menu_'] = 'savmenu'
 OBJECT_NAMES['run_load_game_menu_'] = 'loadmenu'
 OBJECT_NAMES['getceilzofslope_'] = 'slphgt'
 OBJECT_NAMES['getflorzofslope_'] = 'slphgt'
-OBJECT_NAMES['parse_startup_arguments_'] = 'launch'
 OBJECT_NAMES['lintersect_'] = 'linterc'
 OBJECT_NAMES['shutdown_video_engine_'] = 'vidshut'
 OBJECT_NAMES['readpixel16_'] = 'readpix'
@@ -515,7 +514,7 @@ OBJECT_NAMES.update({symbol: 'gfxdev' for symbol in GRAPHICS_DEVICE})
 OBJECT_NAMES.update({'print_runtime_message_': 'rtprint', 'flatten_sprite_': 'flatsp',
                      'crush_sprite_': 'flatsp',
                      'open_configuration_': 'cfgopen'})
-OBJECT_NAMES.update({symbol: 'cmdhelp' for symbol in COMMAND_LINE_HELP})
+OBJECT_NAMES.update({symbol: 'vidhelp' for symbol in VIDEO_SETTINGS_HELP})
 OBJECT_NAMES.update({'setsprite_': 'sprpos',
                      'report_game_error_': 'gamerr',
                      'check_crushed_player_': 'crushply',
@@ -6910,7 +6909,6 @@ GROUPS = {
     'savmenu': (394, ('run_save_game_menu_',)),
     'loadmenu': (431, ('run_load_game_menu_',)),
     'slphgt': (522, ('getceilzofslope_', 'getflorzofslope_')),
-    'launch': (197, ('parse_startup_arguments_',)),
     'linterc': (271, ('lintersect_',)),
     'vidshut': (236, ('shutdown_video_engine_',)),
     'readpix': (213, ('readpixel16_',)),
@@ -6957,7 +6955,7 @@ GROUPS = {
     'sndstop': (308, SOUND_STOP),
     'panreg': (73, ('register_pan_sector_',)),
     'pickup': (2185, ('refresh_inventory_', 'interact_with_sector_sprites_')),
-    'cmdhelp': (217, COMMAND_LINE_HELP),
+    'vidhelp': (109, VIDEO_SETTINGS_HELP),
     'loadpal': (281, ('load_palette_tables_',)),
     'mouse': (90, ('getmousevalues_', 'initialize_mouse_')),
     'vidtext': (277, VIDEO_TEXT),
@@ -7225,9 +7223,6 @@ def verify_compiler_groups(exe, directory, names=None):
     if selected('vwzfld'):
         from bind_render_world_z_field import verify_context
         verify_context((directory/'vwzfld.obj').read_bytes())
-    if selected('applyvid'):
-        from bind_apply_video import verify_context
-        verify_context((directory/'applyvid.obj').read_bytes())
     if selected('heldbtn'):
         from bind_held_buttons import verify_context
         verify_context((directory/'heldbtn.obj').read_bytes())
@@ -7974,8 +7969,6 @@ OBJECT_NAMES.update({'tile_view_retained_prefix':'viewtile',
                      'tile_view_native_modes':'tvmodes',
                      'tile_view_retained_suffix':'viewtile'})
 
-from bind_apply_video import SECTIONS as _apply_video_sections
-OBJECT_NAMES.update({name:'applyvid' for name,_,_,_ in _apply_video_sections})
 from bind_held_buttons import SECTIONS as _held_button_sections
 OBJECT_NAMES.update({name:'heldbtn' for name,_,_,_ in _held_button_sections})
 from bind_mouse_held_sprite import SECTIONS as _held_sections

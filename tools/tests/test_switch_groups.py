@@ -51,6 +51,45 @@ class SwitchGroupBindings(unittest.TestCase):
             self.bind(fixture(first_target=16))
 
 
+class DenseTableBindings(unittest.TestCase):
+    @staticmethod
+    def fixture(*, slot=8, second=4, sites=(0, 4, 12, 20)):
+        # Two single-slot tables with one target function, two dispatches.
+        offset = lambda n: n.to_bytes(4, 'little')
+        code = offset(slot) + offset(24)
+        code += bytes.fromhex('2e ff 24 85') + offset(0)
+        code += bytes.fromhex('2e ff 24 85') + offset(second) + b'\xc3'
+        blob = record(0x96, b'\x05_TEXT\x04CODE\x04FLAT')
+        blob += record(0x99, b'\x69' + offset(len(code)) + b'\x01\x02\x00')
+        blob += record(0x9a, b'\x03')
+        blob += record(0xa1, b'\x01' + offset(0) + code)
+        blob += record(0x91, b'\x00\x01\x05first' + offset(8) + b'\x00')
+        return blob + record(0x9d, b''.join(bytes((0xe4, site, 0x14, 1, 1)) for site in sites))
+
+    def bind(self, blob, counts=(1, 1), **kwargs):
+        return bind_switch_groups(blob, base=BASE, loaded=True,
+                                  tables=((0, 8, None, 'first'),),
+                                  data_targets={}, call_targets={}, dense_counts={0: counts}, **kwargs)
+
+    def test_distinct_dispatches_at_one_public(self):
+        _, data, refs, calls = self.bind(self.fixture())
+        self.assertEqual(refs, {0: BASE + 8, 4: BASE + 24, 12: BASE, 20: BASE + 4})
+        self.assertEqual((data, calls), ({}, {}))
+
+    def test_rejects_bad_partitions(self):
+        for counts in ((), (1,), (0, 2), (1, True), (3, -1), (2, 1)):
+            with self.subTest(counts=counts), self.assertRaisesRegex(ValueError, 'table sizes'):
+                self.bind(self.fixture(), counts)
+        with self.assertRaisesRegex(ValueError, 'key count|table sizes'):
+            self.bind(self.fixture(), word_keys={0: 1})
+
+    def test_rejects_missing_duplicate_and_interior_pointers(self):
+        for change in (dict(sites=(0, 12, 20)), dict(sites=(0, 4, 12)),
+                       dict(second=0), dict(second=1), dict(slot=4)):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.bind(self.fixture(**change))
+
+
 class SparseSwitchBindings(unittest.TestCase):
     @staticmethod
     def fixture(*, first_target=16, table=4, sites=(4, 8, 12, 22, 37),
