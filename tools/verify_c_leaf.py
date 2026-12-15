@@ -19924,8 +19924,6 @@ LEAF_CODE_SLICES.update({
     'rotated_sprite_entry_5745c_': ('rotate_sprite_uses_scaled_view_', 6, 68, 70),
     'rotated_sprite_entry_574a5_': ('rotate_sprite_uses_clip_center_', 8, 54, 71),
 })
-LEAF_CODE_SLICES.update({
-})
 LEAF_CONTEXT_SHA256.update({
     'rotate_sprite_uses_corner_origin_': '6b212d0f5e79eee6ec7ed750d598f37ee332212e5929bb327814d9e5d91b2060',
     'rotate_sprite_anchor_at_corner_': 'd3bca5c01e9b08ccad4607478574b1926a65e285ba67375dd9642d38c943be4b',
@@ -20073,8 +20071,6 @@ LEAF_CODE_SLICES.update({
     'rotated_sprite_basis_57706_': ('rotated_sprite_other_x_corners_', 60, 66, 75),
     'rotated_sprite_basis_57728_': ('rotated_sprite_clip_right_', 7, 25, 30),
     'rotated_sprite_basis_5775e_': ('rotated_sprite_clip_quad_', 9, 74, 95),
-})
-LEAF_CODE_SLICES.update({
 })
 LEAF_CONTEXT_SHA256.update({
     'rotated_sprite_scale_to_viewport_width_': '1a95f53b2557839252a23621de50dcd52578429822b0985b2d3436a8f456cda4',
@@ -20381,8 +20377,6 @@ LEAF_CODE_SLICES.update({
     'rotated_sprite_dispatch_57ba0_': ('rotated_sprite_prepare_columns_', 8, 23, 89),
     'rotated_sprite_dispatch_57bb3_': ('rotated_sprite_prepare_columns_', 23, 84, 89),
 })
-LEAF_CODE_SLICES.update({
-})
 LEAF_CONTEXT_SHA256.update({
     'rotated_sprite_aspect_step_sine_inputs_': 'a9507850836709787666e8e5c46771fc73f8902844a251f8c714b34892fb2439',
     'rotated_sprite_save_aspect_step_sine_': '55e0ce787d30b99e21ef05addeac8e1badd60c3b039d174ed0a84f9845569bb4',
@@ -20548,8 +20542,6 @@ LEAF_CODE_SLICES.update({
     'rotated_sprite_generic_587fc_': ('rotated_sprite_retreat_row_timer_due_', 8, 18, 45),
     'rotated_sprite_generic_58815_': ('rotated_sprite_reverse_row_texture_', 10, 91, 96),
     'rotated_sprite_generic_58866_': ('rotated_sprite_prepare_reverse_span_', 10, 77, 82),
-})
-LEAF_CODE_SLICES.update({
 })
 LEAF_CONTEXT_SHA256.update({
     'rotated_sprite_initial_top_from_polygon_': '693bdc2a1461d0990b75044da1c9926909a88d5ec2aedf5e0f799528b6bd8d81',
@@ -21038,8 +21030,6 @@ LEAF_CODE_SLICES.update({
     'rotated_sprite_four_column_5824c_': ('rotated_sprite_draw_masked_lane_2_prefix_', 11, 63, 68),
     'rotated_sprite_four_column_58299_': ('rotated_sprite_draw_masked_lane_3_prefix_', 11, 63, 68),
 })
-LEAF_CODE_SLICES.update({
-})
 LEAF_CONTEXT_SHA256.update({
     'rotated_sprite_group_has_four_columns_': '6b0ef891e3b10b7dc5b0f1bc70ec1d8469be8f31acc6e5e9a1b51f341b238b47',
     'rotated_sprite_group_width_four_': 'e36623525b7c35b277173e56616b2d865cf6515aa2be1d12d6814ef725cecffb',
@@ -21268,8 +21258,6 @@ LEAF_CODE_SLICES.update({
     'rotated_sprite_group_sweep_583c4_': ('rotated_sprite_masked_lane_3_above_common_', 11, 70, 75),
     'rotated_sprite_group_sweep_58504_': ('rotated_sprite_masked_lane_3_below_common_', 11, 52, 57),
     'rotated_sprite_group_sweep_58416_': ('rotated_sprite_masked_common_span_', 11, 37, 42),
-})
-LEAF_CODE_SLICES.update({
 })
 LEAF_CONTEXT_SHA256.update({
     'rotated_sprite_solid_lane_zero_needs_prefix_': '001bf8009172edf97bbdc92bb8cc82b5d447b3a8dfdc961099a0a5eb9d4d266a',
@@ -21556,8 +21544,6 @@ LEAF_CODE_SLICES.update({
     'rotated_sprite_finish_589ed_': ('rotated_sprite_needs_reverse_scan_', 6, 14, 19),
     'rotated_sprite_finish_58bad_': ('rotated_sprite_needs_reverse_scan_', 6, 14, 19),
     'rotated_sprite_finish_58d29_': ('rotated_sprite_needs_reverse_scan_', 6, 14, 19),
-})
-LEAF_CODE_SLICES.update({
 })
 LEAF_CONTEXT_SHA256.update({
     'rotated_sprite_service_timer_': 'e62222897cd36cba12a7857e633c623b3075c4ad9639e903cc9559e3855a27e9',
@@ -32002,17 +31988,6 @@ LEAVES.update({
     'menu_local52_38fec_': (386540, 8),
     'menu_local52_39006_': (386566, 4),
     'menu_local52_390a0_': (386720, 8),
-    'video_prompt_36d0a_': (377610, 44),
-    'video_prompt_36d38_': (377656, 13),
-    'video_prompt_36da1_': (377761, 27),
-    'video_prompt_36dbc_': (377788, 2),
-    'video_prompt_36dfc_': (377852, 17),
-    'video_prompt_36e22_': (377890, 43),
-    'video_prompt_36e55_': (377941, 50),
-    'video_prompt_36e8e_': (377998, 26),
-    'video_prompt_36ead_': (378029, 41),
-    'video_prompt_36f05_': (378117, 69),
-    'video_prompt_36f59_': (378201, 26),
 })
 LEAF_CODE_SLICES.update({
     'menu_local52_38b2f_': ('menu_local52_', 131, 135, 1560),
@@ -32053,35 +32028,8 @@ LEAF_CODE_SLICES.update({
     'menu_local52_38fec_': ('menu_local52_', 1388, 1396, 1560),
     'menu_local52_39006_': ('menu_local52_', 1414, 1418, 1560),
     'menu_local52_390a0_': ('menu_local52_', 1021, 1029, 1560),
-    'video_prompt_36d0a_': ('prompt_video_mode_', 0, 44, 627),
-    'video_prompt_36d38_': ('prompt_video_mode_', 50, 63, 627),
-    'video_prompt_36da1_': ('prompt_video_mode_', 167, 194, 627),
-    'video_prompt_36dbc_': ('prompt_video_mode_', 204, 206, 627),
-    'video_prompt_36dfc_': ('prompt_video_mode_', 254, 271, 627),
-    'video_prompt_36e22_': ('prompt_video_mode_', 292, 335, 627),
-    'video_prompt_36e55_': ('prompt_video_mode_', 343, 393, 627),
-    'video_prompt_36e8e_': ('prompt_video_mode_', 400, 426, 627),
-    'video_prompt_36ead_': ('prompt_video_mode_', 431, 472, 627),
-    'video_prompt_36f05_': ('prompt_video_mode_', 517, 586, 627),
-    'video_prompt_36f59_': ('prompt_video_mode_', 601, 627, 627),
 })
 
-LEAVES.update({
-    'video_prompt_36d75_': (377717, 5),
-    'video_prompt_36d7e_': (377726, 7),
-    'video_prompt_36d91_': (377745, 5),
-    'video_prompt_36d9a_': (377754, 7),
-    'video_prompt_36dc0_': (377792, 3),
-    'video_prompt_36ed6_': (378070, 3),
-})
-LEAF_CODE_SLICES.update({
-    'video_prompt_36d75_': ('prompt_video_mode_', 119, 124, 627),
-    'video_prompt_36d7e_': ('prompt_video_mode_', 128, 135, 627),
-    'video_prompt_36d91_': ('prompt_video_mode_', 143, 148, 627),
-    'video_prompt_36d9a_': ('prompt_video_mode_', 156, 163, 627),
-    'video_prompt_36dc0_': ('prompt_video_mode_', 208, 211, 627),
-    'video_prompt_36ed6_': ('prompt_video_mode_', 472, 475, 627),
-})
 
 LEAVES.update({
     'pushmove_setup_0_': (496861, 18),

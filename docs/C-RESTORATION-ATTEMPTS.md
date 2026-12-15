@@ -379,11 +379,6 @@ before repeating a matrix.
 - **Save preview:** closest model keeps frame/listener but reorders camera,
   horizon and packed overlay pushes; equal-size alternative fails LE.
   Recover call lifetimes separately from wide arithmetic.
-- **Video prompt `0x36ed9`:** the in-context C form emits all 44 bytes but shrinks
-  the `vidprmpt` OMF group from 651 to 635 bytes and loses 113 adjacent exact C
-  bytes. A separate 76-byte C helper emits only the first 15 target bytes; do not
-  repeat this helper shape until EBP/EDI and stack lifetimes can be preserved.
-  `work/video-edi-integration/vidprmpt.obj`, `work/row-helper-standalone/vprow.obj`.
 - **Split-screen/view routing:** extra saves bias frame by 12; calls reorder
   volatile Z/horizon. [cx] adds a third argument vs real [ecx]/RET8. Selection
   changes near JE to short JNE and spills score; preserve inherited F+0x40 on

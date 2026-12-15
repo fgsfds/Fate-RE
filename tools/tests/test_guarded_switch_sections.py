@@ -5,7 +5,7 @@ import unittest
 from unittest.mock import patch
 from test_match_objects import record
 import bind_menu_local52_sections as local
-import bind_video_prompt_sections as video
+import video_prompt_fixture as video
 
 def fixture(cfg, *, mutate=None, missing=None, wrong_target=None, wrong_frame=None, extra_public=False):
     raw=bytearray(cfg.GROUP_SIZE)
@@ -123,7 +123,9 @@ class GuardedSwitchSections(unittest.TestCase):
                 name,target=next(iter(cfg.EXTERNAL_CODE.items()))
                 tests.extend([({name:target},{},{}),({},{name:target},{}),({},{},{name:target+1})])
             mapping={symbol:(cfg.PUBLIC,a-cfg.PREFIX,b-cfg.PREFIX,cfg.GROUP_SIZE-cfg.PREFIX)}
-            with patch.object(cfg,'CONTEXT_SHA256',digest),patch.dict(leaf.LEAF_CODE_SLICES,mapping):
+            with (patch.object(cfg,'CONTEXT_SHA256',digest),
+                  patch.dict(leaf.LEAF_CODE_SLICES,mapping),
+                  patch('restoration_registry.section_binders',return_value={cfg.PUBLIC:cfg.__name__})):
                 for values,functions,code in tests:
                     with self.subTest(cfg=cfg.PUBLIC,values=values,functions=functions,code=code),self.assertRaisesRegex(ValueError,'fixed bindings'):
                         leaf.bind_leaf_details(blob,symbol,values,address=address,functions=functions,absolute_code=code,code_bindings={})

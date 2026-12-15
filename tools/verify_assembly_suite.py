@@ -3922,19 +3922,6 @@ ROUTINES = [
 
 
     ('draw_menu_entries_asm_390a8', 'fate/draw_menu_entries.asm', 'draw_menu_entries.bin', 233640, 20, {}),
-    ('prompt_video_mode_asm_36d36', 'fate/prompt_video_mode.asm', 'prompt_video_mode.bin', 224566, 2, {}),
-    ('prompt_video_mode_asm_36d45', 'fate/prompt_video_mode.asm', 'prompt_video_mode.bin', 224581, 48, {1: 601428, 6: 601416, 11: 601422, 27: 2047318, 34: 601448, 39: 601440, 44: 601444}),
-    ('prompt_video_mode_asm_36d7a', 'fate/prompt_video_mode.asm', 'prompt_video_mode.bin', 224634, 4, {}),
-    ('prompt_video_mode_asm_36d85', 'fate/prompt_video_mode.asm', 'prompt_video_mode.bin', 224645, 12, {}),
-    ('prompt_video_mode_asm_36d96', 'fate/prompt_video_mode.asm', 'prompt_video_mode.bin', 224662, 4, {}),
-    ('prompt_video_mode_asm_36dbe', 'fate/prompt_video_mode.asm', 'prompt_video_mode.bin', 224702, 2, {}),
-    ('prompt_video_mode_asm_36dc3', 'fate/prompt_video_mode.asm', 'prompt_video_mode.bin', 224707, 57, {42: 601460, 53: 601464}),
-    ('prompt_video_mode_asm_36e0d', 'fate/prompt_video_mode.asm', 'prompt_video_mode.bin', 224781, 21, {5: 2047316}),
-    ('prompt_video_mode_asm_36e4d', 'fate/prompt_video_mode.asm', 'prompt_video_mode.bin', 224845, 8, {3: 601392}),
-    ('prompt_video_mode_asm_36e87', 'fate/prompt_video_mode.asm', 'prompt_video_mode.bin', 224903, 7, {}),
-    ('prompt_video_mode_asm_36ea8', 'fate/prompt_video_mode.asm', 'prompt_video_mode.bin', 224936, 5, {}),
-    ('prompt_video_mode_asm_36ed9', 'fate/prompt_video_mode.asm', 'prompt_video_mode.bin', 224985, 44, {}),
-    ('prompt_video_mode_asm_36f4a', 'fate/prompt_video_mode.asm', 'prompt_video_mode.bin', 225098, 15, {}),
     *((name, 'fate/draw_map_overlays.asm', 'draw_map_overlays.bin', address, size,
        {site + 0x3279b - address: target for site, target in MAP_OVERLAY_POINTERS.items()
         if address <= site + 0x3279b < address + size})
@@ -4923,8 +4910,6 @@ NON_ROUTINE_UNITS = [
      {}),
     ('prompt_video_mode_alignment', 'fate/prompt_video_mode.asm', 'prompt_video_mode.bin', 0x36cf1, 1,
      {}),
-    ('prompt_video_mode_dispatch', 'fate/prompt_video_mode.asm', 'prompt_video_mode.bin', 0x36cf2, 24,
-     {0: 0x36d45, 4: 0x36d66, 8: 0x36d87, 12: 0x36d87, 16: 0x36d87, 20: 0x36d87}),
     ('video_mode_default', 'fate/video_mode_default.asm', 'video_mode_default.bin', 0x3694a, 8, {}),
     ('player_palette_dispatch', 'fate/initialize_board_entry.asm', 'initialize_board_entry.bin', 0x2e133, 28,
      {0: 0x2e274, 4: 0x2e28e, 8: 0x2e2a8, 12: 0x2e2c2, 16: 0x2e2d9, 20: 0x2e2f0, 24: 0x2e307}),
@@ -5126,21 +5111,6 @@ NON_ROUTINE_KINDS.update({
 })
 
 GROUP_SLICES = {
-    'prompt_video_mode_asm_36d36': (25, 254),
-    'prompt_video_mode_asm_36d45': (27, 254),
-    'prompt_video_mode_asm_36d7a': (75, 254),
-    'prompt_video_mode_asm_36d85': (79, 254),
-    'prompt_video_mode_asm_36d96': (91, 254),
-    'prompt_video_mode_asm_36dbe': (95, 254),
-    'prompt_video_mode_asm_36dc3': (97, 254),
-    'prompt_video_mode_asm_36e0d': (154, 254),
-    'prompt_video_mode_asm_36e4d': (175, 254),
-    'prompt_video_mode_asm_36e87': (183, 254),
-    'prompt_video_mode_asm_36ea8': (190, 254),
-    'prompt_video_mode_asm_36ed9': (195, 254),
-    'prompt_video_mode_asm_36f4a': (239, 254),
-    'prompt_video_mode_alignment': (0, 254),
-    'prompt_video_mode_dispatch': (1, 254),
 
 
     'menu_entries_entry': (30, 379),
@@ -5729,20 +5699,7 @@ for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCA
         _group_offset += _size
 
 DATA_POINTER_SITES = {
-    'prompt_video_mode_asm_36d45': (1, 6, 11, 27, 34, 39, 44),
-    'prompt_video_mode_asm_36d7a': (),
-    'prompt_video_mode_asm_36d85': (),
-    'prompt_video_mode_asm_36d96': (),
-    'prompt_video_mode_asm_36dbe': (),
-    'prompt_video_mode_asm_36dc3': (42, 53),
-    'prompt_video_mode_asm_36ed9': (),
 
-    'prompt_video_mode_asm_36d36': (),
-    'prompt_video_mode_asm_36e0d': (5,),
-    'prompt_video_mode_asm_36e4d': (3,),
-    'prompt_video_mode_asm_36e87': (),
-    'prompt_video_mode_asm_36ea8': (),
-    'prompt_video_mode_asm_36f4a': (),
 
     'menu_entries_asm_38c21': (),
     'draw_menu_entries_asm_38c30': (),

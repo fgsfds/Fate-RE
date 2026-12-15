@@ -24,16 +24,17 @@ def bind(blob, loaded=False, base=BASE):
 
 
 def bind_switch_group(blob, *, base, loaded, symbol, prefix_size, data_targets, call_targets,
-                      word_keys=0):
+                      word_keys=0, external_code=None):
     """Bind a single Watcom function with a leading same-segment switch table."""
     return bind_switch_groups(blob, base=base, loaded=loaded,
                               tables=((0, prefix_size, None, symbol),),
                               word_keys={0: word_keys} if word_keys else {},
-                              data_targets=data_targets, call_targets=call_targets)
+                              data_targets=data_targets, call_targets=call_targets,
+                              external_code=external_code)
 
 
 def bind_switch_groups(blob, *, base, loaded, tables, data_targets, call_targets, word_keys=None,
-                       dense_counts=None):
+                       dense_counts=None, external_code=None):
     """Bind adjacent publics. Optional key or dense table counts use the prefix start."""
     segments, publics = read_object(blob)
     if publics != [(1, start + size, symbol) for start, size, _, symbol in tables]:
@@ -43,6 +44,10 @@ def bind_switch_groups(blob, *, base, loaded, tables, data_targets, call_targets
     code = bytearray(segments[1]['data'])
     externals, flats = read_externals(blob), flat_frame_groups(blob)
     occupied, data_refs, code_refs, calls = set(), {}, {}, {}
+    external_code = external_code or {}
+    if external_code.keys() & (data_targets.keys() | call_targets.keys()):
+        raise ValueError('Ambiguous external CODE literal')
+    literal_refs = {}
     public_entries = {name: entry for _, entry, name in publics}
     for fix in read_fixups(blob):
         if fix.segment != 1 or fix.location != 9 or fix.width != 4 or fix.frame[0] != 1 or fix.frame[1] not in flats:
@@ -72,6 +77,14 @@ def bind_switch_groups(blob, *, base, loaded, tables, data_targets, call_targets
                     raise ValueError('Unbound switch-group call')
                 value = addend + target - (base + off + 4)
                 calls[off] = target
+            elif name in external_code:
+                # These constants live outside this group in the original
+                # CODE object. Relocating the group must not move them.
+                origin, allowed = external_code[name]
+                if addend not in allowed:
+                    raise ValueError('Unexpected CODE literal addend')
+                value = origin + addend + (0x10000 if loaded else 0)
+                literal_refs[off] = value
             else:
                 if name not in data_targets:
                     raise ValueError('Unbound switch-group DATA')
@@ -137,4 +150,4 @@ def bind_switch_groups(blob, *, base, loaded, tables, data_targets, call_targets
                     prefix = b'\xbf' if code_refs[site] == internal_base + start else bytes.fromhex('2e ff 24 8d')
                     if code[site - len(prefix):site] != prefix:
                         raise ValueError('Swapped or malformed switch pointers')
-    return bytes(code), data_refs, code_refs, calls
+    return bytes(code), data_refs, code_refs | literal_refs, calls

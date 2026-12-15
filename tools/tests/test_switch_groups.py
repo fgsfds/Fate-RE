@@ -51,6 +51,43 @@ class SwitchGroupBindings(unittest.TestCase):
             self.bind(fixture(first_target=16))
 
 
+class ExternalCodeLiteral(unittest.TestCase):
+    @staticmethod
+    def fixture(addend):
+        offset = lambda n: n.to_bytes(4, 'little')
+        code = offset(12) + bytes.fromhex('2e ff 24 85') + offset(0)
+        code += b'\xa1' + offset(addend) + b'\xc3'
+        blob = record(0x96, b'\x05_TEXT\x04CODE\x04FLAT')
+        blob += record(0x99, b'\x69' + offset(len(code)) + b'\x01\x02\x00')
+        blob += record(0x9a, b'\x03')
+        blob += record(0x8c, b'\x06record\x00')
+        blob += record(0xa1, b'\x01' + offset(0) + code)
+        blob += record(0x91, b'\x00\x01\x05first' + offset(4) + b'\x00')
+        return blob + record(0x9d, bytes.fromhex('e4 00 14 01 01 e4 08 14 01 01 e4 0d 16 01 01'))
+
+    def bind(self, addend, base=BASE, loaded=True, **kwargs):
+        return bind_switch_group(self.fixture(addend), base=base, loaded=loaded,
+                                 symbol='first', prefix_size=4,
+                                 data_targets=kwargs.get('data', {}), call_targets=kwargs.get('calls', {}),
+                                 external_code={'record': (0x3210, (0, 2, 4))})
+
+    def test_group_moves_while_literal_stays_fixed(self):
+        for base in (BASE, BASE + 0x567):
+            for loaded in (True, False):
+                code, data, refs, calls = self.bind(2, base, loaded)
+                adjust = 0 if loaded else 0x10000
+                self.assertEqual(refs, {0: base + 12 - adjust, 8: base - adjust, 13: 0x13212 - adjust})
+                self.assertEqual(int.from_bytes(code[13:17], 'little'), refs[13])
+                self.assertFalse(data or calls)
+
+    def test_rejects_unknown_addend_and_duplicate_binding(self):
+        with self.assertRaisesRegex(ValueError, 'literal addend'):
+            self.bind(1)
+        for key in ('data', 'calls'):
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, 'Ambiguous'):
+                self.bind(0, **{key: {'record': 0x3210}})
+
+
 class DenseTableBindings(unittest.TestCase):
     @staticmethod
     def fixture(*, slot=8, second=4, sites=(0, 4, 12, 20)):

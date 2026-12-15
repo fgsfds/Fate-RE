@@ -50,11 +50,19 @@ void prompt_video_mode(short mode, short bright);
 
 void prompt_video_mode(short mode, short bright)
 {
+    /* Reuse both indices across the search and the drawing loop. Their
+     * declaration order keeps the default dimensions in the original slots.
+     */
+    short end;
     union DefaultResolution default_resolution;
-    short default_height, default_width;
+    short row_width_index, row_height_index;
+    const short *heights;
     const struct ResolutionIndices *resolutions;
-    const short *widths, *heights;
-    short index, first, end, row;
+    const short *widths;
+    short default_height;
+    short first;
+    short default_width;
+    short index, row;
 
     bright = brightness_in_cx(bright);
 
@@ -62,6 +70,7 @@ void prompt_video_mode(short mode, short bright)
     default_width = video_mode_default.width;
     default_height = video_mode_default.height;
 
+    /* prompt_video_settings supplies one of the six defined modes. */
     switch ((unsigned short)mode) {
     case 0:
         resolutions = chain_resolution_indices;
@@ -87,9 +96,6 @@ void prompt_video_mode(short mode, short bright)
         heights = &default_height;
         resolution_count = 1;
         break;
-    default:
-        /* The caller only supplies mode indices 0 through 5. */
-        return;
     }
 
     if (selected_resolution >= resolution_count)
@@ -98,8 +104,11 @@ void prompt_video_mode(short mode, short bright)
     index = 0;
     goto check_resolution;
     do {
-        short width = widths[resolutions[index].width];
-        short height = heights[resolutions[index].height];
+        short width, height;
+        row_width_index = resolutions[index].width;
+        row_height_index = resolutions[index].height;
+        width = widths[row_width_index];
+        height = heights[row_height_index];
 
         if (width == text_width && height == text_height)
             selected_resolution = index;
@@ -129,9 +138,10 @@ void prompt_video_mode(short mode, short bright)
                 set_background_color(bright ? 7 : 1);
                 set_text_color(15);
             }
+            row_width_index = resolutions[index].width;
+            row_height_index = resolutions[index].height;
             print_video_text_at(47, (short)(index + 6 - first), video_resolution_row,
-                                (int)widths[resolutions[index].width],
-                                (int)heights[resolutions[index].height]);
+                                (int)widths[row_width_index], (int)heights[row_height_index]);
             if (keep_in_eax(get_text_color()) == 15) {
                 set_background_color(1);
                 set_text_color(bright ? 11 : 3);
