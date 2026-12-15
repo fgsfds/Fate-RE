@@ -24,24 +24,24 @@ without that kit.
 
 | CODE attribution | Bundled 10.5 | With local 10.0a modules |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 331,241 (79.887%) | 334,663 (80.712%) |
+| Compiler-generated instructions | 331,254 (79.890%) | 334,676 (80.715%) |
 | Inline assembly in C objects | 18,791 (4.532%) | 18,764 (4.525%) |
-| Standalone assembly, tables and alignment | 62,822 (15.151%) | 59,776 (14.416%) |
+| Standalone assembly, tables and alignment | 62,809 (15.148%) | 59,763 (14.413%) |
 | Compiler-generated tables in CODE | 160 (0.039%) | 160 (0.039%) |
 | Unattributed tables and C bytes | 1,625 (0.392%) | 1,276 (0.308%) |
-| **Assembly including inline and tables** | **81,613 (19.683%)** | **78,540 (18.942%)** |
+| **Assembly including inline and tables** | **81,600 (19.680%)** | **78,527 (18.939%)** |
 
-The bundled column has 13,548 C placements covering 351,817 bytes (84.85%).
+The bundled column has 13,549 C placements covering 351,830 bytes (84.85%).
 The last full marker audit left 688 C bytes across 15 routines unresolved,
 in addition to 937 compiler-table bytes. The optional
 10.0a column carries forward its last audited split and applies both verified
 `nextpage_` C slices, the line-renderer C slices, three profile-one C slices,
 the inventory-panel epilogue, the reused 52-byte BIOS setup slice, the
 25-byte far-copy kernel, the 29-byte DPMI allocation slice, the 20-byte IPX
-discovery guard, the profile-one short-walk range check, the input-forward
-clamp and 160 bytes of encounter tables.
+discovery guard, the profile-one short-walk range check, both input delta
+clamp slices and 160 bytes of encounter tables.
 Treating every unattributed byte as assembly raises the conservative
-remainders to 83,238 bytes (20.075%) bundled and 79,816 bytes (19.250%) with
+remainders to 83,225 bytes (20.072%) bundled and 79,803 bytes (19.246%) with
 local 10.0a modules.
 See the [restoration report](docs/C-RESTORATION-PROGRESS.md) for the
 measurement details and unresolved ranges.

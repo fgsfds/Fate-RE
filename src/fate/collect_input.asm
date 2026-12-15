@@ -410,10 +410,7 @@ section .retained_10 align=1 vstart=0x2dd48 follows=.retained_9
     xor esi, esi
     sub eax, ebx
     mov word [smoothed_mouse_dx], si
-    cmp eax, -0x80
-    jg short .loc_8bf
-    mov eax, 0xffffff80
-    cmp eax, 0x7f
+    times 13 db 0 ; C mouse_turn_delta_lower_clamp_
     jge short .loc_8df
     movsx eax, dx
     movsx ebx, byte [input_turn]
