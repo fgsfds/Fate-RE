@@ -4,14 +4,14 @@ The 741,347-byte executable remains byte-identical to the pinned image, includin
 
 | CODE attribution | Bundled 10.5 | With local 10.0a modules |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 331,618 (79.978%) | 334,698 (80.720%) |
+| Compiler-generated instructions | 331,639 (79.983%) | 334,698 (80.720%) |
 | Inline assembly in C objects | 18,795 (4.533%) | 18,764 (4.525%) |
-| Standalone assembly, tables and alignment | 62,441 (15.059%) | 59,741 (14.408%) |
+| Standalone assembly, tables and alignment | 62,420 (15.054%) | 59,741 (14.408%) |
 | Compiler-generated tables in CODE | 160 (0.039%) | 160 (0.039%) |
 | Unattributed tables and C bytes | 1,625 (0.392%) | 1,276 (0.308%) |
-| **Assembly including inline and tables** | **81,236 (19.592%)** | **78,505 (18.933%)** |
+| **Assembly including inline and tables** | **81,215 (19.587%)** | **78,505 (18.933%)** |
 
-Both columns account for the same 414,639 CODE bytes. The bundled C inventory has 13,571 placements covering 352,198 bytes (84.94%). The last full marker audit left 688 C bytes across 15 routines unresolved and found 937 compiler-table bytes. The optional 10.0a figures carry forward their last audited split and subtract both verified `nextpage_` C slices, the two line-renderer slices, three profile-one slices, the inventory-panel epilogue, the reused BIOS setup slice, the far-copy kernel, the DPMI allocation slice, the profile-one short-walk range check, the two mouse-input delta clamps, the CGA pixel-address prefix and the encounter tables from assembly. The 58-byte relocated IPX slice, the 32-byte video DOS slice and the new 45-byte input-selection slices are not credited to the optional split. Four bytes across the socket-open and socket-failure slices are inline `int 0x7a` instructions; the other 133 IPX bytes are compiler-generated. Treating all unattributed bytes as assembly gives conservative remainders of 82,861 bytes (19.984%) and 79,781 bytes (19.241%).
+Both columns account for the same 414,639 CODE bytes. The bundled C inventory has 13,574 placements covering 352,219 bytes (84.95%). The last full marker audit left 688 C bytes across 15 routines unresolved and found 937 compiler-table bytes. The optional 10.0a figures carry forward their last audited split and subtract both verified `nextpage_` C slices, the two line-renderer slices, three profile-one slices, the inventory-panel epilogue, the reused BIOS setup slice, the far-copy kernel, the DPMI allocation slice, the profile-one short-walk range check, the two mouse-input delta clamps, the CGA pixel-address prefix and the encounter tables from assembly. The 58-byte relocated IPX slice, the 32-byte video DOS slice and the new 45-byte input-selection slices are not credited to the optional split. Four bytes across the socket-open and socket-failure slices are inline `int 0x7a` instructions; the other 133 IPX bytes are compiler-generated. Treating all unattributed bytes as assembly gives conservative remainders of 82,840 bytes (19.979%) and 79,781 bytes (19.241%).
 
 The `drawmasks_` object now supplies 14 additional compiler-generated setup bytes from its existing C unit: the 5-byte copy count and the 9-byte source setup. Both spans match the target bytes with no relocations. The neighboring 15-byte copy helpers remain inline assembly and retain their original assembly ownership.
 
@@ -133,3 +133,5 @@ The [frame state machine](../src/fate/weapon_animation.c) matches as a single 1,
 Watcom 10.0a and 10.5 produced the same CODE and ordered FIXUPP records for this object. The [fixture](../tools/check_weapon_animation.py) exercises 855 cases on the original and at two placements of the complete object. It visits all 289 instructions and checks 119 DATA references, one external call, stack depth, registers, flags, memory effects and callback order. The callback is modeled. Gameplay smoke was skipped.
 
 The [adjacent C tables](../src/fate/level_animation_data.c) replace 118 board script bytes and 958 animation bytes previously supplied by NASM. The state machine uses the real board 7 array symbol for the shared word at `DS:0x12868`. The fixture verifies frame zero starts at (159, 106) and checks reads before the array for negative frames. The 1,076 bytes count only toward initialized DATA.
+
+The existing `update_mouse_held_sprite_` C object now supplies three additional compiler spans: a seven-byte `held_sprite_type` load, a seven-byte `holding_sprite` load and a seven-byte `holding_sprite` store. Their three OMF data fixups resolve to the pinned LE targets. The spans match the target instruction bytes, preserve the complete owner and callback checks, and bring this owner to 455 raw-matching C bytes across 40 data relocation sites. This moves 21 bytes from standalone assembly into compiler-generated instructions; the optional Watcom 10.0a split does not yet credit them.

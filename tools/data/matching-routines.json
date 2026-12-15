@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13571,
-  "unique_code_bytes": 352198,
-  "le_pointers": 20422,
+  "routines": 13574,
+  "unique_code_bytes": 352219,
+  "le_pointers": 20425,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -544,6 +544,26 @@
       "le_pointers": 0
     },
     {
+      "symbol": "held_sprite_type_load",
+      "object": "heldspr.obj",
+      "object_sha256": "2d3829dcdee634e7ec5ee708e2ad7ea19dda7d3e4c0677a1d71b8c5679230b74",
+      "sha256": "77ade082419b7ebc97d1e858e25c578232b0e9c33834a3f72a5f20c9f52eea63",
+      "raw_offset": "0x367ed",
+      "loaded_address": "0x111ed",
+      "bytes": 7,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "held_sprite_holding_load",
+      "object": "heldspr.obj",
+      "object_sha256": "2d3829dcdee634e7ec5ee708e2ad7ea19dda7d3e4c0677a1d71b8c5679230b74",
+      "sha256": "ba30a721c54515376ad0bdd3fae5032f8876051ea7ad0448a35667b20543f271",
+      "raw_offset": "0x367f4",
+      "loaded_address": "0x111f4",
+      "bytes": 7,
+      "le_pointers": 1
+    },
+    {
       "symbol": "held_sprite_mouse_reset",
       "object": "heldspr.obj",
       "object_sha256": "b0ae82806893663544859624328e7b9a58acfa206091408e687f7cef3dd9665b",
@@ -682,6 +702,16 @@
       "loaded_address": "0x11574",
       "bytes": 20,
       "le_pointers": 2
+    },
+    {
+      "symbol": "held_sprite_holding_store",
+      "object": "heldspr.obj",
+      "object_sha256": "2d3829dcdee634e7ec5ee708e2ad7ea19dda7d3e4c0677a1d71b8c5679230b74",
+      "sha256": "5127d53b4ab394caf9ee0670e36475db3deedcc0356bea452af005599ff0a239",
+      "raw_offset": "0x36b91",
+      "loaded_address": "0x11591",
+      "bytes": 7,
+      "le_pointers": 1
     },
     {
       "symbol": "held_sprite_lockout_arm",

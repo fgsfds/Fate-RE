@@ -907,6 +907,18 @@
       70114
     ],
     [
+      "held_sprite_type_load",
+      107,
+      114,
+      70125
+    ],
+    [
+      "held_sprite_holding_load",
+      99,
+      106,
+      70132
+    ],
+    [
       "held_sprite_cursor",
       23,
       30,
@@ -941,6 +953,12 @@
       906,
       926,
       71028
+    ],
+    [
+      "held_sprite_holding_store",
+      934,
+      941,
+      71057
     ],
     [
       "held_sprite_lockout_arm",

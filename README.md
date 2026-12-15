@@ -24,14 +24,14 @@ without that kit.
 
 | CODE attribution | Bundled 10.5 | With local 10.0a modules |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 331,618 (79.978%) | 334,698 (80.720%) |
+| Compiler-generated instructions | 331,639 (79.983%) | 334,698 (80.720%) |
 | Inline assembly in C objects | 18,795 (4.533%) | 18,764 (4.525%) |
-| Standalone assembly, tables and alignment | 62,441 (15.059%) | 59,741 (14.408%) |
+| Standalone assembly, tables and alignment | 62,420 (15.054%) | 59,741 (14.408%) |
 | Compiler-generated tables in CODE | 160 (0.039%) | 160 (0.039%) |
 | Unattributed tables and C bytes | 1,625 (0.392%) | 1,276 (0.308%) |
-| **Assembly including inline and tables** | **81,236 (19.592%)** | **78,505 (18.933%)** |
+| **Assembly including inline and tables** | **81,215 (19.587%)** | **78,505 (18.933%)** |
 
-The bundled column has 13,571 C placements covering 352,198 bytes (84.94%).
+The bundled column has 13,574 C placements covering 352,219 bytes (84.95%).
 The last full marker audit left 688 C bytes across 15 routines unresolved,
 in addition to 937 compiler-table bytes. The optional
 10.0a column carries forward its last audited split and applies both verified
@@ -41,7 +41,7 @@ the inventory-panel epilogue, the reused 52-byte BIOS setup slice, the
 discovery guard, the profile-one short-walk range check, the two mouse-input
 delta clamps, the CGA pixel-address prefix and 160 bytes of encounter tables.
 Treating every unattributed byte as assembly raises the conservative
-remainders to 82,861 bytes (19.984%) bundled and 79,781 bytes (19.241%) with
+remainders to 82,840 bytes (19.979%) bundled and 79,781 bytes (19.241%) with
 local 10.0a modules.
 The bundled build also reuses a 17-byte keyboard-turn clamp slice, three
 18-byte graphics-line copy slices, and seven additional IPX slices from the existing

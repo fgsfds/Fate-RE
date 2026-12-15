@@ -31,7 +31,7 @@ class HeldSpriteContext(unittest.TestCase):
                 size+=len(code);fields+=len(refs)
                 rows.append(dict(symbol=symbol,bytes=len(code),raw_offset=hex(address+0x25600),
                     sha256=sha256(code).hexdigest(),le_pointers=len(refs)))
-            self.assertEqual((size,fields),(352,29))
+            self.assertEqual((size,fields),(373,32))
             self.assertEqual(held.verified_context_tables(blob,rows),())
 
     def test_all_operands_keep_presence_target_and_frame(self):
