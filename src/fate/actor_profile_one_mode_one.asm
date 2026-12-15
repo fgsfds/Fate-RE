@@ -216,7 +216,7 @@ update_actor_profile_one_mode_one:
 
 .check_action:
     times 15 db 0 ; C choose_action
-    jle near .move_along_sprite_angle
+    times 6 db 0 ; C sidestep_branch_greater_equal
     times 22 db 0 ; C sidestep_age
     movsx ebx, word [esp + 0x1c]
     imul ebx, ebx, 0x2c
