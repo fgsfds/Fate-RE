@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13556,
-  "unique_code_bytes": 351957,
+  "routines": 13557,
+  "unique_code_bytes": 351972,
   "le_pointers": 20406,
   "non_routine_code_spans": [
     {
@@ -75482,6 +75482,16 @@
       "loaded_address": "0x416c6",
       "bytes": 192,
       "le_pointers": 19
+    },
+    {
+      "symbol": "ipx_context_socket_failure_",
+      "object": "serialin.obj",
+      "object_sha256": "ce2855a72911e27286f5d85c9962538b6f2b00b30bdbf810854c32bd37258ed2",
+      "sha256": "c8c104c0140c7c1abb1fce2be517cf35bb9c010a031d8f68c347abeba2ee8b2d",
+      "raw_offset": "0x66d9d",
+      "loaded_address": "0x4179d",
+      "bytes": 15,
+      "le_pointers": 0
     },
     {
       "symbol": "ipx_context_interrupt_args_",

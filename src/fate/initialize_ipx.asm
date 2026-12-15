@@ -99,12 +99,7 @@ initialize_ipx:
     int byte 0x7a
     mov eax, 0xff
     movsx edx, word [frame_state_13e64]
-    xor ecx, ecx
-    xor ebx, ebx
-    int byte 0x7a
-    test al, 0xff
-    jz short .branch_417b1
-    mov eax, 0xfffffffe
+    times 15 db 0 ; C ipx_context_socket_failure_
     jmp near .branch_41a3f
 
 .branch_417b1:
