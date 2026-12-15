@@ -228,11 +228,7 @@ update_actor_profile_one_mode_one:
     imul edx, esi
     add ebx, 0x200
     times 24 db 0 ; C sidestep_direction
-    shl edx, 3
-    shl ebx, 3
-    cmp eax, 2
-    jne short .scale_action_motion
-    neg edx
+    times 13 db 0 ; C profile_one_sidestep_transform
     times 2 db 0 ; C sidestep_position
 
 .scale_action_motion:

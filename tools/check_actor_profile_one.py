@@ -8,6 +8,8 @@ from capstone import Cs, CS_ARCH_X86, CS_MODE_32
 
 import actor_movement_fixture as fixture
 from actor_profile_one import BASE, PUBLIC, COMPILED_SIZE, SIZE, placements
+from actor_profile_one_sidestep import ADDRESS as SIDESTEP_ADDRESS, RAW_OFFSET as SIDESTEP_RAW_OFFSET
+from actor_profile_one_sidestep import SIZE as SIDESTEP_SIZE, SYMBOL as SIDESTEP_SYMBOL
 from check_start_hook import DS, image
 from le_fixups import read_le_fixups
 from omf_fixups import read_fixups
@@ -76,7 +78,16 @@ def check(executable, build):
         verify_leaf_relocations(part, fields, pointers, address)
         nbytes += size
         nsites += len(fields)
-    assert (nbytes, nsites) == (1971, 130)
+    sidestep_obj = (build/'act1sid.obj').read_bytes()
+    sidestep, sidestep_fields = bind_leaf_details(
+        sidestep_obj, SIDESTEP_SYMBOL, DATA_OFFSETS, address=SIDESTEP_ADDRESS,
+        functions=FUNCTION_ADDRESSES)
+    assert sidestep == executable[SIDESTEP_RAW_OFFSET:SIDESTEP_RAW_OFFSET+SIDESTEP_SIZE]
+    verify_leaf_relocations(sidestep, sidestep_fields, pointers, SIDESTEP_ADDRESS)
+    assert not sidestep_fields
+    nbytes += SIDESTEP_SIZE
+    nsites += len(sidestep_fields)
+    assert (nbytes, nsites) == (1984, 130)
     count = 0
     reference = fixture.execute(memory, original, BASE, cases)
     trial = fixture.execute(memory, bytes(candidate), BASE, cases)

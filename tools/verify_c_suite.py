@@ -8131,8 +8131,10 @@ for _path, _public in enumerate(_goal.PUBLICS):
     COMPILER_GROUP_PUBLIC_LAYOUTS[f'agoal{_path}'] = ((_public, 0),)
 
 import actor_profile_one as _actor_one
+import actor_profile_one_sidestep as _actor_sidestep
 for _symbol, *_ in _actor_one.placements():
     OBJECT_NAMES[_symbol] = 'act1m1'
+OBJECT_NAMES[_actor_sidestep.SYMBOL] = 'act1sid'
 GROUPS['act1m1'] = (_actor_one.COMPILED_SIZE, ())
 COMPILER_GROUP_PUBLIC_LAYOUTS['act1m1'] = ((_actor_one.PUBLIC, 0),)
 

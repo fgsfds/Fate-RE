@@ -919,6 +919,7 @@ fate/render_sector_visibility rsector
 
 fate/render_listener_finish rlfinish
 fate/actor_profile_one_mode_one act1m1
+fate/actor_profile_one_sidestep_slice act1sid /4r /s /orl /bt=dos
 fate/actor_profile_one_mode_two act1m2
 fate/actor_profile_one_mode_two act1step /4r /s /or /bt=dos /dPROFILE_STEP
 fate/actor_profile_one_mode_two act1aim /4r /s /or /bt=dos /dPROFILE_SAMPLE

@@ -33373,6 +33373,7 @@ for _symbol, _unit, _start, _end in _activation.placements():
     LEAF_CODE_SLICES[_symbol] = (_public, _start, _end, _size)
 
 import actor_profile_one as _actor_one
+import actor_profile_one_sidestep as _actor_sidestep
 DATA_OFFSETS.update({
     '_target_distance': 0x81ea4, '_actor_last_frame_clock': 0x80efc,
     '_force_attack_frame': 0x6f87c, '_player_hit_x': 0x7097c, '_player_hit_y': 0x7093c,
@@ -33384,6 +33385,9 @@ LEAF_CONTEXT_SHA256[_actor_one.PUBLIC] = '41d68ce5027b1158c196d99bf00f45b0bec068
 for _symbol, _address, _length, _public, _start in _actor_one.placements():
     LEAVES[_symbol] = (_address + 0x25600, _length)
     LEAF_CODE_SLICES[_symbol] = (_public, _start, _start + _length, _actor_one.COMPILED_SIZE)
+LEAVES[_actor_sidestep.SYMBOL] = (_actor_sidestep.RAW_OFFSET, _actor_sidestep.SIZE)
+LEAF_CODE_SLICES[_actor_sidestep.SYMBOL] = (
+    _actor_sidestep.SYMBOL, 0, _actor_sidestep.SIZE, _actor_sidestep.PUBLIC_SIZE)
 
 import actor_profile_one_ranged as _one_ranged
 import actor_profile_two_ranged as _two_ranged
