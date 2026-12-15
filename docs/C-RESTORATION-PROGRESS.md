@@ -4,22 +4,22 @@ The 741,347-byte executable remains byte-identical to the pinned image, includin
 
 | CODE attribution | Bundled 10.5 | With local 10.0a modules |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 331,131 (79.860%) | 333,208 (80.361%) |
+| Compiler-generated instructions | 331,131 (79.860%) | 334,207 (80.602%) |
 | Inline assembly in C objects | 18,809 (4.536%) | 18,731 (4.517%) |
-| Standalone assembly instructions | 58,601 (14.133%) | 56,602 (13.651%) |
+| Standalone assembly instructions | 58,601 (14.133%) | 55,603 (13.410%) |
 | Assembly tables and alignment | 4,870 (1.175%) | 4,822 (1.163%) |
 | Compiler tables and alignment | 937 (0.226%) | 985 (0.238%) |
 | Unmeasured instructions | 291 (0.070%) | 291 (0.070%) |
-| **Assembly including inline and tables** | **82,280 (19.844%)** | **80,155 (19.331%)** |
-| Assembly instructions only | 77,410 (18.669%) | 75,333 (18.168%) |
+| **Assembly including inline and tables** | **82,280 (19.844%)** | **79,156 (19.090%)** |
+| Assembly instructions only | 77,410 (18.669%) | 74,334 (17.927%) |
 
-Both columns account for the same 414,639 CODE bytes. The bundled build has 13,541 C placements covering 351,168 bytes (84.69%). The marker audit measured 13,528 placements. The remaining 13 cover 291 bytes in both builds. Counting all of them as assembly would raise the totals to 82,571 bytes (19.914%) and 80,446 bytes (19.401%) respectively. The standalone instructions include 768 bytes of indexed interrupt thunks. Another 263 instruction bytes belong to two real-mode handlers in DATA.
+Both columns account for the same 414,639 CODE bytes. The bundled build has 13,541 C placements covering 351,168 bytes (84.69%). The marker audit measured 13,528 placements. The remaining 13 cover 291 bytes in both builds. Counting all of them as assembly would raise the totals to 82,571 bytes (19.914%) and 79,447 bytes (19.161%) respectively. The standalone instructions include 768 bytes of indexed interrupt thunks. Another 263 instruction bytes belong to two real-mode handlers in DATA.
 
 The [component inventory](BINARY-DEPENDENCIES.md#component-inventory) groups the assembly instructions by next step. Alternative vendor and engine inputs earn no credit here.
 
 | Assembly work | Bundled 10.5 | With local 10.0a modules |
 | --- | ---: | ---: |
-| Review Fate code for C restoration | 10,083 | 8,006 |
+| Review Fate code for C restoration | 10,083 | 7,007 |
 | Review Build C-origin modules for source restoration | 27,444 | 27,444 |
 | Qualify historical library members | 15,538 | 15,538 |
 | Identify the provider before rewriting | 17,122 | 17,122 |
@@ -27,6 +27,8 @@ The [component inventory](BINARY-DEPENDENCIES.md#component-inventory) groups the
 | Investigate origin | 2 | 2 |
 
 Since the audit at `2195367`, the bundled build has 5,469 fewer measured inline bytes and 52,772 fewer standalone bytes. The net changes include attribution updates.
+
+Watcom 10.0a compiles [the whole input routine](../src/fate/collect_input.c) into 3,097 matching bytes. The bundled build still uses all five existing C files and the assembly fragments. The optional build retains their 2,098 compiler bytes and replaces the remaining 999 assembly bytes. All 278 DATA references and three calls agree. The [whole-function test](../tools/check_collect_input.py) checks 200 scenarios across the bundled routine and two placements of the new object. Each run visits all 776 instructions. Mouse and brightness callbacks are modeled.
 
 The [board routing setup](../src/fate/sprite_route_dispatch.c) now compiles the cache reset, the 25-way dispatch and the waypoint scan as one continuous 1,032-byte prefix. Watcom 10.5 and 10.0a both generate those bytes and the 100-byte jump table. That retains 833 compiler bytes and replaces 199 inline bytes. Only this prefix and table enter the link from this object. The [continuations](../src/fate/route_sectors.c) still provide the last 754 bytes, including 150 inline bytes. The [routing tests](../tools/check_route_sectors.py) exercise the complete frame through the shared return on cache hits and misses.
 

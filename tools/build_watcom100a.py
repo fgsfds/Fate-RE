@@ -94,11 +94,33 @@ def patrol(profile, mode):
                   0, data, 'check_actor_patrol', calls)
 
 
+def input_collection():
+    data = (
+        '_input_mode', '_key_toggle_mode', '_key_state', '_toggled_mode', '_selection',
+        *(f'_selection_{n}_enabled' for n in range(1, 8)),
+        *(f'_selection_{n}_stock' for n in range(2, 8)), '_selection_2_alternate_stock',
+        '_key_strafe', '_key_left', '_keyboard_turn', '_key_right', '_strafe_step', '_keyboard_strafe',
+        '_strafe_limit', '_key_toggle_word', '_toggled_word', '_key_reset_view', '_view_adjustment',
+        '_mouse_buttons', '_mouse_dy', '_mouse_dx', '_key_forward', '_active_mouse_buttons',
+        '_keyboard_forward', '_key_backward', '_key_strafe_left', '_key_strafe_right', '_local_input',
+        '_cursor_mode', '_map_mode', '_cursor_x', '_cursor_y', '_map_x', '_map_scale_or_y',
+        '_map_offset_y', '_mouse_motion_disabled', '_key_adjust_view', '_adjust_view_held',
+        '_mouse_history_index', '_mouse_history', '_smoothed_mouse_dx',
+        *(f'_key_action_{n}' for n in (0, 1, 2, 3, 4, 5, 10, 11, 12)),
+        '_key_run', '_saved_mouse_buttons', '_button_latch_disabled', '_prior_action_word',
+        '_button_alternate', '_primary_button_latch', '_secondary_button_latch', '_key_latched_secondary',
+        '_brightness', '_brightness_palette', '_key_fifo_read', '_key_fifo_write',
+    )
+    return Module(Unit('fate/collect_input', 'inp100'), 'collect_input_', 3097, 0, data,
+                  'check_collect_input', ('getmousevalues_', 'scale_mouse_', 'setbrightness_'))
+
+
 MODULES = (
     Module(Unit('fate/sector_panning', 'pan100'), 'update_sector_panning_', 262, 48,
            ('_sector', '_pan_sectors', '_pan_sector_count', '_actor_clock'), 'check_sector_panning'),
     *(patrol(1, mode) for mode in (3, 4, 5, 6)),
     *(patrol(2, mode) for mode in (3, 4, 5)),
+    input_collection(),
 )
 
 

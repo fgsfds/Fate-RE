@@ -352,6 +352,7 @@ DATA_OFFSETS.update({
     '_frame_current_input': 0x5ac8c,
     '_timer_enabled': 0x3ce9,
     '_local_input': 0x7def9,
+    '_mouse_history': 0x85292,
     '_previous_local_input': 0x7def4,
     '_previous_input': 0x55b6c,
     '_second_player_input': 0x7defe,

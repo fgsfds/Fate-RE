@@ -16,21 +16,22 @@ including all 23,359 LE relocations. The C restoration is still in progress.
 
 Both builds produce the same 414,639-byte CODE segment. The optional
 [Watcom 10.0a build](docs/EXACT-BUILD.md#optional-watcom-100a-modules)
-compiles seven [actor patrol functions](src/fate/actor_patrol.c) and the
-[sector panning loop and table](src/fate/sector_panning.c) from ordinary C.
+compiles seven [actor patrol functions](src/fate/actor_patrol.c), the
+[sector panning loop and table](src/fate/sector_panning.c) and the entire
+[input routine](src/fate/collect_input.c) from ordinary C.
 The bundled build keeps the earlier C and NASM implementations for users
 without that kit.
 
 | CODE attribution | Bundled 10.5 | With local 10.0a modules |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 331,131 (79.860%) | 333,208 (80.361%) |
+| Compiler-generated instructions | 331,131 (79.860%) | 334,207 (80.602%) |
 | Inline assembly in C objects | 18,809 (4.536%) | 18,731 (4.517%) |
-| Standalone assembly instructions | 58,601 (14.133%) | 56,602 (13.651%) |
+| Standalone assembly instructions | 58,601 (14.133%) | 55,603 (13.410%) |
 | Assembly tables and alignment | 4,870 (1.175%) | 4,822 (1.163%) |
 | Compiler tables and alignment | 937 (0.226%) | 985 (0.238%) |
 | Unmeasured instructions | 291 (0.070%) | 291 (0.070%) |
-| **Assembly including inline and tables** | **82,280 (19.844%)** | **80,155 (19.331%)** |
-| Assembly instructions only | 77,410 (18.669%) | 75,333 (18.168%) |
+| **Assembly including inline and tables** | **82,280 (19.844%)** | **79,156 (19.090%)** |
+| Assembly instructions only | 77,410 (18.669%) | 74,334 (17.927%) |
 
 Standalone instructions include 768 bytes of interrupt thunks.
 Two real-mode callbacks contain another 263 instruction bytes in DATA.

@@ -55,7 +55,13 @@ The bundled build remains at `work/restoration-build/FATE.EXE`.
 The [module registry](../tools/build_watcom100a.py) selects complete C
 objects for a second link. Before reading the remaining inputs, it omits
 the previous C and assembly ranges covered by each complete function.
-A shared object can still supply bytes elsewhere. Both builds use the
+A shared object can still supply bytes elsewhere. For example, the
+[complete input function](../src/fate/collect_input.c) replaces 80 ranges
+from five C objects and one NASM file. Its object supplies all 3,097
+instruction bytes in the second executable. Only the 999 previously
+assembled bytes increase compiler coverage.
+
+Both builds use the
 same LE packer and must match byte for byte. The second executable,
 objects and `report.json` live in `work/restoration-build/wat100a/`.
 Add `--reference <original.exe>` to compare directly to the pinned original.

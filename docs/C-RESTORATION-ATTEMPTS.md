@@ -302,11 +302,12 @@ before repeating a matrix.
   storing the immediate; keeping AX live only adds slot save/restore. Inspect the
   saved renewed-index candidate before another probe.
   `work/actor-106-y-next/HANDOFF.md`.
-- **`collect_input_`:** broad locals spill matched operations; button mask uses
-  AND EAX,0xff instead of AH clear/AL mask/CWDE, toggle uses MOV AL/AND rather
-  than XOR/MOV. Recover cursor CH/BL and DL/AL roles, run/turn predicates and
-  private spills, retaining aliases/sample order in `src/fate/input_cursor.c`.
-  `work/input-mouse-nov27/NOTES.md`, `work/input-clamp-abi-nov28/v3/placement-evidence.json`.
+- **`collect_input_`** matches completely under 10.0a in
+  [one C function](../src/fate/collect_input.c). Volatile key reads,
+  signed mouse masks and separate horizontal, vertical and button assignments
+  recover the original ordering. The same source differs under 10.5.
+  Keep the five bundled C contexts and their assembly until a complete
+  replacement passes the [input fixture](../tools/check_collect_input.py).
 - **Counted effect:** /3r /s /or /oa reorders seven-argument motion staging and
   uses CWDE rather than SI-to-ESI. A store under a hidden pending push uses
   ESP instead of ESP+4. Model the whole call. `work/peffspn-next/`.

@@ -46,6 +46,17 @@ class HistoricalModules(unittest.TestCase):
         self.assertEqual(watch, old)
         self.assertEqual(len({m.name for m in alt.MODULES}), len(alt.MODULES))
 
+    def test_input_module_covers_all_five_contexts_and_the_assembly(self):
+        from restoration_registry import fixtures
+        module = alt.input_collection()
+        old = set(module.replaces)
+        self.assertEqual(old, {'inpsel.obj', 'inpcurs.obj', 'inpacts.obj', 'inpfifo.obj',
+                               'inpclamp.obj', 'collect_input.bin'})
+        watch = next(f.objects for f in fixtures() if f.script == module.fixture)
+        self.assertEqual(watch, {Path(n).stem for n in old if n.endswith('.obj')})
+        self.assertEqual((module.raw - 0x25600, module.instructions, module.prefix), (0x2d51a, 3097, 0))
+        self.assertEqual(len(set(module.data)), len(module.data))
+
     def test_wrong_kit_rejected_before_launch(self):
         with TemporaryDirectory() as tmp:
             kit = Path(tmp)
