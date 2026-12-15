@@ -24,7 +24,7 @@ typedef char check_strides[sizeof(Sprite) == 44 && sizeof(Destination) == 16 &&
 extern Sprite sprite[];
 extern Destination actor_destinations[];
 extern ActorWaypoints startup_actor_waypoints[];
-extern Waypoint route_x[];
+extern Waypoint patrol_points[];
 extern ModeTiles actor_tiles[501];
 extern short actor_sprite_index[], actor_sector[];
 extern unsigned char actor_engaged[], actor_kind[], actor_sequence_initial[];
@@ -163,12 +163,12 @@ void PATROL(short actor, short tile)
         /* A terminator wraps back to the actor's first waypoint. */
         for (;;) {
             waypoint = startup_actor_waypoints[actor].next;
-            actor_x[actor] = route_x[waypoint].x;
+            actor_x[actor] = patrol_points[waypoint].x;
             if (actor_x[actor] != -1)
                 break;
             startup_actor_waypoints[actor].next = startup_actor_waypoints[actor].first;
         }
-        actor_y[actor] = route_x[waypoint].y;
+        actor_y[actor] = patrol_points[waypoint].y;
         updatesector(actor_x[actor], actor_y[actor], &actor_sector[actor]);
         if (actor_sector[actor] != -1 && actor_kind[actor] != 4) {
             move_actor(actor, actor_x[actor], actor_y[actor], actor_sector[actor], 0, 0);

@@ -84,7 +84,6 @@ def build(nasm, destination, incremental=False):
     units['hmi_driver_tables.bin'] = 'runtime/hmi_driver_tables.asm'
     units['hmi_driver_close_dispatch.bin'] = 'runtime/hmi_driver_close_dispatch.asm'
     units['level_name_defaults.bin'] = 'fate/level_name_defaults.asm'
-    units['actor_initial_state.bin'] = 'fate/actor_initial_state.asm'
     units['interaction_sprite_templates.bin'] = 'fate/interaction_sprite_templates.asm'
     units['key_binding_captions.bin'] = 'fate/key_binding_captions.asm'
     units['key_scan_name_pointers.bin'] = 'fate/key_scan_name_pointers.asm'

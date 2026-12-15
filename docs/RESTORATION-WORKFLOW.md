@@ -68,6 +68,9 @@ Keep probes in ignored `work/` and the hash-verified reference separate from
 output. New candidates need a compiler-unit entry and supported bindings;
 research spans can use `--symbol`, `--raw-offset` and `--size`. DATA-only objects
 need whole-image validation. Source, flag and header changes invalidate the affected objects.
+Register staged headers in the [header manifest](../tools/data/restoration-headers.txt).
+Use unique DOS names across directories. The driver hashes each unit's
+transitive includes. Adding an unrelated header leaves cached units current.
 The [timestamp manifest](../tools/data/restoration-source-times.json) pins
 DOS local times for objects whose initialized DATA hashes include them.
 Use staged names, including headers. Only units depending on a changed

@@ -222,6 +222,21 @@ class IncrementalCompiler(CompilerCacheContract, unittest.TestCase):
             build.assert_fresh(self.scratch)
         self.assertEqual(self.run_build()['compiled'], ['sample'])
 
+    def test_adding_unrelated_staged_header_keeps_existing_unit_cached(self):
+        self.run_build()
+        (self.source.parent / 'extra.h').write_text('/* independent */')
+        build.HEADERS.append('engine/extra.h')
+        build.assert_fresh(self.scratch)
+        self.assertEqual(self.run_build()['compiled'], [])
+        self.source.write_text('#include "extra.h"\nint sample;\n')
+        self.assertEqual(self.run_build()['compiled'], ['sample'])
+
+    def test_invalid_header_names_and_collisions_fail(self):
+        for name in ('../extra.h', 'engine/too_long_name.h', 'engine/name.c', 'fate/sample.h'):
+            build.HEADERS[:] = ['engine/sample.h', name]
+            with self.assertRaisesRegex(ValueError, 'staged header'):
+                build.staged_sources(self.units)
+
     def test_pinned_source_and_nested_header_times_have_local_effects(self):
         (self.source.parent / 'other.h').write_text('/* unrelated */')
         build.HEADERS.extend(['engine/nested.h', 'engine/other.h'])

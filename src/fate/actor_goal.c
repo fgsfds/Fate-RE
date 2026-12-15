@@ -1,7 +1,9 @@
 /* Actor destination selection and movement. The placing caller supplies
  * the stack frame and continues at the visibility check. Empty bindings
  * describe registers shared across the original calls. */
-extern volatile char actor_x[], actor_y[], actor_sector[], route_first[], route_current[], route_x[], route_y[];
+extern volatile char actor_x[], actor_y[], actor_sector[];
+/* Actor waypoint records contain first and next. Path points are long x/y pairs. */
+extern volatile char startup_actor_waypoints[], patrol_points[];
 extern volatile unsigned char actor_kind[];
 extern void updatesector(long, long, short *);
 #pragma aux updatesector parm [eax] [edx] [ebx] modify exact [eax ebx edx]
@@ -48,16 +50,16 @@ void follow_route(int tile)
     do {
         slot = in_esi(actor);
         slot = in_esi(slot * 4);
-        point = in_eax(in_ax(WORD(route_current, slot)));
+        point = in_eax(in_ax(WORD(startup_actor_waypoints, slot + 2)));
         point = in_eax(point * 8);
-        x = in_edx(LONG(route_x, point));
+        x = in_edx(LONG(patrol_points, point));
         LONG(actor_x, slot) = x;
         if (x != -1)
             break;
-        WORD(route_current, slot) = in_ax(WORD(route_first, slot));
+        WORD(startup_actor_waypoints, slot + 2) = in_ax(WORD(startup_actor_waypoints, slot));
     } while (1);
     base = (char *)in_ebx((int)actor_sector);
-    y = in_eax(LONG(route_y, point));
+    y = in_eax(LONG(patrol_points, point + 4));
     sector = in_ecx(actor * 2);
     in_edx(y);
     base = (char *)in_ebx((int)base + sector);
@@ -70,11 +72,12 @@ void follow_route(int tile)
         y = in_ebx(LONG(actor_y, slot));
         move_actor(actor, LONG(actor_x, slot), y);
         if (!actor_kind[actor])
-            ++WORD(route_current, slot);
+            ++WORD(startup_actor_waypoints, slot + 2);
     }
 }
 #else
-extern volatile char goal_x[], goal_y[], goal_arg1[], goal_arg2[];
+/* Four longs per actor, in x, y, first and second parameter order. */
+extern volatile char actor_destinations[];
 extern int from_ebp(void);
 #pragma aux from_ebp = value [ebp] modify exact [];
 extern int from_edx(void);
@@ -113,14 +116,14 @@ void direct_goal(int tile, int sprite, int kind)
     slot = in_esi(from_ebp());
     point = in_edx(point * 16);
     slot = in_esi(slot * 4);
-    LONG(actor_x, slot) = in_eax(LONG(goal_x, point));
-    y = in_eax(LONG(goal_y, point));
+    LONG(actor_x, slot) = in_eax(LONG(actor_destinations, point));
+    y = in_eax(LONG(actor_destinations, point + 4));
     base = (char *)in_ebx((int)actor_sector);
     LONG(actor_y, slot) = y;
-    arg = in_eax(LONG(goal_arg1, point));
+    arg = in_eax(LONG(actor_destinations, point + 8));
     sector = in_ecx(from_ebp() * 2);
     frame.first = arg;
-    arg = in_eax(LONG(goal_arg2, point));
+    arg = in_eax(LONG(actor_destinations, point + 12));
     base = (char *)in_ebx((int)base + sector);
     frame.second = arg;
     y = in_edx(LONG(actor_y, slot));

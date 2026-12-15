@@ -4,6 +4,21 @@
   "binding": {
     "code_loaded_address_to_file_offset_delta": 153088,
     "data_external": "_save_data_image",
+    "declared_fields": [
+      "effect_count",
+      "effect_speed",
+      "status_flag",
+      "status_left_tenths",
+      "toggled_mode",
+      "item_enabled",
+      "item_stock",
+      "item_alternate_stock",
+      "player_action",
+      "loop_toggle_b",
+      "advance_clock",
+      "patrol_points",
+      "actor_templates"
+    ],
     "data_le_object": 2,
     "data_loaded_base": 524288,
     "data_extent": 2663168,
@@ -1083,7 +1098,7 @@
               "address": 197229,
               "data_offset": 8803,
               "size": 2,
-              "name": "interaction_state_2263"
+              "name": "status_left_tenths"
             },
             {
               "address": 197251,
@@ -1119,7 +1134,7 @@
               "address": 197361,
               "data_offset": 8857,
               "size": 2,
-              "name": "save_state_2299"
+              "name": "loop_toggle_b"
             },
             {
               "address": 197383,
@@ -1269,7 +1284,7 @@
               "address": 197911,
               "data_offset": 8861,
               "size": 2048,
-              "name": "waypoint_x"
+              "name": "patrol_points"
             },
             {
               "address": 197933,
@@ -1311,7 +1326,7 @@
               "address": 198065,
               "data_offset": 10909,
               "size": 319,
-              "name": "template_cstat"
+              "name": "actor_templates"
             },
             {
               "address": 198087,
@@ -1532,7 +1547,7 @@
           "private_prefix": "56",
           "private_suffix": "89c6c1e60301c6bb9d3b0000c1e60301f35ec3",
           "private_bytes": 20,
-          "context_sha256": "94c00fa11a254ff4b9d13959971181af229ba342c248d0ccce287bcc6adaf918",
+          "context_sha256": "4a346ae9769254dd0d749af411dd78e3b4328925f83b3067726934c310eca19a",
           "phase": "save_read_fields_7_phase_",
           "private_fixups": {
             "1813": [
@@ -2672,7 +2687,7 @@
               "address": 202668,
               "data_offset": 8803,
               "size": 2,
-              "name": "interaction_state_2263"
+              "name": "status_left_tenths"
             },
             {
               "address": 202690,
@@ -2708,7 +2723,7 @@
               "address": 202800,
               "data_offset": 8857,
               "size": 2,
-              "name": "save_state_2299"
+              "name": "loop_toggle_b"
             },
             {
               "address": 202822,
@@ -2858,7 +2873,7 @@
               "address": 203350,
               "data_offset": 8861,
               "size": 2048,
-              "name": "waypoint_x"
+              "name": "patrol_points"
             },
             {
               "address": 203372,
@@ -2900,7 +2915,7 @@
               "address": 203504,
               "data_offset": 10909,
               "size": 319,
-              "name": "template_cstat"
+              "name": "actor_templates"
             },
             {
               "address": 203526,
@@ -3121,7 +3136,7 @@
           "private_prefix": "56",
           "private_suffix": "89c6c1e60301c6bb9d3b0000c1e60301f35ec3",
           "private_bytes": 20,
-          "context_sha256": "94c00fa11a254ff4b9d13959971181af229ba342c248d0ccce287bcc6adaf918",
+          "context_sha256": "4a346ae9769254dd0d749af411dd78e3b4328925f83b3067726934c310eca19a",
           "phase": "save_write_fields_7_phase_",
           "private_fixups": {
             "1813": [

@@ -1,3 +1,5 @@
+#include "acttempl.h"
+
 /* Rebuild the current board's sprites from saved actors and sprite templates. */
 typedef struct {
     long x, y, z;
@@ -43,10 +45,9 @@ extern long restored_sprite_position[];
 extern unsigned char restored_sprite_interpolated[];
 extern char restore_actor_error_buffer[];
 extern const char restore_actor_sector_error[];
-extern short restore_template_cstat[], restore_template_angle[], restore_template_status[], restore_template_hitag[];
-extern short restore_template_xvel[], restore_template_yvel[], restore_template_zvel[], restore_template_owner[];
-extern unsigned char restore_template_shade[], restore_template_palette[], restore_template_clip_distance[];
-extern unsigned char restore_template_xrepeat[], restore_template_yrepeat[], restore_template_xoffset[], restore_template_yoffset[];
+/* The original uses a signed byte index and does not bounds-check it.
+ * Use Watcom's flat address arithmetic for the packed record. */
+#define TEMPLATE_AT(offset) (*(const ActorTemplate *)((unsigned long)actor_templates + (unsigned long)(offset)))
 
 /* The original sector slot has incoming stack bytes, not an initialized C
  * short. Pass its machine address opaquely and keep local reads in ASM. */
@@ -71,11 +72,11 @@ extern void read_inactive_restore_tile(long);
  * The cstat load changes only AX, preserving the prior high half. */
 extern long read_active_restore_cstat(long, long, long);
 #pragma aux read_active_restore_cstat = \
-    "mov ax,[edx+ebx*4+restore_template_cstat]" \
+    "mov ax,word ptr [edx+ebx*4+actor_templates]" \
     parm [eax] [edx] [ebx] value [eax] modify exact [eax];
 extern void read_active_restore_yrepeat(long, long);
 #pragma aux read_active_restore_yrepeat = \
-    "xor eax,eax" "mov al,[edx+ebx*4+restore_template_yrepeat]" \
+    "xor eax,eax" "mov al,byte ptr [edx+ebx*4+actor_templates+6]" \
     parm [edx] [ebx] modify exact [eax];
 extern void copy_restore_sprite_position(void);
 #pragma aux copy_restore_sprite_position = "rep movsd" modify exact [ecx esi edi];
@@ -252,7 +253,7 @@ next:
     template_number = in_edx(frame.template_number);
     template_offset = in_ebx(template_number * 29L);
     current_sector_in_eax();
-    in_edx(*(const short *)((const char *)restore_template_status + template_offset));
+    in_edx(TEMPLATE_AT(template_offset).status);
     frame.sprite_result.full = insert_restored_actor_sprite(eax_value(), edx_value());
     in_eax(frame.sprite_result.full);
     sprite_index = (long)ax_value();
@@ -268,22 +269,22 @@ next:
     in_edx(frame.cstat);
     ((RestoredSprite *)esi_value())->cstat = dx_value();
 
-    ((RestoredSprite *)esi_value())->shade = in_dl(restore_template_shade[ebx_value()]);
-    ((RestoredSprite *)esi_value())->palette = in_dl(restore_template_palette[ebx_value()]);
-    ((RestoredSprite *)esi_value())->clip_distance = in_dl(restore_template_clip_distance[ebx_value()]);
-    ((RestoredSprite *)esi_value())->xrepeat = in_dl(restore_template_xrepeat[ebx_value()]);
-    ((RestoredSprite *)esi_value())->yrepeat = in_dl(restore_template_yrepeat[ebx_value()]);
-    ((RestoredSprite *)esi_value())->xoffset = in_dl(restore_template_xoffset[ebx_value()]);
-    ((RestoredSprite *)esi_value())->yoffset = in_dl(restore_template_yoffset[ebx_value()]);
+    ((RestoredSprite *)esi_value())->shade = in_dl(TEMPLATE_AT(ebx_value()).shade);
+    ((RestoredSprite *)esi_value())->palette = in_dl(TEMPLATE_AT(ebx_value()).palette);
+    ((RestoredSprite *)esi_value())->clip_distance = in_dl(TEMPLATE_AT(ebx_value()).clip_distance);
+    ((RestoredSprite *)esi_value())->xrepeat = in_dl(TEMPLATE_AT(ebx_value()).xrepeat);
+    ((RestoredSprite *)esi_value())->yrepeat = in_dl(TEMPLATE_AT(ebx_value()).yrepeat);
+    ((RestoredSprite *)esi_value())->xoffset = in_dl(TEMPLATE_AT(ebx_value()).xoffset);
+    ((RestoredSprite *)esi_value())->yoffset = in_dl(TEMPLATE_AT(ebx_value()).yoffset);
     ((RestoredSprite *)esi_value())->tile = di_value();
-    ((RestoredSprite *)esi_value())->angle = in_dx(*(const short *)((const char *)restore_template_angle + ebx_value()));
-    ((RestoredSprite *)esi_value())->xvel = in_dx(*(const short *)((const char *)restore_template_xvel + ebx_value()));
-    ((RestoredSprite *)esi_value())->yvel = in_dx(*(const short *)((const char *)restore_template_yvel + ebx_value()));
-    ((RestoredSprite *)esi_value())->zvel = in_dx(*(const short *)((const char *)restore_template_zvel + ebx_value()));
-    ((RestoredSprite *)esi_value())->owner = in_dx(*(const short *)((const char *)restore_template_owner + ebx_value()));
+    ((RestoredSprite *)esi_value())->angle = in_dx(TEMPLATE_AT(ebx_value()).angle);
+    ((RestoredSprite *)esi_value())->xvel = in_dx(TEMPLATE_AT(ebx_value()).xvel);
+    ((RestoredSprite *)esi_value())->yvel = in_dx(TEMPLATE_AT(ebx_value()).yvel);
+    ((RestoredSprite *)esi_value())->zvel = in_dx(TEMPLATE_AT(ebx_value()).zvel);
+    ((RestoredSprite *)esi_value())->owner = in_dx(TEMPLATE_AT(ebx_value()).owner);
     in_edx(eax_value() * 2);
     ((RestoredSprite *)esi_value())->lotag = in_ax(*(const short *)((const char *)saved_actor_lotag + edx_value()));
-    in_ax(*(const short *)((const char *)restore_template_hitag + ebx_value()));
+    in_ax(TEMPLATE_AT(ebx_value()).hitag);
     in_ebx(sprite_index);
     in_ebx(ebx_value() * 4);
     hold_restore_ecx(ecx_value());

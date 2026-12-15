@@ -84,12 +84,15 @@ def exercise(run,code,reading,seed,limit,private=None):
   assert cpu.reg_read(UC_X86_REG_EBX)==result
   assert cpu.reg_read(UC_X86_REG_EIP)==STOP and cpu.reg_read(UC_X86_REG_ESP)==STACK+4
 
+def loaded_data():
+ return {name: DS+value for name,value in v.DATA_OFFSETS.items()}
+
 def private_image(blob,routine):
  segments,pubs,*_=v.parsed_leaf_object(blob);result=bytearray(segments[pubs[0][0]]['data'])
  for run in routine['runs']:
   alias=run['public']+'private_check';v.LEAF_CODE_SLICES[alias]=(run['public'],0,run['public_size'],run['public_size'])
   try:
-   code,_=v.bind_leaf_details(blob,alias,dict(v.DATA_OFFSETS,_save_data_image=DS),
+   code,_=v.bind_leaf_details(blob,alias,loaded_data(),
                               address=SCRATCH+run['public_start'],functions=v.FUNCTION_ADDRESSES)
   finally:del v.LEAF_CODE_SLICES[alias]
   result[run['public_start']:run['public_start']+run['public_size']]=code
@@ -129,7 +132,7 @@ def main():
     assert int.from_bytes(observed[buffer_site:buffer_site+4],'little')==row['data_offset']
     assert observed[stream_site:stream_site+2]==(b'\x89\xf1' if run['stream_register']=='esi' else b'\x89\xf9')
     assert address+stride*(i+1)+int.from_bytes(observed[call_site:call_site+4],'little',signed=True)==run['call_target']
-   loaded,_=v.bind_leaf_details(blob,run['phase'],dict(v.DATA_OFFSETS,_save_data_image=DS),address=address,functions=v.FUNCTION_ADDRESSES)
+   loaded,_=v.bind_leaf_details(blob,run['phase'],loaded_data(),address=address,functions=v.FUNCTION_ADDRESSES)
    total=sum(row['size'] for row in run['records'])
    for seed in (0,1):
     for limit in (total,0,1,total//2,total-1):

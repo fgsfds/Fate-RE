@@ -1,9 +1,8 @@
 #ifndef SAVE_IO_H
 #define SAVE_IO_H
 typedef struct RuntimeStream RuntimeStream;
-/* Character representation of the complete original LE DATA object.
- * The verifier binds this external to DATA offset zero, extent 0x28a300.
- * No typed subobject or integer-to-pointer arithmetic is used. */
+/* The image view covers fields without their own C declarations. The
+ * verifier binds it to DATA offset zero, extent 0x28a300. */
 extern unsigned char save_data_image[0x28a300];
 extern unsigned save_io_read(void *, unsigned, unsigned, RuntimeStream *);
 #pragma aux save_io_read "fread_" parm [eax] [edx] [ebx] [ecx] value [eax] modify exact [eax ebx ecx edx];
@@ -17,13 +16,17 @@ extern unsigned save_io_size(unsigned);
 #pragma aux save_io_size = "" parm [edx] value [edx] modify exact [eax ecx];
 extern unsigned char *save_io_buffer(unsigned char *);
 #pragma aux save_io_buffer = "" parm [eax] value [eax] modify exact [ecx];
+#define SAVE_BLOCK(transfer, address, bytes) do { \
+    unsigned count=save_io_count(1); \
+    unsigned size=save_io_size(bytes); \
+    unsigned char *buffer=save_io_buffer(address); \
+    result=transfer(buffer,size,count,stream); \
+} while(0)
+#define SAVE_OBJECT(transfer, field) SAVE_BLOCK(transfer, (unsigned char *)&(field), sizeof(field))
 #define SAVE_FIELD(transfer, offset, bytes) do { \
     typedef char SaveFieldFits[((offset)<=sizeof(save_data_image) && \
         (bytes)>0 && (bytes)<=sizeof(save_data_image)-(offset))?1:-1]; \
-    unsigned count=save_io_count(1); \
-    unsigned size=save_io_size(bytes); \
-    unsigned char *buffer=save_io_buffer(save_data_image+(offset)); \
-    result=transfer(buffer,size,count,stream); \
+    SAVE_BLOCK(transfer, save_data_image+(offset), bytes); \
 } while(0)
 extern RuntimeStream *save_byte_stream(RuntimeStream *);
 #pragma aux save_byte_stream = "" parm [ecx] value [ecx] modify exact [edx];

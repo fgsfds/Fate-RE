@@ -1,4 +1,5 @@
 #include "saveio.h"
+#include "actstate.h"
 
 /* Fixed-size read fields in original file order. The surrounding
  * game-data routine retains its dynamic records and control flow.
@@ -206,19 +207,19 @@ unsigned char *save_read_fields_7(RuntimeStream *stream)
     SAVE_FIELD(save_io_read, 0x7deee, 0x2); /* destination_entry */
     SAVE_FIELD(save_io_read, 0x2041, 0x21c); /* level_names */
     SAVE_FIELD(save_io_read, 0x7deec, 0x2); /* difficulty_divisor */
-    SAVE_FIELD(save_io_read, 0x225d, 0x2); /* effect_count */
-    SAVE_FIELD(save_io_read, 0x225f, 0x2); /* effect_speed */
-    SAVE_FIELD(save_io_read, 0x2261, 0x2); /* status_flag */
-    SAVE_FIELD(save_io_read, 0x2263, 0x2); /* interaction_state_2263 */
-    SAVE_FIELD(save_io_read, 0x2265, 0x2); /* toggled_mode */
-    SAVE_FIELD(save_io_read, 0x2267, 0x10); /* item_enabled */
-    SAVE_FIELD(save_io_read, 0x2277, 0x10); /* item_stock */
-    SAVE_FIELD(save_io_read, 0x2287, 0x10); /* item_alternate_stock */
-    SAVE_FIELD(save_io_read, 0x2297, 0x2); /* player_action */
-    SAVE_FIELD(save_io_read, 0x2299, 0x2); /* save_state_2299 */
+    SAVE_OBJECT(save_io_read, effect_count);
+    SAVE_OBJECT(save_io_read, effect_speed);
+    SAVE_OBJECT(save_io_read, status_flag);
+    SAVE_OBJECT(save_io_read, status_left_tenths);
+    SAVE_OBJECT(save_io_read, toggled_mode);
+    SAVE_OBJECT(save_io_read, item_enabled);
+    SAVE_OBJECT(save_io_read, item_stock);
+    SAVE_OBJECT(save_io_read, item_alternate_stock);
+    SAVE_OBJECT(save_io_read, player_action);
+    SAVE_OBJECT(save_io_read, loop_toggle_b);
     SAVE_FIELD(save_io_read, 0x7a994, 0x4); /* ticks_per_step */
     SAVE_FIELD(save_io_read, 0x7a990, 0x4); /* last_step_clock */
-    SAVE_FIELD(save_io_read, 0x229b, 0x2); /* advance_clock */
+    SAVE_OBJECT(save_io_read, advance_clock);
     SAVE_FIELD(save_io_read, 0x7494c, 0x20); /* board_state_7494c */
     SAVE_FIELD(save_io_read, 0x729dc, 0x20); /* interaction_state_729dc */
     SAVE_FIELD(save_io_read, 0x709dc, 0x2000); /* sprite_actor_index */
@@ -240,14 +241,14 @@ unsigned char *save_read_fields_7(RuntimeStream *stream)
     SAVE_FIELD(save_io_read, 0x7a1bc, 0x7d4); /* actor_y */
     SAVE_FIELD(save_io_read, 0x7d2e4, 0x3ea); /* actor_sector */
     SAVE_FIELD(save_io_read, 0x78a40, 0x7d4); /* actor_first_waypoint */
-    SAVE_FIELD(save_io_read, 0x229d, 0x800); /* waypoint_x */
+    SAVE_OBJECT(save_io_read, patrol_points);
     SAVE_FIELD(save_io_read, 0x729fc, 0x1f50); /* actor_destination_x */
     SAVE_FIELD(save_io_read, 0x7f0a0, 0x1f5); /* actor_kind */
     SAVE_FIELD(save_io_read, 0x7f67f, 0x1f5); /* actor_mode */
     SAVE_FIELD(save_io_read, 0x7e8cc, 0x1f5); /* actor_profile */
     SAVE_FIELD(save_io_read, 0x7abc0, 0x233a); /* actor_tiles */
     SAVE_FIELD(save_io_read, 0x7df03, 0x1f5); /* actor_delay_byte */
-    SAVE_FIELD(save_io_read, 0x2a9d, 0x13f); /* template_cstat */
+    SAVE_OBJECT(save_io_read, actor_templates);
     SAVE_FIELD(save_io_read, 0x2bdc, 0x2); /* weapon_action */
     SAVE_FIELD(save_io_read, 0x2bde, 0x2); /* weapon_animation_state */
     SAVE_FIELD(save_io_read, 0x2be0, 0x2); /* selected_weapon */

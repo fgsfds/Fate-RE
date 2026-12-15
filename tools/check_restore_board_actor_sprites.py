@@ -29,6 +29,7 @@ OFFSETS = {
     '_restored_actor_z_offset': 0x79214, '_restored_sector_floor': 0x27c3a8,
     '_restored_sprite_position': 0x20a2c, '_restored_sprite_interpolated': 0x1ecfa0,
     '_restore_actor_error_buffer': 0x67e3c, '_restore_actor_sector_error': 0x3e0,
+    '_actor_templates': 0x2a9d,
     '_restore_template_cstat': 0x2a9d, '_restore_template_angle': 0x2aa8,
     '_restore_template_status': 0x2ab2, '_restore_template_hitag': 0x2ab6,
     '_restore_template_xvel': 0x2aaa, '_restore_template_yvel': 0x2aac,

@@ -51,12 +51,16 @@ from reconstructed operands.
   9,406 stored bytes from the pinned `GRAPH.LIB`.
 <!-- restoration-coverage:end -->
 
-C objects supply 62,409 initialized DATA bytes. The largest groups are
+C objects supply 64,840 initialized DATA bytes. The largest groups are
 56,008 bytes of board navigation layouts, 3,864 bytes of [terminal and inventory
-defaults](../src/fate/terminal_and_inventory_defaults.c), 1,076 bytes of
+defaults](../src/fate/terminal_and_inventory_defaults.c), 2,431 bytes of
+[actor state and waypoints](../src/fate/actor_initial_state.c), 1,076 bytes of
 [board scripts and animation tables](../src/fate/level_animation_data.c),
 384 bytes of [aligned diagnostics](../src/fate/sequence_messages.c)
 and 280 bytes of [interaction defaults](../src/fate/interaction_configuration.c).
+The [actor state check](../tools/verify_actor_initial_state.py) verifies 13 C
+symbols, 190 incoming LE references and both GAMEDATA transfer layouts.
+The board loader and initializer share one packed 29-byte template type.
 The [configuration check](../tools/verify_interaction_configuration.py)
 covers 28 public offsets, 140 incoming LE references and 34 symbolic operands
 across five compiler objects. The replay keys refer to elements 14 and 15

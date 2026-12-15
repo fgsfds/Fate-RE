@@ -21,8 +21,7 @@ COMPILERS = {
 }
 RUNNER_HASH = 'f3b2864d171319728baaf95c1188e7b98d5b9ce2bb13768b5272e3ec5c94f4f4'
 DOSBOX_HASH = 'dcfd46fa521f5ce89dce3bf026056f3a1d15533f80321ee887403e30d7949f5e'
-HEADERS = ('engine/slpsqrt.h fate/seqctx.h fate/copybuf.h fate/menurec.h fate/menucall.h fate/cfgabi.h fate/dosio.h '
-           'fate/animrow.h fate/navdata.h fate/sndslot.h fate/levmods.h fate/dpmiregs.h fate/saveio.h fate/terminal.h runtime/rtstream.h').split()
+HEADERS = (TOOLS / 'data/restoration-headers.txt').read_text(encoding='ascii').split()
 INCLUDES = dict(zip(
     'ceilhl cacheglo msgconst line256 line16 lines modes16 clear2d grid2d'.split(),
     ('engine/ceilhl cache/globals cache/messages_const engine/drawline256 engine/drawline16 '
@@ -89,7 +88,12 @@ def load_units(path=MANIFEST):
 
 
 def staged_sources(units):
-    files = {Path(name).name: ROOT / 'src' / name for name in HEADERS}
+    files = {}
+    for path in HEADERS:
+        short = Path(path).name
+        if not re.fullmatch(r'(engine|cache|fate|network|runtime)/[a-z0-9_]{1,8}\.h', path) or short in files:
+            raise ValueError(f'Unsafe or duplicate staged header: {path}')
+        files[short] = ROOT / 'src' / path
     files.update({name + '.c': ROOT / 'src' / (source + '.c')
                   for name, source in INCLUDES.items()})
     for unit in units:

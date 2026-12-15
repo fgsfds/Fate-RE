@@ -84,7 +84,7 @@ def patrol(profile, mode):
     data = ('_actor_engaged', '_actor_sprite_index', '_actor_sequence_initial', '_actor_tiles',
             '_player_sector', '_player_z', '_player_y', '_player_x', '_sprite', '_actor_visibility_timer',
             '_advance_clock', '_actor_kind', '_actor_x', '_actor_sector', '_actor_y', '_player_action')
-    data += ('_actor_destinations',) if mode in (4, 5) else ('_startup_actor_waypoints', '_route_x')
+    data += ('_actor_destinations',) if mode in (4, 5) else ('_startup_actor_waypoints', '_patrol_points')
     if mode in (3, 4):
         data += ('_actor_has_fired',)
     calls = (role + ('two_' if mode in (3, 4) else 'one_'), 'cansee_', 'updatesector_', 'move_actor_',

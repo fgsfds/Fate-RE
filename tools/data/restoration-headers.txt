@@ -1,0 +1,17 @@
+engine/slpsqrt.h
+fate/actstate.h
+fate/acttempl.h
+fate/animrow.h
+fate/cfgabi.h
+fate/copybuf.h
+fate/dosio.h
+fate/dpmiregs.h
+fate/levmods.h
+fate/menucall.h
+fate/menurec.h
+fate/navdata.h
+fate/saveio.h
+fate/seqctx.h
+fate/sndslot.h
+fate/terminal.h
+runtime/rtstream.h

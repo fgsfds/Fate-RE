@@ -72,6 +72,12 @@ def verify(exe, directory, binaries):
                      object_sha256=terminals['object_sha256'], bytes=terminals['bytes'],
                      payload_sha256=terminals['payload_sha256'],
                      raw_offset=terminals['raw_offset'], ds_offset=terminals['ds_offset']))
+    from verify_actor_initial_state import verify as verify_actor_state
+    actors = verify_actor_state(exe, (directory/'actstate.obj').read_bytes())
+    rows.append(dict(kind='inventory, actor waypoints and sprite templates', object='actstate.obj',
+                     object_sha256=actors['object_sha256'], bytes=actors['bytes'],
+                     payload_sha256=actors['payload_sha256'],
+                     raw_offset=actors['raw_offset'], ds_offset=actors['ds_offset']))
     from verify_interaction_configuration import verify as verify_configuration
     config = verify_configuration(exe, (directory/'cfgdata.obj').read_bytes())
     rows.append(dict(kind='interaction configuration and defaults', object='cfgdata.obj',
@@ -125,7 +131,6 @@ def verify(exe, directory, binaries):
         ('actor restoration diagnostic', 'restore_actor_message.bin', 0x9b9e0, 0x3e0, 43),
         ('navigation and puzzle state defaults', 'navigation_puzzle_defaults.bin', 0xadde4, 0x127e4, 16),
         ('level transition defaults and board names', 'level_name_defaults.bin', 0x9d62c, 0x202c, 561),
-        ('inventory, actor waypoints and sprite templates', 'actor_initial_state.bin', 0x9d85d, 0x225d, 2431),
         ('interaction defaults and sprite templates', 'interaction_sprite_templates.bin', 0x9e1dc, 0x2bdc, 4112),
         ('key names and action captions', 'key_binding_captions.bin', 0x9c384, 0xd84, 719),
         ('main menu captions', 'main_menu_captions.bin', 0x9c206, 0xc06, 222),

@@ -513,7 +513,8 @@
     },
     {
       "kind": "inventory, actor waypoints and sprite templates",
-      "binary": "actor_initial_state.bin",
+      "object": "actstate.obj",
+      "object_sha256": "143a63ab66c70b0dcb6c9860add10bdd12b404ea15a887e259317b599d15e213",
       "bytes": 2431,
       "payload_sha256": "98075e53c3e11f2645bd9ca9596817b9b5eb3310115833e570ac8c959abf81b2",
       "raw_offset": "0x9d85d",

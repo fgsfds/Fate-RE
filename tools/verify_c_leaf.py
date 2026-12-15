@@ -1044,21 +1044,7 @@ DATA_OFFSETS.update({
     '_restored_sprite_interpolated': 0x1ecfa0,
     '_restore_actor_error_buffer': 0x67e3c,
     '_restore_actor_sector_error': 0x3e0,
-    '_restore_template_cstat': 0x2a9d,
-    '_restore_template_angle': 0x2aa8,
-    '_restore_template_status': 0x2ab2,
-    '_restore_template_hitag': 0x2ab6,
-    '_restore_template_xvel': 0x2aaa,
-    '_restore_template_yvel': 0x2aac,
-    '_restore_template_zvel': 0x2aae,
-    '_restore_template_owner': 0x2ab0,
-    '_restore_template_shade': 0x2a9f,
-    '_restore_template_palette': 0x2aa0,
-    '_restore_template_clip_distance': 0x2aa1,
-    '_restore_template_xrepeat': 0x2aa2,
-    '_restore_template_yrepeat': 0x2aa3,
-    '_restore_template_xoffset': 0x2aa4,
-    '_restore_template_yoffset': 0x2aa5,
+    '_actor_templates': 0x2a9d,
 })
 LEAVES['apply_sprite_blast_'] = (0x3633a, 532)
 DATA_OFFSETS.update({
@@ -5256,7 +5242,11 @@ for _routine in SAVE_IO_ROUTINES:
         _stride = _run.get('record_bytes', 22)
         _buffer_site, _call_site = (6, 15) if _stride == 19 else (11, 18)
         for _index, _field in enumerate(_run['records']):
-            _refs[_start+_stride*_index+_buffer_site] = ('_save_data_image', False, _field['data_offset'])
+            if _field['name'] in SAVE_FIELD_LAYOUT['binding']['declared_fields']:
+                _buffer = ('_' + _field['name'], False)
+            else:
+                _buffer = ('_save_data_image', False, _field['data_offset'])
+            _refs[_start+_stride*_index+_buffer_site] = _buffer
             _refs[_start+_stride*_index+_call_site] = (_target, True)
         LEAF_CONTEXT_FIXUPS[_public] = _refs
 
@@ -33453,18 +33443,14 @@ for _symbol, _address, _length, _path, _skip in _visibility.placements():
     LEAF_CODE_SLICES[_symbol] = (_public, _skip, _skip + _length, _visibility.EXTENTS[_path])
     LEAF_CONTEXT_FIXUPS[_public] = _visibility.fixups(_path)
 
-DATA_OFFSETS.update({
-    '_route_first': 0x78a40, '_route_current': 0x78a42,
-    '_route_x': 0x229d, '_route_y': 0x22a1,
-    '_goal_x': 0x729fc, '_goal_y': 0x72a00,
-    '_goal_arg1': 0x72a04, '_goal_arg2': 0x72a08,
-})
+DATA_OFFSETS['_patrol_points'] = 0x229d
 import actor_goal as _goal
+LEAF_CONTEXT_SHA256.update(_goal.CODE)
+LEAF_CONTEXT_RECORD_SHA256.update(_goal.RECORDS)
 for _symbol, _address, _length, _path, _skip in _goal.placements():
     _public = _goal.PUBLICS[_path]
     LEAVES[_symbol] = (_address + 0x25600, _length)
     LEAF_CODE_SLICES[_symbol] = (_public, _skip, _skip + _length, _goal.EXTENTS[_path])
-    LEAF_CONTEXT_FIXUPS[_public] = _goal.fixups(_path)
 
 import sector_activation as _activation
 for _public, _size, _digest in _activation.PUBLICS.values():
