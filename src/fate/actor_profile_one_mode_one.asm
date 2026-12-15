@@ -47,7 +47,7 @@ update_actor_profile_one_mode_one:
     sub eax, edx
     call absolute_int
     movsx edx, ax
-    mov dword [esp + 0x14], eax
+    times 4 db 0 ; C profile_one_distance_store
     cmp edx, 0x400
     times 13 db 0 ; C angle_wrap
 
@@ -199,8 +199,7 @@ update_actor_profile_one_mode_one:
     inc ecx
     movsx edx, cx
     mov word [eax + sprite_tile], cx
-    cmp edx, ebx
-    jmp short .check_stationary_wrap
+    times 4 db 0 ; C profile_one_swing_compare_and_return
 
 .choose_action:
     times 42 db 0 ; C choose_action
@@ -234,7 +233,7 @@ update_actor_profile_one_mode_one:
 .scale_action_motion:
     times 74 db 0 ; C sidestep_position
     lea ecx, [esp + 0x2c]
-    lea eax, [esp + 0x20]
+    times 4 db 0 ; C profile_one_sidestep_stack_address
     push edx
     lea ebx, [esp + 0x1c]
     lea edx, [esp + 0x20]

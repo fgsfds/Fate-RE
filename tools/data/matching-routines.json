@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13575,
-  "unique_code_bytes": 352225,
+  "routines": 13578,
+  "unique_code_bytes": 352237,
   "le_pointers": 20425,
   "non_routine_code_spans": [
     {
@@ -4944,6 +4944,16 @@
       "le_pointers": 9
     },
     {
+      "symbol": "profile_one_distance_store_",
+      "object": "act1m1.obj",
+      "object_sha256": "dd2fbf0e84a6115c0f708ec0a386fb7ab46ebfac1382917aedfd1c64b5c23102",
+      "sha256": "d0fbbac00aae996ad401140029afea51571d9cb804e3a54d155ecdb683fd58af",
+      "raw_offset": "0x3aba4",
+      "loaded_address": "0x155a4",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
       "symbol": "profile_one_angle_wrap_",
       "object": "act1m1.obj",
       "object_sha256": "02bd7d9417d26dc438d2c9335ecad24c744c069f2aee5e6beeed030688abc373",
@@ -5084,6 +5094,16 @@
       "le_pointers": 2
     },
     {
+      "symbol": "profile_one_swing_compare_and_return_",
+      "object": "act1m1.obj",
+      "object_sha256": "dd2fbf0e84a6115c0f708ec0a386fb7ab46ebfac1382917aedfd1c64b5c23102",
+      "sha256": "3972be0d218c7c371596904540e62c8cea3f5f41ea7d9502ab5625b460764ba4",
+      "raw_offset": "0x3afbd",
+      "loaded_address": "0x159bd",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
       "symbol": "profile_one_choose_action_",
       "object": "act1m1.obj",
       "object_sha256": "02bd7d9417d26dc438d2c9335ecad24c744c069f2aee5e6beeed030688abc373",
@@ -5152,6 +5172,16 @@
       "loaded_address": "0x15b3b",
       "bytes": 76,
       "le_pointers": 5
+    },
+    {
+      "symbol": "profile_one_sidestep_stack_address_",
+      "object": "act1m1.obj",
+      "object_sha256": "dd2fbf0e84a6115c0f708ec0a386fb7ab46ebfac1382917aedfd1c64b5c23102",
+      "sha256": "91241f8f617d4623fd344959561f571cb0f94c626ced6b2f32645b0a05d78cd0",
+      "raw_offset": "0x3b18b",
+      "loaded_address": "0x15b8b",
+      "bytes": 4,
+      "le_pointers": 0
     },
     {
       "symbol": "profile_one_sidestep_clip_",
