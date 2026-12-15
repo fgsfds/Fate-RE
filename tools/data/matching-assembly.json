@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 3472,
-  "unique_code_bytes": 63069,
+  "unique_code_bytes": 62909,
   "le_pointers": 2143,
   "non_routine_code_spans": [
     {
@@ -998,30 +998,6 @@
       "loaded_address": "0x2c44d",
       "binary_offset": 16,
       "le_pointers": 16,
-      "kind": "declared read-only tables in CODE"
-    },
-    {
-      "symbol": "level_encounter_spawn_positions",
-      "source": "src/fate/level_encounter.asm",
-      "binary": "level_encounter.bin",
-      "sha256": "17d485d72a64f4bfb3b1e4b688a4efaba5c67ae65b864c5100e75b88f98bf72a",
-      "bytes": 128,
-      "raw_offset": "0x4348e",
-      "loaded_address": "0x1de8e",
-      "binary_offset": 0,
-      "le_pointers": 0,
-      "kind": "declared read-only tables in CODE"
-    },
-    {
-      "symbol": "level_encounter_spawn_counts",
-      "source": "src/fate/level_encounter.asm",
-      "binary": "level_encounter.bin",
-      "sha256": "a0fdfd697cd5901ff64f48c78d0d55fa1991b08ac2037e531fb999d0701f5c48",
-      "bytes": 32,
-      "raw_offset": "0x4350e",
-      "loaded_address": "0x1df0e",
-      "binary_offset": 128,
-      "le_pointers": 0,
       "kind": "declared read-only tables in CODE"
     },
     {

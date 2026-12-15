@@ -72,6 +72,23 @@ def code_images(objects, binaries, *, exclude_offsets=()):
         if address in exclude_offsets:
             continue
         blob = read_blob(objects / name)
+        if 'object_code_segment' in row:
+            if digest(blob) != row['object_sha256']:
+                raise ValueError(f'Verified object changed: {name}')
+            segments, _ = read_object(blob)
+            segment_index = row['object_code_segment']
+            start = row['object_code_offset']
+            if (type(segment_index) is not int or not 0 <= segment_index < len(segments)
+                    or segments[segment_index] is None
+                    or segments[segment_index]['cls'].upper() != 'CODE'):
+                raise ValueError(f'Expected a CODE segment in {name}')
+            if type(start) is not int or start < 0 or start+row['bytes'] > len(segments[segment_index]['data']):
+                raise ValueError(f'CODE slice is outside {name} at {address:#x}')
+            payload = bytes(segments[segment_index]['data'][start:start+row['bytes']])
+            if len(payload) != row['bytes'] or digest(payload) != row['sha256']:
+                raise ValueError(f'Verified CODE slice changed in {name} at {address:#x}')
+            yield address, payload
+            continue
         group = groups.get(name)
         # One object may supply a generated table and separately placed leaves.
         # Route only spans inside the registered contiguous group through it.

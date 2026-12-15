@@ -8228,6 +8228,44 @@ if __name__ == '__main__':
                 non_routine.append(dict(kind=kind, **row))
             else:
                 rows.append(dict(symbol=symbol, **row))
+    # These source-level local arrays precede encounter_spawn_context_'s
+    # public body in Watcom's CODE segment. Verify the literal object slices
+    # independently and count them as compiler-generated tables.
+    encounter_blob = read_blob('encspawn.obj')
+    encounter_segments, encounter_publics = read_object(encounter_blob)
+    if (len(encounter_segments) <= 1 or encounter_segments[1] is None
+            or encounter_segments[1]['cls'].upper() != 'CODE'):
+        raise ValueError('Encounter spawn tables are not in an OMF CODE segment')
+    encounter_code = bytes(encounter_segments[1]['data'])
+    if ((1, 160, 'encounter_spawn_context_') not in encounter_publics
+            or len(encounter_code) < 160):
+        raise ValueError('Unexpected encounter spawn compiler table layout')
+    from omf_fixups import read_fixups
+    encounter_fixups = read_fixups(encounter_blob)
+    for label, object_start, address, size in (
+            ('spawn_positions', 0, 0x1de8e, 128),
+            ('spawn_counts', 128, 0x1df0e, 32)):
+        table = encounter_code[object_start:object_start+size]
+        raw = address+0x25600
+        if len(table) != size or table != exe[raw:raw+size]:
+            raise ValueError(f'Encounter {label} C table differs from target')
+        if any(fix.segment == 1 and fix.offset < object_start+size
+               and object_start < fix.offset+fix.width
+               for fix in encounter_fixups):
+            raise ValueError(f'Unexpected OMF fixup in encounter {label} table')
+        verify_leaf_relocations(table, {}, pointers, address)
+        sites = set(range(raw, raw+size))
+        if covered & sites:
+            raise ValueError(f'Overlapping encounter {label} table coverage')
+        covered.update(sites)
+        non_routine.append(dict(
+            kind=f'compiler-generated encounter {label} table',
+            object='encspawn.obj',
+            object_sha256=hashlib.sha256(encounter_blob).hexdigest(),
+            object_code_segment=1, object_code_offset=object_start,
+            sha256=hashlib.sha256(table).hexdigest(),
+            raw_offset=hex(raw), loaded_address=hex(address), bytes=size,
+            le_pointers=0))
     rows.sort(key=lambda row: int(row['raw_offset'], 16))
     result = dict(target_sha256=TARGET_SHA256, routines=len(rows), unique_code_bytes=len(covered),
                   le_pointers=sum(row['le_pointers'] for row in rows+non_routine),

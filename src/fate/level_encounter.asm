@@ -50,28 +50,10 @@ update_sprite_sequence_state equ 0x10433
 activate_sector equ 0x28710
 
 spawn_positions:
-    dd -10240, -6400
-    dd -9728, -5632
-    dd -8960, -5376
-    dd -7936, -5888
-    dd -7424, -5376
-    dd -9984, -7168
-    dd -8704, -6656
-    dd -7936, -7424
-    dd -7424, -7168
-    dd -10752, -9216
-    dd -10240, -8192
-    dd -6912, -8448
-    dd -9984, -9728
-    dd -7680, -9728
-    dd -8704, -10240
-    dd -9216, -10752
+    times 128 db 0 ; C encounter_spawn.c SpawnPosition table
 
 spawn_counts:
-    times 2 db 60
-    times 4 db 30
-    times 16 db 15
-    times 10 db 7
+    times 32 db 0 ; C encounter_spawn.c SpawnRepeats table
 
 update_level_encounter equ 0x1df2e
 ; Compiler-generated C supplies both EBP slots and selected spawn phases.
