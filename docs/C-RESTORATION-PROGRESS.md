@@ -4,15 +4,15 @@ The 741,347-byte executable remains byte-identical to the pinned image, includin
 
 | CODE attribution | Bundled 10.5 | With local 10.0a modules |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 331,058 (79.842%) | 334,480 (80.668%) |
+| Compiler-generated instructions | 331,063 (79.844%) | 334,485 (80.669%) |
 | Inline assembly in C objects | 18,758 (4.524%) | 18,731 (4.517%) |
-| Standalone assembly, tables and alignment | 63,198 (15.242%) | 60,152 (14.507%) |
+| Standalone assembly, tables and alignment | 63,193 (15.240%) | 60,147 (14.506%) |
 | Unattributed tables and C bytes | 1,625 (0.392%) | 1,276 (0.308%) |
-| **Assembly including inline and tables** | **81,956 (19.766%)** | **78,883 (19.025%)** |
+| **Assembly including inline and tables** | **81,951 (19.764%)** | **78,878 (19.023%)** |
 
-Both columns account for the same 414,639 CODE bytes. The bundled C inventory has 13,537 placements covering 351,441 bytes (84.76%). Its fresh marker audit measured 13,521 routines and left 688 bytes across 15 routines unresolved; 937 additional bytes are compiler tables. The optional 10.0a figures carry forward its last audit and subtract both verified `nextpage_` C slices and the line-renderer instruction from assembly. Treating all unattributed bytes as assembly gives conservative remainders of 83,581 bytes (20.158%) and 80,159 bytes (19.332%).
+Both columns account for the same 414,639 CODE bytes. The bundled C inventory has 13,538 placements covering 351,446 bytes (84.76%). Its fresh marker audit measured 13,521 routines and left 688 bytes across 15 routines unresolved; 937 additional bytes are compiler tables. The optional 10.0a figures carry forward its last audit and subtract both verified `nextpage_` C slices and the two line-renderer slices from assembly. Treating all unattributed bytes as assembly gives conservative remainders of 83,576 bytes (20.156%) and 80,154 bytes (19.331%).
 
-The planar line renderer now supplies 69 bytes of `dispatch_device_line` from C, up from 62. A seven-byte `movsx` load of `screen_pixel_shift` compiles exactly at its linked address and retains its LE relocation. The remaining assembly is split around this instruction, preserving exact bytes and relocations in both compiler builds and the full executable.
+The planar line renderer now supplies 74 bytes of `dispatch_device_line` from C, up from 62. The five-byte positive-X branch/load and seven-byte `movsx` load of `screen_pixel_shift` compile exactly at their linked addresses; the latter retains its LE relocation. The remaining assembly is split around these C spans, preserving exact bytes and relocations in both compiler builds and the full executable.
 
 The held-sprite routine now supplies one additional 30-byte C slice for the Z-range argument loads and call. It is compiled as an isolated helper so the previously accepted `heldspr.obj` sections and source remain unchanged. The target slice's four sprite relocations and relative call match exactly.
 

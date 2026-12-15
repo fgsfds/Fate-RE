@@ -95,10 +95,11 @@ dispatch_device_line:
 dispatch_device_line_tail:
     neg edx
     mov eax, dword [ecx + 0x18]
-    jmp short .choose_y_step
+    times 2 db 0 ; supplied by matching C
 .positive_x:
-    mov eax, dword [ecx + 0x20]
+    times 3 db 0 ; supplied by matching C
 .choose_y_step:
+dispatch_device_line_tail_after_c_branch:
     mov ebx, dword [ebp - 0xc]
     sub ebx, dword [ebp - 0x10]
     test bx, bx
