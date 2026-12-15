@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13543,
-  "unique_code_bytes": 351545,
+  "routines": 13544,
+  "unique_code_bytes": 351570,
   "le_pointers": 20406,
   "non_routine_code_spans": [
     {
@@ -133938,6 +133938,16 @@
       "loaded_address": "0x6f5bd",
       "bytes": 18,
       "le_pointers": 2
+    },
+    {
+      "symbol": "move_text_rows_far_copy_",
+      "object": "rtfmemcp.obj",
+      "object_sha256": "be4509985a1a4650572c1ae6f79facb6e149b339cd6d901fdfd25a404fefaef5",
+      "sha256": "7649beb1802081b270edc6db06819e8fb6bcb52129d43445414295bfcf8c2a26",
+      "raw_offset": "0x94f80",
+      "loaded_address": "0x6f980",
+      "bytes": 25,
+      "le_pointers": 0
     },
     {
       "symbol": "get_video_configuration_",

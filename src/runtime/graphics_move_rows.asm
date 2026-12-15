@@ -183,21 +183,7 @@ move_text_rows:
     mov ecx, [ebp-8]
     mov esi, [ebp-28]
     mov edi, ebx
-    push ds
-    push es
-    push edi
-    xchg eax, ecx
-    mov ds, ax
-    mov es, dx
-    mov eax, ecx
-    shr ecx, 2
-    repne movsd
-    db 0x8a, 0xc8 ; mov cl, al using the register-load opcode
-    and cl, 3
-    repne movsb
-    pop eax
-    pop es
-    pop ds
+    times 25 db 0 ; C move_text_rows_far_copy_
     movsx eax, word [ebp-12]
     add eax, eax
     dec dword [ebp-16]
