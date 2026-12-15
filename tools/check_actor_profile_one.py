@@ -87,7 +87,7 @@ def check(executable, build):
     assert not sidestep_fields
     nbytes += SIDESTEP_SIZE
     nsites += len(sidestep_fields)
-    assert (nbytes, nsites) == (2004, 130)
+    assert (nbytes, nsites) == (2032, 133)
     count = 0
     reference = fixture.execute(memory, original, BASE, cases)
     trial = fixture.execute(memory, bytes(candidate), BASE, cases)

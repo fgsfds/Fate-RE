@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13568,
-  "unique_code_bytes": 352170,
-  "le_pointers": 20419,
+  "routines": 13571,
+  "unique_code_bytes": 352198,
+  "le_pointers": 20422,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -4944,6 +4944,16 @@
       "le_pointers": 2
     },
     {
+      "symbol": "profile_one_force_attack_gate_",
+      "object": "act1m1.obj",
+      "object_sha256": "dd2fbf0e84a6115c0f708ec0a386fb7ab46ebfac1382917aedfd1c64b5c23102",
+      "sha256": "3507d66a6a0893089d6cf57f1fe74d2b888cda644c4fe98c72ec01528ce9ea36",
+      "raw_offset": "0x3abfd",
+      "loaded_address": "0x155fd",
+      "bytes": 12,
+      "le_pointers": 1
+    },
+    {
       "symbol": "profile_one_impact_",
       "object": "act1m1.obj",
       "object_sha256": "02bd7d9417d26dc438d2c9335ecad24c744c069f2aee5e6beeed030688abc373",
@@ -5064,6 +5074,16 @@
       "le_pointers": 2
     },
     {
+      "symbol": "profile_one_ticks_per_step_load_",
+      "object": "act1m1.obj",
+      "object_sha256": "dd2fbf0e84a6115c0f708ec0a386fb7ab46ebfac1382917aedfd1c64b5c23102",
+      "sha256": "5bc84a7fc6a9ec0a7451b3ec0955c8c6af482feddfaa923060e269dc39f3b66c",
+      "raw_offset": "0x3b0ff",
+      "loaded_address": "0x15aff",
+      "bytes": 6,
+      "le_pointers": 1
+    },
+    {
       "symbol": "profile_one_sidestep_direction_",
       "object": "act1m1.obj",
       "object_sha256": "02bd7d9417d26dc438d2c9335ecad24c744c069f2aee5e6beeed030688abc373",
@@ -5112,6 +5132,16 @@
       "loaded_address": "0x15c7c",
       "bytes": 56,
       "le_pointers": 6
+    },
+    {
+      "symbol": "profile_one_attack_distance_gate_",
+      "object": "act1m1.obj",
+      "object_sha256": "dd2fbf0e84a6115c0f708ec0a386fb7ab46ebfac1382917aedfd1c64b5c23102",
+      "sha256": "7f7fb31a617f520bf7688d9a59209b5a914c2fb42097bae0f80157e5eb8275c9",
+      "raw_offset": "0x3b2ba",
+      "loaded_address": "0x15cba",
+      "bytes": 10,
+      "le_pointers": 1
     },
     {
       "symbol": "profile_one_attack_height_",
