@@ -400,6 +400,11 @@ before repeating a matrix.
   slot between the centered and toggle paths. Preserve both height reads across
   the pause check. The final transfer shares the small-text return. Test the
   complete renderer group before splitting another partial placement.
+  A bounded 10.5 sweep with the current source measured the direct-index form
+  at 1,417 bytes and the post-`strlen` reload elision at 1,374; the latter adds
+  a DATA fixup (46 vs 45) and neither matches a retained ASM span. Keep current
+  exact placements until a variant preserves the group layout and relocation
+  inventory. `work/menu-entry-candidates/sweep.json`.
 - **Mouse menu** — Narrowing the clobber list moves the XOR earlier. Formatting
   cleans up the pushes before the row load. Preserve that argument lifetime.
   `work/dsh-r2-mouse/v3.json`.
