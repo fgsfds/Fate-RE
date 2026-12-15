@@ -31296,6 +31296,7 @@ LEAVES.update({
     'path_movement_19b9d_': (0x3f19d, 6),
     'path_movement_19ba3_': (0x3f1a3, 10),
     'path_movement_19bad_': (0x3f1ad, 6),
+    'path_movement_19beb_': (0x3f1eb, 8),
     'path_target_19bb3_': (0x3f1b3, 21),
     'path_movement_19bc8_': (0x3f1c8, 1),
     'path_target_19bc9_': (0x3f1c9, 4),
@@ -31405,6 +31406,7 @@ LEAF_CODE_SLICES.update({
     'path_movement_19b9d_': ('move_sprite_toward_target_', 878, 884, 1138),
     'path_movement_19ba3_': ('movement_avoidance_y_', 10, 20, 27),
     'path_movement_19bad_': ('movement_y_velocity_', 15, 21, 22),
+    'path_movement_19beb_': ('move_sprite_toward_target_', 992, 1000, 1138),
     'path_target_19bb3_': ('move_sprite_toward_target_', 936, 957, 1138),
     'path_movement_19bc8_': ('movement_clip_frame_', 21, 22, 47),
     'path_target_19bc9_': ('move_sprite_toward_target_', 962, 966, 1138),
@@ -32361,7 +32363,7 @@ for _symbol, _address, _size, _c_start in ACTOR_COMMON_REUSED_SPANS:
                                  _c_start + _size, 697)
 
 
-if __name__ == '__main__':
+def _cli_main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
     parser.add_argument('object', type=Path)
@@ -33484,3 +33486,7 @@ for _ranged in (_one_ranged, _two_ranged, _movement, _destination, _setup, _phys
         LEAF_CODE_SLICES[_symbol] = (_public, _offset, _offset + _length, _size)
 LEAF_CODE_SLICES['address_cga_two_bit_prefix_'] = (
     'address_cga_mono_pixel_', 0, 22, 126)
+
+
+if __name__ == '__main__':
+    _cli_main()

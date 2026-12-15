@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13567,
-  "unique_code_bytes": 352162,
-  "le_pointers": 20418,
+  "routines": 13568,
+  "unique_code_bytes": 352170,
+  "le_pointers": 20419,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -8072,6 +8072,16 @@
       "loaded_address": "0x19bd6",
       "bytes": 21,
       "le_pointers": 0
+    },
+    {
+      "symbol": "path_movement_19beb_",
+      "object": "pathmove.obj",
+      "object_sha256": "e7bca95828cf256cc148dadb8d6453bb55c055a6bee5063cca810fe42b74c909",
+      "sha256": "95ae4ca01e176d42da805e0d96523bcb54f45e1e0e8a64360420034493db9dc4",
+      "raw_offset": "0x3f1eb",
+      "loaded_address": "0x19beb",
+      "bytes": 8,
+      "le_pointers": 1
     },
     {
       "symbol": "movement_compare_sector_tag_",

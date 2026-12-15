@@ -218,7 +218,7 @@ section .keep_19b58 align=1 vstart=0x19b58 follows=.keep_19b40
     add eax, edx
 
 section .keep_19beb align=1 vstart=0x19beb follows=.keep_19b58
-    movsx eax, word [nosplit eax*8 + sector_lotag]
+    times 8 db 0 ; C-owned bytes retained for packed verifier offsets
     times 3 db 0 ; C-owned bytes retained for packed verifier offsets
 
 section .keep_19bf8 align=1 vstart=0x19bf8 follows=.keep_19beb

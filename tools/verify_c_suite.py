@@ -6066,6 +6066,7 @@ OBJECT_NAMES.update(dict.fromkeys((
     'path_movement_19b9d_',
     'path_movement_19ba3_',
     'path_movement_19bad_',
+    'path_movement_19beb_',
     'path_target_19bb3_',
     'path_movement_19bc8_',
     'path_target_19bc9_',
