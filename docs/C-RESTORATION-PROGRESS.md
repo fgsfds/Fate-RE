@@ -4,29 +4,31 @@ The 741,347-byte executable remains byte-identical to the pinned image, includin
 
 | CODE attribution | Bundled 10.5 | With local 10.0a modules |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 330,932 (79.812%) | 333,009 (80.313%) |
-| Inline assembly in C objects | 19,008 (4.584%) | 18,930 (4.565%) |
+| Compiler-generated instructions | 331,131 (79.860%) | 333,208 (80.361%) |
+| Inline assembly in C objects | 18,809 (4.536%) | 18,731 (4.517%) |
 | Standalone assembly instructions | 58,601 (14.133%) | 56,602 (13.651%) |
-| Assembly tables and alignment | 4,970 (1.199%) | 4,922 (1.187%) |
-| Compiler tables and alignment | 837 (0.202%) | 885 (0.213%) |
+| Assembly tables and alignment | 4,870 (1.175%) | 4,822 (1.163%) |
+| Compiler tables and alignment | 937 (0.226%) | 985 (0.238%) |
 | Unmeasured instructions | 291 (0.070%) | 291 (0.070%) |
-| **Assembly including inline and tables** | **82,579 (19.916%)** | **80,454 (19.403%)** |
-| Assembly instructions only | 77,609 (18.717%) | 75,532 (18.216%) |
+| **Assembly including inline and tables** | **82,280 (19.844%)** | **80,155 (19.331%)** |
+| Assembly instructions only | 77,410 (18.669%) | 75,333 (18.168%) |
 
-Both columns account for the same 414,639 CODE bytes. The bundled build has 13,550 C placements covering 351,068 bytes (84.67%). The marker audit measured 13,537 placements. The remaining 13 cover 291 bytes in both builds. Counting all of them as assembly would raise the totals to 82,870 bytes (19.986%) and 80,745 bytes (19.474%) respectively. The standalone instructions include 768 bytes of indexed interrupt thunks. Another 263 instruction bytes belong to two real-mode handlers in DATA.
+Both columns account for the same 414,639 CODE bytes. The bundled build has 13,541 C placements covering 351,168 bytes (84.69%). The marker audit measured 13,528 placements. The remaining 13 cover 291 bytes in both builds. Counting all of them as assembly would raise the totals to 82,571 bytes (19.914%) and 80,446 bytes (19.401%) respectively. The standalone instructions include 768 bytes of indexed interrupt thunks. Another 263 instruction bytes belong to two real-mode handlers in DATA.
 
 The [component inventory](BINARY-DEPENDENCIES.md#component-inventory) groups the assembly instructions by next step. Alternative vendor and engine inputs earn no credit here.
 
 | Assembly work | Bundled 10.5 | With local 10.0a modules |
 | --- | ---: | ---: |
-| Review Fate code for C restoration | 10,282 | 8,205 |
+| Review Fate code for C restoration | 10,083 | 8,006 |
 | Review Build C-origin modules for source restoration | 27,444 | 27,444 |
 | Qualify historical library members | 15,538 | 15,538 |
 | Identify the provider before rewriting | 17,122 | 17,122 |
 | Preserve supported original assembly | 7,221 | 7,221 |
 | Investigate origin | 2 | 2 |
 
-Since the audit at `2195367`, the bundled build has 5,270 fewer measured inline bytes and 52,772 fewer standalone bytes. The net changes include attribution updates.
+Since the audit at `2195367`, the bundled build has 5,469 fewer measured inline bytes and 52,772 fewer standalone bytes. The net changes include attribution updates.
+
+The [board routing setup](../src/fate/sprite_route_dispatch.c) now compiles the cache reset, the 25-way dispatch and the waypoint scan as one continuous 1,032-byte prefix. Watcom 10.5 and 10.0a both generate those bytes and the 100-byte jump table. That retains 833 compiler bytes and replaces 199 inline bytes. Only this prefix and table enter the link from this object. The [continuations](../src/fate/route_sectors.c) still provide the last 754 bytes, including 150 inline bytes. The [routing tests](../tools/check_route_sectors.py) exercise the complete frame through the shared return on cache hits and misses.
 
 The [sprite effect](../src/fate/sprite_blast.c) now matches all 532 bytes from ordinary C under Watcom 10.0a and 10.5. It retains 324 compiler bytes and replaces 208 inline bytes, including the frame setup, coordinate handling and x87 conversions. Watcom emits the three `__CHP` calls for the casts to the velocity fields. The original doubles `clipdist` at byte 18 of the sprite and leaves `xrepeat` at byte 20 unchanged. The [fixture](../tools/check_apply_sprite_blast.py) covers ten cases at three placements, including coincident coordinates and both sides of the scale clamp. It rejects both accesses when redirected to the adjacent field.
 

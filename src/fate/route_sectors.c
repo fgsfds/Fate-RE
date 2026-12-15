@@ -1,15 +1,11 @@
-/* Route setup shares the dispatcher stack. Each C entry below starts at
- * an original branch target, with frame_slot naming the word at ESP.
+/* The board setup and waypoint scan now compile in sprite_route_dispatch.c.
+ * These continuations keep its 0x3c-byte frame and start at original branch
+ * targets. Each frame_slot names the word at ESP.
  */
 extern short route_last_zone;
 extern unsigned char route_records[], route_sector_lists[];
-extern void advance_route_zone(long);
-extern void updatesector(long, long, short *);
-#pragma aux updatesector parm [eax] [edx] [ebx] modify exact [eax ebx ecx];
-
 #define ROUTE_STACK(type, offset) (*(volatile type *)((char *)&frame_slot + (offset)))
 #define ROUTE_POINTS(offset) (*(long **)(route_records + (offset)))
-#define ROUTE_SECTORS(offset) (*(short **)(route_sector_lists + (offset)))
 
 extern long get_eax(void);
 #pragma aux get_eax = "" value [eax] modify exact [];
@@ -42,130 +38,8 @@ extern short get_cx(void);
 extern short get_ax(void);
 #pragma aux get_ax = "" value [ax] modify exact [];
 
-extern void resume_waypoint_loop(void);
-#pragma aux resume_waypoint_loop = "" aborts modify exact [];
-extern void skip_waypoint_terminator(void);
-#pragma aux skip_waypoint_terminator = "cmp esi,-1" "je near advance_route_zone" modify exact [];
-
-extern void continue_if_valid_waypoint(void);
-#pragma aux continue_if_valid_waypoint = "cmp word ptr [esp+24h],0" "db 7dh,24h" aborts modify exact [];
-
-void resolve_route_waypoint(long frame_slot);
-#pragma aux resolve_route_waypoint parm routine [] aborts modify exact [eax ebx ecx edx esi edi];
-
-void store_route_waypoint_sector(long frame_slot);
-#pragma aux store_route_waypoint_sector parm routine [] aborts modify exact [eax ebx ecx esi];
-
-extern void route_check_zone_index(long);
-extern void route_check_waypoint_index(long);
-extern void route_start_zone_scan(void);
-extern void jump_to_zone_check(void);
-#pragma aux jump_to_zone_check = "jmp near route_check_zone_index" aborts modify exact [];
-extern void jump_to_waypoint_check(void);
-#pragma aux jump_to_waypoint_check = "jmp near route_check_waypoint_index" aborts modify exact [];
-extern void check_route_zone_limit(void);
-#pragma aux check_route_zone_limit = "cmp ax,[route_last_zone]" "jle near route_start_zone_scan" modify exact [];
-
-void resolve_route_sectors(long frame_slot);
-#pragma aux resolve_route_sectors parm routine [] aborts modify exact [ebx];
-
-void route_start_zone_scan(void);
-#pragma aux route_start_zone_scan aborts modify exact [ecx];
-
-void advance_route_zone(long frame_slot);
-#pragma aux advance_route_zone parm routine [] aborts modify exact [];
-
-void route_check_zone_index(long frame_slot);
-#pragma aux route_check_zone_index parm routine [] aborts modify exact [eax];
-
-extern char route_error_buffer[];
-extern const char route_bad_waypoint[], route_missing_terminator[];
-extern void format_route_error(char *, const char *, ...);
-#pragma aux format_route_error parm caller [] modify exact [eax];
-extern void report_route_error(const char *);
-#pragma aux report_route_error parm [eax] modify exact [eax];
-extern void repeat_route_waypoints(void);
-#pragma aux repeat_route_waypoints = "movsx ebp,cx" "cmp ebp,32h" "jle near resolve_route_waypoint" modify exact [];
-void route_report_bad_waypoint(long frame_slot);
-#pragma aux route_report_bad_waypoint parm routine [] aborts modify exact [eax esi];
-
-void route_check_waypoint_index(long frame_slot);
-#pragma aux route_check_waypoint_index parm routine [] aborts modify exact [eax];
-
-void resolve_route_sectors(long frame_slot)
-{
-    ROUTE_STACK(long, 0x30) = put_ebx(0);
-    jump_to_zone_check();
-}
-
-void route_start_zone_scan(void)
-{
-    put_ecx(0);
-    jump_to_waypoint_check();
-}
-
-void resolve_route_waypoint(long frame_slot)
-{
-    put_eax(ROUTE_STACK(short, 0x30));
-    ROUTE_STACK(long, 0x14) = get_eax();
-    put_eax(get_eax() * 22);
-    put_ebx(get_ebp());
-    put_ebx(get_ebx() << 3);
-    put_eax((long)ROUTE_POINTS(get_eax()));
-    put_eax(get_eax() + get_ebx());
-    put_esi(*(long *)get_eax());
-    skip_waypoint_terminator();
-    put_edi(((long *)get_eax())[1]);
-    put_ebx((long)&ROUTE_STACK(short, 0x24));
-    put_edx(get_edi());
-    put_eax(get_esi());
-    updatesector(get_eax(), get_edx(), (short *)get_ebx());
-    continue_if_valid_waypoint();
-}
-
-void route_report_bad_waypoint(long frame_slot)
-{
-    format_route_error(route_error_buffer, route_bad_waypoint, put_esi(ROUTE_STACK(long, 0x14)),
-                       get_ebp(), get_esi(), get_edi());
-    report_route_error(route_error_buffer);
-    resume_waypoint_loop();
-}
-
-void store_route_waypoint_sector(long frame_slot)
-{
-    put_eax(ROUTE_STACK(short, 0x30));
-    put_eax(get_eax() * 22);
-    put_ebx(get_cx());
-    put_esi((long)ROUTE_SECTORS(get_eax()));
-    put_eax(ROUTE_STACK(long, 0x24));
-    put_ecx(get_ecx() + 1);
-    ((short *)get_esi())[get_ebx()] = get_ax();
-    resume_waypoint_loop();
-}
-
-void route_check_waypoint_index(long frame_slot)
-{
-    repeat_route_waypoints();
-    format_route_error(route_error_buffer, route_missing_terminator, put_eax(ROUTE_STACK(short, 0x30)));
-    report_route_error(route_error_buffer);
-    resume_waypoint_loop();
-}
-
-void advance_route_zone(long frame_slot)
-{
-    ++ROUTE_STACK(long, 0x30);
-    resume_waypoint_loop();
-}
-
-void route_check_zone_index(long frame_slot)
-{
-    put_eax(ROUTE_STACK(long, 0x30));
-    check_route_zone_limit();
-    resume_waypoint_loop();
-}
-
 extern short route_actor_sprite[];
-extern short route_sprite_hitag[];
+extern short route_sprite_extra[];
 extern unsigned char route_actor_sequence[];
 extern long route_sprite_x[], route_sprite_y[];
 extern void finish_actor_route(void);
@@ -173,7 +47,7 @@ extern void route_check_bounds_index(void);
 #define SPRITE_FIELD(field, offset) (*(field##_type *)((char *)route_sprite_##field + (offset)))
 typedef long x_type;
 typedef long y_type;
-typedef short hitag_type;
+typedef short extra_type;
 extern short put_ax(short);
 #pragma aux put_ax = "" parm [ax] value [ax] modify exact [];
 extern unsigned char put_dl(unsigned char);
@@ -195,7 +69,7 @@ void route_find_actor_sprite(long frame_slot)
     ROUTE_STACK(long, 0x28) = get_eax();
     put_eax(get_ax());
     put_eax(get_eax() * 44);
-    put_bx(SPRITE_FIELD(hitag, get_eax()));
+    put_bx(SPRITE_FIELD(extra, get_eax()));
     return_for_script_route();
     put_dl(route_actor_sequence[get_edx()]);
     ROUTE_STACK(unsigned char, 0x38) = get_dl();
@@ -409,13 +283,13 @@ void route_cross_zone(long frame_slot)
     finish_zone_crossing();
 }
 
-extern unsigned char route_floor_offsets[], route_ceiling_offsets[], route_widths[], route_next_hops[];
+extern unsigned char route_ceiling_offsets[], route_floor_offsets[], route_widths[], route_next_hops[];
 #define ROUTE_VALUE(type, column, offset) (*(type *)(route_##column + (offset)))
 /* The path selector removes the nine arguments staged by either entry. */
 extern void push_path_argument(long);
 #pragma aux push_path_argument = "" parm routine [] modify exact [];
-extern void load_route_ceiling_offset(void);
-#pragma aux load_route_ceiling_offset = "mov ebp,dword ptr [eax+route_ceiling_offsets]" modify exact [];
+extern void load_route_floor_offset(void);
+#pragma aux load_route_floor_offset = "mov ebp,dword ptr [eax+route_floor_offsets]" modify exact [];
 extern void select_sprite_path_target(void);
 #pragma aux select_sprite_path_target modify exact [eax ebx ecx edx esi edi];
 extern void restore_path_frame(void);
@@ -433,9 +307,9 @@ void route_move_to_zone_exit(long frame_slot)
     push_path_argument(get_eax());
     put_eax(ROUTE_STACK(short, 0x34));
     put_eax(get_eax() * 22);
-    put_edx(ROUTE_VALUE(long, floor_offsets, get_eax()));
+    put_edx(ROUTE_VALUE(long, ceiling_offsets, get_eax()));
     push_path_argument(get_edx());
-    put_ebx(ROUTE_VALUE(long, ceiling_offsets, get_eax()));
+    put_ebx(ROUTE_VALUE(long, floor_offsets, get_eax()));
     push_path_argument(get_ebx());
     put_edx(ROUTE_VALUE(short, widths, get_eax()));
     put_ecx(ROUTE_VALUE(long, next_hops, get_eax()));
@@ -474,9 +348,9 @@ void route_choose_actor_target(long frame_slot)
     push_path_argument(get_eax());
     put_eax(ROUTE_STACK(short, 0x34));
     put_eax(get_eax() * 22);
-    put_edi(ROUTE_VALUE(long, floor_offsets, get_eax()));
+    put_edi(ROUTE_VALUE(long, ceiling_offsets, get_eax()));
     push_path_argument(get_edi());
-    load_route_ceiling_offset();
+    load_route_floor_offset();
     push_path_argument(get_ebp());
     put_edx(ROUTE_VALUE(short, widths, get_eax()));
     push_path_argument(get_edx());

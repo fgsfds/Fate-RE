@@ -1,7 +1,7 @@
 """Verify exact waypoint-sector setup and actor zone selection."""
 import argparse
 from pathlib import Path
-from struct import pack, unpack_from
+from struct import pack, pack_into, unpack_from
 
 from unicorn import Uc, UC_ARCH_X86, UC_HOOK_CODE, UC_MODE_32
 from unicorn.x86_const import (
@@ -9,11 +9,13 @@ from unicorn.x86_const import (
     UC_X86_REG_EDX, UC_X86_REG_EIP, UC_X86_REG_ESI, UC_X86_REG_ESP,
 )
 
+import bind_sprite_routes as routes
+from check_sprite_route_dispatch import ARGUMENT_REGISTERS, ARGUMENTS, checked_prefix
 from le_fixups import read_le_fixups
 from verify_c_leaf import (
     DATA_OFFSETS, FUNCTION_ADDRESSES, LEAVES, bind_leaf_details, verify_leaf_relocations,
 )
-from verify_c_suite import ROUTE_BOUNDS_ENTRIES, ROUTE_CROSSING_ENTRIES, ROUTE_SECTOR_ENTRIES
+from verify_c_suite import ROUTE_BOUNDS_ENTRIES, ROUTE_CROSSING_ENTRIES, ROUTE_PATH_ENTRIES
 
 START = FUNCTION_ADDRESSES['resolve_route_sectors_']
 STOP = FUNCTION_ADDRESSES['route_find_actor_sprite_']
@@ -85,7 +87,7 @@ def zone_selection(code, actor, destination, bounds, expected, *, scripted=False
     emulator.mem_write(DATA_OFFSETS['_route_actor_sequence'] + 2, b'\x19')
     sprite = 44 * 3
     emulator.mem_write(DATA_OFFSETS['_route_sprite_x'] + sprite, pack('<ii', *actor))
-    emulator.mem_write(DATA_OFFSETS['_route_sprite_hitag'] + sprite, pack('<h', 0x4000 if scripted else 0))
+    emulator.mem_write(DATA_OFFSETS['_route_sprite_extra'] + sprite, pack('<h', 0x4000 if scripted else 0))
     emulator.mem_write(DATA_OFFSETS['_route_zone_bounds'], pack('<I', WAYPOINTS))
     emulator.mem_write(DATA_OFFSETS['_route_last_zone'], pack('<h', len(bounds) - 1))
     emulator.mem_write(WAYPOINTS, b''.join(pack('<iiii', *row) for row in bounds))
@@ -222,8 +224,97 @@ def bind_blocks(executable, obj, symbols):
     return bytes(original), bytes(restored), sites
 
 
-def check(executable, obj):
-    original, restored, sites = bind_blocks(executable, obj, ROUTE_SECTOR_ENTRIES)
+def run_route(code, *, cached, scripted):
+    """Enter with four register arguments, leave through the real shared RET."""
+    cpu = Uc(UC_ARCH_X86, UC_MODE_32)
+    cpu.mem_map(0x10000, 0x400000)
+    cpu.mem_write(routes.BASE, code)
+    ret = 0x3e1000
+    cpu.reg_write(UC_X86_REG_ESP, STACK)
+    cpu.mem_write(STACK, pack('<I', ret))
+    saved = (UC_X86_REG_ESI, UC_X86_REG_EDI, UC_X86_REG_EBP)
+    for reg, value in zip(saved, (0x123, 0x456, 0x765)):
+        cpu.reg_write(reg, value)
+    for reg, value in zip(ARGUMENT_REGISTERS, (2, 32, 92, 8)):
+        cpu.reg_write(reg, value)
+    data = {name: address + 0x80000 for name, address in DATA_OFFSETS.items()}
+    sprite = data['_sprite'] + 44 * 3
+    cache = data['_actor_route_cache'] + 16
+    bounds = WAYPOINTS + 0x800
+    cpu.mem_write(data['_route_current_board'], b'\x01')
+    cpu.mem_write(data['_route_loaded_board'], pack('<h', int(cached)))
+    cpu.mem_write(data['_route_actor_sprite'] + 4, pack('<h', 3))
+    cpu.mem_write(data['_route_actor_sequence'] + 2, b'\x13')
+    cpu.mem_write(sprite, pack('<ii', 3, 4))
+    # The scripted flag belongs to extra (+42), not hitag (+40).
+    cpu.mem_write(sprite + 40, pack('<HH', 0 if scripted else 0x4000, 0x4000 if scripted else 0))
+    cpu.mem_write(cache, pack('<ii', 23, 25))
+    cpu.mem_write(data['_route_zone_bounds'], pack('<I', bounds))
+    cpu.mem_write(bounds, pack('<iiii', 100, 100, 0, 0))
+    cpu.mem_write(data['_route_records'], pack('<IIIhii', WAYPOINTS, SECTORS, SECTORS + 512, 8, 440, 380))
+    cpu.mem_write(WAYPOINTS, pack('<iiii', 4, 7, -1, 123))
+    cpu.mem_write(SECTORS, pack('<hh', -3, -3))
+    board = FUNCTION_ADDRESSES['initialize_sprite_path_board_25_']
+    select = FUNCTION_ADDRESSES['select_sprite_path_target_']
+    calls = []
+
+    def observe(machine, address, size, context):
+        args = tuple(machine.reg_read(reg) for reg in ARGUMENT_REGISTERS)
+        calls.append(address)
+        if address == board:
+            assert args == tuple(value + 0x80000 for value in ARGUMENTS)
+        elif address == UPDATE:
+            assert args[:3] == (4, 7, STACK - 0x48 + 0x24)
+            machine.mem_write(args[2], pack('<h', 12))
+        else:
+            assert args == (3, 32, 92, 8)
+            assert unpack_from('<9i', machine.mem_read(STACK - 0x48 - 36, 36)) == (
+                -1, WAYPOINTS, SECTORS, SECTORS + 512, 8, 440, 380, 19, cache)
+        # updatesector preserves the inner loop counter in ECX.
+        for reg in ARGUMENT_REGISTERS[:3 if address == UPDATE else 4]:
+            machine.reg_write(reg, 0xdeadbeef)
+
+    for target in (board, UPDATE, select):
+        cpu.mem_write(target, b'\xc2\x24\x00' if target == select else b'\xc3')
+        cpu.hook_add(UC_HOOK_CODE, observe, begin=target, end=target)
+    cpu.emu_start(routes.ENTRY, ret, count=5000)
+    assert cpu.reg_read(UC_X86_REG_EIP) == ret
+    assert cpu.reg_read(UC_X86_REG_ESP) == STACK + 4
+    assert tuple(cpu.reg_read(reg) for reg in saved) == (0x123, 0x456, 0x765)
+    assert calls == ([] if cached else [board, UPDATE]) + ([] if scripted else [select])
+    assert cpu.mem_read(SECTORS, 4) == pack('<hh', -3 if cached else 12, -3)
+    assert cpu.mem_read(cache, 8) == pack('<ii', 23 if cached else -1, 25)
+
+
+def check_frame(executable, tail_obj, prefix_obj):
+    """Compare LE relocation with OMF binding across the two compiler inputs."""
+    raw = routes.BASE + 0x25600
+    size = routes.SIZE + 754
+    original = bytearray(executable[raw:raw + size])
+    pointers = read_le_fixups(executable)['pointers']
+    for address, value in pointers.between(routes.BASE, routes.BASE + size):
+        pack_into('<I', original, address - routes.BASE, value)
+    loaded, *_ = routes.bind(prefix_obj, loaded=True)
+    values = {key: offset + 0x80000 for key, offset in DATA_OFFSETS.items()}
+    symbols = ROUTE_BOUNDS_ENTRIES + ROUTE_PATH_ENTRIES + ROUTE_CROSSING_ENTRIES
+    reconstructed = bytearray(loaded)
+    for symbol in sorted(symbols, key=LEAVES.get):
+        assert raw + len(reconstructed) == LEAVES[symbol][0]
+        code, _ = bind_leaf_details(tail_obj, symbol, values, address=routes.BASE + len(reconstructed),
+                                    functions=FUNCTION_ADDRESSES)
+        reconstructed.extend(code)
+    assert reconstructed == original
+    for code in (bytes(original), bytes(reconstructed)):
+        for cached in (False, True):
+            for scripted in (False, True):
+                run_route(code, cached=cached, scripted=scripted)
+
+
+def check(executable, obj, prefix_obj):
+    expected, actual = checked_prefix(executable, prefix_obj)
+    original, restored = expected[START - routes.BASE:], actual[START - routes.BASE:]
+    assert len(original) == STOP - START
+    sites = sum(1 for _ in read_le_fixups(executable)['pointers'].between(START, STOP))
     for body in (original, restored):
         calls, logs, output = scan(body, [[(4, 7), (2, 9), (-1, 0)], [(3, 5), (-1, 0)]])
         assert calls == [(4, 7), (2, 9), (3, 5)] and not logs
@@ -254,17 +345,19 @@ def check(executable, obj):
     for same_body, exit_body in ((old_same, old_exit), (new_same, new_exit)):
         path_arguments(same_body, exit_body, same=True)
         path_arguments(same_body, exit_body, same=False)
+    check_frame(executable, obj, prefix_obj)
     size = len(original) + len(old_bounds) + len(old_crossing) + len(old_same) + len(old_exit)
     print(f'PASS: {size} exact bytes, {sites + bounds_sites + crossing_sites + same_sites + exit_sites} LE relocations, '
-          '12 waypoint, zone selection, crossing and path-call cases for original and restored routing')
+          '12 isolated cases and 4 complete routing calls on both original and restored code')
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
     parser.add_argument('object', type=Path)
+    parser.add_argument('prefix', type=Path)
     args = parser.parse_args()
-    check(args.executable.read_bytes(), args.object.read_bytes())
+    check(args.executable.read_bytes(), args.object.read_bytes(), args.prefix.read_bytes())
 
 
 if __name__ == '__main__':

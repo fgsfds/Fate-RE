@@ -35,7 +35,6 @@ FIXED_SHORT_BRANCHES = {
     'wallmost_slope_coefficient_': {0x34: bytes.fromhex('eb 1e')},
     # Transfer to wallmost_check_bottom_ in the separately placed wallclip object.
     'wallmost_clip_flags_': {0x111: bytes.fromhex('75 46')},
-    'resolve_route_waypoint_': {58: b'\x7d\x24'},
     'route_cross_zone_': {199: b'\xeb\x65'},
     'route_choose_actor_target_': {9: b'\x75\x61'},
     'env_scan_strings_': {19: b'\x74\x13'},
@@ -44,8 +43,6 @@ FIXED_SHORT_BRANCHES = {
     'pan_floor_cases_': {34: b'\xeb\x5b', 42: b'\xeb\x53'},
     'pan_ceiling_cases_': {38: b'\xeb\x25', 46: b'\xeb\x1d', 54: b'\xeb\x15'},
     'pan_ceiling_y_normal_': {6: b'\xeb\xe1'},
-    'initialize_board_routes_': {625: b'\xeb\x6a', 652: b'\xeb\x4f',
-                                 679: b'\xeb\x34', 706: b'\xeb\x19'},
 }
 
 MARK_BEGIN, MARK_END = b'\xf1', b'\xf4'

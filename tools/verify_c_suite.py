@@ -261,8 +261,6 @@ OBJECT_NAMES['clearview_check_planar_'] = 'clrview'
 OBJECT_NAMES['clearview_linear_'] = 'clrview'
 OBJECT_NAMES['clearview_service_timer_'] = 'clrview'
 OBJECT_NAMES['clearallviews_'] = 'clrviews'
-OBJECT_NAMES['initialize_board_routes_'] = 'routedsp'
-OBJECT_NAMES['route_actor_toward_target_'] = 'routedsp'
 PAN_ENTRIES = (
     'update_sector_panning_',
     'pan_prepare_sector_',
@@ -272,16 +270,6 @@ PAN_ENTRIES = (
     'pan_ceiling_y_normal_',
 )
 OBJECT_NAMES.update(dict.fromkeys(PAN_ENTRIES, 'sectpan'))
-ROUTE_SECTOR_ENTRIES = (
-    'resolve_route_sectors_',
-    'route_start_zone_scan_',
-    'resolve_route_waypoint_',
-    'route_report_bad_waypoint_',
-    'store_route_waypoint_sector_',
-    'route_check_waypoint_index_',
-    'advance_route_zone_',
-    'route_check_zone_index_',
-)
 ROUTE_BOUNDS_ENTRIES = (
     'route_find_actor_sprite_',
     'route_read_bounds_',
@@ -293,7 +281,7 @@ ROUTE_PATH_ENTRIES = (
     'route_choose_actor_target_',
     'route_select_target_tail_',
 )
-OBJECT_NAMES.update(dict.fromkeys(ROUTE_SECTOR_ENTRIES + ROUTE_BOUNDS_ENTRIES + ROUTE_CROSSING_ENTRIES + ROUTE_PATH_ENTRIES, 'routesec'))
+OBJECT_NAMES.update(dict.fromkeys(ROUTE_BOUNDS_ENTRIES + ROUTE_CROSSING_ENTRIES + ROUTE_PATH_ENTRIES, 'routesec'))
 OBJECT_NAMES['clearallviews_fill_dwords_'] = 'clrviews'
 OBJECT_NAMES['clearallviews_dispatch_backend_'] = 'clrviews'
 OBJECT_NAMES['clearallviews_vga_planes_'] = 'clrviews'
@@ -6758,7 +6746,7 @@ GROUPS = {
     'tilecopy': (336, ('copytilepiece_',)),
     'prepmir': (712, ('preparemirror_',)),
     'loadart': (752, ('load_art_files_',)),
-    'routesec': (961, ROUTE_SECTOR_ENTRIES + ROUTE_BOUNDS_ENTRIES + ROUTE_CROSSING_ENTRIES + ROUTE_PATH_ENTRIES),
+    'routesec': (754, ROUTE_BOUNDS_ENTRIES + ROUTE_CROSSING_ENTRIES + ROUTE_PATH_ENTRIES),
     'wallmost': (646, (
         'wallmost_',
         'wallmost_flat_height_',

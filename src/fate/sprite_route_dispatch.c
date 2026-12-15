@@ -1,200 +1,218 @@
-/* The original CODE table enters each call at its historical byte offset.
- * Every case shares the routing function's frame and resumes sector resolution.
+/* Watcom emits the 25-entry jump table, cache reset, board initialization
+ * and waypoint scan together. The exact build places this through the start
+ * of the actor lookup. The rest of this function supplies compiler context.
+ * route_sectors.c still owns those instructions in the linked image.
  */
-typedef struct RouteRecord RouteRecord;
-extern short route_last_zone;
-extern unsigned char *route_zone_routes, *route_zone_bounds;
-extern unsigned char route_records[];
-extern void resolve_route_sectors(long frame_slot);
-extern void resume_route_resolution(void);
-#pragma aux resume_route_resolution = "jmp near resolve_route_sectors" modify exact [eax ebx ecx edx];
-extern void resume_route_21(void);
-#pragma aux resume_route_21 = "db 0ebh, 6ah" modify exact [eax ebx ecx edx];
-extern void resume_route_22(void);
-#pragma aux resume_route_22 = "db 0ebh, 4fh" modify exact [eax ebx ecx edx];
-extern void resume_route_23(void);
-#pragma aux resume_route_23 = "db 0ebh, 34h" modify exact [eax ebx ecx edx];
-extern void resume_route_24(void);
-#pragma aux resume_route_24 = "db 0ebh, 19h" modify exact [eax ebx ecx edx];
-extern void continue_to_route_resolution(void);
-#pragma aux continue_to_route_resolution = "" aborts modify exact [];
-extern void initialize_sprite_path_board_25(short *, unsigned char **, unsigned char **, RouteRecord *);
-#pragma aux initialize_sprite_path_board_25 parm [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
-extern void initialize_sprite_path_board_24(short *, unsigned char **, unsigned char **, RouteRecord *);
-#pragma aux initialize_sprite_path_board_24 parm [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
-extern void initialize_sprite_path_board_23(short *, unsigned char **, unsigned char **, RouteRecord *);
-#pragma aux initialize_sprite_path_board_23 parm [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
-extern void initialize_sprite_path_board_22(short *, unsigned char **, unsigned char **, RouteRecord *);
-#pragma aux initialize_sprite_path_board_22 parm [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
-extern void initialize_sprite_path_board_21(short *, unsigned char **, unsigned char **, RouteRecord *);
-#pragma aux initialize_sprite_path_board_21 parm [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
-extern void initialize_sprite_path_board_20(short *, unsigned char **, unsigned char **, RouteRecord *);
-#pragma aux initialize_sprite_path_board_20 parm [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
-extern void initialize_sprite_path_board_19(short *, unsigned char **, unsigned char **, RouteRecord *);
-#pragma aux initialize_sprite_path_board_19 parm [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
-extern void initialize_sprite_path_board_18(short *, unsigned char **, unsigned char **, RouteRecord *);
-#pragma aux initialize_sprite_path_board_18 parm [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
-extern void initialize_sprite_path_board_17(short *, unsigned char **, unsigned char **, RouteRecord *);
-#pragma aux initialize_sprite_path_board_17 parm [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
-extern void initialize_sprite_path_board_16(short *, unsigned char **, unsigned char **, RouteRecord *);
-#pragma aux initialize_sprite_path_board_16 parm [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
-extern void initialize_sprite_path_board_15(short *, unsigned char **, unsigned char **, RouteRecord *);
-#pragma aux initialize_sprite_path_board_15 parm [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
-extern void initialize_sprite_path_board_14(short *, unsigned char **, unsigned char **, RouteRecord *);
-#pragma aux initialize_sprite_path_board_14 parm [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
-extern void initialize_sprite_path_board_13(short *, unsigned char **, unsigned char **, RouteRecord *);
-#pragma aux initialize_sprite_path_board_13 parm [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
-extern void initialize_sprite_path_board_12(short *, unsigned char **, unsigned char **, RouteRecord *);
-#pragma aux initialize_sprite_path_board_12 parm [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
-extern void initialize_sprite_path_board_11(short *, unsigned char **, unsigned char **, RouteRecord *);
-#pragma aux initialize_sprite_path_board_11 parm [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
-extern void initialize_sprite_path_board_10(short *, unsigned char **, unsigned char **, RouteRecord *);
-#pragma aux initialize_sprite_path_board_10 parm [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
-extern void initialize_sprite_path_board_09(short *, unsigned char **, unsigned char **, RouteRecord *);
-#pragma aux initialize_sprite_path_board_09 parm [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
-extern void initialize_sprite_path_board_08(short *, unsigned char **, unsigned char **, RouteRecord *);
-#pragma aux initialize_sprite_path_board_08 parm [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
-extern void initialize_sprite_path_board_07(short *, unsigned char **, unsigned char **, RouteRecord *);
-#pragma aux initialize_sprite_path_board_07 parm [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
-extern void initialize_sprite_path_board_06(short *, unsigned char **, unsigned char **, RouteRecord *);
-#pragma aux initialize_sprite_path_board_06 parm [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
-extern void initialize_sprite_path_board_05(short *, unsigned char **, unsigned char **, RouteRecord *);
-#pragma aux initialize_sprite_path_board_05 parm [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
-extern void initialize_sprite_path_board_04(short *, unsigned char **, unsigned char **, RouteRecord *);
-#pragma aux initialize_sprite_path_board_04 parm [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
-extern void initialize_sprite_path_board_03(short *, unsigned char **, unsigned char **, RouteRecord *);
-#pragma aux initialize_sprite_path_board_03 parm [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
-extern void initialize_sprite_path_board_02(short *, unsigned char **, unsigned char **, RouteRecord *);
-#pragma aux initialize_sprite_path_board_02 parm [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
-extern void initialize_sprite_path_board_01(short *, unsigned char **, unsigned char **, RouteRecord *);
-#pragma aux initialize_sprite_path_board_01 parm [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
-
-#define INITIALIZE_BOARD(board) initialize_sprite_path_board##board(&route_last_zone, &route_zone_routes, &route_zone_bounds, (RouteRecord *)route_records)
-
-void initialize_board_routes(void);
-#pragma aux initialize_board_routes aborts modify exact [eax ebx ecx edx];
-
-void initialize_board_routes(void)
-{
-    INITIALIZE_BOARD(_25);
-    resume_route_resolution();
-    INITIALIZE_BOARD(_24);
-    resume_route_resolution();
-    INITIALIZE_BOARD(_23);
-    resume_route_resolution();
-    INITIALIZE_BOARD(_22);
-    resume_route_resolution();
-    INITIALIZE_BOARD(_21);
-    resume_route_resolution();
-    INITIALIZE_BOARD(_20);
-    resume_route_resolution();
-    INITIALIZE_BOARD(_19);
-    resume_route_resolution();
-    INITIALIZE_BOARD(_18);
-    resume_route_resolution();
-    INITIALIZE_BOARD(_17);
-    resume_route_resolution();
-    INITIALIZE_BOARD(_16);
-    resume_route_resolution();
-    INITIALIZE_BOARD(_15);
-    resume_route_resolution();
-    INITIALIZE_BOARD(_14);
-    resume_route_resolution();
-    INITIALIZE_BOARD(_13);
-    resume_route_resolution();
-    INITIALIZE_BOARD(_12);
-    resume_route_resolution();
-    INITIALIZE_BOARD(_11);
-    resume_route_resolution();
-    INITIALIZE_BOARD(_10);
-    resume_route_resolution();
-    INITIALIZE_BOARD(_09);
-    resume_route_resolution();
-    INITIALIZE_BOARD(_08);
-    resume_route_resolution();
-    INITIALIZE_BOARD(_07);
-    resume_route_resolution();
-    INITIALIZE_BOARD(_06);
-    resume_route_resolution();
-    INITIALIZE_BOARD(_05);
-    resume_route_21();
-    INITIALIZE_BOARD(_04);
-    resume_route_22();
-    INITIALIZE_BOARD(_03);
-    resume_route_23();
-    INITIALIZE_BOARD(_02);
-    resume_route_24();
-    INITIALIZE_BOARD(_01);
-    continue_to_route_resolution();
-}
-
-extern signed char route_current_board;
-extern short route_loaded_board;
-extern unsigned long route_navigation_dispatch[];
-
+typedef unsigned long U32;
+#pragma pack(1)
 typedef struct {
-    long waypoint;
-    long next;
-} RouteCacheEntry;
-extern RouteCacheEntry actor_route_cache[];
-extern void route_find_actor_sprite(long frame_slot);
+    long x, y, z;
+    short cstat, picnum;
+    signed char shade;
+    unsigned char pal, clipdist, filler, xrepeat, yrepeat;
+    signed char xoffset, yoffset;
+    short sectnum, statnum, ang, owner, xvel, yvel, zvel, lotag, hitag, extra;
+} Sprite;
+#pragma pack()
+typedef char CheckSpriteStride[sizeof(Sprite) == 44 ? 1 : -1];
 
-/* Both caller paths share this frame with the assembly sector resolver. */
-extern void set_up_route_frame(void);
-#pragma aux set_up_route_frame = "push esi" "push edi" "push ebp" "sub esp,2ch" "push eax" "push edx" "push ebx" "push ecx" modify exact [eax ebx ecx edx esi edi];
+extern Sprite sprite[];
+typedef struct { long x, y; } Point;
+typedef struct { unsigned char exit_index, dest_zone, dest_index; } Hop;
+typedef struct { long x1, y1, x2, y2; } Bounds;
+#pragma pack(1)
+typedef struct {
+    Point *points;
+    short *sectors;
+    unsigned char *next_hops;
+    short width;
+    long floor_delta, ceiling_delta;
+} RouteRecord;
+#pragma pack()
+typedef char CheckRouteStride[sizeof(RouteRecord) == 22 ? 1 : -1];
+extern short route_last_zone, route_actor_sprite[], route_loaded_board;
+extern signed char route_current_board;
+extern unsigned char route_actor_sequence[];
+extern Bounds *route_zone_bounds;
+extern Hop *route_zone_routes;
+extern RouteRecord route_records[];
+extern Point actor_route_cache[];
+extern long route_sector_floor_z[];
+extern void updatesector(long, long, short *);
+#pragma aux updatesector parm [eax] [edx] [ebx] modify exact [eax edx ebx];
+extern void changespritesect(int, int);
+#pragma aux changespritesect parm [eax] [edx] modify exact [eax edx];
+extern char route_error_buffer[];
+extern const char route_bad_waypoint[], route_missing_terminator[];
+extern void format_route_error(char *, const char *, ...);
+#pragma aux format_route_error parm caller [] modify exact [eax];
+extern void report_route_error(const char *);
+#pragma aux report_route_error parm [eax] modify exact [eax];
+extern long absolute_long(long);
+#pragma aux absolute_long parm [eax] modify exact [eax];
+extern void select_sprite_path_target(int, long, long, short, int, const Point *,
+                                      const short *, const unsigned char *, short,
+                                      long, long, unsigned char, Point *);
+#pragma aux select_sprite_path_target parm routine [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
 
-extern short set_route_ax(short);
-#pragma aux set_route_ax = "" parm [ax] value [ax] modify exact [];
-extern short get_route_ax(void);
-#pragma aux get_route_ax = "" value [ax] modify exact [];
-extern long set_route_eax(long);
-#pragma aux set_route_eax = "" parm [eax] value [eax] modify exact [];
-extern long get_route_eax(void);
-#pragma aux get_route_eax = "" value [eax] modify exact [];
-extern int set_route_ecx(int);
-#pragma aux set_route_ecx = "" parm [ecx] value [ecx] modify exact [];
-extern int get_route_ecx(void);
-#pragma aux get_route_ecx = "" value [ecx] modify exact [];
-extern short get_route_cx(void);
-#pragma aux get_route_cx = "" value [cx] modify exact [];
-extern int set_route_edx(int);
-#pragma aux set_route_edx = "" parm [edx] value [edx] modify exact [];
-extern int get_route_edx(void);
-#pragma aux get_route_edx = "" value [edx] modify exact [];
-extern unsigned char set_route_al(unsigned char);
-#pragma aux set_route_al = "" parm [al] value [al] modify exact [];
-extern unsigned char get_route_al(void);
-#pragma aux get_route_al = "" value [al] modify exact [];
-/* These are machine-label transfers into an existing shared stack frame,
-   not C calls to the resolver's stack-parameter entry points. */
-extern void skip_routes_for_loaded_board(void);
-#pragma aux skip_routes_for_loaded_board = "cmp ax,[route_loaded_board]" "je near route_find_actor_sprite" modify exact [edx];
-extern unsigned long checked_route_board(unsigned char);
-#pragma aux checked_route_board = "cmp al,18h" "ja near resolve_route_sectors" parm [al] value [eax] modify exact [eax];
-extern void dispatch_route_initializer(void);
-#pragma aux dispatch_route_initializer = "jmp dword cs:[eax*4+route_navigation_dispatch]" aborts modify exact [eax];
+/* The recovered board symbols run in reverse order. */
+#define BOARD(n) \
+    extern void initialize_sprite_path_board##n(short *, Hop **, Bounds **, RouteRecord *);
+BOARD(_01)
+BOARD(_02)
+BOARD(_03)
+BOARD(_04)
+BOARD(_05)
+BOARD(_06)
+BOARD(_07)
+BOARD(_08)
+BOARD(_09)
+BOARD(_10)
+BOARD(_11)
+BOARD(_12)
+BOARD(_13)
+BOARD(_14)
+BOARD(_15)
+BOARD(_16)
+BOARD(_17)
+BOARD(_18)
+BOARD(_19)
+BOARD(_20)
+BOARD(_21)
+BOARD(_22)
+BOARD(_23)
+BOARD(_24)
+BOARD(_25)
+#define INIT(n) \
+    initialize_sprite_path_board##n(&route_last_zone, &route_zone_routes, \
+                                    &route_zone_bounds, route_records)
 
-void route_actor_toward_target(void);
-#pragma aux route_actor_toward_target aborts modify exact [eax ebx ecx edx esi edi];
+/* Empty constraints pin the sector store and the exit index. */
+extern long waypoint_index(long);
+#pragma aux waypoint_index = "" parm [ebx] value [ebx] modify exact [];
+extern short *sector_list(short *);
+#pragma aux sector_list = "" parm [esi] value [esi] modify exact [];
+extern long exit_index(long);
+#pragma aux exit_index = "" parm [esi] value [esi] modify exact [];
 
-void route_actor_toward_target(void)
+#define MIN(a, b) ((a) < (b) ? (a) : (b))
+#define MAX(a, b) ((a) > (b) ? (a) : (b))
+#define ROUTE(a, b) (route_zone_routes + (a) * (route_last_zone + 1))[b]
+#define MOVE(index) \
+    select_sprite_path_target(spr, target_x, target_y, target_sector, (index), \
+        route_records[current].points, route_records[current].sectors, \
+        route_records[current].next_hops, route_records[current].width, \
+        route_records[current].floor_delta, route_records[current].ceiling_delta, \
+        step, &actor_route_cache[actor])
+
+void route_actor_toward_target(short actor, long target_x, long target_y, short target_sector)
 {
-    set_up_route_frame();
-    set_route_ax(route_current_board);
-    skip_routes_for_loaded_board();
-    set_route_edx(-1);
-    /* Invalidate the cached waypoint in each actor slot when the board changes. */
-    *(volatile short *)&route_loaded_board = get_route_ax();
-    set_route_ecx(0);
-    goto check_cache;
-clear_entry:
-    set_route_ecx(get_route_ecx() + 1);
-    actor_route_cache[get_route_eax()].waypoint = get_route_edx();
-check_cache:
-    if (set_route_eax(get_route_cx()) < 500)
-        goto clear_entry;
-    set_route_al(route_current_board);
-    set_route_al(get_route_al() - 1);
-    set_route_eax(checked_route_board(get_route_al()) & 0xff);
-    dispatch_route_initializer();
+    short i, j, zone, spr, current, destination, sector, exit, next, point;
+    long left, right, top, bottom, x, y, player_x, player_y;
+    unsigned char step;
+
+    if (route_loaded_board != route_current_board) {
+        route_loaded_board = route_current_board;
+        for (j = 0; (long)j < 500; ++j)
+            actor_route_cache[j].x = -1;
+
+        switch (route_current_board) {
+        case 1: INIT(_25); break;
+        case 2: INIT(_24); break;
+        case 3: INIT(_23); break;
+        case 4: INIT(_22); break;
+        case 5: INIT(_21); break;
+        case 6: INIT(_20); break;
+        case 7: INIT(_19); break;
+        case 8: INIT(_18); break;
+        case 9: INIT(_17); break;
+        case 10: INIT(_16); break;
+        case 11: INIT(_15); break;
+        case 12: INIT(_14); break;
+        case 13: INIT(_13); break;
+        case 14: INIT(_12); break;
+        case 15: INIT(_11); break;
+        case 16: INIT(_10); break;
+        case 17: INIT(_09); break;
+        case 18: INIT(_08); break;
+        case 19: INIT(_07); break;
+        case 20: INIT(_06); break;
+        case 21: INIT(_05); break;
+        case 22: INIT(_04); break;
+        case 23: INIT(_03); break;
+        case 24: INIT(_02); break;
+        case 25: INIT(_01); break;
+        }
+
+        for (zone = 0; zone <= route_last_zone; ++zone) {
+            /* X alone marks the end. Entry 50 is still a valid point. */
+            for (j = 0; (long)j <= 50; ++j) {
+                x = route_records[zone].points[j].x;
+                if (x == -1L)
+                    goto found_end;
+                y = route_records[zone].points[j].y;
+                updatesector(x, y, &sector);
+                if (sector < 0) {
+                    format_route_error(route_error_buffer, route_bad_waypoint, zone, j, x, y);
+                    report_route_error(route_error_buffer);
+                }
+                sector_list(route_records[zone].sectors)[waypoint_index(j)] = sector;
+            }
+            format_route_error(route_error_buffer, route_missing_terminator, zone);
+            report_route_error(route_error_buffer);
+        found_end:
+            ;
+        }
+    }
+
+    /* Context only from this point. The original assumes that both points
+     * lie inside a zone. The last matching rectangle wins on overlaps. */
+    spr = route_actor_sprite[actor];
+    if ((long)(short)(sprite[spr].extra & 0x4000))
+        return;
+    step = route_actor_sequence[actor];
+    player_x = sprite[spr].x;
+    player_y = sprite[spr].y;
+    for (i = 0; i <= route_last_zone; ++i) {
+        long x1, x2, y1, y2;
+        x1 = route_zone_bounds[i].x1;
+        x2 = route_zone_bounds[i].x2;
+        left = MIN(x1, x2);
+        right = MAX(x1, x2);
+        y1 = route_zone_bounds[i].y1;
+        y2 = route_zone_bounds[i].y2;
+        top = MIN(y1, y2);
+        bottom = MAX(y1, y2);
+        if (left <= target_x && right >= target_x && top <= target_y && bottom >= target_y)
+            destination = i;
+        if (player_x >= left && player_x <= right && player_y >= top && player_y <= bottom)
+            current = i;
+    }
+
+    if (current == destination) {
+        MOVE(-1);
+        return;
+    }
+    exit = ROUTE(current, destination).exit_index - 1;
+    {
+        Point *p = route_records[current].points + exit_index(exit);
+        x = p->x;
+        y = p->y;
+    }
+    if (absolute_long((long)((U32)x - (U32)player_x)) < 256 &&
+        absolute_long((long)((U32)y - (U32)player_y)) < 256) {
+        next = ROUTE(current, destination).dest_zone - 1;
+        point = ROUTE(current, destination).dest_index - 1;
+        x = route_records[next].points[point].x;
+        y = route_records[next].points[point].y;
+        sector = route_records[next].sectors[point];
+        sprite[spr].z += (U32)route_sector_floor_z[10 * sector] -
+                         route_sector_floor_z[10 * sprite[spr].sectnum];
+        changespritesect(spr, sector);
+        sprite[spr].x = x;
+        sprite[spr].y = y;
+        actor_route_cache[actor].x = -1;
+    } else {
+        MOVE(exit);
+    }
 }

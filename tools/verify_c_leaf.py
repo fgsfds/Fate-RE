@@ -1346,20 +1346,10 @@ LEAVES.update({
     for index, name in enumerate(SPRITE_PATH_BOARDS[:15])
 })
 LEAVES.update(zip(SPRITE_PATH_BOARDS[15:], SPRITE_PATH_VARIANTS))
-LEAVES['initialize_board_routes_'] = (0x42a4a, 733)
-LEAVES['route_actor_toward_target_'] = (0x429ee, 92)
 FUNCTION_ADDRESSES.update({name: LEAVES[name][0] - 0x25600 for name in SPRITE_PATH_BOARDS})
 FUNCTION_ADDRESSES['resolve_route_sectors_'] = 0x1d727
 FUNCTION_ADDRESSES['route_find_actor_sprite_'] = 0x1d7f6
 LEAVES.update({
-    'resolve_route_sectors_': (0x42d27, 11),
-    'route_start_zone_scan_': (0x42d32, 7),
-    'resolve_route_waypoint_': (0x42d39, 60),
-    'route_report_bad_waypoint_': (0x42d75, 36),
-    'store_route_waypoint_sector_': (0x42d99, 26),
-    'route_check_waypoint_index_': (0x42db3, 46),
-    'advance_route_zone_': (0x42de1, 4),
-    'route_check_zone_index_': (0x42de5, 17),
     'route_find_actor_sprite_': (0x42df6, 77),
     'route_read_bounds_': (0x42e43, 126),
     'route_check_bounds_index_': (0x42ec1, 16),
@@ -1370,13 +1360,6 @@ LEAVES.update({
     'route_select_target_tail_': (0x430dc, 12),
 })
 FUNCTION_ADDRESSES.update({
-    'route_start_zone_scan_': 0x1d732,
-    'resolve_route_waypoint_': 0x1d739,
-    'route_report_bad_waypoint_': 0x1d775,
-    'store_route_waypoint_sector_': 0x1d799,
-    'route_check_waypoint_index_': 0x1d7b3,
-    'advance_route_zone_': 0x1d7e1,
-    'route_check_zone_index_': 0x1d7e5,
     'route_read_bounds_': 0x1d843,
     'route_check_bounds_index_': 0x1d8c1,
     'finish_actor_route_': 0x1dae1,
@@ -1393,14 +1376,14 @@ DATA_OFFSETS.update({
     '_route_records': 0x83d88,
     '_route_sector_lists': 0x83d8c,
     '_route_actor_sprite': 0x7dab8,
-    '_route_sprite_hitag': 0x2040ca,
+    '_route_sprite_extra': 0x2040ca,
     '_route_actor_sequence': 0x7e4e2,
     '_route_sprite_x': 0x2040a0,
     '_route_sprite_sector': 0x2040b8,
     '_route_sprite_z': 0x2040a8,
     '_route_sector_floor_z': 0x27c3a8,
-    '_route_floor_offsets': 0x83d9a,
-    '_route_ceiling_offsets': 0x83d96,
+    '_route_ceiling_offsets': 0x83d9a,
+    '_route_floor_offsets': 0x83d96,
     '_route_widths': 0x83d94,
     '_route_next_hops': 0x83d90,
     '_route_sprite_y': 0x2040a4,
@@ -3671,6 +3654,8 @@ LEAF_CONTEXT_SUFFIXES['round_single_store'] = b'\xC3'
 LEAF_CONTEXT_SUFFIXES['round_double_overflow_mask'] = b'\xC3'
 
 LEAF_CODE_SLICES = {
+    # The switch binder verifies the whole object before placing the setup.
+    'route_actor_toward_target_': ('route_actor_toward_target_', 0, 1032, 1787),
     # Reuse the defined TEST prefix from Watcom's native abs() implementation.
     # The following JNS remains owned by sprite_interaction.asm.
     'extend_single_store_': ('store_extended_value', 0, 9, 10),
@@ -4357,7 +4342,6 @@ def verify_leaf_relocations(code, bindings, pointers, address, *, code_bindings=
 
 
 CODE_OFFSETS['_clearallviews_dispatch_table'] = 0x4d08a
-CODE_OFFSETS['_route_navigation_dispatch'] = 0xd38a
 CODE_OFFSETS['_pan_dispatch'] = 0x1e5e
 CODE_OFFSETS['_board_player_palette_dispatch'] = 0x1e133
 FUNCTION_ADDRESSES.update({

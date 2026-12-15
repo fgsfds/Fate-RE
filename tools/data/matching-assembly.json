@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 3479,
-  "unique_code_bytes": 63571,
-  "le_pointers": 2189,
+  "unique_code_bytes": 63471,
+  "le_pointers": 2164,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -1022,18 +1022,6 @@
       "loaded_address": "0x1df0e",
       "binary_offset": 128,
       "le_pointers": 0,
-      "kind": "declared read-only tables in CODE"
-    },
-    {
-      "symbol": "navigation_dispatch",
-      "source": "src/fate/sprite_navigation_dispatch.asm",
-      "binary": "sprite_navigation_dispatch.bin",
-      "sha256": "78ceaa599f7f1d9e93b715c47149f56c413513a323b395f4c714b68b668b4a59",
-      "bytes": 100,
-      "raw_offset": "0x4298a",
-      "loaded_address": "0x1d38a",
-      "binary_offset": 0,
-      "le_pointers": 25,
       "kind": "declared read-only tables in CODE"
     },
     {
