@@ -749,7 +749,8 @@ class FreeRestorationCoverage(unittest.TestCase):
 
 class VesaTailSlice(unittest.TestCase):
     def test_segment_load_is_c_and_assembly_starts_after_it(self):
-        from verify_c_leaf import CODE_OFFSETS, FUNCTION_ADDRESSES, LEAVES, LEAF_CODE_SLICES
+        from verify_c_leaf import (CODE_OFFSETS, FUNCTION_ADDRESSES, LEAVES,
+                                   LEAF_CODE_SLICES)
         from verify_c_suite import OBJECT_NAMES
         from verify_assembly_suite import ROUTINES
         symbol = 'load_video_dos_segment_'
@@ -758,6 +759,16 @@ class VesaTailSlice(unittest.TestCase):
         self.assertEqual(FUNCTION_ADDRESSES[symbol], 0x43acf)
         self.assertEqual(LEAF_CODE_SLICES[symbol], ('get_vesa_mode_info_', 0x7f, 0x85, 221))
         self.assertEqual(OBJECT_NAMES[symbol], 'allocvid')
-        tail = next(row for row in ROUTINES if row[0] == 'allocate_video_dos_memory_tail')
-        self.assertEqual(tail[3:5], (0x43ad5, 83))
-        self.assertEqual(tail[5], {27: 0x93fec, 61: 0x93fec})
+        copy_call = 'allocate_video_dos_copy_far_call_'
+        self.assertEqual(LEAVES[copy_call], (0x690eb, 32))
+        self.assertEqual(LEAF_CODE_SLICES[copy_call],
+                         ('get_vesa_mode_info_', 0x9e, 0xbe, 221))
+        self.assertEqual(OBJECT_NAMES[copy_call], 'allocvid')
+        prefix = next(row for row in ROUTINES
+                      if row[0] == 'allocate_video_dos_memory_tail_retained_0')
+        suffix = next(row for row in ROUTINES
+                      if row[0] == 'allocate_video_dos_memory_tail_retained_36')
+        self.assertEqual(prefix[3:5], (0x43ad5, 0x16))
+        self.assertEqual(prefix[5], {})
+        self.assertEqual(suffix[3:5], (0x43b0b, 0x1d))
+        self.assertEqual(suffix[5], {7: 0x93fec})

@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3485,
-  "unique_code_bytes": 62579,
-  "le_pointers": 2136,
+  "routines": 3486,
+  "unique_code_bytes": 62547,
+  "le_pointers": 2135,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -1666,18 +1666,6 @@
   "final_linked_placement_verified": false,
   "c_inventory_used_only_for_overlap_check": true,
   "spans": [
-    {
-      "symbol": "allocate_video_dos_memory_tail",
-      "source": "src/fate/allocate_video_dos_memory.asm",
-      "binary": "allocate_video_dos_memory_tail.bin",
-      "sha256": "e3aecd1562df8aaa5849f715344a6ba164284675803cf5adfa55ecb2f480ff04",
-      "bytes": 83,
-      "raw_offset": "0x690d5",
-      "loaded_address": "0x43ad5",
-      "public_entry": "0x43ad5",
-      "binary_offset": 0,
-      "le_pointers": 2
-    },
     {
       "symbol": "initialize_vesa_mode_prefix",
       "source": "src/fate/initialize_vesa_mode.asm",
@@ -35997,6 +35985,30 @@
       "public_entry": "0x74c40",
       "binary_offset": 80,
       "le_pointers": 2
+    },
+    {
+      "symbol": "allocate_video_dos_memory_tail_retained_0",
+      "source": "src/fate/allocate_video_dos_memory.asm",
+      "binary": "allocate_video_dos_memory_tail.bin",
+      "sha256": "3dc3ad4d156fccf6a409cc31cc812faaa85ae60c4530cb44a98e83fe6b0d014f",
+      "bytes": 22,
+      "raw_offset": "0x690d5",
+      "loaded_address": "0x43ad5",
+      "public_entry": "0x43ad5",
+      "binary_offset": 0,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "allocate_video_dos_memory_tail_retained_36",
+      "source": "src/fate/allocate_video_dos_memory.asm",
+      "binary": "allocate_video_dos_memory_tail.bin",
+      "sha256": "105076abb04d8cea272659dfd57f6196039664ce82ad269ab01fe56e11907896",
+      "bytes": 29,
+      "raw_offset": "0x6910b",
+      "loaded_address": "0x43b0b",
+      "public_entry": "0x43b0b",
+      "binary_offset": 54,
+      "le_pointers": 1
     },
     {
       "symbol": "encounter_spawn_retained_0",

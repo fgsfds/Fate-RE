@@ -76,6 +76,7 @@ def instructions(row, markers):
             'ipx_context_packet_indices_': (),
             'ipx_context_peer_receive_setup_': (),
             'ipx_context_receive_ecb_tail_': (),
+            'allocate_video_dos_copy_far_call_': (),
         }
         spans = inline_by_symbol.get(row['symbol'])
         if spans is None:

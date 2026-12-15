@@ -13,14 +13,7 @@ allocate_video_dos_memory_tail:
     mov [esp + 0x20], ax
     mov ecx, [esp + 0x28]
     mov word [esi + 0xa], 0x0
-    xor eax, eax
-    mov dx, [frame_state_13fec]
-    call copy_far_memory
-    lea ecx, [esp + 0x1c]
-    mov eax, 0x10
-    mov ebx, esi
-    mov edx, esi
-    call dpmi_real_mode_far_call
+    times 32 db 0 ; C allocate_video_dos_copy_far_call_
     mov edx, [esp + 0x24]
     mov cx, [frame_state_13fec]
     push ebp

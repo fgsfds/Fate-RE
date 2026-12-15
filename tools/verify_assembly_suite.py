@@ -6108,6 +6108,27 @@ DATA_POINTER_SITES = {
 
 
 
+_allocvid_name = 'allocate_video_dos_memory_tail'
+_allocvid_original = next(row for row in ROUTINES if row[0] == _allocvid_name)
+ROUTINES.remove(_allocvid_original)
+_, _allocvid_source, _allocvid_file, _allocvid_base, _allocvid_size, _allocvid_fields = _allocvid_original
+_allocvid_offset, _allocvid_group = GROUP_SLICES.pop(_allocvid_name, (0, _allocvid_size))
+_allocvid_data = DATA_POINTER_SITES.pop(_allocvid_name, tuple(_allocvid_fields))
+_allocvid_retained = ((0, 0x16), (0x36, 0x53))
+if (_allocvid_base, _allocvid_size, _allocvid_offset, _allocvid_group) != (0x43ad5, 83, 0, 83):
+    raise ValueError('Unexpected video DOS allocation assembly extent')
+if any(site < boundary < site + 4 for site in _allocvid_fields
+       for a, b in _allocvid_retained for boundary in (a, b)):
+    raise ValueError('Video DOS assembly slice splits a relocation')
+for _a, _b in _allocvid_retained:
+    _symbol = _allocvid_name + '_retained_' + format(_a, 'x')
+    ROUTINES.append((_symbol, _allocvid_source, _allocvid_file, _allocvid_base + _a,
+                     _b - _a, {site - _a: target for site, target in _allocvid_fields.items()
+                               if _a <= site < _b}))
+    GROUP_SLICES[_symbol] = (_allocvid_offset + _a, _allocvid_group)
+    DATA_POINTER_SITES[_symbol] = tuple(site - _a for site in _allocvid_data if _a <= site < _b)
+
+
 def verify_pointer_operands(code, expected, data_sites=()):
     """Validate raw fields independently of the loaded-target comparison."""
     if not set(data_sites).issubset(expected):
