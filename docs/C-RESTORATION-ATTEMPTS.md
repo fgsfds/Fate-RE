@@ -367,13 +367,14 @@ before repeating a matrix.
 - **Menu loop entry (`run_menu_loop`)/glyph/main guard:** staging reorders ESI row/count/EDI/EBP,
   spills loop/font indices, or merges the false-path two-byte JMP. Keep true row/
   argument lifetimes and branch width. `work/menu-guard-handoff.json`.
-- **Menu entries/loop:** LOCAL52 uses 56 vs 24 locals and Y at ESP+0x34;
-  volatile does not fix Y, and EDI getter frees EDI for other loads. Keep Y live
-  through loop test, X/caption/EBP, height entry/compare and row EAX/EDX/EDI roles.
-  `work/menu-whole-frame-next/proof.json`, `work/menu-live-loop-next/static-findings.json`.
-- **Mouse menu/name editor:** narrower clobber hoists XOR; formatting cleans
-  pushes before row load. Name length goes through ESI too early, losing indexed
-  minus-one terminator. Preserve cleanup and clamp/backspace lifetime.
+- **Menu entries** — A whole-loop candidate now reproduces the 24-byte frame,
+  all 48 DATA references and the order of 17 calls. It still takes 1,545 bytes
+  for a 1,532-byte target. Index the row array directly and share a caption
+  slot between the centered and toggle paths. Preserve both height reads across
+  the pause check. The final transfer shares the small-text return. Test the
+  complete renderer group before splitting another partial placement.
+- **Mouse menu** — Narrowing the clobber list moves the XOR earlier. Formatting
+  cleans up the pushes before the row load. Preserve that argument lifetime.
   `work/dsh-r2-mouse/v3.json`.
 - **Save preview:** closest model keeps frame/listener but reorders camera,
   horizon and packed overlay pushes; equal-size alternative fails LE.

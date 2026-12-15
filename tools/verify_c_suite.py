@@ -91,8 +91,8 @@ AUDIO_LEVELS = ('get_audio_level_a_', 'set_audio_level_a_',
 PALETTE_ADJUST = ('adjust_palette_red_', 'adjust_palette_blue_', 'adjust_palette_green_',
                   'reset_palette_color_scales_')
 PALETTE_FADE = ('capture_fade_palette_', 'scale_fade_palette_', 'palette_is_dimmed_',
-                'reset_palette_fade_')
-PALETTE_FADE_START = ('start_fade_out_', 'start_fade_in_')
+                'start_fade_out_', 'palette_fade_out_entry_', 'start_fade_in_',
+                'palette_fade_in_entry_', 'run_palette_fade_', 'reset_palette_fade_')
 FRAME_TIMING = ('reset_frame_timing_', 'print_frame_rate_')
 HELP_PAGES = ('run_help_page_menu_', 'run_first_help_pages_', 'run_second_help_pages_',
               'run_help_submenu_')
@@ -142,10 +142,8 @@ MENU_ENTRIES = ('initialize_demo_menu_', 'initialize_difficulty_menu_', 'initial
 OBJECT_NAMES.update({symbol: 'audlevel' for symbol in AUDIO_LEVELS})
 OBJECT_NAMES.update({symbol: 'paladj' for symbol in PALETTE_ADJUST})
 OBJECT_NAMES.update({symbol: 'palfade' for symbol in PALETTE_FADE})
-OBJECT_NAMES.update({symbol: 'palstart' for symbol in PALETTE_FADE_START})
 OBJECT_NAMES['tolower_'] = 'asciilow'
 OBJECT_NAMES.update({'float_positive_zero_': 'fltedge', 'float_largest_finite_': 'fltedge'})
-OBJECT_NAMES['palette_fade_in_entry_'] = 'fadeinen'
 OBJECT_NAMES.update({symbol: 'frmtime' for symbol in FRAME_TIMING})
 OBJECT_NAMES.update({symbol: 'helppage' for symbol in HELP_PAGES})
 OBJECT_NAMES.update({symbol: 'lvlstub' for symbol in EMPTY_GAME_HOOKS})
@@ -310,8 +308,6 @@ OBJECT_NAMES['prepwall_more_columns_'] = 'prepwall'
 OBJECT_NAMES['prepwall_last_pair_'] = 'prepwall'
 OBJECT_NAMES['prepwall_last_column_'] = 'prepwall'
 OBJECT_NAMES['transmaskwallscan_'] = 'transwal'
-OBJECT_NAMES['run_palette_fade_'] = 'fadeloop'
-OBJECT_NAMES['palette_fade_out_entry_'] = 'fadeloop'
 OBJECT_NAMES['completemirror_'] = 'cmpmir'
 OBJECT_NAMES['allocate_stream_'] = 'alstream'
 OBJECT_NAMES['init_fpu_callbacks_'] = 'spnfpu'
@@ -6743,11 +6739,9 @@ GROUPS = {
     'vpbits': (64, ('viewport_bitmap_size_',)),
     'audlevel': (92, AUDIO_LEVELS),
     'paladj': (47, PALETTE_ADJUST),
-    'palfade': (119, PALETTE_FADE),
-    'palstart': (107, PALETTE_FADE_START),
+    'palfade': (335, PALETTE_FADE),
     'asciilow': (14, ('tolower_',)),
     'fltedge': (14, ('float_positive_zero_', 'float_largest_finite_')),
-    'fadeinen': (38, ('palette_fade_in_entry_',)),
     'frmtime': (145, FRAME_TIMING),
     'helppage': (344, HELP_PAGES),
     'raspatch': (504, RASTER_SETUP),
@@ -6885,7 +6879,6 @@ GROUPS = {
     )),
     'prepwall': (919, ('prepwall_', 'prepwall_more_columns_', 'prepwall_last_pair_', 'prepwall_last_column_')),
     'transwal': (440, ('transmaskwallscan_',)),
-    'fadeloop': (71, ('run_palette_fade_', 'palette_fade_out_entry_')),
     'cmpmir': (1192, ('completemirror_',)),
     'spnfpu': (59, ('init_fpu_callbacks_', 'check_fpu_callbacks_')),
     'walfrnt': (532, ('wallfront_', 'wallfront_geometry_')),

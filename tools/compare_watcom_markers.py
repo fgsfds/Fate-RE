@@ -35,9 +35,6 @@ FIXED_SHORT_BRANCHES = {
     'wallmost_slope_coefficient_': {0x34: bytes.fromhex('eb 1e')},
     # Transfer to wallmost_check_bottom_ in the separately placed wallclip object.
     'wallmost_clip_flags_': {0x111: bytes.fromhex('75 46')},
-    'run_palette_fade_': {7: b'\x74\xf6', 46: b'\xeb\x10',
-                          55: b'\x74\xc6', 62: b'\xeb\x3b'},
-    'palette_fade_out_entry_': {5: b'\xeb\x3c'},
     'resolve_route_waypoint_': {58: b'\x7d\x24'},
     'route_cross_zone_': {199: b'\xeb\x65'},
     'route_choose_actor_target_': {9: b'\x75\x61'},
@@ -281,6 +278,61 @@ def direct_branch(insn):
         and insn.operands[0].type == X86_OP_IMM
 
 
+def flat_external_call(insn, refs, ordinary, marked):
+    return (insn.group(CS_GRP_CALL) and bytes(insn.bytes[:1]) == b'\xe8'
+            and insn.imm_offset == 1 and insn.imm_size == 4
+            and len(refs) == 1 and refs[0][:4] == (1, 4, 9, True)
+            and refs[0][4][0] == 1 and isinstance(refs[0][5], str)
+            and refs[0][4][1] in flat_frame_groups(ordinary)
+            and refs[0][4][1] in flat_frame_groups(marked))
+
+
+@lru_cache(maxsize=16)
+def identical_jump_group(ordinary, marked):
+    """Prove a complete unchanged, marker-free CODE segment with shared loop tails."""
+    segments, publics = read_object(ordinary)
+    if ((segments, publics) != read_object(marked)
+            or read_fixups(ordinary) != read_fixups(marked)
+            or read_externals(ordinary) != read_externals(marked)
+            or not publics or len({s for s, _, _ in publics}) != 1):
+        return False
+    publics = sorted(publics)
+    segment = publics[0][0]
+    if (not segment or segments[segment]['cls'] != 'CODE'
+            or publics[0][1] != 0 or len({off for _, off, _ in publics}) != len(publics)
+            or len({name for _, _, name in publics}) != len(publics)):
+        return False
+
+    # Compare the entire segment, including the instructions reached through
+    # fallthroughs between publics. Never interpret a table as instructions.
+    starts, targets = set(), set()
+    cursor = 0
+    for seg, offset, name in publics:
+        if cursor != offset:
+            return False
+        span = decode(ordinary, name, False)
+        probe = decode(marked, name, True)
+        if probe.invocations or span.references != probe.references:
+            return False
+        for i, insn in enumerate(span.instructions):
+            if cursor != offset + insn.address:
+                return False
+            starts.add(cursor)
+            cursor += insn.size
+            refs = span.references.get(i, ())
+            if insn.group(CS_GRP_CALL):
+                if not direct_branch(insn) or not flat_external_call(insn, refs, ordinary, marked):
+                    return False
+            elif insn.group(CS_GRP_JUMP):
+                if refs or not direct_branch(insn) or insn.imm_size not in (1, 4):
+                    return False
+                targets.add((offset + insn.operands[0].imm) & 0xffffffff)
+            elif insn.group(CS_GRP_BRANCH_RELATIVE):
+                return False
+    return (cursor == len(segments[segment]['data']) and targets <= starts
+            and (insn.mnemonic == 'jmp' or bytes(insn.bytes) == b'\xc3'))
+
+
 def branch_target_pair(ordinary, marked, symbol, base, probe, before, after,
                        ordinary_tables, marked_tables):
     if (base.positions.get(before, len(base.instructions)) < len(base.instructions)
@@ -339,12 +391,9 @@ def branch_target_pair(ordinary, marked, symbol, base, probe, before, after,
         # still require a section-wide branch/relocation model.
         if direct_branch(a):
             refs = owner_a.references.get(i, ())
-            if not (a.group(CS_GRP_CALL) and bytes(a.bytes[:1]) == b'\xe8'
-                    and a.imm_offset == 1 and a.imm_size == 4
-                    and len(refs) == 1 and refs[0][:4] == (1, 4, 9, True)
-                    and refs[0][4][0] == 1 and isinstance(refs[0][5], str)
-                    and refs[0][4][1] in flat_frame_groups(ordinary)
-                    and refs[0][4][1] in flat_frame_groups(marked)):
+            if a.group(CS_GRP_JUMP) and not ordinary_tables and not marked_tables:
+                return identical_jump_group(ordinary, marked)
+            if not flat_external_call(a, refs, ordinary, marked):
                 return False
             external_call = True
     # A newly accepted call must return through the verified suffix rather

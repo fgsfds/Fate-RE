@@ -7,7 +7,7 @@ check_setviewback {exe} {build}/viewback.obj | viewback
 check_setviewtotile {exe} {build} | viewtile tvmodes
 check_start_hook {exe} --output {build}/start-hook.json | startgrp
 check_palette_fade_tables {exe} {build}/fadetab.obj | fadetab
-check_palette_fade_dispatch {exe} {build}/fadeloop.obj | fadeloop
+check_palette_fade_dispatch {exe} {build}/palfade.obj | palfade
 check_update_palette_fade {exe} {build}/fadeupd.obj | fadeupd
 check_audio_sample_controls {exe} | audctrl
 check_pcm_word_readers --exe {exe} --output {build}/pcm-word-readers.json | pcminput pcmbfld

@@ -3,12 +3,8 @@ import argparse
 from pathlib import Path
 from struct import pack, unpack
 
-from unicorn import Uc, UC_ARCH_X86, UC_HOOK_CODE, UC_MODE_32
-from unicorn.x86_const import (
-    UC_X86_REG_EAX, UC_X86_REG_EBP, UC_X86_REG_EBX, UC_X86_REG_ECX,
-    UC_X86_REG_EDI, UC_X86_REG_EDX, UC_X86_REG_EIP, UC_X86_REG_ESI, UC_X86_REG_ESP,
-)
-
+from check_runtime_copy_interiors import mutate_code
+from differential import Contract, Machine, Region
 from check_start_hook import image
 from le_fixups import read_le_fixups
 from verify_c_leaf import bind_leaf_details, verify_leaf_relocations
@@ -17,8 +13,7 @@ SYMBOL = 'update_palette_fade_'
 ENTRY, SIZE, BASE = 0x366f2, 574, 0x80000
 STACK, STOP = 0x3e0000, 0x3ff000
 SCALE, WAIT, WRITE, RESTORE = 0x365b6, 0x40b82, 0x40b99, 0x36587
-SAVED = (UC_X86_REG_EBX, UC_X86_REG_ECX, UC_X86_REG_EDX,
-         UC_X86_REG_ESI, UC_X86_REG_EDI, UC_X86_REG_EBP)
+SAVED = ('ebx', 'ecx', 'edx', 'esi', 'edi', 'ebp')
 OFFSET = {
     '_fade_level': 0x12d14, '_qsetmode': 0x140ba, '_totalclock': 0x287e88,
     '_palette_fade_up': 0x173d14, '_palette_fade_down': 0x173d18,
@@ -31,59 +26,59 @@ DATA = {name: BASE + offset for name, offset in OFFSET.items()}
 CALLBACKS = {
     'scale_fade_palette_': SCALE, 'wait_vertical_retrace_': WAIT,
     'write_vga_palette_': WRITE, 'palette_fade_shared_return_': RESTORE,
-    'palette_fade_changed_address_': 0x367ab,
 }
 STATE_FIELDS = ('_palette_fade_up', '_palette_fade_down', '_fade_level',
                 '_palette_tint_a_ticks', '_palette_tint_b_ticks', '_palette_tint_c_ticks')
 
 
-def exercise(body, restore, previous, mode):
-    cpu = Uc(UC_ARCH_X86, UC_MODE_32)
-    cpu.mem_map(0x10000, 0x3f0000)
-    cpu.mem_write(ENTRY, body)
-    cpu.mem_write(RESTORE, restore)
-    for field, value in zip(STATE_FIELDS, previous):
-        cpu.mem_write(DATA[field], pack('<i', value))
-    for field, value in (('_qsetmode', mode), ('_totalclock', 100), ('_palette_fade_last_tick', 90),
-                         ('_palette_fade_step', 3)):
-        cpu.mem_write(DATA[field], pack('<i', value))
+def exercise(entry, body, restore, previous, mode, ticks=(100, 90)):
+    contract = Contract(entry, STOP, STACK, cleanup=4, preserved=SAVED,
+                        stack_scratch=32, instruction_limit=400)
+    fields = (*STATE_FIELDS, '_palette_fade_last_tick')
+    machine = Machine(contract, body, [Region(key, DATA[key], 4) for key in fields])
+    machine.add_code(RESTORE, restore)
+    for key, value in zip(STATE_FIELDS, previous, strict=True):
+        machine.write(DATA[key], pack('<i', value))
+    for key, value in (('_qsetmode', mode), ('_totalclock', ticks[0]),
+                       ('_palette_fade_last_tick', ticks[1]), ('_palette_fade_step', 3)):
+        machine.write(DATA[key], pack('<I', value))
 
-    seen = []
+    def callback(name, argument):
+        def call(m):
+            m.record(name, m.register(argument))
+            changed = {'eax': 0xbeef, 'edx': 0xfeed}
+            if name == 'write':
+                changed['ecx'] = 0xcafe
+            return changed
+        return call
 
-    def hook(machine, address, _size, _data):
-        if address == SCALE:
-            seen.append(('scale', machine.reg_read(UC_X86_REG_EAX)))
-        elif address == WAIT:
-            seen.append(('wait', machine.reg_read(UC_X86_REG_ECX)))
-        elif address == WRITE:
-            seen.append(('write', machine.reg_read(UC_X86_REG_ESI)))
+    machine.stub(SCALE, callback('scale', 'eax'))
+    machine.stub(WAIT, callback('wait', 'ecx'))
+    machine.stub(WRITE, callback('write', 'esi'))
+    result = machine.run({name: 0x77770000 | i for i, name in enumerate(SAVED, 1)})
+    assert unpack('<I', result.memory['_palette_fade_last_tick'])[0] == ticks[0]
+    state = tuple(unpack('<i', result.memory[key])[0] for key in STATE_FIELDS)
+    return state, list(result.calls)
 
-    for address in (SCALE, WAIT, WRITE):
-        cpu.mem_write(address, b'\xc3')
-        cpu.hook_add(UC_HOOK_CODE, hook, begin=address, end=address)
-    cpu.reg_write(UC_X86_REG_ESP, STACK)
-    cpu.mem_write(STACK, pack('<I', STOP) + b'\xa5' * 16)
-    for i, register in enumerate(SAVED, 1):
-        cpu.reg_write(register, 0x77770000 | i)
-    cpu.emu_start(ENTRY, STOP, count=400)
-    assert cpu.reg_read(UC_X86_REG_EIP) == STOP
-    assert cpu.reg_read(UC_X86_REG_ESP) == STACK + 4
-    assert cpu.mem_read(STACK + 4, 16) == b'\xa5' * 16
-    for i, register in enumerate(SAVED, 1):
-        assert cpu.reg_read(register) == 0x77770000 | i
-    assert unpack('<i', cpu.mem_read(DATA['_palette_fade_last_tick'], 4))[0] == 100
-    return tuple(unpack('<i', cpu.mem_read(DATA[field], 4))[0] for field in STATE_FIELDS), seen
+
+def verify(executable, obj, pointers, offsets=OFFSET, functions=CALLBACKS):
+    code, refs = bind_leaf_details(obj, SYMBOL, offsets, address=ENTRY, functions=functions)
+    raw = ENTRY + 0x25600
+    if len(refs) != 41 or code != executable[raw:raw + SIZE]:
+        raise ValueError('Palette update bytes or reference count differ')
+    verify_leaf_relocations(code, refs, pointers, ENTRY)
 
 
 def check(executable, obj):
-    code, refs = bind_leaf_details(obj, SYMBOL, OFFSET, address=ENTRY, functions=CALLBACKS)
-    raw = ENTRY + 0x25600
-    assert len(refs) == 41 and len(code) == SIZE and code == executable[raw:raw + SIZE]
-    verify_leaf_relocations(code, refs, read_le_fixups(executable)['pointers'], ENTRY)
-    relocated, _ = bind_leaf_details(obj, SYMBOL, DATA, address=ENTRY, functions=CALLBACKS)
+    pointers = read_le_fixups(executable)['pointers']
+    verify(executable, obj, pointers)
     mapped = image(executable)
-    original = bytes(mapped[ENTRY:ENTRY + SIZE])
     restore = bytes(mapped[RESTORE:RESTORE + 7])
+    original = bytes(mapped[ENTRY:ENTRY + SIZE])
+    placements = [(ENTRY, original)]
+    for address in (ENTRY, 0x340000):
+        body, _ = bind_leaf_details(obj, SYMBOL, DATA, address=address, functions=CALLBACKS)
+        placements.append((address, body))
 
     def display(tint, row=0):
         palette = DATA['_brightness_palette' if tint is None else '_palette_tint_' + tint]
@@ -101,12 +96,32 @@ def check(executable, obj):
         ((0, 0, 80, 0, 0, 39), 200, (0, 0, 80, 0, 0, 29), display('c', 2)),
         ((0, 0, 80, 5, 0, 0), 200, (0, 0, 80, 0, 0, 0), normal),
         ((0, 0, 80, 20, 20, 20), 350, (0, 0, 80, 10, 10, 10), []),
+        ((1, 1, 100, 0, 0, 0), 200, (1, 1, 70, 0, 0, 0), [('scale', 100)] + normal),
+        ((1, 0, 100, 0, 0, 0), 200, (1, 0, 130, 0, 0, 0), [('scale', 100)] + normal),
+        ((1, 0, 100, 0, 20, 31), 350, (1, 0, 130, 0, 10, 21), [('scale', 100)]),
+        ((0, 0, 80, -1, 0, -2), 200, (0, 0, 80, -1, 0, -2), []),
+        ((0, 0, 80, 19, 20, 21), 200, (0, 0, 80, 9, 10, 11), display('b', 1)),
+        ((0, 0, 80, 10, 50, 10), 200, (0, 0, 80, 0, 40, 0), display('b', 3)),
     )
-    for body in (original, relocated):
+    for address, body in placements:
         for prior, mode, state, calls in cases:
-            result = exercise(body, restore, prior, mode)
-            assert result == (state, calls), (prior, mode, result, state, calls)
-    print(f'PASS: {SIZE} exact bytes, {len(refs)} LE relocations, {len(cases)} palette scenarios for original and C')
+            for ticks in ((100, 90), (4, 0xfffffffa)):
+                result = exercise(address, body, restore, prior, mode, ticks)
+                assert result == (state, calls), (hex(address), prior, mode, result, state, calls)
+
+    def reject(candidate, **kwargs):
+        try:
+            verify(executable, candidate, pointers, **kwargs)
+        except ValueError:
+            return
+        raise AssertionError('Palette update mutation accepted')
+
+    for site in (0, 0x367ab - ENTRY, SIZE - 5):
+        reject(mutate_code(obj, site, original[site] ^ 1))
+    reject(obj, offsets=dict(OFFSET, _palette_tint_b=OFFSET['_palette_tint_a']))
+    reject(obj, functions=dict(CALLBACKS, palette_fade_shared_return_=RESTORE + 1))
+    print(f'PASS: {SIZE} exact bytes, 41 LE references, {len(cases)} scenarios with two clock pairs '
+          f'at {len(placements)} placements, 5 negatives')
 
 
 if __name__ == '__main__':

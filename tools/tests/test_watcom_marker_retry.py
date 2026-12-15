@@ -105,6 +105,30 @@ class MarkerRetryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Instruction changed'):
             compare(ordinary, wrong_target, 'wrapper')
 
+    def test_shared_loop_requires_a_complete_unchanged_group(self):
+        # Each public jumps into the other public's body. One exit is a RET.
+        public = b'\x07wrapper\x06\x00\x00\x00\x00'
+        code = bytes.fromhex('c3 85 c0 75 02 c3 90 eb f8')
+        target = object_with_code(code, public)
+        for symbol, size in (('wrapper', 3), ('test', 6)):
+            self.assertEqual(compare(target, target, symbol), (size, 0, [], [], 0))
+        for changed in ('c3 85 d2 75 02 c3 90 eb f8',  # altered peer body
+                        'c3 85 c0 75 02 c3 40 eb f8',  # altered group prefix
+                        'c3 85 c0 75 03 c3 90 eb f8'):  # target in an operand
+            with self.subTest(changed=changed), self.assertRaises((ValueError, KeyError)):
+                compare(target, object_with_code(bytes.fromhex(changed), public), 'wrapper')
+
+    def test_shared_loop_rejects_bad_edges_even_in_identical_objects(self):
+        public = b'\x07wrapper\x06\x00\x00\x00\x00'
+        for bad in ('c3 85 c0 75 03 c3 90 eb f8',  # mid-instruction
+                    'c3 85 c0 75 04 c3 90 eb f8',  # off end
+                    'c3 85 c0 75 02 c3 90 eb f8 90',  # unchecked fallthrough
+                    'c3 85 c0 75 02 c3 90 eb f8 ff e0',  # indirect transfer
+                    'c3 85 c0 75 02 c3 90 eb f8 e8 00 00 00 00 c3'):  # unbound call
+            target = object_with_code(bytes.fromhex(bad), public)
+            with self.subTest(bad=bad), self.assertRaises((ValueError, KeyError)):
+                compare(target, target, 'wrapper')
+
     def test_shared_tail_external_call_survives_marker_shift_before_target(self):
         ordinary = shared_call_object()
         self.assertEqual(compare(ordinary, ordinary, 'wrapper'), (2, 0, [], [], 0))

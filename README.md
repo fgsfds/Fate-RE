@@ -23,14 +23,14 @@ without that kit.
 
 | CODE attribution | Bundled 10.5 | With local 10.0a modules |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 329,262 (79.409%) | 331,339 (79.910%) |
-| Inline assembly in C objects | 19,410 (4.681%) | 19,332 (4.662%) |
+| Compiler-generated instructions | 330,195 (79.634%) | 332,272 (80.135%) |
+| Inline assembly in C objects | 19,283 (4.651%) | 19,205 (4.632%) |
 | Standalone assembly instructions | 59,063 (14.244%) | 57,064 (13.762%) |
 | Assembly tables and alignment | 5,066 (1.222%) | 5,018 (1.210%) |
 | Compiler tables and alignment | 741 (0.179%) | 789 (0.190%) |
-| Unmeasured instructions | 1,097 (0.265%) | 1,097 (0.265%) |
-| **Assembly including inline and tables** | **83,539 (20.147%)** | **81,414 (19.635%)** |
-| Assembly instructions only | 78,473 (18.926%) | 76,396 (18.425%) |
+| Unmeasured instructions | 291 (0.070%) | 291 (0.070%) |
+| **Assembly including inline and tables** | **83,412 (20.117%)** | **81,287 (19.604%)** |
+| Assembly instructions only | 78,346 (18.895%) | 76,269 (18.394%) |
 
 Standalone instructions include 768 bytes of interrupt thunks.
 Two real-mode callbacks contain another 263 instruction bytes in DATA.

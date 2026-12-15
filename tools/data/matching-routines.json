@@ -72352,27 +72352,17 @@
     {
       "symbol": "palette_is_dimmed_",
       "object": "palfade.obj",
-      "object_sha256": "b6de103e34813a8b06f0c6738646541ac523654ff1d4168205a711bceb7afc91",
-      "sha256": "d202478843fc2a9a98f07f10f5c2a537c865bd9585b2439ca1f4a5f31e6cf955",
+      "object_sha256": "236a2a5d8444dac45d40eb49fed4cc637d07f5dba607a50976ec9ac3f34528d5",
+      "sha256": "400442698c5d1aedfb91a497db24cb09cee6a796a7737a3f12ac0b89caf12cde",
       "raw_offset": "0x5bbdb",
       "loaded_address": "0x365db",
-      "bytes": 19,
-      "le_pointers": 1
-    },
-    {
-      "symbol": "run_palette_fade_",
-      "object": "fadeloop.obj",
-      "object_sha256": "74f1c09d1eed28880ac71cef6b188c953d5ad09090a2c8f512c721db79e5973d",
-      "sha256": "419f7fe844f81be0c113ab2946608525fa9cd675e3b13ea485cfc2dbba649059",
-      "raw_offset": "0x5bbee",
-      "loaded_address": "0x365ee",
-      "bytes": 64,
-      "le_pointers": 4
+      "bytes": 83,
+      "le_pointers": 5
     },
     {
       "symbol": "start_fade_out_",
-      "object": "palstart.obj",
-      "object_sha256": "e0c6c3aae21c891bec91896728b132dcddc687b02ebc509c097e1494719eeae6",
+      "object": "palfade.obj",
+      "object_sha256": "236a2a5d8444dac45d40eb49fed4cc637d07f5dba607a50976ec9ac3f34528d5",
       "sha256": "6460c8fdbf812e4e8bd05efb4c3e68fefe12500a14a5dd953774585663600efc",
       "raw_offset": "0x5bc2e",
       "loaded_address": "0x3662e",
@@ -72381,8 +72371,8 @@
     },
     {
       "symbol": "palette_fade_out_entry_",
-      "object": "fadeloop.obj",
-      "object_sha256": "74f1c09d1eed28880ac71cef6b188c953d5ad09090a2c8f512c721db79e5973d",
+      "object": "palfade.obj",
+      "object_sha256": "236a2a5d8444dac45d40eb49fed4cc637d07f5dba607a50976ec9ac3f34528d5",
       "sha256": "243ebea007d7cf799f34e3935991aaa0934574155d85d779294c4bdd4ae1c040",
       "raw_offset": "0x5bc62",
       "loaded_address": "0x36662",
@@ -72391,8 +72381,8 @@
     },
     {
       "symbol": "start_fade_in_",
-      "object": "palstart.obj",
-      "object_sha256": "e0c6c3aae21c891bec91896728b132dcddc687b02ebc509c097e1494719eeae6",
+      "object": "palfade.obj",
+      "object_sha256": "236a2a5d8444dac45d40eb49fed4cc637d07f5dba607a50976ec9ac3f34528d5",
       "sha256": "680f8eefc2eb3dd52b4c7e9f0c6128fb62c1793ced6eeb66dd561a19f15d8844",
       "raw_offset": "0x5bc69",
       "loaded_address": "0x36669",
@@ -72401,12 +72391,22 @@
     },
     {
       "symbol": "palette_fade_in_entry_",
-      "object": "fadeinen.obj",
-      "object_sha256": "d6ca0e4c5c763cb46efb97d4aba90c628a659d0e3cb5348d9f625b333631137d",
-      "sha256": "c319cfa5f4d535ec43996dffcaf99bd0ddc561d0791fcd73e2c29b3003b0f982",
+      "object": "palfade.obj",
+      "object_sha256": "236a2a5d8444dac45d40eb49fed4cc637d07f5dba607a50976ec9ac3f34528d5",
+      "sha256": "81fa31c9bd0246b9c0a2fbdf00a325c6f67d1b984048c1eb8bcfab808ce13c85",
       "raw_offset": "0x5bca0",
       "loaded_address": "0x366a0",
-      "bytes": 38,
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "run_palette_fade_",
+      "object": "palfade.obj",
+      "object_sha256": "236a2a5d8444dac45d40eb49fed4cc637d07f5dba607a50976ec9ac3f34528d5",
+      "sha256": "6c2ee3150ce036660ef0f9dd27fa64aae18ce1ca0178d1e8cb15e6858ea4b7bc",
+      "raw_offset": "0x5bca5",
+      "loaded_address": "0x366a5",
+      "bytes": 33,
       "le_pointers": 2
     },
     {

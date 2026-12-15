@@ -257,10 +257,7 @@ fate/trigger_tagged_crushers crushtag
 fate/dispatch_hit_event hitdisp
 fate/audio_levels audlevel
 fate/palette_adjust paladj
-fate/palette_fade palfade
-fate/palette_fade_start palstart
-fate/run_palette_fade fadeloop /3r /s /bt=dos
-fate/palette_fade_in_entry fadeinen
+fate/palette_fade palfade /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
 engine/frame_timing frmtime
 fate/palette_fade_tables fadetab
 fate/menu_state state
@@ -494,7 +491,7 @@ fate/spawn_template_sprite spawn
 fate/teleport_sprite telepspr
 fate/restore_board_actor_sprites boardact /4r /s /bt=dos
 fate/sprite_blast blast /3r /s /or /bt=dos
-fate/update_palette_fade fadeupd /3r /s /or /bt=dos
+fate/update_palette_fade fadeupd
 fate/run_recorded_session playrec /3r /s /or /bt=dos
 fate/sprite_view sprview
 fate/synchronize_network_players netrsync
