@@ -14,13 +14,12 @@ ENTRY, SIZE, DATA_BASE = 0x196b2, 326, 0x80000
 ABS_LONG, ABS_INT, GET_ANGLE, ROUTE = 0x602c3, 0x6032c, 0x4c94c, 0x1d3ee
 STACK, STOP, SHARED_RETURN, SUPPORT = 0x3f0000, 0x3ff000, 0x197f0, 0x3e0000
 OFFSETS = {
-    '_movement_actor_sprite': 0x7dab8, '_movement_sprite_x': 0x2040a0,
-    '_movement_sprite_y': 0x2040a4, '_movement_sprite_angle': 0x2040bc,
+    '_actor_sprite_index': 0x7dab8, '_sprite': 0x2040a0,
     '_advance_clock': 0x229b, '_actor_kind': 0x7f0a0,
 }
 FUNCTIONS = {
-    'absolute_long_': ABS_LONG, 'absolute_int_': ABS_INT, 'getangle_': GET_ANGLE,
-    'route_actor_toward_target_': ROUTE, 'move_actor_return_': SHARED_RETURN,
+    'labs_': ABS_LONG, 'abs_': ABS_INT, 'getangle_': GET_ANGLE,
+    'route_actor_toward_target_': ROUTE,
 }
 DATA = {name: DATA_BASE + offset for name, offset in OFFSETS.items()}
 ACTOR, SPRITE, POSITION, ATTACK_TARGET = 3, 7, (1000, -600), -6
@@ -50,6 +49,11 @@ def named_cases():
         ((near, turn, 1, 1900, 50), (2, 50, [*turn_calls, ('abs_angle', -1850), ('abs_angle', -58)])),
         ((near, turn, 1, 25, 1900), (2, 1900, [*turn_calls, ('abs_angle', 1875), ('abs_angle', 83)])),
         ((near, turn, 1, 13, 269), (2, 269, [*turn_calls, ('abs_angle', 256), ('abs_angle', 0)])),
+        ((near, turn, 1, 0, 1024), (2, 256, [*turn_calls, ('abs_angle', 1024), ('abs_angle', 768)])),
+        ((near, turn, 1, 0, 1025), (2, 1792, [*turn_calls, ('abs_angle', 1025), ('abs_angle', -767)])),
+        ((near, turn, 1, -32768, 0), (0, 0, [*turn_calls, ('abs_angle', 32768)])),
+        (((POSITION[0] - 0x80000000, POSITION[1]), (0, 0), 1, 555, 0),
+         (0, 555, [('abs_long', -0x80000000), ('abs_long', 0)])),
     )
     return [dict(name=f'named movement {index}', destination=args[0], turning_point=args[1],
                  clock=args[2], old_angle=args[3], desired_angle=args[4], expected=expected)
@@ -77,7 +81,8 @@ def boundary_cases():
 
 def exercise(body, case, shared_tail):
     kind = DATA['_actor_kind'] + ACTOR
-    angle = DATA['_movement_sprite_angle'] + 44 * SPRITE
+    sprite = DATA['_sprite'] + 44 * SPRITE
+    angle = sprite + 28
     machine = Machine(Contract(ENTRY, STOP, STACK, 12, instruction_limit=1000), body,
                       (Region('actor_kind', kind, 1), Region('angle', angle, 2)))
     # A candidate may have a different extent. Its external shared return is
@@ -105,9 +110,8 @@ def exercise(body, case, shared_tail):
     for address, callback in ((ABS_LONG, absolute_long), (ABS_INT, absolute_int),
                               (GET_ANGLE, angle_call), (ROUTE, route)):
         machine.stub(address, callback)
-    machine.write(DATA['_movement_actor_sprite'] + 2 * ACTOR, pack('<h', SPRITE))
-    machine.write(DATA['_movement_sprite_x'] + 44 * SPRITE, pack('<i', POSITION[0]))
-    machine.write(DATA['_movement_sprite_y'] + 44 * SPRITE, pack('<i', POSITION[1]))
+    machine.write(DATA['_actor_sprite_index'] + 2 * ACTOR, pack('<h', SPRITE))
+    machine.write(sprite, pack('<ii', *POSITION))
     machine.write(angle, pack('<h', case['old_angle']))
     machine.write(kind, b'\x09')
     machine.write(DATA['_advance_clock'], pack('<h', case['clock']))
@@ -157,10 +161,16 @@ def mutation_checks(reference):
 
 
 def check(executable, obj, args):
+    offsets, functions = dict(OFFSETS), dict(FUNCTIONS)
+    if args.behavior_only:
+        # Research probes can still use the earlier field names and shared return.
+        offsets.update(_movement_actor_sprite=OFFSETS['_actor_sprite_index'],
+                       _movement_sprite_x=OFFSETS['_sprite'], _movement_sprite_y=OFFSETS['_sprite'] + 4,
+                       _movement_sprite_angle=OFFSETS['_sprite'] + 28)
+        functions.update(absolute_long_=ABS_LONG, absolute_int_=ABS_INT, move_actor_return_=SUPPORT)
     original, candidate, pointers = bind_bodies(
-        executable, obj, 'move_actor_', ENTRY, SIZE, OFFSETS, FUNCTIONS,
-        behavior_only=args.behavior_only,
-        execution_functions={**FUNCTIONS, 'move_actor_return_': SUPPORT})
+        executable, obj, 'move_actor_', ENTRY, SIZE, offsets, functions,
+        behavior_only=args.behavior_only)
     tail = original[SHARED_RETURN - ENTRY:]
     count = compare_cases(
         FIXTURE, original, candidate,
