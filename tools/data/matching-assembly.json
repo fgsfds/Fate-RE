@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3482,
-  "unique_code_bytes": 62667,
+  "routines": 3485,
+  "unique_code_bytes": 62637,
   "le_pointers": 2143,
   "non_routine_code_spans": [
     {
@@ -43298,8 +43298,8 @@
       "symbol": "initialize_ipx_retained_14",
       "source": "src/fate/initialize_ipx.asm",
       "binary": "initialize_ipx.bin",
-      "sha256": "634429776c5d719ae6932cbf1f734ed487d057f70942e91b94299aca9085b1e9",
-      "bytes": 30,
+      "sha256": "4dd152af20dcd26b18f85747d1152a14f6321dfc3abf27a39ded62ddc8423b8a",
+      "bytes": 5,
       "raw_offset": "0x66ca8",
       "loaded_address": "0x416a8",
       "public_entry": "0x416a8",
@@ -43307,16 +43307,52 @@
       "le_pointers": 0
     },
     {
+      "symbol": "initialize_ipx_retained_24",
+      "source": "src/fate/initialize_ipx.asm",
+      "binary": "initialize_ipx.bin",
+      "sha256": "7ff9fcd2321a5870d70363e842f80cbf49a1ae6cabb115d319398816ccba4bfb",
+      "bytes": 2,
+      "raw_offset": "0x66cb8",
+      "loaded_address": "0x416b8",
+      "public_entry": "0x416b8",
+      "binary_offset": 36,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "initialize_ipx_retained_30",
+      "source": "src/fate/initialize_ipx.asm",
+      "binary": "initialize_ipx.bin",
+      "sha256": "c08c6a6763cc1b7beffe111e82c09c72a49a2706c7c7d84e7fc4b98a74688b3d",
+      "bytes": 2,
+      "raw_offset": "0x66cc4",
+      "loaded_address": "0x416c4",
+      "public_entry": "0x416c4",
+      "binary_offset": 48,
+      "le_pointers": 0
+    },
+    {
       "symbol": "initialize_ipx_retained_f2",
       "source": "src/fate/initialize_ipx.asm",
       "binary": "initialize_ipx.bin",
-      "sha256": "009f933743bd7b4f3c23db0427bc9a570be373985333f08dc84e8b4dd879872c",
-      "bytes": 23,
+      "sha256": "6e0177a7b7e90771d9d7b847cded5c48daa6f71312819d6444749f75b4257c5c",
+      "bytes": 7,
       "raw_offset": "0x66d86",
       "loaded_address": "0x41786",
       "public_entry": "0x41786",
       "binary_offset": 242,
-      "le_pointers": 2
+      "le_pointers": 1
+    },
+    {
+      "symbol": "initialize_ipx_retained_102",
+      "source": "src/fate/initialize_ipx.asm",
+      "binary": "initialize_ipx.bin",
+      "sha256": "6e0177a7b7e90771d9d7b847cded5c48daa6f71312819d6444749f75b4257c5c",
+      "bytes": 7,
+      "raw_offset": "0x66d96",
+      "loaded_address": "0x41796",
+      "public_entry": "0x41796",
+      "binary_offset": 258,
+      "le_pointers": 1
     },
     {
       "symbol": "initialize_ipx_retained_118",

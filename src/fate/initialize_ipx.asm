@@ -43,13 +43,9 @@ initialize_ipx:
     jmp near .branch_41a3f
 
 .branch_416ad:
-    mov eax, 0x7a00
-    xor edx, edx
-    xor ecx, ecx
-    xor ebx, ebx
+    times 11 db 0 ; C ipx_context_driver_probe_args_
     int byte 0x2f
-    and eax, strict dword 0xff
-    cmp eax, strict dword 0xff
+    times 10 db 0 ; C ipx_context_driver_probe_result_
     jnz short .branch_416a3
     mov eax, 0x46e4
     call allocate_conventional_memory
@@ -95,9 +91,7 @@ initialize_ipx:
     call memcpy
     mov ebx, 0x1
     movsx edx, word [frame_state_13e64]
-    xor eax, eax
-    int byte 0x7a
-    mov eax, 0xff
+    times 9 db 0 ; C ipx_context_socket_open_args_
     movsx edx, word [frame_state_13e64]
     times 15 db 0 ; C ipx_context_socket_failure_
     jmp near .branch_41a3f

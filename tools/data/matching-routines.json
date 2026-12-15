@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13557,
-  "unique_code_bytes": 351972,
+  "routines": 13560,
+  "unique_code_bytes": 352002,
   "le_pointers": 20406,
   "non_routine_code_spans": [
     {
@@ -75474,6 +75474,26 @@
       "le_pointers": 0
     },
     {
+      "symbol": "ipx_context_driver_probe_args_",
+      "object": "serialin.obj",
+      "object_sha256": "ce2855a72911e27286f5d85c9962538b6f2b00b30bdbf810854c32bd37258ed2",
+      "sha256": "b31e3b14594b172aa92f88bc76a14fcb82fc021800442d718923eba5a28bb0f7",
+      "raw_offset": "0x66cad",
+      "loaded_address": "0x416ad",
+      "bytes": 11,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "ipx_context_driver_probe_result_",
+      "object": "serialin.obj",
+      "object_sha256": "ce2855a72911e27286f5d85c9962538b6f2b00b30bdbf810854c32bd37258ed2",
+      "sha256": "1f5151463e5f54ff96782540dfc6a23f8ed3687742761523f258cbd70241adce",
+      "raw_offset": "0x66cba",
+      "loaded_address": "0x416ba",
+      "bytes": 10,
+      "le_pointers": 0
+    },
+    {
       "symbol": "ipx_context_allocate_layout_",
       "object": "serialin.obj",
       "object_sha256": "4eb0932ba5570e391f2f1c185d6d6ef85f9062c54b1cbeafa1bf0e4eee0a9883",
@@ -75482,6 +75502,16 @@
       "loaded_address": "0x416c6",
       "bytes": 192,
       "le_pointers": 19
+    },
+    {
+      "symbol": "ipx_context_socket_open_args_",
+      "object": "serialin.obj",
+      "object_sha256": "ce2855a72911e27286f5d85c9962538b6f2b00b30bdbf810854c32bd37258ed2",
+      "sha256": "cb078a538830f93ebf2f387af8a75f2e329cb010e1a609d87931faa223187bcb",
+      "raw_offset": "0x66d8d",
+      "loaded_address": "0x4178d",
+      "bytes": 9,
+      "le_pointers": 0
     },
     {
       "symbol": "ipx_context_socket_failure_",

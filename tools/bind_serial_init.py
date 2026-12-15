@@ -66,9 +66,12 @@ CALLS = {
 
 IPX_CONTEXT_SLICES = {
     'ipx_missing_driver_guard_': (0, 20, 0x41694),
+    'ipx_context_driver_probe_args_': (0x19, 0x24, 0x416ad),
+    'ipx_context_driver_probe_result_': (0x28, 0x32, 0x416ba),
     'ipx_context_allocate_layout_': (0x34, 0xf4, 0x416c6),
     'ipx_context_interrupt_args_': (0x127, 0x138, 0x417b9),
     'ipx_context_peer_id_': (0x17d, 0x18e, 0x41811),
+    'ipx_context_socket_open_args_': (0xfb, 0x104, 0x4178d),
     'ipx_context_socket_failure_': (0x10b, 0x11a, 0x4179d),
     'ipx_context_packet_indices_': (0x1ad, 0x1ce, 0x41843),
     'ipx_context_peer_receive_setup_': (0x1d8, 0x2e1, 0x4186e),
