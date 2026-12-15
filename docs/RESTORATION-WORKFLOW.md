@@ -69,8 +69,16 @@ output. New candidates need a compiler-unit entry and supported bindings;
 research spans can use `--symbol`, `--raw-offset` and `--size`. DATA-only objects
 need whole-image validation. Source, flag and header changes invalidate the affected objects.
 Register staged headers in the [header manifest](../tools/data/restoration-headers.txt).
+Register included C sources and their DOS names in the
+[include manifest](../tools/data/restoration-includes.txt). Keep the original
+source paths and use the short aliases in the DOS branch. For example,
+`menutext.obj` includes `draw_small_tile_text.c` as `drawsml.c` so Watcom
+can share the return across both text functions.
+
 Use unique DOS names across directories. The driver hashes each unit's
-transitive includes. Adding an unrelated header leaves cached units current.
+transitive includes and records the aliases it uses. Adding unrelated inputs
+leaves cached units current. Swapping two consumed aliases invalidates the
+affected units even when their input file hashes stay the same.
 The [timestamp manifest](../tools/data/restoration-source-times.json) pins
 DOS local times for objects whose initialized DATA hashes include them.
 Use staged names, including headers. Only units depending on a changed
@@ -158,6 +166,7 @@ not establish whole-private trace equivalence.
 | File/API | Purpose |
 | --- | --- |
 | `tools/data/restoration-units.txt` | Sources, object names, compiler flags |
+| `tools/data/restoration-includes.txt` | Included C sources and their DOS names |
 | `tools/data/restoration-fixtures.txt` | Fixtures and object dependencies |
 | `verify_c_leaf.py` / `verify_c_suite.py` | Typed C placements and guards |
 | `verify_assembly_suite.py` | Remaining ASM, pointer classes, separated ranges |

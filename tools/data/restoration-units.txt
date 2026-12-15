@@ -301,7 +301,6 @@ fate/select_vesa_draw_page vesapage
 fate/cache_menu_tiles ctile
 fate/draw_weapon_overlay weapover
 fate/draw_status_banner statusbn
-fate/draw_small_tile_text drawsml
 fate/preload_game_tiles pretiles
 fate/validate_key_binding keyvalid
 fate/run_difficulty_menu diffmenu
@@ -445,7 +444,7 @@ runtime/audio_detector hmindet /3r /s /od /bt=dos
 runtime/audio_backend hmilock /3r /s /od /bt=dos
 runtime/timer_callbacks timercb /3r /s /od /bt=dos
 runtime/audio_driver_init drvinit /3r /s /od /bt=dos
-fate/draw_menu_text menutext
+fate/draw_menu_text menutext /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
 runtime/audio_detector_scan hmiscan /3r /s /od /bt=dos
 runtime/audio_driver_image hmiimage /3r /s /od /bt=dos
 runtime/audio_driver_buffers hmibuf /3r /s /od /bt=dos

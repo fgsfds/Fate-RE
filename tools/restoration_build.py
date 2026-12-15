@@ -22,12 +22,22 @@ COMPILERS = {
 RUNNER_HASH = 'f3b2864d171319728baaf95c1188e7b98d5b9ce2bb13768b5272e3ec5c94f4f4'
 DOSBOX_HASH = 'dcfd46fa521f5ce89dce3bf026056f3a1d15533f80321ee887403e30d7949f5e'
 HEADERS = (TOOLS / 'data/restoration-headers.txt').read_text(encoding='ascii').split()
-INCLUDES = dict(zip(
-    'ceilhl cacheglo msgconst line256 line16 lines modes16 clear2d grid2d'.split(),
-    ('engine/ceilhl cache/globals cache/messages_const engine/drawline256 engine/drawline16 '
-     'engine/lines engine/modes16 engine/clear2dscreen engine/draw2dgrid').split()))
-INCLUDES.update({'getpkt': 'network/getpkt', 'netctrl': 'network/netctrl',
-                 'ipxctx': 'network/ipxctx'})
+
+
+def load_includes(path=TOOLS / 'data/restoration-includes.txt'):
+    files = {}
+    for number, line in enumerate(Path(path).read_text(encoding='ascii').splitlines(), 1):
+        fields = line.partition('#')[0].split()
+        if not fields:
+            continue
+        if (len(fields) != 2 or not re.fullmatch(r'(engine|cache|fate|network|runtime)/[a-z0-9_]+', fields[0])
+                or not re.fullmatch(r'[a-z0-9_]{1,8}', fields[1]) or fields[1] in files):
+            raise ValueError(f'Unsafe or duplicate staged C include at {path}:{number}')
+        files[fields[1]] = fields[0]
+    return files
+
+
+INCLUDES = load_includes()
 # Preserve existing initialized-DATA object provenance. CODE comparisons ignore
 # volatile OMF timestamps; these historical DATA hashes still require them.
 SOURCE_TIMES = json.loads((TOOLS / 'data/restoration-source-times.json').read_text(encoding='utf-8'))
@@ -104,7 +114,7 @@ def staged_sources(units):
     return files
 
 
-def dependencies(source, staged):
+def dependencies(source, staged, *, aliases=None):
     """Conservatively include both preprocessor branches, including nested .c files."""
     found = {}
     # Windows TEMP may use an 8.3 alias (RUNNER~1), while resolving a file
@@ -128,6 +138,8 @@ def dependencies(source, staged):
             included = staged.get(name, path.parent / name)
             if not included.is_file():
                 raise ValueError(f'Cannot resolve include {name} in {relative}')
+            if aliases is not None and name in staged:
+                aliases[name] = included.resolve().relative_to(root).as_posix()
             visit(included)
 
     visit(source)
@@ -144,10 +156,12 @@ def tool_identity(compiler, dosbox, version):
 
 
 def unit_state(unit, staged, identity, stamps):
-    inputs = dependencies(ROOT / 'src' / (unit.source + '.c'), staged)
+    # A swap of two DOS names can change the build without changing the file set.
+    aliases = {}
+    inputs = dependencies(ROOT / 'src' / (unit.source + '.c'), staged, aliases=aliases)
     state = {
         'source': unit.source, 'staged': unit.filename, 'flags': unit.flags,
-        'inputs': inputs,
+        'inputs': inputs, 'include_aliases': aliases,
         'source_times': {name: stamp for name, (path, stamp) in stamps.items() if path in inputs},
         'tools': identity, 'driver_sha256': digest(__file__),
         # Hash this unit's registration, not the entire manifest: adding an

@@ -73501,8 +73501,8 @@
     },
     {
       "symbol": "draw_small_tile_text_",
-      "object": "drawsml.obj",
-      "object_sha256": "46046760283e15ca12c8484b66dd021fd554dc4a358f280c0e40047518dd99df",
+      "object": "menutext.obj",
+      "object_sha256": "2a2310e7e128f6d6613d13573e8c51b08ad3fc9f15aa0dbcda617fc0133949db",
       "sha256": "d536f585deca2d9e0c3fa4736264cc152d1b4ec5f5380016a78a6614c246abcd",
       "raw_offset": "0x5dbf4",
       "loaded_address": "0x385f4",

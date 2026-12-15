@@ -4,29 +4,33 @@ The 741,347-byte executable remains byte-identical to the pinned image, includin
 
 | CODE attribution | Bundled 10.5 | With local 10.0a modules |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 329,091 (79.368%) | 331,168 (79.869%) |
-| Inline assembly in C objects | 19,581 (4.722%) | 19,503 (4.704%) |
+| Compiler-generated instructions | 329,262 (79.409%) | 331,339 (79.910%) |
+| Inline assembly in C objects | 19,410 (4.681%) | 19,332 (4.662%) |
 | Standalone assembly instructions | 59,063 (14.244%) | 57,064 (13.762%) |
 | Assembly tables and alignment | 5,066 (1.222%) | 5,018 (1.210%) |
 | Compiler tables and alignment | 741 (0.179%) | 789 (0.190%) |
 | Unmeasured instructions | 1,097 (0.265%) | 1,097 (0.265%) |
-| **Assembly including inline and tables** | **83,710 (20.189%)** | **81,585 (19.676%)** |
-| Assembly instructions only | 78,644 (18.967%) | 76,567 (18.466%) |
+| **Assembly including inline and tables** | **83,539 (20.147%)** | **81,414 (19.635%)** |
+| Assembly instructions only | 78,473 (18.926%) | 76,396 (18.425%) |
 
-Both columns account for the same 414,639 CODE bytes. The bundled build has 13,608 C placements covering 350,510 bytes (84.53%). The marker audit measured 13,550 placements. The remaining 58 cover 1,097 bytes in both builds. Counting all of them as assembly would raise the totals to 84,807 bytes (20.453%) and 82,682 bytes (19.941%) respectively. The standalone instructions include 768 bytes of indexed interrupt thunks. Another 263 instruction bytes belong to two real-mode handlers in DATA.
+Both columns account for the same 414,639 CODE bytes. The bundled build has 13,608 C placements covering 350,510 bytes (84.53%). The marker audit measured 13,550 placements. The remaining 58 cover 1,097 bytes in both builds. Counting all of them as assembly would raise the totals to 84,636 bytes (20.412%) and 82,511 bytes (19.899%) respectively. The standalone instructions include 768 bytes of indexed interrupt thunks. Another 263 instruction bytes belong to two real-mode handlers in DATA.
 
 The [component inventory](BINARY-DEPENDENCIES.md#component-inventory) groups the assembly instructions by next step. Alternative vendor and engine inputs earn no credit here.
 
 | Assembly work | Bundled 10.5 | With local 10.0a modules |
 | --- | ---: | ---: |
-| Review Fate code for C restoration | 11,317 | 9,240 |
+| Review Fate code for C restoration | 11,146 | 9,069 |
 | Review Build C-origin modules for source restoration | 27,444 | 27,444 |
 | Qualify historical library members | 15,538 | 15,538 |
 | Identify the provider before rewriting | 17,122 | 17,122 |
 | Preserve supported original assembly | 7,221 | 7,221 |
 | Investigate origin | 2 | 2 |
 
-Since the audit at `2195367`, the bundled build has 4,697 fewer measured inline bytes and 52,310 fewer standalone bytes. The net changes include attribution updates.
+Since the audit at `2195367`, the bundled build has 4,868 fewer measured inline bytes and 52,310 fewer standalone bytes. The net changes include attribution updates.
+
+The [small text](../src/fate/draw_small_tile_text.c) and [menu text](../src/fate/draw_menu_text.c) sources now compile together. Watcom emits the shared return and all 524 bytes in one object. This preserves the earlier 410 compiler bytes and replaces 114 inline bytes. The [renderer fixture](../tools/check_menu_text.py) checks 14 LE references and exercises 19 cases at three placements. Six negative controls cover both bodies, the return and DATA bindings.
+
+The [selection marker](../src/fate/draw_menu_selection_marker.c) now compiles to 242 bytes with no inline instructions, replacing 57 inline bytes. The [marker fixture](../tools/check_menu_marker.py) checks nine LE references, both renderer calls, 22 cases at three placements and four negative controls. It changes the row, viewport and animation frame between calls to check that the second marker reads them again.
 
 The [menu frame](../src/fate/draw_menu_frame.c) matches all 298 bytes under both compilers. Watcom now generates the frame setup, entries and marker calls, replacing 60 inline bytes. Three inline bytes still release the local highlight before the shared return in the small text renderer. The [fixture](../tools/check_menu_frame.py) checks all eight LE references, six calls and the tail jump. It runs 38 cases on the original, compiled and relocated code and rejects five mutations.
 

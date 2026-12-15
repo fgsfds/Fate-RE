@@ -116,6 +116,7 @@ check_run_recorded_session {exe} {build}/playrec.obj | playrec
 check_rotatesprite {exe} {build}/rotspr.obj | rotspr
 check_draw_screen_text {exe} {build}/scrntxt.obj | scrntxt
 check_menu_text {exe} {build}/menutext.obj | menutext
+check_menu_marker {exe} {build}/mkrdraw.obj | mkrdraw
 check_menu_frame {exe} {build}/mnuframe.obj | mnuframe
 check_draw_ega_text {exe} {build}/egatext.obj | egatext
 check_rotate_network_lead_player {exe} {build}/netlead.obj | netlead

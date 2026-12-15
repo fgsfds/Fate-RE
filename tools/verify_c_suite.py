@@ -578,7 +578,7 @@ OBJECT_NAMES['find_spawn_position_'] = 'spawnpos'
 OBJECT_NAMES['resolve_teleport_destination_'] = 'telepdst'
 OBJECT_NAMES['sectors_share_portal_'] = 'sectport'
 OBJECT_NAMES['draw_status_banner_'] = 'statusbn'
-OBJECT_NAMES['draw_small_tile_text_'] = 'drawsml'
+OBJECT_NAMES['draw_small_tile_text_'] = 'menutext'
 OBJECT_NAMES['preload_game_tiles_'] = 'pretiles'
 OBJECT_NAMES['confirm_menu_action_'] = 'cfmact'
 OBJECT_NAMES['confirm_reset_key_bindings_'] = 'cfmreset'
@@ -6934,7 +6934,7 @@ GROUPS = {
     'hmibuf': (678, ('audio_driver_shutdown_', 'allocate_audio_buffer_')),
     'hmidpmi': (397, ('allocate_dpmi_audio_buffer_', 'release_dpmi_audio_buffer_')),
     'mnuframe': (298, ('draw_menu_frame_',)),
-    'menutext': (301, ('draw_menu_text_',)),
+    'menutext': (524, ('draw_small_tile_text_', 'draw_menu_text_')),
     'drvinit': (1123, ('audio_driver_init_',)),
     'timercb': (1858, TIMER_CALLBACK_ROUTINES),
     'hmilock': (1764, ('initialize_audio_backend_', 'shutdown_audio_backend_')),
@@ -7061,7 +7061,6 @@ GROUPS = {
     'telepdst': (501, ('resolve_teleport_destination_',)),
     'sectport': (157, ('sectors_share_portal_',)),
     'statusbn': (230, ('draw_status_banner_',)),
-    'drawsml': (223, ('draw_small_tile_text_',)),
     'pretiles': (295, ('preload_game_tiles_',)),
     'cfmact': (89, ('confirm_menu_action_',)),
     'cfmreset': (79, ('confirm_reset_key_bindings_',)),

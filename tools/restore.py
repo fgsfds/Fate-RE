@@ -12,7 +12,7 @@ from compare_exe import TARGET_SHA256
 from restoration_build import (
     ROOT, TOOLS, load_units, select_units, compile_units, assert_fresh,
     read_provenance, current_states, is_current, write_json,
-    digest,
+    digest, dependencies, staged_sources, INCLUDES,
 )
 from restoration_registry import fixtures, switch_groups, BEHAVIOR_FIXTURES
 from verification_diagnostics import code_mismatch
@@ -94,6 +94,15 @@ def resolve_units(selector):
         if len({unit.source for unit in units}) > 1:
             raise ValueError(f'Ambiguous build source for {selector}; use its source path')
     if not units:
+        # A former standalone source can now be an include of a larger unit.
+        included = INCLUDES.get(normalized, normalized)
+        if included in INCLUDES.values():
+            all_units = load_units()
+            staged = staged_sources(all_units)
+            wanted = 'src/' + included + '.c'
+            units = [unit for unit in all_units
+                     if wanted in dependencies(ROOT / 'src' / (unit.source + '.c'), staged)]
+    if not units:
         raise ValueError(f'No build unit for {selector}; register the candidate in '
                          'tools/data/restoration-units.txt first')
     return units
@@ -130,10 +139,18 @@ def routine_context(selector):
     attempt_lines = sorted({j for i in hits[:3]
                             for j in range(max(0, i-1), min(len(attempts), i+7))})[:24]
     source_hints = []
-    for unit in units[:2]:
-        path = ROOT / 'src' / (unit.source + '.c')
+    paths = []
+    if units:
+        staged = staged_sources(load_units())
+        for unit in units[:2]:
+            path = ROOT / 'src' / (unit.source + '.c')
+            paths.append(path)
+            paths.extend(ROOT / name for name in dependencies(path, staged) if name.endswith('.c'))
+    selector_stem = Path(selector).stem.rstrip('_')
+    paths = sorted(dict.fromkeys(paths), key=lambda p: p.stem != selector_stem)
+    for path in paths[:4]:
         lines = path.read_text(encoding='latin-1').splitlines()
-        relevant = [i for i, line in enumerate(lines) if selector.rstrip('_') in line][:4]
+        relevant = [i for i, line in enumerate(lines) if selector_stem in line][:4]
         matching = list(dict.fromkeys(relevant + [
             i for i, line in enumerate(lines) if '#pragma aux' in line]))[:8]
         source_hints.append(dict(path=path.relative_to(ROOT).as_posix(),

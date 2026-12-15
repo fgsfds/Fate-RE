@@ -117,6 +117,17 @@ class Registrations(unittest.TestCase):
         self.assertEqual([r['object'] for r in context['routines']], ['wanim'])
         self.assertEqual(context['fixtures'], ['check_weapon_animation'])
 
+    def test_text_renderers_keep_distinct_sources_and_one_compiler_unit(self):
+        for selector in ('src/fate/draw_small_tile_text.c', 'draw_small_tile_text_', 'drawsml'):
+            self.assertEqual([u.name for u in resolve_units(selector)], ['menutext'])
+        context = routine_context('draw_small_tile_text')
+        self.assertEqual(reference_span(context, 'draw_small_tile_text'), (0x385f4, 223))
+        self.assertEqual(context['routines'][0]['raw_offset'], 0x5dbf4)
+        self.assertEqual({r['symbol'] for r in context['routines']},
+                         {'draw_small_tile_text_', 'draw_menu_text_'})
+        self.assertEqual(context['source_hints'][0]['path'], 'src/fate/draw_small_tile_text.c')
+        self.assertIn('check_menu_text', context['fixtures'])
+
     def test_reference_context_requires_routine_symbol(self):
         with self.assertRaisesRegex(ValueError, 'unambiguous routine symbol'):
             reference_span(routine_context('dwrite'), 'dwrite')
@@ -221,6 +232,31 @@ class IncrementalCompiler(CompilerCacheContract, unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Stale/missing'):
             build.assert_fresh(self.scratch)
         self.assertEqual(self.run_build()['compiled'], ['sample'])
+
+    def test_nested_c_include_and_retargeted_alias_change_only_consumers(self):
+        self.source.write_text('#include "one.c"\n#include "two.c"\n')
+        left, right = 'engine/included_left', 'engine/included_right'
+        for name in (left, right, 'engine/unrelated'):
+            (self.root / 'src' / (name + '.c')).write_text('/* ' + name + ' */')
+        build.INCLUDES.update(one=left, two=right)
+        self.assertEqual(self.run_build()['compiled'], ['sample'])
+        build.INCLUDES['extra'] = 'engine/unrelated'
+        build.assert_fresh(self.scratch)
+        self.assertEqual(self.run_build()['compiled'], [])
+        (self.source.parent / 'included_left.c').write_text('/* changed */')
+        self.cache_assert_invalid()
+        self.assertEqual(self.run_build()['compiled'], ['sample'])
+        # The transitive paths and contents are identical, but their order has changed.
+        build.INCLUDES.update(one=right, two=left)
+        self.cache_assert_invalid()
+        self.assertEqual(self.run_build()['compiled'], ['sample'])
+
+    def test_unsafe_or_ambiguous_c_include_aliases_are_rejected(self):
+        for line in ('../file short', 'engine/file longalias', 'engine/file', 'engine/file short extra',
+                     'engine/file short\nfate/other short'):
+            self.manifest.write_text(line)
+            with self.assertRaisesRegex(ValueError, 'staged C include'):
+                build.load_includes(self.manifest)
 
     def test_adding_unrelated_staged_header_keeps_existing_unit_cached(self):
         self.run_build()

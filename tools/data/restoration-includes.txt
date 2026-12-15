@@ -1,0 +1,14 @@
+# Source stem and short DOS name for C files included by other units.
+engine/ceilhl ceilhl
+cache/globals cacheglo
+cache/messages_const msgconst
+engine/drawline256 line256
+engine/drawline16 line16
+engine/lines lines
+engine/modes16 modes16
+engine/clear2dscreen clear2d
+engine/draw2dgrid grid2d
+network/getpkt getpkt
+network/netctrl netctrl
+network/ipxctx ipxctx
+fate/draw_small_tile_text drawsml
