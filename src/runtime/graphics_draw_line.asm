@@ -90,13 +90,9 @@ draw_clipped_patterned_line:
     ret
 
 dispatch_device_line:
-    times 0x34 db 0 ; supplied by matching C
+    times 0x3e db 0 ; supplied by matching C
 
 dispatch_device_line_tail:
-    mov edx, dword [ebp - 4]
-    sub edx, edi
-    test dx, dx
-    jge short .positive_x
     neg edx
     mov eax, dword [ecx + 0x18]
     jmp short .choose_y_step

@@ -6671,7 +6671,7 @@ GROUPS = {
     'audflags': (58, AUDIO_FLAGS),
     'sndstub': (8, ('disabled_positioned_sound_',)),
     'gfxclip': (1080, GRAPHICS_CLIP_HELPERS),
-    'gfxlpre': (182, ('dispatch_device_line_prefix_',)),
+    'gfxlpre': (184, ('dispatch_device_line_prefix_',)),
     'slpcfg': (140, ('setupslopevlin_', 'setupslopevlin2_')),
     'gfxasp': (96, ('reset_graphics_aspect_settings_',)),
     'coordpr': (126, COORDINATE_PAIRS),

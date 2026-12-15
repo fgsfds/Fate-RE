@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 13533,
-  "unique_code_bytes": 351315,
+  "unique_code_bytes": 351325,
   "le_pointers": 20390,
   "non_routine_code_spans": [
     {
@@ -134632,11 +134632,11 @@
     {
       "symbol": "dispatch_device_line_prefix_",
       "object": "gfxlpre.obj",
-      "object_sha256": "974df2ea7a13904aa19b4332dddc5d9068d7bff8b22edb1bbc068db139a86427",
-      "sha256": "0050385aac748c17dda41d32bd9b9b59d2bf13cb1a060ac0ffec109e448dbf24",
+      "object_sha256": "b6540b27b0bcdbf0ad8d022e2c70199600db65335a08de83748c1b497cea642b",
+      "sha256": "b92d06cd9106659d80b9279a8eb6217dc8c0bc96167285901a36a2492602204e",
       "raw_offset": "0x9730f",
       "loaded_address": "0x71d0f",
-      "bytes": 52,
+      "bytes": 62,
       "le_pointers": 2
     },
     {

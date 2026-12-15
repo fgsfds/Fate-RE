@@ -13,7 +13,7 @@ def fixture(second=4, size=8):
 
 class CompilerGroups(unittest.TestCase):
     def test_line_prefix_slice_checks_the_full_compiler_public_extent(self):
-        self.assertEqual(GROUPS['gfxlpre'], (182, ('dispatch_device_line_prefix_',)))
+        self.assertEqual(GROUPS['gfxlpre'], (184, ('dispatch_device_line_prefix_',)))
         self.assertEqual(COMPILER_GROUP_PUBLIC_LAYOUTS['gfxlpre'],
                          (('dispatch_device_line_prefix_', 0),))
 

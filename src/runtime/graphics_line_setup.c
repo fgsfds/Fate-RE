@@ -13,6 +13,11 @@ typedef struct {
 extern LineFragment hold_line_fragment_in_esi(LineFragment fragment);
 #pragma aux hold_line_fragment_in_esi = "" parm [esi] value [esi] modify exact [];
 
+extern int last_x_in_edx(int value);
+#pragma aux last_x_in_edx = "" parm [edx] value [edx] modify exact [];
+extern LineFragment line_step_in_eax(LineFragment value);
+#pragma aux line_step_in_eax = "" parm [eax] value [eax] modify exact [];
+
 extern const LineDevice *graphics_device;
 extern short drawing_action;
 extern unsigned short pixel_color, pixel_mask, pixel_selector;
@@ -47,12 +52,12 @@ void dispatch_device_line_prefix(int x1, int y1, int x2, int y2,
     plot = hold_line_fragment_in_esi(device->plot[drawing_action]);
     device->position(x1, y1, color);
 
-    dx = (int)((unsigned int)last_x - (unsigned int)x1);
+    dx = (int)((unsigned int)last_x_in_edx(last_x) - (unsigned int)x1);
     if ((short)dx < 0) {
         dx = (int)(0u - (unsigned int)dx);
-        x_step = device->step_left;
+        x_step = line_step_in_eax(device->step_left);
     } else {
-        x_step = device->step_right;
+        x_step = line_step_in_eax(device->step_right);
     }
 
     dy = (int)((unsigned int)last_y - (unsigned int)first_y);

@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 3471,
-  "unique_code_bytes": 63324,
+  "unique_code_bytes": 63314,
   "le_pointers": 2159,
   "non_routine_code_spans": [
     {
@@ -5054,12 +5054,12 @@
       "symbol": "dispatch_device_line_tail",
       "source": "src/runtime/graphics_draw_line.asm",
       "binary": "graphics_draw_line.bin",
-      "sha256": "3a1324f6d15e3160f77f5f264ada73fd09ff3863eec9f79ff19b2de42d212c44",
-      "bytes": 129,
-      "raw_offset": "0x97343",
-      "loaded_address": "0x71d43",
-      "public_entry": "0x71d43",
-      "binary_offset": 288,
+      "sha256": "b7479d7842c3885e949871c20a590f08bad4875ee9dbaedcdbbb8df6ada9088d",
+      "bytes": 119,
+      "raw_offset": "0x9734d",
+      "loaded_address": "0x71d4d",
+      "public_entry": "0x71d4d",
+      "binary_offset": 298,
       "le_pointers": 4
     },
     {
