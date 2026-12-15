@@ -2553,6 +2553,7 @@ OBJECT_NAMES.update(dict.fromkeys((
     'ipx_missing_driver_guard_', 'ipx_context_driver_probe_args_',
     'ipx_context_driver_probe_result_', 'ipx_context_allocate_layout_',
     'ipx_context_packet_indices_', 'ipx_context_interrupt_args_', 'ipx_context_peer_id_',
+    'ipx_context_simulate_packet_',
     'ipx_context_socket_failure_', 'ipx_context_socket_open_args_',
     'ipx_context_peer_receive_setup_', 'ipx_context_receive_ecb_tail_'), 'serialin'))
 OBJECT_NAMES['level_encounter_exit_'] = 'encexit'

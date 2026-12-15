@@ -70,6 +70,7 @@ def instructions(row, markers):
             'ipx_context_allocate_layout_': (),
             'ipx_context_interrupt_args_': (),
             'ipx_context_peer_id_': (),
+            'ipx_context_simulate_packet_': (),
             'ipx_context_socket_open_args_': ((2, 4),),
             'ipx_context_socket_failure_': ((4, 6),),
             'ipx_context_packet_indices_': (),

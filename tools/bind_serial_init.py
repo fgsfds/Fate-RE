@@ -71,6 +71,7 @@ IPX_CONTEXT_SLICES = {
     'ipx_context_allocate_layout_': (0x34, 0xf4, 0x416c6),
     'ipx_context_interrupt_args_': (0x127, 0x138, 0x417b9),
     'ipx_context_peer_id_': (0x17d, 0x18e, 0x41811),
+    'ipx_context_simulate_packet_': (0x138, 0x172, 0x417ca),
     'ipx_context_socket_open_args_': (0xfb, 0x104, 0x4178d),
     'ipx_context_socket_failure_': (0x10b, 0x11a, 0x4179d),
     'ipx_context_packet_indices_': (0x1ad, 0x1ce, 0x41843),

@@ -6796,7 +6796,7 @@ _ipx_name, _ipx_source, _ipx_file, _ipx_base, _ipx_size, _ipx_fields = _ipx_orig
 _ipx_offset, _ipx_group = GROUP_SLICES.pop(_ipx_name, (0, _ipx_size))
 _ipx_data = DATA_POINTER_SITES.pop(_ipx_name, tuple(_ipx_fields))
 _ipx_retained = ((0x14, 0x19), (0x24, 0x26), (0x30, 0x32),
-                 (0xf2, 0xf9), (0x102, 0x109), (0x118, 0x125), (0x136, 0x17d),
+                 (0xf2, 0xf9), (0x102, 0x109), (0x118, 0x125), (0x170, 0x17d),
                  (0x18e, 0x1af), (0x1d0, 0x1da),
                  (0x2e3, 0x2f7), (0x3ab, 0x3b1))
 if (_ipx_base, _ipx_size, _ipx_offset, _ipx_group) != (0x41694, 945, 0, 945):

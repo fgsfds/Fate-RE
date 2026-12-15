@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13560,
-  "unique_code_bytes": 352002,
-  "le_pointers": 20406,
+  "routines": 13561,
+  "unique_code_bytes": 352060,
+  "le_pointers": 20413,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -75532,6 +75532,16 @@
       "loaded_address": "0x417b9",
       "bytes": 17,
       "le_pointers": 0
+    },
+    {
+      "symbol": "ipx_context_simulate_packet_",
+      "object": "serialin.obj",
+      "object_sha256": "ce2855a72911e27286f5d85c9962538b6f2b00b30bdbf810854c32bd37258ed2",
+      "sha256": "3bf3dc62a2f68903c0b0a8e4e57dfe53b33cd8d20df49894ca08f0b8847aecd8",
+      "raw_offset": "0x66dca",
+      "loaded_address": "0x417ca",
+      "bytes": 58,
+      "le_pointers": 7
     },
     {
       "symbol": "ipx_context_peer_id_",

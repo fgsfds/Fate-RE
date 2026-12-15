@@ -100,18 +100,7 @@ initialize_ipx:
     push strict byte 0x0
     mov ebx, [frame_state_18fd9c]
     times 17 db 0 ; C ipx_context_interrupt_args_
-    call simulate_network_interrupt
-    mov ebx, 0xa
-    mov eax, frame_state_18fdc4
-    mov edx, [frame_state_18fd9c]
-    call memcpy
-    mov al, [frame_state_13e64]
-    mov [frame_state_18fdce], al
-    movsx eax, word [frame_state_13e64]
-    sar eax, byte 0x8
-    mov [frame_state_18fdcf], al
-    mov eax, [frame_state_18fd9c]
-    xor edx, edx
+    times 58 db 0 ; C ipx_context_simulate_packet_
     mov dl, [eax + 0x7]
     mov ebx, edx
     xor edx, edx
