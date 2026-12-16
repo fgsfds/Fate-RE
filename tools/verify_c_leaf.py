@@ -33688,3 +33688,8 @@ FUNCTION_ADDRESSES['resize_data_segment_'] = 0x6b028
 LEAVES['resize_heap_growth_segment_'] = (0x8abc7, 33)
 LEAF_CODE_SLICES['resize_heap_growth_segment_'] = ('resize_heap_growth_segment_', 2, 35, 35)
 LEAF_CONTEXT_FIXUPS['resize_heap_growth_segment_'] = {3: ('resize_data_segment_', True)}
+
+LEAVES['strcat_scan_copy_'] = (0x8582e, 14)
+LEAF_CODE_SLICES['strcat_scan_copy_'] = ('strcat_', 8, 22, 47)
+LEAVES['strcat_copy_pair_'] = (0x85842, 14)
+LEAF_CODE_SLICES['strcat_copy_pair_'] = ('strcat_', 24, 38, 47)

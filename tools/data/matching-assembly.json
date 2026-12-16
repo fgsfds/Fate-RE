@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3517,
-  "unique_code_bytes": 61296,
+  "routines": 3519,
+  "unique_code_bytes": 61268,
   "le_pointers": 2038,
   "non_routine_code_spans": [
     {
@@ -35867,18 +35867,6 @@
       "le_pointers": 16
     },
     {
-      "symbol": "strcat_",
-      "source": "src/runtime/strcat.asm",
-      "binary": "strcat.bin",
-      "sha256": "d546178fb1e6e75e4f39972428bf820eb516e06ebace06ce88042dfff461dc4c",
-      "bytes": 55,
-      "raw_offset": "0x85823",
-      "loaded_address": "0x60223",
-      "public_entry": "0x60223",
-      "binary_offset": 0,
-      "le_pointers": 0
-    },
-    {
       "symbol": "prevlineasm1_",
       "source": "src/engine/pvcol1.asm",
       "binary": "pvcol1.bin",
@@ -43808,6 +43796,42 @@
       "loaded_address": "0x73b11",
       "public_entry": "0x73b11",
       "binary_offset": 393,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "strcat__intrinsic_retained_0",
+      "source": "src/runtime/strcat.asm",
+      "binary": "strcat.bin",
+      "sha256": "149cecdea5b234321fbd1f21a4099ee696fe488ad42f2dd10e4675a6dbb9999a",
+      "bytes": 11,
+      "raw_offset": "0x85823",
+      "loaded_address": "0x60223",
+      "public_entry": "0x60223",
+      "binary_offset": 0,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "strcat__intrinsic_retained_1",
+      "source": "src/runtime/strcat.asm",
+      "binary": "strcat.bin",
+      "sha256": "82e670c006fb50efaae99f889849f32e1a8b39461af3e8b81cc24a72d4c57467",
+      "bytes": 6,
+      "raw_offset": "0x8583c",
+      "loaded_address": "0x6023c",
+      "public_entry": "0x6023c",
+      "binary_offset": 25,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "strcat__intrinsic_retained_suffix",
+      "source": "src/runtime/strcat.asm",
+      "binary": "strcat.bin",
+      "sha256": "fe9157b13cb3205184e2e4fa13a9addc4854f7f18f9946f8e1474710366f6f3a",
+      "bytes": 10,
+      "raw_offset": "0x85850",
+      "loaded_address": "0x60250",
+      "public_entry": "0x60250",
+      "binary_offset": 45,
       "le_pointers": 0
     },
     {

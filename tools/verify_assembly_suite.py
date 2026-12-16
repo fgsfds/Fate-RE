@@ -7103,6 +7103,8 @@ _split_assembly_c_slices('address_cga_two_bit_pixel', ((0, 22),), 'cga')
 _split_assembly_c_slices('execute_graphics_line_kernel',
                           ((194, 212), (270, 288), (375, 393)), 'copy')
 
+_split_assembly_c_slices('strcat_', ((11, 25), (31, 45)), 'intrinsic')
+
 # Reuse the verified selector-limit block from the near-heap query.
 _original = next(row for row in ROUTINES if row[0] == 'expand_dgroup')
 ROUTINES.remove(_original)

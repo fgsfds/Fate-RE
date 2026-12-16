@@ -779,7 +779,7 @@ OBJECT_NAMES['save_level_and_load_board_'] = 'savboard'
 OBJECT_NAMES.update({'restore_level_modifications_': 'levrest', 'save_level_modifications_': 'levsave'})
 OBJECT_NAMES['play_cd_track_'] = 'cdlaunch'
 
-STRING_FORMAT_HELPERS = ('strncpy_', 'format_integer_', 'strncmp_')
+STRING_FORMAT_HELPERS = ('strncpy_', 'format_integer_', 'strncmp_', 'strcat_scan_copy_', 'strcat_copy_pair_')
 OBJECT_NAMES.update(dict.fromkeys(STRING_FORMAT_HELPERS, 'strmore'))
 
 FORMATTED_OUTPUT = ('ltoa_', 'vsprintf_', 'vsprintf_putc_', 'stream_format_putc_')
@@ -6677,7 +6677,7 @@ GROUPS = {
     'fpu': (39, CONFIGURE_FPU),
     'heaprnd': (122, HEAP_REQUEST_ROUTINES),
     'rtshell': (38, ('select_shell_switch_',)),
-    'strmore': (105, STRING_FORMAT_HELPERS),
+    'strmore': (152, STRING_FORMAT_HELPERS),
     'togglect': (140, ('toggle_cd_pause_',)),
     'serstop': (123, ('shutdown_serial_network_',)),
     'joinnet': (236, ('send_network_join_request_',)),
@@ -8246,6 +8246,9 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['txtout'] = (('newline_column_', 0), ('text_newlin
 COMPILER_GROUP_PUBLIC_LAYOUTS['heapgrow'] = tuple(
     (symbol, sum(LEAVES[s][1] for s in NEAR_HEAP_GROWTH[:i]))
     for i, symbol in enumerate(NEAR_HEAP_GROWTH))
+
+COMPILER_GROUP_PUBLIC_LAYOUTS['strmore'] = (
+    ('strncpy_', 0), ('format_integer_', 37), ('strncmp_', 64), ('strcat_', 105))
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
