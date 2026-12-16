@@ -696,3 +696,21 @@ void select_graphics_text_rows(int requested)
         text_rows_bios(rows, font, 0, 0);
     cursor_visible = 0;
 }
+
+
+extern void rows_to_si(unsigned long);
+#pragma aux rows_to_si = "" parm [esi] modify exact [];
+extern void rows_to_di_word(short);
+#pragma aux rows_to_di_word = "" parm [di] modify exact [];
+extern unsigned short rows_in_di(void);
+#pragma aux rows_in_di = "" value [di] modify exact [];
+/* Save the requested row count while checking the graphics video mode. */
+void validate_graphics_text_mode(unsigned requested);
+#pragma aux validate_graphics_text_mode parm [eax] modify exact [eax esi edi] aborts;
+void validate_graphics_text_mode(unsigned requested)
+{
+    rows_to_si(requested);
+    rows_to_di_word(video_mode);
+    if (rows_in_di() < 15 || rows_in_di() > 18)
+        graphics_error = -1;
+}

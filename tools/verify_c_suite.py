@@ -6750,7 +6750,7 @@ GROUPS = {
     'gfxconf': (34, ('get_video_configuration_',)),
     'vidmode': (2274, VIDEO_MODES),
     'wrldbn': (35, ('copy_world_bounds_',)),
-    'stdrows': (2739, STANDARD_TEXT_ROWS),
+    'stdrows': (2769, STANDARD_TEXT_ROWS),
     'coordun': (327, ('unmap_coordinate_pair_',)),
     'palrepl': (608, PALETTE_REPLACEMENT),
     'mouscale': (61, ('scale_mouse_',)),
@@ -8267,7 +8267,7 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['heapall'] = tuple(
 ) + (('estimate_heap_scan_', 427), ('select_free_list_cursor_', 443), ('scan_free_list_cursor_', 453), ('merge_next_free_block_', 476), ('inspect_released_block_', 507), ('scan_physical_free_blocks_', 532), ('find_free_insert_position_', 556), ('update_largest_heap_free_', 594), ('select_minimum_heap_size_', 615), ('select_near_heap_region_', 627), ('try_near_heap_region_', 661), ('finish_heap_search_', 688), ('align_heap_request_', 698), ('clear_heap_search_state_', 704), ('validate_heap_request_', 708),)
 
 
-OBJECT_NAMES.update(dict.fromkeys(('text_row_default_guard_', 'text_row_monitor_default_', 'text_row_unsupported_', 'graphics_rows_unsupported_', 'graphics_rows_bios_reset_', 'graphics_rows_ega_setup_', 'graphics_rows_font_apply_'), 'stdrows'))
+OBJECT_NAMES.update(dict.fromkeys(('text_row_default_guard_', 'text_row_monitor_default_', 'text_row_unsupported_', 'graphics_rows_unsupported_', 'graphics_rows_bios_reset_', 'graphics_rows_ega_setup_', 'graphics_rows_font_apply_', 'graphics_rows_mode_guard_'), 'stdrows'))
 COMPILER_GROUP_PUBLIC_LAYOUTS['stdrows'] = (
     ('set_standard_text_rows_', 0), ('configure_ega_text_font_', 91),
     ('set_text_rows_', 240), ('initialize_text_pages_', 470),
@@ -8276,7 +8276,7 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['stdrows'] = (
     ('apply_graphics_mode_state_', 1160), ('set_and_query_bios_mode_', 1273),
     ('detect_display_adapters_', 1392), ('detect_legacy_display_adapters_', 1603),
     ('program_hercules_graphics_', 1833), ('clear_text_region_', 2003),
-    ('select_text_row_font_', 2182), ('select_graphics_text_rows_', 2516),
+    ('select_text_row_font_', 2182), ('select_graphics_text_rows_', 2516), ('validate_graphics_text_mode_', 2739),
 )
 
 if __name__ == '__main__':

@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3578,
-  "unique_code_bytes": 60239,
-  "le_pointers": 2023,
+  "routines": 3579,
+  "unique_code_bytes": 60226,
+  "le_pointers": 2022,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -44558,16 +44558,28 @@
       "symbol": "configure_text_rows_in_graphics_mode_graphics_rows_retained_0",
       "source": "src/runtime/graphics_text_rows.asm",
       "binary": "graphics_text_rows.bin",
-      "sha256": "4b04ca73cb3a4cea43caa8ecd3b5ddaca5fa53d0e69ef08e528390a46329043d",
-      "bytes": 144,
+      "sha256": "4c15ca2a74a54d7e042fe9de66ade2a6cb3bde3974f51ba77a74ebffb1804d8b",
+      "bytes": 5,
       "raw_offset": "0x96661",
       "loaded_address": "0x71061",
       "public_entry": "0x71061",
       "binary_offset": 554,
-      "le_pointers": 2
+      "le_pointers": 0
     },
     {
       "symbol": "configure_text_rows_in_graphics_mode_graphics_rows_retained_1",
+      "source": "src/runtime/graphics_text_rows.asm",
+      "binary": "graphics_text_rows.bin",
+      "sha256": "eb65e16d65130e8582d1b157ff48e872fefd0725f1a7dbe9c9af4a1fc1772d6f",
+      "bytes": 126,
+      "raw_offset": "0x96673",
+      "loaded_address": "0x71073",
+      "public_entry": "0x71073",
+      "binary_offset": 572,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "configure_text_rows_in_graphics_mode_graphics_rows_retained_2",
       "source": "src/runtime/graphics_text_rows.asm",
       "binary": "graphics_text_rows.bin",
       "sha256": "d09532cfca6bc1f571edc8db4469279602accea9a5ed7df3dceec994f366b976",
@@ -44579,7 +44591,7 @@
       "le_pointers": 0
     },
     {
-      "symbol": "configure_text_rows_in_graphics_mode_graphics_rows_retained_2",
+      "symbol": "configure_text_rows_in_graphics_mode_graphics_rows_retained_3",
       "source": "src/runtime/graphics_text_rows.asm",
       "binary": "graphics_text_rows.bin",
       "sha256": "c0ac0326830686da17405c7865b566c27a32732e4499ec4da0a7a3431d608b93",
@@ -44591,7 +44603,7 @@
       "le_pointers": 0
     },
     {
-      "symbol": "configure_text_rows_in_graphics_mode_graphics_rows_retained_3",
+      "symbol": "configure_text_rows_in_graphics_mode_graphics_rows_retained_4",
       "source": "src/runtime/graphics_text_rows.asm",
       "binary": "graphics_text_rows.bin",
       "sha256": "239e0d6de1666ca6276ce7d10b35de0f9ea51501eaa6db21d63b84e48317f644",

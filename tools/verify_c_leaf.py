@@ -33898,3 +33898,11 @@ for _name, _raw, _start, _end in (
 ):
     LEAVES[_name] = (_raw, _end - _start)
     LEAF_CODE_SLICES[_name] = ('select_graphics_text_rows_', _start, _end, 223)
+
+SMALL_MODEL_DATA_REFERENCES['validate_graphics_text_mode_'] = {
+    5: ('_video_mode', bytes.fromhex('668b3d')),
+    24: ('_graphics_error', bytes.fromhex('66c705')),
+}
+LEAF_CONTEXT_SHA256['validate_graphics_text_mode_'] = 'bec44d663b5ff37b720a19d41635da62c27bc2c5a0e78355f5db3f20b2005713'
+LEAVES['graphics_rows_mode_guard_'] = (0x96666, 13)
+LEAF_CODE_SLICES['graphics_rows_mode_guard_'] = ('validate_graphics_text_mode_', 0, 13, 30)
