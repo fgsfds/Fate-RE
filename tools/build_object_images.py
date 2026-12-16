@@ -126,8 +126,9 @@ def data_images(objects, binaries, library):
         else:
             name = row['object']
             blob = (objects / name).read_bytes()
-            if digest(blob) != row['object_sha256']:
-                raise ValueError(f'Verified object changed: {name}')
+            from omf_identity import content_digest
+            if content_digest(blob) != row['object_content_sha256']:
+                raise ValueError(f'Verified object content changed: {name}')
             from graphics_device_data import TABLES, bind_table
             if name in TABLES:
                 payload, _ = bind_table(name, blob)
