@@ -6663,7 +6663,7 @@ GROUPS = {
     'openflag': (180, ('__open_flags_',)),
     'heapul': (257, NEAR_HEAP_BOOKKEEPING),
     'heaprsz': (259, NEAR_HEAP_RESIZE),
-    'heapall': (708, NEAR_HEAP_ALLOCATE),
+    'heapall': (721, NEAR_HEAP_ALLOCATE),
     'heapgrow': (286, NEAR_HEAP_GROWTH),
     'dosbin': (101, DOS_BINARY_MODE),
     'dosacc': (59, DOS_ACCESS),
@@ -8249,7 +8249,7 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['heapgrow'] = tuple(
 
 OBJECT_NAMES['sopen_default_mode_'] = 'openflag'
 OBJECT_NAMES['read_mode_error_'] = 'iomode'
-OBJECT_NAMES.update(dict.fromkeys(('heap_region_limit_', 'heap_region_rover_', 'heap_region_head_', 'try_near_heap_region_', 'finish_heap_search_', 'align_heap_request_lea_', 'clear_heap_search_state_'), 'heapall'))
+OBJECT_NAMES.update(dict.fromkeys(('heap_region_limit_', 'heap_region_rover_', 'heap_region_head_', 'try_near_heap_region_', 'finish_heap_search_', 'align_heap_request_lea_', 'clear_heap_search_state_', 'heap_request_guard_', 'heap_request_zero_'), 'heapall'))
 GROUPS['dwrite'] = (124, ())
 OBJECT_NAMES.update(dict.fromkeys(('write_append_seek_', 'write_chunk_flush_', 'write_full_flush_', 'write_tail_flush_'), 'dwrite'))
 COMPILER_GROUP_PUBLIC_LAYOUTS['dwrite'] = (('write_stream_descriptor_', 0),)
@@ -8261,7 +8261,7 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['strmore'] = (
 COMPILER_GROUP_PUBLIC_LAYOUTS['heapall'] = tuple(
     (symbol, sum(LEAVES[s][1] for s in NEAR_HEAP_ALLOCATE[:i]))
     for i, symbol in enumerate(NEAR_HEAP_ALLOCATE[:-10])
-) + (('estimate_heap_scan_', 427), ('select_free_list_cursor_', 443), ('scan_free_list_cursor_', 453), ('merge_next_free_block_', 476), ('inspect_released_block_', 507), ('scan_physical_free_blocks_', 532), ('find_free_insert_position_', 556), ('update_largest_heap_free_', 594), ('select_minimum_heap_size_', 615), ('select_near_heap_region_', 627), ('try_near_heap_region_', 661), ('finish_heap_search_', 688), ('align_heap_request_', 698), ('clear_heap_search_state_', 704),)
+) + (('estimate_heap_scan_', 427), ('select_free_list_cursor_', 443), ('scan_free_list_cursor_', 453), ('merge_next_free_block_', 476), ('inspect_released_block_', 507), ('scan_physical_free_blocks_', 532), ('find_free_insert_position_', 556), ('update_largest_heap_free_', 594), ('select_minimum_heap_size_', 615), ('select_near_heap_region_', 627), ('try_near_heap_region_', 661), ('finish_heap_search_', 688), ('align_heap_request_', 698), ('clear_heap_search_state_', 704), ('validate_heap_request_', 708),)
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

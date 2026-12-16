@@ -652,3 +652,13 @@ void clear_heap_search_state(void)
     set_high_accumulator_byte(0);
     in_bx(0);
 }
+
+/* Reject zero requests and sizes that would overflow the heap header. */
+void validate_heap_request(unsigned long size);
+#pragma aux validate_heap_request parm [eax] modify exact [eax esi] aborts;
+void validate_heap_request(unsigned long size)
+{
+    in_si(size);
+    if (!from_ax() || from_ax() > ~43UL)
+        in_ax(0);
+}
