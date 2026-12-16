@@ -32858,7 +32858,9 @@ for _symbol, _raw, _size, _extent, _fixups in (
         ('initialize_video_picking_center_', 0x6fdc5, 31, 31, {
             2: ('_picking_x', False), 10: ('_half_view_width', False),
             15: ('_picking_x', False), 20: ('_view_height', False),
-            27: ('_picking_y', False)})):
+            27: ('_picking_y', False)}),
+        ('initialize_video_mode_number_', 0x6fde4, 10, 10, {
+            2: ('_qsetmode', False)})):
     LEAVES[_symbol] = (_raw, _size)
     LEAF_CODE_SLICES[_symbol] = (_symbol, 0, _size, _extent)
     LEAF_CONTEXT_FIXUPS[_symbol] = _fixups

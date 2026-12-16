@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13606,
-  "unique_code_bytes": 352542,
-  "le_pointers": 20458,
+  "routines": 13607,
+  "unique_code_bytes": 352552,
+  "le_pointers": 20459,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -89442,6 +89442,16 @@
       "loaded_address": "0x4a7c5",
       "bytes": 31,
       "le_pointers": 5
+    },
+    {
+      "symbol": "initialize_video_mode_number_",
+      "object": "vidscan.obj",
+      "object_sha256": "00463f12cd8de55a4aae8c3ad3639bbcb5c8a85a74d14b46118b596070891729",
+      "sha256": "7d497c8b6e8cd4e582c424c8124e2075d637ece52a615a60052e0f709836c7fd",
+      "raw_offset": "0x6fde4",
+      "loaded_address": "0x4a7e4",
+      "bytes": 10,
+      "le_pointers": 1
     },
     {
       "symbol": "hline_",

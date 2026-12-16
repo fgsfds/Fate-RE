@@ -94,3 +94,8 @@ void initialize_video_picking_center(void)
         picking_y = view_height >> 1;
     }
 }
+
+extern S32 qsetmode;
+void initialize_video_mode_number(void);
+#pragma aux initialize_video_mode_number modify exact [] aborts;
+void initialize_video_mode_number(void) { qsetmode = 200; }
