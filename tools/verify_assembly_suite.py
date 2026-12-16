@@ -7283,6 +7283,17 @@ _split_assembly_c_slices('set_extended_graphics_mode_bank_shift_retained_suffix'
     ((0x13e, 0x153), (0x155, 0x15a), (0x15c, 0x160),
      (0x162, 0x16c), (0x172, 0x177)), 'vbe_retry')
 
+# Reuse the same verified BIOS sequence at each mode-check placement.
+from verify_c_leaf import GRAPHICS_MODE_CHECK_SPANS as _mode_check_spans
+_mode_splits = {}
+for _target, _start in _mode_check_spans:
+    _row = next(row for row in ROUTINES
+                if row[1] == 'runtime/graphics_extended_mode.asm'
+                and row[3] <= _target and _target + 33 - _start <= row[3] + row[4])
+    _mode_splits.setdefault(_row[0], []).append((_target - _row[3], _target - _row[3] + 33 - _start))
+for _owner, _spans in _mode_splits.items():
+    _split_assembly_c_slices(_owner, tuple(sorted(_spans)), 'mode_check')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

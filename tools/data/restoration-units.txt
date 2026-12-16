@@ -1126,3 +1126,5 @@ runtime/draw_text_character txtchr /4r /s /or /os /ms /r /bt=dos
 runtime/graphics_bank_shift banksh /4r /s /or /os /r /bt=dos
 
 runtime/graphics_vbe_retry vberet /4r /s /or /os /r /bt=dos
+
+runtime/graphics_mode_check modechk /4r /s /or /os /r /bt=dos
