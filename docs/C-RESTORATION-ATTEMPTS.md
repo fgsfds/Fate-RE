@@ -466,3 +466,7 @@ before repeating a matrix.
 The graphics cell scale calculation matches in C with two explicit CDQ/IDIV
 sequences. Ordinary Watcom C division emits a longer sign extension. The three
 placed spans verify four LE references and preserve the ESI count scaling.
+
+The following 64-byte bounds calculation now matches in C using the owning
+EBP frame. Four explicit word loads preserve the high half of EDX across
+products; separate C spans avoid changing register allocation.

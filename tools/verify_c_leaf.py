@@ -33589,3 +33589,10 @@ for _symbol, _raw, _size, _fixups in (
     LEAVES[_symbol] = (_raw, _size)
     LEAF_CODE_SLICES[_symbol] = (_symbol, 0, _size, _size)
     LEAF_CONTEXT_FIXUPS[_symbol] = _fixups
+
+for _symbol, _raw, _size, _fixups in (
+        ('scroll_graphics_y_bounds_', 0x94cd2, 29, {3: ('_text_window_top', False), 16: ('_text_window_bottom', False)}),
+        ('scroll_graphics_x_bounds_', 0x94cef, 35, {3: ('_text_window_left', False), 16: ('_text_window_right', False)})):
+    LEAVES[_symbol] = (_raw, _size)
+    LEAF_CODE_SLICES[_symbol] = (_symbol, 0, _size, _size)
+    LEAF_CONTEXT_FIXUPS[_symbol] = _fixups

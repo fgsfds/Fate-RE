@@ -6394,10 +6394,10 @@ _name, _source, _file, _base, _size, _fields = _original
 _offset, _group = GROUP_SLICES.pop(_name, (0, _size))
 _data = DATA_POINTER_SITES.pop(_name, ())
 if (_base != 0x6f5cf or _size != 455
-        or {site for site in _fields if 0xdc <= site < 0x103} != {223, 230, 242, 249}
-        or any(site < bound < site + 4 for site in _fields for bound in (0xdc, 0x103))):
+        or {site for site in _fields if 0xdc <= site < 0x143} != {223, 230, 242, 249, 262, 275, 291, 304}
+        or any(site < bound < site + 4 for site in _fields for bound in (0xdc, 0x143))):
     raise ValueError('Unexpected graphics scroll scaling partition')
-for _a, _b in ((0, 0xdc), (0x103, _size)):
+for _a, _b in ((0, 0xdc), (0x143, _size)):
     _symbol = 'scroll_text_retained_' + format(_a, 'x')
     _pointers = {site - _a: target for site, target in _fields.items() if _a <= site < _b}
     ROUTINES.append((_symbol, _source, _file, _base + _a, _b - _a, _pointers))

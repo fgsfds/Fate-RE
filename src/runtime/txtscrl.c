@@ -36,3 +36,46 @@ void scroll_scale_count(S32 count, S32 height)
 {
     scroll_scaled_count(count * height);
 }
+
+extern short text_window_top, text_window_bottom, text_window_left, text_window_right;
+/* The original word loads preserve the upper half of EDX between products.
+ * EBP points at the owning scroll frame; its four slots hold the bounds. */
+extern S32 scroll_top(S32);
+#pragma aux scroll_top = "mov dx,word ptr [text_window_top]" parm [edx] value [edx] modify exact [edx];
+extern S32 scroll_bottom(S32);
+#pragma aux scroll_bottom = "mov dx,word ptr [text_window_bottom]" parm [edx] value [edx] modify exact [edx];
+extern S32 scroll_left(S32);
+#pragma aux scroll_left = "mov dx,word ptr [text_window_left]" parm [edx] value [edx] modify exact [edx];
+extern S32 scroll_right(S32);
+#pragma aux scroll_right = "mov dx,word ptr [text_window_right]" parm [edx] value [edx] modify exact [edx];
+extern S32 *scroll_frame(void);
+#pragma aux scroll_frame = "" value [ebp] modify exact [];
+extern S32 scroll_edx_value(void);
+#pragma aux scroll_edx_value = "" value [edx] modify exact [];
+extern S32 scroll_eax_value(void);
+#pragma aux scroll_eax_value = "" value [eax] modify exact [];
+extern void scroll_edx_arg(S32);
+#pragma aux scroll_edx_arg = "" parm [edx] modify exact [];
+void scroll_graphics_y_bounds(S32 height, S32 remainder);
+#pragma aux scroll_graphics_y_bounds parm [ebx] [edx] modify exact [edx] aborts;
+void scroll_graphics_y_bounds(S32 height, S32 remainder)
+{
+    volatile S32 *frame = scroll_frame();
+    scroll_edx_arg(scroll_top(remainder) * height);
+    frame[-2] = scroll_edx_value();
+    scroll_edx_arg(scroll_bottom(scroll_edx_value()) * height + height - 1);
+    frame[-3] = scroll_edx_value();
+}
+void scroll_graphics_x_bounds(S32 width, S32 remainder);
+#pragma aux scroll_graphics_x_bounds parm [eax] [edx] modify exact [eax edx] aborts;
+void scroll_graphics_x_bounds(S32 width, S32 remainder)
+{
+    volatile S32 *frame = scroll_frame();
+    scroll_edx_arg(scroll_left(remainder) * width);
+    frame[-4] = scroll_edx_value();
+    scroll_eax_arg(width + scroll_right(scroll_edx_value()) * width);
+    scroll_edx_arg(frame[-3]);
+    scroll_eax_arg(scroll_eax_value() - 1);
+    scroll_edx_arg(scroll_edx_value() - frame[-2]);
+    frame[-1] = scroll_eax_value();
+}
