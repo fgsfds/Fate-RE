@@ -262,3 +262,19 @@ void skip_dos_path_spaces(const char *path)
         ++path;
     put_si((unsigned long)path);
 }
+
+extern unsigned char read_al(void);
+#pragma aux read_al = value [al] modify exact [];
+extern unsigned char read_dl(void);
+#pragma aux read_dl = value [dl] modify exact [];
+extern void put_al(unsigned char);
+#pragma aux put_al = parm [al] modify exact [];
+
+/* Combine the DOS access bits with the sharing byte for an open request. */
+void combine_dos_open_mode(unsigned long access, unsigned long share);
+#pragma aux combine_dos_open_mode parm [eax] [edx] modify exact [eax] aborts;
+void combine_dos_open_mode(unsigned long access, unsigned long share)
+{
+    put_ax(read_ax() & 0x83UL);
+    put_al(read_al() | read_dl());
+}

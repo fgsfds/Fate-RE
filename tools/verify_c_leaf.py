@@ -33796,3 +33796,7 @@ for _name, _raw, _start, _end in (('read_eof_cursor_', 0x86cb1, 0, 2), ('read_eo
     LEAF_CODE_SLICES[_name] = ('rewind_read_text_eof_', _start, _end, 18)
 LEAVES['skip_dos_path_spaces_'] = (0x86998, 8)
 LEAF_CODE_SLICES['skip_dos_path_spaces_'] = ('skip_dos_path_spaces_', 0, 8, 8)
+LEAVES['open_mode_mask_'] = (0x869a4, 5)
+LEAF_CODE_SLICES['open_mode_mask_'] = ('combine_dos_open_mode_', 0, 5, 7)
+LEAVES['open_mode_share_'] = (0x869b3, 2)
+LEAF_CODE_SLICES['open_mode_share_'] = ('combine_dos_open_mode_', 5, 7, 7)
