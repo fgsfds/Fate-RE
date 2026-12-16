@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13657,
-  "unique_code_bytes": 353857,
-  "le_pointers": 20512,
+  "routines": 13662,
+  "unique_code_bytes": 353916,
+  "le_pointers": 20518,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -128052,6 +128052,56 @@
       "loaded_address": "0x61258",
       "bytes": 21,
       "le_pointers": 0
+    },
+    {
+      "symbol": "select_minimum_heap_size_",
+      "object": "heapall.obj",
+      "object_sha256": "26cc50a02e3d719f60b8a58d8a2ac9bc79260e8922b490abdd9d30c1e885acf9",
+      "sha256": "d42b1ea0aea3a9a97870933e87dd9ebfbb99f4b56f7fd6677c73a00c542a213a",
+      "raw_offset": "0x868a0",
+      "loaded_address": "0x612a0",
+      "bytes": 12,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "heap_region_limit_",
+      "object": "heapall.obj",
+      "object_sha256": "67f972cf617b940ac79ae931a64f86cb5e0bf5e6c1f9fafee735863ffd86bdf4",
+      "sha256": "e29fc8d8c5cc6e2ebf6d59fad2383640f5f109e9a9e3696f5042b9f8f7dac7b6",
+      "raw_offset": "0x868ac",
+      "loaded_address": "0x612ac",
+      "bytes": 6,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "heap_region_rover_",
+      "object": "heapall.obj",
+      "object_sha256": "67f972cf617b940ac79ae931a64f86cb5e0bf5e6c1f9fafee735863ffd86bdf4",
+      "sha256": "d7945ab06a282abb097b97c6b6f136d303b2c5d3daa352a67d6825554f9a76e5",
+      "raw_offset": "0x868b4",
+      "loaded_address": "0x612b4",
+      "bytes": 8,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "heap_region_head_",
+      "object": "heapall.obj",
+      "object_sha256": "67f972cf617b940ac79ae931a64f86cb5e0bf5e6c1f9fafee735863ffd86bdf4",
+      "sha256": "7ea7053fd83a14c8dcbb44548836e7a33b3f72f03e6324d98ca6bab780266921",
+      "raw_offset": "0x868be",
+      "loaded_address": "0x612be",
+      "bytes": 12,
+      "le_pointers": 2
+    },
+    {
+      "symbol": "update_largest_heap_free_",
+      "object": "heapall.obj",
+      "object_sha256": "26cc50a02e3d719f60b8a58d8a2ac9bc79260e8922b490abdd9d30c1e885acf9",
+      "sha256": "c3e103846ddb030080209fc3c878311fcb3f205ce036b520603d389c40be1515",
+      "raw_offset": "0x868ef",
+      "loaded_address": "0x612ef",
+      "bytes": 21,
+      "le_pointers": 2
     },
     {
       "symbol": "memset_",

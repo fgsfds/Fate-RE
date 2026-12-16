@@ -819,7 +819,7 @@ OBJECT_NAMES.update(dict.fromkeys(NEAR_HEAP_RESIZE, 'heaprsz'))
 NEAR_HEAP_ALLOCATE = (
     'allocate_dpmi_heap_', 'allocate_dpmi_result_', 'allocate_dos_fallback_',
     'allocate_dos_heap_', 'allocate_heap_failure_', 'discard_heap_request_',
-    'heap_release_restore_', 'round_allocation_size_', 'prepare_heap_split_', 'mark_allocated_heap_block_', 'scan_heap_free_block_', 'split_heap_block_', 'unlink_allocated_heap_block_', 'select_heap_free_cursor_', 'update_free_heap_counters_', 'insert_free_heap_block_', 'merge_previous_free_block_', 'estimate_heap_scan_load_', 'estimate_heap_scan_divide_', 'select_free_list_cursor_', 'scan_free_list_cursor_', 'merge_next_free_block_', 'inspect_released_block_', 'scan_physical_free_blocks_', 'find_free_insert_position_',
+    'heap_release_restore_', 'round_allocation_size_', 'prepare_heap_split_', 'mark_allocated_heap_block_', 'scan_heap_free_block_', 'split_heap_block_', 'unlink_allocated_heap_block_', 'select_heap_free_cursor_', 'update_free_heap_counters_', 'insert_free_heap_block_', 'merge_previous_free_block_', 'estimate_heap_scan_load_', 'estimate_heap_scan_divide_', 'select_free_list_cursor_', 'scan_free_list_cursor_', 'merge_next_free_block_', 'inspect_released_block_', 'scan_physical_free_blocks_', 'find_free_insert_position_', 'update_largest_heap_free_', 'select_minimum_heap_size_',
 )
 OBJECT_NAMES.update(dict.fromkeys(NEAR_HEAP_ALLOCATE, 'heapall'))
 NEAR_HEAP_GROWTH = (
@@ -6663,7 +6663,7 @@ GROUPS = {
     'openflag': (180, ('__open_flags_',)),
     'heapul': (257, NEAR_HEAP_BOOKKEEPING),
     'heaprsz': (259, NEAR_HEAP_RESIZE),
-    'heapall': (594, NEAR_HEAP_ALLOCATE),
+    'heapall': (661, NEAR_HEAP_ALLOCATE),
     'heapgrow': (286, NEAR_HEAP_GROWTH),
     'dosbin': (101, DOS_BINARY_MODE),
     'dosacc': (59, DOS_ACCESS),
@@ -8249,6 +8249,7 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['heapgrow'] = tuple(
 
 OBJECT_NAMES['sopen_default_mode_'] = 'openflag'
 OBJECT_NAMES['read_mode_error_'] = 'iomode'
+OBJECT_NAMES.update(dict.fromkeys(('heap_region_limit_', 'heap_region_rover_', 'heap_region_head_'), 'heapall'))
 GROUPS['dwrite'] = (124, ())
 OBJECT_NAMES.update(dict.fromkeys(('write_append_seek_', 'write_chunk_flush_', 'write_full_flush_', 'write_tail_flush_'), 'dwrite'))
 COMPILER_GROUP_PUBLIC_LAYOUTS['dwrite'] = (('write_stream_descriptor_', 0),)
@@ -8259,8 +8260,8 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['strmore'] = (
 # The scan estimate uses two slices of one compiler public.
 COMPILER_GROUP_PUBLIC_LAYOUTS['heapall'] = tuple(
     (symbol, sum(LEAVES[s][1] for s in NEAR_HEAP_ALLOCATE[:i]))
-    for i, symbol in enumerate(NEAR_HEAP_ALLOCATE[:-8])
-) + (('estimate_heap_scan_', 427), ('select_free_list_cursor_', 443), ('scan_free_list_cursor_', 453), ('merge_next_free_block_', 476), ('inspect_released_block_', 507), ('scan_physical_free_blocks_', 532), ('find_free_insert_position_', 556),)
+    for i, symbol in enumerate(NEAR_HEAP_ALLOCATE[:-10])
+) + (('estimate_heap_scan_', 427), ('select_free_list_cursor_', 443), ('scan_free_list_cursor_', 453), ('merge_next_free_block_', 476), ('inspect_released_block_', 507), ('scan_physical_free_blocks_', 532), ('find_free_insert_position_', 556), ('update_largest_heap_free_', 594), ('select_minimum_heap_size_', 615), ('select_near_heap_region_', 627),)
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

@@ -546,3 +546,44 @@ void find_free_insert_position(unsigned long tag, unsigned long block)
     allocation_in_di(retain_allocation_index(from_bx() + 32UL));
     check_last_free_limit(from_si());
 }
+
+extern volatile unsigned long largest_prior_free_block;
+
+/* Advance the region cursor and remember the largest free block seen. */
+void update_largest_heap_free(void);
+#pragma aux update_largest_heap_free modify exact [eax ecx edx] aborts;
+void update_largest_heap_free(void)
+{
+    in_ax(retain_accumulator(largest_prior_free_block));
+    in_dx(*(const volatile unsigned long *)(from_cx() + 20UL));
+    if (from_dx() > from_ax())
+        largest_prior_free_block = from_dx();
+    in_cx(*(const volatile unsigned long *)(from_cx() + 8UL));
+}
+
+/* Enforce the minimum size used by the near-heap search. */
+void select_minimum_heap_size(void);
+#pragma aux select_minimum_heap_size modify exact [eax] aborts;
+void select_minimum_heap_size(void)
+{
+    in_ax(allocation_from_di());
+    if (allocation_from_di() < 12UL)
+        in_ax(12UL);
+}
+
+extern volatile unsigned long near_heap_head, near_heap_rover;
+
+/* Restart at the head when the cached region cannot serve the request. */
+void select_near_heap_region(void);
+#pragma aux select_near_heap_region modify exact [ecx] aborts;
+void select_near_heap_region(void)
+{
+    if (from_ax() <= largest_prior_free_block)
+        in_cx(0);
+    else
+        in_cx(near_heap_rover);
+    if (!from_cx()) {
+        largest_prior_free_block = from_cx();
+        in_cx(near_heap_head);
+    }
+}
