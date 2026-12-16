@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 3591,
-  "unique_code_bytes": 59964,
+  "unique_code_bytes": 59937,
   "le_pointers": 2008,
   "non_routine_code_spans": [
     {
@@ -44687,19 +44687,19 @@
       "le_pointers": 0
     },
     {
-      "symbol": "clip_graphics_line_reconstructed_retained_7",
+      "symbol": "clip_graphics_line_reconstructed_retained_9",
       "source": "src/runtime/graphics_line_clip.asm",
       "binary": "graphics_line_clip.bin",
-      "sha256": "1d9163eb16f1ed08de06fcdaa04b71394e69e9aa4d882cb26d13cef28c119043",
-      "bytes": 36,
-      "raw_offset": "0x98e15",
-      "loaded_address": "0x73815",
-      "public_entry": "0x73815",
-      "binary_offset": 274,
+      "sha256": "ed8dec9d169279e35c400cbc6e00ba841686a2c6eb6e347a58926e6238518354",
+      "bytes": 9,
+      "raw_offset": "0x98e30",
+      "loaded_address": "0x73830",
+      "public_entry": "0x73830",
+      "binary_offset": 301,
       "le_pointers": 0
     },
     {
-      "symbol": "clip_graphics_line_reconstructed_retained_8",
+      "symbol": "clip_graphics_line_reconstructed_retained_10",
       "source": "src/runtime/graphics_line_clip.asm",
       "binary": "graphics_line_clip.bin",
       "sha256": "14f168f816cb13802b80b8183f779e942f6d24d70adbd07d7a5d1a569d29606f",
@@ -44711,7 +44711,7 @@
       "le_pointers": 0
     },
     {
-      "symbol": "clip_graphics_line_reconstructed_retained_9",
+      "symbol": "clip_graphics_line_reconstructed_retained_11",
       "source": "src/runtime/graphics_line_clip.asm",
       "binary": "graphics_line_clip.bin",
       "sha256": "6c7fabc966caeeb7692999a6acf0e7ddd2ae261de4c80539791afd855a99f253",
@@ -44723,7 +44723,7 @@
       "le_pointers": 0
     },
     {
-      "symbol": "clip_graphics_line_reconstructed_retained_10",
+      "symbol": "clip_graphics_line_reconstructed_retained_12",
       "source": "src/runtime/graphics_line_clip.asm",
       "binary": "graphics_line_clip.bin",
       "sha256": "c4f917982bcce3b3f0865fec0af478c0527728063473daa218315d7a1663d603",
@@ -44735,7 +44735,7 @@
       "le_pointers": 0
     },
     {
-      "symbol": "clip_graphics_line_reconstructed_retained_11",
+      "symbol": "clip_graphics_line_reconstructed_retained_13",
       "source": "src/runtime/graphics_line_clip.asm",
       "binary": "graphics_line_clip.bin",
       "sha256": "ed58dbc0833e36f0b43502bdf4970128264690617059addefb5f5f0676782f8e",
