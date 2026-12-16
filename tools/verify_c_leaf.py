@@ -34712,16 +34712,23 @@ for _i, (_address, _start, _end) in enumerate([(406549, 0, 6), (406560, 13, 25),
     LEAF_CODE_SLICES[_symbol] = ('initialize_arguments_', _start, _end, 0xc4)
 
 # DOS break adjustment. The interrupt primitive is counted as inline assembly.
-LEAF_CONTEXT_SHA256['sbrk_'] = 'a700b36b2b82abc38b3b33aaf496f9d8d00211373e6997f94479bbaee31c7ac0'
+LEAF_CONTEXT_SHA256['sbrk_'] = '0034306e22e48dabd72b408fadeb2796c87b8fea21fed29f3b942c1ac96df7cd'
 LEAF_CONTEXT_FIXUPS['sbrk_'] = {
-    0x8: ('_dos_extender_type', False), 0x12: ('_extender_subtype', False),
-    0x26: ('get_errno_address_', True), 0x83: ('get_errno_address_', True),
-    0xa0: ('_memory_limit', False), 0xa5: ('_memory_limit', False),
-    0xac: ('resize_data_segment_', True),
+    0x9: ('_dos_extender_type', False), 0x12: ('_extender_subtype', False),
+    0x1b: ('_dos_extender_type', False), 0x2d: ('get_errno_address_', True),
+    0x4e: ('_dos_extender_type', False), 0x91: ('get_errno_address_', True),
+    0x9f: ('_dos_extender_type', False), 0xb6: ('_memory_limit', False),
+    0xbb: ('_memory_limit', False), 0xc2: ('resize_data_segment_', True),
 }
+FUNCTION_ADDRESSES['sbrk_'] = 0x6af69
+LEAF_SECTION_BRANCHES['sbrk_'] = (204, 191, {
+    0xe: (b'\x75', 0x19, 0x19), 0x17: (b'\x74', 0x28, 0x28),
+})
 for _i, (_at, _start, _end) in enumerate((
-        (0x42, 0x4b, 0x4e), (0x66, 0x71, 0x80), (0x77, 0x82, 0x8d),
-        (0xa8, 0x9f, 0xa9), (0xb4, 0xab, 0xb0), (0xb9, 0xb0, 0xb6))):
+        (0x7, 0x7, 0x22), (0x2c, 0x41, 0x47), (0x40, 0x57, 0x5c),
+        (0x66, 0x7f, 0x8e), (0x77, 0x90, 0x9b), (0x84, 0x2c, 0x3c),
+        (0x96, 0xa3, 0xa6), (0x9b, 0xa8, 0xab), (0xa8, 0xb5, 0xbf),
+        (0xb4, 0xc1, 0xc6), (0xb9, 0xc6, 0xcc))):
     _symbol = f'adjust_break_part_{_i}_'
     LEAVES[_symbol] = (0x90569 + _at, _end - _start)
-    LEAF_CODE_SLICES[_symbol] = ('sbrk_', _start, _end, 182)
+    LEAF_CODE_SLICES[_symbol] = ('sbrk_', _start, _end, 204)

@@ -15,27 +15,33 @@ extern unsigned long allocate_dpmi_pages(long, unsigned long);
 
 unsigned long runtime_sbrk(long);
 #pragma aux runtime_sbrk "sbrk_" parm [eax] value [eax] modify exact [eax];
+/* Keep the request and the extender byte in the registers used by the caller. */
+extern long increment_in_ecx(long);
+#pragma aux increment_in_ecx = parm [ecx] value [ecx] modify exact [];
+extern unsigned char extender_in_dh(unsigned char);
+#pragma aux extender_in_dh = parm [dh] value [dh] modify exact [];
+extern unsigned long rounded_in_ecx(unsigned long);
+#pragma aux rounded_in_ecx = parm [ecx] value [ecx] modify exact [];
+
 unsigned long runtime_sbrk(long increment)
 {
     unsigned long result, rounded;
-    unsigned char extender = dos_extender_type;
-    if ((extender == 1 && !extender_subtype) || extender == 9) {
+    increment = increment_in_ecx(increment);
+    if ((dos_extender_type == 1 && !extender_subtype) || extender_in_dh(dos_extender_type) == 9) {
         if (increment <= 0) {
             *get_errno_address() = 9;
             return ~0UL;
         }
-        rounded = ((unsigned long)increment + 0xfffUL) & ~0xfffUL;
-        if (extender == 1)
+        rounded = rounded_in_ecx(((unsigned long)increment + 0xfffUL) & ~0xfffUL);
+        if (extender_in_dh(dos_extender_type) == 1)
             result = allocate_dpmi_pages((long)rounded >> 16, rounded);
         else
             result = allocate_dos_pages(rounded);
-        if (!result) {
-            *get_errno_address() = 5;
-            return ~0UL;
-        }
-        return result;
+        if (result) return result;
+        *get_errno_address() = 5;
+        return ~0UL;
     }
-    if (extender >= 2 && extender <= 8)
+    if (dos_extender_type >= 2 && dos_extender_type <= 8)
         memory_limit = current_data_limit();
     return resize_data_segment(memory_limit + (unsigned long)increment);
 }
