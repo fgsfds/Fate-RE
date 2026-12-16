@@ -62,6 +62,21 @@ def instructions(row, markers):
         # These are aliases into audited public functions. Preserve their
         # known inline boundaries even when a marker report is not requested.
         inline_by_symbol = {
+            'mode_check_mask_0_': (),
+            'mode_check_clear_0_': (),
+            'mode_check_mask_1_': (),
+            'mode_check_clear_1_': (),
+            'mode_check_mask_2_': (),
+            'mode_check_clear_2_': (),
+            'mode_check_mask_3_': (),
+            'mode_check_clear_3_': (),
+            'mode_check_mask_4_': (),
+            'mode_check_clear_4_': (),
+            'mode_check_mask_5_': (),
+            'mode_check_clear_5_': (),
+            'mode_check_compare_0_': (),
+            'mode_check_compare_1_': (),
+            'mode_check_compare_5_': (),
             'mode_check_span_0_': ((6, 12), (23, 29)),
             'mode_check_span_1_': ((6, 12), (23, 29)),
             'mode_check_span_2_': ((8, 14), (25, 31)),

@@ -7290,9 +7290,26 @@ for _target, _start in _mode_check_spans:
     _row = next(row for row in ROUTINES
                 if row[1] == 'runtime/graphics_extended_mode.asm'
                 and row[3] <= _target and _target + 33 - _start <= row[3] + row[4])
-    _mode_splits.setdefault(_row[0], []).append((_target - _row[3], _target - _row[3] + 33 - _start))
+    _lo = _target - _row[3]
+    _mid = _lo + 31 - _start
+    _mode_splits.setdefault(_row[0], []).extend(((_lo, _mid), (_mid, _mid + 2)))
 for _owner, _spans in _mode_splits.items():
     _split_assembly_c_slices(_owner, tuple(sorted(_spans)), 'mode_check')
+
+# The signed comparison follows the already placed BIOS prefixes.
+_compare_splits = {}
+for _index, (_target, _start) in enumerate(_mode_check_spans):
+    _base = _target - _start
+    _lo, _hi = _base + 33, _base + (43 if _index in (0, 1, 5) else 35)
+    _row = next(row for row in ROUTINES
+                if row[1] == 'runtime/graphics_extended_mode.asm'
+                and row[3] <= _lo and _hi <= row[3] + row[4])
+    _relative = _lo - _row[3]
+    _compare_splits.setdefault(_row[0], []).append((_relative, _relative + 2))
+    if _hi > _lo + 2:
+        _compare_splits[_row[0]].append((_relative + 2, _hi - _row[3]))
+for _owner, _spans in _compare_splits.items():
+    _split_assembly_c_slices(_owner, tuple(sorted(_spans)), 'comparison')
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

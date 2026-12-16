@@ -21,7 +21,7 @@ def check(image, obj):
     segments, publics, _, _, fixups = parsed_leaf_object(obj)
     code = bytes(segments[1]['data'])
     if (publics != ((1, 0, 'check_extended_mode_'),) or fixups
-            or hashlib.sha256(code).hexdigest() != 'c2a7bca5028b7bdefc17e53fa2c34393034b408f80cf901305802fc4b0d4ed9c'):
+            or hashlib.sha256(code).hexdigest() != '18f72e80ed34a06daf7e59a694180916e494b694fcf4785d185c4c9bedfb0d92'):
         raise ValueError('Unexpected mode-check object')
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
     cpu.mem_map(0, 0x400000)

@@ -34367,12 +34367,24 @@ for _target, _start, _end in (
     LEAF_CODE_SLICES[_symbol] = ('set_vbe_mode_retry_', _start, _end, 83)
 
 # Repeated BIOS mode checks in the extended graphics mode dispatcher.
-LEAF_CONTEXT_SHA256['check_extended_mode_'] = 'c2a7bca5028b7bdefc17e53fa2c34393034b408f80cf901305802fc4b0d4ed9c'
+LEAF_CONTEXT_SHA256['check_extended_mode_'] = '18f72e80ed34a06daf7e59a694180916e494b694fcf4785d185c4c9bedfb0d92'
 GRAPHICS_MODE_CHECK_SPANS = (
     (0x708d5, 2), (0x70917, 2), (0x7096a, 0),
     (0x709e4, 2), (0x70a3e, 2), (0x70ab3, 0),
 )
 for _index, (_target, _start) in enumerate(GRAPHICS_MODE_CHECK_SPANS):
     _symbol = f'mode_check_span_{_index}_'
-    LEAVES[_symbol] = (_target + 0x25600, 33 - _start)
-    LEAF_CODE_SLICES[_symbol] = ('check_extended_mode_', _start, 33, 47)
+    LEAVES[_symbol] = (_target + 0x25600, 31 - _start)
+    LEAF_CODE_SLICES[_symbol] = ('check_extended_mode_', _start, 31, 50)
+    _base = _target - _start
+    for _label, _at, _lo, _hi in (
+        ('mask', _base + 31, 33, 35),
+        ('clear', _base + 33, 31, 33),
+    ):
+        _part = f'mode_check_{_label}_{_index}_'
+        LEAVES[_part] = (_at + 0x25600, _hi - _lo)
+        LEAF_CODE_SLICES[_part] = ('check_extended_mode_', _lo, _hi, 50)
+    if _index in (0, 1, 5):
+        _part = f'mode_check_compare_{_index}_'
+        LEAVES[_part] = (_base + 35 + 0x25600, 8)
+        LEAF_CODE_SLICES[_part] = ('check_extended_mode_', 35, 43, 50)
