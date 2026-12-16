@@ -16,7 +16,7 @@ import verify_c_leaf as verify
 BASE, STOP, STACK = 0x100000, 0x3ff000, 0x500800
 ORIGINAL = 0x70b1e
 PROBE, EXTENDED, APPLY = 0x72ed2, 0x70774, 0x6fe1e
-CONTEXT_SHA256 = '5704cb8ffc50bb93a981e774a2e7812dfd1f6ac45d3efb0209bd17d2609fee9c'
+CONTEXT_SHA256 = '154856a275512319934227cbc6ed437525cabfa5e1edea89ac09108c5b10e4e4'
 DATA = dict(verify.DATA_OFFSETS, _vendor_mode_numbers=0x16f48,
             _bank_selector_table=0x171c8, _current_graphics_bank=0x289249)
 FUNCTIONS = dict(verify.FUNCTION_ADDRESSES, set_extended_graphics_mode_=EXTENDED)
@@ -102,10 +102,14 @@ def main():
         value = target-(BASE+fix.offset+4) if fix.relative else target
         obj[fix.offset:fix.offset+4] = struct.pack('<I', value & 0xffffffff)
     count = 0
-    cases = [(a, m, success, missing) for a in (0, 1, 2, 3)
+    cases = [(a, m, success, missing) for a in range(8)
              for m in range(0x100, 0x106) for success, missing in
              ((0, False), (1, False), (1, True))]
     cases.extend((1, m, 1, False) for m in (0, 0xff, 0x106, 0x107))
+    # The interface uses the low word of adapter and mode values.
+    cases.extend((0x12340000 | a, 0x56780000 | m, success, False)
+                 for a in (0, 1, 2, 7) for m in (0x100, 0x105)
+                 for success in (0, 1))
     for case in cases:
         expected = run(image, obj, ORIGINAL, *case)
         actual = run(image, obj, BASE+offset, *case)

@@ -34081,7 +34081,11 @@ DATA_OFFSETS.update({'_vendor_mode_numbers': 0x16f48, '_bank_selector_table': 0x
 FUNCTION_ADDRESSES.update({'set_extended_graphics_mode_': 0x70774,
                            'set_banked_graphics_mode_': 0x70b1e})
 for _name, _raw, _start, _end in (
-        ('banked_mode_probe_', 0x9611e, 24, 37),
-        ('banked_mode_dispatch_', 0x961a0, 24 + 0x88, 527)):
+        ('banked_mode_probe_', 0x9611e, 24, 35),
+        ('banked_mode_probe_test_', 0x9612b, 24 + 0xb, 24 + 0x10),
+        ('banked_mode_translate_', 0x96136, 24 + 0x18, 24 + 0x36),
+        ('banked_mode_extended_', 0x9615a, 24 + 0x38, 24 + 0x45),
+        ('banked_mode_dispatch_setup_', 0x96167, 24 + 0x46, 24 + 0x7f),
+        ('banked_mode_dispatch_', 0x961a0, 24 + 0x7f, 518)):
     LEAVES[_name] = (_raw, _end - _start)
-    LEAF_CODE_SLICES[_name] = ('set_banked_graphics_mode_', _start, _end, 503)
+    LEAF_CODE_SLICES[_name] = ('set_banked_graphics_mode_', _start, _end, 494)

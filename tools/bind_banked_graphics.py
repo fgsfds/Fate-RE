@@ -7,27 +7,32 @@ from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES, parsed_leaf_object
 
 BASE = 0x70b06
 PUBLIC = 'set_banked_graphics_mode_'
-RAW_SHA256 = '2a95783c68844636b964dbffeef7a1035b78713a0a53e257fe92e7a03195e670'
-FIXUP_SHA256 = '12080ac3a1d3ec9f15d47e95c39194382694dcacbcb3db5ea6c2c4997bf1d4b7'
+RAW_SHA256 = 'ee7b0b50a119918193e49cfebb57890b76d2310ed86a51aab4190c3b6d2ce5f8'
+FIXUP_SHA256 = 'ded4bd9c0e2c6f444e8110991690feb794e0aebe07ed7f5f76946ca586636986'
 DATA = dict(DATA_OFFSETS, _vendor_mode_numbers=0x16f48,
             _bank_selector_table=0x171c8, _current_graphics_bank=0x289249)
 CALLS = dict(FUNCTION_ADDRESSES, set_extended_graphics_mode_=0x70774)
 FUNCTIONS = CALLS
 SECTIONS = {
-    'banked_mode_probe_': (24, 37, 0x70b1e),
-    'banked_mode_dispatch_': (24 + 0x88, 527, 0x70ba0),
+    'banked_mode_probe_': (24, 35, 0x70b1e),
+    'banked_mode_probe_test_': (24 + 0xb, 24 + 0x10, 0x70b2b),
+    'banked_mode_translate_': (24 + 0x18, 24 + 0x36, 0x70b36),
+    'banked_mode_extended_': (24 + 0x38, 24 + 0x45, 0x70b5a),
+    'banked_mode_dispatch_setup_': (24 + 0x46, 24 + 0x7f, 0x70b67),
+    'banked_mode_dispatch_': (24 + 0x7f, 518, 0x70ba0),
 }
 CASE_OFFSETS = (0x82, 0xc6, 0x10a, 0x14e, 0x173, 0x198)
+PRIVATE_CASE_OFFSETS = (0x7f, 0xc3, 0x107, 0x14b, 0x170, 0x195)
 
 
 def bind_context(blob):
     segments, publics, names, flats, fixups = parsed_leaf_object(bytes(blob))
     matches = [off for seg, off, name in publics if seg == 1 and name == PUBLIC]
-    if matches != [3031] or len(segments[1]['data']) != 3534:
+    if matches != [3031] or len(segments[1]['data']) != 3525:
         raise ValueError('Banked graphics compiler layout differs')
     start = matches[0] - 24
     code = bytearray(segments[1]['data'][start:])
-    if len(code) != 527 or sha256(code).hexdigest() != RAW_SHA256:
+    if len(code) != 518 or sha256(code).hexdigest() != RAW_SHA256:
         raise ValueError('Banked graphics compiler bytes differ')
     selected = [f for f in fixups if f.segment == 1 and start <= f.offset < start + len(code)]
     forms = [dict(asdict(f), target_name=names[f.target[1]] if f.target[0] == 2 else None)
@@ -38,16 +43,18 @@ def bind_context(blob):
     data, pointers, calls = {}, {}, {}
     for f in selected:
         pos = f.offset - start
+        placed = next((address + pos - first for first, last, address in SECTIONS.values()
+                       if first <= pos < last), BASE + pos)
         if f.location != 9 or f.width != 4 or f.displacement:
             raise ValueError('Unsupported banked graphics fixup')
         addend = int.from_bytes(code[pos:pos + 4], 'little')
         if f.target == (0, 1) and not f.relative and f.frame == (5, None):
             local = addend - start
             if pos < 24:
-                if pos % 4 or local != 24 + CASE_OFFSETS[pos // 4] + 6:
+                if pos % 4 or local != 24 + PRIVATE_CASE_OFFSETS[pos // 4]:
                     raise ValueError('Banked graphics case target differs')
                 value = BASE - 0x10000 + CASE_OFFSETS[pos // 4] + 24
-            elif pos == 156 and local == 0:
+            elif pos == 147 and local == 0:
                 value = BASE - 0x10000
             else:
                 raise ValueError('Unexpected banked graphics CODE reference')
@@ -55,8 +62,6 @@ def bind_context(blob):
         elif f.target[0] == 2:
             name = names[f.target[1]]
             if f.relative:
-                # The selected suffix begins six bytes earlier in the original.
-                placed = BASE + pos - (6 if pos >= 24 + 0x88 else 0)
                 value = CALLS[name] - (placed + 4)
                 calls[pos] = CALLS[name]
             else:
@@ -65,7 +70,7 @@ def bind_context(blob):
         else:
             raise ValueError('Unexpected banked graphics fixup target')
         code[pos:pos + 4] = (value & 0xffffffff).to_bytes(4, 'little')
-    if set(pointers) != {0, 4, 8, 12, 16, 20, 156}:
+    if set(pointers) != {0, 4, 8, 12, 16, 20, 147}:
         raise ValueError('Banked graphics switch references differ')
     return bytes(code), data, pointers, calls
 

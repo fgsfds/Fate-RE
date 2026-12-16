@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3610,
-  "unique_code_bytes": 59164,
-  "le_pointers": 1968,
+  "routines": 3612,
+  "unique_code_bytes": 59061,
+  "le_pointers": 1963,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -44966,13 +44966,37 @@
       "symbol": "set_banked_graphics_mode_mode_dispatch_retained_1",
       "source": "src/runtime/graphics_banked_mode.asm",
       "binary": "graphics_banked_mode.bin",
-      "sha256": "2609478262a221fbaeecb75663b95d6f1ce45e6baa905ad63458572e451f0105",
-      "bytes": 117,
-      "raw_offset": "0x9612b",
-      "loaded_address": "0x70b2b",
-      "public_entry": "0x70b2b",
-      "binary_offset": 37,
-      "le_pointers": 5
+      "sha256": "253aa00c2dbbb117d146347fbacae9ee27e47b32bcdef68e72f244258330c351",
+      "bytes": 2,
+      "raw_offset": "0x96129",
+      "loaded_address": "0x70b29",
+      "public_entry": "0x70b29",
+      "binary_offset": 35,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "set_banked_graphics_mode_mode_dispatch_retained_2",
+      "source": "src/runtime/graphics_banked_mode.asm",
+      "binary": "graphics_banked_mode.bin",
+      "sha256": "5a3b9a0193661bc0ec28a2ecdb3a05867c21a3f6e73662d42b2a07a1778af385",
+      "bytes": 6,
+      "raw_offset": "0x96130",
+      "loaded_address": "0x70b30",
+      "public_entry": "0x70b30",
+      "binary_offset": 42,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "set_banked_graphics_mode_mode_dispatch_retained_3",
+      "source": "src/runtime/graphics_banked_mode.asm",
+      "binary": "graphics_banked_mode.bin",
+      "sha256": "ad58ab9022b10351c7644f8177b21a3401d33474832e8e3a10d87abb08e854bc",
+      "bytes": 6,
+      "raw_offset": "0x96154",
+      "loaded_address": "0x70b54",
+      "public_entry": "0x70b54",
+      "binary_offset": 78,
+      "le_pointers": 0
     }
   ]
 }

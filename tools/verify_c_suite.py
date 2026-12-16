@@ -8310,8 +8310,9 @@ GROUPS['stdrows'] = (3007, GROUPS['stdrows'][1])
 COMPILER_GROUP_PUBLIC_LAYOUTS['stdrows'] += (('configure_other_text_font_', 2773),)
 
 OBJECT_NAMES.update(dict.fromkeys(('banked_mode_table_', 'banked_mode_probe_',
-                                   'banked_mode_dispatch_'), 'stdrows'))
-GROUPS['stdrows'] = (3534, GROUPS['stdrows'][1])
+    'banked_mode_probe_test_', 'banked_mode_translate_', 'banked_mode_extended_',
+    'banked_mode_dispatch_setup_', 'banked_mode_dispatch_'), 'stdrows'))
+GROUPS['stdrows'] = (3525, GROUPS['stdrows'][1])
 COMPILER_GROUP_PUBLIC_LAYOUTS['stdrows'] += (('set_banked_graphics_mode_', 3031),)
 
 if __name__ == '__main__':

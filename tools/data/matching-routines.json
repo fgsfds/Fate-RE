@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13776,
-  "unique_code_bytes": 355475,
-  "le_pointers": 20581,
+  "routines": 13780,
+  "unique_code_bytes": 355578,
+  "le_pointers": 20586,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -136216,12 +136216,52 @@
     {
       "symbol": "banked_mode_probe_",
       "object": "stdrows.obj",
-      "object_sha256": "5c9489b6d8f1110cfc6c06a7496d4710bd0b0befd1c0c1b74a6532dcc96bbd72",
-      "sha256": "bde95cbe85827770e3afcae1580de87b3cdfadd349aafe8847797e482120c5fd",
+      "object_sha256": "dddc76c4546500b436857f1775c3aa60fa70a5906a6e857388d9e461ca1fb060",
+      "sha256": "f93cc4aaf47b4e24c5d24f83a0152a7c4a3cfb72dd81e2df0f4db836540823aa",
       "raw_offset": "0x9611e",
       "loaded_address": "0x70b1e",
+      "bytes": 11,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "banked_mode_probe_test_",
+      "object": "stdrows.obj",
+      "object_sha256": "dddc76c4546500b436857f1775c3aa60fa70a5906a6e857388d9e461ca1fb060",
+      "sha256": "f20d870110df087ffe974eec5ae330eab96bf1e7ee35289dd4f756d51aa7f935",
+      "raw_offset": "0x9612b",
+      "loaded_address": "0x70b2b",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "banked_mode_translate_",
+      "object": "stdrows.obj",
+      "object_sha256": "dddc76c4546500b436857f1775c3aa60fa70a5906a6e857388d9e461ca1fb060",
+      "sha256": "ac4f7fbf74b35657913d291cad222f6e63cca62b7aef37b31924429a08f3f279",
+      "raw_offset": "0x96136",
+      "loaded_address": "0x70b36",
+      "bytes": 30,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "banked_mode_extended_",
+      "object": "stdrows.obj",
+      "object_sha256": "dddc76c4546500b436857f1775c3aa60fa70a5906a6e857388d9e461ca1fb060",
+      "sha256": "89d6ae84405b472773fa1da888248dcbfde4c1e320c60e67ffa3f35dc3e0da32",
+      "raw_offset": "0x9615a",
+      "loaded_address": "0x70b5a",
       "bytes": 13,
       "le_pointers": 0
+    },
+    {
+      "symbol": "banked_mode_dispatch_setup_",
+      "object": "stdrows.obj",
+      "object_sha256": "dddc76c4546500b436857f1775c3aa60fa70a5906a6e857388d9e461ca1fb060",
+      "sha256": "6af6938866984c50175cffabe266a0ffe37b22531a866ee30de8be149914e4c1",
+      "raw_offset": "0x96167",
+      "loaded_address": "0x70b67",
+      "bytes": 57,
+      "le_pointers": 4
     },
     {
       "symbol": "banked_mode_dispatch_",
