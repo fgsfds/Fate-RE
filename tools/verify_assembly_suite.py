@@ -5028,11 +5028,9 @@ NON_ROUTINE_UNITS = [
     ('step_byte_right_fragment_length', 'runtime/graphics_byte_device.asm', 'graphics_byte_device.bin', 0x72781, 1, {}),
     ('step_byte_up_100_fragment_length', 'runtime/graphics_banked_device.asm', 'graphics_banked_device.bin', 0x72a80, 1, {}),
     ('step_byte_down_100_fragment_length', 'runtime/graphics_banked_device.asm', 'graphics_banked_device.bin', 0x72a85, 1, {}),
-    ('format_digits', 'runtime/format_digits.asm', 'format_digits.bin', 0x67491, 37, {}),
     ('toupper_padding', 'runtime/runtime_text_and_fill.asm', 'runtime_text_and_fill.bin', 0x62ddc, 4, {}),
     ('fill_alignment', 'runtime/runtime_text_and_fill.asm', 'runtime_text_and_fill.bin', 0x62e11, 6, {}),
 
-    ('integer_digits', 'runtime/dos_write_and_convert.asm', 'dos_write_and_convert.bin', 0x62cbf, 37, {}),
     ('getds_selector', 'runtime/getds_selector.asm', 'getds_selector.bin', 0x601dd, 3, {}),
     ('clearallviews_dispatch', 'engine/clearallviews_dispatch.asm', 'clearallviews_dispatch.bin', 0x5d08a, 32, CLEARALLVIEWS_DISPATCH_POINTERS),
     ('presentation_tables', 'fate/presentation_tables.asm', 'prestabs.bin', 0x347bb, 60, {}),
@@ -5661,7 +5659,6 @@ GROUP_SLICES = {
     'fill_dword_pattern': (73, 676),
 
     'write_': (0, 766),
-    'integer_digits': (552, 766),
 
 
 

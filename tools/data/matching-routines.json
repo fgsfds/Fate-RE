@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 14079,
-  "unique_code_bytes": 358264,
+  "unique_code_bytes": 358338,
   "le_pointers": 20670,
   "non_routine_code_spans": [
     {
@@ -233,6 +233,30 @@
       "loaded_address": "0x2a257",
       "bytes": 212,
       "le_pointers": 53
+    },
+    {
+      "kind": "compiler-generated radix table",
+      "object": "digittab.obj",
+      "object_sha256": "288f98c5bf1227159f8778d5870e017f39d3f06ae92b3e346118b7799a96c1be",
+      "object_code_segment": 5,
+      "object_code_offset": 0,
+      "raw_offset": "0x8ca91",
+      "loaded_address": "0x67491",
+      "bytes": 37,
+      "sha256": "be149e90794daca621037591f18f882d29a217dee550adbd1a9ed33080a7e664",
+      "le_pointers": 0
+    },
+    {
+      "kind": "compiler-generated radix table",
+      "object": "digittab.obj",
+      "object_sha256": "288f98c5bf1227159f8778d5870e017f39d3f06ae92b3e346118b7799a96c1be",
+      "object_code_segment": 5,
+      "object_code_offset": 37,
+      "raw_offset": "0x882bf",
+      "loaded_address": "0x62cbf",
+      "bytes": 37,
+      "sha256": "be149e90794daca621037591f18f882d29a217dee550adbd1a9ed33080a7e664",
+      "le_pointers": 0
     },
     {
       "kind": "compiler-generated encounter spawn_positions table",

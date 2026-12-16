@@ -8650,6 +8650,33 @@ if __name__ == '__main__':
                 non_routine.append(dict(kind=kind, **row))
             else:
                 rows.append(dict(symbol=symbol, **row))
+    # Watcom places these read-only radix alphabets in a separate CODE segment.
+    digit_blob = read_blob('digittab.obj')
+    digit_segments, digit_publics = read_object(digit_blob)
+    if digit_publics != [(5, 0, '_format_digits'), (5, 37, '_integer_digits')]:
+        raise ValueError('Radix table public layout differs')
+    digit_segment = digit_segments[5]
+    if (digit_segment['cls'].upper() != 'CODE' or len(digit_segment['data']) != 74
+            or any(item and item['data'] for i, item in enumerate(digit_segments) if i != 5)):
+        raise ValueError('Radix tables have unexpected segments')
+    from omf_fixups import read_fixups
+    if read_fixups(digit_blob):
+        raise ValueError('Radix tables contain unexpected fixups')
+    for label, start, address in (('format_digits', 0, 0x67491), ('integer_digits', 37, 0x62cbf)):
+        table = bytes(digit_segment['data'][start:start+37])
+        raw = address + 0x25600
+        if table != b'0123456789abcdefghijklmnopqrstuvwxyz\0' or table != exe[raw:raw+37]:
+            raise ValueError('Radix table differs: '+label)
+        verify_leaf_relocations(table, {}, pointers, address)
+        sites = set(range(raw, raw+37))
+        if covered & sites:
+            raise ValueError('Overlapping radix table')
+        covered.update(sites)
+        non_routine.append(dict(kind='compiler-generated radix table', object='digittab.obj',
+            object_sha256=hashlib.sha256(digit_blob).hexdigest(), object_code_segment=5,
+            object_code_offset=start, raw_offset=hex(raw), loaded_address=hex(address),
+            bytes=37, sha256=hashlib.sha256(table).hexdigest(), le_pointers=0))
+
     # These source-level local arrays precede encounter_spawn_context_'s
     # public body in Watcom's CODE segment. Verify the literal object slices
     # independently and count them as compiler-generated tables.

@@ -211,8 +211,7 @@ write_:
 
     times 87 db 0    ; atoi is supplied by C.
 
-integer_digits:
-    db "0123456789abcdefghijklmnopqrstuvwxyz", 0
+    times 37 db 0 ; integer_digits is supplied by C.
 
     times 74 db 0    ; ultoa is supplied by C.
 

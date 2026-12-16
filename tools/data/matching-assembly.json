@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 3752,
-  "unique_code_bytes": 56375,
+  "unique_code_bytes": 56301,
   "le_pointers": 1879,
   "non_routine_code_spans": [
     {
@@ -1566,18 +1566,6 @@
       "kind": "length marker for C-replaced byte callback"
     },
     {
-      "symbol": "format_digits",
-      "source": "src/runtime/format_digits.asm",
-      "binary": "format_digits.bin",
-      "sha256": "be149e90794daca621037591f18f882d29a217dee550adbd1a9ed33080a7e664",
-      "bytes": 37,
-      "raw_offset": "0x8ca91",
-      "loaded_address": "0x67491",
-      "binary_offset": 0,
-      "le_pointers": 0,
-      "kind": "declared read-only tables in CODE"
-    },
-    {
       "symbol": "toupper_padding",
       "source": "src/runtime/runtime_text_and_fill.asm",
       "binary": "runtime_text_and_fill.bin",
@@ -1600,18 +1588,6 @@
       "binary_offset": 67,
       "le_pointers": 0,
       "kind": "NOP padding between fill routines"
-    },
-    {
-      "symbol": "integer_digits",
-      "source": "src/runtime/dos_write_and_convert.asm",
-      "binary": "dos_write_and_convert.bin",
-      "sha256": "be149e90794daca621037591f18f882d29a217dee550adbd1a9ed33080a7e664",
-      "bytes": 37,
-      "raw_offset": "0x882bf",
-      "loaded_address": "0x62cbf",
-      "binary_offset": 552,
-      "le_pointers": 0,
-      "kind": "declared read-only tables in CODE"
     },
     {
       "symbol": "getds_selector",
