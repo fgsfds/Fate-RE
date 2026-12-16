@@ -7,7 +7,9 @@ int probe_vga_registers(void);
 #pragma aux probe_vga_registers value [eax] modify exact [eax ebx ecx edx];
 int probe_vga_registers(void)
 {
-    unsigned id, previous, value, matched;
+    unsigned short id;
+    unsigned previous, value;
+    unsigned char matched;
     write_graphics_port(0x3d4, 0x38);
     write_graphics_port(0x3d5, 0x48);
     write_graphics_port(0x3d4, 0x30);
@@ -30,5 +32,7 @@ int probe_vga_registers(void)
     write_graphics_port(0x3d5, 5);
     id = read_graphics_port(0x3d5);
     write_graphics_port(0x3d5, value);
-    return id == 5 ? 6 : 5;
+    if (id == 5)
+        return 6;
+    return 5;
 }

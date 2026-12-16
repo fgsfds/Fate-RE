@@ -16,7 +16,7 @@ def check(image, obj):
     segments, publics, _, _, fixups = parsed_leaf_object(obj)
     code = bytes(segments[1]['data'])
     if (publics != ((1, 0, 'probe_vga_registers_'),) or fixups
-            or hashlib.sha256(code).hexdigest() != 'f60619eed124d2d48cab310900653d13aa87063259e51e249b68ce7f90f8cba0'):
+            or hashlib.sha256(code).hexdigest() != '2a4b66ca9ae6fabfd5eade04d44b36bceaf644f79b2a5f5c84e47fc0e5b608dd'):
         raise ValueError('Unexpected VGA probe object')
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
     cpu.mem_map(0, 0x400000)
