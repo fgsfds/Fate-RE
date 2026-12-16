@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13626,
-  "unique_code_bytes": 353234,
-  "le_pointers": 20510,
+  "routines": 13627,
+  "unique_code_bytes": 353253,
+  "le_pointers": 20511,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -129612,6 +129612,16 @@
       "loaded_address": "0x65599",
       "bytes": 24,
       "le_pointers": 2
+    },
+    {
+      "symbol": "expand_heap_limit_calc_",
+      "object": "heapgrow.obj",
+      "object_sha256": "c0361ce8cc6260df369f2afde452ba07b8c44a128e17796a935d2e64cd38ff54",
+      "sha256": "c91a741891a8dc6f814815874e918d0a003eaec267372b03929dec5f63ccaee6",
+      "raw_offset": "0x8abb4",
+      "loaded_address": "0x655b4",
+      "bytes": 19,
+      "le_pointers": 1
     },
     {
       "symbol": "round_heap_request_",

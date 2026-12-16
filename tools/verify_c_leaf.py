@@ -33672,3 +33672,7 @@ LEAF_CONTEXT_FIXUPS['text_pair_fits_'] = {
 
 LEAVES['expand_dgroup_limit_slice_'] = (0x8ab99, 24)
 LEAF_CODE_SLICES['expand_dgroup_limit_slice_'] = ('free_space_at_break_', 0x24, 0x3c, 78)
+
+LEAVES['expand_heap_limit_calc_'] = (0x8abb4, 19)
+LEAF_CODE_SLICES['expand_heap_limit_calc_'] = ('expand_heap_limit_calc_', 0, 19, 19)
+LEAF_CONTEXT_FIXUPS['expand_heap_limit_calc_'] = {2: ('_memory_limit', False)}

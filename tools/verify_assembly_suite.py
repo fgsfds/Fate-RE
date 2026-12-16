@@ -7113,7 +7113,9 @@ if (_base != 0x65535 or _size != 324
         or {site for site in _fields if 0x64 <= site < 0x7c} != {104, 120}
         or any(site < bound < site + 4 for site in _fields for bound in (0x64, 0x7c))):
     raise ValueError('Unexpected heap growth slice')
-for _a, _b in ((0, 0x64), (0x7c, _size)):
+if {site for site in _fields if 0x7f <= site < 0x92} != {0x81}:
+    raise ValueError('Unexpected heap limit calculation pointers')
+for _a, _b in ((0, 0x64), (0x7c, 0x7f), (0x92, _size)):
     _symbol = 'expand_dgroup_retained_' + format(_a, 'x')
     _pointers = {site - _a: target for site, target in _fields.items() if _a <= site < _b}
     ROUTINES.append((_symbol, _source, _file, _base + _a, _b - _a, _pointers))

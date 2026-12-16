@@ -824,7 +824,7 @@ NEAR_HEAP_ALLOCATE = (
 OBJECT_NAMES.update(dict.fromkeys(NEAR_HEAP_ALLOCATE, 'heapall'))
 NEAR_HEAP_GROWTH = (
     'expand_separate_heap_', 'expand_return_zero_', 'expand_check_limit_',
-    'expand_allocate_dos_', 'expand_check_block_',
+    'expand_allocate_dos_', 'expand_check_block_', 'expand_heap_limit_calc_',
 )
 OBJECT_NAMES.update(dict.fromkeys(NEAR_HEAP_GROWTH, 'heapgrow'))
 DOS_BINARY_MODE = (
@@ -6664,7 +6664,7 @@ GROUPS = {
     'heapul': (257, NEAR_HEAP_BOOKKEEPING),
     'heaprsz': (259, NEAR_HEAP_RESIZE),
     'heapall': (211, NEAR_HEAP_ALLOCATE),
-    'heapgrow': (175, NEAR_HEAP_GROWTH),
+    'heapgrow': (194, NEAR_HEAP_GROWTH),
     'dosbin': (101, DOS_BINARY_MODE),
     'dosacc': (59, DOS_ACCESS),
     'timerirq': (158, TIMER_IRQ_MASK),

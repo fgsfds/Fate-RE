@@ -179,3 +179,19 @@ void expand_check_block(void)
     free((void *)from_ax());
     finish_expand_block();
 }
+
+extern unsigned long heap_limit_in_cx(unsigned long);
+#pragma aux heap_limit_in_cx = parm [ecx] value [ecx] modify exact [];
+extern unsigned long heap_limit_from_cx(void);
+#pragma aux heap_limit_from_cx = value [ecx] modify exact [];
+
+void expand_heap_limit_calc(unsigned long request);
+#pragma aux expand_heap_limit_calc parm [edx] modify exact [eax ecx edx] aborts;
+void expand_heap_limit_calc(unsigned long request)
+{
+    unsigned long limit = heap_limit_in_cx(memory_limit);
+    in_dx(from_dx() + limit);
+    if (from_dx() < heap_limit_from_cx())
+        in_dx(~1UL);
+    in_ax(from_dx());
+}
