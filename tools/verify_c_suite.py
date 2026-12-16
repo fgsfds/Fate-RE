@@ -8447,6 +8447,8 @@ GROUPS['bitcopy'] = (27, ('replace_byte_run_copy_c_0', 'replace_byte_run_copy_c_
 OBJECT_NAMES.update(dict.fromkeys(GROUPS['bitcopy'][1], 'bitcopy'))
 COMPILER_GROUP_PUBLIC_LAYOUTS['bitcopy'] = (('replace_byte_run_', 0),)
 
+OBJECT_NAMES['capture_even_planes_'] = 'cape'
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

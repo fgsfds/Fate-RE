@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13961,
-  "unique_code_bytes": 357214,
+  "routines": 13962,
+  "unique_code_bytes": 357238,
   "le_pointers": 20637,
   "non_routine_code_spans": [
     {
@@ -138121,6 +138121,16 @@
       "raw_offset": "0x97877",
       "loaded_address": "0x72277",
       "bytes": 6,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "capture_even_planes_",
+      "object": "cape.obj",
+      "object_sha256": "002f2b76bf867bebf12ccd32c15c6fa38ce0124331e07213090d93d293def91a",
+      "sha256": "578b296fbbdabd5c8b6745850bb1d9b2fc8436e0a5b2b1a91d6579fe0899827f",
+      "raw_offset": "0x97a5e",
+      "loaded_address": "0x7245e",
+      "bytes": 24,
       "le_pointers": 0
     },
     {

@@ -34555,3 +34555,11 @@ LEAVES['replace_byte_run_copy_c_4'] = (0x99185, 1)
 LEAF_CODE_SLICES['replace_byte_run_copy_c_4'] = ('replace_byte_run_', 20, 21, 27)
 LEAVES['replace_byte_run_copy_c_5'] = (0x99188, 1)
 LEAF_CODE_SLICES['replace_byte_run_copy_c_5'] = ('replace_byte_run_', 26, 27, 27)
+
+# Capture planes 2 and 0 through the shared VGA capture routine.
+FUNCTION_ADDRESSES.update({'prepare_planar_capture_': 0x7248d, 'capture_plane_': 0x7249f})
+LEAVES['capture_even_planes_'] = (0x97a5e, 24)
+LEAF_CONTEXT_SHA256['capture_even_planes_'] = 'fb5235f43cb0db1063c7c6c497684a2d137ded6f58b05b45778f00d1405e2a3b'
+LEAF_CONTEXT_FIXUPS['capture_even_planes_'] = {
+    3: ('prepare_planar_capture_', True), 10: ('capture_plane_', True), 17: ('capture_plane_', True),
+}
