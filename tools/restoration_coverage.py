@@ -33,7 +33,7 @@ def attribution_text(c_bytes, asm_bytes, inline=INLINE_BYTES, unknown=UNATTRIBUT
         ('**Known assembly including inline assembly**', asm_bytes + inline),
     )
     return '\n'.join((ATTR_START,
-        '| CODE attribution (bundled 10.5) | Bytes | Percent |',
+        '| CODE attribution (bundled Watcom 10.5) | Bytes | Percent |',
         '| --- | ---: | ---: |',
         *(f'| {name} | {n:,} | {100*n/total:.3f}% |' for name, n in rows),
         ATTR_END))
