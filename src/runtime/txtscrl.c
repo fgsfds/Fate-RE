@@ -223,3 +223,32 @@ void scroll_clear_text_bottom(void)
     scroll_edx_arg((short)text_window_left);
     scroll_eax_arg((short)scroll_eax_value());
 }
+
+extern short active_text_page;
+extern void scroll_edi_arg(S32);
+#pragma aux scroll_edi_arg = "" parm [edi] modify exact [];
+extern S32 scroll_edi_value(void);
+#pragma aux scroll_edi_value = "" value [edi] modify exact [];
+/* Form the two row addresses in the text mover's caller frame. */
+void prepare_text_row_addresses(void);
+#pragma aux prepare_text_row_addresses modify exact [eax ebx ecx edx esi edi] aborts;
+void prepare_text_row_addresses(void)
+{
+    volatile S32 *frame = scroll_frame();
+    scroll_ebx_arg((short)active_text_page);
+    scroll_edx_arg(scroll_edx_value() * scroll_ebx_value());
+    scroll_ebx_arg((short)scroll_esi_value());
+    scroll_eax_arg(scroll_eax_value() + scroll_edx_value());
+    scroll_edx_arg((short)text_columns);
+    scroll_esi_arg(scroll_ebx_value());
+    scroll_esi_arg(scroll_esi_value() * scroll_edx_value());
+    scroll_ebx_arg((short)frame[5]);
+    scroll_esi_arg(scroll_esi_value() + scroll_ebx_value());
+    scroll_esi_arg(scroll_esi_value() * 2);
+    scroll_edi_arg(scroll_eax_value() + scroll_esi_value());
+    scroll_esi_arg((short)frame[-6]);
+    scroll_edx_arg(scroll_edx_value() * scroll_esi_value());
+    scroll_ebx_arg(scroll_ebx_value() + scroll_edx_value());
+    scroll_ebx_arg(scroll_ebx_value() * 2);
+    scroll_ebx_arg(scroll_ebx_value() + scroll_eax_value());
+}

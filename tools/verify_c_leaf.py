@@ -33960,3 +33960,11 @@ SMALL_MODEL_DATA_REFERENCES['select_text_row_buffer_'] = {
     32: ('_color_text_selector', bytes.fromhex('668b0d')),
 }
 LEAF_CONTEXT_SHA256['select_text_row_buffer_'] = '05a6e04f89a0608cf542323d050087bb178469c1ea378ede502469d80adc59fc'
+
+LEAVES['prepare_text_row_addresses_'] = (0x94f10, 51)
+LEAF_CODE_SLICES['prepare_text_row_addresses_'] = ('prepare_text_row_addresses_', 0, 51, 51)
+SMALL_MODEL_DATA_REFERENCES['prepare_text_row_addresses_'] = {
+    3: ('_active_text_page', bytes.fromhex('0fbf1d')),
+    18: ('_text_columns', bytes.fromhex('0fbf15')),
+}
+LEAF_CONTEXT_SHA256['prepare_text_row_addresses_'] = 'b36bddf1da289365d2ad34cfaf2612cd26b3729cea8578876dbf2dba47181d39'

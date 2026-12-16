@@ -7162,6 +7162,9 @@ _split_assembly_c_slices('move_text_rows_prefix', ((0x12, 0x36),), 'text_buffer'
     {0x15: 0x30920a, 0x1d: 0x96d05, 0x24: 0x96cf9,
      0x2b: 0x96d09, 0x32: 0x96cfb})
 
+_split_assembly_c_slices('move_text_rows_prefix_text_buffer_retained_suffix',
+    ((0x13, 0x46),), 'row_addresses', {0x16: 0x96c78, 0x25: 0x309200})
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
