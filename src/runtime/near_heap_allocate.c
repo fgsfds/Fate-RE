@@ -278,3 +278,28 @@ void scan_heap_free_block(void)
     check_next_free_node();
     *(volatile unsigned long *)(from_bx() + 20UL) = allocation_from_di();
 }
+
+extern unsigned long retain_allocation_index(unsigned long);
+#pragma aux retain_allocation_index = "" parm [edi] value [edi] modify exact [edi];
+extern unsigned long retain_heap_link(unsigned long);
+#pragma aux retain_heap_link = "" parm [ebx] value [ebx] modify exact [ebx];
+extern void finish_heap_split(void);
+#pragma aux finish_heap_split = "db 0ebh,15h" /* marker-rel8 +2,+3 */ modify exact [] aborts;
+
+/* Replace the free block with its remainder and relink both neighbors. */
+void split_heap_block(void);
+#pragma aux split_heap_block modify exact [ebx edi] aborts;
+void split_heap_block(void)
+{
+    allocation_in_di(retain_allocation_index(from_si()) + from_ax());
+    *(volatile unsigned long *)(from_bx() + 12UL) = allocation_from_di();
+    *(volatile unsigned long *)allocation_from_di() = from_dx();
+    *(volatile unsigned long *)from_si() = from_ax();
+    in_bx(*(const volatile unsigned long *)(from_si() + 4UL));
+    *(volatile unsigned long *)(allocation_from_di() + 4UL) = from_bx();
+    *(volatile unsigned long *)(allocation_from_di() + 8UL) = from_cx();
+    *(volatile unsigned long *)(from_bx() + 8UL) = allocation_from_di();
+    in_bx(retain_heap_link(from_cx()));
+    *(volatile unsigned long *)(from_bx() + 4UL) = allocation_from_di();
+    finish_heap_split();
+}

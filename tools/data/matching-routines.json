@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13637,
-  "unique_code_bytes": 353472,
+  "routines": 13638,
+  "unique_code_bytes": 353502,
   "le_pointers": 20511,
   "non_routine_code_spans": [
     {
@@ -129411,6 +129411,16 @@
       "raw_offset": "0x8a5f1",
       "loaded_address": "0x64ff1",
       "bytes": 16,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "split_heap_block_",
+      "object": "heapall.obj",
+      "object_sha256": "5109a9904ef6a892896c63ede21ad52f7617fc6e9a516be60db4e0e4f0040a7a",
+      "sha256": "3123d00b1154bd6905346813e25c3573a1cc3f6e1f5f9200007261cb3298abd8",
+      "raw_offset": "0x8a601",
+      "loaded_address": "0x65001",
+      "bytes": 30,
       "le_pointers": 0
     },
     {
