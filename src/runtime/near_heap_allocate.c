@@ -196,3 +196,28 @@ void heap_release_restore(void)
 {
     restore_heap_registers();
 }
+
+extern unsigned char copy_low_byte(void);
+#pragma aux copy_low_byte = value [al] modify exact [];
+extern void set_low_byte(unsigned char);
+#pragma aux set_low_byte = parm [al] modify exact [];
+extern void reject_round_overflow(void);
+/* The guard preserves EDX physically; reserve it to keep the size load after the branch. */
+#pragma aux reject_round_overflow = "db 72h,40h" /* marker-rel8 +2,+2 */ modify exact [edx];
+extern void minimum_size_mask(void);
+#pragma aux minimum_size_mask = "cmc" "sbb ecx,ecx" modify exact [ecx];
+
+/* Round the allocation to four bytes and enforce the 12-byte minimum. */
+void round_allocation_size(void);
+#pragma aux round_allocation_size modify exact [eax ecx edx] aborts;
+void round_allocation_size(void)
+{
+    in_ax(from_ax() + 7UL);
+    reject_round_overflow();
+    set_low_byte(copy_low_byte() & 0xfc);
+    in_dx(12);
+    in_ax(from_ax() - from_dx());
+    minimum_size_mask();
+    in_ax(from_ax() & from_cx());
+    in_ax(from_ax() + from_dx());
+}

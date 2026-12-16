@@ -7105,6 +7105,7 @@ _split_assembly_c_slices('execute_graphics_line_kernel',
 
 _split_assembly_c_slices('strcat_', ((11, 25), (31, 45)), 'intrinsic')
 _split_assembly_c_slices('strcpy_', ((0, 28),), 'copy')
+_split_assembly_c_slices('__MemAllocator', ((10, 31),), 'round')
 
 # Reuse the verified selector-limit block from the near-heap query.
 _original = next(row for row in ROUTINES if row[0] == 'expand_dgroup')

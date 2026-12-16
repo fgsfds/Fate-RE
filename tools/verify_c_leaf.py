@@ -33696,3 +33696,6 @@ LEAF_CODE_SLICES['strcat_copy_pair_'] = ('strcat_', 24, 38, 47)
 
 LEAVES['copy_string_pair_'] = (0x85933, 28)
 LEAF_CODE_SLICES['copy_string_pair_'] = ('copy_string_pair_', 0, 28, 28)
+
+LEAVES['round_allocation_size_'] = (0x8a5a8, 21)
+LEAF_CODE_SLICES['round_allocation_size_'] = ('round_allocation_size_', 0, 21, 21)
