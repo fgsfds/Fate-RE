@@ -14,7 +14,8 @@ ATTR_END = '<!-- code-attribution:end -->'
 # marker audit changes the split; ordinary C-only spans do not change it.
 # Three reused DOS service sequences add six inline bytes each.
 # Two reused DOS read services add six inline bytes each.
-INLINE_BYTES = 19054
+# Graphics text row setup uses 28 inline BIOS instruction bytes.
+INLINE_BYTES = 19082
 UNATTRIBUTED_BYTES = 1388
 
 

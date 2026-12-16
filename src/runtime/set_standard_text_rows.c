@@ -649,3 +649,50 @@ void select_text_row_font(short requested)
         graphics_error = -1;
     }
 }
+
+/* Select and load the font used for text rows in a graphics video mode. */
+void select_graphics_text_rows(int requested);
+#pragma aux select_graphics_text_rows parm [eax] modify exact [eax];
+void select_graphics_text_rows(int requested)
+{
+    short rows = (short)requested;
+    int font;
+    short mode;
+
+    if (video_mode < 15 || video_mode > 18) {
+        graphics_error = -1;
+        return;
+    }
+    if (video_mode <= 16) {
+        if (rows == -1)
+            rows = 43;
+        if (rows == 25)
+            font = 0x1122;
+        else if (rows == 43)
+            font = 0x1123;
+        else {
+            graphics_error = -4;
+            return;
+        }
+    } else {
+        if (rows == -1)
+            rows = 60;
+        if (rows == 30)
+            font = 0x1124;
+        else if (rows == 34)
+            font = 0x1122;
+        else if (rows == 60)
+            font = 0x1123;
+        else {
+            graphics_error = -4;
+            return;
+        }
+    }
+    mode = query_text_rows_mode(0xf00, 0, 0, 0);
+    restore_text_rows_mode(mode, 0, 0, 0);
+    if (adapter_class == 5)
+        text_rows_bios(font, rows - 1, 0, 0);
+    else
+        text_rows_bios(rows, font, 0, 0);
+    cursor_visible = 0;
+}

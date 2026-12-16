@@ -7085,7 +7085,7 @@ def _split_assembly_c_slices(symbol, c_slices, label, c_relocations=None):
         for site, target in fields.items():
             if site < end and site + 4 > start:
                 if not start <= site or site + 4 > end or c_relocations.get(site) != target:
-                    raise ValueError('C slice overlaps an unverified assembly relocation')
+                    raise ValueError(f'C slice overlaps unverified relocation {symbol} {site:#x} {target:#x}')
                 transferred.add(site)
         if any(start <= site < end and site not in transferred for site in data_sites):
             raise ValueError('C slice overlaps unverified assembly DATA pointer metadata')
@@ -7143,6 +7143,8 @@ _split_assembly_c_slices('expand_dgroup_retained_b3', ((0x21, 0x23), (0x25, 0x2e
 _split_assembly_c_slices('expand_dgroup_retained_fe', ((0xa, 0xd), (0x11, 0x1f)), 'new_region')
 
 _split_assembly_c_slices('configure_text_rows_in_text_mode', ((2, 8), (0x32, 0x4e), (0x138, 0x144)), 'text_rows', {53: 0x30920e, 315: 0x96c66})
+
+_split_assembly_c_slices('configure_text_rows_in_graphics_mode', ((0x90, 0x99), (0x9b, 0xc4), (0xc8, 0xcf), (0xd5, 0xee)), 'graphics_rows', {0x93: 0x96c66, 0xbf: 0x30920c, 0xe2: 0x96c76})
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

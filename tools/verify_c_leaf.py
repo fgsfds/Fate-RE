@@ -33879,3 +33879,22 @@ for _name, _raw, _start, _end in (
 ):
     LEAVES[_name] = (_raw, _end - _start)
     LEAF_CODE_SLICES[_name] = ('select_text_row_font_', _start, _end, 334)
+
+SMALL_MODEL_DATA_REFERENCES['select_graphics_text_rows_'] = {
+    12: ('_video_mode', bytes.fromhex('66833d')),
+    22: ('_video_mode', bytes.fromhex('66833d')),
+    32: ('_graphics_error', bytes.fromhex('66c705')),
+    46: ('_video_mode', bytes.fromhex('66833d')),
+    86: ('_graphics_error', bytes.fromhex('66c705')),
+    174: ('_adapter_class', bytes.fromhex('66833d')),
+    211: ('_cursor_visible', bytes.fromhex('66c705')),
+}
+LEAF_CONTEXT_SHA256['select_graphics_text_rows_'] = '46942be08b8c6a4026220ea95062e5d3eee43d5213b74bfd4cf610c45c7c253c'
+for _name, _raw, _start, _end in (
+    ('graphics_rows_unsupported_', 0x966f1, 0x1d, 0x26),
+    ('graphics_rows_bios_reset_', 0x966fc, 0x8a, 0xb3),
+    ('graphics_rows_ega_setup_', 0x96729, 0xb8, 0xbf),
+    ('graphics_rows_font_apply_', 0x96736, 0xc6, 0xdf),
+):
+    LEAVES[_name] = (_raw, _end - _start)
+    LEAF_CODE_SLICES[_name] = ('select_graphics_text_rows_', _start, _end, 223)
