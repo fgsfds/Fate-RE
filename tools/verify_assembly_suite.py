@@ -7438,6 +7438,9 @@ _split_assembly_c_slices('capture_interleaved_planes', ((0, 9), (9, 48), (52, 55
 _split_assembly_c_slices('draw_planar_span', ((0x2e, 0x38), (0x3a, 0x40), (0x5a, 0x5d), (0x5d, 0x71)), 'finish')
 _split_assembly_c_slices('step_cga_up', ((1, 20), (22, 32)), 'step')
 _split_assembly_c_slices('step_cga_up_alternate', ((1, 20), (22, 32)), 'step')
+_split_assembly_c_slices('draw_patterned_planar_span',
+    ((0x8b, 0x8e), (0x90, 0xaa), (0xac, 0xb0), (0xb0, 0xb7), (0xb7, 0xb9)),
+    'tail', {0xa5: 0x96c95})
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

@@ -34626,3 +34626,17 @@ LEAVES['cga_step_alt_0_'] = (0x97428, 19)
 LEAF_CODE_SLICES['cga_step_alt_0_'] = ('step_cga_up_alternate_', 0, 19, 36)
 LEAVES['cga_step_alt_1_'] = (0x9743d, 10)
 LEAF_CODE_SLICES['cga_step_alt_1_'] = ('step_cga_up_alternate_', 26, 36, 36)
+
+# Patterned planar tail retains the original branches around the SS check.
+LEAF_CONTEXT_SHA256['prepare_pattern_tail_'] = 'df832bd3bc0b554074f9aa986e4c23c662139220deddb53b25695d126681d719'
+LEAF_CONTEXT_FIXUPS['prepare_pattern_tail_'] = {28: ('_pattern_transparent', False)}
+LEAVES['pattern_tail_part_0_'] = (0x97bc9, 3)
+LEAF_CODE_SLICES['pattern_tail_part_0_'] = ('prepare_pattern_tail_', 0, 3, 59)
+LEAVES['pattern_tail_part_1_'] = (0x97bce, 26)
+LEAF_CODE_SLICES['pattern_tail_part_1_'] = ('prepare_pattern_tail_', 7, 33, 59)
+LEAVES['pattern_tail_part_2_'] = (0x97bea, 4)
+LEAF_CODE_SLICES['pattern_tail_part_2_'] = ('prepare_pattern_tail_', 42, 46, 59)
+LEAVES['pattern_tail_part_3_'] = (0x97bee, 7)
+LEAF_CODE_SLICES['pattern_tail_part_3_'] = ('prepare_pattern_tail_', 46, 53, 59)
+LEAVES['pattern_tail_part_4_'] = (0x97bf5, 2)
+LEAF_CODE_SLICES['pattern_tail_part_4_'] = ('prepare_pattern_tail_', 53, 55, 59)

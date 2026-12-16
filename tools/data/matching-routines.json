@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13983,
-  "unique_code_bytes": 357466,
-  "le_pointers": 20637,
+  "routines": 13988,
+  "unique_code_bytes": 357508,
+  "le_pointers": 20638,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -138341,6 +138341,56 @@
       "raw_offset": "0x97b2a",
       "loaded_address": "0x7252a",
       "bytes": 20,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "pattern_tail_part_0_",
+      "object": "pattail.obj",
+      "object_sha256": "fe346cc39ac5ef9fd94209709ea5b552366d8fef099d4a1aa2b7e9b5dc35edea",
+      "sha256": "f6deddd521d11f0eacc804259d3c40993523d9629fb9a7613b6fbddbd5f2c78a",
+      "raw_offset": "0x97bc9",
+      "loaded_address": "0x725c9",
+      "bytes": 3,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "pattern_tail_part_1_",
+      "object": "pattail.obj",
+      "object_sha256": "fe346cc39ac5ef9fd94209709ea5b552366d8fef099d4a1aa2b7e9b5dc35edea",
+      "sha256": "722edcf604f4f256d90006d64dbfdfe6a647fa486c5773c21e8b69dcce4da424",
+      "raw_offset": "0x97bce",
+      "loaded_address": "0x725ce",
+      "bytes": 26,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "pattern_tail_part_2_",
+      "object": "pattail.obj",
+      "object_sha256": "fe346cc39ac5ef9fd94209709ea5b552366d8fef099d4a1aa2b7e9b5dc35edea",
+      "sha256": "4137b1f95f46c700cb8aac41ba212418a33f5fd00117276fe78f3f48975e4ced",
+      "raw_offset": "0x97bea",
+      "loaded_address": "0x725ea",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "pattern_tail_part_3_",
+      "object": "pattail.obj",
+      "object_sha256": "fe346cc39ac5ef9fd94209709ea5b552366d8fef099d4a1aa2b7e9b5dc35edea",
+      "sha256": "d82c0e38511482a078f3d5c943f25fb4d0f261925b43cf783a1a0b46626f388d",
+      "raw_offset": "0x97bee",
+      "loaded_address": "0x725ee",
+      "bytes": 7,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "pattern_tail_part_4_",
+      "object": "pattail.obj",
+      "object_sha256": "fe346cc39ac5ef9fd94209709ea5b552366d8fef099d4a1aa2b7e9b5dc35edea",
+      "sha256": "e918a23654fb169227b3f76c705b326377008e5b2f3f3b863218c0a2d619ac73",
+      "raw_offset": "0x97bf5",
+      "loaded_address": "0x725f5",
+      "bytes": 2,
       "le_pointers": 0
     },
     {
