@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3734,
-  "unique_code_bytes": 56769,
+  "routines": 3738,
+  "unique_code_bytes": 56757,
   "le_pointers": 1897,
   "non_routine_code_spans": [
     {
@@ -43691,30 +43691,6 @@
       "le_pointers": 0
     },
     {
-      "symbol": "malloc__heap_retained_9",
-      "source": "src/runtime/near_heap_wrappers.asm",
-      "binary": "near_heap_wrappers.bin",
-      "sha256": "b6c4d2d542cfac111a35e499415c00dfd2c852f39076dcad898ba945afcb41a7",
-      "bytes": 4,
-      "raw_offset": "0x868eb",
-      "loaded_address": "0x612eb",
-      "public_entry": "0x612eb",
-      "binary_offset": 126,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "malloc__heap_retained_10",
-      "source": "src/runtime/near_heap_wrappers.asm",
-      "binary": "near_heap_wrappers.bin",
-      "sha256": "9a79944a0f8a85769854147919572bc2ccd4c2430c024d85633d97d71c297e45",
-      "bytes": 51,
-      "raw_offset": "0x86904",
-      "loaded_address": "0x61304",
-      "public_entry": "0x61304",
-      "binary_offset": 151,
-      "le_pointers": 0
-    },
-    {
       "symbol": "malloc__heap_retained_suffix",
       "source": "src/runtime/near_heap_wrappers.asm",
       "binary": "near_heap_wrappers.bin",
@@ -46460,6 +46436,78 @@
       "loaded_address": "0x6affd",
       "public_entry": "0x6affd",
       "binary_offset": 148,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "malloc__heap_retained_9_allocate_call_retained_suffix",
+      "source": "src/runtime/near_heap_wrappers.asm",
+      "binary": "near_heap_wrappers.bin",
+      "sha256": "3bab0e601dd8bbd965809c1fe997539e06bf57f465a5ef800a395c211b863371",
+      "bytes": 2,
+      "raw_offset": "0x868ed",
+      "loaded_address": "0x612ed",
+      "public_entry": "0x612ed",
+      "binary_offset": 128,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "malloc__heap_retained_10_allocate_call_retained_suffix_allocate_call_retained_0",
+      "source": "src/runtime/near_heap_wrappers.asm",
+      "binary": "near_heap_wrappers.bin",
+      "sha256": "bdfbba502fb3c4114d868764f83e69a2031098106065fbdafeecbf868012ca56",
+      "bytes": 8,
+      "raw_offset": "0x86906",
+      "loaded_address": "0x61306",
+      "public_entry": "0x61306",
+      "binary_offset": 153,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "malloc__heap_retained_10_allocate_call_retained_suffix_allocate_call_retained_suffix_allocate_call_retained_0",
+      "source": "src/runtime/near_heap_wrappers.asm",
+      "binary": "near_heap_wrappers.bin",
+      "sha256": "0260e9e99f7b2e6e914dc0069786e40d26dd7647419fae41e4481daef65039b3",
+      "bytes": 5,
+      "raw_offset": "0x86910",
+      "loaded_address": "0x61310",
+      "public_entry": "0x61310",
+      "binary_offset": 163,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "malloc__heap_retained_10_allocate_call_retained_suffix_allocate_call_retained_suffix_allocate_call_retained_suffix_allocate_call_retained_0",
+      "source": "src/runtime/near_heap_wrappers.asm",
+      "binary": "near_heap_wrappers.bin",
+      "sha256": "3f2dbf1e6bb88a761b2c06c2ce735704a1fc5b16201226aee5a6ceac8078a1d1",
+      "bytes": 2,
+      "raw_offset": "0x86917",
+      "loaded_address": "0x61317",
+      "public_entry": "0x61317",
+      "binary_offset": 170,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "malloc__heap_retained_10_allocate_call_retained_suffix_allocate_call_retained_suffix_allocate_call_retained_suffix_allocate_call_retained_suffix_allocate_call_retained_0",
+      "source": "src/runtime/near_heap_wrappers.asm",
+      "binary": "near_heap_wrappers.bin",
+      "sha256": "6b5cfca547b9c97660c80b596dcc8b2303115dbba78133e00d13564c2c8ee6a6",
+      "bytes": 5,
+      "raw_offset": "0x8691b",
+      "loaded_address": "0x6131b",
+      "public_entry": "0x6131b",
+      "binary_offset": 174,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "malloc__heap_retained_10_allocate_call_retained_suffix_allocate_call_retained_suffix_allocate_call_retained_suffix_allocate_call_retained_suffix_allocate_call_retained_suffix",
+      "source": "src/runtime/near_heap_wrappers.asm",
+      "binary": "near_heap_wrappers.bin",
+      "sha256": "52da9aeae6fd858cd291a21745bce1a136d30ccb7f3dc0bce89d1e63df50f7d1",
+      "bytes": 21,
+      "raw_offset": "0x86922",
+      "loaded_address": "0x61322",
+      "public_entry": "0x61322",
+      "binary_offset": 181,
       "le_pointers": 0
     }
   ]

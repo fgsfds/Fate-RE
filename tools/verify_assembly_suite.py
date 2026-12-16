@@ -7472,6 +7472,14 @@ for _at, _end, _targets in (
     _split_assembly_c_slices(_row[0], ((_lo - _row[3], _hi - _row[3]),),
                              'adjust_break', _relocs)
 
+# The near-heap allocation draft supplies the call setup and result tests.
+for _at in (0x97, 0x7e, 0xa1, 0xa8, 0xac, 0xb3):
+    _lo, _hi = 0x6126d + _at, 0x6126d + _at + 2
+    _row = next(row for row in ROUTINES if row[1] == 'runtime/near_heap_wrappers.asm'
+                and row[3] <= _lo and _hi <= row[3] + row[4])
+    _split_assembly_c_slices(_row[0], ((_lo - _row[3], _hi - _row[3]),),
+                             'allocate_call')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

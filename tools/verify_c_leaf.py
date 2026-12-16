@@ -34159,6 +34159,14 @@ SMALL_MODEL_DATA_REFERENCES['near_allocate_'] = {
 LEAVES['near_allocate_save_registers_'] = (0x8686d, 5)
 LEAF_CODE_SLICES['near_allocate_save_registers_'] = ('near_allocate_', 0, 5, 191)
 
+# The allocation draft also emits the loop guard and growth-call setup.
+for _i, (_original, _compiled, _length) in enumerate((
+        (0x97, 0x52, 2), (0x7e, 0x6b, 2), (0xa1, 0x93, 2),
+        (0xa8, 0x9a, 2), (0xac, 0xa4, 2), (0xb3, 0xab, 2))):
+    _symbol = f'near_allocate_part_{_i}_'
+    LEAVES[_symbol] = (0x8686d + _original, _length)
+    LEAF_CODE_SLICES[_symbol] = ('near_allocate_', _compiled, _compiled + _length, 191)
+
 # CGA two-bit addressing, including the inline byte rotation.
 LEAF_CONTEXT_SHA256['address_cga_two_bit_pixel_'] = '3c26a45e98ad783ef14a693ce3cc12e8d3d441894b72098499e5ee85ce68c8dc'
 SMALL_MODEL_DATA_REFERENCES['address_cga_two_bit_pixel_'] = {
