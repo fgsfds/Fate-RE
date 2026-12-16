@@ -8329,9 +8329,9 @@ GROUPS['cgatwo'] = (132, ('cga_two_bit_row_shift_', 'cga_two_bit_selector_',
                         'cga_two_bit_mask_rotate_', 'cga_two_bit_mask_pack_'))
 OBJECT_NAMES.update(dict.fromkeys(GROUPS['cgatwo'][1], 'cgatwo'))
 COMPILER_GROUP_PUBLIC_LAYOUTS['cgatwo'] = (('address_cga_two_bit_pixel_', 0),)
-GROUPS['gspan'] = (167, ('graphics_span_entry_', 'graphics_span_device_', 'graphics_span_locate_',
+GROUPS['gspan'] = (169, ('graphics_span_entry_', 'graphics_span_device_', 'graphics_span_locate_',
                          'graphics_span_solid_setup_', 'graphics_span_solid_action_', 'graphics_span_origin_x_',
-                         'graphics_span_pattern_action_', 'graphics_span_color_', 'graphics_span_load_screen_',
+                         'graphics_span_abs_x_', 'graphics_span_abs_y_', 'graphics_span_pattern_action_', 'graphics_span_color_', 'graphics_span_load_screen_',
                          'graphics_span_draw_return_'))
 OBJECT_NAMES.update(dict.fromkeys(GROUPS['gspan'][1], 'gspan'))
 COMPILER_GROUP_PUBLIC_LAYOUTS['gspan'] = (('draw_graphics_span_', 0),)

@@ -1,3 +1,5 @@
+extern int abs(int);
+#pragma intrinsic(abs);
 /* Draw a solid or patterned span through the active graphics device. */
 typedef void (*LocatePixel)(int, int, int);
 #pragma aux LocatePixel parm [eax] [edx] [ebx] modify exact [eax edx];
@@ -38,12 +40,11 @@ void draw_graphics_span(short y, short x, short width)
         pattern = 0;
         action = (long)pixel_bit_offset * 256L;
     } else {
-        dy = (int)y - pattern_origin_y;
         dx = (int)x - pattern_origin_x;
-        if (dy < 0) dy = -dy;
-        if (dx < 0) dx = -dx;
-        pattern = fill_pattern[dy & 7];
-        pattern += (dx & 7) * 256;
+        dy = (int)y - pattern_origin_y;
+        dx = abs(dx);
+        dy = abs(dy);
+        pattern = ((dx & 7) * 256) + fill_pattern[dy & 7];
         action = (long)pixel_bit_offset * 256L;
         draw = device->patterned_span;
     }
