@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3525,
-  "unique_code_bytes": 60837,
+  "routines": 3528,
+  "unique_code_bytes": 60809,
   "le_pointers": 2038,
   "non_routine_code_spans": [
     {
@@ -43799,15 +43799,51 @@
       "le_pointers": 0
     },
     {
-      "symbol": "write__append_seek_retained_suffix",
+      "symbol": "write__append_seek_retained_1",
       "source": "src/runtime/dos_write_and_convert.asm",
       "binary": "dos_write_and_convert.bin",
-      "sha256": "8f5cee051e08969e7006b842a91ed74f079655ceaec13e4b8103104a9675ffdb",
-      "bytes": 375,
+      "sha256": "d2fd27104a982ac0f4754283e5bfc48590c333ed6f64bed7d1637004aa773754",
+      "bytes": 183,
       "raw_offset": "0x880f1",
       "loaded_address": "0x62af1",
       "public_entry": "0x62af1",
       "binary_offset": 90,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "write__append_seek_retained_2",
+      "source": "src/runtime/dos_write_and_convert.asm",
+      "binary": "dos_write_and_convert.bin",
+      "sha256": "15f73b65fccb7371f5f23eb46e00178e011e50e5ff9f9083a0b76f9ce4af420c",
+      "bytes": 80,
+      "raw_offset": "0x881b2",
+      "loaded_address": "0x62bb2",
+      "public_entry": "0x62bb2",
+      "binary_offset": 283,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "write__append_seek_retained_3",
+      "source": "src/runtime/dos_write_and_convert.asm",
+      "binary": "dos_write_and_convert.bin",
+      "sha256": "6d7e197ed0a6c59d99ca50c7cafd23921715882ef3d9ceb69033c5f2f5487c38",
+      "bytes": 40,
+      "raw_offset": "0x8820c",
+      "loaded_address": "0x62c0c",
+      "public_entry": "0x62c0c",
+      "binary_offset": 373,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "write__append_seek_retained_suffix",
+      "source": "src/runtime/dos_write_and_convert.asm",
+      "binary": "dos_write_and_convert.bin",
+      "sha256": "c28a20671b2e10a65c0fa3f4a5bed272d360972b17e8b534fcfe41ab57636693",
+      "bytes": 44,
+      "raw_offset": "0x8823c",
+      "loaded_address": "0x62c3c",
+      "public_entry": "0x62c3c",
+      "binary_offset": 421,
       "le_pointers": 0
     },
     {

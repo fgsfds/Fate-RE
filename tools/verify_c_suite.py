@@ -8248,7 +8248,7 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['heapgrow'] = tuple(
     for i, symbol in enumerate(NEAR_HEAP_GROWTH))
 
 GROUPS['dwrite'] = (124, ())
-OBJECT_NAMES['write_append_seek_'] = 'dwrite'
+OBJECT_NAMES.update(dict.fromkeys(('write_append_seek_', 'write_chunk_flush_', 'write_full_flush_', 'write_tail_flush_'), 'dwrite'))
 COMPILER_GROUP_PUBLIC_LAYOUTS['dwrite'] = (('write_stream_descriptor_', 0),)
 
 COMPILER_GROUP_PUBLIC_LAYOUTS['strmore'] = (

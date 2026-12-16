@@ -33693,6 +33693,9 @@ LEAVES['strcat_scan_copy_'] = (0x8582e, 14)
 LEAF_CODE_SLICES['strcat_scan_copy_'] = ('strcat_', 8, 22, 47)
 LEAVES['write_append_seek_'] = (0x880db, 22)
 LEAF_CODE_SLICES['write_append_seek_'] = ('write_stream_descriptor_', 0x1d, 0x33, 124)
+for _name, _raw, _end in (('write_chunk_flush_', 0x881a8, 0x55), ('write_full_flush_', 0x88202, 0x55), ('write_tail_flush_', 0x88234, 0x53)):
+    LEAVES[_name] = (_raw, _end - 0x4b)
+    LEAF_CODE_SLICES[_name] = ('write_stream_descriptor_', 0x4b, _end, 124)
 LEAVES['strcat_copy_pair_'] = (0x85842, 14)
 LEAF_CODE_SLICES['strcat_copy_pair_'] = ('strcat_', 24, 38, 47)
 
