@@ -34830,3 +34830,21 @@ LEAVES['resize_failure_'] = (0x9068f, 16)
 LEAF_CODE_SLICES['resize_failure_'] = ('resize_failure_', 0, 16, 17)
 LEAF_CONTEXT_SHA256['resize_failure_'] = 'da4f2cff1385268cd0beca05c6e417e07c17db29c9768a42db2b95911af56283'
 LEAF_CONTEXT_FIXUPS['resize_failure_'] = {1: ('get_errno_address_', True)}
+
+# The DOS text loop shares its branch layout with the caller's read frame.
+FUNCTION_ADDRESSES['finish_read_'] = 0x61702
+FUNCTION_ADDRESSES['translate_loop_'] = 0x616a6
+LEAF_CONTEXT_SHA256['translate_loop_'] = 'c956f0ec58555640e23c9ad4159e7ef5a9ae854ebe219d0d8e6bb0003762f1ca'
+LEAF_CONTEXT_FIXUPS['translate_loop_'] = {
+    0x19: ('lseek_', True), 0x20: ('finish_read_', True), 0x3c: ('finish_read_', True),
+}
+LEAF_SECTION_BRANCHES['translate_loop_'] = (64, 0x58, {
+    5: (b'u', 0x24, 0x21), 0x27: (b't', 0x32, 0x2f),
+    0x39: (b'r', 0, 0),
+})
+for _symbol, _raw, _lo, _hi in (
+    ('read_loop_eof_', 0x86ca6, 0, 7), ('read_loop_copy_', 0x86cc7, 0x24, 0x34),
+    ('read_loop_repeat_', 0x86cdb, 0x39, 0x3b),
+):
+    LEAVES[_symbol] = (_raw, _hi - _lo)
+    LEAF_CODE_SLICES[_symbol] = ('translate_loop_', _lo, _hi, 64)

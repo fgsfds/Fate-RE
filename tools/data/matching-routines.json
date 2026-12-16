@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 14057,
-  "unique_code_bytes": 358100,
+  "unique_code_bytes": 358106,
   "le_pointers": 20663,
   "non_routine_code_spans": [
     {
@@ -128764,13 +128764,13 @@
       "le_pointers": 0
     },
     {
-      "symbol": "read_text_eof_check_",
-      "object": "iomode.obj",
-      "object_sha256": "5acbbc7712c9fb3dc7a57bba6e771b89e342614eea0a63049580820ea6a8960b",
-      "sha256": "33e4d6300b5bfb1f7069ab31ba915b6651733ba62233c3ac0f032fc4b12be373",
+      "symbol": "read_loop_eof_",
+      "object": "readloop.obj",
+      "object_sha256": "4a0d58f71a44f022ba8b77fbda1ce4145deb5b3e577abe080ae9665e8cc2966f",
+      "sha256": "02e54fa64896e8c7f05fdeb9c5f4b39f5c8c5f26a6e77225db82f188c6dc85fa",
       "raw_offset": "0x86ca6",
       "loaded_address": "0x616a6",
-      "bytes": 5,
+      "bytes": 7,
       "le_pointers": 0
     },
     {
@@ -128814,23 +128814,23 @@
       "le_pointers": 0
     },
     {
-      "symbol": "read_text_cr_check_",
-      "object": "iomode.obj",
-      "object_sha256": "5acbbc7712c9fb3dc7a57bba6e771b89e342614eea0a63049580820ea6a8960b",
-      "sha256": "361bfb08ef1c899288eceabe1d6fd7d0cc33580c1ef0c7056b4e7d1a07292bff",
+      "symbol": "read_loop_copy_",
+      "object": "readloop.obj",
+      "object_sha256": "4a0d58f71a44f022ba8b77fbda1ce4145deb5b3e577abe080ae9665e8cc2966f",
+      "sha256": "63569b4587c0c699bbc0f2fd27eb5f0053dbb51eebdbd6e095cee0d460180de1",
       "raw_offset": "0x86cc7",
       "loaded_address": "0x616c7",
-      "bytes": 3,
+      "bytes": 16,
       "le_pointers": 0
     },
     {
-      "symbol": "copy_read_text_byte_",
-      "object": "iomode.obj",
-      "object_sha256": "50fe0df9375069a24ed0274cbfcc1cfffe4ae600a7d511a0db26f24cb37168ba",
-      "sha256": "9d976038c682ba46fb2b311a3c0793c6ed60e93cccd1e5ab95e9ca4c3e481389",
-      "raw_offset": "0x86ccc",
-      "loaded_address": "0x616cc",
-      "bytes": 11,
+      "symbol": "read_loop_repeat_",
+      "object": "readloop.obj",
+      "object_sha256": "4a0d58f71a44f022ba8b77fbda1ce4145deb5b3e577abe080ae9665e8cc2966f",
+      "sha256": "0f5341eabadf4f0ac445ee1b6d41b81e68c69a53db8518119e549519b2142572",
+      "raw_offset": "0x86cdb",
+      "loaded_address": "0x616db",
+      "bytes": 2,
       "le_pointers": 0
     },
     {

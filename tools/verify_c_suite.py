@@ -8532,6 +8532,15 @@ GROUPS['resfail'] = (17, ('resize_failure_',))
 OBJECT_NAMES['resize_failure_'] = 'resfail'
 COMPILER_GROUP_PUBLIC_LAYOUTS['resfail'] = (('resize_failure_', 0),)
 
+# The shared translation loop replaces the independently compiled fragments.
+GROUPS['iomode'] = (GROUPS['iomode'][0], tuple(
+    s for s in GROUPS['iomode'][1] if s != 'copy_read_text_byte_'))
+for _symbol in ('read_text_eof_check_', 'read_text_cr_check_', 'copy_read_text_byte_'):
+    del LEAVES[_symbol]
+GROUPS['readloop'] = (64, ('read_loop_eof_', 'read_loop_copy_', 'read_loop_repeat_'))
+OBJECT_NAMES.update(dict.fromkeys(GROUPS['readloop'][1], 'readloop'))
+COMPILER_GROUP_PUBLIC_LAYOUTS['readloop'] = (('translate_loop_', 0),)
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

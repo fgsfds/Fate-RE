@@ -1183,3 +1183,4 @@ runtime/adjust_break adjbrk /4r /s /or /bt=dos
 runtime/resize_page_preparation pageprep
 runtime/resize_limit_publication reslimit
 runtime/resize_failure resfail
+runtime/read_translation_loop readloop
