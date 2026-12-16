@@ -7207,6 +7207,10 @@ _split_assembly_c_slices('draw_text_character_text_buffer_retained_suffix_bitmap
 _split_assembly_c_slices('draw_text_character_text_buffer_retained_suffix_bitmap_font_retained_suffix',
     ((0, 0x1d), (0x21, 0x2f)), 'glyph_position')
 
+# Transfer only instruction-aligned spans of the counted text draft.
+_split_assembly_c_slices('write_text_retained_0', ((0, 3), (7, 9)), 'window_entry')
+_split_assembly_c_slices('write_text_retained_197', ((1, 5),), 'window_return')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

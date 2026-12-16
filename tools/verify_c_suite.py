@@ -8300,6 +8300,11 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['gfxclip'] = tuple(
 for _target, _compiler, _length in GRAPHICS_CLIP_LINE_SPANS:
     OBJECT_NAMES[f'clip_line_span_{_target:x}_'] = 'gfxclip'
 
+OBJECT_NAMES.update(dict.fromkeys(('write_window_save_registers_',
+    'write_window_load_pointer_', 'write_window_restore_registers_'), 'txtout'))
+GROUPS['txtout'] = (778, ())
+COMPILER_GROUP_PUBLIC_LAYOUTS['txtout'] += (('write_text_window_', 470),)
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

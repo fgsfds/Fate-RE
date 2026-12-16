@@ -242,3 +242,43 @@ void prepare_bitmap_glyph_position(void)
         frame[-3] = glyph_eax();
     }
 }
+
+/* Write a counted string into the active text window. */
+void write_text_window(const unsigned char *text, long length, long translate);
+#pragma aux write_text_window parm [eax] [edx] [ebx] modify exact [eax ebx edx];
+void write_text_window(const unsigned char *text, long length, long translate)
+{
+    int enabled = 1;
+    while ((short)length > 0) {
+        unsigned char ch = *text++;
+        --length;
+        if ((short)translate && ch == 10) {
+            text_cursor_column = text_window_left;
+            if (text_cursor_row == text_window_bottom)
+                scroll_text_window(1, 1);
+            else
+                ++text_cursor_row;
+            enabled = 1;
+        } else if ((short)translate && ch == 13) {
+            text_cursor_column = text_window_left;
+            enabled = 1;
+        } else if (enabled) {
+            draw_text_character(text_cursor_row, text_cursor_column, ch);
+            ++text_cursor_column;
+            if (text_cursor_column > text_window_right) {
+                if (text_wrap_enabled) {
+                    text_cursor_column = text_window_left;
+                    if (text_cursor_row == text_window_bottom)
+                        scroll_text_window(1, 1);
+                    else
+                        ++text_cursor_row;
+                } else {
+                    text_cursor_column = text_window_right;
+                    enabled = 0;
+                }
+            }
+        }
+    }
+    text_bios_cursor(0x200, (short)(active_text_page << 8), 0,
+                     (short)((text_cursor_row << 8) + text_cursor_column));
+}

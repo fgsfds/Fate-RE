@@ -34046,3 +34046,12 @@ for _name, _raw, _start, _end in (
         ('scroll_window_restore_registers_', 0x94d91, 0x1a0, 0x1a5)):
     LEAVES[_name] = (_raw, _end - _start)
     LEAF_CODE_SLICES[_name] = ('scroll_text_window_', _start, _end, 421)
+
+# The counted text draft currently matches only these instruction spans.
+LEAF_CONTEXT_SHA256['write_text_window_'] = '5e03ac842f34159b001548475fd212beba6714f3778b786aa38a44a1ac20fcba'
+for _name, _raw, _start, _end in (
+        ('write_window_save_registers_', 0x93f12, 0, 3),
+        ('write_window_load_pointer_', 0x93f19, 6, 8),
+        ('write_window_restore_registers_', 0x940aa, 0x130, 0x134)):
+    LEAVES[_name] = (_raw, _end - _start)
+    LEAF_CODE_SLICES[_name] = ('write_text_window_', _start, _end, 308)
