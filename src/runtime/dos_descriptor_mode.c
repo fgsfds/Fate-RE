@@ -180,3 +180,62 @@ long filelength(int descriptor)
     lseek(handle, saved, 0);
     return length;
 }
+
+/* Copy a byte after the text reader has excluded EOF and carriage return. */
+extern unsigned long read_ax(void);
+#pragma aux read_ax = value [eax] modify exact [];
+extern unsigned long read_bx(void);
+#pragma aux read_bx = value [ebx] modify exact [];
+extern unsigned long read_dx(void);
+#pragma aux read_dx = value [edx] modify exact [];
+extern unsigned long read_si(void);
+#pragma aux read_si = value [esi] modify exact [];
+extern unsigned long read_di(void);
+#pragma aux read_di = value [edi] modify exact [];
+extern unsigned long read_bp(void);
+#pragma aux read_bp = value [ebp] modify exact [];
+extern unsigned char read_cl(void);
+#pragma aux read_cl = value [cl] modify exact [];
+extern void put_cl(unsigned char);
+#pragma aux put_cl = parm [cl] modify exact [];
+extern void put_ax(unsigned long);
+#pragma aux put_ax = parm [eax] modify exact [];
+extern void put_bx(unsigned long);
+#pragma aux put_bx = parm [ebx] modify exact [];
+extern void put_dx(unsigned long);
+#pragma aux put_dx = parm [edx] modify exact [];
+extern void put_si(unsigned long);
+#pragma aux put_si = parm [esi] modify exact [];
+extern void put_di(unsigned long);
+#pragma aux put_di = parm [edi] modify exact [];
+
+void copy_read_text_byte(void);
+#pragma aux copy_read_text_byte modify exact [eax ebx ecx edx esi edi] aborts;
+void copy_read_text_byte(void)
+{
+    put_bx(read_dx());
+    put_si(read_si() + 1UL);
+    put_cl(*(const volatile unsigned char *)read_ax());
+    put_dx(read_dx() + 1UL);
+    *(volatile unsigned char *)(read_bp() + read_bx()) = read_cl();
+    put_ax(read_ax() + 1UL);
+    put_di(read_di() + 1UL);
+}
+
+extern unsigned char read_bl(void);
+#pragma aux read_bl = value [bl] modify exact [];
+extern void put_bl(unsigned char);
+#pragma aux put_bl = parm [bl] modify exact [];
+
+/* Classify DOS EOF and carriage return before translating a byte. */
+int classify_read_text_byte(void);
+#pragma aux classify_read_text_byte value [eax] modify exact [eax ebx];
+int classify_read_text_byte(void)
+{
+    put_bl(*(const volatile unsigned char *)read_ax());
+    if (read_bl() == 0x1a)
+        return 1;
+    if (read_bl() == 0x0d)
+        return 2;
+    return 0;
+}
