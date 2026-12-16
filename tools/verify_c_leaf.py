@@ -33767,3 +33767,5 @@ for _name, _raw, _start, _end in (('heap_region_limit_', 0x868ac, 0, 6), ('heap_
 FUNCTION_ADDRESSES['__MemAllocator'] = 0x64f9e
 LEAVES['try_near_heap_region_'] = (0x868d0, 27)
 LEAF_CODE_SLICES['try_near_heap_region_'] = ('try_near_heap_region_', 0, 27, 27)
+LEAVES['finish_heap_search_'] = (0x86937, 10)
+LEAF_CODE_SLICES['finish_heap_search_'] = ('finish_heap_search_', 0, 10, 10)

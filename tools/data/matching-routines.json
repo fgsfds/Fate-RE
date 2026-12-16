@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13663,
-  "unique_code_bytes": 353943,
-  "le_pointers": 20519,
+  "routines": 13664,
+  "unique_code_bytes": 353953,
+  "le_pointers": 20520,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -128112,6 +128112,16 @@
       "loaded_address": "0x612ef",
       "bytes": 21,
       "le_pointers": 2
+    },
+    {
+      "symbol": "finish_heap_search_",
+      "object": "heapall.obj",
+      "object_sha256": "7bf48e6c9ee6de38e58092a888a5024d9871f2121ef90ef5ca33fe21ac7feb8b",
+      "sha256": "3caa20ce120602e8fa2d828ce2321d5e90a5caa18cfd0420f17ee1279868ac4e",
+      "raw_offset": "0x86937",
+      "loaded_address": "0x61337",
+      "bytes": 10,
+      "le_pointers": 1
     },
     {
       "symbol": "memset_",

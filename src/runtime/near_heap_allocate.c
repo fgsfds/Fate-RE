@@ -610,3 +610,19 @@ void try_near_heap_region(void)
     in_bx(from_cx());
     in_bx(allocate_heap_region(from_ax(), from_bx(), from_dx()));
 }
+
+extern volatile unsigned char near_heap_clean;
+extern unsigned char high_heap_byte(void);
+#pragma aux high_heap_byte = value [ch] modify exact [];
+extern void set_high_heap_byte(unsigned char);
+#pragma aux set_high_heap_byte = parm [ch] modify exact [];
+
+/* Mark the heap dirty and return the allocation result. */
+void finish_heap_search(void);
+#pragma aux finish_heap_search modify exact [eax ecx] aborts;
+void finish_heap_search(void)
+{
+    set_high_heap_byte(0);
+    in_ax(from_bx());
+    near_heap_clean = high_heap_byte();
+}
