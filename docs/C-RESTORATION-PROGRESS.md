@@ -44,15 +44,17 @@ The [dword fill draft](../src/runtime/fill_dwords.c) supplies 50 compiler-genera
 
 The [byte fill draft](../src/runtime/fill_bytes.c) supplies 19 compiler-generated alignment, call and tail bytes. Its [2,064 comparisons](../tools/check_fill_bytes.py) check memory and preserved registers.
 
+The [CRT argument initializer](../src/runtime/initialize_arguments.c) supplies new compiler-generated setup and publication spans. Its [618 comparisons](../tools/check_initialize_arguments.py) cover parsing, allocation failure and preserved registers.
+
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 336,624 | 81.185% |
+| Compiler-generated instructions | 336,710 | 81.206% |
 | Compiler-generated switch table | 24 | 0.006% |
 | Inline assembly in C objects | 19,608 | 4.729% |
-| Standalone assembly, tables and alignment | 56,995 | 13.746% |
+| Standalone assembly, tables and alignment | 56,909 | 13.725% |
 | Unattributed tables and C bytes | 1,388 | 0.335% |
-| **Known assembly including inline assembly** | 76,603 | 18.475% |
+| **Known assembly including inline assembly** | 76,517 | 18.454% |
 <!-- code-attribution:end -->
 
 The bundled build uses the recovered Watcom 10.5 compiler. Its hash and version banner are verified. The original game compiler version remains unconfirmed. The optional Watcom 10.0a build requires a separate local installation. See [compiler recovery](WATCOM-105-RECOVERY.md).

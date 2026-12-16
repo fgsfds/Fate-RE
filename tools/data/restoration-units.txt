@@ -1174,3 +1174,4 @@ runtime/graphics_pattern_whole patwhole /4r /s /or /bt=dos
 runtime/graphics_crtc_bank crtcsel /4r /s /or /bt=dos
 runtime/fill_dwords filldw /4r /s /or /bt=dos
 runtime/fill_bytes fillby /4r /s /or /bt=dos
+runtime/initialize_arguments initargs /4r /s /or /bt=dos

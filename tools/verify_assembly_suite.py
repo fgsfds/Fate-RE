@@ -7452,6 +7452,14 @@ _split_assembly_c_slices('fill_dword_pattern',
 _split_assembly_c_slices('fill_byte_pattern',
     ((6, 8), (10, 12), (12, 13), (20, 23), (23, 28), (34, 36), (45, 48), (48, 49)), 'bytes')
 
+_split_assembly_c_slices('initialize_arguments_retained_0',
+    ((0, 6), (11, 23), (29, 35), (37, 43), (47, 57), (59, 61), (69, 71), (73, 78)),
+    'initargs', {0xc: 0x94470, 0x1f: 0x94470, 0x4a: 0x941a0})
+_split_assembly_c_slices('initialize_arguments_retained_64',
+    ((6, 11), (26, 31), (53, 63), (63, 68), (74, 79), (82, 89)),
+    'initargs', {0x7: 0x94474, 0x36: 0x941a0, 0x3b: 0x9419c,
+                 0x40: 0x941a0, 0x4b: 0x309250})
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

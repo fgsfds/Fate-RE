@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3722,
-  "unique_code_bytes": 56995,
-  "le_pointers": 1910,
+  "routines": 3732,
+  "unique_code_bytes": 56909,
+  "le_pointers": 1902,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -42071,30 +42071,6 @@
       "le_pointers": 0
     },
     {
-      "symbol": "initialize_arguments_retained_0",
-      "source": "src/runtime/crt_arguments.asm",
-      "binary": "crt_arguments.bin",
-      "sha256": "53ea44bcec8af5a72712dd432e45f8b7c50f0f6745e8a2211b1b50f4c66ceecc",
-      "bytes": 78,
-      "raw_offset": "0x88a15",
-      "loaded_address": "0x63415",
-      "public_entry": "0x63415",
-      "binary_offset": 1,
-      "le_pointers": 4
-    },
-    {
-      "symbol": "initialize_arguments_retained_64",
-      "source": "src/runtime/crt_arguments.asm",
-      "binary": "crt_arguments.bin",
-      "sha256": "271ea51bc5319ee7e295d50a9d34c69f3b75f4f8782717e42feef1306abbb869",
-      "bytes": 89,
-      "raw_offset": "0x88a79",
-      "loaded_address": "0x63479",
-      "public_entry": "0x63479",
-      "binary_offset": 101,
-      "le_pointers": 9
-    },
-    {
       "symbol": "spritevline_asm_0",
       "source": "src/engine/sprcol.asm",
       "binary": "sprcol.bin",
@@ -46316,6 +46292,150 @@
       "loaded_address": "0x62e04",
       "public_entry": "0x62e04",
       "binary_offset": 54,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "initialize_arguments_retained_0_initargs_retained_1",
+      "source": "src/runtime/crt_arguments.asm",
+      "binary": "crt_arguments.bin",
+      "sha256": "f142999408caf209edf14477764eae67c2f225dba8eb3cac9d7a8cf76a047022",
+      "bytes": 5,
+      "raw_offset": "0x88a1b",
+      "loaded_address": "0x6341b",
+      "public_entry": "0x6341b",
+      "binary_offset": 7,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "initialize_arguments_retained_0_initargs_retained_2",
+      "source": "src/runtime/crt_arguments.asm",
+      "binary": "crt_arguments.bin",
+      "sha256": "a57eeb6b899fc0f7dc2aae77ca86e76c0aa0b83fe0e6a407c28ea73e2f4da962",
+      "bytes": 6,
+      "raw_offset": "0x88a2c",
+      "loaded_address": "0x6342c",
+      "public_entry": "0x6342c",
+      "binary_offset": 24,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "initialize_arguments_retained_0_initargs_retained_3",
+      "source": "src/runtime/crt_arguments.asm",
+      "binary": "crt_arguments.bin",
+      "sha256": "1eafaf1e83618c9f051be8d0fdbd78cbbc1b668268d564392da9d6c25fc7b8f9",
+      "bytes": 2,
+      "raw_offset": "0x88a38",
+      "loaded_address": "0x63438",
+      "public_entry": "0x63438",
+      "binary_offset": 36,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "initialize_arguments_retained_0_initargs_retained_4",
+      "source": "src/runtime/crt_arguments.asm",
+      "binary": "crt_arguments.bin",
+      "sha256": "b037b13285d97fd6f7a3789cfb3fdd24740642b01ed42d89870ef673dc1fcee9",
+      "bytes": 4,
+      "raw_offset": "0x88a40",
+      "loaded_address": "0x63440",
+      "public_entry": "0x63440",
+      "binary_offset": 44,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "initialize_arguments_retained_0_initargs_retained_5",
+      "source": "src/runtime/crt_arguments.asm",
+      "binary": "crt_arguments.bin",
+      "sha256": "253aa00c2dbbb117d146347fbacae9ee27e47b32bcdef68e72f244258330c351",
+      "bytes": 2,
+      "raw_offset": "0x88a4e",
+      "loaded_address": "0x6344e",
+      "public_entry": "0x6344e",
+      "binary_offset": 58,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "initialize_arguments_retained_0_initargs_retained_6",
+      "source": "src/runtime/crt_arguments.asm",
+      "binary": "crt_arguments.bin",
+      "sha256": "534aee53e22d2d9d5cdf3bfc119d30a599bb9803f05010570c3e591be4d7aca7",
+      "bytes": 8,
+      "raw_offset": "0x88a52",
+      "loaded_address": "0x63452",
+      "public_entry": "0x63452",
+      "binary_offset": 62,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "initialize_arguments_retained_0_initargs_retained_7",
+      "source": "src/runtime/crt_arguments.asm",
+      "binary": "crt_arguments.bin",
+      "sha256": "27de413925d2b27f65173013d7307223ad83fd6a41a6b46586f6da72403d2478",
+      "bytes": 2,
+      "raw_offset": "0x88a5c",
+      "loaded_address": "0x6345c",
+      "public_entry": "0x6345c",
+      "binary_offset": 72,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "initialize_arguments_retained_64_initargs_retained_0",
+      "source": "src/runtime/crt_arguments.asm",
+      "binary": "crt_arguments.bin",
+      "sha256": "d75391613d9667d0c6b60e969026e6407b7a31587aaa8bd39276fec9d2f1f309",
+      "bytes": 6,
+      "raw_offset": "0x88a79",
+      "loaded_address": "0x63479",
+      "public_entry": "0x63479",
+      "binary_offset": 101,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "initialize_arguments_retained_64_initargs_retained_1",
+      "source": "src/runtime/crt_arguments.asm",
+      "binary": "crt_arguments.bin",
+      "sha256": "a211fce49a160db0b042013e4ae98d0d8095f1d3d6bd11557667e2c7c1ea427f",
+      "bytes": 15,
+      "raw_offset": "0x88a84",
+      "loaded_address": "0x63484",
+      "public_entry": "0x63484",
+      "binary_offset": 112,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "initialize_arguments_retained_64_initargs_retained_2",
+      "source": "src/runtime/crt_arguments.asm",
+      "binary": "crt_arguments.bin",
+      "sha256": "15cb92e59cbd395297694e6bc45bf0c2af6c7705b7978788650e8b2595cce62d",
+      "bytes": 22,
+      "raw_offset": "0x88a98",
+      "loaded_address": "0x63498",
+      "public_entry": "0x63498",
+      "binary_offset": 132,
+      "le_pointers": 2
+    },
+    {
+      "symbol": "initialize_arguments_retained_64_initargs_retained_4",
+      "source": "src/runtime/crt_arguments.asm",
+      "binary": "crt_arguments.bin",
+      "sha256": "b753909388d6bc3da1f545094d47dcbc8445d8faa2858dffeea42fbc8f5a8d27",
+      "bytes": 6,
+      "raw_offset": "0x88abd",
+      "loaded_address": "0x634bd",
+      "public_entry": "0x634bd",
+      "binary_offset": 169,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "initialize_arguments_retained_64_initargs_retained_5",
+      "source": "src/runtime/crt_arguments.asm",
+      "binary": "crt_arguments.bin",
+      "sha256": "0922bc23817866b17b5ce11bd7b21428d78ba7564e9b0024637ae34d2a05b017",
+      "bytes": 3,
+      "raw_offset": "0x88ac8",
+      "loaded_address": "0x634c8",
+      "public_entry": "0x634c8",
+      "binary_offset": 180,
       "le_pointers": 0
     }
   ]

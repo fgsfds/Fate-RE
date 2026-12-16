@@ -34686,3 +34686,21 @@ for _i, (_address, _start, _end) in enumerate([(404966, 18, 20), (404970, 28, 30
     _symbol = f'fill_bytes_part_{_i}_'
     LEAVES[_symbol] = (_address + 0x25600, _end - _start)
     LEAF_CODE_SLICES[_symbol] = ('fill_bytes_', _start, _end, 0x74)
+
+# CRT argument initialization retains the previously verified copy owner.
+DATA_OFFSETS.update({'_command_line': 0x14470, '_program_name': 0x14474})
+FUNCTION_ADDRESSES['parse_command_line_'] = 0x634d2
+LEAF_CONTEXT_SHA256['initialize_arguments_'] = '39dfd178ee31217daa00fec49bdb4b0e23f3938524faf21e5ae78c7936d6ee3d'
+LEAF_CONTEXT_FIXUPS['initialize_arguments_'] = {
+    14: ('_command_line', False), 21: ('parse_command_line_', True),
+    32: ('_command_line', False), 56: ('malloc_', True),
+    74: ('_argument_vector', False), 90: ('_command_line', False),
+    118: ('_program_name', False), 134: ('parse_command_line_', True),
+    158: ('_argument_vector', False), 163: ('_argument_count', False),
+    172: ('_argc_value', False), 177: ('_argument_vector', False),
+    182: ('_argv_pointer', False),
+}
+for _i, (_address, _start, _end) in enumerate([(406549, 0, 6), (406560, 13, 25), (406578, 30, 36), (406586, 40, 46), (406596, 50, 60), (406608, 62, 64), (406618, 66, 68), (406622, 73, 78), (406655, 117, 122), (406675, 133, 138), (406702, 157, 167), (406712, 176, 181), (406723, 181, 186), (406731, 189, 196)]):
+    _symbol = f'init_arguments_part_{_i}_'
+    LEAVES[_symbol] = (_address + 0x25600, _end - _start)
+    LEAF_CODE_SLICES[_symbol] = ('initialize_arguments_', _start, _end, 0xc4)
