@@ -7052,13 +7052,15 @@ def _split_actor_paths(placements, label):
     ROUTINES[:] = result
 
 
-def _split_assembly_c_slices(symbol, c_slices, label):
+def _split_assembly_c_slices(symbol, c_slices, label, c_relocations=None):
     """Split one flat NASM routine around exact C placements."""
     row = next(row for row in ROUTINES if row[0] == symbol)
     ROUTINES.remove(row)
     _, source, binary, base, size, fields = row
     binary_base, binary_size = GROUP_SLICES.pop(symbol, (0, size))
     data_sites = set(DATA_POINTER_SITES.pop(symbol, ()))
+    c_relocations = c_relocations or {}
+    transferred = set()
     cursor = 0
 
     def keep(start, end, suffix):
@@ -7080,16 +7082,21 @@ def _split_assembly_c_slices(symbol, c_slices, label):
         if not 0 <= cursor <= start < end <= size:
             raise ValueError('Invalid or overlapping C slice range')
         keep(cursor, start, f'retained_{index}')
-        if any(site < end and site + 4 > start for site in fields):
-            raise ValueError('C slice overlaps an assembly relocation')
-        if any(start <= site < end for site in data_sites):
-            raise ValueError('C slice overlaps assembly DATA pointer metadata')
+        for site, target in fields.items():
+            if site < end and site + 4 > start:
+                if not start <= site or site + 4 > end or c_relocations.get(site) != target:
+                    raise ValueError('C slice overlaps an unverified assembly relocation')
+                transferred.add(site)
+        if any(start <= site < end and site not in transferred for site in data_sites):
+            raise ValueError('C slice overlaps unverified assembly DATA pointer metadata')
         name = f'{symbol}_{label}_c_{index}'
         ROUTINES.append((name, source, binary, base + start, end - start, {}))
         GROUP_SLICES[name] = (binary_base + start, binary_size)
         DATA_POINTER_SITES[name] = ()
         cursor = end
     keep(cursor, size, 'retained_suffix')
+    if transferred != set(c_relocations):
+        raise ValueError('Unused C relocation authorization')
 
 
 import actor_goal as _goal
@@ -7105,6 +7112,7 @@ _split_assembly_c_slices('execute_graphics_line_kernel',
 
 _split_assembly_c_slices('strcat_', ((11, 25), (31, 45)), 'intrinsic')
 _split_assembly_c_slices('write_', ((0x44, 0x5a), (0x111, 0x11b), (0x16b, 0x175), (0x19d, 0x1a5)), 'append_seek')
+_split_assembly_c_slices('sopen_', ((0x1a5, 0x1b1),), 'default_mode', {0x1a7: 0x9445d})
 _split_assembly_c_slices('strcpy_', ((0, 28),), 'copy')
 _split_assembly_c_slices('__MemFree', ((0xa, 0x23), (0x23, 0x42), (0x42, 0x68), (0x6a, 0x71), (0x71, 0x78), (0x85, 0x9d), (0x9d, 0xa7), (0xa7, 0xbe), (0xbe, 0xdd), (0xdd, 0xee), (0xee, 0x106)), 'update')
 _split_assembly_c_slices('__MemAllocator', ((10, 31), (0x1f, 0x33), (0x33, 0x4f), (0x53, 0x63), (0x63, 0x81), (0x81, 0x96), (0x96, 0x9e)), 'c')

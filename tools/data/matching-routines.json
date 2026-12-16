@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13655,
-  "unique_code_bytes": 353830,
-  "le_pointers": 20511,
+  "routines": 13656,
+  "unique_code_bytes": 353842,
+  "le_pointers": 20512,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -128072,6 +128072,16 @@
       "loaded_address": "0x61368",
       "bytes": 36,
       "le_pointers": 0
+    },
+    {
+      "symbol": "sopen_default_mode_",
+      "object": "openflag.obj",
+      "object_sha256": "1334013d66d1b2954d27241a12f834db623e37832c296892071f9637a4c30d25",
+      "sha256": "5d5fc3612dcb22a554c71727ffa88b1fbe6390dc74e73f227a31a99392810b0d",
+      "raw_offset": "0x86b31",
+      "loaded_address": "0x61531",
+      "bytes": 12,
+      "le_pointers": 1
     },
     {
       "symbol": "__set_binary_",

@@ -8247,6 +8247,7 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['heapgrow'] = tuple(
     (symbol, sum(LEAVES[s][1] for s in NEAR_HEAP_GROWTH[:i]))
     for i, symbol in enumerate(NEAR_HEAP_GROWTH))
 
+OBJECT_NAMES['sopen_default_mode_'] = 'openflag'
 GROUPS['dwrite'] = (124, ())
 OBJECT_NAMES.update(dict.fromkeys(('write_append_seek_', 'write_chunk_flush_', 'write_full_flush_', 'write_tail_flush_'), 'dwrite'))
 COMPILER_GROUP_PUBLIC_LAYOUTS['dwrite'] = (('write_stream_descriptor_', 0),)
