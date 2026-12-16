@@ -470,3 +470,24 @@ void merge_next_free_block(unsigned long size, unsigned long next)
     --*(volatile unsigned long *)(from_bx() + 28UL);
     resume_free_scan();
 }
+
+/* Reserve EDI across the guard so the successor calculation stays after it. */
+extern void require_allocated_tag(void);
+#pragma aux require_allocated_tag = "test al,1" "db 74h,0e6h" /* marker-rel8 -7,-6 */ modify exact [edi];
+extern void check_following_free(void);
+#pragma aux check_following_free = "test dword ptr [edi],1" "db 75h,1fh" /* marker-rel8 +8,+9 */ modify exact [];
+
+/* Recover the block tag and locate its physical successor. */
+void inspect_released_block(unsigned long address);
+#pragma aux inspect_released_block parm [eax] modify exact [eax esi edi] aborts;
+void inspect_released_block(unsigned long address)
+{
+    in_si(retain_heap_source(address));
+    in_si(retain_heap_source(from_si()) - 4UL);
+    in_ax(*(const volatile unsigned long *)from_si());
+    require_allocated_tag();
+    set_low_byte(copy_low_byte() & 0xfe);
+    allocation_in_di(retain_allocation_index(from_si()));
+    allocation_in_di(retain_allocation_index(allocation_from_di()) + from_ax());
+    check_following_free();
+}
