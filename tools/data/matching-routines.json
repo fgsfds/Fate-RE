@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 14079,
-  "unique_code_bytes": 358638,
+  "unique_code_bytes": 358738,
   "le_pointers": 20670,
   "non_routine_code_spans": [
     {
@@ -233,6 +233,30 @@
       "loaded_address": "0x2a257",
       "bytes": 212,
       "le_pointers": 53
+    },
+    {
+      "kind": "compiler-placed extended constant",
+      "object": "fpuconst.obj",
+      "object_sha256": "2526f88962cd9470a788b9740ccb783bf7e68bd557f24495f0b27800fab2e5cf",
+      "object_code_segment": 6,
+      "object_code_offset": 0,
+      "raw_offset": "0x8d044",
+      "loaded_address": "0x67a44",
+      "bytes": 10,
+      "sha256": "01d448afd928065458cf670b60f5a594d735af0172c8d67f22a81680132681ca",
+      "le_pointers": 0
+    },
+    {
+      "kind": "compiler-placed extended constant",
+      "object": "fpuconst.obj",
+      "object_sha256": "2526f88962cd9470a788b9740ccb783bf7e68bd557f24495f0b27800fab2e5cf",
+      "object_code_segment": 6,
+      "object_code_offset": 10,
+      "raw_offset": "0x8f596",
+      "loaded_address": "0x69f96",
+      "bytes": 90,
+      "sha256": "17d5db8e6ad311e9aeb3b3ba68f9a56c15edc1c1dd3fdb612f653ae40d69fe70",
+      "le_pointers": 0
     },
     {
       "kind": "compiler-placed x87 table",

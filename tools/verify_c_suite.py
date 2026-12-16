@@ -8650,6 +8650,34 @@ if __name__ == '__main__':
                 non_routine.append(dict(kind=kind, **row))
             else:
                 rows.append(dict(symbol=symbol, **row))
+    # Extended-precision constants are packed ten-byte values in CODE.
+    extended_blob = read_blob('fpuconst.obj')
+    extended_segments, extended_publics = read_object(extended_blob)
+    if extended_publics != [(6, 0, '_x87_positive_zero'), (6, 10, '_atan_coefficients')]:
+        raise ValueError('Extended constants public layout differs')
+    extended_segment = extended_segments[6]
+    if (extended_segment['cls'].upper() != 'CODE' or len(extended_segment['data']) != 100
+            or any(item and item['data'] for i, item in enumerate(extended_segments) if i != 6)):
+        raise ValueError('Extended constants have unexpected segments')
+    from omf_fixups import read_fixups
+    if read_fixups(extended_blob):
+        raise ValueError('Extended constants contain unexpected fixups')
+    for label, start, address, size in (
+            ('positive_zero', 0, 0x67a44, 10), ('atan_coefficients', 10, 0x69f96, 90)):
+        table = bytes(extended_segment['data'][start:start+size])
+        raw = address + 0x25600
+        if len(table) != size or table != exe[raw:raw+size]:
+            raise ValueError('Extended constant differs: '+label)
+        verify_leaf_relocations(table, {}, pointers, address)
+        sites = set(range(raw, raw+size))
+        if covered & sites:
+            raise ValueError('Overlapping extended constant')
+        covered.update(sites)
+        non_routine.append(dict(kind='compiler-placed extended constant', object='fpuconst.obj',
+            object_sha256=hashlib.sha256(extended_blob).hexdigest(), object_code_segment=6,
+            object_code_offset=start, raw_offset=hex(raw), loaded_address=hex(address),
+            bytes=size, sha256=hashlib.sha256(table).hexdigest(), le_pointers=0))
+
     # The x87 emulator's read-only state and fraction tables occupy CODE.
     fpu_blob = read_blob('fpuctbl.obj')
     fpu_segments, fpu_publics = read_object(fpu_blob)

@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 3752,
-  "unique_code_bytes": 56001,
+  "unique_code_bytes": 55901,
   "le_pointers": 1879,
   "non_routine_code_spans": [
     {
@@ -1206,18 +1206,6 @@
       "kind": "declared read-only tables in CODE"
     },
     {
-      "symbol": "atan_coefficients",
-      "source": "src/runtime/fpu_atan_coefficients.asm",
-      "binary": "fpu_atan_coefficients.bin",
-      "sha256": "17d5db8e6ad311e9aeb3b3ba68f9a56c15edc1c1dd3fdb612f653ae40d69fe70",
-      "bytes": 90,
-      "raw_offset": "0x8f596",
-      "loaded_address": "0x69f96",
-      "binary_offset": 0,
-      "le_pointers": 0,
-      "kind": "declared read-only tables in CODE"
-    },
-    {
       "symbol": "fcompp_table",
       "source": "src/runtime/fpu_register_pop.asm",
       "binary": "fpu_register_pop.bin",
@@ -1287,18 +1275,6 @@
       "loaded_address": "0x68d6c",
       "binary_offset": 8,
       "le_pointers": 8,
-      "kind": "declared read-only tables in CODE"
-    },
-    {
-      "symbol": "x87_positive_zero",
-      "source": "src/runtime/fpu_zero.asm",
-      "binary": "fpu_zero.bin",
-      "sha256": "01d448afd928065458cf670b60f5a594d735af0172c8d67f22a81680132681ca",
-      "bytes": 10,
-      "raw_offset": "0x8d044",
-      "loaded_address": "0x67a44",
-      "binary_offset": 0,
-      "le_pointers": 0,
       "kind": "declared read-only tables in CODE"
     },
     {

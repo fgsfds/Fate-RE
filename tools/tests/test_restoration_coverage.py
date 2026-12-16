@@ -65,10 +65,10 @@ class CoverageRendering(unittest.TestCase):
 
     def test_attribution_balances_and_replaces_only_its_block(self):
         block = attribution_text(353234, 61405, inline=18907, unknown=1388)
-        self.assertIn('| 332,541 | 80.200% |', block)
+        self.assertIn('| 332,441 | 80.176% |', block)
         self.assertIn('| Compiler-generated switch table | 24 | 0.006% |', block)
         self.assertIn('| Compiler-placed radix tables | 74 | 0.018% |', block)
-        self.assertIn('| Compiler-placed x87 tables | 300 | 0.072% |', block)
+        self.assertIn('| Compiler-placed x87 tables | 400 | 0.096% |', block)
         self.assertIn('| 80,312 | 19.369% |', block)
         original = 'before\n' + ATTR_START + '\nstale\n' + ATTR_END + '\nafter'
         self.assertEqual(update_attribution(original, block), 'before\n' + block + '\nafter')
