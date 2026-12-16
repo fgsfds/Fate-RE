@@ -102,6 +102,7 @@ def instructions(row, markers):
             'held_sprite_entry_type_cursor_gate': (),
             'cga_two_bit_mask_rotate_': ((0, 7),),
             'graphics_span_load_screen_': ((0, 6),),
+            **{f'text_character_span_{n:x}_': () for n in (4, 10, 184, 271, 281, 297, 308, 348, 385, 399, 415, 441, 461, 470, 481, 501, 516, 554)},
             **{f'bitmap_select_{op}_{part}_': () for op in ('replace', 'and', 'or', 'xor') for part in ('mask', 'run', 'return')},
             **{f'graphics_move_rows_span_{n:x}_': () for n in (0, 0x4a, 0x54, 0x5e, 0x6e, 0xab, 0xd3, 0x108, 0x121)},
             'graphics_move_rows_span_20_': ((4, 6),),
