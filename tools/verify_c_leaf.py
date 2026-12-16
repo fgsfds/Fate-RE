@@ -33693,3 +33693,6 @@ LEAVES['strcat_scan_copy_'] = (0x8582e, 14)
 LEAF_CODE_SLICES['strcat_scan_copy_'] = ('strcat_', 8, 22, 47)
 LEAVES['strcat_copy_pair_'] = (0x85842, 14)
 LEAF_CODE_SLICES['strcat_copy_pair_'] = ('strcat_', 24, 38, 47)
+
+LEAVES['copy_string_pair_'] = (0x85933, 28)
+LEAF_CODE_SLICES['copy_string_pair_'] = ('copy_string_pair_', 0, 28, 28)

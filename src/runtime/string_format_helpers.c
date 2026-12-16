@@ -71,3 +71,38 @@ char *runtime_strcat(char *destination, const char *source)
 {
     return strcat(destination, source);
 }
+
+extern unsigned long copy_from_ax(void);
+#pragma aux copy_from_ax = value [eax] modify exact [];
+extern unsigned long copy_from_dx(void);
+#pragma aux copy_from_dx = value [edx] modify exact [];
+extern void copy_in_ax(unsigned long);
+#pragma aux copy_in_ax = parm [eax] modify exact [];
+extern void copy_in_dx(unsigned long);
+#pragma aux copy_in_dx = parm [edx] modify exact [];
+extern unsigned char copy_in_cl(unsigned char);
+#pragma aux copy_in_cl = parm [cl] value [cl] modify exact [];
+extern unsigned char copy_from_cl(void);
+#pragma aux copy_from_cl = value [cl] modify exact [];
+extern void save_copy_registers(void);
+#pragma aux save_copy_registers = "push ecx" "push eax" modify exact [];
+extern void require_copy_byte(void);
+#pragma aux require_copy_byte = "cmp cl,0" "db 74h,11h" /* marker-rel8 +2,+2 */ modify exact [];
+extern void repeat_copy_pair(void);
+#pragma aux repeat_copy_pair = "cmp cl,0" "db 75h,0e6h" /* marker-rel8 -21,-20 */ modify exact [] aborts;
+
+/* Copy two bytes per iteration. The original epilogue restores EAX and ECX. */
+void copy_string_pair(void);
+#pragma aux copy_string_pair modify exact [eax edx ecx] aborts;
+void copy_string_pair(void)
+{
+    save_copy_registers();
+    copy_in_cl(*(const volatile unsigned char *)copy_from_dx());
+    *(volatile unsigned char *)copy_from_ax() = copy_from_cl();
+    require_copy_byte();
+    copy_in_cl(*(const volatile unsigned char *)(copy_from_dx() + 1));
+    copy_in_dx(copy_from_dx() + 2);
+    *(volatile unsigned char *)(copy_from_ax() + 1) = copy_from_cl();
+    copy_in_ax(copy_from_ax() + 2);
+    repeat_copy_pair();
+}
