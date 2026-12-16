@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13928,
-  "unique_code_bytes": 356984,
+  "routines": 13932,
+  "unique_code_bytes": 357022,
   "le_pointers": 20637,
   "non_routine_code_spans": [
     {
@@ -136674,6 +136674,16 @@
       "le_pointers": 6
     },
     {
+      "symbol": "graphics_vbe_status_setup_",
+      "object": "vberet.obj",
+      "object_sha256": "adbd5ba5e9a7f2b2d21bbacdaca648e849c8f5f10a49c0f12467243fcd4975d5",
+      "sha256": "f06c920ca23f562a691ee47ca37f2c708439a80a3d97b3cace83f665514aacdf",
+      "raw_offset": "0x95e27",
+      "loaded_address": "0x70827",
+      "bytes": 14,
+      "le_pointers": 0
+    },
+    {
       "symbol": "graphics_bank_immediate_",
       "object": "banksh.obj",
       "object_sha256": "47c5c8e00279a38c3fd56a36e1584b61c13722700b4479d61004b0af7ab208e6",
@@ -136721,6 +136731,16 @@
       "raw_offset": "0x95e78",
       "loaded_address": "0x70878",
       "bytes": 12,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "graphics_legacy_mode_compare_",
+      "object": "modechk.obj",
+      "object_sha256": "e476aec5de5cd0746a26c02ba412e0b4cb6a0581bc686d7b979da4b3963da3dc",
+      "sha256": "98c7b7d1216c223f5c45e36e26100267c850306c16c38fb01d68f9661fd1375f",
+      "raw_offset": "0x95e86",
+      "loaded_address": "0x70886",
+      "bytes": 8,
       "le_pointers": 0
     },
     {
@@ -137362,6 +137382,16 @@
       "loaded_address": "0x7121e",
       "bytes": 149,
       "le_pointers": 3
+    },
+    {
+      "symbol": "other_font_entry_frame_",
+      "object": "stdrows.obj",
+      "object_sha256": "dddc76c4546500b436857f1775c3aa60fa70a5906a6e857388d9e461ca1fb060",
+      "sha256": "d38eba95e414e2871ec16a4dddf76839fb4bd82279c2cb96b188b62ae9ddd42f",
+      "raw_offset": "0x968b3",
+      "loaded_address": "0x712b3",
+      "bytes": 8,
+      "le_pointers": 0
     },
     {
       "symbol": "configure_other_text_font_bios_setup_",
@@ -138321,6 +138351,16 @@
       "raw_offset": "0x987be",
       "loaded_address": "0x731be",
       "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "graphics_probe_bios_interrupt_",
+      "object": "modechk.obj",
+      "object_sha256": "e476aec5de5cd0746a26c02ba412e0b4cb6a0581bc686d7b979da4b3963da3dc",
+      "sha256": "7471b42627a94fabfc0946dbf072232ac0ab90ba728a9570a841558b31884dd5",
+      "raw_offset": "0x987d4",
+      "loaded_address": "0x731d4",
+      "bytes": 8,
       "le_pointers": 0
     },
     {

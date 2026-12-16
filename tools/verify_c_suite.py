@@ -8369,11 +8369,16 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['vberet'] = (('set_vbe_mode_retry_', 0),)
 GROUPS['vberet'] = (83, GROUPS['vberet'][1] + ('graphics_legacy_bios_setup_',))
 OBJECT_NAMES['graphics_legacy_bios_setup_'] = 'vberet'
 
+GROUPS['stdrows'] = (3525, GROUPS['stdrows'][1] + ('other_font_entry_frame_',))
+OBJECT_NAMES['other_font_entry_frame_'] = 'stdrows'
+
 GROUPS['modechk'] = (50, (
     *(f'mode_check_span_{i}_' for i in range(6)),
     *(f'mode_check_{part}_{i}_' for i in range(6) for part in ('mask', 'clear')),
     *(f'mode_check_compare_{i}_' for i in (0, 1, 5)),
 ))
+GROUPS['modechk'] = (50, GROUPS['modechk'][1] + ('graphics_probe_bios_interrupt_',))
+OBJECT_NAMES['graphics_probe_bios_interrupt_'] = 'modechk'
 GROUPS['modechk'] = (50, GROUPS['modechk'][1] + tuple(f'graphics_bios_setup_{i}_' for i in range(4)))
 OBJECT_NAMES.update(dict.fromkeys(GROUPS['modechk'][1], 'modechk'))
 COMPILER_GROUP_PUBLIC_LAYOUTS['modechk'] = (('check_extended_mode_', 0),)
@@ -8389,6 +8394,11 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['legbios'] = (('detect_legacy_video_bios_', 0),)
 GROUPS['vgareg'] = (159, tuple(f'vga_register_span_{i}_' for i in range(15)))
 OBJECT_NAMES.update(dict.fromkeys(GROUPS['vgareg'][1], 'vgareg'))
 COMPILER_GROUP_PUBLIC_LAYOUTS['vgareg'] = (('probe_vga_registers_', 0),)
+
+GROUPS['vberet'] = (83, GROUPS['vberet'][1] + ('graphics_vbe_status_setup_',))
+OBJECT_NAMES['graphics_vbe_status_setup_'] = 'vberet'
+GROUPS['modechk'] = (50, GROUPS['modechk'][1] + ('graphics_legacy_mode_compare_',))
+OBJECT_NAMES['graphics_legacy_mode_compare_'] = 'modechk'
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

@@ -34441,6 +34441,19 @@ for _index, (_target, _start, _end) in enumerate(LEGACY_BIOS_SPANS):
 LEAVES['graphics_legacy_bios_setup_'] = (0x95e67, 12)
 LEAF_CODE_SLICES['graphics_legacy_bios_setup_'] = ('set_vbe_mode_retry_', 5, 17, 83)
 
+# Reuse the BIOS interrupt and the text-font entry frame at equivalent sites.
+LEAVES['graphics_probe_bios_interrupt_'] = (0x987d4, 8)
+LEAF_CODE_SLICES['graphics_probe_bios_interrupt_'] = ('check_extended_mode_', 6, 14, 50)
+LEAF_CONTEXT_SHA256['configure_ega_text_font_'] = '1f5153d97957db23290dae96926cbf956c308f3df82c0d1e4794d85089a13dd5'
+LEAVES['other_font_entry_frame_'] = (0x968b3, 8)
+LEAF_CODE_SLICES['other_font_entry_frame_'] = ('configure_ega_text_font_', 0, 8, 149)
+
+# Reuse the VBE status check and the mode comparison in legacy paths.
+LEAVES['graphics_vbe_status_setup_'] = (0x95e27, 14)
+LEAF_CODE_SLICES['graphics_vbe_status_setup_'] = ('set_vbe_mode_retry_', 7, 21, 83)
+LEAVES['graphics_legacy_mode_compare_'] = (0x95e86, 8)
+LEAF_CODE_SLICES['graphics_legacy_mode_compare_'] = ('check_extended_mode_', 35, 43, 50)
+
 # VGA register probe. Port operations are inline, with C control flow.
 LEAF_CONTEXT_SHA256['probe_vga_registers_'] = '80a4d0cd001ef0c81ab567ab4154474c8e4e4f6814046d05178fbf118508bd6c'
 VGA_REGISTER_SPANS = (

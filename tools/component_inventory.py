@@ -63,6 +63,10 @@ def instructions(row, markers):
         # known inline boundaries even when a marker report is not requested.
         inline_by_symbol = {
             'graphics_legacy_bios_setup_': ((6, 12),),
+            'graphics_probe_bios_interrupt_': ((2, 8),),
+            'other_font_entry_frame_': (),
+            'graphics_vbe_status_setup_': ((4, 10),),
+            'graphics_legacy_mode_compare_': (),
             'vga_register_span_0_': (),
             'vga_register_span_1_': ((0, 1),),
             'vga_register_span_2_': (),

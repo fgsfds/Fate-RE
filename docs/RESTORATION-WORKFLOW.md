@@ -126,6 +126,16 @@ An explicit time replaces the default and gap allowance. Partial trials
 follow whole-unit trials. Set expected bytes to zero to defer a source. Edit
 scratch estimates as evidence changes. Recheck ownership after acceptance.
 
+### Find reusable compiler spans
+
+Search fresh C objects for straight-line instruction sequences in retained assembly.
+The results are research leads and require review of register meaning and exact placement.
+The search excludes relocation fields and control-flow instructions.
+
+```powershell
+python tools/find_reusable_code.py work/reference.exe work/restoration-build --source "runtime/graphics*" --target "src/runtime/graphics_*"
+```
+
 ### Bound compiler searches
 
 Use one source family per sweep. Start with the complete function under

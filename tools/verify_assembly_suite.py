@@ -7372,6 +7372,20 @@ _legacy_setup_row = next(row for row in ROUTINES
 _split_assembly_c_slices(_legacy_setup_row[0],
     ((0x70867 - _legacy_setup_row[3], 0x70873 - _legacy_setup_row[3]),), 'legacy_bios_setup')
 
+# Reuse the BIOS interrupt setup and text-font register frame.
+for _source, _lo, _hi, _label in (
+        ('runtime/graphics_adapter_probe.asm', 0x731d4, 0x731dc, 'probe_bios_interrupt'),
+        ('runtime/graphics_text_rows.asm', 0x712b3, 0x712bb, 'other_font_frame')):
+    _row = next(row for row in ROUTINES if row[1] == _source
+                and row[3] <= _lo and _hi <= row[3] + row[4])
+    _split_assembly_c_slices(_row[0], ((_lo - _row[3], _hi - _row[3]),), _label)
+
+for _lo, _hi, _label in ((0x70827, 0x70835, 'vbe_status'),
+                         (0x70886, 0x7088e, 'legacy_compare')):
+    _row = next(row for row in ROUTINES if row[1] == 'runtime/graphics_extended_mode.asm'
+                and row[3] <= _lo and _hi <= row[3] + row[4])
+    _split_assembly_c_slices(_row[0], ((_lo - _row[3], _hi - _row[3]),), _label)
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
