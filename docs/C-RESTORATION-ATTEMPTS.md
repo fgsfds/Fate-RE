@@ -456,6 +456,7 @@ before repeating a matrix.
   scanline-table initialization. Names and types remain speculative; the
   draft is in `work/initialize-video-mode-ghidra/ghidra.log`. A focused 10.5
   probe matched the 18-byte scanline loop and its `ylookup` LE reference;
-  it, the 14-byte zero/pitch/height setup and the 31-byte page count setup are now compiled from C. The BIOS
+  it, the 14-byte zero/pitch/height setup, the 31-byte page count setup and
+  the 54-byte page count clamp and stereo selection now compile from C. The BIOS
   and port-I/O paths remain in assembly.
   A whole-function C trial needs stronger evidence for those paths.

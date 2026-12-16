@@ -2116,6 +2116,7 @@ DATA_OFFSETS.update({
     '_previous_keyboard_vector': 0x7abb4,
     '_software_framebuffer': 0x13ff0,
     '_video_backend': 0x2891db,
+    '_video_page_count': 0x286b78,
     '_red_color_distance': 0x28643c,
     '_blue_color_distance': 0x286640,
     '_green_color_distance': 0x286844,
@@ -32848,7 +32849,12 @@ for _symbol, _raw, _size, _extent, _fixups in (
         ('initialize_video_page_chain_', 0x6fd46, 6, 7, {2: ('_chainstat', False)}),
         ('initialize_video_page_store_', 0x6fd4c, 6, 6, {2: ('_display_page_count', False)}),
         ('initialize_video_page_update_', 0x6fd52, 14, 14, {
-            5: ('_numpages_fate', False), 10: ('_display_page_count', False)})):
+            5: ('_numpages_fate', False), 10: ('_display_page_count', False)}),
+        ('initialize_video_clamp_pages_', 0x6fd60, 32, 32, {
+            3: ('_video_backend', False), 13: ('_video_page_count', False),
+            28: ('_display_page_count', False)}),
+        ('initialize_video_stereo_pages_', 0x6fd80, 22, 22, {
+            3: ('_video_backend', False), 14: ('_display_page_count', False)})):
     LEAVES[_symbol] = (_raw, _size)
     LEAF_CODE_SLICES[_symbol] = (_symbol, 0, _size, _extent)
     LEAF_CONTEXT_FIXUPS[_symbol] = _fixups

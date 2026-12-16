@@ -61,3 +61,25 @@ void initialize_video_page_update(U32 flags)
     if (video_high_byte(flags))
         display_page_count = video_in_eax(numpages_fate);
 }
+
+extern unsigned char video_backend;
+extern S32 video_page_count;
+void initialize_video_clamp_pages(void);
+#pragma aux initialize_video_clamp_pages modify exact [eax] aborts;
+void initialize_video_clamp_pages(void)
+{
+    if (video_in_eax((S32)video_backend) == 1) {
+        S32 pages = video_page_count;
+        if (pages >= 8) pages = 8;
+        display_page_count = video_in_eax(pages);
+    }
+}
+
+
+void initialize_video_stereo_pages(void);
+#pragma aux initialize_video_stereo_pages modify exact [eax] aborts;
+void initialize_video_stereo_pages(void)
+{
+    if (video_in_eax((S32)video_backend) >= 3)
+        display_page_count = 4;
+}
