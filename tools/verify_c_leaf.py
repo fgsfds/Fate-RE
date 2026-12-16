@@ -33489,6 +33489,9 @@ LEAF_CODE_SLICES['address_cga_two_bit_prefix_'] = (
 LEAVES['input_action_keys_2_load_store_'] = (0x534de, 12)
 LEAF_CODE_SLICES['input_action_keys_2_load_store_'] = (
     'collect_input_actions_context_', 0xa2b, 0xa37, 3195)
+LEAVES['input_cursor_turn_delta_prefix_'] = (0x533e1, 10)
+LEAF_CODE_SLICES['input_cursor_turn_delta_prefix_'] = (
+    'collect_input_cursor_context_', 0x936, 0x940, 2412)
 
 
 if __name__ == '__main__':

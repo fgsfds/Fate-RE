@@ -398,8 +398,7 @@ section .retained_10 align=1 vstart=0x2dd48 follows=.retained_9
     times 13 db 0 ; C mouse_turn_delta_lower_clamp_
     jge short .loc_8df
     movsx eax, dx
-    movsx ebx, byte [input_turn]
-    shl eax, 3
+    times 10 db 0 ; C input_cursor_turn_delta_prefix_
     sub ebx, eax
     cmp ebx, -0x80
     jg short .loc_8e4

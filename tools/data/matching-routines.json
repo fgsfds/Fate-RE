@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13579,
-  "unique_code_bytes": 352249,
-  "le_pointers": 20427,
+  "routines": 13580,
+  "unique_code_bytes": 352259,
+  "le_pointers": 20428,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -67512,6 +67512,16 @@
       "loaded_address": "0x2ddcf",
       "bytes": 13,
       "le_pointers": 0
+    },
+    {
+      "symbol": "input_cursor_turn_delta_prefix_",
+      "object": "inpcurs.obj",
+      "object_sha256": "e4f5b45b4988900d873e1b78023754f082cb1e97258bc59176dab3ad4637374d",
+      "sha256": "232bc5f446a541d8c95a2c02b56ae381af973c2cc77f2461b01b4775233fe38f",
+      "raw_offset": "0x533e1",
+      "loaded_address": "0x2dde1",
+      "bytes": 10,
+      "le_pointers": 1
     },
     {
       "symbol": "input_action_selection_0_",

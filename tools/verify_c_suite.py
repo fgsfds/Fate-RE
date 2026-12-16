@@ -979,6 +979,7 @@ VGA_PIXEL_ADDRESS = (
 OBJECT_NAMES.update(dict.fromkeys(VGA_PIXEL_ADDRESS, 'vgapix'))
 OBJECT_NAMES['address_cga_two_bit_prefix_'] = 'vgapix'
 OBJECT_NAMES['input_action_keys_2_load_store_'] = 'inpacts'
+OBJECT_NAMES['input_cursor_turn_delta_prefix_'] = 'inpcurs'
 PLANAR_PIXEL_ADDRESSES = ('address_planar_pixel_320_', 'address_planar_pixel_640_', 'address_two_plane_pixel_')
 OBJECT_NAMES.update(dict.fromkeys(PLANAR_PIXEL_ADDRESSES, 'plan320'))
 GRAPHICS_DOS_BUFFER = (
