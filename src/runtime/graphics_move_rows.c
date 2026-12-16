@@ -36,6 +36,8 @@ typedef struct RowDevice {
     Draw *draw;
     Capture *capture;
 } RowDevice;
+extern RowDevice *device_in_register(RowDevice *);
+#pragma aux device_in_register = "" parm [edi] value [edi] modify exact [];
 
 
 typedef struct RowFrame {
@@ -54,8 +56,9 @@ void move_graphics_rows(int source, int destination, int step, int count,
                         int first_column, int last_column)
 {
     volatile RowFrame frame;
-    int bytes;
-    frame.width = last_column - first_column + 1;
+    int bytes, column, width;
+    width = last_column - first_column + 1;
+    frame.width = width;
     bytes = (measure_row((short)frame.width) + 3) & ~3;
     if (current_stack_pointer() - graphics_stack_limit() - (short)bytes <= 0x100) {
         graphics_error = -5;
@@ -69,13 +72,14 @@ void move_graphics_rows(int source, int destination, int step, int count,
     frame.draw = frame.device->draw;
     frame.pixels = (short)bytes / graphics_colors;
     while ((short)count != 0) {
-        frame.first_column = (short)first_column;
+        column = (short)first_column;
+        frame.first_column = column;
         frame.data_segment = data_selector();
-        frame.device->locate(frame.first_column, (short)source, 0);
+        device_in_register(frame.device)->locate(column, (short)source, 0);
         frame.width_copy = (short)frame.width;
         set_extra_selector(frame.data_segment);
         frame.capture(pixel_address, pixel_bit_offset, 0, frame.width_copy, frame.buffer);
-        frame.device->locate(frame.first_column, (short)destination, 0);
+        frame.device->locate(column, (short)destination, 0);
         set_extra_selector(pixel_selector);
         frame.draw(frame.buffer, (int)pixel_bit_offset << 8, frame.pixels, pixel_address);
         --count;

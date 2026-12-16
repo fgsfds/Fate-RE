@@ -102,7 +102,8 @@ def instructions(row, markers):
             'held_sprite_entry_type_cursor_gate': (),
             'cga_two_bit_mask_rotate_': ((0, 7),),
             'graphics_span_load_screen_': ((0, 6),),
-            **{f'graphics_move_rows_span_{n:x}_': () for n in (0, 0xb, 0x3a, 0x4a, 0x54, 0x5e, 0x6e, 0x87, 0xd3, 0x108, 0x111, 0x121)},
+            **{f'graphics_move_rows_span_{n:x}_': () for n in (0, 0x4a, 0x54, 0x5e, 0x6e, 0xab, 0xd3, 0x108, 0x121)},
+            'graphics_move_rows_span_20_': ((4, 6),),
         }
         spans = inline_by_symbol.get(row['symbol'])
         if spans is None:

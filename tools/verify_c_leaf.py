@@ -34222,23 +34222,24 @@ for _name, _target, _start, _size in (
     LEAVES[_name] = (0x97264 + _target, _size)
     LEAF_CODE_SLICES[_name] = ('draw_clipped_patterned_line_', _start, _start + _size, 176)
 
+
 # Graphics row mover, with the device callbacks cached in the original frame.
 FUNCTION_ADDRESSES['graphics_stack_limit_'] = 0x71b86
 DATA_OFFSETS.update(_graphics_colors=0x289206, _video_device=0x289212)
-GRAPHICS_MOVE_ROWS_SPANS = ((0, 0, 10), (11, 12, 10), (58, 61, 11), (74, 32, 5), (84, 86, 10), (94, 97, 16), (110, 116, 15), (135, 141, 6), (211, 219, 10), (264, 267, 6), (273, 274, 6), (289, 290, 16))
+GRAPHICS_MOVE_ROWS_SPANS = ((0, 0, 21), (32, 34, 42), (74, 31, 5), (84, 85, 10), (94, 96, 16), (110, 115, 36), (171, 184, 7), (211, 219, 7), (264, 266, 15), (289, 291, 16))
 SMALL_MODEL_DATA_REFERENCES['move_graphics_rows_'] = {
-    66: ('_graphics_error', bytes.fromhex('66c705')),
-    106: ('_video_device', bytes.fromhex('a1')),
-    137: ('_graphics_colors', bytes.fromhex('0fbf1d')),
+    65: ('_graphics_error', bytes.fromhex('66c705')),
+    105: ('_video_device', bytes.fromhex('a1')),
+    136: ('_graphics_colors', bytes.fromhex('0fbf1d')),
     208: ('_pixel_bit_offset', bytes.fromhex('0fbf15')),
     213: ('_pixel_address', bytes.fromhex('a1')),
-    239: ('_pixel_selector', bytes.fromhex('66a1')),
-    247: ('_pixel_address', bytes.fromhex('8b3d')),
-    257: ('_pixel_bit_offset', bytes.fromhex('0fbf15')),
+    238: ('_pixel_selector', bytes.fromhex('66a1')),
+    246: ('_pixel_address', bytes.fromhex('8b3d')),
+    256: ('_pixel_bit_offset', bytes.fromhex('0fbf15')),
 }
-LEAF_CONTEXT_SHA256['move_graphics_rows_'] = '68039d047a4b194557a013dcab8efa6ed356e143a5f34ca8c44ee8f3ef18b171'
+LEAF_CONTEXT_SHA256['move_graphics_rows_'] = '4b82d4fe5f2f8a3f15c4f73832c5f13c0af41d4eed8e65e99a7093dba28a5c3d'
 for _target, _compiler, _length in GRAPHICS_MOVE_ROWS_SPANS:
     _symbol = f'graphics_move_rows_span_{_target:x}_'
     LEAVES[_symbol] = (0x94d96 + _target, _length)
     LEAF_CODE_SLICES[_symbol] = ('move_graphics_rows_', _compiler,
-                                 _compiler + _length, 306)
+                                 _compiler + _length, 307)

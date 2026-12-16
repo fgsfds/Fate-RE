@@ -16,7 +16,7 @@ s,p,n,_,fix=v.parsed_leaf_object(args.object.read_bytes())
 v.FUNCTION_ADDRESSES['graphics_stack_limit_']=0x71b86
 v.DATA_OFFSETS.update(_graphics_colors=0x289206, _video_device=0x289212)
 code=bytearray(s[1]['data']); CODE=0x100000
-assert len(code)==306 and hashlib.sha256(code).hexdigest()=='68039d047a4b194557a013dcab8efa6ed356e143a5f34ca8c44ee8f3ef18b171'
+assert len(code)==307 and hashlib.sha256(code).hexdigest()=='4b82d4fe5f2f8a3f15c4f73832c5f13c0af41d4eed8e65e99a7093dba28a5c3d'
 for f in fix:
  name=n[f.target[1]]
  target=(v.FUNCTION_ADDRESSES if f.relative else v.DATA_OFFSETS)[name]
@@ -25,7 +25,7 @@ for f in fix:
 STACK,STOP,GDT,DEVICE,VIDEO=0x500800,0x3ff000,0x400000,0x220000,0x300000
 LOCATE,DRAW,CAPTURE=0x120000,0x120100,0x120200
 ARGS=(r.UC_X86_REG_EAX,r.UC_X86_REG_EDX,r.UC_X86_REG_EBX,r.UC_X86_REG_ECX)
-def run(entry,case):
+def run(entry,case,limit=0x2000):
  source,dest,step,count,left,right,planes=case
  u=Uc(UC_ARCH_X86,UC_MODE_32); u.mem_map(0,0x600000)
  u.mem_write(0,image[0x25600:0x25600+0x80000]); u.mem_write(CODE,bytes(code))
@@ -57,7 +57,7 @@ def run(entry,case):
   name=funcs[addr]; a,d,b,c=(cpu.reg_read(reg) for reg in ARGS)
   result=None
   if name=='measure': result=((width+7)//8)*planes
-  elif name=='limit': result=STACK-0x2000
+  elif name=='limit': result=STACK-limit
   elif name=='action':
    old=read(glob('_drawing_action'),'<H'); calls.append((name,a&65535,old))
    put(glob('_drawing_action'),'<H',{4:1,1:2,0:3}.get(a&65535,0)); result=old
@@ -94,4 +94,8 @@ cases=[(s,d,step,count,l,l+w-1,p) for s,d,step in ((0,10,1),(10,0,-1),(1,1,1))
 for case in cases:
  a,b=run(0x6f796,case),run(CODE,case)
  assert a==b,(case,a[0],b[0])
-print('PASS:',len(cases),'graphics row comparisons')
+for case in cases[::9]:
+ for limit in (300, 330, 350, 400):
+  a,b=run(0x6f796,case,limit),run(CODE,case,limit)
+  assert a==b,(case,limit,a[0],b[0])
+print('PASS:',len(cases)+len(cases[::9])*4,'graphics row comparisons')

@@ -8343,7 +8343,7 @@ GROUPS['gclipwr'] = (176, ('clip_line_entry_', 'clip_line_local_', 'clip_line_ca
 OBJECT_NAMES.update(dict.fromkeys(GROUPS['gclipwr'][1], 'gclipwr'))
 COMPILER_GROUP_PUBLIC_LAYOUTS['gclipwr'] = (('draw_clipped_patterned_line_', 0),)
 
-GROUPS['growmov'] = (306, ('graphics_move_rows_span_0_', 'graphics_move_rows_span_b_', 'graphics_move_rows_span_3a_', 'graphics_move_rows_span_4a_', 'graphics_move_rows_span_54_', 'graphics_move_rows_span_5e_', 'graphics_move_rows_span_6e_', 'graphics_move_rows_span_87_', 'graphics_move_rows_span_d3_', 'graphics_move_rows_span_108_', 'graphics_move_rows_span_111_', 'graphics_move_rows_span_121_'))
+GROUPS['growmov'] = (307, ('graphics_move_rows_span_0_', 'graphics_move_rows_span_20_', 'graphics_move_rows_span_4a_', 'graphics_move_rows_span_54_', 'graphics_move_rows_span_5e_', 'graphics_move_rows_span_6e_', 'graphics_move_rows_span_ab_', 'graphics_move_rows_span_d3_', 'graphics_move_rows_span_108_', 'graphics_move_rows_span_121_'))
 OBJECT_NAMES.update(dict.fromkeys(GROUPS['growmov'][1], 'growmov'))
 COMPILER_GROUP_PUBLIC_LAYOUTS['growmov'] = (('move_graphics_rows_', 0),)
 
