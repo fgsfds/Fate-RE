@@ -34600,3 +34600,10 @@ LEAVES['capture_interleaved_part_2_'] = (0x97a56, 3)
 LEAF_CODE_SLICES['capture_interleaved_part_2_'] = ('capture_interleaved_planes_', 56, 59, 70)
 LEAVES['capture_interleaved_part_3_'] = (0x97a5b, 3)
 LEAF_CODE_SLICES['capture_interleaved_part_3_'] = ('capture_interleaved_planes_', 67, 70, 70)
+
+# Partial planar span mask. The original AND supplies the branch flags.
+LEAF_CONTEXT_SHA256['finish_planar_span_'] = 'eb506e4b815121d3ebe2a499632d8237d68508cd5da75e7dc13496877c86b5a4'
+LEAVES['planar_finish_part_0_'] = (0x97b27, 3)
+LEAF_CODE_SLICES['planar_finish_part_0_'] = ('finish_planar_span_', 0, 3, 25)
+LEAVES['planar_finish_part_1_'] = (0x97b2a, 20)
+LEAF_CODE_SLICES['planar_finish_part_1_'] = ('finish_planar_span_', 5, 25, 25)

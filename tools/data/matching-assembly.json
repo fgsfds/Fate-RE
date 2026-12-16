@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 3697,
-  "unique_code_bytes": 57270,
+  "unique_code_bytes": 57247,
   "le_pointers": 1912,
   "non_routine_code_spans": [
     {
@@ -5193,18 +5193,6 @@
       "public_entry": "0x7240b",
       "binary_offset": 364,
       "le_pointers": 0
-    },
-    {
-      "symbol": "draw_planar_span",
-      "source": "src/runtime/graphics_planar_capture.asm",
-      "binary": "graphics_planar_capture.bin",
-      "sha256": "6bb57278f2d5c4004fb36b64c586a51b43b3805d71137f5e4dc3c8b7da107d18",
-      "bytes": 113,
-      "raw_offset": "0x97acd",
-      "loaded_address": "0x724cd",
-      "public_entry": "0x724cd",
-      "binary_offset": 171,
-      "le_pointers": 2
     },
     {
       "symbol": "draw_patterned_planar_span",
@@ -46017,6 +46005,18 @@
       "public_entry": "0x72459",
       "binary_offset": 55,
       "le_pointers": 0
+    },
+    {
+      "symbol": "draw_planar_span_finish_retained_0",
+      "source": "src/runtime/graphics_planar_capture.asm",
+      "binary": "graphics_planar_capture.bin",
+      "sha256": "faff61f1b522229e5c5943d6f1a4bffb7ebaeda26e05f2c2ffc48e57408e4e0f",
+      "bytes": 90,
+      "raw_offset": "0x97acd",
+      "loaded_address": "0x724cd",
+      "public_entry": "0x724cd",
+      "binary_offset": 171,
+      "le_pointers": 2
     }
   ]
 }

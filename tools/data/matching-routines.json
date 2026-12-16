@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13975,
-  "unique_code_bytes": 357369,
+  "routines": 13977,
+  "unique_code_bytes": 357392,
   "le_pointers": 20637,
   "non_routine_code_spans": [
     {
@@ -138261,6 +138261,26 @@
       "raw_offset": "0x97aca",
       "loaded_address": "0x724ca",
       "bytes": 3,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "planar_finish_part_0_",
+      "object": "planfin.obj",
+      "object_sha256": "08cb0ffe516541f507ccade980139cf7bf637e2520436661730ba15d6d4add10",
+      "sha256": "94af9763988a7fdb773760f3976aedd833f05b1214f4bdf41c596251909cfd6c",
+      "raw_offset": "0x97b27",
+      "loaded_address": "0x72527",
+      "bytes": 3,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "planar_finish_part_1_",
+      "object": "planfin.obj",
+      "object_sha256": "08cb0ffe516541f507ccade980139cf7bf637e2520436661730ba15d6d4add10",
+      "sha256": "5de8916a7fdc1d58717063a1f594fa21ce473e58659dfacfaa4ace017931b592",
+      "raw_offset": "0x97b2a",
+      "loaded_address": "0x7252a",
+      "bytes": 20,
       "le_pointers": 0
     },
     {

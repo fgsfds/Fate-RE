@@ -20,7 +20,7 @@ ATTR_END = '<!-- code-attribution:end -->'
 # DOS memory result conversion and heap limit check add 19 inline bytes.
 # Packed pixel readers use 10 inline bytes for segment loads and XOR encoding.
 # Packed blit wrappers use 16 inline bytes for register and segment handling.
-INLINE_BYTES = 19440
+INLINE_BYTES = 19455
 UNATTRIBUTED_BYTES = 1388
 SWITCH_TABLE_BYTES = 24
 

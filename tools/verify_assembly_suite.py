@@ -7435,6 +7435,7 @@ _split_assembly_c_slices('capture_four_planes', ((0, 11), (11, 16), (16, 18), (2
 _split_assembly_c_slices('prepare_planar_capture', ((0, 18),), 'prepare')
 _split_assembly_c_slices('capture_plane', ((0, 3), (7, 20), (22, 41), (43, 46)), 'plane')
 _split_assembly_c_slices('capture_interleaved_planes', ((0, 9), (9, 48), (52, 55), (57, 60)), 'interleaved')
+_split_assembly_c_slices('draw_planar_span', ((0x5a, 0x5d), (0x5d, 0x71)), 'finish')
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
