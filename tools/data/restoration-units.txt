@@ -1140,3 +1140,7 @@ runtime/graphics_packed_read pkread /4r /s /or /bt=dos
 runtime/graphics_blit_wrappers blitwrap /4r /s /or /bt=dos
 
 runtime/graphics_mode_masks gfxmask
+runtime/graphics_adapter_classes gfxclass
+runtime/graphics_ega_palette gfxpal
+runtime/graphics_fill_defaults gfxflt
+runtime/graphics_coordinate_defaults gfxcoord

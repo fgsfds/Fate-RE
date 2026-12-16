@@ -11,6 +11,8 @@ the earlier assembly reconstruction.
 
 ## Restoration progress
 
+The adapter classes, palette, fill patterns and coordinate defaults now come from 209 verified C DATA bytes.
+
 The two packed blit wrappers now compile from C with verified calls and explicit segment handling.
 
 The packed-pixel readers now use C for count normalization and masking, with ten inline bytes for segment loads and exact XOR encoding.

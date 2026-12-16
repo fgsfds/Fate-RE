@@ -17,18 +17,6 @@ def verify(exe, directory, binaries):
     from verify_startup_strings import verify as strings_verify
     if hashlib.sha256(exe).hexdigest() != TARGET_SHA256:
         raise ValueError('Unknown FATE.EXE')
-    # The adapter masks are ordinary initialized C data with no relocations.
-    from match_objects import read_object
-    from omf_fixups import read_fixups
-    mask_blob = (directory/'gfxmask.obj').read_bytes()
-    mask_segments, mask_publics = read_object(mask_blob)
-    masks = [(i, bytes(s['data'])) for i, s in enumerate(mask_segments)
-             if s and s['cls'] == 'DATA' and s['data']]
-    if len(masks) != 1 or len(masks[0][1]) != 72 or read_fixups(mask_blob):
-        raise ValueError('Graphics adapter masks object layout differs')
-    mask_segment, mask_data = masks[0]
-    if (mask_segment, 0, '_adapter_mode_masks') not in mask_publics:
-        raise ValueError('Graphics adapter masks public differs')
     cache = cache_verify(exe, (directory/'cacheunt.obj').read_bytes())
     defaults = defaults_verify(exe, (directory/'netdefs.obj').read_bytes())
     handler = handler_verify(exe, (binaries/'realcom.bin').read_bytes())
@@ -99,13 +87,36 @@ def verify(exe, directory, binaries):
     from check_start_hook import image
     loaded = image(exe)
     pointers = read_le_fixups(exe)['pointers']
-    if (mask_data != exe[0xb4f5c:0xb4f5c+72]
-            or mask_data != loaded[0x9995c:0x9995c+72]
-            or any(0x9995c <= site < 0x9995c+72 for site in pointers)):
-        raise ValueError('Graphics adapter masks DATA differs')
-    rows.append(dict(kind='graphics adapter mode masks', object='gfxmask.obj',
-                     object_sha256=hashlib.sha256(mask_blob).hexdigest(), bytes=72,
-                     raw_offset='0xb4f5c', ds_offset='0x1995c'))
+    # These C tables have no pointer fields. Check each public and the loaded bytes.
+    from match_objects import read_object
+    from omf_fixups import read_fixups
+    for kind, name, raw, ds, size, publics in (
+        ('graphics adapter mode masks', 'gfxmask', 0xb4f5c, 0x1995c, 72,
+         (('_adapter_mode_masks', 0),)),
+        ('graphics adapter classes and memory sizes', 'gfxclass', 0xb231c, 0x16d1c, 88,
+         (('_adapter_class_table', 0), ('_monitor_class_table', 36), ('_video_memory_table', 72))),
+        ('graphics EGA palette tables', 'gfxpal', 0xb298c, 0x1738c, 68,
+         (('_ega_component_bits', 0), ('_legacy_rgb_palette', 4))),
+        ('graphics fill pattern defaults', 'gfxflt', 0xb2284, 0x16c84, 19,
+         (('_graphics_fill_defaults', 0),)),
+        ('graphics coordinate defaults', 'gfxcoord', 0xb22d5, 0x16cd5, 34,
+         (('_graphics_coordinate_defaults', 0),)),
+    ):
+        blob = (directory/(name+'.obj')).read_bytes()
+        segments, actual_publics = read_object(blob)
+        data = [(i, bytes(seg['data'])) for i, seg in enumerate(segments)
+                if seg and seg['cls'] == 'DATA' and seg['data']]
+        if len(data) != 1 or len(data[0][1]) != size or read_fixups(blob):
+            raise ValueError(f'{kind} object layout differs')
+        segment, payload = data[0]
+        if tuple((public, offset) for seg, offset, public in actual_publics if seg == segment) != publics:
+            raise ValueError(f'{kind} public layout differs')
+        address = 0x80000 + ds
+        if (payload != exe[raw:raw+size] or payload != loaded[address:address+size]
+                or any(address <= site < address+size for site in pointers)):
+            raise ValueError(f'{kind} DATA differs')
+        rows.append(dict(kind=kind, object=name+'.obj', object_sha256=hashlib.sha256(blob).hexdigest(),
+                         bytes=size, raw_offset=hex(raw), ds_offset=hex(ds)))
     for kind, binary, raw, ds, size in (
         ('level modification and status strings', 'level_modification_strings.bin', 0x9b658, 0x58, 160),
         ('save game file and status strings', 'save_game_strings.bin', 0x9bbdc, 0x5dc, 63),
@@ -162,11 +173,7 @@ def verify(exe, directory, binaries):
         ('graphics two-plane color map', 'graphics_two_plane_colors.bin', 0xb24c4, 0x16ec4, 4),
         ('planar graphics logical operation bits', 'graphics_planar_actions.bin', 0xb24c0, 0x16ec0, 4),
         ('Hercules CRT timing registers', 'graphics_hercules_crtc.bin', 0xb2464, 0x16e64, 12),
-        ('graphics adapter classes and memory sizes', 'graphics_adapter_classes.bin', 0xb231c, 0x16d1c, 88),
-        ('graphics fill pattern defaults', 'graphics_fill_defaults.bin', 0xb2284, 0x16c84, 19),
-        ('graphics EGA palette tables', 'graphics_ega_palette.bin', 0xb298c, 0x1738c, 68),
         ('graphics adapter ROM signatures', 'graphics_rom_signatures.bin', 0x9d4fc, 0x1efc, 27),
-        ('graphics coordinate defaults', 'graphics_coordinate_defaults.bin', 0xb22d5, 0x16cd5, 34),
         ('HMI detector filename', 'audio_detector_filename.bin', 0x9d4f0, 0x1ef0, 11),
         ('HMI driver filename', 'audio_driver_filename.bin', 0x9d480, 0x1e80, 11),
         ('delimiter bit masks', 'delimiter_bit_masks.bin', 0x9d624, 0x2024, 8),

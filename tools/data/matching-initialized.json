@@ -618,25 +618,25 @@
     },
     {
       "kind": "graphics adapter classes and memory sizes",
-      "binary": "graphics_adapter_classes.bin",
+      "object": "gfxclass.obj",
+      "object_sha256": "590611fdcf909455d922405a85e3a9067feb6129d66a77ee1b8b448466b71983",
       "bytes": 88,
-      "payload_sha256": "5ca5101e61efe24e016866318c2e9ebeb168c8f072f3d2abb3b95c7ffafc1806",
       "raw_offset": "0xb231c",
       "ds_offset": "0x16d1c"
     },
     {
       "kind": "graphics fill pattern defaults",
-      "binary": "graphics_fill_defaults.bin",
+      "object": "gfxflt.obj",
+      "object_sha256": "4d9a507e666d8a1aad2b2c7b84a886c9d6adf00e9f2e10a6ee38d98a8a1c84ca",
       "bytes": 19,
-      "payload_sha256": "c098e439b92722515cd9ff8953f2e4a4f06eddfd691d0c5480df47171dc9fb52",
       "raw_offset": "0xb2284",
       "ds_offset": "0x16c84"
     },
     {
       "kind": "graphics EGA palette tables",
-      "binary": "graphics_ega_palette.bin",
+      "object": "gfxpal.obj",
+      "object_sha256": "b8d74f4f082d4ad31eeb70a74b1f9bad0db3ea86a71a2b80572d05dbcdadc84f",
       "bytes": 68,
-      "payload_sha256": "85e17d96b2100dbe00c4f21d2952296038e0eb47d0206e1640759e3cf26728d0",
       "raw_offset": "0xb298c",
       "ds_offset": "0x1738c"
     },
@@ -658,9 +658,9 @@
     },
     {
       "kind": "graphics coordinate defaults",
-      "binary": "graphics_coordinate_defaults.bin",
+      "object": "gfxcoord.obj",
+      "object_sha256": "3e0022fae6b36c78275c89d224cbbb9c0eb6b0d3bebf6758f5c59ba962f91c0b",
       "bytes": 34,
-      "payload_sha256": "06657f8122bd837476c1be8904773eae6d3cd35f706ebdcca1e8f485959cfb05",
       "raw_offset": "0xb22d5",
       "ds_offset": "0x16cd5"
     },
