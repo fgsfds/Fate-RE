@@ -7193,6 +7193,9 @@ _split_assembly_c_slices(
     ((0xb, 0x17),), 'load_row_copy')
 _split_assembly_c_slices('move_text_rows_suffix', ((0, 14),), 'advance_row_copy')
 
+_split_assembly_c_slices('scroll_text_retained_0', ((0, 4),), 'save_registers')
+_split_assembly_c_slices('scroll_text_retained_1c1', ((1, 6),), 'restore_registers')
+
 _split_assembly_c_slices('draw_text_character_text_buffer_retained_suffix',
     ((0x68, 0x7c), (0x84, 0x92)), 'bitmap_font',
     {0x6c: 0x97ec4, 0x85: 0x98b5c})

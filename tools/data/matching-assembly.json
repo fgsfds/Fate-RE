@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 3607,
-  "unique_code_bytes": 59636,
+  "unique_code_bytes": 59627,
   "le_pointers": 1996,
   "non_routine_code_spans": [
     {
@@ -42491,18 +42491,6 @@
       "le_pointers": 0
     },
     {
-      "symbol": "scroll_text_retained_0",
-      "source": "src/runtime/graphics_text_scroll.asm",
-      "binary": "graphics_text_scroll.bin",
-      "sha256": "bb3ca9998f7624ed9f284a788b9c8abfec304b6b89b77ebe1776559604c9a987",
-      "bytes": 45,
-      "raw_offset": "0x94bcf",
-      "loaded_address": "0x6f5cf",
-      "public_entry": "0x6f5cf",
-      "binary_offset": 291,
-      "le_pointers": 3
-    },
-    {
       "symbol": "scroll_text_retained_8a",
       "source": "src/runtime/graphics_text_scroll.asm",
       "binary": "graphics_text_scroll.bin",
@@ -42548,18 +42536,6 @@
       "loaded_address": "0x6f712",
       "public_entry": "0x6f712",
       "binary_offset": 614,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "scroll_text_retained_1c1",
-      "source": "src/runtime/graphics_text_scroll.asm",
-      "binary": "graphics_text_scroll.bin",
-      "sha256": "0488d06b31fc4e6e52f9e400c94ead43b0ebe94d902f47cab4c51cbf59946c54",
-      "bytes": 6,
-      "raw_offset": "0x94d90",
-      "loaded_address": "0x6f790",
-      "public_entry": "0x6f790",
-      "binary_offset": 740,
       "le_pointers": 0
     },
     {
@@ -44876,6 +44852,30 @@
       "loaded_address": "0x6f9a7",
       "public_entry": "0x6f9a7",
       "binary_offset": 529,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "scroll_text_retained_0_save_registers_retained_suffix",
+      "source": "src/runtime/graphics_text_scroll.asm",
+      "binary": "graphics_text_scroll.bin",
+      "sha256": "b731c77edbc53056600e646d529f28810353a7faa882db72dae32ffffb09ddec",
+      "bytes": 41,
+      "raw_offset": "0x94bd3",
+      "loaded_address": "0x6f5d3",
+      "public_entry": "0x6f5d3",
+      "binary_offset": 295,
+      "le_pointers": 3
+    },
+    {
+      "symbol": "scroll_text_retained_1c1_restore_registers_retained_0",
+      "source": "src/runtime/graphics_text_scroll.asm",
+      "binary": "graphics_text_scroll.bin",
+      "sha256": "4fb733bedb74fec8d65bedf056b935189a289e928b3302bec38a281814de523a",
+      "bytes": 1,
+      "raw_offset": "0x94d90",
+      "loaded_address": "0x6f790",
+      "public_entry": "0x6f790",
+      "binary_offset": 740,
       "le_pointers": 0
     },
     {

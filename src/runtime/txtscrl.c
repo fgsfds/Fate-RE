@@ -306,3 +306,58 @@ void advance_text_row_copy(void)
     frame[-7] += scroll_eax_value();
     scroll_ebx_arg(scroll_ebx_value() + scroll_eax_value());
 }
+
+/* Scroll the active text window in character or pixel coordinates. */
+extern unsigned char graphics_active;
+extern void move_window_text_rows(long, long, long, long, long, long);
+#pragma aux move_window_text_rows "move_text_rows_" parm [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
+extern void move_window_graphics_rows(long, long, long, long, long, long);
+#pragma aux move_window_graphics_rows "move_graphics_rows_" parm [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
+extern void clear_window_text(long, long, long, long);
+#pragma aux clear_window_text "clear_text_region_" parm [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
+extern void clear_window_graphics(long, long, long, long);
+#pragma aux clear_window_graphics "clear_graphics_region_" parm [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
+void scroll_text_window(long direction, long count);
+#pragma aux scroll_text_window parm [eax] [edx] modify exact [eax edx];
+void scroll_text_window(long direction, long count)
+{
+    long top, bottom, left, right, rows;
+    int down = (short)direction == 2;
+    if (graphics_active) {
+        long cell_height = (long)pixel_height / text_rows;
+        long cell_width = (long)pixel_width / text_columns;
+        top = text_window_top * cell_height;
+        bottom = text_window_bottom * cell_height + cell_height - 1;
+        left = text_window_left * cell_width;
+        right = text_window_right * cell_width + cell_width - 1;
+        count *= cell_height;
+        rows = bottom - top + 1;
+        if ((short)count != 0) {
+            if (down)
+                move_window_graphics_rows(bottom - count, bottom, -1, rows - count, left, right);
+            else
+                move_window_graphics_rows(top + count, top, 1, rows - count, left, right);
+        }
+        if (down)
+            clear_window_graphics(left, top, right, top + count - 1);
+        else
+            clear_window_graphics(left, bottom - count + 1, right, bottom);
+    } else {
+        top = text_window_top;
+        bottom = text_window_bottom;
+        left = text_window_left;
+        right = text_window_right;
+        count = (short)count;
+        rows = bottom - top + 1;
+        if (count != 0) {
+            if (down)
+                move_window_text_rows(bottom - count, bottom, -1, rows - count, left, right);
+            else
+                move_window_text_rows(top + count, top, 1, rows - count, left, right);
+        }
+        if (down)
+            clear_window_text(top, left, top + count - 1, right);
+        else
+            clear_window_text(bottom - count + 1, left, bottom, right);
+    }
+}

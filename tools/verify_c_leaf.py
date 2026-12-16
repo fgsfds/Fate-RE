@@ -34038,3 +34038,11 @@ for _symbol, _raw, _start, _end in (
         ('center_bitmap_glyph_coordinates_', 0x95096, 0x27, 0x35)):
     LEAVES[_symbol] = (_raw, _end - _start)
     LEAF_CODE_SLICES[_symbol] = ('prepare_bitmap_glyph_position_', _start, _end, 53)
+
+# Only the register saves and restores currently match the linked scroll code.
+LEAF_CONTEXT_SHA256['scroll_text_window_'] = 'dfb18a59595d04b371b36adb88ef93e71832ad1b40569c377fae9d70de0ddd99'
+for _name, _raw, _start, _end in (
+        ('scroll_window_save_registers_', 0x94bcf, 0, 4),
+        ('scroll_window_restore_registers_', 0x94d91, 0x1a0, 0x1a5)):
+    LEAVES[_name] = (_raw, _end - _start)
+    LEAF_CODE_SLICES[_name] = ('scroll_text_window_', _start, _end, 421)
