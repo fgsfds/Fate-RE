@@ -6664,7 +6664,7 @@ GROUPS = {
     'heapul': (257, NEAR_HEAP_BOOKKEEPING),
     'heaprsz': (259, NEAR_HEAP_RESIZE),
     'heapall': (721, NEAR_HEAP_ALLOCATE),
-    'heapgrow': (309, NEAR_HEAP_GROWTH),
+    'heapgrow': (334, NEAR_HEAP_GROWTH),
     'dosbin': (101, DOS_BINARY_MODE),
     'dosacc': (59, DOS_ACCESS),
     'timerirq': (158, TIMER_IRQ_MASK),
@@ -8245,9 +8245,9 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['txtout'] = (('newline_column_', 0), ('text_newlin
 # Validate the full compiler public layout independently of credited slices.
 COMPILER_GROUP_PUBLIC_LAYOUTS['heapgrow'] = tuple(
     (symbol, sum(LEAVES[s][1] for s in NEAR_HEAP_GROWTH[:i]))
-    for i, symbol in enumerate(NEAR_HEAP_GROWTH)) + (('initialize_new_heap_region_', 286),)
+    for i, symbol in enumerate(NEAR_HEAP_GROWTH)) + (('initialize_new_heap_region_', 286), ('is_contiguous_heap_region_', 309),)
 
-OBJECT_NAMES.update(dict.fromkeys(('new_heap_request_load_', 'new_heap_link_'), 'heapgrow'))
+OBJECT_NAMES.update(dict.fromkeys(('new_heap_request_load_', 'new_heap_link_', 'heap_region_test_', 'heap_region_compare_'), 'heapgrow'))
 OBJECT_NAMES['sopen_default_mode_'] = 'openflag'
 OBJECT_NAMES['read_mode_error_'] = 'iomode'
 OBJECT_NAMES.update(dict.fromkeys(('heap_region_limit_', 'heap_region_rover_', 'heap_region_head_', 'try_near_heap_region_', 'finish_heap_search_', 'align_heap_request_lea_', 'clear_heap_search_state_', 'heap_request_guard_', 'heap_request_zero_'), 'heapall'))

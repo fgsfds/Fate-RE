@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3540,
-  "unique_code_bytes": 60651,
+  "routines": 3542,
+  "unique_code_bytes": 60640,
   "le_pointers": 2029,
   "non_routine_code_spans": [
     {
@@ -44099,18 +44099,6 @@
       "le_pointers": 0
     },
     {
-      "symbol": "expand_dgroup_retained_b3",
-      "source": "src/runtime/near_heap_growth.asm",
-      "binary": "near_heap_growth.bin",
-      "sha256": "0fc61b75435f5716f438964013f93ff42058fc620c8692de2780441d268226fb",
-      "bytes": 48,
-      "raw_offset": "0x8abe8",
-      "loaded_address": "0x655e8",
-      "public_entry": "0x655e8",
-      "binary_offset": 354,
-      "le_pointers": 1
-    },
-    {
       "symbol": "expand_dgroup_retained_13b",
       "source": "src/runtime/near_heap_growth.asm",
       "binary": "near_heap_growth.bin",
@@ -44120,6 +44108,42 @@
       "loaded_address": "0x65670",
       "public_entry": "0x65670",
       "binary_offset": 490,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "expand_dgroup_retained_b3_region_compare_retained_0",
+      "source": "src/runtime/near_heap_growth.asm",
+      "binary": "near_heap_growth.bin",
+      "sha256": "514c8e31b1abddbe23b133e2552afde9d615cfd3d5a7832ded324371c34054fe",
+      "bytes": 33,
+      "raw_offset": "0x8abe8",
+      "loaded_address": "0x655e8",
+      "public_entry": "0x655e8",
+      "binary_offset": 354,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "expand_dgroup_retained_b3_region_compare_retained_1",
+      "source": "src/runtime/near_heap_growth.asm",
+      "binary": "near_heap_growth.bin",
+      "sha256": "cf8ada1bf4e53490510a9d5f05fbe01be89db154a72cdf8e44d437ea1208733e",
+      "bytes": 2,
+      "raw_offset": "0x8ac0b",
+      "loaded_address": "0x6560b",
+      "public_entry": "0x6560b",
+      "binary_offset": 389,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "expand_dgroup_retained_b3_region_compare_retained_suffix",
+      "source": "src/runtime/near_heap_growth.asm",
+      "binary": "near_heap_growth.bin",
+      "sha256": "402768e351f47d5d0382aa2d1a8238064090b926bf24a6bdc4c1f65fb3eef96d",
+      "bytes": 2,
+      "raw_offset": "0x8ac16",
+      "loaded_address": "0x65616",
+      "public_entry": "0x65616",
+      "binary_offset": 400,
       "le_pointers": 0
     },
     {

@@ -292,3 +292,16 @@ void initialize_new_heap_region(void)
     in_ax(TAG(from_ax()));
     request_out_ax();
 }
+
+/* Check whether the resized segment immediately follows this heap. */
+int is_contiguous_heap_region(NearHeap *heap, unsigned long end);
+#pragma aux is_contiguous_heap_region parm [edx] [ebx] value [eax] modify exact [eax ecx];
+int is_contiguous_heap_region(NearHeap *heap, unsigned long end)
+{
+    if (!heap)
+        return 0;
+    in_ax(heap->size);
+    in_cx(end - 4UL);
+    in_ax(from_ax() + from_dx());
+    return from_cx() == from_ax();
+}
