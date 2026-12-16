@@ -3363,15 +3363,21 @@
       }
     },
     {
-      "symbol": "input_selection_retained_10_tail_46",
+      "symbol": "input_selection_retained_10_tail_46_prefix_0",
       "address": 187790,
-      "size": 65,
+      "size": 2,
       "binary_offset": 632,
+      "fixups": {}
+    },
+    {
+      "symbol": "input_selection_retained_10_tail_46_suffix_11",
+      "address": 187807,
+      "size": 48,
+      "binary_offset": 649,
       "fixups": {
-        "8": 1040121,
-        "35": 1040121,
-        "47": 1040123,
-        "61": 1040114
+        "18": 1040121,
+        "30": 1040123,
+        "44": 1040114
       }
     },
     {

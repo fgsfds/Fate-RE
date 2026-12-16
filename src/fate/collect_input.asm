@@ -371,11 +371,7 @@ section .retained_10 align=1 vstart=0x2dd48 follows=.retained_9
     movsx ebx, byte [input_forward]
     times 18 db 0 ; C input_forward_delta_lower_clamp_
     jge short .loc_891
-    cwde
-    mov ebx, eax
-    movsx eax, byte [input_forward]
-    shl ebx, 3
-    sub eax, ebx
+    times 15 db 0 ; C input_cursor_forward_delta_
     cmp eax, -0x80
     jg short .loc_896
     mov eax, 0xffffff80
