@@ -321,3 +321,23 @@ void unlink_allocated_heap_block(void)
     *(volatile unsigned long *)(from_bx() + 12UL) = from_si();
     in_si(from_ax());
 }
+
+extern void require_heap_capacity(void);
+#pragma aux require_heap_capacity = "cmp eax,[ebx+14h]" "db 77h,2bh" /* marker-rel8 +5,+6 */ modify exact [];
+extern void select_cached_cursor(void);
+#pragma aux select_cached_cursor = "cmp eax,edi" "db 77h,05h" /* marker-rel8 +2,+3 */ modify exact [];
+extern void clear_skipped_size(void);
+#pragma aux clear_skipped_size = "sub edi,edi" modify exact [edi];
+
+/* Start at the cached free cursor when the largest block can satisfy the request. */
+void select_heap_free_cursor(void);
+#pragma aux select_heap_free_cursor modify exact [esi edi] aborts;
+void select_heap_free_cursor(void)
+{
+    require_heap_capacity();
+    in_si(*(const volatile unsigned long *)(from_bx() + 12UL));
+    allocation_in_di(*(const volatile unsigned long *)(from_bx() + 16UL));
+    select_cached_cursor();
+    in_si(*(const volatile unsigned long *)(from_bx() + 40UL));
+    clear_skipped_size();
+}
