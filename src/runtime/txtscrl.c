@@ -154,3 +154,38 @@ void scroll_move_bounds(void)
     }
     scroll_move_graphics();
 }
+
+/* Text mode uses the same row mover with character coordinates. */
+extern void scroll_move_text(void);
+#pragma aux scroll_move_text "move_text_rows_" modify exact [eax ebx ecx edx];
+void scroll_text_move_bounds(void);
+#pragma aux scroll_text_move_bounds modify exact [eax ebx ecx edx] aborts;
+void scroll_text_move_bounds(void)
+{
+    if ((short)scroll_eax_value() == 2) {
+        scroll_eax_arg((short)text_window_right);
+        scroll_ecx_arg((short)scroll_edx_value());
+        scroll_edx_arg((short)text_window_bottom);
+        scroll_push_eax(scroll_eax_value());
+        scroll_eax_arg((short)text_window_left);
+        scroll_ebx_arg(scroll_edx_value());
+        scroll_push_eax(scroll_eax_value());
+        scroll_eax_arg((short)scroll_esi_value());
+        scroll_ebx_arg(scroll_ebx_value() - scroll_eax_value());
+        scroll_ecx_arg(scroll_ecx_value() - scroll_eax_value());
+        scroll_eax_arg(scroll_ebx_value());
+        scroll_ebx_arg(-1);
+    } else {
+        scroll_eax_arg((short)text_window_right);
+        scroll_ebx_arg(1);
+        scroll_push_eax(scroll_eax_value());
+        scroll_eax_arg((short)text_window_left);
+        scroll_ecx_arg((short)scroll_edx_value());
+        scroll_push_eax(scroll_eax_value());
+        scroll_eax_arg((short)scroll_esi_value());
+        scroll_edx_arg((short)text_window_top);
+        scroll_ecx_arg(scroll_ecx_value() - scroll_eax_value());
+        scroll_eax_arg(scroll_eax_value() + scroll_edx_value());
+    }
+    scroll_move_text();
+}

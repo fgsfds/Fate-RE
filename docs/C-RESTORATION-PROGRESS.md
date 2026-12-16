@@ -5,7 +5,7 @@ The 741,347-byte executable remains byte-identical to the pinned image, includin
 | CODE attribution (bundled 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
 | Compiler-generated instructions | 332,485 | 80.187% |
-| Inline assembly in C objects | 18,884 | 4.554% |
+| Inline assembly in C objects | 18,888 | 4.555% |
 | Standalone assembly, tables and alignment | 61,886 | 14.925% |
 | Unattributed tables and C bytes | 1,388 | 0.335% |
 | **Known assembly including inline assembly** | **80,766** | **19.479%** |
@@ -152,4 +152,4 @@ The existing `update_mouse_held_sprite_` C object now supplies three additional 
 
 The profile-one movement object now supplies four more compiler spans: a six-byte near conditional branch at `0x15ac8`, a four-byte stack store at `0x155a4`, a four-byte compare and short branch at `0x159bd`, and a four-byte stack-address load at `0x15b8b`. All four are bounded by complete matching instructions in the object and executable, carry no relocation fields, and replace their NASM slices. The profile-one C placement audit now covers 2,050 bytes across 133 LE sites. The optional Watcom 10.0a estimate does not yet credit these spans.
 
-Text scroll cell scaling, bounds and clear dispatch supply 223 exact bytes: 185 compiler bytes and 38 inline bytes for signed division and partial EDX loads. Eight LE references and the clear and move call targets are verified. The bounds slices use the owning EBP frame.
+Text scroll cell scaling, bounds and row dispatch supply 316 exact bytes: 274 compiler bytes and 42 inline bytes for signed division and partial EDX loads. Eight LE references and three clear and move call targets are verified. The bounds slices use the owning EBP frame.

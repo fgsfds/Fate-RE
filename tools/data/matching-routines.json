@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13615,
-  "unique_code_bytes": 352822,
-  "le_pointers": 20471,
+  "routines": 13616,
+  "unique_code_bytes": 352915,
+  "le_pointers": 20477,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -134562,6 +134562,16 @@
       "loaded_address": "0x6f5bd",
       "bytes": 18,
       "le_pointers": 2
+    },
+    {
+      "symbol": "scroll_text_move_bounds_",
+      "object": "txtscrl.obj",
+      "object_sha256": "604cd4c797ab96f5aa0e37476a7441bf49a0bdd388ce7b427ad460281f0cc541",
+      "sha256": "33f5d9ea65abd42549fbf1dc1f0f34f304121c743ce94561c923a2533c2d9899",
+      "raw_offset": "0x94bfc",
+      "loaded_address": "0x6f5fc",
+      "bytes": 93,
+      "le_pointers": 6
     },
     {
       "symbol": "scroll_height_size_",

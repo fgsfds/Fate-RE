@@ -33606,3 +33606,12 @@ FUNCTION_ADDRESSES['move_graphics_rows_'] = 0x6f796
 LEAVES['scroll_move_bounds_'] = (0x94d18, 69)
 LEAF_CODE_SLICES['scroll_move_bounds_'] = ('scroll_move_bounds_', 0, 69, 69)
 LEAF_CONTEXT_FIXUPS['scroll_move_bounds_'] = {65: ('move_graphics_rows_', True)}
+FUNCTION_ADDRESSES['move_text_rows_'] = 0x6f8c7
+
+LEAVES['scroll_text_move_bounds_'] = (0x94bfc, 93)
+LEAF_CODE_SLICES['scroll_text_move_bounds_'] = ('scroll_text_move_bounds_', 0, 93, 93)
+LEAF_CONTEXT_FIXUPS['scroll_text_move_bounds_'] = {
+    9: ('_text_window_right', False), 19: ('_text_window_bottom', False),
+    27: ('_text_window_left', False), 53: ('_text_window_right', False),
+    66: ('_text_window_left', False), 80: ('_text_window_top', False),
+    89: ('move_text_rows_', True)}
