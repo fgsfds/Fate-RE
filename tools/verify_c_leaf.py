@@ -33525,6 +33525,9 @@ LEAF_CODE_SLICES['input_cursor_turn_delta_scale_'] = (
 LEAVES['input_cursor_mouse_delta_store_'] = (0x533c6, 9)
 LEAF_CODE_SLICES['input_cursor_mouse_delta_store_'] = (
     'collect_input_cursor_context_', 0x918, 0x921, 2412)
+LEAVES['input_cursor_mouse_delta_zero_'] = (0x533c4, 2)
+LEAF_CODE_SLICES['input_cursor_mouse_delta_zero_'] = (
+    'collect_input_actions_context_', 0x8fe, 0x900, 3195)
 
 
 if __name__ == '__main__':

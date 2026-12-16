@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13591,
-  "unique_code_bytes": 352380,
+  "routines": 13592,
+  "unique_code_bytes": 352382,
   "le_pointers": 20441,
   "non_routine_code_spans": [
     {
@@ -67602,6 +67602,16 @@
       "loaded_address": "0x2ddba",
       "bytes": 10,
       "le_pointers": 1
+    },
+    {
+      "symbol": "input_cursor_mouse_delta_zero_",
+      "object": "inpacts.obj",
+      "object_sha256": "c36b967e47ff92486985358fd9a2ae0206416333b78f4057e258e574b57149a5",
+      "sha256": "2e2f89076640f42236c01bdc8663b50e0001b061170a88fd2ae0a99e0c7b1675",
+      "raw_offset": "0x533c4",
+      "loaded_address": "0x2ddc4",
+      "bytes": 2,
+      "le_pointers": 0
     },
     {
       "symbol": "input_cursor_mouse_delta_store_",

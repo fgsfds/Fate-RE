@@ -374,7 +374,7 @@ section .retained_10 align=1 vstart=0x2dd48 follows=.retained_9
     jmp short .pack_actions
     movsx ebx, dx
     times 10 db 0 ; C input_cursor_turn_delta_scale_
-    xor esi, esi
+    times 2 db 0 ; C input_cursor_mouse_delta_zero_
     times 9 db 0 ; C input_cursor_mouse_delta_store_
     times 13 db 0 ; C mouse_turn_delta_lower_clamp_
     jge short .loc_8df
