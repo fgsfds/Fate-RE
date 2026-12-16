@@ -491,3 +491,28 @@ void inspect_released_block(unsigned long address)
     allocation_in_di(retain_allocation_index(allocation_from_di()) + from_ax());
     check_following_free();
 }
+
+extern unsigned char free_tag_low_byte(void);
+#pragma aux free_tag_low_byte = value [dl] modify exact [];
+extern void set_free_tag_low_byte(unsigned char);
+#pragma aux set_free_tag_low_byte = parm [dl] modify exact [];
+extern void stop_at_free_tag(void);
+#pragma aux stop_at_free_tag = "test dl,1" "db 74h,2eh" /* marker-rel8 +10,+11 */ modify exact [];
+
+/* Walk physical blocks when the allocation count makes that scan cheaper. */
+void scan_physical_free_blocks(unsigned long count);
+#pragma aux scan_physical_free_blocks parm [eax] modify exact [eax edx edi] aborts;
+void scan_physical_free_blocks(unsigned long count)
+{
+    allocation_in_di(retain_allocation_index(from_si()));
+    allocation_in_di(retain_allocation_index(allocation_from_di()) +
+                     *(const volatile unsigned long *)from_si());
+    do {
+        in_dx(*(const volatile unsigned long *)allocation_from_di());
+        stop_at_free_tag();
+        if (from_dx() == ~0UL)
+            break;
+        set_free_tag_low_byte(free_tag_low_byte() & 0xfe);
+        allocation_in_di(retain_allocation_index(allocation_from_di()) + from_dx());
+    } while (--count);
+}

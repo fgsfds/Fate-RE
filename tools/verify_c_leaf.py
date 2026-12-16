@@ -33742,3 +33742,6 @@ LEAF_CODE_SLICES['merge_next_free_block_'] = ('merge_next_free_block_', 0, 31, 3
 
 LEAVES['inspect_released_block_'] = (0x8a650, 25)
 LEAF_CODE_SLICES['inspect_released_block_'] = ('inspect_released_block_', 0, 25, 25)
+
+LEAVES['scan_physical_free_blocks_'] = (0x8a6cb, 24)
+LEAF_CODE_SLICES['scan_physical_free_blocks_'] = ('scan_physical_free_blocks_', 0, 24, 24)

@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 3524,
-  "unique_code_bytes": 60921,
+  "unique_code_bytes": 60897,
   "le_pointers": 2038,
   "non_routine_code_spans": [
     {
@@ -43838,8 +43838,8 @@
       "symbol": "__MemFree_update_retained_4",
       "source": "src/runtime/memallocator.asm",
       "binary": "memallocator.bin",
-      "sha256": "726dbd4d834a31834d015ef7c05a6c8af496d3c6d7b2405b79b7198fea0bdc7d",
-      "bytes": 37,
+      "sha256": "1c135caf2d2223cc7218941413b068b937156847171c6dc087aba3ad89c1a623",
+      "bytes": 13,
       "raw_offset": "0x8a6be",
       "loaded_address": "0x650be",
       "public_entry": "0x650be",
