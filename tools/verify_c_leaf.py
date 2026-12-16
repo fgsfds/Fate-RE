@@ -34004,3 +34004,10 @@ for _symbol, _raw, _start, _end in (
         ('divide_bitmap_text_height_', 0x95041, 19, 23)):
     LEAVES[_symbol] = (_raw, _end - _start)
     LEAF_CODE_SLICES[_symbol] = ('measure_bitmap_text_height_', _start, _end, 23)
+
+LEAF_CONTEXT_SHA256['prepare_bitmap_glyph_position_'] = 'e456a0a0977d7b1927e9e1aa14c697e77cfdedce67703e7d315e81940d50e935'
+for _symbol, _raw, _start, _end in (
+        ('prepare_bitmap_glyph_coordinates_', 0x95075, 0, 29),
+        ('center_bitmap_glyph_coordinates_', 0x95096, 0x27, 0x35)):
+    LEAVES[_symbol] = (_raw, _end - _start)
+    LEAF_CODE_SLICES[_symbol] = ('prepare_bitmap_glyph_position_', _start, _end, 53)

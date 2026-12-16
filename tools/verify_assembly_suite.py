@@ -7185,6 +7185,9 @@ _split_assembly_c_slices('draw_text_character_text_buffer_retained_suffix_bitmap
     ((0x4f, 0x56), (0x56, 0x5d), (0x5e, 0x62)), 'text_height',
     {0x52: 0x3091fe, 0x59: 0x309202})
 
+_split_assembly_c_slices('draw_text_character_text_buffer_retained_suffix_bitmap_font_retained_suffix',
+    ((0, 0x1d), (0x21, 0x2f)), 'glyph_position')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

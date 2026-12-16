@@ -8245,8 +8245,9 @@ OBJECT_NAMES.update(dict.fromkeys(('newline_column_', 'text_newline_', 'text_wra
 OBJECT_NAMES['select_text_cell_buffer_'] = 'txtout'
 OBJECT_NAMES['select_text_row_buffer_'] = 'txtout'
 OBJECT_NAMES.update(dict.fromkeys(('select_small_bitmap_glyph_', 'select_tall_bitmap_glyph_', 'load_bitmap_pixel_height_', 'load_bitmap_text_rows_', 'divide_bitmap_text_height_'), 'txtout'))
-GROUPS['txtout'] = (417, ())
-COMPILER_GROUP_PUBLIC_LAYOUTS['txtout'] = (('newline_column_', 0), ('text_newline_', 12), ('text_wrap_cursor_', 53), ('text_draw_single_', 142), ('text_carriage_return_', 171), ('text_update_bios_cursor_', 182), ('text_pair_fits_', 226), ('finish_text_cursor_update_', 252), ('select_text_cell_buffer_', 265), ('select_text_row_buffer_', 301), ('select_bitmap_glyph_', 337), ('measure_bitmap_text_height_', 394))
+OBJECT_NAMES.update(dict.fromkeys(('prepare_bitmap_glyph_coordinates_', 'center_bitmap_glyph_coordinates_'), 'txtout'))
+GROUPS['txtout'] = (470, ())
+COMPILER_GROUP_PUBLIC_LAYOUTS['txtout'] = (('newline_column_', 0), ('text_newline_', 12), ('text_wrap_cursor_', 53), ('text_draw_single_', 142), ('text_carriage_return_', 171), ('text_update_bios_cursor_', 182), ('text_pair_fits_', 226), ('finish_text_cursor_update_', 252), ('select_text_cell_buffer_', 265), ('select_text_row_buffer_', 301), ('select_bitmap_glyph_', 337), ('measure_bitmap_text_height_', 394), ('prepare_bitmap_glyph_position_', 417))
 
 # The resize stage reuses the first two bytes of the preceding C span.
 # Validate the full compiler public layout independently of credited slices.

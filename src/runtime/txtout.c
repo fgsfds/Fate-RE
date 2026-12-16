@@ -214,3 +214,31 @@ void measure_bitmap_text_height(void)
     glyph_set_ecx((short)text_rows);
     glyph_set_ecx(glyph_eax() / glyph_ecx());
 }
+
+extern long glyph_edi(void);
+#pragma aux glyph_edi = "" value [edi] modify exact [];
+extern void glyph_set_edi(long);
+#pragma aux glyph_set_edi = "" parm [edi] modify exact [];
+/* Prepare the bitmap glyph position in the renderer's frame. */
+void prepare_bitmap_glyph_position(void);
+#pragma aux prepare_bitmap_glyph_position modify exact [eax ecx edx edi] aborts;
+void prepare_bitmap_glyph_position(void)
+{
+    volatile long *frame = glyph_frame();
+    frame[-9] = glyph_edx();
+    glyph_set_edi(glyph_edi() * glyph_ecx());
+    glyph_set_eax(frame[-7]);
+    glyph_set_eax(glyph_eax() << 3);
+    frame[-4] = glyph_eax();
+    glyph_set_eax(glyph_ecx());
+    glyph_set_eax(glyph_eax() - frame[-8]);
+    frame[-5] = glyph_eax();
+    frame[-3] = glyph_edi();
+    if ((short)glyph_eax() > 0) {
+        glyph_set_eax((short)glyph_eax() / 2);
+        glyph_set_edx(glyph_eax());
+        glyph_set_eax((short)glyph_edi());
+        glyph_set_eax(glyph_eax() + glyph_edx());
+        frame[-3] = glyph_eax();
+    }
+}

@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3597,
-  "unique_code_bytes": 59734,
+  "routines": 3598,
+  "unique_code_bytes": 59691,
   "le_pointers": 1996,
   "non_routine_code_spans": [
     {
@@ -44783,18 +44783,6 @@
       "le_pointers": 0
     },
     {
-      "symbol": "draw_text_character_text_buffer_retained_suffix_bitmap_font_retained_suffix",
-      "source": "src/runtime/graphics_text_character.asm",
-      "binary": "graphics_text_character.bin",
-      "sha256": "9d966ce6950eb643755ebcdd16a4055b18e38018e972c7f1dfc43516057b847c",
-      "bytes": 355,
-      "raw_offset": "0x95075",
-      "loaded_address": "0x6fa75",
-      "public_entry": "0x6fa75",
-      "binary_offset": 204,
-      "le_pointers": 10
-    },
-    {
       "symbol": "draw_text_character_text_buffer_retained_suffix_bitmap_font_retained_0_text_height_retained_0",
       "source": "src/runtime/graphics_text_character.asm",
       "binary": "graphics_text_character.bin",
@@ -44829,6 +44817,30 @@
       "public_entry": "0x6fa45",
       "binary_offset": 156,
       "le_pointers": 0
+    },
+    {
+      "symbol": "draw_text_character_text_buffer_retained_suffix_bitmap_font_retained_suffix_glyph_position_retained_1",
+      "source": "src/runtime/graphics_text_character.asm",
+      "binary": "graphics_text_character.bin",
+      "sha256": "9f9fc3e19e1cea4c963b2d5ed80c77d250e45f31f1e90e29d4fbcedbf6eb112c",
+      "bytes": 4,
+      "raw_offset": "0x95092",
+      "loaded_address": "0x6fa92",
+      "public_entry": "0x6fa92",
+      "binary_offset": 233,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "draw_text_character_text_buffer_retained_suffix_bitmap_font_retained_suffix_glyph_position_retained_suffix",
+      "source": "src/runtime/graphics_text_character.asm",
+      "binary": "graphics_text_character.bin",
+      "sha256": "99566892240d0ae040ac455b43cb7d13be92f6930c2197cf234401d437be2ae8",
+      "bytes": 308,
+      "raw_offset": "0x950a4",
+      "loaded_address": "0x6faa4",
+      "public_entry": "0x6faa4",
+      "binary_offset": 251,
+      "le_pointers": 10
     }
   ]
 }
