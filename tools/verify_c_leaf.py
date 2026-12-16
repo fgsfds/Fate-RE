@@ -34710,3 +34710,18 @@ for _i, (_address, _start, _end) in enumerate([(406549, 0, 6), (406560, 13, 25),
     _symbol = f'init_arguments_part_{_i}_'
     LEAVES[_symbol] = (_address + 0x25600, _end - _start)
     LEAF_CODE_SLICES[_symbol] = ('initialize_arguments_', _start, _end, 0xc4)
+
+# DOS break adjustment. The interrupt primitive is counted as inline assembly.
+LEAF_CONTEXT_SHA256['sbrk_'] = 'a700b36b2b82abc38b3b33aaf496f9d8d00211373e6997f94479bbaee31c7ac0'
+LEAF_CONTEXT_FIXUPS['sbrk_'] = {
+    0x8: ('_dos_extender_type', False), 0x12: ('_extender_subtype', False),
+    0x26: ('get_errno_address_', True), 0x83: ('get_errno_address_', True),
+    0xa0: ('_memory_limit', False), 0xa5: ('_memory_limit', False),
+    0xac: ('resize_data_segment_', True),
+}
+for _i, (_at, _start, _end) in enumerate((
+        (0x42, 0x4b, 0x4e), (0x66, 0x71, 0x80), (0x77, 0x82, 0x8d),
+        (0xa8, 0x9f, 0xa9), (0xb4, 0xab, 0xb0), (0xb9, 0xb0, 0xb6))):
+    _symbol = f'adjust_break_part_{_i}_'
+    LEAVES[_symbol] = (0x90569 + _at, _end - _start)
+    LEAF_CODE_SLICES[_symbol] = ('sbrk_', _start, _end, 182)

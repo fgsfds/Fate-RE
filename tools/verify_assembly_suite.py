@@ -7460,6 +7460,17 @@ _split_assembly_c_slices('initialize_arguments_retained_64',
     'initargs', {0x7: 0x94474, 0x36: 0x941a0, 0x3b: 0x9419c,
                  0x40: 0x941a0, 0x4b: 0x309250})
 
+for _at, _end, _targets in (
+        (0x42, 0x45, {}), (0x66, 0x75, {}), (0x77, 0x82, {}),
+        (0xa8, 0xb2, {0xa9: 0x9446c, 0xae: 0x9446c}),
+        (0xb4, 0xb9, {}), (0xb9, 0xbf, {})):
+    _lo, _hi = 0x6af69 + _at, 0x6af69 + _end
+    _row = next(row for row in ROUTINES if row[1] == 'runtime/dos_break.asm'
+                and row[3] <= _lo and _hi <= row[3] + row[4])
+    _relocs = {_lo - _row[3] + site - _at: target for site, target in _targets.items()}
+    _split_assembly_c_slices(_row[0], ((_lo - _row[3], _hi - _row[3]),),
+                             'adjust_break', _relocs)
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
