@@ -33693,6 +33693,8 @@ LEAVES['strcat_scan_copy_'] = (0x8582e, 14)
 LEAF_CODE_SLICES['strcat_scan_copy_'] = ('strcat_', 8, 22, 47)
 LEAVES['write_append_seek_'] = (0x880db, 22)
 LEAF_CODE_SLICES['write_append_seek_'] = ('write_stream_descriptor_', 0x1d, 0x33, 124)
+LEAVES['read_mode_error_'] = (0x86c12, 15)
+LEAF_CODE_SLICES['read_mode_error_'] = ('close_descriptor_', 0x20, 0x2f, 50)
 LEAVES['sopen_default_mode_'] = (0x86b31, 12)
 LEAF_CODE_SLICES['sopen_default_mode_'] = ('__open_flags_', 0x85, 0x91, 180)
 for _name, _raw, _end in (('write_chunk_flush_', 0x881a8, 0x55), ('write_full_flush_', 0x88202, 0x55), ('write_tail_flush_', 0x88234, 0x53)):
