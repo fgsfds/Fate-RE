@@ -516,3 +516,33 @@ void scan_physical_free_blocks(unsigned long count)
         allocation_in_di(retain_allocation_index(allocation_from_di()) + from_dx());
     } while (--count);
 }
+
+extern void check_previous_free_limit(unsigned long, unsigned long);
+#pragma aux check_previous_free_limit = "cmp esi,[edi+4]" "db 77h,6eh" /* marker-rel8 +14,+15 */ parm [esi] [edi] modify exact [];
+extern void check_first_free_limit(unsigned long, unsigned long);
+#pragma aux check_first_free_limit = "cmp esi,edi" "db 72h,67h" /* marker-rel8 +13,+14 */ parm [esi] [edi] modify exact [];
+extern void skip_free_scan_estimate(void);
+#pragma aux skip_free_scan_estimate = "db 0ebh,0fh" /* marker-rel8 +2,+3 */ modify exact [] aborts;
+extern void check_next_free_limit(unsigned long, unsigned long);
+#pragma aux check_next_free_limit = "cmp esi,edi" "db 72h,5eh" /* marker-rel8 +12,+13 */ parm [esi] [edi] modify exact [];
+extern void check_last_free_limit(unsigned long);
+#pragma aux check_last_free_limit = "cmp esi,[ebx+24h]" "db 77h,56h" /* marker-rel8 +10,+11 */ parm [esi] modify exact [];
+
+/* Choose the insertion point or continue to the scan cost estimate. */
+void find_free_insert_position(unsigned long tag, unsigned long block);
+#pragma aux find_free_insert_position parm [eax] [esi] modify exact [edi] aborts;
+void find_free_insert_position(unsigned long tag, unsigned long block)
+{
+    *(volatile unsigned long *)from_si() = from_ax();
+    allocation_in_di(retain_allocation_index(*(const volatile unsigned long *)(from_bx() + 12UL)));
+    if (from_si() < allocation_from_di()) {
+        check_previous_free_limit(from_si(), allocation_from_di());
+        allocation_in_di(retain_allocation_index(*(const volatile unsigned long *)(from_bx() + 40UL)));
+        check_first_free_limit(from_si(), allocation_from_di());
+        skip_free_scan_estimate();
+    }
+    allocation_in_di(retain_allocation_index(*(const volatile unsigned long *)(allocation_from_di() + 8UL)));
+    check_next_free_limit(from_si(), allocation_from_di());
+    allocation_in_di(retain_allocation_index(from_bx() + 32UL));
+    check_last_free_limit(from_si());
+}

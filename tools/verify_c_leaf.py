@@ -33745,3 +33745,5 @@ LEAF_CODE_SLICES['inspect_released_block_'] = ('inspect_released_block_', 0, 25,
 
 LEAVES['scan_physical_free_blocks_'] = (0x8a6cb, 24)
 LEAF_CODE_SLICES['scan_physical_free_blocks_'] = ('scan_physical_free_blocks_', 0, 24, 24)
+LEAVES['find_free_insert_position_'] = (0x8a688, 38)
+LEAF_CODE_SLICES['find_free_insert_position_'] = ('find_free_insert_position_', 0, 38, 38)
