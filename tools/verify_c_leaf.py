@@ -34640,3 +34640,19 @@ LEAVES['pattern_tail_part_3_'] = (0x97bee, 7)
 LEAF_CODE_SLICES['pattern_tail_part_3_'] = ('prepare_pattern_tail_', 46, 53, 59)
 LEAVES['pattern_tail_part_4_'] = (0x97bf5, 2)
 LEAF_CODE_SLICES['pattern_tail_part_4_'] = ('prepare_pattern_tail_', 53, 55, 59)
+
+# Patterned whole-byte passes retain the original loop instructions.
+LEAF_CONTEXT_SHA256['draw_pattern_whole_'] = 'e36e3a6fd6fa0f3436916b36a819582cbb0b73de2db4a246c08f08f5ccd363f3'
+LEAF_CONTEXT_FIXUPS['draw_pattern_whole_'] = {18: ('_pattern_transparent', False)}
+LEAVES['pattern_whole_part_0_'] = (0x97b92, 10)
+LEAF_CODE_SLICES['pattern_whole_part_0_'] = ('draw_pattern_whole_', 0, 10, 69)
+LEAVES['pattern_whole_part_1_'] = (0x97b9e, 9)
+LEAF_CODE_SLICES['pattern_whole_part_1_'] = ('draw_pattern_whole_', 14, 23, 69)
+LEAVES['pattern_whole_part_2_'] = (0x97ba9, 14)
+LEAF_CODE_SLICES['pattern_whole_part_2_'] = ('draw_pattern_whole_', 30, 44, 69)
+LEAVES['pattern_whole_part_3_'] = (0x97bb7, 1)
+LEAF_CODE_SLICES['pattern_whole_part_3_'] = ('draw_pattern_whole_', 45, 46, 69)
+LEAVES['pattern_whole_part_4_'] = (0x97bba, 12)
+LEAF_CODE_SLICES['pattern_whole_part_4_'] = ('draw_pattern_whole_', 50, 62, 69)
+LEAVES['pattern_whole_part_5_'] = (0x97bc6, 1)
+LEAF_CODE_SLICES['pattern_whole_part_5_'] = ('draw_pattern_whole_', 63, 64, 69)

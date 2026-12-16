@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13988,
-  "unique_code_bytes": 357508,
-  "le_pointers": 20638,
+  "routines": 13994,
+  "unique_code_bytes": 357555,
+  "le_pointers": 20639,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -138341,6 +138341,66 @@
       "raw_offset": "0x97b2a",
       "loaded_address": "0x7252a",
       "bytes": 20,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "pattern_whole_part_0_",
+      "object": "patwhole.obj",
+      "object_sha256": "cdfa6123083f31b319c32948f040e1fcdab2b798dc058f3cb2e27abace0742c1",
+      "sha256": "e188044bdac7895d7fa47997ea393bbe98ba87aad5830df2267977fee60b4e44",
+      "raw_offset": "0x97b92",
+      "loaded_address": "0x72592",
+      "bytes": 10,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "pattern_whole_part_1_",
+      "object": "patwhole.obj",
+      "object_sha256": "cdfa6123083f31b319c32948f040e1fcdab2b798dc058f3cb2e27abace0742c1",
+      "sha256": "8c50ac3d486fb85a87fd0647adeccb61e044d50fc2394cfa994bcf93534a7147",
+      "raw_offset": "0x97b9e",
+      "loaded_address": "0x7259e",
+      "bytes": 9,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "pattern_whole_part_2_",
+      "object": "patwhole.obj",
+      "object_sha256": "cdfa6123083f31b319c32948f040e1fcdab2b798dc058f3cb2e27abace0742c1",
+      "sha256": "e9c884d0c1285899a4a88244333c288068afcd14f576305beca3867a5a8a5aa6",
+      "raw_offset": "0x97ba9",
+      "loaded_address": "0x725a9",
+      "bytes": 14,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "pattern_whole_part_3_",
+      "object": "patwhole.obj",
+      "object_sha256": "cdfa6123083f31b319c32948f040e1fcdab2b798dc058f3cb2e27abace0742c1",
+      "sha256": "333e0a1e27815d0ceee55c473fe3dc93d56c63e3bee2b3b4aee8eed6d70191a3",
+      "raw_offset": "0x97bb7",
+      "loaded_address": "0x725b7",
+      "bytes": 1,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "pattern_whole_part_4_",
+      "object": "patwhole.obj",
+      "object_sha256": "cdfa6123083f31b319c32948f040e1fcdab2b798dc058f3cb2e27abace0742c1",
+      "sha256": "dca2f7af01bd57e5a6c0fd185d38eef5803ed921fcf06eec24222986174aa367",
+      "raw_offset": "0x97bba",
+      "loaded_address": "0x725ba",
+      "bytes": 12,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "pattern_whole_part_5_",
+      "object": "patwhole.obj",
+      "object_sha256": "cdfa6123083f31b319c32948f040e1fcdab2b798dc058f3cb2e27abace0742c1",
+      "sha256": "333e0a1e27815d0ceee55c473fe3dc93d56c63e3bee2b3b4aee8eed6d70191a3",
+      "raw_offset": "0x97bc6",
+      "loaded_address": "0x725c6",
+      "bytes": 1,
       "le_pointers": 0
     },
     {
