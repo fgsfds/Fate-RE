@@ -239,3 +239,16 @@ int classify_read_text_byte(void)
         return 2;
     return 0;
 }
+
+/* Rewind unread bytes after the DOS text EOF marker. */
+void rewind_read_text_eof(void);
+#pragma aux rewind_read_text_eof modify exact [eax ebx edx] aborts;
+void rewind_read_text_eof(void)
+{
+    put_dx(read_di());
+    put_dx(read_dx() - read_bp());
+    put_bx(1);
+    put_dx(read_dx() + 1UL);
+    lseek((int)read_ax(), (long)read_dx(), (int)read_bx());
+    put_ax(read_si());
+}
