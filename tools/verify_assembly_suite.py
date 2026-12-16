@@ -7520,6 +7520,11 @@ _split_assembly_c_slices(_row[0], ((6, 14), (0x14, 0x1b)), 'stack_bounds',
 
 _split_assembly_c_slices('report_stack_overflow', ((0, 15),), 'overflow_report', {1: 0x96c52})
 
+for _start, _end in ((0x614db, 0x614e2), (0x6151a, 0x6151d), (0x6153f, 0x61548)):
+    _row = next(row for row in ROUTINES if row[1] == 'runtime/dos_file_open.asm'
+                and row[3] <= _start and _end <= row[3] + row[4])
+    _split_assembly_c_slices(_row[0], ((_start - _row[3], _end - _row[3]),), 'handle_mode')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

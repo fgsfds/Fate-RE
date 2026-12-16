@@ -1187,3 +1187,4 @@ runtime/read_translation_loop readloop
 runtime/write_cursor_updates wrcopy
 runtime/stack_bounds stkbound
 runtime/report_stack_overflow ovrflow
+runtime/apply_open_mode openmode

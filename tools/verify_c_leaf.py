@@ -34884,3 +34884,17 @@ LEAF_CONTEXT_SHA256['report_stack_overflow_'] = 'bf93d7b8b1c574db0170441a913ad5e
 LEAF_CONTEXT_FIXUPS['report_stack_overflow_'] = {
     1: ('_overflow_message', False), 11: ('fatal_runtime_error_', True),
 }
+
+# Handle-mode lookup and publication in the shared DOS open frame.
+LEAF_CONTEXT_SHA256['apply_open_mode_'] = '9ad54b98e9f3f50064304a150b0595ff2af9a412b3e3df13c922214ab14a8b80'
+LEAF_CONTEXT_FIXUPS['apply_open_mode_'] = {
+    0x7: ('get_io_mode_', True), 0x12: ('isatty_', True),
+    0x4e: ('_default_file_mode', False), 0x69: ('set_io_mode_', True),
+}
+for _symbol, _raw, _lo, _hi in (
+    ('open_mode_lookup_', 0x86adb, 4, 0xb),
+    ('open_mode_append_', 0x86b1a, 0x3c, 0x3f),
+    ('open_mode_publish_', 0x86b3f, 0x66, 0x6f),
+):
+    LEAVES[_symbol] = (_raw, _hi - _lo)
+    LEAF_CODE_SLICES[_symbol] = ('apply_open_mode_', _lo, _hi, 114)
