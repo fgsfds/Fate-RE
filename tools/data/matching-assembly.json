@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3694,
-  "unique_code_bytes": 57362,
+  "routines": 3696,
+  "unique_code_bytes": 57324,
   "le_pointers": 1912,
   "non_routine_code_spans": [
     {
@@ -5204,18 +5204,6 @@
       "loaded_address": "0x72422",
       "public_entry": "0x72422",
       "binary_offset": 0,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "capture_plane",
-      "source": "src/runtime/graphics_planar_capture.asm",
-      "binary": "graphics_planar_capture.bin",
-      "sha256": "6856ae11a25a28ce6cc4aa689e29bb4aab9890ed6aeca142255926ce2f8f5f7d",
-      "bytes": 46,
-      "raw_offset": "0x97a9f",
-      "loaded_address": "0x7249f",
-      "public_entry": "0x7249f",
-      "binary_offset": 125,
       "le_pointers": 0
     },
     {
@@ -45980,6 +45968,42 @@
       "loaded_address": "0x72488",
       "public_entry": "0x72488",
       "binary_offset": 102,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "capture_plane_plane_retained_1",
+      "source": "src/runtime/graphics_planar_capture.asm",
+      "binary": "graphics_planar_capture.bin",
+      "sha256": "23e116a9a611cb0dafffccdea5019fa9e5a3b2bfb88704ccaad29202e0bc345e",
+      "bytes": 4,
+      "raw_offset": "0x97aa2",
+      "loaded_address": "0x724a2",
+      "public_entry": "0x724a2",
+      "binary_offset": 128,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "capture_plane_plane_retained_2",
+      "source": "src/runtime/graphics_planar_capture.asm",
+      "binary": "graphics_planar_capture.bin",
+      "sha256": "b1f67f65dc17a218af6ea4a861911f23b312b8c6428aeedd4ad56dc0f789f615",
+      "bytes": 2,
+      "raw_offset": "0x97ab3",
+      "loaded_address": "0x724b3",
+      "public_entry": "0x724b3",
+      "binary_offset": 145,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "capture_plane_plane_retained_3",
+      "source": "src/runtime/graphics_planar_capture.asm",
+      "binary": "graphics_planar_capture.bin",
+      "sha256": "f21737f2882fe8eb97de9d91ed80f3684a822ad3fdb3d3f5a569cafbf61d08d5",
+      "bytes": 2,
+      "raw_offset": "0x97ac8",
+      "loaded_address": "0x724c8",
+      "public_entry": "0x724c8",
+      "binary_offset": 166,
       "le_pointers": 0
     }
   ]

@@ -7433,6 +7433,7 @@ _split_assembly_c_slices('capture_even_planes', ((0, 24),), 'capture')
 _split_assembly_c_slices('capture_four_planes', ((0, 11), (11, 16), (16, 18), (20, 23)), 'capture')
 
 _split_assembly_c_slices('prepare_planar_capture', ((0, 18),), 'prepare')
+_split_assembly_c_slices('capture_plane', ((0, 3), (7, 20), (22, 41), (43, 46)), 'plane')
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

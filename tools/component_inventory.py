@@ -63,6 +63,10 @@ def instructions(row, markers):
         # known inline boundaries even when a marker report is not requested.
         inline_by_symbol = {
             'prepare_planar_capture_': ((0, 8), (15, 16)),
+            'capture_plane_part_0_': ((0, 3),),
+            'capture_plane_part_1_': ((0, 5), (11, 13)),
+            'capture_plane_part_2_': ((0, 19),),
+            'capture_plane_part_3_': ((0, 3),),
             'capture_four_planes_part_0_': ((0, 2), (9, 11)),
             'capture_four_planes_part_3_': ((0, 2),),
             'capture_even_planes_': ((0, 2), (7, 9), (14, 16), (21, 23)),

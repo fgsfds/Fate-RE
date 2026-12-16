@@ -34577,3 +34577,14 @@ LEAF_CODE_SLICES['capture_four_planes_part_3_'] = ('capture_four_planes_', 22, 2
 
 LEAVES['prepare_planar_capture_'] = (0x97a8d, 18)
 LEAF_CONTEXT_SHA256['prepare_planar_capture_'] = 'efdafbc9868d3459946b7abf804708dbc120be5656818f6020a249de87e56cee'
+
+# VGA capture spans retain the original branch encodings.
+LEAF_CONTEXT_SHA256['capture_plane_'] = 'c929d271a07ae5d38a15e46603c8f0cc0b2455c945882c87af7e6c9cbb212491'
+LEAVES['capture_plane_part_0_'] = (0x97a9f, 3)
+LEAF_CODE_SLICES['capture_plane_part_0_'] = ('capture_plane_', 0, 3, 49)
+LEAVES['capture_plane_part_1_'] = (0x97aa6, 13)
+LEAF_CODE_SLICES['capture_plane_part_1_'] = ('capture_plane_', 7, 20, 49)
+LEAVES['capture_plane_part_2_'] = (0x97ab5, 19)
+LEAF_CODE_SLICES['capture_plane_part_2_'] = ('capture_plane_', 23, 42, 49)
+LEAVES['capture_plane_part_3_'] = (0x97aca, 3)
+LEAF_CODE_SLICES['capture_plane_part_3_'] = ('capture_plane_', 46, 49, 49)

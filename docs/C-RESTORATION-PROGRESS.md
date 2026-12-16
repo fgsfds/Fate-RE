@@ -24,15 +24,17 @@ The [graphics row mover](../src/runtime/graphics_move_rows.c) supplies 175 verif
 
 The 741,347-byte executable remains byte-identical to the pinned image, including LE relocations. SHA-256: `61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f`.
 
+The [planar capture routine](../src/runtime/graphics_capture_plane.c) supplies six compiler-generated shift bytes and 32 inline bytes. Eight branch and test bytes remain in standalone assembly.
+
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 336,493 | 81.153% |
+| Compiler-generated instructions | 336,499 | 81.155% |
 | Compiler-generated switch table | 24 | 0.006% |
-| Inline assembly in C objects | 19,372 | 4.672% |
-| Standalone assembly, tables and alignment | 57,362 | 13.834% |
+| Inline assembly in C objects | 19,404 | 4.680% |
+| Standalone assembly, tables and alignment | 57,324 | 13.825% |
 | Unattributed tables and C bytes | 1,388 | 0.335% |
-| **Known assembly including inline assembly** | 76,734 | 18.506% |
+| **Known assembly including inline assembly** | 76,728 | 18.505% |
 <!-- code-attribution:end -->
 
 The bundled build uses the recovered Watcom 10.5 compiler. Its hash and version banner are verified. The original game compiler version remains unconfirmed. The optional Watcom 10.0a build requires a separate local installation. See [compiler recovery](WATCOM-105-RECOVERY.md).
