@@ -32842,6 +32842,16 @@ for _symbol, _raw, _size, _fixups in (
     LEAVES[_symbol] = (_raw, _size)
     LEAF_CODE_SLICES[_symbol] = (_symbol, 0, _size, _size + 1)
     LEAF_CONTEXT_FIXUPS[_symbol] = _fixups
+DATA_OFFSETS['_numpages_fate'] = 0x14004
+for _symbol, _raw, _size, _extent, _fixups in (
+        ('initialize_video_page_one_', 0x6fd41, 5, 6, {}),
+        ('initialize_video_page_chain_', 0x6fd46, 6, 7, {2: ('_chainstat', False)}),
+        ('initialize_video_page_store_', 0x6fd4c, 6, 6, {2: ('_display_page_count', False)}),
+        ('initialize_video_page_update_', 0x6fd52, 14, 14, {
+            5: ('_numpages_fate', False), 10: ('_display_page_count', False)})):
+    LEAVES[_symbol] = (_raw, _size)
+    LEAF_CODE_SLICES[_symbol] = (_symbol, 0, _size, _extent)
+    LEAF_CONTEXT_FIXUPS[_symbol] = _fixups
 
 from bind_held_buttons import MODEL as _held_button_model
 _held_pubs=_held_button_model['publics']
