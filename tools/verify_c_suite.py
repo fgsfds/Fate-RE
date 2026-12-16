@@ -8650,6 +8650,38 @@ if __name__ == '__main__':
                 non_routine.append(dict(kind=kind, **row))
             else:
                 rows.append(dict(symbol=symbol, **row))
+    # Polynomial constants and the term-selection table share a CODE segment.
+    poly_blob = read_blob('fpupoly.obj')
+    poly_segments, poly_publics = read_object(poly_blob)
+    if poly_publics != [(6, 0, '_sine_coefficients'), (6, 90, '_cosine_coefficients'),
+                        (6, 180, '_exp2_factors'), (6, 220, '_log_denominator'),
+                        (6, 250, '_log_numerator'), (6, 290, '_trig_coefficient_skip')]:
+        raise ValueError('Polynomial constants public layout differs')
+    poly_segment = poly_segments[6]
+    if (poly_segment['cls'].upper() != 'CODE' or len(poly_segment['data']) != 308
+            or any(item and item['data'] for i, item in enumerate(poly_segments) if i != 6)):
+        raise ValueError('Polynomial constants have unexpected segments')
+    from omf_fixups import read_fixups
+    if read_fixups(poly_blob):
+        raise ValueError('Polynomial constants contain unexpected fixups')
+    for label, start, address, size in (
+            ('sine', 0, 0x6a606, 90), ('cosine', 90, 0x6a660, 90),
+            ('exp2', 180, 0x6a8e8, 40), ('log_denominator', 220, 0x6a392, 30),
+            ('log_numerator', 250, 0x6a3b0, 40), ('term_selection', 290, 0x6a6ba, 18)):
+        table = bytes(poly_segment['data'][start:start+size])
+        raw = address + 0x25600
+        if len(table) != size or table != exe[raw:raw+size]:
+            raise ValueError('Polynomial constant differs: '+label)
+        verify_leaf_relocations(table, {}, pointers, address)
+        sites = set(range(raw, raw+size))
+        if covered & sites:
+            raise ValueError('Overlapping polynomial constant')
+        covered.update(sites)
+        non_routine.append(dict(kind='compiler-placed polynomial constant', object='fpupoly.obj',
+            object_sha256=hashlib.sha256(poly_blob).hexdigest(), object_code_segment=6,
+            object_code_offset=start, raw_offset=hex(raw), loaded_address=hex(address),
+            bytes=size, sha256=hashlib.sha256(table).hexdigest(), le_pointers=0))
+
     # Extended-precision constants are packed ten-byte values in CODE.
     extended_blob = read_blob('fpuconst.obj')
     extended_segments, extended_publics = read_object(extended_blob)

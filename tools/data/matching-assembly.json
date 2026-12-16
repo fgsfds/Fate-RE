@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 3752,
-  "unique_code_bytes": 55901,
+  "unique_code_bytes": 55593,
   "le_pointers": 1879,
   "non_routine_code_spans": [
     {
@@ -1093,78 +1093,6 @@
       "raw_offset": "0x99148",
       "loaded_address": "0x73b48",
       "binary_offset": 0,
-      "le_pointers": 0,
-      "kind": "declared read-only tables in CODE"
-    },
-    {
-      "symbol": "exp2_factors",
-      "source": "src/runtime/fpu_exponential.asm",
-      "binary": "fpu_exponential.bin",
-      "sha256": "fd75406012757a7ec136371bbd24f9cd8b20027c76b3a67ad19c27d029f31adc",
-      "bytes": 40,
-      "raw_offset": "0x8fee8",
-      "loaded_address": "0x6a8e8",
-      "binary_offset": 0,
-      "le_pointers": 0,
-      "kind": "declared read-only tables in CODE"
-    },
-    {
-      "symbol": "sine_coefficients",
-      "source": "src/runtime/fpu_trig.asm",
-      "binary": "fpu_trig.bin",
-      "sha256": "fbcf854809a8cdf269ce15ecbe64e3bb46fd0964a8355ae1ca1df8cbe5267729",
-      "bytes": 90,
-      "raw_offset": "0x8fc06",
-      "loaded_address": "0x6a606",
-      "binary_offset": 0,
-      "le_pointers": 0,
-      "kind": "declared read-only tables in CODE"
-    },
-    {
-      "symbol": "cosine_coefficients",
-      "source": "src/runtime/fpu_trig.asm",
-      "binary": "fpu_trig.bin",
-      "sha256": "98630c9a35c0df6d9bca2827c542a83bc05fff8ef1130420437bcb511956de6c",
-      "bytes": 90,
-      "raw_offset": "0x8fc60",
-      "loaded_address": "0x6a660",
-      "binary_offset": 90,
-      "le_pointers": 0,
-      "kind": "declared read-only tables in CODE"
-    },
-    {
-      "symbol": "trig_coefficient_skip",
-      "source": "src/runtime/fpu_trig.asm",
-      "binary": "fpu_trig.bin",
-      "sha256": "5ccca46b481e7acb728e0a2fc76598bb8d9fcfe8a99db429a6776e501a5fd80d",
-      "bytes": 18,
-      "raw_offset": "0x8fcba",
-      "loaded_address": "0x6a6ba",
-      "binary_offset": 180,
-      "le_pointers": 0,
-      "kind": "declared read-only tables in CODE"
-    },
-    {
-      "symbol": "log_denominator",
-      "source": "src/runtime/fpu_logarithm.asm",
-      "binary": "fpu_logarithm.bin",
-      "sha256": "0f2440cf375f06d93a1e73f7f8aa946d52f682f2f5d63dc76c48abaeebea0aff",
-      "bytes": 30,
-      "raw_offset": "0x8f992",
-      "loaded_address": "0x6a392",
-      "binary_offset": 0,
-      "le_pointers": 0,
-      "kind": "declared read-only tables in CODE"
-    },
-    {
-      "symbol": "log_numerator",
-      "source": "src/runtime/fpu_logarithm.asm",
-      "binary": "fpu_logarithm.bin",
-      "sha256": "f43f9e340fc674f48f9ee61582b8b8fc79e53f72f7302df6294ab91043cf887c",
-      "bytes": 40,
-      "raw_offset": "0x8f9b0",
-      "loaded_address": "0x6a3b0",
-      "binary_offset": 30,
       "le_pointers": 0,
       "kind": "declared read-only tables in CODE"
     },

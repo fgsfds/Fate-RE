@@ -4937,12 +4937,6 @@ NON_ROUTINE_UNITS = [
     ('pixel_action_table', 'runtime/graphics_packed_pixels.asm', 'graphics_packed_pixels.bin', 0x71eab, 16,
      {0: 0x71dd3, 4: 0x71dc5, 8: 0x71dca, 12: 0x71ddf}),
     ('graphics_bitmap_masks', 'runtime/graphics_bitmap_bits.asm', 'graphics_bitmap_bits.bin', 0x73b48, 24, {}),
-    ('exp2_factors', 'runtime/fpu_exponential.asm', 'fpu_exponential.bin', 0x6a8e8, 40, {}),
-    ('sine_coefficients', 'runtime/fpu_trig.asm', 'fpu_trig.bin', 0x6a606, 90, {}),
-    ('cosine_coefficients', 'runtime/fpu_trig.asm', 'fpu_trig.bin', 0x6a660, 90, {}),
-    ('trig_coefficient_skip', 'runtime/fpu_trig.asm', 'fpu_trig.bin', 0x6a6ba, 18, {}),
-    ('log_denominator', 'runtime/fpu_logarithm.asm', 'fpu_logarithm.bin', 0x6a392, 30, {}),
-    ('log_numerator', 'runtime/fpu_logarithm.asm', 'fpu_logarithm.bin', 0x6a3b0, 40, {}),
     ('interrupt_vector_thunks', 'runtime/dos_interrupt_frames.asm', 'dos_interrupt_frames.bin', 0x67174, 768, {}),
     ('audio_input_dispatch', 'runtime/audio_input_dispatch.asm', 'audio_input_dispatch.bin', 0x6bdb9, 512,
      {i * 4: target for i, target in enumerate((

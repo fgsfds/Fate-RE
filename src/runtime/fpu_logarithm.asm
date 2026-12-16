@@ -11,22 +11,10 @@ evaluate_polynomial equ 0x6abd0
 convert_signed_integer equ 0x69b92
 
 log_denominator:
-    dd 0xb5e946e9, 0xca20ad9a
-    dw 0xbffe
-    dd 0xb57f6509, 0x83125100
-    dw 0x4003
-    dd 0x9dacd228, 0x803ff895
-    dw 0xc005
+    times 30 db 0 ; Supplied by fpupoly.obj in the linked image.
 
 log_numerator:
-    dd 0x00000000, 0x80000000
-    dw 0x3fff
-    dd 0x3e7076bb, 0x8eac025b
-    dw 0xc004
-    dd 0xa933ef60, 0x9c041fd0
-    dw 0x4007
-    dd 0x6c83bb96, 0xc05ff4e0
-    dw 0xc008
+    times 40 db 0 ; Supplied by fpupoly.obj in the linked image.
 
 log2_one_plus:
     push ebx

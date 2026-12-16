@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 14079,
-  "unique_code_bytes": 358738,
+  "unique_code_bytes": 359046,
   "le_pointers": 20670,
   "non_routine_code_spans": [
     {
@@ -233,6 +233,78 @@
       "loaded_address": "0x2a257",
       "bytes": 212,
       "le_pointers": 53
+    },
+    {
+      "kind": "compiler-placed polynomial constant",
+      "object": "fpupoly.obj",
+      "object_sha256": "da0edc83901543bc0a25a62c0d60f6672fb61a1ff512add8dcc373bb253bf103",
+      "object_code_segment": 6,
+      "object_code_offset": 0,
+      "raw_offset": "0x8fc06",
+      "loaded_address": "0x6a606",
+      "bytes": 90,
+      "sha256": "fbcf854809a8cdf269ce15ecbe64e3bb46fd0964a8355ae1ca1df8cbe5267729",
+      "le_pointers": 0
+    },
+    {
+      "kind": "compiler-placed polynomial constant",
+      "object": "fpupoly.obj",
+      "object_sha256": "da0edc83901543bc0a25a62c0d60f6672fb61a1ff512add8dcc373bb253bf103",
+      "object_code_segment": 6,
+      "object_code_offset": 90,
+      "raw_offset": "0x8fc60",
+      "loaded_address": "0x6a660",
+      "bytes": 90,
+      "sha256": "98630c9a35c0df6d9bca2827c542a83bc05fff8ef1130420437bcb511956de6c",
+      "le_pointers": 0
+    },
+    {
+      "kind": "compiler-placed polynomial constant",
+      "object": "fpupoly.obj",
+      "object_sha256": "da0edc83901543bc0a25a62c0d60f6672fb61a1ff512add8dcc373bb253bf103",
+      "object_code_segment": 6,
+      "object_code_offset": 180,
+      "raw_offset": "0x8fee8",
+      "loaded_address": "0x6a8e8",
+      "bytes": 40,
+      "sha256": "fd75406012757a7ec136371bbd24f9cd8b20027c76b3a67ad19c27d029f31adc",
+      "le_pointers": 0
+    },
+    {
+      "kind": "compiler-placed polynomial constant",
+      "object": "fpupoly.obj",
+      "object_sha256": "da0edc83901543bc0a25a62c0d60f6672fb61a1ff512add8dcc373bb253bf103",
+      "object_code_segment": 6,
+      "object_code_offset": 220,
+      "raw_offset": "0x8f992",
+      "loaded_address": "0x6a392",
+      "bytes": 30,
+      "sha256": "0f2440cf375f06d93a1e73f7f8aa946d52f682f2f5d63dc76c48abaeebea0aff",
+      "le_pointers": 0
+    },
+    {
+      "kind": "compiler-placed polynomial constant",
+      "object": "fpupoly.obj",
+      "object_sha256": "da0edc83901543bc0a25a62c0d60f6672fb61a1ff512add8dcc373bb253bf103",
+      "object_code_segment": 6,
+      "object_code_offset": 250,
+      "raw_offset": "0x8f9b0",
+      "loaded_address": "0x6a3b0",
+      "bytes": 40,
+      "sha256": "f43f9e340fc674f48f9ee61582b8b8fc79e53f72f7302df6294ab91043cf887c",
+      "le_pointers": 0
+    },
+    {
+      "kind": "compiler-placed polynomial constant",
+      "object": "fpupoly.obj",
+      "object_sha256": "da0edc83901543bc0a25a62c0d60f6672fb61a1ff512add8dcc373bb253bf103",
+      "object_code_segment": 6,
+      "object_code_offset": 290,
+      "raw_offset": "0x8fcba",
+      "loaded_address": "0x6a6ba",
+      "bytes": 18,
+      "sha256": "5ccca46b481e7acb728e0a2fc76598bb8d9fcfe8a99db429a6776e501a5fd80d",
+      "le_pointers": 0
     },
     {
       "kind": "compiler-placed extended constant",

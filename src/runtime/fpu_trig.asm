@@ -10,47 +10,13 @@ evaluate_odd_polynomial equ 0x6ac22
 divide_significands equ 0x697fd
 
 sine_coefficients:
-    dd 0x856a5359, 0xca963b81
-    dw 0x3fce
-    dd 0x9dc0f88f, 0xd73f9f39
-    dw 0xbfd6
-    dd 0x43684be5, 0xb092309d
-    dw 0x3fde
-    dd 0xaa271c7f, 0xd7322b3f
-    dw 0xbfe5
-    dd 0xb6399c7d, 0xb8ef1d2a
-    dw 0x3fec
-    dd 0x0d00d00c, 0xd00d00d0
-    dw 0xbff2
-    dd 0x88888888, 0x88888888
-    dw 0x3ff8
-    dd 0xaaaaaaaa, 0xaaaaaaaa
-    dw 0xbffc
-    dd 0x00000000, 0x80000000
-    dw 0x3fff
+    times 90 db 0 ; Supplied by fpupoly.obj in the linked image.
 
 cosine_coefficients:
-    dd 0x9dc0f88f, 0xd73f9f39
-    dw 0x3fd2
-    dd 0x03e4e905, 0xc9cba546
-    dw 0xbfda
-    dd 0xc6c4bdaa, 0x8f76c77f
-    dw 0x3fe2
-    dd 0xc4fae397, 0x93f27dbb
-    dw 0xbfe9
-    dd 0x0d00d00d, 0xd00d00d0
-    dw 0x3fef
-    dd 0x0b60b60b, 0xb60b60b6
-    dw 0xbff5
-    dd 0xaaaaaaaa, 0xaaaaaaaa
-    dw 0x3ffa
-    dd 0x00000000, 0x80000000
-    dw 0xbffe
-    dd 0x00000000, 0x80000000
-    dw 0x3fff
+    times 90 db 0 ; Supplied by fpupoly.obj in the linked image.
 
 trig_coefficient_skip:
-    dw 0, 1, 2, 3, 4, 4, 5, 5, 6
+    times 18 db 0 ; Supplied by fpupoly.obj in the linked image.
 
 trig_reduce_and_evaluate:
     push ebp

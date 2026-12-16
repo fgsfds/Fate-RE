@@ -8,14 +8,7 @@ add_significands equ 0x695ce
 divide_significands equ 0x697fd
 
 exp2_factors:
-    dd 0xcc487b15, 0x85aac367
-    dw 0x3fff
-    dd 0xea8bd6e7, 0x8b95c1e3
-    dw 0x3fff
-    dd 0x8db8a96f, 0x9837f051
-    dw 0x3fff
-    dd 0xf9de6484, 0xb504f333
-    dw 0x3fff
+    times 40 db 0 ; Supplied by fpupoly.obj in the linked image.
 
 exp2_minus_one:
     push ebp
