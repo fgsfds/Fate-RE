@@ -33813,3 +33813,7 @@ for _name, _raw, _public, _start, _end, _size in (('truncate_handle_', 0x86a1e, 
     LEAF_CODE_SLICES[_name] = (_public, _start, _end, _size)
 LEAVES['translate_read_dos_error_'] = (0x86c50, 10)
 LEAF_CODE_SLICES['translate_read_dos_error_'] = ('translate_read_dos_error_', 0, 10, 10)
+
+DATA_OFFSETS['_file_creation_mask'] = 0x16ab0
+LEAVES['prepare_dos_creation_attributes_'] = (0x86a6f, 26)
+LEAF_CODE_SLICES['prepare_dos_creation_attributes_'] = ('prepare_dos_creation_attributes_', 0, 26, 26)

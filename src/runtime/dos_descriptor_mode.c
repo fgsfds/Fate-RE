@@ -373,3 +373,17 @@ void translate_read_dos_error(void)
     put_ax_word(read_si_word());
     set_dos_errno((int)read_ax());
 }
+
+extern unsigned long file_creation_mask;
+/* Apply the default permissions and DOS read-only attribute for a new file. */
+void prepare_dos_creation_attributes(void);
+#pragma aux prepare_dos_creation_attributes modify exact [eax ecx] aborts;
+void prepare_dos_creation_attributes(void)
+{
+    if (!read_ax())
+        put_ax(0x180);
+    put_ax(read_ax() ^ file_creation_mask);
+    put_cx(0);
+    if (!(read_al() & 0x80))
+        put_cx(1);
+}

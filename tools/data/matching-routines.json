@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13700,
-  "unique_code_bytes": 354146,
-  "le_pointers": 20520,
+  "routines": 13701,
+  "unique_code_bytes": 354172,
+  "le_pointers": 20521,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -128342,6 +128342,16 @@
       "loaded_address": "0x61424",
       "bytes": 6,
       "le_pointers": 0
+    },
+    {
+      "symbol": "prepare_dos_creation_attributes_",
+      "object": "iomode.obj",
+      "object_sha256": "fbdf72c31a663873fb322cdbc4d85509fb55f5ff08db0edac9c8b688f9c69fd7",
+      "sha256": "3a4c143ac560e8e8b99cb99563efd9e2784eee1936ce4a3b49ba452c9ae745d2",
+      "raw_offset": "0x86a6f",
+      "loaded_address": "0x6146f",
+      "bytes": 26,
+      "le_pointers": 1
     },
     {
       "symbol": "create_path_",
