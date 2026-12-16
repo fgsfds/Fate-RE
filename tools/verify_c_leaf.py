@@ -33968,3 +33968,14 @@ SMALL_MODEL_DATA_REFERENCES['prepare_text_row_addresses_'] = {
     18: ('_text_columns', bytes.fromhex('0fbf15')),
 }
 LEAF_CONTEXT_SHA256['prepare_text_row_addresses_'] = 'b36bddf1da289365d2ad34cfaf2612cd26b3729cea8578876dbf2dba47181d39'
+
+LEAVES['prepare_text_row_copy_'] = (0x94f51, 24)
+LEAF_CODE_SLICES['prepare_text_row_copy_'] = ('prepare_text_row_copy_', 0, 24, 24)
+LEAF_CONTEXT_SHA256['prepare_text_row_copy_'] = '0c87960bff6e08676327f33bc06982387e09b3463dde695cdbc499a174ef0ca2'
+
+LEAVES['scale_text_row_stride_'] = (0x94f43, 14)
+LEAF_CODE_SLICES['scale_text_row_stride_'] = ('scale_text_row_stride_', 0, 14, 14)
+SMALL_MODEL_DATA_REFERENCES['scale_text_row_stride_'] = {
+    7: ('_text_columns', bytes.fromhex('660faf05')),
+}
+LEAF_CONTEXT_SHA256['scale_text_row_stride_'] = '8113e2dd0f39756bd338b00ce53c03d30be492cabf6348990830c8b1d3d14ebd'

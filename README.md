@@ -25,11 +25,11 @@ without that kit.
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 334,313 | 80.627% |
+| Compiler-generated instructions | 334,351 | 80.637% |
 | Inline assembly in C objects | 19,088 | 4.604% |
-| Standalone assembly, tables and alignment | 59,850 | 14.434% |
+| Standalone assembly, tables and alignment | 59,812 | 14.425% |
 | Unattributed tables and C bytes | 1,388 | 0.335% |
-| **Known assembly including inline assembly** | 78,938 | 19.038% |
+| **Known assembly including inline assembly** | 78,900 | 19.029% |
 <!-- code-attribution:end -->
 
 The bundled build uses the recovered Watcom 10.5 compiler. Its hash and version banner are verified. The original game compiler version remains unconfirmed. The optional Watcom 10.0a build requires a separate local installation. See [compiler recovery](docs/WATCOM-105-RECOVERY.md).
@@ -104,13 +104,13 @@ The graphics mode guard adds 13 compiler bytes with its video mode reference.
 
 The text cursor update adds 13 bytes, including six inline BIOS bytes.
 
-The current bundled inventory has 13,743 C placements covering 354,789 bytes (85.54%).
+The current bundled inventory has 13,745 C placements covering 354,827 bytes (85.54%).
 The latest marker retry audit measured 13,579 routines and left 291 routine
 bytes across 13 routines unresolved, plus 1,097 non-routine bytes unattributed.
 It does not separately classify compiler-generated tables. This recovered
 marker attribution without changing the standalone assembly inventory.
 Treating all unattributed bytes as assembly gives a conservative remainder of
-80,326 bytes (19.373%) for the bundled build. With local Watcom 10.0a modules,
+80,312 bytes (19.369%) for the bundled build. With local Watcom 10.0a modules,
 the carried-forward estimate is 78,493 known assembly bytes (18.930%) and a
 conservative 79,769 bytes (19.238%), before the new video setup slices. It applies the three verified red/blue
 instruction slices in `nextpage_`, both existing `nextpage_` tails, the

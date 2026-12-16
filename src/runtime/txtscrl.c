@@ -252,3 +252,32 @@ void prepare_text_row_addresses(void)
     scroll_ebx_arg(scroll_ebx_value() * 2);
     scroll_ebx_arg(scroll_ebx_value() + scroll_eax_value());
 }
+
+/* Save the row-copy parameters in the text mover's caller frame. */
+void prepare_text_row_copy(void);
+#pragma aux prepare_text_row_copy modify exact [eax edx] aborts;
+void prepare_text_row_copy(void)
+{
+    volatile S32 *frame = scroll_frame();
+    scroll_eax_arg(frame[6]);
+    frame[-2] = scroll_ecx_value();
+    scroll_eax_arg(scroll_eax_value() - frame[5]);
+    frame[-1] = scroll_ecx_value();
+    scroll_eax_arg(scroll_eax_value() + 1);
+    frame[-7] = scroll_edi_value();
+    scroll_eax_arg(scroll_eax_value() * 2);
+    scroll_edx_arg(frame[-1]);
+    frame[-5] = scroll_eax_value();
+}
+
+/* The row step is scaled in the low word while retaining the high word. */
+void scale_text_row_stride(void);
+#pragma aux scale_text_row_stride modify exact [eax] aborts;
+void scale_text_row_stride(void)
+{
+    volatile S32 *frame = scroll_frame();
+    union { S32 whole; short low; } step;
+    step.whole = frame[-3];
+    step.low *= text_columns;
+    frame[-3] = step.whole;
+}

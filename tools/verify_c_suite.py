@@ -8230,12 +8230,14 @@ for _symbol, _unit, *_ in _activation.placements():
 
 OBJECT_NAMES.update(dict.fromkeys(('scroll_height_size_', 'scroll_width_size_', 'scroll_scale_count_', 'scroll_graphics_y_bounds_', 'scroll_graphics_x_bounds_', 'scroll_clear_bounds_', 'scroll_move_bounds_', 'scroll_text_move_bounds_', 'scroll_clear_text_top_', 'scroll_clear_text_bottom_'), 'txtscrl'))
 OBJECT_NAMES['prepare_text_row_addresses_'] = 'txtscrl'
-GROUPS['txtscrl'] = (436, ())
+OBJECT_NAMES['prepare_text_row_copy_'] = 'txtscrl'
+OBJECT_NAMES['scale_text_row_stride_'] = 'txtscrl'
+GROUPS['txtscrl'] = (474, ())
 COMPILER_GROUP_PUBLIC_LAYOUTS['txtscrl'] = (
     ('scroll_height_size_', 0), ('scroll_width_size_', 19), ('scroll_scale_count_', 36),
     ('scroll_graphics_y_bounds_', 39), ('scroll_graphics_x_bounds_', 68),
     ('scroll_clear_bounds_', 103), ('scroll_move_bounds_', 154), ('scroll_text_move_bounds_', 223),
-    ('scroll_clear_text_top_', 316), ('scroll_clear_text_bottom_', 354), ('prepare_text_row_addresses_', 385))
+    ('scroll_clear_text_top_', 316), ('scroll_clear_text_bottom_', 354), ('prepare_text_row_addresses_', 385), ('prepare_text_row_copy_', 436), ('scale_text_row_stride_', 460))
 
 
 OBJECT_NAMES.update(dict.fromkeys(('newline_column_', 'text_newline_', 'text_wrap_cursor_', 'text_draw_single_', 'text_carriage_return_', 'text_update_bios_cursor_', 'text_pair_fits_', 'finish_text_cursor_update_'), 'txtout'))
