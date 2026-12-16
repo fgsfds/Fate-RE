@@ -34875,3 +34875,12 @@ for _symbol, _raw, _lo, _hi in (
 ):
     LEAVES[_symbol] = (_raw, _hi - _lo)
     LEAF_CODE_SLICES[_symbol] = ('check_stack_space_', _lo, _hi, 39)
+
+# The fatal call's trailing compiler return is unreachable and is not placed.
+DATA_OFFSETS['_overflow_message'] = 0x16c52
+LEAVES['stack_overflow_report_'] = (0x8c649, 15)
+LEAF_CODE_SLICES['stack_overflow_report_'] = ('report_stack_overflow_', 0, 15, 18)
+LEAF_CONTEXT_SHA256['report_stack_overflow_'] = 'bf93d7b8b1c574db0170441a913ad5ebbb54208b65fc6973164b7d417f716cc4'
+LEAF_CONTEXT_FIXUPS['report_stack_overflow_'] = {
+    1: ('_overflow_message', False), 11: ('fatal_runtime_error_', True),
+}

@@ -7518,6 +7518,8 @@ _row = next(row for row in ROUTINES if row[0] == 'check_stack_space')
 _split_assembly_c_slices(_row[0], ((6, 14), (0x14, 0x1b)), 'stack_bounds',
                          {0xa: 0x9447c, 0x17: 0x96c50})
 
+_split_assembly_c_slices('report_stack_overflow', ((0, 15),), 'overflow_report', {1: 0x96c52})
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

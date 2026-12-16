@@ -8549,6 +8549,10 @@ GROUPS['stkbound'] = (39, ('stack_check_bounds_', 'stack_check_selector_'))
 OBJECT_NAMES.update(dict.fromkeys(GROUPS['stkbound'][1], 'stkbound'))
 COMPILER_GROUP_PUBLIC_LAYOUTS['stkbound'] = (('check_stack_space_', 0),)
 
+GROUPS['ovrflow'] = (18, ('stack_overflow_report_',))
+OBJECT_NAMES['stack_overflow_report_'] = 'ovrflow'
+COMPILER_GROUP_PUBLIC_LAYOUTS['ovrflow'] = (('report_stack_overflow_', 0),)
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

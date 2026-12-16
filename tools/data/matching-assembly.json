@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3742,
-  "unique_code_bytes": 56511,
-  "le_pointers": 1884,
+  "routines": 3741,
+  "unique_code_bytes": 56496,
+  "le_pointers": 1883,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -4761,18 +4761,6 @@
       "public_entry": "0x67018",
       "binary_offset": 18,
       "le_pointers": 0
-    },
-    {
-      "symbol": "report_stack_overflow",
-      "source": "src/runtime/stack_checks.asm",
-      "binary": "stack_checks.bin",
-      "sha256": "f7aee9fbbfeaf8784160256a79777b0a1fc0ef417e9e1434175156dae943f9e4",
-      "bytes": 15,
-      "raw_offset": "0x8c649",
-      "loaded_address": "0x67049",
-      "public_entry": "0x67049",
-      "binary_offset": 67,
-      "le_pointers": 1
     },
     {
       "symbol": "replace_masked_byte",

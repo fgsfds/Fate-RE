@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 14062,
-  "unique_code_bytes": 358128,
-  "le_pointers": 20665,
+  "routines": 14063,
+  "unique_code_bytes": 358143,
+  "le_pointers": 20666,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -131611,6 +131611,16 @@
       "raw_offset": "0x8c63f",
       "loaded_address": "0x6703f",
       "bytes": 7,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "stack_overflow_report_",
+      "object": "ovrflow.obj",
+      "object_sha256": "7d88bf23892ffc43fd9e1974ba8458c812bc1023577ac1160e1a62fc52d67497",
+      "sha256": "f7aee9fbbfeaf8784160256a79777b0a1fc0ef417e9e1434175156dae943f9e4",
+      "raw_offset": "0x8c649",
+      "loaded_address": "0x67049",
+      "bytes": 15,
       "le_pointers": 1
     },
     {
