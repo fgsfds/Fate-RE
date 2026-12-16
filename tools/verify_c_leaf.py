@@ -33979,3 +33979,11 @@ SMALL_MODEL_DATA_REFERENCES['scale_text_row_stride_'] = {
     7: ('_text_columns', bytes.fromhex('660faf05')),
 }
 LEAF_CONTEXT_SHA256['scale_text_row_stride_'] = '8113e2dd0f39756bd338b00ce53c03d30be492cabf6348990830c8b1d3d14ebd'
+
+LEAVES['load_text_row_copy_'] = (0x94f74, 12)
+LEAF_CODE_SLICES['load_text_row_copy_'] = ('load_text_row_copy_', 0, 12, 12)
+LEAF_CONTEXT_SHA256['load_text_row_copy_'] = '6522bac25505b63ae78be7bf3eb4bc30252bbf1b111d58324e56ad4cbd0458dc'
+
+LEAVES['advance_text_row_copy_'] = (0x94f99, 14)
+LEAF_CODE_SLICES['advance_text_row_copy_'] = ('advance_text_row_copy_', 0, 14, 14)
+LEAF_CONTEXT_SHA256['advance_text_row_copy_'] = '36564162100153d59f8f37effb11ea3a0fcca048537dc7b6e3c9220010f3e861'

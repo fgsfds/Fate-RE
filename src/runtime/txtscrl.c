@@ -281,3 +281,28 @@ void scale_text_row_stride(void)
     step.low *= text_columns;
     frame[-3] = step.whole;
 }
+
+/* Load the far-copy arguments from the text mover's caller frame. */
+void load_text_row_copy(void);
+#pragma aux load_text_row_copy modify exact [eax ecx esi edi] aborts;
+void load_text_row_copy(void)
+{
+    volatile S32 *frame = scroll_frame();
+    scroll_eax_arg((short)frame[-5]);
+    scroll_ecx_arg(frame[-2]);
+    scroll_esi_arg(frame[-7]);
+    scroll_edi_arg(scroll_ebx_value());
+}
+
+/* Advance both row addresses after a copy. */
+void advance_text_row_copy(void);
+#pragma aux advance_text_row_copy modify exact [eax ebx] aborts;
+void advance_text_row_copy(void)
+{
+    volatile S32 *frame = scroll_frame();
+    scroll_eax_arg((short)frame[-3]);
+    scroll_eax_arg(scroll_eax_value() * 2);
+    --frame[-4];
+    frame[-7] += scroll_eax_value();
+    scroll_ebx_arg(scroll_ebx_value() + scroll_eax_value());
+}
