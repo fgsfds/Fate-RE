@@ -117,3 +117,16 @@ long text_pair_fits(void)
     newline_eax_arg(newline_from_eax() - 1);
     return newline_from_edx() <= newline_from_eax();
 }
+
+extern short cursor_dx_value(void);
+#pragma aux cursor_dx_value = "" value [dx] modify exact [];
+extern void cursor_interrupt(void);
+#pragma aux cursor_interrupt = "push bp" "int 10h" "pop bp" modify exact [eax ebx ecx edx];
+/* Finish packing the row and column and update the BIOS cursor. */
+void finish_text_cursor_update(void);
+#pragma aux finish_text_cursor_update modify exact [eax ebx ecx edx] aborts;
+void finish_text_cursor_update(void)
+{
+    cursor_dx_arg(cursor_dx_value() + text_cursor_column);
+    cursor_interrupt();
+}

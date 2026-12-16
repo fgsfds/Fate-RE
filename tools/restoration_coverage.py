@@ -15,7 +15,8 @@ ATTR_END = '<!-- code-attribution:end -->'
 # Three reused DOS service sequences add six inline bytes each.
 # Two reused DOS read services add six inline bytes each.
 # Graphics text row setup uses 28 inline BIOS instruction bytes.
-INLINE_BYTES = 19082
+# The text cursor BIOS update adds six inline bytes.
+INLINE_BYTES = 19088
 UNATTRIBUTED_BYTES = 1388
 
 

@@ -33906,3 +33906,7 @@ SMALL_MODEL_DATA_REFERENCES['validate_graphics_text_mode_'] = {
 LEAF_CONTEXT_SHA256['validate_graphics_text_mode_'] = 'bec44d663b5ff37b720a19d41635da62c27bc2c5a0e78355f5db3f20b2005713'
 LEAVES['graphics_rows_mode_guard_'] = (0x96666, 13)
 LEAF_CODE_SLICES['graphics_rows_mode_guard_'] = ('validate_graphics_text_mode_', 0, 13, 30)
+
+LEAVES['finish_text_cursor_update_'] = (0x9409c, 13)
+LEAF_CODE_SLICES['finish_text_cursor_update_'] = ('finish_text_cursor_update_', 0, 13, 13)
+LEAF_CONTEXT_FIXUPS['finish_text_cursor_update_'] = {3: ('_text_cursor_column', False)}
