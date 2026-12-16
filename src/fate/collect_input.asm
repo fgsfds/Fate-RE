@@ -420,8 +420,7 @@ section .retained_12 align=1 vstart=0x2decd follows=.retained_11
     shl eax, 8
     or ecx, eax
     xor eax, eax
-    mov al, byte [key_action_2]
-    mov word [input_actions], cx
+    times 12 db 0 ; C input_action_keys_2_load_store_
     mov al, byte [eax + key_state]
     xor ah, ah
     mov esi, ecx

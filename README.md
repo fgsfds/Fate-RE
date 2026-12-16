@@ -24,14 +24,14 @@ without that kit.
 
 | CODE attribution | Bundled 10.5 | With local 10.0a modules |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 331,657 (79.987%) | 334,698 (80.720%) |
+| Compiler-generated instructions | 331,669 (79.990%) | 334,698 (80.720%) |
 | Inline assembly in C objects | 18,795 (4.533%) | 18,764 (4.525%) |
-| Standalone assembly, tables and alignment | 62,402 (15.050%) | 59,741 (14.408%) |
+| Standalone assembly, tables and alignment | 62,390 (15.047%) | 59,741 (14.408%) |
 | Compiler-generated tables in CODE | 160 (0.039%) | 160 (0.039%) |
 | Unattributed tables and C bytes | 1,625 (0.392%) | 1,276 (0.308%) |
-| **Assembly including inline and tables** | **81,197 (19.583%)** | **78,505 (18.933%)** |
+| **Assembly including inline and tables** | **81,185 (19.580%)** | **78,505 (18.933%)** |
 
-The bundled column has 13,578 C placements covering 352,237 bytes (84.95%).
+The bundled column has 13,579 C placements covering 352,249 bytes (84.95%).
 The last full marker audit left 688 C bytes across 15 routines unresolved,
 in addition to 937 compiler-table bytes. The optional
 10.0a column carries forward its last audited split and applies both verified
@@ -41,7 +41,7 @@ the inventory-panel epilogue, the reused 52-byte BIOS setup slice, the
 discovery guard, the profile-one short-walk range check, the two mouse-input
 delta clamps, the CGA pixel-address prefix and 160 bytes of encounter tables.
 Treating every unattributed byte as assembly raises the conservative
-remainders to 82,822 bytes (19.974%) bundled and 79,781 bytes (19.241%) with
+remainders to 82,810 bytes (19.972%) bundled and 79,781 bytes (19.241%) with
 local 10.0a modules.
 The bundled build also reuses a 17-byte keyboard-turn clamp slice, three
 18-byte graphics-line copy slices, and seven additional IPX slices from the existing
@@ -56,6 +56,9 @@ The existing `collect_input_actions_context_` object also supplies an
 18-byte forward upper clamp and a 27-byte strafe-left key guard. Their four
 data relocations resolve to the pinned addresses; these slices are not yet
 credited to the optional 10.0a estimate.
+The same object now supplies a 12-byte key-action load and input-action store
+with both LE relocations verified against the pinned image. The optional 10.0a
+build already owns the full input routine in C, so its estimate does not change.
 The existing `get_vesa_mode_info_` object also supplies a 32-byte compiler
 generated copy and DPMI-call sequence inside the video DOS allocation routine;
 its data relocation and both calls match the pinned image. The optional 10.0a

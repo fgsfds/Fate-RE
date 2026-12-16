@@ -299,13 +299,19 @@ def bind_production(exe,build,*,stop=699,asm=None):
         assert not fields and code==original[alias['address']-START:alias['address']-START+len(code)]
         v.verify_leaf_relocations(code,data,pointers,alias['address'],code_bindings=fields)
         install(alias['address'],code);C_sites+=len(data)
+    actions=(build/'inpacts.obj').read_bytes();fields={}
+    code,data=v.bind_leaf_details(actions,'input_action_keys_2_load_store_',v.DATA_OFFSETS,
+        address=0x2dede,functions=v.FUNCTION_ADDRESSES,code_bindings=fields)
+    assert not fields and code==original[0x2dede-START:0x2dede-START+12]
+    v.verify_leaf_relocations(code,data,pointers,0x2dede,code_bindings=fields)
+    install(0x2dede,code);C_sites+=len(data)
     assembly=((asm or build/'asm')/'collect_input.bin').read_bytes();assert len(assembly)==999
     for row in layout['retained']:
         code=assembly[row['binary_offset']:row['binary_offset']+row['size']]
         assert code==original[row['address']-START:row['address']-START+row['size']]
         assert {site-row['address']:target for site,target in pointers.between(row['address'],row['address']+row['size'])}=={int(k):value for k,value in row['fixups'].items()}
         install(row['address'],code)
-    assert len(covered)==SIZE and output==original and C_sites==208
+    assert len(covered)==SIZE and output==original and C_sites==210
     fields={};natural,data=v.bind_leaf_details(blob,group.PUBLIC,layout['DATA'],address=START,functions=functions(),code_bindings=fields)
     assert not fields and len(natural)==1297 and len(data)==121
     sites={site-START:target for site,target in pointers.between(START,START+stop)}

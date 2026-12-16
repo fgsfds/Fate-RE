@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13578,
-  "unique_code_bytes": 352237,
-  "le_pointers": 20425,
+  "routines": 13579,
+  "unique_code_bytes": 352249,
+  "le_pointers": 20427,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -67552,6 +67552,16 @@
       "loaded_address": "0x2de51",
       "bytes": 124,
       "le_pointers": 14
+    },
+    {
+      "symbol": "input_action_keys_2_load_store_",
+      "object": "inpacts.obj",
+      "object_sha256": "c36b967e47ff92486985358fd9a2ae0206416333b78f4057e258e574b57149a5",
+      "sha256": "9fb663e89a517f591e48a0f0c69d69d8ffdcbe6ede58ffe621ecd54957e9e2f1",
+      "raw_offset": "0x534de",
+      "loaded_address": "0x2dede",
+      "bytes": 12,
+      "le_pointers": 2
     },
     {
       "symbol": "input_action_keys_1011_0_",

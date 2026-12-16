@@ -33486,6 +33486,9 @@ for _ranged in (_one_ranged, _two_ranged, _movement, _destination, _setup, _phys
         LEAF_CODE_SLICES[_symbol] = (_public, _offset, _offset + _length, _size)
 LEAF_CODE_SLICES['address_cga_two_bit_prefix_'] = (
     'address_cga_mono_pixel_', 0, 22, 126)
+LEAVES['input_action_keys_2_load_store_'] = (0x534de, 12)
+LEAF_CODE_SLICES['input_action_keys_2_load_store_'] = (
+    'collect_input_actions_context_', 0xa2b, 0xa37, 3195)
 
 
 if __name__ == '__main__':
