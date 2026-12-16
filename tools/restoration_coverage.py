@@ -13,7 +13,8 @@ ATTR_END = '<!-- code-attribution:end -->'
 # Carried from the bundled compiler marker audit. Update these when a new
 # marker audit changes the split; ordinary C-only spans do not change it.
 # Three reused DOS service sequences add six inline bytes each.
-INLINE_BYTES = 19042
+# Two reused DOS read services add six inline bytes each.
+INLINE_BYTES = 19054
 UNATTRIBUTED_BYTES = 1388
 
 

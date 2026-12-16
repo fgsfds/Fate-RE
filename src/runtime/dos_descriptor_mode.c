@@ -437,3 +437,13 @@ void select_dos_translation(void)
     }
     put_dx(read_ax());
 }
+
+/* Read into the current DOS buffer, preserving the carry result in EAX. */
+void read_dos_buffer(void);
+#pragma aux read_dos_buffer modify exact [eax edx] aborts;
+void read_dos_buffer(void)
+{
+    put_dx(read_bp());
+    put_ah(0x3f);
+    dos_handle_service();
+}

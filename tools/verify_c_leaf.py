@@ -33853,3 +33853,7 @@ for _name, _raw, _start, _end in (
 ):
     LEAVES[_name] = (_raw, _end - _start)
     LEAF_CODE_SLICES[_name] = ('select_dos_translation_', _start, _end, 26)
+
+for _name, _raw in (('read_binary_service_', 0x86c38), ('read_text_service_', 0x86c70)):
+    LEAVES[_name] = (_raw, 10)
+    LEAF_CODE_SLICES[_name] = ('read_dos_buffer_', 0, 10, 10)
