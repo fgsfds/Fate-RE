@@ -587,3 +587,26 @@ void select_near_heap_region(void)
         in_cx(near_heap_head);
     }
 }
+
+extern unsigned long heap_frame(void);
+#pragma aux heap_frame = value [ebp] modify exact [];
+extern void in_bx(unsigned long);
+#pragma aux in_bx = parm [ebx] modify exact [];
+extern unsigned long heap_data_selector(void);
+#pragma aux heap_data_selector = 0x8c 0xda value [edx] modify exact [edx];
+extern unsigned long allocate_heap_region(unsigned long, unsigned long, unsigned long);
+#pragma aux allocate_heap_region "__MemAllocator" parm [eax] [ebx] [edx] value [eax] modify exact [eax];
+
+/* Try the current region with its data selector and requested size. */
+void try_near_heap_region(void);
+#pragma aux try_near_heap_region modify exact [eax ebx edx] aborts;
+void try_near_heap_region(void)
+{
+    in_dx(heap_data_selector());
+    in_ax(heap_frame());
+    near_heap_rover = from_cx();
+    in_dx(from_dx() & 0xffffUL);
+    in_ax(from_si());
+    in_bx(from_cx());
+    in_bx(allocate_heap_region(from_ax(), from_bx(), from_dx()));
+}

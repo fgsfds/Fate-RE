@@ -33763,3 +33763,7 @@ LEAF_CODE_SLICES['select_minimum_heap_size_'] = ('select_minimum_heap_size_', 0,
 for _name, _raw, _start, _end in (('heap_region_limit_', 0x868ac, 0, 6), ('heap_region_rover_', 0x868b4, 0xc, 0x14), ('heap_region_head_', 0x868be, 0x16, 0x22)):
     LEAVES[_name] = (_raw, _end - _start)
     LEAF_CODE_SLICES[_name] = ('select_near_heap_region_', _start, _end, 34)
+
+FUNCTION_ADDRESSES['__MemAllocator'] = 0x64f9e
+LEAVES['try_near_heap_region_'] = (0x868d0, 27)
+LEAF_CODE_SLICES['try_near_heap_region_'] = ('try_near_heap_region_', 0, 27, 27)
