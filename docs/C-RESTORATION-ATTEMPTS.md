@@ -457,6 +457,6 @@ before repeating a matrix.
   draft is in `work/initialize-video-mode-ghidra/ghidra.log`. A focused 10.5
   probe matched the 18-byte scanline loop and its `ylookup` LE reference;
   it, the 14-byte zero/pitch/height setup, the 31-byte page count setup and
-  the 54-byte page count clamp and stereo selection, 31-byte picking center initialization, and 10-byte mode number store now compile from C. The BIOS
+  the 54-byte page count clamp and stereo selection, 31-byte picking center initialization, 10-byte mode number store, and 47-byte view setup now compile from C. The BIOS
   and port-I/O paths remain in assembly.
   A whole-function C trial needs stronger evidence for those paths.

@@ -32859,6 +32859,11 @@ for _symbol, _raw, _size, _extent, _fixups in (
             2: ('_picking_x', False), 10: ('_half_view_width', False),
             15: ('_picking_x', False), 20: ('_view_height', False),
             27: ('_picking_y', False)}),
+        ('initialize_video_view_setup_', 0x6fd96, 47, 47, {
+            2: ('_ydim', False), 8: ('_xdim', False),
+            19: ('video_setview_', True), 26: ('video_prepare_', True),
+            33: ('_palette', False), 38: ('_current_brightness', False),
+            43: ('video_setbrightness_', True)}),
         ('initialize_video_mode_number_', 0x6fde4, 10, 10, {
             2: ('_qsetmode', False)})):
     LEAVES[_symbol] = (_raw, _size)
@@ -33574,3 +33579,5 @@ LEAF_CODE_SLICES['input_cursor_mouse_delta_zero_'] = (
 
 if __name__ == '__main__':
     _cli_main()
+
+FUNCTION_ADDRESSES.update({'video_setview_': 0x56f0a, 'video_prepare_': 0x5d0aa, 'video_setbrightness_': 0x59bee})

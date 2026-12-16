@@ -6393,19 +6393,15 @@ ROUTINES.remove(_voriginal)
 _vname, _vsource, _vfile, _vbase, _vsize, _vfields = _voriginal
 _voffset, _vgroup = GROUP_SLICES.pop(_vname, (0, _vsize))
 _vdata = DATA_POINTER_SITES.pop(_vname, ())
-_vbegin, _vend = 0x2a1, 0x316
+_vbegin, _vend = 0x2a1, 0x36e
 if (_vbase != 0x4a480 or _vsize != 883
         or {site for site in _vfields if _vbegin <= site < _vend} != {
             0x2a5, 0x2ab, 0x2b6, 0x2c8, 0x2ce, 0x2d7, 0x2dc,
-            0x2e3, 0x2ed, 0x2fc, 0x303, 0x30e}
+            0x2e3, 0x2ed, 0x2fc, 0x303, 0x30e, 0x318, 0x31e, 0x337, 0x33c,
+            0x347, 0x34f, 0x354, 0x359, 0x360, 0x366}
         or any(site < bound < site + 4 for site in _vfields for bound in (_vbegin, _vend))):
-    raise ValueError('Unexpected video scanline partition')
-if ({site for site in _vfields if 0x345 <= site < 0x364}
-        != {0x347, 0x34f, 0x354, 0x359, 0x360}
-        or {site for site in _vfields if 0x364 <= site < 0x36e} != {0x366}
-        or any(site < bound < site + 4 for site in _vfields for bound in (0x345, 0x364, 0x36e))):
-    raise ValueError('Unexpected video picking partition')
-for _a, _b in ((0, _vbegin), (_vend, 0x345), (0x36e, _vsize)):
+    raise ValueError('Unexpected video setup partition')
+for _a, _b in ((0, _vbegin), (_vend, _vsize)):
     _symbol = 'initialize_video_retained_' + format(_a, 'x')
     _fields = {site - _a: target for site, target in _vfields.items()
                if _a <= site < _b}

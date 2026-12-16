@@ -84,6 +84,30 @@ void initialize_video_stereo_pages(void)
         display_page_count = 4;
 }
 
+extern S32 xdim, ydim;
+extern unsigned char current_brightness, palette[];
+extern void video_setview(S32, S32, S32, S32);
+#pragma aux video_setview parm [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx esi edi];
+extern void video_prepare(S32);
+#pragma aux video_prepare parm [eax] modify exact [eax ebx ecx edx esi edi];
+extern void video_zero_eax(S32);
+#pragma aux video_zero_eax = "" parm [eax] modify exact [];
+extern void video_palette_arg(const unsigned char *);
+#pragma aux video_palette_arg = "" parm [edx] modify exact [];
+extern void video_setbrightness(S32);
+#pragma aux video_setbrightness parm [eax] modify exact [eax ebx ecx edx esi edi];
+void initialize_video_view_setup(void);
+#pragma aux initialize_video_view_setup modify exact [eax ebx ecx edx esi edi] aborts;
+void initialize_video_view_setup(void)
+{
+    video_setview(0, 0, xdim - 1, ydim - 1);
+    video_prepare(0);
+    video_zero_eax(0);
+    video_palette_arg(palette);
+    video_setbrightness((S32)current_brightness);
+}
+
+
 extern S32 picking_x, picking_y, half_view_width, view_height;
 void initialize_video_picking_center(void);
 #pragma aux initialize_video_picking_center modify exact [eax] aborts;
