@@ -34937,3 +34937,15 @@ for _symbol, _raw, _lo, _hi in (
 ):
     LEAVES[_symbol] = (_raw, _hi - _lo)
     LEAF_CODE_SLICES[_symbol] = ('readable_descriptor_mode_', _lo, _hi, 36)
+
+# Native instructions shared with the historical binary64 narrowing helper.
+LEAF_CONTEXT_SHA256['double_to_float_'] = '087c5345736cd0bb10d84fe5dc85c4277d044b6e05053f3cfa826274d89a718a'
+LEAF_CONTEXT_FIXUPS['double_to_float_'] = {}
+LEAVES['double_float_exponent_test_'] = (0x992cb, 6)
+LEAF_CODE_SLICES['double_float_exponent_test_'] = ('double_to_float_', 0x2, 0x8, 112)
+LEAVES['double_float_round_add_'] = (0x992db, 5)
+LEAF_CODE_SLICES['double_float_round_add_'] = ('double_to_float_', 0x1f, 0x24, 112)
+LEAVES['double_float_overflow_test_'] = (0x992e5, 6)
+LEAF_CODE_SLICES['double_float_overflow_test_'] = ('double_to_float_', 0x39, 0x3f, 112)
+LEAVES['double_float_underflow_test_'] = (0x992ed, 6)
+LEAF_CODE_SLICES['double_float_underflow_test_'] = ('double_to_float_', 0x4b, 0x51, 112)

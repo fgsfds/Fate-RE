@@ -8571,6 +8571,13 @@ GROUPS['rdmode'] = (36, ('read_mode_lookup_', 'read_mode_test_', 'read_access_te
 OBJECT_NAMES.update(dict.fromkeys(GROUPS['rdmode'][1], 'rdmode'))
 COMPILER_GROUP_PUBLIC_LAYOUTS['rdmode'] = (('readable_descriptor_mode_', 0),)
 
+
+# The narrowing helper contributes independently verified native instructions.
+OBJECT_NAMES['double_float_exponent_test_'] = 'dblflt'
+OBJECT_NAMES['double_float_round_add_'] = 'dblflt'
+OBJECT_NAMES['double_float_overflow_test_'] = 'dblflt'
+OBJECT_NAMES['double_float_underflow_test_'] = 'dblflt'
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

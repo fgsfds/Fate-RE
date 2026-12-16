@@ -7536,6 +7536,10 @@ for _start, _end in ((0x61603, 0x61608), (0x6160e, 0x61610), (0x61626, 0x61628),
                 and row[3] <= _start and _end <= row[3] + row[4])
     _split_assembly_c_slices(_row[0], ((_start - _row[3], _end - _row[3]),), 'read_mode_check')
 
+# Native C implements these individual operations in double_to_float.
+_split_assembly_c_slices('double_to_float',
+    ((1, 7), (0x11, 0x16), (0x1b, 0x21), (0x23, 0x29)), 'narrowing')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
