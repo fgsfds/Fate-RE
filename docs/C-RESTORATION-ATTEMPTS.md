@@ -238,6 +238,16 @@ before repeating a matrix.
   Witchaven II `ENGINE.OBJ` as a temporary code-generation oracle, not a
   drop-in implementation. Evidence: `work/nextpage-clock-tail-exact/`.
 
+- **Pinned Vanilla Duke `nextpage()` source trial:** the source is hash-verified
+  against revision `05ba48edb2da5b3256736039b03a853e1ea0ceef`. A standalone
+  Watcom 10.5 compile produces 784 CODE bytes for Fate's 1,655-byte public.
+  Its six-byte register-save prologue matches, and the page-flip wait loop has
+  matching instruction sequences, but the trial omits Fate-specific backend
+  paths. Exact relocation binding stops at the source's `_permtail` state, so
+  no C coverage is credited. Do not retry as a whole-unit replacement; port
+  the missing Fate control flow before seeking exact spans. Evidence:
+  `work/nextpage-original-source-sweep/`.
+
 - **`interact_with_sector_sprites` distance:** three C forms fused/reordered loads and emitted JGE instead of JNS. Keep the EAX/EDX/ESI lifetimes and probe TEST/JNS separately. `work/sprite-interaction-probe/`.
 - **Encoded raster lookup:** integer-address C adds SUB; negative pointer indexing matches but escapes object bounds. Keep the palette load as one six-byte Watcom auxiliary; setup patches the operands at `0x74994` and `0x7499c`. `work/mspritevline-c/`.
 
