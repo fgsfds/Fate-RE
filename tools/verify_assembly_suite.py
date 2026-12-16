@@ -7153,6 +7153,14 @@ _split_assembly_c_slices('configure_text_rows_in_text_mode_text_rows_retained_1'
     ((0x23, 0x28),), 'default_rows')
 _split_assembly_c_slices('configure_text_rows_in_text_mode_text_rows_retained_2',
     ((0x4b, 0x50), (0xa6, 0xad), (0xaf, 0xb4)), 'font_services')
+_split_assembly_c_slices('configure_text_rows_in_text_mode_text_rows_retained_0',
+    ((0, 2),), 'saved_registers')
+_split_assembly_c_slices('configure_text_rows_in_text_mode_text_rows_retained_2_font_services_retained_0',
+    ((5, 8), (0x45, 0x49)), 'font_checks')
+_split_assembly_c_slices('configure_text_rows_in_text_mode_text_rows_retained_2_font_services_retained_suffix',
+    ((0xf, 0x13), (0x27, 0x2a)), 'font_checks')
+_split_assembly_c_slices('configure_text_rows_in_graphics_mode_graphics_rows_retained_4',
+    ((2, 4),), 'font_register')
 
 _split_assembly_c_slices('draw_text_character', ((0x16, 0x3a),), 'text_buffer',
                           {0x19: 0x30920a, 0x21: 0x96d05, 0x28: 0x96cf9,
