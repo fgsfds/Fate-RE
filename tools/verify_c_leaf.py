@@ -33669,3 +33669,6 @@ LEAVES['text_pair_fits_'] = (0x93fd0, 17)
 LEAF_CODE_SLICES['text_pair_fits_'] = ('text_pair_fits_', 0, 17, 26)
 LEAF_CONTEXT_FIXUPS['text_pair_fits_'] = {
     3: ('_text_window_right', False), 10: ('_text_cursor_column', False)}
+
+LEAVES['expand_dgroup_limit_slice_'] = (0x8ab99, 24)
+LEAF_CODE_SLICES['expand_dgroup_limit_slice_'] = ('free_space_at_break_', 0x24, 0x3c, 78)

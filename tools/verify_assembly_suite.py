@@ -7103,6 +7103,24 @@ _split_assembly_c_slices('address_cga_two_bit_pixel', ((0, 22),), 'cga')
 _split_assembly_c_slices('execute_graphics_line_kernel',
                           ((194, 212), (270, 288), (375, 393)), 'copy')
 
+# Reuse the verified selector-limit block from the near-heap query.
+_original = next(row for row in ROUTINES if row[0] == 'expand_dgroup')
+ROUTINES.remove(_original)
+_name, _source, _file, _base, _size, _fields = _original
+_offset, _group = GROUP_SLICES.pop(_name, (0, _size))
+_data = DATA_POINTER_SITES.pop(_name, ())
+if (_base != 0x65535 or _size != 324
+        or {site for site in _fields if 0x64 <= site < 0x7c} != {104, 120}
+        or any(site < bound < site + 4 for site in _fields for bound in (0x64, 0x7c))):
+    raise ValueError('Unexpected heap growth slice')
+for _a, _b in ((0, 0x64), (0x7c, _size)):
+    _symbol = 'expand_dgroup_retained_' + format(_a, 'x')
+    _pointers = {site - _a: target for site, target in _fields.items() if _a <= site < _b}
+    ROUTINES.append((_symbol, _source, _file, _base + _a, _b - _a, _pointers))
+    GROUP_SLICES[_symbol] = (_offset + _a, _group)
+    DATA_POINTER_SITES[_symbol] = tuple(site - _a for site in _data if _a <= site < _b)
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

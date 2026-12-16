@@ -808,6 +808,7 @@ OBJECT_NAMES.update(dict.fromkeys(DOS_INTERRUPT_VECTORS, 'rtgetvec'))
 OBJECT_NAMES['__open_flags_'] = 'openflag'
 NEAR_HEAP_BOOKKEEPING = ('unlink_near_heap_', 'free_space_at_break_', 'link_and_initialize_heap_')
 OBJECT_NAMES.update(dict.fromkeys(NEAR_HEAP_BOOKKEEPING, 'heapul'))
+OBJECT_NAMES['expand_dgroup_limit_slice_'] = 'heapul'
 OBJECT_NAMES['release_empty_heaps_'] = 'heapfree'
 NEAR_HEAP_RESIZE = (
     'resize_dpmi_heap_', 'resize_heap_target_', 'resize_heap_result_',

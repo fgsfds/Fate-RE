@@ -64,9 +64,9 @@ class CoverageRendering(unittest.TestCase):
                 update_document(text, 'replacement')
 
     def test_attribution_balances_and_replaces_only_its_block(self):
-        block = attribution_text(353193, 61446)
-        self.assertIn('| 332,905 | 80.288% |', block)
-        self.assertIn('| 80,346 | 19.377% |', block)
+        block = attribution_text(353234, 61405)
+        self.assertIn('| 332,939 | 80.296% |', block)
+        self.assertIn('| 80,312 | 19.369% |', block)
         original = 'before\n' + ATTR_START + '\nstale\n' + ATTR_END + '\nafter'
         self.assertEqual(update_attribution(original, block), 'before\n' + block + '\nafter')
         with self.assertRaisesRegex(ValueError, 'Invalid CODE attribution'):
