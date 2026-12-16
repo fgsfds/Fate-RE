@@ -7241,6 +7241,11 @@ _split_assembly_c_slices('address_cga_two_bit_pixel_cga_retained_suffix',
     ((0, 14), (17, 26), (31, 38), (38, 51), (51, 57),
      (57, 70), (70, 77), (77, 82)), 'cga_address',
     {22: 0x309226, 34: 0x3091f6, 41: 0x3091f0, 47: 0x3091f6, 53: 0x309228, 60: 0x3091ec})
+_split_assembly_c_slices('draw_graphics_span',
+    ((0, 12), (0x12, 0x1f), (0x29, 0x33), (0x35, 0x41), (0x45, 0x4b),
+     (0x4d, 0x54), (0x8b, 0x92), (0xa0, 0xa7), (0xa7, 0xad), (0xad, 0xb6)),
+    'span', {20: 0x309212, 27: 0x96c80, 46: 0x96c94, 56: 0x3091f6,
+             80: 0x96c97, 142: 0x3091f6, 163: 0x96c80, 169: 0x3091ec})
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

@@ -101,6 +101,7 @@ def instructions(row, markers):
             'drawmasks_copybuf_source_setup_': (),
             'held_sprite_entry_type_cursor_gate': (),
             'cga_two_bit_mask_rotate_': ((0, 7),),
+            'graphics_span_load_screen_': ((0, 6),),
         }
         spans = inline_by_symbol.get(row['symbol'])
         if spans is None:

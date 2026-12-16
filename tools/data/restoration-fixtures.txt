@@ -509,3 +509,4 @@ check_actor_goal {exe} {build} | agoal0 agoal1 agoal2
 check_actor_patrol {exe} | actcomm actdist actdsts actedx actstack agoal0 agoal1 agoal2 ar0 ar1 ar2 ar3 ar4 ar5 ar6 ar7 avis0 avis1 avis2 avis3 avis4 avis5 avis6 m5act m5sight sndalt sndstate sndstk
 check_near_malloc {exe} {build}/nearmal.obj | nearmal
 check_cga_two_bit {exe} {build}/cgatwo.obj | cgatwo
+check_graphics_span {exe} {build}/gspan.obj | gspan
