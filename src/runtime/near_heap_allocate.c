@@ -413,3 +413,13 @@ void estimate_heap_scan(void)
     in_cx(from_cx() - 1UL);
     require_list_scan();
 }
+
+/* Choose the first free-list cursor at or above the released block. */
+void select_free_list_cursor(unsigned long block);
+#pragma aux select_free_list_cursor parm [esi] modify exact [edi] aborts;
+void select_free_list_cursor(unsigned long block)
+{
+    unsigned long cursor = retain_allocation_index(*(const volatile unsigned long *)(from_bx() + 12UL));
+    if (block < cursor)
+        allocation_in_di(retain_allocation_index(*(const volatile unsigned long *)(from_bx() + 40UL)));
+}
