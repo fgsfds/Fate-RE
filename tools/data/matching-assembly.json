@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3670,
-  "unique_code_bytes": 57841,
-  "le_pointers": 1914,
+  "routines": 3672,
+  "unique_code_bytes": 57827,
+  "le_pointers": 1912,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -45563,18 +45563,6 @@
       "le_pointers": 2
     },
     {
-      "symbol": "probe_video_adapter_bios_setup_retained_0",
-      "source": "src/runtime/graphics_adapter_probe.asm",
-      "binary": "graphics_adapter_probe.bin",
-      "sha256": "b7c7bd0e8354b254f98cdb9c86b3a0324ab92cbe0a78a867f1872a68d06f81b1",
-      "bytes": 36,
-      "raw_offset": "0x984d2",
-      "loaded_address": "0x72ed2",
-      "public_entry": "0x72ed2",
-      "binary_offset": 0,
-      "le_pointers": 2
-    },
-    {
       "symbol": "probe_video_adapter_bios_setup_retained_1",
       "source": "src/runtime/graphics_adapter_probe.asm",
       "binary": "graphics_adapter_probe.bin",
@@ -45693,6 +45681,42 @@
       "public_entry": "0x6f88f",
       "binary_offset": 249,
       "le_pointers": 1
+    },
+    {
+      "symbol": "probe_video_adapter_bios_setup_retained_0_override_retained_0",
+      "source": "src/runtime/graphics_adapter_probe.asm",
+      "binary": "graphics_adapter_probe.bin",
+      "sha256": "37f800011a9c393df0b6b00bad189770002cc1fa8a92ba5f45bfa500726cf475",
+      "bytes": 10,
+      "raw_offset": "0x984d2",
+      "loaded_address": "0x72ed2",
+      "public_entry": "0x72ed2",
+      "binary_offset": 0,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "probe_video_adapter_bios_setup_retained_0_override_retained_1",
+      "source": "src/runtime/graphics_adapter_probe.asm",
+      "binary": "graphics_adapter_probe.bin",
+      "sha256": "3f099c44029caeaae14a9b95479928351183722e005f4993496d5720280a33d3",
+      "bytes": 2,
+      "raw_offset": "0x984e4",
+      "loaded_address": "0x72ee4",
+      "public_entry": "0x72ee4",
+      "binary_offset": 18,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "probe_video_adapter_bios_setup_retained_0_override_retained_suffix",
+      "source": "src/runtime/graphics_adapter_probe.asm",
+      "binary": "graphics_adapter_probe.bin",
+      "sha256": "ebb067146f6c08055acf775476b4f8c4734f76f37483e734673c05ff808e18f0",
+      "bytes": 10,
+      "raw_offset": "0x984ec",
+      "loaded_address": "0x72eec",
+      "public_entry": "0x72eec",
+      "binary_offset": 26,
+      "le_pointers": 0
     }
   ]
 }

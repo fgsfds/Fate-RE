@@ -7338,6 +7338,15 @@ for _target, _start, _size, _data_name in _move_load_spans:
 for _owner, (_spans, _fields) in _move_load_splits.items():
     _split_assembly_c_slices(_owner, tuple(sorted(_spans)), 'pixel_load', _fields)
 
+_override_row = next(row for row in ROUTINES
+                     if row[1] == 'runtime/graphics_adapter_probe.asm'
+                     and row[3] <= 0x72edc and 0x72eec <= row[3] + row[4])
+_override_base = _override_row[3]
+_split_assembly_c_slices(_override_row[0],
+    ((0x72edc - _override_base, 0x72ee4 - _override_base),
+     (0x72ee6 - _override_base, 0x72eec - _override_base)), 'override',
+    {0x72edf - _override_base: 0x309236, 0x72ee8 - _override_base: 0x309236})
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

@@ -8375,6 +8375,10 @@ GROUPS['modechk'] = (50, GROUPS['modechk'][1] + tuple(f'graphics_bios_setup_{i}_
 OBJECT_NAMES.update(dict.fromkeys(GROUPS['modechk'][1], 'modechk'))
 COMPILER_GROUP_PUBLIC_LAYOUTS['modechk'] = (('check_extended_mode_', 0),)
 
+GROUPS['ovrtest'] = (21, ('adapter_override_test_', 'adapter_override_load_'))
+OBJECT_NAMES.update(dict.fromkeys(GROUPS['ovrtest'][1], 'ovrtest'))
+COMPILER_GROUP_PUBLIC_LAYOUTS['ovrtest'] = (('probe_video_adapter_override_', 0),)
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

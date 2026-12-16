@@ -34414,3 +34414,14 @@ for _index, (_target, _start, _size, _data_name) in enumerate(GRAPHICS_MOVE_LOAD
     _symbol = f'graphics_move_load_{_index}_'
     LEAVES[_symbol] = (_target + 0x25600, _size)
     LEAF_CODE_SLICES[_symbol] = ('move_graphics_rows_', _start, _start + _size, 307)
+
+# Adapter override test and load. The fallback enters the original BIOS probe.
+DATA_OFFSETS['_video_adapter_override'] = 0x289236
+FUNCTION_ADDRESSES['detect_video_adapter_'] = 0x72ef1
+LEAF_CONTEXT_SHA256['probe_video_adapter_override_'] = 'cd359df5f1b5e2e34400c8af332176d0df30a0cd37fb99dc04f16e7eb07fea25'
+for _symbol, _target, _start, _end in (
+    ('adapter_override_test_', 0x72edc, 0, 8),
+    ('adapter_override_load_', 0x72ee6, 14, 20),
+):
+    LEAVES[_symbol] = (_target + 0x25600, _end - _start)
+    LEAF_CODE_SLICES[_symbol] = ('probe_video_adapter_override_', _start, _end, 21)
