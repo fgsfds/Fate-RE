@@ -7981,6 +7981,19 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['nptail'] = (('nextpage_clock_tail_', 0),)
 OBJECT_NAMES['nextpage_frame_tail'] = 'nptfrm'
 GROUPS['nptfrm'] = (26, ())
 COMPILER_GROUP_PUBLIC_LAYOUTS['nptfrm'] = (('nextpage_frame_tail_', 0),)
+OBJECT_NAMES.update({
+    'nextpage_shift_': 'nprb',
+    'nextpage_store_': 'nprb',
+    'nextpage_advance_': 'nprb',
+})
+GROUPS['nprb'] = (23, ())
+COMPILER_GROUP_PUBLIC_LAYOUTS['nprb'] = (
+    ('nextpage_', 0),
+    ('nextpage_shift_', 4),
+    ('nextpage_add_', 8),
+    ('nextpage_store_', 12),
+    ('nextpage_advance_', 19),
+)
 OBJECT_NAMES['held_sprite_snapshot_']='heldsnap'
 OBJECT_NAMES['load_numbered_board_'] = 'numboard'
 GROUPS['numboard'] = (935, ('load_numbered_board_',))

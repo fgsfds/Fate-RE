@@ -32822,6 +32822,15 @@ LEAF_CONTEXT_FIXUPS['nextpage_frame_tail_'] = {
     15: ('_new_frame_flag', False),
     21: ('_save_state_287e74', False),
 }
+LEAVES['nextpage_shift_'] = (0x70b35, 3)
+LEAF_CODE_SLICES['nextpage_shift_'] = ('nextpage_shift_', 0, 3, 4)
+LEAF_CONTEXT_FIXUPS['nextpage_shift_'] = {}
+LEAVES['nextpage_store_'] = (0x70b3b, 6)
+LEAF_CODE_SLICES['nextpage_store_'] = ('nextpage_store_', 0, 6, 7)
+LEAF_CONTEXT_FIXUPS['nextpage_store_'] = {}
+LEAVES['nextpage_advance_'] = (0x70b41, 3)
+LEAF_CODE_SLICES['nextpage_advance_'] = ('nextpage_advance_', 0, 3, 4)
+LEAF_CONTEXT_FIXUPS['nextpage_advance_'] = {}
 
 from bind_held_buttons import MODEL as _held_button_model
 _held_pubs=_held_button_model['publics']

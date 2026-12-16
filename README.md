@@ -24,23 +24,23 @@ without that kit.
 
 | CODE attribution (bundled 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 332,148 | 80.105% |
+| Compiler-generated instructions | 332,160 | 80.108% |
 | Inline assembly in C objects | 18,846 | 4.545% |
-| Standalone assembly, tables and alignment | 62,257 | 15.015% |
+| Standalone assembly, tables and alignment | 62,245 | 15.012% |
 | Unattributed tables and C bytes | 1,388 | 0.335% |
-| **Known assembly including inline assembly** | **81,103** | **19.560%** |
+| **Known assembly including inline assembly** | **81,091** | **19.557%** |
 
-The current bundled inventory has 13,592 C placements covering 352,382 bytes (84.99%).
+The current bundled inventory has 13,595 C placements covering 352,394 bytes (84.99%).
 The latest marker retry audit measured 13,579 routines and left 291 routine
 bytes across 13 routines unresolved, plus 1,097 non-routine bytes unattributed.
 It does not separately classify compiler-generated tables. This recovered
 marker attribution without changing the standalone assembly inventory.
 Treating all unattributed bytes as assembly gives a conservative remainder of
-82,491 bytes (19.895%) for the bundled build. With local Watcom 10.0a modules,
-a previous audit estimated known assembly at 78,505 bytes (18.933%) and a
-conservative 79,781 bytes (19.241%). That split has not been updated by the
-latest retry audit. It applies both verified
-`nextpage_` C slices, the line-renderer C slices, three profile-one C slices,
+82,479 bytes (19.892%) for the bundled build. With local Watcom 10.0a modules,
+the carried-forward estimate is 78,493 known assembly bytes (18.930%) and a
+conservative 79,769 bytes (19.238%). It applies the three verified red/blue
+instruction slices in `nextpage_`, both existing `nextpage_` tails, the
+line-renderer C slices, three profile-one C slices,
 the inventory-panel epilogue, the reused 52-byte BIOS setup slice, the
 25-byte far-copy kernel, the 29-byte DPMI allocation slice, the 20-byte IPX
 discovery guard, the profile-one short-walk range check, the two mouse-input

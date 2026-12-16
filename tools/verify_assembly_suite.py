@@ -6356,22 +6356,28 @@ for _begin,_end in sorted((at-_hbase,at-_hbase+b-a) for _,a,b,at in _hsections)+
         DATA_POINTER_SITES[_symbol]=tuple(site-_position for site in _hdata if _position<=site<_begin)
     _position=_end
 
-# Keep the untouched nextpage entry and final stack/restore epilogue in assembly
-# around the clock-aging and frame-state C slices at 0x620..0x656 and 0x656..0x66f.
+# Keep the untouched nextpage entry, red/blue setup gaps, and final epilogue in
+# assembly around three exact C instruction slices and the clock/frame tails.
 _nporiginal = next(row for row in ROUTINES if row[0] == 'nextpage_')
 ROUTINES.remove(_nporiginal)
 _npname, _npsource, _npfile, _npbase, _npsize, _npfields = _nporiginal
 _npoffset, _npgroup = GROUP_SLICES.pop(_npname, (0, _npsize))
 _npdata = DATA_POINTER_SITES.pop(_npname, ())
-_npbegin, _npcut, _npframeend = 0x620, 0x656, 0x66f
+_npshift, _npshiftend = 0x9f, 0xa2
+_npstore, _npstoreend = 0xa5, 0xab
+_npadvance, _npadvanceend = 0xab, 0xae
+_npclock, _npcut, _npframeend = 0x620, 0x656, 0x66f
+_npbounds = (_npshift, _npshiftend, _npstore, _npstoreend,
+             _npadvance, _npadvanceend, _npclock, _npcut, _npframeend)
 if (_npbase != 0x4b496 or _npsize != 1655
-        or not 0 < _npbegin < _npcut < _npframeend < _npsize):
-    raise ValueError('Unexpected nextpage clock-tail partition')
+        or not all(0 < bound < _npsize for bound in _npbounds)
+        or tuple(sorted(_npbounds)) != _npbounds):
+    raise ValueError('Unexpected nextpage source-slice partition')
 if any(site < bound < site + 4 for site in _npfields
-       for bound in (_npbegin, _npcut, _npframeend)):
-    raise ValueError('nextpage clock-tail split crosses a relocation')
-for _a, _b in ((0, _npbegin), (_npcut, _npframeend),
-               (_npframeend, _npsize)):
+       for bound in _npbounds):
+    raise ValueError('nextpage source-slice split crosses a relocation')
+for _a, _b in ((0, _npshift), (_npshiftend, _npstore),
+               (_npadvanceend, _npclock), (_npframeend, _npsize)):
     _fields = {site - _a: target for site, target in _npfields.items()
                if _a <= site < _b}
     _symbol = 'nextpage_retained_' + format(_a, 'x')
