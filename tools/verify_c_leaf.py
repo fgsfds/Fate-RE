@@ -33959,10 +33959,12 @@ LEAF_CONTEXT_SHA256['select_text_cell_buffer_'] = '21c4884cc8ac2fa43f4bc4c7f4ee2
 # spans. Branches and unmatched frame code remain in the original assembly.
 GRAPHICS_CLIP_LINE_SPANS = (
     (0x0, 0x0, 30), (0x24, 0x2a, 8), (0x3c, 0x42, 6),
-    (0x56, 0x58, 20), (0x72, 0x74, 10), (0x84, 0x86, 20),
-    (0xa0, 0xae, 10), (0xaa, 0x90, 15), (0xb9, 0x1e, 12),
-    (0xce, 0xbe, 24), (0xec, 0xdc, 13),
-    (0xff, 0xef, 24), (0x11d, 0x10d, 43), (0x157, 0x147, 5),
+    (0x50, 0x52, 6), (0x56, 0x58, 20), (0x6c, 0x6e, 6),
+    (0x72, 0x74, 10), (0x7c, 0x7e, 6), (0x84, 0x86, 20),
+    (0x9a, 0xa4, 4), (0xa0, 0xae, 10), (0xaa, 0x90, 15), (0xb9, 0x1e, 12),
+    (0xca, 0xba, 4), (0xce, 0xbe, 24), (0xe6, 0xd6, 6), (0xec, 0xdc, 13),
+    (0xf9, 0xe9, 6), (0xff, 0xef, 24), (0x117, 0x107, 6),
+    (0x11d, 0x10d, 43), (0x14d, 0x142, 5), (0x152, 0x13d, 5), (0x157, 0x147, 5),
 )
 FUNCTION_ADDRESSES['intersect_clip_edge_'] = 0x73703
 SMALL_MODEL_DATA_REFERENCES['reconstruct_graphics_line_clip_'] = {
@@ -33975,7 +33977,7 @@ SMALL_MODEL_DATA_REFERENCES['reconstruct_graphics_line_clip_'] = {
     248: ('_clip_right', bytes.fromhex('0fbf05')),
     278: ('_clip_left', bytes.fromhex('0fbf05')),
 }
-LEAF_CONTEXT_SHA256['reconstruct_graphics_line_clip_'] = '9bb177f181bda4c35ba6df33f3782d6b350df1c4cf7cb1956ff5b93eb44a5d41'
+LEAF_CONTEXT_SHA256['reconstruct_graphics_line_clip_'] = 'aa3a73218d33bbbb08c745cdb25453882476704eb02ed9eb1e716242e6058340'
 for _target, _compiler, _length in GRAPHICS_CLIP_LINE_SPANS:
     _symbol = f'clip_line_span_{_target:x}_'
     LEAVES[_symbol] = (0x98d6b + _target, _length)

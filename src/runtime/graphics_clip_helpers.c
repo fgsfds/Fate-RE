@@ -381,7 +381,7 @@ classify_second:
     second = graphics_point_outcode(*x2, *y2);
 compare_codes:
     if ((first & second) || first == second)
-        return first & second;
+        return second & first;
     if (first == 0) {
         if (second & 1)
             intersect_clip_edge(y2, x2, *y1, *x1, clip_top);
