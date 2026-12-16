@@ -319,3 +319,15 @@ int check_existing_dos_handle(void)
         return 0;
     return !isatty((int)read_di());
 }
+
+/* Close an existing file before reporting an incompatible open mode. */
+void reject_existing_dos_file(void);
+#pragma aux reject_existing_dos_file modify exact [eax ebx] aborts;
+void reject_existing_dos_file(void)
+{
+    put_bx(read_di());
+    put_ah(0x3e);
+    dos_open_existing();
+    set_errno(7);
+    put_ax(~0UL);
+}

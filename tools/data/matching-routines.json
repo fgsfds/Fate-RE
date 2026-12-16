@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13690,
-  "unique_code_bytes": 354083,
+  "routines": 13691,
+  "unique_code_bytes": 354108,
   "le_pointers": 20520,
   "non_routine_code_spans": [
     {
@@ -128291,6 +128291,16 @@
       "raw_offset": "0x869e5",
       "loaded_address": "0x613e5",
       "bytes": 9,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "reject_existing_dos_file_",
+      "object": "iomode.obj",
+      "object_sha256": "edec8f0f6828d7712882f7321156e684bf4ef490ee5397f36b2eb17011797183",
+      "sha256": "6c56f9dc0f5ad167773ec383a878687a7fa9777d1e1874732108682f635d8860",
+      "raw_offset": "0x869f7",
+      "loaded_address": "0x613f7",
+      "bytes": 25,
       "le_pointers": 0
     },
     {
