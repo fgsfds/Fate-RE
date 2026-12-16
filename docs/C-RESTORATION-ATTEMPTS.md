@@ -29,6 +29,14 @@ before repeating a matrix.
   before the shared graphics epilogue; product fixes do not remove that cleanup.
   `work/encounter-width-nov27/RESULTS.md`,
   `work/viewangle-next/NOTES.md`, `work/preview-mul-research/evidence.json`.
+- **`present_regions_` copy loop:** eight ten-byte spans share
+  `movsb; shr ecx,2; jae; movsw; rep movsd`. Exact copies also occur in existing
+  `drawmasks_`, `completemirror_`, `setviewback_` and `setviewtotile_` C objects,
+  but their matching source uses explicit `#pragma aux` copy kernels, so reusing
+  those spans only moves bytes to inline assembly. A 10.5 C byte-copy loop emits
+  `85c97409498a0747880646ebf3`, not the target sequence. Retry only with evidence
+  for a compiler-generated bulk-copy idiom; do not credit byte-identical inline
+  assembly as compiler-generated C. `work/present-copy-sweep/sweep.json`.
 - **`loadtables`:** remaining IDIV consumes signed EDX:EAX. A 32-bit shifted
   numerator loses the high word; seek a same-version `divscale30` idiom.
   `work/loadtables-next/NOTES.md`.
