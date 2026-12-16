@@ -8481,7 +8481,7 @@ OBJECT_NAMES.update({f'fill_bytes_part_{i}_': 'fillby' for i in range(8)})
 OBJECT_NAMES['initialize_arguments_'] = 'initargs'
 OBJECT_NAMES.update({f'init_arguments_part_{i}_': 'initargs' for i in range(14)})
 OBJECT_NAMES['sbrk_'] = 'adjbrk'
-OBJECT_NAMES.update({f'adjust_break_part_{i}_': 'adjbrk' for i in range(11)})
+OBJECT_NAMES.update({f'adjust_break_part_{i}_': 'adjbrk' for i in range(9)})
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
