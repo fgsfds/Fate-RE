@@ -33907,6 +33907,14 @@ for _name, _raw, _start in (
     LEAVES[_name] = (_raw, 5)
     LEAF_CODE_SLICES[_name] = ('select_graphics_text_rows_', _start, _start + 5, 227)
 
+for _name, _raw, _start, _length in (
+        ('text_rows_default_50_', 0x96548, 0x2a, 5),
+        ('text_rows_vga_font_service_', 0x965b6, 0x87, 5),
+        ('text_rows_return_and_compare_', 0x96611, 0x91, 7),
+        ('text_rows_other_font_service_', 0x9661a, 0x9f, 5)):
+    LEAVES[_name] = (_raw, _length)
+    LEAF_CODE_SLICES[_name] = ('select_text_row_font_', _start, _start + _length, 334)
+
 SMALL_MODEL_DATA_REFERENCES['validate_graphics_text_mode_'] = {
     5: ('_video_mode', bytes.fromhex('668b3d')),
     24: ('_graphics_error', bytes.fromhex('66c705')),

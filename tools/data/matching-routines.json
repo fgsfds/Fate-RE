@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13757,
-  "unique_code_bytes": 354963,
+  "routines": 13761,
+  "unique_code_bytes": 354985,
   "le_pointers": 20553,
   "non_routine_code_spans": [
     {
@@ -136244,6 +136244,16 @@
       "le_pointers": 0
     },
     {
+      "symbol": "text_rows_default_50_",
+      "object": "stdrows.obj",
+      "object_sha256": "a8349179fcdd1c84cb5d04202d3c9004380eb4c0a47564803037fe8299b19682",
+      "sha256": "32b7baa361bdac7e066cf7b249d9714328b40a2dcb4fa089b30967cd94c4c3fe",
+      "raw_offset": "0x96548",
+      "loaded_address": "0x70f48",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
       "symbol": "text_row_monitor_default_",
       "object": "stdrows.obj",
       "object_sha256": "7f1e9395bd6039c319261b622a1bd8c081fb4b185f1e7e608cb5af35ab4abcb7",
@@ -136252,6 +136262,36 @@
       "loaded_address": "0x70f4f",
       "bytes": 28,
       "le_pointers": 1
+    },
+    {
+      "symbol": "text_rows_vga_font_service_",
+      "object": "stdrows.obj",
+      "object_sha256": "a8349179fcdd1c84cb5d04202d3c9004380eb4c0a47564803037fe8299b19682",
+      "sha256": "acc2b728bb942e4a18c36531384fa7acb9582980136caf3c64762aee72174e70",
+      "raw_offset": "0x965b6",
+      "loaded_address": "0x70fb6",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "text_rows_return_and_compare_",
+      "object": "stdrows.obj",
+      "object_sha256": "a8349179fcdd1c84cb5d04202d3c9004380eb4c0a47564803037fe8299b19682",
+      "sha256": "90943337b1968f25ea9836504234c43ca435b4c8108dde9751844f7428cf155b",
+      "raw_offset": "0x96611",
+      "loaded_address": "0x71011",
+      "bytes": 7,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "text_rows_other_font_service_",
+      "object": "stdrows.obj",
+      "object_sha256": "a8349179fcdd1c84cb5d04202d3c9004380eb4c0a47564803037fe8299b19682",
+      "sha256": "bf893d30d10b40ba3cc7341fb1997551e22f463eece3985698e7bd4e7604f277",
+      "raw_offset": "0x9661a",
+      "loaded_address": "0x7101a",
+      "bytes": 5,
+      "le_pointers": 0
     },
     {
       "symbol": "text_row_unsupported_",

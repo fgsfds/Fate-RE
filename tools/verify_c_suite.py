@@ -8277,6 +8277,7 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['heapall'] = tuple(
 
 OBJECT_NAMES.update(dict.fromkeys(('text_row_default_guard_', 'text_row_monitor_default_', 'text_row_unsupported_', 'graphics_rows_unsupported_', 'graphics_rows_bios_reset_', 'graphics_rows_ega_setup_', 'graphics_rows_font_apply_', 'graphics_rows_mode_guard_', 'graphics_rows_saved_registers_'), 'stdrows'))
 OBJECT_NAMES.update(dict.fromkeys(('graphics_rows_14_scanline_font_', 'graphics_rows_16_scanline_font_'), 'stdrows'))
+OBJECT_NAMES.update(dict.fromkeys(('text_rows_default_50_', 'text_rows_vga_font_service_', 'text_rows_return_and_compare_', 'text_rows_other_font_service_'), 'stdrows'))
 COMPILER_GROUP_PUBLIC_LAYOUTS['stdrows'] = (
     ('set_standard_text_rows_', 0), ('configure_ega_text_font_', 91),
     ('set_text_rows_', 240), ('initialize_text_pages_', 470),
