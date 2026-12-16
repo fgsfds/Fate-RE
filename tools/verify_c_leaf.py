@@ -33501,6 +33501,9 @@ LEAF_CODE_SLICES['input_cursor_keyboard_strafe_choice_'] = (
 LEAVES['input_cursor_keyboard_turn_choice_'] = (0x52fe3, 9)
 LEAF_CODE_SLICES['input_cursor_keyboard_turn_choice_'] = (
     'collect_input_cursor_context_', 0x4f8, 0x501, 2412)
+LEAVES['input_cursor_mouse_packet_loads_'] = (0x5323a, 20)
+LEAF_CODE_SLICES['input_cursor_mouse_packet_loads_'] = (
+    'collect_input_cursor_context_', 0x765, 0x779, 2412)
 
 
 if __name__ == '__main__':

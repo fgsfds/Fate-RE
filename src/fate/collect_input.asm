@@ -338,9 +338,7 @@ section .retained_6 align=1 vstart=0x2db9f follows=.retained_5
 section .retained_7 align=1 vstart=0x2dc30 follows=.retained_6
     cmp word [mouse_motion_disabled], 0
     jne short .loc_736
-    mov dx, word [mouse_dx]
-    mov bx, word [mouse_buttons]
-    mov ax, word [mouse_dy]
+    times 20 db 0 ; C input_cursor_mouse_packet_loads_
     jmp short .loc_73c
     xor edx, edx
     xor bh, bh
