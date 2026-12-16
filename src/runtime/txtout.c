@@ -41,6 +41,8 @@ void text_wrap_cursor(void);
 #pragma aux text_wrap_cursor modify exact [eax ebx ecx edx edi] aborts;
 void text_wrap_cursor(void)
 {
+    if (text_cursor_column <= *(volatile short *)&text_window_right)
+        goto done;
     if (!text_wrap_enabled)
         goto disable;
     text_cursor_column = text_window_left;

@@ -33637,14 +33637,15 @@ LEAF_CONTEXT_FIXUPS['text_newline_'] = {
     2: ('_text_cursor_row', False), 9: ('_text_window_bottom', False),
     23: ('scroll_text_window_', True), 32: ('_text_cursor_row', False)}
 
-LEAVES['text_wrap_cursor_'] = (0x94029, 74)
-LEAF_CODE_SLICES['text_wrap_cursor_'] = ('text_wrap_cursor_', 0, 74, 74)
+LEAVES['text_wrap_cursor_'] = (0x9401a, 89)
+LEAF_CODE_SLICES['text_wrap_cursor_'] = ('text_wrap_cursor_', 0, 89, 89)
 LEAF_CONTEXT_FIXUPS['text_wrap_cursor_'] = {
-    3: ('_text_wrap_enabled', False), 12: ('_text_window_left', False),
-    18: ('_text_cursor_column', False), 24: ('_text_cursor_row', False),
-    31: ('_text_window_bottom', False), 45: ('scroll_text_window_', True),
-    54: ('_text_cursor_row', False), 62: ('_text_window_right', False),
-    70: ('_text_cursor_column', False)}
+    2: ('_text_cursor_column', False), 9: ('_text_window_right', False),
+    18: ('_text_wrap_enabled', False), 27: ('_text_window_left', False),
+    33: ('_text_cursor_column', False), 39: ('_text_cursor_row', False),
+    46: ('_text_window_bottom', False), 60: ('scroll_text_window_', True),
+    69: ('_text_cursor_row', False), 77: ('_text_window_right', False),
+    85: ('_text_cursor_column', False)}
 
 FUNCTION_ADDRESSES['draw_text_character_'] = 0x6f9a9
 
