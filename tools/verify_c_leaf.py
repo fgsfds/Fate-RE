@@ -34089,3 +34089,23 @@ for _name, _raw, _start, _end in (
         ('banked_mode_dispatch_', 0x961a0, 24 + 0x7f, 518)):
     LEAVES[_name] = (_raw, _end - _start)
     LEAF_CODE_SLICES[_name] = ('set_banked_graphics_mode_', _start, _end, 494)
+
+# Text-row mover draft, with separately verified BIOS access and loop guard.
+LEAF_CONTEXT_SHA256['move_text_rows_'] = '3d134f0f9a259f612288dc9aaf4abd36efce8bc796b88d7f4d4be7e64525a08a'
+SMALL_MODEL_DATA_REFERENCES['move_text_rows_'] = {
+    0x13: ('_video_mode', bytes.fromhex('66833d')),
+    0x1d: ('_mono_text_selector', bytes.fromhex('668b1d')),
+    0x22: ('_mono_text_offset', bytes.fromhex('a1')),
+    0x2b: ('_color_text_selector', bytes.fromhex('668b1d')),
+    0x30: ('_color_text_offset', bytes.fromhex('a1')),
+    0x39: ('_bios_data_offset', bytes.fromhex('8b1d')),
+    0x3f: ('_bios_data_selector', bytes.fromhex('8e05')),
+    0x47: ('_text_columns', bytes.fromhex('660faf15')),
+    0x59: ('_active_text_page', bytes.fromhex('0fbf1d')),
+    0x6d: ('_text_columns', bytes.fromhex('0fbf15')),
+}
+for _name, _target, _start, _size in (
+        ('move_text_bios_access_', 0x36, 0x37, 12),
+        ('move_text_copy_guard_', 0xa2, 0x9f, 5)):
+    LEAVES[_name] = (0x94ec7 + _target, _size)
+    LEAF_CODE_SLICES[_name] = ('move_text_rows_', _start, _start + _size, 227)

@@ -8314,6 +8314,9 @@ OBJECT_NAMES.update(dict.fromkeys(('banked_mode_table_', 'banked_mode_probe_',
     'banked_mode_dispatch_setup_', 'banked_mode_dispatch_'), 'stdrows'))
 GROUPS['stdrows'] = (3525, GROUPS['stdrows'][1])
 COMPILER_GROUP_PUBLIC_LAYOUTS['stdrows'] += (('set_banked_graphics_mode_', 3031),)
+GROUPS['txtrows'] = (227, ('move_text_bios_access_', 'move_text_copy_guard_'))
+OBJECT_NAMES.update(dict.fromkeys(GROUPS['txtrows'][1], 'txtrows'))
+COMPILER_GROUP_PUBLIC_LAYOUTS['txtrows'] = (('move_text_rows_', 0),)
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

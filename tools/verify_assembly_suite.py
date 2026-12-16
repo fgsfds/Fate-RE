@@ -7193,6 +7193,13 @@ _split_assembly_c_slices(
     ((0xb, 0x17),), 'load_row_copy')
 _split_assembly_c_slices('move_text_rows_suffix', ((0, 14),), 'advance_row_copy')
 
+_split_assembly_c_slices(
+    'move_text_rows_prefix_text_buffer_retained_suffix_row_addresses_retained_0',
+    ((0, 12),), 'bios_access', {2: 0x96d01, 8: 0x96cf7})
+_split_assembly_c_slices(
+    'move_text_rows_prefix_text_buffer_retained_suffix_row_addresses_retained_suffix_row_copy_setup_retained_suffix_load_row_copy_retained_0',
+    ((0, 5),), 'copy_guard')
+
 _split_assembly_c_slices('scroll_text_retained_0', ((0, 4),), 'save_registers')
 _split_assembly_c_slices('scroll_text_retained_1c1', ((1, 6),), 'restore_registers')
 

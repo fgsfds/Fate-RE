@@ -1112,3 +1112,4 @@ fate/actor_goal agoal1 /3r /s /or /bt=dos /dPATH=1
 fate/actor_goal agoal2 /3r /s /or /bt=dos /dPATH=2
 runtime/txtscrl txtscrl
 runtime/txtout txtout
+runtime/move_text_rows txtrows /4r /s /or /os /ms /r /bt=dos
