@@ -33794,3 +33794,5 @@ LEAF_CODE_SLICES['read_text_cr_check_'] = ('classify_read_text_byte_', 13, 16, 2
 for _name, _raw, _start, _end in (('read_eof_cursor_', 0x86cb1, 0, 2), ('read_eof_distance_', 0x86cb6, 7, 9), ('read_eof_origin_', 0x86cb8, 2, 7), ('read_eof_seek_', 0x86cbe, 11, 18)):
     LEAVES[_name] = (_raw, _end - _start)
     LEAF_CODE_SLICES[_name] = ('rewind_read_text_eof_', _start, _end, 18)
+LEAVES['skip_dos_path_spaces_'] = (0x86998, 8)
+LEAF_CODE_SLICES['skip_dos_path_spaces_'] = ('skip_dos_path_spaces_', 0, 8, 8)

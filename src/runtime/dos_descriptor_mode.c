@@ -252,3 +252,13 @@ void rewind_read_text_eof(void)
     lseek((int)read_ax(), (long)read_dx(), (int)read_bx());
     put_ax(read_si());
 }
+
+/* DOS ignores leading spaces in the filename passed to the open service. */
+void skip_dos_path_spaces(const char *path);
+#pragma aux skip_dos_path_spaces parm [esi] modify exact [esi] aborts;
+void skip_dos_path_spaces(const char *path)
+{
+    while (*path == ' ')
+        ++path;
+    put_si((unsigned long)path);
+}

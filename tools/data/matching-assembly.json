@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3548,
-  "unique_code_bytes": 60605,
+  "routines": 3549,
+  "unique_code_bytes": 60597,
   "le_pointers": 2029,
   "non_routine_code_spans": [
     {
@@ -43814,12 +43814,24 @@
       "symbol": "sopen__default_mode_retained_0",
       "source": "src/runtime/dos_file_open.asm",
       "binary": "dos_file_open.bin",
-      "sha256": "d7fc3fb008a5a06cb828f85656389e6fc1d4e919ac7a0d398609dfd6fc232718",
-      "bytes": 421,
+      "sha256": "71c55f791f0ead52b07c8702167fc1e11afe29d2dbea4b49daf25d12715ca356",
+      "bytes": 12,
       "raw_offset": "0x8698c",
       "loaded_address": "0x6138c",
       "public_entry": "0x6138c",
       "binary_offset": 0,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "sopen__default_mode_retained_1",
+      "source": "src/runtime/dos_file_open.asm",
+      "binary": "dos_file_open.bin",
+      "sha256": "31b77296b2eaa8c8714099a69c8f1567bd20623d34269dec5c53852cf8804dc2",
+      "bytes": 401,
+      "raw_offset": "0x869a0",
+      "loaded_address": "0x613a0",
+      "public_entry": "0x613a0",
+      "binary_offset": 20,
       "le_pointers": 1
     },
     {
