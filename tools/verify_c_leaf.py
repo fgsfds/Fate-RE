@@ -33857,3 +33857,6 @@ for _name, _raw, _start, _end in (
 for _name, _raw in (('read_binary_service_', 0x86c38), ('read_text_service_', 0x86c70)):
     LEAVES[_name] = (_raw, 10)
     LEAF_CODE_SLICES[_name] = ('read_dos_buffer_', 0, 10, 10)
+
+LEAVES['translate_text_error_word_'] = (0x86c86, 5)
+LEAF_CODE_SLICES['translate_text_error_word_'] = ('translate_text_dos_error_', 0, 5, 10)

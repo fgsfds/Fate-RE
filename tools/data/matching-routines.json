@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13716,
-  "unique_code_bytes": 354267,
+  "routines": 13717,
+  "unique_code_bytes": 354272,
   "le_pointers": 20521,
   "non_routine_code_spans": [
     {
@@ -128641,6 +128641,16 @@
       "raw_offset": "0x86c70",
       "loaded_address": "0x61670",
       "bytes": 10,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "translate_text_error_word_",
+      "object": "iomode.obj",
+      "object_sha256": "80c67d103f61052f6fff92f3f21c34e9295ac2bb53e91b1c1975889091d996e8",
+      "sha256": "921cdc5a46e3a9c32a69c3a2747dbe243634232becf3fc02c6b2e021cea1f13b",
+      "raw_offset": "0x86c86",
+      "loaded_address": "0x61686",
+      "bytes": 5,
       "le_pointers": 0
     },
     {

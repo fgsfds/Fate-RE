@@ -447,3 +447,15 @@ void read_dos_buffer(void)
     put_ah(0x3f);
     dos_handle_service();
 }
+
+extern unsigned short read_bx_word(void);
+#pragma aux read_bx_word = value [bx] modify exact [];
+/* Translate a DOS read failure returned in the low word of EBX. */
+void translate_text_dos_error(void);
+#pragma aux translate_text_dos_error modify exact [eax] aborts;
+void translate_text_dos_error(void)
+{
+    put_ax(0);
+    put_ax_word(read_bx_word());
+    set_dos_errno((int)read_ax());
+}
