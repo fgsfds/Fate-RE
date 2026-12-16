@@ -62,6 +62,8 @@ def instructions(row, markers):
         # These are aliases into audited public functions. Preserve their
         # known inline boundaries even when a marker report is not requested.
         inline_by_symbol = {
+            'vbe_retry_span_0_': ((11, 17),),
+            'vbe_retry_span_26_': ((0, 6),),
             'scroll_clear_text_top_': ((0, 6),),
             'scroll_clear_text_bottom_': ((7, 13),),
             'text_wrap_cursor_': (),

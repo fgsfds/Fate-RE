@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13868,
-  "unique_code_bytes": 356445,
+  "routines": 13873,
+  "unique_code_bytes": 356490,
   "le_pointers": 20630,
   "non_routine_code_spans": [
     {
@@ -136642,6 +136642,56 @@
       "loaded_address": "0x70857",
       "bytes": 9,
       "le_pointers": 1
+    },
+    {
+      "symbol": "vbe_retry_span_0_",
+      "object": "vberet.obj",
+      "object_sha256": "adbd5ba5e9a7f2b2d21bbacdaca648e849c8f5f10a49c0f12467243fcd4975d5",
+      "sha256": "c9191cb3b11526ef9fe2ac3de64d7656e654803a750078ecb7ae02fa2458d75e",
+      "raw_offset": "0x95f9e",
+      "loaded_address": "0x7099e",
+      "bytes": 21,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "vbe_retry_span_17_",
+      "object": "vberet.obj",
+      "object_sha256": "adbd5ba5e9a7f2b2d21bbacdaca648e849c8f5f10a49c0f12467243fcd4975d5",
+      "sha256": "8eeb5b13c371258b55ec02be390b13537f9b4251913f05a54fb7d992f17a96a3",
+      "raw_offset": "0x95fb5",
+      "loaded_address": "0x709b5",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "vbe_retry_span_22_",
+      "object": "vberet.obj",
+      "object_sha256": "adbd5ba5e9a7f2b2d21bbacdaca648e849c8f5f10a49c0f12467243fcd4975d5",
+      "sha256": "4a5031cd22f6d2caa71318267ced0ad09fe00ea3759ffaf773733511c4e34fb9",
+      "raw_offset": "0x95fbc",
+      "loaded_address": "0x709bc",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "vbe_retry_span_26_",
+      "object": "vberet.obj",
+      "object_sha256": "adbd5ba5e9a7f2b2d21bbacdaca648e849c8f5f10a49c0f12467243fcd4975d5",
+      "sha256": "3f182138ae794b582ff3463e58780eae3fe33fc6b9778a7e683d9e722d717212",
+      "raw_offset": "0x95fc2",
+      "loaded_address": "0x709c2",
+      "bytes": 10,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "vbe_retry_span_35_",
+      "object": "vberet.obj",
+      "object_sha256": "adbd5ba5e9a7f2b2d21bbacdaca648e849c8f5f10a49c0f12467243fcd4975d5",
+      "sha256": "e0be1dcc121b4b8009340d7143fcee5fdb768c4b7e6befccb2c2e32bacbb83c8",
+      "raw_offset": "0x95fd2",
+      "loaded_address": "0x709d2",
+      "bytes": 5,
+      "le_pointers": 0
     },
     {
       "symbol": "banked_mode_probe_",

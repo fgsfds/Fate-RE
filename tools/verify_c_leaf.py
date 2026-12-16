@@ -34354,3 +34354,14 @@ for _label, _target, _start, _end in (
     _symbol = 'graphics_bank_' + _label + '_'
     LEAVES[_symbol] = (_target, _end - _start)
     LEAF_CODE_SLICES[_symbol] = ('calculate_bank_shift_', _start, _end, 33)
+
+# VBE mode retry and bank selection. Shared exit branches remain in NASM.
+LEAF_CONTEXT_SHA256['set_vbe_mode_retry_'] = 'ba8e3a9330c17b6c90b83ca040df60a8de05c5624cea920539cc2fba11898922'
+for _target, _start, _end in (
+    (0x7099e, 0, 0x15), (0x709b5, 0x17, 0x1c),
+    (0x709bc, 0x22, 0x26), (0x709c2, 0x26, 0x30),
+    (0x709d2, 0x35, 0x3a),
+):
+    _symbol = f'vbe_retry_span_{_start:x}_'
+    LEAVES[_symbol] = (_target + 0x25600, _end - _start)
+    LEAF_CODE_SLICES[_symbol] = ('set_vbe_mode_retry_', _start, _end, 83)

@@ -8359,6 +8359,11 @@ GROUPS['banksh'] = (33, ('graphics_bank_immediate_', 'graphics_bank_divide_', 'g
 OBJECT_NAMES.update(dict.fromkeys(GROUPS['banksh'][1], 'banksh'))
 COMPILER_GROUP_PUBLIC_LAYOUTS['banksh'] = (('calculate_bank_shift_', 0),)
 
+GROUPS['vberet'] = (83, ('vbe_retry_span_0_', 'vbe_retry_span_17_',
+                         'vbe_retry_span_22_', 'vbe_retry_span_26_', 'vbe_retry_span_35_'))
+OBJECT_NAMES.update(dict.fromkeys(GROUPS['vberet'][1], 'vberet'))
+COMPILER_GROUP_PUBLIC_LAYOUTS['vberet'] = (('set_vbe_mode_retry_', 0),)
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

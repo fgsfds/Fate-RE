@@ -7279,6 +7279,10 @@ _split_assembly_c_slices('set_extended_graphics_mode',
     ((0xc3, 0xc8), (0xcf, 0xdd), (0xe3, 0xec)), 'bank_shift',
     {0xd2: 0x309248, 0xe5: 0x309248})
 
+_split_assembly_c_slices('set_extended_graphics_mode_bank_shift_retained_suffix',
+    ((0x13e, 0x153), (0x155, 0x15a), (0x15c, 0x160),
+     (0x162, 0x16c), (0x172, 0x177)), 'vbe_retry')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
