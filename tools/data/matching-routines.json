@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13772,
-  "unique_code_bytes": 355021,
+  "routines": 13774,
+  "unique_code_bytes": 355071,
   "le_pointers": 20553,
   "non_routine_code_spans": [
     {
@@ -136531,6 +136531,26 @@
       "raw_offset": "0x968bc",
       "loaded_address": "0x712bc",
       "bytes": 52,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "other_font_bios_services_",
+      "object": "stdrows.obj",
+      "object_sha256": "1c08d54206010aa107769b077a662edd15c1e41d4d8a7c84ae9336d0057c41fc",
+      "sha256": "2d658a7baeee5874de434db324cc822a5ee7bea6f6dcb03208c5d9e26b5064bd",
+      "raw_offset": "0x96913",
+      "loaded_address": "0x71313",
+      "bytes": 40,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "other_font_cursor_port_",
+      "object": "stdrows.obj",
+      "object_sha256": "1c08d54206010aa107769b077a662edd15c1e41d4d8a7c84ae9336d0057c41fc",
+      "sha256": "f2ae74636953acbabb17957d248234a18a6f39e82561d14fe3c113ccc437e46e",
+      "raw_offset": "0x9693e",
+      "loaded_address": "0x7133e",
+      "bytes": 10,
       "le_pointers": 0
     },
     {

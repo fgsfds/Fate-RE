@@ -34055,3 +34055,17 @@ for _name, _raw, _start, _end in (
         ('write_window_restore_registers_', 0x940aa, 0x130, 0x134)):
     LEAVES[_name] = (_raw, _end - _start)
     LEAF_CODE_SLICES[_name] = ('write_text_window_', _start, _end, 308)
+
+# The legacy font draft matches the BIOS sequence and cursor port setup.
+LEAF_CONTEXT_SHA256['configure_other_text_font_'] = '1a97d78d54534bbeb985df0a2fb72ddb44e6989d8796d6e9d6767a4aeaaa0380'
+for _name, _raw, _start, _end in (
+        ('other_font_bios_services_', 0x96913, 0x79, 0xa1),
+        ('other_font_cursor_port_', 0x9693e, 0xa3, 0xad)):
+    LEAVES[_name] = (_raw, _end - _start)
+    LEAF_CODE_SLICES[_name] = ('configure_other_text_font_', _start, _end, 234)
+
+SMALL_MODEL_DATA_REFERENCES['configure_other_text_font_'] = {
+    0xbb: ('_bios_data_offset', b'\xa1'),
+    0xc1: ('_bios_data_selector', b'\x8e\x05'),
+    0xdb: ('_cursor_visible', b'\x66\xc7\x05'),
+}

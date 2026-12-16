@@ -8305,6 +8305,10 @@ OBJECT_NAMES.update(dict.fromkeys(('write_window_save_registers_',
 GROUPS['txtout'] = (778, ())
 COMPILER_GROUP_PUBLIC_LAYOUTS['txtout'] += (('write_text_window_', 470),)
 
+OBJECT_NAMES.update(dict.fromkeys(('other_font_bios_services_', 'other_font_cursor_port_'), 'stdrows'))
+GROUPS['stdrows'] = (3007, GROUPS['stdrows'][1])
+COMPILER_GROUP_PUBLIC_LAYOUTS['stdrows'] += (('configure_other_text_font_', 2773),)
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

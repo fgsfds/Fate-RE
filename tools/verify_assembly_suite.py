@@ -7211,6 +7211,10 @@ _split_assembly_c_slices('draw_text_character_text_buffer_retained_suffix_bitmap
 _split_assembly_c_slices('write_text_retained_0', ((0, 3), (7, 9)), 'window_entry')
 _split_assembly_c_slices('write_text_retained_197', ((1, 5),), 'window_return')
 
+# The legacy font C draft supplies the BIOS calls and cursor port setup.
+_split_assembly_c_slices('configure_other_text_font_suffix',
+    ((0x23, 0x4b), (0x4e, 0x58)), 'font_services')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

@@ -714,3 +714,28 @@ void validate_graphics_text_mode(unsigned requested)
     if (rows_in_di() < 15 || rows_in_di() > 18)
         graphics_error = -1;
 }
+
+/* Configure the legacy text adapter's font and cursor. */
+void configure_other_text_font(short rows, int font_selector, int cursor_shape);
+#pragma aux configure_other_text_font parm [eax] [edx] [ebx] modify exact [eax];
+void configure_other_text_font(short rows, int font_selector, int cursor_shape)
+{
+    unsigned short __far *characters;
+    unsigned char __far *bios;
+    unsigned i;
+    short mode;
+    text_rows_bios(0x500, 0, 0, 0);
+    mode = query_text_rows_mode(0xf00, 0, 0, 0);
+    restore_text_rows_mode(mode, 0, 0, 0);
+    characters = (unsigned short __far *)((__segment)0xa000 :> (unsigned short *)0);
+    for (i = 0; i < 0x1000; ++i)
+        characters[i] = (unsigned char)i;
+    text_rows_bios(font_selector & 0xff0f, 0, 0, 0);
+    text_rows_bios(0x1103, 0, 0, 0);
+    text_rows_bios(0x100, 0, cursor_shape, 0);
+    set_crtc_underline((cursor_shape & 0xff00) | 9, 0x3d4);
+    bios = (unsigned char __far *)((__segment)bios_data_selector :> (unsigned char *)bios_data_offset);
+    bios[0x84] = (unsigned char)(rows - 1);
+    *(unsigned short __far *)(bios + 0x85) = (cursor_shape & 0x100) * 2;
+    cursor_visible = 1;
+}
