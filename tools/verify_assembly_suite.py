@@ -7426,6 +7426,8 @@ _split_assembly_c_slices('and_byte_run', ((0, 13), (15, 16)), 'loop')
 _split_assembly_c_slices('or_byte_run', ((0, 13), (15, 16)), 'loop')
 _split_assembly_c_slices('xor_byte_run', ((0, 13), (15, 16)), 'loop')
 
+_split_assembly_c_slices('replace_byte_run', ((0, 3), (5, 11), (13, 21), (21, 22), (22, 23), (25, 26)), 'copy')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

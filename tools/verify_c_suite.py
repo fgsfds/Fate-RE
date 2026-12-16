@@ -8443,6 +8443,10 @@ GROUPS['bitxor'] = (18, ('xor_byte_run_loop_c_0', 'xor_byte_run_loop_c_1'))
 OBJECT_NAMES.update(dict.fromkeys(GROUPS['bitxor'][1], 'bitxor'))
 COMPILER_GROUP_PUBLIC_LAYOUTS['bitxor'] = (('xor_byte_run_', 0),)
 
+GROUPS['bitcopy'] = (27, ('replace_byte_run_copy_c_0', 'replace_byte_run_copy_c_1', 'replace_byte_run_copy_c_2', 'replace_byte_run_copy_c_3', 'replace_byte_run_copy_c_4', 'replace_byte_run_copy_c_5'))
+OBJECT_NAMES.update(dict.fromkeys(GROUPS['bitcopy'][1], 'bitcopy'))
+COMPILER_GROUP_PUBLIC_LAYOUTS['bitcopy'] = (('replace_byte_run_', 0),)
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

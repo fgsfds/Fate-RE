@@ -62,6 +62,9 @@ def instructions(row, markers):
         # These are aliases into audited public functions. Preserve their
         # known inline boundaries even when a marker report is not requested.
         inline_by_symbol = {
+            'replace_byte_run_copy_c_1_': ((0, 6),),
+            'replace_byte_run_copy_c_2_': ((0, 8),),
+            'replace_byte_run_copy_c_3_': ((0, 1),),
             'and_byte_run_loop_c_0': ((0, 11),),
             'or_byte_run_loop_c_0': ((0, 11),),
             'xor_byte_run_loop_c_0': ((0, 11),),
