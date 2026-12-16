@@ -358,3 +358,18 @@ void create_open_dos_file(void)
     put_ah(0x3c);
     dos_handle_service();
 }
+
+extern unsigned short read_si_word(void);
+#pragma aux read_si_word = value [si] modify exact [];
+extern void put_ax_word(unsigned short);
+#pragma aux put_ax_word = parm [ax] modify exact [];
+
+/* Translate the low DOS error word to the runtime error code. */
+void translate_read_dos_error(void);
+#pragma aux translate_read_dos_error modify exact [eax] aborts;
+void translate_read_dos_error(void)
+{
+    put_ax(0);
+    put_ax_word(read_si_word());
+    set_dos_errno((int)read_ax());
+}

@@ -33811,3 +33811,5 @@ LEAF_CODE_SLICES['reject_existing_dos_file_'] = ('reject_existing_dos_file_', 0,
 for _name, _raw, _public, _start, _end, _size in (('truncate_handle_', 0x86a1e, 'truncate_open_dos_file_', 2, 4, 12), ('truncate_count_', 0x86a20, 'truncate_open_dos_file_', 4, 6, 12), ('truncate_service_', 0x86a22, 'truncate_open_dos_file_', 0, 2, 12), ('truncate_interrupt_', 0x86a24, 'truncate_open_dos_file_', 6, 12, 12), ('create_path_', 0x86a89, 'create_open_dos_file_', 0, 2, 16), ('create_attribute_', 0x86a8b, 'create_open_dos_file_', 4, 10, 16), ('create_service_', 0x86a91, 'create_open_dos_file_', 2, 4, 16), ('create_interrupt_', 0x86a93, 'create_open_dos_file_', 10, 16, 16)):
     LEAVES[_name] = (_raw, _end - _start)
     LEAF_CODE_SLICES[_name] = (_public, _start, _end, _size)
+LEAVES['translate_read_dos_error_'] = (0x86c50, 10)
+LEAF_CODE_SLICES['translate_read_dos_error_'] = ('translate_read_dos_error_', 0, 10, 10)
