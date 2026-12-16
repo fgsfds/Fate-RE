@@ -7480,6 +7480,8 @@ for _at in (0x97, 0x7e, 0xa1, 0xa8, 0xac, 0xb3):
     _split_assembly_c_slices(_row[0], ((_lo - _row[3], _hi - _row[3]),),
                              'allocate_call')
 
+_split_assembly_c_slices('far_memmove', ((0, 2), (0x5d, 0x62)), 'far_move_frame')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

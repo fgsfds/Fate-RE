@@ -34167,6 +34167,13 @@ for _i, (_original, _compiled, _length) in enumerate((
     LEAVES[_symbol] = (0x8686d + _original, _length)
     LEAF_CODE_SLICES[_symbol] = ('near_allocate_', _compiled, _compiled + _length, 191)
 
+# The far-pointer move draft uses native segmented C accesses.
+LEAF_CONTEXT_SHA256['far_memmove_'] = '8145294b52c237b77f5aa58eaf56361a16b61b6435168e42f129f1b1a84b140b'
+for _i, (_original, _compiled, _length) in enumerate(((0, 0, 2), (0x5d, 0x8f, 5))):
+    _symbol = f'far_move_part_{_i}_'
+    LEAVES[_symbol] = (0x886ce + _original, _length)
+    LEAF_CODE_SLICES[_symbol] = ('far_memmove_', _compiled, _compiled + _length, 148)
+
 # CGA two-bit addressing, including the inline byte rotation.
 LEAF_CONTEXT_SHA256['address_cga_two_bit_pixel_'] = '3c26a45e98ad783ef14a693ce3cc12e8d3d441894b72098499e5ee85ce68c8dc'
 SMALL_MODEL_DATA_REFERENCES['address_cga_two_bit_pixel_'] = {

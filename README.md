@@ -11,6 +11,10 @@ the earlier assembly reconstruction.
 
 ## Restoration progress
 
+The [far-memory move draft](src/runtime/far_move.c) passes 504 protected-mode
+comparisons. Seven compiler-generated frame bytes match the original. The
+remaining body still uses the verified assembly owner.
+
 The [DOS break adjustment](src/runtime/adjust_break.c) supplies 129 additional
 verified bytes, including 13 inline interrupt bytes. Its [484 modeled
 comparisons](tools/check_adjust_break.py) cover extender types, allocation
@@ -89,12 +93,12 @@ The [CRT argument initializer](src/runtime/initialize_arguments.c) supplies new 
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 336,849 | 81.239% |
+| Compiler-generated instructions | 336,856 | 81.241% |
 | Compiler-generated switch table | 24 | 0.006% |
 | Inline assembly in C objects | 19,621 | 4.732% |
-| Standalone assembly, tables and alignment | 56,757 | 13.688% |
+| Standalone assembly, tables and alignment | 56,750 | 13.687% |
 | Unattributed tables and C bytes | 1,388 | 0.335% |
-| **Known assembly including inline assembly** | 76,378 | 18.420% |
+| **Known assembly including inline assembly** | 76,371 | 18.419% |
 <!-- code-attribution:end -->
 
 The bundled build uses the recovered Watcom 10.5 compiler. Its hash and version banner are verified. The original game compiler version remains unconfirmed. The optional Watcom 10.0a build requires a separate local installation. See [compiler recovery](docs/WATCOM-105-RECOVERY.md).
