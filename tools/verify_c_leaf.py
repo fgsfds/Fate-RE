@@ -33725,3 +33725,8 @@ LEAF_CODE_SLICES['insert_free_heap_block_'] = ('insert_free_heap_block_', 0, 17,
 
 LEAVES['merge_previous_free_block_'] = (0x8a704, 31)
 LEAF_CODE_SLICES['merge_previous_free_block_'] = ('merge_previous_free_block_', 0, 31, 31)
+
+LEAVES['estimate_heap_scan_load_'] = (0x8a6b0, 7)
+LEAF_CODE_SLICES['estimate_heap_scan_load_'] = ('estimate_heap_scan_', 0, 7, 16)
+LEAVES['estimate_heap_scan_divide_'] = (0x8a6b7, 7)
+LEAF_CODE_SLICES['estimate_heap_scan_divide_'] = ('estimate_heap_scan_', 9, 16, 16)

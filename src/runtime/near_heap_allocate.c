@@ -396,3 +396,20 @@ void merge_previous_free_block(void)
     in_si(allocation_from_di());
     finish_free_merge();
 }
+
+extern void require_list_scan(void);
+#pragma aux require_list_scan = "cmp eax,ecx" "db 73h,25h" /* marker-rel8 +5,+6 */ modify exact [];
+extern unsigned long retain_heap_count(unsigned long);
+#pragma aux retain_heap_count = "" parm [ecx] value [ecx] modify exact [ecx];
+
+/* Estimate whether walking physical blocks is cheaper than the free list. */
+void estimate_heap_scan(void);
+#pragma aux estimate_heap_scan modify exact [eax ecx edx] aborts;
+void estimate_heap_scan(void)
+{
+    unsigned long count = retain_accumulator(*(const volatile unsigned long *)(from_bx() + 24UL));
+    unsigned long divisor = retain_heap_count(*(const volatile unsigned long *)(from_bx() + 28UL) + 1UL);
+    in_ax(count / divisor);
+    in_cx(from_cx() - 1UL);
+    require_list_scan();
+}
