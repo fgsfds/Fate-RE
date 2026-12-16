@@ -33722,3 +33722,6 @@ LEAF_CODE_SLICES['update_free_heap_counters_'] = ('update_free_heap_counters_', 
 
 LEAVES['insert_free_heap_block_'] = (0x8a723, 17)
 LEAF_CODE_SLICES['insert_free_heap_block_'] = ('insert_free_heap_block_', 0, 17, 17)
+
+LEAVES['merge_previous_free_block_'] = (0x8a704, 31)
+LEAF_CODE_SLICES['merge_previous_free_block_'] = ('merge_previous_free_block_', 0, 31, 31)

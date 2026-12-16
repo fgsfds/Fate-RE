@@ -368,3 +368,31 @@ void insert_free_heap_block(void)
     allocation_in_di(retain_allocation_index(from_dx()));
     *(volatile unsigned long *)(allocation_from_di() + 4UL) = from_si();
 }
+
+extern void exchange_free_neighbors(void);
+#pragma aux exchange_free_neighbors = "xchg edx,edi" modify exact [edx edi];
+extern void require_adjacent_free_block(unsigned long, unsigned long);
+#pragma aux require_adjacent_free_block = "cmp eax,esi" "db 75h,10h" /* marker-rel8 +4,+5 */ parm [eax] [esi] modify exact [];
+extern void check_free_cursor(unsigned long);
+#pragma aux check_free_cursor = "cmp esi,[ebx+0ch]" "db 75h,03h" /* marker-rel8 +2,+3 */ parm [esi] modify exact [];
+extern void finish_free_merge(void);
+#pragma aux finish_free_merge = "db 0ebh,11h" /* marker-rel8 +3,+4 */ modify exact [] aborts;
+
+/* Coalesce with the preceding free block when their addresses meet. */
+void merge_previous_free_block(void);
+#pragma aux merge_previous_free_block modify exact [eax ecx edx esi edi] aborts;
+void merge_previous_free_block(void)
+{
+    in_dx(*(const volatile unsigned long *)(allocation_from_di() + 4UL));
+    in_cx(*(const volatile unsigned long *)from_si());
+    exchange_free_neighbors();
+    in_ax(retain_accumulator(allocation_from_di()) +
+          *(const volatile unsigned long *)allocation_from_di());
+    require_adjacent_free_block(from_ax(), from_si());
+    in_cx(from_cx() + *(const volatile unsigned long *)allocation_from_di());
+    *(volatile unsigned long *)allocation_from_di() = from_cx();
+    check_free_cursor(from_si());
+    *(volatile unsigned long *)(from_bx() + 12UL) = allocation_from_di();
+    in_si(allocation_from_di());
+    finish_free_merge();
+}
