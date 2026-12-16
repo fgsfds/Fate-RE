@@ -7255,7 +7255,7 @@ _split_assembly_c_slices('draw_clipped_patterned_line',
 from verify_c_leaf import GRAPHICS_MOVE_ROWS_SPANS
 _split_assembly_c_slices('move_graphics_rows',
     tuple((target, target + length) for target, _, length in GRAPHICS_MOVE_ROWS_SPANS),
-    'growmov', {0x3f: 0x96c66, 0x67: 0x309212})
+    'growmov', {0x3f: 0x96c66, 0x67: 0x309212, 0x83: 0x309206})
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
