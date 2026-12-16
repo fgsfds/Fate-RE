@@ -23,7 +23,8 @@ ATTR_END = '<!-- code-attribution:end -->'
 # CRTC bank selection uses 17 inline port I/O bytes.
 # The DOS break allocation path adds 13 inline interrupt and carry conversion bytes.
 # Shared-frame heap checks replace 28 inline bytes with 15 register/selector bytes.
-INLINE_BYTES = 19608
+# The combined region scan and extension replace 17 inline bytes with 15.
+INLINE_BYTES = 19606
 UNATTRIBUTED_BYTES = 1388
 SWITCH_TABLE_BYTES = 24
 

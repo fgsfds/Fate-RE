@@ -8505,10 +8505,17 @@ GROUPS['heapgrow'] = (GROUPS['heapgrow'][0], tuple(
     s for s in GROUPS['heapgrow'][1] if s not in
     ('expand_heap_limit_calc_', 'resize_heap_growth_segment_')))
 for _old_symbol in ('check_growth_limit_', 'update_segment_limit_',
-                    'expand_heap_limit_calc_', 'resize_heap_growth_segment_'):
+                    'expand_heap_limit_calc_', 'resize_heap_growth_segment_',
+                    'find_growth_region_', 'heap_region_test_', 'heap_region_compare_',
+                    'extend_contiguous_heap_'):
     del LEAVES[_old_symbol]
-for _old_group in ('limdisp', 'seglim'):
+GROUPS['heapgrow'] = (GROUPS['heapgrow'][0], tuple(
+    s for s in GROUPS['heapgrow'][1] if s != 'extend_contiguous_heap_'))
+for _old_group in ('limdisp', 'seglim', 'findgrow'):
     del GROUPS[_old_group]
+GROUPS['regcheck'] = (137, ('heap_growth_region_checks_',))
+OBJECT_NAMES['heap_growth_region_checks_'] = 'regcheck'
+COMPILER_GROUP_PUBLIC_LAYOUTS['regcheck'] = (('region_checks_', 0),)
 GROUPS['growchk'] = (133, ('growth_checks_',))
 OBJECT_NAMES['growth_checks_'] = 'growchk'
 COMPILER_GROUP_PUBLIC_LAYOUTS['growchk'] = (('growth_checks_', 0),)

@@ -65,7 +65,7 @@ def instructions(row, markers):
             'growth_checks_': ((0x19, 0x1b), (0x41, 0x48), (0x4e, 0x51), (0x7e, 0x81)),
             'check_growth_limit_': (),
             'dispatch_heap_growth_': ((0x1b, 0x1e),),
-            'find_growth_region_': ((6, 9), (0xb, 0xe)),
+            'heap_growth_region_checks_': ((6, 9), (0xb, 0xe), (0x30, 0x33), (0x36, 0x39), (0x3b, 0x3e)),
             'prepare_planar_capture_': ((0, 8), (15, 16)),
             'planar_finish_part_1_': ((2, 10), (12, 19)),
             'planar_whole_part_0_': ((0, 4),),

@@ -34797,3 +34797,16 @@ LEAF_CONTEXT_FIXUPS['growth_checks_'] = {
     0x3a: ('_extender_flags', False), 0x4a: ('_memory_limit', False),
     0x53: ('_memory_limit', False), 0x65: ('resize_data_segment_', True),
 }
+
+# The shared-frame region scan and contiguous extension are compiled together.
+LEAVES['heap_growth_region_checks_'] = (0x8abe8, 0x4b)
+LEAF_CODE_SLICES['heap_growth_region_checks_'] = ('region_checks_', 0, 0x4b, 137)
+LEAF_CONTEXT_SHA256['region_checks_'] = '187d4673fb54f68675a870eaca52e735816ba44898e4ec6a66052d9aa071fb3e'
+LEAF_CONTEXT_FIXUPS['region_checks_'] = {
+    2: ('_near_heap_head', False), 0x53: ('fail_heap_growth_', True),
+    0x60: ('link_and_initialize_heap_', True), 0x80: ('free_', True),
+}
+FUNCTION_ADDRESSES['region_checks_'] = 0x655e8
+FUNCTION_ADDRESSES['fail_heap_growth_'] = 0x6556c
+# The compiler's jump skips a one-byte-longer unplaced create path.
+LEAF_SECTION_BRANCHES['region_checks_'] = (137, 136, {0x49: (b'\xeb', 0x6b, 0x6a)})

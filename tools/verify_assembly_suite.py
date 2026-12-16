@@ -7131,7 +7131,7 @@ if (_base != 0x65535 or _size != 324
     raise ValueError('Unexpected heap growth slice')
 if {site for site in _fields if 0x7f <= site < 0x92} != {0x81}:
     raise ValueError('Unexpected heap limit calculation pointers')
-for _a, _b in ((0, 0x2e), (0xb3, 0xe3), (0xfe, 0x11d), (0x13b, _size)):
+for _a, _b in ((0, 0x2e), (0xfe, 0x11d), (0x13b, _size)):
     _symbol = 'expand_dgroup_retained_' + format(_a, 'x')
     _pointers = {site - _a: target for site, target in _fields.items() if _a <= site < _b}
     ROUTINES.append((_symbol, _source, _file, _base + _a, _b - _a, _pointers))
@@ -7139,7 +7139,6 @@ for _a, _b in ((0, 0x2e), (0xb3, 0xe3), (0xfe, 0x11d), (0x13b, _size)):
     DATA_POINTER_SITES[_symbol] = tuple(site - _a for site in _data if _a <= site < _b)
 
 
-_split_assembly_c_slices('expand_dgroup_retained_b3', ((0x21, 0x23), (0x25, 0x2e)), 'region_compare')
 _split_assembly_c_slices('expand_dgroup_retained_fe', ((0xa, 0xd), (0x11, 0x1f)), 'new_region')
 
 _split_assembly_c_slices('configure_text_rows_in_text_mode', ((2, 8), (0x32, 0x4e), (0x138, 0x144)), 'text_rows', {53: 0x30920e, 315: 0x96c66})
@@ -7483,21 +7482,11 @@ for _at in (0x97, 0x7e, 0xa1, 0xa8, 0xac, 0xb3):
 _split_assembly_c_slices('far_memmove', ((0, 2), (0x5d, 0x62)), 'far_move_frame')
 
 _row = next(row for row in ROUTINES if row[1] == 'runtime/near_heap_growth.asm'
-            and row[3] <= 0x655f1 and 0x65609 <= row[3] + row[4])
-_split_assembly_c_slices(_row[0], ((0x655f1 - _row[3], 0x65609 - _row[3]),),
-                         'growth_scan')
-
-_row = next(row for row in ROUTINES if row[1] == 'runtime/near_heap_growth.asm'
             and row[3] <= 0x6553b and 0x65563 <= row[3] + row[4])
 _relocs = {0x6553b + site - _row[3]: target for site, target in
            ((2, 0x9449a), (0xb, 0x9449b), (0x14, 0x9449a))}
 _split_assembly_c_slices(_row[0], ((0x6553b - _row[3], 0x65563 - _row[3]),),
                          'growth_dispatch', _relocs)
-
-_row = next(row for row in ROUTINES if row[1] == 'runtime/near_heap_growth.asm'
-            and row[3] <= 0x655e8 and 0x655f1 <= row[3] + row[4])
-_split_assembly_c_slices(_row[0], ((0x655e8 - _row[3], 0x655f1 - _row[3]),),
-                         'growth_scan_setup', {0x655ea - _row[3]: 0x941b8})
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

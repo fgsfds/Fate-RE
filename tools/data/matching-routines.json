@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 14057,
-  "unique_code_bytes": 358019,
+  "routines": 14054,
+  "unique_code_bytes": 358023,
   "le_pointers": 20659,
   "non_routine_code_spans": [
     {
@@ -130984,44 +130984,14 @@
       "le_pointers": 6
     },
     {
-      "symbol": "find_growth_region_",
-      "object": "findgrow.obj",
-      "object_sha256": "3298a00734e4c9cdc0450a401a6eaf7ed2d94ebd1da625f460d73158e8630039",
-      "sha256": "514c8e31b1abddbe23b133e2552afde9d615cfd3d5a7832ded324371c34054fe",
+      "symbol": "heap_growth_region_checks_",
+      "object": "regcheck.obj",
+      "object_sha256": "21e3a7b03ffac38981b941c1f3cd40a9fdd17a49910681a8dbdbd040bfac6195",
+      "sha256": "1beebe6c55ca4b96e52b720bbe7bc4edabab47f917cd4e27d5f5b82434a1f8c7",
       "raw_offset": "0x8abe8",
       "loaded_address": "0x655e8",
-      "bytes": 33,
+      "bytes": 75,
       "le_pointers": 1
-    },
-    {
-      "symbol": "heap_region_test_",
-      "object": "heapgrow.obj",
-      "object_sha256": "93191c5088fbf561c1a539db839c1516b9480040631efae6c8955b7d18667e72",
-      "sha256": "464dfd9c3da84dcbf887d11bfa478d3efc10c6725af3206aeb2e3bf2c1900481",
-      "raw_offset": "0x8ac09",
-      "loaded_address": "0x65609",
-      "bytes": 2,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "heap_region_compare_",
-      "object": "heapgrow.obj",
-      "object_sha256": "93191c5088fbf561c1a539db839c1516b9480040631efae6c8955b7d18667e72",
-      "sha256": "077b50a7ff0c59944c22590e64e275ceb9917bc562691c277c537071e3600602",
-      "raw_offset": "0x8ac0d",
-      "loaded_address": "0x6560d",
-      "bytes": 9,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "extend_contiguous_heap_",
-      "object": "heapgrow.obj",
-      "object_sha256": "b3e60978f6e7dcdbeb34be23e1d4f1a6e30307851ff0d06d761e3b129a1c1c3a",
-      "sha256": "ecc7e1ec2c30953097ff631c470c4968bbe1023ef79d6fc84483db0b12c1c6ee",
-      "raw_offset": "0x8ac18",
-      "loaded_address": "0x65618",
-      "bytes": 27,
-      "le_pointers": 0
     },
     {
       "symbol": "new_heap_request_load_",
