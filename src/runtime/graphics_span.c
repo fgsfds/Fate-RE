@@ -42,9 +42,10 @@ void draw_graphics_span(short y, short x, short width)
     } else {
         dx = (int)x - pattern_origin_x;
         dy = (int)y - pattern_origin_y;
-        dx = abs(dx);
         dy = abs(dy);
-        pattern = ((dx & 7) * 256) + fill_pattern[dy & 7];
+        dx = abs(dx);
+        pattern = (dx & 7) * 256;
+        pattern += fill_pattern[dy & 7];
         action = (long)pixel_bit_offset * 256L;
         draw = device->patterned_span;
     }

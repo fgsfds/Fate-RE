@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13804,
-  "unique_code_bytes": 355789,
-  "le_pointers": 20602,
+  "routines": 13805,
+  "unique_code_bytes": 355798,
+  "le_pointers": 20603,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -137476,12 +137476,22 @@
     {
       "symbol": "graphics_span_abs_x_",
       "object": "gspan.obj",
-      "object_sha256": "349f0f76f579e2f6030971bd4ada7a3293da32f7edd905ce61feb76769d824eb",
-      "sha256": "b49de0416b4c5f7ccbb8103e24f1e27123a5af6bfff7483e9718e00fa857d471",
-      "raw_offset": "0x98c1c",
-      "loaded_address": "0x7361c",
-      "bytes": 7,
+      "object_sha256": "1f12cdd0888aaba935b357481a5d5a214932edc8336aadc3b89307d2e9fb5616",
+      "sha256": "dbc52bc50d2072c5cb2da01ad74da7a9b7bb54656c24544a56b5d65200ffcd72",
+      "raw_offset": "0x98c1a",
+      "loaded_address": "0x7361a",
+      "bytes": 9,
       "le_pointers": 0
+    },
+    {
+      "symbol": "graphics_span_origin_y_",
+      "object": "gspan.obj",
+      "object_sha256": "1f12cdd0888aaba935b357481a5d5a214932edc8336aadc3b89307d2e9fb5616",
+      "sha256": "7e1bf782d667676c5940283fc58d4930311b1895351771d8eaabc6ca0c5068d4",
+      "raw_offset": "0x98c25",
+      "loaded_address": "0x73625",
+      "bytes": 7,
+      "le_pointers": 1
     },
     {
       "symbol": "graphics_span_abs_y_",

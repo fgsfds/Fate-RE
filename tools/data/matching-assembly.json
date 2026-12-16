@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 3622,
-  "unique_code_bytes": 58850,
-  "le_pointers": 1947,
+  "unique_code_bytes": 58841,
+  "le_pointers": 1946,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -45071,31 +45071,31 @@
       "le_pointers": 0
     },
     {
-      "symbol": "draw_graphics_span_span_retained_6",
-      "source": "src/runtime/graphics_span.asm",
-      "binary": "graphics_span.bin",
-      "sha256": "5b5fd41c438626e76257c0650fd6e522fb2b34ebf3ca0d7dc9bbd357bb6f4d98",
-      "bytes": 2,
-      "raw_offset": "0x98c1a",
-      "loaded_address": "0x7361a",
-      "public_entry": "0x7361a",
-      "binary_offset": 86,
-      "le_pointers": 0
-    },
-    {
       "symbol": "draw_graphics_span_span_retained_7",
       "source": "src/runtime/graphics_span.asm",
       "binary": "graphics_span.bin",
-      "sha256": "0e847814d98fc7ecfbe336fa32017d7fd0aeb468e2c32f15c4e37c49513e564d",
-      "bytes": 22,
+      "sha256": "d368741a42ec0666413402b0b489741232b55ea01fd9ca7de112248e8fac7fe5",
+      "bytes": 2,
       "raw_offset": "0x98c23",
       "loaded_address": "0x73623",
       "public_entry": "0x73623",
       "binary_offset": 95,
-      "le_pointers": 1
+      "le_pointers": 0
     },
     {
       "symbol": "draw_graphics_span_span_retained_8",
+      "source": "src/runtime/graphics_span.asm",
+      "binary": "graphics_span.bin",
+      "sha256": "5798d9abfe2a6121fd702b3a22b22d72b5b6a59bc2e9fc14ae986639400aad30",
+      "bytes": 13,
+      "raw_offset": "0x98c2c",
+      "loaded_address": "0x7362c",
+      "public_entry": "0x7362c",
+      "binary_offset": 104,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "draw_graphics_span_span_retained_9",
       "source": "src/runtime/graphics_span.asm",
       "binary": "graphics_span.bin",
       "sha256": "db28966436f6e1809d74b455954d62484861a43a6ffb95af043697be6001d382",
@@ -45107,7 +45107,7 @@
       "le_pointers": 0
     },
     {
-      "symbol": "draw_graphics_span_span_retained_9",
+      "symbol": "draw_graphics_span_span_retained_10",
       "source": "src/runtime/graphics_span.asm",
       "binary": "graphics_span.bin",
       "sha256": "5c4ad7f98b8d1dc3a2cba1f8986f00b50632ca9d17efb70e987cb28851c19e7e",

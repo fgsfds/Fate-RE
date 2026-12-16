@@ -34170,18 +34170,18 @@ for _name, _target, _start, _size in (
 
 # Graphics span dispatch and its far screen-pointer load.
 DATA_OFFSETS['_screen_address'] = 0x2891ec
-LEAF_CONTEXT_SHA256['draw_graphics_span_'] = '5d8a790323ca44889a6f9c5c25f019e869f7635033aa6a90d8fbd74446161038'
+LEAF_CONTEXT_SHA256['draw_graphics_span_'] = '7328f8f18f5d25c1893b548836d9a238e2117abbb8a7f20a791660130a51a192'
 SMALL_MODEL_DATA_REFERENCES['draw_graphics_span_'] = {
     0x14: ('_graphics_device', bytes.fromhex('8b0d')),
     0x1b: ('_drawing_color', bytes.fromhex('0fbf1d')),
     0x2e: ('_fill_pattern_enabled', bytes.fromhex('803d')),
     0x38: ('_pixel_bit_offset', bytes.fromhex('0fbf15')),
     0x4c: ('_pattern_origin_x', bytes.fromhex('0fbf05')),
-    0x55: ('_pattern_origin_y', bytes.fromhex('0fbf15')),
-    0x79: ('_fill_pattern', bytes.fromhex('0fb682')),
-    0x80: ('_pixel_bit_offset', bytes.fromhex('0fbf15')),
-    0x91: ('_screen_address', bytes.fromhex('c43d')),
-    0x9c: ('_drawing_color', bytes.fromhex('0fbf05')),
+    0x55: ('_pattern_origin_y', bytes.fromhex('0fbf05')),
+    0x7b: ('_fill_pattern', bytes.fromhex('0fb682')),
+    0x82: ('_pixel_bit_offset', bytes.fromhex('0fbf15')),
+    0x93: ('_screen_address', bytes.fromhex('c43d')),
+    0x9e: ('_drawing_color', bytes.fromhex('0fbf05')),
 }
 for _name, _target, _start, _size in (
         ('graphics_span_entry_', 0, 0, 12),
@@ -34190,11 +34190,12 @@ for _name, _target, _start, _size in (
         ('graphics_span_solid_setup_', 0x35, 0x35, 12),
         ('graphics_span_solid_action_', 0x45, 0x41, 6),
         ('graphics_span_origin_x_', 0x4d, 0x49, 9),
-        ('graphics_span_abs_x_', 0x58, 0x5d, 7),
-        ('graphics_span_abs_y_', 0x75, 0x66, 5),
-        ('graphics_span_pattern_action_', 0x8b, 0x7d, 7),
-        ('graphics_span_color_', 0xa0, 0x99, 7),
-        ('graphics_span_load_screen_', 0xa7, 0x8f, 6),
-        ('graphics_span_draw_return_', 0xad, 0xa0, 9)):
+        ('graphics_span_abs_x_', 0x56, 0x64, 9),
+        ('graphics_span_origin_y_', 0x61, 0x52, 7),
+        ('graphics_span_abs_y_', 0x75, 0x5d, 5),
+        ('graphics_span_pattern_action_', 0x8b, 0x7f, 7),
+        ('graphics_span_color_', 0xa0, 0x9b, 7),
+        ('graphics_span_load_screen_', 0xa7, 0x91, 6),
+        ('graphics_span_draw_return_', 0xad, 0xa2, 9)):
     LEAVES[_name] = (0x98bc4 + _target, _size)
-    LEAF_CODE_SLICES[_name] = ('draw_graphics_span_', _start, _start + _size, 169)
+    LEAF_CODE_SLICES[_name] = ('draw_graphics_span_', _start, _start + _size, 171)
