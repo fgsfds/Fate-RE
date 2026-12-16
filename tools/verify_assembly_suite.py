@@ -7487,6 +7487,20 @@ _row = next(row for row in ROUTINES if row[1] == 'runtime/near_heap_growth.asm'
 _split_assembly_c_slices(_row[0], ((0x655f1 - _row[3], 0x65609 - _row[3]),),
                          'growth_scan')
 
+_row = next(row for row in ROUTINES if row[1] == 'runtime/near_heap_growth.asm'
+            and row[3] <= 0x6553b and 0x65563 <= row[3] + row[4])
+_relocs = {0x6553b + site - _row[3]: target for site, target in
+           ((2, 0x9449a), (0xb, 0x9449b), (0x14, 0x9449a))}
+_split_assembly_c_slices(_row[0], ((0x6553b - _row[3], 0x65563 - _row[3]),),
+                         'growth_dispatch', _relocs)
+
+_row = next(row for row in ROUTINES if row[1] == 'runtime/near_heap_growth.asm'
+            and row[3] <= 0x65563 and 0x6557c <= row[3] + row[4])
+_relocs = {0x65563 + site - _row[3]: target for site, target in
+           ((2, 0x97494), (0x12, 0x9446c))}
+_split_assembly_c_slices(_row[0], ((0x65563 - _row[3], 0x6557c - _row[3]),),
+                         'growth_limit', _relocs)
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

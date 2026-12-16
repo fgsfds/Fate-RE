@@ -34190,6 +34190,22 @@ for _i, (_original, _compiled, _length) in enumerate(((0, 0, 2), (0x5d, 0x8f, 5)
 LEAVES['find_growth_region_'] = (0x8abf1, 24)
 LEAF_CONTEXT_SHA256['find_growth_region_'] = '2243b84a915daea31b517cb1c8cb8137a2ebbdef1ce8020194892fcc13f91af6'
 
+# Separate-heap dispatch shares the enclosing growth frame.
+FUNCTION_ADDRESSES['expand_dgroup_return_'] = 0x65670
+LEAVES['dispatch_heap_growth_'] = (0x8ab3b, 40)
+LEAF_CONTEXT_SHA256['dispatch_heap_growth_'] = '7eab4ccbbed9edcb407e083c51905e0bcc71b4603366bba028cbe6126411a74a'
+LEAF_CONTEXT_FIXUPS['dispatch_heap_growth_'] = {
+    2: ('_dos_extender_type', False), 0xb: ('_extender_subtype', False),
+    0x14: ('_dos_extender_type', False), 0x1f: ('expand_separate_heap_', True),
+    0x24: ('expand_dgroup_return_', True),
+}
+LEAVES['check_growth_limit_'] = (0x8ab63, 25)
+LEAF_CONTEXT_SHA256['check_growth_limit_'] = 'b5e1006b75a7beaa9483682172a416e4870afd31a5e4e7e98782d10e7d58dbdb'
+LEAF_CONTEXT_FIXUPS['check_growth_limit_'] = {
+    2: ('_runtime_hook', False), 0xc: ('expand_dgroup_return_', True),
+    0x12: ('_memory_limit', False),
+}
+
 # CGA two-bit addressing, including the inline byte rotation.
 LEAF_CONTEXT_SHA256['address_cga_two_bit_pixel_'] = '3c26a45e98ad783ef14a693ce3cc12e8d3d441894b72098499e5ee85ce68c8dc'
 SMALL_MODEL_DATA_REFERENCES['address_cga_two_bit_pixel_'] = {
