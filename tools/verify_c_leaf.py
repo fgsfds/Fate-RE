@@ -34908,3 +34908,18 @@ for _symbol, _raw, _public, _lo, _hi, _size in (
 ):
     LEAVES[_symbol] = (_raw, _hi - _lo)
     LEAF_CODE_SLICES[_symbol] = (_public, _lo, _hi, _size)
+
+# Validate descriptor access before the DOS write frame.
+LEAF_CONTEXT_SHA256['writable_descriptor_mode_'] = '983cea548ff00263748075d285c903a19db54bc781d88d5778ee8d99c2902458'
+LEAF_CONTEXT_FIXUPS['writable_descriptor_mode_'] = {
+    1: ('get_io_mode_', True), 0xf: ('set_errno_', True),
+}
+for _symbol, _raw, _lo, _hi in (
+    ('write_mode_lookup_', 0x880a3, 0, 5),
+    ('write_mode_test_', 0x880ad, 5, 7),
+    ('write_mode_failure_', 0x880b1, 9, 0x18),
+    ('write_access_test_', 0x880c5, 0x19, 0x1b),
+    ('write_access_error_', 0x880c9, 0x1d, 0x22),
+):
+    LEAVES[_symbol] = (_raw, _hi - _lo)
+    LEAF_CODE_SLICES[_symbol] = ('writable_descriptor_mode_', _lo, _hi, 36)

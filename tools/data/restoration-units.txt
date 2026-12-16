@@ -1188,3 +1188,4 @@ runtime/write_cursor_updates wrcopy
 runtime/stack_bounds stkbound
 runtime/report_stack_overflow ovrflow
 runtime/apply_open_mode openmode
+runtime/check_write_mode wrtmode

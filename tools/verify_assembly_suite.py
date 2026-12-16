@@ -7538,6 +7538,12 @@ for _start, _end, _source in (
     _split_assembly_c_slices(_row[0], ((_start - _row[3], _end - _row[3]),),
                              'additional_context', _refs)
 
+for _start, _end in ((0x62aa3, 0x62aa8), (0x62aad, 0x62aaf), (0x62ab1, 0x62ac0),
+                     (0x62ac5, 0x62ac7), (0x62ac9, 0x62ace)):
+    _row = next(row for row in ROUTINES if row[1] == 'runtime/dos_write_and_convert.asm'
+                and row[3] <= _start and _end <= row[3] + row[4])
+    _split_assembly_c_slices(_row[0], ((_start - _row[3], _end - _row[3]),), 'write_mode_check')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

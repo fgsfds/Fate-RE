@@ -8562,6 +8562,11 @@ OBJECT_NAMES.update({
     'text_rows_monitor_check_': 'stdrows', 'text_window_cursor_lookup_': 'txtout',
 })
 
+GROUPS['wrtmode'] = (36, ('write_mode_lookup_', 'write_mode_test_', 'write_mode_failure_',
+                                'write_access_test_', 'write_access_error_'))
+OBJECT_NAMES.update(dict.fromkeys(GROUPS['wrtmode'][1], 'wrtmode'))
+COMPILER_GROUP_PUBLIC_LAYOUTS['wrtmode'] = (('writable_descriptor_mode_', 0),)
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
