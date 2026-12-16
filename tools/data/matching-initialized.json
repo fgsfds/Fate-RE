@@ -650,9 +650,9 @@
     },
     {
       "kind": "graphics adapter mode masks",
-      "binary": "graphics_mode_masks.bin",
+      "object": "gfxmask.obj",
+      "object_sha256": "4128a7cd59d59be836f7e3929887e747941698f734ff3785adf17ddd74da19bc",
       "bytes": 72,
-      "payload_sha256": "2bf99882291a84b45172ec0b2aa9316e0b0c88157dbe43a1d04e8ca512a5b804",
       "raw_offset": "0xb4f5c",
       "ds_offset": "0x1995c"
     },

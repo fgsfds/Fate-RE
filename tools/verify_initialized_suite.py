@@ -17,6 +17,18 @@ def verify(exe, directory, binaries):
     from verify_startup_strings import verify as strings_verify
     if hashlib.sha256(exe).hexdigest() != TARGET_SHA256:
         raise ValueError('Unknown FATE.EXE')
+    # The adapter masks are ordinary initialized C data with no relocations.
+    from match_objects import read_object
+    from omf_fixups import read_fixups
+    mask_blob = (directory/'gfxmask.obj').read_bytes()
+    mask_segments, mask_publics = read_object(mask_blob)
+    masks = [(i, bytes(s['data'])) for i, s in enumerate(mask_segments)
+             if s and s['cls'] == 'DATA' and s['data']]
+    if len(masks) != 1 or len(masks[0][1]) != 72 or read_fixups(mask_blob):
+        raise ValueError('Graphics adapter masks object layout differs')
+    mask_segment, mask_data = masks[0]
+    if (mask_segment, 0, '_adapter_mode_masks') not in mask_publics:
+        raise ValueError('Graphics adapter masks public differs')
     cache = cache_verify(exe, (directory/'cacheunt.obj').read_bytes())
     defaults = defaults_verify(exe, (directory/'netdefs.obj').read_bytes())
     handler = handler_verify(exe, (binaries/'realcom.bin').read_bytes())
@@ -87,6 +99,13 @@ def verify(exe, directory, binaries):
     from check_start_hook import image
     loaded = image(exe)
     pointers = read_le_fixups(exe)['pointers']
+    if (mask_data != exe[0xb4f5c:0xb4f5c+72]
+            or mask_data != loaded[0x9995c:0x9995c+72]
+            or any(0x9995c <= site < 0x9995c+72 for site in pointers)):
+        raise ValueError('Graphics adapter masks DATA differs')
+    rows.append(dict(kind='graphics adapter mode masks', object='gfxmask.obj',
+                     object_sha256=hashlib.sha256(mask_blob).hexdigest(), bytes=72,
+                     raw_offset='0xb4f5c', ds_offset='0x1995c'))
     for kind, binary, raw, ds, size in (
         ('level modification and status strings', 'level_modification_strings.bin', 0x9b658, 0x58, 160),
         ('save game file and status strings', 'save_game_strings.bin', 0x9bbdc, 0x5dc, 63),
@@ -147,7 +166,6 @@ def verify(exe, directory, binaries):
         ('graphics fill pattern defaults', 'graphics_fill_defaults.bin', 0xb2284, 0x16c84, 19),
         ('graphics EGA palette tables', 'graphics_ega_palette.bin', 0xb298c, 0x1738c, 68),
         ('graphics adapter ROM signatures', 'graphics_rom_signatures.bin', 0x9d4fc, 0x1efc, 27),
-        ('graphics adapter mode masks', 'graphics_mode_masks.bin', 0xb4f5c, 0x1995c, 72),
         ('graphics coordinate defaults', 'graphics_coordinate_defaults.bin', 0xb22d5, 0x16cd5, 34),
         ('HMI detector filename', 'audio_detector_filename.bin', 0x9d4f0, 0x1ef0, 11),
         ('HMI driver filename', 'audio_driver_filename.bin', 0x9d480, 0x1e80, 11),

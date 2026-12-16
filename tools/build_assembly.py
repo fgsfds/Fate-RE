@@ -131,7 +131,6 @@ def build(nasm, destination, incremental=False):
     units['system_strings.bin'] = 'runtime/system_strings.asm'
     units['graphics_coordinate_defaults.bin'] = 'runtime/graphics_coordinate_defaults.asm'
     units['graphics_bitmap_defaults.bin'] = 'runtime/graphics_bitmap_defaults.asm'
-    units['graphics_mode_masks.bin'] = 'runtime/graphics_mode_masks.asm'
     units['graphics_rom_signatures.bin'] = 'runtime/graphics_rom_signatures.asm'
     units['graphics_ega_palette.bin'] = 'runtime/graphics_ega_palette.asm'
     units['graphics_fill_defaults.bin'] = 'runtime/graphics_fill_defaults.asm'
