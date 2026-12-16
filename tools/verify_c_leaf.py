@@ -33694,8 +33694,10 @@ LEAVES['resize_heap_growth_segment_'] = (0x8abc7, 33)
 LEAF_CODE_SLICES['resize_heap_growth_segment_'] = ('resize_heap_growth_segment_', 2, 35, 35)
 LEAF_CONTEXT_FIXUPS['resize_heap_growth_segment_'] = {3: ('resize_data_segment_', True)}
 
-LEAVES['strcat_scan_copy_'] = (0x8582e, 14)
-LEAF_CODE_SLICES['strcat_scan_copy_'] = ('strcat_', 8, 22, 47)
+LEAVES['strcat_prologue_'] = (0x85823, 3)
+LEAF_CODE_SLICES['strcat_prologue_'] = ('strcat_', 0, 3, 47)
+LEAVES['strcat_scan_copy_'] = (0x8582d, 15)
+LEAF_CODE_SLICES['strcat_scan_copy_'] = ('strcat_', 7, 22, 47)
 LEAVES['write_append_seek_'] = (0x880db, 22)
 LEAF_CODE_SLICES['write_append_seek_'] = ('write_stream_descriptor_', 0x1d, 0x33, 124)
 LEAVES['read_mode_error_'] = (0x86c12, 15)
@@ -33707,6 +33709,10 @@ for _name, _raw, _end in (('write_chunk_flush_', 0x881a8, 0x55), ('write_full_fl
     LEAF_CODE_SLICES[_name] = ('write_stream_descriptor_', 0x4b, _end, 124)
 LEAVES['strcat_copy_pair_'] = (0x85842, 14)
 LEAF_CODE_SLICES['strcat_copy_pair_'] = ('strcat_', 24, 38, 47)
+LEAVES['strcat_restore_dest_'] = (0x85852, 1)
+LEAF_CODE_SLICES['strcat_restore_dest_'] = ('strcat_', 40, 41, 47)
+LEAVES['strcat_epilogue_'] = (0x85854, 6)
+LEAF_CODE_SLICES['strcat_epilogue_'] = ('strcat_', 41, 47, 47)
 
 LEAVES['copy_string_pair_'] = (0x85933, 28)
 LEAF_CODE_SLICES['copy_string_pair_'] = ('copy_string_pair_', 0, 28, 28)

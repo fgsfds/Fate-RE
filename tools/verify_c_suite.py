@@ -779,7 +779,7 @@ OBJECT_NAMES['save_level_and_load_board_'] = 'savboard'
 OBJECT_NAMES.update({'restore_level_modifications_': 'levrest', 'save_level_modifications_': 'levsave'})
 OBJECT_NAMES['play_cd_track_'] = 'cdlaunch'
 
-STRING_FORMAT_HELPERS = ('strncpy_', 'format_integer_', 'strncmp_', 'strcat_scan_copy_', 'strcat_copy_pair_', 'copy_string_pair_')
+STRING_FORMAT_HELPERS = ('strncpy_', 'format_integer_', 'strncmp_', 'strcat_prologue_', 'strcat_scan_copy_', 'strcat_copy_pair_', 'strcat_restore_dest_', 'strcat_epilogue_', 'copy_string_pair_')
 OBJECT_NAMES.update(dict.fromkeys(STRING_FORMAT_HELPERS, 'strmore'))
 
 FORMATTED_OUTPUT = ('ltoa_', 'vsprintf_', 'vsprintf_putc_', 'stream_format_putc_')
