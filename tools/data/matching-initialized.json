@@ -825,7 +825,8 @@
     },
     {
       "kind": "graphics hercules device table",
-      "binary": "graphics_hercules_device_table.bin",
+      "object": "gfxherc.obj",
+      "object_sha256": "733a690fb3d31ce8882b1af64907276306164c9e6a64d078833f788c77d4adac",
       "bytes": 80,
       "payload_sha256": "ca247db71c27847eacb47c5a06453700fbf076cbf28d04361aa3c580aa0ea45d",
       "raw_offset": "0xb2470",
@@ -834,7 +835,8 @@
     },
     {
       "kind": "graphics cga device tables",
-      "binary": "graphics_cga_device_tables.bin",
+      "object": "gfxcgat.obj",
+      "object_sha256": "6dfb61531cea234b626c1a939f9a4ff85630fb5bbf9db3ae5f6093fff2711f09",
       "bytes": 240,
       "payload_sha256": "1ecf744dad1ab6c62f56b981ed972a3c74d6848cb86649f766b099b92d7b7fd8",
       "raw_offset": "0xb2374",
@@ -843,7 +845,8 @@
     },
     {
       "kind": "graphics planar device tables",
-      "binary": "graphics_planar_device_tables.bin",
+      "object": "gfxplnr.obj",
+      "object_sha256": "9192740a8293d1ebe8aa3e2dd30df20f62f6c1a62f8fc302dc775ebdb669f485",
       "bytes": 640,
       "payload_sha256": "1c3a3f5f2d808f5c1138621fec451efc89032ed97a476a5a42fc687e31f35d5a",
       "raw_offset": "0xb24c8",
@@ -852,7 +855,8 @@
     },
     {
       "kind": "graphics banked device tables",
-      "binary": "graphics_banked_device_tables.bin",
+      "object": "gfxbank.obj",
+      "object_sha256": "04756929724a14b359e8d3244f152224937b364813dfe84d4068b199f96fbc3c",
       "bytes": 400,
       "payload_sha256": "58d7a7e5f5c50686d05287325dd9fea1ff063e06310e090c7dbcb18a3b996a61",
       "raw_offset": "0xb27fc",

@@ -128,7 +128,12 @@ def data_images(objects, binaries, library):
             blob = (objects / name).read_bytes()
             if digest(blob) != row['object_sha256']:
                 raise ValueError(f'Verified object changed: {name}')
-            if name == 'cacheunt.obj':
+            from graphics_device_data import TABLES, bind_table
+            if name in TABLES:
+                payload, _ = bind_table(name, blob)
+                if digest(payload) != row['payload_sha256']:
+                    raise ValueError(f'Verified graphics callback DATA changed: {name}')
+            elif name == 'cacheunt.obj':
                 segments, _, chosen = verify_unit_layout(blob)
                 payload = bytes(segments[chosen[row['kind'].split()[-1]]]['data'])
             elif name == 'netdefs.obj':

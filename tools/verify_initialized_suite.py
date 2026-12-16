@@ -196,6 +196,22 @@ def verify(exe, directory, binaries):
         rows.append(dict(kind=kind, binary=binary, bytes=size,
                          payload_sha256=hashlib.sha256(payload).hexdigest(),
                          raw_offset=hex(raw), ds_offset=hex(ds)))
+    from graphics_device_data import TABLES, bind_table
+    for name, (kind, ds, size, _) in TABLES.items():
+        blob = (directory/name).read_bytes()
+        payload, targets = bind_table(name, blob)
+        address, raw = 0x80000 + ds, 0x9b600 + ds
+        actual = {site: target for site, target in pointers.items() if address <= site < address+size}
+        expected = {address+offset: target for offset, target in targets.items()}
+        relocated = bytearray(payload)
+        for offset, target in targets.items():
+            struct.pack_into('<I', relocated, offset, target)
+        if (actual != expected or payload != exe[raw:raw+size]
+                or relocated != loaded[address:address+size]):
+            raise ValueError(f'{kind} callback DATA differs')
+        rows.append(dict(kind=kind, object=name, object_sha256=hashlib.sha256(blob).hexdigest(),
+                         bytes=size, payload_sha256=hashlib.sha256(payload).hexdigest(),
+                         raw_offset=hex(raw), ds_offset=hex(ds), le_targets=len(targets)))
     for kind, binary, raw, ds, target_base, targets in (
         ('graphics bitmap dispatch defaults', 'graphics_bitmap_defaults.bin', 0xb4fac, 0x199ac,
          0x10000, (0x73b60, 0x73b6f)),
@@ -230,10 +246,6 @@ def verify(exe, directory, binaries):
         ('crt_startup_defaults.bin', 0x14461, 173, (0, 68), (0x80000, 0x10000)),
         ('difficulty_audio_control_menus.bin', 0x13a89, 287,
          (*range(10, 199, 21), *range(218, 281, 21)), 0x80000),
-        ('graphics_hercules_device_table.bin', 0x16e70, 80, range(0, 80, 4), 0x10000),
-        ('graphics_cga_device_tables.bin', 0x16d74, 240, range(0, 176, 4), 0x10000),
-        ('graphics_planar_device_tables.bin', 0x16ec8, 640, range(0, 640, 4), 0x10000),
-        ('graphics_banked_device_tables.bin', 0x171fc, 400, range(0, 400, 4), 0x10000),
         ('graphics_mode_device_map.bin', 0x141c4, 138, range(2, 134, 6), 0x80000),
         ('key_scan_name_pointers.bin', 0x13154, 1024, range(0, 1024, 4), 0x80000),
         ('key_binding_action_table.bin', 0x13554, 200, range(4, 204, 8), 0x80000),

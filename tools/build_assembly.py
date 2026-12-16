@@ -76,7 +76,6 @@ def build(nasm, destination, incremental=False):
     units['remaining_initialized_data.bin'] = 'runtime/remaining_initialized_data.asm'
     units['crt_startup_defaults.bin'] = 'runtime/crt_startup_defaults.asm'
     units['difficulty_audio_control_menus.bin'] = 'fate/difficulty_audio_control_menus.asm'
-    units['graphics_hercules_device_table.bin'] = 'runtime/graphics_hercules_device_table.asm'
     units['runtime_heap_defaults.bin'] = 'runtime/runtime_heap_defaults.asm'
     units['fpu_emulator_defaults.bin'] = 'runtime/fpu_emulator_defaults.asm'
     units['hmi_status_messages.bin'] = 'runtime/hmi_status_messages.asm'
@@ -135,9 +134,6 @@ def build(nasm, destination, incremental=False):
     units['graphics_planar_actions.bin'] = 'runtime/graphics_planar_actions.asm'
     units['graphics_two_plane_colors.bin'] = 'runtime/graphics_two_plane_colors.asm'
     units['graphics_vendor_modes.bin'] = 'runtime/graphics_vendor_modes.asm'
-    units['graphics_cga_device_tables.bin'] = 'runtime/graphics_cga_device_tables.asm'
-    units['graphics_planar_device_tables.bin'] = 'runtime/graphics_planar_device_tables.asm'
-    units['graphics_banked_device_tables.bin'] = 'runtime/graphics_banked_device_tables.asm'
     units['graphics_mode_device_map.bin'] = 'runtime/graphics_mode_device_map.asm'
     units['graphics_bank_selectors.bin'] = 'runtime/graphics_bank_selectors.asm'
     version = subprocess.run([str(nasm), '-v'], check=True, capture_output=True,
