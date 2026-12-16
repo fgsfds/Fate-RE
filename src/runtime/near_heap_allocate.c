@@ -626,3 +626,29 @@ void finish_heap_search(void)
     in_ax(from_bx());
     near_heap_clean = high_heap_byte();
 }
+
+extern unsigned short heap_low_word(void);
+#pragma aux heap_low_word = value [di] modify exact [];
+extern void set_heap_low_word(unsigned short);
+#pragma aux set_heap_low_word = parm [di] modify exact [];
+
+/* Align the request while preserving the upper half of the register. */
+void align_heap_request(void);
+#pragma aux align_heap_request modify exact [edi] aborts;
+void align_heap_request(void)
+{
+    allocation_in_di(retain_allocation_index(from_si() + 3UL));
+    set_heap_low_word(heap_low_word() & ~3U);
+}
+
+extern void set_high_accumulator_byte(unsigned char);
+#pragma aux set_high_accumulator_byte = parm [ah] modify exact [];
+
+/* Clear the retry flag and the pending allocation result. */
+void clear_heap_search_state(void);
+#pragma aux clear_heap_search_state modify exact [eax ebx] aborts;
+void clear_heap_search_state(void)
+{
+    set_high_accumulator_byte(0);
+    in_bx(0);
+}
