@@ -34656,3 +34656,17 @@ LEAVES['pattern_whole_part_4_'] = (0x97bba, 12)
 LEAF_CODE_SLICES['pattern_whole_part_4_'] = ('draw_pattern_whole_', 50, 62, 69)
 LEAVES['pattern_whole_part_5_'] = (0x97bc6, 1)
 LEAF_CODE_SLICES['pattern_whole_part_5_'] = ('draw_pattern_whole_', 63, 64, 69)
+
+# The CRTC bank selector supplies the register index and hardware transaction.
+LEAF_CONTEXT_SHA256['select_crtc_bank_'] = 'a09e49310ca7fefcde56e798c7156661838aa280533b03f66956303611d7b8c7'
+LEAF_CONTEXT_FIXUPS['select_crtc_bank_'] = {
+    4: ('_current_graphics_bank', False),
+    16: ('_graphics_bank_shift', False),
+    21: ('_current_graphics_bank', False),
+}
+for _i, _raw, _start, _end in ((0, 0x9806c, 0x24, 0x26),
+                               (1, 0x9806e, 0x28, 0x39),
+                               (2, 0x9807f, 0x39, 0x3a)):
+    _symbol = f'crtc_bank_part_{_i}_'
+    LEAVES[_symbol] = (_raw, _end - _start)
+    LEAF_CODE_SLICES[_symbol] = ('select_crtc_bank_', _start, _end, 0x3a)

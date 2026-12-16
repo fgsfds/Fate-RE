@@ -8469,6 +8469,9 @@ OBJECT_NAMES.update({f'planar_finish_part_{i}_': 'planfin' for i in range(2)})
 OBJECT_NAMES['capture_interleaved_planes_'] = 'capinter'
 OBJECT_NAMES.update({f'capture_interleaved_part_{i}_': 'capinter' for i in range(4)})
 
+OBJECT_NAMES['select_crtc_bank_'] = 'crtcsel'
+OBJECT_NAMES.update({f'crtc_bank_part_{i}_': 'crtcsel' for i in range(3)})
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

@@ -7443,6 +7443,9 @@ _split_assembly_c_slices('draw_patterned_planar_span',
      (0x8b, 0x8e), (0x90, 0xaa), (0xac, 0xb0), (0xb0, 0xb7), (0xb7, 0xb9)),
     'tail', {0x64: 0x96c95, 0xa5: 0x96c95})
 
+_split_assembly_c_slices('select_crtc_35_bank',
+    ((0x1f, 0x21), (0x21, 0x32), (0x32, 0x33)), 'crtc')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

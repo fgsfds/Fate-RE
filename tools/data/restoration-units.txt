@@ -1171,3 +1171,4 @@ runtime/graphics_cga_up cgaup /4r /s /os /bt=dos
 runtime/graphics_pattern_tail pattail /4r /s /or /bt=dos
 
 runtime/graphics_pattern_whole patwhole /4r /s /or /bt=dos
+runtime/graphics_crtc_bank crtcsel /4r /s /or /bt=dos

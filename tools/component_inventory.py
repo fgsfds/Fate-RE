@@ -70,6 +70,7 @@ def instructions(row, markers):
             'cga_step_up_1_': ((0, 8),),
             'cga_step_alt_0_': ((1, 19),),
             'cga_step_alt_1_': ((0, 8),),
+            'crtc_bank_part_1_': ((0, 17),),
             'pattern_whole_part_0_': ((0, 4),),
             'pattern_whole_part_1_': ((0, 9),),
             'pattern_whole_part_2_': ((0, 3), (5, 14)),
