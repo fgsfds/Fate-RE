@@ -7252,6 +7252,11 @@ _split_assembly_c_slices('draw_clipped_patterned_line',
      (0x5a, 0x61), (0x63, 0x6b), (0x7b, 0x97), (0x9c, 0xa5), (0xa5, 0xab)),
     'clip', {30: 0x96c9b, 138: 0x96c80})
 
+from verify_c_leaf import GRAPHICS_MOVE_ROWS_SPANS
+_split_assembly_c_slices('move_graphics_rows',
+    tuple((target, target + length) for target, _, length in GRAPHICS_MOVE_ROWS_SPANS),
+    'growmov', {0x3f: 0x96c66, 0x67: 0x309212})
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
