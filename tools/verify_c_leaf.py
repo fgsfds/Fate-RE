@@ -33832,3 +33832,6 @@ for _name, _raw, _public, _start, _end, _size in (
 ):
     LEAVES[_name] = (_raw, _end - _start)
     LEAF_CODE_SLICES[_name] = (_public, _start, _end, _size)
+
+LEAVES['derive_dos_handle_flags_'] = (0x86ae2, 18)
+LEAF_CODE_SLICES['derive_dos_handle_flags_'] = ('derive_dos_handle_flags_', 0, 18, 18)

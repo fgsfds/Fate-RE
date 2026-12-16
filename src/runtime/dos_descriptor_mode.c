@@ -387,3 +387,18 @@ void prepare_dos_creation_attributes(void)
     if (!(read_al() & 0x80))
         put_cx(1);
 }
+
+extern unsigned char read_dh(void);
+#pragma aux read_dh = value [dh] modify exact [];
+extern void put_dh(unsigned char);
+#pragma aux put_dh = parm [dh] modify exact [];
+/* Combine the DOS access flags with the terminal status. */
+void derive_dos_handle_flags(void);
+#pragma aux derive_dos_handle_flags modify exact [eax edx] aborts;
+void derive_dos_handle_flags(void)
+{
+    put_al(read_al() & 0x3c);
+    put_dx(read_ax());
+    if (isatty((int)read_di()))
+        put_dh(read_dh() | 0x20);
+}
