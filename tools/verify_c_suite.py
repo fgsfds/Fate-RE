@@ -8520,6 +8520,10 @@ GROUPS['growchk'] = (133, ('growth_checks_',))
 OBJECT_NAMES['growth_checks_'] = 'growchk'
 COMPILER_GROUP_PUBLIC_LAYOUTS['growchk'] = (('growth_checks_', 0),)
 
+GROUPS['pageprep'] = (52, ('prepare_resize_pages_',))
+OBJECT_NAMES['prepare_resize_pages_'] = 'pageprep'
+COMPILER_GROUP_PUBLIC_LAYOUTS['pageprep'] = (('prepare_resize_pages_', 0),)
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

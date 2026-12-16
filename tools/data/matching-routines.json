@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 14054,
-  "unique_code_bytes": 358023,
-  "le_pointers": 20659,
+  "routines": 14055,
+  "unique_code_bytes": 358070,
+  "le_pointers": 20661,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -133392,6 +133392,16 @@
       "loaded_address": "0x6b085",
       "bytes": 8,
       "le_pointers": 0
+    },
+    {
+      "symbol": "prepare_resize_pages_",
+      "object": "pageprep.obj",
+      "object_sha256": "d888d53e79a5f7211255574bc8e110960b2f1838d4f7a0b46477e480bce7e00f",
+      "sha256": "c4a6bc037afc5ab9326ed8dfd278350775d0ee8f641af7429adef5988b71c01c",
+      "raw_offset": "0x906a1",
+      "loaded_address": "0x6b0a1",
+      "bytes": 47,
+      "le_pointers": 2
     },
     {
       "symbol": "audio_detection_noop_",

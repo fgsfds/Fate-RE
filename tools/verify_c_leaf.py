@@ -34810,3 +34810,13 @@ FUNCTION_ADDRESSES['region_checks_'] = 0x655e8
 FUNCTION_ADDRESSES['fail_heap_growth_'] = 0x6556c
 # The compiler's jump skips a one-byte-longer unplaced create path.
 LEAF_SECTION_BRANCHES['region_checks_'] = (137, 136, {0x49: (b'\xeb', 0x6b, 0x6a)})
+
+# Page rounding and extender selection share the original resize frame.
+LEAVES['prepare_resize_pages_'] = (0x906a1, 0x2f)
+LEAF_CODE_SLICES['prepare_resize_pages_'] = ('prepare_resize_pages_', 0, 0x2f, 52)
+LEAF_CONTEXT_SHA256['prepare_resize_pages_'] = '79577dc92b6de8425b09fbd763db091f9091f9d8ff6c088bdf71a978608cd305'
+LEAF_CONTEXT_FIXUPS['prepare_resize_pages_'] = {
+    0x17: ('_dos_extender_type', False), 0x22: ('_extender_subtype', False),
+    0x30: ('resume_resize_', True),
+}
+FUNCTION_ADDRESSES['resume_resize_'] = 0x6b083

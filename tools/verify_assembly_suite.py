@@ -7488,6 +7488,13 @@ _relocs = {0x6553b + site - _row[3]: target for site, target in
 _split_assembly_c_slices(_row[0], ((0x6553b - _row[3], 0x65563 - _row[3]),),
                          'growth_dispatch', _relocs)
 
+# The shared-frame page preparation is supplied by C through the selector load.
+_row = next(row for row in ROUTINES if row[1] == 'runtime/dos_break.asm'
+            and row[3] <= 0x6b0a1 and 0x6b0d0 <= row[3] + row[4])
+_split_assembly_c_slices(_row[0], ((0x6b0a1 - _row[3], 0x6b0d0 - _row[3]),),
+                         'resize_pages', {0x6b0b8 - _row[3]: 0x9449a,
+                                          0x6b0c3 - _row[3]: 0x9449b})
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

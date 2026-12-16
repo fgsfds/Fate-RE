@@ -24,7 +24,8 @@ ATTR_END = '<!-- code-attribution:end -->'
 # The DOS break allocation path adds 13 inline interrupt and carry conversion bytes.
 # Shared-frame heap checks replace 28 inline bytes with 15 register/selector bytes.
 # The combined region scan and extension replace 17 inline bytes with 15.
-INLINE_BYTES = 19606
+# Page preparation moves seven inline bytes into the C inventory.
+INLINE_BYTES = 19613
 UNATTRIBUTED_BYTES = 1388
 SWITCH_TABLE_BYTES = 24
 
