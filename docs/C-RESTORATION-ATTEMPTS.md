@@ -473,3 +473,5 @@ products; separate C spans avoid changing register allocation.
 
 The 51-byte clear dispatch also matches from C, including its two direction
 paths and the call to the graphics clear routine.
+
+The 69-byte graphics row movement setup also matches, using four inline stack pushes and a verified call to the row mover.

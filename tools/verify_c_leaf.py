@@ -33600,3 +33600,9 @@ for _symbol, _raw, _size, _fixups in (
 LEAVES['scroll_clear_bounds_'] = (0x94d5d, 51)
 LEAF_CODE_SLICES['scroll_clear_bounds_'] = ('scroll_clear_bounds_', 0, 51, 51)
 LEAF_CONTEXT_FIXUPS['scroll_clear_bounds_'] = {47: ('clear_graphics_region_', True)}
+
+FUNCTION_ADDRESSES['move_graphics_rows_'] = 0x6f796
+
+LEAVES['scroll_move_bounds_'] = (0x94d18, 69)
+LEAF_CODE_SLICES['scroll_move_bounds_'] = ('scroll_move_bounds_', 0, 69, 69)
+LEAF_CONTEXT_FIXUPS['scroll_move_bounds_'] = {65: ('move_graphics_rows_', True)}

@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 3504,
-  "unique_code_bytes": 61886,
+  "unique_code_bytes": 61817,
   "le_pointers": 2078,
   "non_routine_code_spans": [
     {
@@ -42614,8 +42614,8 @@
       "symbol": "scroll_text_retained_143",
       "source": "src/runtime/graphics_text_scroll.asm",
       "binary": "graphics_text_scroll.bin",
-      "sha256": "26f15f9c348527146805ff2021dcbe919d27963bf0c6b9906f0c52ea0a816cfe",
-      "bytes": 75,
+      "sha256": "0b26eb498b772d71c2b7ed502b7dedffbc8f241be21a4fcfe2ef27fca11ffd52",
+      "bytes": 6,
       "raw_offset": "0x94d12",
       "loaded_address": "0x6f712",
       "public_entry": "0x6f712",

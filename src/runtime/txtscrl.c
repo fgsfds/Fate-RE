@@ -113,3 +113,44 @@ void scroll_clear_bounds(S32 count)
     scroll_eax_arg((short)scroll_frame()[-4]);
     scroll_clear_graphics();
 }
+
+extern S32 scroll_ecx_value(void);
+#pragma aux scroll_ecx_value = "" value [ecx] modify exact [];
+extern S32 scroll_ebx_value(void);
+#pragma aux scroll_ebx_value = "" value [ebx] modify exact [];
+/* The row mover consumes the two pushed horizontal bounds. */
+extern void scroll_push_eax(S32);
+#pragma aux scroll_push_eax = "push eax" parm [eax] modify exact [];
+extern void scroll_move_graphics(void);
+#pragma aux scroll_move_graphics "move_graphics_rows_" modify exact [eax ebx ecx edx];
+void scroll_move_bounds(void);
+#pragma aux scroll_move_bounds modify exact [eax ebx ecx edx] aborts;
+void scroll_move_bounds(void)
+{
+    if (scroll_di_value() == 2) {
+        scroll_eax_arg((short)scroll_eax_value());
+        scroll_ecx_arg((short)scroll_edx_value());
+        scroll_edx_arg((short)scroll_frame()[-3]);
+        scroll_push_eax(scroll_eax_value());
+        scroll_eax_arg((short)scroll_frame()[-4]);
+        scroll_ebx_arg(scroll_edx_value());
+        scroll_push_eax(scroll_eax_value());
+        scroll_eax_arg((short)scroll_esi_value());
+        scroll_ebx_arg(scroll_ebx_value() - scroll_eax_value());
+        scroll_ecx_arg(scroll_ecx_value() - scroll_eax_value());
+        scroll_eax_arg(scroll_ebx_value());
+        scroll_ebx_arg(-1);
+    } else {
+        scroll_eax_arg((short)scroll_eax_value());
+        scroll_ebx_arg(1);
+        scroll_push_eax(scroll_eax_value());
+        scroll_eax_arg((short)scroll_frame()[-4]);
+        scroll_ecx_arg((short)scroll_edx_value());
+        scroll_push_eax(scroll_eax_value());
+        scroll_eax_arg((short)scroll_esi_value());
+        scroll_edx_arg((short)scroll_frame()[-2]);
+        scroll_ecx_arg(scroll_ecx_value() - scroll_eax_value());
+        scroll_eax_arg(scroll_eax_value() + scroll_edx_value());
+    }
+    scroll_move_graphics();
+}
