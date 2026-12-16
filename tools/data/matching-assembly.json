@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3695,
-  "unique_code_bytes": 57380,
+  "routines": 3694,
+  "unique_code_bytes": 57362,
   "le_pointers": 1912,
   "non_routine_code_spans": [
     {
@@ -5204,18 +5204,6 @@
       "loaded_address": "0x72422",
       "public_entry": "0x72422",
       "binary_offset": 0,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "prepare_planar_capture",
-      "source": "src/runtime/graphics_planar_capture.asm",
-      "binary": "graphics_planar_capture.bin",
-      "sha256": "efdafbc9868d3459946b7abf804708dbc120be5656818f6020a249de87e56cee",
-      "bytes": 18,
-      "raw_offset": "0x97a8d",
-      "loaded_address": "0x7248d",
-      "public_entry": "0x7248d",
-      "binary_offset": 107,
       "le_pointers": 0
     },
     {

@@ -7432,6 +7432,8 @@ _split_assembly_c_slices('capture_even_planes', ((0, 24),), 'capture')
 
 _split_assembly_c_slices('capture_four_planes', ((0, 11), (11, 16), (16, 18), (20, 23)), 'capture')
 
+_split_assembly_c_slices('prepare_planar_capture', ((0, 18),), 'prepare')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

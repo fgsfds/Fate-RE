@@ -1156,3 +1156,4 @@ runtime/graphics_bitxor_loop bitxor /4r /s /or /bt=dos
 runtime/graphics_bitcopy_loop bitcopy /4r /s /or /bt=dos
 runtime/graphics_capture_even cape     /4r /s /or /bt=dos
 runtime/graphics_capture_four capfour /4r /s /or /bt=dos
+runtime/graphics_capture_prepare capprep /4r /s /or /bt=dos

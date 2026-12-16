@@ -8453,6 +8453,8 @@ GROUPS['capfour'] = (25, ('capture_four_planes_part_0_', 'capture_four_planes_pa
 OBJECT_NAMES.update(dict.fromkeys(GROUPS['capfour'][1], 'capfour'))
 COMPILER_GROUP_PUBLIC_LAYOUTS['capfour'] = (('capture_four_planes_', 0),)
 
+OBJECT_NAMES['prepare_planar_capture_'] = 'capprep'
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

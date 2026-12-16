@@ -57,12 +57,12 @@ without that kit.
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 336,484 | 81.151% |
+| Compiler-generated instructions | 336,493 | 81.153% |
 | Compiler-generated switch table | 24 | 0.006% |
-| Inline assembly in C objects | 19,363 | 4.670% |
-| Standalone assembly, tables and alignment | 57,380 | 13.839% |
+| Inline assembly in C objects | 19,372 | 4.672% |
+| Standalone assembly, tables and alignment | 57,362 | 13.834% |
 | Unattributed tables and C bytes | 1,388 | 0.335% |
-| **Known assembly including inline assembly** | 76,743 | 18.508% |
+| **Known assembly including inline assembly** | 76,734 | 18.506% |
 <!-- code-attribution:end -->
 
 The bundled build uses the recovered Watcom 10.5 compiler. Its hash and version banner are verified. The original game compiler version remains unconfirmed. The optional Watcom 10.0a build requires a separate local installation. See [compiler recovery](docs/WATCOM-105-RECOVERY.md).

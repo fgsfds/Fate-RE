@@ -34574,3 +34574,6 @@ LEAVES['capture_four_planes_part_2_'] = (0x97a86, 2)
 LEAF_CODE_SLICES['capture_four_planes_part_2_'] = ('capture_four_planes_', 11, 13, 25)
 LEAVES['capture_four_planes_part_3_'] = (0x97a8a, 3)
 LEAF_CODE_SLICES['capture_four_planes_part_3_'] = ('capture_four_planes_', 22, 25, 25)
+
+LEAVES['prepare_planar_capture_'] = (0x97a8d, 18)
+LEAF_CONTEXT_SHA256['prepare_planar_capture_'] = 'efdafbc9868d3459946b7abf804708dbc120be5656818f6020a249de87e56cee'
