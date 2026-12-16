@@ -34341,3 +34341,16 @@ LEAVES['text_character_span_204_'] = (0x951ad, 38)
 LEAF_CODE_SLICES['text_character_span_204_'] = ('draw_text_character_', 513, 551, 558)
 LEAVES['text_character_span_22a_'] = (0x951d3, 5)
 LEAF_CODE_SLICES['text_character_span_22a_'] = ('draw_text_character_', 553, 558, 558)
+
+# VBE bank granularity calculation. The original loads the divisor between
+# the immediate and CDQ, and uses a near exit branch in the owning routine.
+DATA_OFFSETS['_graphics_bank_shift'] = 0x289248
+LEAF_CONTEXT_SHA256['calculate_bank_shift_'] = 'd8d3e636f89011fef2f23674307e2e2de40529b3fc4fea695855f6915de542e1'
+for _label, _target, _start, _end in (
+    ('immediate', 0x95e37, 0, 5),
+    ('divide', 0x95e43, 5, 19),
+    ('shift', 0x95e57, 21, 30),
+):
+    _symbol = 'graphics_bank_' + _label + '_'
+    LEAVES[_symbol] = (_target, _end - _start)
+    LEAF_CODE_SLICES[_symbol] = ('calculate_bank_shift_', _start, _end, 33)

@@ -8355,6 +8355,10 @@ GROUPS['txtchr'] = (558, ('text_character_span_4_', 'text_character_span_a_', 't
 OBJECT_NAMES.update(dict.fromkeys(GROUPS['txtchr'][1], 'txtchr'))
 COMPILER_GROUP_PUBLIC_LAYOUTS['txtchr'] = (('draw_text_character_', 0),)
 
+GROUPS['banksh'] = (33, ('graphics_bank_immediate_', 'graphics_bank_divide_', 'graphics_bank_shift_'))
+OBJECT_NAMES.update(dict.fromkeys(GROUPS['banksh'][1], 'banksh'))
+COMPILER_GROUP_PUBLIC_LAYOUTS['banksh'] = (('calculate_bank_shift_', 0),)
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

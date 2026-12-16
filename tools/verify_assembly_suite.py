@@ -7275,6 +7275,10 @@ _split_assembly_c_slices('draw_text_character_text_buffer_retained_suffix_bitmap
 _split_assembly_c_slices('draw_text_character_text_buffer_retained_suffix_bitmap_font_retained_suffix_glyph_position_retained_suffix',
     ((20, 30), (30, 35), (46, 51), (57, 83), (97, 108), (134, 139), (148, 160), (164, 172), (190, 195), (210, 226), (230, 238), (250, 255), (265, 303), (303, 308)), "txtchr", {73: 3183122, 275: 617585, 285: 3183108})
 
+_split_assembly_c_slices('set_extended_graphics_mode',
+    ((0xc3, 0xc8), (0xcf, 0xdd), (0xe3, 0xec)), 'bank_shift',
+    {0xd2: 0x309248, 0xe5: 0x309248})
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

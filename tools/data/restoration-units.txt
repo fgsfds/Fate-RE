@@ -1122,3 +1122,5 @@ runtime/graphics_clip_wrapper gclipwr /4r /s /or /os /ms /r /bt=dos
 runtime/graphics_move_rows growmov /4r /s /or /os /ms /r /bt=dos
 runtime/bitmap_select bmsel /4r /s /or /os /bt=dos
 runtime/draw_text_character txtchr /4r /s /or /os /ms /r /bt=dos
+
+runtime/graphics_bank_shift banksh /4r /s /or /os /r /bt=dos
