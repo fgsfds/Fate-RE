@@ -34860,3 +34860,18 @@ for _symbol, _raw, _lo, _hi in (
 ):
     LEAVES[_symbol] = (_raw, _hi - _lo)
     LEAF_CODE_SLICES[_symbol] = ('copy_write_byte_', _lo, _hi, 26)
+
+# Stack bounds and selector comparisons in the shared stack-check frame.
+DATA_OFFSETS['_initial_stack_selector'] = 0x16c50
+LEAF_CONTEXT_SHA256['check_stack_space_'] = '025b79c7ab528e0547707201e9e51df244fccabfae7bbe03d037365471f1d039'
+LEAF_CONTEXT_FIXUPS['check_stack_space_'] = {
+    0xf: ('_stack_bottom', False), 0x1b: ('_initial_stack_selector', False),
+    0x21: ('report_stack_overflow_', True),
+}
+FUNCTION_ADDRESSES['report_stack_overflow_'] = 0x67049
+for _symbol, _raw, _lo, _hi in (
+    ('stack_check_bounds_', 0x8c631, 0xb, 0x13),
+    ('stack_check_selector_', 0x8c63f, 0x18, 0x1f),
+):
+    LEAVES[_symbol] = (_raw, _hi - _lo)
+    LEAF_CODE_SLICES[_symbol] = ('check_stack_space_', _lo, _hi, 39)

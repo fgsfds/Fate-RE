@@ -8545,6 +8545,10 @@ GROUPS['wrcopy'] = (26, ('write_loop_advance_', 'write_loop_increment_', 'write_
 OBJECT_NAMES.update(dict.fromkeys(GROUPS['wrcopy'][1], 'wrcopy'))
 COMPILER_GROUP_PUBLIC_LAYOUTS['wrcopy'] = (('copy_write_byte_', 0),)
 
+GROUPS['stkbound'] = (39, ('stack_check_bounds_', 'stack_check_selector_'))
+OBJECT_NAMES.update(dict.fromkeys(GROUPS['stkbound'][1], 'stkbound'))
+COMPILER_GROUP_PUBLIC_LAYOUTS['stkbound'] = (('check_stack_space_', 0),)
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

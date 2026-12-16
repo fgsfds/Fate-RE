@@ -7514,6 +7514,10 @@ _split_assembly_c_slices(_row[0], (
     (0x62bf7 - _row[3], 0x62bf9 - _row[3]),
 ), 'write_cursor')
 
+_row = next(row for row in ROUTINES if row[0] == 'check_stack_space')
+_split_assembly_c_slices(_row[0], ((6, 14), (0x14, 0x1b)), 'stack_bounds',
+                         {0xa: 0x9447c, 0x17: 0x96c50})
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3740,
-  "unique_code_bytes": 56526,
-  "le_pointers": 1886,
+  "routines": 3742,
+  "unique_code_bytes": 56511,
+  "le_pointers": 1884,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -4761,18 +4761,6 @@
       "public_entry": "0x67018",
       "binary_offset": 18,
       "le_pointers": 0
-    },
-    {
-      "symbol": "check_stack_space",
-      "source": "src/runtime/stack_checks.asm",
-      "binary": "stack_checks.bin",
-      "sha256": "5cf56f21cc615fbcd3e1289c9eba2f09a47bc056b86eedf9dbaf9668f23b8a6d",
-      "bytes": 30,
-      "raw_offset": "0x8c62b",
-      "loaded_address": "0x6702b",
-      "public_entry": "0x6702b",
-      "binary_offset": 37,
-      "le_pointers": 2
     },
     {
       "symbol": "report_stack_overflow",
@@ -46532,6 +46520,42 @@
       "loaded_address": "0x62bf9",
       "public_entry": "0x62bf9",
       "binary_offset": 354,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "check_stack_space_stack_bounds_retained_0",
+      "source": "src/runtime/stack_checks.asm",
+      "binary": "stack_checks.bin",
+      "sha256": "6f0981a4677d5b609d84772ad87d0e195fc53373c99aa3214a1906eed1cdecee",
+      "bytes": 6,
+      "raw_offset": "0x8c62b",
+      "loaded_address": "0x6702b",
+      "public_entry": "0x6702b",
+      "binary_offset": 37,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "check_stack_space_stack_bounds_retained_1",
+      "source": "src/runtime/stack_checks.asm",
+      "binary": "stack_checks.bin",
+      "sha256": "e558737f909a63a4f46f85e75821130a838c64e9514e4554514d132233ed8b78",
+      "bytes": 6,
+      "raw_offset": "0x8c639",
+      "loaded_address": "0x67039",
+      "public_entry": "0x67039",
+      "binary_offset": 51,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "check_stack_space_stack_bounds_retained_suffix",
+      "source": "src/runtime/stack_checks.asm",
+      "binary": "stack_checks.bin",
+      "sha256": "df59d9d1c821f1f096098ec0eb7dc81b08ee19cb5b646f0cdbbf0797a850e342",
+      "bytes": 3,
+      "raw_offset": "0x8c646",
+      "loaded_address": "0x67046",
+      "public_entry": "0x67046",
+      "binary_offset": 64,
       "le_pointers": 0
     }
   ]

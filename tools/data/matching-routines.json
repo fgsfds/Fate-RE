@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 14060,
-  "unique_code_bytes": 358113,
-  "le_pointers": 20663,
+  "routines": 14062,
+  "unique_code_bytes": 358128,
+  "le_pointers": 20665,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -131592,6 +131592,26 @@
       "loaded_address": "0x67028",
       "bytes": 3,
       "le_pointers": 0
+    },
+    {
+      "symbol": "stack_check_bounds_",
+      "object": "stkbound.obj",
+      "object_sha256": "0293c526d77fb05769c1e870ea5cf248def3d83bdf3cbfad15eb3de8e3910ee9",
+      "sha256": "fc0f7f82ae9c75474cfe78f2bfd99d4dc26af282b6f8d8a72607dc41aeecbbb2",
+      "raw_offset": "0x8c631",
+      "loaded_address": "0x67031",
+      "bytes": 8,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "stack_check_selector_",
+      "object": "stkbound.obj",
+      "object_sha256": "0293c526d77fb05769c1e870ea5cf248def3d83bdf3cbfad15eb3de8e3910ee9",
+      "sha256": "868b9dc8b865d33ff6853fc72f3648a671d42bebf9ac1787932b54ad2218f125",
+      "raw_offset": "0x8c63f",
+      "loaded_address": "0x6703f",
+      "bytes": 7,
+      "le_pointers": 1
     },
     {
       "symbol": "build_delimiter_map_",
