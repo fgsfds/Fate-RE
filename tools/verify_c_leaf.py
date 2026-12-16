@@ -33733,3 +33733,6 @@ LEAF_CODE_SLICES['estimate_heap_scan_divide_'] = ('estimate_heap_scan_', 9, 16, 
 
 LEAVES['select_free_list_cursor_'] = (0x8a6e3, 10)
 LEAF_CODE_SLICES['select_free_list_cursor_'] = ('select_free_list_cursor_', 0, 10, 10)
+
+LEAVES['scan_free_list_cursor_'] = (0x8a6ed, 23)
+LEAF_CODE_SLICES['scan_free_list_cursor_'] = ('scan_free_list_cursor_', 0, 23, 23)

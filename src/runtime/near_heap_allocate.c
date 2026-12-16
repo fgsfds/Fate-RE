@@ -423,3 +423,24 @@ void select_free_list_cursor(unsigned long block)
     if (block < cursor)
         allocation_in_di(retain_allocation_index(*(const volatile unsigned long *)(from_bx() + 40UL)));
 }
+
+/* Advance in groups of three through the sorted free list. */
+void scan_free_list_cursor(unsigned long block);
+#pragma aux scan_free_list_cursor parm [esi] modify exact [edi] aborts;
+void scan_free_list_cursor(unsigned long block)
+{
+    unsigned long cursor = allocation_from_di();
+check:
+    if (block < cursor)
+        goto done;
+    cursor = retain_allocation_index(*(const volatile unsigned long *)(cursor + 8UL));
+    if (block < cursor)
+        goto done;
+    cursor = retain_allocation_index(*(const volatile unsigned long *)(cursor + 8UL));
+    if (block < cursor)
+        goto done;
+    cursor = retain_allocation_index(*(const volatile unsigned long *)(cursor + 8UL));
+    goto check;
+done:
+    ;
+}
