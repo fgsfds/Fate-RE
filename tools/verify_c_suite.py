@@ -8323,6 +8323,12 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['txframe'] = (('move_text_rows_frame_', 0),)
 GROUPS['nearmal'] = (191, ('near_allocate_save_registers_',))
 OBJECT_NAMES['near_allocate_save_registers_'] = 'nearmal'
 COMPILER_GROUP_PUBLIC_LAYOUTS['nearmal'] = (('near_allocate_', 0),)
+GROUPS['cgatwo'] = (132, ('cga_two_bit_row_shift_', 'cga_two_bit_selector_',
+                        'cga_two_bit_offset_store_', 'cga_two_bit_selector_store_',
+                        'cga_two_bit_base_add_', 'cga_two_bit_mask_setup_',
+                        'cga_two_bit_mask_rotate_', 'cga_two_bit_mask_pack_'))
+OBJECT_NAMES.update(dict.fromkeys(GROUPS['cgatwo'][1], 'cgatwo'))
+COMPILER_GROUP_PUBLIC_LAYOUTS['cgatwo'] = (('address_cga_two_bit_pixel_', 0),)
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

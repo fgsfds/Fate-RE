@@ -34143,3 +34143,27 @@ SMALL_MODEL_DATA_REFERENCES['near_allocate_'] = {
 }
 LEAVES['near_allocate_save_registers_'] = (0x8686d, 5)
 LEAF_CODE_SLICES['near_allocate_save_registers_'] = ('near_allocate_', 0, 5, 191)
+
+# CGA two-bit addressing, including the inline byte rotation.
+LEAF_CONTEXT_SHA256['address_cga_two_bit_pixel_'] = '3c26a45e98ad783ef14a693ce3cc12e8d3d441894b72098499e5ee85ce68c8dc'
+SMALL_MODEL_DATA_REFERENCES['address_cga_two_bit_pixel_'] = {
+    0x2f: ('_current_buffer_selector', bytes.fromhex('668b15')),
+    0x39: ('_pixel_bit_offset', bytes.fromhex('66890d')),
+    0x3f: ('_current_buffer_offset', bytes.fromhex('0305')),
+    0x46: ('_pixel_selector', bytes.fromhex('668915')),
+    0x4c: ('_pixel_bit_offset', bytes.fromhex('8a15')),
+    0x53: ('_pixel_address', bytes.fromhex('a3')),
+    0x6d: ('_pixel_mask', bytes.fromhex('66a3')),
+    0x7c: ('_pixel_color', bytes.fromhex('66a3')),
+}
+for _name, _target, _start, _size in (
+        ('cga_two_bit_row_shift_', 0x16, 0x15, 14),
+        ('cga_two_bit_selector_', 0x27, 0x2a, 9),
+        ('cga_two_bit_offset_store_', 0x35, 0x36, 7),
+        ('cga_two_bit_selector_store_', 0x3c, 0x43, 13),
+        ('cga_two_bit_base_add_', 0x49, 0x3d, 6),
+        ('cga_two_bit_mask_setup_', 0x4f, 0x50, 13),
+        ('cga_two_bit_mask_rotate_', 0x5c, 0x5d, 7),
+        ('cga_two_bit_mask_pack_', 0x63, 0x64, 5)):
+    LEAVES[_name] = (0x9575e + _target, _size)
+    LEAF_CODE_SLICES[_name] = ('address_cga_two_bit_pixel_', _start, _start + _size, 132)

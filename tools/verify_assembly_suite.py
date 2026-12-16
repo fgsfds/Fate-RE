@@ -7237,6 +7237,10 @@ _split_assembly_c_slices('set_banked_graphics_mode',
 _split_assembly_c_slices('move_text_rows_prefix_text_buffer_retained_0',
                          ((0, 12),), 'entry_frame')
 _split_assembly_c_slices('malloc__heap_retained_0', ((0, 5),), 'register_saves')
+_split_assembly_c_slices('address_cga_two_bit_pixel_cga_retained_suffix',
+    ((0, 14), (17, 26), (31, 38), (38, 51), (51, 57),
+     (57, 70), (70, 77), (77, 82)), 'cga_address',
+    {22: 0x309226, 34: 0x3091f6, 41: 0x3091f0, 47: 0x3091f6, 53: 0x309228, 60: 0x3091ec})
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

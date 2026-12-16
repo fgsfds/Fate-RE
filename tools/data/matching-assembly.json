@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3612,
-  "unique_code_bytes": 59027,
-  "le_pointers": 1961,
+  "routines": 3614,
+  "unique_code_bytes": 58953,
+  "le_pointers": 1955,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -43499,18 +43499,6 @@
       "le_pointers": 0
     },
     {
-      "symbol": "address_cga_two_bit_pixel_cga_retained_suffix",
-      "source": "src/runtime/graphics_cga_pixels.asm",
-      "binary": "graphics_cga_pixels.bin",
-      "sha256": "c6df3bd1e637fbc9677700ac7876e7fe7f461f39a84cef6424b2ba094cb215aa",
-      "bytes": 87,
-      "raw_offset": "0x95774",
-      "loaded_address": "0x70174",
-      "public_entry": "0x70174",
-      "binary_offset": 22,
-      "le_pointers": 6
-    },
-    {
       "symbol": "execute_graphics_line_kernel_copy_retained_0",
       "source": "src/runtime/graphics_line_kernel.asm",
       "binary": "graphics_line_kernel.bin",
@@ -44996,6 +44984,42 @@
       "loaded_address": "0x61272",
       "public_entry": "0x61272",
       "binary_offset": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "address_cga_two_bit_pixel_cga_retained_suffix_cga_address_retained_1",
+      "source": "src/runtime/graphics_cga_pixels.asm",
+      "binary": "graphics_cga_pixels.bin",
+      "sha256": "fd1fea702f7f149c5cfa29788a58254bde4c1d29407070ddfc19fb6ebfb4a07f",
+      "bytes": 3,
+      "raw_offset": "0x95782",
+      "loaded_address": "0x70182",
+      "public_entry": "0x70182",
+      "binary_offset": 36,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "address_cga_two_bit_pixel_cga_retained_suffix_cga_address_retained_2",
+      "source": "src/runtime/graphics_cga_pixels.asm",
+      "binary": "graphics_cga_pixels.bin",
+      "sha256": "510ee674cfa337170482d051c39c36d70f998df111af0b7016a81595c2a22514",
+      "bytes": 5,
+      "raw_offset": "0x9578e",
+      "loaded_address": "0x7018e",
+      "public_entry": "0x7018e",
+      "binary_offset": 48,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "address_cga_two_bit_pixel_cga_retained_suffix_cga_address_retained_suffix",
+      "source": "src/runtime/graphics_cga_pixels.asm",
+      "binary": "graphics_cga_pixels.bin",
+      "sha256": "52c4a8c5c9a15785a8879228722836f4b03a6e3697c99fab73b133e4aea865ee",
+      "bytes": 5,
+      "raw_offset": "0x957c6",
+      "loaded_address": "0x701c6",
+      "public_entry": "0x701c6",
+      "binary_offset": 104,
       "le_pointers": 0
     }
   ]

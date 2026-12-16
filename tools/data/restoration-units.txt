@@ -1115,3 +1115,4 @@ runtime/txtout txtout
 runtime/move_text_rows txtrows /4r /s /or /os /ms /r /bt=dos
 runtime/move_text_rows_frame txframe /4r /s /or /os /ms /r /bt=dos
 runtime/near_malloc nearmal /4r /s /or /os /ms /r /bt=dos
+runtime/graphics_cga_two_bit cgatwo /4r /s /or /os /bt=dos
