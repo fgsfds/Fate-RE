@@ -8309,13 +8309,10 @@ OBJECT_NAMES.update(dict.fromkeys(('other_font_bios_services_', 'other_font_curs
 GROUPS['stdrows'] = (3007, GROUPS['stdrows'][1])
 COMPILER_GROUP_PUBLIC_LAYOUTS['stdrows'] += (('configure_other_text_font_', 2773),)
 
-OBJECT_NAMES.update(dict.fromkeys(('banked_mode_probe_', 'banked_mode_640_400_', 'banked_mode_640_480_',
-    'banked_mode_800_600_', 'banked_mode_publish_'), 'stdrows'))
-GROUPS['stdrows'] = (3515, GROUPS['stdrows'][1])
-COMPILER_GROUP_PUBLIC_LAYOUTS['stdrows'] += (('set_banked_graphics_mode_', 3007),)
-
-OBJECT_NAMES.update({f'banked_mode_buffer_{i}_': 'stdrows' for i in range(6)})
-OBJECT_NAMES.update({f'banked_mode_setup_{i}_': 'stdrows' for i in range(3)})
+OBJECT_NAMES.update(dict.fromkeys(('banked_mode_table_', 'banked_mode_probe_',
+                                   'banked_mode_dispatch_'), 'stdrows'))
+GROUPS['stdrows'] = (3534, GROUPS['stdrows'][1])
+COMPILER_GROUP_PUBLIC_LAYOUTS['stdrows'] += (('set_banked_graphics_mode_', 3031),)
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
@@ -8351,6 +8348,22 @@ if __name__ == '__main__':
                          bytes=size, le_pointers=len(bindings)))
     # Generated CODE tables precede these functions but are not extra routines.
     non_routine = []
+    # The banked mode switch table precedes its compiler public.
+    from bind_banked_graphics import BASE as banked_base, bind_context as bind_banked_context
+    banked_blob = read_blob('stdrows.obj')
+    banked_code, _, banked_pointers, _ = bind_banked_context(banked_blob)
+    banked_table = banked_code[:24]
+    banked_refs = {site: value for site, value in banked_pointers.items() if site < 24}
+    banked_raw = banked_base + 0x25600
+    if (banked_table != exe[banked_raw:banked_raw+24] or len(banked_refs) != 6
+            or covered.intersection(range(banked_raw, banked_raw+24))):
+        raise ValueError('Banked graphics generated table differs or overlaps')
+    verify_leaf_relocations(banked_table, banked_refs, pointers, banked_base, code_bindings=banked_refs)
+    covered.update(range(banked_raw, banked_raw+24))
+    non_routine.append(dict(kind='compiler-generated jump table', object='stdrows.obj',
+                            object_sha256=hashlib.sha256(banked_blob).hexdigest(),
+                            raw_offset=hex(banked_raw), loaded_address=hex(banked_base), bytes=24,
+                            sha256=hashlib.sha256(banked_table).hexdigest(), le_pointers=6))
     for filename, (binder, base, size, parts, counts) in switch_groups().items():
         blob = (args.directory/filename).read_bytes()
         code, data_bindings, code_bindings, calls = binder(blob)

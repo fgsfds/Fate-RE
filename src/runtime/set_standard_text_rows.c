@@ -768,29 +768,31 @@ int set_banked_graphics_mode(int requested)
     bank_selector_callback = bank_selector_table[(short)adapter];
     current_graphics_bank = 0xff;
     index = (unsigned short)(requested - 0x100);
-    if (index == 0) {
+    switch (index) {
+    case 0:
         banked_apply(8, 256, 400, 640, 1, graphics_selector, graphics_offset, 0, 2);
         text_columns = 80; text_rows = 25;
-    }
-    else if (index == 1) {
+        break;
+    case 1:
         banked_apply(8, 256, 480, 640, 1, graphics_selector, graphics_offset, 0, 2);
         text_columns = 80; text_rows = 30;
-    }
-    else if (index == 2) {
+        break;
+    case 2:
         banked_apply(4, 16, 600, 800, 1, graphics_selector, graphics_offset, 0, 3);
         text_columns = 100; text_rows = 40;
-    }
-    else if (index == 3) {
+        break;
+    case 3:
         banked_apply(8, 256, 600, 800, 1, graphics_selector, graphics_offset, 0, 2);
         text_columns = 100; text_rows = 40;
-    }
-    else if (index == 4) {
+        break;
+    case 4:
         banked_apply(4, 16, 768, 1024, 1, graphics_selector, graphics_offset, 0, 3);
         text_columns = 128; text_rows = 50;
-    }
-    else if (index == 5) {
+        break;
+    case 5:
         banked_apply(8, 256, 768, 1024, 1, graphics_selector, graphics_offset, 0, 2);
         text_columns = 128; text_rows = 50;
+        break;
     }
     adapter_class = 7; video_mode = (short)requested;
     return 1;

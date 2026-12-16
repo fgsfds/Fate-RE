@@ -72,6 +72,15 @@ def code_images(objects, binaries, *, exclude_offsets=()):
         if address in exclude_offsets:
             continue
         blob = read_blob(objects / name)
+        if row.get('kind') == 'compiler-generated jump table' and name == 'stdrows.obj':
+            from bind_banked_graphics import BASE, bind_context
+            if address != BASE + 0x25600 or row['bytes'] != 24:
+                raise ValueError('Banked graphics table placement differs')
+            payload = bind_context(blob)[0][:24]
+            if digest(payload) != row['sha256']:
+                raise ValueError('Banked graphics table digest differs')
+            yield address, payload
+            continue
         if 'object_code_segment' in row:
             # Watcom OMF headers embed compiler timestamps, so the complete
             # object digest is not reproducible across clean CI builds. The

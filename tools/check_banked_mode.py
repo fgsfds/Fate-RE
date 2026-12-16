@@ -16,7 +16,7 @@ import verify_c_leaf as verify
 BASE, STOP, STACK = 0x100000, 0x3ff000, 0x500800
 ORIGINAL = 0x70b1e
 PROBE, EXTENDED, APPLY = 0x72ed2, 0x70774, 0x6fe1e
-CONTEXT_SHA256 = 'f2eea2a6c40584bda4f45e43b268652fe0706ba8024b2e0e3b9b5a40f2b22d16'
+CONTEXT_SHA256 = '5704cb8ffc50bb93a981e774a2e7812dfd1f6ac45d3efb0209bd17d2609fee9c'
 DATA = dict(verify.DATA_OFFSETS, _vendor_mode_numbers=0x16f48,
             _bank_selector_table=0x171c8, _current_graphics_bank=0x289249)
 FUNCTIONS = dict(verify.FUNCTION_ADDRESSES, set_extended_graphics_mode_=EXTENDED)
@@ -91,7 +91,11 @@ def main():
     offset = next(p[1] for p in publics if p[2] == 'set_banked_graphics_mode_')
     assert hashlib.sha256(obj[offset:]).hexdigest() == CONTEXT_SHA256
     for fix in fixups:
-        if fix.segment != 1 or fix.offset < offset:
+        if fix.segment != 1 or fix.offset < offset - 24:
+            continue
+        if fix.target == (0, 1) and not fix.relative:
+            value = BASE + int.from_bytes(obj[fix.offset:fix.offset+4], 'little')
+            obj[fix.offset:fix.offset+4] = struct.pack('<I', value)
             continue
         name = names[fix.target[1]]
         target = FUNCTIONS[name] if fix.relative else DATA[name]

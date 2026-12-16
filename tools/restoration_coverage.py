@@ -18,15 +18,17 @@ ATTR_END = '<!-- code-attribution:end -->'
 # The text cursor BIOS update adds six inline bytes.
 INLINE_BYTES = 19088
 UNATTRIBUTED_BYTES = 1388
+SWITCH_TABLE_BYTES = 24
 
 
 def attribution_text(c_bytes, asm_bytes, inline=INLINE_BYTES, unknown=UNATTRIBUTED_BYTES):
     total = c_bytes + asm_bytes
-    compiler = c_bytes - inline - unknown
+    compiler = c_bytes - inline - unknown - SWITCH_TABLE_BYTES
     if total != 414639 or min(compiler, inline, unknown, asm_bytes) < 0:
         raise ValueError('Invalid CODE attribution')
     rows = (
         ('Compiler-generated instructions', compiler),
+        ('Compiler-generated switch table', SWITCH_TABLE_BYTES),
         ('Inline assembly in C objects', inline),
         ('Standalone assembly, tables and alignment', asm_bytes),
         ('Unattributed tables and C bytes', unknown),

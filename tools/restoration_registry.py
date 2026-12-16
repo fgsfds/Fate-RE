@@ -173,4 +173,4 @@ def section_binders():
             'update_board_environment_':'bind_board_environment_sections',
             'update_board_pulse_':'bind_board_pulse_sections',
             'update_board_teleport_':'bind_board_teleport_sections'}
-    return result | dict.fromkeys(serial_ipx_publics,'bind_serial_init')
+    return result | dict.fromkeys(serial_ipx_publics,'bind_serial_init') | {'set_banked_graphics_mode_': 'bind_banked_graphics'}
