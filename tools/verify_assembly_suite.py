@@ -7430,6 +7430,8 @@ _split_assembly_c_slices('replace_byte_run', ((0, 3), (5, 11), (13, 21), (21, 22
 
 _split_assembly_c_slices('capture_even_planes', ((0, 24),), 'capture')
 
+_split_assembly_c_slices('capture_four_planes', ((0, 11), (11, 16), (16, 18), (20, 23)), 'capture')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

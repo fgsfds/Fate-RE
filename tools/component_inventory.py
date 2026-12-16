@@ -62,6 +62,8 @@ def instructions(row, markers):
         # These are aliases into audited public functions. Preserve their
         # known inline boundaries even when a marker report is not requested.
         inline_by_symbol = {
+            'capture_four_planes_part_0_': ((0, 2), (9, 11)),
+            'capture_four_planes_part_3_': ((0, 2),),
             'capture_even_planes_': ((0, 2), (7, 9), (14, 16), (21, 23)),
             'replace_byte_run_copy_c_1_': ((0, 6),),
             'replace_byte_run_copy_c_2_': ((0, 8),),

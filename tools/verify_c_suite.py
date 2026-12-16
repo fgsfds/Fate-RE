@@ -8449,6 +8449,10 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['bitcopy'] = (('replace_byte_run_', 0),)
 
 OBJECT_NAMES['capture_even_planes_'] = 'cape'
 
+GROUPS['capfour'] = (25, ('capture_four_planes_part_0_', 'capture_four_planes_part_1_', 'capture_four_planes_part_2_', 'capture_four_planes_part_3_'))
+OBJECT_NAMES.update(dict.fromkeys(GROUPS['capfour'][1], 'capfour'))
+COMPILER_GROUP_PUBLIC_LAYOUTS['capfour'] = (('capture_four_planes_', 0),)
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

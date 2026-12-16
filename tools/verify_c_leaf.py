@@ -34563,3 +34563,14 @@ LEAF_CONTEXT_SHA256['capture_even_planes_'] = 'fb5235f43cb0db1063c7c6c497684a2d1
 LEAF_CONTEXT_FIXUPS['capture_even_planes_'] = {
     3: ('prepare_planar_capture_', True), 10: ('capture_plane_', True), 17: ('capture_plane_', True),
 }
+
+LEAF_CONTEXT_SHA256['capture_four_planes_'] = '0eead861c9efe348060dd831fa690678b64c560192773451d4f4d8122a1e026c'
+LEAF_CONTEXT_FIXUPS['capture_four_planes_'] = {3: ('prepare_planar_capture_', True), 14: ('capture_plane_', True)}
+LEAVES['capture_four_planes_part_0_'] = (0x97a76, 11)
+LEAF_CODE_SLICES['capture_four_planes_part_0_'] = ('capture_four_planes_', 0, 11, 25)
+LEAVES['capture_four_planes_part_1_'] = (0x97a81, 5)
+LEAF_CODE_SLICES['capture_four_planes_part_1_'] = ('capture_four_planes_', 13, 18, 25)
+LEAVES['capture_four_planes_part_2_'] = (0x97a86, 2)
+LEAF_CODE_SLICES['capture_four_planes_part_2_'] = ('capture_four_planes_', 11, 13, 25)
+LEAVES['capture_four_planes_part_3_'] = (0x97a8a, 3)
+LEAF_CODE_SLICES['capture_four_planes_part_3_'] = ('capture_four_planes_', 22, 25, 25)
