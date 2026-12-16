@@ -34923,3 +34923,17 @@ for _symbol, _raw, _lo, _hi in (
 ):
     LEAVES[_symbol] = (_raw, _hi - _lo)
     LEAF_CODE_SLICES[_symbol] = ('writable_descriptor_mode_', _lo, _hi, 36)
+
+# Read access uses the same descriptor validation with the read flag.
+LEAF_CONTEXT_SHA256['readable_descriptor_mode_'] = '3ffd96b672c6d482b9e2973bae00322d36e35e297c19bb07035bf68b8e03e31f'
+LEAF_CONTEXT_FIXUPS['readable_descriptor_mode_'] = {
+    1: ('get_io_mode_', True), 0xf: ('set_errno_', True),
+}
+for _symbol, _raw, _lo, _hi in (
+    ('read_mode_lookup_', 0x86c03, 0, 5),
+    ('read_mode_test_', 0x86c0e, 5, 7),
+    ('read_access_test_', 0x86c26, 0x19, 0x1b),
+    ('read_access_error_', 0x86c2a, 0x1d, 0x22),
+):
+    LEAVES[_symbol] = (_raw, _hi - _lo)
+    LEAF_CODE_SLICES[_symbol] = ('readable_descriptor_mode_', _lo, _hi, 36)

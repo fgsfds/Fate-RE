@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 14075,
-  "unique_code_bytes": 358250,
+  "routines": 14079,
+  "unique_code_bytes": 358264,
   "le_pointers": 20670,
   "non_routine_code_spans": [
     {
@@ -128744,6 +128744,26 @@
       "le_pointers": 0
     },
     {
+      "symbol": "read_mode_lookup_",
+      "object": "rdmode.obj",
+      "object_sha256": "9988403c721684e77342b635f42413c4ad080868bcd32d5da2c0404940575566",
+      "sha256": "0723be384d7b761aeaaab5003735a4a76b1a01436c6933bacf1429e26c58f1f2",
+      "raw_offset": "0x86c03",
+      "loaded_address": "0x61603",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "read_mode_test_",
+      "object": "rdmode.obj",
+      "object_sha256": "9988403c721684e77342b635f42413c4ad080868bcd32d5da2c0404940575566",
+      "sha256": "043b5c16f0c4129abe8ea534766c2117090a2f144dcc6fe6f25719f50ea562e1",
+      "raw_offset": "0x86c0e",
+      "loaded_address": "0x6160e",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
       "symbol": "read_mode_error_",
       "object": "iomode.obj",
       "object_sha256": "0ba593fb031493c5b6ea75c9aef99aa306e5a9a16b9b69d5774f5764c611f7e1",
@@ -128751,6 +128771,26 @@
       "raw_offset": "0x86c12",
       "loaded_address": "0x61612",
       "bytes": 15,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "read_access_test_",
+      "object": "rdmode.obj",
+      "object_sha256": "9988403c721684e77342b635f42413c4ad080868bcd32d5da2c0404940575566",
+      "sha256": "a96006e4d0504c629b5263d97f4489111bf7111c6a6296522fa4d8d4bc5bfd14",
+      "raw_offset": "0x86c26",
+      "loaded_address": "0x61626",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "read_access_error_",
+      "object": "rdmode.obj",
+      "object_sha256": "9988403c721684e77342b635f42413c4ad080868bcd32d5da2c0404940575566",
+      "sha256": "c078ec53740b46f51d488c4edd6e226902fe1f7866cd6c3e63ef482f75314907",
+      "raw_offset": "0x86c2a",
+      "loaded_address": "0x6162a",
+      "bytes": 5,
       "le_pointers": 0
     },
     {

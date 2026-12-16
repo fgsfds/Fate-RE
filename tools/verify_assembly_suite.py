@@ -7544,6 +7544,11 @@ for _start, _end in ((0x62aa3, 0x62aa8), (0x62aad, 0x62aaf), (0x62ab1, 0x62ac0),
                 and row[3] <= _start and _end <= row[3] + row[4])
     _split_assembly_c_slices(_row[0], ((_start - _row[3], _end - _row[3]),), 'write_mode_check')
 
+for _start, _end in ((0x61603, 0x61608), (0x6160e, 0x61610), (0x61626, 0x61628), (0x6162a, 0x6162f)):
+    _row = next(row for row in ROUTINES if row[1] == 'runtime/dos_read_free.asm'
+                and row[3] <= _start and _end <= row[3] + row[4])
+    _split_assembly_c_slices(_row[0], ((_start - _row[3], _end - _row[3]),), 'read_mode_check')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
