@@ -33507,6 +33507,9 @@ LEAF_CODE_SLICES['input_cursor_mouse_packet_loads_'] = (
 LEAVES['input_cursor_forward_delta_'] = (0x53390, 15)
 LEAF_CODE_SLICES['input_cursor_forward_delta_'] = (
     'collect_input_cursor_context_', 0x8da, 0x8e9, 2412)
+LEAVES['input_cursor_strafe_commit_'] = (0x52e8f, 12)
+LEAF_CODE_SLICES['input_cursor_strafe_commit_'] = (
+    'collect_input_cursor_context_', 0x381, 0x38d, 2412)
 
 
 if __name__ == '__main__':

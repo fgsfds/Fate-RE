@@ -228,9 +228,7 @@ section .retained_3 align=1 vstart=0x2d85e follows=.retained_2
     cmp eax, ebp
     jl short .loc_375
     mov eax, ebp
-    mov dword [keyboard_strafe], eax
-    xor eax, eax
-    mov al, byte [key_strafe_right]
+    times 12 db 0 ; C input_cursor_strafe_commit_
 section .retained_4 align=1 vstart=0x2d92d follows=.retained_3
     mov esi, dword [keyboard_forward]
     test esi, esi

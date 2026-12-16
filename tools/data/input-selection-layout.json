@@ -3238,15 +3238,13 @@
       }
     },
     {
-      "symbol": "input_selection_retained_3_879",
+      "symbol": "input_selection_retained_3_879_prefix_0",
       "address": 186489,
-      "size": 34,
+      "size": 22,
       "binary_offset": 94,
       "fixups": {
         "2": 1011940,
-        "10": 605087,
-        "23": 1011940,
-        "30": 603723
+        "10": 605087
       }
     },
     {

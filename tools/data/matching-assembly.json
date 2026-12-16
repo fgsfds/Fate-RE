@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 3497,
-  "unique_code_bytes": 62318,
-  "le_pointers": 2114,
+  "unique_code_bytes": 62306,
+  "le_pointers": 2112,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -38399,16 +38399,16 @@
       "le_pointers": 3
     },
     {
-      "symbol": "input_selection_retained_3_879",
+      "symbol": "input_selection_retained_3_879_prefix_0",
       "source": "src/fate/collect_input.asm",
       "binary": "collect_input.bin",
-      "sha256": "5fbb9762e1da1b0aee7e8c5a14b8b853f9ba10120281f50b836f01d8a62aac9a",
-      "bytes": 34,
+      "sha256": "36a9692cbc7e737a35f0c2bfe929e3c02273a782ff747fd6f879de339d9dfe09",
+      "bytes": 22,
       "raw_offset": "0x52e79",
       "loaded_address": "0x2d879",
       "public_entry": "0x2d879",
       "binary_offset": 94,
-      "le_pointers": 4
+      "le_pointers": 2
     },
     {
       "symbol": "input_selection_retained_4_prefix_0",
