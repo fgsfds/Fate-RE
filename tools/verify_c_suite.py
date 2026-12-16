@@ -8528,6 +8528,10 @@ GROUPS['reslimit'] = (14, ('publish_resize_limit_',))
 OBJECT_NAMES['publish_resize_limit_'] = 'reslimit'
 COMPILER_GROUP_PUBLIC_LAYOUTS['reslimit'] = (('publish_resize_limit_', 0),)
 
+GROUPS['resfail'] = (17, ('resize_failure_',))
+OBJECT_NAMES['resize_failure_'] = 'resfail'
+COMPILER_GROUP_PUBLIC_LAYOUTS['resfail'] = (('resize_failure_', 0),)
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

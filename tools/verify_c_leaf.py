@@ -34825,3 +34825,8 @@ LEAVES['publish_resize_limit_'] = (0x906d2, 14)
 LEAF_CONTEXT_FIXUPS['publish_resize_limit_'] = {
     4: ('_memory_limit', False), 10: ('_memory_limit', False),
 }
+
+LEAVES['resize_failure_'] = (0x9068f, 16)
+LEAF_CODE_SLICES['resize_failure_'] = ('resize_failure_', 0, 16, 17)
+LEAF_CONTEXT_SHA256['resize_failure_'] = 'da4f2cff1385268cd0beca05c6e417e07c17db29c9768a42db2b95911af56283'
+LEAF_CONTEXT_FIXUPS['resize_failure_'] = {1: ('get_errno_address_', True)}
