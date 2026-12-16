@@ -739,3 +739,59 @@ void configure_other_text_font(short rows, int font_selector, int cursor_shape)
     *(unsigned short __far *)(bios + 0x85) = (cursor_shape & 0x100) * 2;
     cursor_visible = 1;
 }
+
+/* Configure a banked graphics mode after probing the adapter. */
+extern int banked_probe(void);
+#pragma aux banked_probe "probe_video_adapter_" modify exact [eax];
+extern short banked_set_extended(int adapter, int mode);
+#pragma aux banked_set_extended "set_extended_graphics_mode_" parm [eax] [edx] modify exact [eax];
+extern void banked_apply(short width, short height, short colors, short bits,
+                         int pages, int selector, unsigned long offset, int stride, int flags);
+#pragma aux banked_apply "apply_graphics_mode_state_" parm routine [eax] [edx] [ebx] [ecx] modify exact [eax edx ebx ecx];
+extern short vendor_mode_numbers[];
+extern unsigned long bank_selector_table[], bank_selector_callback, graphics_offset;
+extern unsigned char current_graphics_bank;
+extern short graphics_selector, adapter_class, video_mode, text_columns, text_rows;
+int set_banked_graphics_mode(int requested);
+#pragma aux set_banked_graphics_mode parm [eax] modify exact [eax];
+int set_banked_graphics_mode(int requested)
+{
+    int adapter = banked_probe();
+    int result, mode;
+    unsigned short index;
+    if (!(short)adapter) return adapter;
+    if ((short)adapter == 1) mode = requested;
+    else mode = vendor_mode_numbers[((short)adapter - 2) * 6 + (short)requested];
+    if (!(short)mode) return mode;
+    result = banked_set_extended((short)adapter, (short)mode);
+    if (!(short)result) return result;
+    bank_selector_callback = bank_selector_table[(short)adapter];
+    current_graphics_bank = 0xff;
+    index = (unsigned short)(requested - 0x100);
+    if (index == 0) {
+        banked_apply(640, 400, 256, 8, 1, graphics_selector, graphics_offset, 0, 2);
+        text_columns = 80; text_rows = 25;
+    }
+    else if (index == 1) {
+        banked_apply(640, 480, 256, 8, 1, graphics_selector, graphics_offset, 0, 2);
+        text_columns = 80; text_rows = 30;
+    }
+    else if (index == 2) {
+        banked_apply(800, 600, 16, 4, 1, graphics_selector, graphics_offset, 0, 3);
+        text_columns = 100; text_rows = 40;
+    }
+    else if (index == 3) {
+        banked_apply(800, 600, 256, 8, 1, graphics_selector, graphics_offset, 0, 2);
+        text_columns = 100; text_rows = 40;
+    }
+    else if (index == 4) {
+        banked_apply(1024, 768, 16, 4, 1, graphics_selector, graphics_offset, 0, 3);
+        text_columns = 128; text_rows = 50;
+    }
+    else if (index == 5) {
+        banked_apply(1024, 768, 256, 8, 1, graphics_selector, graphics_offset, 0, 2);
+        text_columns = 128; text_rows = 50;
+    }
+    adapter_class = 7; video_mode = (short)requested;
+    return 1;
+}
