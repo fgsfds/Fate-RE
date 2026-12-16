@@ -33492,6 +33492,15 @@ LEAF_CODE_SLICES['input_action_keys_2_load_store_'] = (
 LEAVES['input_cursor_turn_delta_prefix_'] = (0x533e1, 10)
 LEAF_CODE_SLICES['input_cursor_turn_delta_prefix_'] = (
     'collect_input_cursor_context_', 0x936, 0x940, 2412)
+LEAVES['input_cursor_keyboard_forward_choice_'] = (0x52e1c, 9)
+LEAF_CODE_SLICES['input_cursor_keyboard_forward_choice_'] = (
+    'collect_input_cursor_context_', 0x309, 0x312, 2412)
+LEAVES['input_cursor_keyboard_strafe_choice_'] = (0x52faa, 9)
+LEAF_CODE_SLICES['input_cursor_keyboard_strafe_choice_'] = (
+    'collect_input_cursor_context_', 0x4ba, 0x4c3, 2412)
+LEAVES['input_cursor_keyboard_turn_choice_'] = (0x52fe3, 9)
+LEAF_CODE_SLICES['input_cursor_keyboard_turn_choice_'] = (
+    'collect_input_cursor_context_', 0x4f8, 0x501, 2412)
 
 
 if __name__ == '__main__':

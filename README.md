@@ -24,14 +24,14 @@ without that kit.
 
 | CODE attribution | Bundled 10.5 | With local 10.0a modules |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 331,679 (79.992%) | 334,698 (80.720%) |
+| Compiler-generated instructions | 331,706 (79.999%) | 334,698 (80.720%) |
 | Inline assembly in C objects | 18,795 (4.533%) | 18,764 (4.525%) |
-| Standalone assembly, tables and alignment | 62,380 (15.044%) | 59,741 (14.408%) |
+| Standalone assembly, tables and alignment | 62,353 (15.038%) | 59,741 (14.408%) |
 | Compiler-generated tables in CODE | 160 (0.039%) | 160 (0.039%) |
 | Unattributed tables and C bytes | 1,625 (0.392%) | 1,276 (0.308%) |
-| **Assembly including inline and tables** | **81,175 (19.577%)** | **78,505 (18.933%)** |
+| **Assembly including inline and tables** | **81,148 (19.571%)** | **78,505 (18.933%)** |
 
-The bundled column has 13,580 C placements covering 352,259 bytes (84.96%).
+The bundled column has 13,583 C placements covering 352,286 bytes (84.96%).
 The last full marker audit left 688 C bytes across 15 routines unresolved,
 in addition to 937 compiler-table bytes. The optional
 10.0a column carries forward its last audited split and applies both verified
@@ -41,7 +41,7 @@ the inventory-panel epilogue, the reused 52-byte BIOS setup slice, the
 discovery guard, the profile-one short-walk range check, the two mouse-input
 delta clamps, the CGA pixel-address prefix and 160 bytes of encounter tables.
 Treating every unattributed byte as assembly raises the conservative
-remainders to 82,800 bytes (19.969%) bundled and 79,781 bytes (19.241%) with
+remainders to 82,773 bytes (19.963%) bundled and 79,781 bytes (19.241%) with
 local 10.0a modules.
 The bundled build also reuses a 17-byte keyboard-turn clamp slice, three
 18-byte graphics-line copy slices, and seven additional IPX slices from the existing
@@ -61,6 +61,7 @@ with both LE relocations verified against the pinned image. The cursor context
 also supplies a 10-byte signed `input_turn` load and delta scale with its LE
 fixup verified. The optional 10.0a build already owns the full input routine in
 C, so its estimate does not change.
+The cursor object also supplies three 9-byte keyboard-choice spans for forward, strafe and turn. Their OMF relocations match the pinned LE targets; the input-selection fixture covers all three spans and the exact full-image build. This removes another 27 bytes of standalone assembly.
 The existing `get_vesa_mode_info_` object also supplies a 32-byte compiler
 generated copy and DPMI-call sequence inside the video DOS allocation routine;
 its data relocation and both calls match the pinned image. The optional 10.0a

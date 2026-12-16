@@ -216,9 +216,7 @@ section .retained_2 align=1 vstart=0x2d801 follows=.retained_1
     xor ah, ah
     and al, 2
     cwde
-    test eax, eax
-    je short .loc_31d
-    mov eax, dword [keyboard_forward]
+    times 9 db 0 ; C input_cursor_keyboard_forward_choice_
     times 18 db 0 ; C input_selection_forward_upper_clamp_
 
 section .retained_3 align=1 vstart=0x2d85e follows=.retained_2
@@ -273,8 +271,7 @@ section .retained_4 align=1 vstart=0x2d92d follows=.retained_3
     mov eax, 0xffffff88
     cmp eax, 0x77
     jge short .loc_4a6
-    mov ebx, dword [keyboard_strafe]
-    cmp ebx, -0x78
+    times 9 db 0 ; C input_cursor_keyboard_strafe_choice_
     jle short .loc_49f
     mov eax, ebx
     jmp short .loc_4ab
@@ -285,8 +282,7 @@ section .retained_4 align=1 vstart=0x2d92d follows=.retained_3
     mov byte [input_strafe], al
     times 17 db 0 ; C keyboard_turn_lower_clamp_
     jge short .loc_4df
-    mov esi, dword [keyboard_turn]
-    cmp esi, -0x70
+    times 9 db 0 ; C input_cursor_keyboard_turn_choice_
     jle short .loc_4d8
     mov eax, esi
     jmp short .loc_4e4

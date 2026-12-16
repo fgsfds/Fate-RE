@@ -3227,15 +3227,14 @@
       }
     },
     {
-      "symbol": "input_selection_retained_2",
+      "symbol": "input_selection_retained_2_prefix_0",
       "address": 186369,
-      "size": 36,
+      "size": 27,
       "binary_offset": 13,
       "fixups": {
         "3": 603709,
         "9": 948540,
-        "18": 1069712,
-        "32": 1011944
+        "18": 1069712
       }
     },
     {
@@ -3251,9 +3250,9 @@
       }
     },
     {
-      "symbol": "input_selection_retained_4",
+      "symbol": "input_selection_retained_4_prefix_0",
       "address": 186669,
-      "size": 163,
+      "size": 125,
       "binary_offset": 128,
       "fixups": {
         "2": 1011944,
@@ -3263,22 +3262,35 @@
         "50": 1011944,
         "74": 1011944,
         "97": 1011940,
-        "102": 1040121,
-        "127": 1011940,
-        "154": 1011948,
-        "159": 1040122
+        "102": 1040121
       }
     },
     {
-      "symbol": "input_selection_retained_4_tail",
-      "address": 186849,
-      "size": 58,
-      "binary_offset": 308,
+      "symbol": "input_selection_retained_4_suffix_86",
+      "address": 186803,
+      "size": 29,
+      "binary_offset": 262,
       "fixups": {
-        "4": 1011948,
-        "31": 539621,
-        "36": 1040123,
-        "47": 535546
+        "20": 1011948,
+        "25": 1040122
+      }
+    },
+    {
+      "symbol": "input_selection_retained_4_tail_prefix_0",
+      "address": 186849,
+      "size": 2,
+      "binary_offset": 308,
+      "fixups": {}
+    },
+    {
+      "symbol": "input_selection_retained_4_tail_suffix_b",
+      "address": 186860,
+      "size": 47,
+      "binary_offset": 319,
+      "fixups": {
+        "20": 539621,
+        "25": 1040123,
+        "36": 535546
       }
     },
     {
