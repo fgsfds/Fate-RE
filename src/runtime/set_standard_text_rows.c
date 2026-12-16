@@ -693,7 +693,7 @@ void select_graphics_text_rows(int requested)
     if (adapter_class == 5)
         text_rows_bios(font, rows - 1, 0, 0);
     else
-        text_rows_bios(rows, font, 0, 0);
+        text_rows_bios(font, rows, 0, 0);
     cursor_visible = 0;
 }
 

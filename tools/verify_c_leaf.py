@@ -33885,19 +33885,27 @@ SMALL_MODEL_DATA_REFERENCES['select_graphics_text_rows_'] = {
     22: ('_video_mode', bytes.fromhex('66833d')),
     32: ('_graphics_error', bytes.fromhex('66c705')),
     46: ('_video_mode', bytes.fromhex('66833d')),
-    86: ('_graphics_error', bytes.fromhex('66c705')),
-    174: ('_adapter_class', bytes.fromhex('66833d')),
-    211: ('_cursor_visible', bytes.fromhex('66c705')),
+    88: ('_graphics_error', bytes.fromhex('66c705')),
+    178: ('_adapter_class', bytes.fromhex('66833d')),
+    215: ('_cursor_visible', bytes.fromhex('66c705')),
 }
-LEAF_CONTEXT_SHA256['select_graphics_text_rows_'] = '46942be08b8c6a4026220ea95062e5d3eee43d5213b74bfd4cf610c45c7c253c'
+LEAF_CONTEXT_SHA256['select_graphics_text_rows_'] = '5714f4fc55696d4ac0d20a6ee08671988c0f287412e2c266b378e55afb916398'
 for _name, _raw, _start, _end in (
     ('graphics_rows_unsupported_', 0x966f1, 0x1d, 0x26),
-    ('graphics_rows_bios_reset_', 0x966fc, 0x8a, 0xb3),
-    ('graphics_rows_ega_setup_', 0x96729, 0xb8, 0xbf),
-    ('graphics_rows_font_apply_', 0x96736, 0xc6, 0xdf),
+    ('graphics_rows_bios_reset_', 0x966fc, 0x8e, 0xb7),
+    ('graphics_rows_ega_setup_', 0x96729, 0xbc, 0xc3),
+    ('graphics_rows_font_apply_', 0x96736, 0xca, 0xe3),
 ):
     LEAVES[_name] = (_raw, _end - _start)
-    LEAF_CODE_SLICES[_name] = ('select_graphics_text_rows_', _start, _end, 223)
+    LEAF_CODE_SLICES[_name] = ('select_graphics_text_rows_', _start, _end, 227)
+
+LEAVES['graphics_rows_saved_registers_'] = (0x96661, 5)
+LEAF_CODE_SLICES['graphics_rows_saved_registers_'] = ('select_graphics_text_rows_', 0, 5, 227)
+for _name, _raw, _start in (
+        ('graphics_rows_14_scanline_font_', 0x966a2, 0x48),
+        ('graphics_rows_16_scanline_font_', 0x966e3, 0x76)):
+    LEAVES[_name] = (_raw, 5)
+    LEAF_CODE_SLICES[_name] = ('select_graphics_text_rows_', _start, _start + 5, 227)
 
 SMALL_MODEL_DATA_REFERENCES['validate_graphics_text_mode_'] = {
     5: ('_video_mode', bytes.fromhex('668b3d')),
