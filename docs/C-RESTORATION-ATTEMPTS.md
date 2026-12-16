@@ -477,3 +477,5 @@ paths and the call to the graphics clear routine.
 The 69-byte graphics row movement setup also matches, using four inline stack pushes and a verified call to the row mover.
 
 The 93-byte text row movement dispatch matches with six LE references and four inline pushes.
+
+The two text clear paths match another 69 bytes. Two partial AX loads account for 12 inline bytes.

@@ -189,3 +189,37 @@ void scroll_text_move_bounds(void)
     }
     scroll_move_text();
 }
+
+/* The text clear path retains the high half of EAX when loading AX. */
+extern S32 scroll_top_ax(void);
+#pragma aux scroll_top_ax = "mov ax,word ptr [text_window_top]" value [eax] modify exact [eax];
+extern void scroll_clear_text(void);
+#pragma aux scroll_clear_text "clear_text_region_" modify exact [eax ebx ecx edx];
+void scroll_clear_text_top(void);
+#pragma aux scroll_clear_text_top modify exact [eax ebx ecx edx] aborts;
+void scroll_clear_text_top(void)
+{
+    scroll_top_ax();
+    scroll_eax_arg(scroll_eax_value() + scroll_esi_value());
+    scroll_ecx_arg((short)text_window_right);
+    scroll_eax_arg(scroll_eax_value() - 1);
+    scroll_edx_arg((short)text_window_left);
+    scroll_ebx_arg((short)scroll_eax_value());
+    scroll_eax_arg((short)text_window_top);
+    scroll_clear_text();
+}
+
+extern S32 scroll_bottom_ax(void);
+#pragma aux scroll_bottom_ax = "mov ax,word ptr [text_window_bottom]" value [eax] modify exact [eax];
+void scroll_clear_text_bottom(void);
+#pragma aux scroll_clear_text_bottom modify exact [eax ebx ecx edx esi] aborts;
+void scroll_clear_text_bottom(void)
+{
+    scroll_ecx_arg((short)text_window_right);
+    scroll_bottom_ax();
+    scroll_esi_arg(scroll_esi_value() - 1);
+    scroll_ebx_arg((short)text_window_bottom);
+    scroll_eax_arg(scroll_eax_value() - scroll_esi_value());
+    scroll_edx_arg((short)text_window_left);
+    scroll_eax_arg((short)scroll_eax_value());
+}

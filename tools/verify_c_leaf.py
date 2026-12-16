@@ -33615,3 +33615,15 @@ LEAF_CONTEXT_FIXUPS['scroll_text_move_bounds_'] = {
     27: ('_text_window_left', False), 53: ('_text_window_right', False),
     66: ('_text_window_left', False), 80: ('_text_window_top', False),
     89: ('move_text_rows_', True)}
+
+LEAVES['scroll_clear_text_top_'] = (0x94c5f, 38)
+LEAF_CODE_SLICES['scroll_clear_text_top_'] = ('scroll_clear_text_top_', 0, 38, 38)
+LEAF_CONTEXT_FIXUPS['scroll_clear_text_top_'] = {
+    2: ('_text_window_top', False), 11: ('_text_window_right', False),
+    19: ('_text_window_left', False), 29: ('_text_window_top', False),
+    34: ('clear_text_region_', True)}
+LEAVES['scroll_clear_text_bottom_'] = (0x94c8a, 31)
+LEAF_CODE_SLICES['scroll_clear_text_bottom_'] = ('scroll_clear_text_bottom_', 0, 31, 31)
+LEAF_CONTEXT_FIXUPS['scroll_clear_text_bottom_'] = {
+    3: ('_text_window_right', False), 9: ('_text_window_bottom', False),
+    17: ('_text_window_bottom', False), 26: ('_text_window_left', False)}
