@@ -33687,9 +33687,6 @@ LEAF_CODE_SLICES['text_pair_fits_'] = ('text_pair_fits_', 0, 17, 26)
 LEAF_CONTEXT_FIXUPS['text_pair_fits_'] = {
     3: ('_text_window_right', False), 10: ('_text_cursor_column', False)}
 
-LEAVES['expand_dgroup_limit_slice_'] = (0x8ab99, 24)
-LEAF_CODE_SLICES['expand_dgroup_limit_slice_'] = ('free_space_at_break_', 0x24, 0x3c, 78)
-
 LEAVES['expand_heap_limit_calc_'] = (0x8abb4, 19)
 LEAF_CODE_SLICES['expand_heap_limit_calc_'] = ('expand_heap_limit_calc_', 0, 19, 19)
 LEAF_CONTEXT_FIXUPS['expand_heap_limit_calc_'] = {2: ('_memory_limit', False)}
@@ -34204,6 +34201,12 @@ LEAF_CONTEXT_SHA256['check_growth_limit_'] = 'b5e1006b75a7beaa9483682172a416e487
 LEAF_CONTEXT_FIXUPS['check_growth_limit_'] = {
     2: ('_runtime_hook', False), 0xc: ('expand_dgroup_return_', True),
     0x12: ('_memory_limit', False),
+}
+LEAVES['update_segment_limit_'] = (0x8ab8b, 38)
+LEAF_CONTEXT_SHA256['update_segment_limit_'] = '6565682546227529f0b60056b38f53b4e8537630f17c3dc508080ff09224c619'
+LEAF_CONTEXT_FIXUPS['update_segment_limit_'] = {
+    2: ('_dos_extender_type', False), 0x12: ('_extender_flags', False),
+    0x22: ('_memory_limit', False),
 }
 
 # CGA two-bit addressing, including the inline byte rotation.

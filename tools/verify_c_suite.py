@@ -808,7 +808,6 @@ OBJECT_NAMES.update(dict.fromkeys(DOS_INTERRUPT_VECTORS, 'rtgetvec'))
 OBJECT_NAMES['__open_flags_'] = 'openflag'
 NEAR_HEAP_BOOKKEEPING = ('unlink_near_heap_', 'free_space_at_break_', 'link_and_initialize_heap_')
 OBJECT_NAMES.update(dict.fromkeys(NEAR_HEAP_BOOKKEEPING, 'heapul'))
-OBJECT_NAMES['expand_dgroup_limit_slice_'] = 'heapul'
 OBJECT_NAMES['release_empty_heaps_'] = 'heapfree'
 NEAR_HEAP_RESIZE = (
     'resize_dpmi_heap_', 'resize_heap_target_', 'resize_heap_result_',
@@ -8336,6 +8335,9 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['dispgrow'] = (('dispatch_heap_growth_', 0),)
 GROUPS['limdisp'] = (25, ('check_growth_limit_',))
 OBJECT_NAMES['check_growth_limit_'] = 'limdisp'
 COMPILER_GROUP_PUBLIC_LAYOUTS['limdisp'] = (('check_growth_limit_', 0),)
+GROUPS['seglim'] = (38, ('update_segment_limit_',))
+OBJECT_NAMES['update_segment_limit_'] = 'seglim'
+COMPILER_GROUP_PUBLIC_LAYOUTS['seglim'] = (('update_segment_limit_', 0),)
 OBJECT_NAMES['near_allocate_save_registers_'] = 'nearmal'
 COMPILER_GROUP_PUBLIC_LAYOUTS['nearmal'] = (('near_allocate_', 0),)
 GROUPS['cgatwo'] = (132, ('cga_two_bit_row_shift_', 'cga_two_bit_selector_',
