@@ -8433,6 +8433,16 @@ for _object, _names in (
     GROUPS[_object] = (GROUPS[_object][0], GROUPS[_object][1] + _names)
     OBJECT_NAMES.update(dict.fromkeys(_names, _object))
 
+GROUPS['bitand'] = (18, ('and_byte_run_loop_c_0', 'and_byte_run_loop_c_1'))
+OBJECT_NAMES.update(dict.fromkeys(GROUPS['bitand'][1], 'bitand'))
+COMPILER_GROUP_PUBLIC_LAYOUTS['bitand'] = (('and_byte_run_', 0),)
+GROUPS['bitor'] = (18, ('or_byte_run_loop_c_0', 'or_byte_run_loop_c_1'))
+OBJECT_NAMES.update(dict.fromkeys(GROUPS['bitor'][1], 'bitor'))
+COMPILER_GROUP_PUBLIC_LAYOUTS['bitor'] = (('or_byte_run_', 0),)
+GROUPS['bitxor'] = (18, ('xor_byte_run_loop_c_0', 'xor_byte_run_loop_c_1'))
+OBJECT_NAMES.update(dict.fromkeys(GROUPS['bitxor'][1], 'bitxor'))
+COMPILER_GROUP_PUBLIC_LAYOUTS['bitxor'] = (('xor_byte_run_', 0),)
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

@@ -7422,6 +7422,10 @@ for _source, _lo, _hi, _label in (
                 and row[3] <= _lo and _hi <= row[3] + row[4])
     _split_assembly_c_slices(_row[0], ((_lo - _row[3], _hi - _row[3]),), _label)
 
+_split_assembly_c_slices('and_byte_run', ((0, 13), (15, 16)), 'loop')
+_split_assembly_c_slices('or_byte_run', ((0, 13), (15, 16)), 'loop')
+_split_assembly_c_slices('xor_byte_run', ((0, 13), (15, 16)), 'loop')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

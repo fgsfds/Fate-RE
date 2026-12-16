@@ -34525,3 +34525,19 @@ for _index, (_target, _start, _size) in enumerate(VGA_REGISTER_SPANS):
     _symbol = f'vga_register_span_{_index}_'
     LEAVES[_symbol] = (_target + 0x25600, _size)
     LEAF_CODE_SLICES[_symbol] = ('probe_vga_registers_', _start, _start + _size, 159)
+
+LEAF_CONTEXT_SHA256['and_byte_run_'] = '74bac665df9fcfef34ed610d168ae9a28c45745db4607094d4c6ea52920e092c'
+LEAVES['and_byte_run_loop_c_0'] = (0x99195, 13)
+LEAF_CODE_SLICES['and_byte_run_loop_c_0'] = ('and_byte_run_', 0, 13, 18)
+LEAVES['and_byte_run_loop_c_1'] = (0x991a4, 1)
+LEAF_CODE_SLICES['and_byte_run_loop_c_1'] = ('and_byte_run_', 17, 18, 18)
+LEAF_CONTEXT_SHA256['or_byte_run_'] = '3da49a565fce720ee40b5eda847e939be54849a3c5d97502ad6a0bf6604e2266'
+LEAVES['or_byte_run_loop_c_0'] = (0x991ab, 13)
+LEAF_CODE_SLICES['or_byte_run_loop_c_0'] = ('or_byte_run_', 0, 13, 18)
+LEAVES['or_byte_run_loop_c_1'] = (0x991ba, 1)
+LEAF_CODE_SLICES['or_byte_run_loop_c_1'] = ('or_byte_run_', 17, 18, 18)
+LEAF_CONTEXT_SHA256['xor_byte_run_'] = '01953006e80093bdfe94a895166ae0cf489e4215ee4e829f21e15fa025ec664d'
+LEAVES['xor_byte_run_loop_c_0'] = (0x991c1, 13)
+LEAF_CODE_SLICES['xor_byte_run_loop_c_0'] = ('xor_byte_run_', 0, 13, 18)
+LEAVES['xor_byte_run_loop_c_1'] = (0x991d0, 1)
+LEAF_CODE_SLICES['xor_byte_run_loop_c_1'] = ('xor_byte_run_', 17, 18, 18)

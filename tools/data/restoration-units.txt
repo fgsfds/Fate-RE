@@ -1150,3 +1150,6 @@ runtime/graphics_banked_device_tables gfxbank
 runtime/graphics_hercules_device_table gfxherc
 
 runtime/system_shell_strings shlstr
+runtime/graphics_bitand_loop bitand /4r /s /or /bt=dos
+runtime/graphics_bitor_loop bitor /4r /s /or /bt=dos
+runtime/graphics_bitxor_loop bitxor /4r /s /or /bt=dos
