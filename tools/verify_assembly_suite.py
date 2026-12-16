@@ -7325,6 +7325,19 @@ for _owner, _spans in _bios_splits.items():
 _split_assembly_c_slices('scroll_text_retained_0_save_registers_retained_suffix',
     ((6, 8), (8, 15)), 'entry_test', {10: 0x96c65})
 
+from verify_c_leaf import GRAPHICS_MOVE_LOAD_SPANS as _move_load_spans, DATA_OFFSETS as _move_data
+_move_load_splits = {}
+for _target, _start, _size, _data_name in _move_load_spans:
+    _row = next(row for row in ROUTINES if row[1] == 'runtime/graphics_move_rows.asm'
+                and row[3] <= _target and _target + _size <= row[3] + row[4])
+    _relative = _target - _row[3]
+    _spans, _fields = _move_load_splits.setdefault(_row[0], ([], {}))
+    _spans.append((_relative, _relative + _size))
+    _site = _relative + (_size - 4)
+    _fields[_site] = _move_data[_data_name] + 0x80000
+for _owner, (_spans, _fields) in _move_load_splits.items():
+    _split_assembly_c_slices(_owner, tuple(sorted(_spans)), 'pixel_load', _fields)
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

@@ -62,6 +62,10 @@ def instructions(row, markers):
         # These are aliases into audited public functions. Preserve their
         # known inline boundaries even when a marker report is not requested.
         inline_by_symbol = {
+            'graphics_move_load_0_': (),
+            'graphics_move_load_1_': (),
+            'graphics_move_load_2_': (),
+            'graphics_move_load_3_': (),
             'scroll_window_direction_': (),
             'scroll_window_graphics_test_': (),
             'graphics_bios_setup_0_': ((6, 12),),

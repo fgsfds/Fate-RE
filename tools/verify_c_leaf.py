@@ -34402,3 +34402,15 @@ for _index, _target in enumerate(GRAPHICS_BIOS_SETUP_SPANS):
     _symbol = f'graphics_bios_setup_{_index}_'
     LEAVES[_symbol] = (_target + 0x25600, 12)
     LEAF_CODE_SLICES[_symbol] = ('check_extended_mode_', 2, 14, 50)
+
+# Reuse the row mover's pixel-state loads at their other exact placements.
+GRAPHICS_MOVE_LOAD_SPANS = (
+    (0x6f84b, 0xcd, 7, '_pixel_bit_offset'),
+    (0x6f861, 0xd4, 5, '_pixel_address'),
+    (0x6f888, 0xcd, 7, '_pixel_bit_offset'),
+    (0x6f898, 0xf4, 6, '_pixel_address'),
+)
+for _index, (_target, _start, _size, _data_name) in enumerate(GRAPHICS_MOVE_LOAD_SPANS):
+    _symbol = f'graphics_move_load_{_index}_'
+    LEAVES[_symbol] = (_target + 0x25600, _size)
+    LEAF_CODE_SLICES[_symbol] = ('move_graphics_rows_', _start, _start + _size, 307)
