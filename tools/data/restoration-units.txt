@@ -1165,3 +1165,5 @@ runtime/graphics_capture_interleaved capinter /4r /s /or /bt=dos
 runtime/graphics_planar_finish planfin /4r /s /or /bt=dos
 
 runtime/graphics_planar_whole planwhol /4r /s /or /bt=dos
+
+runtime/graphics_cga_up cgaup /4r /s /os /bt=dos

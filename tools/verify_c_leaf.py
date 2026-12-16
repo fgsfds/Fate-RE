@@ -34614,3 +34614,15 @@ LEAVES['planar_whole_part_0_'] = (0x97afb, 10)
 LEAF_CODE_SLICES['planar_whole_part_0_'] = ('prepare_planar_whole_', 0, 10, 21)
 LEAVES['planar_whole_part_1_'] = (0x97b07, 6)
 LEAF_CODE_SLICES['planar_whole_part_1_'] = ('prepare_planar_whole_', 14, 20, 21)
+
+# CGA row steps preserve the carry branch and fragment length byte.
+LEAF_CONTEXT_SHA256['step_cga_up_'] = 'f265a7e1056acd75152b9972b0a7c5c565c03b5a7842ae0a6cccdf61e74d3c5e'
+LEAVES['cga_step_up_0_'] = (0x97408, 19)
+LEAF_CODE_SLICES['cga_step_up_0_'] = ('step_cga_up_', 0, 19, 36)
+LEAVES['cga_step_up_1_'] = (0x9741d, 10)
+LEAF_CODE_SLICES['cga_step_up_1_'] = ('step_cga_up_', 26, 36, 36)
+LEAF_CONTEXT_SHA256['step_cga_up_alternate_'] = '95f2a71b42e413f2bc2f3a191170b6cf58d0014b1db59525b34e4b21aeb4186e'
+LEAVES['cga_step_alt_0_'] = (0x97428, 19)
+LEAF_CODE_SLICES['cga_step_alt_0_'] = ('step_cga_up_alternate_', 0, 19, 36)
+LEAVES['cga_step_alt_1_'] = (0x9743d, 10)
+LEAF_CODE_SLICES['cga_step_alt_1_'] = ('step_cga_up_alternate_', 26, 36, 36)
