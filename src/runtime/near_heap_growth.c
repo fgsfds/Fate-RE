@@ -277,3 +277,18 @@ void resize_heap_growth_segment(void)
     save_growth_span();
     require_growth_span();
 }
+
+/* Initialize a new region when the extension is not contiguous. */
+void initialize_new_heap_region(void);
+#pragma aux initialize_new_heap_region modify exact [eax ebx edx] aborts;
+void initialize_new_heap_region(void)
+{
+    request_in_ax();
+    *(volatile unsigned long *)from_bx() = from_ax();
+    in_ax(from_bx());
+    in_dx(from_bx());
+    link_and_initialize_heap(HEAP(from_ax()));
+    in_bx(from_ax());
+    in_ax(TAG(from_ax()));
+    request_out_ax();
+}

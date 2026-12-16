@@ -7139,6 +7139,8 @@ for _a, _b in ((0, 0x64), (0x7c, 0x7f), (0xb3, 0xe3), (0xfe, 0x11d), (0x13b, _si
     DATA_POINTER_SITES[_symbol] = tuple(site - _a for site in _data if _a <= site < _b)
 
 
+_split_assembly_c_slices('expand_dgroup_retained_fe', ((0xa, 0xd), (0x11, 0x1f)), 'new_region')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
