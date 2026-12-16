@@ -1136,3 +1136,5 @@ runtime/graphics_legacy_bios legbios /4r /s /or /os /r /bt=dos
 runtime/graphics_vga_register_probe vgareg /4r /s /or /os /r /bt=dos
 
 runtime/graphics_packed_read pkread /4r /s /or /bt=dos
+
+runtime/graphics_blit_wrappers blitwrap /4r /s /or /bt=dos

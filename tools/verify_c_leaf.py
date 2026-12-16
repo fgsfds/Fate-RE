@@ -34474,6 +34474,17 @@ for _raw, _public in ((0x97447, 'read_mono_pixel_'), (0x97456, 'read_two_bit_pix
         LEAVES[_symbol] = (_raw + _target, _hi - _lo)
         LEAF_CODE_SLICES[_symbol] = (_public, _lo, _hi, 15)
 
+# Relative calls in the packed blit wrappers resolve to these pinned entries.
+FUNCTION_ADDRESSES.update({'blit_bitmap_bits_': 0x73c2d,
+                           'select_bitmap_action_': 0x71e9b,
+                           'select_bitmap_replace_': 0x73bd1})
+LEAF_CONTEXT_SHA256.update({
+    'blit_two_bit_': '00114d7096aca7e5c0f85488fcee355bb343f31518e2483a2b250591b8babd81',
+    'blit_two_bit_with_action_': 'adfdfd176282a342f183516736b31d570f5005d510a4e802498230295d3bbd63',
+})
+LEAVES['blit_two_bit_'] = (0x9747d, 14)
+LEAVES['blit_two_bit_with_action_'] = (0x97465, 24)
+
 # Reuse compiler frames, segment setup and DOS result conversion.
 LEAF_CONTEXT_SHA256.update({
     'filelength_': 'fa5c1c8310e8ed76a7b037c90d3031a62e06214ca406d3603bfa9a90175b7236',

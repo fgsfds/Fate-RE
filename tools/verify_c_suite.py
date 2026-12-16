@@ -8421,6 +8421,10 @@ GROUPS['pkread'] = (30, _PACKED_READ_PARTS)
 OBJECT_NAMES.update(dict.fromkeys(_PACKED_READ_PARTS, 'pkread'))
 COMPILER_GROUP_PUBLIC_LAYOUTS['pkread'] = (('read_mono_pixel_', 0), ('read_two_bit_pixel_', 15))
 
+GROUPS['blitwrap'] = (38, ('blit_two_bit_', 'blit_two_bit_with_action_'))
+OBJECT_NAMES.update(dict.fromkeys(GROUPS['blitwrap'][1], 'blitwrap'))
+COMPILER_GROUP_PUBLIC_LAYOUTS['blitwrap'] = (('blit_two_bit_', 0), ('blit_two_bit_with_action_', 14))
+
 for _object, _names in (
     ('iomode', ('sbrk_entry_frame_', 'dos_resize_result_0_', 'dos_resize_result_1_')),
     ('heapul', ('heap_segment_limit_reuse_',)),

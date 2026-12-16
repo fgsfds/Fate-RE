@@ -19,7 +19,8 @@ ATTR_END = '<!-- code-attribution:end -->'
 # The VGA probe refinement adds four inline bytes and BIOS reuse adds 18.
 # DOS memory result conversion and heap limit check add 19 inline bytes.
 # Packed pixel readers use 10 inline bytes for segment loads and XOR encoding.
-INLINE_BYTES = 19285
+# Packed blit wrappers use 16 inline bytes for register and segment handling.
+INLINE_BYTES = 19301
 UNATTRIBUTED_BYTES = 1388
 SWITCH_TABLE_BYTES = 24
 

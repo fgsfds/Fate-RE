@@ -7386,6 +7386,14 @@ for _lo, _hi, _label in ((0x70827, 0x70835, 'vbe_status'),
                 and row[3] <= _lo and _hi <= row[3] + row[4])
     _split_assembly_c_slices(_row[0], ((_lo - _row[3], _hi - _row[3]),), _label)
 
+# The complete packed blit wrappers are supplied by C.
+for _symbol in ('blit_two_bit_', 'blit_two_bit_with_action_'):
+    from verify_c_leaf import LEAVES as _c_leaves
+    _raw, _size = _c_leaves[_symbol]
+    _row = next(row for row in ROUTINES if row[1] == 'runtime/graphics_packed_pixels.asm'
+                and row[3] == _raw - 0x25600 and row[4] == _size)
+    _split_assembly_c_slices(_row[0], ((0, _size),), 'blit_wrapper')
+
 # Both packed-pixel readers are now supplied by reordered C spans.
 for _raw in (0x97447, 0x97456):
     _base = _raw - 0x25600

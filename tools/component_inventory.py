@@ -64,6 +64,8 @@ def instructions(row, markers):
         inline_by_symbol = {
             'read_mono_pixel_tail_': ((4, 6),),
             'read_two_bit_pixel_tail_': ((4, 6),),
+            'blit_two_bit_': ((0, 7), (12, 13)),
+            'blit_two_bit_with_action_': ((0, 7), (22, 23)),
             'read_mono_pixel_load_': ((0, 3),),
             'read_two_bit_pixel_load_': ((0, 3),),
             'graphics_legacy_bios_setup_': ((6, 12),),
