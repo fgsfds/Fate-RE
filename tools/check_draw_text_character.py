@@ -14,7 +14,7 @@ image=args.executable.read_bytes()
 assert hashlib.sha256(image).hexdigest()==TARGET_SHA256
 s,p,n,_,fix=v.parsed_leaf_object(args.object.read_bytes())
 code=bytearray(s[1]['data']); CODE=0x100000
-assert len(code)==555 and hashlib.sha256(code).hexdigest()=='383a1be6ec018ba3f67940bc8a58651574d76f4ccc022470739271d11adb1346'
+assert len(code)==558 and hashlib.sha256(code).hexdigest()=='4688e55129dd0bca59fbae165c246eb424d2a91c0d08a67449c92a2c967f8f1b'
 for f in fix:
  name=n[f.target[1]]; target=(v.FUNCTION_ADDRESSES if f.relative else v.DATA_OFFSETS)[name]
  val=(target-(CODE+f.offset+4)) & 0xffffffff if f.relative else target

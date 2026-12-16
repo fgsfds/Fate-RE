@@ -34277,7 +34277,7 @@ LEAF_CODE_SLICES['bitmap_select_xor_return_'] = ('select_bitmap_xor_', 20, 21, 2
 CODE_OFFSETS.update({'replace_masked_byte_': 473952, 'replace_byte_run_': 473967, 'and_masked_byte_': 473993, 'and_byte_run_': 474005, 'or_masked_byte_': 474021, 'or_byte_run_': 474027, 'xor_masked_byte_': 474043, 'xor_byte_run_': 474049})
 
 # Text and bitmap character rendering, with original C owners retained.
-LEAF_CONTEXT_SHA256["draw_text_character_"] = '383a1be6ec018ba3f67940bc8a58651574d76f4ccc022470739271d11adb1346'
+LEAF_CONTEXT_SHA256["draw_text_character_"] = '4688e55129dd0bca59fbae165c246eb424d2a91c0d08a67449c92a2c967f8f1b'
 SMALL_MODEL_DATA_REFERENCES['draw_text_character_'] = {
     19: ('_graphics_active', bytes.fromhex('803d')),
     29: ('_video_mode', bytes.fromhex('66833d')),
@@ -34294,50 +34294,50 @@ SMALL_MODEL_DATA_REFERENCES['draw_text_character_'] = {
     144: ('_text_rows', bytes.fromhex('0fbf35')),
     170: ('_font_8_rows', bytes.fromhex('ba')),
     193: ('_font_14_rows', bytes.fromhex('ba')),
-    243: ('_text_attribute', bytes.fromhex('f605')),
-    253: ('_palette_size', bytes.fromhex('66813d')),
-    315: ('_video_device', bytes.fromhex('8b35')),
-    328: ('_palette_size', bytes.fromhex('0fbf05')),
-    335: ('_text_attribute', bytes.fromhex('0fb615')),
-    372: ('_pixel_address', bytes.fromhex('c43d')),
-    435: ('_pixel_address', bytes.fromhex('c43d')),
-    488: ('_pixel_address', bytes.fromhex('c43d')),
-    520: ('_text_attribute', bytes.fromhex('f605')),
-    530: ('_palette_size', bytes.fromhex('66813d')),
+    246: ('_text_attribute', bytes.fromhex('f605')),
+    256: ('_palette_size', bytes.fromhex('66813d')),
+    318: ('_video_device', bytes.fromhex('8b35')),
+    331: ('_palette_size', bytes.fromhex('0fbf05')),
+    338: ('_text_attribute', bytes.fromhex('0fb615')),
+    375: ('_pixel_address', bytes.fromhex('c43d')),
+    428: ('_pixel_address', bytes.fromhex('c43d')),
+    491: ('_pixel_address', bytes.fromhex('c43d')),
+    523: ('_text_attribute', bytes.fromhex('f605')),
+    533: ('_palette_size', bytes.fromhex('66813d')),
 }
 LEAVES['text_character_span_4_'] = (0x94fad, 6)
-LEAF_CODE_SLICES['text_character_span_4_'] = ('draw_text_character_', 6, 12, 555)
+LEAF_CODE_SLICES['text_character_span_4_'] = ('draw_text_character_', 6, 12, 558)
 LEAVES['text_character_span_a_'] = (0x94fb3, 10)
-LEAF_CODE_SLICES['text_character_span_a_'] = ('draw_text_character_', 14, 24, 555)
+LEAF_CODE_SLICES['text_character_span_a_'] = ('draw_text_character_', 14, 24, 558)
+LEAVES['text_character_span_84_'] = (0x9502d, 5)
+LEAF_CODE_SLICES['text_character_span_84_'] = ('draw_text_character_', 129, 134, 558)
 LEAVES['text_character_span_b8_'] = (0x95061, 6)
-LEAF_CODE_SLICES['text_character_span_b8_'] = ('draw_text_character_', 186, 192, 555)
+LEAF_CODE_SLICES['text_character_span_b8_'] = ('draw_text_character_', 186, 192, 558)
 LEAVES['text_character_span_10f_'] = (0x950b8, 10)
-LEAF_CODE_SLICES['text_character_span_10f_'] = ('draw_text_character_', 261, 271, 555)
+LEAF_CODE_SLICES['text_character_span_10f_'] = ('draw_text_character_', 264, 274, 558)
 LEAVES['text_character_span_119_'] = (0x950c2, 5)
-LEAF_CODE_SLICES['text_character_span_119_'] = ('draw_text_character_', 272, 277, 555)
+LEAF_CODE_SLICES['text_character_span_119_'] = ('draw_text_character_', 275, 280, 558)
 LEAVES['text_character_span_129_'] = (0x950d2, 5)
-LEAF_CODE_SLICES['text_character_span_129_'] = ('draw_text_character_', 287, 292, 555)
+LEAF_CODE_SLICES['text_character_span_129_'] = ('draw_text_character_', 290, 295, 558)
 LEAVES['text_character_span_134_'] = (0x950dd, 26)
-LEAF_CODE_SLICES['text_character_span_134_'] = ('draw_text_character_', 299, 325, 555)
+LEAF_CODE_SLICES['text_character_span_134_'] = ('draw_text_character_', 302, 328, 558)
 LEAVES['text_character_span_15c_'] = (0x95105, 11)
-LEAF_CODE_SLICES['text_character_span_15c_'] = ('draw_text_character_', 339, 350, 555)
+LEAF_CODE_SLICES['text_character_span_15c_'] = ('draw_text_character_', 342, 353, 558)
 LEAVES['text_character_span_181_'] = (0x9512a, 5)
-LEAF_CODE_SLICES['text_character_span_181_'] = ('draw_text_character_', 386, 391, 555)
-LEAVES['text_character_span_18f_'] = (0x95138, 10)
-LEAF_CODE_SLICES['text_character_span_18f_'] = ('draw_text_character_', 393, 403, 555)
+LEAF_CODE_SLICES['text_character_span_181_'] = ('draw_text_character_', 389, 394, 558)
+LEAVES['text_character_span_18f_'] = (0x95138, 12)
+LEAF_CODE_SLICES['text_character_span_18f_'] = ('draw_text_character_', 396, 408, 558)
 LEAVES['text_character_span_19f_'] = (0x95148, 8)
-LEAF_CODE_SLICES['text_character_span_19f_'] = ('draw_text_character_', 295, 303, 555)
+LEAF_CODE_SLICES['text_character_span_19f_'] = ('draw_text_character_', 298, 306, 558)
 LEAVES['text_character_span_1b9_'] = (0x95162, 5)
-LEAF_CODE_SLICES['text_character_span_1b9_'] = ('draw_text_character_', 386, 391, 555)
-LEAVES['text_character_span_1cd_'] = (0x95176, 7)
-LEAF_CODE_SLICES['text_character_span_1cd_'] = ('draw_text_character_', 403, 410, 555)
-LEAVES['text_character_span_1d6_'] = (0x9517f, 7)
-LEAF_CODE_SLICES['text_character_span_1d6_'] = ('draw_text_character_', 464, 471, 555)
+LEAF_CODE_SLICES['text_character_span_1b9_'] = ('draw_text_character_', 389, 394, 558)
+LEAVES['text_character_span_1cd_'] = (0x95176, 16)
+LEAF_CODE_SLICES['text_character_span_1cd_'] = ('draw_text_character_', 458, 474, 558)
 LEAVES['text_character_span_1e1_'] = (0x9518a, 8)
-LEAF_CODE_SLICES['text_character_span_1e1_'] = ('draw_text_character_', 295, 303, 555)
+LEAF_CODE_SLICES['text_character_span_1e1_'] = ('draw_text_character_', 298, 306, 558)
 LEAVES['text_character_span_1f5_'] = (0x9519e, 5)
-LEAF_CODE_SLICES['text_character_span_1f5_'] = ('draw_text_character_', 386, 391, 555)
+LEAF_CODE_SLICES['text_character_span_1f5_'] = ('draw_text_character_', 389, 394, 558)
 LEAVES['text_character_span_204_'] = (0x951ad, 38)
-LEAF_CODE_SLICES['text_character_span_204_'] = ('draw_text_character_', 510, 548, 555)
+LEAF_CODE_SLICES['text_character_span_204_'] = ('draw_text_character_', 513, 551, 558)
 LEAVES['text_character_span_22a_'] = (0x951d3, 5)
-LEAF_CODE_SLICES['text_character_span_22a_'] = ('draw_text_character_', 550, 555, 555)
+LEAF_CODE_SLICES['text_character_span_22a_'] = ('draw_text_character_', 553, 558, 558)

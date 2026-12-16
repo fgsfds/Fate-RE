@@ -7268,10 +7268,12 @@ _split_assembly_c_slices('select_bitmap_xor', ((1, 11), (12, 22), (22, 23)), 'bm
 # Preserve existing character slices while replacing additional compiler spans.
 _split_assembly_c_slices('draw_text_character_text_buffer_retained_0',
     ((4, 10), (10, 20)), "txtchr", {15: 617573})
+_split_assembly_c_slices('draw_text_character_text_buffer_retained_suffix_bitmap_font_retained_0_text_height_retained_0',
+    ((74, 79),), "txtchr", {})
 _split_assembly_c_slices('draw_text_character_text_buffer_retained_suffix_bitmap_font_retained_1',
     ((2, 8),), "txtchr", {})
 _split_assembly_c_slices('draw_text_character_text_buffer_retained_suffix_bitmap_font_retained_suffix_glyph_position_retained_suffix',
-    ((20, 30), (30, 35), (46, 51), (57, 83), (97, 108), (134, 139), (148, 158), (164, 172), (190, 195), (210, 217), (219, 226), (230, 238), (250, 255), (265, 303), (303, 308)), "txtchr", {73: 3183122, 275: 617585, 285: 3183108})
+    ((20, 30), (30, 35), (46, 51), (57, 83), (97, 108), (134, 139), (148, 160), (164, 172), (190, 195), (210, 226), (230, 238), (250, 255), (265, 303), (303, 308)), "txtchr", {73: 3183122, 275: 617585, 285: 3183108})
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

@@ -8351,7 +8351,7 @@ GROUPS['bmsel'] = (84, ('bitmap_select_replace_mask_', 'bitmap_select_replace_ru
 OBJECT_NAMES.update(dict.fromkeys(GROUPS['bmsel'][1], 'bmsel'))
 COMPILER_GROUP_PUBLIC_LAYOUTS['bmsel'] = (('select_bitmap_replace_', 0), ('select_bitmap_and_', 21), ('select_bitmap_or_', 42), ('select_bitmap_xor_', 63))
 
-GROUPS['txtchr'] = (555, ('text_character_span_4_', 'text_character_span_a_', 'text_character_span_b8_', 'text_character_span_10f_', 'text_character_span_119_', 'text_character_span_129_', 'text_character_span_134_', 'text_character_span_15c_', 'text_character_span_181_', 'text_character_span_18f_', 'text_character_span_19f_', 'text_character_span_1b9_', 'text_character_span_1cd_', 'text_character_span_1d6_', 'text_character_span_1e1_', 'text_character_span_1f5_', 'text_character_span_204_', 'text_character_span_22a_'))
+GROUPS['txtchr'] = (558, ('text_character_span_4_', 'text_character_span_a_', 'text_character_span_84_', 'text_character_span_b8_', 'text_character_span_10f_', 'text_character_span_119_', 'text_character_span_129_', 'text_character_span_134_', 'text_character_span_15c_', 'text_character_span_181_', 'text_character_span_18f_', 'text_character_span_19f_', 'text_character_span_1b9_', 'text_character_span_1cd_', 'text_character_span_1e1_', 'text_character_span_1f5_', 'text_character_span_204_', 'text_character_span_22a_'))
 OBJECT_NAMES.update(dict.fromkeys(GROUPS['txtchr'][1], 'txtchr'))
 COMPILER_GROUP_PUBLIC_LAYOUTS['txtchr'] = (('draw_text_character_', 0),)
 

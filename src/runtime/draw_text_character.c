@@ -42,7 +42,7 @@ void draw_text_character(int row, int column, int character)
     unsigned long offset;
     unsigned short selector, cell;
     unsigned short __far *bios;
-    int height;
+    short height;
 
     f.column = column;
     if (!graphics_active) {
@@ -94,10 +94,8 @@ void draw_text_character(int row, int column, int character)
         device->locate((short)f.x, (short)(f.y - 1), (short)f.color);
         f.draw((short)f.color, 0, 8, *f.glyph, load_screen());
     }
-    f.row_count = 0;
-    while ((short)f.row_count < (short)f.height) {
+    for (f.row_count = 0; (short)f.row_count < (short)f.height; ++f.row_count) {
         device->locate((short)f.x, (short)f.y, (short)f.color);
-        ++f.row_count;
         ++f.y;
         f.draw((short)f.color, 0, 8, *f.glyph, load_screen());
         ++f.glyph;

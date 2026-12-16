@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 13865,
-  "unique_code_bytes": 356408,
+  "unique_code_bytes": 356417,
   "le_pointers": 20628,
   "non_routine_code_spans": [
     {
@@ -135964,6 +135964,16 @@
       "le_pointers": 5
     },
     {
+      "symbol": "text_character_span_84_",
+      "object": "txtchr.obj",
+      "object_sha256": "b017fb0c246ef5850b4c3b8653b69c45ab6142326f7e6094c27460c45b0a15a6",
+      "sha256": "91644230e447cb105d8776f0b17ada3f656fe18b0294d49649c624bc6d246614",
+      "raw_offset": "0x9502d",
+      "loaded_address": "0x6fa2d",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
       "symbol": "load_bitmap_pixel_height_",
       "object": "txtout.obj",
       "object_sha256": "54d6c30286a98537f1b785e83230f692a9aeaeab7323bfe33f83a08f0fc2d057",
@@ -136106,11 +136116,11 @@
     {
       "symbol": "text_character_span_18f_",
       "object": "txtchr.obj",
-      "object_sha256": "50bbd9640f970e9200882ddde8f7d3850e13cbf7806405ab5570f2c5edf16c6a",
-      "sha256": "ab07ea20ebdb07fa57f29b94db6947d7fc904ececbe4e5a652b30bbe47b7508f",
+      "object_sha256": "b017fb0c246ef5850b4c3b8653b69c45ab6142326f7e6094c27460c45b0a15a6",
+      "sha256": "d0009a0e6cd8d55f0c7a961e0f9529d8b9a4d25cd4c4cc26c365abdb684dae0e",
       "raw_offset": "0x95138",
       "loaded_address": "0x6fb38",
-      "bytes": 10,
+      "bytes": 12,
       "le_pointers": 0
     },
     {
@@ -136136,21 +136146,11 @@
     {
       "symbol": "text_character_span_1cd_",
       "object": "txtchr.obj",
-      "object_sha256": "50bbd9640f970e9200882ddde8f7d3850e13cbf7806405ab5570f2c5edf16c6a",
-      "sha256": "93ce88d86ed84ac7824c82f725581e6bd22677511e0f031a9738fa225bf8525f",
+      "object_sha256": "b017fb0c246ef5850b4c3b8653b69c45ab6142326f7e6094c27460c45b0a15a6",
+      "sha256": "3e3d6004cec404a9c030bcb1227f99e840ab4656c76cedc290aef676c022ab38",
       "raw_offset": "0x95176",
       "loaded_address": "0x6fb76",
-      "bytes": 7,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "text_character_span_1d6_",
-      "object": "txtchr.obj",
-      "object_sha256": "50bbd9640f970e9200882ddde8f7d3850e13cbf7806405ab5570f2c5edf16c6a",
-      "sha256": "603586f29b2aa39280c866fa281352d35201a3b632977b259d9592f8a663729f",
-      "raw_offset": "0x9517f",
-      "loaded_address": "0x6fb7f",
-      "bytes": 7,
+      "bytes": 16,
       "le_pointers": 0
     },
     {
