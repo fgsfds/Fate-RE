@@ -149,3 +149,19 @@ void select_text_cell_buffer(void)
         cell_selector(color_text_selector);
     }
 }
+
+/* The row mover keeps the text selector in CX. */
+extern void row_selector(short);
+#pragma aux row_selector = "" parm [cx] modify exact [];
+void select_text_row_buffer(void);
+#pragma aux select_text_row_buffer modify exact [eax ecx] aborts;
+void select_text_row_buffer(void)
+{
+    if (video_mode == 7) {
+        cell_offset(mono_text_offset);
+        row_selector(mono_text_selector);
+    } else {
+        cell_offset(color_text_offset);
+        row_selector(color_text_selector);
+    }
+}

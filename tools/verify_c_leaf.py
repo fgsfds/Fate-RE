@@ -33949,3 +33949,14 @@ for _target, _compiler, _length in GRAPHICS_CLIP_LINE_SPANS:
     LEAVES[_symbol] = (0x98d6b + _target, _length)
     LEAF_CODE_SLICES[_symbol] = ('reconstruct_graphics_line_clip_', _compiler,
                                  _compiler + _length, 333)
+
+LEAVES['select_text_row_buffer_'] = (0x94ed9, 36)
+LEAF_CODE_SLICES['select_text_row_buffer_'] = ('select_text_row_buffer_', 0, 36, 36)
+SMALL_MODEL_DATA_REFERENCES['select_text_row_buffer_'] = {
+    3: ('_video_mode', bytes.fromhex('66833d')),
+    11: ('_mono_text_offset', bytes.fromhex('a1')),
+    18: ('_mono_text_selector', bytes.fromhex('668b0d')),
+    25: ('_color_text_offset', bytes.fromhex('a1')),
+    32: ('_color_text_selector', bytes.fromhex('668b0d')),
+}
+LEAF_CONTEXT_SHA256['select_text_row_buffer_'] = '05a6e04f89a0608cf542323d050087bb178469c1ea378ede502469d80adc59fc'
