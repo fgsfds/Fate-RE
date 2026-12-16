@@ -33817,3 +33817,18 @@ LEAF_CODE_SLICES['translate_read_dos_error_'] = ('translate_read_dos_error_', 0,
 DATA_OFFSETS['_file_creation_mask'] = 0x16ab0
 LEAVES['prepare_dos_creation_attributes_'] = (0x86a6f, 26)
 LEAF_CODE_SLICES['prepare_dos_creation_attributes_'] = ('prepare_dos_creation_attributes_', 0, 26, 26)
+
+for _name, _raw, _public, _start, _end, _size in (
+    ('created_close_service_', 0x86aa5, 'reject_existing_dos_file_', 2, 10, 25),
+    ('reopen_path_', 0x86abc, 'open_existing_dos_file_', 5, 7, 15),
+    ('reopen_service_', 0x86ac0, 'open_existing_dos_file_', 7, 15, 15),
+):
+    LEAVES[_name] = (_raw, _end - _start)
+    LEAF_CODE_SLICES[_name] = (_public, _start, _end, _size)
+
+for _name, _raw, _public, _start, _end, _size in (
+    ('truncate_close_service_', 0x86a32, 'reject_existing_dos_file_', 0, 10, 25),
+    ('created_handle_clear_', 0x86ad4, 'select_open_dos_handle_', 4, 6, 9),
+):
+    LEAVES[_name] = (_raw, _end - _start)
+    LEAF_CODE_SLICES[_name] = (_public, _start, _end, _size)

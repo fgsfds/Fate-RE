@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13701,
-  "unique_code_bytes": 354172,
+  "routines": 13706,
+  "unique_code_bytes": 354202,
   "le_pointers": 20521,
   "non_routine_code_spans": [
     {
@@ -128344,6 +128344,16 @@
       "le_pointers": 0
     },
     {
+      "symbol": "truncate_close_service_",
+      "object": "iomode.obj",
+      "object_sha256": "fbdf72c31a663873fb322cdbc4d85509fb55f5ff08db0edac9c8b688f9c69fd7",
+      "sha256": "6084217dae77caa4526dd01bb298b2841dc97e4d8baf566b9a7b0e2be1c20cf2",
+      "raw_offset": "0x86a32",
+      "loaded_address": "0x61432",
+      "bytes": 10,
+      "le_pointers": 0
+    },
+    {
       "symbol": "prepare_dos_creation_attributes_",
       "object": "iomode.obj",
       "object_sha256": "fbdf72c31a663873fb322cdbc4d85509fb55f5ff08db0edac9c8b688f9c69fd7",
@@ -128391,6 +128401,46 @@
       "raw_offset": "0x86a93",
       "loaded_address": "0x61493",
       "bytes": 6,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "created_close_service_",
+      "object": "iomode.obj",
+      "object_sha256": "fbdf72c31a663873fb322cdbc4d85509fb55f5ff08db0edac9c8b688f9c69fd7",
+      "sha256": "39aed4c89ed7505d1490cc8cefc8cc4fcb0bf75ab042cb6ecb5129c6c5f1581d",
+      "raw_offset": "0x86aa5",
+      "loaded_address": "0x614a5",
+      "bytes": 8,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "reopen_path_",
+      "object": "iomode.obj",
+      "object_sha256": "fbdf72c31a663873fb322cdbc4d85509fb55f5ff08db0edac9c8b688f9c69fd7",
+      "sha256": "c8e5f1da29b6657eeb4aeae9b31125bec3aa9f4889072cbef54979cab6e94761",
+      "raw_offset": "0x86abc",
+      "loaded_address": "0x614bc",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "reopen_service_",
+      "object": "iomode.obj",
+      "object_sha256": "fbdf72c31a663873fb322cdbc4d85509fb55f5ff08db0edac9c8b688f9c69fd7",
+      "sha256": "70fdf9e462fd71d045527d34fbfaa975b6ae0f257c422006c2f294a21af06fff",
+      "raw_offset": "0x86ac0",
+      "loaded_address": "0x614c0",
+      "bytes": 8,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "created_handle_clear_",
+      "object": "iomode.obj",
+      "object_sha256": "fbdf72c31a663873fb322cdbc4d85509fb55f5ff08db0edac9c8b688f9c69fd7",
+      "sha256": "ea63ec2753e75a486bcfb90e99e21daed745b64507f96ae77cead1fd85b00784",
+      "raw_offset": "0x86ad4",
+      "loaded_address": "0x614d4",
+      "bytes": 2,
       "le_pointers": 0
     },
     {
