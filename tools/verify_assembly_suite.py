@@ -6400,7 +6400,11 @@ if (_vbase != 0x4a480 or _vsize != 883
             0x2e3, 0x2ed, 0x2fc, 0x303, 0x30e}
         or any(site < bound < site + 4 for site in _vfields for bound in (_vbegin, _vend))):
     raise ValueError('Unexpected video scanline partition')
-for _a, _b in ((0, _vbegin), (_vend, _vsize)):
+if ({site for site in _vfields if 0x345 <= site < 0x364}
+        != {0x347, 0x34f, 0x354, 0x359, 0x360}
+        or any(site < bound < site + 4 for site in _vfields for bound in (0x345, 0x364))):
+    raise ValueError('Unexpected video picking partition')
+for _a, _b in ((0, _vbegin), (_vend, 0x345), (0x364, _vsize)):
     _symbol = 'initialize_video_retained_' + format(_a, 'x')
     _fields = {site - _a: target for site, target in _vfields.items()
                if _a <= site < _b}

@@ -83,3 +83,14 @@ void initialize_video_stereo_pages(void)
     if (video_in_eax((S32)video_backend) >= 3)
         display_page_count = 4;
 }
+
+extern S32 picking_x, picking_y, half_view_width, view_height;
+void initialize_video_picking_center(void);
+#pragma aux initialize_video_picking_center modify exact [eax] aborts;
+void initialize_video_picking_center(void)
+{
+    if (picking_x < 0) {
+        picking_x = half_view_width;
+        picking_y = view_height >> 1;
+    }
+}

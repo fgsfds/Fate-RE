@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3502,
-  "unique_code_bytes": 62128,
-  "le_pointers": 2096,
+  "routines": 3503,
+  "unique_code_bytes": 62097,
+  "le_pointers": 2091,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -42626,13 +42626,25 @@
       "symbol": "initialize_video_retained_316",
       "source": "src/engine/initialize_video_mode.asm",
       "binary": "initialize_video_mode.bin",
-      "sha256": "ef148215213532065fcf881ccfacbacf2d385b447141926233ac59a0ba37d734",
-      "bytes": 93,
+      "sha256": "084aaad1b77a340ac3d97054dfe6ae1679f58150594c9c3db5dff9ae3f7682fb",
+      "bytes": 47,
       "raw_offset": "0x6fd96",
       "loaded_address": "0x4a796",
       "public_entry": "0x4a796",
       "binary_offset": 790,
-      "le_pointers": 10
+      "le_pointers": 4
+    },
+    {
+      "symbol": "initialize_video_retained_364",
+      "source": "src/engine/initialize_video_mode.asm",
+      "binary": "initialize_video_mode.bin",
+      "sha256": "49bdb23901ecb590a5c2bc5eb0cd42ef5bafca4da8819a47ab2c6fcf8b80c401",
+      "bytes": 15,
+      "raw_offset": "0x6fde4",
+      "loaded_address": "0x4a7e4",
+      "public_entry": "0x4a7e4",
+      "binary_offset": 868,
+      "le_pointers": 1
     },
     {
       "symbol": "initialize_arguments_retained_0",
