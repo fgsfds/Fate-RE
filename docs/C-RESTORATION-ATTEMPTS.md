@@ -207,6 +207,12 @@ before repeating a matrix.
 - **Recycled stream flags/heap rounding:** casts and DI binding still widen
   OR DI,3; rounding moves the DL byte mask to CL and adds ECX saves. Need a
   truthful partial-register form retaining the following wide value/save set.
+  A DI-return identity plus an explicit `unsigned short` cast still emits
+  `OR EDI,3`, leaving a 167-byte public against the 168-byte target. Carrying
+  the mode through an `unsigned short` local instead adds register shuffling
+  and grows the public to 185 bytes. Retain the exact `OR DI,3` auxiliary until
+  a probe demonstrates a genuine partial-register lifetime. Evidence:
+  `work/stream-di-probe/`.
 - **Printf decimal/literal byte:** /3r /s chooses MOVZX or EBX temporary instead
   of zero EDX then load DL; literal staging extends EBX across callback setup.
   Recover low-byte value and zeroing at the actual use.
