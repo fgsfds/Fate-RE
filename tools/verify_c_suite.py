@@ -6618,7 +6618,7 @@ GROUPS = {
     'gfxdos': (340, GRAPHICS_DOS_BUFFER),
     'upal': (344, BIOS_PALETTE_UPLOAD),
     'portio': (33, PORT_IO),
-    'iomode': (443, DOS_DESCRIPTOR_MODES),
+    'iomode': (467, DOS_DESCRIPTOR_MODES),
     **{obj: (LEAVES[name][1], (name,)) for name, obj in SPRITE_PATH_OBJECTS.items()},
     'fpuentr': (284, ('fxam_', 'frndint_', 'fchs_', 'fabs_', 'fnstsw_ax_', 'fnclex_', 'fnstcw_', 'f2xm1_', 'fsqrt_', 'fsin_', 'fcos_', 'fadd_sti_st0_', 'fmul_sti_st0_', 'fsubr_sti_st0_', 'fsub_sti_st0_', 'fdivr_sti_st0_', 'fdiv_sti_st0_')),
     'fpuwmem': (14, ('fnstsw_m16_',)),
@@ -8251,8 +8251,8 @@ OBJECT_NAMES.update(dict.fromkeys(('new_heap_request_load_', 'new_heap_link_', '
 OBJECT_NAMES['sopen_default_mode_'] = 'openflag'
 OBJECT_NAMES['read_mode_error_'] = 'iomode'
 OBJECT_NAMES.update(dict.fromkeys(('heap_region_limit_', 'heap_region_rover_', 'heap_region_head_', 'try_near_heap_region_', 'finish_heap_search_', 'align_heap_request_lea_', 'clear_heap_search_state_', 'heap_request_guard_', 'heap_request_zero_'), 'heapall'))
-OBJECT_NAMES.update(dict.fromkeys(('read_text_eof_check_', 'read_text_cr_check_', 'read_eof_cursor_', 'read_eof_distance_', 'read_eof_origin_', 'read_eof_seek_', 'skip_dos_path_spaces_', 'open_mode_mask_', 'open_mode_share_'), 'iomode'))
-COMPILER_GROUP_PUBLIC_LAYOUTS['iomode'] = tuple((s, sum(LEAVES[p][1] for p in DOS_DESCRIPTOR_MODES[:i])) for i, s in enumerate(DOS_DESCRIPTOR_MODES)) + (('classify_read_text_byte_', 383), ('rewind_read_text_eof_', 410), ('skip_dos_path_spaces_', 428), ('combine_dos_open_mode_', 436))
+OBJECT_NAMES.update(dict.fromkeys(('read_text_eof_check_', 'read_text_cr_check_', 'read_eof_cursor_', 'read_eof_distance_', 'read_eof_origin_', 'read_eof_seek_', 'skip_dos_path_spaces_', 'open_mode_mask_', 'open_mode_share_', 'open_file_path_', 'open_file_sentinel_', 'open_file_service_', 'open_file_test_', 'open_file_clear_'), 'iomode'))
+COMPILER_GROUP_PUBLIC_LAYOUTS['iomode'] = tuple((s, sum(LEAVES[p][1] for p in DOS_DESCRIPTOR_MODES[:i])) for i, s in enumerate(DOS_DESCRIPTOR_MODES)) + (('classify_read_text_byte_', 383), ('rewind_read_text_eof_', 410), ('skip_dos_path_spaces_', 428), ('combine_dos_open_mode_', 436), ('open_existing_dos_file_', 443), ('select_open_dos_handle_', 458))
 GROUPS['dwrite'] = (124, ())
 OBJECT_NAMES.update(dict.fromkeys(('write_append_seek_', 'write_chunk_flush_', 'write_full_flush_', 'write_tail_flush_'), 'dwrite'))
 COMPILER_GROUP_PUBLIC_LAYOUTS['dwrite'] = (('write_stream_descriptor_', 0),)

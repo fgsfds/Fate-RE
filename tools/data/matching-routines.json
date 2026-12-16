@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13682,
-  "unique_code_bytes": 354049,
+  "routines": 13687,
+  "unique_code_bytes": 354068,
   "le_pointers": 20520,
   "non_routine_code_spans": [
     {
@@ -128210,6 +128210,56 @@
       "sha256": "f518fabe2a217cf67d8d74d3f59b7d244680d858606983cfbd3e0018b536c31b",
       "raw_offset": "0x869b3",
       "loaded_address": "0x613b3",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "open_file_path_",
+      "object": "iomode.obj",
+      "object_sha256": "14d0fe34a2c924c4b0612f338567b67e1b3f2378d335778e98619e877ca98da4",
+      "sha256": "c8e5f1da29b6657eeb4aeae9b31125bec3aa9f4889072cbef54979cab6e94761",
+      "raw_offset": "0x869b5",
+      "loaded_address": "0x613b5",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "open_file_sentinel_",
+      "object": "iomode.obj",
+      "object_sha256": "14d0fe34a2c924c4b0612f338567b67e1b3f2378d335778e98619e877ca98da4",
+      "sha256": "2a68ca6c36e5dba49bafe7d05f14416151a253b1313bc0616c3db875915ede7c",
+      "raw_offset": "0x869b7",
+      "loaded_address": "0x613b7",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "open_file_service_",
+      "object": "iomode.obj",
+      "object_sha256": "14d0fe34a2c924c4b0612f338567b67e1b3f2378d335778e98619e877ca98da4",
+      "sha256": "70fdf9e462fd71d045527d34fbfaa975b6ae0f257c422006c2f294a21af06fff",
+      "raw_offset": "0x869bc",
+      "loaded_address": "0x613bc",
+      "bytes": 8,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "open_file_test_",
+      "object": "iomode.obj",
+      "object_sha256": "14d0fe34a2c924c4b0612f338567b67e1b3f2378d335778e98619e877ca98da4",
+      "sha256": "043b5c16f0c4129abe8ea534766c2117090a2f144dcc6fe6f25719f50ea562e1",
+      "raw_offset": "0x869c8",
+      "loaded_address": "0x613c8",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "open_file_clear_",
+      "object": "iomode.obj",
+      "object_sha256": "14d0fe34a2c924c4b0612f338567b67e1b3f2378d335778e98619e877ca98da4",
+      "sha256": "ea63ec2753e75a486bcfb90e99e21daed745b64507f96ae77cead1fd85b00784",
+      "raw_offset": "0x869cc",
+      "loaded_address": "0x613cc",
       "bytes": 2,
       "le_pointers": 0
     },

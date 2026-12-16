@@ -278,3 +278,32 @@ void combine_dos_open_mode(unsigned long access, unsigned long share)
     put_ax(read_ax() & 0x83UL);
     put_al(read_al() | read_dl());
 }
+
+extern unsigned long read_di(void);
+#pragma aux read_di = value [edi] modify exact [];
+extern void put_di(unsigned long);
+#pragma aux put_di = parm [edi] modify exact [];
+extern void put_ah(unsigned char);
+#pragma aux put_ah = parm [ah] modify exact [];
+/* DOS open returns the handle or an error, with carry encoded in the sign. */
+extern void dos_open_existing(void);
+#pragma aux dos_open_existing = "int 21h" "rcl eax,1" "ror eax,1" modify exact [eax];
+
+void open_existing_dos_file(void);
+#pragma aux open_existing_dos_file modify exact [eax edx edi] aborts;
+void open_existing_dos_file(void)
+{
+    put_dx(read_si());
+    put_di(~0UL);
+    put_ah(0x3d);
+    dos_open_existing();
+}
+
+/* Retain the low word as the handle only on a successful DOS open. */
+void select_open_dos_handle(void);
+#pragma aux select_open_dos_handle modify exact [edi] aborts;
+void select_open_dos_handle(void)
+{
+    if ((long)read_ax() >= 0)
+        put_di((unsigned short)read_ax());
+}
