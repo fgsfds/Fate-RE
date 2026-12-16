@@ -33716,3 +33716,6 @@ LEAF_CODE_SLICES['unlink_allocated_heap_block_'] = ('unlink_allocated_heap_block
 
 LEAVES['select_heap_free_cursor_'] = (0x8a5bd, 20)
 LEAF_CODE_SLICES['select_heap_free_cursor_'] = ('select_heap_free_cursor_', 0, 20, 20)
+
+LEAVES['update_free_heap_counters_'] = (0x8a734, 24)
+LEAF_CODE_SLICES['update_free_heap_counters_'] = ('update_free_heap_counters_', 0, 24, 24)

@@ -341,3 +341,17 @@ void select_heap_free_cursor(void)
     in_si(*(const volatile unsigned long *)(from_bx() + 40UL));
     clear_skipped_size();
 }
+
+/* Update the cached free block and largest size after insertion or coalescing. */
+void update_free_heap_counters(unsigned long size);
+#pragma aux update_free_heap_counters parm [ecx] modify exact [] aborts;
+void update_free_heap_counters(unsigned long size)
+{
+    --*(volatile unsigned long *)(from_bx() + 24UL);
+    if (from_si() < *(const volatile unsigned long *)(from_bx() + 12UL)) {
+        if (size > *(const volatile unsigned long *)(from_bx() + 16UL))
+            *(volatile unsigned long *)(from_bx() + 16UL) = size;
+    }
+    if (size > *(const volatile unsigned long *)(from_bx() + 20UL))
+        *(volatile unsigned long *)(from_bx() + 20UL) = size;
+}
