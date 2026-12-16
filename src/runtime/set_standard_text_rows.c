@@ -597,3 +597,55 @@ void clear_text_region(int top, int left, int bottom, int right)
         ;
     } while (current_text_row() <= (short)region.last_row);
 }
+
+/* Select the font and cursor shape for a requested number of text rows. */
+extern void select_standard_rows(void);
+#pragma aux select_standard_rows "set_standard_text_rows_" modify exact [eax];
+extern void select_vga_rows(int, int, int);
+#pragma aux select_vga_rows "configure_vga_text_font_" parm [eax] [edx] [ebx] modify exact [eax];
+extern void select_ega_rows(int, int, int);
+#pragma aux select_ega_rows "configure_ega_text_font_" parm [eax] [edx] [ebx] modify exact [eax];
+extern void select_other_rows(int, int, int);
+#pragma aux select_other_rows "configure_other_text_font_" parm [eax] [edx] [ebx] modify exact [eax];
+void select_text_row_font(int requested);
+#pragma aux select_text_row_font parm [eax] modify exact [eax];
+void select_text_row_font(short requested)
+{
+    short rows = requested;
+    if (rows == -1) {
+        if (adapter_class == 4 || (adapter_class > 5 && adapter_class <= 7))
+            rows = 50;
+        else if (adapter_class == 5)
+            rows = monitor_class == 2 ? 25 : 43;
+        else
+            return;
+    }
+    if (rows == 25) {
+        select_standard_rows();
+    } else if (adapter_class >= 6 && adapter_class <= 7) {
+        if (rows == 28)
+            select_vga_rows(0x1202, 0x1111, 0xb0c);
+        else if (rows == 43)
+            select_vga_rows(0x1201, 0x1112, 0x607);
+        else if (rows == 50)
+            select_vga_rows(0x1202, 0x1112, 0x607);
+        else
+            graphics_error = -4;
+    } else if (adapter_class == 5) {
+        if (monitor_class == 2 && rows == 14)
+            select_ega_rows(rows, 0x1111, 0xb0c);
+        else if (monitor_class != 2 && rows == 43)
+            select_ega_rows(rows, 0x1112, 0x600);
+        else
+            graphics_error = -4;
+    } else if (adapter_class == 4) {
+        if (rows == 40)
+            select_other_rows(rows, 0x1112, 0x404);
+        else if (rows == 50)
+            select_other_rows(rows, 0x1112, 0x303);
+        else
+            graphics_error = -4;
+    } else {
+        graphics_error = -1;
+    }
+}

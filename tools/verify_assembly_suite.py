@@ -7142,6 +7142,8 @@ for _a, _b in ((0, 0x64), (0x7c, 0x7f), (0xb3, 0xe3), (0xfe, 0x11d), (0x13b, _si
 _split_assembly_c_slices('expand_dgroup_retained_b3', ((0x21, 0x23), (0x25, 0x2e)), 'region_compare')
 _split_assembly_c_slices('expand_dgroup_retained_fe', ((0xa, 0xd), (0x11, 0x1f)), 'new_region')
 
+_split_assembly_c_slices('configure_text_rows_in_text_mode', ((2, 8), (0x32, 0x4e), (0x138, 0x144)), 'text_rows', {53: 0x30920e, 315: 0x96c66})
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

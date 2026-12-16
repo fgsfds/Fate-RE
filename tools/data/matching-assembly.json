@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3573,
-  "unique_code_bytes": 60367,
-  "le_pointers": 2028,
+  "routines": 3575,
+  "unique_code_bytes": 60321,
+  "le_pointers": 2026,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -8973,18 +8973,6 @@
       "public_entry": "0x19fa4",
       "binary_offset": 167,
       "le_pointers": 0
-    },
-    {
-      "symbol": "configure_text_rows_in_text_mode",
-      "source": "src/runtime/graphics_text_rows.asm",
-      "binary": "graphics_text_rows.bin",
-      "sha256": "341d214ba66d67a2c529c5ece7fa4090f1f51d64e198d651c1b96a34dca43463",
-      "bytes": 324,
-      "raw_offset": "0x9651d",
-      "loaded_address": "0x70f1d",
-      "public_entry": "0x70f1d",
-      "binary_offset": 230,
-      "le_pointers": 6
     },
     {
       "symbol": "configure_text_rows_in_graphics_mode",
@@ -44541,6 +44529,42 @@
       "public_entry": "0x65640",
       "binary_offset": 442,
       "le_pointers": 0
+    },
+    {
+      "symbol": "configure_text_rows_in_text_mode_text_rows_retained_0",
+      "source": "src/runtime/graphics_text_rows.asm",
+      "binary": "graphics_text_rows.bin",
+      "sha256": "4418ba61334db484dbac70718aa91d59d8e47334fbcd739a260f0fb51b9a0f57",
+      "bytes": 2,
+      "raw_offset": "0x9651d",
+      "loaded_address": "0x70f1d",
+      "public_entry": "0x70f1d",
+      "binary_offset": 230,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "configure_text_rows_in_text_mode_text_rows_retained_1",
+      "source": "src/runtime/graphics_text_rows.asm",
+      "binary": "graphics_text_rows.bin",
+      "sha256": "00ab1d02fad357d817715025dc6165e06604356f5a6d29588768e57688bcfc8e",
+      "bytes": 42,
+      "raw_offset": "0x96525",
+      "loaded_address": "0x70f25",
+      "public_entry": "0x70f25",
+      "binary_offset": 238,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "configure_text_rows_in_text_mode_text_rows_retained_2",
+      "source": "src/runtime/graphics_text_rows.asm",
+      "binary": "graphics_text_rows.bin",
+      "sha256": "b88ce9c2cdb904b37ad67d70b241baaebdf253759601d697a2eb2df2d8b111ba",
+      "bytes": 234,
+      "raw_offset": "0x9656b",
+      "loaded_address": "0x70f6b",
+      "public_entry": "0x70f6b",
+      "binary_offset": 308,
+      "le_pointers": 3
     }
   ]
 }

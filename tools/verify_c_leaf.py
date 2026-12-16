@@ -33860,3 +33860,22 @@ for _name, _raw in (('read_binary_service_', 0x86c38), ('read_text_service_', 0x
 
 LEAVES['translate_text_error_word_'] = (0x86c86, 5)
 LEAF_CODE_SLICES['translate_text_error_word_'] = ('translate_text_dos_error_', 0, 5, 10)
+
+# The text row selector is bound as a complete compiler context. Each small
+# model DATA operand is pinned to its instruction prefix and target.
+FUNCTION_ADDRESSES.update({'configure_other_text_font_': 0x712b3,
+    'set_standard_text_rows_': 0x7114f, 'configure_vga_text_font_': 0x711aa,
+    'configure_ega_text_font_': 0x7121e})
+SMALL_MODEL_DATA_REFERENCES['select_text_row_font_'] = {
+    **{n: ('_adapter_class', bytes.fromhex('66833d')) for n in (15, 25, 35, 52, 102, 112, 204, 277)},
+    **{n: ('_monitor_class', bytes.fromhex('66833d')) for n in (66, 214, 249)},
+    **{n: ('_graphics_error', bytes.fromhex('66c705')) for n in (192, 325)},
+}
+LEAF_CONTEXT_SHA256['select_text_row_font_'] = '942930e724286ae8b5e884c986f292aca55162ecefac9ef997a25e145c61c1ca'
+for _name, _raw, _start, _end in (
+    ('text_row_default_guard_', 0x9651f, 4, 10),
+    ('text_row_monitor_default_', 0x9654f, 0x3f, 0x5b),
+    ('text_row_unsupported_', 0x96655, 0x142, 0x14e),
+):
+    LEAVES[_name] = (_raw, _end - _start)
+    LEAF_CODE_SLICES[_name] = ('select_text_row_font_', _start, _end, 334)
