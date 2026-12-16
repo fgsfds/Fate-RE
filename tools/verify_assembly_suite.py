@@ -7525,6 +7525,19 @@ for _start, _end in ((0x614db, 0x614e2), (0x6151a, 0x6151d), (0x6153f, 0x61548))
                 and row[3] <= _start and _end <= row[3] + row[4])
     _split_assembly_c_slices(_row[0], ((_start - _row[3], _end - _row[3]),), 'handle_mode')
 
+for _start, _end, _source in (
+    (0x71daf, 0x71dc4, 'runtime/graphics_draw_line.asm'),
+    (0x70fe5, 0x70ff1, 'runtime/graphics_text_rows.asm'),
+    (0x70ff1, 0x70fff, 'runtime/graphics_text_rows.asm'),
+    (0x6e9f8, 0x6ea04, 'runtime/graphics_text_output.asm'),
+):
+    _row = next(row for row in ROUTINES if row[1] == _source
+                and row[3] <= _start and _end <= row[3] + row[4])
+    _refs = {site: target for site, target in _row[5].items()
+             if _start <= _row[3] + site and _row[3] + site + 4 <= _end}
+    _split_assembly_c_slices(_row[0], ((_start - _row[3], _end - _row[3]),),
+                             'additional_context', _refs)
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

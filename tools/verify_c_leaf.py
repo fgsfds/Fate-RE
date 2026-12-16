@@ -34898,3 +34898,13 @@ for _symbol, _raw, _lo, _hi in (
 ):
     LEAVES[_symbol] = (_raw, _hi - _lo)
     LEAF_CODE_SLICES[_symbol] = ('apply_open_mode_', _lo, _hi, 114)
+
+# Additional exact spans found in the existing graphics and text compiler contexts.
+for _symbol, _raw, _public, _lo, _hi, _size in (
+    ('line_kernel_finish_', 0x973af, 'dispatch_device_line_prefix_', 0xa3, 0xb8, 184),
+    ('text_rows_error_return_', 0x965e5, 'select_text_row_font_', 0xbd, 0xc9, 334),
+    ('text_rows_monitor_check_', 0x965f1, 'select_text_row_font_', 0xd3, 0xe1, 334),
+    ('text_window_cursor_lookup_', 0x93ff8, 'write_text_window_', 0x8a, 0x96, 308),
+):
+    LEAVES[_symbol] = (_raw, _hi - _lo)
+    LEAF_CODE_SLICES[_symbol] = (_public, _lo, _hi, _size)

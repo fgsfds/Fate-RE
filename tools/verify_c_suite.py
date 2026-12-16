@@ -8557,6 +8557,11 @@ GROUPS['openmode'] = (114, ('open_mode_lookup_', 'open_mode_append_', 'open_mode
 OBJECT_NAMES.update(dict.fromkeys(GROUPS['openmode'][1], 'openmode'))
 COMPILER_GROUP_PUBLIC_LAYOUTS['openmode'] = (('apply_open_mode_', 0),)
 
+OBJECT_NAMES.update({
+    'line_kernel_finish_': 'gfxlpre', 'text_rows_error_return_': 'stdrows',
+    'text_rows_monitor_check_': 'stdrows', 'text_window_cursor_lookup_': 'txtout',
+})
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

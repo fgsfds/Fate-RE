@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 14066,
-  "unique_code_bytes": 358162,
-  "le_pointers": 20666,
+  "routines": 14070,
+  "unique_code_bytes": 358221,
+  "le_pointers": 20670,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -136084,6 +136084,16 @@
       "le_pointers": 2
     },
     {
+      "symbol": "text_window_cursor_lookup_",
+      "object": "txtout.obj",
+      "object_sha256": "00542655784d131b73e464f9b30ef5fea4882900832b9757d518b4ca957c91c1",
+      "sha256": "56b5e0681fddff2be612529532fc2fa0de33048bbf774352165c9c196b0fed47",
+      "raw_offset": "0x93ff8",
+      "loaded_address": "0x6e9f8",
+      "bytes": 12,
+      "le_pointers": 1
+    },
+    {
       "symbol": "text_wrap_cursor_",
       "object": "txtout.obj",
       "object_sha256": "5b09d7e721b1ebe1eaaa76c154058acf67822b0469347a99e918289dcd010b54",
@@ -137954,6 +137964,26 @@
       "le_pointers": 0
     },
     {
+      "symbol": "text_rows_error_return_",
+      "object": "stdrows.obj",
+      "object_sha256": "dddc76c4546500b436857f1775c3aa60fa70a5906a6e857388d9e461ca1fb060",
+      "sha256": "9442ba6904e1bd78673230421d10a2978b72797ebe58572aafdcb9267f566300",
+      "raw_offset": "0x965e5",
+      "loaded_address": "0x70fe5",
+      "bytes": 12,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "text_rows_monitor_check_",
+      "object": "stdrows.obj",
+      "object_sha256": "dddc76c4546500b436857f1775c3aa60fa70a5906a6e857388d9e461ca1fb060",
+      "sha256": "7b83a5f5d22a34553a9bb780e79b60848a3d46b2cac1dd9f2e909c78bcb32dc6",
+      "raw_offset": "0x965f1",
+      "loaded_address": "0x70ff1",
+      "bytes": 14,
+      "le_pointers": 1
+    },
+    {
       "symbol": "text_rows_return_and_compare_",
       "object": "stdrows.obj",
       "object_sha256": "a8349179fcdd1c84cb5d04202d3c9004380eb4c0a47564803037fe8299b19682",
@@ -138621,6 +138651,16 @@
       "raw_offset": "0x9739c",
       "loaded_address": "0x71d9c",
       "bytes": 7,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "line_kernel_finish_",
+      "object": "gfxlpre.obj",
+      "object_sha256": "926dd86d994859199e128e6b78395d07ebf5697c7fab105d5680ffe26ac2846a",
+      "sha256": "384cbfe350f21b4e883852b0c4e12906f99f6f539efaeab84583c52c9affa98d",
+      "raw_offset": "0x973af",
+      "loaded_address": "0x71daf",
+      "bytes": 21,
       "le_pointers": 1
     },
     {
