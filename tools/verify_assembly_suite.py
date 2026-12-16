@@ -6393,9 +6393,9 @@ ROUTINES.remove(_voriginal)
 _vname, _vsource, _vfile, _vbase, _vsize, _vfields = _voriginal
 _voffset, _vgroup = GROUP_SLICES.pop(_vname, (0, _vsize))
 _vdata = DATA_POINTER_SITES.pop(_vname, ())
-_vbegin, _vend = 0x2af, 0x2c1
+_vbegin, _vend = 0x2a1, 0x2c1
 if (_vbase != 0x4a480 or _vsize != 883
-        or {site for site in _vfields if _vbegin <= site < _vend} != {0x2b6}
+        or {site for site in _vfields if _vbegin <= site < _vend} != {0x2a5, 0x2ab, 0x2b6}
         or any(site < bound < site + 4 for site in _vfields for bound in (_vbegin, _vend))):
     raise ValueError('Unexpected video scanline partition')
 for _a, _b in ((0, _vbegin), (_vend, _vsize)):

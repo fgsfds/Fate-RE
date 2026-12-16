@@ -2,6 +2,7 @@
 typedef long S32;
 typedef unsigned long U32;
 extern S32 ylookup[];
+extern S32 video_pitch, presentation_height;
 
 /* The preceding setup supplies offset, pitch and final row in EDX, ESI, EDI.
  * The original control flow continues after the loop without a return. */
@@ -19,3 +20,16 @@ test:
     if ((S32)row <= last)
         goto loop;
 }
+
+/* These values are consumed in place by the scanline loop. */
+S32 initialize_video_scanline_zero(void);
+#pragma aux initialize_video_scanline_zero value [edx] modify exact [edx];
+S32 initialize_video_scanline_zero(void) { return 0; }
+
+S32 initialize_video_scanline_pitch(void);
+#pragma aux initialize_video_scanline_pitch value [esi] modify exact [esi];
+S32 initialize_video_scanline_pitch(void) { return video_pitch; }
+
+S32 initialize_video_scanline_last(void);
+#pragma aux initialize_video_scanline_last value [edi] modify exact [edi];
+S32 initialize_video_scanline_last(void) { return presentation_height; }

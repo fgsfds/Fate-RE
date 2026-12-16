@@ -32835,6 +32835,13 @@ LEAVES['initialize_video_scanline_loop_'] = (0x6fd2f, 18)
 LEAF_CODE_SLICES['initialize_video_scanline_loop_'] = (
     'initialize_video_scanline_loop_', 0, 18, 18)
 LEAF_CONTEXT_FIXUPS['initialize_video_scanline_loop_'] = {7: ('_ylookup', False)}
+for _symbol, _raw, _size, _fixups in (
+        ('initialize_video_scanline_zero_', 0x6fd21, 2, {}),
+        ('initialize_video_scanline_pitch_', 0x6fd23, 6, {2: ('_video_pitch', False)}),
+        ('initialize_video_scanline_last_', 0x6fd29, 6, {2: ('_presentation_height', False)})):
+    LEAVES[_symbol] = (_raw, _size)
+    LEAF_CODE_SLICES[_symbol] = (_symbol, 0, _size, _size + 1)
+    LEAF_CONTEXT_FIXUPS[_symbol] = _fixups
 
 from bind_held_buttons import MODEL as _held_button_model
 _held_pubs=_held_button_model['publics']
