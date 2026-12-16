@@ -79,3 +79,37 @@ void scroll_graphics_x_bounds(S32 width, S32 remainder)
     scroll_edx_arg(scroll_edx_value() - frame[-2]);
     frame[-1] = scroll_eax_value();
 }
+
+extern void scroll_ebx_arg(S32);
+#pragma aux scroll_ebx_arg = "" parm [ebx] modify exact [];
+extern void scroll_ecx_arg(S32);
+#pragma aux scroll_ecx_arg = "" parm [ecx] modify exact [];
+extern void scroll_esi_arg(S32);
+#pragma aux scroll_esi_arg = "" parm [esi] modify exact [];
+extern S32 scroll_esi_value(void);
+#pragma aux scroll_esi_value = "" value [esi] modify exact [];
+extern unsigned short scroll_di_value(void);
+#pragma aux scroll_di_value = "" value [di] modify exact [];
+extern void scroll_clear_graphics(void);
+#pragma aux scroll_clear_graphics "clear_graphics_region_" modify exact [eax ebx ecx edx];
+void scroll_clear_bounds(S32 count);
+#pragma aux scroll_clear_bounds parm [esi] modify exact [eax ebx ecx edx esi] aborts;
+void scroll_clear_bounds(S32 count)
+{
+    if (scroll_di_value() == 2) {
+        scroll_eax_arg(scroll_frame()[-2] + count);
+        scroll_ebx_arg((short)scroll_frame()[-1]);
+        scroll_eax_arg(scroll_eax_value() - 1);
+        scroll_edx_arg((short)scroll_frame()[-2]);
+        scroll_ecx_arg((short)scroll_eax_value());
+    } else {
+        scroll_eax_arg(scroll_frame()[-3]);
+        scroll_esi_arg(count - 1);
+        scroll_ecx_arg((short)scroll_frame()[-3]);
+        scroll_eax_arg(scroll_eax_value() - scroll_esi_value());
+        scroll_ebx_arg((short)scroll_frame()[-1]);
+        scroll_edx_arg((short)scroll_eax_value());
+    }
+    scroll_eax_arg((short)scroll_frame()[-4]);
+    scroll_clear_graphics();
+}

@@ -33596,3 +33596,7 @@ for _symbol, _raw, _size, _fixups in (
     LEAVES[_symbol] = (_raw, _size)
     LEAF_CODE_SLICES[_symbol] = (_symbol, 0, _size, _size)
     LEAF_CONTEXT_FIXUPS[_symbol] = _fixups
+
+LEAVES['scroll_clear_bounds_'] = (0x94d5d, 51)
+LEAF_CODE_SLICES['scroll_clear_bounds_'] = ('scroll_clear_bounds_', 0, 51, 51)
+LEAF_CONTEXT_FIXUPS['scroll_clear_bounds_'] = {47: ('clear_graphics_region_', True)}

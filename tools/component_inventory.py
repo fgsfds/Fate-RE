@@ -62,6 +62,7 @@ def instructions(row, markers):
         # These are aliases into audited public functions. Preserve their
         # known inline boundaries even when a marker report is not requested.
         inline_by_symbol = {
+            'scroll_clear_bounds_': (),
             'scroll_graphics_y_bounds_': ((0, 7), (13, 20)),
             'scroll_graphics_x_bounds_': ((0, 7), (13, 20)),
             'scroll_height_size_': ((14, 17),),
