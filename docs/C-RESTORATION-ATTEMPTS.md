@@ -481,3 +481,12 @@ The 93-byte text row movement dispatch matches with six LE references and four i
 The two text clear paths match another 69 bytes. Two partial AX loads account for 12 inline bytes.
 
 Translated newline handling now matches in C: cursor reset, row comparison, scroll call and row increment.
+
+## Banked graphics mode
+
+The complete C draft passes 76 bounded adapter and mode comparisons. A six-profile
+Watcom 10.5 matrix favored the existing size-optimized profile. Equivalent
+register-parameter declaration ordering improved the ordered instruction match
+and added 41 verified placement bytes. The five credited spans include the
+probe call, mode setup and publication. The remaining body still differs.
+The original compiler version remains unconfirmed.

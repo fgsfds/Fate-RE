@@ -8309,9 +8309,9 @@ OBJECT_NAMES.update(dict.fromkeys(('other_font_bios_services_', 'other_font_curs
 GROUPS['stdrows'] = (3007, GROUPS['stdrows'][1])
 COMPILER_GROUP_PUBLIC_LAYOUTS['stdrows'] += (('configure_other_text_font_', 2773),)
 
-OBJECT_NAMES.update(dict.fromkeys(('banked_mode_640_400_', 'banked_mode_640_480_',
+OBJECT_NAMES.update(dict.fromkeys(('banked_mode_probe_', 'banked_mode_640_400_', 'banked_mode_640_480_',
     'banked_mode_800_600_', 'banked_mode_publish_'), 'stdrows'))
-GROUPS['stdrows'] = (3501, GROUPS['stdrows'][1])
+GROUPS['stdrows'] = (3515, GROUPS['stdrows'][1])
 COMPILER_GROUP_PUBLIC_LAYOUTS['stdrows'] += (('set_banked_graphics_mode_', 3007),)
 
 if __name__ == '__main__':

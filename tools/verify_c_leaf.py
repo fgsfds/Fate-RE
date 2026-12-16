@@ -34075,7 +34075,7 @@ DATA_OFFSETS.update({'_vendor_mode_numbers': 0x16f48, '_bank_selector_table': 0x
                      '_current_graphics_bank': 0x289249})
 FUNCTION_ADDRESSES.update({'set_extended_graphics_mode_': 0x70774,
                            'set_banked_graphics_mode_': 0x70b1e})
-LEAF_CONTEXT_SHA256['set_banked_graphics_mode_'] = 'd1079a2eb78da382c4f2de2d9dc876112ef3204147cf59438cb15b578cf8ea65'
+LEAF_CONTEXT_SHA256['set_banked_graphics_mode_'] = 'ed170becff588fe785d01a2b52aad20b631b5a4426346b7658ad22226d19ca16'
 SMALL_MODEL_DATA_REFERENCES['set_banked_graphics_mode_'] = {
     0x2f: ('_vendor_mode_numbers', bytes.fromhex('0fbf0445')),
     0x56: ('_bank_selector_table', bytes.fromhex('8b049d')),
@@ -34095,19 +34095,20 @@ SMALL_MODEL_DATA_REFERENCES['set_banked_graphics_mode_'] = {
     0x13c: ('_text_rows', bytes.fromhex('66c705')),
     0x153: ('_graphics_offset', bytes.fromhex('ff35')),
     0x15a: ('_graphics_selector', bytes.fromhex('0fbf05')),
-    0x177: ('_graphics_offset', bytes.fromhex('ff35')),
-    0x17e: ('_graphics_selector', bytes.fromhex('0fbf05')),
-    0x19b: ('_graphics_offset', bytes.fromhex('ff35')),
-    0x1a2: ('_graphics_selector', bytes.fromhex('0fbf05')),
-    0x1c5: ('_text_columns', bytes.fromhex('66c705')),
-    0x1ce: ('_text_rows', bytes.fromhex('66c705')),
-    0x1d7: ('_adapter_class', bytes.fromhex('66c705')),
-    0x1e5: ('_video_mode', bytes.fromhex('668935')),
+    0x17e: ('_graphics_offset', bytes.fromhex('ff35')),
+    0x185: ('_graphics_selector', bytes.fromhex('0fbf05')),
+    0x1a9: ('_graphics_offset', bytes.fromhex('ff35')),
+    0x1b0: ('_graphics_selector', bytes.fromhex('0fbf05')),
+    0x1d3: ('_text_columns', bytes.fromhex('66c705')),
+    0x1dc: ('_text_rows', bytes.fromhex('66c705')),
+    0x1e5: ('_adapter_class', bytes.fromhex('66c705')),
+    0x1f3: ('_video_mode', bytes.fromhex('668935')),
 }
 for _name, _target, _start, _size in (
-        ('banked_mode_640_400_', 0xa5, 0x92, 28),
-        ('banked_mode_640_480_', 0xe9, 0xdc, 28),
-        ('banked_mode_800_600_', 0x12d, 0x126, 28),
-        ('banked_mode_publish_', 0x1bb, 0x1b8, 54)):
+        ('banked_mode_probe_', 0, 0, 13),
+        ('banked_mode_640_400_', 0x9e, 0x8b, 35),
+        ('banked_mode_640_480_', 0xe2, 0xd5, 35),
+        ('banked_mode_800_600_', 0x126, 0x11f, 35),
+        ('banked_mode_publish_', 0x1b4, 0x1bf, 61)):
     LEAVES[_name] = (0x9611e + _target, _size)
-    LEAF_CODE_SLICES[_name] = ('set_banked_graphics_mode_', _start, _start + _size, 494)
+    LEAF_CODE_SLICES[_name] = ('set_banked_graphics_mode_', _start, _start + _size, 508)

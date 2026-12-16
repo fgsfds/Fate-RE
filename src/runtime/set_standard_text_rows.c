@@ -745,9 +745,9 @@ extern int banked_probe(void);
 #pragma aux banked_probe "probe_video_adapter_" modify exact [eax];
 extern short banked_set_extended(int adapter, int mode);
 #pragma aux banked_set_extended "set_extended_graphics_mode_" parm [eax] [edx] modify exact [eax];
-extern void banked_apply(short width, short height, short colors, short bits,
+extern void banked_apply(short bits, short height, short colors, short width,
                          int pages, int selector, unsigned long offset, int stride, int flags);
-#pragma aux banked_apply "apply_graphics_mode_state_" parm routine [eax] [edx] [ebx] [ecx] modify exact [eax edx ebx ecx];
+#pragma aux banked_apply "apply_graphics_mode_state_" parm routine [ecx] [edx] [ebx] [eax] modify exact [eax edx ebx ecx];
 extern short vendor_mode_numbers[];
 extern unsigned long bank_selector_table[], bank_selector_callback, graphics_offset;
 extern unsigned char current_graphics_bank;
@@ -769,27 +769,27 @@ int set_banked_graphics_mode(int requested)
     current_graphics_bank = 0xff;
     index = (unsigned short)(requested - 0x100);
     if (index == 0) {
-        banked_apply(640, 400, 256, 8, 1, graphics_selector, graphics_offset, 0, 2);
+        banked_apply(8, 400, 256, 640, 1, graphics_selector, graphics_offset, 0, 2);
         text_columns = 80; text_rows = 25;
     }
     else if (index == 1) {
-        banked_apply(640, 480, 256, 8, 1, graphics_selector, graphics_offset, 0, 2);
+        banked_apply(8, 480, 256, 640, 1, graphics_selector, graphics_offset, 0, 2);
         text_columns = 80; text_rows = 30;
     }
     else if (index == 2) {
-        banked_apply(800, 600, 16, 4, 1, graphics_selector, graphics_offset, 0, 3);
+        banked_apply(4, 600, 16, 800, 1, graphics_selector, graphics_offset, 0, 3);
         text_columns = 100; text_rows = 40;
     }
     else if (index == 3) {
-        banked_apply(800, 600, 256, 8, 1, graphics_selector, graphics_offset, 0, 2);
+        banked_apply(8, 600, 256, 800, 1, graphics_selector, graphics_offset, 0, 2);
         text_columns = 100; text_rows = 40;
     }
     else if (index == 4) {
-        banked_apply(1024, 768, 16, 4, 1, graphics_selector, graphics_offset, 0, 3);
+        banked_apply(4, 768, 16, 1024, 1, graphics_selector, graphics_offset, 0, 3);
         text_columns = 128; text_rows = 50;
     }
     else if (index == 5) {
-        banked_apply(1024, 768, 256, 8, 1, graphics_selector, graphics_offset, 0, 2);
+        banked_apply(8, 768, 256, 1024, 1, graphics_selector, graphics_offset, 0, 2);
         text_columns = 128; text_rows = 50;
     }
     adapter_class = 7; video_mode = (short)requested;
