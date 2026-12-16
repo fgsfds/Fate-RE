@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 3522,
-  "unique_code_bytes": 61072,
+  "unique_code_bytes": 61055,
   "le_pointers": 2038,
   "non_routine_code_spans": [
     {
@@ -43811,11 +43811,11 @@
       "le_pointers": 0
     },
     {
-      "symbol": "__MemFree_counters_retained_0",
+      "symbol": "__MemFree_update_retained_0",
       "source": "src/runtime/memallocator.asm",
       "binary": "memallocator.bin",
-      "sha256": "446a2265556b04c6be5f877e61c38e361e1e4f49ad8b5c49158e748d3898d30b",
-      "bytes": 238,
+      "sha256": "9689840136e1c9eedcd0a682a370228fe104663611aafffe7d7b9e759168f6b8",
+      "bytes": 221,
       "raw_offset": "0x8a646",
       "loaded_address": "0x65046",
       "public_entry": "0x65046",
@@ -43823,7 +43823,7 @@
       "le_pointers": 0
     },
     {
-      "symbol": "__MemFree_counters_retained_suffix",
+      "symbol": "__MemFree_update_retained_suffix",
       "source": "src/runtime/memallocator.asm",
       "binary": "memallocator.bin",
       "sha256": "18395398e165d9333c622188cfb3217e0aca443517096132ceceada5c72633bf",

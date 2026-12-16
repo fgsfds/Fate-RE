@@ -355,3 +355,16 @@ void update_free_heap_counters(unsigned long size)
     if (size > *(const volatile unsigned long *)(from_bx() + 20UL))
         *(volatile unsigned long *)(from_bx() + 20UL) = size;
 }
+
+/* Insert the released block between its two free-list neighbors. */
+void insert_free_heap_block(void);
+#pragma aux insert_free_heap_block modify exact [edi] aborts;
+void insert_free_heap_block(void)
+{
+    ++*(volatile unsigned long *)(from_bx() + 28UL);
+    *(volatile unsigned long *)(from_si() + 8UL) = from_dx();
+    *(volatile unsigned long *)(from_si() + 4UL) = allocation_from_di();
+    *(volatile unsigned long *)(allocation_from_di() + 8UL) = from_si();
+    allocation_in_di(retain_allocation_index(from_dx()));
+    *(volatile unsigned long *)(allocation_from_di() + 4UL) = from_si();
+}
