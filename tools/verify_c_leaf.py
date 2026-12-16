@@ -34454,6 +34454,13 @@ LEAF_CODE_SLICES['graphics_vbe_status_setup_'] = ('set_vbe_mode_retry_', 7, 21, 
 LEAVES['graphics_legacy_mode_compare_'] = (0x95e86, 8)
 LEAF_CODE_SLICES['graphics_legacy_mode_compare_'] = ('check_extended_mode_', 35, 43, 50)
 
+# The planar controller routines share the saved EDX and VGA port setup.
+LEAF_CONTEXT_SHA256['begin_planar_drawing_'] = '791503effc1adf20efe2d060a10e10c7156f08877fc9c5bd3718d1dcca92ceea'
+for _i, _raw in enumerate((0x97877, 0x97c48, 0x97cfb)):
+    _symbol = f'planar_controller_port_{_i}_'
+    LEAVES[_symbol] = (_raw, 6)
+    LEAF_CODE_SLICES[_symbol] = ('begin_planar_drawing_', 0, 6, 37)
+
 # Reuse compiler frames, segment setup and DOS result conversion.
 LEAF_CONTEXT_SHA256.update({
     'filelength_': 'fa5c1c8310e8ed76a7b037c90d3031a62e06214ca406d3603bfa9a90175b7236',

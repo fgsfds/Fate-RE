@@ -8406,6 +8406,15 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['heapul'] = tuple(
     for i, symbol in enumerate(GROUPS['heapul'][1])
 )
 
+# Shared port setup slices belong to the existing planar drawing object.
+COMPILER_GROUP_PUBLIC_LAYOUTS['plndraw'] = (
+    ('begin_planar_drawing_', 0), ('begin_interleaved_planar_drawing_', 37),
+    ('end_planar_drawing_', 50), ('end_interleaved_planar_drawing_', 86),
+)
+_PLANAR_PORT_REUSE = tuple(f'planar_controller_port_{i}_' for i in range(3))
+GROUPS['plndraw'] = (GROUPS['plndraw'][0], GROUPS['plndraw'][1] + _PLANAR_PORT_REUSE)
+OBJECT_NAMES.update(dict.fromkeys(_PLANAR_PORT_REUSE, 'plndraw'))
+
 for _object, _names in (
     ('iomode', ('sbrk_entry_frame_', 'dos_resize_result_0_', 'dos_resize_result_1_')),
     ('heapul', ('heap_segment_limit_reuse_',)),

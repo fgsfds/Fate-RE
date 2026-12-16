@@ -7386,6 +7386,15 @@ for _lo, _hi, _label in ((0x70827, 0x70835, 'vbe_status'),
                 and row[3] <= _lo and _hi <= row[3] + row[4])
     _split_assembly_c_slices(_row[0], ((_lo - _row[3], _hi - _row[3]),), _label)
 
+# Reuse the same VGA controller port setup in planar drawing and scans.
+for _source, _lo in (
+        ('runtime/graphics_planar_device.asm', 0x72277),
+        ('runtime/graphics_planar_scan.asm', 0x72648),
+        ('runtime/graphics_planar_scan.asm', 0x726fb)):
+    _row = next(row for row in ROUTINES if row[1] == _source
+                and row[3] <= _lo and _lo + 6 <= row[3] + row[4])
+    _split_assembly_c_slices(_row[0], ((_lo - _row[3], _lo + 6 - _row[3]),), 'controller_port')
+
 for _source, _lo, _hi, _label in (
     ('runtime/dos_break.asm', 0x6af69, 0x6af70, 'sbrk_frame'),
     ('runtime/dos_break.asm', 0x6b009, 0x6b011, 'heap_limit'),
