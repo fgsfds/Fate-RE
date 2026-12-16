@@ -824,7 +824,7 @@ NEAR_HEAP_ALLOCATE = (
 OBJECT_NAMES.update(dict.fromkeys(NEAR_HEAP_ALLOCATE, 'heapall'))
 NEAR_HEAP_GROWTH = (
     'expand_separate_heap_', 'expand_return_zero_', 'expand_check_limit_',
-    'expand_allocate_dos_', 'expand_check_block_', 'expand_heap_limit_calc_', 'release_initial_heap_block_', 'extend_contiguous_heap_',
+    'expand_allocate_dos_', 'expand_check_block_', 'expand_heap_limit_calc_', 'release_initial_heap_block_', 'extend_contiguous_heap_', 'resize_heap_growth_segment_',
 )
 OBJECT_NAMES.update(dict.fromkeys(NEAR_HEAP_GROWTH, 'heapgrow'))
 DOS_BINARY_MODE = (
@@ -6664,7 +6664,7 @@ GROUPS = {
     'heapul': (257, NEAR_HEAP_BOOKKEEPING),
     'heaprsz': (259, NEAR_HEAP_RESIZE),
     'heapall': (211, NEAR_HEAP_ALLOCATE),
-    'heapgrow': (251, NEAR_HEAP_GROWTH),
+    'heapgrow': (286, NEAR_HEAP_GROWTH),
     'dosbin': (101, DOS_BINARY_MODE),
     'dosacc': (59, DOS_ACCESS),
     'timerirq': (158, TIMER_IRQ_MASK),
@@ -8240,6 +8240,12 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['txtscrl'] = (
 OBJECT_NAMES.update(dict.fromkeys(('newline_column_', 'text_newline_', 'text_wrap_cursor_', 'text_draw_single_', 'text_carriage_return_', 'text_update_bios_cursor_', 'text_pair_fits_'), 'txtout'))
 GROUPS['txtout'] = (252, ())
 COMPILER_GROUP_PUBLIC_LAYOUTS['txtout'] = (('newline_column_', 0), ('text_newline_', 12), ('text_wrap_cursor_', 53), ('text_draw_single_', 142), ('text_carriage_return_', 171), ('text_update_bios_cursor_', 182), ('text_pair_fits_', 226))
+
+# The resize stage reuses the first two bytes of the preceding C span.
+# Validate the full compiler public layout independently of credited slices.
+COMPILER_GROUP_PUBLIC_LAYOUTS['heapgrow'] = tuple(
+    (symbol, sum(LEAVES[s][1] for s in NEAR_HEAP_GROWTH[:i]))
+    for i, symbol in enumerate(NEAR_HEAP_GROWTH))
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

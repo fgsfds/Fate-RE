@@ -243,3 +243,37 @@ void extend_contiguous_heap(void)
     *(volatile unsigned long *)from_cx() = ~0UL;
     continue_heap_release();
 }
+
+extern unsigned long resize_data_segment(unsigned long);
+#pragma aux resize_data_segment parm [eax] value [eax] modify exact [eax];
+extern void require_resize_address(void);
+#pragma aux require_resize_address = "cmp eax,-1" "db 74h,9bh" /* marker-rel8 -7,-6 */ modify exact [];
+extern void require_resize_range(void);
+#pragma aux require_resize_range = "cmp eax,-8" "db 77h,94h" /* marker-rel8 -12,-11 */ modify exact [];
+extern void require_resize_growth(void);
+#pragma aux require_resize_growth = "cmp edx,eax" "db 76h,90h" /* marker-rel8 -16,-15 */ modify exact [];
+extern void save_growth_span(void);
+#pragma aux save_growth_span = "mov [esp],edx" modify exact [];
+extern void require_growth_span(void);
+#pragma aux require_growth_span = "cmp eax,edx" "db 77h,84h" /* marker-rel8 -28,-27 */ modify exact [];
+extern unsigned long from_bx(void);
+#pragma aux from_bx = value [ebx] modify exact [];
+extern void in_bx(unsigned long);
+#pragma aux in_bx = parm [ebx] modify exact [];
+
+/* Reject failed or undersized segment growth before scanning the heap list. */
+void resize_heap_growth_segment(void);
+#pragma aux resize_heap_growth_segment modify exact [eax ebx edx] aborts;
+void resize_heap_growth_segment(void)
+{
+    in_ax(from_dx());
+    resize_data_segment(from_ax());
+    require_resize_address();
+    in_bx(from_ax());
+    require_resize_range();
+    require_resize_growth();
+    in_dx(from_dx() - from_ax());
+    in_ax(from_dx() - 4UL);
+    save_growth_span();
+    require_growth_span();
+}

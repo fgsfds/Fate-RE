@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 3517,
-  "unique_code_bytes": 61329,
+  "unique_code_bytes": 61296,
   "le_pointers": 2038,
   "non_routine_code_spans": [
     {
@@ -43835,15 +43835,15 @@
       "le_pointers": 0
     },
     {
-      "symbol": "expand_dgroup_retained_92",
+      "symbol": "expand_dgroup_retained_b3",
       "source": "src/runtime/near_heap_growth.asm",
       "binary": "near_heap_growth.bin",
-      "sha256": "040df231832caa79b794dfaffca37908fbf30254bb172d61df8034eae47de87a",
-      "bytes": 81,
-      "raw_offset": "0x8abc7",
-      "loaded_address": "0x655c7",
-      "public_entry": "0x655c7",
-      "binary_offset": 321,
+      "sha256": "0fc61b75435f5716f438964013f93ff42058fc620c8692de2780441d268226fb",
+      "bytes": 48,
+      "raw_offset": "0x8abe8",
+      "loaded_address": "0x655e8",
+      "public_entry": "0x655e8",
+      "binary_offset": 354,
       "le_pointers": 1
     },
     {

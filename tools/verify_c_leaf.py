@@ -33683,3 +33683,8 @@ LEAF_CONTEXT_FIXUPS['release_initial_heap_block_'] = {21: ('free_', True)}
 
 LEAVES['extend_contiguous_heap_'] = (0x8ac18, 27)
 LEAF_CODE_SLICES['extend_contiguous_heap_'] = ('extend_contiguous_heap_', 0, 27, 27)
+
+FUNCTION_ADDRESSES['resize_data_segment_'] = 0x6b028
+LEAVES['resize_heap_growth_segment_'] = (0x8abc7, 33)
+LEAF_CODE_SLICES['resize_heap_growth_segment_'] = ('resize_heap_growth_segment_', 2, 35, 35)
+LEAF_CONTEXT_FIXUPS['resize_heap_growth_segment_'] = {3: ('resize_data_segment_', True)}
