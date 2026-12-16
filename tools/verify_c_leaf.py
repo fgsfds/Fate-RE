@@ -33835,3 +33835,13 @@ for _name, _raw, _public, _start, _end, _size in (
 
 LEAVES['derive_dos_handle_flags_'] = (0x86ae2, 18)
 LEAF_CODE_SLICES['derive_dos_handle_flags_'] = ('derive_dos_handle_flags_', 0, 18, 18)
+
+for _name, _raw, _start, _end in (
+    ('access_mode_readwrite_', 0x86afe, 5, 8),
+    ('access_mode_read_', 0x86b07, 12, 15),
+    ('access_mode_write_', 0x86b10, 20, 23),
+    ('access_mode_copy_', 0x86b1d, 23, 25),
+    ('access_mode_text_', 0x86b23, 25, 27),
+):
+    LEAVES[_name] = (_raw, _end - _start)
+    LEAF_CODE_SLICES[_name] = ('apply_dos_access_mode_', _start, _end, 27)

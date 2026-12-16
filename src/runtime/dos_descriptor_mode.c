@@ -402,3 +402,22 @@ void derive_dos_handle_flags(void)
     if (isatty((int)read_di()))
         put_dh(read_dh() | 0x20);
 }
+
+extern unsigned char read_dl(void);
+#pragma aux read_dl = value [dl] modify exact [];
+extern void put_dl(unsigned char);
+#pragma aux put_dl = parm [dl] modify exact [];
+/* Set the access and translation flags for the opened descriptor. */
+void apply_dos_access_mode(unsigned mode);
+#pragma aux apply_dos_access_mode parm [eax] modify exact [eax edx] aborts;
+void apply_dos_access_mode(unsigned mode)
+{
+    if (mode == 2)
+        put_dl(read_dl() | 3);
+    if (mode == 0)
+        put_dl(read_dl() | 1);
+    if (mode == 1)
+        put_dl(read_dl() | 2);
+    put_ax(read_dx());
+    put_al(read_al() | 0x40);
+}
