@@ -7150,6 +7150,14 @@ _split_assembly_c_slices('draw_text_character', ((0x16, 0x3a),), 'text_buffer',
                           {0x19: 0x30920a, 0x21: 0x96d05, 0x28: 0x96cf9,
                            0x2f: 0x96d09, 0x36: 0x96cfb})
 
+from verify_c_leaf import GRAPHICS_CLIP_LINE_SPANS
+_clip_targets = {0x5c: 0x30921a, 0x78: 0x30921c, 0x8a: 0x309218,
+                 0xa6: 0x309216, 0xd7: 0x30921a, 0xf5: 0x30921c,
+                 0x108: 0x309218, 0x126: 0x309216}
+_split_assembly_c_slices('clip_graphics_line',
+    tuple((target, target + length) for target, _, length in GRAPHICS_CLIP_LINE_SPANS),
+    'reconstructed', _clip_targets)
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

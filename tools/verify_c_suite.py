@@ -8280,6 +8280,15 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['stdrows'] = (
     ('select_text_row_font_', 2182), ('select_graphics_text_rows_', 2516), ('validate_graphics_text_mode_', 2739),
 )
 
+from verify_c_leaf import GRAPHICS_CLIP_LINE_SPANS
+GROUPS['gfxclip'] = (1413, GRAPHICS_CLIP_HELPERS)
+COMPILER_GROUP_PUBLIC_LAYOUTS['gfxclip'] = tuple(
+    (symbol, sum(LEAVES[s][1] for s in GRAPHICS_CLIP_HELPERS[:i]))
+    for i, symbol in enumerate(GRAPHICS_CLIP_HELPERS)
+) + (('reconstruct_graphics_line_clip_', 1080),)
+for _target, _compiler, _length in GRAPHICS_CLIP_LINE_SPANS:
+    OBJECT_NAMES[f'clip_line_span_{_target:x}_'] = 'gfxclip'
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

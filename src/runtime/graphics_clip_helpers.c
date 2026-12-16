@@ -369,3 +369,38 @@ void intersect_clip_edge(short *x, short *y, int other_x, int other_y, int edge)
     *bound_clip_y() = (short)clip_store_in_eax(result_y);
     *bound_clip_x() = (short)clip_store_in_eax(edge);
 }
+
+/* Clip both endpoints against the active rectangle. */
+unsigned short reconstruct_graphics_line_clip(short *x1, short *y1,
+                                             short *x2, short *y2)
+{
+    unsigned char first = graphics_point_outcode(*x1, *y1);
+    unsigned char second;
+
+classify_second:
+    second = graphics_point_outcode(*x2, *y2);
+compare_codes:
+    if ((first & second) || first == second)
+        return first & second;
+    if (first == 0) {
+        if (second & 1)
+            intersect_clip_edge(y2, x2, *y1, *x1, clip_top);
+        else if (second & 2)
+            intersect_clip_edge(y2, x2, *y1, *x1, clip_bottom);
+        else if (second & 4)
+            intersect_clip_edge(x2, y2, *x1, *y1, clip_right);
+        else if (second & 8)
+            intersect_clip_edge(x2, y2, *x1, *y1, clip_left);
+        goto classify_second;
+    }
+    if (first & 1)
+        intersect_clip_edge(y1, x1, *y2, *x2, clip_top);
+    else if (first & 2)
+        intersect_clip_edge(y1, x1, *y2, *x2, clip_bottom);
+    else if (first & 4)
+        intersect_clip_edge(x1, y1, *x2, *y2, clip_right);
+    else if (first & 8)
+        intersect_clip_edge(x1, y1, *x2, *y2, clip_left);
+    first = graphics_point_outcode(*x1, *y1);
+    goto compare_codes;
+}
