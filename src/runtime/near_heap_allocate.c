@@ -303,3 +303,21 @@ void split_heap_block(void)
     *(volatile unsigned long *)(from_bx() + 4UL) = allocation_from_di();
     finish_heap_split();
 }
+
+extern unsigned long retain_heap_source(unsigned long);
+#pragma aux retain_heap_source = "" parm [esi] value [esi] modify exact [esi];
+
+/* Unlink a free block consumed in full and advance the heap cursor. */
+void unlink_allocated_heap_block(void);
+#pragma aux unlink_allocated_heap_block modify exact [eax ebx esi edi] aborts;
+void unlink_allocated_heap_block(void)
+{
+    --*(volatile unsigned long *)(from_bx() + 28UL);
+    in_ax(retain_accumulator(from_si()));
+    allocation_in_di(retain_allocation_index(from_cx()));
+    in_si(retain_heap_source(*(const volatile unsigned long *)(from_si() + 4UL)));
+    *(volatile unsigned long *)(from_si() + 8UL) = allocation_from_di();
+    *(volatile unsigned long *)(allocation_from_di() + 4UL) = from_si();
+    *(volatile unsigned long *)(from_bx() + 12UL) = from_si();
+    in_si(from_ax());
+}
