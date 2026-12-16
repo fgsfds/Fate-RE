@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13927,
-  "unique_code_bytes": 356972,
+  "routines": 13928,
+  "unique_code_bytes": 356984,
   "le_pointers": 20637,
   "non_routine_code_spans": [
     {
@@ -136702,6 +136702,16 @@
       "loaded_address": "0x70857",
       "bytes": 9,
       "le_pointers": 1
+    },
+    {
+      "symbol": "graphics_legacy_bios_setup_",
+      "object": "vberet.obj",
+      "object_sha256": "adbd5ba5e9a7f2b2d21bbacdaca648e849c8f5f10a49c0f12467243fcd4975d5",
+      "sha256": "731e8481fcd637d0c549943574c467ed8cac2fee603a0d948c5248b01def89ce",
+      "raw_offset": "0x95e67",
+      "loaded_address": "0x70867",
+      "bytes": 12,
+      "le_pointers": 0
     },
     {
       "symbol": "graphics_bios_setup_0_",

@@ -34437,6 +34437,10 @@ for _index, (_target, _start, _end) in enumerate(LEGACY_BIOS_SPANS):
     LEAVES[_symbol] = (_target + 0x25600, _end - _start)
     LEAF_CODE_SLICES[_symbol] = ('detect_legacy_video_bios_', _start, _end, 64)
 
+# Reuse the BIOS register transfer and interrupt from the VBE retry.
+LEAVES['graphics_legacy_bios_setup_'] = (0x95e67, 12)
+LEAF_CODE_SLICES['graphics_legacy_bios_setup_'] = ('set_vbe_mode_retry_', 5, 17, 83)
+
 # VGA register probe. Port operations are inline, with C control flow.
 LEAF_CONTEXT_SHA256['probe_vga_registers_'] = '80a4d0cd001ef0c81ab567ab4154474c8e4e4f6814046d05178fbf118508bd6c'
 VGA_REGISTER_SPANS = (

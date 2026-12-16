@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3687,
-  "unique_code_bytes": 57667,
+  "routines": 3688,
+  "unique_code_bytes": 57655,
   "le_pointers": 1912,
   "non_routine_code_spans": [
     {
@@ -45539,18 +45539,6 @@
       "le_pointers": 0
     },
     {
-      "symbol": "set_extended_graphics_mode_bank_shift_retained_suffix_vbe_retry_retained_0_mode_check_retained_0_bios_setup_retained_0",
-      "source": "src/runtime/graphics_extended_mode.asm",
-      "binary": "graphics_extended_mode.bin",
-      "sha256": "8e08bf4bce9f4f1fba07d31b6f0aa28ae46a8403acf65ca718776af0a6b63888",
-      "bytes": 24,
-      "raw_offset": "0x95e60",
-      "loaded_address": "0x70860",
-      "public_entry": "0x70860",
-      "binary_offset": 284,
-      "le_pointers": 0
-    },
-    {
       "symbol": "set_extended_graphics_mode_bank_shift_retained_suffix_vbe_retry_retained_0_mode_check_retained_0_bios_setup_retained_suffix",
       "source": "src/runtime/graphics_extended_mode.asm",
       "binary": "graphics_extended_mode.bin",
@@ -45896,6 +45884,30 @@
       "loaded_address": "0x731c3",
       "public_entry": "0x731c3",
       "binary_offset": 753,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "set_extended_graphics_mode_bank_shift_retained_suffix_vbe_retry_retained_0_mode_check_retained_0_bios_setup_retained_0_legacy_bios_setup_retained_0",
+      "source": "src/runtime/graphics_extended_mode.asm",
+      "binary": "graphics_extended_mode.bin",
+      "sha256": "552a1db494771505bc92220a36fdda35603e702140e9e94ea5665b0e459416c0",
+      "bytes": 7,
+      "raw_offset": "0x95e60",
+      "loaded_address": "0x70860",
+      "public_entry": "0x70860",
+      "binary_offset": 284,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "set_extended_graphics_mode_bank_shift_retained_suffix_vbe_retry_retained_0_mode_check_retained_0_bios_setup_retained_0_legacy_bios_setup_retained_suffix",
+      "source": "src/runtime/graphics_extended_mode.asm",
+      "binary": "graphics_extended_mode.bin",
+      "sha256": "b85052cdf8361652398db8511a7696efc3e370a838174cf7843a9276adaaeacb",
+      "bytes": 5,
+      "raw_offset": "0x95e73",
+      "loaded_address": "0x70873",
+      "public_entry": "0x70873",
+      "binary_offset": 303,
       "le_pointers": 0
     }
   ]

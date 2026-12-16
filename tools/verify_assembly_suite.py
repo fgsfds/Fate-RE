@@ -7365,6 +7365,13 @@ for _target, _start, _size in _vga_register_spans:
 for _owner, _spans in _vga_splits.items():
     _split_assembly_c_slices(_owner, tuple(sorted(_spans)), 'vga_register')
 
+# The VBE retry supplies the same register transfer and BIOS interrupt.
+_legacy_setup_row = next(row for row in ROUTINES
+    if row[1] == 'runtime/graphics_extended_mode.asm'
+    and row[3] <= 0x70867 and 0x70873 <= row[3] + row[4])
+_split_assembly_c_slices(_legacy_setup_row[0],
+    ((0x70867 - _legacy_setup_row[3], 0x70873 - _legacy_setup_row[3]),), 'legacy_bios_setup')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

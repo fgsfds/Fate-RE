@@ -8366,6 +8366,9 @@ GROUPS['vberet'] = (83, ('vbe_retry_span_0_', 'vbe_retry_span_17_',
 OBJECT_NAMES.update(dict.fromkeys(GROUPS['vberet'][1], 'vberet'))
 COMPILER_GROUP_PUBLIC_LAYOUTS['vberet'] = (('set_vbe_mode_retry_', 0),)
 
+GROUPS['vberet'] = (83, GROUPS['vberet'][1] + ('graphics_legacy_bios_setup_',))
+OBJECT_NAMES['graphics_legacy_bios_setup_'] = 'vberet'
+
 GROUPS['modechk'] = (50, (
     *(f'mode_check_span_{i}_' for i in range(6)),
     *(f'mode_check_{part}_{i}_' for i in range(6) for part in ('mask', 'clear')),
