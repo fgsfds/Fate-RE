@@ -1184,3 +1184,4 @@ runtime/resize_page_preparation pageprep
 runtime/resize_limit_publication reslimit
 runtime/resize_failure resfail
 runtime/read_translation_loop readloop
+runtime/write_cursor_updates wrcopy

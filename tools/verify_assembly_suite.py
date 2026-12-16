@@ -7506,6 +7506,14 @@ _row = next(row for row in ROUTINES if row[1] == 'runtime/dos_break.asm'
 _split_assembly_c_slices(_row[0], ((0x6b08f - _row[3], 0x6b09f - _row[3]),),
                          'resize_error')
 
+_row = next(row for row in ROUTINES if row[1] == 'runtime/dos_write_and_convert.asm'
+            and row[3] <= 0x62be9 and 0x62bf9 <= row[3] + row[4])
+_split_assembly_c_slices(_row[0], (
+    (0x62be9 - _row[3], 0x62bed - _row[3]),
+    (0x62bf3 - _row[3], 0x62bf4 - _row[3]),
+    (0x62bf7 - _row[3], 0x62bf9 - _row[3]),
+), 'write_cursor')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
