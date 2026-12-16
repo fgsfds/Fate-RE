@@ -34454,6 +34454,23 @@ LEAF_CODE_SLICES['graphics_vbe_status_setup_'] = ('set_vbe_mode_retry_', 7, 21, 
 LEAVES['graphics_legacy_mode_compare_'] = (0x95e86, 8)
 LEAF_CODE_SLICES['graphics_legacy_mode_compare_'] = ('check_extended_mode_', 35, 43, 50)
 
+# Reuse compiler frames, segment setup and DOS result conversion.
+LEAF_CONTEXT_SHA256.update({
+    'filelength_': 'fa5c1c8310e8ed76a7b037c90d3031a62e06214ca406d3603bfa9a90175b7236',
+    'close_descriptor_': 'b20c59184cbb80416164b953ad2e5757c275e96329759beae79f84a79441c826',
+    'free_space_at_break_': '6ce2d8ec63cd61a61adb23cd24f64c348559bb691ca3e7b09865013ce153045d',
+})
+for _name, _raw, _public, _start, _end, _size in (
+    ('sbrk_entry_frame_', 0x90569, 'filelength_', 0, 7, 61),
+    ('heap_segment_limit_reuse_', 0x90609, 'free_space_at_break_', 47, 55, 78),
+    ('dos_resize_result_0_', 0x90673, 'close_descriptor_', 8, 16, 50),
+    ('dos_resize_result_1_', 0x90685, 'close_descriptor_', 8, 16, 50),
+    ('resize_entry_frame_', 0x90628, 'configure_other_text_font_', 0, 6, 234),
+    ('other_font_video_segment_', 0x968f1, 'configure_other_text_font_', 67, 74, 234),
+):
+    LEAVES[_name] = (_raw, _end - _start)
+    LEAF_CODE_SLICES[_name] = (_public, _start, _end, _size)
+
 # VGA register probe. Port operations are inline, with C control flow.
 LEAF_CONTEXT_SHA256['probe_vga_registers_'] = '80a4d0cd001ef0c81ab567ab4154474c8e4e4f6814046d05178fbf118508bd6c'
 VGA_REGISTER_SPANS = (

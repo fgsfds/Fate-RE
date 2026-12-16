@@ -17,7 +17,8 @@ ATTR_END = '<!-- code-attribution:end -->'
 # Graphics text row setup uses 28 inline BIOS instruction bytes.
 # The text cursor BIOS update adds six inline bytes.
 # The VGA probe refinement adds four inline bytes and BIOS reuse adds 18.
-INLINE_BYTES = 19256
+# DOS memory result conversion and heap limit check add 19 inline bytes.
+INLINE_BYTES = 19275
 UNATTRIBUTED_BYTES = 1388
 SWITCH_TABLE_BYTES = 24
 

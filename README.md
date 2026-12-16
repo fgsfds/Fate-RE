@@ -37,12 +37,12 @@ without that kit.
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 336,354 | 81.120% |
+| Compiler-generated instructions | 336,379 | 81.126% |
 | Compiler-generated switch table | 24 | 0.006% |
-| Inline assembly in C objects | 19,256 | 4.644% |
-| Standalone assembly, tables and alignment | 57,617 | 13.896% |
+| Inline assembly in C objects | 19,275 | 4.649% |
+| Standalone assembly, tables and alignment | 57,573 | 13.885% |
 | Unattributed tables and C bytes | 1,388 | 0.335% |
-| **Known assembly including inline assembly** | 76,873 | 18.540% |
+| **Known assembly including inline assembly** | 76,848 | 18.534% |
 <!-- code-attribution:end -->
 
 The bundled build uses the recovered Watcom 10.5 compiler. Its hash and version banner are verified. The original game compiler version remains unconfirmed. The optional Watcom 10.0a build requires a separate local installation. See [compiler recovery](docs/WATCOM-105-RECOVERY.md).
@@ -153,7 +153,7 @@ bytes across 13 routines unresolved, plus 1,097 non-routine bytes unattributed.
 It does not separately classify compiler-generated tables. This recovered
 marker attribution without changing the standalone assembly inventory.
 Treating all unattributed bytes as assembly gives a conservative remainder of
-78,261 bytes (18.874%) for the bundled build. With local Watcom 10.0a modules,
+78,236 bytes (18.868%) for the bundled build. With local Watcom 10.0a modules,
 the carried-forward estimate is 78,493 known assembly bytes (18.930%) and a
 conservative 79,769 bytes (19.238%), before the new video setup slices. It applies the three verified red/blue
 instruction slices in `nextpage_`, both existing `nextpage_` tails, the

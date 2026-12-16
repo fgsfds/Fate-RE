@@ -7386,6 +7386,18 @@ for _lo, _hi, _label in ((0x70827, 0x70835, 'vbe_status'),
                 and row[3] <= _lo and _hi <= row[3] + row[4])
     _split_assembly_c_slices(_row[0], ((_lo - _row[3], _hi - _row[3]),), _label)
 
+for _source, _lo, _hi, _label in (
+    ('runtime/dos_break.asm', 0x6af69, 0x6af70, 'sbrk_frame'),
+    ('runtime/dos_break.asm', 0x6b009, 0x6b011, 'heap_limit'),
+    ('runtime/dos_break.asm', 0x6b028, 0x6b02e, 'resize_frame'),
+    ('runtime/dos_break.asm', 0x6b073, 0x6b07b, 'resize_result_0'),
+    ('runtime/dos_break.asm', 0x6b085, 0x6b08d, 'resize_result_1'),
+    ('runtime/graphics_text_rows.asm', 0x712f1, 0x712f8, 'font_segment'),
+):
+    _row = next(row for row in ROUTINES if row[1] == _source
+                and row[3] <= _lo and _hi <= row[3] + row[4])
+    _split_assembly_c_slices(_row[0], ((_lo - _row[3], _hi - _row[3]),), _label)
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

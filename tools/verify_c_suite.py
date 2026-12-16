@@ -8400,6 +8400,20 @@ OBJECT_NAMES['graphics_vbe_status_setup_'] = 'vberet'
 GROUPS['modechk'] = (50, GROUPS['modechk'][1] + ('graphics_legacy_mode_compare_',))
 OBJECT_NAMES['graphics_legacy_mode_compare_'] = 'modechk'
 
+# Reused slices do not occupy additional space in the compiler object.
+COMPILER_GROUP_PUBLIC_LAYOUTS['heapul'] = tuple(
+    (symbol, sum(LEAVES[s][1] for s in GROUPS['heapul'][1][:i]))
+    for i, symbol in enumerate(GROUPS['heapul'][1])
+)
+
+for _object, _names in (
+    ('iomode', ('sbrk_entry_frame_', 'dos_resize_result_0_', 'dos_resize_result_1_')),
+    ('heapul', ('heap_segment_limit_reuse_',)),
+    ('stdrows', ('resize_entry_frame_', 'other_font_video_segment_')),
+):
+    GROUPS[_object] = (GROUPS[_object][0], GROUPS[_object][1] + _names)
+    OBJECT_NAMES.update(dict.fromkeys(_names, _object))
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
