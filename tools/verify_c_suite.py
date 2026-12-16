@@ -8456,6 +8456,8 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['capfour'] = (('capture_four_planes_', 0),)
 OBJECT_NAMES['prepare_planar_capture_'] = 'capprep'
 OBJECT_NAMES['capture_plane_'] = 'capplane'
 OBJECT_NAMES.update({f'capture_plane_part_{i}_': 'capplane' for i in range(4)})
+OBJECT_NAMES['capture_interleaved_planes_'] = 'capinter'
+OBJECT_NAMES.update({f'capture_interleaved_part_{i}_': 'capinter' for i in range(4)})
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

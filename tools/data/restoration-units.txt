@@ -1159,3 +1159,5 @@ runtime/graphics_capture_four capfour /4r /s /or /bt=dos
 runtime/graphics_capture_prepare capprep /4r /s /or /bt=dos
 
 runtime/graphics_capture_plane capplane /4r /s /or /bt=dos
+
+runtime/graphics_capture_interleaved capinter /4r /s /or /bt=dos

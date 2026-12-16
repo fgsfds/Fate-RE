@@ -34588,3 +34588,15 @@ LEAVES['capture_plane_part_2_'] = (0x97ab5, 19)
 LEAF_CODE_SLICES['capture_plane_part_2_'] = ('capture_plane_', 23, 42, 49)
 LEAVES['capture_plane_part_3_'] = (0x97aca, 3)
 LEAF_CODE_SLICES['capture_plane_part_3_'] = ('capture_plane_', 46, 49, 49)
+
+# Interleaved VGA capture retains the original loop branches and frame restores.
+LEAF_CONTEXT_SHA256['capture_interleaved_planes_'] = '75945f812466d68e19f60dc636178c34f7a8866bdf4fb95f5f81882c97785915'
+LEAF_CONTEXT_FIXUPS['capture_interleaved_planes_'] = {3: ('prepare_planar_capture_', True)}
+LEAVES['capture_interleaved_part_0_'] = (0x97a22, 9)
+LEAF_CODE_SLICES['capture_interleaved_part_0_'] = ('capture_interleaved_planes_', 0, 9, 70)
+LEAVES['capture_interleaved_part_1_'] = (0x97a2b, 39)
+LEAF_CODE_SLICES['capture_interleaved_part_1_'] = ('capture_interleaved_planes_', 11, 50, 70)
+LEAVES['capture_interleaved_part_2_'] = (0x97a56, 3)
+LEAF_CODE_SLICES['capture_interleaved_part_2_'] = ('capture_interleaved_planes_', 56, 59, 70)
+LEAVES['capture_interleaved_part_3_'] = (0x97a5b, 3)
+LEAF_CODE_SLICES['capture_interleaved_part_3_'] = ('capture_interleaved_planes_', 67, 70, 70)
