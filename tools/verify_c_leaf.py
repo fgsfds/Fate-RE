@@ -34199,3 +34199,23 @@ for _name, _target, _start, _size in (
         ('graphics_span_draw_return_', 0xad, 0xa2, 9)):
     LEAVES[_name] = (0x98bc4 + _target, _size)
     LEAF_CODE_SLICES[_name] = ('draw_graphics_span_', _start, _start + _size, 171)
+
+# Clipping and phase adjustment for patterned graphics lines.
+LEAF_CONTEXT_SHA256['draw_clipped_patterned_line_'] = '17cd4cfb13c3f5c285d13c9ffaba06ed65762cd847307ba9d7bb11b80da875b0'
+SMALL_MODEL_DATA_REFERENCES['draw_clipped_patterned_line_'] = {
+    0x1e: ('_line_pattern', bytes.fromhex('668b35')),
+    0x95: ('_drawing_color', bytes.fromhex('0fbf05')),
+}
+for _name, _target, _start, _size in (
+        ('clip_line_entry_', 0, 0, 10),
+        ('clip_line_local_', 0x10, 0x10, 5),
+        ('clip_line_call_', 0x1b, 0x1b, 15),
+        ('clip_line_pattern_guard_', 0x36, 0x38, 13),
+        ('clip_line_delta_x_', 0x45, 0x47, 19),
+        ('clip_line_delta_y_', 0x5a, 0x5a, 7),
+        ('clip_line_delta_abs_', 0x63, 0x65, 8),
+        ('clip_line_draw_args_', 0x7b, 0x86, 28),
+        ('clip_line_success_', 0x9c, 0xa7, 9),
+        ('clip_line_reject_', 0xa5, 0x2c, 6)):
+    LEAVES[_name] = (0x97264 + _target, _size)
+    LEAF_CODE_SLICES[_name] = ('draw_clipped_patterned_line_', _start, _start + _size, 176)

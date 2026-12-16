@@ -1117,3 +1117,5 @@ runtime/move_text_rows_frame txframe /4r /s /or /os /ms /r /bt=dos
 runtime/near_malloc nearmal /4r /s /or /os /ms /r /bt=dos
 runtime/graphics_cga_two_bit cgatwo /4r /s /or /os /bt=dos
 runtime/graphics_span gspan /4r /s /or /os /ms /r /bt=dos
+
+runtime/graphics_clip_wrapper gclipwr /4r /s /or /os /ms /r /bt=dos

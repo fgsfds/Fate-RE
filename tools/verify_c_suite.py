@@ -8336,6 +8336,13 @@ GROUPS['gspan'] = (171, ('graphics_span_entry_', 'graphics_span_device_', 'graph
 OBJECT_NAMES.update(dict.fromkeys(GROUPS['gspan'][1], 'gspan'))
 COMPILER_GROUP_PUBLIC_LAYOUTS['gspan'] = (('draw_graphics_span_', 0),)
 
+GROUPS['gclipwr'] = (176, ('clip_line_entry_', 'clip_line_local_', 'clip_line_call_',
+                            'clip_line_pattern_guard_', 'clip_line_delta_x_', 'clip_line_delta_y_',
+                            'clip_line_delta_abs_', 'clip_line_draw_args_', 'clip_line_success_',
+                            'clip_line_reject_'))
+OBJECT_NAMES.update(dict.fromkeys(GROUPS['gclipwr'][1], 'gclipwr'))
+COMPILER_GROUP_PUBLIC_LAYOUTS['gclipwr'] = (('draw_clipped_patterned_line_', 0),)
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

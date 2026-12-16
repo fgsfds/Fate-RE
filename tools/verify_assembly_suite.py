@@ -7247,6 +7247,11 @@ _split_assembly_c_slices('draw_graphics_span',
     'span', {20: 0x309212, 27: 0x96c80, 46: 0x96c94, 56: 0x3091f6,
              80: 0x96c97, 100: 0x96c99, 142: 0x3091f6, 163: 0x96c80, 169: 0x3091ec})
 
+_split_assembly_c_slices('draw_clipped_patterned_line',
+    ((0, 10), (0x10, 0x15), (0x1b, 0x2a), (0x36, 0x43), (0x45, 0x58),
+     (0x5a, 0x61), (0x63, 0x6b), (0x7b, 0x97), (0x9c, 0xa5), (0xa5, 0xab)),
+    'clip', {30: 0x96c9b, 138: 0x96c80})
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
