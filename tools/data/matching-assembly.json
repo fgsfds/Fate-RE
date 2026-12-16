@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3666,
-  "unique_code_bytes": 57875,
-  "le_pointers": 1919,
+  "routines": 3667,
+  "unique_code_bytes": 57866,
+  "le_pointers": 1918,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -44615,18 +44615,6 @@
       "le_pointers": 0
     },
     {
-      "symbol": "scroll_text_retained_0_save_registers_retained_suffix",
-      "source": "src/runtime/graphics_text_scroll.asm",
-      "binary": "graphics_text_scroll.bin",
-      "sha256": "b731c77edbc53056600e646d529f28810353a7faa882db72dae32ffffb09ddec",
-      "bytes": 41,
-      "raw_offset": "0x94bd3",
-      "loaded_address": "0x6f5d3",
-      "public_entry": "0x6f5d3",
-      "binary_offset": 295,
-      "le_pointers": 3
-    },
-    {
       "symbol": "scroll_text_retained_1c1_restore_registers_retained_0",
       "source": "src/runtime/graphics_text_scroll.asm",
       "binary": "graphics_text_scroll.bin",
@@ -45645,6 +45633,30 @@
       "public_entry": "0x7310d",
       "binary_offset": 571,
       "le_pointers": 0
+    },
+    {
+      "symbol": "scroll_text_retained_0_save_registers_retained_suffix_entry_test_retained_0",
+      "source": "src/runtime/graphics_text_scroll.asm",
+      "binary": "graphics_text_scroll.bin",
+      "sha256": "bd25d9eaf44a45776d3b451adf7a8dd8a3f4923fc1558e3c9ca84b18efb9ec7b",
+      "bytes": 6,
+      "raw_offset": "0x94bd3",
+      "loaded_address": "0x6f5d3",
+      "public_entry": "0x6f5d3",
+      "binary_offset": 295,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "scroll_text_retained_0_save_registers_retained_suffix_entry_test_retained_suffix",
+      "source": "src/runtime/graphics_text_scroll.asm",
+      "binary": "graphics_text_scroll.bin",
+      "sha256": "b5358f689f78d0d05574b603e999d717b33e1eb0e275ee4eefe2354eff444f57",
+      "bytes": 26,
+      "raw_offset": "0x94be2",
+      "loaded_address": "0x6f5e2",
+      "public_entry": "0x6f5e2",
+      "binary_offset": 310,
+      "le_pointers": 2
     }
   ]
 }

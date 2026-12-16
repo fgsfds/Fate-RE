@@ -34054,6 +34054,13 @@ for _name, _raw, _start, _end in (
     LEAVES[_name] = (_raw, _end - _start)
     LEAF_CODE_SLICES[_name] = ('scroll_text_window_', _start, _end, 421)
 
+# Reuse the scroll entry direction and graphics-mode test.
+for _name, _raw, _start, _end in (
+        ('scroll_window_direction_', 0x94bd9, 8, 10),
+        ('scroll_window_graphics_test_', 0x94bdb, 0x1d, 0x24)):
+    LEAVES[_name] = (_raw, _end - _start)
+    LEAF_CODE_SLICES[_name] = ('scroll_text_window_', _start, _end, 421)
+
 # The counted text draft currently matches only these instruction spans.
 LEAF_CONTEXT_SHA256['write_text_window_'] = '5e03ac842f34159b001548475fd212beba6714f3778b786aa38a44a1ac20fcba'
 for _name, _raw, _start, _end in (

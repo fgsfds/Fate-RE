@@ -8234,6 +8234,7 @@ OBJECT_NAMES['prepare_text_row_copy_'] = 'txtscrl'
 OBJECT_NAMES['scale_text_row_stride_'] = 'txtscrl'
 OBJECT_NAMES.update(dict.fromkeys(('load_text_row_copy_', 'advance_text_row_copy_'), 'txtscrl'))
 OBJECT_NAMES.update(dict.fromkeys(('scroll_window_save_registers_', 'scroll_window_restore_registers_'), 'txtscrl'))
+OBJECT_NAMES.update(dict.fromkeys(('scroll_window_direction_', 'scroll_window_graphics_test_'), 'txtscrl'))
 GROUPS['txtscrl'] = (921, ())
 COMPILER_GROUP_PUBLIC_LAYOUTS['txtscrl'] = (
     ('scroll_height_size_', 0), ('scroll_width_size_', 19), ('scroll_scale_count_', 36),

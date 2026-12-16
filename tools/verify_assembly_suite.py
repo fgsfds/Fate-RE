@@ -7322,6 +7322,9 @@ for _target in _bios_setup_spans:
 for _owner, _spans in _bios_splits.items():
     _split_assembly_c_slices(_owner, tuple(sorted(_spans)), 'bios_setup')
 
+_split_assembly_c_slices('scroll_text_retained_0_save_registers_retained_suffix',
+    ((6, 8), (8, 15)), 'entry_test', {10: 0x96c65})
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
