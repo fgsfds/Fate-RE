@@ -64,6 +64,8 @@ def instructions(row, markers):
         inline_by_symbol = {
             'prepare_planar_capture_': ((0, 8), (15, 16)),
             'planar_finish_part_1_': ((2, 10), (12, 19)),
+            'planar_whole_part_0_': ((0, 4),),
+            'planar_whole_part_1_': ((0, 6),),
             'capture_interleaved_part_0_': ((0, 2), (7, 9)),
             'capture_interleaved_part_1_': ((0, 11), (14, 23), (26, 28), (30, 35), (36, 39)),
             'capture_interleaved_part_3_': ((0, 2),),

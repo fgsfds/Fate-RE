@@ -34607,3 +34607,10 @@ LEAVES['planar_finish_part_0_'] = (0x97b27, 3)
 LEAF_CODE_SLICES['planar_finish_part_0_'] = ('finish_planar_span_', 0, 3, 25)
 LEAVES['planar_finish_part_1_'] = (0x97b2a, 20)
 LEAF_CODE_SLICES['planar_finish_part_1_'] = ('finish_planar_span_', 5, 25, 25)
+
+# Whole-byte planar setup preserves the original conditional branch.
+LEAF_CONTEXT_SHA256['prepare_planar_whole_'] = '5ac8d3431cc6320c25985a0cea83aa7d53602db580d503364ac79df912c7bf40'
+LEAVES['planar_whole_part_0_'] = (0x97afb, 10)
+LEAF_CODE_SLICES['planar_whole_part_0_'] = ('prepare_planar_whole_', 0, 10, 21)
+LEAVES['planar_whole_part_1_'] = (0x97b07, 6)
+LEAF_CODE_SLICES['planar_whole_part_1_'] = ('prepare_planar_whole_', 14, 20, 21)

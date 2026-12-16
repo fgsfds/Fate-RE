@@ -8456,6 +8456,8 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['capfour'] = (('capture_four_planes_', 0),)
 OBJECT_NAMES['prepare_planar_capture_'] = 'capprep'
 OBJECT_NAMES['capture_plane_'] = 'capplane'
 OBJECT_NAMES.update({f'capture_plane_part_{i}_': 'capplane' for i in range(4)})
+OBJECT_NAMES['prepare_planar_whole_'] = 'planwhol'
+OBJECT_NAMES.update({f'planar_whole_part_{i}_': 'planwhol' for i in range(2)})
 OBJECT_NAMES['finish_planar_span_'] = 'planfin'
 OBJECT_NAMES.update({f'planar_finish_part_{i}_': 'planfin' for i in range(2)})
 OBJECT_NAMES['capture_interleaved_planes_'] = 'capinter'
