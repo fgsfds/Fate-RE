@@ -987,6 +987,9 @@ OBJECT_NAMES.update({name: 'inpcurs' for name in (
     'input_cursor_mouse_packet_loads_',
     'input_cursor_forward_delta_',
     'input_cursor_strafe_commit_',
+    'input_cursor_strafe_delta_adjust_',
+    'input_cursor_map_x_negate_',
+    'input_cursor_map_x_negate_strafe_',
 )})
 PLANAR_PIXEL_ADDRESSES = ('address_planar_pixel_320_', 'address_planar_pixel_640_', 'address_two_plane_pixel_')
 OBJECT_NAMES.update(dict.fromkeys(PLANAR_PIXEL_ADDRESSES, 'plan320'))

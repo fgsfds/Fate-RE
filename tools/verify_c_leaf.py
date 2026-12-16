@@ -33510,6 +33510,15 @@ LEAF_CODE_SLICES['input_cursor_forward_delta_'] = (
 LEAVES['input_cursor_strafe_commit_'] = (0x52e8f, 12)
 LEAF_CODE_SLICES['input_cursor_strafe_commit_'] = (
     'collect_input_cursor_context_', 0x381, 0x38d, 2412)
+LEAVES['input_cursor_strafe_delta_adjust_'] = (0x531a2, 10)
+LEAF_CODE_SLICES['input_cursor_strafe_delta_adjust_'] = (
+    'collect_input_cursor_context_', 0x6c4, 0x6ce, 2412)
+LEAVES['input_cursor_map_x_negate_'] = (0x531ac, 9)
+LEAF_CODE_SLICES['input_cursor_map_x_negate_'] = (
+    'collect_input_cursor_context_', 0x6d0, 0x6d9, 2412)
+LEAVES['input_cursor_map_x_negate_strafe_'] = (0x531c2, 9)
+LEAF_CODE_SLICES['input_cursor_map_x_negate_strafe_'] = (
+    'collect_input_cursor_context_', 0x6ea, 0x6f3, 2412)
 
 
 if __name__ == '__main__':

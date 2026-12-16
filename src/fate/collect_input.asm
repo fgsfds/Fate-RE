@@ -313,20 +313,15 @@ section .retained_5 align=1 vstart=0x2dafe follows=.retained_4
 
 section .retained_6 align=1 vstart=0x2db9f follows=.retained_5
     movsx ebx, bx
-    mov ecx, ebx
-    sar ecx, 3
-    sub ebx, ecx
-    movsx esi, bx
-    movsx ecx, word [map_x]
-    neg esi
+    times 10 db 0 ; C input_cursor_strafe_delta_adjust_
+    times 9 db 0 ; C input_cursor_map_x_negate_
     cmp ecx, esi
     jg short .loc_6a1
     mov ecx, esi
     movsx ebx, bx
     cmp ecx, ebx
     jge short .loc_6b7
-    movsx ecx, word [map_x]
-    neg ebx
+    times 9 db 0 ; C input_cursor_map_x_negate_strafe_
     cmp ecx, ebx
     jle short .loc_6b7
     mov ebx, ecx

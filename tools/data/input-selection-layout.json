@@ -3303,14 +3303,26 @@
       }
     },
     {
-      "symbol": "input_selection_retained_6",
+      "symbol": "input_selection_retained_6_retained_0",
       "address": 187295,
-      "size": 62,
+      "size": 3,
       "binary_offset": 425,
+      "fixups": {}
+    },
+    {
+      "symbol": "input_selection_retained_6_retained_16",
+      "address": 187317,
+      "size": 13,
+      "binary_offset": 447,
+      "fixups": {}
+    },
+    {
+      "symbol": "input_selection_retained_6_retained_2c",
+      "address": 187339,
+      "size": 18,
+      "binary_offset": 469,
       "fixups": {
-        "16": 535536,
-        "38": 535536,
-        "53": 535536
+        "9": 535536
       }
     },
     {
