@@ -81,19 +81,25 @@ def main():
     parser.add_argument('reference', type=Path)
     parser.add_argument('object', type=Path)
     parser.add_argument('--frame', action='store_true', help='Check the alternate entry-frame draft')
+    parser.add_argument('--frame-object', type=Path, help='Also check an alternate entry-frame object')
     args = parser.parse_args()
     image = args.reference.read_bytes()
     if hashlib.sha256(image).hexdigest() != TARGET_SHA256:
         raise ValueError('Unknown reference executable')
     code = bind_object(args.object.read_bytes(), frame=args.frame)
+    candidates = [code]
+    if args.frame_object:
+        candidates.append(bind_object(args.frame_object.read_bytes(), frame=True))
     cases = [(mode, page, columns, source, destination, step, count, first, last)
              for mode, page, columns in ((7, 0, 80), (3, 1, 80), (3, 2, 40))
              for source, destination, step, count in ((2, 3, 1, 3), (6, 5, -1, 3),
                                                        (0, 1, 1, 0), (5, 2, 2, 2))
              for first, last in ((0, 0), (1, 7), (0, columns-1))]
     for case in cases:
-        assert run(image, code, 0x6f8c7, case) == run(image, code, BASE, case), case
-    print(f'PASS: {len(cases)} segmented text-row cases')
+        expected = run(image, code, 0x6f8c7, case)
+        for candidate in candidates:
+            assert expected == run(image, candidate, BASE, case), case
+    print(f'PASS: {len(cases)} segmented text-row cases, {len(candidates)} drafts')
 
 
 if __name__ == '__main__':

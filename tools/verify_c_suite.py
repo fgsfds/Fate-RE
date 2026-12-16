@@ -8320,6 +8320,9 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['txtrows'] = (('move_text_rows_', 0),)
 GROUPS['txframe'] = (229, ('move_text_rows_frame_save_',))
 OBJECT_NAMES['move_text_rows_frame_save_'] = 'txframe'
 COMPILER_GROUP_PUBLIC_LAYOUTS['txframe'] = (('move_text_rows_frame_', 0),)
+GROUPS['nearmal'] = (191, ('near_allocate_save_registers_',))
+OBJECT_NAMES['near_allocate_save_registers_'] = 'nearmal'
+COMPILER_GROUP_PUBLIC_LAYOUTS['nearmal'] = (('near_allocate_', 0),)
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

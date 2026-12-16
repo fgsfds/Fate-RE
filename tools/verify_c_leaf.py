@@ -34126,3 +34126,20 @@ SMALL_MODEL_DATA_REFERENCES['move_text_rows_frame_'] = {
 }
 LEAVES['move_text_rows_frame_save_'] = (0x94ec7, 12)
 LEAF_CODE_SLICES['move_text_rows_frame_save_'] = ('move_text_rows_frame_', 0, 12, 229)
+
+# The allocator draft preserves the same first five general registers.
+FUNCTION_ADDRESSES['expand_dgroup_'] = 0x65535
+FUNCTION_ADDRESSES['request_more_heap_'] = 0x656f0
+LEAF_CONTEXT_SHA256['near_allocate_'] = '500f8448e36c2cc056ededa26ccaf6984bc49b11bef77b786f5c92978c344013'
+SMALL_MODEL_DATA_REFERENCES['near_allocate_'] = {
+    0x32: ('_largest_prior_free_block', bytes.fromhex('3b3d')),
+    0x3a: ('_near_heap_rover', bytes.fromhex('8b0d')),
+    0x48: ('_largest_prior_free_block', bytes.fromhex('890d')),
+    0x4e: ('_near_heap_head', bytes.fromhex('8b0d')),
+    0x58: ('_near_heap_rover', bytes.fromhex('890d')),
+    0x71: ('_near_heap_clean', bytes.fromhex('c605')),
+    0x7d: ('_largest_prior_free_block', bytes.fromhex('3b05')),
+    0x84: ('_largest_prior_free_block', bytes.fromhex('a3')),
+}
+LEAVES['near_allocate_save_registers_'] = (0x8686d, 5)
+LEAF_CODE_SLICES['near_allocate_save_registers_'] = ('near_allocate_', 0, 5, 191)

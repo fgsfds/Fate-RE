@@ -7236,6 +7236,7 @@ _split_assembly_c_slices('set_banked_graphics_mode',
 
 _split_assembly_c_slices('move_text_rows_prefix_text_buffer_retained_0',
                          ((0, 12),), 'entry_frame')
+_split_assembly_c_slices('malloc__heap_retained_0', ((0, 5),), 'register_saves')
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
