@@ -444,3 +444,29 @@ check:
 done:
     ;
 }
+
+extern void save_heap_link(void);
+#pragma aux save_heap_link = "push ebx" modify exact [];
+extern void restore_heap_link(void);
+#pragma aux restore_heap_link = "pop ebx" modify exact [ebx];
+extern void resume_free_scan(void);
+#pragma aux resume_free_scan = "db 0ebh,7ch" /* marker-rel8 +12,+13 */ modify exact [] aborts;
+
+/* Coalesce the following free block, then remove its list node. */
+void merge_next_free_block(unsigned long size, unsigned long next);
+#pragma aux merge_next_free_block parm [eax] [edi] modify exact [eax ebx edi] aborts;
+void merge_next_free_block(unsigned long size, unsigned long next)
+{
+    if (next == *(const volatile unsigned long *)(from_bx() + 12UL))
+        *(volatile unsigned long *)(from_bx() + 12UL) = from_si();
+    size = retain_accumulator(size + *(const volatile unsigned long *)next);
+    *(volatile unsigned long *)from_si() = size;
+    save_heap_link();
+    in_bx(*(const volatile unsigned long *)(next + 4UL));
+    allocation_in_di(retain_allocation_index(*(const volatile unsigned long *)(next + 8UL)));
+    *(volatile unsigned long *)(from_bx() + 8UL) = allocation_from_di();
+    *(volatile unsigned long *)(allocation_from_di() + 4UL) = from_bx();
+    restore_heap_link();
+    --*(volatile unsigned long *)(from_bx() + 28UL);
+    resume_free_scan();
+}
