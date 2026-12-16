@@ -8,6 +8,40 @@ from compare_exe import TARGET_SHA256
 ROOT = Path(__file__).resolve().parents[1]
 START = '<!-- restoration-coverage:start -->'
 END = '<!-- restoration-coverage:end -->'
+ATTR_START = '<!-- code-attribution:start -->'
+ATTR_END = '<!-- code-attribution:end -->'
+# Carried from the bundled compiler marker audit. Update these when a new
+# marker audit changes the split; ordinary C-only spans do not change it.
+INLINE_BYTES = 18900
+UNATTRIBUTED_BYTES = 1388
+
+
+def attribution_text(c_bytes, asm_bytes, inline=INLINE_BYTES, unknown=UNATTRIBUTED_BYTES):
+    total = c_bytes + asm_bytes
+    compiler = c_bytes - inline - unknown
+    if total != 414639 or min(compiler, inline, unknown, asm_bytes) < 0:
+        raise ValueError('Invalid CODE attribution')
+    rows = (
+        ('Compiler-generated instructions', compiler),
+        ('Inline assembly in C objects', inline),
+        ('Standalone assembly, tables and alignment', asm_bytes),
+        ('Unattributed tables and C bytes', unknown),
+        ('**Known assembly including inline assembly**', asm_bytes + inline),
+    )
+    return '\n'.join((ATTR_START,
+        '| CODE attribution (bundled 10.5) | Bytes | Percent |',
+        '| --- | ---: | ---: |',
+        *(f'| {name} | {n:,} | {100*n/total:.3f}% |' for name, n in rows),
+        ATTR_END))
+
+
+def update_attribution(text, generated):
+    if text.count(ATTR_START) != 1 or text.count(ATTR_END) != 1:
+        raise ValueError('Expected one attribution block')
+    start, end = text.index(ATTR_START), text.index(ATTR_END)
+    if end < start:
+        raise ValueError('Invalid attribution block')
+    return text[:start] + generated + text[end + len(ATTR_END):]
 
 
 def coverage_text(directory=ROOT / 'tools/data'):
@@ -52,13 +86,19 @@ def main():
     mode.add_argument('--check', action='store_true')
     mode.add_argument('--write', action='store_true')
     args = parser.parse_args()
-    path = ROOT / 'docs/RECONSTRUCTION.md'
-    text = path.read_text(encoding='utf-8')
-    result = update_document(text, coverage_text())
-    if args.write:
-        path.write_text(result, encoding='utf-8', newline='\n')
-    elif result != text:
-        parser.exit(1, 'Coverage overview is stale; run python tools/restoration_coverage.py --write\n')
+    inventory = ROOT / 'tools/data'
+    c = json.loads((inventory / 'matching-routines.json').read_text(encoding='utf-8'))
+    asm = json.loads((inventory / 'matching-assembly.json').read_text(encoding='utf-8'))
+    attribution = attribution_text(c['unique_code_bytes'], asm['unique_code_bytes'])
+    for path in (ROOT / 'docs/RECONSTRUCTION.md', ROOT / 'README.md',
+                 ROOT / 'docs/C-RESTORATION-PROGRESS.md'):
+        text = path.read_text(encoding='utf-8')
+        result = (update_document(text, coverage_text()) if path.name == 'RECONSTRUCTION.md'
+                  else update_attribution(text, attribution))
+        if args.write:
+            path.write_text(result, encoding='utf-8', newline='\n')
+        elif result != text:
+            parser.exit(1, f'{path.name} is stale; run python tools/restoration_coverage.py --write\n')
     print('PASS: coverage overview matches inventories')
 
 

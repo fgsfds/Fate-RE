@@ -5,7 +5,8 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from compare_exe import TARGET_SHA256
-from restoration_coverage import START, END, coverage_text, update_document
+from restoration_coverage import (START, END, ATTR_START, ATTR_END, attribution_text,
+                                  coverage_text, update_document, update_attribution)
 
 
 class CoverageRendering(unittest.TestCase):
@@ -61,6 +62,17 @@ class CoverageRendering(unittest.TestCase):
                      START + END + END, END + START):
             with self.subTest(text=text), self.assertRaises(ValueError):
                 update_document(text, 'replacement')
+
+    def test_attribution_balances_and_replaces_only_its_block(self):
+        block = attribution_text(353193, 61446)
+        self.assertIn('| 332,905 | 80.288% |', block)
+        self.assertIn('| 80,346 | 19.377% |', block)
+        original = 'before\n' + ATTR_START + '\nstale\n' + ATTR_END + '\nafter'
+        self.assertEqual(update_attribution(original, block), 'before\n' + block + '\nafter')
+        with self.assertRaisesRegex(ValueError, 'Invalid CODE attribution'):
+            attribution_text(353193, 61445)
+        with self.assertRaisesRegex(ValueError, 'Expected one attribution block'):
+            update_attribution(original + ATTR_START, block)
 
 
 if __name__ == '__main__':
