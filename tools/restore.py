@@ -115,6 +115,7 @@ def routine_context(selector):
     by_assembly = selector.lower().endswith('.asm')
     mixed = mixed_routine(selector_stem if by_assembly else selector)
     assembly_scope = None
+    split_bounds = None
     if by_assembly:
         # A planner source can own scattered remnants, including several different
         # routines. Use the final physical inventory after C overlaps are removed.
@@ -139,15 +140,37 @@ def routine_context(selector):
         assembly = [row for row in ROUTINES + NON_ROUTINE_UNITS
                     if row[0].rstrip('_') == selector.rstrip('_')
                     or mixed and row[0] in mixed['assembly_symbols']]
+        if not assembly:
+            # Split owners retain their original name as the prefix of each
+            # generated fragment. Resolve those fragments for context queries.
+            prefix = selector.rstrip('_') + '_'
+            assembly = [row for row in ROUTINES
+                        if row[0].startswith(prefix)
+                        and ('_retained_' in row[0][len(prefix)-1:]
+                             or '_c_' in row[0][len(prefix)-1:])]
+            if assembly:
+                split_bounds = (min(row[3] for row in assembly) + 0x25600,
+                                max(row[3] + row[4] for row in assembly) + 0x25600)
+                inventory = json.loads((TOOLS / 'data/matching-assembly.json').read_bytes())
+                retained = {row['symbol'] for row in inventory['spans']}
+                assembly = [row for row in assembly if row[0] in retained]
         try:
             units = resolve_units(selector)
         except ValueError:
             if not assembly:
                 raise
-            units = []
+            if split_bounds:
+                related = {row['object'] for row in registrations().values()
+                           if split_bounds[0] <= row['raw_offset']
+                           and row['raw_offset'] + row['bytes'] <= split_bounds[1]}
+                units = select_units(load_units(), sorted(related)) if related else []
+            else:
+                units = []
     names = {unit.name for unit in units}
     registered = registrations()
-    entries = [(symbol, row) for symbol, row in registered.items() if row['object'] in names]
+    entries = [(symbol, row) for symbol, row in registered.items() if row['object'] in names
+               and (not split_bounds or split_bounds[0] <= row['raw_offset']
+                    and row['raw_offset'] + row['bytes'] <= split_bounds[1])]
     wanted = selector_stem + '_'
     entries.sort(key=lambda item: (item[0] != wanted, item[1]['raw_offset']))
     attempts_path = ROOT / 'docs/C-RESTORATION-ATTEMPTS.md'

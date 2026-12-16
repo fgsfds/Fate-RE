@@ -27,5 +27,23 @@ class RestoreContextDependencies(unittest.TestCase):
                          'map_video_memory')
 
 
+    def test_split_assembly_owner_includes_related_compiler_units(self):
+        try:
+            import capstone
+        except ImportError:
+            self.skipTest('full validation supplies the pinned Capstone dependency')
+        env = dict(os.environ, PYTHONPATH=str(Path(capstone.__file__).resolve().parent.parent))
+        result = subprocess.run(
+            [sys.executable, str(ROOT / 'tools' / 'restore.py'), 'context',
+             'move_text_rows_prefix'],
+            cwd=ROOT, env=env, capture_output=True, text=True, check=False)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        context = json.loads(result.stdout)
+        self.assertTrue(context['assembly'])
+        self.assertTrue(all('_retained_' in row['symbol'] for row in context['assembly']))
+        self.assertIn('txtscrl.obj', {unit['object'] for unit in context['units']})
+        self.assertIn('prepare_text_row_addresses_', {row['symbol'] for row in context['routines']})
+
+
 if __name__ == '__main__':
     unittest.main()
