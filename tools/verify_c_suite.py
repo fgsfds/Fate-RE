@@ -8472,6 +8472,9 @@ OBJECT_NAMES.update({f'capture_interleaved_part_{i}_': 'capinter' for i in range
 OBJECT_NAMES['select_crtc_bank_'] = 'crtcsel'
 OBJECT_NAMES.update({f'crtc_bank_part_{i}_': 'crtcsel' for i in range(3)})
 
+OBJECT_NAMES['fill_dwords_'] = 'filldw'
+OBJECT_NAMES.update({f'fill_dwords_part_{i}_': 'filldw' for i in range(18)})
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

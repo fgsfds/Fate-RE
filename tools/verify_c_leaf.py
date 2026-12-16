@@ -34670,3 +34670,10 @@ for _i, _raw, _start, _end in ((0, 0x9806c, 0x24, 0x26),
     _symbol = f'crtc_bank_part_{_i}_'
     LEAVES[_symbol] = (_raw, _end - _start)
     LEAF_CODE_SLICES[_symbol] = ('select_crtc_bank_', _start, _end, 0x3a)
+
+# Compiler-generated stores in the aligned dword fill blocks and tail.
+LEAF_CONTEXT_SHA256['fill_dwords_'] = '51c3d9d86a6dbb1fd624036aa147afe3c1ccde77371b3b865926e14ac93b1e22'
+for _i, (_address, _start, _end) in enumerate([(405019, 4, 6), (405023, 9, 11), (405028, 8, 9), (405040, 21, 26), (405045, 8, 9), (405046, 26, 32), (405057, 32, 38), (405063, 8, 9), (405064, 38, 41), (405067, 44, 47), (405081, 57, 65), (405089, 68, 71), (405101, 79, 81), (405106, 8, 9), (405109, 79, 81), (405114, 8, 9), (405117, 79, 81), (405122, 86, 87)]):
+    _symbol = f'fill_dwords_part_{_i}_'
+    LEAVES[_symbol] = (_address + 0x25600, _end - _start)
+    LEAF_CODE_SLICES[_symbol] = ('fill_dwords_', _start, _end, 0x57)
