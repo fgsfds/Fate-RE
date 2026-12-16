@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13912,
-  "unique_code_bytes": 356843,
+  "routines": 13920,
+  "unique_code_bytes": 356904,
   "le_pointers": 20637,
   "non_routine_code_spans": [
     {
@@ -138161,6 +138161,86 @@
       "raw_offset": "0x98715",
       "loaded_address": "0x73115",
       "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "vga_register_span_0_",
+      "object": "vgareg.obj",
+      "object_sha256": "cc7b0be79f072aeb28ecd96762de4ecb407c5af2b26be8f43632590dbe1ada7c",
+      "sha256": "0409365d80656ef3f1fb0845fcf87c1a1b5f4622f89ea05f9abc3d2bb77979f5",
+      "raw_offset": "0x98736",
+      "loaded_address": "0x73136",
+      "bytes": 12,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "vga_register_span_1_",
+      "object": "vgareg.obj",
+      "object_sha256": "cc7b0be79f072aeb28ecd96762de4ecb407c5af2b26be8f43632590dbe1ada7c",
+      "sha256": "a5f475d10bdfc70752ac58d117582540bcd0c445c9c050516e5977b434c369a5",
+      "raw_offset": "0x98754",
+      "loaded_address": "0x73154",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "vga_register_span_2_",
+      "object": "vgareg.obj",
+      "object_sha256": "cc7b0be79f072aeb28ecd96762de4ecb407c5af2b26be8f43632590dbe1ada7c",
+      "sha256": "447b4921985eb20305d7b59f7ce08fefea7a04038b6c6f7573d107781953b73b",
+      "raw_offset": "0x9875e",
+      "loaded_address": "0x7315e",
+      "bytes": 10,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "vga_register_span_3_",
+      "object": "vgareg.obj",
+      "object_sha256": "cc7b0be79f072aeb28ecd96762de4ecb407c5af2b26be8f43632590dbe1ada7c",
+      "sha256": "812320d84d7545420381fc79962be380f800bf6df5d00cb026f8cd77d9fabb9f",
+      "raw_offset": "0x9876c",
+      "loaded_address": "0x7316c",
+      "bytes": 7,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "vga_register_span_4_",
+      "object": "vgareg.obj",
+      "object_sha256": "cc7b0be79f072aeb28ecd96762de4ecb407c5af2b26be8f43632590dbe1ada7c",
+      "sha256": "f869aad8c27e48524082bf7c81af78b6322475d5513500ee2e4c45a4a1b0cb42",
+      "raw_offset": "0x98777",
+      "loaded_address": "0x73177",
+      "bytes": 9,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "vga_register_span_5_",
+      "object": "vgareg.obj",
+      "object_sha256": "cc7b0be79f072aeb28ecd96762de4ecb407c5af2b26be8f43632590dbe1ada7c",
+      "sha256": "cd1aa9c86325222cb7a014c60b151668125382ebfa0506517b36af8f1092f36b",
+      "raw_offset": "0x98784",
+      "loaded_address": "0x73184",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "vga_register_span_6_",
+      "object": "vgareg.obj",
+      "object_sha256": "cc7b0be79f072aeb28ecd96762de4ecb407c5af2b26be8f43632590dbe1ada7c",
+      "sha256": "d2ec1012a55b19385c5644de85837b6034bb497891fa5caa51d21a0328ab896e",
+      "raw_offset": "0x98798",
+      "loaded_address": "0x73198",
+      "bytes": 9,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "vga_register_span_7_",
+      "object": "vgareg.obj",
+      "object_sha256": "cc7b0be79f072aeb28ecd96762de4ecb407c5af2b26be8f43632590dbe1ada7c",
+      "sha256": "d7145f8f94e565077b4623bfce2ee12d8cf13d00133a3d8633094ba2e8a10bda",
+      "raw_offset": "0x987a5",
+      "loaded_address": "0x731a5",
+      "bytes": 4,
       "le_pointers": 0
     },
     {

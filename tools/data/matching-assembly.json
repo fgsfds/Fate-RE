@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3674,
-  "unique_code_bytes": 57796,
+  "routines": 3682,
+  "unique_code_bytes": 57735,
   "le_pointers": 1912,
   "non_routine_code_spans": [
     {
@@ -45731,15 +45731,111 @@
       "le_pointers": 0
     },
     {
-      "symbol": "probe_video_adapter_bios_setup_retained_suffix_legacy_bios_retained_suffix",
+      "symbol": "probe_video_adapter_bios_setup_retained_suffix_legacy_bios_retained_suffix_vga_register_retained_0",
       "source": "src/runtime/graphics_adapter_probe.asm",
       "binary": "graphics_adapter_probe.bin",
-      "sha256": "80a1f6b5e32cc4257f4a19569a29bb1340e70396f9c9bbf8efd625a83e43eab2",
-      "bytes": 336,
+      "sha256": "655538655fa77cfde53d3946717dcb3d101a661f73c00568ff48a2187fdb178f",
+      "bytes": 28,
       "raw_offset": "0x9871a",
       "loaded_address": "0x7311a",
       "public_entry": "0x7311a",
       "binary_offset": 584,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "probe_video_adapter_bios_setup_retained_suffix_legacy_bios_retained_suffix_vga_register_retained_1",
+      "source": "src/runtime/graphics_adapter_probe.asm",
+      "binary": "graphics_adapter_probe.bin",
+      "sha256": "af3e4011587bc8561f4a8266d1fe8a116527dfb83313d670932839db5624ed30",
+      "bytes": 18,
+      "raw_offset": "0x98742",
+      "loaded_address": "0x73142",
+      "public_entry": "0x73142",
+      "binary_offset": 624,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "probe_video_adapter_bios_setup_retained_suffix_legacy_bios_retained_suffix_vga_register_retained_2",
+      "source": "src/runtime/graphics_adapter_probe.asm",
+      "binary": "graphics_adapter_probe.bin",
+      "sha256": "84b964656a4d7a6178a8e0aabcc75a815fde37b64e22f29903e15ac42aa05dd1",
+      "bytes": 5,
+      "raw_offset": "0x98759",
+      "loaded_address": "0x73159",
+      "public_entry": "0x73159",
+      "binary_offset": 647,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "probe_video_adapter_bios_setup_retained_suffix_legacy_bios_retained_suffix_vga_register_retained_3",
+      "source": "src/runtime/graphics_adapter_probe.asm",
+      "binary": "graphics_adapter_probe.bin",
+      "sha256": "36818722ee556e77d5fe97bece4e696bc85cc0ad0858ec4fd0a794ce7349e0d4",
+      "bytes": 4,
+      "raw_offset": "0x98768",
+      "loaded_address": "0x73168",
+      "public_entry": "0x73168",
+      "binary_offset": 662,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "probe_video_adapter_bios_setup_retained_suffix_legacy_bios_retained_suffix_vga_register_retained_4",
+      "source": "src/runtime/graphics_adapter_probe.asm",
+      "binary": "graphics_adapter_probe.bin",
+      "sha256": "749a68792163670327cd6af34fe9983de0506a047b63b609c064784c1f7040c7",
+      "bytes": 4,
+      "raw_offset": "0x98773",
+      "loaded_address": "0x73173",
+      "public_entry": "0x73173",
+      "binary_offset": 673,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "probe_video_adapter_bios_setup_retained_suffix_legacy_bios_retained_suffix_vga_register_retained_5",
+      "source": "src/runtime/graphics_adapter_probe.asm",
+      "binary": "graphics_adapter_probe.bin",
+      "sha256": "a7cfbbde7f7a8bd376e101abc2d0f8222837021583a8a2e55c0b992c76484784",
+      "bytes": 4,
+      "raw_offset": "0x98780",
+      "loaded_address": "0x73180",
+      "public_entry": "0x73180",
+      "binary_offset": 686,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "probe_video_adapter_bios_setup_retained_suffix_legacy_bios_retained_suffix_vga_register_retained_6",
+      "source": "src/runtime/graphics_adapter_probe.asm",
+      "binary": "graphics_adapter_probe.bin",
+      "sha256": "58ffa49efd6c04666c820354e69488dad6fea2d5e88f582ca5b5cab66b60d719",
+      "bytes": 15,
+      "raw_offset": "0x98789",
+      "loaded_address": "0x73189",
+      "public_entry": "0x73189",
+      "binary_offset": 695,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "probe_video_adapter_bios_setup_retained_suffix_legacy_bios_retained_suffix_vga_register_retained_7",
+      "source": "src/runtime/graphics_adapter_probe.asm",
+      "binary": "graphics_adapter_probe.bin",
+      "sha256": "6681f31b39d4252ef18bd2309da008125b37540f0b3610103f8fd3144c7ffc37",
+      "bytes": 4,
+      "raw_offset": "0x987a1",
+      "loaded_address": "0x731a1",
+      "public_entry": "0x731a1",
+      "binary_offset": 719,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "probe_video_adapter_bios_setup_retained_suffix_legacy_bios_retained_suffix_vga_register_retained_suffix",
+      "source": "src/runtime/graphics_adapter_probe.asm",
+      "binary": "graphics_adapter_probe.bin",
+      "sha256": "6c26c2134d9325df5d604749569096263585ad84245783d5d38a73aa6e30dde1",
+      "bytes": 193,
+      "raw_offset": "0x987a9",
+      "loaded_address": "0x731a9",
+      "public_entry": "0x731a9",
+      "binary_offset": 727,
       "le_pointers": 0
     }
   ]

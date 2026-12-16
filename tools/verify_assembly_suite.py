@@ -7356,6 +7356,15 @@ for _target, _start, _end in _legacy_bios_spans:
 for _owner, _spans in _legacy_splits.items():
     _split_assembly_c_slices(_owner, tuple(sorted(_spans)), 'legacy_bios')
 
+from verify_c_leaf import VGA_REGISTER_SPANS as _vga_register_spans
+_vga_splits = {}
+for _target, _start, _size in _vga_register_spans:
+    _row = next(row for row in ROUTINES if row[1] == 'runtime/graphics_adapter_probe.asm'
+                and row[3] <= _target and _target + _size <= row[3] + row[4])
+    _vga_splits.setdefault(_row[0], []).append((_target - _row[3], _target - _row[3] + _size))
+for _owner, _spans in _vga_splits.items():
+    _split_assembly_c_slices(_owner, tuple(sorted(_spans)), 'vga_register')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

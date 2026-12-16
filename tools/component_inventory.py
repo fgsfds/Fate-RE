@@ -62,6 +62,14 @@ def instructions(row, markers):
         # These are aliases into audited public functions. Preserve their
         # known inline boundaries even when a marker report is not requested.
         inline_by_symbol = {
+            'vga_register_span_0_': ((0, 1), (6, 9)),
+            'vga_register_span_1_': (),
+            'vga_register_span_2_': ((5, 8),),
+            'vga_register_span_3_': ((0, 4),),
+            'vga_register_span_4_': ((0, 4),),
+            'vga_register_span_5_': (),
+            'vga_register_span_6_': ((0, 1), (6, 9)),
+            'vga_register_span_7_': ((0, 4),),
             'legacy_bios_span_0_': (),
             'legacy_bios_span_1_': (),
             'legacy_bios_span_2_': (),
