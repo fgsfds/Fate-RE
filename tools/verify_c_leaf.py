@@ -33808,3 +33808,6 @@ for _name, _raw, _start, _end in (('open_access_test_', 0x869d7, 0, 3), ('open_h
     LEAF_CODE_SLICES[_name] = ('check_existing_dos_handle_', _start, _end, 31)
 LEAVES['reject_existing_dos_file_'] = (0x869f7, 25)
 LEAF_CODE_SLICES['reject_existing_dos_file_'] = ('reject_existing_dos_file_', 0, 25, 25)
+for _name, _raw, _public, _start, _end, _size in (('truncate_handle_', 0x86a1e, 'truncate_open_dos_file_', 2, 4, 12), ('truncate_count_', 0x86a20, 'truncate_open_dos_file_', 4, 6, 12), ('truncate_service_', 0x86a22, 'truncate_open_dos_file_', 0, 2, 12), ('truncate_interrupt_', 0x86a24, 'truncate_open_dos_file_', 6, 12, 12), ('create_path_', 0x86a89, 'create_open_dos_file_', 0, 2, 16), ('create_attribute_', 0x86a8b, 'create_open_dos_file_', 4, 10, 16), ('create_service_', 0x86a91, 'create_open_dos_file_', 2, 4, 16), ('create_interrupt_', 0x86a93, 'create_open_dos_file_', 10, 16, 16)):
+    LEAVES[_name] = (_raw, _end - _start)
+    LEAF_CODE_SLICES[_name] = (_public, _start, _end, _size)

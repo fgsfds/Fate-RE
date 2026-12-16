@@ -286,8 +286,8 @@ extern void put_di(unsigned long);
 extern void put_ah(unsigned char);
 #pragma aux put_ah = parm [ah] modify exact [];
 /* DOS open returns the handle or an error, with carry encoded in the sign. */
-extern void dos_open_existing(void);
-#pragma aux dos_open_existing = "int 21h" "rcl eax,1" "ror eax,1" modify exact [eax];
+extern void dos_handle_service(void);
+#pragma aux dos_handle_service = "int 21h" "rcl eax,1" "ror eax,1" modify exact [eax];
 
 void open_existing_dos_file(void);
 #pragma aux open_existing_dos_file modify exact [eax edx edi] aborts;
@@ -296,7 +296,7 @@ void open_existing_dos_file(void)
     put_dx(read_si());
     put_di(~0UL);
     put_ah(0x3d);
-    dos_open_existing();
+    dos_handle_service();
 }
 
 /* Retain the low word as the handle only on a successful DOS open. */
@@ -327,7 +327,34 @@ void reject_existing_dos_file(void)
 {
     put_bx(read_di());
     put_ah(0x3e);
-    dos_open_existing();
+    dos_handle_service();
     set_errno(7);
     put_ax(~0UL);
+}
+
+extern unsigned long read_cx(void);
+#pragma aux read_cx = value [ecx] modify exact [];
+extern void put_cx(unsigned long);
+#pragma aux put_cx = parm [ecx] modify exact [];
+
+/* A zero-length DOS write truncates the file at its current position. */
+void truncate_open_dos_file(void *buffer);
+#pragma aux truncate_open_dos_file parm [edx] modify exact [eax ebx ecx] aborts;
+void truncate_open_dos_file(void *buffer)
+{
+    put_bx(read_di());
+    put_cx(0);
+    put_ah(0x40);
+    dos_handle_service();
+}
+
+/* Create a DOS file using the low attribute byte and the saved path. */
+void create_open_dos_file(void);
+#pragma aux create_open_dos_file modify exact [eax ecx edx] aborts;
+void create_open_dos_file(void)
+{
+    put_dx(read_si());
+    put_cx(read_cx() & 0xffUL);
+    put_ah(0x3c);
+    dos_handle_service();
 }
