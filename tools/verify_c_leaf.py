@@ -33845,3 +33845,11 @@ for _name, _raw, _start, _end in (
 ):
     LEAVES[_name] = (_raw, _end - _start)
     LEAF_CODE_SLICES[_name] = ('apply_dos_access_mode_', _start, _end, 27)
+
+DATA_OFFSETS['_default_translation_mode'] = 0x1445d
+for _name, _raw, _start, _end in (
+    ('translation_test_', 0x86b25, 0, 12),
+    ('translation_copy_', 0x86b3d, 24, 26),
+):
+    LEAVES[_name] = (_raw, _end - _start)
+    LEAF_CODE_SLICES[_name] = ('select_dos_translation_', _start, _end, 26)

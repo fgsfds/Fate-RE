@@ -421,3 +421,19 @@ void apply_dos_access_mode(unsigned mode)
     put_ax(read_dx());
     put_al(read_al() | 0x40);
 }
+
+extern unsigned char read_bl(void);
+#pragma aux read_bl = value [bl] modify exact [];
+extern unsigned long default_translation_mode;
+void select_dos_translation(void);
+#pragma aux select_dos_translation modify exact [edx] aborts;
+void select_dos_translation(void)
+{
+    if (read_bl() & 3) {
+        if (!(read_bl() & 2))
+            return;
+    } else if (default_translation_mode != 0x200UL) {
+        return;
+    }
+    put_dx(read_ax());
+}
