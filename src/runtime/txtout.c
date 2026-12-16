@@ -36,3 +36,26 @@ advance:
 done:
     newline_edi_arg(1);
 }
+extern short text_wrap_enabled, text_window_right;
+void text_wrap_cursor(void);
+#pragma aux text_wrap_cursor modify exact [eax ebx ecx edx edi] aborts;
+void text_wrap_cursor(void)
+{
+    if (!text_wrap_enabled)
+        goto disable;
+    text_cursor_column = text_window_left;
+    if (text_cursor_row != text_window_bottom)
+        goto advance;
+    newline_eax_arg(1);
+    newline_edx_arg(newline_from_eax());
+    scroll_text_window(newline_from_eax(), newline_from_edx());
+    goto done;
+advance:
+    ++text_cursor_row;
+    goto done;
+disable:
+    text_cursor_column = text_window_right;
+    newline_edi_arg(0);
+done:
+    ;
+}
