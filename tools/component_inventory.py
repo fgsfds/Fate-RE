@@ -62,6 +62,10 @@ def instructions(row, markers):
         # These are aliases into audited public functions. Preserve their
         # known inline boundaries even when a marker report is not requested.
         inline_by_symbol = {
+            'read_mono_pixel_tail_': ((4, 6),),
+            'read_two_bit_pixel_tail_': ((4, 6),),
+            'read_mono_pixel_load_': ((0, 3),),
+            'read_two_bit_pixel_load_': ((0, 3),),
             'graphics_legacy_bios_setup_': ((6, 12),),
             'graphics_probe_bios_interrupt_': ((2, 8),),
             'other_font_entry_frame_': (),

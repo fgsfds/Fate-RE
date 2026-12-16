@@ -7386,6 +7386,13 @@ for _lo, _hi, _label in ((0x70827, 0x70835, 'vbe_status'),
                 and row[3] <= _lo and _hi <= row[3] + row[4])
     _split_assembly_c_slices(_row[0], ((_lo - _row[3], _hi - _row[3]),), _label)
 
+# Both packed-pixel readers are now supplied by reordered C spans.
+for _raw in (0x97447, 0x97456):
+    _base = _raw - 0x25600
+    _row = next(row for row in ROUTINES if row[1] == 'runtime/graphics_packed_pixels.asm'
+                and row[3] == _base and row[4] == 15)
+    _split_assembly_c_slices(_row[0], ((0, 3), (3, 8), (8, 15)), 'packed_read')
+
 # Reuse the same VGA controller port setup in planar drawing and scans.
 for _source, _lo in (
         ('runtime/graphics_planar_device.asm', 0x72277),

@@ -1134,3 +1134,5 @@ runtime/graphics_adapter_override ovrtest /4r /s /or /os /r /bt=dos
 runtime/graphics_legacy_bios legbios /4r /s /or /os /r /bt=dos
 
 runtime/graphics_vga_register_probe vgareg /4r /s /or /os /r /bt=dos
+
+runtime/graphics_packed_read pkread /4r /s /or /bt=dos

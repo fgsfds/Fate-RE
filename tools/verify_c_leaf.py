@@ -34461,6 +34461,19 @@ for _i, _raw in enumerate((0x97877, 0x97c48, 0x97cfb)):
     LEAVES[_symbol] = (_raw, 6)
     LEAF_CODE_SLICES[_symbol] = ('begin_planar_drawing_', 0, 6, 37)
 
+# The compiler schedules the segment load after count normalization. The load
+# preserves flags and registers used by that normalization, so place the
+# three independent spans in the original order.
+LEAF_CONTEXT_SHA256.update({
+    'read_mono_pixel_': '65a879b92500e1b028692c47b21858a59bec9c98250877174219db0c3aa6ec0e',
+    'read_two_bit_pixel_': '8ed17b7fe7d4d1db3030af827476f624d9bef2277c7757d21553bafe5fc54bc4',
+})
+for _raw, _public in ((0x97447, 'read_mono_pixel_'), (0x97456, 'read_two_bit_pixel_')):
+    for _part, _target, _lo, _hi in (('load', 0, 5, 8), ('count', 3, 0, 5), ('tail', 8, 8, 15)):
+        _symbol = f'{_public}{_part}_'
+        LEAVES[_symbol] = (_raw + _target, _hi - _lo)
+        LEAF_CODE_SLICES[_symbol] = (_public, _lo, _hi, 15)
+
 # Reuse compiler frames, segment setup and DOS result conversion.
 LEAF_CONTEXT_SHA256.update({
     'filelength_': 'fa5c1c8310e8ed76a7b037c90d3031a62e06214ca406d3603bfa9a90175b7236',

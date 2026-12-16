@@ -8415,6 +8415,12 @@ _PLANAR_PORT_REUSE = tuple(f'planar_controller_port_{i}_' for i in range(3))
 GROUPS['plndraw'] = (GROUPS['plndraw'][0], GROUPS['plndraw'][1] + _PLANAR_PORT_REUSE)
 OBJECT_NAMES.update(dict.fromkeys(_PLANAR_PORT_REUSE, 'plndraw'))
 
+_PACKED_READ_PARTS = tuple(f'{public}_{part}_' for public in ('read_mono_pixel', 'read_two_bit_pixel')
+                           for part in ('load', 'count', 'tail'))
+GROUPS['pkread'] = (30, _PACKED_READ_PARTS)
+OBJECT_NAMES.update(dict.fromkeys(_PACKED_READ_PARTS, 'pkread'))
+COMPILER_GROUP_PUBLIC_LAYOUTS['pkread'] = (('read_mono_pixel_', 0), ('read_two_bit_pixel_', 15))
+
 for _object, _names in (
     ('iomode', ('sbrk_entry_frame_', 'dos_resize_result_0_', 'dos_resize_result_1_')),
     ('heapul', ('heap_segment_limit_reuse_',)),
