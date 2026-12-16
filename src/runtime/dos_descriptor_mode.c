@@ -307,3 +307,15 @@ void select_open_dos_handle(void)
     if ((long)read_ax() >= 0)
         put_di((unsigned short)read_ax());
 }
+
+extern unsigned char open_access_flags(void);
+#pragma aux open_access_flags = value [dh] modify exact [];
+/* Check whether an existing handle needs the nonterminal access checks. */
+int check_existing_dos_handle(void);
+#pragma aux check_existing_dos_handle value [eax] modify exact [eax];
+int check_existing_dos_handle(void)
+{
+    if (!(open_access_flags() & 3) || read_di() == ~0UL)
+        return 0;
+    return !isatty((int)read_di());
+}

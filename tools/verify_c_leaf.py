@@ -33803,3 +33803,6 @@ LEAF_CODE_SLICES['open_mode_share_'] = ('combine_dos_open_mode_', 5, 7, 7)
 for _name, _raw, _public, _start, _end, _size in (('open_file_path_', 0x869b5, 'open_existing_dos_file_', 5, 7, 15), ('open_file_sentinel_', 0x869b7, 'open_existing_dos_file_', 0, 5, 15), ('open_file_service_', 0x869bc, 'open_existing_dos_file_', 7, 15, 15), ('open_file_test_', 0x869c8, 'select_open_dos_handle_', 0, 2, 9), ('open_file_clear_', 0x869cc, 'select_open_dos_handle_', 4, 6, 9)):
     LEAVES[_name] = (_raw, _end - _start)
     LEAF_CODE_SLICES[_name] = (_public, _start, _end, _size)
+for _name, _raw, _start, _end in (('open_access_test_', 0x869d7, 0, 3), ('open_handle_test_', 0x869e0, 5, 8), ('open_terminal_check_', 0x869e5, 13, 22)):
+    LEAVES[_name] = (_raw, _end - _start)
+    LEAF_CODE_SLICES[_name] = ('check_existing_dos_handle_', _start, _end, 31)

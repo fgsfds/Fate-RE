@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3553,
-  "unique_code_bytes": 60571,
+  "routines": 3556,
+  "unique_code_bytes": 60556,
   "le_pointers": 2029,
   "non_routine_code_spans": [
     {
@@ -43874,12 +43874,48 @@
       "symbol": "sopen__default_mode_retained_8",
       "source": "src/runtime/dos_file_open.asm",
       "binary": "dos_file_open.bin",
-      "sha256": "106313aef9266d0a96405e34464dcd69d88b733fe30d786031f5102933d172dd",
-      "bytes": 355,
+      "sha256": "5ab38ebdbb79f8e5372d267505e289005a34af4666ef65cf3a0d996ce3961ea5",
+      "bytes": 9,
       "raw_offset": "0x869ce",
       "loaded_address": "0x613ce",
       "public_entry": "0x613ce",
       "binary_offset": 66,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "sopen__default_mode_retained_9",
+      "source": "src/runtime/dos_file_open.asm",
+      "binary": "dos_file_open.bin",
+      "sha256": "335cc47e3c8790d47b56409c41a7821e2aa70bbb5746571bb921bf95cc1cd68d",
+      "bytes": 6,
+      "raw_offset": "0x869da",
+      "loaded_address": "0x613da",
+      "public_entry": "0x613da",
+      "binary_offset": 78,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "sopen__default_mode_retained_10",
+      "source": "src/runtime/dos_file_open.asm",
+      "binary": "dos_file_open.bin",
+      "sha256": "6bde0b830d8bd56dea61c5c1cb648c7ffca6ffce2923ad1db9f29079cac947e0",
+      "bytes": 2,
+      "raw_offset": "0x869e3",
+      "loaded_address": "0x613e3",
+      "public_entry": "0x613e3",
+      "binary_offset": 87,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "sopen__default_mode_retained_11",
+      "source": "src/runtime/dos_file_open.asm",
+      "binary": "dos_file_open.bin",
+      "sha256": "15bc349e95e62e724af4544b6f266ba19ae2f775432a05e89e26226e926a1c8f",
+      "bytes": 323,
+      "raw_offset": "0x869ee",
+      "loaded_address": "0x613ee",
+      "public_entry": "0x613ee",
+      "binary_offset": 98,
       "le_pointers": 1
     },
     {
