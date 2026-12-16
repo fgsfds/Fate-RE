@@ -109,10 +109,11 @@ The [CRT argument initializer](src/runtime/initialize_arguments.c) supplies new 
 | Compiler-generated instructions | 337,236 | 81.332% |
 | Compiler-generated switch table | 24 | 0.006% |
 | Compiler-placed radix tables | 74 | 0.018% |
+| Compiler-placed x87 tables | 300 | 0.072% |
 | Inline assembly in C objects | 19,616 | 4.731% |
-| Standalone assembly, tables and alignment | 56,301 | 13.578% |
+| Standalone assembly, tables and alignment | 56,001 | 13.506% |
 | Unattributed tables and C bytes | 1,388 | 0.335% |
-| **Known assembly including inline assembly** | 75,917 | 18.309% |
+| **Known assembly including inline assembly** | 75,617 | 18.237% |
 <!-- code-attribution:end -->
 
 The bundled build uses the recovered Watcom 10.5 compiler. Its hash and version banner are verified. The original game compiler version remains unconfirmed. The optional Watcom 10.0a build requires a separate local installation. See [compiler recovery](docs/WATCOM-105-RECOVERY.md).

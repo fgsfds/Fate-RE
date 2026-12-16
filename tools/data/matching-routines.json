@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 14079,
-  "unique_code_bytes": 358338,
+  "unique_code_bytes": 358638,
   "le_pointers": 20670,
   "non_routine_code_spans": [
     {
@@ -233,6 +233,30 @@
       "loaded_address": "0x2a257",
       "bytes": 212,
       "le_pointers": 53
+    },
+    {
+      "kind": "compiler-placed x87 table",
+      "object": "fpuctbl.obj",
+      "object_sha256": "1018287bcd400c812ec23cfa636a4045eaa5fcfe1380679adfdb0fdb89d062ca",
+      "object_code_segment": 6,
+      "object_code_offset": 0,
+      "raw_offset": "0x8f3e3",
+      "loaded_address": "0x69de3",
+      "bytes": 128,
+      "sha256": "a350af5fb595cd9c22368e259dc2c12186bd1c60341ee48acc8bc72c26089f05",
+      "le_pointers": 0
+    },
+    {
+      "kind": "compiler-placed x87 table",
+      "object": "fpuctbl.obj",
+      "object_sha256": "1018287bcd400c812ec23cfa636a4045eaa5fcfe1380679adfdb0fdb89d062ca",
+      "object_code_segment": 6,
+      "object_code_offset": 128,
+      "raw_offset": "0x8d04e",
+      "loaded_address": "0x67a4e",
+      "bytes": 172,
+      "sha256": "1b2b8a36eed9f5b0506b9e8da32dfc071ab66962bf5e455f9baeb7765ecd38e9",
+      "le_pointers": 0
     },
     {
       "kind": "compiler-generated radix table",

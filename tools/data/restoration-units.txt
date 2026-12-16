@@ -1191,3 +1191,4 @@ runtime/apply_open_mode openmode
 runtime/check_write_mode wrtmode
 runtime/check_read_mode rdmode
 runtime/digit_tables digittab
+runtime/fpu_constant_tables fpuctbl

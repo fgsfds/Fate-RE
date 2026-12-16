@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 3752,
-  "unique_code_bytes": 56301,
+  "unique_code_bytes": 56001,
   "le_pointers": 1879,
   "non_routine_code_spans": [
     {
@@ -1335,30 +1335,6 @@
       "loaded_address": "0x68991",
       "binary_offset": 13,
       "le_pointers": 8,
-      "kind": "declared read-only tables in CODE"
-    },
-    {
-      "symbol": "x87_integer_fraction_masks",
-      "source": "src/runtime/fpu_fraction_masks.asm",
-      "binary": "fpu_fraction_masks.bin",
-      "sha256": "a350af5fb595cd9c22368e259dc2c12186bd1c60341ee48acc8bc72c26089f05",
-      "bytes": 128,
-      "raw_offset": "0x8f3e3",
-      "loaded_address": "0x69de3",
-      "binary_offset": 0,
-      "le_pointers": 0,
-      "kind": "declared read-only tables in CODE"
-    },
-    {
-      "symbol": "x87_state_tables",
-      "source": "src/runtime/fpu_state_tables.asm",
-      "binary": "fpu_state_tables.bin",
-      "sha256": "1b2b8a36eed9f5b0506b9e8da32dfc071ab66962bf5e455f9baeb7765ecd38e9",
-      "bytes": 172,
-      "raw_offset": "0x8d04e",
-      "loaded_address": "0x67a4e",
-      "binary_offset": 0,
-      "le_pointers": 0,
       "kind": "declared read-only tables in CODE"
     },
     {
