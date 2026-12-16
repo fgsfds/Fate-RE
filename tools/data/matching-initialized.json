@@ -793,8 +793,7 @@
       "payload_sha256": "1ecf744dad1ab6c62f56b981ed972a3c74d6848cb86649f766b099b92d7b7fd8",
       "raw_offset": "0xb2374",
       "ds_offset": "0x16d74",
-      "le_targets": 44,
-      "object_content_sha256": "0746c1cab509a68c667ead75a8dd7b075eab76f8f3f199e9e0eef78cfebfada0"
+      "le_targets": 44
     },
     {
       "kind": "graphics planar device tables",
@@ -804,8 +803,7 @@
       "payload_sha256": "1c3a3f5f2d808f5c1138621fec451efc89032ed97a476a5a42fc687e31f35d5a",
       "raw_offset": "0xb24c8",
       "ds_offset": "0x16ec8",
-      "le_targets": 160,
-      "object_content_sha256": "66f988406fd0aef54b3ec2da1a23fec3526a647120edbc0ab14941359d9f87fd"
+      "le_targets": 160
     },
     {
       "kind": "graphics banked device tables",
@@ -815,8 +813,7 @@
       "payload_sha256": "58d7a7e5f5c50686d05287325dd9fea1ff063e06310e090c7dbcb18a3b996a61",
       "raw_offset": "0xb27fc",
       "ds_offset": "0x171fc",
-      "le_targets": 100,
-      "object_content_sha256": "8d973b68bb15b2b0a0d7bb8111d6a0a6999626283fcc473b732418132a8b630a"
+      "le_targets": 100
     },
     {
       "kind": "graphics hercules device table",
@@ -826,8 +823,7 @@
       "payload_sha256": "ca247db71c27847eacb47c5a06453700fbf076cbf28d04361aa3c580aa0ea45d",
       "raw_offset": "0xb2470",
       "ds_offset": "0x16e70",
-      "le_targets": 20,
-      "object_content_sha256": "8d204316729e67e776bbccc9841d9da9a006e5253746e465e385c0af5f9f4324"
+      "le_targets": 20
     },
     {
       "kind": "graphics bitmap dispatch defaults",

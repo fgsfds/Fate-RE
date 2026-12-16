@@ -455,12 +455,14 @@ def verify(exe, directory, binaries):
                       for row in rows])
     # Preserve raw OMF provenance and also pin content without its source timestamp.
     from omf_identity import content_digest
+    from graphics_device_data import TABLES
     for row in rows:
         if 'object' in row:
             blob = (directory / row['object']).read_bytes()
             if hashlib.sha256(blob).hexdigest() != row['object_sha256']:
                 raise ValueError('Initialized object provenance differs')
-            row['object_content_sha256'] = content_digest(blob)
+            if row['object'] not in TABLES:
+                row['object_content_sha256'] = content_digest(blob)
     return dict(target_sha256=TARGET_SHA256, initialized_data_bytes=sum(row['bytes'] for row in rows),
                 bss_initialized_coverage=0, final_linked_placement_verified=False,
                 complete_original_modules=0, spans=rows)

@@ -42,12 +42,15 @@ def verify_code_inventory(report, expected):
 
 
 def verify_data_inventory(report, expected):
+    from graphics_device_data import TABLES
     def comparable(path):
         inventory = json.loads(path.read_bytes())
         inventory['spans'].sort(key=lambda row: int(row['raw_offset'], 16))
         for row in inventory['spans']:
-            if 'object_content_sha256' in row:
-                row.pop('object_sha256', None)  # Watcom source timestamp varies by host.
+            if 'object_content_sha256' in row or (
+                    row.get('object') in TABLES
+                    and 'payload_sha256' in row):
+                row.pop('object_sha256', None)  # Host-dependent OMF metadata.
         return inventory
 
     if comparable(report) != comparable(expected):

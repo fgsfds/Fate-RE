@@ -126,13 +126,16 @@ def data_images(objects, binaries, library):
         else:
             name = row['object']
             blob = (objects / name).read_bytes()
-            from omf_identity import content_digest
-            if content_digest(blob) != row['object_content_sha256']:
-                raise ValueError(f'Verified object content changed: {name}')
             from graphics_device_data import TABLES, bind_table
+            # Graphics tables are verified by their decoded DATA and callback
+            # fixups below. Watcom can vary unrelated OMF metadata by host.
+            if name not in TABLES:
+                from omf_identity import content_digest
+                if content_digest(blob) != row['object_content_sha256']:
+                    raise ValueError(f'Verified object content changed: {name}')
             if name in TABLES:
-                payload, _ = bind_table(name, blob)
-                if digest(payload) != row['payload_sha256']:
+                payload, targets = bind_table(name, blob)
+                if len(targets) != row['le_targets'] or digest(payload) != row['payload_sha256']:
                     raise ValueError(f'Verified graphics callback DATA changed: {name}')
             elif name == 'cacheunt.obj':
                 segments, _, chosen = verify_unit_layout(blob)
