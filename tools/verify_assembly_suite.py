@@ -6387,6 +6387,23 @@ for _a, _b in ((0, _npshift), (_npshiftend, _npstore),
     DATA_POINTER_SITES[_symbol] = tuple(
         site - _a for site in _npdata if _a <= site < _b)
 
+# The graphics scroll cell dimensions use the same signed divisions in C.
+_original = next(row for row in ROUTINES if row[0] == 'scroll_text_window')
+ROUTINES.remove(_original)
+_name, _source, _file, _base, _size, _fields = _original
+_offset, _group = GROUP_SLICES.pop(_name, (0, _size))
+_data = DATA_POINTER_SITES.pop(_name, ())
+if (_base != 0x6f5cf or _size != 455
+        or {site for site in _fields if 0xdc <= site < 0x103} != {223, 230, 242, 249}
+        or any(site < bound < site + 4 for site in _fields for bound in (0xdc, 0x103))):
+    raise ValueError('Unexpected graphics scroll scaling partition')
+for _a, _b in ((0, 0xdc), (0x103, _size)):
+    _symbol = 'scroll_text_retained_' + format(_a, 'x')
+    _pointers = {site - _a: target for site, target in _fields.items() if _a <= site < _b}
+    ROUTINES.append((_symbol, _source, _file, _base + _a, _b - _a, _pointers))
+    GROUP_SLICES[_symbol] = (_offset + _a, _group)
+    DATA_POINTER_SITES[_symbol] = tuple(site - _a for site in _data if _a <= site < _b)
+
 # The scanline loop is compiled from C; retain the surrounding BIOS setup.
 _voriginal = next(row for row in ROUTINES if row[0] == 'initialize_video_mode_')
 ROUTINES.remove(_voriginal)

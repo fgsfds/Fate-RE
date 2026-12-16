@@ -33581,3 +33581,11 @@ if __name__ == '__main__':
     _cli_main()
 
 FUNCTION_ADDRESSES.update({'video_setview_': 0x56f0a, 'video_prepare_': 0x5d0aa, 'video_setbrightness_': 0x59bee})
+
+for _symbol, _raw, _size, _fixups in (
+        ('scroll_height_size_', 0x94cab, 19, {3: ('_pixel_height', False), 10: ('_text_rows', False)}),
+        ('scroll_width_size_', 0x94cbe, 17, {3: ('_pixel_width', False), 10: ('_text_columns', False)}),
+        ('scroll_scale_count_', 0x94ccf, 3, {})):
+    LEAVES[_symbol] = (_raw, _size)
+    LEAF_CODE_SLICES[_symbol] = (_symbol, 0, _size, _size)
+    LEAF_CONTEXT_FIXUPS[_symbol] = _fixups

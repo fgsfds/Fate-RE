@@ -460,3 +460,9 @@ before repeating a matrix.
   the 54-byte page count clamp and stereo selection, 31-byte picking center initialization, 10-byte mode number store, and 47-byte view setup now compile from C. The BIOS
   and port-I/O paths remain in assembly.
   A whole-function C trial needs stronger evidence for those paths.
+
+## Text scrolling
+
+The graphics cell scale calculation matches in C with two explicit CDQ/IDIV
+sequences. Ordinary Watcom C division emits a longer sign extension. The three
+placed spans verify four LE references and preserve the ESI count scaling.

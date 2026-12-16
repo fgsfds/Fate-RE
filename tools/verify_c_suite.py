@@ -8226,6 +8226,13 @@ for _unit, (_public, _size, _) in _activation.PUBLICS.items():
 for _symbol, _unit, *_ in _activation.placements():
     OBJECT_NAMES[_symbol] = _unit
 
+
+OBJECT_NAMES.update(dict.fromkeys(('scroll_height_size_', 'scroll_width_size_', 'scroll_scale_count_'), 'txtscrl'))
+GROUPS['txtscrl'] = (39, ())
+COMPILER_GROUP_PUBLIC_LAYOUTS['txtscrl'] = (
+    ('scroll_height_size_', 0), ('scroll_width_size_', 19), ('scroll_scale_count_', 36))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

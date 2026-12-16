@@ -62,6 +62,9 @@ def instructions(row, markers):
         # These are aliases into audited public functions. Preserve their
         # known inline boundaries even when a marker report is not requested.
         inline_by_symbol = {
+            'scroll_height_size_': ((14, 17),),
+            'scroll_width_size_': ((14, 17),),
+            'scroll_scale_count_': (),
             'configure_other_text_font_bios_setup_': ((13, 19), (30, 40), (46, 52)),
             'sbrk_dpmi_allocation_slice_': ((2, 13),),
             'ipx_missing_driver_guard_': (),
