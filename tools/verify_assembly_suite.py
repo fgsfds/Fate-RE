@@ -6395,11 +6395,12 @@ _offset, _group = GROUP_SLICES.pop(_name, (0, _size))
 _data = DATA_POINTER_SITES.pop(_name, ())
 if (_base != 0x6e912 or _size != 412
         or {site for site in _fields if 0x2f <= site < 0x64} != {49, 55, 61, 68, 91}
+        or {site for site in _fields if 0x75 <= site < 0x80} != {119}
         or {site for site in _fields if 0x99 <= site < 0xb6} != {156, 166, 178}
         or {site for site in _fields if 0x117 <= site < 0x161} != {282, 291, 297, 303, 310, 333, 341, 349}
-        or any(site < bound < site + 4 for site in _fields for bound in (0x2f, 0x64, 0x99, 0xb6, 0x117, 0x161))):
+        or any(site < bound < site + 4 for site in _fields for bound in (0x2f, 0x64, 0x75, 0x80, 0x99, 0xb6, 0x117, 0x161))):
     raise ValueError('Unexpected translated newline partition')
-for _a, _b in ((0, 0x2f), (0x64, 0x99), (0xb6, 0x117), (0x161, _size)):
+for _a, _b in ((0, 0x2f), (0x64, 0x75), (0x80, 0x99), (0xb6, 0x117), (0x161, _size)):
     _symbol = 'write_text_retained_' + format(_a, 'x')
     _pointers = {site - _a: target for site, target in _fields.items() if _a <= site < _b}
     ROUTINES.append((_symbol, _source, _file, _base + _a, _b - _a, _pointers))

@@ -33653,3 +33653,7 @@ LEAF_CODE_SLICES['text_draw_single_'] = ('text_draw_single_', 0, 29, 29)
 LEAF_CONTEXT_FIXUPS['text_draw_single_'] = {
     3: ('_text_cursor_column', False), 13: ('_text_cursor_row', False),
     18: ('draw_text_character_', True), 25: ('_text_cursor_column', False)}
+
+LEAVES['text_carriage_return_'] = (0x93f87, 11)
+LEAF_CODE_SLICES['text_carriage_return_'] = ('text_carriage_return_', 0, 11, 11)
+LEAF_CONTEXT_FIXUPS['text_carriage_return_'] = {2: ('_text_window_left', False)}

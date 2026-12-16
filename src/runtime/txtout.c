@@ -69,3 +69,12 @@ void text_draw_single(long character)
     draw_text_character(text_cursor_row, text_cursor_column, (short)character);
     ++text_cursor_column;
 }
+
+/* Prepare the cursor column and translation flag for a carriage return. */
+void text_carriage_return(void);
+#pragma aux text_carriage_return modify exact [eax edi] aborts;
+void text_carriage_return(void)
+{
+    newline_ax_arg(text_window_left);
+    newline_edi_arg(1);
+}
