@@ -3600,6 +3600,7 @@ DATA_OFFSETS.update({'_inventory_override_request': 424318, '_inventory_override
 # These main-public entries are supplied separately: menu-loop assembly and
 # status-panel compiler contexts. Keep their original main-public tails.
 LEAF_ENTRY_PREFIXES = {'run_menu_loop_': 17, 'draw_status_panel_': 84}
+LEAF_PRIVATE_PREFIXES = {'find_growth_region_': 20}
 # Only these compiler-prefix references may be excluded from the main-public
 # tail. Independently verified entry suppliers own the production operands.
 LEAF_ENTRY_PREFIX_FIXUPS = {
@@ -4025,6 +4026,16 @@ def leaf_public_name(symbol):
     return LEAF_CODE_SLICES.get(symbol, (symbol,))[0]
 
 
+def private_code_start(public_name, segment, start, publics):
+    """Include a pinned compiler-private prefix only for its first public."""
+    prefix = LEAF_PRIVATE_PREFIXES.get(public_name, 0)
+    if not prefix:
+        return start
+    if start != prefix or any(s == segment and a < start for s, a, _ in publics):
+        raise ValueError('Compiler private prefix layout differs')
+    return 0
+
+
 def leaf_code_bounds(symbol, public_size):
     if symbol in LEAF_CODE_SLICES:
         if symbol in LEAF_ENTRY_PREFIXES or symbol in LEAF_ENTRY_PREFIX_FIXUPS:
@@ -4126,6 +4137,7 @@ def bind_leaf_details(blob, symbol, values, *, address=None, functions=None,
         raise ValueError('Leaf is not code')
     end = min([a for s, a, _ in publics if s == seg and a > start]
               or [len(segments[seg]['data'])])
+    start = private_code_start(public_name, seg, start, publics)
     # Watcom places the next function's switch table before its public.
     # The banked graphics binder verifies this separate 24-byte prefix.
     if (public_name == 'configure_other_text_font_'
@@ -34173,6 +34185,10 @@ for _i, (_original, _compiled, _length) in enumerate(((0, 0, 2), (0x5d, 0x8f, 5)
     _symbol = f'far_move_part_{_i}_'
     LEAVES[_symbol] = (0x886ce + _original, _length)
     LEAF_CODE_SLICES[_symbol] = ('far_memmove_', _compiled, _compiled + _length, 148)
+
+# Watcom emits the loop body before its public entry at offset 20.
+LEAVES['find_growth_region_'] = (0x8abf1, 24)
+LEAF_CONTEXT_SHA256['find_growth_region_'] = '2243b84a915daea31b517cb1c8cb8137a2ebbdef1ce8020194892fcc13f91af6'
 
 # CGA two-bit addressing, including the inline byte rotation.
 LEAF_CONTEXT_SHA256['address_cga_two_bit_pixel_'] = '3c26a45e98ad783ef14a693ce3cc12e8d3d441894b72098499e5ee85ce68c8dc'

@@ -8327,6 +8327,9 @@ OBJECT_NAMES.update({f'near_allocate_part_{i}_': 'nearmal' for i in range(6)})
 GROUPS['rtfmove'] = (148, ('far_move_part_0_', 'far_move_part_1_'))
 OBJECT_NAMES.update({f'far_move_part_{i}_': 'rtfmove' for i in range(2)})
 COMPILER_GROUP_PUBLIC_LAYOUTS['rtfmove'] = (('far_memmove_', 0),)
+GROUPS['findgrow'] = (24, ('find_growth_region_',))
+OBJECT_NAMES['find_growth_region_'] = 'findgrow'
+COMPILER_GROUP_PUBLIC_LAYOUTS['findgrow'] = (('find_growth_region_', 20),)
 OBJECT_NAMES['near_allocate_save_registers_'] = 'nearmal'
 COMPILER_GROUP_PUBLIC_LAYOUTS['nearmal'] = (('near_allocate_', 0),)
 GROUPS['cgatwo'] = (132, ('cga_two_bit_row_shift_', 'cga_two_bit_selector_',

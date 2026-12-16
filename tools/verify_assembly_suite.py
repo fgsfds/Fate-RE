@@ -7482,6 +7482,11 @@ for _at in (0x97, 0x7e, 0xa1, 0xa8, 0xac, 0xb3):
 
 _split_assembly_c_slices('far_memmove', ((0, 2), (0x5d, 0x62)), 'far_move_frame')
 
+_row = next(row for row in ROUTINES if row[1] == 'runtime/near_heap_growth.asm'
+            and row[3] <= 0x655f1 and 0x65609 <= row[3] + row[4])
+_split_assembly_c_slices(_row[0], ((0x655f1 - _row[3], 0x65609 - _row[3]),),
+                         'growth_scan')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

@@ -192,6 +192,7 @@ runtime/near_heap_release heapfree
 runtime/near_heap_resize heaprsz
 runtime/near_heap_allocate heapall
 runtime/near_heap_growth heapgrow
+runtime/find_growth_region findgrow
 runtime/dos_file_open_binary dosbin
 runtime/dos_access dosacc
 runtime/timer_irq_mask timerirq

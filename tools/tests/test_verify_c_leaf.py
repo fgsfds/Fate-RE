@@ -21,6 +21,17 @@ def fixture(fixup=bytes.fromhex('e4 00 14 01 01'), code=b'\x04\x00\x00\x00',
 
 
 class CompiledLeaf(unittest.TestCase):
+    def test_private_prefix_requires_first_public_at_pinned_offset(self):
+        from verify_c_leaf import private_code_start
+
+        publics = ((1, 20, 'find_growth_region_'), (2, 0, 'other_'))
+        self.assertEqual(private_code_start('find_growth_region_', 1, 20, publics), 0)
+        self.assertEqual(private_code_start('ordinary_', 1, 20, publics), 20)
+        with self.assertRaises(ValueError):
+            private_code_start('find_growth_region_', 1, 19, publics)
+        with self.assertRaises(ValueError):
+            private_code_start('find_growth_region_', 1, 20, publics + ((1, 0, 'earlier_'),))
+
     def test_profile_two_movement_uses_complete_contexts_and_no_snapshot_aliases(self):
         import actor_profile_two_movement as movement
         from verify_c_leaf import LEAF_CONTEXT_RECORD_SHA256

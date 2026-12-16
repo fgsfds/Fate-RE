@@ -11,6 +11,9 @@ the earlier assembly reconstruction.
 
 ## Restoration progress
 
+The [heap-list scan](src/runtime/find_growth_region.c) matches all 24 bytes,
+including its branches. Three bytes use an inline EBP load in the shared frame.
+
 The [far-memory move draft](src/runtime/far_move.c) passes 504 protected-mode
 comparisons. Seven compiler-generated frame bytes match the original. The
 remaining body still uses the verified assembly owner.
@@ -93,12 +96,12 @@ The [CRT argument initializer](src/runtime/initialize_arguments.c) supplies new 
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 336,856 | 81.241% |
+| Compiler-generated instructions | 336,880 | 81.247% |
 | Compiler-generated switch table | 24 | 0.006% |
 | Inline assembly in C objects | 19,621 | 4.732% |
-| Standalone assembly, tables and alignment | 56,750 | 13.687% |
+| Standalone assembly, tables and alignment | 56,726 | 13.681% |
 | Unattributed tables and C bytes | 1,388 | 0.335% |
-| **Known assembly including inline assembly** | 76,371 | 18.419% |
+| **Known assembly including inline assembly** | 76,347 | 18.413% |
 <!-- code-attribution:end -->
 
 The bundled build uses the recovered Watcom 10.5 compiler. Its hash and version banner are verified. The original game compiler version remains unconfirmed. The optional Watcom 10.0a build requires a separate local installation. See [compiler recovery](docs/WATCOM-105-RECOVERY.md).
