@@ -78,3 +78,30 @@ void text_carriage_return(void)
     newline_ax_arg(text_window_left);
     newline_edi_arg(1);
 }
+
+/* Only the first 27 bytes match the original BIOS cursor path. The
+ * remaining position packing and BIOS sequence retain their assembly owner. */
+extern short active_text_page;
+extern void cursor_dx_arg(short);
+#pragma aux cursor_dx_arg = "" parm [dx] modify exact [];
+extern void cursor_bx_arg(short);
+#pragma aux cursor_bx_arg = "" parm [bx] modify exact [];
+extern void cursor_cx_arg(long);
+#pragma aux cursor_cx_arg = "" parm [ecx] modify exact [];
+extern long cursor_from_bx(void);
+#pragma aux cursor_from_bx = "" value [ebx] modify exact [];
+extern void text_bios_cursor(int service, short page, int reserved, short position);
+#pragma aux text_bios_cursor = "push bp" "int 10h" "pop bp" parm [eax] [bx] [ecx] [dx] modify exact [eax ebx ecx edx];
+void text_update_bios_cursor(void);
+#pragma aux text_update_bios_cursor modify exact [eax ebx ecx edx] aborts;
+void text_update_bios_cursor(void)
+{
+    newline_eax_arg(0x200);
+    cursor_dx_arg(text_cursor_row);
+    cursor_bx_arg(active_text_page);
+    cursor_cx_arg(0);
+    newline_edx_arg(newline_from_edx() << 8);
+    cursor_bx_arg(cursor_from_bx() << 8);
+    text_bios_cursor(newline_from_eax(), (short)cursor_from_bx(), 0,
+        (short)(newline_from_edx() + text_cursor_column));
+}

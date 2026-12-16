@@ -33657,3 +33657,9 @@ LEAF_CONTEXT_FIXUPS['text_draw_single_'] = {
 LEAVES['text_carriage_return_'] = (0x93f87, 11)
 LEAF_CODE_SLICES['text_carriage_return_'] = ('text_carriage_return_', 0, 11, 11)
 LEAF_CONTEXT_FIXUPS['text_carriage_return_'] = {2: ('_text_window_left', False)}
+
+LEAVES['text_update_bios_cursor_'] = (0x94081, 27)
+LEAF_CODE_SLICES['text_update_bios_cursor_'] = ('text_update_bios_cursor_', 0, 27, 44)
+LEAF_CONTEXT_FIXUPS['text_update_bios_cursor_'] = {
+    8: ('_text_cursor_row', False), 15: ('_active_text_page', False),
+    30: ('_text_cursor_column', False)}
