@@ -819,7 +819,7 @@ OBJECT_NAMES.update(dict.fromkeys(NEAR_HEAP_RESIZE, 'heaprsz'))
 NEAR_HEAP_ALLOCATE = (
     'allocate_dpmi_heap_', 'allocate_dpmi_result_', 'allocate_dos_fallback_',
     'allocate_dos_heap_', 'allocate_heap_failure_', 'discard_heap_request_',
-    'heap_release_restore_', 'round_allocation_size_', 'prepare_heap_split_', 'mark_allocated_heap_block_',
+    'heap_release_restore_', 'round_allocation_size_', 'prepare_heap_split_', 'mark_allocated_heap_block_', 'scan_heap_free_block_',
 )
 OBJECT_NAMES.update(dict.fromkeys(NEAR_HEAP_ALLOCATE, 'heapall'))
 NEAR_HEAP_GROWTH = (
@@ -6663,7 +6663,7 @@ GROUPS = {
     'openflag': (180, ('__open_flags_',)),
     'heapul': (257, NEAR_HEAP_BOOKKEEPING),
     'heaprsz': (259, NEAR_HEAP_RESIZE),
-    'heapall': (256, NEAR_HEAP_ALLOCATE),
+    'heapall': (284, NEAR_HEAP_ALLOCATE),
     'heapgrow': (286, NEAR_HEAP_GROWTH),
     'dosbin': (101, DOS_BINARY_MODE),
     'dosacc': (59, DOS_ACCESS),

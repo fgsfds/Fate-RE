@@ -33704,3 +33704,6 @@ LEAVES['prepare_heap_split_'] = (0x8a5f1, 16)
 LEAF_CODE_SLICES['prepare_heap_split_'] = ('prepare_heap_split_', 0, 16, 16)
 LEAVES['mark_allocated_heap_block_'] = (0x8a634, 8)
 LEAF_CODE_SLICES['mark_allocated_heap_block_'] = ('mark_allocated_heap_block_', 0, 8, 8)
+
+LEAVES['scan_heap_free_block_'] = (0x8a5d1, 28)
+LEAF_CODE_SLICES['scan_heap_free_block_'] = ('scan_heap_free_block_', 0, 28, 28)

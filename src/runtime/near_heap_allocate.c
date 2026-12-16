@@ -252,3 +252,29 @@ void mark_allocated_heap_block(void)
     set_allocated_tag();
     in_ax(retain_accumulator(from_si()) + 4UL);
 }
+
+extern unsigned long allocation_from_di(void);
+#pragma aux allocation_from_di = value [edi] modify exact [];
+extern void allocation_in_di(unsigned long);
+#pragma aux allocation_in_di = parm [edi] modify exact [];
+extern void require_free_block(void);
+#pragma aux require_free_block = "cmp eax,edx" "db 76h,1ah" /* marker-rel8 +3,+4 */ modify exact [];
+extern void check_next_free_node(void);
+#pragma aux check_next_free_node = "cmp esi,edx" "db 75h,0e7h" /* marker-rel8 -5,-4 */ modify exact [];
+
+/* Scan the circular free list while retaining the largest skipped block. */
+void scan_heap_free_block(void);
+#pragma aux scan_heap_free_block modify exact [ecx edx esi edi] aborts;
+void scan_heap_free_block(void)
+{
+    in_dx(*(const volatile unsigned long *)from_si());
+    require_free_block();
+    allocation_in_di(allocation_from_di() - from_dx());
+    minimum_size_mask();
+    allocation_in_di(allocation_from_di() & from_cx());
+    allocation_in_di(allocation_from_di() + from_dx());
+    in_dx(from_bx() + 32UL);
+    in_si(*(const volatile unsigned long *)(from_si() + 8UL));
+    check_next_free_node();
+    *(volatile unsigned long *)(from_bx() + 20UL) = allocation_from_di();
+}
