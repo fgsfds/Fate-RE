@@ -8314,6 +8314,8 @@ OBJECT_NAMES.update(dict.fromkeys(('banked_mode_probe_', 'banked_mode_640_400_',
 GROUPS['stdrows'] = (3515, GROUPS['stdrows'][1])
 COMPILER_GROUP_PUBLIC_LAYOUTS['stdrows'] += (('set_banked_graphics_mode_', 3007),)
 
+OBJECT_NAMES.update({f'banked_mode_buffer_{i}_': 'stdrows' for i in range(6)})
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

@@ -34112,3 +34112,16 @@ for _name, _target, _start, _size in (
         ('banked_mode_publish_', 0x1b4, 0x1bf, 61)):
     LEAVES[_name] = (0x9611e + _target, _size)
     LEAF_CODE_SLICES[_name] = ('set_banked_graphics_mode_', _start, _start + _size, 508)
+
+# Repeated buffer arguments precede the six banked mode setups.
+for _index, (_target, _start) in enumerate((
+        (0x82, 0x6f),
+        (0xc6, 0xb9),
+        (0x10a, 0x103),
+        (0x14e, 0x14d),
+        (0x173, 0x178),
+        (0x198, 0x1a3),
+)):
+    _name = f'banked_mode_buffer_{_index}_'
+    LEAVES[_name] = (0x9611e + _target, 18)
+    LEAF_CODE_SLICES[_name] = ('set_banked_graphics_mode_', _start, _start + 18, 508)
