@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13906,
-  "unique_code_bytes": 356812,
+  "routines": 13912,
+  "unique_code_bytes": 356843,
   "le_pointers": 20637,
   "non_routine_code_spans": [
     {
@@ -138084,6 +138084,16 @@
       "le_pointers": 0
     },
     {
+      "symbol": "legacy_bios_span_0_",
+      "object": "legbios.obj",
+      "object_sha256": "fec84d8ec622717ca16b8dc15824ff21bf5e42b394e4fe9db5a169e491e1bb14",
+      "sha256": "1335ff56a71bea06172fdb2d98b0725065bb9d8c1c3d586e2ea0293e93a36f13",
+      "raw_offset": "0x986da",
+      "loaded_address": "0x730da",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
       "symbol": "graphics_bios_setup_2_",
       "object": "modechk.obj",
       "object_sha256": "e476aec5de5cd0746a26c02ba412e0b4cb6a0581bc686d7b979da4b3963da3dc",
@@ -138094,6 +138104,36 @@
       "le_pointers": 0
     },
     {
+      "symbol": "legacy_bios_span_1_",
+      "object": "legbios.obj",
+      "object_sha256": "fec84d8ec622717ca16b8dc15824ff21bf5e42b394e4fe9db5a169e491e1bb14",
+      "sha256": "262b68ec8dc7616f32ee624513e0f91444b6526c15b9dce6ea1ec13f710c5fb3",
+      "raw_offset": "0x986eb",
+      "loaded_address": "0x730eb",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "legacy_bios_span_2_",
+      "object": "legbios.obj",
+      "object_sha256": "fec84d8ec622717ca16b8dc15824ff21bf5e42b394e4fe9db5a169e491e1bb14",
+      "sha256": "fc72ce175089f36aa239fefbf8d02a877ceb6a02f1fe5a424e4371707f2f0824",
+      "raw_offset": "0x986f2",
+      "loaded_address": "0x730f2",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "legacy_bios_span_3_",
+      "object": "legbios.obj",
+      "object_sha256": "fec84d8ec622717ca16b8dc15824ff21bf5e42b394e4fe9db5a169e491e1bb14",
+      "sha256": "8f0c7d6e5dcdede1973640a12b572cfdb84da57c1d9f98e82498535827fa6559",
+      "raw_offset": "0x986fc",
+      "loaded_address": "0x730fc",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
       "symbol": "graphics_bios_setup_3_",
       "object": "modechk.obj",
       "object_sha256": "e476aec5de5cd0746a26c02ba412e0b4cb6a0581bc686d7b979da4b3963da3dc",
@@ -138101,6 +138141,26 @@
       "raw_offset": "0x98701",
       "loaded_address": "0x73101",
       "bytes": 12,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "legacy_bios_span_4_",
+      "object": "legbios.obj",
+      "object_sha256": "fec84d8ec622717ca16b8dc15824ff21bf5e42b394e4fe9db5a169e491e1bb14",
+      "sha256": "dbcc53fc34b50b1c344d58f3dd026bc6e46b2b4973d2deb4fb08967df19c7c0e",
+      "raw_offset": "0x9870d",
+      "loaded_address": "0x7310d",
+      "bytes": 6,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "legacy_bios_span_5_",
+      "object": "legbios.obj",
+      "object_sha256": "fec84d8ec622717ca16b8dc15824ff21bf5e42b394e4fe9db5a169e491e1bb14",
+      "sha256": "fead1195aa5cf1443c470c680ab9d6eb756c31d02e65bb640dfb04eccf7b16c3",
+      "raw_offset": "0x98715",
+      "loaded_address": "0x73115",
+      "bytes": 5,
       "le_pointers": 0
     },
     {

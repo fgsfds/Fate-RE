@@ -7347,6 +7347,15 @@ _split_assembly_c_slices(_override_row[0],
      (0x72ee6 - _override_base, 0x72eec - _override_base)), 'override',
     {0x72edf - _override_base: 0x309236, 0x72ee8 - _override_base: 0x309236})
 
+from verify_c_leaf import LEGACY_BIOS_SPANS as _legacy_bios_spans
+_legacy_splits = {}
+for _target, _start, _end in _legacy_bios_spans:
+    _row = next(row for row in ROUTINES if row[1] == 'runtime/graphics_adapter_probe.asm'
+                and row[3] <= _target and _target + _end - _start <= row[3] + row[4])
+    _legacy_splits.setdefault(_row[0], []).append((_target - _row[3], _target - _row[3] + _end - _start))
+for _owner, _spans in _legacy_splits.items():
+    _split_assembly_c_slices(_owner, tuple(sorted(_spans)), 'legacy_bios')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

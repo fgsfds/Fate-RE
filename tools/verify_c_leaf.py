@@ -34425,3 +34425,14 @@ for _symbol, _target, _start, _end in (
 ):
     LEAVES[_symbol] = (_target + 0x25600, _end - _start)
     LEAF_CODE_SLICES[_symbol] = ('probe_video_adapter_override_', _start, _end, 21)
+
+# Legacy graphics BIOS queries and their successful return values.
+LEAF_CONTEXT_SHA256['detect_legacy_video_bios_'] = 'ea5154f5ca800626dcec1b6f29fe4550dc5c73ee479fcc2ab902b4988f2512b8'
+LEGACY_BIOS_SPANS = (
+    (0x730da, 0, 5), (0x730eb, 0x11, 0x16), (0x730f2, 0x18, 0x1d),
+    (0x730fc, 0x1e, 0x23), (0x7310d, 0x2f, 0x35), (0x73115, 0x37, 0x3c),
+)
+for _index, (_target, _start, _end) in enumerate(LEGACY_BIOS_SPANS):
+    _symbol = f'legacy_bios_span_{_index}_'
+    LEAVES[_symbol] = (_target + 0x25600, _end - _start)
+    LEAF_CODE_SLICES[_symbol] = ('detect_legacy_video_bios_', _start, _end, 64)

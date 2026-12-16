@@ -8379,6 +8379,10 @@ GROUPS['ovrtest'] = (21, ('adapter_override_test_', 'adapter_override_load_'))
 OBJECT_NAMES.update(dict.fromkeys(GROUPS['ovrtest'][1], 'ovrtest'))
 COMPILER_GROUP_PUBLIC_LAYOUTS['ovrtest'] = (('probe_video_adapter_override_', 0),)
 
+GROUPS['legbios'] = (64, tuple(f'legacy_bios_span_{i}_' for i in range(6)))
+OBJECT_NAMES.update(dict.fromkeys(GROUPS['legbios'][1], 'legbios'))
+COMPILER_GROUP_PUBLIC_LAYOUTS['legbios'] = (('detect_legacy_video_bios_', 0),)
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

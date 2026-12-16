@@ -62,6 +62,12 @@ def instructions(row, markers):
         # These are aliases into audited public functions. Preserve their
         # known inline boundaries even when a marker report is not requested.
         inline_by_symbol = {
+            'legacy_bios_span_0_': (),
+            'legacy_bios_span_1_': (),
+            'legacy_bios_span_2_': (),
+            'legacy_bios_span_3_': (),
+            'legacy_bios_span_4_': (),
+            'legacy_bios_span_5_': (),
             'adapter_override_test_': (),
             'adapter_override_load_': (),
             'graphics_move_load_0_': (),
