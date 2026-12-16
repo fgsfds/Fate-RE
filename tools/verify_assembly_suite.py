@@ -7449,6 +7449,9 @@ _split_assembly_c_slices('select_crtc_35_bank',
 _split_assembly_c_slices('fill_dword_pattern',
     ((4, 6), (8, 10), (13, 14), (25, 30), (30, 31), (31, 37), (42, 48), (48, 49), (49, 52), (52, 55), (66, 74), (74, 77), (86, 88), (91, 92), (94, 96), (99, 100), (102, 104), (107, 108)), 'dword')
 
+_split_assembly_c_slices('fill_byte_pattern',
+    ((6, 8), (10, 12), (12, 13), (20, 23), (23, 28), (34, 36), (45, 48), (48, 49)), 'bytes')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

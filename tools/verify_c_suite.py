@@ -8475,6 +8475,9 @@ OBJECT_NAMES.update({f'crtc_bank_part_{i}_': 'crtcsel' for i in range(3)})
 OBJECT_NAMES['fill_dwords_'] = 'filldw'
 OBJECT_NAMES.update({f'fill_dwords_part_{i}_': 'filldw' for i in range(18)})
 
+OBJECT_NAMES['fill_bytes_'] = 'fillby'
+OBJECT_NAMES.update({f'fill_bytes_part_{i}_': 'fillby' for i in range(8)})
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

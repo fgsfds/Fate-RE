@@ -72,15 +72,17 @@ The [CRTC bank selector](src/runtime/graphics_crtc_bank.c) supplies three compil
 
 The [dword fill draft](src/runtime/fill_dwords.c) supplies 50 compiler-generated alignment, store and return bytes. Its [3,104 comparisons](tools/check_fill_dwords.py) check memory and preserved registers across alignments and counts.
 
+The [byte fill draft](src/runtime/fill_bytes.c) supplies 19 compiler-generated alignment, call and tail bytes. Its [2,064 comparisons](tools/check_fill_bytes.py) check memory and preserved registers.
+
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 336,605 | 81.180% |
+| Compiler-generated instructions | 336,624 | 81.185% |
 | Compiler-generated switch table | 24 | 0.006% |
 | Inline assembly in C objects | 19,608 | 4.729% |
-| Standalone assembly, tables and alignment | 57,014 | 13.750% |
+| Standalone assembly, tables and alignment | 56,995 | 13.746% |
 | Unattributed tables and C bytes | 1,388 | 0.335% |
-| **Known assembly including inline assembly** | 76,622 | 18.479% |
+| **Known assembly including inline assembly** | 76,603 | 18.475% |
 <!-- code-attribution:end -->
 
 The bundled build uses the recovered Watcom 10.5 compiler. Its hash and version banner are verified. The original game compiler version remains unconfirmed. The optional Watcom 10.0a build requires a separate local installation. See [compiler recovery](docs/WATCOM-105-RECOVERY.md).

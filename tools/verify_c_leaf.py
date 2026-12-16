@@ -34677,3 +34677,12 @@ for _i, (_address, _start, _end) in enumerate([(405019, 4, 6), (405023, 9, 11), 
     _symbol = f'fill_dwords_part_{_i}_'
     LEAVES[_symbol] = (_address + 0x25600, _end - _start)
     LEAF_CODE_SLICES[_symbol] = ('fill_dwords_', _start, _end, 0x57)
+
+# The byte-fill draft supplies alignment, helper call and tail stores.
+FUNCTION_ADDRESSES['fill_dword_pattern_'] = 0x62e17
+LEAF_CONTEXT_SHA256['fill_bytes_'] = '794b6d6eaf00700613c395706a1fd76685a28e465a9c77951d46dfb2df23892e'
+LEAF_CONTEXT_FIXUPS['fill_bytes_'] = {0x42: ('fill_dword_pattern_', True)}
+for _i, (_address, _start, _end) in enumerate([(404966, 18, 20), (404970, 28, 30), (404972, 39, 40), (404980, 62, 65), (404983, 65, 70), (404994, 28, 30), (405005, 108, 111), (405008, 115, 116)]):
+    _symbol = f'fill_bytes_part_{_i}_'
+    LEAVES[_symbol] = (_address + 0x25600, _end - _start)
+    LEAF_CODE_SLICES[_symbol] = ('fill_bytes_', _start, _end, 0x74)
