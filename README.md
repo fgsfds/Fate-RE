@@ -20,8 +20,9 @@ The heap growth dispatch and limit checks match 65 bytes. The [32 shared-frame
 cases](tools/check_heap_dispatch.py) verify extender selection and failure paths.
 Three bytes remain inline for the stack request load.
 
-The [heap-list scan](src/runtime/find_growth_region.c) matches all 24 bytes,
-including its branches. Three bytes use an inline EBP load in the shared frame.
+The [heap-list scan](src/runtime/find_growth_region.c) matches all 33 bytes,
+including setup and branches. Six bytes are inline for the shared frame.
+The [128 replay cases](tools/check_growth_scan.py) cover list boundaries.
 
 The [far-memory move draft](src/runtime/far_move.c) passes 504 protected-mode
 comparisons. Seven compiler-generated frame bytes match the original. The
@@ -105,12 +106,12 @@ The [CRT argument initializer](src/runtime/initialize_arguments.c) supplies new 
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 336,959 | 81.266% |
+| Compiler-generated instructions | 336,968 | 81.268% |
 | Compiler-generated switch table | 24 | 0.006% |
 | Inline assembly in C objects | 19,621 | 4.732% |
-| Standalone assembly, tables and alignment | 56,647 | 13.662% |
+| Standalone assembly, tables and alignment | 56,638 | 13.660% |
 | Unattributed tables and C bytes | 1,388 | 0.335% |
-| **Known assembly including inline assembly** | 76,268 | 18.394% |
+| **Known assembly including inline assembly** | 76,259 | 18.392% |
 <!-- code-attribution:end -->
 
 The bundled build uses the recovered Watcom 10.5 compiler. Its hash and version banner are verified. The original game compiler version remains unconfirmed. The optional Watcom 10.0a build requires a separate local installation. See [compiler recovery](docs/WATCOM-105-RECOVERY.md).

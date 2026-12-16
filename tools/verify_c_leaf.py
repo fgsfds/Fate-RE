@@ -3600,7 +3600,7 @@ DATA_OFFSETS.update({'_inventory_override_request': 424318, '_inventory_override
 # These main-public entries are supplied separately: menu-loop assembly and
 # status-panel compiler contexts. Keep their original main-public tails.
 LEAF_ENTRY_PREFIXES = {'run_menu_loop_': 17, 'draw_status_panel_': 84}
-LEAF_PRIVATE_PREFIXES = {'find_growth_region_': 20}
+LEAF_PRIVATE_PREFIXES = {}
 # Only these compiler-prefix references may be excluded from the main-public
 # tail. Independently verified entry suppliers own the production operands.
 LEAF_ENTRY_PREFIX_FIXUPS = {
@@ -34183,9 +34183,10 @@ for _i, (_original, _compiled, _length) in enumerate(((0, 0, 2), (0x5d, 0x8f, 5)
     LEAVES[_symbol] = (0x886ce + _original, _length)
     LEAF_CODE_SLICES[_symbol] = ('far_memmove_', _compiled, _compiled + _length, 148)
 
-# Watcom emits the loop body before its public entry at offset 20.
-LEAVES['find_growth_region_'] = (0x8abf1, 24)
-LEAF_CONTEXT_SHA256['find_growth_region_'] = '2243b84a915daea31b517cb1c8cb8137a2ebbdef1ce8020194892fcc13f91af6'
+# The entry now includes the heap-head load and saved growth span.
+LEAVES['find_growth_region_'] = (0x8abe8, 33)
+LEAF_CONTEXT_SHA256['find_growth_region_'] = 'b44328292f1d26b99be15f4f6d10c87b2ddc857908b74048ed6700904983f7d9'
+LEAF_CONTEXT_FIXUPS['find_growth_region_'] = {2: ('_near_heap_head', False)}
 
 # Separate-heap dispatch shares the enclosing growth frame.
 FUNCTION_ADDRESSES['expand_dgroup_return_'] = 0x65670

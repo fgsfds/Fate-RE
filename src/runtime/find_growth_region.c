@@ -4,6 +4,7 @@
  */
 typedef struct Region Region;
 struct Region { unsigned size; Region *previous, *next; };
+extern Region *near_heap_head;
 
 extern void load_next(Region *);
 #pragma aux load_next = "mov ebp,[edx+8]" parm [edx] modify exact [];
@@ -15,11 +16,15 @@ extern unsigned growth_base(void);
 #pragma aux growth_base = value [ebx] modify exact [];
 extern void set_region(Region *);
 #pragma aux set_region = parm [edx] modify exact [];
+extern void save_span(void);
+#pragma aux save_span = "mov [esp],eax" modify exact [];
 
 void find_growth_region(void);
 #pragma aux find_growth_region modify exact [edx] aborts;
 void find_growth_region(void)
 {
+    set_region(near_heap_head);
+    save_span();
     goto check_region;
 inspect_region:
     load_next(current_region());

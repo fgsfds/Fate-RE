@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 14060,
-  "unique_code_bytes": 357992,
-  "le_pointers": 20658,
+  "unique_code_bytes": 358001,
+  "le_pointers": 20659,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -131016,12 +131016,12 @@
     {
       "symbol": "find_growth_region_",
       "object": "findgrow.obj",
-      "object_sha256": "5366cabe3fd8f02337a187fc7e1987b86ca9925c04ea2c785f7ec35a9fffca13",
-      "sha256": "2243b84a915daea31b517cb1c8cb8137a2ebbdef1ce8020194892fcc13f91af6",
-      "raw_offset": "0x8abf1",
-      "loaded_address": "0x655f1",
-      "bytes": 24,
-      "le_pointers": 0
+      "object_sha256": "3298a00734e4c9cdc0450a401a6eaf7ed2d94ebd1da625f460d73158e8630039",
+      "sha256": "514c8e31b1abddbe23b133e2552afde9d615cfd3d5a7832ded324371c34054fe",
+      "raw_offset": "0x8abe8",
+      "loaded_address": "0x655e8",
+      "bytes": 33,
+      "le_pointers": 1
     },
     {
       "symbol": "heap_region_test_",

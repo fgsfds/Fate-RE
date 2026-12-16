@@ -8326,9 +8326,9 @@ OBJECT_NAMES.update({f'near_allocate_part_{i}_': 'nearmal' for i in range(6)})
 GROUPS['rtfmove'] = (148, ('far_move_part_0_', 'far_move_part_1_'))
 OBJECT_NAMES.update({f'far_move_part_{i}_': 'rtfmove' for i in range(2)})
 COMPILER_GROUP_PUBLIC_LAYOUTS['rtfmove'] = (('far_memmove_', 0),)
-GROUPS['findgrow'] = (24, ('find_growth_region_',))
+GROUPS['findgrow'] = (33, ('find_growth_region_',))
 OBJECT_NAMES['find_growth_region_'] = 'findgrow'
-COMPILER_GROUP_PUBLIC_LAYOUTS['findgrow'] = (('find_growth_region_', 20),)
+COMPILER_GROUP_PUBLIC_LAYOUTS['findgrow'] = (('find_growth_region_', 0),)
 GROUPS['dispgrow'] = (40, ('dispatch_heap_growth_',))
 OBJECT_NAMES['dispatch_heap_growth_'] = 'dispgrow'
 COMPILER_GROUP_PUBLIC_LAYOUTS['dispgrow'] = (('dispatch_heap_growth_', 0),)

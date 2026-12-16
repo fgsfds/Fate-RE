@@ -7508,6 +7508,11 @@ _relocs = {0x6558b + site - _row[3]: target for site, target in
 _split_assembly_c_slices(_row[0], ((0x6558b - _row[3], 0x65599 - _row[3]),),
                          'segment_limit', _relocs)
 
+_row = next(row for row in ROUTINES if row[1] == 'runtime/near_heap_growth.asm'
+            and row[3] <= 0x655e8 and 0x655f1 <= row[3] + row[4])
+_split_assembly_c_slices(_row[0], ((0x655e8 - _row[3], 0x655f1 - _row[3]),),
+                         'growth_scan_setup', {0x655ea - _row[3]: 0x941b8})
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
