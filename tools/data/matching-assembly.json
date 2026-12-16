@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3735,
-  "unique_code_bytes": 56569,
-  "le_pointers": 1888,
+  "routines": 3736,
+  "unique_code_bytes": 56555,
+  "le_pointers": 1886,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -46463,16 +46463,28 @@
       "le_pointers": 0
     },
     {
-      "symbol": "resize_data_segment_resize_frame_retained_suffix_resize_result_0_retained_suffix_resize_result_1_retained_suffix_resize_pages_retained_suffix",
+      "symbol": "resize_data_segment_resize_frame_retained_suffix_resize_result_0_retained_suffix_resize_result_1_retained_suffix_resize_pages_retained_suffix_resize_publish_retained_0",
       "source": "src/runtime/dos_break.asm",
       "binary": "dos_break.bin",
-      "sha256": "51cda4a9660fee17ceab13b28b2933e80e2804491aa1346f6bb63f453b0e9f60",
-      "bytes": 26,
+      "sha256": "6caa986b922a1eb70abf290cbfdac7cee525dd0f895faf114a4ec16fa05c8fd0",
+      "bytes": 2,
       "raw_offset": "0x906d0",
       "loaded_address": "0x6b0d0",
       "public_entry": "0x6b0d0",
       "binary_offset": 359,
-      "le_pointers": 2
+      "le_pointers": 0
+    },
+    {
+      "symbol": "resize_data_segment_resize_frame_retained_suffix_resize_result_0_retained_suffix_resize_result_1_retained_suffix_resize_pages_retained_suffix_resize_publish_retained_suffix",
+      "source": "src/runtime/dos_break.asm",
+      "binary": "dos_break.bin",
+      "sha256": "830193da397834550ffe5d6d68d522ae78bfc415a654ec5b230e460bb65ccb72",
+      "bytes": 10,
+      "raw_offset": "0x906e0",
+      "loaded_address": "0x6b0e0",
+      "public_entry": "0x6b0e0",
+      "binary_offset": 375,
+      "le_pointers": 0
     }
   ]
 }

@@ -25,7 +25,8 @@ ATTR_END = '<!-- code-attribution:end -->'
 # Shared-frame heap checks replace 28 inline bytes with 15 register/selector bytes.
 # The combined region scan and extension replace 17 inline bytes with 15.
 # Page preparation moves seven inline bytes into the C inventory.
-INLINE_BYTES = 19613
+# Resize publication adds three inline stack-load bytes.
+INLINE_BYTES = 19616
 UNATTRIBUTED_BYTES = 1388
 SWITCH_TABLE_BYTES = 24
 

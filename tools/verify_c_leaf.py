@@ -34820,3 +34820,8 @@ LEAF_CONTEXT_FIXUPS['prepare_resize_pages_'] = {
     0x30: ('resume_resize_', True),
 }
 FUNCTION_ADDRESSES['resume_resize_'] = 0x6b083
+
+LEAVES['publish_resize_limit_'] = (0x906d2, 14)
+LEAF_CONTEXT_FIXUPS['publish_resize_limit_'] = {
+    4: ('_memory_limit', False), 10: ('_memory_limit', False),
+}
