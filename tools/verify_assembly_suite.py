@@ -7131,7 +7131,7 @@ if (_base != 0x65535 or _size != 324
     raise ValueError('Unexpected heap growth slice')
 if {site for site in _fields if 0x7f <= site < 0x92} != {0x81}:
     raise ValueError('Unexpected heap limit calculation pointers')
-for _a, _b in ((0, 0x64), (0x7c, 0x7f), (0xb3, 0xe3), (0xfe, 0x11d), (0x13b, _size)):
+for _a, _b in ((0, 0x2e), (0xb3, 0xe3), (0xfe, 0x11d), (0x13b, _size)):
     _symbol = 'expand_dgroup_retained_' + format(_a, 'x')
     _pointers = {site - _a: target for site, target in _fields.items() if _a <= site < _b}
     ROUTINES.append((_symbol, _source, _file, _base + _a, _b - _a, _pointers))
@@ -7493,20 +7493,6 @@ _relocs = {0x6553b + site - _row[3]: target for site, target in
            ((2, 0x9449a), (0xb, 0x9449b), (0x14, 0x9449a))}
 _split_assembly_c_slices(_row[0], ((0x6553b - _row[3], 0x65563 - _row[3]),),
                          'growth_dispatch', _relocs)
-
-_row = next(row for row in ROUTINES if row[1] == 'runtime/near_heap_growth.asm'
-            and row[3] <= 0x65563 and 0x6557c <= row[3] + row[4])
-_relocs = {0x65563 + site - _row[3]: target for site, target in
-           ((2, 0x97494), (0x12, 0x9446c))}
-_split_assembly_c_slices(_row[0], ((0x65563 - _row[3], 0x6557c - _row[3]),),
-                         'growth_limit', _relocs)
-
-_row = next(row for row in ROUTINES if row[1] == 'runtime/near_heap_growth.asm'
-            and row[3] <= 0x6558b and 0x65599 <= row[3] + row[4])
-_relocs = {0x6558b + site - _row[3]: target for site, target in
-           ((2, 0x9449a),)}
-_split_assembly_c_slices(_row[0], ((0x6558b - _row[3], 0x65599 - _row[3]),),
-                         'segment_limit', _relocs)
 
 _row = next(row for row in ROUTINES if row[1] == 'runtime/near_heap_growth.asm'
             and row[3] <= 0x655e8 and 0x655f1 <= row[3] + row[4])

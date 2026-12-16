@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 14060,
-  "unique_code_bytes": 358001,
+  "routines": 14057,
+  "unique_code_bytes": 358019,
   "le_pointers": 20659,
   "non_routine_code_spans": [
     {
@@ -130974,44 +130974,14 @@
       "le_pointers": 3
     },
     {
-      "symbol": "check_growth_limit_",
-      "object": "limdisp.obj",
-      "object_sha256": "9a9394243209e438798d05c13a7f907f19ebddd8d9811db31a009a2b74afe83c",
-      "sha256": "136222b9853c28f7eb7cffeab09f9eb5cdee7db9a0ebf4ee5fdaac68b57aa711",
+      "symbol": "growth_checks_",
+      "object": "growchk.obj",
+      "object_sha256": "3a296608f95f3ccc6f5fac16b76e9795a629e08798509eb398ff4d078fa9ef47",
+      "sha256": "811eed7b052908a877d56c3d9284aa4431724d8bf905a42d9e527f8029504282",
       "raw_offset": "0x8ab63",
       "loaded_address": "0x65563",
-      "bytes": 25,
-      "le_pointers": 2
-    },
-    {
-      "symbol": "update_segment_limit_",
-      "object": "seglim.obj",
-      "object_sha256": "959c600b7587063711e5f258ac3f5402d14bded10feeba4473998c10dee86828",
-      "sha256": "b050d41466cc9174f6e69582076fffbba1d28c70e219d2ecd7c7a470f758b7ab",
-      "raw_offset": "0x8ab8b",
-      "loaded_address": "0x6558b",
-      "bytes": 38,
-      "le_pointers": 3
-    },
-    {
-      "symbol": "expand_heap_limit_calc_",
-      "object": "heapgrow.obj",
-      "object_sha256": "c0361ce8cc6260df369f2afde452ba07b8c44a128e17796a935d2e64cd38ff54",
-      "sha256": "c91a741891a8dc6f814815874e918d0a003eaec267372b03929dec5f63ccaee6",
-      "raw_offset": "0x8abb4",
-      "loaded_address": "0x655b4",
-      "bytes": 19,
-      "le_pointers": 1
-    },
-    {
-      "symbol": "resize_heap_growth_segment_",
-      "object": "heapgrow.obj",
-      "object_sha256": "11c441d993de12062101b058a46bd108c5718e0be9b5f9346ee61ac66ec11c58",
-      "sha256": "b959c4cf8d3cfe4a3eb7821b8436e7b5afc75b1bd99b0486bddb316f5c30c73b",
-      "raw_offset": "0x8abc7",
-      "loaded_address": "0x655c7",
-      "bytes": 33,
-      "le_pointers": 0
+      "bytes": 133,
+      "le_pointers": 6
     },
     {
       "symbol": "find_growth_region_",

@@ -8499,6 +8499,20 @@ OBJECT_NAMES.update({f'init_arguments_part_{i}_': 'initargs' for i in range(14)}
 OBJECT_NAMES['sbrk_'] = 'adjbrk'
 OBJECT_NAMES.update({f'adjust_break_part_{i}_': 'adjbrk' for i in range(9)})
 
+# The former heap fragments remain in the compiler context for heapgrow.
+# Their physical bytes are now owned by the shared-frame checks.
+GROUPS['heapgrow'] = (GROUPS['heapgrow'][0], tuple(
+    s for s in GROUPS['heapgrow'][1] if s not in
+    ('expand_heap_limit_calc_', 'resize_heap_growth_segment_')))
+for _old_symbol in ('check_growth_limit_', 'update_segment_limit_',
+                    'expand_heap_limit_calc_', 'resize_heap_growth_segment_'):
+    del LEAVES[_old_symbol]
+for _old_group in ('limdisp', 'seglim'):
+    del GROUPS[_old_group]
+GROUPS['growchk'] = (133, ('growth_checks_',))
+OBJECT_NAMES['growth_checks_'] = 'growchk'
+COMPILER_GROUP_PUBLIC_LAYOUTS['growchk'] = (('growth_checks_', 0),)
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

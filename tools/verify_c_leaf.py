@@ -34786,3 +34786,14 @@ for _i, (_at, _start, _end) in enumerate((
     _symbol = f'adjust_break_part_{_i}_'
     LEAVES[_symbol] = (0x90569 + _at, _end - _start)
     LEAF_CODE_SLICES[_symbol] = ('sbrk_', _start, _end, 204)
+
+# The shared-frame compiler context includes rounding, selector refresh and resize guards.
+LEAVES['growth_checks_'] = (0x8ab63, 133)
+LEAF_CONTEXT_SHA256['growth_checks_'] = 'c30f81730e0c12bd9bbc1cef119baa16d64387501accf7cc2f8882aab1d885c7'
+LEAF_CONTEXT_FIXUPS['growth_checks_'] = {
+    0x02: ('_runtime_hook', False), 0x0c: ('expand_dgroup_return_', True),
+    0x12: ('_memory_limit', False), 0x1c: ('round_heap_request_', True),
+    0x24: ('expand_dgroup_return_', True), 0x2a: ('_dos_extender_type', False),
+    0x3a: ('_extender_flags', False), 0x4a: ('_memory_limit', False),
+    0x53: ('_memory_limit', False), 0x65: ('resize_data_segment_', True),
+}

@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3738,
-  "unique_code_bytes": 56638,
+  "routines": 3736,
+  "unique_code_bytes": 56620,
   "le_pointers": 1890,
   "non_routine_code_spans": [
     {
@@ -43787,18 +43787,6 @@
       "le_pointers": 0
     },
     {
-      "symbol": "expand_dgroup_retained_7c",
-      "source": "src/runtime/near_heap_growth.asm",
-      "binary": "near_heap_growth.bin",
-      "sha256": "cff18dd011195df689fcef9575bc316e57d40b3fa9b346e2fe522f7e74e81574",
-      "bytes": 3,
-      "raw_offset": "0x8abb1",
-      "loaded_address": "0x655b1",
-      "public_entry": "0x655b1",
-      "binary_offset": 299,
-      "le_pointers": 0
-    },
-    {
       "symbol": "expand_dgroup_retained_13b",
       "source": "src/runtime/near_heap_growth.asm",
       "binary": "near_heap_growth.bin",
@@ -46496,18 +46484,6 @@
       "loaded_address": "0x65535",
       "public_entry": "0x65535",
       "binary_offset": 175,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "expand_dgroup_retained_0_growth_dispatch_retained_suffix_growth_limit_retained_suffix_segment_limit_retained_0",
-      "source": "src/runtime/near_heap_growth.asm",
-      "binary": "near_heap_growth.bin",
-      "sha256": "3cdd804323dd8c1f34cc1425304ffbf01ee65de9896fb68b250ae3957e8cdd59",
-      "bytes": 15,
-      "raw_offset": "0x8ab7c",
-      "loaded_address": "0x6557c",
-      "public_entry": "0x6557c",
-      "binary_offset": 246,
       "le_pointers": 0
     }
   ]

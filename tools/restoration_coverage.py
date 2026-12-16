@@ -22,7 +22,8 @@ ATTR_END = '<!-- code-attribution:end -->'
 # Packed blit wrappers use 16 inline bytes for register and segment handling.
 # CRTC bank selection uses 17 inline port I/O bytes.
 # The DOS break allocation path adds 13 inline interrupt and carry conversion bytes.
-INLINE_BYTES = 19621
+# Shared-frame heap checks replace 28 inline bytes with 15 register/selector bytes.
+INLINE_BYTES = 19608
 UNATTRIBUTED_BYTES = 1388
 SWITCH_TABLE_BYTES = 24
 

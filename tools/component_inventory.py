@@ -62,7 +62,7 @@ def instructions(row, markers):
         # These are aliases into audited public functions. Preserve their
         # known inline boundaries even when a marker report is not requested.
         inline_by_symbol = {
-            'update_segment_limit_': ((0x19, 0x20),),
+            'growth_checks_': ((0x19, 0x1b), (0x41, 0x48), (0x4e, 0x51), (0x7e, 0x81)),
             'check_growth_limit_': (),
             'dispatch_heap_growth_': ((0x1b, 0x1e),),
             'find_growth_region_': ((6, 9), (0xb, 0xe)),

@@ -194,8 +194,7 @@ runtime/near_heap_allocate heapall
 runtime/near_heap_growth heapgrow
 runtime/find_growth_region findgrow
 runtime/dispatch_heap_growth dispgrow
-runtime/check_heap_growth_limit limdisp
-runtime/update_segment_limit seglim
+runtime/heap_growth_checks growchk
 runtime/dos_file_open_binary dosbin
 runtime/dos_access dosacc
 runtime/timer_irq_mask timerirq
