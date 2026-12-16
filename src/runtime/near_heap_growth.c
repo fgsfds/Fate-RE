@@ -210,3 +210,36 @@ void release_initial_heap_block(void)
     free((void *)from_ax());
     in_ax(1);
 }
+
+extern unsigned long from_bp(void);
+#pragma aux from_bp = value [ebp] modify exact [];
+extern unsigned long from_cx(void);
+#pragma aux from_cx = value [ecx] modify exact [];
+extern void in_cx(unsigned long);
+#pragma aux in_cx = parm [ecx] modify exact [];
+extern unsigned long from_si(void);
+#pragma aux from_si = value [esi] modify exact [];
+extern void in_si(unsigned long);
+#pragma aux in_si = parm [esi] modify exact [];
+/* EBP belongs to the original shared frame and is restored by its epilogue. */
+extern void load_span_in_bp(void);
+#pragma aux load_span_in_bp = "mov ebp,[esp]" modify exact [];
+extern void request_out_si(void);
+#pragma aux request_out_si = "mov [esp],esi" modify exact [];
+extern void continue_heap_release(void);
+#pragma aux continue_heap_release = "db 0ebh, 1fh" /* marker-rel8 +2,+2 */ modify exact [];
+
+void extend_contiguous_heap(void);
+#pragma aux extend_contiguous_heap modify exact [esi ecx ebx] aborts;
+void extend_contiguous_heap(void)
+{
+    request_in_si();
+    in_si(from_si() + 4UL);
+    request_out_si();
+    *(volatile unsigned *)&HEAP(from_dx())->size += from_si();
+    load_span_in_bp();
+    in_cx(from_ax() + from_bp());
+    in_bx(from_ax());
+    *(volatile unsigned long *)from_cx() = ~0UL;
+    continue_heap_release();
+}

@@ -33680,3 +33680,6 @@ LEAF_CONTEXT_FIXUPS['expand_heap_limit_calc_'] = {2: ('_memory_limit', False)}
 LEAVES['release_initial_heap_block_'] = (0x8ac52, 30)
 LEAF_CODE_SLICES['release_initial_heap_block_'] = ('release_initial_heap_block_', 0, 30, 30)
 LEAF_CONTEXT_FIXUPS['release_initial_heap_block_'] = {21: ('free_', True)}
+
+LEAVES['extend_contiguous_heap_'] = (0x8ac18, 27)
+LEAF_CODE_SLICES['extend_contiguous_heap_'] = ('extend_contiguous_heap_', 0, 27, 27)
