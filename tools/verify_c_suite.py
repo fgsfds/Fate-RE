@@ -8247,6 +8247,10 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['heapgrow'] = tuple(
     (symbol, sum(LEAVES[s][1] for s in NEAR_HEAP_GROWTH[:i]))
     for i, symbol in enumerate(NEAR_HEAP_GROWTH))
 
+GROUPS['dwrite'] = (124, ())
+OBJECT_NAMES['write_append_seek_'] = 'dwrite'
+COMPILER_GROUP_PUBLIC_LAYOUTS['dwrite'] = (('write_stream_descriptor_', 0),)
+
 COMPILER_GROUP_PUBLIC_LAYOUTS['strmore'] = (
     ('strncpy_', 0), ('format_integer_', 37), ('strncmp_', 64), ('strcat_', 105), ('copy_string_pair_', 152))
 

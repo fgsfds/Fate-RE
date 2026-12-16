@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13651,
-  "unique_code_bytes": 353780,
+  "routines": 13652,
+  "unique_code_bytes": 353802,
   "le_pointers": 20511,
   "non_routine_code_spans": [
     {
@@ -128531,6 +128531,16 @@
       "raw_offset": "0x88082",
       "loaded_address": "0x62a82",
       "bytes": 21,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "write_append_seek_",
+      "object": "dwrite.obj",
+      "object_sha256": "043e3cfea2ee4d372f3735bdbb779912b19c0fc2d4a31fae4974fcfe966d8fc4",
+      "sha256": "12e284e875c626994e89f54b4422a6ad5947ec2aacaaad8344bed54cacae9124",
+      "raw_offset": "0x880db",
+      "loaded_address": "0x62adb",
+      "bytes": 22,
       "le_pointers": 0
     },
     {

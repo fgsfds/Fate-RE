@@ -33691,6 +33691,8 @@ LEAF_CONTEXT_FIXUPS['resize_heap_growth_segment_'] = {3: ('resize_data_segment_'
 
 LEAVES['strcat_scan_copy_'] = (0x8582e, 14)
 LEAF_CODE_SLICES['strcat_scan_copy_'] = ('strcat_', 8, 22, 47)
+LEAVES['write_append_seek_'] = (0x880db, 22)
+LEAF_CODE_SLICES['write_append_seek_'] = ('write_stream_descriptor_', 0x1d, 0x33, 124)
 LEAVES['strcat_copy_pair_'] = (0x85842, 14)
 LEAF_CODE_SLICES['strcat_copy_pair_'] = ('strcat_', 24, 38, 47)
 
