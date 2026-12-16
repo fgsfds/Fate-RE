@@ -107,3 +107,13 @@ void text_update_bios_cursor(void)
     text_bios_cursor(newline_from_eax(), (short)cursor_from_bx(), 0,
         (short)(newline_from_edx() + text_cursor_column));
 }
+
+long text_pair_fits(void);
+#pragma aux text_pair_fits value [eax] modify exact [eax edx];
+long text_pair_fits(void)
+{
+    newline_eax_arg(text_window_right);
+    newline_edx_arg(text_cursor_column);
+    newline_eax_arg(newline_from_eax() - 1);
+    return newline_from_edx() <= newline_from_eax();
+}

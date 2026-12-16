@@ -6398,10 +6398,11 @@ if (_base != 0x6e912 or _size != 412
         or {site for site in _fields if 0x75 <= site < 0x80} != {119}
         or {site for site in _fields if 0x99 <= site < 0xb6} != {156, 166, 178}
         or {site for site in _fields if 0x16f <= site < 0x18a} != {375, 382}
+        or {site for site in _fields if 0xbe <= site < 0xcf} != {193, 200}
         or {site for site in _fields if 0x108 <= site < 0x161} != {266, 273, 282, 291, 297, 303, 310, 333, 341, 349}
-        or any(site < bound < site + 4 for site in _fields for bound in (0x2f, 0x64, 0x75, 0x80, 0x99, 0xb6, 0x108, 0x161, 0x16f, 0x18a))):
+        or any(site < bound < site + 4 for site in _fields for bound in (0x2f, 0x64, 0x75, 0x80, 0x99, 0xb6, 0xbe, 0xcf, 0x108, 0x161, 0x16f, 0x18a))):
     raise ValueError('Unexpected translated newline partition')
-for _a, _b in ((0, 0x2f), (0x64, 0x75), (0x80, 0x99), (0xb6, 0x108), (0x161, 0x16f), (0x18a, _size)):
+for _a, _b in ((0, 0x2f), (0x64, 0x75), (0x80, 0x99), (0xb6, 0xbe), (0xcf, 0x108), (0x161, 0x16f), (0x18a, _size)):
     _symbol = 'write_text_retained_' + format(_a, 'x')
     _pointers = {site - _a: target for site, target in _fields.items() if _a <= site < _b}
     ROUTINES.append((_symbol, _source, _file, _base + _a, _b - _a, _pointers))

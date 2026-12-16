@@ -68,6 +68,7 @@ def instructions(row, markers):
             'text_draw_single_': (),
             'text_carriage_return_': (),
             'text_update_bios_cursor_': (),
+            'text_pair_fits_': (),
             'newline_column_': (),
             'text_newline_': (),
             'scroll_text_move_bounds_': ((23, 24), (33, 34), (62, 63), (73, 74)),

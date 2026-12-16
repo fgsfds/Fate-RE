@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13624,
-  "unique_code_bytes": 353193,
-  "le_pointers": 20506,
+  "routines": 13625,
+  "unique_code_bytes": 353210,
+  "le_pointers": 20508,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -134372,6 +134372,16 @@
       "loaded_address": "0x6e9ab",
       "bytes": 29,
       "le_pointers": 3
+    },
+    {
+      "symbol": "text_pair_fits_",
+      "object": "txtout.obj",
+      "object_sha256": "7c3ec2da0ac5ceaf418f9202573d84d7f1df566592126700fa6b79f91a532473",
+      "sha256": "2749f28eca273c1fff0bae54ddc896ee052cc83b8d58e4271e7f8c071d4beeaa",
+      "raw_offset": "0x93fd0",
+      "loaded_address": "0x6e9d0",
+      "bytes": 17,
+      "le_pointers": 2
     },
     {
       "symbol": "text_wrap_cursor_",

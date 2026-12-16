@@ -33664,3 +33664,8 @@ LEAF_CODE_SLICES['text_update_bios_cursor_'] = ('text_update_bios_cursor_', 0, 2
 LEAF_CONTEXT_FIXUPS['text_update_bios_cursor_'] = {
     8: ('_text_cursor_row', False), 15: ('_active_text_page', False),
     30: ('_text_cursor_column', False)}
+
+LEAVES['text_pair_fits_'] = (0x93fd0, 17)
+LEAF_CODE_SLICES['text_pair_fits_'] = ('text_pair_fits_', 0, 17, 26)
+LEAF_CONTEXT_FIXUPS['text_pair_fits_'] = {
+    3: ('_text_window_right', False), 10: ('_text_cursor_column', False)}
