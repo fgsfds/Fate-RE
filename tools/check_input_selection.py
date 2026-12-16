@@ -321,6 +321,8 @@ def bind_production(exe,build,*,stop=699,asm=None):
         ('input_cursor_strafe_delta_adjust_',0x2dba2),
         ('input_cursor_map_x_negate_',0x2dbac),
         ('input_cursor_map_x_negate_strafe_',0x2dbc2),
+        ('input_cursor_turn_delta_scale_',0x2ddba),
+        ('input_cursor_mouse_delta_store_',0x2ddc6),
     ):
         fields={}
         code,data=v.bind_leaf_details(cursor,symbol,v.DATA_OFFSETS,
@@ -334,7 +336,7 @@ def bind_production(exe,build,*,stop=699,asm=None):
         assert code==original[row['address']-START:row['address']-START+row['size']]
         assert {site-row['address']:target for site,target in pointers.between(row['address'],row['address']+row['size'])}=={int(k):value for k,value in row['fixups'].items()}
         install(row['address'],code)
-    assert len(covered)==SIZE and output==original and C_sites==222
+    assert len(covered)==SIZE and output==original and C_sites==224
     fields={};natural,data=v.bind_leaf_details(blob,group.PUBLIC,layout['DATA'],address=START,functions=functions(),code_bindings=fields)
     assert not fields and len(natural)==1297 and len(data)==121
     sites={site-START:target for site,target in pointers.between(START,START+stop)}

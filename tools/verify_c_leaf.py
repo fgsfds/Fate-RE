@@ -33519,6 +33519,12 @@ LEAF_CODE_SLICES['input_cursor_map_x_negate_'] = (
 LEAVES['input_cursor_map_x_negate_strafe_'] = (0x531c2, 9)
 LEAF_CODE_SLICES['input_cursor_map_x_negate_strafe_'] = (
     'collect_input_cursor_context_', 0x6ea, 0x6f3, 2412)
+LEAVES['input_cursor_turn_delta_scale_'] = (0x533ba, 10)
+LEAF_CODE_SLICES['input_cursor_turn_delta_scale_'] = (
+    'collect_input_cursor_context_', 0x90e, 0x918, 2412)
+LEAVES['input_cursor_mouse_delta_store_'] = (0x533c6, 9)
+LEAF_CODE_SLICES['input_cursor_mouse_delta_store_'] = (
+    'collect_input_cursor_context_', 0x918, 0x921, 2412)
 
 
 if __name__ == '__main__':

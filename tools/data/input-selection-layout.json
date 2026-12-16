@@ -3380,15 +3380,20 @@
       "fixups": {}
     },
     {
-      "symbol": "input_selection_retained_10_tail_46_suffix_11",
+      "symbol": "input_selection_retained_10_tail_46_suffix_11_retained_0",
       "address": 187807,
-      "size": 48,
+      "size": 27,
       "binary_offset": 649,
       "fixups": {
-        "18": 1040121,
-        "30": 1040123,
-        "44": 1040114
+        "18": 1040121
       }
+    },
+    {
+      "symbol": "input_selection_retained_10_tail_46_suffix_11_retained_25",
+      "address": 187844,
+      "size": 2,
+      "binary_offset": 686,
+      "fixups": {}
     },
     {
       "symbol": "input_selection_retained_10_tail_46_upper_prefix",
