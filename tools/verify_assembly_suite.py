@@ -7234,6 +7234,9 @@ _split_assembly_c_slices('set_banked_graphics_mode',
      0x19e: 0x96d0d, 0x1a5: 0x96cfd, 0x1c8: 0x309200, 0x1d1: 0x309202,
      0x1da: 0x30920c, 0x1e8: 0x30920a})
 
+_split_assembly_c_slices('move_text_rows_prefix_text_buffer_retained_0',
+                         ((0, 12),), 'entry_frame')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

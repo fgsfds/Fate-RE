@@ -14,12 +14,14 @@ STACK, STOP, BASE, GDT = 0x500800, 0x3ff000, 0x100000, 0x400000
 CONTEXT = '3d134f0f9a259f612288dc9aaf4abd36efce8bc796b88d7f4d4be7e64525a08a'
 
 
-def bind_object(blob):
+def bind_object(blob, *, frame=False):
     segments, publics, names, _, fixups = verify.parsed_leaf_object(blob)
-    if publics != ((1, 0, 'move_text_rows_'),):
+    public = 'move_text_rows_frame_' if frame else 'move_text_rows_'
+    expected = '2c67cbd5187fb4448f75f8ea5dcd79b4a3b112157cc59938fffefa8f3b075bb7' if frame else CONTEXT
+    if publics != ((1, 0, public),):
         raise ValueError('Unexpected text-row public layout')
     code = bytearray(segments[1]['data'])
-    if hashlib.sha256(code).hexdigest() != CONTEXT:
+    if hashlib.sha256(code).hexdigest() != expected:
         raise ValueError('Text-row compiler context differs')
     for fix in fixups:
         if fix.segment != 1 or fix.target[0] != 2 or fix.relative:
@@ -78,11 +80,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('reference', type=Path)
     parser.add_argument('object', type=Path)
+    parser.add_argument('--frame', action='store_true', help='Check the alternate entry-frame draft')
     args = parser.parse_args()
     image = args.reference.read_bytes()
     if hashlib.sha256(image).hexdigest() != TARGET_SHA256:
         raise ValueError('Unknown reference executable')
-    code = bind_object(args.object.read_bytes())
+    code = bind_object(args.object.read_bytes(), frame=args.frame)
     cases = [(mode, page, columns, source, destination, step, count, first, last)
              for mode, page, columns in ((7, 0, 80), (3, 1, 80), (3, 2, 40))
              for source, destination, step, count in ((2, 3, 1, 3), (6, 5, -1, 3),

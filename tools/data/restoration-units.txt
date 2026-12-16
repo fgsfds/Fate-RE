@@ -1113,3 +1113,4 @@ fate/actor_goal agoal2 /3r /s /or /bt=dos /dPATH=2
 runtime/txtscrl txtscrl
 runtime/txtout txtout
 runtime/move_text_rows txtrows /4r /s /or /os /ms /r /bt=dos
+runtime/move_text_rows_frame txframe /4r /s /or /os /ms /r /bt=dos

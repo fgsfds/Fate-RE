@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13782,
-  "unique_code_bytes": 355595,
+  "routines": 13783,
+  "unique_code_bytes": 355607,
   "le_pointers": 20588,
   "non_routine_code_spans": [
     {
@@ -135721,6 +135721,16 @@
       "raw_offset": "0x94d91",
       "loaded_address": "0x6f791",
       "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "move_text_rows_frame_save_",
+      "object": "txframe.obj",
+      "object_sha256": "ce4dde8898c2ef4c3db0f9d685e55fa02d89038e0871e8b73ca324a8c6b6b223",
+      "sha256": "924b1426edb8c6ecc399886730d7ec29fd544dc0b3bd402a9868ebf8673d2de3",
+      "raw_offset": "0x94ec7",
+      "loaded_address": "0x6f8c7",
+      "bytes": 12,
       "le_pointers": 0
     },
     {
