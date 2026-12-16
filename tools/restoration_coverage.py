@@ -12,7 +12,7 @@ ATTR_START = '<!-- code-attribution:start -->'
 ATTR_END = '<!-- code-attribution:end -->'
 # Carried from the bundled compiler marker audit. Update these when a new
 # marker audit changes the split; ordinary C-only spans do not change it.
-INLINE_BYTES = 18907
+INLINE_BYTES = 18910
 UNATTRIBUTED_BYTES = 1388
 
 

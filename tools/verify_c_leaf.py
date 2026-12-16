@@ -33676,3 +33676,7 @@ LEAF_CODE_SLICES['expand_dgroup_limit_slice_'] = ('free_space_at_break_', 0x24, 
 LEAVES['expand_heap_limit_calc_'] = (0x8abb4, 19)
 LEAF_CODE_SLICES['expand_heap_limit_calc_'] = ('expand_heap_limit_calc_', 0, 19, 19)
 LEAF_CONTEXT_FIXUPS['expand_heap_limit_calc_'] = {2: ('_memory_limit', False)}
+
+LEAVES['release_initial_heap_block_'] = (0x8ac52, 30)
+LEAF_CODE_SLICES['release_initial_heap_block_'] = ('release_initial_heap_block_', 0, 30, 30)
+LEAF_CONTEXT_FIXUPS['release_initial_heap_block_'] = {21: ('free_', True)}

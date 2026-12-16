@@ -195,3 +195,18 @@ void expand_heap_limit_calc(unsigned long request)
         in_dx(~1UL);
     in_ax(from_dx());
 }
+
+/* Release the initial allocated block into the newly extended heap. */
+void release_initial_heap_block(void);
+#pragma aux release_initial_heap_block modify exact [eax] aborts;
+void release_initial_heap_block(void)
+{
+    request_in_ax();
+    in_al(from_al() | 1);
+    TAG(from_bx()) = from_ax();
+    ++*(volatile unsigned *)&HEAP(from_dx())->reserved[Allocations];
+    in_ax(from_bx() + 4UL);
+    *(volatile unsigned *)&HEAP(from_dx())->reserved[LargestFree] = ~0U;
+    free((void *)from_ax());
+    in_ax(1);
+}
