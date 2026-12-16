@@ -34388,3 +34388,10 @@ for _index, (_target, _start) in enumerate(GRAPHICS_MODE_CHECK_SPANS):
         _part = f'mode_check_compare_{_index}_'
         LEAVES[_part] = (_base + 35 + 0x25600, 8)
         LEAF_CODE_SLICES[_part] = ('check_extended_mode_', 35, 43, 50)
+
+# Reuse the zero-register and BIOS interrupt setup for other graphics queries.
+GRAPHICS_BIOS_SETUP_SPANS = (0x70878, 0x72ef6, 0x730df, 0x73101)
+for _index, _target in enumerate(GRAPHICS_BIOS_SETUP_SPANS):
+    _symbol = f'graphics_bios_setup_{_index}_'
+    LEAVES[_symbol] = (_target + 0x25600, 12)
+    LEAF_CODE_SLICES[_symbol] = ('check_extended_mode_', 2, 14, 50)

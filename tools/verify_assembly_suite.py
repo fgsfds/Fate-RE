@@ -7311,6 +7311,17 @@ for _index, (_target, _start) in enumerate(_mode_check_spans):
 for _owner, _spans in _compare_splits.items():
     _split_assembly_c_slices(_owner, tuple(sorted(_spans)), 'comparison')
 
+# The BIOS setup also occurs in adapter detection and mode selection.
+from verify_c_leaf import GRAPHICS_BIOS_SETUP_SPANS as _bios_setup_spans
+_bios_splits = {}
+for _target in _bios_setup_spans:
+    _row = next(row for row in ROUTINES
+                if row[1] in ('runtime/graphics_extended_mode.asm', 'runtime/graphics_adapter_probe.asm')
+                and row[3] <= _target and _target + 12 <= row[3] + row[4])
+    _bios_splits.setdefault(_row[0], []).append((_target - _row[3], _target - _row[3] + 12))
+for _owner, _spans in _bios_splits.items():
+    _split_assembly_c_slices(_owner, tuple(sorted(_spans)), 'bios_setup')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

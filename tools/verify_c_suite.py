@@ -8369,6 +8369,7 @@ GROUPS['modechk'] = (50, (
     *(f'mode_check_{part}_{i}_' for i in range(6) for part in ('mask', 'clear')),
     *(f'mode_check_compare_{i}_' for i in (0, 1, 5)),
 ))
+GROUPS['modechk'] = (50, GROUPS['modechk'][1] + tuple(f'graphics_bios_setup_{i}_' for i in range(4)))
 OBJECT_NAMES.update(dict.fromkeys(GROUPS['modechk'][1], 'modechk'))
 COMPILER_GROUP_PUBLIC_LAYOUTS['modechk'] = (('check_extended_mode_', 0),)
 

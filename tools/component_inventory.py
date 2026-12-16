@@ -62,6 +62,10 @@ def instructions(row, markers):
         # These are aliases into audited public functions. Preserve their
         # known inline boundaries even when a marker report is not requested.
         inline_by_symbol = {
+            'graphics_bios_setup_0_': ((6, 12),),
+            'graphics_bios_setup_1_': ((6, 12),),
+            'graphics_bios_setup_2_': ((6, 12),),
+            'graphics_bios_setup_3_': ((6, 12),),
             'mode_check_mask_0_': (),
             'mode_check_clear_0_': (),
             'mode_check_mask_1_': (),

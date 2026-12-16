@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13894,
-  "unique_code_bytes": 356716,
+  "routines": 13898,
+  "unique_code_bytes": 356764,
   "le_pointers": 20630,
   "non_routine_code_spans": [
     {
@@ -136644,6 +136644,16 @@
       "le_pointers": 1
     },
     {
+      "symbol": "graphics_bios_setup_0_",
+      "object": "modechk.obj",
+      "object_sha256": "e476aec5de5cd0746a26c02ba412e0b4cb6a0581bc686d7b979da4b3963da3dc",
+      "sha256": "99f877a36589bacf32ce34cc3a5e9dd0a7135fb3c373817ea1e2dfa5c56ec579",
+      "raw_offset": "0x95e78",
+      "loaded_address": "0x70878",
+      "bytes": 12,
+      "le_pointers": 0
+    },
+    {
       "symbol": "mode_check_span_0_",
       "object": "modechk.obj",
       "object_sha256": "e476aec5de5cd0746a26c02ba412e0b4cb6a0581bc686d7b979da4b3963da3dc",
@@ -137982,6 +137992,36 @@
       "loaded_address": "0x72e20",
       "bytes": 178,
       "le_pointers": 1
+    },
+    {
+      "symbol": "graphics_bios_setup_1_",
+      "object": "modechk.obj",
+      "object_sha256": "e476aec5de5cd0746a26c02ba412e0b4cb6a0581bc686d7b979da4b3963da3dc",
+      "sha256": "99f877a36589bacf32ce34cc3a5e9dd0a7135fb3c373817ea1e2dfa5c56ec579",
+      "raw_offset": "0x984f6",
+      "loaded_address": "0x72ef6",
+      "bytes": 12,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "graphics_bios_setup_2_",
+      "object": "modechk.obj",
+      "object_sha256": "e476aec5de5cd0746a26c02ba412e0b4cb6a0581bc686d7b979da4b3963da3dc",
+      "sha256": "99f877a36589bacf32ce34cc3a5e9dd0a7135fb3c373817ea1e2dfa5c56ec579",
+      "raw_offset": "0x986df",
+      "loaded_address": "0x730df",
+      "bytes": 12,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "graphics_bios_setup_3_",
+      "object": "modechk.obj",
+      "object_sha256": "e476aec5de5cd0746a26c02ba412e0b4cb6a0581bc686d7b979da4b3963da3dc",
+      "sha256": "99f877a36589bacf32ce34cc3a5e9dd0a7135fb3c373817ea1e2dfa5c56ec579",
+      "raw_offset": "0x98701",
+      "loaded_address": "0x73101",
+      "bytes": 12,
+      "le_pointers": 0
     },
     {
       "symbol": "map_first_coordinate_",
