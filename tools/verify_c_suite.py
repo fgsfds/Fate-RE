@@ -8236,9 +8236,9 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['txtscrl'] = (
     ('scroll_clear_text_top_', 316), ('scroll_clear_text_bottom_', 354))
 
 
-OBJECT_NAMES.update(dict.fromkeys(('newline_column_', 'text_newline_', 'text_wrap_cursor_'), 'txtout'))
-GROUPS['txtout'] = (127, ())
-COMPILER_GROUP_PUBLIC_LAYOUTS['txtout'] = (('newline_column_', 0), ('text_newline_', 12), ('text_wrap_cursor_', 53))
+OBJECT_NAMES.update(dict.fromkeys(('newline_column_', 'text_newline_', 'text_wrap_cursor_', 'text_draw_single_'), 'txtout'))
+GROUPS['txtout'] = (156, ())
+COMPILER_GROUP_PUBLIC_LAYOUTS['txtout'] = (('newline_column_', 0), ('text_newline_', 12), ('text_wrap_cursor_', 53), ('text_draw_single_', 127))
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

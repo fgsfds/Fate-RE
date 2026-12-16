@@ -59,3 +59,13 @@ disable:
 done:
     ;
 }
+
+extern void draw_text_character(long row, long column, long character);
+#pragma aux draw_text_character parm [eax] [edx] [ebx] modify exact [eax edx ebx];
+void text_draw_single(long character);
+#pragma aux text_draw_single parm [eax] modify exact [eax ebx edx] aborts;
+void text_draw_single(long character)
+{
+    draw_text_character(text_cursor_row, text_cursor_column, (short)character);
+    ++text_cursor_column;
+}

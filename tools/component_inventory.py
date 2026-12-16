@@ -65,6 +65,7 @@ def instructions(row, markers):
             'scroll_clear_text_top_': ((0, 6),),
             'scroll_clear_text_bottom_': ((7, 13),),
             'text_wrap_cursor_': (),
+            'text_draw_single_': (),
             'newline_column_': (),
             'text_newline_': (),
             'scroll_text_move_bounds_': ((23, 24), (33, 34), (62, 63), (73, 74)),

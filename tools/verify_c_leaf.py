@@ -33645,3 +33645,11 @@ LEAF_CONTEXT_FIXUPS['text_wrap_cursor_'] = {
     31: ('_text_window_bottom', False), 45: ('scroll_text_window_', True),
     54: ('_text_cursor_row', False), 62: ('_text_window_right', False),
     70: ('_text_cursor_column', False)}
+
+FUNCTION_ADDRESSES['draw_text_character_'] = 0x6f9a9
+
+LEAVES['text_draw_single_'] = (0x93fab, 29)
+LEAF_CODE_SLICES['text_draw_single_'] = ('text_draw_single_', 0, 29, 29)
+LEAF_CONTEXT_FIXUPS['text_draw_single_'] = {
+    3: ('_text_cursor_column', False), 13: ('_text_cursor_row', False),
+    18: ('draw_text_character_', True), 25: ('_text_cursor_column', False)}
