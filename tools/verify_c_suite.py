@@ -8383,7 +8383,7 @@ GROUPS['legbios'] = (64, tuple(f'legacy_bios_span_{i}_' for i in range(6)))
 OBJECT_NAMES.update(dict.fromkeys(GROUPS['legbios'][1], 'legbios'))
 COMPILER_GROUP_PUBLIC_LAYOUTS['legbios'] = (('detect_legacy_video_bios_', 0),)
 
-GROUPS['vgareg'] = (180, tuple(f'vga_register_span_{i}_' for i in range(17)))
+GROUPS['vgareg'] = (159, tuple(f'vga_register_span_{i}_' for i in range(15)))
 OBJECT_NAMES.update(dict.fromkeys(GROUPS['vgareg'][1], 'vgareg'))
 COMPILER_GROUP_PUBLIC_LAYOUTS['vgareg'] = (('probe_vga_registers_', 0),)
 

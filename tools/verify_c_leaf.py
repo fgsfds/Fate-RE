@@ -34438,27 +34438,25 @@ for _index, (_target, _start, _end) in enumerate(LEGACY_BIOS_SPANS):
     LEAF_CODE_SLICES[_symbol] = ('detect_legacy_video_bios_', _start, _end, 64)
 
 # VGA register probe. Port operations are inline, with C control flow.
-LEAF_CONTEXT_SHA256['probe_vga_registers_'] = '2a4b66ca9ae6fabfd5eade04d44b36bceaf644f79b2a5f5c84e47fc0e5b608dd'
+LEAF_CONTEXT_SHA256['probe_vga_registers_'] = '80a4d0cd001ef0c81ab567ab4154474c8e4e4f6814046d05178fbf118508bd6c'
 VGA_REGISTER_SPANS = (
-    (0x7311f, 0x5, 5),
-    (0x73126, 0xa, 1),
-    (0x73127, 0x10, 5),
-    (0x7312e, 0x15, 1),
-    (0x7312f, 0x1b, 5),
-    (0x73136, 0x20, 28),
-    (0x73154, 0x3e, 5),
-    (0x7315e, 0x44, 10),
-    (0x7316a, 0x53, 9),
-    (0x73177, 0x63, 18),
-    (0x7318c, 0x77, 3),
-    (0x73191, 0x84, 5),
-    (0x73198, 0x89, 9),
-    (0x731a5, 0x99, 4),
-    (0x731ae, 0xa1, 1),
-    (0x731b4, 0xa8, 5),
-    (0x731be, 0xae, 5),
+    (0x7311f, 0x2, 5),
+    (0x73126, 0x7, 1),
+    (0x73127, 0xa, 5),
+    (0x7312e, 0xf, 1),
+    (0x7312f, 0x12, 5),
+    (0x73136, 0x17, 28),
+    (0x73154, 0x35, 5),
+    (0x7315e, 0x3b, 43),
+    (0x7318c, 0x68, 3),
+    (0x73191, 0x72, 5),
+    (0x73198, 0x77, 9),
+    (0x731a3, 0x82, 8),
+    (0x731ae, 0x8c, 1),
+    (0x731b4, 0x93, 5),
+    (0x731be, 0x99, 5),
 )
 for _index, (_target, _start, _size) in enumerate(VGA_REGISTER_SPANS):
     _symbol = f'vga_register_span_{_index}_'
     LEAVES[_symbol] = (_target + 0x25600, _size)
-    LEAF_CODE_SLICES[_symbol] = ('probe_vga_registers_', _start, _start + _size, 180)
+    LEAF_CODE_SLICES[_symbol] = ('probe_vga_registers_', _start, _start + _size, 159)

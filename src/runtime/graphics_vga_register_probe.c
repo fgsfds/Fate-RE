@@ -1,8 +1,8 @@
 /* Probe the VGA CRTC and bank registers, restoring the bank register. */
 extern unsigned read_graphics_port(unsigned port);
 #pragma aux read_graphics_port = "sub eax,eax" "in al,dx" parm [edx] value [eax] modify exact [eax];
-extern void write_graphics_port(unsigned port, unsigned value);
-#pragma aux write_graphics_port = "out dx,al" parm [edx] [eax] modify exact [];
+extern void write_graphics_port(unsigned port, unsigned char value);
+#pragma aux write_graphics_port = "out dx,al" parm [edx] [al] modify exact [];
 int probe_vga_registers(void);
 #pragma aux probe_vga_registers value [eax] modify exact [eax ebx ecx edx];
 int probe_vga_registers(void)
