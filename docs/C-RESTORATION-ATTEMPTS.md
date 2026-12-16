@@ -447,3 +447,14 @@ before repeating a matrix.
 - **Weapon overlay:** private EDI save/X home keeps Y in EDI and defers pushes.
   Recover EAX Y and enabled branch with ordered signed reads/RET8.
   `work/render-weapon-staging-next/attempt-2/`.
+
+## Video setup
+
+- **`initialize_video_mode_` (883 bytes, 71 LE references):** a bounded
+  Ghidra 12.1.4 draft over the hash-pinned, relocated image shows a 32-word
+  copy/checksum, mode-dependent BIOS calls and VGA port writes, followed by
+  scanline-table initialization. Names and types remain speculative; the
+  draft is in `work/initialize-video-mode-ghidra/ghidra.log`. A focused 10.5
+  probe matched the 18-byte scanline loop and its `ylookup` LE reference;
+  it is now compiled from C. The BIOS and port-I/O paths remain in assembly.
+  A whole-function C trial needs stronger evidence for those paths.

@@ -32831,6 +32831,10 @@ LEAF_CONTEXT_FIXUPS['nextpage_redblue_store_'] = {}
 LEAVES['nextpage_redblue_advance_'] = (0x70b41, 3)
 LEAF_CODE_SLICES['nextpage_redblue_advance_'] = ('nextpage_redblue_advance_', 0, 3, 4)
 LEAF_CONTEXT_FIXUPS['nextpage_redblue_advance_'] = {}
+LEAVES['initialize_video_scanline_loop_'] = (0x6fd2f, 18)
+LEAF_CODE_SLICES['initialize_video_scanline_loop_'] = (
+    'initialize_video_scanline_loop_', 0, 18, 18)
+LEAF_CONTEXT_FIXUPS['initialize_video_scanline_loop_'] = {7: ('_ylookup', False)}
 
 from bind_held_buttons import MODEL as _held_button_model
 _held_pubs=_held_button_model['publics']

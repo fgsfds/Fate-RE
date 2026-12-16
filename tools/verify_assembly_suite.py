@@ -6387,6 +6387,25 @@ for _a, _b in ((0, _npshift), (_npshiftend, _npstore),
     DATA_POINTER_SITES[_symbol] = tuple(
         site - _a for site in _npdata if _a <= site < _b)
 
+# The scanline loop is compiled from C; retain the surrounding BIOS setup.
+_voriginal = next(row for row in ROUTINES if row[0] == 'initialize_video_mode_')
+ROUTINES.remove(_voriginal)
+_vname, _vsource, _vfile, _vbase, _vsize, _vfields = _voriginal
+_voffset, _vgroup = GROUP_SLICES.pop(_vname, (0, _vsize))
+_vdata = DATA_POINTER_SITES.pop(_vname, ())
+_vbegin, _vend = 0x2af, 0x2c1
+if (_vbase != 0x4a480 or _vsize != 883
+        or {site for site in _vfields if _vbegin <= site < _vend} != {0x2b6}
+        or any(site < bound < site + 4 for site in _vfields for bound in (_vbegin, _vend))):
+    raise ValueError('Unexpected video scanline partition')
+for _a, _b in ((0, _vbegin), (_vend, _vsize)):
+    _symbol = 'initialize_video_retained_' + format(_a, 'x')
+    _fields = {site - _a: target for site, target in _vfields.items()
+               if _a <= site < _b}
+    ROUTINES.append((_symbol, _vsource, _vfile, _vbase + _a, _b - _a, _fields))
+    GROUP_SLICES[_symbol] = (_voffset + _a, _vgroup)
+    DATA_POINTER_SITES[_symbol] = tuple(site - _a for site in _vdata if _a <= site < _b)
+
 # Keep each original caller frame around the reused native memcpy interior.
 from verify_c_leaf import LEAVES as _copy_leaves
 for _owner, _copy in (('fread_', 'fread_buffer_copy_'),

@@ -7994,6 +7994,9 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['nprb'] = (
     ('nextpage_redblue_store_', 12),
     ('nextpage_redblue_advance_', 19),
 )
+OBJECT_NAMES['initialize_video_scanline_loop_'] = 'vidscan'
+GROUPS['vidscan'] = (18, ())
+COMPILER_GROUP_PUBLIC_LAYOUTS['vidscan'] = (('initialize_video_scanline_loop_', 0),)
 OBJECT_NAMES['held_sprite_snapshot_']='heldsnap'
 OBJECT_NAMES['load_numbered_board_'] = 'numboard'
 GROUPS['numboard'] = (935, ('load_numbered_board_',))
