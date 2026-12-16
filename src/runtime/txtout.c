@@ -165,3 +165,52 @@ void select_text_row_buffer(void)
         row_selector(color_text_selector);
     }
 }
+
+extern unsigned char font_8_rows[], font_14_rows[];
+extern long glyph_eax(void);
+#pragma aux glyph_eax = "" value [eax] modify exact [];
+extern long glyph_edx(void);
+#pragma aux glyph_edx = "" value [edx] modify exact [];
+extern short glyph_bx(void);
+#pragma aux glyph_bx = "" value [bx] modify exact [];
+extern void glyph_set_eax(long);
+#pragma aux glyph_set_eax = "" parm [eax] modify exact [];
+extern void glyph_set_edx(long);
+#pragma aux glyph_set_edx = "" parm [edx] modify exact [];
+extern long *glyph_frame(void);
+#pragma aux glyph_frame = "" value [ebp] modify exact [];
+/* Select the bitmap font and its height in the text renderer's frame. */
+void select_bitmap_glyph(short height);
+#pragma aux select_bitmap_glyph parm [ax] modify exact [eax edx] aborts;
+void select_bitmap_glyph(short height)
+{
+    volatile long *frame = glyph_frame();
+    if (height < 14) {
+        glyph_set_eax((short)glyph_bx());
+        glyph_set_edx((long)font_8_rows);
+        glyph_set_eax(glyph_eax() << 3);
+        glyph_set_edx(glyph_edx() + glyph_eax());
+        frame[-8] = 8;
+    } else {
+        glyph_set_eax((short)glyph_bx());
+        glyph_set_eax(glyph_eax() * 14);
+        glyph_set_edx((long)font_14_rows);
+        glyph_set_edx(glyph_edx() + glyph_eax());
+        frame[-8] = 14;
+    }
+}
+
+extern short pixel_height, text_rows;
+extern long glyph_ecx(void);
+#pragma aux glyph_ecx = "" value [ecx] modify exact [];
+extern void glyph_set_ecx(long);
+#pragma aux glyph_set_ecx = "" parm [ecx] modify exact [];
+/* Determine the pixel height of one text row. */
+void measure_bitmap_text_height(void);
+#pragma aux measure_bitmap_text_height modify exact [eax ecx edx] aborts;
+void measure_bitmap_text_height(void)
+{
+    glyph_set_eax((short)pixel_height);
+    glyph_set_ecx((short)text_rows);
+    glyph_set_ecx(glyph_eax() / glyph_ecx());
+}

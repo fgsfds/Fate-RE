@@ -33987,3 +33987,20 @@ LEAF_CONTEXT_SHA256['load_text_row_copy_'] = '6522bac25505b63ae78be7bf3eb4bc3025
 LEAVES['advance_text_row_copy_'] = (0x94f99, 14)
 LEAF_CODE_SLICES['advance_text_row_copy_'] = ('advance_text_row_copy_', 0, 14, 14)
 LEAF_CONTEXT_SHA256['advance_text_row_copy_'] = '36564162100153d59f8f37effb11ea3a0fcca048537dc7b6e3c9220010f3e861'
+
+# Font bitmap operands resolve to the LE DATA object.
+DATA_OFFSETS.update({'_font_8_rows': 0x17ec4, '_font_14_rows': 0x18b5c})
+LEAF_CONTEXT_SHA256['select_bitmap_glyph_'] = '4b99b0c5108334ff8eade3ae80b52964edee29ba9373c1146b3d922e9dd701c1'
+for _symbol, _raw, _start, _end in (
+        ('select_small_bitmap_glyph_', 0x9504b, 9, 29),
+        ('select_tall_bitmap_glyph_', 0x95067, 43, 57)):
+    LEAVES[_symbol] = (_raw, _end - _start)
+    LEAF_CODE_SLICES[_symbol] = ('select_bitmap_glyph_', _start, _end, 57)
+
+LEAF_CONTEXT_SHA256['measure_bitmap_text_height_'] = '890980ac361e6a1033a27ecc39cf8dd1b53964357518fb7541bfc79898f448bd'
+for _symbol, _raw, _start, _end in (
+        ('load_bitmap_pixel_height_', 0x95032, 0, 7),
+        ('load_bitmap_text_rows_', 0x95039, 9, 16),
+        ('divide_bitmap_text_height_', 0x95041, 19, 23)):
+    LEAVES[_symbol] = (_raw, _end - _start)
+    LEAF_CODE_SLICES[_symbol] = ('measure_bitmap_text_height_', _start, _end, 23)

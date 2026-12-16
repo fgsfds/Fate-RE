@@ -7177,6 +7177,14 @@ _split_assembly_c_slices(
     ((0xb, 0x17),), 'load_row_copy')
 _split_assembly_c_slices('move_text_rows_suffix', ((0, 14),), 'advance_row_copy')
 
+_split_assembly_c_slices('draw_text_character_text_buffer_retained_suffix',
+    ((0x68, 0x7c), (0x84, 0x92)), 'bitmap_font',
+    {0x6c: 0x97ec4, 0x85: 0x98b5c})
+
+_split_assembly_c_slices('draw_text_character_text_buffer_retained_suffix_bitmap_font_retained_0',
+    ((0x4f, 0x56), (0x56, 0x5d), (0x5e, 0x62)), 'text_height',
+    {0x52: 0x3091fe, 0x59: 0x309202})
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

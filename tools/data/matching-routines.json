@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13747,
-  "unique_code_bytes": 354853,
-  "le_pointers": 20549,
+  "routines": 13752,
+  "unique_code_bytes": 354905,
+  "le_pointers": 20553,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -135742,6 +135742,56 @@
       "loaded_address": "0x6f9bf",
       "bytes": 36,
       "le_pointers": 5
+    },
+    {
+      "symbol": "load_bitmap_pixel_height_",
+      "object": "txtout.obj",
+      "object_sha256": "54d6c30286a98537f1b785e83230f692a9aeaeab7323bfe33f83a08f0fc2d057",
+      "sha256": "353f2df5096b01a95e2eabc42fac094866c5f941b516fc60afd37157b5fb93ca",
+      "raw_offset": "0x95032",
+      "loaded_address": "0x6fa32",
+      "bytes": 7,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "load_bitmap_text_rows_",
+      "object": "txtout.obj",
+      "object_sha256": "54d6c30286a98537f1b785e83230f692a9aeaeab7323bfe33f83a08f0fc2d057",
+      "sha256": "25f9a98df65629ad4028e2e544e1752f3d1c2c3ec2095731c863734018987fb3",
+      "raw_offset": "0x95039",
+      "loaded_address": "0x6fa39",
+      "bytes": 7,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "divide_bitmap_text_height_",
+      "object": "txtout.obj",
+      "object_sha256": "54d6c30286a98537f1b785e83230f692a9aeaeab7323bfe33f83a08f0fc2d057",
+      "sha256": "ccb6edd868af3289ee9c7b8ea0f9150ecea173cd4bef581561934948c0c09f1e",
+      "raw_offset": "0x95041",
+      "loaded_address": "0x6fa41",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "select_small_bitmap_glyph_",
+      "object": "txtout.obj",
+      "object_sha256": "7e58f8ef28bd9d2b29b2af554e2e7f9111163aaeb711e9fcb925be6faf1db605",
+      "sha256": "0080ebba121ec5f06747d60aec861f27d38715c5157db95c9b4dd731f6e67b03",
+      "raw_offset": "0x9504b",
+      "loaded_address": "0x6fa4b",
+      "bytes": 20,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "select_tall_bitmap_glyph_",
+      "object": "txtout.obj",
+      "object_sha256": "7e58f8ef28bd9d2b29b2af554e2e7f9111163aaeb711e9fcb925be6faf1db605",
+      "sha256": "9690d03dcc7b915ece37345e3dd9370bedadd835b33e3430cd8bcb089b2f5f00",
+      "raw_offset": "0x95067",
+      "loaded_address": "0x6fa67",
+      "bytes": 14,
+      "le_pointers": 1
     },
     {
       "symbol": "get_video_configuration_",
