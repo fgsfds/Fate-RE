@@ -8315,6 +8315,7 @@ GROUPS['stdrows'] = (3515, GROUPS['stdrows'][1])
 COMPILER_GROUP_PUBLIC_LAYOUTS['stdrows'] += (('set_banked_graphics_mode_', 3007),)
 
 OBJECT_NAMES.update({f'banked_mode_buffer_{i}_': 'stdrows' for i in range(6)})
+OBJECT_NAMES.update({f'banked_mode_setup_{i}_': 'stdrows' for i in range(3)})
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

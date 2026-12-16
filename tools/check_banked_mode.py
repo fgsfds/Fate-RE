@@ -16,7 +16,7 @@ import verify_c_leaf as verify
 BASE, STOP, STACK = 0x100000, 0x3ff000, 0x500800
 ORIGINAL = 0x70b1e
 PROBE, EXTENDED, APPLY = 0x72ed2, 0x70774, 0x6fe1e
-CONTEXT_SHA256 = 'ed170becff588fe785d01a2b52aad20b631b5a4426346b7658ad22226d19ca16'
+CONTEXT_SHA256 = 'f2eea2a6c40584bda4f45e43b268652fe0706ba8024b2e0e3b9b5a40f2b22d16'
 DATA = dict(verify.DATA_OFFSETS, _vendor_mode_numbers=0x16f48,
             _bank_selector_table=0x171c8, _current_graphics_bank=0x289249)
 FUNCTIONS = dict(verify.FUNCTION_ADDRESSES, set_extended_graphics_mode_=EXTENDED)
