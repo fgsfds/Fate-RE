@@ -221,3 +221,34 @@ void round_allocation_size(void)
     in_ax(from_ax() & from_cx());
     in_ax(from_ax() + from_dx());
 }
+
+extern unsigned long allocation_from_di(void);
+#pragma aux allocation_from_di = value [edi] modify exact [];
+extern void require_split_size(void);
+#pragma aux require_split_size = "cmp edx,0ch" "db 72h,1eh" /* marker-rel8 +6,+7 */ modify exact [];
+
+/* Update the heap's free cursor and allocation count before splitting. */
+void prepare_heap_split(void);
+#pragma aux prepare_heap_split modify exact [edx ecx] aborts;
+void prepare_heap_split(void)
+{
+    in_dx(from_dx() - from_ax());
+    *(volatile unsigned long *)(from_bx() + 16) = allocation_from_di();
+    ++*(volatile unsigned long *)(from_bx() + 24);
+    in_cx(*(const volatile unsigned long *)(from_si() + 8));
+    require_split_size();
+}
+
+extern unsigned long retain_accumulator(unsigned long);
+#pragma aux retain_accumulator = "" parm [eax] value [eax] modify exact [eax];
+
+extern void set_allocated_tag(void);
+#pragma aux set_allocated_tag = "or dword ptr [esi],1" modify exact [];
+
+void mark_allocated_heap_block(void);
+#pragma aux mark_allocated_heap_block modify exact [eax] aborts;
+void mark_allocated_heap_block(void)
+{
+    set_allocated_tag();
+    in_ax(retain_accumulator(from_si()) + 4UL);
+}

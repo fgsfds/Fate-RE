@@ -33699,3 +33699,8 @@ LEAF_CODE_SLICES['copy_string_pair_'] = ('copy_string_pair_', 0, 28, 28)
 
 LEAVES['round_allocation_size_'] = (0x8a5a8, 21)
 LEAF_CODE_SLICES['round_allocation_size_'] = ('round_allocation_size_', 0, 21, 21)
+
+LEAVES['prepare_heap_split_'] = (0x8a5f1, 16)
+LEAF_CODE_SLICES['prepare_heap_split_'] = ('prepare_heap_split_', 0, 16, 16)
+LEAVES['mark_allocated_heap_block_'] = (0x8a634, 8)
+LEAF_CODE_SLICES['mark_allocated_heap_block_'] = ('mark_allocated_heap_block_', 0, 8, 8)
