@@ -22,27 +22,29 @@ compiles seven [actor patrol functions](src/fate/actor_patrol.c), the
 The bundled build keeps the earlier C and NASM implementations for users
 without that kit.
 
-| CODE attribution | Bundled 10.5 | With local 10.0a modules |
+| CODE attribution (bundled 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 331,802 (80.022%) | 334,698 (80.720%) |
-| Inline assembly in C objects | 18,795 (4.533%) | 18,764 (4.525%) |
-| Standalone assembly, tables and alignment | 62,257 (15.015%) | 59,741 (14.408%) |
-| Compiler-generated tables in CODE | 160 (0.039%) | 160 (0.039%) |
-| Unattributed tables and C bytes | 1,625 (0.392%) | 1,276 (0.308%) |
-| **Assembly including inline and tables** | **81,052 (19.548%)** | **78,505 (18.933%)** |
+| Compiler-generated instructions | 332,148 | 80.105% |
+| Inline assembly in C objects | 18,846 | 4.545% |
+| Standalone assembly, tables and alignment | 62,257 | 15.015% |
+| Unattributed tables and C bytes | 1,388 | 0.335% |
+| **Known assembly including inline assembly** | **81,103** | **19.560%** |
 
-The bundled column has 13,592 C placements covering 352,382 bytes (84.99%).
-The last full marker audit left 688 C bytes across 15 routines unresolved,
-in addition to 937 compiler-table bytes. The optional
-10.0a column carries forward its last audited split and applies both verified
+The current bundled inventory has 13,592 C placements covering 352,382 bytes (84.99%).
+The latest marker retry audit measured 13,579 routines and left 291 routine
+bytes across 13 routines unresolved, plus 1,097 non-routine bytes unattributed.
+It does not separately classify compiler-generated tables. This recovered
+marker attribution without changing the standalone assembly inventory.
+Treating all unattributed bytes as assembly gives a conservative remainder of
+82,491 bytes (19.895%) for the bundled build. With local Watcom 10.0a modules,
+a previous audit estimated known assembly at 78,505 bytes (18.933%) and a
+conservative 79,781 bytes (19.241%). That split has not been updated by the
+latest retry audit. It applies both verified
 `nextpage_` C slices, the line-renderer C slices, three profile-one C slices,
 the inventory-panel epilogue, the reused 52-byte BIOS setup slice, the
 25-byte far-copy kernel, the 29-byte DPMI allocation slice, the 20-byte IPX
 discovery guard, the profile-one short-walk range check, the two mouse-input
 delta clamps, the CGA pixel-address prefix and 160 bytes of encounter tables.
-Treating every unattributed byte as assembly raises the conservative
-remainders to 82,677 bytes (19.940%) bundled and 79,781 bytes (19.241%) with
-local 10.0a modules.
 The input routine now also credits the two-byte `xor esi,esi` that prepares the zero value stored in `smoothed_mouse_dx`. The exact C-generated instruction comes from the existing Watcom input context; `ESI` remains unchanged by the following delta subtraction.
 
 The bundled build also reuses a 17-byte keyboard-turn clamp slice, three

@@ -2,16 +2,15 @@
 
 The 741,347-byte executable remains byte-identical to the pinned image, including LE relocations. SHA-256: `61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f`.
 
-| CODE attribution | Bundled 10.5 | With local 10.0a modules |
+| CODE attribution (bundled 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 331,802 (80.022%) | 334,698 (80.720%) |
-| Inline assembly in C objects | 18,795 (4.533%) | 18,764 (4.525%) |
-| Standalone assembly, tables and alignment | 62,257 (15.015%) | 59,741 (14.408%) |
-| Compiler-generated tables in CODE | 160 (0.039%) | 160 (0.039%) |
-| Unattributed tables and C bytes | 1,625 (0.392%) | 1,276 (0.308%) |
-| **Assembly including inline and tables** | **81,052 (19.548%)** | **78,505 (18.933%)** |
+| Compiler-generated instructions | 332,148 | 80.105% |
+| Inline assembly in C objects | 18,846 | 4.545% |
+| Standalone assembly, tables and alignment | 62,257 | 15.015% |
+| Unattributed tables and C bytes | 1,388 | 0.335% |
+| **Known assembly including inline assembly** | **81,103** | **19.560%** |
 
-Both columns account for the same 414,639 CODE bytes. The bundled C inventory has 13,592 placements covering 352,382 bytes (84.99%). The last full marker audit left 688 C bytes across 15 routines unresolved and found 937 compiler-table bytes. The optional 10.0a figures carry forward their last audited split and subtract both verified `nextpage_` C slices, the two line-renderer slices, three profile-one slices, the inventory-panel epilogue, the reused BIOS setup slice, the far-copy kernel, the DPMI allocation slice, the profile-one short-walk range check, the two mouse-input delta clamps, the CGA pixel-address prefix and the encounter tables from assembly. The 58-byte relocated IPX slice, the 32-byte video DOS slice and the 190-byte input-selection spans are not credited to the optional split. Four bytes across the socket-open and socket-failure slices are inline `int 0x7a` instructions; the other 133 IPX bytes are compiler-generated. Treating all unattributed bytes as assembly gives conservative remainders of 82,677 bytes (19.940%) and 79,781 bytes (19.241%).
+The bundled audit accounts for the full 414,639-byte CODE segment. The latest bundled marker retry audit measured 13,579 routines; 291 routine bytes across 13 routines remain unresolved, and 1,097 non-routine bytes remain unattributed. It recovered the formerly unresolved `setview_` marker attribution but did not reduce standalone assembly; the audit does not separately classify compiler-generated tables. The bundled C inventory has 13,592 placements covering 352,382 bytes (84.99%). The optional 10.0a figures carry forward their last audited split and subtract both verified `nextpage_` C slices, the two line-renderer slices, three profile-one slices, the inventory-panel epilogue, the reused BIOS setup slice, the far-copy kernel, the DPMI allocation slice, the profile-one short-walk range check, the two mouse-input delta clamps, the CGA pixel-address prefix and the encounter tables from assembly. The 58-byte relocated IPX slice, the 32-byte video DOS slice and the 190-byte input-selection spans are not credited to the optional split. Four bytes across the socket-open and socket-failure slices are inline `int 0x7a` instructions; the other 133 IPX bytes are compiler-generated. Known assembly including inline assembly is 81,103 bytes (19.560%). Counting all unattributed bytes as assembly gives a conservative bundled remainder of 82,491 bytes (19.895%) and the carried-forward optional estimate of 79,781 bytes (19.241%).
 
 The `drawmasks_` object now supplies 14 additional compiler-generated setup bytes from its existing C unit: the 5-byte copy count and the 9-byte source setup. Both spans match the target bytes with no relocations. The neighboring 15-byte copy helpers remain inline assembly and retain their original assembly ownership.
 
