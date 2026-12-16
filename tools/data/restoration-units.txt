@@ -1111,3 +1111,4 @@ fate/actor_goal agoal0 /3r /s /or /bt=dos /dPATH=0
 fate/actor_goal agoal1 /3r /s /or /bt=dos /dPATH=1
 fate/actor_goal agoal2 /3r /s /or /bt=dos /dPATH=2
 runtime/txtscrl txtscrl
+runtime/txtout txtout

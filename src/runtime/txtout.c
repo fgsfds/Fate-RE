@@ -1,0 +1,38 @@
+/* Advance the cursor for a translated newline. */
+extern short text_cursor_column;
+extern volatile short text_cursor_row;
+extern short text_window_left, text_window_bottom;
+extern void scroll_text_window(long, long);
+#pragma aux scroll_text_window parm [eax] [edx] modify exact [eax edx];
+extern void newline_eax_arg(long);
+#pragma aux newline_eax_arg = "" parm [eax] modify exact [];
+extern void newline_edx_arg(long);
+#pragma aux newline_edx_arg = "" parm [edx] modify exact [];
+extern long newline_from_edx(void);
+#pragma aux newline_from_edx = "" value [edx] modify exact [];
+extern long newline_from_eax(void);
+#pragma aux newline_from_eax = "" value [eax] modify exact [];
+extern void newline_edi_arg(long);
+#pragma aux newline_edi_arg = "" parm [edi] modify exact [];
+void newline_column(void);
+#pragma aux newline_column modify exact [eax] aborts;
+void newline_column(void) { text_cursor_column = text_window_left; }
+extern void newline_ax_arg(short);
+#pragma aux newline_ax_arg = "" parm [ax] modify exact [];
+extern short newline_ax_value(void);
+#pragma aux newline_ax_value = "" value [eax] modify exact [];
+void text_newline(void);
+#pragma aux text_newline modify exact [eax ebx ecx edx edi] aborts;
+void text_newline(void)
+{
+    if (text_cursor_row != text_window_bottom)
+        goto advance;
+    newline_eax_arg(1);
+    newline_edx_arg(newline_from_eax());
+    scroll_text_window(newline_from_eax(), newline_from_edx());
+    goto done;
+advance:
+    ++text_cursor_row;
+done:
+    newline_edi_arg(1);
+}

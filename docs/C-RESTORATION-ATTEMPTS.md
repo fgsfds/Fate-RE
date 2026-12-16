@@ -479,3 +479,5 @@ The 69-byte graphics row movement setup also matches, using four inline stack pu
 The 93-byte text row movement dispatch matches with six LE references and four inline pushes.
 
 The two text clear paths match another 69 bytes. Two partial AX loads account for 12 inline bytes.
+
+Translated newline handling now matches in C: cursor reset, row comparison, scroll call and row increment.

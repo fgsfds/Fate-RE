@@ -6387,6 +6387,23 @@ for _a, _b in ((0, _npshift), (_npshiftend, _npstore),
     DATA_POINTER_SITES[_symbol] = tuple(
         site - _a for site in _npdata if _a <= site < _b)
 
+# Translated newline handling is compiled separately from the text output loop.
+_original = next(row for row in ROUTINES if row[0] == 'write_text_window')
+ROUTINES.remove(_original)
+_name, _source, _file, _base, _size, _fields = _original
+_offset, _group = GROUP_SLICES.pop(_name, (0, _size))
+_data = DATA_POINTER_SITES.pop(_name, ())
+if (_base != 0x6e912 or _size != 412
+        or {site for site in _fields if 0x2f <= site < 0x64} != {49, 55, 61, 68, 91}
+        or any(site < bound < site + 4 for site in _fields for bound in (0x2f, 0x64))):
+    raise ValueError('Unexpected translated newline partition')
+for _a, _b in ((0, 0x2f), (0x64, _size)):
+    _symbol = 'write_text_retained_' + format(_a, 'x')
+    _pointers = {site - _a: target for site, target in _fields.items() if _a <= site < _b}
+    ROUTINES.append((_symbol, _source, _file, _base + _a, _b - _a, _pointers))
+    GROUP_SLICES[_symbol] = (_offset + _a, _group)
+    DATA_POINTER_SITES[_symbol] = tuple(site - _a for site in _data if _a <= site < _b)
+
 # The graphics scroll cell dimensions use the same signed divisions in C.
 _original = next(row for row in ROUTINES if row[0] == 'scroll_text_window')
 ROUTINES.remove(_original)

@@ -33627,3 +33627,12 @@ LEAF_CODE_SLICES['scroll_clear_text_bottom_'] = ('scroll_clear_text_bottom_', 0,
 LEAF_CONTEXT_FIXUPS['scroll_clear_text_bottom_'] = {
     3: ('_text_window_right', False), 9: ('_text_window_bottom', False),
     17: ('_text_window_bottom', False), 26: ('_text_window_left', False)}
+
+LEAVES['newline_column_'] = (0x93f41, 12)
+LEAF_CODE_SLICES['newline_column_'] = ('newline_column_', 0, 12, 12)
+LEAF_CONTEXT_FIXUPS['newline_column_'] = {2: ('_text_window_left', False), 8: ('_text_cursor_column', False)}
+LEAVES['text_newline_'] = (0x93f4d, 41)
+LEAF_CODE_SLICES['text_newline_'] = ('text_newline_', 0, 41, 41)
+LEAF_CONTEXT_FIXUPS['text_newline_'] = {
+    2: ('_text_cursor_row', False), 9: ('_text_window_bottom', False),
+    23: ('scroll_text_window_', True), 32: ('_text_cursor_row', False)}
