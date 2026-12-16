@@ -127,7 +127,6 @@ def build(nasm, destination, incremental=False):
     units['dos_descriptor_defaults.bin'] = 'runtime/dos_descriptor_defaults.asm'
     units['exit_hooks.bin'] = 'runtime/exit_hooks.asm'
     units['rand_seed.bin'] = 'runtime/rand_seed.asm'
-    units['system_strings.bin'] = 'runtime/system_strings.asm'
     units['graphics_bitmap_defaults.bin'] = 'runtime/graphics_bitmap_defaults.asm'
     units['graphics_rom_signatures.bin'] = 'runtime/graphics_rom_signatures.asm'
     units['graphics_hercules_crtc.bin'] = 'runtime/graphics_hercules_crtc.asm'

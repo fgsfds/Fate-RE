@@ -91,6 +91,8 @@ def verify(exe, directory, binaries):
     from match_objects import read_object
     from omf_fixups import read_fixups
     for kind, name, raw, ds, size, publics in (
+        ('runtime shell and spawn strings', 'shlstr', 0x9d1fc, 0x1bfc, 78,
+         (('_runtime_shell_strings', 0),)),
         ('graphics adapter mode masks', 'gfxmask', 0xb4f5c, 0x1995c, 72,
          (('_adapter_mode_masks', 0),)),
         ('graphics adapter classes and memory sizes', 'gfxclass', 0xb231c, 0x16d1c, 88,
@@ -184,7 +186,6 @@ def verify(exe, directory, binaries):
         ('runtime stack selector and overflow message', 'stack_defaults.bin', 0xb2250, 0x16c50, 20),
         ('runtime initial x87 control word', 'fpu_default.bin', 0xb2a90, 0x17490, 2),
         ('runtime DPMI vendor name', 'fpu_vendor.bin', 0x9d4b0, 0x1eb0, 16),
-        ('runtime shell and spawn strings', 'system_strings.bin', 0x9d1fc, 0x1bfc, 78),
         ('missing floating-point support message', 'float_message.bin', 0x9d48c, 0x1e8c, 36),
     ):
         payload = (binaries/binary).read_bytes()

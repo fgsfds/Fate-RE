@@ -746,9 +746,9 @@
     },
     {
       "kind": "runtime shell and spawn strings",
-      "binary": "system_strings.bin",
+      "object": "shlstr.obj",
+      "object_sha256": "421e01d5027f17991c6ffa6cc098930a214a88c2dbf7444236cc0d4d238b7d80",
       "bytes": 78,
-      "payload_sha256": "8d832ea8ff2a99063a924c371fbb2268166199691288d23d107eb83983c3658e",
       "raw_offset": "0x9d1fc",
       "ds_offset": "0x1bfc"
     },

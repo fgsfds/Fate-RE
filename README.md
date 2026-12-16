@@ -11,6 +11,8 @@ the earlier assembly reconstruction.
 
 ## Restoration progress
 
+[DOS shell strings](src/runtime/system_shell_strings.c) now supply 78 verified initialized DATA bytes. CODE attribution is unchanged.
+
 The graphics device tables now use 1,360 C DATA bytes with 324 verified callback relocations.
 
 The adapter classes, palette, fill patterns and coordinate defaults now come from 209 verified C DATA bytes.

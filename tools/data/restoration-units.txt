@@ -1148,3 +1148,5 @@ runtime/graphics_cga_device_tables gfxcgat
 runtime/graphics_planar_device_tables gfxplnr
 runtime/graphics_banked_device_tables gfxbank
 runtime/graphics_hercules_device_table gfxherc
+
+runtime/system_shell_strings shlstr

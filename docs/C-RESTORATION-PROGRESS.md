@@ -1,5 +1,7 @@
 # Current C restoration status
 
+[DOS shell strings](../src/runtime/system_shell_strings.c) supply 78 verified initialized DATA bytes. CODE attribution is unchanged.
+
 The graphics adapter probe, font entry and legacy mode checks reuse 38 additional verified bytes from existing C objects.
 
 The legacy graphics mode path reuses 12 verified bytes of the VBE BIOS setup, including six inline interrupt bytes.

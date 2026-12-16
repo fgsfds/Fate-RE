@@ -493,3 +493,17 @@ The original compiler version remains unconfirmed.
 
 Six additional 18-byte spans match the repeated buffer-argument setup. Each
 span resolves the graphics offset and selector to the original LE targets.
+
+## Generic graphics and runtime compiler trials
+
+A 24-variant Watcom 10.5 graphics-span trial tested narrow pattern arithmetic
+and expression ordering. The best instruction similarity was 0.7288 against
+the 182-byte target, compared with 0.661 for the existing 171-byte draft.
+The score ignores branch destinations and memory addresses and provides no
+new exact placement. Existing verified spans remain in use.
+
+Two 18-variant trials of standard string copying and concatenation tested
+ordinary C loops and register bindings. Watcom emitted byte tests and
+reordered pointer increments where the original uses comparisons and indexed
+stores. No complete replacement qualified. A future trial should isolate
+those instruction-order differences before changing the accepted owners.
