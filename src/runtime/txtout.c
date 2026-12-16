@@ -130,3 +130,22 @@ void finish_text_cursor_update(void)
     cursor_dx_arg(cursor_dx_value() + text_cursor_column);
     cursor_interrupt();
 }
+
+extern short video_mode, mono_text_selector, color_text_selector;
+extern long mono_text_offset, color_text_offset;
+extern void cell_offset(long);
+#pragma aux cell_offset = "" parm [eax] modify exact [];
+extern void cell_selector(short);
+#pragma aux cell_selector = "" parm [dx] modify exact [];
+void select_text_cell_buffer(void);
+#pragma aux select_text_cell_buffer modify exact [eax edx] aborts;
+void select_text_cell_buffer(void)
+{
+    if (video_mode == 7) {
+        cell_offset(mono_text_offset);
+        cell_selector(mono_text_selector);
+    } else {
+        cell_offset(color_text_offset);
+        cell_selector(color_text_selector);
+    }
+}

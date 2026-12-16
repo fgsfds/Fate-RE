@@ -7146,6 +7146,10 @@ _split_assembly_c_slices('configure_text_rows_in_text_mode', ((2, 8), (0x32, 0x4
 
 _split_assembly_c_slices('configure_text_rows_in_graphics_mode', ((5, 18), (0x90, 0x99), (0x9b, 0xc4), (0xc8, 0xcf), (0xd5, 0xee)), 'graphics_rows', {0xa: 0x30920a, 0x93: 0x96c66, 0xbf: 0x30920c, 0xe2: 0x96c76})
 
+_split_assembly_c_slices('draw_text_character', ((0x16, 0x3a),), 'text_buffer',
+                          {0x19: 0x30920a, 0x21: 0x96d05, 0x28: 0x96cf9,
+                           0x2f: 0x96d09, 0x36: 0x96cfb})
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

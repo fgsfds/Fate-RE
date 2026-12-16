@@ -33910,3 +33910,15 @@ LEAF_CODE_SLICES['graphics_rows_mode_guard_'] = ('validate_graphics_text_mode_',
 LEAVES['finish_text_cursor_update_'] = (0x9409c, 13)
 LEAF_CODE_SLICES['finish_text_cursor_update_'] = ('finish_text_cursor_update_', 0, 13, 13)
 LEAF_CONTEXT_FIXUPS['finish_text_cursor_update_'] = {3: ('_text_cursor_column', False)}
+
+# Text-mode character output selects the BIOS text buffer and selector together.
+LEAVES['select_text_cell_buffer_'] = (0x94fbf, 36)
+LEAF_CODE_SLICES['select_text_cell_buffer_'] = ('select_text_cell_buffer_', 0, 36, 36)
+SMALL_MODEL_DATA_REFERENCES['select_text_cell_buffer_'] = {
+    3: ('_video_mode', bytes.fromhex('66833d')),
+    11: ('_mono_text_offset', bytes.fromhex('a1')),
+    18: ('_mono_text_selector', bytes.fromhex('668b15')),
+    25: ('_color_text_offset', bytes.fromhex('a1')),
+    32: ('_color_text_selector', bytes.fromhex('668b15')),
+}
+LEAF_CONTEXT_SHA256['select_text_cell_buffer_'] = '21c4884cc8ac2fa43f4bc4c7f4ee2361081e40b8366fa4ad110ffb121cfd2ae5'

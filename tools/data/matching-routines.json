@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 13726,
-  "unique_code_bytes": 354426,
-  "le_pointers": 20528,
+  "routines": 13727,
+  "unique_code_bytes": 354462,
+  "le_pointers": 20533,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -135672,6 +135672,16 @@
       "loaded_address": "0x6f980",
       "bytes": 25,
       "le_pointers": 0
+    },
+    {
+      "symbol": "select_text_cell_buffer_",
+      "object": "txtout.obj",
+      "object_sha256": "4c82c1189e9e88b3c6e090cf4a4b4f260643de189bc7a1c7d28f6c213d8371bc",
+      "sha256": "e88d27bf210501bdee90c177a1775acd9e594bd72e9b33b7ef3abbcd671a0ef3",
+      "raw_offset": "0x94fbf",
+      "loaded_address": "0x6f9bf",
+      "bytes": 36,
+      "le_pointers": 5
     },
     {
       "symbol": "get_video_configuration_",

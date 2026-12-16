@@ -8238,8 +8238,9 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['txtscrl'] = (
 
 
 OBJECT_NAMES.update(dict.fromkeys(('newline_column_', 'text_newline_', 'text_wrap_cursor_', 'text_draw_single_', 'text_carriage_return_', 'text_update_bios_cursor_', 'text_pair_fits_', 'finish_text_cursor_update_'), 'txtout'))
-GROUPS['txtout'] = (265, ())
-COMPILER_GROUP_PUBLIC_LAYOUTS['txtout'] = (('newline_column_', 0), ('text_newline_', 12), ('text_wrap_cursor_', 53), ('text_draw_single_', 142), ('text_carriage_return_', 171), ('text_update_bios_cursor_', 182), ('text_pair_fits_', 226), ('finish_text_cursor_update_', 252))
+OBJECT_NAMES['select_text_cell_buffer_'] = 'txtout'
+GROUPS['txtout'] = (301, ())
+COMPILER_GROUP_PUBLIC_LAYOUTS['txtout'] = (('newline_column_', 0), ('text_newline_', 12), ('text_wrap_cursor_', 53), ('text_draw_single_', 142), ('text_carriage_return_', 171), ('text_update_bios_cursor_', 182), ('text_pair_fits_', 226), ('finish_text_cursor_update_', 252), ('select_text_cell_buffer_', 265))
 
 # The resize stage reuses the first two bytes of the preceding C span.
 # Validate the full compiler public layout independently of credited slices.
