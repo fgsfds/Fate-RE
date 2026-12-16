@@ -7257,6 +7257,13 @@ _split_assembly_c_slices('move_graphics_rows',
     tuple((target, target + length) for target, _, length in GRAPHICS_MOVE_ROWS_SPANS),
     'growmov', {0x3f: 0x96c66, 0x67: 0x309212, 0x83: 0x309206})
 
+
+# Keep the original SS prefixes around the compiled selector stores.
+_split_assembly_c_slices('select_bitmap_replace', ((1, 11), (12, 22), (22, 23)), 'bmsel', {3: 629164, 7: 473952, 14: 629168, 18: 473967})
+_split_assembly_c_slices('select_bitmap_and', ((1, 11), (12, 22), (22, 23)), 'bmsel', {3: 629164, 7: 473993, 14: 629168, 18: 474005})
+_split_assembly_c_slices('select_bitmap_or', ((1, 11), (12, 22), (22, 23)), 'bmsel', {3: 629164, 7: 474021, 14: 629168, 18: 474027})
+_split_assembly_c_slices('select_bitmap_xor', ((1, 11), (12, 22), (22, 23)), 'bmsel', {3: 629164, 7: 474043, 14: 629168, 18: 474049})
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

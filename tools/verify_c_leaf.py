@@ -34243,3 +34243,35 @@ for _target, _compiler, _length in GRAPHICS_MOVE_ROWS_SPANS:
     LEAVES[_symbol] = (0x94d96 + _target, _length)
     LEAF_CODE_SLICES[_symbol] = ('move_graphics_rows_', _compiler,
                                  _compiler + _length, 307)
+
+# Symbolic bitmap operation selectors. The original SS prefixes remain in NASM.
+DATA_OFFSETS.update(_masked_byte_op=0x199ac, _byte_run_op=0x199b0)
+LEAF_CONTEXT_SHA256['select_bitmap_replace_'] = '73b08a981f10a0698922913218e4e76df785aa72be68ee248bbdb80dedb5f26c'
+LEAVES['bitmap_select_replace_mask_'] = (0x991d2, 10)
+LEAF_CODE_SLICES['bitmap_select_replace_mask_'] = ('select_bitmap_replace_', 0, 10, 21)
+LEAVES['bitmap_select_replace_run_'] = (0x991dd, 10)
+LEAF_CODE_SLICES['bitmap_select_replace_run_'] = ('select_bitmap_replace_', 10, 20, 21)
+LEAVES['bitmap_select_replace_return_'] = (0x991e7, 1)
+LEAF_CODE_SLICES['bitmap_select_replace_return_'] = ('select_bitmap_replace_', 20, 21, 21)
+LEAF_CONTEXT_SHA256['select_bitmap_and_'] = '73b08a981f10a0698922913218e4e76df785aa72be68ee248bbdb80dedb5f26c'
+LEAVES['bitmap_select_and_mask_'] = (0x991e9, 10)
+LEAF_CODE_SLICES['bitmap_select_and_mask_'] = ('select_bitmap_and_', 0, 10, 21)
+LEAVES['bitmap_select_and_run_'] = (0x991f4, 10)
+LEAF_CODE_SLICES['bitmap_select_and_run_'] = ('select_bitmap_and_', 10, 20, 21)
+LEAVES['bitmap_select_and_return_'] = (0x991fe, 1)
+LEAF_CODE_SLICES['bitmap_select_and_return_'] = ('select_bitmap_and_', 20, 21, 21)
+LEAF_CONTEXT_SHA256['select_bitmap_or_'] = '73b08a981f10a0698922913218e4e76df785aa72be68ee248bbdb80dedb5f26c'
+LEAVES['bitmap_select_or_mask_'] = (0x99200, 10)
+LEAF_CODE_SLICES['bitmap_select_or_mask_'] = ('select_bitmap_or_', 0, 10, 21)
+LEAVES['bitmap_select_or_run_'] = (0x9920b, 10)
+LEAF_CODE_SLICES['bitmap_select_or_run_'] = ('select_bitmap_or_', 10, 20, 21)
+LEAVES['bitmap_select_or_return_'] = (0x99215, 1)
+LEAF_CODE_SLICES['bitmap_select_or_return_'] = ('select_bitmap_or_', 20, 21, 21)
+LEAF_CONTEXT_SHA256['select_bitmap_xor_'] = '73b08a981f10a0698922913218e4e76df785aa72be68ee248bbdb80dedb5f26c'
+LEAVES['bitmap_select_xor_mask_'] = (0x99217, 10)
+LEAF_CODE_SLICES['bitmap_select_xor_mask_'] = ('select_bitmap_xor_', 0, 10, 21)
+LEAVES['bitmap_select_xor_run_'] = (0x99222, 10)
+LEAF_CODE_SLICES['bitmap_select_xor_run_'] = ('select_bitmap_xor_', 10, 20, 21)
+LEAVES['bitmap_select_xor_return_'] = (0x9922c, 1)
+LEAF_CODE_SLICES['bitmap_select_xor_return_'] = ('select_bitmap_xor_', 20, 21, 21)
+CODE_OFFSETS.update({'replace_masked_byte_': 473952, 'replace_byte_run_': 473967, 'and_masked_byte_': 473993, 'and_byte_run_': 474005, 'or_masked_byte_': 474021, 'or_byte_run_': 474027, 'xor_masked_byte_': 474043, 'xor_byte_run_': 474049})

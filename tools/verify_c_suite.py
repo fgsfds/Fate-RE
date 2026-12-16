@@ -8347,6 +8347,10 @@ GROUPS['growmov'] = (307, ('graphics_move_rows_span_0_', 'graphics_move_rows_spa
 OBJECT_NAMES.update(dict.fromkeys(GROUPS['growmov'][1], 'growmov'))
 COMPILER_GROUP_PUBLIC_LAYOUTS['growmov'] = (('move_graphics_rows_', 0),)
 
+GROUPS['bmsel'] = (84, ('bitmap_select_replace_mask_', 'bitmap_select_replace_run_', 'bitmap_select_replace_return_', 'bitmap_select_and_mask_', 'bitmap_select_and_run_', 'bitmap_select_and_return_', 'bitmap_select_or_mask_', 'bitmap_select_or_run_', 'bitmap_select_or_return_', 'bitmap_select_xor_mask_', 'bitmap_select_xor_run_', 'bitmap_select_xor_return_'))
+OBJECT_NAMES.update(dict.fromkeys(GROUPS['bmsel'][1], 'bmsel'))
+COMPILER_GROUP_PUBLIC_LAYOUTS['bmsel'] = (('select_bitmap_replace_', 0), ('select_bitmap_and_', 21), ('select_bitmap_or_', 42), ('select_bitmap_xor_', 63))
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
