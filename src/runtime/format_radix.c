@@ -3,16 +3,23 @@ extern const char format_digits[], integer_digits[];
 
 extern void begin_format_digits(char *, unsigned);
 #pragma aux begin_format_digits = "push ebp" "sub esp,28h" "push edx" \
-    "mov ebp,ebx" "mov esi,edx" "xor dl,dl" "lea ecx,[esp+5]" "mov [esp+4],dl" \
+    "mov ebp,ebx" "mov esi,edx" \
     parm [edx] [ebx] modify exact [ecx edx esi];
+/* Set DL before initializing the reversed-digit stack buffer. */
+extern void set_low_byte(unsigned char);
+#pragma aux set_low_byte = parm [dl] modify exact [];
+extern void init_format_buffer(void);
+#pragma aux init_format_buffer = "lea ecx,[esp+5]" "mov [esp+4],dl" modify exact [ecx];
 extern void begin_ultoa_digits(char *, unsigned);
 #pragma aux begin_ultoa_digits = "push ebp" "sub esp,28h" "mov ebp,edx" \
-    "mov edi,ebx" "mov esi,edx" "xor dl,dl" "lea ecx,[esp+1]" "mov [esp],dl" \
+    "mov edi,ebx" "mov esi,edx" \
     parm [edx] [ebx] modify exact [ecx edx esi edi];
 
 /* Watcom's unsigned remainder uses DIV, leaving the quotient in EAX.
  * The two variants reuse the frame slot differently. The lookup tables
  * reside in CS, so their byte loads retain the segment override. */
+extern void init_ultoa_buffer(void);
+#pragma aux init_ultoa_buffer = "lea ecx,[esp+1]" "mov [esp],dl" modify exact [ecx];
 extern unsigned *prepare_format_divisor(void);
 #pragma aux prepare_format_divisor = "lea ebx,[esp+28h]" "mov [esp+28h],ebp" value [ebx] modify exact [ebx];
 extern char format_digit_at(void);
@@ -40,8 +47,10 @@ extern char byte_in_al(char);
 
 extern char *finish_format_digits(void);
 #pragma aux finish_format_digits = "mov eax,[esp]" "add esp,2ch" "pop ebp" value [eax] modify exact [eax];
-extern char *finish_ultoa_digits(void);
-#pragma aux finish_ultoa_digits = "mov eax,ebp" "add esp,28h" "pop ebp" value [eax] modify exact [eax];
+extern char *ultoa_output_start(void);
+#pragma aux ultoa_output_start = value [ebp] modify exact [];
+extern char *finish_ultoa_digits(char *);
+#pragma aux finish_ultoa_digits = "add esp,28h" "pop ebp" parm [eax] value [eax] modify exact [];
 
 char *format_unsigned(unsigned long, char *, unsigned);
 #pragma aux format_unsigned modify exact [eax ebx edx];
@@ -50,6 +59,8 @@ char *format_unsigned(unsigned long number, char *out, unsigned radix)
     char digit;
 
     begin_format_digits(out, radix);
+    set_low_byte(0);
+    init_format_buffer();
     do {
         unsigned *divisor = prepare_format_divisor();
         unsigned remainder = quotient() % *divisor;
@@ -73,6 +84,8 @@ char *ultoa(unsigned long number, char *out, unsigned radix)
     char digit;
 
     begin_ultoa_digits(out, radix);
+    set_low_byte(0);
+    init_ultoa_buffer();
     do {
         unsigned *divisor = prepare_ultoa_divisor();
         unsigned remainder = quotient() % *divisor;
@@ -87,5 +100,5 @@ char *ultoa(unsigned long number, char *out, unsigned radix)
         *output_slot() = digit;
         set_output_slot(output_slot() + 1);
     } while (digit);
-    return finish_ultoa_digits();
+    return finish_ultoa_digits(ultoa_output_start());
 }
