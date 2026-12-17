@@ -105,8 +105,6 @@ extern void *incoming_destination(void);
 #pragma aux incoming_destination = "" value [eax] modify exact [];
 extern const char *incoming_pattern(void);
 #pragma aux incoming_pattern = "" value [edx] modify exact [];
-extern void clear_flag_byte(void);
-#pragma aux clear_flag_byte = "xor bl,bl" modify exact [ebx];
 extern unsigned char flag_byte(void);
 #pragma aux flag_byte = "" value [bl] modify exact [];
 extern void set_count_argument_width(void);
@@ -159,7 +157,7 @@ int format_engine(void *destination, const char *pattern, void *args, PutCharact
     reserve_format_frame();
     arguments_to_esi(incoming_arguments());
     frame.writer = incoming_writer();
-    clear_flag_byte();
+    byte_in_bl(0);
     frame.destination = incoming_destination();
     frame.scratch = flag_byte();
     frame.flags = flag_byte();
