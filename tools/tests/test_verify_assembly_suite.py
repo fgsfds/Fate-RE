@@ -191,12 +191,25 @@ class CoverageRanges(unittest.TestCase):
             'exp2_minus_one_retained_0_retained_88': (0x6a998, 0xe0, 176, 508),
         }
         actual = {row[0]: row for row in suite.ROUTINES if row[0] in expected}
-        self.assertEqual(set(actual), set(expected))
+        from extended_field_placements import placements
+        field_ranges = {(raw - 0x25600, size) for raw, _, size in placements()}
         for symbol, (address, size, offset, group_size) in expected.items():
             with self.subTest(symbol=symbol):
-                row = actual[symbol]
-                self.assertEqual((row[3], row[4]), (address, size))
-                self.assertEqual(suite.GROUP_SLICES[symbol], (offset, group_size))
+                if symbol in actual:
+                    row = actual[symbol]
+                    self.assertEqual((row[3], row[4]), (address, size))
+                    self.assertEqual(suite.GROUP_SLICES[symbol], (offset, group_size))
+                    continue
+                parts = [r for r in suite.ROUTINES if r[0].startswith(symbol + '_field_reads_')]
+                self.assertTrue(parts)
+                cursor = address
+                for name, _, _, start, length, _ in sorted(parts, key=lambda row: row[3]):
+                    self.assertEqual(start, cursor)
+                    self.assertEqual(suite.GROUP_SLICES[name], (offset + start - address, group_size))
+                    if '_field_reads_c_' in name:
+                        self.assertIn((start, length), field_ranges)
+                    cursor += length
+                self.assertEqual(cursor, address + size)
 
 
 class ActorProfileMovement(unittest.TestCase):

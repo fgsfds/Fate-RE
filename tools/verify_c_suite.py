@@ -8600,6 +8600,10 @@ OBJECT_NAMES['set_extended_indefinite_'] = 'setindef'
 
 OBJECT_NAMES.update(dict.fromkeys(('extended_exponent_', 'extended_high_', 'extended_low_'), 'extfld'))
 
+from extended_field_placements import placements as extended_field_placements
+OBJECT_NAMES.update({f'extended_{field}_at_{raw:x}_': 'extfld'
+                     for raw, field, _ in extended_field_placements()})
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

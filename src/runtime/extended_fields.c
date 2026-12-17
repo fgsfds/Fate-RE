@@ -24,3 +24,17 @@ unsigned long extended_low(const ExtendedNumber *number)
 {
     return number->low;
 }
+
+unsigned long extended_low_eax(const ExtendedNumber *);
+#pragma aux extended_low_eax parm [eax] value [eax] modify exact [eax];
+unsigned long extended_low_eax(const ExtendedNumber *number)
+{
+    return number->low;
+}
+
+unsigned short extended_exponent_si(const ExtendedNumber *);
+#pragma aux extended_exponent_si parm [eax] value [si] modify exact [si];
+unsigned short extended_exponent_si(const ExtendedNumber *number)
+{
+    return number->exponent;
+}

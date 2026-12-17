@@ -35061,3 +35061,19 @@ for _symbol, _raw, _end, _size, _hash in (
     LEAF_CODE_SLICES[_symbol] = (_symbol, 0, _end, _size)
     LEAF_CONTEXT_SHA256[_symbol] = _hash
     LEAF_CONTEXT_FIXUPS[_symbol] = {}
+
+from extended_field_placements import placements as extended_field_placements
+
+_FIELD_CONTEXTS = {
+    'exponent': ('extended_exponent_', 4, 5, 'daa43f4d138aeb6318c5f88d1f0a4fa9d5c4f12921c0c48014233801c5b9c7ae'),
+    'exponent_si': ('extended_exponent_si_', 4, 5, 'acb0be02221eef69ac85f5d13a5f413748a8340de2b36e87e03ea66186979cf8'),
+    'high': ('extended_high_', 3, 4, '23a8e5976efa429e3963e5d221e5b749b93a206c63ccf119ea1a2c48461116c3'),
+    'low_eax': ('extended_low_eax_', 2, 3, '2f1077715974fe5c7be1e9eb34dd222d3b53fed99b35c99567b9178a4b4e67ff'),
+}
+for _raw, _field, _size in extended_field_placements():
+    _public, _end, _extent, _hash = _FIELD_CONTEXTS[_field]
+    _symbol = f'extended_{_field}_at_{_raw:x}_'
+    LEAVES[_symbol] = (_raw, _size)
+    LEAF_CODE_SLICES[_symbol] = (_public, 0, _end, _extent)
+    LEAF_CONTEXT_SHA256[_public] = _hash
+    LEAF_CONTEXT_FIXUPS[_public] = {}

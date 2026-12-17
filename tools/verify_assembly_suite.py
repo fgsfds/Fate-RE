@@ -7533,6 +7533,19 @@ _split_assembly_c_slices('square_root_extended', ((0x1f, 0x36),), 'indefinite')
 
 _split_assembly_c_slices('square_root_extended_indefinite_retained_0', ((5, 9), (9, 12), (12, 14)), 'extended_fields')
 
+from extended_field_placements import LOAD_GROUPS, FIELD_SIZES
+for _raw, _fields in LOAD_GROUPS:
+    _start = _raw - 0x25600
+    _lengths = [FIELD_SIZES[field] for field in _fields]
+    _row = next(row for row in ROUTINES if row[1].startswith('runtime/fpu_')
+                and row[3] <= _start and _start + sum(_lengths) <= row[3] + row[4])
+    _cuts = []
+    _pos = _start - _row[3]
+    for _length in _lengths:
+        _cuts.append((_pos, _pos + _length))
+        _pos += _length
+    _split_assembly_c_slices(_row[0], _cuts, 'field_reads')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
