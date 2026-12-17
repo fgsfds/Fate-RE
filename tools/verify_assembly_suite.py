@@ -7591,6 +7591,15 @@ for _start in (0x62af3, 0x62b23, 0x62bb5, 0x62c0f, 0x62c41):
                 and row[3] <= _start and _start + 2 <= row[3] + row[4])
     _split_assembly_c_slices(_row[0], ((_start - _row[3], _start + 2 - _row[3]),), 'result_test')
 
+# Compiler-generated indexed loads replace the three fields in each handler.
+from verify_c_leaf import _X87_SLOT_SITES
+for _site, _high, _exp in _X87_SLOT_SITES:
+    for _offset, _size in ((0, 4), (_high, 4), (_exp, 5)):
+        _start = _site + _offset - 0x25600
+        _row = next(row for row in ROUTINES if row[1].startswith('runtime/fpu_')
+                    and row[3] <= _start and _start + _size <= row[3] + row[4])
+        _split_assembly_c_slices(_row[0], ((_start - _row[3], _start + _size - _row[3]),), 'slot_field')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

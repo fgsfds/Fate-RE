@@ -35186,3 +35186,27 @@ for _symbol, _raw, _lo in (
 ):
     LEAVES[_symbol] = (_raw, 2)
     LEAF_CODE_SLICES[_symbol] = ('write_stream_descriptor_', _lo, _lo + 2, 124)
+
+# Indexed x87 slot loads. EBP is the frame and EDI is the slot byte offset.
+_X87_SLOT_LOADS = (
+    ('low', 'read_x87_slot_low_', 0, 4, 5, '76058df0d0b868d56453e0ec15032e319a1aee5992628d9f8d51fee4a320bd7f'),
+    ('high', 'read_x87_slot_high_', 0, 4, 5, 'afc9f7b5454e9315976d1170eb270a456a5eb93e2652e855ee866afe1bf6071f'),
+    ('exponent', 'read_x87_slot_exponent_', 0, 5, 6, '57c530b4bb4110c7fbf40f296b0a19da409fdd2cf6b1fa7d33106282082b2b90'),
+)
+_X87_SLOT_SITES = ((0x8e840, 8, 16), (0x8e5ae, 8, 16), (0x8e706, 8, 16),
+                   (0x8e756, 8, 16), (0x8dcb3, 7, 15))
+_X87_SLOT_ENTRIES = {0x8e840: 'fcompp_', 0x8e5ae: 'fucompp_', 0x8e706: 'fst_sti_',
+                     0x8e756: 'fstp_sti_', 0x8dcb3: 'fstp_m80real_'}
+def x87_slot_symbol(field, site, raw):
+    if field == 'low':
+        return _X87_SLOT_ENTRIES[site]
+    return f'x87_slot_{field}_{raw:x}_'
+
+for _field, _public, _lo, _hi, _size, _hash in _X87_SLOT_LOADS:
+    LEAF_CONTEXT_SHA256[_public] = _hash
+    LEAF_CONTEXT_FIXUPS[_public] = {}
+    for _site, _high, _exp in _X87_SLOT_SITES:
+        _raw = _site + {'low': 0, 'high': _high, 'exponent': _exp}[_field]
+        _symbol = x87_slot_symbol(_field, _site, _raw)
+        LEAVES[_symbol] = (_raw, _hi - _lo)
+        LEAF_CODE_SLICES[_symbol] = (_public, _lo, _hi, _size)

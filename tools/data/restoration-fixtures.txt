@@ -527,3 +527,4 @@ check_extended_indefinite {exe} {build} | setindef
 check_extended_fields {exe} {build} | extfld
 check_floor_extended {exe} {build}/flrext.obj | flrext
 check_narrow_fields {build}/narfld.obj | narfld
+check_fpu_slot_fields {build}/fpuslot.obj | fpuslot

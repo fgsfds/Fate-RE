@@ -1219,3 +1219,4 @@ runtime/extended_fields extfld
 runtime/floor_extended flrext
 runtime/narrow_fields narfld
 runtime/write_buffer_size wrbufsz
+runtime/fpu_slot_fields fpuslot

@@ -8616,6 +8616,12 @@ from extended_field_placements import placements as extended_field_placements
 OBJECT_NAMES.update({f'extended_{field}_at_{raw:x}_': 'extfld'
                      for raw, field, _ in extended_field_placements()})
 
+from verify_c_leaf import _X87_SLOT_LOADS, _X87_SLOT_SITES, x87_slot_symbol
+for _field, _public, _lo, _hi, _size, _hash in _X87_SLOT_LOADS:
+    for _site, _high, _exp in _X87_SLOT_SITES:
+        _raw = _site + {'low': 0, 'high': _high, 'exponent': _exp}[_field]
+        OBJECT_NAMES[x87_slot_symbol(_field, _site, _raw)] = 'fpuslot'
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
