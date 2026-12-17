@@ -122,5 +122,6 @@
   "marker_sha256": "eadc8b0bdde855a75d3f00e48ca42e323568f0f7a552971cca8c6e36c8520495",
   "source": "src/runtime/format_value.c",
   "baseline_commit": "3aae3c15f231bc2418952c377a85aac56f52b64d",
-  "review": "The DEC EAX at 0x3c2 is emitted by C arithmetic. The remaining inline bodies are unchanged. Full ordinary segment bytes, publics, externals and fixups match."
+  "review": "The DEC EAX at 0x3c2 is emitted by C arithmetic. The remaining inline bodies are unchanged. Full ordinary segment bytes, publics, externals and fixups match.",
+  "baseline_report_sha256": "f1ce1cb1df4763293f4158cd8dfa245961de07033b89e0019e1dc632b0e841d2"
 }

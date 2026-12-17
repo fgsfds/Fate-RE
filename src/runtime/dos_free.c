@@ -34,8 +34,8 @@ extern void restore_ebp(void);
 
 extern unsigned long read_data_selector(const volatile void *address_context);
 #pragma aux read_data_selector = 0x8c 0xda parm [eax] value [edx] modify exact [edx];
-extern unsigned char clear_high_byte(void);
-#pragma aux clear_high_byte = "xor ah, ah" value [ah] modify exact [eax];
+extern unsigned char high_byte_in_ax(unsigned char);
+#pragma aux high_byte_in_ax = parm [ah] value [ah] modify exact [eax];
 extern void release_heap_block(unsigned long block, FreeHeap *heap,
                                unsigned long selector);
 #pragma aux release_heap_block "__MemFree" parm [eax] [ebx] [edx] modify exact [eax edx];
@@ -77,6 +77,6 @@ release_block:
         if (heap_largest > from_ebp())
             largest_prior_free_block = heap_largest;
     }
-    near_heap_clean = clear_high_byte();
+    near_heap_clean = high_byte_in_ax(0);
     restore_ebp();
 }
