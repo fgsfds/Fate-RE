@@ -34949,3 +34949,9 @@ LEAVES['double_float_overflow_test_'] = (0x992e5, 6)
 LEAF_CODE_SLICES['double_float_overflow_test_'] = ('double_to_float_', 0x39, 0x3f, 112)
 LEAVES['double_float_underflow_test_'] = (0x992ed, 6)
 LEAF_CODE_SLICES['double_float_underflow_test_'] = ('double_to_float_', 0x4b, 0x51, 112)
+
+# The x87 classification model tests the explicit significand bit in EBX.
+LEAVES['x87_explicit_bit_'] = (0x6a2ea + 0x25600 + 0x7a, 4)
+LEAF_CODE_SLICES['x87_explicit_bit_'] = ('classify_', 0x75, 0x79, 181)
+LEAF_CONTEXT_SHA256['classify_'] = '19e5c29287a4c34bcfe95014d1676474a1a075ad02ae83b25472f84bd8adb884'
+LEAF_CONTEXT_FIXUPS['classify_'] = {}
