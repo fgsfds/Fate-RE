@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3806,
-  "unique_code_bytes": 54464,
+  "routines": 3811,
+  "unique_code_bytes": 54454,
   "le_pointers": 1703,
   "non_routine_code_spans": [
     {
@@ -42647,18 +42647,6 @@
       "le_pointers": 0
     },
     {
-      "symbol": "write__append_seek_retained_3",
-      "source": "src/runtime/dos_write_and_convert.asm",
-      "binary": "dos_write_and_convert.bin",
-      "sha256": "6d7e197ed0a6c59d99ca50c7cafd23921715882ef3d9ceb69033c5f2f5487c38",
-      "bytes": 40,
-      "raw_offset": "0x8820c",
-      "loaded_address": "0x62c0c",
-      "public_entry": "0x62c0c",
-      "binary_offset": 373,
-      "le_pointers": 0
-    },
-    {
       "symbol": "sopen__default_mode_retained_0",
       "source": "src/runtime/dos_file_open.asm",
       "binary": "dos_file_open.bin",
@@ -47063,18 +47051,6 @@
       "le_pointers": 0
     },
     {
-      "symbol": "write__append_seek_retained_1_buffer_size_retained_0_partial_error_retained_0",
-      "source": "src/runtime/dos_write_and_convert.asm",
-      "binary": "dos_write_and_convert.bin",
-      "sha256": "45aa0763fd18649f9dc7d26cac1c04bc8ab66f2583751000cc16368f2ef4719f",
-      "bytes": 63,
-      "raw_offset": "0x880f1",
-      "loaded_address": "0x62af1",
-      "public_entry": "0x62af1",
-      "binary_offset": 90,
-      "le_pointers": 0
-    },
-    {
       "symbol": "write__append_seek_retained_1_buffer_size_retained_0_partial_error_retained_suffix",
       "source": "src/runtime/dos_write_and_convert.asm",
       "binary": "dos_write_and_convert.bin",
@@ -47087,18 +47063,6 @@
       "le_pointers": 0
     },
     {
-      "symbol": "write__append_seek_retained_2_write_cursor_retained_0_partial_error_retained_0",
-      "source": "src/runtime/dos_write_and_convert.asm",
-      "binary": "dos_write_and_convert.bin",
-      "sha256": "062eb7fda513c42d492a5ab9afbf252450701475110fea648780058831ae170e",
-      "bytes": 15,
-      "raw_offset": "0x881b2",
-      "loaded_address": "0x62bb2",
-      "public_entry": "0x62bb2",
-      "binary_offset": 283,
-      "le_pointers": 0
-    },
-    {
       "symbol": "write__append_seek_retained_2_write_cursor_retained_0_partial_error_retained_suffix",
       "source": "src/runtime/dos_write_and_convert.asm",
       "binary": "dos_write_and_convert.bin",
@@ -47108,18 +47072,6 @@
       "loaded_address": "0x62bcb",
       "public_entry": "0x62bcb",
       "binary_offset": 308,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "write__append_seek_retained_suffix_partial_error_retained_0",
-      "source": "src/runtime/dos_write_and_convert.asm",
-      "binary": "dos_write_and_convert.bin",
-      "sha256": "9e93315358188e0ea9ffccc470c0c523969c5ccd46cd08c2690ef9ec52cf469a",
-      "bytes": 17,
-      "raw_offset": "0x8823c",
-      "loaded_address": "0x62c3c",
-      "public_entry": "0x62c3c",
-      "binary_offset": 421,
       "le_pointers": 0
     },
     {
@@ -47144,6 +47096,114 @@
       "loaded_address": "0x62bed",
       "public_entry": "0x62bed",
       "binary_offset": 342,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "write__append_seek_retained_1_buffer_size_retained_0_partial_error_retained_0_result_test_retained_0",
+      "source": "src/runtime/dos_write_and_convert.asm",
+      "binary": "dos_write_and_convert.bin",
+      "sha256": "a4d0b2302bf0da00f4d779804cc9fbff16c273496a0d31ba3cd5ea06d555eae7",
+      "bytes": 2,
+      "raw_offset": "0x880f1",
+      "loaded_address": "0x62af1",
+      "public_entry": "0x62af1",
+      "binary_offset": 90,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "write__append_seek_retained_1_buffer_size_retained_0_partial_error_retained_0_result_test_retained_suffix_result_test_retained_0",
+      "source": "src/runtime/dos_write_and_convert.asm",
+      "binary": "dos_write_and_convert.bin",
+      "sha256": "ac5e6648bfea72fb064e8273170f9e89dc7e1d00a6afb2fdc9df9852c60746f1",
+      "bytes": 46,
+      "raw_offset": "0x880f5",
+      "loaded_address": "0x62af5",
+      "public_entry": "0x62af5",
+      "binary_offset": 94,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "write__append_seek_retained_1_buffer_size_retained_0_partial_error_retained_0_result_test_retained_suffix_result_test_retained_suffix",
+      "source": "src/runtime/dos_write_and_convert.asm",
+      "binary": "dos_write_and_convert.bin",
+      "sha256": "f83f1c266c48488339d67a59e4492671f07e754b97c6604ad0b9ad24bb728e8b",
+      "bytes": 11,
+      "raw_offset": "0x88125",
+      "loaded_address": "0x62b25",
+      "public_entry": "0x62b25",
+      "binary_offset": 142,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "write__append_seek_retained_2_write_cursor_retained_0_partial_error_retained_0_result_test_retained_0",
+      "source": "src/runtime/dos_write_and_convert.asm",
+      "binary": "dos_write_and_convert.bin",
+      "sha256": "6f4593845df7d880045a6bebdb6b606748de9945cd26d4a3e429e3670b66f4d2",
+      "bytes": 3,
+      "raw_offset": "0x881b2",
+      "loaded_address": "0x62bb2",
+      "public_entry": "0x62bb2",
+      "binary_offset": 283,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "write__append_seek_retained_2_write_cursor_retained_0_partial_error_retained_0_result_test_retained_suffix",
+      "source": "src/runtime/dos_write_and_convert.asm",
+      "binary": "dos_write_and_convert.bin",
+      "sha256": "9960ea840617d039a79972fed5a4f9e6e361a740cc8b31c285b74836d4aa5a8e",
+      "bytes": 10,
+      "raw_offset": "0x881b7",
+      "loaded_address": "0x62bb7",
+      "public_entry": "0x62bb7",
+      "binary_offset": 288,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "write__append_seek_retained_3_result_test_retained_0",
+      "source": "src/runtime/dos_write_and_convert.asm",
+      "binary": "dos_write_and_convert.bin",
+      "sha256": "6f4593845df7d880045a6bebdb6b606748de9945cd26d4a3e429e3670b66f4d2",
+      "bytes": 3,
+      "raw_offset": "0x8820c",
+      "loaded_address": "0x62c0c",
+      "public_entry": "0x62c0c",
+      "binary_offset": 373,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "write__append_seek_retained_3_result_test_retained_suffix",
+      "source": "src/runtime/dos_write_and_convert.asm",
+      "binary": "dos_write_and_convert.bin",
+      "sha256": "d5f71557f9efd5fd7cc79a41f953bdd660d7e594cf8357a0aa937680b0e99bb9",
+      "bytes": 35,
+      "raw_offset": "0x88211",
+      "loaded_address": "0x62c11",
+      "public_entry": "0x62c11",
+      "binary_offset": 378,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "write__append_seek_retained_suffix_partial_error_retained_0_result_test_retained_0",
+      "source": "src/runtime/dos_write_and_convert.asm",
+      "binary": "dos_write_and_convert.bin",
+      "sha256": "a6ce527d819cf84a757f5fb3338e297e4886e4cc3dfa633d149796f434f974ff",
+      "bytes": 5,
+      "raw_offset": "0x8823c",
+      "loaded_address": "0x62c3c",
+      "public_entry": "0x62c3c",
+      "binary_offset": 421,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "write__append_seek_retained_suffix_partial_error_retained_0_result_test_retained_suffix",
+      "source": "src/runtime/dos_write_and_convert.asm",
+      "binary": "dos_write_and_convert.bin",
+      "sha256": "1eb27a49473ad4fe8cf9d47d78b008b062cc44da96ee62bcd8df3fd3b9a9f162",
+      "bytes": 10,
+      "raw_offset": "0x88243",
+      "loaded_address": "0x62c43",
+      "public_entry": "0x62c43",
+      "binary_offset": 428,
       "le_pointers": 0
     }
   ]

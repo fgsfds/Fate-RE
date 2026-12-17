@@ -8265,7 +8265,9 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['iomode'] = tuple((s, sum(LEAVES[p][1] for p in DO
 GROUPS['dwrite'] = (124, ())
 OBJECT_NAMES.update(dict.fromkeys(('write_append_seek_', 'write_chunk_flush_', 'write_full_flush_', 'write_tail_flush_'), 'dwrite'))
 OBJECT_NAMES.update(dict.fromkeys(('write_binary_partial_error_', 'write_cr_partial_error_',
-                                   'write_tail_partial_error_'), 'dwrite'))
+                                   'write_tail_partial_error_', 'write_seek_result_test_',
+                                   'write_binary_result_test_', 'write_cr_result_test_',
+                                   'write_full_result_test_', 'write_tail_result_test_'), 'dwrite'))
 COMPILER_GROUP_PUBLIC_LAYOUTS['dwrite'] = (('write_stream_descriptor_', 0),)
 
 COMPILER_GROUP_PUBLIC_LAYOUTS['strmore'] = (

@@ -35175,3 +35175,14 @@ LEAF_CONTEXT_SHA256['append_write_byte_'] = '8af57a5e4245825d639e26d5f048af19d98
 LEAF_CONTEXT_FIXUPS['append_write_byte_'] = {}
 LEAVES['write_buffer_byte_store_'] = (0x881f0, 3)
 LEAF_CODE_SLICES['write_buffer_byte_store_'] = ('append_write_byte_', 0, 3, 5)
+
+# The DOS descriptor writer tests the signed results of seek and write calls.
+for _symbol, _raw, _lo in (
+    ('write_seek_result_test_', 0x880f3, 0x34),
+    ('write_binary_result_test_', 0x88123, 0x59),
+    ('write_cr_result_test_', 0x881b5, 0x59),
+    ('write_full_result_test_', 0x8820f, 0x59),
+    ('write_tail_result_test_', 0x88241, 0x59),
+):
+    LEAVES[_symbol] = (_raw, 2)
+    LEAF_CODE_SLICES[_symbol] = ('write_stream_descriptor_', _lo, _lo + 2, 124)

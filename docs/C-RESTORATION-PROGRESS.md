@@ -119,14 +119,14 @@ The [additional field readers](../src/runtime/extended_fields.c) supply 127 more
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 337,689 | 81.442% |
+| Compiler-generated instructions | 337,699 | 81.444% |
 | Compiler-generated switch table | 24 | 0.006% |
 | Compiler-placed radix tables | 74 | 0.018% |
 | Compiler-placed x87 tables | 1,412 | 0.341% |
 | Inline assembly in C objects | 19,588 | 4.724% |
-| Standalone assembly, tables and alignment | 54,464 | 13.135% |
+| Standalone assembly, tables and alignment | 54,454 | 13.133% |
 | Unattributed tables and C bytes | 1,388 | 0.335% |
-| **Known assembly including inline assembly** | 74,052 | 17.859% |
+| **Known assembly including inline assembly** | 74,042 | 17.857% |
 <!-- code-attribution:end -->
 
 The bundled build uses the recovered Watcom 10.5 compiler. Its hash and version banner are verified. The original game compiler version remains unconfirmed. The optional Watcom 10.0a build requires a separate local installation. See [compiler recovery](WATCOM-105-RECOVERY.md).
