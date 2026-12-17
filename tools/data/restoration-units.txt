@@ -1233,3 +1233,4 @@ runtime/fpu_probe_update fpupdate /4r /s /or /os /bt=dos
 runtime/fpu_probe_initial fpinit /4r /s /or /os /bt=dos
 runtime/fpu_probe_detect fpdetect /4r /s /or /os /bt=dos
 runtime/compare_extended_model cmpext /4r /s /os /bt=dos
+runtime/extended_compare_fields cmpfld /4r /s /or /bt=dos

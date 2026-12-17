@@ -35488,3 +35488,13 @@ LEAVES['compare_extended_unordered_'] = (0x8eda5, 5)
 LEAF_CODE_SLICES['compare_extended_unordered_'] = ('compare_extended_model_', 0x42, 0x47, 208)
 LEAF_CONTEXT_SHA256['compare_extended_model_'] = '76a4c167072539dbd6b34708582f7d9917240b4ec6e241bd3d4607f399721b85'
 LEAF_CONTEXT_FIXUPS['compare_extended_model_'] = {}
+# Native sign-word reads and magnitude aggregation for extended comparison.
+_EXTENDED_COMPARE_FIELDS = (('compare_left_sign_', 585064, 'left_sign_word_', 0, 3, 4), ('compare_right_sign_', 585067, 'right_sign_word_', 0, 3, 4), ('compare_left_nan_low_', 585038, 'left_nan_low_', 0, 2, 3), ('compare_merge_magnitudes_', 585133, 'merge_magnitudes_', 0, 10, 11))
+for _symbol, _raw, _public, _lo, _hi, _size in _EXTENDED_COMPARE_FIELDS:
+    LEAVES[_symbol] = (_raw, _hi - _lo)
+    LEAF_CODE_SLICES[_symbol] = (_public, _lo, _hi, _size)
+    LEAF_CONTEXT_FIXUPS[_public] = {}
+LEAF_CONTEXT_SHA256['left_sign_word_'] = '09cb50be282b4b3de19730038d26a7aac5d334550f43cc6290992f5953ee8afe'
+LEAF_CONTEXT_SHA256['right_sign_word_'] = '6e49a3c77e266b73ff90cf40f2dbcd09ac1f74e11bb890fd11c6cd9364453107'
+LEAF_CONTEXT_SHA256['left_nan_low_'] = '33bd45935abbb2cd10143cfe973806f55ddfa92391d3fc9c56ad2ed5be70b73d'
+LEAF_CONTEXT_SHA256['merge_magnitudes_'] = 'd5490e8365f6b8044049a63b7bb37ed587ee07b469b430cb70705b85b2c7112c'

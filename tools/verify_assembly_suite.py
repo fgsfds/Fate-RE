@@ -7833,6 +7833,16 @@ for _raw, _ in _X87_EXTRA_ADDRESSES:
 _row = next(row for row in ROUTINES if row[3] <= 0x697a5 and 0x697aa <= row[3] + row[4])
 _split_assembly_c_slices(_row[0], ((0x697a5 - _row[3], 0x697aa - _row[3]),), 'unordered_result')
 
+from verify_c_leaf import _EXTENDED_COMPARE_FIELDS
+for _symbol, _raw, *_ in _EXTENDED_COMPARE_FIELDS:
+    _address = _raw - 0x25600
+    _size = __import__('verify_c_leaf').LEAVES[_symbol][1]
+    _row = next(row for row in ROUTINES if row[3] <= _address and _address + _size <= row[3] + row[4])
+    if _address == _row[3]:
+        SPLIT_ENTRY_POINTS[_row[0]] = _address
+    _split_assembly_c_slices(_row[0], ((_address - _row[3], _address + _size - _row[3]),),
+                             f'compare_field_{_raw:x}')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

@@ -8709,6 +8709,13 @@ GROUPS['cmpext'] = (208, ('compare_extended_unordered_',))
 OBJECT_NAMES['compare_extended_unordered_'] = 'cmpext'
 COMPILER_GROUP_PUBLIC_LAYOUTS['cmpext'] = (('compare_extended_model_', 0),)
 
+from verify_c_leaf import _EXTENDED_COMPARE_FIELDS
+GROUPS['cmpfld'] = (22, tuple(row[0] for row in _EXTENDED_COMPARE_FIELDS))
+for _symbol, *_ in _EXTENDED_COMPARE_FIELDS:
+    OBJECT_NAMES[_symbol] = 'cmpfld'
+COMPILER_GROUP_PUBLIC_LAYOUTS['cmpfld'] = (('left_sign_word_', 0), ('right_sign_word_', 4),
+                                           ('left_nan_low_', 8), ('merge_magnitudes_', 11))
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

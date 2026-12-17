@@ -536,3 +536,4 @@ check_fp_immediate_ops {build}/immops.obj | immops
 check_more_extended_fields {exe} {build} | morefld
 check_extended_stores {exe} {build} | fldstore
 check_compare_extended {exe} {build} | cmpext
+check_extended_compare_fields {exe} {build} | cmpfld

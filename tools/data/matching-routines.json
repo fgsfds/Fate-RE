@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 14477,
-  "unique_code_bytes": 361326,
+  "routines": 14481,
+  "unique_code_bytes": 361344,
   "le_pointers": 20851,
   "non_routine_code_spans": [
     {
@@ -134811,6 +134811,16 @@
       "le_pointers": 0
     },
     {
+      "symbol": "compare_left_nan_low_",
+      "object": "cmpfld.obj",
+      "object_sha256": "bb1864a7b67a4808338c67300b73a52964a698601407c4d2ac3d77d79e3684ef",
+      "sha256": "cdc63a6325d5fa92515578c0b418e6eeec1c6d085937a24fc43c2126ea517457",
+      "raw_offset": "0x8ed4e",
+      "loaded_address": "0x6974e",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
       "symbol": "compare_nan_right_exp_",
       "object": "nanonly.obj",
       "object_sha256": "23f526f924bb17cdb927b84cf9c462e6bd44f2a6bc46c43c6257dd40e0d54bc8",
@@ -134838,6 +134848,26 @@
       "raw_offset": "0x8ed64",
       "loaded_address": "0x69764",
       "bytes": 4,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "compare_left_sign_",
+      "object": "cmpfld.obj",
+      "object_sha256": "bb1864a7b67a4808338c67300b73a52964a698601407c4d2ac3d77d79e3684ef",
+      "sha256": "bd66b94ed4a745bcfd5578df12da4c999c1057fb8115e5a2fed7ffba6f5f9b43",
+      "raw_offset": "0x8ed68",
+      "loaded_address": "0x69768",
+      "bytes": 3,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "compare_right_sign_",
+      "object": "cmpfld.obj",
+      "object_sha256": "bb1864a7b67a4808338c67300b73a52964a698601407c4d2ac3d77d79e3684ef",
+      "sha256": "54c6be3e7beb47f508ab8fe3c3a99ef6779d6b37372f7850b77138664513ff5c",
+      "raw_offset": "0x8ed6b",
+      "loaded_address": "0x6976b",
+      "bytes": 3,
       "le_pointers": 0
     },
     {
@@ -134878,6 +134908,16 @@
       "raw_offset": "0x8eda5",
       "loaded_address": "0x697a5",
       "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "compare_merge_magnitudes_",
+      "object": "cmpfld.obj",
+      "object_sha256": "bb1864a7b67a4808338c67300b73a52964a698601407c4d2ac3d77d79e3684ef",
+      "sha256": "e054be6f0f2a4d6959d94bd01958edd0b4b8e6badd09912688040c7abf1d135c",
+      "raw_offset": "0x8edad",
+      "loaded_address": "0x697ad",
+      "bytes": 10,
       "le_pointers": 0
     },
     {
