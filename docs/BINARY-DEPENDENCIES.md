@@ -785,8 +785,8 @@ candidate. Review the generated ownership ranges before updating the inventory.
 The pinned Watcom 10.0a `GRAPH.LIB` and `MATH387R.LIB` provide another
 3,009 and 632 assembly-owned CODE bytes respectively. Existing C and DATA
 owners remain in place. These bytes receive zero reconstructed C credit.
-With the optional CRT selection, the alternate build leaves 66,917 known
-assembly bytes (16.139% of the 414,639-byte CODE inventory), including inline
+With the optional CRT selection, the alternate build leaves 66,898 known
+assembly bytes (16.134% of the 414,639-byte CODE inventory), including inline
 assembly. The default build attribution remains unchanged.
 
 The [vendor binder](../tools/historical_vendor.py) checks archive and member

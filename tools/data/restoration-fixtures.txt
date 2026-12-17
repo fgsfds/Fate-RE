@@ -518,3 +518,5 @@ check_pack_double_model {exe} {build}/pkdbl.obj | pkdbl
 check_round_integer_model {exe} {build}/rndint.obj {build}/rndmore.obj | rndint rndmore
 
 check_round_double_model {exe} {build} | rnddbl
+
+check_clear_extended {exe} {build} | clrnum

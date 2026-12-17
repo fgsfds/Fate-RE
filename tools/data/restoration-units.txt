@@ -1210,3 +1210,5 @@ runtime/round_integer_model rndint /4r /s /or /bt=dos
 runtime/round_integer_ops rndmore /4r /s /or /bt=dos
 
 runtime/round_double_model rnddbl
+
+runtime/clear_extended_number clrnum

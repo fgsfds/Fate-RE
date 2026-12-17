@@ -35038,3 +35038,9 @@ for _symbol, _raw, _lo, _hi in (
 ):
     LEAVES[_symbol] = (_raw, _hi - _lo)
     LEAF_CODE_SLICES[_symbol] = ('round_double_model_', _lo, _hi, 56)
+
+# Clearing an extended value uses the same stores in the arctangent zero path.
+LEAF_CONTEXT_SHA256['clear_extended_number_'] = '7a1bda60aa92cb8849339b893ef09ee1bcda22816edc61fef3bea1da7a155a42'
+LEAF_CONTEXT_FIXUPS['clear_extended_number_'] = {}
+LEAVES['clear_extended_zero_'] = (0x8f619, 19)
+LEAF_CODE_SLICES['clear_extended_zero_'] = ('clear_extended_number_', 0, 19, 20)

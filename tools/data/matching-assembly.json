@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3781,
-  "unique_code_bytes": 54733,
+  "routines": 3782,
+  "unique_code_bytes": 54714,
   "le_pointers": 1703,
   "non_routine_code_spans": [
     {
@@ -3463,18 +3463,6 @@
       "raw_offset": "0x901d0",
       "loaded_address": "0x6abd0",
       "public_entry": "0x6abd0",
-      "binary_offset": 0,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "arctangent",
-      "source": "src/runtime/fpu_atan.asm",
-      "binary": "fpu_atan.bin",
-      "sha256": "c79df4c57551485d10d40b0f780c390175fb38b3450a7bdc52b7c95ebd5e064f",
-      "bytes": 182,
-      "raw_offset": "0x8f5f0",
-      "loaded_address": "0x69ff0",
-      "public_entry": "0x69ff0",
       "binary_offset": 0,
       "le_pointers": 0
     },
@@ -46844,6 +46832,30 @@
       "loaded_address": "0x67fda",
       "public_entry": "0x67fda",
       "binary_offset": 86,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "arctangent_clear_extended_retained_0",
+      "source": "src/runtime/fpu_atan.asm",
+      "binary": "fpu_atan.bin",
+      "sha256": "1724fdaa61a6facb75e618c5fbd82028d04de5bb82275f5722ebd1655f07104d",
+      "bytes": 41,
+      "raw_offset": "0x8f5f0",
+      "loaded_address": "0x69ff0",
+      "public_entry": "0x69ff0",
+      "binary_offset": 0,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "arctangent_clear_extended_retained_suffix",
+      "source": "src/runtime/fpu_atan.asm",
+      "binary": "fpu_atan.bin",
+      "sha256": "7e967d0fd807832c53702c6bb8c3461487d914ff31182b0065afadb1130c4640",
+      "bytes": 122,
+      "raw_offset": "0x8f62c",
+      "loaded_address": "0x6a02c",
+      "public_entry": "0x6a02c",
+      "binary_offset": 60,
       "le_pointers": 0
     }
   ]

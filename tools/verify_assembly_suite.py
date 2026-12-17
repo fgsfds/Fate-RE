@@ -7527,6 +7527,8 @@ _split_assembly_c_slices('pack_unsigned_integer',
 
 _split_assembly_c_slices('round_double_significand_retained_0', ((4, 11), (0x14, 0x1a)), 'double_model')
 
+_split_assembly_c_slices('arctangent', ((0x29, 0x3c),), 'clear_extended')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
