@@ -28,9 +28,6 @@ extern unsigned char *slot_from_ecx(void);
 extern StreamLink *link_from_esi(void);
 #pragma aux link_from_esi = "" value [esi] modify exact [];
 
-/* Watcom widens the C OR to EDI. The original uses the 16-bit encoding. */
-extern void enable_recycled_stream(void);
-#pragma aux enable_recycled_stream = "or di,3" modify exact [];
 extern unsigned malloc_size(void);
 #pragma aux malloc_size = "" value [eax] modify exact [];
 extern RuntimeStream *returned_stream(void);
@@ -59,8 +56,8 @@ RuntimeStream *allocate_stream(void)
             before_flag_mask(mode, next);
             word_in_edi(mode & (STREAM_HEAP_OWNED | STREAM_OPEN));
             recycled_streams = next;
+            word_in_edi((unsigned)(flags_from_edi() | STREAM_OPEN));
         }
-        enable_recycled_stream();
         goto initialize;
     }
 
