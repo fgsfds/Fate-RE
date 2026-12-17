@@ -11,6 +11,8 @@ the earlier assembly reconstruction.
 
 ## Restoration progress
 
+[The software float truncation helper](src/runtime/software_float_truncate.c) now uses C subtraction for its two-byte register clear. The marker comparison verifies the complete helper.
+
 [Stream allocation](src/runtime/allocate_stream.c) now computes the recycled-stream flag in C. The complete 168-byte public and its fixups remain unchanged.
 
 [ASCII case comparison](src/runtime/compare_ascii_case.c) now uses C byte assignments for eight previously inline instruction bytes. Both public bodies and their fixups remain unchanged.
@@ -161,12 +163,12 @@ The [additional field readers](src/runtime/extended_fields.c) supply 127 more co
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 335,338 | 80.875% |
+| Compiler-generated instructions | 335,340 | 80.875% |
 | Compiler tables and alignment | 2,607 | 0.629% |
-| Inline assembly in C objects | 18,849 | 4.546% |
+| Inline assembly in C objects | 18,847 | 4.545% |
 | Standalone assembly, tables and alignment | 53,437 | 12.888% |
 | Unattributed code | 4,408 | 1.063% |
-| **Known assembly including inline assembly** | 72,286 | 17.433% |
+| **Known assembly including inline assembly** | 72,284 | 17.433% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.
