@@ -62,6 +62,15 @@ def attribution_text(c_bytes, asm_bytes, inline=INLINE_BYTES, unknown=UNATTRIBUT
         ATTR_END))
 
 
+def readme_attribution_text(asm_bytes):
+    known = asm_bytes + INLINE_BYTES
+    total = AUDIT['code_bytes']
+    return '\n'.join((ATTR_START,
+        f'**Known assembly remaining {100*known/total:.3f}%** of CODE, including inline assembly.',
+        f'Unattributed code accounts for {100*UNATTRIBUTED_BYTES/total:.3f}%.',
+        ATTR_END))
+
+
 def update_attribution(text, generated):
     if text.count(ATTR_START) != 1 or text.count(ATTR_END) != 1:
         raise ValueError('Expected one attribution block')
@@ -121,7 +130,8 @@ def main():
                  ROOT / 'docs/C-RESTORATION-PROGRESS.md'):
         text = path.read_text(encoding='utf-8')
         result = (update_document(text, coverage_text()) if path.name == 'RECONSTRUCTION.md'
-                  else update_attribution(text, attribution))
+                  else update_attribution(text, readme_attribution_text(asm['unique_code_bytes'])
+                                         if path.name == 'README.md' else attribution))
         if args.write:
             path.write_text(result, encoding='utf-8', newline='\n')
         elif result != text:

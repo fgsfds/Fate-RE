@@ -35581,3 +35581,7 @@ for _symbol, _raw, _lo, _hi in (
     LEAF_CODE_SLICES[_symbol] = ('allocate_region_model_', _lo, _hi, 160)
 LEAF_CONTEXT_SHA256['allocate_region_model_'] = '7b9e14a2dd371a96d6b00cb95c830c5e23614dbf86b224d8e415ab1a46ccdc4c'
 LEAF_CONTEXT_FIXUPS['allocate_region_model_'] = {}
+
+from heap_field_placements import install as install_heap_fields
+HEAP_FIELD_NATIVE, HEAP_FIELD_RETAINED = install_heap_fields(
+    LEAVES, LEAF_CODE_SLICES, LEAF_CONTEXT_SHA256, LEAF_CONTEXT_FIXUPS)

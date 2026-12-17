@@ -8274,8 +8274,9 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['strmore'] = (
     ('strncpy_', 0), ('format_integer_', 37), ('strncmp_', 64), ('strcat_', 105), ('copy_string_pair_', 152))
 
 # The scan estimate uses two slices of one compiler public.
+from heap_field_placements import ORIGINAL_SIZES as HEAP_FIELD_ORIGINAL_SIZES
 COMPILER_GROUP_PUBLIC_LAYOUTS['heapall'] = tuple(
-    (symbol, sum(21 if s == 'round_allocation_size_' else LEAVES[s][1]
+    (symbol, sum(HEAP_FIELD_ORIGINAL_SIZES.get(s, 21 if s == 'round_allocation_size_' else LEAVES[s][1])
                  for s in NEAR_HEAP_ALLOCATE[:i]))
     for i, symbol in enumerate(NEAR_HEAP_ALLOCATE[:-10])
 ) + (('estimate_heap_scan_', 427), ('select_free_list_cursor_', 443), ('scan_free_list_cursor_', 453), ('merge_next_free_block_', 476), ('inspect_released_block_', 507), ('scan_physical_free_blocks_', 532), ('find_free_insert_position_', 556), ('update_largest_heap_free_', 594), ('select_minimum_heap_size_', 615), ('select_near_heap_region_', 627), ('try_near_heap_region_', 661), ('finish_heap_search_', 688), ('align_heap_request_', 698), ('clear_heap_search_state_', 704), ('validate_heap_request_', 708),)
@@ -8745,6 +8746,10 @@ for _symbol in ('pack_signed_width_limit_', 'pack_unsigned_width_limit_', 'pack_
 
 OBJECT_NAMES['round_allocation_tail_'] = 'heapall'
 OBJECT_NAMES.update(dict.fromkeys(('heap_request_add_seven_', 'heap_request_align_'), 'heapmod'))
+
+from verify_c_leaf import HEAP_FIELD_NATIVE, HEAP_FIELD_RETAINED
+OBJECT_NAMES.update(dict.fromkeys(HEAP_FIELD_NATIVE, 'heapfld'))
+OBJECT_NAMES.update(dict.fromkeys(HEAP_FIELD_RETAINED, 'heapall'))
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
