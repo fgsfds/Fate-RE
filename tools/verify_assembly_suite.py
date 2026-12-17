@@ -7629,6 +7629,18 @@ for _site, _kind in _X87_STORE_SITES:
             GROUP_SLICES[_name] = GROUP_SLICES.pop(_retained)
             DATA_POINTER_SITES[_name] = DATA_POINTER_SITES.pop(_retained)
 
+from verify_c_leaf import _X87_INDIRECT_FIELDS
+_row = next(row for row in ROUTINES if row[0] == 'fxch_sti')
+_cuts = sorted((0x8e0a8 + offset - 0x25600 - _row[3],
+               0x8e0a8 + offset + length - 0x25600 - _row[3])
+              for _, _, offset, length, _ in _X87_INDIRECT_FIELDS)
+_split_assembly_c_slices('fxch_sti', _cuts, 'indirect')
+_retained = 'fxch_sti_indirect_retained_0'
+_index = next(i for i, row in enumerate(ROUTINES) if row[0] == _retained)
+ROUTINES[_index] = ('fxch_sti', *ROUTINES[_index][1:])
+GROUP_SLICES['fxch_sti'] = GROUP_SLICES.pop(_retained)
+DATA_POINTER_SITES['fxch_sti'] = DATA_POINTER_SITES.pop(_retained)
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

@@ -92,3 +92,41 @@ void write_x87_source_exponent(Word value)
 {
     *(unsigned short *)&current_frame()->slots[source_slot() + 8] = value;
 }
+
+/* Access fields through an already selected extended-value address. */
+Word read_x87_indirect_low(const char *);
+#pragma aux read_x87_indirect_low parm [esi] value [eax] modify exact [eax];
+Word read_x87_indirect_low(const char *value)
+{
+    return *(const Word *)value;
+}
+Word read_x87_indirect_high(const char *);
+#pragma aux read_x87_indirect_high parm [esi] value [eax] modify exact [eax];
+Word read_x87_indirect_high(const char *value)
+{
+    return *(const Word *)(value + 4);
+}
+unsigned short read_x87_indirect_exponent(const char *);
+#pragma aux read_x87_indirect_exponent parm [esi] value [ax] modify exact [ax];
+unsigned short read_x87_indirect_exponent(const char *value)
+{
+    return *(const unsigned short *)(value + 8);
+}
+void write_x87_indirect_low(char *, Word);
+#pragma aux write_x87_indirect_low parm [esi] [eax] modify exact [];
+void write_x87_indirect_low(char *value, Word field)
+{
+    *(Word *)value = field;
+}
+void write_x87_indirect_high(char *, Word);
+#pragma aux write_x87_indirect_high parm [esi] [eax] modify exact [];
+void write_x87_indirect_high(char *value, Word field)
+{
+    *(Word *)(value + 4) = field;
+}
+void write_x87_indirect_exponent(char *, Word);
+#pragma aux write_x87_indirect_exponent parm [esi] [eax] modify exact [];
+void write_x87_indirect_exponent(char *value, Word field)
+{
+    *(unsigned short *)(value + 8) = field;
+}

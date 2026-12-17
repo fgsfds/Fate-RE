@@ -35243,3 +35243,20 @@ for _field, _length, _slot_hash, _source_hash in _X87_STORE_FIELDS:
             _symbol = f'x87_store_{_field}_{_raw:x}_'
             LEAVES[_symbol] = (_raw, _length)
             LEAF_CODE_SLICES[_symbol] = (_public, 0, _length, _length + 1)
+
+# The exchange handler has already computed the two extended-value addresses.
+_X87_INDIRECT_FIELDS = (
+    ('read', 'low', 0, 2, '84cbaa8ee715d3feb299feedef2cfcf984e286c157d691573dc49dda43ef095e'),
+    ('read', 'high', 6, 3, '6c7bdff972d8c164047366150b7840281f46151834a14d0931760fa593d26669'),
+    ('read', 'exponent', 15, 4, '4b05bf37900c8a7d4bc79bc24c8c1e2178791a4a1d9121436eb3066127e17fa3'),
+    ('write', 'low', 4, 2, 'c59decde67d876c651a7c2d79e967fe204698ca8d92aead2d0811195d609da62'),
+    ('write', 'high', 12, 3, 'c78739ca8e43fe11af4d5677b707c64909794831e8881c803ef7b58c170e710d'),
+    ('write', 'exponent', 23, 4, '37331fe4d74428d148022f530a8686b155b42d5c572f8622bc3de755872d81df'),
+)
+for _operation, _field, _offset, _length, _hash in _X87_INDIRECT_FIELDS:
+    _public = f'{_operation}_x87_indirect_{_field}_'
+    _symbol = f'x87_indirect_{_operation}_{_field}_'
+    LEAVES[_symbol] = (0x8e0a8 + _offset, _length)
+    LEAF_CODE_SLICES[_symbol] = (_public, 0, _length, _length + 1)
+    LEAF_CONTEXT_SHA256[_public] = _hash
+    LEAF_CONTEXT_FIXUPS[_public] = {}

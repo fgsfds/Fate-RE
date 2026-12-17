@@ -8632,6 +8632,10 @@ for _field, _length, _, _ in _X87_STORE_FIELDS:
         _raw = _site + {'low': 0, 'high': 8, 'exponent': 17}[_field]
         OBJECT_NAMES[f'x87_store_{_field}_{_raw:x}_'] = 'fpuslot'
 
+from verify_c_leaf import _X87_INDIRECT_FIELDS
+for _operation, _field, _, _, _ in _X87_INDIRECT_FIELDS:
+    OBJECT_NAMES[f'x87_indirect_{_operation}_{_field}_'] = 'fpuslot'
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
