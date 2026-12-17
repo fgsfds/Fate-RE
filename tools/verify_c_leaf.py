@@ -33772,6 +33772,10 @@ LEAVES['probe_fpu_type_load_'] = (0x89c3c, 6)
 LEAF_CODE_SLICES['probe_fpu_type_load_'] = ('read_fpu_probe_type_', 0, 6, 7)
 LEAF_CONTEXT_SUFFIXES['read_fpu_probe_type_'] = b'\xc3'
 LEAF_CONTEXT_FIXUPS['read_fpu_probe_type_'] = {2: ('_fpu_type', False)}
+LEAVES['probe_fpu_type_test_'] = (0x89c42, 2)
+LEAF_CODE_SLICES['probe_fpu_type_test_'] = ('fpu_probe_type_is_zero_', 0, 2, 9)
+LEAF_CONTEXT_SUFFIXES['fpu_probe_type_is_zero_'] = bytes.fromhex('0f94c00fb6c0c3')
+LEAF_CONTEXT_FIXUPS['fpu_probe_type_is_zero_'] = {}
 
 if __name__ == '__main__':
     _cli_main()

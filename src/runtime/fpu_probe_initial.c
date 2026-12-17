@@ -19,3 +19,11 @@ unsigned char read_fpu_probe_type(void)
 {
     return fpu_type;
 }
+
+extern unsigned char type_in_high_byte(void);
+#pragma aux type_in_high_byte = value [ah] modify exact [];
+
+unsigned fpu_probe_type_is_zero(void)
+{
+    return !type_in_high_byte();
+}
