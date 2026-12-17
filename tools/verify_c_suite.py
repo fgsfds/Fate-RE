@@ -8656,6 +8656,10 @@ from verify_c_leaf import EXPONENT_BIAS_SITES
 for _raw, _ in EXPONENT_BIAS_SITES:
     OBJECT_NAMES[f'exponent_bias_{_raw:x}_'] = 'expbias'
 
+from verify_c_leaf import EXTENDED_SIGN_SITES
+for _raw, _ in EXTENDED_SIGN_SITES:
+    OBJECT_NAMES[f'extended_sign_{_raw:x}_'] = 'extsign'
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

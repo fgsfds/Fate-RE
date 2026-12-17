@@ -33116,6 +33116,23 @@ for _raw, _public in EXPONENT_BIAS_SITES:
     LEAVES[_symbol] = (_raw, 5)
     LEAF_CODE_SLICES[_symbol] = (_public, 0, 5, 6)
 
+EXTENDED_SIGN_SITES = (
+    (0x8ff1e, 'clear_sign_edi_'), (0x8ff4f, 'toggle_sign_ebx_'),
+    (0x8f7f6, 'toggle_sign_ebx_'), (0x8f7ff, 'toggle_sign_edi_'),
+    (0x8fd65, 'toggle_sign_ebx_'), (0x8f6b0, 'clear_sign_edi_'),
+)
+for _public, _hash in {
+    'toggle_sign_ebx_': '8598395eee94cac27480a30e1e877f40bbef0386ab66b2b7f6f01f62df91fc93',
+    'toggle_sign_edi_': 'c99abb5e88da21efb966482ca68ca1c0b7dbfc9f46e0b9e64117fae62f805abe',
+    'clear_sign_edi_': 'd9265779d56111001a1f3e565d0558d905a6a83e89f00a2ab9fc5c251176e9a7',
+}.items():
+    LEAF_CONTEXT_SHA256[_public] = _hash
+    LEAF_CONTEXT_FIXUPS[_public] = {}
+for _raw, _public in EXTENDED_SIGN_SITES:
+    _symbol = f'extended_sign_{_raw:x}_'
+    LEAVES[_symbol] = (_raw, 4)
+    LEAF_CODE_SLICES[_symbol] = (_public, 0, 4, 5)
+
 LEAVES['allocate_dos_buffer_'] = (0x8bb4a, 54)
 LEAF_CONTEXT_FIXUPS['allocate_dos_buffer_'] = {}
 
