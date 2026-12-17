@@ -8697,6 +8697,9 @@ OBJECT_NAMES['probe_fpu_type_load_'] = 'fpinit'
 OBJECT_NAMES['probe_fpu_type_test_'] = 'fpinit'
 COMPILER_GROUP_PUBLIC_LAYOUTS['fpinit'] = (('store_fpu_probe_presence_', 0), ('read_fpu_probe_type_', 7),
                                            ('fpu_probe_type_is_zero_', 14))
+GROUPS['fpdetect'] = (14, ('probe_fpu_type_select_',))
+OBJECT_NAMES['probe_fpu_type_select_'] = 'fpdetect'
+COMPILER_GROUP_PUBLIC_LAYOUTS['fpdetect'] = (('choose_fpu_probe_type_', 0),)
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

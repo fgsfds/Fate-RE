@@ -7818,6 +7818,8 @@ _split_assembly_c_slices('probe_fpu_type_update_retained_0_presence_store_retain
                          ((1, 7),), 'type_load', {3: 0x941a8})
 _split_assembly_c_slices('probe_fpu_type_update_retained_0_presence_store_retained_0_type_load_retained_suffix',
                          ((0, 2),), 'type_test')
+_split_assembly_c_slices('probe_fpu_type_update_retained_0_presence_store_retained_suffix',
+                         ((0xb, 0x18),), 'type_select')
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

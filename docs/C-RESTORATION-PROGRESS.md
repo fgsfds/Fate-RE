@@ -1,5 +1,8 @@
 # Current C restoration status
 
+The [FPU type selection](../src/runtime/fpu_probe_detect.c) matches 13 bytes,
+including the conditional callback and its relative reference.
+
 The [FPU probe type test](../src/runtime/fpu_probe_initial.c) supplies the
 two-byte register test. The following branch remains in assembly.
 
@@ -219,12 +222,12 @@ The attribution table includes those newly measured bytes.
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 336,246 | 81.094% |
+| Compiler-generated instructions | 336,259 | 81.097% |
 | Compiler tables and alignment | 2,607 | 0.629% |
 | Inline assembly in C objects | 18,752 | 4.522% |
-| Standalone assembly, tables and alignment | 53,395 | 12.877% |
+| Standalone assembly, tables and alignment | 53,382 | 12.874% |
 | Unattributed code | 3,639 | 0.878% |
-| **Known assembly including inline assembly** | 72,147 | 17.400% |
+| **Known assembly including inline assembly** | 72,134 | 17.397% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.
