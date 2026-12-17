@@ -65,10 +65,13 @@ int strncmp(const char *left, const char *right, unsigned count)
 /* Watcom expands this intrinsic; selected scan and copy spans are verified separately. */
 extern char *strcat(char *, const char *);
 #pragma intrinsic(strcat);
+extern void concat_dest_in_edi(char *);
+#pragma aux concat_dest_in_edi = parm [edi] modify exact [];
 char *runtime_strcat(char *, const char *);
 #pragma aux runtime_strcat "strcat_" modify exact [eax];
 char *runtime_strcat(char *destination, const char *source)
 {
+    concat_dest_in_edi(destination);
     return strcat(destination, source);
 }
 

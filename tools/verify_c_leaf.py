@@ -33864,8 +33864,8 @@ LEAVES['resize_heap_growth_segment_'] = (0x8abc7, 33)
 LEAF_CODE_SLICES['resize_heap_growth_segment_'] = ('resize_heap_growth_segment_', 2, 35, 35)
 LEAF_CONTEXT_FIXUPS['resize_heap_growth_segment_'] = {3: ('resize_data_segment_', True)}
 
-LEAVES['strcat_prologue_'] = (0x85823, 3)
-LEAF_CODE_SLICES['strcat_prologue_'] = ('strcat_', 0, 3, 47)
+LEAVES['strcat_prologue_'] = (0x85823, 7)
+LEAF_CODE_SLICES['strcat_prologue_'] = ('strcat_', 0, 7, 47)
 LEAVES['strcat_scan_copy_'] = (0x8582d, 15)
 LEAF_CODE_SLICES['strcat_scan_copy_'] = ('strcat_', 7, 22, 47)
 LEAVES['write_append_seek_'] = (0x880db, 22)

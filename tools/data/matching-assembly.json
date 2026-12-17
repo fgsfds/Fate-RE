@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 3946,
-  "unique_code_bytes": 53434,
+  "unique_code_bytes": 53430,
   "le_pointers": 1703,
   "non_routine_code_spans": [
     {
@@ -41978,12 +41978,12 @@
       "symbol": "strcat__intrinsic_retained_1",
       "source": "src/runtime/strcat.asm",
       "binary": "strcat.bin",
-      "sha256": "d42f6fbdb87385d740fc88f3f8fb6b7e9301e66722341842f3a7b6ab515b8678",
-      "bytes": 7,
-      "raw_offset": "0x85826",
-      "loaded_address": "0x60226",
-      "public_entry": "0x60226",
-      "binary_offset": 3,
+      "sha256": "d1da096eed91f953324098a55ca8dfddae1de259040358ebaa3ec8c2d1bb0d19",
+      "bytes": 3,
+      "raw_offset": "0x8582a",
+      "loaded_address": "0x6022a",
+      "public_entry": "0x6022a",
+      "binary_offset": 7,
       "le_pointers": 0
     },
     {
