@@ -1196,3 +1196,6 @@ runtime/fpu_extended_constants fpuconst
 runtime/fpu_polynomial_constants fpupoly
 runtime/fpu_dispatch_tables fpudisp
 runtime/double_to_float dblflt
+runtime/delimiter_masks delmask
+runtime/dos_errno_values errvals
+runtime/x87_initial_state x87state

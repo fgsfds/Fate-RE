@@ -467,11 +467,12 @@
     },
     {
       "kind": "runtime x87 emulator state",
-      "binary": "fpu_emulator_defaults.bin",
+      "object": "x87state.obj",
+      "object_sha256": "fa54c9eaef5a21433855ea78431d9d9cf18ece20e49cbfdcd53279efa6f9c314",
       "bytes": 128,
-      "payload_sha256": "38723a2e5e8a17aa7950dc008209944e898f69a7bd10a23c839d341e935fd5ca",
       "raw_offset": "0xb2a10",
-      "ds_offset": "0x17410"
+      "ds_offset": "0x17410",
+      "object_content_sha256": "52b23f3294a1be53ccf009cd77d265f7f90f7c040827989ff13791a458a6c5e0"
     },
     {
       "kind": "HMI status messages",
@@ -715,11 +716,12 @@
     },
     {
       "kind": "delimiter bit masks",
-      "binary": "delimiter_bit_masks.bin",
+      "object": "delmask.obj",
+      "object_sha256": "c6646037b835d12436b4dffdbd418745ae6cc2771d8beb9f67ce19e58c6d7428",
       "bytes": 8,
-      "payload_sha256": "5ac9831b2e30eb285ef34f8501620f878432d5c04331ad1ae47f977a83ba41a5",
       "raw_offset": "0x9d624",
-      "ds_offset": "0x2024"
+      "ds_offset": "0x2024",
+      "object_content_sha256": "67aebc78199ba5228b5a1a935790634eb60fba7610b72b3926b68df49e189597"
     },
     {
       "kind": "runtime file translation default",
@@ -739,11 +741,12 @@
     },
     {
       "kind": "runtime DOS errno mapping",
-      "binary": "dos_errno_table.bin",
+      "object": "errvals.obj",
+      "object_sha256": "7898f19cdac3b0c4d2d19042cefdad260540b6607674a4c51f8af547baddb7e0",
       "bytes": 20,
-      "payload_sha256": "c5b3f92d8220eb241a64032a663efed95f0b2d23ef126cbd3e22659c7d52f2b0",
       "raw_offset": "0xb209c",
-      "ds_offset": "0x16a9c"
+      "ds_offset": "0x16a9c",
+      "object_content_sha256": "16db2d0e449c9883c759119aa99088c4a4c75dca34b8d52b88cfe0268225c76b"
     },
     {
       "kind": "runtime PATH variable name",

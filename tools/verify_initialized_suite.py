@@ -91,6 +91,12 @@ def verify(exe, directory, binaries):
     from match_objects import read_object
     from omf_fixups import read_fixups
     for kind, name, raw, ds, size, publics in (
+        ('delimiter bit masks', 'delmask', 0x9d624, 0x2024, 8,
+         (('_delimiter_bit_masks', 0),)),
+        ('runtime DOS errno mapping', 'errvals', 0xb209c, 0x16a9c, 20,
+         (('_dos_errno_values', 0),)),
+        ('runtime x87 emulator state', 'x87state', 0xb2a10, 0x17410, 128,
+         (('_x87_emulator_state', 0),)),
         ('runtime shell and spawn strings', 'shlstr', 0x9d1fc, 0x1bfc, 78,
          (('_runtime_shell_strings', 0),)),
         ('graphics adapter mode masks', 'gfxmask', 0xb4f5c, 0x1995c, 72,
@@ -108,7 +114,7 @@ def verify(exe, directory, binaries):
         segments, actual_publics = read_object(blob)
         data = [(i, bytes(seg['data'])) for i, seg in enumerate(segments)
                 if seg and seg['cls'] == 'DATA' and seg['data']]
-        if len(data) != 1 or len(data[0][1]) != size or read_fixups(blob):
+        if len(data) != 1 or len(data[0][1]) != size or read_fixups(blob, allow_unfixed_lidata=True):
             raise ValueError(f'{kind} object layout differs')
         segment, payload = data[0]
         if tuple((public, offset) for seg, offset, public in actual_publics if seg == segment) != publics:
@@ -147,7 +153,6 @@ def verify(exe, directory, binaries):
         ('keyboard binding defaults', 'key_binding_defaults.bin', 0xaec1c, 0x1361c, 58),
         ('input and audio pan defaults', 'audio_pan_defaults.bin', 0xae228, 0x12c28, 200),
         ('runtime heap defaults', 'runtime_heap_defaults.bin', 0xb2a92, 0x17492, 10),
-        ('runtime x87 emulator state', 'fpu_emulator_defaults.bin', 0xb2a10, 0x17410, 128),
         ('HMI status messages', 'hmi_status_messages.bin', 0x9d24a, 0x1c4a, 566),
         ('HMI driver modes and selectors', 'hmi_driver_tables.bin', 0xb2064, 0x16a64, 32),
         ('engine video allocation diagnostics', 'video_allocation_messages.bin', 0x9d0f9, 0x1af9, 220),
@@ -178,10 +183,8 @@ def verify(exe, directory, binaries):
         ('graphics adapter ROM signatures', 'graphics_rom_signatures.bin', 0x9d4fc, 0x1efc, 27),
         ('HMI detector filename', 'audio_detector_filename.bin', 0x9d4f0, 0x1ef0, 11),
         ('HMI driver filename', 'audio_driver_filename.bin', 0x9d480, 0x1e80, 11),
-        ('delimiter bit masks', 'delimiter_bit_masks.bin', 0x9d624, 0x2024, 8),
         ('runtime file translation default', 'stdio_mode.bin', 0xafa5d, 0x1445d, 4),
         ('runtime random seed', 'rand_seed.bin', 0xaf7a4, 0x141a4, 4),
-        ('runtime DOS errno mapping', 'dos_errno_table.bin', 0xb209c, 0x16a9c, 20),
         ('runtime PATH variable name', 'spawn_path_variable.bin', 0x9d518, 0x1f18, 5),
         ('runtime stack selector and overflow message', 'stack_defaults.bin', 0xb2250, 0x16c50, 20),
         ('runtime initial x87 control word', 'fpu_default.bin', 0xb2a90, 0x17490, 2),

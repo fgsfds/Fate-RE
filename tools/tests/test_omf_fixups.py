@@ -4,6 +4,15 @@ from test_match_objects import record
 
 
 class Fixups(unittest.TestCase):
+    def test_iterated_data_without_fixups(self):
+        blob = record(0xa2, bytes.fromhex('01 0000 0800 0000 01 00'))
+        with self.assertRaisesRegex(ValueError, 'LIDATA not supported'):
+            read_fixups(blob)
+        self.assertEqual(read_fixups(blob, allow_unfixed_lidata=True), [])
+        blob += record(0x9c, bytes.fromhex('c4 00 54 01'))
+        with self.assertRaisesRegex(ValueError, 'without LEDATA'):
+            read_fixups(blob, allow_unfixed_lidata=True)
+
     def test_external_indices(self):
         blob = record(0x8c, b'\x03one\x00') + record(0xb4, b'\x03two\x81\x01')
         self.assertEqual(read_externals(blob), [None, 'one', 'two'])

@@ -1,6 +1,6 @@
 """Decode OMF FIXUPP fields for discovery, without performing linkage.
 
-Absolute frames/targets and iterated data are deliberately unsupported.
+Absolute frames/targets and fixups into iterated data are unsupported.
 Thread definitions persist across records within one object module.
 """
 from dataclasses import dataclass
@@ -95,7 +95,7 @@ def decode(data, big, context, threads, *, metaware=False):
     return result
 
 
-def read_fixups(blob):
+def read_fixups(blob, *, allow_unfixed_lidata=False):
     offset, context = 0, None
     threads, result = {}, []
     while offset < len(blob):
@@ -115,7 +115,11 @@ def read_fixups(blob):
         elif kind in (0x9c, 0x9d):
             result.extend(decode(data, bool(kind & 1), context, threads))
         elif kind in (0xa2, 0xa3):
-            raise ValueError('LIDATA not supported')
+            if not allow_unfixed_lidata:
+                raise ValueError('LIDATA not supported')
+            # Iterated data may occur in initialized arrays without fixups.
+            # Its encoded offsets cannot be treated as expanded LEDATA offsets.
+            context = None
         elif kind in (0x8a, 0x8b):
             context = None
             threads.clear()
