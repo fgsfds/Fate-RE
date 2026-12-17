@@ -11,6 +11,11 @@ the earlier assembly reconstruction.
 
 ## Restoration progress
 
+The [format conversion](src/runtime/format_value.c) now generates the
+decrement in C. Marker instrumentation changes scheduling in this routine.
+The [reviewed transfer](tools/data/watcom-format-transfer.json) records the
+one-byte attribution change after comparing the complete ordinary objects.
+
 The [heap growth store](src/runtime/near_heap_growth.c) now uses C for two
 previously inline instruction bytes. Corrected diagnostic branch targets also
 allow the marker audit to measure additional heap routines. The table includes
@@ -255,12 +260,12 @@ The [additional field readers](src/runtime/extended_fields.c) supply 127 more co
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 336,206 | 81.084% |
+| Compiler-generated instructions | 336,207 | 81.084% |
 | Compiler tables and alignment | 2,607 | 0.629% |
-| Inline assembly in C objects | 18,757 | 4.524% |
+| Inline assembly in C objects | 18,756 | 4.523% |
 | Standalone assembly, tables and alignment | 53,430 | 12.886% |
 | Unattributed code | 3,639 | 0.878% |
-| **Known assembly including inline assembly** | 72,187 | 17.410% |
+| **Known assembly including inline assembly** | 72,186 | 17.409% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.

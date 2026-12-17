@@ -1,5 +1,6 @@
 """Generate/check the coverage overview from independent checked-in inventories."""
 import argparse
+from hashlib import sha256
 import json
 from pathlib import Path
 
@@ -12,6 +13,16 @@ ATTR_START = '<!-- code-attribution:start -->'
 ATTR_END = '<!-- code-attribution:end -->'
 def read_attribution_audit():
     audit = json.loads((ROOT / 'tools/data/watcom-attribution-audit.json').read_text(encoding='utf-8'))
+    if 'reviewed_transfer_sha256' in audit:
+        evidence = (ROOT / 'tools/data/watcom-format-transfer.json').read_bytes()
+        if sha256(evidence).hexdigest() != audit['reviewed_transfer_sha256']:
+            raise ValueError('Reviewed attribution transfer digest differs')
+        transfer = json.loads(evidence)
+        start, end = transfer['transferred']
+        if (not 0 <= start < end <= transfer['bytes']
+                or transfer['previous_inline'] - (end - start) != transfer['inline_bytes']
+                or sum(b - a for a, b in transfer['inline_offsets']) != transfer['inline_bytes']):
+            raise ValueError('Invalid reviewed attribution transfer')
     fields = ('compiler_instructions', 'compiler_tables_and_alignment', 'inline_assembly',
               'standalone_assembly', 'unattributed')
     if (audit['target_sha256'] != TARGET_SHA256 or audit['code_bytes'] != 414639

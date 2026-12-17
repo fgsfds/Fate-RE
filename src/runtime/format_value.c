@@ -157,8 +157,10 @@ extern unsigned long hex_number(void);
 
 extern char first_numeric_byte(void);
 #pragma aux first_numeric_byte = "mov dl,es:[ecx]" value [dl] modify exact [edx];
-extern void decrement_total(void);
-#pragma aux decrement_total = "dec eax" modify exact [eax];
+extern int retain_total(int);
+#pragma aux retain_total = parm [eax] value [eax] modify exact [eax];
+extern char current_digit(void);
+#pragma aux current_digit = value [dl] modify exact [];
 extern int total_length(void);
 #pragma aux total_length = value [eax] modify exact [];
 extern void set_prefix_segment(void);
@@ -566,12 +568,11 @@ unknown:
 numeric_prefix:
     if (!frame.numeric)
         goto special_padding;
-    first = first_numeric_byte();
-    if (first == '-') {
+    if (first_numeric_byte() == '-') {
         in_ecx(string_offset() + 1);
         state()->prefix[1] = 0;
-        decrement_total();
-        state()->prefix[0] = first;
+        in_eax(retain_total(total_length()) - 1);
+        state()->prefix[0] = current_digit();
         goto numeric_digit_count;
     }
     flags = in_dh(state()->flags);

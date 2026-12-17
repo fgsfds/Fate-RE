@@ -1,14 +1,15 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "build_inventory_sha256": "e7b4c5c39a49561b74b2efa53e58b41aaadbd6d52ba9b5668be3b8e22f89bffc",
+  "build_inventory_sha256": "5731a7f05d6745612bc92d7b606f346da64afdb00ee59c58f06395fcde4a23d3",
   "report_sha256": "f1ce1cb1df4763293f4158cd8dfa245961de07033b89e0019e1dc632b0e841d2",
-  "method": "Watcom 10.5 marker comparison with a fresh distinct-end retry; unresolved routines remain unattributed. Non-routine spans are compiler tables and alignment from the exact CODE inventory.",
+  "method": "Watcom 10.5 marker comparison with a distinct-end retry. The baseline report is adjusted by the reviewed byte-identical object transfer in watcom-format-transfer.json. Unresolved routines remain unattributed.",
   "code_bytes": 414639,
-  "compiler_instructions": 336206,
+  "compiler_instructions": 336207,
   "compiler_tables_and_alignment": 2607,
-  "inline_assembly": 18757,
+  "inline_assembly": 18756,
   "standalone_assembly": 53430,
   "unattributed": 3639,
   "measured_routines": 14370,
-  "unresolved_routines": 85
+  "unresolved_routines": 85,
+  "reviewed_transfer_sha256": "ed896e5f8761c25a4586733da05bdc09df87dad959586e82c9787aca36d76d19"
 }

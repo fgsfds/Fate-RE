@@ -1,0 +1,126 @@
+{
+  "symbol": "convert_format_value_",
+  "bytes": 1097,
+  "previous_inline": 108,
+  "transferred": [
+    962,
+    963
+  ],
+  "inline_bytes": 107,
+  "inline_offsets": [
+    [
+      0,
+      7
+    ],
+    [
+      19,
+      21
+    ],
+    [
+      27,
+      32
+    ],
+    [
+      92,
+      95
+    ],
+    [
+      109,
+      113
+    ],
+    [
+      115,
+      120
+    ],
+    [
+      122,
+      125
+    ],
+    [
+      341,
+      347
+    ],
+    [
+      367,
+      369
+    ],
+    [
+      409,
+      413
+    ],
+    [
+      418,
+      420
+    ],
+    [
+      439,
+      451
+    ],
+    [
+      477,
+      482
+    ],
+    [
+      527,
+      529
+    ],
+    [
+      531,
+      536
+    ],
+    [
+      557,
+      559
+    ],
+    [
+      575,
+      582
+    ],
+    [
+      611,
+      615
+    ],
+    [
+      625,
+      628
+    ],
+    [
+      639,
+      641
+    ],
+    [
+      656,
+      658
+    ],
+    [
+      770,
+      773
+    ],
+    [
+      949,
+      952
+    ],
+    [
+      1060,
+      1062
+    ],
+    [
+      1067,
+      1070
+    ],
+    [
+      1080,
+      1082
+    ],
+    [
+      1089,
+      1096
+    ]
+  ],
+  "before_sha256": "058d18cf016e539f48c107b75f612b3559942304e0865d0fb8089f4a2913c1d7",
+  "after_sha256": "6a86089d03d1d25a39cee7444ef7b7194ed1f9cc261285491202566616015d7d",
+  "marker_sha256": "eadc8b0bdde855a75d3f00e48ca42e323568f0f7a552971cca8c6e36c8520495",
+  "source": "src/runtime/format_value.c",
+  "baseline_commit": "3aae3c15f231bc2418952c377a85aac56f52b64d",
+  "review": "The DEC EAX at 0x3c2 is emitted by C arithmetic. The remaining inline bodies are unchanged. Full ordinary segment bytes, publics, externals and fixups match."
+}
