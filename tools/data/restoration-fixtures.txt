@@ -524,3 +524,4 @@ check_clear_extended {exe} {build} | clrnum
 check_extended_indefinite {exe} {build} | setindef
 
 check_extended_fields {exe} {build} | extfld
+check_floor_extended {exe} {build}/flrext.obj | flrext

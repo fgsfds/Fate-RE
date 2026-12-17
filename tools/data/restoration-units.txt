@@ -1216,3 +1216,4 @@ runtime/clear_extended_number clrnum
 runtime/set_extended_indefinite setindef
 
 runtime/extended_fields extfld
+runtime/floor_extended flrext

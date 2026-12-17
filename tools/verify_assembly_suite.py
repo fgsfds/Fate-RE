@@ -7506,6 +7506,9 @@ for _start, _end in ((0x61603, 0x61608), (0x6160e, 0x61610), (0x61626, 0x61628),
 _split_assembly_c_slices('double_to_float',
     ((1, 7), (0x11, 0x16), (0x1b, 0x21), (0x23, 0x29)), 'narrowing')
 
+_split_assembly_c_slices('floor_extended_to_int32',
+                         ((0, 1), (0x4b, 0x4d), (0x4d, 0x50)), 'floor_model')
+
 _split_assembly_c_slices('classify_x87', ((0x7a, 0x7e),), 'explicit_bit')
 _split_assembly_c_slices('round_single_significand_0', ((0x23, 0x2e),), 'overflow_store')
 _split_assembly_c_slices('round_single_significand_0_overflow_store_retained_0',

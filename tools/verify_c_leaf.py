@@ -34950,6 +34950,17 @@ LEAF_CODE_SLICES['double_float_overflow_test_'] = ('double_to_float_', 0x39, 0x3
 LEAVES['double_float_underflow_test_'] = (0x992ed, 6)
 LEAF_CODE_SLICES['double_float_underflow_test_'] = ('double_to_float_', 0x4b, 0x51, 112)
 
+# The extended-to-integer model shares the original save, negate and return.
+LEAF_CONTEXT_SHA256['floor_extended_'] = '9a8625910e994c3b5f2d30c690225f4f166793d1198842c570f690025c984e69'
+LEAF_CONTEXT_FIXUPS['floor_extended_'] = {}
+for _symbol, _raw, _lo, _hi in (
+    ('floor_save_', 0x8f0d3, 0, 1),
+    ('floor_negate_', 0x8f11e, 0x6b, 0x6d),
+    ('floor_return_', 0x8f120, 0x74, 0x77),
+):
+    LEAVES[_symbol] = (_raw, _hi - _lo)
+    LEAF_CODE_SLICES[_symbol] = ('floor_extended_', _lo, _hi, 119)
+
 # The x87 classification model tests the explicit significand bit in EBX.
 LEAVES['x87_explicit_bit_'] = (0x6a2ea + 0x25600 + 0x7a, 4)
 LEAF_CODE_SLICES['x87_explicit_bit_'] = ('classify_', 0x75, 0x79, 181)
