@@ -49,11 +49,6 @@ extern unsigned char folded_left_cl(void);
 #pragma aux folded_left_cl = value [cl] modify exact [];
 extern unsigned char right_in_ch(unsigned char);
 #pragma aux right_in_ch = parm [ch] value [ch] modify exact [];
-extern void load_left_cl(unsigned, unsigned, unsigned char);
-#pragma aux load_left_cl = "mov dl,cl" parm [eax] [edx] [cl] modify exact [edx];
-extern void load_right_ch(unsigned, unsigned char);
-#pragma aux load_right_ch = "mov al,ch" parm [eax] [ch] modify exact [eax];
-
 
 int strnicmp(const char *left, const char *right, unsigned length)
 {
@@ -77,8 +72,10 @@ check_length:
     if (folded_left_cl() != second) {
         left_value = 0;
         right_value = 0;
-        load_left_cl(right_value, left_value, folded_left_cl());
-        load_right_ch(right_value, second);
+        ((unsigned char *)&left_value)[0] = folded_left_cl();
+        ((unsigned char *)&right_value)[0] = second;
+        left_value = difference_in_edx(left_value);
+        right_value = number_in_eax(right_value);
         return difference_in_edx(left_number() - right_number());
     }
     if (!second)
