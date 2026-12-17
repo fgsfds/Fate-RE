@@ -7580,6 +7580,11 @@ for _start in (0x62b30, 0x62bc1, 0x62c4d):
                 and row[3] <= _start and _start + 10 <= row[3] + row[4])
     _split_assembly_c_slices(_row[0], ((_start - _row[3], _start + 10 - _row[3]),), 'partial_error')
 
+# The ordinary byte store is compiled separately from the cursor increment.
+_row = next(row for row in ROUTINES if row[1] == 'runtime/dos_write_and_convert.asm'
+            and row[3] <= 0x62bf0 and 0x62bf3 <= row[3] + row[4])
+_split_assembly_c_slices(_row[0], ((0x62bf0 - _row[3], 0x62bf3 - _row[3]),), 'byte_store')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

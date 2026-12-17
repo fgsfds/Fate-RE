@@ -18,7 +18,7 @@ def check(obj):
     blob = Path(obj).read_bytes()
     segments, publics = read_object(blob)
     names = ('text_write_buffer_size_', 'align_write_buffer_', 'clear_write_count_', 'clear_write_cursor_',
-             'append_write_carriage_return_', 'is_write_line_feed_')
+             'append_write_carriage_return_', 'is_write_line_feed_', 'append_write_byte_')
     if [name for _, _, name in publics] != list(names) or read_fixups(blob):
         raise ValueError('Unexpected buffer selector object')
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
@@ -63,8 +63,11 @@ def check(obj):
             if name == names[4]:
                 memory[initial[4]] = 13
                 expected[4] += 1
-            else:
+            elif name == names[5]:
                 expected[0] = int(memory[0] == 10)
+            else:
+                memory[initial[4]] = initial[3] & 255
+                expected[4] += 1
             for reg, reg_value in zip(REGS, initial):
                 cpu.reg_write(reg, reg_value)
             cpu.reg_write(r.UC_X86_REG_ESP, 0x13f000)

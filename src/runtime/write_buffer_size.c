@@ -35,3 +35,12 @@ int is_write_line_feed(const unsigned char *source)
 {
     return *source == 10;
 }
+
+/* Append one translated input byte to the DOS text buffer. */
+unsigned append_write_byte(unsigned char *, unsigned, unsigned);
+#pragma aux append_write_byte parm [eax] [esi] [edx] value [esi] modify exact [esi];
+unsigned append_write_byte(unsigned char *buffer, unsigned index, unsigned value)
+{
+    buffer[index] = (unsigned char)value;
+    return index + 1;
+}

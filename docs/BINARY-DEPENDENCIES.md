@@ -721,7 +721,7 @@ floating-point helpers present in multiple archives.
 
 ## Optional historical CRT build
 
-The pinned Watcom 10.0a DOS `CLIB3R.LIB` supplies 3,709 bytes in the
+The pinned Watcom 10.0a DOS `CLIB3R.LIB` supplies 3,706 bytes in the
 optional build. Each complete CODE segment is checked against the reference
 during research. Only ranges previously owned by assembly are selected.
 Existing C and companion DATA owners remain in place.
@@ -738,7 +738,7 @@ and its OMF records. The executable hash remains the acceptance gate.
 | `spawn386` | 206 |
 | `hook387` | 291 |
 | `io386` | 49 |
-| `write` | 314 |
+| `write` | 311 |
 | `open` | 219 |
 | `read` | 170 |
 | `sbrk386` | 113 |
@@ -754,7 +754,7 @@ and its OMF records. The executable hash remains the acceptance gate.
 | `setenvp` | 27 |
 | `strcat` | 16 |
 | `strcpy` | 3 |
-| Total | 3,709 |
+| Total | 3,706 |
 
 The selected bytes earn zero reconstructed C credit. The default source build
 is unchanged. Supply the authorized archive locally and keep it outside Git.

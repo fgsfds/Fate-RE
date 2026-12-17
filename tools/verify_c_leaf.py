@@ -35169,3 +35169,9 @@ for _symbol, _raw in (
 ):
     LEAVES[_symbol] = (_raw, 10)
     LEAF_CODE_SLICES[_symbol] = ('write_stream_descriptor_', 0x68, 0x72, 124)
+
+# The buffered copy uses the native byte store before advancing the cursor.
+LEAF_CONTEXT_SHA256['append_write_byte_'] = '8af57a5e4245825d639e26d5f048af19d98b10b1f65e9eb6ef34a73c19592ea6'
+LEAF_CONTEXT_FIXUPS['append_write_byte_'] = {}
+LEAVES['write_buffer_byte_store_'] = (0x881f0, 3)
+LEAF_CODE_SLICES['write_buffer_byte_store_'] = ('append_write_byte_', 0, 3, 5)
