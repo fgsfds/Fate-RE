@@ -83,3 +83,26 @@ python tools/compare_runtime_core.py $original --output work/runtime-core.json
 
 These reports record runtime member provenance, startup bindings, and the
 matching bytes in the selected runtime routines.
+
+## Compiler version evidence
+
+The recovered compiler identifies itself as 10.5. This establishes the
+compiler used by the bundled build. The original game's compiler version
+remains unconfirmed.
+
+Two generic extended-number store sequences match the original under both
+Watcom 10.0a and 10.5. The comparison excludes the compiler's trailing RET
+because the original continues into surrounding code. These sequences
+therefore cannot distinguish the two versions. The probe does not contribute
+to restoration coverage.
+
+With the original demo and a local DOS Watcom 10.0a kit, reproduce the
+comparison with the following command.
+
+```powershell
+python tools/compare_watcom_runtime_probes.py $original C:\WATCOM100A
+```
+
+The report is written under `work/watcom-runtime-probes`. It records source
+hashes, compiler pins and matching body hashes. A version claim would require
+additional distinguishing evidence.
