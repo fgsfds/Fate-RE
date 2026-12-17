@@ -10,15 +10,17 @@ extern void begin_ultoa_digits(char *, unsigned);
     "mov edi,ebx" "mov esi,edx" "xor dl,dl" "lea ecx,[esp+1]" "mov [esp],dl" \
     parm [edx] [ebx] modify exact [ecx edx esi edi];
 
-/* Each division leaves the quotient in EAX and the next table index in EDX. */
-extern char divide_format_digit(void);
-#pragma aux divide_format_digit = "lea ebx,[esp+28h]" "mov [esp+28h],ebp" \
-    "xor edx,edx" "div dword ptr [ebx]" "mov [ebx],edx" "mov edx,[esp+28h]" \
-    "mov dl,cs:[edx+format_digits]" value [dl] modify exact [eax ebx edx];
-extern char divide_ultoa_digit(void);
-#pragma aux divide_ultoa_digit = "lea ebx,[esp+24h]" "mov [esp+24h],edi" \
-    "xor edx,edx" "div dword ptr [ebx]" "mov [ebx],eax" \
-    "mov al,cs:[edx+integer_digits]" value [al] modify exact [eax ebx edx];
+/* Watcom's unsigned remainder uses DIV, leaving the quotient in EAX.
+ * The two variants reuse the frame slot differently. The lookup tables
+ * reside in CS, so their byte loads retain the segment override. */
+extern unsigned *prepare_format_divisor(void);
+#pragma aux prepare_format_divisor = "lea ebx,[esp+28h]" "mov [esp+28h],ebp" value [ebx] modify exact [ebx];
+extern char format_digit_at(void);
+#pragma aux format_digit_at = "mov edx,[esp+28h]" "mov dl,cs:[edx+format_digits]" value [dl] modify exact [edx];
+extern unsigned *prepare_ultoa_divisor(void);
+#pragma aux prepare_ultoa_divisor = "lea ebx,[esp+24h]" "mov [esp+24h],edi" value [ebx] modify exact [ebx];
+extern char ultoa_digit_at(unsigned);
+#pragma aux ultoa_digit_at = "mov al,cs:[edx+integer_digits]" parm [edx] value [al] modify exact [eax];
 extern void read_saved_quotient(void);
 #pragma aux read_saved_quotient = "mov eax,[esp+24h]" modify exact [eax];
 extern unsigned long quotient(void);
@@ -49,7 +51,10 @@ char *format_unsigned(unsigned long number, char *out, unsigned radix)
 
     begin_format_digits(out, radix);
     do {
-        *digit_slot() = divide_format_digit();
+        unsigned *divisor = prepare_format_divisor();
+        unsigned remainder = quotient() % *divisor;
+        *divisor = remainder;
+        *digit_slot() = format_digit_at();
         set_digit_slot(digit_slot() + 1);
     } while (quotient());
     do {
@@ -69,7 +74,10 @@ char *ultoa(unsigned long number, char *out, unsigned radix)
 
     begin_ultoa_digits(out, radix);
     do {
-        *digit_slot() = divide_ultoa_digit();
+        unsigned *divisor = prepare_ultoa_divisor();
+        unsigned remainder = quotient() % *divisor;
+        *divisor = quotient();
+        *digit_slot() = ultoa_digit_at(remainder);
         read_saved_quotient();
         set_digit_slot(digit_slot() + 1);
     } while (quotient());
