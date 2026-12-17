@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 14455,
-  "unique_code_bytes": 361202,
+  "unique_code_bytes": 361205,
   "le_pointers": 20846,
   "non_routine_code_spans": [
     {
@@ -127233,11 +127233,11 @@
     {
       "symbol": "copy_string_pair_",
       "object": "strmore.obj",
-      "object_sha256": "162e26e2103f8703ec73cda2240b3b2a8afcf47e9e93e1d368c9068aed657ce8",
-      "sha256": "2a966a17b8f498365c6f9fe9f6cc705c854084304e2fe42c9d3473ad05076e70",
+      "object_sha256": "eaec84fc85f8cdcbd1af31b6d11d7eea3356b70b587be216c0649e3e344881e2",
+      "sha256": "8c05089d4f927f7113c961ee898d082d5b911b7bd41912ce0b9a12959a23501c",
       "raw_offset": "0x85933",
       "loaded_address": "0x60333",
-      "bytes": 28,
+      "bytes": 31,
       "le_pointers": 0
     },
     {

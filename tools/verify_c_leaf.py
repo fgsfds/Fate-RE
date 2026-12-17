@@ -33884,8 +33884,8 @@ LEAF_CODE_SLICES['strcat_restore_dest_'] = ('strcat_', 40, 41, 47)
 LEAVES['strcat_epilogue_'] = (0x85854, 6)
 LEAF_CODE_SLICES['strcat_epilogue_'] = ('strcat_', 41, 47, 47)
 
-LEAVES['copy_string_pair_'] = (0x85933, 28)
-LEAF_CODE_SLICES['copy_string_pair_'] = ('copy_string_pair_', 0, 28, 28)
+LEAVES['copy_string_pair_'] = (0x85933, 31)
+LEAF_CODE_SLICES['copy_string_pair_'] = ('copy_string_pair_', 0, 31, 31)
 
 LEAVES['round_allocation_size_'] = (0x8a5a8, 21)
 LEAF_CODE_SLICES['round_allocation_size_'] = ('round_allocation_size_', 0, 21, 21)

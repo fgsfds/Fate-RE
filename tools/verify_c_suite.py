@@ -6676,7 +6676,7 @@ GROUPS = {
     'fpu': (39, CONFIGURE_FPU),
     'heaprnd': (122, HEAP_REQUEST_ROUTINES),
     'rtshell': (38, ('select_shell_switch_',)),
-    'strmore': (180, STRING_FORMAT_HELPERS),
+    'strmore': (183, STRING_FORMAT_HELPERS),
     'togglect': (140, ('toggle_cd_pause_',)),
     'serstop': (123, ('shutdown_serial_network_',)),
     'joinnet': (236, ('send_network_join_request_',)),

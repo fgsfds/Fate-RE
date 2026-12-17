@@ -11,6 +11,8 @@ the earlier assembly reconstruction.
 
 ## Restoration progress
 
+The [string copy](src/runtime/string_format_helpers.c) now includes its epilogue in the C object, replacing three standalone bytes with two inline bytes and a compiler-generated return. Corrected markers also attribute the previously unresolved body.
+
 The marker audit now accepts branch annotations with or without a space after the comma. This resolves eight routines and attributes 144 previously unknown bytes to the compiler.
 
 The [command-line parser](src/runtime/parse_command_line.c) now initializes its counter and stores argument pointers in C, removing 10 inline bytes. The exact build and 499 fixtures pass.
@@ -214,12 +216,12 @@ The [additional field readers](src/runtime/extended_fields.c) supply 127 more co
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 335,751 | 80.974% |
+| Compiler-generated instructions | 335,768 | 80.978% |
 | Compiler tables and alignment | 2,607 | 0.629% |
-| Inline assembly in C objects | 18,580 | 4.481% |
-| Standalone assembly, tables and alignment | 53,437 | 12.888% |
-| Unattributed code | 4,264 | 1.028% |
-| **Known assembly including inline assembly** | 72,017 | 17.369% |
+| Inline assembly in C objects | 18,594 | 4.484% |
+| Standalone assembly, tables and alignment | 53,434 | 12.887% |
+| Unattributed code | 4,236 | 1.022% |
+| **Known assembly including inline assembly** | 72,028 | 17.371% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.

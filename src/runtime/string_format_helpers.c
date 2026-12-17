@@ -87,13 +87,16 @@ extern unsigned char copy_from_cl(void);
 extern void save_copy_registers(void);
 #pragma aux save_copy_registers = "push ecx" "push eax" modify exact [];
 extern void require_copy_byte(void);
-#pragma aux require_copy_byte = "cmp cl,0" "db 74h,11h" /* marker-rel8 +2,+2 */ modify exact [];
+#pragma aux require_copy_byte = "cmp cl,0" "db 74h,11h" /* marker-rel8 +1,+2 */ modify exact [];
 extern void repeat_copy_pair(void);
-#pragma aux repeat_copy_pair = "cmp cl,0" "db 75h,0e6h" /* marker-rel8 -21,-20 */ modify exact [] aborts;
+#pragma aux repeat_copy_pair = "cmp cl,0" "db 75h,0e6h" /* marker-rel8 -2,-1 */ modify exact [];
+
+extern void restore_copy_registers(void);
+#pragma aux restore_copy_registers = "pop eax" "pop ecx" modify exact [eax ecx];
 
 /* Copy two bytes per iteration. The original epilogue restores EAX and ECX. */
 void copy_string_pair(void);
-#pragma aux copy_string_pair modify exact [eax edx ecx] aborts;
+#pragma aux copy_string_pair modify exact [eax edx ecx];
 void copy_string_pair(void)
 {
     save_copy_registers();
@@ -105,4 +108,5 @@ void copy_string_pair(void)
     *(volatile unsigned char *)(copy_from_ax() + 1) = copy_from_cl();
     copy_in_ax(copy_from_ax() + 2);
     repeat_copy_pair();
+    restore_copy_registers();
 }

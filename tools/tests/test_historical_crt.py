@@ -11,8 +11,8 @@ from build_object_images import remaining_slices, read_inventory
 class HistoricalRuntime(TestCase):
     def test_inventory_ownership_and_totals(self):
         rows = crt.inventory()
-        self.assertEqual(sum(n for r in rows for _, n in crt.selected_ranges(r)), 3689)
-        self.assertEqual(len(rows), 21)
+        self.assertEqual(sum(n for r in rows for _, n in crt.selected_ranges(r)), 3686)
+        self.assertEqual(len(rows), 20)
         assembly = read_inventory('matching-assembly')
         intervals = []
         for row in rows:

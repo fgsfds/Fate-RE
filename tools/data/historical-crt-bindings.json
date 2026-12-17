@@ -5161,33 +5161,5 @@
         1
       ]
     ]
-  },
-  {
-    "name": "strcpy",
-    "member_offset": 55744,
-    "member_size": 258,
-    "sha256": "2a659a4271e2678d571f071a5b8e6221fd511d1eba5f55d349e8f1dda0136db2",
-    "address": 394035,
-    "size": 31,
-    "publics": [
-      [
-        1,
-        0,
-        "strcpy_"
-      ]
-    ],
-    "fixups": [],
-    "owners": [
-      [
-        547151,
-        3
-      ]
-    ],
-    "slices": [
-      [
-        28,
-        3
-      ]
-    ]
   }
 ]
