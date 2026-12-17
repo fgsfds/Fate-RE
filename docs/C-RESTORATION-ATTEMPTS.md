@@ -1,5 +1,15 @@
 # Unresolved C restoration attempts
 
+## Display adapter high-byte clearing
+
+Watcom 10.5 did not preserve the verified `set_hercules_mode` placement
+when the `xor dh,dh` helper was replaced with an unsigned-byte cast, a
+register-bound zero assignment, or a union byte assignment. The exact linker
+first rejected `vidmode.obj` at `0x95893` in each trial. A byte cast in the
+three `bit_in_cx` callers likewise failed the `vgapix.obj` check at `0x956e0`.
+The original helpers remain in production. Retry only after identifying the
+emitted instruction or scheduling difference in the affected objects.
+
 ## Graphics line clipping branch order
 
 A Watcom 10.5 scratch matrix tested changes to the outcode comparison order,
