@@ -434,8 +434,9 @@ extern void upload_legacy_palette(int count, const unsigned long *colors);
 extern void finish_text_display_reset(void);
 #pragma aux finish_text_display_reset aborts modify exact [eax];
 
-extern void clear_text_dac_entry(void);
-#pragma aux clear_text_dac_entry = "mov eax,1010h" "mov ebx,10h" "xor ecx,ecx" "xor edx,edx" "push bp" "int 10h" "pop bp" modify exact [eax ebx ecx edx];
+/* Register argument order preserves Watcom's original instruction order. */
+extern void clear_text_dac_service(unsigned long dx, unsigned long cx, unsigned long bx, unsigned long ax);
+#pragma aux clear_text_dac_service = "push bp" "int 10h" "pop bp" parm [edx] [ecx] [ebx] [eax] modify exact [eax ebx ecx edx];
 /* Keep the BIOS palette index in ESI and its packed attribute in EDI. */
 extern void initialize_text_attribute_mapping(void);
 #pragma aux first_text_attribute = "xor esi,esi" "mov eax,1001h" "mov ebx,1000h" "xor ecx,ecx" "xor edx,edx" "mov edi,esi" "push bp" "int 10h" "pop bp" "shl edi,8" modify exact [eax ebx ecx edx esi edi];
@@ -449,7 +450,7 @@ void reset_text_display(void)
     if (adapter_class < 4 || video_mode == 7 || video_mode == 0xf)
         goto done;
 
-    clear_text_dac_entry();
+    clear_text_dac_service(0, 0, 0x10UL, 0x1010UL);
     first_text_attribute();
     while (write_next_text_attribute() < 16) {
     }

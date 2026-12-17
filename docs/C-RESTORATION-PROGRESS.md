@@ -246,12 +246,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 336,528 | 81.162% |
+| Compiler-generated instructions | 336,542 | 81.165% |
 | Compiler tables and alignment | 2,607 | 0.629% |
-| Inline assembly in C objects | 18,752 | 4.522% |
+| Inline assembly in C objects | 18,738 | 4.519% |
 | Standalone assembly, tables and alignment | 53,172 | 12.824% |
 | Unattributed code | 3,580 | 0.863% |
-| **Known assembly including inline assembly** | 71,924 | 17.346% |
+| **Known assembly including inline assembly** | 71,910 | 17.343% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.
@@ -719,3 +719,7 @@ The [inclusive span length functions](../src/engine/presentation_span_extent.c) 
 ## Rendering comparison and pixel counts
 
 The [polygon span comparison](../src/engine/fillpolygon_spans.c) supplies eight bytes of signed comparison output in page presentation. The [planar span count](../src/runtime/graphics_planar_whole.c) supplies three six-byte pixel-to-byte shifts. Marker comparisons confirm all four slices are compiler-generated.
+
+## Text palette register setup
+
+The [text DAC setup](../src/runtime/set_video_mode.c) now uses compiler-generated register arguments for 14 bytes previously emitted by inline assembly. The BIOS interrupt remains inline. Ordinary objects and marker builds verify the transfer.
