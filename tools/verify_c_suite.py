@@ -8716,6 +8716,12 @@ for _symbol, *_ in _EXTENDED_COMPARE_FIELDS:
 COMPILER_GROUP_PUBLIC_LAYOUTS['cmpfld'] = (('left_sign_word_', 0), ('right_sign_word_', 4),
                                            ('left_nan_low_', 8), ('merge_magnitudes_', 11))
 
+from verify_c_leaf import _EXTENDED_COMPARE_EQUALITIES
+GROUPS['cmpfld'] = (44, tuple(row[0] for row in _EXTENDED_COMPARE_FIELDS + _EXTENDED_COMPARE_EQUALITIES))
+for _symbol, *_ in _EXTENDED_COMPARE_EQUALITIES:
+    OBJECT_NAMES[_symbol] = 'cmpfld'
+COMPILER_GROUP_PUBLIC_LAYOUTS['cmpfld'] += (('same_exponent_', 22), ('same_high_', 35), ('same_low_', 40))
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

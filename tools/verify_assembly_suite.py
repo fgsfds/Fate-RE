@@ -7843,6 +7843,15 @@ for _symbol, _raw, *_ in _EXTENDED_COMPARE_FIELDS:
     _split_assembly_c_slices(_row[0], ((_address - _row[3], _address + _size - _row[3]),),
                              f'compare_field_{_raw:x}')
 
+from verify_c_leaf import _EXTENDED_COMPARE_EQUALITIES
+for _symbol, _raw, _, _lo, _hi, _ in _EXTENDED_COMPARE_EQUALITIES:
+    _address = _raw - 0x25600
+    _row = next(row for row in ROUTINES if row[3] <= _address and _address + _hi - _lo <= row[3] + row[4])
+    if _address == _row[3]:
+        SPLIT_ENTRY_POINTS[_row[0]] = _address
+    _split_assembly_c_slices(_row[0], ((_address - _row[3], _address + _hi - _lo - _row[3]),),
+                             f'compare_equal_{_raw:x}')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

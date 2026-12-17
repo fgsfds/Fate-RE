@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 14481,
-  "unique_code_bytes": 361344,
+  "routines": 14484,
+  "unique_code_bytes": 361353,
   "le_pointers": 20851,
   "non_routine_code_spans": [
     {
@@ -134881,6 +134881,16 @@
       "le_pointers": 0
     },
     {
+      "symbol": "compare_exponent_words_",
+      "object": "cmpfld.obj",
+      "object_sha256": "bf7d621d4a56ed6ed377084b6a0caf2acd543cc47b81582945951998169bb271",
+      "sha256": "3339816dc9ff1aeed13ebacc123fef695a555e5905affea45b7874c2ea7e77e1",
+      "raw_offset": "0x8ed7b",
+      "loaded_address": "0x6977b",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
       "symbol": "more_field_8ed81_",
       "object": "morefld.obj",
       "object_sha256": "d85a5fa072f2aa6ddb1ef348c36d49287e737c9643d88014e37466d51a9e2d3a",
@@ -134891,12 +134901,32 @@
       "le_pointers": 0
     },
     {
+      "symbol": "compare_high_words_",
+      "object": "cmpfld.obj",
+      "object_sha256": "bf7d621d4a56ed6ed377084b6a0caf2acd543cc47b81582945951998169bb271",
+      "sha256": "79e11901a6109c9afa3c107cecc39cc9c2016e605ad6876d8206feea91f8a0a9",
+      "raw_offset": "0x8ed84",
+      "loaded_address": "0x69784",
+      "bytes": 3,
+      "le_pointers": 0
+    },
+    {
       "symbol": "more_field_8ed89_",
       "object": "morefld.obj",
       "object_sha256": "d85a5fa072f2aa6ddb1ef348c36d49287e737c9643d88014e37466d51a9e2d3a",
       "sha256": "07c14d4a95629684509846b46889f92a956bc8e83f6496352bd636f2fa890ddc",
       "raw_offset": "0x8ed89",
       "loaded_address": "0x69789",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "compare_low_words_",
+      "object": "cmpfld.obj",
+      "object_sha256": "bf7d621d4a56ed6ed377084b6a0caf2acd543cc47b81582945951998169bb271",
+      "sha256": "34229ff6e3263f9ed45650115b90a59ce0c670f434f14618115b85123ba14e68",
+      "raw_offset": "0x8ed8b",
+      "loaded_address": "0x6978b",
       "bytes": 2,
       "le_pointers": 0
     },

@@ -35498,3 +35498,12 @@ LEAF_CONTEXT_SHA256['left_sign_word_'] = '09cb50be282b4b3de19730038d26a7aac5d334
 LEAF_CONTEXT_SHA256['right_sign_word_'] = '6e49a3c77e266b73ff90cf40f2dbcd09ac1f74e11bb890fd11c6cd9364453107'
 LEAF_CONTEXT_SHA256['left_nan_low_'] = '33bd45935abbb2cd10143cfe973806f55ddfa92391d3fc9c56ad2ed5be70b73d'
 LEAF_CONTEXT_SHA256['merge_magnitudes_'] = 'd5490e8365f6b8044049a63b7bb37ed587ee07b469b430cb70705b85b2c7112c'
+# Compare corresponding extended fields using the compiler's native CMP.
+_EXTENDED_COMPARE_EQUALITIES = (('compare_exponent_words_', 585083, 'same_exponent_', 0, 4, 13), ('compare_high_words_', 585092, 'same_high_', 0, 3, 5), ('compare_low_words_', 585099, 'same_low_', 0, 2, 4))
+for _symbol, _raw, _public, _lo, _hi, _size in _EXTENDED_COMPARE_EQUALITIES:
+    LEAVES[_symbol] = (_raw, _hi - _lo)
+    LEAF_CODE_SLICES[_symbol] = (_public, _lo, _hi, _size)
+    LEAF_CONTEXT_FIXUPS[_public] = {}
+LEAF_CONTEXT_SHA256['same_exponent_'] = '7cdf485edc097a423522cb916d7f5ae65a2acd2f223498d9eb295a285067344a'
+LEAF_CONTEXT_SHA256['same_high_'] = '0751ac3dcdd33e54d742810c6cd3597cb3f7f17a4e5a4b840b5423a6b2762efe'
+LEAF_CONTEXT_SHA256['same_low_'] = 'f2f0a72888babae5c9336a4c07c6ca083041e90f79655063f2a6084bb427351f'

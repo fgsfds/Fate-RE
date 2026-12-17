@@ -29,3 +29,18 @@ unsigned long merge_magnitudes(unsigned long bits, const volatile Extended *left
     bits |= right->high;
     return bits;
 }
+
+unsigned same_exponent(unsigned long value, const Extended *n);
+#pragma aux same_exponent parm [esi] [edx] value [eax] modify exact [eax];
+unsigned same_exponent(unsigned long value, const Extended *n)
+{
+    return (unsigned short)value == n->exponent;
+}
+
+unsigned same_high(unsigned long value, const Extended *n);
+#pragma aux same_high parm [edi] [edx] value [eax] modify exact [eax];
+unsigned same_high(unsigned long value, const Extended *n) { return value == n->high; }
+
+unsigned same_low(unsigned long value, const Extended *n);
+#pragma aux same_low parm [edi] [edx] value [eax] modify exact [eax];
+unsigned same_low(unsigned long value, const Extended *n) { return value == n->low; }
