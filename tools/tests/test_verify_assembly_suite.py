@@ -206,6 +206,24 @@ class CoverageRanges(unittest.TestCase):
         field_ranges.update((raw - 0x25600, 4) for raw, _ in _X87_EXTRA_ADDRESSES)
         for symbol, (address, size, offset, group_size) in expected.items():
             with self.subTest(symbol=symbol):
+                if symbol.startswith('extend_integer_retained_'):
+                    # Later frame splits can rename either side of this range.
+                    from verify_c_leaf import LEAVES
+                    end = address + size
+                    spans = []
+                    for name, source, _, start, length, _ in suite.ROUTINES:
+                        if (source == 'runtime/fpu_extend_values.asm' and name.rsplit('_', 2)[-2] != 'c'
+                                and address <= start and start + length <= end):
+                            self.assertEqual(suite.GROUP_SLICES[name], (offset + start - address, group_size))
+                            spans.append((start, length))
+                    spans.extend((raw - 0x25600, length) for raw, length in LEAVES.values()
+                                 if address <= raw - 0x25600 and raw - 0x25600 + length <= end)
+                    cursor = address
+                    for start, length in sorted(spans):
+                        self.assertEqual(start, cursor)
+                        cursor += length
+                    self.assertEqual(cursor, end)
+                    continue
                 parts = [r for r in suite.ROUTINES if r[0].startswith(symbol + '_field_reads_')
                          or r[0].startswith(symbol + '_word_op_')
                          or r[0].startswith(symbol + '_extended_sign_')

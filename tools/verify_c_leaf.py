@@ -35529,3 +35529,13 @@ LEAVES['sopen_register_restore_'] = (0x86b4b, 5)
 LEAF_CODE_SLICES['sopen_register_restore_'] = ('sbrk_', 198, 203, 204)
 LEAVES['read_register_restore_'] = (0x86d02, 6)
 LEAF_CODE_SLICES['read_register_restore_'] = ('fwrite_return_context_', 484, 490, 491)
+
+# The signed integer expansion uses the compiler's EBX save and restore.
+LEAVES['extend_integer_save_'] = (0x8f192, 1)
+LEAF_CODE_SLICES['extend_integer_save_'] = ('extend_integer_model_', 0, 1, 58)
+for _raw, _lo, _hi in ((0x8f1a2, 0x38, 0x39), (0x8f1a3, 0, 1),
+                       (0x8f1ab, 1, 2), (0x8f1d5, 0x37, 0x3a)):
+    _symbol = f'extend_integer_frame_{_raw:x}_'
+    LEAVES[_symbol] = (_raw, _hi - _lo)
+    LEAF_CODE_SLICES[_symbol] = ('extend_integer_model_', _lo, _hi, 58)
+LEAF_CONTEXT_FIXUPS['extend_integer_model_'] = {}

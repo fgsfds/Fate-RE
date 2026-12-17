@@ -7868,13 +7868,15 @@ if _address == _row[3]:
 _split_assembly_c_slices(_row[0], ((_address - _row[3], _address + 5 - _row[3]),),
                          'binary64_exponent_limit')
 
-for _raw, _size in ((0x8698c, 5), (0x86a69, 6), (0x86b4b, 5), (0x86d02, 6)):
+for _raw, _size in ((0x8698c, 5), (0x86a69, 6), (0x86b4b, 5), (0x86d02, 6),
+                    (0x8f192, 1), (0x8f1a2, 1), (0x8f1a3, 1), (0x8f1ab, 1), (0x8f1d5, 3)):
     _address = _raw - 0x25600
     _row = next(row for row in ROUTINES if row[3] <= _address and _address + _size <= row[3] + row[4])
     if _address == _row[3]:
         SPLIT_ENTRY_POINTS[_row[0]] = _address
+    _label = 'integer_frame' if _raw >= 0x8f192 else 'open_frame'
     _split_assembly_c_slices(_row[0], ((_address - _row[3], _address + _size - _row[3]),),
-                             f'open_frame_{_raw:x}')
+                             f'{_label}_{_raw:x}')
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

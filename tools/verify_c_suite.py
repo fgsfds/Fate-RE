@@ -8731,6 +8731,9 @@ OBJECT_NAMES['sopen_register_saves_'] = 'alstream'
 OBJECT_NAMES['sopen_mode_cursor_'] = 'rtopen'
 OBJECT_NAMES['sopen_register_restore_'] = 'adjbrk'
 OBJECT_NAMES['read_register_restore_'] = 'rtfwret'
+OBJECT_NAMES['extend_integer_save_'] = 'extint'
+for _raw in (0x8f1a2, 0x8f1a3, 0x8f1ab, 0x8f1d5):
+    OBJECT_NAMES[f'extend_integer_frame_{_raw:x}_'] = 'extint'
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

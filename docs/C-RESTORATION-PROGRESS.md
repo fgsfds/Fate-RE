@@ -233,15 +233,17 @@ The DOS open path now reuses 11 native compiler bytes for the register-save fram
 
 The DOS open and read return paths now reuse 11 native compiler bytes for register restoration.
 
+The [signed integer expansion model](../src/runtime/extend_integer_model.c) passes 20,100 comparisons. Its native save and return sequences replace seven standalone bytes.
+
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 336,412 | 81.134% |
+| Compiler-generated instructions | 336,419 | 81.135% |
 | Compiler tables and alignment | 2,607 | 0.629% |
 | Inline assembly in C objects | 18,752 | 4.522% |
-| Standalone assembly, tables and alignment | 53,229 | 12.837% |
+| Standalone assembly, tables and alignment | 53,222 | 12.836% |
 | Unattributed code | 3,639 | 0.878% |
-| **Known assembly including inline assembly** | 71,981 | 17.360% |
+| **Known assembly including inline assembly** | 71,974 | 17.358% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.
