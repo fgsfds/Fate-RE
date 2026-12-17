@@ -7670,6 +7670,16 @@ for _raw in X87_TEMP_ADDRESS_SITES:
         GROUP_SLICES[_name] = GROUP_SLICES.pop(_retained)
         DATA_POINTER_SITES[_name] = DATA_POINTER_SITES.pop(_retained)
 
+_row = next(row for row in ROUTINES if row[0] == 'extend_double')
+_split_assembly_c_slices('extend_double', tuple(
+    (start - 0x25600 - _row[3], start + size - 0x25600 - _row[3])
+    for start, size in ((0x8f248, 5), (0x8f252, 4))), 'extended_store')
+_retained = 'extend_double_extended_store_retained_0'
+_index = next(i for i, row in enumerate(ROUTINES) if row[0] == _retained)
+ROUTINES[_index] = ('extend_double', *ROUTINES[_index][1:])
+GROUP_SLICES['extend_double'] = GROUP_SLICES.pop(_retained)
+DATA_POINTER_SITES['extend_double'] = DATA_POINTER_SITES.pop(_retained)
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

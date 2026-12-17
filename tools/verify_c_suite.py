@@ -8644,6 +8644,10 @@ from verify_c_leaf import X87_TEMP_ADDRESS_SITES
 for _raw in X87_TEMP_ADDRESS_SITES:
     OBJECT_NAMES[f'x87_temporary_address_{_raw:x}_'] = 'slotaddr'
 
+from verify_c_leaf import X87_DOUBLE_STORE_SLICES
+for _symbol, _, _, _ in X87_DOUBLE_STORE_SLICES:
+    OBJECT_NAMES[_symbol] = 'expstr'
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

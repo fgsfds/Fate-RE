@@ -33068,6 +33068,16 @@ for _raw in X87_TEMP_ADDRESS_SITES:
     LEAVES[_symbol] = (_raw, 3)
     LEAF_CODE_SLICES[_symbol] = ('temporary_address_eax_', 0, 3, 4)
 
+# The binary64-to-extended conversion stores the same three fields as the
+# existing extended-value writer, with exponent adjustment between stores.
+X87_DOUBLE_STORE_SLICES = (
+    ('extend_double_store_words_', 0x8f248, 0, 5),
+    ('extend_double_store_exponent_', 0x8f252, 5, 9),
+)
+for _symbol, _raw, _start, _end in X87_DOUBLE_STORE_SLICES:
+    LEAVES[_symbol] = (_raw, _end - _start)
+    LEAF_CODE_SLICES[_symbol] = ('store_extended_value_ebx_ecx_', _start, _end, 10)
+
 LEAVES['allocate_dos_buffer_'] = (0x8bb4a, 54)
 LEAF_CONTEXT_FIXUPS['allocate_dos_buffer_'] = {}
 
