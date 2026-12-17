@@ -127,14 +127,12 @@ extern char blank_separator(void);
 #pragma aux blank_separator = "xor ah,ah" value [ah] modify exact [eax];
 extern char *path_output(void);
 #pragma aux path_output = value [esi] modify exact [];
-extern void next_output_byte(void);
-#pragma aux next_output_byte = "inc esi" modify exact [esi];
-extern void previous_output_byte(void);
-#pragma aux previous_output_byte = "dec esi" modify exact [esi];
+extern void set_path_output(char *);
+#pragma aux set_path_output = parm [esi] modify exact [];
 extern const char *drive_input(void);
 #pragma aux drive_input = value [edx] modify exact [];
-extern char read_drive(void);
-#pragma aux read_drive = "mov al,[edx]" value [al] modify exact [eax];
+extern char byte_in_al(char);
+#pragma aux byte_in_al = parm [al] value [al] modify exact [];
 extern const char *directory_input(void);
 #pragma aux directory_input = value [ebx] modify exact [];
 extern void read_directory_byte(void);
@@ -170,8 +168,8 @@ extern char first_extension_byte(void);
 #pragma aux first_extension_byte = "mov dh,[edi]" value [dh] modify exact [edx];
 extern char next_extension_byte(void);
 #pragma aux next_extension_byte = "mov bh,[edi]" value [bh] modify exact [ebx];
-extern void advance_extension(void);
-#pragma aux advance_extension = "inc edi" modify exact [edi];
+extern void set_extension_input(const char *);
+#pragma aux set_extension_input = parm [edi] modify exact [];
 
 void make_path(char *, const char *, const char *, const char *, const char *);
 #pragma aux make_path modify exact [eax ebx ecx edx];
@@ -186,12 +184,12 @@ void make_path(char *out, const char *drive, const char *directory, const char *
     begin_path_output(out);
     saved_slash = blank_separator();
     if (drive_input()) {
-        current = read_drive();
+        current = byte_in_al(*drive_input());
         if (current) {
             *path_output() = current;
-            next_output_byte();
+            set_path_output(path_output() + 1);
             *path_output() = ':';
-            next_output_byte();
+            set_path_output(path_output() + 1);
         }
     }
 
@@ -201,13 +199,13 @@ void make_path(char *out, const char *drive, const char *directory, const char *
             read_directory_byte();
             *path_output() = normalize_separator(current_separator_input(), separator_buffer());
             current = next_directory_byte();
-            next_output_byte();
+            set_path_output(path_output() + 1);
         } while (current);
         if (!saved_slash)
             saved_slash = '\\';
         separator = read_separator_in_bh();
         if (separator == path_output()[-1])
-            previous_output_byte();
+            set_path_output(path_output() - 1);
         else
             *path_output() = separator;
     }
@@ -227,7 +225,7 @@ void make_path(char *out, const char *drive, const char *directory, const char *
             input = normalize_next_base_byte();
             current = normalize_separator(input, separator_buffer());
             *path_output() = current;
-            next_output_byte();
+            set_path_output(path_output() + 1);
         }
     } else if (read_separator_in_dl() == *path_output()) {
         skip_separator();
@@ -240,11 +238,11 @@ void make_path(char *out, const char *drive, const char *directory, const char *
                 goto copy_extension;
             *path_output() = '.';
 advance_extension_output:
-            next_output_byte();
+            set_path_output(path_output() + 1);
 copy_extension:
             current = next_extension_byte();
             if (current) {
-                advance_extension();
+                set_extension_input(extension_input() + 1);
                 *path_output() = current;
                 goto advance_extension_output;
             }
