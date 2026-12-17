@@ -55,14 +55,29 @@ def checked_slice(payload, row, hash_field):
     return value
 
 
-def code_images(objects, binaries, *, exclude_offsets=()):
+def remaining_slices(address, payload, ranges):
+    """Yield the portions of a verified span outside replacement ranges."""
+    cursor = address
+    end = address + len(payload)
+    for start, stop in sorted(ranges):
+        if stop <= cursor or start >= end:
+            continue
+        if start > cursor:
+            yield cursor, payload[cursor-address:start-address]
+        cursor = min(end, max(cursor, stop))
+    if cursor < end:
+        yield cursor, payload[cursor-address:]
+
+
+def code_images(objects, binaries, *, exclude_offsets=(), exclude_ranges=()):
     """Select source owners before reading objects, including whole-unit alternatives."""
     read_blob = lru_cache(maxsize=None)(lambda path: path.read_bytes())
     for row in read_inventory('matching-assembly'):
         if int(row['raw_offset'], 16) in exclude_offsets:
             continue
-        yield int(row['raw_offset'], 16), checked_slice(
-            read_blob(binaries / row['binary']), row, 'sha256')
+        address = int(row['raw_offset'], 16)
+        payload = checked_slice(read_blob(binaries / row['binary']), row, 'sha256')
+        yield from remaining_slices(address, payload, exclude_ranges)
     groups = switch_groups()
     bound_groups = {}
     bind = production_binder(DATA_OFFSETS, FUNCTION_ADDRESSES, CODE_OFFSETS)
@@ -71,6 +86,9 @@ def code_images(objects, binaries, *, exclude_offsets=()):
         name = row['object']
         if address in exclude_offsets:
             continue
+        if any(address < stop and address + row['bytes'] > start
+               for start, stop in exclude_ranges):
+            raise ValueError(f'Runtime replacement overlaps a C owner at {address:#x}')
         blob = read_blob(objects / name)
         if row.get('kind') == 'compiler-placed x87 dispatch' and name == 'fpudisp.obj':
             from bind_x87_dispatch import bind_x87_dispatch
@@ -172,8 +190,24 @@ def data_images(objects, binaries, library):
         yield DATA_RAW + ds, payload
 
 
-def build(objects, binaries, library):
-    return (place(code_images(objects, binaries), CODE_RAW, CODE_SIZE),
+def build(objects, binaries, library, runtime_library=None):
+    code = code_images(objects, binaries)
+    if runtime_library is not None:
+        from historical_crt import bind_members, inventory, RAW_BIAS
+        members = bind_members(runtime_library)
+        assembly = read_inventory('matching-assembly')
+        ranges = []
+        for member in inventory():
+            start = member['address'] + RAW_BIAS
+            end = start + member['size']
+            owners = sorted([int(r['raw_offset'], 16), r['bytes']] for r in assembly
+                            if int(r['raw_offset'], 16) < end
+                            and int(r['raw_offset'], 16) + r['bytes'] > start)
+            if owners != member['owners']:
+                raise ValueError(f"Runtime source ownership changed: {member['name']}")
+            ranges.append((start, end))
+        code = (*code_images(objects, binaries, exclude_ranges=ranges), *members)
+    return (place(code, CODE_RAW, CODE_SIZE),
             place(data_images(objects, binaries, library), DATA_RAW, DATA_SIZE))
 
 

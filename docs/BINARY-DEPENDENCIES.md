@@ -718,3 +718,33 @@ floating-point helpers present in multiple archives.
   limit these negative results. Do not assign the remaining code by
   elimination. Unverified runtime and graphics roles are explicit in the
   generated inventory.
+
+## Optional historical CRT build
+
+The pinned Watcom 10.0a DOS `CLIB3R.LIB` supplies five complete CODE
+segments in the optional build. The [binding inventory](../tools/data/historical-crt-bindings.json)
+records member hashes, public offsets, original fixups and the replaced
+assembly owners. The [binder](../tools/historical_crt.py) checks these
+records against the authentic local archive. Companion segments retain their
+existing source owners. The executable hash remains the acceptance gate.
+
+| Member | CODE bytes |
+| --- | ---: |
+| `cstrt386` | 727 |
+| `intxa386` | 990 |
+| `spawn386` | 206 |
+| `hook387` | 291 |
+| `io386` | 49 |
+| Total | 2,263 |
+
+These bytes are historical library code and earn zero reconstructed C
+credit. The default source build is unchanged. Supply the authorized archive
+locally and keep it outside Git. After compiling the normal source build, run
+
+```powershell
+python tools/build_fate_exe.py work/restoration-build work/restoration-build/asm tools/inputs/demo/dos-stub.bin work/FATE-LIB.EXE --runtime-library C:/WATCOM100A/LIB386/DOS/CLIB3R.LIB --runtime-report work/runtime-report.json
+```
+
+The report describes the alternate build only. Its library CODE replaces
+assembly ownership for the listed ranges; it does not change source coverage
+or establish that 10.0a compiled the game.
