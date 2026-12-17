@@ -23,8 +23,8 @@ extern void count_to_ecx(unsigned);
 
 extern void begin_parse(char *, char **, char **);
 #pragma aux begin_parse = "push ecx" "push esi" "push edi" "push ebp" "sub esp,8" \
-    "mov esi,edx" "mov [esp+4],ebx" "xor ecx,ecx" \
-    parm [eax] [edx] [ebx] modify exact [ecx esi edi];
+    "mov esi,edx" "mov [esp+4],ebx" \
+    parm [eax] [edx] [ebx] modify exact [esi edi];
 
 extern char **argument_vector(void);
 #pragma aux argument_vector = value [esi] modify exact [];
@@ -43,9 +43,13 @@ extern unsigned old_count(void);
 #pragma aux old_count = "" value [ecx] modify exact [];
 extern unsigned count_in_edi(unsigned);
 #pragma aux count_in_edi = "" parm [edi] value [edi] modify exact [];
-extern void save_argument_pointer(void);
-#pragma aux save_argument_pointer = "shl ecx,2" "lea ebx,[esi+ecx]" "mov ecx,[esp]" \
-    "mov [ebx],ecx" modify exact [ebx ecx];
+extern void slot_to_ebx(char **);
+#pragma aux slot_to_ebx = "" parm [ebx] modify exact [];
+extern char **argument_slot(void);
+#pragma aux argument_slot = value [ebx] modify exact [];
+extern char *saved_argument(void);
+#pragma aux saved_argument = "mov ecx,[esp]" value [ecx] modify exact [ecx];
+
 extern char **saved_end_slot(void);
 #pragma aux saved_end_slot = "mov edx,[esp+4]" value [edx] modify exact [edx];
 extern unsigned argument_count(void);
@@ -62,6 +66,7 @@ unsigned parse_command_line(char *input, char **argv, char **end)
     unsigned count;
 
     begin_parse(input, argv, end);
+    count_to_ecx(0);
 skip_whitespace:
     ch = char_to_dl(*input_position());
     if (ch == ' ' || ch == '\t') {
@@ -118,7 +123,9 @@ finish_argument:
     prepare_next_word();
     count = count_in_edi(old_count() + 1);
     if (argument_vector()) {
-        save_argument_pointer();
+        count_to_ecx(old_count() << 2);
+        slot_to_ebx((char **)((char *)argument_vector() + old_count()));
+        *argument_slot() = saved_argument();
         ch = char_to_bl(*input_position());
         count_to_ecx(count);
         if (!ch) {
