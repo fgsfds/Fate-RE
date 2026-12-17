@@ -28,12 +28,13 @@ extern char *digit_slot(void);
 #pragma aux digit_slot = value [ecx] modify exact [];
 extern char *output_slot(void);
 #pragma aux output_slot = value [esi] modify exact [];
-extern void next_slot(void);
-#pragma aux next_slot = "inc ecx" modify exact [ecx];
-extern void advance_output(void);
-#pragma aux advance_output = "inc esi" modify exact [esi];
-extern char previous_digit(void);
-#pragma aux previous_digit = "dec ecx" "mov al,[ecx]" value [al] modify exact [eax ecx];
+/* These bindings expose the live digit and output pointers to C. */
+extern void set_output_slot(char *);
+#pragma aux set_output_slot = parm [esi] modify exact [];
+extern void set_digit_slot(char *);
+#pragma aux set_digit_slot = parm [ecx] modify exact [];
+extern char byte_in_al(char);
+#pragma aux byte_in_al = parm [al] value [al] modify exact [];
 
 extern char *finish_format_digits(void);
 #pragma aux finish_format_digits = "mov eax,[esp]" "add esp,2ch" "pop ebp" value [eax] modify exact [eax];
@@ -49,12 +50,13 @@ char *format_unsigned(unsigned long number, char *out, unsigned radix)
     begin_format_digits(out, radix);
     do {
         *digit_slot() = divide_format_digit();
-        next_slot();
+        set_digit_slot(digit_slot() + 1);
     } while (quotient());
     do {
-        digit = previous_digit();
+        set_digit_slot(digit_slot() - 1);
+        digit = byte_in_al(*digit_slot());
         *output_slot() = digit;
-        advance_output();
+        set_output_slot(output_slot() + 1);
     } while (digit);
     return finish_format_digits();
 }
@@ -69,12 +71,13 @@ char *ultoa(unsigned long number, char *out, unsigned radix)
     do {
         *digit_slot() = divide_ultoa_digit();
         read_saved_quotient();
-        next_slot();
+        set_digit_slot(digit_slot() + 1);
     } while (quotient());
     do {
-        digit = previous_digit();
+        set_digit_slot(digit_slot() - 1);
+        digit = byte_in_al(*digit_slot());
         *output_slot() = digit;
-        advance_output();
+        set_output_slot(output_slot() + 1);
     } while (digit);
     return finish_ultoa_digits();
 }
