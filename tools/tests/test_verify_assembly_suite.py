@@ -193,20 +193,25 @@ class CoverageRanges(unittest.TestCase):
         actual = {row[0]: row for row in suite.ROUTINES if row[0] in expected}
         from extended_field_placements import placements
         field_ranges = {(raw - 0x25600, size) for raw, _, size in placements()}
+        from verify_c_leaf import WORD_OP_SITES
+        field_ranges.update((raw - 0x25600, 2) for raw, _ in WORD_OP_SITES)
         for symbol, (address, size, offset, group_size) in expected.items():
             with self.subTest(symbol=symbol):
-                if symbol in actual:
+                parts = [r for r in suite.ROUTINES if r[0].startswith(symbol + '_field_reads_')
+                         or r[0].startswith(symbol + '_word_op_')]
+                if symbol in actual and not parts:
                     row = actual[symbol]
                     self.assertEqual((row[3], row[4]), (address, size))
                     self.assertEqual(suite.GROUP_SLICES[symbol], (offset, group_size))
                     continue
-                parts = [r for r in suite.ROUTINES if r[0].startswith(symbol + '_field_reads_')]
+                if symbol in actual:
+                    parts.append(actual[symbol])
                 self.assertTrue(parts)
                 cursor = address
                 for name, _, _, start, length, _ in sorted(parts, key=lambda row: row[3]):
                     self.assertEqual(start, cursor)
                     self.assertEqual(suite.GROUP_SLICES[name], (offset + start - address, group_size))
-                    if '_field_reads_c_' in name:
+                    if '_field_reads_c_' in name or '_word_op_c_' in name:
                         self.assertIn((start, length), field_ranges)
                     cursor += length
                 self.assertEqual(cursor, address + size)

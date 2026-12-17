@@ -1,5 +1,13 @@
 # Unresolved C restoration attempts
 
+## Signed integer conversion model
+
+The [research model](../tools/tests/fixtures/extend_integer_model.c) matches the
+original output and preserved registers on 20,100 boundary and randomized
+inputs. Its compiled instruction sequence differs from the historical entry,
+so the model is not linked into production. The [comparison](../tools/check_extend_integer_model.py)
+compiles it with Watcom 10.5 and runs both implementations in Unicorn.
+
 ## Float widening research model
 
 The [plain C model](../tools/tests/fixtures/float_widen_model.c) reproduces

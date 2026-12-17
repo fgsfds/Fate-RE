@@ -7680,6 +7680,21 @@ ROUTINES[_index] = ('extend_double', *ROUTINES[_index][1:])
 GROUP_SLICES['extend_double'] = GROUP_SLICES.pop(_retained)
 DATA_POINTER_SITES['extend_double'] = DATA_POINTER_SITES.pop(_retained)
 
+from verify_c_leaf import WORD_OP_SITES
+_word_cuts = {}
+for _raw, _ in WORD_OP_SITES:
+    _start = _raw - 0x25600
+    _row = next(row for row in ROUTINES if row[1].startswith(('runtime/fpu_', 'runtime/software_float'))
+                and row[3] <= _start and _start + 2 <= row[3] + row[4])
+    _word_cuts.setdefault(_row[0], []).append((_start - _row[3], _start + 2 - _row[3]))
+for _name, _cuts in _word_cuts.items():
+    _split_assembly_c_slices(_name, sorted(_cuts), 'word_op')
+    _retained = f'{_name}_word_op_retained_0'
+    _index = next(i for i, row in enumerate(ROUTINES) if row[0] == _retained)
+    ROUTINES[_index] = (_name, *ROUTINES[_index][1:])
+    GROUP_SLICES[_name] = GROUP_SLICES.pop(_retained)
+    DATA_POINTER_SITES[_name] = DATA_POINTER_SITES.pop(_retained)
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

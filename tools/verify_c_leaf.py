@@ -33078,6 +33078,29 @@ for _symbol, _raw, _start, _end in X87_DOUBLE_STORE_SLICES:
     LEAVES[_symbol] = (_raw, _end - _start)
     LEAF_CODE_SLICES[_symbol] = ('store_extended_value_ebx_ecx_', _start, _end, 10)
 
+# Register-bound unsigned arithmetic in the software floating-point runtime.
+_WORD_OP_HASHES = {
+    'negate_word_eax_': '48e27a133cb328e0b277d66fbc3974d923304f9f64716acd96c0c14f5114af9d',
+    'negate_word_edx_': 'f176061311899ff2b4ea0125d365b94fef8821154d1468c6bb4e0e168b8c27e1',
+    'negate_word_ebx_': 'dbf2bcc712e1b04e5c726feb89af62afcae32ff3e02f9906261764459a82bb89',
+    'shift_word_left_eax_': '4060edc9452f93ebc8225f2fccaad9b128c898584b18879f7b010dc5b2202977',
+    'shift_word_left_edx_': 'caf8d4bec08f8a468c0378ceb285456340bb6ad70e2d75429e10dd45ebe7ac68',
+}
+WORD_OP_SITES = (
+    (0x8ec5b, 'negate_word_ebx_'), (0x8ecbb, 'negate_word_edx_'),
+    (0x8ecbd, 'negate_word_eax_'), (0x8d799, 'negate_word_edx_'),
+    (0x8d7a2, 'shift_word_left_edx_'), (0x99391, 'negate_word_eax_'),
+    (0x8f199, 'negate_word_eax_'), (0x8f1b9, 'shift_word_left_eax_'),
+    (0x8f10e, 'shift_word_left_eax_'), (0x8f169, 'shift_word_left_eax_'),
+)
+for _public, _hash in _WORD_OP_HASHES.items():
+    LEAF_CONTEXT_SHA256[_public] = _hash
+    LEAF_CONTEXT_FIXUPS[_public] = {}
+for _raw, _public in WORD_OP_SITES:
+    _symbol = f'word_op_{_raw:x}_'
+    LEAVES[_symbol] = (_raw, 2)
+    LEAF_CODE_SLICES[_symbol] = (_public, 0, 2, 3)
+
 LEAVES['allocate_dos_buffer_'] = (0x8bb4a, 54)
 LEAF_CONTEXT_FIXUPS['allocate_dos_buffer_'] = {}
 

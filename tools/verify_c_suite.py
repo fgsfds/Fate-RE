@@ -8648,6 +8648,10 @@ from verify_c_leaf import X87_DOUBLE_STORE_SLICES
 for _symbol, _, _, _ in X87_DOUBLE_STORE_SLICES:
     OBJECT_NAMES[_symbol] = 'expstr'
 
+from verify_c_leaf import WORD_OP_SITES
+for _raw, _ in WORD_OP_SITES:
+    OBJECT_NAMES[f'word_op_{_raw:x}_'] = 'wordops'
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
