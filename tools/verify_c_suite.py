@@ -8739,6 +8739,9 @@ for _raw in (0x8f39e, 0x8f39f, 0x8f3e0, 0x8f3e1, 0x8f3e2):
 
 OBJECT_NAMES['floor_sign_byte_'] = 'flrexp'
 
+for _symbol in ('pack_signed_width_limit_', 'pack_unsigned_width_limit_', 'pack_integer_sign_byte_'):
+    OBJECT_NAMES[_symbol] = 'flrexp'
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

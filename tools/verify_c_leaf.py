@@ -35553,3 +35553,17 @@ LEAVES['floor_sign_byte_'] = (0x8f0d4, 3)
 LEAF_CODE_SLICES['floor_sign_byte_'] = ('extended_sign_byte_', 0, 3, 4)
 LEAF_CONTEXT_SHA256['extended_sign_byte_'] = 'c358d2d1dc8ced4dde36c12e19b3a331a757f764a2ec16c5271c3981746ab843'
 LEAF_CONTEXT_FIXUPS['extended_sign_byte_'] = {}
+
+# The integer packing entries select a width before reading the sign.
+for _symbol, _public, _raw in (
+    ('pack_signed_width_limit_', 'signed_integer_limit_', 0x8f124),
+    ('pack_unsigned_width_limit_', 'unsigned_integer_limit_', 0x8f129),
+    ('pack_integer_sign_byte_', 'extended_sign_byte_', 0x8f12b),
+):
+    LEAVES[_symbol] = (_raw, 3 if _raw == 0x8f12b else 2)
+    LEAF_CODE_SLICES[_symbol] = (_public, 0, 3 if _raw == 0x8f12b else 2,
+                                4 if _raw == 0x8f12b else 3)
+    LEAF_CONTEXT_FIXUPS[_public] = {}
+
+LEAF_CONTEXT_SHA256['signed_integer_limit_'] = '163908fe9952fe7e68c29ab7da493ce3fa1b36fecd172c53ec5cee3ca3a27f9b'
+LEAF_CONTEXT_SHA256['unsigned_integer_limit_'] = '0e4f3e9f45d1354c550915fbe199fe3e070f0139a72dd42cfe2df091a858a520'
