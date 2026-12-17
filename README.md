@@ -11,6 +11,10 @@ the earlier assembly reconstruction.
 
 ## Restoration progress
 
+The [heap cursor](src/runtime/near_heap_allocate.c) now clears its skipped
+size in C. CODE and fixups match. The marker audit still leaves the enclosing
+object unattributed, so the published assembly total does not decrease.
+
 The [substring search](src/runtime/strstr.c) now advances both scan positions
 in C, removing two more inline bytes. The complete object and fixups match.
 
