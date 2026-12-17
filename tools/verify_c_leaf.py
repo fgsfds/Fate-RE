@@ -35460,3 +35460,26 @@ for _operation, _field, _offset, _length, _hash in _X87_INDIRECT_FIELDS:
     LEAF_CODE_SLICES[_symbol] = (_public, 0, _length, _length + 1)
     LEAF_CONTEXT_SHA256[_public] = _hash
     LEAF_CONTEXT_FIXUPS[_public] = {}
+# Reuse the native slot-address calculation in additional x87 handlers.
+_X87_EXTRA_ADDRESSES = (
+    (0x8d584, 'slot_address_ebx_'),
+    (0x8d5c0, 'slot_address_ebx_'),
+    (0x8dfb6, 'slot_address_eax_'),
+    (0x8dfcb, 'slot_address_eax_'),
+    (0x8e004, 'slot_address_eax_'),
+    (0x8e02e, 'slot_address_eax_'),
+    (0x8e0a0, 'slot_address_ebx_'),
+    (0x8e399, 'slot_address_eax_'),
+    (0x8e3e0, 'slot_address_eax_'),
+    (0x8e496, 'slot_address_eax_'),
+    (0x8e4c0, 'slot_address_eax_'),
+    (0x8e514, 'slot_address_ebx_'),
+    (0x8e8a1, 'slot_address_eax_'),
+    (0x8e937, 'slot_address_eax_'),
+    (0x8e9f5, 'slot_address_edx_'),
+    (0x8eaa3, 'slot_address_eax_'),
+)
+for _raw, _public in _X87_EXTRA_ADDRESSES:
+    _symbol = f'x87_extra_address_{_raw:x}_'
+    LEAVES[_symbol] = (_raw, 4)
+    LEAF_CODE_SLICES[_symbol] = (_public, 0, 4, 16)

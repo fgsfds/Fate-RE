@@ -7821,6 +7821,15 @@ _split_assembly_c_slices('probe_fpu_type_update_retained_0_presence_store_retain
 _split_assembly_c_slices('probe_fpu_type_update_retained_0_presence_store_retained_suffix',
                          ((0xb, 0x18),), 'type_select')
 
+from verify_c_leaf import _X87_EXTRA_ADDRESSES
+SPLIT_ENTRY_POINTS = {}
+for _raw, _ in _X87_EXTRA_ADDRESSES:
+    _address = _raw - 0x25600
+    _row = next(row for row in ROUTINES if row[3] <= _address and _address + 4 <= row[3] + row[4])
+    if _address == _row[3]:
+        SPLIT_ENTRY_POINTS[_row[0]] = _address
+    _split_assembly_c_slices(_row[0], ((_address - _row[3], _address + 4 - _row[3]),), f'slot_address_{_raw:x}')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

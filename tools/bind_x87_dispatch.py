@@ -7,11 +7,13 @@ import struct
 def target_addresses():
     # Reuse the production placement registry for each named handler.
     from verify_c_leaf import LEAVES
-    from verify_assembly_suite import ROUTINES
+    from verify_assembly_suite import ROUTINES, SPLIT_ENTRY_POINTS
     candidates = {}
     for name, (raw, _) in LEAVES.items():
         candidates.setdefault(name.rstrip('_'), set()).add(raw - 0x25600)
     for name, _, _, address, _, _ in ROUTINES:
+        candidates.setdefault(name.rstrip('_'), set()).add(address)
+    for name, address in SPLIT_ENTRY_POINTS.items():
         candidates.setdefault(name.rstrip('_'), set()).add(address)
     return {name: next(iter(addresses)) for name, addresses in candidates.items()
             if len(addresses) == 1}

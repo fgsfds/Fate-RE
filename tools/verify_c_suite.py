@@ -8701,6 +8701,10 @@ GROUPS['fpdetect'] = (14, ('probe_fpu_type_select_',))
 OBJECT_NAMES['probe_fpu_type_select_'] = 'fpdetect'
 COMPILER_GROUP_PUBLIC_LAYOUTS['fpdetect'] = (('choose_fpu_probe_type_', 0),)
 
+from verify_c_leaf import _X87_EXTRA_ADDRESSES
+for _raw, _ in _X87_EXTRA_ADDRESSES:
+    OBJECT_NAMES[f'x87_extra_address_{_raw:x}_'] = 'slotaddr'
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
