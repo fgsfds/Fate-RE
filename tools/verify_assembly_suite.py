@@ -7511,6 +7511,11 @@ _split_assembly_c_slices('round_single_significand_0', ((0x23, 0x2e),), 'overflo
 _split_assembly_c_slices('round_single_significand_0_overflow_store_retained_0',
                          ((4, 12), (0x1a, 0x21)), 'round_model')
 _split_assembly_c_slices('pack_single', ((5, 13),), 'round_mask_setup')
+_single_row = next(row for row in ROUTINES if row[1] == 'runtime/fpu_pack_real.asm'
+                   and row[3] <= 0x69c79 and 0x69c85 <= row[3] + row[4])
+_split_assembly_c_slices(_single_row[0],
+    ((0x69c79 - _single_row[3], 0x69c7e - _single_row[3]),
+     (0x69c80 - _single_row[3], 0x69c85 - _single_row[3])), 'single_model')
 _split_assembly_c_slices('pack_unsigned_integer',
                          ((0x2c, 0x2f), (0x58, 0x5a), (0x5d, 0x62)), 'integer_model')
 

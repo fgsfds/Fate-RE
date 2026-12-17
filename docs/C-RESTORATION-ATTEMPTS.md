@@ -507,3 +507,18 @@ ordinary C loops and register bindings. Watcom emitted byte tests and
 reordered pointer increments where the original uses comparisons and indexed
 stores. No complete replacement qualified. A future trial should isolate
 those instruction-order differences before changing the accepted owners.
+
+## Integer and binary32 packing
+
+The integer model was tested with Watcom 10.0a and 10.5 under
+`/3r`, `/4r` and `/5r`, each with `/s /bt=dos` and one of
+`/or`, `/os`, `/ot` and `/od`. The 24 profiles yielded no
+additional meaningful contiguous instruction matches beyond the bundled
+profile. Eighteen short-exponent C variants also failed to improve the
+longest non-branch match. These observations do not identify the original
+compiler.
+
+The [binary32 model](../src/runtime/pack_single_model.c) was checked against
+100,000 original executions during derivation and 30,360 executions of the
+compiled C in the registered fixture. Its remaining assembly handles the
+original flag-dependent rounding and packing sequence.
