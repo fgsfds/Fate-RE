@@ -12,13 +12,17 @@ extern unsigned long in_edx(unsigned long);
 #pragma aux in_edx = parm [edx] value [edx] modify exact [];
 extern unsigned long in_esi(unsigned long);
 #pragma aux in_esi = parm [esi] value [esi] modify exact [];
-/* The masks operate on the corresponding bytes of the 32-bit size. */
-extern unsigned long round_dword_down(unsigned long);
-#pragma aux round_dword_down = "and dl,0fch" parm [edx] value [edx] modify exact [];
-extern unsigned long round_word_down(unsigned long);
-#pragma aux round_word_down = "and dl,0feh" parm [edx] value [edx] modify exact [];
-extern unsigned long round_page_down(unsigned long);
-#pragma aux round_page_down = "and dh,0f0h" "xor dl,dl" parm [edx] value [edx] modify exact [];
+/* Bind the byte operations to the live size register. */
+extern unsigned long current_edx(void);
+#pragma aux current_edx = value [edx] modify exact [];
+extern unsigned char byte_from_dl(void);
+#pragma aux byte_from_dl = value [dl] modify exact [];
+extern unsigned char byte_in_dl(unsigned char);
+#pragma aux byte_in_dl = parm [dl] value [dl] modify exact [];
+extern unsigned char byte_from_dh(void);
+#pragma aux byte_from_dh = value [dh] modify exact [];
+extern unsigned char byte_in_dh(unsigned char);
+#pragma aux byte_in_dh = parm [dh] value [dh] modify exact [];
 extern unsigned result_from_al(unsigned char);
 #pragma aux result_from_al = parm [al] value [eax] modify exact [];
 
@@ -29,7 +33,9 @@ int round_heap_request(unsigned long *size)
     unsigned long rounded, minimum;
     save_request(size);
 
-    rounded = round_dword_down(in_edx(*incoming_request() + 3));
+    in_edx(*incoming_request() + 3);
+    byte_in_dl(byte_from_dl() & 0xfc);
+    rounded = current_edx();
     if (rounded)
         goto check_extender;
 failed:
@@ -46,14 +52,19 @@ check_extender:
     if (rounded < *(volatile unsigned long *)current_request())
         goto failed;
     minimum = in_esi(minimum_heap_growth);
-    if (rounded < minimum)
-        rounded = round_word_down(minimum);
+    if (rounded < minimum) {
+        in_edx(minimum);
+        byte_in_dl(byte_from_dl() & 0xfe);
+        rounded = current_edx();
+    }
 
     *current_request() = rounded;
     rounded = in_edx(rounded + 4095);
     if (rounded < *(volatile unsigned long *)current_request())
         goto failed;
-    rounded = round_page_down(rounded);
+    byte_in_dh(byte_from_dh() & 0xf0);
+    byte_in_dl(0);
+    rounded = current_edx();
     *current_request() = rounded;
     return result_from_al(rounded != 0) & 0xff;
 
