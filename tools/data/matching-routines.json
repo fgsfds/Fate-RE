@@ -1,6 +1,6 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 14509,
+  "routines": 14512,
   "unique_code_bytes": 361432,
   "le_pointers": 20851,
   "non_routine_code_spans": [
@@ -131111,13 +131111,43 @@
       "le_pointers": 0
     },
     {
-      "symbol": "round_allocation_size_",
-      "object": "heapall.obj",
-      "object_sha256": "4e3bde3a6c7652ed26cff8d8b048420d8dc14a05335f188f5d5ceaec968fb21e",
-      "sha256": "65cf2444c93165a3052766da57165eebf16f29c36b69d08c0d0c41fcd49be7c1",
+      "symbol": "heap_request_add_seven_",
+      "object": "heapmod.obj",
+      "object_sha256": "348d83c686e24e2eba0777981a460ec438a534995bca439d3fc26dfb922b6379",
+      "sha256": "3e59fcd392a44e6a1f0d32123c2ad86de6105b3673dd4640e4472419b1064682",
       "raw_offset": "0x8a5a8",
       "loaded_address": "0x64fa8",
-      "bytes": 21,
+      "bytes": 3,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "round_allocation_size_",
+      "object": "heapall.obj",
+      "object_sha256": "f4eff3c5a1b9934eb11ac45ef30aa13de616f75ea9ca62d1ec3e6a032fc3ae0f",
+      "sha256": "031468276c29ec25fb600734e76eae95fcca9c3e144bdc5870a02bdfd33fd665",
+      "raw_offset": "0x8a5ab",
+      "loaded_address": "0x64fab",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "heap_request_align_",
+      "object": "heapmod.obj",
+      "object_sha256": "348d83c686e24e2eba0777981a460ec438a534995bca439d3fc26dfb922b6379",
+      "sha256": "5a6b46fdb67d1d256caada02e57d1822e4f4c679c89c6a2e073f51e8fefc1521",
+      "raw_offset": "0x8a5ad",
+      "loaded_address": "0x64fad",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "round_allocation_tail_",
+      "object": "heapall.obj",
+      "object_sha256": "f4eff3c5a1b9934eb11ac45ef30aa13de616f75ea9ca62d1ec3e6a032fc3ae0f",
+      "sha256": "54eb2b02ae5f3c087f44bec371f5e991aaebf53302d0b72e35325e918e41af4b",
+      "raw_offset": "0x8a5af",
+      "loaded_address": "0x64faf",
+      "bytes": 14,
       "le_pointers": 0
     },
     {

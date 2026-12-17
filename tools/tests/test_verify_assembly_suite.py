@@ -121,6 +121,17 @@ class CoverageRanges(unittest.TestCase):
         self.assertEqual(c_coverage_ranges(dict(spans=[dict(raw_offset='0x20', bytes=8)])),
                          [(0x20, 0x28)])
 
+    def test_adjacent_c_placements_cover_one_assembly_span(self):
+        inventory = dict(spans=[dict(raw_offset='0x24', bytes=4),
+                                dict(raw_offset='0x20', bytes=4)])
+        self.assertEqual(c_coverage_ranges(inventory), [(0x20, 0x28)])
+
+    def test_c_coverage_rejects_overlapping_placements(self):
+        inventory = dict(spans=[dict(raw_offset='0x20', bytes=5),
+                                dict(raw_offset='0x24', bytes=4)])
+        with self.assertRaisesRegex(ValueError, 'Overlapping'):
+            c_coverage_ranges(inventory)
+
     def test_mixed_pointer_bases(self):
         verify_pointer_operands(bytes.fromhex('0400000008000000'),
                                 {0: 0x10004, 4: 0x80008}, {4})

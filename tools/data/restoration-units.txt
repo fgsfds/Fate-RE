@@ -1238,3 +1238,4 @@ runtime/extend_double_model extdbl
 runtime/extend_integer_model extint
 runtime/extend_single_model extsgl
 runtime/floor_exponent_ops flrexp
+runtime/heap_allocator_model heapmod

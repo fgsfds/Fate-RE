@@ -8275,7 +8275,8 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['strmore'] = (
 
 # The scan estimate uses two slices of one compiler public.
 COMPILER_GROUP_PUBLIC_LAYOUTS['heapall'] = tuple(
-    (symbol, sum(LEAVES[s][1] for s in NEAR_HEAP_ALLOCATE[:i]))
+    (symbol, sum(21 if s == 'round_allocation_size_' else LEAVES[s][1]
+                 for s in NEAR_HEAP_ALLOCATE[:i]))
     for i, symbol in enumerate(NEAR_HEAP_ALLOCATE[:-10])
 ) + (('estimate_heap_scan_', 427), ('select_free_list_cursor_', 443), ('scan_free_list_cursor_', 453), ('merge_next_free_block_', 476), ('inspect_released_block_', 507), ('scan_physical_free_blocks_', 532), ('find_free_insert_position_', 556), ('update_largest_heap_free_', 594), ('select_minimum_heap_size_', 615), ('select_near_heap_region_', 627), ('try_near_heap_region_', 661), ('finish_heap_search_', 688), ('align_heap_request_', 698), ('clear_heap_search_state_', 704), ('validate_heap_request_', 708),)
 
@@ -8741,6 +8742,9 @@ OBJECT_NAMES['floor_sign_byte_'] = 'flrexp'
 
 for _symbol in ('pack_signed_width_limit_', 'pack_unsigned_width_limit_', 'pack_integer_sign_byte_'):
     OBJECT_NAMES[_symbol] = 'flrexp'
+
+OBJECT_NAMES['round_allocation_tail_'] = 'heapall'
+OBJECT_NAMES.update(dict.fromkeys(('heap_request_add_seven_', 'heap_request_align_'), 'heapmod'))
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

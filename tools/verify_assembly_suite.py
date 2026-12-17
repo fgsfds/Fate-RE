@@ -6108,8 +6108,17 @@ def require_disjoint(ranges):
 
 
 def c_coverage_ranges(inventory):
-    return [(int(row['raw_offset'], 16), int(row['raw_offset'], 16)+row['bytes'])
-            for row in inventory['spans']+inventory.get('non_routine_code_spans', [])]
+    """Return contiguous C coverage without hiding overlapping placements."""
+    ranges = sorted((int(row['raw_offset'], 16), int(row['raw_offset'], 16)+row['bytes'])
+                    for row in inventory['spans']+inventory.get('non_routine_code_spans', []))
+    require_disjoint(ranges)
+    merged = []
+    for start, end in ranges:
+        if merged and merged[-1][1] == start:
+            merged[-1] = (merged[-1][0], end)
+        else:
+            merged.append((start, end))
+    return merged
 
 
 def verify(exe, directory, c_inventory):
