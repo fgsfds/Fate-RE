@@ -64,15 +64,16 @@ extern void check_block_start(void);
 extern void check_single_allocation(void);
 #pragma aux check_single_allocation = "cmp dword ptr [edx+18h],1" "jne resize_next_heap" modify exact [];
 
-extern void backing_in_eax(void);
-#pragma aux backing_in_eax = "lea eax,[edx-8]" modify exact [eax];
+
 
 /* Do not move the request into ECX before the backing-kind guard. */
 extern void require_dpmi_backing(void);
 #pragma aux require_dpmi_backing = "cmp dword ptr [eax+4],0" "jne resize_return_zero" modify exact [ecx];
 
-extern void round_down_to_page(void);
-#pragma aux round_down_to_page = "and dh,0f0h" "xor dl,dl" modify exact [edx];
+extern unsigned char from_dh(void);
+#pragma aux from_dh = value [dh] modify exact [];
+extern void in_dh(unsigned char);
+#pragma aux in_dh = parm [dh] modify exact [];
 
 /* DPMI 0503h returns a new address in BX:CX and a handle in SI:DI. */
 extern void dpmi_resize(void);
@@ -192,7 +193,7 @@ void resize_heap_target(void)
     check_block_start();
     check_single_allocation();
     unlink_near_heap(HEAP(from_dx()));
-    backing_in_eax();
+    in_ax(from_dx() - 8UL);
     require_dpmi_backing();
     /* Add the requested growth to the backing size, then round up to a page. */
     in_cx(from_bp());
@@ -203,7 +204,8 @@ void resize_heap_target(void)
     in_cx(from_cx() - from_bx());
     in_dx(from_dx() + from_cx());
     in_dx(from_dx() + 4095UL);
-    round_down_to_page();
+    in_dh(from_dh() & 0xf0);
+    in_dl(0);
     in_bx(from_dx());
     in_cx(from_dx());
     in_bx(from_bx() >> 16);

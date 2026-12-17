@@ -1,5 +1,7 @@
 # Current C restoration status
 
+The [heap resize path](../src/runtime/near_heap_resize.c) now computes the backing address and page rounding in C, removing eight inline bytes. The full build and 499 fixtures pass.
+
 The [heap rounding helper](../src/runtime/heap_request_rounding.c) now masks and clears the size bytes in C, removing 11 inline bytes. The full build and 499 fixtures pass.
 
 The [format converter](../src/runtime/format_value.c) now initializes and advances length scans in C, removing eight inline bytes. The full build and 499 fixtures pass.
@@ -186,12 +188,12 @@ The [additional field readers](../src/runtime/extended_fields.c) supply 127 more
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 335,539 | 80.923% |
+| Compiler-generated instructions | 335,547 | 80.925% |
 | Compiler tables and alignment | 2,607 | 0.629% |
-| Inline assembly in C objects | 18,648 | 4.497% |
+| Inline assembly in C objects | 18,640 | 4.495% |
 | Standalone assembly, tables and alignment | 53,437 | 12.888% |
 | Unattributed code | 4,408 | 1.063% |
-| **Known assembly including inline assembly** | 72,085 | 17.385% |
+| **Known assembly including inline assembly** | 72,077 | 17.383% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.
