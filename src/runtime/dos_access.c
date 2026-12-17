@@ -14,16 +14,20 @@ extern void save_access_registers(void);
 
 /* DOS 43h returns the attribute word in CX and sets carry on error. */
 extern void dos_get_attributes(void);
-#pragma aux dos_get_attributes = "xor eax,eax" "mov ah,43h" "int 21h" "db 72h, 0fh" /* marker-rel8 +3,+4 */ modify exact [eax ecx];
+#pragma aux dos_get_attributes = "xor eax,eax" "mov ah,43h" "int 21h" "db 72h, 0fh" /* marker-rel8 +4,+5 */ modify exact [eax ecx];
 
 extern void check_write_mode(void);
-#pragma aux check_write_mode = "test bl,2" "db 74h, 0ah" /* marker-rel8 +2,+3 */ modify exact [];
+#pragma aux check_write_mode = "test bl,2" "db 74h, 0ah" /* marker-rel8 +3,+4 */ modify exact [];
 
 extern void check_readonly(void);
-#pragma aux check_readonly = "test cl,1" "db 74h, 05h" /* marker-rel8 +1,+2 */ modify exact [];
+#pragma aux check_readonly = "test cl,1" "db 74h, 05h" /* marker-rel8 +2,+3 */ modify exact [];
 
+extern unsigned char access_ah(unsigned char);
+#pragma aux access_ah = "" parm [ah] value [ah] modify exact [];
+extern void access_carry(void);
+#pragma aux access_carry = "stc" modify exact [];
 extern void deny_access(void);
-#pragma aux deny_access = "mov al,0" "mov ah,6" "stc" modify exact [eax];
+#pragma aux deny_access = "mov al,0" modify exact [eax];
 
 extern void translate_carry(void);
 #pragma aux translate_carry = "sbb ecx,ecx" "mov cx,ax" modify exact [ecx];
@@ -56,6 +60,8 @@ void access(void)
     check_write_mode();
     check_readonly();
     deny_access();
+    access_ah(6);
+    access_carry();
 }
 
 /* Conservative clobbers keep the compiler from coalescing the result copies. */
