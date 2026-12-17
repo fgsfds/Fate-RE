@@ -38,10 +38,14 @@ extern void scan_byte(unsigned char);
 extern void scan_haystack_end(void);
 #pragma aux scan_haystack_end = FIND_BYTE \
     "mov [esp],edi" modify exact [eax ecx edx edi];
-extern void measure_needle(void);
-#pragma aux measure_needle = "push es" 0x8c 0xd8 0x8e 0xc0 \
-    "sub ecx,ecx" "dec ecx" "xor eax,eax" "repne scasb" "not ecx" "dec ecx" "pop es" \
-    "mov ebp,ecx" modify exact [eax ecx edi];
+extern unsigned strlen(const char *);
+#pragma intrinsic(strlen)
+extern void begin_needle_scan(void);
+#pragma aux begin_needle_scan = "push es" 0x8c 0xd8 0x8e 0xc0 modify exact [];
+extern void finish_needle_scan(void);
+#pragma aux finish_needle_scan = "pop es" "mov ebp,ecx" modify exact [];
+extern const char *scan_position(void);
+#pragma aux scan_position = value [edi] modify exact [];
 extern char *haystack_end(void);
 #pragma aux haystack_end = "mov ecx,[esp]" value [ecx] modify exact [ecx];
 extern int needle_length(void);
@@ -49,8 +53,6 @@ extern int needle_length(void);
 extern const char *find_candidate(void);
 #pragma aux find_candidate = FIND_BYTE \
     "mov edx,edi" value [edi] modify exact [eax ecx edx edi];
-extern const char *scan_position(void);
-#pragma aux scan_position = value [edi] modify exact [];
 extern int compare_candidate(void);
 #pragma aux compare_candidate = "push es" \
     0x8c 0xd8 0x8e 0xc0 "xor eax,eax" "repe cmpsb" 0x74 0x05 \
@@ -86,7 +88,9 @@ single_result_path:
     scan_byte(0);
     scan_haystack_end();
     scan_at(pattern());
-    measure_needle();
+    begin_needle_scan();
+    scan_count((int)strlen(scan_position()));
+    finish_needle_scan();
     for (;;) {
         if (haystack_end() - current_haystack() < needle_length())
             break;
