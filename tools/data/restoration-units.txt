@@ -1202,3 +1202,4 @@ runtime/x87_initial_state x87state
 runtime/crt_init_records crtinitr
 runtime/stream_initial_state strmdefs
 runtime/classify_x87 x87class
+runtime/round_single_model rndmodel

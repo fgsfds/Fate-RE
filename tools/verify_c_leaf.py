@@ -34959,3 +34959,12 @@ LEAF_CONTEXT_FIXUPS['classify_'] = {}
 # Both rounding paths store the explicit bit and increment the exponent.
 LEAVES['round_single_overflow_store_'] = (0x8d5a7, 11)
 LEAF_CODE_SLICES['round_single_overflow_store_'] = ('round_double_overflow_mask', 0, 11, 14)
+
+LEAF_CONTEXT_SHA256['round_model_'] = 'f768397f44121be36604ba2a7ce53939503d983ceb0a0d22cfa8c6fcaa593df7'
+LEAF_CONTEXT_FIXUPS['round_model_'] = {}
+for _symbol, _raw, _lo, _hi in (
+    ('round_single_mask_setup_', 0x8d588, 0, 8),
+    ('round_single_increment_', 0x8d59e, 0x1a, 0x21),
+):
+    LEAVES[_symbol] = (_raw, _hi - _lo)
+    LEAF_CODE_SLICES[_symbol] = ('round_model_', _lo, _hi, 59)

@@ -511,3 +511,4 @@ check_near_malloc {exe} {build}/nearmal.obj | nearmal
 check_cga_two_bit {exe} {build}/cgatwo.obj | cgatwo
 check_graphics_span {exe} {build}/gspan.obj | gspan
 check_x87_classify {exe} {build} | x87class
+check_round_single_model {exe} {build} | rndmodel
