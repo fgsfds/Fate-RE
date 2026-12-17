@@ -1250,5 +1250,3840 @@
         7
       ]
     ]
+  },
+  {
+    "name": "write",
+    "member_offset": 149360,
+    "member_size": 832,
+    "sha256": "e4cc8303ae697f7d06f0651a7fcac12dbe213dcbb56b5e417f355c45712ac846",
+    "address": 404119,
+    "size": 465,
+    "publics": [
+      [
+        1,
+        0,
+        "write_"
+      ]
+    ],
+    "fixups": [
+      {
+        "site": 13,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          1
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 350083
+      },
+      {
+        "site": 32,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          2
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 345742
+      },
+      {
+        "site": 103,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          3
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 349981
+      },
+      {
+        "site": 159,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          2
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 345742
+      },
+      {
+        "site": 172,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          4
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 356358
+      },
+      {
+        "site": 186,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          5
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 356425
+      },
+      {
+        "site": 304,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          2
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 345742
+      },
+      {
+        "site": 444,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          2
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 345742
+      }
+    ],
+    "owners": [
+      [
+        557207,
+        12
+      ],
+      [
+        557224,
+        5
+      ],
+      [
+        557231,
+        2
+      ],
+      [
+        557248,
+        5
+      ],
+      [
+        557255,
+        2
+      ],
+      [
+        557262,
+        13
+      ],
+      [
+        557297,
+        183
+      ],
+      [
+        557490,
+        55
+      ],
+      [
+        557549,
+        6
+      ],
+      [
+        557556,
+        3
+      ],
+      [
+        557561,
+        9
+      ],
+      [
+        557580,
+        40
+      ],
+      [
+        557628,
+        44
+      ]
+    ],
+    "slices": [
+      [
+        0,
+        12
+      ],
+      [
+        17,
+        5
+      ],
+      [
+        24,
+        2
+      ],
+      [
+        41,
+        5
+      ],
+      [
+        48,
+        2
+      ],
+      [
+        55,
+        13
+      ],
+      [
+        90,
+        183
+      ],
+      [
+        283,
+        55
+      ],
+      [
+        342,
+        6
+      ],
+      [
+        349,
+        3
+      ],
+      [
+        354,
+        9
+      ],
+      [
+        373,
+        40
+      ],
+      [
+        421,
+        44
+      ]
+    ]
+  },
+  {
+    "name": "open",
+    "member_offset": 144128,
+    "member_size": 1043,
+    "sha256": "b845fd860eda08512eb8e7a6eafd4373a16469f5aa7ab91e1590aca83ffe1e79",
+    "address": 398184,
+    "size": 590,
+    "publics": [
+      [
+        1,
+        0,
+        "open_"
+      ],
+      [
+        1,
+        36,
+        "sopen_"
+      ],
+      [
+        1,
+        489,
+        "__set_binary_"
+      ]
+    ],
+    "fixups": [
+      {
+        "site": 26,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          1
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 332684
+      },
+      {
+        "site": 128,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          2
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 349939
+      },
+      {
+        "site": 159,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          3
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 345742
+      },
+      {
+        "site": 220,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          4
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 349981
+      },
+      {
+        "site": 274,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          5
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 92848
+      },
+      {
+        "site": 374,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          6
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 350083
+      },
+      {
+        "site": 385,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          2
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 349939
+      },
+      {
+        "site": 459,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          7
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 83037
+      },
+      {
+        "site": 474,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          8
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 350168
+      },
+      {
+        "site": 499,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          6
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 350083
+      },
+      {
+        "site": 512,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          8
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 350168
+      },
+      {
+        "site": 547,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          4
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 349981
+      }
+    ],
+    "owners": [
+      [
+        551308,
+        12
+      ],
+      [
+        551328,
+        4
+      ],
+      [
+        551337,
+        10
+      ],
+      [
+        551364,
+        4
+      ],
+      [
+        551370,
+        2
+      ],
+      [
+        551374,
+        9
+      ],
+      [
+        551386,
+        6
+      ],
+      [
+        551395,
+        2
+      ],
+      [
+        551406,
+        9
+      ],
+      [
+        551440,
+        14
+      ],
+      [
+        551466,
+        8
+      ],
+      [
+        551484,
+        51
+      ],
+      [
+        551577,
+        12
+      ],
+      [
+        551597,
+        15
+      ],
+      [
+        551614,
+        2
+      ],
+      [
+        551624,
+        12
+      ],
+      [
+        551638,
+        5
+      ],
+      [
+        551668,
+        10
+      ],
+      [
+        551681,
+        6
+      ],
+      [
+        551690,
+        6
+      ],
+      [
+        551699,
+        7
+      ],
+      [
+        551711,
+        4
+      ],
+      [
+        551752,
+        9
+      ]
+    ],
+    "slices": [
+      [
+        36,
+        12
+      ],
+      [
+        56,
+        4
+      ],
+      [
+        65,
+        10
+      ],
+      [
+        92,
+        4
+      ],
+      [
+        98,
+        2
+      ],
+      [
+        102,
+        9
+      ],
+      [
+        114,
+        6
+      ],
+      [
+        123,
+        2
+      ],
+      [
+        134,
+        9
+      ],
+      [
+        168,
+        14
+      ],
+      [
+        194,
+        8
+      ],
+      [
+        212,
+        51
+      ],
+      [
+        305,
+        12
+      ],
+      [
+        325,
+        15
+      ],
+      [
+        342,
+        2
+      ],
+      [
+        352,
+        12
+      ],
+      [
+        366,
+        5
+      ],
+      [
+        396,
+        10
+      ],
+      [
+        409,
+        6
+      ],
+      [
+        418,
+        6
+      ],
+      [
+        427,
+        7
+      ],
+      [
+        439,
+        4
+      ],
+      [
+        480,
+        9
+      ]
+    ]
+  },
+  {
+    "name": "read",
+    "member_offset": 146864,
+    "member_size": 590,
+    "sha256": "29a0e4bdb1be5f2572d455b86630aa56828b95885fb4d26c783b8be60253382a",
+    "address": 398839,
+    "size": 275,
+    "publics": [
+      [
+        1,
+        0,
+        "read_"
+      ]
+    ],
+    "fixups": [
+      {
+        "site": 13,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          1
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 350083
+      },
+      {
+        "site": 33,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          2
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 345742
+      },
+      {
+        "site": 95,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          3
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 349981
+      },
+      {
+        "site": 200,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          4
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 333238
+      }
+    ],
+    "owners": [
+      [
+        551927,
+        12
+      ],
+      [
+        551944,
+        6
+      ],
+      [
+        551952,
+        2
+      ],
+      [
+        551969,
+        5
+      ],
+      [
+        551976,
+        2
+      ],
+      [
+        551983,
+        9
+      ],
+      [
+        552002,
+        14
+      ],
+      [
+        552026,
+        22
+      ],
+      [
+        552058,
+        12
+      ],
+      [
+        552075,
+        27
+      ],
+      [
+        552109,
+        4
+      ],
+      [
+        552115,
+        3
+      ],
+      [
+        552125,
+        1
+      ],
+      [
+        552133,
+        2
+      ],
+      [
+        552151,
+        4
+      ],
+      [
+        552157,
+        45
+      ]
+    ],
+    "slices": [
+      [
+        0,
+        12
+      ],
+      [
+        17,
+        6
+      ],
+      [
+        25,
+        2
+      ],
+      [
+        42,
+        5
+      ],
+      [
+        49,
+        2
+      ],
+      [
+        56,
+        9
+      ],
+      [
+        75,
+        14
+      ],
+      [
+        99,
+        22
+      ],
+      [
+        131,
+        12
+      ],
+      [
+        148,
+        27
+      ],
+      [
+        182,
+        4
+      ],
+      [
+        188,
+        3
+      ],
+      [
+        198,
+        1
+      ],
+      [
+        206,
+        2
+      ],
+      [
+        224,
+        4
+      ],
+      [
+        230,
+        45
+      ]
+    ]
+  },
+  {
+    "name": "sbrk386",
+    "member_offset": 137840,
+    "member_size": 804,
+    "sha256": "9dd1045ac1b2e4a021f4e6102aa4b7c33a902bd69880a2fb03a661c487121ec6",
+    "address": 438121,
+    "size": 385,
+    "publics": [
+      [
+        1,
+        0,
+        "sbrk_"
+      ],
+      [
+        1,
+        191,
+        "__brk_"
+      ]
+    ],
+    "fixups": [
+      {
+        "site": 9,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          1
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 83098
+      },
+      {
+        "site": 18,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          2
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 83099
+      },
+      {
+        "site": 27,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          1
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 83098
+      },
+      {
+        "site": 51,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          1
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 83098
+      },
+      {
+        "site": 120,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          3
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 358921
+      },
+      {
+        "site": 133,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          3
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 358921
+      },
+      {
+        "site": 169,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          4
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 83052
+      },
+      {
+        "site": 174,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          4
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 83052
+      },
+      {
+        "site": 181,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          5
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 372776
+      },
+      {
+        "site": 201,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          6
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 83072
+      },
+      {
+        "site": 209,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          1
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 83098
+      },
+      {
+        "site": 295,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          3
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 358921
+      },
+      {
+        "site": 335,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          1
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 83098
+      },
+      {
+        "site": 346,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          2
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 83099
+      },
+      {
+        "site": 365,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          4
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 83052
+      },
+      {
+        "site": 371,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          4
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 83052
+      }
+    ],
+    "owners": [
+      [
+        591251,
+        2
+      ],
+      [
+        591259,
+        12
+      ],
+      [
+        591309,
+        2
+      ],
+      [
+        591357,
+        2
+      ],
+      [
+        591406,
+        69
+      ],
+      [
+        591483,
+        10
+      ],
+      [
+        591501,
+        2
+      ],
+      [
+        591519,
+        2
+      ],
+      [
+        591568,
+        2
+      ],
+      [
+        591584,
+        10
+      ]
+    ],
+    "slices": [
+      [
+        42,
+        2
+      ],
+      [
+        50,
+        12
+      ],
+      [
+        100,
+        2
+      ],
+      [
+        148,
+        2
+      ],
+      [
+        197,
+        69
+      ],
+      [
+        274,
+        10
+      ],
+      [
+        292,
+        2
+      ],
+      [
+        310,
+        2
+      ],
+      [
+        359,
+        2
+      ],
+      [
+        375,
+        10
+      ]
+    ]
+  },
+  {
+    "name": "nmalloc",
+    "member_offset": 136032,
+    "member_size": 768,
+    "sha256": "e2cfe0294f4c45c41453b246161d557d6b50a9ff255ca8ac5e26caf27af46a9f",
+    "address": 397933,
+    "size": 227,
+    "publics": [
+      [
+        1,
+        0,
+        "_nmalloc_"
+      ],
+      [
+        1,
+        0,
+        "malloc_"
+      ],
+      [
+        4,
+        0,
+        "___nheapbeg"
+      ],
+      [
+        4,
+        4,
+        "___MiniHeapRover"
+      ],
+      [
+        4,
+        8,
+        "___LargestSizeB4MiniHeapRover"
+      ]
+    ],
+    "fixups": [
+      {
+        "site": 33,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          1
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 82360
+      },
+      {
+        "site": 65,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          2
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 82368
+      },
+      {
+        "site": 73,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          3
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 82364
+      },
+      {
+        "site": 83,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          2
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 82368
+      },
+      {
+        "site": 89,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          1
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 82360
+      },
+      {
+        "site": 105,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          3
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 82364
+      },
+      {
+        "site": 120,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          4
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 348062
+      },
+      {
+        "site": 131,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          2
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 82368
+      },
+      {
+        "site": 144,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          2
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 82368
+      },
+      {
+        "site": 164,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          5
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 349493
+      },
+      {
+        "site": 175,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          6
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 349936
+      },
+      {
+        "site": 208,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          7
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 2658789
+      }
+    ],
+    "owners": [
+      [
+        551026,
+        9
+      ],
+      [
+        551044,
+        2
+      ],
+      [
+        551048,
+        10
+      ],
+      [
+        551065,
+        7
+      ],
+      [
+        551090,
+        2
+      ],
+      [
+        551100,
+        2
+      ],
+      [
+        551114,
+        6
+      ],
+      [
+        551149,
+        2
+      ],
+      [
+        551174,
+        8
+      ],
+      [
+        551184,
+        5
+      ],
+      [
+        551191,
+        2
+      ],
+      [
+        551195,
+        5
+      ],
+      [
+        551202,
+        21
+      ],
+      [
+        551233,
+        15
+      ]
+    ],
+    "slices": [
+      [
+        5,
+        9
+      ],
+      [
+        23,
+        2
+      ],
+      [
+        27,
+        10
+      ],
+      [
+        44,
+        7
+      ],
+      [
+        69,
+        2
+      ],
+      [
+        79,
+        2
+      ],
+      [
+        93,
+        6
+      ],
+      [
+        128,
+        2
+      ],
+      [
+        153,
+        8
+      ],
+      [
+        163,
+        5
+      ],
+      [
+        170,
+        2
+      ],
+      [
+        174,
+        5
+      ],
+      [
+        181,
+        21
+      ],
+      [
+        212,
+        15
+      ]
+    ]
+  },
+  {
+    "name": "__stos",
+    "member_offset": 32800,
+    "member_size": 286,
+    "sha256": "f7b5ec05fc52045837fa915da088a122f67d580d057c3d7f9b02cce834c0580f",
+    "address": 404960,
+    "size": 163,
+    "publics": [
+      [
+        1,
+        0,
+        "__STOSB"
+      ],
+      [
+        1,
+        55,
+        "__STOSD"
+      ]
+    ],
+    "fixups": [],
+    "owners": [
+      [
+        558048,
+        6
+      ],
+      [
+        558056,
+        2
+      ],
+      [
+        558061,
+        7
+      ],
+      [
+        558076,
+        6
+      ],
+      [
+        558084,
+        9
+      ],
+      [
+        558097,
+        6
+      ],
+      [
+        558103,
+        4
+      ],
+      [
+        558109,
+        2
+      ],
+      [
+        558113,
+        3
+      ],
+      [
+        558117,
+        11
+      ],
+      [
+        558140,
+        5
+      ],
+      [
+        558158,
+        11
+      ],
+      [
+        558180,
+        9
+      ],
+      [
+        558191,
+        3
+      ],
+      [
+        558195,
+        2
+      ],
+      [
+        558199,
+        3
+      ],
+      [
+        558203,
+        2
+      ],
+      [
+        558207,
+        3
+      ]
+    ],
+    "slices": [
+      [
+        0,
+        6
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        13,
+        7
+      ],
+      [
+        28,
+        6
+      ],
+      [
+        36,
+        9
+      ],
+      [
+        49,
+        10
+      ],
+      [
+        61,
+        2
+      ],
+      [
+        65,
+        3
+      ],
+      [
+        69,
+        11
+      ],
+      [
+        92,
+        5
+      ],
+      [
+        110,
+        11
+      ],
+      [
+        132,
+        9
+      ],
+      [
+        143,
+        3
+      ],
+      [
+        147,
+        2
+      ],
+      [
+        151,
+        3
+      ],
+      [
+        155,
+        2
+      ],
+      [
+        159,
+        3
+      ]
+    ]
+  },
+  {
+    "name": "fmemmove",
+    "member_offset": 116608,
+    "member_size": 330,
+    "sha256": "b3656b78b62d16182819fa0823e81c9e70e4ab8c0cad880d0c3e75b31087b076",
+    "address": 405710,
+    "size": 98,
+    "publics": [
+      [
+        1,
+        0,
+        "_fmemmove_"
+      ]
+    ],
+    "fixups": [],
+    "owners": [
+      [
+        558800,
+        91
+      ]
+    ],
+    "slices": [
+      [
+        2,
+        91
+      ]
+    ]
+  },
+  {
+    "name": "initargv",
+    "member_offset": 94704,
+    "member_size": 871,
+    "sha256": "bc7b4f0378e60677fedb29cb6df0409c89b92a1524bcae56af8a3227e4822a56",
+    "address": 406549,
+    "size": 422,
+    "publics": [
+      [
+        1,
+        0,
+        "__Init_Argv_"
+      ]
+    ],
+    "fixups": [
+      {
+        "site": 12,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          1
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 83056
+      },
+      {
+        "site": 19,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          2
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 341202
+      },
+      {
+        "site": 31,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          1
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 83056
+      },
+      {
+        "site": 53,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          3
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 332397
+      },
+      {
+        "site": 65,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          1
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 83056
+      },
+      {
+        "site": 74,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          4
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 82336
+      },
+      {
+        "site": 102,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          4
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 82336
+      },
+      {
+        "site": 107,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          5
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 83060
+      },
+      {
+        "site": 127,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          2
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 341202
+      },
+      {
+        "site": 133,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          4
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 82336
+      },
+      {
+        "site": 141,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          6
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 82332
+      },
+      {
+        "site": 154,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          4
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 82336
+      },
+      {
+        "site": 159,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          6
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 82332
+      },
+      {
+        "site": 164,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          4
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 82336
+      },
+      {
+        "site": 170,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          7
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 2658892
+      },
+      {
+        "site": 175,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          8
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 2658896
+      }
+    ],
+    "owners": [
+      [
+        559643,
+        5
+      ],
+      [
+        559660,
+        6
+      ],
+      [
+        559672,
+        2
+      ],
+      [
+        559680,
+        4
+      ],
+      [
+        559694,
+        2
+      ],
+      [
+        559698,
+        8
+      ],
+      [
+        559708,
+        2
+      ],
+      [
+        559737,
+        6
+      ],
+      [
+        559748,
+        15
+      ],
+      [
+        559768,
+        22
+      ],
+      [
+        559805,
+        6
+      ],
+      [
+        559816,
+        3
+      ]
+    ],
+    "slices": [
+      [
+        6,
+        5
+      ],
+      [
+        23,
+        6
+      ],
+      [
+        35,
+        2
+      ],
+      [
+        43,
+        4
+      ],
+      [
+        57,
+        2
+      ],
+      [
+        61,
+        8
+      ],
+      [
+        71,
+        2
+      ],
+      [
+        100,
+        6
+      ],
+      [
+        111,
+        15
+      ],
+      [
+        131,
+        22
+      ],
+      [
+        168,
+        6
+      ],
+      [
+        179,
+        3
+      ]
+    ]
+  },
+  {
+    "name": "chk8087",
+    "member_offset": 91216,
+    "member_size": 628,
+    "sha256": "4d62fd4dd47ef9e899ac18da60e76411c504234d416ee99547ee75faff615c1e",
+    "address": 411127,
+    "size": 132,
+    "publics": [
+      [
+        1,
+        9,
+        "__init_8087_"
+      ],
+      [
+        1,
+        58,
+        "_fpreset_"
+      ],
+      [
+        1,
+        68,
+        "__chk8087_"
+      ]
+    ],
+    "fixups": [
+      {
+        "site": 13,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          1
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 82345
+      },
+      {
+        "site": 21,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          2
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 345591
+      },
+      {
+        "site": 26,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          3
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 345596
+      },
+      {
+        "site": 32,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          4
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 95240
+      },
+      {
+        "site": 38,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          5
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 95244
+      },
+      {
+        "site": 46,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          6
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 95376
+      },
+      {
+        "site": 51,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          7
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 372110
+      },
+      {
+        "site": 60,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          1
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 82345
+      },
+      {
+        "site": 71,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          8
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 82344
+      },
+      {
+        "site": 81,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          1
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 82345
+      },
+      {
+        "site": 103,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          9
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 345600
+      },
+      {
+        "site": 111,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          10
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 83096
+      },
+      {
+        "site": 120,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          8
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 82344
+      },
+      {
+        "site": 126,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          1
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 82345
+      }
+    ],
+    "owners": [
+      [
+        564283,
+        64
+      ]
+    ],
+    "slices": [
+      [
+        68,
+        64
+      ]
+    ]
+  },
+  {
+    "name": "memalloc",
+    "member_offset": 130336,
+    "member_size": 569,
+    "sha256": "302835931d5ae55137f42c159c72976467d72b3e451dcb2dda65f9b8c2fd461d",
+    "address": 413598,
+    "size": 435,
+    "publics": [
+      [
+        1,
+        0,
+        "__MemAllocator"
+      ],
+      [
+        1,
+        168,
+        "__MemFree"
+      ]
+    ],
+    "fixups": [],
+    "owners": [
+      [
+        566686,
+        10
+      ],
+      [
+        566765,
+        4
+      ],
+      [
+        566844,
+        10
+      ],
+      [
+        566854,
+        10
+      ],
+      [
+        566958,
+        2
+      ],
+      [
+        566974,
+        13
+      ],
+      [
+        567116,
+        5
+      ]
+    ],
+    "slices": [
+      [
+        0,
+        10
+      ],
+      [
+        79,
+        4
+      ],
+      [
+        158,
+        20
+      ],
+      [
+        272,
+        2
+      ],
+      [
+        288,
+        13
+      ],
+      [
+        430,
+        5
+      ]
+    ]
+  },
+  {
+    "name": "fdfs386",
+    "member_offset": 30544,
+    "member_size": 188,
+    "sha256": "294ab28d4742dc141b47f234e4d8342d2e271cfd72e001c4e4e25b5354e4f8b0",
+    "address": 474314,
+    "size": 76,
+    "publics": [
+      [
+        1,
+        0,
+        "__FDFS"
+      ]
+    ],
+    "fixups": [],
+    "owners": [
+      [
+        627402,
+        1
+      ],
+      [
+        627409,
+        10
+      ],
+      [
+        627424,
+        5
+      ],
+      [
+        627435,
+        2
+      ],
+      [
+        627443,
+        35
+      ]
+    ],
+    "slices": [
+      [
+        0,
+        1
+      ],
+      [
+        7,
+        10
+      ],
+      [
+        22,
+        5
+      ],
+      [
+        33,
+        2
+      ],
+      [
+        41,
+        35
+      ]
+    ]
+  },
+  {
+    "name": "stk386",
+    "member_offset": 11984,
+    "member_size": 440,
+    "sha256": "0591b0d90c52bd739849b2704bc56426d6881926d7f6ce8789ac48cef099cef1",
+    "address": 421904,
+    "size": 72,
+    "publics": [
+      [
+        1,
+        27,
+        "__STK"
+      ],
+      [
+        1,
+        8,
+        "__CHK"
+      ],
+      [
+        1,
+        24,
+        "__GRO"
+      ],
+      [
+        1,
+        57,
+        "__STKOVERFLOW_"
+      ]
+    ],
+    "fixups": [
+      {
+        "site": 3,
+        "relative": false,
+        "frame": [
+          1,
+          1
+        ],
+        "target": [
+          0,
+          2
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 93264
+      },
+      {
+        "site": 37,
+        "relative": false,
+        "frame": [
+          1,
+          1
+        ],
+        "target": [
+          2,
+          2
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 83068
+      },
+      {
+        "site": 50,
+        "relative": false,
+        "frame": [
+          1,
+          1
+        ],
+        "target": [
+          0,
+          2
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 93264
+      },
+      {
+        "site": 58,
+        "relative": false,
+        "frame": [
+          1,
+          1
+        ],
+        "target": [
+          0,
+          2
+        ],
+        "displacement": 0,
+        "original": 2,
+        "object": 2,
+        "offset": 93266
+      },
+      {
+        "site": 68,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          1
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 386716
+      }
+    ],
+    "owners": [
+      [
+        574992,
+        8
+      ],
+      [
+        575000,
+        16
+      ],
+      [
+        575019,
+        6
+      ],
+      [
+        575033,
+        6
+      ],
+      [
+        575046,
+        3
+      ]
+    ],
+    "slices": [
+      [
+        0,
+        24
+      ],
+      [
+        27,
+        6
+      ],
+      [
+        41,
+        6
+      ],
+      [
+        54,
+        3
+      ]
+    ]
+  },
+  {
+    "name": "grownear",
+    "member_offset": 576,
+    "member_size": 2484,
+    "sha256": "52e52e8e98a530bbb2dbd236c363050836984199e9106134db0240c4ff0d8c7a",
+    "address": 414033,
+    "size": 1439,
+    "publics": [
+      [
+        1,
+        63,
+        "__FreeDPMIBlocks_"
+      ],
+      [
+        1,
+        157,
+        "__ReAllocDPMIBlock_"
+      ],
+      [
+        1,
+        532,
+        "__LastFree_"
+      ],
+      [
+        1,
+        996,
+        "__ExpandDGROUP_"
+      ]
+    ],
+    "fixups": [
+      {
+        "site": 4,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          1
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 82364
+      },
+      {
+        "site": 17,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          1
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 82364
+      },
+      {
+        "site": 23,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          2
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 82360
+      },
+      {
+        "site": 36,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          2
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 82360
+      },
+      {
+        "site": 70,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          2
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 82360
+      },
+      {
+        "site": 105,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          3
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 348497
+      },
+      {
+        "site": 167,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          4
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 348560
+      },
+      {
+        "site": 173,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          2
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 82360
+      },
+      {
+        "site": 214,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          3
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 348497
+      },
+      {
+        "site": 322,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          5
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 348913
+      },
+      {
+        "site": 380,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          6
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 333578
+      },
+      {
+        "site": 421,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          2
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 82360
+      },
+      {
+        "site": 459,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          2
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 82360
+      },
+      {
+        "site": 536,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          2
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 82360
+      },
+      {
+        "site": 553,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          7
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 83098
+      },
+      {
+        "site": 572,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          8
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 83100
+      },
+      {
+        "site": 588,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          9
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 83052
+      },
+      {
+        "site": 594,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          9
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 83052
+      },
+      {
+        "site": 617,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          4
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 348560
+      },
+      {
+        "site": 691,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          10
+        ],
+        "displacement": 0,
+        "original": 2,
+        "object": 2,
+        "offset": 2659038
+      },
+      {
+        "site": 701,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          10
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 2659036
+      },
+      {
+        "site": 720,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          10
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 2659036
+      },
+      {
+        "site": 829,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          11
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 95380
+      },
+      {
+        "site": 842,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          9
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 83052
+      },
+      {
+        "site": 852,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          12
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 349817
+      },
+      {
+        "site": 862,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          7
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 83098
+      },
+      {
+        "site": 873,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          13
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 349107
+      },
+      {
+        "site": 949,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          5
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 348913
+      },
+      {
+        "site": 982,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          6
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 333578
+      },
+      {
+        "site": 1004,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          7
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 83098
+      },
+      {
+        "site": 1013,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          14
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 83099
+      },
+      {
+        "site": 1022,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          7
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 83098
+      },
+      {
+        "site": 1033,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          15
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 349318
+      },
+      {
+        "site": 1044,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          11
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 95380
+      },
+      {
+        "site": 1060,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          9
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 83052
+      },
+      {
+        "site": 1070,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          12
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 349817
+      },
+      {
+        "site": 1084,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          7
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 83098
+      },
+      {
+        "site": 1100,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          8
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 83100
+      },
+      {
+        "site": 1116,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          9
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 83052
+      },
+      {
+        "site": 1125,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          9
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 83052
+      },
+      {
+        "site": 1143,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          16
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 372776
+      },
+      {
+        "site": 1177,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          2
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 82360
+      },
+      {
+        "site": 1270,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          5
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 348913
+      },
+      {
+        "site": 1302,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          6
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 333578
+      },
+      {
+        "site": 1345,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          7
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 83098
+      },
+      {
+        "site": 1354,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          14
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 83099
+      },
+      {
+        "site": 1363,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          7
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 83098
+      },
+      {
+        "site": 1376,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          17
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 349029
+      },
+      {
+        "site": 1393,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          18
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 95384
+      }
+    ],
+    "owners": [
+      [
+        568117,
+        6
+      ],
+      [
+        568371,
+        10
+      ],
+      [
+        568384,
+        4
+      ],
+      [
+        568432,
+        9
+      ]
+    ],
+    "slices": [
+      [
+        996,
+        6
+      ],
+      [
+        1250,
+        10
+      ],
+      [
+        1263,
+        4
+      ],
+      [
+        1311,
+        9
+      ]
+    ]
+  },
+  {
+    "name": "setenvp",
+    "member_offset": 158608,
+    "member_size": 574,
+    "sha256": "6ef0aa62ab28bd9e43342ff5dbdb858858d81f8b0b5024f1852a780d9968d6fc",
+    "address": 452281,
+    "size": 212,
+    "publics": [
+      [
+        1,
+        0,
+        "__setenvp_"
+      ]
+    ],
+    "fixups": [
+      {
+        "site": 10,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          1
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 95192
+      },
+      {
+        "site": 23,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          2
+        ],
+        "displacement": 0,
+        "original": 4,
+        "object": 2,
+        "offset": 83105
+      },
+      {
+        "site": 35,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          2
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 83101
+      },
+      {
+        "site": 77,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          3
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 332397
+      },
+      {
+        "site": 104,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          3
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 332397
+      },
+      {
+        "site": 113,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          1
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 95192
+      },
+      {
+        "site": 135,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          1
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 95192
+      },
+      {
+        "site": 161,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          1
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 95192
+      },
+      {
+        "site": 181,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          4
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 2,
+        "offset": 95196
+      },
+      {
+        "site": 190,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          5
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 332624
+      },
+      {
+        "site": 199,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          6
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 333578
+      }
+    ],
+    "owners": [
+      [
+        605369,
+        27
+      ]
+    ],
+    "slices": [
+      [
+        0,
+        27
+      ]
+    ]
+  },
+  {
+    "name": "strcat",
+    "member_offset": 54928,
+    "member_size": 282,
+    "sha256": "23423d2cb2e7d60965d8eaa88eb80b36a37c3607a9dcd9b4b294d2dcf6566dbc",
+    "address": 393763,
+    "size": 55,
+    "publics": [
+      [
+        1,
+        0,
+        "strcat_"
+      ]
+    ],
+    "fixups": [],
+    "owners": [
+      [
+        546854,
+        7
+      ],
+      [
+        546876,
+        6
+      ],
+      [
+        546896,
+        2
+      ],
+      [
+        546899,
+        1
+      ]
+    ],
+    "slices": [
+      [
+        3,
+        7
+      ],
+      [
+        25,
+        6
+      ],
+      [
+        45,
+        2
+      ],
+      [
+        48,
+        1
+      ]
+    ]
+  },
+  {
+    "name": "strcpy",
+    "member_offset": 55744,
+    "member_size": 258,
+    "sha256": "2a659a4271e2678d571f071a5b8e6221fd511d1eba5f55d349e8f1dda0136db2",
+    "address": 394035,
+    "size": 31,
+    "publics": [
+      [
+        1,
+        0,
+        "strcpy_"
+      ]
+    ],
+    "fixups": [],
+    "owners": [
+      [
+        547151,
+        3
+      ]
+    ],
+    "slices": [
+      [
+        28,
+        3
+      ]
+    ]
   }
 ]

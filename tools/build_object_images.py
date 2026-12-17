@@ -193,7 +193,7 @@ def data_images(objects, binaries, library):
 def build(objects, binaries, library, runtime_library=None):
     code = code_images(objects, binaries)
     if runtime_library is not None:
-        from historical_crt import bind_members, inventory, RAW_BIAS
+        from historical_crt import bind_members, inventory, selected_ranges, RAW_BIAS
         members = bind_members(runtime_library)
         assembly = read_inventory('matching-assembly')
         ranges = []
@@ -205,7 +205,13 @@ def build(objects, binaries, library, runtime_library=None):
                             and int(r['raw_offset'], 16) + r['bytes'] > start)
             if owners != member['owners']:
                 raise ValueError(f"Runtime source ownership changed: {member['name']}")
-            ranges.append((start, end))
+            for offset, size in selected_ranges(member):
+                first, last = start + offset, start + offset + size
+                covered = sum(max(0, min(last, pos + length) - max(first, pos))
+                              for pos, length in owners)
+                if covered != size or any(first < stop and last > begin for begin, stop in ranges):
+                    raise ValueError(f"Invalid runtime ownership: {member['name']}")
+                ranges.append((first, last))
         code = (*code_images(objects, binaries, exclude_ranges=ranges), *members)
     return (place(code, CODE_RAW, CODE_SIZE),
             place(data_images(objects, binaries, library), DATA_RAW, DATA_SIZE))

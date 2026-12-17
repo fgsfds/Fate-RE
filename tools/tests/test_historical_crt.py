@@ -11,27 +11,30 @@ from build_object_images import remaining_slices, read_inventory
 class HistoricalRuntime(TestCase):
     def test_inventory_ownership_and_totals(self):
         rows = crt.inventory()
-        self.assertEqual(sum(r['size'] for r in rows), 2263)
-        self.assertEqual(len({r['name'] for r in rows}), 5)
+        self.assertEqual(sum(n for r in rows for _, n in crt.selected_ranges(r)), 3791)
+        self.assertEqual(len(rows), 21)
         assembly = read_inventory('matching-assembly')
         intervals = []
         for row in rows:
             start = row['address'] + crt.RAW_BIAS
             end = start + row['size']
-            intervals.append((start, end))
             owners = sorted([int(r['raw_offset'], 16), r['bytes']] for r in assembly
                             if int(r['raw_offset'], 16) < end
                             and int(r['raw_offset'], 16) + r['bytes'] > start)
             self.assertEqual(owners, row['owners'])
-            cursor = start
-            for offset, size in owners:
-                self.assertLessEqual(offset, cursor)
-                self.assertGreater(offset + size, cursor)
-                cursor = min(end, offset + size)
-            self.assertEqual(cursor, end)
+            for relative, size in crt.selected_ranges(row):
+                first, last = start + relative, start + relative + size
+                intervals.append((first, last))
+                self.assertEqual(sum(max(0, min(last, offset + length) - max(first, offset))
+                                     for offset, length in owners), size)
         ordered = sorted(intervals)
         self.assertTrue(all(a[1] <= b[0] for a, b in zip(ordered, ordered[1:])))
         self.assertEqual(crt.report()['source_credit_bytes'], 0)
+
+    def test_invalid_selections(self):
+        for slices in ([], [[-1, 2]], [[0, 0]], [[1, 8]], [[0, 4], [3, 2]]):
+            with self.assertRaises(ValueError):
+                crt.selected_ranges(dict(name='test', size=8, slices=slices))
 
     def test_partial_and_overlapping_replacements(self):
         self.assertEqual(list(remaining_slices(10, b'abcdefghij', [(8, 12), (11, 15), (18, 25)])),

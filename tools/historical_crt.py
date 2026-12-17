@@ -24,6 +24,19 @@ def inventory():
     return json.loads((Path(__file__).parent / 'data/historical-crt-bindings.json').read_text(encoding='utf-8'))
 
 
+def selected_ranges(row):
+    """Return the disjoint member-relative ranges assigned to the library."""
+    ranges = row.get('slices', [[0, row['size']]])
+    end = 0
+    for start, length in ranges:
+        if start < end or length <= 0 or start + length > row['size']:
+            raise ValueError(f"Invalid runtime slice: {row['name']}")
+        end = start + length
+    if not ranges:
+        raise ValueError('Empty runtime selection')
+    return ranges
+
+
 def bind_members(library):
     if sha(library) != LIB_SHA256:
         raise ValueError('Expected the pinned Watcom 10.0a DOS CLIB3R.LIB')
@@ -52,15 +65,17 @@ def bind_members(library):
             if f.relative:
                 value -= row['address'] - CODE_BASE + f.offset + 4
             struct.pack_into('<I', code, f.offset, value & 0xffffffff)
-        result.append((row['address'] + RAW_BIAS, bytes(code)))
+        for start, length in selected_ranges(row):
+            result.append((row['address'] + RAW_BIAS + start, bytes(code[start:start + length])))
     return result
 
 
 def report():
     rows = inventory()
     return dict(library='Watcom 10.0a DOS CLIB3R.LIB', library_sha256=LIB_SHA256,
-                code_bytes=sum(r['size'] for r in rows), source_credit_bytes=0,
+                code_bytes=sum(n for r in rows for _, n in selected_ranges(r)), source_credit_bytes=0,
                 companion_segments='existing source owners',
                 members=[dict(name=r['name'], sha256=r['sha256'],
-                              raw_offset=hex(r['address'] + RAW_BIAS), code_bytes=r['size'],
+                              raw_offset=hex(r['address'] + RAW_BIAS),
+                              code_bytes=sum(n for _, n in selected_ranges(r)), member_code_bytes=r['size'],
                               fixups=len(r['fixups'])) for r in rows])

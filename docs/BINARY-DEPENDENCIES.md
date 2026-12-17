@@ -721,30 +721,61 @@ floating-point helpers present in multiple archives.
 
 ## Optional historical CRT build
 
-The pinned Watcom 10.0a DOS `CLIB3R.LIB` supplies five complete CODE
-segments in the optional build. The [binding inventory](../tools/data/historical-crt-bindings.json)
-records member hashes, public offsets, original fixups and the replaced
-assembly owners. The [binder](../tools/historical_crt.py) checks these
-records against the authentic local archive. Companion segments retain their
-existing source owners. The executable hash remains the acceptance gate.
+The pinned Watcom 10.0a DOS `CLIB3R.LIB` supplies 3,791 bytes in the
+optional build. Each complete CODE segment is checked against the reference
+during research. Only ranges previously owned by assembly are selected.
+Existing C and companion DATA owners remain in place.
 
-| Member | CODE bytes |
+The [binding inventory](../tools/data/historical-crt-bindings.json) records
+member hashes, public offsets, fixups, selected ranges and assembly owners.
+The [binder](../tools/historical_crt.py) checks the authentic local archive
+and its OMF records. The executable hash remains the acceptance gate.
+
+| Member | Selected CODE bytes |
 | --- | ---: |
 | `cstrt386` | 727 |
 | `intxa386` | 990 |
 | `spawn386` | 206 |
 | `hook387` | 291 |
 | `io386` | 49 |
-| Total | 2,263 |
+| `write` | 379 |
+| `open` | 219 |
+| `read` | 170 |
+| `sbrk386` | 113 |
+| `nmalloc` | 96 |
+| `__stos` | 94 |
+| `fmemmove` | 91 |
+| `initargv` | 81 |
+| `chk8087` | 64 |
+| `memalloc` | 54 |
+| `fdfs386` | 53 |
+| `stk386` | 39 |
+| `grownear` | 29 |
+| `setenvp` | 27 |
+| `strcat` | 16 |
+| `strcpy` | 3 |
+| Total | 3,791 |
 
-These bytes are historical library code and earn zero reconstructed C
-credit. The default source build is unchanged. Supply the authorized archive
-locally and keep it outside Git. After compiling the normal source build, run
+The selected bytes earn zero reconstructed C credit. The default source build
+is unchanged. Supply the authorized archive locally and keep it outside Git.
+After compiling the normal source build, run
 
 ```powershell
 python tools/build_fate_exe.py work/restoration-build work/restoration-build/asm tools/inputs/demo/dos-stub.bin work/FATE-LIB.EXE --runtime-library C:/WATCOM100A/LIB386/DOS/CLIB3R.LIB --runtime-report work/runtime-report.json
 ```
 
-The report describes the alternate build only. Its library CODE replaces
-assembly ownership for the listed ranges; it does not change source coverage
-or establish that 10.0a compiled the game.
+The report describes the alternate build only. It does not establish that
+10.0a compiled the game. The current packer uses pinned placement and target
+metadata. A conventional historical link remains a separate milestone.
+
+To regenerate the inventory, use the matching-decomp plugin to survey the
+pinned archive and then verify the placements against the pinned executable.
+Set `$rekit` to the installed plugin's `scripts/rekit.py` and supply local paths.
+
+```powershell
+python $rekit omf-candidates work/reference.exe C:/WATCOM100A/LIB386/DOS/CLIB3R.LIB --companions --segment _TEXT --output work/crt-survey.json
+python tools/research_historical_crt.py work/reference.exe C:/WATCOM100A/LIB386/DOS/CLIB3R.LIB work/crt-survey.json work/crt-bindings.json
+```
+
+The generator checks both input hashes and the complete bound CODE of each
+candidate. Review the generated ownership ranges before updating the inventory.
