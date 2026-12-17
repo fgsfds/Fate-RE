@@ -34,8 +34,7 @@ extern FormatStream *active_stream(void);
 /* Bind the flush argument after restoring the mode byte. */
 extern FormatStream *stream_in_eax(FormatStream *);
 #pragma aux stream_in_eax = parm [eax] value [eax] modify exact [];
-extern FormatStream *stream_argument(void);
-#pragma aux stream_argument = "mov eax,esi" value [eax] modify exact [eax];
+
 extern char *original_buffer(void);
 #pragma aux original_buffer = value [ecx] modify exact [];
 extern unsigned char mode_in_cl(unsigned char);
@@ -117,7 +116,7 @@ int write_stream_format(FormatStream *stream, const char *format, void *args)
     }
 
     callback_in_ecx(stream_format_putc);
-    count_in_edx(format_engine(stream_argument(), original_format(), original_arguments(), current_callback()));
+    count_in_edx(format_engine(stream_in_eax(active_stream()), original_format(), original_arguments(), current_callback()));
     if (mode_changed()) {
         mode_in_ah(active_stream()->flags.bytes.mode);
         mode_in_ah(mode_from_ah() & 0xfa);

@@ -41,10 +41,11 @@ extern char **basename_result(void);
 #pragma aux basename_result = "mov eax,[esp+10h]" value [eax] modify exact [eax];
 extern char **extension_result(void);
 #pragma aux extension_result = "mov eax,[esp+14h]" value [eax] modify exact [eax];
-extern void load_basename_endpoints(void);
-#pragma aux load_basename_endpoints = "mov ebx,ebp" "mov ecx,edi" modify exact [ebx ecx];
-extern void load_extension_endpoints(void);
-#pragma aux load_extension_endpoints = "mov ebx,edi" "mov ecx,esi" modify exact [ebx ecx];
+
+extern void set_start(const char *);
+#pragma aux set_start = "" parm [ebx] modify exact [];
+extern void set_end(const char *);
+#pragma aux set_end = "" parm [ecx] modify exact [];
 extern const char *component_start(void);
 #pragma aux component_start = value [ebx] modify exact [];
 extern const char *component_end(void);
@@ -101,9 +102,11 @@ reset_component:
     if (!extension_start())
         set_extension(scan_position());
     part = basename_result();
-    load_basename_endpoints();
+    set_start(directory_end());
+    set_end(extension_start());
     next = continued_buffer(copy_path_part(part, next, component_start(), component_end()));
-    load_extension_endpoints();
+    set_start(extension_start());
+    set_end(scan_position());
     part = extension_result();
     next = copy_path_part(part, next, component_start(), component_end());
     end_split();
