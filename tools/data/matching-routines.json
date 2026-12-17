@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 14451,
-  "unique_code_bytes": 361194,
+  "routines": 14452,
+  "unique_code_bytes": 361199,
   "le_pointers": 20846,
   "non_routine_code_spans": [
     {
@@ -134958,6 +134958,16 @@
       "raw_offset": "0x8f0d8",
       "loaded_address": "0x69ad8",
       "bytes": 4,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "floor_overflow_",
+      "object": "flrext.obj",
+      "object_sha256": "cbeb916f6590125e9a12a80b8f1c8f2fdf0893cc9fb395c5cbc7a0c6148ac539",
+      "sha256": "f3f787aea5fa47c8b348ab378d54478bb2a039b6be0f7a80a78b21f879b11232",
+      "raw_offset": "0x8f0fa",
+      "loaded_address": "0x69afa",
+      "bytes": 5,
       "le_pointers": 0
     },
     {

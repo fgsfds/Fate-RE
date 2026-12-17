@@ -35124,6 +35124,7 @@ LEAF_CONTEXT_SHA256['floor_extended_'] = '9a8625910e994c3b5f2d30c690225f4f166793
 LEAF_CONTEXT_FIXUPS['floor_extended_'] = {}
 for _symbol, _raw, _lo, _hi in (
     ('floor_save_', 0x8f0d3, 0, 1),
+    ('floor_overflow_', 0x8f0fa, 0x3d, 0x42),
     ('floor_negate_', 0x8f11e, 0x6b, 0x6d),
     ('floor_return_', 0x8f120, 0x74, 0x77),
 ):
