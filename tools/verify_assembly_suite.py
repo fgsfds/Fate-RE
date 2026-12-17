@@ -7506,6 +7506,13 @@ for _start, _end in ((0x61603, 0x61608), (0x6160e, 0x61610), (0x61626, 0x61628),
 _split_assembly_c_slices('double_to_float',
     ((1, 7), (0x11, 0x16), (0x1b, 0x21), (0x23, 0x29)), 'narrowing')
 
+_narrow_row = next(row for row in ROUTINES if row[1] == 'runtime/software_float_arithmetic.asm'
+                   and row[3] <= 0x73cf5 and 0x73d10 <= row[3] + row[4])
+_split_assembly_c_slices(_narrow_row[0],
+    tuple((0x73cca + lo - _narrow_row[3], 0x73cca + hi - _narrow_row[3])
+          for lo, hi in ((0x2b, 0x31), (0x39, 0x3b), (0x3b, 0x3d),
+                         (0x3f, 0x44), (0x44, 0x46))), 'narrow_fields')
+
 _split_assembly_c_slices('floor_extended_to_int32',
                          ((0, 1), (0x4b, 0x4d), (0x4d, 0x50)), 'floor_model')
 

@@ -34961,6 +34961,26 @@ for _symbol, _raw, _lo, _hi in (
     LEAVES[_symbol] = (_raw, _hi - _lo)
     LEAF_CODE_SLICES[_symbol] = ('floor_extended_', _lo, _hi, 119)
 
+# Register-specific operations in the binary64 narrowing helper.
+for _public, _hash in (
+    ('rebase_double_high_', '64f14e7463a9863cb47e2c559bc7e04e7aa3573f8c23f3f9cae7f5987878c3f4'),
+    ('infinity_pattern_', '578b5e3cce4c3626cef35cc51c197ff2e78109b76438c7db8cf824fb8fd9a0af'),
+    ('merge_infinity_sign_', '23b06cf79ed319c33529fc7a75338cda1b768bfb910040017de7a81397929e7f'),
+    ('merge_float_sign_', '2e213dbcbfe817f467cffbf13b555bc71b2e40177a7caee3dbeb609e2a4d5d3c'),
+    ('float_result_', '9dbdd75a2520874388427ea903f2a414435e178f0eb872d390d8b5369b840f91'),
+):
+    LEAF_CONTEXT_SHA256[_public] = _hash
+    LEAF_CONTEXT_FIXUPS[_public] = {}
+for _symbol, _raw, _public, _length, _size in (
+    ('narrow_rebase_', 0x992f5, 'rebase_double_high_', 6, 7),
+    ('narrow_merge_high_', 0x99303, 'merge_float_sign_', 2, 3),
+    ('narrow_result_', 0x99305, 'float_result_', 2, 3),
+    ('narrow_infinity_', 0x99309, 'infinity_pattern_', 5, 6),
+    ('narrow_merge_infinity_', 0x9930e, 'merge_infinity_sign_', 2, 3),
+):
+    LEAVES[_symbol] = (_raw, _length)
+    LEAF_CODE_SLICES[_symbol] = (_public, 0, _length, _size)
+
 # The x87 classification model tests the explicit significand bit in EBX.
 LEAVES['x87_explicit_bit_'] = (0x6a2ea + 0x25600 + 0x7a, 4)
 LEAF_CODE_SLICES['x87_explicit_bit_'] = ('classify_', 0x75, 0x79, 181)

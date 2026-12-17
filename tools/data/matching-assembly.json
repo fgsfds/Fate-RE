@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3797,
-  "unique_code_bytes": 54549,
+  "routines": 3800,
+  "unique_code_bytes": 54532,
   "le_pointers": 1703,
   "non_routine_code_spans": [
     {
@@ -46295,15 +46295,51 @@
       "le_pointers": 0
     },
     {
-      "symbol": "double_to_float_narrowing_retained_suffix",
+      "symbol": "double_to_float_narrowing_retained_suffix_narrow_fields_retained_0",
       "source": "src/runtime/software_float_arithmetic.asm",
       "binary": "software_float_arithmetic.bin",
-      "sha256": "ccd89e2fa19493bbe67f263824f70fa9b2e836074a3d67af4aa3f0abf729c51a",
-      "bytes": 35,
+      "sha256": "d4061cacad72ab06b90fdb435c118fce148051a3eb7a5cc137c53d978ae5fff9",
+      "bytes": 2,
       "raw_offset": "0x992f3",
       "loaded_address": "0x73cf3",
       "public_entry": "0x73cf3",
       "binary_offset": 41,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "double_to_float_narrowing_retained_suffix_narrow_fields_retained_1",
+      "source": "src/runtime/software_float_arithmetic.asm",
+      "binary": "software_float_arithmetic.bin",
+      "sha256": "5f6ec4dea044f5065fdfd02b5600780c6e83b1c5ed45c92cc8d97cb7410c5822",
+      "bytes": 8,
+      "raw_offset": "0x992fb",
+      "loaded_address": "0x73cfb",
+      "public_entry": "0x73cfb",
+      "binary_offset": 49,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "double_to_float_narrowing_retained_suffix_narrow_fields_retained_3",
+      "source": "src/runtime/software_float_arithmetic.asm",
+      "binary": "software_float_arithmetic.bin",
+      "sha256": "0ec6878258e3360694ef14f7cd9293b0e1c888ca7d072c27aebc2a92843a1483",
+      "bytes": 2,
+      "raw_offset": "0x99307",
+      "loaded_address": "0x73d07",
+      "public_entry": "0x73d07",
+      "binary_offset": 61,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "double_to_float_narrowing_retained_suffix_narrow_fields_retained_suffix",
+      "source": "src/runtime/software_float_arithmetic.asm",
+      "binary": "software_float_arithmetic.bin",
+      "sha256": "bf4971bf0f63cfce9d1be16e68147ee1caeb016804600886058ae4c8c4dc0b2d",
+      "bytes": 6,
+      "raw_offset": "0x99310",
+      "loaded_address": "0x73d10",
+      "public_entry": "0x73d10",
+      "binary_offset": 70,
       "le_pointers": 0
     },
     {
