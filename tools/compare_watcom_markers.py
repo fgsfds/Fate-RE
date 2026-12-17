@@ -1,6 +1,7 @@
 """Compare diagnostic marker objects with ordinary Watcom leaf objects."""
 import argparse
 from dataclasses import dataclass
+from bisect import bisect_left, bisect_right
 from functools import lru_cache
 from pathlib import Path
 
@@ -155,12 +156,50 @@ def switch_layout(blob, verified_sizes, expected_offsets=None, *, key_sizes=None
     return tuple(tables)
 
 
+@lru_cache(maxsize=256)
+def object_metadata(blob):
+    """Reuse parsed immutable object snapshots across public measurements.
+
+    Callers must treat the returned segments and publics as read-only.
+    The cache is keyed by full object bytes, including fixups.
+    """
+    segments, publics = read_object(blob)
+    return segments, publics, tuple(read_fixups(blob)), tuple(read_externals(blob))
+
+
+@lru_cache(maxsize=256)
+def object_index(blob):
+    """Index public and relocation offsets for repeated routine lookups."""
+    _, publics, fixups, _ = object_metadata(blob)
+    names, public_offsets, relocations = {}, {}, {}
+    for segment, offset, name in publics:
+        names.setdefault(name, (segment, offset))
+        public_offsets.setdefault(segment, set()).add(offset)
+    for fixup in fixups:
+        relocations.setdefault(fixup.segment, []).append(fixup)
+    public_offsets = {seg: tuple(sorted(values)) for seg, values in public_offsets.items()}
+    relocations = {seg: tuple(sorted(values, key=lambda f: f.offset))
+                   for seg, values in relocations.items()}
+    relocation_offsets = {seg: tuple(f.offset for f in values)
+                          for seg, values in relocations.items()}
+    return names, public_offsets, relocations, relocation_offsets
+
+
+@lru_cache(maxsize=256)
+def cached_flat_groups(blob):
+    return frozenset(flat_frame_groups(blob))
+
+
 @lru_cache(maxsize=512)
 def decode(blob, symbol, marked, tables=()):
-    segments, publics = read_object(blob)
-    segment, start = next((seg, off) for seg, off, name in publics if name == symbol)
-    stop = min((off for seg, off, name in publics if seg == segment and off > start),
-               default=len(segments[segment]['data']))
+    segments, publics, fixups, externals = object_metadata(blob)
+    names, public_offsets, relocations, relocation_offsets = object_index(blob)
+    if symbol not in names:
+        raise StopIteration(symbol)
+    segment, start = names[symbol]
+    offsets = public_offsets[segment]
+    following = bisect_right(offsets, start)
+    stop = offsets[following] if following < len(offsets) else len(segments[segment]['data'])
     table_stop = min((t.offset - len(t.keys) for t in tables
                       if t.segment == segment and start <= t.offset < stop),
                      default=stop)
@@ -202,7 +241,7 @@ def decode(blob, symbol, marked, tables=()):
             raise ValueError('Unexpected alignment before a switch table')
         stop = table_stop - padding
         if padding and any(fix.segment == segment and fix.offset < table_stop and fix.offset + fix.width > stop
-                           for fix in read_fixups(blob)):
+                           for fix in fixups):
             raise ValueError('Relocation overlaps switch alignment')
     active, invocations = False, []
     instructions, inline, positions = [], [], {}
@@ -227,15 +266,14 @@ def decode(blob, symbol, marked, tables=()):
         raise ValueError(f'Unbalanced markers in {symbol}')
     positions[stop - start] = len(instructions)
 
-    externals = read_externals(blob)
     boundaries = [insn.address for insn in instructions]
     references = {}
-    for item in read_fixups(blob):
-        if item.segment != segment or not start <= item.offset < stop:
-            continue
+    offsets = relocation_offsets.get(segment, ())
+    selected = relocations.get(segment, ())[bisect_left(offsets, start):bisect_left(offsets, stop)]
+    for item in selected:
         site = item.offset - start
         # Each fixup must be fully contained in a decoded nonmarker instruction.
-        index = max((i for i, off in enumerate(boundaries) if off <= site), default=-1)
+        index = bisect_right(boundaries, site) - 1
         if index < 0:
             raise ValueError('Fixup precedes first instruction')
         insn = instructions[index]
@@ -280,8 +318,8 @@ def flat_external_call(insn, refs, ordinary, marked):
             and insn.imm_offset == 1 and insn.imm_size == 4
             and len(refs) == 1 and refs[0][:4] == (1, 4, 9, True)
             and refs[0][4][0] == 1 and isinstance(refs[0][5], str)
-            and refs[0][4][1] in flat_frame_groups(ordinary)
-            and refs[0][4][1] in flat_frame_groups(marked))
+            and refs[0][4][1] in cached_flat_groups(ordinary)
+            and refs[0][4][1] in cached_flat_groups(marked))
 
 
 @lru_cache(maxsize=16)
