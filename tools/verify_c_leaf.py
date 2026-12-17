@@ -34955,3 +34955,7 @@ LEAVES['x87_explicit_bit_'] = (0x6a2ea + 0x25600 + 0x7a, 4)
 LEAF_CODE_SLICES['x87_explicit_bit_'] = ('classify_', 0x75, 0x79, 181)
 LEAF_CONTEXT_SHA256['classify_'] = '19e5c29287a4c34bcfe95014d1676474a1a075ad02ae83b25472f84bd8adb884'
 LEAF_CONTEXT_FIXUPS['classify_'] = {}
+
+# Both rounding paths store the explicit bit and increment the exponent.
+LEAVES['round_single_overflow_store_'] = (0x8d5a7, 11)
+LEAF_CODE_SLICES['round_single_overflow_store_'] = ('round_double_overflow_mask', 0, 11, 14)

@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 14084,
-  "unique_code_bytes": 359777,
+  "routines": 14085,
+  "unique_code_bytes": 359788,
   "le_pointers": 20846,
   "non_routine_code_spans": [
     {
@@ -132149,6 +132149,16 @@
       "loaded_address": "0x67a33",
       "bytes": 14,
       "le_pointers": 1
+    },
+    {
+      "symbol": "round_single_overflow_store_",
+      "object": "rndsst.obj",
+      "object_sha256": "6417516b055a67865ad2dc439d6934bc261ec6b8635da7c783b8086ecccd6acb",
+      "sha256": "3243902e0dd68eb7e24ef655eee1b4d8f509923d90805e99ca68a5e782fd0ab3",
+      "raw_offset": "0x8d5a7",
+      "loaded_address": "0x67fa7",
+      "bytes": 11,
+      "le_pointers": 0
     },
     {
       "symbol": "round_single_store_",
