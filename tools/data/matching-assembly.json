@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3783,
-  "unique_code_bytes": 54691,
+  "routines": 3784,
+  "unique_code_bytes": 54682,
   "le_pointers": 1703,
   "non_routine_code_spans": [
     {
@@ -46847,18 +46847,6 @@
       "le_pointers": 0
     },
     {
-      "symbol": "square_root_extended_indefinite_retained_0",
-      "source": "src/runtime/fpu_sqrt.asm",
-      "binary": "fpu_sqrt.bin",
-      "sha256": "91265e03ca6b42593568b98e81a8559030501065f0437cfbf4d78d645b5f1588",
-      "bytes": 31,
-      "raw_offset": "0x900e4",
-      "loaded_address": "0x6aae4",
-      "public_entry": "0x6aae4",
-      "binary_offset": 0,
-      "le_pointers": 0
-    },
-    {
       "symbol": "square_root_extended_indefinite_retained_suffix",
       "source": "src/runtime/fpu_sqrt.asm",
       "binary": "fpu_sqrt.bin",
@@ -46868,6 +46856,30 @@
       "loaded_address": "0x6ab1a",
       "public_entry": "0x6ab1a",
       "binary_offset": 54,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "square_root_extended_indefinite_retained_0_extended_fields_retained_0",
+      "source": "src/runtime/fpu_sqrt.asm",
+      "binary": "fpu_sqrt.bin",
+      "sha256": "ebf33a78ef0912980059732452e9a5095f493e297c4ddbddd700bfe675c2e81d",
+      "bytes": 5,
+      "raw_offset": "0x900e4",
+      "loaded_address": "0x6aae4",
+      "public_entry": "0x6aae4",
+      "binary_offset": 0,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "square_root_extended_indefinite_retained_0_extended_fields_retained_suffix",
+      "source": "src/runtime/fpu_sqrt.asm",
+      "binary": "fpu_sqrt.bin",
+      "sha256": "3f53ee8dcc742c58106ade0e5867140abe9e38afe9063daa4f07d162a88f70dc",
+      "bytes": 17,
+      "raw_offset": "0x900f2",
+      "loaded_address": "0x6aaf2",
+      "public_entry": "0x6aaf2",
+      "binary_offset": 14,
       "le_pointers": 0
     }
   ]

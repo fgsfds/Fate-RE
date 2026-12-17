@@ -35050,3 +35050,14 @@ LEAF_CONTEXT_SHA256['set_extended_indefinite_'] = '637af7602b44ae1297315f9a9b62f
 LEAF_CONTEXT_FIXUPS['set_extended_indefinite_'] = {}
 LEAVES['set_extended_indefinite_'] = (0x90103, 23)
 LEAF_CODE_SLICES['set_extended_indefinite_'] = ('set_extended_indefinite_', 0, 23, 24)
+
+# Extended-number field readers preserve the original register destinations.
+for _symbol, _raw, _end, _size, _hash in (
+    ('extended_exponent_', 0x900e9, 4, 5, 'daa43f4d138aeb6318c5f88d1f0a4fa9d5c4f12921c0c48014233801c5b9c7ae'),
+    ('extended_high_', 0x900ed, 3, 4, '23a8e5976efa429e3963e5d221e5b749b93a206c63ccf119ea1a2c48461116c3'),
+    ('extended_low_', 0x900f0, 2, 3, 'fcb46460dbe77a04f7eef99ee9d82d9bd0dc0ebe3a0d66f51d4b205a43f3cfe8'),
+):
+    LEAVES[_symbol] = (_raw, _end)
+    LEAF_CODE_SLICES[_symbol] = (_symbol, 0, _end, _size)
+    LEAF_CONTEXT_SHA256[_symbol] = _hash
+    LEAF_CONTEXT_FIXUPS[_symbol] = {}

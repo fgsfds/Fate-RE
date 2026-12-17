@@ -7531,6 +7531,8 @@ _split_assembly_c_slices('arctangent', ((0x29, 0x3c),), 'clear_extended')
 
 _split_assembly_c_slices('square_root_extended', ((0x1f, 0x36),), 'indefinite')
 
+_split_assembly_c_slices('square_root_extended_indefinite_retained_0', ((5, 9), (9, 12), (12, 14)), 'extended_fields')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

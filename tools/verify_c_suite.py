@@ -8598,6 +8598,8 @@ OBJECT_NAMES['clear_extended_zero_'] = 'clrnum'
 
 OBJECT_NAMES['set_extended_indefinite_'] = 'setindef'
 
+OBJECT_NAMES.update(dict.fromkeys(('extended_exponent_', 'extended_high_', 'extended_low_'), 'extfld'))
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

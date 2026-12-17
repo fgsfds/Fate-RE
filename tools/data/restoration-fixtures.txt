@@ -522,3 +522,5 @@ check_round_double_model {exe} {build} | rnddbl
 check_clear_extended {exe} {build} | clrnum
 
 check_extended_indefinite {exe} {build} | setindef
+
+check_extended_fields {exe} {build} | extfld
