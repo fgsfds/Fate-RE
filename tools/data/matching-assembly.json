@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 3946,
-  "unique_code_bytes": 53460,
+  "unique_code_bytes": 53452,
   "le_pointers": 1703,
   "non_routine_code_spans": [
     {
@@ -42791,18 +42791,6 @@
       "le_pointers": 0
     },
     {
-      "symbol": "clip_graphics_line_reconstructed_retained_1",
-      "source": "src/runtime/graphics_line_clip.asm",
-      "binary": "graphics_line_clip.bin",
-      "sha256": "04eb9d2859c02b82a552654fffc9398618693ae165b8f0c405115ff488a05edf",
-      "bytes": 6,
-      "raw_offset": "0x98d89",
-      "loaded_address": "0x73789",
-      "public_entry": "0x73789",
-      "binary_offset": 134,
-      "le_pointers": 0
-    },
-    {
       "symbol": "clip_graphics_line_reconstructed_retained_2",
       "source": "src/runtime/graphics_line_clip.asm",
       "binary": "graphics_line_clip.bin",
@@ -42818,8 +42806,8 @@
       "symbol": "clip_graphics_line_reconstructed_retained_3",
       "source": "src/runtime/graphics_line_clip.asm",
       "binary": "graphics_line_clip.bin",
-      "sha256": "2b406894d612a14ef4d4b069b1514c592e5dd45a698e086855414f792015d465",
-      "bytes": 14,
+      "sha256": "f4a9ed01f51c1a241d8415d74b3c8a0fbee81b37ca92ef277156c3c1cc9d2b3a",
+      "bytes": 6,
       "raw_offset": "0x98dad",
       "loaded_address": "0x737ad",
       "public_entry": "0x737ad",
@@ -42827,7 +42815,19 @@
       "le_pointers": 0
     },
     {
-      "symbol": "clip_graphics_line_reconstructed_retained_5",
+      "symbol": "clip_graphics_line_reconstructed_retained_4",
+      "source": "src/runtime/graphics_line_clip.asm",
+      "binary": "graphics_line_clip.bin",
+      "sha256": "86b00a0f66bb0d45fdd7df6f5617e208a7876f550fe4c578ebe6c061433588f5",
+      "bytes": 6,
+      "raw_offset": "0x98db5",
+      "loaded_address": "0x737b5",
+      "public_entry": "0x737b5",
+      "binary_offset": 178,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "clip_graphics_line_reconstructed_retained_6",
       "source": "src/runtime/graphics_line_clip.asm",
       "binary": "graphics_line_clip.bin",
       "sha256": "021dd245b958376c7385e35fe0731501758b70ea775d542e0cc02081c589ff85",
@@ -42839,7 +42839,7 @@
       "le_pointers": 0
     },
     {
-      "symbol": "clip_graphics_line_reconstructed_retained_8",
+      "symbol": "clip_graphics_line_reconstructed_retained_9",
       "source": "src/runtime/graphics_line_clip.asm",
       "binary": "graphics_line_clip.bin",
       "sha256": "3cf2c6df00e5cd4b143bf9e6b7c6c154821d953f56d48903a62f62df66d8f2ff",
@@ -42851,7 +42851,7 @@
       "le_pointers": 0
     },
     {
-      "symbol": "clip_graphics_line_reconstructed_retained_9",
+      "symbol": "clip_graphics_line_reconstructed_retained_10",
       "source": "src/runtime/graphics_line_clip.asm",
       "binary": "graphics_line_clip.bin",
       "sha256": "114ed48ba98f7f467abc2e7d2bc0055b67e23bba0d1b1cb84e3d5b8e07d183f5",
@@ -42863,7 +42863,7 @@
       "le_pointers": 0
     },
     {
-      "symbol": "clip_graphics_line_reconstructed_retained_10",
+      "symbol": "clip_graphics_line_reconstructed_retained_11",
       "source": "src/runtime/graphics_line_clip.asm",
       "binary": "graphics_line_clip.bin",
       "sha256": "bbce1ead5416b4b00c3ee5adbf1a9a7f4d1659c4e53b2c709bafcf3311cab1d2",
@@ -42875,7 +42875,7 @@
       "le_pointers": 0
     },
     {
-      "symbol": "clip_graphics_line_reconstructed_retained_13",
+      "symbol": "clip_graphics_line_reconstructed_retained_14",
       "source": "src/runtime/graphics_line_clip.asm",
       "binary": "graphics_line_clip.bin",
       "sha256": "4190f01b0400cba7409d1bb2139f0f69676d6ba402f2356dd2f0ef40998f4ea2",
@@ -42887,7 +42887,7 @@
       "le_pointers": 0
     },
     {
-      "symbol": "clip_graphics_line_reconstructed_retained_21",
+      "symbol": "clip_graphics_line_reconstructed_retained_22",
       "source": "src/runtime/graphics_line_clip.asm",
       "binary": "graphics_line_clip.bin",
       "sha256": "f28ca9f815c3ac02698f2defe42af33c98dd7ded63e874797a4227a50a3f177c",

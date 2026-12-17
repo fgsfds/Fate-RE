@@ -8678,6 +8678,10 @@ for _public, _object, _lo, _hi, _extent, _hash, _sites in EXTENDED_STORES:
     for _raw in _sites:
         OBJECT_NAMES[f'extended_store_{_raw:x}_'] = _object
 
+from verify_c_leaf import COORDINATE_READS
+for _raw, _, _ in COORDINATE_READS:
+    OBJECT_NAMES[f'clip_coordinate_read_{_raw:x}_'] = 'coordrd'
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

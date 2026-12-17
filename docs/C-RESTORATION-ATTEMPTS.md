@@ -1,5 +1,15 @@
 # Unresolved C restoration attempts
 
+## Graphics line clipping branch order
+
+A Watcom 10.5 scratch matrix tested changes to the outcode comparison order,
+return operand order, zero test and outcode widths. The current 333-byte
+candidate retained the best straight-line instruction alignment score of 168
+bytes. Other variants scored 66–163 bytes or tied. This diagnostic excludes
+branches and relocation fields and does not measure production coverage.
+Keep the existing source and its verified placement map until a variant
+improves exact placement and passes the clipping comparisons.
+
 ## Signed integer conversion model
 
 The [research model](../tools/tests/fixtures/extend_integer_model.c) matches the

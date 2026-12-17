@@ -1228,3 +1228,4 @@ runtime/extended_bit_ops extbits /4r /s /or /bt=dos
 runtime/fp_immediate_ops immops /4r /s /or /bt=dos
 runtime/extended_more_fields morefld /4r /s /or /bt=dos
 runtime/extended_field_stores fldstore /4r /s /or /bt=dos
+runtime/graphics_coordinate_reads coordrd /4r /s /or /bt=dos

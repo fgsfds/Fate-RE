@@ -33191,6 +33191,17 @@ for _public, _object, _lo, _hi, _extent, _hash, _sites in EXTENDED_STORES:
         LEAF_CODE_SLICES[_symbol] = (_public, _lo, _hi, _extent)
         EXTENDED_STORE_SITES.append((_raw, _hi - _lo))
 
+COORDINATE_READS = (
+    (0x98d89, 'read_clip_coordinate_edx_', 'ba7c13c8ccedc86755bf9867a198536e56a222d8145dddf5adf19dcdb8f828d8'),
+    (0x98d8c, 'read_clip_coordinate_eax_', 'd1a5e43064c458868b3406ea33c384a861a72e48d5ba14c5fb29eb04fe4e1da3'),
+)
+for _raw, _public, _hash in COORDINATE_READS:
+    _symbol = f'clip_coordinate_read_{_raw:x}_'
+    LEAVES[_symbol] = (_raw, 3)
+    LEAF_CODE_SLICES[_symbol] = (_public, 0, 3, 4)
+    LEAF_CONTEXT_SHA256[_public] = _hash
+    LEAF_CONTEXT_FIXUPS[_public] = {}
+
 LEAVES['allocate_dos_buffer_'] = (0x8bb4a, 54)
 LEAF_CONTEXT_FIXUPS['allocate_dos_buffer_'] = {}
 
@@ -34123,7 +34134,7 @@ LEAF_CONTEXT_SHA256['select_text_cell_buffer_'] = '21c4884cc8ac2fa43f4bc4c7f4ee2
 # General graphics clipping uses one compiler context for disjoint straight-line
 # spans. Branches and unmatched frame code remain in the original assembly.
 GRAPHICS_CLIP_LINE_SPANS = (
-    (0x0, 0x0, 30), (0x24, 0x2a, 8), (0x3c, 0x42, 6),
+    (0x0, 0x0, 30), (0x24, 0x2a, 8), (0x3c, 0x42, 6), (0x48, 0x4e, 2),
     (0x50, 0x52, 6), (0x56, 0x58, 20), (0x6c, 0x6e, 6),
     (0x72, 0x74, 10), (0x7c, 0x7e, 6), (0x84, 0x86, 20),
     (0x9a, 0xa4, 4), (0xa0, 0xae, 10), (0xaa, 0x90, 15), (0xb9, 0x1e, 12),
