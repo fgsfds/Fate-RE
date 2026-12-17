@@ -59,7 +59,7 @@ extern unsigned char get_dh(void);
 
 extern void env_restore_registers(void);
 extern void select_allocation_size(void);
-#pragma aux select_allocation_size = "sub eax,edi" "db 75h, 05h" /* marker-rel8 0,+1 */ modify exact [eax];
+#pragma aux select_allocation_size = "db 75h, 05h" /* marker-rel8 0,+1 */ modify exact [eax];
 extern void leave_if_strings_allocation_failed(void);
 #pragma aux leave_if_strings_allocation_failed = "test eax,eax" "je near env_restore_registers" modify exact [];
 extern void release_strings_if_vector_failed(void);
@@ -103,6 +103,7 @@ void env_allocate_and_copy(void);
 #pragma aux env_allocate_and_copy aborts modify exact [eax ebx ecx edx esi edi];
 void env_allocate_and_copy(void)
 {
+    put_eax(get_eax() - get_edi());
     select_allocation_size();
     put_eax(1);
     malloc(get_eax());
