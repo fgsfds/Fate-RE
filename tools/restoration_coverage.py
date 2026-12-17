@@ -27,9 +27,9 @@ ATTR_END = '<!-- code-attribution:end -->'
 # Page preparation moves seven inline bytes into the C inventory.
 # Resize publication adds three inline stack-load bytes.
 # The widening magnitude mask is now emitted by C. The marker comparison
-# measures 22 remaining inline bytes in float_to_double after the
+# measures 19 remaining inline bytes in float_to_double after the
 # infinity setup, subnormal operations and low-word mask moved to C.
-INLINE_BYTES = 19591
+INLINE_BYTES = 19588
 UNATTRIBUTED_BYTES = 1388
 SWITCH_TABLE_BYTES = 24
 RADIX_TABLE_BYTES = 74
