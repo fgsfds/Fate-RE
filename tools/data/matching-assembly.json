@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3950,
-  "unique_code_bytes": 53222,
+  "routines": 3949,
+  "unique_code_bytes": 53217,
   "le_pointers": 1698,
   "non_routine_code_spans": [
     {
@@ -41279,18 +41279,6 @@
       "le_pointers": 0
     },
     {
-      "symbol": "extend_single_42",
-      "source": "src/runtime/fpu_extend_single.asm",
-      "binary": "fpu_extend_single.bin",
-      "sha256": "bd74ff0f6bad4f8d52947b49cc45f29b5a5100d33f09b5f743a9c0bd9b9fffaa",
-      "bytes": 3,
-      "raw_offset": "0x8f3e0",
-      "loaded_address": "0x69de0",
-      "public_entry": "0x69de0",
-      "binary_offset": 66,
-      "le_pointers": 0
-    },
-    {
       "symbol": "round_single_significand_37",
       "source": "src/runtime/fpu_state.asm",
       "binary": "fpu_state.bin",
@@ -47135,18 +47123,6 @@
       "le_pointers": 0
     },
     {
-      "symbol": "extend_single_0",
-      "source": "src/runtime/fpu_extend_single.asm",
-      "binary": "fpu_extend_single.bin",
-      "sha256": "c7db73157eb17e33022edbd0a43be38fa30bc9638e0cada30ddf65b9f5bca66c",
-      "bytes": 8,
-      "raw_offset": "0x8f39e",
-      "loaded_address": "0x69d9e",
-      "public_entry": "0x69d9e",
-      "binary_offset": 0,
-      "le_pointers": 0
-    },
-    {
       "symbol": "extend_single_0_fp_immediate_retained_1",
       "source": "src/runtime/fpu_extend_single.asm",
       "binary": "fpu_extend_single.bin",
@@ -48872,6 +48848,18 @@
       "loaded_address": "0x69bac",
       "public_entry": "0x69bac",
       "binary_offset": 26,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "extend_single_0_single_frame_8f39e_retained_suffix_single_frame_8f39f_retained_suffix",
+      "source": "src/runtime/fpu_extend_single.asm",
+      "binary": "fpu_extend_single.bin",
+      "sha256": "6749788cc88b59ad11bd33e4004239269b63a78140aece0ad15ed9f74c75cfe5",
+      "bytes": 6,
+      "raw_offset": "0x8f3a0",
+      "loaded_address": "0x69da0",
+      "public_entry": "0x69da0",
+      "binary_offset": 2,
       "le_pointers": 0
     }
   ]

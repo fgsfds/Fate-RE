@@ -35539,3 +35539,11 @@ for _raw, _lo, _hi in ((0x8f1a2, 0x38, 0x39), (0x8f1a3, 0, 1),
     LEAVES[_symbol] = (_raw, _hi - _lo)
     LEAF_CODE_SLICES[_symbol] = ('extend_integer_model_', _lo, _hi, 58)
 LEAF_CONTEXT_FIXUPS['extend_integer_model_'] = {}
+
+# Register saves and restores in the binary32 expansion frame.
+for _raw, _lo in ((0x8f39e, 1), (0x8f39f, 0), (0x8f3e0, 0x5e),
+                  (0x8f3e1, 0x5d), (0x8f3e2, 0x5f)):
+    _symbol = f'extend_single_frame_{_raw:x}_'
+    LEAVES[_symbol] = (_raw, 1)
+    LEAF_CODE_SLICES[_symbol] = ('extend_single_model_', _lo, _lo + 1, 96)
+LEAF_CONTEXT_FIXUPS['extend_single_model_'] = {}

@@ -7878,6 +7878,14 @@ for _raw, _size in ((0x8698c, 5), (0x86a69, 6), (0x86b4b, 5), (0x86d02, 6),
     _split_assembly_c_slices(_row[0], ((_address - _row[3], _address + _size - _row[3]),),
                              f'{_label}_{_raw:x}')
 
+for _raw in (0x8f39e, 0x8f39f, 0x8f3e0, 0x8f3e1, 0x8f3e2):
+    _address = _raw - 0x25600
+    _row = next(row for row in ROUTINES if row[3] <= _address and _address + 1 <= row[3] + row[4])
+    if _address == _row[3]:
+        SPLIT_ENTRY_POINTS[_row[0]] = _address
+    _split_assembly_c_slices(_row[0], ((_address - _row[3], _address + 1 - _row[3]),),
+                             f'single_frame_{_raw:x}')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

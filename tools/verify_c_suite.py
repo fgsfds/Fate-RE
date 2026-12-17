@@ -8734,6 +8734,8 @@ OBJECT_NAMES['read_register_restore_'] = 'rtfwret'
 OBJECT_NAMES['extend_integer_save_'] = 'extint'
 for _raw in (0x8f1a2, 0x8f1a3, 0x8f1ab, 0x8f1d5):
     OBJECT_NAMES[f'extend_integer_frame_{_raw:x}_'] = 'extint'
+for _raw in (0x8f39e, 0x8f39f, 0x8f3e0, 0x8f3e1, 0x8f3e2):
+    OBJECT_NAMES[f'extend_single_frame_{_raw:x}_'] = 'extsgl'
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
