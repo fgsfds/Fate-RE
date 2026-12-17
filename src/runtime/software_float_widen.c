@@ -7,7 +7,7 @@ extern unsigned long eax_value(void);
 extern void in_eax(unsigned long);
 #pragma aux in_eax = parm [eax] modify exact [];
 extern void pack_infinity(void);
-#pragma aux pack_infinity = "sub eax,eax" "db 0ebh, 35h" /* marker-rel8 +4,+5 */ aborts modify exact [eax edx];
+#pragma aux pack_infinity = "db 0ebh, 35h" /* marker-rel8 +4,+5 */ aborts modify exact [edx];
 
 extern unsigned long magnitude(void);
 #pragma aux magnitude = value [edx] modify exact [];
@@ -35,6 +35,10 @@ void float_to_double(unsigned long bits)
     route_zero();
     if (magnitude() == 0x7f800000UL) {
         in_edx(eax_value() | 0x7ff00000UL);
+        {
+            unsigned long low = eax_value();
+            in_eax(low - low);
+        }
         pack_infinity();
     }
     if (!(magnitude() & 0x7f800000UL)) {
