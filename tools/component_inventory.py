@@ -62,7 +62,7 @@ def instructions(row, markers):
         # These are aliases into audited public functions. Preserve their
         # known inline boundaries even when a marker report is not requested.
         inline_by_symbol = {
-            'float_to_double_': ((8, 12), (20, 32), (40, 45), (61, 79)),
+            'float_to_double_': ((8, 12), (28, 32), (42, 45), (65, 73), (76, 79)),
             'publish_resize_limit_': ((0, 3),),
             'prepare_resize_pages_': ((0, 3), (0x2b, 0x2f)),
             'growth_checks_': ((0x19, 0x1b), (0x41, 0x48), (0x4e, 0x51), (0x7e, 0x81)),

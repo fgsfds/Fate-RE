@@ -39,7 +39,7 @@ class ComponentTests(unittest.TestCase):
         row = dict(raw_offset='0x99584', symbol='float_to_double_', bytes=86)
         ranges = list(audit.instructions(row, None))
         self.assertEqual(ranges[0], (0, 8, 'compiler instructions'))
-        self.assertEqual(sum(hi - lo for lo, hi, kind in ranges if kind == 'inline assembly'), 39)
+        self.assertEqual(sum(hi - lo for lo, hi, kind in ranges if kind == 'inline assembly'), 22)
 
     def test_thunks_are_instructions(self):
         def block(**row):
