@@ -38,10 +38,14 @@ def selected_ranges(row):
 
 
 def bind_members(library):
-    if sha(library) != LIB_SHA256:
-        raise ValueError('Expected the pinned Watcom 10.0a DOS CLIB3R.LIB')
+    return bind_pinned_members(library, LIB_SHA256, inventory())
+
+
+def bind_pinned_members(library, expected_sha, rows):
+    if sha(library) != expected_sha:
+        raise ValueError('pinned historical library hash differs')
     result = []
-    for row in inventory():
+    for row in rows:
         member = library[row['member_offset']:row['member_offset'] + row['member_size']]
         if sha(member) != row['sha256']:
             raise ValueError(f"Runtime member differs: {row['name']}")

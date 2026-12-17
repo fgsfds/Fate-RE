@@ -779,3 +779,29 @@ python tools/research_historical_crt.py work/reference.exe C:/WATCOM100A/LIB386/
 
 The generator checks both input hashes and the complete bound CODE of each
 candidate. Review the generated ownership ranges before updating the inventory.
+
+## Optional historical graphics and math libraries
+
+The pinned Watcom 10.0a `GRAPH.LIB` and `MATH387R.LIB` provide another
+3,009 and 632 assembly-owned CODE bytes respectively. Existing C and DATA
+owners remain in place. These bytes receive zero reconstructed C credit.
+With the optional CRT selection, the alternate build leaves 66,930 known
+assembly bytes (16.142% of the 414,639-byte CODE inventory), including inline
+assembly. The default build attribution remains unchanged.
+
+The [vendor binder](../tools/historical_vendor.py) checks archive and member
+hashes and OMF fixups. The [graphics inventory](../tools/data/historical-graphics-bindings.json)
+and [math inventory](../tools/data/historical-math-bindings.json) record selected
+ranges and their previous assembly owners. The libraries stay outside Git.
+
+```powershell
+python tools/build_fate_exe.py work/restoration-build work/restoration-build/asm tools/inputs/demo/dos-stub.bin work/FATE-VENDOR.EXE --runtime-library C:/WATCOM100A/LIB386/DOS/CLIB3R.LIB --historical-graphics-library C:/WATCOM100A/LIB386/DOS/GRAPH.LIB --historical-math-library C:/WATCOM100A/LIB386/MATH387R.LIB --runtime-report work/vendor-report.json
+```
+
+To reproduce the inventories, survey each pinned archive with the plugin's
+`omf-candidates` command using `--companions --segment CODE`. Then run
+`python tools/research_historical_vendor.py graphics REFERENCE GRAPH.LIB SURVEY OUTPUT`
+or the same command with `math` and its corresponding inputs. The generator
+excludes the CRT selections and, for math, the graphics selections. Complete
+bound CODE must match the reference. Archive matching does not establish the
+original compiler or library version.

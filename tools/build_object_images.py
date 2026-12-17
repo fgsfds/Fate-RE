@@ -190,14 +190,23 @@ def data_images(objects, binaries, library):
         yield DATA_RAW + ds, payload
 
 
-def build(objects, binaries, library, runtime_library=None):
+def build(objects, binaries, library, runtime_library=None, vendor_libraries=None):
     code = code_images(objects, binaries)
-    if runtime_library is not None:
+    vendor_libraries = vendor_libraries or {}
+    if runtime_library is not None or vendor_libraries:
         from historical_crt import bind_members, inventory, selected_ranges, RAW_BIAS
-        members = bind_members(runtime_library)
+        import historical_vendor
+        members = []
+        inventories = []
+        if runtime_library is not None:
+            members.extend(bind_members(runtime_library))
+            inventories.extend(inventory())
+        for kind, library_bytes in sorted(vendor_libraries.items()):
+            members.extend(historical_vendor.bind_members(kind, library_bytes))
+            inventories.extend(historical_vendor.inventory(kind))
         assembly = read_inventory('matching-assembly')
         ranges = []
-        for member in inventory():
+        for member in inventories:
             start = member['address'] + RAW_BIAS
             end = start + member['size']
             owners = sorted([int(r['raw_offset'], 16), r['bytes']] for r in assembly

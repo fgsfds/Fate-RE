@@ -1,0 +1,31 @@
+"""Pinned optional Watcom library members, with existing C owners preserved."""
+import json
+from pathlib import Path
+from historical_crt import bind_pinned_members, selected_ranges, RAW_BIAS
+
+PACKAGES = {
+    'graphics': ('Watcom 10.0a DOS GRAPH.LIB', '93701eb6ae0d6bed268dc2b3217b5fe0b1da6ce43a9bea4b94c223b7ec4cc85e'),
+    'math': ('Watcom 10.0a MATH387R.LIB', '0317ecaae6a4f993f991885466a15277c966c0b7e2be64ff9b0fc9812617a889'),
+}
+
+
+def inventory(kind):
+    if kind not in PACKAGES:
+        raise ValueError('Unknown historical library')
+    return json.loads((Path(__file__).parent / f'data/historical-{kind}-bindings.json').read_text(encoding='utf-8'))
+
+
+def bind_members(kind, library):
+    return bind_pinned_members(library, PACKAGES[kind][1], inventory(kind))
+
+
+def report(kind):
+    rows = inventory(kind)
+    name, digest = PACKAGES[kind]
+    return dict(library=name, library_sha256=digest,
+                code_bytes=sum(n for r in rows for _, n in selected_ranges(r)),
+                source_credit_bytes=0, companion_segments='existing source owners',
+                members=[dict(name=r['name'], sha256=r['sha256'],
+                              raw_offset=hex(r['address'] + RAW_BIAS),
+                              code_bytes=sum(n for _, n in selected_ranges(r)),
+                              member_code_bytes=r['size'], fixups=len(r['fixups'])) for r in rows])

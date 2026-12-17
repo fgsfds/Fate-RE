@@ -32,14 +32,15 @@ def runs(positions, base):
     return result
 
 
-def generate(image, library, survey):
-    if digest(image) != TARGET_SHA256 or digest(library) != LIB_SHA256:
+def generate(image, library, survey, *, library_sha=LIB_SHA256, excluded=(), initial=INITIAL):
+    if digest(image) != TARGET_SHA256 or digest(library) != library_sha:
         raise ValueError('Unexpected reference or runtime archive')
     assembly = read_inventory('matching-assembly')
     covered = set()
     for row in assembly:
         start = int(row['raw_offset'], 16)
         covered.update(range(start, start + row['bytes']))
+    covered.difference_update(excluded)
     candidates = []
     for match in survey['inputs'][0]['matches']:
         if len(match['placements']) != 1 or match['segment']['segment'] != 1:
@@ -87,7 +88,7 @@ def generate(image, library, survey):
     def priority(item):
         row, positions = item
         name = row['name']
-        return (0, INITIAL.index(name)) if name in INITIAL else (1, -len(positions), name, row['address'])
+        return (0, initial.index(name)) if name in initial else (1, -len(positions), name, row['address'])
 
     used, rows = set(), []
     for row, positions in sorted(candidates, key=priority):

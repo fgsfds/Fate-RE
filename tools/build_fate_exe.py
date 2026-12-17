@@ -111,14 +111,20 @@ if __name__ == '__main__':
     parser.add_argument('--graph-library', type=Path, default=ROOT / GRAPH_LIBRARY)
     parser.add_argument('--runtime-library', type=Path,
                         help='Use pinned CODE members from a local Watcom 10.0a DOS CLIB3R.LIB')
+    parser.add_argument('--historical-graphics-library', type=Path,
+                        help='Use pinned Watcom 10.0a GRAPH.LIB CODE members')
+    parser.add_argument('--historical-math-library', type=Path,
+                        help='Use pinned Watcom 10.0a MATH387R.LIB CODE members')
     parser.add_argument('--runtime-report', type=Path,
                         help='Write separate historical runtime attribution after a successful build')
     args = parser.parse_args()
-    if args.runtime_report and not args.runtime_library:
-        parser.error('--runtime-report requires --runtime-library')
+    vendors = {kind: path.read_bytes() for kind, path in
+               [('graphics', args.historical_graphics_library), ('math', args.historical_math_library)] if path}
+    if args.runtime_report and not (args.runtime_library or vendors):
+        parser.error('--runtime-report requires a historical library')
     order = json.loads((ROOT / 'tools/data/le-relocation-order.json').read_text(encoding='utf-8'))
     code, data = build(args.objects, args.binaries, args.graph_library.read_bytes(),
-                       args.runtime_library.read_bytes() if args.runtime_library else None)
+                       args.runtime_library.read_bytes() if args.runtime_library else None, vendors)
     executable = pack(code, data, args.stub_source.read_bytes(), order)
     if len(executable) != TARGET_SIZE:
         raise SystemExit(f'FATE.EXE size mismatch: expected {TARGET_SIZE}, got {len(executable)} bytes')
@@ -128,6 +134,10 @@ if __name__ == '__main__':
         raise SystemExit(f'FATE.EXE differs: SHA-256 {actual}')
     args.output.write_bytes(executable)
     if args.runtime_report:
+        import historical_vendor
         from historical_crt import report
-        args.runtime_report.write_text(json.dumps(report(), indent=2) + '\n', encoding='utf-8')
+        attribution = ({'crt': report()} if args.runtime_library else {})
+        attribution.update({kind: historical_vendor.report(kind) for kind in vendors})
+        result = report() if args.runtime_library and not vendors else attribution
+        args.runtime_report.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     print(f'PASS: {len(executable)} bytes, SHA-256 {actual}')
