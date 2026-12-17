@@ -14,7 +14,7 @@ extern unsigned long magnitude(void);
 extern void in_edx(unsigned long);
 #pragma aux in_edx = parm [edx] modify exact [];
 extern void begin_subnormal(void);
-#pragma aux begin_subnormal = "push ecx" "sub ecx,ecx" modify exact [ecx];
+#pragma aux begin_subnormal = "push ecx" modify exact [];
 extern unsigned long exponent_adjustment(void);
 #pragma aux exponent_adjustment = value [ecx] modify exact [];
 extern void in_ecx(unsigned long);
@@ -40,6 +40,10 @@ void float_to_double(unsigned long bits)
     if (!(magnitude() & 0x7f800000UL)) {
         in_eax(eax_value() ^ magnitude());
         begin_subnormal();
+        {
+            unsigned long counter = exponent_adjustment();
+            in_ecx(counter - counter);
+        }
         do {
             in_ecx(exponent_adjustment() + 0x00800000UL);
             in_edx(magnitude() + magnitude());
