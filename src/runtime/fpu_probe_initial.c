@@ -10,3 +10,12 @@ void store_fpu_probe_presence(unsigned status)
 {
     fpu_present = status_high_byte(status);
 }
+
+extern volatile unsigned char fpu_type;
+unsigned char read_fpu_probe_type(void);
+#pragma aux read_fpu_probe_type value [ah] modify exact [eax];
+
+unsigned char read_fpu_probe_type(void)
+{
+    return fpu_type;
+}

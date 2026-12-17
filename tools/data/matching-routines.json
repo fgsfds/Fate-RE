@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 14457,
-  "unique_code_bytes": 361236,
-  "le_pointers": 20850,
+  "routines": 14458,
+  "unique_code_bytes": 361242,
+  "le_pointers": 20851,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -130728,6 +130728,16 @@
       "raw_offset": "0x89c31",
       "loaded_address": "0x64631",
       "bytes": 10,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "probe_fpu_type_load_",
+      "object": "fpinit.obj",
+      "object_sha256": "1b063a72395016af0c773c68c204c6082d4dfe0dd94c8a98a1c27235834ec385",
+      "sha256": "0fc21a652a31445de2f24732721e478f04c82a41ec56d1605737d943480d77b3",
+      "raw_offset": "0x89c3c",
+      "loaded_address": "0x6463c",
+      "bytes": 6,
       "le_pointers": 1
     },
     {

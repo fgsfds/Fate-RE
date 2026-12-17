@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3948,
-  "unique_code_bytes": 53403,
-  "le_pointers": 1699,
+  "routines": 3949,
+  "unique_code_bytes": 53397,
+  "le_pointers": 1698,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -48827,18 +48827,6 @@
       "le_pointers": 0
     },
     {
-      "symbol": "probe_fpu_type_update_retained_0_presence_store_retained_0",
-      "source": "src/runtime/fpu_probe.asm",
-      "binary": "fpu_probe.bin",
-      "sha256": "75be956df5fad24ddf0f4cc67f5ce9feaffe74fbbaef12e2e18e7e8a47688c58",
-      "bytes": 11,
-      "raw_offset": "0x89c3b",
-      "loaded_address": "0x6463b",
-      "public_entry": "0x6463b",
-      "binary_offset": 0,
-      "le_pointers": 1
-    },
-    {
       "symbol": "probe_fpu_type_update_retained_0_presence_store_retained_suffix",
       "source": "src/runtime/fpu_probe.asm",
       "binary": "fpu_probe.bin",
@@ -48848,6 +48836,30 @@
       "loaded_address": "0x6464c",
       "public_entry": "0x6464c",
       "binary_offset": 17,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "probe_fpu_type_update_retained_0_presence_store_retained_0_type_load_retained_0",
+      "source": "src/runtime/fpu_probe.asm",
+      "binary": "fpu_probe.bin",
+      "sha256": "8c2574892063f995fdf756bce07f46c1a5193e54cd52837ed91e32008ccf41ac",
+      "bytes": 1,
+      "raw_offset": "0x89c3b",
+      "loaded_address": "0x6463b",
+      "public_entry": "0x6463b",
+      "binary_offset": 0,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "probe_fpu_type_update_retained_0_presence_store_retained_0_type_load_retained_suffix",
+      "source": "src/runtime/fpu_probe.asm",
+      "binary": "fpu_probe.bin",
+      "sha256": "5b1130b937db0759a650254c82e533ba6f955b0dd4170c94b23e5969574228bd",
+      "bytes": 4,
+      "raw_offset": "0x89c42",
+      "loaded_address": "0x64642",
+      "public_entry": "0x64642",
+      "binary_offset": 7,
       "le_pointers": 0
     }
   ]
