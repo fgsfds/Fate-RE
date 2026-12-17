@@ -8578,6 +8578,8 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['rdmode'] = (('readable_descriptor_mode_', 0),)
 
 # The narrowing helper contributes independently verified native instructions.
 OBJECT_NAMES['double_float_exponent_test_'] = 'dblflt'
+OBJECT_NAMES['double_float_save_ebx_'] = 'dblflt'
+OBJECT_NAMES['double_float_restore_ebx_'] = 'dblflt'
 OBJECT_NAMES['x87_explicit_bit_'] = 'x87class'
 OBJECT_NAMES['round_single_overflow_store_'] = 'rndsst'
 OBJECT_NAMES['round_single_mask_setup_'] = 'rndmodel'

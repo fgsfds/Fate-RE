@@ -35102,6 +35102,10 @@ for _symbol, _raw, _lo, _hi in (
 # Native instructions shared with the historical binary64 narrowing helper.
 LEAF_CONTEXT_SHA256['double_to_float_'] = '087c5345736cd0bb10d84fe5dc85c4277d044b6e05053f3cfa826274d89a718a'
 LEAF_CONTEXT_FIXUPS['double_to_float_'] = {}
+LEAVES['double_float_save_ebx_'] = (0x992ca, 1)
+LEAF_CODE_SLICES['double_float_save_ebx_'] = ('double_to_float_', 0, 1, 112)
+LEAVES['double_float_restore_ebx_'] = (0x99307, 2)
+LEAF_CODE_SLICES['double_float_restore_ebx_'] = ('double_to_float_', 0x6e, 0x70, 112)
 LEAVES['double_float_exponent_test_'] = (0x992cb, 6)
 LEAF_CODE_SLICES['double_float_exponent_test_'] = ('double_to_float_', 0x2, 0x8, 112)
 LEAVES['double_float_round_add_'] = (0x992db, 5)
