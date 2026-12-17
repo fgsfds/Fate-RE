@@ -7,10 +7,8 @@ extern unsigned char folded_left(void);
 #pragma aux folded_left = value [bl] modify exact [];
 extern unsigned char folded_right(void);
 #pragma aux folded_right = value [bh] modify exact [];
-extern void load_left_after_clear(unsigned, unsigned, unsigned char);
-#pragma aux load_left_after_clear = "mov dl,bl" parm [eax] [edx] [bl] modify exact [edx];
-extern void load_right_after_left(unsigned, unsigned char);
-#pragma aux load_right_after_left = "mov al,bh" parm [eax] [bh] modify exact [eax];
+extern unsigned number_in_eax(unsigned);
+#pragma aux number_in_eax = parm [eax] value [eax] modify exact [];
 
 extern unsigned left_number(void);
 #pragma aux left_number = value [edx] modify exact [];
@@ -37,8 +35,10 @@ int stricmp(const char *left, const char *right)
     }
     left_value = 0;
     right_value = 0;
-    load_left_after_clear(right_value, left_value, folded_left());
-    load_right_after_left(right_value, folded_right());
+    ((unsigned char *)&left_value)[0] = folded_left();
+    ((unsigned char *)&right_value)[0] = folded_right();
+    left_value = difference_in_edx(left_value);
+    right_value = number_in_eax(right_value);
     return difference_in_edx(left_number() - right_number());
 }
 
