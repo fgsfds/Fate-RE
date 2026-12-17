@@ -33133,6 +33133,30 @@ for _raw, _public in EXTENDED_SIGN_SITES:
     LEAVES[_symbol] = (_raw, 4)
     LEAF_CODE_SLICES[_symbol] = (_public, 0, 4, 5)
 
+_EXTENDED_BIT_CONTEXTS = {
+    'shift_word_high_': (3, 'f89bb74333832b717400673b245654a84cdc8a329142855bcb63c7d5f15109d8',
+                        (0x8ffa7, 0x8fad3, 0x8faea, 0x90232, 0x8ebae, 0x8eddf, 0x8efb4, 0x8eb80, 0x8fa0f, 0x8f6fc, 0x8fdcd)),
+    'mask_word_low_': (6, 'f9b66734dbb8ac893c38c0916f41a53abc705ee99a0c0629a9d2a034445235a7',
+                       (0x8ffc4, 0x8ffea, 0x90005, 0x8fa87, 0x8fabb, 0x8fb95, 0x8fbcd)),
+    'shift_signed_high_edi_': (3, '75539093b61debde048f55a07822f1c38e9cc0f709c839656e4cbb20cd9a02d3',
+                              (0x8ee64, 0x8f003, 0x8ec0b)),
+    'shift_signed_high_ecx_': (3, '2e6a1a27d564ee6cc210c98c9da8ec488ef01fc89db7f1a0fbbbb85155f7213c',
+                              (0x8ee67, 0x8f006, 0x8ec0e)),
+    'mask_signed_exponent_edi_': (6, '6768fa30211f047700bf6b53700c6c536767cccef8f668900c359dc98b143588',
+                                  (0x8ee6a, 0x8f009, 0x8ec11)),
+    'mask_signed_exponent_ecx_': (6, '2ce79f53b1b32903d39bdf2d082d748f9784f723a8a921c1973cb0019907b419',
+                                  (0x8ee70, 0x8f00f, 0x8ec17)),
+}
+EXTENDED_BIT_SITES = []
+for _public, (_size, _hash, _sites) in _EXTENDED_BIT_CONTEXTS.items():
+    LEAF_CONTEXT_SHA256[_public] = _hash
+    LEAF_CONTEXT_FIXUPS[_public] = {}
+    for _raw in _sites:
+        _symbol = f'extended_bits_{_raw:x}_'
+        LEAVES[_symbol] = (_raw, _size)
+        LEAF_CODE_SLICES[_symbol] = (_public, 0, _size, _size + 1)
+        EXTENDED_BIT_SITES.append((_raw, _size))
+
 LEAVES['allocate_dos_buffer_'] = (0x8bb4a, 54)
 LEAF_CONTEXT_FIXUPS['allocate_dos_buffer_'] = {}
 

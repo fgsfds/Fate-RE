@@ -1224,3 +1224,4 @@ runtime/fpu_slot_addresses slotaddr /4r /s /ot /bt=dos
 runtime/integer_word_ops wordops /4r /s /or /bt=dos
 runtime/exponent_constants expbias /4r /s /or /bt=dos
 runtime/extended_sign extsign /4r /s /or /bt=dos
+runtime/extended_bit_ops extbits /4r /s /or /bt=dos

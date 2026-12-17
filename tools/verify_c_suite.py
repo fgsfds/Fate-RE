@@ -8660,6 +8660,10 @@ from verify_c_leaf import EXTENDED_SIGN_SITES
 for _raw, _ in EXTENDED_SIGN_SITES:
     OBJECT_NAMES[f'extended_sign_{_raw:x}_'] = 'extsign'
 
+from verify_c_leaf import EXTENDED_BIT_SITES
+for _raw, _ in EXTENDED_BIT_SITES:
+    OBJECT_NAMES[f'extended_bits_{_raw:x}_'] = 'extbits'
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

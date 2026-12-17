@@ -7724,6 +7724,22 @@ for _name, _cuts in _sign_cuts.items():
     GROUP_SLICES[_name] = GROUP_SLICES.pop(_retained)
     DATA_POINTER_SITES[_name] = DATA_POINTER_SITES.pop(_retained)
 
+from verify_c_leaf import EXTENDED_BIT_SITES
+_bit_cuts = {}
+for _raw, _length in EXTENDED_BIT_SITES:
+    _start = _raw - 0x25600
+    _row = next(row for row in ROUTINES if row[1].startswith(('runtime/fpu_', 'runtime/software_float'))
+                and row[3] <= _start and _start + _length <= row[3] + row[4])
+    _bit_cuts.setdefault(_row[0], []).append((_start - _row[3], _start + _length - _row[3]))
+for _name, _cuts in _bit_cuts.items():
+    _split_assembly_c_slices(_name, sorted(_cuts), 'extended_bits')
+    if min(start for start, _ in _cuts) > 0:
+        _retained = f'{_name}_extended_bits_retained_0'
+        _index = next(i for i, row in enumerate(ROUTINES) if row[0] == _retained)
+        ROUTINES[_index] = (_name, *ROUTINES[_index][1:])
+        GROUP_SLICES[_name] = GROUP_SLICES.pop(_retained)
+        DATA_POINTER_SITES[_name] = DATA_POINTER_SITES.pop(_retained)
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
