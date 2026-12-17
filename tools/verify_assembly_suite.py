@@ -7514,7 +7514,8 @@ _split_assembly_c_slices(_narrow_row[0],
                          (0x3f, 0x44), (0x44, 0x46))), 'narrow_fields')
 
 # Watcom saves and restores EBX in the narrowing helper.
-for _start, _end in ((0x73cca, 0x73ccb), (0x73d07, 0x73d09)):
+for _start, _end in ((0x73cca, 0x73ccb), (0x73cd5, 0x73cd7),
+                     (0x73cfb, 0x73cfd), (0x73d07, 0x73d09)):
     _row = next(row for row in ROUTINES if row[1] == 'runtime/software_float_arithmetic.asm'
                 and row[3] <= _start and _end <= row[3] + row[4])
     _split_assembly_c_slices(_row[0], ((_start - _row[3], _end - _row[3]),), 'save_ebx')

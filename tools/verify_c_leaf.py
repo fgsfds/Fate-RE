@@ -35100,16 +35100,20 @@ for _symbol, _raw, _lo, _hi in (
     LEAF_CODE_SLICES[_symbol] = ('readable_descriptor_mode_', _lo, _hi, 36)
 
 # Native instructions shared with the historical binary64 narrowing helper.
-LEAF_CONTEXT_SHA256['double_to_float_'] = '087c5345736cd0bb10d84fe5dc85c4277d044b6e05053f3cfa826274d89a718a'
+LEAF_CONTEXT_SHA256['double_to_float_'] = 'c6bc16d48a7585dc2a70b9c919fbe33bb200f541c948a2d9d97b3985d5402cbd'
 LEAF_CONTEXT_FIXUPS['double_to_float_'] = {}
 LEAVES['double_float_save_ebx_'] = (0x992ca, 1)
 LEAF_CODE_SLICES['double_float_save_ebx_'] = ('double_to_float_', 0, 1, 112)
 LEAVES['double_float_restore_ebx_'] = (0x99307, 2)
 LEAF_CODE_SLICES['double_float_restore_ebx_'] = ('double_to_float_', 0x6e, 0x70, 112)
+LEAVES['double_float_shift_low_'] = (0x992d5, 2)
+LEAF_CODE_SLICES['double_float_shift_low_'] = ('double_to_float_', 0x1c, 0x1e, 112)
+LEAVES['double_float_shift_low_again_'] = (0x992fb, 2)
+LEAF_CODE_SLICES['double_float_shift_low_again_'] = ('double_to_float_', 0x60, 0x62, 112)
 LEAVES['double_float_exponent_test_'] = (0x992cb, 6)
 LEAF_CODE_SLICES['double_float_exponent_test_'] = ('double_to_float_', 0x2, 0x8, 112)
 LEAVES['double_float_round_add_'] = (0x992db, 5)
-LEAF_CODE_SLICES['double_float_round_add_'] = ('double_to_float_', 0x1f, 0x24, 112)
+LEAF_CODE_SLICES['double_float_round_add_'] = ('double_to_float_', 0x22, 0x27, 112)
 LEAVES['double_float_overflow_test_'] = (0x992e5, 6)
 LEAF_CODE_SLICES['double_float_overflow_test_'] = ('double_to_float_', 0x39, 0x3f, 112)
 LEAVES['double_float_underflow_test_'] = (0x992ed, 6)

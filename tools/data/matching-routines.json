@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 14449,
-  "unique_code_bytes": 361190,
+  "routines": 14451,
+  "unique_code_bytes": 361194,
   "le_pointers": 20846,
   "non_routine_code_spans": [
     {
@@ -144281,6 +144281,16 @@
       "le_pointers": 0
     },
     {
+      "symbol": "double_float_shift_low_",
+      "object": "dblflt.obj",
+      "object_sha256": "345f56c8d02d0939c70af0fe43b0de07509a673a97963af84679e91d2c1d8b1f",
+      "sha256": "32444d1ca2314b6449d98ed53575e1d1dca3e826e1d622fee4502e355a21dd85",
+      "raw_offset": "0x992d5",
+      "loaded_address": "0x73cd5",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
       "symbol": "double_float_round_add_",
       "object": "dblflt.obj",
       "object_sha256": "29594b5251244a6beb489cb6e8ff07c29be3eec9db2b5ecc4f9a1b19afaba6ae",
@@ -144318,6 +144328,16 @@
       "raw_offset": "0x992f5",
       "loaded_address": "0x73cf5",
       "bytes": 6,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "double_float_shift_low_again_",
+      "object": "dblflt.obj",
+      "object_sha256": "345f56c8d02d0939c70af0fe43b0de07509a673a97963af84679e91d2c1d8b1f",
+      "sha256": "32444d1ca2314b6449d98ed53575e1d1dca3e826e1d622fee4502e355a21dd85",
+      "raw_offset": "0x992fb",
+      "loaded_address": "0x73cfb",
+      "bytes": 2,
       "le_pointers": 0
     },
     {
