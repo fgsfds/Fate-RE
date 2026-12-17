@@ -31,6 +31,9 @@ extern void mask_saved_flags(void);
 #pragma aux mask_saved_flags = "and ebp,30h" modify exact [];
 extern FormatStream *active_stream(void);
 #pragma aux active_stream = value [esi] modify exact [];
+/* Bind the flush argument after restoring the mode byte. */
+extern FormatStream *stream_in_eax(FormatStream *);
+#pragma aux stream_in_eax = parm [eax] value [eax] modify exact [];
 extern FormatStream *stream_argument(void);
 #pragma aux stream_argument = "mov eax,esi" value [eax] modify exact [eax];
 extern char *original_buffer(void);
@@ -68,6 +71,9 @@ extern unsigned char mode_from_ah(void);
 #pragma aux mode_from_ah = value [ah] modify exact [];
 extern unsigned char mode_from_bl(void);
 #pragma aux mode_from_bl = value [bl] modify exact [];
+/* Conservatively reserve EAX until the mode has been restored. */
+extern unsigned char restored_mode_in_bl(unsigned char);
+#pragma aux restored_mode_in_bl = parm [bl] value [bl] modify exact [eax];
 extern unsigned char mode_in_bl(unsigned char);
 #pragma aux mode_in_bl = parm [bl] value [bl] modify exact [];
 extern void status_in_edi(unsigned);
@@ -116,9 +122,9 @@ int write_stream_format(FormatStream *stream, const char *format, void *args)
         mode_in_ah(active_stream()->flags.bytes.mode);
         mode_in_ah(mode_from_ah() & 0xfa);
         mode_in_bl(mode_from_ah());
-        active_stream()->flags.bytes.mode = mode_from_ah();
-        mode = mode_in_bl(mode_from_bl() | 4);
-        flush_target = stream_argument();
+        *(volatile unsigned char *)&active_stream()->flags.bytes.mode = mode_from_ah();
+        mode = restored_mode_in_bl(mode_from_bl() | 4);
+        flush_target = stream_in_eax(active_stream());
         active_stream()->flags.bytes.mode = mode;
         flush_stream(flush_target);
     }
