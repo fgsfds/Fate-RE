@@ -33180,6 +33180,17 @@ for _public, _object, _size, _hash, _sites in MORE_FIELD_LOADS:
         LEAF_CODE_SLICES[_symbol] = (_public, 0, _size, _size + 1)
         MORE_FIELD_SITES.append((_raw, _size))
 
+from extended_store_placements import STORES as EXTENDED_STORES
+EXTENDED_STORE_SITES = []
+for _public, _object, _lo, _hi, _extent, _hash, _sites in EXTENDED_STORES:
+    LEAF_CONTEXT_SHA256[_public] = _hash
+    LEAF_CONTEXT_FIXUPS[_public] = {}
+    for _raw in _sites:
+        _symbol = f'extended_store_{_raw:x}_'
+        LEAVES[_symbol] = (_raw, _hi - _lo)
+        LEAF_CODE_SLICES[_symbol] = (_public, _lo, _hi, _extent)
+        EXTENDED_STORE_SITES.append((_raw, _hi - _lo))
+
 LEAVES['allocate_dos_buffer_'] = (0x8bb4a, 54)
 LEAF_CONTEXT_FIXUPS['allocate_dos_buffer_'] = {}
 

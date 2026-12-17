@@ -8673,6 +8673,11 @@ for _public, _object, _size, _hash, _sites in MORE_FIELD_LOADS:
     for _raw in _sites:
         OBJECT_NAMES[f'more_field_{_raw:x}_'] = _object
 
+from extended_store_placements import STORES as EXTENDED_STORES
+for _public, _object, _lo, _hi, _extent, _hash, _sites in EXTENDED_STORES:
+    for _raw in _sites:
+        OBJECT_NAMES[f'extended_store_{_raw:x}_'] = _object
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
