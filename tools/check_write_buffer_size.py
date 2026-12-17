@@ -17,7 +17,8 @@ REGS = tuple(getattr(r, 'UC_X86_REG_' + name)
 def check(obj):
     blob = Path(obj).read_bytes()
     segments, publics = read_object(blob)
-    names = ('text_write_buffer_size_', 'align_write_buffer_', 'clear_write_count_', 'clear_write_cursor_')
+    names = ('text_write_buffer_size_', 'align_write_buffer_', 'clear_write_count_', 'clear_write_cursor_',
+             'append_write_carriage_return_', 'is_write_line_feed_')
     if [name for _, _, name in publics] != list(names) or read_fixups(blob):
         raise ValueError('Unexpected buffer selector object')
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
@@ -26,7 +27,7 @@ def check(obj):
     rng = random.Random(0x230)
     cases = [0, 0x22f, 0x230, 0x231, 0xffffffff]
     cases.extend(rng.getrandbits(32) for _ in range(1000))
-    for _, offset, name in publics:
+    for _, offset, name in publics[:4]:
         for available in cases:
             initial = [rng.getrandbits(32) for _ in REGS]
             initial[3] = available
@@ -49,6 +50,31 @@ def check(obj):
                     or cpu.reg_read(r.UC_X86_REG_ESP) != 0x13f004
                     or [cpu.reg_read(reg) for reg in REGS] != expected):
                 raise AssertionError(f'Incorrect buffer contract for {name} at {available:#x}')
+
+    for _, offset, name in publics[4:]:
+        for value in cases:
+            initial = [rng.getrandbits(32) for _ in REGS]
+            initial[0] = 0x120000
+            initial[4] = value & 255
+            expected = initial.copy()
+            memory = bytearray(b'\xA5' * 258)
+            memory[0] = value & 255
+            cpu.mem_write(0x120000, bytes(memory))
+            if name == names[4]:
+                memory[initial[4]] = 13
+                expected[4] += 1
+            else:
+                expected[0] = int(memory[0] == 10)
+            for reg, reg_value in zip(REGS, initial):
+                cpu.reg_write(reg, reg_value)
+            cpu.reg_write(r.UC_X86_REG_ESP, 0x13f000)
+            cpu.mem_write(0x13f000, struct.pack('<I', 0x130000))
+            cpu.emu_start(0x110000 + offset, 0x130000, count=20)
+            if (cpu.reg_read(r.UC_X86_REG_EIP) != 0x130000
+                    or cpu.reg_read(r.UC_X86_REG_ESP) != 0x13f004
+                    or [cpu.reg_read(reg) for reg in REGS] != expected
+                    or bytes(cpu.mem_read(0x120000, len(memory))) != bytes(memory)):
+                raise AssertionError(f'Incorrect newline contract for {name} at {value:#x}')
     return len(cases) * len(publics)
 
 

@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3801,
-  "unique_code_bytes": 54505,
+  "routines": 3803,
+  "unique_code_bytes": 54497,
   "le_pointers": 1703,
   "non_routine_code_spans": [
     {
@@ -47075,15 +47075,39 @@
       "le_pointers": 0
     },
     {
-      "symbol": "write__append_seek_retained_1_buffer_size_retained_suffix_buffer_setup_retained_suffix",
+      "symbol": "write__append_seek_retained_1_buffer_size_retained_suffix_buffer_setup_retained_suffix_crlf_retained_0",
       "source": "src/runtime/dos_write_and_convert.asm",
       "binary": "dos_write_and_convert.bin",
-      "sha256": "93edaea13295acaebe47ebecd63a534b9001abccc85321e8df5483ae2566a139",
-      "bytes": 56,
+      "sha256": "82edf9c43f567dae6f6d0b4ab0eb26866d7d8a8374c3e431307e4e34e0990042",
+      "bytes": 32,
       "raw_offset": "0x88170",
       "loaded_address": "0x62b70",
       "public_entry": "0x62b70",
       "binary_offset": 217,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "write__append_seek_retained_1_buffer_size_retained_suffix_buffer_setup_retained_suffix_crlf_retained_suffix_crlf_retained_0",
+      "source": "src/runtime/dos_write_and_convert.asm",
+      "binary": "dos_write_and_convert.bin",
+      "sha256": "eea89473ada3b7b8e950af2d1df19e1a3e44c9b24b6f0adeea3a3d9e703f4df0",
+      "bytes": 5,
+      "raw_offset": "0x88193",
+      "loaded_address": "0x62b93",
+      "public_entry": "0x62b93",
+      "binary_offset": 252,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "write__append_seek_retained_1_buffer_size_retained_suffix_buffer_setup_retained_suffix_crlf_retained_suffix_crlf_retained_suffix",
+      "source": "src/runtime/dos_write_and_convert.asm",
+      "binary": "dos_write_and_convert.bin",
+      "sha256": "e54a38dba211e526b05907ec99d2750c9e398d50a58ea748ef3d71a551f4235a",
+      "bytes": 11,
+      "raw_offset": "0x8819d",
+      "loaded_address": "0x62b9d",
+      "public_entry": "0x62b9d",
+      "binary_offset": 262,
       "le_pointers": 0
     }
   ]

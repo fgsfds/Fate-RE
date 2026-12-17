@@ -7568,6 +7568,12 @@ _split_assembly_c_slices(_write_row[0],
     tuple((0x62b67 + lo - _write_row[3], 0x62b67 + hi - _write_row[3])
           for lo, hi in ((0, 3), (3, 5), (5, 7), (7, 9))), 'buffer_setup')
 
+# Translate LF and insert CR using the compiled text-write helpers.
+for _start, _end in ((0x62b90, 0x62b93), (0x62b98, 0x62b9d)):
+    _row = next(row for row in ROUTINES if row[1] == 'runtime/dos_write_and_convert.asm'
+                and row[3] <= _start and _end <= row[3] + row[4])
+    _split_assembly_c_slices(_row[0], ((_start - _row[3], _end - _row[3]),), 'crlf')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

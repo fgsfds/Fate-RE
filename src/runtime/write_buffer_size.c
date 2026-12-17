@@ -19,3 +19,19 @@ unsigned clear_write_count(void) { return 0; }
 unsigned clear_write_cursor(void);
 #pragma aux clear_write_cursor value [esi] modify exact [esi];
 unsigned clear_write_cursor(void) { return 0; }
+
+/* Translate a text newline to the DOS carriage-return prefix. */
+unsigned append_write_carriage_return(unsigned char *, unsigned);
+#pragma aux append_write_carriage_return parm [eax] [esi] value [esi] modify exact [esi];
+unsigned append_write_carriage_return(unsigned char *buffer, unsigned index)
+{
+    buffer[index] = 13;
+    return index + 1;
+}
+
+int is_write_line_feed(const unsigned char *);
+#pragma aux is_write_line_feed parm [eax] value [eax] modify exact [eax];
+int is_write_line_feed(const unsigned char *source)
+{
+    return *source == 10;
+}
