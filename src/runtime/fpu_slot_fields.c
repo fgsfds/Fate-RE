@@ -54,3 +54,41 @@ unsigned short read_x87_source_exponent(void)
 {
     return *(unsigned short *)&current_frame()->slots[source_slot() + 8];
 }
+
+/* Store into the slot selected by EDI or ESI. */
+void write_x87_slot_low(Word);
+#pragma aux write_x87_slot_low parm [eax] modify exact [];
+void write_x87_slot_low(Word value)
+{
+    *(Word *)&current_frame()->slots[current_slot()] = value;
+}
+void write_x87_slot_high(Word);
+#pragma aux write_x87_slot_high parm [eax] modify exact [];
+void write_x87_slot_high(Word value)
+{
+    *(Word *)&current_frame()->slots[current_slot() + 4] = value;
+}
+void write_x87_slot_exponent(Word);
+#pragma aux write_x87_slot_exponent parm [eax] modify exact [];
+void write_x87_slot_exponent(Word value)
+{
+    *(unsigned short *)&current_frame()->slots[current_slot() + 8] = value;
+}
+void write_x87_source_low(Word);
+#pragma aux write_x87_source_low parm [eax] modify exact [];
+void write_x87_source_low(Word value)
+{
+    *(Word *)&current_frame()->slots[source_slot()] = value;
+}
+void write_x87_source_high(Word);
+#pragma aux write_x87_source_high parm [eax] modify exact [];
+void write_x87_source_high(Word value)
+{
+    *(Word *)&current_frame()->slots[source_slot() + 4] = value;
+}
+void write_x87_source_exponent(Word);
+#pragma aux write_x87_source_exponent parm [eax] modify exact [];
+void write_x87_source_exponent(Word value)
+{
+    *(unsigned short *)&current_frame()->slots[source_slot() + 8] = value;
+}

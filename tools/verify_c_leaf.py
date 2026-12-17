@@ -35222,3 +35222,24 @@ for _symbol, _public, _offset, _length, _size, _hash in _X87_SOURCE_LOADS:
     LEAF_CODE_SLICES[_symbol] = (_public, 0, _length, _size)
     LEAF_CONTEXT_SHA256[_public] = _hash
     LEAF_CONTEXT_FIXUPS[_public] = {}
+
+# Store the three extended fields through the selected x87 slot index.
+_X87_STORE_FIELDS = (
+    ('low', 4, '72ff4087f511727cf5ad6f7b5ecdea2549c4944f148c0ec90c244cb0d67a63b7', 'd6508ad217c3f2c85f40f58c2eab351f1c387a57f55273bf7fd5a8df566e6775'),
+    ('high', 4, 'e9190f2f0c45050860da7db07852304c454e3cf5799393e512427459ad0c45ac', '5c6ba2c908e6650479d801526b36b1039bbbbacafe5f7c9f846adb9d1ecea8be'),
+    ('exponent', 5, '6962e31aa4092f20188eeb27e540bebfd53f9d581c6c02ff6c3f91de4d14609d', '64a14d46d6671dffcb662d800fb8b332b871bc75dc028242f03b5da9ed2aea8e'),
+)
+_X87_STORE_SITES = ((0x8dc45, 'slot'), (0x8e085, 'slot'),
+                    (0x8e70a, 'source'), (0x8e75a, 'source'))
+for _field, _length, _slot_hash, _source_hash in _X87_STORE_FIELDS:
+    for _kind, _hash in (('slot', _slot_hash), ('source', _source_hash)):
+        _public = f'write_x87_{_kind}_{_field}_'
+        LEAF_CONTEXT_SHA256[_public] = _hash
+        LEAF_CONTEXT_FIXUPS[_public] = {}
+        for _site, _site_kind in _X87_STORE_SITES:
+            if _kind != _site_kind:
+                continue
+            _raw = _site + {'low': 0, 'high': 8, 'exponent': 17}[_field]
+            _symbol = f'x87_store_{_field}_{_raw:x}_'
+            LEAVES[_symbol] = (_raw, _length)
+            LEAF_CODE_SLICES[_symbol] = (_public, 0, _length, _length + 1)
