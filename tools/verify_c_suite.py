@@ -8264,6 +8264,8 @@ OBJECT_NAMES.update(dict.fromkeys(('read_text_eof_check_', 'read_text_cr_check_'
 COMPILER_GROUP_PUBLIC_LAYOUTS['iomode'] = tuple((s, sum(LEAVES[p][1] for p in DOS_DESCRIPTOR_MODES[:i])) for i, s in enumerate(DOS_DESCRIPTOR_MODES)) + (('classify_read_text_byte_', 383), ('rewind_read_text_eof_', 410), ('skip_dos_path_spaces_', 428), ('combine_dos_open_mode_', 436), ('open_existing_dos_file_', 443), ('select_open_dos_handle_', 458), ('check_existing_dos_handle_', 467), ('reject_existing_dos_file_', 498), ('truncate_open_dos_file_', 523), ('create_open_dos_file_', 535), ('translate_read_dos_error_', 551), ('prepare_dos_creation_attributes_', 561), ('derive_dos_handle_flags_', 587), ('apply_dos_access_mode_', 605), ('select_dos_translation_', 632), ('read_dos_buffer_', 658), ('translate_text_dos_error_', 668))
 GROUPS['dwrite'] = (124, ())
 OBJECT_NAMES.update(dict.fromkeys(('write_append_seek_', 'write_chunk_flush_', 'write_full_flush_', 'write_tail_flush_'), 'dwrite'))
+OBJECT_NAMES.update(dict.fromkeys(('write_binary_partial_error_', 'write_cr_partial_error_',
+                                   'write_tail_partial_error_'), 'dwrite'))
 COMPILER_GROUP_PUBLIC_LAYOUTS['dwrite'] = (('write_stream_descriptor_', 0),)
 
 COMPILER_GROUP_PUBLIC_LAYOUTS['strmore'] = (

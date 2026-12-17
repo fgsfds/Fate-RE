@@ -7574,6 +7574,12 @@ for _start, _end in ((0x62b90, 0x62b93), (0x62b98, 0x62b9d)):
                 and row[3] <= _start and _end <= row[3] + row[4])
     _split_assembly_c_slices(_row[0], ((_start - _row[3], _end - _row[3]),), 'crlf')
 
+# Reuse the descriptor writer's verified errno call on each partial write.
+for _start in (0x62b30, 0x62bc1, 0x62c4d):
+    _row = next(row for row in ROUTINES if row[1] == 'runtime/dos_write_and_convert.asm'
+                and row[3] <= _start and _start + 10 <= row[3] + row[4])
+    _split_assembly_c_slices(_row[0], ((_start - _row[3], _start + 10 - _row[3]),), 'partial_error')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

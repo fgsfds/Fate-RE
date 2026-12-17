@@ -35153,3 +35153,19 @@ for _symbol, _raw, _public, _lo, _hi, _size in (
 ):
     LEAVES[_symbol] = (_raw, _hi - _lo)
     LEAF_CODE_SLICES[_symbol] = (_public, _lo, _hi, _size)
+
+# The DOS text writer reports partial writes through the same errno call as
+# the descriptor writer. Verify the complete compiler context and its bindings.
+LEAF_CONTEXT_SHA256['write_stream_descriptor_'] = 'c6bc51c4eb8bed9aed93f6703ed21469bf9d67b418d1b23e4e554fec2dec63ba'
+LEAF_CONTEXT_FIXUPS['write_stream_descriptor_'] = {
+    0x0f: ('get_io_mode_', True),
+    0x3e: ('set_dos_errno_', True),
+    0x6e: ('set_errno_', True),
+}
+for _symbol, _raw in (
+    ('write_binary_partial_error_', 0x88130),
+    ('write_cr_partial_error_', 0x881c1),
+    ('write_tail_partial_error_', 0x8824d),
+):
+    LEAVES[_symbol] = (_raw, 10)
+    LEAF_CODE_SLICES[_symbol] = ('write_stream_descriptor_', 0x68, 0x72, 124)
