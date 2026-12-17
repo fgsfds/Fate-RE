@@ -144,10 +144,10 @@ extern void load_string_segment(void);
 #pragma aux load_string_segment = 0x8e 0xc0 modify exact [];
 extern unsigned char string_flags(void);
 #pragma aux string_flags = value [bh] modify exact [];
-extern unsigned read_wide_length_byte(void);
-#pragma aux read_wide_length_byte = "xor eax,eax" 0x66 0x26 0x8b 0x01 "add ecx,2" value [eax] modify exact [eax ecx];
-extern unsigned read_length_byte(void);
-#pragma aux read_length_byte = "xor eax,eax" "mov al,es:[ecx]" "inc ecx" value [eax] modify exact [eax ecx];
+extern unsigned read_wide_length_byte(unsigned);
+#pragma aux read_wide_length_byte = 0x66 0x26 0x8b 0x01 parm [eax] value [eax] modify exact [eax];
+extern unsigned read_length_byte(unsigned);
+#pragma aux read_length_byte = "mov al,es:[ecx]" parm [eax] value [eax] modify exact [eax];
 
 extern unsigned long hex_number(void);
 #pragma aux hex_number = value [eax] modify exact [];
@@ -447,10 +447,12 @@ prepare_string_length:
     if (kind != 'S')
         goto terminated_string;
     if (string_flags() & 0x20) {
-        read_wide_length_byte();
+        read_wide_length_byte(in_eax(0));
+        in_ecx(string_offset() + 2);
         goto numeric_prefix;
     }
-    read_length_byte();
+    read_length_byte(in_eax(0));
+    in_ecx(string_offset() + 1);
     goto numeric_prefix;
 terminated_string:
     if (string_flags() & 0x20) {
