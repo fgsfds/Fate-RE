@@ -28,12 +28,12 @@ extern void deny_access(void);
 extern void translate_carry(void);
 #pragma aux translate_carry = "sbb ecx,ecx" "mov cx,ax" modify exact [ecx];
 
-extern void copy_translated_result(void);
-#pragma aux copy_translated_result = "mov eax,ecx" "mov ebx,eax" "mov edx,eax" modify exact [eax ebx edx];
 
 extern void restore_access_registers(void);
 #pragma aux restore_access_registers = "pop ecx" "pop ebx" "ret" modify exact [];
 
+extern unsigned long from_cx(void);
+#pragma aux from_cx = value [ecx] modify exact [];
 extern unsigned long from_ax(void);
 #pragma aux from_ax = value [eax] modify exact [];
 extern void in_ax(unsigned long);
@@ -58,10 +58,17 @@ void access(void)
     deny_access();
 }
 
+/* Conservative clobbers keep the compiler from coalescing the result copies. */
+extern void copy_to_ax(unsigned long);
+#pragma aux copy_to_ax = "" parm [eax] modify exact [ecx];
+extern void copy_to_bx(unsigned long);
+#pragma aux copy_to_bx = "" parm [ebx] modify exact [ebx];
 void access_translate(void)
 {
     translate_carry();
-    copy_translated_result();
+    copy_to_ax(from_cx());
+    copy_to_bx(from_ax());
+    in_dx(from_ax());
     in_bx(from_bx() & 0xffffUL);
     in_dx(from_dx() >> 16);
     in_ax(from_bx());
