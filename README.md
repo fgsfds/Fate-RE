@@ -11,6 +11,8 @@ the earlier assembly reconstruction.
 
 ## Restoration progress
 
+The [format converter](src/runtime/format_value.c) now advances and stores argument cursors in C. The [string search](src/runtime/strstr.c) also loads the pattern byte in C, removing 11 inline bytes in total.
+
 The [environment copy](src/runtime/environment_copy.c) now initializes its string counter in C, removing two inline bytes. CODE and fixups remain identical.
 
 The [environment allocation](src/runtime/environment_copy.c) now computes the allocation size in C, removing four inline bytes. CODE and fixups remain identical.
@@ -228,12 +230,12 @@ The [additional field readers](src/runtime/extended_fields.c) supply 127 more co
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 335,783 | 80.982% |
+| Compiler-generated instructions | 335,794 | 80.985% |
 | Compiler tables and alignment | 2,607 | 0.629% |
-| Inline assembly in C objects | 18,579 | 4.481% |
+| Inline assembly in C objects | 18,568 | 4.478% |
 | Standalone assembly, tables and alignment | 53,434 | 12.887% |
 | Unattributed code | 4,236 | 1.022% |
-| **Known assembly including inline assembly** | 72,013 | 17.368% |
+| **Known assembly including inline assembly** | 72,002 | 17.365% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.

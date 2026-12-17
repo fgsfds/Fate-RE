@@ -1,3 +1,5 @@
+extern unsigned char pattern_in_dl(unsigned char);
+#pragma aux pattern_in_dl = "" parm [dl] value [dl] modify exact [];
 /* Search a NUL-terminated string using the Watcom near-string convention.
    Watcom owns EBX/ECX/ESI/EDI preservation; EBP and real scratch storage stay
    explicit because the existing search helpers address that saved frame. */
@@ -18,7 +20,7 @@ extern char *current_haystack(void);
  * The encoded branches keep the original short jumps and first near jump.
  */
 extern void scan_single_character(void);
-#pragma aux scan_single_character = "mov dl,[ebx]" \
+#pragma aux scan_single_character = \
     "mov al,[esi]" 0x3a 0xc2 0x74 0x16 "cmp al,0" 0x0f 0x84 0x0c 0 0 0 \
     "inc esi" "mov al,[esi]" 0x3a 0xc2 0x74 0x07 "inc esi" "cmp al,0" \
     0x75 0xe6 0x2b 0xf6 modify exact [eax edx esi];
@@ -87,6 +89,7 @@ single_result_path:
         goto done;
     }
     if (!*(needle_argument() + 1)) {
+        pattern_in_dl(*pattern());
         scan_single_character();
         goto single_result_path;
     }

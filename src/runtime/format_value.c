@@ -93,14 +93,17 @@ extern unsigned char old_flags_in_ah(void);
 extern unsigned char old_flags_in_al(void);
 #pragma aux old_flags_in_al = value [al] modify exact [];
 
-extern void read_unsigned_int(void);
-#pragma aux read_unsigned_int = "mov ebp,[edx]" "add ebp,4" "mov [edx],ebp" "mov ebp,[ebp-4]" modify exact [];
+extern void advance_argument_cursor(void);
+#pragma aux advance_argument_cursor = "mov ebp,[edx]" "add ebp,4" modify exact [];
+extern void load_cursor_argument(void);
+#pragma aux load_cursor_argument = "mov ebp,[ebp-4]" modify exact [];
 extern void load_long_argument(void);
 #pragma aux load_long_argument = "mov ebp,[ebx-4]" modify exact [];
 extern void load_short_argument(void);
 #pragma aux load_short_argument = "movzx ebp,word ptr [eax-4]" modify exact [];
 extern unsigned long argument_value(void);
 #pragma aux argument_value = value [ebp] modify exact [];
+/* Retain this unused declaration for Watcom 10.5 frame code generation. */
 extern long read_signed_long(void);
 #pragma aux read_signed_long = "mov ebp,[edx]" "add ebp,4" "mov [edx],ebp" \
     "mov edx,edi" "mov eax,[ebp-4]" value [eax] modify exact [eax edx];
@@ -240,7 +243,11 @@ unsigned_argument:
         load_short_argument();
     }
     else
-        read_unsigned_int();
+    {
+        advance_argument_cursor();
+        *(unsigned long *)remaining_arguments() = argument_value();
+        load_cursor_argument();
+    }
     state()->flags &= ~6;
 numeric_precision:
     if (state()->length != -1)
@@ -386,7 +393,10 @@ signed_short:
         in_eax(*(short *)(cursor - 4));
         goto write_integer_digits;
     }
-    number = read_signed_long();
+    advance_argument_cursor();
+    *(unsigned long *)remaining_arguments() = argument_value();
+    in_edx((long)output());
+    number = in_eax(*(long *)(argument_value() - 4));
     ltoa(number, integer_buffer(), current_base());
     goto check_zero_precision;
 
