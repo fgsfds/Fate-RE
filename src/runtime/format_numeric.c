@@ -20,7 +20,7 @@ extern char *fixed_following(void);
 
 /* Watcom's formatter uses ECX, ESI, EDI and EBP for these two loops. */
 extern void prepare_hex(char *, int);
-#pragma aux prepare_hex = "push ebp" "sub esp,4" "mov ebp,edx" "mov [esp],ebx" "mov ebx,16" "mov edi,ebp" \
+#pragma aux prepare_hex = "push ebp" "sub esp,4" "mov ebp,edx" "mov [esp],ebx" "mov ebx,16" \
     parm [edx] [ebx] modify exact [ebx edi];
 extern long hex_input(void);
 #pragma aux hex_input = value [eax] modify exact [];
@@ -68,6 +68,7 @@ void format_padded_hex(long number, char *out, int width)
     char digit;
 
     prepare_hex(out, width);
+    hex_begin_in_edi(hex_frame_base());
     ltoa(hex_input(), hex_buffer(), hex_radix());
     /* The intrinsic scans the buffer while ES matches DS. */
     begin_hex_scan();

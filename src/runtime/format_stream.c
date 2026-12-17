@@ -54,8 +54,8 @@ extern unsigned char restore_direct_mode(void);
 #pragma aux restore_direct_mode = "or bl,4" value [bl] modify exact [ebx];
 extern unsigned restore_status_bits(unsigned);
 #pragma aux restore_status_bits = "or edi,ebp" parm [edi] value [edi] modify exact [edi];
-extern int return_count(void);
-#pragma aux return_count = "mov eax,edx" value [eax] modify exact [eax];
+extern int count_from_edx(void);
+#pragma aux count_from_edx = value [edx] modify exact [];
 extern void restore_status_frame(void);
 #pragma aux restore_status_frame = "pop ebp" modify exact [];
 
@@ -90,7 +90,7 @@ int write_stream_format(FormatStream *stream, const char *format, void *args)
     if (active_stream()->flags.bytes.status & 0x20)
         count_in_edx(-1);
     status = restore_status_bits(active_stream()->flags.word);
-    count = return_count();
+    count = count_from_edx();
     active_stream()->flags.word = status;
     restore_status_frame();
     return count;
