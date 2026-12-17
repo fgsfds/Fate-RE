@@ -11,6 +11,8 @@ the earlier assembly reconstruction.
 
 ## Restoration progress
 
+The [environment copy](src/runtime/environment_copy.c) now initializes its string counter in C, removing two inline bytes. CODE and fixups remain identical.
+
 The [environment allocation](src/runtime/environment_copy.c) now computes the allocation size in C, removing four inline bytes. CODE and fixups remain identical.
 
 The [environment copy](src/runtime/environment_copy.c) now clears the vector offset in C, removing two inline bytes. CODE and fixups remain identical.
@@ -226,12 +228,12 @@ The [additional field readers](src/runtime/extended_fields.c) supply 127 more co
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 335,781 | 80.982% |
+| Compiler-generated instructions | 335,783 | 80.982% |
 | Compiler tables and alignment | 2,607 | 0.629% |
-| Inline assembly in C objects | 18,581 | 4.481% |
+| Inline assembly in C objects | 18,579 | 4.481% |
 | Standalone assembly, tables and alignment | 53,434 | 12.887% |
 | Unattributed code | 4,236 | 1.022% |
-| **Known assembly including inline assembly** | 72,015 | 17.368% |
+| **Known assembly including inline assembly** | 72,013 | 17.368% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.
