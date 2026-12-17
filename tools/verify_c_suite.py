@@ -8722,6 +8722,10 @@ for _symbol, *_ in _EXTENDED_COMPARE_EQUALITIES:
     OBJECT_NAMES[_symbol] = 'cmpfld'
 COMPILER_GROUP_PUBLIC_LAYOUTS['cmpfld'] += (('same_exponent_', 22), ('same_high_', 35), ('same_low_', 40))
 
+from verify_c_leaf import _EXTENDED_HIGH_BIT_SITES
+for _raw in _EXTENDED_HIGH_BIT_SITES:
+    OBJECT_NAMES[f'extended_high_bit_{_raw:x}_'] = 'pkdbl'
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

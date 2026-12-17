@@ -35507,3 +35507,9 @@ for _symbol, _raw, _public, _lo, _hi, _size in _EXTENDED_COMPARE_EQUALITIES:
 LEAF_CONTEXT_SHA256['same_exponent_'] = '7cdf485edc097a423522cb916d7f5ae65a2acd2f223498d9eb295a285067344a'
 LEAF_CONTEXT_SHA256['same_high_'] = '0751ac3dcdd33e54d742810c6cd3597cb3f7f17a4e5a4b840b5423a6b2762efe'
 LEAF_CONTEXT_SHA256['same_low_'] = 'f2f0a72888babae5c9336a4c07c6ca083041e90f79655063f2a6084bb427351f'
+# The explicit high significand bit is shared by normalization and special values.
+_EXTENDED_HIGH_BIT_SITES = (0x8ed33, 0x8ee3b, 0x8eeba, 0x8f0c5, 0x8f703, 0x8fea1)
+for _raw in _EXTENDED_HIGH_BIT_SITES:
+    _symbol = f'extended_high_bit_{_raw:x}_'
+    LEAVES[_symbol] = (_raw, 5)
+    LEAF_CODE_SLICES[_symbol] = ('pack_double_model_', 55, 60, 382)
