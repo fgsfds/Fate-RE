@@ -37,6 +37,13 @@ both result words against the original, with the model compiled by Watcom
 10.5. Replacing the existing inline instructions still requires exact
 instruction placement and ABI verification.
 
+The pinned Watcom 10.5 probe replacing `rotate_low()` with
+`in_eax((eax_value() >> 4) | (eax_value() << 28))` produced 99 CODE bytes.
+The matching implementation produces 86. The compiler uses separate shifts
+and an OR, and saves EBX. A C local for saving ECX around the subnormal loop
+produced 96 bytes, or 102 with a volatile local. Keep the current register
+bindings until a candidate reproduces the original bytes and ABI.
+
 Pinned Watcom 10.5, normally `/4r /s /or /bt=dos`, windowless DOSBox.
 Keep only failed shapes that change the next useful probe. Logs and variants
 stay in ignored `work/`; remove entries when fixed. See
