@@ -124,8 +124,8 @@ extern char normalize_separator(unsigned, char *);
 extern void begin_path_output(char *);
 #pragma aux begin_path_output = "mov edi,[esp+10h]" "mov esi,eax" \
     parm [eax] modify exact [eax esi edi];
-extern char blank_separator(void);
-#pragma aux blank_separator = "xor ah,ah" value [ah] modify exact [eax];
+extern char high_separator_byte(char);
+#pragma aux high_separator_byte = parm [ah] value [ah] modify exact [eax];
 extern char *path_output(void);
 #pragma aux path_output = value [esi] modify exact [];
 extern void set_path_output(char *);
@@ -180,7 +180,7 @@ void make_path(char *out, const char *drive, const char *directory, const char *
     unsigned input;
 
     begin_path_output(out);
-    saved_slash = blank_separator();
+    saved_slash = high_separator_byte(0);
     if (drive_input()) {
         current = byte_in_al(*drive_input());
         if (current) {

@@ -11,6 +11,9 @@ the earlier assembly reconstruction.
 
 ## Restoration progress
 
+The [path builder](src/runtime/spawn_path.c) now clears the saved separator
+in C. The Watcom marker comparison confirms two fewer inline bytes.
+
 The [heap release](src/runtime/dos_free.c) now generates the high-byte clear
 in C. The marker comparison confirms two fewer inline bytes.
 
@@ -263,12 +266,12 @@ The [additional field readers](src/runtime/extended_fields.c) supply 127 more co
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 336,209 | 81.085% |
+| Compiler-generated instructions | 336,211 | 81.085% |
 | Compiler tables and alignment | 2,607 | 0.629% |
-| Inline assembly in C objects | 18,754 | 4.523% |
+| Inline assembly in C objects | 18,752 | 4.522% |
 | Standalone assembly, tables and alignment | 53,430 | 12.886% |
 | Unattributed code | 3,639 | 0.878% |
-| **Known assembly including inline assembly** | 72,184 | 17.409% |
+| **Known assembly including inline assembly** | 72,182 | 17.408% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.
