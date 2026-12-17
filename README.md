@@ -11,6 +11,8 @@ the earlier assembly reconstruction.
 
 ## Restoration progress
 
+The [DOS path parser](src/runtime/spawn_path.c) now reads and binds more cursor bytes in C, removing 15 inline bytes. The exact build and 499 fixtures pass.
+
 The [DOS path parser](src/runtime/spawn_path.c) and [stream formatter](src/runtime/format_stream.c) now bind their arguments in C, removing 10 inline bytes. The exact build and 499 fixtures pass.
 
 The [DOS access error path](src/runtime/dos_access.c) now copies its result registers in C, removing six inline bytes. The exact build and 499 fixtures pass.
@@ -208,12 +210,12 @@ The [additional field readers](src/runtime/extended_fields.c) supply 127 more co
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 335,582 | 80.934% |
+| Compiler-generated instructions | 335,597 | 80.937% |
 | Compiler tables and alignment | 2,607 | 0.629% |
-| Inline assembly in C objects | 18,605 | 4.487% |
+| Inline assembly in C objects | 18,590 | 4.483% |
 | Standalone assembly, tables and alignment | 53,437 | 12.888% |
 | Unattributed code | 4,408 | 1.063% |
-| **Known assembly including inline assembly** | 72,042 | 17.375% |
+| **Known assembly including inline assembly** | 72,027 | 17.371% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.
