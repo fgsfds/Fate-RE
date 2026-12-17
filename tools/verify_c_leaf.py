@@ -33169,6 +33169,17 @@ for _op, _reg, _operand, _size, _hash, _sites in FP_IMMEDIATE_OPERATIONS:
         LEAF_CODE_SLICES[_symbol] = (_public, 0, _size, _size + 1)
         FP_IMMEDIATE_SITES.append((_raw, _size))
 
+from extended_more_field_placements import LOADS as MORE_FIELD_LOADS
+MORE_FIELD_SITES = []
+for _public, _object, _size, _hash, _sites in MORE_FIELD_LOADS:
+    LEAF_CONTEXT_SHA256[_public] = _hash
+    LEAF_CONTEXT_FIXUPS[_public] = {}
+    for _raw in _sites:
+        _symbol = f'more_field_{_raw:x}_'
+        LEAVES[_symbol] = (_raw, _size)
+        LEAF_CODE_SLICES[_symbol] = (_public, 0, _size, _size + 1)
+        MORE_FIELD_SITES.append((_raw, _size))
+
 LEAVES['allocate_dos_buffer_'] = (0x8bb4a, 54)
 LEAF_CONTEXT_FIXUPS['allocate_dos_buffer_'] = {}
 

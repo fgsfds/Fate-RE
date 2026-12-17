@@ -73,6 +73,7 @@ def main():
     for field, public, pointer, raw in READERS:
         raw, size = (raw, SIZES[field]) if raw is not None else locations[field]
         cpu.mem_write(0x100000, image[raw:raw + size])
+        cpu.ctl_remove_cache(0x100000, 0x100100)
         for _ in range(1000):
             cpu.mem_write(0x120000, rng.randbytes(10))
             initial = [rng.getrandbits(32) for _ in REGISTERS]

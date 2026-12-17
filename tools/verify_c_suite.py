@@ -8668,6 +8668,11 @@ from verify_c_leaf import FP_IMMEDIATE_SITES
 for _raw, _ in FP_IMMEDIATE_SITES:
     OBJECT_NAMES[f'fp_immediate_{_raw:x}_'] = 'immops'
 
+from extended_more_field_placements import LOADS as MORE_FIELD_LOADS
+for _public, _object, _size, _hash, _sites in MORE_FIELD_LOADS:
+    for _raw in _sites:
+        OBJECT_NAMES[f'more_field_{_raw:x}_'] = _object
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

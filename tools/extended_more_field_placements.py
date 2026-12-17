@@ -1,0 +1,32 @@
+"""Verified extended-value field loads and their original placements."""
+
+# Public, object, instruction length, context hash, raw offsets
+LOADS = (
+    ('load_exponent_eax_eax_', 'morefld', 4, '3da2c1c7da4ec5fc35faa712e9bed2336b5cdeae2d7287f2e407d817b90f3009', (0x8edb7,)),
+    ('extended_exponent_', 'extfld', 4, 'daa43f4d138aeb6318c5f88d1f0a4fa9d5c4f12921c0c48014233801c5b9c7ae', (0x8f133, 0x8fcda, 0x8eaf3, 0x8f0d8, 0x8fa3b,)),
+    ('extended_exponent_si_', 'extfld', 4, 'acb0be02221eef69ac85f5d13a5f413748a8340de2b36e87e03ea66186979cf8', (0x8fcf1, 0x8f845, 0x8ed77,)),
+    ('load_exponent_ebx_eax_', 'morefld', 4, '8ec7cc487f59fd51d58abf6c6c5b0588b5fc041121ef29ad9b738d6cf7669bb9', (0x8f90f,)),
+    ('load_exponent_ebx_ecx_', 'morefld', 4, '90e0e431edb021be2d774f042d51fc93d53ec4c0a416398cf01eb27b47659057', (0x8eb19, 0x8f26a,)),
+    ('load_exponent_ebx_edx_', 'morefld', 4, 'fe9cd75d7472e723f74e04f6b1b0602579f4d9327dc0753da3f39e75d5e481ef', (0x8eb24,)),
+    ('extended_exponent_ax_from_edi_', 'extfld', 4, '65eed30e1f384c750d240609f920f85fdf82cd272bb8f213b3a031b9c4443660', (0x8f637, 0x8f71e,)),
+    ('load_exponent_edi_ebx_', 'morefld', 4, '83baa93580829c5c35ca78550502b779be2cddd317ff2aaabb41563574e06094', (0x8f468, 0x8ff53,)),
+    ('load_exponent_edi_ecx_', 'morefld', 4, 'f315ac201165fe9ec2731505de5320bf41fb606f19db33617e1b11421472c1c6', (0x8f5f5, 0x8ff1a, 0x8fd6b,)),
+    ('extended_exponent_from_edi_', 'extfld', 4, '4b341a3149481a2429141a162a961cb17c3a0c6b67fa2d4c3a80545212f753a1', (0x8ffa3, 0x8ffaa, 0x8fab5, 0x9022e, 0x90235, 0x90251, 0x8fdc9, 0x8fdd0, 0x8fe44, 0x8fe80, 0x8fb1a, 0x8fb47, 0x8fb91, 0x9001e, 0x8fbc9, 0x8f750, 0x8f770,)),
+    ('load_exponent_edx_eax_', 'morefld', 4, 'e89c140da93a4cb77d0d341f17d696b88a1d9b5e1bf425f749e73d5c56d7b2e6', (0x8edbe,)),
+    ('load_exponent_edx_ecx_', 'morefld', 4, '0def5a18157cb15d31c72960cdd794bc4dc4d90e39dd3cbbfb06bf6594195370', (0x8f62e,)),
+    ('extended_exponent_from_edx_', 'extfld', 4, '0780f0bd574f0437a595fb3c36a6094c908ce00420cfa52bbd6e4c7ddd52eb5d', (0x8eb69,)),
+    ('load_exponent_esi_eax_', 'morefld', 4, '4b05bf37900c8a7d4bc79bc24c8c1e2178791a4a1d9121436eb3066127e17fa3', (0x8ea79,)),
+    ('load_high_eax_eax_', 'morefld', 3, '0c8ac313e7ca7a0625cd5bf5acef15732353176c9b3fb5902b78bb07726b6cd5', (0x8f105,)),
+    ('load_high_eax_edi_', 'morefld', 3, 'ac8c8e172e03883a8481552e1116614b6c353c27920a9edc8d1f156af7540f76', (0x8ed81,)),
+    ('extended_high_', 'extfld', 3, '23a8e5976efa429e3963e5d221e5b749b93a206c63ccf119ea1a2c48461116c3', (0x90140, 0x90147,)),
+    ('load_high_ebx_eax_', 'morefld', 3, '8f3ace0f98492435518e958fbca04eee759d9fc73c8f73e48734a64d7968430e', (0x8f922, 0x8f954,)),
+    ('load_high_edi_eax_', 'morefld', 3, '4703e829cd2c504bae1968b685216f9f191e08f6e2e2a6f3be0a737a92c43721', (0x8f728,)),
+    ('extended_high_from_edi_', 'extfld', 3, '66c5ac1d693a5cee59c70236c24b130a5a7a069ea7c12b150df84af0b9ea308e', (0x9024e, 0x8fe7d, 0x8fb41, 0x90018,)),
+    ('load_high_edi_edx_', 'morefld', 3, '1fad41f02ffc16f2c51c8705409dd241718cd8fe193bcdc6ffce181acf97b1cc', (0x8ff5d, 0x8ffa0, 0x8fab2, 0x9022b, 0x8fdc6, 0x8fe41, 0x8fb17, 0x8fb8e, 0x8fbc6, 0x8f74d, 0x8f76d, 0x8fa5a,)),
+    ('load_high_esi_eax_', 'morefld', 3, '6c7bdff972d8c164047366150b7840281f46151834a14d0931760fa593d26669', (0x8ea73,)),
+    ('extended_low_', 'extfld', 2, 'fcb46460dbe77a04f7eef99ee9d82d9bd0dc0ebe3a0d66f51d4b205a43f3cfe8', (0x8f152, 0x8f103,)),
+    ('load_low_eax_edi_', 'morefld', 2, 'df2a847cc4042a59e61d7df77340044f2ed0a8859b3fb4a0d8e17001195f166c', (0x8ed89,)),
+    ('load_low_edi_eax_', 'morefld', 2, 'cadd8f26469e7198cb603ea5ba1b165c25958dd0f2df803f0ade24798f5915ac', (0x8ff60, 0x8ff9e, 0x8fab0, 0x90229, 0x8fdc4, 0x8fe3f, 0x8fb15, 0x8fb8c, 0x8fbc4, 0x8f732, 0x8f74b, 0x8f76b, 0x8fa58,)),
+    ('extended_low_from_edi_', 'extfld', 2, '70a967aaaea774bf8fab2e7431d9fff00f76026c903522b78005d16bf0090233', (0x9024c, 0x8fe7b, 0x8fb3f, 0x90016,)),
+    ('load_low_esi_eax_', 'morefld', 2, '84cbaa8ee715d3feb299feedef2cfcf984e286c157d691573dc49dda43ef095e', (0x8ea6f,)),
+)
