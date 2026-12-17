@@ -1230,3 +1230,4 @@ runtime/extended_more_fields morefld /4r /s /or /bt=dos
 runtime/extended_field_stores fldstore /4r /s /or /bt=dos
 runtime/graphics_coordinate_reads coordrd /4r /s /or /bt=dos
 runtime/fpu_probe_update fpupdate /4r /s /or /os /bt=dos
+runtime/fpu_probe_initial fpinit /4r /s /or /os /bt=dos

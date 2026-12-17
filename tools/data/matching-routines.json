@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 14456,
-  "unique_code_bytes": 361221,
-  "le_pointers": 20848,
+  "routines": 14457,
+  "unique_code_bytes": 361227,
+  "le_pointers": 20849,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -130728,6 +130728,16 @@
       "raw_offset": "0x89c31",
       "loaded_address": "0x64631",
       "bytes": 10,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "probe_fpu_presence_store_",
+      "object": "fpinit.obj",
+      "object_sha256": "097591c0ff51b5657e983a27cea176bb47818c5c7213c89297c34cae9666d0ba",
+      "sha256": "41f60a1b87f0bc3568499862177999965e77eb5a6b6b3a8c217a64279ad69904",
+      "raw_offset": "0x89c46",
+      "loaded_address": "0x64646",
+      "bytes": 6,
       "le_pointers": 1
     },
     {

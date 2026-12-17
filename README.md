@@ -11,6 +11,9 @@ the earlier assembly reconstruction.
 
 ## Restoration progress
 
+The [FPU probe presence store](src/runtime/fpu_probe_initial.c) now emits
+six more bytes from C using the verified high-byte register binding.
+
 The [FPU probe update](src/runtime/fpu_probe_update.c) now publishes both
 status bytes in C. Object and relocation checks confirm 12 fewer standalone
 assembly bytes.
@@ -270,12 +273,12 @@ The [additional field readers](src/runtime/extended_fields.c) supply 127 more co
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 336,223 | 81.088% |
+| Compiler-generated instructions | 336,229 | 81.090% |
 | Compiler tables and alignment | 2,607 | 0.629% |
 | Inline assembly in C objects | 18,752 | 4.522% |
-| Standalone assembly, tables and alignment | 53,418 | 12.883% |
+| Standalone assembly, tables and alignment | 53,412 | 12.882% |
 | Unattributed code | 3,639 | 0.878% |
-| **Known assembly including inline assembly** | 72,170 | 17.406% |
+| **Known assembly including inline assembly** | 72,164 | 17.404% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.

@@ -7812,6 +7812,8 @@ for _raw, _, _ in COORDINATE_READS:
 
 _split_assembly_c_slices('probe_fpu', ((0x32, 0x3e),), 'type_update',
                          {0x34: 0x941a8, 0x3a: 0x941a9})
+_split_assembly_c_slices('probe_fpu_type_update_retained_0', ((0xb, 0x11),),
+                         'presence_store', {0xd: 0x941a9})
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
