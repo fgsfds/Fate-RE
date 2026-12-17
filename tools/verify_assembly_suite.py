@@ -7558,6 +7558,11 @@ for _raw, _fields in LOAD_GROUPS:
         _pos += _length
     _split_assembly_c_slices(_row[0], _cuts, 'field_reads')
 
+_write_row = next(row for row in ROUTINES if row[1] == 'runtime/dos_write_and_convert.asm'
+                  and row[3] <= 0x62b55 and 0x62b67 <= row[3] + row[4])
+_split_assembly_c_slices(_write_row[0],
+                         ((0x62b55 - _write_row[3], 0x62b67 - _write_row[3]),), 'buffer_size')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

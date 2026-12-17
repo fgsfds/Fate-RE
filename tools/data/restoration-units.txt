@@ -1218,3 +1218,4 @@ runtime/set_extended_indefinite setindef
 runtime/extended_fields extfld
 runtime/floor_extended flrext
 runtime/narrow_fields narfld
+runtime/write_buffer_size wrbufsz
