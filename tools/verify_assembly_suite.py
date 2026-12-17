@@ -7511,6 +7511,8 @@ _split_assembly_c_slices('round_single_significand_0', ((0x23, 0x2e),), 'overflo
 _split_assembly_c_slices('round_single_significand_0_overflow_store_retained_0',
                          ((4, 12), (0x1a, 0x21)), 'round_model')
 _split_assembly_c_slices('pack_single', ((5, 13),), 'round_mask_setup')
+_split_assembly_c_slices('pack_unsigned_integer',
+                         ((0x2c, 0x2f), (0x58, 0x5a), (0x5d, 0x62)), 'integer_model')
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

@@ -34972,3 +34972,14 @@ for _symbol, _raw, _lo, _hi in (
 # The binary32 packer loads the same mask and significand in the same registers.
 LEAVES['pack_single_mask_setup_'] = (0x8f25d, 8)
 LEAF_CODE_SLICES['pack_single_mask_setup_'] = ('round_model_', 0, 8, 59)
+
+# Signed and unsigned integer packing share the same magnitude and sign paths.
+LEAF_CONTEXT_SHA256['pack_signed_model_'] = 'acc33136cabd3e65583d79a980fa237d36ddcc023400b3cb64c0366e84a962a2'
+LEAF_CONTEXT_FIXUPS['pack_signed_model_'] = {}
+for _symbol, _raw, _lo, _hi in (
+    ('pack_integer_high_', 0x8f154, 0x35, 0x38),
+    ('pack_integer_negate_', 0x8f180, 0x41, 0x43),
+    ('pack_integer_indefinite_', 0x8f185, 0x27, 0x2c),
+):
+    LEAVES[_symbol] = (_raw, _hi - _lo)
+    LEAF_CODE_SLICES[_symbol] = ('pack_signed_model_', _lo, _hi, 71)

@@ -1203,3 +1203,4 @@ runtime/crt_init_records crtinitr
 runtime/stream_initial_state strmdefs
 runtime/classify_x87 x87class
 runtime/round_single_model rndmodel
+runtime/pack_integer_model pkint /4r /s /or /bt=dos
