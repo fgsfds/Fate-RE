@@ -29,8 +29,12 @@ extern void access_carry(void);
 extern void deny_access(void);
 #pragma aux deny_access = "mov al,0" modify exact [eax];
 
+extern unsigned short access_ax_word(void);
+#pragma aux access_ax_word = value [ax] modify exact [];
+extern unsigned short access_cx_word(unsigned short);
+#pragma aux access_cx_word = "" parm [cx] value [cx] modify exact [];
 extern void translate_carry(void);
-#pragma aux translate_carry = "sbb ecx,ecx" "mov cx,ax" modify exact [ecx];
+#pragma aux translate_carry = "sbb ecx,ecx" modify exact [ecx];
 
 
 extern void restore_access_registers(void);
@@ -74,6 +78,7 @@ extern void copy_to_bx(unsigned long);
 void access_translate(void)
 {
     translate_carry();
+    access_cx_word(access_ax_word());
     copy_to_ax(from_cx());
     copy_to_bx(from_ax());
     in_dx(from_ax());
