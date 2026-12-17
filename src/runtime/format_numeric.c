@@ -35,7 +35,7 @@ extern unsigned scan_count(void);
 extern void set_scan_count(unsigned);
 #pragma aux set_scan_count = parm [ecx] modify exact [];
 extern void position_hex_digits(void);
-#pragma aux position_hex_digits = "xor eax,eax" "repne scasb" "not ecx" "dec ecx" "pop es" \
+#pragma aux position_hex_digits = "repne scasb" "not ecx" "dec ecx" "pop es" \
     "mov eax,[esp]" "mov esi,ecx" \
     "mov edi,ebp" "dec eax" "lea edx,[ecx+ebp]" "lea ebx,[eax+ebp]" \
     modify exact [eax ebx ecx edx esi edi];
@@ -74,6 +74,7 @@ void format_padded_hex(long number, char *out, int width)
         unsigned count = scan_count();
         set_scan_count(count - count - 1);
     }
+    int_to_eax(0);
     position_hex_digits();
     goto check_hex_source;
     do {
