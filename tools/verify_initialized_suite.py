@@ -91,6 +91,8 @@ def verify(exe, directory, binaries):
     from match_objects import read_object
     from omf_fixups import read_fixups
     for kind, name, raw, ds, size, publics in (
+        ('runtime static stream defaults', 'strmdefs', 0xaf84e, 0x1424e, 527,
+         (('_runtime_stream_initial_state', 0),)),
         ('delimiter bit masks', 'delmask', 0x9d624, 0x2024, 8,
          (('_delimiter_bit_masks', 0),)),
         ('runtime DOS errno mapping', 'errvals', 0xb209c, 0x16a9c, 20,
@@ -147,7 +149,6 @@ def verify(exe, directory, binaries):
         ('audio driver and timer defaults', 'audio_timer_defaults.bin', 0xb1c50, 0x16650, 448),
         ('audio detector initial state', 'audio_detector_state.bin', 0xb1e10, 0x16810, 500),
         ('audio driver exchange and mixer state', 'audio_mixer_state.bin', 0xb210c, 0x16b0c, 324),
-        ('runtime static stream defaults', 'static_stream_defaults.bin', 0xaf84e, 0x1424e, 527),
         ('real-mode IPX callback stored in DATA', 'ipx_receive_callback.bin', 0xaf466, 0x13e66, 384),
         ('Build video and capture defaults', 'video_state_defaults.bin', 0xaf5e6, 0x13fe6, 446),
         ('keyboard binding defaults', 'key_binding_defaults.bin', 0xaec1c, 0x1361c, 58),
@@ -360,8 +361,9 @@ def verify(exe, directory, binaries):
                      payload_sha256=hashlib.sha256(hooks).hexdigest(),
                      raw_offset=hex(raw), ds_offset=hex(ds), le_targets=2))
     raw, ds = 0xb4fb4, 0x199b4
-    tables = (binaries/'crt_tables.bin').read_bytes()
-    targets = (0x63415, 0x60322, 0x6463b, 0x6adc6, 0x67010, 0x6e6b9, 0x60327, 0x6ae3e)
+    from bind_crt_records import TARGETS as targets, bind_crt_records
+    crt_blob = (directory/'crtinitr.obj').read_bytes()
+    tables = bind_crt_records(crt_blob)
     size = 6 * len(targets)
     header = struct.unpack_from('<I', exe, 0x3c)[0]
     pages, = struct.unpack_from('<I', exe, header + 0x14)
@@ -385,7 +387,8 @@ def verify(exe, directory, binaries):
     if relocated != loaded[address:address + size]:
         raise ValueError('Loaded CRT table DATA differs')
     rows.append(dict(kind='CRT initializer and finalizer records',
-                     binary='crt_tables.bin', bytes=stored_size, loaded_bytes=size,
+                     object='crtinitr.obj', object_sha256=hashlib.sha256(crt_blob).hexdigest(),
+                     bytes=stored_size, loaded_bytes=size,
                      payload_sha256=hashlib.sha256(tables).hexdigest(),
                      raw_offset=hex(raw), ds_offset=hex(ds), le_targets=len(expected)))
     residual = (binaries/'remaining_initialized_data.bin').read_bytes()

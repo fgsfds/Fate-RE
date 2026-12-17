@@ -419,11 +419,12 @@
     },
     {
       "kind": "runtime static stream defaults",
-      "binary": "static_stream_defaults.bin",
+      "object": "strmdefs.obj",
+      "object_sha256": "4c522741a06ba936814e143072ac66ca00d6b66aa6fd06004ca18daaad2e7bf5",
       "bytes": 527,
-      "payload_sha256": "e27f2c87980d0707547cef6834a40e9da8e33a5e7100c7f9bbc9328482252e9c",
       "raw_offset": "0xaf84e",
-      "ds_offset": "0x1424e"
+      "ds_offset": "0x1424e",
+      "object_content_sha256": "f96f086d1c4526d85280ca9f807050ea1cd0c4aa3f99a6b0b4c8c3ae93d5a87f"
     },
     {
       "kind": "real-mode IPX callback stored in DATA",
@@ -1001,13 +1002,15 @@
     },
     {
       "kind": "CRT initializer and finalizer records",
-      "binary": "crt_tables.bin",
+      "object": "crtinitr.obj",
+      "object_sha256": "a26340513cc3e4f79f21adb210e3df4051a171fceda64895a7b8cdfdc605c484",
       "bytes": 47,
       "loaded_bytes": 48,
       "payload_sha256": "085419dd5d94c3429e5d32b3141dfffb7c113774748613f1be2ce37416764a94",
       "raw_offset": "0xb4fb4",
       "ds_offset": "0x199b4",
-      "le_targets": 8
+      "le_targets": 8,
+      "object_content_sha256": "c967c0106b344f0f28a3a04f70841694c907b0da439866ed631726dd75b3cb2c"
     },
     {
       "kind": "initialized fields, strings or padding",

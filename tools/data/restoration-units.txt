@@ -1199,3 +1199,5 @@ runtime/double_to_float dblflt
 runtime/delimiter_masks delmask
 runtime/dos_errno_values errvals
 runtime/x87_initial_state x87state
+runtime/crt_init_records crtinitr
+runtime/stream_initial_state strmdefs

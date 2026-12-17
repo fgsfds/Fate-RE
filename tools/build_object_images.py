@@ -142,7 +142,13 @@ def data_images(objects, binaries, library):
                 from omf_identity import content_digest
                 if content_digest(blob) != row['object_content_sha256']:
                     raise ValueError(f'Verified object content changed: {name}')
-            if name in TABLES:
+            if name == 'crtinitr.obj':
+                from bind_crt_records import bind_crt_records
+                records = bind_crt_records(blob)
+                if digest(records) != row['payload_sha256'] or records[row['bytes']:] != b'\0':
+                    raise ValueError('Verified CRT records changed')
+                payload = records[:row['bytes']]
+            elif name in TABLES:
                 payload, targets = bind_table(name, blob)
                 if len(targets) != row['le_targets'] or digest(payload) != row['payload_sha256']:
                     raise ValueError(f'Verified graphics callback DATA changed: {name}')
