@@ -34986,6 +34986,22 @@ LEAF_CODE_SLICES['write_text_buffer_size_'] = ('text_write_buffer_size_', 0, 18,
 LEAF_CONTEXT_SHA256['text_write_buffer_size_'] = 'e9f6c62f348caa36585ad407b5c1f4341e0fd00aad4bf59631cb5e01be1a65f0'
 LEAF_CONTEXT_FIXUPS['text_write_buffer_size_'] = {}
 
+for _public, _hash in (
+    ('align_write_buffer_', '16985cf3cf454c97ec950c63f36ccf7b74e2c278f023778566ccdc36822800a4'),
+    ('clear_write_count_', '7da8ea48463a7bfec783482b323dc93d622698e5e82f51edc777836b284d305d'),
+    ('clear_write_cursor_', 'c6f3ff3d47d676591a8edb018246e3af1bbdc2648576af29cb709ce1d2f30901'),
+):
+    LEAF_CONTEXT_SHA256[_public] = _hash
+    LEAF_CONTEXT_FIXUPS[_public] = {}
+for _symbol, _raw, _public, _lo, _hi, _size in (
+    ('write_align_address_', 0x88167, 'align_write_buffer_', 0, 3, 6),
+    ('write_align_mask_', 0x8816c, 'align_write_buffer_', 3, 5, 6),
+    ('write_zero_count_', 0x8816a, 'clear_write_count_', 0, 2, 3),
+    ('write_zero_cursor_', 0x8816e, 'clear_write_cursor_', 0, 2, 3),
+):
+    LEAVES[_symbol] = (_raw, _hi - _lo)
+    LEAF_CODE_SLICES[_symbol] = (_public, _lo, _hi, _size)
+
 # The x87 classification model tests the explicit significand bit in EBX.
 LEAVES['x87_explicit_bit_'] = (0x6a2ea + 0x25600 + 0x7a, 4)
 LEAF_CODE_SLICES['x87_explicit_bit_'] = ('classify_', 0x75, 0x79, 181)

@@ -7562,6 +7562,11 @@ _write_row = next(row for row in ROUTINES if row[1] == 'runtime/dos_write_and_co
                   and row[3] <= 0x62b55 and 0x62b67 <= row[3] + row[4])
 _split_assembly_c_slices(_write_row[0],
                          ((0x62b55 - _write_row[3], 0x62b67 - _write_row[3]),), 'buffer_size')
+_write_row = next(row for row in ROUTINES if row[1] == 'runtime/dos_write_and_convert.asm'
+                  and row[3] <= 0x62b67 and 0x62b70 <= row[3] + row[4])
+_split_assembly_c_slices(_write_row[0],
+    tuple((0x62b67 + lo - _write_row[3], 0x62b67 + hi - _write_row[3])
+          for lo, hi in ((0, 3), (3, 5), (5, 7), (7, 9))), 'buffer_setup')
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

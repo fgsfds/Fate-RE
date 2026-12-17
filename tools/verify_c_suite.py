@@ -8595,6 +8595,8 @@ OBJECT_NAMES.update(dict.fromkeys(('floor_save_', 'floor_negate_', 'floor_return
 OBJECT_NAMES.update(dict.fromkeys(('narrow_rebase_', 'narrow_merge_high_', 'narrow_result_',
                                    'narrow_infinity_', 'narrow_merge_infinity_'), 'narfld'))
 OBJECT_NAMES['write_text_buffer_size_'] = 'wrbufsz'
+OBJECT_NAMES.update(dict.fromkeys(('write_align_address_', 'write_align_mask_',
+                                   'write_zero_count_', 'write_zero_cursor_'), 'wrbufsz'))
 
 OBJECT_NAMES.update(dict.fromkeys(('round_double_mask_setup_', 'round_double_increment_'), 'rnddbl'))
 

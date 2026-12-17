@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 3801,
-  "unique_code_bytes": 54514,
+  "unique_code_bytes": 54505,
   "le_pointers": 1703,
   "non_routine_code_spans": [
     {
@@ -47075,15 +47075,15 @@
       "le_pointers": 0
     },
     {
-      "symbol": "write__append_seek_retained_1_buffer_size_retained_suffix",
+      "symbol": "write__append_seek_retained_1_buffer_size_retained_suffix_buffer_setup_retained_suffix",
       "source": "src/runtime/dos_write_and_convert.asm",
       "binary": "dos_write_and_convert.bin",
-      "sha256": "89f5d299a4284a67b276f9e8223e272b1b83a9b94fc2fe57018169878a626d0f",
-      "bytes": 65,
-      "raw_offset": "0x88167",
-      "loaded_address": "0x62b67",
-      "public_entry": "0x62b67",
-      "binary_offset": 208,
+      "sha256": "93edaea13295acaebe47ebecd63a534b9001abccc85321e8df5483ae2566a139",
+      "bytes": 56,
+      "raw_offset": "0x88170",
+      "loaded_address": "0x62b70",
+      "public_entry": "0x62b70",
+      "binary_offset": 217,
       "le_pointers": 0
     }
   ]
