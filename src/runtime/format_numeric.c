@@ -34,11 +34,12 @@ extern void set_scan_count(unsigned);
 #pragma aux set_scan_count = parm [ecx] modify exact [];
 extern unsigned strlen(const char *);
 #pragma intrinsic(strlen)
-extern void position_hex_digits(void);
-#pragma aux position_hex_digits = "pop es" \
-    "mov eax,[esp]" "mov esi,ecx" \
-    "mov edi,ebp" "dec eax" "lea edx,[ecx+ebp]" "lea ebx,[eax+ebp]" \
-    modify exact [eax ebx ecx edx esi edi];
+extern int finish_hex_scan(void);
+#pragma aux finish_hex_scan = "pop es" "mov eax,[esp]" value [eax] modify exact [eax];
+extern unsigned scan_count_value(void);
+#pragma aux scan_count_value = value [ecx] modify exact [];
+extern void hex_begin_in_edi(char *);
+#pragma aux hex_begin_in_edi = parm [edi] modify exact [];
 extern char *hex_begin(void);
 #pragma aux hex_begin = value [edi] modify exact [];
 extern char *hex_source(void);
@@ -71,7 +72,12 @@ void format_padded_hex(long number, char *out, int width)
     /* The intrinsic scans the buffer while ES matches DS. */
     begin_hex_scan();
     set_scan_count(strlen(hex_begin()));
-    position_hex_digits();
+    int_to_eax(finish_hex_scan());
+    remaining_in_esi(scan_count_value());
+    hex_begin_in_edi(hex_frame_base());
+    int_to_eax(current_hex_width() - 1);
+    cursor_to_edx(hex_frame_base() + scan_count_value());
+    cursor_to_ebx(hex_frame_base() + current_hex_width());
     goto check_hex_source;
     do {
         cursor_to_edx(hex_source() - 1);
