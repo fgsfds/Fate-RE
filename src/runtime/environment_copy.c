@@ -65,7 +65,7 @@ extern void leave_if_strings_allocation_failed(void);
 extern void release_strings_if_vector_failed(void);
 #pragma aux release_strings_if_vector_failed = "test eax,eax" "db 74h,54h" modify exact [];
 extern void reset_environment_copy_state(void);
-#pragma aux reset_environment_copy_state = "xor esi,esi" "db 8ch,0e0h" "xor ecx,ecx" modify exact [eax ecx esi];
+#pragma aux reset_environment_copy_state = "xor esi,esi" "db 8ch,0e0h" modify exact [eax ecx esi];
 extern void terminate_env_vector(void);
 #pragma aux terminate_env_vector = "db 0c7h,04h,11h,00h,00h,00h,00h" modify exact [];
 extern void keep_flags_base_out_of_eax(void);
@@ -116,6 +116,7 @@ void env_allocate_and_copy(void)
     release_strings_if_vector_failed();
     environment_vector = (char **)get_eax();
     reset_environment_copy_state();
+    put_ecx(0);
     select_environment_segment(get_eax());
     put_eax(get_edi());
 check_copy:
