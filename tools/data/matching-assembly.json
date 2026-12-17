@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 3948,
-  "unique_code_bytes": 53412,
-  "le_pointers": 1700,
+  "unique_code_bytes": 53403,
+  "le_pointers": 1699,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -48842,13 +48842,13 @@
       "symbol": "probe_fpu_type_update_retained_0_presence_store_retained_suffix",
       "source": "src/runtime/fpu_probe.asm",
       "binary": "fpu_probe.bin",
-      "sha256": "73c461f6e3fb07dcf219a369b11a182ce598e7ae2f36f11007eb11ff3fad3398",
-      "bytes": 33,
+      "sha256": "0d88d7567c591b41d2ecc7a6e975c4307265989f0f7681dcab0bb3847066a5fe",
+      "bytes": 24,
       "raw_offset": "0x89c4c",
       "loaded_address": "0x6464c",
       "public_entry": "0x6464c",
       "binary_offset": 17,
-      "le_pointers": 1
+      "le_pointers": 0
     }
   ]
 }

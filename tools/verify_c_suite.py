@@ -8688,7 +8688,7 @@ from verify_c_leaf import COORDINATE_READS
 for _raw, _, _ in COORDINATE_READS:
     OBJECT_NAMES[f'clip_coordinate_read_{_raw:x}_'] = 'coordrd'
 
-GROUPS['fpupdate'] = (13, ('probe_fpu_type_update_',))
+GROUPS['fpupdate'] = (22, ('probe_fpu_type_update_',))
 OBJECT_NAMES['probe_fpu_type_update_'] = 'fpupdate'
 COMPILER_GROUP_PUBLIC_LAYOUTS['fpupdate'] = (('update_fpu_probe_type_', 0),)
 GROUPS['fpinit'] = (7, ('probe_fpu_presence_store_',))

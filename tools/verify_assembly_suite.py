@@ -7810,8 +7810,8 @@ for _raw, _, _ in COORDINATE_READS:
         GROUP_SLICES[_name] = GROUP_SLICES.pop(_retained)
         DATA_POINTER_SITES[_name] = DATA_POINTER_SITES.pop(_retained)
 
-_split_assembly_c_slices('probe_fpu', ((0x32, 0x3e),), 'type_update',
-                         {0x34: 0x941a8, 0x3a: 0x941a9})
+_split_assembly_c_slices('probe_fpu', ((0x29, 0x3e),), 'type_update',
+                         {0x2b: 0x94498, 0x34: 0x941a8, 0x3a: 0x941a9})
 _split_assembly_c_slices('probe_fpu_type_update_retained_0', ((0xb, 0x11),),
                          'presence_store', {0xd: 0x941a9})
 
