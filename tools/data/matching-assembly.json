@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3772,
-  "unique_code_bytes": 54774,
+  "routines": 3774,
+  "unique_code_bytes": 54761,
   "le_pointers": 1703,
   "non_routine_code_spans": [
     {
@@ -4233,18 +4233,6 @@
       "public_entry": "0x69b23",
       "binary_offset": 0,
       "le_pointers": 0
-    },
-    {
-      "symbol": "round_to_integer",
-      "source": "src/runtime/fpu_round_integer.asm",
-      "binary": "fpu_round_integer.bin",
-      "sha256": "01065c273fe5911d8eee748baf60c9486ea6cd91c63694fc2506f18594c8c0ea",
-      "bytes": 307,
-      "raw_offset": "0x8f463",
-      "loaded_address": "0x69e63",
-      "public_entry": "0x69e63",
-      "binary_offset": 0,
-      "le_pointers": 2
     },
     {
       "symbol": "fldenv",
@@ -46688,6 +46676,42 @@
       "loaded_address": "0x69d8d",
       "public_entry": "0x69d8d",
       "binary_offset": 309,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "round_to_integer_round_integer_model_retained_0",
+      "source": "src/runtime/fpu_round_integer.asm",
+      "binary": "fpu_round_integer.bin",
+      "sha256": "c5ce009dda55f4705c4868e1a128792b7f3114eb5ec0404047da0c1290d00d6f",
+      "bytes": 144,
+      "raw_offset": "0x8f463",
+      "loaded_address": "0x69e63",
+      "public_entry": "0x69e63",
+      "binary_offset": 0,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "round_to_integer_round_integer_model_retained_1",
+      "source": "src/runtime/fpu_round_integer.asm",
+      "binary": "fpu_round_integer.bin",
+      "sha256": "6268b5e63cd7ffdf2563ed93445ee280c3ccabe0e1449379116321564d0cce71",
+      "bytes": 129,
+      "raw_offset": "0x8f4f9",
+      "loaded_address": "0x69ef9",
+      "public_entry": "0x69ef9",
+      "binary_offset": 150,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "round_to_integer_round_integer_model_retained_suffix",
+      "source": "src/runtime/fpu_round_integer.asm",
+      "binary": "fpu_round_integer.bin",
+      "sha256": "c85f9ff32c6687f6ef5fb9d76d46244fd12c2ae4e75296aa060bd632a7f42528",
+      "bytes": 21,
+      "raw_offset": "0x8f581",
+      "loaded_address": "0x69f81",
+      "public_entry": "0x69f81",
+      "binary_offset": 286,
       "le_pointers": 0
     },
     {
