@@ -7510,6 +7510,7 @@ _split_assembly_c_slices('classify_x87', ((0x7a, 0x7e),), 'explicit_bit')
 _split_assembly_c_slices('round_single_significand_0', ((0x23, 0x2e),), 'overflow_store')
 _split_assembly_c_slices('round_single_significand_0_overflow_store_retained_0',
                          ((4, 12), (0x1a, 0x21)), 'round_model')
+_split_assembly_c_slices('pack_single', ((5, 13),), 'round_mask_setup')
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

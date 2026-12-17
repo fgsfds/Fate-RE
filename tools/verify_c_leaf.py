@@ -34968,3 +34968,7 @@ for _symbol, _raw, _lo, _hi in (
 ):
     LEAVES[_symbol] = (_raw, _hi - _lo)
     LEAF_CODE_SLICES[_symbol] = ('round_model_', _lo, _hi, 59)
+
+# The binary32 packer loads the same mask and significand in the same registers.
+LEAVES['pack_single_mask_setup_'] = (0x8f25d, 8)
+LEAF_CODE_SLICES['pack_single_mask_setup_'] = ('round_model_', 0, 8, 59)
