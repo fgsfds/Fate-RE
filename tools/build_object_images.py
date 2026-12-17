@@ -72,6 +72,15 @@ def code_images(objects, binaries, *, exclude_offsets=()):
         if address in exclude_offsets:
             continue
         blob = read_blob(objects / name)
+        if row.get('kind') == 'compiler-placed x87 dispatch' and name == 'fpudisp.obj':
+            from bind_x87_dispatch import bind_x87_dispatch
+            code, _ = bind_x87_dispatch(blob)
+            start = row['table_offset']
+            payload = code[start:start+row['bytes']]
+            if len(payload) != row['bytes'] or digest(payload) != row['sha256']:
+                raise ValueError('Verified x87 dispatch table changed')
+            yield address, payload
+            continue
         if row.get('kind') == 'compiler-generated jump table' and name == 'stdrows.obj':
             from bind_banked_graphics import BASE, bind_context
             if address != BASE + 0x25600 or row['bytes'] != 24:

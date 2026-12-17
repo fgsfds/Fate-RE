@@ -8657,6 +8657,29 @@ if __name__ == '__main__':
                 non_routine.append(dict(kind=kind, **row))
             else:
                 rows.append(dict(symbol=symbol, **row))
+    # Bind the near x87 handler pointers through their OMF relocations.
+    from bind_x87_dispatch import bind_x87_dispatch
+    dispatch_blob = read_blob('fpudisp.obj')
+    dispatch_code, dispatch_bindings = bind_x87_dispatch(dispatch_blob)
+    for label, start, address, size in (
+            ('address', 0, 0x67afc, 192), ('memory', 192, 0x67bbc, 256),
+            ('register', 448, 0x67cbc, 256)):
+        table = dispatch_code[start:start+size]
+        raw = address + 0x25600
+        if len(table) != size or table != exe[raw:raw+size]:
+            raise ValueError('x87 dispatch differs: '+label)
+        bindings = {offset-start: value for offset, value in dispatch_bindings.items()
+                    if start <= offset < start+size}
+        verify_leaf_relocations(table, bindings, pointers, address, code_bindings=bindings)
+        sites = set(range(raw, raw+size))
+        if covered & sites:
+            raise ValueError('Overlapping x87 dispatch')
+        covered.update(sites)
+        non_routine.append(dict(kind='compiler-placed x87 dispatch', object='fpudisp.obj',
+            object_sha256=hashlib.sha256(dispatch_blob).hexdigest(), table_offset=start,
+            raw_offset=hex(raw), loaded_address=hex(address), bytes=size,
+            sha256=hashlib.sha256(table).hexdigest(), le_pointers=len(bindings)))
+
     # Polynomial constants and the term-selection table share a CODE segment.
     poly_blob = read_blob('fpupoly.obj')
     poly_segments, poly_publics = read_object(poly_blob)

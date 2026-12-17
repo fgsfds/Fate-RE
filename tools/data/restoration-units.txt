@@ -1194,4 +1194,5 @@ runtime/digit_tables digittab
 runtime/fpu_constant_tables fpuctbl
 runtime/fpu_extended_constants fpuconst
 runtime/fpu_polynomial_constants fpupoly
+runtime/fpu_dispatch_tables fpudisp
 runtime/double_to_float dblflt

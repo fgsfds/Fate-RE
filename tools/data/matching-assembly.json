@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 3756,
-  "unique_code_bytes": 55570,
-  "le_pointers": 1879,
+  "unique_code_bytes": 54866,
+  "le_pointers": 1703,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -1239,42 +1239,6 @@
       "loaded_address": "0x68991",
       "binary_offset": 13,
       "le_pointers": 8,
-      "kind": "declared read-only tables in CODE"
-    },
-    {
-      "symbol": "x87_address_dispatch",
-      "source": "src/runtime/fpu_dispatch.asm",
-      "binary": "fpu_dispatch.bin",
-      "sha256": "1a9a0235d8f892bd8cb0733e8d26e964ba82f74362c38125f3c0cb61ec5f9375",
-      "bytes": 192,
-      "raw_offset": "0x8d0fc",
-      "loaded_address": "0x67afc",
-      "binary_offset": 0,
-      "le_pointers": 48,
-      "kind": "declared read-only tables in CODE"
-    },
-    {
-      "symbol": "x87_memory_dispatch",
-      "source": "src/runtime/fpu_dispatch.asm",
-      "binary": "fpu_dispatch.bin",
-      "sha256": "7a38053b41b9e2c3c018905e829f006691b08816acebbdbc66dfe180da8032b1",
-      "bytes": 256,
-      "raw_offset": "0x8d1bc",
-      "loaded_address": "0x67bbc",
-      "binary_offset": 192,
-      "le_pointers": 64,
-      "kind": "declared read-only tables in CODE"
-    },
-    {
-      "symbol": "x87_register_dispatch",
-      "source": "src/runtime/fpu_dispatch.asm",
-      "binary": "fpu_dispatch.bin",
-      "sha256": "6edf243445c44a20412b381390bc747c10146e3d7e4ec9afd40ce3287fda5129",
-      "bytes": 256,
-      "raw_offset": "0x8d2bc",
-      "loaded_address": "0x67cbc",
-      "binary_offset": 448,
-      "le_pointers": 64,
       "kind": "declared read-only tables in CODE"
     },
     {
