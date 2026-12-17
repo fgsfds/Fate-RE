@@ -189,6 +189,13 @@ class MarkerRetryTests(unittest.TestCase):
         self.assertIn('"db 7dh, 44h" "db 7ch, 92h"', standard)
         self.assertIn('"db 7dh, 47h" "db 7ch, 92h"', retry)
 
+    def test_marker_branch_accepts_optional_space_after_comma(self):
+        source = '#pragma aux test = "db 75h,0e6h" /* marker-rel8 -4,-3 */ modify exact [];'
+        spaced = source.replace(',0e6h', ', 0e6h')
+        for unique_ends in (False, True):
+            self.assertEqual(instrument(source, unique_ends=unique_ends),
+                             instrument(spaced, unique_ends=unique_ends))
+
     def test_marker_adjustment_rejects_out_of_range_jump(self):
         source = '#pragma aux test = "db 7dh, 7fh" /* marker-rel8 +1 */ modify exact [];'
         with self.assertRaisesRegex(ValueError, 'exceeds signed byte range'):

@@ -14,7 +14,7 @@ METADATA = {'parm', 'value', 'modify', 'aborts', 'loadds', 'nomemory', 'frame', 
 # independently requires the adjusted jump to reach the same instruction.
 # One count describes complete marker pairs. Two counts describe start and end markers.
 MARKER_REL8 = re.compile(
-    r'"db (7[0-9a-f]|0?eb)h, (?:0)?([0-9a-f]{2})h" '
+    r'"db (7[0-9a-f]|0?eb)h,[ \t]*(?:0)?([0-9a-f]{2})h" '
     r'/\* marker-rel8 ([+-][1-9]\d*|0)(?:,([+-][1-9]\d*|0))?(?: (widen))? \*/'
 )
 

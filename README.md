@@ -11,6 +11,8 @@ the earlier assembly reconstruction.
 
 ## Restoration progress
 
+The marker audit now accepts branch annotations with or without a space after the comma. This resolves eight routines and attributes 144 previously unknown bytes to the compiler.
+
 The [command-line parser](src/runtime/parse_command_line.c) now initializes its counter and stores argument pointers in C, removing 10 inline bytes. The exact build and 499 fixtures pass.
 
 The [DOS path parser](src/runtime/spawn_path.c) now reads and binds more cursor bytes in C, removing 15 inline bytes. The exact build and 499 fixtures pass.
@@ -212,11 +214,11 @@ The [additional field readers](src/runtime/extended_fields.c) supply 127 more co
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 335,607 | 80.940% |
+| Compiler-generated instructions | 335,751 | 80.974% |
 | Compiler tables and alignment | 2,607 | 0.629% |
 | Inline assembly in C objects | 18,580 | 4.481% |
 | Standalone assembly, tables and alignment | 53,437 | 12.888% |
-| Unattributed code | 4,408 | 1.063% |
+| Unattributed code | 4,264 | 1.028% |
 | **Known assembly including inline assembly** | 72,017 | 17.369% |
 
 Unresolved marker measurements may include assembly. The known assembly total
