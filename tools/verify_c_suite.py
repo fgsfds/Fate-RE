@@ -8586,6 +8586,8 @@ OBJECT_NAMES.update(dict.fromkeys(('pack_double_mask_', 'pack_double_round_add_'
     'pack_double_round_overflow_', 'pack_double_normal_limit_', 'pack_double_range_limit_',
     'pack_double_underflow_limit_', 'pack_double_special_limit_'), 'pkdbl'))
 OBJECT_NAMES.update(dict.fromkeys(('round_integer_store_one_', 'round_integer_clear_low_'), 'rndint'))
+OBJECT_NAMES.update(dict.fromkeys(('round_low_load_', 'round_low_clear_', 'round_low_add_',
+    'round_high_load_', 'round_high_clear_', 'round_high_add_'), 'rndmore'))
 OBJECT_NAMES['double_float_round_add_'] = 'dblflt'
 OBJECT_NAMES['double_float_overflow_test_'] = 'dblflt'
 OBJECT_NAMES['double_float_underflow_test_'] = 'dblflt'

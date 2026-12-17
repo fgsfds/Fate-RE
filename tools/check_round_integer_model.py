@@ -16,6 +16,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
     parser.add_argument('object', type=Path)
+    parser.add_argument('operations', type=Path)
     args = parser.parse_args()
     image, blob = args.executable.read_bytes(), args.object.read_bytes()
     if sha256(image).hexdigest() != TARGET_SHA256:
@@ -24,6 +25,12 @@ def main():
     if ([p[2] for p in publics] != ['round_integer_model_', 'round_store_one_', 'round_clear_low_']
             or publics[0][1] != 0 or read_fixups(blob)):
         raise ValueError('Unexpected rounding object')
+    ops_blob = args.operations.read_bytes()
+    ops_segments, ops_publics = read_object(ops_blob)
+    names = ['clear_low_fraction_', 'clear_high_fraction_', 'add_low_',
+             'add_high_', 'low_word_', 'high_word_']
+    if [p[2] for p in ops_publics] != names or read_fixups(ops_blob):
+        raise ValueError('Unexpected rounding operations')
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
     cpu.mem_map(0x59000, 0x1000)
     cpu.mem_map(0x100000, 0x40000)
@@ -31,6 +38,7 @@ def main():
     cpu.mem_write(0x59de3, image[0x8f3e3:0x8f463])
     cpu.mem_write(0x100000, image[0x8f463:0x8f463 + 307])
     cpu.mem_write(0x110000, bytes(segments[1]['data']))
+    cpu.mem_write(0x115000, bytes(ops_segments[1]['data']))
     preserved = (r.UC_X86_REG_ESI, r.UC_X86_REG_EDI, r.UC_X86_REG_EBP)
     rng = random.Random(0x69e63)
 
@@ -67,7 +75,33 @@ def main():
         registers = tuple(rng.getrandbits(32) for _ in preserved)
         if run(0x100000, number, mode, registers) != run(0x110000, number, mode, registers):
             raise AssertionError(f'Rounding differs for {number.hex()} in mode {mode:#x}')
-    print(f'PASS: {len(cases)} integer-rounding comparisons')
+
+    for _ in range(300):
+        low, high, operand = (rng.getrandbits(32) for _ in range(3))
+        number = struct.pack('<IIH', low, high, 0x3fff)
+        expected = ((low ^ operand, high), (low, high ^ operand),
+                    ((low + operand) & 0xffffffff, high),
+                    (low, (high + operand) & 0xffffffff), (low, high), (low, high))
+        for index, (_, offset, _) in enumerate(ops_publics):
+            cpu.mem_write(0x120000, number)
+            cpu.mem_write(0x13f000, struct.pack('<I', 0x130000))
+            for reg, value in ((r.UC_X86_REG_EAX, operand), (r.UC_X86_REG_ECX, operand),
+                               (r.UC_X86_REG_ESI, operand), (r.UC_X86_REG_EDI, 0x120000),
+                               (r.UC_X86_REG_ESP, 0x13f000)):
+                cpu.reg_write(reg, value)
+            cpu.emu_start(0x115000 + offset, 0x130000, count=50)
+            actual = struct.unpack('<IIH', cpu.mem_read(0x120000, 10))
+            if actual != (*expected[index], 0x3fff):
+                raise AssertionError(f'Rounding operation {names[index]} changed memory')
+            if index in (4, 5):
+                reg = r.UC_X86_REG_ECX if index == 4 else r.UC_X86_REG_ESI
+                if cpu.reg_read(reg) != (low if index == 4 else high):
+                    raise AssertionError(f'Rounding operation {names[index]} returned the wrong word')
+            if (cpu.reg_read(r.UC_X86_REG_EIP) != 0x130000
+                    or cpu.reg_read(r.UC_X86_REG_ESP) != 0x13f004
+                    or cpu.reg_read(r.UC_X86_REG_EDI) != 0x120000):
+                raise AssertionError(f'Rounding operation {names[index]} changed its ABI')
+    print(f'PASS: {len(cases)} integer-rounding comparisons and 1800 word operations')
 
 
 if __name__ == '__main__':

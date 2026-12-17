@@ -1207,3 +1207,4 @@ runtime/pack_integer_model pkint /4r /s /or /bt=dos
 runtime/pack_single_model pksngl /4r /s /or /bt=dos
 runtime/pack_double_model pkdbl /4r /s /or /bt=dos
 runtime/round_integer_model rndint /4r /s /or /bt=dos
+runtime/round_integer_ops rndmore /4r /s /or /bt=dos

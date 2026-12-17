@@ -35015,3 +35015,16 @@ LEAF_CONTEXT_SHA256['round_clear_low_'] = '1df8eed5de3158f416b76de6766b079a7067d
 LEAF_CONTEXT_FIXUPS['round_clear_low_'] = {}
 LEAVES['round_integer_clear_low_'] = (0x8f4f3, 6)
 LEAF_CODE_SLICES['round_integer_clear_low_'] = ('round_clear_low_', 0, 6, 7)
+
+for _symbol, _raw, _public, _size, _hash in (
+    ('round_low_load_', 0x8f49c, 'low_word_', 3, '82c3406a6d1f61d9e1534b0553cbe3dfd293c9c23c79478ea4e5055d84720062'),
+    ('round_low_clear_', 0x8f4ae, 'clear_low_fraction_', 3, 'a2dab2683100cff81f1290985fb76896b0b9a4342d94f4cd6daaa3611453a3c9'),
+    ('round_low_add_', 0x8f4e1, 'add_low_', 3, '28d343063f670db357d5dafed19e2ae8ef388ac847ac63dab21f5fcb64173ed6'),
+    ('round_high_load_', 0x8f4f9, 'high_word_', 4, '1c865b693ebea9b1c7f1626022fd7e4b44071e79b21d7c160ffbbd13992dcf58'),
+    ('round_high_clear_', 0x8f50c, 'clear_high_fraction_', 4, '171d2d9c1616d00b16fc767b853adc3d854d54b44430149412123ceee6d76d9b'),
+    ('round_high_add_', 0x8f546, 'add_high_', 4, 'd0519752163513d0a3ab8ee47d9a2020d3dba764d13723b0a95ff7b8efa7d0cf'),
+):
+    LEAVES[_symbol] = (_raw, _size - 1)
+    LEAF_CODE_SLICES[_symbol] = (_public, 0, _size - 1, _size)
+    LEAF_CONTEXT_SHA256[_public] = _hash
+    LEAF_CONTEXT_FIXUPS[_public] = {}
