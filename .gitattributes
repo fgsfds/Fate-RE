@@ -4,4 +4,5 @@
 *.asm text eol=lf
 *.c text eol=lf
 *.h text eol=lf
+tools/data/presentation-extent-attribution.json text eol=lf
 tools/inputs/** -text

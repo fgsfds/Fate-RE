@@ -35585,3 +35585,16 @@ LEAF_CONTEXT_FIXUPS['allocate_region_model_'] = {}
 from heap_field_placements import install as install_heap_fields
 HEAP_FIELD_NATIVE, HEAP_FIELD_RETAINED = install_heap_fields(
     LEAVES, LEAF_CODE_SLICES, LEAF_CONTEXT_SHA256, LEAF_CONTEXT_FIXUPS)
+
+# Inclusive lengths reuse the same register-bound C public at both column sites.
+PRESENTATION_EXTENTS = (
+    ('presentation_extent_edx_', 0x6987e, 'presentation_extent_edx_'),
+    ('presentation_extent_ebx_', 0x70386, 'presentation_extent_ebx_'),
+    ('presentation_extent_ebx_tail_', 0x703a3, 'presentation_extent_ebx_'),
+)
+for _symbol, _raw, _public in PRESENTATION_EXTENTS:
+    LEAVES[_symbol] = (_raw, 3)
+    LEAF_CODE_SLICES[_symbol] = (_public, 0, 3, 4)
+    LEAF_CONTEXT_FIXUPS[_public] = {}
+LEAF_CONTEXT_SHA256['presentation_extent_edx_'] = '0575e64b74c8411bce734a7a026962282aa5337ca3adaff5dc3730dfee9fc918'
+LEAF_CONTEXT_SHA256['presentation_extent_ebx_'] = '0bd13a6cbca03e4c41a425c195d4057559287cb8a98601e60a2576574b7798ae'

@@ -1,0 +1,30 @@
+{
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "source": "src/engine/presentation_span_extent.c",
+  "source_sha256": "92bb409f1952e2b6be122505d7fdec1bdc066d642750679695f54f8b91f40531",
+  "compiler": "Watcom 10.5 /4r /s /or /bt=dos",
+  "inline_bytes": 0,
+  "spans": [
+    {
+      "symbol": "presentation_extent_edx_",
+      "raw_offset": "0x6987e",
+      "public": "presentation_extent_edx_",
+      "public_sha256": "0575e64b74c8411bce734a7a026962282aa5337ca3adaff5dc3730dfee9fc918",
+      "bytes": 3
+    },
+    {
+      "symbol": "presentation_extent_ebx_",
+      "raw_offset": "0x70386",
+      "public": "presentation_extent_ebx_",
+      "public_sha256": "0bd13a6cbca03e4c41a425c195d4057559287cb8a98601e60a2576574b7798ae",
+      "bytes": 3
+    },
+    {
+      "symbol": "presentation_extent_ebx_tail_",
+      "raw_offset": "0x703a3",
+      "public": "presentation_extent_ebx_",
+      "public_sha256": "0bd13a6cbca03e4c41a425c195d4057559287cb8a98601e60a2576574b7798ae",
+      "bytes": 3
+    }
+  ]
+}

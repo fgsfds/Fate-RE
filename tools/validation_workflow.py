@@ -112,6 +112,10 @@ class StageRunner:
         self.call(name, [sys.executable, *arguments])
 
 
+# This fixture's bounded emulation can hit its wall timeout under CPU contention.
+EXCLUSIVE_FIXTURES = frozenset({'check_sendpacket'})
+
+
 def run_fixtures(runner, executable, objects=None, jobs=1):
     if not 1 <= jobs <= 8:
         raise ValueError('Fixture jobs must be between 1 and 8')
@@ -126,7 +130,11 @@ def run_fixtures(runner, executable, objects=None, jobs=1):
         for fixture in selected:
             run(fixture)
     else:
+        parallel = [fixture for fixture in selected if fixture.script not in EXCLUSIVE_FIXTURES]
+        exclusive = [fixture for fixture in selected if fixture.script in EXCLUSIVE_FIXTURES]
         with ThreadPoolExecutor(max_workers=jobs) as pool:
-            list(pool.map(run, selected))
+            list(pool.map(run, parallel))
+        for fixture in exclusive:
+            run(fixture)
     print(f'Fixtures: {len(selected)} passed ({time.perf_counter()-start:.2f}s, {jobs} workers)')
     return [fixture.script for fixture in selected]

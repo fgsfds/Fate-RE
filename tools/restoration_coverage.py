@@ -13,6 +13,16 @@ ATTR_START = '<!-- code-attribution:start -->'
 ATTR_END = '<!-- code-attribution:end -->'
 def read_attribution_audit():
     audit = json.loads((ROOT / 'tools/data/watcom-attribution-audit.json').read_text(encoding='utf-8'))
+    if 'presentation_extent_evidence_sha256' in audit:
+        evidence = (ROOT / 'tools/data/presentation-extent-attribution.json').read_bytes()
+        if sha256(evidence).hexdigest() != audit['presentation_extent_evidence_sha256']:
+            raise ValueError('Presentation extent evidence digest differs')
+        transfer = json.loads(evidence)
+        source = (ROOT / transfer['source']).read_bytes()
+        if (transfer['target_sha256'] != TARGET_SHA256 or transfer['inline_bytes'] != 0
+                or sha256(source).hexdigest() != transfer['source_sha256']
+                or sum(row['bytes'] for row in transfer['spans']) != 9):
+            raise ValueError('Presentation extent evidence differs')
     if 'reviewed_transfer_sha256' in audit:
         evidence = (ROOT / 'tools/data/watcom-format-transfer.json').read_bytes()
         if sha256(evidence).hexdigest() != audit['reviewed_transfer_sha256']:

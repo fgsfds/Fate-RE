@@ -460,6 +460,19 @@ class StageLogging(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'between 1 and 8'):
                 run_fixtures(runner, Path('reference.exe'), jobs=0)
 
+    def test_wall_timeout_fixture_runs_after_parallel_workers(self):
+        def fixture(name):
+            return SimpleNamespace(script=name, command=lambda *_: [name])
+
+        with TemporaryDirectory() as temporary, redirect_stdout(StringIO()):
+            runner = StageRunner(Path(temporary), {})
+            selected = [fixture('check_sendpacket'), fixture('check_first'), fixture('check_second')]
+            with patch('validation_workflow.fixtures', return_value=selected), \
+                 patch.object(runner, 'call') as call:
+                run_fixtures(runner, Path('reference.exe'), jobs=2)
+            self.assertEqual(call.call_count, 3)
+            self.assertEqual(call.call_args_list[-1].args[0], 'check_sendpacket')
+
 
 class DependencyReuse(unittest.TestCase):
     def setUp(self):

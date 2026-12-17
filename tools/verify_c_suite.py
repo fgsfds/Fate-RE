@@ -8750,6 +8750,11 @@ OBJECT_NAMES.update(dict.fromkeys(('heap_request_add_seven_', 'heap_request_alig
 from verify_c_leaf import HEAP_FIELD_NATIVE, HEAP_FIELD_RETAINED
 OBJECT_NAMES.update(dict.fromkeys(HEAP_FIELD_NATIVE, 'heapfld'))
 OBJECT_NAMES.update(dict.fromkeys(HEAP_FIELD_RETAINED, 'heapall'))
+from verify_c_leaf import PRESENTATION_EXTENTS
+OBJECT_NAMES.update({symbol: 'presext' for symbol, _, _ in PRESENTATION_EXTENTS})
+GROUPS['presext'] = (8, ())
+COMPILER_GROUP_PUBLIC_LAYOUTS['presext'] = (
+    ('presentation_extent_edx_', 0), ('presentation_extent_ebx_', 4))
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

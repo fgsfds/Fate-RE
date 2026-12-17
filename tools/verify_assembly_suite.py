@@ -7911,6 +7911,15 @@ for _raw, _size in ((0x8f124, 2), (0x8f129, 2), (0x8f12b, 3)):
     _split_assembly_c_slices(_row[0], ((_address - _row[3], _address + _size - _row[3]),),
                              f'integer_limit_{_raw:x}')
 
+from verify_c_leaf import PRESENTATION_EXTENTS
+for _symbol, _raw, _public in PRESENTATION_EXTENTS:
+    _address = _raw - 0x25600
+    _row = next(row for row in ROUTINES if row[3] <= _address and _address + 3 <= row[3] + row[4])
+    if _address == _row[3]:
+        SPLIT_ENTRY_POINTS[_row[0]] = _address
+    _split_assembly_c_slices(_row[0], ((_address - _row[3], _address + 3 - _row[3]),),
+                             f'presentation_extent_{_raw:x}')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
