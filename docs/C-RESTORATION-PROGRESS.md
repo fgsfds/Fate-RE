@@ -188,12 +188,12 @@ The [additional field readers](../src/runtime/extended_fields.c) supply 127 more
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 335,770 | 80.979% |
+| Compiler-generated instructions | 335,774 | 80.980% |
 | Compiler tables and alignment | 2,607 | 0.629% |
-| Inline assembly in C objects | 18,592 | 4.484% |
+| Inline assembly in C objects | 18,588 | 4.483% |
 | Standalone assembly, tables and alignment | 53,434 | 12.887% |
 | Unattributed code | 4,236 | 1.022% |
-| **Known assembly including inline assembly** | 72,026 | 17.371% |
+| **Known assembly including inline assembly** | 72,022 | 17.370% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.

@@ -14,7 +14,7 @@ extern void save_access_registers(void);
 
 /* DOS 43h returns the attribute word in CX and sets carry on error. */
 extern void dos_get_attributes(void);
-#pragma aux dos_get_attributes = "xor eax,eax" "mov ah,43h" "int 21h" "db 72h, 0fh" /* marker-rel8 +4,+5 */ modify exact [eax ecx];
+#pragma aux dos_get_attributes = "int 21h" "db 72h, 0fh" /* marker-rel8 +4,+5 */ modify exact [eax ecx];
 
 extern void check_write_mode(void);
 #pragma aux check_write_mode = "test bl,2" "db 74h, 0ah" /* marker-rel8 +3,+4 */ modify exact [];
@@ -56,6 +56,8 @@ void access(void)
     save_access_registers();
     in_bx(from_dx());
     in_dx(from_ax());
+    in_ax(0);
+    access_ah(0x43);
     dos_get_attributes();
     check_write_mode();
     check_readonly();
