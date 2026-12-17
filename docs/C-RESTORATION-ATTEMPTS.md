@@ -522,3 +522,18 @@ The [binary32 model](../src/runtime/pack_single_model.c) was checked against
 100,000 original executions during derivation and 30,360 executions of the
 compiled C in the registered fixture. Its remaining assembly handles the
 original flag-dependent rounding and packing sequence.
+
+## Concatenation intrinsic and pointer lifetime
+
+The [repeatable probe](../experiments/probe_concat_intrinsics.py) compiles
+ordinary scalar and paired-copy loops with the pinned Watcom 10.5 profile.
+The `strlen` variants emit 42, 48 and 54 bytes, with an extra saved-register
+frame and different scan setup. The scalar variant emits 30 bytes and omits
+the segment and string scan operations. None replaces the 47-byte target.
+The existing accepted slices remain unchanged. A future attempt needs evidence
+for the original register lifetime and segment handling.
+
+Run `python experiments/probe_concat_intrinsics.py REFERENCE` after ensuring
+no DOSBox process is running. The probe launches the pinned windowless compiler
+and reports matching byte blocks of at least four bytes. Such blocks alone do
+not establish a valid instruction or source ownership boundary.
