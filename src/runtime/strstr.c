@@ -22,12 +22,12 @@ extern char *current_haystack(void);
 extern unsigned char scan_in_al(unsigned char);
 #pragma aux scan_in_al = parm [al] value [al] modify exact [];
 extern void scan_first_test(void);
-#pragma aux scan_first_test = 0x3a 0xc2 "db 74h,16h" /* marker-rel8 +1,+2 */ \
-    "cmp al,0" 0x0f 0x84 0x0c 0x00 0x00 0x00 /* marker-rel32 +1,+1 */ \
-    "inc esi" modify exact [esi];
+#pragma aux scan_first_test = 0x3a 0xc2 "db 74h,16h" /* marker-rel8 +2,+3 */ \
+    "cmp al,0" 0x0f 0x84 0x0c 0x00 0x00 0x00 /* marker-rel32 +2,+2 */ modify exact [];
 extern void scan_second_test(void);
-#pragma aux scan_second_test = 0x3a 0xc2 "db 74h,07h" /* marker-rel8 0,+1 */ \
-    "inc esi" "cmp al,0" "db 75h,0e6h" /* marker-rel8 -2,-1 */ \
+#pragma aux scan_second_test = 0x3a 0xc2 "db 74h,07h" /* marker-rel8 +1,+2 */ modify exact [];
+extern void scan_end_test(void);
+#pragma aux scan_end_test = "cmp al,0" "db 75h,0e6h" /* marker-rel8 -3,-2 */ \
     0x2b 0xf6 modify exact [esi];
 /* The two SCAS paths return the found address in EDI, or zero on exhaustion.
  * The overlapping TEST skips the fallback register move on a successful scan.
@@ -97,8 +97,11 @@ single_result_path:
         pattern_in_dl(*pattern());
         scan_in_al(*(const volatile unsigned char *)current_haystack());
         scan_first_test();
+        search_cursor(current_haystack() + 1);
         scan_in_al(*(const volatile unsigned char *)current_haystack());
         scan_second_test();
+        search_cursor(current_haystack() + 1);
+        scan_end_test();
         goto single_result_path;
     }
 
