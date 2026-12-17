@@ -193,17 +193,20 @@ class CoverageRanges(unittest.TestCase):
         actual = {row[0]: row for row in suite.ROUTINES if row[0] in expected}
         from extended_field_placements import placements
         field_ranges = {(raw - 0x25600, size) for raw, _, size in placements()}
-        from verify_c_leaf import WORD_OP_SITES, EXPONENT_BIAS_SITES, EXTENDED_SIGN_SITES, EXTENDED_BIT_SITES
+        from verify_c_leaf import (WORD_OP_SITES, EXPONENT_BIAS_SITES, EXTENDED_SIGN_SITES,
+                                   EXTENDED_BIT_SITES, FP_IMMEDIATE_SITES)
         field_ranges.update((raw - 0x25600, 2) for raw, _ in WORD_OP_SITES)
         field_ranges.update((raw - 0x25600, 5) for raw, _ in EXPONENT_BIAS_SITES)
         field_ranges.update((raw - 0x25600, 4) for raw, _ in EXTENDED_SIGN_SITES)
         field_ranges.update((raw - 0x25600, size) for raw, size in EXTENDED_BIT_SITES)
+        field_ranges.update((raw - 0x25600, size) for raw, size in FP_IMMEDIATE_SITES)
         for symbol, (address, size, offset, group_size) in expected.items():
             with self.subTest(symbol=symbol):
                 parts = [r for r in suite.ROUTINES if r[0].startswith(symbol + '_field_reads_')
                          or r[0].startswith(symbol + '_word_op_')
                          or r[0].startswith(symbol + '_extended_sign_')
-                         or r[0].startswith(symbol + '_extended_bits_')]
+                         or r[0].startswith(symbol + '_extended_bits_')
+                         or r[0].startswith(symbol + '_fp_immediate_')]
                 if symbol in actual and not parts:
                     row = actual[symbol]
                     self.assertEqual((row[3], row[4]), (address, size))
@@ -216,7 +219,7 @@ class CoverageRanges(unittest.TestCase):
                 for name, _, _, start, length, _ in sorted(parts, key=lambda row: row[3]):
                     self.assertEqual(start, cursor)
                     self.assertEqual(suite.GROUP_SLICES[name], (offset + start - address, group_size))
-                    if any(tag in name for tag in ('_field_reads_c_', '_word_op_c_', '_exponent_bias_c_', '_extended_sign_c_', '_extended_bits_c_')):
+                    if any(tag in name for tag in ('_field_reads_c_', '_word_op_c_', '_exponent_bias_c_', '_extended_sign_c_', '_extended_bits_c_', '_fp_immediate_c_')):
                         self.assertIn((start, length), field_ranges)
                     cursor += length
                 self.assertEqual(cursor, address + size)
@@ -352,10 +355,20 @@ class ExtendedComparatorSplitTests(unittest.TestCase):
     def test_nan_predicates_transfer_native_slices_and_keep_assembly_gaps(self):
         rows = [row for row in suite.ROUTINES
                 if row[0].startswith('compare_extended_retained_')]
-        self.assertEqual(sorted((row[3], row[4]) for row in rows), [
+        merged = []
+        for start, size in sorted((row[3], row[4]) for row in rows):
+            if merged and merged[-1][0] + merged[-1][1] == start:
+                merged[-1] = (merged[-1][0], merged[-1][1] + size)
+            else:
+                merged.append((start, size))
+        self.assertEqual(merged, [
             (0x6973a, 1), (0x69740, 5), (0x6974c, 6),
             (0x69756, 5), (0x69762, 2), (0x69768, 107),
         ])
+        from verify_c_leaf import FP_IMMEDIATE_SITES
+        for row in rows:
+            if '_fp_immediate_c_' in row[0]:
+                self.assertIn((row[3] + 0x25600, row[4]), FP_IMMEDIATE_SITES)
         self.assertEqual(sum(len(row[5]) for row in rows), 0)
 
 

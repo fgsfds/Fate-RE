@@ -8664,6 +8664,10 @@ from verify_c_leaf import EXTENDED_BIT_SITES
 for _raw, _ in EXTENDED_BIT_SITES:
     OBJECT_NAMES[f'extended_bits_{_raw:x}_'] = 'extbits'
 
+from verify_c_leaf import FP_IMMEDIATE_SITES
+for _raw, _ in FP_IMMEDIATE_SITES:
+    OBJECT_NAMES[f'fp_immediate_{_raw:x}_'] = 'immops'
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

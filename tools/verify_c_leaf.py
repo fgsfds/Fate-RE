@@ -33157,6 +33157,18 @@ for _public, (_size, _hash, _sites) in _EXTENDED_BIT_CONTEXTS.items():
         LEAF_CODE_SLICES[_symbol] = (_public, 0, _size, _size + 1)
         EXTENDED_BIT_SITES.append((_raw, _size))
 
+from fp_immediate_placements import OPERATIONS as FP_IMMEDIATE_OPERATIONS
+FP_IMMEDIATE_SITES = []
+for _op, _reg, _operand, _size, _hash, _sites in FP_IMMEDIATE_OPERATIONS:
+    _public = f'fp_{_op}_{_reg}_{_operand:x}_'
+    LEAF_CONTEXT_SHA256[_public] = _hash
+    LEAF_CONTEXT_FIXUPS[_public] = {}
+    for _raw in _sites:
+        _symbol = f'fp_immediate_{_raw:x}_'
+        LEAVES[_symbol] = (_raw, _size)
+        LEAF_CODE_SLICES[_symbol] = (_public, 0, _size, _size + 1)
+        FP_IMMEDIATE_SITES.append((_raw, _size))
+
 LEAVES['allocate_dos_buffer_'] = (0x8bb4a, 54)
 LEAF_CONTEXT_FIXUPS['allocate_dos_buffer_'] = {}
 
