@@ -7861,6 +7861,13 @@ for _raw in _EXTENDED_HIGH_BIT_SITES:
     _split_assembly_c_slices(_row[0], ((_address - _row[3], _address + 5 - _row[3]),),
                              f'high_bit_{_raw:x}')
 
+_address = 0x8f1ec - 0x25600
+_row = next(row for row in ROUTINES if row[3] <= _address and _address + 5 <= row[3] + row[4])
+if _address == _row[3]:
+    SPLIT_ENTRY_POINTS[_row[0]] = _address
+_split_assembly_c_slices(_row[0], ((_address - _row[3], _address + 5 - _row[3]),),
+                         'binary64_exponent_limit')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

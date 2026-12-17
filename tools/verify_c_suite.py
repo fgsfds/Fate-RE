@@ -8726,6 +8726,8 @@ from verify_c_leaf import _EXTENDED_HIGH_BIT_SITES
 for _raw in _EXTENDED_HIGH_BIT_SITES:
     OBJECT_NAMES[f'extended_high_bit_{_raw:x}_'] = 'pkdbl'
 
+OBJECT_NAMES['extend_double_exponent_limit_'] = 'pkdbl'
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

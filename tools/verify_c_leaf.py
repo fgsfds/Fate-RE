@@ -35513,3 +35513,7 @@ for _raw in _EXTENDED_HIGH_BIT_SITES:
     _symbol = f'extended_high_bit_{_raw:x}_'
     LEAVES[_symbol] = (_raw, 5)
     LEAF_CODE_SLICES[_symbol] = ('pack_double_model_', 55, 60, 382)
+
+# Both conversions test the binary64 exponent limit in CX.
+LEAVES['extend_double_exponent_limit_'] = (0x8f1ec, 5)
+LEAF_CODE_SLICES['extend_double_exponent_limit_'] = ('pack_double_model_', 120, 125, 382)

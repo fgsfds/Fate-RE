@@ -537,3 +537,4 @@ check_more_extended_fields {exe} {build} | morefld
 check_extended_stores {exe} {build} | fldstore
 check_compare_extended {exe} {build} | cmpext
 check_extended_compare_fields {exe} {build} | cmpfld
+check_extend_double_model {exe} {build}/extdbl.obj | extdbl

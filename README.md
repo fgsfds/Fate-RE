@@ -291,15 +291,17 @@ The [extended comparison field helpers](src/runtime/extended_compare_fields.c) s
 
 The [binary64 packer](src/runtime/pack_double_model.c) also supplies the explicit high significand bit at six extended-runtime sites, adding 30 native bytes.
 
+The [binary64 expansion model](src/runtime/extend_double_model.c) passes 3,760 comparisons, including signed zero and NaN notification. Its exponent-limit comparison reuses five verified native compiler bytes.
+
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 336,385 | 81.127% |
+| Compiler-generated instructions | 336,390 | 81.128% |
 | Compiler tables and alignment | 2,607 | 0.629% |
 | Inline assembly in C objects | 18,752 | 4.522% |
-| Standalone assembly, tables and alignment | 53,256 | 12.844% |
+| Standalone assembly, tables and alignment | 53,251 | 12.843% |
 | Unattributed code | 3,639 | 0.878% |
-| **Known assembly including inline assembly** | 72,008 | 17.366% |
+| **Known assembly including inline assembly** | 72,003 | 17.365% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.
