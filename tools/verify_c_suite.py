@@ -8727,6 +8727,8 @@ for _raw in _EXTENDED_HIGH_BIT_SITES:
     OBJECT_NAMES[f'extended_high_bit_{_raw:x}_'] = 'pkdbl'
 
 OBJECT_NAMES['extend_double_exponent_limit_'] = 'pkdbl'
+OBJECT_NAMES['sopen_register_saves_'] = 'alstream'
+OBJECT_NAMES['sopen_mode_cursor_'] = 'rtopen'
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

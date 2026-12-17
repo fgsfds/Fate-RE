@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 14491,
-  "unique_code_bytes": 361388,
+  "routines": 14493,
+  "unique_code_bytes": 361399,
   "le_pointers": 20851,
   "non_routine_code_spans": [
     {
@@ -128471,6 +128471,16 @@
       "le_pointers": 0
     },
     {
+      "symbol": "sopen_register_saves_",
+      "object": "alstream.obj",
+      "object_sha256": "e373a989c868f09c6fc03ec8d9e6aae2a43635e32aeac97c1fb4a12eefefb90f",
+      "sha256": "4c15ca2a74a54d7e042fe9de66ade2a6cb3bde3974f51ba77a74ebffb1804d8b",
+      "raw_offset": "0x8698c",
+      "loaded_address": "0x6138c",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
       "symbol": "skip_dos_path_spaces_",
       "object": "iomode.obj",
       "object_sha256": "3f1ae23056169cbd27e7a0a9b99b4923847e761b0e6d195138427b87a8109f98",
@@ -128638,6 +128648,16 @@
       "raw_offset": "0x86a32",
       "loaded_address": "0x61432",
       "bytes": 10,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "sopen_mode_cursor_",
+      "object": "rtopen.obj",
+      "object_sha256": "b0ad6da5fbf710aa2e2e4c823f6fe4160c26bcbc3e8fcd03a3b95bae18212eaa",
+      "sha256": "093fe973fef697cd2bd63c3c5fa82d01a49747c5946a8ce0fe112d46b146ffab",
+      "raw_offset": "0x86a69",
+      "loaded_address": "0x61469",
+      "bytes": 6,
       "le_pointers": 0
     },
     {

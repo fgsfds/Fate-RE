@@ -293,15 +293,17 @@ The [binary64 packer](src/runtime/pack_double_model.c) also supplies the explici
 
 The [binary64 expansion model](src/runtime/extend_double_model.c) passes 3,760 comparisons, including signed zero and NaN notification. Its exponent-limit comparison reuses five verified native compiler bytes.
 
+The DOS open path now reuses 11 native compiler bytes for the register-save frame and variadic mode cursor.
+
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 336,390 | 81.128% |
+| Compiler-generated instructions | 336,401 | 81.131% |
 | Compiler tables and alignment | 2,607 | 0.629% |
 | Inline assembly in C objects | 18,752 | 4.522% |
-| Standalone assembly, tables and alignment | 53,251 | 12.843% |
+| Standalone assembly, tables and alignment | 53,240 | 12.840% |
 | Unattributed code | 3,639 | 0.878% |
-| **Known assembly including inline assembly** | 72,003 | 17.365% |
+| **Known assembly including inline assembly** | 71,992 | 17.363% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.

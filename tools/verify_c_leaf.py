@@ -35517,3 +35517,9 @@ for _raw in _EXTENDED_HIGH_BIT_SITES:
 # Both conversions test the binary64 exponent limit in CX.
 LEAVES['extend_double_exponent_limit_'] = (0x8f1ec, 5)
 LEAF_CODE_SLICES['extend_double_exponent_limit_'] = ('pack_double_model_', 120, 125, 382)
+
+# Common register-save frame and variadic mode cursor in the DOS open path.
+LEAVES['sopen_register_saves_'] = (0x8698c, 5)
+LEAF_CODE_SLICES['sopen_register_saves_'] = ('allocate_stream_', 0, 5, 168)
+LEAVES['sopen_mode_cursor_'] = (0x86a69, 6)
+LEAF_CODE_SLICES['sopen_mode_cursor_'] = ('open_', 6, 12, 36)
