@@ -17,9 +17,24 @@ MARKER_REL8 = re.compile(
     r'"db (7[0-9a-f]|0?eb)h,[ \t]*(?:0)?([0-9a-f]{2})h" '
     r'/\* marker-rel8 ([+-][1-9]\d*|0)(?:,([+-][1-9]\d*|0))?(?: (widen))? \*/'
 )
+MARKER_REL32 = re.compile(
+    r'0x0f\s+0x(8[0-9a-f])\s+0x([0-9a-f]{2})\s+'
+    r'0x([0-9a-f]{2})\s+0x([0-9a-f]{2})\s+0x([0-9a-f]{2})\s+'
+    r'/\* marker-rel32 ([+-][1-9]\d*|0),([+-][1-9]\d*|0) \*/'
+)
 
 
 def adjust_short_branches(body, unique_ends):
+    def adjust_near(match):
+        opcode, *values = match.groups()
+        displacement = int.from_bytes(bytes(int(v, 16) for v in values[:4]), 'little', signed=True)
+        displacement += int(values[4]) + int(values[5]) * (2 if unique_ends else 1)
+        encoded = displacement.to_bytes(4, 'little', signed=True)
+        return '0x0f 0x' + opcode + ' ' + ' '.join(f'0x{b:02x}' for b in encoded)
+
+    body = MARKER_REL32.sub(adjust_near, body)
+    if 'marker-rel32' in body:
+        raise ValueError("Unsupported marker-rel32 annotation")
     def adjust(match):
         opcode, encoded, starts, ends, widen = match.groups()
         before = int(encoded, 16)

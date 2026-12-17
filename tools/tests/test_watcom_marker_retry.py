@@ -201,6 +201,15 @@ class MarkerRetryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'exceeds signed byte range'):
             instrument(source)
 
+    def test_near_branch_marker_adjustment(self):
+        forward = '#pragma aux test = 0x0f 0x84 0x0c 0x00 0x00 0x00 /* marker-rel32 +1,+1 */ modify exact [];'
+        backward = '#pragma aux test = 0x0f 0x85 0xf0 0xff 0xff 0xff /* marker-rel32 -2,-1 */ modify exact [];'
+        self.assertIn('0x0f 0x84 0x0e 0x00 0x00 0x00', instrument(forward)[0])
+        self.assertIn('0x0f 0x84 0x0f 0x00 0x00 0x00', instrument(forward, unique_ends=True)[0])
+        self.assertIn('0x0f 0x85 0xec 0xff 0xff 0xff', instrument(backward, unique_ends=True)[0])
+        with self.assertRaisesRegex(ValueError, 'Unsupported marker-rel32'):
+            instrument(forward.replace('0x84', '0x74'))
+
     def test_annotation_covers_short_jump_and_distinct_marker_counts(self):
         source = (
             '#pragma aux forward = "db 0ebh, 6eh" /* marker-rel8 +4 */ modify exact [];\n'
