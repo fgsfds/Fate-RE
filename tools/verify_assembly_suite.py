@@ -7830,6 +7830,9 @@ for _raw, _ in _X87_EXTRA_ADDRESSES:
         SPLIT_ENTRY_POINTS[_row[0]] = _address
     _split_assembly_c_slices(_row[0], ((_address - _row[3], _address + 4 - _row[3]),), f'slot_address_{_raw:x}')
 
+_row = next(row for row in ROUTINES if row[3] <= 0x697a5 and 0x697aa <= row[3] + row[4])
+_split_assembly_c_slices(_row[0], ((0x697a5 - _row[3], 0x697aa - _row[3]),), 'unordered_result')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

@@ -35483,3 +35483,8 @@ for _raw, _public in _X87_EXTRA_ADDRESSES:
     _symbol = f'x87_extra_address_{_raw:x}_'
     LEAVES[_symbol] = (_raw, 4)
     LEAF_CODE_SLICES[_symbol] = (_public, 0, 4, 16)
+# The unordered result in the extended comparison is a native C return value.
+LEAVES['compare_extended_unordered_'] = (0x8eda5, 5)
+LEAF_CODE_SLICES['compare_extended_unordered_'] = ('compare_extended_model_', 0x42, 0x47, 208)
+LEAF_CONTEXT_SHA256['compare_extended_model_'] = '76a4c167072539dbd6b34708582f7d9917240b4ec6e241bd3d4607f399721b85'
+LEAF_CONTEXT_FIXUPS['compare_extended_model_'] = {}

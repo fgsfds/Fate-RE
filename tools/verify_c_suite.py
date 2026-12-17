@@ -8705,6 +8705,10 @@ from verify_c_leaf import _X87_EXTRA_ADDRESSES
 for _raw, _ in _X87_EXTRA_ADDRESSES:
     OBJECT_NAMES[f'x87_extra_address_{_raw:x}_'] = 'slotaddr'
 
+GROUPS['cmpext'] = (208, ('compare_extended_unordered_',))
+OBJECT_NAMES['compare_extended_unordered_'] = 'cmpext'
+COMPILER_GROUP_PUBLIC_LAYOUTS['cmpext'] = (('compare_extended_model_', 0),)
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

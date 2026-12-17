@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 14476,
-  "unique_code_bytes": 361321,
+  "routines": 14477,
+  "unique_code_bytes": 361326,
   "le_pointers": 20851,
   "non_routine_code_spans": [
     {
@@ -134868,6 +134868,16 @@
       "raw_offset": "0x8ed89",
       "loaded_address": "0x69789",
       "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "compare_extended_unordered_",
+      "object": "cmpext.obj",
+      "object_sha256": "da55e9f4b707fa4330524be5d1470034a2a94baeb73c385aea56f6f01a9ccb92",
+      "sha256": "fc72ce175089f36aa239fefbf8d02a877ceb6a02f1fe5a424e4371707f2f0824",
+      "raw_offset": "0x8eda5",
+      "loaded_address": "0x697a5",
+      "bytes": 5,
       "le_pointers": 0
     },
     {

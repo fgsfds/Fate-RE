@@ -535,3 +535,4 @@ check_extended_bit_ops {build}/extbits.obj | extbits
 check_fp_immediate_ops {build}/immops.obj | immops
 check_more_extended_fields {exe} {build} | morefld
 check_extended_stores {exe} {build} | fldstore
+check_compare_extended {exe} {build} | cmpext
