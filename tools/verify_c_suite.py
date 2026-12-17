@@ -8596,6 +8596,8 @@ OBJECT_NAMES.update(dict.fromkeys(('round_double_mask_setup_', 'round_double_inc
 
 OBJECT_NAMES['clear_extended_zero_'] = 'clrnum'
 
+OBJECT_NAMES['set_extended_indefinite_'] = 'setindef'
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

@@ -35044,3 +35044,9 @@ LEAF_CONTEXT_SHA256['clear_extended_number_'] = '7a1bda60aa92cb8849339b893ef09ee
 LEAF_CONTEXT_FIXUPS['clear_extended_number_'] = {}
 LEAVES['clear_extended_zero_'] = (0x8f619, 19)
 LEAF_CODE_SLICES['clear_extended_zero_'] = ('clear_extended_number_', 0, 19, 20)
+
+# The x87 indefinite value is constructed by the square-root error path.
+LEAF_CONTEXT_SHA256['set_extended_indefinite_'] = '637af7602b44ae1297315f9a9b62fea43480b874401a7aaf239d5ff7a7e7e298'
+LEAF_CONTEXT_FIXUPS['set_extended_indefinite_'] = {}
+LEAVES['set_extended_indefinite_'] = (0x90103, 23)
+LEAF_CODE_SLICES['set_extended_indefinite_'] = ('set_extended_indefinite_', 0, 23, 24)

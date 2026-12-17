@@ -520,3 +520,5 @@ check_round_integer_model {exe} {build}/rndint.obj {build}/rndmore.obj | rndint 
 check_round_double_model {exe} {build} | rnddbl
 
 check_clear_extended {exe} {build} | clrnum
+
+check_extended_indefinite {exe} {build} | setindef
