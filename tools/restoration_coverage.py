@@ -26,7 +26,9 @@ ATTR_END = '<!-- code-attribution:end -->'
 # The combined region scan and extension replace 17 inline bytes with 15.
 # Page preparation moves seven inline bytes into the C inventory.
 # Resize publication adds three inline stack-load bytes.
-INLINE_BYTES = 19616
+# The widening magnitude mask is now emitted by C. The marker comparison
+# measures 39 remaining inline bytes in float_to_double.
+INLINE_BYTES = 19608
 UNATTRIBUTED_BYTES = 1388
 SWITCH_TABLE_BYTES = 24
 RADIX_TABLE_BYTES = 74

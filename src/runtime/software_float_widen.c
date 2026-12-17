@@ -1,7 +1,7 @@
 /* The runtime entry takes EAX and returns the two words in EDX:EAX. */
 /* Zero and infinity jump to the shared return with their result in place. */
-extern void route_zero(unsigned long);
-#pragma aux route_zero = "mov edx,eax" "and edx,7fffffffh" "jne short nonzero" "db 0ebh, 49h" /* marker-rel8 +4,+5 */ "nonzero:" parm [eax] modify exact [edx];
+extern void route_zero(void);
+#pragma aux route_zero = "jne short nonzero" "db 0ebh, 49h" /* marker-rel8 +4,+5 */ "nonzero:" modify exact [];
 extern void pack_infinity(void);
 #pragma aux pack_infinity = "mov edx,eax" "or edx,7ff00000h" "sub eax,eax" "db 0ebh, 35h" /* marker-rel8 +3,+4 */ aborts modify exact [eax edx];
 
@@ -25,7 +25,8 @@ void float_to_double(unsigned long);
 #pragma aux float_to_double parm [eax] modify exact [eax ecx edx];
 void float_to_double(unsigned long bits)
 {
-    route_zero(bits);
+    in_edx(bits & 0x7fffffffUL);
+    route_zero();
     if (magnitude() == 0x7f800000UL)
         pack_infinity();
     if (!(magnitude() & 0x7f800000UL)) {

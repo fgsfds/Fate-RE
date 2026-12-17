@@ -35,6 +35,12 @@ class ComponentTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 list(audit.instructions(r, {35: dict(marker, **invalid)}))
 
+    def test_widening_mask_is_compiler_generated(self):
+        row = dict(raw_offset='0x99584', symbol='float_to_double_', bytes=86)
+        ranges = list(audit.instructions(row, None))
+        self.assertEqual(ranges[0], (0, 8, 'compiler instructions'))
+        self.assertEqual(sum(hi - lo for lo, hi, kind in ranges if kind == 'inline assembly'), 39)
+
     def test_thunks_are_instructions(self):
         def block(**row):
             return list(audit.implementation(dict(bytes=3, **row), 'a', 'non_routine_code_spans', b'', None))
