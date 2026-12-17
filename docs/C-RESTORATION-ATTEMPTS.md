@@ -1,5 +1,24 @@
 # Unresolved C restoration attempts
 
+## Float widening research model
+
+The [plain C model](../tools/tests/fixtures/float_widen_model.c) reproduces
+the historical bit conversion, including negative zero and the unusual sign
+behavior of small subnormals. It is a research fixture and contributes no
+production coverage. The existing widening implementation remains in place.
+
+Run the [compiled-model comparison](../tools/check_float_widen_model.py)
+with the pinned demo executable.
+
+```powershell
+python tools/check_float_widen_model.py $original
+```
+
+The comparison covers 105,120 boundary and randomized bit patterns. It checks
+both result words against the original, with the model compiled by Watcom
+10.5. Replacing the existing inline instructions still requires exact
+instruction placement and ABI verification.
+
 Pinned Watcom 10.5, normally `/4r /s /or /bt=dos`, windowless DOSBox.
 Keep only failed shapes that change the next useful probe. Logs and variants
 stay in ignored `work/`; remove entries when fixed. See
