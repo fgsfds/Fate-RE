@@ -11,6 +11,8 @@ the earlier assembly reconstruction.
 
 ## Restoration progress
 
+[The fixed-point formatter](src/runtime/format_numeric.c) now sets up the radix and integer registers in C, removing nine inline bytes. The stack load remains inline.
+
 [The substring search](src/runtime/strstr.c) now uses the Watcom strlen intrinsic to measure the needle, removing ten inline bytes. The complete public still matches.
 
 [The hexadecimal formatter](src/runtime/format_numeric.c) now uses the Watcom strlen intrinsic for its scan. Both public bodies still match.
@@ -179,12 +181,12 @@ The [additional field readers](src/runtime/extended_fields.c) supply 127 more co
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 335,368 | 80.882% |
+| Compiler-generated instructions | 335,377 | 80.884% |
 | Compiler tables and alignment | 2,607 | 0.629% |
-| Inline assembly in C objects | 18,819 | 4.539% |
+| Inline assembly in C objects | 18,810 | 4.536% |
 | Standalone assembly, tables and alignment | 53,437 | 12.888% |
 | Unattributed code | 4,408 | 1.063% |
-| **Known assembly including inline assembly** | 72,256 | 17.426% |
+| **Known assembly including inline assembly** | 72,247 | 17.424% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.

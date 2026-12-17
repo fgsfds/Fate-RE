@@ -109,9 +109,12 @@ extern unsigned long fixed_magnitude(void);
 #pragma aux fixed_magnitude = value [edx] modify exact [];
 extern FormatSpec *fixed_spec(void);
 #pragma aux fixed_spec = value [esi] modify exact [];
-extern void start_fixed_integer(void);
-#pragma aux start_fixed_integer = "mov ebx,10" "xor eax,eax" "mov edx,ecx" \
-    "mov ax,[esp+2]" modify exact [eax ebx edx];
+extern void radix_in_ebx(int);
+#pragma aux radix_in_ebx = parm [ebx] modify exact [];
+extern char *fixed_output(void);
+#pragma aux fixed_output = value [ecx] modify exact [];
+extern void load_fixed_integer(void);
+#pragma aux load_fixed_integer = "mov ax,[esp+2]" modify exact [eax];
 extern long fixed_integer(void);
 #pragma aux fixed_integer = value [eax] modify exact [];
 extern char *fixed_integer_buffer(void);
@@ -158,7 +161,10 @@ void format_fixed_point(char *out, long number, FormatSpec *spec)
     if (fixed_spec()->precision == -1)
         fixed_spec()->precision = 4;
 
-    start_fixed_integer();
+    radix_in_ebx(10);
+    int_to_eax(0);
+    magnitude_to_edx((unsigned long)fixed_output());
+    load_fixed_integer();
     ltoa(fixed_integer(), fixed_integer_buffer(), fixed_radix());
     cursor_to_ebx(fixed_output());
     for (;;) {
