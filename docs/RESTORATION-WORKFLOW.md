@@ -364,3 +364,13 @@ the first data write and a shared return.
 - `engine.bat`: complete compiler plan, even after a focused probe.
 
 Follow the [project instructions](../AGENTS.md) when saving findings.
+
+## Reusing compiler fragments
+
+`tools/find_reusable_code.py` searches fresh Watcom objects against retained
+assembly. Use `--attribution <marker-report> --attribution-sha256 <sha256>`
+with a report generated for the current `build/c.json` to exclude inline and
+unresolved bytes. Without a supplied hash the repository audit pin is used.
+`--skip-unsupported` warns about and skips LIDATA objects. The default remains
+strict. Search results still require register, flag, relocation and exact-build
+review before changing ownership.

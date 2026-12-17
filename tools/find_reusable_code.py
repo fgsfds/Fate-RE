@@ -9,12 +9,13 @@ from fnmatch import fnmatchcase
 from hashlib import sha256
 import json
 from pathlib import Path
+import warnings
 
 from capstone import Cs, CS_ARCH_X86, CS_MODE_32
 from compare_exe import TARGET_SHA256
 from le_fixups import read_le_fixups
 from restoration_build import ROOT, assert_fresh, load_units
-from verify_c_leaf import parsed_leaf_object
+from verify_c_leaf import parsed_leaf_object, leaf_public_name, LEAF_CODE_SLICES, LEAF_ENTRY_PREFIXES
 
 
 def instruction_windows(data, blocked, minimum=8, maximum=32):
@@ -35,7 +36,58 @@ def instruction_windows(data, blocked, minimum=8, maximum=32):
                 yield first.address, end, data[first.address:end]
 
 
-def find_candidates(image, build, source_patterns, target_patterns, minimum=8, maximum=32):
+def read_search_object(path, skip_unsupported=False):
+    """Read an object, optionally omitting the unsupported OMF LIDATA case."""
+    try:
+        return parsed_leaf_object(path.read_bytes())
+    except ValueError as error:
+        if not skip_unsupported or str(error) != 'LIDATA not supported':
+            raise
+        warnings.warn(f'Skipping {path}: {error}', stacklevel=2)
+        return None
+
+
+def load_attribution(path, image_digest, build, expected_sha256=None):
+    """Accept a pinned marker report for the current inventory."""
+    audit = json.loads((ROOT / 'tools/data/watcom-attribution-audit.json').read_bytes())
+    data = path.read_bytes()
+    report = json.loads(data)
+    inventory = (build / 'c.json').read_bytes()
+    if (sha256(data).hexdigest() != (expected_sha256 or audit['report_sha256'])
+            or report['target_sha256'] != image_digest
+            or report['inventory_sha256'] != sha256(inventory).hexdigest()):
+        raise ValueError('Attribution report does not match the pinned audit and inventory')
+    return report['routines']
+
+
+def native_ranges(rows, publics, segments, fixups, image):
+    """Map measured native intervals to ordinary object coordinates conservatively."""
+    entries = {name: (seg, offset) for seg, offset, name in publics}
+    ranges = defaultdict(list)
+    for row in rows:
+        if row['status'] != 'measured':
+            continue
+        symbol = row['symbol']
+        public = leaf_public_name(symbol)
+        if public not in entries:
+            continue
+        seg, offset = entries[public]
+        start = LEAF_CODE_SLICES.get(symbol, (public, LEAF_ENTRY_PREFIXES.get(symbol, 0)))[1]
+        offset += start
+        size = row['bytes']
+        data = segments[seg]['data'][offset:offset + size]
+        raw = int(row['raw_offset'], 0)
+        blocked = {n for f in fixups if f.segment == seg for n in range(f.offset, f.offset + f.width)}
+        if (len(data) != size or any(data[i] != image[raw+i] for i in range(size)
+                                      if offset+i not in blocked)):
+            continue
+        inline = {i for a, b in row['inline_offsets'] for i in range(a, b)}
+        ranges[seg].append((offset, size, inline))
+    return ranges
+
+
+def find_candidates(image, build, source_patterns, target_patterns, minimum=8, maximum=32,
+                    skip_unsupported=False, attribution=None, attribution_sha256=None):
     if sha256(image).hexdigest() != TARGET_SHA256:
         raise ValueError('Unexpected reference image')
     if not 1 <= minimum <= maximum <= 256:
@@ -45,13 +97,26 @@ def find_candidates(image, build, source_patterns, target_patterns, minimum=8, m
         raise ValueError('No source units match the requested patterns')
     assert_fresh(build, [u.name for u in units])
     index = defaultdict(list)
+    by_object = defaultdict(list)
+    if attribution is not None:
+        for row in load_attribution(attribution, sha256(image).hexdigest(), build, attribution_sha256):
+            by_object[row['object']].append(row)
     for unit in units:
-        segments, publics, _, _, fixups = parsed_leaf_object((build / (unit.name + '.obj')).read_bytes())
+        parsed = read_search_object(build / (unit.name + '.obj'), skip_unsupported)
+        if parsed is None:
+            continue
+        segments, publics, _, _, fixups = parsed
+        native = (native_ranges(by_object[unit.name + '.obj'], publics, segments, fixups, image)
+                  if attribution is not None else None)
         for segment, item in enumerate(segments):
             if not item or item['cls'] != 'CODE':
                 continue
             data = item['data']
             blocked = {n for f in fixups if f.segment == segment for n in range(f.offset, f.offset + f.width)}
+            if native is not None:
+                allowed = {offset + i for offset, size, inline in native[segment]
+                           for i in range(size) if i not in inline}
+                blocked.update(i for i in range(len(data)) if i not in allowed)
             entries = sorted((off, name) for seg, off, name in publics if seg == segment)
             for start, end, chunk in instruction_windows(data, blocked, minimum, maximum):
                 owner = next(((off, name) for off, name in reversed(entries) if off <= start), None)
@@ -98,10 +163,18 @@ def main():
     parser.add_argument('--target', action='append', help='Assembly inventory source glob')
     parser.add_argument('--min', type=int, default=8)
     parser.add_argument('--max', type=int, default=32)
+    parser.add_argument('--skip-unsupported', action='store_true',
+                        help='Warn and skip objects containing unsupported LIDATA records')
+    parser.add_argument('--attribution', type=Path,
+                        help='Pinned marker report; restrict candidates to measured native bytes')
+    parser.add_argument('--attribution-sha256', help='Expected hash for a freshly generated marker report')
     args = parser.parse_args()
+    if args.attribution_sha256 and not args.attribution:
+        parser.error('--attribution-sha256 requires --attribution')
     rows = find_candidates(args.image.read_bytes(), args.build,
                            args.source or ['runtime/graphics*', 'runtime/*text*', 'runtime/*video*'],
-                           args.target or ['src/runtime/graphics_*'], args.min, args.max)
+                           args.target or ['src/runtime/graphics_*'], args.min, args.max,
+                           args.skip_unsupported, args.attribution, args.attribution_sha256)
     print(json.dumps(rows, indent=2))
 
 
