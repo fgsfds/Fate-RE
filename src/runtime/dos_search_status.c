@@ -8,12 +8,16 @@ extern unsigned preserve_dos_error(unsigned);
 extern unsigned restore_dos_error(void);
 #pragma aux restore_dos_error = "pop eax" value [eax] modify exact [eax];
 extern unsigned select_dos_result(unsigned);
-#pragma aux select_dos_result = "db 0ebh, 02h" /* marker-rel8 0,+1 */ "sub eax,eax" parm [eax] value [eax] modify exact [eax];
+#pragma aux select_dos_result = "db 0ebh, 02h" /* marker-rel8 0,+1 */ parm [eax] value [eax] modify exact [eax];
 extern unsigned dos_search_status(unsigned);
 #pragma aux dos_search_status modify exact [eax];
 
 unsigned dos_search_status(unsigned status)
 {
     set_dos_errno(preserve_dos_error(read_dos_status(status) & 0xffff));
-    return select_dos_result(restore_dos_error());
+    {
+        unsigned value = restore_dos_error();
+        select_dos_result(value);
+        return value - value;
+    }
 }
