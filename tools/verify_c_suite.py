@@ -8755,6 +8755,8 @@ OBJECT_NAMES.update({symbol: 'presext' for symbol, _, _ in PRESENTATION_EXTENTS}
 GROUPS['presext'] = (8, ())
 COMPILER_GROUP_PUBLIC_LAYOUTS['presext'] = (
     ('presentation_extent_edx_', 0), ('presentation_extent_ebx_', 4))
+from verify_c_leaf import RENDER_NATIVE_SLICES
+OBJECT_NAMES.update({symbol: obj for symbol, _, _, _, _, _, obj in RENDER_NATIVE_SLICES})
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

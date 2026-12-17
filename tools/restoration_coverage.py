@@ -13,6 +13,21 @@ ATTR_START = '<!-- code-attribution:start -->'
 ATTR_END = '<!-- code-attribution:end -->'
 def read_attribution_audit():
     audit = json.loads((ROOT / 'tools/data/watcom-attribution-audit.json').read_text(encoding='utf-8'))
+    if 'render_native_evidence_sha256' in audit:
+        evidence = (ROOT / 'tools/data/render-native-attribution.json').read_bytes()
+        if sha256(evidence).hexdigest() != audit['render_native_evidence_sha256']:
+            raise ValueError('Rendering evidence digest differs')
+        transfer = json.loads(evidence)
+        if transfer['target_sha256'] != TARGET_SHA256:
+            raise ValueError('Rendering evidence target differs')
+        for public in transfer['publics'].values():
+            if sha256((ROOT / public['source']).read_bytes()).hexdigest() != public['source_sha256']:
+                raise ValueError('Rendering source evidence differs')
+        for row in transfer['spans']:
+            lo, hi = row['start'], row['end']
+            if (hi - lo != row['bytes'] or any(a < hi and lo < b
+                    for a, b in transfer['publics'][row['public']]['inline_ranges'])):
+                raise ValueError('Rendering transfer overlaps inline assembly')
     if 'presentation_extent_evidence_sha256' in audit:
         evidence = (ROOT / 'tools/data/presentation-extent-attribution.json').read_bytes()
         if sha256(evidence).hexdigest() != audit['presentation_extent_evidence_sha256']:

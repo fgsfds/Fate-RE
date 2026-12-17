@@ -1,16 +1,17 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "build_inventory_sha256": "4ea4e94fd015c32af81e831e7397aead123db082d68c702bb223ad82c58d027d",
+  "build_inventory_sha256": "1f270783bf180d1e0b1de76d0f95ceac0b880681e7c5fbe6ab5bb6fcb33fe77e",
   "report_sha256": "0c3e3bda5f3dd4e0c3e869565ab9adc277b9871277cecd40e2b5dbe38b10542d",
-  "method": "Watcom 10.5 marker comparison with a distinct-end retry. The format conversion and presentation extents use reviewed byte-identical C transfers. Unresolved routines remain unattributed.",
+  "method": "Watcom 10.5 marker comparison with a distinct-end retry. Reviewed byte-identical transfers cover format conversion and rendering spans. Unresolved routines remain unattributed.",
   "code_bytes": 414639,
-  "compiler_instructions": 336502,
+  "compiler_instructions": 336528,
   "compiler_tables_and_alignment": 2607,
   "inline_assembly": 18752,
-  "standalone_assembly": 53198,
+  "standalone_assembly": 53172,
   "unattributed": 3580,
-  "measured_routines": 14448,
+  "measured_routines": 14452,
   "unresolved_routines": 92,
   "reviewed_transfer_sha256": "009f4005843cd57a51d538b9336722f29ee78d51d112015884e561da07aa78c9",
-  "presentation_extent_evidence_sha256": "d1f8f788c9c37eca1f37e21962d4a194315c1cc8d61a00e55d89da91b5115d32"
+  "presentation_extent_evidence_sha256": "d1f8f788c9c37eca1f37e21962d4a194315c1cc8d61a00e55d89da91b5115d32",
+  "render_native_evidence_sha256": "43d0bf25c7ddd8f1ffed543cb2e438f7422b9aac10dcd6d518bcc1465ada9ef0"
 }

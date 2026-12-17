@@ -35598,3 +35598,14 @@ for _symbol, _raw, _public in PRESENTATION_EXTENTS:
     LEAF_CONTEXT_FIXUPS[_public] = {}
 LEAF_CONTEXT_SHA256['presentation_extent_edx_'] = '0575e64b74c8411bce734a7a026962282aa5337ca3adaff5dc3730dfee9fc918'
 LEAF_CONTEXT_SHA256['presentation_extent_ebx_'] = '0bd13a6cbca03e4c41a425c195d4057559287cb8a98601e60a2576574b7798ae'
+
+# Reuse signed comparison results and pixel-to-byte shifts from verified C.
+RENDER_NATIVE_SLICES = (
+    ('nextpage_signed_greater_', 0x70e98, 'fill_polygon_span_is_empty_', 11, 19, 23, 'polyspan'),
+    ('planar_scan_byte_count_', 0x97d3b, 'prepare_planar_whole_', 4, 10, 21, 'planwhol'),
+    ('planar_write_byte_count_', 0x97968, 'prepare_planar_whole_', 4, 10, 21, 'planwhol'),
+    ('packed_scan_byte_count_', 0x976b6, 'prepare_planar_whole_', 4, 10, 21, 'planwhol'),
+)
+for _symbol, _raw, _public, _lo, _hi, _size, _object in RENDER_NATIVE_SLICES:
+    LEAVES[_symbol] = (_raw, _hi - _lo)
+    LEAF_CODE_SLICES[_symbol] = (_public, _lo, _hi, _size)
