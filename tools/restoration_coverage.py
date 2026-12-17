@@ -10,51 +10,44 @@ START = '<!-- restoration-coverage:start -->'
 END = '<!-- restoration-coverage:end -->'
 ATTR_START = '<!-- code-attribution:start -->'
 ATTR_END = '<!-- code-attribution:end -->'
-# Carried from the bundled compiler marker audit. Update these when a new
-# marker audit changes the split; ordinary C-only spans do not change it.
-# Three reused DOS service sequences add six inline bytes each.
-# Two reused DOS read services add six inline bytes each.
-# Graphics text row setup uses 28 inline BIOS instruction bytes.
-# The text cursor BIOS update adds six inline bytes.
-# The VGA probe refinement adds four inline bytes and BIOS reuse adds 18.
-# DOS memory result conversion and heap limit check add 19 inline bytes.
-# Packed pixel readers use 10 inline bytes for segment loads and XOR encoding.
-# Packed blit wrappers use 16 inline bytes for register and segment handling.
-# CRTC bank selection uses 17 inline port I/O bytes.
-# The DOS break allocation path adds 13 inline interrupt and carry conversion bytes.
-# Shared-frame heap checks replace 28 inline bytes with 15 register/selector bytes.
-# The combined region scan and extension replace 17 inline bytes with 15.
-# Page preparation moves seven inline bytes into the C inventory.
-# Resize publication adds three inline stack-load bytes.
-# The widening magnitude mask is now emitted by C. The marker comparison
-# measures 19 remaining inline bytes in float_to_double after the
-# infinity setup, subnormal operations and low-word mask moved to C.
-INLINE_BYTES = 19588
-UNATTRIBUTED_BYTES = 1388
-SWITCH_TABLE_BYTES = 24
-RADIX_TABLE_BYTES = 74
-X87_TABLE_BYTES = 1412
+def read_attribution_audit():
+    audit = json.loads((ROOT / 'tools/data/watcom-attribution-audit.json').read_text(encoding='utf-8'))
+    fields = ('compiler_instructions', 'compiler_tables_and_alignment', 'inline_assembly',
+              'standalone_assembly', 'unattributed')
+    if (audit['target_sha256'] != TARGET_SHA256 or audit['code_bytes'] != 414639
+            or sum(audit[field] for field in fields) != audit['code_bytes']
+            or any(audit[field] < 0 for field in fields)):
+        raise ValueError('Invalid compiler attribution audit')
+    return audit
+
+
+# Failed or unresolved marker measurements remain unattributed.
+AUDIT = read_attribution_audit()
+INLINE_BYTES = AUDIT['inline_assembly']
+UNATTRIBUTED_BYTES = AUDIT['unattributed']
+COMPILER_TABLE_BYTES = AUDIT['compiler_tables_and_alignment']
 
 
 def attribution_text(c_bytes, asm_bytes, inline=INLINE_BYTES, unknown=UNATTRIBUTED_BYTES):
     total = c_bytes + asm_bytes
-    compiler = c_bytes - inline - unknown - SWITCH_TABLE_BYTES - RADIX_TABLE_BYTES - X87_TABLE_BYTES
+    compiler = c_bytes - inline - unknown - COMPILER_TABLE_BYTES
     if total != 414639 or min(compiler, inline, unknown, asm_bytes) < 0:
         raise ValueError('Invalid CODE attribution')
     rows = (
         ('Compiler-generated instructions', compiler),
-        ('Compiler-generated switch table', SWITCH_TABLE_BYTES),
-        ('Compiler-placed radix tables', RADIX_TABLE_BYTES),
-        ('Compiler-placed x87 tables', X87_TABLE_BYTES),
+        ('Compiler tables and alignment', COMPILER_TABLE_BYTES),
         ('Inline assembly in C objects', inline),
         ('Standalone assembly, tables and alignment', asm_bytes),
-        ('Unattributed tables and C bytes', unknown),
+        ('Unattributed code', unknown),
         ('**Known assembly including inline assembly**', asm_bytes + inline),
     )
     return '\n'.join((ATTR_START,
         '| CODE attribution (bundled Watcom 10.5) | Bytes | Percent |',
         '| --- | ---: | ---: |',
         *(f'| {name} | {n:,} | {100*n/total:.3f}% |' for name, n in rows),
+        '',
+        'Unresolved marker measurements may include assembly. The known assembly total',
+        'excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.',
         ATTR_END))
 
 

@@ -11,6 +11,44 @@ from shutil import copy2
 from mark_watcom_aux import instrument
 
 
+def marker_batches(commands, batch_size):
+    """Partition compiler commands for serial DOSBox runs."""
+    if batch_size < 1 or not commands:
+        raise ValueError('Marker batches require commands and a positive batch size')
+    return [commands[i:i + batch_size] for i in range(0, len(commands), batch_size)]
+
+
+def run_staged(directory, dosbox, batch_size=None):
+    directory = directory.resolve()
+    env = dict(os.environ, SDL_VIDEODRIVER='dummy', SDL_AUDIODRIVER='dummy')
+
+    def run(config):
+        subprocess.run([dosbox.resolve(), '-conf', config, '-noconsole'],
+                       cwd=directory, env=env, check=True, timeout=180,
+                       creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+
+    if batch_size is None:
+        run(directory / 'count.conf')
+    else:
+        commands = [line for line in (directory / 'count.bat').read_text(encoding='ascii').splitlines()
+                    if re.match(r'^wcc386\s', line, re.I)]
+        config = (directory / 'count.conf').read_text(encoding='ascii')
+        (directory / 'part.conf').write_text(config.replace('call count.bat', 'call part.bat'),
+                                             encoding='ascii')
+        for index, batch in enumerate(marker_batches(commands, batch_size)):
+            (directory / 'part.bat').write_text(
+                '@echo off\nset WATCOM=C:\\' + '\n' + '\n'.join(batch)
+                + f'\necho PART{index} > part.txt\n', encoding='ascii')
+            (directory / 'part.txt').write_text('PENDING', encoding='ascii')
+            # Each process exits before the next batch starts.
+            run(directory / 'part.conf')
+            if (directory / 'part.txt').read_text(encoding='ascii').strip() != f'PART{index}':
+                raise ValueError(f'Marker batch {index} did not complete')
+        (directory / 'done.txt').write_text('DONE\n', encoding='ascii')
+    if (directory / 'done.txt').read_text(encoding='ascii').strip() != 'DONE':
+        raise ValueError('Marker compilation did not complete')
+
+
 def stage(build, marker_dir, retry_report=None):
     build, marker_dir = build.resolve(), marker_dir.resolve()
     retry_objects = set()
@@ -79,15 +117,13 @@ if __name__ == '__main__':
     parser.add_argument('build', type=Path)
     parser.add_argument('marker_dir', type=Path)
     parser.add_argument('--dosbox', type=Path, help='Run the staged count with this DOSBox executable')
+    parser.add_argument('--batch-size', type=int,
+                        help='Run this many compilations per windowless DOSBox process')
     parser.add_argument('--retry-report', type=Path,
                         help='Retry objects with conflicting or missing end markers')
     args = parser.parse_args()
+    if args.batch_size is not None and (args.batch_size < 1 or not args.dosbox):
+        parser.error('--batch-size requires --dosbox and a positive value')
     stage(args.build, args.marker_dir, args.retry_report)
     if args.dosbox:
-        directory = args.marker_dir.resolve()
-        env = dict(os.environ, SDL_VIDEODRIVER='dummy', SDL_AUDIODRIVER='dummy')
-        subprocess.run([args.dosbox.resolve(), '-conf', directory / 'count.conf', '-noconsole'],
-                       cwd=directory, env=env, check=True, timeout=180,
-                       creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
-        if (directory / 'done.txt').read_text(encoding='ascii').strip() != 'DONE':
-            raise ValueError('Marker compilation did not complete')
+        run_staged(args.marker_dir, args.dosbox, args.batch_size)

@@ -23,7 +23,7 @@ extern void finish_subnormal(void);
 #pragma aux finish_subnormal = "pop ecx" modify exact [];
 /* Carry moves the sign bit from the low word into the high word. */
 extern void shift_pair(void);
-#pragma aux shift_pair = "sar edx,2" "add eax,eax" "rcr edx,1" modify exact [eax edx];
+#pragma aux shift_pair = "add eax,eax" "rcr edx,1" modify exact [eax edx];
 extern void rotate_low(void);
 #pragma aux rotate_low = "ror eax,4" modify exact [eax];
 
@@ -44,10 +44,11 @@ void float_to_double(unsigned long bits)
             in_ecx(exponent_adjustment() + 0x00800000UL);
             in_edx(magnitude() + magnitude());
         } while (!(magnitude() & 0x00800000UL));
-        in_eax(eax_value() | magnitude());
+        in_eax(magnitude() | eax_value());
         in_edx(magnitude() - exponent_adjustment());
         finish_subnormal();
     }
+    in_edx((unsigned long)((long)magnitude() >> 2));
     shift_pair();
     in_eax(eax_value() & 0x0eUL);
     rotate_low();
