@@ -11,6 +11,12 @@ the earlier assembly reconstruction.
 
 ## Restoration progress
 
+The [heap growth store](src/runtime/near_heap_growth.c) now uses C for two
+previously inline instruction bytes. Corrected diagnostic branch targets also
+allow the marker audit to measure additional heap routines. The table includes
+those newly attributed bytes, so its assembly total can rise despite the store
+conversion.
+
 The Watcom marker audit now measures 23 additional heap routines using
 diagnostic branch widening. It attributes 119 previously unknown bytes to
 inline assembly and 327 to compiler instructions. The increase in known
@@ -249,12 +255,12 @@ The [additional field readers](src/runtime/extended_fields.c) supply 127 more co
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 336,131 | 81.066% |
+| Compiler-generated instructions | 336,206 | 81.084% |
 | Compiler tables and alignment | 2,607 | 0.629% |
-| Inline assembly in C objects | 18,681 | 4.505% |
+| Inline assembly in C objects | 18,757 | 4.524% |
 | Standalone assembly, tables and alignment | 53,430 | 12.886% |
-| Unattributed code | 3,790 | 0.914% |
-| **Known assembly including inline assembly** | 72,111 | 17.391% |
+| Unattributed code | 3,639 | 0.878% |
+| **Known assembly including inline assembly** | 72,187 | 17.410% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.

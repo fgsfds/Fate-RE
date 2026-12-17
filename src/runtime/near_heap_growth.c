@@ -77,23 +77,29 @@ extern void dos_allocate_block(void);
     "mov ecx,[esp]" "sub ecx,4" "mov edx,eax" "mov [esp],ecx" modify exact [eax ebx ecx edx];
 
 extern void check_block_result(void);
-#pragma aux check_block_result = "test edx,edx" "db 74h, 0a9h" /* marker-rel8 -13,-12 */ modify exact [];
+#pragma aux check_block_result = "test edx,edx" "db 74h, 0a9h" /* marker-rel8 -11,-10 */ modify exact [];
 
 extern void request_in_si(void);
 #pragma aux request_in_si = "mov esi,[esp]" modify exact [esi];
 
 extern void require_block_bounds(void);
-#pragma aux require_block_bounds = "sub eax,4" "cmp eax,esi" "db 77h, 9ch" /* marker-rel8 -16,-15 */ modify exact [];
+#pragma aux require_block_bounds = "sub eax,4" "cmp eax,esi" "db 77h, 9ch" /* marker-rel8 -14,-13 widen-jcc */ modify exact [];
 
 extern void require_min_size(void);
-#pragma aux require_min_size = "cmp eax,38h" "db 72h, 94h" /* marker-rel8 -18,-17 */ modify exact [];
-
-
-extern void store_block_size(void);
-#pragma aux store_block_size = "mov [edx],eax" modify exact [];
+#pragma aux require_min_size = "cmp eax,38h" "db 72h, 94h" /* marker-rel8 -16,-15 widen-jcc */ modify exact [];
 
 extern void store_marked_size(void);
 #pragma aux store_marked_size = "mov [ebx],eax" modify exact [];
+
+
+/* End the accumulator lifetime after the store so Watcom keeps EAX as its
+ * source until the store and reloads the next argument afterward. */
+extern volatile unsigned long *block_size_address(void);
+#pragma aux block_size_address = value [edx] modify exact [];
+extern unsigned long retain_block_size(unsigned long);
+#pragma aux retain_block_size = parm [eax] value [eax] modify exact [];
+extern void release_accumulator(void);
+#pragma aux release_accumulator = "" modify exact [eax];
 
 extern void finish_expand_block(void);
 #pragma aux finish_expand_block = "mov eax,1" "jmp discard_heap_request" modify exact [];
@@ -161,7 +167,8 @@ void expand_check_block(void)
     require_block_bounds();
     request_out_ax();
     require_min_size();
-    store_block_size();
+    *block_size_address() = retain_block_size(from_ax());
+    release_accumulator();
     in_ax(from_dx());
     link_and_initialize_heap(HEAP(from_ax()));
     in_bx(from_ax());
@@ -247,13 +254,13 @@ extern unsigned long resize_data_segment(unsigned long);
 extern void require_resize_address(void);
 #pragma aux require_resize_address = "cmp eax,-1" "db 74h,9bh" /* marker-rel8 -7,-6 */ modify exact [];
 extern void require_resize_range(void);
-#pragma aux require_resize_range = "cmp eax,-8" "db 77h,94h" /* marker-rel8 -12,-11 */ modify exact [];
+#pragma aux require_resize_range = "cmp eax,-8" "db 77h,94h" /* marker-rel8 -12,-11 widen-jcc */ modify exact [];
 extern void require_resize_growth(void);
-#pragma aux require_resize_growth = "cmp edx,eax" "db 76h,90h" /* marker-rel8 -16,-15 */ modify exact [];
+#pragma aux require_resize_growth = "cmp edx,eax" "db 76h,90h" /* marker-rel8 -16,-15 widen-jcc */ modify exact [];
 extern void save_growth_span(void);
 #pragma aux save_growth_span = "mov [esp],edx" modify exact [];
 extern void require_growth_span(void);
-#pragma aux require_growth_span = "cmp eax,edx" "db 77h,84h" /* marker-rel8 -28,-27 */ modify exact [];
+#pragma aux require_growth_span = "cmp eax,edx" "db 77h,84h" /* marker-rel8 -28,-27 widen-jcc */ modify exact [];
 extern unsigned long from_bx(void);
 #pragma aux from_bx = value [ebx] modify exact [];
 extern void in_bx(unsigned long);
