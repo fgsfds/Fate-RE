@@ -30,12 +30,12 @@ extern int hex_radix(void);
 #pragma aux hex_radix = value [ebx] modify exact [];
 extern void begin_hex_scan(void);
 #pragma aux begin_hex_scan = "push es" 0x8c 0xd8 0x8e 0xc0 modify exact [];
-extern unsigned scan_count(void);
-#pragma aux scan_count = value [ecx] modify exact [];
 extern void set_scan_count(unsigned);
 #pragma aux set_scan_count = parm [ecx] modify exact [];
+extern unsigned strlen(const char *);
+#pragma intrinsic(strlen)
 extern void position_hex_digits(void);
-#pragma aux position_hex_digits = "repne scasb" "not ecx" "dec ecx" "pop es" \
+#pragma aux position_hex_digits = "pop es" \
     "mov eax,[esp]" "mov esi,ecx" \
     "mov edi,ebp" "dec eax" "lea edx,[ecx+ebp]" "lea ebx,[eax+ebp]" \
     modify exact [eax ebx ecx edx esi edi];
@@ -68,13 +68,9 @@ void format_padded_hex(long number, char *out, int width)
 
     prepare_hex(out, width);
     ltoa(hex_input(), hex_buffer(), hex_radix());
-    /* The scan starts with an all-ones count in ECX. */
+    /* The intrinsic scans the buffer while ES matches DS. */
     begin_hex_scan();
-    {
-        unsigned count = scan_count();
-        set_scan_count(count - count - 1);
-    }
-    int_to_eax(0);
+    set_scan_count(strlen(hex_begin()));
     position_hex_digits();
     goto check_hex_source;
     do {
