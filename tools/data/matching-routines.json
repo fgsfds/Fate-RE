@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 14455,
-  "unique_code_bytes": 361209,
-  "le_pointers": 20846,
+  "routines": 14456,
+  "unique_code_bytes": 361221,
+  "le_pointers": 20848,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -130729,6 +130729,16 @@
       "loaded_address": "0x64631",
       "bytes": 10,
       "le_pointers": 1
+    },
+    {
+      "symbol": "probe_fpu_type_update_",
+      "object": "fpupdate.obj",
+      "object_sha256": "19acf0e34201345821f3e2b1dbf24766f96a92c1c995dbb6577dbf53565b759c",
+      "sha256": "8dc90c45ea90aa88e467ad9022e431de07b3eb8aa4e2063927293c45971e049f",
+      "raw_offset": "0x89c6d",
+      "loaded_address": "0x6466d",
+      "bytes": 12,
+      "le_pointers": 2
     },
     {
       "symbol": "tolower_",

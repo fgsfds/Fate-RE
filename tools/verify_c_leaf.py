@@ -33755,6 +33755,15 @@ LEAF_CODE_SLICES['input_cursor_mouse_delta_zero_'] = (
     'collect_input_actions_context_', 0x8fe, 0x900, 3195)
 
 
+# The probe publishes the detected type and presence byte together.
+DATA_OFFSETS['_fpu_type'] = 0x141a8
+LEAVES['probe_fpu_type_update_'] = (0x89c6d, 12)
+LEAF_CODE_SLICES['probe_fpu_type_update_'] = ('update_fpu_probe_type_', 0, 12, 13)
+LEAF_CONTEXT_SUFFIXES['update_fpu_probe_type_'] = b'\xc3'
+LEAF_CONTEXT_FIXUPS['update_fpu_probe_type_'] = {
+    2: ('_fpu_type', False), 8: ('_fpu_present', False),
+}
+
 if __name__ == '__main__':
     _cli_main()
 

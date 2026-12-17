@@ -7810,6 +7810,9 @@ for _raw, _, _ in COORDINATE_READS:
         GROUP_SLICES[_name] = GROUP_SLICES.pop(_retained)
         DATA_POINTER_SITES[_name] = DATA_POINTER_SITES.pop(_retained)
 
+_split_assembly_c_slices('probe_fpu', ((0x32, 0x3e),), 'type_update',
+                         {0x34: 0x941a8, 0x3a: 0x941a9})
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
