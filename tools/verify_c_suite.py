@@ -8652,6 +8652,10 @@ from verify_c_leaf import WORD_OP_SITES
 for _raw, _ in WORD_OP_SITES:
     OBJECT_NAMES[f'word_op_{_raw:x}_'] = 'wordops'
 
+from verify_c_leaf import EXPONENT_BIAS_SITES
+for _raw, _ in EXPONENT_BIAS_SITES:
+    OBJECT_NAMES[f'exponent_bias_{_raw:x}_'] = 'expbias'
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

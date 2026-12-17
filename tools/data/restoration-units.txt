@@ -1222,3 +1222,4 @@ runtime/write_buffer_size wrbufsz
 runtime/fpu_slot_fields fpuslot
 runtime/fpu_slot_addresses slotaddr /4r /s /ot /bt=dos
 runtime/integer_word_ops wordops /4r /s /or /bt=dos
+runtime/exponent_constants expbias /4r /s /or /bt=dos

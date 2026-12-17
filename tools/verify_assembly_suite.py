@@ -7695,6 +7695,20 @@ for _name, _cuts in _word_cuts.items():
     GROUP_SLICES[_name] = GROUP_SLICES.pop(_retained)
     DATA_POINTER_SITES[_name] = DATA_POINTER_SITES.pop(_retained)
 
+from verify_c_leaf import EXPONENT_BIAS_SITES
+for _raw, _ in EXPONENT_BIAS_SITES:
+    _start = _raw - 0x25600
+    _row = next(row for row in ROUTINES if row[1].startswith('runtime/fpu_')
+                and row[3] <= _start and _start + 5 <= row[3] + row[4])
+    _name = _row[0]
+    _split_assembly_c_slices(_name, ((_start - _row[3], _start + 5 - _row[3]),), 'exponent_bias')
+    if _start > _row[3]:
+        _retained = f'{_name}_exponent_bias_retained_0'
+        _index = next(i for i, row in enumerate(ROUTINES) if row[0] == _retained)
+        ROUTINES[_index] = (_name, *ROUTINES[_index][1:])
+        GROUP_SLICES[_name] = GROUP_SLICES.pop(_retained)
+        DATA_POINTER_SITES[_name] = DATA_POINTER_SITES.pop(_retained)
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

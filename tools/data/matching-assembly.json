@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3862,
-  "unique_code_bytes": 54119,
+  "routines": 3863,
+  "unique_code_bytes": 54109,
   "le_pointers": 1703,
   "non_routine_code_spans": [
     {
@@ -47747,18 +47747,6 @@
       "le_pointers": 0
     },
     {
-      "symbol": "extend_integer_retained_0_word_op_retained_1",
-      "source": "src/runtime/fpu_extend_values.asm",
-      "binary": "fpu_extend_values.bin",
-      "sha256": "99d66db25d233e04e62b440b753967ce85ac528ea285dc22726a26f66c681a22",
-      "bytes": 30,
-      "raw_offset": "0x8f19b",
-      "loaded_address": "0x69b9b",
-      "public_entry": "0x69b9b",
-      "binary_offset": 9,
-      "le_pointers": 0
-    },
-    {
       "symbol": "extend_integer_retained_0_word_op_retained_suffix",
       "source": "src/runtime/fpu_extend_values.asm",
       "binary": "fpu_extend_values.bin",
@@ -47816,6 +47804,30 @@
       "loaded_address": "0x69b6b",
       "public_entry": "0x69b6b",
       "binary_offset": 72,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "extend_integer_retained_0_word_op_retained_1_exponent_bias_retained_suffix",
+      "source": "src/runtime/fpu_extend_values.asm",
+      "binary": "fpu_extend_values.bin",
+      "sha256": "47c0379473c95fabcd5adb10c33c09f2108b1d72b01fac98c02b36826d417ac6",
+      "bytes": 6,
+      "raw_offset": "0x8f1a0",
+      "loaded_address": "0x69ba0",
+      "public_entry": "0x69ba0",
+      "binary_offset": 14,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "extend_integer_retained_0_word_op_retained_1_exponent_bias_retained_suffix_exponent_bias_retained_suffix",
+      "source": "src/runtime/fpu_extend_values.asm",
+      "binary": "fpu_extend_values.bin",
+      "sha256": "519b6da3cecf245b9a6f12e5de2f703513a89c2315b4b139d925d27c69f10d2a",
+      "bytes": 14,
+      "raw_offset": "0x8f1ab",
+      "loaded_address": "0x69bab",
+      "public_entry": "0x69bab",
+      "binary_offset": 25,
       "le_pointers": 0
     }
   ]

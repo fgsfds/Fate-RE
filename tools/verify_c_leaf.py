@@ -33101,6 +33101,21 @@ for _raw, _public in WORD_OP_SITES:
     LEAVES[_symbol] = (_raw, 2)
     LEAF_CODE_SLICES[_symbol] = (_public, 0, 2, 3)
 
+EXPONENT_BIAS_SITES = (
+    (0x8f19b, 'negative_exponent_'),
+    (0x8f1a6, 'positive_exponent_'),
+)
+for _public, _hash in {
+    'positive_exponent_': '734896eda8a4641a5ce437d24d703754ce8d294ff609f12a92e7e73ff93a5ed7',
+    'negative_exponent_': '0ca070b7d1c69005650a88777e85c8e7d1e18a0e1a0c046a297cab1a85878702',
+}.items():
+    LEAF_CONTEXT_SHA256[_public] = _hash
+    LEAF_CONTEXT_FIXUPS[_public] = {}
+for _raw, _public in EXPONENT_BIAS_SITES:
+    _symbol = f'exponent_bias_{_raw:x}_'
+    LEAVES[_symbol] = (_raw, 5)
+    LEAF_CODE_SLICES[_symbol] = (_public, 0, 5, 6)
+
 LEAVES['allocate_dos_buffer_'] = (0x8bb4a, 54)
 LEAF_CONTEXT_FIXUPS['allocate_dos_buffer_'] = {}
 
