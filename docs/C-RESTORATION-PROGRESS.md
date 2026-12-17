@@ -171,12 +171,12 @@ The [additional field readers](../src/runtime/extended_fields.c) supply 127 more
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 335,377 | 80.884% |
+| Compiler-generated instructions | 335,388 | 80.887% |
 | Compiler tables and alignment | 2,607 | 0.629% |
-| Inline assembly in C objects | 18,810 | 4.536% |
+| Inline assembly in C objects | 18,799 | 4.534% |
 | Standalone assembly, tables and alignment | 53,437 | 12.888% |
 | Unattributed code | 4,408 | 1.063% |
-| **Known assembly including inline assembly** | 72,247 | 17.424% |
+| **Known assembly including inline assembly** | 72,236 | 17.421% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.
@@ -567,3 +567,7 @@ The [rounding word operations](../src/runtime/round_integer_ops.c) now supply
 15 additional bytes for loading, clearing and incrementing the significand
 words. The rounding fixture also checks 1,800 word operations and their
 register contracts.
+
+The [substring search](../src/runtime/strstr.c) now uses the Watcom `memcmp`
+intrinsic with ES restored on both outcomes. The 194-byte object is unchanged.
+The marker comparison attributes 11 additional bytes to compiler instructions.

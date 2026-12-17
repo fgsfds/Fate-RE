@@ -53,10 +53,19 @@ extern int needle_length(void);
 extern const char *find_candidate(void);
 #pragma aux find_candidate = FIND_BYTE \
     "mov edx,edi" value [edi] modify exact [eax ecx edx edi];
-extern int compare_candidate(void);
-#pragma aux compare_candidate = "push es" \
-    0x8c 0xd8 0x8e 0xc0 "xor eax,eax" "repe cmpsb" 0x74 0x05 \
-    "sbb eax,eax" "sbb eax,-1" "pop es" value [eax] modify exact [eax ecx esi edi];
+/* The intrinsic uses ES:EDI and DS:ESI. Restore ES on both outcomes. */
+extern int memcmp(const void *, const void *, unsigned);
+#pragma intrinsic(memcmp)
+extern void begin_candidate_compare(void);
+#pragma aux begin_candidate_compare = "push es" 0x8c 0xd8 0x8e 0xc0 modify exact [];
+extern int finish_candidate_compare(int);
+#pragma aux finish_candidate_compare = "pop es" parm [eax] value [eax] modify exact [];
+extern const char *compare_left(void);
+#pragma aux compare_left = value [esi] modify exact [];
+extern const char *compare_right(void);
+#pragma aux compare_right = value [edi] modify exact [];
+extern unsigned compare_length(void);
+#pragma aux compare_length = value [ecx] modify exact [];
 extern char *candidate(void);
 #pragma aux candidate = value [edx] modify exact [];
 extern char *finish_search(char *);
@@ -101,7 +110,8 @@ single_result_path:
         search_cursor(scan_position());
         scan_count(needle_length());
         scan_at(pattern());
-        if (!compare_candidate()) {
+        begin_candidate_compare();
+        if (!finish_candidate_compare(memcmp(compare_left(), compare_right(), compare_length()))) {
             result = candidate();
             goto done;
         }
