@@ -7600,6 +7600,20 @@ for _site, _high, _exp in _X87_SLOT_SITES:
                     and row[3] <= _start and _start + _size <= row[3] + row[4])
         _split_assembly_c_slices(_row[0], ((_start - _row[3], _start + _size - _row[3]),), 'slot_field')
 
+for _offset, _size in ((0, 4), (8, 4), (16, 5)):
+    _start = 0x8e081 + _offset - 0x25600
+    _row = next(row for row in ROUTINES if row[1] == 'runtime/fpu_register.asm'
+                and row[3] <= _start and _start + _size <= row[3] + row[4])
+    _split_assembly_c_slices(_row[0], ((_start - _row[3], _start + _size - _row[3]),), 'source_field')
+    if _row[0] == 'fld_sti':
+        # The retained prologue remains the dispatch entry.
+        _retained = 'fld_sti_source_field_retained_0'
+        _index = next(i for i, row in enumerate(ROUTINES) if row[0] == _retained)
+        ROUTINES[_index] = ('fld_sti', *ROUTINES[_index][1:])
+        GROUP_SLICES['fld_sti'] = GROUP_SLICES.pop(_retained)
+        DATA_POINTER_SITES['fld_sti'] = DATA_POINTER_SITES.pop(_retained)
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

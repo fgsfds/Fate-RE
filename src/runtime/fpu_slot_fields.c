@@ -29,3 +29,28 @@ unsigned short read_x87_slot_exponent(void)
 {
     return *(unsigned short *)&current_frame()->slots[current_slot() + 8];
 }
+
+/* ESI selects the source slot for register-to-register loads. */
+extern unsigned source_slot(void);
+#pragma aux source_slot = "" value [esi] modify exact [];
+
+Word read_x87_source_low(void);
+#pragma aux read_x87_source_low value [eax] modify exact [eax];
+Word read_x87_source_low(void)
+{
+    return *(Word *)&current_frame()->slots[source_slot()];
+}
+
+Word read_x87_source_high(void);
+#pragma aux read_x87_source_high value [eax] modify exact [eax];
+Word read_x87_source_high(void)
+{
+    return *(Word *)&current_frame()->slots[source_slot() + 4];
+}
+
+unsigned short read_x87_source_exponent(void);
+#pragma aux read_x87_source_exponent value [ax] modify exact [ax];
+unsigned short read_x87_source_exponent(void)
+{
+    return *(unsigned short *)&current_frame()->slots[source_slot() + 8];
+}

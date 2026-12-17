@@ -13,7 +13,8 @@ from omf_fixups import read_fixups
 def check(path):
     blob = Path(path).read_bytes()
     segments, publics = read_object(blob)
-    names = ['read_x87_slot_low_', 'read_x87_slot_high_', 'read_x87_slot_exponent_']
+    names = [f'read_x87_{kind}_{field}_'
+             for kind in ('slot', 'source') for field in ('low', 'high', 'exponent')]
     if [name for _, _, name in publics] != names or read_fixups(blob):
         raise ValueError('Unexpected x87 slot object')
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
@@ -27,9 +28,11 @@ def check(path):
         frame = rng.randbytes(0x80)
         cpu.mem_write(0x120000, frame)
         for slot in range(8):
-            for field, (_, offset, _) in enumerate(publics):
+            for index, (_, offset, _) in enumerate(publics):
+                field = index % 3
                 values = [rng.getrandbits(32) for _ in regs]
-                values[5], values[6] = slot * 10, 0x120000
+                values[5 if index < 3 else 4] = slot * 10
+                values[6] = 0x120000
                 expected = values.copy()
                 pos = 0x1c + slot * 10 + (0, 4, 8)[field]
                 if field == 2:

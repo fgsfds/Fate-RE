@@ -8622,6 +8622,10 @@ for _field, _public, _lo, _hi, _size, _hash in _X87_SLOT_LOADS:
         _raw = _site + {'low': 0, 'high': _high, 'exponent': _exp}[_field]
         OBJECT_NAMES[x87_slot_symbol(_field, _site, _raw)] = 'fpuslot'
 
+from verify_c_leaf import _X87_SOURCE_LOADS
+for _symbol, _public, _offset, _length, _size, _hash in _X87_SOURCE_LOADS:
+    OBJECT_NAMES[_symbol] = 'fpuslot'
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

@@ -35210,3 +35210,15 @@ for _field, _public, _lo, _hi, _size, _hash in _X87_SLOT_LOADS:
         _symbol = x87_slot_symbol(_field, _site, _raw)
         LEAVES[_symbol] = (_raw, _hi - _lo)
         LEAF_CODE_SLICES[_symbol] = (_public, _lo, _hi, _size)
+
+# FLD ST(i) reads the source slot through ESI rather than EDI.
+_X87_SOURCE_LOADS = (
+    ('fld_sti_low_', 'read_x87_source_low_', 0, 4, 5, 'b9cb20b07261876fa55a330b9cb07374861ebbb5c009e9135c519cc868f2102c'),
+    ('fld_sti_high_', 'read_x87_source_high_', 8, 4, 5, 'd09c3d6c9065e7ee64f865ec8e4d81e3c4794fe9e6c506155a865f2c2e970250'),
+    ('fld_sti_exponent_', 'read_x87_source_exponent_', 16, 5, 6, 'dc9d1f25392555d6f0285d123ed128faa18c041e7a1176ca66084e07f2c2a689'),
+)
+for _symbol, _public, _offset, _length, _size, _hash in _X87_SOURCE_LOADS:
+    LEAVES[_symbol] = (0x8e081 + _offset, _length)
+    LEAF_CODE_SLICES[_symbol] = (_public, 0, _length, _size)
+    LEAF_CONTEXT_SHA256[_public] = _hash
+    LEAF_CONTEXT_FIXUPS[_public] = {}
