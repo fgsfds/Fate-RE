@@ -514,3 +514,4 @@ check_x87_classify {exe} {build} | x87class
 check_round_single_model {exe} {build} | rndmodel
 check_pack_integer_model {exe} {build}/pkint.obj | pkint
 check_pack_single_model {exe} {build}/pksngl.obj | pksngl
+check_pack_double_model {exe} {build}/pkdbl.obj | pkdbl

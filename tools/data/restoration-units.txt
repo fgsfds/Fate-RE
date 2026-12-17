@@ -1205,3 +1205,4 @@ runtime/classify_x87 x87class
 runtime/round_single_model rndmodel
 runtime/pack_integer_model pkint /4r /s /or /bt=dos
 runtime/pack_single_model pksngl /4r /s /or /bt=dos
+runtime/pack_double_model pkdbl /4r /s /or /bt=dos

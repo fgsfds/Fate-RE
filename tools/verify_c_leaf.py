@@ -34992,3 +34992,17 @@ for _symbol, _raw, _lo, _hi in (
 ):
     LEAVES[_symbol] = (_raw, _hi - _lo)
     LEAF_CODE_SLICES[_symbol] = ('pack_single_model_', _lo, _hi, 156)
+
+LEAF_CONTEXT_SHA256['pack_double_model_'] = '63de78b90113705be43cdf04b21e003e20bf8abd6f10aba113790b69d9ab1fba'
+LEAF_CONTEXT_FIXUPS['pack_double_model_'] = {}
+for _symbol, _relative, _lo, _hi in (
+    ('pack_double_mask_', 0x0c, 0x0a, 0x0f),
+    ('pack_double_round_add_', 0x1c, 0x28, 0x2d),
+    ('pack_double_round_overflow_', 0x26, 0x37, 0x3c),
+    ('pack_double_normal_limit_', 0x3b, 0x78, 0x7d),
+    ('pack_double_range_limit_', 0x63, 0xc2, 0xc7),
+    ('pack_double_underflow_limit_', 0x6a, 0xf3, 0xf7),
+    ('pack_double_special_limit_', 0xb1, 0xde, 0xe3),
+):
+    LEAVES[_symbol] = (0x8f2d7 + _relative, _hi - _lo)
+    LEAF_CODE_SLICES[_symbol] = ('pack_double_model_', _lo, _hi, 382)

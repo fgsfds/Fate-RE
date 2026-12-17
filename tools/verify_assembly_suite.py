@@ -7516,6 +7516,9 @@ _single_row = next(row for row in ROUTINES if row[1] == 'runtime/fpu_pack_real.a
 _split_assembly_c_slices(_single_row[0],
     ((0x69c79 - _single_row[3], 0x69c7e - _single_row[3]),
      (0x69c80 - _single_row[3], 0x69c85 - _single_row[3])), 'single_model')
+_split_assembly_c_slices('pack_double',
+    ((0x0c, 0x11), (0x1c, 0x21), (0x26, 0x2b), (0x3b, 0x40),
+     (0x63, 0x68), (0x6a, 0x6e), (0xb1, 0xb6)), 'double_model')
 _split_assembly_c_slices('pack_unsigned_integer',
                          ((0x2c, 0x2f), (0x58, 0x5a), (0x5d, 0x62)), 'integer_model')
 

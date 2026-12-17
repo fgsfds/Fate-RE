@@ -8582,6 +8582,9 @@ OBJECT_NAMES['pack_single_mask_setup_'] = 'rndmodel'
 OBJECT_NAMES.update(dict.fromkeys(('pack_integer_high_', 'pack_integer_negate_',
                                    'pack_integer_indefinite_'), 'pkint'))
 OBJECT_NAMES.update(dict.fromkeys(('pack_single_round_add_', 'pack_single_round_overflow_'), 'pksngl'))
+OBJECT_NAMES.update(dict.fromkeys(('pack_double_mask_', 'pack_double_round_add_',
+    'pack_double_round_overflow_', 'pack_double_normal_limit_', 'pack_double_range_limit_',
+    'pack_double_underflow_limit_', 'pack_double_special_limit_'), 'pkdbl'))
 OBJECT_NAMES['double_float_round_add_'] = 'dblflt'
 OBJECT_NAMES['double_float_overflow_test_'] = 'dblflt'
 OBJECT_NAMES['double_float_underflow_test_'] = 'dblflt'
