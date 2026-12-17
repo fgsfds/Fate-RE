@@ -451,7 +451,7 @@ extern void save_heap_link(void);
 extern void restore_heap_link(void);
 #pragma aux restore_heap_link = "pop ebx" modify exact [ebx];
 extern void resume_free_scan(void);
-#pragma aux resume_free_scan = "db 0ebh,7ch" /* marker-rel8 +12,+13 */ modify exact [] aborts;
+#pragma aux resume_free_scan = "db 0ebh,7ch" /* marker-rel8 +12,+13 widen */ modify exact [] aborts;
 
 /* Coalesce the following free block, then remove its list node. */
 void merge_next_free_block(unsigned long size, unsigned long next);
@@ -519,13 +519,13 @@ void scan_physical_free_blocks(unsigned long count)
 }
 
 extern void check_previous_free_limit(unsigned long, unsigned long);
-#pragma aux check_previous_free_limit = "cmp esi,[edi+4]" "db 77h,6eh" /* marker-rel8 +14,+15 */ parm [esi] [edi] modify exact [];
+#pragma aux check_previous_free_limit = "cmp esi,[edi+4]" "db 77h,6eh" /* marker-rel8 +14,+15 widen-jcc */ parm [esi] [edi] modify exact [];
 extern void check_first_free_limit(unsigned long, unsigned long);
-#pragma aux check_first_free_limit = "cmp esi,edi" "db 72h,67h" /* marker-rel8 +13,+14 */ parm [esi] [edi] modify exact [];
+#pragma aux check_first_free_limit = "cmp esi,edi" "db 72h,67h" /* marker-rel8 +13,+14 widen-jcc */ parm [esi] [edi] modify exact [];
 extern void skip_free_scan_estimate(void);
 #pragma aux skip_free_scan_estimate = "db 0ebh,0fh" /* marker-rel8 +2,+3 */ modify exact [] aborts;
 extern void check_next_free_limit(unsigned long, unsigned long);
-#pragma aux check_next_free_limit = "cmp esi,edi" "db 72h,5eh" /* marker-rel8 +12,+13 */ parm [esi] [edi] modify exact [];
+#pragma aux check_next_free_limit = "cmp esi,edi" "db 72h,5eh" /* marker-rel8 +12,+13 widen-jcc */ parm [esi] [edi] modify exact [];
 extern void check_last_free_limit(unsigned long);
 #pragma aux check_last_free_limit = "cmp esi,[ebx+24h]" "db 77h,56h" /* marker-rel8 +10,+11 */ parm [esi] modify exact [];
 

@@ -243,6 +243,14 @@ class MarkerRetryTests(unittest.TestCase):
         self.assertIn('"db 0e9h, 078h, 0ffh, 0ffh, 0ffh"', standard)
         self.assertIn('"db 0e9h, 06fh, 0ffh, 0ffh, 0ffh"', retry)
 
+    def test_conditional_marker_jump_widens_only_when_requested(self):
+        forward = '#pragma aux test = "db 77h, 6eh" /* marker-rel8 +9,+10 widen-jcc */ modify exact [];'
+        backward = '#pragma aux test = "db 75h, 8eh" /* marker-rel8 -10,-9 widen-jcc */ modify exact [];'
+        self.assertIn('"db 0fh, 087h, 081h, 000h, 000h, 000h"', instrument(forward)[0])
+        self.assertIn('"db 0fh, 085h, 077h, 0ffh, 0ffh, 0ffh"', instrument(backward)[0])
+        with self.assertRaisesRegex(ValueError, 'conditional jump'):
+            instrument(forward.replace('77h', '0ebh'))
+
 
 class SwitchAlignmentTests(unittest.TestCase):
     def decode_before_table(self, body):

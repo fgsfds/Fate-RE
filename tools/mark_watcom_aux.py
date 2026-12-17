@@ -15,7 +15,7 @@ METADATA = {'parm', 'value', 'modify', 'aborts', 'loadds', 'nomemory', 'frame', 
 # One count describes complete marker pairs. Two counts describe start and end markers.
 MARKER_REL8 = re.compile(
     r'"db (7[0-9a-f]|0?eb)h,[ \t]*(?:0)?([0-9a-f]{2})h" '
-    r'/\* marker-rel8 ([+-][1-9]\d*|0)(?:,([+-][1-9]\d*|0))?(?: (widen))? \*/'
+    r'/\* marker-rel8 ([+-][1-9]\d*|0)(?:,([+-][1-9]\d*|0))?(?: (widen|widen-jcc))? \*/'
 )
 MARKER_REL32 = re.compile(
     r'0x0f\s+0x(8[0-9a-f])\s+0x([0-9a-f]{2})\s+'
@@ -40,16 +40,20 @@ def adjust_short_branches(body, unique_ends):
         before = int(encoded, 16)
         displacement = before if before < 0x80 else before - 0x100
         after = displacement + int(starts) + int(ends or starts) * (2 if unique_ends else 1)
-        if widen and opcode not in ('eb', '0eb'):
+        if widen == 'widen' and opcode not in ('eb', '0eb'):
             raise ValueError("Marker widening requires an unconditional jump")
+        if widen == 'widen-jcc' and not 0x70 <= int(opcode, 16) <= 0x7f:
+            raise ValueError("Conditional widening requires a conditional jump")
         if not -128 <= after <= 127:
             if not widen:
                 raise ValueError("Marker-adjusted short branch exceeds signed byte range")
             # Growth shifts a forward target by the same amount as the JMP.
             # A backward target stays put while the end of the JMP moves.
             if displacement < 0:
-                after -= 3
+                after -= 4 if widen == 'widen-jcc' else 3
             encoded = ', '.join(f'0{byte:02x}h' for byte in after.to_bytes(4, 'little', signed=True))
+            if widen == 'widen-jcc':
+                return f'"db 0fh, 0{int(opcode, 16) + 0x10:02x}h, {encoded}"'
             return f'"db 0e9h, {encoded}"'
         hex_byte = f'{after & 0xff:02x}'
         if hex_byte[0].isalpha():

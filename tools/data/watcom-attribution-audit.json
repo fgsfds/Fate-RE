@@ -1,14 +1,14 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "build_inventory_sha256": "a10b7a7d1e13f056ec375afa267f58622493703d3310d94f85748350c79098e1",
-  "report_sha256": "29a64e40e2f17fab5a8c8303b247ea9d6e9a898b48db43405a689ba6f16b045c",
+  "build_inventory_sha256": "17e53ae7d6bbd0343bd2ee0fd04001cc92935eee611a99573e766f670b28143b",
+  "report_sha256": "dc6cced313c068816ed0892794c05c8d0f35a558ba69dfff4e02585d9128aea4",
   "method": "Watcom 10.5 marker comparison with a fresh distinct-end retry; unresolved routines remain unattributed. Non-routine spans are compiler tables and alignment from the exact CODE inventory.",
   "code_bytes": 414639,
-  "compiler_instructions": 335804,
+  "compiler_instructions": 336131,
   "compiler_tables_and_alignment": 2607,
-  "inline_assembly": 18562,
+  "inline_assembly": 18681,
   "standalone_assembly": 53430,
-  "unattributed": 4236,
-  "measured_routines": 14342,
-  "unresolved_routines": 113
+  "unattributed": 3790,
+  "measured_routines": 14365,
+  "unresolved_routines": 90
 }
