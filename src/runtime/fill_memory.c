@@ -8,10 +8,13 @@ extern void *fill_destination(void);
 extern unsigned low_byte_pattern(void);
 #pragma aux low_byte_pattern = value [edx] modify exact [];
 /* Replicate the low input byte into the entire 32-bit pattern. */
-extern unsigned set_first_byte(unsigned);
-#pragma aux set_first_byte = "mov dl,dh" parm [edx] value [edx] modify exact [];
-extern unsigned finish_pattern(unsigned);
-#pragma aux finish_pattern = "mov dl,dh" parm [edx] value [edx] modify exact [ecx];
+extern unsigned char high_byte(void);
+#pragma aux high_byte = value [dh] modify exact [];
+extern void low_byte(unsigned char);
+#pragma aux low_byte = parm [dl] modify exact [];
+/* Conservatively invalidate ECX before loading the fill count. */
+extern void finish_low_byte(unsigned char);
+#pragma aux finish_low_byte = parm [dl] modify exact [ecx];
 extern unsigned pattern_in_edx(unsigned);
 #pragma aux pattern_in_edx = parm [edx] value [edx] modify exact [];
 extern unsigned fill_count(void);
@@ -30,9 +33,11 @@ void *memset(void *destination, int value, unsigned size)
     u.byte[1] = u.byte[0];
     pattern = pattern_in_edx(u.word);
     pattern = pattern_in_edx(pattern << 8);
-    pattern = set_first_byte(pattern);
+    low_byte(high_byte());
+    pattern = low_byte_pattern();
     pattern = pattern_in_edx(pattern << 8);
-    pattern = finish_pattern(pattern);
+    finish_low_byte(high_byte());
+    pattern = low_byte_pattern();
     fill_byte_pattern(fill_destination(), pattern, fill_count());
     return restore_fill_registers();
 }
