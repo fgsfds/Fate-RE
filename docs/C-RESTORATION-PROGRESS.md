@@ -1,6 +1,6 @@
 # Current C restoration status
 
-The [radix formatter](../src/runtime/format_radix.c) now binds its output pointer in C after frame setup, removing two inline bytes. The full build and 499 fixtures pass.
+The [radix formatter](../src/runtime/format_radix.c) now binds its output and radix in C after frame setup, removing four inline bytes. The full build and 499 fixtures pass.
 
 
 [The fixed-point formatter](../src/runtime/format_numeric.c) now sets up the radix and integer registers in C, removing nine inline bytes. The stack load remains inline.
@@ -174,12 +174,12 @@ The [additional field readers](../src/runtime/extended_fields.c) supply 127 more
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 335,461 | 80.904% |
+| Compiler-generated instructions | 335,465 | 80.905% |
 | Compiler tables and alignment | 2,607 | 0.629% |
-| Inline assembly in C objects | 18,726 | 4.516% |
+| Inline assembly in C objects | 18,722 | 4.515% |
 | Standalone assembly, tables and alignment | 53,437 | 12.888% |
 | Unattributed code | 4,408 | 1.063% |
-| **Known assembly including inline assembly** | 72,163 | 17.404% |
+| **Known assembly including inline assembly** | 72,159 | 17.403% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.

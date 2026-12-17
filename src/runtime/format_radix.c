@@ -14,14 +14,16 @@ extern void set_low_byte(unsigned char);
 #pragma aux set_low_byte = parm [dl] modify exact [];
 extern void init_format_buffer(void);
 #pragma aux init_format_buffer = "lea ecx,[esp+5]" "mov [esp+4],dl" modify exact [ecx];
-extern void begin_ultoa_digits(char *, unsigned);
+extern void begin_ultoa_digits(void);
 #pragma aux begin_ultoa_digits = "push ebp" "sub esp,28h" "mov ebp,edx" \
-    "mov edi,ebx" "mov esi,edx" \
-    parm [edx] [ebx] modify exact [ecx edx esi edi];
+    modify exact [ecx esi];
 
 /* Watcom's unsigned remainder uses DIV, leaving the quotient in EAX.
  * The two variants reuse the frame slot differently. The lookup tables
  * reside in CS, so their byte loads retain the segment override. */
+/* Bind the radix after frame setup to preserve the original register order. */
+extern void radix_in_edi(unsigned);
+#pragma aux radix_in_edi = parm [edi] modify exact [];
 extern void init_ultoa_buffer(void);
 #pragma aux init_ultoa_buffer = "lea ecx,[esp+1]" "mov [esp],dl" modify exact [ecx];
 extern unsigned *prepare_format_divisor(void);
@@ -88,7 +90,9 @@ char *ultoa(unsigned long number, char *out, unsigned radix)
 {
     char digit;
 
-    begin_ultoa_digits(out, radix);
+    begin_ultoa_digits();
+    radix_in_edi(radix);
+    output_in_esi(out);
     set_low_byte(0);
     init_ultoa_buffer();
     do {
