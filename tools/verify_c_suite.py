@@ -8599,7 +8599,8 @@ OBJECT_NAMES.update(dict.fromkeys(('round_low_load_', 'round_low_clear_', 'round
 OBJECT_NAMES['double_float_round_add_'] = 'dblflt'
 OBJECT_NAMES['double_float_overflow_test_'] = 'dblflt'
 OBJECT_NAMES['double_float_underflow_test_'] = 'dblflt'
-OBJECT_NAMES.update(dict.fromkeys(('floor_save_', 'floor_negate_', 'floor_return_'), 'flrext'))
+OBJECT_NAMES.update(dict.fromkeys(('floor_save_', 'floor_save_ecx_', 'floor_save_edx_',
+                                  'floor_restore_edx_', 'floor_negate_', 'floor_return_'), 'flrext'))
 OBJECT_NAMES['floor_overflow_'] = 'flrext'
 OBJECT_NAMES.update(dict.fromkeys(('narrow_rebase_', 'narrow_merge_high_', 'narrow_result_',
                                    'narrow_infinity_', 'narrow_merge_infinity_'), 'narfld'))

@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3946,
-  "unique_code_bytes": 53440,
+  "routines": 3947,
+  "unique_code_bytes": 53437,
   "le_pointers": 1703,
   "non_routine_code_spans": [
     {
@@ -45647,6 +45647,30 @@
       "le_pointers": 0
     },
     {
+      "symbol": "floor_extended_to_int32_floor_model_retained_1",
+      "source": "src/runtime/fpu_integer_floor.asm",
+      "binary": "fpu_integer_floor.bin",
+      "sha256": "0234c697d8092892747a2b123babbd3000a4a7b64399f40ec516e675afb50a70",
+      "bytes": 3,
+      "raw_offset": "0x8f0d4",
+      "loaded_address": "0x69ad4",
+      "public_entry": "0x69ad4",
+      "binary_offset": 6,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "floor_extended_to_int32_floor_model_retained_5",
+      "source": "src/runtime/fpu_integer_floor.asm",
+      "binary": "fpu_integer_floor.bin",
+      "sha256": "265ece92ec796cc0ef4c1e644b6524d2cb23702307ec10938195eec84ed1d78f",
+      "bytes": 9,
+      "raw_offset": "0x8f115",
+      "loaded_address": "0x69b15",
+      "public_entry": "0x69b15",
+      "binary_offset": 71,
+      "le_pointers": 0
+    },
+    {
       "symbol": "classify_x87_explicit_bit_retained_suffix",
       "source": "src/runtime/fpu_classify.asm",
       "binary": "fpu_classify.bin",
@@ -47171,11 +47195,23 @@
       "le_pointers": 0
     },
     {
-      "symbol": "floor_extended_to_int32_floor_model_retained_2_word_op_retained_suffix",
+      "symbol": "floor_extended_to_int32_floor_model_retained_4",
       "source": "src/runtime/fpu_integer_floor.asm",
       "binary": "fpu_integer_floor.bin",
-      "sha256": "a50f4d2d932f120bed19db42aa6922a8ddc3e4f899be5e5ac63e3cf5bfdecbec",
-      "bytes": 14,
+      "sha256": "27cf63aca6be902f4af0c9ffcfeef88d134a3870ff26f63cdbafe32fbd3ca2ac",
+      "bytes": 5,
+      "raw_offset": "0x8f109",
+      "loaded_address": "0x69b09",
+      "public_entry": "0x69b09",
+      "binary_offset": 59,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "floor_extended_to_int32_floor_model_retained_4_word_op_retained_suffix",
+      "source": "src/runtime/fpu_integer_floor.asm",
+      "binary": "fpu_integer_floor.bin",
+      "sha256": "8390018e4a14dd67ce60558099cf7cfe8563110ad541ac32cb8578f043112282",
+      "bytes": 4,
       "raw_offset": "0x8f110",
       "loaded_address": "0x69b10",
       "public_entry": "0x69b10",
@@ -48011,19 +48047,7 @@
       "le_pointers": 0
     },
     {
-      "symbol": "floor_extended_to_int32_floor_model_retained_1",
-      "source": "src/runtime/fpu_integer_floor.asm",
-      "binary": "fpu_integer_floor.bin",
-      "sha256": "f276bd02b3ba196661b799075fce6bbf0006de21be543596876aa3c1d7fc9bdc",
-      "bytes": 4,
-      "raw_offset": "0x8f0d4",
-      "loaded_address": "0x69ad4",
-      "public_entry": "0x69ad4",
-      "binary_offset": 6,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "floor_extended_to_int32_floor_model_retained_1_more_fields_retained_suffix",
+      "symbol": "floor_extended_to_int32_floor_model_retained_2_more_fields_retained_suffix",
       "source": "src/runtime/fpu_integer_floor.asm",
       "binary": "fpu_integer_floor.bin",
       "sha256": "16dca864836a2788cde1bdc6f8d0ee46a6f03fad4f5688bb2e7fe020a2ca033b",
@@ -48599,7 +48623,7 @@
       "le_pointers": 0
     },
     {
-      "symbol": "floor_extended_to_int32_floor_model_retained_2",
+      "symbol": "floor_extended_to_int32_floor_model_retained_3",
       "source": "src/runtime/fpu_integer_floor.asm",
       "binary": "fpu_integer_floor.bin",
       "sha256": "164bc1dab7471fbf8033d8a5770f8ffad0ad4741be359773cf00faf9f6d4ec4e",
@@ -48608,18 +48632,6 @@
       "loaded_address": "0x69aff",
       "public_entry": "0x69aff",
       "binary_offset": 49,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "floor_extended_to_int32_floor_model_retained_2_more_fields_retained_suffix",
-      "source": "src/runtime/fpu_integer_floor.asm",
-      "binary": "fpu_integer_floor.bin",
-      "sha256": "1d555a85722f7a50f1a845c11696eda3c59c8c16c4c2ce38ff4d5e3d10616a70",
-      "bytes": 6,
-      "raw_offset": "0x8f108",
-      "loaded_address": "0x69b08",
-      "public_entry": "0x69b08",
-      "binary_offset": 58,
       "le_pointers": 0
     },
     {
