@@ -7537,8 +7537,10 @@ from extended_field_placements import LOAD_GROUPS, FIELD_SIZES
 for _raw, _fields in LOAD_GROUPS:
     _start = _raw - 0x25600
     _lengths = [FIELD_SIZES[field] for field in _fields]
-    _row = next(row for row in ROUTINES if row[1].startswith('runtime/fpu_')
-                and row[3] <= _start and _start + sum(_lengths) <= row[3] + row[4])
+    _row = next((row for row in ROUTINES if row[1].startswith('runtime/fpu_')
+                and row[3] <= _start and _start + sum(_lengths) <= row[3] + row[4]), None)
+    if _row is None:
+        raise ValueError(f'No assembly owner for extended fields at {_raw:#x}')
     _cuts = []
     _pos = _start - _row[3]
     for _length in _lengths:

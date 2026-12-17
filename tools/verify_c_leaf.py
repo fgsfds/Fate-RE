@@ -35070,6 +35070,16 @@ _FIELD_CONTEXTS = {
     'high': ('extended_high_', 3, 4, '23a8e5976efa429e3963e5d221e5b749b93a206c63ccf119ea1a2c48461116c3'),
     'low_eax': ('extended_low_eax_', 2, 3, '2f1077715974fe5c7be1e9eb34dd222d3b53fed99b35c99567b9178a4b4e67ff'),
 }
+_FIELD_CONTEXTS.update({
+    'exponent_edx': ('extended_exponent_from_edx_', 4, 5, '0780f0bd574f0437a595fb3c36a6094c908ce00420cfa52bbd6e4c7ddd52eb5d'),
+    'high_edx': ('extended_high_from_edx_', 3, 4, 'ebb7d5d784f75ca106a967eb0b5f742e25aa250dd836e54ceb5559fac62fd50e'),
+    'low_edx': ('extended_low_from_edx_', 2, 3, '2dcb66ed1e55b474dff1db0338e7fa0b3cf1ca61cc1ea1ace0edc36d1b359f3f'),
+    'exponent_di_edx': ('extended_exponent_di_from_edx_', 4, 5, '064dbd7e0548e367db30c1ac26462ba56d1ece387cd8d6d259e9c237d101cbe4'),
+    'exponent_edi': ('extended_exponent_from_edi_', 4, 5, '4b341a3149481a2429141a162a961cb17c3a0c6b67fa2d4c3a80545212f753a1'),
+    'exponent_ax_edi': ('extended_exponent_ax_from_edi_', 4, 5, '65eed30e1f384c750d240609f920f85fdf82cd272bb8f213b3a031b9c4443660'),
+    'high_edi': ('extended_high_from_edi_', 3, 4, '66c5ac1d693a5cee59c70236c24b130a5a7a069ea7c12b150df84af0b9ea308e'),
+    'low_edi': ('extended_low_from_edi_', 2, 3, '70a967aaaea774bf8fab2e7431d9fff00f76026c903522b78005d16bf0090233'),
+})
 for _raw, _field, _size in extended_field_placements():
     _public, _end, _extent, _hash = _FIELD_CONTEXTS[_field]
     _symbol = f'extended_{_field}_at_{_raw:x}_'
