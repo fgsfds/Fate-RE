@@ -231,15 +231,17 @@ The [binary64 expansion model](../src/runtime/extend_double_model.c) passes 3,76
 
 The DOS open path now reuses 11 native compiler bytes for the register-save frame and variadic mode cursor.
 
+The DOS open and read return paths now reuse 11 native compiler bytes for register restoration.
+
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 336,401 | 81.131% |
+| Compiler-generated instructions | 336,412 | 81.134% |
 | Compiler tables and alignment | 2,607 | 0.629% |
 | Inline assembly in C objects | 18,752 | 4.522% |
-| Standalone assembly, tables and alignment | 53,240 | 12.840% |
+| Standalone assembly, tables and alignment | 53,229 | 12.837% |
 | Unattributed code | 3,639 | 0.878% |
-| **Known assembly including inline assembly** | 71,992 | 17.363% |
+| **Known assembly including inline assembly** | 71,981 | 17.360% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.

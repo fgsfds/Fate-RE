@@ -35523,3 +35523,9 @@ LEAVES['sopen_register_saves_'] = (0x8698c, 5)
 LEAF_CODE_SLICES['sopen_register_saves_'] = ('allocate_stream_', 0, 5, 168)
 LEAVES['sopen_mode_cursor_'] = (0x86a69, 6)
 LEAF_CODE_SLICES['sopen_mode_cursor_'] = ('open_', 6, 12, 36)
+
+# Native register restoration shared by the DOS open and read paths.
+LEAVES['sopen_register_restore_'] = (0x86b4b, 5)
+LEAF_CODE_SLICES['sopen_register_restore_'] = ('sbrk_', 198, 203, 204)
+LEAVES['read_register_restore_'] = (0x86d02, 6)
+LEAF_CODE_SLICES['read_register_restore_'] = ('fwrite_return_context_', 484, 490, 491)

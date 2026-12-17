@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 14493,
-  "unique_code_bytes": 361399,
+  "routines": 14495,
+  "unique_code_bytes": 361410,
   "le_pointers": 20851,
   "non_routine_code_spans": [
     {
@@ -128871,6 +128871,16 @@
       "le_pointers": 0
     },
     {
+      "symbol": "sopen_register_restore_",
+      "object": "adjbrk.obj",
+      "object_sha256": "c97ccb8a0374a94fea0d9e4e01346ee5f32f61f6e2f6e9c93576fc9a81c161e1",
+      "sha256": "c6f99b26aee9ef6e1813bef971b2a38361d4b8f56b46ce3812156c4dae6851ba",
+      "raw_offset": "0x86b4b",
+      "loaded_address": "0x6154b",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
       "symbol": "__set_binary_",
       "object": "dosbin.obj",
       "object_sha256": "eba95d8daa5ffb800df3d0570edfa75ea5875372c3e39f2bc631d81bf704cc21",
@@ -129098,6 +129108,16 @@
       "raw_offset": "0x86cdb",
       "loaded_address": "0x616db",
       "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "read_register_restore_",
+      "object": "rtfwret.obj",
+      "object_sha256": "80cd2d7e8fbed2580b51274e5d4020a94d44f2928c8d1469b58237a68c2eaa91",
+      "sha256": "9ba73876d568ecb67ff4b8391b2141ddcc95a450672daa85e571309abd183e80",
+      "raw_offset": "0x86d02",
+      "loaded_address": "0x61702",
+      "bytes": 6,
       "le_pointers": 0
     },
     {
