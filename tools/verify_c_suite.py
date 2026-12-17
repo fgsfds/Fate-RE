@@ -8592,6 +8592,8 @@ OBJECT_NAMES['double_float_round_add_'] = 'dblflt'
 OBJECT_NAMES['double_float_overflow_test_'] = 'dblflt'
 OBJECT_NAMES['double_float_underflow_test_'] = 'dblflt'
 
+OBJECT_NAMES.update(dict.fromkeys(('round_double_mask_setup_', 'round_double_increment_'), 'rnddbl'))
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

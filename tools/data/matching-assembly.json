@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3779,
-  "unique_code_bytes": 54746,
+  "routines": 3781,
+  "unique_code_bytes": 54733,
   "le_pointers": 1703,
   "non_routine_code_spans": [
     {
@@ -42335,18 +42335,6 @@
       "le_pointers": 0
     },
     {
-      "symbol": "round_double_significand_retained_0",
-      "source": "src/runtime/fpu_state.asm",
-      "binary": "fpu_state.bin",
-      "sha256": "ba6572872a7ba4519b01699f4a4e4125c940abcb4b3e3dde81fb8f891b3a51fe",
-      "bytes": 32,
-      "raw_offset": "0x8d5c0",
-      "loaded_address": "0x67fc0",
-      "public_entry": "0x67fc0",
-      "binary_offset": 60,
-      "le_pointers": 0
-    },
-    {
       "symbol": "round_double_significand_retained_2d",
       "source": "src/runtime/fpu_state.asm",
       "binary": "fpu_state.bin",
@@ -46820,6 +46808,42 @@
       "loaded_address": "0x69b8a",
       "public_entry": "0x69b8a",
       "binary_offset": 103,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "round_double_significand_retained_0_double_model_retained_0",
+      "source": "src/runtime/fpu_state.asm",
+      "binary": "fpu_state.bin",
+      "sha256": "f126331eaf1fbee3b1816b1f71e205a4a0d66bf834cf21cf58049327cf112a66",
+      "bytes": 4,
+      "raw_offset": "0x8d5c0",
+      "loaded_address": "0x67fc0",
+      "public_entry": "0x67fc0",
+      "binary_offset": 60,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "round_double_significand_retained_0_double_model_retained_1",
+      "source": "src/runtime/fpu_state.asm",
+      "binary": "fpu_state.bin",
+      "sha256": "cb10b844973447c18221f1078514437a20cb9e985be38ba549d9d1d6523c6563",
+      "bytes": 9,
+      "raw_offset": "0x8d5cb",
+      "loaded_address": "0x67fcb",
+      "public_entry": "0x67fcb",
+      "binary_offset": 71,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "round_double_significand_retained_0_double_model_retained_suffix",
+      "source": "src/runtime/fpu_state.asm",
+      "binary": "fpu_state.bin",
+      "sha256": "9a9b379dcc415b892b2ffddfd0cc363dc9242caf7636569c43d8d92a8ff6cbce",
+      "bytes": 6,
+      "raw_offset": "0x8d5da",
+      "loaded_address": "0x67fda",
+      "public_entry": "0x67fda",
+      "binary_offset": 86,
       "le_pointers": 0
     }
   ]

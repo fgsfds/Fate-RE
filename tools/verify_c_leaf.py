@@ -35028,3 +35028,13 @@ for _symbol, _raw, _public, _size, _hash in (
     LEAF_CODE_SLICES[_symbol] = (_public, 0, _size - 1, _size)
     LEAF_CONTEXT_SHA256[_public] = _hash
     LEAF_CONTEXT_FIXUPS[_public] = {}
+
+# Double-precision rounding setup and increment in the shared emulator frame.
+LEAF_CONTEXT_SHA256['round_double_model_'] = 'e56b9992f5d3e24bd062cafda1d27e230e5f92705c7f1f2603ce8c9d7bd7093d'
+LEAF_CONTEXT_FIXUPS['round_double_model_'] = {}
+for _symbol, _raw, _lo, _hi in (
+    ('round_double_mask_setup_', 0x8d5c4, 0, 7),
+    ('round_double_increment_', 0x8d5d4, 0x17, 0x1d),
+):
+    LEAVES[_symbol] = (_raw, _hi - _lo)
+    LEAF_CODE_SLICES[_symbol] = ('round_double_model_', _lo, _hi, 56)
