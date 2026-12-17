@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "build_inventory_sha256": "0ce2ef4c181c162d52a913cf2b8528463ab6c92ad9d456d1141dc38a923e394a",
-  "report_sha256": "fb1031b70334d7a43289eb3e4d8cae0fa57ae035063f8cc12bf6c1c6725d8ffc",
+  "build_inventory_sha256": "2cfad5167c4df8746eb4cc92de5f7004fc048186a350e516e4aab382f9502a05",
+  "report_sha256": "7de9723b0e4eed0bca6ed158d311eae2d4c4ddc841f35fa153a3de208c4553d0",
   "method": "Watcom 10.5 marker comparison with a fresh distinct-end retry; unresolved routines remain unattributed. Non-routine spans are compiler tables and alignment from the exact CODE inventory.",
   "code_bytes": 414639,
   "compiler_instructions": 335549,

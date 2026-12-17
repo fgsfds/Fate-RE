@@ -88,8 +88,6 @@ extern void require_block_bounds(void);
 extern void require_min_size(void);
 #pragma aux require_min_size = "cmp eax,38h" "db 72h, 94h" /* marker-rel8 -18,-17 */ modify exact [];
 
-extern void mark_initial_allocated(void);
-#pragma aux mark_initial_allocated = "or al,1" modify exact [];
 
 extern void store_block_size(void);
 #pragma aux store_block_size = "mov [edx],eax" modify exact [];
@@ -169,7 +167,7 @@ void expand_check_block(void)
     in_bx(from_ax());
     in_ax(TAG(from_ax()));
     request_out_ax();
-    mark_initial_allocated();
+    in_al(from_al() | 1);
     store_marked_size();
     in_di(HEAP(from_dx())->reserved[Allocations]);
     *(volatile unsigned *)&HEAP(from_dx())->reserved[LargestFree] = ~0U;

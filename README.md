@@ -11,6 +11,8 @@ the earlier assembly reconstruction.
 
 ## Restoration progress
 
+The [heap growth path](src/runtime/near_heap_growth.c) now sets its allocation bit in C. CODE and fixups match, and all 499 fixtures pass. The marker audit still leaves this routine unattributed.
+
 The [format engine](src/runtime/format_engine.c) now clears its flag byte in C, removing two inline bytes. The exact build and 499 fixtures pass.
 
 The [heap resize path](src/runtime/near_heap_resize.c) now computes the backing address and page rounding in C, removing eight inline bytes. The full build and 499 fixtures pass.
