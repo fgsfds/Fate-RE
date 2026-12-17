@@ -104,9 +104,11 @@ typedef struct {
     int precision;
 } FormatSpec;
 
-extern long begin_fixed(char *, long, FormatSpec *);
-#pragma aux begin_fixed = "mov ecx,eax" "mov esi,ebx" \
-    parm [eax] [edx] [ebx] value [edx] modify exact [ecx esi];
+/* Reserve the output and specification registers for C bindings. */
+extern void begin_fixed(void);
+#pragma aux begin_fixed = "" modify exact [ecx esi];
+extern void spec_in_esi(FormatSpec *);
+#pragma aux spec_in_esi = parm [esi] modify exact [];
 extern void magnitude_to_edx(unsigned long);
 #pragma aux magnitude_to_edx = "" parm [edx] modify exact [];
 extern char *fixed_signed_start(void);
@@ -157,7 +159,11 @@ void format_fixed_point(char *out, long number, FormatSpec *spec)
     } magnitude;
     char digit;
 
-    magnitude.bits = begin_fixed(out, number, spec);
+    begin_fixed();
+    cursor_to_ecx(out);
+    spec_in_esi(spec);
+    magnitude_to_edx(number);
+    magnitude.bits = fixed_magnitude();
     if ((long)fixed_magnitude() < 0) {
         magnitude_to_edx(0UL - fixed_magnitude());
         cursor_to_ecx(fixed_signed_start() + 1);
