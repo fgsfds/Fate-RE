@@ -1,10 +1,14 @@
 /* Legacy radix conversions use a stack buffer for reversed digits. */
 extern const char format_digits[], integer_digits[];
 
-extern void begin_format_digits(char *, unsigned);
+/* The entry registers hold the output in EDX and the radix in EBX. */
+extern void begin_format_digits(void);
 #pragma aux begin_format_digits = "push ebp" "sub esp,28h" "push edx" \
-    "mov ebp,ebx" "mov esi,edx" \
-    parm [edx] [ebx] modify exact [ecx edx esi];
+    "mov ebp,ebx" \
+    modify exact [ecx esi];
+/* Bind the output after the frame setup so Watcom emits MOV ESI,EDX. */
+extern void output_in_esi(char *);
+#pragma aux output_in_esi = parm [esi] modify exact [];
 /* Set DL before initializing the reversed-digit stack buffer. */
 extern void set_low_byte(unsigned char);
 #pragma aux set_low_byte = parm [dl] modify exact [];
@@ -58,7 +62,8 @@ char *format_unsigned(unsigned long number, char *out, unsigned radix)
 {
     char digit;
 
-    begin_format_digits(out, radix);
+    begin_format_digits();
+    output_in_esi(out);
     set_low_byte(0);
     init_format_buffer();
     do {
