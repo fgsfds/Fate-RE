@@ -35547,3 +35547,9 @@ for _raw, _lo in ((0x8f39e, 1), (0x8f39f, 0), (0x8f3e0, 0x5e),
     LEAVES[_symbol] = (_raw, 1)
     LEAF_CODE_SLICES[_symbol] = ('extend_single_model_', _lo, _lo + 1, 96)
 LEAF_CONTEXT_FIXUPS['extend_single_model_'] = {}
+
+# Load the sign byte for the signed floor conversion.
+LEAVES['floor_sign_byte_'] = (0x8f0d4, 3)
+LEAF_CODE_SLICES['floor_sign_byte_'] = ('extended_sign_byte_', 0, 3, 4)
+LEAF_CONTEXT_SHA256['extended_sign_byte_'] = 'c358d2d1dc8ced4dde36c12e19b3a331a757f764a2ec16c5271c3981746ab843'
+LEAF_CONTEXT_FIXUPS['extended_sign_byte_'] = {}

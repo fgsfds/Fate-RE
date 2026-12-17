@@ -7886,6 +7886,13 @@ for _raw in (0x8f39e, 0x8f39f, 0x8f3e0, 0x8f3e1, 0x8f3e2):
     _split_assembly_c_slices(_row[0], ((_address - _row[3], _address + 1 - _row[3]),),
                              f'single_frame_{_raw:x}')
 
+# The signed floor conversion reads the high exponent byte into BH.
+_address = 0x8f0d4 - 0x25600
+_row = next(row for row in ROUTINES if row[3] <= _address and _address + 3 <= row[3] + row[4])
+if _address == _row[3]:
+    SPLIT_ENTRY_POINTS[_row[0]] = _address
+_split_assembly_c_slices(_row[0], ((_address - _row[3], _address + 3 - _row[3]),), 'sign_byte')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

@@ -8737,6 +8737,8 @@ for _raw in (0x8f1a2, 0x8f1a3, 0x8f1ab, 0x8f1d5):
 for _raw in (0x8f39e, 0x8f39f, 0x8f3e0, 0x8f3e1, 0x8f3e2):
     OBJECT_NAMES[f'extend_single_frame_{_raw:x}_'] = 'extsgl'
 
+OBJECT_NAMES['floor_sign_byte_'] = 'flrexp'
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
