@@ -1,5 +1,7 @@
 # Current C restoration status
 
+[The float widening helper](../src/runtime/software_float_widen.c) now doubles the low word in C. The carry-dependent high-word rotation remains inline.
+
 [The float widening helper](../src/runtime/software_float_widen.c) now clears its subnormal counter in C, removing two inline bytes. The complete public still matches.
 
 [The software float truncation helper](../src/runtime/software_float_truncate.c) now uses C subtraction for its two-byte register clear. The marker comparison verifies the complete helper.
@@ -155,12 +157,12 @@ The [additional field readers](../src/runtime/extended_fields.c) supply 127 more
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 335,342 | 80.876% |
+| Compiler-generated instructions | 335,344 | 80.876% |
 | Compiler tables and alignment | 2,607 | 0.629% |
-| Inline assembly in C objects | 18,845 | 4.545% |
+| Inline assembly in C objects | 18,843 | 4.544% |
 | Standalone assembly, tables and alignment | 53,437 | 12.888% |
 | Unattributed code | 4,408 | 1.063% |
-| **Known assembly including inline assembly** | 72,282 | 17.433% |
+| **Known assembly including inline assembly** | 72,280 | 17.432% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.
