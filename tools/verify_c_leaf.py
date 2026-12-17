@@ -33049,7 +33049,7 @@ _X87_ADDRESS_HASHES = {
     ('slot', 'ebx'): '3836360232583492afd0a8771f75dd1b06a2aa254c07faa7d3c184f67f4b557e',
     ('source', 'eax'): '6132111cf0bdf267af336b78c037d0d5390fcaf2313e0e571f749145b186ef2f',
     ('source', 'edx'): '6b6358655008fde8512a9a747068969027643846509ab87ac81c461f5a2df265',
-    ('source', 'ebx'): '0593b3baaf6a0cb77e64ceeca9441c601c831769dbf972f58bc0d0ef6d5e7e74',
+    ('source', 'ebx'): '131e06ec2d3c4811bdcd379226cc91f7f8da13cd3f7b3172bbb38f08b7ae8176',
 }
 for (_kind, _reg), _hash in _X87_ADDRESS_HASHES.items():
     _public = f'{_kind}_address_{_reg}_'
@@ -33058,8 +33058,15 @@ for (_kind, _reg), _hash in _X87_ADDRESS_HASHES.items():
 for _raw, _kind, _reg in X87_ADDRESS_PLACEMENTS:
     _symbol = f'x87_address_{_raw:x}_'
     LEAVES[_symbol] = (_raw, 4)
-    _extent = 5 if (_kind, _reg) == ('source', 'ebx') else 16
-    LEAF_CODE_SLICES[_symbol] = (f'{_kind}_address_{_reg}_', 0, 4, _extent)
+    LEAF_CODE_SLICES[_symbol] = (f'{_kind}_address_{_reg}_', 0, 4, 16)
+
+X87_TEMP_ADDRESS_SITES = (0x8e5fe, 0x8e890)
+LEAF_CONTEXT_SHA256['temporary_address_eax_'] = 'a01e731054a009ec71b33eecb610f4a98b954c81c7aa9834eb51c4a1f8a1072c'
+LEAF_CONTEXT_FIXUPS['temporary_address_eax_'] = {}
+for _raw in X87_TEMP_ADDRESS_SITES:
+    _symbol = f'x87_temporary_address_{_raw:x}_'
+    LEAVES[_symbol] = (_raw, 3)
+    LEAF_CODE_SLICES[_symbol] = ('temporary_address_eax_', 0, 3, 4)
 
 LEAVES['allocate_dos_buffer_'] = (0x8bb4a, 54)
 LEAF_CONTEXT_FIXUPS['allocate_dos_buffer_'] = {}

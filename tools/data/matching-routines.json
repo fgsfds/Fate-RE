@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 14256,
-  "unique_code_bytes": 360485,
+  "routines": 14258,
+  "unique_code_bytes": 360491,
   "le_pointers": 20846,
   "non_routine_code_spans": [
     {
@@ -133721,6 +133721,16 @@
       "le_pointers": 0
     },
     {
+      "symbol": "x87_temporary_address_8e5fe_",
+      "object": "slotaddr.obj",
+      "object_sha256": "e760acb4f2ed6efd7cd1f0ffdef4b40e0f9e50f7d6d6e6e31abd672bc2c82072",
+      "sha256": "a92d31e59fec00cd135655a523a185db00a2bcd944df29b582b8b1c2def2e885",
+      "raw_offset": "0x8e5fe",
+      "loaded_address": "0x68ffe",
+      "bytes": 3,
+      "le_pointers": 0
+    },
+    {
       "symbol": "x87_address_8e601_",
       "object": "slotaddr.obj",
       "object_sha256": "8c139b5efdb180a2b5654ec0999a1ac9092a07db72cda38f5c5692317c93b1af",
@@ -134008,6 +134018,16 @@
       "raw_offset": "0x8e850",
       "loaded_address": "0x69250",
       "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "x87_temporary_address_8e890_",
+      "object": "slotaddr.obj",
+      "object_sha256": "e760acb4f2ed6efd7cd1f0ffdef4b40e0f9e50f7d6d6e6e31abd672bc2c82072",
+      "sha256": "a92d31e59fec00cd135655a523a185db00a2bcd944df29b582b8b1c2def2e885",
+      "raw_offset": "0x8e890",
+      "loaded_address": "0x69290",
+      "bytes": 3,
       "le_pointers": 0
     },
     {

@@ -27,3 +27,8 @@ char *source_address_edx(void) { return (char *)source_slot() + (unsigned)curren
 char *source_address_ebx(void);
 #pragma aux source_address_ebx value [ebx] modify exact [ebx];
 char *source_address_ebx(void) { return (char *)source_slot() + (unsigned)current_frame() + 0x1c; }
+
+/* The temporary extended value follows the eight register slots. */
+char *temporary_address_eax(void);
+#pragma aux temporary_address_eax value [eax] modify exact [eax];
+char *temporary_address_eax(void) { return (char *)current_frame() + 0x6c; }
