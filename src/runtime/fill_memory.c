@@ -8,8 +8,6 @@ extern void *fill_destination(void);
 extern unsigned low_byte_pattern(void);
 #pragma aux low_byte_pattern = value [edx] modify exact [];
 /* Replicate the low input byte into the entire 32-bit pattern. */
-extern unsigned set_second_byte(unsigned);
-#pragma aux set_second_byte = "mov dh,dl" parm [edx] value [edx] modify exact [];
 extern unsigned set_first_byte(unsigned);
 #pragma aux set_first_byte = "mov dl,dh" parm [edx] value [edx] modify exact [];
 extern unsigned finish_pattern(unsigned);
@@ -26,8 +24,11 @@ void *memset(void *, int, unsigned);
 void *memset(void *destination, int value, unsigned size)
 {
     unsigned pattern;
+    union { unsigned word; unsigned char byte[sizeof(unsigned)]; } u;
     preserve_fill_registers(destination);
-    pattern = set_second_byte(low_byte_pattern());
+    u.word = low_byte_pattern();
+    u.byte[1] = u.byte[0];
+    pattern = pattern_in_edx(u.word);
     pattern = pattern_in_edx(pattern << 8);
     pattern = set_first_byte(pattern);
     pattern = pattern_in_edx(pattern << 8);
