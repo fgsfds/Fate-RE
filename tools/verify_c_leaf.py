@@ -33041,6 +33041,26 @@ for _symbol, (_loaded, _raw, _public) in _OTHER_EXTENDED_STORE_SITES.items():
     LEAF_CONTEXT_SUFFIXES[_public] = b'\xc3'
     LEAF_CONTEXT_FIXUPS[_public] = {}
 
+# Address calculations used by the x87 emulator's arithmetic helpers.
+from x87_slot_address_placements import PLACEMENTS as X87_ADDRESS_PLACEMENTS
+_X87_ADDRESS_HASHES = {
+    ('slot', 'eax'): '48cfad70f3e1e9ed2d7d3e538e79e81604d0ee63b85f25443d34f6816749755c',
+    ('slot', 'edx'): 'bedf79b098588083d7b3d0f93b3d0b9c629cb4efddc68b2a04e6426a025e8cb9',
+    ('slot', 'ebx'): '3836360232583492afd0a8771f75dd1b06a2aa254c07faa7d3c184f67f4b557e',
+    ('source', 'eax'): '6132111cf0bdf267af336b78c037d0d5390fcaf2313e0e571f749145b186ef2f',
+    ('source', 'edx'): '6b6358655008fde8512a9a747068969027643846509ab87ac81c461f5a2df265',
+    ('source', 'ebx'): '0593b3baaf6a0cb77e64ceeca9441c601c831769dbf972f58bc0d0ef6d5e7e74',
+}
+for (_kind, _reg), _hash in _X87_ADDRESS_HASHES.items():
+    _public = f'{_kind}_address_{_reg}_'
+    LEAF_CONTEXT_SHA256[_public] = _hash
+    LEAF_CONTEXT_FIXUPS[_public] = {}
+for _raw, _kind, _reg in X87_ADDRESS_PLACEMENTS:
+    _symbol = f'x87_address_{_raw:x}_'
+    LEAVES[_symbol] = (_raw, 4)
+    _extent = 5 if (_kind, _reg) == ('source', 'ebx') else 16
+    LEAF_CODE_SLICES[_symbol] = (f'{_kind}_address_{_reg}_', 0, 4, _extent)
+
 LEAVES['allocate_dos_buffer_'] = (0x8bb4a, 54)
 LEAF_CONTEXT_FIXUPS['allocate_dos_buffer_'] = {}
 

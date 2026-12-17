@@ -8636,6 +8636,10 @@ from verify_c_leaf import _X87_INDIRECT_FIELDS
 for _operation, _field, _, _, _ in _X87_INDIRECT_FIELDS:
     OBJECT_NAMES[f'x87_indirect_{_operation}_{_field}_'] = 'fpuslot'
 
+from verify_c_leaf import X87_ADDRESS_PLACEMENTS
+for _raw, _, _ in X87_ADDRESS_PLACEMENTS:
+    OBJECT_NAMES[f'x87_address_{_raw:x}_'] = 'slotaddr'
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
