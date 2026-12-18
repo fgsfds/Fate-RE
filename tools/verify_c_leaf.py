@@ -35604,6 +35604,8 @@ LEAF_CONTEXT_SHA256['presentation_extent_ebx_'] = '0bd13a6cbca03e4c41a425c195d40
 
 # Reuse signed comparison results and pixel-to-byte shifts from verified C.
 RENDER_NATIVE_SLICES = (
+    ('scan_left_controller_port_', 0x97bf9, 'prepare_planar_capture_', 8, 13, 18, 'capprep'),
+    ('scan_right_controller_port_', 0x97c85, 'prepare_planar_capture_', 8, 13, 18, 'capprep'),
     ('nextpage_signed_greater_', 0x70e98, 'fill_polygon_span_is_empty_', 11, 19, 23, 'polyspan'),
     ('planar_scan_byte_count_', 0x97d3b, 'prepare_planar_whole_', 4, 10, 21, 'planwhol'),
     ('planar_write_byte_count_', 0x97968, 'prepare_planar_whole_', 4, 10, 21, 'planwhol'),

@@ -7392,6 +7392,8 @@ _split_assembly_c_slices('capture_even_planes', ((0, 24),), 'capture')
 _split_assembly_c_slices('capture_four_planes', ((0, 11), (11, 16), (16, 18), (20, 23)), 'capture')
 
 _split_assembly_c_slices('prepare_planar_capture', ((0, 18),), 'prepare')
+_split_assembly_c_slices('scan_interleaved_left', ((2, 7),), 'controller_port')
+_split_assembly_c_slices('scan_interleaved_right', ((2, 7),), 'controller_port')
 _split_assembly_c_slices('prepare_planar_write', ((0, 33),), 'prepare')
 _split_assembly_c_slices('write_plane_tail', ((4, 23),), 'mask')
 _split_assembly_c_slices('capture_plane', ((0, 3), (7, 20), (22, 41), (43, 46)), 'plane')

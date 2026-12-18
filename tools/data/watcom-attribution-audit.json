@@ -4,12 +4,12 @@
   "report_sha256": "0c3e3bda5f3dd4e0c3e869565ab9adc277b9871277cecd40e2b5dbe38b10542d",
   "method": "Watcom 10.5 marker comparison with a distinct-end retry. Reviewed byte-identical transfers cover format conversion, rendering spans and DAC register setup. Unresolved routines remain unattributed.",
   "code_bytes": 414639,
-  "compiler_instructions": 336620,
+  "compiler_instructions": 336630,
   "compiler_tables_and_alignment": 2607,
   "inline_assembly": 18739,
-  "standalone_assembly": 53093,
+  "standalone_assembly": 53083,
   "unattributed": 3580,
-  "measured_routines": 14455,
+  "measured_routines": 14457,
   "unresolved_routines": 92,
   "reviewed_transfer_sha256": "009f4005843cd57a51d538b9336722f29ee78d51d112015884e561da07aa78c9",
   "presentation_extent_evidence_sha256": "d1f8f788c9c37eca1f37e21962d4a194315c1cc8d61a00e55d89da91b5115d32",
@@ -65,6 +65,16 @@
       "source": "src/runtime/graphics_planar_tail.c",
       "evidence": "tools/data/watcom-planar-tail-transfer.json",
       "sha256": "3a5c5d665148119f6759692c8b40fbbeb16ee9063990cbc9ec058994d14b2392"
+    },
+    {
+      "source": "src/runtime/graphics_capture_prepare.c",
+      "evidence": "tools/data/watcom-scan-left-port-transfer.json",
+      "sha256": "9b5809a5b8c39f5001092e9b989ac7b02442b8008875c7a0383f699d1a8d9bce"
+    },
+    {
+      "source": "src/runtime/graphics_capture_prepare.c",
+      "evidence": "tools/data/watcom-scan-right-port-transfer.json",
+      "sha256": "406d2bcfedfb36b598d9b79171064d96befce6ca8b24f5b4b397bb89ef23038b"
     }
   ]
 }

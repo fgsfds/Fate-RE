@@ -4,7 +4,7 @@ ORG 0x725f7
 
 scan_interleaved_left:
     db 0x8a, 0xca ; mov cl, dl, register-destination encoding.
-    mov edx, 0x3ce
+    times 5 db 0 ; C supplies the VGA controller port.
     db 0x8a, 0xe0 ; mov ah, al, register-destination encoding.
     mov al, 2
     out dx, ax
@@ -92,7 +92,7 @@ scan_four_planes_left:
 
 scan_interleaved_right:
     db 0x8a, 0xca ; mov cl, dl, register-destination encoding.
-    mov edx, 0x3ce
+    times 5 db 0 ; C supplies the VGA controller port.
     db 0x8a, 0xe0 ; mov ah, al, register-destination encoding.
     mov al, 2
     out dx, ax
