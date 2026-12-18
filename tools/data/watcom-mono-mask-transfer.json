@@ -1,0 +1,38 @@
+{
+  "symbol": "detect_mono_adapter_",
+  "bytes": 129,
+  "previous_inline": 18,
+  "transferred": [
+    72,
+    74
+  ],
+  "inline_bytes": 16,
+  "inline_offsets": [
+    [
+      27,
+      30
+    ],
+    [
+      34,
+      39
+    ],
+    [
+      46,
+      49
+    ],
+    [
+      69,
+      72
+    ],
+    [
+      74,
+      76
+    ]
+  ],
+  "before_sha256": "4507c2fd2ef22c95a5a9d6b003c937f6df5c6b8ab976c0698c80d69c4b3995cc",
+  "after_sha256": "8ce62ab5bec1f12ca196c49b1582e5e835047aee8842f9c2a25176b88e98dbdd",
+  "marker_sha256": "27680e3a1c67d675ca81cfe3999d57a7c83d4e785406093417d1a5095029b777",
+  "source_sha256": "6e3945755ba54ea8fc7f432e3811f9e4644307a6bf11acdee79e78e3e0a2f250",
+  "before_source_sha256": "aea7dbed04768ad5ff7972a6e0a0a251f32e677b1c225caea048d9ec829cf30a",
+  "after_marker_sha256": "6e4d5b4f70666dc36d5a1e92d47db2b8b49f7de28be87fd75d1e1e18f08a4824"
+}

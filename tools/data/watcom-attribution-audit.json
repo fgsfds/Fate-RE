@@ -1,12 +1,12 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "build_inventory_sha256": "b2fce79f7480497f5ab532f7e3811e943cb84736f217416fe6088cb84c56dfd0",
+  "build_inventory_sha256": "1a909dd07a19e1a3d0ef2369c38cb4fbc4c779668e15041fe4b1129108567ffd",
   "report_sha256": "0c3e3bda5f3dd4e0c3e869565ab9adc277b9871277cecd40e2b5dbe38b10542d",
   "method": "Watcom 10.5 marker comparison with a distinct-end retry. Reviewed byte-identical transfers cover format conversion, rendering spans and DAC register setup. Unresolved routines remain unattributed.",
   "code_bytes": 414639,
-  "compiler_instructions": 336564,
+  "compiler_instructions": 336566,
   "compiler_tables_and_alignment": 2607,
-  "inline_assembly": 18716,
+  "inline_assembly": 18714,
   "standalone_assembly": 53172,
   "unattributed": 3580,
   "measured_routines": 14452,
@@ -23,6 +23,11 @@
       "source": "src/runtime/upload_bios_palette.c",
       "evidence": "tools/data/watcom-dpmi-zero-transfer.json",
       "sha256": "a76e9bb4640b01d8cfff0ac69605f9740d4f056b412bb167b052746386484daa"
+    },
+    {
+      "source": "src/runtime/graphics_mono_detection.c",
+      "evidence": "tools/data/watcom-mono-mask-transfer.json",
+      "sha256": "9d5ce78305e411b51de633d3bb07d65fb0a1e2fe7418d9d530987bd8d4ad9fff"
     }
   ]
 }

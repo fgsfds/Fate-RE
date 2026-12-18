@@ -1,5 +1,11 @@
 # Unresolved C restoration attempts
 
+## Graphics register operations
+
+Moving the CGA row subtraction, byte-blit count doubling and even-plane
+selection into C changed the compiler's private code context. The pinned
+context checks rejected each trial. The original operations remain in place.
+
 ## Initial text attribute shift
 
 Moving the initial EDI shift into C changed the register allocation in the
