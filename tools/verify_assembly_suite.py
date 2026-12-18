@@ -7971,6 +7971,22 @@ for _raw in (0x990aa, 0x990c9):
     _split_assembly_c_slices(_row[0], ((_address - _row[3], _address + 8 - _row[3]),),
                              f'line_prefix_{_raw:x}')
 
+# The VGA palette index setup precedes the component reader.
+_address = 0x71daa - 0x25600
+_row = next(row for row in ROUTINES if row[3] <= _address and _address + 10 <= row[3] + row[4])
+SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
+_split_assembly_c_slices(_row[0], ((_address - _row[3], _address + 10 - _row[3]),),
+                         'vga_palette_start')
+
+
+# The VGA palette reader supplies the port input and the PCX byte store.
+_address = 0x71db6 - 0x25600
+_row = next(row for row in ROUTINES if row[3] <= _address and _address + 16 <= row[3] + row[4])
+SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
+_split_assembly_c_slices(_row[0], ((_address - _row[3], _address + 16 - _row[3]),),
+                         'vga_palette', {_address - _row[3] + 12: 0x25da5f})
+
+
 # Reuse the verified C cursor steps in the two graphics renderers.
 _cursor_steps = {}
 for _raw in (630031, 630173, 631740, 631770, 631843, 631884):

@@ -547,6 +547,8 @@ engine/capture_pixel_setup capset
 engine/capture_legacy_geometry capgeom
 engine/capture_display_dimensions capdim
 engine/capture_scale_coordinate capscale /4r /s /or /os /bt=dos
+engine/capture_vga_palette_byte capvga
+engine/capture_vga_palette_start capvgas
 engine/capture_close capclose
 engine/capture_palette_byte pcxstep
 engine/setgamemode_init setinit

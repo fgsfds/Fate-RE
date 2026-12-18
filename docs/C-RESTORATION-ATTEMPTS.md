@@ -1,5 +1,7 @@
 # Unresolved C restoration attempts
 
+VGA palette initialization and component capture match 26 bytes. Marker builds identify one port instruction in each C helper, and the linked executable matches.
+
 The plugin fragment search found six graphics cursor adjustments matching the existing Watcom C helpers. Reused their six-byte prefixes and verified the full executable.
 
 Legacy capture scaling matched the three-byte LEA under the size-optimized Watcom profile. The compiler return is excluded from the placed slice.

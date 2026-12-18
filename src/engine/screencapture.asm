@@ -284,18 +284,11 @@ section .capture_after_error align=1 vstart=0x4c734 follows=.capture_body
 .branch_436:
     cmp dword [qsetmode], 0xc8
     jne short .branch_491
-    mov edx, 0x3c7
-    xor eax, eax
-    out dx, al
-    xor ecx, ecx
+    times 10 db 0 ; C-owned capture_vga_palette_start
     jmp short .branch_487
 
 .branch_44e:
-    mov edx, 0x3c9
-    in al, dx
-    inc edi
-    shl al, 2
-    mov byte [edi + engine_1dda5f], al
+    times 16 db 0 ; C-owned capture_vga_palette_byte
     cmp edi, 0x1000
     jne short .branch_486
     mov ebx, 0x1000

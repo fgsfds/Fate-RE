@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 4166,
-  "unique_code_bytes": 51813,
-  "le_pointers": 1639,
+  "routines": 4168,
+  "unique_code_bytes": 51787,
+  "le_pointers": 1638,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -11037,18 +11037,6 @@
       "public_entry": "0x4c576",
       "binary_offset": 132,
       "le_pointers": 8
-    },
-    {
-      "symbol": "capture_pixels_tail",
-      "source": "src/engine/screencapture.asm",
-      "binary": "screencapture.bin",
-      "sha256": "e92ab9f40d77dd6f32a25bf8d401f3f3433269bf7f36cae593b9b2e4ff514c4b",
-      "bytes": 201,
-      "raw_offset": "0x71d34",
-      "loaded_address": "0x4c734",
-      "public_entry": "0x4c734",
-      "binary_offset": 568,
-      "le_pointers": 7
     },
     {
       "symbol": "capture_palette_flush",
@@ -51369,6 +51357,42 @@
       "public_entry": "0x73ad1",
       "binary_offset": 329,
       "le_pointers": 0
+    },
+    {
+      "symbol": "capture_pixels_tail_vga_palette_start_retained_0",
+      "source": "src/engine/screencapture.asm",
+      "binary": "screencapture.bin",
+      "sha256": "9000a01cf530cc26abc967f545334acdfa2da817e57defcba90ca59ff47e3a41",
+      "bytes": 118,
+      "raw_offset": "0x71d34",
+      "loaded_address": "0x4c734",
+      "public_entry": "0x4c734",
+      "binary_offset": 568,
+      "le_pointers": 5
+    },
+    {
+      "symbol": "capture_pixels_tail_vga_palette_start_retained_suffix_vga_palette_retained_0",
+      "source": "src/engine/screencapture.asm",
+      "binary": "screencapture.bin",
+      "sha256": "1ee636d657c0e4bc41b1f1efe5a2007be7a8fbf8b0267bb26298039f6d0c2cfb",
+      "bytes": 2,
+      "raw_offset": "0x71db4",
+      "loaded_address": "0x4c7b4",
+      "public_entry": "0x4c7b4",
+      "binary_offset": 696,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "capture_pixels_tail_vga_palette_start_retained_suffix_vga_palette_retained_suffix",
+      "source": "src/engine/screencapture.asm",
+      "binary": "screencapture.bin",
+      "sha256": "385d27c7f8a61a6d7b1f90bfd017957653dc4e246790a4871208f5698712dbcc",
+      "bytes": 55,
+      "raw_offset": "0x71dc6",
+      "loaded_address": "0x4c7c6",
+      "public_entry": "0x4c7c6",
+      "binary_offset": 714,
+      "le_pointers": 1
     },
     {
       "symbol": "mvlineasm4__retained_59_cursor_steps_retained_0",

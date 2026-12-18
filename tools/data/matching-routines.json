@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 14869,
-  "unique_code_bytes": 362826,
-  "le_pointers": 20910,
+  "routines": 14871,
+  "unique_code_bytes": 362852,
+  "le_pointers": 20911,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -90309,6 +90309,26 @@
       "loaded_address": "0x4c72a",
       "bytes": 10,
       "le_pointers": 0
+    },
+    {
+      "symbol": "capture_vga_palette_start_",
+      "object": "capvgas.obj",
+      "object_sha256": "c6ae69da2cce101b9aa5064e36c6ef76d09d1cc0bde3918013dbe93aca5f9c21",
+      "sha256": "104bc15c479815ea1c0e67abd436777b638ccd0eae0aa1a305e59a97c10e3602",
+      "raw_offset": "0x71daa",
+      "loaded_address": "0x4c7aa",
+      "bytes": 10,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "capture_vga_palette_byte_",
+      "object": "capvga.obj",
+      "object_sha256": "5692e70a182657054799828eb04a1e75aa2e707e9eaaf2a3312f6808e551d7d7",
+      "sha256": "2d8ee913ccf5d19ab7814d5e70b0f1298c401f02596a06d3cef747bf366cb84c",
+      "raw_offset": "0x71db6",
+      "loaded_address": "0x4c7b6",
+      "bytes": 16,
+      "le_pointers": 1
     },
     {
       "symbol": "capture_palette_compare_",
