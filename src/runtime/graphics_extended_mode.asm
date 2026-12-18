@@ -32,7 +32,7 @@ set_extended_graphics_mode:
     dec eax
     cmp ax, strict word 0xb
     ja near .success
-    movzx eax, ax
+    times 3 db 0 ; C supplies the register operation.
     jmp dword cs:[eax*4 + extended_mode_table - 0x10000]
 .query_vbe_window:
     mov eax, 0x100
@@ -46,7 +46,7 @@ set_extended_graphics_mode:
     push eax
     movsx ecx, si
     push 0
-    xor ebx, ebx
+    times 2 db 0 ; C supplies the register operation.
     times 5 db 0 ; C supplies the register constant.
     call call_graphics_real_mode_interrupt
     mov dword [ebp - 4], eax
@@ -69,7 +69,7 @@ set_extended_graphics_mode:
     cmp word [ebp - 4], 0x4f
     je short .validate_vbe_window
 .failure:
-    xor eax, eax
+    times 2 db 0 ; C supplies the register operation.
     jmp near .done
 .validate_vbe_window:
     cmp word [ebp - 0x106], 0x40
@@ -127,7 +127,7 @@ set_extended_graphics_mode:
     sub eax, eax
     in al, dx
     or al, 0x10
-    cwde
+    times 1 db 0 ; C supplies the register operation.
     out dx, al
 .check_bank_shift_16:
     cmp si, 0x65
@@ -193,7 +193,7 @@ set_extended_graphics_mode:
     in al, dx
     and al, 0xf7
     times 2 db 0 ; C supplies the graphics byte operation.
-    cwde
+    times 1 db 0 ; C supplies the register operation.
     times 3 db 0 ; C supplies the graphics offset operation.
     mov edx, 0x1ce
     add eax, 0xbe
@@ -216,7 +216,7 @@ set_extended_graphics_mode:
     and al, 0x7f
     xor ah, ah
     movsx edx, si
-    cwde
+    times 1 db 0 ; C supplies the register operation.
     cmp eax, edx
     je near .success
     jmp near .failure
@@ -262,7 +262,7 @@ set_extended_graphics_mode:
     and al, 0x7f
     xor ah, ah
     movsx edx, si
-    cwde
+    times 1 db 0 ; C supplies the register operation.
     cmp eax, edx
     jne near .failure
     times 5 db 0 ; C supplies the VGA port.
@@ -299,7 +299,7 @@ set_extended_graphics_mode:
     and al, 0x7f
     xor ah, ah
     movsx edx, si
-    cwde
+    times 1 db 0 ; C supplies the register operation.
     cmp eax, edx
     jne near .failure
     mov edx, 0x46e8
@@ -318,7 +318,7 @@ set_extended_graphics_mode:
     sub eax, eax
     in al, dx
     or al, 1
-    cwde
+    times 1 db 0 ; C supplies the register operation.
     out dx, al
     cmp si, 0x61
     je short .set_bank_shift_4
@@ -359,7 +359,7 @@ set_extended_graphics_mode:
     and al, 0xfe
     times 2 db 0 ; C supplies the graphics byte operation.
 .write_graphics_byte:
-    cwde
+    times 1 db 0 ; C supplies the register operation.
     out dx, al
 .success:
     times 5 db 0 ; C supplies the register constant.

@@ -1250,3 +1250,4 @@ runtime/heap_region_fields heapfld
 runtime/graphics_bank_cursor bankcur /4r /s /or /os /bt=dos
 runtime/graphics_span_offsets spanoffs /4r /s /or /os /bt=dos
 runtime/graphics_byte_operations gfxbytes /4r /s /or /os /bt=dos
+runtime/graphics_register_ops gfxregs /4r /s /or /os /bt=dos

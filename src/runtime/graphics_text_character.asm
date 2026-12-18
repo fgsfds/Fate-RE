@@ -97,7 +97,7 @@ draw_text_character:
     mov [ebp-12], edi
     test ax, ax
     jle short .choose_action
-    cwde
+    times 1 db 0 ; C supplies the register operation.
     cdq
     db 0x2b, 0xc2 ; sub eax, edx using the register-load opcode
     sar eax, 1
@@ -120,7 +120,7 @@ draw_text_character:
     movsx edx, word [ebp-12]
     dec ecx
     add eax, strict dword 7
-    movsx ecx, cx
+    times 3 db 0 ; C supplies the register operation.
     movsx ebx, ax
     movsx eax, word [ebp-16]
     call clear_graphics_region
@@ -144,7 +144,7 @@ draw_text_character:
     call [esi+0x10]
     mov ebx, [ebp-36]
     mov eax, ecx
-    xor edx, edx
+    times 2 db 0 ; C supplies the register operation.
     mov ecx, 8
     movzx ebx, byte [ebx]
     les edi, [pixel_address]
@@ -162,7 +162,7 @@ draw_text_character:
     call [esi+0x10]
     mov ebx, [ebp-36]
     mov eax, ecx
-    xor edx, edx
+    times 2 db 0 ; C supplies the register operation.
     mov ecx, 8
     movzx ebx, byte [ebx]
     les edi, [pixel_address]
@@ -181,7 +181,7 @@ draw_text_character:
     call [esi+0x10]
     mov ebx, [ebp-36]
     mov eax, ecx
-    xor edx, edx
+    times 2 db 0 ; C supplies the register operation.
     mov ecx, 8
     movzx ebx, byte [ebx-1]
     les edi, [pixel_address]

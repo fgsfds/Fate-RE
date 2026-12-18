@@ -93,7 +93,7 @@ dispatch_device_line:
     times 0x3e db 0 ; supplied by matching C
 
 dispatch_device_line_tail:
-    neg edx
+    times 2 db 0 ; C supplies the register operation.
     mov eax, dword [ecx + 0x18]
     times 2 db 0 ; supplied by matching C
 .positive_x:
@@ -104,7 +104,7 @@ dispatch_device_line_tail_after_c_branch:
     sub ebx, dword [ebp - 0x10]
     test bx, bx
     jge short .positive_y
-    neg ebx
+    times 2 db 0 ; C supplies the register operation.
     mov ecx, dword [ecx + 0x14]
     jmp short .double_deltas
 .positive_y:

@@ -204,7 +204,7 @@ probe_video_adapter:
     mov es, word [video_rom_selector]
     add eax, 0x37
     db 0x66, 0x26, 0x8b, 0x00 ; MOV AX, ES:[EAX], original prefix order.
-    cwde
+    times 1 db 0 ; C supplies the register operation.
     add eax, dword [video_rom_offset]
     cmp byte es:[eax], 0x77
     jne short .query_6f_bios
@@ -362,7 +362,7 @@ probe_video_adapter:
     times 5 db 0 ; C supplies the register constant.
     jmp short .done
 .unknown:
-    xor eax, eax
+    times 2 db 0 ; C supplies the register operation.
 .done:
     leave
     pop es

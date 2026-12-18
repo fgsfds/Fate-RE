@@ -48,9 +48,9 @@ draw_graphics_span:
     movsx eax, word [pattern_origin_y]
     and bl, 7
     sub esi, eax
-    movsx ebx, bx
+    times 3 db 0 ; C supplies the register operation.
     mov eax, esi
-    shl ebx, 8
+    times 3 db 0 ; C supplies the register operation.
     cdq
     xor eax, edx
     sub eax, edx

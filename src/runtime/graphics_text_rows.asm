@@ -102,7 +102,7 @@ configure_text_rows_in_text_mode:
     mov edx, 0x1111
     mov ebx, 0xb0c
 .apply_ega_font:
-    cwde
+    times 1 db 0 ; C supplies the register operation.
     call configure_ega_text_font
     pop edx
     pop ebx
@@ -124,7 +124,7 @@ configure_text_rows_in_text_mode:
     mov edx, 0x1112
     mov ebx, 0x404
 .apply_other_font:
-    cwde
+    times 1 db 0 ; C supplies the register operation.
     call configure_other_text_font
     pop edx
     pop ebx

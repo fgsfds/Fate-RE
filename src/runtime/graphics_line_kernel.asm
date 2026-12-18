@@ -45,7 +45,7 @@ execute_graphics_line_kernel:
     times 5 db 0 ; C supplies the register sequence.
     sub esp, eax
     mov eax, esp
-    movsx ecx, cx
+    times 3 db 0 ; C supplies the register operation.
     mov ebx, esp
     mov dword [ebp - 0x24], eax
     mov dword [ebp - 0x28], eax

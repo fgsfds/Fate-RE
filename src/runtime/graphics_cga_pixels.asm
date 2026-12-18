@@ -22,7 +22,7 @@ address_cga_two_bit_pixel:
     xor ch, ch
     mov dx, word [current_buffer_selector]
     add ecx, ecx
-    movzx eax, ax
+    times 3 db 0 ; C supplies the register operation.
     mov word [pixel_bit_offset], cx
     mov word [pixel_selector], dx
     mov dl, byte [pixel_bit_offset]

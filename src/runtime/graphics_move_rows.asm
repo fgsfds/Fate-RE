@@ -40,7 +40,7 @@ move_graphics_rows:
     sub eax, [ebp+20]
     inc eax
     mov [ebp-12], eax
-    cwde
+    times 1 db 0 ; C supplies the register operation.
     call bitmap_row_bytes
     add eax, strict dword 3
     and al, 0xfc
@@ -83,7 +83,7 @@ move_graphics_rows:
     movsx eax, word [ebp+20]
     mov edi, [ebp-32]
     mov [ebp-4], ds
-    xor ebx, ebx
+    times 2 db 0 ; C supplies the register operation.
     mov [ebp-28], eax
     call [edi+0x10]
     movsx eax, word [ebp-12]
@@ -91,7 +91,7 @@ move_graphics_rows:
     movsx edx, word [pixel_bit_offset]
     mov si, [pixel_selector]
     mov [ebp-24], eax
-    xor ebx, ebx
+    times 2 db 0 ; C supplies the register operation.
     mov ecx, [ebp-24]
     mov eax, [pixel_address]
     mov es, [ebp-4]
@@ -100,7 +100,7 @@ move_graphics_rows:
     mov eax, [ebp-28]
     mov edi, [ebp-32]
     mov esi, [ebp-4]
-    xor ebx, ebx
+    times 2 db 0 ; C supplies the register operation.
     mov ecx, [ebp-24]
     call [edi+0x10]
     movsx ebx, word [ebp-16]
