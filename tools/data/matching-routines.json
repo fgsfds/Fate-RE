@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 14546,
-  "unique_code_bytes": 361527,
+  "routines": 14547,
+  "unique_code_bytes": 361546,
   "le_pointers": 20851,
   "non_routine_code_spans": [
     {
@@ -143628,6 +143628,16 @@
       "raw_offset": "0x97968",
       "loaded_address": "0x72368",
       "bytes": 6,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "write_plane_tail_mask_",
+      "object": "planpt.obj",
+      "object_sha256": "bc2b0a0ec50e90cb597ce2ea91849f89cc3bc250ae850261877c5352787775bc",
+      "sha256": "598aa1b820c31d2edc6caa2e5a42e1380bca7af790d1ee120629774b73e74723",
+      "raw_offset": "0x97a0f",
+      "loaded_address": "0x7240f",
+      "bytes": 19,
       "le_pointers": 0
     },
     {

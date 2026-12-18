@@ -1,5 +1,11 @@
 # Unresolved C restoration attempts
 
+## Planar tail mask
+
+A direct unsigned C shift produced a 22-byte function with a widened
+immediate and shift. The verified 19-byte placement retains the register-bound
+shift and VGA operations inline.
+
 ## Graphics register operations
 
 Moving the CGA row subtraction, byte-blit count doubling and even-plane

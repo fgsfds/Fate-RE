@@ -187,13 +187,6 @@ write_plane_head:
 write_plane_tail:
     db 0x0b, 0xed ; or ebp, ebp, register-destination encoding.
     je short .done
-    db 0x8b, 0xcd ; mov ecx, ebp, register-destination encoding.
-    mov al, 0xff
-    shr al, cl
-    not al
-    db 0x8a, 0xee ; mov ch, dh, register-destination encoding.
-    mov dx, 0x3cf
-    out dx, al
-    xchg byte es:[edi], ch
+    times 18 db 0 ; C supplies write_plane_tail_mask.
 .done:
-    ret
+    db 0 ; C supplies the return instruction.

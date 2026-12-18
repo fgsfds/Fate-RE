@@ -1,0 +1,22 @@
+{
+  "symbol": "write_plane_tail_mask_",
+  "raw_offset": 621071,
+  "bytes": 19,
+  "inline_bytes": 16,
+  "compiler_bytes": 3,
+  "inline_offsets": [
+    [
+      0,
+      6
+    ],
+    [
+      8,
+      18
+    ]
+  ],
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "previous_assembly_sha256": "598aa1b820c31d2edc6caa2e5a42e1380bca7af790d1ee120629774b73e74723",
+  "source_sha256": "5badbaa92bc8447994d092c20a99b0c6e860990f49f0e15f2dbcfc06e4ea80ef",
+  "object_sha256": "bc2b0a0ec50e90cb597ce2ea91849f89cc3bc250ae850261877c5352787775bc",
+  "marker_sha256": "497e89271c06183012af80ba1a7fcefa6d87fe3c13a4517334f6d113657fc6ba"
+}
