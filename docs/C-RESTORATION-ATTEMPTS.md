@@ -632,3 +632,17 @@ not establish a valid instruction or source ownership boundary.
 ## First text attribute setup
 
 Moving the initial palette setup to register-bound C arguments changed Watcom instruction order around the BIOS interrupt. The tested argument permutations did not reproduce the original sequence. Keep that setup inline until a matching ordering is demonstrated. The loop increments are matched separately.
+
+## Patterned graphics line
+
+A 32-source Watcom 10.5 sweep varied phase comparison, branch ordering and
+16-bit rotation expressions in the complete patterned-line draft. It produced
+16 distinct CODE outputs, each 191 or 197 bytes against the 176-byte target.
+No complete replacement qualified. The next useful experiment should compare
+the instruction scheduling around phase calculation and rotation before
+expanding the expression matrix. The accepted slices remain in use.
+
+A follow-up with /of produced 180 bytes. Instruction alignment showed a
+push/mov frame instead of ENTER and different local offsets. The next test
+should isolate local lifetimes and frame layout before changing rotation math.
+Positional byte differences alone gave misleading rankings after the frame changed.

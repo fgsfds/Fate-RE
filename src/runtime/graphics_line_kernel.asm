@@ -35,7 +35,7 @@ execute_graphics_line_kernel:
     mov ebx, eax
     call graphics_stack_limit
     sub ebx, eax
-    movsx eax, dx
+    times 3 db 0 ; C supplies the register operation.
     sub ebx, eax
     cmp ebx, 0x100
     ja short .allocate

@@ -22,8 +22,8 @@ draw_graphics_span:
     jle near .done
     mov ecx, dword [graphics_device]
     movsx ebx, word [drawing_color]
-    movsx edi, ax
-    movsx esi, dx
+    times 3 db 0 ; C supplies the register operation.
+    times 3 db 0 ; C supplies the register operation.
     mov eax, edi
     mov edx, esi
     call dword [ecx + 0x10]

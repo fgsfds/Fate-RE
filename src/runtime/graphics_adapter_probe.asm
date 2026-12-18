@@ -285,7 +285,7 @@ probe_video_adapter:
     mov cl, 1
 .restore_segment_register:
     mov edx, 0x3cd
-    movsx eax, bx
+    times 3 db 0 ; C supplies the register operation.
     out dx, al
     test cl, cl
     je short .query_12ff_bios

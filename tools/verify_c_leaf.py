@@ -35604,6 +35604,16 @@ LEAF_CONTEXT_SHA256['presentation_extent_ebx_'] = '0bd13a6cbca03e4c41a425c195d40
 
 # Reuse signed comparison results and pixel-to-byte shifts from verified C.
 RENDER_NATIVE_SLICES = (
+    ('native_register_98182_', 0x98182, 'zx_di_to_ebx_', 0, 3, 4, 'gfxregs'),
+    ('native_register_981ec_', 0x981ec, 'zx_di_to_ebx_', 0, 3, 4, 'gfxregs'),
+    ('native_register_98be3_', 0x98be3, 'sx_ax_to_edi_', 0, 3, 4, 'gfxregs'),
+    ('native_register_98be6_', 0x98be6, 'sx_dx_to_esi_', 0, 3, 4, 'gfxregs'),
+    ('native_register_98789_', 0x98789, 'sx_bx_to_eax_', 0, 3, 4, 'gfxregs'),
+    ('native_register_981b4_', 0x981b4, 'zx_di_to_esi_', 0, 3, 4, 'gfxregs'),
+    ('native_register_98224_', 0x98224, 'zx_ax_to_ebx_', 0, 3, 4, 'gfxregs'),
+    ('native_register_9822f_', 0x9822f, 'zx_ax_to_ecx_', 0, 3, 4, 'gfxregs'),
+    ('native_register_98fdd_', 0x98fdd, 'sx_dx_to_eax_', 0, 3, 4, 'gfxregs'),
+
     ('native_register_95db7_', 0x95db7, 'sx_si_to_ecx_', 0, 3, 4, 'gfxregs'),
     ('native_register_95ddc_', 0x95ddc, 'sx_cx_to_eax_', 0, 3, 4, 'gfxregs'),
     ('native_register_95116_', 0x95116, 'sx_dx_to_ecx_', 0, 3, 4, 'gfxregs'),

@@ -10,7 +10,7 @@ current_bank equ 0x289249
 select_bank equ 0x2891e8
 
 draw_banked_span:
-    movzx ebx, di
+    times 3 db 0 ; C supplies the register operation.
     db 0x66, 0x03, 0xd9 ; add bx, cx, register-destination encoding.
     jae short .draw
     je short .draw
@@ -33,7 +33,7 @@ draw_banked_span:
 
 draw_patterned_banked_span:
     push esi
-    movzx esi, di
+    times 3 db 0 ; C supplies the register operation.
     db 0x66, 0x03, 0xf1 ; add si, cx, register-destination encoding.
     jae short .draw
     je short .draw
@@ -60,7 +60,7 @@ draw_patterned_banked_span:
 
 blit_banked_pixels:
     push ebx
-    movzx ebx, di
+    times 3 db 0 ; C supplies the register operation.
     db 0x66, 0x03, 0xd9 ; add bx, cx, register-destination encoding.
     jae short .blit
     je short .blit
@@ -88,12 +88,12 @@ blit_banked_pixels:
 
 capture_banked_pixels:
     push ebx
-    movzx ebx, ax
+    times 3 db 0 ; C supplies the register operation.
     db 0x66, 0x03, 0xd9 ; add bx, cx, register-destination encoding.
     jae short .capture
     je short .capture
     push ebx
-    movzx ecx, ax
+    times 3 db 0 ; C supplies the register operation.
     neg cx
     push esi
     push eax
