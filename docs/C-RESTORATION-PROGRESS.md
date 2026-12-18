@@ -526,12 +526,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 339,356 | 81.844% |
+| Compiler-generated instructions | 339,357 | 81.844% |
 | Compiler tables and alignment | 2,607 | 0.629% |
-| Inline assembly in C objects | 18,673 | 4.503% |
+| Inline assembly in C objects | 18,672 | 4.503% |
 | Standalone assembly, tables and alignment | 50,423 | 12.161% |
 | Unattributed code | 3,580 | 0.863% |
-| **Known assembly including inline assembly** | 69,096 | 16.664% |
+| **Known assembly including inline assembly** | 69,095 | 16.664% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.
@@ -1013,3 +1013,9 @@ The [text attribute loop](../src/runtime/set_video_mode.c) now increments the pa
 The [text initialization](../src/runtime/set_video_mode.c) now shifts the packed
 attribute in C. Three bytes moved from inline assembly to compiler output.
 The ordinary object and marker build confirm the exact 254-byte routine.
+
+## Bitmap rectangle increment
+
+The [bitmap rectangle](../src/runtime/bitmap_row_bytes.c) now increments the
+last column in C. Marker comparison confirms one byte moved to compiler output
+and both complete routines still match.

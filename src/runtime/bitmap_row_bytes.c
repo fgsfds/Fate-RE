@@ -28,7 +28,7 @@ extern short height_in_cx(short height);
 
 /* Include the last column after the height difference is in EAX. */
 extern short include_last_column(short width, long rise);
-#pragma aux include_last_column = "inc ebx" parm [bx] [eax] value [bx] modify exact [ebx];
+#pragma aux include_last_column = "" parm [bx] [eax] value [bx] modify exact [];
 
 long bitmap_rectangle_size(short x1, short y1, short x2, short y2)
 {
@@ -39,7 +39,7 @@ long bitmap_rectangle_size(short x1, short y1, short x2, short y2)
     y1 = y_in_di(y1);
     columns = width_in_bx(labs(long_in_eax(x2) - x1));
     rise = (long)y2 - y1;
-    columns = include_last_column(columns, rise);
+    columns = width_in_bx(include_last_column(columns, rise) + 1);
     rows = height_in_cx(labs(long_in_eax(rise))) + 1;
     width = columns;
     row_bytes = measure_bitmap_row(width);

@@ -1,0 +1,17 @@
+{
+  "symbol": "bitmap_rectangle_size_",
+  "bytes": 63,
+  "previous_inline": 1,
+  "transferred": [
+    31,
+    32
+  ],
+  "inline_bytes": 0,
+  "inline_offsets": [],
+  "before_source_sha256": "bb644b155f76ea2663eef1d468065337e1a90199517fec1a7b64ea02e21a64ee",
+  "source_sha256": "eb42ed42b341f172ad69a6ebb42abc600a57cc0389381ecb666a6aaf6ea7f6a0",
+  "ordinary_object_sha256": "76ace5ea7ed71f02f7c69e3d396c485e0fd0e77a2c99ffad1d1a477b364c815c",
+  "marker_object_sha256": "1a8b719106edf474cf1881d1fcb640aa46a3cd014e1b4e3709cc8af4b316cb2e",
+  "baseline_marker_sha256": "a84599f29fd33fe29ea8e845d04051ee0774e60b390bbd5386325e35d87e18ed",
+  "method": "Watcom 10.5 ordinary and marked objects, exact placed comparison"
+}
