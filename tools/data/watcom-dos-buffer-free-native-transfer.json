@@ -1,0 +1,28 @@
+{
+  "symbol": "free_graphics_dos_buffer_",
+  "bytes": 44,
+  "previous_inline": 14,
+  "inline_bytes": 12,
+  "inline_offsets": [
+    [
+      21,
+      27
+    ],
+    [
+      34,
+      40
+    ]
+  ],
+  "before_sha256": "359510692906c1ca622e9d979b42730bd1d722c8977919166fe8405942fb5d9a",
+  "after_sha256": "228dd90a498fb96c7b91bdff843554f0af19c37c212d51bdbe4c776372dd1ca5",
+  "marker_sha256": "785e272cd0f70e7fdded1fb6b62e812bdaec1be7a969599f18316fbec76e90b8",
+  "transferred_ranges": [
+    [
+      19,
+      21
+    ]
+  ],
+  "after_marker_sha256": "710501e33eaeb301187eb78569d9e1dc17034095f98515353ece51843748c96c",
+  "before_source_sha256": "b35ff5807af55dc53849474ae9a90ae911790937c80829510c17c257d7f34518",
+  "source_sha256": "70f0864e8b8543a07be740e9146c74b8c3dd2383a0b3231a40d2f16350b9563e"
+}

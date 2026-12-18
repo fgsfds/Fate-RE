@@ -1,5 +1,7 @@
 # Unresolved C restoration attempts
 
+Verified the DPMI release selector move against the ordinary and marked objects. Two inline bytes moved to C.
+
 Verified four DOS buffer allocation register-move bytes as native C. A service-number argument variant changed the emitted code and was rejected.
 
 Verified native stream buffer loading and heap backing address calculation. Six inline bytes moved to C. Earlier variants changed register scheduling and were rejected.

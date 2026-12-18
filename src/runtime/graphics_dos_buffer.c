@@ -10,14 +10,26 @@ struct graphics_dos_buffer {
 
 /* Preserve the graphics runtime's DPMI and DOS register setup. */
 extern void dpmi_free_graphics_buffer(unsigned long offset, unsigned short selector);
-#pragma aux dpmi_free_graphics_buffer = "mov ebx,edx" "mov ax,101h" "int 31h" parm [eax] [dx] modify exact [eax ebx ecx edx];
+#pragma aux dpmi_free_graphics_buffer = "mov ax,101h" "int 31h" parm [eax] [dx] modify exact [eax ebx ecx edx];
 extern void dos_free_graphics_buffer(unsigned short segment);
 #pragma aux dos_free_graphics_buffer = "mov ax,25c1h" "int 21h" parm [cx] modify exact [eax ebx ecx edx];
 
+extern unsigned short selector_in_dx(unsigned short);
+#pragma aux selector_in_dx = "" parm [dx] value [dx] modify exact [];
+extern unsigned short selector_to_bx(unsigned short);
+#pragma aux selector_to_bx = "" parm [bx] value [bx] modify exact [];
+extern unsigned long offset_in_eax(unsigned long);
+#pragma aux offset_in_eax = "" parm [eax] value [eax] modify exact [];
+/* Bind the selector to DX and BX before the DPMI interrupt. */
 void free_graphics_dos_buffer(const struct graphics_dos_buffer *buffer)
 {
     if (dos_extender_type == 1)
-        dpmi_free_graphics_buffer(buffer->offset, buffer->selector);
+        {
+        unsigned short selector = selector_in_dx(buffer->selector);
+        unsigned long offset = offset_in_eax(buffer->offset);
+        selector_to_bx(selector);
+        dpmi_free_graphics_buffer(offset, selector);
+    }
     else
         dos_free_graphics_buffer(buffer->segment);
 }
