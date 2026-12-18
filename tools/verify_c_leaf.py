@@ -35604,6 +35604,13 @@ LEAF_CONTEXT_SHA256['presentation_extent_ebx_'] = '0bd13a6cbca03e4c41a425c195d40
 
 # Reuse signed comparison results and pixel-to-byte shifts from verified C.
 RENDER_NATIVE_SLICES = (
+    ('bank_cursor_step_9808b_', 0x9808b, 'bank_cursor_up_128_', 0, 5, 6, "bankcur"),
+    ('bank_cursor_step_980a4_', 0x980a4, 'bank_cursor_down_128_', 0, 5, 6, "bankcur"),
+    ('bank_cursor_step_980ed_', 0x980ed, 'bank_cursor_up_640_', 0, 5, 6, "bankcur"),
+    ('bank_cursor_step_98106_', 0x98106, 'bank_cursor_down_640_', 0, 5, 6, "bankcur"),
+    ('bank_cursor_step_9811f_', 0x9811f, 'bank_cursor_up_800_', 0, 5, 6, "bankcur"),
+    ('bank_cursor_step_98138_', 0x98138, 'bank_cursor_down_800_', 0, 5, 6, "bankcur"),
+    ('bank_cursor_step_98151_', 0x98151, 'bank_cursor_up_1024_', 0, 5, 6, "bankcur"),
     ('graphics_bank_read_98094_', 0x98094, "read_graphics_bank_", 0, 5, 6, "bnkstate"),
     ('graphics_bank_read_980ad_', 0x980ad, "read_graphics_bank_", 0, 5, 6, "bnkstate"),
     ('graphics_bank_read_980c5_', 0x980c5, "read_graphics_bank_", 0, 5, 6, "bnkstate"),

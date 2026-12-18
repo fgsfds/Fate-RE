@@ -185,10 +185,14 @@ select_crtc_35_bank:
 .done:
     ret
 
-%macro BANKED_STEP 5
+%macro BANKED_STEP 6
     db %1.fragment_end - %1
 %1:
+%if %6
+    times 5 db 0 ; C supplies the cursor offset arithmetic.
+%else
     %2 di, strict %5 %3
+%endif
     jnc short .fragment_end
     push eax
     db 0x36 ; SS prefix for the bank read.
@@ -205,13 +209,13 @@ select_crtc_35_bank:
 
     db 3 ; Fragment length for the C-replaced banked callback.
     times 4 db 0 ; Reserved for step_byte_down_100 in graphics_byte_steps.c.
-BANKED_STEP step_banked_up_128, sub, 128, dec, word
-BANKED_STEP step_banked_down_128, add, 128, inc, word
-BANKED_STEP step_banked_left, sub, 1, dec, byte
-BANKED_STEP step_banked_right, add, 1, inc, byte
-BANKED_STEP step_banked_up_640, sub, 640, dec, word
-BANKED_STEP step_banked_down_640, add, 640, inc, word
-BANKED_STEP step_banked_up_800, sub, 800, dec, word
-BANKED_STEP step_banked_down_800, add, 800, inc, word
-BANKED_STEP step_banked_up_1024, sub, 1024, dec, word
-BANKED_STEP step_banked_down_1024, add, 1024, inc, word
+BANKED_STEP step_banked_up_128, sub, 128, dec, word, 1
+BANKED_STEP step_banked_down_128, add, 128, inc, word, 1
+BANKED_STEP step_banked_left, sub, 1, dec, byte, 0
+BANKED_STEP step_banked_right, add, 1, inc, byte, 0
+BANKED_STEP step_banked_up_640, sub, 640, dec, word, 1
+BANKED_STEP step_banked_down_640, add, 640, inc, word, 1
+BANKED_STEP step_banked_up_800, sub, 800, dec, word, 1
+BANKED_STEP step_banked_down_800, add, 800, inc, word, 1
+BANKED_STEP step_banked_up_1024, sub, 1024, dec, word, 1
+BANKED_STEP step_banked_down_1024, add, 1024, inc, word, 0

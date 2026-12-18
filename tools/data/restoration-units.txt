@@ -1247,3 +1247,4 @@ runtime/extend_single_model extsgl
 runtime/floor_exponent_ops flrexp
 runtime/heap_allocator_model heapmod
 runtime/heap_region_fields heapfld
+runtime/graphics_bank_cursor bankcur /4r /s /or /os /bt=dos
