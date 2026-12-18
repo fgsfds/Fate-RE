@@ -36067,3 +36067,14 @@ for _i, _raw in enumerate((0x6992e, 0x6997a, 0x699d6, 0x69a33)):
 LEAF_CONTEXT_FIXUPS['presentation_row_load_b_'] = {3: ('_row_offset', False), 10: ('_source_rows', False)}
 LEAVES['presentation_row_load_b_'] = (0x699c0, 14)
 LEAF_CODE_SLICES['presentation_row_load_b_'] = ('presentation_row_load_b_', 0, 14, 14)
+
+# The row copy paths test the odd byte and count the remaining dwords.
+LEAF_CONTEXT_FIXUPS['presentation_copy_odd_'] = {}
+LEAF_CONTEXT_FIXUPS['presentation_dword_count_'] = {}
+for _kind, _raws, _public, _start, _size in (
+    ('odd', (432436, 432512, 432604, 432697, 432811, 432883, 433155, 433304), 'presentation_copy_odd_', 1, 12),
+    ('dwords', (432442, 432518, 432610, 432703, 432817, 432889, 433161, 433310), 'presentation_dword_count_', 0, 4)):
+    for _i, _raw in enumerate(_raws):
+        _symbol = f'presentation_copy_{_kind}_{_i}_'
+        LEAVES[_symbol] = (_raw, 3)
+        LEAF_CODE_SLICES[_symbol] = (_public, _start, _start + 3, _size)

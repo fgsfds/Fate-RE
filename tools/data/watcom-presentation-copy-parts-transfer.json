@@ -1,0 +1,231 @@
+{
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "source_sha256": "6e53869e29ae28e2c4da73a14bc856896755f24034e68b0db7fc7d05e57ade47",
+  "object_sha256": "1e16348c6c82589f34c0b6aa27073fb829c0a6934167fc5f1698f4089993ba22",
+  "transfers": [
+    {
+      "symbol": "presentation_copy_odd_0_",
+      "raw_offset": 432436,
+      "bytes": 3,
+      "compiler_bytes": 3,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "presentation_copy_odd_",
+      "compiler_slice": [
+        1,
+        4
+      ],
+      "compiler_public_bytes": 12
+    },
+    {
+      "symbol": "presentation_copy_odd_1_",
+      "raw_offset": 432512,
+      "bytes": 3,
+      "compiler_bytes": 3,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "presentation_copy_odd_",
+      "compiler_slice": [
+        1,
+        4
+      ],
+      "compiler_public_bytes": 12
+    },
+    {
+      "symbol": "presentation_copy_odd_2_",
+      "raw_offset": 432604,
+      "bytes": 3,
+      "compiler_bytes": 3,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "presentation_copy_odd_",
+      "compiler_slice": [
+        1,
+        4
+      ],
+      "compiler_public_bytes": 12
+    },
+    {
+      "symbol": "presentation_copy_odd_3_",
+      "raw_offset": 432697,
+      "bytes": 3,
+      "compiler_bytes": 3,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "presentation_copy_odd_",
+      "compiler_slice": [
+        1,
+        4
+      ],
+      "compiler_public_bytes": 12
+    },
+    {
+      "symbol": "presentation_copy_odd_4_",
+      "raw_offset": 432811,
+      "bytes": 3,
+      "compiler_bytes": 3,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "presentation_copy_odd_",
+      "compiler_slice": [
+        1,
+        4
+      ],
+      "compiler_public_bytes": 12
+    },
+    {
+      "symbol": "presentation_copy_odd_5_",
+      "raw_offset": 432883,
+      "bytes": 3,
+      "compiler_bytes": 3,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "presentation_copy_odd_",
+      "compiler_slice": [
+        1,
+        4
+      ],
+      "compiler_public_bytes": 12
+    },
+    {
+      "symbol": "presentation_copy_odd_6_",
+      "raw_offset": 433155,
+      "bytes": 3,
+      "compiler_bytes": 3,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "presentation_copy_odd_",
+      "compiler_slice": [
+        1,
+        4
+      ],
+      "compiler_public_bytes": 12
+    },
+    {
+      "symbol": "presentation_copy_odd_7_",
+      "raw_offset": 433304,
+      "bytes": 3,
+      "compiler_bytes": 3,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "presentation_copy_odd_",
+      "compiler_slice": [
+        1,
+        4
+      ],
+      "compiler_public_bytes": 12
+    },
+    {
+      "symbol": "presentation_copy_dwords_0_",
+      "raw_offset": 432442,
+      "bytes": 3,
+      "compiler_bytes": 3,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "presentation_dword_count_",
+      "compiler_slice": [
+        0,
+        3
+      ],
+      "compiler_public_bytes": 4
+    },
+    {
+      "symbol": "presentation_copy_dwords_1_",
+      "raw_offset": 432518,
+      "bytes": 3,
+      "compiler_bytes": 3,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "presentation_dword_count_",
+      "compiler_slice": [
+        0,
+        3
+      ],
+      "compiler_public_bytes": 4
+    },
+    {
+      "symbol": "presentation_copy_dwords_2_",
+      "raw_offset": 432610,
+      "bytes": 3,
+      "compiler_bytes": 3,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "presentation_dword_count_",
+      "compiler_slice": [
+        0,
+        3
+      ],
+      "compiler_public_bytes": 4
+    },
+    {
+      "symbol": "presentation_copy_dwords_3_",
+      "raw_offset": 432703,
+      "bytes": 3,
+      "compiler_bytes": 3,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "presentation_dword_count_",
+      "compiler_slice": [
+        0,
+        3
+      ],
+      "compiler_public_bytes": 4
+    },
+    {
+      "symbol": "presentation_copy_dwords_4_",
+      "raw_offset": 432817,
+      "bytes": 3,
+      "compiler_bytes": 3,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "presentation_dword_count_",
+      "compiler_slice": [
+        0,
+        3
+      ],
+      "compiler_public_bytes": 4
+    },
+    {
+      "symbol": "presentation_copy_dwords_5_",
+      "raw_offset": 432889,
+      "bytes": 3,
+      "compiler_bytes": 3,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "presentation_dword_count_",
+      "compiler_slice": [
+        0,
+        3
+      ],
+      "compiler_public_bytes": 4
+    },
+    {
+      "symbol": "presentation_copy_dwords_6_",
+      "raw_offset": 433161,
+      "bytes": 3,
+      "compiler_bytes": 3,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "presentation_dword_count_",
+      "compiler_slice": [
+        0,
+        3
+      ],
+      "compiler_public_bytes": 4
+    },
+    {
+      "symbol": "presentation_copy_dwords_7_",
+      "raw_offset": 433310,
+      "bytes": 3,
+      "compiler_bytes": 3,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "presentation_dword_count_",
+      "compiler_slice": [
+        0,
+        3
+      ],
+      "compiler_public_bytes": 4
+    }
+  ]
+}

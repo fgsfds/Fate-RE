@@ -8838,6 +8838,11 @@ for _i in range(4):
 
 OBJECT_NAMES['presentation_row_load_b_'] = 'prowcopy'
 
+
+for _i in range(8):
+    OBJECT_NAMES[f'presentation_copy_odd_{_i}_'] = 'pcpyprt'
+    OBJECT_NAMES[f'presentation_copy_dwords_{_i}_'] = 'pcpyprt'
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

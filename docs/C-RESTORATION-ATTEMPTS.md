@@ -1,5 +1,9 @@
 # Unresolved C restoration attempts
 
+## Presentation copy counts
+
+The compiler emits the low-bit test and logical dword shift. The selected instructions retain the flags consumed by the existing branches. Watcom memcpy intrinsics generated a different repeat prefix and were not adopted.
+
 ## Presentation row copies
 
 Watcom reproduced both indexed address loads with EDX and EBX index variants. The verifier checks both data relocations and the arithmetic instructions at each placement.

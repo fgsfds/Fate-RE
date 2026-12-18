@@ -116,12 +116,12 @@ present_regions_:
     mov ecx, dword [esp + 0x14]
     add ebp, esi
     times 6 db 0 ; C-owned presentation row offsets
-    test cl, 1
+    times 3 db 0 ; C-owned odd byte test
     je short .branch_11a
     movsb
 
 .branch_11a:
-    shr ecx, 2
+    times 3 db 0 ; C-owned dword count
     jae short .branch_121
     movsw
 
@@ -149,12 +149,12 @@ present_regions_:
     mov ecx, dword [esp + 0x14]
     add ebp, esi
     times 6 db 0 ; C-owned presentation row offsets
-    test cl, 1
+    times 3 db 0 ; C-owned odd byte test
     je short .branch_166
     movsb
 
 .branch_166:
-    shr ecx, 2
+    times 3 db 0 ; C-owned dword count
     jae short .branch_16d
     movsw
 
@@ -189,12 +189,12 @@ present_regions_:
     mov ecx, dword [esp + 0x14]
     add ebp, esi
     times 6 db 0 ; C-owned presentation row offsets
-    test cl, 1
+    times 3 db 0 ; C-owned odd byte test
     je short .branch_1c2
     movsb
 
 .branch_1c2:
-    shr ecx, 2
+    times 3 db 0 ; C-owned dword count
     jae short .branch_1c9
     movsw
 
@@ -230,12 +230,12 @@ present_regions_:
     mov ecx, dword [esp + 0x14]
     add ebp, esi
     times 6 db 0 ; C-owned presentation row offsets
-    test cl, 1
+    times 3 db 0 ; C-owned odd byte test
     je short .branch_21f
     movsb
 
 .branch_21f:
-    shr ecx, 2
+    times 3 db 0 ; C-owned dword count
     jae short .branch_226
     movsw
 
@@ -278,12 +278,12 @@ present_regions_:
     add edi, ebp
     sub ecx, esi
     mov esi, ebp
-    test cl, 1
+    times 3 db 0 ; C-owned odd byte test
     je short .branch_291
     movsb
 
 .branch_291:
-    shr ecx, 2
+    times 3 db 0 ; C-owned dword count
     jae short .branch_298
     movsw
 
@@ -308,12 +308,12 @@ present_regions_:
     mov ecx, dword [esp + 0x20]
     add edi, esi
     mov esi, dword [esp + 0x34]
-    test cl, 1
+    times 3 db 0 ; C-owned odd byte test
     je short .branch_2d9
     movsb
 
 .branch_2d9:
-    shr ecx, 2
+    times 3 db 0 ; C-owned dword count
     jae short .branch_2e0
     movsw
 
@@ -402,12 +402,12 @@ present_regions_:
     mov esi, eax
     sub edi, ecx
     mov ebx, dword [esp + 0x20]
-    test cl, 1
+    times 3 db 0 ; C-owned odd byte test
     je short .branch_3e9
     movsb
 
 .branch_3e9:
-    shr ecx, 2
+    times 3 db 0 ; C-owned dword count
     jae short .branch_3f0
     movsw
 
@@ -456,12 +456,12 @@ present_regions_:
     add esi, eax
 
 .branch_478:
-    test cl, 1
+    times 3 db 0 ; C-owned odd byte test
     je short .branch_47e
     movsb
 
 .branch_47e:
-    shr ecx, 2
+    times 3 db 0 ; C-owned dword count
     jae short .branch_485
     movsw
 
