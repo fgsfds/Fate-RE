@@ -1,0 +1,57 @@
+{
+  "symbol": "write_palette_entry_",
+  "bytes": 213,
+  "previous_inline": 95,
+  "transferred": [
+    193,
+    195
+  ],
+  "inline_bytes": 93,
+  "inline_offsets": [
+    [
+      4,
+      40
+    ],
+    [
+      74,
+      84
+    ],
+    [
+      91,
+      98
+    ],
+    [
+      130,
+      137
+    ],
+    [
+      145,
+      151
+    ],
+    [
+      153,
+      156
+    ],
+    [
+      164,
+      168
+    ],
+    [
+      170,
+      173
+    ],
+    [
+      186,
+      193
+    ],
+    [
+      198,
+      208
+    ]
+  ],
+  "before_source_sha256": "931cbf174e39d803c0c6ffd3e097643b8c55bd42c1185bf54cd75d36c27cbf7c",
+  "source_sha256": "8b8e0d6bd4678f3beca130f16f968281c21c039080c8be6ea967db9af7e83fe4",
+  "ordinary_object_sha256": "2f9042c58fd3610f0500ec3a1f9b113fb9f50a595104dbb413733fad53ae1d81",
+  "marker_object_sha256": "6097ef37d210c7c2dbad7c76543dc3144e827cedde4ac4afc48ca0b5a0afa362",
+  "method": "Watcom 10.5 ordinary and marked objects, exact placed comparison"
+}
