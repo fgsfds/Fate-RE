@@ -1,5 +1,7 @@
 # Current C restoration status
 
+[Graphics DOS buffer allocation](../src/runtime/graphics_dos_buffer.c) now passes the paragraph count through compiler-generated register moves. Four inline bytes moved to C, as confirmed by marker comparison.
+
 [Stream formatting](../src/runtime/format_stream.c) now loads the buffer pointer in C, and [heap release](../src/runtime/near_heap_release.c) calculates the backing address in C. Six inline bytes moved to compiler-generated C. The ordinary objects and marker comparisons confirm both transfers.
 
 The [planar capture](../src/runtime/graphics_capture_plane.c) now uses C for source reads, pointer increments and count adjustment. Nine inline bytes moved to compiler-generated C. The [patterned tail](../src/runtime/graphics_pattern_tail.c) adds two more native bytes. Marker comparisons confirm both transfers.
@@ -403,12 +405,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 337,884 | 81.489% |
+| Compiler-generated instructions | 337,888 | 81.490% |
 | Compiler tables and alignment | 2,607 | 0.629% |
-| Inline assembly in C objects | 18,698 | 4.509% |
+| Inline assembly in C objects | 18,694 | 4.509% |
 | Standalone assembly, tables and alignment | 51,870 | 12.510% |
 | Unattributed code | 3,580 | 0.863% |
-| **Known assembly including inline assembly** | 70,568 | 17.019% |
+| **Known assembly including inline assembly** | 70,564 | 17.018% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.

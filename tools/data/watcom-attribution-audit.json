@@ -4,9 +4,9 @@
   "report_sha256": "0c3e3bda5f3dd4e0c3e869565ab9adc277b9871277cecd40e2b5dbe38b10542d",
   "method": "Watcom 10.5 marker comparison with a distinct-end retry. Reviewed byte-identical transfers cover format conversion, rendering spans and DAC register setup. Unresolved routines remain unattributed.",
   "code_bytes": 414639,
-  "compiler_instructions": 337535,
+  "compiler_instructions": 337539,
   "compiler_tables_and_alignment": 2607,
-  "inline_assembly": 18698,
+  "inline_assembly": 18694,
   "standalone_assembly": 52219,
   "unattributed": 3580,
   "measured_routines": 14656,
@@ -83,6 +83,11 @@
       "source": "src/runtime/near_heap_release.c",
       "evidence": "tools/data/watcom-heap-backing-native-transfer.json",
       "sha256": "2562384424a7ab90b206be3dba03473a4ddf62bfc793a4e4c1886202ec036b0f"
+    },
+    {
+      "source": "src/runtime/graphics_dos_buffer.c",
+      "evidence": "tools/data/watcom-dos-buffer-native-transfer.json",
+      "sha256": "2f485a7433bd11f22895ca301007c2f06cfd9abf4195bfe065a6967703c50aa5"
     }
   ],
   "standalone_transfers": [

@@ -24,10 +24,10 @@ void free_graphics_dos_buffer(const struct graphics_dos_buffer *buffer)
 
 /* The DPMI allocator combines the real-mode segment and selector. */
 extern unsigned long dpmi_allocate_paragraphs(int paragraphs);
-#pragma aux dpmi_allocate_paragraphs = "mov ebx,eax" "mov ax,100h" "int 31h" "jnc dpmi_packed" "sub ax,ax" "sub dx,dx" "dpmi_packed:" "shl eax,16" "mov ax,dx" parm [eax] value [eax] modify exact [eax ebx edx];
+#pragma aux dpmi_allocate_paragraphs = "mov ax,100h" "int 31h" "jnc dpmi_packed" "sub ax,ax" "sub dx,dx" "dpmi_packed:" "shl eax,16" "mov ax,dx" parm [ebx] value [eax] modify exact [eax ebx edx];
 
 extern unsigned short dos_allocate_paragraphs(int paragraphs);
-#pragma aux dos_allocate_paragraphs = "mov ebx,eax" "mov ax,25c0h" "int 21h" "jnc dos_segment" "sub ax,ax" "dos_segment:" parm [eax] value [ax] modify exact [eax ebx];
+#pragma aux dos_allocate_paragraphs = "mov ax,25c0h" "int 21h" "jnc dos_segment" "sub ax,ax" "dos_segment:" parm [ebx] value [ax] modify exact [eax ebx];
 
 extern unsigned long packed_in_edx(unsigned long value);
 #pragma aux packed_in_edx = "" parm [edx] value [edx] modify exact [];

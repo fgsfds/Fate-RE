@@ -1,5 +1,7 @@
 # Unresolved C restoration attempts
 
+Verified four DOS buffer allocation register-move bytes as native C. A service-number argument variant changed the emitted code and was rejected.
+
 Verified native stream buffer loading and heap backing address calculation. Six inline bytes moved to C. Earlier variants changed register scheduling and were rejected.
 
 Compared nine planar count and read bytes and two patterned-tail mask bytes against ordinary and marked Watcom objects. The alternate direct count expression produced LEA and was rejected.
