@@ -96,7 +96,7 @@
     },
     "toggle_graphics_cursor_line_": {
       "source": "src/runtime/graphics_clip_helpers.c",
-      "source_sha256": "22f4855f4ed5d6ffe14d436fe15b123eb1bb6aa32db5e872628d33d694eb9464",
+      "source_sha256": "ab53de91ddbefc64fa871ada1053b7fa120d6ea24b6f37996d28b2d335e5cd99",
       "public_sha256": "5b8d81cd493fbd4b6eae7e41accb118bc8af48c10628d670ff1582b093ce9bc5",
       "inline_ranges": [
         [
@@ -115,7 +115,7 @@
     },
     "clear_graphics_region_": {
       "source": "src/runtime/graphics_clip_helpers.c",
-      "source_sha256": "22f4855f4ed5d6ffe14d436fe15b123eb1bb6aa32db5e872628d33d694eb9464",
+      "source_sha256": "ab53de91ddbefc64fa871ada1053b7fa120d6ea24b6f37996d28b2d335e5cd99",
       "public_sha256": "92929cd3552bf93b7a2a5dde5234d4b82c904a5ad4688f729bac3b51306f135f",
       "inline_ranges": []
     },
