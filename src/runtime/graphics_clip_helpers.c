@@ -343,8 +343,8 @@ extern unsigned long clip_rise_in_eax(unsigned long value);
 #pragma aux clip_rise_in_eax = "" parm [eax] value [eax] modify exact [];
 extern int divisor_distance(void);
 #pragma aux divisor_distance = value [ebx] modify exact [];
-extern int divide_intersection_offset(int offset);
-#pragma aux divide_intersection_offset = "cdq" "add ecx,ecx" "idiv ecx" parm [eax] value [eax] modify exact [eax ecx edx];
+extern int divisor_distance_in_ecx(void);
+#pragma aux divisor_distance_in_ecx = value [ecx] modify exact [];
 extern int intersection_result_in_ebx(int offset);
 #pragma aux intersection_result_in_ebx = "" parm [ebx] value [ebx] modify exact [];
 extern int abs(int);
@@ -371,7 +371,7 @@ void intersect_clip_edge(short *x, short *y, int other_x, int other_y, int edge)
         rounded += divisor_distance();
     else
         rounded -= divisor_distance();
-    rounded = intersection_result_in_ebx(divide_intersection_offset(rounded));
+    rounded = intersection_result_in_ebx(rounded / (divisor_distance_in_ecx() * 2));
     result_y = *bound_clip_y() + rounded;
     *bound_clip_y() = (short)clip_store_in_eax(result_y);
     *bound_clip_x() = (short)clip_store_in_eax(edge);
