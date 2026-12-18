@@ -1,5 +1,7 @@
 # Unresolved C restoration attempts
 
+Verified native stream buffer loading and heap backing address calculation. Six inline bytes moved to C. Earlier variants changed register scheduling and were rejected.
+
 Compared nine planar count and read bytes and two patterned-tail mask bytes against ordinary and marked Watcom objects. The alternate direct count expression produced LEA and was rejected.
 
 Matched two graphics register constants against the compiled text font setup. Ten bytes moved from standalone assembly.

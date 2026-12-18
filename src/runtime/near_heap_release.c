@@ -23,18 +23,18 @@ extern void save_heap_registers(void);
 extern void return_if_no_heap(void);
 #pragma aux return_if_no_heap = "test edx,edx" "je heap_release_restore" modify exact [];
 extern void skip_nonempty_heap(void);
-#pragma aux skip_nonempty_heap = "cmp eax,ebx" "db 75h, 38h" /* marker-rel8 +4,+5 */ modify exact [];
+#pragma aux skip_nonempty_heap = "cmp eax,ebx" "db 75h, 38h" /* marker-rel8 +3,+4 */ modify exact [];
 extern void select_backing_kind(void);
 #pragma aux select_backing_kind = "test ecx,ecx" "db 75h, 12h" /* marker-rel8 +1,+2 */ modify exact [];
 
 /* Keep the interrupt and hardware carry/selector handling at the ABI boundary. */
 extern void dpmi_release(void);
-#pragma aux dpmi_release = "mov ah,5" "mov al,2" "int 31h" "db 0ebh, 0c2h" /* marker-rel8 -4,-4 */ modify exact [eax];
+#pragma aux dpmi_release = "mov ah,5" "mov al,2" "int 31h" "db 0ebh, 0c2h" /* marker-rel8 -3,-3 */ modify exact [eax];
 extern void dos_release(void);
 #pragma aux dos_release = "push es" "mov es,ax" "mov ah,49h" "int 21h" \
-    "rcl eax,1" "ror eax,1" "pop es" "db 0ebh, 0b2h" /* marker-rel8 -5,-5 */ modify exact [eax];
+    "rcl eax,1" "ror eax,1" "pop es" "db 0ebh, 0b2h" /* marker-rel8 -4,-4 */ modify exact [eax];
 extern void next_heap_iteration(void);
-#pragma aux next_heap_iteration = "db 0ebh, 0adh" /* marker-rel8 -6,-6 */ modify exact [];
+#pragma aux next_heap_iteration = "db 0ebh, 0adh" /* marker-rel8 -5,-5 */ modify exact [];
 extern void in_heap_edx(NearHeap *);
 #pragma aux in_heap_edx = parm [edx] modify exact [];
 extern NearHeap *heap_edx(void);
@@ -57,8 +57,9 @@ extern unsigned long from_ecx(void);
 #pragma aux from_ecx = value [ecx] modify exact [];
 extern void in_ebx(unsigned long);
 #pragma aux in_ebx = parm [ebx] modify exact [];
-extern void select_heap_backing(void);
-#pragma aux select_heap_backing = "lea ebx,[edx-8]" modify exact [ebx];
+/* Keep the frame pointer calculation ahead of the next EAX assignment. */
+extern void backing_in_ebx(unsigned long);
+#pragma aux backing_in_ebx = "" parm [ebx] modify exact [eax];
 extern const HeapBacking *heap_backing(void);
 #pragma aux heap_backing = value [ebx] modify exact [];
 extern void in_tag_ptr(const unsigned long *);
@@ -83,7 +84,7 @@ void release_empty_heaps(void)
     in_ebx(heap_edx()->size);
     in_eax(from_eax() + 44UL);
     skip_nonempty_heap();
-    select_heap_backing();
+    backing_in_ebx((unsigned long)((char *)heap_edx() - sizeof(HeapBacking)));
     in_heap_eax(heap_edx());
     in_heap_ecx(heap_edx()->next);
     unlink_near_heap(heap_eax());

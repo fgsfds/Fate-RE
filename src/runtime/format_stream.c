@@ -25,8 +25,10 @@ extern void stream_in_esi(FormatStream *);
 #pragma aux stream_in_esi = parm [esi] modify exact [];
 extern unsigned char begin_stream_format(FormatStream *);
 #pragma aux begin_stream_format = "mov ebp,[eax+0ch]" \
-    "mov ah,[eax+0ch]" "mov ecx,[esi+8]" \
+    "mov ah,[eax+0ch]" \
     parm [eax] value [ah] modify exact [eax ecx esi];
+extern char *buffer_in_ecx(char *);
+#pragma aux buffer_in_ecx = "" parm [ecx] value [ecx] modify exact [];
 extern void mask_saved_flags(void);
 #pragma aux mask_saved_flags = "and ebp,30h" modify exact [];
 extern FormatStream *active_stream(void);
@@ -98,6 +100,7 @@ int write_stream_format(FormatStream *stream, const char *format, void *args)
     reserve_stream_frame();
     stream_in_esi(stream);
     mode_in_ah(begin_stream_format(stream));
+    buffer_in_ecx(active_stream()->buffer);
     mode_in_ah(mode_from_ah() & 0xcf);
     mask_saved_flags();
     active_stream()->flags.bytes.status = mode_from_ah();

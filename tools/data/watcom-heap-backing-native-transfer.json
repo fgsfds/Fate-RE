@@ -1,0 +1,48 @@
+{
+  "symbol": "release_empty_heaps_",
+  "bytes": 94,
+  "previous_inline": 48,
+  "inline_bytes": 45,
+  "inline_offsets": [
+    [
+      0,
+      5
+    ],
+    [
+      11,
+      19
+    ],
+    [
+      29,
+      33
+    ],
+    [
+      51,
+      55
+    ],
+    [
+      65,
+      73
+    ],
+    [
+      75,
+      89
+    ],
+    [
+      92,
+      94
+    ]
+  ],
+  "before_sha256": "d3f0a38a45ca0206ee1a8a2137aa193f3346e7b82a49074dbff63cb1ec9b2a28",
+  "after_sha256": "63b5ba0d443819855f45a1f374fa86f2b204228d1272f585fad22f58c18a0117",
+  "marker_sha256": "afd4846609225444f908ba1acf9207040f2bb8ad0c0463f51cdaafd0b6658db4",
+  "transferred_ranges": [
+    [
+      33,
+      36
+    ]
+  ],
+  "after_marker_sha256": "64104e99f138945f64bf9890369a1efd0d2215d8f884a9ac3f92dc72128f2abc",
+  "before_source_sha256": "7df2c604c4255cb78a433044896e71f1fe0b2b803d9f9a3c729f5d63dda9e897",
+  "source_sha256": "5e04a351ef4894dcf875a4af468cced3b72483cf350223bb3b3afeff94ffbb91"
+}
