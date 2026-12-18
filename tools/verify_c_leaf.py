@@ -33877,6 +33877,12 @@ LEAF_CONTEXT_FIXUPS['apply_open_access_frame_'] = {}
 LEAVES['apply_open_access_frame_'] = (0x86af4, 41)
 LEAF_CODE_SLICES['apply_open_access_frame_'] = ('apply_open_access_frame_', 0, 41, 41)
 
+# Full translation-mode selection, including the default-mode reference.
+LEAF_CONTEXT_SHA256['select_dos_translation_'] = '9cbfdcc3f1bd6a0f42e587c58005ac13cc25003b480dc0e6d2b44c14c313948d'
+LEAF_CONTEXT_FIXUPS['select_dos_translation_'] = {14: ('_default_translation_mode', False)}
+LEAVES['open_translation_frame_'] = (0x86b25, 26)
+LEAF_CODE_SLICES['open_translation_frame_'] = ('select_dos_translation_', 0, 26, 26)
+
 if __name__ == '__main__':
     _cli_main()
 
@@ -33994,8 +34000,6 @@ LEAVES['write_append_seek_'] = (0x880db, 22)
 LEAF_CODE_SLICES['write_append_seek_'] = ('write_stream_descriptor_', 0x1d, 0x33, 124)
 LEAVES['read_mode_error_'] = (0x86c12, 15)
 LEAF_CODE_SLICES['read_mode_error_'] = ('close_descriptor_', 0x20, 0x2f, 50)
-LEAVES['sopen_default_mode_'] = (0x86b31, 12)
-LEAF_CODE_SLICES['sopen_default_mode_'] = ('__open_flags_', 0x85, 0x91, 180)
 for _name, _raw, _end in (('write_chunk_flush_', 0x881a8, 0x55), ('write_full_flush_', 0x88202, 0x55), ('write_tail_flush_', 0x88234, 0x53)):
     LEAVES[_name] = (_raw, _end - 0x4b)
     LEAF_CODE_SLICES[_name] = ('write_stream_descriptor_', 0x4b, _end, 124)
@@ -34148,8 +34152,6 @@ for _name, _raw, _start, _end in (
 
 DATA_OFFSETS['_default_translation_mode'] = 0x1445d
 for _name, _raw, _start, _end in (
-    ('translation_test_', 0x86b25, 0, 12),
-    ('translation_copy_', 0x86b3d, 24, 26),
 ):
     LEAVES[_name] = (_raw, _end - _start)
     LEAF_CODE_SLICES[_name] = ('select_dos_translation_', _start, _end, 26)

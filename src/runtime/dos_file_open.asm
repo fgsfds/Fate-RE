@@ -162,18 +162,7 @@ sopen_:
     mov eax, edx
     mov bl, byte [esp + 0x29]
     or al, 0x40
-    test bl, 3
-    je short .branch_61531
-    test bl, 2
-    je short .store_handle_mode
-    jmp short .use_binary_mode
-
-.branch_61531:
-    cmp dword [default_file_mode], 0x200
-    jne short .store_handle_mode
-
-.use_binary_mode:
-    mov edx, eax
+    times 26 db 0 ; C-owned translation-mode selection
 
 .store_handle_mode:
     mov eax, edi
