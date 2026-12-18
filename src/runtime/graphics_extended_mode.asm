@@ -32,7 +32,7 @@ set_extended_graphics_mode:
     times 3 db 0 ; C supplies the register operation.
     jmp dword cs:[eax*4 + extended_mode_table - 0x10000]
 .query_vbe_window:
-    mov eax, 0x100
+    times 5 db 0 ; C supplies the register constant.
     lea edx, [ebp - 0xc]
     call allocate_graphics_dos_buffer
     times 3 db 0 ; C supplies the register operation.

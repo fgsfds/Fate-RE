@@ -325,7 +325,7 @@ probe_video_adapter:
     mov eax, 0xc
     jmp near .done
 .query_vbe:
-    mov eax, 0x100
+    times 5 db 0 ; C supplies the register constant.
     lea edx, [ebp - 0x20]
     call allocate_graphics_dos_buffer
     times 3 db 0 ; C supplies the register operation.

@@ -241,6 +241,8 @@ def instructions(row, markers):
             'graphics_local_load_9859e_': (),
             'graphics_local_load_95144_': (),
             'graphics_local_load_95186_': (),
+            'graphics_constant_987f2_': (),
+            'graphics_constant_95d95_': (),
             'scroll_frame_setup_': (),
             'scroll_text_count_test_': (),
             'scroll_graphics_count_test_': (),

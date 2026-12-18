@@ -1,5 +1,7 @@
 # Current C restoration status
 
+The [text font setup](../src/runtime/set_standard_text_rows.c) now supplies two matching register constants in graphics mode setup and adapter probing. Ten bytes moved from standalone assembly to C.
+
 The [span drawing code](../src/runtime/graphics_span.c) now supplies three signed local loads in the adapter probe and character renderer. Twelve bytes moved from standalone assembly to C.
 
 The [graphics line setup](../src/runtime/graphics_line_setup.c) now supplies the frame setup and destination move in the text scroll path. Six bytes moved from standalone assembly to C.
@@ -397,12 +399,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 337,857 | 81.482% |
+| Compiler-generated instructions | 337,867 | 81.485% |
 | Compiler tables and alignment | 2,607 | 0.629% |
 | Inline assembly in C objects | 18,715 | 4.514% |
-| Standalone assembly, tables and alignment | 51,880 | 12.512% |
+| Standalone assembly, tables and alignment | 51,870 | 12.510% |
 | Unattributed code | 3,580 | 0.863% |
-| **Known assembly including inline assembly** | 70,595 | 17.026% |
+| **Known assembly including inline assembly** | 70,585 | 17.023% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.

@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 14858,
-  "unique_code_bytes": 362759,
+  "routines": 14860,
+  "unique_code_bytes": 362769,
   "le_pointers": 20908,
   "non_routine_code_spans": [
     {
@@ -142641,6 +142641,16 @@
       "le_pointers": 0
     },
     {
+      "symbol": "graphics_constant_95d95_",
+      "object": "stdrows.obj",
+      "object_sha256": "dddc76c4546500b436857f1775c3aa60fa70a5906a6e857388d9e461ca1fb060",
+      "sha256": "19d6f86c5a4960f0578c060fcc7f59d55e6ae865c4fdfc99f06c8bf0f84364a8",
+      "raw_offset": "0x95d95",
+      "loaded_address": "0x70795",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
       "symbol": "native_register_95da2_",
       "object": "gclipwr.obj",
       "object_sha256": "66659146e1eab1256785e5fa99361ac40c4eeddb082de677fd967b0bfb6e3748",
@@ -147038,6 +147048,16 @@
       "raw_offset": "0x987d4",
       "loaded_address": "0x731d4",
       "bytes": 8,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "graphics_constant_987f2_",
+      "object": "stdrows.obj",
+      "object_sha256": "dddc76c4546500b436857f1775c3aa60fa70a5906a6e857388d9e461ca1fb060",
+      "sha256": "19d6f86c5a4960f0578c060fcc7f59d55e6ae865c4fdfc99f06c8bf0f84364a8",
+      "raw_offset": "0x987f2",
+      "loaded_address": "0x731f2",
+      "bytes": 5,
       "le_pointers": 0
     },
     {
