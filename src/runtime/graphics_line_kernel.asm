@@ -101,10 +101,7 @@ execute_graphics_line_kernel:
     times 18 db 0 ; C graphics_line_fmemcpy_slice_
     pop es
     pop ds
-    mov byte [ebx], 0x81
-    inc ebx
-    mov byte [ebx], 0xee
-    inc ebx
+    times 8 db 0 ; C emits the ee line prefix.
     movsx eax, word [ebp + 0x1c]
     mov dword [ebx], eax
     times 3 db 0 ; C supplies the graphics offset operation.
@@ -114,10 +111,7 @@ execute_graphics_line_kernel:
     sub al, bl
     times 2 db 0 ; C supplies the graphics byte operation.
     times 3 db 0 ; C appends the computed byte.
-    mov byte [ebx], 0x81
-    inc ebx
-    mov byte [ebx], 0xc6
-    inc ebx
+    times 8 db 0 ; C emits the c6 line prefix.
     movsx eax, word [ebp + 0x18]
     mov edx, ds
     mov dword [ebx], eax

@@ -1,5 +1,9 @@
 # Unresolved C restoration attempts
 
+## Line arithmetic opcode prefixes
+
+A Watcom sweep of six distinct inputs produced four code outputs. Post-increment stores matched both opcode prefixes. Indexed and volatile variants changed the instruction sequence. The accepted prefixes are verified in the linked image.
+
 ## Graphics byte appends
 
 A 12-variant Watcom probe produced one code output for a byte append. The compiler emitted the required store and increment. A broader search initially used the wrong source-path prefix and returned no ranges. Correcting the prefix exposed two additional matching argument sequences.

@@ -214,6 +214,8 @@ def instructions(row, markers):
             'drawmasks_copybuf_source_setup_': (),
             'held_sprite_entry_type_cursor_gate': (),
             'cga_two_bit_mask_rotate_': ((0, 7),),
+            'line_sub_prefix_': (),
+            'line_add_prefix_': (),
             **{f'line_append_byte_{i}_': () for i in range(3)},
             'emit_line_opcodes_slice_': (),
             'graphics_span_load_screen_': ((0, 6),),
