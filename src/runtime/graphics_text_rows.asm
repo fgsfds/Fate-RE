@@ -59,7 +59,7 @@ configure_text_rows_in_text_mode:
     jbe short .check_vga_rows
     jmp near .unsupported_adapter
 .check_class_4:
-    cmp dx, 4
+    times 4 db 0 ; C supplies the register comparison.
     je near .check_other_rows
     jmp near .unsupported_adapter
 .check_vga_rows:

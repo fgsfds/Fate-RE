@@ -32,7 +32,7 @@ clip_graphics_line:
     mov byte [ebp - 8], al
 .compare_outcodes:
     movzx edx, byte [ebp - 4]
-    movzx eax, byte [ebp - 8]
+    times 4 db 0 ; C supplies the second outcode load.
     test edx, eax
     jne near .result
     mov al, byte [ebp - 4]

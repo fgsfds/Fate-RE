@@ -35605,7 +35605,17 @@ LEAF_CONTEXT_SHA256['presentation_extent_edx_'] = '0575e64b74c8411bce734a7a02696
 LEAF_CONTEXT_SHA256['presentation_extent_ebx_'] = '0bd13a6cbca03e4c41a425c195d4057559287cb8a98601e60a2576574b7798ae'
 
 # Reuse signed comparison results and pixel-to-byte shifts from verified C.
+LEAF_CONTEXT_SHA256['clip_axis_aligned_line_'] = '6f292820eeb1f4db4d55286d37b1f39a31e1f6d8e230017531ec7218faf92f86'
+LEAF_CONTEXT_SHA256['set_drawing_action_'] = 'ae18bf4ac47ff5d387d0b2108363740382db72073eca5c4084276ee0e7587df9'
+LEAF_CONTEXT_SHA256['dispatch_device_line_prefix_'] = '955cf730ced91f4e792b38ffcfab09b8d9b56b9645d745aec436167acc3e3fdb'
 RENDER_NATIVE_SLICES = (
+    ('line_byte_load_a_', 626619, 'reconstruct_graphics_line_clip_', 322, 327, 333, 'gfxclip'),
+    ('line_byte_load_b_', 626626, 'clip_axis_aligned_line_', 115, 120, 130, 'gfxclip'),
+    ('line_byte_load_c_', 626729, 'reconstruct_graphics_line_clip_', 50, 54, 333, 'gfxclip'),
+    ('line_byte_load_d_', 626802, 'clip_axis_aligned_line_', 39, 43, 130, 'gfxclip'),
+    ('clip_second_outcode_load_', 626075, 'clip_axis_aligned_line_', 39, 43, 130, 'gfxclip'),
+    ('text_adapter_compare_', 615825, 'set_drawing_action_', 22, 26, 81, 'gfxclip'),
+    ('line_signed_argument_load_', 626970, 'dispatch_device_line_prefix_', 136, 140, 184, 'gfxlpre'),
     ('glyph_height_comparison_', 0x95045, 'draw_text_character_', 153, 157, 558, 'txtchr'),
     ('glyph_position_load_', 0x95112, 'draw_text_character_', 302, 306, 558, 'txtchr'),
     ('scroll_text_direction_', 0x94c59, 'scroll_clear_bounds_', 0, 4, 51, 'txtscrl'),

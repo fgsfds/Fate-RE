@@ -24,9 +24,9 @@ execute_graphics_line_kernel:
     mov al, byte [eax - 1]
     movzx dx, byte [ebp - 0xc]
     mov byte [ebp - 8], al
-    movzx ax, byte [ebp - 4]
+    times 5 db 0 ; C supplies the byte load.
     add edx, eax
-    movzx ax, byte [ebp - 8]
+    times 5 db 0 ; C supplies the byte load.
     add eax, edx
     add eax, strict dword 0x1c
     and al, 0xfc
@@ -57,7 +57,7 @@ execute_graphics_line_kernel:
     mov al, byte [ebp - 4]
     times 3 db 0 ; C appends the computed byte.
 .copy_plot_fragment:
-    movzx eax, byte [ebp - 4]
+    times 4 db 0 ; C supplies the byte load.
     mov edx, ds
     mov dword [ebp - 0x20], eax
     mov eax, ebx
@@ -83,7 +83,7 @@ execute_graphics_line_kernel:
     add al, 0x10
     mov edx, ds
     mov byte [ebx], al
-    movzx eax, byte [ebp - 8]
+    times 4 db 0 ; C supplies the byte load.
     inc ebx
     mov dword [ebp - 0x20], eax
     mov eax, ebx
@@ -135,7 +135,7 @@ execute_graphics_line_kernel:
     pop ds
     mov al, byte [ebp - 0x28]
     movsx esi, word [ebp + 0x18]
-    movsx ecx, word [ebp + 0x14]
+    times 4 db 0 ; C supplies the signed argument load.
     mov byte [ebx], 0xeb
     inc ebx
     mov edi, dword [ebp - 0x1c]
