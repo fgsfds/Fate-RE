@@ -1,5 +1,9 @@
 # Unresolved C restoration attempts
 
+## Presentation byte widening
+
+A register-bound unsigned mask reproduces the six-byte EDX widening instruction. The existing byte flag loads retain their own relocation checks.
+
 ## Presentation queue flag loads
 
 Watcom reproduced the indexed byte load with the original register allocation. The byte return type also reproduces the high and low masks. Subsequent branches remain in assembly. The verifier checks the DATA relocation at each placement.

@@ -8850,6 +8850,9 @@ for _i in range(4):
 for _i in range(5):
     OBJECT_NAMES[f'presentation_queue_flag_{_i}_'] = 'pqflags'
 
+for _i in range(5):
+    OBJECT_NAMES[f'presentation_byte_value_{_i}_'] = 'pbyteval'
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

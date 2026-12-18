@@ -36096,3 +36096,11 @@ for _i, _raw in enumerate((0x70b5f, 0x70b74, 0x70f6f, 0x70f80, 0x7101b)):
     LEAVES[_symbol] = (_raw, 9)
     _public = 'presentation_high_flag_' if _i in (0, 2) else 'presentation_low_flag_'
     LEAF_CODE_SLICES[_symbol] = (_public, 0, 9, 10)
+
+
+LEAF_CONTEXT_FIXUPS['presentation_byte_value_'] = {}
+for _i, _raw in enumerate((0x70b68, 0x70b83, 0x70f78, 0x70f89, 0x71024)):
+    _symbol = f'presentation_byte_value_{_i}_'
+    LEAVES[_symbol] = (_raw, 6)
+    LEAF_CODE_SLICES[_symbol] = ('presentation_byte_value_', 0, 6, 7)
+

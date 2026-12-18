@@ -1270,3 +1270,5 @@ engine/presentation_copy_parts pcpyprt
 engine/presentation_queue_offset pqoffset
 
 engine/presentation_queue_flag pqflags
+
+engine/presentation_byte_value pbyteval
