@@ -133,8 +133,33 @@ def read_attribution_audit():
                 or transfer['inline_bytes'] != transfer['previous_inline'] - (end - start)
                 or transfer['inline_offsets'] != expected
                 or transfer['before_source_sha256'] != previous['source_sha256']
-                or not text_sha_matches((ROOT / 'src/runtime/set_video_mode.c').read_bytes(), transfer['source_sha256'])):
+                or ('text_shift_transfer_sha256' not in audit
+                    and not text_sha_matches((ROOT / 'src/runtime/set_video_mode.c').read_bytes(), transfer['source_sha256']))):
             raise ValueError('Invalid text initialization transfer evidence')
+    if 'text_shift_transfer_sha256' in audit:
+        evidence = (ROOT / 'tools/data/watcom-text-shift-transfer.json').read_bytes()
+        if not text_sha_matches(evidence, audit['text_shift_transfer_sha256']):
+            raise ValueError('Text shift evidence digest differs')
+        transfer = json.loads(evidence)
+        previous = json.loads((ROOT / 'tools/data/watcom-text-start-transfer.json').read_bytes())
+        start, end = transfer['transferred']
+        expected = []
+        for lo, hi in previous['inline_offsets']:
+            if hi <= start or lo >= end:
+                expected.append([lo, hi])
+            else:
+                if lo < start:
+                    expected.append([lo, start])
+                if end < hi:
+                    expected.append([end, hi])
+        if (transfer['symbol'] != previous['symbol'] or transfer['bytes'] != previous['bytes']
+                or not any(lo <= start < end <= hi for lo, hi in previous['inline_offsets'])
+                or transfer['previous_inline'] != previous['inline_bytes']
+                or transfer['inline_bytes'] != transfer['previous_inline'] - (end - start)
+                or transfer['inline_offsets'] != expected
+                or transfer['before_source_sha256'] != previous['source_sha256']
+                or not text_sha_matches((ROOT / 'src/runtime/set_video_mode.c').read_bytes(), transfer['source_sha256'])):
+            raise ValueError('Invalid text shift transfer evidence')
     if 'render_native_evidence_sha256' in audit:
         evidence = (ROOT / 'tools/data/render-native-attribution.json').read_bytes()
         if not text_sha_matches(evidence, audit['render_native_evidence_sha256']):

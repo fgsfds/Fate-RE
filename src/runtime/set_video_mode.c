@@ -451,7 +451,7 @@ extern void set_text_dx(unsigned long);
 extern void set_initial_text_attribute(int);
 #pragma aux set_initial_text_attribute = "" parm [edi] modify exact [];
 extern void first_text_attribute(void);
-#pragma aux first_text_attribute = "push bp" "int 10h" "pop bp" "shl edi,8" modify exact [eax ebx ecx edx esi edi];
+#pragma aux first_text_attribute = "push bp" "int 10h" "pop bp" modify exact [eax ebx ecx edx esi edi];
 extern int text_attribute_service(int index, unsigned long dx, unsigned long cx,
                                   unsigned long attribute, unsigned long ax);
 #pragma aux text_attribute_service = "push bp" "int 10h" "pop bp" parm [esi] [edx] [ecx] [ebx] [eax] value [esi] modify exact [eax ebx ecx edx];
@@ -480,6 +480,7 @@ void reset_text_display(void)
     /* Copy the zero index to the packed attribute register. */
     set_initial_text_attribute(current_text_index());
     first_text_attribute();
+    set_initial_text_attribute(current_text_attribute() << 8);
     {
         int index;
         do {
