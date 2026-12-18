@@ -7928,8 +7928,14 @@ for _symbol, _raw, _public, _lo, _hi, _size, _object in RENDER_NATIVE_SLICES:
     _row = next(row for row in ROUTINES if row[3] <= _address and _address + _hi - _lo <= row[3] + row[4])
     if _address == _row[3]:
         SPLIT_ENTRY_POINTS[_row[0]] = _address
+    _relocations = {}
+    if _public == 'select_crtc_bank_' and _lo in (2, 20):
+        _field = _address - _row[3] + (2 if _lo == 2 else 1)
+        _relocations[_field] = 0x309249
+    elif _public in ('read_bank_shift_', 'bank_shift_is_sixteen_'):
+        _relocations[_address - _row[3] + 2] = 0x309248
     _split_assembly_c_slices(_row[0], ((_address - _row[3], _address + _hi - _lo - _row[3]),),
-                             f'render_native_{_raw:x}')
+                             f'render_native_{_raw:x}', _relocations)
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

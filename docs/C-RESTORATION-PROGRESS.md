@@ -1,5 +1,15 @@
 # Current C restoration status
 
+Bank-shift reads and comparisons in four selectors now use compiled C helpers.
+These placements remove another 26 standalone assembly bytes.
+
+Ten additional graphics bank selectors share the compiled bank-state
+comparison and store. Together with the controller selector, these placements
+remove 141 standalone assembly bytes.
+
+The graphics controller bank selector now shares the CRTC selector's compiled
+bank-state comparison and store. Eleven bytes moved out of standalone assembly.
+
 The graphics line buffer now reuses the compiler-generated row alignment from
 [graphics row movement](../src/runtime/graphics_move_rows.c). The adapter probe
 also reuses two register clears, removing nine standalone bytes in total.
@@ -315,12 +325,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 336,785 | 81.224% |
+| Compiler-generated instructions | 336,932 | 81.259% |
 | Compiler tables and alignment | 2,607 | 0.629% |
 | Inline assembly in C objects | 18,739 | 4.519% |
-| Standalone assembly, tables and alignment | 52,928 | 12.765% |
+| Standalone assembly, tables and alignment | 52,781 | 12.729% |
 | Unattributed code | 3,580 | 0.863% |
-| **Known assembly including inline assembly** | 71,667 | 17.284% |
+| **Known assembly including inline assembly** | 71,520 | 17.249% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.

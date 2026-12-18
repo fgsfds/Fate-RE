@@ -7,9 +7,11 @@ current_bank equ 0x289249
 select_bank equ 0x2891e8
 
 select_indexed_b2_bank:
-    cmp al, byte ss:[current_bank]
+    db 0x36 ; SS prefix for the bank state.
+    times 6 db 0 ; C supplies the bank access.
     je short .done
-    mov byte ss:[current_bank], al
+    db 0x36 ; SS prefix for the bank state.
+    times 5 db 0 ; C supplies the bank access.
     db 0x8a, 0xe0 ; mov ah, al, register-destination encoding.
     cli
     push edx
@@ -30,9 +32,11 @@ select_indexed_b2_bank:
     ret
 
 select_segment_bank_3cd_shift3:
-    cmp al, byte ss:[current_bank]
+    db 0x36 ; SS prefix for the bank state.
+    times 6 db 0 ; C supplies the bank access.
     je short .done
-    mov byte ss:[current_bank], al
+    db 0x36 ; SS prefix for the bank state.
+    times 5 db 0 ; C supplies the bank access.
     db 0x8a, 0xe0 ; mov ah, al, register-destination encoding.
     shl ah, 1
     shl ah, 1
@@ -47,9 +51,11 @@ select_segment_bank_3cd_shift3:
     ret
 
 select_segment_bank_3cd:
-    cmp al, byte ss:[current_bank]
+    db 0x36 ; SS prefix for the bank state.
+    times 6 db 0 ; C supplies the bank access.
     je short .done
-    mov byte ss:[current_bank], al
+    db 0x36 ; SS prefix for the bank state.
+    times 5 db 0 ; C supplies the bank access.
     db 0x8a, 0xe0 ; mov ah, al, register-destination encoding.
     shl ah, 1
     shl ah, 1
@@ -64,9 +70,11 @@ select_segment_bank_3cd:
     ret
 
 select_segment_bank_3df:
-    cmp al, byte ss:[current_bank]
+    db 0x36 ; SS prefix for the bank state.
+    times 6 db 0 ; C supplies the bank access.
     je short .done
-    mov byte ss:[current_bank], al
+    db 0x36 ; SS prefix for the bank state.
+    times 5 db 0 ; C supplies the bank access.
     db 0x8a, 0xe0 ; mov ah, al, register-destination encoding.
     shl ah, 1
     shl ah, 1
@@ -81,9 +89,11 @@ select_segment_bank_3df:
     ret
 
 select_sequencer_0e_bank:
-    cmp al, byte ss:[current_bank]
+    db 0x36 ; SS prefix for the bank state.
+    times 6 db 0 ; C supplies the bank access.
     je short .done
-    mov byte ss:[current_bank], al
+    db 0x36 ; SS prefix for the bank state.
+    times 5 db 0 ; C supplies the bank access.
     db 0x8a, 0xe0 ; mov ah, al, register-destination encoding.
     xor ah, 2
     push edx
@@ -100,11 +110,14 @@ select_sequencer_0e_bank:
     ret
 
 select_extended_10_bank:
-    cmp al, byte ss:[current_bank]
+    db 0x36 ; SS prefix for the bank state.
+    times 6 db 0 ; C supplies the bank access.
     je short .done
-    mov byte ss:[current_bank], al
+    db 0x36 ; SS prefix for the bank state.
+    times 5 db 0 ; C supplies the bank access.
     push ecx
-    mov cl, byte ss:[bank_shift]
+    db 0x36 ; SS prefix for the bank shift.
+    times 6 db 0 ; C supplies the bank shift access.
     shl al, cl
     db 0x8a, 0xe0 ; mov ah, al, register-destination encoding.
     push edx
@@ -122,9 +135,11 @@ select_extended_10_bank:
     ret
 
 select_sequencer_06_bank:
-    cmp al, byte ss:[current_bank]
+    db 0x36 ; SS prefix for the bank state.
+    times 6 db 0 ; C supplies the bank access.
     je short .done
-    mov byte ss:[current_bank], al
+    db 0x36 ; SS prefix for the bank state.
+    times 5 db 0 ; C supplies the bank access.
     db 0x8a, 0xe0 ; mov ah, al, register-destination encoding.
     shl al, 1
     shl al, 1
@@ -145,11 +160,14 @@ select_sequencer_06_bank:
     ret
 
 select_crtc_35_bank:
-    cmp al, byte ss:[current_bank]
+    db 0x36 ; SS prefix for the bank state.
+    times 6 db 0 ; C supplies the bank access.
     je short .done
-    mov byte ss:[current_bank], al
+    db 0x36 ; SS prefix for the bank state.
+    times 5 db 0 ; C supplies the bank access.
     db 0x8a, 0xe0 ; mov ah, al, register-destination encoding.
-    cmp byte ss:[bank_shift], 0x10
+    db 0x36 ; SS prefix for the bank shift.
+    times 7 db 0 ; C supplies the bank shift access.
     jne short .write_register
     shl ah, 1
     shl ah, 1

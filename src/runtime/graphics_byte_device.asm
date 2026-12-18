@@ -173,13 +173,16 @@ scan_byte_pixels_right:
     ret
 
 select_vbe_bank:
-    cmp al, byte ss:[current_bank]
+    db 0x36 ; SS prefix for the bank state.
+    times 6 db 0 ; C supplies the bank access.
     je short .done
-    mov byte ss:[current_bank], al
+    db 0x36 ; SS prefix for the bank state.
+    times 5 db 0 ; C supplies the bank access.
     push ebx
     push ecx
     push edx
-    mov cl, byte ss:[bank_shift]
+    db 0x36 ; SS prefix for the bank shift.
+    times 6 db 0 ; C supplies the bank shift access.
     shl al, cl
     db 0x32, 0xe4 ; xor ah, ah, register-destination encoding.
     db 0x66, 0x8b, 0xd0 ; mov dx, ax, register-destination encoding.
@@ -193,12 +196,15 @@ select_vbe_bank:
     ret
 
 select_sequencer_bank:
-    cmp al, byte ss:[current_bank]
+    db 0x36 ; SS prefix for the bank state.
+    times 6 db 0 ; C supplies the bank access.
     je short .done
-    mov byte ss:[current_bank], al
+    db 0x36 ; SS prefix for the bank state.
+    times 5 db 0 ; C supplies the bank access.
     db 0x8a, 0xe0 ; mov ah, al, register-destination encoding.
     push edx
-    cmp byte ss:[bank_shift], 0x10
+    db 0x36 ; SS prefix for the bank shift.
+    times 7 db 0 ; C supplies the bank shift access.
     jne short .extended_bank
     mov dx, 0x3c4
     mov al, 0xf6
@@ -247,9 +253,11 @@ select_sequencer_bank:
     ret
 
 select_graphics_controller_bank:
-    cmp al, byte ss:[current_bank]
+    db 0x36 ; SS prefix for the bank state.
+    times 6 db 0 ; C supplies the bank access.
     je short .done
-    mov byte ss:[current_bank], al
+    db 0x36 ; SS prefix for the bank state.
+    times 5 db 0 ; C supplies the bank access.
     db 0x8a, 0xe0 ; mov ah, al, register-destination encoding.
     shl ah, 1
     shl ah, 1
