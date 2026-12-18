@@ -1,12 +1,15 @@
 """Synthetic renderer tests; real inventory/document drift is checked by CI."""
+from hashlib import sha256
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
+import restoration_coverage
 
 from compare_exe import TARGET_SHA256
 from restoration_coverage import (START, END, ATTR_START, ATTR_END, attribution_text,
-                                  coverage_text, update_document, update_attribution)
+                                  coverage_text, update_document, update_attribution, text_sha_matches)
 
 
 class CoverageRendering(unittest.TestCase):
@@ -24,6 +27,24 @@ class CoverageRendering(unittest.TestCase):
     def write(self, name, **values):
         (self.directory / (name + '.json')).write_text(
             json.dumps(dict(target_sha256=TARGET_SHA256, **values)), encoding='utf-8')
+
+    def test_text_evidence_survives_git_line_endings(self):
+        lf = b'first\nsecond\n'
+        crlf = lf.replace(b'\n', b'\r\n')
+        for original in (lf, crlf):
+            digest = sha256(original).hexdigest()
+            self.assertTrue(text_sha_matches(lf, digest))
+            self.assertTrue(text_sha_matches(crlf, digest))
+            self.assertFalse(text_sha_matches(b'first\nchanged\n', digest))
+
+    def test_real_audit_accepts_git_checkout_line_endings(self):
+        read_bytes = Path.read_bytes
+        for ending in (b'\n', b'\r\n'):
+            def checkout_bytes(path):
+                data = read_bytes(path).replace(b'\r\n', b'\n')
+                return data.replace(b'\n', ending)
+            with self.subTest(ending=ending), patch.object(Path, 'read_bytes', checkout_bytes):
+                self.assertEqual(restoration_coverage.read_attribution_audit()['code_bytes'], 414639)
 
     def test_renders_independent_inventories_and_mixed_code_caveat(self):
         text = coverage_text(self.directory)

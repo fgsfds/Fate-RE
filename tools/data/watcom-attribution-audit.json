@@ -209,77 +209,77 @@
     {
       "source": "src/engine/capture_write_full_buffer.c",
       "evidence": "tools/data/watcom-capture-full-write-0-transfer.json",
-      "sha256": "d9548ea4cab4a060870bdb57405d86829ca35c9733d8487d6abb867abdce7f47"
+      "sha256": "ed5514f5a37ac18cae12da44f0da88144852a046c3ce9abb49f0598401fd5bb8"
     },
     {
       "source": "src/engine/capture_write_full_buffer.c",
       "evidence": "tools/data/watcom-capture-full-write-1-transfer.json",
-      "sha256": "56c438b92866a4dd003b2bd5a26d267b72ed4923e010cdcbbf23e896bd55de3a"
+      "sha256": "3c247e625eb25d7ff45a3ccdd27c70f6f13f7c5b513f6b3f0bfd2d6b06948f6d"
     },
     {
       "source": "src/engine/capture_write_full_buffer.c",
       "evidence": "tools/data/watcom-capture-full-write-2-transfer.json",
-      "sha256": "433e6a34cbc355e9e34fd1ee45bdab206ffb44a5fec78af34ea4f159d3224fb9"
+      "sha256": "baa3fc194eaa92ddb694598cfd340f14222a803ddc0e2b531fc6f7b53abc34ce"
     },
     {
       "source": "src/engine/capture_write_full_buffer.c",
       "evidence": "tools/data/watcom-capture-full-write-3-transfer.json",
-      "sha256": "94ee903b2ad35b360e7772c3443f04bb30d59191ec6b57918ebd5bf43a7867ee"
+      "sha256": "cc962c739df8562d85595a133c47fdb55fecfa927385c561085e2db3b8465971"
     },
     {
       "source": "src/engine/capture_write_full_buffer.c",
       "evidence": "tools/data/watcom-capture-full-write-4-transfer.json",
-      "sha256": "542e12da142ec5f8ef8d80db643f85eb7af8824ef33e995f5ec7ae2c6f52cbf1"
+      "sha256": "4ab456e83df3a1d7fea571b5b03934487c9b8f7fe9defa2c95f98ca5bdcecc48"
     },
     {
       "source": "src/engine/capture_read_pixel.c",
       "evidence": "tools/data/watcom-capture-read-pixel-0-transfer.json",
-      "sha256": "407ef3274109881d3b2fe88c4b732aefef8486297bc75b5638319f25c9aa1abd"
+      "sha256": "08245ee840b2ddbc82b82d8dee58c2170dbb84baccb53e00229f2d4231b90d51"
     },
     {
       "source": "src/engine/capture_read_pixel.c",
       "evidence": "tools/data/watcom-capture-read-pixel-1-transfer.json",
-      "sha256": "27ef93cd75ba817d265be11a1bddab0cb5becfd0b74cf1b631fc2eef6db73e7b"
+      "sha256": "ce5bfe554fa89aebd84d7538ad7751c75af9990e5e84fcaa8fb010fc2b31a213"
     },
     {
       "source": "src/engine/nextpage_planar_pair_count.c",
       "evidence": "tools/data/watcom-nextpage-planar-width-0-transfer.json",
-      "sha256": "39301e02dc0f023ce9c5e7f9bb34df0e90cfadda2f86197fb823a92b18c692aa"
+      "sha256": "7e561c52617bd107050fa9dd6ae6eb64c141b6f3a2ee69cb8e6feff59c27942f"
     },
     {
       "source": "src/engine/nextpage_planar_pair_count.c",
       "evidence": "tools/data/watcom-nextpage-planar-width-1-transfer.json",
-      "sha256": "4ef0f8f349c8962e5c2d1ec738e745ed09eb2863b3d43a553618eb9d8541ed8b"
+      "sha256": "ed511af7fbcb31b325471c6d2b7bcdf03cf2318d0a7bb1b0af7f5223c861872c"
     },
     {
       "source": "src/engine/nextpage_planar_pair_count.c",
       "evidence": "tools/data/watcom-nextpage-planar-width-2-transfer.json",
-      "sha256": "42d6cd2fd11016d3addd6e217b249808bd3e9eb984a8e8649ea96389274259e2"
+      "sha256": "d8fc2fb7cc0cbdbcd0d46552f54cc3008c48ff77213ebf69c804633571920349"
     },
     {
       "source": "src/engine/nextpage_planar_pair_count.c",
       "evidence": "tools/data/watcom-nextpage-planar-width-3-transfer.json",
-      "sha256": "61ab38dc1626707585ba8118c78e9f337afb79148ed6758053468050d32595c8"
+      "sha256": "cfa3f6f981b6cfed0b49894ba6e42712d2e73fe333f30674aad27e3c2c555633"
     },
     {
       "source": "src/engine/nextpage_planar_pair_count.c",
       "evidence": "tools/data/watcom-nextpage-planar-count-0-transfer.json",
-      "sha256": "61a9272e0310a7dc60cbb622e3e0075e67d43011172e6720f91461b534c353c7"
+      "sha256": "cc78f0ed8071f5f0a4adcdeeec92e88b2c59e1627ef6c203290bafe1536a2de8"
     },
     {
       "source": "src/engine/nextpage_planar_pair_count.c",
       "evidence": "tools/data/watcom-nextpage-planar-count-1-transfer.json",
-      "sha256": "a86850635cb478dfbca4be10e4e233b923e5433dc5dad1aa6ccddab46b87c550"
+      "sha256": "94ec4277a96d5d2a116c042763094fba5eb1b6de0241a8e1ebf618b03b3d4540"
     },
     {
       "source": "src/engine/nextpage_planar_pair_count.c",
       "evidence": "tools/data/watcom-nextpage-planar-count-2-transfer.json",
-      "sha256": "df5f41574dbffa28518a3fda1d5955248925a7206a04f719302fde10f1084e73"
+      "sha256": "c90b4d66d075d2e32a7fb30c8c4e59393e68fa66a92798c322ca82c44fc58b61"
     },
     {
       "source": "src/engine/nextpage_planar_pair_count.c",
       "evidence": "tools/data/watcom-nextpage-planar-count-3-transfer.json",
-      "sha256": "8b56093227b1507c954313e88c41df0b66c1c5b54ee7657af8d8e995dead21d4"
+      "sha256": "ab46b2c29be69180c708a3b4c97f1a520dcc465d9d6aaaa6a6375acf4e8700ec"
     }
   ]
 }

@@ -11,18 +11,24 @@ START = '<!-- restoration-coverage:start -->'
 END = '<!-- restoration-coverage:end -->'
 ATTR_START = '<!-- code-attribution:start -->'
 ATTR_END = '<!-- code-attribution:end -->'
+def text_sha_matches(data, expected):
+    """Verify text content across Git's LF and CRLF checkout conversions."""
+    lf = data.replace(b'\r\n', b'\n')
+    return any(sha256(value).hexdigest() == expected
+               for value in (data, lf, lf.replace(b'\n', b'\r\n')))
+
+
 def read_attribution_audit():
     audit = json.loads((ROOT / 'tools/data/watcom-attribution-audit.json').read_text(encoding='utf-8'))
     for entry in audit.get('standalone_transfers', []):
         evidence = (ROOT / entry['evidence']).read_bytes()
-        if sha256(evidence).hexdigest() != entry['sha256']:
+        if not text_sha_matches(evidence, entry['sha256']):
             raise ValueError('Standalone transfer evidence digest differs')
         transfer = json.loads(evidence)
         if (transfer['target_sha256'] != TARGET_SHA256
                 or transfer['compiler_bytes'] + transfer['inline_bytes'] != transfer['bytes']
                 or sum(b-a for a, b in transfer['inline_offsets']) != transfer['inline_bytes']
-                or sha256((ROOT / entry['source']).read_bytes()).hexdigest()
-                != transfer['source_sha256']):
+                or not text_sha_matches((ROOT / entry['source']).read_bytes(), transfer['source_sha256'])):
             raise ValueError('Invalid standalone transfer evidence')
         inventory = json.loads((ROOT / 'tools/data/matching-routines.json').read_bytes())
         if not any(row['symbol'] == transfer['symbol']
@@ -32,7 +38,7 @@ def read_attribution_audit():
     source_heads = {}
     for entry in audit.get('additional_transfers', []):
         evidence = (ROOT / entry['evidence']).read_bytes()
-        if sha256(evidence).hexdigest() != entry['sha256']:
+        if not text_sha_matches(evidence, entry['sha256']):
             raise ValueError('Additional transfer evidence digest differs')
         transfer = json.loads(evidence)
         ranges = transfer.get('transferred_ranges', [transfer.get('transferred')])
@@ -45,11 +51,11 @@ def read_attribution_audit():
             raise ValueError('Invalid additional transfer evidence')
         source_heads[entry['source']] = transfer['source_sha256']
     for source, digest in source_heads.items():
-        if sha256((ROOT / source).read_bytes()).hexdigest() != digest:
+        if not text_sha_matches((ROOT / source).read_bytes(), digest):
             raise ValueError('Additional transfer source digest differs')
     if 'dac_transfer_sha256' in audit:
         evidence = (ROOT / 'tools/data/watcom-dac-transfer.json').read_bytes()
-        if sha256(evidence).hexdigest() != audit['dac_transfer_sha256']:
+        if not text_sha_matches(evidence, audit['dac_transfer_sha256']):
             raise ValueError('DAC transfer evidence digest differs')
         transfer = json.loads(evidence)
         start, end = transfer['transferred']
@@ -59,7 +65,7 @@ def read_attribution_audit():
             raise ValueError('Invalid DAC transfer evidence')
     if 'text_attribute_transfer_sha256' in audit:
         evidence = (ROOT / 'tools/data/watcom-text-attribute-transfer.json').read_bytes()
-        if sha256(evidence).hexdigest() != audit['text_attribute_transfer_sha256']:
+        if not text_sha_matches(evidence, audit['text_attribute_transfer_sha256']):
             raise ValueError('Text attribute evidence digest differs')
         transfer = json.loads(evidence)
         previous = json.loads((ROOT / 'tools/data/watcom-dac-transfer.json').read_bytes())
@@ -69,12 +75,11 @@ def read_attribution_audit():
                 or sum(b - a for a, b in transfer['inline_offsets']) != transfer['inline_bytes']
                 or transfer['before_source_sha256'] != previous['source_sha256']
                 or ('text_service_transfer_sha256' not in audit
-                    and sha256((ROOT / 'src/runtime/set_video_mode.c').read_bytes()).hexdigest()
-                    != transfer['source_sha256'])):
+                    and not text_sha_matches((ROOT / 'src/runtime/set_video_mode.c').read_bytes(), transfer['source_sha256']))):
             raise ValueError('Invalid text attribute transfer evidence')
     if 'text_service_transfer_sha256' in audit:
         evidence = (ROOT / 'tools/data/watcom-text-service-transfer.json').read_bytes()
-        if sha256(evidence).hexdigest() != audit['text_service_transfer_sha256']:
+        if not text_sha_matches(evidence, audit['text_service_transfer_sha256']):
             raise ValueError('Text service evidence digest differs')
         transfer = json.loads(evidence)
         previous = json.loads((ROOT / 'tools/data/watcom-text-attribute-transfer.json').read_bytes())
@@ -84,12 +89,11 @@ def read_attribution_audit():
                 or sum(b - a for a, b in transfer['inline_offsets']) != transfer['inline_bytes']
                 or transfer['before_source_sha256'] != previous['source_sha256']
                 or ('text_or_transfer_sha256' not in audit
-                    and sha256((ROOT / 'src/runtime/set_video_mode.c').read_bytes()).hexdigest()
-                    != transfer['source_sha256'])):
+                    and not text_sha_matches((ROOT / 'src/runtime/set_video_mode.c').read_bytes(), transfer['source_sha256']))):
             raise ValueError('Invalid text service transfer evidence')
     if 'text_or_transfer_sha256' in audit:
         evidence = (ROOT / 'tools/data/watcom-text-or-transfer.json').read_bytes()
-        if sha256(evidence).hexdigest() != audit['text_or_transfer_sha256']:
+        if not text_sha_matches(evidence, audit['text_or_transfer_sha256']):
             raise ValueError('Text attribute OR evidence digest differs')
         transfer = json.loads(evidence)
         previous = json.loads((ROOT / 'tools/data/watcom-text-service-transfer.json').read_bytes())
@@ -98,12 +102,11 @@ def read_attribution_audit():
                 or transfer['previous_inline'] - (end - start) != transfer['inline_bytes']
                 or sum(b - a for a, b in transfer['inline_offsets']) != transfer['inline_bytes']
                 or transfer['before_source_sha256'] != previous['source_sha256']
-                or sha256((ROOT / 'src/runtime/set_video_mode.c').read_bytes()).hexdigest()
-                != transfer['source_sha256']):
+                or not text_sha_matches((ROOT / 'src/runtime/set_video_mode.c').read_bytes(), transfer['source_sha256'])):
             raise ValueError('Invalid text attribute OR transfer evidence')
     if 'render_native_evidence_sha256' in audit:
         evidence = (ROOT / 'tools/data/render-native-attribution.json').read_bytes()
-        if sha256(evidence).hexdigest() != audit['render_native_evidence_sha256']:
+        if not text_sha_matches(evidence, audit['render_native_evidence_sha256']):
             raise ValueError('Rendering evidence digest differs')
         transfer = json.loads(evidence)
         if transfer['target_sha256'] != TARGET_SHA256:
@@ -120,17 +123,17 @@ def read_attribution_audit():
                 raise ValueError('Rendering transfer overlaps inline assembly')
     if 'presentation_extent_evidence_sha256' in audit:
         evidence = (ROOT / 'tools/data/presentation-extent-attribution.json').read_bytes()
-        if sha256(evidence).hexdigest() != audit['presentation_extent_evidence_sha256']:
+        if not text_sha_matches(evidence, audit['presentation_extent_evidence_sha256']):
             raise ValueError('Presentation extent evidence digest differs')
         transfer = json.loads(evidence)
         source = (ROOT / transfer['source']).read_bytes()
         if (transfer['target_sha256'] != TARGET_SHA256 or transfer['inline_bytes'] != 0
-                or sha256(source).hexdigest() != transfer['source_sha256']
+                or not text_sha_matches(source, transfer['source_sha256'])
                 or sum(row['bytes'] for row in transfer['spans']) != 9):
             raise ValueError('Presentation extent evidence differs')
     if 'reviewed_transfer_sha256' in audit:
         evidence = (ROOT / 'tools/data/watcom-format-transfer.json').read_bytes()
-        if sha256(evidence).hexdigest() != audit['reviewed_transfer_sha256']:
+        if not text_sha_matches(evidence, audit['reviewed_transfer_sha256']):
             raise ValueError('Reviewed attribution transfer digest differs')
         transfer = json.loads(evidence)
         start, end = transfer['transferred']
