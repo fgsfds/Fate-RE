@@ -33902,6 +33902,15 @@ for _symbol, _raw in (('write_binary_result_save_', 0x8811e), ('write_tail_resul
     LEAVES[_symbol] = (_raw, 5)
     LEAF_CODE_SLICES[_symbol] = ('save_binary_result_', 0, 5, 5)
 
+# Save the text-write result and frame slot after each chunk flush.
+LEAF_CONTEXT_SHA256['save_text_result_'] = hashlib.sha256(bytes.fromhex('89c68945f0')).hexdigest()
+LEAF_CONTEXT_FIXUPS['save_text_result_'] = {}
+for _name, _raw in (('write_cr_result_save_', 0x881b0), ('write_chunk_result_save_', 0x8820a)):
+    for _suffix, _lo, _hi in (('frame_', 2, 5),):
+        _symbol = _name + _suffix
+        LEAVES[_symbol] = (_raw + _lo, _hi - _lo)
+        LEAF_CODE_SLICES[_symbol] = ('save_text_result_', _lo, _hi, 5)
+
 if __name__ == '__main__':
     _cli_main()
 

@@ -21,3 +21,13 @@ void save_binary_result(unsigned result)
     result_in_edx(result);
     ((volatile unsigned *)frame_base())[-4] = result;
 }
+
+extern void result_in_esi(unsigned);
+#pragma aux result_in_esi = parm [esi] modify exact [esi];
+void save_text_result(unsigned result);
+#pragma aux save_text_result parm [eax] modify exact [esi] aborts;
+void save_text_result(unsigned result)
+{
+    result_in_esi(result);
+    ((volatile unsigned *)frame_base())[-4] = result;
+}

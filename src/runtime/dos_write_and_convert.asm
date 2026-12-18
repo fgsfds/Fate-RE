@@ -118,8 +118,7 @@ write_:
     int 0x21
     rcl eax, 1
     ror eax, 1
-    mov esi, eax
-    mov dword [ebp - 0x10], eax
+    times 5 db 0 ; C-owned text write result and frame slot
     test eax, eax
     jl near .report_dos_error
     cmp eax, edi
@@ -151,8 +150,7 @@ write_:
     int 0x21
     rcl eax, 1
     ror eax, 1
-    mov esi, eax
-    mov dword [ebp - 0x10], eax
+    times 5 db 0 ; C-owned text write result and frame slot
     test eax, eax
     jl near .report_dos_error
     cmp eax, edi

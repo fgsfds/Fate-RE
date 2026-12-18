@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 15055,
-  "unique_code_bytes": 363879,
+  "routines": 15057,
+  "unique_code_bytes": 363885,
   "le_pointers": 20937,
   "non_routine_code_spans": [
     {
@@ -131461,6 +131461,16 @@
       "le_pointers": 0
     },
     {
+      "symbol": "write_cr_result_save_frame_",
+      "object": "wrpart.obj",
+      "object_sha256": "39d1d6239b7abaf2b55e4f3804cf3607b01a815bce254186ec7b354838df6c5d",
+      "sha256": "6f4593845df7d880045a6bebdb6b606748de9945cd26d4a3e429e3670b66f4d2",
+      "raw_offset": "0x881b2",
+      "loaded_address": "0x62bb2",
+      "bytes": 3,
+      "le_pointers": 0
+    },
+    {
       "symbol": "write_cr_result_test_",
       "object": "dwrite.obj",
       "object_sha256": "043e3cfea2ee4d372f3735bdbb779912b19c0fc2d4a31fae4974fcfe966d8fc4",
@@ -131568,6 +131578,16 @@
       "raw_offset": "0x88202",
       "loaded_address": "0x62c02",
       "bytes": 10,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "write_chunk_result_save_frame_",
+      "object": "wrpart.obj",
+      "object_sha256": "39d1d6239b7abaf2b55e4f3804cf3607b01a815bce254186ec7b354838df6c5d",
+      "sha256": "6f4593845df7d880045a6bebdb6b606748de9945cd26d4a3e429e3670b66f4d2",
+      "raw_offset": "0x8820c",
+      "loaded_address": "0x62c0c",
+      "bytes": 3,
       "le_pointers": 0
     },
     {

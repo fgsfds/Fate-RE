@@ -8374,6 +8374,15 @@ _start = _address - _row[3]
 SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
 _split_assembly_c_slices(_row[0], ((_start, _start + 5),), 'binary_write_result')
 
+# The two text-write chunk results are compiled from C.
+for _raw in (0x881b0, 0x8820a):
+    for _lo, _hi in ((2, 5),):
+        _address = _raw - 0x25600 + _lo
+        _row = next(row for row in ROUTINES if row[3] <= _address and _address + _hi - _lo <= row[3] + row[4])
+        _start = _address - _row[3]
+        SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
+        _split_assembly_c_slices(_row[0], ((_start, _start + _hi - _lo),), 'text_result_' + format(_raw, 'x'))
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
