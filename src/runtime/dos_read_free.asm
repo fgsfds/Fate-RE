@@ -42,13 +42,13 @@ read_:
 .check_binary:
     test al, 0x40
     je short .prepare_text_read
-    mov ebx, dword [esp]
+    times 3 db 0 ; C-owned binary read handle
     mov edx, ebp
     mov ah, 0x3f
     int 0x21
     rcl eax, 1
     ror eax, 1
-    mov esi, eax
+    times 2 db 0 ; C-owned binary read result
     mov dword [esp + 8], eax
     test eax, eax
     jge near .return_count

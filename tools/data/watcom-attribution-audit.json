@@ -599,12 +599,12 @@
     {
       "source": "src/runtime/read_chunk_arguments.c",
       "evidence": "tools/data/watcom-read-chunk-arguments-transfer.json",
-      "sha256": "e6e0282f94fa3dd8b7b38aa668909411730b77d5b1c5c8be2523fe0953c52b86"
+      "sha256": "1a329d56366c704ce70160c81eda354fb10de4c812464af1d79640a72a396aeb"
     },
     {
       "source": "src/runtime/read_chunk_result.c",
       "evidence": "tools/data/watcom-read-chunk-result-transfer.json",
-      "sha256": "948fbf86962d2f1cdbcd63abf888fe2bfdb82b0bffd607148df35d251fe52e31"
+      "sha256": "0342225ea50309fad0b5e9d93fd9e083ad2a91cf928de8f9dbd4bed4790ae401"
     }
   ]
 }

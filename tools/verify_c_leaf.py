@@ -33853,6 +33853,11 @@ LEAVES['prepare_read_slots_'] = (0x86c93, 17)
 LEAVES['load_read_arguments_'] = (0x86c65, 11)
 LEAVES['save_read_result_'] = (0x86c7a, 8)
 
+LEAVES['read_binary_handle_'] = (0x86c35, 3)
+LEAF_CODE_SLICES['read_binary_handle_'] = ('load_read_arguments_', 4, 7, 11)
+LEAVES['read_binary_result_'] = (0x86c42, 2)
+LEAF_CODE_SLICES['read_binary_result_'] = ('save_read_result_', 2, 4, 8)
+
 if __name__ == '__main__':
     _cli_main()
 

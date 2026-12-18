@@ -10,6 +10,20 @@
       "compiler_bytes": 11,
       "inline_bytes": 0,
       "inline_offsets": []
+    },
+    {
+      "symbol": "read_binary_handle_",
+      "raw_offset": 551989,
+      "bytes": 3,
+      "compiler_bytes": 3,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "load_read_arguments_",
+      "compiler_slice": [
+        4,
+        7
+      ],
+      "compiler_public_bytes": 11
     }
   ]
 }
