@@ -9,7 +9,7 @@ execute_graphics_line_kernel:
     push esi
     push edi
     push es
-    enter 0x28, 0
+    times 4 db 0 ; C supplies the frame allocation.
     mov esi, dword [ebp + 0x28]
     mov dword [ebp - 0x10], edx
     mov dword [ebp - 0x1c], eax

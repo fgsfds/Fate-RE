@@ -1,5 +1,7 @@
 # Current C restoration status
 
+The [graphics row mover](../src/runtime/graphics_move_rows.c) supplies the identical frame allocation instruction in the line renderer. Four additional bytes moved from standalone assembly to C. All 505 fixtures and the exact executable pass.
+
 The [text-row frame](../src/runtime/move_text_rows_frame.c) now supplies the BIOS page address adjustment and signed load. Seven bytes moved from standalone assembly to C. All 505 fixtures and the exact executable pass.
 
 The [text-row frame](../src/runtime/move_text_rows_frame.c) now supplies the saved step and count as well as the entry frame. The complete executable remains byte-identical.
@@ -353,12 +355,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 337,525 | 81.402% |
+| Compiler-generated instructions | 337,529 | 81.403% |
 | Compiler tables and alignment | 2,607 | 0.629% |
 | Inline assembly in C objects | 18,715 | 4.514% |
-| Standalone assembly, tables and alignment | 52,212 | 12.592% |
+| Standalone assembly, tables and alignment | 52,208 | 12.591% |
 | Unattributed code | 3,580 | 0.863% |
-| **Known assembly including inline assembly** | 70,927 | 17.106% |
+| **Known assembly including inline assembly** | 70,923 | 17.105% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.
