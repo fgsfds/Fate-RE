@@ -1297,6 +1297,7 @@ runtime/read_chunk_slots rdslots
 runtime/read_chunk_prepare rdprep
 runtime/read_chunk_arguments rdargs
 runtime/read_chunk_result rdresult
+runtime/read_binary_result rdbinres
 
 runtime/read_mode_frame rdmodefr
 runtime/open_access_frame opnframe

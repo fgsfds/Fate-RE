@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 4237,
-  "unique_code_bytes": 50754,
+  "unique_code_bytes": 50750,
   "le_pointers": 1612,
   "non_routine_code_spans": [
     {
@@ -52271,18 +52271,6 @@
       "le_pointers": 0
     },
     {
-      "symbol": "read__mode_error_retained_2_read_binary_86c42_retained_suffix",
-      "source": "src/runtime/dos_read_free.asm",
-      "binary": "dos_read_free.bin",
-      "sha256": "4bb154899677a6a11a8ebf5420a7ce533e8e293f375e025fcfb2b41fdc2e2612",
-      "bytes": 12,
-      "raw_offset": "0x86c44",
-      "loaded_address": "0x61644",
-      "public_entry": "0x61644",
-      "binary_offset": 77,
-      "le_pointers": 0
-    },
-    {
       "symbol": "__MemFree_update_retained_5_free_heap_field_8a6be_retained_suffix",
       "source": "src/runtime/memallocator.asm",
       "binary": "memallocator.bin",
@@ -52316,6 +52304,18 @@
       "loaded_address": "0x62b18",
       "public_entry": "0x62b18",
       "binary_offset": 129,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "read__mode_error_retained_2_read_binary_86c42_retained_suffix_read_binary_count_retained_suffix",
+      "source": "src/runtime/dos_read_free.asm",
+      "binary": "dos_read_free.bin",
+      "sha256": "bf17b5f4bf4ed72196969bef9c9257fe7d16a254b8a46efb43a84f6f4c68dc07",
+      "bytes": 8,
+      "raw_offset": "0x86c48",
+      "loaded_address": "0x61648",
+      "public_entry": "0x61648",
+      "binary_offset": 81,
       "le_pointers": 0
     }
   ]

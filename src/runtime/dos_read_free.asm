@@ -48,7 +48,7 @@ read_:
     rcl eax, 1
     ror eax, 1
     times 2 db 0 ; C-owned binary read result
-    mov dword [esp + 8], eax
+    times 4 db 0 ; C-owned binary read count slot
     test eax, eax
     jge near .return_count
     xor eax, eax

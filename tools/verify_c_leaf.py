@@ -33911,6 +33911,11 @@ for _name, _raw in (('write_cr_result_save_', 0x881b0), ('write_chunk_result_sav
         LEAVES[_symbol] = (_raw + _lo, _hi - _lo)
         LEAF_CODE_SLICES[_symbol] = ('save_text_result_', _lo, _hi, 5)
 
+LEAF_CONTEXT_SHA256['save_binary_read_result_'] = hashlib.sha256(bytes.fromhex('89c689442408')).hexdigest()
+LEAF_CONTEXT_FIXUPS['save_binary_read_result_'] = {}
+LEAVES['read_binary_count_slot_'] = (0x86c44, 4)
+LEAF_CODE_SLICES['read_binary_count_slot_'] = ('save_binary_read_result_', 2, 6, 6)
+
 if __name__ == '__main__':
     _cli_main()
 

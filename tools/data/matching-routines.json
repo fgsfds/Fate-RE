@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 15057,
-  "unique_code_bytes": 363885,
+  "routines": 15058,
+  "unique_code_bytes": 363889,
   "le_pointers": 20937,
   "non_routine_code_spans": [
     {
@@ -130608,6 +130608,16 @@
       "raw_offset": "0x86c42",
       "loaded_address": "0x61642",
       "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "read_binary_count_slot_",
+      "object": "rdbinres.obj",
+      "object_sha256": "2fd069a2f8c3b56316f0f237cda45f7adfedb346d6ec6fbd021d39febbf1827d",
+      "sha256": "ef9a3e8d762249e9d6cb082c2d3295037692e4588e11a5eecfdc25410b353f1c",
+      "raw_offset": "0x86c44",
+      "loaded_address": "0x61644",
+      "bytes": 4,
       "le_pointers": 0
     },
     {
