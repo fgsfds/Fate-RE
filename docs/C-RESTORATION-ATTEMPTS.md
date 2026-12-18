@@ -1,5 +1,9 @@
 # Unresolved C restoration attempts
 
+## Interleaved planar pixels
+
+The compiler emitted exact byte loads and destination stores. Grouped evidence records preserve each placement and source pin.
+
 ## Planar pixel packing
 
 Byte-pair unions generated the original high and low register loads. The compiler also reproduced the shifts, pointer advances and loop decrements. A full-word union draft used stack temporaries and was discarded.

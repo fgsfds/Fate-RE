@@ -8092,6 +8092,29 @@ for _size, _raws in (
 for _symbol, _slices in _planar_steps.items():
     _split_assembly_c_slices(_symbol, tuple(sorted(_slices)), 'planar_step')
 
+
+# Interleaved planar byte loads and destination stores.
+_planar_parts = {}
+for _base in (0x70ce8, 0x70d49, 0x70dac, 0x70e0f):
+    for _offset, _size in (
+            (0, 3),
+            (3, 3),
+            (6, 3),
+            (9, 3),
+            (21, 2),
+            (23, 3),
+            (26, 3),
+            (29, 3),
+            (35, 3),
+            (39, 3),
+    ):
+        _address = _base + _offset - 0x25600
+        _row = next(row for row in ROUTINES if row[3] <= _address and _address + _size <= row[3] + row[4])
+        _planar_parts.setdefault(_row[0], []).append((_address - _row[3], _address + _size - _row[3]))
+        SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
+for _symbol, _slices in _planar_parts.items():
+    _split_assembly_c_slices(_symbol, tuple(sorted(_slices)), 'planar_part')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

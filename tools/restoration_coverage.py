@@ -20,21 +20,26 @@ def text_sha_matches(data, expected):
 
 def read_attribution_audit():
     audit = json.loads((ROOT / 'tools/data/watcom-attribution-audit.json').read_text(encoding='utf-8'))
+    inventory = json.loads((ROOT / 'tools/data/matching-routines.json').read_bytes())
+    spans = {(row['symbol'], int(row['raw_offset'], 16), row['bytes'])
+             for row in inventory['spans']}
     for entry in audit.get('standalone_transfers', []):
         evidence = (ROOT / entry['evidence']).read_bytes()
         if not text_sha_matches(evidence, entry['sha256']):
             raise ValueError('Standalone transfer evidence digest differs')
         transfer = json.loads(evidence)
         if (transfer['target_sha256'] != TARGET_SHA256
-                or transfer['compiler_bytes'] + transfer['inline_bytes'] != transfer['bytes']
-                or sum(b-a for a, b in transfer['inline_offsets']) != transfer['inline_bytes']
                 or not text_sha_matches((ROOT / entry['source']).read_bytes(), transfer['source_sha256'])):
             raise ValueError('Invalid standalone transfer evidence')
-        inventory = json.loads((ROOT / 'tools/data/matching-routines.json').read_bytes())
-        if not any(row['symbol'] == transfer['symbol']
-                   and int(row['raw_offset'], 16) == transfer['raw_offset']
-                   and row['bytes'] == transfer['bytes'] for row in inventory['spans']):
-            raise ValueError('Standalone transfer is absent from the C inventory')
+        rows = transfer.get('transfers', [transfer])
+        if not rows:
+            raise ValueError('Empty standalone transfer evidence')
+        for row in rows:
+            if (row['compiler_bytes'] + row['inline_bytes'] != row['bytes']
+                    or sum(b-a for a, b in row['inline_offsets']) != row['inline_bytes']):
+                raise ValueError('Invalid standalone transfer evidence')
+            if (row['symbol'], row['raw_offset'], row['bytes']) not in spans:
+                raise ValueError('Standalone transfer is absent from the C inventory')
     source_heads = {}
     for entry in audit.get('additional_transfers', []):
         evidence = (ROOT / entry['evidence']).read_bytes()

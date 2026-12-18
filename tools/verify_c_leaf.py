@@ -36030,3 +36030,23 @@ for _kind, _size, _raws, _public_size in PLANAR_STEPS:
         LEAVES[_symbol] = (_raw, _size)
         LEAF_CODE_SLICES[_symbol] = (_public, 0, _size, _public_size)
         LEAF_CONTEXT_FIXUPS[_public] = {}
+
+# Interleaved byte loads and stores in the planar packing loops.
+PLANAR_PACK_PARTS = (
+    ('high_a0', 0, 3, 'high_pair', 0, 7, 'planpack'),
+    ('high_b0', 3, 3, 'high_second', 0, 7, 'nppairs'),
+    ('high_a1', 6, 3, 'high_pair', 3, 7, 'planpack'),
+    ('high_b1', 9, 3, 'high_second', 3, 7, 'nppairs'),
+    ('low_a0', 21, 2, 'low_pair', 0, 6, 'planpack'),
+    ('low_b0', 23, 3, 'low_second', 0, 7, 'nppairs'),
+    ('low_a1', 26, 3, 'low_pair', 2, 6, 'planpack'),
+    ('low_b1', 29, 3, 'low_second', 3, 7, 'nppairs'),
+    ('store_first', 35, 3, 'store_first', 0, 4, 'nppairs'),
+    ('store_second', 39, 3, 'store_second', 0, 4, 'nppairs'),
+)
+for _i, _raw in enumerate((0x70ce8, 0x70d49, 0x70dac, 0x70e0f)):
+    for _kind, _offset, _size, _public, _start, _public_size, _object in PLANAR_PACK_PARTS:
+        _symbol = f'nextpage_planar_part_{_kind}_{_i}_'
+        LEAVES[_symbol] = (_raw + _offset, _size)
+        LEAF_CODE_SLICES[_symbol] = (f'nextpage_planar_{_public}_', _start, _start + _size, _public_size)
+        LEAF_CONTEXT_FIXUPS[f'nextpage_planar_{_public}_'] = {}

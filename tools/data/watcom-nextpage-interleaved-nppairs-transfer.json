@@ -1,0 +1,343 @@
+{
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "source_sha256": "c368ce233ce01a109da841817f580885acdb4499add39b27295eea40e1dce8dc",
+  "object_sha256": "106ba9093ebc3d89d5692859a9cc3d5c7f2267a2dc49d0edaa6a25bba1787c54",
+  "transfers": [
+    {
+      "symbol": "nextpage_planar_part_high_b0_0_",
+      "raw_offset": 462059,
+      "bytes": 3,
+      "inline_bytes": 0,
+      "compiler_bytes": 3,
+      "inline_offsets": [],
+      "compiler_public": "nextpage_planar_high_second_",
+      "compiler_slice": [
+        0,
+        3
+      ],
+      "compiler_public_bytes": 7
+    },
+    {
+      "symbol": "nextpage_planar_part_high_b1_0_",
+      "raw_offset": 462065,
+      "bytes": 3,
+      "inline_bytes": 0,
+      "compiler_bytes": 3,
+      "inline_offsets": [],
+      "compiler_public": "nextpage_planar_high_second_",
+      "compiler_slice": [
+        3,
+        6
+      ],
+      "compiler_public_bytes": 7
+    },
+    {
+      "symbol": "nextpage_planar_part_low_b0_0_",
+      "raw_offset": 462079,
+      "bytes": 3,
+      "inline_bytes": 0,
+      "compiler_bytes": 3,
+      "inline_offsets": [],
+      "compiler_public": "nextpage_planar_low_second_",
+      "compiler_slice": [
+        0,
+        3
+      ],
+      "compiler_public_bytes": 7
+    },
+    {
+      "symbol": "nextpage_planar_part_low_b1_0_",
+      "raw_offset": 462085,
+      "bytes": 3,
+      "inline_bytes": 0,
+      "compiler_bytes": 3,
+      "inline_offsets": [],
+      "compiler_public": "nextpage_planar_low_second_",
+      "compiler_slice": [
+        3,
+        6
+      ],
+      "compiler_public_bytes": 7
+    },
+    {
+      "symbol": "nextpage_planar_part_store_first_0_",
+      "raw_offset": 462091,
+      "bytes": 3,
+      "inline_bytes": 0,
+      "compiler_bytes": 3,
+      "inline_offsets": [],
+      "compiler_public": "nextpage_planar_store_first_",
+      "compiler_slice": [
+        0,
+        3
+      ],
+      "compiler_public_bytes": 4
+    },
+    {
+      "symbol": "nextpage_planar_part_store_second_0_",
+      "raw_offset": 462095,
+      "bytes": 3,
+      "inline_bytes": 0,
+      "compiler_bytes": 3,
+      "inline_offsets": [],
+      "compiler_public": "nextpage_planar_store_second_",
+      "compiler_slice": [
+        0,
+        3
+      ],
+      "compiler_public_bytes": 4
+    },
+    {
+      "symbol": "nextpage_planar_part_high_b0_1_",
+      "raw_offset": 462156,
+      "bytes": 3,
+      "inline_bytes": 0,
+      "compiler_bytes": 3,
+      "inline_offsets": [],
+      "compiler_public": "nextpage_planar_high_second_",
+      "compiler_slice": [
+        0,
+        3
+      ],
+      "compiler_public_bytes": 7
+    },
+    {
+      "symbol": "nextpage_planar_part_high_b1_1_",
+      "raw_offset": 462162,
+      "bytes": 3,
+      "inline_bytes": 0,
+      "compiler_bytes": 3,
+      "inline_offsets": [],
+      "compiler_public": "nextpage_planar_high_second_",
+      "compiler_slice": [
+        3,
+        6
+      ],
+      "compiler_public_bytes": 7
+    },
+    {
+      "symbol": "nextpage_planar_part_low_b0_1_",
+      "raw_offset": 462176,
+      "bytes": 3,
+      "inline_bytes": 0,
+      "compiler_bytes": 3,
+      "inline_offsets": [],
+      "compiler_public": "nextpage_planar_low_second_",
+      "compiler_slice": [
+        0,
+        3
+      ],
+      "compiler_public_bytes": 7
+    },
+    {
+      "symbol": "nextpage_planar_part_low_b1_1_",
+      "raw_offset": 462182,
+      "bytes": 3,
+      "inline_bytes": 0,
+      "compiler_bytes": 3,
+      "inline_offsets": [],
+      "compiler_public": "nextpage_planar_low_second_",
+      "compiler_slice": [
+        3,
+        6
+      ],
+      "compiler_public_bytes": 7
+    },
+    {
+      "symbol": "nextpage_planar_part_store_first_1_",
+      "raw_offset": 462188,
+      "bytes": 3,
+      "inline_bytes": 0,
+      "compiler_bytes": 3,
+      "inline_offsets": [],
+      "compiler_public": "nextpage_planar_store_first_",
+      "compiler_slice": [
+        0,
+        3
+      ],
+      "compiler_public_bytes": 4
+    },
+    {
+      "symbol": "nextpage_planar_part_store_second_1_",
+      "raw_offset": 462192,
+      "bytes": 3,
+      "inline_bytes": 0,
+      "compiler_bytes": 3,
+      "inline_offsets": [],
+      "compiler_public": "nextpage_planar_store_second_",
+      "compiler_slice": [
+        0,
+        3
+      ],
+      "compiler_public_bytes": 4
+    },
+    {
+      "symbol": "nextpage_planar_part_high_b0_2_",
+      "raw_offset": 462255,
+      "bytes": 3,
+      "inline_bytes": 0,
+      "compiler_bytes": 3,
+      "inline_offsets": [],
+      "compiler_public": "nextpage_planar_high_second_",
+      "compiler_slice": [
+        0,
+        3
+      ],
+      "compiler_public_bytes": 7
+    },
+    {
+      "symbol": "nextpage_planar_part_high_b1_2_",
+      "raw_offset": 462261,
+      "bytes": 3,
+      "inline_bytes": 0,
+      "compiler_bytes": 3,
+      "inline_offsets": [],
+      "compiler_public": "nextpage_planar_high_second_",
+      "compiler_slice": [
+        3,
+        6
+      ],
+      "compiler_public_bytes": 7
+    },
+    {
+      "symbol": "nextpage_planar_part_low_b0_2_",
+      "raw_offset": 462275,
+      "bytes": 3,
+      "inline_bytes": 0,
+      "compiler_bytes": 3,
+      "inline_offsets": [],
+      "compiler_public": "nextpage_planar_low_second_",
+      "compiler_slice": [
+        0,
+        3
+      ],
+      "compiler_public_bytes": 7
+    },
+    {
+      "symbol": "nextpage_planar_part_low_b1_2_",
+      "raw_offset": 462281,
+      "bytes": 3,
+      "inline_bytes": 0,
+      "compiler_bytes": 3,
+      "inline_offsets": [],
+      "compiler_public": "nextpage_planar_low_second_",
+      "compiler_slice": [
+        3,
+        6
+      ],
+      "compiler_public_bytes": 7
+    },
+    {
+      "symbol": "nextpage_planar_part_store_first_2_",
+      "raw_offset": 462287,
+      "bytes": 3,
+      "inline_bytes": 0,
+      "compiler_bytes": 3,
+      "inline_offsets": [],
+      "compiler_public": "nextpage_planar_store_first_",
+      "compiler_slice": [
+        0,
+        3
+      ],
+      "compiler_public_bytes": 4
+    },
+    {
+      "symbol": "nextpage_planar_part_store_second_2_",
+      "raw_offset": 462291,
+      "bytes": 3,
+      "inline_bytes": 0,
+      "compiler_bytes": 3,
+      "inline_offsets": [],
+      "compiler_public": "nextpage_planar_store_second_",
+      "compiler_slice": [
+        0,
+        3
+      ],
+      "compiler_public_bytes": 4
+    },
+    {
+      "symbol": "nextpage_planar_part_high_b0_3_",
+      "raw_offset": 462354,
+      "bytes": 3,
+      "inline_bytes": 0,
+      "compiler_bytes": 3,
+      "inline_offsets": [],
+      "compiler_public": "nextpage_planar_high_second_",
+      "compiler_slice": [
+        0,
+        3
+      ],
+      "compiler_public_bytes": 7
+    },
+    {
+      "symbol": "nextpage_planar_part_high_b1_3_",
+      "raw_offset": 462360,
+      "bytes": 3,
+      "inline_bytes": 0,
+      "compiler_bytes": 3,
+      "inline_offsets": [],
+      "compiler_public": "nextpage_planar_high_second_",
+      "compiler_slice": [
+        3,
+        6
+      ],
+      "compiler_public_bytes": 7
+    },
+    {
+      "symbol": "nextpage_planar_part_low_b0_3_",
+      "raw_offset": 462374,
+      "bytes": 3,
+      "inline_bytes": 0,
+      "compiler_bytes": 3,
+      "inline_offsets": [],
+      "compiler_public": "nextpage_planar_low_second_",
+      "compiler_slice": [
+        0,
+        3
+      ],
+      "compiler_public_bytes": 7
+    },
+    {
+      "symbol": "nextpage_planar_part_low_b1_3_",
+      "raw_offset": 462380,
+      "bytes": 3,
+      "inline_bytes": 0,
+      "compiler_bytes": 3,
+      "inline_offsets": [],
+      "compiler_public": "nextpage_planar_low_second_",
+      "compiler_slice": [
+        3,
+        6
+      ],
+      "compiler_public_bytes": 7
+    },
+    {
+      "symbol": "nextpage_planar_part_store_first_3_",
+      "raw_offset": 462386,
+      "bytes": 3,
+      "inline_bytes": 0,
+      "compiler_bytes": 3,
+      "inline_offsets": [],
+      "compiler_public": "nextpage_planar_store_first_",
+      "compiler_slice": [
+        0,
+        3
+      ],
+      "compiler_public_bytes": 4
+    },
+    {
+      "symbol": "nextpage_planar_part_store_second_3_",
+      "raw_offset": 462390,
+      "bytes": 3,
+      "inline_bytes": 0,
+      "compiler_bytes": 3,
+      "inline_offsets": [],
+      "compiler_public": "nextpage_planar_store_second_",
+      "compiler_slice": [
+        0,
+        3
+      ],
+      "compiler_public_bytes": 4
+    }
+  ]
+}

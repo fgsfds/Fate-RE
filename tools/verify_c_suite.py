@@ -8815,6 +8815,22 @@ for _i in range(4):
 for _i in range(4):
     OBJECT_NAMES[f'nextpage_planar_step_advance_single_dest_{_i}_'] = 'planstep'
 
+
+for _i in range(4):
+    for _kind, _object in (
+            ('high_a0', 'planpack'),
+            ('high_b0', 'nppairs'),
+            ('high_a1', 'planpack'),
+            ('high_b1', 'nppairs'),
+            ('low_a0', 'planpack'),
+            ('low_b0', 'nppairs'),
+            ('low_a1', 'planpack'),
+            ('low_b1', 'nppairs'),
+            ('store_first', 'nppairs'),
+            ('store_second', 'nppairs'),
+):
+        OBJECT_NAMES[f'nextpage_planar_part_{_kind}_{_i}_'] = _object
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

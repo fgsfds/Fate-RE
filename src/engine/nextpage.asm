@@ -231,21 +231,21 @@ nextpage:
     jz short .branch_4b714
 
 .branch_4b6e8:
-    mov al, [esi + 0x8]
-    mov bl, [esi + 0x18]
-    mov ah, [esi + 0xc]
-    mov bh, [esi + 0x1c]
+    times 3 db 0 ; C-owned planar pixel transfer
+    times 3 db 0 ; C-owned planar pixel transfer
+    times 3 db 0 ; C-owned planar pixel transfer
+    times 3 db 0 ; C-owned planar pixel transfer
     times 3 db 0 ; C-owned planar shift
     times 3 db 0 ; C-owned planar advance_dest
     times 3 db 0 ; C-owned planar shift_second
-    mov al, [esi]
-    mov bl, [esi + 0x10]
-    mov ah, [esi + 0x4]
-    mov bh, [esi + 0x14]
+    times 2 db 0 ; C-owned planar pixel transfer
+    times 3 db 0 ; C-owned planar pixel transfer
+    times 3 db 0 ; C-owned planar pixel transfer
+    times 3 db 0 ; C-owned planar pixel transfer
     times 3 db 0 ; C-owned planar advance_source
-    mov [edi-0x8], eax
+    times 3 db 0 ; C-owned planar pixel transfer
     times 1 db 0 ; C-owned planar decrement
-    mov [edi-0x4], ebx
+    times 3 db 0 ; C-owned planar pixel transfer
     jnz short .branch_4b6e8
 
 .branch_4b714:
@@ -267,21 +267,21 @@ nextpage:
     jz short .branch_4b775
 
 .branch_4b749:
-    mov al, [esi + 0x8]
-    mov bl, [esi + 0x18]
-    mov ah, [esi + 0xc]
-    mov bh, [esi + 0x1c]
+    times 3 db 0 ; C-owned planar pixel transfer
+    times 3 db 0 ; C-owned planar pixel transfer
+    times 3 db 0 ; C-owned planar pixel transfer
+    times 3 db 0 ; C-owned planar pixel transfer
     times 3 db 0 ; C-owned planar shift
     times 3 db 0 ; C-owned planar advance_dest
     times 3 db 0 ; C-owned planar shift_second
-    mov al, [esi]
-    mov bl, [esi + 0x10]
-    mov ah, [esi + 0x4]
-    mov bh, [esi + 0x14]
+    times 2 db 0 ; C-owned planar pixel transfer
+    times 3 db 0 ; C-owned planar pixel transfer
+    times 3 db 0 ; C-owned planar pixel transfer
+    times 3 db 0 ; C-owned planar pixel transfer
     times 3 db 0 ; C-owned planar advance_source
-    mov [edi-0x8], eax
+    times 3 db 0 ; C-owned planar pixel transfer
     times 1 db 0 ; C-owned planar decrement
-    mov [edi-0x4], ebx
+    times 3 db 0 ; C-owned planar pixel transfer
     jnz short .branch_4b749
 
 .branch_4b775:
@@ -303,21 +303,21 @@ nextpage:
     jz short .branch_4b7d8
 
 .branch_4b7ac:
-    mov al, [esi + 0x8]
-    mov bl, [esi + 0x18]
-    mov ah, [esi + 0xc]
-    mov bh, [esi + 0x1c]
+    times 3 db 0 ; C-owned planar pixel transfer
+    times 3 db 0 ; C-owned planar pixel transfer
+    times 3 db 0 ; C-owned planar pixel transfer
+    times 3 db 0 ; C-owned planar pixel transfer
     times 3 db 0 ; C-owned planar shift
     times 3 db 0 ; C-owned planar advance_dest
     times 3 db 0 ; C-owned planar shift_second
-    mov al, [esi]
-    mov bl, [esi + 0x10]
-    mov ah, [esi + 0x4]
-    mov bh, [esi + 0x14]
+    times 2 db 0 ; C-owned planar pixel transfer
+    times 3 db 0 ; C-owned planar pixel transfer
+    times 3 db 0 ; C-owned planar pixel transfer
+    times 3 db 0 ; C-owned planar pixel transfer
     times 3 db 0 ; C-owned planar advance_source
-    mov [edi-0x8], eax
+    times 3 db 0 ; C-owned planar pixel transfer
     times 1 db 0 ; C-owned planar decrement
-    mov [edi-0x4], ebx
+    times 3 db 0 ; C-owned planar pixel transfer
     jnz short .branch_4b7ac
 
 .branch_4b7d8:
@@ -339,21 +339,21 @@ nextpage:
     jz short .branch_4b83b
 
 .branch_4b80f:
-    mov al, [esi + 0x8]
-    mov bl, [esi + 0x18]
-    mov ah, [esi + 0xc]
-    mov bh, [esi + 0x1c]
+    times 3 db 0 ; C-owned planar pixel transfer
+    times 3 db 0 ; C-owned planar pixel transfer
+    times 3 db 0 ; C-owned planar pixel transfer
+    times 3 db 0 ; C-owned planar pixel transfer
     times 3 db 0 ; C-owned planar shift
     times 3 db 0 ; C-owned planar advance_dest
     times 3 db 0 ; C-owned planar shift_second
-    mov al, [esi]
-    mov bl, [esi + 0x10]
-    mov ah, [esi + 0x4]
-    mov bh, [esi + 0x14]
+    times 2 db 0 ; C-owned planar pixel transfer
+    times 3 db 0 ; C-owned planar pixel transfer
+    times 3 db 0 ; C-owned planar pixel transfer
+    times 3 db 0 ; C-owned planar pixel transfer
     times 3 db 0 ; C-owned planar advance_source
-    mov [edi-0x8], eax
+    times 3 db 0 ; C-owned planar pixel transfer
     times 1 db 0 ; C-owned planar decrement
-    mov [edi-0x4], ebx
+    times 3 db 0 ; C-owned planar pixel transfer
     jnz short .branch_4b80f
 
 .branch_4b83b:
