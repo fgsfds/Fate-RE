@@ -8935,6 +8935,9 @@ OBJECT_NAMES.update(dict.fromkeys(('extended_special_exponent_', 'extended_denor
 from verify_c_leaf import FP_WORD_SITES
 OBJECT_NAMES.update({symbol: obj for symbol, raw, obj in FP_WORD_SITES})
 
+from verify_c_leaf import FP_CONSTANT_SITES
+OBJECT_NAMES.update(dict.fromkeys((symbol for symbol, raw in FP_CONSTANT_SITES), 'fpconst'))
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

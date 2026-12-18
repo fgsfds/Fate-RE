@@ -8427,6 +8427,14 @@ for _symbol, _raw, _object in FP_WORD_SITES:
     SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
     _split_assembly_c_slices(_row[0], ((_start, _start + 4),), 'fp_word_' + format(_raw, 'x'))
 
+from verify_c_leaf import FP_CONSTANT_SITES
+for _symbol, _raw in FP_CONSTANT_SITES:
+    _address = _raw - 0x25600
+    _row = next(row for row in ROUTINES if row[3] <= _address and _address + 5 <= row[3] + row[4])
+    _start = _address - _row[3]
+    SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
+    _split_assembly_c_slices(_row[0], ((_start, _start + 5),), 'fp_constant_' + format(_raw, 'x'))
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
