@@ -8165,10 +8165,10 @@ for _symbol, _slices in _queue_offsets.items():
 _flag_slices = {}
 for _raw in (0x70b5f, 0x70b74, 0x70f6f, 0x70f80, 0x7101b):
     _address = _raw - 0x25600
-    _row = next(row for row in ROUTINES if row[3] <= _address and _address + 6 <= row[3] + row[4])
+    _row = next(row for row in ROUTINES if row[3] <= _address and _address + 9 <= row[3] + row[4])
     _start = _address - _row[3]
     _entry = _flag_slices.setdefault(_row[0], ([], {}))
-    _entry[0].append((_start, _start + 6))
+    _entry[0].append((_start, _start + 9))
     _entry[1][_start + 2] = 0x211763
     SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
 for _symbol, (_slices, _relocs) in _flag_slices.items():

@@ -1,6 +1,6 @@
 # Current C restoration status
 
-[Presentation queue flag loads](../src/engine/presentation_queue_flag.c) now supply 30 standalone assembly bytes across five paths.
+[Presentation queue flag loads and masks](../src/engine/presentation_queue_flag.c) now supply 45 standalone assembly bytes across five paths.
 
 [Presentation queue offsets](../src/engine/presentation_queue_offset.c) now supply 37 standalone assembly bytes across four paths.
 
@@ -439,12 +439,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 338,627 | 81.668% |
+| Compiler-generated instructions | 338,642 | 81.672% |
 | Compiler tables and alignment | 2,607 | 0.629% |
 | Inline assembly in C objects | 18,694 | 4.509% |
-| Standalone assembly, tables and alignment | 51,131 | 12.331% |
+| Standalone assembly, tables and alignment | 51,116 | 12.328% |
 | Unattributed code | 3,580 | 0.863% |
-| **Known assembly including inline assembly** | 69,825 | 16.840% |
+| **Known assembly including inline assembly** | 69,810 | 16.836% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.

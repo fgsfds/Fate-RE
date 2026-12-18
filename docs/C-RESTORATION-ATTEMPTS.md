@@ -2,7 +2,7 @@
 
 ## Presentation queue flag loads
 
-Watcom reproduced the indexed byte load with the original register allocation. The mask and subsequent branches remain in assembly. The verifier checks the DATA relocation at each placement.
+Watcom reproduced the indexed byte load with the original register allocation. The byte return type also reproduces the high and low masks. Subsequent branches remain in assembly. The verifier checks the DATA relocation at each placement.
 
 ## Presentation queue offsets
 
