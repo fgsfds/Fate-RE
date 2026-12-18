@@ -408,14 +408,14 @@ extern void preserve_ega_probe_order(void);
 extern unsigned char detect_legacy_color_display(void);
 #pragma aux detect_legacy_color_display "detect_color_adapter_" modify exact [eax];
 
-extern short bios_ega_switches(void);
-#pragma aux bios_ega_switches = "mov eax,1200h" "mov ebx,10h" "xor ecx,ecx" "xor edx,edx" "push bp" "int 10h" "pop bp" "xor ch,ch" value [cx] modify exact [eax ebx ecx edx];
-extern short bios_ega_configuration(void);
-#pragma aux bios_ega_configuration = "mov eax,1200h" "mov ebx,10h" "xor cl,cl" "xor edx,edx" "push bp" "int 10h" "pop bp" "movsx eax,bx" "sar eax,8" "xor bh,bh" value [ax] modify exact [eax ebx ecx edx];
+extern short bios_ega_switches(int service);
+#pragma aux bios_ega_switches = "mov ebx,10h" "xor ecx,ecx" "xor edx,edx" "push bp" "int 10h" "pop bp" "xor ch,ch" parm [eax] value [cx] modify exact [eax ebx ecx edx];
+extern short bios_ega_configuration(int service);
+#pragma aux bios_ega_configuration = "mov ebx,10h" "xor cl,cl" "xor edx,edx" "push bp" "int 10h" "pop bp" "movsx eax,bx" "sar eax,8" "xor bh,bh" parm [eax] value [ax] modify exact [eax ebx ecx edx];
 extern short bios_ega_memory(void);
 #pragma aux bios_ega_memory = value [bx] modify exact [];
-extern unsigned char bios_legacy_active_mode(void);
-#pragma aux bios_legacy_active_mode = "mov eax,0f00h" "xor ebx,ebx" "xor ecx,ecx" "xor edx,edx" "push bp" "int 10h" "pop bp" "and al,7fh" value [al] modify exact [eax ebx ecx edx];
+extern unsigned char bios_legacy_active_mode(int service);
+#pragma aux bios_legacy_active_mode = "xor ebx,ebx" "xor ecx,ecx" "xor edx,edx" "push bp" "int 10h" "pop bp" "and al,7fh" parm [eax] value [al] modify exact [eax ebx ecx edx];
 
 short detect_legacy_display_adapters(void)
 {
@@ -425,10 +425,10 @@ short detect_legacy_display_adapters(void)
     unsigned char __far *equipment;
     unsigned short primary, secondary;
 
-    if (bios_ega_switches() >= 0xc)
+    if (bios_ega_switches(0x1200) >= 0xc)
         goto fallback_color;
 
-    ega = bios_ega_configuration();
+    ega = bios_ega_configuration(0x1200);
     if (ega > 1 || bios_ega_memory() > 3) {
         color = detect_legacy_color_display();
         goto probe_mono;
@@ -455,7 +455,7 @@ probe_mono:
     mono = detect_mono_display();
 
 query_current_mode:
-    mode = bios_legacy_active_mode();
+    mode = bios_legacy_active_mode(0xf00);
     if (mode == 7 || mode == 0xb || mode == 0xf) {
         secondary = color;
         primary = mono;

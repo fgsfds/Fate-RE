@@ -1,0 +1,44 @@
+{
+  "bytes": 230,
+  "symbol": "detect_legacy_display_adapters_",
+  "previous_inline": 74,
+  "transferred_ranges": [
+    [
+      8,
+      13
+    ],
+    [
+      40,
+      45
+    ],
+    [
+      166,
+      171
+    ]
+  ],
+  "inline_bytes": 59,
+  "inline_offsets": [
+    [
+      13,
+      30
+    ],
+    [
+      45,
+      68
+    ],
+    [
+      111,
+      116
+    ],
+    [
+      171,
+      185
+    ]
+  ],
+  "before_source_sha256": "9b851864a8f6bd7a7fae8c795ce84537d3428efa5b0e18929f461b0b2ce493a3",
+  "source_sha256": "66d5ff9b457dfc21d53350883177cd98454417e9caa2c5f57c512a788d251f55",
+  "ordinary_object_sha256": "5ee2ddea8ecb996488bb139975a40e55b401874c8f8eee8653b25ec7eb9580fd",
+  "marker_object_sha256": "abbb534716add2d9d4aa37802c22770c65bb8666fa093fbe3d6d2301cae97672",
+  "baseline_marker_sha256": "1a940a238bd17c04bfa68c3dc2931c7ba4279799b2ba83e11497948a04f1b16c",
+  "method": "Watcom 10.5 ordinary and marked objects, exact placed comparisons"
+}
