@@ -1284,3 +1284,5 @@ runtime/graphics_text_scroll_count txtscnt
 engine/presentation_plane_mask plnmask
 
 runtime/graphics_rom_scan_step romstep
+
+runtime/graphics_adapter_results adapres

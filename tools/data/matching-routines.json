@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 15030,
-  "unique_code_bytes": 363661,
+  "routines": 15034,
+  "unique_code_bytes": 363681,
   "le_pointers": 20937,
   "non_routine_code_spans": [
     {
@@ -148361,6 +148361,16 @@
       "le_pointers": 0
     },
     {
+      "symbol": "adapter_result_code_7_",
+      "object": "adapres.obj",
+      "object_sha256": "f210b7a6b02087c73d45001b6ebb0cd52aa96ce375db2dd8e4fb0c51b863919c",
+      "sha256": "415721f4c727c6ce4d436c6953ccef0cc0f22d766e96e71153b16eda6d1b00b2",
+      "raw_offset": "0x985ec",
+      "loaded_address": "0x72fec",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
       "symbol": "rom_scan_cursor_",
       "object": "romstep.obj",
       "object_sha256": "464d108e5dc0d23a3b1b20d63e313bd9e38142126ad0f88bdb589548d3cfff96",
@@ -148388,6 +148398,16 @@
       "raw_offset": "0x985fc",
       "loaded_address": "0x72ffc",
       "bytes": 15,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "adapter_result_code_8_",
+      "object": "adapres.obj",
+      "object_sha256": "f210b7a6b02087c73d45001b6ebb0cd52aa96ce375db2dd8e4fb0c51b863919c",
+      "sha256": "62a730465dafe5179bdd4fb653d0522a5239c02b28af2cc88ec52e0effb080cb",
+      "raw_offset": "0x98676",
+      "loaded_address": "0x73076",
+      "bytes": 5,
       "le_pointers": 0
     },
     {
@@ -148428,6 +148448,16 @@
       "raw_offset": "0x986ae",
       "loaded_address": "0x730ae",
       "bytes": 1,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "adapter_result_code_10_",
+      "object": "adapres.obj",
+      "object_sha256": "f210b7a6b02087c73d45001b6ebb0cd52aa96ce375db2dd8e4fb0c51b863919c",
+      "sha256": "893cf494fcc62e737912ad2d53deb60f371c7f32d653d564b722c63606c3e14a",
+      "raw_offset": "0x986d0",
+      "loaded_address": "0x730d0",
+      "bytes": 5,
       "le_pointers": 0
     },
     {
@@ -148688,6 +148718,16 @@
       "raw_offset": "0x987d4",
       "loaded_address": "0x731d4",
       "bytes": 8,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "adapter_result_code_12_",
+      "object": "adapres.obj",
+      "object_sha256": "f210b7a6b02087c73d45001b6ebb0cd52aa96ce375db2dd8e4fb0c51b863919c",
+      "sha256": "39833ba12cd3c0ac0ee170e681d5b300f0738b379668ad7f33fb7fdd13a09501",
+      "raw_offset": "0x987e8",
+      "loaded_address": "0x731e8",
+      "bytes": 5,
       "le_pointers": 0
     },
     {

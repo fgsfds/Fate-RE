@@ -8871,6 +8871,9 @@ OBJECT_NAMES['capture_byte_value_'] = 'plnmask'
 for _symbol in ('rom_scan_cursor_', 'rom_scan_advance_', 'rom_scan_second_'):
     OBJECT_NAMES[_symbol] = 'romstep'
 
+for _n in (7, 8, 10, 12):
+    OBJECT_NAMES[f'adapter_result_code_{_n}_'] = 'adapres'
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

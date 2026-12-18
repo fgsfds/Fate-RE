@@ -1,5 +1,9 @@
 # Unresolved C restoration attempts
 
+## Video adapter results
+
+The original result loads match C return constants. BIOS calls and hardware probes retain their existing implementations.
+
 ## Video ROM scan updates
 
 Register-bound frame access reproduces the cursor, remaining length and local updates in both scan paths. The existing signed loads remain separately verified.

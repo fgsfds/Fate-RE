@@ -125,7 +125,7 @@ probe_video_adapter:
     pop ds
     test ecx, ecx
     jne short .advance_oak_search
-    mov eax, 7
+    times 5 db 0 ; C-owned Oak result
     jmp near .done
 .advance_oak_search:
     times 2 db 0 ; C-owned ROM scan cursor
@@ -180,7 +180,7 @@ probe_video_adapter:
     pop ds
     test ecx, ecx
     jne short .advance_trident_search
-    mov eax, 8
+    times 5 db 0 ; C-owned Trident result
     jmp near .done
 .advance_trident_search:
     times 4 db 0 ; C supplies this graphics instruction sequence.
@@ -203,7 +203,7 @@ probe_video_adapter:
     jne short .query_6f_bios
     cmp byte es:[eax + 3], 0x66
     jne short .query_6f_bios
-    mov eax, 0xa
+    times 5 db 0 ; C-owned ROM result
     jmp near .done
 .query_6f_bios:
     mov eax, 0x6f00
@@ -311,7 +311,7 @@ probe_video_adapter:
     jl short .query_vbe
     cmp ax, strict word 0x31
     jg short .query_vbe
-    mov eax, 0xc
+    times 5 db 0 ; C-owned BIOS result
     jmp near .done
 .query_vbe:
     times 5 db 0 ; C supplies the register constant.

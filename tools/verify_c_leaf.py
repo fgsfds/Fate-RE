@@ -36159,3 +36159,12 @@ for _symbol, _raw, _size, _public, _lo, _hi in (
     LEAVES[_symbol] = (_raw, _size)
     LEAF_CODE_SLICES[_symbol] = (_public, _lo, _hi, 17)
 
+
+
+for _n, _raw in ((7, 0x985ec), (8, 0x98676), (10, 0x986d0), (12, 0x987e8)):
+    _public = f'adapter_result_{_n}_'
+    _symbol = f'adapter_result_code_{_n}_'
+    LEAF_CONTEXT_FIXUPS[_public] = {}
+    LEAVES[_symbol] = (_raw, 5)
+    LEAF_CODE_SLICES[_symbol] = (_public, 0, 5, 6)
+
