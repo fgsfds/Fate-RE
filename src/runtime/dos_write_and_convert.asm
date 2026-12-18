@@ -173,9 +173,7 @@ write_:
 .flush_tail:
     test esi, esi
     je short .return_count
-    mov ebx, dword [ebp - 0x1c]
-    mov edx, dword [ebp - 8]
-    mov ecx, esi
+    times 8 db 0 ; C-owned DOS write tail arguments
     mov ah, 0x40
     int 0x21
     rcl eax, 1

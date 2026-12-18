@@ -8882,6 +8882,8 @@ OBJECT_NAMES['write_loop_save_source_'] = 'wrcopy'
 
 OBJECT_NAMES['prepare_write_chunk_'] = 'wrprep'
 
+OBJECT_NAMES['prepare_write_tail_'] = 'wrtail'
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

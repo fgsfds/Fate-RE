@@ -1289,3 +1289,4 @@ runtime/graphics_adapter_results adapres
 
 runtime/write_chunk_reset wrreset
 runtime/write_chunk_prepare wrprep
+runtime/write_tail_prepare wrtail

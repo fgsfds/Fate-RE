@@ -565,6 +565,11 @@
       "source": "src/runtime/write_chunk_prepare.c",
       "evidence": "tools/data/watcom-write-chunk-prepare-transfer.json",
       "sha256": "2818eeca3714204fa69ae6725b58fe2e300f0f9fcc6c9e47ffe7f8b7e9bf97a7"
+    },
+    {
+      "source": "src/runtime/write_tail_prepare.c",
+      "evidence": "tools/data/watcom-write-tail-prepare-transfer.json",
+      "sha256": "863a316986cbfcee04968b5f1968876060808b9177ddf91923cde070ad1a9f9f"
     }
   ]
 }
