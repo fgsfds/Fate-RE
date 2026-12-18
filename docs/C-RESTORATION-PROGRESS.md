@@ -1,5 +1,7 @@
 # Current C restoration status
 
+[VGA palette iteration](../src/engine/capture_vga_palette_next.c) now uses a C-generated index increment and comparison. Seven standalone assembly bytes transferred.
+
 [VGA capture palette setup and reads](../src/engine/capture_vga_palette_byte.c) now use C for loop state and byte expansion. Twenty-four compiler bytes and two hardware input/output bytes moved from standalone assembly.
 
 [Graphics cursor steps](../src/runtime/graphics_byte_steps.c) now supply six additional 320-byte cursor adjustments in the column renderers. Thirty-six assembly bytes transferred.
@@ -417,12 +419,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 337,971 | 81.510% |
+| Compiler-generated instructions | 337,978 | 81.511% |
 | Compiler tables and alignment | 2,607 | 0.629% |
 | Inline assembly in C objects | 18,694 | 4.509% |
-| Standalone assembly, tables and alignment | 51,787 | 12.490% |
+| Standalone assembly, tables and alignment | 51,780 | 12.488% |
 | Unattributed code | 3,580 | 0.863% |
-| **Known assembly including inline assembly** | 70,481 | 16.998% |
+| **Known assembly including inline assembly** | 70,474 | 16.996% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.

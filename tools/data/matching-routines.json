@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 14871,
-  "unique_code_bytes": 362852,
+  "routines": 14872,
+  "unique_code_bytes": 362859,
   "le_pointers": 20911,
   "non_routine_code_spans": [
     {
@@ -90329,6 +90329,16 @@
       "loaded_address": "0x4c7b6",
       "bytes": 16,
       "le_pointers": 1
+    },
+    {
+      "symbol": "capture_vga_palette_next_",
+      "object": "capvgan.obj",
+      "object_sha256": "fc11a272a23467514c9d74aec63bc58d4f0859fca9f8e355a6b11e485ac5bd61",
+      "sha256": "01dd40d36295010cbb5c1df81b747c61193eadebeead960235e3e9c01fe3e041",
+      "raw_offset": "0x71dee",
+      "loaded_address": "0x4c7ee",
+      "bytes": 7,
+      "le_pointers": 0
     },
     {
       "symbol": "capture_palette_compare_",

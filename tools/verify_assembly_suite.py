@@ -7971,6 +7971,14 @@ for _raw in (0x990aa, 0x990c9):
     _split_assembly_c_slices(_row[0], ((_address - _row[3], _address + 8 - _row[3]),),
                              f'line_prefix_{_raw:x}')
 
+# The loop branches to the comparison after the initial index increment.
+_address = 0x71dee - 0x25600
+_row = next(row for row in ROUTINES if row[3] <= _address and _address + 7 <= row[3] + row[4])
+SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
+_split_assembly_c_slices(_row[0], ((_address - _row[3], _address + 7 - _row[3]),),
+                         'vga_palette_next')
+
+
 # The VGA palette index setup precedes the component reader.
 _address = 0x71daa - 0x25600
 _row = next(row for row in ROUTINES if row[3] <= _address and _address + 10 <= row[3] + row[4])

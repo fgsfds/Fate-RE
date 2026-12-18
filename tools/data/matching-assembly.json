@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 4168,
-  "unique_code_bytes": 51787,
+  "routines": 4169,
+  "unique_code_bytes": 51780,
   "le_pointers": 1638,
   "non_routine_code_spans": [
     {
@@ -51359,7 +51359,19 @@
       "le_pointers": 0
     },
     {
-      "symbol": "capture_pixels_tail_vga_palette_start_retained_0",
+      "symbol": "capture_pixels_tail_vga_palette_next_retained_suffix",
+      "source": "src/engine/screencapture.asm",
+      "binary": "screencapture.bin",
+      "sha256": "14aa1a096fe7fd19f292d92e7b62cd3d04e84e464f63f428df37192a978c3bbe",
+      "bytes": 8,
+      "raw_offset": "0x71df5",
+      "loaded_address": "0x4c7f5",
+      "public_entry": "0x4c7f5",
+      "binary_offset": 761,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "capture_pixels_tail_vga_palette_next_retained_0_vga_palette_start_retained_0",
       "source": "src/engine/screencapture.asm",
       "binary": "screencapture.bin",
       "sha256": "9000a01cf530cc26abc967f545334acdfa2da817e57defcba90ca59ff47e3a41",
@@ -51371,7 +51383,7 @@
       "le_pointers": 5
     },
     {
-      "symbol": "capture_pixels_tail_vga_palette_start_retained_suffix_vga_palette_retained_0",
+      "symbol": "capture_pixels_tail_vga_palette_next_retained_0_vga_palette_start_retained_suffix_vga_palette_retained_0",
       "source": "src/engine/screencapture.asm",
       "binary": "screencapture.bin",
       "sha256": "1ee636d657c0e4bc41b1f1efe5a2007be7a8fbf8b0267bb26298039f6d0c2cfb",
@@ -51383,11 +51395,11 @@
       "le_pointers": 0
     },
     {
-      "symbol": "capture_pixels_tail_vga_palette_start_retained_suffix_vga_palette_retained_suffix",
+      "symbol": "capture_pixels_tail_vga_palette_next_retained_0_vga_palette_start_retained_suffix_vga_palette_retained_suffix",
       "source": "src/engine/screencapture.asm",
       "binary": "screencapture.bin",
-      "sha256": "385d27c7f8a61a6d7b1f90bfd017957653dc4e246790a4871208f5698712dbcc",
-      "bytes": 55,
+      "sha256": "604cacf7fddf4a8f811bdfe8bb7301259475d81eafae08b0c68296e151ccb37e",
+      "bytes": 40,
       "raw_offset": "0x71dc6",
       "loaded_address": "0x4c7c6",
       "public_entry": "0x4c7c6",

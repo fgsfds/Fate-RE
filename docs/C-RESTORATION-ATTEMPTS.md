@@ -1,5 +1,7 @@
 # Unresolved C restoration attempts
 
+The VGA palette index and limit match seven bytes of the size-independent Watcom function prefix. The boolean return suffix is excluded, and the original branch into the comparison remains intact.
+
 VGA palette initialization and component capture match 26 bytes. Marker builds identify one port instruction in each C helper, and the linked executable matches.
 
 The plugin fragment search found six graphics cursor adjustments matching the existing Watcom C helpers. Reused their six-byte prefixes and verified the full executable.

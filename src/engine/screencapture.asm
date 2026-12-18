@@ -300,10 +300,10 @@ section .capture_after_error align=1 vstart=0x4c734 follows=.capture_body
     jl near .branch_3be
 
 .branch_486:
-    inc ecx
+    db 0 ; C-owned index increment
 
 .branch_487:
-    cmp ecx, 0x300
+    times 6 db 0 ; C-owned limit comparison
     jl short .branch_44e
     jmp short .branch_4e9
 
