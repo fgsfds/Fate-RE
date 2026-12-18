@@ -4656,8 +4656,9 @@ ROUTINES = [
         if address <= site + 0x59d2c < address + size})
       for name, address, size in DRAWMAPVIEW_PARTS),
     ('screencapture_', 'engine/screencapture.asm', 'screencapture.bin', 0x4c368, 14, {}),
-    ('capture_pixels_asm_4c528', 'engine/screencapture.asm', 'screencapture.bin', 0x4c528, 74,
-     {site - 0x1c0: target for site, target in SCREENCAPTURE_POINTERS.items() if 0x1c0 <= site < 0x20e}),
+    ('capture_pixels_asm_4c528', 'engine/screencapture.asm', 'screencapture.bin', 0x4c528, 56,
+     {site - 0x1c0: target for site, target in SCREENCAPTURE_POINTERS.items() if 0x1c0 <= site < 0x1f8}),
+    ('capture_pixels_geometry_tail', 'engine/screencapture.asm', 'screencapture.bin', 0x4c567, 11, {}),
     ('capture_pixels_asm_4c576', 'engine/screencapture.asm', 'screencapture.bin', 0x4c576, 436,
      {site - 0x20e: target for site, target in SCREENCAPTURE_POINTERS.items() if 0x20e <= site < 0x3c2}),
     ('capture_pixels_tail', 'engine/screencapture.asm', 'screencapture.bin', 0x4c734, 201,
@@ -5118,6 +5119,7 @@ GROUP_SLICES = {
     'capture_after_open': (14, 848),
     'capture_header_join': (27, 848),
     'capture_pixels_asm_4c528': (54, 848),
+    'capture_pixels_geometry_tail': (117, 848),
     'capture_pixels_asm_4c576': (132, 848),
     'capture_pixels_tail': (568, 848),
     'capture_palette_choose': (769, 848),
@@ -6006,7 +6008,7 @@ DATA_POINTER_SITES = {
                       **{name: tuple(site + 0x59d2c - address for site in DRAWMAPVIEW_POINTERS
                                       if address <= site + 0x59d2c < address + size)
                          for name, address, size in DRAWMAPVIEW_PARTS},
-                      'capture_pixels_asm_4c528': tuple(site - 0x1c0 for site in SCREENCAPTURE_POINTERS if 0x1c0 <= site < 0x20e),
+                      'capture_pixels_asm_4c528': tuple(site - 0x1c0 for site in SCREENCAPTURE_POINTERS if 0x1c0 <= site < 0x1f8),
                       'capture_pixels_asm_4c576': tuple(site - 0x20e for site in SCREENCAPTURE_POINTERS if 0x20e <= site < 0x3c2),
                       'capture_pixels_tail': tuple(site - 0x3cc for site in SCREENCAPTURE_POINTERS if 0x3cc <= site < 0x495),
                       'capture_palette_flush': tuple(site - 0x4b6 for site in SCREENCAPTURE_POINTERS if 0x4b6 <= site < 0x4e9),

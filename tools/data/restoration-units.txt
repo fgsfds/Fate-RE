@@ -544,6 +544,7 @@ engine/drawmasks_projection drawproj
 engine/capture_header pcxhdr
 engine/capture_open capopen
 engine/capture_pixel_setup capset
+engine/capture_legacy_geometry capgeom
 engine/capture_close capclose
 engine/capture_palette_byte pcxstep
 engine/setgamemode_init setinit

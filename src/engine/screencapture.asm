@@ -70,8 +70,7 @@ section .capture_body align=1 vstart=0x4c50f follows=.header_join
     jmp short .branch_20a
 
 .branch_1f8:
-    mov eax, ebx
-    mov ecx, 0x280
+    times 7 db 0 ; C-owned capture_legacy_geometry
     lea eax, [eax + eax*4]
     mov ebp, eax
     mov dword [esp], ecx

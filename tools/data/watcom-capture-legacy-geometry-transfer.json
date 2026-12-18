@@ -1,0 +1,12 @@
+{
+  "symbol": "capture_legacy_geometry_",
+  "raw_offset": 465760,
+  "bytes": 7,
+  "inline_bytes": 0,
+  "compiler_bytes": 7,
+  "inline_offsets": [],
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "previous_assembly_sha256": "5fcf3afae0d14fbc6d238a1174368ac00188a0fa1f38513e079c76d9643a6bc4",
+  "source_sha256": "1b787436d83c9cb6b999c0cc82da8d2f705acdfe6029fcce4082bb9bb1444a58",
+  "object_sha256": "dcf9daca71aecb694ec28de4480def08be15114e9b7ee8162a47ff298812630b"
+}

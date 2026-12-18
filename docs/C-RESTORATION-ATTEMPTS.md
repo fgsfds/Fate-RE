@@ -1,5 +1,7 @@
 # Unresolved C restoration attempts
 
+Legacy screen capture geometry matched seven bytes with no fixups. Corrected the retained assembly span offset after the first verification rejected it.
+
 Verified the DPMI release selector move against the ordinary and marked objects. Two inline bytes moved to C.
 
 Verified four DOS buffer allocation register-move bytes as native C. A service-number argument variant changed the emitted code and was rejected.

@@ -8152,6 +8152,7 @@ OBJECT_NAMES['movement_compare_sector_registers_'] = 'movcmp'
 OBJECT_NAMES['capture_pixel_setup_'] = 'capset'
 OBJECT_NAMES['capture_pixel_mode_load_'] = 'capset'
 OBJECT_NAMES['capture_pixel_loop_init_'] = 'capset'
+OBJECT_NAMES['capture_legacy_geometry_'] = 'capgeom'
 OBJECT_NAMES['clippoly_successor_load_'] = 'clpstfr'
 OBJECT_NAMES['clippoly_successor_store_'] = 'clpstfr'
 

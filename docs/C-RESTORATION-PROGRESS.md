@@ -1,5 +1,7 @@
 # Current C restoration status
 
+[Legacy screen capture geometry](../src/engine/capture_legacy_geometry.c) now supplies the coordinate move and width constant from C. Seven standalone assembly bytes transferred.
+
 [Graphics DOS buffer release](../src/runtime/graphics_dos_buffer.c) now passes the selector through compiler-generated register moves. Two inline bytes moved to C, confirmed by marker comparison.
 
 [Graphics DOS buffer allocation](../src/runtime/graphics_dos_buffer.c) now passes the paragraph count through compiler-generated register moves. Four inline bytes moved to C, as confirmed by marker comparison.
@@ -407,12 +409,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 337,890 | 81.490% |
+| Compiler-generated instructions | 337,897 | 81.492% |
 | Compiler tables and alignment | 2,607 | 0.629% |
 | Inline assembly in C objects | 18,692 | 4.508% |
-| Standalone assembly, tables and alignment | 51,870 | 12.510% |
+| Standalone assembly, tables and alignment | 51,863 | 12.508% |
 | Unattributed code | 3,580 | 0.863% |
-| **Known assembly including inline assembly** | 70,562 | 17.018% |
+| **Known assembly including inline assembly** | 70,555 | 17.016% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.
