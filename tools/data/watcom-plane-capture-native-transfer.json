@@ -1,0 +1,44 @@
+{
+  "symbol": "capture_plane_",
+  "bytes": 49,
+  "previous_inline": 33,
+  "inline_bytes": 24,
+  "inline_offsets": [
+    [
+      0,
+      3
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      18,
+      22
+    ],
+    [
+      29,
+      42
+    ],
+    [
+      46,
+      48
+    ]
+  ],
+  "before_sha256": "c841c5d16a850c037fd811eb2ed3bf8e126ec080f8f4c25d8009e00a818b8adf",
+  "after_sha256": "d7dbbece2fe54d38d1d4e99f8d357116d1f615f94a9a52512b1baccf7cc69c11",
+  "marker_sha256": "9e66a2496a2a7b7a9685cf2fa86cf6f4e1806aba0d491b9f71f88786f990966d",
+  "transferred_ranges": [
+    [
+      9,
+      12
+    ],
+    [
+      23,
+      29
+    ]
+  ],
+  "after_marker_sha256": "f27f8169ddcde89cc0fc17fdb019051881e62ccfd90dd3fca5d0698dbdacc85f",
+  "before_source_sha256": "91a1549f46733f616c2b488077d0d025b4c9528143862285c6b3040209322dd4",
+  "source_sha256": "d5cf8b073a5f6078eac099965b35baecd5cdbc927f2a21589ec7c1bd958137a1"
+}

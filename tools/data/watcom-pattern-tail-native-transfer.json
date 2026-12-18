@@ -1,0 +1,48 @@
+{
+  "symbol": "prepare_pattern_tail_",
+  "bytes": 59,
+  "previous_inline": 45,
+  "inline_bytes": 43,
+  "inline_offsets": [
+    [
+      0,
+      3
+    ],
+    [
+      7,
+      11
+    ],
+    [
+      13,
+      15
+    ],
+    [
+      17,
+      36
+    ],
+    [
+      40,
+      42
+    ],
+    [
+      44,
+      54
+    ],
+    [
+      55,
+      58
+    ]
+  ],
+  "before_sha256": "fe346cc39ac5ef9fd94209709ea5b552366d8fef099d4a1aa2b7e9b5dc35edea",
+  "after_sha256": "07f24737a941285443dc91008a7b231768609606af1824a4d97981141796cb2b",
+  "marker_sha256": "e2970f1b43558fceddaf3448add9c85506e675f7f40f65d70647cb03cbfa7ba0",
+  "transferred_ranges": [
+    [
+      11,
+      13
+    ]
+  ],
+  "after_marker_sha256": "531e911d515a0a23ead271301be170089aaf04b0f8f47679e6db6048f87a9362",
+  "before_source_sha256": "27f47e1a6d8a135b4b151440a45638ecab6771e9597f8b3fdf721596ec39486c",
+  "source_sha256": "b1fb46612724973e7a0007778fa4a502155596f23cf86960575cf426182dc695"
+}

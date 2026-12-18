@@ -3,7 +3,9 @@
 extern unsigned tail_count(void);
 #pragma aux tail_count = "and ebp,7" value [ebp] modify exact [];
 extern void start_tail(void);
-#pragma aux start_tail = "mov al,8" 0x8b 0xcd "mov ch,0xff" modify exact [al ecx];
+#pragma aux start_tail = "mov al,8" 0x8b 0xcd modify exact [al ecx];
+extern void high_mask(unsigned char);
+#pragma aux high_mask = "" parm [ch] modify exact [];
 extern unsigned char shift_tail(void);
 #pragma aux shift_tail = "shr ch,cl" value [ch] modify exact [ch];
 extern unsigned char tail_mask(unsigned char);
@@ -35,6 +37,7 @@ void prepare_pattern_tail(void)
     if (count) {
         unsigned char mask;
         start_tail();
+        high_mask(0xff);
         mask = shift_tail();
         mask = tail_mask(~mask);
         send_tail();

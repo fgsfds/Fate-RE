@@ -1,5 +1,7 @@
 # Unresolved C restoration attempts
 
+Compared nine planar count and read bytes and two patterned-tail mask bytes against ordinary and marked Watcom objects. The alternate direct count expression produced LEA and was rejected.
+
 Matched two graphics register constants against the compiled text font setup. Ten bytes moved from standalone assembly.
 
 Matched three signed local loads using the verified span drawing C output. Twelve bytes moved from standalone assembly.
