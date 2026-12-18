@@ -35,7 +35,7 @@ draw_clipped_patterned_line:
     call clip_graphics_line
     test ax, ax
     jne near .rejected
-    cmp si, -1
+    times 4 db 0 ; C supplies the register operation.
     je short .draw
     mov eax, dword [ebp - 8]
     cmp ax, word [ebp - 4]
@@ -120,7 +120,7 @@ dispatch_device_line_tail_after_c_branch:
     push esi
     push eax
     push ecx
-    movsx eax, di
+    times 3 db 0 ; C supplies the register operation.
     push eax
     movsx eax, word [ebp - 8]
     jmp short .draw
@@ -130,7 +130,7 @@ dispatch_device_line_tail_after_c_branch:
     push eax
     movsx eax, word [ebp - 8]
     push eax
-    movsx eax, di
+    times 3 db 0 ; C supplies the register operation.
 .draw:
     movsx ebx, word [screen_pixel_mask]
     push eax

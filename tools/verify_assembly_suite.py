@@ -7926,8 +7926,8 @@ from verify_c_leaf import RENDER_NATIVE_SLICES
 for _symbol, _raw, _public, _lo, _hi, _size, _object in RENDER_NATIVE_SLICES:
     _address = _raw - 0x25600
     _row = next(row for row in ROUTINES if row[3] <= _address and _address + _hi - _lo <= row[3] + row[4])
-    if _address == _row[3]:
-        SPLIT_ENTRY_POINTS[_row[0]] = _address
+    # Preserve the entry even when the first replacement lies inside the routine.
+    SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
     _relocations = {}
     if _public == 'select_crtc_bank_' and _lo in (2, 20):
         _field = _address - _row[3] + (2 if _lo == 2 else 1)

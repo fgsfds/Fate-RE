@@ -3,10 +3,13 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from bind_x87_dispatch import bind_x87_dispatch
+from bind_x87_dispatch import bind_x87_dispatch, target_addresses
 
 
 class DispatchBinding(unittest.TestCase):
+    def test_split_handler_keeps_its_entry_address(self):
+        self.assertEqual(target_addresses()['fnsave'], 0x6872d)
+
     def setUp(self):
         self.segments = [None] * 6 + [{'cls': 'CODE', 'data': bytes(704)}]
         self.publics = ((6, 0, '_x87_address_dispatch'), (6, 192, '_x87_memory_dispatch'),

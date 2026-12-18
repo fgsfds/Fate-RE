@@ -301,7 +301,7 @@ probe_video_adapter:
     sub eax, eax
     in al, dx
     mov ebx, eax
-    movsx eax, si
+    times 3 db 0 ; C supplies the register operation.
     out dx, al
     cmp bl, 5
     jne short .segment_register_only
@@ -328,7 +328,7 @@ probe_video_adapter:
     mov eax, 0x100
     lea edx, [ebp - 0x20]
     call allocate_graphics_dos_buffer
-    test ax, ax
+    times 3 db 0 ; C supplies the register operation.
     je short .unknown
     mov es, word [ebp - 0x1a]
     push 0
@@ -340,7 +340,7 @@ probe_video_adapter:
     times 5 db 0 ; C supplies the register constant.
     mov esi, dword [ebp - 0x1e]
     call call_graphics_real_mode_interrupt
-    cmp ax, strict word 0x4f
+    times 4 db 0 ; C supplies the register operation.
     jne short .invalid_vbe_signature
     cmp byte es:[esi], 0x56
     jne short .invalid_vbe_signature

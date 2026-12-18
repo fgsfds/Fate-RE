@@ -162,7 +162,7 @@ frstor:
     shr ebx, 0xb
     lea ebx, [ebx + ebx*4]
     db 0x03, 0xdb ; ADD ebx, ebx uses the register-destination opcode.
-    mov ecx, 8
+    times 5 db 0 ; C supplies the register operation.
 
 restore_register:
     lea edi, [ebp + ebx + 0x1c]
@@ -181,7 +181,7 @@ fnsave:
     db 0x8b, 0xfe ; MOV edi, esi uses the register-destination opcode.
     db 0x8b, 0xf5 ; MOV esi, ebp uses the register-destination opcode.
     rep movsd
-    mov ecx, 8
+    times 5 db 0 ; C supplies the register operation.
 
 save_register:
     lea esi, [ebx + ebp + 0x1c]

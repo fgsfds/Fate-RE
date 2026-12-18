@@ -92,7 +92,7 @@ dispatch_interrupt_extended:
     ret
 
 load_interrupt_extended:
-    and eax, 0xff
+    times 5 db 0 ; C supplies the register operation.
     lea eax, [nosplit eax + eax*2]
     lea eax, [cs:eax + interrupt_vectors]
     push eax

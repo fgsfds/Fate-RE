@@ -310,7 +310,7 @@ configure_other_text_font:
     xor ebx, ebx
     xor edx, edx
     video_bios
-    movsx eax, si
+    times 3 db 0 ; C supplies the register operation.
     and eax, 0xff00
     mov edx, 0x3d4
     add eax, 9

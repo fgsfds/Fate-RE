@@ -11,7 +11,7 @@ extend_single:
     sar ecx, 23
     and cx, strict word 0xff
     je short .store
-    shl eax, 8
+    times 3 db 0 ; C supplies the register operation.
     cmp cl, 0xff
     je short .special
     add cx, strict word 0x3f80

@@ -38,7 +38,7 @@ install_dpmi_emulator:
     xor ebx, ebx
     mov ah, 0xfa
     int 0x2f
-    test ax, ax
+    times 3 db 0 ; C supplies the register operation.
     jne short check_dpmi_emulator
     mov dh, 1
     mov al, 0x1e

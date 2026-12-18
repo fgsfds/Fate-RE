@@ -38,7 +38,7 @@ set_extended_graphics_mode:
     mov eax, 0x100
     lea edx, [ebp - 0xc]
     call allocate_graphics_dos_buffer
-    test ax, ax
+    times 3 db 0 ; C supplies the register operation.
     je near .done
     push 0
     movsx eax, word [ebp - 0xc]
@@ -50,7 +50,7 @@ set_extended_graphics_mode:
     times 5 db 0 ; C supplies the register constant.
     call call_graphics_real_mode_interrupt
     mov dword [ebp - 4], eax
-    cmp ax, strict word 0x4f
+    times 4 db 0 ; C supplies the register operation.
     jne short .release_mode_info
     mov edi, dword [ebp - 6]
     mov ebx, dword [ebp - 0xa]

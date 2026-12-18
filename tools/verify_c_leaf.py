@@ -35604,6 +35604,21 @@ LEAF_CONTEXT_SHA256['presentation_extent_ebx_'] = '0bd13a6cbca03e4c41a425c195d40
 
 # Reuse signed comparison results and pixel-to-byte shifts from verified C.
 RENDER_NATIVE_SLICES = (
+    ('native_register_8c740_', 0x8c740, 'fill_polygon_span_is_empty_', 14, 19, 23, 'polyspan'),
+    ('native_register_8dd3a_', 0x8dd3a, 'get_fill_pattern_', 12, 17, 42, 'gfxfill'),
+    ('native_register_8dd0f_', 0x8dd0f, 'get_fill_pattern_', 12, 17, 42, 'gfxfill'),
+    ('native_register_8f3b0_', 0x8f3b0, 'scale_graphics_byte_eax_', 0, 3, 4, 'spanoffs'),
+    ('native_register_9029f_', 0x9029f, 'draw_clipped_patterned_line_', 39, 42, 176, 'gclipwr'),
+    ('native_register_987ab_', 0x987ab, 'move_graphics_rows_', 49, 52, 307, 'growmov'),
+    ('native_register_987ff_', 0x987ff, 'draw_clipped_patterned_line_', 39, 42, 176, 'gclipwr'),
+    ('native_register_98826_', 0x98826, 'set_vbe_mode_retry_', 17, 21, 83, 'vberet'),
+    ('native_register_97294_', 0x97294, 'draw_clipped_patterned_line_', 50, 54, 176, 'gclipwr'),
+    ('native_register_9737f_', 0x9737f, 'clear_graphics_region_', 66, 69, 94, 'gfxclip'),
+    ('native_register_97391_', 0x97391, 'clear_graphics_region_', 66, 69, 94, 'gfxclip'),
+    ('native_register_95da2_', 0x95da2, 'draw_clipped_patterned_line_', 39, 42, 176, 'gclipwr'),
+    ('native_register_95dcb_', 0x95dcb, 'set_vbe_mode_retry_', 17, 21, 83, 'vberet'),
+    ('native_register_9500d_', 0x9500d, 'toggle_graphics_cursor_line_', 108, 111, 155, 'gfxclip'),
+    ('native_register_9693b_', 0x9693b, 'move_graphics_rows_', 49, 52, 307, 'growmov'),
     ('graphics_register_986ae_', 0x986ae, 'sign_extend_word_eax_', 0, 1, 2, "gfxregs"),
     ('graphics_register_98860_', 0x98860, 'clear_register_eax_', 0, 2, 3, "gfxregs"),
     ('graphics_register_95790_', 0x95790, 'zero_extend_word_eax_', 0, 3, 4, "gfxregs"),

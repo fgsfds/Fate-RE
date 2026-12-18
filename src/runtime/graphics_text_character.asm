@@ -54,7 +54,7 @@ draw_text_character:
     imul ecx, [ebp-44]
     movsx esi, word [text_columns]
     add eax, ecx
-    movsx ecx, di
+    times 3 db 0 ; C supplies the register operation.
     imul esi, ecx
     mov es, dx
     movzx dx, byte [text_attribute]
