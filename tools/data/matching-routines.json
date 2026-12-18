@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 14854,
-  "unique_code_bytes": 362741,
+  "routines": 14855,
+  "unique_code_bytes": 362747,
   "le_pointers": 20908,
   "non_routine_code_spans": [
     {
@@ -141198,6 +141198,16 @@
       "raw_offset": "0x94bcf",
       "loaded_address": "0x6f5cf",
       "bytes": 4,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "scroll_frame_setup_",
+      "object": "gfxlpre.obj",
+      "object_sha256": "926dd86d994859199e128e6b78395d07ebf5697c7fab105d5680ffe26ac2846a",
+      "sha256": "bd25d9eaf44a45776d3b451adf7a8dd8a3f4923fc1558e3c9ca84b18efb9ec7b",
+      "raw_offset": "0x94bd3",
+      "loaded_address": "0x6f5d3",
+      "bytes": 6,
       "le_pointers": 0
     },
     {

@@ -238,6 +238,7 @@ def instructions(row, markers):
             'row_width_load_94e5e_': (),
             'row_destination_device_94e73_': (),
             'row_destination_width_94e7b_': (),
+            'scroll_frame_setup_': (),
             'scroll_text_count_test_': (),
             'scroll_graphics_count_test_': (),
               'dos_write_service_88116_': (),

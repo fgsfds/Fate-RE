@@ -1,5 +1,7 @@
 # Unresolved C restoration attempts
 
+Matched the text scroll frame setup and destination move using the verified graphics line setup C output. Six bytes moved from standalone assembly.
+
 ## Scroll window frame experiment
 
 A separate C variant kept direction and count in registers and delayed the direction test. Watcom 10.5 emitted 445 bytes, compared with 421 for the existing draft. It used a different stack frame and yielded no additional verified spans. The variant was discarded.

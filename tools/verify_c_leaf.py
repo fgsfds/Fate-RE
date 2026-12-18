@@ -35612,6 +35612,7 @@ LEAF_CONTEXT_SHA256['read_graphics_mode_state_'] = '6987e4aff3aea69e548ce33031ca
 LEAF_CONTEXT_SHA256['memmove_'] = '3725edec0db1d7807d076d27d421058d4699debc47236322554def96a3b8bbca'
 LEAF_CONTEXT_SHA256['convert_format_value_'] = '0528090544fab00f53bfc5652cbc51609cf2be16b9cb449412f623736a08b7ab'
 RENDER_NATIVE_SLICES = (
+    ('scroll_frame_setup_', 0x94bd3, 'dispatch_device_line_prefix_', 0x2, 0x8, 184, 'gfxlpre'),
     ('scroll_text_count_test_', 0x94bf7, 'scroll_text_window_', 0x96, 0x99, 421, 'txtscrl'),
     ('scroll_graphics_count_test_', 0x94d13, 'scroll_text_window_', 0x96, 0x99, 421, 'txtscrl'),
     ('row_destination_device_94e73_', 0x94e73, 'move_graphics_rows_', 0xa9, 0xac, 303, 'growmov'),

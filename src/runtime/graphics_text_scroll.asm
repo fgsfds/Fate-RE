@@ -29,8 +29,7 @@ scroll_text_window:
     push ecx
     push esi
     push edi
-    enter 16, 0
-    mov edi, eax
+    times 6 db 0 ; C supplies the frame and destination setup.
     mov esi, edx
     cmp byte [graphics_active], 0
     jne near .graphics_mode
