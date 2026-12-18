@@ -70,8 +70,7 @@ write_:
     int 0x21
     rcl eax, 1
     ror eax, 1
-    mov edx, eax
-    mov dword [ebp - 0x10], eax
+    times 5 db 0 ; C-owned binary write result and frame slot
     test eax, eax
     jl short .report_dos_error
     cmp eax, dword [ebp - 0x24]
@@ -169,8 +168,7 @@ write_:
     int 0x21
     rcl eax, 1
     ror eax, 1
-    mov edx, eax
-    mov dword [ebp - 0x10], eax
+    times 5 db 0 ; C-owned binary write result and frame slot
     test eax, eax
     jl near .report_dos_error
     cmp eax, esi

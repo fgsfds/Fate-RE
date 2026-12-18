@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 4240,
-  "unique_code_bytes": 50770,
+  "routines": 4239,
+  "unique_code_bytes": 50760,
   "le_pointers": 1612,
   "non_routine_code_spans": [
     {
@@ -44303,18 +44303,6 @@
       "le_pointers": 0
     },
     {
-      "symbol": "write__append_seek_retained_suffix_partial_error_retained_0_result_test_retained_0",
-      "source": "src/runtime/dos_write_and_convert.asm",
-      "binary": "dos_write_and_convert.bin",
-      "sha256": "a6ce527d819cf84a757f5fb3338e297e4886e4cc3dfa633d149796f434f974ff",
-      "bytes": 5,
-      "raw_offset": "0x8823c",
-      "loaded_address": "0x62c3c",
-      "public_entry": "0x62c3c",
-      "binary_offset": 421,
-      "le_pointers": 0
-    },
-    {
       "symbol": "write__append_seek_retained_suffix_partial_error_retained_0_result_test_retained_suffix",
       "source": "src/runtime/dos_write_and_convert.asm",
       "binary": "dos_write_and_convert.bin",
@@ -47193,18 +47181,6 @@
       "public_entry": "0x71da3",
       "binary_offset": 384,
       "le_pointers": 1
-    },
-    {
-      "symbol": "write__append_seek_retained_1_buffer_size_retained_0_partial_error_retained_0_result_test_retained_suffix_result_test_retained_0_render_native_88116_retained_suffix",
-      "source": "src/runtime/dos_write_and_convert.asm",
-      "binary": "dos_write_and_convert.bin",
-      "sha256": "4b91d575fb1156010677fc370ab9615a2021b530a2d16a75a8f6cfcc63b2a7f5",
-      "bytes": 11,
-      "raw_offset": "0x88118",
-      "loaded_address": "0x62b18",
-      "public_entry": "0x62b18",
-      "binary_offset": 129,
-      "le_pointers": 0
     },
     {
       "symbol": "far_memmove_far_move_frame_retained_1_render_native_88714_retained_0",
@@ -52352,6 +52328,18 @@
       "loaded_address": "0x62b3d",
       "public_entry": "0x62b3d",
       "binary_offset": 166,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "write__append_seek_retained_1_buffer_size_retained_0_partial_error_retained_0_result_test_retained_suffix_result_test_retained_0_render_native_88116_retained_suffix_binary_write_result_retained_0",
+      "source": "src/runtime/dos_write_and_convert.asm",
+      "binary": "dos_write_and_convert.bin",
+      "sha256": "819bf6e5c6005ca847c875abe537f97ee16ef14d3cdf795e981cc075f6cd8e02",
+      "bytes": 6,
+      "raw_offset": "0x88118",
+      "loaded_address": "0x62b18",
+      "public_entry": "0x62b18",
+      "binary_offset": 129,
       "le_pointers": 0
     }
   ]

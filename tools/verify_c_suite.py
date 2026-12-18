@@ -8919,6 +8919,8 @@ OBJECT_NAMES['prepare_open_translation_'] = 'opnframe'
 
 OBJECT_NAMES['write_binary_partial_error_'] = 'wrpart'
 
+OBJECT_NAMES.update(dict.fromkeys(('write_binary_result_save_', 'write_tail_result_save_'), 'wrpart'))
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

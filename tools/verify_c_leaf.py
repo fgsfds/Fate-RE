@@ -33895,6 +33895,13 @@ LEAF_CONTEXT_FIXUPS['record_partial_write_'] = {6: ('set_errno_', True)}
 LEAVES['write_binary_partial_error_'] = (0x88130, 13)
 LEAF_CODE_SLICES['write_binary_partial_error_'] = ('record_partial_write_', 0, 13, 13)
 
+# Save the binary and tail write results in the active frame.
+LEAF_CONTEXT_SHA256['save_binary_result_'] = 'a6ce527d819cf84a757f5fb3338e297e4886e4cc3dfa633d149796f434f974ff'
+LEAF_CONTEXT_FIXUPS['save_binary_result_'] = {}
+for _symbol, _raw in (('write_binary_result_save_', 0x8811e), ('write_tail_result_save_', 0x8823c)):
+    LEAVES[_symbol] = (_raw, 5)
+    LEAF_CODE_SLICES[_symbol] = ('save_binary_result_', 0, 5, 5)
+
 if __name__ == '__main__':
     _cli_main()
 
