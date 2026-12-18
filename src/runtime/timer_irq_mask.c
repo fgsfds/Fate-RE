@@ -20,9 +20,13 @@ extern unsigned char read_pic_mask(void);
 #pragma aux read_pic_mask = "mov dx,21h" "in al,dx" value [al] modify exact [eax edx];
 extern void write_pic_mask(unsigned char value);
 #pragma aux write_pic_mask = "out dx,al" parm [al] modify exact [];
-/* Conservatively mark EAX clobbered to keep command loading after port selection. */
-extern void select_pit_command_port(void);
-#pragma aux select_pit_command_port = "mov dx,43h" modify exact [eax edx];
+extern void write_pic_mask_at_port(unsigned char value, unsigned port);
+#pragma aux write_pic_mask_at_port = "out dx,al" parm [al] [edx] modify exact [];
+/* Preserve the upper port register bits while selecting the PIT command port. */
+extern unsigned port_in_edx(void);
+#pragma aux port_in_edx = "" value [edx] modify exact [];
+extern void select_pit_command_port(unsigned port);
+#pragma aux select_pit_command_port = "" parm [edx] modify exact [eax edx];
 extern void write_pit_byte(unsigned char value);
 #pragma aux write_pit_byte = "out dx,al" parm [al] modify exact [];
 
@@ -60,8 +64,16 @@ void program_pit(int divisor)
     save_timer_registers();
     if (pit_programming_enabled) {
         timer_padding();
-        write_pic_mask(read_pic_mask() | 1);
-        select_pit_command_port();
+        {
+            unsigned char mask = read_pic_mask();
+            write_pic_mask_at_port(mask | 1, port_in_edx());
+        }
+        {
+            union { unsigned full; unsigned short word[2]; } port;
+            port.full = port_in_edx();
+            port.word[0] = 0x43;
+            select_pit_command_port(port.full);
+        }
         write_pit_byte(0x36);
         program_pit_divisor();
         write_pic_mask(read_pic_mask() & 0xfe);

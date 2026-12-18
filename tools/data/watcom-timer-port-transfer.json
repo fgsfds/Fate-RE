@@ -1,0 +1,75 @@
+{
+  "bytes": 158,
+  "previous_inline": 121,
+  "transferred_ranges": [
+    [
+      121,
+      125
+    ]
+  ],
+  "inline_bytes": 117,
+  "inline_offsets": [
+    [
+      0,
+      12
+    ],
+    [
+      21,
+      30
+    ],
+    [
+      32,
+      56
+    ],
+    [
+      65,
+      74
+    ],
+    [
+      76,
+      100
+    ],
+    [
+      109,
+      118
+    ],
+    [
+      120,
+      121
+    ],
+    [
+      127,
+      144
+    ],
+    [
+      146,
+      158
+    ]
+  ],
+  "publics": [
+    {
+      "symbol": "mask_timer_irq_",
+      "offset": 0,
+      "bytes": 44,
+      "inline_bytes": 33
+    },
+    {
+      "symbol": "unmask_timer_irq_",
+      "offset": 44,
+      "bytes": 44,
+      "inline_bytes": 33
+    },
+    {
+      "symbol": "program_pit_",
+      "offset": 88,
+      "bytes": 70,
+      "inline_bytes": 51
+    }
+  ],
+  "before_source_sha256": "9bdcc8ac63bee3757a902d31004e6142a19ecd0c72e6c93a0129a5e23874a4cf",
+  "source_sha256": "12643fc82d217c1ce148030edd7fc7505505165bda161cc8ba3e4f7d2b430778",
+  "ordinary_object_sha256": "4bdbaaf2ce55fc5b20603fab81954889d24c583eaf0dccc19dcfd325a690368d",
+  "marker_object_sha256": "aa0c8f96ded281fb090bd976d3bae71a6bdbc7d3dc3a46a5b4b0504651ad2392",
+  "baseline_marker_sha256": "c113f8b36fbb6fd1420b21d8c556e22913c7a568f9cb5dd5fd5b0e9985013dc3",
+  "method": "Watcom 10.5 ordinary and marked objects, exact placed comparisons"
+}
