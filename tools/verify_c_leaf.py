@@ -35612,6 +35612,8 @@ LEAF_CONTEXT_SHA256['read_graphics_mode_state_'] = '6987e4aff3aea69e548ce33031ca
 LEAF_CONTEXT_SHA256['memmove_'] = '3725edec0db1d7807d076d27d421058d4699debc47236322554def96a3b8bbca'
 LEAF_CONTEXT_SHA256['convert_format_value_'] = '0528090544fab00f53bfc5652cbc51609cf2be16b9cb449412f623736a08b7ab'
 RENDER_NATIVE_SLICES = (
+    ('row_destination_device_94e73_', 0x94e73, 'move_graphics_rows_', 0xa9, 0xac, 303, 'growmov'),
+    ('row_destination_width_94e7b_', 0x94e7b, 'move_graphics_rows_', 0xc6, 0xc9, 303, 'growmov'),
     ('row_device_load_94e36_', 0x94e36, 'move_graphics_rows_', 0xa9, 0xac, 303, 'growmov'),
     ('row_width_save_94e59_', 0x94e59, 'move_graphics_rows_', 0xbb, 0xbe, 303, 'growmov'),
     ('row_width_load_94e5e_', 0x94e5e, 'move_graphics_rows_', 0xc6, 0xc9, 303, 'growmov'),

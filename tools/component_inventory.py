@@ -236,6 +236,8 @@ def instructions(row, markers):
             'row_device_load_94e36_': (),
             'row_width_save_94e59_': (),
             'row_width_load_94e5e_': (),
+            'row_destination_device_94e73_': (),
+            'row_destination_width_94e7b_': (),
               'dos_write_service_88116_': (),
               'far_move_word_count_': (),
               'read_saved_argument_': (),

@@ -98,10 +98,10 @@ move_graphics_rows:
     call [ebp-40]
     movsx edx, word [ebp-48]
     mov eax, [ebp-28]
-    mov edi, [ebp-32]
+    times 3 db 0 ; C supplies the destination device load.
     mov esi, [ebp-4]
     times 2 db 0 ; C supplies the register operation.
-    mov ecx, [ebp-24]
+    times 3 db 0 ; C supplies the saved row width.
     call [edi+0x10]
     times 4 db 0 ; C supplies this graphics instruction sequence.
     times 3 db 0 ; C supplies the row register load.
