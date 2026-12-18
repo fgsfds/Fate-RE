@@ -8365,3 +8365,16 @@ if __name__ == '__main__':
     args.output.write_text(json.dumps(result, indent=2)+'\n', encoding='utf-8')
     print(f"PASS: {result['routines']} assembly routines, {result['unique_code_bytes']} bytes, "
           f"{result['le_pointers']} LE pointers; no overlap with C inventory")
+
+# Direct stack-relative limit comparison from the C read loop.
+_address = 0x86cd7 - 0x25600
+_row = next(row for row in ROUTINES if row[3] <= _address and _address + 4 <= row[3] + row[4])
+_start = _address - _row[3]
+SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
+_split_assembly_c_slices(_row[0], ((_start, _start + 4),), 'read_loop_limit')
+
+_address = 0x86cb3 - 0x25600
+_row = next(row for row in ROUTINES if row[3] <= _address and _address + 3 <= row[3] + row[4])
+_start = _address - _row[3]
+SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
+_split_assembly_c_slices(_row[0], ((_start, _start + 3),), 'read_seek_handle')

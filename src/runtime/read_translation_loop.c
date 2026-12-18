@@ -34,16 +34,16 @@ extern long lseek(int, long, int);
 #pragma aux lseek modify exact [eax];
 extern void finish_read(void);
 #pragma aux finish_read modify exact [] aborts;
-void translate_loop(void);
-#pragma aux translate_loop modify exact [eax ebx ecx edx esi edi] aborts;
-void translate_loop(void)
+void translate_loop(volatile unsigned handle, unsigned p1, unsigned p2, unsigned p3, unsigned p4, volatile unsigned limit);
+#pragma aux translate_loop parm caller [] modify exact [eax ebx ecx edx esi edi] aborts;
+void translate_loop(volatile unsigned handle, unsigned p1, unsigned p2, unsigned p3, unsigned p4, volatile unsigned limit)
 {
     for (;;) {
         in_bl(*(volatile unsigned char *)ax());
         if (bl() == 26) {
             /* The saved read count becomes the seek origin for unread bytes. */
             in_dx(di());
-            in_ax(*(unsigned *)frame());
+            in_ax(handle);
             in_dx(dx() - *(unsigned *)(frame() + 16));
             lseek((int)ax(), (long)(dx() + 1), 1);
             in_ax(si());
@@ -58,7 +58,7 @@ void translate_loop(void)
         }
         in_ax(ax() + 1);
         in_di(di() + 1);
-        if (ax() >= *(unsigned *)(frame() + 20)) break;
+        if (ax() >= limit) break;
     }
     finish_read();
 }

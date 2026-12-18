@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 15056,
-  "unique_code_bytes": 363820,
+  "routines": 15058,
+  "unique_code_bytes": 363827,
   "le_pointers": 20937,
   "non_routine_code_spans": [
     {
@@ -130751,6 +130751,16 @@
       "le_pointers": 0
     },
     {
+      "symbol": "read_loop_seek_handle_",
+      "object": "readloop.obj",
+      "object_sha256": "3b5ba02c1b4d92d4628f0be03f0149e53edcd73bab079364a4275db52fa90aed",
+      "sha256": "884517bdb2f2748e31fc53df6a1c00cf37a98fb824a4cfbffbcbdf4141426076",
+      "raw_offset": "0x86cb3",
+      "loaded_address": "0x616b3",
+      "bytes": 3,
+      "le_pointers": 0
+    },
+    {
       "symbol": "read_eof_distance_",
       "object": "iomode.obj",
       "object_sha256": "19faf27cddecb825cdffb43d09dbba2c773b2782aa2a3e0d3b6fdad1f0ae7e82",
@@ -130788,6 +130798,16 @@
       "raw_offset": "0x86cc7",
       "loaded_address": "0x616c7",
       "bytes": 16,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "read_loop_limit_",
+      "object": "readloop.obj",
+      "object_sha256": "0e7b05e99de98ed25cf1fa912a3816764959ba63a896f14eaf8aad43a80820d5",
+      "sha256": "da5a6625de09f4b290af7292a669fe96e5e1b80c2c160169b564adaa6b0e0f2d",
+      "raw_offset": "0x86cd7",
+      "loaded_address": "0x616d7",
+      "bytes": 4,
       "le_pointers": 0
     },
     {

@@ -35107,20 +35107,20 @@ LEAF_CONTEXT_FIXUPS['resize_failure_'] = {1: ('get_errno_address_', True)}
 # The DOS text loop shares its branch layout with the caller's read frame.
 FUNCTION_ADDRESSES['finish_read_'] = 0x61702
 FUNCTION_ADDRESSES['translate_loop_'] = 0x616a6
-LEAF_CONTEXT_SHA256['translate_loop_'] = 'c956f0ec58555640e23c9ad4159e7ef5a9ae854ebe219d0d8e6bb0003762f1ca'
+LEAF_CONTEXT_SHA256['translate_loop_'] = '4c5c127e678381eca1fc98d74dd9d6f871acca46c2d577f2bd8e69e3e9f22c15'
 LEAF_CONTEXT_FIXUPS['translate_loop_'] = {
-    0x19: ('lseek_', True), 0x20: ('finish_read_', True), 0x3c: ('finish_read_', True),
+    0x18: ('lseek_', True), 0x1f: ('finish_read_', True), 0x3a: ('finish_read_', True),
 }
-LEAF_SECTION_BRANCHES['translate_loop_'] = (64, 0x58, {
-    5: (b'u', 0x24, 0x21), 0x27: (b't', 0x32, 0x2f),
-    0x39: (b'r', 0, 0),
+LEAF_SECTION_BRANCHES['translate_loop_'] = (62, 0x58, {
+    5: (b'u', 0x23, 0x21), 0x26: (b't', 0x31, 0x2f),
+    0x37: (b'r', 0, 0),
 })
 for _symbol, _raw, _lo, _hi in (
-    ('read_loop_eof_', 0x86ca6, 0, 7), ('read_loop_copy_', 0x86cc7, 0x24, 0x34),
-    ('read_loop_repeat_', 0x86cdb, 0x39, 0x3b),
+    ('read_loop_eof_', 0x86ca6, 0, 7), ('read_loop_seek_handle_', 0x86cb3, 9, 12), ('read_loop_copy_', 0x86cc7, 0x23, 0x33),
+    ('read_loop_limit_', 0x86cd7, 0x33, 0x37), ('read_loop_repeat_', 0x86cdb, 0x37, 0x39),
 ):
     LEAVES[_symbol] = (_raw, _hi - _lo)
-    LEAF_CODE_SLICES[_symbol] = ('translate_loop_', _lo, _hi, 64)
+    LEAF_CODE_SLICES[_symbol] = ('translate_loop_', _lo, _hi, 62)
 
 # Native cursor updates in the DOS text-write loop.
 LEAF_CONTEXT_SHA256['copy_write_byte_'] = '32c31a90e62ccc265aa8f19df53bea9145c35981622b551d6891d63fcf0fdd73'

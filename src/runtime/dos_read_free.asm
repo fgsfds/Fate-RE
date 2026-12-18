@@ -89,7 +89,7 @@ read_:
     jne short .check_carriage_return
     mov ebp, dword [esp + 0x10]
     mov edx, edi
-    mov eax, dword [esp]
+    times 3 db 0 ; C-owned seek handle load
     sub edx, ebp
     mov ebx, 1
     inc edx
@@ -111,7 +111,7 @@ read_:
     inc edi
 
 .check_chunk_end:
-    cmp eax, dword [esp + 0x14]
+    times 4 db 0 ; C-owned read limit comparison
     jb short .translate_byte
     times 14 db 0 ; C-owned read chunk frame updates
     add ebp, edx
