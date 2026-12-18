@@ -1,0 +1,38 @@
+{
+  "symbol": "format_padded_hex_",
+  "bytes": 97,
+  "previous_inline": 30,
+  "transferred": [
+    12,
+    17
+  ],
+  "inline_bytes": 25,
+  "inline_offsets": [
+    [
+      3,
+      12
+    ],
+    [
+      24,
+      29
+    ],
+    [
+      39,
+      43
+    ],
+    [
+      82,
+      85
+    ],
+    [
+      89,
+      93
+    ]
+  ],
+  "before_source_sha256": "b28a2b2a57d8174f62d9ef3605827353f75b73f35e3a560e6bbca8e9ef967da1",
+  "source_sha256": "774499ce887c9e611c5c53247a082364fc6c9147ee4eab4979afd54b32d86bed",
+  "ordinary_object_sha256": "9bf3cf73a8aee099c732e3bb9224e0d19e9d02df2aa93b1c61836a805718006d",
+  "marker_object_sha256": "ab9b3e13e43625588ea98ae8196d3d893215eb78d99a15e5cf99e548f6abae3d",
+  "baseline_marker_sha256": "3b993bdef3f3ce0265477e8f8ef232d7cc4b636acf493e38be7461c1bfd8f0ea",
+  "method": "Watcom 10.5 ordinary and marked objects, exact placed comparison"
+}

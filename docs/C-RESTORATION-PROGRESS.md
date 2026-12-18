@@ -526,12 +526,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 339,360 | 81.845% |
+| Compiler-generated instructions | 339,365 | 81.846% |
 | Compiler tables and alignment | 2,607 | 0.629% |
-| Inline assembly in C objects | 18,669 | 4.502% |
+| Inline assembly in C objects | 18,664 | 4.501% |
 | Standalone assembly, tables and alignment | 50,423 | 12.161% |
 | Unattributed code | 3,580 | 0.863% |
-| **Known assembly including inline assembly** | 69,092 | 16.663% |
+| **Known assembly including inline assembly** | 69,087 | 16.662% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.
@@ -1025,3 +1025,9 @@ and both complete routines still match.
 The [format conversion](../src/runtime/format_value.c) reads the type through
 the shared C state pointer. The marker comparison transfers three bytes from
 inline assembly while preserving the complete 1,097-byte routine.
+
+## Hex formatter radix
+
+The [hex formatter](../src/runtime/format_numeric.c) now sets the radix in C.
+Five bytes moved from inline assembly to compiler output. Both marker builds
+and the exact 97-byte routine confirm the transfer.
