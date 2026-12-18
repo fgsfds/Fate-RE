@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 14861,
-  "unique_code_bytes": 362776,
-  "le_pointers": 20908,
+  "routines": 14862,
+  "unique_code_bytes": 362787,
+  "le_pointers": 20910,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -90259,6 +90259,16 @@
       "loaded_address": "0x4c522",
       "bytes": 6,
       "le_pointers": 1
+    },
+    {
+      "symbol": "capture_display_dimensions_",
+      "object": "capdim.obj",
+      "object_sha256": "046e8e62eec223e00c84bfa9ed5bcd0b46f85b79f79f699f8e13d5f262c754c3",
+      "sha256": "b8d5cb16180e6fdd9a1f72e6f8c80bd6355deabb14f2d92a35e4716e480c38a2",
+      "raw_offset": "0x71b4d",
+      "loaded_address": "0x4c54d",
+      "bytes": 11,
+      "le_pointers": 2
     },
     {
       "symbol": "capture_legacy_geometry_",

@@ -1,0 +1,12 @@
+{
+  "symbol": "capture_display_dimensions_",
+  "raw_offset": 465741,
+  "bytes": 11,
+  "inline_bytes": 0,
+  "compiler_bytes": 11,
+  "inline_offsets": [],
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "previous_assembly_sha256": "887df90235f5a7fbccd5cc385b7276a19b291be1408e34778f91d0137813b46a",
+  "source_sha256": "03eaef7263e344e7d7e1b14f15b2fe44035201909f10fb8cd30be36c37692115",
+  "object_sha256": "046e8e62eec223e00c84bfa9ed5bcd0b46f85b79f79f699f8e13d5f262c754c3"
+}

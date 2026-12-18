@@ -1,5 +1,7 @@
 # Unresolved C restoration attempts
 
+Legacy capture dimension loads matched eleven bytes after binding both display globals. The linked executable remains identical.
+
 Legacy screen capture geometry matched seven bytes with no fixups. Corrected the retained assembly span offset after the first verification rejected it.
 
 Verified the DPMI release selector move against the ordinary and marked objects. Two inline bytes moved to C.

@@ -63,8 +63,7 @@ section .capture_body align=1 vstart=0x4c50f follows=.header_join
 
 .branch_1df:
     mov ebp, dword [presentation_width]
-    mov eax, dword [presentation_width]
-    mov edi, dword [presentation_height]
+    times 11 db 0 ; C-owned capture_display_dimensions
     mov dword [esp], eax
     imul ebp, edi
     jmp short .branch_20a
