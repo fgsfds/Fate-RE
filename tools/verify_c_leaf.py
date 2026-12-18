@@ -35983,3 +35983,11 @@ for _i, _raw in enumerate((0x71d0a, 0x71d50, 0x71d82, 0x71dce, 0x71e28)):
     _symbol = f'capture_write_full_buffer_{_i}_'
     LEAVES[_symbol] = (_raw, 19)
     LEAF_CODE_SLICES[_symbol] = ('capture_write_full_buffer_', 0, 19, 19)
+
+# Both planar pixel reads share the same register-bound C call.
+LEAF_CONTEXT_FIXUPS['capture_read_pixel_'] = {5: ('readpixel16_', True)}
+for _i, _raw in enumerate((0x71bde, 0x71c43)):
+    _symbol = f'capture_read_pixel_{_i}_'
+    LEAVES[_symbol] = (_raw, 9)
+    LEAF_CODE_SLICES[_symbol] = ('capture_read_pixel_', 0, 9, 15)
+FUNCTION_ADDRESSES['readpixel16_'] = 0x4c293

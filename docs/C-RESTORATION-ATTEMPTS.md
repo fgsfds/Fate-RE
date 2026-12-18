@@ -1,5 +1,9 @@
 # Unresolved C restoration attempts
 
+## Planar capture reads
+
+A direct return generated a tail jump. Returning the eight-bit capture color retained the original call sequence. Both placements use the verified call prefix.
+
 ## Capture buffer writes
 
 Watcom produced the same 19-byte call sequence at all five full-buffer sites. The verifier checks the buffer and runtime write fixups at each placement.

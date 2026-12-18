@@ -1,0 +1,17 @@
+{
+  "symbol": "capture_read_pixel_1_",
+  "raw_offset": 465987,
+  "bytes": 9,
+  "inline_bytes": 0,
+  "compiler_bytes": 9,
+  "inline_offsets": [],
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "source_sha256": "a4f602320dbcaafe35ceccf5ab69ab0c1052c8621f2fb99059d30a315bec897c",
+  "object_sha256": "2dc777563761e690a2e5824009f2a77a246f95c3bc0d490c718d8cf0fcf86bfd",
+  "compiler_public": "capture_read_pixel_",
+  "compiler_slice": [
+    0,
+    9
+  ],
+  "compiler_public_bytes": 15
+}

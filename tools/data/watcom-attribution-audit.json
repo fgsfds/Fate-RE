@@ -4,10 +4,10 @@
   "report_sha256": "0c3e3bda5f3dd4e0c3e869565ab9adc277b9871277cecd40e2b5dbe38b10542d",
   "method": "Watcom 10.5 marker comparison with a distinct-end retry. Reviewed byte-identical transfers cover format conversion, rendering spans and DAC register setup. Unresolved routines remain unattributed.",
   "code_bytes": 414639,
-  "compiler_instructions": 337759,
+  "compiler_instructions": 337777,
   "compiler_tables_and_alignment": 2607,
   "inline_assembly": 18694,
-  "standalone_assembly": 51999,
+  "standalone_assembly": 51981,
   "unattributed": 3580,
   "measured_routines": 14656,
   "unresolved_routines": 92,
@@ -230,6 +230,16 @@
       "source": "src/engine/capture_write_full_buffer.c",
       "evidence": "tools/data/watcom-capture-full-write-4-transfer.json",
       "sha256": "542e12da142ec5f8ef8d80db643f85eb7af8824ef33e995f5ec7ae2c6f52cbf1"
+    },
+    {
+      "source": "src/engine/capture_read_pixel.c",
+      "evidence": "tools/data/watcom-capture-read-pixel-0-transfer.json",
+      "sha256": "407ef3274109881d3b2fe88c4b732aefef8486297bc75b5638319f25c9aa1abd"
+    },
+    {
+      "source": "src/engine/capture_read_pixel.c",
+      "evidence": "tools/data/watcom-capture-read-pixel-1-transfer.json",
+      "sha256": "27ef93cd75ba817d265be11a1bddab0cb5becfd0b74cf1b631fc2eef6db73e7b"
     }
   ]
 }

@@ -118,9 +118,7 @@ section .capture_body align=1 vstart=0x4c50f follows=.header_join
     jmp short .branch_29f
 
 .branch_276:
-    mov eax, ecx
-    xor edx, edx
-    call readpixel16
+    times 9 db 0 ; C-owned capture_read_pixel
     mov dl, byte [esp + 0x14]
     mov dword [esp + 0xc], eax
     mov ecx, ebx
@@ -162,11 +160,10 @@ section .capture_body align=1 vstart=0x4c50f follows=.header_join
     jmp short .branch_2d3
 
 .branch_2db:
-    mov eax, ecx
+    times 2 db 0 ; C-owned capture_read_pixel
 
 .branch_2dd:
-    xor edx, edx
-    call readpixel16
+    times 7 db 0 ; C-owned capture_read_pixel
     mov dl, byte [esp + 0x14]
     mov ebx, eax
     cmp edx, 1

@@ -8786,6 +8786,9 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['lnemit'] = (('emit_line_opcodes_', 0), ('emit_lin
 for _i in range(5):
     OBJECT_NAMES[f'capture_write_full_buffer_{_i}_'] = 'capfull'
 
+for _i in range(2):
+    OBJECT_NAMES[f'capture_read_pixel_{_i}_'] = 'capread'
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

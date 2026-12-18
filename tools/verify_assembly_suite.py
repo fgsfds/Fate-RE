@@ -8031,6 +8031,17 @@ for _raw in (0x71d0a, 0x71d50, 0x71d82, 0x71dce, 0x71e28):
 for _symbol, (_slices, _relocs) in _write_steps.items():
     _split_assembly_c_slices(_symbol, tuple(sorted(_slices)), 'full_write', _relocs)
 
+
+# Planar capture reads use the same C call on both paths.
+_pixel_reads = {}
+for _raw in (0x71bde, 0x71c43):
+    _address = _raw - 0x25600
+    _row = next(row for row in ROUTINES if row[3] <= _address and _address + 9 <= row[3] + row[4])
+    _pixel_reads.setdefault(_row[0], []).append((_address - _row[3], _address + 9 - _row[3]))
+    SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
+for _symbol, _slices in _pixel_reads.items():
+    _split_assembly_c_slices(_symbol, tuple(sorted(_slices)), 'pixel_read')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

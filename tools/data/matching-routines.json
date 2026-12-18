@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 14882,
-  "unique_code_bytes": 362989,
+  "routines": 14884,
+  "unique_code_bytes": 363007,
   "le_pointers": 20916,
   "non_routine_code_spans": [
     {
@@ -90298,6 +90298,26 @@
       "raw_offset": "0x71b72",
       "loaded_address": "0x4c572",
       "bytes": 4,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "capture_read_pixel_0_",
+      "object": "capread.obj",
+      "object_sha256": "2dc777563761e690a2e5824009f2a77a246f95c3bc0d490c718d8cf0fcf86bfd",
+      "sha256": "b7603059b6a170ebf79842ec39e8b0f26f5160c67f85e69a5672e250c240f73c",
+      "raw_offset": "0x71bde",
+      "loaded_address": "0x4c5de",
+      "bytes": 9,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "capture_read_pixel_1_",
+      "object": "capread.obj",
+      "object_sha256": "2dc777563761e690a2e5824009f2a77a246f95c3bc0d490c718d8cf0fcf86bfd",
+      "sha256": "876a35f137c0138aa801ffebca72df8c0b6b427a223b755aa40ab0d11645628e",
+      "raw_offset": "0x71c43",
+      "loaded_address": "0x4c643",
+      "bytes": 9,
       "le_pointers": 0
     },
     {
