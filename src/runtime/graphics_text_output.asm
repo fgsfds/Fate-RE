@@ -27,7 +27,7 @@ write_text_window:
     mov ecx, eax
     mov esi, edx
     mov [ebp-8], ebx
-    mov edi, 1
+    times 5 db 0 ; C initializes the output-enabled state.
 .next_character:
     test si, si
     jle near .update_cursor
