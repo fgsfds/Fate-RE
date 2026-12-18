@@ -35587,6 +35587,12 @@ for _operation, _field, _offset, _length, _hash in _X87_INDIRECT_FIELDS:
     LEAF_CONTEXT_FIXUPS[_public] = {}
 # Reuse the native slot-address calculation in additional x87 handlers.
 _X87_EXTRA_ADDRESSES = (
+    (0x8e019, 'source_address_eax_'),
+    (0x8e043, 'source_address_eax_'),
+    (0x8e782, 'source_address_eax_'),
+    (0x8e7cd, 'source_address_eax_'),
+    (0x8e8ec, 'source_address_eax_'),
+    (0x8e982, 'source_address_eax_'),
     (0x8d584, 'slot_address_ebx_'),
     (0x8d5c0, 'slot_address_ebx_'),
     (0x8dfb6, 'slot_address_eax_'),
