@@ -79,7 +79,7 @@ move_graphics_rows:
 .next_row:
     cmp word [ebp-56], 0
     je near .restore_action
-    movsx edx, word [ebp-44]
+    times 4 db 0 ; C supplies the row register load.
     movsx eax, word [ebp+20]
     mov edi, [ebp-32]
     mov [ebp-4], ds
@@ -87,7 +87,7 @@ move_graphics_rows:
     mov [ebp-28], eax
     call [edi+0x10]
     movsx eax, word [ebp-12]
-    mov edi, [ebp-36]
+    times 3 db 0 ; C supplies the row register load.
     movsx edx, word [pixel_bit_offset]
     mov si, [pixel_selector]
     mov [ebp-24], eax
@@ -104,7 +104,7 @@ move_graphics_rows:
     mov ecx, [ebp-24]
     call [edi+0x10]
     movsx ebx, word [ebp-16]
-    mov eax, [ebp-36]
+    times 3 db 0 ; C supplies the row register load.
     movsx edx, word [pixel_bit_offset]
     mov es, [pixel_selector]
     times 3 db 0 ; C supplies the graphics offset operation.

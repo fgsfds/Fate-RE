@@ -34481,7 +34481,7 @@ for _name, _target, _start, _size in (
 # Graphics row mover, with the device callbacks cached in the original frame.
 FUNCTION_ADDRESSES['graphics_stack_limit_'] = 0x71b86
 DATA_OFFSETS.update(_graphics_colors=0x289206, _video_device=0x289212)
-GRAPHICS_MOVE_ROWS_SPANS = ((0, 0, 21), (32, 34, 42), (74, 31, 5), (84, 85, 10), (94, 96, 16), (110, 115, 36), (171, 184, 7), (211, 219, 7), (264, 266, 15), (289, 291, 16))
+GRAPHICS_MOVE_ROWS_SPANS = ((0, 0, 21), (32, 34, 42), (74, 31, 5), (84, 85, 10), (94, 96, 16), (110, 115, 36), (152, 176, 4), (171, 184, 7), (178, 199, 3), (211, 219, 7), (239, 263, 3), (264, 266, 15), (289, 291, 16))
 SMALL_MODEL_DATA_REFERENCES['move_graphics_rows_'] = {
     65: ('_graphics_error', bytes.fromhex('66c705')),
     105: ('_video_device', bytes.fromhex('a1')),

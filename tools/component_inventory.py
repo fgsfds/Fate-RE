@@ -217,7 +217,7 @@ def instructions(row, markers):
             'graphics_span_load_screen_': ((0, 6),),
             **{f'text_character_span_{n:x}_': () for n in (4, 10, 132, 184, 271, 281, 297, 308, 348, 385, 399, 415, 441, 461, 481, 501, 516, 554)},
             **{f'bitmap_select_{op}_{part}_': () for op in ('replace', 'and', 'or', 'xor') for part in ('mask', 'run', 'return')},
-            **{f'graphics_move_rows_span_{n:x}_': () for n in (0, 0x4a, 0x54, 0x5e, 0x6e, 0xab, 0xd3, 0x108, 0x121)},
+            **{f'graphics_move_rows_span_{n:x}_': () for n in (0, 0x4a, 0x54, 0x5e, 0x6e, 0x98, 0xab, 0xb2, 0xd3, 0xef, 0x108, 0x121)},
             'graphics_move_rows_span_20_': ((4, 6),),
         }
         spans = inline_by_symbol.get(row['symbol'])
