@@ -1,12 +1,12 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "build_inventory_sha256": "6780b9809e5ed74df7d33cf7640fa8f05d581dd7851d81ddd9ec75c636165d18",
+  "build_inventory_sha256": "9aaa54ad9311d8c08e5cb22ecd0a38894d9e875b12b7eef174625b63fca42cfd",
   "report_sha256": "0c3e3bda5f3dd4e0c3e869565ab9adc277b9871277cecd40e2b5dbe38b10542d",
   "method": "Watcom 10.5 marker comparison with a distinct-end retry. Reviewed byte-identical transfers cover format conversion, rendering spans and DAC register setup. Unresolved routines remain unattributed.",
   "code_bytes": 414639,
-  "compiler_instructions": 336560,
+  "compiler_instructions": 336562,
   "compiler_tables_and_alignment": 2607,
-  "inline_assembly": 18720,
+  "inline_assembly": 18718,
   "standalone_assembly": 53172,
   "unattributed": 3580,
   "measured_routines": 14452,
@@ -16,5 +16,6 @@
   "render_native_evidence_sha256": "43d0bf25c7ddd8f1ffed543cb2e438f7422b9aac10dcd6d518bcc1465ada9ef0",
   "dac_transfer_sha256": "e7e26621e1b099dacf9007d5a2a8801cfd6653a72f60a735b9d4456e9db1cbfc",
   "text_attribute_transfer_sha256": "1045afc8439c9b9098aaa1eb945ae7a4ca96aa0c31895dbf11bfe75426ff957a",
-  "text_service_transfer_sha256": "cc56a89b166b32a4b20e945dba4421c990ee4a2a71c387a7af7e65034adfb370"
+  "text_service_transfer_sha256": "cc56a89b166b32a4b20e945dba4421c990ee4a2a71c387a7af7e65034adfb370",
+  "text_or_transfer_sha256": "90165a579c495fdc6aeb588cbef85efb7150146ef94685747207ebde6c3b2986"
 }

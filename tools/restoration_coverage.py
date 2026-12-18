@@ -49,9 +49,24 @@ def read_attribution_audit():
                 or transfer['previous_inline'] - (end - start) != transfer['inline_bytes']
                 or sum(b - a for a, b in transfer['inline_offsets']) != transfer['inline_bytes']
                 or transfer['before_source_sha256'] != previous['source_sha256']
+                or ('text_or_transfer_sha256' not in audit
+                    and sha256((ROOT / 'src/runtime/set_video_mode.c').read_bytes()).hexdigest()
+                    != transfer['source_sha256'])):
+            raise ValueError('Invalid text service transfer evidence')
+    if 'text_or_transfer_sha256' in audit:
+        evidence = (ROOT / 'tools/data/watcom-text-or-transfer.json').read_bytes()
+        if sha256(evidence).hexdigest() != audit['text_or_transfer_sha256']:
+            raise ValueError('Text attribute OR evidence digest differs')
+        transfer = json.loads(evidence)
+        previous = json.loads((ROOT / 'tools/data/watcom-text-service-transfer.json').read_bytes())
+        start, end = transfer['transferred']
+        if (not 0 <= start < end <= transfer['bytes']
+                or transfer['previous_inline'] - (end - start) != transfer['inline_bytes']
+                or sum(b - a for a, b in transfer['inline_offsets']) != transfer['inline_bytes']
+                or transfer['before_source_sha256'] != previous['source_sha256']
                 or sha256((ROOT / 'src/runtime/set_video_mode.c').read_bytes()).hexdigest()
                 != transfer['source_sha256']):
-            raise ValueError('Invalid text service transfer evidence')
+            raise ValueError('Invalid text attribute OR transfer evidence')
     if 'render_native_evidence_sha256' in audit:
         evidence = (ROOT / 'tools/data/render-native-attribution.json').read_bytes()
         if sha256(evidence).hexdigest() != audit['render_native_evidence_sha256']:

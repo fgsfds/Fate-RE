@@ -442,7 +442,7 @@ extern void initialize_text_attribute_mapping(void);
 #pragma aux first_text_attribute = "xor esi,esi" "mov eax,1001h" "mov ebx,1000h" "xor ecx,ecx" "xor edx,edx" "mov edi,esi" "push bp" "int 10h" "pop bp" "shl edi,8" modify exact [eax ebx ecx edx esi edi];
 extern int text_attribute_service(int index, unsigned long dx, unsigned long cx,
                                   unsigned long attribute, unsigned long ax);
-#pragma aux text_attribute_service = "or ebx,esi" "push bp" "int 10h" "pop bp" parm [esi] [edx] [ecx] [ebx] [eax] value [esi] modify exact [eax ebx ecx edx];
+#pragma aux text_attribute_service = "push bp" "int 10h" "pop bp" parm [esi] [edx] [ecx] [ebx] [eax] value [esi] modify exact [eax ebx ecx edx];
 extern int current_text_index(void);
 #pragma aux current_text_index = "" value [esi] modify exact [];
 extern int advance_text_index(int);
@@ -465,7 +465,7 @@ void reset_text_display(void)
         int index;
         do {
             index = advance_text_index(text_attribute_service(current_text_index(), 0, 0,
-                                       current_text_attribute(), 0x1000UL) + 1);
+                                       current_text_index() | current_text_attribute(), 0x1000UL) + 1);
             advance_text_attribute(current_text_attribute() + 0x100UL);
         } while (index < 16);
     }

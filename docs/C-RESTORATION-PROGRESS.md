@@ -1,5 +1,8 @@
 # Current C restoration status
 
+The text display reset now combines the palette index and attribute in C,
+removing two further inline bytes. The generated instructions match exactly.
+
 The [text display reset](../src/runtime/set_video_mode.c) now compiles the
 per-iteration BIOS register setup in C, removing 11 inline bytes. The full
 executable matches and all 505 fixtures pass.
@@ -250,12 +253,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 336,560 | 81.169% |
+| Compiler-generated instructions | 336,562 | 81.170% |
 | Compiler tables and alignment | 2,607 | 0.629% |
-| Inline assembly in C objects | 18,720 | 4.515% |
+| Inline assembly in C objects | 18,718 | 4.514% |
 | Standalone assembly, tables and alignment | 53,172 | 12.824% |
 | Unattributed code | 3,580 | 0.863% |
-| **Known assembly including inline assembly** | 71,892 | 17.338% |
+| **Known assembly including inline assembly** | 71,890 | 17.338% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.
