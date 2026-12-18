@@ -116,7 +116,7 @@ draw_planar_span:
     mov ebx, two_plane_color_map
     cs xlatb
     db 0x8a, 0xfe ; mov bh, dh, register-destination encoding.
-    mov edx, 0x3ce
+    times 5 db 0 ; C supplies the VGA controller port.
     db 0x0a, 0xff ; or bh, bh, register-destination encoding.
     je short .whole_bytes
     xchg bh, cl
@@ -180,7 +180,7 @@ draw_patterned_planar_span:
     db 0x8a, 0xe6 ; mov ah, dh, register-destination encoding.
     db 0x8a, 0xf8 ; mov bh, al, register-destination encoding.
     db 0x8b, 0xe9 ; mov ebp, ecx, register-destination encoding.
-    mov edx, 0x3ce
+    times 5 db 0 ; C supplies the VGA controller port.
     db 0x0a, 0xe4 ; or ah, ah, register-destination encoding.
     je short .whole_bytes
     db 0x8a, 0xcc ; mov cl, ah, register-destination encoding.

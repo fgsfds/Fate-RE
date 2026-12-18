@@ -22,6 +22,21 @@
           20
         ]
       ]
+    },
+    "prepare_planar_capture_": {
+      "source": "src/runtime/graphics_capture_prepare.c",
+      "source_sha256": "966c58698b36a38a5110390bbbc0d5a337c1f5f652c95bbcddd21d146b035059",
+      "public_sha256": "efdafbc9868d3459946b7abf804708dbc120be5656818f6020a249de87e56cee",
+      "inline_ranges": [
+        [
+          0,
+          8
+        ],
+        [
+          15,
+          16
+        ]
+      ]
     }
   },
   "spans": [
@@ -56,6 +71,54 @@
       "start": 4,
       "end": 10,
       "bytes": 6
+    },
+    {
+      "symbol": "planar_plot_controller_port_",
+      "raw_offset": "0x97847",
+      "public": "prepare_planar_capture_",
+      "start": 8,
+      "end": 13,
+      "bytes": 5
+    },
+    {
+      "symbol": "extended_first_controller_port_",
+      "raw_offset": "0x95f04",
+      "public": "prepare_planar_capture_",
+      "start": 8,
+      "end": 13,
+      "bytes": 5
+    },
+    {
+      "symbol": "extended_second_controller_port_",
+      "raw_offset": "0x96021",
+      "public": "prepare_planar_capture_",
+      "start": 8,
+      "end": 13,
+      "bytes": 5
+    },
+    {
+      "symbol": "extended_third_controller_port_",
+      "raw_offset": "0x960e4",
+      "public": "prepare_planar_capture_",
+      "start": 8,
+      "end": 13,
+      "bytes": 5
+    },
+    {
+      "symbol": "planar_span_controller_port_",
+      "raw_offset": "0x97ad6",
+      "public": "prepare_planar_capture_",
+      "start": 8,
+      "end": 13,
+      "bytes": 5
+    },
+    {
+      "symbol": "patterned_span_controller_port_",
+      "raw_offset": "0x97b4e",
+      "public": "prepare_planar_capture_",
+      "start": 8,
+      "end": 13,
+      "bytes": 5
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 14549,
-  "unique_code_bytes": 361556,
+  "routines": 14555,
+  "unique_code_bytes": 361586,
   "le_pointers": 20851,
   "non_routine_code_spans": [
     {
@@ -142241,6 +142241,16 @@
       "le_pointers": 0
     },
     {
+      "symbol": "extended_first_controller_port_",
+      "object": "capprep.obj",
+      "object_sha256": "461a026f4daa45de987c1e055c72afe29dc955e4984811d309eab41dafb746a3",
+      "sha256": "a54a535a31d4df2163c35653aeef8599785fe5eb5d12bdee7ba55117f361dad1",
+      "raw_offset": "0x95f04",
+      "loaded_address": "0x70904",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
       "symbol": "mode_check_span_1_",
       "object": "modechk.obj",
       "object_sha256": "e476aec5de5cd0746a26c02ba412e0b4cb6a0581bc686d7b979da4b3963da3dc",
@@ -142391,6 +142401,16 @@
       "le_pointers": 0
     },
     {
+      "symbol": "extended_second_controller_port_",
+      "object": "capprep.obj",
+      "object_sha256": "461a026f4daa45de987c1e055c72afe29dc955e4984811d309eab41dafb746a3",
+      "sha256": "a54a535a31d4df2163c35653aeef8599785fe5eb5d12bdee7ba55117f361dad1",
+      "raw_offset": "0x96021",
+      "loaded_address": "0x70a21",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
       "symbol": "mode_check_span_4_",
       "object": "modechk.obj",
       "object_sha256": "e476aec5de5cd0746a26c02ba412e0b4cb6a0581bc686d7b979da4b3963da3dc",
@@ -142458,6 +142478,16 @@
       "raw_offset": "0x960d6",
       "loaded_address": "0x70ad6",
       "bytes": 8,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "extended_third_controller_port_",
+      "object": "capprep.obj",
+      "object_sha256": "461a026f4daa45de987c1e055c72afe29dc955e4984811d309eab41dafb746a3",
+      "sha256": "a54a535a31d4df2163c35653aeef8599785fe5eb5d12bdee7ba55117f361dad1",
+      "raw_offset": "0x960e4",
+      "loaded_address": "0x70ae4",
+      "bytes": 5,
       "le_pointers": 0
     },
     {
@@ -143601,6 +143631,16 @@
       "le_pointers": 0
     },
     {
+      "symbol": "planar_plot_controller_port_",
+      "object": "capprep.obj",
+      "object_sha256": "461a026f4daa45de987c1e055c72afe29dc955e4984811d309eab41dafb746a3",
+      "sha256": "a54a535a31d4df2163c35653aeef8599785fe5eb5d12bdee7ba55117f361dad1",
+      "raw_offset": "0x97847",
+      "loaded_address": "0x72247",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
       "symbol": "planar_controller_port_0_",
       "object": "plndraw.obj",
       "object_sha256": "4ec664b3766c004bb8a7d1c8e76bb958513e11508fca5c635e961a4443d87a99",
@@ -143781,6 +143821,16 @@
       "le_pointers": 0
     },
     {
+      "symbol": "planar_span_controller_port_",
+      "object": "capprep.obj",
+      "object_sha256": "461a026f4daa45de987c1e055c72afe29dc955e4984811d309eab41dafb746a3",
+      "sha256": "a54a535a31d4df2163c35653aeef8599785fe5eb5d12bdee7ba55117f361dad1",
+      "raw_offset": "0x97ad6",
+      "loaded_address": "0x724d6",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
       "symbol": "planar_whole_part_0_",
       "object": "planwhol.obj",
       "object_sha256": "f841a5156e781228ce3f458529c0e5943fc336463d0e8799ae538e678d489358",
@@ -143818,6 +143868,16 @@
       "raw_offset": "0x97b2a",
       "loaded_address": "0x7252a",
       "bytes": 20,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "patterned_span_controller_port_",
+      "object": "capprep.obj",
+      "object_sha256": "461a026f4daa45de987c1e055c72afe29dc955e4984811d309eab41dafb746a3",
+      "sha256": "a54a535a31d4df2163c35653aeef8599785fe5eb5d12bdee7ba55117f361dad1",
+      "raw_offset": "0x97b4e",
+      "loaded_address": "0x7254e",
+      "bytes": 5,
       "le_pointers": 0
     },
     {

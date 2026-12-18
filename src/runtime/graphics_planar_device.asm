@@ -58,7 +58,7 @@ plot_planar_pixel:
     push edx
     db 0x8a, 0xc8 ; mov cl, al, register-destination encoding.
     mov al, 8
-    mov edx, 0x3ce
+    times 5 db 0 ; C supplies the VGA controller port.
     db 0x8a, 0xe5 ; mov ah, ch, register-destination encoding.
     out dx, ax
     db 0x8a, 0xc1 ; mov al, cl, register-destination encoding.
