@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 14872,
-  "unique_code_bytes": 362859,
+  "routines": 14877,
+  "unique_code_bytes": 362894,
   "le_pointers": 20911,
   "non_routine_code_spans": [
     {
@@ -90301,6 +90301,16 @@
       "le_pointers": 0
     },
     {
+      "symbol": "capture_flush_complete_0_",
+      "object": "capdone.obj",
+      "object_sha256": "27fd74f6177a39d39ced86952d950a357abd67eb12e5439a592ea5613ab22d7a",
+      "sha256": "4b3d945bfcbf87ad3783685310a61e515e6ec5e855f8cf5cd762e3f5a22a3a3f",
+      "raw_offset": "0x71d1d",
+      "loaded_address": "0x4c71d",
+      "bytes": 7,
+      "le_pointers": 0
+    },
+    {
       "symbol": "capture_flush_error_",
       "object": "capflush.obj",
       "object_sha256": "ed41ce9e2abf6437db40c340f4264c15633baee5b8d3d5f62dd10cf7ef9274f0",
@@ -90308,6 +90318,26 @@
       "raw_offset": "0x71d2a",
       "loaded_address": "0x4c72a",
       "bytes": 10,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "capture_flush_complete_1_",
+      "object": "capdone.obj",
+      "object_sha256": "27fd74f6177a39d39ced86952d950a357abd67eb12e5439a592ea5613ab22d7a",
+      "sha256": "4b3d945bfcbf87ad3783685310a61e515e6ec5e855f8cf5cd762e3f5a22a3a3f",
+      "raw_offset": "0x71d63",
+      "loaded_address": "0x4c763",
+      "bytes": 7,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "capture_flush_complete_2_",
+      "object": "capdone.obj",
+      "object_sha256": "27fd74f6177a39d39ced86952d950a357abd67eb12e5439a592ea5613ab22d7a",
+      "sha256": "4b3d945bfcbf87ad3783685310a61e515e6ec5e855f8cf5cd762e3f5a22a3a3f",
+      "raw_offset": "0x71d95",
+      "loaded_address": "0x4c795",
+      "bytes": 7,
       "le_pointers": 0
     },
     {
@@ -90329,6 +90359,16 @@
       "loaded_address": "0x4c7b6",
       "bytes": 16,
       "le_pointers": 1
+    },
+    {
+      "symbol": "capture_flush_complete_3_",
+      "object": "capdone.obj",
+      "object_sha256": "27fd74f6177a39d39ced86952d950a357abd67eb12e5439a592ea5613ab22d7a",
+      "sha256": "4b3d945bfcbf87ad3783685310a61e515e6ec5e855f8cf5cd762e3f5a22a3a3f",
+      "raw_offset": "0x71de1",
+      "loaded_address": "0x4c7e1",
+      "bytes": 7,
+      "le_pointers": 0
     },
     {
       "symbol": "capture_vga_palette_next_",
@@ -90369,6 +90409,16 @@
       "loaded_address": "0x4c816",
       "bytes": 8,
       "le_pointers": 1
+    },
+    {
+      "symbol": "capture_flush_complete_4_",
+      "object": "capdone.obj",
+      "object_sha256": "27fd74f6177a39d39ced86952d950a357abd67eb12e5439a592ea5613ab22d7a",
+      "sha256": "4b3d945bfcbf87ad3783685310a61e515e6ec5e855f8cf5cd762e3f5a22a3a3f",
+      "raw_offset": "0x71e3b",
+      "loaded_address": "0x4c83b",
+      "bytes": 7,
+      "le_pointers": 0
     },
     {
       "symbol": "capture_flush_test_",

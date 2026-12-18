@@ -1,0 +1,18 @@
+{
+  "symbol": "capture_flush_complete_1_",
+  "raw_offset": 466275,
+  "bytes": 7,
+  "inline_bytes": 0,
+  "compiler_bytes": 7,
+  "inline_offsets": [],
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "previous_assembly_sha256": "7b03133b78bce574bb30819c691ab33ced07adf81304082c348b4a2eee5453e4",
+  "source_sha256": "e09015a827e1fe23efe88bbd00c03b3037db19846ea958b77f50ff4f2faf6121",
+  "object_sha256": "27fd74f6177a39d39ced86952d950a357abd67eb12e5439a592ea5613ab22d7a",
+  "compiler_public": "capture_flush_complete_",
+  "compiler_slice": [
+    0,
+    7
+  ],
+  "compiler_public_bytes": 16
+}

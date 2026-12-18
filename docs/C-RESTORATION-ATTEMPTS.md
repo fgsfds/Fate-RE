@@ -1,5 +1,7 @@
 # Unresolved C restoration attempts
 
+Five capture flush paths share the verified seven-byte C prefix. The original conditional branches retain the comparison flags.
+
 The VGA palette index and limit match seven bytes of the size-independent Watcom function prefix. The boolean return suffix is excluded, and the original branch into the comparison remains intact.
 
 VGA palette initialization and component capture match 26 bytes. Marker builds identify one port instruction in each C helper, and the linked executable matches.

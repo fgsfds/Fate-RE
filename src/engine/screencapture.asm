@@ -243,8 +243,7 @@ section .capture_body align=1 vstart=0x4c50f follows=.header_join
     mov edx, engine_1dda60
     mov eax, dword [esp + 8]
     call runtime_write
-    xor edi, edi
-    cmp eax, 0x1000
+    times 7 db 0 ; C-owned capture cursor reset and write comparison
     jge short .branch_3d1
 
 .branch_3be:
@@ -263,8 +262,7 @@ section .capture_after_error align=1 vstart=0x4c734 follows=.capture_body
     mov edx, engine_1dda60
     mov eax, dword [esp + 8]
     call runtime_write
-    xor edi, edi
-    cmp eax, 0x1000
+    times 7 db 0 ; C-owned capture cursor reset and write comparison
     jge near .branch_20e
     jmp short .branch_3be
 
@@ -277,8 +275,7 @@ section .capture_after_error align=1 vstart=0x4c734 follows=.capture_body
     mov edx, engine_1dda60
     mov eax, dword [esp + 8]
     call runtime_write
-    xor edi, edi
-    cmp eax, 0x1000
+    times 7 db 0 ; C-owned capture cursor reset and write comparison
     jl short .branch_3be
 
 .branch_436:
@@ -295,8 +292,7 @@ section .capture_after_error align=1 vstart=0x4c734 follows=.capture_body
     mov edx, engine_1dda60
     mov eax, dword [esp + 8]
     call runtime_write
-    xor edi, edi
-    cmp eax, 0x1000
+    times 7 db 0 ; C-owned capture cursor reset and write comparison
     jl near .branch_3be
 
 .branch_486:
@@ -329,8 +325,7 @@ section .palette_flush align=1 vstart=0x4c81e follows=.palette_join
     mov edx, engine_1dda60
     mov eax, dword [esp + 8]
     call runtime_write
-    xor edi, edi
-    cmp eax, 0x1000
+    times 7 db 0 ; C-owned capture cursor reset and write comparison
     jl near .branch_3be
 
 .branch_4e0:

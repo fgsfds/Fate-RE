@@ -7971,6 +7971,17 @@ for _raw in (0x990aa, 0x990c9):
     _split_assembly_c_slices(_row[0], ((_address - _row[3], _address + 8 - _row[3]),),
                              f'line_prefix_{_raw:x}')
 
+# The five capture flush paths share the cursor reset and result comparison.
+_flush_steps = {}
+for _raw in (0x71d1d, 0x71d63, 0x71d95, 0x71de1, 0x71e3b):
+    _address = _raw - 0x25600
+    _row = next(row for row in ROUTINES if row[3] <= _address and _address + 7 <= row[3] + row[4])
+    _flush_steps.setdefault(_row[0], []).append((_address - _row[3], _address + 7 - _row[3]))
+    SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
+for _symbol, _slices in _flush_steps.items():
+    _split_assembly_c_slices(_symbol, tuple(sorted(_slices)), 'flush_complete')
+
+
 # The loop branches to the comparison after the initial index increment.
 _address = 0x71dee - 0x25600
 _row = next(row for row in ROUTINES if row[3] <= _address and _address + 7 <= row[3] + row[4])

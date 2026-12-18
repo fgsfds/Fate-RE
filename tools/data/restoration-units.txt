@@ -550,6 +550,7 @@ engine/capture_scale_coordinate capscale /4r /s /or /os /bt=dos
 engine/capture_vga_palette_byte capvga
 engine/capture_vga_palette_start capvgas
 engine/capture_vga_palette_next capvgan
+engine/capture_flush_complete capdone
 engine/capture_close capclose
 engine/capture_palette_byte pcxstep
 engine/setgamemode_init setinit
