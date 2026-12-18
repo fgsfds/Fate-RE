@@ -25,12 +25,12 @@ draw_clipped_patterned_line:
     push edx
     push ebx
     push ecx
-    lea ebx, [ebp - 0x10]
-    lea ecx, [ebp - 0x14]
+    times 3 db 0 ; C supplies the second X address.
+    times 3 db 0 ; C supplies the second Y address.
     mov dword [ebp - 4], eax
     mov edi, edx
-    lea eax, [ebp - 8]
-    lea edx, [ebp - 0xc]
+    times 3 db 0 ; C supplies the first X address.
+    times 3 db 0 ; C supplies the first Y address.
     mov si, word [line_pattern]
     call clip_graphics_line
     test ax, ax

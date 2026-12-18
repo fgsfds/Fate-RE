@@ -35612,6 +35612,13 @@ LEAF_CONTEXT_SHA256['read_graphics_mode_state_'] = '6987e4aff3aea69e548ce33031ca
 LEAF_CONTEXT_SHA256['memmove_'] = '3725edec0db1d7807d076d27d421058d4699debc47236322554def96a3b8bbca'
 LEAF_CONTEXT_SHA256['convert_format_value_'] = '0528090544fab00f53bfc5652cbc51609cf2be16b9cb449412f623736a08b7ab'
 RENDER_NATIVE_SLICES = (
+    ('row_device_load_94e36_', 0x94e36, 'move_graphics_rows_', 0xa9, 0xac, 303, 'growmov'),
+    ('row_width_save_94e59_', 0x94e59, 'move_graphics_rows_', 0xbb, 0xbe, 303, 'growmov'),
+    ('row_width_load_94e5e_', 0x94e5e, 'move_graphics_rows_', 0xc6, 0xc9, 303, 'growmov'),
+    ('clip_second_x_address_', 0x9726e, 'draw_clipped_patterned_line_', 0xd, 0x10, 176, 'gclipwr'),
+    ('clip_second_y_address_', 0x97271, 'draw_clipped_patterned_line_', 0xa, 0xd, 176, 'gclipwr'),
+    ('clip_first_x_address_', 0x97279, 'draw_clipped_patterned_line_', 0x18, 0x1b, 176, 'gclipwr'),
+    ('clip_first_y_address_', 0x9727c, 'draw_clipped_patterned_line_', 0x15, 0x18, 176, 'gclipwr'),
     ('solid_span_width_98c05_', 0x98c05, 'draw_graphics_span_', 0x97, 0x9b, 171, 'gspan'),
     ('line_step_left_9734f_', 0x9734f, 'dispatch_device_line_prefix_', 0x3e, 0x41, 184, 'gfxlpre'),
     ('line_step_up_97364_', 0x97364, 'dispatch_device_line_prefix_', 0x57, 0x5a, 184, 'gfxlpre'),

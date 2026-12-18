@@ -81,7 +81,7 @@ move_graphics_rows:
     je near .restore_action
     times 4 db 0 ; C supplies the row register load.
     movsx eax, word [ebp+20]
-    mov edi, [ebp-32]
+    times 3 db 0 ; C supplies the row device load.
     mov [ebp-4], ds
     times 2 db 0 ; C supplies the register operation.
     mov [ebp-28], eax
@@ -90,9 +90,9 @@ move_graphics_rows:
     times 3 db 0 ; C supplies the row register load.
     movsx edx, word [pixel_bit_offset]
     mov si, [pixel_selector]
-    mov [ebp-24], eax
+    times 3 db 0 ; C supplies the saved row width.
     times 2 db 0 ; C supplies the register operation.
-    mov ecx, [ebp-24]
+    times 3 db 0 ; C supplies the row width load.
     mov eax, [pixel_address]
     mov es, [ebp-4]
     call [ebp-40]

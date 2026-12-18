@@ -1,5 +1,9 @@
 # Current C restoration status
 
+The [row mover](../src/runtime/graphics_move_rows.c) now supplies the device load and saved width around the capture callback. Nine bytes moved from standalone assembly to C.
+
+The [clipped line wrapper](../src/runtime/graphics_clip_wrapper.c) now supplies the four coordinate addresses passed to the clipping routine. Twelve bytes moved from standalone assembly to C.
+
 The [span drawing code](../src/runtime/graphics_span.c) now supplies the signed width load in the solid-span path. Four bytes moved from standalone assembly to C.
 
 The [graphics line setup](../src/runtime/graphics_line_setup.c) now supplies three device step callback loads. Nine bytes moved from standalone assembly to C.
@@ -385,12 +389,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 337,806 | 81.470% |
+| Compiler-generated instructions | 337,827 | 81.475% |
 | Compiler tables and alignment | 2,607 | 0.629% |
 | Inline assembly in C objects | 18,715 | 4.514% |
-| Standalone assembly, tables and alignment | 51,931 | 12.524% |
+| Standalone assembly, tables and alignment | 51,910 | 12.519% |
 | Unattributed code | 3,580 | 0.863% |
-| **Known assembly including inline assembly** | 70,646 | 17.038% |
+| **Known assembly including inline assembly** | 70,625 | 17.033% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.
