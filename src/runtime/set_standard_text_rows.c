@@ -332,10 +332,10 @@ short set_and_query_bios_mode(int mode)
 }
 
 /* BIOS function 1Ah returns the supported display combination in BX. */
-extern short bios_display_service(void);
-#pragma aux bios_display_service = "mov eax,1a00h" "xor ebx,ebx" "xor ecx,ecx" "xor edx,edx" "push bp" "int 10h" "pop bp" "xor ah,ah" value [ax] modify exact [eax ebx ecx edx];
-extern unsigned char bios_display_combination(void);
-#pragma aux bios_display_combination = "mov eax,1a00h" "xor ebx,ebx" "xor ecx,ecx" "xor edx,edx" "push bp" "int 10h" "pop bp" "movsx eax,bx" "sar eax,8" "mov dl,bl" "mov dh,al" value [bl] modify exact [eax ebx ecx edx];
+extern short bios_display_service(int service);
+#pragma aux bios_display_service = "xor ebx,ebx" "xor ecx,ecx" "xor edx,edx" "push bp" "int 10h" "pop bp" "xor ah,ah" parm [eax] value [ax] modify exact [eax ebx ecx edx];
+extern unsigned char bios_display_combination(int service);
+#pragma aux bios_display_combination = "xor ebx,ebx" "xor ecx,ecx" "xor edx,edx" "push bp" "int 10h" "pop bp" "movsx eax,bx" "sar eax,8" "mov dl,bl" "mov dh,al" parm [eax] value [bl] modify exact [eax ebx ecx edx];
 /* Keep the BIOS results in BL and AL until their subsequent checks. */
 extern unsigned char primary_bios_code(void);
 #pragma aux primary_bios_code = value [bl] modify exact [];
@@ -374,9 +374,9 @@ short detect_display_adapters(void)
 {
     unsigned char __far *equipment;
 
-    if (bios_display_service() != 0x1a)
+    if (bios_display_service(0x1a00) != 0x1a)
         goto fallback;
-    if (bios_display_combination() > 0xc)
+    if (bios_display_combination(0x1a00) > 0xc)
         goto fallback;
     if (primary_bios_code() == 1)
         update_primary_display(detect_mono_display());
