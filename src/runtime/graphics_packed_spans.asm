@@ -84,7 +84,7 @@ draw_patterned_mono_span:
 .trailing_bits:
     and ebp, 7
     je short .done
-    mov ecx, 8
+    times 5 db 0 ; C supplies the pattern byte count.
     db 0x2b, 0xcd ; sub ecx, ebp, register-destination encoding.
     mov ch, 0xff
     shl ch, cl
@@ -118,7 +118,7 @@ draw_patterned_two_bit_span:
     push esi
     db 0x8b, 0xe9 ; mov ebp, ecx, register-destination encoding.
     db 0x8a, 0xe6 ; mov ah, dh, register-destination encoding.
-    mov ecx, 8
+    times 5 db 0 ; C supplies the pattern byte count.
     db 0x33, 0xf6 ; xor esi, esi, register-destination encoding.
 .expand_pattern:
     shr bl, 1
@@ -207,7 +207,7 @@ draw_patterned_two_bit_span:
     pop ebp
     and ebp, 3
     je short .done
-    mov ecx, 8
+    times 5 db 0 ; C supplies the pattern byte count.
     db 0x2b, 0xcd ; sub ecx, ebp, register-destination encoding.
     db 0x2b, 0xcd ; sub ecx, ebp, register-destination encoding.
     mov ch, 0xff
