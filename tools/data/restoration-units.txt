@@ -1294,3 +1294,4 @@ runtime/write_copy_prepare wrcprep
 runtime/write_carriage_return wrcr
 runtime/write_buffer_slots wrslots
 runtime/read_chunk_slots rdslots
+runtime/read_chunk_prepare rdprep

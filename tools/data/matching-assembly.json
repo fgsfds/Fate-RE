@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 4248,
-  "unique_code_bytes": 50863,
+  "routines": 4249,
+  "unique_code_bytes": 50846,
   "le_pointers": 1612,
   "non_routine_code_spans": [
     {
@@ -41423,18 +41423,6 @@
       "le_pointers": 0
     },
     {
-      "symbol": "read__mode_error_retained_5",
-      "source": "src/runtime/dos_read_free.asm",
-      "binary": "dos_read_free.bin",
-      "sha256": "73fc7cd538bc04a02eb5b552d79f2b127286eea05e553c9bbae8460f48ddd295",
-      "bytes": 27,
-      "raw_offset": "0x86c8b",
-      "loaded_address": "0x6168b",
-      "public_entry": "0x6168b",
-      "binary_offset": 148,
-      "le_pointers": 0
-    },
-    {
       "symbol": "read__mode_error_retained_6",
       "source": "src/runtime/dos_read_free.asm",
       "binary": "dos_read_free.bin",
@@ -52448,6 +52436,30 @@
       "loaded_address": "0x616f1",
       "public_entry": "0x616f1",
       "binary_offset": 250,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "read__mode_error_retained_5_read_chunk_prepare_retained_0",
+      "source": "src/runtime/dos_read_free.asm",
+      "binary": "dos_read_free.bin",
+      "sha256": "3d0e519a0e92062939cf8ca38b802d40c0abafeadf31329f117ea1f05d7842bf",
+      "bytes": 8,
+      "raw_offset": "0x86c8b",
+      "loaded_address": "0x6168b",
+      "public_entry": "0x6168b",
+      "binary_offset": 148,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "read__mode_error_retained_5_read_chunk_prepare_retained_suffix",
+      "source": "src/runtime/dos_read_free.asm",
+      "binary": "dos_read_free.bin",
+      "sha256": "dc2cf0e70561540a103663458d1ade465b7183ee8deed7dc7542587bb6bb03ce",
+      "bytes": 2,
+      "raw_offset": "0x86ca4",
+      "loaded_address": "0x616a4",
+      "public_entry": "0x616a4",
+      "binary_offset": 173,
       "le_pointers": 0
     }
   ]

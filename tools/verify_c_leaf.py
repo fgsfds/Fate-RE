@@ -33848,6 +33848,8 @@ LEAF_CODE_SLICES['finish_read_slots_'] = ('finish_read_slots_', 0, 14, 18)
 LEAVES['finish_read_count_'] = (0x86ced, 4)
 LEAF_CODE_SLICES['finish_read_count_'] = ('finish_read_slots_', 14, 18, 18)
 
+LEAVES['prepare_read_slots_'] = (0x86c93, 17)
+
 if __name__ == '__main__':
     _cli_main()
 

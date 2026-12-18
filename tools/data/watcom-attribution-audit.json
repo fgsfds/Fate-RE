@@ -590,6 +590,11 @@
       "source": "src/runtime/read_chunk_slots.c",
       "evidence": "tools/data/watcom-read-chunk-slots-transfer.json",
       "sha256": "8461d4cee439860ddedc536b1a484963e1bd6621e720e0a0267db8a958c9ef21"
+    },
+    {
+      "source": "src/runtime/read_chunk_prepare.c",
+      "evidence": "tools/data/watcom-read-chunk-prepare-transfer.json",
+      "sha256": "08dd53a02284ea34846df1cd2df83f63f1a0a657480b21ce0bb2b9e7e7c4b4c6"
     }
   ]
 }

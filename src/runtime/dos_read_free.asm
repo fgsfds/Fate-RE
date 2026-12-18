@@ -83,12 +83,7 @@ read_:
 
 .check_text_eof:
     je near .return_count
-    mov esi, dword [esp + 8]
-    mov eax, ebp
-    xor edi, edi
-    lea ecx, [ebx + ebp]
-    xor edx, edx
-    mov dword [esp + 0x14], ecx
+    times 17 db 0 ; C-owned read chunk preparation
     jmp short .check_chunk_end
 
 .translate_byte:

@@ -8901,6 +8901,8 @@ OBJECT_NAMES.update({
 OBJECT_NAMES['finish_read_slots_'] = 'rdslots'
 OBJECT_NAMES['finish_read_count_'] = 'rdslots'
 
+OBJECT_NAMES['prepare_read_slots_'] = 'rdprep'
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
