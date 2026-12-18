@@ -1,0 +1,18 @@
+{
+  "symbol": "graphics_cursor_step_1_",
+  "raw_offset": 630173,
+  "bytes": 6,
+  "inline_bytes": 0,
+  "compiler_bytes": 6,
+  "inline_offsets": [],
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "previous_assembly_sha256": "bdca724c2ab2ac83e435c4eb37450db67bddd6da0e90580eb719b39ede800760",
+  "source_sha256": "2342838f83633de0b3598e4730e2d8e4faedb41fe5659439a9a9b6c99889cf61",
+  "object_sha256": "ecd16d2ed43b1fb1c7c74987ad37fece4b30d6e459c9adef46fb31bd8779aff3",
+  "compiler_public": "step_byte_down_320_",
+  "compiler_slice": [
+    0,
+    6
+  ],
+  "compiler_public_bytes": 7
+}

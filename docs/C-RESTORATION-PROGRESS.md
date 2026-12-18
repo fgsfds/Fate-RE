@@ -1,5 +1,7 @@
 # Current C restoration status
 
+[Graphics cursor steps](../src/runtime/graphics_byte_steps.c) now supply six additional 320-byte cursor adjustments in the column renderers. Thirty-six assembly bytes transferred.
+
 [Legacy capture scaling](../src/engine/capture_scale_coordinate.c) now uses the compiler-generated multiplication prefix. Three standalone assembly bytes transferred.
 
 [Display dimensions](../src/engine/capture_display_dimensions.c) now load the width and height in C. Eleven standalone assembly bytes transferred, with both address fixups checked.
@@ -413,12 +415,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 337,911 | 81.495% |
+| Compiler-generated instructions | 337,947 | 81.504% |
 | Compiler tables and alignment | 2,607 | 0.629% |
 | Inline assembly in C objects | 18,692 | 4.508% |
-| Standalone assembly, tables and alignment | 51,849 | 12.505% |
+| Standalone assembly, tables and alignment | 51,813 | 12.496% |
 | Unattributed code | 3,580 | 0.863% |
-| **Known assembly including inline assembly** | 70,541 | 17.013% |
+| **Known assembly including inline assembly** | 70,505 | 17.004% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.

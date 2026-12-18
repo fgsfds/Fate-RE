@@ -45,7 +45,7 @@ mvlineasm4_:
 	inc cl
 	inc bh
 	mov byte [_asm3+0], bh
-fixchain2ma: sub edi, 320
+fixchain2ma: times 6 db 0 ; C-owned cursor adjustment
 
 	jmp short beginmvlineasm4
 ALIGN_XCHG16
@@ -87,7 +87,7 @@ machmv2: mov bl, byte [eax+0x88888888] ;palookupoffs[0]
 
 	shl dl, 4
 	LOAD_FORM32 0x33, 0, 0 ; XOR EAX,EAX
-fixchain2mb: add edi, 320
+fixchain2mb: times 6 db 0 ; C-owned cursor adjustment
 	LOAD_FORM32 0x8a, 0, 2 ; MOV AL,DL
 	add eax, mvcase0
 	jmp eax       ;16 byte cases

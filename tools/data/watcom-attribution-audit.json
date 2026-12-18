@@ -4,10 +4,10 @@
   "report_sha256": "0c3e3bda5f3dd4e0c3e869565ab9adc277b9871277cecd40e2b5dbe38b10542d",
   "method": "Watcom 10.5 marker comparison with a distinct-end retry. Reviewed byte-identical transfers cover format conversion, rendering spans and DAC register setup. Unresolved routines remain unattributed.",
   "code_bytes": 414639,
-  "compiler_instructions": 337562,
+  "compiler_instructions": 337598,
   "compiler_tables_and_alignment": 2607,
   "inline_assembly": 18692,
-  "standalone_assembly": 52198,
+  "standalone_assembly": 52162,
   "unattributed": 3580,
   "measured_routines": 14656,
   "unresolved_routines": 92,
@@ -135,6 +135,36 @@
       "source": "src/engine/capture_scale_coordinate.c",
       "evidence": "tools/data/watcom-capture-scale-coordinate-transfer.json",
       "sha256": "620649242844d8c5b08a8cf4673bf2e61f506c03b80a16280a1d4e45a201cea8"
+    },
+    {
+      "source": "src/runtime/graphics_byte_steps.c",
+      "evidence": "tools/data/watcom-graphics-cursor-step-0-transfer.json",
+      "sha256": "39f74a3378bcb2304d72b859ad04a0a164d8324ab138923f10f20ca122f18521"
+    },
+    {
+      "source": "src/runtime/graphics_byte_steps.c",
+      "evidence": "tools/data/watcom-graphics-cursor-step-1-transfer.json",
+      "sha256": "56d2693affa0373ef949a7cf2636dcc40a558d0107d8b1fdd59790198f063179"
+    },
+    {
+      "source": "src/runtime/graphics_byte_steps.c",
+      "evidence": "tools/data/watcom-graphics-cursor-step-2-transfer.json",
+      "sha256": "5527113e602dbb9d655b1cb5ce11764753bd70fc45a73287440054f28f62d76d"
+    },
+    {
+      "source": "src/runtime/graphics_byte_steps.c",
+      "evidence": "tools/data/watcom-graphics-cursor-step-3-transfer.json",
+      "sha256": "009d4a84de3c78e74245bfd0dc9a7c2c8d25450c7a4cc030fb5b2bbe1b0b669d"
+    },
+    {
+      "source": "src/runtime/graphics_byte_steps.c",
+      "evidence": "tools/data/watcom-graphics-cursor-step-4-transfer.json",
+      "sha256": "5d04328c2412f47f56ea55aabccdfc5a0962b197c8d76730e3177cfff3c45aad"
+    },
+    {
+      "source": "src/runtime/graphics_byte_steps.c",
+      "evidence": "tools/data/watcom-graphics-cursor-step-5-transfer.json",
+      "sha256": "5b627dd078186bbc66e050e1c77afee60de68f8840edfadb2b17f5524e6251bf"
     }
   ]
 }

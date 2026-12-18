@@ -369,9 +369,10 @@ class Vlineasm4PatchSlices(unittest.TestCase):
         self.assertEqual((CODE_OFFSETS['_machmv1_immediate'],
                           CODE_OFFSETS['_machmv11_immediate']), (0x6478a, 0x6475b))
         retained = [row for row in suite.ROUTINES
-                    if row[0].startswith('mvlineasm4__retained_')]
+                    if row[0].startswith('mvlineasm4__retained_') and '_cursor_steps_c_' not in row[0]]
         self.assertEqual(sorted((row[3], row[4]) for row in retained),
-                         [(0x74660, 1), (0x746b9, 542)])
+                         [(0x74660, 1), (0x746b9, 86), (0x746b9 + 92, 136),
+                          (0x746b9 + 234, 308)])
         self.assertEqual(sum(len(row[5]) for row in retained), 19)
         self.assertEqual(sum(size for _, size in self.MVLINE_SPANS.values()), 88)
         self.assertIn('times 88 db 0', Path('src/engine/mvcol4.asm').read_text(encoding='ascii'))

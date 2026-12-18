@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 4160,
-  "unique_code_bytes": 51849,
+  "routines": 4166,
+  "unique_code_bytes": 51813,
   "le_pointers": 1639,
   "non_routine_code_spans": [
     {
@@ -33839,18 +33839,6 @@
       "le_pointers": 0
     },
     {
-      "symbol": "tvlineasm2_",
-      "source": "src/engine/tvline2.asm",
-      "binary": "tvline2.bin",
-      "sha256": "abe0a512c0e7907aae25fcd995b81c74905b37e935058d6fe32c872aae9b1069",
-      "bytes": 286,
-      "raw_offset": "0x9a350",
-      "loaded_address": "0x74d50",
-      "public_entry": "0x74d50",
-      "binary_offset": 0,
-      "le_pointers": 14
-    },
-    {
       "symbol": "__GETDS",
       "source": "src/runtime/getds.asm",
       "binary": "getds.bin",
@@ -40977,18 +40965,6 @@
       "public_entry": "0x74660",
       "binary_offset": 0,
       "le_pointers": 0
-    },
-    {
-      "symbol": "mvlineasm4__retained_59",
-      "source": "src/engine/mvcol4.asm",
-      "binary": "mvcol4.bin",
-      "sha256": "beebd936c19f453cc9c8f549672cdfa52726d75ce09baef76b1ac4bb844d6c58",
-      "bytes": 542,
-      "raw_offset": "0x99cb9",
-      "loaded_address": "0x746b9",
-      "public_entry": "0x746b9",
-      "binary_offset": 89,
-      "le_pointers": 19
     },
     {
       "symbol": "start_real_mode_audio_service_retained_0",
@@ -51393,6 +51369,102 @@
       "public_entry": "0x73ad1",
       "binary_offset": 329,
       "le_pointers": 0
+    },
+    {
+      "symbol": "mvlineasm4__retained_59_cursor_steps_retained_0",
+      "source": "src/engine/mvcol4.asm",
+      "binary": "mvcol4.bin",
+      "sha256": "04f3eb1678ad88bbd4bb3e83930365550ad87d0f3ed6f339ea24207a69a82888",
+      "bytes": 86,
+      "raw_offset": "0x99cb9",
+      "loaded_address": "0x746b9",
+      "public_entry": "0x746b9",
+      "binary_offset": 89,
+      "le_pointers": 13
+    },
+    {
+      "symbol": "mvlineasm4__retained_59_cursor_steps_retained_1",
+      "source": "src/engine/mvcol4.asm",
+      "binary": "mvcol4.bin",
+      "sha256": "09bc7e23b7d53ecc7aa439320fc20694a7d47352e51ac116a5c39e31a80e70fe",
+      "bytes": 136,
+      "raw_offset": "0x99d15",
+      "loaded_address": "0x74715",
+      "public_entry": "0x74715",
+      "binary_offset": 181,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "mvlineasm4__retained_59_cursor_steps_retained_suffix",
+      "source": "src/engine/mvcol4.asm",
+      "binary": "mvcol4.bin",
+      "sha256": "45280126611281692ce57b4274cd355a48ce7c13d62db2f5c1f804504169e1e4",
+      "bytes": 308,
+      "raw_offset": "0x99da3",
+      "loaded_address": "0x747a3",
+      "public_entry": "0x747a3",
+      "binary_offset": 323,
+      "le_pointers": 6
+    },
+    {
+      "symbol": "tvlineasm2__cursor_steps_retained_0",
+      "source": "src/engine/tvline2.asm",
+      "binary": "tvline2.bin",
+      "sha256": "d42e3ae2b46eceae5c21cd747afcc13b570897574ab2eadaa8a65ad6c678466b",
+      "bytes": 108,
+      "raw_offset": "0x9a350",
+      "loaded_address": "0x74d50",
+      "public_entry": "0x74d50",
+      "binary_offset": 0,
+      "le_pointers": 12
+    },
+    {
+      "symbol": "tvlineasm2__cursor_steps_retained_1",
+      "source": "src/engine/tvline2.asm",
+      "binary": "tvline2.bin",
+      "sha256": "05042e164a3c1c110208735af36ea01f55ee9a321ff0b563d06d58f6423ead39",
+      "bytes": 24,
+      "raw_offset": "0x9a3c2",
+      "loaded_address": "0x74dc2",
+      "public_entry": "0x74dc2",
+      "binary_offset": 114,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "tvlineasm2__cursor_steps_retained_2",
+      "source": "src/engine/tvline2.asm",
+      "binary": "tvline2.bin",
+      "sha256": "1253a9aef0c33e60557066fc56972cfb79d1836951bf16cc63f7b43c5c56501d",
+      "bytes": 67,
+      "raw_offset": "0x9a3e0",
+      "loaded_address": "0x74de0",
+      "public_entry": "0x74de0",
+      "binary_offset": 144,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "tvlineasm2__cursor_steps_retained_3",
+      "source": "src/engine/tvline2.asm",
+      "binary": "tvline2.bin",
+      "sha256": "c66a3ac607b294a73e1458f1cf63a36ce42b7120c6d1d501164afcbc75f307de",
+      "bytes": 35,
+      "raw_offset": "0x9a429",
+      "loaded_address": "0x74e29",
+      "public_entry": "0x74e29",
+      "binary_offset": 217,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "tvlineasm2__cursor_steps_retained_suffix",
+      "source": "src/engine/tvline2.asm",
+      "binary": "tvline2.bin",
+      "sha256": "092ca5caca257fdb17ecdbf6206e4cedee7a5610cc17519daa1f942dc1d06b84",
+      "bytes": 28,
+      "raw_offset": "0x9a452",
+      "loaded_address": "0x74e52",
+      "public_entry": "0x74e52",
+      "binary_offset": 258,
+      "le_pointers": 2
     }
   ]
 }

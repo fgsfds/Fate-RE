@@ -1,5 +1,7 @@
 # Unresolved C restoration attempts
 
+The plugin fragment search found six graphics cursor adjustments matching the existing Watcom C helpers. Reused their six-byte prefixes and verified the full executable.
+
 Legacy capture scaling matched the three-byte LEA under the size-optimized Watcom profile. The compiler return is excluded from the placed slice.
 
 Legacy capture dimension loads matched eleven bytes after binding both display globals. The linked executable remains identical.

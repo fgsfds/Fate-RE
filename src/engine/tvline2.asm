@@ -60,7 +60,7 @@ transrev10:
 tran2edic: mov ah, byte [edi+0x88888888]      ;getpixel
 transrev11:
 tran2palc: mov al, byte [ecx+0x88888888]      ;palookup1
-fixchaint2d: add edi, 320
+fixchaint2d: times 6 db 0 ; C-owned cursor adjustment
 tran2trac: mov bl, byte [eax+0x88888888]      ;_transluc
 tran2edid: mov byte [edi+0x88888888-320], bl  ;drawpixel
 	jnc short begintvline2
@@ -69,7 +69,7 @@ tran2edid: mov byte [edi+0x88888888-320], bl  ;drawpixel
 skipdraw1:
 	cmp dl, 255
 	jne short skipdraw3
-fixchaint2b: add edi, 320
+fixchaint2b: times 6 db 0 ; C-owned cursor adjustment
 	jc short endtvline2
 
 begintvline2:
@@ -100,7 +100,7 @@ transrev14:
 tran2pala: mov al, byte [ecx+0x88888888]      ;palookup1
 transrev15:
 tran2palb: mov bl, byte [edx+0x88888888]      ;palookup2
-fixchaint2c: add edi, 320
+fixchaint2c: times 6 db 0 ; C-owned cursor adjustment
 tran2traa: mov al, byte [eax+0x88888888]      ;_transluc
 tran2trab: mov ah, byte [ebx+0x88888888]      ;_transluc
 tran2edib: mov word [edi+0x88888888-320], ax  ;drawpixels
@@ -113,7 +113,7 @@ transrev16:
 tran2edie: mov ah, byte [edi+0x88888889]      ;getpixel
 transrev17:
 tran2pald: mov al, byte [edx+0x88888888]      ;palookup2
-fixchaint2e: add edi, 320
+fixchaint2e: times 6 db 0 ; C-owned cursor adjustment
 tran2trad: mov bl, byte [eax+0x88888888]      ;_transluc
 tran2edif: mov byte [edi+0x88888889-320], bl  ;drawpixel
 	jnc short begintvline2

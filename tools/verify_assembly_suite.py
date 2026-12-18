@@ -7971,6 +7971,17 @@ for _raw in (0x990aa, 0x990c9):
     _split_assembly_c_slices(_row[0], ((_address - _row[3], _address + 8 - _row[3]),),
                              f'line_prefix_{_raw:x}')
 
+# Reuse the verified C cursor steps in the two graphics renderers.
+_cursor_steps = {}
+for _raw in (630031, 630173, 631740, 631770, 631843, 631884):
+    _address = _raw - 0x25600
+    _row = next(row for row in ROUTINES if row[3] <= _address and _address + 6 <= row[3] + row[4])
+    _cursor_steps.setdefault(_row[0], []).append((_address - _row[3], _address + 6 - _row[3]))
+    SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
+for _symbol, _slices in _cursor_steps.items():
+    _split_assembly_c_slices(_symbol, tuple(sorted(_slices)), 'cursor_steps')
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
