@@ -1,5 +1,9 @@
 # Unresolved C restoration attempts
 
+## Text-row BIOS page layouts
+
+A 16-source Watcom sweep produced six distinct code outputs. The accepted variant binds the signed page load to EDX and supplies seven additional bytes. The first two runs failed because the scratch sources declared a local after statements. Moving the declaration to the start of the block resolved the compiler error.
+
 ## Graphics row measurement
 
 The original caller consumes the full EAX result of the row measurement routine. A short return declaration added an extra sign extension. The full-register declaration matches the original call and preserves the linked image. Directly repeating the width expression produced a longer caller.

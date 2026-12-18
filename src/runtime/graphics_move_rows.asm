@@ -139,8 +139,7 @@ move_text_rows:
 .locate_page:
     mov ebx, [bios_data_offset]
     mov es, [bios_data_selector]
-    add ebx, 0x4c
-    movsx edx, word [es:ebx]
+    times 7 db 0 ; C supplies the text page address and load.
     movsx ebx, word [active_text_page]
     imul edx, ebx
     movsx ebx, si

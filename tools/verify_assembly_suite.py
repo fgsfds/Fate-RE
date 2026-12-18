@@ -7943,6 +7943,12 @@ for _symbol, _raw, _public, _lo, _hi, _size, _object in RENDER_NATIVE_SLICES:
     _split_assembly_c_slices(_row[0], ((_address - _row[3], _address + _hi - _lo - _row[3]),),
                              f'render_native_{_raw:x}', _relocations)
 
+# The text-row frame supplies the BIOS page address adjustment and load.
+_address = 0x94f09 - 0x25600
+_row = next(row for row in ROUTINES if row[3] <= _address and _address + 7 <= row[3] + row[4])
+_split_assembly_c_slices(_row[0], ((_address - _row[3], _address + 7 - _row[3]),),
+                         'text_page_address')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

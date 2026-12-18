@@ -8326,8 +8326,8 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['stdrows'] += (('set_banked_graphics_mode_', 3031)
 GROUPS['txtrows'] = (227, ('move_text_bios_access_', 'move_text_copy_guard_'))
 OBJECT_NAMES.update(dict.fromkeys(GROUPS['txtrows'][1], 'txtrows'))
 COMPILER_GROUP_PUBLIC_LAYOUTS['txtrows'] = (('move_text_rows_', 0),)
-GROUPS['txframe'] = (231, ('move_text_rows_frame_save_',))
-OBJECT_NAMES['move_text_rows_frame_save_'] = 'txframe'
+GROUPS['txframe'] = (233, ('move_text_rows_frame_save_', 'move_text_rows_frame_page_'))
+OBJECT_NAMES.update(dict.fromkeys(GROUPS['txframe'][1], 'txframe'))
 COMPILER_GROUP_PUBLIC_LAYOUTS['txframe'] = (('move_text_rows_frame_', 0),)
 GROUPS['nearmal'] = (191, ('near_allocate_save_registers_',) +
                      tuple(f'near_allocate_part_{i}_' for i in range(6)))
