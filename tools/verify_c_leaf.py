@@ -35604,6 +35604,13 @@ LEAF_CONTEXT_SHA256['presentation_extent_ebx_'] = '0bd13a6cbca03e4c41a425c195d40
 
 # Reuse signed comparison results and pixel-to-byte shifts from verified C.
 RENDER_NATIVE_SLICES = (
+    ('write_restore_sequencer_port_', 0x978f9, 'prepare_planar_write_', 24, 29, 33, 'planwr'),
+    ('extended_first_sequencer_port_', 0x95e94, 'prepare_planar_write_', 24, 29, 33, 'planwr'),
+    ('extended_second_sequencer_port_', 0x96011, 'prepare_planar_write_', 24, 29, 33, 'planwr'),
+    ('write_first_data_port_', 0x979db, 'controller_data_port_', 0, 5, 6, 'ctrlport'),
+    ('write_second_data_port_', 0x979f3, 'controller_data_port_', 0, 5, 6, 'ctrlport'),
+    ('extended_first_data_port_', 0x96029, 'controller_data_port_', 0, 5, 6, 'ctrlport'),
+    ('extended_second_data_port_', 0x960ec, 'controller_data_port_', 0, 5, 6, 'ctrlport'),
     ('planar_plot_controller_port_', 0x97847, 'prepare_planar_capture_', 8, 13, 18, 'capprep'),
     ('extended_first_controller_port_', 0x95f04, 'prepare_planar_capture_', 8, 13, 18, 'capprep'),
     ('extended_second_controller_port_', 0x96021, 'prepare_planar_capture_', 8, 13, 18, 'capprep'),

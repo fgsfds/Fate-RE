@@ -37,6 +37,35 @@
           16
         ]
       ]
+    },
+    "prepare_planar_write_": {
+      "source": "src/runtime/graphics_planar_write_prepare.c",
+      "source_sha256": "859c047219ceb16732856bed597c04daa88d23ea5fc0bbdbdf17c3851d7489cd",
+      "public_sha256": "ae3b882f1f92d3a57fe8993576c454cc08b3b5a9921a48e47593ea568af5c42d",
+      "inline_ranges": [
+        [
+          0,
+          10
+        ],
+        [
+          17,
+          21
+        ],
+        [
+          23,
+          24
+        ],
+        [
+          31,
+          32
+        ]
+      ]
+    },
+    "controller_data_port_": {
+      "source": "src/runtime/graphics_controller_port.c",
+      "source_sha256": "9a9a1daa2c8e870699e21cd583b7b559adac4fab50f15c529b9bc1dc073bc9ea",
+      "public_sha256": "6a3572cff99afaad39af7da9cf234d5812438505ade16a9d9f8767de8639c9ed",
+      "inline_ranges": []
     }
   },
   "spans": [
@@ -118,6 +147,62 @@
       "public": "prepare_planar_capture_",
       "start": 8,
       "end": 13,
+      "bytes": 5
+    },
+    {
+      "symbol": "write_restore_sequencer_port_",
+      "raw_offset": "0x978f9",
+      "public": "prepare_planar_write_",
+      "start": 24,
+      "end": 29,
+      "bytes": 5
+    },
+    {
+      "symbol": "extended_first_sequencer_port_",
+      "raw_offset": "0x95e94",
+      "public": "prepare_planar_write_",
+      "start": 24,
+      "end": 29,
+      "bytes": 5
+    },
+    {
+      "symbol": "extended_second_sequencer_port_",
+      "raw_offset": "0x96011",
+      "public": "prepare_planar_write_",
+      "start": 24,
+      "end": 29,
+      "bytes": 5
+    },
+    {
+      "symbol": "write_first_data_port_",
+      "raw_offset": "0x979db",
+      "public": "controller_data_port_",
+      "start": 0,
+      "end": 5,
+      "bytes": 5
+    },
+    {
+      "symbol": "write_second_data_port_",
+      "raw_offset": "0x979f3",
+      "public": "controller_data_port_",
+      "start": 0,
+      "end": 5,
+      "bytes": 5
+    },
+    {
+      "symbol": "extended_first_data_port_",
+      "raw_offset": "0x96029",
+      "public": "controller_data_port_",
+      "start": 0,
+      "end": 5,
+      "bytes": 5
+    },
+    {
+      "symbol": "extended_second_data_port_",
+      "raw_offset": "0x960ec",
+      "public": "controller_data_port_",
+      "start": 0,
+      "end": 5,
       "bytes": 5
     }
   ]

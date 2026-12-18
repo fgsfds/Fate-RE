@@ -116,7 +116,7 @@ set_extended_graphics_mode:
     movsx eax, si
     cmp edx, eax
     jne near .failure
-    mov edx, 0x3c4
+    times 5 db 0 ; C supplies the VGA port.
     mov eax, 0xea06
     out dx, ax
     cmp si, 0x66
@@ -265,7 +265,7 @@ set_extended_graphics_mode:
     cwde
     cmp eax, edx
     jne near .failure
-    mov edx, 0x3c4
+    times 5 db 0 ; C supplies the VGA port.
     mov al, 0xb
     out dx, al
     mov edx, 0x3c5
@@ -274,7 +274,7 @@ set_extended_graphics_mode:
     times 5 db 0 ; C supplies the VGA controller port.
     mov al, 6
     out dx, al
-    mov edx, 0x3cf
+    times 5 db 0 ; C supplies the VGA port.
     sub eax, eax
     in al, dx
     and al, 0xf3
@@ -353,7 +353,7 @@ set_extended_graphics_mode:
     times 5 db 0 ; C supplies the VGA controller port.
     mov al, 0xb
     out dx, al
-    mov edx, 0x3cf
+    times 5 db 0 ; C supplies the VGA port.
     sub eax, eax
     in al, dx
     and al, 0xfe

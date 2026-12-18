@@ -51,7 +51,7 @@ write_interleaved_planes:
     shr ah, 1
     jne short .select_first
 .restore_plane_mask:
-    mov edx, 0x3c4
+    times 5 db 0 ; C supplies the VGA port.
     mov ah, 0xf
     mov al, 2
     out dx, ax
@@ -157,7 +157,7 @@ write_plane_head:
     db 0x8b, 0xcd ; mov ecx, ebp, register-destination encoding.
     mov ebp, 8
 .set_mask:
-    mov edx, 0x3cf
+    times 5 db 0 ; C supplies the VGA port.
     out dx, al
     mov dh, byte [esi]
     inc esi
@@ -169,7 +169,7 @@ write_plane_head:
     shr edx, cl
     xchg byte es:[edi], dh
     inc edi
-    mov edx, 0x3cf
+    times 5 db 0 ; C supplies the VGA port.
     mov al, 0xff
     out dx, al
     pop edx

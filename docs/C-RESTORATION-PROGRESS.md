@@ -1,5 +1,10 @@
 # Current C restoration status
 
+Seven additional VGA port loads in planar writes and extended mode setup now
+use compiler-generated C. The [controller data port](../src/runtime/graphics_controller_port.c)
+helper supplies four loads and planar write setup supplies the other three.
+This removes 35 standalone assembly bytes.
+
 Six additional graphics paths reuse the compiler-generated VGA controller
 port load from [capture setup](../src/runtime/graphics_capture_prepare.c).
 This removes 30 standalone assembly bytes.
@@ -295,12 +300,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 336,660 | 81.194% |
+| Compiler-generated instructions | 336,695 | 81.202% |
 | Compiler tables and alignment | 2,607 | 0.629% |
 | Inline assembly in C objects | 18,739 | 4.519% |
-| Standalone assembly, tables and alignment | 53,053 | 12.795% |
+| Standalone assembly, tables and alignment | 53,018 | 12.787% |
 | Unattributed code | 3,580 | 0.863% |
-| **Known assembly including inline assembly** | 71,792 | 17.314% |
+| **Known assembly including inline assembly** | 71,757 | 17.306% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.
