@@ -8782,6 +8782,10 @@ GROUPS['lnemit'] = (35, ('emit_line_opcodes_slice_',) + tuple(f'line_append_byte
 OBJECT_NAMES.update(dict.fromkeys(GROUPS['lnemit'][1], 'lnemit'))
 COMPILER_GROUP_PUBLIC_LAYOUTS['lnemit'] = (('emit_line_opcodes_', 0), ('emit_line_byte_', 13), ('emit_line_sub_prefix_', 17), ('emit_line_add_prefix_', 26))
 
+
+for _i in range(5):
+    OBJECT_NAMES[f'capture_write_full_buffer_{_i}_'] = 'capfull'
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

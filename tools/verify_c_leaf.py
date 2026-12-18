@@ -35976,3 +35976,10 @@ LEAF_CODE_SLICES['line_sub_prefix_'] = ('emit_line_sub_prefix_', 0, 8, 9)
 LEAF_CONTEXT_SHA256['emit_line_add_prefix_'] = '9429b82b6eee1978136add5abeda665e1ee020e2b5c4beaf24a5a8b21450a86c'
 LEAVES['line_add_prefix_'] = (0x990c9, 8)
 LEAF_CODE_SLICES['line_add_prefix_'] = ('emit_line_add_prefix_', 0, 8, 9)
+
+# The five full-buffer writes share a compiler-generated call sequence.
+LEAF_CONTEXT_FIXUPS['capture_write_full_buffer_'] = {6: ('_capture_buffer', False), 15: ('write_', True)}
+for _i, _raw in enumerate((0x71d0a, 0x71d50, 0x71d82, 0x71dce, 0x71e28)):
+    _symbol = f'capture_write_full_buffer_{_i}_'
+    LEAVES[_symbol] = (_raw, 19)
+    LEAF_CODE_SLICES[_symbol] = ('capture_write_full_buffer_', 0, 19, 19)

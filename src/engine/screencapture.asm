@@ -239,10 +239,7 @@ section .capture_body align=1 vstart=0x4c50f follows=.header_join
     mov byte [edi + engine_1dda5f], al
     cmp edi, 0x1000
     jne short .branch_3d1
-    mov ebx, 0x1000
-    mov edx, engine_1dda60
-    mov eax, dword [esp + 8]
-    call runtime_write
+    times 19 db 0 ; C-owned capture_write_full_buffer
     times 7 db 0 ; C-owned capture cursor reset and write comparison
     jge short .branch_3d1
 
@@ -258,10 +255,7 @@ section .capture_after_error align=1 vstart=0x4c734 follows=.capture_body
     mov byte [edi + engine_1dda5f], al
     cmp edi, 0x1000
     jne near .branch_20e
-    mov ebx, 0x1000
-    mov edx, engine_1dda60
-    mov eax, dword [esp + 8]
-    call runtime_write
+    times 19 db 0 ; C-owned capture_write_full_buffer
     times 7 db 0 ; C-owned capture cursor reset and write comparison
     jge near .branch_20e
     jmp short .branch_3be
@@ -271,10 +265,7 @@ section .capture_after_error align=1 vstart=0x4c734 follows=.capture_body
     mov byte [edi + engine_1dda5f], 0xc
     cmp edi, 0x1000
     jne short .branch_436
-    mov ebx, 0x1000
-    mov edx, engine_1dda60
-    mov eax, dword [esp + 8]
-    call runtime_write
+    times 19 db 0 ; C-owned capture_write_full_buffer
     times 7 db 0 ; C-owned capture cursor reset and write comparison
     jl short .branch_3be
 
@@ -288,10 +279,7 @@ section .capture_after_error align=1 vstart=0x4c734 follows=.capture_body
     times 16 db 0 ; C-owned capture_vga_palette_byte
     cmp edi, 0x1000
     jne short .branch_486
-    mov ebx, 0x1000
-    mov edx, engine_1dda60
-    mov eax, dword [esp + 8]
-    call runtime_write
+    times 19 db 0 ; C-owned capture_write_full_buffer
     times 7 db 0 ; C-owned capture cursor reset and write comparison
     jl near .branch_3be
 
@@ -321,10 +309,7 @@ section .palette_flush align=1 vstart=0x4c81e follows=.palette_join
     mov edi, eax
     cmp edi, 0x1000
     jne short .branch_4e0
-    mov ebx, 0x1000
-    mov edx, engine_1dda60
-    mov eax, dword [esp + 8]
-    call runtime_write
+    times 19 db 0 ; C-owned capture_write_full_buffer
     times 7 db 0 ; C-owned capture cursor reset and write comparison
     jl near .branch_3be
 

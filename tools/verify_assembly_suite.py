@@ -8017,6 +8017,20 @@ for _symbol, _slices in _cursor_steps.items():
     _split_assembly_c_slices(_symbol, tuple(sorted(_slices)), 'cursor_steps')
 
 
+
+# Full PCX buffer writes use the same C call sequence.
+_write_steps = {}
+for _raw in (0x71d0a, 0x71d50, 0x71d82, 0x71dce, 0x71e28):
+    _address = _raw - 0x25600
+    _row = next(row for row in ROUTINES if row[3] <= _address and _address + 19 <= row[3] + row[4])
+    _start = _address - _row[3]
+    _entry = _write_steps.setdefault(_row[0], ([], {}))
+    _entry[0].append((_start, _start + 19))
+    _entry[1][_start + 6] = 0x25da60
+    SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
+for _symbol, (_slices, _relocs) in _write_steps.items():
+    _split_assembly_c_slices(_symbol, tuple(sorted(_slices)), 'full_write', _relocs)
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

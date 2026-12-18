@@ -4,10 +4,10 @@
   "report_sha256": "0c3e3bda5f3dd4e0c3e869565ab9adc277b9871277cecd40e2b5dbe38b10542d",
   "method": "Watcom 10.5 marker comparison with a distinct-end retry. Reviewed byte-identical transfers cover format conversion, rendering spans and DAC register setup. Unresolved routines remain unattributed.",
   "code_bytes": 414639,
-  "compiler_instructions": 337664,
+  "compiler_instructions": 337759,
   "compiler_tables_and_alignment": 2607,
   "inline_assembly": 18694,
-  "standalone_assembly": 52094,
+  "standalone_assembly": 51999,
   "unattributed": 3580,
   "measured_routines": 14656,
   "unresolved_routines": 92,
@@ -205,6 +205,31 @@
       "source": "src/engine/capture_flush_complete.c",
       "evidence": "tools/data/watcom-capture-flush-complete-4-transfer.json",
       "sha256": "488eab0e14cd5b82b291844e6834cf78f5007a45baad64a7248a430932a85a76"
+    },
+    {
+      "source": "src/engine/capture_write_full_buffer.c",
+      "evidence": "tools/data/watcom-capture-full-write-0-transfer.json",
+      "sha256": "d9548ea4cab4a060870bdb57405d86829ca35c9733d8487d6abb867abdce7f47"
+    },
+    {
+      "source": "src/engine/capture_write_full_buffer.c",
+      "evidence": "tools/data/watcom-capture-full-write-1-transfer.json",
+      "sha256": "56c438b92866a4dd003b2bd5a26d267b72ed4923e010cdcbbf23e896bd55de3a"
+    },
+    {
+      "source": "src/engine/capture_write_full_buffer.c",
+      "evidence": "tools/data/watcom-capture-full-write-2-transfer.json",
+      "sha256": "433e6a34cbc355e9e34fd1ee45bdab206ffb44a5fec78af34ea4f159d3224fb9"
+    },
+    {
+      "source": "src/engine/capture_write_full_buffer.c",
+      "evidence": "tools/data/watcom-capture-full-write-3-transfer.json",
+      "sha256": "94ee903b2ad35b360e7772c3443f04bb30d59191ec6b57918ebd5bf43a7867ee"
+    },
+    {
+      "source": "src/engine/capture_write_full_buffer.c",
+      "evidence": "tools/data/watcom-capture-full-write-4-transfer.json",
+      "sha256": "542e12da142ec5f8ef8d80db643f85eb7af8824ef33e995f5ec7ae2c6f52cbf1"
     }
   ]
 }

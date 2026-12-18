@@ -1,5 +1,9 @@
 # Unresolved C restoration attempts
 
+## Capture buffer writes
+
+Watcom produced the same 19-byte call sequence at all five full-buffer sites. The verifier checks the buffer and runtime write fixups at each placement.
+
 Five capture flush paths share the verified seven-byte C prefix. The original conditional branches retain the comparison flags.
 
 The VGA palette index and limit match seven bytes of the size-independent Watcom function prefix. The boolean return suffix is excluded, and the original branch into the comparison remains intact.
