@@ -20,8 +20,11 @@ extern unsigned char read_pic_mask(void);
 #pragma aux read_pic_mask = "mov dx,21h" "in al,dx" value [al] modify exact [eax edx];
 extern void write_pic_mask(unsigned char value);
 #pragma aux write_pic_mask = "out dx,al" parm [al] modify exact [];
-extern void program_pit_command(void);
-#pragma aux program_pit_command = "mov dx,43h" "mov al,36h" "out dx,al" modify exact [eax edx];
+/* Conservatively mark EAX clobbered to keep command loading after port selection. */
+extern void select_pit_command_port(void);
+#pragma aux select_pit_command_port = "mov dx,43h" modify exact [eax edx];
+extern void write_pit_byte(unsigned char value);
+#pragma aux write_pit_byte = "out dx,al" parm [al] modify exact [];
 
 /* The divisor is the caller's first stack argument at [ebp + 8]. */
 extern void program_pit_divisor(void);
@@ -58,7 +61,8 @@ void program_pit(int divisor)
     if (pit_programming_enabled) {
         timer_padding();
         write_pic_mask(read_pic_mask() | 1);
-        program_pit_command();
+        select_pit_command_port();
+        write_pit_byte(0x36);
         program_pit_divisor();
         write_pic_mask(read_pic_mask() & 0xfe);
     }
