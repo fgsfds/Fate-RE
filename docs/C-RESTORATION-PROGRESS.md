@@ -1,5 +1,8 @@
 # Current C restoration status
 
+The [graphics interrupt bridge](../src/runtime/upload_bios_palette.c) now
+initializes ECX in C, removing two inline bytes while preserving instruction order.
+
 The text display reset now combines the palette index and attribute in C,
 removing two further inline bytes. The generated instructions match exactly.
 
@@ -253,12 +256,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 336,562 | 81.170% |
+| Compiler-generated instructions | 336,564 | 81.170% |
 | Compiler tables and alignment | 2,607 | 0.629% |
-| Inline assembly in C objects | 18,718 | 4.514% |
+| Inline assembly in C objects | 18,716 | 4.514% |
 | Standalone assembly, tables and alignment | 53,172 | 12.824% |
 | Unattributed code | 3,580 | 0.863% |
-| **Known assembly including inline assembly** | 71,890 | 17.338% |
+| **Known assembly including inline assembly** | 71,888 | 17.337% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.

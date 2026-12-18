@@ -1,0 +1,38 @@
+{
+  "symbol": "call_graphics_real_mode_interrupt_",
+  "bytes": 178,
+  "previous_inline": 26,
+  "transferred": [
+    84,
+    86
+  ],
+  "inline_bytes": 24,
+  "inline_offsets": [
+    [
+      56,
+      58
+    ],
+    [
+      65,
+      67
+    ],
+    [
+      89,
+      95
+    ],
+    [
+      131,
+      134
+    ],
+    [
+      158,
+      169
+    ]
+  ],
+  "before_sha256": "fb081156af3f1729198e99ab1a091d7605ea7794556d29647adb8673a90a4aef",
+  "after_sha256": "83c8a25ab6a55ca3648e3bef647fc4acdb6501e5ff58249789e2388dbd754cde",
+  "marker_sha256": "f6f1ecbf63132c987ebd80ff110f9649730733030c54e672ee2f1cc1af654371",
+  "source_sha256": "b8d7e9c317c5b7a5f685309e80932079daec3a154b1bfe6ac8e5181c1c3222f6",
+  "before_source_sha256": "cbe6fa5761db99b36164600b210bd0936b59a763896f099e3393663c148099c2",
+  "after_marker_sha256": "cf8d5b6e05f20a357f13213d39e98ae67393324e203928cc931ff069b92bd82e"
+}

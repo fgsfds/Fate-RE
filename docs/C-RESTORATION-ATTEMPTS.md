@@ -1,5 +1,10 @@
 # Unresolved C restoration attempts
 
+## Palette component extraction
+
+Moving the blue component mask and shift into C changed the palette upload
+stack layout from EBP-16 to EBP-8. The original inline extraction remains.
+
 ## Display adapter high-byte clearing
 
 Watcom 10.5 did not preserve the verified `set_hercules_mode` placement

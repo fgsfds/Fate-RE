@@ -101,8 +101,8 @@ extern void load_dpmi_vector(unsigned char vector);
 #pragma aux load_dpmi_vector = "" parm [bl] modify exact [];
 extern void prepare_dpmi_flags(void);
 #pragma aux prepare_dpmi_flags = "xor bh,bh" modify exact [ebx];
-extern void no_dpmi_stack_copy(void);
-#pragma aux no_dpmi_stack_copy = "xor ecx,ecx" modify exact [ecx];
+extern void no_dpmi_stack_copy(int zero);
+#pragma aux no_dpmi_stack_copy = "" parm [ecx] modify exact [];
 extern int interrupt_result_in_eax(int result);
 #pragma aux interrupt_result_in_eax = "" parm [eax] value [eax] modify exact [];
 
@@ -135,8 +135,8 @@ int call_graphics_real_mode_interrupt(int interrupt_number, short ax, short bx,
         dpmi.edx = data_register;
         frame = dpmi_frame_and_segment(&dpmi, es);
         *(volatile unsigned short *)&dpmi.es = dpmi_segment_in_ax();
-        destination = di;
-        no_dpmi_stack_copy();
+        destination = retain_dpmi_base(di);
+        no_dpmi_stack_copy(0);
         dpmi.edi = destination;
         simulate_dpmi_interrupt(frame);
         return interrupt_result_in_eax(dpmi.eax);

@@ -11,3 +11,4 @@ tools/data/watcom-text-attribute-transfer.json text eol=lf
 tools/inputs/** -text
 tools/data/watcom-text-service-transfer.json text eol=lf
 tools/data/watcom-text-or-transfer.json text eol=lf
+tools/data/watcom-dpmi-zero-transfer.json text eol=lf

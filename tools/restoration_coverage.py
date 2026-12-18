@@ -13,6 +13,18 @@ ATTR_START = '<!-- code-attribution:start -->'
 ATTR_END = '<!-- code-attribution:end -->'
 def read_attribution_audit():
     audit = json.loads((ROOT / 'tools/data/watcom-attribution-audit.json').read_text(encoding='utf-8'))
+    for entry in audit.get('additional_transfers', []):
+        evidence = (ROOT / entry['evidence']).read_bytes()
+        if sha256(evidence).hexdigest() != entry['sha256']:
+            raise ValueError('Additional transfer evidence digest differs')
+        transfer = json.loads(evidence)
+        start, end = transfer['transferred']
+        if (not 0 <= start < end <= transfer['bytes']
+                or transfer['previous_inline'] - (end - start) != transfer['inline_bytes']
+                or sum(b - a for a, b in transfer['inline_offsets']) != transfer['inline_bytes']
+                or sha256((ROOT / entry['source']).read_bytes()).hexdigest()
+                != transfer['source_sha256']):
+            raise ValueError('Invalid additional transfer evidence')
     if 'dac_transfer_sha256' in audit:
         evidence = (ROOT / 'tools/data/watcom-dac-transfer.json').read_bytes()
         if sha256(evidence).hexdigest() != audit['dac_transfer_sha256']:
