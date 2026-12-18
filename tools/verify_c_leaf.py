@@ -33865,6 +33865,12 @@ for _symbol, _raw, _public, _lo, _hi in (
     LEAVES[_symbol] = (_raw, _hi - _lo)
     LEAF_CODE_SLICES[_symbol] = (_public, _lo, _hi, __import__('heap_field_placements').CONTEXTS[_public][0])
 
+# Native descriptor mode frame setup.
+LEAF_CONTEXT_SHA256['save_read_mode_'] = '78cb92476e777527f4f543047fa354a1d5a5218c71dbc52be31a996d5673ff0b'
+LEAF_CONTEXT_FIXUPS['save_read_mode_'] = {}
+LEAVES['save_read_mode_'] = (0x86c08, 6)
+LEAF_CODE_SLICES['save_read_mode_'] = ('save_read_mode_', 0, 6, 6)
+
 if __name__ == '__main__':
     _cli_main()
 

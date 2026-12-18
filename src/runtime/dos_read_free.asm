@@ -22,8 +22,7 @@ read_:
     mov ebp, edx
     mov ecx, ebx
     call get_io_mode
-    mov edx, eax
-    mov dword [esp + 0xc], eax
+    times 6 db 0 ; C-owned descriptor mode frame setup
     test eax, eax
     jne short .check_read_access
     mov eax, 4

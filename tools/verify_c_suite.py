@@ -8909,6 +8909,8 @@ OBJECT_NAMES.update({'read_binary_handle_': 'rdargs', 'read_binary_result_': 'rd
 
 OBJECT_NAMES.update(dict.fromkeys(('free_scan_allocation_count_',), 'heapfld'))
 
+OBJECT_NAMES['save_read_mode_'] = 'rdmodefr'
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
