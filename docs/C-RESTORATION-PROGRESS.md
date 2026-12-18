@@ -1,5 +1,7 @@
 # Current C restoration status
 
+The [glyph renderer](../src/runtime/draw_text_character.c) now supplies the font-height comparison and a repeated horizontal-position load from compiled C. Eight bytes moved from standalone assembly to C.
+
 The [text scrolling path](../src/runtime/txtscrl.c) now shares the compiled direction comparison with the graphics path. Four bytes moved from standalone assembly to C.
 
 The [text carriage-return helper](../src/runtime/txtout.c) supplies the initial output-enabled register load. Five bytes moved from standalone assembly to C. All 505 fixtures and the exact executable pass.
@@ -367,12 +369,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 337,621 | 81.425% |
+| Compiler-generated instructions | 337,629 | 81.427% |
 | Compiler tables and alignment | 2,607 | 0.629% |
 | Inline assembly in C objects | 18,715 | 4.514% |
-| Standalone assembly, tables and alignment | 52,116 | 12.569% |
+| Standalone assembly, tables and alignment | 52,108 | 12.567% |
 | Unattributed code | 3,580 | 0.863% |
-| **Known assembly including inline assembly** | 70,831 | 17.083% |
+| **Known assembly including inline assembly** | 70,823 | 17.081% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.

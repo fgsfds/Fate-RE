@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 14800,
-  "unique_code_bytes": 362523,
+  "routines": 14802,
+  "unique_code_bytes": 362531,
   "le_pointers": 20908,
   "non_routine_code_spans": [
     {
@@ -141751,6 +141751,16 @@
       "le_pointers": 0
     },
     {
+      "symbol": "glyph_height_comparison_",
+      "object": "txtchr.obj",
+      "object_sha256": "b017fb0c246ef5850b4c3b8653b69c45ab6142326f7e6094c27460c45b0a15a6",
+      "sha256": "300d9efdc43ee2d115911680bbca2910ac25a7f147d4d1dc45aca053c2024eae",
+      "raw_offset": "0x95045",
+      "loaded_address": "0x6fa45",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
       "symbol": "select_small_bitmap_glyph_",
       "object": "txtout.obj",
       "object_sha256": "7e58f8ef28bd9d2b29b2af554e2e7f9111163aaeb711e9fcb925be6faf1db605",
@@ -141888,6 +141898,16 @@
       "raw_offset": "0x95105",
       "loaded_address": "0x6fb05",
       "bytes": 11,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "glyph_position_load_",
+      "object": "txtchr.obj",
+      "object_sha256": "b017fb0c246ef5850b4c3b8653b69c45ab6142326f7e6094c27460c45b0a15a6",
+      "sha256": "7688b5b1b040cf98af140660643a7059bef6a4c1ae6cdeb3f9dbfb74706e679f",
+      "raw_offset": "0x95112",
+      "loaded_address": "0x6fb12",
+      "bytes": 4,
       "le_pointers": 0
     },
     {

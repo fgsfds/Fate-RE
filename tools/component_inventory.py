@@ -224,6 +224,8 @@ def instructions(row, markers):
             'graphics_reuse_98680_': (),
             'graphics_reuse_99141_': (),
             'text_enabled_entry_': (),
+              'glyph_height_comparison_': (),
+              'glyph_position_load_': (),
               'scroll_text_direction_': (),
             'line_sub_prefix_': (),
             'line_add_prefix_': (),

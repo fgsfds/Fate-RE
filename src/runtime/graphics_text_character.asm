@@ -71,7 +71,7 @@ draw_text_character:
     cdq
     idiv ecx
     mov ecx, eax
-    cmp ax, strict word 14
+    times 4 db 0 ; C supplies the font-height comparison.
     jge short .tall_font
     movsx eax, bx
     mov edx, font_8_rows
@@ -136,7 +136,7 @@ draw_text_character:
     mov [ebp-8], edx
     cmp word [ebp-20], 2
     jne short .start_rows
-    movsx eax, word [ebp-16]
+    times 4 db 0 ; C supplies the glyph x coordinate.
     times 3 db 0 ; C supplies the register operation.
     times 4 db 0 ; C supplies this graphics instruction sequence.
     mov ebx, ecx
