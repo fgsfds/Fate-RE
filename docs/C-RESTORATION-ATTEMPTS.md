@@ -666,3 +666,7 @@ A follow-up with /of produced 180 bytes. Instruction alignment showed a
 push/mov frame instead of ENTER and different local offsets. The next test
 should isolate local lifetimes and frame layout before changing rotation math.
 Positional byte differences alone gave misleading rankings after the frame changed.
+
+## Text-window behavior probe
+
+The [text-window probe](../tools/check_text_window.py) compares the compiled C draft with the original over 192 deterministic cases. It observes drawing and scrolling callbacks, BIOS cursor requests, cursor globals and preserved registers. Callbacks are recorded without executing their implementations. The draft is 308 bytes and the original is 412 bytes, so this does not establish a byte match or change assembly coverage.

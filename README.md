@@ -11,7 +11,7 @@ AI performed the entire restoration. The original game and engine are the work o
 Unattributed code accounts for 0.863%.
 <!-- code-attribution:end -->
 
-The [progress report](docs/C-RESTORATION-PROGRESS.md) explains the measurements. The `assembly` branch preserves the earlier assembly reconstruction.
+The `assembly` branch preserves the earlier assembly reconstruction.
 
 ## Build and documentation
 

@@ -1,6 +1,7 @@
 # Script stem, argument templates, then | dependent object basenames.
 # Full validation runs every entry. Targeted validation uses the dependency list.
 check_move_memory {exe} {build}/rtmemmv.obj | rtmemmv
+check_text_window {exe} {build}/txtout.obj | txtout
 check_text_rows {exe} {build}/txtrows.obj --frame-object {build}/txframe.obj | txtrows txframe
 check_loadtile {exe} {build}/loadtile.obj | loadtile
 check_tile_transpose {exe} {build}/tilerot.obj | tilerot
