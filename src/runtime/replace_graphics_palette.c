@@ -123,10 +123,12 @@ extern unsigned short palette_video_mode(void);
 #pragma aux palette_video_mode = "mov bx,word ptr [video_mode]" value [bx] modify exact [ebx];
 extern const unsigned char ega_component_bits[];
 
-extern void prepare_dac_color(void);
-#pragma aux prepare_dac_color = "mov eax,1010h" "shl esi,8" "shl edx,8" "add edi,esi" "mov ebx,ecx" "mov ecx,edi" modify exact [eax ebx ecx edx esi edi];
+extern void prepare_dac_color(unsigned long);
+#pragma aux prepare_dac_color = "shl esi,8" "shl edx,8" "add edi,esi" "mov ebx,ecx" "mov ecx,edi" parm [eax] modify exact [eax ebx ecx edx esi edi];
 extern void prepare_ega_color(short color);
-#pragma aux prepare_ega_color = "mov ebx,eax" "xor edx,edx" "shl ebx,8" "mov eax,1000h" "add ebx,ecx" "xor ecx,ecx" parm [ax] modify exact [eax ebx ecx edx];
+#pragma aux prepare_ega_color = "mov ebx,eax" "xor edx,edx" "shl ebx,8" parm [ax] modify exact [ebx edx];
+extern void finish_ega_color(unsigned long);
+#pragma aux finish_ega_color = "add ebx,ecx" "xor ecx,ecx" parm [eax] modify exact [ebx ecx];
 extern void write_bios_palette(void);
 #pragma aux write_bios_palette = "push bp" "int 10h" "pop bp" modify exact [eax ebx ecx edx];
 
@@ -162,7 +164,7 @@ void write_palette_entry(int index, long rgb)
     if (adapter != 4)
         goto done;
 dac:
-    prepare_dac_color();
+    prepare_dac_color(0x1010UL);
     goto bios_write;
 ega:
     mode = palette_video_mode();
@@ -183,6 +185,7 @@ ega:
         color = (red << 2) + color_pair;
     }
     prepare_ega_color(color);
+    finish_ega_color(0x1000UL);
 bios_write:
     write_bios_palette();
 done:
