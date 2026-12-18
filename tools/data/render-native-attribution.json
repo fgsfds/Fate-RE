@@ -133,6 +133,33 @@
           47
         ]
       ]
+    },
+    "move_graphics_rows_": {
+      "source": "src/runtime/graphics_move_rows.c",
+      "source_sha256": "e8b5f9ca0346029eebb36c9da32899dc8d8c69782f8dc0db57b77a9f3c4c499e",
+      "public_sha256": "4b82d4fe5f2f8a3f15c4f73832c5f13c0af41d4eed8e65e99a7093dba28a5c3d",
+      "inline_ranges": [
+        [
+          38,
+          40
+        ],
+        [
+          78,
+          82
+        ],
+        [
+          164,
+          167
+        ],
+        [
+          197,
+          199
+        ],
+        [
+          242,
+          244
+        ]
+      ]
     }
   },
   "spans": [
@@ -399,6 +426,22 @@
       "start": 149,
       "end": 154,
       "bytes": 5
+    },
+    {
+      "symbol": "graphics_registers_98ff8_",
+      "raw_offset": "0x98ff8",
+      "public": "move_graphics_rows_",
+      "start": 31,
+      "end": 36,
+      "bytes": 5
+    },
+    {
+      "symbol": "graphics_registers_98813_",
+      "raw_offset": "0x98813",
+      "public": "detect_legacy_video_bios_",
+      "start": 5,
+      "end": 9,
+      "bytes": 4
     }
   ]
 }

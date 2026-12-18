@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3985,
-  "unique_code_bytes": 52937,
+  "routines": 3987,
+  "unique_code_bytes": 52928,
   "le_pointers": 1698,
   "non_routine_code_spans": [
     {
@@ -41675,18 +41675,6 @@
       "le_pointers": 0
     },
     {
-      "symbol": "execute_graphics_line_kernel_copy_retained_0",
-      "source": "src/runtime/graphics_line_kernel.asm",
-      "binary": "graphics_line_kernel.bin",
-      "sha256": "e77240f97ccaaca2a2a4e1cdaac13c9587ef705a469953746008b7dd546dc330",
-      "bytes": 194,
-      "raw_offset": "0x98f88",
-      "loaded_address": "0x73988",
-      "public_entry": "0x73988",
-      "binary_offset": 0,
-      "le_pointers": 1
-    },
-    {
       "symbol": "execute_graphics_line_kernel_copy_retained_1",
       "source": "src/runtime/graphics_line_kernel.asm",
       "binary": "graphics_line_kernel.bin",
@@ -48671,6 +48659,42 @@
       "le_pointers": 60
     },
     {
+      "symbol": "execute_graphics_line_kernel_copy_retained_0_render_native_98ff8_retained_0",
+      "source": "src/runtime/graphics_line_kernel.asm",
+      "binary": "graphics_line_kernel.bin",
+      "sha256": "7c8da346a197ce2625fad1fa6fdba8c6b264bfb7a87c1d7aba8de2fccb74e863",
+      "bytes": 112,
+      "raw_offset": "0x98f88",
+      "loaded_address": "0x73988",
+      "public_entry": "0x73988",
+      "binary_offset": 0,
+      "le_pointers": 1
+    },
+    {
+      "symbol": "execute_graphics_line_kernel_copy_retained_0_render_native_98ff8_retained_suffix",
+      "source": "src/runtime/graphics_line_kernel.asm",
+      "binary": "graphics_line_kernel.bin",
+      "sha256": "1ea17b4da24eb92ae65205cbfd2c2baff0e2ff5de37c33dfdb8b015151d537d5",
+      "bytes": 77,
+      "raw_offset": "0x98ffd",
+      "loaded_address": "0x739fd",
+      "public_entry": "0x739fd",
+      "binary_offset": 117,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "probe_video_adapter_bios_setup_retained_suffix_legacy_bios_retained_suffix_vga_register_retained_suffix_probe_bios_interrupt_retained_suffix_render_native_98813_retained_0",
+      "source": "src/runtime/graphics_adapter_probe.asm",
+      "binary": "graphics_adapter_probe.bin",
+      "sha256": "38fe33f1734d35cc112122fd99fd77bebbe4ebb75547063069fc9b0990642f59",
+      "bytes": 55,
+      "raw_offset": "0x987dc",
+      "loaded_address": "0x731dc",
+      "public_entry": "0x731dc",
+      "binary_offset": 778,
+      "le_pointers": 0
+    },
+    {
       "symbol": "configure_other_text_font_suffix_font_services_retained_0_font_segment_retained_suffix_render_native_9690b_retained_0",
       "source": "src/runtime/graphics_text_rows.asm",
       "binary": "graphics_text_rows.bin",
@@ -48707,7 +48731,7 @@
       "le_pointers": 0
     },
     {
-      "symbol": "probe_video_adapter_bios_setup_retained_suffix_legacy_bios_retained_suffix_vga_register_retained_suffix_probe_bios_interrupt_retained_suffix_render_native_98864_retained_suffix",
+      "symbol": "probe_video_adapter_bios_setup_retained_suffix_legacy_bios_retained_suffix_vga_register_retained_suffix_probe_bios_interrupt_retained_suffix_render_native_98813_retained_suffix_render_native_98864_retained_suffix",
       "source": "src/runtime/graphics_adapter_probe.asm",
       "binary": "graphics_adapter_probe.bin",
       "sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
@@ -48839,19 +48863,19 @@
       "le_pointers": 6
     },
     {
-      "symbol": "probe_video_adapter_bios_setup_retained_suffix_legacy_bios_retained_suffix_vga_register_retained_suffix_probe_bios_interrupt_retained_suffix_render_native_98864_retained_0_render_native_98819_retained_0",
+      "symbol": "probe_video_adapter_bios_setup_retained_suffix_legacy_bios_retained_suffix_vga_register_retained_suffix_probe_bios_interrupt_retained_suffix_render_native_98813_retained_suffix_render_native_98864_retained_0_render_native_98819_retained_0",
       "source": "src/runtime/graphics_adapter_probe.asm",
       "binary": "graphics_adapter_probe.bin",
-      "sha256": "ee1dff23318d86407b05603151200460c20c16336fdf706f7597ce7e79900cb3",
-      "bytes": 61,
-      "raw_offset": "0x987dc",
-      "loaded_address": "0x731dc",
-      "public_entry": "0x731dc",
-      "binary_offset": 778,
+      "sha256": "91046df2aa008410555df240b14243aa348b37cd16582c9d8a80ca305afccab2",
+      "bytes": 2,
+      "raw_offset": "0x98817",
+      "loaded_address": "0x73217",
+      "public_entry": "0x73217",
+      "binary_offset": 837,
       "le_pointers": 0
     },
     {
-      "symbol": "probe_video_adapter_bios_setup_retained_suffix_legacy_bios_retained_suffix_vga_register_retained_suffix_probe_bios_interrupt_retained_suffix_render_native_98864_retained_0_render_native_98819_retained_suffix_render_native_98859_retained_0",
+      "symbol": "probe_video_adapter_bios_setup_retained_suffix_legacy_bios_retained_suffix_vga_register_retained_suffix_probe_bios_interrupt_retained_suffix_render_native_98813_retained_suffix_render_native_98864_retained_0_render_native_98819_retained_suffix_render_native_98859_retained_0",
       "source": "src/runtime/graphics_adapter_probe.asm",
       "binary": "graphics_adapter_probe.bin",
       "sha256": "93b584f1a6744e8493be8af037e2d51992861e662429571bde57ecc9d53f5934",
@@ -48863,7 +48887,7 @@
       "le_pointers": 0
     },
     {
-      "symbol": "probe_video_adapter_bios_setup_retained_suffix_legacy_bios_retained_suffix_vga_register_retained_suffix_probe_bios_interrupt_retained_suffix_render_native_98864_retained_0_render_native_98819_retained_suffix_render_native_98859_retained_suffix",
+      "symbol": "probe_video_adapter_bios_setup_retained_suffix_legacy_bios_retained_suffix_vga_register_retained_suffix_probe_bios_interrupt_retained_suffix_render_native_98813_retained_suffix_render_native_98864_retained_0_render_native_98819_retained_suffix_render_native_98859_retained_suffix",
       "source": "src/runtime/graphics_adapter_probe.asm",
       "binary": "graphics_adapter_probe.bin",
       "sha256": "69a95b466f50419c55deec870a7092e3c68fa83c789d323ae91a95db35be4d4e",

@@ -1,5 +1,9 @@
 # Current C restoration status
 
+The graphics line buffer now reuses the compiler-generated row alignment from
+[graphics row movement](../src/runtime/graphics_move_rows.c). The adapter probe
+also reuses two register clears, removing nine standalone bytes in total.
+
 The video adapter probe now reuses verified C-generated register clearing and
 save/restore sequences, removing 16 standalone assembly bytes.
 
@@ -311,12 +315,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 336,776 | 81.221% |
+| Compiler-generated instructions | 336,785 | 81.224% |
 | Compiler tables and alignment | 2,607 | 0.629% |
 | Inline assembly in C objects | 18,739 | 4.519% |
-| Standalone assembly, tables and alignment | 52,937 | 12.767% |
+| Standalone assembly, tables and alignment | 52,928 | 12.765% |
 | Unattributed code | 3,580 | 0.863% |
-| **Known assembly including inline assembly** | 71,676 | 17.286% |
+| **Known assembly including inline assembly** | 71,667 | 17.284% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.

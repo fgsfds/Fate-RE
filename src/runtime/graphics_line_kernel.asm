@@ -42,8 +42,7 @@ execute_graphics_line_kernel:
     mov word [graphics_error], 0xfffb
     jmp near .done
 .allocate:
-    add eax, 3
-    and al, 0xfc
+    times 5 db 0 ; C supplies the register sequence.
     sub esp, eax
     mov eax, esp
     movsx ecx, cx

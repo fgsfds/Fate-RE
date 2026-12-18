@@ -335,8 +335,7 @@ probe_video_adapter:
     movsx eax, word [ebp - 0x20]
     mov edx, 0x4f00
     push eax
-    xor ebx, ebx
-    xor ecx, ecx
+    times 4 db 0 ; C supplies the register sequence.
     push 0
     times 5 db 0 ; C supplies the register constant.
     mov esi, dword [ebp - 0x1e]

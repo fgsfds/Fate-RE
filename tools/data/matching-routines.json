@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 14578,
-  "unique_code_bytes": 361702,
+  "routines": 14580,
+  "unique_code_bytes": 361711,
   "le_pointers": 20851,
   "non_routine_code_spans": [
     {
@@ -144661,6 +144661,16 @@
       "le_pointers": 0
     },
     {
+      "symbol": "graphics_registers_98813_",
+      "object": "legbios.obj",
+      "object_sha256": "fec84d8ec622717ca16b8dc15824ff21bf5e42b394e4fe9db5a169e491e1bb14",
+      "sha256": "081bdd5dc036b8dcb250167030e491419ef56ab7c069a431a116ea9fb5d68c5f",
+      "raw_offset": "0x98813",
+      "loaded_address": "0x73213",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
       "symbol": "graphics_immediate_98819_",
       "object": "vberet.obj",
       "object_sha256": "adbd5ba5e9a7f2b2d21bbacdaca648e849c8f5f10a49c0f12467243fcd4975d5",
@@ -145238,6 +145248,16 @@
       "raw_offset": "0x98f06",
       "loaded_address": "0x73906",
       "bytes": 130,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "graphics_registers_98ff8_",
+      "object": "growmov.obj",
+      "object_sha256": "18364010db17882d01368266640ba6f13f0e0d2b64cefce18900210eb60b0b75",
+      "sha256": "7fa81b263bd6ae6b36a3d61d783f4e0e90370c7e69a6bc59b275f1ac8e90e845",
+      "raw_offset": "0x98ff8",
+      "loaded_address": "0x739f8",
+      "bytes": 5,
       "le_pointers": 0
     },
     {
