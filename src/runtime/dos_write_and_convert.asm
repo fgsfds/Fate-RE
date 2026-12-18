@@ -150,7 +150,7 @@ write_:
     inc ebx
     inc ecx
     mov dl, byte [edx]
-    mov dword [ebp - 0xc], ebx
+    times 3 db 0 ; C-owned write source cursor
     mov byte [esi + eax], dl
     inc esi
     mov dword [ebp - 4], ecx

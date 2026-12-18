@@ -35078,6 +35078,7 @@ LEAF_CONTEXT_FIXUPS['copy_write_byte_'] = {0x16: ('check_source_', True)}
 FUNCTION_ADDRESSES['check_source_'] = 0x62b81
 for _symbol, _raw, _lo, _hi in (
     ('write_loop_advance_', 0x881e9, 0, 4),
+    ('write_loop_save_source_', 0x881ed, 4, 7),
     ('write_loop_increment_', 0x881f3, 0xe, 0xf),
     ('write_loop_compare_', 0x881f7, 0x12, 0x14),
 ):

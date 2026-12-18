@@ -1,0 +1,21 @@
+{
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "source_sha256": "a2b6d00b467dd8850b8abcab3eb862eb3ee687ca9f43d833b4a89c9c55acfe51",
+  "object_sha256": "1da2fceb5261498251f56c427abff4a35d88964960157e5c2a1d19c20fdf34eb",
+  "transfers": [
+    {
+      "symbol": "write_loop_save_source_",
+      "raw_offset": 557549,
+      "bytes": 3,
+      "compiler_bytes": 3,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "copy_write_byte_",
+      "compiler_slice": [
+        4,
+        7
+      ],
+      "compiler_public_bytes": 26
+    }
+  ]
+}

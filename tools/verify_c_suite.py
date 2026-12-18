@@ -8877,6 +8877,9 @@ for _n in (7, 8, 10, 12):
 for _i in range(2):
     OBJECT_NAMES[f'write_chunk_reset_{_i}_'] = 'wrreset'
 
+GROUPS['wrcopy'] = (26, GROUPS['wrcopy'][1] + ('write_loop_save_source_',))
+OBJECT_NAMES['write_loop_save_source_'] = 'wrcopy'
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

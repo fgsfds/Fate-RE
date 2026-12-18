@@ -1,5 +1,9 @@
 # Unresolved C restoration attempts
 
+## Text-write source cursor
+
+The source store matches in C. Replacing the count store in the same function changed code generation or triggered a Watcom compiler error in probes, so it remains inline.
+
 ## Text-write chunk resets
 
 Frame-relative C accesses reproduce the saved input count and cursor reset after successful writes.
