@@ -16,12 +16,10 @@ extern void save_timer_registers(void);
 extern void timer_padding(void);
 #pragma aux timer_padding = "nop" "nop" "nop" "nop" modify exact [];
 
-extern void mask_pic(void);
-#pragma aux mask_pic = "mov dx,21h" "in al,dx" "or al,1" "out dx,al" modify exact [eax edx];
-
-extern void unmask_pic(void);
-#pragma aux unmask_pic = "mov dx,21h" "in al,dx" "and al,0feh" "out dx,al" modify exact [eax edx];
-
+extern unsigned char read_pic_mask(void);
+#pragma aux read_pic_mask = "mov dx,21h" "in al,dx" value [al] modify exact [eax edx];
+extern void write_pic_mask(unsigned char value);
+#pragma aux write_pic_mask = "out dx,al" parm [al] modify exact [];
 extern void program_pit_command(void);
 #pragma aux program_pit_command = "mov dx,43h" "mov al,36h" "out dx,al" modify exact [eax edx];
 
@@ -39,7 +37,7 @@ void mask_timer_irq(void)
     save_timer_registers();
     if (pit_programming_enabled) {
         timer_padding();
-        mask_pic();
+        write_pic_mask(read_pic_mask() | 1);
     }
     restore_timer_registers();
 }
@@ -49,7 +47,7 @@ void unmask_timer_irq(void)
     save_timer_registers();
     if (pit_programming_enabled) {
         timer_padding();
-        unmask_pic();
+        write_pic_mask(read_pic_mask() & 0xfe);
     }
     restore_timer_registers();
 }
@@ -59,10 +57,10 @@ void program_pit(int divisor)
     save_timer_registers();
     if (pit_programming_enabled) {
         timer_padding();
-        mask_pic();
+        write_pic_mask(read_pic_mask() | 1);
         program_pit_command();
         program_pit_divisor();
-        unmask_pic();
+        write_pic_mask(read_pic_mask() & 0xfe);
     }
     restore_timer_registers();
 }
