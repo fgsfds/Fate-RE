@@ -1,0 +1,26 @@
+{
+  "symbols": [
+    "capture_even_planes_"
+  ],
+  "bytes": 24,
+  "previous_inline": 4,
+  "inline_bytes": 2,
+  "inline_offsets": [
+    [
+      14,
+      16
+    ]
+  ],
+  "transferred_ranges": [
+    [
+      7,
+      9
+    ]
+  ],
+  "before_sha256": "fb5235f43cb0db1063c7c6c497684a2d137ded6f58b05b45778f00d1405e2a3b",
+  "after_sha256": "fb5235f43cb0db1063c7c6c497684a2d137ded6f58b05b45778f00d1405e2a3b",
+  "before_source_sha256": "4267d612059429c69f6e0a755967764554744bb3a9fe80132e1988ce9ae67e87",
+  "source_sha256": "af02d9c7a39120ac880e61383c8f3077a8d10274427985bfcc58a3ad3e4323c5",
+  "compiler": "Watcom 10.5 /4r /s /or /os /bt=dos",
+  "method": "Complete CODE comparison of the even-plane capture with C register byte assignment."
+}
