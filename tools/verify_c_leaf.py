@@ -35612,6 +35612,10 @@ LEAF_CONTEXT_SHA256['read_graphics_mode_state_'] = '6987e4aff3aea69e548ce33031ca
 LEAF_CONTEXT_SHA256['memmove_'] = '3725edec0db1d7807d076d27d421058d4699debc47236322554def96a3b8bbca'
 LEAF_CONTEXT_SHA256['convert_format_value_'] = '0528090544fab00f53bfc5652cbc51609cf2be16b9cb449412f623736a08b7ab'
 RENDER_NATIVE_SLICES = (
+    ('solid_span_width_98c05_', 0x98c05, 'draw_graphics_span_', 0x97, 0x9b, 171, 'gspan'),
+    ('line_step_left_9734f_', 0x9734f, 'dispatch_device_line_prefix_', 0x3e, 0x41, 184, 'gfxlpre'),
+    ('line_step_up_97364_', 0x97364, 'dispatch_device_line_prefix_', 0x57, 0x5a, 184, 'gfxlpre'),
+    ('line_step_down_97369_', 0x97369, 'dispatch_device_line_prefix_', 0x5c, 0x5f, 184, 'gfxlpre'),
     ('line_signed_argument_load_973ab_', 0x973ab, 'dispatch_device_line_prefix_', 0x88, 0x8c, 184, 'gfxlpre'),
     ('dos_write_service_88116_', 557334, 'write_stream_descriptor_', 75, 77, 124, 'dwrite'),
     ('far_move_word_count_', 558868, 'memmove_', 34, 36, 76, 'rtmemmv'),

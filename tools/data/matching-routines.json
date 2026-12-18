@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 14839,
-  "unique_code_bytes": 362695,
+  "routines": 14843,
+  "unique_code_bytes": 362708,
   "le_pointers": 20908,
   "non_routine_code_spans": [
     {
@@ -144401,6 +144401,16 @@
       "le_pointers": 0
     },
     {
+      "symbol": "line_step_left_9734f_",
+      "object": "gfxlpre.obj",
+      "object_sha256": "926dd86d994859199e128e6b78395d07ebf5697c7fab105d5680ffe26ac2846a",
+      "sha256": "b83a389850d274298d5b2091b845129d676c3556596866db0e06b864ab307419",
+      "raw_offset": "0x9734f",
+      "loaded_address": "0x71d4f",
+      "bytes": 3,
+      "le_pointers": 0
+    },
+    {
       "symbol": "dispatch_device_line_c_branch_",
       "object": "gfxlpre.obj",
       "object_sha256": "926dd86d994859199e128e6b78395d07ebf5697c7fab105d5680ffe26ac2846a",
@@ -144418,6 +144428,26 @@
       "raw_offset": "0x97362",
       "loaded_address": "0x71d62",
       "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "line_step_up_97364_",
+      "object": "gfxlpre.obj",
+      "object_sha256": "926dd86d994859199e128e6b78395d07ebf5697c7fab105d5680ffe26ac2846a",
+      "sha256": "b3d04e440f974629f8cf4e5426d8e36c6aab37da5aa32ae84a61a1be1abd26f3",
+      "raw_offset": "0x97364",
+      "loaded_address": "0x71d64",
+      "bytes": 3,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "line_step_down_97369_",
+      "object": "gfxlpre.obj",
+      "object_sha256": "926dd86d994859199e128e6b78395d07ebf5697c7fab105d5680ffe26ac2846a",
+      "sha256": "0ec322ae37096d4bcc1f519bdf0b5ecbd2c16c8b67e339f11cbcd6ea43dee246",
+      "raw_offset": "0x97369",
+      "loaded_address": "0x71d69",
+      "bytes": 3,
       "le_pointers": 0
     },
     {
@@ -147089,6 +147119,16 @@
       "loaded_address": "0x735f9",
       "bytes": 12,
       "le_pointers": 1
+    },
+    {
+      "symbol": "solid_span_width_98c05_",
+      "object": "gspan.obj",
+      "object_sha256": "1f12cdd0888aaba935b357481a5d5a214932edc8336aadc3b89307d2e9fb5616",
+      "sha256": "150c331d380606b08147c348e5393f1efaa19c8301a21c545d2d0d42110fcf16",
+      "raw_offset": "0x98c05",
+      "loaded_address": "0x73605",
+      "bytes": 4,
+      "le_pointers": 0
     },
     {
       "symbol": "graphics_span_solid_action_",

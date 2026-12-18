@@ -94,7 +94,7 @@ dispatch_device_line:
 
 dispatch_device_line_tail:
     times 2 db 0 ; C supplies the register operation.
-    mov eax, dword [ecx + 0x18]
+    times 3 db 0 ; C supplies the left-step callback.
     times 2 db 0 ; supplied by matching C
 .positive_x:
     times 3 db 0 ; supplied by matching C
@@ -105,10 +105,10 @@ dispatch_device_line_tail_after_c_branch:
     test bx, bx
     jge short .positive_y
     times 2 db 0 ; C supplies the register operation.
-    mov ecx, dword [ecx + 0x14]
+    times 3 db 0 ; C supplies the up-step callback.
     jmp short .double_deltas
 .positive_y:
-    mov ecx, dword [ecx + 0x1c]
+    times 3 db 0 ; C supplies the down-step callback.
 .double_deltas:
     mov edi, ebx
     add edi, ebx

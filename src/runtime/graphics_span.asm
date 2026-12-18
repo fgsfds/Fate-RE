@@ -32,7 +32,7 @@ draw_graphics_span:
     movsx edx, word [drawing_action]
     mov eax, dword [ecx + 0x38]
     xor ebx, ebx
-    movsx ecx, word [ebp - 8]
+    times 4 db 0 ; C supplies the span width.
     mov dword [ebp - 4], eax
     shl edx, 8
     jmp short .draw
