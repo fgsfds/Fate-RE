@@ -325,8 +325,12 @@ extern short *bound_clip_y(void);
 #pragma aux bound_clip_y = value [edi] modify exact [];
 extern int clip_store_in_eax(int x);
 #pragma aux clip_store_in_eax = "" parm [eax] value [eax] modify exact [];
-extern int axis_signed_difference(int endpoint, short *position);
-#pragma aux axis_signed_difference = "mov eax,ebx" "cwde" "movsx ebx,word ptr [esi]" "sub eax,ebx" parm [ebx] [esi] value [eax] modify exact [eax ebx];
+extern int axis_endpoint_in_ebx(int endpoint);
+#pragma aux axis_endpoint_in_ebx = "" parm [ebx] value [ebx] modify exact [];
+extern int axis_endpoint_in_eax(int endpoint);
+#pragma aux axis_endpoint_in_eax = "cwde" parm [eax] value [eax] modify exact [eax];
+extern int axis_position_in_ebx(int position);
+#pragma aux axis_position_in_ebx = "" parm [ebx] value [ebx] modify exact [];
 extern int intersection_y_in_edx(int pair);
 #pragma aux intersection_y_in_edx = "" parm [edx] value [edx] modify exact [];
 extern void distance_in_ebx(int distance);
@@ -355,7 +359,7 @@ void intersect_clip_edge(short *x, short *y, int other_x, int other_y, int edge)
 
     bind_clip_edge_point(x, y);
     endpoint.endpoint_y = other_y;
-    distance = abs(axis_signed_difference(other_x, bound_clip_x()));
+    distance = abs(axis_endpoint_in_eax(axis_endpoint_in_ebx(other_x)) - axis_position_in_ebx(*bound_clip_x()));
     y_target = intersection_y_in_edx((short)endpoint.endpoint_y);
     distance_in_ebx(distance);
     distance_in_ecx(distance);

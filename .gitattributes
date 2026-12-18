@@ -15,3 +15,4 @@ tools/data/watcom-dpmi-zero-transfer.json text eol=lf
 tools/data/watcom-mono-mask-transfer.json text eol=lf
 tools/data/watcom-clip-absolute-transfer.json text eol=lf
 tools/data/watcom-clip-register-transfer.json text eol=lf
+tools/data/watcom-clip-position-transfer.json text eol=lf

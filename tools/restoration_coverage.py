@@ -19,9 +19,10 @@ def read_attribution_audit():
         if sha256(evidence).hexdigest() != entry['sha256']:
             raise ValueError('Additional transfer evidence digest differs')
         transfer = json.loads(evidence)
-        start, end = transfer['transferred']
-        if (not 0 <= start < end <= transfer['bytes']
-                or transfer['previous_inline'] - (end - start) != transfer['inline_bytes']
+        ranges = transfer.get('transferred_ranges', [transfer.get('transferred')])
+        if (not ranges or any(not 0 <= a < b <= transfer['bytes'] for a, b in ranges)
+                or any(b > c for (_, b), (c, _) in zip(ranges, ranges[1:]))
+                or transfer['previous_inline'] - sum(b-a for a, b in ranges) != transfer['inline_bytes']
                 or sum(b - a for a, b in transfer['inline_offsets']) != transfer['inline_bytes']
                 or (entry['source'] in source_heads and transfer['before_source_sha256']
                     != source_heads[entry['source']])):

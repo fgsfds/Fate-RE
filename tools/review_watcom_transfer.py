@@ -42,6 +42,34 @@ def transfer(before, after, marker, symbol, start, end):
                 after_sha256=sha256(after).hexdigest(), marker_sha256=sha256(marker).hexdigest())
 
 
+def transfer_ranges(before, after, marker, after_marker, symbol, ranges):
+    """Review disjoint instruction transfers and independently verify the new markers."""
+    ranges = sorted(ranges)
+    if not ranges or any(b > c for (_, b), (c, _) in zip(ranges, ranges[1:])):
+        raise ValueError('Transfer ranges must be nonempty and disjoint')
+    rows = [transfer(before, after, marker, symbol, a, b) for a, b in ranges]
+    remaining = rows[0]['inline_offsets']
+    for start, end in ranges[1:]:
+        updated = []
+        for a, b in remaining:
+            if a < end and start < b:
+                if a < start:
+                    updated.append([a, start])
+                if end < b:
+                    updated.append([end, b])
+            else:
+                updated.append([a, b])
+        remaining = updated
+    size, inline, measured, _, _ = compare(after, after_marker, symbol)
+    if (size != rows[0]['bytes'] or [list(pair) for pair in measured] != remaining
+            or inline != sum(b-a for a, b in remaining)):
+        raise ValueError('New marker measurement differs from reviewed transfers')
+    result = dict(rows[0], transferred_ranges=ranges, inline_offsets=remaining,
+                  inline_bytes=inline, after_marker_sha256=sha256(after_marker).hexdigest())
+    del result['transferred']
+    return result
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('before', 'after', 'marker'):
