@@ -1,5 +1,9 @@
 # Unresolved C restoration attempts
 
+## Packed-pixel alignment
+
+The alignment mask and decrement match. The intervening subtraction uses a different instruction encoding and remains in assembly.
+
 ## Presentation row limits
 
 A register-bound subtraction emits the original LEA instruction. The following comparisons remain in assembly.

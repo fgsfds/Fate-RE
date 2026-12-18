@@ -36122,3 +36122,11 @@ for _i, _raw in enumerate((0x698fe, 0x69a03, 0x69a70)):
     LEAVES[_symbol] = (_raw, 3)
     LEAF_CODE_SLICES[_symbol] = ('presentation_row_limit_', 0, 3, 3)
 
+
+
+LEAF_CONTEXT_FIXUPS['align_pixel_'] = {}
+LEAVES['pixel_alignment_mask_'] = (0x976eb, 3)
+LEAF_CODE_SLICES['pixel_alignment_mask_'] = ('align_pixel_', 2, 5, 8)
+LEAVES['pixel_alignment_previous_'] = (0x976f0, 1)
+LEAF_CODE_SLICES['pixel_alignment_previous_'] = ('align_pixel_', 7, 8, 8)
+

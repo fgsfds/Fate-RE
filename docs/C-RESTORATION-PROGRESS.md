@@ -1,5 +1,7 @@
 # Current C restoration status
 
+[Packed-pixel alignment](../src/runtime/graphics_pixel_alignment.c) supplies four assembly bytes.
+
 [Presentation row limits](../src/engine/presentation_row_limit.c) supply nine assembly bytes across three paths.
 
 [Presentation timer ticks](../src/engine/presentation_timer_tick.c) supply 20 assembly bytes across five row paths.
@@ -445,12 +447,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 338,701 | 81.686% |
+| Compiler-generated instructions | 338,705 | 81.687% |
 | Compiler tables and alignment | 2,607 | 0.629% |
 | Inline assembly in C objects | 18,694 | 4.509% |
-| Standalone assembly, tables and alignment | 51,057 | 12.314% |
+| Standalone assembly, tables and alignment | 51,053 | 12.313% |
 | Unattributed code | 3,580 | 0.863% |
-| **Known assembly including inline assembly** | 69,751 | 16.822% |
+| **Known assembly including inline assembly** | 69,747 | 16.821% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.

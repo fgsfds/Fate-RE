@@ -1,0 +1,35 @@
+{
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "source_sha256": "e0441e79bd4872b5cd13a77b142d6074346d6b71fa1351f1aaa127fe91d032b2",
+  "object_sha256": "cc25ffd8951e83effaa626af9fb9f0b0ba9630e93280afd04a9025fe4f6fb02d",
+  "transfers": [
+    {
+      "symbol": "pixel_alignment_mask_",
+      "raw_offset": 620267,
+      "bytes": 3,
+      "compiler_bytes": 3,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "align_pixel_",
+      "compiler_slice": [
+        2,
+        5
+      ],
+      "compiler_public_bytes": 8
+    },
+    {
+      "symbol": "pixel_alignment_previous_",
+      "raw_offset": 620272,
+      "bytes": 1,
+      "compiler_bytes": 1,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "align_pixel_",
+      "compiler_slice": [
+        7,
+        8
+      ],
+      "compiler_public_bytes": 8
+    }
+  ]
+}

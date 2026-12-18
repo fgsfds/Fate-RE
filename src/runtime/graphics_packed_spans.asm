@@ -310,9 +310,9 @@ scan_two_bit_pixels_right:
     rol ah, cl
     db 0x0a, 0xc4 ; or al, ah, register-destination encoding.
     db 0x8b, 0xcb ; mov ecx, ebx, register-destination encoding.
-    and ecx, 3
+    times 3 db 0 ; C-owned pixel alignment mask
     db 0x2b, 0xd9 ; sub ebx, ecx, register-destination encoding.
-    dec ebx
+    times 1 db 0 ; C-owned preceding pixel
     shl cl, 1
     mov dh, 0xff
     shr dh, cl

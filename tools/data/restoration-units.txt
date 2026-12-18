@@ -1276,3 +1276,5 @@ engine/presentation_byte_value pbyteval
 engine/presentation_timer_tick ptimtick
 
 engine/presentation_row_limit prolimit
+
+runtime/graphics_pixel_alignment pixalign

@@ -8859,6 +8859,9 @@ for _i in range(5):
 for _i in range(3):
     OBJECT_NAMES[f'presentation_row_limit_{_i}_'] = 'prolimit'
 
+OBJECT_NAMES['pixel_alignment_mask_'] = 'pixalign'
+OBJECT_NAMES['pixel_alignment_previous_'] = 'pixalign'
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

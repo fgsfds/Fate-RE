@@ -8208,6 +8208,12 @@ for _raw in (0x698fe, 0x69a03, 0x69a70):
 for _symbol, _slices in _limit_slices.items():
     _split_assembly_c_slices(_symbol, tuple(sorted(_slices)), 'row_limit')
 
+# Packed-pixel alignment.
+_row = next(row for row in ROUTINES if row[3] <= 0x976eb - 0x25600 < row[3] + row[4])
+_start = 0x976eb - 0x25600 - _row[3]
+SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
+_split_assembly_c_slices(_row[0], ((_start, _start + 3), (_start + 5, _start + 6)), 'pixel_alignment')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

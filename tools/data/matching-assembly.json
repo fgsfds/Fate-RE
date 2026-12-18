@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 4232,
-  "unique_code_bytes": 51057,
+  "routines": 4234,
+  "unique_code_bytes": 51053,
   "le_pointers": 1614,
   "non_routine_code_spans": [
     {
@@ -49127,18 +49127,6 @@
       "le_pointers": 0
     },
     {
-      "symbol": "scan_two_bit_pixels_right_render_native_97702_retained_0",
-      "source": "src/runtime/graphics_packed_spans.asm",
-      "binary": "graphics_packed_spans.bin",
-      "sha256": "812d38d7d805dd3ae9b908d51bc530851c6cb78aa10498049249a21047bf37ba",
-      "bytes": 39,
-      "raw_offset": "0x976db",
-      "loaded_address": "0x720db",
-      "public_entry": "0x720db",
-      "binary_offset": 544,
-      "le_pointers": 0
-    },
-    {
       "symbol": "draw_patterned_mono_span_render_native_97511_retained_suffix_render_native_97522_retained_0",
       "source": "src/runtime/graphics_packed_spans.asm",
       "binary": "graphics_packed_spans.bin",
@@ -52256,6 +52244,42 @@
       "loaded_address": "0x44473",
       "public_entry": "0x44473",
       "binary_offset": 595,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "scan_two_bit_pixels_right_render_native_97702_retained_0_pixel_alignment_retained_0",
+      "source": "src/runtime/graphics_packed_spans.asm",
+      "binary": "graphics_packed_spans.bin",
+      "sha256": "6e8b49e7dc13668ad707d4860034054dea991e982aa05f8eda48d912b881e44c",
+      "bytes": 16,
+      "raw_offset": "0x976db",
+      "loaded_address": "0x720db",
+      "public_entry": "0x720db",
+      "binary_offset": 544,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "scan_two_bit_pixels_right_render_native_97702_retained_0_pixel_alignment_retained_1",
+      "source": "src/runtime/graphics_packed_spans.asm",
+      "binary": "graphics_packed_spans.bin",
+      "sha256": "efe1c5e733b58206b9e6c35de584f6bc6d9a0c19da62da3231dff7a3e8ebbdc0",
+      "bytes": 2,
+      "raw_offset": "0x976ee",
+      "loaded_address": "0x720ee",
+      "public_entry": "0x720ee",
+      "binary_offset": 563,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "scan_two_bit_pixels_right_render_native_97702_retained_0_pixel_alignment_retained_suffix",
+      "source": "src/runtime/graphics_packed_spans.asm",
+      "binary": "graphics_packed_spans.bin",
+      "sha256": "3de18ec5bcf393d943aaa71a5b09d8f339e39d8a3e0cf0e9160e84a4ab8f4475",
+      "bytes": 17,
+      "raw_offset": "0x976f1",
+      "loaded_address": "0x720f1",
+      "public_entry": "0x720f1",
+      "binary_offset": 566,
       "le_pointers": 0
     }
   ]
