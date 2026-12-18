@@ -526,12 +526,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 339,365 | 81.846% |
+| Compiler-generated instructions | 339,368 | 81.847% |
 | Compiler tables and alignment | 2,607 | 0.629% |
-| Inline assembly in C objects | 18,664 | 4.501% |
+| Inline assembly in C objects | 18,661 | 4.501% |
 | Standalone assembly, tables and alignment | 50,423 | 12.161% |
 | Unattributed code | 3,580 | 0.863% |
-| **Known assembly including inline assembly** | 69,087 | 16.662% |
+| **Known assembly including inline assembly** | 69,084 | 16.661% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.
@@ -1031,3 +1031,9 @@ inline assembly while preserving the complete 1,097-byte routine.
 The [hex formatter](../src/runtime/format_numeric.c) now sets the radix in C.
 Five bytes moved from inline assembly to compiler output. Both marker builds
 and the exact 97-byte routine confirm the transfer.
+
+## Graphics cursor position
+
+The [cursor line](../src/runtime/graphics_clip_helpers.c) now computes the
+horizontal cell position in C. The marker comparison confirms three bytes
+moved to compiler output with the complete routine unchanged.

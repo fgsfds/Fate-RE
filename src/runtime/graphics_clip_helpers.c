@@ -203,7 +203,7 @@ extern int cursor_row_in_ebx(int row);
 #pragma aux cursor_row_in_ebx = "" parm [ebx] value [ebx] modify exact [];
 /* Carry the text-cell span in the original draw registers. */
 extern int left_cursor_edge(int column, int width);
-#pragma aux left_cursor_edge = "imul eax,ebx" "lea edx,[eax+ebx]" parm [eax] [ebx] value [eax] modify exact [eax edx];
+#pragma aux left_cursor_edge = "lea edx,[eax+ebx]" parm [eax] [ebx] value [eax] modify exact [eax edx];
 extern int cursor_right_edge(void);
 #pragma aux cursor_right_edge = value [edx] modify exact [];
 extern int cursor_scanline_base(int row, int height);
@@ -237,7 +237,7 @@ void toggle_graphics_cursor_line(void)
     drawing_color = mask_cursor_color(palette_size - 1);
     width = cell_width_in_cx(pixel_width / text_columns);
     height = cell_height_in_di(pixel_height / text_rows);
-    x1 = left_cursor_edge(text_cursor_column, width);
+    x1 = left_cursor_edge((int)text_cursor_column * width, width);
     x2 = cursor_right_edge();
     y = cursor_scanline_base(cursor_row_in_ebx(text_cursor_row), height);
     --x2;
