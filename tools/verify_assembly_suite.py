@@ -8061,6 +8061,37 @@ for _raw, _size, _reloc in (
 for _symbol, (_slices, _relocs) in _planar_counts.items():
     _split_assembly_c_slices(_symbol, tuple(sorted(_slices)), 'planar_count', _relocs)
 
+
+# Four planar page paths share the C-generated pixel packing sequence.
+_planar_packs = {}
+for _raw in (0x70cce, 0x70d2f, 0x70d92, 0x70df5):
+    _address = _raw - 0x25600
+    _row = next(row for row in ROUTINES if row[3] <= _address and _address + 14 <= row[3] + row[4])
+    _planar_packs.setdefault(_row[0], []).append((_address - _row[3], _address + 14 - _row[3]))
+    SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
+for _symbol, _slices in _planar_packs.items():
+    _split_assembly_c_slices(_symbol, tuple(sorted(_slices)), 'planar_pack')
+
+
+# The planar packing loops share C-generated register updates.
+_planar_steps = {}
+for _size, _raws in (
+        (3, (462068, 462165, 462264, 462363)),
+        (3, (462074, 462171, 462270, 462369)),
+        (3, (462088, 462185, 462284, 462383)),
+        (3, (462071, 462168, 462267, 462366)),
+        (1, (462094, 462191, 462290, 462389)),
+        (3, (462046, 462143, 462242, 462341)),
+        (3, (462049, 462146, 462245, 462344)),
+):
+    for _raw in _raws:
+        _address = _raw - 0x25600
+        _row = next(row for row in ROUTINES if row[3] <= _address and _address + _size <= row[3] + row[4])
+        _planar_steps.setdefault(_row[0], []).append((_address - _row[3], _address + _size - _row[3]))
+        SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
+for _symbol, _slices in _planar_steps.items():
+    _split_assembly_c_slices(_symbol, tuple(sorted(_slices)), 'planar_step')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

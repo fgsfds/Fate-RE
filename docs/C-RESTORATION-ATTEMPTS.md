@@ -1,5 +1,9 @@
 # Unresolved C restoration attempts
 
+## Planar pixel packing
+
+Byte-pair unions generated the original high and low register loads. The compiler also reproduced the shifts, pointer advances and loop decrements. A full-word union draft used stack temporaries and was discarded.
+
 ## Planar page width calculation
 
 Watcom generated the signed shift followed by the unsigned shift. The four placements retain intervening register updates and the carry-dependent branches.

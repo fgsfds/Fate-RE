@@ -1262,3 +1262,5 @@ runtime/graphics_line_emit lnemit /4r /s /or /os /ms /r /bt=dos
 engine/capture_write_full_buffer capfull
 engine/capture_read_pixel capread
 engine/nextpage_planar_pair_count planpair
+engine/nextpage_planar_pack planpack
+engine/nextpage_planar_step planstep

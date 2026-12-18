@@ -8794,6 +8794,27 @@ for _i in range(4):
     OBJECT_NAMES[f'nextpage_planar_width_{_i}_'] = 'planpair'
     OBJECT_NAMES[f'nextpage_planar_count_{_i}_'] = 'planpair'
 
+
+for _i in range(4):
+    for _kind in ('high_pair', 'shift', 'low_pair'):
+        OBJECT_NAMES[f'nextpage_planar_{_kind}_{_i}_'] = 'planpack'
+
+
+for _i in range(4):
+    OBJECT_NAMES[f'nextpage_planar_step_shift_{_i}_'] = 'planpack'
+for _i in range(4):
+    OBJECT_NAMES[f'nextpage_planar_step_shift_second_{_i}_'] = 'planstep'
+for _i in range(4):
+    OBJECT_NAMES[f'nextpage_planar_step_advance_source_{_i}_'] = 'planstep'
+for _i in range(4):
+    OBJECT_NAMES[f'nextpage_planar_step_advance_dest_{_i}_'] = 'planstep'
+for _i in range(4):
+    OBJECT_NAMES[f'nextpage_planar_step_decrement_{_i}_'] = 'planstep'
+for _i in range(4):
+    OBJECT_NAMES[f'nextpage_planar_step_advance_single_source_{_i}_'] = 'planstep'
+for _i in range(4):
+    OBJECT_NAMES[f'nextpage_planar_step_advance_single_dest_{_i}_'] = 'planstep'
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

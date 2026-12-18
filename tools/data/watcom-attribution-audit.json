@@ -4,10 +4,10 @@
   "report_sha256": "0c3e3bda5f3dd4e0c3e869565ab9adc277b9871277cecd40e2b5dbe38b10542d",
   "method": "Watcom 10.5 marker comparison with a distinct-end retry. Reviewed byte-identical transfers cover format conversion, rendering spans and DAC register setup. Unresolved routines remain unattributed.",
   "code_bytes": 414639,
-  "compiler_instructions": 337821,
+  "compiler_instructions": 337953,
   "compiler_tables_and_alignment": 2607,
   "inline_assembly": 18694,
-  "standalone_assembly": 51937,
+  "standalone_assembly": 51805,
   "unattributed": 3580,
   "measured_routines": 14656,
   "unresolved_routines": 92,
@@ -280,6 +280,206 @@
       "source": "src/engine/nextpage_planar_pair_count.c",
       "evidence": "tools/data/watcom-nextpage-planar-count-3-transfer.json",
       "sha256": "ab46b2c29be69180c708a3b4c97f1a520dcc465d9d6aaaa6a6375acf4e8700ec"
+    },
+    {
+      "source": "src/engine/nextpage_planar_pack.c",
+      "evidence": "tools/data/watcom-nextpage-pack-high-pair-0-transfer.json",
+      "sha256": "fbce6c998aae6af5578e5a1e3d54b4f307d2ca9089558563a3db5d9412dd6f72"
+    },
+    {
+      "source": "src/engine/nextpage_planar_pack.c",
+      "evidence": "tools/data/watcom-nextpage-pack-shift-0-transfer.json",
+      "sha256": "a1a7d9dc0197a8e53cb1c27e3ce8eb76a4cd90a3ba69daa3790313c10a443289"
+    },
+    {
+      "source": "src/engine/nextpage_planar_pack.c",
+      "evidence": "tools/data/watcom-nextpage-pack-low-pair-0-transfer.json",
+      "sha256": "c314c6468e9821827b22d71b3a09ccfb20c41e2d4da91919a6bce30670b44853"
+    },
+    {
+      "source": "src/engine/nextpage_planar_pack.c",
+      "evidence": "tools/data/watcom-nextpage-pack-high-pair-1-transfer.json",
+      "sha256": "6089201462e5060064b1e34a1b9ad0e1d68b6a9d1884222ca29e4b33d3dc0d3b"
+    },
+    {
+      "source": "src/engine/nextpage_planar_pack.c",
+      "evidence": "tools/data/watcom-nextpage-pack-shift-1-transfer.json",
+      "sha256": "e61ddbec108743e15f0fa69f18928284516f83c509dec15771ad53de5c79ee74"
+    },
+    {
+      "source": "src/engine/nextpage_planar_pack.c",
+      "evidence": "tools/data/watcom-nextpage-pack-low-pair-1-transfer.json",
+      "sha256": "dfa289971d5006b6b9d8e58f9c3d7df35233d8836b05b13ca3b6475b1e92fe58"
+    },
+    {
+      "source": "src/engine/nextpage_planar_pack.c",
+      "evidence": "tools/data/watcom-nextpage-pack-high-pair-2-transfer.json",
+      "sha256": "99e1b4fffa687ff3f5cf779fe67802b9650f012f5ff30eafe2f4317a813220ae"
+    },
+    {
+      "source": "src/engine/nextpage_planar_pack.c",
+      "evidence": "tools/data/watcom-nextpage-pack-shift-2-transfer.json",
+      "sha256": "41722420af05266330a9721e55f4c0b5ab8b50df7b6986b1d1a602c9ae1e5931"
+    },
+    {
+      "source": "src/engine/nextpage_planar_pack.c",
+      "evidence": "tools/data/watcom-nextpage-pack-low-pair-2-transfer.json",
+      "sha256": "5b0b7d621dbc54fdf41eb157f200057553cc460408f964a2d84147558ea074f8"
+    },
+    {
+      "source": "src/engine/nextpage_planar_pack.c",
+      "evidence": "tools/data/watcom-nextpage-pack-high-pair-3-transfer.json",
+      "sha256": "3005d3a79ad470265625f39c59cface7184b737a5ef7246adef37bea1cb1cc14"
+    },
+    {
+      "source": "src/engine/nextpage_planar_pack.c",
+      "evidence": "tools/data/watcom-nextpage-pack-shift-3-transfer.json",
+      "sha256": "85795be163514ffe242251b16e372b54d20aaf1e23862966fe5df44f2fc399eb"
+    },
+    {
+      "source": "src/engine/nextpage_planar_pack.c",
+      "evidence": "tools/data/watcom-nextpage-pack-low-pair-3-transfer.json",
+      "sha256": "2829a9eadcdeace62437e506dfada107b1d54ed894eba752cfec139393041ccb"
+    },
+    {
+      "source": "src/engine/nextpage_planar_pack.c",
+      "evidence": "tools/data/watcom-nextpage-step-shift-0-transfer.json",
+      "sha256": "e5830d143a7edc2c0c30e721c2b54beb3f37a09def61939bbcd0cef6d8f3172e"
+    },
+    {
+      "source": "src/engine/nextpage_planar_pack.c",
+      "evidence": "tools/data/watcom-nextpage-step-shift-1-transfer.json",
+      "sha256": "3a976722540e680e25d882905a830452e89e54fe28e77bae13fb32fc0b5a0f64"
+    },
+    {
+      "source": "src/engine/nextpage_planar_pack.c",
+      "evidence": "tools/data/watcom-nextpage-step-shift-2-transfer.json",
+      "sha256": "dc780d4fb9f20265a2e5c35e47c40ff22f08ea18a0ab3ccb2c052c052192569d"
+    },
+    {
+      "source": "src/engine/nextpage_planar_pack.c",
+      "evidence": "tools/data/watcom-nextpage-step-shift-3-transfer.json",
+      "sha256": "136751f73da4364de0dcd06232c81aa53202ac43cde847027a43a1745f7894e8"
+    },
+    {
+      "source": "src/engine/nextpage_planar_step.c",
+      "evidence": "tools/data/watcom-nextpage-step-shift-second-0-transfer.json",
+      "sha256": "cdc0d8087849b2c8f3d212b350cf06b78600422678be14a1d92ff71cc91ef480"
+    },
+    {
+      "source": "src/engine/nextpage_planar_step.c",
+      "evidence": "tools/data/watcom-nextpage-step-shift-second-1-transfer.json",
+      "sha256": "e4cfa080acbe15e5cc009439e4366f4aa02cda642f2886b44ef1c982c7132107"
+    },
+    {
+      "source": "src/engine/nextpage_planar_step.c",
+      "evidence": "tools/data/watcom-nextpage-step-shift-second-2-transfer.json",
+      "sha256": "5a983f9c81ff2fa03c7df70a310f7c769637b4c797f9b3ece8b537ae024010ab"
+    },
+    {
+      "source": "src/engine/nextpage_planar_step.c",
+      "evidence": "tools/data/watcom-nextpage-step-shift-second-3-transfer.json",
+      "sha256": "2ccbad7406b979ea5f645b09efbfac4c6589c90a910622848716db3d223fd880"
+    },
+    {
+      "source": "src/engine/nextpage_planar_step.c",
+      "evidence": "tools/data/watcom-nextpage-step-advance-source-0-transfer.json",
+      "sha256": "baccce02b4391a29e5f26caebfdb68cf8e03ca1030886c18fa5eca9000b61e62"
+    },
+    {
+      "source": "src/engine/nextpage_planar_step.c",
+      "evidence": "tools/data/watcom-nextpage-step-advance-source-1-transfer.json",
+      "sha256": "4344fd95072173b629fa555bd88f425cb7e04ba30a1112e4e9aa1a3a459e6c15"
+    },
+    {
+      "source": "src/engine/nextpage_planar_step.c",
+      "evidence": "tools/data/watcom-nextpage-step-advance-source-2-transfer.json",
+      "sha256": "a2942be8157f60e252aed03b2076608612c50f0b5d281e5c51a80aeb4f6e5752"
+    },
+    {
+      "source": "src/engine/nextpage_planar_step.c",
+      "evidence": "tools/data/watcom-nextpage-step-advance-source-3-transfer.json",
+      "sha256": "eaf340ae96e1b9e7913e1dd0b5fd040f90f2b5319513e263e3894deb7b03f8c3"
+    },
+    {
+      "source": "src/engine/nextpage_planar_step.c",
+      "evidence": "tools/data/watcom-nextpage-step-advance-dest-0-transfer.json",
+      "sha256": "28cafeaa1dc71f81f05535bf6f024567b12d7969ec3ee7f443040913107fa0bd"
+    },
+    {
+      "source": "src/engine/nextpage_planar_step.c",
+      "evidence": "tools/data/watcom-nextpage-step-advance-dest-1-transfer.json",
+      "sha256": "0f6bf0a2dd3da589432b91386ceb9a94402bb51f186452f3a3136e14401502b7"
+    },
+    {
+      "source": "src/engine/nextpage_planar_step.c",
+      "evidence": "tools/data/watcom-nextpage-step-advance-dest-2-transfer.json",
+      "sha256": "e3cce1a6d8dc0ea23c770ac835f8f8ec7b5fc6cd95a7638f05ead4591cc559c4"
+    },
+    {
+      "source": "src/engine/nextpage_planar_step.c",
+      "evidence": "tools/data/watcom-nextpage-step-advance-dest-3-transfer.json",
+      "sha256": "6449e27cd8728f384116342ce45f598df0388a16bac268727ee17fac855b1fde"
+    },
+    {
+      "source": "src/engine/nextpage_planar_step.c",
+      "evidence": "tools/data/watcom-nextpage-step-decrement-0-transfer.json",
+      "sha256": "5b5cc51c5e8a2bf3ffacf91c403d089f7144a076a3965cb1576f0a03f8487e19"
+    },
+    {
+      "source": "src/engine/nextpage_planar_step.c",
+      "evidence": "tools/data/watcom-nextpage-step-decrement-1-transfer.json",
+      "sha256": "6a1a456d8fd409b07b3fe690abbf488ffb382d1525079ede3d454f539b26a5a8"
+    },
+    {
+      "source": "src/engine/nextpage_planar_step.c",
+      "evidence": "tools/data/watcom-nextpage-step-decrement-2-transfer.json",
+      "sha256": "04cb3e9d7aab2877dc11c57b3b2e425d1b683f2d1b0195f73b485b3e46412e15"
+    },
+    {
+      "source": "src/engine/nextpage_planar_step.c",
+      "evidence": "tools/data/watcom-nextpage-step-decrement-3-transfer.json",
+      "sha256": "57327589535bc442f0df1e2ae4a7d133f88386102aebe3d3ab41a5a194a9f814"
+    },
+    {
+      "source": "src/engine/nextpage_planar_step.c",
+      "evidence": "tools/data/watcom-nextpage-step-advance-single-source-0-transfer.json",
+      "sha256": "83d9004c66f43330f5adff751781a6a224d9b44bd3e07055a315b91f29e49584"
+    },
+    {
+      "source": "src/engine/nextpage_planar_step.c",
+      "evidence": "tools/data/watcom-nextpage-step-advance-single-source-1-transfer.json",
+      "sha256": "0dbd1ed123a7688344a0e0a5fcf15ea57e3bc328c2554007660d50dd296340e0"
+    },
+    {
+      "source": "src/engine/nextpage_planar_step.c",
+      "evidence": "tools/data/watcom-nextpage-step-advance-single-source-2-transfer.json",
+      "sha256": "db6941b7a998e4581fc6e154c8abad254c7762e7d6d13830cefca4e5cdacee20"
+    },
+    {
+      "source": "src/engine/nextpage_planar_step.c",
+      "evidence": "tools/data/watcom-nextpage-step-advance-single-source-3-transfer.json",
+      "sha256": "0e3cb156fab06040ed8e8c4e70da670e4d147468c03f47e464fa8d9a71e1bbfb"
+    },
+    {
+      "source": "src/engine/nextpage_planar_step.c",
+      "evidence": "tools/data/watcom-nextpage-step-advance-single-dest-0-transfer.json",
+      "sha256": "ec613ad043ddd1b97f761f29311443c58aaf96f7828592621c2494add3c2c3f0"
+    },
+    {
+      "source": "src/engine/nextpage_planar_step.c",
+      "evidence": "tools/data/watcom-nextpage-step-advance-single-dest-1-transfer.json",
+      "sha256": "77c2daa09763534bef349aedbefb6b40195990f4ea467ab3be4473e236b08c33"
+    },
+    {
+      "source": "src/engine/nextpage_planar_step.c",
+      "evidence": "tools/data/watcom-nextpage-step-advance-single-dest-2-transfer.json",
+      "sha256": "0aa3e5f32e3762d2610123bc4d8083c5cb2723bdbc14a9ba5e8d92f8548991b2"
+    },
+    {
+      "source": "src/engine/nextpage_planar_step.c",
+      "evidence": "tools/data/watcom-nextpage-step-advance-single-dest-3-transfer.json",
+      "sha256": "be55cc06e90f1f708292c84d6315079a8cd35d9c66e5841d8c092e73ebe61d11"
     }
   ]
 }

@@ -36002,3 +36002,31 @@ for _i, _raw in enumerate((0x70cbd, 0x70d21, 0x70d82, 0x70de5)):
     _shift = (0x70cc7, 0x70d28, 0x70d8b, 0x70dee)[_i]
     LEAVES[_symbol] = (_shift, 5)
     LEAF_CODE_SLICES[_symbol] = ('nextpage_planar_pair_count_', 6, 11, 12)
+
+# The planar page writer packs four pixels into a word.
+for _i, _raw in enumerate((0x70cce, 0x70d2f, 0x70d92, 0x70df5)):
+    for _kind, _offset, _length, _size in (
+            ('high_pair', 0, 6, 7), ('shift', 6, 3, 4), ('low_pair', 9, 5, 6)):
+        _public = f'nextpage_planar_{_kind}_'
+        _symbol = f'nextpage_planar_{_kind}_{_i}_'
+        LEAVES[_symbol] = (_raw + _offset, _length)
+        LEAF_CODE_SLICES[_symbol] = (_public, 0, _length, _size)
+        LEAF_CONTEXT_FIXUPS[_public] = {}
+
+# Planar presentation advances its source, destination and pair count in C.
+PLANAR_STEPS = (
+    ('shift', 3, (462068, 462165, 462264, 462363), 4),
+    ('shift_second', 3, (462074, 462171, 462270, 462369), 4),
+    ('advance_source', 3, (462088, 462185, 462284, 462383), 4),
+    ('advance_dest', 3, (462071, 462168, 462267, 462366), 4),
+    ('decrement', 1, (462094, 462191, 462290, 462389), 2),
+    ('advance_single_source', 3, (462046, 462143, 462242, 462341), 4),
+    ('advance_single_dest', 3, (462049, 462146, 462245, 462344), 4),
+)
+for _kind, _size, _raws, _public_size in PLANAR_STEPS:
+    for _i, _raw in enumerate(_raws):
+        _symbol = f'nextpage_planar_step_{_kind}_{_i}_'
+        _public = f'nextpage_planar_{_kind}_'
+        LEAVES[_symbol] = (_raw, _size)
+        LEAF_CODE_SLICES[_symbol] = (_public, 0, _size, _public_size)
+        LEAF_CONTEXT_FIXUPS[_public] = {}

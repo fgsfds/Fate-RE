@@ -221,14 +221,10 @@ nextpage:
     mov esi, [esp + 0x4]
     times 5 db 0 ; C-owned planar pair count
     jnc short .branch_4b6e6
-    mov al, [esi + 0x8]
-    mov ah, [esi + 0xc]
-    shl eax, byte 0x10
-    mov al, [esi]
-    mov ah, [esi + 0x4]
+    times 14 db 0 ; C-owned planar pixel packing
     mov [edi], eax
-    add esi, 0x10
-    add edi, 0x4
+    times 3 db 0 ; C-owned planar advance_single_source
+    times 3 db 0 ; C-owned planar advance_single_dest
     test ecx, ecx
 
 .branch_4b6e6:
@@ -239,16 +235,16 @@ nextpage:
     mov bl, [esi + 0x18]
     mov ah, [esi + 0xc]
     mov bh, [esi + 0x1c]
-    shl eax, byte 0x10
-    add edi, 0x8
-    shl ebx, byte 0x10
+    times 3 db 0 ; C-owned planar shift
+    times 3 db 0 ; C-owned planar advance_dest
+    times 3 db 0 ; C-owned planar shift_second
     mov al, [esi]
     mov bl, [esi + 0x10]
     mov ah, [esi + 0x4]
     mov bh, [esi + 0x14]
-    add esi, 0x20
+    times 3 db 0 ; C-owned planar advance_source
     mov [edi-0x8], eax
-    dec ecx
+    times 1 db 0 ; C-owned planar decrement
     mov [edi-0x4], ebx
     jnz short .branch_4b6e8
 
@@ -261,14 +257,10 @@ nextpage:
     inc esi
     times 5 db 0 ; C-owned planar pair count
     jnc short .branch_4b747
-    mov al, [esi + 0x8]
-    mov ah, [esi + 0xc]
-    shl eax, byte 0x10
-    mov al, [esi]
-    mov ah, [esi + 0x4]
+    times 14 db 0 ; C-owned planar pixel packing
     mov [edi], eax
-    add esi, 0x10
-    add edi, 0x4
+    times 3 db 0 ; C-owned planar advance_single_source
+    times 3 db 0 ; C-owned planar advance_single_dest
     test ecx, ecx
 
 .branch_4b747:
@@ -279,16 +271,16 @@ nextpage:
     mov bl, [esi + 0x18]
     mov ah, [esi + 0xc]
     mov bh, [esi + 0x1c]
-    shl eax, byte 0x10
-    add edi, 0x8
-    shl ebx, byte 0x10
+    times 3 db 0 ; C-owned planar shift
+    times 3 db 0 ; C-owned planar advance_dest
+    times 3 db 0 ; C-owned planar shift_second
     mov al, [esi]
     mov bl, [esi + 0x10]
     mov ah, [esi + 0x4]
     mov bh, [esi + 0x14]
-    add esi, 0x20
+    times 3 db 0 ; C-owned planar advance_source
     mov [edi-0x8], eax
-    dec ecx
+    times 1 db 0 ; C-owned planar decrement
     mov [edi-0x4], ebx
     jnz short .branch_4b749
 
@@ -301,14 +293,10 @@ nextpage:
     add esi, 0x2
     times 5 db 0 ; C-owned planar pair count
     jnc short .branch_4b7aa
-    mov al, [esi + 0x8]
-    mov ah, [esi + 0xc]
-    shl eax, byte 0x10
-    mov al, [esi]
-    mov ah, [esi + 0x4]
+    times 14 db 0 ; C-owned planar pixel packing
     mov [edi], eax
-    add esi, 0x10
-    add edi, 0x4
+    times 3 db 0 ; C-owned planar advance_single_source
+    times 3 db 0 ; C-owned planar advance_single_dest
     test ecx, ecx
 
 .branch_4b7aa:
@@ -319,16 +307,16 @@ nextpage:
     mov bl, [esi + 0x18]
     mov ah, [esi + 0xc]
     mov bh, [esi + 0x1c]
-    shl eax, byte 0x10
-    add edi, 0x8
-    shl ebx, byte 0x10
+    times 3 db 0 ; C-owned planar shift
+    times 3 db 0 ; C-owned planar advance_dest
+    times 3 db 0 ; C-owned planar shift_second
     mov al, [esi]
     mov bl, [esi + 0x10]
     mov ah, [esi + 0x4]
     mov bh, [esi + 0x14]
-    add esi, 0x20
+    times 3 db 0 ; C-owned planar advance_source
     mov [edi-0x8], eax
-    dec ecx
+    times 1 db 0 ; C-owned planar decrement
     mov [edi-0x4], ebx
     jnz short .branch_4b7ac
 
@@ -341,14 +329,10 @@ nextpage:
     add esi, 0x3
     times 5 db 0 ; C-owned planar pair count
     jnc short .branch_4b80d
-    mov al, [esi + 0x8]
-    mov ah, [esi + 0xc]
-    shl eax, byte 0x10
-    mov al, [esi]
-    mov ah, [esi + 0x4]
+    times 14 db 0 ; C-owned planar pixel packing
     mov [edi], eax
-    add esi, 0x10
-    add edi, 0x4
+    times 3 db 0 ; C-owned planar advance_single_source
+    times 3 db 0 ; C-owned planar advance_single_dest
     test ecx, ecx
 
 .branch_4b80d:
@@ -359,16 +343,16 @@ nextpage:
     mov bl, [esi + 0x18]
     mov ah, [esi + 0xc]
     mov bh, [esi + 0x1c]
-    shl eax, byte 0x10
-    add edi, 0x8
-    shl ebx, byte 0x10
+    times 3 db 0 ; C-owned planar shift
+    times 3 db 0 ; C-owned planar advance_dest
+    times 3 db 0 ; C-owned planar shift_second
     mov al, [esi]
     mov bl, [esi + 0x10]
     mov ah, [esi + 0x4]
     mov bh, [esi + 0x14]
-    add esi, 0x20
+    times 3 db 0 ; C-owned planar advance_source
     mov [edi-0x8], eax
-    dec ecx
+    times 1 db 0 ; C-owned planar decrement
     mov [edi-0x4], ebx
     jnz short .branch_4b80f
 
