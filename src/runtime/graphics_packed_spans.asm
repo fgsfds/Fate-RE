@@ -22,9 +22,8 @@ draw_mono_span:
 draw_patterned_mono_span:
     push ebp
     push esi
-    db 0x66, 0x36, 0x83, 0x3d ; CMP word SS:[pattern_transparent], 0, original prefix order.
-    dd pattern_transparent
-    db 0
+    db 0x66, 0x36 ; operand and SS prefixes for compiled comparison
+    times 7 db 0 ; compiled comparison
     jne short .use_pattern_mask
     mov bh, 0xff
     jmp short .filter_color
@@ -35,7 +34,8 @@ draw_patterned_mono_span:
     jne short .render
     db 0x8a, 0xd8 ; mov bl, al, register-destination encoding.
 .render:
-    movzx esi, word ss:[drawing_action]
+    db 0x36 ; SS prefix for compiled action read
+    times 7 db 0 ; compiled action read
     mov esi, dword cs:[esi*4 + pixel_action_table]
     db 0x8b, 0xe9 ; mov ebp, ecx, register-destination encoding.
     db 0x0a, 0xf6 ; or dh, dh, register-destination encoding.
@@ -65,9 +65,8 @@ draw_patterned_mono_span:
     db 0x8a, 0xc3 ; mov al, bl, register-destination encoding.
     db 0x8a, 0xef ; mov ch, bh, register-destination encoding.
     not ch
-    db 0x66, 0x36, 0x83, 0x3d ; CMP word SS:[drawing_action], 0, original prefix order.
-    dd drawing_action
-    db 0
+    db 0x66, 0x36 ; operand and SS prefixes for compiled comparison
+    times 7 db 0 ; compiled comparison
     jne short .draw_next_byte
     db 0x0a, 0xed ; or ch, ch, register-destination encoding.
     jne short .draw_next_byte
@@ -134,9 +133,8 @@ draw_patterned_two_bit_span:
     db 0x8a, 0xd0 ; mov dl, al, register-destination encoding.
     db 0x8a, 0xf0 ; mov dh, al, register-destination encoding.
     db 0x23, 0xd6 ; and edx, esi, register-destination encoding.
-    db 0x66, 0x36, 0x83, 0x3d ; CMP word SS:[pattern_transparent], 0, original prefix order.
-    dd pattern_transparent
-    db 0
+    db 0x66, 0x36 ; operand and SS prefixes for compiled comparison
+    times 7 db 0 ; compiled comparison
     jne short .use_pattern_mask
     mov ebx, strict dword 0xffff
     jmp short .align_pattern
@@ -148,7 +146,8 @@ draw_patterned_two_bit_span:
     xchg dh, dl
     xchg bh, bl
 .render:
-    movzx esi, word ss:[drawing_action]
+    db 0x36 ; SS prefix for compiled action read
+    times 7 db 0 ; compiled action read
     mov esi, dword cs:[esi*4 + pixel_action_table]
     db 0x0a, 0xe4 ; or ah, ah, register-destination encoding.
     je short .whole_bytes
@@ -180,9 +179,8 @@ draw_patterned_two_bit_span:
     db 0x8a, 0xc6 ; mov al, dh, register-destination encoding.
     db 0x8a, 0xef ; mov ch, bh, register-destination encoding.
     not ch
-    db 0x66, 0x36, 0x83, 0x3d ; CMP word SS:[drawing_action], 0, original prefix order.
-    dd drawing_action
-    db 0
+    db 0x66, 0x36 ; operand and SS prefixes for compiled comparison
+    times 7 db 0 ; compiled comparison
     jne short .draw_next_byte
     cmp ebx, strict dword 0xffff
     jne short .draw_next_byte

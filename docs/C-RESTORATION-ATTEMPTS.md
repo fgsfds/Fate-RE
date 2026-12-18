@@ -1,5 +1,9 @@
 # Unresolved C restoration attempts
 
+## Compiler identification
+
+The bundled compiler is verified as Watcom 10.5. The original game compiler remains unconfirmed. Watcom 10.0a also matches selected modules, so matching output alone does not establish the original version.
+
 ## Byte-pixel copy intrinsic
 
 A Watcom C draft using the memcpy intrinsic produced 11 bytes for the

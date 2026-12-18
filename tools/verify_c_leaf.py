@@ -35604,6 +35604,21 @@ LEAF_CONTEXT_SHA256['presentation_extent_ebx_'] = '0bd13a6cbca03e4c41a425c195d40
 
 # Reuse signed comparison results and pixel-to-byte shifts from verified C.
 RENDER_NATIVE_SLICES = (
+    ('graphics_action_9749c_', 0x9749c, 'action_in_ebx_', 0, 7, 8, "gactst"),
+    ('graphics_action_97d9b_', 0x97d9b, 'action_in_ebx_', 0, 7, 8, "gactst"),
+    ('graphics_action_97dc3_', 0x97dc3, 'action_in_ebx_', 0, 7, 8, "gactst"),
+    ('graphics_action_97dd4_', 0x97dd4, 'pattern_is_opaque_', 1, 8, 12, "gactst"),
+    ('graphics_action_97e10_', 0x97e10, 'action_in_ebx_', 0, 7, 8, "gactst"),
+    ('graphics_action_97e01_', 0x97e01, 'drawing_is_replace_', 1, 8, 15, "gactst"),
+    ('graphics_action_97b0f_', 0x97b0f, 'drawing_is_replace_', 1, 8, 15, "gactst"),
+    ('graphics_action_974e5_', 0x974e5, 'action_in_esi_', 0, 7, 8, "gactst"),
+    ('graphics_action_97526_', 0x97526, 'drawing_is_replace_', 1, 8, 15, "gactst"),
+    ('graphics_action_974cf_', 0x974cf, 'pattern_is_opaque_', 1, 8, 12, "gactst"),
+    ('graphics_action_975c7_', 0x975c7, 'action_in_esi_', 0, 7, 8, "gactst"),
+    ('graphics_action_9760b_', 0x9760b, 'drawing_is_replace_', 1, 8, 15, "gactst"),
+    ('graphics_action_975ab_', 0x975ab, 'pattern_is_opaque_', 1, 8, 12, "gactst"),
+    ('graphics_action_97b77_', 0x97b77, 'pattern_is_opaque_', 1, 8, 12, "gactst"),
+    ('graphics_action_97974_', 0x97974, 'drawing_is_replace_', 1, 8, 15, "gactst"),
     ('bank_shift_97e7d_', 0x97e7d, 'read_bank_shift_', 0, 6, 7, 'bnkstate'),
     ('bank_shift_98003_', 0x98003, 'read_bank_shift_', 0, 6, 7, 'bnkstate'),
     ('bank_shift_97eaa_', 0x97eaa, 'bank_shift_is_sixteen_', 0, 7, 14, 'bnkstate'),
@@ -35671,3 +35686,5 @@ RENDER_NATIVE_SLICES = (
 for _symbol, _raw, _public, _lo, _hi, _size, _object in RENDER_NATIVE_SLICES:
     LEAVES[_symbol] = (_raw, _hi - _lo)
     LEAF_CODE_SLICES[_symbol] = (_public, _lo, _hi, _size)
+
+DATA_OFFSETS.update({"_drawing_action": 0x16c9f, "_pattern_transparent": 0x16c95})

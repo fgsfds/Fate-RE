@@ -45,7 +45,8 @@ byte_pixel_action_table:
     dd plot_or - 0x10000
 
 draw_byte_span:
-    movzx ebx, word ss:[drawing_action]
+    db 0x36 ; SS prefix for compiled action read
+    times 7 db 0 ; compiled action read
     db 0x0b, 0xdb ; or ebx, ebx, register-destination encoding.
     jne short .select_action
     rep stosb
@@ -65,11 +66,11 @@ draw_patterned_byte_span:
     rol bl, cl
     db 0x8a, 0xca ; mov cl, dl, register-destination encoding.
     db 0x8a, 0xd3 ; mov dl, bl, register-destination encoding.
-    movzx ebx, word ss:[drawing_action]
+    db 0x36 ; SS prefix for compiled action read
+    times 7 db 0 ; compiled action read
     mov ebx, dword cs:[ebx*4 + byte_pixel_action_table - 0x10000]
-    db 0x66, 0x36, 0x83, 0x3d ; CMP word SS:[pattern_transparent], 0, original prefix order.
-    dd pattern_transparent
-    db 0
+    db 0x66, 0x36 ; operand and SS prefixes for compiled comparison
+    times 7 db 0 ; compiled comparison
     je short .save_color
 .transparent_next:
     rol dl, 1
@@ -99,15 +100,15 @@ blit_byte_pixels:
     push ds
     mov ds, esi
     db 0x8b, 0xf0 ; mov esi, eax, register-destination encoding.
-    db 0x66, 0x36, 0x83, 0x3d ; CMP word SS:[drawing_action], 0, original prefix order.
-    dd drawing_action
-    db 0
+    db 0x66, 0x36 ; operand and SS prefixes for compiled comparison
+    times 7 db 0 ; compiled comparison
     jne short .apply_action
     rep movsb
     jmp short .done
 .apply_action:
     push ebx
-    movzx ebx, word ss:[drawing_action]
+    db 0x36 ; SS prefix for compiled action read
+    times 7 db 0 ; compiled action read
     mov ebx, dword cs:[ebx*4 + byte_pixel_action_table - 0x10000]
 .next:
     lodsb

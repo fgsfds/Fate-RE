@@ -100,9 +100,8 @@ write_plane:
     dec ecx
     jle short .finish
     dec esi
-    db 0x66, 0x36, 0x83, 0x3d ; CMP word SS:[drawing_action], 0, original prefix order.
-    dd drawing_action
-    db 0
+    db 0x66, 0x36 ; operand and SS prefixes for compiled comparison
+    times 7 db 0 ; compiled comparison
     jne short .exchange_byte
     rep movsb
     jmp short .load_tail

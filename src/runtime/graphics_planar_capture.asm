@@ -144,9 +144,8 @@ draw_planar_span:
     mov al, 8
     mov ah, 0xff
     out dx, ax
-    db 0x66, 0x36, 0x83, 0x3d ; CMP word SS:[drawing_action], 0, original prefix order.
-    dd drawing_action
-    db 0
+    db 0x66, 0x36 ; operand and SS prefixes for compiled comparison
+    times 7 db 0 ; compiled comparison
     jne short .exchange_byte
     db 0x8a, 0xc7 ; mov al, bh, register-destination encoding.
     cld
@@ -200,9 +199,8 @@ draw_patterned_planar_span:
     out dx, ax
     db 0x8a, 0xc7 ; mov al, bh, register-destination encoding.
     xchg byte es:[edi], al
-    db 0x66, 0x36, 0x83, 0x3d ; CMP word SS:[pattern_transparent], 0, original prefix order.
-    dd pattern_transparent
-    db 0
+    db 0x66, 0x36 ; operand and SS prefixes for compiled comparison
+    times 7 db 0 ; compiled comparison
     jne short .advance_head
     mov al, 8
     db 0x8a, 0xe5 ; mov ah, ch, register-destination encoding.

@@ -146,7 +146,8 @@ bitmap_action_table:
     dd select_bitmap_or - 0x10000
 
 select_bitmap_action:
-    movzx ebx, word ss:[drawing_action]
+    db 0x36 ; SS prefix for compiled action read
+    times 7 db 0 ; compiled action read
     jmp dword cs:[ebx*4 + bitmap_action_table - 0x10000]
 
 pixel_action_table:
