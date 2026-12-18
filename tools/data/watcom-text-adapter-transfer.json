@@ -1,0 +1,123 @@
+{
+  "bytes": 349,
+  "previous_inline": 137,
+  "transferred_ranges": [
+    [
+      219,
+      224
+    ],
+    [
+      321,
+      326
+    ]
+  ],
+  "inline_bytes": 127,
+  "inline_offsets": [
+    [
+      8,
+      30
+    ],
+    [
+      40,
+      68
+    ],
+    [
+      111,
+      116
+    ],
+    [
+      166,
+      185
+    ],
+    [
+      236,
+      239
+    ],
+    [
+      263,
+      272
+    ],
+    [
+      284,
+      288
+    ],
+    [
+      290,
+      294
+    ],
+    [
+      304,
+      321
+    ],
+    [
+      326,
+      342
+    ]
+  ],
+  "publics": [
+    {
+      "symbol": "detect_legacy_display_adapters_",
+      "offset": 0,
+      "bytes": 230,
+      "previous_inline": 79,
+      "inline_bytes": 74,
+      "inline_offsets": [
+        [
+          8,
+          30
+        ],
+        [
+          40,
+          68
+        ],
+        [
+          111,
+          116
+        ],
+        [
+          166,
+          185
+        ]
+      ]
+    },
+    {
+      "symbol": "set_and_query_bios_mode_",
+      "offset": 230,
+      "bytes": 119,
+      "previous_inline": 58,
+      "inline_bytes": 53,
+      "inline_offsets": [
+        [
+          6,
+          9
+        ],
+        [
+          33,
+          42
+        ],
+        [
+          54,
+          58
+        ],
+        [
+          60,
+          64
+        ],
+        [
+          74,
+          91
+        ],
+        [
+          96,
+          112
+        ]
+      ]
+    }
+  ],
+  "before_source_sha256": "e52c0595329b6c0d650f2b91448fc474a53dbac1bee8c8c3016180ad3906e326",
+  "source_sha256": "9b851864a8f6bd7a7fae8c795ce84537d3428efa5b0e18929f461b0b2ce493a3",
+  "ordinary_object_sha256": "c59e257628f66eadbca9897efb5b326fee0fc589caa5cb8b0f0c8a44e50bbe29",
+  "marker_object_sha256": "1a940a238bd17c04bfa68c3dc2931c7ba4279799b2ba83e11497948a04f1b16c",
+  "baseline_marker_sha256": "19a0ebfa6cef7934fce3425b3c7c69196ecea428b55ba9ced5e4072ab9b1b538",
+  "method": "Watcom 10.5 ordinary and marked objects, exact placed comparisons"
+}

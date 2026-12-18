@@ -526,12 +526,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 339,380 | 81.850% |
+| Compiler-generated instructions | 339,390 | 81.852% |
 | Compiler tables and alignment | 2,607 | 0.629% |
-| Inline assembly in C objects | 18,649 | 4.498% |
+| Inline assembly in C objects | 18,639 | 4.495% |
 | Standalone assembly, tables and alignment | 50,423 | 12.161% |
 | Unattributed code | 3,580 | 0.863% |
-| **Known assembly including inline assembly** | 69,072 | 16.658% |
+| **Known assembly including inline assembly** | 69,062 | 16.656% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.
@@ -1049,3 +1049,9 @@ Both marker builds and the complete 213-byte routine confirm the transfer.
 The [palette writer](../src/runtime/replace_graphics_palette.c) now copies the
 prepared component into ECX through C bindings. The marker comparison confirms
 two fewer inline bytes with the complete routine unchanged.
+
+## Text adapter detection
+
+The [text adapter routines](../src/runtime/set_standard_text_rows.c) now pack
+the adapter codes and supply the BIOS mode number in C. Marker comparisons
+confirm ten fewer inline bytes across two exact routines.

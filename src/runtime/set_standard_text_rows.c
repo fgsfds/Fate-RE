@@ -300,8 +300,8 @@ extern void enable_bios_monochrome(void);
 extern void enable_bios_color(unsigned long equipment);
 #pragma aux enable_bios_color = "or byte ptr es:[eax],20h" parm [eax] modify exact [];
 
-extern short query_bios_video_mode(void);
-#pragma aux query_bios_video_mode = "mov eax,0f00h" "xor ebx,ebx" "xor ecx,ecx" "xor edx,edx" "push bp" "int 10h" "pop bp" "and al,7fh" "xor ah,ah" value [ax] modify exact [eax ebx ecx edx];
+extern short query_bios_video_mode(int);
+#pragma aux query_bios_video_mode = "xor ebx,ebx" "xor ecx,ecx" "xor edx,edx" "push bp" "int 10h" "pop bp" "and al,7fh" "xor ah,ah" parm [eax] value [ax] modify exact [eax ebx ecx edx];
 
 extern void set_bios_video_mode(int mode);
 #pragma aux set_bios_video_mode = "mov eax,ebx" "xor ecx,ecx" "xor edx,edx" "xor ebx,ebx" "push bp" "int 10h" "pop bp" parm [ebx] modify exact [eax ebx ecx edx];
@@ -328,7 +328,7 @@ short set_and_query_bios_mode(int mode)
             preserve_bios_pixels();
         set_bios_video_mode(video_mode_from_ebx());
     }
-    return query_bios_video_mode();
+    return query_bios_video_mode(0xf00);
 }
 
 /* BIOS function 1Ah returns the supported display combination in BX. */
@@ -416,8 +416,6 @@ extern short bios_ega_memory(void);
 #pragma aux bios_ega_memory = value [bx] modify exact [];
 extern unsigned char bios_legacy_active_mode(void);
 #pragma aux bios_legacy_active_mode = "mov eax,0f00h" "xor ebx,ebx" "xor ecx,ecx" "xor edx,edx" "push bp" "int 10h" "pop bp" "and al,7fh" value [al] modify exact [eax ebx ecx edx];
-extern short pack_legacy_adapter_codes(unsigned short secondary, unsigned short primary);
-#pragma aux pack_legacy_adapter_codes = "shl eax,8" "add eax,ebx" parm [ax] [bx] value [ax] modify exact [eax];
 
 short detect_legacy_display_adapters(void)
 {
@@ -465,7 +463,7 @@ query_current_mode:
         secondary = mono;
         primary = color;
     }
-    return pack_legacy_adapter_codes(secondary, primary);
+    return (short)((secondary << 8) + primary);
 }
 
 extern const unsigned char hercules_crtc_registers[];
