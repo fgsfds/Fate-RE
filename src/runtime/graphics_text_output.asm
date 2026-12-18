@@ -119,7 +119,7 @@ write_text_window:
 .store_column:
     mov [text_cursor_column], ax
 .consume:
-    movsx eax, word [ebp-4]
+    times 4 db 0 ; C supplies this graphics instruction sequence.
     sub esi, [ebp-4]
     add ecx, eax
     jmp near .next_character

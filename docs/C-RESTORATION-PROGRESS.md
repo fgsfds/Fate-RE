@@ -1,5 +1,7 @@
 # Current C restoration status
 
+The graphics routines now reuse nine verified C-generated stack loads and epilogues. Thirty-six bytes moved from standalone assembly to C. All 505 fixtures and the exact executable pass.
+
 The [line opcode emitter](../src/runtime/graphics_line_emit.c) now supplies the subtraction and addition prefixes. Sixteen bytes moved from standalone assembly to C. All 505 fixtures and the exact executable pass.
 
 The [line argument setup](../src/runtime/graphics_clip_wrapper.c) supplies two additional push and signed-load sequences. Ten bytes moved from standalone assembly to C. The exact executable and all 505 fixtures pass.
@@ -361,12 +363,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 337,576 | 81.414% |
+| Compiler-generated instructions | 337,612 | 81.423% |
 | Compiler tables and alignment | 2,607 | 0.629% |
 | Inline assembly in C objects | 18,715 | 4.514% |
-| Standalone assembly, tables and alignment | 52,161 | 12.580% |
+| Standalone assembly, tables and alignment | 52,125 | 12.571% |
 | Unattributed code | 3,580 | 0.863% |
-| **Known assembly including inline assembly** | 70,876 | 17.093% |
+| **Known assembly including inline assembly** | 70,840 | 17.085% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.

@@ -129,7 +129,7 @@ probe_video_adapter:
     jmp near .done
 .advance_oak_search:
     mov edx, ebx
-    movsx eax, word [ebp - 8]
+    times 4 db 0 ; C supplies this graphics instruction sequence.
     sub edx, dword [ebp - 0x18]
     inc ebx
     sub eax, edx
@@ -188,7 +188,7 @@ probe_video_adapter:
     mov eax, 8
     jmp near .done
 .advance_trident_search:
-    movsx eax, word [ebp - 4]
+    times 4 db 0 ; C supplies this graphics instruction sequence.
     mov edx, ebx
     inc ebx
     sub edx, dword [ebp - 0x14]

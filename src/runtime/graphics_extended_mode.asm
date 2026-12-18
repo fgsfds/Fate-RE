@@ -41,7 +41,7 @@ set_extended_graphics_mode:
     times 3 db 0 ; C supplies the register operation.
     je near .done
     push 0
-    movsx eax, word [ebp - 0xc]
+    times 4 db 0 ; C supplies this graphics instruction sequence.
     mov edx, 0x4f01
     push eax
     times 3 db 0 ; C supplies the register operation.
@@ -364,10 +364,7 @@ set_extended_graphics_mode:
 .success:
     times 5 db 0 ; C supplies the register constant.
 .done:
-    leave
-    pop es
-    pop edi
-    pop esi
+    times 4 db 0 ; C supplies this graphics instruction sequence.
     pop ecx
     pop ebx
     ret

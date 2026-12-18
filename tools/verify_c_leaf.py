@@ -35606,6 +35606,15 @@ LEAF_CONTEXT_SHA256['presentation_extent_ebx_'] = '0bd13a6cbca03e4c41a425c195d40
 
 # Reuse signed comparison results and pixel-to-byte shifts from verified C.
 RENDER_NATIVE_SLICES = (
+    ('graphics_reuse_94073_', 0x94073, 'draw_clipped_patterned_line_', 75, 79, 176, 'gclipwr'),
+    ('graphics_reuse_94e81_', 0x94e81, 'draw_clipped_patterned_line_', 141, 145, 176, 'gclipwr'),
+    ('graphics_reuse_950cd_', 0x950cd, 'draw_clipped_patterned_line_', 153, 157, 176, 'gclipwr'),
+    ('graphics_reuse_95119_', 0x95119, 'draw_clipped_patterned_line_', 153, 157, 176, 'gclipwr'),
+    ('graphics_reuse_95dad_', 0x95dad, 'clear_graphics_region_', 57, 61, 94, 'gfxclip'),
+    ('graphics_reuse_960ff_', 0x960ff, 'move_graphics_rows_', 296, 300, 303, 'growmov'),
+    ('graphics_reuse_985f8_', 0x985f8, 'draw_clipped_patterned_line_', 158, 162, 176, 'gclipwr'),
+    ('graphics_reuse_98680_', 0x98680, 'draw_clipped_patterned_line_', 75, 79, 176, 'gclipwr'),
+    ('graphics_reuse_99141_', 0x99141, 'move_graphics_rows_', 296, 300, 303, 'growmov'),
     ('line_argument_97382_', 0x97382, 'draw_clipped_patterned_line_', 157, 162, 176, 'gclipwr'),
     ('line_argument_9738b_', 0x9738b, 'draw_clipped_patterned_line_', 157, 162, 176, 'gclipwr'),
     ('native_graphics_frame_98f8b_', 0x98f8b, 'move_graphics_rows_', 3, 7, 303, 'growmov'),

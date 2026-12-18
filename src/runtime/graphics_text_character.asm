@@ -117,7 +117,7 @@ draw_text_character:
 .clear_cell:
     mov eax, [ebp-16]
     add ecx, [ebp-12]
-    movsx edx, word [ebp-12]
+    times 4 db 0 ; C supplies this graphics instruction sequence.
     dec ecx
     add eax, strict dword 7
     times 3 db 0 ; C supplies the register operation.
@@ -138,7 +138,7 @@ draw_text_character:
     jne short .start_rows
     movsx eax, word [ebp-16]
     times 3 db 0 ; C supplies the register operation.
-    movsx edx, word [ebp-12]
+    times 4 db 0 ; C supplies this graphics instruction sequence.
     mov ebx, ecx
     dec edx
     call [esi+0x10]

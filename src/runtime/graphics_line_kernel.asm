@@ -150,8 +150,5 @@ execute_graphics_line_kernel:
     mov es, word [ebp - 0x10]
     call dword [ebp - 0x24]
 .done:
-    leave
-    pop es
-    pop edi
-    pop esi
+    times 4 db 0 ; C supplies this graphics instruction sequence.
     ret 0x18

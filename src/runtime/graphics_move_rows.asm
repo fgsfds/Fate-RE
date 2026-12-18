@@ -103,7 +103,7 @@ move_graphics_rows:
     times 2 db 0 ; C supplies the register operation.
     mov ecx, [ebp-24]
     call [edi+0x10]
-    movsx ebx, word [ebp-16]
+    times 4 db 0 ; C supplies this graphics instruction sequence.
     times 3 db 0 ; C supplies the row register load.
     movsx edx, word [pixel_bit_offset]
     mov es, [pixel_selector]
