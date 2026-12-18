@@ -278,6 +278,17 @@ python tools/restore.py doctor --build work/<batch>
 Default validation builds current sources and verifies the pinned whole image,
 including relocations. Pinned Capstone is required by linker guards; Unicorn
 is installed only for full validation. `--full` adds tests, idioms, inventories and fixtures.
+
+For a private candidate, compile with the production unit's manifest flags.
+Use a fresh directory under `work/`, then compare its object before integration.
+
+```powershell
+python tools/probe_unit.py monodet work/candidate.c work/probe-monodet-01
+```
+
+The probe records flags and tool hashes in `probe.json`. Its output remains
+diagnostic until the production build and full image checks pass.
+
 `--clean --build work/<new-name>` forces an uncached build. Freeze source/tool
 inputs during gates. Game smoke requires explicit `--full --smoke`; skip it here.
 
