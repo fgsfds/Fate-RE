@@ -1,5 +1,9 @@
 # Unresolved C restoration attempts
 
+## Text scroll count
+
+Register-bound word operations reproduce the original partial-register load and subtraction, followed by the full-register increment. Both DATA relocations are checked.
+
 ## Packed-pixel alignment
 
 The alignment mask and decrement match. The intervening subtraction uses a different instruction encoding and remains in assembly.

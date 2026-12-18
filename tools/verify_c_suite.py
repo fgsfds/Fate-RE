@@ -8862,6 +8862,8 @@ for _i in range(3):
 OBJECT_NAMES['pixel_alignment_mask_'] = 'pixalign'
 OBJECT_NAMES['pixel_alignment_previous_'] = 'pixalign'
 
+OBJECT_NAMES['text_scroll_count_'] = 'txtscnt'
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

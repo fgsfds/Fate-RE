@@ -8214,6 +8214,13 @@ _start = 0x976eb - 0x25600 - _row[3]
 SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
 _split_assembly_c_slices(_row[0], ((_start, _start + 3), (_start + 5, _start + 6)), 'pixel_alignment')
 
+# Inclusive text window height.
+_row = next(row for row in ROUTINES if row[3] <= 0x94be8 - 0x25600 < row[3] + row[4])
+_start = 0x94be8 - 0x25600 - _row[3]
+SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
+_split_assembly_c_slices(_row[0], ((_start, _start + 15),), 'text_scroll_count',
+                         {_start + 3: 0x309240, _start + 10: 0x309244})
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

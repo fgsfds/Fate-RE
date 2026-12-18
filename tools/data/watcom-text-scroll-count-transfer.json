@@ -1,0 +1,17 @@
+{
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "source_sha256": "d45ef272b77fbf4dec263ea1c2243ce540e9f86ca046603eb97315ff983cffd6",
+  "object_sha256": "e798f82840e3f6edde60fae5a7a79b3312a70df11057bfb03a6fde371c61f935",
+  "symbol": "text_scroll_count_",
+  "raw_offset": 609256,
+  "bytes": 15,
+  "compiler_bytes": 15,
+  "inline_bytes": 0,
+  "inline_offsets": [],
+  "compiler_public": "scroll_count_",
+  "compiler_slice": [
+    0,
+    15
+  ],
+  "compiler_public_bytes": 15
+}

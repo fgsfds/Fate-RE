@@ -33,9 +33,7 @@ scroll_text_window:
     mov esi, edx
     cmp byte [graphics_active], 0
     jne near .graphics_mode
-    mov dx, [text_window_bottom]
-    sub dx, [text_window_top]
-    inc edx
+    times 15 db 0 ; C-owned text scroll count
     times 3 db 0 ; C supplies the scroll count test.
     je short .clear_text
     cmp ax, strict word 2

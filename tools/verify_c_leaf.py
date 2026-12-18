@@ -36130,3 +36130,9 @@ LEAF_CODE_SLICES['pixel_alignment_mask_'] = ('align_pixel_', 2, 5, 8)
 LEAVES['pixel_alignment_previous_'] = (0x976f0, 1)
 LEAF_CODE_SLICES['pixel_alignment_previous_'] = ('align_pixel_', 7, 8, 8)
 
+
+
+LEAF_CONTEXT_FIXUPS['scroll_count_'] = {3: ('_text_window_bottom', False), 10: ('_text_window_top', False)}
+LEAVES['text_scroll_count_'] = (0x94be8, 15)
+LEAF_CODE_SLICES['text_scroll_count_'] = ('scroll_count_', 0, 15, 15)
+
