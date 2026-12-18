@@ -223,8 +223,8 @@ extern short cell_width_in_cx(short width);
 #pragma aux cell_width_in_cx = "" parm [cx] value [cx] modify exact [];
 extern short cell_height_in_di(short height);
 #pragma aux cell_height_in_di = "" parm [di] value [di] modify exact [];
-extern short mask_cursor_color(short color);
-#pragma aux mask_cursor_color = "and al,0fh" "xor ah,ah" parm [ax] value [ax] modify exact [];
+extern short zero_cursor_color_high(short color);
+#pragma aux zero_cursor_color_high = "xor ah,ah" parm [ax] value [ax] modify exact [];
 void toggle_graphics_cursor_line(void)
 {
     short action, width, height;
@@ -234,7 +234,12 @@ void toggle_graphics_cursor_line(void)
 
     action = action_in_si(set_drawing_action(4));
     color = drawing_color;
-    drawing_color = mask_cursor_color(palette_size - 1);
+    {
+        union { short word; unsigned char byte[2]; } color_mask;
+        color_mask.word = palette_size - 1;
+        color_mask.byte[0] &= 0x0f;
+        drawing_color = zero_cursor_color_high(color_mask.word);
+    }
     width = cell_width_in_cx(pixel_width / text_columns);
     height = cell_height_in_di(pixel_height / text_rows);
     x1 = left_cursor_edge((int)text_cursor_column * width, width);
