@@ -156,9 +156,7 @@ write_:
     mov dword [ebp - 4], ecx
     cmp esi, edi
     jne short .check_source_end
-    mov ebx, dword [ebp - 0x1c]
-    mov edx, eax
-    mov ecx, edi
+    times 7 db 0 ; C-owned DOS write arguments
     mov ah, 0x40
     int 0x21
     rcl eax, 1

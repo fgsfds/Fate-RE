@@ -33815,6 +33815,8 @@ LEAF_CODE_SLICES['probe_fpu_type_select_'] = ('choose_fpu_probe_type_', 0, 13, 1
 LEAF_CONTEXT_SUFFIXES['choose_fpu_probe_type_'] = b'\xc3'
 LEAF_CONTEXT_FIXUPS['choose_fpu_probe_type_'] = {7: ('init_fpu_callbacks_', True)}
 
+LEAVES['prepare_write_chunk_'] = (0x881fb, 7)
+
 if __name__ == '__main__':
     _cli_main()
 

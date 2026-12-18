@@ -1,5 +1,7 @@
 # Current C restoration status
 
+[Text-write argument preparation](../src/runtime/write_chunk_prepare.c) supplies seven additional standalone assembly bytes.
+
 [Text-write source cursor](../src/runtime/write_cursor_updates.c) now uses a C frame-relative store for three additional bytes. The count store remains inline.
 
 [Text-write chunk resets](../src/runtime/write_chunk_reset.c) supply 16 assembly bytes across two flush paths.
@@ -459,12 +461,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 338,819 | 81.714% |
+| Compiler-generated instructions | 338,826 | 81.716% |
 | Compiler tables and alignment | 2,607 | 0.629% |
 | Inline assembly in C objects | 18,694 | 4.509% |
-| Standalone assembly, tables and alignment | 50,939 | 12.285% |
+| Standalone assembly, tables and alignment | 50,932 | 12.283% |
 | Unattributed code | 3,580 | 0.863% |
-| **Known assembly including inline assembly** | 69,633 | 16.794% |
+| **Known assembly including inline assembly** | 69,626 | 16.792% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.

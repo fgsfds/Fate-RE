@@ -1288,3 +1288,4 @@ runtime/graphics_rom_scan_step romstep
 runtime/graphics_adapter_results adapres
 
 runtime/write_chunk_reset wrreset
+runtime/write_chunk_prepare wrprep

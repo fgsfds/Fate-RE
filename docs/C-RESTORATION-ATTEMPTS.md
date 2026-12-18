@@ -1,5 +1,9 @@
 # Unresolved C restoration attempts
 
+## Text-write count store
+
+Ten frame-relative C variants failed in Watcom with internal compiler errors. The count store remains inline.
+
 ## Text-write source cursor
 
 The source store matches in C. Replacing the count store in the same function changed code generation or triggered a Watcom compiler error in probes, so it remains inline.

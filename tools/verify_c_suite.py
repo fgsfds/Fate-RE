@@ -8880,6 +8880,8 @@ for _i in range(2):
 GROUPS['wrcopy'] = (26, GROUPS['wrcopy'][1] + ('write_loop_save_source_',))
 OBJECT_NAMES['write_loop_save_source_'] = 'wrcopy'
 
+OBJECT_NAMES['prepare_write_chunk_'] = 'wrprep'
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
