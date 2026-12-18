@@ -374,3 +374,10 @@ unresolved bytes. Without a supplied hash the repository audit pin is used.
 `--skip-unsupported` warns about and skips LIDATA objects. The default remains
 strict. Search results still require register, flag, relocation and exact-build
 review before changing ownership.
+
+For a small source selection, use `--marker-directory <dir>` instead of
+`--attribution`. Put separately compiled, instrumented objects in that directory
+under the ordinary object names. The search compares each public and excludes
+inline instructions. Unmeasurable publics are skipped with a warning. Compile
+with the same flags and dependencies as the ordinary build. Never link the
+marker objects. This mode produces diagnostic candidates only.

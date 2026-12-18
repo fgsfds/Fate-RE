@@ -86,8 +86,34 @@ def native_ranges(rows, publics, segments, fixups, image):
     return ranges
 
 
+def marker_native_ranges(ordinary, marked, segments, publics):
+    """Measure native instruction ranges from a separately compiled marker object."""
+    from compare_watcom_markers import compare
+
+    ranges = defaultdict(list)
+    for segment, offset, symbol in publics:
+        if not segments[segment] or segments[segment]['cls'] != 'CODE':
+            continue
+        try:
+            size, _, inline = compare(ordinary, marked, symbol)[:3]
+        except ValueError as error:
+            warnings.warn(f'Skipping unmeasured public {symbol}: {error}', stacklevel=2)
+            continue
+        if not 0 <= offset < offset + size <= len(segments[segment]['data']):
+            raise ValueError(f'Invalid measured extent for {symbol}')
+        if any(not 0 <= a < b <= size for a, b in inline):
+            raise ValueError(f'Invalid inline extent for {symbol}')
+        ranges[segment].append((offset, size, {i for a, b in inline for i in range(a, b)}))
+    return ranges
+
+
 def find_candidates(image, build, source_patterns, target_patterns, minimum=8, maximum=32,
-                    skip_unsupported=False, attribution=None, attribution_sha256=None):
+                    skip_unsupported=False, attribution=None, attribution_sha256=None,
+                    marker_directory=None):
+    if attribution is not None and marker_directory is not None:
+        raise ValueError('Choose an attribution report or marker objects')
+    if attribution_sha256 and attribution is None:
+        raise ValueError('An attribution digest requires a report')
     if sha256(image).hexdigest() != TARGET_SHA256:
         raise ValueError('Unexpected reference image')
     if not 1 <= minimum <= maximum <= 256:
@@ -108,6 +134,10 @@ def find_candidates(image, build, source_patterns, target_patterns, minimum=8, m
         segments, publics, _, _, fixups = parsed
         native = (native_ranges(by_object[unit.name + '.obj'], publics, segments, fixups, image)
                   if attribution is not None else None)
+        if marker_directory is not None:
+            ordinary = (build / (unit.name + '.obj')).read_bytes()
+            marked = (marker_directory / (unit.name + '.obj')).read_bytes()
+            native = marker_native_ranges(ordinary, marked, segments, publics)
         for segment, item in enumerate(segments):
             if not item or item['cls'] != 'CODE':
                 continue
@@ -165,8 +195,11 @@ def main():
     parser.add_argument('--max', type=int, default=32)
     parser.add_argument('--skip-unsupported', action='store_true',
                         help='Warn and skip objects containing unsupported LIDATA records')
-    parser.add_argument('--attribution', type=Path,
-                        help='Pinned marker report; restrict candidates to measured native bytes')
+    evidence = parser.add_mutually_exclusive_group()
+    evidence.add_argument('--attribution', type=Path,
+                          help='Pinned marker report; restrict candidates to measured native bytes')
+    evidence.add_argument('--marker-directory', type=Path,
+                          help='Separately compiled marker objects named like the ordinary objects')
     parser.add_argument('--attribution-sha256', help='Expected hash for a freshly generated marker report')
     args = parser.parse_args()
     if args.attribution_sha256 and not args.attribution:
@@ -174,7 +207,8 @@ def main():
     rows = find_candidates(args.image.read_bytes(), args.build,
                            args.source or ['runtime/graphics*', 'runtime/*text*', 'runtime/*video*'],
                            args.target or ['src/runtime/graphics_*'], args.min, args.max,
-                           args.skip_unsupported, args.attribution, args.attribution_sha256)
+                           args.skip_unsupported, args.attribution, args.attribution_sha256,
+                           args.marker_directory)
     print(json.dumps(rows, indent=2))
 
 

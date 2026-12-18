@@ -32,6 +32,23 @@ class SearchObjectTests(unittest.TestCase):
         self.assertFalse(search.native_ranges([row], publics, segments, [], b'abcdeg'))
         self.assertFalse(search.native_ranges([dict(row, status='unknown')], publics, segments, [], b'abcdef'))
 
+    def test_marker_ranges_exclude_inline_and_unmeasured_publics(self):
+        segments = [None, {'cls': 'CODE', 'data': b'abcdefghi'}]
+        publics = [(1, 0, 'first_'), (1, 6, 'second_')]
+        with patch('compare_watcom_markers.compare', side_effect=[
+                (6, 2, [(1, 3)]), ValueError('changed')]), self.assertWarns(UserWarning):
+            self.assertEqual(search.marker_native_ranges(b'a', b'b', segments, publics)[1],
+                             [(0, 6, {1, 2})])
+
+    def test_marker_ranges_reject_invalid_extents(self):
+        segments = [None, {'cls': 'CODE', 'data': b'abc'}]
+        with patch('compare_watcom_markers.compare', return_value=(3, 0, [])):
+            with self.assertRaisesRegex(ValueError, 'extent'):
+                search.marker_native_ranges(b'a', b'b', segments, [(1, 1, 'bad_')])
+        with patch('compare_watcom_markers.compare', return_value=(3, 1, [(2, 4)])):
+            with self.assertRaisesRegex(ValueError, 'inline extent'):
+                search.marker_native_ranges(b'a', b'b', segments, [(1, 0, 'bad_')])
+
     def test_unsupported_is_strict_by_default(self):
         with patch.object(Path, 'read_bytes', return_value=b'object'), \
                 patch.object(search, 'parsed_leaf_object', side_effect=ValueError('LIDATA not supported')):
