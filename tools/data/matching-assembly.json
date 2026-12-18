@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 4144,
-  "unique_code_bytes": 52078,
+  "routines": 4145,
+  "unique_code_bytes": 52072,
   "le_pointers": 1641,
   "non_routine_code_spans": [
     {
@@ -42107,18 +42107,6 @@
       "le_pointers": 0
     },
     {
-      "symbol": "configure_other_text_font_suffix_font_services_retained_suffix",
-      "source": "src/runtime/graphics_text_rows.asm",
-      "binary": "graphics_text_rows.bin",
-      "sha256": "c1a2b484de6f8c24c5be7a791107c6f475bb1fd60102106017ac6b0fd3e8b1e0",
-      "bytes": 63,
-      "raw_offset": "0x96948",
-      "loaded_address": "0x71348",
-      "public_entry": "0x71348",
-      "binary_offset": 1297,
-      "le_pointers": 3
-    },
-    {
       "symbol": "set_banked_graphics_mode_mode_dispatch_retained_1",
       "source": "src/runtime/graphics_banked_mode.asm",
       "binary": "graphics_banked_mode.bin",
@@ -47661,6 +47649,30 @@
       "public_entry": "0x4ada6",
       "binary_offset": 481,
       "le_pointers": 60
+    },
+    {
+      "symbol": "configure_other_text_font_suffix_font_services_retained_suffix_render_native_96964_retained_0",
+      "source": "src/runtime/graphics_text_rows.asm",
+      "binary": "graphics_text_rows.bin",
+      "sha256": "b797f93b01a221399c1853f71933273d15b3b25cfe94be6956942d87b7ce42ab",
+      "bytes": 28,
+      "raw_offset": "0x96948",
+      "loaded_address": "0x71348",
+      "public_entry": "0x71348",
+      "binary_offset": 1297,
+      "le_pointers": 2
+    },
+    {
+      "symbol": "configure_other_text_font_suffix_font_services_retained_suffix_render_native_96964_retained_suffix",
+      "source": "src/runtime/graphics_text_rows.asm",
+      "binary": "graphics_text_rows.bin",
+      "sha256": "83738da7cdf50914560f44f487b8805014dbed91aca258355b3c4b96bab24c22",
+      "bytes": 29,
+      "raw_offset": "0x9696a",
+      "loaded_address": "0x7136a",
+      "public_entry": "0x7136a",
+      "binary_offset": 1331,
+      "le_pointers": 1
     },
     {
       "symbol": "execute_graphics_line_kernel_copy_retained_0_render_native_98fbb_retained_suffix_render_native_98fc2_retained_0",

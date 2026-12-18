@@ -320,7 +320,7 @@ configure_other_text_font:
     mov es, [bios_data_selector]
     lea eax, [edx+0x84]
     dec bl
-    and esi, 0x100
+    times 6 db 0 ; C supplies the cursor shape mask.
     mov [es:eax], bl
     lea eax, [edx+0x85]
     add esi, esi

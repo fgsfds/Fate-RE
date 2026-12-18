@@ -35609,6 +35609,7 @@ LEAF_CONTEXT_SHA256['clip_axis_aligned_line_'] = '6f292820eeb1f4db4d55286d37b1f3
 LEAF_CONTEXT_SHA256['set_drawing_action_'] = 'ae18bf4ac47ff5d387d0b2108363740382db72073eca5c4084276ee0e7587df9'
 LEAF_CONTEXT_SHA256['dispatch_device_line_prefix_'] = '955cf730ced91f4e792b38ffcfab09b8d9b56b9645d745aec436167acc3e3fdb'
 RENDER_NATIVE_SLICES = (
+    ('other_font_cursor_mask_', 0x96964, 'configure_other_text_font_', 175, 181, 234, 'stdrows'),
     ('line_byte_load_a_', 626619, 'reconstruct_graphics_line_clip_', 322, 327, 333, 'gfxclip'),
     ('line_byte_load_b_', 626626, 'clip_axis_aligned_line_', 115, 120, 130, 'gfxclip'),
     ('line_byte_load_c_', 626729, 'reconstruct_graphics_line_clip_', 50, 54, 333, 'gfxclip'),

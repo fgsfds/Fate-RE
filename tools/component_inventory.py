@@ -224,6 +224,7 @@ def instructions(row, markers):
             'graphics_reuse_98680_': (),
             'graphics_reuse_99141_': (),
             'text_enabled_entry_': (),
+              'other_font_cursor_mask_': (),
               'line_byte_load_a_': (),
               'line_byte_load_b_': (),
               'line_byte_load_c_': (),
