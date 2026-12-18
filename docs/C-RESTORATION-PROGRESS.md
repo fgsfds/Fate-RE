@@ -526,12 +526,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 339,447 | 81.866% |
+| Compiler-generated instructions | 339,448 | 81.866% |
 | Compiler tables and alignment | 2,607 | 0.629% |
-| Inline assembly in C objects | 18,582 | 4.481% |
+| Inline assembly in C objects | 18,581 | 4.481% |
 | Standalone assembly, tables and alignment | 50,423 | 12.161% |
 | Unattributed code | 3,580 | 0.863% |
-| **Known assembly including inline assembly** | 69,005 | 16.642% |
+| **Known assembly including inline assembly** | 69,004 | 16.642% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.
@@ -1067,3 +1067,5 @@ confirm ten fewer inline bytes across two exact routines.
 [Cursor color masking](../src/runtime/graphics_clip_helpers.c) now masks the low byte in C, transferring two inline bytes to compiler output.
 
 [Cursor scanline scaling](../src/runtime/graphics_clip_helpers.c) now multiplies the row and cell height in C, transferring three inline bytes.
+
+[Cursor scanline indexing](../src/runtime/graphics_clip_helpers.c) now increments the row in C, removing one inline byte.

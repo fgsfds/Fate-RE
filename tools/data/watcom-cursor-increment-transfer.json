@@ -1,0 +1,26 @@
+{
+  "bytes": 155,
+  "symbol": "toggle_graphics_cursor_line_",
+  "previous_inline": 6,
+  "transferred": [
+    111,
+    112
+  ],
+  "inline_bytes": 5,
+  "inline_offsets": [
+    [
+      39,
+      41
+    ],
+    [
+      98,
+      101
+    ]
+  ],
+  "before_source_sha256": "ab53de91ddbefc64fa871ada1053b7fa120d6ea24b6f37996d28b2d335e5cd99",
+  "source_sha256": "d948adf49f6efb368da090bfde589a4463dad63455b1134656ef9226a601b30c",
+  "ordinary_object_sha256": "6241966820f0d7bc35f64d373e04604b1200f551b2de9afedc2432651c66171f",
+  "marker_object_sha256": "a245b16583ffe9106510ebafd92b9c1d6f32fa43cad76f7fa8174f29f45c4d40",
+  "baseline_marker_sha256": "cc1056bac1cf4a1e5ba4cf493731963b629ac933b6fa8dee464bc67d6843a578",
+  "method": "Watcom 10.5 ordinary and marked objects, exact placed comparisons"
+}

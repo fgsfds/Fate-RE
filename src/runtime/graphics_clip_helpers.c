@@ -206,8 +206,6 @@ extern int left_cursor_edge(int column, int width);
 #pragma aux left_cursor_edge = "lea edx,[eax+ebx]" parm [eax] [ebx] value [eax] modify exact [eax edx];
 extern int cursor_right_edge(void);
 #pragma aux cursor_right_edge = value [edx] modify exact [];
-extern int cursor_next_row(int row);
-#pragma aux cursor_next_row = "inc ebx" parm [ebx] value [ebx] modify exact [ebx];
 extern int cursor_height_in_ecx(int height);
 #pragma aux cursor_height_in_ecx = "" parm [ecx] value [ecx] modify exact [];
 extern void draw_cursor_scanline(int y2, int x2, int x1, int y1);
@@ -246,7 +244,7 @@ void toggle_graphics_cursor_line(void)
     height = cell_height_in_di(pixel_height / text_rows);
     x1 = left_cursor_edge((int)text_cursor_column * width, width);
     x2 = cursor_right_edge();
-    y = cursor_row_in_ebx(cursor_next_row(cursor_row_in_ebx(text_cursor_row)) * cursor_height_in_ecx(height));
+    y = cursor_row_in_ebx((cursor_row_in_ebx(text_cursor_row) + 1) * cursor_height_in_ecx(height));
     --x2;
     --y;
     draw_cursor_scanline(y, x2, (short)x1, y);
