@@ -300,9 +300,7 @@ configure_other_text_font:
     loop .fill_character_words
     pop es
     mov eax, [ebp-8]
-    xor ebx, ebx
-    xor ecx, ecx
-    xor edx, edx
+    times 6 db 0 ; C supplies the register sequence.
     and al, 0xf
     video_bios
     mov eax, 0x1103

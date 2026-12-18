@@ -1,5 +1,8 @@
 # Current C restoration status
 
+The video adapter probe now reuses verified C-generated register clearing and
+save/restore sequences, removing 16 standalone assembly bytes.
+
 Ten graphics setup paths now reuse verified compiler-generated immediate loads
 from the existing BIOS and graphics C functions. This removes 50 standalone
 assembly bytes without introducing new inline instructions.
@@ -308,12 +311,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 336,760 | 81.218% |
+| Compiler-generated instructions | 336,776 | 81.221% |
 | Compiler tables and alignment | 2,607 | 0.629% |
 | Inline assembly in C objects | 18,739 | 4.519% |
-| Standalone assembly, tables and alignment | 52,953 | 12.771% |
+| Standalone assembly, tables and alignment | 52,937 | 12.767% |
 | Unattributed code | 3,580 | 0.863% |
-| **Known assembly including inline assembly** | 71,692 | 17.290% |
+| **Known assembly including inline assembly** | 71,676 | 17.286% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.

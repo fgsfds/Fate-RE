@@ -36,7 +36,7 @@ class SearchObjectTests(unittest.TestCase):
         segments = [None, {'cls': 'CODE', 'data': b'abcdefghi'}]
         publics = [(1, 0, 'first_'), (1, 6, 'second_')]
         with patch('compare_watcom_markers.compare', side_effect=[
-                (6, 2, [(1, 3)]), ValueError('changed')]), self.assertWarns(UserWarning):
+                (6, 2, [(1, 3)]), KeyError('unresolved branch')]), self.assertWarns(UserWarning):
             self.assertEqual(search.marker_native_ranges(b'a', b'b', segments, publics)[1],
                              [(0, 6, {1, 2})])
 

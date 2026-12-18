@@ -375,6 +375,30 @@
       "start": 167,
       "end": 172,
       "bytes": 5
+    },
+    {
+      "symbol": "graphics_registers_9690b_",
+      "raw_offset": "0x9690b",
+      "public": "detect_legacy_video_bios_",
+      "start": 5,
+      "end": 11,
+      "bytes": 6
+    },
+    {
+      "symbol": "graphics_registers_984d2_",
+      "raw_offset": "0x984d2",
+      "public": "toggle_graphics_cursor_line_",
+      "start": 0,
+      "end": 5,
+      "bytes": 5
+    },
+    {
+      "symbol": "graphics_registers_98864_",
+      "raw_offset": "0x98864",
+      "public": "toggle_graphics_cursor_line_",
+      "start": 149,
+      "end": 154,
+      "bytes": 5
     }
   ]
 }

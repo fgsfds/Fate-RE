@@ -96,7 +96,7 @@ def marker_native_ranges(ordinary, marked, segments, publics):
             continue
         try:
             size, _, inline = compare(ordinary, marked, symbol)[:3]
-        except ValueError as error:
+        except (ValueError, KeyError) as error:
             warnings.warn(f'Skipping unmeasured public {symbol}: {error}', stacklevel=2)
             continue
         if not 0 <= offset < offset + size <= len(segments[segment]['data']):

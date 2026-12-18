@@ -14,11 +14,7 @@ oak_rom_signature equ 0x1f0b
 trident_rom_signature equ 0x1f0f
 
 probe_video_adapter:
-    push ebx
-    push ecx
-    push edx
-    push esi
-    push edi
+    times 5 db 0 ; C supplies the register sequence.
     push es
     enter 0x20, 0
     cmp word [adapter_override], 0
@@ -371,9 +367,5 @@ probe_video_adapter:
 .done:
     leave
     pop es
-    pop edi
-    pop esi
-    pop edx
-    pop ecx
-    pop ebx
+    times 5 db 0 ; C supplies the register sequence.
     ret

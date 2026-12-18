@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 14575,
-  "unique_code_bytes": 361686,
+  "routines": 14578,
+  "unique_code_bytes": 361702,
   "le_pointers": 20851,
   "non_routine_code_spans": [
     {
@@ -142991,6 +142991,16 @@
       "le_pointers": 0
     },
     {
+      "symbol": "graphics_registers_9690b_",
+      "object": "legbios.obj",
+      "object_sha256": "fec84d8ec622717ca16b8dc15824ff21bf5e42b394e4fe9db5a169e491e1bb14",
+      "sha256": "fc80a260f7f176303cd202125ec26c45424505b0784dcc1e0fadd058a3527b5b",
+      "raw_offset": "0x9690b",
+      "loaded_address": "0x7130b",
+      "bytes": 6,
+      "le_pointers": 0
+    },
+    {
       "symbol": "other_font_bios_services_",
       "object": "stdrows.obj",
       "object_sha256": "1c08d54206010aa107769b077a662edd15c1e41d4d8a7c84ae9336d0057c41fc",
@@ -144321,6 +144331,16 @@
       "le_pointers": 1
     },
     {
+      "symbol": "graphics_registers_984d2_",
+      "object": "gfxclip.obj",
+      "object_sha256": "1f0ba2f689f683b60903af7f28941813ca7976bed3d593ea0ff84b976974f3c7",
+      "sha256": "4c15ca2a74a54d7e042fe9de66ade2a6cb3bde3974f51ba77a74ebffb1804d8b",
+      "raw_offset": "0x984d2",
+      "loaded_address": "0x72ed2",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
       "symbol": "adapter_override_test_",
       "object": "ovrtest.obj",
       "object_sha256": "cb9607ef7120636b8bca8347aa8461037f8ae981b76fe64f938407506dd7aabc",
@@ -144657,6 +144677,16 @@
       "sha256": "173c093d57da014e0a94224d45afe0c3acd2d81942e5370fca1559cbeeece74c",
       "raw_offset": "0x98859",
       "loaded_address": "0x73259",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "graphics_registers_98864_",
+      "object": "gfxclip.obj",
+      "object_sha256": "1f0ba2f689f683b60903af7f28941813ca7976bed3d593ea0ff84b976974f3c7",
+      "sha256": "c6f99b26aee9ef6e1813bef971b2a38361d4b8f56b46ce3812156c4dae6851ba",
+      "raw_offset": "0x98864",
+      "loaded_address": "0x73264",
       "bytes": 5,
       "le_pointers": 0
     },
