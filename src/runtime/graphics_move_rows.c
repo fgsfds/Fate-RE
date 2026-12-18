@@ -1,6 +1,7 @@
 extern void *allocate_row(unsigned);
 #pragma aux allocate_row = "sub esp,eax" "mov eax,esp" parm [eax] value [eax] modify exact [eax];
-extern short measure_row(int);
+/* The row measurement routine returns its full result in EAX. */
+extern int measure_row(int);
 #pragma aux measure_row "bitmap_row_bytes_" modify exact [eax];
 extern unsigned long graphics_stack_limit(void);
 #pragma aux graphics_stack_limit modify exact [eax];
@@ -59,7 +60,7 @@ void move_graphics_rows(int source, int destination, int step, int count,
     int bytes, column, width;
     width = last_column - first_column + 1;
     frame.width = width;
-    bytes = (measure_row((short)frame.width) + 3) & ~3;
+    bytes = (measure_row((short)width) + 3) & ~3;
     if (current_stack_pointer() - graphics_stack_limit() - (short)bytes <= 0x100) {
         graphics_error = -5;
         return;

@@ -136,28 +136,28 @@
     },
     "move_graphics_rows_": {
       "source": "src/runtime/graphics_move_rows.c",
-      "source_sha256": "9f542212d85670b2968354e263d52e8c8a527172412a6fede3ff0fff99717a54",
-      "public_sha256": "4b82d4fe5f2f8a3f15c4f73832c5f13c0af41d4eed8e65e99a7093dba28a5c3d",
+      "source_sha256": "9e6530f532b9ee0812bfff8f281c483cad09faff65e563a81d1bf68ec031d21f",
+      "public_sha256": "9bcbf3b36646b62d3499a9219d834ae59354e4d35a48b26edd28dc55be0e4705",
       "inline_ranges": [
         [
-          38,
-          40
+          34,
+          36
         ],
         [
-          78,
-          82
+          74,
+          78
         ],
         [
-          164,
-          167
+          160,
+          163
         ],
         [
-          197,
-          199
+          193,
+          195
         ],
         [
-          242,
-          244
+          238,
+          240
         ]
       ]
     },
@@ -782,8 +782,8 @@
       "symbol": "graphics_registers_98ff8_",
       "raw_offset": "0x98ff8",
       "public": "move_graphics_rows_",
-      "start": 31,
-      "end": 36,
+      "start": 27,
+      "end": 32,
       "bytes": 5
     },
     {
@@ -2062,8 +2062,8 @@
       "symbol": "native_register_987ab_",
       "raw_offset": "0x987ab",
       "public": "move_graphics_rows_",
-      "start": 49,
-      "end": 52,
+      "start": 45,
+      "end": 48,
       "bytes": 3
     },
     {
@@ -2134,8 +2134,8 @@
       "symbol": "native_register_9693b_",
       "raw_offset": "0x9693b",
       "public": "move_graphics_rows_",
-      "start": 49,
-      "end": 52,
+      "start": 45,
+      "end": 48,
       "bytes": 3
     },
     {

@@ -40,8 +40,8 @@ move_graphics_rows:
     sub eax, [ebp+20]
     inc eax
     mov [ebp-12], eax
-    times 1 db 0 ; C supplies the register operation.
-    call bitmap_row_bytes
+    times 1 db 0 ; C supplies the width conversion.
+    times 5 db 0 ; C supplies the row measurement call.
     add eax, strict dword 3
     and al, 0xfc
     mov esi, eax

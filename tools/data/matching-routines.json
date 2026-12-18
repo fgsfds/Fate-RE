@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 14778,
-  "unique_code_bytes": 362409,
+  "routines": 14779,
+  "unique_code_bytes": 362414,
   "le_pointers": 20908,
   "non_routine_code_spans": [
     {
@@ -141298,6 +141298,16 @@
       "raw_offset": "0x94dab",
       "loaded_address": "0x6f7ab",
       "bytes": 1,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "graphics_move_rows_span_16_",
+      "object": "growmov.obj",
+      "object_sha256": "cfa825816f8d24c937b5e6e35ef685fb79769b0bcfb7325b47b32c56b70c14b8",
+      "sha256": "bbeb67bf3cc1bb8b338837e103b92115a1b149689979d53fe0917b35d1211a3d",
+      "raw_offset": "0x94dac",
+      "loaded_address": "0x6f7ac",
+      "bytes": 5,
       "le_pointers": 0
     },
     {

@@ -34481,23 +34481,23 @@ for _name, _target, _start, _size in (
 # Graphics row mover, with the device callbacks cached in the original frame.
 FUNCTION_ADDRESSES['graphics_stack_limit_'] = 0x71b86
 DATA_OFFSETS.update(_graphics_colors=0x289206, _video_device=0x289212)
-GRAPHICS_MOVE_ROWS_SPANS = ((0, 0, 21), (32, 34, 42), (74, 31, 5), (84, 85, 10), (94, 96, 16), (110, 115, 36), (152, 176, 4), (171, 184, 7), (178, 199, 3), (211, 219, 7), (239, 263, 3), (264, 266, 15), (289, 291, 16))
+GRAPHICS_MOVE_ROWS_SPANS = ((0, 0, 21), (22, 22, 5), (32, 30, 42), (74, 27, 5), (84, 81, 10), (94, 92, 16), (110, 111, 36), (152, 172, 4), (171, 180, 7), (178, 195, 3), (211, 215, 7), (239, 259, 3), (264, 262, 15), (289, 287, 16))
 SMALL_MODEL_DATA_REFERENCES['move_graphics_rows_'] = {
-    65: ('_graphics_error', bytes.fromhex('66c705')),
-    105: ('_video_device', bytes.fromhex('a1')),
-    136: ('_graphics_colors', bytes.fromhex('0fbf1d')),
-    208: ('_pixel_bit_offset', bytes.fromhex('0fbf15')),
-    213: ('_pixel_address', bytes.fromhex('a1')),
-    238: ('_pixel_selector', bytes.fromhex('66a1')),
-    246: ('_pixel_address', bytes.fromhex('8b3d')),
-    256: ('_pixel_bit_offset', bytes.fromhex('0fbf15')),
+    61: ('_graphics_error', bytes.fromhex('66c705')),
+    101: ('_video_device', bytes.fromhex('a1')),
+    132: ('_graphics_colors', bytes.fromhex('0fbf1d')),
+    204: ('_pixel_bit_offset', bytes.fromhex('0fbf15')),
+    209: ('_pixel_address', bytes.fromhex('a1')),
+    234: ('_pixel_selector', bytes.fromhex('66a1')),
+    242: ('_pixel_address', bytes.fromhex('8b3d')),
+    252: ('_pixel_bit_offset', bytes.fromhex('0fbf15')),
 }
-LEAF_CONTEXT_SHA256['move_graphics_rows_'] = '4b82d4fe5f2f8a3f15c4f73832c5f13c0af41d4eed8e65e99a7093dba28a5c3d'
+LEAF_CONTEXT_SHA256['move_graphics_rows_'] = '9bcbf3b36646b62d3499a9219d834ae59354e4d35a48b26edd28dc55be0e4705'
 for _target, _compiler, _length in GRAPHICS_MOVE_ROWS_SPANS:
     _symbol = f'graphics_move_rows_span_{_target:x}_'
     LEAVES[_symbol] = (0x94d96 + _target, _length)
     LEAF_CODE_SLICES[_symbol] = ('move_graphics_rows_', _compiler,
-                                 _compiler + _length, 307)
+                                 _compiler + _length, 303)
 
 # Symbolic bitmap operation selectors. The original SS prefixes remain in NASM.
 DATA_OFFSETS.update(_masked_byte_op=0x199ac, _byte_run_op=0x199b0)
@@ -34653,15 +34653,15 @@ for _index, _target in enumerate(GRAPHICS_BIOS_SETUP_SPANS):
 
 # Reuse the row mover's pixel-state loads at their other exact placements.
 GRAPHICS_MOVE_LOAD_SPANS = (
-    (0x6f84b, 0xcd, 7, '_pixel_bit_offset'),
-    (0x6f861, 0xd4, 5, '_pixel_address'),
-    (0x6f888, 0xcd, 7, '_pixel_bit_offset'),
-    (0x6f898, 0xf4, 6, '_pixel_address'),
+    (0x6f84b, 0xc9, 7, '_pixel_bit_offset'),
+    (0x6f861, 0xd0, 5, '_pixel_address'),
+    (0x6f888, 0xc9, 7, '_pixel_bit_offset'),
+    (0x6f898, 0xf0, 6, '_pixel_address'),
 )
 for _index, (_target, _start, _size, _data_name) in enumerate(GRAPHICS_MOVE_LOAD_SPANS):
     _symbol = f'graphics_move_load_{_index}_'
     LEAVES[_symbol] = (_target + 0x25600, _size)
-    LEAF_CODE_SLICES[_symbol] = ('move_graphics_rows_', _start, _start + _size, 307)
+    LEAF_CODE_SLICES[_symbol] = ('move_graphics_rows_', _start, _start + _size, 303)
 
 # Adapter override test and load. The fallback enters the original BIOS probe.
 DATA_OFFSETS['_video_adapter_override'] = 0x289236
@@ -35639,7 +35639,7 @@ RENDER_NATIVE_SLICES = (
     ('native_register_8dd0f_', 0x8dd0f, 'get_fill_pattern_', 12, 17, 42, 'gfxfill'),
     ('native_register_8f3b0_', 0x8f3b0, 'scale_graphics_byte_eax_', 0, 3, 4, 'spanoffs'),
     ('native_register_9029f_', 0x9029f, 'draw_clipped_patterned_line_', 39, 42, 176, 'gclipwr'),
-    ('native_register_987ab_', 0x987ab, 'move_graphics_rows_', 49, 52, 307, 'growmov'),
+    ('native_register_987ab_', 0x987ab, 'move_graphics_rows_', 45, 48, 303, 'growmov'),
     ('native_register_987ff_', 0x987ff, 'draw_clipped_patterned_line_', 39, 42, 176, 'gclipwr'),
     ('native_register_98826_', 0x98826, 'set_vbe_mode_retry_', 17, 21, 83, 'vberet'),
     ('native_register_97294_', 0x97294, 'draw_clipped_patterned_line_', 50, 54, 176, 'gclipwr'),
@@ -35648,7 +35648,7 @@ RENDER_NATIVE_SLICES = (
     ('native_register_95da2_', 0x95da2, 'draw_clipped_patterned_line_', 39, 42, 176, 'gclipwr'),
     ('native_register_95dcb_', 0x95dcb, 'set_vbe_mode_retry_', 17, 21, 83, 'vberet'),
     ('native_register_9500d_', 0x9500d, 'toggle_graphics_cursor_line_', 108, 111, 155, 'gfxclip'),
-    ('native_register_9693b_', 0x9693b, 'move_graphics_rows_', 49, 52, 307, 'growmov'),
+    ('native_register_9693b_', 0x9693b, 'move_graphics_rows_', 45, 48, 303, 'growmov'),
     ('graphics_register_986ae_', 0x986ae, 'sign_extend_word_eax_', 0, 1, 2, "gfxregs"),
     ('graphics_register_98860_', 0x98860, 'clear_register_eax_', 0, 2, 3, "gfxregs"),
     ('graphics_register_95790_', 0x95790, 'zero_extend_word_eax_', 0, 3, 4, "gfxregs"),
@@ -35802,7 +35802,7 @@ RENDER_NATIVE_SLICES = (
     ('bank_state_98057_', 0x98057, 'select_crtc_bank_', 20, 25, 58, 'crtcsel'),
     ('controller_bank_compare_', 0x97f13, 'select_crtc_bank_', 2, 8, 58, 'crtcsel'),
     ('controller_bank_store_', 0x97f1c, 'select_crtc_bank_', 20, 25, 58, 'crtcsel'),
-    ('graphics_registers_98ff8_', 0x98ff8, 'move_graphics_rows_', 31, 36, 307, 'growmov'),
+    ('graphics_registers_98ff8_', 0x98ff8, 'move_graphics_rows_', 27, 32, 303, 'growmov'),
     ('graphics_registers_98813_', 0x98813, 'detect_legacy_video_bios_', 5, 9, 64, 'legbios'),
     ('graphics_registers_9690b_', 0x9690b, 'detect_legacy_video_bios_', 5, 11, 64, 'legbios'),
     ('graphics_registers_984d2_', 0x984d2, 'toggle_graphics_cursor_line_', 0, 5, 155, 'gfxclip'),

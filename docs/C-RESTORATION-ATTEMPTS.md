@@ -1,5 +1,9 @@
 # Unresolved C restoration attempts
 
+## Graphics row measurement
+
+The original caller consumes the full EAX result of the row measurement routine. A short return declaration added an extra sign extension. The full-register declaration matches the original call and preserves the linked image. Directly repeating the width expression produced a longer caller.
+
 ## Banked cursor instruction encodings
 
 A 48-case Watcom probe varied expression form and optimization for the remaining 16-bit increment and 1024-byte advance. No variant emitted the required first instruction. The original encodings remain in place.
