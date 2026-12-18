@@ -1,0 +1,34 @@
+{
+  "symbol": "detect_mono_adapter_",
+  "bytes": 129,
+  "previous_inline": 16,
+  "transferred": [
+    74,
+    76
+  ],
+  "inline_bytes": 14,
+  "inline_offsets": [
+    [
+      27,
+      30
+    ],
+    [
+      34,
+      39
+    ],
+    [
+      46,
+      49
+    ],
+    [
+      69,
+      72
+    ]
+  ],
+  "before_source_sha256": "6e3945755ba54ea8fc7f432e3811f9e4644307a6bf11acdee79e78e3e0a2f250",
+  "source_sha256": "4264b7b149cc246a4eaff4940e2a914c9e2da35b665115d94c12e6f196aa15ef",
+  "ordinary_object_sha256": "24a0dba473ff4d5ac760540a5804e1866011463390a7d0f5232cd569f5366a19",
+  "marker_object_sha256": "2fcf30687df12f4f3b65559717b2f66f37e905e8a7f980c3c444f5415fc83ac1",
+  "baseline_marker_sha256": "d2ff58688f86a65285ebad7af44bd07a8322be30d48e0682934c765b52c6e93a",
+  "method": "Watcom 10.5 ordinary and marked objects, exact placed comparisons"
+}

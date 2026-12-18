@@ -4,9 +4,9 @@
   "report_sha256": "0c3e3bda5f3dd4e0c3e869565ab9adc277b9871277cecd40e2b5dbe38b10542d",
   "method": "Watcom 10.5 marker comparison with a distinct-end retry. Reviewed byte-identical transfers cover format conversion, rendering spans and DAC register setup. Unresolved routines remain unattributed.",
   "code_bytes": 414639,
-  "compiler_instructions": 338582,
+  "compiler_instructions": 338584,
   "compiler_tables_and_alignment": 2607,
-  "inline_assembly": 18579,
+  "inline_assembly": 18577,
   "standalone_assembly": 51291,
   "unattributed": 3580,
   "measured_routines": 14656,
@@ -178,6 +178,11 @@
       "source": "src/runtime/graphics_clip_helpers.c",
       "evidence": "tools/data/watcom-cursor-color-high-transfer.json",
       "sha256": "104fbbf77bd6c0027811ffbe374670b260f1adf7209738a7d10f8ff41c612b21"
+    },
+    {
+      "source": "src/runtime/graphics_mono_detection.c",
+      "evidence": "tools/data/watcom-mono-feature-high-transfer.json",
+      "sha256": "1cb6ca92bb800be99e453ba54943503985546109f4e610fcafcff4731b37675b"
     }
   ],
   "standalone_transfers": [

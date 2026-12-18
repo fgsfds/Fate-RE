@@ -10,8 +10,8 @@ extern short sample_in_bx(short sample);
 #pragma aux sample_in_bx = "" parm [bx] value [bx] modify exact [];
 extern short result_in_dx(short result);
 #pragma aux result_in_dx = "" parm [dx] value [dx] modify exact [];
-extern short classify_hercules_status(unsigned char status);
-#pragma aux classify_hercules_status = "xor ah,ah" parm [al] value [ax] modify exact [ah];
+extern short classify_hercules_status(unsigned short status);
+#pragma aux classify_hercules_status = "" parm [ax] value [ax] modify exact [];
 
 short detect_mono_adapter(void)
 {
@@ -28,7 +28,13 @@ short detect_mono_adapter(void)
         status = read_mono_status(0x3ba);
         if ((status & 0x80) == initial)
             continue;
-        features = classify_hercules_status(read_mono_status(0x3ba) & 0x70);
+        {
+            union { unsigned short word; unsigned char byte[2]; } status_word;
+            status_word.word = read_mono_status(0x3ba);
+            status_word.byte[0] &= 0x70;
+            status_word.byte[1] = 0;
+            features = classify_hercules_status(status_word.word);
+        }
         if (!features) {
             type = 13;
             goto done;
