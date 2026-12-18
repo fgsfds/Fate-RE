@@ -1,12 +1,12 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "build_inventory_sha256": "1a909dd07a19e1a3d0ef2369c38cb4fbc4c779668e15041fe4b1129108567ffd",
+  "build_inventory_sha256": "c8b522da18f67a7f4a2e37dade66e40f7913b836aaa0c75cb3234a6cb5eebf92",
   "report_sha256": "0c3e3bda5f3dd4e0c3e869565ab9adc277b9871277cecd40e2b5dbe38b10542d",
   "method": "Watcom 10.5 marker comparison with a distinct-end retry. Reviewed byte-identical transfers cover format conversion, rendering spans and DAC register setup. Unresolved routines remain unattributed.",
   "code_bytes": 414639,
-  "compiler_instructions": 336566,
+  "compiler_instructions": 336575,
   "compiler_tables_and_alignment": 2607,
-  "inline_assembly": 18714,
+  "inline_assembly": 18705,
   "standalone_assembly": 53172,
   "unattributed": 3580,
   "measured_routines": 14452,
@@ -28,6 +28,16 @@
       "source": "src/runtime/graphics_mono_detection.c",
       "evidence": "tools/data/watcom-mono-mask-transfer.json",
       "sha256": "9d5ce78305e411b51de633d3bb07d65fb0a1e2fe7418d9d530987bd8d4ad9fff"
+    },
+    {
+      "source": "src/runtime/graphics_clip_helpers.c",
+      "evidence": "tools/data/watcom-clip-absolute-transfer.json",
+      "sha256": "52520269eb34371c79a6bacab21b827e927db4e2cbac5f0b442ec0ac2bb6b86a"
+    },
+    {
+      "source": "src/runtime/graphics_clip_helpers.c",
+      "evidence": "tools/data/watcom-clip-register-transfer.json",
+      "sha256": "058f0efcbc9b28ea8aa888ba53f99e0b7d47326a7d61be6c4c988779a1276ee9"
     }
   ]
 }

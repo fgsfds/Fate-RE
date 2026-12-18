@@ -13,6 +13,7 @@ ATTR_START = '<!-- code-attribution:start -->'
 ATTR_END = '<!-- code-attribution:end -->'
 def read_attribution_audit():
     audit = json.loads((ROOT / 'tools/data/watcom-attribution-audit.json').read_text(encoding='utf-8'))
+    source_heads = {}
     for entry in audit.get('additional_transfers', []):
         evidence = (ROOT / entry['evidence']).read_bytes()
         if sha256(evidence).hexdigest() != entry['sha256']:
@@ -22,9 +23,13 @@ def read_attribution_audit():
         if (not 0 <= start < end <= transfer['bytes']
                 or transfer['previous_inline'] - (end - start) != transfer['inline_bytes']
                 or sum(b - a for a, b in transfer['inline_offsets']) != transfer['inline_bytes']
-                or sha256((ROOT / entry['source']).read_bytes()).hexdigest()
-                != transfer['source_sha256']):
+                or (entry['source'] in source_heads and transfer['before_source_sha256']
+                    != source_heads[entry['source']])):
             raise ValueError('Invalid additional transfer evidence')
+        source_heads[entry['source']] = transfer['source_sha256']
+    for source, digest in source_heads.items():
+        if sha256((ROOT / source).read_bytes()).hexdigest() != digest:
+            raise ValueError('Additional transfer source digest differs')
     if 'dac_transfer_sha256' in audit:
         evidence = (ROOT / 'tools/data/watcom-dac-transfer.json').read_bytes()
         if sha256(evidence).hexdigest() != audit['dac_transfer_sha256']:

@@ -13,3 +13,5 @@ tools/data/watcom-text-service-transfer.json text eol=lf
 tools/data/watcom-text-or-transfer.json text eol=lf
 tools/data/watcom-dpmi-zero-transfer.json text eol=lf
 tools/data/watcom-mono-mask-transfer.json text eol=lf
+tools/data/watcom-clip-absolute-transfer.json text eol=lf
+tools/data/watcom-clip-register-transfer.json text eol=lf

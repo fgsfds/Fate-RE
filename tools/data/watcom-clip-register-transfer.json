@@ -1,0 +1,30 @@
+{
+  "symbol": "intersect_clip_edge_",
+  "bytes": 104,
+  "previous_inline": 21,
+  "transferred": [
+    30,
+    34
+  ],
+  "inline_bytes": 17,
+  "inline_offsets": [
+    [
+      6,
+      10
+    ],
+    [
+      13,
+      21
+    ],
+    [
+      77,
+      82
+    ]
+  ],
+  "before_sha256": "16f42757ad6c2cbaa157076bcfecb6e928dccb9102647988fb32e920c9588edf",
+  "after_sha256": "091c57f19bde9c04557c85203f6194468734de0e13b6e44168994ce36296b036",
+  "marker_sha256": "f90f07115fde41f43c5022090343ffaafa846b6e47b44af8dc7b5ad957d33447",
+  "before_source_sha256": "17bb4d1a24721e8ea960331e1f1d98654a6a9422dcd544ee2b098bdfc38bc722",
+  "source_sha256": "d6b0a05b784887f5082fd8b6ccfbcee9ad7ba9282d0a7149825b23ed2aaa38a3",
+  "after_marker_sha256": "e930e40ae0467c4860081bd2c6ae5f9016a70207b9ecd34fd2ea1fe2d4ae392c"
+}
