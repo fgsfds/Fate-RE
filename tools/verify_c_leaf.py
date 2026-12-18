@@ -36078,3 +36078,10 @@ for _kind, _raws, _public, _start, _size in (
         _symbol = f'presentation_copy_{_kind}_{_i}_'
         LEAVES[_symbol] = (_raw, 3)
         LEAF_CODE_SLICES[_symbol] = (_public, _start, _start + 3, _size)
+
+# Presentation queue entries have a 36-byte stride.
+LEAF_CONTEXT_FIXUPS['presentation_queue_offset_'] = {}
+for _i, (_raw, _size) in enumerate(((0x70b55, 10), (0x70f65, 10), (0x71011, 10), (0x71034, 7))):
+    _symbol = f'presentation_queue_offset_{_i}_'
+    LEAVES[_symbol] = (_raw, _size)
+    LEAF_CODE_SLICES[_symbol] = ('presentation_queue_offset_', 0, _size, 11)

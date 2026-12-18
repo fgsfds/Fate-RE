@@ -112,10 +112,7 @@ nextpage:
     jmp near .branch_4b5f4
 
 .branch_4b555:
-    mov eax, ebp
-    shl eax, byte 0x3
-    add eax, ebp
-    shl eax, byte 0x2
+    times 10 db 0 ; C-owned presentation queue offset
     mov dl, [eax + frame_state_191763]
     and dl, 0x80
     and edx, strict dword 0xff
@@ -447,10 +444,7 @@ nextpage:
     jmp near .branch_4b9f7
 
 .branch_4b965:
-    mov eax, ebp
-    shl eax, byte 0x3
-    add eax, ebp
-    shl eax, byte 0x2
+    times 10 db 0 ; C-owned presentation queue offset
     mov dl, [eax + frame_state_191763]
     and dl, 0x80
     and edx, strict dword 0xff
@@ -496,10 +490,7 @@ nextpage:
     jmp short .branch_4ba66
 
 .branch_4ba11:
-    mov eax, ebp
-    shl eax, byte 0x3
-    add eax, ebp
-    shl eax, byte 0x2
+    times 10 db 0 ; C-owned presentation queue offset
     mov dl, [eax + frame_state_191763]
     and dl, 0x7f
     and edx, strict dword 0xff
@@ -508,9 +499,7 @@ nextpage:
     dec byte [eax + frame_state_191763]
 
 .branch_4ba34:
-    mov eax, ebp
-    shl eax, byte 0x3
-    add eax, ebp
+    times 7 db 0 ; C-owned presentation queue offset
     mov al, [nosplit eax*4 + frame_state_191763]
     and al, 0x7f
     and eax, strict dword 0xff

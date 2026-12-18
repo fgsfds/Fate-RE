@@ -1267,3 +1267,4 @@ engine/nextpage_planar_step planstep
 engine/nextpage_planar_pairs nppairs
 engine/presentation_row_offsets prowcopy
 engine/presentation_copy_parts pcpyprt
+engine/presentation_queue_offset pqoffset

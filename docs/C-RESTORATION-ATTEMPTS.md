@@ -1,5 +1,9 @@
 # Unresolved C restoration attempts
 
+## Presentation queue offsets
+
+The shift-and-add expression reproduced the original register sequence with the size-oriented default optimization. Other optimization settings produced multiplication or address arithmetic variants.
+
 ## Presentation copy counts
 
 The compiler emits the low-bit test and logical dword shift. The selected instructions retain the flags consumed by the existing branches. Watcom memcpy intrinsics generated a different repeat prefix and were not adopted.

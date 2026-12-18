@@ -8150,6 +8150,16 @@ for _raw in (432436, 432512, 432604, 432697, 432811, 432883, 433155, 433304, 432
 for _symbol, _slices in _copy_parts.items():
     _split_assembly_c_slices(_symbol, tuple(sorted(_slices)), 'copy_parts')
 
+
+_queue_offsets = {}
+for _raw, _size in ((0x70b55, 10), (0x70f65, 10), (0x71011, 10), (0x71034, 7)):
+    _address = _raw - 0x25600
+    _row = next(row for row in ROUTINES if row[3] <= _address and _address + _size <= row[3] + row[4])
+    _queue_offsets.setdefault(_row[0], []).append((_address - _row[3], _address + _size - _row[3]))
+    SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
+for _symbol, _slices in _queue_offsets.items():
+    _split_assembly_c_slices(_symbol, tuple(sorted(_slices)), 'queue_offset')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

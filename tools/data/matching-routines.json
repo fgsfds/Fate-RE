@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 14997,
-  "unique_code_bytes": 363441,
+  "routines": 15001,
+  "unique_code_bytes": 363478,
   "le_pointers": 20930,
   "non_routine_code_spans": [
     {
@@ -90351,6 +90351,16 @@
       "le_pointers": 0
     },
     {
+      "symbol": "presentation_queue_offset_0_",
+      "object": "pqoffset.obj",
+      "object_sha256": "a8e9de1c464a6d234d049d94664d44583c0d93281526a6b0ac570ce73e73de8b",
+      "sha256": "23bcf5071583227de8d59c80558190e905d1041f95479c41308e63e3064a18ad",
+      "raw_offset": "0x70b55",
+      "loaded_address": "0x4b555",
+      "bytes": 10,
+      "le_pointers": 0
+    },
+    {
       "symbol": "nextpage_planar_width_0_",
       "object": "planpair.obj",
       "object_sha256": "7385c76693738bc74f9a9b629889d1cbcff6ca066905d91459b3db78f6d89788",
@@ -91238,6 +91248,36 @@
       "raw_offset": "0x70e98",
       "loaded_address": "0x4b898",
       "bytes": 8,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "presentation_queue_offset_1_",
+      "object": "pqoffset.obj",
+      "object_sha256": "a8e9de1c464a6d234d049d94664d44583c0d93281526a6b0ac570ce73e73de8b",
+      "sha256": "23bcf5071583227de8d59c80558190e905d1041f95479c41308e63e3064a18ad",
+      "raw_offset": "0x70f65",
+      "loaded_address": "0x4b965",
+      "bytes": 10,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "presentation_queue_offset_2_",
+      "object": "pqoffset.obj",
+      "object_sha256": "a8e9de1c464a6d234d049d94664d44583c0d93281526a6b0ac570ce73e73de8b",
+      "sha256": "23bcf5071583227de8d59c80558190e905d1041f95479c41308e63e3064a18ad",
+      "raw_offset": "0x71011",
+      "loaded_address": "0x4ba11",
+      "bytes": 10,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "presentation_queue_offset_3_",
+      "object": "pqoffset.obj",
+      "object_sha256": "a8e9de1c464a6d234d049d94664d44583c0d93281526a6b0ac570ce73e73de8b",
+      "sha256": "f885d288610adf10092172618f4effe2a0d5fb686ab4c1ce2a4e85afd4252c2d",
+      "raw_offset": "0x71034",
+      "loaded_address": "0x4ba34",
+      "bytes": 7,
       "le_pointers": 0
     },
     {
