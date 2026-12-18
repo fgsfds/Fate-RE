@@ -8789,6 +8789,11 @@ for _i in range(5):
 for _i in range(2):
     OBJECT_NAMES[f'capture_read_pixel_{_i}_'] = 'capread'
 
+
+for _i in range(4):
+    OBJECT_NAMES[f'nextpage_planar_width_{_i}_'] = 'planpair'
+    OBJECT_NAMES[f'nextpage_planar_count_{_i}_'] = 'planpair'
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

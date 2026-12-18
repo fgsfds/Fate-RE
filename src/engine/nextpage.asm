@@ -217,10 +217,9 @@ nextpage:
     mov eax, 0x1
     mov edi, [esp]
     out dx, al
-    mov ecx, [xdim]
+    times 6 db 0 ; C-owned planar width load
     mov esi, [esp + 0x4]
-    sar ecx, byte 0x3
-    shr ecx, 1
+    times 5 db 0 ; C-owned planar pair count
     jnc short .branch_4b6e6
     mov al, [esi + 0x8]
     mov ah, [esi + 0xc]
@@ -258,10 +257,9 @@ nextpage:
     mov esi, [esp + 0x4]
     mov edi, [esp]
     out dx, al
-    mov ecx, [xdim]
+    times 6 db 0 ; C-owned planar width load
     inc esi
-    sar ecx, byte 0x3
-    shr ecx, 1
+    times 5 db 0 ; C-owned planar pair count
     jnc short .branch_4b747
     mov al, [esi + 0x8]
     mov ah, [esi + 0xc]
@@ -299,10 +297,9 @@ nextpage:
     mov esi, [esp + 0x4]
     mov edi, [esp]
     out dx, al
-    mov ecx, [xdim]
+    times 6 db 0 ; C-owned planar width load
     add esi, 0x2
-    sar ecx, byte 0x3
-    shr ecx, 1
+    times 5 db 0 ; C-owned planar pair count
     jnc short .branch_4b7aa
     mov al, [esi + 0x8]
     mov ah, [esi + 0xc]
@@ -340,10 +337,9 @@ nextpage:
     mov esi, [esp + 0x4]
     mov edi, [esp]
     out dx, al
-    mov ecx, [xdim]
+    times 6 db 0 ; C-owned planar width load
     add esi, 0x3
-    sar ecx, byte 0x3
-    shr ecx, 1
+    times 5 db 0 ; C-owned planar pair count
     jnc short .branch_4b80d
     mov al, [esi + 0x8]
     mov ah, [esi + 0xc]

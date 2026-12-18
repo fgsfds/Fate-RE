@@ -1,5 +1,9 @@
 # Unresolved C restoration attempts
 
+## Planar page width calculation
+
+Watcom generated the signed shift followed by the unsigned shift. The four placements retain intervening register updates and the carry-dependent branches.
+
 ## Planar capture reads
 
 A direct return generated a tail jump. Returning the eight-bit capture color retained the original call sequence. Both placements use the verified call prefix.

@@ -1,0 +1,17 @@
+{
+  "symbol": "nextpage_planar_count_2_",
+  "raw_offset": 462219,
+  "bytes": 5,
+  "inline_bytes": 0,
+  "compiler_bytes": 5,
+  "inline_offsets": [],
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "source_sha256": "fe80f91aa55ea39fbbb59432287657738d8f98aa72f69835216688a5aa235984",
+  "object_sha256": "7385c76693738bc74f9a9b629889d1cbcff6ca066905d91459b3db78f6d89788",
+  "compiler_public": "nextpage_planar_pair_count_",
+  "compiler_slice": [
+    6,
+    11
+  ],
+  "compiler_public_bytes": 12
+}

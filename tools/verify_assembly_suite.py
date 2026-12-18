@@ -8042,6 +8042,25 @@ for _raw in (0x71bde, 0x71c43):
 for _symbol, _slices in _pixel_reads.items():
     _split_assembly_c_slices(_symbol, tuple(sorted(_slices)), 'pixel_read')
 
+
+# Planar page width loads and shifts have intervening register updates.
+_planar_counts = {}
+for _raw, _size, _reloc in (
+        (0x70cbd, 6, True), (0x70cc7, 5, False),
+        (0x70d21, 6, True), (0x70d28, 5, False),
+        (0x70d82, 6, True), (0x70d8b, 5, False),
+        (0x70de5, 6, True), (0x70dee, 5, False)):
+    _address = _raw - 0x25600
+    _row = next(row for row in ROUTINES if row[3] <= _address and _address + _size <= row[3] + row[4])
+    _start = _address - _row[3]
+    _entry = _planar_counts.setdefault(_row[0], ([], {}))
+    _entry[0].append((_start, _start + _size))
+    if _reloc:
+        _entry[1][_start + 2] = 0x307e90
+    SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
+for _symbol, (_slices, _relocs) in _planar_counts.items():
+    _split_assembly_c_slices(_symbol, tuple(sorted(_slices)), 'planar_count', _relocs)
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

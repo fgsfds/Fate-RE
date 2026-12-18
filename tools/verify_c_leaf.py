@@ -35991,3 +35991,14 @@ for _i, _raw in enumerate((0x71bde, 0x71c43)):
     LEAVES[_symbol] = (_raw, 9)
     LEAF_CODE_SLICES[_symbol] = ('capture_read_pixel_', 0, 9, 15)
 FUNCTION_ADDRESSES['readpixel16_'] = 0x4c293
+
+# Planar page presentation loads and scales the display width.
+LEAF_CONTEXT_FIXUPS['nextpage_planar_pair_count_'] = {2: ('_xdim', False)}
+for _i, _raw in enumerate((0x70cbd, 0x70d21, 0x70d82, 0x70de5)):
+    _symbol = f'nextpage_planar_width_{_i}_'
+    LEAVES[_symbol] = (_raw, 6)
+    LEAF_CODE_SLICES[_symbol] = ('nextpage_planar_pair_count_', 0, 6, 12)
+    _symbol = f'nextpage_planar_count_{_i}_'
+    _shift = (0x70cc7, 0x70d28, 0x70d8b, 0x70dee)[_i]
+    LEAVES[_symbol] = (_shift, 5)
+    LEAF_CODE_SLICES[_symbol] = ('nextpage_planar_pair_count_', 6, 11, 12)
