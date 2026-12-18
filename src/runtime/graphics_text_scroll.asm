@@ -37,7 +37,7 @@ scroll_text_window:
     mov dx, [text_window_bottom]
     sub dx, [text_window_top]
     inc edx
-    test si, si
+    times 3 db 0 ; C supplies the scroll count test.
     je short .clear_text
     cmp ax, strict word 2
     jne short .move_text_up
@@ -119,7 +119,7 @@ scroll_text_window:
     sub edx, [ebp-8]
     mov [ebp-4], eax
     inc edx
-    test si, si
+    times 3 db 0 ; C supplies the scroll count test.
     je short .clear_graphics
     cmp di, 2
     jne short .move_graphics_up

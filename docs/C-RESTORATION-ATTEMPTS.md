@@ -1,5 +1,9 @@
 # Unresolved C restoration attempts
 
+## Scroll window frame experiment
+
+A separate C variant kept direction and count in registers and delayed the direction test. Watcom 10.5 emitted 445 bytes, compared with 421 for the existing draft. It used a different stack frame and yielded no additional verified spans. The variant was discarded.
+
 ## Runtime fragment searches
 
 The DOS seek high-word load and filename space loop already have C owners. Duplicate claims were rejected. A search of runtime objects also found graphics mask matches supplied by inline instructions. These do not reduce total assembly. The signed line argument load was independently verified as compiler-generated C.
