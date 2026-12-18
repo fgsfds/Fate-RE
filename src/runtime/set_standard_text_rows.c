@@ -352,14 +352,12 @@ extern void update_primary_display(unsigned char code);
 #pragma aux update_primary_display = "mov dl,al" parm [al] modify exact [edx];
 extern void update_secondary_display(unsigned char code);
 #pragma aux update_secondary_display = "mov dh,al" parm [al] modify exact [edx];
-extern void set_ega_primary(void);
-#pragma aux set_ega_primary = "mov dl,3" modify exact [edx];
-extern void set_secondary_vga(void);
-#pragma aux set_secondary_vga = "mov dh,9" modify exact [edx];
+extern void set_ega_primary(unsigned char code);
+#pragma aux set_ega_primary = "" parm [dl] modify exact [edx];
+extern void set_secondary_vga(unsigned char code);
+#pragma aux set_secondary_vga = "" parm [dh] modify exact [edx];
 extern void set_primary_vga(void);
 #pragma aux set_primary_vga = "add dl,9" modify exact [edx];
-extern short combined_display_codes(void);
-#pragma aux combined_display_codes = "movzx ax,dh" "shl eax,8" "movzx dx,dl" "add eax,edx" value [ax] modify exact [eax edx];
 extern unsigned char read_ega_display_flags(unsigned char __far *address);
 #pragma aux read_ega_display_flags = "mov al,byte ptr es:[eax]" "and al,0fh" parm [es eax] value [al] modify exact [eax es];
 
@@ -387,16 +385,16 @@ short detect_display_adapters(void)
         if (read_ega_display_flags(equipment) == 3)
             use_ega_secondary_code();
         if (ega_display_code() == 9)
-            set_ega_primary();
+            set_ega_primary(3);
     }
     if (primary_display() == 7 || primary_display() == 8) {
         if (probe_video_adapter())
             set_primary_vga();
     } else if (secondary_display() == 7 || secondary_display() == 8) {
         if (probe_video_adapter())
-            set_secondary_vga();
+            set_secondary_vga(9);
     }
-    return combined_display_codes();
+    return (short)(primary_display() + ((unsigned short)secondary_display() << 8));
 
 fallback:
     return detect_legacy_display_adapters();
