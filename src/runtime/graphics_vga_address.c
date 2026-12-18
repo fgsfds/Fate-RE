@@ -248,7 +248,12 @@ void address_cga_mono_pixel(short x, short y, short color)
     if (scanline & 1)
         offset = cga_odd_row(offset + 0x2000);
     address = offset_to_eax(offset);
-    bit = bit_in_cx(low_three_bits(saved_x_from_cx()));
+    {
+        union { unsigned short word; unsigned char byte[2]; } coordinate;
+        coordinate.word = saved_x_from_cx();
+        coordinate.byte[0] &= 7;
+        bit = bit_in_cx(coordinate.word);
+    }
     selector = load_selector_in_dx(current_buffer_selector);
     pixel_bit_offset = bit;
     address = bank_address_in_eax(address + current_buffer_offset);
