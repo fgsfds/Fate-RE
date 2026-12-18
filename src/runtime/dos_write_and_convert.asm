@@ -100,11 +100,9 @@ write_:
     and al, 0xfc
     xor esi, esi
     sub esp, eax
-    mov dword [ebp - 4], edx
-    mov dword [ebp - 0x14], edx
-    mov eax, dword [ebp - 0x20]
+    times 9 db 0 ; C-owned text-write frame slots
     mov dword [ebp - 8], esp
-    mov dword [ebp - 0xc], eax
+    times 3 db 0 ; C-owned source pointer slot
 
 .check_source_end:
     mov eax, dword [ebp - 4]
@@ -113,7 +111,7 @@ write_:
     mov eax, dword [ebp - 0xc]
     cmp byte [eax], 0xa
     jne short .copy_source_byte
-    mov eax, dword [ebp - 8]
+    times 3 db 0 ; C-owned carriage-return buffer load
     mov byte [esi + eax], 0xd
     inc esi
     cmp esi, edi

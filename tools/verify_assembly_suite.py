@@ -8290,6 +8290,22 @@ _start = _address - _row[3]
 SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
 _split_assembly_c_slices(_row[0], ((_start, _start + 12),), 'write_copy_prepare')
 
+# Insert a carriage return in the text output buffer.
+for _raw, _size in ((0x88195, 3),):
+    _address = _raw - 0x25600
+    _row = next(row for row in ROUTINES if row[3] <= _address and _address + _size <= row[3] + row[4])
+    _start = _address - _row[3]
+    SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
+    _split_assembly_c_slices(_row[0], ((_start, _start + _size),), 'write_insert_cr_' + format(_raw, 'x'))
+
+# DOS text-write frame slot initialization.
+for _raw, _size in ((0x88172, 6), (0x88178, 3), (0x8817e, 3)):
+    _address = _raw - 0x25600
+    _row = next(row for row in ROUTINES if row[3] <= _address and _address + _size <= row[3] + row[4])
+    _start = _address - _row[3]
+    SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
+    _split_assembly_c_slices(_row[0], ((_start, _start + _size),), 'write_slots_' + format(_raw, 'x'))
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

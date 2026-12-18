@@ -33824,6 +33824,17 @@ LEAF_CODE_SLICES['prepare_write_cr_chunk_'] = ('prepare_write_chunk_', 0, 7, 7)
 
 LEAVES['prepare_write_copy_'] = (0x881dd, 12)
 
+LEAVES['insert_write_cr_load_'] = (0x88195, 3)
+LEAF_CODE_SLICES['insert_write_cr_load_'] = ('insert_write_cr_', 0, 3, 7)
+
+for _symbol, _raw, _lo, _hi in (
+    ('write_slots_counts_', 0x88172, 0, 6),
+    ('write_slots_source_load_', 0x88178, 6, 9),
+    ('write_slots_source_store_', 0x8817e, 9, 12),
+):
+    LEAVES[_symbol] = (_raw, _hi - _lo)
+    LEAF_CODE_SLICES[_symbol] = ('initialize_write_slots_', _lo, _hi, 12)
+
 if __name__ == '__main__':
     _cli_main()
 

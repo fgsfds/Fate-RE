@@ -1,0 +1,49 @@
+{
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "source_sha256": "6cfbd718eb831112f4de852f8835515a2c381f91c204b1c49ac9d9ea84217fc5",
+  "object_sha256": "bc1fc74e0b109c60ff5d970f20ddfb65728db26c38dbef97bd6755f9d4ce9c14",
+  "transfers": [
+    {
+      "symbol": "write_slots_counts_",
+      "raw_offset": 557426,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "initialize_write_slots_",
+      "compiler_slice": [
+        0,
+        6
+      ],
+      "compiler_public_bytes": 12
+    },
+    {
+      "symbol": "write_slots_source_load_",
+      "raw_offset": 557432,
+      "bytes": 3,
+      "compiler_bytes": 3,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "initialize_write_slots_",
+      "compiler_slice": [
+        6,
+        9
+      ],
+      "compiler_public_bytes": 12
+    },
+    {
+      "symbol": "write_slots_source_store_",
+      "raw_offset": 557438,
+      "bytes": 3,
+      "compiler_bytes": 3,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "initialize_write_slots_",
+      "compiler_slice": [
+        9,
+        12
+      ],
+      "compiler_public_bytes": 12
+    }
+  ]
+}

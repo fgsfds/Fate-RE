@@ -575,6 +575,16 @@
       "source": "src/runtime/write_copy_prepare.c",
       "evidence": "tools/data/watcom-write-copy-prepare-transfer.json",
       "sha256": "11127207ef8b28d746f76ffa60a5d9d6dce49c5d621238eda8c239be60c8a3fa"
+    },
+    {
+      "source": "src/runtime/write_carriage_return.c",
+      "evidence": "tools/data/watcom-write-carriage-return-transfer.json",
+      "sha256": "067ce39017d193d7434b93bc4104fa2e129c276000870340f6ecd3a83b3acf86"
+    },
+    {
+      "source": "src/runtime/write_buffer_slots.c",
+      "evidence": "tools/data/watcom-write-buffer-slots-transfer.json",
+      "sha256": "b886d27106313c4166e8c80dea985d6afde634933a0fcc060b84b582582f9929"
     }
   ]
 }
