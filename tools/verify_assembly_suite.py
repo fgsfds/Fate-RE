@@ -8419,6 +8419,14 @@ for _raw in (0x8f1fa, 0x8f22f):
     SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
     _split_assembly_c_slices(_row[0], ((_start, _start + 4),), 'extended_exponent_' + format(_raw, 'x'))
 
+from verify_c_leaf import FP_WORD_SITES
+for _symbol, _raw, _object in FP_WORD_SITES:
+    _address = _raw - 0x25600
+    _row = next(row for row in ROUTINES if row[3] <= _address and _address + 4 <= row[3] + row[4])
+    _start = _address - _row[3]
+    SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
+    _split_assembly_c_slices(_row[0], ((_start, _start + 4),), 'fp_word_' + format(_raw, 'x'))
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

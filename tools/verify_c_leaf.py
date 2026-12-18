@@ -36290,3 +36290,14 @@ for _public, _raw, _hash in (
     LEAF_CODE_SLICES[_public] = (_public, 0, 4, 5)
     LEAF_CONTEXT_SHA256[_public] = _hash
     LEAF_CONTEXT_FIXUPS[_public] = {}
+
+from fp_word_placements import PLACEMENTS as FP_WORD_PLACEMENTS
+FP_WORD_SITES = []
+for _public, _object, _sites, _hash in FP_WORD_PLACEMENTS:
+    LEAF_CONTEXT_SHA256[_public] = _hash
+    LEAF_CONTEXT_FIXUPS[_public] = {}
+    for _raw in _sites:
+        _symbol = f'fp_word_{_raw:x}_'
+        LEAVES[_symbol] = (_raw, 4)
+        LEAF_CODE_SLICES[_symbol] = (_public, 0, 4, 5)
+        FP_WORD_SITES.append((_symbol, _raw, _object))

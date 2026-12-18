@@ -8932,6 +8932,9 @@ OBJECT_NAMES['graphics_row_register_saves_'] = 'growmov'
 
 OBJECT_NAMES.update(dict.fromkeys(('extended_special_exponent_', 'extended_denormal_exponent_'), 'expbits'))
 
+from verify_c_leaf import FP_WORD_SITES
+OBJECT_NAMES.update({symbol: obj for symbol, raw, obj in FP_WORD_SITES})
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

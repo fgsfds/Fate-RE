@@ -1,5 +1,7 @@
 # Current C restoration status
 
+[Floating-point word assignments](../src/runtime/fp_word_constants.c) supply 68 verified bytes across 17 sites.
+
 [Extended exponent assignments](../src/runtime/extended_bit_fields.c) replace eight bytes in binary64 expansion.
 
 [Graphics row copying](../src/runtime/graphics_move_rows.c) now uses three Watcom-generated register-save prologue bytes.
@@ -507,12 +509,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 339,052 | 81.770% |
+| Compiler-generated instructions | 339,120 | 81.787% |
 | Compiler tables and alignment | 2,607 | 0.629% |
 | Inline assembly in C objects | 18,694 | 4.509% |
-| Standalone assembly, tables and alignment | 50,706 | 12.229% |
+| Standalone assembly, tables and alignment | 50,638 | 12.213% |
 | Unattributed code | 3,580 | 0.863% |
-| **Known assembly including inline assembly** | 69,400 | 16.737% |
+| **Known assembly including inline assembly** | 69,332 | 16.721% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.
