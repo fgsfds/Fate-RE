@@ -67,11 +67,11 @@ execute_graphics_line_kernel:
     mov edx, ds
     mov dword [ebp - 0x20], eax
     mov eax, ebx
-    movzx ecx, dx
+    times 3 db 0 ; C supplies the register operation.
     mov eax, esi
     mov edx, cs
     mov edi, ebx
-    movzx eax, dx
+    times 3 db 0 ; C supplies the register operation.
     mov edx, ecx
     mov ecx, dword [ebp - 0x20]
     add ebx, dword [ebp - 0x20]
@@ -95,10 +95,10 @@ execute_graphics_line_kernel:
     mov eax, ebx
     mov esi, dword [ebp + 0x20]
     mov eax, dword [ebp + 0x20]
-    movzx ecx, dx
+    times 3 db 0 ; C supplies the register operation.
     mov edx, cs
     mov edi, ebx
-    movzx eax, dx
+    times 3 db 0 ; C supplies the register operation.
     mov edx, ecx
     mov ecx, dword [ebp - 0x20]
     add ebx, dword [ebp - 0x20]
@@ -134,10 +134,10 @@ execute_graphics_line_kernel:
     mov eax, ebx
     mov esi, dword [ebp + 0x24]
     mov eax, dword [ebp + 0x24]
-    movzx ecx, dx
+    times 3 db 0 ; C supplies the register operation.
     mov edx, cs
     mov edi, ebx
-    movzx eax, dx
+    times 3 db 0 ; C supplies the register operation.
     mov edx, ecx
     mov ecx, dword [ebp - 0x20]
     add ebx, dword [ebp - 0x20]

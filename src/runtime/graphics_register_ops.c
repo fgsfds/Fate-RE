@@ -45,3 +45,35 @@ unsigned clear_register_eax(unsigned value) { return 0; }
 int sign_extend_si_to_edx(unsigned value);
 #pragma aux sign_extend_si_to_edx parm [esi] value [edx] modify exact [edx];
 int sign_extend_si_to_edx(unsigned value) { return (short)value; }
+
+int sx_si_to_ecx(unsigned value);
+#pragma aux sx_si_to_ecx parm [esi] value [ecx] modify exact [ecx];
+int sx_si_to_ecx(unsigned value) { return (short)value; }
+
+int sx_cx_to_eax(unsigned value);
+#pragma aux sx_cx_to_eax parm [ecx] value [eax] modify exact [eax];
+int sx_cx_to_eax(unsigned value) { return (short)value; }
+
+int sx_dx_to_ecx(unsigned value);
+#pragma aux sx_dx_to_ecx parm [edx] value [ecx] modify exact [ecx];
+int sx_dx_to_ecx(unsigned value) { return (short)value; }
+
+int sx_ax_to_ecx(unsigned value);
+#pragma aux sx_ax_to_ecx parm [eax] value [ecx] modify exact [ecx];
+int sx_ax_to_ecx(unsigned value) { return (short)value; }
+
+int sx_ax_to_ebx(unsigned value);
+#pragma aux sx_ax_to_ebx parm [eax] value [ebx] modify exact [ebx];
+int sx_ax_to_ebx(unsigned value) { return (short)value; }
+
+unsigned zx_di_to_ecx(unsigned value);
+#pragma aux zx_di_to_ecx parm [edi] value [ecx] modify exact [ecx];
+unsigned zx_di_to_ecx(unsigned value) { return (unsigned short)value; }
+
+unsigned zx_dx_to_eax(unsigned value);
+#pragma aux zx_dx_to_eax parm [edx] value [eax] modify exact [eax];
+unsigned zx_dx_to_eax(unsigned value) { return (unsigned short)value; }
+
+unsigned zx_dx_to_ecx(unsigned value);
+#pragma aux zx_dx_to_ecx parm [edx] value [ecx] modify exact [ecx];
+unsigned zx_dx_to_ecx(unsigned value) { return (unsigned short)value; }

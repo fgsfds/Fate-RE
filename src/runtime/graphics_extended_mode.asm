@@ -44,7 +44,7 @@ set_extended_graphics_mode:
     movsx eax, word [ebp - 0xc]
     mov edx, 0x4f01
     push eax
-    movsx ecx, si
+    times 3 db 0 ; C supplies the register operation.
     push 0
     times 2 db 0 ; C supplies the register operation.
     times 5 db 0 ; C supplies the register constant.
@@ -56,7 +56,7 @@ set_extended_graphics_mode:
     mov ebx, dword [ebp - 0xa]
     mov ecx, 2
 .copy_window_word:
-    movsx eax, cx
+    times 3 db 0 ; C supplies the register operation.
     mov es, edi
     db 0x66, 0x26, 0x8b, 0x14, 0x43 ; MOV DX, ES:[EBX + EAX*2], original prefix order.
     inc ecx

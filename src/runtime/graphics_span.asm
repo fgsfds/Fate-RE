@@ -59,7 +59,7 @@ draw_graphics_span:
     mov edx, dword [ecx + 0x3c]
     times 2 db 0 ; C supplies the graphics byte operation.
     mov dword [ebp - 4], edx
-    movsx ecx, ax
+    times 3 db 0 ; C supplies the register operation.
     movsx edx, word [drawing_action]
     movzx eax, byte [ecx + fill_pattern]
     times 3 db 0 ; C supplies the graphics offset operation.

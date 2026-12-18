@@ -15,7 +15,7 @@ draw_banked_span:
     jae short .draw
     je short .draw
     push ebx
-    movzx ecx, di
+    times 3 db 0 ; C supplies the register operation.
     neg cx
     push edi
     call draw_byte_span
@@ -38,7 +38,7 @@ draw_patterned_banked_span:
     jae short .draw
     je short .draw
     push esi
-    movzx ecx, di
+    times 3 db 0 ; C supplies the register operation.
     neg cx
     push edi
     call draw_patterned_byte_span
@@ -65,7 +65,7 @@ blit_banked_pixels:
     jae short .blit
     je short .blit
     push ebx
-    movzx ecx, di
+    times 3 db 0 ; C supplies the register operation.
     neg cx
     push esi
     push edi

@@ -121,7 +121,7 @@ draw_text_character:
     dec ecx
     add eax, strict dword 7
     times 3 db 0 ; C supplies the register operation.
-    movsx ebx, ax
+    times 3 db 0 ; C supplies the register operation.
     movsx eax, word [ebp-16]
     call clear_graphics_region
 .begin_glyph:
@@ -137,7 +137,7 @@ draw_text_character:
     cmp word [ebp-20], 2
     jne short .start_rows
     movsx eax, word [ebp-16]
-    movsx ecx, dx
+    times 3 db 0 ; C supplies the register operation.
     movsx edx, word [ebp-12]
     mov ebx, ecx
     dec edx

@@ -84,7 +84,7 @@ write_text_window:
     mov [ebp-12], eax
     movzx ax, byte [ecx+1]
     add eax, [ebp-12]
-    movsx ebx, ax
+    times 3 db 0 ; C supplies the register operation.
     movsx eax, word [text_cursor_row]
     call draw_text_character
     add word [text_cursor_column], 2

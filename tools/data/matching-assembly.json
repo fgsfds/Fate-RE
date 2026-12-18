@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 4113,
-  "unique_code_bytes": 52312,
+  "routines": 4124,
+  "unique_code_bytes": 52267,
   "le_pointers": 1641,
   "non_routine_code_spans": [
     {
@@ -41207,18 +41207,6 @@
       "le_pointers": 0
     },
     {
-      "symbol": "execute_graphics_line_kernel_copy_retained_1",
-      "source": "src/runtime/graphics_line_kernel.asm",
-      "binary": "graphics_line_kernel.bin",
-      "sha256": "8cee9f7a852436b66b377a0aa7c376a34155d76f92a734e52a4308ada879e750",
-      "bytes": 58,
-      "raw_offset": "0x9905c",
-      "loaded_address": "0x73a5c",
-      "public_entry": "0x73a5c",
-      "binary_offset": 212,
-      "le_pointers": 0
-    },
-    {
       "symbol": "strcat__intrinsic_retained_1",
       "source": "src/runtime/strcat.asm",
       "binary": "strcat.bin",
@@ -47795,6 +47783,138 @@
       "le_pointers": 60
     },
     {
+      "symbol": "draw_text_character_text_buffer_retained_suffix_bitmap_font_retained_suffix_glyph_position_retained_suffix_txtchr_retained_5_render_native_95116_retained_0",
+      "source": "src/runtime/graphics_text_character.asm",
+      "binary": "graphics_text_character.bin",
+      "sha256": "ce7c4f339c2173427a5acf4f8a08b9035bdd6a433c01516eecfeee8092ff1d32",
+      "bytes": 6,
+      "raw_offset": "0x95110",
+      "loaded_address": "0x6fb10",
+      "public_entry": "0x6fb10",
+      "binary_offset": 359,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "draw_banked_span_render_native_9818d_retained_0",
+      "source": "src/runtime/graphics_banked_spans.asm",
+      "binary": "graphics_banked_spans.bin",
+      "sha256": "c98f5b035f150bd5a29936b60c0b16fade10850b65f8d53b7db09e1579239ed2",
+      "bytes": 11,
+      "raw_offset": "0x98182",
+      "loaded_address": "0x72b82",
+      "public_entry": "0x72b82",
+      "binary_offset": 0,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "draw_patterned_banked_span_render_native_981bf_retained_0",
+      "source": "src/runtime/graphics_banked_spans.asm",
+      "binary": "graphics_banked_spans.bin",
+      "sha256": "17e76907e639ac10d0e5b245470bc4ed2a5f7e6a05c3531ee1dc8547e3d3ecf1",
+      "bytes": 12,
+      "raw_offset": "0x981b3",
+      "loaded_address": "0x72bb3",
+      "public_entry": "0x72bb3",
+      "binary_offset": 49,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "blit_banked_pixels_render_native_981f7_retained_0",
+      "source": "src/runtime/graphics_banked_spans.asm",
+      "binary": "graphics_banked_spans.bin",
+      "sha256": "6a8f0da27c286a852773114e62ec21cf71f5a57ef7b766d0a19933c6c43a886c",
+      "bytes": 12,
+      "raw_offset": "0x981eb",
+      "loaded_address": "0x72beb",
+      "public_entry": "0x72beb",
+      "binary_offset": 105,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "execute_graphics_line_kernel_copy_retained_1_render_native_99089_retained_suffix",
+      "source": "src/runtime/graphics_line_kernel.asm",
+      "binary": "graphics_line_kernel.bin",
+      "sha256": "1ae3b7dffe82850caa7244691a5b4fb15f6efdcc6179b1e23b2c8537276c9bbc",
+      "bytes": 10,
+      "raw_offset": "0x9908c",
+      "loaded_address": "0x73a8c",
+      "public_entry": "0x73a8c",
+      "binary_offset": 260,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "execute_graphics_line_kernel_copy_retained_0_render_native_9903d_retained_suffix",
+      "source": "src/runtime/graphics_line_kernel.asm",
+      "binary": "graphics_line_kernel.bin",
+      "sha256": "1ae3b7dffe82850caa7244691a5b4fb15f6efdcc6179b1e23b2c8537276c9bbc",
+      "bytes": 10,
+      "raw_offset": "0x99040",
+      "loaded_address": "0x73a40",
+      "public_entry": "0x73a40",
+      "binary_offset": 184,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "execute_graphics_line_kernel_copy_retained_2_render_native_990f2_retained_suffix",
+      "source": "src/runtime/graphics_line_kernel.asm",
+      "binary": "graphics_line_kernel.bin",
+      "sha256": "1ae3b7dffe82850caa7244691a5b4fb15f6efdcc6179b1e23b2c8537276c9bbc",
+      "bytes": 10,
+      "raw_offset": "0x990f5",
+      "loaded_address": "0x73af5",
+      "public_entry": "0x73af5",
+      "binary_offset": 365,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "execute_graphics_line_kernel_copy_retained_1_render_native_99089_retained_0_render_native_99082_retained_0",
+      "source": "src/runtime/graphics_line_kernel.asm",
+      "binary": "graphics_line_kernel.bin",
+      "sha256": "f7621ede24c892060cd06beba5540bb078c18d7ec502333f82692e42f7cd486b",
+      "bytes": 38,
+      "raw_offset": "0x9905c",
+      "loaded_address": "0x73a5c",
+      "public_entry": "0x73a5c",
+      "binary_offset": 212,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "execute_graphics_line_kernel_copy_retained_1_render_native_99089_retained_0_render_native_99082_retained_suffix",
+      "source": "src/runtime/graphics_line_kernel.asm",
+      "binary": "graphics_line_kernel.bin",
+      "sha256": "fdb132dc684fe44a070a782105df7519de9c543987281be513a31ecb4617120a",
+      "bytes": 4,
+      "raw_offset": "0x99085",
+      "loaded_address": "0x73a85",
+      "public_entry": "0x73a85",
+      "binary_offset": 253,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "execute_graphics_line_kernel_copy_retained_0_render_native_9903d_retained_0_render_native_99034_retained_suffix",
+      "source": "src/runtime/graphics_line_kernel.asm",
+      "binary": "graphics_line_kernel.bin",
+      "sha256": "3d13e277e1ae19be1ee92b3628f566c97b9b8d8c265193677775909c18a20178",
+      "bytes": 6,
+      "raw_offset": "0x99037",
+      "loaded_address": "0x73a37",
+      "public_entry": "0x73a37",
+      "binary_offset": 175,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "execute_graphics_line_kernel_copy_retained_2_render_native_990f2_retained_0_render_native_990eb_retained_suffix",
+      "source": "src/runtime/graphics_line_kernel.asm",
+      "binary": "graphics_line_kernel.bin",
+      "sha256": "fdb132dc684fe44a070a782105df7519de9c543987281be513a31ecb4617120a",
+      "bytes": 4,
+      "raw_offset": "0x990ee",
+      "loaded_address": "0x73aee",
+      "public_entry": "0x73aee",
+      "binary_offset": 358,
+      "le_pointers": 0
+    },
+    {
       "symbol": "load_interrupt_extended_render_native_8c740_retained_suffix",
       "source": "src/runtime/dos_interrupt_frames.asm",
       "binary": "dos_interrupt_frames.bin",
@@ -47963,6 +48083,30 @@
       "le_pointers": 1
     },
     {
+      "symbol": "set_extended_graphics_mode_bank_shift_retained_0_vbe_status_retained_0_render_native_95db7_retained_0_render_native_95da2_retained_suffix",
+      "source": "src/runtime/graphics_extended_mode.asm",
+      "binary": "graphics_extended_mode.bin",
+      "sha256": "df7e9ca28aad88bc57bb849b4aef08e8583e537776c0054cd38cab8a456dbe10",
+      "bytes": 18,
+      "raw_offset": "0x95da5",
+      "loaded_address": "0x707a5",
+      "public_entry": "0x707a5",
+      "binary_offset": 97,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "set_extended_graphics_mode_bank_shift_retained_0_vbe_status_retained_0_render_native_95db7_retained_suffix_render_native_95ddc_retained_0_render_native_95dcb_retained_suffix",
+      "source": "src/runtime/graphics_extended_mode.asm",
+      "binary": "graphics_extended_mode.bin",
+      "sha256": "6682fd2a32cf632f6935aaef0d5c91c7f22342c6677d755bf51eb2df27dbe2c1",
+      "bytes": 13,
+      "raw_offset": "0x95dcf",
+      "loaded_address": "0x707cf",
+      "public_entry": "0x707cf",
+      "binary_offset": 139,
+      "le_pointers": 0
+    },
+    {
       "symbol": "draw_text_character_text_buffer_retained_suffix_bitmap_font_retained_0_text_height_retained_0_txtchr_retained_0_render_native_9500d_retained_0",
       "source": "src/runtime/graphics_text_character.asm",
       "binary": "graphics_text_character.bin",
@@ -48071,7 +48215,7 @@
       "le_pointers": 2
     },
     {
-      "symbol": "set_extended_graphics_mode_bank_shift_retained_0_vbe_status_retained_0_render_native_95da2_retained_0_render_native_95d8a_retained_0",
+      "symbol": "set_extended_graphics_mode_bank_shift_retained_0_vbe_status_retained_0_render_native_95db7_retained_0_render_native_95da2_retained_0_render_native_95d8a_retained_0",
       "source": "src/runtime/graphics_extended_mode.asm",
       "binary": "graphics_extended_mode.bin",
       "sha256": "46fa96aff26da126b8686806d27678fad42cb97f8bed214386807f78067eef71",
@@ -48083,7 +48227,7 @@
       "le_pointers": 0
     },
     {
-      "symbol": "set_extended_graphics_mode_bank_shift_retained_0_vbe_status_retained_0_render_native_95da2_retained_0_render_native_95d8a_retained_suffix",
+      "symbol": "set_extended_graphics_mode_bank_shift_retained_0_vbe_status_retained_0_render_native_95db7_retained_0_render_native_95da2_retained_0_render_native_95d8a_retained_suffix",
       "source": "src/runtime/graphics_extended_mode.asm",
       "binary": "graphics_extended_mode.bin",
       "sha256": "e5738fbc95580802600c7517e674ee34ea7f0738add6e006f5e6343c1ac87beb",
@@ -48095,27 +48239,27 @@
       "le_pointers": 1
     },
     {
-      "symbol": "set_extended_graphics_mode_bank_shift_retained_0_vbe_status_retained_0_render_native_95da2_retained_suffix_render_native_95dcb_retained_0_render_native_95dbc_retained_0",
+      "symbol": "set_extended_graphics_mode_bank_shift_retained_0_vbe_status_retained_0_render_native_95db7_retained_suffix_render_native_95ddc_retained_0_render_native_95dcb_retained_0_render_native_95dbc_retained_0",
       "source": "src/runtime/graphics_extended_mode.asm",
       "binary": "graphics_extended_mode.bin",
-      "sha256": "6140bafd2394424afc5f08995ba9df1c9da26a7a7e1d48191de2c6065139cf9a",
-      "bytes": 23,
-      "raw_offset": "0x95da5",
-      "loaded_address": "0x707a5",
-      "public_entry": "0x707a5",
-      "binary_offset": 97,
+      "sha256": "91046df2aa008410555df240b14243aa348b37cd16582c9d8a80ca305afccab2",
+      "bytes": 2,
+      "raw_offset": "0x95dba",
+      "loaded_address": "0x707ba",
+      "public_entry": "0x707ba",
+      "binary_offset": 118,
       "le_pointers": 0
     },
     {
-      "symbol": "set_extended_graphics_mode_bank_shift_retained_0_vbe_status_retained_0_render_native_95da2_retained_suffix_render_native_95dcb_retained_suffix_render_native_95e04_retained_0",
+      "symbol": "set_extended_graphics_mode_bank_shift_retained_0_vbe_status_retained_0_render_native_95db7_retained_suffix_render_native_95ddc_retained_suffix_render_native_95e04_retained_0",
       "source": "src/runtime/graphics_extended_mode.asm",
       "binary": "graphics_extended_mode.bin",
-      "sha256": "ee00f0c49aec726e6230b4bd8967437479140e186806e30351c52238be373deb",
-      "bytes": 53,
-      "raw_offset": "0x95dcf",
-      "loaded_address": "0x707cf",
-      "public_entry": "0x707cf",
-      "binary_offset": 139,
+      "sha256": "7cf366686ce3dcbd6e845d52b946de622d47620d5f3231f2f2691822c8d92889",
+      "bytes": 37,
+      "raw_offset": "0x95ddf",
+      "loaded_address": "0x707df",
+      "public_entry": "0x707df",
+      "binary_offset": 155,
       "le_pointers": 0
     },
     {
@@ -48131,11 +48275,11 @@
       "le_pointers": 2
     },
     {
-      "symbol": "execute_graphics_line_kernel_copy_retained_0_render_native_99001_retained_suffix",
+      "symbol": "execute_graphics_line_kernel_copy_retained_0_render_native_9903d_retained_0_render_native_99034_retained_0_render_native_99001_retained_suffix",
       "source": "src/runtime/graphics_line_kernel.asm",
       "binary": "graphics_line_kernel.bin",
-      "sha256": "0f6267609d67ed58c0c86998dff35d6e07a5cf0985bfe691ecf7df646ab0277c",
-      "bytes": 70,
+      "sha256": "84a7c98558acd7e7be22652658a4b755e8d4b24ce7189d4394e737bcf34c5f10",
+      "bytes": 48,
       "raw_offset": "0x99004",
       "loaded_address": "0x73a04",
       "public_entry": "0x73a04",
@@ -48275,27 +48419,15 @@
       "le_pointers": 0
     },
     {
-      "symbol": "draw_text_character_text_buffer_retained_suffix_bitmap_font_retained_suffix_glyph_position_retained_suffix_txtchr_retained_3_render_native_950d7_retained_suffix",
+      "symbol": "draw_text_character_text_buffer_retained_suffix_bitmap_font_retained_suffix_glyph_position_retained_suffix_txtchr_retained_5_render_native_95116_retained_suffix_render_native_95128_retained_0",
       "source": "src/runtime/graphics_text_character.asm",
       "binary": "graphics_text_character.bin",
-      "sha256": "46e0bd1456d3819fc9db37b8786bbf4152e609ec4bda9b0ab4f05036b03d11c1",
-      "bytes": 3,
-      "raw_offset": "0x950da",
-      "loaded_address": "0x6fada",
-      "public_entry": "0x6fada",
-      "binary_offset": 305,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "draw_text_character_text_buffer_retained_suffix_bitmap_font_retained_suffix_glyph_position_retained_suffix_txtchr_retained_5_render_native_95128_retained_0",
-      "source": "src/runtime/graphics_text_character.asm",
-      "binary": "graphics_text_character.bin",
-      "sha256": "af86165625157afe66eacc5365ccfe52beb38b7099167aea3086ad286b2c91e9",
-      "bytes": 24,
-      "raw_offset": "0x95110",
-      "loaded_address": "0x6fb10",
-      "public_entry": "0x6fb10",
-      "binary_offset": 359,
+      "sha256": "574b7d37496e36fdbb2e42127b46e97a5e4dd0dc1f50451ce2065ec6f8a0a922",
+      "bytes": 15,
+      "raw_offset": "0x95119",
+      "loaded_address": "0x6fb19",
+      "public_entry": "0x6fb19",
+      "binary_offset": 368,
       "le_pointers": 0
     },
     {
@@ -48503,7 +48635,7 @@
       "le_pointers": 0
     },
     {
-      "symbol": "draw_banked_span_render_native_981a5_retained_suffix",
+      "symbol": "draw_banked_span_render_native_9818d_retained_suffix_render_native_981a5_retained_suffix",
       "source": "src/runtime/graphics_banked_spans.asm",
       "binary": "graphics_banked_spans.bin",
       "sha256": "0a74da5f47d13101d41ebea866542ba3def41550cd80a78cfdab0787afa1ffde",
@@ -48515,7 +48647,7 @@
       "le_pointers": 1
     },
     {
-      "symbol": "draw_patterned_banked_span_render_native_981db_retained_suffix",
+      "symbol": "draw_patterned_banked_span_render_native_981bf_retained_suffix_render_native_981db_retained_suffix",
       "source": "src/runtime/graphics_banked_spans.asm",
       "binary": "graphics_banked_spans.bin",
       "sha256": "97014483f3b776db5d1f1f1d45c53de4019dabbabbe8b263a8822b34e6a13fe7",
@@ -48527,7 +48659,7 @@
       "le_pointers": 1
     },
     {
-      "symbol": "blit_banked_pixels_render_native_98213_retained_suffix",
+      "symbol": "blit_banked_pixels_render_native_981f7_retained_suffix_render_native_98213_retained_suffix",
       "source": "src/runtime/graphics_banked_spans.asm",
       "binary": "graphics_banked_spans.bin",
       "sha256": "c9efbc5c38f5aeb3c6088c5f983c39cd85cfdad60b50538b3733a23f0b6380d6",
@@ -48839,7 +48971,7 @@
       "le_pointers": 0
     },
     {
-      "symbol": "draw_graphics_span_span_retained_9_render_native_98c47_retained_0",
+      "symbol": "draw_graphics_span_span_retained_9_render_native_98c4c_retained_0_render_native_98c47_retained_0",
       "source": "src/runtime/graphics_span.asm",
       "binary": "graphics_span.bin",
       "sha256": "41305fd83351f2637a6828e2858589776987be35d3b152b16a3f7ad0b49394c0",
@@ -48851,11 +48983,11 @@
       "le_pointers": 0
     },
     {
-      "symbol": "draw_graphics_span_span_retained_9_render_native_98c47_retained_suffix",
+      "symbol": "draw_graphics_span_span_retained_9_render_native_98c4c_retained_0_render_native_98c47_retained_suffix",
       "source": "src/runtime/graphics_span.asm",
       "binary": "graphics_span.bin",
-      "sha256": "4842de2c744b7ba6410bd9eb01b8cf5f3fe6cc7627027aa10e17d97c88ac9604",
-      "bytes": 6,
+      "sha256": "7b87f8811c487626bfe138ab5e5b3c2e6928d492f3b74854802153700d4406f5",
+      "bytes": 3,
       "raw_offset": "0x98c49",
       "loaded_address": "0x73649",
       "public_entry": "0x73649",
@@ -48947,7 +49079,7 @@
       "le_pointers": 0
     },
     {
-      "symbol": "execute_graphics_line_kernel_copy_retained_2_render_native_990c4_retained_0_render_native_990b8_retained_0",
+      "symbol": "execute_graphics_line_kernel_copy_retained_2_render_native_990f2_retained_0_render_native_990eb_retained_0_render_native_990c4_retained_0_render_native_990b8_retained_0",
       "source": "src/runtime/graphics_line_kernel.asm",
       "binary": "graphics_line_kernel.bin",
       "sha256": "be26809b2a7e134a8f2b385809f44e7dd3cd4d596970fa66d403847082aab3fb",
@@ -48959,7 +49091,7 @@
       "le_pointers": 0
     },
     {
-      "symbol": "execute_graphics_line_kernel_copy_retained_2_render_native_990c4_retained_0_render_native_990b8_retained_suffix",
+      "symbol": "execute_graphics_line_kernel_copy_retained_2_render_native_990f2_retained_0_render_native_990eb_retained_0_render_native_990c4_retained_0_render_native_990b8_retained_suffix",
       "source": "src/runtime/graphics_line_kernel.asm",
       "binary": "graphics_line_kernel.bin",
       "sha256": "410ab2a2519b3a94805d845887625225878703405d3fb5b6cf5d32c49459d1f9",
@@ -48971,7 +49103,7 @@
       "le_pointers": 0
     },
     {
-      "symbol": "execute_graphics_line_kernel_copy_retained_2_render_native_990c4_retained_suffix_render_native_990dd_retained_0",
+      "symbol": "execute_graphics_line_kernel_copy_retained_2_render_native_990f2_retained_0_render_native_990eb_retained_0_render_native_990c4_retained_suffix_render_native_990dd_retained_0",
       "source": "src/runtime/graphics_line_kernel.asm",
       "binary": "graphics_line_kernel.bin",
       "sha256": "0ef8b3497e3005c513daba4da346cc030d62292bf2805feea40489240f52f658",
@@ -48983,11 +49115,11 @@
       "le_pointers": 0
     },
     {
-      "symbol": "execute_graphics_line_kernel_copy_retained_2_render_native_990c4_retained_suffix_render_native_990dd_retained_suffix",
+      "symbol": "execute_graphics_line_kernel_copy_retained_2_render_native_990f2_retained_0_render_native_990eb_retained_0_render_native_990c4_retained_suffix_render_native_990dd_retained_suffix",
       "source": "src/runtime/graphics_line_kernel.asm",
       "binary": "graphics_line_kernel.bin",
-      "sha256": "d34ec26a7cef7c958b0ab661e74c1b45f6bf3069372e68475966cc85573feda0",
-      "bytes": 31,
+      "sha256": "9f8487edf6ad24cc61f00c3c46080a039f84890065083e32fd0e505bb69c6540",
+      "bytes": 11,
       "raw_offset": "0x990e0",
       "loaded_address": "0x73ae0",
       "public_entry": "0x73ae0",
@@ -49127,7 +49259,7 @@
       "le_pointers": 0
     },
     {
-      "symbol": "write_text_retained_cf_additional_context_retained_0_render_native_93fe7_retained_0",
+      "symbol": "write_text_retained_cf_additional_context_retained_0_render_native_93ff5_retained_0_render_native_93fe7_retained_0",
       "source": "src/runtime/graphics_text_output.asm",
       "binary": "graphics_text_output.bin",
       "sha256": "e4a2c3d9953ce45aa624ab8fb6989d3c847abdf3d0e2da83737310b4c2b9a4e4",
@@ -49139,11 +49271,11 @@
       "le_pointers": 0
     },
     {
-      "symbol": "write_text_retained_cf_additional_context_retained_0_render_native_93fe7_retained_suffix",
+      "symbol": "write_text_retained_cf_additional_context_retained_0_render_native_93ff5_retained_0_render_native_93fe7_retained_suffix",
       "source": "src/runtime/graphics_text_output.asm",
       "binary": "graphics_text_output.bin",
-      "sha256": "7bd05af7eebc632d2f5dc3f627b9c4ca4b853541f565384631b630ce3da79b52",
-      "bytes": 14,
+      "sha256": "31ab1c4b69dfe7cd7d6f5ca9dcaa27d137389fb5f34a20b9c7995fbb3f7887e3",
+      "bytes": 11,
       "raw_offset": "0x93fea",
       "loaded_address": "0x6e9ea",
       "public_entry": "0x6e9ea",
@@ -49355,39 +49487,39 @@
       "le_pointers": 0
     },
     {
-      "symbol": "draw_banked_span_render_native_981a5_retained_0_render_native_981a0_retained_0",
+      "symbol": "draw_banked_span_render_native_9818d_retained_suffix_render_native_981a5_retained_0_render_native_981a0_retained_0",
       "source": "src/runtime/graphics_banked_spans.asm",
       "binary": "graphics_banked_spans.bin",
-      "sha256": "d519d456d69e114284edbd92a93c9c41533bd6fad787d1fd49735d9131380a61",
-      "bytes": 30,
-      "raw_offset": "0x98182",
-      "loaded_address": "0x72b82",
-      "public_entry": "0x72b82",
-      "binary_offset": 0,
+      "sha256": "1fa96fbae91969d98c32bd9f0aaa4e5353d2d720dec62ea5e42829f1d7fbc579",
+      "bytes": 16,
+      "raw_offset": "0x98190",
+      "loaded_address": "0x72b90",
+      "public_entry": "0x72b90",
+      "binary_offset": 14,
       "le_pointers": 0
     },
     {
-      "symbol": "draw_patterned_banked_span_render_native_981db_retained_0_render_native_981d6_retained_0",
+      "symbol": "draw_patterned_banked_span_render_native_981bf_retained_suffix_render_native_981db_retained_0_render_native_981d6_retained_0",
       "source": "src/runtime/graphics_banked_spans.asm",
       "binary": "graphics_banked_spans.bin",
-      "sha256": "9f9d35fdfe1833be7482dda3ec226a3ee857bbdd9974d4dcd4f1f8d10db8c022",
-      "bytes": 35,
-      "raw_offset": "0x981b3",
-      "loaded_address": "0x72bb3",
-      "public_entry": "0x72bb3",
-      "binary_offset": 49,
+      "sha256": "aa5e77e979c35b38a625865a8d9e3cc712658b92ece714ebdbf93dd2e7ba2fc0",
+      "bytes": 20,
+      "raw_offset": "0x981c2",
+      "loaded_address": "0x72bc2",
+      "public_entry": "0x72bc2",
+      "binary_offset": 64,
       "le_pointers": 0
     },
     {
-      "symbol": "blit_banked_pixels_render_native_98213_retained_0_render_native_9820e_retained_0",
+      "symbol": "blit_banked_pixels_render_native_981f7_retained_suffix_render_native_98213_retained_0_render_native_9820e_retained_0",
       "source": "src/runtime/graphics_banked_spans.asm",
       "binary": "graphics_banked_spans.bin",
-      "sha256": "775bbfc506076115fb08ceb2be932233a08fc9c63e3894f3f554af6abfa567b1",
-      "bytes": 35,
-      "raw_offset": "0x981eb",
-      "loaded_address": "0x72beb",
-      "public_entry": "0x72beb",
-      "binary_offset": 105,
+      "sha256": "9945fa0cb1fb672f84f87994a74026972f5f8f1294431d567cad3c07daf44a2e",
+      "bytes": 20,
+      "raw_offset": "0x981fa",
+      "loaded_address": "0x72bfa",
+      "public_entry": "0x72bfa",
+      "binary_offset": 120,
       "le_pointers": 0
     },
     {
@@ -50135,7 +50267,7 @@
       "le_pointers": 0
     },
     {
-      "symbol": "execute_graphics_line_kernel_copy_retained_0_render_native_99001_retained_0_render_native_98ff8_retained_0",
+      "symbol": "execute_graphics_line_kernel_copy_retained_0_render_native_9903d_retained_0_render_native_99034_retained_0_render_native_99001_retained_0_render_native_98ff8_retained_0",
       "source": "src/runtime/graphics_line_kernel.asm",
       "binary": "graphics_line_kernel.bin",
       "sha256": "7c8da346a197ce2625fad1fa6fdba8c6b264bfb7a87c1d7aba8de2fccb74e863",
@@ -50147,7 +50279,7 @@
       "le_pointers": 1
     },
     {
-      "symbol": "execute_graphics_line_kernel_copy_retained_0_render_native_99001_retained_0_render_native_98ff8_retained_suffix",
+      "symbol": "execute_graphics_line_kernel_copy_retained_0_render_native_9903d_retained_0_render_native_99034_retained_0_render_native_99001_retained_0_render_native_98ff8_retained_suffix",
       "source": "src/runtime/graphics_line_kernel.asm",
       "binary": "graphics_line_kernel.bin",
       "sha256": "f7fa7062a49d9e248916520a33b673684b7efef719cb2758ebbe79c94e62f198",
@@ -50219,7 +50351,7 @@
       "le_pointers": 0
     },
     {
-      "symbol": "set_extended_graphics_mode_bank_shift_retained_0_vbe_status_retained_0_render_native_95da2_retained_suffix_render_native_95dcb_retained_0_render_native_95dbc_retained_suffix_render_native_95dbe_retained_suffix",
+      "symbol": "set_extended_graphics_mode_bank_shift_retained_0_vbe_status_retained_0_render_native_95db7_retained_suffix_render_native_95ddc_retained_0_render_native_95dcb_retained_0_render_native_95dbc_retained_suffix_render_native_95dbe_retained_suffix",
       "source": "src/runtime/graphics_extended_mode.asm",
       "binary": "graphics_extended_mode.bin",
       "sha256": "3213816c555454c63cecdf46d2bb0c80d287ea6ee2fd96a165a29c6cd5333bdb",
@@ -50231,7 +50363,7 @@
       "le_pointers": 0
     },
     {
-      "symbol": "set_extended_graphics_mode_bank_shift_retained_0_vbe_status_retained_0_render_native_95da2_retained_suffix_render_native_95dcb_retained_suffix_render_native_95e04_retained_suffix_render_native_95e20_retained_0",
+      "symbol": "set_extended_graphics_mode_bank_shift_retained_0_vbe_status_retained_0_render_native_95db7_retained_suffix_render_native_95ddc_retained_suffix_render_native_95e04_retained_suffix_render_native_95e20_retained_0",
       "source": "src/runtime/graphics_extended_mode.asm",
       "binary": "graphics_extended_mode.bin",
       "sha256": "d45c746525ed5a294063192fb7c05a4be0d8b7dc5f9a4f9b75aafb079de4989e",
@@ -50243,7 +50375,7 @@
       "le_pointers": 0
     },
     {
-      "symbol": "set_extended_graphics_mode_bank_shift_retained_0_vbe_status_retained_0_render_native_95da2_retained_suffix_render_native_95dcb_retained_suffix_render_native_95e04_retained_suffix_render_native_95e20_retained_suffix",
+      "symbol": "set_extended_graphics_mode_bank_shift_retained_0_vbe_status_retained_0_render_native_95db7_retained_suffix_render_native_95ddc_retained_suffix_render_native_95e04_retained_suffix_render_native_95e20_retained_suffix",
       "source": "src/runtime/graphics_extended_mode.asm",
       "binary": "graphics_extended_mode.bin",
       "sha256": "d2fe88646eae327bb8710cdc380df15285d38c62221d4676c0d95995e08c31e1",
