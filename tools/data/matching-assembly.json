@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 4116,
-  "unique_code_bytes": 52321,
+  "routines": 4113,
+  "unique_code_bytes": 52312,
   "le_pointers": 1641,
   "non_routine_code_spans": [
     {
@@ -48035,19 +48035,7 @@
       "le_pointers": 0
     },
     {
-      "symbol": "set_extended_graphics_mode_bank_shift_retained_suffix_vbe_retry_retained_0_mode_check_retained_suffix_comparison_retained_suffix_render_native_95f90_retained_0",
-      "source": "src/runtime/graphics_extended_mode.asm",
-      "binary": "graphics_extended_mode.bin",
-      "sha256": "5d9cf9b7904120bdde5f6d28ecd777775f28df37ae067e953d88b1a7881ec283",
-      "bytes": 3,
-      "raw_offset": "0x95f8d",
-      "loaded_address": "0x7098d",
-      "public_entry": "0x7098d",
-      "binary_offset": 585,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "set_extended_graphics_mode_bank_shift_retained_suffix_vbe_retry_retained_0_mode_check_retained_suffix_comparison_retained_suffix_render_native_95f90_retained_suffix",
+      "symbol": "set_extended_graphics_mode_bank_shift_retained_suffix_vbe_retry_retained_0_mode_check_retained_suffix_comparison_retained_suffix_render_native_95f8d_retained_suffix_render_native_95f90_retained_suffix",
       "source": "src/runtime/graphics_extended_mode.asm",
       "binary": "graphics_extended_mode.bin",
       "sha256": "4b7fd97ad0e5eb62a4015bf9e28aea4f4e76be05b39e3266c086bafc8ce5bbe7",
@@ -48059,19 +48047,7 @@
       "le_pointers": 0
     },
     {
-      "symbol": "set_extended_graphics_mode_bank_shift_retained_suffix_vbe_retry_retained_suffix_mode_check_retained_4_comparison_retained_suffix_render_native_96062_retained_0",
-      "source": "src/runtime/graphics_extended_mode.asm",
-      "binary": "graphics_extended_mode.bin",
-      "sha256": "5d9cf9b7904120bdde5f6d28ecd777775f28df37ae067e953d88b1a7881ec283",
-      "bytes": 3,
-      "raw_offset": "0x9605f",
-      "loaded_address": "0x70a5f",
-      "public_entry": "0x70a5f",
-      "binary_offset": 795,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "set_extended_graphics_mode_bank_shift_retained_suffix_vbe_retry_retained_suffix_mode_check_retained_4_comparison_retained_suffix_render_native_96062_retained_suffix_render_native_96095_retained_0",
+      "symbol": "set_extended_graphics_mode_bank_shift_retained_suffix_vbe_retry_retained_suffix_mode_check_retained_4_comparison_retained_suffix_render_native_9605f_retained_suffix_render_native_96062_retained_suffix_render_native_96095_retained_0",
       "source": "src/runtime/graphics_extended_mode.asm",
       "binary": "graphics_extended_mode.bin",
       "sha256": "b9d552c402d3273b5c5db7fc0a74c62d0708a4dca564a5a43eb42584a883f1bd",
@@ -48083,7 +48059,7 @@
       "le_pointers": 0
     },
     {
-      "symbol": "set_extended_graphics_mode_bank_shift_retained_suffix_vbe_retry_retained_suffix_mode_check_retained_4_comparison_retained_suffix_render_native_96062_retained_suffix_render_native_96095_retained_suffix",
+      "symbol": "set_extended_graphics_mode_bank_shift_retained_suffix_vbe_retry_retained_suffix_mode_check_retained_4_comparison_retained_suffix_render_native_9605f_retained_suffix_render_native_96062_retained_suffix_render_native_96095_retained_suffix",
       "source": "src/runtime/graphics_extended_mode.asm",
       "binary": "graphics_extended_mode.bin",
       "sha256": "09cb0ce0ec09ed8945600bec9ef3ce49b5550c64abc116a87877161e7d746528",
@@ -48153,18 +48129,6 @@
       "public_entry": "0x708b4",
       "binary_offset": 368,
       "le_pointers": 2
-    },
-    {
-      "symbol": "set_extended_graphics_mode_bank_shift_retained_suffix_vbe_retry_retained_suffix_mode_check_retained_2_comparison_retained_suffix_render_native_96008_retained_0",
-      "source": "src/runtime/graphics_extended_mode.asm",
-      "binary": "graphics_extended_mode.bin",
-      "sha256": "5d9cf9b7904120bdde5f6d28ecd777775f28df37ae067e953d88b1a7881ec283",
-      "bytes": 3,
-      "raw_offset": "0x96005",
-      "loaded_address": "0x70a05",
-      "public_entry": "0x70a05",
-      "binary_offset": 705,
-      "le_pointers": 0
     },
     {
       "symbol": "execute_graphics_line_kernel_copy_retained_0_render_native_99001_retained_suffix",
@@ -48671,7 +48635,7 @@
       "le_pointers": 0
     },
     {
-      "symbol": "set_extended_graphics_mode_bank_shift_retained_suffix_vbe_retry_retained_suffix_mode_check_retained_2_comparison_retained_suffix_render_native_96008_retained_suffix_render_native_96033_retained_suffix",
+      "symbol": "set_extended_graphics_mode_bank_shift_retained_suffix_vbe_retry_retained_suffix_mode_check_retained_2_comparison_retained_suffix_render_native_96005_retained_suffix_render_native_96008_retained_suffix_render_native_96033_retained_suffix",
       "source": "src/runtime/graphics_extended_mode.asm",
       "binary": "graphics_extended_mode.bin",
       "sha256": "9c16060db41fe5011a238a7bc8c47429759bb6518fce73e79580fb86dae3a04a",
@@ -50555,7 +50519,7 @@
       "le_pointers": 0
     },
     {
-      "symbol": "set_extended_graphics_mode_bank_shift_retained_suffix_vbe_retry_retained_suffix_mode_check_retained_2_comparison_retained_suffix_render_native_96008_retained_suffix_render_native_96033_retained_0_render_native_96011_retained_0",
+      "symbol": "set_extended_graphics_mode_bank_shift_retained_suffix_vbe_retry_retained_suffix_mode_check_retained_2_comparison_retained_suffix_render_native_96005_retained_suffix_render_native_96008_retained_suffix_render_native_96033_retained_0_render_native_96011_retained_0",
       "source": "src/runtime/graphics_extended_mode.asm",
       "binary": "graphics_extended_mode.bin",
       "sha256": "afa1cc7b57f29a27a423fa3e05ceb500c8470bea2a09cc30cfa316e3d60c57df",
@@ -50603,7 +50567,7 @@
       "le_pointers": 0
     },
     {
-      "symbol": "set_extended_graphics_mode_bank_shift_retained_suffix_vbe_retry_retained_suffix_mode_check_retained_2_comparison_retained_suffix_render_native_96008_retained_suffix_render_native_96033_retained_0_render_native_96011_retained_suffix_render_native_96029_retained_suffix",
+      "symbol": "set_extended_graphics_mode_bank_shift_retained_suffix_vbe_retry_retained_suffix_mode_check_retained_2_comparison_retained_suffix_render_native_96005_retained_suffix_render_native_96008_retained_suffix_render_native_96033_retained_0_render_native_96011_retained_suffix_render_native_96029_retained_suffix",
       "source": "src/runtime/graphics_extended_mode.asm",
       "binary": "graphics_extended_mode.bin",
       "sha256": "1df9d70dbe104fd8561d573b8d2408f2402b8bcd3ac20a3c75d4c26ddef30312",
@@ -50675,7 +50639,7 @@
       "le_pointers": 0
     },
     {
-      "symbol": "set_extended_graphics_mode_bank_shift_retained_suffix_vbe_retry_retained_suffix_mode_check_retained_2_comparison_retained_suffix_render_native_96008_retained_suffix_render_native_96033_retained_0_render_native_96011_retained_suffix_render_native_96029_retained_0_render_native_96021_retained_0",
+      "symbol": "set_extended_graphics_mode_bank_shift_retained_suffix_vbe_retry_retained_suffix_mode_check_retained_2_comparison_retained_suffix_render_native_96005_retained_suffix_render_native_96008_retained_suffix_render_native_96033_retained_0_render_native_96011_retained_suffix_render_native_96029_retained_0_render_native_96021_retained_0",
       "source": "src/runtime/graphics_extended_mode.asm",
       "binary": "graphics_extended_mode.bin",
       "sha256": "82d88d0c1e6177ae06c370de8f884fb06ced608f621e4506b379c0392bf5d179",
@@ -50687,7 +50651,7 @@
       "le_pointers": 0
     },
     {
-      "symbol": "set_extended_graphics_mode_bank_shift_retained_suffix_vbe_retry_retained_suffix_mode_check_retained_2_comparison_retained_suffix_render_native_96008_retained_suffix_render_native_96033_retained_0_render_native_96011_retained_suffix_render_native_96029_retained_0_render_native_96021_retained_suffix",
+      "symbol": "set_extended_graphics_mode_bank_shift_retained_suffix_vbe_retry_retained_suffix_mode_check_retained_2_comparison_retained_suffix_render_native_96005_retained_suffix_render_native_96008_retained_suffix_render_native_96033_retained_0_render_native_96011_retained_suffix_render_native_96029_retained_0_render_native_96021_retained_suffix",
       "source": "src/runtime/graphics_extended_mode.asm",
       "binary": "graphics_extended_mode.bin",
       "sha256": "8fa340b8933b849786504aae4d40e88499d0e054fce0b79f779e0e99ef0c0374",

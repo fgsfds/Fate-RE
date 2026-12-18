@@ -40,3 +40,8 @@ unsigned clear_register_eax(unsigned value);
 #pragma aux clear_register_eax parm [eax] value [eax] modify exact [eax];
 unsigned clear_register_eax(unsigned value) { return 0; }
 
+
+/* Widen the signed source coordinate into the destination register. */
+int sign_extend_si_to_edx(unsigned value);
+#pragma aux sign_extend_si_to_edx parm [esi] value [edx] modify exact [edx];
+int sign_extend_si_to_edx(unsigned value) { return (short)value; }

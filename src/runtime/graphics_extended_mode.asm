@@ -215,7 +215,7 @@ set_extended_graphics_mode:
     pop bp
     and al, 0x7f
     xor ah, ah
-    movsx edx, si
+    times 3 db 0 ; C supplies the register operation.
     times 1 db 0 ; C supplies the register operation.
     cmp eax, edx
     je near .success
@@ -261,7 +261,7 @@ set_extended_graphics_mode:
     pop bp
     and al, 0x7f
     xor ah, ah
-    movsx edx, si
+    times 3 db 0 ; C supplies the register operation.
     times 1 db 0 ; C supplies the register operation.
     cmp eax, edx
     jne near .failure
@@ -298,7 +298,7 @@ set_extended_graphics_mode:
     pop bp
     and al, 0x7f
     xor ah, ah
-    movsx edx, si
+    times 3 db 0 ; C supplies the register operation.
     times 1 db 0 ; C supplies the register operation.
     cmp eax, edx
     jne near .failure
