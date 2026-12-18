@@ -35606,6 +35606,8 @@ LEAF_CONTEXT_SHA256['presentation_extent_ebx_'] = '0bd13a6cbca03e4c41a425c195d40
 
 # Reuse signed comparison results and pixel-to-byte shifts from verified C.
 RENDER_NATIVE_SLICES = (
+    ('line_argument_97382_', 0x97382, 'draw_clipped_patterned_line_', 157, 162, 176, 'gclipwr'),
+    ('line_argument_9738b_', 0x9738b, 'draw_clipped_patterned_line_', 157, 162, 176, 'gclipwr'),
     ('native_graphics_frame_98f8b_', 0x98f8b, 'move_graphics_rows_', 3, 7, 303, 'growmov'),
     ('native_register_98182_', 0x98182, 'zx_di_to_ebx_', 0, 3, 4, 'gfxregs'),
     ('native_register_981ec_', 0x981ec, 'zx_di_to_ebx_', 0, 3, 4, 'gfxregs'),
@@ -35853,3 +35855,9 @@ DATA_OFFSETS.update({"_drawing_action": 0x16c9f, "_pattern_transparent": 0x16c95
 LEAF_CONTEXT_SHA256['emit_line_opcodes_'] = '201eb50e958875fbb26ed94bdcb48facf630599d583ea9b2f2ccffdfa720476c'
 LEAVES['emit_line_opcodes_slice_'] = (0x99017, 12)
 LEAF_CODE_SLICES['emit_line_opcodes_slice_'] = ('emit_line_opcodes_', 0, 12, 13)
+
+LEAF_CONTEXT_SHA256['emit_line_byte_'] = '9c5571df3c1e58837d033a7327c09c75560fb9ad1e3ca49203967832771c8b61'
+for _i, _raw in enumerate((0x99026, 0x990c6, 0x9912d)):
+    _symbol = f'line_append_byte_{_i}_'
+    LEAVES[_symbol] = (_raw, 3)
+    LEAF_CODE_SLICES[_symbol] = ('emit_line_byte_', 0, 3, 4)

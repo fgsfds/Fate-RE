@@ -55,8 +55,7 @@ execute_graphics_line_kernel:
     mov byte [eax], 0x66
     times 12 db 0 ; C emits the rotate and conditional branch opcodes.
     mov al, byte [ebp - 4]
-    mov byte [ebx], al
-    inc ebx
+    times 3 db 0 ; C appends the computed byte.
 .copy_plot_fragment:
     movzx eax, byte [ebp - 4]
     mov edx, ds
@@ -114,8 +113,7 @@ execute_graphics_line_kernel:
     inc ebx
     sub al, bl
     times 2 db 0 ; C supplies the graphics byte operation.
-    mov byte [ebx], al
-    inc ebx
+    times 3 db 0 ; C appends the computed byte.
     mov byte [ebx], 0x81
     inc ebx
     mov byte [ebx], 0xc6
@@ -151,8 +149,7 @@ execute_graphics_line_kernel:
     sar esi, 1
     times 2 db 0 ; C supplies the graphics byte operation.
     mov edx, esi
-    mov byte [ebx], al
-    inc ebx
+    times 3 db 0 ; C appends the computed byte.
     movsx eax, word [ebp - 0x18]
     mov byte [ebx], 0xc3
     movsx ebx, word [ebp - 0x14]

@@ -8761,9 +8761,9 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['presext'] = (
 from verify_c_leaf import RENDER_NATIVE_SLICES
 OBJECT_NAMES.update({symbol: obj for symbol, _, _, _, _, _, obj in RENDER_NATIVE_SLICES})
 
-GROUPS['lnemit'] = (13, ('emit_line_opcodes_slice_',))
-OBJECT_NAMES['emit_line_opcodes_slice_'] = 'lnemit'
-COMPILER_GROUP_PUBLIC_LAYOUTS['lnemit'] = (('emit_line_opcodes_', 0),)
+GROUPS['lnemit'] = (17, ('emit_line_opcodes_slice_',) + tuple(f'line_append_byte_{i}_' for i in range(3)))
+OBJECT_NAMES.update(dict.fromkeys(GROUPS['lnemit'][1], 'lnemit'))
+COMPILER_GROUP_PUBLIC_LAYOUTS['lnemit'] = (('emit_line_opcodes_', 0), ('emit_line_byte_', 13))
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

@@ -1,5 +1,9 @@
 # Unresolved C restoration attempts
 
+## Graphics byte appends
+
+A 12-variant Watcom probe produced one code output for a byte append. The compiler emitted the required store and increment. A broader search initially used the wrong source-path prefix and returned no ranges. Correcting the prefix exposed two additional matching argument sequences.
+
 ## Graphics line opcode emission
 
 A 24-variant Watcom probe produced 12 distinct code outputs from 18 distinct inputs. The post-increment pointer form matched 12 bytes of the rotate and conditional jump emission. Indexed and volatile forms yielded shorter matches. The accepted helper is verified in the production image.

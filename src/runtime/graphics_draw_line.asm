@@ -121,14 +121,12 @@ dispatch_device_line_tail_after_c_branch:
     push eax
     push ecx
     times 3 db 0 ; C supplies the register operation.
-    push eax
-    movsx eax, word [ebp - 8]
+    times 5 db 0 ; C supplies the line argument setup.
     jmp short .draw
 .x_major:
     push esi
     push ecx
-    push eax
-    movsx eax, word [ebp - 8]
+    times 5 db 0 ; C supplies the line argument setup.
     push eax
     times 3 db 0 ; C supplies the register operation.
 .draw:
