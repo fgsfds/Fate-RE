@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 3957,
-  "unique_code_bytes": 53172,
+  "routines": 3956,
+  "unique_code_bytes": 53145,
   "le_pointers": 1698,
   "non_routine_code_spans": [
     {
@@ -1509,18 +1509,6 @@
       "public_entry": "0x440ad",
       "binary_offset": 864,
       "le_pointers": 9
-    },
-    {
-      "symbol": "write_vga_palette",
-      "source": "src/fate/write_vga_palette.asm",
-      "binary": "write_vga_palette.bin",
-      "sha256": "173b6f38372750635300d395e61c47e35a298bd733aa258a34226ce188990196",
-      "bytes": 27,
-      "raw_offset": "0x66199",
-      "loaded_address": "0x40b99",
-      "public_entry": "0x40b99",
-      "binary_offset": 0,
-      "le_pointers": 0
     },
     {
       "symbol": "main_menu_resume_jump",

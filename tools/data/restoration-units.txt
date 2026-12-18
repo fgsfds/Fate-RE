@@ -495,6 +495,7 @@ fate/teleport_sprite telepspr
 fate/restore_board_actor_sprites boardact /4r /s /bt=dos
 fate/sprite_blast blast /4r /s /or /bt=dos /fpi87
 fate/update_palette_fade fadeupd
+fate/write_vga_palette vgapal /4r /s /or /os /bt=dos
 fate/run_recorded_session playrec /3r /s /or /bt=dos
 fate/sprite_view sprview
 fate/synchronize_network_players netrsync

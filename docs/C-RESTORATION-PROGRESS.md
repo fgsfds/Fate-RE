@@ -1,5 +1,9 @@
 # Current C restoration status
 
+The [VGA palette upload](../src/fate/write_vga_palette.c) is now owned by a
+Watcom C function. Of its 27 bytes, 13 are compiler-generated and 14 retain
+the port I/O and string loop. The standalone assembly source was removed.
+
 The [graphics clip intersection](../src/runtime/graphics_clip_helpers.c) now
 performs the signed division and denominator doubling in C, removing five
 inline bytes with the original instructions preserved.
@@ -275,12 +279,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 336,587 | 81.176% |
+| Compiler-generated instructions | 336,600 | 81.179% |
 | Compiler tables and alignment | 2,607 | 0.629% |
-| Inline assembly in C objects | 18,693 | 4.508% |
-| Standalone assembly, tables and alignment | 53,172 | 12.824% |
+| Inline assembly in C objects | 18,707 | 4.512% |
+| Standalone assembly, tables and alignment | 53,145 | 12.817% |
 | Unattributed code | 3,580 | 0.863% |
-| **Known assembly including inline assembly** | 71,865 | 17.332% |
+| **Known assembly including inline assembly** | 71,852 | 17.329% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.

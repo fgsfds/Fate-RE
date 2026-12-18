@@ -1,0 +1,22 @@
+{
+  "symbol": "write_vga_palette_",
+  "raw_offset": 418201,
+  "bytes": 27,
+  "inline_bytes": 14,
+  "compiler_bytes": 13,
+  "inline_offsets": [
+    [
+      7,
+      8
+    ],
+    [
+      13,
+      26
+    ]
+  ],
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "previous_assembly_sha256": "173b6f38372750635300d395e61c47e35a298bd733aa258a34226ce188990196",
+  "source_sha256": "ce8cde66b64427bd9988198ea8fc15122270680ede239d88635a21a6e0dbc613",
+  "object_sha256": "7039174d4983df738675ebdb381594ca40e3ccdf137882dadbe03551a4f77e9e",
+  "marker_sha256": "ce5721130909d891ef628c2def0d89064a46b77c9b5c9f228b1da7427bdff7a8"
+}

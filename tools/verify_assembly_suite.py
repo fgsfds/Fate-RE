@@ -3853,8 +3853,6 @@ ROUTINES = [
       0x20fdc0, 752: 0x20fde4, 763: 0x20fde4, 769: 0x20fdec, 777: 0x20fdec, 787: 0x20fde4, 795: 0x20fde4, 804:
       0x20fde4, 814: 0x20fda0, 820: 0x20fdc0, 825: 0x20fde4, 835: 0x20fda0, 841: 0x20fdc0, 851: 0x20fde4, 859:
       0x20fde4, 865: 0x20fdec, 874: 0x20fdec, 879: 0x20fde4, 890: 0x20fde4, 899: 0x20fde4, 911: 0x20fde4}),
-    ('write_vga_palette', 'fate/write_vga_palette.asm', 'write_vga_palette.bin', 0x40b99, 27,
-     {}),
     ('main_menu_resume_jump', 'fate/main_menu_resume.asm', 'main_menu_resume.bin', 0x3a300, 2,
      {}),
     *((name, 'fate/render_save_slot_preview.asm', 'render_save_slot_preview.bin', address, size,

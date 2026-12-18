@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 14544,
-  "unique_code_bytes": 361467,
+  "routines": 14545,
+  "unique_code_bytes": 361494,
   "le_pointers": 20851,
   "non_routine_code_spans": [
     {
@@ -75768,6 +75768,16 @@
       "raw_offset": "0x66182",
       "loaded_address": "0x40b82",
       "bytes": 23,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "write_vga_palette_",
+      "object": "vgapal.obj",
+      "object_sha256": "b2ba6814ea6f6f7b39ce572802388f828daf01042ce92d00a4da111a94c25d8f",
+      "sha256": "173b6f38372750635300d395e61c47e35a298bd733aa258a34226ce188990196",
+      "raw_offset": "0x66199",
+      "loaded_address": "0x40b99",
+      "bytes": 27,
       "le_pointers": 0
     },
     {

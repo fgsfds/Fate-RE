@@ -13,6 +13,22 @@ ATTR_START = '<!-- code-attribution:start -->'
 ATTR_END = '<!-- code-attribution:end -->'
 def read_attribution_audit():
     audit = json.loads((ROOT / 'tools/data/watcom-attribution-audit.json').read_text(encoding='utf-8'))
+    for entry in audit.get('standalone_transfers', []):
+        evidence = (ROOT / entry['evidence']).read_bytes()
+        if sha256(evidence).hexdigest() != entry['sha256']:
+            raise ValueError('Standalone transfer evidence digest differs')
+        transfer = json.loads(evidence)
+        if (transfer['target_sha256'] != TARGET_SHA256
+                or transfer['compiler_bytes'] + transfer['inline_bytes'] != transfer['bytes']
+                or sum(b-a for a, b in transfer['inline_offsets']) != transfer['inline_bytes']
+                or sha256((ROOT / entry['source']).read_bytes()).hexdigest()
+                != transfer['source_sha256']):
+            raise ValueError('Invalid standalone transfer evidence')
+        inventory = json.loads((ROOT / 'tools/data/matching-routines.json').read_bytes())
+        if not any(row['symbol'] == transfer['symbol']
+                   and int(row['raw_offset'], 16) == transfer['raw_offset']
+                   and row['bytes'] == transfer['bytes'] for row in inventory['spans']):
+            raise ValueError('Standalone transfer is absent from the C inventory')
     source_heads = {}
     for entry in audit.get('additional_transfers', []):
         evidence = (ROOT / entry['evidence']).read_bytes()

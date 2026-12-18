@@ -1,15 +1,15 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "build_inventory_sha256": "d55de488c3137623386ced61a1eab789c534c18f75d526261ef0d1a08863585e",
+  "build_inventory_sha256": "f3bfb1991b2fe945f6e6195bd22f09dbb68bd09412b904670f4320fc95d2ae3d",
   "report_sha256": "0c3e3bda5f3dd4e0c3e869565ab9adc277b9871277cecd40e2b5dbe38b10542d",
   "method": "Watcom 10.5 marker comparison with a distinct-end retry. Reviewed byte-identical transfers cover format conversion, rendering spans and DAC register setup. Unresolved routines remain unattributed.",
   "code_bytes": 414639,
-  "compiler_instructions": 336587,
+  "compiler_instructions": 336600,
   "compiler_tables_and_alignment": 2607,
-  "inline_assembly": 18693,
-  "standalone_assembly": 53172,
+  "inline_assembly": 18707,
+  "standalone_assembly": 53145,
   "unattributed": 3580,
-  "measured_routines": 14452,
+  "measured_routines": 14453,
   "unresolved_routines": 92,
   "reviewed_transfer_sha256": "009f4005843cd57a51d538b9336722f29ee78d51d112015884e561da07aa78c9",
   "presentation_extent_evidence_sha256": "d1f8f788c9c37eca1f37e21962d4a194315c1cc8d61a00e55d89da91b5115d32",
@@ -48,6 +48,13 @@
       "source": "src/runtime/graphics_clip_helpers.c",
       "evidence": "tools/data/watcom-clip-division-transfer.json",
       "sha256": "3d38c6feef3f9cb1fc3833684022841f10c55f5c28d968d4cd53b3c52bb0bb9d"
+    }
+  ],
+  "standalone_transfers": [
+    {
+      "source": "src/fate/write_vga_palette.c",
+      "evidence": "tools/data/watcom-vga-palette-transfer.json",
+      "sha256": "7d284c9b5cd6ff02d5f2105d95d4ad272ce3856c6bafec0bb9e99f18391d421d"
     }
   ]
 }

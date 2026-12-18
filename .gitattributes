@@ -17,3 +17,4 @@ tools/data/watcom-clip-absolute-transfer.json text eol=lf
 tools/data/watcom-clip-register-transfer.json text eol=lf
 tools/data/watcom-clip-position-transfer.json text eol=lf
 tools/data/watcom-clip-division-transfer.json text eol=lf
+tools/data/watcom-vga-palette-transfer.json text eol=lf
