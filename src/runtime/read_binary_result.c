@@ -10,3 +10,10 @@ void save_binary_read_result(unsigned pad, unsigned unused, volatile unsigned re
     result_in_esi(ax());
     result = ax();
 }
+
+unsigned load_read_count(unsigned, volatile unsigned);
+#pragma aux load_read_count parm caller [] value [eax] modify exact [eax];
+unsigned load_read_count(unsigned pad, volatile unsigned count)
+{
+    return count;
+}

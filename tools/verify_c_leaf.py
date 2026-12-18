@@ -33915,6 +33915,10 @@ LEAF_CONTEXT_SHA256['save_binary_read_result_'] = hashlib.sha256(bytes.fromhex('
 LEAF_CONTEXT_FIXUPS['save_binary_read_result_'] = {}
 LEAVES['read_binary_count_slot_'] = (0x86c44, 4)
 LEAF_CODE_SLICES['read_binary_count_slot_'] = ('save_binary_read_result_', 2, 6, 6)
+LEAF_CONTEXT_SHA256['load_read_count_'] = hashlib.sha256(bytes.fromhex('8b442408c3')).hexdigest()
+LEAF_CONTEXT_FIXUPS['load_read_count_'] = {}
+LEAVES['read_return_count_load_'] = (0x86cfe, 4)
+LEAF_CODE_SLICES['read_return_count_load_'] = ('load_read_count_', 0, 4, 5)
 
 if __name__ == '__main__':
     _cli_main()

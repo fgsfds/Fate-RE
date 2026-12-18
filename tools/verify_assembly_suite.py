@@ -8383,6 +8383,12 @@ for _raw in (0x881b0, 0x8820a):
         SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
         _split_assembly_c_slices(_row[0], ((_start, _start + _hi - _lo),), 'text_result_' + format(_raw, 'x'))
 
+_address = 0x86cfe - 0x25600
+_row = next(row for row in ROUTINES if row[3] <= _address and _address + 4 <= row[3] + row[4])
+_start = _address - _row[3]
+SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
+_split_assembly_c_slices(_row[0], ((_start, _start + 4),), 'read_return_count')
+
 _address = 0x86c44 - 0x25600
 _row = next(row for row in ROUTINES if row[3] <= _address and _address + 4 <= row[3] + row[4])
 _start = _address - _row[3]

@@ -121,7 +121,7 @@ read_:
     jne near .read_text_chunk
 
 .return_count:
-    mov eax, dword [esp + 8]
+    times 4 db 0 ; C-owned read count load
 
 .restore_registers:
     add esp, 0x18
