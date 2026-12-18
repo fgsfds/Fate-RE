@@ -33911,6 +33911,10 @@ for _name, _raw in (('write_cr_result_save_', 0x881b0), ('write_chunk_result_sav
         LEAVES[_symbol] = (_raw + _lo, _hi - _lo)
         LEAF_CODE_SLICES[_symbol] = ('save_text_result_', _lo, _hi, 5)
 
+# The square-root special-value check uses the same native exponent comparison.
+LEAVES['sqrt_special_exponent_compare_'] = (0x9012f, 5)
+LEAF_CODE_SLICES['sqrt_special_exponent_compare_'] = ('pack_single_model_', 0x5e, 0x63, 156)
+
 LEAF_CONTEXT_SHA256['save_binary_read_result_'] = hashlib.sha256(bytes.fromhex('89c689442408')).hexdigest()
 LEAF_CONTEXT_FIXUPS['save_binary_read_result_'] = {}
 LEAVES['read_binary_count_slot_'] = (0x86c44, 4)

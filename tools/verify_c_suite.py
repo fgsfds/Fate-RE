@@ -8924,6 +8924,7 @@ OBJECT_NAMES.update(dict.fromkeys((name + part for name in ('write_cr_result_sav
                                   for part in ('frame_',)), 'wrpart'))
 OBJECT_NAMES['read_binary_count_slot_'] = 'rdbinres'
 OBJECT_NAMES['read_return_count_load_'] = 'rdbinres'
+OBJECT_NAMES['sqrt_special_exponent_compare_'] = 'pksngl'
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
