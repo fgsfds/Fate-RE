@@ -33858,6 +33858,13 @@ LEAF_CODE_SLICES['read_binary_handle_'] = ('load_read_arguments_', 4, 7, 11)
 LEAVES['read_binary_result_'] = (0x86c42, 2)
 LEAF_CODE_SLICES['read_binary_result_'] = ('save_read_result_', 2, 4, 8)
 
+# Reuse the native heap-field accessors in the free-list unlink and scan paths.
+for _symbol, _raw, _public, _lo, _hi in (
+    ('free_scan_allocation_count_', 0x8a6be, 'record_heap_allocation_', 1, 4),
+):
+    LEAVES[_symbol] = (_raw, _hi - _lo)
+    LEAF_CODE_SLICES[_symbol] = (_public, _lo, _hi, __import__('heap_field_placements').CONTEXTS[_public][0])
+
 if __name__ == '__main__':
     _cli_main()
 

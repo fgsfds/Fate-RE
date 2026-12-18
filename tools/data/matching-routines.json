@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 15055,
-  "unique_code_bytes": 363817,
+  "routines": 15056,
+  "unique_code_bytes": 363820,
   "le_pointers": 20937,
   "non_routine_code_spans": [
     {
@@ -133378,6 +133378,16 @@
       "raw_offset": "0x8a6b7",
       "loaded_address": "0x650b7",
       "bytes": 7,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "free_scan_allocation_count_",
+      "object": "heapfld.obj",
+      "object_sha256": "008dbe0eaad0ecafaa3e8fe7a476d458e4d984accd36b0a8a56d0a7a965166ba",
+      "sha256": "099412978c896f62f9c76c616cdb8bf57b77c9a645b6a848e5da8cb4454b3bb0",
+      "raw_offset": "0x8a6be",
+      "loaded_address": "0x650be",
+      "bytes": 3,
       "le_pointers": 0
     },
     {

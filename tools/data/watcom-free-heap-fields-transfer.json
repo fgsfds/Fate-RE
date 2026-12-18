@@ -1,0 +1,21 @@
+{
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "source_sha256": "6b8f0459a4e5d8cdbfce19413d955e1c3777349b54d7269ee5e8e0480e870a93",
+  "object_sha256": "008dbe0eaad0ecafaa3e8fe7a476d458e4d984accd36b0a8a56d0a7a965166ba",
+  "transfers": [
+    {
+      "symbol": "free_scan_allocation_count_",
+      "raw_offset": 566974,
+      "bytes": 3,
+      "compiler_bytes": 3,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "record_heap_allocation_",
+      "compiler_slice": [
+        1,
+        4
+      ],
+      "compiler_public_bytes": 13
+    }
+  ]
+}

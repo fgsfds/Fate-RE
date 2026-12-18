@@ -156,7 +156,7 @@ __MemFree:
     dec ecx
     cmp eax, ecx
     jae short .scan_free_list
-    mov edx, dword [ebx + 0x18]
+    times 3 db 0 ; C-owned free-list allocation count load
     sub edx, ecx
     add eax, eax
     cmp edx, ecx

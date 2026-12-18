@@ -40,11 +40,11 @@ from reconstructed operands.
 ## Build inventories and evidence
 
 <!-- restoration-coverage:start -->
-- [C CODE inventory](../tools/data/matching-routines.json) covers 15,055 routines
-  and compiler-generated tables, totaling 363,817 bytes (87.74% of CODE).
+- [C CODE inventory](../tools/data/matching-routines.json) covers 15,056 routines
+  and compiler-generated tables, totaling 363,820 bytes (87.74% of CODE).
   This includes mixed C/inline-assembly objects, not just assembly-free C.
 - [Assembly CODE inventory](../tools/data/matching-assembly.json) covers
-  50,822 bytes (12.26% of CODE).
+  50,819 bytes (12.26% of CODE).
 - [Source DATA inventory](../tools/data/matching-initialized.json) covers
   95,525 stored bytes.
 - [Watcom font dependency](../tools/data/matching-graphics-font-dependency.json) supplies
