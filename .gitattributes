@@ -23,3 +23,5 @@ tools/data/watcom-planar-write-transfer.json text eol=lf
 tools/data/watcom-planar-tail-transfer.json text eol=lf
 tools/data/watcom-scan-left-port-transfer.json text eol=lf
 tools/data/watcom-scan-right-port-transfer.json text eol=lf
+
+tools/data/watcom-cga-up-transfer.json text eol=lf

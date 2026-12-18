@@ -1,0 +1,51 @@
+{
+  "symbols": [
+    "step_cga_up_",
+    "step_cga_up_alternate_"
+  ],
+  "bytes": 72,
+  "previous_inline": 52,
+  "inline_bytes": 32,
+  "inline_offsets": [
+    [
+      1,
+      14
+    ],
+    [
+      31,
+      34
+    ],
+    [
+      37,
+      50
+    ],
+    [
+      67,
+      70
+    ]
+  ],
+  "transferred_ranges": [
+    [
+      14,
+      19
+    ],
+    [
+      26,
+      31
+    ],
+    [
+      50,
+      55
+    ],
+    [
+      62,
+      67
+    ]
+  ],
+  "before_sha256": "0da7bfb3747572c90bbf02dbd58c4234952c23a8cf251214e5e831b8d9e57cf8",
+  "after_sha256": "0da7bfb3747572c90bbf02dbd58c4234952c23a8cf251214e5e831b8d9e57cf8",
+  "before_source_sha256": "278461322d89aeb23146066af88c3f7c0002d5082d72e0cc45e6ca0ab0f4d2b7",
+  "source_sha256": "bf3f341007672ff17b8c73e65ec970609cd374242b199aa5e4cd3d1d43f3dc67",
+  "compiler": "Watcom 10.5 /4r /s /os /bt=dos",
+  "method": "Complete CODE comparison with original CGA object; C word arithmetic replaces inline subtract and addition."
+}
