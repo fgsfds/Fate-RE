@@ -107,7 +107,7 @@ move_graphics_rows:
     mov eax, [ebp-36]
     movsx edx, word [pixel_bit_offset]
     mov es, [pixel_selector]
-    shl edx, 8
+    times 3 db 0 ; C supplies the graphics offset operation.
     mov edi, [pixel_address]
     call [ebp-20]
     mov eax, [ebp-52]

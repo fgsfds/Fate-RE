@@ -80,7 +80,7 @@ write_text_window:
     cmp edx, eax
     jg short .retry_after_wrap
     movzx ax, byte [ecx]
-    shl eax, 8
+    times 3 db 0 ; C supplies the graphics offset operation.
     mov [ebp-12], eax
     movzx ax, byte [ecx+1]
     add eax, [ebp-12]

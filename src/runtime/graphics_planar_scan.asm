@@ -127,7 +127,7 @@ scan_interleaved_right:
     jne short .find_bit
     db 0x8a, 0xe8 ; mov ch, al, register-destination encoding.
     db 0x32, 0xe5 ; xor ah, ch, register-destination encoding.
-    sub esi, 8
+    times 3 db 0 ; C supplies the graphics offset operation.
     mov cl, 0x55
     test edi, 1
     je short .scan_byte
@@ -135,7 +135,7 @@ scan_interleaved_right:
 .scan_byte:
     db 0x3b, 0xf3 ; cmp esi, ebx, register-destination encoding.
     jl short .finish_byte_scan
-    add ebx, 8
+    times 3 db 0 ; C supplies the graphics offset operation.
     inc edi
     rol cl, 1
     db 0x8a, 0xc1 ; mov al, cl, register-destination encoding.
@@ -145,7 +145,7 @@ scan_interleaved_right:
     db 0x3a, 0xec ; cmp ch, ah, register-destination encoding.
     je short .scan_byte
 .finish_byte_scan:
-    add esi, 8
+    times 3 db 0 ; C supplies the graphics offset operation.
     db 0x32, 0xe5 ; xor ah, ch, register-destination encoding.
 .find_bit:
     jmp short scan_four_planes_right.find_bit

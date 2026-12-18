@@ -109,7 +109,9 @@ def read_attribution_audit():
         if transfer['target_sha256'] != TARGET_SHA256:
             raise ValueError('Rendering evidence target differs')
         for public in transfer['publics'].values():
-            if sha256((ROOT / public['source']).read_bytes()).hexdigest() != public['source_sha256']:
+            # Source files are stored with LF endings in Git.
+            source = (ROOT / public['source']).read_bytes().replace(b'\r\n', b'\n')
+            if sha256(source).hexdigest() != public['source_sha256']:
                 raise ValueError('Rendering source evidence differs')
         for row in transfer['spans']:
             lo, hi = row['start'], row['end']

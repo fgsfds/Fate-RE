@@ -113,7 +113,7 @@ execute_graphics_line_kernel:
     inc ebx
     movsx eax, word [ebp + 0x1c]
     mov dword [ebx], eax
-    add ebx, 4
+    times 3 db 0 ; C supplies the graphics offset operation.
     mov al, byte [ebp - 0x28]
     mov byte [ebx], 0x7f
     inc ebx
@@ -129,7 +129,7 @@ execute_graphics_line_kernel:
     mov edx, ds
     mov dword [ebx], eax
     movzx eax, byte [ebp - 0xc]
-    add ebx, 4
+    times 3 db 0 ; C supplies the graphics offset operation.
     mov dword [ebp - 0x20], eax
     mov eax, ebx
     mov esi, dword [ebp + 0x24]

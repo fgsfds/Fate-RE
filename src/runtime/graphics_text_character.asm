@@ -59,7 +59,7 @@ draw_text_character:
     mov es, dx
     movzx dx, byte [text_attribute]
     movsx ecx, word [ebp-28]
-    shl edx, 8
+    times 3 db 0 ; C supplies the graphics offset operation.
     add ecx, esi
     add edx, ebx
     db 0x66 ; operand-size prefix precedes the ES override in the original

@@ -123,9 +123,9 @@ blit_bitmap_bits:
     shr ax, cl
     db 0x2, 0xde ; add bl, dh, register-destination encoding.
     adc bh, 0
-    sub ebx, 8
+    times 3 db 0 ; C supplies the graphics offset operation.
     jae short .advance_first
-    add ebx, 8
+    times 3 db 0 ; C supplies the graphics offset operation.
     db 0x2, 0xd3 ; add dl, bl, register-destination encoding.
     db 0x2a, 0xd6 ; sub dl, dh, register-destination encoding.
     cmp dl, 8

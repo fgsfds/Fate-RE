@@ -194,7 +194,7 @@ set_extended_graphics_mode:
     and al, 0xf7
     xor ah, ah
     cwde
-    shl eax, 8
+    times 3 db 0 ; C supplies the graphics offset operation.
     mov edx, 0x1ce
     add eax, 0xbe
     jmp short .write_graphics_word

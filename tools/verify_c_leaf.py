@@ -35604,6 +35604,20 @@ LEAF_CONTEXT_SHA256['presentation_extent_ebx_'] = '0bd13a6cbca03e4c41a425c195d40
 
 # Reuse signed comparison results and pixel-to-byte shifts from verified C.
 RENDER_NATIVE_SLICES = (
+    ('graphics_offset_99250_', 0x99250, 'rewind_bitmap_position_', 0, 3, 4, "spanoffs"),
+    ('graphics_offset_99255_', 0x99255, 'advance_bitmap_position_', 0, 3, 4, "spanoffs"),
+    ('graphics_offset_9771e_', 0x9771e, 'advance_packed_position_', 0, 3, 4, "spanoffs"),
+    ('graphics_offset_97725_', 0x97725, 'advance_packed_source_', 0, 3, 4, "spanoffs"),
+    ('graphics_offset_990b8_', 0x990b8, 'advance_packed_position_', 0, 3, 4, "spanoffs"),
+    ('graphics_offset_990dd_', 0x990dd, 'advance_packed_position_', 0, 3, 4, "spanoffs"),
+    ('graphics_offset_98c5d_', 0x98c5d, 'scale_graphics_byte_', 0, 3, 4, "spanoffs"),
+    ('graphics_offset_95021_', 0x95021, 'scale_graphics_byte_', 0, 3, 4, "spanoffs"),
+    ('graphics_offset_95f5b_', 0x95f5b, 'scale_graphics_byte_eax_', 0, 3, 4, "spanoffs"),
+    ('graphics_offset_94e95_', 0x94e95, 'scale_graphics_byte_', 0, 3, 4, "spanoffs"),
+    ('graphics_offset_97cc9_', 0x97cc9, 'rewind_plane_source_', 0, 3, 4, "spanoffs"),
+    ('graphics_offset_97cdc_', 0x97cdc, 'advance_bitmap_position_', 0, 3, 4, "spanoffs"),
+    ('graphics_offset_97cee_', 0x97cee, 'advance_plane_source_', 0, 3, 4, "spanoffs"),
+    ('graphics_offset_93fe7_', 0x93fe7, 'scale_graphics_byte_eax_', 0, 3, 4, "spanoffs"),
     ('bank_cursor_step_9808b_', 0x9808b, 'bank_cursor_up_128_', 0, 5, 6, "bankcur"),
     ('bank_cursor_step_980a4_', 0x980a4, 'bank_cursor_down_128_', 0, 5, 6, "bankcur"),
     ('bank_cursor_step_980ed_', 0x980ed, 'bank_cursor_up_640_', 0, 5, 6, "bankcur"),

@@ -1,5 +1,9 @@
 # Unresolved C restoration attempts
 
+## Banked cursor instruction encodings
+
+A 48-case Watcom probe varied expression form and optimization for the remaining 16-bit increment and 1024-byte advance. No variant emitted the required first instruction. The original encodings remain in place.
+
 ## Compiler identification
 
 The bundled compiler is verified as Watcom 10.5. The original game compiler remains unconfirmed. Watcom 10.0a also matches selected modules, so matching output alone does not establish the original version.

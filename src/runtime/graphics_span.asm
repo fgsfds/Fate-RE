@@ -62,7 +62,7 @@ draw_graphics_span:
     movsx ecx, ax
     movsx edx, word [drawing_action]
     movzx eax, byte [ecx + fill_pattern]
-    shl edx, 8
+    times 3 db 0 ; C supplies the graphics offset operation.
     mov ecx, esi
     add ebx, eax
 .draw:

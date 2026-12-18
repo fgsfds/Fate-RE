@@ -337,11 +337,11 @@ scan_two_bit_pixels_right:
     ret
 .next_byte:
     inc edi
-    add ebx, 4
+    times 3 db 0 ; C supplies the graphics offset operation.
     mov dh, 0xff
     jmp short .compare_byte
 .find_pixel:
-    add esi, 4
+    times 3 db 0 ; C supplies the graphics offset operation.
 .next_pixel:
     shl ah, 1
     jb short .done
