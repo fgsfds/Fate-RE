@@ -127,14 +127,7 @@ move_rows_return:
     ret 8
 
 move_text_rows:
-    push esi
-    push edi
-    push es
-    enter 28, 0
-    mov esi, eax
-    mov [ebp-24], edx
-    mov [ebp-12], ebx
-    mov [ebp-16], ecx
+    times 18 db 0 ; C supplies the text row entry frame.
     cmp word [video_mode], 7
     jne short .color_buffer
     mov eax, [mono_text_offset]

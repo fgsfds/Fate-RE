@@ -34326,21 +34326,21 @@ for _name, _target, _start, _size in (
     LEAF_CODE_SLICES[_name] = ('move_text_rows_', _start, _start + _size, 227)
 
 # Alternate parameter widths reproduce the text mover entry frame.
-LEAF_CONTEXT_SHA256['move_text_rows_frame_'] = '2c67cbd5187fb4448f75f8ea5dcd79b4a3b112157cc59938fffefa8f3b075bb7'
+LEAF_CONTEXT_SHA256['move_text_rows_frame_'] = '4269c5c98662ebaae617c0116b1ced301ce5675ff3b17254ab4b9821c9cd4fb1'
 SMALL_MODEL_DATA_REFERENCES['move_text_rows_frame_'] = {
-    0x14: ('_video_mode', bytes.fromhex('66833d')),
-    0x1e: ('_mono_text_selector', bytes.fromhex('668b1d')),
-    0x23: ('_mono_text_offset', bytes.fromhex('a1')),
-    0x2c: ('_color_text_selector', bytes.fromhex('668b1d')),
-    0x31: ('_color_text_offset', bytes.fromhex('a1')),
-    0x37: ('_bios_data_offset', bytes.fromhex('8b15')),
-    0x3d: ('_bios_data_selector', bytes.fromhex('8e05')),
-    0x45: ('_text_columns', bytes.fromhex('660faf3d')),
-    0x57: ('_active_text_page', bytes.fromhex('0fbf15')),
-    0x6f: ('_text_columns', bytes.fromhex('0fbf15')),
+    21: ('_video_mode', bytes.fromhex('66833d')),
+    29: ('_mono_text_offset', bytes.fromhex('a1')),
+    36: ('_mono_text_selector', bytes.fromhex('668b15')),
+    43: ('_color_text_offset', bytes.fromhex('a1')),
+    50: ('_color_text_selector', bytes.fromhex('668b15')),
+    56: ('_bios_data_offset', bytes.fromhex('8b1d')),
+    62: ('_bios_data_selector', bytes.fromhex('8e05')),
+    74: ('_active_text_page', bytes.fromhex('0fbf1d')),
+    89: ('_text_columns', bytes.fromhex('0fbf0d')),
+    129: ('_text_columns', bytes.fromhex('660faf05')),
 }
-LEAVES['move_text_rows_frame_save_'] = (0x94ec7, 12)
-LEAF_CODE_SLICES['move_text_rows_frame_save_'] = ('move_text_rows_frame_', 0, 12, 229)
+LEAVES['move_text_rows_frame_save_'] = (0x94ec7, 18)
+LEAF_CODE_SLICES['move_text_rows_frame_save_'] = ('move_text_rows_frame_', 0, 18, 231)
 
 # The allocator draft preserves the same first five general registers.
 FUNCTION_ADDRESSES['expand_dgroup_'] = 0x65535

@@ -17,7 +17,7 @@ CONTEXT = '3d134f0f9a259f612288dc9aaf4abd36efce8bc796b88d7f4d4be7e64525a08a'
 def bind_object(blob, *, frame=False):
     segments, publics, names, _, fixups = verify.parsed_leaf_object(blob)
     public = 'move_text_rows_frame_' if frame else 'move_text_rows_'
-    expected = '2c67cbd5187fb4448f75f8ea5dcd79b4a3b112157cc59938fffefa8f3b075bb7' if frame else CONTEXT
+    expected = verify.LEAF_CONTEXT_SHA256['move_text_rows_frame_'] if frame else CONTEXT
     if publics != ((1, 0, public),):
         raise ValueError('Unexpected text-row public layout')
     code = bytearray(segments[1]['data'])

@@ -7194,7 +7194,7 @@ _split_assembly_c_slices('set_banked_graphics_mode',
      0x1da: 0x30920c, 0x1e8: 0x30920a})
 
 _split_assembly_c_slices('move_text_rows_prefix_text_buffer_retained_0',
-                         ((0, 12),), 'entry_frame')
+                         ((0, 18),), 'entry_frame')
 _split_assembly_c_slices('malloc__heap_retained_0', ((0, 5),), 'register_saves')
 _split_assembly_c_slices('address_cga_two_bit_pixel_cga_retained_suffix',
     ((0, 14), (17, 26), (31, 38), (38, 51), (51, 57),
