@@ -8874,6 +8874,9 @@ for _symbol in ('rom_scan_cursor_', 'rom_scan_advance_', 'rom_scan_second_'):
 for _n in (7, 8, 10, 12):
     OBJECT_NAMES[f'adapter_result_code_{_n}_'] = 'adapres'
 
+for _i in range(2):
+    OBJECT_NAMES[f'write_chunk_reset_{_i}_'] = 'wrreset'
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

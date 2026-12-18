@@ -8247,6 +8247,14 @@ for _raw in (0x985ec, 0x98676, 0x986d0, 0x987e8):
     SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
     _split_assembly_c_slices(_row[0], ((_start, _start + 5),), 'adapter_result_' + format(_raw, 'x'))
 
+# DOS text-write chunk cursor reset.
+for _raw in (0x881d5, 0x8821b):
+    _address = _raw - 0x25600
+    _row = next(row for row in ROUTINES if row[3] <= _address and _address + 8 <= row[3] + row[4])
+    _start = _address - _row[3]
+    SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
+    _split_assembly_c_slices(_row[0], ((_start, _start + 8),), 'write_reset_' + format(_raw, 'x'))
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

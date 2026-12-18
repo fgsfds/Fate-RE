@@ -1,5 +1,9 @@
 # Unresolved C restoration attempts
 
+## Text-write chunk resets
+
+Frame-relative C accesses reproduce the saved input count and cursor reset after successful writes.
+
 ## Video adapter results
 
 The original result loads match C return constants. BIOS calls and hardware probes retain their existing implementations.

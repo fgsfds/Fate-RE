@@ -140,9 +140,7 @@ write_:
     jmp near .restore_registers
 
 .reset_chunk_after_cr:
-    mov eax, dword [ebp - 4]
-    xor esi, edi
-    mov dword [ebp - 0x14], eax
+    times 8 db 0 ; C-owned write chunk reset
 
 .copy_source_byte:
     mov eax, dword [ebp - 8]
@@ -171,9 +169,7 @@ write_:
     jl near .report_dos_error
     cmp eax, edi
     jne short .report_partial_chunk
-    mov eax, dword [ebp - 4]
-    xor esi, edi
-    mov dword [ebp - 0x14], eax
+    times 8 db 0 ; C-owned write chunk reset
     jmp near .check_source_end
 
 .flush_tail:

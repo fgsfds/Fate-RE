@@ -36168,3 +36168,11 @@ for _n, _raw in ((7, 0x985ec), (8, 0x98676), (10, 0x986d0), (12, 0x987e8)):
     LEAVES[_symbol] = (_raw, 5)
     LEAF_CODE_SLICES[_symbol] = (_public, 0, 5, 6)
 
+
+
+LEAF_CONTEXT_FIXUPS['reset_chunk_'] = {}
+for _i, _raw in enumerate((0x881d5, 0x8821b)):
+    _symbol = f'write_chunk_reset_{_i}_'
+    LEAVES[_symbol] = (_raw, 8)
+    LEAF_CODE_SLICES[_symbol] = ('reset_chunk_', 0, 8, 8)
+
