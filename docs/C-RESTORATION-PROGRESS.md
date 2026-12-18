@@ -1,5 +1,9 @@
 # Current C restoration status
 
+[Runtime defaults](../src/runtime/runtime_data_defaults.c) now supply 61 verified
+initialized DATA bytes from a packed C object. The verifier checks each field
+against the original executable and rejects loader relocations in these ranges.
+
 [Floating-point constants](../src/runtime/fp_constants.c) supply 215 verified bytes across 43 loads. Relocated operands remain excluded.
 
 [Floating-point word assignments](../src/runtime/fp_word_constants.c) supply 68 verified bytes across 17 sites.

@@ -1305,3 +1305,4 @@ runtime/write_partial_result wrpart
 runtime/extended_bit_fields expbits /4r /s /or /os /bt=dos
 runtime/fp_word_constants fpwords /4r /s /or /os /bt=dos
 runtime/fp_constants fpconst /4r /s /or /os /bt=dos
+runtime/runtime_data_defaults rtdefs /4r /s /or /os /bt=dos

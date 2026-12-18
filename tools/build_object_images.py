@@ -160,7 +160,16 @@ def data_images(objects, binaries, library):
                 from omf_identity import content_digest
                 if content_digest(blob) != row['object_content_sha256']:
                     raise ValueError(f'Verified object content changed: {name}')
-            if name == 'crtinitr.obj':
+            if 'object_data_offset' in row:
+                segments, _ = read_object(blob)
+                data, = (bytes(s['data']) for s in segments[1:] if s['cls'] == 'DATA' and s['data'])
+                offset = row['object_data_offset']
+                if type(offset) is not int or offset < 0 or offset + row['bytes'] > len(data):
+                    raise ValueError('Initialized DATA slice outside object')
+                payload = data[offset:offset + row['bytes']]
+                if digest(payload) != row['payload_sha256']:
+                    raise ValueError('Verified DATA slice changed')
+            elif name == 'crtinitr.obj':
                 from bind_crt_records import bind_crt_records
                 records = bind_crt_records(blob)
                 if digest(records) != row['payload_sha256'] or records[row['bytes']:] != b'\0':

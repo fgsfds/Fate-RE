@@ -127,6 +127,8 @@ def verify(exe, directory, binaries):
             raise ValueError(f'{kind} DATA differs')
         rows.append(dict(kind=kind, object=name+'.obj', object_sha256=hashlib.sha256(blob).hexdigest(),
                          bytes=size, raw_offset=hex(raw), ds_offset=hex(ds)))
+    from verify_runtime_data_defaults import verify as verify_runtime_defaults
+    rows.extend(verify_runtime_defaults(exe, (directory/'rtdefs.obj').read_bytes()))
     for kind, binary, raw, ds, size in (
         ('level modification and status strings', 'level_modification_strings.bin', 0x9b658, 0x58, 160),
         ('save game file and status strings', 'save_game_strings.bin', 0x9bbdc, 0x5dc, 63),
@@ -153,7 +155,6 @@ def verify(exe, directory, binaries):
         ('Build video and capture defaults', 'video_state_defaults.bin', 0xaf5e6, 0x13fe6, 446),
         ('keyboard binding defaults', 'key_binding_defaults.bin', 0xaec1c, 0x1361c, 58),
         ('input and audio pan defaults', 'audio_pan_defaults.bin', 0xae228, 0x12c28, 200),
-        ('runtime heap defaults', 'runtime_heap_defaults.bin', 0xb2a92, 0x17492, 10),
         ('HMI status messages', 'hmi_status_messages.bin', 0x9d24a, 0x1c4a, 566),
         ('HMI driver modes and selectors', 'hmi_driver_tables.bin', 0xb2064, 0x16a64, 32),
         ('engine video allocation diagnostics', 'video_allocation_messages.bin', 0x9d0f9, 0x1af9, 220),
@@ -184,12 +185,6 @@ def verify(exe, directory, binaries):
         ('graphics adapter ROM signatures', 'graphics_rom_signatures.bin', 0x9d4fc, 0x1efc, 27),
         ('HMI detector filename', 'audio_detector_filename.bin', 0x9d4f0, 0x1ef0, 11),
         ('HMI driver filename', 'audio_driver_filename.bin', 0x9d480, 0x1e80, 11),
-        ('runtime file translation default', 'stdio_mode.bin', 0xafa5d, 0x1445d, 4),
-        ('runtime random seed', 'rand_seed.bin', 0xaf7a4, 0x141a4, 4),
-        ('runtime PATH variable name', 'spawn_path_variable.bin', 0x9d518, 0x1f18, 5),
-        ('runtime stack selector and overflow message', 'stack_defaults.bin', 0xb2250, 0x16c50, 20),
-        ('runtime initial x87 control word', 'fpu_default.bin', 0xb2a90, 0x17490, 2),
-        ('runtime DPMI vendor name', 'fpu_vendor.bin', 0x9d4b0, 0x1eb0, 16),
         ('missing floating-point support message', 'float_message.bin', 0x9d48c, 0x1e8c, 36),
     ):
         payload = (binaries/binary).read_bytes()
