@@ -1,5 +1,9 @@
 # Unresolved C restoration attempts
 
+## Runtime fragment searches
+
+The DOS seek high-word load and filename space loop already have C owners. Duplicate claims were rejected. A search of runtime objects also found graphics mask matches supplied by inline instructions. These do not reduce total assembly. The signed line argument load was independently verified as compiler-generated C.
+
 ## Line arithmetic opcode prefixes
 
 A Watcom sweep of six distinct inputs produced four code outputs. Post-increment stores matched both opcode prefixes. Indexed and volatile variants changed the instruction sequence. The accepted prefixes are verified in the linked image.

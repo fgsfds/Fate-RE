@@ -135,7 +135,7 @@ dispatch_device_line_tail_after_c_branch:
     times 7 db 0 ; supplied by matching C
     mov dx, word [screen_selector]
     push eax
-    movsx ecx, word [ebp + 0x14]
+    times 4 db 0 ; C supplies the signed line argument.
     mov eax, dword [screen_address]
     call execute_graphics_line_kernel
     call end_graphics_device

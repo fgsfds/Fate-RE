@@ -35612,6 +35612,7 @@ LEAF_CONTEXT_SHA256['read_graphics_mode_state_'] = '6987e4aff3aea69e548ce33031ca
 LEAF_CONTEXT_SHA256['memmove_'] = '3725edec0db1d7807d076d27d421058d4699debc47236322554def96a3b8bbca'
 LEAF_CONTEXT_SHA256['convert_format_value_'] = '0528090544fab00f53bfc5652cbc51609cf2be16b9cb449412f623736a08b7ab'
 RENDER_NATIVE_SLICES = (
+    ('line_signed_argument_load_973ab_', 0x973ab, 'dispatch_device_line_prefix_', 0x88, 0x8c, 184, 'gfxlpre'),
     ('dos_write_service_88116_', 557334, 'write_stream_descriptor_', 75, 77, 124, 'dwrite'),
     ('far_move_word_count_', 558868, 'memmove_', 34, 36, 76, 'rtmemmv'),
     ('read_saved_argument_', 552033, 'convert_format_value_', 23, 27, 1097, 'fmtconv'),

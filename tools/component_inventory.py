@@ -224,6 +224,7 @@ def instructions(row, markers):
             'graphics_reuse_98680_': (),
             'graphics_reuse_99141_': (),
             'text_enabled_entry_': (),
+            'line_signed_argument_load_973ab_': (),
               'dos_write_service_88116_': (),
               'far_move_word_count_': (),
               'read_saved_argument_': (),
