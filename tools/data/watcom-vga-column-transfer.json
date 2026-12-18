@@ -1,0 +1,34 @@
+{
+  "symbol": "address_cga_mono_pixel_",
+  "bytes": 126,
+  "previous_inline": 25,
+  "transferred": [
+    22,
+    25
+  ],
+  "inline_bytes": 22,
+  "inline_offsets": [
+    [
+      33,
+      36
+    ],
+    [
+      39,
+      44
+    ],
+    [
+      88,
+      95
+    ],
+    [
+      110,
+      117
+    ]
+  ],
+  "before_source_sha256": "8ea697d0e54f3ffca681206195b89a114bba42071bc9aca6651841d664626ea6",
+  "source_sha256": "df9d720bddc78f916fcf6f2e34465b3c57925a42fa75574725833d56bdeb4189",
+  "ordinary_object_sha256": "8b9add72dc5c394fc5d5537daf7bba82f3a7d4207854385561131de5bed29265",
+  "marker_object_sha256": "5f5aea21d89b38d3b5c0aea7175c0725fc057021cd9a95ae340dd82e97639cee",
+  "baseline_marker_sha256": "55fba1da134347466252c1cbc9059619c701f4c80c0878afcd388f6969e8fc0e",
+  "method": "Watcom 10.5 ordinary and marked objects, complete CODE and fixup comparison"
+}

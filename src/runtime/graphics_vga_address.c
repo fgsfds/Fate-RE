@@ -242,7 +242,7 @@ void address_cga_mono_pixel(short x, short y, short color)
     saved_x = x_in_ecx(x);
     scanline = y;
     row = byte_offset_in_edx((coordinate_in_eax(y) >> 1) * 80);
-    column = shift_vga_column(coordinate_in_eax(saved_x));
+    column = coordinate_in_eax(saved_x) >> 3;
     offset = row + column;
     /* Odd CGA rows start in the second 8 KiB bank. */
     if (scanline & 1)
