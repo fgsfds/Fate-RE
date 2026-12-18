@@ -36,6 +36,7 @@ OBJECT_NAMES = {'__InitRtns': 'crtinit', '__FiniRtns': 'crtfinal', 'free_': 'dos
                 'draw2dgrid_': 'editor16', 'uninitgroupfile_': 'uninitgr',
                 'kopen4load_': 'kopen4', 'initgroupfile_': 'initgr', 'reportandexit_': 'report'}
 OBJECT_NAMES.update({
+    'prepare_planar_write_': 'planwr',
     'write_vga_palette_': 'vgapal',
     'actor_common_mode_two_four_1735b_': 'actcomm',
     'actor_common_mode_one_four_1860e_': 'actcomm',

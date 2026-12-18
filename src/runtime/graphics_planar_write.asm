@@ -82,21 +82,7 @@ write_four_planes:
     jmp short write_interleaved_planes.restore_plane_mask
 
 prepare_planar_write:
-    mov ds, esi
-    db 0x8b, 0xf0 ; mov esi, eax, register-destination encoding.
-    db 0x8b, 0xe9 ; mov ebp, ecx, register-destination encoding.
-    db 0x8a, 0xce ; mov cl, dh, register-destination encoding.
-    db 0x8a, 0xea ; mov ch, dl, register-destination encoding.
-    mov edx, 0x3ce
-    mov al, 5
-    mov ah, 0
-    out dx, ax
-    mov al, 8
-    out dx, al
-    mov edx, 0x3c4
-    mov al, 2
-    out dx, al
-    ret
+    times 33 db 0 ; C supplies prepare_planar_write in graphics_planar_write_prepare.c.
 
 write_plane:
     push ecx

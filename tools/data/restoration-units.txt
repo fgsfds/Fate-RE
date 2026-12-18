@@ -1163,6 +1163,7 @@ runtime/graphics_bitcopy_loop bitcopy /4r /s /or /bt=dos
 runtime/graphics_capture_even cape     /4r /s /or /bt=dos
 runtime/graphics_capture_four capfour /4r /s /or /bt=dos
 runtime/graphics_capture_prepare capprep /4r /s /or /bt=dos
+runtime/graphics_planar_write_prepare planwr /4r /s /or /os /bt=dos
 
 runtime/graphics_capture_plane capplane /4r /s /or /bt=dos
 

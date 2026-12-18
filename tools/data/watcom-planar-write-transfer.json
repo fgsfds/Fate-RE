@@ -1,0 +1,30 @@
+{
+  "symbol": "prepare_planar_write_",
+  "raw_offset": 620852,
+  "bytes": 33,
+  "inline_bytes": 16,
+  "compiler_bytes": 17,
+  "inline_offsets": [
+    [
+      0,
+      10
+    ],
+    [
+      17,
+      21
+    ],
+    [
+      23,
+      24
+    ],
+    [
+      31,
+      32
+    ]
+  ],
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "previous_assembly_sha256": "ae3b882f1f92d3a57fe8993576c454cc08b3b5a9921a48e47593ea568af5c42d",
+  "source_sha256": "859c047219ceb16732856bed597c04daa88d23ea5fc0bbdbdf17c3851d7489cd",
+  "object_sha256": "3408e946fe8a81285ec78d02c4f996a10cda2d7185a6ec751a5d9fe684498aa9",
+  "marker_sha256": "f2ff7049f3836946a077d9c2d2d47bbbbf3cec17e2e4526f974def19510bfedf"
+}

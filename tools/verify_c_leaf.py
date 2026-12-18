@@ -190,6 +190,7 @@ CODE_OFFSETS.update({
     'audio_output_region_end_': 0x5e665,
 })
 LEAVES['write_vga_palette_'] = (0x66199, 27)
+LEAVES['prepare_planar_write_'] = (0x97934, 33)
 LEAVES['ceilspritescan_'] = (0x75871, 220)
 LEAVES['startcom_'] = (0x6764f, 268)
 LEAVES['comhandler_'] = (0x6775b, 446)
