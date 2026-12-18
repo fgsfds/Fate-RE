@@ -1,5 +1,7 @@
 # Current C restoration status
 
+The [text-row selection](../src/runtime/set_standard_text_rows.c) now supplies 22 additional comparisons and font parameter loads from compiled C. This moves 104 bytes out of standalone assembly.
+
 The [text-font setup](../src/runtime/set_standard_text_rows.c) now supplies the cursor shape mask from compiled C. Six bytes moved from standalone assembly to C.
 
 The graphics line buffer and text-row selection now reuse compiled byte loads, a signed argument load and a register comparison. The clipping path also shares the second outcode load. Thirty bytes moved from standalone assembly to C.
@@ -373,12 +375,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 337,665 | 81.436% |
+| Compiler-generated instructions | 337,769 | 81.461% |
 | Compiler tables and alignment | 2,607 | 0.629% |
 | Inline assembly in C objects | 18,715 | 4.514% |
-| Standalone assembly, tables and alignment | 52,072 | 12.558% |
+| Standalone assembly, tables and alignment | 51,968 | 12.533% |
 | Unattributed code | 3,580 | 0.863% |
-| **Known assembly including inline assembly** | 70,787 | 17.072% |
+| **Known assembly including inline assembly** | 70,683 | 17.047% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.

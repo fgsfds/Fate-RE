@@ -63,31 +63,31 @@ configure_text_rows_in_text_mode:
     je near .check_other_rows
     jmp near .unsupported_adapter
 .check_vga_rows:
-    cmp ax, strict word 0x2b
+    times 4 db 0 ; C supplies the text-row parameter or comparison.
     jb short .check_28_rows
     jbe short .use_vga_8_scanline_font
-    cmp ax, strict word 0x32
+    times 4 db 0 ; C supplies the text-row parameter or comparison.
     je short .select_vga_50_rows
     jmp short .invalid_rows
 .check_28_rows:
     cmp ax, strict word 0x1c
     jne short .invalid_rows
     mov eax, 0x1202
-    mov edx, 0x1111
-    mov ebx, 0xb0c
+    times 5 db 0 ; C supplies the text-row parameter or comparison.
+    times 5 db 0 ; C supplies the text-row parameter or comparison.
     jmp short .apply_vga_font
 .use_vga_8_scanline_font:
-    mov eax, 0x1201
+    times 5 db 0 ; C supplies the text-row parameter or comparison.
 .prepare_vga_font:
-    mov edx, 0x1112
-    mov ebx, 0x607
+    times 5 db 0 ; C supplies the text-row parameter or comparison.
+    times 5 db 0 ; C supplies the text-row parameter or comparison.
 .apply_vga_font:
     call configure_vga_text_font
     pop edx
     pop ebx
     ret
 .select_vga_50_rows:
-    mov eax, 0x1202
+    times 5 db 0 ; C supplies the text-row parameter or comparison.
     jmp short .prepare_vga_font
 .invalid_rows:
     mov word [graphics_error], 0xfffc
@@ -99,8 +99,8 @@ configure_text_rows_in_text_mode:
     jne short .check_ega_43_rows
     cmp ax, strict word 0xe
     jne short .invalid_rows
-    mov edx, 0x1111
-    mov ebx, 0xb0c
+    times 5 db 0 ; C supplies the text-row parameter or comparison.
+    times 5 db 0 ; C supplies the text-row parameter or comparison.
 .apply_ega_font:
     times 1 db 0 ; C supplies the register operation.
     call configure_ega_text_font
@@ -111,18 +111,18 @@ configure_text_rows_in_text_mode:
     cmp ax, strict word 0x2b
     jne short .invalid_rows
     mov edx, 0x1112
-    mov ebx, 0x600
+    times 5 db 0 ; C supplies the text-row parameter or comparison.
     jmp short .apply_ega_font
 .check_other_rows:
-    cmp ax, strict word 0x28
+    times 4 db 0 ; C supplies the text-row parameter or comparison.
     jb short .invalid_rows
     jbe short .prepare_40_rows
     cmp ax, strict word 0x32
     je short .prepare_50_rows
     jmp short .invalid_rows
 .prepare_40_rows:
-    mov edx, 0x1112
-    mov ebx, 0x404
+    times 5 db 0 ; C supplies the text-row parameter or comparison.
+    times 5 db 0 ; C supplies the text-row parameter or comparison.
 .apply_other_font:
     times 1 db 0 ; C supplies the register operation.
     call configure_other_text_font
@@ -130,8 +130,8 @@ configure_text_rows_in_text_mode:
     pop ebx
     ret
 .prepare_50_rows:
-    mov edx, 0x1112
-    mov ebx, 0x303
+    times 5 db 0 ; C supplies the text-row parameter or comparison.
+    times 5 db 0 ; C supplies the text-row parameter or comparison.
     jmp short .apply_other_font
 .unsupported_adapter:
     mov word [graphics_error], 0xffff
@@ -152,14 +152,14 @@ configure_text_rows_in_graphics_mode:
     jb near .unsupported_mode
     cmp di, 0x10
     jbe short .check_350_line_rows
-    cmp di, 0x12
+    times 4 db 0 ; C supplies the text-row parameter or comparison.
     jbe short .check_480_line_rows
     jmp near .unsupported_mode
 .check_350_line_rows:
-    cmp ax, strict word 0x19
+    times 4 db 0 ; C supplies the text-row parameter or comparison.
     jl short .check_350_line_default
     jle short .use_14_scanline_font
-    cmp ax, strict word 0x2b
+    times 4 db 0 ; C supplies the text-row parameter or comparison.
     je short .use_8_scanline_font
     jmp short .invalid_rows
 .check_350_line_default:
@@ -170,9 +170,9 @@ configure_text_rows_in_graphics_mode:
     mov edi, 0x1122
     jmp short .reset_bios_mode
 .default_43_rows:
-    mov esi, 0x2b
+    times 5 db 0 ; C supplies the text-row parameter or comparison.
 .use_8_scanline_font:
-    mov edi, 0x1123
+    times 5 db 0 ; C supplies the text-row parameter or comparison.
     jmp short .reset_bios_mode
 .invalid_rows:
     mov word [graphics_error], 0xfffc
@@ -195,7 +195,7 @@ configure_text_rows_in_graphics_mode:
     mov edi, 0x1124
     jmp short .reset_bios_mode
 .default_60_rows:
-    mov esi, 0x3c
+    times 5 db 0 ; C supplies the text-row parameter or comparison.
     jmp short .use_8_scanline_font
 .unsupported_mode:
     mov word [graphics_error], 0xffff
