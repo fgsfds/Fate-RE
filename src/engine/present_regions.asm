@@ -100,7 +100,7 @@ present_regions_:
     jg short .branch_12b
 
 .branch_0de:
-    lea eax, [ebx - 1]
+    times 3 db 0 ; C-owned presentation row limit
     cmp edx, eax
     jge short .branch_125
     times 4 db 0 ; C-owned presentation timer tick
@@ -211,7 +211,7 @@ present_regions_:
     jmp short .branch_1d5
 
 .branch_1e3:
-    lea eax, [ebx - 1]
+    times 3 db 0 ; C-owned presentation row limit
     cmp edx, eax
     jge short .branch_22a
     times 4 db 0 ; C-owned presentation timer tick
@@ -255,7 +255,7 @@ present_regions_:
     jle near .branch_0b8
 
 .branch_250:
-    lea eax, [ebx - 1]
+    times 3 db 0 ; C-owned presentation row limit
     cmp edx, eax
     jge near .branch_4ad
     times 4 db 0 ; C-owned presentation timer tick

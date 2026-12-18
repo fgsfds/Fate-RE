@@ -36114,3 +36114,11 @@ for _i, _raw in enumerate((0x69905, 0x69951, 0x699ad, 0x69a0a, 0x69a7b)):
     LEAVES[_symbol] = (_raw, 4)
     LEAF_CODE_SLICES[_symbol] = (_public, 0, 4, 14)
 
+
+
+LEAF_CONTEXT_FIXUPS['presentation_row_limit_'] = {}
+for _i, _raw in enumerate((0x698fe, 0x69a03, 0x69a70)):
+    _symbol = f'presentation_row_limit_{_i}_'
+    LEAVES[_symbol] = (_raw, 3)
+    LEAF_CODE_SLICES[_symbol] = ('presentation_row_limit_', 0, 3, 3)
+

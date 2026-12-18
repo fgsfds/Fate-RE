@@ -8856,6 +8856,9 @@ for _i in range(5):
 for _i in range(5):
     OBJECT_NAMES[f'presentation_timer_tick_{_i}_'] = 'ptimtick'
 
+for _i in range(3):
+    OBJECT_NAMES[f'presentation_row_limit_{_i}_'] = 'prolimit'
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

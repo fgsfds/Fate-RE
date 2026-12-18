@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 15016,
-  "unique_code_bytes": 363573,
+  "routines": 15019,
+  "unique_code_bytes": 363582,
   "le_pointers": 20935,
   "non_routine_code_spans": [
     {
@@ -76421,6 +76421,16 @@
       "le_pointers": 0
     },
     {
+      "symbol": "presentation_row_limit_0_",
+      "object": "prolimit.obj",
+      "object_sha256": "2c76a733fc84f728bf4c99dbf462719a6008942ace9e42113c2c5cb7a9dba07a",
+      "sha256": "2dc74e8a552e1c455d5d6c191a2f63ab79d41e990c564d085e1c6f1dae2b4e08",
+      "raw_offset": "0x698fe",
+      "loaded_address": "0x442fe",
+      "bytes": 3,
+      "le_pointers": 0
+    },
+    {
       "symbol": "presentation_timer_tick_0_",
       "object": "ptimtick.obj",
       "object_sha256": "7a6f2a89b44dbd254edadab19254b675695c586aadd0f11c5a8d942fe9efa9f3",
@@ -76571,6 +76581,16 @@
       "le_pointers": 0
     },
     {
+      "symbol": "presentation_row_limit_1_",
+      "object": "prolimit.obj",
+      "object_sha256": "2c76a733fc84f728bf4c99dbf462719a6008942ace9e42113c2c5cb7a9dba07a",
+      "sha256": "2dc74e8a552e1c455d5d6c191a2f63ab79d41e990c564d085e1c6f1dae2b4e08",
+      "raw_offset": "0x69a03",
+      "loaded_address": "0x44403",
+      "bytes": 3,
+      "le_pointers": 0
+    },
+    {
       "symbol": "presentation_timer_tick_3_",
       "object": "ptimtick.obj",
       "object_sha256": "7a6f2a89b44dbd254edadab19254b675695c586aadd0f11c5a8d942fe9efa9f3",
@@ -76617,6 +76637,16 @@
       "sha256": "e8f0d2bb32bbf3455892b7bf863b9ca932c876307447024af79d20194a914872",
       "raw_offset": "0x69a3f",
       "loaded_address": "0x4443f",
+      "bytes": 3,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "presentation_row_limit_2_",
+      "object": "prolimit.obj",
+      "object_sha256": "2c76a733fc84f728bf4c99dbf462719a6008942ace9e42113c2c5cb7a9dba07a",
+      "sha256": "2dc74e8a552e1c455d5d6c191a2f63ab79d41e990c564d085e1c6f1dae2b4e08",
+      "raw_offset": "0x69a70",
+      "loaded_address": "0x44470",
       "bytes": 3,
       "le_pointers": 0
     },

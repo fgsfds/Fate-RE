@@ -1,5 +1,9 @@
 # Unresolved C restoration attempts
 
+## Presentation row limits
+
+A register-bound subtraction emits the original LEA instruction. The following comparisons remain in assembly.
+
 ## Presentation timer ticks
 
 The compiler emits the original increment or decrement and low-byte test. Branches remain separately verified.
