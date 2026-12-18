@@ -8898,6 +8898,9 @@ OBJECT_NAMES.update({
     'write_loop_count_load_': 'wrreset',
 })
 
+OBJECT_NAMES['finish_read_slots_'] = 'rdslots'
+OBJECT_NAMES['finish_read_count_'] = 'rdslots'
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

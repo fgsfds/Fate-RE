@@ -8314,6 +8314,14 @@ for _raw in (0x880d4, 0x8810d, 0x88181):
     SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
     _split_assembly_c_slices(_row[0], ((_start, _start + 3),), 'write_frame_load_' + format(_raw, 'x'))
 
+# DOS text-read chunk frame updates.
+for _raw, _size in ((0x86cdd, 14), (0x86ced, 4)):
+    _address = _raw - 0x25600
+    _row = next(row for row in ROUTINES if row[3] <= _address and _address + _size <= row[3] + row[4])
+    _start = _address - _row[3]
+    SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
+    _split_assembly_c_slices(_row[0], ((_start, _start + _size),), 'read_chunk_slots_' + format(_raw, 'x'))
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

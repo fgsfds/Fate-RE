@@ -585,6 +585,11 @@
       "source": "src/runtime/write_buffer_slots.c",
       "evidence": "tools/data/watcom-write-buffer-slots-transfer.json",
       "sha256": "b886d27106313c4166e8c80dea985d6afde634933a0fcc060b84b582582f9929"
+    },
+    {
+      "source": "src/runtime/read_chunk_slots.c",
+      "evidence": "tools/data/watcom-read-chunk-slots-transfer.json",
+      "sha256": "8461d4cee439860ddedc536b1a484963e1bd6621e720e0a0267db8a958c9ef21"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 15048,
-  "unique_code_bytes": 363758,
+  "routines": 15050,
+  "unique_code_bytes": 363776,
   "le_pointers": 20937,
   "non_routine_code_spans": [
     {
@@ -130748,6 +130748,26 @@
       "raw_offset": "0x86cdb",
       "loaded_address": "0x616db",
       "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "finish_read_slots_",
+      "object": "rdslots.obj",
+      "object_sha256": "4ba9ed3725c1664a9bb9bdeef8fb98cbaea6a68eca96cec18e1ae17a3a134582",
+      "sha256": "af588ff4cbc8fab35608e3bc84010a5280398e68780b928bdb8b3fe3621c7135",
+      "raw_offset": "0x86cdd",
+      "loaded_address": "0x616dd",
+      "bytes": 14,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "finish_read_count_",
+      "object": "rdslots.obj",
+      "object_sha256": "4ba9ed3725c1664a9bb9bdeef8fb98cbaea6a68eca96cec18e1ae17a3a134582",
+      "sha256": "f71857facbd6b2e94d66ad85ee605fb4200c91f8b4f6bf7393e9d92b57754e9b",
+      "raw_offset": "0x86ced",
+      "loaded_address": "0x616ed",
+      "bytes": 4,
       "le_pointers": 0
     },
     {

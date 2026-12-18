@@ -33843,6 +33843,11 @@ for _symbol, _raw, _public, _size in (
     LEAVES[_symbol] = (_raw, 3)
     LEAF_CODE_SLICES[_symbol] = (_public, 0, 3, _size)
 
+LEAVES['finish_read_slots_'] = (0x86cdd, 14)
+LEAF_CODE_SLICES['finish_read_slots_'] = ('finish_read_slots_', 0, 14, 18)
+LEAVES['finish_read_count_'] = (0x86ced, 4)
+LEAF_CODE_SLICES['finish_read_count_'] = ('finish_read_slots_', 14, 18, 18)
+
 if __name__ == '__main__':
     _cli_main()
 

@@ -121,12 +121,9 @@ read_:
 .check_chunk_end:
     cmp eax, dword [esp + 0x14]
     jb short .translate_byte
-    mov ecx, dword [esp + 4]
-    mov ah, byte [esp + 0xd]
-    mov dword [esp + 8], esi
-    sub ecx, edx
+    times 14 db 0 ; C-owned read chunk frame updates
     add ebp, edx
-    mov dword [esp + 4], ecx
+    times 4 db 0 ; C-owned read chunk count store
     test ah, 0x20
     jne short .return_count
     test ecx, ecx

@@ -1,5 +1,9 @@
 # Unresolved C restoration attempts
 
+## DOS read frame increment
+
+Watcom rejects an EBP-modifying register binding. The surrounding stack updates compile exactly; the EBP increment remains assembly.
+
 ## Text-write count store
 
 Ten frame-relative C variants failed in Watcom with internal compiler errors. The count store remains inline.
