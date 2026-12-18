@@ -36,7 +36,7 @@ probe_video_adapter:
     cmp al, 0x1a
     jne near .unknown
     mov edi, vga_rom_signature
-    mov eax, 4
+    times 5 db 0 ; C supplies the register constant.
     mov esi, dword [video_rom_offset]
     mov dx, word [video_rom_selector]
     mov ecx, ds
@@ -56,11 +56,11 @@ probe_video_adapter:
     pop ds
     test ecx, ecx
     jne short .check_numbered_signature
-    mov eax, 3
+    times 5 db 0 ; C supplies the register constant.
     jmp near .done
 .check_numbered_signature:
     mov edi, numbered_rom_signature
-    mov eax, 9
+    times 5 db 0 ; C supplies the register constant.
     mov esi, dword [video_rom_offset]
     mov dx, word [video_rom_selector]
     mov ecx, ds
@@ -80,7 +80,7 @@ probe_video_adapter:
     pop ds
     test ecx, ecx
     jne short .prepare_oak_search
-    mov eax, 4
+    times 5 db 0 ; C supplies the register constant.
     jmp near .done
 .prepare_oak_search:
     mov dword [ebp - 8], 0x200
@@ -112,7 +112,7 @@ probe_video_adapter:
     je short .prepare_trident_search
 .compare_oak:
     mov esi, oak_rom_signature
-    mov eax, 3
+    times 5 db 0 ; C supplies the register constant.
     mov edx, ds
     push ds
     push es
@@ -342,7 +342,7 @@ probe_video_adapter:
     xor ebx, ebx
     xor ecx, ecx
     push 0
-    mov eax, 0x10
+    times 5 db 0 ; C supplies the register constant.
     mov esi, dword [ebp - 0x1e]
     call call_graphics_real_mode_interrupt
     cmp ax, strict word 0x4f
@@ -364,7 +364,7 @@ probe_video_adapter:
     call free_graphics_dos_buffer
     test dl, dl
     je short .unknown
-    mov eax, 1
+    times 5 db 0 ; C supplies the register constant.
     jmp short .done
 .unknown:
     xor eax, eax

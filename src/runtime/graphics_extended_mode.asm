@@ -47,7 +47,7 @@ set_extended_graphics_mode:
     movsx ecx, si
     push 0
     xor ebx, ebx
-    mov eax, 0x10
+    times 5 db 0 ; C supplies the register constant.
     call call_graphics_real_mode_interrupt
     mov dword [ebp - 4], eax
     cmp ax, strict word 0x4f
@@ -76,7 +76,7 @@ set_extended_graphics_mode:
     jne short .failure
     cmp word [ebp - 0x104], 0xa000
     jne short .failure
-    mov eax, 0x4f02
+    times 5 db 0 ; C supplies the register constant.
     mov ebx, esi
     xor ecx, ecx
     xor edx, edx
@@ -362,7 +362,7 @@ set_extended_graphics_mode:
     cwde
     out dx, al
 .success:
-    mov eax, 1
+    times 5 db 0 ; C supplies the register constant.
 .done:
     leave
     pop es

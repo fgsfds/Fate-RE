@@ -72,6 +72,67 @@
       "source_sha256": "c9024aeb79a10a157737ecc2a13bfeb899d719bc64546041728ea9af8a8fe183",
       "public_sha256": "3097f64c924df10898031156085919964712aab545f4e8887f76f6e82b542bc7",
       "inline_ranges": []
+    },
+    "set_vbe_mode_retry_": {
+      "source": "src/runtime/graphics_vbe_retry.c",
+      "source_sha256": "3300149bd222a2da6f88caeba0fee70cb910c4fdd0b226966b0a54b71ce1108e",
+      "public_sha256": "ba8e3a9330c17b6c90b83ca040df60a8de05c5624cea920539cc2fba11898922",
+      "inline_ranges": [
+        [
+          11,
+          17
+        ],
+        [
+          38,
+          44
+        ]
+      ]
+    },
+    "draw_clipped_patterned_line_": {
+      "source": "src/runtime/graphics_clip_wrapper.c",
+      "source_sha256": "fafcf632589090fa8022be54c59bedfc4367672928ff36cc03ced84e684e8332",
+      "public_sha256": "17cd4cfb13c3f5c285d13c9ffaba06ed65762cd847307ba9d7bb11b80da875b0",
+      "inline_ranges": []
+    },
+    "toggle_graphics_cursor_line_": {
+      "source": "src/runtime/graphics_clip_helpers.c",
+      "source_sha256": "6ee63a2a667c6d74be765cc7f59257c653a4ab4a98ecb3e8671df7311243f6ca",
+      "public_sha256": "5b8d81cd493fbd4b6eae7e41accb118bc8af48c10628d670ff1582b093ce9bc5",
+      "inline_ranges": [
+        [
+          37,
+          41
+        ],
+        [
+          95,
+          101
+        ],
+        [
+          111,
+          115
+        ]
+      ]
+    },
+    "clear_graphics_region_": {
+      "source": "src/runtime/graphics_clip_helpers.c",
+      "source_sha256": "6ee63a2a667c6d74be765cc7f59257c653a4ab4a98ecb3e8671df7311243f6ca",
+      "public_sha256": "92929cd3552bf93b7a2a5dde5234d4b82c904a5ad4688f729bac3b51306f135f",
+      "inline_ranges": []
+    },
+    "detect_legacy_video_bios_": {
+      "source": "src/runtime/graphics_legacy_bios.c",
+      "source_sha256": "531b6f462d146daa8a14349ae5586a0cf9ebb430f5f9aba92b47e66f9756078c",
+      "public_sha256": "ea5154f5ca800626dcec1b6f29fe4550dc5c73ee479fcc2ab902b4988f2512b8",
+      "inline_ranges": [
+        [
+          11,
+          17
+        ],
+        [
+          41,
+          47
+        ]
+      ]
     }
   },
   "spans": [
@@ -233,6 +294,86 @@
       "public": "get_fill_pattern_",
       "start": 12,
       "end": 17,
+      "bytes": 5
+    },
+    {
+      "symbol": "graphics_immediate_95dbe_",
+      "raw_offset": "0x95dbe",
+      "public": "set_vbe_mode_retry_",
+      "start": 60,
+      "end": 65,
+      "bytes": 5
+    },
+    {
+      "symbol": "graphics_immediate_95e20_",
+      "raw_offset": "0x95e20",
+      "public": "set_vbe_mode_retry_",
+      "start": 0,
+      "end": 5,
+      "bytes": 5
+    },
+    {
+      "symbol": "graphics_immediate_960fa_",
+      "raw_offset": "0x960fa",
+      "public": "draw_clipped_patterned_line_",
+      "start": 167,
+      "end": 172,
+      "bytes": 5
+    },
+    {
+      "symbol": "graphics_immediate_9850f_",
+      "raw_offset": "0x9850f",
+      "public": "toggle_graphics_cursor_line_",
+      "start": 9,
+      "end": 14,
+      "bytes": 5
+    },
+    {
+      "symbol": "graphics_immediate_9853e_",
+      "raw_offset": "0x9853e",
+      "public": "clear_graphics_region_",
+      "start": 7,
+      "end": 12,
+      "bytes": 5
+    },
+    {
+      "symbol": "graphics_immediate_9854d_",
+      "raw_offset": "0x9854d",
+      "public": "detect_legacy_video_bios_",
+      "start": 55,
+      "end": 60,
+      "bytes": 5
+    },
+    {
+      "symbol": "graphics_immediate_9857c_",
+      "raw_offset": "0x9857c",
+      "public": "toggle_graphics_cursor_line_",
+      "start": 9,
+      "end": 14,
+      "bytes": 5
+    },
+    {
+      "symbol": "graphics_immediate_985cd_",
+      "raw_offset": "0x985cd",
+      "public": "clear_graphics_region_",
+      "start": 7,
+      "end": 12,
+      "bytes": 5
+    },
+    {
+      "symbol": "graphics_immediate_98819_",
+      "raw_offset": "0x98819",
+      "public": "set_vbe_mode_retry_",
+      "start": 60,
+      "end": 65,
+      "bytes": 5
+    },
+    {
+      "symbol": "graphics_immediate_98859_",
+      "raw_offset": "0x98859",
+      "public": "draw_clipped_patterned_line_",
+      "start": 167,
+      "end": 172,
       "bytes": 5
     }
   ]

@@ -35604,6 +35604,16 @@ LEAF_CONTEXT_SHA256['presentation_extent_ebx_'] = '0bd13a6cbca03e4c41a425c195d40
 
 # Reuse signed comparison results and pixel-to-byte shifts from verified C.
 RENDER_NATIVE_SLICES = (
+    ('graphics_immediate_95dbe_', 0x95dbe, 'set_vbe_mode_retry_', 60, 65, 83, 'vberet'),
+    ('graphics_immediate_95e20_', 0x95e20, 'set_vbe_mode_retry_', 0, 5, 83, 'vberet'),
+    ('graphics_immediate_960fa_', 0x960fa, 'draw_clipped_patterned_line_', 167, 172, 176, 'gclipwr'),
+    ('graphics_immediate_9850f_', 0x9850f, 'toggle_graphics_cursor_line_', 9, 14, 155, 'gfxclip'),
+    ('graphics_immediate_9853e_', 0x9853e, 'clear_graphics_region_', 7, 12, 94, 'gfxclip'),
+    ('graphics_immediate_9854d_', 0x9854d, 'detect_legacy_video_bios_', 55, 60, 64, 'legbios'),
+    ('graphics_immediate_9857c_', 0x9857c, 'toggle_graphics_cursor_line_', 9, 14, 155, 'gfxclip'),
+    ('graphics_immediate_985cd_', 0x985cd, 'clear_graphics_region_', 7, 12, 94, 'gfxclip'),
+    ('graphics_immediate_98819_', 0x98819, 'set_vbe_mode_retry_', 60, 65, 83, 'vberet'),
+    ('graphics_immediate_98859_', 0x98859, 'draw_clipped_patterned_line_', 167, 172, 176, 'gclipwr'),
     ('mono_pattern_count_', 0x97547, 'get_fill_pattern_', 12, 17, 42, 'gfxfill'),
     ('two_bit_pattern_count_', 0x97584, 'get_fill_pattern_', 12, 17, 42, 'gfxfill'),
     ('two_bit_scan_count_', 0x9763f, 'get_fill_pattern_', 12, 17, 42, 'gfxfill'),
