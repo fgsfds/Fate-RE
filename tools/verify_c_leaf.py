@@ -36085,3 +36085,12 @@ for _i, (_raw, _size) in enumerate(((0x70b55, 10), (0x70f65, 10), (0x71011, 10),
     _symbol = f'presentation_queue_offset_{_i}_'
     LEAVES[_symbol] = (_raw, _size)
     LEAF_CODE_SLICES[_symbol] = ('presentation_queue_offset_', 0, _size, 11)
+
+
+# Indexed presentation queue flag loads, with their DATA relocation.
+DATA_OFFSETS['_presentation_flags'] = 0x191763
+LEAF_CONTEXT_FIXUPS['read_presentation_flag_'] = {4: ('_presentation_flags', False)}
+for _i, _raw in enumerate((0x70b5f, 0x70b74, 0x70f6f, 0x70f80, 0x7101b)):
+    _symbol = f'presentation_queue_flag_{_i}_'
+    LEAVES[_symbol] = (_raw, 6)
+    LEAF_CODE_SLICES[_symbol] = ('read_presentation_flag_', 2, 8, 9)

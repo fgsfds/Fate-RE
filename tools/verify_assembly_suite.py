@@ -8160,6 +8160,21 @@ for _raw, _size in ((0x70b55, 10), (0x70f65, 10), (0x71011, 10), (0x71034, 7)):
 for _symbol, _slices in _queue_offsets.items():
     _split_assembly_c_slices(_symbol, tuple(sorted(_slices)), 'queue_offset')
 
+
+# Indexed presentation queue flag loads.
+_flag_slices = {}
+for _raw in (0x70b5f, 0x70b74, 0x70f6f, 0x70f80, 0x7101b):
+    _address = _raw - 0x25600
+    _row = next(row for row in ROUTINES if row[3] <= _address and _address + 6 <= row[3] + row[4])
+    _start = _address - _row[3]
+    _entry = _flag_slices.setdefault(_row[0], ([], {}))
+    _entry[0].append((_start, _start + 6))
+    _entry[1][_start + 2] = 0x211763
+    SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
+for _symbol, (_slices, _relocs) in _flag_slices.items():
+    _split_assembly_c_slices(_symbol, tuple(sorted(_slices)), 'queue_flag', _relocs)
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

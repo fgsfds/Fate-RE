@@ -1,0 +1,77 @@
+{
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "source_sha256": "9b78d6e254c2af0180de286492bf0b14ba180b9e9fb8a952e73b34d67f066056",
+  "object_sha256": "4de3b1b52321ef59e27847b52a132e8b5a7ac62807ef732bda671750274050af",
+  "transfers": [
+    {
+      "symbol": "presentation_queue_flag_0_",
+      "raw_offset": 461663,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "read_presentation_flag_",
+      "compiler_slice": [
+        2,
+        8
+      ],
+      "compiler_public_bytes": 9
+    },
+    {
+      "symbol": "presentation_queue_flag_1_",
+      "raw_offset": 461684,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "read_presentation_flag_",
+      "compiler_slice": [
+        2,
+        8
+      ],
+      "compiler_public_bytes": 9
+    },
+    {
+      "symbol": "presentation_queue_flag_2_",
+      "raw_offset": 462703,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "read_presentation_flag_",
+      "compiler_slice": [
+        2,
+        8
+      ],
+      "compiler_public_bytes": 9
+    },
+    {
+      "symbol": "presentation_queue_flag_3_",
+      "raw_offset": 462720,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "read_presentation_flag_",
+      "compiler_slice": [
+        2,
+        8
+      ],
+      "compiler_public_bytes": 9
+    },
+    {
+      "symbol": "presentation_queue_flag_4_",
+      "raw_offset": 462875,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "read_presentation_flag_",
+      "compiler_slice": [
+        2,
+        8
+      ],
+      "compiler_public_bytes": 9
+    }
+  ]
+}

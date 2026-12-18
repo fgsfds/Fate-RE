@@ -113,11 +113,11 @@ nextpage:
 
 .branch_4b555:
     times 10 db 0 ; C-owned presentation queue offset
-    mov dl, [eax + frame_state_191763]
+    times 6 db 0 ; C-owned presentation queue flag load
     and dl, 0x80
     and edx, strict dword 0xff
     jnz near .branch_4b5ed
-    mov dl, [eax + frame_state_191763]
+    times 6 db 0 ; C-owned presentation queue flag load
     and dl, 0x7f
     mov ebx, [display_page_count]
     and edx, strict dword 0xff
@@ -445,11 +445,11 @@ nextpage:
 
 .branch_4b965:
     times 10 db 0 ; C-owned presentation queue offset
-    mov dl, [eax + frame_state_191763]
+    times 6 db 0 ; C-owned presentation queue flag load
     and dl, 0x80
     and edx, strict dword 0xff
     jz short .branch_4b9f0
-    mov dl, [eax + frame_state_191763]
+    times 6 db 0 ; C-owned presentation queue flag load
     and dl, 0x7f
     and edx, strict dword 0xff
     cmp edx, 0x2
@@ -491,7 +491,7 @@ nextpage:
 
 .branch_4ba11:
     times 10 db 0 ; C-owned presentation queue offset
-    mov dl, [eax + frame_state_191763]
+    times 6 db 0 ; C-owned presentation queue flag load
     and dl, 0x7f
     and edx, strict dword 0xff
     test edx, edx

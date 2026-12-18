@@ -1,5 +1,9 @@
 # Unresolved C restoration attempts
 
+## Presentation queue flag loads
+
+Watcom reproduced the indexed byte load with the original register allocation. The mask and subsequent branches remain in assembly. The verifier checks the DATA relocation at each placement.
+
 ## Presentation queue offsets
 
 The shift-and-add expression reproduced the original register sequence with the size-oriented default optimization. Other optimization settings produced multiplication or address arithmetic variants.
