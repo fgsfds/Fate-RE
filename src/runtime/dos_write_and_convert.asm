@@ -141,10 +141,7 @@ write_:
     times 8 db 0 ; C-owned write chunk reset
 
 .copy_source_byte:
-    mov eax, dword [ebp - 8]
-    mov edx, dword [ebp - 0xc]
-    mov ebx, dword [ebp - 0xc]
-    mov ecx, dword [ebp - 4]
+    times 12 db 0 ; C-owned text-write copy cursors
     inc ebx
     inc ecx
     mov dl, byte [edx]

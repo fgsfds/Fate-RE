@@ -570,6 +570,11 @@
       "source": "src/runtime/write_tail_prepare.c",
       "evidence": "tools/data/watcom-write-tail-prepare-transfer.json",
       "sha256": "863a316986cbfcee04968b5f1968876060808b9177ddf91923cde070ad1a9f9f"
+    },
+    {
+      "source": "src/runtime/write_copy_prepare.c",
+      "evidence": "tools/data/watcom-write-copy-prepare-transfer.json",
+      "sha256": "11127207ef8b28d746f76ffa60a5d9d6dce49c5d621238eda8c239be60c8a3fa"
     }
   ]
 }
