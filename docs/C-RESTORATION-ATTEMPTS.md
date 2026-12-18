@@ -1,5 +1,11 @@
 # Unresolved C restoration attempts
 
+## Byte-pixel copy intrinsic
+
+A Watcom C draft using the memcpy intrinsic produced 11 bytes for the
+9-byte segmented copy. It saved and restored EDI and emitted REPNE MOVSB
+instead of the original REP MOVSB. The original placement remains unchanged.
+
 ## Planar tail mask
 
 A direct unsigned C shift produced a 22-byte function with a widened
