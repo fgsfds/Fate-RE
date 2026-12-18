@@ -111,7 +111,7 @@ set_extended_graphics_mode:
     push bp
     int 0x10
     pop bp
-    xor ah, ah
+    times 2 db 0 ; C supplies the graphics byte operation.
     movsx edx, ax
     movsx eax, si
     cmp edx, eax
@@ -192,7 +192,7 @@ set_extended_graphics_mode:
     sub eax, eax
     in al, dx
     and al, 0xf7
-    xor ah, ah
+    times 2 db 0 ; C supplies the graphics byte operation.
     cwde
     times 3 db 0 ; C supplies the graphics offset operation.
     mov edx, 0x1ce
@@ -278,7 +278,7 @@ set_extended_graphics_mode:
     sub eax, eax
     in al, dx
     and al, 0xf3
-    xor ah, ah
+    times 2 db 0 ; C supplies the graphics byte operation.
     or al, 4
     jmp near .write_graphics_byte
 .set_mode_and_enable_extensions:
@@ -357,7 +357,7 @@ set_extended_graphics_mode:
     sub eax, eax
     in al, dx
     and al, 0xfe
-    xor ah, ah
+    times 2 db 0 ; C supplies the graphics byte operation.
 .write_graphics_byte:
     cwde
     out dx, al

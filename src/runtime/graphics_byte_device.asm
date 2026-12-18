@@ -212,7 +212,7 @@ select_sequencer_bank:
     out dx, al
     inc dx
     in al, dx
-    and al, 0xf0
+    times 2 db 0 ; C supplies the graphics byte operation.
     db 0x0a, 0xc4 ; or al, ah, register-destination encoding.
     shl ah, 1
     shl ah, 1
@@ -240,7 +240,7 @@ select_sequencer_bank:
     out dx, al
     inc dx
     in al, dx
-    and al, 0xf0
+    times 2 db 0 ; C supplies the graphics byte operation.
     mov ah, byte ss:[current_bank]
     and ah, 0xc
     db 0x0a, 0xc4 ; or al, ah, register-destination encoding.

@@ -57,7 +57,7 @@ draw_graphics_span:
     movsx esi, word [ebp - 8]
     and al, 7
     mov edx, dword [ecx + 0x3c]
-    xor ah, ah
+    times 2 db 0 ; C supplies the graphics byte operation.
     mov dword [ebp - 4], edx
     movsx ecx, ax
     movsx edx, word [drawing_action]

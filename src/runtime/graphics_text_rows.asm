@@ -296,12 +296,12 @@ configure_other_text_font:
     mov ecx, 0x1000
 .fill_character_words:
     stosw
-    inc al
+    times 2 db 0 ; C supplies the graphics byte operation.
     loop .fill_character_words
     pop es
     mov eax, [ebp-8]
     times 6 db 0 ; C supplies the register sequence.
-    and al, 0xf
+    times 2 db 0 ; C supplies the graphics byte operation.
     video_bios
     mov eax, 0x1103
     video_bios_without_arguments

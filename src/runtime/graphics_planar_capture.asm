@@ -204,9 +204,9 @@ draw_patterned_planar_span:
     jne short .advance_head
     mov al, 8
     db 0x8a, 0xe5 ; mov ah, ch, register-destination encoding.
-    not ah
+    times 2 db 0 ; C supplies the graphics byte operation.
     db 0x0a, 0xe3 ; or ah, bl, register-destination encoding.
-    not ah
+    times 2 db 0 ; C supplies the graphics byte operation.
     out dx, ax
     db 0x32, 0xc0 ; xor al, al, register-destination encoding.
     xchg byte es:[edi], al

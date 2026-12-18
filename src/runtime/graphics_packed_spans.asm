@@ -54,7 +54,7 @@ draw_patterned_mono_span:
     db 0x8a, 0xc3 ; mov al, bl, register-destination encoding.
     db 0x22, 0xc5 ; and al, ch, register-destination encoding.
     db 0x22, 0xef ; and ch, bh, register-destination encoding.
-    not ch
+    times 2 db 0 ; C supplies the graphics byte operation.
     call esi
     inc edi
 .whole_bytes:
@@ -64,7 +64,7 @@ draw_patterned_mono_span:
     je short .trailing_bits
     db 0x8a, 0xc3 ; mov al, bl, register-destination encoding.
     db 0x8a, 0xef ; mov ch, bh, register-destination encoding.
-    not ch
+    times 2 db 0 ; C supplies the graphics byte operation.
     db 0x66, 0x36 ; operand and SS prefixes for compiled comparison
     times 7 db 0 ; compiled comparison
     jne short .draw_next_byte
@@ -90,7 +90,7 @@ draw_patterned_mono_span:
     db 0x8a, 0xc3 ; mov al, bl, register-destination encoding.
     db 0x22, 0xc5 ; and al, ch, register-destination encoding.
     db 0x22, 0xef ; and ch, bh, register-destination encoding.
-    not ch
+    times 2 db 0 ; C supplies the graphics byte operation.
     call esi
 .done:
     pop esi
@@ -166,7 +166,7 @@ draw_patterned_two_bit_span:
     db 0x8a, 0xc6 ; mov al, dh, register-destination encoding.
     db 0x22, 0xc5 ; and al, ch, register-destination encoding.
     db 0x22, 0xef ; and ch, bh, register-destination encoding.
-    not ch
+    times 2 db 0 ; C supplies the graphics byte operation.
     call esi
     inc edi
     xchg dh, dl
@@ -178,7 +178,7 @@ draw_patterned_two_bit_span:
     je short .trailing_pixels
     db 0x8a, 0xc6 ; mov al, dh, register-destination encoding.
     db 0x8a, 0xef ; mov ch, bh, register-destination encoding.
-    not ch
+    times 2 db 0 ; C supplies the graphics byte operation.
     db 0x66, 0x36 ; operand and SS prefixes for compiled comparison
     times 7 db 0 ; compiled comparison
     jne short .draw_next_byte
@@ -199,7 +199,7 @@ draw_patterned_two_bit_span:
     je short .trailing_pixels
     db 0x8a, 0xc6 ; mov al, dh, register-destination encoding.
     db 0x8a, 0xef ; mov ch, bh, register-destination encoding.
-    not ch
+    times 2 db 0 ; C supplies the graphics byte operation.
     jmp short .draw_next_byte
 .trailing_pixels:
     pop ebp
@@ -213,7 +213,7 @@ draw_patterned_two_bit_span:
     db 0x8a, 0xc6 ; mov al, dh, register-destination encoding.
     db 0x22, 0xc5 ; and al, ch, register-destination encoding.
     db 0x22, 0xef ; and ch, bh, register-destination encoding.
-    not ch
+    times 2 db 0 ; C supplies the graphics byte operation.
     call esi
 .done:
     pop esi
@@ -223,7 +223,7 @@ draw_patterned_two_bit_span:
 scan_packed_pixels_left:
     db 0x8a, 0xe2 ; mov ah, dl, register-destination encoding.
     inc ebx
-    not ch
+    times 2 db 0 ; C supplies the graphics byte operation.
     mov dl, byte es:[edi]
 .compare_pixel:
     db 0x8a, 0xf2 ; mov dh, dl, register-destination encoding.
@@ -251,7 +251,7 @@ scan_packed_pixels_left:
     ret
 
 scan_mono_pixels_right:
-    not ch
+    times 2 db 0 ; C supplies the graphics byte operation.
     db 0x8a, 0xf5 ; mov dh, ch, register-destination encoding.
     shl dh, 1
     neg dh
@@ -322,7 +322,7 @@ scan_two_bit_pixels_right:
 .compare_byte:
     mov ah, byte es:[edi]
     db 0x32, 0xe0 ; xor ah, al, register-destination encoding.
-    not ah
+    times 2 db 0 ; C supplies the graphics byte operation.
     db 0x8a, 0xcc ; mov cl, ah, register-destination encoding.
     and cl, 0xaa
     and ah, 0x55

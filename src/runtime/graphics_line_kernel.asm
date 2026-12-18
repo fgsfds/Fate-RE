@@ -118,7 +118,7 @@ execute_graphics_line_kernel:
     mov byte [ebx], 0x7f
     inc ebx
     sub al, bl
-    dec al
+    times 2 db 0 ; C supplies the graphics byte operation.
     mov byte [ebx], al
     inc ebx
     mov byte [ebx], 0x81
@@ -154,7 +154,7 @@ execute_graphics_line_kernel:
     mov edi, dword [ebp - 0x1c]
     sub al, bl
     sar esi, 1
-    dec al
+    times 2 db 0 ; C supplies the graphics byte operation.
     mov edx, esi
     mov byte [ebx], al
     inc ebx

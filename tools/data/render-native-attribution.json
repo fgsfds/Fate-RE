@@ -307,6 +307,48 @@
       "source_sha256": "0223b4ff0480b3fb46025d85372437b4de7bec2fc0bbf4638f69325c07b091b3",
       "public_sha256": "0c01bd1d161a9254b01144b6e735d7ad57dc1ade37654285cc67727582575c92",
       "inline_ranges": []
+    },
+    "invert_ch_": {
+      "source": "src/runtime/graphics_byte_operations.c",
+      "source_sha256": "1949db1eaf58fa09e0467a15857b61cc932c04f61cf8361b84fab35f2cff0d12",
+      "public_sha256": "1620fce9c899465b3d5bfc9d45d9d698dcb1aa84c98ce40948a44d299d8b4dda",
+      "inline_ranges": []
+    },
+    "invert_ah_": {
+      "source": "src/runtime/graphics_byte_operations.c",
+      "source_sha256": "1949db1eaf58fa09e0467a15857b61cc932c04f61cf8361b84fab35f2cff0d12",
+      "public_sha256": "6aaed4bf354a8cf05266ae1d4ec3b669272d612ddedc6d3508d4d4e11d0cda2f",
+      "inline_ranges": []
+    },
+    "inc_al_": {
+      "source": "src/runtime/graphics_byte_operations.c",
+      "source_sha256": "1949db1eaf58fa09e0467a15857b61cc932c04f61cf8361b84fab35f2cff0d12",
+      "public_sha256": "d357471e73c26a20f7249a263969638c453ef8cb94553af4998fd2ccc6c4e291",
+      "inline_ranges": []
+    },
+    "dec_al_": {
+      "source": "src/runtime/graphics_byte_operations.c",
+      "source_sha256": "1949db1eaf58fa09e0467a15857b61cc932c04f61cf8361b84fab35f2cff0d12",
+      "public_sha256": "2498a573af1728bd914ca25758049c2a9486039ae219acbc8065a21e29269f04",
+      "inline_ranges": []
+    },
+    "clear_ah_": {
+      "source": "src/runtime/graphics_byte_operations.c",
+      "source_sha256": "1949db1eaf58fa09e0467a15857b61cc932c04f61cf8361b84fab35f2cff0d12",
+      "public_sha256": "dbc6e2a6bdc943c79f1428cb5504553bd3a179cef7d1745e7a8b511aa2396a38",
+      "inline_ranges": []
+    },
+    "mask_al_": {
+      "source": "src/runtime/graphics_byte_operations.c",
+      "source_sha256": "1949db1eaf58fa09e0467a15857b61cc932c04f61cf8361b84fab35f2cff0d12",
+      "public_sha256": "3bc08a2dad87fbf123203ed9a4bca768575148ca3c5b538533af3c3931dde0f8",
+      "inline_ranges": []
+    },
+    "mask_high_al_": {
+      "source": "src/runtime/graphics_byte_operations.c",
+      "source_sha256": "1949db1eaf58fa09e0467a15857b61cc932c04f61cf8361b84fab35f2cff0d12",
+      "public_sha256": "3f74e3a569f1b7c80505cc22208163084427c8830c04edc43b70601f4081690b",
+      "inline_ranges": []
     }
   },
   "spans": [
@@ -1213,6 +1255,374 @@
       "start": 0,
       "end": 3,
       "bytes": 3
+    },
+    {
+      "symbol": "graphics_byte_op_98099_",
+      "raw_offset": "0x98099",
+      "public": "dec_al_",
+      "start": 0,
+      "end": 2,
+      "bytes": 2
+    },
+    {
+      "symbol": "graphics_byte_op_980b2_",
+      "raw_offset": "0x980b2",
+      "public": "inc_al_",
+      "start": 0,
+      "end": 2,
+      "bytes": 2
+    },
+    {
+      "symbol": "graphics_byte_op_980ca_",
+      "raw_offset": "0x980ca",
+      "public": "dec_al_",
+      "start": 0,
+      "end": 2,
+      "bytes": 2
+    },
+    {
+      "symbol": "graphics_byte_op_980e2_",
+      "raw_offset": "0x980e2",
+      "public": "inc_al_",
+      "start": 0,
+      "end": 2,
+      "bytes": 2
+    },
+    {
+      "symbol": "graphics_byte_op_980fb_",
+      "raw_offset": "0x980fb",
+      "public": "dec_al_",
+      "start": 0,
+      "end": 2,
+      "bytes": 2
+    },
+    {
+      "symbol": "graphics_byte_op_98114_",
+      "raw_offset": "0x98114",
+      "public": "inc_al_",
+      "start": 0,
+      "end": 2,
+      "bytes": 2
+    },
+    {
+      "symbol": "graphics_byte_op_9812d_",
+      "raw_offset": "0x9812d",
+      "public": "dec_al_",
+      "start": 0,
+      "end": 2,
+      "bytes": 2
+    },
+    {
+      "symbol": "graphics_byte_op_98146_",
+      "raw_offset": "0x98146",
+      "public": "inc_al_",
+      "start": 0,
+      "end": 2,
+      "bytes": 2
+    },
+    {
+      "symbol": "graphics_byte_op_9815f_",
+      "raw_offset": "0x9815f",
+      "public": "dec_al_",
+      "start": 0,
+      "end": 2,
+      "bytes": 2
+    },
+    {
+      "symbol": "graphics_byte_op_98178_",
+      "raw_offset": "0x98178",
+      "public": "inc_al_",
+      "start": 0,
+      "end": 2,
+      "bytes": 2
+    },
+    {
+      "symbol": "graphics_byte_op_97feb_",
+      "raw_offset": "0x97feb",
+      "public": "mask_high_al_",
+      "start": 0,
+      "end": 2,
+      "bytes": 2
+    },
+    {
+      "symbol": "graphics_byte_op_981a5_",
+      "raw_offset": "0x981a5",
+      "public": "inc_al_",
+      "start": 0,
+      "end": 2,
+      "bytes": 2
+    },
+    {
+      "symbol": "graphics_byte_op_981db_",
+      "raw_offset": "0x981db",
+      "public": "inc_al_",
+      "start": 0,
+      "end": 2,
+      "bytes": 2
+    },
+    {
+      "symbol": "graphics_byte_op_98213_",
+      "raw_offset": "0x98213",
+      "public": "inc_al_",
+      "start": 0,
+      "end": 2,
+      "bytes": 2
+    },
+    {
+      "symbol": "graphics_byte_op_98249_",
+      "raw_offset": "0x98249",
+      "public": "inc_al_",
+      "start": 0,
+      "end": 2,
+      "bytes": 2
+    },
+    {
+      "symbol": "graphics_byte_op_9827b_",
+      "raw_offset": "0x9827b",
+      "public": "dec_al_",
+      "start": 0,
+      "end": 2,
+      "bytes": 2
+    },
+    {
+      "symbol": "graphics_byte_op_982b1_",
+      "raw_offset": "0x982b1",
+      "public": "inc_al_",
+      "start": 0,
+      "end": 2,
+      "bytes": 2
+    },
+    {
+      "symbol": "graphics_byte_op_9918d_",
+      "raw_offset": "0x9918d",
+      "public": "invert_ah_",
+      "start": 0,
+      "end": 2,
+      "bytes": 2
+    },
+    {
+      "symbol": "graphics_byte_op_97ebd_",
+      "raw_offset": "0x97ebd",
+      "public": "mask_high_al_",
+      "start": 0,
+      "end": 2,
+      "bytes": 2
+    },
+    {
+      "symbol": "graphics_byte_op_97efb_",
+      "raw_offset": "0x97efb",
+      "public": "mask_high_al_",
+      "start": 0,
+      "end": 2,
+      "bytes": 2
+    },
+    {
+      "symbol": "graphics_byte_op_95e84_",
+      "raw_offset": "0x95e84",
+      "public": "clear_ah_",
+      "start": 0,
+      "end": 2,
+      "bytes": 2
+    },
+    {
+      "symbol": "graphics_byte_op_95f58_",
+      "raw_offset": "0x95f58",
+      "public": "clear_ah_",
+      "start": 0,
+      "end": 2,
+      "bytes": 2
+    },
+    {
+      "symbol": "graphics_byte_op_96033_",
+      "raw_offset": "0x96033",
+      "public": "clear_ah_",
+      "start": 0,
+      "end": 2,
+      "bytes": 2
+    },
+    {
+      "symbol": "graphics_byte_op_960f6_",
+      "raw_offset": "0x960f6",
+      "public": "clear_ah_",
+      "start": 0,
+      "end": 2,
+      "bytes": 2
+    },
+    {
+      "symbol": "graphics_byte_op_99129_",
+      "raw_offset": "0x99129",
+      "public": "dec_al_",
+      "start": 0,
+      "end": 2,
+      "bytes": 2
+    },
+    {
+      "symbol": "graphics_byte_op_990c4_",
+      "raw_offset": "0x990c4",
+      "public": "dec_al_",
+      "start": 0,
+      "end": 2,
+      "bytes": 2
+    },
+    {
+      "symbol": "graphics_byte_op_9765c_",
+      "raw_offset": "0x9765c",
+      "public": "invert_ch_",
+      "start": 0,
+      "end": 2,
+      "bytes": 2
+    },
+    {
+      "symbol": "graphics_byte_op_97702_",
+      "raw_offset": "0x97702",
+      "public": "invert_ah_",
+      "start": 0,
+      "end": 2,
+      "bytes": 2
+    },
+    {
+      "symbol": "graphics_byte_op_97511_",
+      "raw_offset": "0x97511",
+      "public": "invert_ch_",
+      "start": 0,
+      "end": 2,
+      "bytes": 2
+    },
+    {
+      "symbol": "graphics_byte_op_97522_",
+      "raw_offset": "0x97522",
+      "public": "invert_ch_",
+      "start": 0,
+      "end": 2,
+      "bytes": 2
+    },
+    {
+      "symbol": "graphics_byte_op_975f3_",
+      "raw_offset": "0x975f3",
+      "public": "invert_ch_",
+      "start": 0,
+      "end": 2,
+      "bytes": 2
+    },
+    {
+      "symbol": "graphics_byte_op_97607_",
+      "raw_offset": "0x97607",
+      "public": "invert_ch_",
+      "start": 0,
+      "end": 2,
+      "bytes": 2
+    },
+    {
+      "symbol": "graphics_byte_op_97558_",
+      "raw_offset": "0x97558",
+      "public": "invert_ch_",
+      "start": 0,
+      "end": 2,
+      "bytes": 2
+    },
+    {
+      "symbol": "graphics_byte_op_97635_",
+      "raw_offset": "0x97635",
+      "public": "invert_ch_",
+      "start": 0,
+      "end": 2,
+      "bytes": 2
+    },
+    {
+      "symbol": "graphics_byte_op_97652_",
+      "raw_offset": "0x97652",
+      "public": "invert_ch_",
+      "start": 0,
+      "end": 2,
+      "bytes": 2
+    },
+    {
+      "symbol": "graphics_byte_op_97685_",
+      "raw_offset": "0x97685",
+      "public": "invert_ch_",
+      "start": 0,
+      "end": 2,
+      "bytes": 2
+    },
+    {
+      "symbol": "graphics_byte_op_97b84_",
+      "raw_offset": "0x97b84",
+      "public": "invert_ah_",
+      "start": 0,
+      "end": 2,
+      "bytes": 2
+    },
+    {
+      "symbol": "graphics_byte_op_97b88_",
+      "raw_offset": "0x97b88",
+      "public": "invert_ah_",
+      "start": 0,
+      "end": 2,
+      "bytes": 2
+    },
+    {
+      "symbol": "graphics_byte_op_97c39_",
+      "raw_offset": "0x97c39",
+      "public": "mask_al_",
+      "start": 0,
+      "end": 2,
+      "bytes": 2
+    },
+    {
+      "symbol": "graphics_byte_op_97cad_",
+      "raw_offset": "0x97cad",
+      "public": "invert_ch_",
+      "start": 0,
+      "end": 2,
+      "bytes": 2
+    },
+    {
+      "symbol": "graphics_byte_op_97ce4_",
+      "raw_offset": "0x97ce4",
+      "public": "mask_al_",
+      "start": 0,
+      "end": 2,
+      "bytes": 2
+    },
+    {
+      "symbol": "graphics_byte_op_97d56_",
+      "raw_offset": "0x97d56",
+      "public": "invert_ah_",
+      "start": 0,
+      "end": 2,
+      "bytes": 2
+    },
+    {
+      "symbol": "graphics_byte_op_979d0_",
+      "raw_offset": "0x979d0",
+      "public": "invert_ch_",
+      "start": 0,
+      "end": 2,
+      "bytes": 2
+    },
+    {
+      "symbol": "graphics_byte_op_98c47_",
+      "raw_offset": "0x98c47",
+      "public": "clear_ah_",
+      "start": 0,
+      "end": 2,
+      "bytes": 2
+    },
+    {
+      "symbol": "graphics_byte_op_96903_",
+      "raw_offset": "0x96903",
+      "public": "inc_al_",
+      "start": 0,
+      "end": 2,
+      "bytes": 2
+    },
+    {
+      "symbol": "graphics_byte_op_96911_",
+      "raw_offset": "0x96911",
+      "public": "mask_al_",
+      "start": 0,
+      "end": 2,
+      "bytes": 2
     }
   ]
 }

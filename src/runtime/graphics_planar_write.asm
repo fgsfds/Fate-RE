@@ -151,7 +151,7 @@ write_plane_head:
     xchg ecx, ebp
     mov ch, 0xff
     shr ch, cl
-    not ch
+    times 2 db 0 ; C supplies the graphics byte operation.
     db 0x22, 0xc5 ; and al, ch, register-destination encoding.
     db 0x8b, 0xcd ; mov ecx, ebp, register-destination encoding.
     mov ebp, 8

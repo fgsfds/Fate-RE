@@ -25,7 +25,7 @@ draw_banked_span:
     push eax
     db 0x36 ; SS prefix for the bank read.
     times 5 db 0 ; C supplies the bank read.
-    inc al
+    times 2 db 0 ; C supplies the graphics byte operation.
     call dword [select_bank]
     pop eax
 .draw:
@@ -50,7 +50,7 @@ draw_patterned_banked_span:
     push eax
     db 0x36 ; SS prefix for the bank read.
     times 5 db 0 ; C supplies the bank read.
-    inc al
+    times 2 db 0 ; C supplies the graphics byte operation.
     call dword [select_bank]
     pop eax
 .draw:
@@ -78,7 +78,7 @@ blit_banked_pixels:
     push eax
     db 0x36 ; SS prefix for the bank read.
     times 5 db 0 ; C supplies the bank read.
-    inc al
+    times 2 db 0 ; C supplies the graphics byte operation.
     call dword [select_bank]
     pop eax
 .blit:
@@ -105,7 +105,7 @@ capture_banked_pixels:
     push eax
     db 0x36 ; SS prefix for the bank read.
     times 5 db 0 ; C supplies the bank read.
-    inc al
+    times 2 db 0 ; C supplies the graphics byte operation.
     call dword [select_bank]
     pop eax
 .capture:
@@ -133,7 +133,7 @@ scan_banked_pixels_left:
     push eax
     db 0x36 ; SS prefix for the bank read.
     times 5 db 0 ; C supplies the bank read.
-    dec al
+    times 2 db 0 ; C supplies the graphics byte operation.
     call dword [select_bank]
     pop eax
 .next:
@@ -161,7 +161,7 @@ scan_banked_pixels_right:
     push eax
     db 0x36 ; SS prefix for the bank read.
     times 5 db 0 ; C supplies the bank read.
-    inc al
+    times 2 db 0 ; C supplies the graphics byte operation.
     call dword [select_bank]
     pop eax
 .next:

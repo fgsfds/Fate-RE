@@ -102,7 +102,7 @@ select_sequencer_0e_bank:
     out dx, al
     inc dx
     in al, dx
-    and al, 0xf0
+    times 2 db 0 ; C supplies the graphics byte operation.
     db 0x0a, 0xc4 ; or al, ah, register-destination encoding.
     out dx, al
     pop edx
@@ -197,7 +197,7 @@ select_crtc_35_bank:
     push eax
     db 0x36 ; SS prefix for the bank read.
     times 5 db 0 ; C supplies the bank read.
-    %4 al
+    times 2 db 0 ; C supplies the graphics byte operation.
     call dword [select_bank]
     pop eax
 .fragment_end:

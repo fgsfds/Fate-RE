@@ -39,7 +39,7 @@ scan_interleaved_left:
     jae short .compare_next
     dec edi
     not al
-    and al, 0xf
+    times 2 db 0 ; C supplies the graphics byte operation.
     out dx, al
     mov ah, byte es:[edi]
 .compare_next:
@@ -111,7 +111,7 @@ scan_interleaved_right:
     db 0x8a, 0xc5 ; mov al, ch, register-destination encoding.
     shl ch, 1
     neg ch
-    not ch
+    times 2 db 0 ; C supplies the graphics byte operation.
 .align_start:
     dec ebx
     shl al, 1
@@ -139,7 +139,7 @@ scan_interleaved_right:
     inc edi
     rol cl, 1
     db 0x8a, 0xc1 ; mov al, cl, register-destination encoding.
-    and al, 0xf
+    times 2 db 0 ; C supplies the graphics byte operation.
     out dx, al
     mov ah, byte es:[edi]
     db 0x3a, 0xec ; cmp ch, ah, register-destination encoding.
@@ -204,7 +204,7 @@ scan_four_planes_right:
     mov ah, byte es:[edi]
     db 0x0a, 0xd2 ; or dl, dl, register-destination encoding.
     je short .find_bit
-    not ah
+    times 2 db 0 ; C supplies the graphics byte operation.
 .find_bit:
     shl ah, 1
     jb short .done

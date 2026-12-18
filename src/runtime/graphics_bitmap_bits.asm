@@ -41,7 +41,7 @@ replace_byte_run:
 and_masked_byte:
     db 0x22, 0xc5 ; and al, ch, register-destination encoding.
     db 0x8a, 0xe5 ; mov ah, ch, register-destination encoding.
-    not ah
+    times 2 db 0 ; C supplies the graphics byte operation.
     db 0xa, 0xc4 ; or al, ah, register-destination encoding.
     and byte es:[edi], al
     ret
