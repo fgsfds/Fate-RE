@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 4245,
-  "unique_code_bytes": 50806,
+  "routines": 4241,
+  "unique_code_bytes": 50777,
   "le_pointers": 1612,
   "non_routine_code_spans": [
     {
@@ -41351,42 +41351,6 @@
       "le_pointers": 0
     },
     {
-      "symbol": "sopen__default_mode_retained_27",
-      "source": "src/runtime/dos_file_open.asm",
-      "binary": "dos_file_open.bin",
-      "sha256": "aae5fc868d8c8f3a251a83dbba15727741d92609afa04e18fd7c48d27cb67314",
-      "bytes": 10,
-      "raw_offset": "0x86af4",
-      "loaded_address": "0x614f4",
-      "public_entry": "0x614f4",
-      "binary_offset": 360,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "sopen__default_mode_retained_28",
-      "source": "src/runtime/dos_file_open.asm",
-      "binary": "dos_file_open.bin",
-      "sha256": "3d4fe713ac050eb59f0cc597231fac31005f0d4e0ce47f026101096fa75c5187",
-      "bytes": 6,
-      "raw_offset": "0x86b01",
-      "loaded_address": "0x61501",
-      "public_entry": "0x61501",
-      "binary_offset": 373,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "sopen__default_mode_retained_29",
-      "source": "src/runtime/dos_file_open.asm",
-      "binary": "dos_file_open.bin",
-      "sha256": "b2acc5f88ab2577884e7b86a797129bb7b1bd2f205479202094b6d831225cb2d",
-      "bytes": 6,
-      "raw_offset": "0x86b0a",
-      "loaded_address": "0x6150a",
-      "public_entry": "0x6150a",
-      "binary_offset": 382,
-      "le_pointers": 0
-    },
-    {
       "symbol": "sopen__default_mode_retained_31",
       "source": "src/runtime/dos_file_open.asm",
       "binary": "dos_file_open.bin",
@@ -43664,18 +43628,6 @@
       "loaded_address": "0x614d6",
       "public_entry": "0x614d6",
       "binary_offset": 330,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "sopen__default_mode_retained_30_handle_mode_retained_0",
-      "source": "src/runtime/dos_file_open.asm",
-      "binary": "dos_file_open.bin",
-      "sha256": "e7e0ceb3fcc1c00b4e7b8658ea06ed45eb534ea664b80996b8c0c7c900f3d156",
-      "bytes": 7,
-      "raw_offset": "0x86b13",
-      "loaded_address": "0x61513",
-      "public_entry": "0x61513",
-      "binary_offset": 391,
       "le_pointers": 0
     },
     {

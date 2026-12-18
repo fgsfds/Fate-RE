@@ -8579,7 +8579,7 @@ GROUPS['ovrflow'] = (18, ('stack_overflow_report_',))
 OBJECT_NAMES['stack_overflow_report_'] = 'ovrflow'
 COMPILER_GROUP_PUBLIC_LAYOUTS['ovrflow'] = (('report_stack_overflow_', 0),)
 
-GROUPS['openmode'] = (114, ('open_mode_lookup_', 'open_mode_append_', 'open_mode_publish_'))
+GROUPS['openmode'] = (114, ('open_mode_lookup_', 'open_mode_publish_'))
 OBJECT_NAMES.update(dict.fromkeys(GROUPS['openmode'][1], 'openmode'))
 COMPILER_GROUP_PUBLIC_LAYOUTS['openmode'] = (('apply_open_mode_', 0),)
 
@@ -8910,6 +8910,8 @@ OBJECT_NAMES.update({'read_binary_handle_': 'rdargs', 'read_binary_result_': 'rd
 OBJECT_NAMES.update(dict.fromkeys(('free_scan_allocation_count_',), 'heapfld'))
 
 OBJECT_NAMES['save_read_mode_'] = 'rdmodefr'
+
+OBJECT_NAMES['apply_open_access_frame_'] = 'opnframe'
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

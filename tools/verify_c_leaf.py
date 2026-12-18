@@ -33871,6 +33871,12 @@ LEAF_CONTEXT_FIXUPS['save_read_mode_'] = {}
 LEAVES['save_read_mode_'] = (0x86c08, 6)
 LEAF_CODE_SLICES['save_read_mode_'] = ('save_read_mode_', 0, 6, 6)
 
+# Complete access-mode flag calculation in the active open frame.
+LEAF_CONTEXT_SHA256['apply_open_access_frame_'] = '2f8d5431bde338fe58a35dc254cd65a8d069281a80f44c8c682a40336ba51cf8'
+LEAF_CONTEXT_FIXUPS['apply_open_access_frame_'] = {}
+LEAVES['apply_open_access_frame_'] = (0x86af4, 41)
+LEAF_CODE_SLICES['apply_open_access_frame_'] = ('apply_open_access_frame_', 0, 41, 41)
+
 if __name__ == '__main__':
     _cli_main()
 
@@ -34134,9 +34140,6 @@ LEAVES['derive_dos_handle_flags_'] = (0x86ae2, 18)
 LEAF_CODE_SLICES['derive_dos_handle_flags_'] = ('derive_dos_handle_flags_', 0, 18, 18)
 
 for _name, _raw, _start, _end in (
-    ('access_mode_readwrite_', 0x86afe, 5, 8),
-    ('access_mode_read_', 0x86b07, 12, 15),
-    ('access_mode_write_', 0x86b10, 20, 23),
     ('access_mode_copy_', 0x86b1d, 23, 25),
     ('access_mode_text_', 0x86b23, 25, 27),
 ):
@@ -35173,7 +35176,6 @@ LEAF_CONTEXT_FIXUPS['apply_open_mode_'] = {
 }
 for _symbol, _raw, _lo, _hi in (
     ('open_mode_lookup_', 0x86adb, 4, 0xb),
-    ('open_mode_append_', 0x86b1a, 0x3c, 0x3f),
     ('open_mode_publish_', 0x86b3f, 0x66, 0x6f),
 ):
     LEAVES[_symbol] = (_raw, _hi - _lo)

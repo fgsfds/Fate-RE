@@ -381,3 +381,7 @@ under the ordinary object names. The search compares each public and excludes
 inline instructions. Unmeasurable publics are skipped with a warning. Compile
 with the same flags and dependencies as the ordinary build. Never link the
 marker objects. This mode produces diagnostic candidates only.
+
+### Historical runtime ownership
+
+After refreshing CODE inventories, run `python tools/sync_historical_crt_owners.py` to check historical ownership. Review changes from `--write` before updating the pinned selected-byte test. The tool only trims existing historical selections.

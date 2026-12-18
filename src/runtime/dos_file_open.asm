@@ -156,25 +156,7 @@ sopen_:
     or dh, 0x20
 
 .apply_access_mode:
-    and byte [esp], 0x7f
-    cmp dword [esp], 2
-    jne short .branch_61501
-    or dl, 3
-
-.branch_61501:
-    cmp dword [esp], 0
-    jne short .branch_6150a
-    or dl, 1
-
-.branch_6150a:
-    cmp dword [esp], 1
-    jne short .branch_61513
-    or dl, 2
-
-.branch_61513:
-    test byte [esp + 0x28], 0x10
-    je short .branch_6151d
-    or dl, 0x80
+    times 41 db 0 ; C-owned access mode and translation flags
 
 .branch_6151d:
     mov eax, edx
