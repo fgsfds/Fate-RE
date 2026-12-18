@@ -33819,6 +33819,9 @@ LEAVES['prepare_write_chunk_'] = (0x881fb, 7)
 
 LEAVES['prepare_write_tail_'] = (0x8822c, 8)
 
+LEAVES['prepare_write_cr_chunk_'] = (0x881a1, 7)
+LEAF_CODE_SLICES['prepare_write_cr_chunk_'] = ('prepare_write_chunk_', 0, 7, 7)
+
 if __name__ == '__main__':
     _cli_main()
 

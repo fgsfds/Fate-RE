@@ -118,9 +118,7 @@ write_:
     inc esi
     cmp esi, edi
     jne short .copy_source_byte
-    mov ebx, dword [ebp - 0x1c]
-    mov edx, eax
-    mov ecx, edi
+    times 7 db 0 ; C-owned DOS write arguments
     mov ah, 0x40
     int 0x21
     rcl eax, 1

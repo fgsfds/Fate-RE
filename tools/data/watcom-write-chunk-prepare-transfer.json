@@ -10,6 +10,20 @@
       "compiler_bytes": 7,
       "inline_bytes": 0,
       "inline_offsets": []
+    },
+    {
+      "symbol": "prepare_write_cr_chunk_",
+      "raw_offset": 557473,
+      "bytes": 7,
+      "compiler_bytes": 7,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "prepare_write_chunk_",
+      "compiler_slice": [
+        0,
+        7
+      ],
+      "compiler_public_bytes": 7
     }
   ]
 }
