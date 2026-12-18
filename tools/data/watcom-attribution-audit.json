@@ -4,10 +4,10 @@
   "report_sha256": "0c3e3bda5f3dd4e0c3e869565ab9adc277b9871277cecd40e2b5dbe38b10542d",
   "method": "Watcom 10.5 marker comparison with a distinct-end retry. Reviewed byte-identical transfers cover format conversion, rendering spans and DAC register setup. Unresolved routines remain unattributed.",
   "code_bytes": 414639,
-  "compiler_instructions": 337559,
+  "compiler_instructions": 337562,
   "compiler_tables_and_alignment": 2607,
   "inline_assembly": 18692,
-  "standalone_assembly": 52201,
+  "standalone_assembly": 52198,
   "unattributed": 3580,
   "measured_routines": 14656,
   "unresolved_routines": 92,
@@ -130,6 +130,11 @@
       "source": "src/engine/capture_display_dimensions.c",
       "evidence": "tools/data/watcom-capture-display-dimensions-transfer.json",
       "sha256": "5bd73abc13470fc317deb866a0d54fed59a08ceb63805b9c8034bdb82e724604"
+    },
+    {
+      "source": "src/engine/capture_scale_coordinate.c",
+      "evidence": "tools/data/watcom-capture-scale-coordinate-transfer.json",
+      "sha256": "620649242844d8c5b08a8cf4673bf2e61f506c03b80a16280a1d4e45a201cea8"
     }
   ]
 }

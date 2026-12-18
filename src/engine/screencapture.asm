@@ -70,7 +70,7 @@ section .capture_body align=1 vstart=0x4c50f follows=.header_join
 
 .branch_1f8:
     times 7 db 0 ; C-owned capture_legacy_geometry
-    lea eax, [eax + eax*4]
+    times 3 db 0 ; C-owned capture_scale_coordinate
     mov ebp, eax
     mov dword [esp], ecx
     shl ebp, 7

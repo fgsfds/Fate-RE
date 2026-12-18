@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 4160,
-  "unique_code_bytes": 51852,
+  "unique_code_bytes": 51849,
   "le_pointers": 1639,
   "non_routine_code_spans": [
     {
@@ -11018,12 +11018,12 @@
       "symbol": "capture_pixels_geometry_tail",
       "source": "src/engine/screencapture.asm",
       "binary": "screencapture.bin",
-      "sha256": "646b59f1d81ff05db4355168e3f8eaa88c4349255ce005f7b2c989d4150ff4ec",
-      "bytes": 11,
-      "raw_offset": "0x71b67",
-      "loaded_address": "0x4c567",
-      "public_entry": "0x4c567",
-      "binary_offset": 117,
+      "sha256": "30e70b32b1287e8fe141de3a5e19d0d87ba46c78c4a775eee70a2659ae0dfcfe",
+      "bytes": 8,
+      "raw_offset": "0x71b6a",
+      "loaded_address": "0x4c56a",
+      "public_entry": "0x4c56a",
+      "binary_offset": 120,
       "le_pointers": 0
     },
     {

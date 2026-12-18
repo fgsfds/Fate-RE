@@ -1,5 +1,7 @@
 # Unresolved C restoration attempts
 
+Legacy capture scaling matched the three-byte LEA under the size-optimized Watcom profile. The compiler return is excluded from the placed slice.
+
 Legacy capture dimension loads matched eleven bytes after binding both display globals. The linked executable remains identical.
 
 Legacy screen capture geometry matched seven bytes with no fixups. Corrected the retained assembly span offset after the first verification rejected it.

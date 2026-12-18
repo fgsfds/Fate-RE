@@ -1,0 +1,17 @@
+{
+  "symbol": "capture_scale_coordinate_",
+  "raw_offset": 465767,
+  "bytes": 3,
+  "inline_bytes": 0,
+  "compiler_bytes": 3,
+  "inline_offsets": [],
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "previous_assembly_sha256": "e6f740ff1dfa6f49d93a015c49304ce36ff1151c26d8cb868334c120ed8372cc",
+  "source_sha256": "b55194028e81ee8fe8092846b2523fe8d1fcba8d08cc41bd571713487a88263a",
+  "object_sha256": "7407e8efacf0199e246e27901bb7fff1fe5e22576283c5a529466654c83e7350",
+  "compiler_slice": [
+    0,
+    3
+  ],
+  "compiler_public_bytes": 4
+}
