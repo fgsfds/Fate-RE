@@ -33883,6 +33883,18 @@ LEAF_CONTEXT_FIXUPS['select_dos_translation_'] = {14: ('_default_translation_mod
 LEAVES['open_translation_frame_'] = (0x86b25, 26)
 LEAF_CODE_SLICES['open_translation_frame_'] = ('select_dos_translation_', 0, 26, 26)
 
+# Native register setup following the access flag calculation.
+LEAF_CONTEXT_SHA256['prepare_open_translation_'] = '9f91fe1a701f270fde624115f1deabf146538800196786bb836f272b0ea7a5bb'
+LEAF_CONTEXT_FIXUPS['prepare_open_translation_'] = {}
+LEAVES['prepare_open_translation_'] = (0x86b1d, 8)
+LEAF_CODE_SLICES['prepare_open_translation_'] = ('prepare_open_translation_', 0, 8, 8)
+
+# The binary partial-write path also stores the returned count.
+LEAF_CONTEXT_SHA256['record_partial_write_'] = '5c76c6eb4038dc81c8b56dd04d08b75441d684d43f169ff5e432bff3e0607e7b'
+LEAF_CONTEXT_FIXUPS['record_partial_write_'] = {6: ('set_errno_', True)}
+LEAVES['write_binary_partial_error_'] = (0x88130, 13)
+LEAF_CODE_SLICES['write_binary_partial_error_'] = ('record_partial_write_', 0, 13, 13)
+
 if __name__ == '__main__':
     _cli_main()
 
@@ -34142,13 +34154,6 @@ for _name, _raw, _public, _start, _end, _size in (
 
 LEAVES['derive_dos_handle_flags_'] = (0x86ae2, 18)
 LEAF_CODE_SLICES['derive_dos_handle_flags_'] = ('derive_dos_handle_flags_', 0, 18, 18)
-
-for _name, _raw, _start, _end in (
-    ('access_mode_copy_', 0x86b1d, 23, 25),
-    ('access_mode_text_', 0x86b23, 25, 27),
-):
-    LEAVES[_name] = (_raw, _end - _start)
-    LEAF_CODE_SLICES[_name] = ('apply_dos_access_mode_', _start, _end, 27)
 
 DATA_OFFSETS['_default_translation_mode'] = 0x1445d
 for _name, _raw, _start, _end in (
@@ -35459,7 +35464,6 @@ LEAF_CONTEXT_FIXUPS['write_stream_descriptor_'] = {
     0x6e: ('set_errno_', True),
 }
 for _symbol, _raw in (
-    ('write_binary_partial_error_', 0x88130),
     ('write_cr_partial_error_', 0x881c1),
     ('write_tail_partial_error_', 0x8824d),
 ):

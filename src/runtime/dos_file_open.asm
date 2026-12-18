@@ -159,9 +159,7 @@ sopen_:
     times 41 db 0 ; C-owned access mode and translation flags
 
 .branch_6151d:
-    mov eax, edx
-    mov bl, byte [esp + 0x29]
-    or al, 0x40
+    times 8 db 0 ; C-owned open translation register setup
     times 26 db 0 ; C-owned translation-mode selection
 
 .store_handle_mode:

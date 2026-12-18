@@ -18,3 +18,22 @@ void apply_open_access_frame(unsigned access, volatile union mode_word mode,
     if (flags.bytes[0] & 0x10) access |= 0x80;
     set_dx(access);
 }
+
+extern void set_ax(unsigned), set_bl(unsigned char), set_al(unsigned char);
+#pragma aux set_ax = parm [eax] modify exact [eax];
+#pragma aux set_bl = parm [bl] modify exact [ebx];
+#pragma aux set_al = parm [al] modify exact [];
+extern unsigned char al(void);
+#pragma aux al = value [al] modify exact [];
+void prepare_open_translation(unsigned access, volatile union mode_word mode,
+    unsigned p1, unsigned p2, unsigned p3, unsigned p4, unsigned p5,
+    unsigned p6, unsigned p7, unsigned p8, unsigned p9, volatile union mode_word flags);
+#pragma aux prepare_open_translation parm caller [edx] [] modify exact [eax ebx] aborts;
+void prepare_open_translation(unsigned access, volatile union mode_word mode,
+    unsigned p1, unsigned p2, unsigned p3, unsigned p4, unsigned p5,
+    unsigned p6, unsigned p7, unsigned p8, unsigned p9, volatile union mode_word flags)
+{
+    set_ax(access);
+    set_bl(flags.bytes[1]);
+    set_al(al() | 0x40);
+}

@@ -76,9 +76,7 @@ write_:
     jl short .report_dos_error
     cmp eax, dword [ebp - 0x24]
     je near .return_count
-    mov eax, 0xc
-    call set_errno
-    mov dword [ebp - 0x24], edx
+    times 13 db 0 ; C-owned partial-write error and count
     jmp near .return_count
 
 .prepare_text_buffer:

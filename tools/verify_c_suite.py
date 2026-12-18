@@ -8915,6 +8915,10 @@ OBJECT_NAMES['apply_open_access_frame_'] = 'opnframe'
 
 OBJECT_NAMES['open_translation_frame_'] = 'iomode'
 
+OBJECT_NAMES['prepare_open_translation_'] = 'opnframe'
+
+OBJECT_NAMES['write_binary_partial_error_'] = 'wrpart'
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
