@@ -8761,6 +8761,10 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['presext'] = (
 from verify_c_leaf import RENDER_NATIVE_SLICES
 OBJECT_NAMES.update({symbol: obj for symbol, _, _, _, _, _, obj in RENDER_NATIVE_SLICES})
 
+GROUPS['lnemit'] = (13, ('emit_line_opcodes_slice_',))
+OBJECT_NAMES['emit_line_opcodes_slice_'] = 'lnemit'
+COMPILER_GROUP_PUBLIC_LAYOUTS['lnemit'] = (('emit_line_opcodes_', 0),)
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

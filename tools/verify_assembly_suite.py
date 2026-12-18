@@ -7949,6 +7949,12 @@ _row = next(row for row in ROUTINES if row[3] <= _address and _address + 7 <= ro
 _split_assembly_c_slices(_row[0], ((_address - _row[3], _address + 7 - _row[3]),),
                          'text_page_address')
 
+# The line renderer's opcode writes are emitted by the C helper.
+_address = 0x99017 - 0x25600
+_row = next(row for row in ROUTINES if row[3] <= _address and _address + 12 <= row[3] + row[4])
+_split_assembly_c_slices(_row[0], ((_address - _row[3], _address + 12 - _row[3]),),
+                         'line_opcodes')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

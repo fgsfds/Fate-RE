@@ -214,6 +214,7 @@ def instructions(row, markers):
             'drawmasks_copybuf_source_setup_': (),
             'held_sprite_entry_type_cursor_gate': (),
             'cga_two_bit_mask_rotate_': ((0, 7),),
+            'emit_line_opcodes_slice_': (),
             'graphics_span_load_screen_': ((0, 6),),
             **{f'text_character_span_{n:x}_': () for n in (4, 10, 132, 184, 271, 281, 297, 308, 348, 385, 399, 415, 441, 461, 481, 501, 516, 554)},
             **{f'bitmap_select_{op}_{part}_': () for op in ('replace', 'and', 'or', 'xor') for part in ('mask', 'run', 'return')},

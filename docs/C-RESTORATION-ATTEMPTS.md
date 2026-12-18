@@ -1,5 +1,9 @@
 # Unresolved C restoration attempts
 
+## Graphics line opcode emission
+
+A 24-variant Watcom probe produced 12 distinct code outputs from 18 distinct inputs. The post-increment pointer form matched 12 bytes of the rotate and conditional jump emission. Indexed and volatile forms yielded shorter matches. The accepted helper is verified in the production image.
+
 ## Text-row BIOS page layouts
 
 A 16-source Watcom sweep produced six distinct code outputs. The accepted variant binds the signed page load to EDX and supplies seven additional bytes. The first two runs failed because the scratch sources declared a local after statements. Moving the declaration to the start of the block resolved the compiler error.

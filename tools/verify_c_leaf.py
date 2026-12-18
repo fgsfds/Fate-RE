@@ -35848,3 +35848,8 @@ for _symbol, _raw, _public, _lo, _hi, _size, _object in RENDER_NATIVE_SLICES:
     LEAF_CODE_SLICES[_symbol] = (_public, _lo, _hi, _size)
 
 DATA_OFFSETS.update({"_drawing_action": 0x16c9f, "_pattern_transparent": 0x16c95})
+
+# Compiler-generated opcode stores in the graphics line fragment.
+LEAF_CONTEXT_SHA256['emit_line_opcodes_'] = '201eb50e958875fbb26ed94bdcb48facf630599d583ea9b2f2ccffdfa720476c'
+LEAVES['emit_line_opcodes_slice_'] = (0x99017, 12)
+LEAF_CODE_SLICES['emit_line_opcodes_slice_'] = ('emit_line_opcodes_', 0, 12, 13)

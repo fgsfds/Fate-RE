@@ -53,12 +53,7 @@ execute_graphics_line_kernel:
     je short .copy_plot_fragment
     lea ebx, [eax + 1]
     mov byte [eax], 0x66
-    mov byte [ebx], 0xd1
-    inc ebx
-    mov byte [ebx], 0xc3
-    inc ebx
-    mov byte [ebx], 0x73
-    inc ebx
+    times 12 db 0 ; C emits the rotate and conditional branch opcodes.
     mov al, byte [ebp - 4]
     mov byte [ebx], al
     inc ebx

@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 4127,
-  "unique_code_bytes": 52208,
+  "routines": 4128,
+  "unique_code_bytes": 52196,
   "le_pointers": 1641,
   "non_routine_code_spans": [
     {
@@ -48323,18 +48323,6 @@
       "le_pointers": 2
     },
     {
-      "symbol": "execute_graphics_line_kernel_copy_retained_0_render_native_98f8b_retained_suffix_render_native_98fdd_retained_suffix_render_native_9903d_retained_0_render_native_99034_retained_0_render_native_99001_retained_suffix",
-      "source": "src/runtime/graphics_line_kernel.asm",
-      "binary": "graphics_line_kernel.bin",
-      "sha256": "84a7c98558acd7e7be22652658a4b755e8d4b24ce7189d4394e737bcf34c5f10",
-      "bytes": 48,
-      "raw_offset": "0x99004",
-      "loaded_address": "0x73a04",
-      "public_entry": "0x73a04",
-      "binary_offset": 124,
-      "le_pointers": 0
-    },
-    {
       "symbol": "move_graphics_rows_growmov_retained_8_render_native_94e3c_retained_0",
       "source": "src/runtime/graphics_move_rows.asm",
       "binary": "graphics_move_rows.bin",
@@ -50996,6 +50984,30 @@
       "loaded_address": "0x720bc",
       "public_entry": "0x720bc",
       "binary_offset": 513,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "execute_graphics_line_kernel_copy_retained_0_render_native_98f8b_retained_suffix_render_native_98fdd_retained_suffix_render_native_9903d_retained_0_render_native_99034_retained_0_render_native_99001_retained_suffix_line_opcodes_retained_0",
+      "source": "src/runtime/graphics_line_kernel.asm",
+      "binary": "graphics_line_kernel.bin",
+      "sha256": "31a96ce8771e5a0e10fb662befb5d6d5a03c3b89e45857e3de5b57e3d384a633",
+      "bytes": 19,
+      "raw_offset": "0x99004",
+      "loaded_address": "0x73a04",
+      "public_entry": "0x73a04",
+      "binary_offset": 124,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "execute_graphics_line_kernel_copy_retained_0_render_native_98f8b_retained_suffix_render_native_98fdd_retained_suffix_render_native_9903d_retained_0_render_native_99034_retained_0_render_native_99001_retained_suffix_line_opcodes_retained_suffix",
+      "source": "src/runtime/graphics_line_kernel.asm",
+      "binary": "graphics_line_kernel.bin",
+      "sha256": "b748b63916a3c9d5505b4b33f8f4454bfba4c96f34b5f3f24369d273069b9009",
+      "bytes": 17,
+      "raw_offset": "0x99023",
+      "loaded_address": "0x73a23",
+      "public_entry": "0x73a23",
+      "binary_offset": 155,
       "le_pointers": 0
     }
   ]
