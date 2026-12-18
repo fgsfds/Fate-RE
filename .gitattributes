@@ -7,4 +7,5 @@
 tools/data/presentation-extent-attribution.json text eol=lf
 tools/data/render-native-attribution.json text eol=lf
 tools/data/watcom-dac-transfer.json text eol=lf
+tools/data/watcom-text-attribute-transfer.json text eol=lf
 tools/inputs/** -text

@@ -591,3 +591,7 @@ Run `python experiments/probe_concat_intrinsics.py REFERENCE` after ensuring
 no DOSBox process is running. The probe launches the pinned windowless compiler
 and reports matching byte blocks of at least four bytes. Such blocks alone do
 not establish a valid instruction or source ownership boundary.
+
+## First text attribute setup
+
+Moving the initial palette setup to register-bound C arguments changed Watcom instruction order around the BIOS interrupt. The tested argument permutations did not reproduce the original sequence. Keep that setup inline until a matching ordering is demonstrated. The loop increments are matched separately.

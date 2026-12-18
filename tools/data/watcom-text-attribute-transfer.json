@@ -1,0 +1,22 @@
+{
+  "symbol": "reset_text_display_",
+  "bytes": 254,
+  "previous_inline": 59,
+  "transferred": [
+    113,
+    120
+  ],
+  "inline_bytes": 52,
+  "inline_offsets": [
+    [
+      61,
+      113
+    ]
+  ],
+  "before_sha256": "4b6d9221b5e8d142f60a8a0d57e777e2a5799c2bff24de7c88e1b081bdc6992a",
+  "after_sha256": "8b25117e3d1a5e0d22dc6f0201882ecb9f2563ae292612f0ae73a9208f73d296",
+  "marker_sha256": "e3c9ea7f14556c81e367de6e54d4c7b160eea5ff956f489cde6318399f6b939f",
+  "before_source_sha256": "b713ed0b4d7adde5ada3d7b6a75a60435ea43d017038e504c280c07830fb6505",
+  "source_sha256": "7e9f48b65a4e73e0a60346932a1c5fa6639a13a56471ce17ace8065ea128a216",
+  "after_marker_sha256": "b9065e2400de2f38147a339c50eccdf950e62a612ed8e43b4adccc3b34cfb382"
+}

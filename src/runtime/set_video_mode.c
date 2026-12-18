@@ -436,12 +436,21 @@ extern void finish_text_display_reset(void);
 
 /* Register argument order preserves Watcom's original instruction order. */
 extern void clear_text_dac_service(unsigned long dx, unsigned long cx, unsigned long bx, unsigned long ax);
-#pragma aux clear_text_dac_service = "push bp" "int 10h" "pop bp" parm [edx] [ecx] [ebx] [eax] modify exact [eax ebx ecx edx];
+#pragma aux clear_text_dac_service = "push bp" "int 10h" "pop bp" parm [edx] [ecx] [ebx] [eax] modify exact [eax ebx ecx edx esi];
 /* Keep the BIOS palette index in ESI and its packed attribute in EDI. */
 extern void initialize_text_attribute_mapping(void);
 #pragma aux first_text_attribute = "xor esi,esi" "mov eax,1001h" "mov ebx,1000h" "xor ecx,ecx" "xor edx,edx" "mov edi,esi" "push bp" "int 10h" "pop bp" "shl edi,8" modify exact [eax ebx ecx edx esi edi];
 extern int write_next_text_attribute_mapping(void);
-#pragma aux write_next_text_attribute = "mov eax,1000h" "mov ebx,edi" "xor ecx,ecx" "xor edx,edx" "or ebx,esi" "push bp" "int 10h" "pop bp" "inc esi" "add edi,100h" value [esi] modify exact [eax ebx ecx edx esi edi];
+extern int write_next_text_attribute(int);
+#pragma aux write_next_text_attribute = "mov eax,1000h" "mov ebx,edi" "xor ecx,ecx" "xor edx,edx" "or ebx,esi" "push bp" "int 10h" "pop bp" parm [esi] value [esi] modify exact [eax ebx ecx edx];
+extern int current_text_index(void);
+#pragma aux current_text_index = "" value [esi] modify exact [];
+extern int advance_text_index(int);
+#pragma aux advance_text_index = "" parm [esi] value [esi] modify exact [esi];
+extern unsigned long current_text_attribute(void);
+#pragma aux current_text_attribute = "" value [edi] modify exact [];
+extern void advance_text_attribute(unsigned long);
+#pragma aux advance_text_attribute = "" parm [edi] modify exact [edi];
 
 void reset_text_display(void)
 {
@@ -452,7 +461,12 @@ void reset_text_display(void)
 
     clear_text_dac_service(0, 0, 0x10UL, 0x1010UL);
     first_text_attribute();
-    while (write_next_text_attribute() < 16) {
+    {
+        int index;
+        do {
+            index = advance_text_index(write_next_text_attribute(current_text_index()) + 1);
+            advance_text_attribute(current_text_attribute() + 0x100UL);
+        } while (index < 16);
     }
 
     if (palette_size == 2) {

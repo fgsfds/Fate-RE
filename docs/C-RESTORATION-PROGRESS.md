@@ -246,12 +246,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 336,542 | 81.165% |
+| Compiler-generated instructions | 336,549 | 81.167% |
 | Compiler tables and alignment | 2,607 | 0.629% |
-| Inline assembly in C objects | 18,738 | 4.519% |
+| Inline assembly in C objects | 18,731 | 4.517% |
 | Standalone assembly, tables and alignment | 53,172 | 12.824% |
 | Unattributed code | 3,580 | 0.863% |
-| **Known assembly including inline assembly** | 71,910 | 17.343% |
+| **Known assembly including inline assembly** | 71,903 | 17.341% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.
@@ -723,3 +723,7 @@ The [polygon span comparison](../src/engine/fillpolygon_spans.c) supplies eight 
 ## Text palette register setup
 
 The [text DAC setup](../src/runtime/set_video_mode.c) now uses compiler-generated register arguments for 14 bytes previously emitted by inline assembly. The BIOS interrupt remains inline. Ordinary objects and marker builds verify the transfer.
+
+## Text palette loop
+
+The [text attribute loop](../src/runtime/set_video_mode.c) now increments the palette index and packed attribute in C. Seven bytes moved out of inline assembly. The ordinary object and marker build confirm the original encoding and register order.
