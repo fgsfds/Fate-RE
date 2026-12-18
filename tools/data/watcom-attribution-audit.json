@@ -4,9 +4,9 @@
   "report_sha256": "0c3e3bda5f3dd4e0c3e869565ab9adc277b9871277cecd40e2b5dbe38b10542d",
   "method": "Watcom 10.5 marker comparison with a distinct-end retry. Reviewed byte-identical transfers cover format conversion, rendering spans and DAC register setup. Unresolved routines remain unattributed.",
   "code_bytes": 414639,
-  "compiler_instructions": 338467,
+  "compiler_instructions": 338485,
   "compiler_tables_and_alignment": 2607,
-  "inline_assembly": 18694,
+  "inline_assembly": 18676,
   "standalone_assembly": 51291,
   "unattributed": 3580,
   "measured_routines": 14656,
@@ -611,5 +611,6 @@
       "evidence": "tools/data/watcom-free-heap-fields-transfer.json",
       "sha256": "5429f1d5d3f6c17f0ece3871ac799405e250b9aaa31606b785a72476b7626720"
     }
-  ]
+  ],
+  "text_start_transfer_sha256": "3dc510d969ab9b6e9e4303a270862301002fa7dd39d5b6267b7cce1f2876978f"
 }

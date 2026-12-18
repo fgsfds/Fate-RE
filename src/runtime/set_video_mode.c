@@ -438,8 +438,20 @@ extern void finish_text_display_reset(void);
 extern void clear_text_dac_service(unsigned long dx, unsigned long cx, unsigned long bx, unsigned long ax);
 #pragma aux clear_text_dac_service = "push bp" "int 10h" "pop bp" parm [edx] [ecx] [ebx] [eax] modify exact [eax ebx ecx edx esi];
 /* Keep the BIOS palette index in ESI and its packed attribute in EDI. */
-extern void initialize_text_attribute_mapping(void);
-#pragma aux first_text_attribute = "xor esi,esi" "mov eax,1001h" "mov ebx,1000h" "xor ecx,ecx" "xor edx,edx" "mov edi,esi" "push bp" "int 10h" "pop bp" "shl edi,8" modify exact [eax ebx ecx edx esi edi];
+extern void set_text_index(int);
+#pragma aux set_text_index = "" parm [esi] modify exact [eax esi];
+extern void set_text_ax(unsigned long);
+#pragma aux set_text_ax = "" parm [eax] modify exact [ebx ecx edx];
+extern void set_text_bx(unsigned long);
+#pragma aux set_text_bx = "" parm [ebx] modify exact [ecx edx];
+extern void set_text_cx(unsigned long);
+#pragma aux set_text_cx = "" parm [ecx] modify exact [edx];
+extern void set_text_dx(unsigned long);
+#pragma aux set_text_dx = "" parm [edx] modify exact [];
+extern void set_initial_text_attribute(int);
+#pragma aux set_initial_text_attribute = "" parm [edi] modify exact [];
+extern void first_text_attribute(void);
+#pragma aux first_text_attribute = "push bp" "int 10h" "pop bp" "shl edi,8" modify exact [eax ebx ecx edx esi edi];
 extern int text_attribute_service(int index, unsigned long dx, unsigned long cx,
                                   unsigned long attribute, unsigned long ax);
 #pragma aux text_attribute_service = "push bp" "int 10h" "pop bp" parm [esi] [edx] [ecx] [ebx] [eax] value [esi] modify exact [eax ebx ecx edx];
@@ -460,12 +472,19 @@ void reset_text_display(void)
         goto done;
 
     clear_text_dac_service(0, 0, 0x10UL, 0x1010UL);
+    set_text_index(0);
+    set_text_ax(0x1001);
+    set_text_bx(0x1000);
+    set_text_cx(0);
+    set_text_dx(0);
+    /* Copy the zero index to the packed attribute register. */
+    set_initial_text_attribute(current_text_index());
     first_text_attribute();
     {
         int index;
         do {
             index = advance_text_index(text_attribute_service(current_text_index(), 0, 0,
-                                       current_text_index() | current_text_attribute(), 0x1000UL) + 1);
+                                       current_text_attribute() | current_text_index(), 0x1000UL) + 1);
             advance_text_attribute(current_text_attribute() + 0x100UL);
         } while (index < 16);
     }
