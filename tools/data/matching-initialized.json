@@ -632,11 +632,12 @@
     },
     {
       "kind": "keyboard scan code to ASCII tables",
-      "binary": "keyboard_ascii_tables.bin",
+      "object": "keyascii.obj",
+      "object_sha256": "d56bb5b070e70d090cef2b1cf7078d1345ae9bdeddab5dc142d2febc42729020",
       "bytes": 256,
-      "payload_sha256": "2f21303a5320588e3b2e8f9b858b200aef4f3395d667bac5bc863f3dd197a667",
       "raw_offset": "0x9f304",
-      "ds_offset": "0x3d04"
+      "ds_offset": "0x3d04",
+      "object_content_sha256": "25f7784236a8fde4c0d687223806d7f2aeb2fcaa2f6baa71df042e1e5c96489e"
     },
     {
       "kind": "sprite navigation diagnostics",

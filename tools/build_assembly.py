@@ -89,7 +89,6 @@ def build(nasm, destination, incremental=False):
     units['options_menu_records.bin'] = 'fate/options_menu_records.asm'
     units['main_menu_captions.bin'] = 'fate/main_menu_captions.asm'
     units['configuration_menu_captions.bin'] = 'fate/configuration_menu_captions.asm'
-    units['keyboard_ascii_tables.bin'] = 'fate/keyboard_ascii_tables.asm'
     units['video_mode_strings.bin'] = 'engine/video_mode_strings.asm'
     units['video_allocation_messages.bin'] = 'engine/video_allocation_messages.asm'
     units['dpmi_video_messages.bin'] = 'fate/dpmi_video_messages.asm'
