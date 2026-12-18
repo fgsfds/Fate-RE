@@ -222,7 +222,7 @@ void address_vga_mono_pixel(short x, short y, short color)
 }
 
 extern unsigned short cga_odd_row(unsigned short offset);
-#pragma aux cga_odd_row = "add dh,20h" parm [dx] value [dx] modify exact [];
+#pragma aux cga_odd_row = "" parm [dx] value [dx] modify exact [];
 extern unsigned long offset_to_eax(unsigned short offset);
 #pragma aux offset_to_eax = "" parm [eax] value [eax] modify exact [];
 /* The scanline calculation retains X in CX until the pixel bit is selected. */
@@ -246,7 +246,7 @@ void address_cga_mono_pixel(short x, short y, short color)
     offset = row + column;
     /* Odd CGA rows start in the second 8 KiB bank. */
     if (scanline & 1)
-        offset = cga_odd_row(offset);
+        offset = cga_odd_row(offset + 0x2000);
     address = offset_to_eax(offset);
     bit = bit_in_cx(low_three_bits(saved_x_from_cx()));
     selector = load_selector_in_dx(current_buffer_selector);

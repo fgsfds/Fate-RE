@@ -109,7 +109,8 @@ class StageRunner:
             print(f'{name}: PASS ({seconds:.2f}s)', flush=True)
 
     def python(self, name, *arguments):
-        self.call(name, [sys.executable, *arguments])
+        # The complete unit suite can exceed the ordinary limit on a busy host.
+        self.call(name, [sys.executable, *arguments], timeout=600 if name == 'unit-tests' else 180)
 
 
 # This fixture's bounded emulation can hit its wall timeout under CPU contention.

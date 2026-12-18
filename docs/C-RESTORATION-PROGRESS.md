@@ -526,12 +526,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 339,459 | 81.869% |
+| Compiler-generated instructions | 339,462 | 81.869% |
 | Compiler tables and alignment | 2,607 | 0.629% |
-| Inline assembly in C objects | 18,570 | 4.479% |
+| Inline assembly in C objects | 18,567 | 4.478% |
 | Standalone assembly, tables and alignment | 50,423 | 12.161% |
 | Unattributed code | 3,580 | 0.863% |
-| **Known assembly including inline assembly** | 68,993 | 16.639% |
+| **Known assembly including inline assembly** | 68,990 | 16.639% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.
@@ -1077,3 +1077,5 @@ confirm ten fewer inline bytes across two exact routines.
 [PIT command port selection](../src/runtime/timer_irq_mask.c) now preserves the upper register bits in C, transferring four inline bytes to compiler output.
 
 [The CGA monochrome column](../src/runtime/graphics_vga_address.c) now uses a signed C shift, transferring three inline bytes to compiler output.
+
+[CGA bank selection](../src/runtime/graphics_vga_address.c) now adds the bank offset in C, transferring three inline bytes to compiler output.
