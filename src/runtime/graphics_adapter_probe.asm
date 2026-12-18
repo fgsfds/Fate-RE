@@ -128,14 +128,9 @@ probe_video_adapter:
     mov eax, 7
     jmp near .done
 .advance_oak_search:
-    mov edx, ebx
+    times 2 db 0 ; C-owned ROM scan cursor
     times 4 db 0 ; C supplies this graphics instruction sequence.
-    sub edx, dword [ebp - 0x18]
-    inc ebx
-    sub eax, edx
-    mov dword [ebp - 0x18], ebx
-    mov dword [ebp - 8], eax
-    mov eax, dword [ebp - 0xc]
+    times 15 db 0 ; C-owned ROM scan advance
 .check_oak_search:
     cmp word [ebp - 8], 0
     jg short .scan_for_oak
@@ -189,13 +184,7 @@ probe_video_adapter:
     jmp near .done
 .advance_trident_search:
     times 4 db 0 ; C supplies this graphics instruction sequence.
-    mov edx, ebx
-    inc ebx
-    sub edx, dword [ebp - 0x14]
-    mov dword [ebp - 0x14], ebx
-    sub eax, edx
-    mov edx, dword [ebp - 0x10]
-    mov dword [ebp - 4], eax
+    times 17 db 0 ; C-owned ROM scan advance
 .check_trident_search:
     cmp word [ebp - 4], 0
     jg short .scan_for_trident

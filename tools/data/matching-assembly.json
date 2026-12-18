@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 4239,
-  "unique_code_bytes": 51012,
+  "unique_code_bytes": 50978,
   "le_pointers": 1612,
   "non_routine_code_spans": [
     {
@@ -48011,30 +48011,6 @@
       "le_pointers": 0
     },
     {
-      "symbol": "probe_video_adapter_bios_setup_retained_1_legacy_bios_retained_0_render_native_9859e_retained_suffix_render_native_986aa_retained_0_render_native_985f8_retained_suffix_render_native_98680_retained_0",
-      "source": "src/runtime/graphics_adapter_probe.asm",
-      "binary": "graphics_adapter_probe.bin",
-      "sha256": "35e156ce6d0242823dcfc8cdaefb5db87696443e7ff992e00090e5386be072bd",
-      "bytes": 132,
-      "raw_offset": "0x985fc",
-      "loaded_address": "0x72ffc",
-      "public_entry": "0x72ffc",
-      "binary_offset": 298,
-      "le_pointers": 3
-    },
-    {
-      "symbol": "probe_video_adapter_bios_setup_retained_1_legacy_bios_retained_0_render_native_9859e_retained_suffix_render_native_986aa_retained_0_render_native_985f8_retained_suffix_render_native_98680_retained_suffix",
-      "source": "src/runtime/graphics_adapter_probe.asm",
-      "binary": "graphics_adapter_probe.bin",
-      "sha256": "c945d4ccd559b3f7dfbcab5997448d24e8ead085de0b8a5a4858c5ec1cee07a7",
-      "bytes": 38,
-      "raw_offset": "0x98684",
-      "loaded_address": "0x73084",
-      "public_entry": "0x73084",
-      "binary_offset": 434,
-      "le_pointers": 2
-    },
-    {
       "symbol": "execute_graphics_line_kernel_copy_retained_suffix_render_native_9911a_retained_suffix_render_native_99141_retained_suffix",
       "source": "src/runtime/graphics_line_kernel.asm",
       "binary": "graphics_line_kernel.bin",
@@ -50723,18 +50699,6 @@
       "le_pointers": 1
     },
     {
-      "symbol": "probe_video_adapter_bios_setup_retained_1_legacy_bios_retained_0_render_native_9859e_retained_suffix_render_native_986aa_retained_0_render_native_985f8_retained_0_render_native_985cd_retained_suffix",
-      "source": "src/runtime/graphics_adapter_probe.asm",
-      "binary": "graphics_adapter_probe.bin",
-      "sha256": "7e76492ab537532a5dd3090ffce4c100099a7d1bc45eb1f13ab653f9c372ba2e",
-      "bytes": 38,
-      "raw_offset": "0x985d2",
-      "loaded_address": "0x72fd2",
-      "public_entry": "0x72fd2",
-      "binary_offset": 256,
-      "le_pointers": 0
-    },
-    {
       "symbol": "probe_video_adapter_bios_setup_retained_suffix_legacy_bios_retained_suffix_vga_register_retained_suffix_probe_bios_interrupt_retained_suffix_render_native_987f2_retained_suffix_render_native_987ff_retained_suffix_render_native_98826_retained_0_render_native_98813_retained_suffix_render_native_98819_retained_0",
       "source": "src/runtime/graphics_adapter_probe.asm",
       "binary": "graphics_adapter_probe.bin",
@@ -52341,6 +52305,42 @@
       "public_entry": "0x4c6cf",
       "binary_offset": 477,
       "le_pointers": 1
+    },
+    {
+      "symbol": "probe_video_adapter_bios_setup_retained_1_legacy_bios_retained_0_render_native_9859e_retained_suffix_render_native_986aa_retained_0_render_native_985f8_retained_0_render_native_985cd_retained_suffix_rom_scan_cursor_retained_0",
+      "source": "src/runtime/graphics_adapter_probe.asm",
+      "binary": "graphics_adapter_probe.bin",
+      "sha256": "13d5766fdcf4ac173a55cccea158da0468ee7f073208cd696d82da7ae6b08eee",
+      "bytes": 36,
+      "raw_offset": "0x985d2",
+      "loaded_address": "0x72fd2",
+      "public_entry": "0x72fd2",
+      "binary_offset": 256,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "probe_video_adapter_bios_setup_retained_1_legacy_bios_retained_0_render_native_9859e_retained_suffix_render_native_986aa_retained_0_render_native_985f8_retained_suffix_render_native_98680_retained_0_rom_scan_advance_retained_suffix",
+      "source": "src/runtime/graphics_adapter_probe.asm",
+      "binary": "graphics_adapter_probe.bin",
+      "sha256": "92c1411a1f80d44fe319268dca1ceafff6989091668d5afc9cb6c316d2d30fa6",
+      "bytes": 117,
+      "raw_offset": "0x9860b",
+      "loaded_address": "0x7300b",
+      "public_entry": "0x7300b",
+      "binary_offset": 313,
+      "le_pointers": 3
+    },
+    {
+      "symbol": "probe_video_adapter_bios_setup_retained_1_legacy_bios_retained_0_render_native_9859e_retained_suffix_render_native_986aa_retained_0_render_native_985f8_retained_suffix_render_native_98680_retained_suffix_rom_scan_second_retained_suffix",
+      "source": "src/runtime/graphics_adapter_probe.asm",
+      "binary": "graphics_adapter_probe.bin",
+      "sha256": "8cd2bf445b7148dcd05e992200300158589959a98716a90a238f4c797156547f",
+      "bytes": 21,
+      "raw_offset": "0x98695",
+      "loaded_address": "0x73095",
+      "public_entry": "0x73095",
+      "binary_offset": 451,
+      "le_pointers": 2
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 15027,
-  "unique_code_bytes": 363627,
+  "routines": 15030,
+  "unique_code_bytes": 363661,
   "le_pointers": 20937,
   "non_routine_code_spans": [
     {
@@ -148361,6 +148361,16 @@
       "le_pointers": 0
     },
     {
+      "symbol": "rom_scan_cursor_",
+      "object": "romstep.obj",
+      "object_sha256": "464d108e5dc0d23a3b1b20d63e313bd9e38142126ad0f88bdb589548d3cfff96",
+      "sha256": "13243734af30b6b3ba615f9127446fb468d55170c26fa5a5ab54aa81aee167dc",
+      "raw_offset": "0x985f6",
+      "loaded_address": "0x72ff6",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
       "symbol": "graphics_reuse_985f8_",
       "object": "gclipwr.obj",
       "object_sha256": "66659146e1eab1256785e5fa99361ac40c4eeddb082de677fd967b0bfb6e3748",
@@ -148371,6 +148381,16 @@
       "le_pointers": 0
     },
     {
+      "symbol": "rom_scan_advance_",
+      "object": "romstep.obj",
+      "object_sha256": "464d108e5dc0d23a3b1b20d63e313bd9e38142126ad0f88bdb589548d3cfff96",
+      "sha256": "56e7b374fd2a6c0269fa42c7546abd641d54197ca726001984dfc33b36d2f810",
+      "raw_offset": "0x985fc",
+      "loaded_address": "0x72ffc",
+      "bytes": 15,
+      "le_pointers": 0
+    },
+    {
       "symbol": "graphics_reuse_98680_",
       "object": "gclipwr.obj",
       "object_sha256": "66659146e1eab1256785e5fa99361ac40c4eeddb082de677fd967b0bfb6e3748",
@@ -148378,6 +148398,16 @@
       "raw_offset": "0x98680",
       "loaded_address": "0x73080",
       "bytes": 4,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "rom_scan_second_",
+      "object": "romstep.obj",
+      "object_sha256": "464d108e5dc0d23a3b1b20d63e313bd9e38142126ad0f88bdb589548d3cfff96",
+      "sha256": "071f40582f33faf579be354068443aeba436763fa152f0c3aae226eb832536cb",
+      "raw_offset": "0x98684",
+      "loaded_address": "0x73084",
+      "bytes": 17,
       "le_pointers": 0
     },
     {

@@ -1,5 +1,9 @@
 # Unresolved C restoration attempts
 
+## Video ROM scan updates
+
+Register-bound frame access reproduces the cursor, remaining length and local updates in both scan paths. The existing signed loads remain separately verified.
+
 ## Presentation plane masks
 
 The four constant plane masks and the capture byte widening compile to the original register instructions.

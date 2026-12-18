@@ -36148,3 +36148,14 @@ LEAF_CONTEXT_FIXUPS['capture_byte_value_'] = {}
 LEAVES['capture_byte_value_'] = (0x71cc9, 6)
 LEAF_CODE_SLICES['capture_byte_value_'] = ('capture_byte_value_', 0, 6, 7)
 
+
+
+LEAF_CONTEXT_FIXUPS['advance_search_'] = {}
+LEAF_CONTEXT_FIXUPS['advance_second_search_'] = {}
+for _symbol, _raw, _size, _public, _lo, _hi in (
+    ('rom_scan_cursor_', 0x985f6, 2, 'advance_search_', 0, 2),
+    ('rom_scan_advance_', 0x985fc, 15, 'advance_search_', 2, 17),
+    ('rom_scan_second_', 0x98684, 17, 'advance_second_search_', 0, 17)):
+    LEAVES[_symbol] = (_raw, _size)
+    LEAF_CODE_SLICES[_symbol] = (_public, _lo, _hi, 17)
+

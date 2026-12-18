@@ -1,0 +1,49 @@
+{
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "source_sha256": "7d25652e043af937360f09df73370b54ed06faf0cc08b80949a8e62415dae1b0",
+  "object_sha256": "464d108e5dc0d23a3b1b20d63e313bd9e38142126ad0f88bdb589548d3cfff96",
+  "transfers": [
+    {
+      "symbol": "rom_scan_cursor_",
+      "raw_offset": 624118,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "advance_search_",
+      "compiler_slice": [
+        0,
+        2
+      ],
+      "compiler_public_bytes": 17
+    },
+    {
+      "symbol": "rom_scan_advance_",
+      "raw_offset": 624124,
+      "bytes": 15,
+      "compiler_bytes": 15,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "advance_search_",
+      "compiler_slice": [
+        2,
+        17
+      ],
+      "compiler_public_bytes": 17
+    },
+    {
+      "symbol": "rom_scan_second_",
+      "raw_offset": 624260,
+      "bytes": 17,
+      "compiler_bytes": 17,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "advance_second_search_",
+      "compiler_slice": [
+        0,
+        17
+      ],
+      "compiler_public_bytes": 17
+    }
+  ]
+}

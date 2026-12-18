@@ -8231,6 +8231,14 @@ for _raw, _size, _label in ((0x70cb4, 5, 'plane_mask'), (0x70d14, 5, 'plane_mask
     SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
     _split_assembly_c_slices(_row[0], ((_start, _start + _size),), _label + '_' + format(_raw, 'x'))
 
+# Video ROM search cursor and remaining-length updates.
+for _raw, _size, _label in ((0x985f6, 2, 'cursor'), (0x985fc, 15, 'advance'), (0x98684, 17, 'second')):
+    _address = _raw - 0x25600
+    _row = next(row for row in ROUTINES if row[3] <= _address and _address + _size <= row[3] + row[4])
+    _start = _address - _row[3]
+    SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
+    _split_assembly_c_slices(_row[0], ((_start, _start + _size),), 'rom_scan_' + _label)
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

@@ -8868,6 +8868,9 @@ for _n in (1, 2, 4, 8):
     OBJECT_NAMES[f'presentation_plane_mask_{_n}_'] = 'plnmask'
 OBJECT_NAMES['capture_byte_value_'] = 'plnmask'
 
+for _symbol in ('rom_scan_cursor_', 'rom_scan_advance_', 'rom_scan_second_'):
+    OBJECT_NAMES[_symbol] = 'romstep'
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
