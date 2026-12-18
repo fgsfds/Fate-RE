@@ -7936,6 +7936,8 @@ for _symbol, _raw, _public, _lo, _hi, _size, _object in RENDER_NATIVE_SLICES:
         _relocations[_address - _row[3] + 3] = 0x96c9f
     elif _public in ('drawing_is_replace_', 'pattern_is_opaque_'):
         _relocations[_address - _row[3] + 2] = 0x96c9f if _public == 'drawing_is_replace_' else 0x96c95
+    elif _public == 'read_graphics_bank_':
+        _relocations[_address - _row[3] + 1] = 0x309249
     elif _public in ('read_bank_shift_', 'bank_shift_is_sixteen_'):
         _relocations[_address - _row[3] + 2] = 0x309248
     _split_assembly_c_slices(_row[0], ((_address - _row[3], _address + _hi - _lo - _row[3]),),

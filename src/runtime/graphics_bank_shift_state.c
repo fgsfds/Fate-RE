@@ -16,3 +16,11 @@ int bank_shift_is_sixteen(void)
 {
     return graphics_bank_shift == 16;
 }
+
+extern unsigned char current_graphics_bank;
+unsigned char read_graphics_bank(void);
+#pragma aux read_graphics_bank value [al] modify exact [eax];
+unsigned char read_graphics_bank(void)
+{
+    return current_graphics_bank;
+}

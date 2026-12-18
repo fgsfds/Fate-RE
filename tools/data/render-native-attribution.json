@@ -178,13 +178,13 @@
     },
     "read_bank_shift_": {
       "source": "src/runtime/graphics_bank_shift_state.c",
-      "source_sha256": "8d1c9a4fb3df8e36b118ad815479ef99dbaaaacafd991a4d9d95ea022490f7d5",
+      "source_sha256": "fec39f58ac21535e8c20163f1c7b8cdd0c15cfdb273d340c2129c9967457953e",
       "public_sha256": "ef441f4c1074f0be22c84f805a3da92e74c4b9ae057326915f825576990627ad",
       "inline_ranges": []
     },
     "bank_shift_is_sixteen_": {
       "source": "src/runtime/graphics_bank_shift_state.c",
-      "source_sha256": "8d1c9a4fb3df8e36b118ad815479ef99dbaaaacafd991a4d9d95ea022490f7d5",
+      "source_sha256": "fec39f58ac21535e8c20163f1c7b8cdd0c15cfdb273d340c2129c9967457953e",
       "public_sha256": "58f8f5fc050e89ed6f8fde8f85956430199d68c7497c7c3d98af32b9ae032f32",
       "inline_ranges": []
     },
@@ -210,6 +210,12 @@
       "source": "src/runtime/graphics_action_state.c",
       "source_sha256": "fb57f5aeb23800a1bbff0a1c07a64cfd2d770d4dac0f46094f0b6624ad2190c1",
       "public_sha256": "fb4e795c018d16e90f5c76fc2bf0da95a17d76325977a7dfbd85e243f45e0cb0",
+      "inline_ranges": []
+    },
+    "read_graphics_bank_": {
+      "source": "src/runtime/graphics_bank_shift_state.c",
+      "source_sha256": "fec39f58ac21535e8c20163f1c7b8cdd0c15cfdb273d340c2129c9967457953e",
+      "public_sha256": "4025b1e5c0728f2fc63d79bc2a670d7e2305fe56c2a3a12d54ab13554ee30d40",
       "inline_ranges": []
     }
   },
@@ -821,6 +827,134 @@
       "start": 1,
       "end": 8,
       "bytes": 7
+    },
+    {
+      "symbol": "graphics_bank_read_98094_",
+      "raw_offset": "0x98094",
+      "public": "read_graphics_bank_",
+      "start": 0,
+      "end": 5,
+      "bytes": 5
+    },
+    {
+      "symbol": "graphics_bank_read_980ad_",
+      "raw_offset": "0x980ad",
+      "public": "read_graphics_bank_",
+      "start": 0,
+      "end": 5,
+      "bytes": 5
+    },
+    {
+      "symbol": "graphics_bank_read_980c5_",
+      "raw_offset": "0x980c5",
+      "public": "read_graphics_bank_",
+      "start": 0,
+      "end": 5,
+      "bytes": 5
+    },
+    {
+      "symbol": "graphics_bank_read_980dd_",
+      "raw_offset": "0x980dd",
+      "public": "read_graphics_bank_",
+      "start": 0,
+      "end": 5,
+      "bytes": 5
+    },
+    {
+      "symbol": "graphics_bank_read_980f6_",
+      "raw_offset": "0x980f6",
+      "public": "read_graphics_bank_",
+      "start": 0,
+      "end": 5,
+      "bytes": 5
+    },
+    {
+      "symbol": "graphics_bank_read_9810f_",
+      "raw_offset": "0x9810f",
+      "public": "read_graphics_bank_",
+      "start": 0,
+      "end": 5,
+      "bytes": 5
+    },
+    {
+      "symbol": "graphics_bank_read_98128_",
+      "raw_offset": "0x98128",
+      "public": "read_graphics_bank_",
+      "start": 0,
+      "end": 5,
+      "bytes": 5
+    },
+    {
+      "symbol": "graphics_bank_read_98141_",
+      "raw_offset": "0x98141",
+      "public": "read_graphics_bank_",
+      "start": 0,
+      "end": 5,
+      "bytes": 5
+    },
+    {
+      "symbol": "graphics_bank_read_9815a_",
+      "raw_offset": "0x9815a",
+      "public": "read_graphics_bank_",
+      "start": 0,
+      "end": 5,
+      "bytes": 5
+    },
+    {
+      "symbol": "graphics_bank_read_98173_",
+      "raw_offset": "0x98173",
+      "public": "read_graphics_bank_",
+      "start": 0,
+      "end": 5,
+      "bytes": 5
+    },
+    {
+      "symbol": "graphics_bank_read_981a0_",
+      "raw_offset": "0x981a0",
+      "public": "read_graphics_bank_",
+      "start": 0,
+      "end": 5,
+      "bytes": 5
+    },
+    {
+      "symbol": "graphics_bank_read_981d6_",
+      "raw_offset": "0x981d6",
+      "public": "read_graphics_bank_",
+      "start": 0,
+      "end": 5,
+      "bytes": 5
+    },
+    {
+      "symbol": "graphics_bank_read_9820e_",
+      "raw_offset": "0x9820e",
+      "public": "read_graphics_bank_",
+      "start": 0,
+      "end": 5,
+      "bytes": 5
+    },
+    {
+      "symbol": "graphics_bank_read_98244_",
+      "raw_offset": "0x98244",
+      "public": "read_graphics_bank_",
+      "start": 0,
+      "end": 5,
+      "bytes": 5
+    },
+    {
+      "symbol": "graphics_bank_read_98276_",
+      "raw_offset": "0x98276",
+      "public": "read_graphics_bank_",
+      "start": 0,
+      "end": 5,
+      "bytes": 5
+    },
+    {
+      "symbol": "graphics_bank_read_982ac_",
+      "raw_offset": "0x982ac",
+      "public": "read_graphics_bank_",
+      "start": 0,
+      "end": 5,
+      "bytes": 5
     }
   ]
 }

@@ -191,7 +191,8 @@ select_crtc_35_bank:
     %2 di, strict %5 %3
     jnc short .fragment_end
     push eax
-    mov al, byte ss:[current_bank]
+    db 0x36 ; SS prefix for the bank read.
+    times 5 db 0 ; C supplies the bank read.
     %4 al
     call dword [select_bank]
     pop eax

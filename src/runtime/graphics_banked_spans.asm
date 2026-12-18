@@ -23,7 +23,8 @@ draw_banked_span:
     db 0x66, 0x33, 0xff ; xor di, di, register-destination encoding.
     pop ecx
     push eax
-    mov al, byte ss:[current_bank]
+    db 0x36 ; SS prefix for the bank read.
+    times 5 db 0 ; C supplies the bank read.
     inc al
     call dword [select_bank]
     pop eax
@@ -47,7 +48,8 @@ draw_patterned_banked_span:
     db 0x32, 0xff ; xor bh, bh, register-destination encoding.
     pop ecx
     push eax
-    mov al, byte ss:[current_bank]
+    db 0x36 ; SS prefix for the bank read.
+    times 5 db 0 ; C supplies the bank read.
     inc al
     call dword [select_bank]
     pop eax
@@ -74,7 +76,8 @@ blit_banked_pixels:
     pop esi
     pop ecx
     push eax
-    mov al, byte ss:[current_bank]
+    db 0x36 ; SS prefix for the bank read.
+    times 5 db 0 ; C supplies the bank read.
     inc al
     call dword [select_bank]
     pop eax
@@ -100,7 +103,8 @@ capture_banked_pixels:
     pop esi
     pop ecx
     push eax
-    mov al, byte ss:[current_bank]
+    db 0x36 ; SS prefix for the bank read.
+    times 5 db 0 ; C supplies the bank read.
     inc al
     call dword [select_bank]
     pop eax
@@ -127,7 +131,8 @@ scan_banked_pixels_left:
     sub di, 1
     jae short .next
     push eax
-    mov al, byte ss:[current_bank]
+    db 0x36 ; SS prefix for the bank read.
+    times 5 db 0 ; C supplies the bank read.
     dec al
     call dword [select_bank]
     pop eax
@@ -154,7 +159,8 @@ scan_banked_pixels_right:
     add di, 1
     jae short .next
     push eax
-    mov al, byte ss:[current_bank]
+    db 0x36 ; SS prefix for the bank read.
+    times 5 db 0 ; C supplies the bank read.
     inc al
     call dword [select_bank]
     pop eax

@@ -35604,6 +35604,22 @@ LEAF_CONTEXT_SHA256['presentation_extent_ebx_'] = '0bd13a6cbca03e4c41a425c195d40
 
 # Reuse signed comparison results and pixel-to-byte shifts from verified C.
 RENDER_NATIVE_SLICES = (
+    ('graphics_bank_read_98094_', 0x98094, "read_graphics_bank_", 0, 5, 6, "bnkstate"),
+    ('graphics_bank_read_980ad_', 0x980ad, "read_graphics_bank_", 0, 5, 6, "bnkstate"),
+    ('graphics_bank_read_980c5_', 0x980c5, "read_graphics_bank_", 0, 5, 6, "bnkstate"),
+    ('graphics_bank_read_980dd_', 0x980dd, "read_graphics_bank_", 0, 5, 6, "bnkstate"),
+    ('graphics_bank_read_980f6_', 0x980f6, "read_graphics_bank_", 0, 5, 6, "bnkstate"),
+    ('graphics_bank_read_9810f_', 0x9810f, "read_graphics_bank_", 0, 5, 6, "bnkstate"),
+    ('graphics_bank_read_98128_', 0x98128, "read_graphics_bank_", 0, 5, 6, "bnkstate"),
+    ('graphics_bank_read_98141_', 0x98141, "read_graphics_bank_", 0, 5, 6, "bnkstate"),
+    ('graphics_bank_read_9815a_', 0x9815a, "read_graphics_bank_", 0, 5, 6, "bnkstate"),
+    ('graphics_bank_read_98173_', 0x98173, "read_graphics_bank_", 0, 5, 6, "bnkstate"),
+    ('graphics_bank_read_981a0_', 0x981a0, "read_graphics_bank_", 0, 5, 6, "bnkstate"),
+    ('graphics_bank_read_981d6_', 0x981d6, "read_graphics_bank_", 0, 5, 6, "bnkstate"),
+    ('graphics_bank_read_9820e_', 0x9820e, "read_graphics_bank_", 0, 5, 6, "bnkstate"),
+    ('graphics_bank_read_98244_', 0x98244, "read_graphics_bank_", 0, 5, 6, "bnkstate"),
+    ('graphics_bank_read_98276_', 0x98276, "read_graphics_bank_", 0, 5, 6, "bnkstate"),
+    ('graphics_bank_read_982ac_', 0x982ac, "read_graphics_bank_", 0, 5, 6, "bnkstate"),
     ('graphics_action_9749c_', 0x9749c, 'action_in_ebx_', 0, 7, 8, "gactst"),
     ('graphics_action_97d9b_', 0x97d9b, 'action_in_ebx_', 0, 7, 8, "gactst"),
     ('graphics_action_97dc3_', 0x97dc3, 'action_in_ebx_', 0, 7, 8, "gactst"),
