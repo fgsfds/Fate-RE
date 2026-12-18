@@ -36276,3 +36276,7 @@ for _i, _raw in enumerate((0x881d5, 0x8821b)):
     LEAVES[_symbol] = (_raw, 8)
     LEAF_CODE_SLICES[_symbol] = ('reset_chunk_', 0, 8, 8)
 
+
+# Watcom saves the row-copy registers and ES in the generated prologue.
+LEAVES['graphics_row_register_saves_'] = (0x98f88, 3)
+LEAF_CODE_SLICES['graphics_row_register_saves_'] = ('move_graphics_rows_', 0, 3, 303)

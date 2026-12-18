@@ -8926,6 +8926,10 @@ OBJECT_NAMES['read_binary_count_slot_'] = 'rdbinres'
 OBJECT_NAMES['read_return_count_load_'] = 'rdbinres'
 OBJECT_NAMES['sqrt_special_exponent_compare_'] = 'pksngl'
 
+
+OBJECT_NAMES['graphics_row_register_saves_'] = 'growmov'
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
