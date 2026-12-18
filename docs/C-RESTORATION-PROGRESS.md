@@ -1,5 +1,7 @@
 # Current C restoration status
 
+[Extended exponent assignments](../src/runtime/extended_bit_fields.c) replace eight bytes in binary64 expansion.
+
 [Graphics row copying](../src/runtime/graphics_move_rows.c) now uses three Watcom-generated register-save prologue bytes.
 
 The [binary32 packing model](../src/runtime/pack_single_model.c) supplies the five-byte exponent comparison in the extended square-root special-value path.
@@ -505,12 +507,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 339,044 | 81.768% |
+| Compiler-generated instructions | 339,052 | 81.770% |
 | Compiler tables and alignment | 2,607 | 0.629% |
 | Inline assembly in C objects | 18,694 | 4.509% |
-| Standalone assembly, tables and alignment | 50,714 | 12.231% |
+| Standalone assembly, tables and alignment | 50,706 | 12.229% |
 | Unattributed code | 3,580 | 0.863% |
-| **Known assembly including inline assembly** | 69,408 | 16.739% |
+| **Known assembly including inline assembly** | 69,400 | 16.737% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.

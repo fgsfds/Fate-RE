@@ -36280,3 +36280,13 @@ for _i, _raw in enumerate((0x881d5, 0x8821b)):
 # Watcom saves the row-copy registers and ES in the generated prologue.
 LEAVES['graphics_row_register_saves_'] = (0x98f88, 3)
 LEAF_CODE_SLICES['graphics_row_register_saves_'] = ('move_graphics_rows_', 0, 3, 303)
+
+# The binary64 expansion sets these exponent words while retaining ECX's upper word.
+for _public, _raw, _hash in (
+    ('extended_special_exponent_', 0x8f1fa, '47fab63e088f5d84c7ca517f966b23faecf46ac616f82f806dfa81f27496f88c'),
+    ('extended_denormal_exponent_', 0x8f22f, 'be46e18ff3b5bdc51551c0b1fb2c38568cb6f101a78c0d5ef3dd2a6ee1995dab'),
+):
+    LEAVES[_public] = (_raw, 4)
+    LEAF_CODE_SLICES[_public] = (_public, 0, 4, 5)
+    LEAF_CONTEXT_SHA256[_public] = _hash
+    LEAF_CONTEXT_FIXUPS[_public] = {}

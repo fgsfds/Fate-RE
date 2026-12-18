@@ -8930,6 +8930,8 @@ OBJECT_NAMES['sqrt_special_exponent_compare_'] = 'pksngl'
 OBJECT_NAMES['graphics_row_register_saves_'] = 'growmov'
 
 
+OBJECT_NAMES.update(dict.fromkeys(('extended_special_exponent_', 'extended_denormal_exponent_'), 'expbits'))
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

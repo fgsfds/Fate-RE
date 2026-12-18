@@ -1302,3 +1302,4 @@ runtime/read_binary_result rdbinres
 runtime/read_mode_frame rdmodefr
 runtime/open_access_frame opnframe
 runtime/write_partial_result wrpart
+runtime/extended_bit_fields expbits /4r /s /or /os /bt=dos

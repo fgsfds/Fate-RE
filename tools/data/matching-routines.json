@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 15067,
-  "unique_code_bytes": 363925,
+  "routines": 15069,
+  "unique_code_bytes": 363933,
   "le_pointers": 20937,
   "non_routine_code_spans": [
     {
@@ -137931,6 +137931,16 @@
       "le_pointers": 0
     },
     {
+      "symbol": "extended_special_exponent_",
+      "object": "expbits.obj",
+      "object_sha256": "b6290d76fdc1d392ce7c3aead59255219097b7c2d32e3486d5deda2b30e9f626",
+      "sha256": "521efc05e111518beab6d2bf1635020fe066928f9936b57e75b57127f1758a79",
+      "raw_offset": "0x8f1fa",
+      "loaded_address": "0x69bfa",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
       "symbol": "fp_immediate_8f215_",
       "object": "immops.obj",
       "object_sha256": "cfa3eae095c376e168ae848afc8d579306b8228d72708969f177a6db8bc4027b",
@@ -137948,6 +137958,16 @@
       "raw_offset": "0x8f21b",
       "loaded_address": "0x69c1b",
       "bytes": 6,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "extended_denormal_exponent_",
+      "object": "expbits.obj",
+      "object_sha256": "b6290d76fdc1d392ce7c3aead59255219097b7c2d32e3486d5deda2b30e9f626",
+      "sha256": "3b8b3dcd2a2a3551ce156bb88621702e122f479956299c29b1bddff2c8f01f32",
+      "raw_offset": "0x8f22f",
+      "loaded_address": "0x69c2f",
+      "bytes": 4,
       "le_pointers": 0
     },
     {
