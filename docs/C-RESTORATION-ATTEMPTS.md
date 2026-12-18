@@ -1,5 +1,7 @@
 # Unresolved C restoration attempts
 
+Matched three signed local loads using the verified span drawing C output. Twelve bytes moved from standalone assembly.
+
 Matched the text scroll frame setup and destination move using the verified graphics line setup C output. Six bytes moved from standalone assembly.
 
 ## Scroll window frame experiment

@@ -85,7 +85,7 @@ probe_video_adapter:
     mov dword [ebp - 0x18], edx
     jmp short .check_oak_search
 .scan_for_oak:
-    movsx ecx, word [ebp - 8]
+    times 4 db 0 ; C supplies the signed local load.
     mov edi, dword [ebp - 0x18]
     mov edx, eax
     mov al, 0x4f

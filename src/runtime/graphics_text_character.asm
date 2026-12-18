@@ -150,7 +150,7 @@ draw_text_character:
     mov dword [ebp-24], 0
     jmp short .check_row
 .draw_row:
-    movsx ecx, word [ebp-8]
+    times 4 db 0 ; C supplies the signed local load.
     movsx edx, word [ebp-12]
     movsx eax, word [ebp-16]
     inc dword [ebp-24]
@@ -171,7 +171,7 @@ draw_text_character:
     jl short .draw_row
     cmp word [ebp-20], 2
     jne short .end_glyph
-    movsx ecx, word [ebp-8]
+    times 4 db 0 ; C supplies the signed local load.
     movsx edx, word [ebp-12]
     movsx eax, word [ebp-16]
     mov ebx, ecx
