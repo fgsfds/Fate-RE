@@ -212,7 +212,7 @@ section .capture_body align=1 vstart=0x4c50f follows=.header_join
     mov ecx, eax
     mov esi, ebx
     mov bl, byte [ebx]
-    and ebx, 0xff
+    times 6 db 0 ; C-owned capture byte widening
     jmp short .branch_2fe
 
 .branch_369:

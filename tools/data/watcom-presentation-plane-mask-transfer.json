@@ -1,0 +1,77 @@
+{
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "source_sha256": "62105d2dba4cece75593125c8344abe080fc0bf41037f9ba5898aa04b73f8d1e",
+  "object_sha256": "05dc1cb3c4621b0918d9bba7b69acf26dac9961217c12fdffcf6592380455065",
+  "transfers": [
+    {
+      "symbol": "presentation_plane_mask_1_",
+      "raw_offset": 462004,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "presentation_plane_1_",
+      "compiler_slice": [
+        0,
+        5
+      ],
+      "compiler_public_bytes": 6
+    },
+    {
+      "symbol": "presentation_plane_mask_2_",
+      "raw_offset": 462100,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "presentation_plane_2_",
+      "compiler_slice": [
+        0,
+        5
+      ],
+      "compiler_public_bytes": 6
+    },
+    {
+      "symbol": "presentation_plane_mask_4_",
+      "raw_offset": 462197,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "presentation_plane_4_",
+      "compiler_slice": [
+        0,
+        5
+      ],
+      "compiler_public_bytes": 6
+    },
+    {
+      "symbol": "presentation_plane_mask_8_",
+      "raw_offset": 462296,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "presentation_plane_8_",
+      "compiler_slice": [
+        0,
+        5
+      ],
+      "compiler_public_bytes": 6
+    },
+    {
+      "symbol": "capture_byte_value_",
+      "raw_offset": 466121,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "capture_byte_value_",
+      "compiler_slice": [
+        0,
+        6
+      ],
+      "compiler_public_bytes": 7
+    }
+  ]
+}

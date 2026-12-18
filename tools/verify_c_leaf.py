@@ -36136,3 +36136,15 @@ LEAF_CONTEXT_FIXUPS['scroll_count_'] = {3: ('_text_window_bottom', False), 10: (
 LEAVES['text_scroll_count_'] = (0x94be8, 15)
 LEAF_CODE_SLICES['text_scroll_count_'] = ('scroll_count_', 0, 15, 15)
 
+
+
+for _n, _raw in ((1, 0x70cb4), (2, 0x70d14), (4, 0x70d75), (8, 0x70dd8)):
+    _public = f'presentation_plane_{_n}_'
+    _symbol = f'presentation_plane_mask_{_n}_'
+    LEAF_CONTEXT_FIXUPS[_public] = {}
+    LEAVES[_symbol] = (_raw, 5)
+    LEAF_CODE_SLICES[_symbol] = (_public, 0, 5, 6)
+LEAF_CONTEXT_FIXUPS['capture_byte_value_'] = {}
+LEAVES['capture_byte_value_'] = (0x71cc9, 6)
+LEAF_CODE_SLICES['capture_byte_value_'] = ('capture_byte_value_', 0, 6, 7)
+

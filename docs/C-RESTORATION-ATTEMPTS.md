@@ -1,5 +1,9 @@
 # Unresolved C restoration attempts
 
+## Presentation plane masks
+
+The four constant plane masks and the capture byte widening compile to the original register instructions.
+
 ## Text scroll count
 
 Register-bound word operations reproduce the original partial-register load and subtraction, followed by the full-register increment. Both DATA relocations are checked.

@@ -209,7 +209,7 @@ nextpage:
     jmp near .branch_4b863
 
 .branch_4b6b4:
-    mov eax, 0x1
+    times 5 db 0 ; C-owned presentation plane mask
     mov edi, [esp]
     out dx, al
     times 6 db 0 ; C-owned planar width load
@@ -244,7 +244,7 @@ nextpage:
     jnz short .branch_4b6e8
 
 .branch_4b714:
-    mov eax, 0x2
+    times 5 db 0 ; C-owned presentation plane mask
     mov esi, [esp + 0x4]
     mov edi, [esp]
     out dx, al
@@ -280,7 +280,7 @@ nextpage:
     jnz short .branch_4b749
 
 .branch_4b775:
-    mov eax, 0x4
+    times 5 db 0 ; C-owned presentation plane mask
     mov esi, [esp + 0x4]
     mov edi, [esp]
     out dx, al
@@ -316,7 +316,7 @@ nextpage:
     jnz short .branch_4b7ac
 
 .branch_4b7d8:
-    mov eax, 0x8
+    times 5 db 0 ; C-owned presentation plane mask
     mov esi, [esp + 0x4]
     mov edi, [esp]
     out dx, al

@@ -8864,6 +8864,10 @@ OBJECT_NAMES['pixel_alignment_previous_'] = 'pixalign'
 
 OBJECT_NAMES['text_scroll_count_'] = 'txtscnt'
 
+for _n in (1, 2, 4, 8):
+    OBJECT_NAMES[f'presentation_plane_mask_{_n}_'] = 'plnmask'
+OBJECT_NAMES['capture_byte_value_'] = 'plnmask'
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

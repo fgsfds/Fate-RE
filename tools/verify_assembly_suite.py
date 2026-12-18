@@ -8221,6 +8221,16 @@ SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
 _split_assembly_c_slices(_row[0], ((_start, _start + 15),), 'text_scroll_count',
                          {_start + 3: 0x309240, _start + 10: 0x309244})
 
+# VGA plane masks and capture byte widening.
+for _raw, _size, _label in ((0x70cb4, 5, 'plane_mask'), (0x70d14, 5, 'plane_mask'),
+                           (0x70d75, 5, 'plane_mask'), (0x70dd8, 5, 'plane_mask'),
+                           (0x71cc9, 6, 'capture_byte')):
+    _address = _raw - 0x25600
+    _row = next(row for row in ROUTINES if row[3] <= _address and _address + _size <= row[3] + row[4])
+    _start = _address - _row[3]
+    SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
+    _split_assembly_c_slices(_row[0], ((_start, _start + _size),), _label + '_' + format(_raw, 'x'))
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

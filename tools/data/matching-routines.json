@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 15022,
-  "unique_code_bytes": 363601,
+  "routines": 15027,
+  "unique_code_bytes": 363627,
   "le_pointers": 20937,
   "non_routine_code_spans": [
     {
@@ -90481,6 +90481,16 @@
       "le_pointers": 0
     },
     {
+      "symbol": "presentation_plane_mask_1_",
+      "object": "plnmask.obj",
+      "object_sha256": "05dc1cb3c4621b0918d9bba7b69acf26dac9961217c12fdffcf6592380455065",
+      "sha256": "173c093d57da014e0a94224d45afe0c3acd2d81942e5370fca1559cbeeece74c",
+      "raw_offset": "0x70cb4",
+      "loaded_address": "0x4b6b4",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
       "symbol": "nextpage_planar_width_0_",
       "object": "planpair.obj",
       "object_sha256": "7385c76693738bc74f9a9b629889d1cbcff6ca066905d91459b3db78f6d89788",
@@ -90698,6 +90708,16 @@
       "raw_offset": "0x70d0f",
       "loaded_address": "0x4b70f",
       "bytes": 3,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "presentation_plane_mask_2_",
+      "object": "plnmask.obj",
+      "object_sha256": "05dc1cb3c4621b0918d9bba7b69acf26dac9961217c12fdffcf6592380455065",
+      "sha256": "fc72ce175089f36aa239fefbf8d02a877ceb6a02f1fe5a424e4371707f2f0824",
+      "raw_offset": "0x70d14",
+      "loaded_address": "0x4b714",
+      "bytes": 5,
       "le_pointers": 0
     },
     {
@@ -90921,6 +90941,16 @@
       "le_pointers": 0
     },
     {
+      "symbol": "presentation_plane_mask_4_",
+      "object": "plnmask.obj",
+      "object_sha256": "05dc1cb3c4621b0918d9bba7b69acf26dac9961217c12fdffcf6592380455065",
+      "sha256": "c94c0ee9093249de83d45017b4f3e4529b45f994fb7fb1ca382c8b9d1d872712",
+      "raw_offset": "0x70d75",
+      "loaded_address": "0x4b775",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
       "symbol": "nextpage_planar_width_2_",
       "object": "planpair.obj",
       "object_sha256": "7385c76693738bc74f9a9b629889d1cbcff6ca066905d91459b3db78f6d89788",
@@ -91138,6 +91168,16 @@
       "raw_offset": "0x70dd3",
       "loaded_address": "0x4b7d3",
       "bytes": 3,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "presentation_plane_mask_8_",
+      "object": "plnmask.obj",
+      "object_sha256": "05dc1cb3c4621b0918d9bba7b69acf26dac9961217c12fdffcf6592380455065",
+      "sha256": "62a730465dafe5179bdd4fb653d0522a5239c02b28af2cc88ec52e0effb080cb",
+      "raw_offset": "0x70dd8",
+      "loaded_address": "0x4b7d8",
+      "bytes": 5,
       "le_pointers": 0
     },
     {
@@ -91668,6 +91708,16 @@
       "raw_offset": "0x71c43",
       "loaded_address": "0x4c643",
       "bytes": 9,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "capture_byte_value_",
+      "object": "plnmask.obj",
+      "object_sha256": "05dc1cb3c4621b0918d9bba7b69acf26dac9961217c12fdffcf6592380455065",
+      "sha256": "9254d6371b3f9c9bedf1c20ce4fa276cc4ed9b806c6db7990e364fec3e99af65",
+      "raw_offset": "0x71cc9",
+      "loaded_address": "0x4c6c9",
+      "bytes": 6,
       "le_pointers": 0
     },
     {

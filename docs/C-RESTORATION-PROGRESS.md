@@ -1,5 +1,7 @@
 # Current C restoration status
 
+[Presentation plane masks and capture byte widening](../src/engine/presentation_plane_mask.c) supply 26 assembly bytes.
+
 [Text scroll count](../src/runtime/graphics_text_scroll_count.c) supplies 15 assembly bytes, including both window bounds.
 
 [Packed-pixel alignment](../src/runtime/graphics_pixel_alignment.c) supplies four assembly bytes.
@@ -449,12 +451,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 338,720 | 81.690% |
+| Compiler-generated instructions | 338,746 | 81.697% |
 | Compiler tables and alignment | 2,607 | 0.629% |
 | Inline assembly in C objects | 18,694 | 4.509% |
-| Standalone assembly, tables and alignment | 51,038 | 12.309% |
+| Standalone assembly, tables and alignment | 51,012 | 12.303% |
 | Unattributed code | 3,580 | 0.863% |
-| **Known assembly including inline assembly** | 69,732 | 16.818% |
+| **Known assembly including inline assembly** | 69,706 | 16.811% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.
