@@ -36050,3 +36050,20 @@ for _i, _raw in enumerate((0x70ce8, 0x70d49, 0x70dac, 0x70e0f)):
         LEAVES[_symbol] = (_raw + _offset, _size)
         LEAF_CODE_SLICES[_symbol] = (f'nextpage_planar_{_public}_', _start, _start + _size, _public_size)
         LEAF_CONTEXT_FIXUPS[f'nextpage_planar_{_public}_'] = {}
+
+# Presentation row loads and pointer arithmetic.
+DATA_OFFSETS['_source_rows'] = 0x1eafe0
+LEAF_CONTEXT_FIXUPS['presentation_row_load_'] = {3: ('_row_offset', False), 10: ('_source_rows', False)}
+LEAF_CONTEXT_FIXUPS['presentation_row_offsets_'] = {}
+for _i, _raw in enumerate((0x69918, 0x69964, 0x69a1d, 0x69a8e)):
+    _symbol = f'presentation_row_load_{_i}_'
+    LEAVES[_symbol] = (_raw, 14)
+    LEAF_CODE_SLICES[_symbol] = ('presentation_row_load_', 0, 14, 14)
+for _i, _raw in enumerate((0x6992e, 0x6997a, 0x699d6, 0x69a33)):
+    _symbol = f'presentation_row_offsets_{_i}_'
+    LEAVES[_symbol] = (_raw, 6)
+    LEAF_CODE_SLICES[_symbol] = ('presentation_row_offsets_', 0, 6, 6)
+
+LEAF_CONTEXT_FIXUPS['presentation_row_load_b_'] = {3: ('_row_offset', False), 10: ('_source_rows', False)}
+LEAVES['presentation_row_load_b_'] = (0x699c0, 14)
+LEAF_CODE_SLICES['presentation_row_load_b_'] = ('presentation_row_load_b_', 0, 14, 14)

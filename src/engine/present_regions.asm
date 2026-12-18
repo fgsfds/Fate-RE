@@ -111,14 +111,11 @@ present_regions_:
 .branch_0f0:
     mov ebp, dword [esp + 0x34]
     mov edi, dword [esp + 0x30]
-    mov ecx, dword [edx*4 + row_offset]
-    mov esi, dword [edx*4 + engine_1eafe0]
+    times 14 db 0 ; C-owned presentation row loads
     add ebp, ecx
     mov ecx, dword [esp + 0x14]
     add ebp, esi
-    sub ecx, esi
-    add edi, ebp
-    mov esi, ebp
+    times 6 db 0 ; C-owned presentation row offsets
     test cl, 1
     je short .branch_11a
     movsb
@@ -147,14 +144,11 @@ present_regions_:
 .branch_13c:
     mov ebp, dword [esp + 0x34]
     mov edi, dword [esp + 0x30]
-    mov ecx, dword [edx*4 + row_offset]
-    mov esi, dword [edx*4 + engine_1eafe0]
+    times 14 db 0 ; C-owned presentation row loads
     add ebp, ecx
     mov ecx, dword [esp + 0x14]
     add ebp, esi
-    sub ecx, esi
-    add edi, ebp
-    mov esi, ebp
+    times 6 db 0 ; C-owned presentation row offsets
     test cl, 1
     je short .branch_166
     movsb
@@ -190,14 +184,11 @@ present_regions_:
 .branch_198:
     mov ebp, dword [esp + 0x34]
     mov edi, dword [esp + 0x30]
-    mov ecx, dword [ebx*4 + row_offset]
-    mov esi, dword [ebx*4 + engine_1eafe0]
+    times 14 db 0 ; C-owned presentation row loads
     add ebp, ecx
     mov ecx, dword [esp + 0x14]
     add ebp, esi
-    sub ecx, esi
-    add edi, ebp
-    mov esi, ebp
+    times 6 db 0 ; C-owned presentation row offsets
     test cl, 1
     je short .branch_1c2
     movsb
@@ -234,14 +225,11 @@ present_regions_:
 .branch_1f5:
     mov ebp, dword [esp + 0x34]
     mov edi, dword [esp + 0x30]
-    mov ecx, dword [edx*4 + row_offset]
-    mov esi, dword [edx*4 + engine_1eafe0]
+    times 14 db 0 ; C-owned presentation row loads
     add ebp, ecx
     mov ecx, dword [esp + 0x14]
     add ebp, esi
-    sub ecx, esi
-    add edi, ebp
-    mov esi, ebp
+    times 6 db 0 ; C-owned presentation row offsets
     test cl, 1
     je short .branch_21f
     movsb
@@ -282,8 +270,7 @@ present_regions_:
 .branch_266:
     mov ebp, dword [esp + 0x34]
     mov edi, dword [esp + 0x30]
-    mov ecx, dword [edx*4 + row_offset]
-    mov esi, dword [edx*4 + engine_1eafe0]
+    times 14 db 0 ; C-owned presentation row loads
     add ebp, ecx
     mov ecx, dword [esp + 0x1c]
     add ebp, esi

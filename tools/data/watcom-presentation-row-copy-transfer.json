@@ -1,0 +1,133 @@
+{
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "source_sha256": "74bd5b97a662bf123ce462e572e95126b420a6cd04f6aaf640b3786f7ea51273",
+  "object_sha256": "ce9eb275546ad58f776ce09d8b39348358f337fb954f8f42521def90bbddb8c4",
+  "transfers": [
+    {
+      "symbol": "presentation_row_load_0_",
+      "raw_offset": 432408,
+      "bytes": 14,
+      "inline_bytes": 0,
+      "compiler_bytes": 14,
+      "inline_offsets": [],
+      "compiler_public": "presentation_row_load_",
+      "compiler_slice": [
+        0,
+        14
+      ],
+      "compiler_public_bytes": 14
+    },
+    {
+      "symbol": "presentation_row_load_1_",
+      "raw_offset": 432484,
+      "bytes": 14,
+      "inline_bytes": 0,
+      "compiler_bytes": 14,
+      "inline_offsets": [],
+      "compiler_public": "presentation_row_load_",
+      "compiler_slice": [
+        0,
+        14
+      ],
+      "compiler_public_bytes": 14
+    },
+    {
+      "symbol": "presentation_row_load_2_",
+      "raw_offset": 432669,
+      "bytes": 14,
+      "inline_bytes": 0,
+      "compiler_bytes": 14,
+      "inline_offsets": [],
+      "compiler_public": "presentation_row_load_",
+      "compiler_slice": [
+        0,
+        14
+      ],
+      "compiler_public_bytes": 14
+    },
+    {
+      "symbol": "presentation_row_load_3_",
+      "raw_offset": 432782,
+      "bytes": 14,
+      "inline_bytes": 0,
+      "compiler_bytes": 14,
+      "inline_offsets": [],
+      "compiler_public": "presentation_row_load_",
+      "compiler_slice": [
+        0,
+        14
+      ],
+      "compiler_public_bytes": 14
+    },
+    {
+      "symbol": "presentation_row_offsets_0_",
+      "raw_offset": 432430,
+      "bytes": 6,
+      "inline_bytes": 0,
+      "compiler_bytes": 6,
+      "inline_offsets": [],
+      "compiler_public": "presentation_row_offsets_",
+      "compiler_slice": [
+        0,
+        6
+      ],
+      "compiler_public_bytes": 6
+    },
+    {
+      "symbol": "presentation_row_offsets_1_",
+      "raw_offset": 432506,
+      "bytes": 6,
+      "inline_bytes": 0,
+      "compiler_bytes": 6,
+      "inline_offsets": [],
+      "compiler_public": "presentation_row_offsets_",
+      "compiler_slice": [
+        0,
+        6
+      ],
+      "compiler_public_bytes": 6
+    },
+    {
+      "symbol": "presentation_row_offsets_2_",
+      "raw_offset": 432598,
+      "bytes": 6,
+      "inline_bytes": 0,
+      "compiler_bytes": 6,
+      "inline_offsets": [],
+      "compiler_public": "presentation_row_offsets_",
+      "compiler_slice": [
+        0,
+        6
+      ],
+      "compiler_public_bytes": 6
+    },
+    {
+      "symbol": "presentation_row_offsets_3_",
+      "raw_offset": 432691,
+      "bytes": 6,
+      "inline_bytes": 0,
+      "compiler_bytes": 6,
+      "inline_offsets": [],
+      "compiler_public": "presentation_row_offsets_",
+      "compiler_slice": [
+        0,
+        6
+      ],
+      "compiler_public_bytes": 6
+    },
+    {
+      "symbol": "presentation_row_load_b_",
+      "raw_offset": 432576,
+      "bytes": 14,
+      "inline_bytes": 0,
+      "compiler_bytes": 14,
+      "inline_offsets": [],
+      "compiler_public": "presentation_row_load_b_",
+      "compiler_slice": [
+        0,
+        14
+      ],
+      "compiler_public_bytes": 14
+    }
+  ]
+}

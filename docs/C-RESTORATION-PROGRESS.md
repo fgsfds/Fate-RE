@@ -1,5 +1,7 @@
 # Current C restoration status
 
+[Presentation row copies](../src/engine/presentation_row_offsets.c) now supply 94 standalone assembly bytes through indexed loads and pointer arithmetic.
+
 [Interleaved planar loads and stores](../src/engine/nextpage_planar_pairs.c) now use verified C instructions. Another 116 standalone assembly bytes transferred.
 
 [Planar pixel packing](../src/engine/nextpage_planar_pack.c) and [register updates](../src/engine/nextpage_planar_step.c) now supply 132 standalone assembly bytes across four presentation paths.
@@ -431,12 +433,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 338,418 | 81.618% |
+| Compiler-generated instructions | 338,512 | 81.640% |
 | Compiler tables and alignment | 2,607 | 0.629% |
 | Inline assembly in C objects | 18,694 | 4.509% |
-| Standalone assembly, tables and alignment | 51,340 | 12.382% |
+| Standalone assembly, tables and alignment | 51,246 | 12.359% |
 | Unattributed code | 3,580 | 0.863% |
-| **Known assembly including inline assembly** | 70,034 | 16.890% |
+| **Known assembly including inline assembly** | 69,940 | 16.868% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.

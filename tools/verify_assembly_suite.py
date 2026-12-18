@@ -8115,6 +8115,30 @@ for _base in (0x70ce8, 0x70d49, 0x70dac, 0x70e0f):
 for _symbol, _slices in _planar_parts.items():
     _split_assembly_c_slices(_symbol, tuple(sorted(_slices)), 'planar_part')
 
+
+# Presentation row loads and subsequent pointer arithmetic.
+_present_rows = {}
+for _raw, _size, _pointers in (
+        *((raw, 14, {3: 0x306bb0, 10: 0x26afe0}) for raw in (0x69918, 0x69964, 0x69a1d, 0x69a8e)),
+        *((raw, 6, {}) for raw in (0x6992e, 0x6997a, 0x699d6, 0x69a33))):
+    _address = _raw - 0x25600
+    _row = next(row for row in ROUTINES if row[3] <= _address and _address + _size <= row[3] + row[4])
+    _start = _address - _row[3]
+    _entry = _present_rows.setdefault(_row[0], ([], {}))
+    _entry[0].append((_start, _start + _size))
+    _entry[1].update({_start + k: v for k, v in _pointers.items()})
+    SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
+for _symbol, (_slices, _relocs) in _present_rows.items():
+    _split_assembly_c_slices(_symbol, tuple(sorted(_slices)), 'row_copy', _relocs)
+
+
+_address = 0x699c0 - 0x25600
+_row = next(row for row in ROUTINES if row[3] <= _address and _address + 14 <= row[3] + row[4])
+_start = _address - _row[3]
+SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
+_split_assembly_c_slices(_row[0], ((_start, _start + 14),), 'row_load_b',
+                         {_start + 3: 0x306bb0, _start + 10: 0x26afe0})
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

@@ -1265,3 +1265,4 @@ engine/nextpage_planar_pair_count planpair
 engine/nextpage_planar_pack planpack
 engine/nextpage_planar_step planstep
 engine/nextpage_planar_pairs nppairs
+engine/presentation_row_offsets prowcopy

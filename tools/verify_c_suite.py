@@ -8831,6 +8831,13 @@ for _i in range(4):
 ):
         OBJECT_NAMES[f'nextpage_planar_part_{_kind}_{_i}_'] = _object
 
+
+for _i in range(4):
+    OBJECT_NAMES[f'presentation_row_load_{_i}_'] = 'prowcopy'
+    OBJECT_NAMES[f'presentation_row_offsets_{_i}_'] = 'prowcopy'
+
+OBJECT_NAMES['presentation_row_load_b_'] = 'prowcopy'
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

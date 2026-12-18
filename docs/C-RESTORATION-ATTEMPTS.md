@@ -1,5 +1,9 @@
 # Unresolved C restoration attempts
 
+## Presentation row copies
+
+Watcom reproduced both indexed address loads with EDX and EBX index variants. The verifier checks both data relocations and the arithmetic instructions at each placement.
+
 ## Interleaved planar pixels
 
 The compiler emitted exact byte loads and destination stores. Grouped evidence records preserve each placement and source pin.
