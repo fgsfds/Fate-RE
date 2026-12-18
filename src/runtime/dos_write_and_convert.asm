@@ -39,7 +39,7 @@ write_:
 .check_append:
     test al, 0x80
     je short .select_translation
-    mov ebx, dword [ebp - 0x1c]
+    times 3 db 0 ; C-owned write handle load
     xor edx, eax
     mov al, 2
     mov ah, 0x42
@@ -63,7 +63,7 @@ write_:
 .select_translation:
     test byte [ebp - 0x18], 0x40
     je short .prepare_text_buffer
-    mov ebx, dword [ebp - 0x1c]
+    times 3 db 0 ; C-owned write handle load
     mov edx, dword [ebp - 0x20]
     mov ecx, dword [ebp - 0x24]
     times 2 db 0 ; C supplies the DOS write service number.
@@ -105,7 +105,7 @@ write_:
     times 3 db 0 ; C-owned source pointer slot
 
 .check_source_end:
-    mov eax, dword [ebp - 4]
+    times 3 db 0 ; C-owned text-write count load
     cmp eax, dword [ebp - 0x24]
     jae near .flush_tail
     mov eax, dword [ebp - 0xc]

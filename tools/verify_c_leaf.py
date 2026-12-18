@@ -33835,6 +33835,14 @@ for _symbol, _raw, _lo, _hi in (
     LEAVES[_symbol] = (_raw, _hi - _lo)
     LEAF_CODE_SLICES[_symbol] = ('initialize_write_slots_', _lo, _hi, 12)
 
+for _symbol, _raw, _public, _size in (
+    ('write_mode_handle_', 0x880d4, 'prepare_write_chunk_', 7),
+    ('write_binary_handle_', 0x8810d, 'prepare_write_chunk_', 7),
+    ('write_loop_count_load_', 0x88181, 'reset_chunk_', 8),
+):
+    LEAVES[_symbol] = (_raw, 3)
+    LEAF_CODE_SLICES[_symbol] = (_public, 0, 3, _size)
+
 if __name__ == '__main__':
     _cli_main()
 

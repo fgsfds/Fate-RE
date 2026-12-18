@@ -8893,6 +8893,11 @@ OBJECT_NAMES['insert_write_cr_load_'] = 'wrcr'
 OBJECT_NAMES.update(dict.fromkeys(
     ('write_slots_counts_', 'write_slots_source_load_', 'write_slots_source_store_'), 'wrslots'))
 
+OBJECT_NAMES.update({
+    'write_mode_handle_': 'wrprep', 'write_binary_handle_': 'wrprep',
+    'write_loop_count_load_': 'wrreset',
+})
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

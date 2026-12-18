@@ -554,7 +554,7 @@
     {
       "source": "src/runtime/write_chunk_reset.c",
       "evidence": "tools/data/watcom-write-chunk-reset-transfer.json",
-      "sha256": "96b25795c6dc13c70c3842244bd0b5f6fc63d8a162e90fa1739ab4fe60d21aa3"
+      "sha256": "647166bd2e31b88fa0d81d4184ac5131f8c5c6a8fb0e17e0afc3448b85d1f460"
     },
     {
       "source": "src/runtime/write_cursor_updates.c",
@@ -564,7 +564,7 @@
     {
       "source": "src/runtime/write_chunk_prepare.c",
       "evidence": "tools/data/watcom-write-chunk-prepare-transfer.json",
-      "sha256": "3c22d89fe81ca1d457a96e0b9bc1055747a09dca3f5f74fae66d6ecc770eac05"
+      "sha256": "94c051964b42309edc8e2fd66d175d23ddf17d712142abc0a31ea716be83fe07"
     },
     {
       "source": "src/runtime/write_tail_prepare.c",

@@ -24,6 +24,34 @@
         7
       ],
       "compiler_public_bytes": 7
+    },
+    {
+      "symbol": "write_mode_handle_",
+      "raw_offset": 557268,
+      "bytes": 3,
+      "compiler_bytes": 3,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "prepare_write_chunk_",
+      "compiler_slice": [
+        0,
+        3
+      ],
+      "compiler_public_bytes": 7
+    },
+    {
+      "symbol": "write_binary_handle_",
+      "raw_offset": 557325,
+      "bytes": 3,
+      "compiler_bytes": 3,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "prepare_write_chunk_",
+      "compiler_slice": [
+        0,
+        3
+      ],
+      "compiler_public_bytes": 7
     }
   ]
 }
