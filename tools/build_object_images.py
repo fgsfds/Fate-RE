@@ -160,7 +160,12 @@ def data_images(objects, binaries, library):
                 from omf_identity import content_digest
                 if content_digest(blob) != row['object_content_sha256']:
                     raise ValueError(f'Verified object content changed: {name}')
-            if 'object_data_offset' in row:
+            if name == 'dosdesc.obj':
+                from bind_dos_descriptor_defaults import bind_descriptor_defaults
+                payload, targets = bind_descriptor_defaults(blob)
+                if len(targets) != row['le_targets'] or digest(payload) != row['payload_sha256']:
+                    raise ValueError('Verified descriptor defaults changed')
+            elif 'object_data_offset' in row:
                 segments, _ = read_object(blob)
                 data, = (bytes(s['data']) for s in segments[1:] if s['cls'] == 'DATA' and s['data'])
                 offset = row['object_data_offset']

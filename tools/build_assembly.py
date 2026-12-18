@@ -113,7 +113,6 @@ def build(nasm, destination, incremental=False):
     units['float_message.bin'] = 'runtime/float_message.asm'
     units['audio_detector_filename.bin'] = 'runtime/audio_detector_filename.asm'
     units['audio_driver_filename.bin'] = 'runtime/audio_driver_filename.asm'
-    units['dos_descriptor_defaults.bin'] = 'runtime/dos_descriptor_defaults.asm'
     units['exit_hooks.bin'] = 'runtime/exit_hooks.asm'
     units['graphics_bitmap_defaults.bin'] = 'runtime/graphics_bitmap_defaults.asm'
     units['graphics_rom_signatures.bin'] = 'runtime/graphics_rom_signatures.asm'

@@ -294,7 +294,9 @@ def verify(exe, directory, binaries):
                      payload_sha256=hashlib.sha256(irq_defaults).hexdigest(),
                      raw_offset=hex(raw), ds_offset=hex(ds), le_targets=1))
     raw, ds = 0xb20b4, 0x16ab4
-    descriptor_defaults = (binaries/'dos_descriptor_defaults.bin').read_bytes()
+    from bind_dos_descriptor_defaults import bind_descriptor_defaults
+    descriptor_object = (directory/'dosdesc.obj').read_bytes()
+    descriptor_defaults, _ = bind_descriptor_defaults(descriptor_object)
     address = 0x80000 + ds
     size, pointer_offset, table_offset = 88, 84, 4
     targets = {address + pointer_offset: address + table_offset}
@@ -308,7 +310,7 @@ def verify(exe, directory, binaries):
     if relocated != loaded[address:address + size]:
         raise ValueError('Loaded DOS descriptor defaults DATA differs')
     rows.append(dict(kind='runtime DOS descriptor defaults',
-                     binary='dos_descriptor_defaults.bin', bytes=size,
+                     object='dosdesc.obj', object_sha256=hashlib.sha256(descriptor_object).hexdigest(), bytes=size,
                      payload_sha256=hashlib.sha256(descriptor_defaults).hexdigest(),
                      raw_offset=hex(raw), ds_offset=hex(ds), le_targets=len(targets)))
     raw, ds = 0xaf7ac, 0x141ac

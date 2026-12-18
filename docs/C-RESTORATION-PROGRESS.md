@@ -4,6 +4,9 @@
 initialized DATA bytes from a packed C object. The verifier checks each field
 against the original executable and rejects loader relocations in these ranges.
 
+[DOS descriptor defaults](../src/runtime/dos_descriptor_defaults.c) supply 88
+verified DATA bytes, including a self-reference resolved from the compiler's OMF fixup.
+
 [Floating-point constants](../src/runtime/fp_constants.c) supply 215 verified bytes across 43 loads. Relocated operands remain excluded.
 
 [Floating-point word assignments](../src/runtime/fp_word_constants.c) supply 68 verified bytes across 17 sites.
