@@ -1,0 +1,15 @@
+{
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "source_sha256": "605afd0e621d6b6dbb2f186a6827afbbfb7d161f827d0237351b58be6b317893",
+  "object_sha256": "4b6205800dc2525bdf8bec42edaf3b305dfa345d353bffd3c9dc9d35c9abec6e",
+  "transfers": [
+    {
+      "symbol": "save_read_result_",
+      "raw_offset": 552058,
+      "bytes": 8,
+      "compiler_bytes": 8,
+      "inline_bytes": 0,
+      "inline_offsets": []
+    }
+  ]
+}

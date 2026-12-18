@@ -62,19 +62,16 @@ read_:
 .prepare_text_read:
     xor edx, eax
     times 4 db 0 ; C supplies the saved stack argument.
-    mov dword [esp + 8], edx
+    times 4 db 0 ; C-owned saved read result
 
 .read_text_chunk:
-    mov ebx, dword [esp]
-    mov ecx, dword [esp + 4]
+    times 7 db 0 ; C-owned DOS read arguments
     mov edx, ebp
     mov ah, 0x3f
     int 0x21
     rcl eax, 1
     ror eax, 1
-    mov ebx, eax
-    mov esi, eax
-    mov dword [esp + 0x10], eax
+    times 8 db 0 ; C-owned DOS read result
     test eax, eax
     jge short .check_text_eof
     xor eax, eax

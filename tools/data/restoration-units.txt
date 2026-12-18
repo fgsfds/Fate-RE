@@ -1295,3 +1295,5 @@ runtime/write_carriage_return wrcr
 runtime/write_buffer_slots wrslots
 runtime/read_chunk_slots rdslots
 runtime/read_chunk_prepare rdprep
+runtime/read_chunk_arguments rdargs
+runtime/read_chunk_result rdresult

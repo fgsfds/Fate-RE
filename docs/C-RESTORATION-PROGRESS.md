@@ -1,5 +1,7 @@
 # Current C restoration status
 
+[DOS read arguments](../src/runtime/read_chunk_arguments.c) and [result slots](../src/runtime/read_chunk_result.c) supply 19 standalone bytes.
+
 [DOS read chunk preparation](../src/runtime/read_chunk_prepare.c) supplies 17 standalone bytes for cursor setup and the destination limit.
 
 [DOS read chunk frame updates](../src/runtime/read_chunk_slots.c) supply 18 standalone bytes. The EBP increment remains in assembly because Watcom rejects modifying its frame register in the pragma.
@@ -475,12 +477,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 338,912 | 81.737% |
+| Compiler-generated instructions | 338,931 | 81.741% |
 | Compiler tables and alignment | 2,607 | 0.629% |
 | Inline assembly in C objects | 18,694 | 4.509% |
-| Standalone assembly, tables and alignment | 50,846 | 12.263% |
+| Standalone assembly, tables and alignment | 50,827 | 12.258% |
 | Unattributed code | 3,580 | 0.863% |
-| **Known assembly including inline assembly** | 69,540 | 16.771% |
+| **Known assembly including inline assembly** | 69,521 | 16.767% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.
