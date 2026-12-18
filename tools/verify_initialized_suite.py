@@ -91,6 +91,10 @@ def verify(exe, directory, binaries):
     from match_objects import read_object
     from omf_fixups import read_fixups
     for kind, name, raw, ds, size, publics in (
+        ('configuration menu captions', 'cfgmenu', 0x9c653, 0x1053, 713,
+         (('_configuration_menu_captions', 0),)),
+        ('main menu captions', 'capmain', 0x9c206, 0xc06, 222,
+         (('_main_menu_captions', 0),)),
         ('keyboard scan code to ASCII tables', 'keyascii', 0x9f304, 0x3d04, 256,
          (('_keyboard_ascii_tables', 0),)),
         ('runtime static stream defaults', 'strmdefs', 0xaf84e, 0x1424e, 527,
@@ -174,8 +178,6 @@ def verify(exe, directory, binaries):
         ('level transition defaults and board names', 'level_name_defaults.bin', 0x9d62c, 0x202c, 561),
         ('interaction defaults and sprite templates', 'interaction_sprite_templates.bin', 0x9e1dc, 0x2bdc, 4112),
         ('key names and action captions', 'key_binding_captions.bin', 0x9c384, 0xd84, 719),
-        ('main menu captions', 'main_menu_captions.bin', 0x9c206, 0xc06, 222),
-        ('configuration menu captions', 'configuration_menu_captions.bin', 0x9c653, 0x1053, 713),
         ('sprite navigation diagnostics', 'sprite_navigation_messages.bin', 0x9b978, 0x378, 103),
         ('sprite path diagnostics', 'sprite_path_messages.bin', 0x9b8d8, 0x2d8, 158),
         ('level board transition diagnostics', 'level_board_transition_messages.bin', 0x9b888, 0x288, 71),

@@ -1,5 +1,11 @@
 # Unresolved C restoration attempts
 
+## Emulator control reset
+
+The Watcom probe rejected EBP as a parameter register. A register accessor
+compiled, but introduced three EBP-to-EAX copies and omitted the original DS
+overrides. The control-word stores remain in assembly.
+
 ## DOS read frame increment
 
 Watcom rejects an EBP-modifying register binding. The surrounding stack updates compile exactly; the EBP increment remains assembly.

@@ -616,19 +616,21 @@
     },
     {
       "kind": "main menu captions",
-      "binary": "main_menu_captions.bin",
+      "object": "capmain.obj",
+      "object_sha256": "e1f02a1e116c0f668d2b5746b78be05ca14f4175ced314ed431894f0f233a260",
       "bytes": 222,
-      "payload_sha256": "e745386653eff332b15a526e32f559102fbb5e9c5d64e85ebfc1651dfe880ffd",
       "raw_offset": "0x9c206",
-      "ds_offset": "0xc06"
+      "ds_offset": "0xc06",
+      "object_content_sha256": "3befed14b93c3867e98fd2b3e2e666ae46f307f22a550cf97a2990591cd55c35"
     },
     {
       "kind": "configuration menu captions",
-      "binary": "configuration_menu_captions.bin",
+      "object": "cfgmenu.obj",
+      "object_sha256": "5eba9780356620e792e066b5d157fb504061483bc86fcef920d853789f38fd1b",
       "bytes": 713,
-      "payload_sha256": "1f7e1d780d6c1618cf35ed9046d6c7f0c809ce5bc49c7b722b03825d7b4e6cb4",
       "raw_offset": "0x9c653",
-      "ds_offset": "0x1053"
+      "ds_offset": "0x1053",
+      "object_content_sha256": "3927a84f2c003842d87d13b5d846a6763627a4ca279c020b31cc802b1c5b918d"
     },
     {
       "kind": "keyboard scan code to ASCII tables",

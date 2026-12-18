@@ -1308,3 +1308,5 @@ runtime/fp_constants fpconst /4r /s /or /os /bt=dos
 runtime/runtime_data_defaults rtdefs /4r /s /or /os /bt=dos
 runtime/dos_descriptor_defaults dosdesc /4r /s /or /os /bt=dos
 fate/keyboard_ascii_tables keyascii /4r /s /or /os /bt=dos
+fate/configuration_menu_captions cfgmenu /4r /s /or /os /bt=dos
+fate/main_menu_captions capmain /4r /s /or /os /bt=dos
