@@ -526,12 +526,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 339,357 | 81.844% |
+| Compiler-generated instructions | 339,360 | 81.845% |
 | Compiler tables and alignment | 2,607 | 0.629% |
-| Inline assembly in C objects | 18,672 | 4.503% |
+| Inline assembly in C objects | 18,669 | 4.502% |
 | Standalone assembly, tables and alignment | 50,423 | 12.161% |
 | Unattributed code | 3,580 | 0.863% |
-| **Known assembly including inline assembly** | 69,095 | 16.664% |
+| **Known assembly including inline assembly** | 69,092 | 16.663% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.
@@ -1019,3 +1019,9 @@ The ordinary object and marker build confirm the exact 254-byte routine.
 The [bitmap rectangle](../src/runtime/bitmap_row_bytes.c) now increments the
 last column in C. Marker comparison confirms one byte moved to compiler output
 and both complete routines still match.
+
+## Format state type
+
+The [format conversion](../src/runtime/format_value.c) reads the type through
+the shared C state pointer. The marker comparison transfers three bytes from
+inline assembly while preserving the complete 1,097-byte routine.

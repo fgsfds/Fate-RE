@@ -192,6 +192,7 @@ void *convert_format_value(char *buffer, void *args, FormatState *spec, const ch
     char first;
     char *target;
 
+    FormatState *current;
     reserve_conversion_frame();
     output_in_edi(initial_buffer());
     state_in_esi(initial_state());
@@ -201,8 +202,9 @@ void *convert_format_value(char *buffer, void *args, FormatState *spec, const ch
     in_ecx((long)output());
     frame.numeric = current_base();
     load_string_segment();
-    kind = initial_type();
-    state()->precision_zeroes = 0;
+    current = state();
+    kind = current->type;
+    current->precision_zeroes = 0;
     if (kind < 'i')
         goto uppercase_argument;
     if (kind <= 'i')
