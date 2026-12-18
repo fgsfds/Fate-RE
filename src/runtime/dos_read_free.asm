@@ -61,7 +61,7 @@ read_:
 
 .prepare_text_read:
     xor edx, eax
-    mov dword [esp + 4], ebx
+    times 4 db 0 ; C supplies the saved stack argument.
     mov dword [esp + 8], edx
 
 .read_text_chunk:

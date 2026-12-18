@@ -35609,7 +35609,12 @@ LEAF_CONTEXT_SHA256['clip_axis_aligned_line_'] = '6f292820eeb1f4db4d55286d37b1f3
 LEAF_CONTEXT_SHA256['set_drawing_action_'] = 'ae18bf4ac47ff5d387d0b2108363740382db72073eca5c4084276ee0e7587df9'
 LEAF_CONTEXT_SHA256['dispatch_device_line_prefix_'] = '955cf730ced91f4e792b38ffcfab09b8d9b56b9645d745aec436167acc3e3fdb'
 LEAF_CONTEXT_SHA256['read_graphics_mode_state_'] = '6987e4aff3aea69e548ce33031ca070a064ab4659f5554a34985a0f248c4d273'
+LEAF_CONTEXT_SHA256['memmove_'] = '3725edec0db1d7807d076d27d421058d4699debc47236322554def96a3b8bbca'
+LEAF_CONTEXT_SHA256['convert_format_value_'] = '0528090544fab00f53bfc5652cbc51609cf2be16b9cb449412f623736a08b7ab'
 RENDER_NATIVE_SLICES = (
+    ('dos_write_service_88116_', 557334, 'write_stream_descriptor_', 75, 77, 124, 'dwrite'),
+    ('far_move_word_count_', 558868, 'memmove_', 34, 36, 76, 'rtmemmv'),
+    ('read_saved_argument_', 552033, 'convert_format_value_', 23, 27, 1097, 'fmtconv'),
     ('text_glyph_saved_registers_', 0x94fa9, 'configure_ega_text_font_', 0, 4, 149, 'stdrows'),
     ('extended_mode_saved_registers_', 0x95d75, 'configure_ega_text_font_', 0, 4, 149, 'stdrows'),
     ('probe_far_word_load_', 0x986aa, 'read_graphics_mode_state_', 97, 101, 296, 'stdrows'),

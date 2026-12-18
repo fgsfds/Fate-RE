@@ -66,7 +66,7 @@ write_:
     mov ebx, dword [ebp - 0x1c]
     mov edx, dword [ebp - 0x20]
     mov ecx, dword [ebp - 0x24]
-    mov ah, 0x40
+    times 2 db 0 ; C supplies the DOS write service number.
     int 0x21
     rcl eax, 1
     ror eax, 1

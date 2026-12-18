@@ -1,5 +1,7 @@
 # Current C restoration status
 
+The [stream writer](../src/runtime/dos_stream_write.c), [memory mover](../src/runtime/move_memory.c) and [format converter](../src/runtime/format_value.c) now supply a DOS write-service load, a word-count shift and a saved stack argument. Eight bytes moved from standalone assembly to C.
+
 The [text-mode helpers](../src/runtime/set_standard_text_rows.c) now supply two register-save sequences and a far-word load. Twelve bytes moved from standalone assembly to C.
 
 The [text-row selection](../src/runtime/set_standard_text_rows.c) now supplies 22 additional comparisons and font parameter loads from compiled C. This moves 104 bytes out of standalone assembly.
@@ -377,12 +379,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 337,781 | 81.464% |
+| Compiler-generated instructions | 337,789 | 81.466% |
 | Compiler tables and alignment | 2,607 | 0.629% |
 | Inline assembly in C objects | 18,715 | 4.514% |
-| Standalone assembly, tables and alignment | 51,956 | 12.530% |
+| Standalone assembly, tables and alignment | 51,948 | 12.528% |
 | Unattributed code | 3,580 | 0.863% |
-| **Known assembly including inline assembly** | 70,671 | 17.044% |
+| **Known assembly including inline assembly** | 70,663 | 17.042% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.

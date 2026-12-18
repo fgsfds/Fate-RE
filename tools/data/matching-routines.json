@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 14835,
-  "unique_code_bytes": 362683,
+  "routines": 14838,
+  "unique_code_bytes": 362691,
   "le_pointers": 20908,
   "non_routine_code_spans": [
     {
@@ -129071,6 +129071,16 @@
       "le_pointers": 0
     },
     {
+      "symbol": "read_saved_argument_",
+      "object": "fmtconv.obj",
+      "object_sha256": "6a86089d03d1d25a39cee7444ef7b7194ed1f9cc261285491202566616015d7d",
+      "sha256": "d75d76085f0182d9831fc893a9321852d628efced0213b021bf91967d77a5e7a",
+      "raw_offset": "0x86c61",
+      "loaded_address": "0x61661",
+      "bytes": 4,
+      "le_pointers": 0
+    },
+    {
       "symbol": "read_text_service_",
       "object": "iomode.obj",
       "object_sha256": "416cc2e264e84ef71e349be3b9b4a69fac06e1924842c24dc978459372940975",
@@ -129627,6 +129637,16 @@
       "sha256": "464dfd9c3da84dcbf887d11bfa478d3efc10c6725af3206aeb2e3bf2c1900481",
       "raw_offset": "0x880f3",
       "loaded_address": "0x62af3",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "dos_write_service_88116_",
+      "object": "dwrite.obj",
+      "object_sha256": "043e3cfea2ee4d372f3735bdbb779912b19c0fc2d4a31fae4974fcfe966d8fc4",
+      "sha256": "335fbed4b972e87908e3901ecb23ddd95a945eb25f92538ce10594fe2db5a940",
+      "raw_offset": "0x88116",
+      "loaded_address": "0x62b16",
       "bytes": 2,
       "le_pointers": 0
     },
@@ -130277,6 +130297,16 @@
       "sha256": "19d9efa3d570f1e881d24765d6fec9e9251d94ca0fa755c1d3422214ea86742f",
       "raw_offset": "0x886ce",
       "loaded_address": "0x630ce",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "far_move_word_count_",
+      "object": "rtmemmv.obj",
+      "object_sha256": "813126cc3a5fd2682b4048485119da78cec69562f5d77367256a0114760f3eef",
+      "sha256": "62d81f338a565f380fbcd5fbf3879bcd37fee38514eb07781345b227c87463a3",
+      "raw_offset": "0x88714",
+      "loaded_address": "0x63114",
       "bytes": 2,
       "le_pointers": 0
     },

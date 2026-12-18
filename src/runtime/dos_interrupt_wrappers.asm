@@ -51,7 +51,7 @@ far_memmove:
     push ds
     xchg eax, esi
     mov ds, eax
-    shr ecx, 1
+    times 2 db 0 ; C supplies the word-count shift.
     db 0x66 ; Operand-size prefix precedes REP.
     rep movsd
     adc ecx, ecx
