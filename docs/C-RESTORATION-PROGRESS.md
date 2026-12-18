@@ -10,6 +10,11 @@ verified DATA bytes, including a self-reference resolved from the compiler's OMF
 [Keyboard translation tables](../src/fate/keyboard_ascii_tables.c) supply 256
 verified DATA bytes for the shifted and unshifted scan-code mappings.
 
+[Menu captions](../src/fate/configuration_menu_captions.c) and
+[main menu captions](../src/fate/main_menu_captions.c) supply 935 DATA bytes.
+[Graphics mode and timing tables](../src/runtime/graphics_vendor_modes.c) and
+their companion tables supply another 179 DATA bytes.
+
 [Floating-point constants](../src/runtime/fp_constants.c) supply 215 verified bytes across 43 loads. Relocated operands remain excluded.
 
 [Floating-point word assignments](../src/runtime/fp_word_constants.c) supply 68 verified bytes across 17 sites.

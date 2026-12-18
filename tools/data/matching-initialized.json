@@ -667,43 +667,39 @@
     },
     {
       "kind": "graphics vendor mode numbers",
-      "binary": "graphics_vendor_modes.bin",
+      "object": "gfxvmod.obj",
+      "object_sha256": "7ad008c9aefc1a849b87fa5ad93a96e5ea281fdb383f7c889260683889e7ecfe",
       "bytes": 132,
-      "payload_sha256": "bfc1897092c6742ba92accc5d85f4c9fbe8702b071f182af93dc3a342f32835f",
       "raw_offset": "0xb2748",
-      "ds_offset": "0x17148"
+      "ds_offset": "0x17148",
+      "object_content_sha256": "4ddd9dd2d6337acde9b88e64e83a4f8499d5bc906eff294a59f5469fe885fd45"
     },
     {
-      "kind": "graphics two-plane color map",
-      "binary": "graphics_two_plane_colors.bin",
-      "bytes": 4,
-      "payload_sha256": "39cf37503ce1b146514b53085280219f1318684878203b3fdf0c390e9e9baa27",
-      "raw_offset": "0xb24c4",
-      "ds_offset": "0x16ec4"
-    },
-    {
-      "kind": "planar graphics logical operation bits",
-      "binary": "graphics_planar_actions.bin",
-      "bytes": 4,
-      "payload_sha256": "eca8ad0413dfda1f26156364fd8b68141717a038385356db9cf9a3d08d6e832c",
+      "kind": "planar graphics operation and color maps",
+      "object": "gfxmaps.obj",
+      "object_sha256": "5a4251f159832cdc0953662464fc1621511fba5e3100235e7a4ed189b0686315",
+      "bytes": 8,
       "raw_offset": "0xb24c0",
-      "ds_offset": "0x16ec0"
+      "ds_offset": "0x16ec0",
+      "object_content_sha256": "0d4009287e6522281df8061f96a660214e007500f8644524d16e8c9c03f5b4fc"
     },
     {
       "kind": "Hercules CRT timing registers",
-      "binary": "graphics_hercules_crtc.bin",
+      "object": "gfxcrt.obj",
+      "object_sha256": "c8e808c176418e35c9816c5c697d255fd956971f3ff3150134764b5a478990d4",
       "bytes": 12,
-      "payload_sha256": "b28b3ad78965be6124749f1226c4a97d7e36a6927f2c8ca3fe2ad9b050e10da9",
       "raw_offset": "0xb2464",
-      "ds_offset": "0x16e64"
+      "ds_offset": "0x16e64",
+      "object_content_sha256": "0cd4f29c80b7bad7905db1251be81db79d0bdaf0951a8e57ed6d75fdcfc59fdf"
     },
     {
       "kind": "graphics adapter ROM signatures",
-      "binary": "graphics_rom_signatures.bin",
+      "object": "gfxrom.obj",
+      "object_sha256": "cd2b7794af9faf4cd8e0f6d1ebdb560bee21a78d0a9d1db74306d0b10260c815",
       "bytes": 27,
-      "payload_sha256": "97bc8315928e3fae2c54f9f01533e131605828575bb50968c3272082482614cc",
       "raw_offset": "0x9d4fc",
-      "ds_offset": "0x1efc"
+      "ds_offset": "0x1efc",
+      "object_content_sha256": "062005762ad51391efa1d9ee34523a454065771096aab948b91b1c3b71962432"
     },
     {
       "kind": "HMI detector filename",

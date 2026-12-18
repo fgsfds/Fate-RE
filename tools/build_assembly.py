@@ -112,11 +112,6 @@ def build(nasm, destination, incremental=False):
     units['audio_driver_filename.bin'] = 'runtime/audio_driver_filename.asm'
     units['exit_hooks.bin'] = 'runtime/exit_hooks.asm'
     units['graphics_bitmap_defaults.bin'] = 'runtime/graphics_bitmap_defaults.asm'
-    units['graphics_rom_signatures.bin'] = 'runtime/graphics_rom_signatures.asm'
-    units['graphics_hercules_crtc.bin'] = 'runtime/graphics_hercules_crtc.asm'
-    units['graphics_planar_actions.bin'] = 'runtime/graphics_planar_actions.asm'
-    units['graphics_two_plane_colors.bin'] = 'runtime/graphics_two_plane_colors.asm'
-    units['graphics_vendor_modes.bin'] = 'runtime/graphics_vendor_modes.asm'
     units['graphics_mode_device_map.bin'] = 'runtime/graphics_mode_device_map.asm'
     units['graphics_bank_selectors.bin'] = 'runtime/graphics_bank_selectors.asm'
     version = subprocess.run([str(nasm), '-v'], check=True, capture_output=True,

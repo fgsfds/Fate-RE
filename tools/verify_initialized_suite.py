@@ -91,6 +91,14 @@ def verify(exe, directory, binaries):
     from match_objects import read_object
     from omf_fixups import read_fixups
     for kind, name, raw, ds, size, publics in (
+        ('graphics vendor mode numbers', 'gfxvmod', 0xb2748, 0x17148, 132,
+         (('_graphics_vendor_modes', 0),)),
+        ('planar graphics operation and color maps', 'gfxmaps', 0xb24c0, 0x16ec0, 8,
+         (('_graphics_planar_maps', 0),)),
+        ('Hercules CRT timing registers', 'gfxcrt', 0xb2464, 0x16e64, 12,
+         (('_graphics_crt_timing', 0),)),
+        ('graphics adapter ROM signatures', 'gfxrom', 0x9d4fc, 0x1efc, 27,
+         (('_graphics_rom_signatures', 0),)),
         ('configuration menu captions', 'cfgmenu', 0x9c653, 0x1053, 713,
          (('_configuration_menu_captions', 0),)),
         ('main menu captions', 'capmain', 0x9c206, 0xc06, 222,
@@ -181,11 +189,6 @@ def verify(exe, directory, binaries):
         ('sprite navigation diagnostics', 'sprite_navigation_messages.bin', 0x9b978, 0x378, 103),
         ('sprite path diagnostics', 'sprite_path_messages.bin', 0x9b8d8, 0x2d8, 158),
         ('level board transition diagnostics', 'level_board_transition_messages.bin', 0x9b888, 0x288, 71),
-        ('graphics vendor mode numbers', 'graphics_vendor_modes.bin', 0xb2748, 0x17148, 132),
-        ('graphics two-plane color map', 'graphics_two_plane_colors.bin', 0xb24c4, 0x16ec4, 4),
-        ('planar graphics logical operation bits', 'graphics_planar_actions.bin', 0xb24c0, 0x16ec0, 4),
-        ('Hercules CRT timing registers', 'graphics_hercules_crtc.bin', 0xb2464, 0x16e64, 12),
-        ('graphics adapter ROM signatures', 'graphics_rom_signatures.bin', 0x9d4fc, 0x1efc, 27),
         ('HMI detector filename', 'audio_detector_filename.bin', 0x9d4f0, 0x1ef0, 11),
         ('HMI driver filename', 'audio_driver_filename.bin', 0x9d480, 0x1e80, 11),
         ('missing floating-point support message', 'float_message.bin', 0x9d48c, 0x1e8c, 36),

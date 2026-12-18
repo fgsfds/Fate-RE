@@ -1310,3 +1310,7 @@ runtime/dos_descriptor_defaults dosdesc /4r /s /or /os /bt=dos
 fate/keyboard_ascii_tables keyascii /4r /s /or /os /bt=dos
 fate/configuration_menu_captions cfgmenu /4r /s /or /os /bt=dos
 fate/main_menu_captions capmain /4r /s /or /os /bt=dos
+runtime/graphics_vendor_modes gfxvmod /4r /s /or /os /bt=dos
+runtime/graphics_planar_maps gfxmaps /4r /s /or /os /bt=dos
+runtime/graphics_crt_timing gfxcrt /4r /s /or /os /bt=dos
+runtime/graphics_rom_signatures gfxrom /4r /s /or /os /bt=dos
