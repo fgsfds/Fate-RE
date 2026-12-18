@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 4155,
-  "unique_code_bytes": 51968,
+  "unique_code_bytes": 51956,
   "le_pointers": 1641,
   "non_routine_code_spans": [
     {
@@ -42407,18 +42407,6 @@
       "le_pointers": 0
     },
     {
-      "symbol": "draw_text_character_text_buffer_retained_0_txtchr_retained_0",
-      "source": "src/runtime/graphics_text_character.asm",
-      "binary": "graphics_text_character.bin",
-      "sha256": "64e0d2909e78b1dedeba7d1e5e6177b8c871bbd8174a1bdd15fa5dd815a1d518",
-      "bytes": 4,
-      "raw_offset": "0x94fa9",
-      "loaded_address": "0x6f9a9",
-      "public_entry": "0x6f9a9",
-      "binary_offset": 0,
-      "le_pointers": 0
-    },
-    {
       "symbol": "draw_text_character_text_buffer_retained_0_txtchr_retained_suffix",
       "source": "src/runtime/graphics_text_character.asm",
       "binary": "graphics_text_character.bin",
@@ -47579,6 +47567,18 @@
       "le_pointers": 60
     },
     {
+      "symbol": "set_extended_graphics_mode_bank_shift_retained_0_vbe_status_retained_0_render_native_95d75_retained_0",
+      "source": "src/runtime/graphics_extended_mode.asm",
+      "binary": "graphics_extended_mode.bin",
+      "sha256": "8de0b3c47f112c59745f717a626932264c422a7563954872e237b223af4ad643",
+      "bytes": 1,
+      "raw_offset": "0x95d74",
+      "loaded_address": "0x70774",
+      "public_entry": "0x70774",
+      "binary_offset": 48,
+      "le_pointers": 0
+    },
+    {
       "symbol": "configure_text_rows_in_text_mode_text_rows_retained_2_font_services_retained_1_additional_context_retained_0_render_native_965bb_retained_suffix_render_native_965c0_retained_suffix_render_native_965c7_retained_0",
       "source": "src/runtime/graphics_text_rows.asm",
       "binary": "graphics_text_rows.bin",
@@ -48011,7 +48011,7 @@
       "le_pointers": 0
     },
     {
-      "symbol": "probe_video_adapter_bios_setup_retained_1_legacy_bios_retained_0_render_native_985f8_retained_suffix_render_native_98680_retained_0",
+      "symbol": "probe_video_adapter_bios_setup_retained_1_legacy_bios_retained_0_render_native_986aa_retained_0_render_native_985f8_retained_suffix_render_native_98680_retained_0",
       "source": "src/runtime/graphics_adapter_probe.asm",
       "binary": "graphics_adapter_probe.bin",
       "sha256": "35e156ce6d0242823dcfc8cdaefb5db87696443e7ff992e00090e5386be072bd",
@@ -48021,6 +48021,18 @@
       "public_entry": "0x72ffc",
       "binary_offset": 298,
       "le_pointers": 3
+    },
+    {
+      "symbol": "probe_video_adapter_bios_setup_retained_1_legacy_bios_retained_0_render_native_986aa_retained_0_render_native_985f8_retained_suffix_render_native_98680_retained_suffix",
+      "source": "src/runtime/graphics_adapter_probe.asm",
+      "binary": "graphics_adapter_probe.bin",
+      "sha256": "c945d4ccd559b3f7dfbcab5997448d24e8ead085de0b8a5a4858c5ec1cee07a7",
+      "bytes": 38,
+      "raw_offset": "0x98684",
+      "loaded_address": "0x73084",
+      "public_entry": "0x73084",
+      "binary_offset": 434,
+      "le_pointers": 2
     },
     {
       "symbol": "execute_graphics_line_kernel_copy_retained_suffix_render_native_9911a_retained_suffix_render_native_99141_retained_suffix",
@@ -48143,7 +48155,7 @@
       "le_pointers": 0
     },
     {
-      "symbol": "set_extended_graphics_mode_bank_shift_retained_0_vbe_status_retained_0_render_native_95dad_retained_suffix_render_native_95db7_retained_0",
+      "symbol": "set_extended_graphics_mode_bank_shift_retained_0_vbe_status_retained_0_render_native_95d75_retained_suffix_render_native_95dad_retained_suffix_render_native_95db7_retained_0",
       "source": "src/runtime/graphics_extended_mode.asm",
       "binary": "graphics_extended_mode.bin",
       "sha256": "dad535a7696b7b8fcb06e0728b0d5fc2030b3f7a1145c9abd017ba9190f35118",
@@ -48455,7 +48467,7 @@
       "le_pointers": 1
     },
     {
-      "symbol": "set_extended_graphics_mode_bank_shift_retained_0_vbe_status_retained_0_render_native_95dad_retained_0_render_native_95da2_retained_suffix",
+      "symbol": "set_extended_graphics_mode_bank_shift_retained_0_vbe_status_retained_0_render_native_95d75_retained_suffix_render_native_95dad_retained_0_render_native_95da2_retained_suffix",
       "source": "src/runtime/graphics_extended_mode.asm",
       "binary": "graphics_extended_mode.bin",
       "sha256": "74cef7ecdff2ee3241aaeba43f791713d4e19d7efcd81ef2db0224c609173a31",
@@ -48467,7 +48479,7 @@
       "le_pointers": 0
     },
     {
-      "symbol": "set_extended_graphics_mode_bank_shift_retained_0_vbe_status_retained_0_render_native_95dad_retained_suffix_render_native_95db7_retained_suffix_render_native_95ddc_retained_0_render_native_95dcb_retained_suffix",
+      "symbol": "set_extended_graphics_mode_bank_shift_retained_0_vbe_status_retained_0_render_native_95d75_retained_suffix_render_native_95dad_retained_suffix_render_native_95db7_retained_suffix_render_native_95ddc_retained_0_render_native_95dcb_retained_suffix",
       "source": "src/runtime/graphics_extended_mode.asm",
       "binary": "graphics_extended_mode.bin",
       "sha256": "6682fd2a32cf632f6935aaef0d5c91c7f22342c6677d755bf51eb2df27dbe2c1",
@@ -48491,19 +48503,7 @@
       "le_pointers": 4
     },
     {
-      "symbol": "probe_video_adapter_bios_setup_retained_1_legacy_bios_retained_0_render_native_985f8_retained_suffix_render_native_98680_retained_suffix_render_native_986ae_retained_0",
-      "source": "src/runtime/graphics_adapter_probe.asm",
-      "binary": "graphics_adapter_probe.bin",
-      "sha256": "fa2b213324f9a43c260eb8fd0ce0e7a831fc10a7ec02e8b46a2bc1934640057e",
-      "bytes": 42,
-      "raw_offset": "0x98684",
-      "loaded_address": "0x73084",
-      "public_entry": "0x73084",
-      "binary_offset": 434,
-      "le_pointers": 2
-    },
-    {
-      "symbol": "probe_video_adapter_bios_setup_retained_1_legacy_bios_retained_0_render_native_985f8_retained_suffix_render_native_98680_retained_suffix_render_native_986ae_retained_suffix",
+      "symbol": "probe_video_adapter_bios_setup_retained_1_legacy_bios_retained_0_render_native_986aa_retained_suffix_render_native_986ae_retained_suffix",
       "source": "src/runtime/graphics_adapter_probe.asm",
       "binary": "graphics_adapter_probe.bin",
       "sha256": "af355e9af99eb95656641c1b7d69d537feb293ed2b84f68eb5758cf608eda19b",
@@ -48599,19 +48599,19 @@
       "le_pointers": 2
     },
     {
-      "symbol": "set_extended_graphics_mode_bank_shift_retained_0_vbe_status_retained_0_render_native_95dad_retained_0_render_native_95da2_retained_0_render_native_95d8a_retained_0",
+      "symbol": "set_extended_graphics_mode_bank_shift_retained_0_vbe_status_retained_0_render_native_95d75_retained_suffix_render_native_95dad_retained_0_render_native_95da2_retained_0_render_native_95d8a_retained_0",
       "source": "src/runtime/graphics_extended_mode.asm",
       "binary": "graphics_extended_mode.bin",
-      "sha256": "46fa96aff26da126b8686806d27678fad42cb97f8bed214386807f78067eef71",
-      "bytes": 22,
-      "raw_offset": "0x95d74",
-      "loaded_address": "0x70774",
-      "public_entry": "0x70774",
-      "binary_offset": 48,
+      "sha256": "128cad8d57f819262d0859c52c4cc826aa6598831f4da8bc005d0970df5de33f",
+      "bytes": 17,
+      "raw_offset": "0x95d79",
+      "loaded_address": "0x70779",
+      "public_entry": "0x70779",
+      "binary_offset": 53,
       "le_pointers": 0
     },
     {
-      "symbol": "set_extended_graphics_mode_bank_shift_retained_0_vbe_status_retained_0_render_native_95dad_retained_0_render_native_95da2_retained_0_render_native_95d8a_retained_suffix",
+      "symbol": "set_extended_graphics_mode_bank_shift_retained_0_vbe_status_retained_0_render_native_95d75_retained_suffix_render_native_95dad_retained_0_render_native_95da2_retained_0_render_native_95d8a_retained_suffix",
       "source": "src/runtime/graphics_extended_mode.asm",
       "binary": "graphics_extended_mode.bin",
       "sha256": "e5738fbc95580802600c7517e674ee34ea7f0738add6e006f5e6343c1ac87beb",
@@ -48623,7 +48623,7 @@
       "le_pointers": 1
     },
     {
-      "symbol": "set_extended_graphics_mode_bank_shift_retained_0_vbe_status_retained_0_render_native_95dad_retained_suffix_render_native_95db7_retained_suffix_render_native_95ddc_retained_0_render_native_95dcb_retained_0_render_native_95dbc_retained_0",
+      "symbol": "set_extended_graphics_mode_bank_shift_retained_0_vbe_status_retained_0_render_native_95d75_retained_suffix_render_native_95dad_retained_suffix_render_native_95db7_retained_suffix_render_native_95ddc_retained_0_render_native_95dcb_retained_0_render_native_95dbc_retained_0",
       "source": "src/runtime/graphics_extended_mode.asm",
       "binary": "graphics_extended_mode.bin",
       "sha256": "91046df2aa008410555df240b14243aa348b37cd16582c9d8a80ca305afccab2",
@@ -48635,7 +48635,7 @@
       "le_pointers": 0
     },
     {
-      "symbol": "set_extended_graphics_mode_bank_shift_retained_0_vbe_status_retained_0_render_native_95dad_retained_suffix_render_native_95db7_retained_suffix_render_native_95ddc_retained_suffix_render_native_95e04_retained_0",
+      "symbol": "set_extended_graphics_mode_bank_shift_retained_0_vbe_status_retained_0_render_native_95d75_retained_suffix_render_native_95dad_retained_suffix_render_native_95db7_retained_suffix_render_native_95ddc_retained_suffix_render_native_95e04_retained_0",
       "source": "src/runtime/graphics_extended_mode.asm",
       "binary": "graphics_extended_mode.bin",
       "sha256": "7cf366686ce3dcbd6e845d52b946de622d47620d5f3231f2f2691822c8d92889",
@@ -50651,7 +50651,7 @@
       "le_pointers": 0
     },
     {
-      "symbol": "set_extended_graphics_mode_bank_shift_retained_0_vbe_status_retained_0_render_native_95dad_retained_suffix_render_native_95db7_retained_suffix_render_native_95ddc_retained_0_render_native_95dcb_retained_0_render_native_95dbc_retained_suffix_render_native_95dbe_retained_suffix",
+      "symbol": "set_extended_graphics_mode_bank_shift_retained_0_vbe_status_retained_0_render_native_95d75_retained_suffix_render_native_95dad_retained_suffix_render_native_95db7_retained_suffix_render_native_95ddc_retained_0_render_native_95dcb_retained_0_render_native_95dbc_retained_suffix_render_native_95dbe_retained_suffix",
       "source": "src/runtime/graphics_extended_mode.asm",
       "binary": "graphics_extended_mode.bin",
       "sha256": "3213816c555454c63cecdf46d2bb0c80d287ea6ee2fd96a165a29c6cd5333bdb",
@@ -50663,7 +50663,7 @@
       "le_pointers": 0
     },
     {
-      "symbol": "set_extended_graphics_mode_bank_shift_retained_0_vbe_status_retained_0_render_native_95dad_retained_suffix_render_native_95db7_retained_suffix_render_native_95ddc_retained_suffix_render_native_95e04_retained_suffix_render_native_95e20_retained_0",
+      "symbol": "set_extended_graphics_mode_bank_shift_retained_0_vbe_status_retained_0_render_native_95d75_retained_suffix_render_native_95dad_retained_suffix_render_native_95db7_retained_suffix_render_native_95ddc_retained_suffix_render_native_95e04_retained_suffix_render_native_95e20_retained_0",
       "source": "src/runtime/graphics_extended_mode.asm",
       "binary": "graphics_extended_mode.bin",
       "sha256": "d45c746525ed5a294063192fb7c05a4be0d8b7dc5f9a4f9b75aafb079de4989e",
@@ -50675,7 +50675,7 @@
       "le_pointers": 0
     },
     {
-      "symbol": "set_extended_graphics_mode_bank_shift_retained_0_vbe_status_retained_0_render_native_95dad_retained_suffix_render_native_95db7_retained_suffix_render_native_95ddc_retained_suffix_render_native_95e04_retained_suffix_render_native_95e20_retained_suffix",
+      "symbol": "set_extended_graphics_mode_bank_shift_retained_0_vbe_status_retained_0_render_native_95d75_retained_suffix_render_native_95dad_retained_suffix_render_native_95db7_retained_suffix_render_native_95ddc_retained_suffix_render_native_95e04_retained_suffix_render_native_95e20_retained_suffix",
       "source": "src/runtime/graphics_extended_mode.asm",
       "binary": "graphics_extended_mode.bin",
       "sha256": "d2fe88646eae327bb8710cdc380df15285d38c62221d4676c0d95995e08c31e1",
@@ -50699,7 +50699,7 @@
       "le_pointers": 0
     },
     {
-      "symbol": "probe_video_adapter_bios_setup_retained_1_legacy_bios_retained_0_render_native_985f8_retained_0_render_native_9850f_retained_0",
+      "symbol": "probe_video_adapter_bios_setup_retained_1_legacy_bios_retained_0_render_native_986aa_retained_0_render_native_985f8_retained_0_render_native_9850f_retained_0",
       "source": "src/runtime/graphics_adapter_probe.asm",
       "binary": "graphics_adapter_probe.bin",
       "sha256": "590e4f14520ff512370dcd507d932ddd6d5a987b6bef3420b44297d18a1e0479",
@@ -50711,7 +50711,7 @@
       "le_pointers": 1
     },
     {
-      "symbol": "probe_video_adapter_bios_setup_retained_1_legacy_bios_retained_0_render_native_985f8_retained_0_render_native_9850f_retained_suffix_render_native_9853e_retained_0",
+      "symbol": "probe_video_adapter_bios_setup_retained_1_legacy_bios_retained_0_render_native_986aa_retained_0_render_native_985f8_retained_0_render_native_9850f_retained_suffix_render_native_9853e_retained_0",
       "source": "src/runtime/graphics_adapter_probe.asm",
       "binary": "graphics_adapter_probe.bin",
       "sha256": "f603abaf3310698023a6bbec9d4de58ec0a2e29c0fb5ee09970a49d55712320b",
@@ -50723,7 +50723,7 @@
       "le_pointers": 2
     },
     {
-      "symbol": "probe_video_adapter_bios_setup_retained_1_legacy_bios_retained_0_render_native_985f8_retained_0_render_native_9850f_retained_suffix_render_native_9853e_retained_suffix_render_native_9854d_retained_0",
+      "symbol": "probe_video_adapter_bios_setup_retained_1_legacy_bios_retained_0_render_native_986aa_retained_0_render_native_985f8_retained_0_render_native_9850f_retained_suffix_render_native_9853e_retained_suffix_render_native_9854d_retained_0",
       "source": "src/runtime/graphics_adapter_probe.asm",
       "binary": "graphics_adapter_probe.bin",
       "sha256": "67b859e15219601f6dbccca2208d398403562fd287b1186cf1c4e56d227ed1d0",
@@ -50735,7 +50735,7 @@
       "le_pointers": 1
     },
     {
-      "symbol": "probe_video_adapter_bios_setup_retained_1_legacy_bios_retained_0_render_native_985f8_retained_0_render_native_9850f_retained_suffix_render_native_9853e_retained_suffix_render_native_9854d_retained_suffix_render_native_9857c_retained_0",
+      "symbol": "probe_video_adapter_bios_setup_retained_1_legacy_bios_retained_0_render_native_986aa_retained_0_render_native_985f8_retained_0_render_native_9850f_retained_suffix_render_native_9853e_retained_suffix_render_native_9854d_retained_suffix_render_native_9857c_retained_0",
       "source": "src/runtime/graphics_adapter_probe.asm",
       "binary": "graphics_adapter_probe.bin",
       "sha256": "0b0d3a75cb3136437495fed201ac49c50b282f808f630d97b2426f242cdf8c31",
@@ -50747,7 +50747,7 @@
       "le_pointers": 2
     },
     {
-      "symbol": "probe_video_adapter_bios_setup_retained_1_legacy_bios_retained_0_render_native_985f8_retained_0_render_native_9850f_retained_suffix_render_native_9853e_retained_suffix_render_native_9854d_retained_suffix_render_native_9857c_retained_suffix_render_native_985cd_retained_0",
+      "symbol": "probe_video_adapter_bios_setup_retained_1_legacy_bios_retained_0_render_native_986aa_retained_0_render_native_985f8_retained_0_render_native_9850f_retained_suffix_render_native_9853e_retained_suffix_render_native_9854d_retained_suffix_render_native_9857c_retained_suffix_render_native_985cd_retained_0",
       "source": "src/runtime/graphics_adapter_probe.asm",
       "binary": "graphics_adapter_probe.bin",
       "sha256": "b18744fdb08d2133427f32fd80772bb725428b2efd0d2d483fbc288fd539fd26",
@@ -50759,7 +50759,7 @@
       "le_pointers": 3
     },
     {
-      "symbol": "probe_video_adapter_bios_setup_retained_1_legacy_bios_retained_0_render_native_985f8_retained_0_render_native_9850f_retained_suffix_render_native_9853e_retained_suffix_render_native_9854d_retained_suffix_render_native_9857c_retained_suffix_render_native_985cd_retained_suffix",
+      "symbol": "probe_video_adapter_bios_setup_retained_1_legacy_bios_retained_0_render_native_986aa_retained_0_render_native_985f8_retained_0_render_native_9850f_retained_suffix_render_native_9853e_retained_suffix_render_native_9854d_retained_suffix_render_native_9857c_retained_suffix_render_native_985cd_retained_suffix",
       "source": "src/runtime/graphics_adapter_probe.asm",
       "binary": "graphics_adapter_probe.bin",
       "sha256": "7e76492ab537532a5dd3090ffce4c100099a7d1bc45eb1f13ab653f9c372ba2e",

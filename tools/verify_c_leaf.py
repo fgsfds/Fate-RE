@@ -35608,7 +35608,11 @@ LEAF_CONTEXT_SHA256['presentation_extent_ebx_'] = '0bd13a6cbca03e4c41a425c195d40
 LEAF_CONTEXT_SHA256['clip_axis_aligned_line_'] = '6f292820eeb1f4db4d55286d37b1f39a31e1f6d8e230017531ec7218faf92f86'
 LEAF_CONTEXT_SHA256['set_drawing_action_'] = 'ae18bf4ac47ff5d387d0b2108363740382db72073eca5c4084276ee0e7587df9'
 LEAF_CONTEXT_SHA256['dispatch_device_line_prefix_'] = '955cf730ced91f4e792b38ffcfab09b8d9b56b9645d745aec436167acc3e3fdb'
+LEAF_CONTEXT_SHA256['read_graphics_mode_state_'] = '6987e4aff3aea69e548ce33031ca070a064ab4659f5554a34985a0f248c4d273'
 RENDER_NATIVE_SLICES = (
+    ('text_glyph_saved_registers_', 0x94fa9, 'configure_ega_text_font_', 0, 4, 149, 'stdrows'),
+    ('extended_mode_saved_registers_', 0x95d75, 'configure_ega_text_font_', 0, 4, 149, 'stdrows'),
+    ('probe_far_word_load_', 0x986aa, 'read_graphics_mode_state_', 97, 101, 296, 'stdrows'),
     ('text_row_native_965bb_', 615867, 'select_text_row_font_', 130, 135, 334, 'stdrows'),
     ('text_row_native_965c0_', 615872, 'select_text_row_font_', 125, 130, 334, 'stdrows'),
     ('text_row_native_965c7_', 615879, 'select_text_row_font_', 164, 169, 334, 'stdrows'),

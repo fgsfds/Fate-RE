@@ -23,10 +23,7 @@ extended_mode_table:
 
 set_extended_graphics_mode:
     push ebx
-    push ecx
-    push esi
-    push edi
-    push es
+    times 4 db 0 ; C supplies the saved registers.
     enter 0x10c, 0
     mov esi, edx
     dec eax

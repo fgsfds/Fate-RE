@@ -203,7 +203,7 @@ probe_video_adapter:
     mov eax, dword [video_rom_offset]
     mov es, word [video_rom_selector]
     add eax, 0x37
-    db 0x66, 0x26, 0x8b, 0x00 ; MOV AX, ES:[EAX], original prefix order.
+    times 4 db 0 ; C supplies the far-word load.
     times 1 db 0 ; C supplies the register operation.
     add eax, dword [video_rom_offset]
     cmp byte es:[eax], 0x77

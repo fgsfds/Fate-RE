@@ -27,10 +27,7 @@ video_mode equ 0x28920a
 video_device equ 0x289212
 
 draw_text_character:
-    push ecx
-    push esi
-    push edi
-    push es
+    times 4 db 0 ; C supplies the saved registers.
     enter 44, 0
     mov edi, eax
     mov [ebp-28], edx
