@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 14799,
-  "unique_code_bytes": 362519,
+  "routines": 14800,
+  "unique_code_bytes": 362523,
   "le_pointers": 20908,
   "non_routine_code_spans": [
     {
@@ -141199,6 +141199,16 @@
       "loaded_address": "0x6f5fc",
       "bytes": 93,
       "le_pointers": 6
+    },
+    {
+      "symbol": "scroll_text_direction_",
+      "object": "txtscrl.obj",
+      "object_sha256": "5ab8a699b1dd2eda8a14f07717f0b58ebb5a5b45b6fa53f681c86106777ed833",
+      "sha256": "8b0dcb1c255f7523d9516213b7fdd16f9859fa1ab9c7a0cdefbd0ced353b6bc4",
+      "raw_offset": "0x94c59",
+      "loaded_address": "0x6f659",
+      "bytes": 4,
+      "le_pointers": 0
     },
     {
       "symbol": "scroll_clear_text_top_",

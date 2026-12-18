@@ -35606,6 +35606,7 @@ LEAF_CONTEXT_SHA256['presentation_extent_ebx_'] = '0bd13a6cbca03e4c41a425c195d40
 
 # Reuse signed comparison results and pixel-to-byte shifts from verified C.
 RENDER_NATIVE_SLICES = (
+    ('scroll_text_direction_', 0x94c59, 'scroll_clear_bounds_', 0, 4, 51, 'txtscrl'),
     ('text_enabled_entry_', 0x93f20, 'text_carriage_return_', 6, 11, 11, 'txtout'),
     ('graphics_reuse_94073_', 0x94073, 'draw_clipped_patterned_line_', 75, 79, 176, 'gclipwr'),
     ('graphics_reuse_94e81_', 0x94e81, 'draw_clipped_patterned_line_', 141, 145, 176, 'gclipwr'),

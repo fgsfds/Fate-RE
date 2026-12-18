@@ -224,6 +224,7 @@ def instructions(row, markers):
             'graphics_reuse_98680_': (),
             'graphics_reuse_99141_': (),
             'text_enabled_entry_': (),
+              'scroll_text_direction_': (),
             'line_sub_prefix_': (),
             'line_add_prefix_': (),
             **{f'line_append_byte_{i}_': () for i in range(3)},

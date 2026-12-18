@@ -68,7 +68,7 @@ scroll_text_window:
 .move_text:
     call move_text_rows
 .clear_text:
-    cmp di, 2
+    times 4 db 0 ; C supplies the scroll direction comparison.
     jne short .clear_text_bottom
     mov ax, [text_window_top]
     add eax, esi
