@@ -103,8 +103,7 @@ present_regions_:
     lea eax, [ebx - 1]
     cmp edx, eax
     jge short .branch_125
-    inc edx
-    test dl, 0x1f
+    times 4 db 0 ; C-owned presentation timer tick
     jne short .branch_0f0
     call faketimerhandler
 
@@ -136,8 +135,7 @@ present_regions_:
 .branch_12b:
     cmp edx, dword [esp + 0x2c]
     jge short .branch_171
-    inc edx
-    test dl, 0x1f
+    times 4 db 0 ; C-owned presentation timer tick
     jne short .branch_13c
     call faketimerhandler
 
@@ -176,8 +174,7 @@ present_regions_:
 .branch_187:
     cmp ebx, dword [esp + 0x28]
     jle short .branch_1cd
-    dec ebx
-    test bl, 0x1f
+    times 4 db 0 ; C-owned presentation timer tick
     jne short .branch_198
     call faketimerhandler
 
@@ -217,8 +214,7 @@ present_regions_:
     lea eax, [ebx - 1]
     cmp edx, eax
     jge short .branch_22a
-    inc edx
-    test dl, 0x1f
+    times 4 db 0 ; C-owned presentation timer tick
     jne short .branch_1f5
     call faketimerhandler
 
@@ -262,8 +258,7 @@ present_regions_:
     lea eax, [ebx - 1]
     cmp edx, eax
     jge near .branch_4ad
-    inc edx
-    test dl, 0x1f
+    times 4 db 0 ; C-owned presentation timer tick
     jne short .branch_266
     call faketimerhandler
 

@@ -36104,3 +36104,13 @@ for _i, _raw in enumerate((0x70b68, 0x70b83, 0x70f78, 0x70f89, 0x71024)):
     LEAVES[_symbol] = (_raw, 6)
     LEAF_CODE_SLICES[_symbol] = ('presentation_byte_value_', 0, 6, 7)
 
+
+
+LEAF_CONTEXT_FIXUPS['advance_row_tick_'] = {}
+LEAF_CONTEXT_FIXUPS['reverse_row_tick_'] = {}
+for _i, _raw in enumerate((0x69905, 0x69951, 0x699ad, 0x69a0a, 0x69a7b)):
+    _symbol = f'presentation_timer_tick_{_i}_'
+    _public = 'reverse_row_tick_' if _i == 2 else 'advance_row_tick_'
+    LEAVES[_symbol] = (_raw, 4)
+    LEAF_CODE_SLICES[_symbol] = (_public, 0, 4, 14)
+

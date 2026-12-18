@@ -1,5 +1,9 @@
 # Unresolved C restoration attempts
 
+## Presentation timer ticks
+
+The compiler emits the original increment or decrement and low-byte test. Branches remain separately verified.
+
 ## Presentation byte widening
 
 A register-bound unsigned mask reproduces the six-byte EDX widening instruction. The existing byte flag loads retain their own relocation checks.
