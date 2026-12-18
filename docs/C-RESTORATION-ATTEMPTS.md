@@ -1,5 +1,11 @@
 # Unresolved C restoration attempts
 
+## Initial text attribute shift
+
+Moving the initial EDI shift into C changed the register allocation in the
+following palette loop. The exact comparison first differed at offset 0x64
+in `reset_text_display_`. The original shift remains inline.
+
 ## Palette component extraction
 
 Moving the blue component mask and shift into C changed the palette upload
