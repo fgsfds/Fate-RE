@@ -10,8 +10,6 @@ extern void save_pair(void);
 #pragma aux save_pair = "push ebp" "push esi" modify exact [];
 extern void restore_pair(void);
 #pragma aux restore_pair = "pop esi" "pop ebp" modify exact [];
-extern unsigned char first_pair(void);
-#pragma aux first_pair = "mov ah,2" value [ah] modify exact [eax];
 extern unsigned char pair_reg(unsigned char);
 #pragma aux pair_reg = "" parm [ah] value [ah] modify exact [];
 extern void load_pair(void);
@@ -52,7 +50,7 @@ void capture_interleaved_planes(void)
     unsigned count;
     save_frame();
     prepare_planar_capture();
-    pair = first_pair();
+    pair = pair_reg(2);
     do {
         save_pair();
         load_pair();

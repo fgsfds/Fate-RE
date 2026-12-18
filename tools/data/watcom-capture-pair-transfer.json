@@ -1,0 +1,54 @@
+{
+  "symbols": [
+    "capture_interleaved_planes_"
+  ],
+  "bytes": 70,
+  "previous_inline": 38,
+  "inline_bytes": 36,
+  "inline_offsets": [
+    [
+      0,
+      2
+    ],
+    [
+      11,
+      22
+    ],
+    [
+      25,
+      34
+    ],
+    [
+      37,
+      39
+    ],
+    [
+      41,
+      46
+    ],
+    [
+      47,
+      50
+    ],
+    [
+      59,
+      61
+    ],
+    [
+      67,
+      69
+    ]
+  ],
+  "transferred_ranges": [
+    [
+      7,
+      9
+    ]
+  ],
+  "before_sha256": "75945f812466d68e19f60dc636178c34f7a8866bdf4fb95f5f81882c97785915",
+  "after_sha256": "75945f812466d68e19f60dc636178c34f7a8866bdf4fb95f5f81882c97785915",
+  "before_source_sha256": "5c5ca7de8592ddc2899862e7f07ed0ac5861e6444666f49610ab631cca8e9798",
+  "source_sha256": "109533e73588eab464f68d7bf42694472ec41052ba31e7a1f7c41272bfe25eaf",
+  "compiler": "Watcom 10.5 /4r /s /or /bt=dos",
+  "method": "Complete CODE comparison with the interleaved capture using the existing C register argument binding."
+}
