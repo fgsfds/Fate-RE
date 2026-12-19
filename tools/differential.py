@@ -56,6 +56,27 @@ class Observation:
     calls: tuple
 
 
+def execution_guard_ranges(code, stubs):
+    """Inclusive Unicorn ranges for every possible escape or stub invocation.
+
+    A valid x86 instruction spans at most 15 bytes. At least 15 bytes
+    remaining in the same region proves the fetch contained. Every other
+    start address still needs the normal size check, including those in
+    gaps between regions. Watch stub entry points exactly once.
+    """
+    cursor = 0
+    for start, end in sorted(code):
+        if end - start < 15:
+            continue
+        if cursor < start:
+            yield cursor, start - 1
+        for addr in sorted(stubs):
+            if start <= addr <= end - 15:
+                yield addr, addr
+        cursor = end - 14
+    yield cursor, 0xffffffff
+
+
 class Machine:
     """Isolated 32-bit guest with explicit code, writable ranges, and ABI checks."""
     def __init__(self, contract, body, writable=(), *, code_address=None):
@@ -99,7 +120,7 @@ class Machine:
     def record(self, name, *arguments):
         self.calls.append((name, *arguments))
 
-    def run(self, registers, stack_arguments=()):
+    def run(self, registers, stack_arguments=(), *, boundary_hooks=False):
         contract = self.contract
         if contract.cleanup != 4 * (len(stack_arguments) + 1):
             raise ValueError('Stack arguments do not match the ABI cleanup contract')
@@ -137,8 +158,12 @@ class Machine:
             if not (stack_ok or arguments_ok or data_ok):
                 raise BehaviorMismatch(f'write outside declared memory at {address:#x} ({size} bytes)')
 
-        hooks = (self.cpu.hook_add(UC_HOOK_CODE, code_hook),
-                 self.cpu.hook_add(UC_HOOK_MEM_WRITE, write_hook))
+        if boundary_hooks:
+            hooks = [self.cpu.hook_add(UC_HOOK_CODE, code_hook, begin=start, end=end)
+                     for start, end in execution_guard_ranges(self.code, self.stubs)]
+        else:
+            hooks = [self.cpu.hook_add(UC_HOOK_CODE, code_hook)]
+        hooks.append(self.cpu.hook_add(UC_HOOK_MEM_WRITE, write_hook))
         try:
             self.cpu.emu_start(contract.entry, contract.stop, count=contract.instruction_limit,
                                timeout=contract.wall_timeout_us)

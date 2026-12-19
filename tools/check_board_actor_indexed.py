@@ -244,10 +244,13 @@ def validate_destination_instructions(layout, original, natural, expected_setups
     assert setups == expected_setups, 'destination next-slot instruction count'
 
 
-def model(memory, operation):
-    memory = bytearray(memory); writes = []
+def model(memory, operation, *, unchanged=None):
     assert 0 <= operation['slot'] < 501
     assert len(operation['fields']) == len(operation['writes'])
+    if unchanged is not None and not operation['writes']:
+        return unchanged, []
+    memory = bytearray(memory)
+    writes = []
     for field,(_,recorded_address,recorded_width,value) in zip(operation['fields'],operation['writes']):
         origin,stride,width = FIELDS[field]
         address = origin+stride*operation['slot']
@@ -399,6 +402,13 @@ def main(destinations=False, values=False, clobbers=False, offsets=False, eax=Fa
     if destinations: validate_destination_instructions(layout,original,natural,expected_setups)
     begin = group.LAYOUT['original_address']; cases = 0
     seed_registers = seed_case(0)[1]
+    # Separate guests for reference and candidate preserve independent runs.
+    # Never cache an execution result.
+    replays = {}
+    if count >= 256:
+        for number in (0, 7):
+            memory, _ = seed_case(number)
+            replays[number] = base.SliceReplay(memory), base.SliceReplay(memory)
     for operation in operations:
         address = operation['original_start']; size = operation['original_end']-address
         candidate = body[address-begin:address-begin+size]
@@ -406,11 +416,13 @@ def main(destinations=False, values=False, clobbers=False, offsets=False, eax=Fa
         for number in (0,7):
             memory,_ = seed_case(number)
             registers = seed_registers if number == 0 else tuple(r ^ 0xffffffff for r in seed_registers)
-            registers = live(registers,operation); expected = model(memory,operation)
+            ref, trial = replays.get(number, (None, None))
+            registers = live(registers,operation)
+            expected = model(memory, operation, unchanged=ref.data if ref else None)
             flags = 0x202 if number == 0 else 0xad7
             reference = bytes(original[address:address+size])
-            observed = base.execute(memory,registers,flags,reference,address)
-            placed = base.execute(memory,registers,flags,candidate,address)
+            observed = base.execute(memory,registers,flags,reference,address,replay=ref)
+            placed = base.execute(memory,registers,flags,candidate,address,replay=trial)
             assert placed == observed and placed[:2] == expected,hex(address)
             assert_computed_registers(operation, observed)
             assert_computed_registers(operation, placed)

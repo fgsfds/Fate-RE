@@ -1,15 +1,15 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "build_inventory_sha256": "d00cebdd394970dde629f3aa134f5137cea7aed4b50a0f3f1bdc88d2dac148d5",
-  "report_sha256": "5ff3fd73777747fe964f828e35275bfef5e6ab01dc7f4e99bbaf1637f7a52da7",
+  "build_inventory_sha256": "f065cee8991d32127164f0c9cb75c6f1c48c0d11bc0f6d23f7f8b5af7ed6cfbf",
+  "report_sha256": "cff1c948dc4a9609edd66f51cf68e9da987a03091e0d09671ca405102addcb66",
   "method": "Fresh Watcom 10.5 marker comparison with distinct-end retry, checked segment overrides and packed banked switch. Counts use verified placements only. Older transfer records document individual changes.",
   "code_bytes": 414639,
-  "compiler_instructions": 345207,
+  "compiler_instructions": 345827,
   "compiler_tables_and_alignment": 2607,
-  "inline_assembly": 19167,
-  "standalone_assembly": 47106,
+  "inline_assembly": 19225,
+  "standalone_assembly": 46428,
   "unattributed": 552,
-  "measured_routines": 15298,
+  "measured_routines": 15286,
   "unresolved_routines": 42,
   "reviewed_transfer_sha256": "009f4005843cd57a51d538b9336722f29ee78d51d112015884e561da07aa78c9",
   "presentation_extent_evidence_sha256": "d1f8f788c9c37eca1f37e21962d4a194315c1cc8d61a00e55d89da91b5115d32",
@@ -870,6 +870,11 @@
       "source": "src/fate/initialize_vesa_mode.c",
       "evidence": "tools/data/watcom-vesa-mode-transfer.json",
       "sha256": "9bd4868b423ad71dfc16f767aca451cd9ec4600bd6cd8bc1e70ed469ae67c29b"
+    },
+    {
+      "source": "src/engine/initialize_video_scanline.c",
+      "evidence": "tools/data/watcom-video-initializer-transfer.json",
+      "sha256": "c45debfff89c1d21cf3463e87b3b06aaa251c60ae508cf793eb3a4d1c62b89e4"
     }
   ],
   "text_start_transfer_sha256": "3dc510d969ab9b6e9e4303a270862301002fa7dd39d5b6267b7cce1f2876978f",

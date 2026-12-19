@@ -7999,22 +7999,7 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['nprb'] = (
     ('nextpage_redblue_store_', 12),
     ('nextpage_redblue_advance_', 19),
 )
-OBJECT_NAMES.update({name: 'vidscan' for name in (
-    'initialize_video_scanline_loop_', 'initialize_video_scanline_zero_',
-    'initialize_video_scanline_pitch_', 'initialize_video_scanline_last_',
-    'initialize_video_page_one_', 'initialize_video_page_chain_',
-    'initialize_video_page_store_', 'initialize_video_page_update_',
-    'initialize_video_clamp_pages_', 'initialize_video_stereo_pages_',
-    'initialize_video_view_setup_', 'initialize_video_picking_center_', 'initialize_video_mode_number_')})
-GROUPS['vidscan'] = (210, ())
-COMPILER_GROUP_PUBLIC_LAYOUTS['vidscan'] = (
-    ('initialize_video_scanline_loop_', 0), ('initialize_video_scanline_zero_', 18),
-    ('initialize_video_scanline_pitch_', 21), ('initialize_video_scanline_last_', 28),
-    ('initialize_video_page_one_', 35), ('initialize_video_page_chain_', 41),
-    ('initialize_video_page_store_', 48), ('initialize_video_page_update_', 54),
-    ('initialize_video_clamp_pages_', 68), ('initialize_video_stereo_pages_', 100),
-    ('initialize_video_view_setup_', 122), ('initialize_video_picking_center_', 169),
-    ('initialize_video_mode_number_', 200))
+OBJECT_NAMES['initialize_video_mode_'] = 'vidscan'
 OBJECT_NAMES['held_sprite_snapshot_']='heldsnap'
 OBJECT_NAMES['load_numbered_board_'] = 'numboard'
 GROUPS['numboard'] = (935, ('load_numbered_board_',))

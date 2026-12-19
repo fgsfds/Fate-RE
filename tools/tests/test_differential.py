@@ -26,6 +26,47 @@ def execute(body, *, writable=(), contract=None):
 
 
 class BehavioralContract(unittest.TestCase):
+    def test_boundary_ranges_cover_short_spans_gaps_endings_and_stubs_once(self):
+        code = [(0x1100, 0x1119), (0x1000, 0x100e), (0x1100 - 15, 0x1100)]
+        stubs = {0x1102, 0x110a, 0x1111, 0x1001}
+        watches = list(diff.execution_guard_ranges(code, stubs))
+        for pc in [0, 0xffffffff, *range(0x0fff, 0x1120)]:
+            for size in range(1, 16):
+                inside = any(start <= pc and pc + size <= end for start, end in code)
+                hits = sum(a <= pc <= b for a, b in watches)
+                self.assertLessEqual(hits, 1)
+                if not inside or pc in stubs:
+                    self.assertEqual(hits, 1, (pc, size))
+
+    def test_boundary_hooks_check_instruction_crossings_and_escaped_targets(self):
+        for body in (
+                b'\x90' * 24 + b'\xb8\x34',
+                b'\xe9' + (40).to_bytes(4, 'little') + b'\x90' * 20,
+                b'\xe9' + (-6).to_bytes(4, 'little', signed=True) + b'\x90' * 20):
+            machine = diff.Machine(diff.Contract(ENTRY, STOP, STACK, 4), body)
+            with self.assertRaisesRegex(diff.BehaviorMismatch, 'escaped declared code'):
+                machine.run(REGISTERS, boundary_hooks=True)
+
+    def test_boundary_hooks_preserve_calls_writes_and_budgets(self):
+        def observe(machine):
+            machine.record('inside', machine.register('eax'))
+            return {'eax': 19}
+
+        contract = diff.Contract(ENTRY, STOP, STACK, 4, results=('eax',))
+        machine = diff.Machine(contract, b'\x90' * 32 + b'\xc3')
+        machine.stubs[ENTRY + 8] = observe
+        result = machine.run(REGISTERS, boundary_hooks=True)
+        self.assertEqual(result.calls, (('inside', 7),))
+        self.assertEqual(result.registers['eax'], 19)
+        self.assertEqual(machine.run(REGISTERS, boundary_hooks=True).calls, result.calls + result.calls)
+        store = diff.Machine(contract, bytes.fromhex('a300003000') + b'\x90' * 20 + b'\xc3')
+        with self.assertRaisesRegex(diff.BehaviorMismatch, 'outside declared memory'):
+            store.run(REGISTERS, boundary_hooks=True)
+        bounded = diff.Contract(ENTRY, STOP, STACK, 4, instruction_limit=32)
+        loop = diff.Machine(bounded, b'\xeb\xfe' + b'\x90' * 24)
+        with self.assertRaisesRegex(diff.BehaviorMismatch, 'execution budget'):
+            loop.run(REGISTERS, boundary_hooks=True)
+
     def test_return_value_mismatch_is_reported(self):
         left, right = execute(b'\x40\xc3'), execute(b'\x48\xc3')
         self.assertIn('register eax', diff.first_difference(left, right))

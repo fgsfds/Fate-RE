@@ -98,7 +98,11 @@ build and can include routines already restored under the historical compiler.
 Use your active plugin path for `$rekit` (2.5.45 or later).
 
 ```powershell
-$rekit = "$HOME/.codex/plugins/cache/decomp-tools/matching-decomp/2.5.45/scripts/rekit.py"
+$cache = "$HOME/.codex/plugins/cache/decomp-tools/matching-decomp"
+$release = Get-ChildItem -LiteralPath $cache -Directory |
+    Where-Object { $_.Name -match '^\d+\.\d+\.\d+$' } |
+    Sort-Object { [version]$_.Name } -Descending | Select-Object -First 1
+$rekit = Join-Path $release.FullName 'scripts/rekit.py'
 python tools/component_inventory.py work/restoration-build --markers work/inline-final.json --watcom100a --output work/measured-components.json
 python $rekit plan work/reference.exe work/measured-components.json --step "review for C restoration" --lane Fate --lane Build --minutes 26 --gap-seconds 10 --limit 8
 python tools/restore.py context src/engine/nextpage.asm

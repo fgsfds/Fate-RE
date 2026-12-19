@@ -1,125 +1,149 @@
-/* Initialize the linear scanline offsets for the selected video mode. */
-typedef long S32;
-typedef unsigned long U32;
-extern S32 ylookup[];
-extern S32 video_pitch, presentation_height;
-extern unsigned char chainstat;
-extern S32 display_page_count, numpages_fate;
+// "Build Engine & Tools" Copyright (c) 1993-1997 Ken Silverman
+// Ken Silverman's official web site: "http://www.advsys.net/ken"
+// See the included license file "BUILDLIC.TXT" for license info.
+// This file has been modified from Ken Silverman's original release.
+/* Select the display hardware and prepare the renderer's page geometry. */
+extern long qsetmode, stereomode_fate, room_eye, xdim, ydim;
+extern long bytesperline, page, display_page_count, numpages_fate, video_page_count;
+extern long ylookup[], picking_x, picking_y, half_view_width, view_height;
+extern unsigned char video_backend, chainstat, current_brightness, palette[];
+extern unsigned long chainplace;
+extern char kensmessage[128], engine_signature[128], engine_signature_failure[];
+extern char unsupported_chained_mode_message[];
 
-/* The preceding setup supplies offset, pitch and final row in EDX, ESI, EDI.
- * The original control flow continues after the loop without a return. */
-void initialize_video_scanline_loop(U32 offset, U32 pitch, S32 last);
-#pragma aux initialize_video_scanline_loop parm [edx] [esi] [edi] modify exact [eax edx] aborts;
-void initialize_video_scanline_loop(U32 offset, U32 pitch, S32 last)
+extern void copybuf(const void *, void *, long);
+#pragma aux copybuf = "rep movsd" parm [esi] [edi] [ecx] modify exact [ecx esi edi];
+extern long getkensmessagecrc(const char *);
+#pragma aux getkensmessagecrc = \
+    "xor eax,eax" "mov ecx,32" "beg: mov edx,dword ptr [ebx+ecx*4-4]" \
+    "ror edx,cl" "adc eax,edx" "bswap eax" "loop short beg" \
+    parm [ebx] value [eax] modify exact [eax ebx ecx edx];
+extern void setvmode(long);
+#pragma aux setvmode = "int 0x10" parm [eax];
+extern void koutp(long, long);
+extern void koutpw(long, long);
+extern long kinp(long);
+#pragma aux koutp = "out dx,al" parm [edx] [eax] modify exact [];
+#pragma aux koutpw = "out dx,ax" parm [edx] [eax] modify exact [];
+#pragma aux kinp = "in al,dx" parm nomemory [edx] value [eax] modify exact [eax];
+
+extern int printf(const char *, ...);
+#pragma aux printf parm caller [] modify exact [eax];
+extern void exit(int);
+extern void stereoinit(void);
+extern int setxmode(long, long);
+extern void initialize_vesa_mode(long, long);
+extern void setvlinebpl(long);
+#pragma aux setvlinebpl parm [eax] modify exact [eax];
+extern void setview(long, long, long, long);
+/* The clear entry takes the palette index in EAX. */
+extern void clearallviews(long);
+extern void setbrightness(long, const unsigned char *);
+
+/* Both exits transfer to the same six-register restore as setviewback.
+ * The transfer is a symbolic Watcom branch. The pitch binding emits no
+ * instructions and keeps the stride live in ESI through the row loop. */
+extern void finish_restored_view(void);
+#pragma aux finish_restored_view aborts modify exact [];
+extern void retain_scanline_pitch(long);
+#pragma aux retain_scanline_pitch = "" parm [esi] modify exact [];
+
+void initialize_video_mode(void)
 {
-    U32 row = 0;
-    goto test;
-loop:
-    ylookup[row] = (S32)offset;
-    ++row;
-    offset += pitch;
-test:
-    if ((S32)row <= last)
-        goto loop;
-}
+    long i;
+    unsigned long offset, pitch;
 
-/* These values are consumed in place by the scanline loop. */
-S32 initialize_video_scanline_zero(void);
-#pragma aux initialize_video_scanline_zero value [edx] modify exact [edx];
-S32 initialize_video_scanline_zero(void) { return 0; }
-
-S32 initialize_video_scanline_pitch(void);
-#pragma aux initialize_video_scanline_pitch value [esi] modify exact [esi];
-S32 initialize_video_scanline_pitch(void) { return video_pitch; }
-
-S32 initialize_video_scanline_last(void);
-#pragma aux initialize_video_scanline_last value [edi] modify exact [edi];
-S32 initialize_video_scanline_last(void) { return presentation_height; }
-
-S32 initialize_video_page_one(void);
-#pragma aux initialize_video_page_one value [ebp];
-S32 initialize_video_page_one(void) { return 1; }
-
-unsigned char initialize_video_page_chain(void);
-#pragma aux initialize_video_page_chain value [dh];
-unsigned char initialize_video_page_chain(void) { return chainstat; }
-
-extern S32 video_from_ebp(void);
-#pragma aux video_from_ebp = "" value [ebp] modify exact [];
-void initialize_video_page_store(void);
-#pragma aux initialize_video_page_store aborts;
-void initialize_video_page_store(void) { display_page_count = video_from_ebp(); }
-
-extern unsigned char video_high_byte(U32);
-extern S32 video_in_eax(S32);
-#pragma aux video_high_byte = "" parm [edx] value [dh] modify exact [];
-#pragma aux video_in_eax = "" parm [eax] value [eax] modify exact [];
-void initialize_video_page_update(U32 flags);
-#pragma aux initialize_video_page_update parm [edx] modify exact [eax] aborts;
-void initialize_video_page_update(U32 flags)
-{
-    if (video_high_byte(flags))
-        display_page_count = video_in_eax(numpages_fate);
-}
-
-extern unsigned char video_backend;
-extern S32 video_page_count;
-void initialize_video_clamp_pages(void);
-#pragma aux initialize_video_clamp_pages modify exact [eax] aborts;
-void initialize_video_clamp_pages(void)
-{
-    if (video_in_eax((S32)video_backend) == 1) {
-        S32 pages = video_page_count;
-        if (pages >= 8) pages = 8;
-        display_page_count = video_in_eax(pages);
+    if (qsetmode == 200)
+        finish_restored_view();
+    copybuf(engine_signature, kensmessage, 32);
+    if (getkensmessagecrc(kensmessage) != 0x56c764d4) {
+        setvmode(3);
+        printf(engine_signature_failure);
+        exit(0);
     }
-}
 
+    if (stereomode_fate == 6 || stereomode_fate == 7) {
+        setvmode(0x13);
+        if (stereomode_fate == 6)
+            stereoinit();
+        room_eye = 0;
+        bytesperline = xdim;
+    } else {
+        page = 0;
+        if (video_backend == 0) {
+            setvmode(0x13);
+            if (setxmode(xdim, ydim) < 0) {
+                setvmode(3);
+                printf(unsupported_chained_mode_message, xdim, ydim);
+                exit(0);
+            }
+            chainplace = 0xa0000;
+            koutp(0x3c4, 2);
+            bytesperline = chainstat ? xdim >> 2 : xdim;
+        }
+        if ((long)video_backend == 1)
+            initialize_vesa_mode(xdim, ydim);
+        if ((long)video_backend == 2) {
+            xdim = 320;
+            ydim = 200;
+            setvmode(0x13);
+            bytesperline = xdim;
+        }
+        if ((long)video_backend == 3) {
+            xdim = 320;
+            ydim = 200;
+            setvmode(0x13);
+            koutp(0x3cd, (page << 4) + page);
+            bytesperline = xdim;
+        }
+        if ((long)video_backend == 4) {
+            xdim = 320;
+            ydim = 200;
+            setvmode(0x13);
+            koutpw(0x3ce, 0x050f);
+            koutpw(0x3d4, 0x8529);
+            koutpw(0x3c4, 0x4806);
+            koutpw(0x3d4, 0x002f);
+            koutpw(0x3ce, (page << 12) + 9);
+            bytesperline = xdim;
+        }
+        if ((long)video_backend == 5) {
+            xdim = 320;
+            ydim = 200;
+            setvmode(0x13);
+            koutpw(0x3d4, 0x4838);
+            koutpw(0x3d4, 0xa539);
+            koutp(0x3d4, 0x31);
+            koutp(0x3d5, kinp(0x3d5) | 9);
+            koutpw(0x3d4, (page << 8) + 0x35);
+            bytesperline = xdim;
+        }
+    }
 
-void initialize_video_stereo_pages(void);
-#pragma aux initialize_video_stereo_pages modify exact [eax] aborts;
-void initialize_video_stereo_pages(void)
-{
-    if (video_in_eax((S32)video_backend) >= 3)
+    setvlinebpl(bytesperline);
+    offset = 0;
+    pitch = bytesperline;
+    for (i = 0; i <= ydim; ++i) {
+        ylookup[i] = offset;
+        offset += pitch;
+    }
+    retain_scanline_pitch(pitch);
+
+    display_page_count = 1;
+    if (chainstat)
+        display_page_count = numpages_fate;
+    if ((long)video_backend == 1)
+        display_page_count = video_page_count < 8 ? video_page_count : 8;
+    if ((long)video_backend >= 3)
         display_page_count = 4;
-}
 
-extern S32 xdim, ydim;
-extern unsigned char current_brightness, palette[];
-extern void video_setview(S32, S32, S32, S32);
-#pragma aux video_setview parm [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx esi edi];
-extern void video_prepare(S32);
-#pragma aux video_prepare parm [eax] modify exact [eax ebx ecx edx esi edi];
-extern void video_zero_eax(S32);
-#pragma aux video_zero_eax = "" parm [eax] modify exact [];
-extern void video_palette_arg(const unsigned char *);
-#pragma aux video_palette_arg = "" parm [edx] modify exact [];
-extern void video_setbrightness(S32);
-#pragma aux video_setbrightness parm [eax] modify exact [eax ebx ecx edx esi edi];
-void initialize_video_view_setup(void);
-#pragma aux initialize_video_view_setup modify exact [eax ebx ecx edx esi edi] aborts;
-void initialize_video_view_setup(void)
-{
-    video_setview(0, 0, xdim - 1, ydim - 1);
-    video_prepare(0);
-    video_zero_eax(0);
-    video_palette_arg(palette);
-    video_setbrightness((S32)current_brightness);
-}
-
-
-extern S32 picking_x, picking_y, half_view_width, view_height;
-void initialize_video_picking_center(void);
-#pragma aux initialize_video_picking_center modify exact [eax] aborts;
-void initialize_video_picking_center(void)
-{
+    setview(0, 0, xdim - 1, ydim - 1);
+    clearallviews(0);
+    setbrightness((long)current_brightness, palette);
     if (picking_x < 0) {
         picking_x = half_view_width;
         picking_y = view_height >> 1;
     }
+    qsetmode = 200;
+    finish_restored_view();
 }
-
-extern S32 qsetmode;
-void initialize_video_mode_number(void);
-#pragma aux initialize_video_mode_number modify exact [] aborts;
-void initialize_video_mode_number(void) { qsetmode = 200; }

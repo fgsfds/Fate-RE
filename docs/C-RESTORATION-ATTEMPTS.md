@@ -687,16 +687,14 @@ before repeating a matrix.
 
 ## Video setup
 
-- **`initialize_video_mode_` (883 bytes, 71 LE references):** a bounded
-  Ghidra 12.1.4 draft over the hash-pinned, relocated image shows a 32-word
-  copy/checksum, mode-dependent BIOS calls and VGA port writes, followed by
-  scanline-table initialization. Names and types remain speculative; the
-  draft is in `work/initialize-video-mode-ghidra/ghidra.log`. A focused 10.5
-  probe matched the 18-byte scanline loop and its `ylookup` LE reference;
-  it, the 14-byte zero/pitch/height setup, the 31-byte page count setup and
-  the 54-byte page count clamp and stereo selection, 31-byte picking center initialization, 10-byte mode number store, and 47-byte view setup now compile from C. The BIOS
-  and port-I/O paths remain in assembly.
-  A whole-function C trial needs stronger evidence for those paths.
+The earlier scanline and page slices are now part of the complete
+[display initializer](../src/engine/initialize_video_scanline.c).
+The historical engine source supplied the signature check and mode paths.
+The pitch stays in ESI through the scanline loop. Both exit paths transfer
+to the shared register restore through an external symbol. The resulting
+883 bytes match with Watcom 10.0a and 10.5. The
+[fixture](../tools/check_initialize_video.py) models BIOS calls and VGA
+port traffic and checks the signature success and failure paths.
 
 ## Text scrolling
 

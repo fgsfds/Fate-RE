@@ -4617,19 +4617,6 @@ ROUTINES = [
        {site + 0x45610 - address: target for site, target in DRAWALLS_POINTERS.items()
         if address <= site + 0x45610 < address + size})
       for name, address, size in DRAWALLS_PARTS),
-    ('initialize_video_mode_', 'engine/initialize_video_mode.asm', 'initialize_video_mode.bin', 0x4a480, 883,
-     {8: 0x940ba, 28: 0x25b560, 33: 0x81a53, 38: 0x25b560, 78: 0x81a31, 99: 0x306b24, 122: 0x306b24,
-      137: 0x307e90, 143: 0x306b38, 156: 0x3091db, 162: 0x306b50, 183: 0x307e8c, 188: 0x307e90,
-      210: 0x307e8c, 217: 0x307e90, 223: 0x81ad3, 253: 0x306b4c, 265: 0x94003, 273: 0x307e90,
-      283: 0x307e90, 288: 0x306b64, 295: 0x3091db, 306: 0x307e8c, 311: 0x307e90, 323: 0x3091db,
-      349: 0x307e90, 355: 0x307e8c, 362: 0x307e90, 367: 0x306b64, 374: 0x3091db, 400: 0x307e90,
-      406: 0x307e8c, 413: 0x306b50, 419: 0x306b50, 435: 0x307e90, 440: 0x306b64, 447: 0x3091db,
-      472: 0x307e8c, 483: 0x307e90, 533: 0x306b50, 551: 0x307e90, 556: 0x306b64, 563: 0x3091db,
-      589: 0x307e90, 595: 0x307e8c, 636: 0x306b50, 654: 0x307e90, 659: 0x306b64, 664: 0x306b64,
-      677: 0x306b64, 683: 0x307e8c, 694: 0x306bb0, 712: 0x94003, 718: 0x307e80, 727: 0x94004,
-      732: 0x307e80, 739: 0x3091db, 749: 0x306b78, 764: 0x307e80, 771: 0x3091db, 782: 0x307e80,
-      792: 0x307e8c, 798: 0x307e90, 823: 0x2fc0a0, 828: 0x94018, 839: 0x94187, 847: 0x306b08,
-      852: 0x94187, 857: 0x306af4, 864: 0x3063cc, 870: 0x940ba}),
     *((name, 'engine/hitscan.asm', 'hitscan.bin', address, size,
        {site + 0x50f15 - address: target for site, target in HITSCAN_POINTERS.items()
         if address <= site + 0x50f15 < address + size})
@@ -5572,10 +5559,6 @@ DATA_POINTER_SITES = {
     'draw_menu_entries_asm_38fa4': (),
     'draw_menu_entries_asm_390a8': (),
 
-    'initialize_video_mode_': (8, 28, 33, 38, 78, 99, 122, 137, 143, 156, 162, 183, 188, 210, 217, 223, 253, 265, 273, 283, 288,
-     295, 306, 311, 323, 349, 355, 362, 367, 374, 400, 406, 413, 419, 435, 440, 447, 472, 483, 533,
-     551, 556, 563, 589, 595, 636, 654, 659, 664, 677, 683, 694, 712, 718, 727, 732, 739, 749, 764,
-     771, 782, 792, 798, 823, 828, 839, 847, 852, 857, 864, 870,),
     'nextpage_': (10, 23, 76, 85, 94, 99, 110, 122, 131, 137, 182, 203, 224, 233, 253, 260, 267, 274, 283, 292, 300,
      306, 314, 321, 328, 334, 352, 363, 380, 400, 408, 428, 434, 444, 457, 467, 526, 553, 653, 750,
      849, 934, 950, 975, 991, 1002, 1011, 1017, 1036, 1042, 1047, 1053, 1060, 1066, 1078, 1083,
@@ -6277,28 +6260,6 @@ for _a, _b in ((0, 0x2d), (0x8a, 0x90), (0xb6, 0xbb), (0xda, 0xdc), (0x143, 0x14
     ROUTINES.append((_symbol, _source, _file, _base + _a, _b - _a, _pointers))
     GROUP_SLICES[_symbol] = (_offset + _a, _group)
     DATA_POINTER_SITES[_symbol] = tuple(site - _a for site in _data if _a <= site < _b)
-
-# The scanline loop is compiled from C; retain the surrounding BIOS setup.
-_voriginal = next(row for row in ROUTINES if row[0] == 'initialize_video_mode_')
-ROUTINES.remove(_voriginal)
-_vname, _vsource, _vfile, _vbase, _vsize, _vfields = _voriginal
-_voffset, _vgroup = GROUP_SLICES.pop(_vname, (0, _vsize))
-_vdata = DATA_POINTER_SITES.pop(_vname, ())
-_vbegin, _vend = 0x2a1, 0x36e
-if (_vbase != 0x4a480 or _vsize != 883
-        or {site for site in _vfields if _vbegin <= site < _vend} != {
-            0x2a5, 0x2ab, 0x2b6, 0x2c8, 0x2ce, 0x2d7, 0x2dc,
-            0x2e3, 0x2ed, 0x2fc, 0x303, 0x30e, 0x318, 0x31e, 0x337, 0x33c,
-            0x347, 0x34f, 0x354, 0x359, 0x360, 0x366}
-        or any(site < bound < site + 4 for site in _vfields for bound in (_vbegin, _vend))):
-    raise ValueError('Unexpected video setup partition')
-for _a, _b in ((0, _vbegin), (_vend, _vsize)):
-    _symbol = 'initialize_video_retained_' + format(_a, 'x')
-    _fields = {site - _a: target for site, target in _vfields.items()
-               if _a <= site < _b}
-    ROUTINES.append((_symbol, _vsource, _vfile, _vbase + _a, _b - _a, _fields))
-    GROUP_SLICES[_symbol] = (_voffset + _a, _vgroup)
-    DATA_POINTER_SITES[_symbol] = tuple(site - _a for site in _vdata if _a <= site < _b)
 
 # Keep each original caller frame around the reused native memcpy interior.
 from verify_c_leaf import LEAVES as _copy_leaves

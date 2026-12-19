@@ -1,0 +1,116 @@
+{
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "source_sha256": "e8cc4fce02eabf5e2d6fb7d77f223ef8af81f4e63738222e61ea43f2ba97312a",
+  "object_sha256": "0c5b1213533aef2a84b3aba2323bfa30ada67d98cbbf081fd2edd84d06cce0c5",
+  "marker_object_sha256": "7101909775ec9697ae9eb3791955791546a8cef05cadba79ec6c536e0471c8c7",
+  "symbol": "initialize_video_mode_",
+  "raw_offset": 457344,
+  "bytes": 883,
+  "compiler_bytes": 825,
+  "inline_bytes": 58,
+  "inline_offsets": [
+    [
+      42,
+      63
+    ],
+    [
+      75,
+      77
+    ],
+    [
+      118,
+      120
+    ],
+    [
+      179,
+      181
+    ],
+    [
+      206,
+      208
+    ],
+    [
+      262,
+      263
+    ],
+    [
+      359,
+      361
+    ],
+    [
+      410,
+      412
+    ],
+    [
+      433,
+      434
+    ],
+    [
+      487,
+      489
+    ],
+    [
+      494,
+      496
+    ],
+    [
+      506,
+      508
+    ],
+    [
+      518,
+      520
+    ],
+    [
+      530,
+      532
+    ],
+    [
+      548,
+      550
+    ],
+    [
+      599,
+      601
+    ],
+    [
+      611,
+      613
+    ],
+    [
+      618,
+      620
+    ],
+    [
+      625,
+      626
+    ],
+    [
+      631,
+      632
+    ],
+    [
+      634,
+      635
+    ],
+    [
+      651,
+      653
+    ]
+  ],
+  "compiler_public": "initialize_video_mode_",
+  "compiler_public_bytes": 883,
+  "compiler_slice": [
+    0,
+    883
+  ],
+  "previous_compiler_ranges": [
+    [
+      673,
+      878
+    ]
+  ],
+  "net_compiler_bytes": 620,
+  "previous_standalone_bytes": 678,
+  "le_pointers": 71
+}

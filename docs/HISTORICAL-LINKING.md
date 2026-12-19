@@ -56,7 +56,11 @@ The linker is external. Do not use the BINNT version. The tested Windows
 10.5 candidate exited with access violation 0xC0000005 before producing a map.
 
 ```powershell
-$rekit = "$HOME/.codex/plugins/cache/decomp-tools/matching-decomp/2.5.16/scripts/rekit.py"
+$cache = "$HOME/.codex/plugins/cache/decomp-tools/matching-decomp"
+$release = Get-ChildItem -LiteralPath $cache -Directory |
+    Where-Object { $_.Name -match '^\d+\.\d+\.\d+$' } |
+    Sort-Object { [version]$_.Name } -Descending | Select-Object -First 1
+$rekit = Join-Path $release.FullName 'scripts/rekit.py'
 python experiments/probe_wlink.py C:\WATCOM\BINW\WLINK.EXE $rekit
 ```
 
@@ -153,7 +157,11 @@ linker initialization and system files. The compiler identifies as
 10.0a and the DOS linker as 10.0. Keep all external inputs out of Git.
 
 ```powershell
-$rekit = "$HOME/.codex/plugins/cache/decomp-tools/matching-decomp/2.5.16/scripts/rekit.py"
+$cache = "$HOME/.codex/plugins/cache/decomp-tools/matching-decomp"
+$release = Get-ChildItem -LiteralPath $cache -Directory |
+    Where-Object { $_.Name -match '^\d+\.\d+\.\d+$' } |
+    Sort-Object { [version]$_.Name } -Descending | Select-Object -First 1
+$rekit = Join-Path $release.FullName 'scripts/rekit.py'
 python experiments/probe_legacy.py C:\WATCOM100A $rekit --reference work/reference.exe
 ```
 

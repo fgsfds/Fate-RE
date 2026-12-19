@@ -56,11 +56,58 @@ def model(memory, phase):
     return bytes(memory[DS:DS+DATA_SIZE]), writes
 
 
-def execute(memory, registers, flags, body, address, *, function=False, full=False, watch=None, borrowed_stack=0, stack_bytes=24):
+class SliceReplay:
+    """Independent CPU for one exact image and one side of a slice comparison.
+
+    Positive operations here can only write DATA. Restore every written byte
+    and the whole CPU context between runs. A failed run poisons the replay.
+    Mutated instructions, stack users and whole procedures use fresh guests.
+    """
+    def __init__(self, memory):
+        if not isinstance(memory, bytes) or len(memory) != 0x400000:
+            raise ValueError('Expected one immutable actor image')
+        self.memory = memory
+        self.cpu = Uc(UC_ARCH_X86, UC_MODE_32)
+        self.cpu.mem_map(0, len(memory))
+        self.cpu.mem_write(0, memory)
+        self.context = self.cpu.context_save()
+        self.data = memory[DS:DS + DATA_SIZE]
+        self.active = False
+
+    def begin(self, memory, address, body):
+        if self.active or memory is not self.memory:
+            raise ValueError('Actor replay needs a clean, matching seed')
+        if (not body or address < 0x10000 or address + len(body) > DS
+                or body != memory[address:address + len(body)]):
+            raise ValueError('Actor replay requires an exact CODE slice')
+        self.active = True
+        self.cpu.context_restore(self.context)
+        return self.cpu
+
+    def finish(self, writes, data):
+        # Check the complete DATA image even for register-only operations.
+        if not writes and data != self.data:
+            raise AssertionError('Actor DATA changed without a recorded store')
+        for address, size, _ in writes:
+            if not (DS <= address and address + size <= DS + DATA_SIZE):
+                raise AssertionError('Actor replay store outside DATA')
+            self.cpu.mem_write(address, self.memory[address:address + size])
+        self.active = False
+        return bytes(data) if writes else self.data
+
+
+def execute(memory, registers, flags, body, address, *, function=False, full=False, watch=None, borrowed_stack=0, stack_bytes=24, replay=None):
     assert stack_bytes in (24,28) and (stack_bytes == 24 or function)
     assert borrowed_stack in (0,24) and not (function and borrowed_stack)
-    cpu = Uc(UC_ARCH_X86, UC_MODE_32)
-    cpu.mem_map(0,0x400000); cpu.mem_write(0,bytes(memory)); cpu.mem_write(address,body)
+    if replay is None:
+        cpu = Uc(UC_ARCH_X86, UC_MODE_32)
+        cpu.mem_map(0,0x400000)
+        cpu.mem_write(0,bytes(memory))
+    else:
+        if function or full or borrowed_stack or watch is not None:
+            raise ValueError('Only isolated actor operations are reusable')
+        cpu = replay.begin(memory, address, body)
+    cpu.mem_write(address,body)
     for register, value in zip(REGS,registers): cpu.reg_write(register,value)
     cpu.reg_write(UC_X86_REG_ESP,SP); cpu.reg_write(UC_X86_REG_EFLAGS,flags)
     writes = []; lowest = SP; visited = set()
@@ -81,14 +128,20 @@ def execute(memory, registers, flags, body, address, *, function=False, full=Fal
                     current = tuple(cpu.reg_read(r) for r in REGS)
                     assert current == live_registers(current,phase),phase['symbol']
                     visited.add(phase['symbol'])
-    cpu.hook_add(UC_HOOK_MEM_WRITE,write); cpu.hook_add(UC_HOOK_CODE,instruction)
+    hooks = cpu.hook_add(UC_HOOK_MEM_WRITE,write), cpu.hook_add(UC_HOOK_CODE,instruction)
     end = STOP if function else address+len(body)
-    cpu.emu_start(address,end,count=50000 if full or borrowed_stack else 100)
+    try:
+        cpu.emu_start(address,end,count=50000 if full or borrowed_stack else 100)
+    finally:
+        for handle in hooks:
+            cpu.hook_del(handle)
     assert cpu.reg_read(UC_X86_REG_EIP) == end
     assert cpu.reg_read(UC_X86_REG_ESP) == SP+(4 if function else -borrowed_stack)
     assert bytes(cpu.mem_read(SP+4,64)) == bytes([0xa7])*64
     assert bytes(cpu.mem_read(SP-128,128-stack_bytes)) == bytes([0xa7])*(128-stack_bytes)
-    result = (bytes(cpu.mem_read(DS,DATA_SIZE)),writes,
+    data = cpu.mem_read(DS, DATA_SIZE)
+    observed = replay.finish(writes, data) if replay is not None else bytes(data)
+    result = (observed,writes,
             tuple(cpu.reg_read(r) for r in REGS),cpu.reg_read(UC_X86_REG_EFLAGS),SP-lowest,visited)
     return result+(bytes(cpu.mem_read(SP-borrowed_stack,borrowed_stack)),) if borrowed_stack else result
 

@@ -33,7 +33,6 @@ BINDINGS.update(dict(_netoutcnt_backing=0x186e47, _omessnum_backing=0x18f6d6,
 F = dict(comsend_=0x41fce, startcom_=0x4204f, getcrc_=0x42f73, netsend_=0x41d59)
 CONTRACT = Contract(ENTRY, STOP, STACK, 4,
     preserved=('ecx','esi','edi','ebp'), instruction_limit=2000000, wall_timeout_us=30000000)
-INITIAL = bytes(range(256)) * (DATA_SIZE//256)
 sha = lambda b: hashlib.sha256(b).hexdigest()
 
 
@@ -125,16 +124,24 @@ def cases():
     return result
 
 
-def initial_memory(c):
-    assert c['peer'] in (-1,0,1,3,15)
-    assert -1 <= c['length'] <= 546
-    m = bytearray(INITIAL)
+def seed_history():
+    m = bytearray(range(256)) * (DATA_SIZE//256)
     # History guard row -1 intentionally backs the original broadcast quirk.
     # Payloads are initialized before the overlapping real metadata arrays.
     for peer in range(-1,16):
         for k in range(4):
             off = slot('omessout',peer,k)
             m[off:off+546] = bytes((peer*31+k*13+i*7)&255 for i in range(546))
+    return bytes(m)
+
+
+HISTORY = seed_history()
+
+
+def initial_memory(c):
+    assert c['peer'] in (-1,0,1,3,15)
+    assert -1 <= c['length'] <= 546
+    m = bytearray(HISTORY)
     for peer in range(-1,16):
         put(m,A['omessnum']+peer*2,(peer+c['phase'])&3,2)
         for k in range(4):
@@ -249,7 +256,8 @@ def exercise(body,c):
                 machine.write(DS+c['ecb']+8,b'\0')
         elif address==0x42631:
             machine.record('busy_wait',visits)
-    hook = machine.cpu.hook_add(UC_HOOK_CODE,busy_hook)
+    hooks = [machine.cpu.hook_add(UC_HOOK_CODE, busy_hook, begin=addr, end=addr)
+             for addr in (0x42624, 0x42631)]
     def comsend(m):
         byte = m.register('eax')&255
         m.record('comsend',byte)
@@ -286,9 +294,10 @@ def exercise(body,c):
         return machine.run(dict(eax=0x76540000|(c['peer']&65535),
             edx=DS+c['input'],ebx=0x89ab0000|(c['length']&65535),
             ecx=0x87654321,esi=0x23456789,edi=0x3456789a,
-            ebp=0x456789ab,eflags=0x202))
+            ebp=0x456789ab,eflags=0x202), boundary_hooks=True)
     finally:
-        machine.cpu.hook_del(hook)
+        for hook in hooks:
+            machine.cpu.hook_del(hook)
 
 
 def reference_body(exe):

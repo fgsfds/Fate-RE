@@ -32854,43 +32854,20 @@ LEAF_CONTEXT_FIXUPS['nextpage_redblue_store_'] = {}
 LEAVES['nextpage_redblue_advance_'] = (0x70b41, 3)
 LEAF_CODE_SLICES['nextpage_redblue_advance_'] = ('nextpage_redblue_advance_', 0, 3, 4)
 LEAF_CONTEXT_FIXUPS['nextpage_redblue_advance_'] = {}
-LEAVES['initialize_video_scanline_loop_'] = (0x6fd2f, 18)
-LEAF_CODE_SLICES['initialize_video_scanline_loop_'] = (
-    'initialize_video_scanline_loop_', 0, 18, 18)
-LEAF_CONTEXT_FIXUPS['initialize_video_scanline_loop_'] = {7: ('_ylookup', False)}
-for _symbol, _raw, _size, _fixups in (
-        ('initialize_video_scanline_zero_', 0x6fd21, 2, {}),
-        ('initialize_video_scanline_pitch_', 0x6fd23, 6, {2: ('_video_pitch', False)}),
-        ('initialize_video_scanline_last_', 0x6fd29, 6, {2: ('_presentation_height', False)})):
-    LEAVES[_symbol] = (_raw, _size)
-    LEAF_CODE_SLICES[_symbol] = (_symbol, 0, _size, _size + 1)
-    LEAF_CONTEXT_FIXUPS[_symbol] = _fixups
-DATA_OFFSETS['_numpages_fate'] = 0x14004
-for _symbol, _raw, _size, _extent, _fixups in (
-        ('initialize_video_page_one_', 0x6fd41, 5, 6, {}),
-        ('initialize_video_page_chain_', 0x6fd46, 6, 7, {2: ('_chainstat', False)}),
-        ('initialize_video_page_store_', 0x6fd4c, 6, 6, {2: ('_display_page_count', False)}),
-        ('initialize_video_page_update_', 0x6fd52, 14, 14, {
-            5: ('_numpages_fate', False), 10: ('_display_page_count', False)}),
-        ('initialize_video_clamp_pages_', 0x6fd60, 32, 32, {
-            3: ('_video_backend', False), 13: ('_video_page_count', False),
-            28: ('_display_page_count', False)}),
-        ('initialize_video_stereo_pages_', 0x6fd80, 22, 22, {
-            3: ('_video_backend', False), 14: ('_display_page_count', False)}),
-        ('initialize_video_picking_center_', 0x6fdc5, 31, 31, {
-            2: ('_picking_x', False), 10: ('_half_view_width', False),
-            15: ('_picking_x', False), 20: ('_view_height', False),
-            27: ('_picking_y', False)}),
-        ('initialize_video_view_setup_', 0x6fd96, 47, 47, {
-            2: ('_ydim', False), 8: ('_xdim', False),
-            19: ('video_setview_', True), 26: ('video_prepare_', True),
-            33: ('_palette', False), 38: ('_current_brightness', False),
-            43: ('video_setbrightness_', True)}),
-        ('initialize_video_mode_number_', 0x6fde4, 10, 10, {
-            2: ('_qsetmode', False)})):
-    LEAVES[_symbol] = (_raw, _size)
-    LEAF_CODE_SLICES[_symbol] = (_symbol, 0, _size, _extent)
-    LEAF_CONTEXT_FIXUPS[_symbol] = _fixups
+# The complete video-mode initializer owns the thirteen former scanline,
+# page-count and viewport slices. Both shared returns are OMF externals.
+DATA_OFFSETS.update({
+    '_numpages_fate': 0x14004,
+    '_kensmessage': 0x1db560,
+    '_engine_signature': 0x1a53,
+    '_engine_signature_failure': 0x1a31,
+    '_unsupported_chained_mode_message': 0x1ad3,
+})
+FUNCTION_ADDRESSES.update({name: LEAVES[name][0] - 0x25600
+                           for name in ('stereoinit_', 'clearallviews_')})
+LEAVES['initialize_video_mode_'] = (0x6fa80, 883)
+CODE_OFFSETS['initialize_video_mode_'] = 0x6fa80
+LEAF_CONTEXT_RECORD_SHA256['initialize_video_mode_'] = '013ed108b33964e6fa7b5c07a0b6f0174d16d86161490a1e51e901e93339b704'
 
 from bind_held_buttons import MODEL as _held_button_model
 _held_pubs=_held_button_model['publics']
