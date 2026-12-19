@@ -123,9 +123,9 @@ with the same path stem, registered mixed routines and previous trials.
 Use a specific symbol for `--reference` and Ghidra exports.
 
 For measured estimates, add `--estimates work/costs.json` to the plan command.
-For example, a source with 707 eligible bytes and 501 promising probe
+For example, a source with 789 eligible bytes and 501 promising probe
 bytes could use
-`{"src/fate/mouse_held_sprite.asm":{"minutes":30,"expected_bytes":501,"scope":"partial"}}`.
+`{"src/engine/drawmasks.asm":{"minutes":30,"expected_bytes":501,"scope":"partial"}}`.
 An explicit time replaces the default and gap allowance. Partial trials
 follow whole-unit trials. Set expected bytes to zero to defer a source. Edit
 scratch estimates as evidence changes. Recheck ownership after acceptance.
@@ -321,7 +321,7 @@ as `inp100` to check that module directly. For a bundled-only run, omit
 ```powershell
 $common = @('--build', 'work/restoration-build', '--reference', 'work/reference.exe', '--jobs', '6', '--watcom100a', 'work/historical-kit')
 python tools/restore.py batch numboard wallclip @common
-python tools/restore.py batch heldspr heldbtn inp100 @common
+python tools/restore.py batch heldspr heldproj helddx inp100 @common
 ```
 
 Each link, C verification or focused check uses a fresh [binder](../tools/leaf_batch.py).

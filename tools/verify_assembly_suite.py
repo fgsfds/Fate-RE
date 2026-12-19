@@ -4346,21 +4346,6 @@ ROUTINES = [
       66: 0x96cf7, 83: 0x96c78, 94: 0x309200, 112: 0x96c71, 140: 0x3091fe, 147: 0x309202, 166: 0x97ec4,
       191: 0x98b5c, 253: 0x96c71, 263: 0x309204, 324: 0x309212, 336: 0x309204, 344: 0x96c71, 395: 0x3091ec,
       451: 0x3091ec, 512: 0x3091ec, 526: 0x96c71, 536: 0x309204}),
-    ('update_mouse_held_sprite', 'fate/mouse_held_sprite.asm', 'mouse_held_sprite.bin', 0x111a1, 1159,
-     {12: 0x82bf6, 25: 0x83be5, 38: 0xfdee2, 58: 0x82bfa, 79: 0x82bf6, 86: 0x82bfa, 97: 0x82bf0,
-      104: 0x82bf2, 111: 0x82bf4, 118: 0xff8c4, 125: 0x82bfa, 137: 0xdad9c, 145: 0xdad5c, 154: 0xdad1c,
-      161: 0xdacfc, 182: 0xe308c, 202: 0x2b00a0, 217: 0xe308c, 228: 0x82bf8, 244: 0x2b00a0, 275: 0x82bf8,
-      284: 0x2840a0, 290: 0xff8c8, 296: 0x2840a4, 302: 0x2840a8, 307: 0xff8d0, 313: 0xfdee2, 324: 0xff8cc,
-      335: 0x82bf4, 343: 0xff8c4, 350: 0xe308c, 369: 0x2b00a0, 376: 0x82bf2, 393: 0xe308c, 407: 0x2b00a0,
-      435: 0x2b00a0, 442: 0x82bf0, 461: 0x82bf8, 474: 0xdad9c, 512: 0xdad5c, 528: 0x2840a0, 534: 0x2840a4,
-      562: 0x82bf8, 572: 0x2840ac, 591: 0x2840ae, 599: 0x274020, 605: 0x2840b5, 656: 0x82bf8, 666: 0x2840b8,
-      672: 0x2840a8, 678: 0x2840a4, 684: 0x2840a0, 696: 0x82bf8, 705: 0xdad1c, 711: 0x2840a8, 717: 0xff8c4,
-      743: 0xff8c4, 757: 0xff8c4, 763: 0x2840a8, 780: 0x82bf8, 789: 0xdad1c, 795: 0x2840a8, 811: 0xff8c4,
-      819: 0x2840a8, 825: 0xff8c4, 832: 0x82bf8, 841: 0xdad1c, 847: 0x2840a8, 853: 0xff8c4, 869: 0x2840a8,
-      881: 0x82bf8, 893: 0xff8c8, 900: 0x82bf6, 907: 0x2840a0, 919: 0x2840c0, 926: 0xff8cc, 933: 0x2840a4,
-      945: 0x2840c2, 959: 0x2840c4, 968: 0x82bfa, 982: 0x82bfa, 992: 0x82bf6, 1004: 0x82bf8, 1011: 0x82bfa,
-      1031: 0x82bf8, 1040: 0x82bfc, 1050: 0x82bfa, 1060: 0x83e0c, 1070: 0x83e0c, 1079: 0x83e0c, 1091: 0x8229b,
-      1103: 0x83e0c, 1110: 0x83e0c, 1124: 0x82bfc, 1131: 0x83e0c, 1139: 0x82bfa, 1145: 0x82bfc}),
     *((name, 'fate/inventory_panel.asm', 'inventory_panel.bin', address, size,
        {site + 0x11628 - address: target for site, target in INVENTORY_PANEL_POINTERS.items()
         if address <= site + 0x11628 < address + size})
@@ -5662,14 +5647,6 @@ DATA_POINTER_SITES = {
     'move_text_rows_suffix': (),
     'draw_text_character': (15, 25, 33, 40, 47, 54, 60, 66, 83, 94, 112, 140, 147, 166,
                             191, 253, 263, 324, 336, 344, 395, 451, 512, 526, 536),
-    'update_mouse_held_sprite': (12, 25, 38, 58, 79, 86, 97, 104, 111, 118, 125, 137, 145,
-                                 154, 161, 182, 202, 217, 228, 244, 275, 284, 290, 296, 302, 307,
-                                 313, 324, 335, 343, 350, 369, 376, 393, 407, 435, 442, 461, 474,
-                                 512, 528, 534, 562, 572, 591, 599, 605, 656, 666, 672, 678, 684,
-                                 696, 705, 711, 717, 743, 757, 763, 780, 789, 795, 811, 819, 825,
-                                 832, 841, 847, 853, 869, 881, 893, 900, 907, 919, 926, 933, 945,
-                                 959, 968, 982, 992, 1004, 1011, 1031, 1040, 1050, 1060, 1070, 1079, 1091,
-                                 1103, 1110, 1124, 1131, 1139, 1145),
     **{name: tuple(site + 0x11628 - address for site in INVENTORY_PANEL_POINTERS
                    if address <= site + 0x11628 < address + size)
        for name, address, size in INVENTORY_PANEL_PARTS},
@@ -6161,30 +6138,6 @@ for _begin,_end in _hud_sections+[(_hud_size,_hud_size)]:
         ROUTINES.append((_symbol,_hud_source,_hud_file,_hud_base+_position,_begin-_position,_fields))
         GROUP_SLICES[_symbol]=(_hud_offset+_position,_hud_group_size)
         DATA_POINTER_SITES[_symbol]=tuple(site-_position for site in _hud_data_sites if _position<=site<_begin)
-    _position=_end
-
-# Held-sprite operations keep unmatched predicates, arithmetic and the original RET.
-_horiginal=next(row for row in ROUTINES if row[0]=='update_mouse_held_sprite')
-ROUTINES.remove(_horiginal)
-_hname,_hsource,_hfile,_hbase,_hsize,_hfields=_horiginal
-_hoffset,_hgroup=GROUP_SLICES.pop(_hname,(0,_hsize))
-_hdata=DATA_POINTER_SITES.pop(_hname,())
-_hmodel=json.loads((Path(__file__).parent/'data/mouse-held-sprite.json').read_text(encoding='utf-8'))
-_hsections=list(_hmodel['sections'])+json.loads((Path(__file__).parent/'data/held-buttons.json').read_text(encoding='utf-8'))['sections']
-# This standalone C object supplies only the exact 30-byte target instruction
-# slice; keep the larger held-sprite C context object and its section model intact.
-_hsections.append(['held_sprite_retained_297',0,30,0x11438])
-_position=0
-for _begin,_end in sorted((at-_hbase,at-_hbase+b-a) for _,a,b,at in _hsections)+[(_hsize,_hsize)]:
-    if not 0<=_position<=_begin<=_end<=_hsize:raise ValueError('Held-sprite partition overlaps')
-    if any(site<bound<site+4 for site in _hfields for bound in (_position,_begin,_end)):
-        raise ValueError('Held-sprite split crosses a pointer')
-    if _position<_begin:
-        _symbol=f'held_sprite_retained_{_position:x}'
-        _fields={site-_position:target for site,target in _hfields.items() if _position<=site<_begin}
-        ROUTINES.append((_symbol,_hsource,_hfile,_hbase+_position,_begin-_position,_fields))
-        GROUP_SLICES[_symbol]=(_hoffset+_position,_hgroup)
-        DATA_POINTER_SITES[_symbol]=tuple(site-_position for site in _hdata if _position<=site<_begin)
     _position=_end
 
 # Keep the untouched nextpage entry, red/blue setup gaps, and final epilogue in

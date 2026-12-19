@@ -32796,28 +32796,19 @@ LEAF_CONTEXT_RECORD_SHA256.update({
     'append_numbered_tag_': 'd10b7f2f272fa0931b3fa138f91545f705fb030e6ea4db57be8f984de1277348',
 })
 
-from bind_mouse_held_sprite import MODEL as _held_model
-for _name,_target in _held_model['data'].items():
-    if _name in DATA_OFFSETS and DATA_OFFSETS[_name]!=_target:raise ValueError('Held DATA alias differs')
-    DATA_OFFSETS[_name]=_target
-for _name,_target in _held_model['functions'].items():
-    if _name in FUNCTION_ADDRESSES and FUNCTION_ADDRESSES[_name]!=_target:raise ValueError('Held CODE alias differs')
-    FUNCTION_ADDRESSES[_name]=_target
-for _symbol,_a,_b,_at in _held_model['sections']:
-    LEAVES[_symbol]=(_at+0x25600,_b-_a)
-    LEAF_CODE_SLICES[_symbol]=(_held_model['publics'][0][2],_a,_b,_held_model['size'])
-
-LEAVES['held_sprite_snapshot_']=(0x368bb,29)
-LEAVES['held_sprite_retained_297'] = (0x36a38, 30)
-LEAF_CODE_SLICES['held_sprite_retained_297'] = (
-    'held_sprite_zrange_index_', 9, 39, 47)
-LEAF_CONTEXT_FIXUPS['held_sprite_zrange_index_'] = {
-    12: ('_sprite', False, 0x18),
-    18: ('_sprite', False, 0x08),
-    24: ('_sprite', False, 0x04),
-    30: ('_sprite', False, 0x00),
-    35: ('get_z_range_', True, 0x00),
-}
+import held_projection as _held
+for _name, _target in _held.DATA.items():
+    if DATA_OFFSETS.setdefault(_name, _target) != _target:
+        raise ValueError('Held DATA alias differs')
+for _name, _target in _held.FUNCTIONS.items():
+    if FUNCTION_ADDRESSES.setdefault(_name, _target) != _target:
+        raise ValueError('Held CODE alias differs')
+for _unit, (_public, _size, _code, _records) in _held.CONTEXTS.items():
+    LEAF_CONTEXT_SHA256[_public] = _code
+    LEAF_CONTEXT_RECORD_SHA256[_public] = _records
+for _symbol, _unit, _begin, _end, _at in _held.SPANS:
+    LEAVES[_symbol] = (_held.ENTRY + 0x25600 + _at, _end - _begin)
+    LEAF_CODE_SLICES[_symbol] = (_held.CONTEXTS[_unit][0], _begin, _end, _held.CONTEXTS[_unit][1])
 
 # This Watcom object replaces only the exact clock-aging tail in nextpage_.
 DATA_OFFSETS['_lastageclock'] = 0x286b34
@@ -32868,20 +32859,6 @@ FUNCTION_ADDRESSES.update({name: LEAVES[name][0] - 0x25600
 LEAVES['initialize_video_mode_'] = (0x6fa80, 883)
 CODE_OFFSETS['initialize_video_mode_'] = 0x6fa80
 LEAF_CONTEXT_RECORD_SHA256['initialize_video_mode_'] = '013ed108b33964e6fa7b5c07a0b6f0174d16d86161490a1e51e901e93339b704'
-
-from bind_held_buttons import MODEL as _held_button_model
-_held_pubs=_held_button_model['publics']
-for _name,_target in _held_button_model['data'].items():
-    if _name in DATA_OFFSETS and DATA_OFFSETS[_name]!=_target:raise ValueError('Held-button DATA alias differs')
-    DATA_OFFSETS[_name]=_target
-for _symbol,_a,_b,_at in _held_button_model['sections']:
-    LEAVES[_symbol]=(_at+0x25600,_b-_a)
-    for _i,(_, _lo,_pub) in enumerate(_held_pubs):
-        _hi=_held_pubs[_i+1][1] if _i+1<len(_held_pubs) else _held_button_model['size']
-        if _lo<=_a<_b<_hi:
-            LEAF_CODE_SLICES[_symbol]=(_pub,_a-_lo,_b-_lo,_hi-_lo)
-            break
-    else:raise ValueError('Held-button public ownership differs')
 
 # This isolated C predicate reuses only the exact native NaN tests in the
 # original extended-operand comparator; its register identities carry no code.

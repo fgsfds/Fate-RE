@@ -3,6 +3,17 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+All 1,159 bytes of the [mouse-held sprite update](../src/fate/mouse_held_sprite.c)
+now come from Watcom 10.5 with no inline assembly. The first compilation
+supplies the outer body and all seven calls. Two compilations with different
+projection temporaries supply the intervening 44 and 30 bytes. The build selects
+[four verified ranges](../tools/held_projection.py). The change keeps 514 compiler bytes and replaces 645
+assembly bytes. The [replay](../tools/check_mouse_held_sprite.py) checks
+97 LE fields and 18 cases including register and stack values at every join.
+The final code preserves the order and values of all observed writes.
+Three cases reorder independent writes in an unused part of the delta
+compilation. The replay checks those differences separately.
+
 The [display initializer](../src/engine/initialize_video_scanline.c)
 now compiles as one 883-byte function with both Watcom 10.0a and 10.5.
 All 71 LE references and 13 code transfers match. The former 13 slices
@@ -582,16 +593,16 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 345,827 | 83.404% |
+| Compiler-generated instructions | 346,472 | 83.560% |
 | Compiler tables and alignment | 2,607 | 0.629% |
 | Inline assembly in C objects | 19,225 | 4.637% |
-| Standalone assembly, tables and alignment | 46,428 | 11.197% |
+| Standalone assembly, tables and alignment | 45,783 | 11.042% |
 | Unattributed code | 552 | 0.133% |
-| **Known assembly including inline assembly** | 65,653 | 15.834% |
+| **Known assembly including inline assembly** | 65,008 | 15.678% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. If all unattributed bytes are assembly, the upper bound is
-15.967% of CODE.
+15.811% of CODE.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.
 
 Historical libraries supply the following subset of standalone

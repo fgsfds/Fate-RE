@@ -1,0 +1,175 @@
+{
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "source_sha256": "f5f9e3184b275b839caac6896561165b1748ae29c88f629ce5a7e51ea8cfff31",
+  "transfers": [
+    {
+      "symbol": "held_sprite_prepare",
+      "raw_offset": 223137,
+      "bytes": 472,
+      "compiler_bytes": 472,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "object": "heldspr.obj",
+      "compiler_public": "update_mouse_held_sprite_",
+      "compiler_public_bytes": 1159,
+      "compiler_slice": [
+        0,
+        472
+      ],
+      "object_sha256": "7b7185e303342a479725caebc8e866e2f7b3b1caa6d0ebd3626a33b6e3e8e759",
+      "marker_object_sha256": "d97ec30e60848ab4684acc637ac09ed428ba22dc6f7ebd955d054a4d494f2a06"
+    },
+    {
+      "symbol": "held_sprite_project",
+      "raw_offset": 223609,
+      "bytes": 44,
+      "compiler_bytes": 44,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "object": "heldproj.obj",
+      "compiler_public": "held_projection_setup_",
+      "compiler_public_bytes": 1153,
+      "compiler_slice": [
+        472,
+        516
+      ],
+      "object_sha256": "accaf8fe030b85a85dc310bdcb1d6209508e97769c2eb67baa3df663737e7f98",
+      "marker_object_sha256": "e218672bd72a3846fed59d28940e21dd3e676c13c731f1a958bd157b4073f386"
+    },
+    {
+      "symbol": "held_sprite_delta",
+      "raw_offset": 223653,
+      "bytes": 30,
+      "compiler_bytes": 30,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "object": "helddx.obj",
+      "compiler_public": "held_projection_delta_",
+      "compiler_public_bytes": 1151,
+      "compiler_slice": [
+        515,
+        545
+      ],
+      "object_sha256": "abffbda91c36ebfe6e334a9959a56560e336451eefd8ef3b9b2393ca305f7b01",
+      "marker_object_sha256": "a959dac97c9cc9badd340aa66eb2171e1129a6d08296c9c53909c8f13299c83e"
+    },
+    {
+      "symbol": "held_sprite_finish",
+      "raw_offset": 223683,
+      "bytes": 613,
+      "compiler_bytes": 613,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "object": "heldspr.obj",
+      "compiler_public": "update_mouse_held_sprite_",
+      "compiler_public_bytes": 1159,
+      "compiler_slice": [
+        546,
+        1159
+      ],
+      "object_sha256": "7b7185e303342a479725caebc8e866e2f7b3b1caa6d0ebd3626a33b6e3e8e759",
+      "marker_object_sha256": "d97ec30e60848ab4684acc637ac09ed428ba22dc6f7ebd955d054a4d494f2a06"
+    }
+  ],
+  "previous_compiler_ranges": [
+    [
+      0,
+      17
+    ],
+    [
+      23,
+      30
+    ],
+    [
+      36,
+      47
+    ],
+    [
+      65,
+      76
+    ],
+    [
+      76,
+      83
+    ],
+    [
+      83,
+      90
+    ],
+    [
+      90,
+      115
+    ],
+    [
+      122,
+      272
+    ],
+    [
+      272,
+      282
+    ],
+    [
+      282,
+      311
+    ],
+    [
+      311,
+      322
+    ],
+    [
+      330,
+      347
+    ],
+    [
+      559,
+      569
+    ],
+    [
+      653,
+      663
+    ],
+    [
+      663,
+      693
+    ],
+    [
+      693,
+      703
+    ],
+    [
+      777,
+      787
+    ],
+    [
+      829,
+      839
+    ],
+    [
+      965,
+      979
+    ],
+    [
+      979,
+      999
+    ],
+    [
+      1008,
+      1015
+    ],
+    [
+      1037,
+      1086
+    ],
+    [
+      1088,
+      1107
+    ],
+    [
+      1135,
+      1158
+    ]
+  ],
+  "net_compiler_bytes": 645,
+  "previous_standalone_bytes": 645,
+  "le_pointers": 97
+}

@@ -113,6 +113,41 @@ def cases():
             yield make({'brightness':level,'input_mode':1,'key_fifo_read':read,'key_fifo_write':write},keys)
 
 
+def prepare_snapshots(cpu):
+    """Read a fixed set of 32-bit GPRs and flags from one guest per call.
+
+    The pinned Unicorn wrapper builds nine ctypes slots, pointers and register
+    IDs for every batch. Keep only the buffers, never the observed values.
+    Use the public reader if the binding no longer uses these scalar slots.
+    """
+    import ctypes
+    from unicorn import UcError, x86_const as x
+    registers = (x.UC_X86_REG_EAX, x.UC_X86_REG_EBX, x.UC_X86_REG_ECX,
+                 x.UC_X86_REG_EDX, x.UC_X86_REG_ESI, x.UC_X86_REG_EDI,
+                 x.UC_X86_REG_EBP, x.UC_X86_REG_ESP, x.UC_X86_REG_EFLAGS)
+    read = getattr(cpu, '_do_reg_read_batch', None)
+    scalar = getattr(cpu, '_select_reg_class', None)
+    if not read or not scalar or any(scalar(r) is not ctypes.c_uint64 for r in registers):
+        return lambda: cpu.reg_read_batch(registers)
+
+    count = len(registers)
+    ids = (ctypes.c_int * count)(*registers)
+    values = (ctypes.c_uint64 * count)()
+    pointers = (ctypes.c_void_p * count)(*(
+        ctypes.addressof(values) + i * ctypes.sizeof(ctypes.c_uint64) for i in range(count)))
+    length = ctypes.c_int(count)
+
+    def snapshot():
+        status = read(ids, pointers, length)
+        if status:
+            raise UcError(status)
+        return tuple(values[:])
+
+    if snapshot() != cpu.reg_read_batch(registers):
+        raise AssertionError('Unicorn GPR batch layout differs')
+    return snapshot
+
+
 def main():
     import argparse,hashlib,json,struct
     from copy import deepcopy
@@ -139,7 +174,7 @@ def main():
     assert all(layout['DATA']['_'+n]==address for n,(address,_) in FIELDS.items())
     assert all(layout['DATA']['_'+n]==address for n,address in KEY_FIELDS.items())
     old,new=decode(original),decode(private)
-    expected=((0x381,0x3b4,0x244),(0x8f2,0x901,0x956),(0x901,0x922,0x965),(0x924,0x937,0x98b),
+    expected_ranges=((0x381,0x3b4,0x244),(0x8f2,0x901,0x956),(0x901,0x922,0x965),(0x924,0x937,0x98b),
               (0x937,0x9b3,0x99e),(0x9fc,0xa2b,0xa63),(0xa2b,0xa45,0xa94),
               (0xa45,0xa47,0xa92),(0xa47,0xa4c,0xaae),(0xaa8,0xae3,0xb11),
               (0xb2a,0xb4e,0xb95),(0xb4e,0xb62,0xbb9),(0xb64,0xb71,0xbcd),
@@ -153,7 +188,7 @@ def main():
             assert off not in mapping and old[off].size==new[source].size==size,'action instruction map'
             mapping[off]=source;owned.extend(range(off,off+size));source_bytes.extend(range(source,source+size))
             assert all(new[source].reg_name(op.mem.base)!='esp' and new[source].reg_name(op.mem.index)!='esp' for op in new[source].operands if op.type==CS_OP_MEM),'action private stack operand'
-        assert owned==[i for lo,hi,_ in expected for i in range(lo,hi)],'action complete partition'
+        assert owned==[i for lo,hi,_ in expected_ranges for i in range(lo,hi)],'action complete partition'
         assert len(set(source_bytes))==len(source_bytes)==565
         records={int(k):value for k,value in candidate['branches'].items()}
         entries={source:off for off,source in mapping.items()};entries.update({0x277:0x3b4,0xb70:0xb06,0xc47:0xbde})
@@ -175,7 +210,7 @@ def main():
             assert code==ref.bytes,'action selected instruction differs'
         assert calls==[CALL]
         phases=candidate['phases']
-        assert [(p['address']-BASE,p['address']-BASE+p['end']-p['begin'],p['begin']) for p in phases]==list(expected),'action private operation provenance'
+        assert [(p['address']-BASE,p['address']-BASE+p['end']-p['begin'],p['begin']) for p in phases]==list(expected_ranges),'action private operation provenance'
         phase_map={}
         for p in phases:
             assert p['public']==public
@@ -208,13 +243,31 @@ def main():
             if bit in (10,11):value=int(value==1)
             result=(result|(value<<bit))&0xffff
         return result
+
+    def initial_spans(initial):
+        runs = []
+        for address in sorted(initial):
+            if not runs or address != runs[-1][0] + len(runs[-1][1]):
+                runs.append((address, bytearray()))
+            runs[-1][1].append(initial[address])
+        return tuple((address, bytes(content)) for address, content in runs)
+
     class Replay:
         def __init__(self,code):
             self.cpu=Uc(UC_ARCH_X86,UC_MODE_32);self.cpu.mem_map(0,0x410000)
             self.cpu.mem_write(DATA,b'\xa5'*0x28a300);self.cpu.mem_write(BASE,code);self.cpu.mem_write(CALL,b'\xc3');self.previous=set()
-            self.cpu.hook_add(UC_HOOK_CODE,self.on_pc);self.cpu.hook_add(UC_HOOK_MEM_READ,self.on_read);self.cpu.hook_add(UC_HOOK_MEM_WRITE,self.on_write)
+            from differential import execution_guard_ranges
+            self.read_registers = prepare_snapshots(self.cpu)
+            watched = boundaries | {FIFO, CALL} | {BASE + n for n in
+                       (0x922, 0x9b3, 0x9fc, 0xa4c, 0xaa8, 0xb64, 0xc13)}
+            for lo, hi in execution_guard_ranges([(BEGIN, END)], watched):
+                self.cpu.hook_add(UC_HOOK_CODE, self.on_pc, begin=lo, end=hi)
+            for lo, hi in [(STACK, STACK + 27)] + [(DATA + FIELDS[n][0], DATA + FIELDS[n][0])
+                                                 for n in ('key_fifo_read', 'key_fifo_write')]:
+                self.cpu.hook_add(UC_HOOK_MEM_READ, self.on_read, begin=lo, end=hi)
+            self.cpu.hook_add(UC_HOOK_MEM_WRITE, self.on_write)
         def snapshot(self):
-            values=self.cpu.reg_read_batch([reg[n] for n in (*general,'esp','eflags')])
+            values = self.read_registers()
             return tuple(values[:-1])+(values[-1]&0x8c5,)
         def on_write(self,cpu,access,address,size,value,user):
             if address==STACK-4:assert size==4;self.call_returns.append(value);return
@@ -248,14 +301,13 @@ def main():
                 assert cpu.reg_read(reg['ebp'])==self.saved['ebp'] and cpu.reg_read(reg['esp'])==STACK+4,'borrowed five-word frame'
                 self.contracts.add('return_frame')
             if pc==FIFO and self.steps==64:self.cycle=True;cpu.emu_stop()
-        def run(self,case,poison=0,verify_reads=True,oracle=None):
-            self.case=case;self.poison=poison;cpu=self.cpu;initial=Memory(case).initial
+        def run(self,case,poison=0,verify_reads=True,oracle=None,initial=None):
+            if initial is None:
+                initial = initial_spans(Memory(case).initial)
+            self.case=case;self.poison=poison;cpu=self.cpu
             for address,size in self.previous:cpu.mem_write(address,b'\xa5'*size)
-            runs=[]
-            for address in sorted(initial):
-                if not runs or address!=runs[-1][0]+len(runs[-1][1]):runs.append((address,bytearray()))
-                runs[-1][1].append(initial[address])
-            for address,content in runs:cpu.mem_write(DATA+address,bytes(content))
+            for address, content in initial:
+                cpu.mem_write(DATA + address, content)
             for i,n in enumerate(general):cpu.reg_write(reg[n],(0x81a3b5c7+i)^poison)
             self.saved={n:(0xc0111111+i*0x111111)^poison for i,n in enumerate(saved_names)}
             frame=b''.join(struct.pack('<I',v) for v in self.saved.values())+struct.pack('<I',STOP)
@@ -271,16 +323,22 @@ def main():
             assert self.call_returns==([0x2e0f8] if self.calls else [])
             if not self.cycle:assert all(cpu.reg_read(reg[n])==value for n,value in self.saved.items()),'saved register frame'
             assert cpu.mem_read(STACK,28)==frame and cpu.mem_read(STACK-64,60)==b'\x5a'*60 and cpu.mem_read(STACK+28,36)==b'\x5a'*36,'protected caller frame'
-            for address,size,_ in self.writes:assert bytes(cpu.mem_read(address,size))==bytes(expected_model.bytes.get(address-DATA+i,0xa5) for i in range(size)),'tail final DATA'
+            # The ordered trace above checks every store. Read each final range once.
+            self.previous = {(address, size) for address, size, _ in self.writes}
+            for address, size in self.previous:
+                expected = bytes(expected_model.bytes.get(address-DATA+i,0xa5) for i in range(size))
+                assert bytes(cpu.mem_read(address,size)) == expected, 'tail final DATA'
             assert bytes(cpu.mem_read(DATA+KEYS,256))==bytes(expected_model.bytes[KEYS+i] for i in range(256)),'tail complete key array'
-            self.previous={(address,size) for address,size,_ in self.writes}
             return tuple(self.writes),tuple(self.calls),tuple(self.reads),tuple(self.boundaries),self.snapshot(),self.cycle
     orig=Replay(relocated(original,sites));production=Replay(relocated(placed,sites));all_cases=list(cases())
     contracts=set();cycles=0
     for case in all_cases:
         m=model(case)
+        initial = initial_spans(m.initial)
         for poison in (0,0xffffffff):
-            assert orig.run(case,poison,oracle=m)==production.run(case,poison,oracle=m),'tail original/placed state'
+            expected_replay = orig.run(case, poison, oracle=m, initial=initial)
+            actual = production.run(case, poison, oracle=m, initial=initial)
+            assert expected_replay == actual, 'tail original/placed state'
             contracts.update(production.contracts)
             read,write=case.state['key_fifo_read'],case.state['key_fifo_write']
             reachable=not case.state['input_mode'] or read==write or (write<64 and (read&1)==(write&1))

@@ -4,7 +4,7 @@ from hashlib import sha256
 import unittest
 from unittest.mock import patch
 from test_player_motion_sections import fixture as common_fixture
-import bind_held_buttons as fields
+import legacy_held_buttons as fields
 
 def fixture(**kwargs):
     mutation=kwargs.pop('mutate',None)

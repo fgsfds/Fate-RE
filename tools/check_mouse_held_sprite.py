@@ -8,15 +8,16 @@ from unicorn.x86_const import (UC_X86_REG_EAX, UC_X86_REG_EBP, UC_X86_REG_EBX,
                               UC_X86_REG_ECX, UC_X86_REG_EDI, UC_X86_REG_EDX,
                               UC_X86_REG_EIP, UC_X86_REG_ESI, UC_X86_REG_ESP)
 from check_start_hook import image
-from bind_mouse_held_sprite import DATA, FUNCTIONS
-import bind_mouse_held_sprite as held
-import bind_held_buttons as buttons
+from held_projection import CONTEXTS, DATA, ENTRY, FUNCTIONS, SIZE, SPANS
+from dataclasses import replace
+from check_encounter_actor import rewrite_fixup
+from check_ripple_stack import mutate_public_byte
 import verify_c_leaf
 from verify_c_leaf import TARGET_SHA256,bind_leaf_details,verify_leaf_relocations
 from le_fixups import read_le_fixups
 from hashlib import sha256
 import argparse
-ENTRY, SIZE, DATA_BIAS = 0x111a1,1159,0x80000
+DATA_BIAS = 0x80000
 DATA=dict(DATA)
 for _name in ('previous_x','previous_y','previous_z'):
     DATA['_'+_name]=DATA['_held_'+_name]
@@ -183,7 +184,7 @@ def oracle(case):
     return g, s, trace
 
 
-def replay(mem, code, sites, case):
+def replay(mem, code, sites, case, joins=None):
     g, s = setup(case)
     u = Uc(UC_ARCH_X86, UC_MODE_32)
     u.mem_map(0, len(mem))
@@ -237,10 +238,17 @@ def replay(mem, code, sites, case):
         if STACK - 80 <= addr and addr + size <= STACK:
             return
         assert allow.get(addr) == size, (case['name'], hex(addr), size)
-        writes.append((addr, size))
+        writes.append((addr, size, _value & ((1 << (size * 8)) - 1)))
 
     def hook(_uc, addr, _size, _data):
         nonlocal motion_calls
+        if joins is not None and addr - ENTRY in joins:
+            offset = addr - ENTRY
+            assert joins[offset] is None
+            sp = u.reg_read(UC_X86_REG_ESP)
+            assert FRAME - 12 <= sp <= FRAME
+            joins[offset] = (tuple(u.reg_read(r) for r in REGS), sp,
+                             bytes(u.mem_read(sp, FRAME + 8 - sp)))
         if addr not in TARGETS:
             return
         name = TARGETS[addr]
@@ -358,38 +366,107 @@ CASES = (
 )
 
 
-def main(exe,build):
-    if not __debug__:raise RuntimeError('Assertions must remain enabled')
-    reference=exe.read_bytes();assert sha256(reference).hexdigest()==TARGET_SHA256
-    memory=image(reference);orig=reference[ENTRY+0x25600:ENTRY+0x25600+SIZE]
-    blob=(build/'heldspr.obj').read_bytes();held.verify_context(blob)
-    pointers=read_le_fixups(reference)['pointers']
-    sites=dict(pointers.between(ENTRY,ENTRY+SIZE));assert len(sites)==97
-    original_le={str(site-ENTRY):int.from_bytes(orig[site-ENTRY:site-ENTRY+4],'little')+DATA_BIAS for site in sites}
-    candidate,refs=bind_leaf_details(blob,'update_mouse_held_sprite_',DATA,address=ENTRY,functions=FUNCTIONS)
-    candidate_le={str(site):target+DATA_BIAS for site,target in refs.items()}
-    placed=bytearray(orig);count=fields=0
-    for context,object_blob in ((held,blob),(buttons,(build/'heldbtn.obj').read_bytes())):
-      context.verify_context(object_blob)
-      for symbol,a,b,address in context.SECTIONS:
-        code,refs=context.bind_section(object_blob,symbol,address,{})
-        assert code==orig[address-ENTRY:address-ENTRY+len(code)]
-        verify_leaf_relocations(code,refs,pointers,address,code_bindings={})
-        placed[address-ENTRY:address-ENTRY+len(code)]=code
-        count+=len(code);fields+=len(refs)
-    assert (count,fields)==(455,40) and placed==orig
+def bind_contexts(build, pointers, orig):
+    blobs, contexts = {}, {}
+    for unit, (public, size, _, _) in CONTEXTS.items():
+        blob = blobs[unit] = (build / (unit + '.obj')).read_bytes()
+        body, refs = bind_leaf_details(blob, public, DATA, address=ENTRY, functions=FUNCTIONS)
+        records = verify_c_leaf.parsed_leaf_object(blob)[4]
+        assert len(body) == size and len(refs) == 97 and len(records) == 104
+        calls = [f.offset for f in records if f.relative]
+        assert len(calls) == 7 and all(body[at - 1] == 0xe8 for at in calls)
+        contexts[unit] = body, refs
+        # Re-encoding alone must succeed. Corruptions in unlinked regions
+        # must be rejected too, even for an otherwise exact selected slice.
+        same, found = rewrite_fixup(blob, lambda f: f.relative, lambda f: f)
+        assert found and bind_leaf_details(same, public, DATA, address=ENTRY,
+                                         functions=FUNCTIONS) == (body, refs)
+        for changed, found in (
+                (mutate_public_byte(blob, public, size - 1), True),
+                rewrite_fixup(blob, lambda f: f.relative, lambda f: replace(f, relative=False)),
+                rewrite_fixup(blob, lambda f: not f.relative, lambda f: replace(f, displacement=1))):
+            assert found
+            try:
+                bind_leaf_details(changed, public, DATA, address=ENTRY, functions=FUNCTIONS)
+            except ValueError as exc:
+                assert 'context digest' in str(exc) or 'context fixup records' in str(exc), exc
+            else:
+                raise AssertionError((unit, 'accepted altered context'))
+
+    placed, fields = bytearray(), {}
+    for name, unit, first, last, dest in SPANS:
+        address = ENTRY + dest
+        segment, refs = bind_leaf_details(blobs[unit], name, DATA, address=address, functions=FUNCTIONS)
+        body, all_refs = contexts[unit]
+        assert dest == len(placed) and segment == body[first:last]
+        assert refs == {at - first: v for at, v in all_refs.items() if first <= at < last}
+        verify_leaf_relocations(segment, refs, pointers, address, code_bindings={})
+        placed.extend(segment)
+        fields.update({at + dest: v for at, v in refs.items()})
+    assert placed == orig and len(fields) == 97
+    verify_leaf_relocations(placed, fields, pointers, ENTRY, code_bindings={})
+    contexts['placed'] = bytes(placed), fields
+    return contexts
+
+
+def expected_writes(unit, case, writes):
+    # Only the two straight-line projection ranges are taken from the
+    # alternate contexts. In the unused outer code of helddx, Watcom
+    # schedules independent writes differently on these paths. Pin those
+    # specific permutations. Placed code must preserve the original order.
+    result = list(writes)
+    if unit == 'helddx':
+        if case['name'] == 'spawn and drag after callback writes':
+            result.insert(1, result.pop(3))
+        elif case['name'] in ('release low words and start lockout', 'release callback updates the latch'):
+            result[2], result[4] = result[4], result[2]
+    return result
+
+
+def main(exe, build):
+    if not __debug__:
+        raise RuntimeError('Assertions must remain enabled')
+    reference = exe.read_bytes()
+    assert sha256(reference).hexdigest() == TARGET_SHA256
+    memory = image(reference)
+    orig = reference[ENTRY + 0x25600:ENTRY + 0x25600 + SIZE]
+    pointers = read_le_fixups(reference)['pointers']
+    sites = dict(pointers.between(ENTRY, ENTRY + SIZE))
+    assert len(sites) == 97
+    original_le = {j: int.from_bytes(orig[j:j + 4], 'little') + DATA_BIAS
+                   for j in (site - ENTRY for site in sites)}
+    contexts = bind_contexts(build, pointers, orig)
+    # Projection stack traffic, coordinates and the saved top-level
+    # arguments must agree at every selected entry and exit.
+    joins = {'heldspr': {0x1d8: 0x1d8, 0x222: 0x222},
+             'heldproj': {0x1d8: 0x1d8, 0x204: 0x204},
+             'helddx': {0x203: 0x204, 0x221: 0x222},
+             'placed': {k: k for k in (0x1d8, 0x204, 0x222)}}
+    active = 0
     for case in CASES:
-        wanted=oracle(case)
-        for code,sites in ((orig,original_le),(candidate,candidate_le),(bytes(placed),original_le)):
-            observed,_=replay(memory,code,sites,case)
-            assert observed==wanted,case['name']
-    release=next(case for case in CASES if case['name'].startswith('release low'))
-    changed=bytearray(orig);at=orig.index(bytes.fromhex('c1e204'),0x36e);changed[at+2]=3
-    observed,_=replay(memory,changed,original_le,release);assert observed!=oracle(release)
-    print('PASS:455 raw-branch-identical C bytes,40 DATA LE sites,four relative calls; '
-          'full1159-byte owner/97 LE targets; 18 scalar/original/private/placed callback cases,'
-          'actual RET/RET12/RET24,GPR/frame/stack guards and rejected release mutation; '
-          'engine callbacks modeled,unplaced private volatile-write trace not equivalent')
+        baseline = dict.fromkeys(joins['placed'])
+        expected, writes = replay(memory, orig, original_le, case, baseline)
+        assert expected == oracle(case), case['name']
+        assert all(baseline.values()) or not any(baseline.values())
+        active += int(all(baseline.values()))
+        for unit, (code, refs) in contexts.items():
+            state = dict.fromkeys(joins[unit])
+            observed, actual = replay(memory, code, {i: v + DATA_BIAS for i, v in refs.items()}, case, state)
+            assert observed == expected, (unit, case['name'])
+            assert actual == expected_writes(unit, case, writes), (unit, case['name'], 'write order')
+            assert state == {k: baseline[v] for k, v in joins[unit].items()}, (unit, case['name'], 'join')
+    assert 0 < active < len(CASES)
+    release = next(case for case in CASES if case['name'].startswith('release low'))
+    changed = bytearray(orig)
+    at = orig.index(bytes.fromhex('c1e204'), 0x36e)
+    changed[at + 2] = 3
+    observed, _ = replay(memory, changed, original_le, release)
+    assert observed != oracle(release)
+    print(f'PASS: {SIZE} C bytes, 97 DATA LE sites, seven calls, {len(CASES)} oracle cases, '
+          f'{active} projections, three complete compiler contexts and placed code, '
+          'GPR and live stack joins, ordered writes, modeled callbacks, RET/RET12/RET24 and negative controls')
+
+
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('exe',type=Path);parser.add_argument('build',type=Path)

@@ -2,7 +2,7 @@
 from functools import lru_cache
 from pathlib import Path
 import json
-MODEL=json.loads((Path(__file__).parent/'data/held-buttons.json').read_text(encoding='utf-8'))
+MODEL=json.loads((Path(__file__).parent/'fixtures/held-buttons.json').read_text(encoding='utf-8'))
 PUBLICS=tuple(row[2] for row in MODEL['publics'])
 SIZE=MODEL['size']
 OWNER_BOUNDS=(0x111a1,0x11628)

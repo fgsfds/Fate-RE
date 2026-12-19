@@ -7248,12 +7248,6 @@ def verify_compiler_groups(exe, directory, names=None):
     if selected('vwzfld'):
         from bind_render_world_z_field import verify_context
         verify_context((directory/'vwzfld.obj').read_bytes())
-    if selected('heldbtn'):
-        from bind_held_buttons import verify_context
-        verify_context((directory/'heldbtn.obj').read_bytes())
-    if selected('heldspr'):
-        from bind_mouse_held_sprite import verify_context
-        verify_context((directory/'heldspr.obj').read_bytes())
     if selected('rlfinish'):
         from bind_render_listener_finish import verify_context
         verify_context((directory/'rlfinish.obj').read_bytes())
@@ -7973,13 +7967,12 @@ OBJECT_NAMES.update({'tile_view_retained_prefix':'viewtile',
                      'tile_view_native_modes':'tvmodes',
                      'tile_view_retained_suffix':'viewtile'})
 
-from bind_held_buttons import SECTIONS as _held_button_sections
-OBJECT_NAMES.update({name:'heldbtn' for name,_,_,_ in _held_button_sections})
-from bind_mouse_held_sprite import SECTIONS as _held_sections
-OBJECT_NAMES.update({name:'heldspr' for name,_,_,_ in _held_sections})
-OBJECT_NAMES['held_sprite_retained_297'] = 'heldzrg'
-GROUPS['heldzrg'] = (47, ())
-COMPILER_GROUP_PUBLIC_LAYOUTS['heldzrg'] = (('held_sprite_zrange_index_', 0),)
+import held_projection as _held
+OBJECT_NAMES.update({name: unit for name, unit, _, _, _ in _held.SPANS})
+for _unit, (_public, _size, _, _) in _held.CONTEXTS.items():
+    GROUPS[_unit] = (_size, ())
+    COMPILER_GROUP_PUBLIC_LAYOUTS[_unit] = ((_public, 0),)
+
 OBJECT_NAMES['nextpage_clock_tail'] = 'nptail'
 GROUPS['nptail'] = (59, ())
 COMPILER_GROUP_PUBLIC_LAYOUTS['nptail'] = (('nextpage_clock_tail_', 0),)
@@ -8000,7 +7993,6 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['nprb'] = (
     ('nextpage_redblue_advance_', 19),
 )
 OBJECT_NAMES['initialize_video_mode_'] = 'vidscan'
-OBJECT_NAMES['held_sprite_snapshot_']='heldsnap'
 OBJECT_NAMES['load_numbered_board_'] = 'numboard'
 GROUPS['numboard'] = (935, ('load_numbered_board_',))
 # These standalone C checks retain their private RET. Neither adds CODE coverage.

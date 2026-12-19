@@ -216,7 +216,6 @@ def instructions(row, markers):
             'input_selection_strafe_left_guard_': (),
             'drawmasks_copybuf_count_setup_': (),
             'drawmasks_copybuf_source_setup_': (),
-            'held_sprite_entry_type_cursor_gate': (),
             'cga_two_bit_mask_rotate_': ((0, 7),),
             'graphics_reuse_94073_': (),
             'graphics_reuse_94e81_': (),

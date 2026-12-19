@@ -1,13 +1,16 @@
-/* Update the mouse-held sprite and the release input lockout. */
+/* Update the mouse-held sprite and the release input lockout.
+ * All three builds have the same C behavior. The verified CODE selections
+ * are in tools/held_projection.py. Only the four selected ranges enter the executable.
+ */
 typedef unsigned long Dword;
 typedef union {
     Dword value;
     unsigned short low_word;
 } Coordinate;
 
-#pragma pack(push, 1)
+#pragma pack(1)
 typedef struct { long x, y, z; } Position;
-#pragma pack(pop)
+#pragma pack()
 typedef struct {
     Coordinate x, y;
     Dword z;
@@ -38,7 +41,7 @@ extern short release_timer, advance_clock, player_sector, player_angle;
 extern unsigned short mouse_buttons;
 extern unsigned char cursor_mode;
 extern Dword player_x, player_y, player_z, held_previous_z;
-extern volatile Dword vertical_bias;
+extern Dword vertical_bias;
 extern Coordinate held_previous_x, held_previous_y;
 extern short tile_height[], sine_table[2048];
 extern Sprite sprite[4096];
@@ -60,20 +63,49 @@ extern int deletesprite(short);
 /* Watcom 10.5 narrows to the low bits and uses arithmetic signed right shift.
  * Unsigned long arithmetic preserves the executable's 32-bit wrapping.
  */
+extern int as_eax(int);
+#pragma aux as_eax = "" parm nomemory [eax] value [eax] modify exact nomemory [];
+extern int as_edx(int);
+#pragma aux as_edx = "" parm nomemory [edx] value [edx] modify exact nomemory [];
+extern Dword keep_ecx(Dword);
+#pragma aux keep_ecx = "" parm nomemory [ecx] value [ecx] modify exact nomemory [];
+extern Dword keep_ebx(Dword);
+#pragma aux keep_ebx = "" parm nomemory [ebx] value [ebx] modify exact nomemory [];
+extern Dword keep_edi(Dword);
+#pragma aux keep_edi = "" parm nomemory [edi] value [edi] modify exact nomemory [];
+
+/* The default build supplies the enclosing function and every branch.
+ * The two projection builds supply straight-line calculations in the
+ * same frame. The register bindings above emit no instructions. */
+#if defined(HELD_PROJECT) && defined(HELD_DELTA)
+#error Select one held-sprite projection at a time
+#elif defined(HELD_PROJECT)
+void held_projection_setup(void);
+#pragma aux held_projection_setup parm [] modify exact [eax];
+void held_projection_setup(void)
+#elif defined(HELD_DELTA)
+void held_projection_delta(void);
+#pragma aux held_projection_delta parm [] modify exact [eax];
+void held_projection_delta(void)
+#else
 void update_mouse_held_sprite(void);
 #pragma aux update_mouse_held_sprite parm [] modify exact [eax];
 void update_mouse_held_sprite(void)
+#endif
 {
     HeldSpriteFrame frame;
-    Sprite *held;
     short index;
-    unsigned angle;
-    Dword forward_cos, forward_sin, side, half_height;
-    Dword player_delta_z, next_z, current_z, vertical_target;
+    Dword move_x, move_y, half_height, next_z;
+#ifdef HELD_DELTA
+    Dword final_x, final_y;
+#else
+    int angle;
+    Dword forward, forward_cos, project_x, base_x;
+#endif
 
     if (held_sprite_type != 0 && cursor_mode == 0) {
-        if ((mouse_buttons & 1) != 0) {
-            if (holding_sprite < 1) {
+        if ((int)(short)(mouse_buttons & 1) != 0) {
+            if (as_eax(holding_sprite) < 1) {
                 short type;
 
                 mouse_side = 0;
@@ -87,81 +119,106 @@ void update_mouse_held_sprite(void)
                 frame.position.spawn.z = (long)player_z;
                 index = spawn_sprite_at_position(type, &frame.position.spawn, player_sector);
                 frame.position.motion.x = (Dword)sine_table[(player_angle + 512) & 2047] << 8;
-                held_sprite = (short)index;
+                held_sprite = index;
                 frame.position.motion.y = (Dword)sine_table[player_angle & 2047] << 8;
                 set_sprite_motion(index, (long)frame.position.motion.x, (long)frame.position.motion.y,
                                   0, 1024, 1024, 0);
             }
 
-            held = &sprite[held_sprite];
-            held_previous_x.value = held->x.value;
-            held_previous_z = held->z;
-            held_previous_y.value = held->y.value;
-            if ((mouse_buttons & 2) != 0)
+            held_previous_x.value = sprite[held_sprite].x.value;
+            held_previous_y.value = sprite[held_sprite].y.value;
+            held_previous_z = sprite[held_sprite].z;
+            if ((int)(short)(mouse_buttons & 2) != 0)
                 vertical_bias = (Dword)mouse_vertical << 5;
 
-            angle = (unsigned)player_angle;
-            forward_cos = (Dword)sine_table[(angle + 512) & 2047];
-            forward_sin = (Dword)sine_table[angle & 2047];
-            frame.position.motion.x = (forward_cos * (Dword)mouse_forward) << 1;
-            frame.position.motion.y = (forward_sin * (Dword)mouse_forward) << 1;
-            side = (Dword)mouse_side;
-            frame.position.motion.x -= ((Dword)sine_table[(angle + 1024) & 2047] * side) << 1;
-            frame.position.motion.y -= (forward_cos * side) << 1;
+            /* Between the two motion calls, the spawn position doubles as
+             * the fixed-point movement vector. Both forms compute the
+             * projected displacement before scaling it for the engine. */
+#ifdef HELD_DELTA
+            frame.position.motion.x = ((Dword)sine_table[(player_angle + 512) & 2047] *
+                                       (Dword)mouse_forward) << 1;
+            frame.position.motion.y = ((Dword)sine_table[player_angle & 2047] *
+                                       (Dword)mouse_forward) << 1;
+            move_x = ((Dword)sine_table[(player_angle + 1024) & 2047] *
+                      (Dword)mouse_side) << 1;
+            move_y = ((Dword)sine_table[(player_angle + 512) & 2047] *
+                      (Dword)mouse_side) << 1;
+            frame.position.motion.x -= move_x;
+            frame.position.motion.y -= move_y;
+            move_x = (long)frame.position.motion.x >> 14;
+            move_y = (long)frame.position.motion.y >> 14;
+            final_x = (player_x + move_x) - sprite[held_sprite].x.value;
+            final_y = (player_y + move_y) - sprite[held_sprite].y.value;
+            set_sprite_motion(held_sprite,
+                (long)(final_x << 13),
+                (long)(final_y << 13),
+                0, 1024, 1024, 0);
+#else
+            angle = as_edx(player_angle);
+            forward_cos = keep_ecx((Dword)sine_table[(angle + 512) & 2047]);
+            forward = (Dword)as_eax(mouse_forward);
+            frame.position.motion.x = (forward_cos * forward) << 1;
+            frame.position.motion.y = ((Dword)sine_table[player_angle & 2047] * forward) << 1;
+            frame.position.motion.x -= ((Dword)sine_table[(angle + 1024) & 2047] *
+                                        (Dword)mouse_side) << 1;
+            frame.position.motion.y -= (forward_cos * (Dword)mouse_side) << 1;
 
-            index = held_sprite;
-            held = &sprite[index];
-            frame.position.motion.x = player_x + ((long)frame.position.motion.x >> 14);
-            frame.position.motion.y = player_y + ((long)frame.position.motion.y >> 14);
-            set_sprite_motion(index, (long)((frame.position.motion.x - held->x.value) << 13),
-                              (long)((frame.position.motion.y - held->y.value) << 13),
-                              0, 1024, 1024, 0);
+            project_x = player_x;
+            move_x = (long)frame.position.motion.x >> 14;
+            move_y = (long)frame.position.motion.y >> 14;
+            base_x = sprite[held_sprite].x.value;
+            set_sprite_motion(held_sprite,
+                (long)(keep_ecx(project_x + move_x - base_x) << 13),
+#ifdef HELD_PROJECT
+                (long)((player_y + move_y - sprite[held_sprite].y.value) << 13),
+#else
+                (long)((keep_ebx(player_y + move_y) -
+                        keep_edi(sprite[held_sprite].y.value)) << 13),
+#endif
+                0, 1024, 1024, 0);
+#endif
 
-            held = &sprite[held_sprite];
-            half_height = 0;
-            if ((held->cstat & 0x80) != 0)
-                half_height = ((Dword)tile_height[held->tile] * held->yrepeat) << 1;
+            if ((int)(short)(sprite[held_sprite].cstat & 0x80) != 0)
+                half_height = ((Dword)tile_height[sprite[held_sprite].tile] *
+                               sprite[held_sprite].yrepeat) << 1;
+            else
+                half_height = 0;
 
-            get_z_range((long)held->x.value, (long)held->y.value, (long)held->z, held->sector,
+            get_z_range((long)sprite[held_sprite].x.value, (long)sprite[held_sprite].y.value,
+                        (long)sprite[held_sprite].z, sprite[held_sprite].sector,
                         &frame.ceiling_z, &frame.ceiling_hit, &frame.floor_z,
                         &frame.floor_hit, 128, 0);
 
-            held = &sprite[held_sprite];
-            current_z = held->z;
-            player_delta_z = player_z - current_z;
-            vertical_target = vertical_bias + player_delta_z;
-            next_z = current_z + ((long)vertical_target >> 4);
+            next_z = sprite[held_sprite].z +
+                     ((long)(player_z - sprite[held_sprite].z + vertical_bias) >> 4);
+            /* The original stores the signed difference before its
+             * negation on both clamps. The replay checks both writes. */
             if ((long)(next_z + half_height) > frame.floor_z) {
-                vertical_bias = player_delta_z;
-                vertical_bias = 0UL - player_delta_z;
-                held->z = (Dword)frame.floor_z - half_height;
+                vertical_bias = player_z - sprite[held_sprite].z;
+                vertical_bias = 0UL - (player_z - sprite[held_sprite].z);
+                sprite[held_sprite].z = (Dword)frame.floor_z - half_height;
             }
             if ((long)(next_z - half_height) < frame.ceiling_z) {
-                held = &sprite[held_sprite];
-                player_delta_z = player_z - held->z;
-                vertical_bias = player_delta_z;
-                held->z = (Dword)frame.ceiling_z + half_height;
-                vertical_bias = 0UL - player_delta_z;
+                vertical_bias = player_z - sprite[held_sprite].z;
+                vertical_bias = 0UL - (player_z - sprite[held_sprite].z);
+                sprite[held_sprite].z = (Dword)frame.ceiling_z + half_height;
             }
-            held = &sprite[held_sprite];
-            current_z = held->z;
-            vertical_target = player_z - current_z + vertical_bias;
-            held->z = current_z + ((long)vertical_target >> 2);
+            sprite[held_sprite].z +=
+                (long)(player_z - sprite[held_sprite].z + vertical_bias) >> 2;
         } else {
-            index = held_sprite;
-            held = &sprite[index];
             held_sprite_type = 0;
-            held->xvel = (unsigned short)(((Dword)held->x.low_word - held_previous_x.low_word) << 4);
-            held->yvel = (unsigned short)(((Dword)held->y.low_word - held_previous_y.low_word) << 4);
-            held->zvel = -220;
             holding_sprite = 0;
-            add_listed_sprite(index);
+            sprite[held_sprite].xvel =
+                (unsigned short)(((Dword)sprite[held_sprite].x.low_word - held_previous_x.low_word) << 4);
+            sprite[held_sprite].yvel =
+                (unsigned short)(((Dword)sprite[held_sprite].y.low_word - held_previous_y.low_word) << 4);
+            sprite[held_sprite].zvel = -220;
+            add_listed_sprite(held_sprite);
         }
     } else if (holding_sprite != 0 && held_sprite_type != 0) {
-        index = held_sprite;
         holding_sprite = 0;
-        if (index >= 0) {
-            deletesprite(index);
+        if (held_sprite >= 0) {
+            deletesprite(held_sprite);
             held_sprite = -1;
         }
     }
@@ -171,7 +228,7 @@ void update_mouse_held_sprite(void)
     if (release_timer > 0) {
         if (advance_clock != 0)
             ++release_timer;
-        if (release_timer >= 8) {
+        if (as_eax(release_timer) >= 8) {
             mouse_motion_disabled = 0;
             release_timer = 0;
         }

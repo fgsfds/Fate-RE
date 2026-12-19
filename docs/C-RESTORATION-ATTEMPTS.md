@@ -641,9 +641,11 @@ before repeating a matrix.
   They recovered no complete new branch span. Keep the existing C/assembly split
   unless a source form preserves the public extent and prior placements. Evidence:
   `work/actor-walk-candidates/sweep.json`.
-- **Mouse-held sprite:** AX centered-flag read destroys index product; byte
-  offset adds base/EAX saves. Keep index for DX mask; drag/Z clamps add extra
-  volatile writes. `work/held-sprite-next/abi-repair/REPORT.md`.
+- The [mouse-held sprite update](../src/fate/mouse_held_sprite.c) now keeps
+  the index in EAX during the DX mask. Compiling two alternate projection
+  expressions supplies both missing straight-line ranges. Check the live
+  registers and stack arguments before moving either join. The earlier
+  [C probes](../experiments/held-sprite/) remain available for comparison.
 
 ## Menus and gameplay rendering
 

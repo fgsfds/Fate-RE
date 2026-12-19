@@ -961,15 +961,13 @@ fate/numbered_board_loader numboard
 fate/numbered_tag_append ntagadd
 
 fate/mouse_held_sprite heldspr
-fate/mouse_held_sprite_zrange heldzrg /4r /s /or /bt=dos
+fate/mouse_held_sprite heldproj /4r /s /or /bt=dos /dHELD_PROJECT
+fate/mouse_held_sprite helddx /4r /s /or /bt=dos /dHELD_DELTA
 engine/nextpage_clock_tail nptail /4r /s /or /bt=dos
 engine/nextpage_frame_tail nptfrm /4r /s /or /bt=dos
 engine/nextpage_redblue_slice nprb /4r /s /or /bt=dos
 engine/presentation_span_extent presext /4r /s /or /bt=dos
 engine/initialize_video_scanline vidscan /4r /s /or /bt=dos
-fate/held_sprite_snapshot heldsnap
-
-fate/held_buttons heldbtn
 
 fate/apply_video_mode applyvid /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
 fate/board_actor_configuration acttail /4r /s /or /bt=dos /dACTOR_EAX_CONTEXT=1 /dACTOR_TILE_TAIL_CONTEXT=1

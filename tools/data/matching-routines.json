@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 15328,
-  "unique_code_bytes": 368211,
-  "le_pointers": 21201,
+  "routines": 15308,
+  "unique_code_bytes": 368856,
+  "le_pointers": 21249,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -691,244 +691,44 @@
       "le_pointers": 21
     },
     {
-      "symbol": "held_sprite_entry",
+      "symbol": "held_sprite_prepare",
       "object": "heldspr.obj",
-      "object_sha256": "b0ae82806893663544859624328e7b9a58acfa206091408e687f7cef3dd9665b",
-      "sha256": "06321ea7a2c0eeb96a439f3c4ea2d22721079db85f9e95dde7d492e5b7bc2d8d",
+      "object_sha256": "7b7185e303342a479725caebc8e866e2f7b3b1caa6d0ebd3626a33b6e3e8e759",
+      "sha256": "bc4ef900bd4b14917a4a397a352263952bc94a70d9b0033271ef35bb87d198e9",
       "raw_offset": "0x367a1",
       "loaded_address": "0x111a1",
-      "bytes": 17,
-      "le_pointers": 1
+      "bytes": 472,
+      "le_pointers": 38
     },
     {
-      "symbol": "held_sprite_cursor",
-      "object": "heldspr.obj",
-      "object_sha256": "b0ae82806893663544859624328e7b9a58acfa206091408e687f7cef3dd9665b",
-      "sha256": "410db5d0c408441212ceeb8a52367d5bcef85c7d7cf9df517a0bfee1cdac5d76",
-      "raw_offset": "0x367b8",
-      "loaded_address": "0x111b8",
-      "bytes": 7,
-      "le_pointers": 1
-    },
-    {
-      "symbol": "held_left_button_value",
-      "object": "heldbtn.obj",
-      "object_sha256": "03f42cb1c3a2447727d630b36e8022f7ded21918881632a859b57a09189ac2cf",
-      "sha256": "6f25e1b0c0e46b91fdbcaeb8439118523f098b9ee68cc8cf4c5ff799446505be",
-      "raw_offset": "0x367c5",
-      "loaded_address": "0x111c5",
-      "bytes": 11,
-      "le_pointers": 1
-    },
-    {
-      "symbol": "held_sprite_entry_type_cursor_gate",
-      "object": "heldspr.obj",
-      "object_sha256": "2d3829dcdee634e7ec5ee708e2ad7ea19dda7d3e4c0677a1d71b8c5679230b74",
-      "sha256": "03dcf3c9451aecc602a8ed24ee4763c37cce0bff16eb73994d79e1c510dbafdf",
-      "raw_offset": "0x367e2",
-      "loaded_address": "0x111e2",
-      "bytes": 11,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "held_sprite_type_load",
-      "object": "heldspr.obj",
-      "object_sha256": "2d3829dcdee634e7ec5ee708e2ad7ea19dda7d3e4c0677a1d71b8c5679230b74",
-      "sha256": "77ade082419b7ebc97d1e858e25c578232b0e9c33834a3f72a5f20c9f52eea63",
-      "raw_offset": "0x367ed",
-      "loaded_address": "0x111ed",
-      "bytes": 7,
-      "le_pointers": 1
-    },
-    {
-      "symbol": "held_sprite_holding_load",
-      "object": "heldspr.obj",
-      "object_sha256": "2d3829dcdee634e7ec5ee708e2ad7ea19dda7d3e4c0677a1d71b8c5679230b74",
-      "sha256": "ba30a721c54515376ad0bdd3fae5032f8876051ea7ad0448a35667b20543f271",
-      "raw_offset": "0x367f4",
-      "loaded_address": "0x111f4",
-      "bytes": 7,
-      "le_pointers": 1
-    },
-    {
-      "symbol": "held_sprite_mouse_reset",
-      "object": "heldspr.obj",
-      "object_sha256": "b0ae82806893663544859624328e7b9a58acfa206091408e687f7cef3dd9665b",
-      "sha256": "cc70e2c95ad7d61222c0fe600c38a48e17bf881b9e9dff911296c0671afc7b4d",
-      "raw_offset": "0x367fb",
-      "loaded_address": "0x111fb",
-      "bytes": 25,
-      "le_pointers": 3
-    },
-    {
-      "symbol": "held_sprite_spawn_motion",
-      "object": "heldspr.obj",
-      "object_sha256": "b0ae82806893663544859624328e7b9a58acfa206091408e687f7cef3dd9665b",
-      "sha256": "82d6af80f86bb3fe4f7b18b4538f1c5cff6aa3abbb69cb494c0cb16ee7f9c143",
-      "raw_offset": "0x3681b",
-      "loaded_address": "0x1121b",
-      "bytes": 150,
-      "le_pointers": 10
-    },
-    {
-      "symbol": "held_sprite_index_112b1",
-      "object": "heldbtn.obj",
-      "object_sha256": "03f42cb1c3a2447727d630b36e8022f7ded21918881632a859b57a09189ac2cf",
-      "sha256": "1a02a1fbc837375e2212744b35178bdcecd41da06c1b1cfd696f53724c830886",
-      "raw_offset": "0x368b1",
-      "loaded_address": "0x112b1",
-      "bytes": 10,
-      "le_pointers": 1
-    },
-    {
-      "symbol": "held_sprite_snapshot_",
-      "object": "heldsnap.obj",
-      "object_sha256": "4e7b4a51751a4d3d69c6e1123574539fe5dc337b7f1589f2f0e36b9b4a4894eb",
-      "sha256": "21a4c581769c88ad2a7277a648ef96102e316d8037824beceae3ef9e1073fd0e",
-      "raw_offset": "0x368bb",
-      "loaded_address": "0x112bb",
-      "bytes": 29,
-      "le_pointers": 5
-    },
-    {
-      "symbol": "held_right_button_value",
-      "object": "heldbtn.obj",
-      "object_sha256": "03f42cb1c3a2447727d630b36e8022f7ded21918881632a859b57a09189ac2cf",
-      "sha256": "147605bdc133757c086665ac02a8583540083845f4fa87fb91c2a2feb05330f2",
-      "raw_offset": "0x368d8",
-      "loaded_address": "0x112d8",
-      "bytes": 11,
-      "le_pointers": 1
-    },
-    {
-      "symbol": "held_sprite_vertical_input",
-      "object": "heldspr.obj",
-      "object_sha256": "b0ae82806893663544859624328e7b9a58acfa206091408e687f7cef3dd9665b",
-      "sha256": "decc210fd22680e9e7cdeeaad92ae5dbf90b8c17c16c349efda0acd4ec120a48",
-      "raw_offset": "0x368eb",
-      "loaded_address": "0x112eb",
-      "bytes": 17,
+      "symbol": "held_sprite_project",
+      "object": "heldproj.obj",
+      "object_sha256": "accaf8fe030b85a85dc310bdcb1d6209508e97769c2eb67baa3df663737e7f98",
+      "sha256": "f956329c50061f3826fe19c0c0fd6217111b2f465218e5d03ae724f2969ca975",
+      "raw_offset": "0x36979",
+      "loaded_address": "0x11379",
+      "bytes": 44,
       "le_pointers": 2
     },
     {
-      "symbol": "held_sprite_index_113d0",
-      "object": "heldbtn.obj",
-      "object_sha256": "03f42cb1c3a2447727d630b36e8022f7ded21918881632a859b57a09189ac2cf",
-      "sha256": "1a02a1fbc837375e2212744b35178bdcecd41da06c1b1cfd696f53724c830886",
-      "raw_offset": "0x369d0",
-      "loaded_address": "0x113d0",
-      "bytes": 10,
-      "le_pointers": 1
-    },
-    {
-      "symbol": "held_sprite_index_1142e",
-      "object": "heldbtn.obj",
-      "object_sha256": "03f42cb1c3a2447727d630b36e8022f7ded21918881632a859b57a09189ac2cf",
-      "sha256": "1a02a1fbc837375e2212744b35178bdcecd41da06c1b1cfd696f53724c830886",
-      "raw_offset": "0x36a2e",
-      "loaded_address": "0x1142e",
-      "bytes": 10,
-      "le_pointers": 1
-    },
-    {
-      "symbol": "held_sprite_retained_297",
-      "object": "heldzrg.obj",
-      "object_sha256": "6bd7a219efb38a56ae70bd98fa8245737b25780e1f71eac26e62bbb7ccb6ccc4",
-      "sha256": "5d79a82320a19c50f971798d12222e5c79e6f32ad7b127f23b0043c6a4b986c5",
-      "raw_offset": "0x36a38",
-      "loaded_address": "0x11438",
+      "symbol": "held_sprite_delta",
+      "object": "helddx.obj",
+      "object_sha256": "abffbda91c36ebfe6e334a9959a56560e336451eefd8ef3b9b2393ca305f7b01",
+      "sha256": "038e1f558a0d56a82fa221e7e1f400a5da02040915a4ea5e6263bd4178765e33",
+      "raw_offset": "0x369a5",
+      "loaded_address": "0x113a5",
       "bytes": 30,
-      "le_pointers": 4
-    },
-    {
-      "symbol": "held_sprite_index_11456",
-      "object": "heldbtn.obj",
-      "object_sha256": "03f42cb1c3a2447727d630b36e8022f7ded21918881632a859b57a09189ac2cf",
-      "sha256": "1a02a1fbc837375e2212744b35178bdcecd41da06c1b1cfd696f53724c830886",
-      "raw_offset": "0x36a56",
-      "loaded_address": "0x11456",
-      "bytes": 10,
-      "le_pointers": 1
-    },
-    {
-      "symbol": "held_sprite_index_114aa",
-      "object": "heldbtn.obj",
-      "object_sha256": "03f42cb1c3a2447727d630b36e8022f7ded21918881632a859b57a09189ac2cf",
-      "sha256": "1a02a1fbc837375e2212744b35178bdcecd41da06c1b1cfd696f53724c830886",
-      "raw_offset": "0x36aaa",
-      "loaded_address": "0x114aa",
-      "bytes": 10,
-      "le_pointers": 1
-    },
-    {
-      "symbol": "held_sprite_index_114de",
-      "object": "heldbtn.obj",
-      "object_sha256": "03f42cb1c3a2447727d630b36e8022f7ded21918881632a859b57a09189ac2cf",
-      "sha256": "1a02a1fbc837375e2212744b35178bdcecd41da06c1b1cfd696f53724c830886",
-      "raw_offset": "0x36ade",
-      "loaded_address": "0x114de",
-      "bytes": 10,
-      "le_pointers": 1
-    },
-    {
-      "symbol": "held_sprite_release_registration",
-      "object": "heldspr.obj",
-      "object_sha256": "b0ae82806893663544859624328e7b9a58acfa206091408e687f7cef3dd9665b",
-      "sha256": "ab1ccff7e7ee9f50a8b3bb6f6b38824c8a8978c4404fb83d38238be8cf251ecd",
-      "raw_offset": "0x36b66",
-      "loaded_address": "0x11566",
-      "bytes": 14,
-      "le_pointers": 1
-    },
-    {
-      "symbol": "held_sprite_cancel_predicates",
-      "object": "heldspr.obj",
-      "object_sha256": "b0ae82806893663544859624328e7b9a58acfa206091408e687f7cef3dd9665b",
-      "sha256": "d32f0cd36383e1ea0077f32072049413558c9e9cb103ce0757b54a871df38ab3",
-      "raw_offset": "0x36b74",
-      "loaded_address": "0x11574",
-      "bytes": 20,
       "le_pointers": 2
     },
     {
-      "symbol": "held_sprite_holding_store",
+      "symbol": "held_sprite_finish",
       "object": "heldspr.obj",
-      "object_sha256": "2d3829dcdee634e7ec5ee708e2ad7ea19dda7d3e4c0677a1d71b8c5679230b74",
-      "sha256": "5127d53b4ab394caf9ee0670e36475db3deedcc0356bea452af005599ff0a239",
-      "raw_offset": "0x36b91",
-      "loaded_address": "0x11591",
-      "bytes": 7,
-      "le_pointers": 1
-    },
-    {
-      "symbol": "held_sprite_lockout_arm",
-      "object": "heldspr.obj",
-      "object_sha256": "b0ae82806893663544859624328e7b9a58acfa206091408e687f7cef3dd9665b",
-      "sha256": "14f9e073c0816071db2de0e7c7b154bf4f2b232dcb14b7942e87d37e2a963c4d",
-      "raw_offset": "0x36bae",
-      "loaded_address": "0x115ae",
-      "bytes": 49,
-      "le_pointers": 5
-    },
-    {
-      "symbol": "held_sprite_timer_tick",
-      "object": "heldspr.obj",
-      "object_sha256": "b0ae82806893663544859624328e7b9a58acfa206091408e687f7cef3dd9665b",
-      "sha256": "477b39ae1522b97b7c81fe9ef18438df503bf914030dc533efa0d2a1d7f4659c",
-      "raw_offset": "0x36be1",
-      "loaded_address": "0x115e1",
-      "bytes": 19,
-      "le_pointers": 2
-    },
-    {
-      "symbol": "held_sprite_return_join",
-      "object": "heldspr.obj",
-      "object_sha256": "b0ae82806893663544859624328e7b9a58acfa206091408e687f7cef3dd9665b",
-      "sha256": "f3d6a61c4d870790afe6b96326318cebdc393d513539e4a2bceb21e70519203b",
-      "raw_offset": "0x36c10",
-      "loaded_address": "0x11610",
-      "bytes": 23,
-      "le_pointers": 2
+      "object_sha256": "7b7185e303342a479725caebc8e866e2f7b3b1caa6d0ebd3626a33b6e3e8e759",
+      "sha256": "dd4082e795e5e5772d27cc46bbc60b74c0f66bf6aa31c83ba14e6d15c70edfd8",
+      "raw_offset": "0x369c3",
+      "loaded_address": "0x113c3",
+      "bytes": 613,
+      "le_pointers": 55
     },
     {
       "symbol": "inventory_panel_11631_",

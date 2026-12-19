@@ -50,7 +50,7 @@ remain research questions. NASM 3.02 is a reconstruction tool.
 ## Reproduce the isolated link
 
 Use the repository Python 3.12 environment on Windows and matching-decomp
-2.5.16. Supply the DOS BINW WLINK.EXE from Watcom 10.5 with SHA-256
+2.5.16 or newer. Supply the DOS BINW WLINK.EXE from Watcom 10.5 with SHA-256
 `a0f1162b3e68a80bdee2cf6d10db9b33235fb1f074146e3d0a08f928f4a1685c`.
 The linker is external. Do not use the BINNT version. The tested Windows
 10.5 candidate exited with access violation 0xC0000005 before producing a map.

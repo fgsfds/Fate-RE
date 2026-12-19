@@ -466,9 +466,9 @@ check_sequence_start_phase {exe} {build} --moves {asm}/startseq.bin | startseq a
 
 check_numbered_board {exe} {build} | numboard ntagadd
 
-check_mouse_held_sprite {exe} {build} | heldspr heldbtn
+check_mouse_held_sprite {exe} {build} | heldspr heldproj helddx
 
-check_held_buttons {exe} {build} | heldbtn
+check_held_buttons {exe} {build} | heldspr
 
 check_apply_video {exe} {build} | applyvid
 check_prompt_video_mode {exe} {build} | vidprmpt prvset

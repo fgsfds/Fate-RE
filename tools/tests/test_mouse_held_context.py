@@ -5,7 +5,7 @@ import copy
 import unittest
 from unittest.mock import patch
 from test_player_motion_sections import fixture as common_fixture
-import bind_mouse_held_sprite as held
+import legacy_mouse_held_sprite as held
 
 def fixture(**kwargs):
     mutation=kwargs.pop('mutate',None)
