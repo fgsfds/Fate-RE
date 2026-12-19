@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "source_sha256": "573ed9adf0984696c6d0ff4c2a4a9b5e21f291997706b854e9bac26e7e020c3d",
-  "object_sha256": "2f722a7e45600a8a90b3ae9f0aa301c8dba5f044ae46c5652bb046a2428d975b",
+  "source_sha256": "caa6f2fb022eca6ea2c5249c2e03414fa21bd5ca4e037177cc5c4ee33c0747ed",
+  "object_sha256": "44a85734653133f8198f8e77b41751666b899d194ef6592b15e71de05e2ede15",
   "transfers": [
     {
       "symbol": "x87_top_merge_8d63a_",
@@ -2491,6 +2491,101 @@
         8
       ],
       "compiler_public_bytes": 9
+    },
+    {
+      "symbol": "x87_status_dx_8d645_",
+      "raw_offset": 579141,
+      "bytes": 5,
+      "compiler_bytes": 4,
+      "inline_bytes": 1,
+      "inline_offsets": [
+        [
+          0,
+          1
+        ]
+      ],
+      "compiler_public": "load_x87_status_dx_",
+      "compiler_slice": [
+        0,
+        5
+      ],
+      "compiler_public_bytes": 6
+    },
+    {
+      "symbol": "x87_status_dx_8f97d_",
+      "raw_offset": 588157,
+      "bytes": 5,
+      "compiler_bytes": 4,
+      "inline_bytes": 1,
+      "inline_offsets": [
+        [
+          0,
+          1
+        ]
+      ],
+      "compiler_public": "load_x87_status_dx_",
+      "compiler_slice": [
+        0,
+        5
+      ],
+      "compiler_public_bytes": 6
+    },
+    {
+      "symbol": "x87_status_dx_8e4a6_",
+      "raw_offset": 582822,
+      "bytes": 5,
+      "compiler_bytes": 4,
+      "inline_bytes": 1,
+      "inline_offsets": [
+        [
+          0,
+          1
+        ]
+      ],
+      "compiler_public": "load_x87_status_dx_",
+      "compiler_slice": [
+        0,
+        5
+      ],
+      "compiler_public_bytes": 6
+    },
+    {
+      "symbol": "x87_status_dx_8eab3_",
+      "raw_offset": 584371,
+      "bytes": 5,
+      "compiler_bytes": 4,
+      "inline_bytes": 1,
+      "inline_offsets": [
+        [
+          0,
+          1
+        ]
+      ],
+      "compiler_public": "load_x87_status_dx_",
+      "compiler_slice": [
+        0,
+        5
+      ],
+      "compiler_public_bytes": 6
+    },
+    {
+      "symbol": "x87_status_dx_8d5f3_",
+      "raw_offset": 579059,
+      "bytes": 5,
+      "compiler_bytes": 4,
+      "inline_bytes": 1,
+      "inline_offsets": [
+        [
+          0,
+          1
+        ]
+      ],
+      "compiler_public": "load_x87_status_dx_",
+      "compiler_slice": [
+        0,
+        5
+      ],
+      "compiler_public_bytes": 6
     }
   ]
 }

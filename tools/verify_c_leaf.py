@@ -36365,3 +36365,11 @@ for _public, _sites, _hash in FP_CONSTANT_PLACEMENTS:
         LEAVES[_symbol] = (_raw, 5)
         LEAF_CODE_SLICES[_symbol] = (_public, 0, 5, 6)
         FP_CONSTANT_SITES.append((_symbol, _raw))
+
+from x87_top_placements import STATUS_DX_OFFSETS
+LEAF_CONTEXT_SHA256['load_x87_status_dx_'] = '35c1b6fcd4335fb6abcae1b7586c036a862f0a52c7e3c59b26dd5b6010e1f367'
+LEAF_CONTEXT_FIXUPS['load_x87_status_dx_'] = {}
+for _raw in STATUS_DX_OFFSETS:
+    _symbol = f'x87_status_dx_{_raw:x}_'
+    LEAVES[_symbol] = (_raw, 5)
+    LEAF_CODE_SLICES[_symbol] = ('load_x87_status_dx_', 0, 5, 6)

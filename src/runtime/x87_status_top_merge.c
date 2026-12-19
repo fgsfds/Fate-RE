@@ -60,3 +60,12 @@ void load_x87_tag_empty(void)
     code_segment();
     word_in_bx(*(const unsigned short *)((const char *)x87_tag_empty + current_slot()));
 }
+
+/* Read the status word into the emulator's DX working register. */
+unsigned short load_x87_status_dx(void);
+#pragma aux load_x87_status_dx value [dx] modify exact [edx];
+unsigned short load_x87_status_dx(void)
+{
+    data_segment();
+    return current_frame()[2];
+}

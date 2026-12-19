@@ -147,3 +147,6 @@ EMPTY_TABLE_OFFSETS = (
     0x8e9a0,
     0x8ea06,
 )
+
+# Status-word loads into DX, with a DS prefix.
+STATUS_DX_OFFSETS = (0x8d645, 0x8f97d, 0x8e4a6, 0x8eab3, 0x8d5f3)
