@@ -4,10 +4,10 @@
   "report_sha256": "0c3e3bda5f3dd4e0c3e869565ab9adc277b9871277cecd40e2b5dbe38b10542d",
   "method": "Watcom 10.5 marker comparison with a distinct-end retry. Reviewed byte-identical transfers cover format conversion, rendering spans and DAC register setup. Unresolved routines remain unattributed.",
   "code_bytes": 414639,
-  "compiler_instructions": 339645,
+  "compiler_instructions": 339648,
   "compiler_tables_and_alignment": 2607,
-  "inline_assembly": 18637,
-  "standalone_assembly": 50170,
+  "inline_assembly": 18620,
+  "standalone_assembly": 50184,
   "unattributed": 3580,
   "measured_routines": 14656,
   "unresolved_routines": 92,
@@ -283,6 +283,11 @@
       "source": "src/runtime/graphics_planar_device.c",
       "evidence": "tools/data/watcom-planar-step-inline-transfer.json",
       "sha256": "ef3fb7d0fd0f6c2f0ffc54513774cb4c4318ad7d549f567e4ea0d31cf9f8a218"
+    },
+    {
+      "source": "src/runtime/graphics_planar_device.c",
+      "evidence": "tools/data/watcom-planar-up-inline-transfer.json",
+      "sha256": "99f862f3e6bd3de86738c6ca38be57df617d83a8448d75bbf2aecbdcfa77444e"
     }
   ],
   "standalone_transfers": [
@@ -844,7 +849,7 @@
     {
       "source": "src/runtime/graphics_planar_device.c",
       "evidence": "tools/data/watcom-planar-selector-transfer.json",
-      "sha256": "649c8ddd156f9ed2b6c30253e23d2ca5f552a825a86f5075c38a5bdd720c981b"
+      "sha256": "3f48e1429147de94a0e1937dda97ed9e0d6dd7c73c5c7b9932e7fdb1f5144c36"
     }
   ],
   "text_start_transfer_sha256": "3dc510d969ab9b6e9e4303a270862301002fa7dd39d5b6267b7cce1f2876978f",

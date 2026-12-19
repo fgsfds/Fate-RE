@@ -20,21 +20,27 @@ void step_planar_left(void)
 }
 
 /* Step the interleaved plane cursor. */
-extern void step_interleaved_up_body(void);
-#pragma aux step_interleaved_up_body = 0x10 0x66 0x81 0xc7 0x00 0x60 0x79 0x05 0x66 0x81 0xef 0xa6 0x7f 0x66 0x83 0xef 0x5a modify exact [eax];
-
-void step_interleaved_up(void);
-#pragma aux step_interleaved_up modify exact [eax];
-void step_interleaved_up(void)
-{
-    step_interleaved_up_body();
-}
-
 typedef union {
     unsigned whole;
     unsigned short word[2];
     short signed_word[2];
 } PlanarCursor;
+
+unsigned step_interleaved_up(unsigned);
+#pragma aux step_interleaved_up parm [edi] value [edi] modify exact [edi];
+unsigned step_interleaved_up(unsigned pixel)
+{
+    PlanarCursor cursor;
+    cursor.whole = pixel;
+    if ((short)(cursor.word[0] + 0x6000) < 0) {
+        cursor.word[0] += 0x6000;
+        cursor.word[0] -= 0x7fa6;
+    } else {
+        cursor.word[0] += 0x6000;
+    }
+    cursor.word[0] -= 0x5a;
+    return cursor.whole;
+}
 
 unsigned step_interleaved_down(unsigned);
 #pragma aux step_interleaved_down parm [edi] value [edi] modify exact [edi];

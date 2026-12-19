@@ -8564,6 +8564,13 @@ _split_assembly_c_slices('step_interleaved_down',
     tuple((raw - 0x9780a, raw - 0x9780a + hi - lo) for raw, lo, hi in PLANAR_STEP),
     'planar_step')
 
+NON_ROUTINE_UNITS.append(('step_interleaved_up_fragment_length', _planar_source,
+                          _planar_binary, 0x721f7, 1, {}))
+GROUP_SLICES['step_interleaved_up_fragment_length'] = (0xc1, 361)
+ROUTINES.append(('step_interleaved_up', _planar_source, _planar_binary, 0x721f8, 17, {}))
+GROUP_SLICES['step_interleaved_up'] = (0xc2, 361)
+_split_assembly_c_slices('step_interleaved_up', ((12, 16),), 'planar_step')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

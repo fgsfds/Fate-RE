@@ -668,7 +668,6 @@ OBJECT_NAMES['step_planar_left_'] = 'gfxplane'
 from planar_selector_placements import PLACEMENTS as PLANAR_SELECTORS
 OBJECT_NAMES.update({f'planar_selector_{raw:x}_': 'gfxplane' for raw, *_ in PLANAR_SELECTORS})
 OBJECT_NAMES['step_planar_right_'] = 'gfxplane'
-OBJECT_NAMES['step_interleaved_up_'] = 'gfxplane'
 OBJECT_NAMES['scan_two_planes_left_'] = 'planar2'
 OBJECT_NAMES['scan_two_planes_right_'] = 'planar2'
 OBJECT_NAMES['get_audio_data_selector_'] = 'audcmds'
@@ -8970,6 +8969,8 @@ OBJECT_NAMES.update(dict.fromkeys(('strcat_segment_enter_', 'strcat_segment_rest
 
 from planar_step_placements import PLACEMENTS as PLANAR_STEP
 OBJECT_NAMES.update({f'planar_step_down_{raw:x}_': 'gfxplane' for raw, *_ in PLANAR_STEP})
+
+OBJECT_NAMES['planar_step_up_tail_'] = 'gfxplane'
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
