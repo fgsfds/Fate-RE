@@ -502,9 +502,12 @@ before repeating a matrix.
   pointer sites. work/clip-graphics-line-c-probe/gfxclip.obj.
 - **`dispatch_device_line`:** the 182-byte draft first differs at +0x35; its first 52 bytes match. A `register int dx` retry still loads `[ebp-4]` into EAX instead of EDX. Keep the 129-byte tail in ASM; next test an addressable `dx` lifetime with the original 44-byte frame. `work/device-line-c-research/register-x-delta/comparison.json`.
 
-- **`drawmasks`:** whole sort changes entry jump +0x168 and EBP index +0x177.
-  Test the older 44-byte comparator's pointer/index lifetimes in the shared
-  frame and `transmaskvline2` return. `work/drawmasks-source/v041.dis`.
+- The [masked sprite sort](../src/engine/drawmasks_projection.c) matches
+  with the usual copy helper clobbers, a separate status subtraction
+  and a temporary EAX constraint on the second sprite index. The constraint
+  emits no code. The exit branches to the paired translucent column's
+  stack restore through an external OMF symbol. The original declaration
+  and compilation unit remain open.
 - **Plane panning/ceiling scan** (`ceilscan_begin_spans_`, `florscan_begin_spans_`):
   splitting hoists ceiling XOR before X shift,
   or MOV CL,BL before floor Y shifts; a C clear crosses its preceding store.

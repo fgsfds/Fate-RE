@@ -147,6 +147,32 @@ class Batches(unittest.TestCase):
         self.assertEqual([m.name for m in modules], ['inp100.obj'])
 
 
+class InterleavedObjects(unittest.TestCase):
+    def test_only_complete_gaps_between_fragments_of_one_binary(self):
+        def asm(i, name='first'):
+            return dict(raw_offset=hex(i), bytes=1, binary=name)
+        def span(i, size=1, obj='other.obj'):
+            return dict(symbol='at_' + str(i), raw_offset=hex(i), bytes=size, object=obj)
+        inventory = [span(0), span(2), span(3, 2), span(6), span(9, 3), span(11), span(13)]
+        # Ignore an unfilled gap, a crossing span, and a change of binary.
+        retained = [asm(8), asm(5), asm(1), asm(10), asm(12, 'second')]
+        units = [SimpleNamespace(name='other', source='engine/sort')]
+        result = restore.interleaved_objects(retained, inventory, units)
+        self.assertEqual((result['gaps'], result['spans'], result['bytes']), (1, 2, 3))
+        self.assertEqual(result['objects'], [
+            dict(object='other.obj', source='src/engine/sort.c', first_symbol='at_2',
+                 first_raw_offset='0x2', bytes=3, spans=2)])
+
+    def test_bounded_report_keeps_totals_and_orders_by_bytes(self):
+        retained = [dict(raw_offset=hex(i), bytes=1, binary='group') for i in (0, 12)]
+        compiled = [dict(symbol=str(i), raw_offset=hex(i), object=str(i) + '.obj',
+                         bytes=2 if i == 10 else 1) for i in range(1, 11)]
+        result = restore.interleaved_objects(retained, compiled, [])
+        self.assertEqual((result['bytes'], len(result['objects']), result['omitted_objects']), (11, 8, 2))
+        self.assertEqual(result['objects'][0]['object'], '10.obj')
+        self.assertIsNone(result['objects'][0]['source'])
+
+
 class Sweeps(unittest.TestCase):
     def setUp(self):
         temp = TemporaryDirectory()

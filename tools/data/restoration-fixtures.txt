@@ -47,6 +47,7 @@ check_transmaskwallscan {exe} {build}/transwal.obj | transwal
 check_initialize_video {exe} {build}/vidscan.obj | vidscan
 check_vesa_init {exe} {build}/vesainit.obj {asm}/initialize_vesa_mode.bin | vesainit vesaq ceilspr
 check_transcol {exe} {build}/transcol.obj {build}/presext.obj | transcol presext
+check_drawmasks {exe} {build} | drawproj transcol
 check_load_art {exe} {build}/loadart.obj | loadart
 check_pushmove {exe} {build}/pushmove.obj --setup-object {build}/pusetup.obj --frame-object {build}/puframe.obj | pushmove pusetup puframe
 check_spawn_search {exe} | spsearch

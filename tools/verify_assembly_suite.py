@@ -2909,26 +2909,6 @@ DRAWSPRITE_POINTERS = {
     0x2b47: 0x306a58, 0x2b4c: 0x306a50, 0x2b52: 0x306a80, 0x2b58: 0x306b08,
     0x2b64: 0x306a50, 0x2b6e: 0x306ac0,
 }
-DRAWMASKS_POINTERS = {
-    0x00b: 0x94004, 0x01e: 0x307e84, 0x031: 0x306ad0, 0x037: 0x2f10a0,
-    0x03f: 0x306ad4, 0x049: 0x2f10a4, 0x04f: 0x306ac8, 0x057: 0x306af8,
-    0x093: 0x306af8, 0x099: 0x306ac8, 0x0b0: 0x940b5, 0x0c5: 0x21c6e0,
-    0x0ce: 0x2f10ac, 0x0dd: 0x307e84, 0x0e8: 0x307e84, 0x0f4: 0x2f10a0,
-    0x101: 0x2f10a0, 0x115: 0x307e84, 0x11c: 0x21c6e0, 0x123: 0x21d6e0,
-    0x129: 0x21c6e0, 0x12f: 0x21d6e0, 0x13f: 0x21d6e0, 0x154: 0x307e84,
-    0x159: 0x2fc048, 0x187: 0x21d6e0, 0x18e: 0x21d6e0, 0x1a1: 0x2f10a0,
-    0x1a7: 0x2f10a0, 0x1dd: 0x306ad8, 0x238: 0x306ad8, 0x249: 0x306ad8,
-    0x2d0: 0x21c6e0, 0x2d7: 0x21c6e0, 0x2de: 0x21c6e0, 0x2e5: 0x21d6e0,
-    0x2ec: 0x21c6e0, 0x2f3: 0x21d6e0, 0x2fa: 0x21d6e0, 0x303: 0x21d6e0,
-    0x318: 0x307e84, 0x33f: 0x307e84, 0x34d: 0x30914c, 0x35b: 0x307e84,
-    0x36a: 0x21b6de, 0x372: 0x242160, 0x377: 0x2f10a0, 0x386: 0x307e84,
-    0x38f: 0x307e84, 0x3a0: 0x307e84, 0x3bc: 0x21c6e0, 0x3c8: 0x245160,
-    0x3d0: 0x243160, 0x3de: 0x2f10a0, 0x3e6: 0x242160, 0x40d: 0x2f10be,
-    0x439: 0x2f10be, 0x452: 0x2f10a0, 0x45f: 0x2f10a0, 0x477: 0x21c6e0,
-    0x47e: 0x21d6e0, 0x485: 0x21c6e0, 0x48c: 0x21d6e0, 0x49e: 0x307e84,
-    0x4b0: 0x307e84, 0x4b6: 0x30914c, 0x4bd: 0x30914c, 0x4ce: 0x307e84,
-    0x4da: 0x307e84, 0x4e8: 0x30914c, 0x4fe: 0x30914c,
-}
 SCREENCAPTURE_POINTERS = {
     0x011: 0x940d3, 0x036: 0x940d3, 0x05b: 0x940d3, 0x076: 0x940d3,
     0x0a9: 0x940ba, 0x0b8: 0x307e90, 0x0bf: 0x940dd, 0x0c4: 0x307e90,
@@ -4539,22 +4519,6 @@ ROUTINES = [
      {site - 0x3cc: target for site, target in SCREENCAPTURE_POINTERS.items() if 0x3cc <= site < 0x495}),
     ('capture_palette_flush', 'engine/screencapture.asm', 'screencapture.bin', 0x4c81e, 51,
      {site - 0x4b6: target for site, target in SCREENCAPTURE_POINTERS.items() if 0x4b6 <= site < 0x4e9}),
-    ('drawmasks_sort_and_draw', 'engine/drawmasks.asm', 'drawmasks.bin', 0x4cdf1, 0x12a,
-     {site - 0x167: target for site, target in DRAWMASKS_POINTERS.items()
-      if 0x167 <= site < 0x291}),
-    ('drawmasks_sort_and_draw_retained_12f', 'engine/drawmasks.asm', 'drawmasks.bin', 0x4cf20, 0x13, {}),
-    ('drawmasks_sort_and_draw_retained_14b', 'engine/drawmasks.asm', 'drawmasks.bin', 0x4cf3c, 0x80,
-     {site - 0x2b2: target for site, target in DRAWMASKS_POINTERS.items()
-      if 0x2b2 <= site < 0x332}),
-    ('drawmasks_sort_and_draw_retained_332', 'engine/drawmasks.asm', 'drawmasks.bin', 0x4cfed, 0x5d,
-     {site - 0x363: target for site, target in DRAWMASKS_POINTERS.items()
-      if 0x363 <= site < 0x3c0}),
-    ('drawmasks_sort_and_draw_retained_3d6', 'engine/drawmasks.asm', 'drawmasks.bin', 0x4d060, 0xbe,
-     {site - 0x3d6: target for site, target in DRAWMASKS_POINTERS.items()
-      if 0x3d6 <= site < 0x494}),
-    ('drawmasks_sort_and_draw_retained_365', 'engine/drawmasks.asm', 'drawmasks.bin', 0x4d156, 0x3d,
-     {site - 0x4cc: target for site, target in DRAWMASKS_POINTERS.items()
-      if 0x4cc <= site < 0x509}),
     *((name, 'engine/drawsprite.asm', 'drawsprite.bin', address, size,
        {site + 0x4d6ca - address: target for site, target in DRAWSPRITE_POINTERS.items()
         if address <= site + 0x4d6ca < address + size})
@@ -5859,16 +5823,6 @@ DATA_POINTER_SITES = {
                       'capture_pixels_asm_4c576': tuple(site - 0x20e for site in SCREENCAPTURE_POINTERS if 0x20e <= site < 0x3c2),
                       'capture_pixels_tail': tuple(site - 0x3cc for site in SCREENCAPTURE_POINTERS if 0x3cc <= site < 0x495),
                       'capture_palette_flush': tuple(site - 0x4b6 for site in SCREENCAPTURE_POINTERS if 0x4b6 <= site < 0x4e9),
-                      'drawmasks_sort_and_draw': tuple(site - 0x167 for site in DRAWMASKS_POINTERS
-                                                       if 0x167 <= site < 0x291),
-                      'drawmasks_sort_and_draw_retained_14b': tuple(site - 0x2b2 for site in DRAWMASKS_POINTERS
-                                                                    if 0x2b2 <= site < 0x332),
-                      'drawmasks_sort_and_draw_retained_332': tuple(site - 0x363 for site in DRAWMASKS_POINTERS
-                                                                    if 0x363 <= site < 0x3c0),
-                      'drawmasks_sort_and_draw_retained_3d6': tuple(site - 0x3d6 for site in DRAWMASKS_POINTERS
-                                                                    if 0x3d6 <= site < 0x494),
-                      'drawmasks_sort_and_draw_retained_365': tuple(site - 0x4cc for site in DRAWMASKS_POINTERS
-                                                                    if 0x4cc <= site < 0x509),
                       **{name: tuple(site + 0x4d6ca - address for site in DRAWSPRITE_POINTERS
                                      if address <= site + 0x4d6ca < address + size)
                          for name, address, size in DRAWSPRITE_PARTS},
@@ -6022,12 +5976,6 @@ def verify(exe, directory, c_inventory):
 
 
 # Retain only uncovered original spawn instructions and the two literal arrays.
-GROUP_SLICES['drawmasks_sort_and_draw'] = (0, 930)
-GROUP_SLICES['drawmasks_sort_and_draw_retained_12f'] = (0x12f, 930)
-GROUP_SLICES['drawmasks_sort_and_draw_retained_14b'] = (0x14b, 930)
-GROUP_SLICES['drawmasks_sort_and_draw_retained_332'] = (0x1fc, 930)
-GROUP_SLICES['drawmasks_sort_and_draw_retained_3d6'] = (0x26f, 930)
-GROUP_SLICES['drawmasks_sort_and_draw_retained_365'] = (0x365, 930)
 _spawn_layout = json.loads((Path(__file__).parent/'data/encounter-spawn-layout.json').read_text(encoding='utf-8'))
 _old_spawn = {'encounter_spawn_prefix', 'encounter_save_ebp', 'encounter_restore_ebp'}
 ROUTINES[:] = [r for r in ROUTINES if r[0] not in _old_spawn]

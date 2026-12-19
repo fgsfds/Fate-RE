@@ -4845,27 +4845,12 @@ LEAF_CODE_SLICES.update({
     'encounter_restore_return_': ('encounter_exit_context_', 1219, 1225, 1225),
 })
 
-LEAVES['drawmasks_projection_'] = (0x7228a, 0x167)
-LEAF_CODE_SLICES['drawmasks_projection_'] = ('drawmasks_', 0, 0x167, 1259)
-LEAVES['drawmasks_copybuf_count_setup_'] = (0x7251b, 5)
-LEAF_CODE_SLICES['drawmasks_copybuf_count_setup_'] = ('drawmasks_', 0x283, 0x288, 1259)
-LEAVES['drawmasks_copybuf_source_setup_'] = (0x72533, 9)
-LEAF_CODE_SLICES['drawmasks_copybuf_source_setup_'] = ('drawmasks_', 0x29b, 0x2a4, 1259)
-LEAVES['drawmasks_sort_exit_and_draw_checks_'] = (0x725bc, 0x31)
-LEAF_CODE_SLICES['drawmasks_sort_exit_and_draw_checks_'] = ('drawmasks_', 0x31e, 0x34f, 1259)
-LEAVES['drawmasks_horizontal_bounds_checks_'] = (0x7264a, 0x16)
-LEAF_CODE_SLICES['drawmasks_horizontal_bounds_checks_'] = ('drawmasks_', 0x3a8, 0x3be, 1259)
-LEAVES['drawmasks_compaction_exit_'] = (0x4d11e + 0x25600, 0x38)
-LEAF_CODE_SLICES['drawmasks_compaction_exit_'] = ('drawmasks_', 0x46d, 0x4a5, 1259)
-LEAF_SECTION_BRANCHES['drawmasks_'] = (1259, 1289, {
-    0x323: (b'\x0f\x8f', 0x16c, 0x16c),
-    0x330: (b'\x0f\x8e', 0x4a5, 0x4cc),
-    0x340: (b'\x0f\x8e', 0x4a5, 0x4cc),
-    0x3b4: (b'\x7c', 0x3fb, 0x415),
-    0x3bc: (b'\x7f', 0x3fb, 0x415),
-    0x47d: (b'\x7c', 0x415, 0x433),
-    0x4a0: (b'\xe9', 0x329, 0x33d),
-})
+# The complete sort and compaction now use WCC386 branches and external
+# references. Its exit shares the stack restore in transmaskvline2.
+LEAVES['drawmasks_'] = (0x7228a, 1289)
+FUNCTION_ADDRESSES['finish_mask_draw_'] = 0x4b026
+LEAF_CONTEXT_RECORD_SHA256['drawmasks_'] = '922fa030ff09e39533af180b8b6eb80a851c1f4d07946b083bb13ebec136a506'
+
 from bind_serial_init import IPX_CONTEXT_SLICES as _IPX_CONTEXT_SLICES
 for _symbol, (_begin, _end, _address) in _IPX_CONTEXT_SLICES.items():
     LEAVES[_symbol] = (_address + 0x25600, _end - _begin)

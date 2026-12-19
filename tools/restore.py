@@ -108,6 +108,44 @@ def resolve_units(selector):
     return units
 
 
+def interleaved_objects(retained, compiled, units):
+    """Report only gaps completely tiled by actual C inventory rows.
+
+    These neighbors can belong to different routines. Never widen the
+    requested reference span or add them to the build selection.
+    """
+    ordered = sorted(retained, key=lambda row: int(row['raw_offset'], 16))
+    by_offset = {int(row['raw_offset'], 16): row for row in compiled}
+    sources = {unit.name + '.obj': 'src/' + unit.source + '.c' for unit in units}
+    objects = {}
+    gaps = 0
+    for left, right in zip(ordered, ordered[1:]):
+        if left['binary'] != right['binary']:
+            continue
+        pos = int(left['raw_offset'], 16) + left['bytes']
+        stop = int(right['raw_offset'], 16)
+        rows = []
+        while pos < stop:
+            row = by_offset.get(pos)
+            if not row or row['bytes'] <= 0:
+                break
+            rows.append(row)
+            pos += row['bytes']
+        if pos != stop or not rows:
+            continue
+        gaps += 1
+        for row in rows:
+            name = row['object']
+            obj = objects.setdefault(name, dict(object=name, source=sources.get(name),
+                                                first_symbol=row['symbol'], first_raw_offset=row['raw_offset'],
+                                                bytes=0, spans=0))
+            obj['bytes'] += row['bytes']
+            obj['spans'] += 1
+    top = sorted(objects.values(), key=lambda row: (-row['bytes'], row['object']))
+    return dict(gaps=gaps, spans=sum(r['spans'] for r in top), bytes=sum(r['bytes'] for r in top),
+                objects=top[:8], omitted_objects=max(0, len(top) - 8))
+
+
 def routine_context(selector):
     from restoration_batch import historical_choices
     from verify_assembly_suite import ROUTINES, NON_ROUTINE_UNITS
@@ -121,7 +159,8 @@ def routine_context(selector):
         # routines. Use the final physical inventory after C overlaps are removed.
         source = 'src/' + Path(selector).as_posix().removeprefix('src/')
         inventory = json.loads((TOOLS / 'data/matching-assembly.json').read_bytes())
-        retained = [r for r in inventory['spans'] if r['source'] == source]
+        retained = sorted((r for r in inventory['spans'] if r['source'] == source),
+                          key=lambda row: int(row['raw_offset'], 16))
         if not retained:
             raise ValueError('No registered assembly spans for ' + source)
         assembly_scope = dict(source=source, spans=len(retained), bytes=sum(r['bytes'] for r in retained),
@@ -204,6 +243,8 @@ def routine_context(selector):
                                  lines=[dict(line=i+1, text=lines[i][:180]) for i in matching]))
     inventory = json.loads((TOOLS / 'data/matching-routines.json').read_text())
     spans = sorted(inventory['spans'], key=lambda row: int(row['raw_offset'], 16))
+    if assembly_scope:
+        assembly_scope['interleaved'] = interleaved_objects(retained, spans, load_units())
     address = (int(assembly_scope['first_raw_offset'], 16) if assembly_scope else
                entries[0][1]['raw_offset'] if entries else
                assembly[0][3] + 0x25600 if assembly else 0)

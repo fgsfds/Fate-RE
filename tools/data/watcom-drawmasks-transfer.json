@@ -1,0 +1,104 @@
+{
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "source_sha256": "7d3d4b83418d3432fcc2858429f6e8ff1f1a505d273176aad83665ef8dff1ae2",
+  "object_sha256": "bb3f5c166d9bf1212a5f90419589cf746a5cb63bd1ee9945e8745f5f38909f4c",
+  "marker_object_sha256": "969eab3e0bb26543f7aa954729b33afe7bcb6c12be6e00fb00822d341358beda",
+  "symbol": "drawmasks_",
+  "raw_offset": 467594,
+  "bytes": 1289,
+  "compiler_bytes": 1179,
+  "inline_bytes": 110,
+  "inline_offsets": [
+    [
+      28,
+      29
+    ],
+    [
+      105,
+      120
+    ],
+    [
+      159,
+      174
+    ],
+    [
+      191,
+      195
+    ],
+    [
+      261,
+      276
+    ],
+    [
+      642,
+      657
+    ],
+    [
+      666,
+      681
+    ],
+    [
+      698,
+      713
+    ],
+    [
+      1123,
+      1138
+    ]
+  ],
+  "compiler_public": "drawmasks_",
+  "compiler_public_bytes": 1289,
+  "compiler_slice": [
+    0,
+    1289
+  ],
+  "previous_compiler_ranges": [
+    [
+      0,
+      28
+    ],
+    [
+      29,
+      105
+    ],
+    [
+      120,
+      159
+    ],
+    [
+      174,
+      191
+    ],
+    [
+      195,
+      261
+    ],
+    [
+      276,
+      359
+    ],
+    [
+      657,
+      662
+    ],
+    [
+      681,
+      690
+    ],
+    [
+      818,
+      867
+    ],
+    [
+      960,
+      982
+    ],
+    [
+      1172,
+      1228
+    ]
+  ],
+  "net_compiler_bytes": 729,
+  "previous_standalone_bytes": 789,
+  "le_pointers": 71
+}

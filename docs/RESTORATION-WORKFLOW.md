@@ -120,12 +120,17 @@ default rates are ceilings. The first eligible offset can be inside a function.
 Confirm full bounds from public symbols or a verified enclosing routine.
 Use the queued source path with `context` to see retained spans, existing C
 with the same path stem, registered mixed routines and previous trials.
+`assembly_source.interleaved` lists the largest C objects filling complete
+gaps between retained ranges in the same assembly binary. These byte counts
+can include inline assembly. Check the source and marker evidence before
+reusing them. Physical proximity does not establish shared ownership or
+extend the selected routine.
 Use a specific symbol for `--reference` and Ghidra exports.
 
 For measured estimates, add `--estimates work/costs.json` to the plan command.
-For example, a source with 789 eligible bytes and 501 promising probe
+For example, a source with 651 eligible bytes and 501 promising probe
 bytes could use
-`{"src/engine/drawmasks.asm":{"minutes":30,"expected_bytes":501,"scope":"partial"}}`.
+`{"src/fate/draw_map_overlays.asm":{"minutes":30,"expected_bytes":501,"scope":"partial"}}`.
 An explicit time replaces the default and gap allowance. Partial trials
 follow whole-unit trials. Set expected bytes to zero to defer a source. Edit
 scratch estimates as evidence changes. Recheck ownership after acceptance.

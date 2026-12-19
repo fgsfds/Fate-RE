@@ -2564,12 +2564,7 @@ OBJECT_NAMES['drawsprite_clear_after_word_'] = 'mwtail'
 OBJECT_NAMES['drawsprite_clear_split_count_'] = 'mwtail'
 OBJECT_NAMES['drawsprite_clear_tail_word_'] = 'mwtail'
 OBJECT_NAMES['drawsprite_clear_tail_byte_'] = 'mwtail'
-OBJECT_NAMES['drawmasks_projection_'] = 'drawproj'
-OBJECT_NAMES['drawmasks_copybuf_count_setup_'] = 'drawproj'
-OBJECT_NAMES['drawmasks_copybuf_source_setup_'] = 'drawproj'
-OBJECT_NAMES['drawmasks_sort_exit_and_draw_checks_'] = 'drawproj'
-OBJECT_NAMES['drawmasks_horizontal_bounds_checks_'] = 'drawproj'
-OBJECT_NAMES['drawmasks_compaction_exit_'] = 'drawproj'
+OBJECT_NAMES['drawmasks_'] = 'drawproj'
 OBJECT_NAMES.update(dict.fromkeys((
     'ipx_missing_driver_guard_', 'ipx_context_driver_probe_args_',
     'ipx_context_driver_probe_result_', 'ipx_context_allocate_layout_',
