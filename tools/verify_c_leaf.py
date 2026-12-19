@@ -36402,3 +36402,16 @@ for _kind, _offsets, _public, _code in (
         _symbol = f'x87_{_kind}_{_raw:x}_'
         LEAVES[_symbol] = (_raw, 5)
         LEAF_CODE_SLICES[_symbol] = (_public, 0, 5, 6)
+
+from fpu_word_compare_placements import SPECIAL_CX, BOUNDARY_DX
+for _kind, _sites, _public, _code in (
+    ('special_cx', SPECIAL_CX, 'exponent_special_', '6681f9ff7f0f94c025ff000000c3'),
+    ('boundary_dx', BOUNDARY_DX, 'word_is_boundary_', '6681fa0004ebf0'),
+):
+    _bytes = bytes.fromhex(_code)
+    LEAF_CONTEXT_SHA256[_public] = hashlib.sha256(_bytes).hexdigest()
+    LEAF_CONTEXT_FIXUPS[_public] = {}
+    for _raw in _sites:
+        _symbol = f'fpu_word_compare_{_kind}_{_raw:x}_'
+        LEAVES[_symbol] = (_raw, 5)
+        LEAF_CODE_SLICES[_symbol] = (_public, 0, 5, len(_bytes))

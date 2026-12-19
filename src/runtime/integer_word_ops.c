@@ -17,3 +17,16 @@ unsigned shift_word_left_eax(unsigned value, unsigned count) { return value << c
 unsigned shift_word_left_edx(unsigned, unsigned);
 #pragma aux shift_word_left_edx parm [edx] [ecx] value [edx] modify exact [edx];
 unsigned shift_word_left_edx(unsigned value, unsigned count) { return value << count; }
+
+/* Compare the 16-bit words used by floating-point normalization. */
+extern unsigned short exponent_cx(void);
+#pragma aux exponent_cx = "" value [cx] modify exact [];
+int exponent_special(void);
+#pragma aux exponent_special value [eax] modify exact [eax];
+int exponent_special(void) { return exponent_cx() == 0x7fff; }
+
+extern unsigned short boundary_dx(void);
+#pragma aux boundary_dx = "" value [dx] modify exact [];
+int word_is_boundary(void);
+#pragma aux word_is_boundary value [eax] modify exact [eax];
+int word_is_boundary(void) { return boundary_dx() == 0x400; }

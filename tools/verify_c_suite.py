@@ -8677,6 +8677,9 @@ for _symbol, _, _, _ in X87_DOUBLE_STORE_SLICES:
     OBJECT_NAMES[_symbol] = 'expstr'
 
 from verify_c_leaf import WORD_OP_SITES
+from fpu_word_compare_placements import SPECIAL_CX, BOUNDARY_DX
+for _kind, _sites in (('special_cx', SPECIAL_CX), ('boundary_dx', BOUNDARY_DX)):
+    OBJECT_NAMES.update({f'fpu_word_compare_{_kind}_{raw:x}_': 'wordops' for raw in _sites})
 for _raw, _ in WORD_OP_SITES:
     OBJECT_NAMES[f'word_op_{_raw:x}_'] = 'wordops'
 

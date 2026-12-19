@@ -1,0 +1,3 @@
+"""Verified floating-point word comparisons."""
+SPECIAL_CX = (0x8f292, 0x9011f, 0x8f01e, 0x8f093)
+BOUNDARY_DX = (0x8f4b1, 0x8f510, 0x8f555, 0x8f46c)

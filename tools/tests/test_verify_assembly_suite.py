@@ -231,6 +231,8 @@ class CoverageRanges(unittest.TestCase):
         field_ranges.update((raw - 0x25600, 5) for raw in X87_TOP_OFFSETS)
         from verify_c_leaf import _X87_EXTRA_ADDRESSES
         field_ranges.update((raw - 0x25600, 4) for raw, _ in _X87_EXTRA_ADDRESSES)
+        from fpu_word_compare_placements import SPECIAL_CX, BOUNDARY_DX
+        field_ranges.update((raw - 0x25600, 5) for raw in SPECIAL_CX + BOUNDARY_DX)
         from verify_c_leaf import X87_ADDRESS_PLACEMENTS
         field_ranges.update((raw - 0x25600, 4) for raw, _, _ in X87_ADDRESS_PLACEMENTS)
         for symbol, (address, size, offset, group_size) in expected.items():
@@ -268,7 +270,8 @@ class CoverageRanges(unittest.TestCase):
                          or r[0].startswith(symbol + '_x87_top_index_')
                          or r[0].startswith(symbol + '_open_result_test_')
                          or r[0].startswith(symbol + '_x87_store_merge_')
-                         or r[0].startswith(symbol + '_slot_address_')]
+                         or r[0].startswith(symbol + '_slot_address_')
+                         or r[0].startswith(symbol + '_fpu_word_compare_')]
                 if symbol in actual and not parts:
                     row = actual[symbol]
                     self.assertEqual((row[3], row[4]), (address, size))
@@ -281,7 +284,7 @@ class CoverageRanges(unittest.TestCase):
                 for name, _, _, start, length, _ in sorted(parts, key=lambda row: row[3]):
                     self.assertEqual(start, cursor)
                     self.assertEqual(suite.GROUP_SLICES[name], (offset + start - address, group_size))
-                    if name.rsplit('_', 2)[-2] == 'c' and any(tag in name for tag in ('_field_reads_c_', '_word_op_c_', '_exponent_bias_c_', '_extended_sign_c_', '_extended_bits_c_', '_fp_immediate_c_', '_fp_constant_', '_more_fields_c_', '_extended_store_c_', '_x87_table_c_', '_x87_tag_c_', '_x87_top_c_', '_x87_status_dx_c_', '_x87_top_index_c_', '_open_result_test_c_', '_x87_store_merge_c_', '_slot_address_')):
+                    if name.rsplit('_', 2)[-2] == 'c' and any(tag in name for tag in ('_field_reads_c_', '_word_op_c_', '_exponent_bias_c_', '_extended_sign_c_', '_extended_bits_c_', '_fp_immediate_c_', '_fp_constant_', '_more_fields_c_', '_extended_store_c_', '_x87_table_c_', '_x87_tag_c_', '_x87_top_c_', '_x87_status_dx_c_', '_x87_top_index_c_', '_open_result_test_c_', '_x87_store_merge_c_', '_slot_address_', '_fpu_word_compare_c_')):
                         self.assertIn((start, length), field_ranges)
                     cursor += length
                 self.assertEqual(cursor, address + size)
