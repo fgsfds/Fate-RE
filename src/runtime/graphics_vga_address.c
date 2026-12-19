@@ -208,7 +208,8 @@ void address_vga_mono_pixel(short x, short y, short color)
         union { unsigned short word; unsigned char byte[2]; } coordinate;
         coordinate.word = saved_x;
         coordinate.byte[0] &= 7;
-        bit = bit_in_cx(coordinate.word);
+        coordinate.byte[1] = 0;
+        bit = (unsigned short)x_in_ecx(coordinate.word);
     }
     column = shift_vga_column(column);
     pixel_bit_offset = bit;
