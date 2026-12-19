@@ -4,9 +4,9 @@
   "report_sha256": "0c3e3bda5f3dd4e0c3e869565ab9adc277b9871277cecd40e2b5dbe38b10542d",
   "method": "Watcom 10.5 marker comparison with a distinct-end retry. Reviewed byte-identical transfers cover format conversion, rendering spans and DAC register setup. Unresolved routines remain unattributed.",
   "code_bytes": 414639,
-  "compiler_instructions": 338602,
+  "compiler_instructions": 338604,
   "compiler_tables_and_alignment": 2607,
-  "inline_assembly": 18559,
+  "inline_assembly": 18557,
   "standalone_assembly": 51291,
   "unattributed": 3580,
   "measured_routines": 14656,
@@ -213,6 +213,11 @@
       "source": "src/runtime/graphics_vga_address.c",
       "evidence": "tools/data/watcom-vga-mono-high-transfer.json",
       "sha256": "0038e2c71e8e23c9c8fd20781722ee94db717d9d42b2edf4925b3dc261839c40"
+    },
+    {
+      "source": "src/runtime/graphics_vga_address.c",
+      "evidence": "tools/data/watcom-cga-mono-high-transfer.json",
+      "sha256": "4af43f97e29d602228525baffe3aac983b020c32ecb9368ec642a17b8af2806f"
     }
   ],
   "standalone_transfers": [

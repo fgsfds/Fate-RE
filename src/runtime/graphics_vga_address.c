@@ -258,7 +258,8 @@ void address_cga_mono_pixel(short x, short y, short color)
         union { unsigned short word; unsigned char byte[2]; } coordinate;
         coordinate.word = saved_x_from_cx();
         coordinate.byte[0] &= 7;
-        bit = bit_in_cx(coordinate.word);
+        coordinate.byte[1] = 0;
+        bit = (unsigned short)x_in_ecx(coordinate.word);
     }
     selector = load_selector_in_dx(current_buffer_selector);
     pixel_bit_offset = bit;

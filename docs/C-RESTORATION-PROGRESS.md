@@ -526,12 +526,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 339,470 | 81.871% |
+| Compiler-generated instructions | 339,472 | 81.872% |
 | Compiler tables and alignment | 2,607 | 0.629% |
-| Inline assembly in C objects | 18,559 | 4.476% |
+| Inline assembly in C objects | 18,557 | 4.475% |
 | Standalone assembly, tables and alignment | 50,423 | 12.161% |
 | Unattributed code | 3,580 | 0.863% |
-| **Known assembly including inline assembly** | 68,982 | 16.637% |
+| **Known assembly including inline assembly** | 68,980 | 16.636% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.
@@ -1085,3 +1085,5 @@ confirm ten fewer inline bytes across two exact routines.
 [VGA monochrome pixel selection](../src/runtime/graphics_vga_address.c) now masks the coordinate in C, transferring three inline bytes to compiler output.
 
 [VGA monochrome coordinate selection](../src/runtime/graphics_vga_address.c) now clears the high byte in C, transferring two inline bytes to compiler output.
+
+[CGA monochrome coordinate selection](../src/runtime/graphics_vga_address.c) now clears the high byte in C, transferring two inline bytes to compiler output.
