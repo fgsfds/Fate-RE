@@ -33047,6 +33047,7 @@ for _symbol, (_loaded, _raw, _public) in _OTHER_EXTENDED_STORE_SITES.items():
 # Address calculations used by the x87 emulator's arithmetic helpers.
 from x87_slot_address_placements import PLACEMENTS as X87_ADDRESS_PLACEMENTS
 _X87_ADDRESS_HASHES = {
+    ('slot', 'esi'): '0d4dafd225e75e12c341e6eec651069aba46e9fede0d0bd9454173234701bf01',
     ('slot', 'eax'): '48cfad70f3e1e9ed2d7d3e538e79e81604d0ee63b85f25443d34f6816749755c',
     ('slot', 'edx'): 'bedf79b098588083d7b3d0f93b3d0b9c629cb4efddc68b2a04e6426a025e8cb9',
     ('slot', 'ebx'): '3836360232583492afd0a8771f75dd1b06a2aa254c07faa7d3c184f67f4b557e',
@@ -33061,15 +33062,15 @@ for (_kind, _reg), _hash in _X87_ADDRESS_HASHES.items():
 for _raw, _kind, _reg in X87_ADDRESS_PLACEMENTS:
     _symbol = f'x87_address_{_raw:x}_'
     LEAVES[_symbol] = (_raw, 4)
-    LEAF_CODE_SLICES[_symbol] = (f'{_kind}_address_{_reg}_', 0, 4, 16)
+    LEAF_CODE_SLICES[_symbol] = (f'{_kind}_address_{_reg}_', 0, 4, 5 if _reg == 'esi' else 16)
 
 X87_TEMP_ADDRESS_SITES = (0x8e5fe, 0x8e890)
-LEAF_CONTEXT_SHA256['temporary_address_eax_'] = 'a01e731054a009ec71b33eecb610f4a98b954c81c7aa9834eb51c4a1f8a1072c'
+LEAF_CONTEXT_SHA256['temporary_address_eax_'] = '42bb8060bb0543ccc853a583288f1d747517e5f715ea2063c204ab40366f292b'
 LEAF_CONTEXT_FIXUPS['temporary_address_eax_'] = {}
 for _raw in X87_TEMP_ADDRESS_SITES:
     _symbol = f'x87_temporary_address_{_raw:x}_'
     LEAVES[_symbol] = (_raw, 3)
-    LEAF_CODE_SLICES[_symbol] = ('temporary_address_eax_', 0, 3, 4)
+    LEAF_CODE_SLICES[_symbol] = ('temporary_address_eax_', 0, 3, 16)
 
 # The binary64-to-extended conversion stores the same three fields as the
 # existing extended-value writer, with exponent adjustment between stores.

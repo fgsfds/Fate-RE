@@ -16,6 +16,7 @@ def check(path):
     names = [f'{kind}_address_{reg}_' for kind in ('slot', 'source')
              for reg in ('eax', 'edx', 'ebx')]
     names.append('temporary_address_eax_')
+    names.append('slot_address_esi_')
     if [name for _, _, name in publics] != names or read_fixups(blob):
         raise ValueError('Unexpected x87 address object')
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
@@ -30,7 +31,11 @@ def check(path):
             for slot in range(8):
                 values = [rng.getrandbits(32) for _ in regs]
                 expected = values.copy()
-                if index < 6:
+                if index == 7:
+                    values[5] = slot * 10
+                    expected = values.copy()
+                    expected[4] = (values[6] + slot * 10 + 0x1c) & 0xffffffff
+                elif index < 6:
                     values[5 if index < 3 else 4] = slot * 10
                     expected = values.copy()
                     expected[(0, 3, 1)[index % 3]] = (values[6] + slot * 10 + 0x1c) & 0xffffffff

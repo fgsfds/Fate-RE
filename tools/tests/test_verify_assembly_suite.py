@@ -231,6 +231,8 @@ class CoverageRanges(unittest.TestCase):
         field_ranges.update((raw - 0x25600, 5) for raw in X87_TOP_OFFSETS)
         from verify_c_leaf import _X87_EXTRA_ADDRESSES
         field_ranges.update((raw - 0x25600, 4) for raw, _ in _X87_EXTRA_ADDRESSES)
+        from verify_c_leaf import X87_ADDRESS_PLACEMENTS
+        field_ranges.update((raw - 0x25600, 4) for raw, _, _ in X87_ADDRESS_PLACEMENTS)
         for symbol, (address, size, offset, group_size) in expected.items():
             with self.subTest(symbol=symbol):
                 if symbol.startswith('extend_integer_retained_'):

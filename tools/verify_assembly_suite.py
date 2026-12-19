@@ -7665,6 +7665,7 @@ GROUP_SLICES['fxch_sti'] = GROUP_SLICES.pop(_retained)
 DATA_POINTER_SITES['fxch_sti'] = DATA_POINTER_SITES.pop(_retained)
 
 from verify_c_leaf import X87_ADDRESS_PLACEMENTS
+SPLIT_ENTRY_POINTS = {}
 _address_cuts = {}
 for _raw, _, _ in X87_ADDRESS_PLACEMENTS:
     _start = _raw - 0x25600
@@ -7672,7 +7673,11 @@ for _raw, _, _ in X87_ADDRESS_PLACEMENTS:
                 and row[3] <= _start and _start + 4 <= row[3] + row[4])
     _address_cuts.setdefault(_row[0], []).append((_start - _row[3], _start + 4 - _row[3]))
 for _name, _cuts in _address_cuts.items():
+    _row = next(row for row in ROUTINES if row[0] == _name)
+    SPLIT_ENTRY_POINTS.setdefault(_name, _row[3])
     _split_assembly_c_slices(_name, sorted(_cuts), 'slot_address')
+    if min(start for start, _ in _cuts) == 0:
+        continue
     _retained = f'{_name}_slot_address_retained_0'
     _index = next(i for i, row in enumerate(ROUTINES) if row[0] == _retained)
     ROUTINES[_index] = (_name, *ROUTINES[_index][1:])
@@ -7837,7 +7842,6 @@ _split_assembly_c_slices('probe_fpu_type_update_retained_0_presence_store_retain
                          ((0xb, 0x18),), 'type_select')
 
 from verify_c_leaf import _X87_EXTRA_ADDRESSES
-SPLIT_ENTRY_POINTS = {}
 for _raw, _ in _X87_EXTRA_ADDRESSES:
     _address = _raw - 0x25600
     _row = next(row for row in ROUTINES if row[3] <= _address and _address + 4 <= row[3] + row[4])

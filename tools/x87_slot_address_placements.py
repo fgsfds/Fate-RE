@@ -40,3 +40,15 @@ PLACEMENTS = (
     (0x8eaef, 'slot', 'eax'),
     (0x8eafe, 'slot', 'ebx'),
 )
+
+PLACEMENTS += (
+    (0x8e19a, 'slot', 'esi'),
+    (0x8e1dd, 'slot', 'esi'),
+    (0x8e222, 'slot', 'esi'),
+    (0x8e267, 'slot', 'esi'),
+    (0x8e2ac, 'slot', 'esi'),
+    (0x8e2f1, 'slot', 'esi'),
+    (0x8e336, 'slot', 'esi'),
+    (0x8e412, 'slot', 'esi'),
+    (0x8ea3e, 'slot', 'esi'),
+)
