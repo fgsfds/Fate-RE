@@ -4,9 +4,9 @@
   "report_sha256": "0c3e3bda5f3dd4e0c3e869565ab9adc277b9871277cecd40e2b5dbe38b10542d",
   "method": "Watcom 10.5 marker comparison with a distinct-end retry. Reviewed byte-identical transfers cover format conversion, rendering spans and DAC register setup. Unresolved routines remain unattributed.",
   "code_bytes": 414639,
-  "compiler_instructions": 338617,
+  "compiler_instructions": 338621,
   "compiler_tables_and_alignment": 2607,
-  "inline_assembly": 18544,
+  "inline_assembly": 18540,
   "standalone_assembly": 51291,
   "unattributed": 3580,
   "measured_routines": 14656,
@@ -228,6 +228,11 @@
       "source": "src/runtime/graphics_cga_up.c",
       "evidence": "tools/data/watcom-cga-clear-bank-transfer.json",
       "sha256": "284fdc025701683fd8491bf08cc244f86b9a4f53d6d75239f31bf8255b3b85cb"
+    },
+    {
+      "source": "src/runtime/graphics_planar_scan.c",
+      "evidence": "tools/data/watcom-planar-scan-count-transfer.json",
+      "sha256": "839902d85217d97847c75a2f7baa1ac0083ed598188e6847af706aa884fb7104"
     }
   ],
   "standalone_transfers": [

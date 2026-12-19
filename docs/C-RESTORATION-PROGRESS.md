@@ -526,12 +526,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 339,485 | 81.875% |
+| Compiler-generated instructions | 339,489 | 81.876% |
 | Compiler tables and alignment | 2,607 | 0.629% |
-| Inline assembly in C objects | 18,544 | 4.472% |
+| Inline assembly in C objects | 18,540 | 4.471% |
 | Standalone assembly, tables and alignment | 50,423 | 12.161% |
 | Unattributed code | 3,580 | 0.863% |
-| **Known assembly including inline assembly** | 68,967 | 16.633% |
+| **Known assembly including inline assembly** | 68,963 | 16.632% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.
@@ -1091,3 +1091,5 @@ confirm ten fewer inline bytes across two exact routines.
 [The VGA monochrome column](../src/runtime/graphics_vga_address.c) now uses a signed C shift, transferring three inline bytes to compiler output.
 
 [The CGA row-step functions](../src/runtime/graphics_cga_up.c) now clear the bank bit in C, transferring ten inline bytes to compiler output.
+
+[Two-plane scan entries](../src/runtime/graphics_planar_scan.c) now load their count in C, transferring four inline bytes to compiler output.

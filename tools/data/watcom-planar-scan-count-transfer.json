@@ -1,0 +1,32 @@
+{
+  "symbol": "scan_two_planes_left_ and scan_two_planes_right_",
+  "bytes": 8,
+  "previous_inline": 8,
+  "transferred_ranges": [
+    [
+      0,
+      2
+    ],
+    [
+      4,
+      6
+    ]
+  ],
+  "inline_bytes": 4,
+  "inline_offsets": [
+    [
+      2,
+      4
+    ],
+    [
+      6,
+      8
+    ]
+  ],
+  "before_source_sha256": "a417d698880c5d5351ec1a04e3826b5d8bab1f940ed2dd7ee5d400c705511c3d",
+  "source_sha256": "7b06a05ec4c1dd2e1611f658519aa19454e65e5d27cf2808075e4f7fe0b84e39",
+  "ordinary_object_sha256": "35206954e97b98a357fe44b6658a5ca82762fe675922ce33dceeb03fabfd1cc1",
+  "marker_object_sha256": "90af6f3f4bd51dde593d2e6fad7e7ae5eccfe8b9ffc6bdc1d60fb2ff453b5769",
+  "baseline_marker_sha256": "e8f91fb94d731682790a03b81be58d305a4ba599cf970a355c96a4a88a4ca9c2",
+  "method": "Complete CODE and fixup comparison. Marked CODE isolates the remaining inline jumps and the compiler-generated count loads in both entries."
+}
