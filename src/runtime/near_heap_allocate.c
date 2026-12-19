@@ -59,23 +59,27 @@ extern void finish_dpmi_allocation(void);
 #pragma aux finish_dpmi_allocation = "jmp discard_heap_request" modify exact [];
 
 extern void require_dos_size(void);
-#pragma aux require_dos_size = "cmp dword ptr [esp],10000h" "db 77h, 5ch" /* marker-rel8 +9,+10 */ modify exact [];
+#pragma aux require_dos_size = "cmp dword ptr [esp],10000h" "db 77h, 5ch" /* marker-rel8 +10,+11 */ modify exact [];
 
 extern void dos_allocate(void);
 #pragma aux dos_allocate = "mov ah,48h" "int 21h" "rcl eax,1" "ror eax,1" modify exact [eax];
 
 extern void check_reserve_selector(void);
-#pragma aux check_reserve_selector = "test eax,eax" "db 7ch, 42h" /* marker-rel8 +7,+8 */ modify exact [];
+#pragma aux check_reserve_selector = "test eax,eax" "db 7ch, 42h" /* marker-rel8 +8,+9 */ modify exact [];
 
 extern void release_reserve_selector(void);
 #pragma aux release_reserve_selector = "push es" "mov es,ax" "mov ah,49h" "int 21h" "rcl eax,1" "ror eax,1" "pop es" modify exact [eax];
 
 extern void check_heap_selector(void);
-#pragma aux check_heap_selector = "test esi,esi" "db 7ch, 1eh" /* marker-rel8 +3,+4 */ modify exact [];
+#pragma aux check_heap_selector = "test esi,esi" "db 7ch, 1eh" /* marker-rel8 +4,+5 */ modify exact [];
 
 /* DPMI 0006h returns the base of the DOS heap selector in CX:DX. */
+extern void zero_dpmi_high(void);
+#pragma aux zero_dpmi_high = "mov ah,0" modify exact [ah];
+extern void set_dpmi_low(unsigned char);
+#pragma aux set_dpmi_low = "" parm [al] modify exact [];
 extern void segment_base(void);
-#pragma aux segment_base = "mov ah,0" "mov al,6" "int 31h" modify exact [eax ecx edx];
+#pragma aux segment_base = "int 31h" modify exact [eax ecx edx];
 
 extern void finish_dos_allocation(void);
 #pragma aux finish_dos_allocation = "db 0ebh, 02h" /* marker-rel8 0,+1 */ modify exact [];
@@ -176,6 +180,8 @@ void allocate_dos_heap(void)
     in_ax(from_dx());
     release_reserve_selector();
     check_heap_selector();
+    zero_dpmi_high();
+    set_dpmi_low(6);
     segment_base();
     in_ax(from_cx());
     in_ax(from_ax() << 16);

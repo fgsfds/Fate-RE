@@ -1,0 +1,52 @@
+{
+  "symbol": "allocate_dos_heap_",
+  "bytes": 101,
+  "previous_inline": 59,
+  "transferred_ranges": [
+    [
+      73,
+      75
+    ]
+  ],
+  "inline_bytes": 57,
+  "inline_offsets": [
+    [
+      0,
+      9
+    ],
+    [
+      21,
+      29
+    ],
+    [
+      31,
+      38
+    ],
+    [
+      41,
+      49
+    ],
+    [
+      55,
+      73
+    ],
+    [
+      75,
+      77
+    ],
+    [
+      88,
+      91
+    ],
+    [
+      99,
+      101
+    ]
+  ],
+  "before_source_sha256": "055eb9285dd629298d71d3ab0aa4ddf7507ee928fb05683c4f799219ebb5bf93",
+  "source_sha256": "235f4fb3468d38d04a6c54763b1b1d9a2d6ecb4ddb78c14d2a222642300103af",
+  "ordinary_object_sha256": "c2080caba1f7829448a15e011004db0af31c5d07839dcb8555de3d216b9b3495",
+  "marker_object_sha256": "dd65e133981cf570870bad9fd26ab86752337dc60d85c144c755b6c4f83a4e76",
+  "baseline_marker_sha256": "ac7da5612447cf4ff0909d718434845ff4838b86ca278b323755800a5e63b41e",
+  "method": "Complete CODE and fixup comparison. Marker branch annotations account for the additional inline instruction."
+}
