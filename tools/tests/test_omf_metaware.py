@@ -52,4 +52,4 @@ class MetaWare(unittest.TestCase):
     def test_pinned_emu387_code_segment(self):
         root = Path(__file__).resolve().parents[2]
         library = (root / 'tools/inputs/watcom/lib386/dos/EMU387.LIB').read_bytes()
-        self.assertEqual(sum(len(data) for _, data in bind_members('emu387', library)), 6045)
+        self.assertEqual(sum(len(data) for _, data in bind_members('emu387', library)), 6043)

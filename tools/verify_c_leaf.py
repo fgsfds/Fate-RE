@@ -35755,6 +35755,11 @@ for _symbol, _public, _raw in (
 LEAF_CONTEXT_SHA256['signed_integer_limit_'] = '163908fe9952fe7e68c29ab7da493ce3fa1b36fecd172c53ec5cee3ca3a27f9b'
 LEAF_CONTEXT_SHA256['unsigned_integer_limit_'] = '0e4f3e9f45d1354c550915fbe199fe3e070f0139a72dd42cfe2df091a858a520'
 
+LEAVES['signed_integer_pack_flags_'] = (0x8f0cf, 2)
+LEAF_CODE_SLICES['signed_integer_pack_flags_'] = ('signed_integer_pack_flags_', 0, 2, 3)
+LEAF_CONTEXT_FIXUPS['signed_integer_pack_flags_'] = {}
+LEAF_CONTEXT_SHA256['signed_integer_pack_flags_'] = 'b2b8757b6551bc4dc32d9d1b30d218552607c4c011d6e4327a702a90e7516d86'
+
 # Native allocation rounding from the independently checked allocator model.
 LEAVES['round_allocation_size_'] = (0x8a5ab, 2)
 LEAF_CODE_SLICES['round_allocation_size_'] = ('round_allocation_size_', 3, 5, 21)

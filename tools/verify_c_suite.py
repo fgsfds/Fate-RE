@@ -8966,6 +8966,7 @@ from x87_top_placements import STATUS_DX_OFFSETS
 OBJECT_NAMES.update({f'x87_status_dx_{raw:x}_': 'x87top' for raw in STATUS_DX_OFFSETS})
 
 OBJECT_NAMES.update(dict.fromkeys(('strcat_segment_enter_', 'strcat_segment_restore_'), 'catseg'))
+OBJECT_NAMES['signed_integer_pack_flags_'] = 'flrexp'
 
 from planar_step_placements import PLACEMENTS as PLANAR_STEP
 OBJECT_NAMES.update({f'planar_step_down_{raw:x}_': 'gfxplane' for raw, *_ in PLANAR_STEP})

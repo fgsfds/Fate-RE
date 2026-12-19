@@ -6,7 +6,7 @@ pack_integer_sign equ 0x69b2b
 
 pack_integer_with_sign_flag:
     push ebx
-    mov bl, 0xa0
+    times 2 db 0    ; Signed packing flags are supplied by C.
     jmp short pack_integer_sign
 
 floor_extended_to_int32:

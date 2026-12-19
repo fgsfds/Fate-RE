@@ -8571,19 +8571,6 @@ ROUTINES.append(('step_interleaved_up', _planar_source, _planar_binary, 0x721f8,
 GROUP_SLICES['step_interleaved_up'] = (0xc2, 361)
 _split_assembly_c_slices('step_interleaved_up', ((12, 16),), 'planar_step')
 
-if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('executable', type=Path)
-    parser.add_argument('directory', type=Path)
-    parser.add_argument('c_inventory', type=Path)
-    parser.add_argument('--output', type=Path, required=True)
-    args = parser.parse_args()
-    result = verify(args.executable.read_bytes(), args.directory,
-                    json.loads(args.c_inventory.read_text(encoding='utf-8')))
-    args.output.write_text(json.dumps(result, indent=2)+'\n', encoding='utf-8')
-    print(f"PASS: {result['routines']} assembly routines, {result['unique_code_bytes']} bytes, "
-          f"{result['le_pointers']} LE pointers; no overlap with C inventory")
-
 # Direct stack-relative limit comparison from the C read loop.
 _address = 0x86cd7 - 0x25600
 _row = next(row for row in ROUTINES if row[3] <= _address and _address + 4 <= row[3] + row[4])
@@ -8596,3 +8583,20 @@ _row = next(row for row in ROUTINES if row[3] <= _address and _address + 3 <= ro
 _start = _address - _row[3]
 SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
 _split_assembly_c_slices(_row[0], ((_start, _start + 3),), 'read_seek_handle')
+
+# The signed packing flags are emitted by the C compiler.
+SPLIT_ENTRY_POINTS.setdefault('pack_integer_with_sign_flag', 0x8f0ce - 0x25600)
+_split_assembly_c_slices('pack_integer_with_sign_flag', ((1, 3),), 'signed_pack_flags')
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('executable', type=Path)
+    parser.add_argument('directory', type=Path)
+    parser.add_argument('c_inventory', type=Path)
+    parser.add_argument('--output', type=Path, required=True)
+    args = parser.parse_args()
+    result = verify(args.executable.read_bytes(), args.directory,
+                    json.loads(args.c_inventory.read_text(encoding='utf-8')))
+    args.output.write_text(json.dumps(result, indent=2)+'\n', encoding='utf-8')
+    print(f"PASS: {result['routines']} assembly routines, {result['unique_code_bytes']} bytes, "
+          f"{result['le_pointers']} LE pointers; no overlap with C inventory")

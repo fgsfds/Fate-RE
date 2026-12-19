@@ -825,7 +825,7 @@ replaces these bindings.
 
 ### Watcom x87 emulator
 
-The default build binds 6,045 assembly-owned bytes from the pinned
+The default build binds 6,043 assembly-owned bytes from the pinned
 `EMU387.LIB`, also available in the local Deer-RE tool inputs. The complete
 12,838-byte CODE segment matches after resolving 692 fixups. The inventory in
 `historical-emu387-bindings.json` preserves existing C ownership and records

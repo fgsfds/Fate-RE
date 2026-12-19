@@ -25,3 +25,11 @@ unsigned char unsigned_integer_limit(void)
 {
     return 32;
 }
+
+/* Initial flags for signed integer packing. */
+unsigned char signed_integer_pack_flags(void);
+#pragma aux signed_integer_pack_flags value [bl] modify exact [ebx];
+unsigned char signed_integer_pack_flags(void)
+{
+    return 0xa0;
+}
