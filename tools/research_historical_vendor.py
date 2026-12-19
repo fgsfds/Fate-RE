@@ -1,4 +1,4 @@
-"""Generate optional pinned Watcom graphics and math bindings from a plugin survey."""
+"""Generate pinned Watcom library bindings from a matching-decomp survey."""
 import argparse
 import json
 from pathlib import Path
@@ -15,9 +15,19 @@ def positions(rows):
 
 
 def generate_vendor(kind, image, library, survey):
-    excluded = positions(crt_inventory())
-    if kind == 'math':
+    if kind not in PACKAGES:
+        raise ValueError('Unknown historical library')
+    excluded = set()
+    if kind != 'clib105':
+        excluded.update(positions(crt_inventory()))
+    if kind in ('math', 'graphics105', 'clib105', 'emu387'):
         excluded.update(positions(inventory('graphics')))
+    if kind in ('graphics105', 'clib105', 'emu387'):
+        excluded.update(positions(inventory('math')))
+    if kind in ('clib105', 'emu387'):
+        excluded.update(positions(inventory('graphics105')))
+    if kind == 'emu387':
+        excluded.update(positions(inventory('clib105')))
     return generate(image, library, survey, library_sha=PACKAGES[kind][1],
                     excluded=excluded, initial=())
 

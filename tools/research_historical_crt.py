@@ -14,6 +14,7 @@ from compare_exe import TARGET_SHA256
 from historical_crt import LIB_SHA256, RAW_BIAS, CODE_BASE
 from match_objects import read_object
 from omf_fixups import read_fixups
+from omf_metaware import extended_records, record_features
 
 INITIAL = ('cstrt386', 'intxa386', 'spawn386', 'hook387', 'io386')
 
@@ -43,7 +44,7 @@ def generate(image, library, survey, *, library_sha=LIB_SHA256, excluded=(), ini
     covered.difference_update(excluded)
     candidates = []
     for match in survey['inputs'][0]['matches']:
-        if len(match['placements']) != 1 or match['segment']['segment'] != 1:
+        if len(match['placements']) != 1 or match['segment']['class'].upper() != 'CODE':
             continue
         placement = match['placements'][0]
         address = placement['address']
@@ -54,14 +55,16 @@ def generate(image, library, survey, *, library_sha=LIB_SHA256, excluded=(), ini
             continue
         info = match['member']
         member = library[info['offset']:info['offset'] + info['size']]
-        segments, publics = read_object(member)
-        code = bytearray(segments[1]['data'])
-        if segments[1]['cls'] != 'CODE' or len(code) != size:
+        metaware, iterated = record_features(member)
+        segments, publics = read_object(extended_records(member) if metaware else member)
+        segment = match['segment']['segment']
+        code = bytearray(segments[segment]['data'])
+        if segments[segment]['cls'] != 'CODE' or len(code) != size:
             raise ValueError('Unexpected runtime segment')
         bindings = {b['site']: b for b in placement['bindings']}
         fixups = []
-        for fix in read_fixups(member):
-            if fix.segment != 1:
+        for fix in read_fixups(member, metaware=metaware, allow_unfixed_lidata=iterated):
+            if fix.segment != segment:
                 continue
             binding = bindings.pop(fix.offset)
             if (fix.width != 4 or fix.location != 9 or fix.relative != binding['relative']
@@ -83,6 +86,12 @@ def generate(image, library, survey, *, library_sha=LIB_SHA256, excluded=(), ini
         row = dict(name=info['name'], member_offset=info['offset'], member_size=info['size'],
                    sha256=digest(member), address=address, size=size,
                    publics=[list(p) for p in publics], fixups=fixups, owners=owners)
+        if metaware:
+            row['metaware'] = True
+        if iterated:
+            row['unfixed_lidata'] = True
+        if segment != 1:
+            row['code_segment'] = segment
         candidates.append((row, positions))
 
     def priority(item):

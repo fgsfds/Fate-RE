@@ -3,7 +3,7 @@ from pathlib import Path
 import unittest
 
 from historical_vendor import bind_members
-from omf_metaware import extended_records
+from omf_metaware import extended_records, record_features
 from test_match_objects import record
 
 
@@ -22,6 +22,13 @@ class MetaWare(unittest.TestCase):
         self.assertEqual(result[-7], 0x99)
         with self.assertRaisesRegex(ValueError, 'iterated'):
             extended_records(marker + record(0xa2, b''))
+
+    def test_record_features_ignore_payload_lookalikes(self):
+        marker = b'\x80\xaa80386'
+        self.assertEqual(record_features(record(0xa0, marker)), (False, False))
+        self.assertEqual(record_features(record(0x88, marker) + record(0xa2, b'')), (True, True))
+        with self.assertRaisesRegex(ValueError, 'Truncated'):
+            record_features(b'\x88\x05\x00')
 
     def test_pinned_graph_member(self):
         root = Path(__file__).resolve().parents[2]

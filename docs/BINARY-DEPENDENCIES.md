@@ -829,3 +829,17 @@ The default build binds 6,045 assembly-owned bytes from the pinned
 12,838-byte CODE segment matches after resolving 692 fixups. The inventory in
 `historical-emu387-bindings.json` preserves existing C ownership and records
 the selected ranges. These bytes remain in the assembly total.
+
+### Regenerating historical bindings
+
+Use matching-decomp's `omf-candidates` with the pinned executable and archive.
+Repeat `--target-range START SIZE` for the object-relative CODE ranges under
+review. Pass the resulting survey to the generator.
+
+```powershell
+python tools/research_historical_vendor.py emu387 REFERENCE EMU387.LIB SURVEY.json OUTPUT.json
+```
+
+The supported kinds include `graphics105`, `clib105`, and `emu387`.
+The generator verifies the complete bound CODE segment and preserves existing
+source ownership. Review generated selections before replacing an inventory.

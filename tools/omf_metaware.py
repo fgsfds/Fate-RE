@@ -1,6 +1,23 @@
 """Read the 80386 MetaWare OMF dialect used by historical Watcom libraries."""
 
 
+def record_features(blob):
+    """Identify dialect markers and iterated data at record boundaries."""
+    cursor, metaware, iterated = 0, False, False
+    while cursor < len(blob):
+        if cursor + 3 > len(blob):
+            raise ValueError('Truncated OMF record')
+        kind = blob[cursor]
+        length = int.from_bytes(blob[cursor + 1:cursor + 3], 'little')
+        end = cursor + 3 + length
+        if length < 1 or end > len(blob):
+            raise ValueError('Truncated OMF record')
+        metaware |= kind == 0x88 and blob[cursor + 3:end - 1] == b'\x80\xaa80386'
+        iterated |= kind in (0xa2, 0xa3)
+        cursor = end
+    return metaware, iterated
+
+
 def extended_records(blob):
     """Convert 16-bit record tags carrying 32-bit offsets for the OMF reader.
 
