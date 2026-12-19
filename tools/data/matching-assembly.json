@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 4340,
-  "unique_code_bytes": 49314,
+  "routines": 4343,
+  "unique_code_bytes": 49308,
   "le_pointers": 1549,
   "non_routine_code_spans": [
     {
@@ -6849,30 +6849,6 @@
       "public_entry": "0x64cfd",
       "binary_offset": 0,
       "le_pointers": 9
-    },
-    {
-      "symbol": "install_timer_vector",
-      "source": "src/runtime/timer_hardware.asm",
-      "binary": "timer_hardware.bin",
-      "sha256": "8c277e80435d48d9910adfc0bbb969561e1301fcfef5141216a40938dd4bab15",
-      "bytes": 187,
-      "raw_offset": "0x8a3b5",
-      "loaded_address": "0x64db5",
-      "public_entry": "0x64db5",
-      "binary_offset": 184,
-      "le_pointers": 11
-    },
-    {
-      "symbol": "restore_timer_vector",
-      "source": "src/runtime/timer_hardware.asm",
-      "binary": "timer_hardware.bin",
-      "sha256": "18a7217d70095a5c34245027c125eb92315029b42ee879e76222def7372271e6",
-      "bytes": 124,
-      "raw_offset": "0x8a4c8",
-      "loaded_address": "0x64ec8",
-      "public_entry": "0x64ec8",
-      "binary_offset": 459,
-      "le_pointers": 6
     },
     {
       "symbol": "chain_original_timer",
@@ -53577,6 +53553,66 @@
       "public_entry": "0x69ad1",
       "binary_offset": 3,
       "le_pointers": 0
+    },
+    {
+      "symbol": "install_timer_vector_timer_vector_number_8a3fe_retained_0",
+      "source": "src/runtime/timer_hardware.asm",
+      "binary": "timer_hardware.bin",
+      "sha256": "1196567002c8005ac3108555fd67cfde6d2935454c88ae0fe9e356842fa2aa14",
+      "bytes": 73,
+      "raw_offset": "0x8a3b5",
+      "loaded_address": "0x64db5",
+      "public_entry": "0x64db5",
+      "binary_offset": 184,
+      "le_pointers": 5
+    },
+    {
+      "symbol": "install_timer_vector_timer_vector_number_8a3fe_retained_suffix_timer_vector_number_8a413_retained_0",
+      "source": "src/runtime/timer_hardware.asm",
+      "binary": "timer_hardware.bin",
+      "sha256": "adf5a00686af5659922725a0a1945f7faa692e0c737ce3885921125113d8da12",
+      "bytes": 19,
+      "raw_offset": "0x8a400",
+      "loaded_address": "0x64e00",
+      "public_entry": "0x64e00",
+      "binary_offset": 259,
+      "le_pointers": 2
+    },
+    {
+      "symbol": "install_timer_vector_timer_vector_number_8a3fe_retained_suffix_timer_vector_number_8a413_retained_suffix",
+      "source": "src/runtime/timer_hardware.asm",
+      "binary": "timer_hardware.bin",
+      "sha256": "ef9ff4f8e3bb42c57e71ad482967258720b390a0455b8d2a94a14e9206dcaed6",
+      "bytes": 91,
+      "raw_offset": "0x8a415",
+      "loaded_address": "0x64e15",
+      "public_entry": "0x64e15",
+      "binary_offset": 280,
+      "le_pointers": 4
+    },
+    {
+      "symbol": "restore_timer_vector_timer_vector_number_8a4fa_retained_0",
+      "source": "src/runtime/timer_hardware.asm",
+      "binary": "timer_hardware.bin",
+      "sha256": "0ae160668f906813807d96fe8634b7606619eb29b8db5f9ebd94ac09d076994f",
+      "bytes": 50,
+      "raw_offset": "0x8a4c8",
+      "loaded_address": "0x64ec8",
+      "public_entry": "0x64ec8",
+      "binary_offset": 459,
+      "le_pointers": 2
+    },
+    {
+      "symbol": "restore_timer_vector_timer_vector_number_8a4fa_retained_suffix",
+      "source": "src/runtime/timer_hardware.asm",
+      "binary": "timer_hardware.bin",
+      "sha256": "bac259c4fed4d9e4ecb18cef95c8888a4ddb00d0c01525f64c2a69cec8460ca7",
+      "bytes": 72,
+      "raw_offset": "0x8a4fc",
+      "loaded_address": "0x64efc",
+      "public_entry": "0x64efc",
+      "binary_offset": 511,
+      "le_pointers": 4
     }
   ]
 }

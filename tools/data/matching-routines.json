@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 15311,
-  "unique_code_bytes": 365325,
+  "routines": 15314,
+  "unique_code_bytes": 365331,
   "le_pointers": 21000,
   "non_routine_code_spans": [
     {
@@ -133131,6 +133131,26 @@
       "le_pointers": 1
     },
     {
+      "symbol": "timer_vector_number_8a3fe_",
+      "object": "tvnoop.obj",
+      "object_sha256": "17ad6f9899368cf077291c9cf16dedd5c8fbf99cba734ded94aa0ab8bd486e83",
+      "sha256": "2c8ff4b7149bec1f1463168a5996f96b879801ae126a40447a7d80306f055d05",
+      "raw_offset": "0x8a3fe",
+      "loaded_address": "0x64dfe",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "timer_vector_number_8a413_",
+      "object": "tvnoop.obj",
+      "object_sha256": "17ad6f9899368cf077291c9cf16dedd5c8fbf99cba734ded94aa0ab8bd486e83",
+      "sha256": "2c8ff4b7149bec1f1463168a5996f96b879801ae126a40447a7d80306f055d05",
+      "raw_offset": "0x8a413",
+      "loaded_address": "0x64e13",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
       "symbol": "mask_timer_irq_",
       "object": "timerirq.obj",
       "object_sha256": "a39198286444a95147983a5785035364a48d8a90bbafcc4061ba0429d08c57c0",
@@ -133151,9 +133171,19 @@
       "le_pointers": 1
     },
     {
+      "symbol": "timer_vector_number_8a4fa_",
+      "object": "tvnoop.obj",
+      "object_sha256": "17ad6f9899368cf077291c9cf16dedd5c8fbf99cba734ded94aa0ab8bd486e83",
+      "sha256": "2c8ff4b7149bec1f1463168a5996f96b879801ae126a40447a7d80306f055d05",
+      "raw_offset": "0x8a4fa",
+      "loaded_address": "0x64efa",
+      "bytes": 2,
+      "le_pointers": 0
+    },
+    {
       "symbol": "timer_vector_noop_",
       "object": "tvnoop.obj",
-      "object_sha256": "1207fced55e41d465a9d601d6b3cf331e421c18ac9fb207aa3fa12a13590ff02",
+      "object_sha256": "17ad6f9899368cf077291c9cf16dedd5c8fbf99cba734ded94aa0ab8bd486e83",
       "sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
       "raw_offset": "0x8a59d",
       "loaded_address": "0x64f9d",
@@ -134453,7 +134483,7 @@
     {
       "symbol": "audio_helper_region_end_",
       "object": "tvnoop.obj",
-      "object_sha256": "1207fced55e41d465a9d601d6b3cf331e421c18ac9fb207aa3fa12a13590ff02",
+      "object_sha256": "17ad6f9899368cf077291c9cf16dedd5c8fbf99cba734ded94aa0ab8bd486e83",
       "sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
       "raw_offset": "0x8c173",
       "loaded_address": "0x66b73",

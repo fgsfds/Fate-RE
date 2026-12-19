@@ -8588,6 +8588,14 @@ _split_assembly_c_slices(_row[0], ((_start, _start + 3),), 'read_seek_handle')
 SPLIT_ENTRY_POINTS.setdefault('pack_integer_with_sign_flag', 0x8f0ce - 0x25600)
 _split_assembly_c_slices('pack_integer_with_sign_flag', ((1, 3),), 'signed_pack_flags')
 
+# The DPMI timer vector number is supplied by the C constant helper.
+for _raw in (0x8a3fe, 0x8a413, 0x8a4fa):
+    _address = _raw - 0x25600
+    _row = next(row for row in ROUTINES if row[3] <= _address and _address + 2 <= row[3] + row[4])
+    _start = _address - _row[3]
+    SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
+    _split_assembly_c_slices(_row[0], ((_start, _start + 2),), f'timer_vector_number_{_raw:x}')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

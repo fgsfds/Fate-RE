@@ -88,12 +88,12 @@ install_timer_vector:
     nop
     nop
     mov ax, 0x204
-    mov bl, 8
+    times 2 db 0    ; Timer vector number supplied by C.
     int 0x31
     mov dword [old_vector_offset], edx
     mov word [old_vector_selector], cx
     mov ax, 0x205
-    mov bl, 8
+    times 2 db 0    ; Timer vector number supplied by C.
     mov edx, timer_irq - 0x10000
     mov cx, cs
     int 0x31
@@ -174,7 +174,7 @@ restore_timer_vector:
     nop
     nop
     mov ax, 0x205
-    mov bl, 8
+    times 2 db 0    ; Timer vector number supplied by C.
     mov cx, word [old_vector_selector]
     mov edx, dword [old_vector_offset]
     int 0x31
