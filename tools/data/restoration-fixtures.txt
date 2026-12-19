@@ -44,6 +44,7 @@ check_palette_lookup_init {exe} {build}/palinit.obj | palinit
 check_preparemirror {exe} {build}/prepmir.obj | prepmir
 check_complete_mirror {exe} {build}/cmpmir.obj | cmpmir
 check_transmaskwallscan {exe} {build}/transwal.obj | transwal
+check_vesa_init {exe} {build}/vesainit.obj {asm}/initialize_vesa_mode.bin | vesainit vesaq ceilspr
 check_transcol {exe} {build}/transcol.obj {build}/presext.obj | transcol presext
 check_load_art {exe} {build}/loadart.obj | loadart
 check_pushmove {exe} {build}/pushmove.obj --setup-object {build}/pusetup.obj --frame-object {build}/puframe.obj | pushmove pusetup puframe

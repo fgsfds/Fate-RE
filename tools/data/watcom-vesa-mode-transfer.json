@@ -1,0 +1,41 @@
+{
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "source_sha256": "64f1900c05ff8ad92557cb4ab6344285e84c30c9371820fa09fa2fd57e39455b",
+  "object_sha256": "f86b2a7be1468579334ee3775c778f63ae42968bc13519238af6c5f0e1039e6b",
+  "marker_object_sha256": "c0385b899acd2797f6f52eb7ef06b77e84c962754bc9d4ae7c2a05b65f7042ec",
+  "symbol": "initialize_vesa_mode_",
+  "raw_offset": 430860,
+  "bytes": 1067,
+  "compiler_bytes": 1067,
+  "inline_bytes": 0,
+  "inline_offsets": [],
+  "compiler_public": "initialize_vesa_mode_",
+  "compiler_public_bytes": 1073,
+  "compiler_slice": [
+    0,
+    1067
+  ],
+  "previous_compiler_ranges": [
+    [
+      178,
+      205
+    ],
+    [
+      891,
+      896
+    ],
+    [
+      908,
+      929
+    ]
+  ],
+  "previous_inline_ranges": [
+    [
+      896,
+      908
+    ]
+  ],
+  "net_compiler_bytes": 1014,
+  "previous_standalone_bytes": 1002,
+  "le_pointers": 59
+}

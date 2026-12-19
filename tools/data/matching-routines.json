@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 15341,
-  "unique_code_bytes": 366531,
-  "le_pointers": 21099,
+  "routines": 15340,
+  "unique_code_bytes": 367533,
+  "le_pointers": 21152,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -76353,7 +76353,7 @@
     {
       "symbol": "query_vesa_mode_",
       "object": "vesaq.obj",
-      "object_sha256": "ba32cd1c7760abe20a0db3c9fcece251b9b3e6cab28f7d8c64c2360dadd44cce",
+      "object_sha256": "7beebad572a318ddeffb22e2d3366a228be414dd905501e5c5f542f2421ab435",
       "sha256": "7ef905ad68205dfb466a8be6335a0cafaf0cff2b0173e85566c06494b15858f4",
       "raw_offset": "0x69128",
       "loaded_address": "0x43b28",
@@ -76371,24 +76371,14 @@
       "le_pointers": 6
     },
     {
-      "symbol": "copy_vesa_mode_list_",
+      "symbol": "initialize_vesa_mode_",
       "object": "vesainit.obj",
-      "object_sha256": "7afa38fef47fe58afe24348591c8d89eb197f6b9f8374c10076c7298cfc928bc",
-      "sha256": "1b86c6edca4fb579ceac423483f63b60614f192543ca508fbde364b0e1089551",
-      "raw_offset": "0x693be",
-      "loaded_address": "0x43dbe",
-      "bytes": 27,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "setup_software_framebuffer_",
-      "object": "vesainit.obj",
-      "object_sha256": "9e86803908484870f40b883b00db836ff01aeaac7723fba8af283a40174b8403",
-      "sha256": "6b8a2fde67349392825f88779905ecd0c50109f9c8a2eeea0f199d212286ec54",
-      "raw_offset": "0x69687",
-      "loaded_address": "0x44087",
-      "bytes": 38,
-      "le_pointers": 6
+      "object_sha256": "f86b2a7be1468579334ee3775c778f63ae42968bc13519238af6c5f0e1039e6b",
+      "sha256": "9675ba420a26aee3626b1ba332a71d867cb7a29d1bc6b790c92c1f967fa94e1c",
+      "raw_offset": "0x6930c",
+      "loaded_address": "0x43d0c",
+      "bytes": 1067,
+      "le_pointers": 59
     },
     {
       "symbol": "set_vesa_dac_width_",

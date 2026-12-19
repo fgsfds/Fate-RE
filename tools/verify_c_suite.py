@@ -8032,8 +8032,7 @@ OBJECT_NAMES.update({
     'allocate_video_dos_copy_far_call_': 'allocvid',
     'load_video_dos_segment_': 'allocvid',
     'get_vesa_mode_info_': 'allocvid',
-    'copy_vesa_mode_list_': 'vesainit',
-    'setup_software_framebuffer_': 'vesainit',
+    'initialize_vesa_mode_': 'vesainit',
     'map_video_memory_': 'mapvido',
 })
 

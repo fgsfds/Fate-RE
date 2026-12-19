@@ -114,12 +114,12 @@ def staged_sources(units):
     return files
 
 
-def dependencies(source, staged, *, aliases=None):
+def dependencies(source, staged, *, aliases=None, root=None):
     """Conservatively include both preprocessor branches, including nested .c files."""
     found = {}
     # Windows TEMP may use an 8.3 alias (RUNNER~1), while resolving a file
     # expands it to the long name. Compare paths in the same canonical form.
-    root = ROOT.resolve()
+    root = (ROOT if root is None else root).resolve()
 
     def visit(path):
         path = path.resolve()

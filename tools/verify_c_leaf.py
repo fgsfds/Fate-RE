@@ -32941,23 +32941,33 @@ LEAVES.update({
     'ficom_m16int_': (0x8dda8, 30),
     'ficomp_m16int_': (0x8ddc6, 30),
 })
-# Ghidra-identified VESA mode-list copy loop.
-FUNCTION_ADDRESSES['copy_vesa_mode_list_'] = 0x43dbe
-CODE_OFFSETS['copy_vesa_mode_list_'] = 0x693be
-LEAF_CODE_SLICES['copy_vesa_mode_list_'] = ('copy_vesa_mode_list_', 0, 0x1b, 28)
-LEAF_SECTION_BRANCHES['copy_vesa_mode_list_'] = (28, 27, {
-    0x06: (b'\x74', 0x16, 0x16),
-    0x14: (b'\xeb', 0, 0),
+# VBE controller probe, banked and linear paths. The final six private
+# restore bytes are checked in the full OMF context but never placed.
+# The actual five-byte jump remains a separately verified NASM span.
+FUNCTION_ADDRESSES.update({
+    'initialize_vesa_mode_': 0x43d0c,
+    **{name: LEAVES[name][0] - 0x25600 for name in (
+        'strncpy_', 'strncmp_', 'query_vesa_mode_', 'map_video_memory_', 'div_')},
 })
-LEAVES['copy_vesa_mode_list_'] = (0x693be, 0x1b)
-
-# Straight-line VESA software-framebuffer setup.
-DATA_OFFSETS['_video_pitch'] = 0x286b64
-DATA_OFFSETS['_video_height'] = 0x286b7c
-FUNCTION_ADDRESSES['setup_software_framebuffer_'] = 0x44087
-CODE_OFFSETS['setup_software_framebuffer_'] = 0x69687
-LEAF_CODE_SLICES['setup_software_framebuffer_'] = ('setup_software_framebuffer_', 0, 0x26, 39)
-LEAVES['setup_software_framebuffer_'] = (0x69687, 0x26)
+DATA_OFFSETS.update({
+    '_vesa_request_signature': 0x19e2,
+    '_vesa_reply_signature': 0x19e7,
+    '_vesa_not_supported_message': 0x19ec,
+    '_vesa_mode_not_found_message': 0x19fd,
+    '_vesa_pm_set_display_start': 0x13ff9,
+    '_vesa_controller_info': 0x1ec2a0,
+    '_page_offsets': 0x1ec4a0,
+    '_vesa_mode_list': 0x1ec720,
+    '_video_pitch': 0x286b64,
+    '_video_width': 0x286b68,
+    '_video_height': 0x286b7c,
+    '_framebuffer': 0x288116,
+})
+CODE_OFFSETS['initialize_vesa_mode_'] = 0x6930c
+LEAVES['initialize_vesa_mode_'] = (0x6930c, 0x42b)
+LEAF_CODE_SLICES['initialize_vesa_mode_'] = ('initialize_vesa_mode_', 0, 0x42b, 0x431)
+LEAF_CONTEXT_SHA256['initialize_vesa_mode_'] = 'afb2462ca0309fda4b44a7a47eab257e28f2d81a874d4a7c425ba1f877d98d69'
+LEAF_CONTEXT_RECORD_SHA256['initialize_vesa_mode_'] = '21af0678eaff399c630cdf25cb7a7e944240fe50fb6b51a496100e4b24ddcd51'
 
 # D9 constant handlers enter through an assembly ABI prefix, then execute the
 # verified Watcom C writeback before returning to an assembly continuation.

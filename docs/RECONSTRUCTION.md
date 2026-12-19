@@ -40,11 +40,11 @@ from reconstructed operands.
 ## Build inventories and evidence
 
 <!-- restoration-coverage:start -->
-- [C CODE inventory](../tools/data/matching-routines.json) covers 15,341 routines
-  and compiler-generated tables, totaling 366,531 bytes (88.40% of CODE).
+- [C CODE inventory](../tools/data/matching-routines.json) covers 15,340 routines
+  and compiler-generated tables, totaling 367,533 bytes (88.64% of CODE).
   This includes mixed C/inline-assembly objects, not just assembly-free C.
 - [Assembly CODE inventory](../tools/data/matching-assembly.json) covers
-  48,108 bytes (11.60% of CODE).
+  47,106 bytes (11.36% of CODE).
 - [Source DATA inventory](../tools/data/matching-initialized.json) covers
   95,525 stored bytes.
 - [Watcom font dependency](../tools/data/matching-graphics-font-dependency.json) supplies
@@ -102,9 +102,20 @@ Start with a successful exact build and its fresh `c.json` and `assembly.json`.
 Run with Capstone on Python's import path and use the pinned DOSBox executable.
 
 ```powershell
-python tools/stage_watcom_markers.py work/restoration-build work/inline-audit --dosbox <DOSBox.exe>
+python tools/stage_watcom_markers.py work/restoration-build work/inline-audit --dosbox <DOSBox.exe> --batch-size 128
 python tools/report_watcom_markers.py work/restoration-build work/inline-audit work/inline-audit.json
 ```
+
+For subsequent audits, choose a fresh output directory and add
+`--reuse-from work/inline-audit` to the batched stage. Use the previous
+retry directory for a retry stage. Reuse requires a completed local build
+and a matching `marker-cache.json` receipt. The driver checks DOSBox,
+compiler, runner, configuration, flags, instrumented sources, transitive
+includes and both output digests. It recompiles unrecognized dependencies
+and damaged pairs. Omit `--reuse-from` for a fresh build. The complete
+`count.bat` plan stays in the directory and the comparison always runs
+against the current production objects. These marked objects are for
+measurement only.
 
 The first command compiles a disposable source copy with markers around
 instruction-emitting Watcom auxiliaries. The report counts original bytes
@@ -128,6 +139,6 @@ conflicting or unbalanced markers, retry those objects with distinct
 end markers and add the retry directory to the report.
 
 ```powershell
-python tools/stage_watcom_markers.py work/restoration-build work/inline-retry --dosbox <DOSBox.exe> --retry-report work/inline-audit.json
+python tools/stage_watcom_markers.py work/restoration-build work/inline-retry --dosbox <DOSBox.exe> --batch-size 96 --retry-report work/inline-audit.json
 python tools/report_watcom_markers.py work/restoration-build work/inline-audit work/inline-final.json --retry-marker-dir work/inline-retry
 ```

@@ -18,7 +18,7 @@ def marker_batches(commands, batch_size):
     return [commands[i:i + batch_size] for i in range(0, len(commands), batch_size)]
 
 
-def run_staged(directory, dosbox, batch_size=None):
+def run_staged(directory, dosbox, batch_size=None, *, commands=None):
     directory = directory.resolve()
     env = dict(os.environ, SDL_VIDEODRIVER='dummy', SDL_AUDIODRIVER='dummy')
 
@@ -30,8 +30,9 @@ def run_staged(directory, dosbox, batch_size=None):
     if batch_size is None:
         run(directory / 'count.conf')
     else:
-        commands = [line for line in (directory / 'count.bat').read_text(encoding='ascii').splitlines()
-                    if re.match(r'^wcc386\s', line, re.I)]
+        if commands is None:
+            commands = [line for line in (directory / 'count.bat').read_text(encoding='ascii').splitlines()
+                        if re.match(r'^wcc386\s', line, re.I)]
         config = (directory / 'count.conf').read_text(encoding='ascii')
         (directory / 'part.conf').write_text(config.replace('call count.bat', 'call part.bat'),
                                              encoding='ascii')
@@ -119,11 +120,18 @@ if __name__ == '__main__':
     parser.add_argument('--dosbox', type=Path, help='Run the staged count with this DOSBox executable')
     parser.add_argument('--batch-size', type=int,
                         help='Run this many compilations per windowless DOSBox process')
+    parser.add_argument('--reuse-from', type=Path, metavar='PRIOR_STAGE',
+                        help='Reuse unchanged marked objects and logs from a completed batched stage')
     parser.add_argument('--retry-report', type=Path,
                         help='Retry objects with conflicting or missing end markers')
     args = parser.parse_args()
     if args.batch_size is not None and (args.batch_size < 1 or not args.dosbox):
         parser.error('--batch-size requires --dosbox and a positive value')
+    if args.reuse_from and not args.batch_size:
+        parser.error('--reuse-from requires --batch-size and --dosbox')
     stage(args.build, args.marker_dir, args.retry_report)
-    if args.dosbox:
-        run_staged(args.marker_dir, args.dosbox, args.batch_size)
+    if args.batch_size:
+        from marker_reuse import compile_markers
+        compile_markers(args.marker_dir, args.dosbox, args.batch_size, run_staged, args.reuse_from)
+    elif args.dosbox:
+        run_staged(args.marker_dir, args.dosbox)

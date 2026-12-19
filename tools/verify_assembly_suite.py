@@ -3721,98 +3721,13 @@ PATH_MOVEMENT_PARTS = (
 )
 PATH_MOVEMENT_POINTERS = {104465: 985564, 104476: 1057472, 104482: 2637984, 104535: 1026452, 104543: 2818208, 104566: 2818208, 104573: 1026452, 104744: 1026452, 104771: 1026452, 104787: 1058474, 104800: 1058474, 104809: 1058474, 104848: 2818208, 104881: 2818208, 104994: 2818208, 105027: 2818208, 105190: 1057472, 105203: 1058975, 105215: 1057472, 105229: 1058975, 105241: 1026452, 105251: 1058975, 105272: 1057472, 105315: 1057472, 105337: 1026452, 105344: 2818208, 105375: 1026452, 105382: 2818208, 105508: 2572320, 105540: 3130280, 105547: 1020436}
 
-INITIALIZE_VESA_PREFIX_POINTERS = {
-        0x11: 0x93ff4,
-        0x24: 0x26c2a0,
-        0x2a: 0x93ff4,
-        0x2f: 0x819e2,
-        0x52: 0x26c2a0,
-        0x70: 0x819e7,
-        0x75: 0x26c2a0,
-        0x83: 0x819ec,
-        0x95: 0x26c2ae,
-        0x9b: 0x26c2ae,
-        0xae: 0x26c720,
-    }
-INITIALIZE_VESA_SUFFIX_POINTERS = {
-        0x1: 0x26c720,
-        0x7: 0x306b68,
-        0xd: 0x306b7c,
-        0x72: 0x306b64,
-        0x88: 0x306b78,
-        0x13c: 0x93ff5,
-        0x147: 0x93ff9,
-        0x16b: 0x306b78,
-        0x172: 0x30811a,
-        0x177: 0x308116,
-        0x17d: 0x306b60,
-        0x18d: 0x306b7c,
-        0x192: 0x306b84,
-        0x197: 0x306b64,
-        0x1a1: 0x306b70,
-        0x1a6: 0x306b58,
-        0x1ad: 0x306b74,
-        0x1b2: 0x306b78,
-        0x1ba: 0x306b58,
-        0x1c3: 0x26c5a0,
-        0x1c9: 0x306b70,
-        0x223: 0x306b5c,
-        0x22b: 0x306b5c,
-        0x237: 0x306b5c,
-        0x243: 0x306b5c,
-        0x24f: 0x306b5c,
-        0x25b: 0x306b5c,
-        0x267: 0x306b5c,
-        0x273: 0x306b60,
-        0x289: 0x306b78,
-        0x29c: 0x306b84,
-        0x2a2: 0x306b70,
-        0x2a8: 0x306b74,
-        0x2af: 0x306b64,
-        0x2b6: 0x306b7c,
-        0x2c0: 0x306b70,
-        0x2c5: 0x93ff0,
-        0x2cb: 0x306b84,
-        0x2d0: 0x306b74,
-        0x2d6: 0x306b78,
-        0x2df: 0x306b84,
-        0x2e8: 0x306b54,
-        0x2f7: 0x306b64,
-        0x30c: 0x306b70,
-        0x314: 0x26c49c,
-        0x325: 0x26c49e,
-        0x32b: 0x306b78,
-        0x345: 0x819fd,
-    }
-_vesa_c_start, _vesa_c_end = 0x2ae, 0x2d4
-_vesa_c_fixups = {0x2af, 0x2b6, 0x2c0, 0x2c5, 0x2cb, 0x2d0}
-if {site for site in INITIALIZE_VESA_SUFFIX_POINTERS
-        if _vesa_c_start <= site < _vesa_c_end} != _vesa_c_fixups:
-    raise ValueError('Unexpected VESA software-framebuffer fixups')
-INITIALIZE_VESA_MIDDLE_POINTERS = {
-    site: target for site, target in INITIALIZE_VESA_SUFFIX_POINTERS.items()
-    if site < _vesa_c_start
-}
-INITIALIZE_VESA_SUFFIX_POINTERS = {
-    site - _vesa_c_end: target
-    for site, target in INITIALIZE_VESA_SUFFIX_POINTERS.items()
-    if site >= _vesa_c_end
-}
-INITIALIZE_VESA_PARTS = (
-    ('initialize_vesa_mode_prefix', 0x43d0c, 0xb2, INITIALIZE_VESA_PREFIX_POINTERS),
-    ('initialize_vesa_mode_middle', 0x43dd9, 0x2ae, INITIALIZE_VESA_MIDDLE_POINTERS),
-    ('initialize_vesa_mode_suffix', 0x440ad, 0x8f, INITIALIZE_VESA_SUFFIX_POINTERS),
-)
-INITIALIZE_VESA_GROUP_PARTS = tuple(
-    (name, address, size) for name, address, size, _ in INITIALIZE_VESA_PARTS)
-
 ROUTINES = [
     ('allocate_video_dos_memory_tail', 'fate/allocate_video_dos_memory.asm', 'allocate_video_dos_memory_tail.bin', 0x43ad5, 83,
      {27: 0x93fec, 61: 0x93fec}),
     ('map_video_memory', 'fate/map_video_memory.asm', 'map_video_memory.bin', 0x43b71, 411,
      {53: 0x8195f, 194: 0x8197d, 245: 0x306b58, 254: 0x306b58, 299: 0x819a1, 380: 0x819c1}),
-    *((name, 'fate/initialize_vesa_mode.asm', 'initialize_vesa_mode.bin', address, size, expected)
-      for name, address, size, expected in INITIALIZE_VESA_PARTS),
+    ('initialize_vesa_mode_return', 'fate/initialize_vesa_mode.asm', 'initialize_vesa_mode.bin',
+     0x44137, 5, {}),
     ('initialize_ipx', 'fate/initialize_ipx.asm', 'initialize_ipx.bin', 0x41694, 945,
      {61: 0x20fdc0, 70: 0x818fe, 84: 0x20fdc0, 90: 0x20fde4, 99: 0x20fde0, 108: 0x20fdd4, 117: 0x20fdac, 126:
       0x20fda0, 138: 0x20fd98, 150: 0x20fda4, 164: 0x20fd9c, 172: 0x20fdc0, 178: 0x20fdb0, 193: 0x20fdb8, 201:
@@ -5617,7 +5532,7 @@ GROUP_SLICES = {
                 'thline_': (0, 290), 'thlineskipmodify_': (80, 290)}
 
 # The renderers pack their NASM sections in part order.
-for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS, DRAWALLS_PARTS, GETZRANGE_PARTS, CLIPMOVE_PARTS, GETCLIPLINES_PARTS, NEARTAG_PARTS, HITSCAN_PARTS, ROTATED_SPRITE_PARTS, DRAWMAPVIEW_PARTS, CLIPPOLY_PARTS, FILLPOLYGON_PARTS, DRAW_2D_MAP_PARTS, DRAWROOMS_PARTS, SCANSECTOR_PARTS, GROUSCAN_PARTS, MAP_OVERLAY_PARTS, INVENTORY_PANEL_PARTS, SAVE_PREVIEW_PARTS, PATH_TARGET_PARTS, PATH_MOVEMENT_PARTS, INITIALIZE_VESA_GROUP_PARTS):
+for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS, DRAWALLS_PARTS, GETZRANGE_PARTS, CLIPMOVE_PARTS, GETCLIPLINES_PARTS, NEARTAG_PARTS, HITSCAN_PARTS, ROTATED_SPRITE_PARTS, DRAWMAPVIEW_PARTS, CLIPPOLY_PARTS, FILLPOLYGON_PARTS, DRAW_2D_MAP_PARTS, DRAWROOMS_PARTS, SCANSECTOR_PARTS, GROUSCAN_PARTS, MAP_OVERLAY_PARTS, INVENTORY_PANEL_PARTS, SAVE_PREVIEW_PARTS, PATH_TARGET_PARTS, PATH_MOVEMENT_PARTS):
     _group_size = sum(size for _, _, size in _parts)
     _group_offset = 0
     for _name, _, _size in _parts:
@@ -5675,9 +5590,7 @@ DATA_POINTER_SITES = {
        for name, address, size in ROTATED_SPRITE_PARTS},
     'allocate_video_dos_memory_tail': (27, 61,),
     'map_video_memory': (53, 194, 245, 254, 299, 380,),
-    'initialize_vesa_mode_prefix': tuple(INITIALIZE_VESA_PREFIX_POINTERS),
-    'initialize_vesa_mode_middle': tuple(INITIALIZE_VESA_MIDDLE_POINTERS),
-    'initialize_vesa_mode_suffix': tuple(INITIALIZE_VESA_SUFFIX_POINTERS),
+    'initialize_vesa_mode_return': (),
     'initialize_ipx': (61, 70, 84, 90, 99, 108, 117, 126, 138, 150, 164, 172, 178, 193, 201, 207, 215, 221, 226,
      245, 261, 289, 321, 327, 337, 342, 349, 357, 362, 404, 414, 422, 432, 441, 450, 460, 481, 487, 507, 528,
      536, 555, 574, 590, 596, 601, 611, 617, 627, 635, 641, 650, 655, 666, 672, 682, 692, 700, 709, 719, 725,
