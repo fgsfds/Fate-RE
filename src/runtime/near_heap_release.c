@@ -28,8 +28,12 @@ extern void select_backing_kind(void);
 #pragma aux select_backing_kind = "test ecx,ecx" "db 75h, 12h" /* marker-rel8 +1,+2 */ modify exact [];
 
 /* Keep the interrupt and hardware carry/selector handling at the ABI boundary. */
+extern void dpmi_high(unsigned char);
+#pragma aux dpmi_high = "" parm [ah] modify exact [];
+extern void dpmi_low(unsigned char);
+#pragma aux dpmi_low = "" parm [al] modify exact [];
 extern void dpmi_release(void);
-#pragma aux dpmi_release = "mov ah,5" "mov al,2" "int 31h" "db 0ebh, 0c2h" /* marker-rel8 -3,-3 */ modify exact [eax];
+#pragma aux dpmi_release = "int 31h" "db 0ebh, 0c2h" /* marker-rel8 -3,-3 */ modify exact [eax];
 extern void dos_release(void);
 #pragma aux dos_release = "push es" "mov es,ax" "mov ah,49h" "int 21h" \
     "rcl eax,1" "ror eax,1" "pop es" "db 0ebh, 0b2h" /* marker-rel8 -4,-4 */ modify exact [eax];
@@ -95,6 +99,8 @@ void release_empty_heaps(void)
     in_eax(from_eax() >> 16);
     in_di_word(heap_backing()->handle.words[0]);
     in_esi(from_eax());
+    dpmi_high(5);
+    dpmi_low(2);
     dpmi_release();
     in_eax(from_ecx());
     dos_release();

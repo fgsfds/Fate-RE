@@ -4,9 +4,9 @@
   "report_sha256": "0c3e3bda5f3dd4e0c3e869565ab9adc277b9871277cecd40e2b5dbe38b10542d",
   "method": "Watcom 10.5 marker comparison with a distinct-end retry. Reviewed byte-identical transfers cover format conversion, rendering spans and DAC register setup. Unresolved routines remain unattributed.",
   "code_bytes": 414639,
-  "compiler_instructions": 338639,
+  "compiler_instructions": 338651,
   "compiler_tables_and_alignment": 2607,
-  "inline_assembly": 18522,
+  "inline_assembly": 18510,
   "standalone_assembly": 51291,
   "unattributed": 3580,
   "measured_routines": 14656,
@@ -258,6 +258,21 @@
       "source": "src/runtime/graphics_pattern_whole.c",
       "evidence": "tools/data/watcom-patwhole-index-transfer.json",
       "sha256": "a3af83ab11a8a83e9af70eb378b7ba5f4068d666389385f122a9471d1ca0218a"
+    },
+    {
+      "source": "src/runtime/near_heap_allocate.c",
+      "evidence": "tools/data/watcom-heap-allocate-function-transfer.json",
+      "sha256": "02731038796ba2ea95ec5969f44c044cd3ebec301c87d9022a37b3a0dede5df2"
+    },
+    {
+      "source": "src/runtime/near_heap_release.c",
+      "evidence": "tools/data/watcom-heap-release-function-transfer.json",
+      "sha256": "a155673c52502ace7f0da8f7a4ffbadc3315ca636fcbdebb00f3114d0f38ae6f"
+    },
+    {
+      "source": "src/runtime/near_heap_resize.c",
+      "evidence": "tools/data/watcom-heap-resize-function-transfer.json",
+      "sha256": "2d7c2f60c4cfa8b09f27d25da0ef4bbcc052be54b724b6a73348bd1aaeec40f3"
     }
   ],
   "standalone_transfers": [

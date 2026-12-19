@@ -76,8 +76,12 @@ extern void in_dh(unsigned char);
 #pragma aux in_dh = parm [dh] modify exact [];
 
 /* DPMI 0503h returns a new address in BX:CX and a handle in SI:DI. */
+extern void dpmi_high(unsigned char);
+#pragma aux dpmi_high = "" parm [ah] modify exact [];
+extern void dpmi_low(unsigned char);
+#pragma aux dpmi_low = "" parm [al] modify exact [];
 extern void dpmi_resize(void);
-#pragma aux dpmi_resize = "mov ah,5" "mov al,3" "int 31h" "sbb eax,eax" "inc eax" "db 74h, 10h" /* marker-rel8 0,+1 */ modify exact [eax ebx ecx esi edi];
+#pragma aux dpmi_resize = "int 31h" "sbb eax,eax" "inc eax" "db 74h, 10h" /* marker-rel8 0,+1 */ modify exact [eax ebx ecx esi edi];
 
 extern void require_resize_result(void);
 #pragma aux require_resize_result = "test eax,eax" "db 74h, 6bh" /* marker-rel8 +6,+7 */ modify exact [];
@@ -211,6 +215,8 @@ void resize_heap_target(void)
     in_bx(from_bx() >> 16);
     in_di_word(BACKING(from_ax())->handle[0]);
     in_si_word(BACKING(from_ax())->handle[1]);
+    dpmi_high(5);
+    dpmi_low(3);
     dpmi_resize();
     in_ax_word(from_bx_word());
     in_ax(from_ax() << 16);

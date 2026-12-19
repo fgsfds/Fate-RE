@@ -45,8 +45,12 @@ extern void request_in_dx(void);
 #pragma aux request_in_dx = "mov edx,[esp]" modify exact [edx];
 
 /* DPMI 0501h allocates BX:CX bytes and returns BX:CX address and SI:DI handle. */
+extern void dpmi_high(unsigned char);
+#pragma aux dpmi_high = "" parm [ah] modify exact [];
+extern void dpmi_low(unsigned char);
+#pragma aux dpmi_low = "" parm [al] modify exact [];
 extern void dpmi_allocate(void);
-#pragma aux dpmi_allocate = "mov ah,5" "mov al,1" "int 31h" "sbb eax,eax" "inc eax" "db 74h, 10h" /* marker-rel8 0,+1 */ modify exact [eax ebx ecx esi edi];
+#pragma aux dpmi_allocate = "int 31h" "sbb eax,eax" "inc eax" "db 74h, 10h" /* marker-rel8 0,+1 */ modify exact [eax ebx ecx esi edi];
 
 extern void require_dpmi_address(void);
 #pragma aux require_dpmi_address = "test eax,eax" "db 74h, 19h" /* marker-rel8 +2,+3 */ modify exact [];
@@ -127,6 +131,8 @@ void allocate_dpmi_heap(void)
     in_ax(from_ax() >> 16);
     request_in_cx();
     in_bx(from_ax());
+    dpmi_high(5);
+    dpmi_low(1);
     dpmi_allocate();
     in_ax_word(from_bx_word());
     in_ax(from_ax() << 16);

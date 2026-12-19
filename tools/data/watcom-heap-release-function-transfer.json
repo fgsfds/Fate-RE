@@ -1,0 +1,48 @@
+{
+  "symbol": "release_empty_heaps_",
+  "bytes": 94,
+  "previous_inline": 45,
+  "transferred_ranges": [
+    [
+      65,
+      69
+    ]
+  ],
+  "inline_bytes": 41,
+  "inline_offsets": [
+    [
+      0,
+      5
+    ],
+    [
+      11,
+      19
+    ],
+    [
+      29,
+      33
+    ],
+    [
+      51,
+      55
+    ],
+    [
+      69,
+      73
+    ],
+    [
+      75,
+      89
+    ],
+    [
+      92,
+      94
+    ]
+  ],
+  "before_source_sha256": "5e04a351ef4894dcf875a4af468cced3b72483cf350223bb3b3afeff94ffbb91",
+  "source_sha256": "ccb6539ce34c8b8f112590c01d4c0f4781049911a9a8c216e5561eb242b08e44",
+  "ordinary_object_sha256": "1a5b0067121e15100bd1b85a5b47179bfb0ccb1b686a717d18546f7d7674cad4",
+  "marker_object_sha256": "d1cf20c0cb7e1d4a719556225feb812d64636e6b17b43fcc0d5dc24707659e43",
+  "baseline_marker_sha256": "531da7ced0b3796724846d5d3a4342f462847bc2e7dc025b66ea07ef13d6cd03",
+  "method": "Complete CODE and fixup comparison. Marked CODE isolates DPMI function-number constants."
+}
