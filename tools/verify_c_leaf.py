@@ -34399,6 +34399,17 @@ for _name, _raw, _start, _end in (
     LEAF_CODE_SLICES[_name] = ('scroll_text_window_', _start, _end, 421)
 
 # The counted text draft currently matches only these instruction spans.
+from x87_top_placements import CLEAR_TAG_OFFSETS, SET_TAG_OFFSETS
+LEAF_CONTEXT_SHA256['clear_x87_tag_'] = 'a4dc3ce5833c530b572c8367b0ae138920e77b702e11e66e0a59929b5759e223'
+LEAF_CONTEXT_SHA256['set_x87_tag_'] = '08fd52b59d6fd894590ed4e7e7e351bfb8b7d3a178a235dce624a033307013c9'
+for _kind, _offsets, _public in (('clear', CLEAR_TAG_OFFSETS, 'clear_x87_tag_'),
+                                ('set', SET_TAG_OFFSETS, 'set_x87_tag_')):
+    LEAF_CONTEXT_FIXUPS[_public] = {}
+    for _raw in _offsets:
+        _symbol = f'x87_tag_{_kind}_{_raw:x}_'
+        LEAVES[_symbol] = (_raw, 5)
+        LEAF_CODE_SLICES[_symbol] = (_public, 0, 5, 6)
+
 from x87_top_placements import RAW_OFFSETS as X87_TOP_OFFSETS
 LEAF_CONTEXT_SHA256['set_x87_top_'] = 'b83f8ebba41f73d0a468f1e59f5368c8e1456a2c219d334e956d395912a0d61a'
 LEAF_CONTEXT_FIXUPS['set_x87_top_'] = {}

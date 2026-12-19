@@ -215,6 +215,8 @@ class CoverageRanges(unittest.TestCase):
         field_ranges.update((raw - 0x25600, size) for raw, size in EXTENDED_STORE_SITES)
         from verify_c_leaf import FP_CONSTANT_SITES
         field_ranges.update((raw - 0x25600, 5) for _, raw in FP_CONSTANT_SITES)
+        from x87_top_placements import CLEAR_TAG_OFFSETS, SET_TAG_OFFSETS
+        field_ranges.update((raw - 0x25600, 5) for raw in CLEAR_TAG_OFFSETS + SET_TAG_OFFSETS)
         from x87_top_placements import RAW_OFFSETS as X87_TOP_OFFSETS
         field_ranges.update((raw - 0x25600, 5) for raw in X87_TOP_OFFSETS)
         from verify_c_leaf import _X87_EXTRA_ADDRESSES
@@ -247,6 +249,7 @@ class CoverageRanges(unittest.TestCase):
                          or r[0].startswith(symbol + '_fp_constant_')
                          or r[0].startswith(symbol + '_more_fields_')
                          or r[0].startswith(symbol + '_extended_store_')
+                         or r[0].startswith(symbol + '_x87_tag_')
                          or r[0].startswith(symbol + '_x87_top_')
                          or r[0].startswith(symbol + '_slot_address_')]
                 if symbol in actual and not parts:
@@ -261,7 +264,7 @@ class CoverageRanges(unittest.TestCase):
                 for name, _, _, start, length, _ in sorted(parts, key=lambda row: row[3]):
                     self.assertEqual(start, cursor)
                     self.assertEqual(suite.GROUP_SLICES[name], (offset + start - address, group_size))
-                    if name.rsplit('_', 2)[-2] == 'c' and any(tag in name for tag in ('_field_reads_c_', '_word_op_c_', '_exponent_bias_c_', '_extended_sign_c_', '_extended_bits_c_', '_fp_immediate_c_', '_fp_constant_', '_more_fields_c_', '_extended_store_c_', '_x87_top_c_', '_slot_address_')):
+                    if name.rsplit('_', 2)[-2] == 'c' and any(tag in name for tag in ('_field_reads_c_', '_word_op_c_', '_exponent_bias_c_', '_extended_sign_c_', '_extended_bits_c_', '_fp_immediate_c_', '_fp_constant_', '_more_fields_c_', '_extended_store_c_', '_x87_tag_c_', '_x87_top_c_', '_slot_address_')):
                         self.assertIn((start, length), field_ranges)
                     cursor += length
                 self.assertEqual(cursor, address + size)
