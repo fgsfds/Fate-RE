@@ -535,6 +535,15 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.
+
+Historical libraries supply the following subset of standalone
+assembly in the default build. These bytes receive no C source credit.
+
+| Dependency | Bytes | Percent of CODE |
+| --- | ---: | ---: |
+| Watcom GRAPH.LIB | 3,124 | 0.753% |
+| Watcom CLIB3R.LIB | 1,143 | 0.276% |
+| Watcom EMU387.LIB | 6,045 | 1.458% |
 <!-- code-attribution:end -->
 
 The bundled build uses the recovered Watcom 10.5 compiler. Its hash and version banner are verified. The original game compiler version remains unconfirmed. The optional Watcom 10.0a build requires a separate local installation. See [compiler recovery](WATCOM-105-RECOVERY.md).

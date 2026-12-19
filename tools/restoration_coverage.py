@@ -226,7 +226,37 @@ UNATTRIBUTED_BYTES = AUDIT['unattributed']
 COMPILER_TABLE_BYTES = AUDIT['compiler_tables_and_alignment']
 
 
-def attribution_text(c_bytes, asm_bytes, inline=INLINE_BYTES, unknown=UNATTRIBUTED_BYTES):
+def library_code_bytes(rows, assembly):
+    """Count disjoint historical selections covered by standalone assembly."""
+    spans = sorted((int(r['raw_offset'], 16), r['bytes']) for r in assembly)
+    selected = sorted((r['address'] + 0x25600 + start, size)
+                      for r in rows for start, size in r.get('slices', [[0, r['size']]]))
+    if any(size <= 0 for _, size in selected) or any(
+            a + n > b for (a, n), (b, _) in zip(selected, selected[1:])):
+        raise ValueError('Overlapping historical CODE selections')
+    for start, size in selected:
+        covered = sum(max(0, min(start + size, a + n) - max(start, a)) for a, n in spans)
+        if covered != size:
+            raise ValueError('Historical CODE selection lacks assembly ownership')
+    return sum(size for _, size in selected)
+
+
+def default_library_counts(directory):
+    assembly = json.loads((directory / 'matching-assembly.json').read_text(encoding='utf-8'))
+    spans = assembly['spans'] + assembly.get('non_routine_code_spans', [])
+    libraries = (
+        ('Watcom GRAPH.LIB', 'historical-graphics105-bindings'),
+        ('Watcom CLIB3R.LIB', 'historical-clib105-bindings'),
+        ('Watcom EMU387.LIB', 'historical-emu387-bindings'),
+    )
+    rows = [(label, json.loads((directory / (name + '.json')).read_text(encoding='utf-8')))
+            for label, name in libraries]
+    library_code_bytes([row for _, members in rows for row in members], spans)
+    return [(label, library_code_bytes(members, spans)) for label, members in rows]
+
+
+def attribution_text(c_bytes, asm_bytes, inline=INLINE_BYTES, unknown=UNATTRIBUTED_BYTES,
+                     libraries=None):
     total = c_bytes + asm_bytes
     compiler = c_bytes - inline - unknown - COMPILER_TABLE_BYTES
     if total != 414639 or min(compiler, inline, unknown, asm_bytes) < 0:
@@ -239,14 +269,19 @@ def attribution_text(c_bytes, asm_bytes, inline=INLINE_BYTES, unknown=UNATTRIBUT
         ('Unattributed code', unknown),
         ('**Known assembly including inline assembly**', asm_bytes + inline),
     )
-    return '\n'.join((ATTR_START,
+    result = [ATTR_START,
         '| CODE attribution (bundled Watcom 10.5) | Bytes | Percent |',
         '| --- | ---: | ---: |',
         *(f'| {name} | {n:,} | {100*n/total:.3f}% |' for name, n in rows),
         '',
         'Unresolved marker measurements may include assembly. The known assembly total',
-        'excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.',
-        ATTR_END))
+        'excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.']
+    if libraries is not None:
+        result.extend(('', 'Historical libraries supply the following subset of standalone',
+                       'assembly in the default build. These bytes receive no C source credit.',
+                       '', '| Dependency | Bytes | Percent of CODE |', '| --- | ---: | ---: |'))
+        result.extend(f'| {name} | {size:,} | {100*size/total:.3f}% |' for name, size in libraries)
+    return '\n'.join((*result, ATTR_END))
 
 
 def readme_attribution_text(asm_bytes):
@@ -312,7 +347,8 @@ def main():
     inventory = ROOT / 'tools/data'
     c = json.loads((inventory / 'matching-routines.json').read_text(encoding='utf-8'))
     asm = json.loads((inventory / 'matching-assembly.json').read_text(encoding='utf-8'))
-    attribution = attribution_text(c['unique_code_bytes'], asm['unique_code_bytes'])
+    attribution = attribution_text(c['unique_code_bytes'], asm['unique_code_bytes'],
+                                   libraries=default_library_counts(inventory))
     for path in (ROOT / 'docs/RECONSTRUCTION.md', ROOT / 'README.md',
                  ROOT / 'docs/C-RESTORATION-PROGRESS.md'):
         text = path.read_text(encoding='utf-8')

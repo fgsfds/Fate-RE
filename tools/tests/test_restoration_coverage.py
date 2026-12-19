@@ -9,10 +9,19 @@ import restoration_coverage
 
 from compare_exe import TARGET_SHA256
 from restoration_coverage import (START, END, ATTR_START, ATTR_END, attribution_text,
-                                  coverage_text, update_document, update_attribution, text_sha_matches)
+                                  coverage_text, update_document, update_attribution, text_sha_matches,
+                                  library_code_bytes)
 
 
 class CoverageRendering(unittest.TestCase):
+    def test_library_selections_require_disjoint_assembly_ownership(self):
+        assembly = [dict(raw_offset='0x25600', bytes=8), dict(raw_offset='0x25608', bytes=8)]
+        rows = [dict(address=0, size=16, slices=[[2, 5], [8, 4]])]
+        self.assertEqual(library_code_bytes(rows, assembly), 9)
+        with self.assertRaisesRegex(ValueError, 'Overlapping'):
+            library_code_bytes(rows + rows, assembly)
+        with self.assertRaisesRegex(ValueError, 'lacks assembly'):
+            library_code_bytes([dict(address=0, size=17)], assembly)
     def setUp(self):
         temporary = TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
