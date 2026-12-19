@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 15314,
-  "unique_code_bytes": 365331,
+  "routines": 15321,
+  "unique_code_bytes": 365366,
   "le_pointers": 21000,
   "non_routine_code_spans": [
     {
@@ -147151,6 +147151,16 @@
       "le_pointers": 0
     },
     {
+      "symbol": "graphics_port_95ea9_",
+      "object": "gfxports.obj",
+      "object_sha256": "81844cb347ed9276d0d55a5fe0c5647af9f922a670e0f665e5f045933f6bec4d",
+      "sha256": "17885663e82a11344e87094e8175413e4c4e6ca2858cfdd31c3ec8b3fac5768e",
+      "raw_offset": "0x95ea9",
+      "loaded_address": "0x708a9",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
       "symbol": "graphics_register_95eb3_",
       "object": "gfxregs.obj",
       "object_sha256": "6405478e74f9aaee79a1f2200c56ba098e9f48a6ce3ced9a1bd0b9d02f9a815a",
@@ -147251,6 +147261,16 @@
       "le_pointers": 0
     },
     {
+      "symbol": "graphics_port_95f46_",
+      "object": "gfxports.obj",
+      "object_sha256": "81844cb347ed9276d0d55a5fe0c5647af9f922a670e0f665e5f045933f6bec4d",
+      "sha256": "d18edb0c7ee668a4735a01394a4427ec42c3255bf4a47829eff3a7d972345c71",
+      "raw_offset": "0x95f46",
+      "loaded_address": "0x70946",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
       "symbol": "graphics_byte_op_95f58_",
       "object": "gfxbytes.obj",
       "object_sha256": "3673733889bdd593df54c5744cbd3b7be6a3d8a4c935240d2db9f7db0f42fa94",
@@ -147278,6 +147298,16 @@
       "raw_offset": "0x95f5b",
       "loaded_address": "0x7095b",
       "bytes": 3,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "graphics_port_95f5e_",
+      "object": "gfxports.obj",
+      "object_sha256": "81844cb347ed9276d0d55a5fe0c5647af9f922a670e0f665e5f045933f6bec4d",
+      "sha256": "d18edb0c7ee668a4735a01394a4427ec42c3255bf4a47829eff3a7d972345c71",
+      "raw_offset": "0x95f5e",
+      "loaded_address": "0x7095e",
+      "bytes": 5,
       "le_pointers": 0
     },
     {
@@ -147437,6 +147467,16 @@
       "sha256": "e0c0a3044aec0a1e7a61970b3b6489ec31c32f1daded3cab270a49791d2966a5",
       "raw_offset": "0x96011",
       "loaded_address": "0x70a11",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "graphics_port_96019_",
+      "object": "gfxports.obj",
+      "object_sha256": "81844cb347ed9276d0d55a5fe0c5647af9f922a670e0f665e5f045933f6bec4d",
+      "sha256": "17885663e82a11344e87094e8175413e4c4e6ca2858cfdd31c3ec8b3fac5768e",
+      "raw_offset": "0x96019",
+      "loaded_address": "0x70a19",
       "bytes": 5,
       "le_pointers": 0
     },
@@ -149541,6 +149581,16 @@
       "le_pointers": 0
     },
     {
+      "symbol": "graphics_port_978cb_",
+      "object": "gfxports.obj",
+      "object_sha256": "81844cb347ed9276d0d55a5fe0c5647af9f922a670e0f665e5f045933f6bec4d",
+      "sha256": "17885663e82a11344e87094e8175413e4c4e6ca2858cfdd31c3ec8b3fac5768e",
+      "raw_offset": "0x978cb",
+      "loaded_address": "0x722cb",
+      "bytes": 5,
+      "le_pointers": 0
+    },
+    {
       "symbol": "write_restore_sequencer_port_",
       "object": "planwr.obj",
       "object_sha256": "3408e946fe8a81285ec78d02c4f996a10cda2d7185a6ec751a5d9fe684498aa9",
@@ -149579,6 +149629,16 @@
       "loaded_address": "0x72374",
       "bytes": 7,
       "le_pointers": 1
+    },
+    {
+      "symbol": "graphics_port_979b5_",
+      "object": "gfxports.obj",
+      "object_sha256": "81844cb347ed9276d0d55a5fe0c5647af9f922a670e0f665e5f045933f6bec4d",
+      "sha256": "17885663e82a11344e87094e8175413e4c4e6ca2858cfdd31c3ec8b3fac5768e",
+      "raw_offset": "0x979b5",
+      "loaded_address": "0x723b5",
+      "bytes": 5,
+      "le_pointers": 0
     },
     {
       "symbol": "graphics_byte_op_979d0_",
@@ -150319,6 +150379,16 @@
       "loaded_address": "0x72940",
       "bytes": 5,
       "le_pointers": 1
+    },
+    {
+      "symbol": "graphics_port_97f49_",
+      "object": "gfxports.obj",
+      "object_sha256": "81844cb347ed9276d0d55a5fe0c5647af9f922a670e0f665e5f045933f6bec4d",
+      "sha256": "d18edb0c7ee668a4735a01394a4427ec42c3255bf4a47829eff3a7d972345c71",
+      "raw_offset": "0x97f49",
+      "loaded_address": "0x72949",
+      "bytes": 5,
+      "le_pointers": 0
     },
     {
       "symbol": "bank_state_97f64_",

@@ -240,6 +240,8 @@ class CoverageRanges(unittest.TestCase):
         field_ranges.add((0x97804 - 0x25600, 4))
         field_ranges.add((0x8f0cf - 0x25600, 2))
         field_ranges.update((raw - 0x25600, 2) for raw in (0x8a3fe, 0x8a413, 0x8a4fa))
+        from graphics_port_placements import PORTS
+        field_ranges.update((raw - 0x25600, 5) for _, _, sites in PORTS for raw in sites)
         from fpu_word_compare_placements import SPECIAL_CX, BOUNDARY_DX
         field_ranges.update((raw - 0x25600, 5) for raw in SPECIAL_CX + BOUNDARY_DX)
         from verify_c_leaf import X87_ADDRESS_PLACEMENTS

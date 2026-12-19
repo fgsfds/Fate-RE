@@ -782,7 +782,7 @@ candidate. Review the generated ownership ranges before updating the inventory.
 ## Optional historical graphics and math libraries
 
 The pinned Watcom 10.0a `GRAPH.LIB` and `MATH387R.LIB` provide another
-2,270 and 593 assembly-owned CODE bytes respectively. Existing C and DATA
+2,250 and 593 assembly-owned CODE bytes respectively. Existing C and DATA
 owners remain in place. These bytes receive zero reconstructed C credit.
 With the optional CRT and vendor selections, 15,347 assembly bytes have
 historical library owners, including the default graphics and emulator
@@ -807,7 +807,7 @@ bound CODE must match the reference. Archive matching does not establish the
 original compiler or library version.
 ### Watcom 10.5 graphics math
 
-The pinned 10.5 `GRAPH.LIB` supplies 3,124 assembly-owned bytes from seven
+The pinned 10.5 `GRAPH.LIB` supplies 3,109 assembly-owned bytes from seven
 graphics and software floating-point modules. The build checks member hashes,
 MetaWare OMF fixups, and selected assembly ownership. Other spans retain
 their existing owners. The selected code remains included in the assembly

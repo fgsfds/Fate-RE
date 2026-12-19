@@ -8969,6 +8969,9 @@ OBJECT_NAMES.update(dict.fromkeys(('strcat_segment_enter_', 'strcat_segment_rest
 OBJECT_NAMES['signed_integer_pack_flags_'] = 'flrexp'
 OBJECT_NAMES.update({f'timer_vector_number_{raw:x}_': 'tvnoop'
                      for raw in (0x8a3fe, 0x8a413, 0x8a4fa)})
+from graphics_port_placements import PORTS as GRAPHICS_PORTS
+OBJECT_NAMES.update({f'graphics_port_{raw:x}_': 'gfxports'
+                     for _, _, sites in GRAPHICS_PORTS for raw in sites})
 
 from planar_step_placements import PLACEMENTS as PLANAR_STEP
 OBJECT_NAMES.update({f'planar_step_down_{raw:x}_': 'gfxplane' for raw, *_ in PLANAR_STEP})

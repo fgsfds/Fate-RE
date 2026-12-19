@@ -27,7 +27,7 @@ write_interleaved_planes:
     je short .write_byte
     shl al, 1
 .write_byte:
-    mov edx, 0x3c5
+    times 5 db 0    ; Graphics port address supplied by C.
     out dx, al
     db 0x8a, 0xf5 ; mov dh, ch, register-destination encoding.
     mov dl, byte [esi]
@@ -139,7 +139,7 @@ write_plane:
     ret
 
 write_plane_head:
-    mov edx, 0x3c5
+    times 5 db 0    ; Graphics port address supplied by C.
     out dx, al
     mov al, 0xff
     shr al, cl

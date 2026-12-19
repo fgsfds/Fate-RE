@@ -120,7 +120,7 @@ set_extended_graphics_mode:
     jne short .check_bank_shift_16
     mov al, 0xff
     out dx, al
-    mov edx, 0x3c5
+    times 5 db 0    ; Graphics port address supplied by C.
     sub eax, eax
     in al, dx
     or al, 0x10
@@ -182,7 +182,7 @@ set_extended_graphics_mode:
     movsx eax, si
     cmp edx, eax
     jne near .failure
-    mov edx, 0x1ce
+    times 5 db 0    ; Graphics port address supplied by C.
     mov al, 0xbe
     out dx, al
     mov edx, 0x1cf
@@ -192,7 +192,7 @@ set_extended_graphics_mode:
     times 2 db 0 ; C supplies the graphics byte operation.
     times 1 db 0 ; C supplies the register operation.
     times 3 db 0 ; C supplies the graphics offset operation.
-    mov edx, 0x1ce
+    times 5 db 0    ; Graphics port address supplied by C.
     add eax, 0xbe
     jmp short .write_graphics_word
 .set_mode_and_check:
@@ -265,7 +265,7 @@ set_extended_graphics_mode:
     times 5 db 0 ; C supplies the VGA port.
     mov al, 0xb
     out dx, al
-    mov edx, 0x3c5
+    times 5 db 0    ; Graphics port address supplied by C.
     sub eax, eax
     in al, dx
     times 5 db 0 ; C supplies the VGA controller port.

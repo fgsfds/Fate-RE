@@ -15,7 +15,7 @@ select_indexed_b2_bank:
     db 0x8a, 0xe0 ; mov ah, al, register-destination encoding.
     cli
     push edx
-    mov edx, 0x1ce
+    times 5 db 0    ; Graphics port address supplied by C.
     mov al, 0xb2
     out dx, al
     inc dl

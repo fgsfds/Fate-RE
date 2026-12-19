@@ -36460,3 +36460,12 @@ for _raw in _TIMER_VECTOR_SITES:
     _symbol = f'timer_vector_number_{_raw:x}_'
     LEAVES[_symbol] = (_raw, 2)
     LEAF_CODE_SLICES[_symbol] = ('timer_vector_number_', 0, 2, 3)
+
+from graphics_port_placements import PORTS as GRAPHICS_PORTS
+for _public, _hash, _sites in GRAPHICS_PORTS:
+    LEAF_CONTEXT_FIXUPS[_public] = {}
+    LEAF_CONTEXT_SHA256[_public] = _hash
+    for _raw in _sites:
+        _symbol = f'graphics_port_{_raw:x}_'
+        LEAVES[_symbol] = (_raw, 5)
+        LEAF_CODE_SLICES[_symbol] = (_public, 0, 5, 6)
