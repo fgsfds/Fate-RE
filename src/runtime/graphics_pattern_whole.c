@@ -19,12 +19,14 @@ extern unsigned char color_mask(void);
 #pragma aux color_mask = "" value [ah] modify exact [];
 extern unsigned char color_reg(unsigned char);
 #pragma aux color_reg = "" parm [ah] value [ah] modify exact [];
+extern void low_index(unsigned char);
+#pragma aux low_index = "" parm [al] modify exact [];
 extern void clear_mask(void);
-#pragma aux clear_mask = "mov al,8" "out dx,ax" modify exact [ax];
+#pragma aux clear_mask = "out dx,ax" modify exact [];
 extern void clear_byte(void);
 #pragma aux clear_byte = 0x32 0xc0 "xchg byte ptr es:[edi],al" modify exact [al];
 extern void set_mask(void);
-#pragma aux set_mask = "mov al,8" "out dx,ax" modify exact [al];
+#pragma aux set_mask = "out dx,ax" modify exact [];
 extern void write_byte(void);
 #pragma aux write_byte = 0x8a 0xc7 "xchg byte ptr es:[edi],al" modify exact [al];
 void draw_pattern_whole(void);
@@ -41,6 +43,7 @@ void draw_pattern_whole(void)
         if (!transparent()) {
             save_work();
             color_reg(~color_mask());
+            low_index(8);
             clear_mask();
             do {
                 clear_byte();
@@ -49,6 +52,7 @@ void draw_pattern_whole(void)
             } while (count);
             restore_work();
         }
+        low_index(8);
         set_mask();
         do {
             write_byte();

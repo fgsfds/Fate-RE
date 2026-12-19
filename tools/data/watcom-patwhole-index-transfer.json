@@ -1,0 +1,56 @@
+{
+  "symbol": "draw_pattern_whole_",
+  "bytes": 69,
+  "previous_inline": 42,
+  "transferred_ranges": [
+    [
+      35,
+      37
+    ],
+    [
+      53,
+      55
+    ]
+  ],
+  "inline_bytes": 38,
+  "inline_offsets": [
+    [
+      0,
+      4
+    ],
+    [
+      14,
+      26
+    ],
+    [
+      30,
+      33
+    ],
+    [
+      37,
+      44
+    ],
+    [
+      45,
+      46
+    ],
+    [
+      50,
+      53
+    ],
+    [
+      55,
+      62
+    ],
+    [
+      63,
+      64
+    ]
+  ],
+  "before_source_sha256": "267dec70582e1ec4e139dc785f1045efe170589bb95b89650369937f7da083f6",
+  "source_sha256": "da7200a46e09a5061cac6d623f1dacd247f5ae69f8ff029da16211c18e5e1b94",
+  "ordinary_object_sha256": "986e90e766c4b463969c562f00d0628a25b4e03dc41171f06fa958c2693f47a5",
+  "marker_object_sha256": "e5831b81d14b87ece4a1521f43335a2571724829084fe45f0ef7d1f6a7d8ea13",
+  "baseline_marker_sha256": "e126931f95edb4bac8e5416e0d281615c13348e1cf850646ff8d2572864b1ce7",
+  "method": "Complete CODE and fixup comparison. Marked CODE isolates compiler-generated index constants."
+}

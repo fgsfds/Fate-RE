@@ -2,8 +2,10 @@
    EBP contains the remaining pixels and AH contains the pattern byte. */
 extern unsigned tail_count(void);
 #pragma aux tail_count = "and ebp,7" value [ebp] modify exact [];
+extern void low_index(unsigned char);
+#pragma aux low_index = "" parm [al] modify exact [];
 extern void start_tail(void);
-#pragma aux start_tail = "mov al,8" 0x8b 0xcd modify exact [al ecx];
+#pragma aux start_tail = 0x8b 0xcd modify exact [ecx];
 extern void high_mask(unsigned char);
 #pragma aux high_mask = "" parm [ch] modify exact [];
 extern unsigned char shift_tail(void);
@@ -36,6 +38,7 @@ void prepare_pattern_tail(void)
     unsigned count = tail_count();
     if (count) {
         unsigned char mask;
+        low_index(8);
         start_tail();
         high_mask(0xff);
         mask = shift_tail();
