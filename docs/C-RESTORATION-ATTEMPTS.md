@@ -266,24 +266,13 @@ before repeating a matrix.
   before the shared graphics epilogue; product fixes do not remove that cleanup.
   `work/encounter-width-nov27/RESULTS.md`,
   `work/viewangle-next/NOTES.md`, `work/preview-mul-research/evidence.json`.
-- **Whole `present_regions_` function.** None of 228 Watcom 10.5 variants
-  matched. With `bottom = top = startumost[x1]` and one pointer reused for
-  clipped spans, probe 0 reproduced the 1,356-byte length and `sub esp,0x34`.
-  The first difference at +0x20 stores `x2` at ESP+0x18 instead of ESP+0x1c.
-  Matching-decomp 2.5.130 identified a rotation of nine stack slots. The
-  column index moved from ESP+0x14 to ESP+0x34 and the other eight locals
-  moved down four bytes each. Next, vary the column index lifetime while
-  holding the copy kernel fixed. Check the banked path at +0x311 and the
-  shared exit separately. This probe restores registers locally instead
-  of jumping to the shared epilogue. `work/d19pr/e/probe0.c`, `work/d19pr/e.json`.
-- **`present_regions_` copy loop:** eight ten-byte spans share
-  `movsb; shr ecx,2; jae; movsw; rep movsd`. Exact copies also occur in existing
-  `drawmasks_`, `completemirror_`, `setviewback_` and `setviewtotile_` C objects,
-  but their matching source uses explicit `#pragma aux` copy kernels, so reusing
-  those spans only moves bytes to inline assembly. A 10.5 C byte-copy loop emits
-  `85c97409498a0747880646ebf3`, not the target sequence. Retry only with evidence
-  for a compiler-generated bulk-copy idiom; do not credit byte-identical inline
-  assembly as compiler-generated C. `work/present-copy-sweep/sweep.json`.
+- **Presentation byte copies.** The complete presenter matches with the
+  same 15-byte inline kernel as the masked sprite pass. A Watcom 10.5 C byte
+  loop generated `85c97409498a0747880646ebf3`. The older isolated C controls
+  reproduce the odd-byte test and the dword shift but omit the surrounding
+  carry and pointer dependencies. To replace the kernel, reproduce the
+  complete copy and its register effects at all eight sites.
+  `work/present-copy-sweep/sweep.json`.
 - **`loadtables`:** remaining IDIV consumes signed EDX:EAX. A 32-bit shifted
   numerator loses the high word; seek a same-version `divscale30` idiom.
   `work/loadtables-next/NOTES.md`.

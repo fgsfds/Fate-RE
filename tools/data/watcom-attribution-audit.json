@@ -1,15 +1,15 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "build_inventory_sha256": "0c76d9304d662f7569707f7dde2dda12d0d6f3c622303996fecd4ed5ea09a556",
-  "report_sha256": "1fb555f71a3fc6bc9ee8ef8a4a19215a4afd04374873c1a58ac817ff758aa657",
+  "build_inventory_sha256": "2c163c786826ec6f0e34239a9c00ddccb581582c69a8bdfbfb67121bd2e1dfd4",
+  "report_sha256": "256001b10ef6ac528c1c94f622040a980c86b3349508e1a51301458bd7020a7c",
   "method": "Fresh Watcom 10.5 marker comparison with distinct-end retry, checked segment overrides and packed banked switch. Counts use verified placements only. Older transfer records document individual changes.",
   "code_bytes": 414639,
-  "compiler_instructions": 347201,
+  "compiler_instructions": 348242,
   "compiler_tables_and_alignment": 2607,
-  "inline_assembly": 19285,
-  "standalone_assembly": 44994,
+  "inline_assembly": 19426,
+  "standalone_assembly": 43812,
   "unattributed": 552,
-  "measured_routines": 15261,
+  "measured_routines": 15228,
   "unresolved_routines": 42,
   "reviewed_transfer_sha256": "009f4005843cd57a51d538b9336722f29ee78d51d112015884e561da07aa78c9",
   "presentation_extent_evidence_sha256": "d1f8f788c9c37eca1f37e21962d4a194315c1cc8d61a00e55d89da91b5115d32",
@@ -692,16 +692,6 @@
       "sha256": "8c89e1eefad8163c12a69e31095747c7a5300665afcf390c9c1cc10ba8e28c7e"
     },
     {
-      "source": "src/engine/presentation_row_offsets.c",
-      "evidence": "tools/data/watcom-presentation-row-copy-transfer.json",
-      "sha256": "cf4a1223bb94e12c36a35b2f56866aa4d9e2e5f99aad22ef64ac1a94ad47473a"
-    },
-    {
-      "source": "src/engine/presentation_copy_parts.c",
-      "evidence": "tools/data/watcom-presentation-copy-parts-transfer.json",
-      "sha256": "c18e48ce42241b8f7745b1b56d3a9f10a5f17e1d440f09960821b611d368b60b"
-    },
-    {
       "source": "src/engine/presentation_queue_offset.c",
       "evidence": "tools/data/watcom-presentation-queue-offset-transfer.json",
       "sha256": "f62f5b6f797610ec35f1df4f51f369fe341823e2f49113d9f07effb523939c0a"
@@ -715,16 +705,6 @@
       "source": "src/engine/presentation_byte_value.c",
       "evidence": "tools/data/watcom-presentation-byte-value-transfer.json",
       "sha256": "1600fb25f9a61f947672fb9b140155ab226156994722c19a18b02ceb4e677f2d"
-    },
-    {
-      "source": "src/engine/presentation_timer_tick.c",
-      "evidence": "tools/data/watcom-presentation-timer-tick-transfer.json",
-      "sha256": "3b0623d4e149b5bc7219ee94f8994f01394fe9db3c12445d1e4bf58182185d80"
-    },
-    {
-      "source": "src/engine/presentation_row_limit.c",
-      "evidence": "tools/data/watcom-presentation-row-limit-transfer.json",
-      "sha256": "cc4ea19459b41c6d8248365fbecd54efbd87b897125dce7b20b57a46958d4755"
     },
     {
       "source": "src/runtime/graphics_pixel_alignment.c",
@@ -885,6 +865,11 @@
       "source": "src/engine/drawmasks_projection.c",
       "evidence": "tools/data/watcom-drawmasks-transfer.json",
       "sha256": "6fb75454015708b22db0850927dc985c1723a75f55d1f8000b83c8199702e584"
+    },
+    {
+      "source": "src/engine/present_regions.c",
+      "evidence": "tools/data/watcom-present-regions-transfer.json",
+      "sha256": "230d1fd0b91c9ba0aa3035b43ef1249160d687f8cd2786fe484fac6a27deb307"
     }
   ],
   "text_start_transfer_sha256": "3dc510d969ab9b6e9e4303a270862301002fa7dd39d5b6267b7cce1f2876978f",

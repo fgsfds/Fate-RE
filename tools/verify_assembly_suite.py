@@ -2220,22 +2220,6 @@ SCANSECTOR_POINTERS = {
     0x6c1: 0x258560, 0x6c8: 0x309132, 0x6d7: 0x309130, 0x6ee: 0x257560,
     0x6fa: 0x258560, 0x715: 0x259560, 0x724: 0x309132, 0x72d: 0x309138,
 }
-PRESENT_REGIONS_POINTERS = {
-    0x00c: 0x306b84, 0x019: 0x306b98, 0x023: 0x306b90, 0x028: 0x306b9c,
-    0x032: 0x93ffd, 0x038: 0x306b94, 0x042: 0x307e90, 0x04d: 0x307e8c,
-    0x069: 0x306b60, 0x07a: 0x93ff0, 0x08e: 0x26c5a0, 0x09a: 0x93ffd,
-    0x0a9: 0x2713a0, 0x0bc: 0x2713a0, 0x0c4: 0x278020, 0x0fb: 0x306bb0,
-    0x102: 0x26afe0, 0x147: 0x306bb0, 0x14e: 0x26afe0, 0x181: 0x26afe4,
-    0x1a3: 0x306bb0, 0x1aa: 0x26afe0, 0x1dd: 0x26afdc, 0x200: 0x306bb0,
-    0x207: 0x26afe0, 0x238: 0x2713a2, 0x271: 0x306bb0, 0x278: 0x26afe0,
-    0x29e: 0x306bb0, 0x2a7: 0x26c5a0, 0x2ad: 0x93ff0, 0x2e8: 0x306bb4,
-    0x313: 0x306bb0, 0x32c: 0x93ffe, 0x339: 0x93ff5, 0x33e: 0x93ffe,
-    0x348: 0x306b5c, 0x358: 0x93ff5, 0x365: 0x93ffe, 0x36b: 0x306b5c,
-    0x3af: 0x93ff0, 0x3fe: 0x93ff5, 0x403: 0x93ffe, 0x40d: 0x306b5c,
-    0x41d: 0x93ff5, 0x42e: 0x93ffe, 0x439: 0x306b5c, 0x467: 0x93ff0,
-    0x48c: 0x306bb4, 0x4b1: 0x93ffd, 0x4b7: 0x306b54, 0x4c4: 0x93ff9,
-    0x4d0: 0x306b70, 0x4f0: 0x93ff9, 0x509: 0x26c4a0, 0x51a: 0x26c4a2,
-}
 DRAWROOMS_PARTS = (
     ('drawrooms_asm_44796', 0x44796, 3),
     ('drawrooms_asm_447f8', 0x447f8, 6),
@@ -4546,7 +4530,6 @@ ROUTINES = [
        {site + 0x44796 - address: target for site, target in DRAWROOMS_POINTERS.items()
         if address <= site + 0x44796 < address + size})
       for name, address, size in DRAWROOMS_PARTS),
-    ('present_regions_', 'engine/present_regions.asm', 'present_regions.bin', 0x44220, 1356, PRESENT_REGIONS_POINTERS),
     *((name, 'engine/scansector.asm', 'scansector.bin', address, size,
        {site + 0x44bd6 - address: target for site, target in SCANSECTOR_POINTERS.items()
         if address <= site + 0x44bd6 < address + size})
@@ -5832,7 +5815,6 @@ DATA_POINTER_SITES = {
                       **{name: tuple(site + 0x44796 - address for site in DRAWROOMS_POINTERS
                                       if address <= site + 0x44796 < address + size)
                          for name, address, size in DRAWROOMS_PARTS},
-                      'present_regions_': PRESENT_REGIONS_POINTERS.keys(),
                       **{name: tuple(site + 0x44bd6 - address for site in SCANSECTOR_POINTERS
                                       if address <= site + 0x44bd6 < address + size)
                          for name, address, size in SCANSECTOR_PARTS},
@@ -7667,15 +7649,6 @@ for _raw, _size in ((0x8f124, 2), (0x8f129, 2), (0x8f12b, 3)):
     _split_assembly_c_slices(_row[0], ((_address - _row[3], _address + _size - _row[3]),),
                              f'integer_limit_{_raw:x}')
 
-from verify_c_leaf import PRESENTATION_EXTENTS
-for _symbol, _raw, _public in PRESENTATION_EXTENTS:
-    _address = _raw - 0x25600
-    _row = next(row for row in ROUTINES if row[3] <= _address and _address + 3 <= row[3] + row[4])
-    if _address == _row[3]:
-        SPLIT_ENTRY_POINTS[_row[0]] = _address
-    _split_assembly_c_slices(_row[0], ((_address - _row[3], _address + 3 - _row[3]),),
-                             f'presentation_extent_{_raw:x}')
-
 from verify_c_leaf import RENDER_NATIVE_SLICES
 for _symbol, _raw, _public, _lo, _hi, _size, _object in RENDER_NATIVE_SLICES:
     _address = _raw - 0x25600
@@ -7866,41 +7839,6 @@ for _symbol, _slices in _planar_parts.items():
     _split_assembly_c_slices(_symbol, tuple(sorted(_slices)), 'planar_part')
 
 
-# Presentation row loads and subsequent pointer arithmetic.
-_present_rows = {}
-for _raw, _size, _pointers in (
-        *((raw, 14, {3: 0x306bb0, 10: 0x26afe0}) for raw in (0x69918, 0x69964, 0x69a1d, 0x69a8e)),
-        *((raw, 6, {}) for raw in (0x6992e, 0x6997a, 0x699d6, 0x69a33))):
-    _address = _raw - 0x25600
-    _row = next(row for row in ROUTINES if row[3] <= _address and _address + _size <= row[3] + row[4])
-    _start = _address - _row[3]
-    _entry = _present_rows.setdefault(_row[0], ([], {}))
-    _entry[0].append((_start, _start + _size))
-    _entry[1].update({_start + k: v for k, v in _pointers.items()})
-    SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
-for _symbol, (_slices, _relocs) in _present_rows.items():
-    _split_assembly_c_slices(_symbol, tuple(sorted(_slices)), 'row_copy', _relocs)
-
-
-_address = 0x699c0 - 0x25600
-_row = next(row for row in ROUTINES if row[3] <= _address and _address + 14 <= row[3] + row[4])
-_start = _address - _row[3]
-SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
-_split_assembly_c_slices(_row[0], ((_start, _start + 14),), 'row_load_b',
-                         {_start + 3: 0x306bb0, _start + 10: 0x26afe0})
-
-
-# Byte and dword count instructions in the presentation copy paths.
-_copy_parts = {}
-for _raw in (432436, 432512, 432604, 432697, 432811, 432883, 433155, 433304, 432442, 432518, 432610, 432703, 432817, 432889, 433161, 433310):
-    _address = _raw - 0x25600
-    _row = next(row for row in ROUTINES if row[3] <= _address and _address + 3 <= row[3] + row[4])
-    _copy_parts.setdefault(_row[0], []).append((_address - _row[3], _address + 3 - _row[3]))
-    SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
-for _symbol, _slices in _copy_parts.items():
-    _split_assembly_c_slices(_symbol, tuple(sorted(_slices)), 'copy_parts')
-
-
 _queue_offsets = {}
 for _raw, _size in ((0x70b55, 10), (0x70f65, 10), (0x71011, 10), (0x71034, 7)):
     _address = _raw - 0x25600
@@ -7935,28 +7873,6 @@ for _raw in (0x70b68, 0x70b83, 0x70f78, 0x70f89, 0x71024):
     SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
 for _symbol, _slices in _byte_slices.items():
     _split_assembly_c_slices(_symbol, tuple(sorted(_slices)), 'queue_byte')
-
-# Presentation row timer interval tests.
-_tick_slices = {}
-for _raw in (0x69905, 0x69951, 0x699ad, 0x69a0a, 0x69a7b):
-    _address = _raw - 0x25600
-    _row = next(row for row in ROUTINES if row[3] <= _address and _address + 4 <= row[3] + row[4])
-    _start = _address - _row[3]
-    _tick_slices.setdefault(_row[0], []).append((_start, _start + 4))
-    SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
-for _symbol, _slices in _tick_slices.items():
-    _split_assembly_c_slices(_symbol, tuple(sorted(_slices)), 'row_tick')
-
-# Exclusive presentation row limits.
-_limit_slices = {}
-for _raw in (0x698fe, 0x69a03, 0x69a70):
-    _address = _raw - 0x25600
-    _row = next(row for row in ROUTINES if row[3] <= _address and _address + 3 <= row[3] + row[4])
-    _start = _address - _row[3]
-    _limit_slices.setdefault(_row[0], []).append((_start, _start + 3))
-    SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
-for _symbol, _slices in _limit_slices.items():
-    _split_assembly_c_slices(_symbol, tuple(sorted(_slices)), 'row_limit')
 
 # Packed-pixel alignment.
 _row = next(row for row in ROUTINES if row[3] <= 0x976eb - 0x25600 < row[3] + row[4])

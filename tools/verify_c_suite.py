@@ -8746,8 +8746,7 @@ OBJECT_NAMES.update(dict.fromkeys(('heap_request_add_seven_', 'heap_request_alig
 from verify_c_leaf import HEAP_FIELD_NATIVE, HEAP_FIELD_RETAINED
 OBJECT_NAMES.update(dict.fromkeys(HEAP_FIELD_NATIVE, 'heapfld'))
 OBJECT_NAMES.update(dict.fromkeys(HEAP_FIELD_RETAINED, 'heapall'))
-from verify_c_leaf import PRESENTATION_EXTENTS
-OBJECT_NAMES.update({symbol: 'presext' for symbol, _, _ in PRESENTATION_EXTENTS})
+OBJECT_NAMES['present_regions_'] = 'presregs'
 GROUPS['presext'] = (8, ())
 COMPILER_GROUP_PUBLIC_LAYOUTS['presext'] = (
     ('presentation_extent_edx_', 0), ('presentation_extent_ebx_', 4))
@@ -8809,18 +8808,6 @@ for _i in range(4):
 
 
 for _i in range(4):
-    OBJECT_NAMES[f'presentation_row_load_{_i}_'] = 'prowcopy'
-    OBJECT_NAMES[f'presentation_row_offsets_{_i}_'] = 'prowcopy'
-
-OBJECT_NAMES['presentation_row_load_b_'] = 'prowcopy'
-
-
-for _i in range(8):
-    OBJECT_NAMES[f'presentation_copy_odd_{_i}_'] = 'pcpyprt'
-    OBJECT_NAMES[f'presentation_copy_dwords_{_i}_'] = 'pcpyprt'
-
-
-for _i in range(4):
     OBJECT_NAMES[f'presentation_queue_offset_{_i}_'] = 'pqoffset'
 
 for _i in range(5):
@@ -8828,12 +8815,6 @@ for _i in range(5):
 
 for _i in range(5):
     OBJECT_NAMES[f'presentation_byte_value_{_i}_'] = 'pbyteval'
-
-for _i in range(5):
-    OBJECT_NAMES[f'presentation_timer_tick_{_i}_'] = 'ptimtick'
-
-for _i in range(3):
-    OBJECT_NAMES[f'presentation_row_limit_{_i}_'] = 'prolimit'
 
 OBJECT_NAMES['pixel_alignment_mask_'] = 'pixalign'
 OBJECT_NAMES['pixel_alignment_previous_'] = 'pixalign'

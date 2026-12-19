@@ -35741,14 +35741,8 @@ from heap_field_placements import install as install_heap_fields
 HEAP_FIELD_NATIVE, HEAP_FIELD_RETAINED = install_heap_fields(
     LEAVES, LEAF_CODE_SLICES, LEAF_CONTEXT_SHA256, LEAF_CONTEXT_FIXUPS)
 
-# Inclusive lengths reuse the same register-bound C public at both column sites.
-PRESENTATION_EXTENTS = (
-    ('presentation_extent_edx_', 0x6987e, 'presentation_extent_edx_'),
-)
-for _symbol, _raw, _public in PRESENTATION_EXTENTS:
-    LEAVES[_symbol] = (_raw, 3)
-    LEAF_CODE_SLICES[_symbol] = (_public, 0, 3, 4)
-    LEAF_CONTEXT_FIXUPS[_public] = {}
+# Keep both inclusive length controls for check_present_regions and check_transcol.
+LEAF_CONTEXT_FIXUPS['presentation_extent_edx_'] = {}
 LEAF_CONTEXT_SHA256['presentation_extent_edx_'] = '0575e64b74c8411bce734a7a026962282aa5337ca3adaff5dc3730dfee9fc918'
 # Keep the previous isolated arithmetic as an unplaced control in check_transcol.
 LEAF_CONTEXT_FIXUPS['presentation_extent_ebx_'] = {}
@@ -36171,33 +36165,18 @@ for _i, _raw in enumerate((0x70ce8, 0x70d49, 0x70dac, 0x70e0f)):
         LEAF_CODE_SLICES[_symbol] = (f'nextpage_planar_{_public}_', _start, _start + _size, _public_size)
         LEAF_CONTEXT_FIXUPS[f'nextpage_planar_{_public}_'] = {}
 
-# Presentation row loads and pointer arithmetic.
+# The whole presenter owns its symbolic calls, shared exit and DATA references.
 DATA_OFFSETS['_source_rows'] = 0x1eafe0
-LEAF_CONTEXT_FIXUPS['presentation_row_load_'] = {3: ('_row_offset', False), 10: ('_source_rows', False)}
-LEAF_CONTEXT_FIXUPS['presentation_row_offsets_'] = {}
-for _i, _raw in enumerate((0x69918, 0x69964, 0x69a1d, 0x69a8e)):
-    _symbol = f'presentation_row_load_{_i}_'
-    LEAVES[_symbol] = (_raw, 14)
-    LEAF_CODE_SLICES[_symbol] = ('presentation_row_load_', 0, 14, 14)
-for _i, _raw in enumerate((0x6992e, 0x6997a, 0x699d6, 0x69a33)):
-    _symbol = f'presentation_row_offsets_{_i}_'
-    LEAVES[_symbol] = (_raw, 6)
-    LEAF_CODE_SLICES[_symbol] = ('presentation_row_offsets_', 0, 6, 6)
+DATA_OFFSETS['_current_vesa_bank'] = 0x13ffe
+LEAVES['present_regions_'] = (0x69820, 1356)
+LEAF_CONTEXT_RECORD_SHA256['present_regions_'] = '2ec65adb7b912541447ec3877ad417443165d916bac6c3d325ee43a3709b1493'
 
-LEAF_CONTEXT_FIXUPS['presentation_row_load_b_'] = {3: ('_row_offset', False), 10: ('_source_rows', False)}
-LEAVES['presentation_row_load_b_'] = (0x699c0, 14)
-LEAF_CODE_SLICES['presentation_row_load_b_'] = ('presentation_row_load_b_', 0, 14, 14)
-
-# The row copy paths test the odd byte and count the remaining dwords.
-LEAF_CONTEXT_FIXUPS['presentation_copy_odd_'] = {}
-LEAF_CONTEXT_FIXUPS['presentation_dword_count_'] = {}
-for _kind, _raws, _public, _start, _size in (
-    ('odd', (432436, 432512, 432604, 432697, 432811, 432883, 433155, 433304), 'presentation_copy_odd_', 1, 12),
-    ('dwords', (432442, 432518, 432610, 432703, 432817, 432889, 433161, 433310), 'presentation_dword_count_', 0, 4)):
-    for _i, _raw in enumerate(_raws):
-        _symbol = f'presentation_copy_{_kind}_{_i}_'
-        LEAVES[_symbol] = (_raw, 3)
-        LEAF_CODE_SLICES[_symbol] = (_public, _start, _start + 3, _size)
+# The earlier independent compiler outputs remain unplaced controls.
+for _public in ('presentation_row_load_', 'presentation_row_load_b_'):
+    LEAF_CONTEXT_FIXUPS[_public] = {3: ('_row_offset', False), 10: ('_source_rows', False)}
+for _public in ('presentation_row_offsets_', 'presentation_copy_odd_', 'presentation_dword_count_',
+                'advance_row_tick_', 'reverse_row_tick_', 'presentation_row_limit_'):
+    LEAF_CONTEXT_FIXUPS[_public] = {}
 
 # Presentation queue entries have a 36-byte stride.
 LEAF_CONTEXT_FIXUPS['presentation_queue_offset_'] = {}
@@ -36223,25 +36202,6 @@ for _i, _raw in enumerate((0x70b68, 0x70b83, 0x70f78, 0x70f89, 0x71024)):
     _symbol = f'presentation_byte_value_{_i}_'
     LEAVES[_symbol] = (_raw, 6)
     LEAF_CODE_SLICES[_symbol] = ('presentation_byte_value_', 0, 6, 7)
-
-
-
-LEAF_CONTEXT_FIXUPS['advance_row_tick_'] = {}
-LEAF_CONTEXT_FIXUPS['reverse_row_tick_'] = {}
-for _i, _raw in enumerate((0x69905, 0x69951, 0x699ad, 0x69a0a, 0x69a7b)):
-    _symbol = f'presentation_timer_tick_{_i}_'
-    _public = 'reverse_row_tick_' if _i == 2 else 'advance_row_tick_'
-    LEAVES[_symbol] = (_raw, 4)
-    LEAF_CODE_SLICES[_symbol] = (_public, 0, 4, 14)
-
-
-
-LEAF_CONTEXT_FIXUPS['presentation_row_limit_'] = {}
-for _i, _raw in enumerate((0x698fe, 0x69a03, 0x69a70)):
-    _symbol = f'presentation_row_limit_{_i}_'
-    LEAVES[_symbol] = (_raw, 3)
-    LEAF_CODE_SLICES[_symbol] = ('presentation_row_limit_', 0, 3, 3)
-
 
 
 LEAF_CONTEXT_FIXUPS['align_pixel_'] = {}

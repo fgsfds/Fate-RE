@@ -1,0 +1,297 @@
+{
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "source_sha256": "086429aefcb77ce82b5c7d1fabd0378ef4da09582532b1e9aa6cd8d807aca87f",
+  "object_sha256": "a3112716b5bcd4b88262a9d1a960c70267c79a0a20952532df56e98325ec0e7e",
+  "marker_object_sha256": "f6cff9e2990b3623eef2d38addec022f5aeb16ed5c621544f258b677bd8fb269",
+  "symbol": "present_regions_",
+  "raw_offset": 432160,
+  "bytes": 1356,
+  "compiler_bytes": 1215,
+  "inline_bytes": 141,
+  "inline_offsets": [
+    [
+      276,
+      291
+    ],
+    [
+      352,
+      367
+    ],
+    [
+      444,
+      459
+    ],
+    [
+      537,
+      552
+    ],
+    [
+      651,
+      666
+    ],
+    [
+      723,
+      738
+    ],
+    [
+      995,
+      1010
+    ],
+    [
+      1144,
+      1159
+    ],
+    [
+      1239,
+      1248
+    ],
+    [
+      1320,
+      1329
+    ],
+    [
+      1348,
+      1351
+    ]
+  ],
+  "compiler_public": "present_regions_",
+  "compiler_public_bytes": 1356,
+  "compiler_slice": [
+    0,
+    1356
+  ],
+  "previous_compiler_ranges": [
+    [
+      94,
+      97
+    ],
+    [
+      222,
+      225
+    ],
+    [
+      229,
+      233
+    ],
+    [
+      248,
+      262
+    ],
+    [
+      270,
+      276
+    ],
+    [
+      276,
+      279
+    ],
+    [
+      282,
+      285
+    ],
+    [
+      305,
+      309
+    ],
+    [
+      324,
+      338
+    ],
+    [
+      346,
+      352
+    ],
+    [
+      352,
+      355
+    ],
+    [
+      358,
+      361
+    ],
+    [
+      397,
+      401
+    ],
+    [
+      416,
+      430
+    ],
+    [
+      438,
+      444
+    ],
+    [
+      444,
+      447
+    ],
+    [
+      450,
+      453
+    ],
+    [
+      483,
+      486
+    ],
+    [
+      490,
+      494
+    ],
+    [
+      509,
+      523
+    ],
+    [
+      531,
+      537
+    ],
+    [
+      537,
+      540
+    ],
+    [
+      543,
+      546
+    ],
+    [
+      592,
+      595
+    ],
+    [
+      603,
+      607
+    ],
+    [
+      622,
+      636
+    ],
+    [
+      651,
+      654
+    ],
+    [
+      657,
+      660
+    ],
+    [
+      723,
+      726
+    ],
+    [
+      729,
+      732
+    ],
+    [
+      995,
+      998
+    ],
+    [
+      1001,
+      1004
+    ],
+    [
+      1144,
+      1147
+    ],
+    [
+      1150,
+      1153
+    ]
+  ],
+  "previous_compiler_now_inline": [
+    [
+      276,
+      279
+    ],
+    [
+      282,
+      285
+    ],
+    [
+      352,
+      355
+    ],
+    [
+      358,
+      361
+    ],
+    [
+      444,
+      447
+    ],
+    [
+      450,
+      453
+    ],
+    [
+      537,
+      540
+    ],
+    [
+      543,
+      546
+    ],
+    [
+      651,
+      654
+    ],
+    [
+      657,
+      660
+    ],
+    [
+      723,
+      726
+    ],
+    [
+      729,
+      732
+    ],
+    [
+      995,
+      998
+    ],
+    [
+      1001,
+      1004
+    ],
+    [
+      1144,
+      1147
+    ],
+    [
+      1150,
+      1153
+    ]
+  ],
+  "previous_standalone_bytes": 1182,
+  "net_compiler_bytes": 1041,
+  "le_pointers": 56,
+  "relative_fixups": 13,
+  "earlier_controls": [
+    {
+      "source": "src/engine/presentation_row_offsets.c",
+      "evidence": "tools/data/watcom-presentation-row-copy-transfer.json",
+      "sha256": "cf4a1223bb94e12c36a35b2f56866aa4d9e2e5f99aad22ef64ac1a94ad47473a",
+      "object": "prowcopy.obj"
+    },
+    {
+      "source": "src/engine/presentation_copy_parts.c",
+      "evidence": "tools/data/watcom-presentation-copy-parts-transfer.json",
+      "sha256": "c18e48ce42241b8f7745b1b56d3a9f10a5f17e1d440f09960821b611d368b60b",
+      "object": "pcpyprt.obj"
+    },
+    {
+      "source": "src/engine/presentation_timer_tick.c",
+      "evidence": "tools/data/watcom-presentation-timer-tick-transfer.json",
+      "sha256": "3b0623d4e149b5bc7219ee94f8994f01394fe9db3c12445d1e4bf58182185d80",
+      "object": "ptimtick.obj"
+    },
+    {
+      "source": "src/engine/presentation_row_limit.c",
+      "evidence": "tools/data/watcom-presentation-row-limit-transfer.json",
+      "sha256": "cc4ea19459b41c6d8248365fbecd54efbd87b897125dce7b20b57a46958d4755",
+      "object": "prolimit.obj"
+    }
+  ]
+}

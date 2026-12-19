@@ -32,6 +32,21 @@ CWDE; zero-extension varies by flags; SETL can fall through into another public'
 mask/RET. Shift/OR rotate stays expanded under all three variants.
 `aborts` may emit a tail JMP rather than the desired fatal CALL.
 
+## Stack layout across a whole routine
+
+For [screen presentation](../src/engine/present_regions.c), a matching
+length and frame size initially hid a nine-slot rotation. Grouping the
+column cursor and the two inclusive limits fixed the layout. A 16-bit
+bank temporary restored the BIOS load order. Computing the high and low
+display offsets after the VGA poll fixed the shift order. No register
+constraint is needed for the page index.
+
+Matching-decomp 2.5.131 `rank-slices --prefer-stack-layout` isolated the
+first non-slot change at function offset `+0x363` in an intermediate
+object. The diagnostic uses bound CODE and never changes the object.
+Both historical profiles still had to match the entire function and
+all 69 OMF fields.
+
 ## Register contracts and lifetimes
 
 - Use genuine full-register carriers and narrow inside C when `[ax]`/`[di]`
