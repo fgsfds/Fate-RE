@@ -206,7 +206,9 @@ def data_images(objects, binaries, library):
 
 def build(objects, binaries, library, runtime_library=None, vendor_libraries=None):
     code = code_images(objects, binaries)
-    vendor_libraries = vendor_libraries or {}
+    # The pinned GRAPH.LIB also supplies verified MetaWare CODE. Its DATA
+    # members are independently bound by data_images below.
+    vendor_libraries = {**(vendor_libraries or {}), 'graphics105': library}
     if runtime_library is not None or vendor_libraries:
         from historical_crt import bind_members, inventory, selected_ranges, RAW_BIAS
         import historical_vendor

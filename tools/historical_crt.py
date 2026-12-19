@@ -49,12 +49,18 @@ def bind_pinned_members(library, expected_sha, rows):
         member = library[row['member_offset']:row['member_offset'] + row['member_size']]
         if sha(member) != row['sha256']:
             raise ValueError(f"Runtime member differs: {row['name']}")
-        segments, publics = read_object(member)
+        if row.get('metaware', False):
+            from omf_metaware import extended_records
+            object_records = extended_records(member)
+        else:
+            object_records = member
+        segments, publics = read_object(object_records)
         if ([list(p) for p in publics] != row['publics']
                 or segments[1]['cls'] != 'CODE' or len(segments[1]['data']) != row['size']):
             raise ValueError(f"Runtime layout differs: {row['name']}")
         code = bytearray(segments[1]['data'])
-        fixups = [f for f in read_fixups(member) if f.segment == 1]
+        fixups = [f for f in read_fixups(member, metaware=row.get('metaware', False))
+                  if f.segment == 1]
         if len(fixups) != len(row['fixups']):
             raise ValueError('Runtime fixup count differs')
         for f, expected in zip(fixups, row['fixups']):

@@ -1,0 +1,191 @@
+[
+  {
+    "name": "grmath",
+    "member_offset": 62736,
+    "member_size": 670,
+    "sha256": "60ee7026ddf3a994f7878744f5a181f47951179feb5068df4f64e61a1ccb40b8",
+    "address": 474390,
+    "size": 430,
+    "publics": [
+      [
+        1,
+        302,
+        "_GR__FSD"
+      ],
+      [
+        1,
+        183,
+        "_GR__FSM"
+      ],
+      [
+        1,
+        0,
+        "_GR__FSS"
+      ],
+      [
+        1,
+        10,
+        "_GR__FSA"
+      ]
+    ],
+    "fixups": [
+      {
+        "site": 172,
+        "relative": true,
+        "frame": [
+          0,
+          1
+        ],
+        "target": [
+          2,
+          3
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 409562
+      },
+      {
+        "site": 179,
+        "relative": true,
+        "frame": [
+          0,
+          1
+        ],
+        "target": [
+          2,
+          2
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 409565
+      },
+      {
+        "site": 290,
+        "relative": true,
+        "frame": [
+          0,
+          1
+        ],
+        "target": [
+          2,
+          3
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 409562
+      },
+      {
+        "site": 298,
+        "relative": true,
+        "frame": [
+          0,
+          1
+        ],
+        "target": [
+          2,
+          2
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 409565
+      },
+      {
+        "site": 307,
+        "relative": true,
+        "frame": [
+          0,
+          1
+        ],
+        "target": [
+          2,
+          1
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 409565
+      },
+      {
+        "site": 420,
+        "relative": true,
+        "frame": [
+          0,
+          1
+        ],
+        "target": [
+          2,
+          3
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 409562
+      },
+      {
+        "site": 426,
+        "relative": true,
+        "frame": [
+          0,
+          1
+        ],
+        "target": [
+          2,
+          2
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 409565
+      }
+    ],
+    "owners": [
+      [
+        627478,
+        4
+      ],
+      [
+        627488,
+        113
+      ],
+      [
+        627603,
+        9
+      ],
+      [
+        627617,
+        44
+      ],
+      [
+        627661,
+        119
+      ],
+      [
+        627780,
+        128
+      ]
+    ],
+    "metaware": true,
+    "slices": [
+      [
+        0,
+        4
+      ],
+      [
+        10,
+        113
+      ],
+      [
+        125,
+        9
+      ],
+      [
+        139,
+        291
+      ]
+    ]
+  }
+]

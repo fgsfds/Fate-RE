@@ -95,7 +95,7 @@ def decode(data, big, context, threads, *, metaware=False):
     return result
 
 
-def read_fixups(blob, *, allow_unfixed_lidata=False):
+def read_fixups(blob, *, allow_unfixed_lidata=False, metaware=False):
     offset, context = 0, None
     threads, result = {}, []
     while offset < len(blob):
@@ -110,10 +110,11 @@ def read_fixups(blob, *, allow_unfixed_lidata=False):
         if kind in (0xa0, 0xa1):
             reader = Reader(data)
             seg = reader.index()
-            start = reader.number(4 if kind & 1 else 2)
+            start = reader.number(4 if kind & 1 or metaware else 2)
             context = seg, start, len(data)-reader.pos
         elif kind in (0x9c, 0x9d):
-            result.extend(decode(data, bool(kind & 1), context, threads))
+            result.extend(decode(data, bool(kind & 1) or metaware, context, threads,
+                                 metaware=metaware))
         elif kind in (0xa2, 0xa3):
             if not allow_unfixed_lidata:
                 raise ValueError('LIDATA not supported')

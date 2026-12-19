@@ -1,0 +1,36 @@
+import hashlib
+from pathlib import Path
+import unittest
+
+from historical_vendor import bind_members
+from omf_metaware import extended_records
+from test_match_objects import record
+
+
+class MetaWare(unittest.TestCase):
+    def test_requires_marker_and_complete_records(self):
+        with self.assertRaisesRegex(ValueError, 'marker'):
+            extended_records(record(0x98, b''))
+        with self.assertRaisesRegex(ValueError, 'Truncated'):
+            extended_records(b'\x88\x04\x00')
+
+    def test_converts_offset_tags_only_after_marker(self):
+        marker = record(0x88, b'\x80\xaa80386')
+        original = record(0x98, b'abc') + marker + record(0x98, b'def')
+        result = extended_records(original)
+        self.assertEqual(result[0], 0x98)
+        self.assertEqual(result[-7], 0x99)
+        with self.assertRaisesRegex(ValueError, 'iterated'):
+            extended_records(marker + record(0xa2, b''))
+
+    def test_pinned_graph_member(self):
+        root = Path(__file__).resolve().parents[2]
+        library = (root / 'tools/inputs/watcom/lib386/dos/GRAPH.LIB').read_bytes()
+        parts = bind_members('graphics105', library)
+        self.assertEqual(sum(len(b) for _, b in parts), 417)
+        multiply, = (b[0x993cd - a:0x99444 - a] for a, b in parts
+                     if a <= 0x993cd and a + len(b) >= 0x99444)
+        import json
+        inventory = json.loads((root / 'tools/data/matching-assembly.json').read_text())
+        row, = (r for r in inventory['spans'] if r['raw_offset'] == '0x993cd')
+        self.assertEqual(hashlib.sha256(multiply).hexdigest(), row['sha256'])
