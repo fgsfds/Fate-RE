@@ -796,3 +796,18 @@ Positional byte differences alone gave misleading rankings after the frame chang
 ## Text-window behavior probe
 
 The [text-window probe](../tools/check_text_window.py) compares the compiled C draft with the original over 192 deterministic cases. It observes drawing and scrolling callbacks, BIOS cursor requests, cursor globals and preserved registers. Callbacks are recorded without executing their implementations. The draft is 308 bytes and the original is 412 bytes, so this does not establish a byte match or change assembly coverage.
+
+## Packed graphics encoding trials
+
+Replacing the high-byte clear in both packed pixel readers with ordinary C
+produced the same rendered instructions, but XOR encoded as `30 e4` instead of
+the required `32 e4` at offsets 12 and 27. The planar finish count transfer
+likewise encoded `mov cl, bl` as `88 d9` instead of `8a cb` at offset 11.
+The matching-decomp encoding diagnostic confirms these differences.
+Both accepted implementations remain unchanged.
+
+The blit count trial emitted `add ecx, ecx` in place of `shl ecx, 1`.
+The two instructions have different flag behavior, so the candidate remains
+unqualified. A search of 59 graphics CODE objects against 100 retained
+graphics ranges found no relocation-free runs of eight bytes or longer.
+The search is diagnostic and excludes non-CODE objects.
