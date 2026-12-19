@@ -1318,3 +1318,5 @@ runtime/graphics_vendor_modes gfxvmod /4r /s /or /os /bt=dos
 runtime/graphics_planar_maps gfxmaps /4r /s /or /os /bt=dos
 runtime/graphics_crt_timing gfxcrt /4r /s /or /os /bt=dos
 runtime/graphics_rom_signatures gfxrom /4r /s /or /os /bt=dos
+
+runtime/dos_register_save regsav

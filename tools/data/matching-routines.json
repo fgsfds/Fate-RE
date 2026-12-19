@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 15302,
-  "unique_code_bytes": 365293,
+  "routines": 15303,
+  "unique_code_bytes": 365307,
   "le_pointers": 21000,
   "non_routine_code_spans": [
     {
@@ -134539,6 +134539,16 @@
       "loaded_address": "0x67058",
       "bytes": 62,
       "le_pointers": 1
+    },
+    {
+      "symbol": "save_interrupt_register_block_",
+      "object": "regsav.obj",
+      "object_sha256": "72352b6f9888b2e39ed50842feba3f805aa53c6ea00c31b3442271dc9863f0e9",
+      "sha256": "6942f354faa14be1d4085032f95e16cc776761ba065ddab6201a890a7b102e37",
+      "raw_offset": "0x8c6aa",
+      "loaded_address": "0x670aa",
+      "bytes": 14,
+      "le_pointers": 0
     },
     {
       "symbol": "native_register_8c740_",

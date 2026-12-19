@@ -36415,3 +36415,8 @@ for _kind, _sites, _public, _code in (
         _symbol = f'fpu_word_compare_{_kind}_{_raw:x}_'
         LEAVES[_symbol] = (_raw, 5)
         LEAF_CODE_SLICES[_symbol] = (_public, 0, 5, len(_bytes))
+
+LEAF_CONTEXT_SHA256['save_interrupt_registers_'] = 'c0cd49092e711b284b1da94417bbbe5fcb6075a0df1d5fbe05062928a18d63f0'
+LEAF_CONTEXT_FIXUPS['save_interrupt_registers_'] = {}
+LEAVES['save_interrupt_register_block_'] = (0x8c6aa, 14)
+LEAF_CODE_SLICES['save_interrupt_register_block_'] = ('save_interrupt_registers_', 0, 14, 15)
