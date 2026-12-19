@@ -21,8 +21,8 @@ extern unsigned char color_reg(unsigned char);
 #pragma aux color_reg = "" parm [ah] value [ah] modify exact [];
 extern unsigned char tail_ch(void);
 #pragma aux tail_ch = "" value [ch] modify exact [];
-extern void restore_index(void);
-#pragma aux restore_index = "mov al,8" modify exact [al];
+extern void restore_index(unsigned char);
+#pragma aux restore_index = "" parm [al] modify exact [];
 extern void combine_mask(void);
 #pragma aux combine_mask = 0x22 0xe5 modify exact [ah];
 extern void clear_tail(void);
@@ -42,12 +42,12 @@ void prepare_pattern_tail(void)
         mask = tail_mask(~mask);
         send_tail();
         if (!pattern_is_transparent()) {
-            restore_index();
+            restore_index(8);
             color_reg(~color_mask());
             combine_mask();
             clear_tail();
         } else {
-            restore_index();
+            restore_index(8);
         }
     }
     restore_frame();

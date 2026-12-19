@@ -41,6 +41,7 @@ def read_attribution_audit():
             if (row['symbol'], row['raw_offset'], row['bytes']) not in spans:
                 raise ValueError('Standalone transfer is absent from the C inventory')
     source_heads = {}
+    source_transfers = {}
     for entry in audit.get('additional_transfers', []):
         evidence = (ROOT / entry['evidence']).read_bytes()
         if not text_sha_matches(evidence, entry['sha256']):
@@ -54,6 +55,7 @@ def read_attribution_audit():
                 or (entry['source'] in source_heads and transfer['before_source_sha256']
                     != source_heads[entry['source']])):
             raise ValueError('Invalid additional transfer evidence')
+        source_transfers.setdefault(entry['source'], []).append(transfer)
         source_heads[entry['source']] = transfer['source_sha256']
     for source, digest in source_heads.items():
         if not text_sha_matches((ROOT / source).read_bytes(), digest):
@@ -167,11 +169,22 @@ def read_attribution_audit():
         transfer = json.loads(evidence)
         if transfer['target_sha256'] != TARGET_SHA256:
             raise ValueError('Rendering evidence target differs')
-        for public in transfer['publics'].values():
+        for symbol, public in transfer['publics'].items():
             # Source files are stored with LF endings in Git.
             source = (ROOT / public['source']).read_bytes().replace(b'\r\n', b'\n')
             if sha256(source).hexdigest() != public['source_sha256']:
-                raise ValueError('Rendering source evidence differs')
+                changes = source_transfers.get(public['source'], [])
+                if not changes or changes[0]['before_source_sha256'] != public['source_sha256']:
+                    raise ValueError('Rendering source evidence differs')
+                ranges = [tuple(pair) for pair in public['inline_ranges']]
+                for change in changes:
+                    if change['symbol'] != symbol:
+                        raise ValueError('Rendering transfer symbol differs')
+                    for lo, hi in change.get('transferred_ranges', [change.get('transferred')]):
+                        if not any(a <= lo < hi <= b for a, b in ranges):
+                            raise ValueError('Rendering transfer exceeds original inline ranges')
+                        ranges = [(x, y) for a, b in ranges
+                                  for x, y in ((a, min(b, lo)), (max(a, hi), b)) if x < y]
         for row in transfer['spans']:
             lo, hi = row['start'], row['end']
             if (hi - lo != row['bytes'] or any(a < hi and lo < b

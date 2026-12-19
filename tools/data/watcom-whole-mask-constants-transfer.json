@@ -1,0 +1,28 @@
+{
+  "symbol": "prepare_planar_whole_",
+  "bytes": 21,
+  "previous_inline": 10,
+  "transferred_ranges": [
+    [
+      14,
+      18
+    ]
+  ],
+  "inline_bytes": 6,
+  "inline_offsets": [
+    [
+      0,
+      4
+    ],
+    [
+      18,
+      20
+    ]
+  ],
+  "before_source_sha256": "8b7d6a3a211efacf8621fb5b63cc5d0c04fc42eba847f2016758cd00d79abe78",
+  "source_sha256": "c6f4fff88a181139ef9e3d00d02eee8e452892911ab2832a5898bc9f2f89ac5e",
+  "ordinary_object_sha256": "a1bcfc584c439173f53f436b62d322d179a43ff6116d2abfbc1c99ef8aa42808",
+  "marker_object_sha256": "011c0c0b88be39e73771372ef8cdbae3ec7a5c531acaed29795dbad6fac8bbb4",
+  "baseline_marker_sha256": "189c93ed533c89b0da238d15361080e0148643aa6aa16950fb5b0f3472286435",
+  "method": "Complete CODE and fixup comparison. Marked CODE isolates compiler-generated index constants."
+}

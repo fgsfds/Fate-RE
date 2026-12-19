@@ -12,8 +12,12 @@ extern unsigned pixel_count(void);
 #pragma aux pixel_count = "" value [ecx] modify exact [];
 extern unsigned count_reg(unsigned);
 #pragma aux count_reg = "" parm [ecx] value [ecx] modify exact [];
-extern void set_full_mask(void);
-#pragma aux set_full_mask = "mov al,8" "mov ah,0xff" "out dx,ax" modify exact [ax];
+extern void low_index(unsigned char);
+#pragma aux low_index = "" parm [al] modify exact [];
+extern void high_index(unsigned char);
+#pragma aux high_index = "" parm [ah] modify exact [];
+extern void send_index_word(void);
+#pragma aux send_index_word = "out dx,ax" modify exact [];
 void prepare_planar_whole(void);
 #pragma aux prepare_planar_whole modify exact [eax ebx ecx];
 void prepare_planar_whole(void)
@@ -25,6 +29,9 @@ void prepare_planar_whole(void)
     count = count_reg(count >> 1);
     count = count_reg(count >> 1);
     count = count_reg(count >> 1);
-    if (count)
-        set_full_mask();
+    if (count) {
+        low_index(8);
+        high_index(0xff);
+        send_index_word();
+    }
 }
