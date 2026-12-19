@@ -209,6 +209,7 @@ def build(objects, binaries, library, runtime_library=None, vendor_libraries=Non
     # The pinned GRAPH.LIB also supplies verified MetaWare CODE. Its DATA
     # members are independently bound by data_images below.
     vendor_libraries = {**(vendor_libraries or {}), 'graphics105': library}
+    vendor_libraries['emu387'] = (ROOT / 'tools/inputs/watcom/lib386/dos/EMU387.LIB').read_bytes()
     # The optional older CRT replaces these selections when explicitly used.
     if runtime_library is None:
         vendor_libraries['clib105'] = (ROOT / 'tools/inputs/watcom/lib386/dos/CLIB3R.LIB').read_bytes()

@@ -4,6 +4,7 @@ from pathlib import Path
 from historical_crt import bind_pinned_members, selected_ranges, RAW_BIAS
 
 PACKAGES = {
+    'emu387': ('Watcom DOS EMU387.LIB', '5b150d1cdca625eb27747b7ac182e36f5a66571e4441ccc19caccc6fbf773b5c'),
     'clib105': ('Watcom 10.5 DOS CLIB3R.LIB', '151fc7d895b171145466f77b1624d27952fa631971b0fc33d479e02eda3bbcc8'),
     'graphics105': ('Watcom 10.5 DOS GRAPH.LIB', '95a4c2dd3b078e65f3793e0451b654abadf63ce0d73a5a5c53b9a9f78f087c04'),
     'graphics': ('Watcom 10.0a DOS GRAPH.LIB', '93701eb6ae0d6bed268dc2b3217b5fe0b1da6ce43a9bea4b94c223b7ec4cc85e'),

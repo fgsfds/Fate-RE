@@ -55,12 +55,15 @@ def bind_pinned_members(library, expected_sha, rows):
         else:
             object_records = member
         segments, publics = read_object(object_records)
+        code_segment = row.get('code_segment', 1)
         if ([list(p) for p in publics] != row['publics']
-                or segments[1]['cls'] != 'CODE' or len(segments[1]['data']) != row['size']):
+                or segments[code_segment]['cls'] != 'CODE'
+                or len(segments[code_segment]['data']) != row['size']):
             raise ValueError(f"Runtime layout differs: {row['name']}")
-        code = bytearray(segments[1]['data'])
-        fixups = [f for f in read_fixups(member, metaware=row.get('metaware', False))
-                  if f.segment == 1]
+        code = bytearray(segments[code_segment]['data'])
+        fixups = [f for f in read_fixups(member, metaware=row.get('metaware', False),
+                                        allow_unfixed_lidata=row.get('unfixed_lidata', False))
+                  if f.segment == code_segment]
         if len(fixups) != len(row['fixups']):
             raise ValueError('Runtime fixup count differs')
         for f, expected in zip(fixups, row['fixups']):

@@ -821,3 +821,11 @@ matches the separately available Watcom 10.5 archive by SHA-256. The
 `historical-clib105-bindings.json` inventory records the selected ranges.
 These bytes remain in the assembly total. Selecting the optional older CRT
 replaces these bindings.
+
+### Watcom x87 emulator
+
+The default build binds 6,045 assembly-owned bytes from the pinned
+`EMU387.LIB`, also available in the local Deer-RE tool inputs. The complete
+12,838-byte CODE segment matches after resolving 692 fixups. The inventory in
+`historical-emu387-bindings.json` preserves existing C ownership and records
+the selected ranges. These bytes remain in the assembly total.
