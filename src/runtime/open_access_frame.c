@@ -37,3 +37,17 @@ void prepare_open_translation(unsigned access, volatile union mode_word mode,
     set_bl(flags.bytes[1]);
     set_al(al() | 0x40);
 }
+
+/* Save the signed DOS open result before testing for failure.
+   The caller handles cleanup on the negative path. */
+extern int current_open_result(void);
+#pragma aux current_open_result = "" value [eax] modify exact [];
+int save_open_result(volatile int);
+#pragma aux save_open_result parm caller [] value [eax] modify exact [eax];
+int save_open_result(volatile int result)
+{
+    int count = current_open_result();
+    result = count;
+    if (count < 0) return -1;
+    return count;
+}

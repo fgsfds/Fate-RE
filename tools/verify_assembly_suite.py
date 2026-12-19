@@ -8500,6 +8500,14 @@ for _raw in TOP_INDEX_OFFSETS:
     SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
     _split_assembly_c_slices(_row[0], ((_start, _start + 13),), 'x87_top_index')
 
+from open_result_placements import OPEN_RESULT_OFFSETS
+for _raw in OPEN_RESULT_OFFSETS:
+    _address = _raw - 0x25600
+    _row = next(row for row in ROUTINES if row[3] <= _address and _address + 6 <= row[3] + row[4])
+    _start = _address - _row[3]
+    SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
+    _split_assembly_c_slices(_row[0], ((_start, _start + 6),), 'open_result_test')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

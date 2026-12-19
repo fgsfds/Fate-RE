@@ -8912,6 +8912,8 @@ OBJECT_NAMES.update(dict.fromkeys(('free_scan_allocation_count_',), 'heapfld'))
 OBJECT_NAMES['save_read_mode_'] = 'rdmodefr'
 
 OBJECT_NAMES['apply_open_access_frame_'] = 'opnframe'
+from open_result_placements import OPEN_RESULT_OFFSETS
+OBJECT_NAMES.update({f'open_result_test_{raw:x}_': 'opnframe' for raw in OPEN_RESULT_OFFSETS})
 
 OBJECT_NAMES['open_translation_frame_'] = 'iomode'
 

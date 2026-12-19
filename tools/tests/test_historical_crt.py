@@ -11,8 +11,8 @@ from build_object_images import remaining_slices, read_inventory
 class HistoricalRuntime(TestCase):
     def test_inventory_ownership_and_totals(self):
         rows = crt.inventory()
-        # Four strcat segment bytes now belong to the compiled intrinsic.
-        self.assertEqual(sum(n for r in rows for _, n in crt.selected_ranges(r)), 3370)
+        # Open-result tests and strcat segment bytes are supplied by C.
+        self.assertEqual(sum(n for r in rows for _, n in crt.selected_ranges(r)), 3346)
         self.assertEqual(len(rows), 20)
         assembly = read_inventory('matching-assembly')
         intervals = []

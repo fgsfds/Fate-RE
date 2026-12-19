@@ -36381,3 +36381,11 @@ for _raw in TOP_INDEX_OFFSETS:
     _symbol = f'x87_top_index_{_raw:x}_'
     LEAVES[_symbol] = (_raw, 13)
     LEAF_CODE_SLICES[_symbol] = ('load_x87_top_index_', 0, 13, 14)
+
+from open_result_placements import OPEN_RESULT_OFFSETS
+LEAF_CONTEXT_SHA256['save_open_result_'] = '1a7d9426fb3791815dc7cea232873443419e97217db1c01ef10986e9d7cdd487'
+LEAF_CONTEXT_FIXUPS['save_open_result_'] = {}
+for _raw in OPEN_RESULT_OFFSETS:
+    _symbol = f'open_result_test_{_raw:x}_'
+    LEAVES[_symbol] = (_raw, 6)
+    LEAF_CODE_SLICES[_symbol] = ('save_open_result_', 0, 6, 14)
