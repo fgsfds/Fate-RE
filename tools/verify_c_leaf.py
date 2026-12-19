@@ -34399,6 +34399,11 @@ for _name, _raw, _start, _end in (
     LEAF_CODE_SLICES[_name] = ('scroll_text_window_', _start, _end, 421)
 
 # The counted text draft currently matches only these instruction spans.
+LEAF_CONTEXT_SHA256['text_output_enabled_'] = '996279c738e85756c837e3525b8832ca838e9252298dada62f9f2284de99ea5f'
+LEAF_CONTEXT_FIXUPS['text_output_enabled_'] = {}
+LEAVES['text_output_enabled_test_'] = (0x93f97, 3)
+LEAF_CODE_SLICES['text_output_enabled_test_'] = ('text_output_enabled_', 0, 3, 9)
+
 LEAF_CONTEXT_SHA256['write_text_window_'] = '5e03ac842f34159b001548475fd212beba6714f3778b786aa38a44a1ac20fcba'
 for _name, _raw, _start, _end in (
         ('write_window_save_registers_', 0x93f12, 0, 3),
