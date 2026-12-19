@@ -27,7 +27,10 @@ def sync_owners(rows, assembly):
             for a, n in owners:
                 left, right = max(lo, a), min(hi, a + n)
                 if left < right:
-                    trimmed.append([left - start, right - left])
+                    if trimmed and start + trimmed[-1][0] + trimmed[-1][1] == left:
+                        trimmed[-1][1] += right - left
+                    else:
+                        trimmed.append([left - start, right - left])
         if not trimmed:
             raise ValueError(f"Historical member has no remaining selection: {row['name']}")
         row['owners'] = owners
@@ -39,16 +42,32 @@ def sync_owners(rows, assembly):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--write', action='store_true', help='write the synchronized inventory')
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument('--vendor', help='Synchronize one historical vendor inventory')
+    scope.add_argument('--all', action='store_true', help='Synchronize CRT and all vendor inventories')
     args = parser.parse_args()
-    rows = json.loads(DATA.read_text(encoding='utf-8'))
-    updated = sync_owners(rows, read_inventory('matching-assembly'))
-    if rows == updated:
+    from historical_vendor import PACKAGES
+    if args.vendor and args.vendor not in PACKAGES:
+        parser.error('Unknown historical vendor')
+    vendors = list(PACKAGES) if args.all else ([args.vendor] if args.vendor else [])
+    paths = ([DATA] if args.all or not args.vendor else []) + [
+        DATA.parent / f'historical-{kind}-bindings.json' for kind in vendors]
+    assembly = read_inventory('matching-assembly')
+    changed = []
+    for path in paths:
+        rows = json.loads(path.read_text(encoding='utf-8'))
+        updated = sync_owners(rows, assembly)
+        if rows != updated:
+            changed.append((path, updated))
+    if not changed:
         print('Historical ownership is current')
     elif args.write:
-        DATA.write_text(json.dumps(updated, indent=2) + '\n', encoding='utf-8', newline='\r\n')
-        print('Historical ownership updated')
+        for path, updated in changed:
+            path.write_text(json.dumps(updated, indent=2) + '\n', encoding='utf-8', newline='\r\n')
+            print(f'Historical ownership updated: {path.name}')
     else:
-        parser.exit(1, 'Historical ownership differs; review with --write\n')
+        parser.exit(1, 'Historical ownership differs: ' + ', '.join(p.name for p, _ in changed)
+                    + '; review with --write\n')
 
 
 if __name__ == '__main__':

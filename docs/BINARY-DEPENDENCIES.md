@@ -721,7 +721,7 @@ floating-point helpers present in multiple archives.
 
 ## Optional historical CRT build
 
-The pinned Watcom 10.0a DOS `CLIB3R.LIB` supplies 3,460 bytes in the
+The pinned Watcom 10.0a DOS `CLIB3R.LIB` supplies 3,315 bytes in the
 optional build. Each complete CODE segment is checked against the reference
 during research. Only ranges previously owned by assembly are selected.
 Existing C and companion DATA owners remain in place.
@@ -734,26 +734,26 @@ and its OMF records. The executable hash remains the acceptance gate.
 | Member | Selected CODE bytes |
 | --- | ---: |
 | `cstrt386` | 727 |
-| `intxa386` | 985 |
+| `intxa386` | 954 |
 | `spawn386` | 206 |
-| `hook387` | 288 |
+| `hook387` | 278 |
 | `io386` | 49 |
-| `write` | 222 |
-| `open` | 203 |
-| `read` | 101 |
+| `write` | 203 |
+| `open` | 146 |
+| `read` | 80 |
 | `sbrk386` | 113 |
 | `nmalloc` | 96 |
 | `__stos` | 94 |
 | `fmemmove` | 89 |
 | `initargv` | 81 |
 | `chk8087` | 16 |
-| `memalloc` | 54 |
+| `memalloc` | 51 |
 | `fdfs386` | 29 |
 | `stk386` | 39 |
 | `grownear` | 29 |
 | `setenvp` | 27 |
-| `strcat` | 12 |
-| Total | 3,460 |
+| `strcat` | 8 |
+| Total | 3,315 |
 
 The selected bytes earn zero reconstructed C credit. The default source build
 is unchanged. Supply the authorized archive locally and keep it outside Git.
@@ -782,11 +782,12 @@ candidate. Review the generated ownership ranges before updating the inventory.
 ## Optional historical graphics and math libraries
 
 The pinned Watcom 10.0a `GRAPH.LIB` and `MATH387R.LIB` provide another
-3,009 and 632 assembly-owned CODE bytes respectively. Existing C and DATA
+2,270 and 593 assembly-owned CODE bytes respectively. Existing C and DATA
 owners remain in place. These bytes receive zero reconstructed C credit.
-With the optional CRT selection, the alternate build leaves 66,739 known
-assembly bytes (16.096% of the 414,639-byte CODE inventory), including inline
-assembly. The default build attribution remains unchanged.
+With the optional CRT and vendor selections, 15,347 assembly bytes have
+historical library owners, including the default graphics and emulator
+bindings. The remaining 52,588 bytes outside those libraries account for
+12.683% of CODE. The known assembly total still includes the library bytes.
 
 The [vendor binder](../tools/historical_vendor.py) checks archive and member
 hashes and OMF fixups. The [graphics inventory](../tools/data/historical-graphics-bindings.json)
@@ -843,3 +844,6 @@ python tools/research_historical_vendor.py emu387 REFERENCE EMU387.LIB SURVEY.js
 The supported kinds include `graphics105`, `clib105`, and `emu387`.
 The generator verifies the complete bound CODE segment and preserves existing
 source ownership. Review generated selections before replacing an inventory.
+After transferring assembly to C, run
+`python tools/sync_historical_crt_owners.py --all` to check every inventory.
+Use `--all --write` to refresh ownership and review the changes.
