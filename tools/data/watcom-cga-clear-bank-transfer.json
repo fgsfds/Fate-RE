@@ -1,0 +1,42 @@
+{
+  "symbol": "step_cga_up_ and step_cga_up_alternate_",
+  "bytes": 72,
+  "previous_inline": 32,
+  "transferred_ranges": [
+    [
+      9,
+      14
+    ],
+    [
+      45,
+      50
+    ]
+  ],
+  "inline_bytes": 22,
+  "inline_offsets": [
+    [
+      1,
+      9
+    ],
+    [
+      31,
+      34
+    ],
+    [
+      37,
+      45
+    ],
+    [
+      67,
+      70
+    ]
+  ],
+  "before_source_sha256": "bf3f341007672ff17b8c73e65ec970609cd374242b199aa5e4cd3d1d43f3dc67",
+  "source_sha256": "84d9512ce68349dfabaea30e509b4732ed9a52267ed26f32b359163c8f9762ba",
+  "ordinary_object_sha256": "3a40425d2e3fe9fa34e07af4037f0c9e61cac23fd6dd409391dda1e6f67f6dc6",
+  "marker_object_sha256": "9d75ea484c4f316c37759ffeafd3a76e1e968b0ab6ec5b5203561654082c06f9",
+  "baseline_marker_sha256": "452c21bd69f8bdb93f69ba6237afe5978d55e5bf2171565a13480518c825062b",
+  "method": "Complete CODE and fixup comparison; both public marker comparisons verified using reordered diagnostic source for the alternate entry.",
+  "alternate_marker_sha256": "ea6e282b898544a0a556e32a57412444460f16bda2904715bd4d2813839eeb6c",
+  "alternate_ordinary_sha256": "23e16aee342ce10afbc07385d14285943d504aa006aeaecd1e0053a7a6fa12f1"
+}
