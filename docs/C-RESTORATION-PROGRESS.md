@@ -534,7 +534,9 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 | **Known assembly including inline assembly** | 67,936 | 16.384% |
 
 Unresolved marker measurements may include assembly. The known assembly total
-excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.
+excludes those bytes. If all unattributed bytes are assembly, the upper bound is
+17.248% of CODE.
+The audit is recorded in `tools/data/watcom-attribution-audit.json`.
 
 Historical libraries supply the following subset of standalone
 assembly in the default build. These bytes receive no C source credit.

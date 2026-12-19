@@ -98,6 +98,7 @@ class CoverageRendering(unittest.TestCase):
         self.assertIn('| 330,332 | 79.667% |', block)
         self.assertIn('| Compiler tables and alignment | 2,607 | 0.629% |', block)
         self.assertIn('| 80,312 | 19.369% |', block)
+        self.assertIn('19.704% of CODE.', block)
         original = 'before\n' + ATTR_START + '\nstale\n' + ATTR_END + '\nafter'
         self.assertEqual(update_attribution(original, block), 'before\n' + block + '\nafter')
         with self.assertRaisesRegex(ValueError, 'Invalid CODE attribution'):

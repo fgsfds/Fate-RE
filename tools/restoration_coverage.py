@@ -275,7 +275,9 @@ def attribution_text(c_bytes, asm_bytes, inline=INLINE_BYTES, unknown=UNATTRIBUT
         *(f'| {name} | {n:,} | {100*n/total:.3f}% |' for name, n in rows),
         '',
         'Unresolved marker measurements may include assembly. The known assembly total',
-        'excludes those bytes. The audit is recorded in `tools/data/watcom-attribution-audit.json`.']
+        'excludes those bytes. If all unattributed bytes are assembly, the upper bound is',
+        f'{100*(asm_bytes + inline + unknown)/total:.3f}% of CODE.',
+        'The audit is recorded in `tools/data/watcom-attribution-audit.json`.']
     if libraries is not None:
         result.extend(('', 'Historical libraries supply the following subset of standalone',
                        'assembly in the default build. These bytes receive no C source credit.',
