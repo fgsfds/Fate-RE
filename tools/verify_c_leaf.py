@@ -34422,6 +34422,15 @@ for _kind, _offsets, _public in (('clear', CLEAR_TAG_OFFSETS, 'clear_x87_tag_'),
         LEAVES[_symbol] = (_raw, 5)
         LEAF_CODE_SLICES[_symbol] = (_public, 0, 5, 6)
 
+from planar_scan_setup_placements import CONTEXTS as SCAN_CONTEXTS, placements as scan_setup_placements
+for _public, (_, _hash) in SCAN_CONTEXTS.items():
+    LEAF_CONTEXT_FIXUPS[_public] = {}
+    LEAF_CONTEXT_SHA256[_public] = _hash
+for _raw, _public, _lo, _hi in scan_setup_placements():
+    _symbol = f'scan_setup_{_raw:x}_'
+    LEAVES[_symbol] = (_raw, _hi - _lo)
+    LEAF_CODE_SLICES[_symbol] = (_public, _lo, _hi, SCAN_CONTEXTS[_public][0])
+
 from x87_top_placements import RAW_OFFSETS as X87_TOP_OFFSETS
 LEAF_CONTEXT_SHA256['set_x87_top_'] = 'b83f8ebba41f73d0a468f1e59f5368c8e1456a2c219d334e956d395912a0d61a'
 LEAF_CONTEXT_FIXUPS['set_x87_top_'] = {}

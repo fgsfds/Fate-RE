@@ -6,12 +6,12 @@ scan_interleaved_left:
     db 0x8a, 0xca ; mov cl, dl, register-destination encoding.
     times 5 db 0 ; C supplies the VGA controller port.
     db 0x8a, 0xe0 ; mov ah, al, register-destination encoding.
-    mov al, 2
+    times 2 db 0 ; C supplies the register index.
     out dx, ax
-    mov ah, 0x1a
-    mov al, 5
+    times 2 db 0 ; C supplies the comparison mode.
+    times 2 db 0 ; C supplies the register index.
     out dx, ax
-    mov al, 7
+    times 2 db 0 ; C supplies the register index.
     out dx, al
     inc edx
     mov al, 5
@@ -57,13 +57,13 @@ scan_four_planes_left:
     push edx
     mov edx, 0x3ce
     db 0x8a, 0xe0 ; mov ah, al, register-destination encoding.
-    mov al, 2
+    times 2 db 0 ; C supplies the register index.
     out dx, ax
-    mov ah, 0xa
-    mov al, 5
+    times 2 db 0 ; C supplies the comparison mode.
+    times 2 db 0 ; C supplies the register index.
     out dx, ax
     db 0x8a, 0xe1 ; mov ah, cl, register-destination encoding.
-    mov al, 7
+    times 2 db 0 ; C supplies the register index.
     out dx, ax
     pop eax
     inc ebx
@@ -94,12 +94,12 @@ scan_interleaved_right:
     db 0x8a, 0xca ; mov cl, dl, register-destination encoding.
     times 5 db 0 ; C supplies the VGA controller port.
     db 0x8a, 0xe0 ; mov ah, al, register-destination encoding.
-    mov al, 2
+    times 2 db 0 ; C supplies the register index.
     out dx, ax
-    mov ah, 0x1a
-    mov al, 5
+    times 2 db 0 ; C supplies the comparison mode.
+    times 2 db 0 ; C supplies the register index.
     out dx, ax
-    mov al, 7
+    times 2 db 0 ; C supplies the register index.
     out dx, al
     inc edx
     mov al, 5
@@ -160,13 +160,13 @@ scan_four_planes_right:
     push edx
     mov edx, 0x3ce
     db 0x8a, 0xe0 ; mov ah, al, register-destination encoding.
-    mov al, 2
+    times 2 db 0 ; C supplies the register index.
     out dx, ax
-    mov ah, 0x1a
-    mov al, 5
+    times 2 db 0 ; C supplies the comparison mode.
+    times 2 db 0 ; C supplies the register index.
     out dx, ax
     db 0x8a, 0xe1 ; mov ah, cl, register-destination encoding.
-    mov al, 7
+    times 2 db 0 ; C supplies the register index.
     out dx, ax
     pop edx
     db 0x8a, 0xf5 ; mov dh, ch, register-destination encoding.
