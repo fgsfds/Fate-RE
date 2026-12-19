@@ -9,11 +9,12 @@ from capstone import (CS_ARCH_X86, CS_MODE_32, CS_GRP_CALL, CS_GRP_JUMP,
                       CS_GRP_BRANCH_RELATIVE, Cs)
 from capstone.x86_const import X86_OP_IMM
 
+from leaf_batch import actor_slice_binder
 from match_objects import read_object
 from omf_fixups import read_externals, read_fixups
 from verify_c_leaf import (flat_frame_groups, LEAF_CONTEXT_LITERALS,
                            LEAF_CODE_SLICES, LEAVES, DATA_OFFSETS,
-                           FUNCTION_ADDRESSES, bind_leaf_details)
+                           FUNCTION_ADDRESSES)
 
 # These literal short branches cross linked routine boundaries. The exact
 # linker verifies their final displacements. Marker objects keep the same
@@ -216,10 +217,13 @@ def decode(blob, symbol, marked, tables=()):
             aliases = [symbol]
         if not aliases:
             raise ValueError('Literal context lacks verified linked slices')
+        # Each diagnostic object is independent. Validate a DATA-only actor
+        # public once per decode, then enforce every registered slice boundary.
+        # Other layouts still use the complete per-placement binder.
+        bind = actor_slice_binder(blob, symbol, DATA_OFFSETS, functions=FUNCTION_ADDRESSES)
         for name in aliases:
             raw, _ = LEAVES[name]
-            bind_leaf_details(blob, name, DATA_OFFSETS, address=raw-0x25600,
-                              functions=FUNCTION_ADDRESSES, code_bindings={})
+            bind(name, raw - 0x25600, {})
         literal_sites = LEAF_CONTEXT_LITERALS[symbol][2]
     body = segments[segment]['data'][start:table_stop]
     decoder = Cs(CS_ARCH_X86, CS_MODE_32)

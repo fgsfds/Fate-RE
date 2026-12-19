@@ -32,6 +32,23 @@ TAIL = 'board_actor_batch_test_tail_'
 
 
 class BoardActorBatch(unittest.TestCase):
+    def test_marker_decode_validates_each_object_once_and_every_slice(self):
+        from compare_watcom_markers import compare, decode
+
+        decode.cache_clear()
+        self.addCleanup(decode.cache_clear)
+        with patch.dict(leaf.LEAF_CODE_SLICES, {TAIL: (PUBLIC, 10, 20, SIZE)}), \
+             patch.dict(leaf.LEAVES, {TAIL: (ADDRESS + 0x25600 + 10, 10)}), \
+             patch.object(actor, 'verify_context', wraps=actor.verify_context) as guard:
+            self.assertEqual(compare(OBJECT, OBJECT, PUBLIC), (SIZE, 0, [], [], 0))
+            self.assertEqual(guard.call_count, 2)  # ordinary and instrumented
+            with self.assertRaisesRegex(ValueError, 'complete context digest'):
+                compare(OBJECT, mutate_public_byte(OBJECT, PUBLIC, SIZE - 1), PUBLIC)
+            decode.cache_clear()
+            leaf.LEAF_CODE_SLICES[TAIL] = (PUBLIC, 16, 20, SIZE)
+            with self.assertRaisesRegex(ValueError, 'crosses selected leaf boundary'):
+                compare(OBJECT, OBJECT, PUBLIC)
+
     def test_production_reuse_is_local_to_a_single_pass_and_object(self):
         values = dict(DATA)
         expected = leaf.bind_leaf_details(OBJECT, SYMBOL, values, address=ADDRESS, code_bindings={})
