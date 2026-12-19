@@ -204,7 +204,12 @@ void address_vga_mono_pixel(short x, short y, short color)
     saved_x = x_in_ecx(x);
     row = byte_offset_in_edx(coordinate_in_eax(y) * 80);
     column = coordinate_in_eax(saved_x);
-    bit = bit_in_cx(low_three_bits(saved_x));
+    {
+        union { unsigned short word; unsigned char byte[2]; } coordinate;
+        coordinate.word = saved_x;
+        coordinate.byte[0] &= 7;
+        bit = bit_in_cx(coordinate.word);
+    }
     column = shift_vga_column(column);
     pixel_bit_offset = bit;
     address = bank_address_in_eax(column + row);
