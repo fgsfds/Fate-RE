@@ -7,7 +7,7 @@ AI performed the entire restoration. The original game and engine are the work o
 ## Restoration
 
 <!-- code-attribution:start -->
-**Known assembly remaining 16.622%** of CODE, including inline assembly.
+**Known assembly remaining 16.614%** of CODE, including inline assembly.
 Unattributed code accounts for 0.863%.
 <!-- code-attribution:end -->
 

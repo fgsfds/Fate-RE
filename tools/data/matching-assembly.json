@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 4254,
-  "unique_code_bytes": 50413,
+  "routines": 4256,
+  "unique_code_bytes": 50381,
   "le_pointers": 1612,
   "non_routine_code_spans": [
     {
@@ -3392,30 +3392,6 @@
       "loaded_address": "0x664ed",
       "public_entry": "0x664ed",
       "binary_offset": 226,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "lock_memory_region",
-      "source": "src/runtime/dpmi_region.asm",
-      "binary": "dpmi_region.bin",
-      "sha256": "1fcca3998be12721de3b0082a627cb9ee46eaee89f83a71f02b55f24480e712d",
-      "bytes": 61,
-      "raw_offset": "0x8b991",
-      "loaded_address": "0x66391",
-      "public_entry": "0x66391",
-      "binary_offset": 0,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "unlock_memory_region",
-      "source": "src/runtime/dpmi_region.asm",
-      "binary": "dpmi_region.bin",
-      "sha256": "8aac658ee4b74897c939e41bd42c834209919dd88e8b322b3e7f9e53ad0e21f1",
-      "bytes": 61,
-      "raw_offset": "0x8b9ce",
-      "loaded_address": "0x663ce",
-      "public_entry": "0x663ce",
-      "binary_offset": 61,
       "le_pointers": 0
     },
     {
@@ -52484,6 +52460,54 @@
       "loaded_address": "0x6982a",
       "public_entry": "0x6982a",
       "binary_offset": 87,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "lock_memory_region_dpmi_words_retained_0",
+      "source": "src/runtime/dpmi_region.asm",
+      "binary": "dpmi_region.bin",
+      "sha256": "9ae2911dd37b256431f7e42c6d5e546f840bb5d46c78acdf6c1da3335e90ac07",
+      "bytes": 12,
+      "raw_offset": "0x8b991",
+      "loaded_address": "0x66391",
+      "public_entry": "0x66391",
+      "binary_offset": 0,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "lock_memory_region_dpmi_words_retained_suffix",
+      "source": "src/runtime/dpmi_region.asm",
+      "binary": "dpmi_region.bin",
+      "sha256": "15f0030db318ac681f99a336564bdd72ebf4cba98bddf267f07e0e57c3e44a62",
+      "bytes": 33,
+      "raw_offset": "0x8b9ad",
+      "loaded_address": "0x663ad",
+      "public_entry": "0x663ad",
+      "binary_offset": 28,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "unlock_memory_region_dpmi_words_retained_0",
+      "source": "src/runtime/dpmi_region.asm",
+      "binary": "dpmi_region.bin",
+      "sha256": "9ae2911dd37b256431f7e42c6d5e546f840bb5d46c78acdf6c1da3335e90ac07",
+      "bytes": 12,
+      "raw_offset": "0x8b9ce",
+      "loaded_address": "0x663ce",
+      "public_entry": "0x663ce",
+      "binary_offset": 61,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "unlock_memory_region_dpmi_words_retained_suffix",
+      "source": "src/runtime/dpmi_region.asm",
+      "binary": "dpmi_region.bin",
+      "sha256": "2a2363087637b3439bc301c12dd91e3f0e6e31d556b79913620404528a8847f7",
+      "bytes": 33,
+      "raw_offset": "0x8b9ea",
+      "loaded_address": "0x663ea",
+      "public_entry": "0x663ea",
+      "binary_offset": 89,
       "le_pointers": 0
     },
     {

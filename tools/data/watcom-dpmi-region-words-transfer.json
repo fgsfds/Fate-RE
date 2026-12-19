@@ -1,0 +1,35 @@
+{
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "source_sha256": "b360143371edf954851bcf9c3f83c6d746339874879f8b66bf032d01d5b1f884",
+  "object_sha256": "b9b09b28732db62e10db805eb725a82e2551d75efedc4975199bba2cd8fbf8a4",
+  "transfers": [
+    {
+      "symbol": "lock_region_word_loads_",
+      "raw_offset": 571805,
+      "bytes": 16,
+      "compiler_bytes": 16,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "load_region_words_",
+      "compiler_slice": [
+        0,
+        16
+      ],
+      "compiler_public_bytes": 17
+    },
+    {
+      "symbol": "unlock_region_word_loads_",
+      "raw_offset": 571866,
+      "bytes": 16,
+      "compiler_bytes": 16,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "load_region_words_",
+      "compiler_slice": [
+        0,
+        16
+      ],
+      "compiler_public_bytes": 17
+    }
+  ]
+}

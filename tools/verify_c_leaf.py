@@ -34399,6 +34399,12 @@ for _name, _raw, _start, _end in (
     LEAF_CODE_SLICES[_name] = ('scroll_text_window_', _start, _end, 421)
 
 # The counted text draft currently matches only these instruction spans.
+LEAF_CONTEXT_SHA256['load_region_words_'] = '4f90fc5cecb7c7d39c2b9c71d7b45ea5bb5a8de5ada2d6b0b008b3e84fc29abf'
+LEAF_CONTEXT_FIXUPS['load_region_words_'] = {}
+LEAVES['lock_region_word_loads_'] = (0x8b99d, 16)
+LEAVES['unlock_region_word_loads_'] = (0x8b9da, 16)
+LEAF_CODE_SLICES['lock_region_word_loads_'] = ('load_region_words_', 0, 16, 17)
+LEAF_CODE_SLICES['unlock_region_word_loads_'] = ('load_region_words_', 0, 16, 17)
 LEAF_CONTEXT_SHA256['text_window_has_characters_'] = '97dfd822ba4dafdaed2e2c290dd930547543e16d7a37ec06fbc1f5d70b514c40'
 LEAF_CONTEXT_FIXUPS['text_window_has_characters_'] = {}
 LEAVES['text_window_length_test_'] = (0x93f25, 3)
