@@ -1322,3 +1322,4 @@ runtime/graphics_crt_timing gfxcrt /4r /s /or /os /bt=dos
 runtime/graphics_rom_signatures gfxrom /4r /s /or /os /bt=dos
 
 runtime/dos_register_save regsav
+runtime/graphics_planar_constants gfxpcnst /4r /s /or /os /bt=dos

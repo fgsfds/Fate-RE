@@ -8613,6 +8613,14 @@ for _raw, _, _lo, _hi in scan_setup_placements():
     SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
     _split_assembly_c_slices(_row[0], ((_start, _start + _hi - _lo),), f'scan_setup_{_raw:x}')
 
+from planar_constant_placements import PLACEMENTS as PLANAR_CONSTANTS
+for _raw, _ in PLANAR_CONSTANTS:
+    _address = _raw - 0x25600
+    _row = next(row for row in ROUTINES if row[3] <= _address and _address + 2 <= row[3] + row[4])
+    _start = _address - _row[3]
+    SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
+    _split_assembly_c_slices(_row[0], ((_start, _start + 2),), f'planar_constant_{_raw:x}')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

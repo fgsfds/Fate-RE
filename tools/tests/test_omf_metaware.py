@@ -34,7 +34,7 @@ class MetaWare(unittest.TestCase):
         root = Path(__file__).resolve().parents[2]
         library = (root / 'tools/inputs/watcom/lib386/dos/GRAPH.LIB').read_bytes()
         parts = bind_members('graphics105', library)
-        self.assertEqual(sum(len(b) for _, b in parts), 3077)
+        self.assertEqual(sum(len(b) for _, b in parts), 3067)
         multiply, = (b[0x993cd - a:0x99444 - a] for a, b in parts
                      if a <= 0x993cd and a + len(b) >= 0x99444)
         import json

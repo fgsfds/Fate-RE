@@ -538,16 +538,16 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 340,591 | 82.142% |
+| Compiler-generated instructions | 340,601 | 82.144% |
 | Compiler tables and alignment | 2,607 | 0.629% |
 | Inline assembly in C objects | 18,620 | 4.491% |
-| Standalone assembly, tables and alignment | 49,241 | 11.876% |
+| Standalone assembly, tables and alignment | 49,231 | 11.873% |
 | Unattributed code | 3,580 | 0.863% |
-| **Known assembly including inline assembly** | 67,861 | 16.366% |
+| **Known assembly including inline assembly** | 67,851 | 16.364% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. If all unattributed bytes are assembly, the upper bound is
-17.230% of CODE.
+17.227% of CODE.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.
 
 Historical libraries supply the following subset of standalone
@@ -555,7 +555,7 @@ assembly in the default build. These bytes receive no C source credit.
 
 | Dependency | Bytes | Percent of CODE |
 | --- | ---: | ---: |
-| Watcom GRAPH.LIB | 3,077 | 0.742% |
+| Watcom GRAPH.LIB | 3,067 | 0.740% |
 | Watcom CLIB3R.LIB | 1,172 | 0.283% |
 | Watcom EMU387.LIB | 6,043 | 1.457% |
 <!-- code-attribution:end -->
@@ -1116,3 +1116,6 @@ confirm ten fewer inline bytes across two exact routines.
 [The CGA row-step functions](../src/runtime/graphics_cga_up.c) now clear the bank bit in C, transferring ten inline bytes to compiler output.
 
 [Two-plane scan entries](../src/runtime/graphics_planar_scan.c) now load their count in C, transferring four inline bytes to compiler output.
+
+[Planar scan constants](../src/runtime/graphics_planar_constants.c) now supply five
+register loads in C, transferring ten standalone assembly bytes to compiler output.

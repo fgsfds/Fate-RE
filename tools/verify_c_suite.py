@@ -8972,6 +8972,8 @@ OBJECT_NAMES.update({f'timer_vector_number_{raw:x}_': 'tvnoop'
 from graphics_port_placements import PORTS as GRAPHICS_PORTS
 OBJECT_NAMES.update({f'graphics_port_{raw:x}_': 'gfxports'
                      for _, _, sites in GRAPHICS_PORTS for raw in sites})
+from planar_constant_placements import PLACEMENTS as PLANAR_CONSTANTS
+OBJECT_NAMES.update({f'planar_constant_{raw:x}_': 'gfxpcnst' for raw, _ in PLANAR_CONSTANTS})
 from planar_scan_setup_placements import placements as scan_setup_placements
 OBJECT_NAMES.update({f'scan_setup_{raw:x}_': 'planset' for raw, *_ in scan_setup_placements()})
 

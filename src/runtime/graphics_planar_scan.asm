@@ -14,7 +14,7 @@ scan_interleaved_left:
     times 2 db 0 ; C supplies the register index.
     out dx, al
     inc edx
-    mov al, 5
+    times 2 db 0 ; C supplies the planar scan constant.
     test edi, 1
     je short .set_plane_mask
     shl al, 1
@@ -52,7 +52,7 @@ scan_two_planes_left:
     jmp short scan_four_planes_left.configure_compare
 
 scan_four_planes_left:
-    mov cl, 0xf
+    times 2 db 0 ; C supplies the planar scan constant.
 .configure_compare:
     push edx
     mov edx, 0x3ce
@@ -102,7 +102,7 @@ scan_interleaved_right:
     times 2 db 0 ; C supplies the register index.
     out dx, al
     inc edx
-    mov al, 5
+    times 2 db 0 ; C supplies the planar scan constant.
     test edi, 1
     je short .set_plane_mask
     shl al, 1
@@ -128,7 +128,7 @@ scan_interleaved_right:
     db 0x8a, 0xe8 ; mov ch, al, register-destination encoding.
     db 0x32, 0xe5 ; xor ah, ch, register-destination encoding.
     times 3 db 0 ; C supplies the graphics offset operation.
-    mov cl, 0x55
+    times 2 db 0 ; C supplies the planar scan constant.
     test edi, 1
     je short .scan_byte
     shl cl, 1
@@ -155,7 +155,7 @@ scan_two_planes_right:
     jmp short scan_four_planes_right.configure_compare
 
 scan_four_planes_right:
-    mov cl, 0xf
+    times 2 db 0 ; C supplies the planar scan constant.
 .configure_compare:
     push edx
     mov edx, 0x3ce

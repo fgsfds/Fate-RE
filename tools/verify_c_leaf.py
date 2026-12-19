@@ -36478,3 +36478,12 @@ for _public, _hash, _sites in GRAPHICS_PORTS:
         _symbol = f'graphics_port_{_raw:x}_'
         LEAVES[_symbol] = (_raw, 5)
         LEAF_CODE_SLICES[_symbol] = (_public, 0, 5, 6)
+
+from planar_constant_placements import CONTEXTS as PLANAR_CONSTANT_CONTEXTS, PLACEMENTS as PLANAR_CONSTANTS
+for _public, _hash in PLANAR_CONSTANT_CONTEXTS.items():
+    LEAF_CONTEXT_FIXUPS[_public] = {}
+    LEAF_CONTEXT_SHA256[_public] = _hash
+for _raw, _public in PLANAR_CONSTANTS:
+    _symbol = f'planar_constant_{_raw:x}_'
+    LEAVES[_symbol] = (_raw, 2)
+    LEAF_CODE_SLICES[_symbol] = (_public, 0, 2, 3)
