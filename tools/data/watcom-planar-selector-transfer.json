@@ -1,0 +1,63 @@
+{
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "source_sha256": "f4e6f36237e64523029ec4f9acad02c12e2dfc38fe66e5591bc0885a3db2e069",
+  "object_sha256": "fe30964d26b21431461bfa822f395502cb81432688806a1168c4af7823fa9574",
+  "transfers": [
+    {
+      "symbol": "planar_selector_97858_",
+      "raw_offset": 620632,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "select_interleaved_plane_",
+      "compiler_slice": [
+        0,
+        5
+      ],
+      "compiler_public_bytes": 14
+    },
+    {
+      "symbol": "planar_selector_97860_",
+      "raw_offset": 620640,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "select_interleaved_plane_",
+      "compiler_slice": [
+        0,
+        5
+      ],
+      "compiler_public_bytes": 14
+    },
+    {
+      "symbol": "planar_selector_9786d_",
+      "raw_offset": 620653,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "select_interleaved_plane_",
+      "compiler_slice": [
+        11,
+        13
+      ],
+      "compiler_public_bytes": 14
+    },
+    {
+      "symbol": "planar_selector_97872_",
+      "raw_offset": 620658,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "four_plane_selector_",
+      "compiler_slice": [
+        0,
+        5
+      ],
+      "compiler_public_bytes": 6
+    }
+  ]
+}

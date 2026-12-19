@@ -39,3 +39,29 @@ void step_interleaved_down(void)
 {
     step_interleaved_down_body();
 }
+
+/* Prepare the VGA read-map selector for even and interleaved planes. */
+extern void set_plane_selector(unsigned);
+#pragma aux set_plane_selector = "" parm [ebx] modify exact [];
+extern unsigned plane_index(void);
+#pragma aux plane_index = value [edi] modify exact [];
+extern unsigned char plane_number(void);
+#pragma aux plane_number = value [bh] modify exact [];
+extern void set_plane_number(unsigned char);
+#pragma aux set_plane_number = "" parm [bh] modify exact [];
+
+void select_interleaved_plane(void);
+#pragma aux select_interleaved_plane modify exact [eax ebx];
+void select_interleaved_plane(void)
+{
+    set_plane_selector(0x202);
+    if (plane_index() & 1)
+        set_plane_number(plane_number() + 1);
+}
+
+unsigned four_plane_selector(void);
+#pragma aux four_plane_selector value [ebx] modify exact [ebx];
+unsigned four_plane_selector(void)
+{
+    return 0x301;
+}

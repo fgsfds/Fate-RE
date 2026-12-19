@@ -8540,6 +8540,17 @@ _start = _address - _row[3]
 SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
 _split_assembly_c_slices(_row[0], ((_start, _start + 17),), 'interrupt_register_load')
 
+from planar_selector_placements import PLACEMENTS as PLANAR_SELECTORS
+_selector_groups = {}
+for _raw, _size, *_ in PLANAR_SELECTORS:
+    _address = _raw - 0x25600
+    _row = next(row for row in ROUTINES if row[3] <= _address and _address + _size <= row[3] + row[4])
+    _selector_groups.setdefault(_row[0], []).append((_address - _row[3], _address - _row[3] + _size))
+for _symbol, _slices in _selector_groups.items():
+    _row = next(row for row in ROUTINES if row[0] == _symbol)
+    SPLIT_ENTRY_POINTS.setdefault(_symbol, _row[3])
+    _split_assembly_c_slices(_symbol, sorted(_slices), 'planar_selector')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

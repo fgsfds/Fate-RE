@@ -36425,3 +36425,13 @@ LEAF_CONTEXT_SHA256['load_saved_interrupt_registers_'] = 'e7ca44dd24089f848ef2f0
 LEAF_CONTEXT_FIXUPS['load_saved_interrupt_registers_'] = {}
 LEAVES['load_interrupt_register_block_'] = (0x8c6df, 17)
 LEAF_CODE_SLICES['load_interrupt_register_block_'] = ('load_saved_interrupt_registers_', 0, 17, 18)
+
+from planar_selector_placements import PLACEMENTS as PLANAR_SELECTORS
+LEAF_CONTEXT_SHA256['select_interleaved_plane_'] = 'f5be16aae709ca0fceea9bdc1e993e4cad8097c664a3621e11488293d797558e'
+LEAF_CONTEXT_SHA256['four_plane_selector_'] = '9a148834cbca91679223f93493d5ed17516afd02bef3c7355bba252474d84f6a'
+LEAF_CONTEXT_FIXUPS['select_interleaved_plane_'] = {}
+LEAF_CONTEXT_FIXUPS['four_plane_selector_'] = {}
+for _raw, _size, _public, _lo, _hi, _extent in PLANAR_SELECTORS:
+    _symbol = f'planar_selector_{_raw:x}_'
+    LEAVES[_symbol] = (_raw, _size)
+    LEAF_CODE_SLICES[_symbol] = (_public, _lo, _hi, _extent)

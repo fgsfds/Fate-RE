@@ -665,6 +665,8 @@ OBJECT_NAMES['restore_fpu_state_'] = 'spawnfpu'
 OBJECT_NAMES['or_masked_byte_'] = 'gfxbits'
 OBJECT_NAMES['xor_masked_byte_'] = 'gfxbits'
 OBJECT_NAMES['step_planar_left_'] = 'gfxplane'
+from planar_selector_placements import PLACEMENTS as PLANAR_SELECTORS
+OBJECT_NAMES.update({f'planar_selector_{raw:x}_': 'gfxplane' for raw, *_ in PLANAR_SELECTORS})
 OBJECT_NAMES['step_planar_right_'] = 'gfxplane'
 OBJECT_NAMES['step_interleaved_up_'] = 'gfxplane'
 OBJECT_NAMES['step_interleaved_down_'] = 'gfxplane'
