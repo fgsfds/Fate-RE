@@ -8938,6 +8938,9 @@ OBJECT_NAMES.update({symbol: obj for symbol, raw, obj in FP_WORD_SITES})
 from verify_c_leaf import FP_CONSTANT_SITES
 OBJECT_NAMES.update(dict.fromkeys((symbol for symbol, raw in FP_CONSTANT_SITES), 'fpconst'))
 
+from x87_top_placements import TOP_TABLE_OFFSETS, CLEAR_TABLE_OFFSETS, EMPTY_TABLE_OFFSETS
+for _kind, _offsets in (('top', TOP_TABLE_OFFSETS), ('clear', CLEAR_TABLE_OFFSETS), ('empty', EMPTY_TABLE_OFFSETS)):
+    OBJECT_NAMES.update({f'x87_table_{_kind}_{raw:x}_': 'x87top' for raw in _offsets})
 from x87_top_placements import CLEAR_TAG_OFFSETS, SET_TAG_OFFSETS
 for _kind, _offsets in (('clear', CLEAR_TAG_OFFSETS), ('set', SET_TAG_OFFSETS)):
     OBJECT_NAMES.update({f'x87_tag_{_kind}_{raw:x}_': 'x87top' for raw in _offsets})

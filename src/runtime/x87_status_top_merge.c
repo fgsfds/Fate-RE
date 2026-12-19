@@ -30,3 +30,33 @@ void set_x87_tag(void)
     data_segment();
     current_frame()[4] |= current_tag_mask();
 }
+
+/* The slot index is a byte offset into the code-segment tables. */
+extern const unsigned short x87_top_bits[], x87_tag_clear[], x87_tag_empty[];
+extern unsigned current_slot(void);
+#pragma aux current_slot = "" value [edi] modify exact [];
+extern void code_segment(void);
+#pragma aux code_segment = "db 2eh" modify exact [];
+extern void word_in_bx(unsigned short);
+#pragma aux word_in_bx = "" parm [bx] modify exact [];
+void load_x87_top_bits(void);
+#pragma aux load_x87_top_bits modify exact [ebx];
+void load_x87_top_bits(void)
+{
+    code_segment();
+    word_in_bx(*(const unsigned short *)((const char *)x87_top_bits + current_slot()));
+}
+void load_x87_tag_clear(void);
+#pragma aux load_x87_tag_clear modify exact [ebx];
+void load_x87_tag_clear(void)
+{
+    code_segment();
+    word_in_bx(*(const unsigned short *)((const char *)x87_tag_clear + current_slot()));
+}
+void load_x87_tag_empty(void);
+#pragma aux load_x87_tag_empty modify exact [ebx];
+void load_x87_tag_empty(void)
+{
+    code_segment();
+    word_in_bx(*(const unsigned short *)((const char *)x87_tag_empty + current_slot()));
+}

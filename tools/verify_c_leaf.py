@@ -34399,6 +34399,19 @@ for _name, _raw, _start, _end in (
     LEAF_CODE_SLICES[_name] = ('scroll_text_window_', _start, _end, 421)
 
 # The counted text draft currently matches only these instruction spans.
+from x87_top_placements import TOP_TABLE_OFFSETS, CLEAR_TABLE_OFFSETS, EMPTY_TABLE_OFFSETS
+CODE_OFFSETS['_x87_tag_empty'] = 0x57aa6
+for _kind, _offsets, _public, _target in (
+    ('top', TOP_TABLE_OFFSETS, 'load_x87_top_bits_', '_x87_top_bits'),
+    ('clear', CLEAR_TABLE_OFFSETS, 'load_x87_tag_clear_', '_x87_tag_clear'),
+    ('empty', EMPTY_TABLE_OFFSETS, 'load_x87_tag_empty_', '_x87_tag_empty')):
+    LEAF_CONTEXT_SHA256[_public] = 'a906f36d3c6014e55bbadfd77f27c2d64fc7a985cb027957276b78fe33773f60'
+    LEAF_CONTEXT_FIXUPS[_public] = {4: (_target, False)}
+    for _raw in _offsets:
+        _symbol = f'x87_table_{_kind}_{_raw:x}_'
+        LEAVES[_symbol] = (_raw, 8)
+        LEAF_CODE_SLICES[_symbol] = (_public, 0, 8, 9)
+
 from x87_top_placements import CLEAR_TAG_OFFSETS, SET_TAG_OFFSETS
 LEAF_CONTEXT_SHA256['clear_x87_tag_'] = 'a4dc3ce5833c530b572c8367b0ae138920e77b702e11e66e0a59929b5759e223'
 LEAF_CONTEXT_SHA256['set_x87_tag_'] = '08fd52b59d6fd894590ed4e7e7e351bfb8b7d3a178a235dce624a033307013c9'

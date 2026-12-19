@@ -8455,6 +8455,17 @@ for _raw in sorted(CLEAR_TAG_OFFSETS + SET_TAG_OFFSETS):
     SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
     _split_assembly_c_slices(_row[0], ((_start, _start + 5),), 'x87_tag')
 
+from x87_top_placements import TOP_TABLE_OFFSETS, CLEAR_TABLE_OFFSETS, EMPTY_TABLE_OFFSETS
+for _raw in sorted(TOP_TABLE_OFFSETS + CLEAR_TABLE_OFFSETS + EMPTY_TABLE_OFFSETS):
+    _address = _raw - 0x25600
+    _row = next(row for row in ROUTINES if row[3] <= _address and _address + 8 <= row[3] + row[4])
+    _start = _address - _row[3]
+    SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
+    _target = (0x67a52 if _raw in TOP_TABLE_OFFSETS else
+               0x67a9e if _raw in CLEAR_TABLE_OFFSETS else 0x67aa6)
+    _relocs = {_start + 4: _target} if _start + 4 in _row[5] else {}
+    _split_assembly_c_slices(_row[0], ((_start, _start + 8),), 'x87_table', _relocs)
+
 # DPMI region services load the same four stack words.
 _split_assembly_c_slices('lock_memory_region', ((12, 28),), 'dpmi_words')
 _split_assembly_c_slices('unlock_memory_region', ((12, 28),), 'dpmi_words')
