@@ -815,7 +815,7 @@ percentage. The standalone assembly source is retained as a fallback. Bindings a
 
 ### Watcom 10.5 C runtime
 
-The default build also binds 1,143 assembly-owned bytes from the pinned
+The default build also binds 1,172 assembly-owned bytes from the pinned
 `CLIB3R.LIB`. This archive was reused from the local Deer-RE tool inputs and
 matches the separately available Watcom 10.5 archive by SHA-256. The
 `historical-clib105-bindings.json` inventory records the selected ranges.

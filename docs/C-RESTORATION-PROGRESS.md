@@ -542,7 +542,7 @@ assembly in the default build. These bytes receive no C source credit.
 | Dependency | Bytes | Percent of CODE |
 | --- | ---: | ---: |
 | Watcom GRAPH.LIB | 3,124 | 0.753% |
-| Watcom CLIB3R.LIB | 1,143 | 0.276% |
+| Watcom CLIB3R.LIB | 1,172 | 0.283% |
 | Watcom EMU387.LIB | 6,045 | 1.458% |
 <!-- code-attribution:end -->
 

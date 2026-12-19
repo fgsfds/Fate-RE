@@ -38,7 +38,7 @@ class MetaWare(unittest.TestCase):
     def test_pinned_clib105_members(self):
         root = Path(__file__).resolve().parents[2]
         library = (root / 'tools/inputs/watcom/lib386/dos/CLIB3R.LIB').read_bytes()
-        self.assertEqual(sum(len(data) for _, data in bind_members('clib105', library)), 1143)
+        self.assertEqual(sum(len(data) for _, data in bind_members('clib105', library)), 1172)
         with self.assertRaisesRegex(ValueError, 'library hash'):
             bind_members('clib105', library[:-1])
 
