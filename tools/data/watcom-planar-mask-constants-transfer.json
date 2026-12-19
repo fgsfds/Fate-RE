@@ -1,0 +1,28 @@
+{
+  "symbol": "finish_planar_span_",
+  "bytes": 25,
+  "previous_inline": 15,
+  "transferred_ranges": [
+    [
+      7,
+      11
+    ]
+  ],
+  "inline_bytes": 11,
+  "inline_offsets": [
+    [
+      11,
+      15
+    ],
+    [
+      17,
+      24
+    ]
+  ],
+  "before_source_sha256": "5090006f530def1884bba1edf1deda6b32277d9dda94a206053b7f4ffb42ac7a",
+  "source_sha256": "b689ba1be908be89cfa74e41085f15415852bdbf434c7894cdf4fb8e13f22ccc",
+  "ordinary_object_sha256": "e792289a45e0f9c6aba842f11079b26211196f592626dc38437b9b9f718105f4",
+  "marker_object_sha256": "b35b5c8b8df7cb4efaa1595d8bf4e92c98c353457ebe936f6126a3f5fbe8d09f",
+  "baseline_marker_sha256": "0775e39cca3848a33bb65d328760ab8fc0a55de2f0dd9d62f80f81252a6645fc",
+  "method": "Complete CODE and fixup comparison. Marked CODE isolates the two compiler-generated mask constants."
+}

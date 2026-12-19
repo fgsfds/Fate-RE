@@ -4,8 +4,10 @@ extern unsigned char remainder(void);
 #pragma aux remainder = "" value [bl] modify exact [];
 extern unsigned char remainder_reg(unsigned char);
 #pragma aux remainder_reg = "" parm [bl] value [bl] modify exact [];
-extern void mask_start(void);
-#pragma aux mask_start = "mov al,8" "mov ah,0xff" modify exact [ax];
+extern void low_index(unsigned char);
+#pragma aux low_index = "" parm [al] modify exact [];
+extern void high_index(unsigned char);
+#pragma aux high_index = "" parm [ah] modify exact [];
 extern unsigned char mask_value(void);
 #pragma aux mask_value = "" value [ah] modify exact [];
 extern unsigned char mask_reg(unsigned char);
@@ -24,7 +26,8 @@ void finish_planar_span(void)
 {
     if (remainder_reg(remainder() & 7)) {
         unsigned char mask;
-        mask_start();
+        low_index(8);
+        high_index(0xff);
         mask = mask_value();
         mask_shift();
         mask = shift_mask();
