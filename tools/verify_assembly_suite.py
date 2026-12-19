@@ -8435,6 +8435,18 @@ for _symbol, _raw in FP_CONSTANT_SITES:
     SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
     _split_assembly_c_slices(_row[0], ((_start, _start + 5),), 'fp_constant_' + format(_raw, 'x'))
 
+# Merge the selected x87 stack-top bits into the status word.
+from x87_top_placements import RAW_OFFSETS as X87_TOP_OFFSETS
+_top_groups = {}
+for _raw in X87_TOP_OFFSETS:
+    _address = _raw - 0x25600
+    _row = next(row for row in ROUTINES if row[3] <= _address and _address + 5 <= row[3] + row[4])
+    _top_groups.setdefault(_row[0], []).append((_address - _row[3], _address - _row[3] + 5))
+for _name, _ranges in _top_groups.items():
+    _row = next(row for row in ROUTINES if row[0] == _name)
+    SPLIT_ENTRY_POINTS.setdefault(_name, _row[3])
+    _split_assembly_c_slices(_name, tuple(sorted(_ranges)), 'x87_top')
+
 # DPMI region services load the same four stack words.
 _split_assembly_c_slices('lock_memory_region', ((12, 28),), 'dpmi_words')
 _split_assembly_c_slices('unlock_memory_region', ((12, 28),), 'dpmi_words')

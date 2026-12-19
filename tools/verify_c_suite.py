@@ -8938,6 +8938,8 @@ OBJECT_NAMES.update({symbol: obj for symbol, raw, obj in FP_WORD_SITES})
 from verify_c_leaf import FP_CONSTANT_SITES
 OBJECT_NAMES.update(dict.fromkeys((symbol for symbol, raw in FP_CONSTANT_SITES), 'fpconst'))
 
+from x87_top_placements import RAW_OFFSETS as X87_TOP_OFFSETS
+OBJECT_NAMES.update({f'x87_top_merge_{raw:x}_': 'x87top' for raw in X87_TOP_OFFSETS})
 OBJECT_NAMES.update(dict.fromkeys(('lock_region_word_loads_', 'unlock_region_word_loads_'), 'dpmiword'))
 OBJECT_NAMES['text_output_enabled_test_'] = 'txtenabl'
 OBJECT_NAMES['text_window_length_test_'] = 'txtenabl'
