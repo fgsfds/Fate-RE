@@ -806,10 +806,9 @@ bound CODE must match the reference. Archive matching does not establish the
 original compiler or library version.
 ### Watcom 10.5 graphics math
 
-The pinned 10.5 `GRAPH.LIB` supplies 417 assembly-owned bytes of software
-floating-point arithmetic from its `grmath` member. The build checks the member hash, all seven
-MetaWare OMF fixups, and the selected assembly ownership. The full 430-byte
-module matches after binding. Other spans retain their existing owners.
-The selected code remains included in the assembly percentage. The standalone
-assembly source is retained as a fallback. Bindings are recorded in
+The pinned 10.5 `GRAPH.LIB` supplies 2,369 assembly-owned bytes from six
+graphics and software floating-point modules. The build checks member hashes,
+MetaWare OMF fixups, and selected assembly ownership. Other spans retain
+their existing owners. The selected code remains included in the assembly
+percentage. The standalone assembly source is retained as a fallback. Bindings are recorded in
 `tools/data/historical-graphics105-bindings.json`.
