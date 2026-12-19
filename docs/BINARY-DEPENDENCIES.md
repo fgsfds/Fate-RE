@@ -806,7 +806,7 @@ bound CODE must match the reference. Archive matching does not establish the
 original compiler or library version.
 ### Watcom 10.5 graphics math
 
-The pinned 10.5 `GRAPH.LIB` supplies 2,369 assembly-owned bytes from six
+The pinned 10.5 `GRAPH.LIB` supplies 3,124 assembly-owned bytes from seven
 graphics and software floating-point modules. The build checks member hashes,
 MetaWare OMF fixups, and selected assembly ownership. Other spans retain
 their existing owners. The selected code remains included in the assembly
