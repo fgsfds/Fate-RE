@@ -811,3 +811,12 @@ The two instructions have different flag behavior, so the candidate remains
 unqualified. A search of 59 graphics CODE objects against 100 retained
 graphics ranges found no relocation-free runs of eight bytes or longer.
 The search is diagnostic and excludes non-CODE objects.
+
+## Graphics span scheduling follow-up
+
+Twelve Watcom 10.5 trials varied coordinate evaluation, absolute-value order
+and pattern expression grouping. The compiled bodies ranged from 165 to 173
+bytes against the 182-byte target. No new unowned instruction run of at least
+three bytes matched after binding DATA references and excluding control flow.
+The existing 12 verified slices remain unchanged. The next useful experiment
+is to isolate the coordinate register lifetimes around the device callback.
