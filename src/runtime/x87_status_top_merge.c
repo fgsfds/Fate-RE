@@ -78,3 +78,23 @@ unsigned load_x87_top_index(void)
     data_segment();
     return (((unsigned long *)current_frame())[1] & 0x3800UL) >> 11;
 }
+
+/* Store the updated status word and merge a tag mask from AX. */
+extern unsigned short status_in_dx(void);
+#pragma aux status_in_dx = "" value [dx] modify exact [];
+void store_x87_status_dx(void);
+#pragma aux store_x87_status_dx modify exact [];
+void store_x87_status_dx(void)
+{
+    data_segment();
+    current_frame()[2] = status_in_dx();
+}
+extern unsigned short tag_in_ax(void);
+#pragma aux tag_in_ax = "" value [ax] modify exact [];
+void merge_x87_tag_ax(void);
+#pragma aux merge_x87_tag_ax modify exact [];
+void merge_x87_tag_ax(void)
+{
+    data_segment();
+    current_frame()[4] |= tag_in_ax();
+}

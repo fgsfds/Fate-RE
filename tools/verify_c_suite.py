@@ -8952,6 +8952,9 @@ OBJECT_NAMES.update(dict.fromkeys(('lock_region_word_loads_', 'unlock_region_wor
 OBJECT_NAMES['text_output_enabled_test_'] = 'txtenabl'
 OBJECT_NAMES['text_window_length_test_'] = 'txtenabl'
 
+from x87_top_placements import STATUS_STORE_DX_OFFSETS, TAG_MERGE_AX_OFFSETS
+for _kind, _offsets in (('status_store_dx', STATUS_STORE_DX_OFFSETS), ('tag_merge_ax', TAG_MERGE_AX_OFFSETS)):
+    OBJECT_NAMES.update({f'x87_{_kind}_{raw:x}_': 'x87top' for raw in _offsets})
 from x87_top_placements import TOP_INDEX_OFFSETS
 OBJECT_NAMES.update({f'x87_top_index_{raw:x}_': 'x87top' for raw in TOP_INDEX_OFFSETS})
 from x87_top_placements import STATUS_DX_OFFSETS

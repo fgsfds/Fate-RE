@@ -36389,3 +36389,15 @@ for _raw in OPEN_RESULT_OFFSETS:
     _symbol = f'open_result_test_{_raw:x}_'
     LEAVES[_symbol] = (_raw, 6)
     LEAF_CODE_SLICES[_symbol] = ('save_open_result_', 0, 6, 14)
+
+from x87_top_placements import STATUS_STORE_DX_OFFSETS, TAG_MERGE_AX_OFFSETS
+for _kind, _offsets, _public, _code in (
+    ('status_store_dx', STATUS_STORE_DX_OFFSETS, 'store_x87_status_dx_', '3e66895504c3'),
+    ('tag_merge_ax', TAG_MERGE_AX_OFFSETS, 'merge_x87_tag_ax_', '3e66094508c3'),
+):
+    LEAF_CONTEXT_SHA256[_public] = hashlib.sha256(bytes.fromhex(_code)).hexdigest()
+    LEAF_CONTEXT_FIXUPS[_public] = {}
+    for _raw in _offsets:
+        _symbol = f'x87_{_kind}_{_raw:x}_'
+        LEAVES[_symbol] = (_raw, 5)
+        LEAF_CODE_SLICES[_symbol] = (_public, 0, 5, 6)

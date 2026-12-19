@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "source_sha256": "cf47e7709664be50dd5791a42bf42fa0cfb251c845be468024cf582111d3a9cd",
-  "object_sha256": "035f9d3f4f81b6b655358f1cb1e808067a7d33f1725b0721d25836bd046595ff",
+  "source_sha256": "74451cce603f69eb8eae3ba68130251356631eb3b942c7619386f682d396791d",
+  "object_sha256": "ad36ea0ff84ea687c84936349e4683a36509852f3ae5c08ea0307e05185b9c82",
   "transfers": [
     {
       "symbol": "x87_top_merge_8d63a_",
@@ -2624,6 +2624,158 @@
         13
       ],
       "compiler_public_bytes": 14
+    },
+    {
+      "symbol": "x87_status_store_dx_8d604_",
+      "raw_offset": 579076,
+      "bytes": 5,
+      "compiler_bytes": 4,
+      "inline_bytes": 1,
+      "inline_offsets": [
+        [
+          0,
+          1
+        ]
+      ],
+      "compiler_public": "store_x87_status_dx_",
+      "compiler_slice": [
+        0,
+        5
+      ],
+      "compiler_public_bytes": 6
+    },
+    {
+      "symbol": "x87_status_store_dx_8d656_",
+      "raw_offset": 579158,
+      "bytes": 5,
+      "compiler_bytes": 4,
+      "inline_bytes": 1,
+      "inline_offsets": [
+        [
+          0,
+          1
+        ]
+      ],
+      "compiler_public": "store_x87_status_dx_",
+      "compiler_slice": [
+        0,
+        5
+      ],
+      "compiler_public_bytes": 6
+    },
+    {
+      "symbol": "x87_status_store_dx_8e4b7_",
+      "raw_offset": 582839,
+      "bytes": 5,
+      "compiler_bytes": 4,
+      "inline_bytes": 1,
+      "inline_offsets": [
+        [
+          0,
+          1
+        ]
+      ],
+      "compiler_public": "store_x87_status_dx_",
+      "compiler_slice": [
+        0,
+        5
+      ],
+      "compiler_public_bytes": 6
+    },
+    {
+      "symbol": "x87_status_store_dx_8eac4_",
+      "raw_offset": 584388,
+      "bytes": 5,
+      "compiler_bytes": 4,
+      "inline_bytes": 1,
+      "inline_offsets": [
+        [
+          0,
+          1
+        ]
+      ],
+      "compiler_public": "store_x87_status_dx_",
+      "compiler_slice": [
+        0,
+        5
+      ],
+      "compiler_public_bytes": 6
+    },
+    {
+      "symbol": "x87_status_store_dx_8f989_",
+      "raw_offset": 588169,
+      "bytes": 5,
+      "compiler_bytes": 4,
+      "inline_bytes": 1,
+      "inline_offsets": [
+        [
+          0,
+          1
+        ]
+      ],
+      "compiler_public": "store_x87_status_dx_",
+      "compiler_slice": [
+        0,
+        5
+      ],
+      "compiler_public_bytes": 6
+    },
+    {
+      "symbol": "x87_tag_merge_ax_8f933_",
+      "raw_offset": 588083,
+      "bytes": 5,
+      "compiler_bytes": 4,
+      "inline_bytes": 1,
+      "inline_offsets": [
+        [
+          0,
+          1
+        ]
+      ],
+      "compiler_public": "merge_x87_tag_ax_",
+      "compiler_slice": [
+        0,
+        5
+      ],
+      "compiler_public_bytes": 6
+    },
+    {
+      "symbol": "x87_tag_merge_ax_8f94a_",
+      "raw_offset": 588106,
+      "bytes": 5,
+      "compiler_bytes": 4,
+      "inline_bytes": 1,
+      "inline_offsets": [
+        [
+          0,
+          1
+        ]
+      ],
+      "compiler_public": "merge_x87_tag_ax_",
+      "compiler_slice": [
+        0,
+        5
+      ],
+      "compiler_public_bytes": 6
+    },
+    {
+      "symbol": "x87_tag_merge_ax_8f974_",
+      "raw_offset": 588148,
+      "bytes": 5,
+      "compiler_bytes": 4,
+      "inline_bytes": 1,
+      "inline_offsets": [
+        [
+          0,
+          1
+        ]
+      ],
+      "compiler_public": "merge_x87_tag_ax_",
+      "compiler_slice": [
+        0,
+        5
+      ],
+      "compiler_public_bytes": 6
     }
   ]
 }
