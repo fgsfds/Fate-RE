@@ -211,7 +211,7 @@ void address_vga_mono_pixel(short x, short y, short color)
         coordinate.byte[1] = 0;
         bit = (unsigned short)x_in_ecx(coordinate.word);
     }
-    column = shift_vga_column(column);
+    column >>= 3;
     pixel_bit_offset = bit;
     address = bank_address_in_eax(column + row);
     selector = load_selector_in_dx(*(volatile unsigned short *)&current_buffer_selector);
