@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 15270,
-  "unique_code_bytes": 370827,
-  "le_pointers": 21332,
+  "routines": 15271,
+  "unique_code_bytes": 371163,
+  "le_pointers": 21368,
   "non_routine_code_spans": [
     {
       "kind": "compiler-generated jump table",
@@ -68849,6 +68849,16 @@
       "loaded_address": "0x2f258",
       "bytes": 38,
       "le_pointers": 2
+    },
+    {
+      "symbol": "keyboard_interrupt_",
+      "object": "kbdirq.obj",
+      "object_sha256": "f51166380b8c93a4642fef86b50ba70e615e845f4caebee4d8f7d635acaa18ab",
+      "sha256": "ce4f31847f49f84d30b092eb85fa42405b1bfa86375835b880ca9dbda3dd764c",
+      "raw_offset": "0x5487e",
+      "loaded_address": "0x2f27e",
+      "bytes": 336,
+      "le_pointers": 36
     },
     {
       "symbol": "sectors_share_portal_",

@@ -761,6 +761,7 @@ OBJECT_NAMES.update(dict.fromkeys(AUDIO_FLAGS, 'audflags'))
 
 OBJECT_NAMES['restore_keyboard_interrupt_'] = 'kbdrest'
 OBJECT_NAMES['install_keyboard_interrupt_'] = 'kbdinst'
+OBJECT_NAMES['keyboard_interrupt_'] = 'kbdirq'
 
 DOS_RUNTIME_STATE = ('exchange_runtime_hook_', 'get_psp_selector_')
 OBJECT_NAMES.update(dict.fromkeys(DOS_RUNTIME_STATE, 'dosstate'))
@@ -6699,6 +6700,7 @@ GROUPS = {
     'dosstate': (22, DOS_RUNTIME_STATE),
     'kbdrest': (38, ('restore_keyboard_interrupt_',)),
     'kbdinst': (90, ('install_keyboard_interrupt_',)),
+    'kbdirq': (336, ('keyboard_interrupt_',)),
     'audflags': (58, AUDIO_FLAGS),
     'sndstub': (8, ('disabled_positioned_sound_',)),
     'gfxclip': (1080, GRAPHICS_CLIP_HELPERS),

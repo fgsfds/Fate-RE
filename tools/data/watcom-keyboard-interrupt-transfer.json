@@ -1,0 +1,44 @@
+{
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "source_sha256": "e3c62c0722ecf4c86f1a2717243fb63c76963e42bbfe5a781915667716545571",
+  "object_sha256": "f51166380b8c93a4642fef86b50ba70e615e845f4caebee4d8f7d635acaa18ab",
+  "marker_object_sha256": "5b36c5505dc32b5059d99e186a07cf4ee8b5cf306800cd45d4e123efb5057900",
+  "symbol": "keyboard_interrupt_",
+  "raw_offset": 346238,
+  "bytes": 336,
+  "compiler_bytes": 331,
+  "inline_bytes": 5,
+  "inline_offsets": [
+    [
+      22,
+      23
+    ],
+    [
+      38,
+      39
+    ],
+    [
+      49,
+      50
+    ],
+    [
+      67,
+      68
+    ],
+    [
+      80,
+      81
+    ]
+  ],
+  "compiler_public": "keyboard_interrupt_",
+  "compiler_public_bytes": 336,
+  "compiler_slice": [
+    0,
+    336
+  ],
+  "previous_compiler_ranges": [],
+  "previous_standalone_bytes": 336,
+  "net_compiler_bytes": 331,
+  "le_pointers": 36,
+  "relative_fixups": 1
+}

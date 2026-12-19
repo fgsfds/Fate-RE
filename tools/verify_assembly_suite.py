@@ -3776,12 +3776,6 @@ ROUTINES = [
        {site + 0x3279b - address: target for site, target in MAP_OVERLAY_POINTERS.items()
         if address <= site + 0x3279b < address + size})
       for name, address, size in MAP_OVERLAY_PARTS),
-    ('keyboard_interrupt', 'fate/keyboard_interrupt.asm', 'keyboard_interrupt.bin', 0x2f27e, 336,
-     {24: 0xff876, 29: 0xff87a, 40: 0xff876, 51: 0xff875, 56: 0xff875, 69: 0xff875, 82: 0xff876, 102: 0xff879,
-      113: 0xff87a, 119: 0xff876, 130: 0xff876, 144: 0xff876, 150: 0xff879, 157: 0xff875, 164: 0xff875, 170:
-      0xe793c, 184: 0xff875, 192: 0xe793c, 199: 0xff878, 205: 0xff875, 211: 0xe78fc, 218: 0xff878, 228: 0xe78fc,
-      235: 0xff876, 243: 0xff879, 250: 0xff875, 257: 0xff875, 265: 0xe793c, 272: 0xff878, 278: 0xff875, 284:
-      0xe78fc, 291: 0xff878, 303: 0xe78fc, 308: 0xff878, 317: 0xff878, 324: 0xff879}),
     ('render_gameplay_frame', 'fate/gameplay_frame.asm', 'gameplay_frame.bin', 0x2c48d, 3376,
      {53: 0xf70bc, 70: 0xdad9c, 77: 0xacaac, 83: 0xf70bc, 98: 0xacaac, 105: 0xacaec, 114: 0xdad5c, 120: 0xf70bc,
       139: 0xacaec, 146: 0xaca6c, 155: 0xdad1c, 161: 0xf70bc, 180: 0xaca6c, 193: 0xe2f8c, 200: 0xaca2c, 206:
@@ -5538,8 +5532,6 @@ DATA_POINTER_SITES = {
     **{name: tuple(site + 0x3279b - address for site in MAP_OVERLAY_DATA_SITES
                    if address <= site + 0x3279b < address + size)
        for name, address, size in MAP_OVERLAY_PARTS},
-    'keyboard_interrupt': (24, 29, 40, 51, 56, 69, 82, 102, 113, 119, 130, 144, 150, 157, 164, 170, 184, 192,
-     199, 205, 211, 218, 228, 235, 243, 250, 257, 265, 272, 278, 284, 291, 303, 308, 317, 324,),
     'render_gameplay_frame': (53, 70, 77, 83, 98, 105, 114, 120, 139, 146, 155, 161, 180, 193, 200, 206, 221,
      228, 237, 243, 262, 272, 289, 302, 321, 331, 351, 366, 380, 396, 406, 414, 428, 436, 443, 454, 483, 494,
      516, 523, 600, 606, 612, 620, 626, 634, 640, 650, 658, 666, 672, 694, 709, 718, 728, 738, 746, 768, 780,

@@ -3,6 +3,14 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+The [keyboard interrupt](../src/fate/keyboard_interrupt.c) compiles to all
+336 bytes with Watcom 10.0a and 10.5. Only the five port instructions are
+inline assembly. Watcom emits the interrupt entry, DS reload call, queue
+updates and interrupt return. The [552-case replay](../tools/check_keyboard_interrupt.py)
+compares the original with two placements of the C object. It tests all
+256 input bytes in both scan-code banks, repeated keys, FIFO wraparound,
+port order and restoration of the interrupted registers, flags and segments.
+
 The [screen presenter](../src/engine/present_regions.c) compiles as one
 1,356-byte function under Watcom 10.0a and 10.5. The object supplies 56
 DATA references, 12 relative calls and a jump to the shared register restore.
@@ -619,16 +627,16 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 348,242 | 83.987% |
+| Compiler-generated instructions | 348,573 | 84.067% |
 | Compiler tables and alignment | 2,607 | 0.629% |
-| Inline assembly in C objects | 19,426 | 4.685% |
-| Standalone assembly, tables and alignment | 43,812 | 10.566% |
+| Inline assembly in C objects | 19,431 | 4.686% |
+| Standalone assembly, tables and alignment | 43,476 | 10.485% |
 | Unattributed code | 552 | 0.133% |
-| **Known assembly including inline assembly** | 63,238 | 15.251% |
+| **Known assembly including inline assembly** | 62,907 | 15.172% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. If all unattributed bytes are assembly, the upper bound is
-15.384% of CODE.
+15.305% of CODE.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.
 
 Historical libraries supply the following subset of standalone

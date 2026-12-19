@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 4301,
-  "unique_code_bytes": 43812,
-  "le_pointers": 1217,
+  "routines": 4300,
+  "unique_code_bytes": 43476,
+  "le_pointers": 1181,
   "non_routine_code_spans": [
     {
       "symbol": "capture_after_open",
@@ -3117,18 +3117,6 @@
       "public_entry": "0x339af",
       "binary_offset": 641,
       "le_pointers": 0
-    },
-    {
-      "symbol": "keyboard_interrupt",
-      "source": "src/fate/keyboard_interrupt.asm",
-      "binary": "keyboard_interrupt.bin",
-      "sha256": "ce4f31847f49f84d30b092eb85fa42405b1bfa86375835b880ca9dbda3dd764c",
-      "bytes": 336,
-      "raw_offset": "0x5487e",
-      "loaded_address": "0x2f27e",
-      "public_entry": "0x2f27e",
-      "binary_offset": 0,
-      "le_pointers": 36
     },
     {
       "symbol": "initialize_environment",

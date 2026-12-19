@@ -59,6 +59,7 @@ fate/audio_pan audiopan
 fate/audio_shutdown audshut
 fate/restore_keyboard_interrupt kbdrest
 fate/install_keyboard_interrupt kbdinst
+fate/keyboard_interrupt kbdirq
 fate/audio_flags audflags
 fate/disabled_positioned_sound sndstub
 fate/game_error gamerr

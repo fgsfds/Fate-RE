@@ -1793,6 +1793,7 @@ LEAVES.update({
     '_enable_': (0x85a09, 2),
     'restore_keyboard_interrupt_': (0x54858, 38),
     'install_keyboard_interrupt_': (0x547fe, 90),
+    'keyboard_interrupt_': (0x5487e, 336),
     'exchange_runtime_hook_': (0x90559, 16),
     'get_psp_selector_': (0x8a12b, 6),
     'disabled_positioned_sound_': (0x5a571, 8),
@@ -2212,6 +2213,11 @@ DATA_OFFSETS.update({
     '_linear_framebuffer_enabled': 0x286b60,
     '_draw_page_address': 0x286b74,
     '_use_software_framebuffer': 0x286b84,
+    '_key_fifo': 0x678fc,
+    '_keyboard_port_scratch': 0x7f875,
+    '_scan_code': 0x7f876,
+    '_extended_scan_offset': 0x7f879,
+    '_previous_scan_code': 0x7f87a,
     '_key_fifo_read': 0x7f87b,
     '_key_fifo_write': 0x7f878,
     '_key_state': 0x6793c,
@@ -3647,6 +3653,7 @@ LEAF_CONTEXT_BYTES = {}
 LEAF_CONTEXT_SHA256 = {}
 LEAF_CONTEXT_RECORDS = {}
 LEAF_CONTEXT_RECORD_SHA256 = {}
+LEAF_CONTEXT_RECORD_SHA256['keyboard_interrupt_'] = '51a428835674f038961a13d29d1a6a66e68d33d555f1c1dcfeac78ba40452e21'
 
 LEAF_CONTEXT_FIXUPS = {
     'main_caption_setup_': {2: ('_loading_caption_columns', False),

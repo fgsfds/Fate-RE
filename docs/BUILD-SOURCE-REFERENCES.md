@@ -100,6 +100,13 @@ is uninitialized. Keep GS-preservation contracts, packet/ring bounds and truncat
 length semantics from the source. Receiver provenance is also recorded under
 `work/receive-packets-next/`.
 
+The [IRQ1 handler](../src/fate/keyboard_interrupt.c) adapts lines 5004–5033
+of this GAME.C. Fate acknowledges IRQ1 before reading the scan code and uses
+a 64-byte queue. In Watcom 10.5 the uncast tests produce 324 bytes. Casting
+the results of both bit operations to unsigned restores the full-width
+comparisons and all 336 bytes. Watcom 10.0a accepts both forms. The 37 OMF
+fields comprise 36 DATA references and a relative call to `__GETDS`.
+
 The timer adapts the input loop in GAME.C at line 5408. Fate uses packed
 five-byte inputs, a signed tick test after a wrapping addition, and
 interrupt-updated clock and key state. For the queued checksum word, store
