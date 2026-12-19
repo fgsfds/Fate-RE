@@ -69,3 +69,12 @@ unsigned short load_x87_status_dx(void)
     data_segment();
     return current_frame()[2];
 }
+
+/* Extract the x87 stack-top index from the status word. */
+unsigned load_x87_top_index(void);
+#pragma aux load_x87_top_index value [edi] modify exact [edi];
+unsigned load_x87_top_index(void)
+{
+    data_segment();
+    return (((unsigned long *)current_frame())[1] & 0x3800UL) >> 11;
+}

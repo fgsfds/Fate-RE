@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 4319,
-  "unique_code_bytes": 49512,
+  "routines": 4321,
+  "unique_code_bytes": 49486,
   "le_pointers": 1549,
   "non_routine_code_spans": [
     {
@@ -51527,18 +51527,6 @@
       "le_pointers": 0
     },
     {
-      "symbol": "emulate_x87_instruction_fp_word_8d568_retained_0",
-      "source": "src/runtime/fpu_decoder.asm",
-      "binary": "fpu_decoder.bin",
-      "sha256": "1c702e546135fda944e6cdb147917e3da3e604817b968382de5da13bc9cf3d49",
-      "bytes": 280,
-      "raw_offset": "0x8d450",
-      "loaded_address": "0x67e50",
-      "public_entry": "0x67e50",
-      "binary_offset": 0,
-      "le_pointers": 4
-    },
-    {
       "symbol": "emulate_x87_instruction_fp_word_8d568_retained_suffix",
       "source": "src/runtime/fpu_decoder.asm",
       "binary": "fpu_decoder.bin",
@@ -53300,6 +53288,42 @@
       "loaded_address": "0x6a382",
       "public_entry": "0x6a382",
       "binary_offset": 152,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "emulate_x87_instruction_fp_word_8d568_retained_0_x87_top_index_retained_0",
+      "source": "src/runtime/fpu_decoder.asm",
+      "binary": "fpu_decoder.bin",
+      "sha256": "54e4a45012e02db9cb35201a34b999b428e4f4ac016a8f42c9ce31747ad17c87",
+      "bytes": 108,
+      "raw_offset": "0x8d450",
+      "loaded_address": "0x67e50",
+      "public_entry": "0x67e50",
+      "binary_offset": 0,
+      "le_pointers": 2
+    },
+    {
+      "symbol": "emulate_x87_instruction_fp_word_8d568_retained_0_x87_top_index_retained_suffix_x87_top_index_retained_0",
+      "source": "src/runtime/fpu_decoder.asm",
+      "binary": "fpu_decoder.bin",
+      "sha256": "53553ae4ad9c2c99a84befedec30455efd10ac997c4dbf294289d4ef176cc1d1",
+      "bytes": 133,
+      "raw_offset": "0x8d4c9",
+      "loaded_address": "0x67ec9",
+      "public_entry": "0x67ec9",
+      "binary_offset": 121,
+      "le_pointers": 2
+    },
+    {
+      "symbol": "emulate_x87_instruction_fp_word_8d568_retained_0_x87_top_index_retained_suffix_x87_top_index_retained_suffix",
+      "source": "src/runtime/fpu_decoder.asm",
+      "binary": "fpu_decoder.bin",
+      "sha256": "9c7af82abaf21cf8d65b09f625977afd20eb4f352b3de0da0b6d9e227ff2ec92",
+      "bytes": 13,
+      "raw_offset": "0x8d55b",
+      "loaded_address": "0x67f5b",
+      "public_entry": "0x67f5b",
+      "binary_offset": 267,
       "le_pointers": 0
     }
   ]

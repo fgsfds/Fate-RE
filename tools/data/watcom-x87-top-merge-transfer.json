@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "source_sha256": "caa6f2fb022eca6ea2c5249c2e03414fa21bd5ca4e037177cc5c4ee33c0747ed",
-  "object_sha256": "44a85734653133f8198f8e77b41751666b899d194ef6592b15e71de05e2ede15",
+  "source_sha256": "cf47e7709664be50dd5791a42bf42fa0cfb251c845be468024cf582111d3a9cd",
+  "object_sha256": "035f9d3f4f81b6b655358f1cb1e808067a7d33f1725b0721d25836bd046595ff",
   "transfers": [
     {
       "symbol": "x87_top_merge_8d63a_",
@@ -2586,6 +2586,44 @@
         5
       ],
       "compiler_public_bytes": 6
+    },
+    {
+      "symbol": "x87_top_index_8d4bc_",
+      "raw_offset": 578748,
+      "bytes": 13,
+      "compiler_bytes": 12,
+      "inline_bytes": 1,
+      "inline_offsets": [
+        [
+          0,
+          1
+        ]
+      ],
+      "compiler_public": "load_x87_top_index_",
+      "compiler_slice": [
+        0,
+        13
+      ],
+      "compiler_public_bytes": 14
+    },
+    {
+      "symbol": "x87_top_index_8d54e_",
+      "raw_offset": 578894,
+      "bytes": 13,
+      "compiler_bytes": 12,
+      "inline_bytes": 1,
+      "inline_offsets": [
+        [
+          0,
+          1
+        ]
+      ],
+      "compiler_public": "load_x87_top_index_",
+      "compiler_slice": [
+        0,
+        13
+      ],
+      "compiler_public_bytes": 14
     }
   ]
 }

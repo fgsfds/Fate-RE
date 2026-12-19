@@ -36373,3 +36373,11 @@ for _raw in STATUS_DX_OFFSETS:
     _symbol = f'x87_status_dx_{_raw:x}_'
     LEAVES[_symbol] = (_raw, 5)
     LEAF_CODE_SLICES[_symbol] = ('load_x87_status_dx_', 0, 5, 6)
+
+from x87_top_placements import TOP_INDEX_OFFSETS
+LEAF_CONTEXT_SHA256['load_x87_top_index_'] = '5c97d7e393a09f99dc6298c9a3cfb176a238b6abe47a5b97c7eead09f4f474d2'
+LEAF_CONTEXT_FIXUPS['load_x87_top_index_'] = {}
+for _raw in TOP_INDEX_OFFSETS:
+    _symbol = f'x87_top_index_{_raw:x}_'
+    LEAVES[_symbol] = (_raw, 13)
+    LEAF_CODE_SLICES[_symbol] = ('load_x87_top_index_', 0, 13, 14)
