@@ -1,16 +1,16 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "build_inventory_sha256": "2c6a8ea6b9a5162d4205d3812a9c56e8a3dc32c0dd06181fc0c0f9988db4705d",
-  "report_sha256": "0c3e3bda5f3dd4e0c3e869565ab9adc277b9871277cecd40e2b5dbe38b10542d",
-  "method": "Watcom 10.5 marker comparison with a distinct-end retry. Reviewed byte-identical transfers cover format conversion, rendering spans and DAC register setup. Unresolved routines remain unattributed.",
+  "build_inventory_sha256": "99ee509fe1509b2473bafe151ba05ae3da51ff287c032a2476513c54236328f1",
+  "report_sha256": "5c520f01c1d6bacab280a480372894a41b340bfd7ccb90c1d986719b12139bb8",
+  "method": "Fresh Watcom 10.5 marker comparison with distinct-end retry, checked segment overrides and packed banked switch. Counts use verified placements only. Older transfer records document individual changes.",
   "code_bytes": 414639,
-  "compiler_instructions": 339733,
+  "compiler_instructions": 344193,
   "compiler_tables_and_alignment": 2607,
-  "inline_assembly": 18620,
-  "standalone_assembly": 50099,
-  "unattributed": 3580,
-  "measured_routines": 14656,
-  "unresolved_routines": 92,
+  "inline_assembly": 19179,
+  "standalone_assembly": 48108,
+  "unattributed": 552,
+  "measured_routines": 15299,
+  "unresolved_routines": 42,
   "reviewed_transfer_sha256": "009f4005843cd57a51d538b9336722f29ee78d51d112015884e561da07aa78c9",
   "presentation_extent_evidence_sha256": "d1f8f788c9c37eca1f37e21962d4a194315c1cc8d61a00e55d89da91b5115d32",
   "render_native_evidence_sha256": "442ca15c9bab27cc68d30ba6e484b9718f90f0a374e07d4841de05f73660d7fb",
@@ -288,6 +288,11 @@
       "source": "src/runtime/graphics_planar_device.c",
       "evidence": "tools/data/watcom-planar-up-inline-transfer.json",
       "sha256": "99f862f3e6bd3de86738c6ca38be57df617d83a8448d75bbf2aecbdcfa77444e"
+    },
+    {
+      "source": "src/engine/capture_pixel_setup.c",
+      "evidence": "tools/data/watcom-capture-header-stack-transfer.json",
+      "sha256": "7db8f6d7eef47901dc36655668dd3243f7b37b1042f611e420235620c37e8a20"
     }
   ],
   "standalone_transfers": [
@@ -404,27 +409,27 @@
     {
       "source": "src/engine/capture_write_full_buffer.c",
       "evidence": "tools/data/watcom-capture-full-write-0-transfer.json",
-      "sha256": "ed5514f5a37ac18cae12da44f0da88144852a046c3ce9abb49f0598401fd5bb8"
+      "sha256": "c7dd41f17b14450801106adafd898747c02652d54d74e8b7b0b8f3fc3c95869d"
     },
     {
       "source": "src/engine/capture_write_full_buffer.c",
       "evidence": "tools/data/watcom-capture-full-write-1-transfer.json",
-      "sha256": "3c247e625eb25d7ff45a3ccdd27c70f6f13f7c5b513f6b3f0bfd2d6b06948f6d"
+      "sha256": "ea627e121696aafa64cf2e04d67e96f9bba3045bd1ae81888eeeb960a7e3970a"
     },
     {
       "source": "src/engine/capture_write_full_buffer.c",
       "evidence": "tools/data/watcom-capture-full-write-2-transfer.json",
-      "sha256": "baa3fc194eaa92ddb694598cfd340f14222a803ddc0e2b531fc6f7b53abc34ce"
+      "sha256": "39d600dfe949980d6635dab39a04405eb38137bf41d3d89d9afdde8556c8afa3"
     },
     {
       "source": "src/engine/capture_write_full_buffer.c",
       "evidence": "tools/data/watcom-capture-full-write-3-transfer.json",
-      "sha256": "cc962c739df8562d85595a133c47fdb55fecfa927385c561085e2db3b8465971"
+      "sha256": "e10a80ed33158aac1f07a8dfb61e6176acdff3c0f2a16a85d1418a8e8e0945df"
     },
     {
       "source": "src/engine/capture_write_full_buffer.c",
       "evidence": "tools/data/watcom-capture-full-write-4-transfer.json",
-      "sha256": "4ab456e83df3a1d7fea571b5b03934487c9b8f7fe9defa2c95f98ca5bdcecc48"
+      "sha256": "d47f13310cb9fc53c6cf38db4860a777a1a2fc4bb0407e2aa85adb0b878443cf"
     },
     {
       "source": "src/engine/capture_read_pixel.c",
@@ -855,6 +860,11 @@
       "source": "src/runtime/graphics_planar_constants.c",
       "evidence": "tools/data/watcom-planar-constant-transfer.json",
       "sha256": "0e21c08d0795c297f6fd1cd9d2852860320e82d62452ed4a904bcc8168399d11"
+    },
+    {
+      "source": "src/engine/transcol.c",
+      "evidence": "tools/data/watcom-translucent-column-pair-transfer.json",
+      "sha256": "c0734af3d81229dc36d4608beffd6a0aea9dc924be3fe56a1eccb8ca98ae5d8e"
     }
   ],
   "text_start_transfer_sha256": "3dc510d969ab9b6e9e4303a270862301002fa7dd39d5b6267b7cce1f2876978f",

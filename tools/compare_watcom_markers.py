@@ -7,7 +7,7 @@ from pathlib import Path
 
 from capstone import (CS_ARCH_X86, CS_MODE_32, CS_GRP_CALL, CS_GRP_JUMP,
                       CS_GRP_BRANCH_RELATIVE, Cs)
-from capstone.x86_const import X86_OP_IMM
+from capstone.x86_const import X86_OP_IMM, X86_OP_MEM, X86_REG_CS, X86_REG_DS
 
 from leaf_batch import actor_slice_binder
 from match_objects import read_object
@@ -59,6 +59,7 @@ class Span:
     invocations: list
     offset: int
     publics: tuple
+    leading_override: bool = False
 
 
 @dataclass(frozen=True)
@@ -69,17 +70,20 @@ class JumpTable:
     targets: tuple
     key_field: int | None = None
     keys: bytes = b''
+    target_frame: bool = False
 
 
-def switch_layout(blob, verified_sizes, expected_offsets=None, *, key_sizes=None):
-    """Recognize FLAT same-CODE-segment switches with optional word-key scans."""
+def switch_layout(blob, verified_sizes, expected_offsets=None, *, key_sizes=None, target_frame=False):
+    """Verify switches in the declared OMF frame and their optional word keys."""
     segments, publics = read_object(blob)
     flat = flat_frame_groups(blob)
     fixes = read_fixups(blob)
 
     def local_dword(fix):
+        frame_ok = (fix.frame == (5, None) if target_frame else
+                    fix.frame[0] == 1 and fix.frame[1] in flat)
         return (fix.location == 9 and fix.width == 4 and not fix.relative
-                and not fix.displacement and fix.frame[0] == 1 and fix.frame[1] in flat
+                and not fix.displacement and frame_ok
                 and fix.target == (0, fix.segment) and segments[fix.segment]['cls'] == 'CODE')
 
     def word(segment, site):
@@ -108,7 +112,10 @@ def switch_layout(blob, verified_sizes, expected_offsets=None, *, key_sizes=None
     if len(extents)!=len(dispatches):raise ValueError('Duplicate switch table dispatch')
     tables = []
     for i, ((segment, field, offset), size) in enumerate(zip(dispatches, verified_sizes)):
-        if size<=0 or size % 4 or offset % 4 or offset + size > len(segments[segment]['data']):
+        # Watcom's packed small-model table can start at an odd address.
+        # All entries and the dispatch operand still require identical fixup classes.
+        if (size <= 0 or size % 4 or (not target_frame and offset % 4)
+                or offset + size > len(segments[segment]['data'])):
             raise ValueError('Invalid switch table extent')
         following_public = min((off for seg, off, _ in publics if seg == segment and off >= offset),
                                default=None)
@@ -146,7 +153,7 @@ def switch_layout(blob, verified_sizes, expected_offsets=None, *, key_sizes=None
             if len(loads) != 1:
                 raise ValueError('Expected one load of the switch keys')
             key_field, keys = loads[0], bytes(code[start:offset])
-        tables.append(JumpTable(segment, offset, field, targets, key_field, keys))
+        tables.append(JumpTable(segment, offset, field, targets, key_field, keys, target_frame))
 
     intervals = sorted((t.segment, t.offset - len(t.keys), t.offset + 4 * len(t.targets)) for t in tables)
     if any(a[0] == b[0] and a[2] > b[1] for a, b in zip(intervals, intervals[1:])):
@@ -228,10 +235,29 @@ def decode(blob, symbol, marked, tables=()):
     body = segments[segment]['data'][start:table_stop]
     decoder = Cs(CS_ARCH_X86, CS_MODE_32)
     decoder.detail = True
-    raw = list(decoder.disasm(body, 0))
+    # A standalone CS/DS prefix immediately precedes the compiler's memory
+    # instruction. In the instrumented object it prefixes the end marker
+    # instead. Decode the contiguous instruction for comparison only, keeping
+    # each operand at its physical OMF offset. Neither input is modified.
+    skip = 0
+    if marked and body[:1] == MARK_BEGIN and body[1:2] in (b'\x2e', b'\x3e'):
+        if body[2:3] == MARK_END:
+            skip = 2
+        elif len(body) >= 4 and body[2] == 0xcd and body[3] >= 0x80:
+            skip = 3
+    stream = body[1:2] + body[skip + 1:] if skip else body
+    raw = list(decoder.disasm(stream, skip))
     if not raw or raw[-1].address + raw[-1].size != len(body):
         raise ValueError(f'Could not decode complete routine {symbol}')
 
+    if skip:
+        override = X86_REG_CS if body[1] == 0x2e else X86_REG_DS
+        if (tables or raw[0].mnemonic == 'lea'
+                or not any(op.type == X86_OP_MEM and op.mem.segment == override
+                           for op in raw[0].operands)
+                or any(i.group(CS_GRP_BRANCH_RELATIVE) or i.group(CS_GRP_JUMP)
+                       or i.group(CS_GRP_CALL) for i in raw)):
+            raise ValueError('Ambiguous inline segment override')
     if table_stop < stop:
         # Watcom inserts NOP or MOV EAX,EAX alignment before the next table.
         # Skip only these decoded terminal alignment bytes after a RET and
@@ -241,7 +267,14 @@ def decode(blob, symbol, marked, tables=()):
             padding += raw[-1].size
             raw.pop()
         end = -2 if raw and marked and bytes(raw[-1].bytes) == MARK_END else -1
-        if len(raw) < -end or padding > 3 or raw[end].mnemonic not in ('ret', 'retf'):
+        # In the packed model a direct jump to an earlier shared return
+        # can abut the table. The ordinary and marked targets must still
+        # pass branch_target_pair. No padding or indirect jump is allowed.
+        shared = (raw and not padding and end == -1 and raw[-1].bytes[0] in (0xeb, 0xe9)
+                  and direct_branch(raw[-1]) and 0 <= start + raw[-1].operands[0].imm - (1 << 32) < start
+                  and any(t.target_frame and t.segment == segment and t.offset == table_stop
+                          for t in tables))
+        if len(raw) < -end or padding > 3 or (raw[end].mnemonic not in ('ret', 'retf') and not shared):
             raise ValueError('Unexpected alignment before a switch table')
         stop = table_stop - padding
         if padding and any(fix.segment == segment and fix.offset < table_stop and fix.offset + fix.width > stop
@@ -256,6 +289,8 @@ def decode(blob, symbol, marked, tables=()):
             len(opcode) == 2 and opcode[0] == 0xcd and opcode[1] >= 0x80
         )
         if opcode == MARK_BEGIN or end_marker:
+            if skip:
+                raise ValueError('Extra marker after inline segment override')
             if not marked or end_marker != active:
                 raise ValueError(f'Conflicting marker at {symbol}+{insn.address:#x}')
             active = not active
@@ -276,6 +311,8 @@ def decode(blob, symbol, marked, tables=()):
     selected = relocations.get(segment, ())[bisect_left(offsets, start):bisect_left(offsets, stop)]
     for item in selected:
         site = item.offset - start
+        if skip and site <= skip:
+            raise ValueError('Fixup overlaps inline segment marker')
         # Each fixup must be fully contained in a decoded nonmarker instruction.
         index = bisect_right(boundaries, site) - 1
         if index < 0:
@@ -309,7 +346,7 @@ def decode(blob, symbol, marked, tables=()):
 
     segment_publics = tuple(sorted((off, name) for seg, off, name in publics if seg == segment))
     return Span(instructions, positions, inline, references, invocations,
-                start, segment_publics)
+                start, segment_publics, bool(skip))
 
 
 def direct_branch(insn):
@@ -440,7 +477,8 @@ def branch_target_pair(ordinary, marked, symbol, base, probe, before, after,
     return not external_call or (not unverified_transfer and bytes(suffix_a[-1].bytes) == b'\xc3')
 
 
-def compare(ordinary, marked, symbol, verified_tables=(), *, invocation_ranges=None, linked_end=None):
+def compare(ordinary, marked, symbol, verified_tables=(), *, invocation_ranges=None, linked_end=None,
+            target_frame=False):
     ordinary_tables, marked_tables = (), ()
     if verified_tables:
         sizes, keys = {}, {}
@@ -450,9 +488,11 @@ def compare(ordinary, marked, symbol, verified_tables=(), *, invocation_ranges=N
             sizes[seg, off] = size
             if prefix:
                 keys[seg, off] = prefix[0]
-        ordinary_tables = switch_layout(ordinary, sizes, tuple(sizes), key_sizes=keys)
+        ordinary_tables = switch_layout(ordinary, sizes, tuple(sizes), key_sizes=keys,
+                                        target_frame=target_frame)
         marked_tables = switch_layout(marked, tuple(4 * len(t.targets) for t in ordinary_tables),
-                                      key_sizes=tuple(len(t.keys) for t in ordinary_tables))
+                                      key_sizes=tuple(len(t.keys) for t in ordinary_tables),
+                                      target_frame=target_frame)
     base = decode(ordinary, symbol, False, ordinary_tables)
     probe = decode(marked, symbol, True, marked_tables)
     if len(base.instructions) != len(probe.instructions):
@@ -506,6 +546,12 @@ def compare(ordinary, marked, symbol, verified_tables=(), *, invocation_ranges=N
             else:
                 spans.append((start, end))
 
+    if probe.leading_override:
+        # Equality of the complete instructions and OMF references has been
+        # checked above. Credit only the actual one-byte prefix as inline.
+        if invocation_ranges is not None:
+            invocation_ranges.append((0, 1))
+        return sum(i.size for i in base.instructions), 1, [(0, 1)], [], 1
     inline_bytes = sum(end - start for start, end in spans)
     total = sum(insn.size for insn in base.instructions)
     if invocation_ranges is not None:

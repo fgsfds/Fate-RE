@@ -14,6 +14,18 @@ from restoration_coverage import (START, END, ATTR_START, ATTR_END, attribution_
 
 
 class CoverageRendering(unittest.TestCase):
+    def test_readme_includes_library_code_only_once(self):
+        with patch.object(restoration_coverage, 'INLINE_BYTES', 2000), \
+             patch.object(restoration_coverage, 'UNATTRIBUTED_BYTES', 400), \
+             patch.object(restoration_coverage, 'COMPILER_TABLE_BYTES', 1000):
+            text = restoration_coverage.readme_attribution_text(
+                20000, [('First', 200), ('Second', 800)], 500)
+        self.assertIn('391,239 instruction bytes', text)
+        self.assertIn('20,000 standalone', text)
+        self.assertIn('2,000 inline', text)
+        self.assertIn('First (200), Second (800)', text)
+        self.assertIn('500 bytes of font data outside CODE', text)
+
     def test_library_selections_require_disjoint_assembly_ownership(self):
         assembly = [dict(raw_offset='0x25600', bytes=8), dict(raw_offset='0x25608', bytes=8)]
         rows = [dict(address=0, size=16, slices=[[2, 5], [8, 4]])]

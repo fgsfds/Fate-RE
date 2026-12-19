@@ -48,6 +48,7 @@ OBJECT_NAMES.update(dict.fromkeys((
     'audio_stop_control_stores_',
     'audio_stop_selector_stores_',
 ), 'astopcs'))
+OBJECT_NAMES['transmaskvline2_'] = 'transcol'
 OBJECT_NAMES['audio_start_control_stores_'] = 'astartc'
 # The cache/archive spans are checked from their jointly compiled prefix.
 OBJECT_NAMES.update({'ceilspritescan_': 'ceilspr',
@@ -6595,6 +6596,7 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['gfxlpre'] = (('dispatch_device_line_prefix_', 0),
 COMPILER_GROUP_PUBLIC_LAYOUTS['slpcfg'] = (('setupslopevlin_', 0), ('setupslopevlin2_', 69))
 
 GROUPS = {
+    'transcol': (1542, ('transmaskvline_', 'transmaskvline2_')),
     'stdwrap': (462, STDIO_HELPERS),
     'bufseek': (66, ('seek_within_buffer_',)),
     'rtatoi': (87, ('atoi_',)),

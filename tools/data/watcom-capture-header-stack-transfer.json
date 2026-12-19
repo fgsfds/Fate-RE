@@ -1,0 +1,19 @@
+{
+  "symbol": "capture_pixel_setup_",
+  "bytes": 19,
+  "previous_inline": 4,
+  "transferred_ranges": [
+    [
+      10,
+      14
+    ]
+  ],
+  "inline_bytes": 0,
+  "inline_offsets": [],
+  "before_source_sha256": "d25b065b5af976c99454535e1e137f8584f61a4ecbb0e8a1abfed242fccea9d7",
+  "source_sha256": "235c463e7f8f1d626fade253f9734a88ec76181b5e9ad7f5d1c4c38ed4e40e8f",
+  "ordinary_object_sha256": "882722326cf6610acbd3f1bb6c6575f1e2eb1b24f7c303953a09cb3a48fb52e0",
+  "marker_object_sha256": "dec5eb804a24f058ea37053d0284b73fdb3290e7ca04686e09b29e47bb309d1a",
+  "baseline_marker_sha256": "611ec3f2106776c3e4198ca29b290f2aae1d8138713cb3164ac205b82813872d",
+  "method": "Stack parameter load in a fall-through write. Identical CODE and OMF fixup records."
+}

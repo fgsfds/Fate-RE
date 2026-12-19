@@ -33,6 +33,43 @@ def shared_call_object(marked=False, *, callee=b'callee', relocated=True, addend
 
 
 class MarkerRetryTests(unittest.TestCase):
+    def test_separate_segment_override_is_one_inline_byte(self):
+        for code in ('3e 66 09 5d 04 c3', '2e 66 8b 9f 00 00 00 00 c3'):
+            body = bytes.fromhex(code)
+            for end in (b'\xf4', b'\xcd\x81'):
+                invocations = []
+                marked = b'\xf1' + body[:1] + end + body[1:]
+                self.assertEqual(compare(object_with_code(body), object_with_code(marked),
+                                         'test', invocation_ranges=invocations),
+                                 (len(body), 1, [(0, 1)], [], 1))
+                self.assertEqual(invocations, [(0, 1)])
+
+    def test_prefix_keeps_absolute_fixup_checks(self):
+        def make(prefix, *, name=b'table', site=None):
+            body = prefix + bytes.fromhex('66 8b 9f 00 00 00 00 c3')
+            blob = record(0x96, b'\x05_TEXT\x04CODE\x04FLAT')
+            blob += record(0x99, b'\x69' + len(body).to_bytes(4, 'little') + b'\x01\x02\x00')
+            blob += record(0x9a, b'\x03')
+            blob += record(0x8c, bytes([len(name)]) + name + b'\x00')
+            blob += record(0xa1, b'\x01' + bytes(4) + body)
+            blob += record(0x9d, bytes((0xe4, len(prefix) + 3 if site is None else site,
+                                       0x16, 1, 1)))
+            return blob + record(0x91, b'\x00\x01\x04test' + bytes(5))
+
+        base, prefix = make(b'\x2e'), b'\xf1\x2e\xcd\x81'
+        self.assertEqual(compare(base, make(prefix), 'test'), (9, 1, [(0, 1)], [], 1))
+        for bad in (make(prefix, name=b'other'), make(prefix, site=3), make(prefix, site=6)):
+            with self.assertRaises(ValueError):
+                compare(base, bad, 'test')
+
+    def test_prefix_requires_exact_memory_operation_and_no_other_edges(self):
+        base = object_with_code(bytes.fromhex('3e 66 09 5d 04 c3'))
+        for candidate in ('f1 2e f4 66 09 5d 04 c3', 'f1 3e f4 66 09 5d 08 c3',
+                          'f1 3e f4 66 09 5d 04 f1 90 f4 c3', 'f1 3e f4 90 c3',
+                          'f1 3e f4 8d 45 04 c3', 'f1 3e f4 66 09 5d 04 eb 00 c3'):
+            with self.subTest(candidate=candidate), self.assertRaises(ValueError):
+                compare(base, object_with_code(bytes.fromhex(candidate)), 'test')
+
     def test_linked_end_requires_two_exact_jump_targets(self):
         ordinary = object_with_code(b'\x75\x01\x90')
         marked = object_with_code(b'\x75\x03\xf1\x90\xf4')
@@ -253,6 +290,34 @@ class MarkerRetryTests(unittest.TestCase):
 
 
 class SwitchAlignmentTests(unittest.TestCase):
+    @staticmethod
+    def packed_switch(*, case=15, jump=0xfd, frame=0x54):
+        # RET | JMP back to RET | one target dword | CS-indirect JMP | RET.
+        code = bytes((0xc3, 0xeb, jump)) + case.to_bytes(4, 'little')
+        code += bytes.fromhex('2e ff 24 85 03 00 00 00 c3')
+        blob = record(0x96, b'\x05_TEXT\x04CODE')
+        blob += record(0x99, b'\x69' + len(code).to_bytes(4, 'little') + b'\x01\x02\x00')
+        blob += record(0xa1, b'\x01' + bytes(4) + code)
+        blob += record(0x9d, bytes((0xe4, 3, frame, 1, 0xe4, 11, 0x54, 1)))
+        publics = b'\x04test' + bytes(5) + b'\x04prev\x01' + bytes(4) + b'\x04jump\x07' + bytes(4)
+        return blob + record(0x91, b'\x00\x01' + publics)
+
+    def test_packed_target_frame_requires_verified_extent_and_shared_jump(self):
+        obj = self.packed_switch()
+        table = ((1, 3, 4),)
+        for name, size in (('prev', 2), ('jump', 9)):
+            self.assertEqual(compare(obj, obj, name, table, target_frame=True),
+                             (size, 0, [], [], 0))
+        with self.assertRaises(ValueError):
+            compare(obj, obj, 'jump', table)
+        with self.assertRaises(ValueError):
+            compare(obj, obj, 'jump', ((1, 4, 4),), target_frame=True)
+        for symbol, changed in (('jump', self.packed_switch(frame=0x44)),
+                                ('jump', self.packed_switch(case=14)),
+                                ('prev', self.packed_switch(jump=0xff))):
+            with self.subTest(symbol=symbol), self.assertRaises(ValueError):
+                compare(obj, changed, symbol, table, target_frame=True)
+
     def decode_before_table(self, body):
         offset = len(body)
         public = b'\x04next' + (offset + 4).to_bytes(4, 'little') + b'\x00'

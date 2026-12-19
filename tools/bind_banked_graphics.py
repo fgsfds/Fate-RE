@@ -75,6 +75,35 @@ def bind_context(blob):
     return bytes(code), data, pointers, calls
 
 
+def verified_context_tables(blob, routine_rows, table_rows):
+    """Pin the small-model table independently of other text-mode placements."""
+    from verify_c_leaf import LEAF_CODE_SLICES
+
+    code, data, pointers, _ = bind_context(blob)
+    slots = set(data) | set(pointers)
+
+    def check(row, start, end, address):
+        if (int(row['raw_offset'], 16) != address + 0x25600
+                or row['bytes'] != end - start
+                or row['sha256'] != sha256(code[start:end]).hexdigest()
+                or row['le_pointers'] != sum(start <= site < end for site in slots)):
+            raise ValueError('Banked graphics linked inventory differs')
+
+    selected = [row for row in routine_rows if row['symbol'] in SECTIONS]
+    if (len(table_rows) != 1 or len(selected) != len(SECTIONS)
+            or {row['symbol'] for row in selected} != SECTIONS.keys()):
+        raise ValueError('Incomplete banked graphics switch inventory')
+    check(table_rows[0], 0, 24, BASE)
+    for row in selected:
+        name = row['symbol']
+        start, end, address = SECTIONS[name]
+        if LEAF_CODE_SLICES[name] != (PUBLIC, start - 24, end - 24, len(code) - 24):
+            raise ValueError('Banked graphics slice excludes the table incorrectly')
+        check(row, start, end, address)
+    # bind_context pins the table directly before the public at offset 3031.
+    return ((1, 3031 - 24, 24),)
+
+
 def bind_section(blob, symbol, address=None, code_bindings=None):
     if symbol not in SECTIONS or not isinstance(code_bindings, dict) or code_bindings:
         raise ValueError('Invalid banked graphics section request')

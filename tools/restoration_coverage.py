@@ -286,12 +286,25 @@ def attribution_text(c_bytes, asm_bytes, inline=INLINE_BYTES, unknown=UNATTRIBUT
     return '\n'.join((*result, ATTR_END))
 
 
-def readme_attribution_text(asm_bytes):
-    known = asm_bytes + INLINE_BYTES
+def readme_attribution_text(asm_bytes, libraries, font_bytes):
     total = AUDIT['code_bytes']
+    known = asm_bytes + INLINE_BYTES
+    compiler = total - known - UNATTRIBUTED_BYTES - COMPILER_TABLE_BYTES
+    reused = sum(n for _, n in libraries)
+    members = ', '.join(f'{label} ({size:,})' for label, size in libraries)
     return '\n'.join((ATTR_START,
-        f'**Known assembly remaining {100*known/total:.3f}%** of CODE, including inline assembly.',
-        f'Unattributed code accounts for {100*UNATTRIBUTED_BYTES/total:.3f}%.',
+        f'**Known assembly remaining {100*known/total:.3f}%** of {total:,} CODE bytes.',
+        f'This includes {asm_bytes:,} standalone bytes ({100*asm_bytes/total:.3f}%, including tables and alignment)',
+        f'and {INLINE_BYTES:,} inline bytes ({100*INLINE_BYTES/total:.3f}%).',
+        '',
+        f'C generated **{compiler:,} instruction bytes ({100*compiler/total:.3f}%)**.',
+        f'Compiler tables and alignment account for {COMPILER_TABLE_BYTES:,} more bytes.',
+        f'Unattributed code accounts for {UNATTRIBUTED_BYTES:,} bytes ({100*UNATTRIBUTED_BYTES/total:.3f}%).',
+        '',
+        f'The default build uses **{reused:,} bytes ({100*reused/total:.3f}%)** of precompiled CODE',
+        f'from {members}.',
+        'These bytes are included in the standalone total and receive no C credit.',
+        f'GRAPH.LIB also supplies {font_bytes:,} bytes of font data outside CODE.',
         ATTR_END))
 
 
@@ -349,13 +362,15 @@ def main():
     inventory = ROOT / 'tools/data'
     c = json.loads((inventory / 'matching-routines.json').read_text(encoding='utf-8'))
     asm = json.loads((inventory / 'matching-assembly.json').read_text(encoding='utf-8'))
-    attribution = attribution_text(c['unique_code_bytes'], asm['unique_code_bytes'],
-                                   libraries=default_library_counts(inventory))
+    libraries = default_library_counts(inventory)
+    attribution = attribution_text(c['unique_code_bytes'], asm['unique_code_bytes'], libraries=libraries)
+    fonts = json.loads((inventory / 'matching-graphics-font-dependency.json').read_bytes())
+    readme = readme_attribution_text(asm['unique_code_bytes'], libraries, fonts['dependency_data_bytes'])
     for path in (ROOT / 'docs/RECONSTRUCTION.md', ROOT / 'README.md',
                  ROOT / 'docs/C-RESTORATION-PROGRESS.md'):
         text = path.read_text(encoding='utf-8')
         result = (update_document(text, coverage_text()) if path.name == 'RECONSTRUCTION.md'
-                  else update_attribution(text, readme_attribution_text(asm['unique_code_bytes'])
+                  else update_attribution(text, readme
                                          if path.name == 'README.md' else attribution))
         if args.write:
             path.write_text(result, encoding='utf-8', newline='\n')

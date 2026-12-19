@@ -157,6 +157,31 @@ class WholeEditorAttribution(unittest.TestCase):
 
 
 class UnlinkedTableContext(unittest.TestCase):
+    def test_banked_graphics_checks_all_placements_without_requiring_alias_publics(self):
+        from hashlib import sha256
+        import bind_banked_graphics as banked
+        from report_watcom_markers import verified_switch_tables
+
+        code = bytes(518)
+        pointers = dict.fromkeys(range(0, 24, 4), 0)
+        table = dict(object='stdrows.obj', kind='compiler-generated jump table',
+                     raw_offset=hex(banked.BASE + 0x25600), bytes=24, le_pointers=6,
+                     sha256=sha256(code[:24]).hexdigest())
+        rows = [dict(symbol=name, object='stdrows.obj', raw_offset=hex(address + 0x25600),
+                     bytes=stop - start, le_pointers=0, sha256=sha256(code[start:stop]).hexdigest())
+                for name, (start, stop, address) in banked.SECTIONS.items()]
+        rows.append(dict(symbol='unrelated_alias_', object='stdrows.obj'))
+        inventory = dict(spans=rows, non_routine_code_spans=[table])
+        with patch.object(banked, 'bind_context', return_value=(code, {}, pointers, {})):
+            self.assertEqual(verified_switch_tables(inventory, 'stdrows.obj', b''), ((1, 3007, 24),))
+            for row, key, bad in ((table, 'le_pointers', 5), (rows[0], 'raw_offset', '0x1'),
+                                  (rows[-2], 'sha256', '0' * 64)):
+                with patch.dict(row, {key: bad}), self.assertRaisesRegex(ValueError, 'inventory'):
+                    verified_switch_tables(inventory, 'stdrows.obj', b'')
+            rows.pop(0)
+            with self.assertRaisesRegex(ValueError, 'Incomplete'):
+                verified_switch_tables(inventory, 'stdrows.obj', b'')
+
     def inventory(self, obj):
         from hashlib import sha256
         from bind_main_menu_sections import SECTIONS, bind_section

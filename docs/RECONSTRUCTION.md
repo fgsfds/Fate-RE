@@ -40,11 +40,11 @@ from reconstructed operands.
 ## Build inventories and evidence
 
 <!-- restoration-coverage:start -->
-- [C CODE inventory](../tools/data/matching-routines.json) covers 15,342 routines
-  and compiler-generated tables, totaling 365,408 bytes (88.13% of CODE).
+- [C CODE inventory](../tools/data/matching-routines.json) covers 15,341 routines
+  and compiler-generated tables, totaling 366,531 bytes (88.40% of CODE).
   This includes mixed C/inline-assembly objects, not just assembly-free C.
 - [Assembly CODE inventory](../tools/data/matching-assembly.json) covers
-  49,231 bytes (11.87% of CODE).
+  48,108 bytes (11.60% of CODE).
 - [Source DATA inventory](../tools/data/matching-initialized.json) covers
   95,525 stored bytes.
 - [Watcom font dependency](../tools/data/matching-graphics-font-dependency.json) supplies
@@ -111,7 +111,17 @@ instruction-emitting Watcom auxiliaries. The report counts original bytes
 after checking aligned instructions, branch targets, and relocation operands
 against the marked objects. Watcom switch dispatches also require matching
 table targets in their original order. Unsupported routines and non-routine CODE spans
-remain unattributed. The production link uses the original objects.
+remain unattributed in the raw report. The published totals separate verified
+compiler tables from unresolved instruction bytes. The production link uses
+the original objects.
+
+For small-model graphics, verify the packed table and its six CODE targets
+against the banked graphics binder before attributing the surrounding
+publics. The table lies outside the public and its 24 bytes must be excluded
+from slice offsets. A standalone CS or DS override can prefix a diagnostic
+end marker. Count only the prefix byte when the full memory instruction,
+remaining instructions and all OMF fields match. A control transfer or
+another marker in this case leaves the measurement unresolved.
 
 The default markers can merge at shared branch joins. If the report lists
 conflicting or unbalanced markers, retry those objects with distinct

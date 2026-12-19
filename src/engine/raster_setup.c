@@ -125,10 +125,11 @@ extern unsigned char * volatile paired_column_left_palette_1;
 extern unsigned char * volatile paired_column_right_palette_1;
 
 #pragma aux setuptvlineasm2 parm [eax] [ebx] [ecx] modify exact [];
-void setuptvlineasm2(unsigned char shift, unsigned char *left_palette, unsigned char *right_palette)
+/* The caller passes a sign-extended word in EAX. Only AL is patched. */
+void setuptvlineasm2(long shift, unsigned char *left_palette, unsigned char *right_palette)
 {
-    paired_column_shift_0 = shift;
-    paired_column_shift_1 = shift;
+    paired_column_shift_0 = (unsigned char)shift;
+    paired_column_shift_1 = (unsigned char)shift;
     paired_column_left_palette_0 = left_palette;
     paired_column_right_palette_0 = right_palette;
     paired_column_left_palette_1 = left_palette;

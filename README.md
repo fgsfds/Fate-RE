@@ -6,9 +6,22 @@ AI performed the entire restoration. The original game and engine are the work o
 
 ## Restoration
 
+The rebuilt DOS executable matches all 741,347 bytes of the demo, including
+23,359 LE relocation records. Source recovery continues on `main`.
+
 <!-- code-attribution:start -->
-**Known assembly remaining 16.364%** of CODE, including inline assembly.
-Unattributed code accounts for 0.863%.
+**Known assembly remaining 16.228%** of 414,639 CODE bytes.
+This includes 48,108 standalone bytes (11.602%, including tables and alignment)
+and 19,179 inline bytes (4.625%).
+
+C generated **344,193 instruction bytes (83.010%)**.
+Compiler tables and alignment account for 2,607 more bytes.
+Unattributed code accounts for 552 bytes (0.133%).
+
+The default build uses **10,282 bytes (2.480%)** of precompiled CODE
+from Watcom GRAPH.LIB (3,067), Watcom CLIB3R.LIB (1,172), Watcom EMU387.LIB (6,043).
+These bytes are included in the standalone total and receive no C credit.
+GRAPH.LIB also supplies 9,406 bytes of font data outside CODE.
 <!-- code-attribution:end -->
 
 The `assembly` branch preserves the earlier assembly reconstruction.

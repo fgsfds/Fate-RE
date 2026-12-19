@@ -38,7 +38,8 @@ LEAVES = {'processreservedmessage_': (0x688c1, 719), 'sendpacket_': (0x67aec, 11
           'stereoinit_': (0x7ef4a, 123), 'stereoblit_': (0x7f158, 150),
           'initcrc_': (0x6851a, 89), 'getcrc_': (0x68573, 72),
           'lookup_record_value_': (0x365f3, 66),
-          'transmaskvline_': (0x70028, 413), 'comsend_': (0x675ce, 129),
+          'transmaskvline_': (0x70028, 413), 'transmaskvline2_': (0x701c5, 1129),
+          'comsend_': (0x675ce, 129),
           'netinitconnection_': (0x67919, 374), 'lookup_type_index_': (0x36635, 62), 'getpalookup_': (0x854d7, 46), 'spawn_template_sprite_': (0x36673, 302), 'insertsprite_': (0x75eb8, 21), 'add_listed_sprite_': (0x38ac2, 88),
           'convalloc32_': (0x685bb, 65), 'uninstallbicomhandlers_': (0x68843, 126),
           'raytrace_': (0x792d5, 520), 'netuninitconnection_': (0x67a8f, 93),
@@ -2977,6 +2978,9 @@ FUNCTION_ADDRESSES.update({
     'wallfront_return_': 0x4551f,
     'transmaskvline_': 0x4aa28,
     'transmaskvline_pair_': 0x4abc5,
+    'transmaskvline2_': 0x4abc5,
+    'setuptvlineasm2_': 0x74d20,
+    'tvlineasm2_': 0x74d50,
     'translucent_wall_cleanup_': 0x49f26,
     'tile_copy_done_': 0x4cc81,
     'tile_copy_column_test_': 0x4cc74,
@@ -34489,7 +34493,8 @@ for _name, _raw, _start, _end in (
         ('banked_mode_dispatch_setup_', 0x96167, 24 + 0x46, 24 + 0x7f),
         ('banked_mode_dispatch_', 0x961a0, 24 + 0x7f, 518)):
     LEAVES[_name] = (_raw, _end - _start)
-    LEAF_CODE_SLICES[_name] = ('set_banked_graphics_mode_', _start, _end, 494)
+    # Section offsets include the 24-byte switch table, public slices do not.
+    LEAF_CODE_SLICES[_name] = ('set_banked_graphics_mode_', _start - 24, _end - 24, 494)
 
 # Text-row mover draft, with separately verified BIOS access and loop guard.
 LEAF_CONTEXT_SHA256['move_text_rows_'] = '3d134f0f9a259f612288dc9aaf4abd36efce8bc796b88d7f4d4be7e64525a08a'
@@ -35790,14 +35795,14 @@ HEAP_FIELD_NATIVE, HEAP_FIELD_RETAINED = install_heap_fields(
 # Inclusive lengths reuse the same register-bound C public at both column sites.
 PRESENTATION_EXTENTS = (
     ('presentation_extent_edx_', 0x6987e, 'presentation_extent_edx_'),
-    ('presentation_extent_ebx_', 0x70386, 'presentation_extent_ebx_'),
-    ('presentation_extent_ebx_tail_', 0x703a3, 'presentation_extent_ebx_'),
 )
 for _symbol, _raw, _public in PRESENTATION_EXTENTS:
     LEAVES[_symbol] = (_raw, 3)
     LEAF_CODE_SLICES[_symbol] = (_public, 0, 3, 4)
     LEAF_CONTEXT_FIXUPS[_public] = {}
 LEAF_CONTEXT_SHA256['presentation_extent_edx_'] = '0575e64b74c8411bce734a7a026962282aa5337ca3adaff5dc3730dfee9fc918'
+# Keep the previous isolated arithmetic as an unplaced control in check_transcol.
+LEAF_CONTEXT_FIXUPS['presentation_extent_ebx_'] = {}
 LEAF_CONTEXT_SHA256['presentation_extent_ebx_'] = '0bd13a6cbca03e4c41a425c195d4057559287cb8a98601e60a2576574b7798ae'
 
 # Reuse signed comparison results and pixel-to-byte shifts from verified C.

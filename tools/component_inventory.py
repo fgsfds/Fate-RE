@@ -62,6 +62,10 @@ def instructions(row, markers):
         # These are aliases into audited public functions. Preserve their
         # known inline boundaries even when a marker report is not requested.
         inline_by_symbol = {
+            'capture_pixel_setup_': (),
+            **{f'capture_write_full_buffer_{i}_': () for i in range(5)},
+            'transmaskvline_': ((157, 163),),
+            'transmaskvline2_': ((0x121, 0x127), (0x166, 0x16c)),
             'float_to_double_': ((8, 12), (28, 32), (42, 45), (65, 73)),
             'publish_resize_limit_': ((0, 3),),
             'prepare_resize_pages_': ((0, 3), (0x2b, 0x2f)),

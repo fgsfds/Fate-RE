@@ -33,6 +33,9 @@ def verified_switch_tables(inventory, filename, obj):
     if filename in {name + '.obj' for name in actor_projectile.PUBLICS}:
         from switch_context import check_tables
         return check_tables(obj, actor_projectile, filename, routine_rows, table_rows)
+    if filename == 'stdrows.obj':
+        from bind_banked_graphics import verified_context_tables
+        return verified_context_tables(obj, routine_rows, table_rows)
     if table_rows and filename == 'serialin.obj':
         from bind_serial_init import IPX_CONTEXT_SLICES
         # These aliases select slices from the earlier IPX public. The serial
@@ -226,6 +229,8 @@ def report(build, marker_dir, retry_dir=None):
                 table_contexts[filename] = verified_switch_tables(inventory, filename, original)
             public = leaf_public_name(symbol)
             handoff = {}
+            if filename == 'stdrows.obj':
+                handoff['target_frame'] = True
             if public == symbol and offset + length in assembly_entries:
                 handoff['linked_end'] = length
             key = (filename, path, public, handoff.get('linked_end'))

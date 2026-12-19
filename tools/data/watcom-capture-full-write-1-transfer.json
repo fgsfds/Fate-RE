@@ -6,12 +6,20 @@
   "compiler_bytes": 19,
   "inline_offsets": [],
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "source_sha256": "aa3c1d95a701c070d1ed5f08650d187b7fb434efb61029d5b98b6dca33e717b5",
-  "object_sha256": "c5ecab00356775ce9d258e3933f07982ec169c76c7af785eea3e4db321f207cd",
+  "source_sha256": "5dd836780293bb6d15ce4bbb1a64687c838d1eaa26f790f316295ff7a444e9d5",
+  "object_sha256": "a46f3a8a96d0e0647d9dddaac7d3b484f2bfee55e0fb74bc65cda31aa59ec995",
   "compiler_public": "capture_write_full_buffer_",
   "compiler_slice": [
     0,
     19
   ],
-  "compiler_public_bytes": 19
+  "compiler_public_bytes": 19,
+  "marker_object_sha256": "9336d6d06da2c912b67934051ef6ae52b2ab920841843a527c6673fb9a6bd11e",
+  "before_source_sha256": "aa3c1d95a701c070d1ed5f08650d187b7fb434efb61029d5b98b6dca33e717b5",
+  "previous_inline_offsets": [
+    [
+      10,
+      14
+    ]
+  ]
 }
