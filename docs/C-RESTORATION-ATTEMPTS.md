@@ -266,6 +266,16 @@ before repeating a matrix.
   before the shared graphics epilogue; product fixes do not remove that cleanup.
   `work/encounter-width-nov27/RESULTS.md`,
   `work/viewangle-next/NOTES.md`, `work/preview-mul-research/evidence.json`.
+- **Whole `present_regions_` function.** None of 228 Watcom 10.5 variants
+  matched. With `bottom = top = startumost[x1]` and one pointer reused for
+  clipped spans, probe 0 reproduced the 1,356-byte length and `sub esp,0x34`.
+  The first difference at +0x20 stores `x2` at ESP+0x18 instead of ESP+0x1c.
+  Matching-decomp 2.5.130 identified a rotation of nine stack slots. The
+  column index moved from ESP+0x14 to ESP+0x34 and the other eight locals
+  moved down four bytes each. Next, vary the column index lifetime while
+  holding the copy kernel fixed. Check the banked path at +0x311 and the
+  shared exit separately. This probe restores registers locally instead
+  of jumping to the shared epilogue. `work/d19pr/e/probe0.c`, `work/d19pr/e.json`.
 - **`present_regions_` copy loop:** eight ten-byte spans share
   `movsb; shr ecx,2; jae; movsw; rep movsd`. Exact copies also occur in existing
   `drawmasks_`, `completemirror_`, `setviewback_` and `setviewtotile_` C objects,
