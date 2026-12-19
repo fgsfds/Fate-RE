@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 4255,
-  "unique_code_bytes": 50423,
+  "routines": 4253,
+  "unique_code_bytes": 50419,
   "le_pointers": 1612,
   "non_routine_code_spans": [
     {
@@ -41015,19 +41015,7 @@
       "le_pointers": 0
     },
     {
-      "symbol": "strcat__intrinsic_retained_1",
-      "source": "src/runtime/strcat.asm",
-      "binary": "strcat.bin",
-      "sha256": "d1da096eed91f953324098a55ca8dfddae1de259040358ebaa3ec8c2d1bb0d19",
-      "bytes": 3,
-      "raw_offset": "0x8582a",
-      "loaded_address": "0x6022a",
-      "public_entry": "0x6022a",
-      "binary_offset": 7,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "strcat__intrinsic_retained_2",
+      "symbol": "strcat__intrinsic_retained_3",
       "source": "src/runtime/strcat.asm",
       "binary": "strcat.bin",
       "sha256": "82e670c006fb50efaae99f889849f32e1a8b39461af3e8b81cc24a72d4c57467",
@@ -41039,7 +41027,7 @@
       "le_pointers": 0
     },
     {
-      "symbol": "strcat__intrinsic_retained_3",
+      "symbol": "strcat__intrinsic_retained_4",
       "source": "src/runtime/strcat.asm",
       "binary": "strcat.bin",
       "sha256": "942226e371dcf72204be8a1dc64eb61d3be89ab71b1973f9246c68813f76f1be",
@@ -41048,18 +41036,6 @@
       "loaded_address": "0x60250",
       "public_entry": "0x60250",
       "binary_offset": 45,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "strcat__intrinsic_retained_4",
-      "source": "src/runtime/strcat.asm",
-      "binary": "strcat.bin",
-      "sha256": "ca358758f6d27e6cf45272937977a748fd88391db679ceda7dc7bf1f005ee879",
-      "bytes": 1,
-      "raw_offset": "0x85853",
-      "loaded_address": "0x60253",
-      "public_entry": "0x60253",
-      "binary_offset": 48,
       "le_pointers": 0
     },
     {

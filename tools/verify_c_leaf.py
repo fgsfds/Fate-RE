@@ -34050,6 +34050,12 @@ LEAVES['strcat_restore_dest_'] = (0x85852, 1)
 LEAF_CODE_SLICES['strcat_restore_dest_'] = ('strcat_', 40, 41, 47)
 LEAVES['strcat_epilogue_'] = (0x85854, 6)
 LEAF_CODE_SLICES['strcat_epilogue_'] = ('strcat_', 41, 47, 47)
+LEAF_CONTEXT_SHA256['runtime_strcat_segmented_'] = '8d9e36460d9b4d8e15baf476b10b63ba133544ad37125dfc25680a64283e64c7'
+LEAF_CONTEXT_FIXUPS['runtime_strcat_segmented_'] = {}
+LEAVES['strcat_segment_enter_'] = (0x8582a, 3)
+LEAF_CODE_SLICES['strcat_segment_enter_'] = ('runtime_strcat_segmented_', 7, 10, 51)
+LEAVES['strcat_segment_restore_'] = (0x85853, 1)
+LEAF_CODE_SLICES['strcat_segment_restore_'] = ('runtime_strcat_segmented_', 44, 45, 51)
 
 LEAVES['copy_string_pair_'] = (0x85933, 31)
 LEAF_CODE_SLICES['copy_string_pair_'] = ('copy_string_pair_', 0, 31, 31)
