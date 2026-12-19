@@ -8551,6 +8551,19 @@ for _symbol, _slices in _selector_groups.items():
     SPLIT_ENTRY_POINTS.setdefault(_symbol, _row[3])
     _split_assembly_c_slices(_symbol, sorted(_slices), 'planar_selector')
 
+from planar_step_placements import PLACEMENTS as PLANAR_STEP
+# The length byte and the conditional branch remain in the assembly source.
+_planar_source = 'runtime/graphics_planar_device.asm'
+_planar_binary = 'graphics_planar_device.bin'
+NON_ROUTINE_UNITS.append(('step_interleaved_down_fragment_length', _planar_source,
+                          _planar_binary, 0x72209, 1, {}))
+GROUP_SLICES['step_interleaved_down_fragment_length'] = (0xd3, 361)
+ROUTINES.append(('step_interleaved_down', _planar_source, _planar_binary, 0x7220a, 17, {}))
+GROUP_SLICES['step_interleaved_down'] = (0xd4, 361)
+_split_assembly_c_slices('step_interleaved_down',
+    tuple((raw - 0x9780a, raw - 0x9780a + hi - lo) for raw, lo, hi in PLANAR_STEP),
+    'planar_step')
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)

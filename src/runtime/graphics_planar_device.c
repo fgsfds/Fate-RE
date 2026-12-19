@@ -19,7 +19,7 @@ void step_planar_left(void)
     step_planar_left_body();
 }
 
-/* Step the interleaved plane cursor with the original instruction sequences. */
+/* Step the interleaved plane cursor. */
 extern void step_interleaved_up_body(void);
 #pragma aux step_interleaved_up_body = 0x10 0x66 0x81 0xc7 0x00 0x60 0x79 0x05 0x66 0x81 0xef 0xa6 0x7f 0x66 0x83 0xef 0x5a modify exact [eax];
 
@@ -30,14 +30,23 @@ void step_interleaved_up(void)
     step_interleaved_up_body();
 }
 
-extern void step_interleaved_down_body(void);
-#pragma aux step_interleaved_down_body = 0x10 0x66 0x81 0xef 0x00 0x60 0x79 0x05 0x66 0x81 0xc7 0xa6 0x7f 0x66 0x83 0xc7 0x5a modify exact [eax];
+typedef union {
+    unsigned whole;
+    unsigned short word[2];
+    short signed_word[2];
+} PlanarCursor;
 
-void step_interleaved_down(void);
-#pragma aux step_interleaved_down modify exact [eax];
-void step_interleaved_down(void)
+unsigned step_interleaved_down(unsigned);
+#pragma aux step_interleaved_down parm [edi] value [edi] modify exact [edi];
+unsigned step_interleaved_down(unsigned pixel)
 {
-    step_interleaved_down_body();
+    PlanarCursor cursor;
+    cursor.whole = pixel;
+    cursor.word[0] -= 0x6000;
+    if (cursor.signed_word[0] < 0)
+        cursor.word[0] += 0x7fa6;
+    cursor.word[0] += 0x5a;
+    return cursor.whole;
 }
 
 /* Prepare the VGA read-map selector for even and interleaved planes. */

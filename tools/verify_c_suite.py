@@ -669,7 +669,6 @@ from planar_selector_placements import PLACEMENTS as PLANAR_SELECTORS
 OBJECT_NAMES.update({f'planar_selector_{raw:x}_': 'gfxplane' for raw, *_ in PLANAR_SELECTORS})
 OBJECT_NAMES['step_planar_right_'] = 'gfxplane'
 OBJECT_NAMES['step_interleaved_up_'] = 'gfxplane'
-OBJECT_NAMES['step_interleaved_down_'] = 'gfxplane'
 OBJECT_NAMES['scan_two_planes_left_'] = 'planar2'
 OBJECT_NAMES['scan_two_planes_right_'] = 'planar2'
 OBJECT_NAMES['get_audio_data_selector_'] = 'audcmds'
@@ -8969,6 +8968,9 @@ OBJECT_NAMES.update({f'x87_status_dx_{raw:x}_': 'x87top' for raw in STATUS_DX_OF
 
 OBJECT_NAMES.update(dict.fromkeys(('strcat_segment_enter_', 'strcat_segment_restore_'), 'catseg'))
 
+from planar_step_placements import PLACEMENTS as PLANAR_STEP
+OBJECT_NAMES.update({f'planar_step_down_{raw:x}_': 'gfxplane' for raw, *_ in PLANAR_STEP})
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
@@ -9234,3 +9236,5 @@ if __name__ == '__main__':
     if args.output:
         args.output.write_text(json.dumps(result, indent=2)+'\n', encoding='utf-8')
     print(f"PASS: {result['routines']} routines, {len(covered)} unique bytes, {result['le_pointers']} LE targets")
+
+

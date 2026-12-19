@@ -544,3 +544,4 @@ check_extend_single_production {exe} {build}/extsgl.obj | extsgl
 check_heap_allocator_model {exe} {build}/heapmod.obj | heapmod
 check_dos_register_save {build}/regsav.obj | regsav
 check_planar_selectors {build}/gfxplane.obj | gfxplane
+check_planar_step {exe} {build}/gfxplane.obj | gfxplane

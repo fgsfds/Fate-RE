@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 4335,
-  "unique_code_bytes": 49298,
+  "routines": 4337,
+  "unique_code_bytes": 49302,
   "le_pointers": 1549,
   "non_routine_code_spans": [
     {
@@ -1466,6 +1466,18 @@
       "raw_offset": "0x59dbb",
       "loaded_address": "0x347bb",
       "binary_offset": 0,
+      "le_pointers": 0,
+      "kind": "declared read-only tables in CODE"
+    },
+    {
+      "symbol": "step_interleaved_down_fragment_length",
+      "source": "src/runtime/graphics_planar_device.asm",
+      "binary": "graphics_planar_device.bin",
+      "sha256": "c555eab45d08845ae9f10d452a99bfcb06f74a50b988fe7e48dd323789b88ee3",
+      "bytes": 1,
+      "raw_offset": "0x97809",
+      "loaded_address": "0x72209",
+      "binary_offset": 211,
       "le_pointers": 0,
       "kind": "declared read-only tables in CODE"
     }
@@ -53492,6 +53504,30 @@
       "loaded_address": "0x72271",
       "public_entry": "0x72271",
       "binary_offset": 315,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "step_interleaved_down_planar_step_retained_1",
+      "source": "src/runtime/graphics_planar_device.asm",
+      "binary": "graphics_planar_device.bin",
+      "sha256": "e3d0a6574eb84accb5b30f6404cf1fc41948c3e32ffe9e70f6c0aa26a016698d",
+      "bytes": 2,
+      "raw_offset": "0x9780f",
+      "loaded_address": "0x7220f",
+      "public_entry": "0x7220f",
+      "binary_offset": 217,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "step_interleaved_down_planar_step_retained_suffix",
+      "source": "src/runtime/graphics_planar_device.asm",
+      "binary": "graphics_planar_device.bin",
+      "sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "bytes": 1,
+      "raw_offset": "0x9781a",
+      "loaded_address": "0x7221a",
+      "public_entry": "0x7221a",
+      "binary_offset": 228,
       "le_pointers": 0
     }
   ]

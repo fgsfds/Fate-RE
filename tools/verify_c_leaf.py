@@ -4722,7 +4722,6 @@ LEAVES['xor_masked_byte_'] = (0x991bb, 6)
 LEAVES['step_planar_left_'] = (0x9783a, 7)
 LEAVES['step_planar_right_'] = (0x97833, 7)
 LEAVES['step_interleaved_up_'] = (0x977f7, 18)
-LEAVES['step_interleaved_down_'] = (0x97809, 18)
 LEAVES['scan_two_planes_left_'] = (0x97c42, 4)
 LEAVES['scan_two_planes_right_'] = (0x97cf5, 4)
 LEAVES['get_audio_data_selector_'] = (0x8c16b, 4)
@@ -36435,3 +36434,11 @@ for _raw, _size, _public, _lo, _hi, _extent in PLANAR_SELECTORS:
     _symbol = f'planar_selector_{_raw:x}_'
     LEAVES[_symbol] = (_raw, _size)
     LEAF_CODE_SLICES[_symbol] = (_public, _lo, _hi, _extent)
+
+from planar_step_placements import PLACEMENTS as PLANAR_STEP
+LEAF_CONTEXT_SHA256['step_interleaved_down_'] = '8075ebb709b1021e7124d028979c10489eee0127ff8a149d6c0e7b395467f507'
+LEAF_CONTEXT_FIXUPS['step_interleaved_down_'] = {}
+for _raw, _lo, _hi in PLANAR_STEP:
+    _symbol = f'planar_step_down_{_raw:x}_'
+    LEAVES[_symbol] = (_raw, _hi - _lo)
+    LEAF_CODE_SLICES[_symbol] = ('step_interleaved_down_', _lo, _hi, 20)
