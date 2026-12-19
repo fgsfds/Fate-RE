@@ -8939,6 +8939,7 @@ from verify_c_leaf import FP_CONSTANT_SITES
 OBJECT_NAMES.update(dict.fromkeys((symbol for symbol, raw in FP_CONSTANT_SITES), 'fpconst'))
 
 OBJECT_NAMES['text_output_enabled_test_'] = 'txtenabl'
+OBJECT_NAMES['text_window_length_test_'] = 'txtenabl'
 
 OBJECT_NAMES.update(dict.fromkeys(('strcat_segment_enter_', 'strcat_segment_restore_'), 'catseg'))
 
