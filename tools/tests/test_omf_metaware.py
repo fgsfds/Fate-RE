@@ -34,3 +34,10 @@ class MetaWare(unittest.TestCase):
         inventory = json.loads((root / 'tools/data/matching-assembly.json').read_text())
         row, = (r for r in inventory['spans'] if r['raw_offset'] == '0x993cd')
         self.assertEqual(hashlib.sha256(multiply).hexdigest(), row['sha256'])
+
+    def test_pinned_clib105_members(self):
+        root = Path(__file__).resolve().parents[2]
+        library = (root / 'tools/inputs/watcom/lib386/dos/CLIB3R.LIB').read_bytes()
+        self.assertEqual(sum(len(data) for _, data in bind_members('clib105', library)), 1143)
+        with self.assertRaisesRegex(ValueError, 'library hash'):
+            bind_members('clib105', library[:-1])

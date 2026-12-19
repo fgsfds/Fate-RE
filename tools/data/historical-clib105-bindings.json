@@ -1,0 +1,271 @@
+[
+  {
+    "name": "io386",
+    "member_offset": 12176,
+    "member_size": 203,
+    "sha256": "70cb93ecb3ddba255ac26323ecec7d4396f24ef964a09e95e5878d3fbabf3b59",
+    "address": 452198,
+    "size": 49,
+    "publics": [
+      [
+        1,
+        0,
+        "_dos_read_"
+      ],
+      [
+        1,
+        42,
+        "_dos_write_"
+      ]
+    ],
+    "fixups": [
+      {
+        "site": 31,
+        "relative": true,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          2,
+          1
+        ],
+        "displacement": 0,
+        "original": 0,
+        "object": 1,
+        "offset": 386958
+      }
+    ],
+    "owners": [
+      [
+        605286,
+        42
+      ],
+      [
+        605328,
+        7
+      ]
+    ],
+    "slices": [
+      [
+        0,
+        49
+      ]
+    ]
+  },
+  {
+    "name": "fmemmove",
+    "member_offset": 111312,
+    "member_size": 326,
+    "sha256": "24bef9d22f6e5f54bf07db6b1ee055bbdbde6efef30e3e66c9b11973a5d487e5",
+    "address": 405710,
+    "size": 98,
+    "publics": [
+      [
+        1,
+        0,
+        "_fmemmove_"
+      ]
+    ],
+    "fixups": [],
+    "owners": [
+      [
+        558800,
+        68
+      ],
+      [
+        558870,
+        21
+      ]
+    ],
+    "slices": [
+      [
+        2,
+        68
+      ],
+      [
+        72,
+        21
+      ]
+    ]
+  },
+  {
+    "name": "intxa386",
+    "member_offset": 181456,
+    "member_size": 1131,
+    "sha256": "3df6a1a81d9965775f0961cdf50755a7f0b21e4458480c1deaa3261bfb268e70",
+    "address": 422038,
+    "size": 990,
+    "publics": [
+      [
+        1,
+        0,
+        "__int386x_"
+      ],
+      [
+        1,
+        93,
+        "_DoINTR_"
+      ]
+    ],
+    "fixups": [
+      {
+        "site": 62,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          0,
+          1
+        ],
+        "displacement": 0,
+        "original": 222,
+        "object": 1,
+        "offset": 356724
+      },
+      {
+        "site": 181,
+        "relative": false,
+        "frame": [
+          5,
+          null
+        ],
+        "target": [
+          0,
+          1
+        ],
+        "displacement": 0,
+        "original": 222,
+        "object": 1,
+        "offset": 356724
+      }
+    ],
+    "owners": [
+      [
+        575126,
+        20
+      ],
+      [
+        575160,
+        22
+      ],
+      [
+        575182,
+        17
+      ],
+      [
+        575216,
+        3
+      ],
+      [
+        575219,
+        77
+      ],
+      [
+        575301,
+        47
+      ],
+      [
+        575348,
+        768
+      ]
+    ],
+    "slices": [
+      [
+        0,
+        20
+      ],
+      [
+        34,
+        39
+      ],
+      [
+        90,
+        80
+      ],
+      [
+        175,
+        815
+      ]
+    ]
+  },
+  {
+    "name": "memalloc",
+    "member_offset": 190704,
+    "member_size": 569,
+    "sha256": "302835931d5ae55137f42c159c72976467d72b3e451dcb2dda65f9b8c2fd461d",
+    "address": 413598,
+    "size": 435,
+    "publics": [
+      [
+        1,
+        0,
+        "__MemAllocator"
+      ],
+      [
+        1,
+        168,
+        "__MemFree"
+      ]
+    ],
+    "fixups": [],
+    "owners": [
+      [
+        566686,
+        10
+      ],
+      [
+        566765,
+        4
+      ],
+      [
+        566844,
+        10
+      ],
+      [
+        566854,
+        10
+      ],
+      [
+        566958,
+        2
+      ],
+      [
+        566977,
+        10
+      ],
+      [
+        567116,
+        5
+      ]
+    ],
+    "slices": [
+      [
+        0,
+        10
+      ],
+      [
+        79,
+        4
+      ],
+      [
+        158,
+        20
+      ],
+      [
+        272,
+        2
+      ],
+      [
+        291,
+        10
+      ],
+      [
+        430,
+        5
+      ]
+    ]
+  }
+]

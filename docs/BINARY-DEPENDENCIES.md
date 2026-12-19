@@ -812,3 +812,12 @@ MetaWare OMF fixups, and selected assembly ownership. Other spans retain
 their existing owners. The selected code remains included in the assembly
 percentage. The standalone assembly source is retained as a fallback. Bindings are recorded in
 `tools/data/historical-graphics105-bindings.json`.
+
+### Watcom 10.5 C runtime
+
+The default build also binds 1,143 assembly-owned bytes from the pinned
+`CLIB3R.LIB`. This archive was reused from the local Deer-RE tool inputs and
+matches the separately available Watcom 10.5 archive by SHA-256. The
+`historical-clib105-bindings.json` inventory records the selected ranges.
+These bytes remain in the assembly total. Selecting the optional older CRT
+replaces these bindings.
