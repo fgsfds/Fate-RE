@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "source_sha256": "fa5eca70f8d4993a81269424d2f98ceedb874ef2358b829afe802b0913debe2a",
-  "object_sha256": "72352b6f9888b2e39ed50842feba3f805aa53c6ea00c31b3442271dc9863f0e9",
+  "source_sha256": "bdf64bdd1bd36fe9c3e7d5fb2915d40d0fa34ebe7e4bb4227d9198167ebce9ae",
+  "object_sha256": "51030b79ddd27fb816247d7ff156ff1c942c8746336500bd6363d8cf9b7e52fe",
   "transfers": [
     {
       "symbol": "save_interrupt_register_block_",
@@ -16,6 +16,20 @@
         14
       ],
       "compiler_public_bytes": 15
+    },
+    {
+      "symbol": "load_interrupt_register_block_",
+      "raw_offset": 575199,
+      "bytes": 17,
+      "compiler_bytes": 17,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "load_saved_interrupt_registers_",
+      "compiler_slice": [
+        0,
+        17
+      ],
+      "compiler_public_bytes": 18
     }
   ]
 }

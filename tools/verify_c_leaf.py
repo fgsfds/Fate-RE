@@ -36420,3 +36420,8 @@ LEAF_CONTEXT_SHA256['save_interrupt_registers_'] = 'c0cd49092e711b284b1da94417bb
 LEAF_CONTEXT_FIXUPS['save_interrupt_registers_'] = {}
 LEAVES['save_interrupt_register_block_'] = (0x8c6aa, 14)
 LEAF_CODE_SLICES['save_interrupt_register_block_'] = ('save_interrupt_registers_', 0, 14, 15)
+
+LEAF_CONTEXT_SHA256['load_saved_interrupt_registers_'] = 'e7ca44dd24089f848ef2f00a1c8eccbb8ad2af3b366fa0161864ce5252911807'
+LEAF_CONTEXT_FIXUPS['load_saved_interrupt_registers_'] = {}
+LEAVES['load_interrupt_register_block_'] = (0x8c6df, 17)
+LEAF_CODE_SLICES['load_interrupt_register_block_'] = ('load_saved_interrupt_registers_', 0, 17, 18)

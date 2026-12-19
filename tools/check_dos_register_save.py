@@ -13,7 +13,8 @@ from omf_fixups import read_fixups
 def check(path):
     blob = Path(path).read_bytes()
     segments, publics = read_object(blob)
-    if publics != [(1, 0, 'save_interrupt_registers_')] or read_fixups(blob):
+    if publics != [(1, 0, 'save_interrupt_registers_'),
+                   (1, 15, 'load_saved_interrupt_registers_')] or read_fixups(blob):
         raise ValueError('Unexpected interrupt register helper')
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
     cpu.mem_map(0x100000, 0x40000)
@@ -36,7 +37,22 @@ def check(path):
                 or cpu.reg_read(r.UC_X86_REG_ESP) != 0x13f004
                 or cpu.reg_read(r.UC_X86_REG_EIP) != 0x130000):
             raise AssertionError('Incorrect interrupt register save')
-    return 500
+    for _ in range(500):
+        values = [rng.getrandbits(32) for _ in regs]
+        values[5] = 0x120000
+        for reg, value in zip(regs, values):
+            cpu.reg_write(reg, value)
+        data = struct.pack('<6I', *(rng.getrandbits(32) for _ in range(6)))
+        cpu.mem_write(0x120000, data)
+        cpu.mem_write(0x13f000, struct.pack('<I', 0x130000))
+        cpu.reg_write(r.UC_X86_REG_ESP, 0x13f000)
+        cpu.emu_start(0x11000f, 0x130000, count=20)
+        if (bytes(cpu.mem_read(0x120000, 24)) != data
+                or [cpu.reg_read(reg) for reg in regs] != [*struct.unpack('<6I', data), values[6]]
+                or cpu.reg_read(r.UC_X86_REG_ESP) != 0x13f004
+                or cpu.reg_read(r.UC_X86_REG_EIP) != 0x130000):
+            raise AssertionError('Incorrect interrupt register load')
+    return 1000
 
 
 if __name__ == '__main__':
