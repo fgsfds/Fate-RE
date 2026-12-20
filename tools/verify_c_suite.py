@@ -234,7 +234,7 @@ OBJECT_NAMES['draw_ega_text_'] = 'egatext'
 OBJECT_NAMES['draw_screen_text_'] = 'scrntxt'
 OBJECT_NAMES['rotatesprite_'] = 'rotspr'
 OBJECT_NAMES['makepalookup_'] = 'palookmk'
-OBJECT_NAMES['getclosestcol_'] = 'closestc'
+OBJECT_NAMES['getclosestcol_'] = 'palinit'
 OBJECT_NAMES['initialize_color_lookup_'] = 'palinit'
 OBJECT_NAMES['setxmode_'] = 'setxmode'
 OBJECT_NAMES['set_vga_vertical_timing_'] = 'vgavtime'
@@ -6620,8 +6620,7 @@ GROUPS = {
     'scrntxt': (519, ('draw_screen_text_',)),
     'rotspr': (555, ('rotatesprite_',)),
     'palookmk': (462, ('makepalookup_',)),
-    'closestc': (478, ('getclosestcol_',)),
-    'palinit': (490, ('initialize_color_lookup_',)),
+    'palinit': (968, ('initialize_color_lookup_', 'getclosestcol_')),
     'setxmode': (1528, ('setxmode_',)),
     'vgavtime': (403, ('set_vga_vertical_timing_',)),
     'loadtile': (385, ('loadtile_',)),

@@ -378,7 +378,6 @@ engine/draw_ega_text egatext
 engine/rotatesprite rotspr
 engine/rotated_sprite rotpair
 engine/initialize_color_lookup palinit
-engine/getclosestcol closestc
 engine/makepalookup palookmk
 engine/setxmode setxmode
 engine/set_vga_vertical_timing vgavtime

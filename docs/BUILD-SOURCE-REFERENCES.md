@@ -197,6 +197,43 @@ The [fixture](../tools/check_wall_columns.py) checks the port writes,
 clip bounds, texture column selection, lighting, timer and lane order for
 both packed and planar displays.
 
+### Palette initialization, search and brightness
+
+[Palette initialization and search](../src/engine/initialize_color_lookup.c)
+follow `ENGINE.C` lines 9522–9602. Watcom 10.5 emits the adjacent
+`initialize_color_lookup_` and `getclosestcol_` bodies in one 968-byte
+object. Its 42 data fixups include a store through `_colscan - 4`. The
+index increments before this store. The first write reaches `colscan[0]`
+and the preceding dword stays intact. The two memory clears retain the
+alignment tests and string stores of `clearbufbyte`. C computes the
+counts, color distances, bucket chains and neighbor order. Watcom 10.0a
+emitted 1,008 bytes in the same trial, so both builds use 10.5 for this
+unit.
+
+[Fate's brightness path](../src/engine/setbrightness.c) writes the VGA DAC
+directly. The later `ENGINE.C` routine beginning at line 9666 calls
+`VBE_setPalette` and cannot supply this implementation. The 318-byte
+historical body and the port trace establish the mode 7 shade table and
+the order of the red and blue ramps. Both compilers match this body and
+its 12 data fixups. Only six `OUT DX,AL` instructions remain inline.
+The register contract follows `koutp`. These one-byte instructions do
+not meet the six-byte minimum of the historical helper audit.
+
+| Historical public | CODE offset | Bytes | Data fixups | Unbound SHA-256 |
+| --- | ---: | ---: | ---: | --- |
+| `initfastcolorlookup_` | 0x15d78 | 490 | 23 | `c224f794190da054a61cff58b4eb6a6fe8bd43afd1e8842130593c6c1a20592c` |
+| `setbrightness_` | 0x163e4 | 318 | 12 | `c9e379abfd99b8e6f0769e07ebc6373eb1b77579d2aa5c6240a21f6721d788f2` |
+
+The [search digest below](#neighbor-heights-palettes-and-view-dimensions)
+still applies after consolidation. Compared with `ENGINE.OBJ`, the three
+bodies differ before linking only at five relative operands leading to
+shared returns. The historical object encodes those jumps locally. The
+restored units use named external symbols. All 54 data sites retain
+their original widths and positions. The separate image checks verify
+their final bindings and LE coverage. The [paired test](../tools/check_palette_search.py)
+runs initialization before search and also exercises each search with
+independently constructed tables.
+
 ### Neighbor heights, palettes and view dimensions
 
 The [neighbor query](../src/engine/neighbor_height.c) uses `ENGINE.C`
@@ -204,7 +241,7 @@ lines 6656–6718. Explicit promotion of the short comparison operands gives
 the same signed tests with both compilers. Ties keep the first eligible
 wall. [Palette construction](../src/engine/makepalookup.c) uses lines
 9463–9505 through the tint loop. Its local frame is released before the
-shared register restore and `RET 8`. The [color search](../src/engine/getclosestcol.c)
+shared register restore and `RET 8`. The [color search](../src/engine/initialize_color_lookup.c)
 uses lines 9557–9602. Copying the winning index to the loop variable
 before testing it lets Watcom emit the conditional jump straight to the
 shared return. The 27 offsets in `colscan` begin four bytes after the

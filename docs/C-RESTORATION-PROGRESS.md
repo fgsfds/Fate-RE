@@ -3,6 +3,13 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+The [palette functions](BUILD-SOURCE-REFERENCES.md#palette-initialization-search-and-brightness)
+match 1,286 bytes in two complete C objects. The 478-byte search is
+unchanged and now shares an object with its initializer. C replaces 74
+inline bytes in initialization and 85 in brightness. The 70 remaining
+inline bytes are 64 for aligned memory clears and six for DAC writes.
+No former compiler instructions moved to assembly.
+
 The [three slope queries](BUILD-SOURCE-REFERENCES.md#slope-heights)
 match 823 bytes. C generates 606 instruction bytes and 217 remain inline,
 including the historical square root, fixed-point math and a three-byte
@@ -70,7 +77,7 @@ Both Watcom compilers reproduce them with the normal register profile.
 | --- | ---: | ---: | ---: | ---: |
 | [Neighbor height](../src/engine/neighbor_height.c) | 208 | 208 | 0 | 110 |
 | [Palette remapping](../src/engine/makepalookup.c) | 462 | 431 | 31 | 176 |
-| [Nearest color](../src/engine/getclosestcol.c) | 478 | 478 | 0 | 120 |
+| [Nearest color](../src/engine/initialize_color_lookup.c) | 478 | 478 | 0 | 120 |
 | [Viewport](../src/engine/setview.c) | 384 | 370 | 14 | 35 |
 | [Aspect and horizon](../src/engine/setview.c) | 247 | 199 | 48 | 26 |
 
@@ -908,12 +915,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 364,917 | 88.008% |
+| Compiler-generated instructions | 365,076 | 88.047% |
 | Compiler tables and alignment | 2,722 | 0.656% |
-| Inline assembly in C objects | 18,407 | 4.439% |
+| Inline assembly in C objects | 18,248 | 4.401% |
 | Standalone assembly, tables and alignment | 28,593 | 6.896% |
 | Unattributed code | 0 | 0.000% |
-| **Known assembly including inline assembly** | 47,000 | 11.335% |
+| **Known assembly including inline assembly** | 46,841 | 11.297% |
 
 The audit accounts for every CODE byte, including tables and alignment.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.
