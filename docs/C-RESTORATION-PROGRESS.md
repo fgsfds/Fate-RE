@@ -3,6 +3,22 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+The [weapon input section](../src/fate/player_weapon_tail.c) now covers
+all 441 bytes from 0x2c27a through 0x2c432 in one placement. This retains
+379 previously recovered bytes and replaces 62 assembly bytes. Watcom
+10.5 emits the memory increment and reread of the mode byte directly.
+The test-only return at the end of the compiler object is excluded.
+The enclosing player routine still supplies the frame and its cleanup.
+
+The [weapon fixture](../tools/check_player_weapon.py) runs 95 cases on
+the original section, the placed code and the isolated compiler output.
+The verifier checks 23 local branches, 40 LE sites and both inventory
+calls. The [save](../src/fate/run_save_game_menu.c) and
+[load](../src/fate/run_load_game_menu.c) menus now generate all 825 bytes
+without inline instructions. Their 15 scenarios include a valid file
+descriptor of zero and the final slot. The save menu passes the signed
+low word to preview rendering before it checks the full cursor value.
+
 Five complete Build functions now generate 1,686 of 1,779 bytes from C.
 Both Watcom compilers reproduce them with the normal register profile.
 
@@ -848,16 +864,16 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 364,096 | 87.810% |
+| Compiler-generated instructions | 364,222 | 87.841% |
 | Compiler tables and alignment | 2,722 | 0.656% |
-| Inline assembly in C objects | 18,651 | 4.498% |
-| Standalone assembly, tables and alignment | 28,655 | 6.911% |
+| Inline assembly in C objects | 18,587 | 4.483% |
+| Standalone assembly, tables and alignment | 28,593 | 6.896% |
 | Unattributed code | 515 | 0.124% |
-| **Known assembly including inline assembly** | 47,306 | 11.409% |
+| **Known assembly including inline assembly** | 47,180 | 11.379% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. If all unattributed bytes are assembly, the upper bound is
-11.533% of CODE.
+11.503% of CODE.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.
 
 Historical libraries supply the following subset of standalone

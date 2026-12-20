@@ -140,22 +140,25 @@ def main(exe,build):
         calls+=sum(relative for site,_,relative,_ in binder.MODEL['fixups'] if a<=site<b)
         refs={p:v for p,v in refs.items() if not at<=p<at+len(body)}
         refs.update({at+p:v+DS for p,v in fields.items()})
-    assert (total,data,calls)==(379,36,2) and mixed==owner
+    assert (total,data,calls)==(441,40,2) and mixed==owner
     assert refs==pointer_range(pointers,owner_start,owner_size) and len(refs)==305
     memory=image(ref)
     original=load(owner[ENTRY-owner_start:END-owner_start],pointer_range(pointers,ENTRY,END-ENTRY))
     placed=load(mixed[ENTRY-owner_start:END-owner_start],pointer_range(pointers,ENTRY,END-ENTRY))
     private,fields=bind_leaf_details(blob,'update_player_weapon_tail_',binder.DATA,address=PRIVATE,functions=binder.FUNCTIONS)
-    assert len(private)==481 and private[:2]==bytes.fromhex('31c0') and private[-1:]==b'\xc3'
+    assert len(private)==442 and private[:2]==bytes.fromhex('31c0') and private[-1:]==b'\xc3'
     assert sha256(ref[0x2944b+0x25600:0x2944b+0x25600+81]).hexdigest()=='72ed1dd14670fd9a1a1d0e98fca176a1e946ad6283f7e150d74d7b36c8c15db2'
     private=load(private,{at:v+DS for at,v in fields.items()})
-    for case in cases():
+    assert len(placed) == 441
+    scenarios = cases()
+    for case in scenarios:
         before=replay(memory,original,case);after=replay(memory,placed,case);proposal=replay(memory,private,case,True)
         assert before==after
         assert before['tables']==proposal['tables'] and before['calls']==proposal['calls']
 
     mutation_checks(memory,original)
-    print('PASS:379 C bytes,36 DATA,2 calls;95 original/placed/private ESI+24B suffix CALL triples;real inventory;callback-mutation cases ABI-stubbed;6 semantic mutations')
+    print(f'PASS: 441 C bytes, 40 LE sites, two calls, {len(scenarios)} original/placed/private '
+          'weapon cases, real and stubbed inventory, six semantic mutations')
 
 def mutation_checks(memory,original):
     from capstone import Cs,CS_ARCH_X86,CS_MODE_32

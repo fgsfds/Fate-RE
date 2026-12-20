@@ -79,7 +79,9 @@ def exercise(body, tail, fd, cached, old_slot, chosen_slot, accept):
             machine.mem_write(eax, pack('<I', PIXELS))
             events.append(('allocate',))
         elif address == RENDER:
-            assert eax == old_slot
+            # The preview receives only the signed lower word before the cursor is clamped.
+            signed_slot = (old_slot + 0x8000) % 0x10000 - 0x8000
+            assert eax == signed_slot & 0xffffffff
             assert dword(DATA['_save_preview_pixels']) == PIXELS
             assert machine.mem_read(DATA['_save_preview_lock'], 1)[0] == 255
             for index in range(10):
@@ -144,7 +146,10 @@ def expected(fd, cached, old_slot, chosen_slot, accept):
     events.extend([('report',)] if fd == -1 else [('seek',), ('read',)])
     if not cached:
         events.append(('allocate',))
-    events.extend([('render', old_slot), ('menu', old_slot if old_slot < 10 else 0)])
+    preview = old_slot & 0xffff
+    if preview >= 0x8000:
+        preview |= 0xffff0000
+    events.extend([('render', preview), ('menu', old_slot if old_slot < 10 else 0)])
     if chosen_slot is not None:
         events.append(('edit', chosen_slot))
         if accept:
@@ -162,7 +167,8 @@ def check(executable, obj):
     linked = image(executable)
     original, tail = linked[ENTRY:ENTRY + SIZE], linked[TAIL:TAIL + 6]
     cases = ((4, True, 3, None, False), (3, False, 10, None, False),
-             (7, False, 12, 4, True), (8, True, 1, 0, False), (-1, True, 0, None, False))
+             (7, False, 12, 4, True), (8, True, 1, 0, False), (-1, True, 0, None, False),
+             (0, False, 9, 9, True), (0, True, 0x1ffff, None, False))
     for args in cases:
         for body in (original, code):
             result = exercise(body, tail, *args)

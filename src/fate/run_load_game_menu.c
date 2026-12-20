@@ -18,8 +18,6 @@ extern long editing_save_slot;
 extern unsigned char save_preview_lock, save_slot_preview_enabled;
 extern void *save_preview_pixels;
 
-extern int open(const char *, int, ...);
-
 extern long lseek(int, long, int);
 #pragma aux lseek parm [eax] [edx] [ebx] modify exact [eax];
 extern int read(int, void *, unsigned);
@@ -39,8 +37,6 @@ extern void setviewtotile(short, long, long);
 extern void setviewback(void);
 #pragma aux setviewback modify exact [eax];
 
-extern int row_index_in_edx(int);
-#pragma aux row_index_in_edx = parm [edx] value [edx] modify exact [];
 extern int save_row_index(void);
 #pragma aux save_row_index = value [edx] modify exact [];
 extern SaveMenuRow *save_row_in_ebx(SaveMenuRow *);
@@ -67,17 +63,11 @@ extern long slot_in_ecx(long);
 #pragma aux slot_in_ecx = parm [ecx] value [ecx] modify exact [];
 extern int keep_slot_before_preview(long, int, long);
 #pragma aux keep_slot_before_preview = "" parm [edx] [eax] [ebx] value [eax] modify exact [];
-extern int load_result_in_eax(int);
-#pragma aux load_result_in_eax = parm [eax] value [eax] modify exact [];
 
-/* Keep the preview buffer and descriptor live around the variadic file open. */
+/* Only the file name and flags go on the stack for open. Watcom keeps
+   the preview buffer in ESI from here through sprintf and access. */
 extern int open_load_names(char *, const char *, int);
-#pragma aux open_load_names = "call open" "mov ecx,eax" "add esp,8" \
-    parm routine [esi] [] value [eax] modify exact [eax ecx esi];
-extern int load_handle_in_eax(void);
-#pragma aux load_handle_in_eax = value [eax] modify exact [];
-extern int load_handle_in_ecx(void);
-#pragma aux load_handle_in_ecx = value [ecx] modify exact [];
+#pragma aux open_load_names "open_" parm caller [esi] [] value [eax] modify exact [eax];
 extern char *load_filename_buffer(void);
 #pragma aux load_filename_buffer = value [esi] modify exact [];
 extern const char *title_in_ecx(const char *);
@@ -89,21 +79,9 @@ extern void stage_load_background(int);
 #pragma aux stage_load_background = "" parm [ebx] modify exact [eax];
 extern int staged_load_background(void);
 #pragma aux staged_load_background = "" value [ebx] modify exact [];
-extern void keep_load_order(int, int);
-#pragma aux keep_load_order = "" parm [ebx] [eax] modify exact [];
 
-/* The menu consumes its row-table argument from the stack. */
-extern int select_load_row(int tile, int slot, int count, MenuRecord **rows);
-#pragma aux select_load_row = \
-    "mov eax,[eax*4+save_slot_menu_rows]" "movsx ebx,bx" "mov dword ptr [eax+0bh],6000h" \
-    "mov eax,offset editing_save_slot" "call run_menu_loop" \
-    parm routine [ebx] [eax] [edx] [] value [eax] modify exact [eax ebx ecx edx];
 extern int preview_slot_in_eax(int);
 #pragma aux preview_slot_in_eax = "" parm [eax] value [eax] modify exact [];
-extern long preview_width_in_ebx(long);
-#pragma aux preview_width_in_ebx = "" parm [ebx] value [ebx] modify exact [];
-extern void keep_row_index_after_kind(int);
-#pragma aux keep_row_index_after_kind = "" parm [edx] modify exact [ebx];
 extern int run_load_game_menu(void);
 #pragma aux run_load_game_menu modify exact [eax];
 
@@ -112,15 +90,15 @@ int run_load_game_menu(void)
     SaveMenuRow *last, *row;
     char *name, *names_base;
     unsigned offset;
-    int slot, result;
+    int fd, slot, result;
     const char *title;
-    long width;
     unsigned char enabled, unlocked;
 
-    if (open_load_names(save_preview_filename, save_names_filename, 0x202) != -1) {
-        lseek(load_handle_in_eax(), 0, 0);
-        read(load_handle_in_ecx(), save_names, sizeof save_names);
-        close(load_handle_in_ecx());
+    fd = open_load_names(save_preview_filename, save_names_filename, 0x202);
+    if (fd != -1) {
+        lseek(fd, 0, 0);
+        read(fd, save_names, sizeof save_names);
+        close(fd);
     }
 
     row_value_in_edx(0);
@@ -134,8 +112,7 @@ int run_load_game_menu(void)
         save_row_in_ebx((SaveMenuRow *)save_slot_menu_rows[save_row_index()])->name = name;
         save_row_in_ebx((SaveMenuRow *)save_slot_menu_rows[save_row_index()])->enabled = 1;
         save_row_in_ebx((SaveMenuRow *)save_slot_menu_rows[save_row_index()])->kind = 6;
-        keep_row_index_after_kind(save_row_index());
-        row = save_row_in_ebx((SaveMenuRow *)save_slot_menu_rows[row_index_in_edx(save_row_index())]);
+        row = save_row_in_ebx((SaveMenuRow *)save_slot_menu_rows[save_row_index()]);
         row->current = 0;
         save_row_in_ebx((SaveMenuRow *)save_slot_menu_rows[save_row_index()])->maximum = 0;
         last = save_row_in_eax((SaveMenuRow *)save_slot_menu_rows[save_row_index()]);
@@ -153,9 +130,8 @@ int run_load_game_menu(void)
     if (slot >= 10)
         editing_save_slot = slot_in_ecx(0);
 
-    width = preview_width_in_ebx(320);
     slot = preview_slot_in_eax(editing_save_slot);
-    read_save_slot_preview(keep_slot_before_preview(200, slot, width));
+    read_save_slot_preview(keep_slot_before_preview(200, slot, 320));
     setviewtotile(0xffe, 200, 320);
     setviewback();
 
@@ -165,8 +141,12 @@ int run_load_game_menu(void)
     finish_load_preview(row);
     stage_load_background(0x83d);
     slot = preview_slot_in_eax(editing_save_slot);
-    keep_load_order(staged_load_background(), slot);
-    if (select_load_row(staged_load_background(), slot, 10, save_slot_menu_rows)) {
+    /* The preview maximum belongs to the row selected after setviewback.
+       Set it as part of the cursor argument so Watcom stages the table first. */
+    if (run_menu_loop(
+            (((SaveMenuRow *)save_slot_menu_rows[slot])->maximum = 0x6000,
+             (unsigned *)&editing_save_slot),
+            10, (short)staged_load_background(), title, save_slot_menu_rows)) {
         slot = slot_in_ebx(editing_save_slot);
         sprintf(load_filename_buffer(), save_preview_format, slot);
         result = slot;
@@ -178,7 +158,6 @@ int run_load_game_menu(void)
 
     unlocked = lock_in_cl(1);
     enabled = preview_flag_in_dh(0);
-    result = load_result_in_eax(result);
     save_slot_preview_enabled = enabled;
     save_preview_lock = unlocked;
     return result;

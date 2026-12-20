@@ -18,6 +18,7 @@ extern unsigned char save_preview_lock;
 extern void *save_preview_pixels;
 
 extern int open(const char *, int, ...);
+#pragma aux open parm caller [] modify exact [eax];
 extern long lseek(int, long, int);
 #pragma aux lseek parm [eax] [edx] [ebx] modify exact [eax];
 extern int read(int, void *, unsigned);
@@ -37,17 +38,6 @@ extern int edit_save_slot_name(int, const char *);
 extern void write_save_slot_preview(int);
 #pragma aux write_save_slot_preview parm [eax] modify exact [eax];
 
-/* Watcom pushes the three open arguments. The wrapper copies the result before cleaning up. */
-extern int open_save_name_file(int, const char *, int, int);
-#pragma aux open_save_name_file = "call open" "mov esi,eax" "add esp,12" "mov edi,eax" \
-    parm routine [ecx] [] value [eax] modify exact [eax ecx esi edi];
-extern int read_file_in_esi(void);
-#pragma aux read_file_in_esi = value [esi] modify exact [];
-extern int write_file_in_edi(void);
-#pragma aux write_file_in_edi = value [edi] modify exact [];
-extern int file_in_eax(void);
-#pragma aux file_in_eax = value [eax] modify exact [];
-
 extern int save_row_index(void);
 #pragma aux save_row_index = value [edx] modify exact [];
 extern SaveMenuRow *save_row_in_ebx(SaveMenuRow *);
@@ -63,13 +53,10 @@ extern void stage_save_tile(int);
 #pragma aux stage_save_tile = "" parm [esi] modify exact [];
 extern int staged_save_tile(void);
 #pragma aux staged_save_tile = "" value [esi] modify exact [];
-extern int poll_save_menu(int tile, int count, const char *title, MenuRecord **rows);
-#pragma aux poll_save_menu = \
-    "movsx esi,si" "mov eax,offset editing_save_slot" "mov ebx,esi" \
-    "call run_menu_loop" \
-    parm routine [esi] [edx] [ecx] [] value [eax] modify exact [eax ebx ecx edx esi];
-extern long save_slot_index_in_esi(long);
-#pragma aux save_slot_index_in_esi = parm [esi] value [esi] modify exact [];
+extern short retain_tile(int, const char *, int);
+#pragma aux retain_tile = "" parm [esi] [ecx] [edx] value [si] modify exact [];
+extern const char *menu_caption(const char *);
+#pragma aux menu_caption = "" parm [ecx] value [ecx] modify exact [];
 extern char *save_name_in_esi(char *);
 #pragma aux save_name_in_esi = parm [esi] value [esi] modify exact [];
 extern unsigned name_offset_in_ebx(unsigned);
@@ -79,10 +66,6 @@ extern void keep_name_offset(unsigned);
 #pragma aux keep_name_offset = "" parm [ebx] modify exact [esi];
 extern void row_value_in_edx(int);
 #pragma aux row_value_in_edx = "" parm [edx] modify exact [];
-extern void menu_value_in_ecx(int);
-#pragma aux menu_value_in_ecx = "" parm [ecx] modify exact [];
-extern int save_menu_background(void);
-#pragma aux save_menu_background = value [esi] modify exact [];
 extern unsigned char unlock_in_dl(unsigned char);
 #pragma aux unlock_in_dl = parm [dl] value [dl] modify exact [];
 extern int finish_save_game_menu(int);
@@ -96,11 +79,15 @@ int run_save_game_menu(void)
     SaveMenuRow *last;
     char *name, *names_base;
     unsigned offset;
-    int selected;
+    short tile;
+    int fd, writer, running;
 
-    if (open_save_name_file(1, save_names_filename, 0x222, 0x180) != -1) {
-        lseek(file_in_eax(), 0, 0);
-        read(read_file_in_esi(), save_names, sizeof save_names);
+    running = 1;
+    fd = open(save_names_filename, 0x222, 0x180);
+    writer = fd; /* Keep a copy across preview rendering and editing. */
+    if (fd != -1) {
+        lseek(fd, 0, 0);
+        read(fd, save_names, sizeof save_names);
     } else {
         report_game_error(save_names_open_error);
     }
@@ -129,21 +116,24 @@ int run_save_game_menu(void)
 
     render_save_slot_preview((short)editing_save_slot);
     if (editing_save_slot >= 10)
-        editing_save_slot = save_slot_index_in_esi(0);
-    while (menu_running()) {
+        editing_save_slot = 0;
+    while (running) {
         stage_save_tile(0x83d);
-        selected = poll_save_menu(staged_save_tile(), 10, save_menu_title, save_slot_menu_rows);
-        menu_value_in_ecx(selected);
-        if (!selected)
+        /* Save the signed background tile for the name editor. */
+        running = run_menu_loop(
+            (unsigned *)&editing_save_slot, 10,
+            (tile = retain_tile(staged_save_tile(), save_menu_title, 10)),
+            menu_caption(save_menu_title), save_slot_menu_rows);
+        if (!running)
             continue;
-        if (edit_save_slot_name(save_menu_background(), save_menu_title)) {
-            lseek(write_file_in_edi(), 0, 0);
-            write(write_file_in_edi(), save_names, sizeof save_names);
+        if (edit_save_slot_name(tile, save_menu_title)) {
+            lseek(writer, 0, 0);
+            write(writer, save_names, sizeof save_names);
             write_save_slot_preview(editing_save_slot);
         }
-        menu_value_in_ecx(0);
+        running = 0;
     }
-    close(write_file_in_edi());
+    close(writer);
     save_preview_lock = unlock_in_dl(1);
     return finish_save_game_menu(menu_running());
 }

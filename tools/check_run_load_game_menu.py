@@ -171,7 +171,8 @@ def check(executable, obj):
     code, _ = bind_leaf_details(obj, name, DATA, address=ENTRY, functions=FUNCTIONS)
     original = image(executable)[ENTRY:ENTRY + SIZE]
     cases = ((4, True, 3, None, -1), (3, False, 10, None, -1), (7, False, 12, 4, 0),
-             (8, True, 1, 0, -1), (-1, True, 0, None, -1), (-1, False, 8, 9, 2))
+             (8, True, 1, 0, -1), (-1, True, 0, None, -1), (-1, False, 8, 9, 2),
+             (0, False, 9, 9, 0), (0, True, 10, 0, -1))
     for args in cases:
         for body in (original, code):
             result = exercise(body, *args)
