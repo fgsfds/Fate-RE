@@ -299,7 +299,7 @@ engine/reverse_span_setup revspan
 engine/translucency_mode transmod /4r /s /os /bt=dos
 fate/menu_entries menuinit
 fate/advance_menu_animation menuanim
-fate/update_level_effects crushupd /3r /s /or /bt=dos
+fate/update_level_effects crushupd
 fate/select_vesa_draw_page vesapage
 fate/cache_menu_tiles ctile
 fate/draw_weapon_overlay weapover

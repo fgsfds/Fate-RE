@@ -169,6 +169,28 @@ The [fixture](../tools/check_wall_columns.py) checks the port writes,
 clip bounds, texture column selection, lighting, timer and lane order for
 both packed and planar displays.
 
+### Horizontal spans and translucent walls
+
+The [horizontal span](../src/engine/hline.c) follows the early linear
+and planar paths in `ENGINE.C` lines 3431–3506. After calculating texture
+coordinates it reuses the distance variable for the stopping column.
+The three returns share the 40-byte cleanup at 0x4551f. The
+[translucent wall scan](../src/engine/transmaskwallscan.c) follows lines
+2964–3010. It keeps the tile-cache update in C except for the store of
+199. The unsigned byte comparison matters to Watcom 10.0a. The view
+offset uses its low byte for plane selection. One shared exit goes
+through 0x50347 after discarding the saved columns.
+
+Both versions match the historical object outside the new relative
+operands for the shared exits. All original fixup sites, symbols, frames
+and displacements agree. The historical CODE spans are comparison data
+only.
+
+| Public | CODE offset | Bytes | Original fixups | Unbound SHA-256 |
+| --- | ---: | ---: | ---: | --- |
+| `hline_` | 0x6fe9 | 565 | 43 | `00db5faf3e00d09bff1c68bba30954de034c52ff9437987ed6cc746272fa22df` |
+| `transmaskwallscan_` | 0x65c7 | 440 | 29 | `52e4a0921000072444f03962a8c6ea413fb3cbba2dca02e2447b61d8d1d64593` |
+
 ### Room renderer
 
 [Room setup and drawing](../src/engine/drawrooms.c) adapts `drawrooms`

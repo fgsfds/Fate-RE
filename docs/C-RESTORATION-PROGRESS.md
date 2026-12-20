@@ -3,6 +3,23 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+Three complete functions now generate 439 more bytes from C in both
+builds. Both Watcom compilers match the same source with `/4r /s /or /bt=dos`.
+
+| Function | Bytes | Generated instructions | Remaining inline | Recovered from inline |
+| --- | ---: | ---: | ---: | ---: |
+| [Crusher update](../src/fate/update_level_effects.c) | 487 | 478 | 9 | 38 |
+| [Horizontal spans](../src/engine/hline.c) | 565 | 498 | 67 | 199 |
+| [Translucent walls](../src/engine/transmaskwallscan.c) | 440 | 427 | 13 | 202 |
+
+The crusher update uses typed bank, sector and entry records in two loops.
+A signed comparison preserves the shade limit. The first loop checks
+collisions and finishes sounds before the second loop restarts queued
+crushers. Only the six-byte absolute value and three-byte release of the
+saved bank argument remain inline. The [crusher checks](../tools/check_update_level_effects.py)
+exercise 14 cases including both signs at the shade threshold and both
+invalid bank boundaries.
+
 The [room renderer](../src/engine/drawrooms.c) compiles as a single
 1,088-byte function on both Watcom versions. It replaces 59 C fragments
 and 39 assembly ranges. The compiler generates 1,008 bytes and Build
@@ -812,16 +829,16 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 363,190 | 87.592% |
+| Compiler-generated instructions | 363,629 | 87.698% |
 | Compiler tables and alignment | 2,722 | 0.656% |
-| Inline assembly in C objects | 19,557 | 4.717% |
+| Inline assembly in C objects | 19,118 | 4.611% |
 | Standalone assembly, tables and alignment | 28,655 | 6.911% |
 | Unattributed code | 515 | 0.124% |
-| **Known assembly including inline assembly** | 48,212 | 11.627% |
+| **Known assembly including inline assembly** | 47,773 | 11.522% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. If all unattributed bytes are assembly, the upper bound is
-11.752% of CODE.
+11.646% of CODE.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.
 
 Historical libraries supply the following subset of standalone

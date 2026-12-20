@@ -140,15 +140,22 @@ def check(executable, obj):
          {6: -1}, ([(700, 0, 0, 0, 0, 0, 0)], [('goal', 6), ('sound', 0, 0)])),
         ([(7, 500, dict(moving, direction=1, last_shade_z=505, shade=3))],
          {7: 0}, ([(500, 505, 3, 1, 1, 0, 3)], [('goal', 7)])),
+        ([(8, 500, dict(moving, direction=1, last_shade_z=484, shade=-2))],
+         {8: 0}, ([(500, 500, -1, 1, 1, 0, -1)], [('goal', 8)])),
+        ([(9, 500, dict(moving, direction=1, last_shade_z=516, shade=4, darkest=-5))],
+         {9: 0}, ([(500, 500, 3, 1, 1, 0, 3)], [('goal', 9)])),
+        ([(10, 300, dict(restart=1))],
+         {}, ([(0, 0, 0, 0, 0, 0, 0)], [('activate', BANK_INDEX, 10)])),
     )
     for body in (original, relocated):
         for entries, goals, expected in cases:
             actual = exercise(mapped, body, entries, goals)
             assert actual == expected, (actual, expected)
         exercise(mapped, body, [], {}, index=-1, error='_crusher_update_bad_bank')
+        exercise(mapped, body, [], {}, index=25, error='_crusher_update_bad_bank')
         exercise(mapped, body, [], {}, enabled=0, error='_crusher_update_disabled')
         exercise(mapped, body, [(16, 500, {})], {}, error='_crusher_update_bad_sector')
-    print(f'PASS: {size} exact bytes, {len(refs)} LE relocations, 10 crusher scenarios for original and C')
+    print(f'PASS: {size} exact bytes, {len(refs)} LE relocations, {len(cases) + 4} crusher scenarios for original and C')
 
 
 if __name__ == '__main__':

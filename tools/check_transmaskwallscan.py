@@ -25,6 +25,8 @@ CASES = (
     ('short planar span', True, 1, 2, 1, (), (16, 32), False, 0),
     ('all four planar groups', True, 0, 11, 2, (), (16, 32), False, 255),
     ('planar clip skipping', True, 0, 11, 0, (0, 1, 3, 4, 5), (16, 32), True, 42),
+    ('wide offset wraps at byte boundary', True, 3, 8, 261, (), (16, 32), False, 200),
+    ('negative offset and warm tile', True, 1, 5, -3, (), (16, 32), False, 198),
     ('zero tile width', False, 1, 5, 0, (), (0, 32), True, 0),
     ('negative tile height', True, 1, 5, 0, (), (16, -1), True, 200),
 )
@@ -146,6 +148,7 @@ def check(exe, obj):
                 run_case(body, original, *case)
             except AssertionError as error:
                 raise AssertionError(f'{label}: {name}: {error}') from error
+    assert len(references) == 20
     return len(references)
 
 

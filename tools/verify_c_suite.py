@@ -193,8 +193,6 @@ OBJECT_NAMES['grouscan_select_tile_'] = 'grouentr'
 OBJECT_NAMES['grouscan_require_tile_'] = 'grouentr'
 OBJECT_NAMES['grouscan_touch_tile_'] = 'grouentr'
 OBJECT_NAMES['hline_'] = 'hline'
-OBJECT_NAMES['hline_planar_'] = 'hline'
-OBJECT_NAMES['hline_next_plane_'] = 'hline'
 OBJECT_NAMES['clearview_'] = 'viewfill'
 PAN_ENTRIES = (
     'update_sector_panning_',
@@ -6609,7 +6607,7 @@ GROUPS = {
         'grouscan_touch_tile_',
     )),
     'envcopy': (185, ENV_COPY_ENTRIES),
-    'hline': (565, ('hline_', 'hline_planar_', 'hline_next_plane_')),
+    'hline': (565, ('hline_',)),
     'viewfill': (751, ('clearview_',)),
     'prepwall': (919, ('prepwall_',)),
     'rooms': (1088, ('drawrooms_',)),

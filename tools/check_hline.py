@@ -16,10 +16,6 @@ from le_fixups import read_le_fixups
 from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES, bind_leaf_details, verify_leaf_relocations
 
 ENTRY, SIZE = 0x4A7F3, 565
-SPANS = (
-    ('hline_', ENTRY, 273), ('hline_planar_', 0x4A904, 178),
-    ('hline_next_plane_', 0x4A9B6, 114),
-)
 RESTORE, POP_REGISTERS = 0x4551F, 0x50347
 SHADE, SETUP, DRAW = 0x5FED7, 0x74110, 0x74150
 FRAME, PLANAR, ASPECT = 0x350000, 0x360000, 0x370000
@@ -56,6 +52,8 @@ CASES = (
     Case('one VGA plane', 6, 6, 1, 768, True),
     Case('two VGA planes with wrap', 5, 6, 2, -560, True),
     Case('three VGA planes', 12, 14, 0, 768, True),
+    Case('exactly one four-plane group', 5, 8, 1, 768, True),
+    Case('partial second four-plane group', 7, 11, 2, 0, True),
     Case('all VGA planes', 1, 31, 3, -560, True),
 )
 
@@ -169,19 +167,14 @@ def run_case(code, original, case):
 
 def check(exe, obj):
     original = image(exe)
-    restored = bytearray()
-    relocations = 0
-    pointers = read_le_fixups(exe)['pointers']
+    raw = ENTRY + 0x25600
+    code, references = bind_leaf_details(obj, 'hline_', DATA_OFFSETS, address=ENTRY,
+                                         functions=FUNCTION_ADDRESSES)
+    assert len(code) == SIZE and code == exe[raw:raw + SIZE], 'hline: machine code mismatch'
+    verify_leaf_relocations(code, references, read_le_fixups(exe)['pointers'], ENTRY)
+    assert len(references) == 38
     loaded = {name: offset + DS for name, offset in DATA_OFFSETS.items()}
-    for symbol, entry, length in SPANS:
-        raw = entry + 0x25600
-        code, references = bind_leaf_details(obj, symbol, DATA_OFFSETS, address=entry,
-                                             functions=FUNCTION_ADDRESSES)
-        assert len(code) == length and code == exe[raw:raw + length], f'{symbol}: machine code mismatch'
-        verify_leaf_relocations(code, references, pointers, entry)
-        relocations += len(references)
-        code, _ = bind_leaf_details(obj, symbol, loaded, address=entry, functions=FUNCTION_ADDRESSES)
-        restored.extend(code)
+    restored, _ = bind_leaf_details(obj, 'hline_', loaded, address=ENTRY, functions=FUNCTION_ADDRESSES)
     assert len(restored) == SIZE
 
     for label, code in (('original', original[ENTRY:ENTRY + SIZE]), ('restored', bytes(restored))):
@@ -190,7 +183,7 @@ def check(exe, obj):
                 run_case(code, original, case)
             except AssertionError as error:
                 raise AssertionError(f'{label}: {case.name}: {error}') from error
-    return relocations
+    return len(references)
 
 
 def main():

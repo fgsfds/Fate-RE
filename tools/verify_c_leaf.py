@@ -721,8 +721,6 @@ FUNCTION_ADDRESSES.update({
     'florscan_': 0x47f0c,
     'hline_': 0x4a7f3,
     'sethlinesizes_': 0x73ff0,
-    'hline_planar_': 0x4a904,
-    'hline_next_plane_': 0x4a9b6,
     'hlineasm4_': 0x74150,
     'setuphlineasm4_': 0x74110,
     'clearview_': 0x5cd99,
@@ -777,9 +775,7 @@ LEAVES['grouscan_select_tile_'] = (0x848c3, 36)
 LEAVES['grouscan_require_tile_'] = (0x848e7, 55)
 LEAVES['grouscan_touch_tile_'] = (0x8491e, 51)
 LEAVES['florscan_'] = (0x6d50c, 1658)
-LEAVES['hline_'] = (0x6fdf3, 273)
-LEAVES['hline_planar_'] = (0x6ff04, 178)
-LEAVES['hline_next_plane_'] = (0x6ffb6, 114)
+LEAVES['hline_'] = (0x6fdf3, 565)
 LEAVES['clearview_'] = (0x82399, 751)
 LEAVES['prepwall_'] = (0x6cb1e, 919)
 LEAVES['transmaskwallscan_'] = (0x6f3d1, 440)
@@ -2814,7 +2810,7 @@ FUNCTION_ADDRESSES.update({
     'transmaskvline2_': 0x4abc5,
     'setuptvlineasm2_': 0x74d20,
     'tvlineasm2_': 0x74d50,
-    'translucent_wall_cleanup_': 0x49f26,
+    'setuptvlineasm_': 0x74310,
     'tile_copy_done_': 0x4cc81,
     'tile_copy_column_test_': 0x4cc74,
     'tile_copy_row_test_': 0x4cc53,
