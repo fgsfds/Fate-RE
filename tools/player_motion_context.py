@@ -9,7 +9,7 @@ import context_switch_tables as switch_tables
 PHASE_BOUNDS=(0x2b49f,0x2b659)
 
 
-def verify_context(blob,MODEL,SECTIONS,*,owner_bounds=PHASE_BOUNDS,terminal_jumps=(),return_cleanups=()):
+def verify_context(blob,MODEL,SECTIONS,*,owner_bounds=PHASE_BOUNDS,terminal_jumps=(),return_cleanups=(),phase_frame=None):
     if "shared_private_return" in MODEL:
         raise ValueError("Shared private exits require wrapper-owned authorization")
     SIZE=MODEL["size"];DATA,FUNCTIONS=MODEL["data"],MODEL["functions"]
@@ -141,9 +141,24 @@ def verify_context(blob,MODEL,SECTIONS,*,owner_bounds=PHASE_BOUNDS,terminal_jump
                 raise ValueError('Player motion ambiguous source ownership')
             reuse_observed.add(tuple(sorted((one[0],two[0]))))
     if reuse_observed!=expected:raise ValueError('Player motion source reuse inventory differs')
+    # A complete phase can branch to the first private epilogue instruction.
+    # In the enclosing routine this is the next phase, with the frame intact.
+    # Only the wrapper may authorize that endpoint and both omitted sequences.
+    permitted=owner_boundaries-{OWNER_BOUNDS[1]}
+    if phase_frame is not None:
+        prologue,epilogue=phase_frame
+        start,end=len(prologue),SIZE-len(epilogue)
+        if (not prologue or not epilogue or functions!=[(0,SIZE)]
+                or not raw.startswith(prologue) or not raw.endswith(epilogue)
+                or len(SECTIONS)!=1 or SECTIONS[0][1:]!=(start,end,OWNER_BOUNDS[0])
+                or end-start!=OWNER_BOUNDS[1]-OWNER_BOUNDS[0]
+                or not fields.issubset(sources)
+                or MODEL['continuations']!={str(end):OWNER_BOUNDS[1]}):
+            raise ValueError('Player motion complete phase frame or endpoint differs')
+        permitted=owner_boundaries
     anchors={int(k):v for k,v in MODEL['continuations'].items()}
     if (set(anchors)&set(mapped) or set(anchors.values())&destinations
-            or any(k not in decoded or v not in owner_boundaries-{OWNER_BOUNDS[1]} for k,v in anchors.items())):
+            or any(k not in decoded or v not in permitted for k,v in anchors.items())):
         raise ValueError('Player motion retained continuation ownership differs')
     branches=[];used=set();selected_switches=set()
     for i in chosen:

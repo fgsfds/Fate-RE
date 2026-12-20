@@ -1,5 +1,7 @@
-/* Isolated activation continuation. The incoming event word is supplied by
-   the enclosing frame and may have any initialized 32-bit representation. */
+/* Player motion, between use and weapon handling. Only the body shares
+   the owner's stack. In the callable check, eight bytes of point locals
+   and the return address precede the 16-byte suffix. The inherited event
+   at ESP+20 may have any initialized 32-bit representation. */
 typedef union {
     unsigned long full;
     short word;
@@ -31,7 +33,7 @@ typedef struct {
 #pragma pack(pop)
 
 typedef struct {
-    unsigned long prior_offset_or_pointer;
+    unsigned long prior_slots[2];
     long event_word;
     unsigned long input_home;
 } ActivationFrameSuffix;
@@ -43,7 +45,7 @@ typedef struct {
 typedef char activation_sector_size[sizeof(ActivationSector)==40 ? 1 : -1];
 typedef char activation_wall_size[sizeof(ActivationWall)==32 ? 1 : -1];
 typedef char activation_sprite_size[sizeof(ActivationSprite)==44 ? 1 : -1];
-typedef char activation_suffix_size[sizeof(ActivationFrameSuffix)==12 ? 1 : -1];
+typedef char activation_suffix_size[sizeof(ActivationFrameSuffix)==16 ? 1 : -1];
 typedef char activation_point_size[sizeof(ActivationPoint)==8 ? 1 : -1];
 
 extern volatile short activation_latch[16];
@@ -53,6 +55,13 @@ extern volatile ActivationWall activation_walls[8192];
 extern volatile ActivationSprite activation_sprites[4096];
 extern const char activation_sound[];
 
+/* ESI still holds the player at the weapon handoff. The wall
+   midpoint path leaves the linked x coordinate in EBP. Expose the live
+   register on every exit instead of saving it in the private frame. */
+extern long activation_ebp(void);
+#pragma aux activation_ebp = "" value [ebp] modify exact [];
+extern void keep_player(long);
+#pragma aux keep_player = "" parm [esi] modify exact [];
 extern unsigned long eax(unsigned long);
 #pragma aux eax = "" parm [eax] value [eax] modify exact [];
 extern unsigned long ebx(unsigned long);
@@ -80,12 +89,13 @@ extern short di(short);
 
 extern void activate_sector(int);
 #pragma aux activate_sector parm [eax] modify exact [eax];
-extern void dispatch_hit_event(short);
-#pragma aux dispatch_hit_event parm [eax] modify exact [eax];
+/* Both aliases pass an already sign-extended short in EAX. */
+extern void dispatch_sprite_event(long);
+#pragma aux dispatch_sprite_event "dispatch_hit_event_" parm [eax] modify exact [eax];
 
 /* This entry invokes the same side-effecting dispatcher. It preserves the
    real ECX input all the way through the dispatcher's saved-register return. */
-extern long dispatch_keep_ecx(short, long);
+extern long dispatch_keep_ecx(long, long);
 #pragma aux dispatch_keep_ecx "dispatch_hit_event_" parm [eax] [ecx] value [ecx] modify exact [eax];
 
 extern unsigned long krand(void);
@@ -100,24 +110,24 @@ extern void play_positioned_sound(const char *, int, int, volatile long *, volat
 #define SPRITE_AT(at) (*(volatile ActivationSprite *)((volatile unsigned char *)&activation_sprites+(at)))
 #define SECTOR_HITAG(at) (*(volatile short *)((volatile unsigned char *)&activation_sectors+(at)*8+36))
 
-void update_player_activation(long raw_player, volatile ActivationFrameSuffix frame);
-#pragma aux update_player_activation parm caller [esi] [] modify exact [eax ebx ecx edx edi];
+long update_player_activation(long raw_player, volatile ActivationFrameSuffix frame);
+#pragma aux update_player_activation parm caller [esi] [] value [ebp] modify exact [eax ebx ecx edx edi];
 
-void update_player_activation(long raw_player, volatile ActivationFrameSuffix frame)
+long update_player_activation(long raw_player, volatile ActivationFrameSuffix frame)
 {
     long player, sector, wall, tag, carried_event, tile;
     long x, y, next_x, next_y;
     unsigned long offset, next_offset, sector_stride;
     WordHome latch, tags;
     short index;
-    volatile ActivationPoint point;
+    ActivationPoint point;
 
     player=(long)eax((short)raw_player);
     latch.word=ax(activation_latch[player]);
     latch.byte[0]=al(0);
     latch.byte[1]=ah(latch.byte[1]&4);
     if ((long)eax(latch.word)!=0)
-        return;
+        return activation_ebp();
 
     index=di(activation_near_sector);
     if (index>=0) {
@@ -138,7 +148,7 @@ void update_player_activation(long raw_player, volatile ActivationFrameSuffix fr
         tag=(long)edx(WALL_AT(offset).lotag);
         if (tag==2) {
             tag=(long)eax(WALL_AT(offset).hitag);
-            carried_event=dispatch_keep_ecx((short)tag,frame.event_word);
+            carried_event=dispatch_keep_ecx(tag,frame.event_word);
             if (carried_event==0x568) {
                 wall=(long)eax(activation_near_wall);
                 offset=eax((unsigned long)wall<<5);
@@ -154,35 +164,36 @@ void update_player_activation(long raw_player, volatile ActivationFrameSuffix fr
                point2 link are valid indices whenever used here. */
             wall=(long)edx(activation_near_wall);
             offset=edx((unsigned long)wall<<5);
-            next_offset=eax((long)WALL_AT(offset).point2);
-            x=(long)ecx(WALL_AT(offset).x);
-            next_offset=eax(next_offset<<5);
-            y=(long)edx(WALL_AT(offset).y);
-            next_x=WALL_AT(next_offset).x;
-            next_y=(long)ebx(WALL_AT(next_offset).y);
-            x=(long)ecx(ADD32(x,next_x));
-            y=(long)edx(ADD32(y,next_y));
-            x=(long)ecx(x>>1);
-            y=(long)edx(y>>1);
-            point.x=x;
-            point.y=y;
-            play_positioned_sound(activation_sound,(krand()&255UL)+3968,256,
-                                  &point.x,&point.y,0);
+            /* Watcom pushes the final zero first. Compute the midpoint
+               while forming the y argument. Wrap before each signed
+               shift, including for negative odd totals. */
+            play_positioned_sound(activation_sound,
+                (krand()&255UL)+3968,256,&point.x,
+                (next_offset=eax((long)WALL_AT(offset).point2),
+                 x=(long)ecx(WALL_AT(offset).x),
+                 next_offset=eax(next_offset<<5),
+                 y=(long)edx(WALL_AT(offset).y),
+                 next_x=WALL_AT(next_offset).x,
+                 next_y=(long)ebx(WALL_AT(next_offset).y),
+                 point.x=ADD32(x,next_x)>>1,
+                 point.y=ADD32(y,next_y)>>1,
+                 &point.y),0);
         }
     }
 
+    keep_player(raw_player);
     index=cx(activation_near_sprite);
     if (index<0)
-        return;
+        return activation_ebp();
     offset=eax(eax((long)index)*sizeof(ActivationSprite));
     tags.word=dx(SPRITE_AT(offset).lotag);
     tags.byte[1]=dh(0);
     if ((long)edx(tags.word)!=4)
-        return;
+        return activation_ebp();
 
     tags.word=ax(SPRITE_AT(offset).hitag);
     tags.byte[1]=ah(0);
-    dispatch_hit_event((short)eax(tags.word));
+    dispatch_sprite_event((long)eax(tags.word));
 
     /* The original writes the widened tile to the same inherited word. */
     offset=eax(eax((long)activation_near_sprite)*sizeof(ActivationSprite));
@@ -215,4 +226,5 @@ void update_player_activation(long raw_player, volatile ActivationFrameSuffix fr
     point.y=(long)eax(SPRITE_AT(offset).y);
     play_positioned_sound(activation_sound,(krand()&255UL)+3968,256,
                           &point.x,&point.y,0);
+    return activation_ebp();
 }

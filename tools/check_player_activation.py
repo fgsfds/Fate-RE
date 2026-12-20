@@ -81,7 +81,7 @@ def state(case):
                 w16(expected,'sprites',44*sprite+14,0x3ab)
                 expected['sprites'][44*sprite+38]=0;expected['sprites'][44*sprite+40]=0
             sprite=r16(expected,'near_sprite');sound(r32(expected,'sprites',44*sprite),r32(expected,'sprites',44*sprite+4))
-    initial=dict(eax=0x8a9b1035,ebx=0x9bac2461,ecx=0x7ab63957,edx=0xa5c90018,esi=0xa5510000|p,edi=0xdab10536,ebp=0x7fac1982,esp=FRAME,flags=0x8d7)
+    initial=dict(eax=0x8a9b1035,ebx=0x9bac2461,ecx=0x7ab63957,edx=0xa5c90018,esi=0xa5510000|p,edi=0xdab10536,ebp=case.get('ebp',0x7fac1982),esp=FRAME,flags=0x8d7)
     return initial,arrays,expected,frame,ef,calls
 def callbacks(case):
     def service(machine,pc,seen):
@@ -121,22 +121,29 @@ def replay(memory,code,case,private=False):
     for n,v in initial.items():uc.reg_write(REG[n],v)
     start,stop=ENTRY,END
     if private:
-        uc.mem_write(CALLER,b'\xe8'+pack('<i',PRIVATE-(CALLER+5))+b'\x83\xc4\x0c')
-        uc.reg_write(REG['esp'],FRAME+16);start,stop=CALLER,CALLER+8
+        uc.mem_write(CALLER,b'\xe8'+pack('<i',PRIVATE-(CALLER+5))+b'\x83\xc4\x10')
+        uc.reg_write(REG['esp'],FRAME+12);start,stop=CALLER,CALLER+8
     seen=[];service=callbacks(case)
-    def hook(machine,pc,size,data):service(machine,pc,seen)
+    handoff=[]
+    def hook(machine,pc,size,data):
+        if private and pc==PRIVATE+3+(END-ENTRY):
+            handoff.append({n:machine.reg_read(r) for n,r in REG.items()})
+        service(machine,pc,seen)
     uc.hook_add(UC_HOOK_CODE,hook);uc.emu_start(start,stop,count=1200)
     assert uc.reg_read(UC_X86_REG_EIP)==stop
     assert uc.reg_read(REG['esp'])==(FRAME+28 if private else FRAME),case
     assert seen==wanted,(case,seen,wanted)
     if private:
-        for n in ('esi','ebp'):assert uc.reg_read(REG[n])==initial[n],(case,n)
+        assert len(handoff)==1 and handoff[0]['esp']==FRAME,(case,'activation exit')
+        assert uc.reg_read(REG['esi'])==initial['esi'],(case,'player')
+        assert uc.reg_read(REG['ebp'])==handoff[0]['ebp'],(case,'live EBP')
         assert bytes(uc.mem_read(FRAME,8))==bytes(ef[:8]),(case,'coordinates')
-        assert bytes(uc.mem_read(FRAME+16,12))==bytes(ef[16:28]),(case,'formal frame suffix')
+        assert bytes(uc.mem_read(FRAME+8,4))==pack('<I',CALLER+5),(case,'return slot')
+        assert bytes(uc.mem_read(FRAME+12,16))==bytes(ef[12:28]),(case,'formal frame suffix')
         assert bytes(uc.mem_read(FRAME+28,48))==b'\x93'*48,(case,'caller guard')
     else:assert bytes(uc.mem_read(FRAME,76))==bytes(ef)+b'\x93'*48,(case,'frame')
     for n,v in expected.items():assert bytes(uc.mem_read(ADDR[n],len(v)))==bytes(v),(case,n)
-    return dict(registers={n:uc.reg_read(r) for n,r in REG.items()},calls=seen,frame=bytes(uc.mem_read(FRAME,28)).hex(),tables={n:sha256(bytes(uc.mem_read(ADDR[n],len(v)))).hexdigest() for n,v in arrays.items()})
+    return dict(registers=handoff[0] if private else {n:uc.reg_read(r) for n,r in REG.items()},calls=seen,frame=bytes(uc.mem_read(FRAME,28)).hex(),tables={n:sha256(bytes(uc.mem_read(ADDR[n],len(v)))).hexdigest() for n,v in arrays.items()})
 def cases():
     out=[]
     for event in (0,0x567,0x568,0xfeed0567,0xa55a0568,0xffffffff):
@@ -152,6 +159,10 @@ def cases():
         x,y,nx,ny=coordinates;out.append(dict(x=x,y=y,next_x=nx,next_y=ny))
     for more in (dict(activate_wall=5,activate_sprite=6),dict(dispatch_wall=5,dispatch_sprite=6),dict(tile=0x3aa,play_sprite=4),dict(dispatch_event=0x567,event=0x568),dict(dispatch_event=0x568,event=0x567),dict(near_wall=-1,tile=0x3aa,play_sprite=4)):
         out.append(more)
+    for ebp in (0,0xffffffff,0x80000000):
+        out.extend((dict(ebp=ebp,latch=0x400),dict(ebp=ebp,near_wall=-1,near_sprite=-1),
+                    dict(ebp=ebp,next_x=-314159,near_sprite=-1),
+                    dict(ebp=ebp,next_x=2147483647,sprite_lotag=5)))
     return out
 def main(exe,build):
     ref=exe.read_bytes();assert sha256(ref).hexdigest()==TARGET_SHA256
@@ -160,32 +171,38 @@ def main(exe,build):
     assert sha256(owner).hexdigest()=='32df287ca9e92ec51227e4cb259c6caa2310a96db97bd74e73d4de2c74e7429d'
     blob=(build/'pactiv.obj').read_bytes();binder.verify_context(blob)
     pointers=read_le_fixups(ref)['pointers'];refs=pointer_range(pointers,owner_start,owner_size)
-    mixed=bytearray(owner);claimed=set();total=data=calls=0
-    for module,unit in ((binder,'pactiv'),(midpoint,'pactfld'),(tiles,'pactile')):
-        obj=(build/(unit+'.obj')).read_bytes();module.verify_context(obj)
+    (symbol,a,b,address),=binder.SECTIONS
+    body,fields=binder.bind_section(blob,symbol,address,{})
+    assert (address,b-a,len(fields))==(ENTRY,END-ENTRY,33)
+    assert sum(f[2] for f in binder.MODEL['fixups'])==8
+    verify_leaf_relocations(body,fields,pointers,address,code_bindings={})
+    at=ENTRY-owner_start
+    mixed=bytearray(owner)
+    mixed[at:at+len(body)]=body
+    assert mixed==owner
+    refs={p:v for p,v in refs.items() if not at<=p<at+len(body)}
+    refs.update({at+p:v+DS for p,v in fields.items()})
+    # The former split sources are independent checks, with no placement.
+    for module,unit in ((midpoint,'pactfld'),(tiles,'pactile')):
+        obj=(build/(unit+'.obj')).read_bytes()
         for symbol,a,b,address in module.SECTIONS:
-            body,fields=module.bind_section(obj,symbol,address,{})
-            at=address-owner_start
-            assert not claimed.intersection(range(at,at+len(body)))
-            claimed.update(range(at,at+len(body)));assert body==owner[at:at+len(body)]
-            verify_leaf_relocations(body,fields,pointers,address,code_bindings={})
-            mixed[at:at+len(body)]=body;total+=len(body);data+=len(fields)
-            calls+=sum(relative for site,_,relative,_ in module.MODEL['fixups'] if a<=site<b)
-            refs={p:v for p,v in refs.items() if not at<=p<at+len(body)}
-            refs.update({at+p:v+DS for p,v in fields.items()})
-    assert (total,data,calls)==(501,33,8) and mixed==owner
+            control,old=module.bind_section(obj,symbol,address,{})
+            start=address-ENTRY
+            assert control==body[start:start+b-a]
+            assert old=={p-start:v for p,v in fields.items() if start<=p<start+b-a}
     assert refs==pointer_range(pointers,owner_start,owner_size) and len(refs)==305
     memory=image(ref)
     original=load(owner[ENTRY-owner_start:END-owner_start],pointer_range(pointers,ENTRY,END-ENTRY))
     placed=load(mixed[ENTRY-owner_start:END-owner_start],pointer_range(pointers,ENTRY,END-ENTRY))
     private,fields=bind_leaf_details(blob,'update_player_activation_',binder.DATA,address=PRIVATE,functions=binder.FUNCTIONS)
-    assert len(private)==557
-    assert private[:4]==bytes.fromhex('5683ec08')
-    assert private[-5:]==bytes.fromhex('83c4085ec3')
+    assert len(private)==544
+    assert private[:3]==bytes.fromhex('83ec08')
+    assert private[-4:]==bytes.fromhex('83c408c3')
     private=load(private,{at:v+DS for at,v in fields.items()})
     for case in cases():
         before=replay(memory,original,case);after=replay(memory,placed,case);proposal=replay(memory,private,case,True)
         assert before==after
+        assert before['registers']==proposal['registers'],case
         assert before['tables']==proposal['tables'] and before['calls']==proposal['calls']
     from capstone import Cs,CS_ARCH_X86,CS_MODE_32
     ops=list(Cs(CS_ARCH_X86,CS_MODE_32).disasm(original,ENTRY));variants=[]
@@ -209,11 +226,17 @@ def main(exe,build):
     ins=next(i for i in ops if i.mnemonic=='xor' and i.op_str=='dh, dh')
     bad=bytearray(original);bad[ins.address-ENTRY:ins.address-ENTRY+2]=b'\x90\x90'
     variants.append((bad,dict(sprite_lotag=0xab04)))
+    # A latched player must skip the entire phase, including sprite use.
+    latch=next(i for i in ops if i.mnemonic=='jne' and i.op_str==hex(END))
+    sprite=next(i for i in ops if i.mnemonic=='mov' and i.op_str.startswith('cx, word ptr ['))
+    bad=bytearray(original)
+    pack_into('<i',bad,latch.address-ENTRY+latch.size-4,sprite.address-latch.address-latch.size)
+    variants.append((bad,dict(latch=0x400)))
     for n,(bad,case) in enumerate(variants):
         try:replay(memory,bytes(bad),case)
         except AssertionError:pass
         else:raise AssertionError('Activation oracle accepted mutation '+str(n))
-    print('PASS:501 C bytes,33 DATA,8 calls;51 original/placed/private ESI+12B-suffix CALL triples;6 mutations;defined inherited event,wrapped coordinates,low-byte clears;RNG/RET8 sound execute;sector/dispatch/play_sound ABI stubs')
+    print('PASS:537 C bytes,33 DATA,8 calls;63 original/placed/private register handoffs,16B suffix;7 mutations;defined inherited event,wrapped coordinates,low-byte clears;RNG/RET8 sound execute;sector/dispatch/play_sound ABI stubs')
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)

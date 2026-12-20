@@ -7590,7 +7590,7 @@ OBJECT_NAMES.update({'pose_hit_clamp': 'ppose', 'pose_ceiling_clamp': 'ppose', '
 
 OBJECT_NAMES.update({'use_held_check': 'puse', 'use_held_status': 'puse', 'use_prior_wall_index': 'puse', 'use_prior_wall_tag': 'puse', 'use_held_mask_low': 'puse', 'use_held_mask_high': 'puse', 'use_held_button_test': 'puse', 'use_release_pictures': 'puse', 'use_button_low': 'puse', 'use_button_high': 'puse', 'use_button_test': 'puse', 'use_query_mode_range_distance': 'puse', 'use_query_index': 'puse', 'use_query_sprite_pointer': 'puse', 'use_query_z': 'puse', 'use_query_wall_pointer': 'puse', 'use_query_angle': 'puse', 'use_query_sector_pointer': 'puse', 'use_query_sector': 'puse', 'use_query_xy': 'puse', 'use_query_call_and_result': 'puse', 'use_sector_fallback_index': 'puse', 'use_sector_fallback_tags': 'puse', 'use_sector_fallback_select': 'puse', 'use_query_tag7_test': 'puse', 'use_overpic_idle_test': 'puse', 'use_overpic_player': 'puse', 'use_overpic_y_base': 'puse', 'use_overpic_player_offset': 'puse', 'use_overpic_sound_and_hold': 'puse', 'use_pic_idle_test': 'puse', 'use_pic_player': 'puse', 'use_pic_y_base': 'puse', 'use_pic_player_offset': 'puse', 'use_pic_sound_and_active_tile': 'puse', 'use_pic_hold': 'puse', 'use_heal_held_check': 'puse', 'use_heal_timer_subtract': 'puse', 'use_heal_timer_store': 'puse', 'use_heal_timer_test': 'puse', 'use_heal_timer_and_sound': 'puse', 'use_heal_status_delta': 'puse', 'use_heal_status_call': 'puse'})
 
-OBJECT_NAMES.update({'activation_latch_gate': 'pactiv', 'activation_sector': 'pactiv', 'activation_wall_index': 'pactiv', 'activation_wall_tag': 'pactiv', 'activation_wall_event': 'pactiv', 'activation_wall_frame_input': 'pactiv', 'activation_wall_dispatch': 'pactiv', 'activation_wall_first_reload': 'pactiv', 'activation_wall_frame_compare': 'pactiv', 'activation_wall_second_reload': 'pactiv', 'activation_midpoint_wall_index': 'pactiv', 'activation_midpoint_sound_type': 'pactiv', 'activation_midpoint_point2_and_start': 'pactiv', 'activation_midpoint_end_y': 'pactiv', 'activation_midpoint_y_pointer': 'pactiv', 'activation_midpoint_sum_half': 'pactiv', 'activation_midpoint_push_y': 'pactiv', 'activation_midpoint_rng': 'pactiv', 'activation_midpoint_volume': 'pactiv', 'activation_midpoint_pitch': 'pactiv', 'activation_midpoint_x_pointer': 'pactiv', 'activation_midpoint_sound_call': 'pactiv', 'activation_sprite_index': 'pactiv', 'activation_sprite_tag': 'pactiv', 'activation_sprite_event_arg': 'pactiv', 'activation_sprite_dispatch_and_tile': 'pactiv', 'activation_sprite_store_event': 'pactiv', 'activation_sprite_first_toggle': 'pactiv', 'activation_sprite_frame_compare_567': 'pactiv', 'activation_sprite_second_reload': 'pactiv', 'activation_sprite_frame_compare_3aa': 'pactiv', 'activation_sprite_sound_and_clear': 'pactiv'})
+OBJECT_NAMES['player_activation_phase'] = 'pactiv'
 
 OBJECT_NAMES['player_weapon_input'] = 'pweap'
 
@@ -7599,10 +7599,6 @@ OBJECT_NAMES['player_entry_return_']='pentry'
 OBJECT_NAMES.update({'entry_copy_raw_player': 'pentfld', 'entry_compute_input_index': 'pentfld', 'entry_double_player_slot': 'pentfld', 'entry_load_deferred_word': 'pentfld'})
 
 OBJECT_NAMES.update({'entry_read_packed_buttons': 'pentinp', 'entry_store_input_home': 'pentinp'})
-
-OBJECT_NAMES.update({'activation_midpoint_linked_x': 'pactfld', 'activation_midpoint_x_sum': 'pactfld', 'activation_midpoint_store_point': 'pactfld'})
-
-OBJECT_NAMES.update({'activation_wall_set_567': 'pactile', 'activation_wall_set_568': 'pactile', 'activation_sprite_set_568': 'pactile'})
 
 OBJECT_NAMES.update({'vertical_target_clock_ebp': 'pvtarg', 'vertical_target_deadline_cmp': 'pvtarg', 'vertical_target_z_ebp': 'pvtarg', 'vertical_target_z_cmp': 'pvtarg', 'vertical_target_add_96': 'pvtarg', 'vertical_target_z_delta': 'pvtarg'})
 

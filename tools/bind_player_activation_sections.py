@@ -1,4 +1,4 @@
-"""Checked compiler context for sector/wall/sprite activation and coordinate locals."""
+"""Complete activation body with two private coordinate locals and one shared exit."""
 from functools import lru_cache
 import json
 from pathlib import Path
@@ -11,7 +11,8 @@ DATA,FUNCTIONS=MODEL['data'],MODEL['functions']
 SECTIONS=tuple(tuple(row) for row in MODEL['sections'])
 @lru_cache(maxsize=8)
 def verify_context(blob):
-    return guard.verify_context(bytes(blob),MODEL,SECTIONS,owner_bounds=OWNER_BOUNDS)
+    return guard.verify_context(bytes(blob),MODEL,SECTIONS,owner_bounds=OWNER_BOUNDS,
+                                phase_frame=(bytes.fromhex('83 ec 08'),bytes.fromhex('83 c4 08 c3')))
 def bind_section(blob,symbol,address=None,code_bindings=None):
     return guard.bind_section(blob,symbol,address,code_bindings,model=MODEL,sections=SECTIONS,verify=verify_context)
 def verified_context_tables(blob,rows):

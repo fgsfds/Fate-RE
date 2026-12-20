@@ -3,6 +3,20 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+The [player activation phase](../src/fate/player_activation_motion.c)
+now occupies one 537-byte span between use and weapon handling. Watcom
+10.5 with `/3r /s /or /bt=dos` generates all 12 branches, including the
+eight formerly supplied by 36 assembly bytes. The body replaces 38 C
+placements and keeps all 33 data operands and eight calls. The midpoint
+and tile units remain independent test controls with no placement credit.
+
+This is still part of the larger movement function. The private entry
+reserves eight coordinate bytes and exposes the live EBP register on
+exit. Its three early exits go to the start of the private cleanup. In
+the owner they reach the next phase without touching ESP. The [activation
+fixture](../tools/check_player_activation.py) compares registers, flags
+and stack contents at that boundary in 63 cases.
+
 The [capture unit](BUILD-SOURCE-REFERENCES.md#planar-pixel-reader-and-pcx-capture)
 brings the planar reader and PCX encoder together in `scrncap.obj`.
 The reader gains 92 compiler bytes. Its five port writes and four video
@@ -927,12 +941,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 365,327 | 88.107% |
+| Compiler-generated instructions | 365,363 | 88.116% |
 | Compiler tables and alignment | 2,722 | 0.656% |
 | Inline assembly in C objects | 17,997 | 4.340% |
-| Standalone assembly, tables and alignment | 28,593 | 6.896% |
+| Standalone assembly, tables and alignment | 28,557 | 6.887% |
 | Unattributed code | 0 | 0.000% |
-| **Known assembly including inline assembly** | 46,590 | 11.236% |
+| **Known assembly including inline assembly** | 46,554 | 11.228% |
 
 The audit accounts for every CODE byte, including tables and alignment.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.
