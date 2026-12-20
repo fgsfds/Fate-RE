@@ -4677,7 +4677,9 @@ FUNCTION_ADDRESSES.update({'spritewallfront_': 0x45527, 'drawsprite_': 0x4d6ca, 
 
 LEAVES['screencapture_'] = (0x71968, 1319)
 FUNCTION_ADDRESSES['screencapture_'] = 0x4c368
-LEAF_CONTEXT_RECORD_SHA256['screencapture_'] = 'd960fc895b6013118f9e5172ef353ddfdeb9b65ba6c2d2240d36e9b089dd03c6'
+# One complete OMF object. Pin all 87 records for either public.
+LEAF_CONTEXT_RECORD_SHA256['readpixel16_'] = '5873e8f59233bbd0e66d0f206a35d6806e38ce38fe30a9816988f02c0cb3eae8'
+LEAF_CONTEXT_RECORD_SHA256['screencapture_'] = LEAF_CONTEXT_RECORD_SHA256['readpixel16_']
 DATA_OFFSETS['_pcx_header'] = 0x140d5
 DATA_OFFSETS.update({'_capture_buffer': 0x1dda60, '_capture_palette16': 0x14155})
 DATA_OFFSETS['_capture_sequence'] = 0x140d3

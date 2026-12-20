@@ -284,23 +284,80 @@ def check_controls(build, raw, refs):
         assert text_sha_matches((data.parent.parent / item['source']).read_bytes(), previous['source_sha256'])
 
 
+def check_plane_boundary(entry, code, restore):
+    """Check page-relative and split-screen addressing at every bit position."""
+    cpu = Uc(UC_ARCH_X86, UC_MODE_32)
+    cpu.mem_map(0, 0x480000)
+    cpu.mem_write(entry, code)
+    cpu.mem_write(PIXEL_RESTORE, restore)
+    cpu.mem_write(addr('pow2long'), pack('<8I', *(1 << i for i in range(8))))
+    page = 640 * 7
+    cpu.mem_write(addr('pageoffset'), pack('<I', page))
+    cpu.mem_write(STACK, pack('<I', STOP))
+    saved = {reg: 0xcafe0100 + i for i, reg in enumerate(SAVED + (UC_X86_REG_EDX,))}
+    ports, reads = [], []
+
+    def select(u, port, size, value, _):
+        ports.append((port, size, value))
+        if port == 0x3cf:
+            # Set every neighboring bit to the complement of the sampled one.
+            u.mem_write(aperture, bytes([bit if color & (1 << value) else 255 ^ bit]))
+
+    def sample(u, access, at, size, value, _):
+        reads.append((at, size, len(ports)))
+
+    cpu.hook_add(UC_HOOK_INSN, select, None, 1, 0, UC_X86_INS_OUT)
+    cpu.hook_add(UC_HOOK_MEM_READ, sample, begin=VGA, end=VGA + 0xffff)
+    split = 640 * 336
+    for mode, height, restart in ((480, 336, True), (480, 335, True),
+                                    (480, 337, False), (479, 336, False)):
+        cpu.mem_write(addr('qsetmode'), pack('<I', mode))
+        cpu.mem_write(addr('ydim16'), pack('<I', height))
+        for p in range(split - 8, split + 8):
+            aperture = VGA + ((p - split if restart and p >= split else p + page) // 8)
+            bit = 0x80 >> (p % 8)
+            for color in range(16):
+                ports.clear()
+                reads.clear()
+                for reg, value in saved.items():
+                    cpu.reg_write(reg, value)
+                cpu.reg_write(UC_X86_REG_EAX, p)
+                cpu.reg_write(UC_X86_REG_ESP, STACK)
+                cpu.emu_start(entry, STOP, count=128)
+                assert cpu.reg_read(UC_X86_REG_EIP) == STOP and cpu.reg_read(UC_X86_REG_ESP) == STACK + 4
+                assert all(cpu.reg_read(reg) == value for reg, value in saved.items())
+                assert cpu.reg_read(UC_X86_REG_EAX) == color
+                assert ports == [(0x3ce, 1, 4)] + [(0x3cf, 1, i) for i in range(4)]
+                assert reads == [(aperture, 1, i + 2) for i in range(4)]
+
+
 def check(exe, build):
     original = image(exe)
     blob = (build / 'scrncap.obj').read_bytes()
-    fields = parsed_leaf_object(blob)[4]
-    assert len(fields) == 82 and sum(f.relative for f in fields) == 13
+    segments, publics, _, _, fields = parsed_leaf_object(blob)
+    prefix = ENTRY - PIXEL
+    assert publics == ((1, 0, 'readpixel16_'), (1, prefix, NAME))
+    assert len(segments[1]['data']) == prefix + SIZE
+    assert len(fields) == 87 and sum(f.relative for f in fields) == 14
+    assert sum(f.offset < prefix for f in fields) == 5
+    assert [f.offset for f in fields if f.relative and f.offset < prefix] == [0xd1]
     loaded = {name: DS + value for name, value in DATA_OFFSETS.items()}
 
     def bind(obj, address=ENTRY, data=DATA_OFFSETS):
-        return bind_leaf_details(obj, NAME, data, address=address, functions=FUNCTION_ADDRESSES)
+        functions = FUNCTION_ADDRESSES | {'readpixel16_': address - prefix}
+        return bind_leaf_details(obj, NAME, data, address=address, functions=functions)
 
     raw, refs = bind(blob)
     assert raw == exe[0x71968:0x71968 + SIZE] and len(refs) == 69
-    verify_leaf_relocations(raw, refs, read_le_fixups(exe)['pointers'], ENTRY)
+    pointers = read_le_fixups(exe)['pointers']
+    verify_leaf_relocations(raw, refs, pointers, ENTRY)
+    reader, sites = bind_leaf_details(blob, 'readpixel16_', DATA_OFFSETS, address=PIXEL,
+                                      functions=FUNCTION_ADDRESSES)
+    assert reader == exe[0x71893:0x71968] and len(sites) == 4
+    verify_leaf_relocations(reader, sites, pointers, PIXEL)
     check_controls(build, raw, refs)
     helpers = {}
     for obj, name, entry, size in (
-            ('readpix', 'readpixel16_', PIXEL, 213),
             ('transcol', 'transmaskvline_', PIXEL_RESTORE, 6),
             ('ceilspr', 'ceilspritescan_', RESTORE, 6)):
         start = LEAVES[name][0] - 0x25600
@@ -312,8 +369,8 @@ def check(exe, build):
 
     for damaged, found in (
             (mutate_public_byte(blob, NAME, 0x21c), True),
-            rewrite_fixup(blob, lambda f: f.offset == 0x523, lambda f: replace(f, relative=False)),
-            rewrite_fixup(blob, lambda f: f.offset == 0x11, lambda f: replace(f, displacement=4))):
+            rewrite_fixup(blob, lambda f: f.offset == prefix + 0x523, lambda f: replace(f, relative=False)),
+            rewrite_fixup(blob, lambda f: f.offset == prefix + 0x11, lambda f: replace(f, displacement=4))):
         assert found
         try:
             changed, _ = bind(damaged)
@@ -322,21 +379,24 @@ def check(exe, build):
         else:
             assert changed != raw
 
-    runs = [(ENTRY, bytes(original[ENTRY:ENTRY + SIZE]))]
+    runs = [(ENTRY, bytes(original[ENTRY:ENTRY + SIZE]), bytes(original[PIXEL:ENTRY]))]
     for pc in (ENTRY, MOVED):
-        runs.append((pc, bind(blob, pc, loaded)[0]))
+        pixel, _ = bind_leaf_details(blob, 'readpixel16_', loaded, address=pc - prefix,
+                                     functions=FUNCTION_ADDRESSES)
+        runs.append((pc, bind(blob, pc, loaded)[0], pixel))
+        check_plane_boundary(pc - prefix, pixel, helpers[PIXEL_RESTORE])
     full, short = set(), set()
     for count, case in enumerate(scenarios(), 1):
         first = None
-        for pc, code in runs:
-            trace = run(code, pc, helpers, case)
+        for pc, code, pixel in runs:
+            trace = run(code, pc, helpers | {pc - prefix: pixel}, case)
             if first is None:
                 first = trace
             assert trace == first, (count, hex(pc))
         (short if case[-1] == 'block' else full).update(set(first[1]) & FULL_WRITES)
     assert full == short == FULL_WRITES
-    print(f'PASS: {count} cases on original and two Watcom placements, 69 LE fields, '
-          '33 former controls, PCX runs, VGA planes, short writes and shared returns')
+    print(f'PASS: {count} cases on original and two Watcom placements, 73 LE fields, '
+          '33 former controls, PCX runs, 2,048 VGA boundary reads, short writes and shared returns')
 
 
 if __name__ == '__main__':

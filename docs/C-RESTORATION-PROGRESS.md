@@ -3,6 +3,12 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+The [capture unit](BUILD-SOURCE-REFERENCES.md#planar-pixel-reader-and-pcx-capture)
+brings the planar reader and PCX encoder together in `scrncap.obj`.
+The reader gains 92 compiler bytes. Its five port writes and four video
+reads account for the remaining 13 inline bytes. The encoder retains all
+1,303 compiler bytes and 16 inline bytes.
+
 The [ART unit](BUILD-SOURCE-REFERENCES.md#art-files-and-tiles)
 replaces three objects with one. All 184 compiler bytes in the permanent
 allocator remain C. The reader gains 57 C bytes and the scanner gains 102.
@@ -921,12 +927,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 365,235 | 88.085% |
+| Compiler-generated instructions | 365,327 | 88.107% |
 | Compiler tables and alignment | 2,722 | 0.656% |
-| Inline assembly in C objects | 18,089 | 4.363% |
+| Inline assembly in C objects | 17,997 | 4.340% |
 | Standalone assembly, tables and alignment | 28,593 | 6.896% |
 | Unattributed code | 0 | 0.000% |
-| **Known assembly including inline assembly** | 46,682 | 11.258% |
+| **Known assembly including inline assembly** | 46,590 | 11.236% |
 
 The audit accounts for every CODE byte, including tables and alignment.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.

@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "source_sha256": "55880aace4fbb77cc1323de38cb4272bd6fa97ceedb28e401e66e5b9521d1746",
-  "object_sha256": "4c643df853c6b852804a82b6a3137ceafa462aac887c155c8b295e1f170aef83",
-  "marker_object_sha256": "0f4713cd0870d231a5d1406aee1d5b7c6975de72b828c9e107c750f512feb534",
+  "source_sha256": "ac6a5f07b198b4e91efc61d8b8b86469ae1d8a9afd87127402709750fbe91845",
+  "object_sha256": "d8119d825c361fc7349ea2a4491125dd6cd0f73b269c73704e77f5ffb2f39dd3",
+  "marker_object_sha256": "6568e1e66aef1289006c8ddd08abf94622451b5cfc7ebc8dababa7a74e3e6a9d",
   "symbol": "screencapture_",
   "raw_offset": 465256,
   "bytes": 1319,

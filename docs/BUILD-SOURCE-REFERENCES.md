@@ -440,6 +440,27 @@ The control probe above also rebuilds `owallmost.c`, `wallmost.c`,
 
 ## Whole-unit controls
 
+### Planar pixel reader and PCX capture
+
+The [capture unit](../src/engine/screencapture.c) keeps `readpixel16_`
+immediately before `screencapture_`. Both WCC386 versions reproduce all
+1,532 bytes under `/4r /s /or /bt=dos`. In the historical `ENGINE.OBJ`
+identified below, the reader starts at CODE `0x8a89` and occupies 213
+bytes (unbound SHA-256
+`ef48a34f543b507f0b284a2699c1a6d4d0f58e82530fd1232323f12071a550f9`).
+The 1,319-byte encoder follows at `0x8b5e`. Both restored publics keep
+their 73 absolute operands and 12 relative calls. Two additional OMF
+references expose the shared returns at `0x4abbf` and `0x50347`.
+
+The reader follows `ENGINE.C` lines 4396–4415 of the tree used for the
+[map writer](#build-map-writer). Only the original `koutp` and `readpixel`
+operations remain inline. Watcom generates the register saves, split
+test, address arithmetic and four color bits. Test the split before
+adding the page offset. The bit mask always uses the original coordinate.
+The [capture test](../tools/check_screencapture.py) moves both publics
+together and probes all 16 colors on both sides of the split with every
+adjacent bit inverted.
+
 The [PCX encoder](../src/engine/screencapture.c) follows vanilla
 `ENGINE.C` lines 2607–2731 and the `mul5` helper in `PRAGMAS.H` lines
 1655–1657. Fate additionally selects the VGA read plane for chained

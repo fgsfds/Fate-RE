@@ -2,25 +2,58 @@
 // Ken Silverman's official web site: "http://www.advsys.net/ken"
 // See the included license file "BUILDLIC.TXT" for license info.
 // This file has been modified from Ken Silverman's original release.
+/* See docs/BUILD-SOURCE-REFERENCES.md for the VGA helpers. */
+extern long qsetmode, ydim16, pageoffset, pow2long[];
+
+extern void koutp(unsigned, int);
+#pragma aux koutp = "out dx, al" parm [edx] [eax] modify exact [];
+extern long readpixel(long);
+#pragma aux readpixel = "mov al, byte ptr [edi]" parm nomemory [edi] value [eax] modify exact [eax];
+extern long finish_planar_pixel(long);
+#pragma aux finish_planar_pixel aborts parm [eax] modify exact [];
+
+/* Read all four planes at the same aperture address. Each read
+ * replaces AL. The one-bit mask ignores all higher bytes. */
+long readpixel16(long p)
+{
+    long mask = pow2long[(p & 7) ^ 7];
+    long color;
+
+    /* The lower split screen starts back at the aperture base. */
+    if (qsetmode == 480 && ydim16 <= 336 && p >= 640 * 336)
+        p -= 640 * 336;
+    else
+        p += pageoffset;
+    p >>= 3;
+
+    koutp(0x3ce, 4);
+    koutp(0x3cf, 0);
+    color = (readpixel(p + 0xa0000) & mask) > 0;
+    koutp(0x3cf, 1);
+    color += ((readpixel(p + 0xa0000) & mask) > 0) << 1;
+    koutp(0x3cf, 2);
+    color += ((readpixel(p + 0xa0000) & mask) > 0) << 2;
+    koutp(0x3cf, 3);
+    color += ((readpixel(p + 0xa0000) & mask) > 0) << 3;
+    return finish_planar_pixel(color);
+}
+
 /* PCX capture, adapted from ENGINE.C. The active video mode stays fixed
  * during capture. The encoder reads one pixel ahead, even at the last
  * pixel. Both the framebuffer and the planar reader must allow that read. */
 extern unsigned char pcx_header[], capture_buffer[], capture_palette16[];
 extern unsigned char *frameplace, *chainplace;
 extern unsigned char chainstat;
-extern long qsetmode, presentation_width, presentation_height;
+extern long presentation_width, presentation_height;
 extern short capture_sequence;
 extern int __cdecl open(const char *, int, ...);
 extern int close(int);
 extern int write(int, const void *, int);
-extern long readpixel16(long);
 
 /* Only AL from a port read is meaningful. Both writes consume AL and
  * the palette conversion truncates the shifted sample to one byte. */
 extern unsigned read_port(unsigned);
 #pragma aux read_port = "in al, dx" parm nomemory [edx] value [eax] modify exact [eax];
-extern void write_port(unsigned, unsigned);
-#pragma aux write_port = "out dx, al" parm [edx] [eax] modify exact [];
 extern void write_word(unsigned, unsigned);
 #pragma aux write_word = "out dx, ax" parm [edx] [eax] modify exact [];
 /* The Build PRAGMAS.H multiplication helper for 640 = 5 << 7. */
@@ -101,7 +134,7 @@ int screencapture(char *filename, unsigned char inverse)
     /* In chained mode each group of four pixels shares one address.
      * Select its read plane before sampling a pixel. */
     while (p < size) {
-        write_port(0x61, read_port(0x61) | 3);
+        koutp(0x61, read_port(0x61) | 3);
         if (qsetmode == 200) {
             if (chainstat) {
                 write_word(0x3ce, 4 + ((p & 3) << 8));
@@ -148,7 +181,7 @@ int screencapture(char *filename, unsigned char inverse)
                 if ((unsigned)inverse == 1 && ((next & 7) == 0 || (next & 7) == 7)) next ^= 15;
             }
         }
-        write_port(0x61, read_port(0x61) & 252);
+        koutp(0x61, read_port(0x61) & 252);
         if (length > 1 || color >= 0xc0) {
             capture_buffer[used++] = length | 0xc0;
             FLUSH_IF_FULL();
@@ -160,7 +193,7 @@ int screencapture(char *filename, unsigned char inverse)
     capture_buffer[used++] = 0x0c; /* PCX palette marker */
     FLUSH_IF_FULL();
     if (qsetmode == 200) {
-        write_port(0x3c7, 0);
+        koutp(0x3c7, 0);
         for (i = 0; i < 768; i++) {
             capture_buffer[used++] = read_port(0x3c9) << 2;
             FLUSH_IF_FULL();

@@ -50152,8 +50152,8 @@
     },
     {
       "symbol": "readpixel16_",
-      "object": "readpix.obj",
-      "object_sha256": "c459fd95b10e398a584013ea603bb970ccc856117cffdeb90f165f8342fbcb25",
+      "object": "scrncap.obj",
+      "object_sha256": "d8119d825c361fc7349ea2a4491125dd6cd0f73b269c73704e77f5ffb2f39dd3",
       "sha256": "5ff57fe6269eafe702e4bfa53a4bcff409104c75c8d4748e109c64f128722927",
       "raw_offset": "0x71893",
       "loaded_address": "0x4c293",
@@ -50163,7 +50163,7 @@
     {
       "symbol": "screencapture_",
       "object": "scrncap.obj",
-      "object_sha256": "4c643df853c6b852804a82b6a3137ceafa462aac887c155c8b295e1f170aef83",
+      "object_sha256": "d8119d825c361fc7349ea2a4491125dd6cd0f73b269c73704e77f5ffb2f39dd3",
       "sha256": "63eb2615cf315f8f122e4f878c523c7741eee0fc54d9909b9b83aeaddc26b5e6",
       "raw_offset": "0x71968",
       "loaded_address": "0x4c368",

@@ -273,7 +273,7 @@ OBJECT_NAMES['getceilzofslope_'] = 'slphgt'
 OBJECT_NAMES['getflorzofslope_'] = 'slphgt'
 OBJECT_NAMES['lintersect_'] = 'linterc'
 OBJECT_NAMES['shutdown_video_engine_'] = 'vidshut'
-OBJECT_NAMES['readpixel16_'] = 'readpix'
+OBJECT_NAMES['readpixel16_'] = 'scrncap'
 OBJECT_NAMES['squarerotatetile_'] = 'tilerot'
 OBJECT_NAMES['rotatepoint_'] = 'rotpoint'
 OBJECT_NAMES['nextsectorneighborz_'] = 'neighz'
@@ -6643,7 +6643,6 @@ GROUPS = {
     'slphgt': (823, ('getceilzofslope_', 'getflorzofslope_', 'getzsofslope_')),
     'linterc': (271, ('lintersect_',)),
     'vidshut': (236, ('shutdown_video_engine_',)),
-    'readpix': (213, ('readpixel16_',)),
     'tilerot': (180, ('squarerotatetile_',)),
     'rotpoint': (146, ('rotatepoint_',)),
     'neighz': (208, ('nextsectorneighborz_',)),
@@ -8444,7 +8443,7 @@ OBJECT_NAMES.update(dict.fromkeys(HEAP_FIELD_NATIVE, 'heapfld'))
 OBJECT_NAMES.update(dict.fromkeys(HEAP_FIELD_RETAINED, 'heapall'))
 OBJECT_NAMES['present_regions_'] = 'presregs'
 OBJECT_NAMES['screencapture_'] = 'scrncap'
-GROUPS['scrncap'] = (1319, ('screencapture_',))
+GROUPS['scrncap'] = (1532, ('readpixel16_', 'screencapture_'))
 GROUPS['presext'] = (8, ())
 COMPILER_GROUP_PUBLIC_LAYOUTS['presext'] = (
     ('presentation_extent_edx_', 0), ('presentation_extent_ebx_', 4))
