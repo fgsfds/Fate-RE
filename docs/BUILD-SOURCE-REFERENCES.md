@@ -112,6 +112,16 @@ restores unless the display is in text mode. The [fill and port helpers](../src/
 follow Vanilla Duke `PRAGMAS.H`. The original display switch has eight
 entries including two paths that only service the timer.
 
+The [vertical query](../src/engine/vertical_range.c) follows
+[getzrange](https://github.com/gamesrc-ver-recreation/build/blob/88ffca1bdb8d93c731f6d02e62ae5119393bc73b/ENGINE.C#L8578).
+The earlier engine takes a byte for movement or hitscan clipping.
+It tests wall bits 1 or 64 and sprite bits 1 or 256. Preserve the short
+sine operand of `mulscale14` for the two diagonal margins. This produces
+the two word loads and their separate sign extensions. The
+[historical object check](../tools/verify_historical_zrange.py) identifies
+a jump to `clipmove`'s register restores. A separate compilation needs
+an external jump and an explicit 136-byte stack release to share it.
+
 The [linked polygon clipper](../src/engine/clip_automap_polygon.c) follows
 Vanilla Duke `ENGINE.C` line 7415 and
 [the Build version history](https://github.com/gamesrc-ver-recreation/build/blob/88ffca1bdb8d93c731f6d02e62ae5119393bc73b/ENGINE.C#L10032).

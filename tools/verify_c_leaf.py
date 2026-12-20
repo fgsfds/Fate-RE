@@ -2959,6 +2959,7 @@ FUNCTION_ADDRESSES.update({
     'check_linear_row_': 0x5ddb6,
     'reverse_linear_row_': 0x5dd30,
     'preparemirror_restore_': 0x52c82,
+    'clipmove_return_': 0x52c82,
     'ceiling_sprite_restore_registers_': 0x50347,
     'set_translucent_column_shift_': 0x74310,
     'select_display_page_': 0x4417c,

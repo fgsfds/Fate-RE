@@ -200,6 +200,16 @@ renderer instructions. Short buffer tests cover skipped byte and word
 copies. Two isolated sky paths check the negations guarded by a flip bit
 that ordinary sky setup clears.
 
+The nineteenth 10.0a module supplies all 2,966 bytes of
+[vertical collision](../src/engine/vertical_range.c). Its 37 DATA
+references, three calls and final jump to the shared register restore
+come from symbolic fixups. The [fixture](../tools/check_vertical_range.py)
+executes all 846 instructions in 133 cases. It checks the search queue,
+slope queries, wall-sprite endpoints, one-sided floor sprites, height
+limits, hit indices and stack. The reference executes the shared return.
+The generated object must reach that return with the correct saved
+registers and caller address from either placement.
+
 The [polygon clipper](../src/engine/clip_automap_polygon.c) keeps the
 earlier C sections. The normal C return generates the 88-byte frame release.
 The second compile with `CLIP_SHARED_RETURN` contributes just the external

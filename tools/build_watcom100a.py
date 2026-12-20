@@ -180,6 +180,15 @@ def hitscan():
                   'check_hitscan', calls, marker_name='hitmark')
 
 
+def vertical_range():
+    data = ('_clipsectorlist', '_clipsectnum', '_sector', '_wall', '_editstatus',
+            '_headspritesect', '_sprite', '_tilesizy', '_picanm', '_sintable',
+            '_tilesizx', '_nextspritesect')
+    calls = ('getzsofslope_', 'clipinsideboxline_', 'clipmove_return_')
+    return Module(Unit('engine/vertical_range', 'zrng100'), 'getzrange_', 2966, 0, data,
+                  'check_vertical_range', calls, marker_name='zrngmark')
+
+
 def drawmapview():
     data = (
         '_windowx1', '_windowy2', '_windowy1', '_beforedrawrooms', '_windowx2', '_numsectors',
@@ -343,6 +352,7 @@ MODULES = (
     world_sprite(),
     sector_scan(),
     wall_bunch(),
+    vertical_range(),
 )
 
 

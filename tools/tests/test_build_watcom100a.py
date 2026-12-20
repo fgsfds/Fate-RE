@@ -81,6 +81,21 @@ class HistoricalModules(unittest.TestCase):
         self.assertIn('ntagsprt', watch)
         self.assertIn(module.raw, module.prior)
 
+    def test_vertical_range_owns_the_entire_query_and_its_shared_exit(self):
+        import verify_historical_zrange as historical
+        from verify_c_leaf import FUNCTION_ADDRESSES
+        module = alt.vertical_range()
+        self.assertEqual((module.raw - 0x25600, module.instructions, module.prefix),
+                         (historical.ENTRY, historical.SIZE, 0))
+        self.assertEqual(set(module.data), set(historical.DATA))
+        self.assertEqual(set(module.calls), set(historical.CALLS) | {'clipmove_return_'})
+        self.assertEqual(FUNCTION_ADDRESSES['clipmove_return_'], 0x52c82)
+        self.assertEqual(set(module.replaces), {
+            'getzrange.bin', 'zrangefl.obj', 'zrangefn.obj', 'zrangefs.obj', 'zrangeng.obj',
+            'zrangent.obj', 'zrangeqd.obj', 'zrangewl.obj', 'zrangews.obj'})
+        self.assertIn('wat100a/zrngmark.obj', alt.artifacts())
+        self.assertIn(module, alt.MODULES)
+
     def test_map_renderer_tracks_every_source_and_marker_object(self):
         from restoration_registry import fixtures
         module = alt.drawmapview()

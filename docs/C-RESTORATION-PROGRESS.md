@@ -1005,6 +1005,24 @@ against 44 cases and the original executable. It compares calls, data
 and register preservation, and checks three deliberate mutations.
 Reconstructing the original compilation as one object remains open.
 
+### Vertical collision queries
+
+The historical build compiles [getzrange](../src/engine/vertical_range.c)
+as one function. It replaces 286 placements in that build. The bundled
+build retains all eight earlier C units and their assembly gaps.
+
+| Build | Compiler instructions | Inline assembly | Standalone assembly |
+| --- | ---: | ---: | ---: |
+| Watcom 10.5 | 2,531 | 0 | 435 |
+| Watcom 10.0a | 2,858 | 108 | 0 |
+
+The net gain is 327 compiler instruction bytes. The two absolute-value
+helpers span 12 bytes. The bundled build generates their tests and
+negations in C (eight bytes) and their two conditional jumps in assembly.
+The historical build uses inline assembly for both complete helpers.
+Its other inline instructions implement fixed-point math (90 bytes) and
+release the stack before the shared return (six bytes).
+
 ### Earlier component snapshot
 
 The following table records an earlier [component inventory](BINARY-DEPENDENCIES.md#component-inventory).
