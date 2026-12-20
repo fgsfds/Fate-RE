@@ -180,6 +180,14 @@ python $rekit omf-groups work/previous-objects --segment CODE --summary
   public at offset zero and verifies LE sites, classes and targets when the
   length matches. The OMF control compares the CODE segment only. Neither
   comparison qualifies production or proves source quality.
+- For independent probes with matching-decomp 2.5.156 or later, add
+  `--keep-going` to finish the group when Watcom rejects one source.
+  Each profile lists rejected paths, digests and compiler diagnostics.
+  Only successful objects enter the cache or the repeat count. A rerun
+  retries rejections. Any rejection makes the command exit 1, even if
+  every input was visited. A missing result, unexpected banner or
+  unexplained failure stops the sweep. Production batches always stop
+  on the first compiler failure.
 - Check `sweep.json` for representatives, source paths, cache hits and
   unvisited input hashes. After a chunk ends with at least the requested
   number of consecutive repeated outputs, that compiler stops and the next

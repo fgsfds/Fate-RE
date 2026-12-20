@@ -226,12 +226,12 @@ def select_units(units, names):
     return [unit for unit in units if unit.name in wanted]
 
 
-def run_compiler_batch(build, units, dosbox):
+def run_compiler_batch(build, units, dosbox, *, trials=False):
     """Run already-staged, pinned compiler inputs in one bounded hidden DOSBox."""
     # The child starts inside the stage. Relative paths in -conf or MOUNT
     # would resolve twice and can leave a hidden DOS prompt waiting.
     build, dosbox = Path(build).resolve(), Path(dosbox).resolve()
-    (build / 'compile.bat').write_text(batch_commands(units), encoding='ascii', newline='')
+    (build / 'compile.bat').write_text(batch_commands(units, trials=trials), encoding='ascii', newline='')
     config = build / 'engine.conf'
     config.write_text(
         '[sdl]\nfullscreen=false\noutput=surface\n[dosbox]\nmemsize=31\n'
@@ -244,7 +244,7 @@ def run_compiler_batch(build, units, dosbox):
             [dosbox, '-conf', config, '-noconsole'], cwd=build, env=env,
             stdout=log, stderr=subprocess.STDOUT, timeout=180,
             creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
-    if result.returncode or (build / 'matrix.txt').read_text().strip() != 'PASS':
+    if result.returncode or (build / 'matrix.txt').read_text().strip() != ('DONE' if trials else 'PASS'):
         status = (build / 'active.txt').read_text().strip() if (build / 'active.txt').exists() else '?'
         logfile = build / (status + '.log')
         tail = '\n'.join(logfile.read_text(errors='replace').splitlines()[-12:]) if logfile.exists() else ''
@@ -334,8 +334,16 @@ def compile_units(build, names=None, *, incremental=False, version='105',
     return previous['last_run']
 
 
-def batch_commands(units):
+def batch_commands(units, *, trials=False):
     lines = ['@echo off', 'set WATCOM=C:\\']
+    if trials:
+        # Independent exploratory units only. DONE is never a production PASS.
+        lines.append('echo BEGIN > trials.txt')
+        for unit in units:
+            lines.extend((f'echo {unit.name} > active.txt', unit.command,
+                          f'if errorlevel 1 echo {unit.name} >> trials.txt'))
+        lines.extend(('echo END >> trials.txt', 'echo DONE > matrix.txt'))
+        return '\r\n'.join(lines) + '\r\n'
     for unit in units:
         lines.extend((f'echo {unit.name} > active.txt', unit.command, 'if errorlevel 1 goto failed'))
     lines.extend(('echo PASS > matrix.txt', 'goto done', ':failed', 'echo FAIL > matrix.txt', ':done'))

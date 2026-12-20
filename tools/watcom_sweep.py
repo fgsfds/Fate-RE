@@ -32,6 +32,8 @@ def configure(command):
                           help='Use just the pinned 10.0a kit after comparing both versions')
     command.add_argument('--flags', default=rb.DEFAULT_FLAGS, help='One trusted Watcom profile for this sweep')
     command.add_argument('--chunk', type=int, default=16, help='1 to 125 units per windowless DOSBox run')
+    command.add_argument('--keep-going', action='store_true',
+                         help='Report rejected sources separately in research batches and still exit 1')
     command.add_argument('--patience', type=int, default=32, help='Consecutive repeated outputs before stopping, 0 disables')
     command.add_argument('--control', type=Path, help='Compare complete OMF CODE against this control object')
     command.add_argument('--symbol', help='Whole function public for a pinned executable comparison')
@@ -88,7 +90,7 @@ def cached(folder, state):
         return False
 
 
-def compile_chunk(build, jobs, kit):
+def compile_chunk(build, jobs, kit, *, trials=None):
     from build_watcom100a import stage_compiler
     with TemporaryDirectory(prefix='sweep-', dir=build) as temp:
         stage = Path(temp)
@@ -107,9 +109,17 @@ def compile_chunk(build, jobs, kit):
             if rb.digest(staged) != state['source']:
                 raise ValueError(f'Source changed while staging {source}')
         try:
-            # This synchronous runner waits for exit and a fresh PASS before returning.
-            rb.run_compiler_batch(stage, units, DOSBOX)
+            # The guest exits before any log or object is processed.
+            rejected = {}
+            if trials:
+                rb.run_compiler_batch(stage, units, DOSBOX, trials=True)
+                outcome = trials(stage, '10.0a' if kit else '10.5', [unit.name for unit in units])
+                rejected = outcome['rejected']
+            else:
+                rb.run_compiler_batch(stage, units, DOSBOX)
             for unit in units:
+                if unit.name in rejected:
+                    continue
                 log = (stage / (unit.name + '.log')).read_text(encoding='ascii', errors='replace')
                 if ('Version ' + ('10.0a' if kit else '10.5') not in log
                         or 'Error!' in log or not re.search(r',\s*0 errors', log)):
@@ -119,12 +129,20 @@ def compile_chunk(build, jobs, kit):
                 shutil.copyfile(log, build / ('failed-' + log.name))
             raise
         for unit, _, folder, state in jobs:
+            if unit.name in rejected:
+                name = f"rejected-{state['profile']}-{folder.name}.log"
+                if (build / name).resolve() != build / name:
+                    raise ValueError('Unexpected rejection log path')
+                shutil.copyfile(stage / (unit.name + '.log'), build / name)
+                rejected[unit.name]['log'] = name
+                continue
             folder.mkdir(exist_ok=True)
             for name, dst in ((unit.filename, 'source.c'), (unit.name + '.obj', 'code.obj'),
                               (unit.name + '.log', 'compile.log')):
                 shutil.copyfile(stage / name, folder / dst)
             rb.write_json(folder / 'record.json', dict(identity=state, object=rb.digest(folder / 'code.obj'),
                                                        log=rb.digest(folder / 'compile.log')))
+        return rejected
 
 
 def comparison(args, signature):
@@ -183,7 +201,11 @@ def profile(args, sources, kit, signature, group_type, check):
                     timezone=list(time.tzname), driver=rb.digest(rb.__file__), sweep=rb.digest(__file__))
     if kit:
         identity['staging'] = rb.digest(rb.TOOLS / 'build_watcom100a.py')
+    trials = getattr(args, 'trial_checker', None)
+    if trials:
+        identity['trial_checker'] = rb.digest(sys.modules[trials.__module__].__file__)
     seen, rows, runs = group_type(), {}, 0
+    rejected = []
     hits = 0
     keys = list(sources)
     stop = None
@@ -199,10 +221,18 @@ def profile(args, sources, kit, signature, group_type, check):
             batch.append((unit, Path(sources[key][0]), folder, state))
         pending = [job for job in batch if not cached(job[2], job[3])]
         hits += len(batch)-len(pending)
+        failures = {}
         if pending:
-            compile_chunk(args.build, pending, kit)
+            if trials:
+                failures = compile_chunk(args.build, pending, kit, trials=trials)
+            else:
+                compile_chunk(args.build, pending, kit)
             runs += 1
         for unit, _, folder, state in batch:
+            if unit.name in failures:
+                rejected.append(dict(source_sha256=state['source'], paths=sources[state['source']],
+                                     guest=unit.name, **failures[unit.name]))
+                continue
             blob = (folder / 'code.obj').read_bytes()
             key = signature(blob)
             if seen.add(key):
@@ -212,7 +242,7 @@ def profile(args, sources, kit, signature, group_type, check):
             rows[key]['inputs'].append(dict(source_sha256=state['source'], paths=sources[state['source']],
                                             object_sha256=sha256(blob).hexdigest(), folder=folder.name))
         # Do not abandon a running compiler or apply a plateau to another profile.
-        if seen.total < len(keys) and args.patience and seen.repeats >= args.patience:
+        if seen.total + len(rejected) < len(keys) and args.patience and seen.repeats >= args.patience:
             stop = 'consecutive repeated outputs'
             break
     def priority(row):
@@ -221,7 +251,8 @@ def profile(args, sources, kit, signature, group_type, check):
                 result.get('le_equal') is not True, result.get('differing_bytes', float('inf')))
 
     return dict(profile=name, **seen.summary(), cache_hits=hits, compiled=seen.total-hits,
-                launches=runs, stop=stop, unvisited=keys[seen.total:], outputs=sorted(rows.values(), key=priority))
+                launches=runs, stop=stop, rejected=rejected, unvisited=keys[seen.total+len(rejected):],
+                outputs=sorted(rows.values(), key=priority))
 
 
 def run(args):
@@ -238,6 +269,12 @@ def run(args):
         raise ValueError('Use matching-decomp 2.5.45 or newer with omf-groups')
     sys.path.insert(0, str(root.parent))
     from probe_groups import omf_signature, OutputGroups
+    if args.keep_going:
+        try:
+            from dos_results import watcom_trials
+        except ImportError as exc:
+            raise ValueError('--keep-going requires matching-decomp 2.5.156 or newer') from exc
+        args.trial_checker = watcom_trials
     if rb.digest(DOSBOX) != rb.DOSBOX_HASH:
         raise ValueError('Unpinned DOSBox')
     sources = candidates(args.sources)
@@ -249,7 +286,7 @@ def run(args):
     state = dict(kind='watcom-sweep', status='pending', production_qualified=False, target=target,
                  sources=sum(map(len, sources.values())), distinct_inputs=len(sources), source_paths=sources,
                  flags=args.flags,
-                 chunk=args.chunk, patience=args.patience, profiles=[])
+                 chunk=args.chunk, patience=args.patience, keep_going=args.keep_going, profiles=[])
     rb.write_json(report, state)
     for kit in compiler_kits(args):
         result = profile(args, sources, kit, omf_signature, OutputGroups, check)
@@ -257,13 +294,14 @@ def run(args):
         rb.write_json(report, state)
         print(f"{result['profile']}: {result['compiled']} compiled, {result['cache_hits']} cached, "
               f"{result['new_outputs']} unique CODE outputs, {result['repeats']} repeats, "
-              f"{len(result['unvisited'])} unvisited")
-        if check:
+              f"{len(result['rejected'])} rejected, {len(result['unvisited'])} unvisited")
+        if check and result['outputs']:
             best = result['outputs'][0]
             print('Best CODE representative:', best['representative'], best['comparison'])
     if any(rb.digest(path) != key for key, paths in sources.items() for path in paths):
         raise ValueError('Sweep inputs changed while compiling')
-    state['status'] = 'stopped' if any(p['unvisited'] for p in state['profiles']) else 'complete'
+    state['status'] = ('stopped' if any(p['unvisited'] for p in state['profiles']) else
+                       'rejected' if any(p['rejected'] for p in state['profiles']) else 'complete')
     rb.write_json(report, state)
     print(f"Research only. {state['status']}: {report}")
-    return 1 if state['status'] == 'stopped' else 0
+    return 0 if state['status'] == 'complete' else 1

@@ -258,6 +258,58 @@ class Sweeps(unittest.TestCase):
             write_json(folder / 'record.json', dict(identity=state, object=digest(folder / 'code.obj'),
                                                      log=digest(folder / 'compile.log')))
 
+    def test_trial_completion_does_not_pass_production_checks(self):
+        units = [Unit('probe', name) for name in ('first', 'last')]
+        strict = sweep.rb.batch_commands(units)
+        self.assertEqual(strict.count('if errorlevel 1 goto failed'), 2)
+        self.assertNotIn('trials.txt', strict)
+        research = sweep.rb.batch_commands(units, trials=True)
+        self.assertNotIn('echo PASS', research)
+        self.assertIn('echo DONE > matrix.txt', research)
+        self.assertIn('echo BEGIN > trials.txt', research)
+        self.assertIn('echo END >> trials.txt', research)
+        for unit in units:
+            self.assertIn(unit.command + f'\r\nif errorlevel 1 echo {unit.name} >> trials.txt', research)
+
+    def test_rejected_units_do_not_enter_groups_or_cache_or_hide_unvisited_inputs(self):
+        self.populate([b'a1', b'b', b'a2', b'a3', b'd'])
+        self.args.trial_checker = sweep.candidates  # Only identity is used by the fake compiler.
+        self.args.patience = 2
+        failed_key = sha256(b'b').hexdigest()
+
+        def compile_batch(build, jobs, kit, *, trials):
+            self.assertIs(trials, self.args.trial_checker)
+            ok = [j for j in jobs if j[3]['source'] != failed_key]
+            self.fake_compiler(build, ok, kit)
+            return {unit.name: dict(code='E1119', diagnostic='rejected')
+                    for unit, _, _, state in jobs if state['source'] == failed_key}
+
+        class Groups:
+            total = repeats = 0
+
+            def add(self, key):
+                self.total += 1
+                self.repeats += int(self.total > 1)
+                return self.total == 1
+
+            def summary(self):
+                return dict(inputs=self.total)
+
+        def attempt():
+            with patch.object(sweep, 'compile_chunk', side_effect=compile_batch), \
+                    patch.object(sweep, 'compiler_pins', return_value={'compiler': 'test'}):
+                return sweep.profile(self.args, self.sources, None, lambda b: b.hex(), Groups, None)
+
+        result = attempt()
+        self.assertEqual((result['compiled'], result['cache_hits'], result['launches']), (3, 0, 2))
+        self.assertEqual(result['unvisited'], [sha256(b'd').hexdigest()])
+        self.assertEqual(result['rejected'][0]['source_sha256'], failed_key)
+        self.assertEqual(result['rejected'][0]['paths'], self.sources[failed_key])
+        self.assertEqual(len(result['outputs'][0]['inputs']), 3)
+        second = attempt()
+        self.assertEqual((second['compiled'], second['cache_hits'], second['launches']), (0, 3, 1))
+        self.assertEqual(second['rejected'], result['rejected'])
+
     def test_cache_scope_and_plateau(self):
         class Seen:
             def __init__(self):
