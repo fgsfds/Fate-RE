@@ -32136,13 +32136,6 @@ FUNCTION_ADDRESSES.update({
 })
 CODE_OFFSETS['free_video_dos_memory_'] = 0x33a1d
 
-LEAF_CODE_SLICES['get_vesa_mode_info_'] = ('get_vesa_mode_info_', 0, 0x7f, 221)
-LEAF_SECTION_BRANCHES['get_vesa_mode_info_'] = (
-    221, 216, {
-        0x14: (bytes.fromhex('75'), 0x7f, 0x7f),
-        0x48: (bytes.fromhex('74'), 0x5e, 0x5e),
-    })
-
 DATA_OFFSETS.update({
     '_video_dos_segment': 0x286b80,
     '_video_dos_allocation_error': 0x1944,
@@ -32154,17 +32147,9 @@ DATA_OFFSETS.update({
 })
 
 LEAVES.update({
-    'get_vesa_mode_info_': (0x69050, 0x7f),
+    'get_vesa_mode_info_': (0x69050, 216),
     'map_video_memory_': (0x69171, 411),
 })
-FUNCTION_ADDRESSES['load_video_dos_segment_'] = 0x43acf
-CODE_OFFSETS['load_video_dos_segment_'] = 0x690cf
-LEAVES['load_video_dos_segment_'] = (0x690cf, 6)
-LEAF_CODE_SLICES['load_video_dos_segment_'] = ('get_vesa_mode_info_', 0x7f, 0x85, 221)
-LEAVES['allocate_video_dos_copy_far_call_'] = (0x690eb, 32)
-LEAF_CODE_SLICES['allocate_video_dos_copy_far_call_'] = (
-    'get_vesa_mode_info_', 0x9e, 0xbe, 221)
-
 LEAVES['setuphlineasm4_'] = (0x99710, 50)
 FUNCTION_ADDRESSES['setuphlineasm4_'] = 0x74110
 LEAF_CONTEXT_FIXUPS['setuphlineasm4_'] = {

@@ -759,28 +759,21 @@ class FreeRestorationCoverage(unittest.TestCase):
         self.assertNotIn(symbol, DATA_POINTER_SITES)
 
 
-class VesaTailSlice(unittest.TestCase):
-    def test_segment_load_is_c_and_assembly_starts_after_it(self):
-        from verify_c_leaf import (CODE_OFFSETS, FUNCTION_ADDRESSES, LEAVES,
-                                   LEAF_CODE_SLICES)
+class VesaBufferCoverage(unittest.TestCase):
+    def test_buffer_and_framebuffer_have_complete_c_objects(self):
+        from verify_c_leaf import CODE_OFFSETS, FUNCTION_ADDRESSES, LEAF_CODE_SLICES, LEAVES
         from verify_c_suite import OBJECT_NAMES
         from verify_assembly_suite import ROUTINES
-        symbol = 'load_video_dos_segment_'
-        self.assertEqual(LEAVES[symbol], (0x690cf, 6))
-        self.assertEqual(CODE_OFFSETS[symbol], 0x690cf)
-        self.assertEqual(FUNCTION_ADDRESSES[symbol], 0x43acf)
-        self.assertEqual(LEAF_CODE_SLICES[symbol], ('get_vesa_mode_info_', 0x7f, 0x85, 221))
-        self.assertEqual(OBJECT_NAMES[symbol], 'allocvid')
-        copy_call = 'allocate_video_dos_copy_far_call_'
-        self.assertEqual(LEAVES[copy_call], (0x690eb, 32))
-        self.assertEqual(LEAF_CODE_SLICES[copy_call],
-                         ('get_vesa_mode_info_', 0x9e, 0xbe, 221))
-        self.assertEqual(OBJECT_NAMES[copy_call], 'allocvid')
-        prefix = next(row for row in ROUTINES
-                      if row[0] == 'allocate_video_dos_memory_tail_retained_0')
-        suffix = next(row for row in ROUTINES
-                      if row[0] == 'allocate_video_dos_memory_tail_retained_36')
-        self.assertEqual(prefix[3:5], (0x43ad5, 0x16))
-        self.assertEqual(prefix[5], {})
-        self.assertEqual(suffix[3:5], (0x43b0b, 0x1d))
-        self.assertEqual(suffix[5], {7: 0x93fec})
+
+        for symbol, obj, raw, size in (('get_vesa_mode_info_', 'allocvid', 0x69050, 216),
+                                       ('map_video_memory_', 'mapvido', 0x69171, 411)):
+            self.assertEqual(LEAVES[symbol], (raw, size))
+            self.assertEqual(FUNCTION_ADDRESSES[symbol], raw - 0x25600)
+            self.assertEqual(OBJECT_NAMES[symbol], obj)
+            self.assertNotIn(symbol, LEAF_CODE_SLICES)
+            start = raw - 0x25600
+            self.assertFalse(any(row[3] < start + size and start < row[3] + row[4] for row in ROUTINES))
+        self.assertEqual(CODE_OFFSETS['free_video_dos_memory_'], 0x33a1d)
+        for symbol in ('load_video_dos_segment_', 'allocate_video_dos_copy_far_call_'):
+            self.assertNotIn(symbol, LEAVES)
+            self.assertNotIn(symbol, OBJECT_NAMES)

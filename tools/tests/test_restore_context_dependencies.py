@@ -20,11 +20,11 @@ class RestoreContextDependencies(unittest.TestCase):
         env.pop('PYTHONPATH', None)
         result = subprocess.run(
             [sys.executable, str(ROOT / 'tools' / 'restore.py'), 'context',
-             'map_video_memory', '--dependencies', str(dependencies)],
+             'vlineasm1_', '--dependencies', str(dependencies)],
             cwd=ROOT, env=env, capture_output=True, text=True, check=False)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(json.loads(result.stdout)['assembly'][0]['symbol'],
-                         'map_video_memory')
+                         'vlineasm1_')
 
 
     def test_split_assembly_owner_includes_related_compiler_units(self):

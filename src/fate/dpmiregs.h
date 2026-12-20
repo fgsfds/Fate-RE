@@ -2,7 +2,7 @@
 #define FATE_DPMI_REGS_H
 
 /* Register blocks shared by the DOS DPMI service 0300h calls. */
-#pragma pack(push, 1)
+#pragma pack(1)
 typedef struct {
     unsigned long edi, esi, ebp, reserved;
     unsigned long ebx, edx, ecx, eax;
@@ -11,6 +11,9 @@ typedef struct {
 typedef struct {
     unsigned short ax, bx, cx, dx, si, di, carry;
 } BiosRegisters;
+typedef struct {
+    unsigned short es, cs, ss, ds;
+} BiosSegments;
 typedef union {
     unsigned long value;
     struct { unsigned short low, upper; } words;
@@ -22,7 +25,7 @@ typedef struct {
 typedef struct {
     unsigned short es, cs, ss, ds, fs, gs;
 } DpmiSegments;
-#pragma pack(pop)
+#pragma pack()
 
 extern void *memset(void *, int, unsigned);
 #pragma aux memset modify exact [eax ebx edx];

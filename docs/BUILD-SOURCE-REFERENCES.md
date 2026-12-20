@@ -114,6 +114,27 @@ This rebuilds the retained `ceilscan_entry.c`, `ceilscan_tail.c`,
 directory and checks all 36 sections. It also checks the 29 sections from
 the four earlier wall projections below. None enters the current link.
 
+### VESA video services
+
+The `VES2.H` accompanying the historical `ENGINE.C` has SHA-256
+`474574a6a1e65a84e507e80e05b2cb0cbcceec093ba4450cd26408085cba013b`.
+Lines 286–357 describe the buffer transfer, mode query and linear
+framebuffer setup. The older paths read the DOS buffer size from the
+engine and store the linear address once. In the pinned `ENGINE.OBJ`,
+`VBE_callESDI`, `VBE_getModeInfo` and `GetPtrToLFB` occupy CODE offsets
+`0x246` through `0x501`. Binding all 36 references gives the demo's 700
+bytes at file offset `0x69050`. The error strings agree with the engine
+constant segment starting at DATA offset `0x1944`.
+
+The four BIOS segment words in line 48 of `VES2.H` are distinct from
+the six DPMI segment words. With the smaller structure, Watcom allocates
+40 bytes of stack space, including its temporary for the DS selector.
+An explicit cast to a far pointer on the selector expression gives
+`_fmemcpy` two far pointers in registers and a byte count on the stack.
+The return convention for the mapper follows the demo's DX:EAX pair.
+The [tests](../tools/check_map_video_memory.py) also check that the demo
+continues after a carry from the access-rights call.
+
 ### Wall scans
 
 [The two scans](../src/engine/wall_columns.c) follow the earlier paths

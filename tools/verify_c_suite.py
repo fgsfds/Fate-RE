@@ -7800,8 +7800,6 @@ GROUPS['startseq'] = (1017, ())
 COMPILER_GROUP_PUBLIC_LAYOUTS['startseq'] = (('start_sequence_', 0),)
 
 OBJECT_NAMES.update({
-    'allocate_video_dos_copy_far_call_': 'allocvid',
-    'load_video_dos_segment_': 'allocvid',
     'get_vesa_mode_info_': 'allocvid',
     'initialize_vesa_mode_': 'vesainit',
     'map_video_memory_': 'mapvido',

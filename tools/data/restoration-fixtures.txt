@@ -45,6 +45,8 @@ check_preparemirror {exe} {build}/prepmir.obj | prepmir
 check_complete_mirror {exe} {build}/cmpmir.obj | cmpmir
 check_transmaskwallscan {exe} {build}/transwal.obj | transwal
 check_initialize_video {exe} {build}/vidscan.obj | vidscan
+check_video_dos_buffer {exe} {build}/allocvid.obj | allocvid dpmifar dosmem
+check_map_video_memory {exe} {build}/mapvido.obj | mapvido
 check_vesa_init {exe} {build}/vesainit.obj {asm}/initialize_vesa_mode.bin | vesainit vesaq ceilspr
 check_transcol {exe} {build}/transcol.obj {build}/presext.obj | transcol presext
 check_drawmasks {exe} {build} | drawproj transcol

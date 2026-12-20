@@ -1,8 +1,8 @@
 #include "dpmiregs.h"
 
-int dpmi_real_mode_far_call(int interrupt_no, const BiosRegisters *input, BiosRegisters *output, DpmiSegments *bios_segments);
+int dpmi_real_mode_far_call(int interrupt_no, const BiosRegisters *input, BiosRegisters *output, BiosSegments *bios_segments);
 #pragma aux dpmi_real_mode_far_call parm routine [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
-int dpmi_real_mode_far_call(int interrupt_no, const BiosRegisters *input, BiosRegisters *output, DpmiSegments *bios_segments)
+int dpmi_real_mode_far_call(int interrupt_no, const BiosRegisters *input, BiosRegisters *output, BiosSegments *bios_segments)
 {
     RealModeRegisters real;
     DpmiRegisters regs;

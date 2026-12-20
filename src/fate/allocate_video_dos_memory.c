@@ -1,3 +1,8 @@
+// "Build Engine & Tools" Copyright (c) 1993-1997 Ken Silverman
+// Ken Silverman's official web site: "http://www.advsys.net/ken"
+// See the included license file "BUILDLIC.TXT" for license info.
+// This file has been modified from Ken Silverman's original release.
+
 #include "dpmiregs.h"
 
 extern int int386(int, DpmiRegisters *, DpmiRegisters *);
@@ -5,6 +10,7 @@ extern int int386(int, DpmiRegisters *, DpmiRegisters *);
 
 extern unsigned video_dos_buffer_size, video_dos_allocation;
 extern unsigned video_dos_segment;
+#define DOS_BUFFER (void __far *)((__segment)video_dos_allocation :> (void *)0)
 extern const char video_dos_allocation_error[];
 extern int print_runtime_message(const char *, ...);
 #pragma aux print_runtime_message parm caller [] modify exact [eax];
@@ -16,27 +22,11 @@ extern int register_exit_callback(ExitProcedure *);
 #pragma aux register_exit_callback parm [eax] modify exact [eax ebx ecx edx];
 extern void free_video_dos_memory(void);
 
-#pragma pack(push, 1)
-typedef union {
-    DpmiSegments words;
-    struct {
-        unsigned short es, cs, ss, ds;
-        unsigned long fs_gs;
-    } copy;
-} VideoSegments;
-#pragma pack(pop)
+extern void __far *_fmemcpy(void __far *, const void __far *, unsigned);
+#pragma aux _fmemcpy modify exact [eax edx ebx ecx];
 
-extern void copy_video_to_dos(unsigned, unsigned short, unsigned, unsigned,
-                              unsigned);
-#pragma aux copy_video_to_dos "_fmemcpy_" parm routine [eax] [edx] [ebx] [ecx] [] modify exact [eax ebx ecx edx];
-extern void copy_video_from_dos(unsigned, unsigned, unsigned, unsigned short,
-                                unsigned);
-#pragma aux copy_video_from_dos "_fmemcpy_" parm routine [eax] [edx] [ebx] [ecx] [] modify exact [eax ebx ecx edx];
-extern void save_video_data_segment(void);
-#pragma aux save_video_data_segment = "mov word ptr [esp + 0x28], ds" modify exact [];
-
-extern int dpmi_real_mode_far_call(int, BiosRegisters *, BiosRegisters *,
-                                   DpmiSegments *);
+extern int dpmi_real_mode_far_call(int, const BiosRegisters *, BiosRegisters *,
+                                   BiosSegments *);
 #pragma aux dpmi_real_mode_far_call parm routine [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
 
 void get_vesa_mode_info(BiosRegisters *registers, void *buffer, unsigned size);
@@ -44,8 +34,8 @@ void get_vesa_mode_info(BiosRegisters *registers, void *buffer, unsigned size);
 
 void get_vesa_mode_info(BiosRegisters *registers, void *buffer, unsigned size)
 {
+    BiosSegments segments;
     DpmiRegisters request;
-    volatile VideoSegments segments;
 
     if (video_dos_allocation == 0) {
         request.eax.words.low = 0x100;
@@ -61,13 +51,10 @@ void get_vesa_mode_info(BiosRegisters *registers, void *buffer, unsigned size)
         register_exit_callback(free_video_dos_memory);
     }
 
-    segments.words.es = (unsigned short)video_dos_segment;
+    segments.es = (unsigned short)video_dos_segment;
     registers->di = 0;
-    copy_video_to_dos(0, (unsigned short)video_dos_allocation,
-                      (unsigned)buffer,
-                      (save_video_data_segment(), segments.copy.fs_gs), size);
-    dpmi_real_mode_far_call(0x10, registers, registers,
-                            (DpmiSegments *)&segments.words);
-    copy_video_from_dos((unsigned)buffer, segments.copy.fs_gs, 0,
-                        (unsigned short)video_dos_allocation, size);
+    /* The BIOS uses ES:DI. The far copies use the protected-mode selector. */
+    _fmemcpy(DOS_BUFFER, buffer, size);
+    dpmi_real_mode_far_call(0x10, registers, registers, &segments);
+    _fmemcpy(buffer, DOS_BUFFER, size);
 }
