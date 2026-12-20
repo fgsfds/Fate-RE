@@ -38,7 +38,6 @@ FIXED_SHORT_BRANCHES = {
     # Transfer to wallmost_check_bottom_ in the separately placed wallclip object.
     'wallmost_clip_flags_': {0x111: bytes.fromhex('75 46')},
     'route_cross_zone_': {199: b'\xeb\x65'},
-    'route_choose_actor_target_': {9: b'\x75\x61'},
     'env_scan_strings_': {19: b'\x74\x13'},
     'env_allocate_and_copy_': {43: b'\x74\x54', 64: b'\x74\x1a'},
     'env_finish_vector_': {35: b'\xeb\x07'},

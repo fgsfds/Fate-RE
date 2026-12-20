@@ -652,16 +652,16 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 360,605 | 86.968% |
+| Compiler-generated instructions | 360,659 | 86.981% |
 | Compiler tables and alignment | 2,693 | 0.649% |
-| Inline assembly in C objects | 21,571 | 5.202% |
+| Inline assembly in C objects | 21,517 | 5.189% |
 | Standalone assembly, tables and alignment | 29,244 | 7.053% |
 | Unattributed code | 526 | 0.127% |
-| **Known assembly including inline assembly** | 50,815 | 12.255% |
+| **Known assembly including inline assembly** | 50,761 | 12.242% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. If all unattributed bytes are assembly, the upper bound is
-12.382% of CODE.
+12.369% of CODE.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.
 
 Historical libraries supply the following subset of standalone
@@ -1184,7 +1184,15 @@ Both builds use one 935-byte [numbered-board loader](../src/fate/numbered_board_
 
 Watcom 10.0a compiles [the input collector](../src/fate/collect_input.c) into one exact 3,097-byte object. The bundled compiler now supplies every instruction from eight C objects. Both builds have the same 278 DATA references and three calls.
 
-The [board routing setup](../src/fate/sprite_route_dispatch.c) now compiles the cache reset, the 25-way dispatch and the waypoint scan as one continuous 1,032-byte prefix. Watcom 10.5 and 10.0a both generate those bytes and the 100-byte jump table. That retains 833 compiler bytes and replaces 199 inline bytes. Only this prefix and table enter the link from this object. The [continuations](../src/fate/route_sectors.c) still provide the last 754 bytes, including 150 inline bytes. The [routing tests](../tools/check_route_sectors.py) exercise the complete frame through the shared return on cache hits and misses.
+The [board routing setup](../src/fate/sprite_route_dispatch.c) now compiles the cache reset, the 25-way dispatch and the waypoint scan as one continuous 1,032-byte prefix. Watcom 10.5 and 10.0a both generate those bytes and the 100-byte jump table. That retains 833 compiler bytes and replaces 199 inline bytes. Only this prefix and table enter the link from this object.
+
+The [continuations](../src/fate/route_sectors.c) supply the final 754 bytes
+with 96 inline bytes. Watcom 10.5 generates the script flag mask, Y bounds
+sort and tests, zone comparison and two route indices in C. Those 54 bytes
+include the two short branches past the target update and the jump to
+the next placed span for a different zone. All 46 symbolic references
+are unchanged. The [routing tests](../tools/check_route_sectors.py)
+exercise the complete frame through the shared return on cache hits and misses.
 
 The [sprite effect](../src/fate/sprite_blast.c) now matches all 532 bytes from ordinary C under Watcom 10.0a and 10.5. It retains 324 compiler bytes and replaces 208 inline bytes, including the frame setup, coordinate handling and x87 conversions. Watcom emits the three `__CHP` calls for the casts to the velocity fields. The original doubles `clipdist` at byte 18 of the sprite and leaves `xrepeat` at byte 20 unchanged. The [fixture](../tools/check_apply_sprite_blast.py) covers ten cases at three placements, including coincident coordinates and both sides of the scale clamp. It rejects both accesses when redirected to the adjacent field. The [historical link](BINARY-DEPENDENCIES.md#sprite-blast-and-x87-control) independently resolves the four float operands and all three conversion calls.
 

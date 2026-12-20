@@ -280,7 +280,11 @@ ROUTE_PATH_ENTRIES = (
     'route_choose_actor_target_',
     'route_select_target_tail_',
 )
-OBJECT_NAMES.update(dict.fromkeys(ROUTE_BOUNDS_ENTRIES + ROUTE_CROSSING_ENTRIES + ROUTE_PATH_ENTRIES, 'routesec'))
+# The conditional exit to the next zone is now compiler-generated. Verify
+# every continuation at its final offset, including the fall-through edges.
+ROUTE_ENTRIES = tuple(sorted(ROUTE_BOUNDS_ENTRIES + ROUTE_CROSSING_ENTRIES + ROUTE_PATH_ENTRIES,
+                             key=lambda name: LEAVES[name][0]))
+OBJECT_NAMES.update(dict.fromkeys(ROUTE_ENTRIES, 'routesec'))
 OBJECT_NAMES['prepwall_'] = 'prepwall'
 OBJECT_NAMES['prepwall_more_columns_'] = 'prepwall'
 OBJECT_NAMES['prepwall_last_pair_'] = 'prepwall'
@@ -6756,7 +6760,7 @@ GROUPS = {
     'tilecopy': (336, ('copytilepiece_',)),
     'prepmir': (712, ('preparemirror_',)),
     'loadart': (752, ('load_art_files_',)),
-    'routesec': (754, ROUTE_BOUNDS_ENTRIES + ROUTE_CROSSING_ENTRIES + ROUTE_PATH_ENTRIES),
+    'routesec': (754, ROUTE_ENTRIES),
     'wallmost': (646, (
         'wallmost_',
         'wallmost_flat_height_',

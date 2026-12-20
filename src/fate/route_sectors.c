@@ -56,8 +56,10 @@ extern unsigned char get_dl(void);
 #pragma aux get_dl = "" value [dl] modify exact [];
 extern short put_bx(short);
 #pragma aux put_bx = "" parm [bx] value [bx] modify exact [];
+extern short get_bx(void);
+#pragma aux get_bx = "" value [bx] modify exact [];
 extern void return_for_script_route(void);
-#pragma aux return_for_script_route = "xor bl,bl" "and bh,40h" "movsx ebx,bx" "test ebx,ebx" "jne near finish_actor_route" modify exact [ebx];
+#pragma aux return_for_script_route = "test ebx,ebx" "jne near finish_actor_route" modify exact [];
 extern void scan_route_bounds(void);
 #pragma aux scan_route_bounds = "jmp near route_check_bounds_index" aborts modify exact [];
 void route_find_actor_sprite(long frame_slot);
@@ -70,6 +72,7 @@ void route_find_actor_sprite(long frame_slot)
     put_eax(get_ax());
     put_eax(get_eax() * 44);
     put_bx(SPRITE_FIELD(extra, get_eax()));
+    put_ebx((short)(get_bx() & 0x4000));
     return_for_script_route();
     put_dl(route_actor_sequence[get_edx()]);
     ROUTE_STACK(unsigned char, 0x38) = get_dl();
@@ -87,10 +90,6 @@ extern void route_continue_bounds_if_available(void);
 #pragma aux route_continue_bounds_if_available = "cmp cx,bx" "jle near route_read_bounds" aborts modify exact [];
 extern void route_sort_x_bounds(void);
 #pragma aux route_sort_x_bounds = "cmp ebx,eax" "jge x_min" "mov esi,ebx" "jmp short x_max" "x_min:" "mov esi,eax" "x_max:" "mov ebp,esi" "jle x_done" "mov eax,ebx" "x_done:" modify exact [eax esi];
-extern void route_sort_y_bounds(void);
-#pragma aux route_sort_y_bounds = "cmp ebx,eax" "jge y_min" "mov esi,ebx" "jmp short y_max" "y_min:" "mov esi,eax" "y_max:" "jle y_done" "mov eax,ebx" "y_done:" modify exact [eax esi];
-extern void check_route_target_y_bounds(void);
-#pragma aux check_route_target_y_bounds = "cmp esi,[esp+4]" "db 7fh, 0ah" /* marker-rel8 0,+1 */ "cmp eax,[esp+4]" "db 7ch, 04h" /* marker-rel8 0,+1 */ modify exact [];
 extern void finish_bounds_iteration(void);
 #pragma aux finish_bounds_iteration = "" aborts modify exact [];
 
@@ -98,6 +97,8 @@ void route_read_bounds(long frame_slot);
 #pragma aux route_read_bounds parm routine [] aborts modify exact [eax ebx ecx esi edi];
 void route_read_bounds(long frame_slot)
 {
+    long first_y, second_y, min_y, max_y, zone;
+
     put_eax(get_cx());
     put_ebx((long)route_zone_bounds);
     put_eax(get_eax() << 4);
@@ -110,17 +111,28 @@ void route_read_bounds(long frame_slot)
     put_ebx((long)route_zone_bounds);
     put_eax(get_eax() << 4);
     put_eax(get_eax() + get_ebx());
-    put_ebx(((long *)get_eax())[1]);
-    put_eax(((long *)get_eax())[3]);
-    route_sort_y_bounds();
+
+    /* The two corners can be stored in either order. */
+    first_y = ((long *)get_eax())[1];
+    second_y = ((long *)get_eax())[3];
+    min_y = first_y < second_y ? first_y : second_y;
+    max_y = first_y > second_y ? first_y : second_y;
+    /* Keep the first endpoint in EBX through both comparisons. */
+    put_ebx(first_y);
+    put_esi(min_y);
+    put_eax(max_y);
     put_ebx(get_eax());
 
+    zone = get_ecx();
     if (get_ebp() > ROUTE_STACK(long, 8))
         goto check_actor;
     if (get_edi() < ROUTE_STACK(long, 8))
         goto check_actor;
-    check_route_target_y_bounds();
-    ROUTE_STACK(long, 0x34) = get_ecx();
+    if (get_esi() > ROUTE_STACK(long, 4))
+        goto check_actor;
+    if (get_eax() < ROUTE_STACK(long, 4))
+        goto check_actor;
+    ROUTE_STACK(long, 0x34) = zone;
 check_actor:
     if (get_edx() < get_ebp() || get_edx() > get_edi())
         goto advance;
@@ -146,8 +158,6 @@ extern void route_move_to_zone_exit(long);
 extern long absolute_long(long);
 #pragma aux absolute_long parm [eax] modify exact [eax];
 
-extern short get_bx(void);
-#pragma aux get_bx = "" value [bx] modify exact [];
 extern unsigned char put_al(unsigned char);
 #pragma aux put_al = "" parm [al] value [al] modify exact [];
 extern unsigned char put_ah(unsigned char);
@@ -158,6 +168,59 @@ extern void load_actor_y_in_ebp(void);
 #pragma aux load_actor_y_in_ebp = "mov ebp,[esp+1ch]" modify exact [];
 extern void continue_zone_route(void);
 #pragma aux continue_zone_route = "" aborts modify exact [];
+
+typedef struct {
+    long waypoint, next;
+} RouteCacheEntry;
+extern RouteCacheEntry actor_route_cache[];
+extern unsigned char route_ceiling_offsets[], route_floor_offsets[], route_widths[], route_next_hops[];
+#define ROUTE_VALUE(type, column, offset) (*(type *)(route_##column + (offset)))
+/* The path selector removes the nine arguments staged by either entry. */
+extern void push_path_argument(long);
+#pragma aux push_path_argument = "" parm routine [] modify exact [];
+extern void load_route_floor_offset(void);
+#pragma aux load_route_floor_offset = "mov ebp,dword ptr [eax+route_floor_offsets]" modify exact [];
+extern void route_select_target_tail(void);
+extern void enter_route_target_tail(void);
+#pragma aux enter_route_target_tail = "jmp near route_select_target_tail" aborts modify exact [];
+void route_choose_actor_target(long frame_slot);
+#pragma aux route_choose_actor_target parm routine [] aborts modify exact [eax ebx ecx edx esi edi];
+void route_choose_actor_target(long frame_slot)
+{
+    put_eax(ROUTE_STACK(long, 0x2c));
+    /* A shared zone takes the direct path to the target. */
+    if (get_ax() == ROUTE_STACK(short, 0x34)) {
+        put_eax(ROUTE_STACK(short, 0xc));
+        put_eax(get_eax() << 3);
+        put_eax(get_eax() + (long)actor_route_cache);
+        push_path_argument(get_eax());
+        put_eax(0);
+        put_al(ROUTE_STACK(unsigned char, 0x3c));
+        push_path_argument(get_eax());
+        put_eax(ROUTE_STACK(short, 0x34));
+        put_eax(get_eax() * 22);
+        put_edi(ROUTE_VALUE(long, ceiling_offsets, get_eax()));
+        push_path_argument(get_edi());
+        load_route_floor_offset();
+        push_path_argument(get_ebp());
+        put_edx(ROUTE_VALUE(short, widths, get_eax()));
+        push_path_argument(get_edx());
+        put_edx(ROUTE_VALUE(long, next_hops, get_eax()));
+        push_path_argument(get_edx());
+        put_ebx(ROUTE_VALUE(long, sector_lists, get_eax()));
+        put_ecx(ROUTE_VALUE(long, records, get_eax()));
+        push_path_argument(get_ebx());
+        put_eax(ROUTE_STACK(short, 0x44));
+        push_path_argument(get_ecx());
+        put_edx(ROUTE_STACK(long, 0x28));
+        put_ebx(ROUTE_STACK(long, 0x24));
+        push_path_argument(-1);
+        put_ecx(ROUTE_STACK(short, 0x24));
+        enter_route_target_tail();
+    }
+    /* The next placed span reads the route between the two zones. */
+    continue_zone_route();
+}
 
 void route_read_zone_route(long frame_slot);
 #pragma aux route_read_zone_route parm routine [] aborts modify exact [eax ebx ecx edx esi edi];
@@ -203,10 +266,6 @@ void route_read_zone_route(long frame_slot)
 
 extern short route_sprite_sector[];
 extern long route_sprite_z[], route_sector_floor_z[];
-typedef struct {
-    long waypoint, next;
-} RouteCacheEntry;
-extern RouteCacheEntry actor_route_cache[];
 #define SPRITE_AT(type, field, offset) (*(type *)((char *)route_sprite_##field + (offset)))
 #define FLOOR_AT(offset) (*(long *)((char *)route_sector_floor_z + (offset)))
 extern short get_dx(void);
@@ -215,8 +274,8 @@ extern void load_crossing_sprite(void);
 #pragma aux load_crossing_sprite = "movsx ebp,word ptr [esp+28h]" modify exact [];
 extern void changespritesect(int,int);
 #pragma aux changespritesect parm [eax] [edx] modify exact [eax edx];
-extern void load_zone_crossing_indices(void);
-#pragma aux load_zone_crossing_indices = "xor edx,edx" "mov dl,[eax+ecx+1]" "xor ebx,ebx" "dec edx" "mov bl,[eax+ecx+2]" modify exact [ebx edx];
+extern unsigned char put_bl(unsigned char);
+#pragma aux put_bl = "" parm [bl] value [bl] modify exact [];
 extern void read_crossing_x(void);
 #pragma aux read_crossing_x = "mov esi,[edi+ebx*8]" modify exact [esi];
 extern void read_crossing_sector(void);
@@ -227,6 +286,9 @@ void route_cross_zone(long frame_slot);
 #pragma aux route_cross_zone parm routine [] aborts modify exact [eax ebx ecx edx esi edi];
 void route_cross_zone(long frame_slot)
 {
+    unsigned char *row;
+    long column;
+
     put_edx(route_last_zone);
     put_edx(get_edx() + 1);
     put_edx(get_edx() * get_ebx());
@@ -235,9 +297,15 @@ void route_cross_zone(long frame_slot)
     put_eax(get_eax() - get_edx());
     put_edx(get_eax());
     put_eax((long)route_zone_routes);
-    put_eax(get_eax() + get_edx());
+    row = (unsigned char *)put_eax(get_eax() + get_edx());
 
-    load_zone_crossing_indices();
+    /* Each three-byte entry stores one-based zone and point indices. */
+    column = get_ecx();
+    put_edx(0);
+    put_dl(row[column + 1]);
+    put_ebx(0);
+    put_edx(get_edx() - 1);
+    put_bl(row[column + 2]);
     put_eax(get_dx());
     put_eax(get_eax() * 22);
     put_ebx(get_ebx() - 1);
@@ -283,13 +351,6 @@ void route_cross_zone(long frame_slot)
     finish_zone_crossing();
 }
 
-extern unsigned char route_ceiling_offsets[], route_floor_offsets[], route_widths[], route_next_hops[];
-#define ROUTE_VALUE(type, column, offset) (*(type *)(route_##column + (offset)))
-/* The path selector removes the nine arguments staged by either entry. */
-extern void push_path_argument(long);
-#pragma aux push_path_argument = "" parm routine [] modify exact [];
-extern void load_route_floor_offset(void);
-#pragma aux load_route_floor_offset = "mov ebp,dword ptr [eax+route_floor_offsets]" modify exact [];
 extern void select_sprite_path_target(void);
 #pragma aux select_sprite_path_target modify exact [eax ebx ecx edx esi edi];
 extern void restore_path_frame(void);
@@ -326,46 +387,6 @@ void route_move_to_zone_exit(long frame_slot)
     push_path_argument(get_eax());
     put_eax(ROUTE_STACK(short, 0x4c));
     continue_zone_route();
-}
-
-extern void route_select_target_tail(void);
-extern void branch_for_different_zone(void);
-#pragma aux branch_for_different_zone = "cmp ax,[esp+34h]" "db 75h,61h" modify exact [];
-extern void enter_route_target_tail(void);
-#pragma aux enter_route_target_tail = "jmp near route_select_target_tail" aborts modify exact [];
-void route_choose_actor_target(long frame_slot);
-#pragma aux route_choose_actor_target parm routine [] aborts modify exact [eax ebx ecx edx esi edi];
-void route_choose_actor_target(long frame_slot)
-{
-    put_eax(ROUTE_STACK(long, 0x2c));
-    branch_for_different_zone();
-    put_eax(ROUTE_STACK(short, 0xc));
-    put_eax(get_eax() << 3);
-    put_eax(get_eax() + (long)actor_route_cache);
-    push_path_argument(get_eax());
-    put_eax(0);
-    put_al(ROUTE_STACK(unsigned char, 0x3c));
-    push_path_argument(get_eax());
-    put_eax(ROUTE_STACK(short, 0x34));
-    put_eax(get_eax() * 22);
-    put_edi(ROUTE_VALUE(long, ceiling_offsets, get_eax()));
-    push_path_argument(get_edi());
-    load_route_floor_offset();
-    push_path_argument(get_ebp());
-    put_edx(ROUTE_VALUE(short, widths, get_eax()));
-    push_path_argument(get_edx());
-    put_edx(ROUTE_VALUE(long, next_hops, get_eax()));
-    push_path_argument(get_edx());
-    put_ebx(ROUTE_VALUE(long, sector_lists, get_eax()));
-    put_ecx(ROUTE_VALUE(long, records, get_eax()));
-    push_path_argument(get_ebx());
-    put_eax(ROUTE_STACK(short, 0x44));
-    push_path_argument(get_ecx());
-    put_edx(ROUTE_STACK(long, 0x28));
-    put_ebx(ROUTE_STACK(long, 0x24));
-    push_path_argument(-1);
-    put_ecx(ROUTE_STACK(short, 0x24));
-    enter_route_target_tail();
 }
 
 void route_select_target_tail(void);
