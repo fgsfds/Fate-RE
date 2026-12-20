@@ -1,3 +1,5 @@
+engine/bgeom.h
+engine/dmul14.h
 engine/slpsqrt.h
 engine/viewfill.h
 fate/actstate.h

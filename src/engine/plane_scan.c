@@ -4,39 +4,12 @@
  * timer call and stack restore, including its early return paths.
  */
 
-#pragma pack(1)
-typedef struct
-{
-    short wallptr, wallnum;
-    long ceilingz, floorz;
-    short ceilingstat, floorstat;
-    short ceilingpicnum, ceilingheinum;
-    signed char ceilingshade;
-    char ceilingpal, ceilingxpanning, ceilingypanning;
-    short floorpicnum, floorheinum;
-    signed char floorshade;
-    char floorpal, floorxpanning, floorypanning;
-    char visibility, filler;
-    short lotag, hitag, extra;
-} sectortype;
-
-typedef struct
-{
-    long x, y;
-    short point2, nextwall, nextsector, cstat;
-    short picnum, overpicnum;
-    signed char shade;
-    char pal, xrepeat, yrepeat, xpanning, ypanning;
-    short lotag, hitag, extra;
-} walltype;
-#pragma pack()
+#include "bgeom.h"
 
 #define MAXTILES 4096
 #define min(a,b) (((a) < (b)) ? (a) : (b))
 #define max(a,b) (((a) > (b)) ? (a) : (b))
 
-extern sectortype sector[];
-extern walltype wall[];
 extern long camera_x, camera_y, camera_z, view_ray_y, view_ray_x;
 extern long globalx1, globalx2, globaly1, globaly2, globalxpanning, globalypanning;
 extern long globalorientation, globalzd, globalshade, globvis, base_plane_visibility, globalbufplc;
@@ -82,17 +55,7 @@ extern long dmulscale10(long, long, long, long);
     parm nomemory [eax][ebx][esi][edi] \
     modify exact [eax ebx edx esi];
 
-extern long dmulscale14(long, long, long, long);
-#pragma aux dmulscale14 = \
-    "imul ebx" \
-    "xchg esi, eax" \
-    "mov ebx, edx" \
-    "imul edi" \
-    "add eax, esi" \
-    "adc edx, ebx" \
-    "shrd eax, edx, 14" \
-    parm nomemory [eax][ebx][esi][edi] \
-    modify exact [eax ebx edx esi];
+#include "dmul14.h"
 
 /* The original macro takes a word, marks the tile and protects its cache slot. */
 extern void setgotpic(short);

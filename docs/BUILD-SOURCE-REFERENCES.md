@@ -440,6 +440,39 @@ The control probe above also rebuilds `owallmost.c`, `wallmost.c`,
 
 ## Whole-unit controls
 
+### Portal visibility and point rotation
+
+The pinned October 1995 `ENGINE.OBJ` contains these complete publics.
+
+| Public | CODE offset | Bytes | Unbound SHA-256 |
+| --- | ---: | ---: | --- |
+| `cansee_` | `0xd529` | 482 | `f67cb313629651a927105657001e66f628b17b5b4f933a121cb625715a9b8550` |
+| `rotatepoint_` | `0x10b72` | 146 | `211cb14107b3a22c793e22c3d91782eca2d6ab1ecd5c010422e0c0cfa50c891f` |
+
+The [visibility search](../src/engine/cansee.c) follows the sector queue
+in `ENGINE.C` lines 6720–6769 of the tree used for the [map writer](#build-map-writer).
+The earlier build compares two wrapped products as signed longs and
+calls `lintersect` before checking a portal. Each crossing must lie
+strictly between the ceiling and floor on both sides. The shared
+[geometry declarations](../src/engine/bgeom.h) retain the plane scanner's
+40-byte sectors and 32-byte walls. The compiler emits every local branch.
+Only `add esp,44` remains inline before the jump to `copytilepiece_+330`.
+The [room fixtures](../tools/check_cansee.py) cover 16 maps including
+slopes. [Another 47 cases](../tools/check_cansee_handoff.py) move the
+routine and cleanup independently and check real intersection and height
+calls, queue order, wraparound and callee cleanup.
+
+[Point rotation](../src/engine/rotatepoint.c) follows lines 7836–7846.
+Use the [same fixed-point product](../src/engine/dmul14.h) as the plane
+scanner. Wrap the coordinate differences and negation before multiplying.
+The two products in each `dmulscale14` share a single shift. Both 15-byte
+expansions agree with the [helper ledger](../tools/data/build-inline-helpers.json).
+In the combined trial, Watcom generates a jump to `clipinsideboxline_+216`.
+This tail releases 12 local bytes, restores three registers and returns
+with `ret 12`. The [fixture](../tools/check_rotatepoint.py) checks 2,144
+cases at each placement, including all 2,048 table indices and aliased
+output pointers.
+
 ### Planar pixel reader and PCX capture
 
 The [capture unit](../src/engine/screencapture.c) keeps `readpixel16_`

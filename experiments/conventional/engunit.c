@@ -8,7 +8,9 @@
 #undef min
 #undef max
 #include "loadart.c"
+#include "clipline.c"
 #include "scrncap.c"
 #include "ceilspr.c"
+#include "rotpoint.c"
 #include "palinit.c"
 #include "setbrigh.c"

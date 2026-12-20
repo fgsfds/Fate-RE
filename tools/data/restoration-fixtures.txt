@@ -5,6 +5,7 @@ check_text_window {exe} {build}/txtout.obj | txtout
 check_text_rows {exe} {build}/txtrows.obj --frame-object {build}/txframe.obj | txtrows txframe
 check_loadtile {exe} {build}/loadart.obj | loadart
 check_permanent_tile {exe} {build}/loadart.obj | loadart
+check_rotatepoint {exe} {build} | rotpoint clipline
 check_tile_transpose {exe} {build}/tilerot.obj | tilerot
 check_view_dimensions {exe} {build}/setview.obj | setview
 check_setviewback {exe} {build}/viewback.obj | viewback
@@ -81,6 +82,7 @@ check_dos_dta_copy {exe} {build}/dosdta.obj | dosdta
 check_write_stream_descriptor {exe} {build}/dwrite.obj | dwrite
 check_write_buffer_size {build}/wrbufsz.obj | wrbufsz
 check_initksqrt {exe} {asm} {build}/c.json {build}/transcol.obj | sqrtinit transcol
+check_cansee_handoff {exe} {build} | vizporta tilecopy
 check_copytilepiece_candidate {exe} {build}/tilecopy.obj | tilecopy
 check_crt_arguments {exe} | crtparse
 check_heap_release {exe} {build}/heapfree.obj | heapfree heapul

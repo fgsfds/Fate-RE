@@ -3,6 +3,13 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+[Visibility and rotation](BUILD-SOURCE-REFERENCES.md#portal-visibility-and-point-rotation)
+gain 138 compiler bytes. The two engine functions now use 33 inline
+bytes in 628. Three release the visibility frame and the other 30
+implement the original fixed-point products. Both shared returns use
+symbolic OMF references. The [native WMAKE trial](../experiments/conventional/README.md#compiler-generated-shared-returns)
+also generates the rotation return directly.
+
 The [player activation phase](../src/fate/player_activation_motion.c)
 now occupies one 537-byte span between use and weapon handling. Watcom
 10.5 with `/3r /s /or /bt=dos` generates all 12 branches, including the
@@ -941,12 +948,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 365,363 | 88.116% |
+| Compiler-generated instructions | 365,501 | 88.149% |
 | Compiler tables and alignment | 2,722 | 0.656% |
-| Inline assembly in C objects | 17,997 | 4.340% |
+| Inline assembly in C objects | 17,859 | 4.307% |
 | Standalone assembly, tables and alignment | 28,557 | 6.887% |
 | Unattributed code | 0 | 0.000% |
-| **Known assembly including inline assembly** | 46,554 | 11.228% |
+| **Known assembly including inline assembly** | 46,416 | 11.194% |
 
 The audit accounts for every CODE byte, including tables and alignment.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.

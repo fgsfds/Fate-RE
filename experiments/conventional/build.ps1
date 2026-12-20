@@ -66,6 +66,10 @@ $sources = @{
 }
 if ($Target -eq 'native') {
     $sources = @{
+        'src/engine/bgeom.h' = 'bgeom.h'
+        'src/engine/dmul14.h' = 'dmul14.h'
+        'src/engine/clipinsideboxline.c' = 'clipline.c'
+        'src/engine/rotatepoint.c' = 'rotpoint.c'
         'src/engine/plane_scan.c' = 'planes.c'
         'src/engine/transcol.c' = 'transcol.c'
         'src/engine/load_art_files.c' = 'loadart.c'

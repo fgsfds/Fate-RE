@@ -93,7 +93,7 @@ under `/4r /s /or /bt=dos` and places it in `native.lib`. Only WMAKE,
 WCC386 with W32RUN and WLIB enter this DOS tool stage. No linker,
 libraries, harness, exit stubs or other build artifacts are inputs.
 This target tests compiler behavior before linking. Run the optional
-[object verifier](check_unit.py) with matching-decomp 2.5.172 or later.
+[object verifier](check_unit.py) with matching-decomp 2.5.173 or later.
 
 ```powershell
 $c = .\experiments\conventional\build.ps1 -Watcom $watcom -Target native
@@ -101,39 +101,42 @@ $d = .\experiments\conventional\build.ps1 -Watcom $watcom -Target native
 python experiments/conventional/check_unit.py $c $rekit --repeat $d
 ```
 
-Add `--controls <exact-build-dir>` to compare the seven accepted split
+Add `--controls <exact-build-dir>` to compare the nine accepted split
 objects, or `--historical <path-to-ENGINE.OBJ>` to confirm the shared
 returns in the [pinned comparison object](../../docs/BINARY-DEPENDENCIES.md#direct-use-of-build-objects).
 Both checks can run together after compilation. The verifier checks the
 archive member, public order, CODE digest and ordered symbolic fixups.
 Only differences within the new relative return operands are allowed
 when comparing split controls. The historical comparison checks the
-seven functions using these exits and allows the known two differing
+eight functions using these exits and allows the known two differing
 bytes of the tile reader's debug string reference.
 
-WCC386 emitted 10,119 CODE bytes in 14 functions. All 692 absolute and
+WCC386 emitted 10,490 CODE bytes in 16 functions. All 694 absolute and
 77 relative fixups stayed in order. Six branches between functions were
 already local to the split objects. Compiling the sources together turned
-another 12 external jumps into local ones, with no additional CODE bytes.
+another 13 external jumps into local ones, with no additional CODE bytes.
 
 | Caller | Jumps | Shared cleanup |
 | --- | ---: | --- |
 | `loadtile` and `load_art_files` | 5 | `transmaskvline_+0x196` |
 | `readpixel16` | 1 | `transmaskvline_+0x197` |
 | `screencapture` | 1 | `ceilspritescan_+0xd6` |
+| `rotatepoint` | 1 | `clipinsideboxline_+0xd8` |
 | `initialize_color_lookup` | 1 | `allocatepermanenttile_+0xb0` |
 | `getclosestcol` | 2 | `ceilscan_+0x64f` |
 | `setbrightness` | 2 | `ceilspritescan_+0xd3` |
 
-The PCX encoder jumps forward. The other eleven jumps go backward.
+The PCX encoder jumps forward. The other twelve jumps go backward.
 `FATE_ENGINE_UNIT` selects ordinary returns in this trial. WCC386
-generates both stack adjustments. Keep the capture port helper separate
+generates the shared cleanups. The rotation exit releases 12 local
+bytes and three saved registers before `ret 12` discards the stack
+arguments. Keep the capture port helper separate
 from the historical unprototyped ceiling helper. Giving the latter a
 typed prototype shortened the ceiling span by nine bytes. The brightness
 loop also needs its shift and byte indexing expressed separately.
 
 Two clean stages produced identical loose objects. The CODE digest was
-`5a36568883c172df9b7c5b9c894bccf943b522906cb765fe85e21f29ab7c1c04`.
+`922abd9954f8b582a16b911b01f911eba3334154dee64ffd171f569bb0b5b62d`.
 Missing intervening functions still change branch distances. The original
 public following `transmaskvline2_` also has a 32-byte switch table before
 its entry. Its eight CODE pointers target `initengine_`. Keep them outside
