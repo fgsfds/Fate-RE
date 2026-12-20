@@ -24,8 +24,9 @@ engine : engine.lib .SYMBOLIC
 # Compile the shared-return trial independently of the three link targets.
 native : native.lib .SYMBOLIC
 
-engunit.obj : engunit.c bgeom.h dmul14.h planes.c transcol.c loadart.c clipline.c &
-             scrncap.c ceilspr.c ceilscan.c ceilhl.c rotpoint.c &
+engunit.obj : engunit.c bgeom.h dmul14.h scale4.h bufbyte.h &
+             planes.c transcol.c loadart.c clipline.c scrncap.c maskdraw.c &
+             ceilspr.c ceilscan.c ceilhl.c rotpoint.c &
              palinit.c setbrigh.c
 
 native.lib : engunit.obj

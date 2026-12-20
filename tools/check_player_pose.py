@@ -22,12 +22,15 @@ def s16(v):return (v+32768)%65536-32768
 def r32(t,n,p):return unpack_from('<i',t[n],4*p)[0]
 def w32(t,n,p,v):pack_into('<I',t[n],4*p,v&0xffffffff)
 def w16(t,n,p,v):pack_into('<H',t[n],2*p,v&65535)
-def state(case):
+def state(case,scene=None):
     p=case.get('player',0);sector=case.get('sector',2)
     assert 0<=p<16 and 0<=sector<8
     arrays={n:bytearray(pack('<16i',*range(16))) for n in ('x','y','z','velocity','view','status')}
     arrays.update({n:bytearray(pack('<16h',*([1]*16))) for n in ('sector','mapping','angles')})
     arrays.update(mode=bytearray(b'\x11'*16),sectors=bytearray(b'\x79'*(40*8)),range=bytearray(pack('<5i',case.get('ceiling_z',0),100000,0,0xc000,case.get('ceiling_hit',40000))),sprites=bytearray(b'\x63'*(44*8)),count=bytearray(pack('<h',case.get('count',6))),seed=bytearray(pack('<I',0xa5a51234)))
+    if scene is not None:
+        # Keep the full interaction geometry and sector tags.
+        arrays.update({k:bytearray(scene[k]) for k in ('sprites','sectors')})
     for n,v in dict(x=10000,y=-5000,z=20000,velocity=81,view=100,status=100).items():w32(arrays,n,p,case.get(n,v))
     arrays['mode'][p]=case.get('mode',0);w16(arrays,'mapping',p,case.get('initial_mapping',1));w16(arrays,'sector',p,sector);w16(arrays,'angles',p,case.get('angle',123))
     pack_into('<i',arrays['sectors'],40*sector+8,case.get('floor',50000))

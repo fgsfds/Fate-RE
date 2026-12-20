@@ -88,6 +88,12 @@ constant made the archive and replay byte-identical.
 
 ## Compiler-generated shared returns
 
+The stage checks DOS name collisions and every quoted local include
+in the copied C and header files before starting DOSBox. For `native` it
+also checks that the WMAKE prerequisites for `engunit.obj` list the exact
+set of staged sources. A new include needs an explicit DOS name and a
+prerequisite even if the normal restoration build already copies it.
+
 The independent `native` target compiles [one engine unit](engunit.c)
 under `/4r /s /or /bt=dos` and places it in `native.lib`. Only WMAKE,
 WCC386 with W32RUN and WLIB enter this DOS tool stage. No linker,
@@ -101,32 +107,41 @@ $d = .\experiments\conventional\build.ps1 -Watcom $watcom -Target native
 python experiments/conventional/check_unit.py $c $rekit --repeat $d
 ```
 
-Add `--controls <exact-build-dir>` to compare the nine accepted split
+Add `--controls <exact-build-dir>` to compare the ten accepted split
 objects, or `--historical <path-to-ENGINE.OBJ>` to confirm the shared
 returns in the [pinned comparison object](../../docs/BINARY-DEPENDENCIES.md#direct-use-of-build-objects).
 Both checks can run together after compilation. The verifier checks the
 archive member, public order, CODE digest and ordered symbolic fixups.
 Only differences within the new relative return operands are allowed
 when comparing split controls. The historical comparison checks the
-eight functions using these exits and allows the known two differing
+nine functions using these exits and allows the known two differing
 bytes of the tile reader's debug string reference.
 
-WCC386 emitted 10,490 CODE bytes in 16 functions. All 694 absolute and
-77 relative fixups stayed in order. Six branches between functions were
+WCC386 emitted 11,825 CODE bytes in 17 functions. All 800 absolute and
+88 relative fixups stayed in order. Six branches between functions were
 already local to the split objects. Compiling the sources together turned
-another 13 external jumps into local ones, with no additional CODE bytes.
+another 14 external jumps into local ones, with no additional CODE bytes.
 
 | Caller | Jumps | Shared cleanup |
 | --- | ---: | --- |
 | `loadtile` and `load_art_files` | 5 | `transmaskvline_+0x196` |
 | `readpixel16` | 1 | `transmaskvline_+0x197` |
 | `screencapture` | 1 | `ceilspritescan_+0xd6` |
+| `drawmaskwall` | 1 | `transmaskvline_+0x196` |
 | `rotatepoint` | 1 | `clipinsideboxline_+0xd8` |
 | `initialize_color_lookup` | 1 | `allocatepermanenttile_+0xb0` |
 | `getclosestcol` | 2 | `ceilscan_+0x64f` |
 | `setbrightness` | 2 | `ceilspritescan_+0xd3` |
 
-The PCX encoder jumps forward. The other twelve jumps go backward.
+`drawmaskwall` releases its 20 local bytes and uses the same
+six-register return as `transmaskvline2`. The compiler generates both
+parts from an ordinary return. Including all of `viewfill.h` at this
+point introduced a prototype for `koutp` before `ceilspritehline`.
+Watcom changed the three VGA mask sequences, shortening that function
+by nine bytes. The [byte fill header](../../src/engine/bufbyte.h)
+keeps the port declarations out of this translation unit.
+
+The PCX encoder jumps forward. The other thirteen jumps go backward.
 `FATE_ENGINE_UNIT` selects ordinary returns in this trial. WCC386
 generates the shared cleanups. The rotation exit releases 12 local
 bytes and three saved registers before `ret 12` discards the stack

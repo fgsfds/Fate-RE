@@ -50,6 +50,19 @@ def state(case,scene=None):
     for offset,value in ((16,case.get('pic',80)),(18,case.get('overpic',90)),(26,case.get('tag',7))):field(arrays,wall,offset,value)
     after_sector=case.get('after_sector',sector);assert 0<=after_sector<1024
     pack_into('<hH',arrays['sectors'],40*after_sector+34,case.get('sector_tag',0),case.get('sector_hitag',0))
+    expected,calls=apply_use(case,arrays)
+    buttons=case.get('buttons',0x400)
+    frame=bytearray(b'\x67'*28);pack_into('<I',frame,24,0xa57c0000|buttons)
+    initial=dict(eax=0x8a9b1035,ebx=0x9bac2461,ecx=0x7ab63957,edx=0xa5c90018,esi=0xa5510000|p,edi=0xdab10536,ebp=0x7fac1982,esp=FRAME,flags=0x8d7)
+    return initial,arrays,expected,frame,calls
+def apply_use(case,arrays):
+    # The pose callback can change the input sector, angle, status and RNG.
+    p=case.get('player',0)
+    sector=r16(arrays,'sector',p)
+    wall=case.get('query_wall',1)
+    # The query stub writes its configured result even if setsprite
+    # selected another sector for the query arguments.
+    after_sector=case.get('after_sector',case.get('sector',2))
     expected={n:bytearray(v) for n,v in arrays.items()};calls=[]
     def sound():
         seed=(unpack_from('<I',expected['seed'])[0]*27584621+1)&0xffffffff;pack_into('<I',expected['seed'],0,seed)
@@ -63,7 +76,7 @@ def state(case,scene=None):
             elif field(expected,held,16)==91:field(expected,held,16,90)
             w16(expected,'held',p,-1)
     if buttons&0x400:
-        calls.append(('query',r32(expected,'x',p),r32(expected,'y',p),r32(expected,'z',p),sector,case.get('angle',123),ADDR['near_sector'],ADDR['near_wall'],ADDR['near_sprite'],ADDR['distance'],1024,3))
+        calls.append(('query',r32(expected,'x',p),r32(expected,'y',p),r32(expected,'z',p),sector,r16(expected,'angles',p),ADDR['near_sector'],ADDR['near_wall'],ADDR['near_sprite'],ADDR['distance'],1024,3))
         w16(expected,'near_sector',0,case.get('query_sector',-1));w16(expected,'near_wall',0,wall);w16(expected,'near_sprite',0,case.get('query_sprite',5));w32(expected,'distance',0,case.get('query_distance',777))
         w16(expected,'sector',p,after_sector)
         if 'after_held' in case:w16(expected,'held',p,case['after_held'])
@@ -82,9 +95,8 @@ def state(case,scene=None):
                 while r16(expected,'timer',p)<0:
                     w16(expected,'timer',p,r16(expected,'timer',p)+120);sound();calls.append(('status',p,2))
                     w32(expected,'status',p,status_value(r32(expected,'status',p)))
-    frame=bytearray(b'\x67'*28);pack_into('<I',frame,24,0xa57c0000|buttons)
-    initial=dict(eax=0x8a9b1035,ebx=0x9bac2461,ecx=0x7ab63957,edx=0xa5c90018,esi=0xa5510000|p,edi=0xdab10536,ebp=0x7fac1982,esp=FRAME,flags=0x8d7)
-    return initial,arrays,expected,frame,calls
+    return expected,calls
+
 def make_callbacks(case):
     def service(machine,pc,seen):
         if pc not in (0x51fc1,0x562e5,0x34f76,0x29317):return False

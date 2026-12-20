@@ -14,7 +14,7 @@ from unicorn.x86_const import *
 from check_start_hook import DS,image
 from verify_c_leaf import TARGET_SHA256
 ENTRY,END,PRIVATE,FRAME,CALLER=0x2c061,0x2c27a,0x3fc000,0x3fe100,0x3fee00
-USE_SIZE=ENTRY-binder.OWNER_BOUNDS[0]
+PREFIX_SIZE=ENTRY-binder.OWNER_BOUNDS[0]
 REG=dict(eax=UC_X86_REG_EAX,ebx=UC_X86_REG_EBX,ecx=UC_X86_REG_ECX,edx=UC_X86_REG_EDX,esi=UC_X86_REG_ESI,edi=UC_X86_REG_EDI,ebp=UC_X86_REG_EBP,esp=UC_X86_REG_ESP,flags=UC_X86_REG_EFLAGS)
 ADDR={k:DS+v for k,v in dict(latch=0x6306c,near_sector=0x7ded2,near_wall=0x7ded6,near_sprite=0x7ded4,sectors=0x27c3a0,walls=0x2310a0,sprites=0x2040a0).items()};ADDR['seed']=0x307e78
 def s32(v):return (v+2**31)%2**32-2**31
@@ -134,11 +134,11 @@ def replay(memory,code,case,private=False):
         # check_player_interaction executes the whole call without a skip.
         uc.emu_start(CALLER,PRIVATE+3,count=3)
         assert uc.reg_read(UC_X86_REG_EIP)==PRIVATE+3 and uc.reg_read(REG['esp'])==FRAME
-        start,stop=PRIVATE+3+USE_SIZE,CALLER+8
+        start,stop=PRIVATE+3+PREFIX_SIZE,CALLER+8
     seen=[];service=callbacks(case)
     handoff=[]
     def hook(machine,pc,size,data):
-        if private and pc==PRIVATE+3+USE_SIZE+(END-ENTRY):
+        if private and pc==PRIVATE+3+PREFIX_SIZE+(END-ENTRY):
             handoff.append({n:machine.reg_read(r) for n,r in REG.items()})
         service(machine,pc,seen)
     uc.hook_add(UC_HOOK_CODE,hook);uc.emu_start(start,stop,count=1200)
@@ -185,8 +185,8 @@ def main(exe,build):
     pointers=read_le_fixups(ref)['pointers'];refs=pointer_range(pointers,owner_start,owner_size)
     (symbol,a,b,address),=binder.SECTIONS
     body,fields=binder.bind_section(blob,symbol,address,{})
-    assert (address,b-a,len(fields))==(ENTRY-USE_SIZE,END-ENTRY+USE_SIZE,83)
-    assert sum(f[2] for f in binder.MODEL['fixups'])==16
+    assert (address,b-a,len(fields))==(ENTRY-PREFIX_SIZE,END-ENTRY+PREFIX_SIZE,118)
+    assert sum(f[2] for f in binder.MODEL['fixups'])==22
     verify_leaf_relocations(body,fields,pointers,address,code_bindings={})
     at=address-owner_start
     mixed=bytearray(owner)
@@ -199,7 +199,7 @@ def main(exe,build):
         obj=(build/(unit+'.obj')).read_bytes()
         for symbol,a,b,address in module.SECTIONS:
             control,old=module.bind_section(obj,symbol,address,{})
-            start=address-ENTRY+USE_SIZE
+            start=address-ENTRY+PREFIX_SIZE
             assert control==body[start:start+b-a]
             assert old=={p-start:v for p,v in fields.items() if start<=p<start+b-a}
     assert refs==pointer_range(pointers,owner_start,owner_size) and len(refs)==305
@@ -207,7 +207,7 @@ def main(exe,build):
     original=load(owner[ENTRY-owner_start:END-owner_start],pointer_range(pointers,ENTRY,END-ENTRY))
     placed=load(mixed[ENTRY-owner_start:END-owner_start],pointer_range(pointers,ENTRY,END-ENTRY))
     private,fields=bind_leaf_details(blob,'update_player_activation_',binder.DATA,address=PRIVATE,functions=binder.FUNCTIONS)
-    assert len(private)==1193
+    assert len(private)==1683
     assert private[:3]==bytes.fromhex('83ec08')
     assert private[-4:]==bytes.fromhex('83c408c3')
     private=load(private,{at:v+DS for at,v in fields.items()})

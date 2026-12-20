@@ -3,23 +3,27 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
-[Player use and activation](../src/fate/player_activation_motion.c)
-now runs from the held-wall check through the weapon handoff in one
-1,186-byte C body. Watcom 10.5 with `/3r /s /or /bt=dos` generates
-all 29 branches and the stack arguments for `neartag`. The 59 earlier
-C spans and 14 assembly spans become one placement, gaining 43 compiler
-bytes. The old wall-use, midpoint and tile sources remain independent
-test controls. All 83 data operands and 16 calls match.
+[Player pose, wall use and activation](../src/fate/player_activation_motion.c)
+now occupy one 1,676-byte C body. Watcom 10.5 with `/3r /s /or /bt=dos`
+generates all 42 branches. The latest change folds 55 pose spans and
+eight assembly branches into the interaction phase, gaining 20 compiler
+bytes. The earlier use change gained 43. All 118 data operands and 22
+calls match. The earlier sources remain independent test controls.
 
-This is still part of the enclosing movement function. The four exits
-reach the weapon code with ESP unchanged. In the separately callable
-object they share the return that releases the two coordinate locals.
+The sprite update saves its player number at ESP+12. The word and dword
+indices come from the same register. After the callback the code reads
+the sprite mapping and angle again. Each damage path has its own sound
+call and then shares the status adjustment. Four exits reach the weapon
+phase with ESP unchanged. In the separately callable object they share
+the return that releases the two coordinate locals.
+
 The [complete interaction test](../tools/check_player_interaction.py)
-compares the original and the relocated call in 121 cases, including a
-missing wall, repeated healing, redirected switches and changed sprite
-indices. It checks the RNG sequence, frame, memory and live registers
-on entry to activation and at the handoff. The [activation test](../tools/check_player_activation.py)
-also exercises 63 isolated suffix cases.
+checks the original and relocated call in 233 cases. It compares live
+registers at wall use, activation and weapon handoff, plus calls, frame,
+tables and RNG state. The cases include damage followed by healing and
+callbacks that change the sprite, sector, angle or status. The [activation
+test](../tools/check_player_activation.py) also exercises 63 isolated
+suffix cases.
 
 [Masked portal drawing](BUILD-SOURCE-REFERENCES.md#masked-portal-drawing)
 now uses one 1,335-byte C function in place of 100 C spans and 35
@@ -959,12 +963,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 365,638 | 88.182% |
+| Compiler-generated instructions | 365,658 | 88.187% |
 | Compiler tables and alignment | 2,722 | 0.656% |
 | Inline assembly in C objects | 17,929 | 4.324% |
-| Standalone assembly, tables and alignment | 28,350 | 6.837% |
+| Standalone assembly, tables and alignment | 28,330 | 6.832% |
 | Unattributed code | 0 | 0.000% |
-| **Known assembly including inline assembly** | 46,279 | 11.161% |
+| **Known assembly including inline assembly** | 46,259 | 11.156% |
 
 The audit accounts for every CODE byte, including tables and alignment.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.

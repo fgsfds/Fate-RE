@@ -922,6 +922,7 @@ fate/player_strafe_predicate pstrafe
 fate/player_mouse_motion pmouse
 fate/player_vertical_motion pvert
 fate/player_z_motion pzmove
+# Independent pose regression control. Only pactiv contributes pose CODE.
 fate/player_pose_motion ppose
 # Independent use regression control. Only pactiv contributes interaction CODE.
 fate/player_use_motion puse
@@ -935,6 +936,7 @@ fate/player_activation_tiles pactile
 fate/player_vertical_target_fields pvtarg
 fate/player_vertical_input_fields pvinput
 fate/player_vertical_water_fields pvwater
+# Former pose fields retained for independent checks.
 fate/player_pose_fields pposfld
 # Former use fields retained for independent checks.
 fate/player_use_fields pusefld

@@ -458,10 +458,13 @@ to the six-register return in `transmaskvline`, shared with `drawalls`.
 The 106 LE sites and all 12 relative transfers match after binding.
 
 The [geometry](../src/engine/bgeom.h), [visibility product](../src/engine/scale4.h)
-and [byte fill](../src/engine/viewfill.h) are shared with other engine
+and [byte fill](../src/engine/bufbyte.h) are shared with other engine
 sources. The product and fill occupy six and 61 bytes. The other three
 inline bytes release five locals before the shared return. A plain C
-return in a separate unit generates two extra bytes. Earlier masked-wall
+return in a separate unit generates two extra bytes. The [combined
+engine trial](../experiments/conventional/README.md#compiler-generated-shared-returns)
+lets Watcom generate both the stack adjustment and the jump to the
+original shared cleanup. Earlier masked-wall
 C fragments remain as comparison material. Only the eight count spans
 in [masked_wall_tail.c](../src/engine/masked_wall_tail.c) still supply
 sprite drawing.

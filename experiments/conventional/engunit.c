@@ -10,6 +10,9 @@
 #include "loadart.c"
 #include "clipline.c"
 #include "scrncap.c"
+#include "maskdraw.c"
+#undef min
+#undef max
 #include "ceilspr.c"
 #include "rotpoint.c"
 #include "palinit.c"

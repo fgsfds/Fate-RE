@@ -7,7 +7,7 @@
  * See docs/BUILD-SOURCE-REFERENCES.md for the Fate build differences. */
 #include "bgeom.h"
 #include "scale4.h"
-#include "viewfill.h"
+#include "bufbyte.h"
 
 #define MAXTILES 4096
 #define min(a,b) (((a) < (b)) ? (a) : (b))
@@ -16,7 +16,8 @@
 extern short maskwall[], thewall[], scan_sector[];
 extern short uwall[], dwall[], uplc[], dplc[], smost[], smoststart[];
 extern long xb1[], xb2[], swall[], lwall[], smostwallcnt, smostwall[];
-extern char smostwalltype[], picsiz[];
+extern char smostwalltype[];
+extern unsigned char picsiz[];
 extern long pow2long[], picanm[], picking_x, searchy;
 extern short tilesizy[], globalshiftval, globalpicnum;
 extern short searchit, searchsector, searchstat, searchwall;
@@ -33,11 +34,13 @@ extern void transmaskwallscan(long, long);
 extern void settransnormal(void);
 extern void settransreverse(void);
 
+#ifndef FATE_ENGINE_UNIT
 /* Release five locals before the same six-register return used by drawalls. */
 extern void drop_wall_locals(void);
 #pragma aux drop_wall_locals = "add esp,20" modify exact [];
 extern void finish_page(void);
 #pragma aux finish_page aborts modify exact [];
+#endif
 
 void drawmaskwall(short slot)
 {
@@ -146,6 +149,10 @@ void drawmaskwall(short slot)
     }
 
 done:
+#ifdef FATE_ENGINE_UNIT
+    return;
+#else
     drop_wall_locals();
     finish_page();
+#endif
 }

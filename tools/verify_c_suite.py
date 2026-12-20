@@ -7478,7 +7478,6 @@ OBJECT_NAMES.update({'vertical_player': 'pvert', 'vertical_hit_base': 'pvert', '
 
 OBJECT_NAMES.update({'z_integrate_floor': 'pzmove', 'z_global_hit_decay': 'pzmove', 'z_quiet_velocity': 'pzmove', 'z_quiet_defer_clear': 'pzmove'})
 
-OBJECT_NAMES.update({'pose_hit_clamp': 'ppose', 'pose_ceiling_clamp': 'ppose', 'pose_floor_clamp': 'ppose', 'pose_mode_test': 'ppose', 'pose_shrink_clear_high': 'ppose', 'pose_shrink_test_bit': 'ppose', 'pose_shrink_test': 'ppose', 'pose_shrink_offset': 'ppose', 'pose_shrink_view': 'ppose', 'pose_expand_clear_high': 'ppose', 'pose_expand_test_bit': 'ppose', 'pose_expand_test': 'ppose', 'pose_expand_view': 'ppose', 'pose_player_word_offset': 'ppose', 'pose_sprite_index_and_height': 'ppose', 'pose_setsprite_call': 'ppose', 'pose_reload_sprite_angle': 'ppose', 'pose_postcall_sector_test': 'ppose', 'pose_invalid_player_copy': 'ppose', 'pose_invalid_y_base': 'ppose', 'pose_invalid_player_offset': 'ppose', 'pose_invalid_sound_args': 'ppose', 'pose_valid_ceiling_compare': 'ppose', 'pose_valid_y_base_and_kind': 'ppose', 'pose_valid_sound_args': 'ppose', 'pose_valid_sound_call': 'ppose', 'pose_status_delta': 'ppose', 'pose_adjust_status_call': 'ppose'})
 
 
 OBJECT_NAMES['player_interaction_phase'] = 'pactiv'
@@ -7496,13 +7495,6 @@ OBJECT_NAMES.update({'vertical_target_clock_ebp': 'pvtarg', 'vertical_target_dea
 OBJECT_NAMES.update({'vertical_control_player': 'pvinput', 'vertical_control_jump_bit_sign': 'pvinput', 'vertical_control_jump_run_eax': 'pvinput', 'vertical_control_jump_run_test': 'pvinput', 'vertical_control_jump_velocity_load': 'pvinput', 'vertical_control_jump_velocity_sub': 'pvinput', 'vertical_control_jump_fast_sign': 'pvinput', 'vertical_control_jump_velocity_store': 'pvinput', 'vertical_control_jump_velocity_lea': 'pvinput', 'vertical_control_duck_input_eax': 'pvinput', 'vertical_control_duck_bit_widen': 'pvinput', 'vertical_control_duck_clock': 'pvinput', 'vertical_control_duck_deadline_cmp': 'pvinput', 'vertical_control_duck_run_eax': 'pvinput', 'vertical_control_duck_run_test': 'pvinput', 'vertical_control_duck_fast_sign': 'pvinput'})
 
 OBJECT_NAMES.update({'vertical_water_word_offset': 'pvwater', 'vertical_water_read_hit_timer': 'pvwater', 'vertical_water_read_sector': 'pvwater', 'vertical_water_sector_base': 'pvwater', 'vertical_water_z_base': 'pvwater', 'vertical_water_sector_pointer': 'pvwater', 'vertical_water_z_pointer': 'pvwater', 'vertical_water_save_sector': 'pvwater', 'vertical_water_y_base': 'pvwater', 'vertical_water_reload_sector': 'pvwater', 'vertical_water_y_pointer': 'pvwater', 'vertical_water_x_pointer': 'pvwater', 'vertical_water_read_timer': 'pvwater', 'vertical_water_store_timer': 'pvwater', 'vertical_water_timer_carry': 'pvwater'})
-
-OBJECT_NAMES.update({'pose_fields_ceiling_player': 'pposfld', 'pose_fields_floor_player': 'pposfld', 'pose_fields_mode_player': 'pposfld', 'pose_fields_shrink_input': 'pposfld', 'pose_fields_shrink_bit': 'pposfld', 'pose_fields_view_load': 'pposfld', 'pose_fields_can_shrink': 'pposfld', 'pose_fields_shrink_sixteenth_input': 'pposfld', 'pose_fields_shrink_value': 'pposfld', 'pose_fields_expand_input': 'pposfld', 'pose_fields_expand_bit': 'pposfld', 'pose_fields_sprite_player': 'pposfld', 'pose_fields_player_copy': 'pposfld', 'pose_fields_save_player': 'pposfld', 'pose_fields_dword_offset': 'pposfld', 'pose_fields_load_z': 'pposfld', 'pose_fields_load_y': 'pposfld', 'pose_fields_load_x': 'pposfld', 'pose_fields_inactive': 'pposfld', 'pose_fields_invalid_player': 'pposfld', 'pose_fields_sound_y': 'pposfld', 'pose_fields_sound_x': 'pposfld', 'pose_fields_reload_player': 'pposfld'})
-
-OBJECT_NAMES.update({'pose_invalid_status_delta': 'ppose', 'pose_invalid_status_player': 'ppose'})
-
-OBJECT_NAMES.update({'pose_valid_sound_sample':'ppose','pose_invalid_sound_call':'ppose'})
-
 
 OBJECT_NAMES.update({'deferred_clip_fields_player': 'pprefix', 'deferred_clip_fields_coordinate_offset': 'pprefix', 'deferred_clip_fields_read_y': 'pprefix', 'deferred_clip_fields_sector_pointer': 'pprefix', 'deferred_clip_fields_z_base': 'pprefix', 'deferred_clip_fields_read_x': 'pprefix', 'deferred_clip_fields_z_pointer': 'pprefix', 'deferred_clip_fields_save_z': 'pprefix', 'deferred_clip_fields_reload_z': 'pprefix', 'deferred_clip_fields_y_pointer': 'pprefix', 'deferred_clip_fields_x_pointer': 'pprefix', 'deferred_clip_fields_save_hit': 'pprefix', 'deferred_clip_fields_set_active': 'pprefix'})
 
@@ -7628,8 +7620,6 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['hldim'] = (
     ('masked_hline_setup_stores_', 146),
     ('translucent_hline_setup_stores_', 222),
 )
-
-
 
 FPU_ADDRESS_SYMBOLS = (
     'address_eax_disp8_',

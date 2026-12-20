@@ -16,14 +16,15 @@ GROUPS = {
     'loadart': ('loadtile_', 'allocatepermanenttile_', 'load_art_files_'),
     'clipline': ('clipinsideboxline_',),
     'scrncap': ('readpixel16_', 'screencapture_'),
+    'maskdraw': ('drawmaskwall_',),
     'ceilspr': ('ceilspritescan_', 'ceilspritehline_'),
     'rotpoint': ('rotatepoint_',),
     'palinit': ('initialize_color_lookup_', 'getclosestcol_'),
     'setbrigh': ('setbrightness_',),
 }
 
-CODE_SHA = '922abd9954f8b582a16b911b01f911eba3334154dee64ffd171f569bb0b5b62d'
-FIXUPS_SHA = '7e245959301cb646a6a9216da5c2a443d3d8f2efcf3cff030bffd02fc63ca6de'
+CODE_SHA = '6328e0f6112275663995ed13e7d6f0e39ba726dda49babee0bf8ad24870de24c'
+FIXUPS_SHA = '582f118668db8dbab77166012ec8715fad157e241b88a0dcd5ac2ccc324e90ee'
 ENGINE_SHA = '42559c74a9cd3bc22e11e6e123f3c72ac345326b66076250eab9c1915e4d8561'
 RENAMES = {'load_art_files_': 'loadpics_', 'initialize_color_lookup_': 'initfastcolorlookup_'}
 
@@ -64,9 +65,9 @@ def check_controls(rekit, obj, directory, fields, exits):
                         f'{unit} return operand')
                 remaining.remove(site)
             else:
-                retained.append(dict(field, site=site, section=dict(field['section'], size=10490)))
+                retained.append(dict(field, site=site, section=dict(field['section'], size=11825)))
         base = limit
-    require(not remaining and base == 10490 and retained == fields, 'Split CODE or ordered fixups differ')
+    require(not remaining and base == 11825 and retained == fields, 'Split CODE or ordered fixups differ')
 
 
 def check_historical(rekit, original, obj, exits):
@@ -100,12 +101,12 @@ def check(stage, rekit, controls=None, historical=None):
     require(archived['segment_sha256'] == [CODE_SHA, CODE_SHA], 'Combined CODE differs')
     fields = report(rekit, 'relocs', obj)
     digest = sha256(json.dumps(fields, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
-    require(len(fields) == 771 and sum(f['relative'] for f in fields) == 77
+    require(len(fields) == 888 and sum(f['relative'] for f in fields) == 88
             and digest == FIXUPS_SHA, 'Ordered OMF fixups differ')
     layout = report(rekit, 'omf-layout', obj, '--segment', 'CODE',
-                    '--slice', '0', '10490', '--x86-32-from', '0')
+                    '--slice', '0', '11825', '--x86-32-from', '0')
     group = {name: unit for unit, names in GROUPS.items() for name in names}
-    require(layout['layout']['size'] == 10490 and [p['name'] for p in layout['layout']['publics']]
+    require(layout['layout']['size'] == 11825 and [p['name'] for p in layout['layout']['publics']]
             == list(group), 'Public order')
     jumps = [j for j in layout['slice']['x86_32']['jumps'] if j.get('cross_public')]
     exits = {}
@@ -116,12 +117,12 @@ def check(stage, rekit, controls=None, historical=None):
         if group[source] != group[owner]:
             require(jump['immediate_width'] == 4, 'Unexpected branch width')
             exits[jump['next_site'] - 4] = (source, owner, jump['target_public']['delta'])
-    require(len(jumps) == 19 and len(exits) == 13, 'Unexpected cross-public jumps')
+    require(len(jumps) == 20 and len(exits) == 14, 'Unexpected cross-public jumps')
     if controls:
         check_controls(rekit, obj, controls, fields, exits)
     if historical:
         check_historical(rekit, historical, obj, exits)
-    return dict(code=10490, absolute=694, relative=77, shared_returns=len(exits),
+    return dict(code=11825, absolute=800, relative=88, shared_returns=len(exits),
                 owners=Counter(owner for _, owner, _ in exits.values()))
 
 

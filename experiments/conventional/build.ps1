@@ -68,6 +68,9 @@ if ($Target -eq 'native') {
     $sources = @{
         'src/engine/bgeom.h' = 'bgeom.h'
         'src/engine/dmul14.h' = 'dmul14.h'
+        'src/engine/scale4.h' = 'scale4.h'
+        'src/engine/bufbyte.h' = 'bufbyte.h'
+        'src/engine/drawmaskwall.c' = 'maskdraw.c'
         'src/engine/clipinsideboxline.c' = 'clipline.c'
         'src/engine/rotatepoint.c' = 'rotpoint.c'
         'src/engine/plane_scan.c' = 'planes.c'
@@ -82,6 +85,9 @@ if ($Target -eq 'native') {
         'experiments/conventional/engunit.c' = 'engunit.c'
     }
 }
+if (@($sources.Values | Sort-Object -Unique).Count -ne $sources.Count) {
+    throw 'Conflicting DOS source names'
+}
 foreach ($source in $sources.Keys) {
     Copy-Item -LiteralPath (Join-Path $root $source) -Destination (Join-Path $stage $sources[$source])
 }
@@ -89,6 +95,24 @@ foreach ($item in 'makefile', 'common.rsp', 'direct.rsp', 'archive.rsp', 'replay
                   'host.c', 'state.c', 'returns.asm') {
     if ($Target -eq 'native' -and $item -ne 'makefile') { continue }
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot $item) -Destination $stage
+}
+# Check literal local includes at every depth in this flat stage. Read only
+# the copies DOS sees. Do this before starting the emulator.
+$files = Get-ChildItem -LiteralPath $stage -File | Where-Object { $_.Extension -in '.c', '.h' }
+foreach ($file in $files) {
+    foreach ($line in Get-Content -LiteralPath $file.FullName) {
+        if ($line -match '^\s*#\s*include\s*"([^"]+)"' -and $Matches[1] -notin $files.Name) {
+            throw "$($file.Name) includes missing staged file $($Matches[1])"
+        }
+    }
+}
+if ($Target -eq 'native') {
+    $rules = (Get-Content -LiteralPath (Join-Path $stage 'makefile') -Raw) -replace '&\r?\n', ' '
+    if ($rules -notmatch '(?mi)^engunit\.obj\s*:\s*([^\r\n]+)') { throw 'Missing engunit.obj rule' }
+    $deps = $Matches[1].Trim() -split '\s+'
+    if (Compare-Object -ReferenceObject $files.Name -DifferenceObject $deps) {
+        throw 'engunit.obj prerequisites differ from the staged engine sources'
+    }
 }
 @"
 @echo off
