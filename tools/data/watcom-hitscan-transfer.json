@@ -1,0 +1,3059 @@
+{
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "source_sha256": "0196815e77c83e49c40fee4240722e1c689758b149650471007d9ffe6b89e7dc",
+  "objects": {
+    "hitmasks.obj": {
+      "object_sha256": "879c610fde876e2460ec8f3ed8794f542ab9437ae574b473a1ac758533ea787c",
+      "marker_object_sha256": "64523298a447cf29ee6e05820fedc99f94a010ba91f704a985d82e7aff5cc613"
+    },
+    "hitedge.obj": {
+      "object_sha256": "b9316a3d4ff6d72517005fef8da28ee2db484ac79ad8c194cefe43dd16f005f5",
+      "marker_object_sha256": "374724452f1b5d44b1c67b9cdf10ebfffef3fe8e52193a8219f3cf672461cb8f"
+    },
+    "hittrace.obj": {
+      "object_sha256": "45aa33fd9d6d000467dacb4ac930761daa61ce663da7c318d0a01f9757493560",
+      "marker_object_sha256": "dea122a6bd2f1c5e55479e2419804c0eb4e718103021b63faa7d341859faf683"
+    }
+  },
+  "transfers": [
+    {
+      "symbol": "hit_trace_000_",
+      "object": "hitmasks.obj",
+      "raw_offset": 484629,
+      "bytes": 9,
+      "compiler_bytes": 9,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        0,
+        9
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_018_",
+      "object": "hitmasks.obj",
+      "raw_offset": 484653,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        24,
+        26
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_01f_",
+      "object": "hitmasks.obj",
+      "raw_offset": 484660,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        31,
+        36
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_089_",
+      "object": "hitmasks.obj",
+      "raw_offset": 484766,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        135,
+        140
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_095_",
+      "object": "hitmasks.obj",
+      "raw_offset": 484778,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        149,
+        155
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_0ce_",
+      "object": "hitmasks.obj",
+      "raw_offset": 484835,
+      "bytes": 4,
+      "compiler_bytes": 4,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        206,
+        210
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_0e6_",
+      "object": "hitmasks.obj",
+      "raw_offset": 484859,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        230,
+        232
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_0ea_",
+      "object": "hitmasks.obj",
+      "raw_offset": 484863,
+      "bytes": 38,
+      "compiler_bytes": 0,
+      "inline_bytes": 38,
+      "inline_offsets": [
+        [
+          0,
+          38
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        234,
+        272
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_115_",
+      "object": "hitmasks.obj",
+      "raw_offset": 484906,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        277,
+        283
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_130_",
+      "object": "hitmasks.obj",
+      "raw_offset": 484933,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        304,
+        306
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_136_",
+      "object": "hitmasks.obj",
+      "raw_offset": 484939,
+      "bytes": 3,
+      "compiler_bytes": 3,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        310,
+        313
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_159_",
+      "object": "hitmasks.obj",
+      "raw_offset": 484974,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        345,
+        347
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_16e_",
+      "object": "hitmasks.obj",
+      "raw_offset": 484995,
+      "bytes": 15,
+      "compiler_bytes": 0,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          15
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        366,
+        381
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_187_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485020,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        391,
+        397
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_1bf_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485076,
+      "bytes": 25,
+      "compiler_bytes": 6,
+      "inline_bytes": 19,
+      "inline_offsets": [
+        [
+          0,
+          15
+        ],
+        [
+          21,
+          25
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        447,
+        472
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_1da_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485103,
+      "bytes": 10,
+      "compiler_bytes": 6,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          6,
+          10
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        474,
+        484
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_1e6_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485115,
+      "bytes": 12,
+      "compiler_bytes": 12,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        486,
+        498
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_1f4_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485129,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        500,
+        502
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_1fc_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485137,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        508,
+        510
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_207_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485148,
+      "bytes": 6,
+      "compiler_bytes": 0,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        519,
+        525
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_211_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485158,
+      "bytes": 4,
+      "compiler_bytes": 4,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        529,
+        533
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_222_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485175,
+      "bytes": 21,
+      "compiler_bytes": 9,
+      "inline_bytes": 12,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ],
+        [
+          15,
+          21
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        546,
+        567
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_240_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485205,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        576,
+        578
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_24b_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485216,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        587,
+        589
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_259_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485230,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        601,
+        603
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_26b_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485248,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        619,
+        621
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_26f_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485252,
+      "bytes": 4,
+      "compiler_bytes": 4,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        623,
+        627
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_275_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485258,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        629,
+        631
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_27d_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485266,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        637,
+        639
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_288_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485277,
+      "bytes": 6,
+      "compiler_bytes": 0,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        648,
+        654
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_292_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485287,
+      "bytes": 4,
+      "compiler_bytes": 4,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        658,
+        662
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_2a3_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485304,
+      "bytes": 8,
+      "compiler_bytes": 2,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        675,
+        683
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_2bb_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485328,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        699,
+        701
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_2c7_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485340,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        711,
+        713
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_2cb_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485344,
+      "bytes": 3,
+      "compiler_bytes": 3,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        715,
+        718
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_2db_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485360,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        731,
+        733
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_2f2_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485383,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        754,
+        756
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_2fa_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485391,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        762,
+        764
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_30e_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485411,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        782,
+        784
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_365_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485498,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        867,
+        872
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_371_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485510,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        881,
+        887
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_3bc_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485585,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        956,
+        958
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_3c0_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485589,
+      "bytes": 38,
+      "compiler_bytes": 0,
+      "inline_bytes": 38,
+      "inline_offsets": [
+        [
+          0,
+          38
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        960,
+        998
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_3eb_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485632,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        1003,
+        1009
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_406_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485659,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        1030,
+        1032
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_40c_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485665,
+      "bytes": 3,
+      "compiler_bytes": 3,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        1036,
+        1039
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_42f_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485700,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        1071,
+        1073
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_444_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485721,
+      "bytes": 15,
+      "compiler_bytes": 0,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          15
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        1092,
+        1107
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_45d_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485746,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        1117,
+        1123
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_47e_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485779,
+      "bytes": 9,
+      "compiler_bytes": 9,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        1150,
+        1159
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_48b_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485792,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        1163,
+        1165
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_495_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485802,
+      "bytes": 25,
+      "compiler_bytes": 6,
+      "inline_bytes": 19,
+      "inline_offsets": [
+        [
+          0,
+          15
+        ],
+        [
+          21,
+          25
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        1173,
+        1198
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_4b0_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485829,
+      "bytes": 10,
+      "compiler_bytes": 6,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          6,
+          10
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        1200,
+        1210
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_4bc_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485841,
+      "bytes": 12,
+      "compiler_bytes": 12,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        1212,
+        1224
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_4ca_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485855,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        1226,
+        1228
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_4d2_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485863,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        1234,
+        1236
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_4dd_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485874,
+      "bytes": 6,
+      "compiler_bytes": 0,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        1245,
+        1251
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_4e7_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485884,
+      "bytes": 4,
+      "compiler_bytes": 4,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        1255,
+        1259
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_4f8_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485901,
+      "bytes": 21,
+      "compiler_bytes": 9,
+      "inline_bytes": 12,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ],
+        [
+          15,
+          21
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        1272,
+        1293
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_516_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485931,
+      "bytes": 12,
+      "compiler_bytes": 12,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        1302,
+        1314
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_52e_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485955,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        1326,
+        1328
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_545_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485978,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        1349,
+        1351
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_549_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485982,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        1353,
+        1359
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_551_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485990,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        1361,
+        1363
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_559_",
+      "object": "hitmasks.obj",
+      "raw_offset": 485998,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        1369,
+        1371
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_564_",
+      "object": "hitmasks.obj",
+      "raw_offset": 486009,
+      "bytes": 6,
+      "compiler_bytes": 0,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        1380,
+        1386
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_56e_",
+      "object": "hitmasks.obj",
+      "raw_offset": 486019,
+      "bytes": 4,
+      "compiler_bytes": 4,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        1390,
+        1394
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_57f_",
+      "object": "hitmasks.obj",
+      "raw_offset": 486036,
+      "bytes": 8,
+      "compiler_bytes": 2,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        1407,
+        1415
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_597_",
+      "object": "hitmasks.obj",
+      "raw_offset": 486060,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        1431,
+        1433
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_5a3_",
+      "object": "hitmasks.obj",
+      "raw_offset": 486072,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        1443,
+        1445
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_5a7_",
+      "object": "hitmasks.obj",
+      "raw_offset": 486076,
+      "bytes": 3,
+      "compiler_bytes": 3,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        1447,
+        1450
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_5b7_",
+      "object": "hitmasks.obj",
+      "raw_offset": 486092,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        1463,
+        1465
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_5ce_",
+      "object": "hitmasks.obj",
+      "raw_offset": 486115,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        1486,
+        1488
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_5d6_",
+      "object": "hitmasks.obj",
+      "raw_offset": 486123,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        1494,
+        1496
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_5ea_",
+      "object": "hitmasks.obj",
+      "raw_offset": 486143,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        1514,
+        1516
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_65d_",
+      "object": "hitmasks.obj",
+      "raw_offset": 486258,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        1629,
+        1634
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_693_",
+      "object": "hitmasks.obj",
+      "raw_offset": 486312,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        1683,
+        1685
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_697_",
+      "object": "hitmasks.obj",
+      "raw_offset": 486316,
+      "bytes": 4,
+      "compiler_bytes": 4,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        1687,
+        1691
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_69e_",
+      "object": "hitmasks.obj",
+      "raw_offset": 486323,
+      "bytes": 15,
+      "compiler_bytes": 15,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        1694,
+        1709
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_6bc_",
+      "object": "hitmasks.obj",
+      "raw_offset": 486353,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        1724,
+        1730
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_6e7_",
+      "object": "hitmasks.obj",
+      "raw_offset": 486396,
+      "bytes": 7,
+      "compiler_bytes": 7,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        1767,
+        1774
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_6ef_",
+      "object": "hitmasks.obj",
+      "raw_offset": 486404,
+      "bytes": 11,
+      "compiler_bytes": 11,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        1775,
+        1786
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_708_",
+      "object": "hitmasks.obj",
+      "raw_offset": 486429,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        1800,
+        1806
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_71a_",
+      "object": "hitmasks.obj",
+      "raw_offset": 486447,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        1818,
+        1820
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_728_",
+      "object": "hitmasks.obj",
+      "raw_offset": 486461,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        1832,
+        1834
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_72c_",
+      "object": "hitmasks.obj",
+      "raw_offset": 486465,
+      "bytes": 3,
+      "compiler_bytes": 3,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        1836,
+        1839
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_73c_",
+      "object": "hitmasks.obj",
+      "raw_offset": 486481,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        1852,
+        1854
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_74b_",
+      "object": "hitmasks.obj",
+      "raw_offset": 486496,
+      "bytes": 6,
+      "compiler_bytes": 2,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          2,
+          6
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        1867,
+        1873
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_757_",
+      "object": "hitmasks.obj",
+      "raw_offset": 486508,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        1879,
+        1885
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_768_",
+      "object": "hitmasks.obj",
+      "raw_offset": 486525,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        1896,
+        1898
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_779_",
+      "object": "hitmasks.obj",
+      "raw_offset": 486542,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        1913,
+        1915
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_7ca_",
+      "object": "hitmasks.obj",
+      "raw_offset": 486623,
+      "bytes": 10,
+      "compiler_bytes": 10,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        1994,
+        2004
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_7ed_",
+      "object": "hitmasks.obj",
+      "raw_offset": 486658,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        2029,
+        2031
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_7f3_",
+      "object": "hitmasks.obj",
+      "raw_offset": 486664,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        2035,
+        2037
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_7fa_",
+      "object": "hitmasks.obj",
+      "raw_offset": 486671,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        2042,
+        2044
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_804_",
+      "object": "hitmasks.obj",
+      "raw_offset": 486681,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        2052,
+        2054
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_809_",
+      "object": "hitmasks.obj",
+      "raw_offset": 486686,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        2057,
+        2059
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_80d_",
+      "object": "hitmasks.obj",
+      "raw_offset": 486690,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        2061,
+        2063
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_842_",
+      "object": "hitmasks.obj",
+      "raw_offset": 486743,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        2114,
+        2120
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_855_",
+      "object": "hitmasks.obj",
+      "raw_offset": 486762,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        2133,
+        2138
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_86b_",
+      "object": "hitmasks.obj",
+      "raw_offset": 486784,
+      "bytes": 11,
+      "compiler_bytes": 11,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        2155,
+        2166
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_88a_",
+      "object": "hitmasks.obj",
+      "raw_offset": 486815,
+      "bytes": 36,
+      "compiler_bytes": 36,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        2186,
+        2222
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_8dc_",
+      "object": "hitmasks.obj",
+      "raw_offset": 486897,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        2268,
+        2274
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_8f1_",
+      "object": "hitmasks.obj",
+      "raw_offset": 486918,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        2289,
+        2295
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_902_",
+      "object": "hitmasks.obj",
+      "raw_offset": 486935,
+      "bytes": 4,
+      "compiler_bytes": 0,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          0,
+          4
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        2306,
+        2310
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_92c_",
+      "object": "hitmasks.obj",
+      "raw_offset": 486977,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        2348,
+        2353
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_946_",
+      "object": "hitmasks.obj",
+      "raw_offset": 487003,
+      "bytes": 9,
+      "compiler_bytes": 9,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        2374,
+        2383
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_97f_",
+      "object": "hitmasks.obj",
+      "raw_offset": 487060,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        2431,
+        2437
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_98f_",
+      "object": "hitmasks.obj",
+      "raw_offset": 487076,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        2447,
+        2453
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_9c8_",
+      "object": "hitmasks.obj",
+      "raw_offset": 487133,
+      "bytes": 4,
+      "compiler_bytes": 0,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          0,
+          4
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        2504,
+        2508
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_9d7_",
+      "object": "hitmasks.obj",
+      "raw_offset": 487148,
+      "bytes": 4,
+      "compiler_bytes": 0,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          0,
+          4
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        2519,
+        2523
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_a03_",
+      "object": "hitmasks.obj",
+      "raw_offset": 487192,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        2563,
+        2569
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_a16_",
+      "object": "hitmasks.obj",
+      "raw_offset": 487211,
+      "bytes": 4,
+      "compiler_bytes": 0,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          0,
+          4
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        2582,
+        2586
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_a2b_",
+      "object": "hitmasks.obj",
+      "raw_offset": 487232,
+      "bytes": 4,
+      "compiler_bytes": 0,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          0,
+          4
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        2603,
+        2607
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_a49_",
+      "object": "hitmasks.obj",
+      "raw_offset": 487262,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        2633,
+        2635
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_a57_",
+      "object": "hitmasks.obj",
+      "raw_offset": 487276,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        2647,
+        2649
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_a5b_",
+      "object": "hitmasks.obj",
+      "raw_offset": 487280,
+      "bytes": 3,
+      "compiler_bytes": 3,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        2651,
+        2654
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_a6b_",
+      "object": "hitmasks.obj",
+      "raw_offset": 487296,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        2667,
+        2669
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_a7a_",
+      "object": "hitmasks.obj",
+      "raw_offset": 487311,
+      "bytes": 6,
+      "compiler_bytes": 2,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          2,
+          6
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        2682,
+        2688
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_a86_",
+      "object": "hitmasks.obj",
+      "raw_offset": 487323,
+      "bytes": 11,
+      "compiler_bytes": 11,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        2694,
+        2705
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_aba_",
+      "object": "hitmasks.obj",
+      "raw_offset": 487375,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        2746,
+        2748
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_b10_",
+      "object": "hitmasks.obj",
+      "raw_offset": 487461,
+      "bytes": 6,
+      "compiler_bytes": 0,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        2832,
+        2838
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_b26_",
+      "object": "hitmasks.obj",
+      "raw_offset": 487483,
+      "bytes": 6,
+      "compiler_bytes": 0,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        2854,
+        2860
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_b3c_",
+      "object": "hitmasks.obj",
+      "raw_offset": 487505,
+      "bytes": 20,
+      "compiler_bytes": 8,
+      "inline_bytes": 12,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ],
+        [
+          14,
+          20
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        2876,
+        2896
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_b5a_",
+      "object": "hitmasks.obj",
+      "raw_offset": 487535,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        2906,
+        2908
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_b84_",
+      "object": "hitmasks.obj",
+      "raw_offset": 487577,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        2948,
+        2954
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_baf_",
+      "object": "hitmasks.obj",
+      "raw_offset": 487620,
+      "bytes": 7,
+      "compiler_bytes": 7,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        2991,
+        2998
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_bb7_",
+      "object": "hitmasks.obj",
+      "raw_offset": 487628,
+      "bytes": 11,
+      "compiler_bytes": 11,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        2999,
+        3010
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_bd2_",
+      "object": "hitmasks.obj",
+      "raw_offset": 487655,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        3026,
+        3032
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_be6_",
+      "object": "hitmasks.obj",
+      "raw_offset": 487675,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        3046,
+        3048
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_bf4_",
+      "object": "hitmasks.obj",
+      "raw_offset": 487689,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        3060,
+        3062
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_bf8_",
+      "object": "hitmasks.obj",
+      "raw_offset": 487693,
+      "bytes": 3,
+      "compiler_bytes": 3,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        3064,
+        3067
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_c0a_",
+      "object": "hitmasks.obj",
+      "raw_offset": 487711,
+      "bytes": 4,
+      "compiler_bytes": 0,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          0,
+          4
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        3082,
+        3086
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_c1b_",
+      "object": "hitmasks.obj",
+      "raw_offset": 487728,
+      "bytes": 6,
+      "compiler_bytes": 2,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          2,
+          6
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        3099,
+        3105
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_c27_",
+      "object": "hitmasks.obj",
+      "raw_offset": 487740,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        3111,
+        3117
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_c4a_",
+      "object": "hitmasks.obj",
+      "raw_offset": 487775,
+      "bytes": 4,
+      "compiler_bytes": 4,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        3146,
+        3150
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_c5b_",
+      "object": "hitmasks.obj",
+      "raw_offset": 487792,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        3163,
+        3165
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_c64_",
+      "object": "hitmasks.obj",
+      "raw_offset": 487801,
+      "bytes": 16,
+      "compiler_bytes": 16,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        3172,
+        3188
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_ca4_",
+      "object": "hitmasks.obj",
+      "raw_offset": 487865,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        3236,
+        3242
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_cb4_",
+      "object": "hitmasks.obj",
+      "raw_offset": 487881,
+      "bytes": 11,
+      "compiler_bytes": 11,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        3252,
+        3263
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_cc8_",
+      "object": "hitmasks.obj",
+      "raw_offset": 487901,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        3272,
+        3278
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_cdf_",
+      "object": "hitmasks.obj",
+      "raw_offset": 487924,
+      "bytes": 13,
+      "compiler_bytes": 13,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        3295,
+        3308
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_d0d_",
+      "object": "hitmasks.obj",
+      "raw_offset": 487970,
+      "bytes": 8,
+      "compiler_bytes": 8,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        3341,
+        3349
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_d2c_",
+      "object": "hitmasks.obj",
+      "raw_offset": 488001,
+      "bytes": 4,
+      "compiler_bytes": 0,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          0,
+          4
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        3372,
+        3376
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_d47_",
+      "object": "hitmasks.obj",
+      "raw_offset": 488028,
+      "bytes": 4,
+      "compiler_bytes": 0,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          0,
+          4
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        3399,
+        3403
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_d65_",
+      "object": "hitmasks.obj",
+      "raw_offset": 488058,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        3429,
+        3431
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_d71_",
+      "object": "hitmasks.obj",
+      "raw_offset": 488070,
+      "bytes": 4,
+      "compiler_bytes": 0,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          0,
+          4
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        3441,
+        3445
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_d77_",
+      "object": "hitmasks.obj",
+      "raw_offset": 488076,
+      "bytes": 3,
+      "compiler_bytes": 3,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        3447,
+        3450
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_d87_",
+      "object": "hitmasks.obj",
+      "raw_offset": 488092,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        3463,
+        3465
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_d9e_",
+      "object": "hitmasks.obj",
+      "raw_offset": 488115,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        3486,
+        3488
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_da6_",
+      "object": "hitmasks.obj",
+      "raw_offset": 488123,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        3494,
+        3500
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_df0_",
+      "object": "hitmasks.obj",
+      "raw_offset": 488197,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        3568,
+        3570
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_dfb_",
+      "object": "hitmasks.obj",
+      "raw_offset": 488208,
+      "bytes": 4,
+      "compiler_bytes": 4,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        3579,
+        3583
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_e82_",
+      "object": "hitmasks.obj",
+      "raw_offset": 488343,
+      "bytes": 15,
+      "compiler_bytes": 0,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          15
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        3714,
+        3729
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_eb1_",
+      "object": "hitmasks.obj",
+      "raw_offset": 488390,
+      "bytes": 15,
+      "compiler_bytes": 0,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          15
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        3761,
+        3776
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_ecf_",
+      "object": "hitmasks.obj",
+      "raw_offset": 488420,
+      "bytes": 12,
+      "compiler_bytes": 6,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          6,
+          12
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        3791,
+        3803
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_ee7_",
+      "object": "hitmasks.obj",
+      "raw_offset": 488444,
+      "bytes": 26,
+      "compiler_bytes": 14,
+      "inline_bytes": 12,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ],
+        [
+          20,
+          26
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        3815,
+        3841
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_f1d_",
+      "object": "hitmasks.obj",
+      "raw_offset": 488498,
+      "bytes": 6,
+      "compiler_bytes": 0,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ]
+      ],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        3869,
+        3875
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_f27_",
+      "object": "hitmasks.obj",
+      "raw_offset": 488508,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        3879,
+        3881
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_f34_",
+      "object": "hitmasks.obj",
+      "raw_offset": 488521,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        3892,
+        3894
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_f40_",
+      "object": "hitmasks.obj",
+      "raw_offset": 488533,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        3904,
+        3906
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_f46_",
+      "object": "hitmasks.obj",
+      "raw_offset": 488539,
+      "bytes": 3,
+      "compiler_bytes": 3,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        3910,
+        3913
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_f5a_",
+      "object": "hitmasks.obj",
+      "raw_offset": 488559,
+      "bytes": 13,
+      "compiler_bytes": 13,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        3930,
+        3943
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_f6d_",
+      "object": "hitmasks.obj",
+      "raw_offset": 488578,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        3949,
+        3951
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_f7b_",
+      "object": "hitmasks.obj",
+      "raw_offset": 488592,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        3963,
+        3965
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_f97_",
+      "object": "hitmasks.obj",
+      "raw_offset": 488620,
+      "bytes": 9,
+      "compiler_bytes": 9,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        3991,
+        4000
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_fa6_",
+      "object": "hitmasks.obj",
+      "raw_offset": 488635,
+      "bytes": 4,
+      "compiler_bytes": 4,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        4006,
+        4010
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_fb6_",
+      "object": "hitmasks.obj",
+      "raw_offset": 488651,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        4022,
+        4024
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_fcd_",
+      "object": "hitmasks.obj",
+      "raw_offset": 488674,
+      "bytes": 16,
+      "compiler_bytes": 16,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        4045,
+        4061
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_fe3_",
+      "object": "hitmasks.obj",
+      "raw_offset": 488696,
+      "bytes": 4,
+      "compiler_bytes": 4,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        4067,
+        4071
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_edge_xor_",
+      "object": "hitedge.obj",
+      "raw_offset": 488708,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_wall_mask_",
+      "compiler_slice": [
+        4036,
+        4038
+      ],
+      "compiler_public_bytes": 4223
+    },
+    {
+      "symbol": "hit_edge_test_",
+      "object": "hittrace.obj",
+      "raw_offset": 488710,
+      "bytes": 4,
+      "compiler_bytes": 4,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_",
+      "compiler_slice": [
+        4043,
+        4047
+      ],
+      "compiler_public_bytes": 4230
+    },
+    {
+      "symbol": "hit_trace_ffe_",
+      "object": "hitmasks.obj",
+      "raw_offset": 488723,
+      "bytes": 3,
+      "compiler_bytes": 3,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        4094,
+        4097
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_1011_",
+      "object": "hitmasks.obj",
+      "raw_offset": 488742,
+      "bytes": 9,
+      "compiler_bytes": 9,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        4113,
+        4122
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_101e_",
+      "object": "hitmasks.obj",
+      "raw_offset": 488755,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        4126,
+        4128
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_1085_",
+      "object": "hitmasks.obj",
+      "raw_offset": 488858,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        4229,
+        4235
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_1098_",
+      "object": "hitmasks.obj",
+      "raw_offset": 488877,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        4248,
+        4254
+      ],
+      "compiler_public_bytes": 4268
+    },
+    {
+      "symbol": "hit_trace_10a0_",
+      "object": "hitmasks.obj",
+      "raw_offset": 488885,
+      "bytes": 12,
+      "compiler_bytes": 12,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "hitscan_masks_",
+      "compiler_slice": [
+        4256,
+        4268
+      ],
+      "compiler_public_bytes": 4268
+    }
+  ]
+}

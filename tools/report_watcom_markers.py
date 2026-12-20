@@ -83,8 +83,8 @@ def verified_switch_tables(inventory, filename, obj):
     return tuple(result)
 
 
-# Splitting a marked helper is allowed only for this completely frozen context.
-PARTIAL_INLINE_CONTEXTS = frozenset({'pushmove_', 'nextpage_'})
+# Splitting a marked helper requires guarded full objects and exact slices.
+PARTIAL_INLINE_CONTEXTS = frozenset({'pushmove_', 'nextpage_', 'hitscan_masks_'})
 
 
 def checked_slice_boundaries(blob, symbol, image, raw_offset, pointers):
@@ -94,31 +94,37 @@ def checked_slice_boundaries(blob, symbol, image, raw_offset, pointers):
     from verify_c_leaf import (LEAF_CONTEXT_SHA256, LEAF_CONTEXT_FIXUPS,
                               LEAF_CONTEXT_RECORDS, DATA_OFFSETS, FUNCTION_ADDRESSES,
                               bind_leaf_details, verify_leaf_relocations)
-    if public == 'nextpage_':
+    layout = None
+    if public in ('nextpage_', 'hitscan_masks_'):
         from verify_c_leaf import LEAF_CONTEXT_RECORD_SHA256, LEAF_SWITCH_PREFIXES
-        guards = (LEAF_CONTEXT_SHA256, LEAF_CONTEXT_RECORD_SHA256, LEAF_SWITCH_PREFIXES)
+        guards = (LEAF_CONTEXT_SHA256, LEAF_CONTEXT_RECORD_SHA256)
+        if public == 'nextpage_':
+            import page_presentation as layout
+            guards += (LEAF_SWITCH_PREFIXES,)
+        else:
+            import hitscan_layout as layout
     else:
         guards = (LEAF_CONTEXT_SHA256, LEAF_CONTEXT_FIXUPS, LEAF_CONTEXT_RECORDS)
     if not all(public in guard for guard in guards):
         raise ValueError('Complete context guards required for partial inline attribution')
     from capstone import Cs,CS_ARCH_X86,CS_MODE_32
-    address=FUNCTION_ADDRESSES[public];codes={}
+    address = layout.ENTRY if layout else FUNCTION_ADDRESSES[public]
+    codes = {}
     code,refs=bind_leaf_details(blob,public,DATA_OFFSETS,address=address,
                                functions=FUNCTION_ADDRESSES,code_bindings=codes)
     start, end = leaf_code_bounds(symbol, len(code))
-    if public == 'nextpage_':
-        # The bundled compiler schedules the selector differently. Bind the
-        # exact placement as well as the pinned public. A partial helper can
-        # only reuse instructions that survived unchanged in the final image.
-        import page_presentation as pages
-        if (symbol, pages.OWNER, raw_offset - pages.ENTRY - 0x25600, start, end - start) not in pages.placements():
-            raise ValueError('Unknown display placement')
+    if layout:
+        # Bind the exact placement as well as the pinned public. A partial
+        # helper can only reuse instructions unchanged in the final image.
+        key = (symbol, layout.OWNER, raw_offset - layout.ENTRY - 0x25600, start, end - start)
+        if key not in layout.placements():
+            raise ValueError('Unknown partial inline placement')
         placed_at = raw_offset - 0x25600
         local = {}
         part, fields = bind_leaf_details(blob, symbol, DATA_OFFSETS, address=placed_at,
                                          functions=FUNCTION_ADDRESSES, code_bindings=local)
         if part != code[start:end] or image[raw_offset:raw_offset+len(part)] != part:
-            raise ValueError('Display slice differs from its compiler context or image')
+            raise ValueError('Inline slice differs from its compiler context or image')
         verify_leaf_relocations(part, fields, pointers, placed_at, code_bindings=local)
     else:
         base = raw_offset - start

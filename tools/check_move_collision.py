@@ -13,14 +13,13 @@ from unicorn.x86_const import (
 
 import check_move_listed_sprite as move
 import check_spritechange as change
-from check_clipmove_oracle import setup, STACK, STOP
+from check_clipmove_oracle import compiled_regions, setup, STACK, STOP
 from check_start_hook import image
 from le_fixups import read_le_fixups
 from verify_c_leaf import (
     bind_leaf_details, verify_leaf_relocations, DATA_OFFSETS, FUNCTION_ADDRESSES,
 )
 from verify_historical_zrange import ENTRY as ZRANGE, bind_verified as bind_historical_zrange
-from verify_assembly_suite import GETZRANGE_POINTERS
 
 SECTORS, WALLS, SPRITES = 0x2fc3a0, 0x2b10a0, 0x2840a0
 HEADS, FREE, PREV, NEXT = 0x30891e, 0x30911e, 0x276020, 0x279ca0
@@ -45,11 +44,12 @@ def install(exe, historical, objects, binaries, inventory):
         change_blob, 'changespritesect_', {k:v+0x80000 for k,v in change.DATA.items()},
         address=0x50bc3, functions=change.FUNCTIONS,
     )
-    historical_vertical, _ = bind_historical_zrange(exe, historical)
-    vertical = bytearray((binaries/'getzrange.bin').read_bytes())
-    assert vertical == historical_vertical
-    for site, target in GETZRANGE_POINTERS.items():
-        struct.pack_into('<I', vertical, site, target)
+    historical_vertical, data = bind_historical_zrange(exe, historical)
+    expected = bytearray(historical_vertical)
+    for site, offset in data.items():
+        struct.pack_into('<I', expected, site, offset + 0x80000)
+    vertical = compiled_regions(exe, objects, binaries, {ZRANGE: len(expected)})[ZRANGE]
+    assert vertical == expected
     slope_object = (objects/'slopepr.obj').read_bytes()
     slope, refs = bind_leaf_details(slope_object, 'getzsofslope_', DATA_OFFSETS,
                                     address=0x5e07a, functions=FUNCTION_ADDRESSES)

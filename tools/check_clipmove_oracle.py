@@ -10,17 +10,40 @@ from unicorn.x86_const import *
 from check_initksqrt import verified_code
 from check_start_hook import image
 from le_fixups import read_le_fixups
-from verify_assembly_suite import (
-    CLIPMOVE_POINTERS, GETCLIPLINES_POINTERS,
-)
 from verify_c_leaf import (
     LEAVES, DATA_OFFSETS, FUNCTION_ADDRESSES, bind_leaf_details,
     verify_leaf_relocations,
 )
-from verify_historical_cliplines import ENTRY as LINES, bind_verified
+from verify_historical_cliplines import ENTRY as LINES, SIZE as LINE_SIZE, bind_verified
 
 ENTRY, END, STACK, STOP = 0x5291f, 0x52c88, 0x3ff000, 0x3fff00
 COORDS = 0x350004
+
+
+def compiled_regions(exe, objects, binaries, regions):
+    """Load current owner ranges for the emulator, checking the raw link first."""
+    from build_object_images import code_images, place, read_inventory
+    from verify_c_leaf import pointer_range
+    pointers = read_le_fixups(exe)['pointers']
+    start = 0x25600
+    excluded = set()
+    for group in ('matching-assembly', 'matching-routines'):
+        for row in read_inventory(group):
+            raw = int(row['raw_offset'], 16)
+            if not any(base <= raw - start < base + size for base, size in regions.items()):
+                excluded.add(raw)
+    pieces = list(code_images(objects, binaries, exclude_offsets=excluded))
+    result = {}
+    for base, size in regions.items():
+        raw = base + start
+        selected = [(a, b) for a, b in pieces if raw <= a < raw + size]
+        code = place(selected, raw, size)
+        if code != exe[raw:raw+size]:
+            raise ValueError(f'Compiled region differs at {base:#x}')
+        for offset, target in pointer_range(pointers, base, size).items():
+            struct.pack_into('<I', code, offset, target)
+        result[base] = bytes(code)
+    return result
 
 
 def setup(exe, historical, objects, binaries, inventory, compiled=False):
@@ -28,27 +51,19 @@ def setup(exe, historical, objects, binaries, inventory, compiled=False):
     init, init_tail = verified_code(exe, binaries, inventory,
                                     (objects/'transcol.obj').read_bytes(),
                                     (objects/'sqrtinit.obj').read_bytes())
+    # The two shared returns now come from C objects. Neither the wall
+    # code nor its helper is a contiguous NASM binary any more.
+    regions = {0x47f04: 8, 0x51fb5: 12}
     if compiled:
-        lines = bytearray((binaries/'getcliplines.bin').read_bytes())
-        pointers = GETCLIPLINES_POINTERS
-    else:
+        regions.update({ENTRY: END - ENTRY, LINES: LINE_SIZE})
+    code = compiled_regions(exe, objects, binaries, regions)
+    if not compiled:
         historical_code, ds_offsets = bind_verified(exe, historical)
         lines = bytearray(historical_code)
-        pointers = {site: offset+0x80000 for site, offset in ds_offsets.items()}
-    for site, target in pointers.items():
-        struct.pack_into('<I', lines, site, target)
-    code = {
-        ENTRY: original[ENTRY:END], LINES: bytes(lines),
-        0x4caaa: init, 0x4abbf: init_tail,
-        0x4c944: original[0x4c944:0x4c94c],
-        0x51fbb: (binaries/'hitscan.bin').read_bytes()[-6:],
-        0x47f04: (binaries/'ceilscan.bin').read_bytes()[-8:],
-    }
-    if compiled:
-        body = bytearray((binaries/'clipmove.bin').read_bytes())
-        for site,target in CLIPMOVE_POINTERS.items():
-            struct.pack_into('<I',body,site,target)
-        code[ENTRY] = bytes(body)
+        for site, offset in ds_offsets.items():
+            struct.pack_into('<I', lines, site, offset + 0x80000)
+        code.update({ENTRY: original[ENTRY:END], LINES: bytes(lines)})
+    code.update({0x4caaa: init, 0x4abbf: init_tail, 0x4c944: original[0x4c944:0x4c94c]})
     for symbol, filename in (('inside_','inside'),('addclipline_','clipadd'),
                              ('raytrace_','raytrace'),('clipinsideboxline_','clipline'),
                              ('keepaway_','keepaway'),('rintersect_','rinterc'),

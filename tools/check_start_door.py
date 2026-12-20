@@ -19,9 +19,7 @@ from check_start_barrels import map_arrays, ART_SHA256
 from check_start_hook import image
 from check_move_listed_sprite import map_evidence
 from le_fixups import read_le_fixups
-from verify_assembly_suite import (
-    GROUP_SLICES, HITSCAN_PARTS, HITSCAN_POINTERS,
-)
+import hitscan_layout
 from verify_c_leaf import (
     bind_leaf_details, verify_leaf_relocations, DATA_OFFSETS, FUNCTION_ADDRESSES,
 )
@@ -71,26 +69,7 @@ def check(exe, objects, binaries, inventory, archive, rand_object, map_path, art
         original = image(exe)
         original_hitscan = original[0x50f15:0x51fc1]
         if reconstructed_hitscan:
-            base = 0x50f15
-            hitscan = bytearray(len(original_hitscan))
-            assembly = (binaries/'hitscan.bin').read_bytes()
-            for name, address, size in HITSCAN_PARTS:
-                offset, group_size = GROUP_SLICES[name]
-                assert len(assembly) == group_size
-                hitscan[address-base:address-base+size] = assembly[offset:offset+size]
-            for row in inventory['spans']:
-                address = int(row['loaded_address'], 16)
-                if not base <= address < base + len(hitscan):
-                    continue
-                symbol, size = row['symbol'], row['bytes']
-                obj = (objects/row['object']).read_bytes()
-                code, refs = bind_leaf_details(obj, symbol, DATA_OFFSETS, address=address,
-                                               functions=FUNCTION_ADDRESSES)
-                assert len(code) == size
-                verify_leaf_relocations(code, refs, pointers, address)
-                hitscan[address-base:address-base+size] = code
-            for site, target in HITSCAN_POINTERS.items():
-                struct.pack_into('<I', hitscan, site, target)
+            hitscan = hitscan_layout.rebuild(exe, objects, inventory)
             assert hitscan == original_hitscan
             bodies[0x50f15] = bytes(hitscan)
         else:

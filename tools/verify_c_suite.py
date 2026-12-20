@@ -8185,8 +8185,9 @@ import board_setup as _setup
 import moving_sprite_motion as _physics
 import actor_projectile as _shot
 import page_presentation as _pages
+import hitscan_layout as _hitscan
 import player_projectile as _player_shot
-for _ranged in (_one_ranged, _two_ranged, _movement, _destination, _setup, _physics, _shot, _player_shot, _pages):
+for _ranged in (_one_ranged, _two_ranged, _movement, _destination, _setup, _physics, _shot, _player_shot, _pages, _hitscan):
     _prefix = _ranged.SIZE if hasattr(_ranged, 'PREFIXES') else 0
     for _unit, (_public, _size, _) in _ranged.PUBLICS.items():
         GROUPS[_unit] = (_prefix + _size, ())

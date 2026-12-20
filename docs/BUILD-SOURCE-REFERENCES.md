@@ -84,6 +84,14 @@ instructions. Both the unbound 4,268 bytes at `_TEXT+0xd70b` and all 40
 symbolic operands match the comparison object. The build uses only C
 and its in-source Watcom helpers.
 
+The bundled compiler combines tests of the sector and wall flags. Holding
+the masked values in AX yields the expected branch distances. The final
+floor-sprite edge uses an XOR from the separate wall-mask pass, then the
+test and short jump from the default pass. The register declarations
+supply no opcodes. Verify all three complete functions as well as the
+combined routine. The default 10.5 pass places the three intersection and
+two height locals four bytes above their positions in the original frame.
+
 For [nextpage](../src/engine/nextpage.c), compare `_TEXT+0x7c8c` through
 the byte before `loadtile_` at `_TEXT+0x8303` with raw offset `0x70a96`.
 Lines 2264–2358 of the pinned Vanilla Duke `ENGINE.C` above describe two

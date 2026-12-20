@@ -83,7 +83,10 @@ checks all 1,307 instructions over 121 scenarios at the original address
 and after rebinding. Three external routines have bounded stand-ins for
 polygon membership, vertical segment intersections and portal heights.
 The tests check return values, outputs, queue order, stack cleanup and
-saved registers.
+saved registers. The same scenarios also exercise every bundled pass at
+two addresses and the full routine reconstructed from the individual C
+objects. The collision fixtures load all current owners of the shared
+returns, wall clipping and height code.
 
 Both builds use the same LE packer and must match byte for byte. The second executable,
 objects and `report.json` live in `work/restoration-build/wat100a/`.

@@ -1,5 +1,7 @@
 """Verify a complete Build ray trace at its link address and after rebinding."""
 import argparse
+from dataclasses import replace
+import json
 from collections import Counter
 from pathlib import Path
 from struct import pack, unpack
@@ -115,7 +117,7 @@ def cases():
                        inside=False, calls=(INSIDE,))
 
 
-def run(code, start, seen, *, ray=(16, 0, 0), sector=0, slopes=(None, None),
+def run(code, start, seen, *, local_shift=0, ray=(16, 0, 0), sector=0, slopes=(None, None),
         edge=8, origin_z=0, planes=(-16, 16), walls=(), sprites=(), animation=0,
         reverse=False, inside=True,
         intersect=True, heights=(-24, 24), expected=NO_HIT, calls=(), queue=(0,)):
@@ -188,7 +190,7 @@ def run(code, start, seen, *, ray=(16, 0, 0), sector=0, slopes=(None, None),
             vy, vz, ax, ay, bx, by, xp, yp, zp = unpack('<6i3I', emu.mem_read(sp + 4, 36))
             assert (vy, vz) == ray[1:] and ax == bx
             assert min(ay, by) <= ax * vy // c < max(ay, by)
-            assert (xp, yp, zp) == tuple(STACK - 0x8c + off for off in (0x30, 0x2c, 0x28))
+            assert (xp, yp, zp) == tuple(STACK - 0x8c + local_shift + off for off in (0x30, 0x2c, 0x28))
             if intersect:
                 ax_hit, ay_hit = ax, ax * vy // c
                 for address, value in zip((xp, yp, zp), (ax_hit, ay_hit, ax * vz // c)):
@@ -197,7 +199,7 @@ def run(code, start, seen, *, ray=(16, 0, 0), sector=0, slopes=(None, None),
         elif pc == HEIGHTS:
             fp, = unpack('<I', emu.mem_read(sp + 4, 4))
             assert a in (0, 1) and (d, b) == (ax_hit & 0xffffffff, ay_hit & 0xffffffff)
-            assert (c, fp) == (STACK - 0x68, STACK - 0x6c)
+            assert (c, fp) == (STACK - 0x68 + local_shift, STACK - 0x6c + local_shift)
             write(c, 'i', heights[0])
             write(fp, 'i', heights[1])
             result, cleanup = 0, 4
@@ -227,11 +229,11 @@ def run(code, start, seen, *, ray=(16, 0, 0), sector=0, slopes=(None, None),
     assert entries == queued + (-1,) * (4 - len(queued)), entries
 
 
-def exercise(start, code):
+def exercise(start, code, local_shift=0):
     seen = set()
     for i, scenario in enumerate(cases(), 1):
         try:
-            run(code, start, seen, **scenario)
+            run(code, start, seen, local_shift=local_shift, **scenario)
         except Exception as exc:
             raise AssertionError((i, scenario, exc)) from exc
     instructions = list(Cs(CS_ARCH_X86, CS_MODE_32).disasm_lite(code, 0))
@@ -240,16 +242,64 @@ def exercise(start, code):
     print(f'PASS: hitscan at {start:#x}, {i} cases, {len(seen)} of {len(instructions)} instructions')
 
 
-def check_generated(module, blob):
-    for start in (module.raw - 0x25600, 0x330000):
+def check_generated(module, blob, *, base=None):
+    for start in (module.raw - 0x25600 if base is None else base, 0x330000):
         code, data, pointers, calls = module.bind(blob, base=start, loaded=True)
         assert len(data) == 35 and not pointers
         assert Counter(calls.values()) == {INSIDE: 2, INTERSECT: 2, HEIGHTS: 1}
-        exercise(start, code)
+        # The default 10.5 public places its five address-taken locals
+        # one slot higher. All other passes use the original stack frame.
+        exercise(start, code, local_shift=4 if module.name == 'hittrace.obj' else 0)
+
+
+def boundaries(code):
+    offsets = {pc + n for pc, n, _, _ in Cs(CS_ARCH_X86, CS_MODE_32).disasm_lite(code, 0)}
+    assert len(code) in offsets
+    return {0} | offsets
+
+
+def check(executable, build):
+    import hitscan_layout as layout
+    from build_watcom100a import hitscan
+    from restoration_build import Unit
+    from verify_c_leaf import bind_leaf_details, read_le_fixups, verify_leaf_relocations
+    module = hitscan()
+    base = layout.ENTRY
+    assert module.raw == base + 0x25600 and module.instructions == layout.LENGTH
+    original = image(executable)[base:base + layout.LENGTH]
+    inventory = json.loads((build / 'c.json').read_bytes())
+    loaded = layout.rebuild(executable, build, inventory)
+    assert loaded == original
+    exercise(base, loaded)
+    target = executable[module.raw:module.end]
+    cuts = boundaries(target)
+    pointers = read_le_fixups(executable)['pointers']
+    fields, occupied = 0, set()
+    for unit, (public, size, _) in layout.PUBLICS.items():
+        blob = (build / (unit + '.obj')).read_bytes()
+        context = replace(module, unit=Unit(module.unit.source, unit), symbol=public, instructions=size)
+        check_generated(context, blob, base=base)
+        source = context.bind(blob, base=base)[0]
+        edges = boundaries(source)
+        for symbol, owner, lo, offset, n in layout.placements():
+            if unit != owner:
+                continue
+            address = base + lo
+            part, refs = bind_leaf_details(blob, symbol, DATA_OFFSETS, address=address,
+                                           functions=FUNCTION_ADDRESSES)
+            assert {lo, lo+n} <= cuts and {offset, offset+n} <= edges, symbol
+            assert part == target[lo:lo+n] == source[offset:offset+n], symbol
+            verify_leaf_relocations(part, refs, pointers, address)
+            fields += len(refs)
+            assert occupied.isdisjoint(range(lo, lo+n))
+            occupied.update(range(lo, lo+n))
+    assert (len(occupied), fields) == (1091, 6)
+    print(f'PASS: {len(occupied)} new instruction bytes, {fields} LE fields')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
-    entry = FUNCTION_ADDRESSES['hitscan_']
-    exercise(entry, image(parser.parse_args().executable.read_bytes())[entry:entry+4268])
+    parser.add_argument('build', type=Path)
+    args = parser.parse_args()
+    check(args.executable.read_bytes(), args.build)

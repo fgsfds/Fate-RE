@@ -765,6 +765,9 @@ engine/neartag_wall_tags ntagwall
 engine/neartag_wall_hit ntagwhit
 engine/neartag_sprite_gates ntagsprt
 engine/neartag_sprite_hit ntagshit
+engine/hitscan hitmasks /4r /s /or /bt=dos /dHIT_MASKS
+engine/hitscan hitedge /4r /s /or /bt=dos /dHIT_WALL
+engine/hitscan hittrace
 engine/hitscan_entry hitsent
 engine/hitscan_planes hitplane
 engine/hitscan_flat hitflat

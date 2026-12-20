@@ -56,6 +56,27 @@ extern int rintersect(long, long, long, long, long, long, long, long, long, long
                       long *, long *, long *);
 extern void getzsofslope(short, long, long, long *, long *);
 
+/* The bundled compiler tests individual bits directly. Keep the masked
+ * values in AX to recover the earlier schedule. A separate pass holds
+ * just the wall mask in EAX for the last floor-sprite edge comparison.
+ * Both declarations constrain registers without emitting instructions. */
+#if defined(HIT_MASKS)
+extern short masked(short);
+#pragma aux masked = parm [ax] value [ax] modify exact [];
+#define PLANE_SLOPE(flags) masked((flags) & 2)
+#define WALL_BLOCKS(flags) masked((flags) & 64)
+#define hitscan hitscan_masks
+#elif defined(HIT_WALL)
+extern long blocked(long);
+#pragma aux blocked = parm [eax] value [eax] modify exact [];
+#define PLANE_SLOPE(flags) ((flags) & 2)
+#define WALL_BLOCKS(flags) blocked((flags) & 64)
+#define hitscan hitscan_wall_mask
+#else
+#define PLANE_SLOPE(flags) ((flags) & 2)
+#define WALL_BLOCKS(flags) ((flags) & 64)
+#endif
+
 /* This Build version normalizes a signed magnitude in even bit steps.
  * The table supplies a root with ten fractional bits. */
 extern long nsqrtasm(long);
@@ -131,7 +152,7 @@ int hitscan(long xs, long ys, long zs, short sectnum, long vx, long vy, long vz,
         /* Slope denominators use the first edge of the sector.
          * Shift before taking the magnitude, including for odd negatives. */
         x1 = 0x3fffffff;
-        if (sec->ceilingstat&2)
+        if (PLANE_SLOPE(sec->ceilingstat))
         {
             wal = &wall[sec->wallptr]; wal2 = &wall[wal->point2];
             dax = wal2->x-wal->x; day = wal2->y-wal->y;
@@ -162,7 +183,7 @@ int hitscan(long xs, long ys, long zs, short sectnum, long vx, long vy, long vz,
                 y1 = ys + mulscale30(vy,i);
             }
         }
-        if ((klabs(x1-xs)+klabs(y1-ys) < klabs((*hitx)-xs)+klabs((*hity)-ys)))
+        if (klabs(x1-xs)+klabs(y1-ys) < klabs((*hitx)-xs)+klabs((*hity)-ys))
             if (inside(x1,y1,dasector) != 0)
             {
                 *hitsect = dasector; *hitwall = -1; *hitsprite = -1;
@@ -170,7 +191,7 @@ int hitscan(long xs, long ys, long zs, short sectnum, long vx, long vy, long vz,
             }
 
         x1 = 0x3fffffff;
-        if (sec->floorstat&2)
+        if (PLANE_SLOPE(sec->floorstat))
         {
             wal = &wall[sec->wallptr]; wal2 = &wall[wal->point2];
             dax = wal2->x-wal->x; day = wal2->y-wal->y;
@@ -201,7 +222,7 @@ int hitscan(long xs, long ys, long zs, short sectnum, long vx, long vy, long vz,
                 y1 = ys + mulscale30(vy,i);
             }
         }
-        if ((klabs(x1-xs)+klabs(y1-ys) < klabs((*hitx)-xs)+klabs((*hity)-ys)))
+        if (klabs(x1-xs)+klabs(y1-ys) < klabs((*hitx)-xs)+klabs((*hity)-ys))
             if (inside(x1,y1,dasector) != 0)
             {
                 *hitsect = dasector; *hitwall = -1; *hitsprite = -1;
@@ -221,7 +242,7 @@ int hitscan(long xs, long ys, long zs, short sectnum, long vx, long vy, long vz,
             if (klabs(intx-xs)+klabs(inty-ys) >= klabs((*hitx)-xs)+klabs((*hity)-ys)) continue;
 
             nextsector = wal->nextsector;
-            if ((nextsector < 0) || (wal->cstat&64))
+            if ((nextsector < 0) || WALL_BLOCKS(wal->cstat))
             {
                 *hitsect = dasector; *hitwall = z; *hitsprite = -1;
                 *hitx = intx; *hity = inty; *hitz = intz;
