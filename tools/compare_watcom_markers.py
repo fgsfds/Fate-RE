@@ -475,7 +475,11 @@ def branch_target_pair(ordinary, marked, symbol, base, probe, before, after,
             external_call = True
     # A newly accepted call must return through the verified suffix rather
     # than fall through into an adjacent public that was not compared here.
-    return not external_call or (not unverified_transfer and bytes(suffix_a[-1].bytes) == b'\xc3')
+    # Near RET can also discard the callee's stack arguments. The suffix
+    # comparison above covers the complete immediate in both compilations.
+    last = bytes(suffix_a[-1].bytes)
+    near_return = last == b'\xc3' or (len(last) == 3 and last[0] == 0xc2)
+    return not external_call or (not unverified_transfer and near_return)
 
 
 def compare(ordinary, marked, symbol, verified_tables=(), *, invocation_ranges=None, linked_end=None,

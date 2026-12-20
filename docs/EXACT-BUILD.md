@@ -240,6 +240,13 @@ four calls. A [second placement](../tools/check_game_receive_packets.py)
 at 0x70000 exercises all 244 instructions in 104 cases, including checksum
 ring wrap, text delays and adjustments to the last tick.
 
+The twenty-third module compiles the [two wall scans](../src/engine/wall_columns.c)
+in one object. The masked scan makes six jumps into the opaque scan,
+four to its epilogue and two to the timer call. Keeping both functions
+together lets Watcom share the return and its stack cleanup. The
+[wall tests](../tools/check_wall_columns.py) cover all 1,689 instructions
+at the original address and again at 0x330000 in 98 cases.
+
 The [polygon clipper](../src/engine/clip_automap_polygon.c) keeps the
 earlier C sections. The normal C return generates the 88-byte frame release.
 The second compile with `CLIP_SHARED_RETURN` contributes just the external

@@ -377,6 +377,24 @@ def packet_reader():
     return Module(unit, 'receive_packets_', 916, 0, data, 'check_game_receive_packets', calls)
 
 
+def wall_columns():
+    data = (
+        '_bufplce', '_chainplace', '_chainstat', '_frameplace', '_globalhoriz', '_globalpal',
+        '_globalpicnum', '_globalshade', '_globalshiftval', '_globalxpanning', '_globalyscale',
+        '_globalzd', '_globvis', '_gotpic', '_palookup', '_palookupoffse', '_picsiz', '_pow2char',
+        '_pow2long', '_room_lower_clip', '_room_upper_clip', '_startdmost', '_startumost',
+        '_tilesizx', '_tilesizy', '_viewoffset', '_vince', '_vplce', '_walock', '_waloff',
+        '_windowx1', '_windowy1', '_ydimen', '_ylookup',
+    )
+    calls = (
+        'faketimerhandler_', 'getpalookup_', 'loadtile_', 'mvlineasm1_', 'mvlineasm4_',
+        'prevlineasm1_', 'setupmvlineasm_', 'setupvlineasm_', 'vlineasm1_', 'vlineasm4_',
+    )
+    return Module(Unit('engine/wall_columns', 'wcols100'), 'wallscan_', 6219, 0, data,
+                  'check_wall_columns', calls, marker_name='wcolsmit',
+                  following=((3082, 'maskwallscan_'),))
+
+
 MODULES = (
     Module(Unit('fate/sector_panning', 'pan100'), 'update_sector_panning_', 262, 48,
            ('_sector', '_pan_sectors', '_pan_sector_count', '_actor_clock'), 'check_sector_panning'),
@@ -396,6 +414,7 @@ MODULES = (
     clip_lines(),
     wall_push(),
     packet_reader(),
+    wall_columns(),
 )
 
 

@@ -114,6 +114,23 @@ This rebuilds the retained `ceilscan_entry.c`, `ceilscan_tail.c`,
 directory and checks all 36 sections. It also checks the 29 sections from
 the four earlier wall projections below. None enters the current link.
 
+### Wall scans
+
+[The two scans](../src/engine/wall_columns.c) follow the earlier paths
+in the pinned `ENGINE.C` lines 2332–2863, before the March 20, 1996 changes.
+In `ENGINE.OBJ`, `wallscan` starts at CODE offset `0x4d7c` and `maskwallscan`
+at `0x5986`. They end together at the exclusive boundary `0x65c7`. Binding
+the data references and calls reproduces the demo at file offsets
+`0x6db86` through `0x6f3d0`. Preserve the default promotions for `koutp`
+in `PRAGMAS.H`. A long, long prototype changes the frame and instruction
+order in Watcom 10.0a.
+
+Each function retains the 44-byte `setgotpic` sequence in the helper
+ledger, six six-byte `mulscale16` operations and two one-byte port writes.
+The [fixture](../tools/check_wall_columns.py) checks the port writes,
+clip bounds, texture column selection, lighting, timer and lane order for
+both packed and planar displays.
+
 ### Wall projection
 
 [The two functions](../src/engine/wall_projection.c) use the short sector

@@ -3,6 +3,16 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+[Opaque and masked walls](../src/engine/wall_columns.c) now compile as
+two complete functions with Watcom 10.0a. The object replaces 784 sections
+from 20 C objects and two standalone assembly inputs. It reproduces 6,219
+bytes, 368 DATA references and 45 calls. Of the 702 standalone bytes, C
+recovers 626. The remaining 76 bytes implement fixed-point multiplication
+and port output. Two original `setgotpic` expansions also account for 88
+bytes previously matched in C, for a net reduction of 538 assembly bytes.
+The bundled build keeps all the earlier fragments. See the
+[source evidence](BUILD-SOURCE-REFERENCES.md#wall-scans).
+
 [Wall projection](../src/engine/wall_projection.c) now builds as two
 complete functions. Both compilers generate the 3,752 bytes, 152 DATA
 references and one call between the functions. The four [split

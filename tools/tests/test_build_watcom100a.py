@@ -97,6 +97,23 @@ class HistoricalModules(unittest.TestCase):
         self.assertIn('ntagsprt', watch)
         self.assertIn(module.raw, module.prior)
 
+    def test_wall_columns_replace_only_the_two_complete_ranges(self):
+        from restoration_registry import fixtures
+        from verify_c_leaf import FUNCTION_ADDRESSES
+        module = alt.wall_columns()
+        self.assertIn(module, alt.MODULES)
+        self.assertEqual((module.raw, module.end, module.prefix), (0x6db86, 0x6f3d1, 0))
+        self.assertEqual(module.regions, ((0, 3082, 'wallscan_'), (3082, 6219, 'maskwallscan_')))
+        self.assertEqual(module.end, FUNCTION_ADDRESSES['transmaskwallscan_'] + 0x25600)
+        self.assertEqual((len(module.prior), len(module.replaces)), (784, 22))
+        self.assertEqual((len(set(module.data)), len(set(module.calls))), (34, 10))
+        self.assertIn('wat100a/wcolsmit.obj', alt.artifacts())
+        self.assertEqual({n for n in module.replaces if n.endswith('.bin')},
+                         {'wallscan.bin', 'maskwallscan.bin'})
+        watch = next(f.objects for f in fixtures() if f.script == module.fixture)
+        self.assertEqual(watch, {Path(n).stem for n in module.replaces if n.endswith('.obj')})
+        self.assertTrue({'spdsp', 'spfmat'} <= watch)
+
     def test_wall_push_replaces_the_complete_scan(self):
         module = alt.wall_push()
         self.assertEqual((module.raw, module.instructions, module.prefix), (0x794dd, 999, 0))

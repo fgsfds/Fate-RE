@@ -14,12 +14,12 @@ def object_with_code(code, additional_public=b''):
 
 
 def shared_call_object(marked=False, *, callee=b'callee', relocated=True, addend=0, flat=True,
-                       terminal_return=True, indirect=b''):
+                       terminal_return=True, indirect=b'', ret=b'\xc3', delta=0):
     prefix = b'\xf1\x90\xf4' if marked else b'\x90'
     body = prefix + b'\xe8' + addend.to_bytes(4, 'little') + b'\x89\xc3'
-    body += indirect + (b'\xc3' if terminal_return else b'\x90')
+    body += indirect + (ret if terminal_return else b'\x90')
     # Wrapper tail enters the earlier CALL, not its public.
-    code = body + bytes((0xeb, (len(prefix)-len(body)-2)&255))
+    code = body + bytes((0xeb, (len(prefix)-len(body)-2+delta)&255))
     blob = record(0x96, b'\x05_TEXT\x04CODE\x04' + (b'FLAT' if flat else b'FALT'))
     blob += record(0x99, b'\x69' + len(code).to_bytes(4, 'little') + b'\x01\x02\x00')
     blob += record(0x9a, b'\x03')
@@ -170,6 +170,23 @@ class MarkerRetryTests(unittest.TestCase):
         ordinary = shared_call_object()
         self.assertEqual(compare(ordinary, ordinary, 'wrapper'), (2, 0, [], [], 0))
         self.assertEqual(compare(ordinary, shared_call_object(True), 'wrapper'), (2, 0, [], [], 0))
+
+    def test_shared_tail_accepts_exact_stack_cleanup(self):
+        pop_args = bytes.fromhex('c2 08 00')
+        ordinary = shared_call_object(ret=pop_args)
+        self.assertEqual(compare(ordinary, shared_call_object(True, ret=pop_args), 'wrapper'),
+                         (2, 0, [], [], 0))
+        for changed in (dict(ret=bytes.fromhex('c2 04 00')), dict(ret=bytes.fromhex('c2 08 01')),
+                        dict(ret=pop_args, callee=b'other'), dict(ret=pop_args, delta=5),
+                        dict(ret=pop_args, delta=1)):
+            with self.subTest(changed=changed), self.assertRaises((ValueError, KeyError)):
+                compare(ordinary, shared_call_object(True, **changed), 'wrapper')
+
+    def test_shared_tail_rejects_far_and_prefixed_returns(self):
+        for opcode in ('cb', 'ca 08 00', '66 c2 08 00'):
+            ret = bytes.fromhex(opcode)
+            with self.subTest(opcode=opcode), self.assertRaisesRegex(ValueError, 'Instruction changed'):
+                compare(shared_call_object(ret=ret), shared_call_object(True, ret=ret), 'wrapper')
 
     def test_shared_tail_rejects_changed_external_callee(self):
         with self.assertRaisesRegex(ValueError, 'Instruction changed'):

@@ -262,6 +262,7 @@ check_maskwallscan_group_bounds --exe {exe} --output {build}/maskwallscan-group-
 check_maskwallscan_group_shared --exe {exe} --output {build}/maskwallscan-group-shared-behavior.json | mwgpband
 check_maskwallscan_group_trailing --exe {exe} --output {build}/maskwallscan-group-trailing-behavior.json | mwgptrl
 check_maskwallscan_remainder --exe {exe} --output {build}/maskwallscan-remainder-behavior.json | mwcolclp mwcolmat mwcolras mwgpshd mwgptx mwrem mwsetup
+check_wall_columns {exe} | mwcolclp mwcolmat mwcolras mwentry mwgpband mwgpbd mwgpclip mwgpshd mwgptrl mwgptx mwrem mwsetup mwtrim owclip owgroup owraster owrem owsetup spdsp spfmat
 check_wallscan_entry --exe {exe} --output {build}/wallscan-entry-behavior.json | mwentry spdsp spfmat
 check_wallscan_setup --exe {exe} --output {build}/wallscan-setup-behavior.json | mwgpbd mwgpshd mwrem mwsetup owsetup
 check_wallscan_clip_raster --exe {exe} --output {build}/wallscan-clip-raster-behavior.json | mwcolclp mwcolmat mwcolras mwgpband mwgpbd mwgpclip mwgpshd mwgptx mwrem owclip owraster spdsp
