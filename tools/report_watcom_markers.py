@@ -41,11 +41,6 @@ def verified_switch_tables(inventory, filename, obj):
     if filename == 'stdrows.obj':
         from bind_banked_graphics import verified_context_tables
         return verified_context_tables(obj, routine_rows, table_rows)
-    if table_rows and filename == 'serialin.obj':
-        from bind_serial_init import IPX_CONTEXT_SLICES
-        # These aliases select slices from the earlier IPX public. The serial
-        # jump table is placed from the real serial initializer public only.
-        routine_rows = [row for row in routine_rows if row['symbol'] not in IPX_CONTEXT_SLICES]
     if any(leaf_public_name(row['symbol']) == 'setgamemode_dispatch_context_' for row in routine_rows):
         from bind_setgamemode_dispatch import verified_context_tables
         return verified_context_tables(obj, routine_rows, table_rows)

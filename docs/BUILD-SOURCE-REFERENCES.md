@@ -451,8 +451,26 @@ commit `e75bb067c0d3eba8f716b7781a5c5b6ec93cc2d4`:
 
 | Member | SHA-256 | Local consumers |
 | --- | --- | --- |
-| `MULTI.C` | `1dae938eb772e05e424c0185ef6ea83745ea62ba8bb7528846f3a82a77bf467f` | `src/network/netsend.c`, `sendpacket.c`, `getpkt.c`, `netctrl.c`, `serialin.c` |
+| `MULTI.C` | `1dae938eb772e05e424c0185ef6ea83745ea62ba8bb7528846f3a82a77bf467f` | `src/network/netsend.c`, `sendpacket.c`, `getpkt.c`, `netctrl.c`, `ipxctx.c`, `serialin.c`, `src/fate/network_initialize.c`, `network_shutdown.c` |
 | `GAME.C` | `054f06aa497958293fe2224064d25ab752d21fc313c1dd3755ec53999ba3b67d` | `src/fate/receive_packets.c`, `receive_checksums.c`, `receive_parity.c`, `faketimerhandler.c`, `draw_map_overlays.c`, `render_gameplay_frame.c`, `tagcode.c` |
+
+Lines 153–363 of `MULTI.C` cover initialization, shutdown, IPX, serial
+setup and socket close. Line 78 declares the two volatile queue indices.
+Fate uses INT 2Fh and INT 7Ah directly for discovery and the socket.
+The real-mode buffer layout and peer-number calculation follow the historical
+source. The 32-bit flat Watcom model cannot declare ES as an interrupt
+clobber. The discovery result in ES:DI is unused here. The original
+consumes AL and leaves EDI volatile. The guest tests model the status
+and EDI, without simulating the real-mode driver or changing ES.
+
+Compiling the [group](../src/fate/network_initialize.c) with
+`/4r /s /or /bt=dos` in Watcom 10.0a and 10.5 produces the five publics at
+offsets 24, 293, 337, 362 and 1,324. Placing the socket close directly
+after shutdown allows fallthrough. The two conditional exits target the
+previous RET. The serial exits share the IPX restore at offset 1,301.
+The [binder](../tools/bind_network_init.py) checks the four branch targets
+and leaves the displacements intact. All 147 DATA and 12 CODE pointers
+and 18 calls use the ordinary OMF group path.
 
 Preserve ordinary-char alias reloads and unsigned wrapping before signed shifts.
 History peer -1 uses proven target DS overlays, not separate portable arrays.

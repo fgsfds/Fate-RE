@@ -75,7 +75,7 @@ fate/save_board_sprites savboard
 fate/restore_level_modifications levrest
 fate/save_level_modifications levsave
 fate/network_socket ipxsock
-fate/network_initialize initnet /4r /s /bt=dos
+fate/network_initialize initnet
 fate/parse_video_mode vidparse
 fate/prompt_video_settings prvset
 fate/sprite_navigation_data navdata
@@ -287,7 +287,6 @@ fate/config_boolean_write cfgbool
 fate/config_remove cfgrem
 fate/text_selection itemsel
 fate/network_ready netready
-fate/network_shutdown netstop
 fate/vesa_dac dacwidth
 engine/load_palette loadpal
 engine/raster_setup raspatch
@@ -533,7 +532,6 @@ fate/status_panel statpan
 fate/gameplay_update gamup
 network/netsend netsend
 network/sendpacket sendpack
-network/serialin serialin
 fate/receive_packets recvpkt
 fate/receive_checksums recvcrc
 fate/receive_parity recvpar

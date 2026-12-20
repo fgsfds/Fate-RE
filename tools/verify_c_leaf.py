@@ -614,7 +614,6 @@ DATA_OFFSETS.update({
 })
 FUNCTION_ADDRESSES.update({
     'uninitmultiplayers_': 0x4164f,
-    'network_init_return_': 0x4164e,
     'shutdown_serial_network_': 0x41cde,
     'shutdown_step_b_': 0x34bf6,
     'shutdown_step_c_': 0x37a68,
@@ -3388,37 +3387,6 @@ INTERNAL_EPILOGUE_ALIASES = {
 }
 
 
-# Watcom emits both shutdown early exits to a local RET. In FATE those
-# conditional jumps use the equivalent RET owned by network initialization.
-INTERNAL_SHORT_RETURNS = {
-    'uninitmultiplayers_': (
-        'network_init_return_', 0x44, ((0x08, 0x7e), (0x2a, 0x7c)),
-    ),
-}
-
-
-def bind_short_returns(code, symbol, address, functions, fixup_fields):
-    if symbol not in INTERNAL_SHORT_RETURNS:
-        return
-    target_symbol, local_ret, branches = INTERNAL_SHORT_RETURNS[symbol]
-    if address is None or target_symbol not in (functions or {}):
-        raise ValueError('Short return requires loaded source and target addresses')
-    if local_ret >= len(code) or code[local_ret] != 0xc3:
-        raise ValueError('Expected compiler-local near return')
-    for site, opcode in branches:
-        if (site + 2 > len(code) or code[site] != opcode
-                or fixup_fields.intersection(range(site, site + 2))):
-            raise ValueError('Invalid short return branch')
-        original = int.from_bytes(code[site + 1:site + 2], 'little', signed=True)
-        if site + 2 + original != local_ret:
-            raise ValueError('Unexpected local short return target')
-        displacement = functions[target_symbol] - (address + site + 2)
-        if not -128 <= displacement <= 127:
-            raise ValueError('Shared return is outside short branch range')
-        code[site + 1] = displacement & 0xff
-
-
-
 # Status-panel body; its 84-byte entry remains separately verified assembly.
 LEAVES['draw_status_panel_'] = (0x35cce, 608)
 FUNCTION_ADDRESSES.update({'draw_status_panel_': 0x1067a,
@@ -4190,7 +4158,6 @@ def bind_leaf_details(blob, symbol, values, *, address=None, functions=None,
         bind_section_branches(code, public_name, address, functions, fields, kept_start, kept_end)
     if seen_prefix_fixups != set(prefix_fixups):
         raise ValueError('Missing retained assembly prefix relocation')
-    bind_short_returns(code, public_name, address, functions, fields)
     if code_bindings is not None:
         code_bindings.update((site - kept_start, ref) for site, ref in generated_code_bindings.items()
                              if kept_start <= site < kept_end)
@@ -4555,7 +4522,6 @@ LEAVES.update({
     'settransnormal_': (0x999d0, 127),
     'settransreverse_': (0x99a50, 127),
     'nsqrt_': (0x7206e, 60),
-    'uninitmultiplayers_': (0x66c4f, 69),
     'deletespritesect_': (0x7601d, 211),
     'deletespritestat_': (0x760f0, 211),
     'insertspritesect_': (0x75ecd, 158),
@@ -4699,10 +4665,6 @@ LEAVES['drawmasks_'] = (0x7228a, 1289)
 FUNCTION_ADDRESSES['finish_mask_draw_'] = 0x4b026
 LEAF_CONTEXT_RECORD_SHA256['drawmasks_'] = '922fa030ff09e39533af180b8b6eb80a851c1f4d07946b083bb13ebec136a506'
 
-from bind_serial_init import IPX_CONTEXT_SLICES as _IPX_CONTEXT_SLICES
-for _symbol, (_begin, _end, _address) in _IPX_CONTEXT_SLICES.items():
-    LEAVES[_symbol] = (_address + 0x25600, _end - _begin)
-    LEAF_CODE_SLICES[_symbol] = ('ipx_compilation_context_', _begin, _end, 944)
 DATA_OFFSETS.update({
     '_vidoption': 0x14004, '_spritesortcnt': 0x287e84, '_globalposx': 0x286ad0,
     '_globalposy': 0x286ad4, '_globalposz': 0x286ad8, '_cosviewingrangeglobalang': 0x286ac8,

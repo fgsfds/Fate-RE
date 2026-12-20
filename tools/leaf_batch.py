@@ -16,7 +16,7 @@ def actor_slice_binder(blob, public, values, **options):
     if (public not in group.CONTEXTS or public not in group.PUBLICS
             or public in v.LEAF_CODE_SLICES or public in v.LEAF_ENTRY_PREFIXES
             or public in v.LEAF_ENTRY_PREFIX_FIXUPS or public in v.INTERNAL_LEAF_JUMPS
-            or public in v.INTERNAL_SHORT_RETURNS or public in v.LEAF_SECTION_BRANCHES
+            or public in v.LEAF_SECTION_BRANCHES
             or public in v.LEAF_SWITCH_PREFIXES or public in section_binders()
             or (literal is not None and (len(literal) != 3 or literal[0] or literal[2]))):
         return bind

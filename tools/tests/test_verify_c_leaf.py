@@ -2,8 +2,8 @@ import unittest
 from unittest.mock import patch
 from test_match_objects import record
 from verify_c_leaf import (
-    CODE_OFFSETS, FUNCTION_ADDRESSES, INTERNAL_EPILOGUE_ALIASES, INTERNAL_LEAF_JUMPS, INTERNAL_SHORT_RETURNS, LEAVES, LEAF_ENTRY_PREFIXES, LEAF_ENTRY_PREFIX_FIXUPS, LEAF_CODE_SLICES, LEAF_CONTEXT_FIXUPS, leaf_public_name,
-    bind_leaf, bind_leaf_details, bind_short_returns, verify_leaf_relocations,
+    CODE_OFFSETS, FUNCTION_ADDRESSES, INTERNAL_EPILOGUE_ALIASES, INTERNAL_LEAF_JUMPS, LEAVES, LEAF_ENTRY_PREFIXES, LEAF_ENTRY_PREFIX_FIXUPS, LEAF_CODE_SLICES, LEAF_CONTEXT_FIXUPS, leaf_public_name,
+    bind_leaf, bind_leaf_details, verify_leaf_relocations,
 )
 
 
@@ -333,22 +333,6 @@ class CompiledLeaf(unittest.TestCase):
                     code, bindings = bind_leaf_details(blob, 'caller', {}, **options)
                     self.assertEqual(code, b'\xe9' + (0x2fb).to_bytes(4, 'little', signed=True))
                     self.assertEqual(bindings, {})
-
-    def test_short_return_rebases_only_the_declared_local_branch(self):
-        with patch.dict(INTERNAL_SHORT_RETURNS, {'test': ('shared', 3, ((0, 0x7c),))}):
-            code = bytearray.fromhex('7c0190c3')
-            bind_short_returns(code, 'test', 0x100, {'shared': 0xff}, set())
-            self.assertEqual(code, bytes.fromhex('7cfd90c3'))
-            for invalid, target, fields, message in (
-                    ('7e0190c3', 0xff, set(), 'Invalid short return branch'),
-                    ('7c0190c3', 0xff, {1}, 'Invalid short return branch'),
-                    ('7c0090c3', 0xff, set(), 'Unexpected local short return target'),
-                    ('7c019090', 0xff, set(), 'Expected compiler-local near return'),
-                    ('7c0190c3', 0x182, set(), 'outside short branch range')):
-                with self.subTest(invalid=invalid, target=target, fields=fields):
-                    with self.assertRaisesRegex(ValueError, message):
-                        bind_short_returns(bytearray.fromhex(invalid), 'test', 0x100,
-                                           {'shared': target}, fields)
 
     def test_absolute_code_binding_and_le_target(self):
         metadata = {}

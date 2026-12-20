@@ -1788,19 +1788,6 @@ SAVE_PREVIEW_POINTERS = {236047: 2636952, 236081: 539898, 236089: 929580, 236098
 ROUTINES = [
     ('initialize_vesa_mode_return', 'fate/initialize_vesa_mode.asm', 'initialize_vesa_mode.bin',
      0x44137, 5, {}),
-    ('initialize_ipx', 'fate/initialize_ipx.asm', 'initialize_ipx.bin', 0x41694, 945,
-     {61: 0x20fdc0, 70: 0x818fe, 84: 0x20fdc0, 90: 0x20fde4, 99: 0x20fde0, 108: 0x20fdd4, 117: 0x20fdac, 126:
-      0x20fda0, 138: 0x20fd98, 150: 0x20fda4, 164: 0x20fd9c, 172: 0x20fdc0, 178: 0x20fdb0, 193: 0x20fdb8, 201:
-      0x20fdec, 207: 0x20fda8, 215: 0x20fdb0, 221: 0x20fdb4, 226: 0x93e66, 245: 0x93e64, 261: 0x93e64, 289:
-      0x20fd9c, 321: 0x20fdc4, 327: 0x20fd9c, 337: 0x93e64, 342: 0x20fdce, 349: 0x93e64, 357: 0x20fdcf, 362:
-      0x20fd9c, 404: 0x20fe0c, 414: 0x20fdc4, 422: 0x20fe30, 432: 0x20fde4, 441: 0x20fde0, 450: 0x20fdb8, 460:
-      0x20fda8, 481: 0x206d39, 487: 0x206e49, 507: 0x20f6d8, 528: 0x20f6f8, 536: 0x206cb8, 555: 0x20fdd4, 574:
-      0x20fde4, 590: 0x20fdb0, 596: 0x20fdc0, 601: 0x20fde4, 611: 0x20fdb0, 617: 0x20fdc0, 627: 0x20fde4, 635:
-      0x20fde4, 641: 0x20fdec, 650: 0x20fdec, 655: 0x20fde4, 666: 0x20fde4, 672: 0x93e64, 682: 0x93e64, 692:
-      0x20fde4, 700: 0x20fde4, 709: 0x20fde4, 719: 0x20fdd4, 725: 0x20fdc0, 730: 0x20fde4, 741: 0x20fdd4, 747:
-      0x20fdc0, 752: 0x20fde4, 763: 0x20fde4, 769: 0x20fdec, 777: 0x20fdec, 787: 0x20fde4, 795: 0x20fde4, 804:
-      0x20fde4, 814: 0x20fda0, 820: 0x20fdc0, 825: 0x20fde4, 835: 0x20fda0, 841: 0x20fdc0, 851: 0x20fde4, 859:
-      0x20fde4, 865: 0x20fdec, 874: 0x20fdec, 879: 0x20fde4, 890: 0x20fde4, 899: 0x20fde4, 911: 0x20fde4}),
     ('main_menu_resume_jump', 'fate/main_menu_resume.asm', 'main_menu_resume.bin', 0x3a300, 2,
      {}),
     *((name, 'fate/render_save_slot_preview.asm', 'render_save_slot_preview.bin', address, size,
@@ -2456,8 +2443,6 @@ NON_ROUTINE_UNITS = [
      'audio_output_dispatch_zero_tail.bin', 0x6dd7d, 896, {}),
     ('page_present_alignment', 'engine/page_present_alignment.asm', 'page_present_alignment.bin',
      0x4b47c, 2, {}),
-    ('serial_dispatch_alignment', 'fate/initialize_serial_network.asm', 'initialize_serial_network.bin', 0x41a45, 1,
-     {}),
     ('retrace_alignment', 'fate/wait_vertical_retrace.asm', 'wait_vertical_retrace.bin', 0x40b81, 1, {}),
     ('difficulty_dispatch_alignment', 'fate/run_difficulty_menu.asm', 'run_difficulty_menu.bin', 0x3ae6b, 1,
      {}),
@@ -2606,7 +2591,6 @@ NON_ROUTINE_KINDS['help_dispatch_alignment'] = 'alignment before dispatch table'
 NON_ROUTINE_KINDS['difficulty_dispatch_alignment'] = 'alignment before dispatch table'
 NON_ROUTINE_KINDS['audio_dispatch_alignment'] = 'alignment before dispatch table'
 NON_ROUTINE_KINDS['retrace_alignment'] = 'alignment before retrace routine'
-NON_ROUTINE_KINDS['serial_dispatch_alignment'] = 'alignment before dispatch table'
 NON_ROUTINE_KINDS['raster_alignment_75075'] = 'alignment between raster routines'
 NON_ROUTINE_KINDS['raster_alignment_75112'] = 'alignment between raster routines'
 NON_ROUTINE_KINDS['raster_alignment_7522f'] = 'alignment between raster routines'
@@ -2683,7 +2667,6 @@ GROUP_SLICES = {
     'raster_alignment_7524e': (26, 49),
     'raster_alignment_752a4': (28, 49),
     'raster_alignment_75307': (40, 49),
-    'serial_dispatch_alignment': (0, 1),
     'retrace_alignment': (0, 24),
     'difficulty_dispatch_alignment': (0, 1),
     'audio_dispatch_alignment': (0, 1),
@@ -3155,11 +3138,6 @@ DATA_POINTER_SITES = {
                    if address <= site + 0x55227 < address + size)
        for name, address, size in DRAW_2D_MAP_PARTS},
     'initialize_vesa_mode_return': (),
-    'initialize_ipx': (61, 70, 84, 90, 99, 108, 117, 126, 138, 150, 164, 172, 178, 193, 201, 207, 215, 221, 226,
-     245, 261, 289, 321, 327, 337, 342, 349, 357, 362, 404, 414, 422, 432, 441, 450, 460, 481, 487, 507, 528,
-     536, 555, 574, 590, 596, 601, 611, 617, 627, 635, 641, 650, 655, 666, 672, 682, 692, 700, 709, 719, 725,
-     730, 741, 747, 752, 763, 769, 777, 787, 795, 804, 814, 820, 825, 835, 841, 851, 859, 865, 874, 879, 890,
-     899, 911),
     'main_menu_resume_jump': (),
     **{name: tuple(site-address for site in SAVE_PREVIEW_POINTERS if address <= site < address+size)
        for name,address,size in SAVE_PREVIEW_PARTS},
@@ -3980,29 +3958,6 @@ for _name in ('address_eax', 'address_ecx', 'address_edx', 'address_ebx',
     ROUTINES.remove(_row)
     GROUP_SLICES.pop(_name, None)
     DATA_POINTER_SITES.pop(_name, None)
-
-_ipx_name = 'initialize_ipx'
-_ipx_original = next(row for row in ROUTINES if row[0] == _ipx_name)
-ROUTINES.remove(_ipx_original)
-_ipx_name, _ipx_source, _ipx_file, _ipx_base, _ipx_size, _ipx_fields = _ipx_original
-_ipx_offset, _ipx_group = GROUP_SLICES.pop(_ipx_name, (0, _ipx_size))
-_ipx_data = DATA_POINTER_SITES.pop(_ipx_name, tuple(_ipx_fields))
-_ipx_retained = ((0x14, 0x19), (0x24, 0x26), (0x30, 0x32),
-                 (0xf2, 0xf9), (0x102, 0x109), (0x118, 0x125), (0x170, 0x17d),
-                 (0x18e, 0x1af), (0x1d0, 0x1da),
-                 (0x2e3, 0x2f7), (0x3ab, 0x3b1))
-if (_ipx_base, _ipx_size, _ipx_offset, _ipx_group) != (0x41694, 945, 0, 945):
-    raise ValueError('Unexpected IPX assembly extent')
-if any(site < boundary < site + 4 for site in _ipx_fields
-       for a, b in _ipx_retained for boundary in (a, b)):
-    raise ValueError('IPX assembly slice splits a relocation')
-for _a, _b in _ipx_retained:
-    _symbol = 'initialize_ipx_retained_' + format(_a, 'x')
-    ROUTINES.append((_symbol, _ipx_source, _ipx_file, _ipx_base + _a, _b - _a,
-                     {site - _a: target for site, target in _ipx_fields.items()
-                      if _a <= site < _b}))
-    GROUP_SLICES[_symbol] = (_ipx_offset + _a, _ipx_group)
-    DATA_POINTER_SITES[_symbol] = tuple(site - _a for site in _ipx_data if _a <= site < _b)
 
 
 def _split_assembly_c_slices(symbol, c_slices, label, c_relocations=None):

@@ -58,9 +58,6 @@ def switch_groups():
         ('pgshow', 'page_presentation', [(0, 24, None, table, 6)], (0, 6, 0)),
         ('actshot', 'actor_projectile', [(0, 24, None, table, 6)], (0, 6, 0)),
         ('vmoddsp', 'bind_setgamemode_dispatch', [(0, 32, None, table, 8)], (0, 8, 0)),
-        ('serialin', 'bind_serial_init', [(0, 16, None, table, 4),
-                                          (16, None, 'initialize_serial_network_', None, 42)],
-         (41, 5, 4)),
         ('boardent', 'bind_board_entry', [(0, 28, None, table, 7),
                                           (28, None, 'initialize_board_entry_', None, 24)], (23, 8, 2)),
         ('pagefill', 'bind_display_clear', [(0, 32, None, table, 8),
@@ -76,8 +73,15 @@ def switch_groups():
         ('setmenu', 'bind_settings_menu', None, (16, 13, 9)),
         ('audmenu', 'bind_audio_menu', [(0, 20, None, table, 5),
                                        (20, None, 'run_audio_menu_', None, 17)], (16, 6, 9)),
-        ('initnet', 'bind_network_init', [(0, 24, None, table, 6),
-                                         (24, None, 'initialize_network_', None, 19)], (18, 7, 6)),
+        ('initnet', 'bind_network_init', [
+            (0, 24, None, table, 6),
+            (24, 293, 'initialize_network_', None, 19),
+            (293, 337, 'uninitmultiplayers_', None, 3),
+            (337, 362, 'close_ipx_socket_', None, 1),
+            (362, 1307, 'initialize_ipx_', None, 84),
+            (1307, 1308, None, 'compiler alignment', 0),
+            (1308, 1324, None, table, 4),
+            (1324, None, 'initialize_serial_network_', None, 42)], (147, 12, 18)),
         ('routedsp', 'bind_sprite_routes', [(0, 100, None, table, 25),
                                              (100, None, 'route_actor_toward_target_', None, 115)],
          (114, 26, 30)),
@@ -171,7 +175,6 @@ def section_binders():
     from pcm_byte_layout import PUBLICS as pcm_publics
     from bind_board_pulse_planes import PUBLICS as plane_publics
     from bind_board_pulse_primitives import PUBLICS as primitive_publics
-    from bind_serial_init import PUBLICS as serial_ipx_publics
     result = (dict.fromkeys(listener_finish_publics,'bind_render_listener_finish') | dict.fromkeys(rank_publics,'bind_render_listener_rank') | dict.fromkeys(visibility_publics,'bind_render_sector_visibility') | dict.fromkeys(clip_publics,'bind_render_overlay_clip') | dict.fromkeys(weapon_publics,'bind_render_gameplay_weapon') | dict.fromkeys(world_z_field,'bind_render_world_z_field') | dict.fromkeys(parameter_publics,'bind_render_player_parameter') | dict.fromkeys(timed_publics,'bind_render_gameplay_timed') | dict.fromkeys(world_publics,'bind_render_gameplay_world') | dict.fromkeys(camera_selection,'bind_render_gameplay_selection') | dict.fromkeys(camera_angle,'bind_render_gameplay_angle') | dict.fromkeys(camera_angle_sum,'bind_render_camera_angle_sum') | dict.fromkeys(camera_coordinates,'bind_render_gameplay_coordinates') | dict.fromkeys(camera_z_fields,'bind_render_camera_z_fields') | dict.fromkeys(render_setup,'bind_render_gameplay_setup') | dict.fromkeys(render_middle,'bind_render_gameplay_middle') | dict.fromkeys(render_finish,'bind_render_gameplay_finish') | dict.fromkeys(render_close_hit,'bind_render_gameplay_close_hit') | dict.fromkeys(viewport_case_values,'bind_viewport_case_values') | dict.fromkeys(render_viewport,'bind_render_gameplay_viewport') | dict.fromkeys(render_view_fields,'bind_render_gameplay_view_fields') | dict.fromkeys(render_view,'bind_render_gameplay_view') | dict.fromkeys(render_hud,'bind_render_gameplay_hud') | dict.fromkeys(prefix_tail_fields,'bind_player_prefix_tail_fields') | dict.fromkeys(horizontal_lane_fields,'bind_player_horizontal_lane_fields') | dict.fromkeys(prefix_fields,'bind_player_prefix_fields') | dict.fromkeys(use_fields,'bind_player_use_fields') | dict.fromkeys(pose_fields,'bind_player_pose_fields') | dict.fromkeys(vertical_water_fields,'bind_player_vertical_water_fields') | dict.fromkeys(vertical_input_fields,'bind_player_vertical_input_fields') | dict.fromkeys(vertical_target_fields,'bind_player_vertical_target_fields') | dict.fromkeys(activation_tiles,'bind_player_activation_tiles') | dict.fromkeys(activation_fields,'bind_player_activation_fields') | dict.fromkeys(entry_input,'bind_player_entry_input') | dict.fromkeys(entry_fields,'bind_player_entry_fields') | dict.fromkeys(weapon_publics,'bind_player_weapon_sections') | dict.fromkeys(activation_publics,'bind_player_activation_sections') | dict.fromkeys(use_publics,'bind_player_use_sections') | dict.fromkeys(pose_publics,'bind_player_pose_sections') | dict.fromkeys(z_publics,'bind_player_z_sections') | dict.fromkeys(vertical_publics,'bind_player_vertical_sections') | dict.fromkeys(mouse_publics,'bind_player_mouse_sections') | dict.fromkeys(entry_publics,'bind_player_entry_sections') | dict.fromkeys(strafe_publics,'bind_player_strafe_sections') | dict.fromkeys(geometry_fields,'bind_player_geometry_fields') | dict.fromkeys(geometry_publics,'bind_player_geometry_sections') | dict.fromkeys(player_fields,'bind_player_motion_fields') | dict.fromkeys(player_horizontal,'bind_player_horizontal_sections') | dict.fromkeys(late_fields,'bind_board_late_fields') | dict.fromkeys(late_publics,'bind_board_late_sections') | dict.fromkeys(hinge_fields,'bind_board_hinge_fields') | dict.fromkeys(hinge_publics,'bind_board_hinge_sections') | dict.fromkeys(moving_fields,'bind_board_moving_fields') | dict.fromkeys(moving_publics,'bind_board_moving_sections') | dict.fromkeys(panning_publics,'bind_board_panning_sections') | dict.fromkeys(pcm_publics,'bind_pcm_byte_sections') | dict.fromkeys(plane_publics,'bind_board_pulse_planes') | dict.fromkeys(primitive_publics,'bind_board_pulse_primitives')) | {'dispatch_main_menu_':'bind_main_menu_sections',
             'draw_menu_entries_':'bind_menu_entries_sections',
             'menu_local52_':'bind_menu_local52_sections',
@@ -179,4 +182,4 @@ def section_binders():
             'update_board_environment_':'bind_board_environment_sections',
             'update_board_pulse_':'bind_board_pulse_sections',
             'update_board_teleport_':'bind_board_teleport_sections'}
-    return result | dict.fromkeys(serial_ipx_publics,'bind_serial_init') | {'set_banked_graphics_mode_': 'bind_banked_graphics'}
+    return result | {'set_banked_graphics_mode_': 'bind_banked_graphics'}

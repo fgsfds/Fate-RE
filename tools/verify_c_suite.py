@@ -157,7 +157,7 @@ OBJECT_NAMES.update({symbol: 'raspatch' for symbol in RASTER_SETUP})
 OBJECT_NAMES.update({'deletespritesect_': 'sprlists', 'deletespritestat_': 'sprlists'})
 OBJECT_NAMES['initspritelists_'] = 'initspr'
 OBJECT_NAMES['wait_vertical_retrace_'] = 'waitret'
-OBJECT_NAMES.update({'nsqrt_': 'nsqrt', 'uninitmultiplayers_': 'netstop'})
+OBJECT_NAMES['nsqrt_'] = 'nsqrt'
 SPRITE_INSERTION = ('insertsprite_', 'insertspritesect_', 'insertspritestat_')
 OBJECT_NAMES.update({symbol: 'insert' for symbol in SPRITE_INSERTION})
 SPRITE_COLUMN_SETUP = ('setupspritevline_', 'msetupspritevline_', 'tsetupspritevline_')
@@ -2477,13 +2477,6 @@ OBJECT_NAMES['drawsprite_clear_split_count_'] = 'mwtail'
 OBJECT_NAMES['drawsprite_clear_tail_word_'] = 'mwtail'
 OBJECT_NAMES['drawsprite_clear_tail_byte_'] = 'mwtail'
 OBJECT_NAMES['drawmasks_'] = 'drawproj'
-OBJECT_NAMES.update(dict.fromkeys((
-    'ipx_missing_driver_guard_', 'ipx_context_driver_probe_args_',
-    'ipx_context_driver_probe_result_', 'ipx_context_allocate_layout_',
-    'ipx_context_packet_indices_', 'ipx_context_interrupt_args_', 'ipx_context_peer_id_',
-    'ipx_context_simulate_packet_',
-    'ipx_context_socket_failure_', 'ipx_context_socket_open_args_',
-    'ipx_context_peer_receive_setup_', 'ipx_context_receive_ecb_tail_'), 'serialin'))
 OBJECT_NAMES['level_encounter_exit_'] = 'encexit'
 OBJECT_NAMES.update(dict.fromkeys(('encounter_entry_save_', 'encounter_initialize_',
                                   'encounter_release_frame_', 'encounter_restore_return_'), 'encexit'))
@@ -6676,7 +6669,6 @@ GROUPS = {
     'raspatch': (504, RASTER_SETUP),
     'initspr': (213, ('initspritelists_',)),
     'nsqrt': (60, ('nsqrt_',)),
-    'netstop': (69, ('uninitmultiplayers_',)),
     'insert': (337, SPRITE_INSERTION),
     'sprsetup': (138, SPRITE_COLUMN_SETUP),
     'revspan': (87, ('setup_sprite_horizontal_reverse_',)),

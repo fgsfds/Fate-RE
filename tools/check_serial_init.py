@@ -13,8 +13,7 @@ from compare_exe import TARGET_SHA256
 from le_fixups import read_le_fixups, pointer_range
 from verify_c_leaf import verify_leaf_relocations
 
-BASE, ENTRY, RAW, SIZE = 0x41a46, 0x41a56, 0x67046, 664
-EPILOGUE = 0x41a3f
+BASE, ENTRY, RAW, SIZE = 0x4152a, 0x41a56, 0x66b2a, 1972
 DS, DATA_SIZE, STACK, STOP = 0x80000, 0x360000, 0x3f0000, 0x3fff00
 A = dict(option=0x13cdf, comnum=0x18fe10, vector=0x18fe04,
     count=0x18fe14, port=0x18fde8, baud=0x18fe28, fifo=0x18fdf8,
@@ -130,7 +129,6 @@ def reference_body(exe):
 
 def exercise(body,c):
     machine=Machine(CONTRACT,body,[Region('DS',DS,DATA_SIZE)],code_address=BASE)
-    machine.add_code(EPILOGUE,bytes.fromhex('5d5e5a595bc3'))
     machine.write(DS,initial_memory(c))
     for i in range(4): machine.write(0x400+2*i,pack('<H',c['bda'][i+1]))
     com=c['comnum']
@@ -179,9 +177,9 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--build',type=Path,required=True); p.add_argument('--exe',type=Path,required=True)
     p.add_argument('--output',type=Path); a=p.parse_args()
-    exe=a.exe.read_bytes(); obj=(a.build/'serialin.obj').read_bytes()
+    exe=a.exe.read_bytes(); obj=(a.build/'initnet.obj').read_bytes()
     assert sha(exe)==TARGET_SHA256,'pinned executable hash mismatch'
-    from bind_serial_init import bind
+    from bind_network_init import bind
     raw,data,code,calls=bind(obj)
     assert raw==exe[RAW:RAW+SIZE], 'candidate machine code differs'
     refs=dict(data); refs.update(code)
@@ -189,7 +187,7 @@ def main():
     candidate,data_refs,code_refs,reloc_calls=bind(obj,loaded=True)
     reference=reference_body(exe)
     assert len(candidate)==len(reference)==SIZE and candidate==reference
-    assert len(data_refs)+len(code_refs)==46, 'expected 46 LE relocation sites'
+    assert (len(data_refs),len(code_refs),len(reloc_calls))==(147,12,18), 'network group fixups differ'
     report=dict(fixture='initialize-serial-network',status='FAIL',inventory_eligible=False,
         exact_verified=True,reference_sha256=sha(exe),candidate_object_sha256=sha(obj),
         data_bytes_compared=DATA_SIZE,preserved_registers=list(CONTRACT.preserved),
@@ -205,7 +203,7 @@ def main():
         ('wrong-speed-divisor',b'\xb8\x00\xc2\x01\x00',1,1,next(c for c in cases() if c['name']=='speed_1')),
         ('wrong-fifo-drain-limit',b'\xc6\x00\x10',2,0x0f,next(c for c in cases() if c['name']=='drain_16'))]:
         altered=bytearray(reference); at=altered.find(pattern)
-        assert at>=0 and altered.count(pattern)==1, 'mutation must identify exactly one instruction'
+        assert at>=ENTRY-BASE and altered.count(pattern)==1, 'mutation must identify exactly one instruction'
         altered[at+index]=value; controls.append((name,bytes(altered),case))
     report['negative_controls_detected']=require_mutations_detected('initialize-serial-network',reference,controls,exercise)
     report['cases_passed']=len(report['cases'])

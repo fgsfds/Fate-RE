@@ -1,13 +1,9 @@
 // "Build Engine & Tools" Copyright (c) 1993-1997 Ken Silverman
 // See ../engine/BUILDLIC.TXT. Modified from the pinned historical MULTI.C.
-#include "ipxctx.c"
 
-/* The original returns through initialize_ipx's five-pop epilogue. The binder
- * validates Watcom's identical local epilogue and rebinds two displacements.
- * Port I/O remains the historical one-instruction hardware boundary. */
-#define COMBUFSIZ 16384
-extern char comrateoption;
-extern long comnum, comvect, comspeed, comescape, comreset, syncbufleng, outcnt;
+/* The two exits use initialize_ipx's five-pop epilogue. Port I/O remains
+ * at the original one-instruction hardware boundary. */
+extern long comvect, comescape, comreset, syncbufleng, outcnt;
 extern volatile unsigned char *comtype, *comerror, *comresend, *incnt;
 extern volatile short *inbufplc, *inbufend, *outbufplc, *outbufend, *comport;
 extern void installbicomhandlers(void), _disable(void), _enable(void);

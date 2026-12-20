@@ -10,7 +10,9 @@ engine/clear2dscreen clear2d
 engine/draw2dgrid grid2d
 network/getpkt getpkt
 network/netctrl netctrl
+fate/network_shutdown netstop
 network/ipxctx ipxctx
+network/serialin serialin
 fate/draw_small_tile_text drawsml
 fate/run_palette_fade fadeloop
 fate/palette_fade_start palstart
