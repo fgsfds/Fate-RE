@@ -81,6 +81,16 @@ class HistoricalModules(unittest.TestCase):
         self.assertIn('ntagsprt', watch)
         self.assertIn(module.raw, module.prior)
 
+    def test_wall_push_replaces_the_complete_scan(self):
+        module = alt.wall_push()
+        self.assertEqual((module.raw, module.instructions, module.prefix), (0x794dd, 999, 0))
+        self.assertEqual(module.regions, ((0, 999, 'pushmove_'),))
+        self.assertEqual(module.replaces, ('puframe.obj', 'pusetup.obj', 'pushmove.obj'))
+        self.assertEqual(len(module.prior), 46)
+        self.assertIn('finish_wall_push_', module.calls)
+        self.assertIn('wat100a/pushmark.obj', alt.artifacts())
+        self.assertIn(module, alt.MODULES)
+
     def test_clip_lines_include_shared_sprite_spans_and_exit(self):
         import verify_historical_cliplines as historical
         from verify_c_leaf import DATA_OFFSETS

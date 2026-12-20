@@ -224,6 +224,15 @@ line, three successive hits, sector fallback and slopes. Collision-line
 tests cover all 1,105 instructions in 218 cases. A further case runs
 the pair together in an empty sector and checks the queue on return.
 
+The twenty-first 10.0a module builds [wall separation](../src/engine/wall_push.c).
+The [object and execution checks](../tools/check_pushmove.py) compare the
+first 995 unlinked bytes and 28 symbolic records to ENGINE.OBJ. The separate
+module has a final external reference for the shared return. Its bound
+target and all 999 linked bytes match. At two placements the tests use the
+linked helpers and cover all 291 instructions, including clamping to each
+endpoint of a portal and stopping at the push limit. Six additional cases
+check the portal frame at the original address.
+
 The [polygon clipper](../src/engine/clip_automap_polygon.c) keeps the
 earlier C sections. The normal C return generates the 88-byte frame release.
 The second compile with `CLIP_SHARED_RETURN` contributes just the external

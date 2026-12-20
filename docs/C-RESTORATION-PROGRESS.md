@@ -1048,6 +1048,15 @@ visibility values whose high words differ and signed counter wraparound.
 The result still uses multiple compiler passes and placement. No inline
 assembly or extracted game object contributes to the function.
 
+### Moving a point away from walls
+
+The historical [wall scan](../src/engine/wall_push.c) compiles the full
+999-byte function in one object. Compiler instructions now cover 974 bytes,
+up from 601 in the bundled build. The remaining 25 inline bytes cover one
+division, two scaled products and the stack release before the jump into
+the shared return. All 46 bundled placements and their C sources remain
+available for Watcom 10.5.
+
 ### Collision and sliding in one object
 
 The historical build now compiles [clipmove and getcliplines](../src/engine/clip_lines.c)

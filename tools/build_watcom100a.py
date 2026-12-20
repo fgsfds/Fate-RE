@@ -100,6 +100,14 @@ class Module:
     def name(self):
         return self.unit.name + '.obj'
 
+    def check_fixture(self, blob, executable):
+        """Only provide the verified executable to tests that run linked helpers."""
+        from importlib import import_module
+        fixture = import_module(self.fixture)
+        fixture.check_generated(self, blob)
+        if hasattr(fixture, 'check_linked'):
+            fixture.check_linked(self, blob, executable)
+
     def bind(self, blob, *, base=None, loaded=False):
         from bind_melee_group import bind_switch_groups
         from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES
@@ -178,6 +186,14 @@ def hitscan():
     calls = ('inside_', 'rintersect_', 'getzsofslope_')
     return Module(Unit('engine/hitscan', 'hit100'), 'hitscan_', 4268, 0, data,
                   'check_hitscan', calls, marker_name='hitmark')
+
+
+def wall_push():
+    data = ('_clipsectorlist', '_clipsectnum', '_sector', '_wall', '_sintable')
+    calls = ('clipinsidebox_', 'getflorzofslope_', 'getceilzofslope_', 'getangle_',
+             'updatesector_', 'finish_wall_push_')
+    return Module(Unit('engine/wall_push', 'push100'), 'pushmove_', 999, 0, data,
+                  'check_pushmove', calls, marker_name='pushmark')
 
 
 def clip_lines():
@@ -366,6 +382,7 @@ MODULES = (
     wall_bunch(),
     vertical_range(),
     clip_lines(),
+    wall_push(),
 )
 
 
@@ -527,16 +544,16 @@ def inventory_modules(build):
 
 def probe_modules(reference, kit, modules):
     """Test selected complete historical objects without replacing either executable."""
-    from importlib import import_module
     from verify_ci_build import verify_inputs
     verify_inputs()
     with TemporaryDirectory(prefix='probe100-', dir=ROOT / 'work') as tmp:
         stage = Path(tmp)
         rows = compile_modules(kit, stage, modules)['modules']
         objects = {m: (stage / m.name).read_bytes() for m in modules}
-        verify(reference.read_bytes(), {m: m.bind(blob) for m, blob in objects.items()}, rows)
+        image = reference.read_bytes()
+        verify(image, {m: m.bind(blob) for m, blob in objects.items()}, rows)
         for m, blob in objects.items():
-            import_module(m.fixture).check_generated(m, blob)
+            m.check_fixture(blob, image)
             rows[m.name]['fixture'] = m.fixture
         return rows
 
@@ -554,9 +571,8 @@ def rebuild(build, kit, fixtures):
         image = link(build, alternatives)
         verify(image, alternatives, report['modules'])
         if fixtures:
-            from importlib import import_module
             for module in MODULES:
-                import_module(module.fixture).check_generated(module, (stage / module.name).read_bytes())
+                module.check_fixture((stage / module.name).read_bytes(), image)
         for module in MODULES:
             shutil.copyfile(stage / module.name, out / module.name)
             if module.marker:

@@ -180,6 +180,22 @@ short. The build keeps those three existing helper sources separate.
 The five-function trial still uses the external register restore for
 `keepaway`.
 
+The [wall separation routine](../src/engine/wall_push.c) follows
+[pushmove](https://github.com/gamesrc-ver-recreation/build/blob/88ffca1bdb8d93c731f6d02e62ae5119393bc73b/ENGINE.C#L7668).
+The earlier version takes a byte for the collision mode and tests wall
+flags 1 and 64 for modes 0 and 1 respectively. It checks walls only.
+The separate compilation transfers the result in EAX to the register
+restore at the end of `copytilepiece`. The declaration uses `void`
+because that jump never returns to the C body. Callers receive the
+signed status and the restore removes four stack arguments.
+
+The original `pushmove_` in the ENGINE.OBJ identified above has 20 data
+references and eight calls. The instruction bytes through the final jump
+opcode and the ordered records match after normalizing external indices
+and offsets as for the movement pair. The original compiler resolved the
+last displacement within ENGINE.OBJ. Our isolated object names the target
+with a relative OMF reference and leaves the displacement to the linker.
+
 The [linked polygon clipper](../src/engine/clip_automap_polygon.c) follows
 Vanilla Duke `ENGINE.C` line 7415 and
 [the Build version history](https://github.com/gamesrc-ver-recreation/build/blob/88ffca1bdb8d93c731f6d02e62ae5119393bc73b/ENGINE.C#L10032).

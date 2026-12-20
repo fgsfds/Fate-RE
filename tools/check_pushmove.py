@@ -4,7 +4,8 @@ from math import sin, tau
 from pathlib import Path
 from struct import pack, pack_into
 
-from unicorn import Uc, UC_ARCH_X86, UC_MODE_32
+from capstone import Cs, CS_ARCH_X86, CS_MODE_32
+from unicorn import Uc, UC_ARCH_X86, UC_HOOK_CODE, UC_MODE_32
 from unicorn.x86_const import (
     UC_X86_REG_EAX, UC_X86_REG_EBX, UC_X86_REG_ECX, UC_X86_REG_EDX,
     UC_X86_REG_ESI, UC_X86_REG_EDI, UC_X86_REG_ESP, UC_X86_REG_EBP, UC_X86_REG_EIP,
@@ -110,11 +111,12 @@ def geometry(portal, flags, neighbor_ceiling, neighbor_floor, ceiling_flag, floo
 
 
 def check_case(code, original, position, portal, flags, neighbor_ceiling, neighbor_floor,
-               ceiling_flag, floor_flag, clip_type, status, expected_position, *, expected_queue=None):
+               ceiling_flag, floor_flag, clip_type, status, expected_position, *, expected_queue=None,
+               distance=128, entry=ENTRY, seen=None):
     machine = Uc(UC_ARCH_X86, UC_MODE_32)
     machine.mem_map(0x10000, 0x3f0000)
     machine.mem_write(0x10000, original[0x10000:])
-    machine.mem_write(ENTRY, code)
+    machine.mem_write(entry, code)
     sectors, walls = geometry(portal, flags, neighbor_ceiling, neighbor_floor, ceiling_flag, floor_flag)
     machine.mem_write(DATA['sector'], sectors)
     machine.mem_write(DATA['wall'], walls)
@@ -129,8 +131,11 @@ def check_case(code, original, position, portal, flags, neighbor_ceiling, neighb
     for reg, offset in zip(ARGS, (0, 4, 8, 12)):
         machine.reg_write(reg, POSITION + offset)
     machine.reg_write(UC_X86_REG_ESP, STACK)
-    machine.mem_write(STACK, pack('<I4i', STOP, 128, 128, 128, clip_type))
-    machine.emu_start(ENTRY, STOP, count=100000)
+    machine.mem_write(STACK, pack('<I4i', STOP, distance, 128, 128, clip_type))
+    if seen is not None:
+        machine.hook_add(UC_HOOK_CODE, lambda cpu, pc, size, data: seen.add(pc - entry),
+                         begin=entry, end=entry + len(code) - 1)
+    machine.emu_start(entry, STOP, count=100000)
 
     assert machine.reg_read(UC_X86_REG_EAX) == status & 0xffffffff
     assert machine.mem_read(POSITION - 4, 22) == b'left' + pack('<3ih', *expected_position) + b'edge', (
@@ -159,6 +164,61 @@ def expected_queue(name):
     if name in {'open portal', 'flag 64 ignored for type 0', 'parallax floor', 'parallax ceiling'}:
         return (0, 1)
     return (0,)
+
+
+def check_generated(module, blob):
+    """Match the historical object up to the displacement of the shared exit."""
+    from hashlib import sha256
+    from verify_c_leaf import context_record_digest, parsed_leaf_object
+
+    segments, publics, externals, flats, fixes = parsed_leaf_object(blob)
+    assert module.raw == ENTRY + 0x25600 and module.instructions == 999
+    assert [(offset, name) for seg, offset, name in publics if seg == 1] == [(0, SYMBOL)]
+    body = segments[1]['data']
+    assert len(body) == 999 and body[995:] == bytes(4)
+    records = []
+    for fix in fixes:
+        if fix.segment != 1:
+            continue
+        assert fix.frame[0] == 1 and fix.frame[1] in flats and fix.target[0] == 2
+        assert 0 < fix.target[1] < len(externals) and fix.offset + fix.width <= len(body)
+        records.append((fix.offset, fix.location, fix.width, fix.frame,
+                        externals[fix.target[1]], fix.displacement, fix.relative))
+    # ENGINE.OBJ could resolve the jump within its own CODE segment. The
+    # separate module names the same return in copytilepiece as an external.
+    assert len(records) == 29
+    assert records[-1] == (995, 9, 4, (1, 2), 'finish_wall_push_', 0, True)
+    assert sha256(body[:995]).hexdigest() == (
+        '0631c46c80359c221073d00e0bea96378a10e0c265e6b0366531f9c6c6e0739f')
+    assert context_record_digest(records[:-1]) == (
+        '7e139b839bd70b61a450e30b1e28901b5a6a050f8e4c4b2a509362c4d4bc277f')
+
+
+def check_linked(module, blob, executable):
+    """Use the linked collision helpers and copytilepiece return at both placements."""
+    memory = image(executable)
+    for start in (ENTRY, 0x330000):
+        code, data, local, calls = module.bind(blob, base=start, loaded=True)
+        assert len(data) == 20 and not local
+        assert len(calls) == 9 and calls[995] == FUNCTION_ADDRESSES['finish_wall_push_']
+        if start == ENTRY:
+            for case in PORTAL_CASES:
+                check_portal_setup(code, memory, case)
+        seen = set()
+        for name, *case in CASES:
+            check_case(code, memory, *case, expected_queue=expected_queue(name), entry=start, seen=seen)
+        # Clamp the wall projection to either endpoint.
+        for y in (-513, 513):
+            point = (1000, y, 0, 0)
+            check_case(code, memory, point, True, 0, -4096, 4096, 0, 0, 0, 0, point,
+                       expected_queue=(0, 1), entry=start, seen=seen)
+        # A 1024-unit room cannot satisfy the clearance. Stop after 32 pushes.
+        check_case(code, memory, (500, 0, 0, 0), False, 0, -4096, 4096, 0, 0, 0, -1,
+                   (508, 0, 0, 0), expected_queue=(0,), distance=516, entry=start, seen=seen)
+        rows = list(Cs(CS_ARCH_X86, CS_MODE_32).disasm_lite(code, 0))
+        assert sum(size for _, size, _, _ in rows) == 999
+        assert seen == {offset for offset, _, _, _ in rows}
+        print(f'PASS: pushmove at {start:#x}, {len(CASES) + 3} cases, {len(seen)} instructions')
 
 
 def check(executable, obj, setup_object=None, frame_object=None):
