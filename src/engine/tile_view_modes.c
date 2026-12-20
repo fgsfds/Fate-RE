@@ -1,6 +1,8 @@
 /* Build Engine & Tools copyright (c) 1993-1997 Ken Silverman. See BUILDLIC.TXT. */
 
-/* Save the live stereo/chain modes before redirecting tile rendering. */
+/* Standalone ABI oracle for check_tile_view_modes.py. The complete
+ * setviewtotile function now emits all 42 bytes of these mode saves.
+ * This independent CALL/RET version contributes no executable bytes. */
 extern volatile long restored_stereo_mode;
 extern volatile unsigned char chainstat;
 extern volatile long saved_stereo_mode[], saved_chainstat[];

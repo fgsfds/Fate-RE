@@ -31919,18 +31919,13 @@ FUNCTION_ADDRESSES.update({'format_string_': 393715, 'measure_message_': 394113,
 LEAVES.update({'listener_rank_player_count_exit': (337568, 6), 'listener_rank_local_player_exit': (337587, 6)})
 LEAF_CODE_SLICES.update({'listener_rank_player_count_exit': ('render_listener_finish_', 10, 16, 290), 'listener_rank_local_player_exit': ('render_listener_finish_', 29, 35, 290)})
 
-# The ordinary C mode accumulator replaces the removed inline helper.
-_tile_mode_contexts=json.loads((Path(__file__).parent/'data/tile-view-modes.json').read_text(encoding='utf-8'))
-for _public,_context in _tile_mode_contexts.items():
-    LEAF_CONTEXT_SHA256[_public]=_context['sha256']
-    LEAF_CONTEXT_RECORDS[_public]=_context['records']
-LEAVES.pop('setviewtotile_')
-LEAVES.update({'tile_view_retained_prefix':(0x828f4,58),
-               'tile_view_native_modes':(0x8292e,42),
-               'tile_view_retained_suffix':(0x82958,277)})
-LEAF_CODE_SLICES.update({'tile_view_retained_prefix':('setviewtotile_',0,58,335),
-                        'tile_view_native_modes':('tile_modes_context_',0,42,43),
-                        'tile_view_retained_suffix':('setviewtotile_',58,335,335)})
+# Complete tile-view save. Keep the former mode helper only as an independent
+# CALL/RET oracle. It has no placement and receives no source credit.
+LEAF_CONTEXT_SHA256['setviewtotile_'] = '177e6fa23785b8843f79ad0258949f3ba893d2b7436c75814953a5f0983a8756'
+LEAF_CONTEXT_RECORD_SHA256['setviewtotile_'] = '3118643f48c360002195ccc4a14d590128cbdad77bbce40b5231a3ee09ee83da'
+_tile_mode_oracle = json.loads((Path(__file__).parent / 'data/tile-view-modes.json').read_text(encoding='utf-8'))['tile_modes_context_']
+LEAF_CONTEXT_SHA256['tile_modes_context_'] = _tile_mode_oracle['sha256']
+LEAF_CONTEXT_RECORDS['tile_modes_context_'] = _tile_mode_oracle['records']
 
 # Both placements use the same intact compiler object. Only the two register
 # moves at +0x355 have a different order. All fixups and branch operands are intact.

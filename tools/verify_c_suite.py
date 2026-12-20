@@ -6625,6 +6625,7 @@ GROUPS = {
     'setxmode': (1528, ('setxmode_',)),
     'vgavtime': (403, ('set_vga_vertical_timing_',)),
     'loadtile': (385, ('loadtile_',)),
+    'viewtile': (377, ('setviewtotile_',)),
     'viewback': (309, ('setviewback_',)),
     'slopepr': (301, ('getzsofslope_',)),
     'setbrigh': (318, ('setbrightness_',)),
@@ -6859,7 +6860,7 @@ def verify_compiler_groups(exe, directory, names=None):
         if offset != size:
             raise ValueError(f'Unexpected span sizes for {name}')
         verify_group_layout((directory/(name+'.obj')).read_bytes(), size, layout)
-    for name,size,public in (('viewtile',335,'setviewtotile_'),('tvmodes',43,'tile_modes_context_'),('rtfwrite',484,'fwrite_'),('rtfpost',484,'fwrite_post_context_'),('rtfwadv',490,'fwrite_advance_context_'),('rtfwbuf',476,'fwrite_buffer_context_'),('rtfwtxt',488,'fwrite_text_context_'),('rtfwret',491,'fwrite_return_context_'),('rtfwtlp',497,'fwrite_text_loop_context_'),('adjpstat',308,'adjust_player_status_'),('rtfread',463,'fread_context_'),('rdfbuf',471,'fread_buffer_context_'),('rdftxt',476,'fread_text_context_'),('rdfeof',12,'fread_eof_context_')):
+    for name,size,public in (('tvmodes',43,'tile_modes_context_'),('rtfwrite',484,'fwrite_'),('rtfpost',484,'fwrite_post_context_'),('rtfwadv',490,'fwrite_advance_context_'),('rtfwbuf',476,'fwrite_buffer_context_'),('rtfwtxt',488,'fwrite_text_context_'),('rtfwret',491,'fwrite_return_context_'),('rtfwtlp',497,'fwrite_text_loop_context_'),('adjpstat',308,'adjust_player_status_'),('rtfread',463,'fread_context_'),('rdfbuf',471,'fread_buffer_context_'),('rdftxt',476,'fread_text_context_'),('rdfeof',12,'fread_eof_context_')):
         if selected(name):
             verify_group_layout((directory/(name+'.obj')).read_bytes(),size,[(public,0)])
     # The local insertion candidates are only present to preserve Watcom's shared tail.
@@ -7658,10 +7659,6 @@ OBJECT_NAMES.update({'world_pre_overlay_clip_height': 'rclip', 'world_pre_overla
 OBJECT_NAMES['sector_visibility_widen_byte']='rsector'
 
 OBJECT_NAMES.update({'listener_rank_player_count_exit': 'rlfinish', 'listener_rank_local_player_exit': 'rlfinish'})
-
-OBJECT_NAMES.update({'tile_view_retained_prefix':'viewtile',
-                     'tile_view_native_modes':'tvmodes',
-                     'tile_view_retained_suffix':'viewtile'})
 
 import held_projection as _held
 OBJECT_NAMES.update({name: unit for name, unit, _, _, _ in _held.SPANS})

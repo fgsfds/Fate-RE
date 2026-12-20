@@ -22,9 +22,6 @@ OFFSETS = dict(VIEW_OFFSETS, _tilesizx=0x1f2020, _tilesizy=0x1f4020,
 DATA = {name: BASE + offset for name, offset in OFFSETS.items()}
 FUNCTIONS = {'setview_': 0x56f0a, 'setaspect_': 0x5708a,
              'setvlinebpl_': 0x74090, 'finish_tile_view_': FINISH}
-PARTS = (('tile_view_retained_prefix', 'viewtile', 0, 58),
-         ('tile_view_native_modes', 'tvmodes', 58, 42),
-         ('tile_view_retained_suffix', 'viewtile', 100, 277))
 SAVED = (UC_X86_REG_ECX, UC_X86_REG_ESI, UC_X86_REG_EDI, UC_X86_REG_EBP)
 TABLES = tuple(name for name in OFFSETS if name.startswith('_saved_')
                and name not in ('_saved_startumost', '_saved_startdmost'))
@@ -171,18 +168,11 @@ def check(executable, build):
     pointers = read_le_fixups(executable)['pointers']
     raw = ENTRY + 0x25600
     original_raw = executable[raw:raw + SIZE]
-    candidate = bytearray(SIZE)
-    total_refs = 0
-    for symbol, obj, offset, size in PARTS:
-        code, refs = bind_leaf_details((build / (obj + '.obj')).read_bytes(), symbol, OFFSETS,
-                                      address=ENTRY + offset, functions=FUNCTIONS)
-        assert len(code) == size and code == original_raw[offset:offset + size]
-        verify_leaf_relocations(code, refs, pointers, ENTRY + offset)
-        total_refs += len(refs)
-        loaded, _ = bind_leaf_details((build / (obj + '.obj')).read_bytes(), symbol, DATA,
-                                     address=ENTRY + offset, functions=FUNCTIONS)
-        candidate[offset:offset + size] = loaded
-    assert total_refs == 37
+    obj = (build / 'viewtile.obj').read_bytes()
+    code, refs = bind_leaf_details(obj, 'setviewtotile_', OFFSETS, address=ENTRY, functions=FUNCTIONS)
+    assert len(code) == SIZE and code == original_raw and len(refs) == 37
+    verify_leaf_relocations(code, refs, pointers, ENTRY)
+    candidate, _ = bind_leaf_details(obj, 'setviewtotile_', DATA, address=ENTRY, functions=FUNCTIONS)
     mapped = image(executable)
     original, epilogue = bytes(mapped[ENTRY:ENTRY + SIZE]), bytes(mapped[FINISH:FINISH + 8])
     assert epilogue == bytes.fromhex('83c4085d5f5e59c3')
@@ -197,7 +187,7 @@ def check(executable, build):
     for case in cases:
         for body in (original, bytes(candidate)):
             exercise(body, epilogue, case)
-    print(f'PASS: {SIZE} exact placed bytes, {total_refs} LE pointers, {len(cases)} complete tile-save cases for original and C')
+    print(f'PASS: {SIZE} exact placed bytes, {len(refs)} LE pointers, {len(cases)} complete tile-save cases for original and C')
 
 
 if __name__ == '__main__':

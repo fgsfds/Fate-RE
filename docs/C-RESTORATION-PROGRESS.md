@@ -3,6 +3,28 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+The five [tile and mirror routines](BUILD-SOURCE-REFERENCES.md#tile-surfaces-and-mirrors)
+match under both Watcom compilers. C generates 2,409 of their 2,770 bytes.
+
+| Routine | Bytes | C instructions | Inline | Net C gain |
+| --- | ---: | ---: | ---: | ---: |
+| Save tile view | 377 | 347 | 30 | 101 |
+| Restore view | 309 | 279 | 30 | 36 |
+| Transpose square tile | 180 | 156 | 24 | 79 |
+| Prepare mirror | 712 | 573 | 139 | 46 |
+| Complete mirror | 1,192 | 1,054 | 138 | 50 |
+
+Compiler output replaced 416 inline bytes. Restoring the original swap,
+fill and reverse-copy helpers reclassified 104 bytes as inline assembly,
+for a net reduction of 312. The previous 42-byte tile mode save remains
+in the complete function. Its [separate C implementation](../src/engine/tile_view_modes.c)
+now serves as a test oracle and contributes no executable bytes.
+
+The [mode test](../tools/check_tile_view_modes.py) compares both C
+implementations with the original in 144 cases. The [transpose test](../tools/check_square_tile_rotation.py)
+checks which pixels are written, including the untouched diagonal and
+non-square inputs. The two view and two mirror tests cover 52 more cases.
+
 The [weapon input section](../src/fate/player_weapon_tail.c) now covers
 all 441 bytes from 0x2c27a through 0x2c432 in one placement. This retains
 379 previously recovered bytes and replaces 62 assembly bytes. Watcom
@@ -864,16 +886,16 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 364,222 | 87.841% |
+| Compiler-generated instructions | 364,534 | 87.916% |
 | Compiler tables and alignment | 2,722 | 0.656% |
-| Inline assembly in C objects | 18,587 | 4.483% |
+| Inline assembly in C objects | 18,275 | 4.407% |
 | Standalone assembly, tables and alignment | 28,593 | 6.896% |
 | Unattributed code | 515 | 0.124% |
-| **Known assembly including inline assembly** | 47,180 | 11.379% |
+| **Known assembly including inline assembly** | 46,868 | 11.303% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. If all unattributed bytes are assembly, the upper bound is
-11.503% of CODE.
+11.428% of CODE.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.
 
 Historical libraries supply the following subset of standalone

@@ -1,6 +1,6 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 12142,
+  "routines": 12140,
   "unique_code_bytes": 386046,
   "le_pointers": 21800,
   "non_routine_code_spans": [
@@ -95441,34 +95441,14 @@
       "le_pointers": 5
     },
     {
-      "symbol": "tile_view_retained_prefix",
+      "symbol": "setviewtotile_",
       "object": "viewtile.obj",
-      "object_sha256": "3629c616ce45de8383620cb6c57dea17c61fc83b2e81724c9d73f4b28973389e",
-      "sha256": "845bfacf42a871528aa3b94b9114aa8e19c5a9463db6bf7cdbb6835045ed41ab",
+      "object_sha256": "9d914ea13f6a2124a048b243fa3b9e33b80715f1bc7abd946e108e3edc50c069",
+      "sha256": "1c650e38ce7838220be0d04689952265326b581fec1b711d0834f8060834a928",
       "raw_offset": "0x828f4",
       "loaded_address": "0x5d2f4",
-      "bytes": 58,
-      "le_pointers": 5
-    },
-    {
-      "symbol": "tile_view_native_modes",
-      "object": "tvmodes.obj",
-      "object_sha256": "1e9d618548675f9012abd6226e1941a0416621937155f5ea292127f881d5afa0",
-      "sha256": "bb0f6a6c4c5e2350e6f2192bbad4f6d76c94233ae012619aba39a4b837f38ee1",
-      "raw_offset": "0x8292e",
-      "loaded_address": "0x5d32e",
-      "bytes": 42,
-      "le_pointers": 6
-    },
-    {
-      "symbol": "tile_view_retained_suffix",
-      "object": "viewtile.obj",
-      "object_sha256": "3629c616ce45de8383620cb6c57dea17c61fc83b2e81724c9d73f4b28973389e",
-      "sha256": "f29533111f99948b0076579e6b16f62ef2c9d541856f63c9139ba22ac781d4c3",
-      "raw_offset": "0x82958",
-      "loaded_address": "0x5d358",
-      "bytes": 277,
-      "le_pointers": 26
+      "bytes": 377,
+      "le_pointers": 37
     },
     {
       "symbol": "setviewback_",

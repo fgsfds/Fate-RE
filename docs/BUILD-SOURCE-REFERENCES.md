@@ -216,6 +216,38 @@ CODE+0x73b5 for both exits, which resolves to 0x4abbf in the image.
 | `setview_` | 0x13700 | 384 | 38 | `0393fac802cc659aa83a2969a62f8c40fcfe1dc1351ff8ae6f42a4b1cd3b836f` |
 | `setaspect_` | 0x13880 | 247 | 17 | `a5514c85202208a1d1989ac3b07823ec67f304fb85b710472c81740f4b09496d` |
 
+### Tile surfaces and mirrors
+
+The five consecutive functions at 0x5d2f4–0x5ddc5 use the early
+`ENGINE.C` paths for both linear and planar graphics. The source calls
+the one-argument `setaspect` and saves the live page count at DATA+0x14004.
+The byte at DATA+0x2891db selects the video backend. The tile surface
+uses transposed dimensions. Restoring the view rebuilds the lookup table
+through the larger of the two widths when a nested view remains.
+
+In `preparemirror`, both a degenerate wall and an ordinary reflection
+release the 28-byte local frame before the shared register restore.
+In `completemirror`, widening each unsigned horizon sample to `long`
+preserves the comparisons with 255 under Watcom 10.5 and 10.0a. The
+planar loop selects each VGA plane before reading or writing its row.
+The scaling operations, port writes and string helpers from `PRAGMAS.H`
+remain visible in the inline count.
+
+| Public | ENGINE.C lines | CODE offset | Bytes | Original fixups | Shared return | Unbound SHA-256 |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| [setviewtotile](../src/engine/setviewtotile.c) | 10812–10834 | 0x19aea | 377 | 40 | 0x54374 | `78caa4cbd43f1244d78e0c3422ade618031365a7a87fc0f561f6e44ded91833c` |
+| [setviewback](../src/engine/setviewback.c) | 10836–10859 | 0x19c63 | 309 | 33 | 0x4abbe | `48d4819d69e298f9f732aaa78b51f0408d500d5ee4f1f8b7d132067e58fdfadb` |
+| [squarerotatetile](../src/engine/squarerotatetile.c) | 10861–10880 | 0x19d98 | 180 | 3 | 0x4d6c2 | `8bc52eb4d4b71e5c1af7ec8de89a5f12244733b750e51284ef9e57db113bcfb4` |
+| [preparemirror](../src/engine/preparemirror.c) | 10886–10922 | 0x19e4c | 712 | 38 | 0x52c82 | `2c38fa418461c5e376acb4ae297fd34bcea7597086931e55c809b854557e3f06` |
+| [completemirror](../src/engine/completemirror.c) | 10932–11050 | 0x1a114 | 1,192 | 58 | 0x4abbb | `c509673c075ff1ac67c2b30fd16ba508d2e7058b688ce4d574003380b02700a9` |
+
+Compare each public separately with the scoped diff above. All 172
+original fixups retain the same sites, classes, frames and displacements.
+Splitting out the five functions exposes 53 formerly local references.
+Ten new jump fixups refer to the five shared returns. The corresponding
+unbound operands differ. The executable check verifies all 2,770 bytes,
+the eight calls and the 164 LE sites against the demo.
+
 ### Horizontal spans and translucent walls
 
 The [horizontal span](../src/engine/hline.c) follows the early linear

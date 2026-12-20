@@ -15,28 +15,27 @@ PRIVATE,CALLER,RETURN,F=0x70000,0x71000,0x71005,0x3f8000
 REGS=(UC_X86_REG_EAX,UC_X86_REG_EBX,UC_X86_REG_ECX,UC_X86_REG_EDX,
       UC_X86_REG_ESI,UC_X86_REG_EDI,UC_X86_REG_EBP,UC_X86_REG_ESP,UC_X86_REG_EFLAGS)
 SEED=(0,0x91aabbcc,0x23de4567,0x32876543,0x54abc123,0x6589abcd,0x76543210,F,0xad7)
-PARTS=('tile_view_retained_prefix','tile_view_native_modes','tile_view_retained_suffix')
 FLAGS=0xffffffff^0x10 # Logical XOR leaves AF undefined.
 
 def images(exe,build):
     reference=exe.read_bytes();assert sha256(reference).hexdigest()==TARGET_SHA256
-    original=reference[OWNER+BIAS:OWNER+BIAS+SIZE];placed=bytearray(original)
-    pointers=read_le_fixups(reference)['pointers'];assert len(dict(pointers.between(OWNER,OWNER+SIZE)))==37
-    from verify_c_leaf import LEAVES
-    for symbol in PARTS:
-        obj='tvmodes' if symbol=='tile_view_native_modes' else 'viewtile'
-        at,size=LEAVES[symbol];at-=BIAS
-        body,fields=bind_leaf_details((build/(obj+'.obj')).read_bytes(),symbol,D,address=at,functions=FUNCTIONS)
-        assert body==original[at-OWNER:at-OWNER+size]
-        verify_leaf_relocations(body,fields,pointers,at,code_bindings={})
-        placed[at-OWNER:at-OWNER+size]=body
-    assert placed==original
+    original=reference[OWNER+BIAS:OWNER+BIAS+SIZE]
+    pointers=read_le_fixups(reference)['pointers']
+    obj=(build/'viewtile.obj').read_bytes()
+    placed,fields=bind_leaf_details(obj,'setviewtotile_',D,address=OWNER,functions=FUNCTIONS)
+    assert placed==original and len(placed)==SIZE and len(fields)==37
+    verify_leaf_relocations(placed,fields,pointers,OWNER,code_bindings={})
+    loaded,_=bind_leaf_details(obj,'setviewtotile_',{k:DS+v for k,v in D.items()},
+                               address=OWNER,functions=FUNCTIONS)
+    modes=loaded[BEGIN-OWNER:END-OWNER]
+    mode_fields={pos+OWNER-BEGIN:value for pos,value in fields.items() if BEGIN<=OWNER+pos<END}
     private,fields=bind_leaf_details((build/'tvmodes.obj').read_bytes(),'tile_modes_context_',D,address=PRIVATE)
-    assert len(private)==43 and private[-1:]==b'\xc3' and len(fields)==6
+    assert len(private)==43 and private[-1:]==b'\xc3' and len(fields)==6 and fields==mode_fields
     selected=bytearray(original[BEGIN-OWNER:END-OWNER]);private=bytearray(private)
     for at,target in pointers.between(BEGIN,END):pack_into('<I',selected,at-BEGIN,target)
     for at,target in fields.items():pack_into('<I',private,at,DS+target)
-    return bytes(selected),bytes(private)
+    assert bytes(selected)==modes==bytes(private[:-1])
+    return bytes(selected),modes,bytes(private)
 
 def replay(code,depth,stereo,chain,private=False):
     cpu=Uc(UC_ARCH_X86,UC_MODE_32);cpu.mem_map(0x10000,0x3f0000)
@@ -86,11 +85,11 @@ def replay(code,depth,stereo,chain,private=False):
 
 def main(exe,build):
     if not __debug__:raise RuntimeError('Assertions must remain enabled')
-    original,private=images(exe,build);count=0
+    original,modes,private=images(exe,build);count=0
     for depth,stereo,chain in product(range(4),(0,1,0xffffffff,0x80000000,0x7fffffff,0xa5f01234),(0,1,127,128,254,255)):
-        assert replay(original,depth,stereo,chain)==replay(private,depth,stereo,chain,True)
+        assert replay(original,depth,stereo,chain)==replay(modes,depth,stereo,chain)==replay(private,depth,stereo,chain,True)
         count+=1
-    print(f'PASS: {count} scalar/original/private tile-mode cases; 42 native bytes and six DATA LE sites; '
+    print(f'PASS: {count} scalar/original/whole/private tile-mode cases; 42 native bytes and six DATA LE sites; '
           'complete 377-byte owner/37 LE targets, all registers/defined flags, ordered field accesses, page/stack guards and real CALL/RET')
 
 if __name__=='__main__':
