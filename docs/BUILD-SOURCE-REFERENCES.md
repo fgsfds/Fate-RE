@@ -89,6 +89,24 @@ the original flat memory layout. The test seeds and checks this boundary.
 The new object matches all 5,380 unbound bytes at `_TEXT+0x16522` and
 all 301 symbolic operands in the historical comparison object.
 
+The [world sprite renderer](../src/engine/world_sprite.c) adapts
+`drawsprite` at line 5069 of the same `ENGINE.C` and the early fixed-point
+helpers in the `PRAGMAS.H` below. It indexes the temporary sprite array
+directly. Orientations 0 and 48 both use the camera-facing path, and
+only those modes mark a sprite on the automap. The world projection
+uses a fixed viewing range. Set up texture coordinates before scaling
+the axes and copy the common height to the remaining three corners in
+ascending address order. The byte repeat and word tile arguments affect
+register selection at the helper calls.
+
+At `_TEXT+0x9ec0` the comparison module agrees on all unbound bytes
+except the final four-byte displacement. The isolated object has one
+extra relative fixup for the shared exit. Of the 596 common operands,
+265 agree directly, 304 change local visibility, three rename the
+horizontal pick coordinate, and 24 change both visibility and depth
+array names. The per-column depth symbols follow the names used by
+the existing scan code. All targets agree after binding.
+
 The [sprite queue and renderer](../src/engine/rotated_sprite.c) follow
 `rotatesprite` and `dorotatesprite` at lines 8908 and 8986 of the same
 [Build source](https://github.com/gamesrc-ver-recreation/build/blob/88ffca1bdb8d93c731f6d02e62ae5119393bc73b/ENGINE.C#L8908).

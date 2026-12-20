@@ -80,6 +80,22 @@ class ExternalCodeLiteral(unittest.TestCase):
                 self.assertEqual(int.from_bytes(code[13:17], 'little'), refs[13])
                 self.assertFalse(data or calls)
 
+    def test_negative_data_addends_bind_within_the_operand_width(self):
+        for delta in (-2, -4, -8, -12, 0, 12):
+            for loaded in (False, True):
+                with self.subTest(delta=delta, loaded=loaded):
+                    code, data, refs, calls = bind_switch_group(
+                        self.fixture(delta & 0xffffffff), base=BASE, loaded=loaded,
+                        symbol='first', prefix_size=4, data_targets={'record': 0x3210},
+                        call_targets={})
+                    expected = 0x3210 + delta + (0x80000 if loaded else 0)
+                    self.assertEqual(data, {13: expected})
+                    self.assertEqual(int.from_bytes(code[13:17], 'little'), data[13])
+                    self.assertNotIn(13, refs)
+                    self.assertFalse(calls)
+        with self.assertRaisesRegex(ValueError, 'literal addend'):
+            self.bind(0xfffffffe)
+
     def test_rejects_unknown_addend_and_duplicate_binding(self):
         with self.assertRaisesRegex(ValueError, 'literal addend'):
             self.bind(1)

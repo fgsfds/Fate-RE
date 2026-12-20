@@ -33734,6 +33734,19 @@ LEAF_CONTEXT_RECORD_SHA256.update(_pages.RECORDS)
 LEAF_CONTEXT_RECORD_SHA256.update(_hitscan.RECORDS)
 LEAF_CONTEXT_RECORD_SHA256.update(_map_view.RECORDS)
 LEAF_CONTEXT_RECORD_SHA256.update(_overlay.RECORDS)
+# Face, wall and floor sprite renderer. Retain the established descriptive
+# names for the left/right depth arrays and the horizontal pick coordinate.
+FUNCTION_ADDRESSES['finish_drawsprite_'] = FUNCTION_ADDRESSES['finish_page_']
+DATA_OFFSETS.update({
+    '_automapping': 0x2891d8, '_globalang': 0x289148, '_globalshiftval': 0x289146,
+    '_globalvisibility': 0x286a9c, '_halfxdimen': 0x286b08, '_rxi': 0x1990b0,
+    '_rxi2': 0x199050, '_ryi': 0x199110, '_ryi2': 0x199070, '_rzi': 0x199130,
+    '_rzi2': 0x199090, '_searchsector': 0x289124, '_searchstat': 0x289122,
+    '_searchwall': 0x289128, '_searchy': 0x2863cc, '_show2dsprite': 0x1ecfa0,
+    '_smost': 0x1a8960, '_smoststart': 0x1da560, '_smostwall': 0x1d5560,
+    '_smostwallcnt': 0x140b1, '_smostwalltype': 0x1db5e0, '_xdimscale': 0x286b14,
+    '_xsi': 0x1990d0, '_ydimen': 0x286af4, '_ysi': 0x1990f0,
+})
 # Board update names shared with the historical sample.
 DATA_OFFSETS.update({
     '_door_close_sound': 0x538, '_dragfloorz': 0x1cd2c, '_dragsectorcnt': 0x7dec6,

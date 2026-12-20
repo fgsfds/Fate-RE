@@ -88,7 +88,10 @@ def bind_switch_groups(blob, *, base, loaded, tables, data_targets, call_targets
             else:
                 if name not in data_targets:
                     raise ValueError('Unbound switch-group DATA')
-                value = addend + data_targets[name] + (0x80000 if loaded else 0)
+                # An indexed array access can start before its symbol. A negative
+                # addend is stored in the object as an unsigned 32-bit word.
+                # Keep the relocation metadata identical to the emitted operand.
+                value = (addend + data_targets[name] + (0x80000 if loaded else 0)) & 0xffffffff
                 data_refs[off] = value
         else:
             raise ValueError('Unsupported switch-group target method')

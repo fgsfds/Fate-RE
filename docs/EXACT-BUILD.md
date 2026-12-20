@@ -159,6 +159,20 @@ and three calls. It checks both private dispatch tables in each object.
 The bundled image uses the original [assembly viewport switches](../src/fate/gameplay_frame.asm)
 for the remaining 110 branch bytes and the 20 table slots.
 
+The sixteenth module, [world sprite projection](../src/engine/world_sprite.c),
+has 582 DATA references and 15 relative transfers. The last transfer
+jumps to a shared six-register return. Six indexed accesses use negative
+DATA addends. Both the operands and relocation targets use 32-bit sums.
+
+The [fixture](../tools/check_world_sprite.py) compares 130 original and
+recompiled scenes, with a second placement of the compiler output.
+It checks 3,039 instructions through ordinary entry, including clipping,
+occlusion and picking. It compares a fingerprint of callback arguments,
+column buffers, selected objects and texture coordinates. The three
+inline clears always receive aligned 16-bit columns. Separate tests
+with odd sizes and unaligned buffers exercise the other 12 instructions
+and check the bytes on both sides of each write.
+
 The [board update](../src/fate/tagcode.c) compiles to identical CODE and
 274 fixups under both versions. Both builds use the bundled compiler for
 this unit. The [fixture](../tools/check_tagcode.py) checks 253 DATA

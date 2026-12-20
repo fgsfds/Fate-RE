@@ -233,6 +233,32 @@ def rotated_sprite():
                   'check_rotation', calls, marker_name='rotmark', following=((555, 'dorotatesprite_'),))
 
 
+def world_sprite():
+    data = (
+        '_automapping', '_cosglobalang', '_dwall', '_fpuasm', '_globalang', '_globalbufplc',
+        '_globalhisibility', '_globalhoriz', '_globalorientation', '_globalpal',
+        '_globalpicnum', '_globalposx', '_globalposy', '_globalposz', '_globalshade',
+        '_globalshiftval', '_globalvisibility', '_globalx1', '_globalx2', '_globalxpanning',
+        '_globaly1', '_globaly2', '_globalypanning', '_globalyscale', '_globalzd', '_globvis',
+        '_gotpic', '_halfxdimen', '_lwall', '_picanm', '_picking_x', '_picsiz', '_pow2char',
+        '_pow2long', '_reciptable', '_rx1', '_rx2', '_rxi', '_rxi2', '_ry1', '_ry2', '_ryi',
+        '_ryi2', '_rzi', '_rzi2', '_scan_left_depth', '_scan_right_depth', '_searchit',
+        '_searchsector', '_searchstat', '_searchwall', '_searchy', '_sector', '_show2dsprite',
+        '_singlobalang', '_sintable', '_smost', '_smoststart', '_smostwall', '_smostwallcnt',
+        '_smostwalltype', '_spritesx', '_spritesy', '_startdmost', '_startumost', '_swall',
+        '_thewall', '_tilesizx', '_tilesizy', '_tsprite', '_uwall', '_wall', '_walock',
+        '_waloff', '_windowx1', '_windowy1', '_xb1', '_xb2', '_xdimen', '_xdimenscale',
+        '_xdimscale', '_xsi', '_xyaspect', '_ydimen', '_ysi', '_yxaspect',
+    )
+    calls = (
+        'animateoffs_', 'ceilspritescan_', 'finish_drawsprite_', 'loadtile_', 'maskwallscan_',
+        'msethlineshift_', 'owallmost_', 'settransnormal_', 'settransreverse_',
+        'spritewallfront_', 'transmaskwallscan_', 'tsethlineshift_',
+    )
+    return Module(Unit('engine/world_sprite', 'spr100'), 'drawsprite_', 11175, 0, data,
+                  'check_world_sprite', calls, marker_name='sprmark')
+
+
 def gameplay_frame():
     data = (
         '_smoothratio', '_posx', '_posy', '_posz', '_horiz', '_zoom', '_oposx', '_oposy',
@@ -276,6 +302,7 @@ MODULES = (
     draw_map_overlays(),
     rotated_sprite(),
     gameplay_frame(),
+    world_sprite(),
 )
 
 

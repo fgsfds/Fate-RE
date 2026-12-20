@@ -908,6 +908,16 @@ and four inline bytes](../tools/data/watcom-tagcode-transfer.json) in
 come from inline assembly here. The existing C negation still supplies
 the final two bytes. No standalone assembly remains in the function.
 
+### World sprite projection
+
+The optional compiler builds [one 11,175-byte function](../src/engine/world_sprite.c)
+at raw offset `0x72cca`. It generates 9,858 bytes from C and 1,317 inline
+bytes in 105 helper expansions. The earlier build used 9,456 bytes of
+C instructions and 1,719 bytes of standalone assembly. Of the new
+object's inline bytes, 558 occupy positions previously generated from
+C. The net gain is 402 C bytes. The default build retains all 40
+earlier C objects, including the compiler-generated frame release.
+
 ### Earlier component snapshot
 
 The following table records an earlier [component inventory](BINARY-DEPENDENCIES.md#component-inventory).

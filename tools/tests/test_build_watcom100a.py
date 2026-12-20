@@ -128,6 +128,22 @@ class HistoricalModules(unittest.TestCase):
                 replace(module, following=((555, module.symbol),)).bind(b'object')
             bind.assert_called_once()
 
+    def test_world_sprite_covers_all_three_projections_and_the_shared_return(self):
+        from restoration_registry import fixtures
+        from verify_c_leaf import FUNCTION_ADDRESSES
+        module = alt.world_sprite()
+        self.assertEqual((module.raw, module.end), (0x72cca, 0x75871))
+        self.assertEqual(module.regions, ((0, 11175, 'drawsprite_'),))
+        self.assertEqual(len(module.data), 86)
+        self.assertEqual(len(set(module.data)), 86)
+        self.assertEqual(len(set(module.calls)), 12)
+        self.assertIn('finish_drawsprite_', module.calls)
+        self.assertEqual(FUNCTION_ADDRESSES['finish_drawsprite_'], 0x4abbe)
+        self.assertIn('wat100a/sprmark.obj', alt.artifacts())
+        self.assertTrue({'spentry.obj', 'spwband.obj', 'spfmat.obj'} <= set(module.replaces))
+        watch = next(f.objects for f in fixtures() if f.script == module.fixture)
+        self.assertEqual(watch, {Path(n).stem for n in module.replaces if n.endswith('.obj')})
+
     def test_gameplay_views_have_two_adjacent_dense_tables(self):
         from restoration_registry import fixtures
         module = alt.gameplay_frame()
