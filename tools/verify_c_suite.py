@@ -28,7 +28,7 @@ OBJECT_NAMES = {'__InitRtns': 'crtinit', '__FiniRtns': 'crtfinal', 'free_': 'dos
                 'animateoffs_': 'animate', 'getmousevalues_': 'mouse', 'initialize_mouse_': 'mouse',
                 'spritewallfront_': 'sprfront', 'updatesector_': 'updsect',
                 'alignceilslope_': 'slopes', 'alignflorslope_': 'slopes',
-                'allocatepermanenttile_': 'alloctil', 'allocache_': 'allocach',
+                'allocatepermanenttile_': 'loadart', 'allocache_': 'allocach',
                 'initcache_': 'initcach', 'kfilelength_': 'kfilelen',
                 'plotpixel_': 'pixels', 'getpixel_': 'pixels', 'clear2dscreen_': 'editor16',
                 'drawline256_': 'editor16', 'drawline16_': 'editor16',
@@ -238,7 +238,7 @@ OBJECT_NAMES['getclosestcol_'] = 'palinit'
 OBJECT_NAMES['initialize_color_lookup_'] = 'palinit'
 OBJECT_NAMES['setxmode_'] = 'setxmode'
 OBJECT_NAMES['set_vga_vertical_timing_'] = 'vgavtime'
-OBJECT_NAMES['loadtile_'] = 'loadtile'
+OBJECT_NAMES['loadtile_'] = 'loadart'
 OBJECT_NAMES['setviewtotile_'] = 'viewtile'
 OBJECT_NAMES['setviewback_'] = 'viewback'
 OBJECT_NAMES['crt_argument_noop_'] = 'crtnop'
@@ -6588,7 +6588,7 @@ GROUPS = {
     'sqrtinit': (144, ('initksqrt_',)),
     'tilecopy': (336, ('copytilepiece_',)),
     'prepmir': (712, ('preparemirror_',)),
-    'loadart': (752, ('load_art_files_',)),
+    'loadart': (1321, ('loadtile_', 'allocatepermanenttile_', 'load_art_files_')),
     'routesec': (754, ROUTE_ENTRIES),
     'wallproj': (3752, ('owallmost_', 'wallmost_')),
     'sectpan': (262, PAN_ENTRIES),
@@ -6623,7 +6623,6 @@ GROUPS = {
     'palinit': (968, ('initialize_color_lookup_', 'getclosestcol_')),
     'setxmode': (1528, ('setxmode_',)),
     'vgavtime': (403, ('set_vga_vertical_timing_',)),
-    'loadtile': (385, ('loadtile_',)),
     'viewtile': (377, ('setviewtotile_',)),
     'viewback': (309, ('setviewback_',)),
     'setbrigh': (318, ('setbrightness_',)),

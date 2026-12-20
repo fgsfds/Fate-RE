@@ -3,6 +3,12 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+The [ART unit](BUILD-SOURCE-REFERENCES.md#art-files-and-tiles)
+replaces three objects with one. All 184 compiler bytes in the permanent
+allocator remain C. The reader gains 57 C bytes and the scanner gains 102.
+Of the 1,321 bytes, only a two-byte string clear and a three-byte stack
+adjustment remain inline.
+
 The [palette functions](BUILD-SOURCE-REFERENCES.md#palette-initialization-search-and-brightness)
 match 1,286 bytes in two complete C objects. The 478-byte search is
 unchanged and now shares an object with its initializer. C replaces 74
@@ -915,12 +921,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 365,076 | 88.047% |
+| Compiler-generated instructions | 365,235 | 88.085% |
 | Compiler tables and alignment | 2,722 | 0.656% |
-| Inline assembly in C objects | 18,248 | 4.401% |
+| Inline assembly in C objects | 18,089 | 4.363% |
 | Standalone assembly, tables and alignment | 28,593 | 6.896% |
 | Unattributed code | 0 | 0.000% |
-| **Known assembly including inline assembly** | 46,841 | 11.297% |
+| **Known assembly including inline assembly** | 46,682 | 11.258% |
 
 The audit accounts for every CODE byte, including tables and alignment.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.

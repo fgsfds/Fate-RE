@@ -13,7 +13,6 @@ engine/lastwall lastwall
 engine/spritewallfront sprfront
 engine/updatesector updsect
 engine/alignslopes slopes
-engine/allocatepermanenttile alloctil
 cache/agecache agecache
 cache/allocache allocach
 cache/initcache initcach
@@ -381,7 +380,6 @@ engine/initialize_color_lookup palinit
 engine/makepalookup palookmk
 engine/setxmode setxmode
 engine/set_vga_vertical_timing vgavtime
-engine/loadtile loadtile /4r /s /bt=dos
 engine/setviewback viewback
 engine/setviewtotile viewtile
 engine/setbrightness setbrigh

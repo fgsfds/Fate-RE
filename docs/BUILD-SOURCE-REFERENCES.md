@@ -197,6 +197,40 @@ The [fixture](../tools/check_wall_columns.py) checks the port writes,
 clip bounds, texture column selection, lighting, timer and lane order for
 both packed and planar displays.
 
+### ART files and tiles
+
+[The ART unit](../src/engine/load_art_files.c) combines three consecutive
+publics from the early paths of `ENGINE.C` lines 4093–4257. Both Watcom
+10.0a and 10.5 emit 1,321 exact bytes with `/4r /s /or /bt=dos`. The
+separate tile reader previously compiled without `/or`. A signed long
+temporary for the high bound and initial array accesses makes the
+standard flags work. Keep the short parameter for later calls. Explicit
+promotion of the short loop counters in the ART scanner also preserves
+the comparison widths on 10.5.
+
+| Historical public | CODE offset | Bytes | Original fixups | Unbound SHA-256 |
+| --- | ---: | ---: | ---: | --- |
+| `loadtile_` | 0x8303 | 385 | 34 | `0917c7569afe9c31936b74e4e8aa04481f3be02bf1e0bf1f839f7ef8b469e199` |
+| `allocatepermanenttile_` | 0x8484 | 184 | 13 | `0f53d5775c91446e64f44ddcfcb46ad166895c707e9204f9bb8ce7afbf573e53` |
+| `loadpics_` | 0x853c | 752 | 55 | `c2df854892a6be1bc19a388cc7408cf4d346513acb9ea4cc42ad90718eb881ee` |
+
+All 102 historical fields retain their public-relative sites, widths
+and relative or absolute classes. The 80 absolute fields require LE
+pointers. The other 22 are relative calls. Five additional relative
+fixups expose the shared return, four in `loadtile_` and one in
+`load_art_files_`. The only other raw difference is the debug format
+operand at `loadtile_+0xec`. The historical constant at offset `0x291`
+and the restored `_tile_load_message` both contain `Tile:%ld` followed
+by LF and NUL.
+
+The scanner adds exact tile lengths and calls `initcache` on the
+allocation directly. The later 16-byte padding and alignment path would
+change the cache size. Keep the 512-byte `gotpic` clear separate from
+the byte locks in `walock`. The [permanent tile test](../tools/check_permanent_tile.py)
+checks all six affected arrays, allocator arguments, signed tile IDs
+and the return ABI. The [reader](../tools/check_loadtile.py) and
+[scanner](../tools/check_load_art.py) tests use the same complete object.
+
 ### Palette initialization, search and brightness
 
 [Palette initialization and search](../src/engine/initialize_color_lookup.c)

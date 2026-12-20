@@ -50082,8 +50082,8 @@
     },
     {
       "symbol": "loadtile_",
-      "object": "loadtile.obj",
-      "object_sha256": "c5cd67f4b394c31e40b8a47ee5ab7b176122de35adefd4472f79a9bc663d323e",
+      "object": "loadart.obj",
+      "object_sha256": "e8c1cbb04e18aeea4227999576a31bf1794863a63263c21ef35aa5015af0279f",
       "sha256": "458640a40d3d02bee93771568331c16492914bc35dfa70ff0d1d6c55b41142fa",
       "raw_offset": "0x7110d",
       "loaded_address": "0x4bb0d",
@@ -50092,8 +50092,8 @@
     },
     {
       "symbol": "allocatepermanenttile_",
-      "object": "alloctil.obj",
-      "object_sha256": "87a0a0a9d37d183dc959a501e68673c97902750489b3c84df4a8d99f72640abd",
+      "object": "loadart.obj",
+      "object_sha256": "e8c1cbb04e18aeea4227999576a31bf1794863a63263c21ef35aa5015af0279f",
       "sha256": "97d1af7f0cbad5ff6b776586255e746454293c28ff8bc0c767e9360e215de348",
       "raw_offset": "0x7128e",
       "loaded_address": "0x4bc8e",
@@ -50103,7 +50103,7 @@
     {
       "symbol": "load_art_files_",
       "object": "loadart.obj",
-      "object_sha256": "e2fe99f772cd8ec5636ac7dfd08247a37cd8e3d6d9bdda55f784f45a931c3953",
+      "object_sha256": "e8c1cbb04e18aeea4227999576a31bf1794863a63263c21ef35aa5015af0279f",
       "sha256": "c90f3112f6a5f7ce41e9f1e5e7ff03e24c869abeed7f95fabf2dacf866ecd54c",
       "raw_offset": "0x71346",
       "loaded_address": "0x4bd46",
