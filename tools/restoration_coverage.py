@@ -274,9 +274,10 @@ def attribution_text(c_bytes, asm_bytes, inline=INLINE_BYTES, unknown=UNATTRIBUT
         '| --- | ---: | ---: |',
         *(f'| {name} | {n:,} | {100*n/total:.3f}% |' for name, n in rows),
         '',
-        'Unresolved marker measurements may include assembly. The known assembly total',
-        'excludes those bytes. If all unattributed bytes are assembly, the upper bound is',
-        f'{100*(asm_bytes + inline + unknown)/total:.3f}% of CODE.',
+        *(['Unresolved marker measurements may include assembly. The known assembly total',
+           'excludes those bytes. If all unattributed bytes are assembly, the upper bound is',
+           f'{100*(asm_bytes + inline + unknown)/total:.3f}% of CODE.'] if unknown else
+          ['The audit accounts for every CODE byte, including tables and alignment.']),
         'The audit is recorded in `tools/data/watcom-attribution-audit.json`.']
     if libraries is not None:
         result.extend(('', 'Historical libraries supply the following subset of standalone',
@@ -299,7 +300,8 @@ def readme_attribution_text(asm_bytes, libraries, font_bytes):
         '',
         f'C generated **{compiler:,} instruction bytes ({100*compiler/total:.3f}%)**.',
         f'Compiler tables and alignment account for {COMPILER_TABLE_BYTES:,} more bytes.',
-        f'Unattributed code accounts for {UNATTRIBUTED_BYTES:,} bytes ({100*UNATTRIBUTED_BYTES/total:.3f}%).',
+        (f'Unattributed code accounts for {UNATTRIBUTED_BYTES:,} bytes ({100*UNATTRIBUTED_BYTES/total:.3f}%).'
+         if UNATTRIBUTED_BYTES else 'All CODE bytes are now accounted for.'),
         '',
         f'The default build uses **{reused:,} bytes ({100*reused/total:.3f}%)** of precompiled CODE',
         f'from {members}.',

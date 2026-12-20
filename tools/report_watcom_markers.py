@@ -86,9 +86,29 @@ PARTIAL_INLINE_CONTEXTS = frozenset({'pushmove_', 'nextpage_', 'hitscan_masks_',
                                        'render_world_sprite_', 'clippoly_'})
 
 
+# These runtime objects reuse only part of an inline helper. Require exact
+# code and relocation records for the enclosing public and recheck each
+# placement before intersecting instruction-aligned invocation ranges.
+RUNTIME_PARTIALS = frozenset({'select_heap_free_cursor_', 'sbrk_', 'close_descriptor_',
+                              'draw_pattern_whole_', 'prepare_pattern_tail_'})
+PARTIAL_INLINE_CONTEXTS |= RUNTIME_PARTIALS
+
+
+def runtime_boundaries(original, public, filename, inventory, image, pointers):
+    from compare_watcom_markers import decode
+    from verify_c_leaf import LEAF_CONTEXT_SHA256, LEAF_CONTEXT_RECORD_SHA256
+
+    if (public not in RUNTIME_PARTIALS or public not in LEAF_CONTEXT_SHA256
+            or public not in LEAF_CONTEXT_RECORD_SHA256):
+        raise ValueError('Missing complete runtime context guards')
+    base = decode(original, public, False)
+    placed_public(original, public, filename, inventory, image, pointers, base)
+    return frozenset(base.positions)
+
+
 def checked_slice_boundaries(blob, symbol, image, raw_offset, pointers):
     public=leaf_public_name(symbol)
-    if public not in PARTIAL_INLINE_CONTEXTS:
+    if public not in PARTIAL_INLINE_CONTEXTS or public in RUNTIME_PARTIALS:
         return None
     from verify_c_leaf import (LEAF_CONTEXT_SHA256, LEAF_CONTEXT_FIXUPS,
                               LEAF_CONTEXT_RECORDS, DATA_OFFSETS, FUNCTION_ADDRESSES,
@@ -195,6 +215,154 @@ def placed_measurement(symbol, length, measurement, invocation_ranges=None, *, i
             [(site - start, *details) for site, *details in widths], invocations)
 
 
+# Diagnostic objects never run. A literal short jump can skip over a
+# different object or C slice in the linked image. Show that its unchanged
+# bytes reach an instruction in a verified placement before counting it.
+LINKED_BRANCH_PUBLICS = frozenset({
+    'dispatch_heap_growth_', 'estimate_heap_scan_', 'find_free_insert_position_',
+    'inspect_released_block_', 'merge_next_free_block_', 'merge_previous_free_block_',
+    'prepare_heap_split_', 'round_allocation_size_', 'scan_heap_free_block_',
+    'scan_physical_free_blocks_', 'select_heap_free_cursor_', 'split_heap_block_',
+    'expand_check_limit_', 'expand_return_zero_', 'expand_separate_heap_',
+    'scan_two_planes_left_', 'scan_two_planes_right_',
+})
+
+
+def checked_destination(target, owners, image):
+    """Require a registered instruction start, including inside a shared tail."""
+    from verify_c_leaf import LEAVES
+    from verify_assembly_suite import ROUTINES
+
+    matches = [row for row in owners
+               if 0 <= target - int(row['raw_offset'], 16) < row['bytes']]
+    if len(matches) != 1:
+        raise ValueError('Missing or ambiguous linked branch target')
+    row, = matches
+    raw, size, name = int(row['raw_offset'], 16), row['bytes'], row['symbol']
+    if 'object' in row:
+        valid = LEAVES.get(name) == (raw, size)
+    else:
+        valid = any((symbol, address, length) == (name, raw - 0x25600, size)
+                    for symbol, _, _, address, length, *_ in ROUTINES)
+    code = image[raw:raw + size]
+    if (not valid or raw < CODE_RAW or raw + size > CODE_RAW + CODE_SIZE
+            or int(row['loaded_address'], 16) != raw - 0x25600 or len(code) != size
+            or sha256(code).hexdigest() != row['sha256']
+            or target - raw not in instruction_boundaries(code)):
+        raise ValueError('Unverified linked branch target')
+
+
+def placed_public(original, public, filename, inventory, image, pointers, base):
+    """Rebind all registered portions of this ordinary object at their real addresses."""
+    from verify_c_leaf import (LEAVES, DATA_OFFSETS, FUNCTION_ADDRESSES, bind_leaf_details,
+                               verify_leaf_relocations)
+    from verify_c_suite import OBJECT_NAMES
+
+    rows = [r for r in inventory['spans'] if leaf_public_name(r['symbol']) == public]
+    expected = {s for s in LEAVES if leaf_public_name(s) == public}
+    if not expected or len(rows) != len(expected) or {r['symbol'] for r in rows} != expected:
+        raise ValueError('Incomplete linked branch placements')
+    size = max(base.positions)
+    parts = []
+    for row in rows:
+        symbol = row['symbol']
+        raw, length = LEAVES[symbol]
+        start, end = leaf_code_bounds(symbol, size)
+        address = raw - 0x25600
+        if (row['object'] != filename or OBJECT_NAMES[symbol] + '.obj' != filename
+                or raw != int(row['raw_offset'], 16) or address != int(row['loaded_address'], 16)
+                or row['bytes'] != length or length != end - start or start not in base.positions
+                or end not in base.positions or row['object_sha256'] != sha256(original).hexdigest()):
+            raise ValueError('Linked branch placement differs')
+        codes = {}
+        part, fields = bind_leaf_details(original, symbol, DATA_OFFSETS, address=address,
+                                         functions=FUNCTION_ADDRESSES, code_bindings=codes)
+        if (part != image[raw:raw + length] or len(part) != length
+                or sha256(part).hexdigest() != row['sha256']):
+            raise ValueError('Linked branch bytes differ')
+        verify_leaf_relocations(part, fields, pointers, address, code_bindings=codes)
+        parts.append((start, end, raw))
+
+    return parts
+
+
+def linked_branches(original, marked, public, filename, inventory, assembly, image, pointers):
+    """Check all related placements before reusing a public's marker measurement."""
+    from compare_watcom_markers import decode, direct_branch
+    base, probe = decode(original, public, False), decode(marked, public, True)
+    if len(base.instructions) != len(probe.instructions):
+        raise ValueError('Linked branch instruction count changed')
+    size = max(base.positions)
+    owners = inventory['spans'] + assembly['spans']
+    parts = placed_public(original, public, filename, inventory, image, pointers, base)
+    literals, handoff = {}, {}
+    for i, insn in enumerate(base.instructions):
+        if (i in base.references or not direct_branch(insn) or insn.size != 2
+                or not (0x70 <= insn.bytes[0] <= 0x7f or insn.bytes[0] == 0xeb)):
+            continue
+        pos = insn.address
+        if not probe.inline[i] and insn.operands[0].imm != size:
+            continue
+        sites = [raw + pos - start for start, end, raw in parts if start <= pos < end]
+        if not sites:
+            continue
+        for site in sites:
+            if image[site:site + 2] != insn.bytes:
+                raise ValueError('Linked short jump encoding differs')
+            destination = site + 2 + int.from_bytes(insn.bytes[1:], 'little', signed=True)
+            checked_destination(destination, owners, image)
+        if probe.inline[i]:
+            literals[pos] = bytes(insn.bytes)
+        elif len(parts) == 1 and parts[0][:2] == (0, size):
+            handoff['linked_end'] = size
+    if literals:
+        handoff['linked_literals'] = literals
+    return handoff
+
+
+# These planar callbacks start one byte into their compiler publics. The
+# preceding byte gives the size copied by the graphics fragment builder.
+PLANAR_STEPS = {
+    'step_planar_right_': ('rol', 'sbb', 0x81),
+    'step_planar_left_': ('ror', 'adc', 0x82),
+}
+
+
+def measure_planar_step(ordinary, marked, symbol, image, raw, pointers):
+    from capstone import Cs, CS_ARCH_X86, CS_MODE_32
+    from compare_watcom_markers import object_metadata
+    from verify_c_leaf import LEAVES, verify_leaf_relocations
+
+    def body(blob):
+        segments, publics, fixups, _ = object_metadata(blob)
+        (segment, start), = [(s, pos) for s, pos, key in publics if key == symbol]
+        code = segments[segment]
+        stop = min((pos for s, pos, _ in publics if s == segment and pos > start),
+                   default=len(code['data']))
+        if (code['cls'] != 'CODE' or any(f.segment == segment and f.offset < stop
+                                        and f.offset + f.width > start for f in fixups)):
+            raise ValueError('Unexpected planar fragment layout or fixup')
+        return bytes(code['data'][start:stop])
+
+    op, carry, end = PLANAR_STEPS[symbol]
+    code = body(ordinary)
+    address = raw - 0x25600
+    if (LEAVES[symbol] != (raw, 7) or len(code) != 7 or image[raw:raw + 7] != code
+            or code[0] != len(code) - 2 or code[-1:] != b'\xc3'
+            or not any(site >= 0x80000 and target == address + 1 for site, target in pointers.items())):
+        raise ValueError('Planar callback lacks a verified length, entry or return')
+    verify_leaf_relocations(code, {}, pointers, address)
+    instructions = [(m, s) for _, _, m, s in Cs(CS_ARCH_X86, CS_MODE_32).disasm_lite(code[1:], 0)]
+    if instructions != [(op, 'ch, 1'), (carry, 'edi, 0'), ('ret', '')]:
+        raise ValueError('Planar callback instruction sequence differs')
+    diagnostic = body(marked)
+    if not any(diagnostic == b'\xf1' + code[:-1] + closing + code[-1:]
+               for closing in (b'\xf4', bytes((0xcd, end)))):
+        raise ValueError('Planar callback marker bytes differ')
+    # The literal length belongs to the inline stream. Only RET is native.
+    return len(code), len(code) - 1, [(0, len(code) - 1)], [], 1
+
+
 def verified_assembly_entries(inventory, image):
     entries = set()
     for row in inventory['spans']:
@@ -231,6 +399,7 @@ def report(build, marker_dir, retry_dir=None):
     marked_files = {}
     table_contexts = {}
     public_measurements = {}
+    runtime_checked = {}
     result = []
     spans = []
     errors = defaultdict(lambda: {'routines': 0, 'bytes': 0})
@@ -272,6 +441,13 @@ def report(build, marker_dir, retry_dir=None):
             if filename not in table_contexts:
                 table_contexts[filename] = verified_switch_tables(inventory, filename, original)
             public = leaf_public_name(symbol)
+            if public in PLANAR_STEPS:
+                if symbol != public or length != 7 or table_contexts[filename]:
+                    raise ValueError('Unexpected planar step span')
+                if context_pointers is None:
+                    context_pointers = read_le_fixups(image)['pointers']
+                return measure_planar_step(original, marked_files[path], public, image,
+                                           offset, context_pointers)
             handoff = {}
             if filename == 'stdrows.obj':
                 handoff['target_frame'] = True
@@ -279,6 +455,14 @@ def report(build, marker_dir, retry_dir=None):
                 handoff['linked_end'] = length
             key = (filename, path, public, handoff.get('linked_end'))
             if key not in public_measurements:
+                if public in LINKED_BRANCH_PUBLICS:
+                    if table_contexts[filename]:
+                        raise ValueError('Unexpected switch context for linked short jump')
+                    if context_pointers is None:
+                        context_pointers = read_le_fixups(image)['pointers']
+                    handoff.update(linked_branches(
+                        original, marked_files[path], public, filename,
+                        inventory, assembly, image, context_pointers))
                 invocation_ranges = []
                 size, inline, ranges, widths, invocations = compare(
                     original, marked_files[path], public, table_contexts[filename],
@@ -291,7 +475,14 @@ def report(build, marker_dir, retry_dir=None):
             if leaf_public_name(symbol) in PARTIAL_INLINE_CONTEXTS:
                 if context_pointers is None:
                     context_pointers=read_le_fixups(image)['pointers']
-                boundaries=checked_slice_boundaries(original,symbol,image,offset,context_pointers)
+                if public in RUNTIME_PARTIALS:
+                    context = (filename, public)
+                    if context not in runtime_checked:
+                        runtime_checked[context] = runtime_boundaries(
+                            original, public, filename, inventory, image, context_pointers)
+                    boundaries = runtime_checked[context]
+                else:
+                    boundaries = checked_slice_boundaries(original, symbol, image, offset, context_pointers)
             return placed_measurement(symbol, length, measurement, invocation_ranges,
                                       instruction_boundaries=boundaries)
 

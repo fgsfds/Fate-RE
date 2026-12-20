@@ -1,16 +1,16 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "build_inventory_sha256": "1fa7babb85ad7ae64b1415a7524254a47a73f165d65f5543da8f973a9a64a6d3",
-  "report_sha256": "d20578c045697728f764659161ee9cc3155677da90e51b1caee4502f9a169f44",
+  "build_inventory_sha256": "6a80a1c026111ded892e6e1ce1b1e6b267d71454d6f7e61cb0b77728b8fe3228",
+  "report_sha256": "79a522f19af26b82d69363b468b687b7422936ec0371ae85e3f5a84c627c9142",
   "method": "Fresh Watcom 10.5 marker comparison with distinct-end retry, checked segment overrides and packed banked switch. Counts use verified placements only. Older transfer records document individual changes.",
   "code_bytes": 414639,
-  "compiler_instructions": 364534,
+  "compiler_instructions": 364821,
   "compiler_tables_and_alignment": 2722,
-  "inline_assembly": 18275,
+  "inline_assembly": 18503,
   "standalone_assembly": 28593,
-  "unattributed": 515,
-  "measured_routines": 12101,
-  "unresolved_routines": 39,
+  "unattributed": 0,
+  "measured_routines": 12140,
+  "unresolved_routines": 0,
   "reviewed_transfer_sha256": "009f4005843cd57a51d538b9336722f29ee78d51d112015884e561da07aa78c9",
   "presentation_extent_evidence_sha256": "d1f8f788c9c37eca1f37e21962d4a194315c1cc8d61a00e55d89da91b5115d32",
   "render_native_evidence_sha256": "442ca15c9bab27cc68d30ba6e484b9718f90f0a374e07d4841de05f73660d7fb",
@@ -277,7 +277,7 @@
     {
       "source": "src/runtime/near_heap_allocate.c",
       "evidence": "tools/data/watcom-heap-segment-index-transfer.json",
-      "sha256": "d72b9714d5174e266d5e163130928b7a3f13e775d36e5297e17a0e550d89623b"
+      "sha256": "b19b0b00b8e70e1597ace3d42215c58ec94a6109be420bc63f1e393307920023"
     },
     {
       "source": "src/runtime/graphics_planar_device.c",

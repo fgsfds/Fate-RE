@@ -88,9 +88,33 @@ def distinguish_cleanup_calls(source):
     return source
 
 
+def distinguish_graphics_tails(source):
+    """Keep Watcom from folding two different callers after markers grow the tails."""
+    # Only split these exact single-line helpers. Leave both calls in the
+    # begin macro together so its two entries still share their real suffix.
+    for helper, declaration, boundary, count in (
+        ('restore_bank', 'extern void restore_bank(void);\n'
+         '#pragma aux restore_bank = 0x66 0x0b 0xfb modify exact [edi];',
+         'void step_cga_up_alternate(void)', 1),
+        ('write_graphics_controller', 'extern void write_graphics_controller(int value, short port);\n'
+         '#pragma aux write_graphics_controller = "out dx,ax" parm [eax] [edx] modify exact [];',
+         '#define DEFINE_END_PLANAR_DRAWING(', 4),
+    ):
+        if declaration not in source or boundary not in source:
+            continue
+        head, tail = source.split(boundary, 1)
+        alias = helper + '_marker_tail'
+        if head.count(declaration) != 1 or alias in source or tail.count(helper + '(') != count:
+            raise ValueError('Unexpected graphics helper layout')
+        copy = declaration.replace(helper, alias)
+        head = head.replace(declaration, declaration + '\n' + copy)
+        source = head + boundary + tail.replace(helper + '(', alias + '(')
+    return source
+
+
 def instrument(source, unique_ends=False):
     if unique_ends:
-        source = distinguish_cleanup_calls(source)
+        source = distinguish_graphics_tails(distinguish_cleanup_calls(source))
     units = 0
 
     def wrap(match):

@@ -31919,6 +31919,17 @@ FUNCTION_ADDRESSES.update({'format_string_': 393715, 'measure_message_': 394113,
 LEAVES.update({'listener_rank_player_count_exit': (337568, 6), 'listener_rank_local_player_exit': (337587, 6)})
 LEAF_CODE_SLICES.update({'listener_rank_player_count_exit': ('render_listener_finish_', 10, 16, 290), 'listener_rank_local_player_exit': ('render_listener_finish_', 29, 35, 290)})
 
+# Freeze the complete ordinary CODE and typed OMF records when an accepted
+# instruction span begins or ends inside an original inline helper.
+LEAF_CONTEXT_SHA256['select_heap_free_cursor_'] = '40097ef3cab7a3d33f982c2790690c1629a7e42c44e9a4ce470f08c279ba1156'
+LEAF_CONTEXT_RECORD_SHA256.update({
+    'select_heap_free_cursor_': '437a2980b34fdc26dc8b8676c1cae1482fbe1cfb76384b5fc9864ae59f57817e',
+    'sbrk_': 'bdddeec03d1ce14ed3a972828a504ab2db0b582a0e173f55764ce26d4d8b521c',
+    'close_descriptor_': '57ced1227999da4eefea79c84fe073fcb4c635b3febbe1039419d5939757ae42',
+    'prepare_pattern_tail_': '0b86a058e619e19d29e810428817e3f74ad89e207ae5fa94392b236198c4a0d9',
+    'draw_pattern_whole_': 'cb4289c3a1f5dfe305af7e963c8b3eaa4c869d2b67d14f64d4ada4c5b001fb69',
+})
+
 # Complete tile-view save. Keep the former mode helper only as an independent
 # CALL/RET oracle. It has no placement and receives no source credit.
 LEAF_CONTEXT_SHA256['setviewtotile_'] = '177e6fa23785b8843f79ad0258949f3ba893d2b7436c75814953a5f0983a8756'

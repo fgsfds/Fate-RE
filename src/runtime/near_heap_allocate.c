@@ -215,7 +215,7 @@ extern void set_low_byte(unsigned char);
 #pragma aux set_low_byte = parm [al] modify exact [];
 extern void reject_round_overflow(void);
 /* The guard preserves EDX physically; reserve it to keep the size load after the branch. */
-#pragma aux reject_round_overflow = "db 72h,40h" /* marker-rel8 +2,+2 */ modify exact [edx];
+#pragma aux reject_round_overflow = "db 72h,40h" modify exact [edx];
 extern void minimum_size_mask(void);
 #pragma aux minimum_size_mask = "cmc" "sbb ecx,ecx" modify exact [ecx];
 
@@ -237,7 +237,7 @@ void round_allocation_size(void)
 extern unsigned long allocation_from_di(void);
 #pragma aux allocation_from_di = value [edi] modify exact [];
 extern void require_split_size(void);
-#pragma aux require_split_size = "cmp edx,0ch" "db 72h,1eh" /* marker-rel8 +6,+7 */ modify exact [];
+#pragma aux require_split_size = "cmp edx,0ch" "db 72h,1eh" modify exact [];
 
 /* Update the heap's free cursor and allocation count before splitting. */
 void prepare_heap_split(void);
@@ -270,9 +270,9 @@ extern unsigned long allocation_from_di(void);
 extern void allocation_in_di(unsigned long);
 #pragma aux allocation_in_di = parm [edi] modify exact [];
 extern void require_free_block(void);
-#pragma aux require_free_block = "cmp eax,edx" "db 76h,1ah" /* marker-rel8 +3,+4 */ modify exact [];
+#pragma aux require_free_block = "cmp eax,edx" "db 76h,1ah" modify exact [];
 extern void check_next_free_node(void);
-#pragma aux check_next_free_node = "cmp esi,edx" "db 75h,0e7h" /* marker-rel8 -5,-4 */ modify exact [];
+#pragma aux check_next_free_node = "cmp esi,edx" "db 75h,0e7h" modify exact [];
 
 /* Scan the circular free list while retaining the largest skipped block. */
 void scan_heap_free_block(void);
@@ -296,7 +296,7 @@ extern unsigned long retain_allocation_index(unsigned long);
 extern unsigned long retain_heap_link(unsigned long);
 #pragma aux retain_heap_link = "" parm [ebx] value [ebx] modify exact [ebx];
 extern void finish_heap_split(void);
-#pragma aux finish_heap_split = "db 0ebh,15h" /* marker-rel8 +2,+3 */ modify exact [] aborts;
+#pragma aux finish_heap_split = "db 0ebh,15h" modify exact [] aborts;
 
 /* Replace the free block with its remainder and relink both neighbors. */
 void split_heap_block(void);
@@ -335,9 +335,9 @@ void unlink_allocated_heap_block(void)
 }
 
 extern void require_heap_capacity(void);
-#pragma aux require_heap_capacity = "cmp eax,[ebx+14h]" "db 77h,2bh" /* marker-rel8 +5,+6 */ modify exact [];
+#pragma aux require_heap_capacity = "cmp eax,[ebx+14h]" "db 77h,2bh" modify exact [];
 extern void select_cached_cursor(void);
-#pragma aux select_cached_cursor = "cmp eax,edi" "db 77h,05h" /* marker-rel8 +2,+3 */ modify exact [];
+#pragma aux select_cached_cursor = "cmp eax,edi" "db 77h,05h" modify exact [];
 
 /* Start at the cached free cursor when the largest block can satisfy the request. */
 void select_heap_free_cursor(void);
@@ -385,11 +385,11 @@ void insert_free_heap_block(void)
 extern void exchange_free_neighbors(void);
 #pragma aux exchange_free_neighbors = "xchg edx,edi" modify exact [edx edi];
 extern void require_adjacent_free_block(unsigned long, unsigned long);
-#pragma aux require_adjacent_free_block = "cmp eax,esi" "db 75h,10h" /* marker-rel8 +4,+5 */ parm [eax] [esi] modify exact [];
+#pragma aux require_adjacent_free_block = "cmp eax,esi" "db 75h,10h" parm [eax] [esi] modify exact [];
 extern void check_free_cursor(unsigned long);
-#pragma aux check_free_cursor = "cmp esi,[ebx+0ch]" "db 75h,03h" /* marker-rel8 +2,+3 */ parm [esi] modify exact [];
+#pragma aux check_free_cursor = "cmp esi,[ebx+0ch]" "db 75h,03h" parm [esi] modify exact [];
 extern void finish_free_merge(void);
-#pragma aux finish_free_merge = "db 0ebh,11h" /* marker-rel8 +3,+4 */ modify exact [] aborts;
+#pragma aux finish_free_merge = "db 0ebh,11h" modify exact [] aborts;
 
 /* Coalesce with the preceding free block when their addresses meet. */
 void merge_previous_free_block(void);
@@ -411,7 +411,7 @@ void merge_previous_free_block(void)
 }
 
 extern void require_list_scan(void);
-#pragma aux require_list_scan = "cmp eax,ecx" "db 73h,25h" /* marker-rel8 +5,+6 */ modify exact [];
+#pragma aux require_list_scan = "cmp eax,ecx" "db 73h,25h" modify exact [];
 extern unsigned long retain_heap_count(unsigned long);
 #pragma aux retain_heap_count = "" parm [ecx] value [ecx] modify exact [ecx];
 
@@ -463,7 +463,7 @@ extern void save_heap_link(void);
 extern void restore_heap_link(void);
 #pragma aux restore_heap_link = "pop ebx" modify exact [ebx];
 extern void resume_free_scan(void);
-#pragma aux resume_free_scan = "db 0ebh,7ch" /* marker-rel8 +12,+13 widen */ modify exact [] aborts;
+#pragma aux resume_free_scan = "db 0ebh,7ch" modify exact [] aborts;
 
 /* Coalesce the following free block, then remove its list node. */
 void merge_next_free_block(unsigned long size, unsigned long next);
@@ -486,9 +486,9 @@ void merge_next_free_block(unsigned long size, unsigned long next)
 
 /* Reserve EDI across the guard so the successor calculation stays after it. */
 extern void require_allocated_tag(void);
-#pragma aux require_allocated_tag = "test al,1" "db 74h,0e6h" /* marker-rel8 -7,-6 */ modify exact [edi];
+#pragma aux require_allocated_tag = "test al,1" "db 74h,0e6h" modify exact [edi];
 extern void check_following_free(void);
-#pragma aux check_following_free = "test dword ptr [edi],1" "db 75h,1fh" /* marker-rel8 +8,+9 */ modify exact [];
+#pragma aux check_following_free = "test dword ptr [edi],1" "db 75h,1fh" modify exact [];
 
 /* Recover the block tag and locate its physical successor. */
 void inspect_released_block(unsigned long address);
@@ -510,7 +510,7 @@ extern unsigned char free_tag_low_byte(void);
 extern void set_free_tag_low_byte(unsigned char);
 #pragma aux set_free_tag_low_byte = parm [dl] modify exact [];
 extern void stop_at_free_tag(void);
-#pragma aux stop_at_free_tag = "test dl,1" "db 74h,2eh" /* marker-rel8 +10,+11 */ modify exact [];
+#pragma aux stop_at_free_tag = "test dl,1" "db 74h,2eh" modify exact [];
 
 /* Walk physical blocks when the allocation count makes that scan cheaper. */
 void scan_physical_free_blocks(unsigned long count);
@@ -531,15 +531,15 @@ void scan_physical_free_blocks(unsigned long count)
 }
 
 extern void check_previous_free_limit(unsigned long, unsigned long);
-#pragma aux check_previous_free_limit = "cmp esi,[edi+4]" "db 77h,6eh" /* marker-rel8 +14,+15 widen-jcc */ parm [esi] [edi] modify exact [];
+#pragma aux check_previous_free_limit = "cmp esi,[edi+4]" "db 77h,6eh" parm [esi] [edi] modify exact [];
 extern void check_first_free_limit(unsigned long, unsigned long);
-#pragma aux check_first_free_limit = "cmp esi,edi" "db 72h,67h" /* marker-rel8 +13,+14 widen-jcc */ parm [esi] [edi] modify exact [];
+#pragma aux check_first_free_limit = "cmp esi,edi" "db 72h,67h" parm [esi] [edi] modify exact [];
 extern void skip_free_scan_estimate(void);
-#pragma aux skip_free_scan_estimate = "db 0ebh,0fh" /* marker-rel8 +2,+3 */ modify exact [] aborts;
+#pragma aux skip_free_scan_estimate = "db 0ebh,0fh" modify exact [] aborts;
 extern void check_next_free_limit(unsigned long, unsigned long);
-#pragma aux check_next_free_limit = "cmp esi,edi" "db 72h,5eh" /* marker-rel8 +12,+13 widen-jcc */ parm [esi] [edi] modify exact [];
+#pragma aux check_next_free_limit = "cmp esi,edi" "db 72h,5eh" parm [esi] [edi] modify exact [];
 extern void check_last_free_limit(unsigned long);
-#pragma aux check_last_free_limit = "cmp esi,[ebx+24h]" "db 77h,56h" /* marker-rel8 +10,+11 */ parm [esi] modify exact [];
+#pragma aux check_last_free_limit = "cmp esi,[ebx+24h]" "db 77h,56h" parm [esi] modify exact [];
 
 /* Choose the insertion point or continue to the scan cost estimate. */
 void find_free_insert_position(unsigned long tag, unsigned long block);

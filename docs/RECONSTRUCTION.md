@@ -142,3 +142,27 @@ end markers and add the retry directory to the report.
 python tools/stage_watcom_markers.py work/restoration-build work/inline-retry --dosbox <DOSBox.exe> --batch-size 96 --retry-report work/inline-audit.json
 python tools/report_watcom_markers.py work/restoration-build work/inline-audit work/inline-final.json --retry-marker-dir work/inline-retry
 ```
+
+The retry also separates two pairs of repeated graphics helpers. The
+diagnostic marker suffixes keep Watcom from folding their tails after
+instrumentation. The ordinary source, flags and linked objects stay the
+same. The two planar step callbacks have an inline length byte before
+the actual entry, which is independently referenced by eight device
+tables per callback. Count the byte and the five-byte rotate and carry
+sequence as inline. The compiler supplies the return.
+
+For literal short jumps in the heap and planar code, the marker and
+ordinary encodings must agree. The audit rebinds every placement, checks
+the original LE targets and decodes the displacement at the linked
+address. The target must be an instruction boundary in a registered,
+hash-verified C or assembly span. Compiler branches to an adjacent entry
+must still reach the exact ends of both diagnostic and ordinary publics.
+The audit does not rewrite these branches.
+
+A placement may cover part of an inline invocation only when both ends
+fall on instruction boundaries. In the runtime cases the complete public
+and its OMF records are pinned, and the ordinary bytes and fixups are
+checked at every placement. A failed check leaves the extent unmeasured.
+The raw report groups compiler tables and alignment with unmeasured
+instructions. Use its separate `unknown_bytes` and `non_routine_code_bytes`
+totals when interpreting the published counts.

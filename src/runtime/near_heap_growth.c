@@ -43,34 +43,34 @@ extern void save_expand_registers(void);
 #pragma aux save_expand_registers = "push ebx" "push ecx" "push edx" "push esi" "push edi" "push eax" modify exact [];
 
 extern void check_runtime_hook(void);
-#pragma aux check_runtime_hook = "cmp dword ptr [runtime_hook],0" "db 75h, 04h" /* marker-rel8 +2,+2 */ modify exact [];
+#pragma aux check_runtime_hook = "cmp dword ptr [runtime_hook],0" "db 75h, 04h" modify exact [];
 
 extern void finish_expand_short(void);
-#pragma aux finish_expand_short = "db 0ebh, 0e4h" /* marker-rel8 -3,-2 */ modify exact [];
+#pragma aux finish_expand_short = "db 0ebh, 0e4h" modify exact [];
 
 extern void check_memory_limit(void);
-#pragma aux check_memory_limit = "cmp dword ptr [memory_limit],0fffffffeh" "db 74h, 0f3h" /* marker-rel8 -4,-3 */ modify exact [];
+#pragma aux check_memory_limit = "cmp dword ptr [memory_limit],0fffffffeh" "db 74h, 0f3h" modify exact [];
 
 extern unsigned long stack_in_eax(void);
 #pragma aux stack_in_eax = "mov eax,esp" value [eax] modify exact [eax];
 
 extern void require_round_result(void);
-#pragma aux require_round_result = "test eax,eax" "db 74h, 0d0h" /* marker-rel8 -6,-5 */ modify exact [];
+#pragma aux require_round_result = "test eax,eax" "db 74h, 0d0h" modify exact [];
 
 extern void check_extender_type(void);
-#pragma aux check_extender_type = "cmp byte ptr [dos_extender_type],1" "db 75h, 17h" /* marker-rel8 +5,+5 */ modify exact [];
+#pragma aux check_extender_type = "cmp byte ptr [dos_extender_type],1" "db 75h, 17h" modify exact [];
 
 extern void request_in_ax(void);
 #pragma aux request_in_ax = "mov eax,[esp]" modify exact [eax];
 
 extern void require_allocation(void);
-#pragma aux require_allocation = "test eax,eax" "db 74h, 22h" /* marker-rel8 +4,+4 */ modify exact [];
+#pragma aux require_allocation = "test eax,eax" "db 74h, 22h" modify exact [];
 
 extern void request_out_ax(void);
 #pragma aux request_out_ax = "mov [esp],eax" modify exact [];
 
 extern void go_check_block(void);
-#pragma aux go_check_block = "db 0ebh, 1bh" /* marker-rel8 +2,+2 */ modify exact [];
+#pragma aux go_check_block = "db 0ebh, 1bh" modify exact [];
 
 extern void dos_allocate_block(void);
 #pragma aux dos_allocate_block = "mov ebx,[esp]" "mov eax,80004800h" "int 21h" "sbb ebx,ebx" "not ebx" "and eax,ebx" \

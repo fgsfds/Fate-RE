@@ -14,6 +14,12 @@ from restoration_coverage import (START, END, ATTR_START, ATTR_END, attribution_
 
 
 class CoverageRendering(unittest.TestCase):
+    def test_complete_audit_has_no_uncertainty_bound(self):
+        complete = attribution_text(386046, 28593, 18503, 0)
+        self.assertIn('accounts for every CODE byte', complete)
+        self.assertNotIn('upper bound', complete)
+        self.assertIn('upper bound', attribution_text(386046, 28593, 18503, 1))
+
     def test_readme_includes_library_code_only_once(self):
         with patch.object(restoration_coverage, 'INLINE_BYTES', 2000), \
              patch.object(restoration_coverage, 'UNATTRIBUTED_BYTES', 400), \

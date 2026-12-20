@@ -483,7 +483,7 @@ def branch_target_pair(ordinary, marked, symbol, base, probe, before, after,
 
 
 def compare(ordinary, marked, symbol, verified_tables=(), *, invocation_ranges=None, linked_end=None,
-            target_frame=False):
+            target_frame=False, linked_literals=None):
     ordinary_tables, marked_tables = (), ()
     if verified_tables:
         sizes, keys = {}, {}
@@ -510,6 +510,11 @@ def compare(ordinary, marked, symbol, verified_tables=(), *, invocation_ranges=N
         if original.mnemonic != counting.mnemonic:
             raise ValueError(f'Opcode changed at {original.address:#x}: {original.mnemonic} vs {counting.mnemonic}')
         fixed = FIXED_SHORT_BRANCHES.get(symbol, {}).get(original.address)
+        if linked_literals and original.address in linked_literals:
+            fixed = linked_literals[original.address]
+            if (original.size != 2 or not direct_branch(original)
+                    or not (0x70 <= original.bytes[0] <= 0x7f or original.bytes[0] == 0xeb)):
+                raise ValueError('Expected a literal short jump')
         if fixed is not None:
             unchanged = (probe.inline[index] and index not in base.references
                          and original.bytes == counting.bytes == fixed)
