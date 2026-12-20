@@ -25,6 +25,49 @@ class HistoricalHelpers(unittest.TestCase):
         self.assertFalse(helpers.calls(source * 2, 'draw'))
         self.assertFalse(helpers.calls(source, 'absent'))
 
+    def test_early_scan_uses_old_parameter_and_nested_paths(self):
+        source = """
+#if (LIBVER_BUILDREV < 19960427L)
+ceilscan (long x1, long x2, short sectnum)
+#else
+ceilscan (long x1, long x2, long sectnum)
+#endif
+{
+#if (LIBVER_BUILDREV >= 19960320L)
+    later();
+#if (LIBVER_BUILDREV < 19961012L)
+    later();
+#endif
+#else
+    older();
+#endif
+}
+"""
+        self.assertFalse(helpers.calls(source, 'ceilscan'))
+        calls = helpers.engine_calls(source, 'ceilscan')
+        self.assertEqual((calls['older'], calls['later']), (1, 0))
+        for guard in ('19970320L', '19960320', '0'):
+            with self.assertRaisesRegex(ValueError, 'Unreviewed'):
+                helpers.engine_calls(source.replace('19960320L', guard), 'ceilscan')
+
+    def test_square_root_change_needs_both_operands_and_all_anchors(self):
+        from verify_c_leaf import DATA_OFFSETS
+        base = 0x1902c0
+        table = dict(segment=1, name='_sqrtable', local=True, offset=DATA_OFFSETS['_sqrtable']-base)
+        refs = [dict(site=100+offset, definition=table) for offset in (34, 57)]
+        row = dict(name='nsqrtasm', fixups=[dict(target='_sqrtable', offset=x) for x in (34, 57)])
+        hit = dict(offset=100, local_references=refs)
+        segments = (None, dict(cls='BSS', data=range(0x100000)))
+        anchors = [(1, DATA_OFFSETS[n]-base, n) for n in ('_walock', '_gotpic', '_globalpicnum', '_fpuasm')]
+        helpers.check_local_table(row, hit, (segments, anchors))
+        for subset in (anchors[:-1], anchors + anchors[:1], anchors[:-1]+[(1, 0, '_fpuasm')]):
+            with self.assertRaisesRegex(ValueError, 'BSS base'):
+                helpers.check_local_table(row, hit, (segments, subset))
+        for other in (refs[:1], refs[::-1], [dict(x, definition=dict(table, local=False)) for x in refs],
+                      [dict(x, definition=dict(table, offset=table['offset']+1)) for x in refs]):
+            with self.assertRaises(ValueError):
+                helpers.check_local_table(row, dict(hit, local_references=other), (segments, anchors))
+
     def test_measure_only_assembly_inside_helper(self):
         def span(off, n, kind='inline assembly'):
             return dict(raw_offset=hex(off), bytes=n, region='CODE', component='Build engine',
@@ -111,5 +154,11 @@ class HistoricalHelpers(unittest.TestCase):
         doc = json.loads(helpers.LEDGER.read_bytes())
         self.assertEqual(doc['pins'], helpers.PINS)
         sites = [e['bytes'] for e in doc['helpers'].values() for group in e['sites'].values() for _ in group]
-        self.assertEqual((len(doc['helpers']), len(sites), sum(sites)), (54, 404, 5604))
+        self.assertEqual((len(doc['helpers']), len(sites), sum(sites)), (61, 464, 6977))
+        for name, size, count in (('setgotpic', 44, 10), ('nsqrtasm', 66, 8)):
+            row = doc['helpers'][name]
+            self.assertEqual((row['bytes'], sum(map(len, row['sites'].values()))), (size, count))
+        for symbol in ('ceilscan', 'florscan'):
+            sizes = [e['bytes'] for e in doc['helpers'].values() for _ in e['sites'].get(symbol, ())]
+            self.assertEqual((len(sizes), sum(sizes)), (9, 188))
         self.assertEqual(sites.count(61), 20)

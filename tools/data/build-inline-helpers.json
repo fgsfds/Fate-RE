@@ -107,8 +107,10 @@
       "bytes": 15,
       "sha256": "a9241a41b23d5f4a9e8ffe1c80d461f8ac9564fd9e0e0f71ed971593015ca56b",
       "sites": {
+        "ceilscan": ["0x42fc", "0x432c"],
         "drawmapview": ["0x16b84", "0x16bb8", "0x17767", "0x1779b", "0x17820", "0x17854"],
-        "drawsprite": ["0xb811", "0xb838"]
+        "drawsprite": ["0xb811", "0xb838"],
+        "florscan": ["0x4952", "0x4982"]
       }
     },
     "dmulscale12": {
@@ -123,7 +125,9 @@
       "bytes": 15,
       "sha256": "0c3c326425d93001745a450f51e750e5da71f84c72af602f7d0ac1b35cb18998",
       "sites": {
+        "ceilscan": ["0x43ae", "0x43d3"],
         "drawsprite": ["0xb4be", "0xb4e7"],
+        "florscan": ["0x4a04", "0x4a29"],
         "neartag": ["0xeaa7", "0xedaa"],
         "rotatepoint": ["0x10bc2", "0x10be8"]
       }
@@ -141,7 +145,15 @@
       "sites": {
         "dorotatesprite": ["0x1427c", "0x142a1"],
         "getzrange": ["0x13345", "0x13376"],
+        "grouscan": ["0x1be30", "0x1be52", "0x1beaf", "0x1becf", "0x1bf07", "0x1bf29"],
         "hitscan": ["0xe58d", "0xe5bc"]
+      }
+    },
+    "dmulscale17": {
+      "bytes": 15,
+      "sha256": "af79e3364ee24aceedc3a0cfb33ee86af6a52b1d4d9792414c7652367f4bc2ca",
+      "sites": {
+        "grouscan": ["0x1bd1b"]
       }
     },
     "dmulscale2": {
@@ -164,6 +176,13 @@
       "sha256": "dbad5e779b16a83de9d851c82e0170d4a6449ca1c1b6c9e468934eedc0fbb4e9",
       "sites": {
         "wallmost": ["0x1b327", "0x1b4a7"]
+      }
+    },
+    "dmulscale25": {
+      "bytes": 15,
+      "sha256": "f8e976df9abe0c680914505f7e3da0a531b0d1dba969a87ed51e3a397a58857a",
+      "sites": {
+        "grouscan": ["0x1bd4a"]
       }
     },
     "dmulscale28": {
@@ -194,6 +213,13 @@
       "sha256": "71ebb2179c948602f2ae0005ba86bd11f00e6f2aad851c7ded4fa107b90fc3b9",
       "sites": {
         "drawsprite": ["0xbaad", "0xbb3b"]
+      }
+    },
+    "dmulscale9": {
+      "bytes": 15,
+      "sha256": "d3ac8af5c25bdc6daa032fbb631d7de040d4ab3f59f5b3c61a4e39747afe7b2a",
+      "sites": {
+        "grouscan": ["0x1c060"]
       }
     },
     "drawpixel16": {
@@ -244,8 +270,11 @@
       "bytes": 6,
       "sha256": "120631eded659237509c5bd308af8fc1a417d2cdde8bd62686a2dba998941d18",
       "sites": {
+        "ceilscan": ["0x4311", "0x433d"],
         "drawmapview": ["0x16ba5", "0x16bce", "0x17788", "0x177b5", "0x17841", "0x1786a"],
         "drawsprite": ["0xad4c", "0xad65"],
+        "florscan": ["0x4967", "0x4993"],
+        "grouscan": ["0x1bcf1"],
         "hline": ["0x702a"]
       }
     },
@@ -264,7 +293,15 @@
       "sites": {
         "drawline256": ["0x10eba", "0x10fdc"],
         "drawmapview": ["0x16ce6", "0x16cf6", "0x16d06"],
-        "drawsprite": ["0xb951", "0xb976", "0xb992", "0xb9a7"]
+        "drawsprite": ["0xb951", "0xb976", "0xb992", "0xb9a7"],
+        "grouscan": ["0x1be63", "0x1bee0", "0x1bf3a"]
+      }
+    },
+    "mulscale13": {
+      "bytes": 6,
+      "sha256": "3e089c7e2e30f7ced73d3ca0b3e392cd57804ca776f9b5f395ea91fbe885a2af",
+      "sites": {
+        "grouscan": ["0x1c216"]
       }
     },
     "mulscale14": {
@@ -277,6 +314,7 @@
         "draw2dscreen": ["0x11b87", "0x11b9a", "0x11bb9", "0x11bd6", "0x12118", "0x1212e"],
         "drawalls": ["0x2232", "0x286e"],
         "getzrange": ["0x13442", "0x13467"],
+        "grouscan": ["0x1bd92", "0x1bdb6"],
         "neartag": ["0xe834", "0xe85c"]
       }
     },
@@ -312,6 +350,7 @@
       "sha256": "125677ed93d9e2693385e823d4d3f859ade576788e5b1eafbe5c782d775ac932",
       "sites": {
         "drawsprite": ["0xa8a7"],
+        "grouscan": ["0x1bc33", "0x1bc53"],
         "prepwall": ["0x3dcb"]
       }
     },
@@ -330,6 +369,7 @@
         "ceilspritehline": ["0xcb89"],
         "clipmove": ["0xf231", "0xf243"],
         "drawsprite": ["0xae2a", "0xaea2"],
+        "grouscan": ["0x1c07e", "0x1c0a0"],
         "owallmost": ["0x1ab63", "0x1ab79", "0x1ab91", "0x1abaa"],
         "wallmost": ["0x1b2d7", "0x1b30d", "0x1b45f", "0x1b48f", "0x1b4c8", "0x1b4de", "0x1b4f6", "0x1b50c"]
       }
@@ -338,6 +378,7 @@
       "bytes": 6,
       "sha256": "b7a8f41f3dabb59ef55e91943841eff397eedd795153ca5efbad829649e343f9",
       "sites": {
+        "grouscan": ["0x1bc0c"],
         "prepwall": ["0x3e1a", "0x3e8b", "0x3f66", "0x3ff0"]
       }
     },
@@ -352,14 +393,23 @@
       "bytes": 6,
       "sha256": "87d2cc103e5ad3b921b166e3dc6fb248477a6f93da585f5769aafc9f22407b13",
       "sites": {
+        "grouscan": ["0x1c444", "0x1c4c5"],
         "lintersect": ["0xeed6", "0xeee9", "0xef03"]
+      }
+    },
+    "mulscale27": {
+      "bytes": 6,
+      "sha256": "febc0516e0228169199d408c34b2a2035a7e0df809c4e2b3ca5fdc8ad940a24d",
+      "sites": {
+        "grouscan": ["0x1bcab", "0x1bcc7"]
       }
     },
     "mulscale28": {
       "bytes": 6,
       "sha256": "70d33344452b58e4c72dc0652adaafd4f40bd2a3631835e4195643f89368dc19",
       "sites": {
-        "ceilspritehline": ["0xcc11"]
+        "ceilspritehline": ["0xcc11"],
+        "grouscan": ["0x1c08e", "0x1c0b0"]
       }
     },
     "mulscale30": {
@@ -376,8 +426,11 @@
       "bytes": 6,
       "sha256": "d9b740cf01db2da392217a5e95f6bb03987f36c6fdfe90704ce6c729354b93f0",
       "sites": {
+        "ceilscan": ["0x41e2"],
         "drawmapview": ["0x16a87", "0x176ea"],
-        "drawmaskwall": ["0x9b4f"]
+        "drawmaskwall": ["0x9b4f"],
+        "florscan": ["0x4838"],
+        "grouscan": ["0x1c202"]
       }
     },
     "mulscale5": {
@@ -402,6 +455,17 @@
       "sha256": "ce1701758eb68532547bf31fb3aac101580674f906421853bae22dcb96b53fe5",
       "sites": {
         "drawsprite": ["0xad7e"]
+      }
+    },
+    "nsqrtasm": {
+      "bytes": 66,
+      "sha256": "35e5df455cadff082bc410117cd10a1a4d035208261b88213d359d1d8b1ccb0d",
+      "sites": {
+        "ceilscan": ["0x428b"],
+        "drawmapview": ["0x16b16", "0x16c9d"],
+        "florscan": ["0x48e1"],
+        "grouscan": ["0x1bb89", "0x1bdd0"],
+        "wallmost": ["0x1b128", "0x1b171"]
       }
     },
     "qinterpolatedown16": {
@@ -434,6 +498,21 @@
         "draw2dgrid": ["0x117f4"],
         "draw2dscreen": ["0x11dc5", "0x121ad"],
         "drawline16": ["0x112bb"]
+      }
+    },
+    "setgotpic": {
+      "bytes": 44,
+      "sha256": "71a2b3e423f23a8ccab8162a7358b5689dc0acae95d5d561d5c1847495ef3989",
+      "sites": {
+        "ceilscan": ["0x418f"],
+        "dorotatesprite": ["0x14100"],
+        "drawmapview": ["0x16996", "0x1758c"],
+        "drawsprite": ["0xc8cf"],
+        "florscan": ["0x477b"],
+        "grouscan": ["0x1bb1b"],
+        "maskwallscan": ["0x59c0"],
+        "transmaskwallscan": ["0x65d5"],
+        "wallscan": ["0x4db6"]
       }
     },
     "swapchar": {

@@ -49,29 +49,40 @@ its `PRAGMAS.H` and `ENGINE.C`, and the historical object listed in the
 checkout with the pinned Python dependencies available and DOSBox idle.
 
 ```powershell
-python tools/build_inline_evidence.py <Build-source-directory> <path-to-ENGINE.OBJ>
+python tools/build_inline_evidence.py <Build-source-directory> <path-to-ENGINE.OBJ> --rekit <matching-decomp/scripts/rekit.py>
 ```
 
-The [audit](../tools/build_inline_evidence.py) verifies all three inputs,
-then compiles ordinary and marked probes of 148 definitions with Watcom
-10.5. It keeps complete expansions of at least six bytes, rejects relocated
-operands and public boundary crossings, and checks longer sequences first.
-For example, the 27-byte VGA fill starts with the same instructions as
-setting the color. Only the full fill is counted there.
+The [audit](../tools/build_inline_evidence.py) verifies all three inputs and
+compiles ordinary and marked probes with Watcom 10.5. The first pass
+tests 148 definitions from `PRAGMAS.H`. It keeps complete expansions of at
+least six bytes, rejects relocated operands and public boundary crossings,
+and checks longer sequences first. The 27-byte VGA fill starts with the
+same instructions as setting the color. Only the full fill is counted there.
 
-Every expansion requires a named call in the historical source function.
-`REVIEWED_COUNTS` records six count differences. Four functions have
-additional paths using `clearbufbyte`. In `clear2dscreen` the three fill
-sizes share one tail. In `draw2dgrid` five of the eleven `mulscale14` calls
-are in mutually exclusive source revisions. The six calls in the
-[earlier grid](../src/engine/draw2dgrid.c) match six object sites.
+Use matching-decomp 2.5.157 or later with Capstone for the second pass.
+It compiles the two relocated helpers from `ENGINE.C`. The plugin compares
+their complete instruction bytes and named OMF fixups in the pinned object.
+It reports the local square-root table separately. The audit checks both
+references against four independent BSS symbols. Without `--rekit` the
+command explicitly skips these two helpers. The regular build only reads
+the reviewed ledger.
 
-The 404 expansions of 54 helpers cover 5,604 bytes. At `4fd80aa1` these
-ranges include 3,753 bytes of assembly in the bundled build and 4,159
-in the optional build. This includes 432 newly identified assembly bytes
-in each. The remaining 932 bytes of the 1,364 added here already come
-from C. The planner preserves the measured assembly and keeps the rest
-under its existing compiler attribution.
+Each expansion needs a named call in the historical source function.
+For `ceilscan`, `florscan` and `grouscan` the audit selects the early
+short-sector declarations and their pre-March 1996 paths. It rejects
+unreviewed revision guards. `REVIEWED_COUNTS` records six other count
+differences. Four functions have additional paths using `clearbufbyte`.
+Three fill sizes share one tail in `clear2dscreen`. Five of the eleven
+`mulscale14` calls in `draw2dgrid` belong to mutually exclusive source
+revisions. The six calls in the [earlier grid](../src/engine/draw2dgrid.c)
+match six object sites.
+
+There are 464 expansions of 61 helpers covering 6,977 bytes. At `cb45e624`
+these ranges include 4,513 assembly bytes in the bundled build and 5,171
+in the optional build. Of the 1,373 bytes added by the scan and relocation
+checks, 760 are assembly in the bundled build and 1,012 in the optional build.
+Existing C keeps its credit in both. The planner preserves only the measured
+assembly in these ranges.
 
 ### Ceiling and floor scans
 
