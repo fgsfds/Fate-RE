@@ -3,6 +3,14 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+The [map writer](../src/fate/save_build_map.c) now generates 375 of
+378 bytes directly from C. Both Watcom versions emit the descriptor
+conversion, header writes and two status-list loops. The only inline
+instruction releases the two local slots before the shared return.
+The [map tests](../tools/check_save_build_map.py) exercise all 106
+instructions and check 12 LE references, 14 calls and the exit jump
+at two placements of the compiled function.
+
 [Network initialization](../src/fate/network_initialize.c),
 [shutdown](../src/fate/network_shutdown.c), [IPX](../src/network/ipxctx.c)
 and [serial setup](../src/network/serialin.c) now compile together. Both
@@ -728,16 +736,16 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 362,521 | 87.431% |
+| Compiler-generated instructions | 362,583 | 87.445% |
 | Compiler tables and alignment | 2,722 | 0.656% |
-| Inline assembly in C objects | 19,824 | 4.781% |
+| Inline assembly in C objects | 19,762 | 4.766% |
 | Standalone assembly, tables and alignment | 29,046 | 7.005% |
 | Unattributed code | 526 | 0.127% |
-| **Known assembly including inline assembly** | 48,870 | 11.786% |
+| **Known assembly including inline assembly** | 48,808 | 11.771% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. If all unattributed bytes are assembly, the upper bound is
-11.913% of CODE.
+11.898% of CODE.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.
 
 Historical libraries supply the following subset of standalone

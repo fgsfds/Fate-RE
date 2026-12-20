@@ -6,6 +6,7 @@ from struct import pack, unpack
 from check_start_hook import image
 from le_fixups import read_le_fixups
 from verify_c_leaf import bind_leaf_details, verify_leaf_relocations
+from capstone import Cs, CS_ARCH_X86, CS_MODE_32
 from unicorn import Uc, UC_ARCH_X86, UC_HOOK_CODE, UC_MODE_32
 from unicorn.x86_const import (
     UC_X86_REG_EAX, UC_X86_REG_EBP, UC_X86_REG_EBX, UC_X86_REG_ECX,
@@ -40,12 +41,14 @@ def record(index, size):
     return bytes((index * 17 + byte) & 0xff for byte in range(size))
 
 
-def exercise(body, tail, raw_fd, sector_count, wall_count, lists, fail_writes):
+def exercise(body, tail, raw_fd, sector_count, wall_count, lists, fail_writes, *, entry, visited):
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
     cpu.mem_map(0x10000, 0x3f0000)
-    cpu.mem_write(ENTRY, body)
+    cpu.mem_write(entry, body)
     cpu.mem_write(TAIL, tail)
     events = []
+    cpu.hook_add(UC_HOOK_CODE, lambda _m, at, _size, _data: visited.add(at - entry),
+                 begin=entry, end=entry + SIZE - 1)
 
     def hook(machine, address, _size, _data):
         eax, edx, ebx, esp = (machine.reg_read(register) for register in
@@ -95,7 +98,7 @@ def exercise(body, tail, raw_fd, sector_count, wall_count, lists, fail_writes):
     cpu.reg_write(UC_X86_REG_ECX, INPUT + 8)
     cpu.reg_write(UC_X86_REG_ESP, STACK)
     cpu.mem_write(STACK, pack('<III', STOP, INPUT + 12, INPUT + 14) + b'\xa5' * 16)
-    cpu.emu_start(ENTRY, STOP, count=30000)
+    cpu.emu_start(entry, STOP, timeout=3000000, count=30000)
     assert cpu.reg_read(UC_X86_REG_EIP) == STOP and cpu.reg_read(UC_X86_REG_ESP) == STACK + 12
     assert cpu.mem_read(STACK + 12, 16) == b'\xa5' * 16
     assert all(cpu.reg_read(register) == value for register, value in SAVED.items())
@@ -124,20 +127,42 @@ def check(executable, obj):
     raw = ENTRY + 0x25600
     assert len(code) == SIZE and code == executable[raw:raw + SIZE] and len(refs) == 12
     verify_leaf_relocations(code, refs, read_le_fixups(executable)['pointers'], ENTRY)
-    code, _ = bind_leaf_details(obj, name, DATA, address=ENTRY, functions=FUNCTIONS)
+    code, loaded_refs = bind_leaf_details(obj, name, DATA, address=ENTRY, functions=FUNCTIONS)
+    alternate = 0x74000
+    moved, moved_refs = bind_leaf_details(obj, name, DATA, address=alternate, functions=FUNCTIONS)
+    assert loaded_refs == moved_refs == {off: value + DATA_BASE for off, value in refs.items()}
+    assert len(moved) == SIZE
+    # Only external near calls and the jump to the shared epilogue may change.
+    edges = [(0x18, OPEN), *((off, WRITE) for off in
+             (0x3d, 0x4b, 0x5a, 0x68, 0x78, 0x88, 0x99, 0xb6, 0xc7, 0xdd, 0x124, 0x14e)),
+             (0x16b, CLOSE), (0x175, TAIL)]
+    fields = {i for off, _ in edges for i in range(off + 1, off + 5)}
+    assert all(a == b or i in fields for i, (a, b) in enumerate(zip(code, moved)))
+    for entry, body in ((ENTRY, code), (alternate, moved)):
+        for off, destination in edges:
+            assert body[off] == (0xe9 if destination == TAIL else 0xe8)
+            assert entry + off + 5 + unpack('<i', body[off + 1:off + 5])[0] == destination
     linked = image(executable)
     original, tail = linked[ENTRY:ENTRY + SIZE], linked[TAIL:TAIL + 6]
+    assert original == code and tail == bytes.fromhex('5d 5f 5e c2 08 00')
+    offsets = {at for at, *_ in Cs(CS_ARCH_X86, CS_MODE_32).disasm_lite(original, 0)}
+    assert len(offsets) == 106
     boards = ((1023, (55, 9)), (3, (7, 18, 2)), (0, (21,)), (1024, (60,)))
     cases = (
         (0xaabbffff, 3, 4, boards, False), (0xabab0005, 0, 0, (), False),
         (0x7abc1234, 2, 3, boards, False), (0x45670000, 1, 0, boards, True),
         (0xffcc8000, 0, 1, ((1024, (3,)),), False),
+        (0x00007fff, 1, 2, ((0, (4095, 0)), (1023, (4094,))), False),
+        (0xdeadfffe, 0, 0, ((511, (2, 1)), (1024, (0,))), True),
     )
-    for args in cases:
-        for body in (original, code):
-            result = exercise(body, tail, *args)
+    for entry, body in ((ENTRY, original), (ENTRY, code), (alternate, moved)):
+        visited = set()
+        for args in cases:
+            result = exercise(body, tail, *args, entry=entry, visited=visited)
             assert result == expected(*args), (args, result, expected(*args))
-    print(f'PASS: 378 exact bytes, 12 LE pointers, {len(cases)} map writer scenarios for original and C')
+        assert visited == offsets, (entry, offsets - visited, visited - offsets)
+    print(f'PASS: 378 exact bytes, 12 LE pointers, 15 external transfers, '
+          f'{len(cases)} cases covering all 106 instructions on original and two C placements')
 
 
 if __name__ == '__main__':

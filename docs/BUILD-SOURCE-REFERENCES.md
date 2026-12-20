@@ -114,6 +114,23 @@ This rebuilds the retained `ceilscan_entry.c`, `ceilscan_tail.c`,
 directory and checks all 36 sections. It also checks the 29 sections from
 the four earlier wall projections below. None enters the current link.
 
+### Build map writer
+
+The [map writer](../src/fate/save_build_map.c) follows `saveboard`
+at lines 3056–3101 of the Vanilla Duke `ENGINE.C` with SHA-256
+`5efdbeef9c80c609dbd30b72bd0d19ee149ade4b65857471161caacaeac9f417`.
+The descriptor, sprite index, status and sprite count are signed shorts.
+Widen the status to a long in both loop tests to obtain the demo's
+32-bit comparisons. The free list at status 1024 is excluded.
+A failed open returns −1. After a successful open the routine ignores
+write errors and returns zero.
+
+A standalone compiler return would pop three registers and two stack
+arguments locally. The demo jumps to the existing wall scan epilogue
+at `0x4918a` instead. The C function releases its own eight bytes of
+locals before the external jump. WCC386 supplies the jump and its
+OMF fixup. The fixture checks the target again at an alternate address.
+
 ### VESA video services
 
 The `VES2.H` accompanying the historical `ENGINE.C` has SHA-256
