@@ -59,7 +59,8 @@ def signed(value):
     return value - 0x100000000 if value & 0x80000000 else value
 
 
-def exercise(body, actor, kind, actor_board, sector, *, mode=2, tile=ACTOR_TILE, sector_seed=None, preserve_sector=False):
+def exercise(body, actor, kind, actor_board, sector, *, mode=2, tile=ACTOR_TILE, sector_seed=None,
+             preserve_sector=False, lotag=LOTAG, template=2):
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
     cpu.mem_map(0x10000, 0x3f0000)
     cpu.mem_write(ENTRY, body)
@@ -76,20 +77,20 @@ def exercise(body, actor, kind, actor_board, sector, *, mode=2, tile=ACTOR_TILE,
     write('_restored_sprite_actor', '<h', -1, 2 * SPRITE)
     write('_restored_actor_sprite', '<h', -1, 2 * actor)
     write('_restored_sprite_interpolated', '<B', 0xff, SPRITE // 8)
-    write('_saved_actor_active', '<b', 2, actor)
+    write('_saved_actor_active', '<b', template, actor)
     write('_saved_actor_board', '<B', actor_board, actor)
     write('_actor_kind', '<B', kind, actor)
     write('_saved_actor_mode', '<B', mode, actor)
-    write('_saved_actor_lotag', '<h', LOTAG, 2 * actor)
+    write('_saved_actor_lotag', '<h', lotag, 2 * actor)
     write('_restored_actor_tiles', '<h', tile, 18 * actor + 2 * mode)
-    write('_inactive_actor_tiles', '<h', INACTIVE_TILE, 4 * 120)
+    write('_inactive_actor_tiles', '<h', INACTIVE_TILE, (lotag >> 8) * 120)
     write('_restored_tile_height', '<h', 12, 2 * tile)
     write('_restored_actor_z_offset', '<i', 190, 4 * actor)
     write('_restored_sector_floor', '<i', 10000, 40 * SECTOR)
     for axis, value in zip('xyz', ORIGIN):
         write('_saved_actor_' + axis, '<i', value, 12 * actor)
     for field, (_, fmt, value) in TEMPLATE.items():
-        write('_restore_template_' + field, fmt, value, 2 * 29)
+        write('_restore_template_' + field, fmt, value, template * 29)
 
     # Observe the partial DI update independently of the later signed lookup.
     backing_before=bytes(cpu.mem_read(DATA['_restored_actor_tile_health_words'],5010*2))
@@ -101,6 +102,14 @@ def exercise(body, actor, kind, actor_board, sector, *, mode=2, tile=ACTOR_TILE,
             observed.append((address,tuple(machine.reg_read(r) for r in watched_regs)))
     cpu.hook_add(UC_HOOK_CODE,watch_tile,begin=0x26839,end=0x26841)
 
+    # The five format arguments stay on the stack until the kind reload.
+    cleanup = []
+    def watch_cleanup(machine, address, _size, _user):
+        if address in (ENTRY + 0x8e, ENTRY + 0x91):
+            cleanup.append((address - ENTRY, machine.reg_read(UC_X86_REG_ESP) - STACK,
+                            machine.reg_read(UC_X86_REG_EAX)))
+
+    cpu.hook_add(UC_HOOK_CODE, watch_cleanup, begin=ENTRY + 0x8e, end=ENTRY + 0x91)
     calls = []
     fatal = False
 
@@ -125,6 +134,7 @@ def exercise(body, actor, kind, actor_board, sector, *, mode=2, tile=ACTOR_TILE,
             machine.reg_write(UC_X86_REG_EAX, SPRITE)
         elif name == 'sprintf_':
             stack = machine.reg_read(UC_X86_REG_ESP)
+            assert stack == STACK - 72
             dest, fmt, index, x, y = unpack('<IIIii', machine.mem_read(stack + 4, 20))
             assert dest == DATA['_restore_actor_error_buffer'] and fmt == DATA['_restore_actor_sector_error']
             calls.append(('format', index, x, y))
@@ -154,6 +164,8 @@ def exercise(body, actor, kind, actor_board, sector, *, mode=2, tile=ACTOR_TILE,
         for i, register in enumerate(REGISTERS, 1):
             assert cpu.reg_read(register) == 0x88880000 | i
 
+    formatted = any(call[0] == 'format' for call in calls)
+    assert cleanup == ([(0x8e, -68, kind), (0x91, -48, kind)] if formatted else [])
     saved_z = read('_saved_actor_z', '<i', 12 * actor)
     indices = read('_restored_actor_sprite', '<h', 2 * actor), read('_restored_sprite_actor', '<h', 2 * SPRITE)
     interpolation = read('_restored_sprite_interpolated', '<B', SPRITE // 8)
@@ -168,7 +180,7 @@ def exercise(body, actor, kind, actor_board, sector, *, mode=2, tile=ACTOR_TILE,
         assert unpack('<iii', sprite[:12]) == (*ORIGIN[:2], saved_z)
         assert unpack('<h', sprite[14:16])[0] == (INACTIVE_TILE if inactive else tile)
         assert unpack('<h', sprite[24:26])[0] == sector
-        assert unpack('<h', sprite[38:40])[0] == LOTAG and sprite[42:44] == b'\0\0'
+        assert unpack('<h', sprite[38:40])[0] == lotag and sprite[42:44] == b'\0\0'
         for field, (offset, fmt, value) in TEMPLATE.items():
             if inactive and field == 'cstat':
                 value = 0
@@ -208,7 +220,16 @@ def check(executable, obj):
     assert max(9*actor+mode for actor in range(501) for mode in range(256))==4755<5010
     boundaries=[(actor,mode,tile) for actor in (0,500) for mode in (0,8,9,255)
                 for tile in (0,ACTOR_TILE,32767,-1,-32768)]
+    # Exercise the original unchecked DS reads with the signed high byte
+    # of each lotag and with indices on both sides of the template array.
+    tags = (-32768, -257, -256, -1, 0, 255, 256, 32767)
+    templates = (-128, -2, 0, 10, 11, 127)
     for body in (original, relocated):
+        for tag in tags:
+            assert exercise(body, 5, 3, BOARD, SECTOR, lotag=tag) == [locate, insert]
+        for number in templates:
+            assert exercise(body, 500, 1, BOARD, SECTOR, template=number) == [locate, insert]
+        assert exercise(body, 5, 1, BOARD, SECTOR, template=-1) == []
         for actor,mode,tile in boundaries:
             assert exercise(body,actor,1,BOARD,SECTOR,mode=mode,tile=tile)==[locate,insert]
         # Model updatesector's early return retaining the caller's raw slot.
@@ -219,7 +240,8 @@ def check(executable, obj):
         for inputs, expected in cases:
             result = exercise(body, *inputs)
             assert result == expected, (inputs, result, expected)
-    print(f'PASS: {SIZE} exact bytes, {len(refs)} LE relocations, {len(cases)+len(boundaries)+2} board actor scenarios for original and C')
+    total = len(cases) + len(boundaries) + len(tags) + len(templates) + 3
+    print(f'PASS: {SIZE} exact bytes, {len(refs)} LE relocations, {total} board actor scenarios for original and C')
 
 
 if __name__ == '__main__':

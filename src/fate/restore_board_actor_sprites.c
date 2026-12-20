@@ -21,7 +21,7 @@ typedef union {
 
 typedef struct {
     RestoreWordSlot sprite_result;
-    unsigned char sector_scratch[4];
+    RestoreWordSlot sector_scratch;
     long cstat;
     RestoreWordSlot slot;
     RestoreShortSlot sprite_short;
@@ -49,58 +49,27 @@ extern const char restore_actor_sector_error[];
  * Use Watcom's flat address arithmetic for the packed record. */
 #define TEMPLATE_AT(offset) (*(const ActorTemplate *)((unsigned long)actor_templates + (unsigned long)(offset)))
 
-/* The original sector slot has incoming stack bytes, not an initialized C
- * short. Pass its machine address opaquely and keep local reads in ASM. */
-extern void update_restored_actor_sector(long, long, long);
+/* The sector search may keep the incoming low word on an early return.
+ * Pass the address of the actual slot and leave its incoming bytes intact. */
+extern void update_restored_actor_sector(long, long, volatile short *);
 #pragma aux update_restored_actor_sector "updatesector_" parm [eax] [edx] [ebx] modify exact [eax ebx edx];
 extern int insert_restored_actor_sprite(int, int);
 #pragma aux insert_restored_actor_sprite "insertsprite_" parm [eax] [edx] modify exact [eax edx];
 extern void report_game_error(const char *);
 #pragma aux report_game_error parm [eax] modify exact [eax];
-extern int format_actor_restore_error(void);
-#pragma aux format_actor_restore_error "sprintf_" modify exact [eax];
 
-extern void read_inactive_restore_lotag(void);
-#pragma aux read_inactive_restore_lotag = \
-    "movsx eax,word ptr [ecx*2+saved_actor_lotag]" "sar eax,8" "movsx edx,ax" \
-    "mov ebx,edx" "shl ebx,4" "xor ecx,ecx" "sub ebx,edx" \
-    modify exact [eax ebx ecx edx];
-extern void read_inactive_restore_tile(long);
-#pragma aux read_inactive_restore_tile = \
-    "mov di,[ebx*8+inactive_actor_tiles]" parm [ebx] modify exact [edi];
-/* The unchecked template addresses retain their original machine loads.
- * The cstat load changes only AX, preserving the prior high half. */
-extern long read_active_restore_cstat(long, long, long);
-#pragma aux read_active_restore_cstat = \
-    "mov ax,word ptr [edx+ebx*4+actor_templates]" \
-    parm [eax] [edx] [ebx] value [eax] modify exact [eax];
-extern void read_active_restore_yrepeat(long, long);
-#pragma aux read_active_restore_yrepeat = \
-    "xor eax,eax" "mov al,byte ptr [edx+ebx*4+actor_templates+6]" \
-    parm [edx] [ebx] modify exact [eax];
-extern void copy_restore_sprite_position(void);
-#pragma aux copy_restore_sprite_position = "rep movsd" modify exact [ecx esi edi];
-extern unsigned char shift_restore_interpolation_bit(unsigned char, unsigned char);
-#pragma aux shift_restore_interpolation_bit = \
-    "shl al,cl" parm [al] [cl] value [al] modify exact [eax];
-
-/* The diagnostic adapter temporarily pushes five arguments. Its paired cleanup
- * restores ESP before any automatic-frame access; preserve the original order. */
-extern void prepare_invalid_actor_message(void);
-#pragma aux prepare_invalid_actor_message = \
-    "mov edx,[ecx+saved_actor_y]" "push edx" "mov ebx,[ecx+saved_actor_x]" "push ebx" "push esi" \
-    "push offset restore_actor_sector_error" "push offset restore_actor_error_buffer" \
-    modify exact [ebx edx];
+/* Watcom emits the five pushes. The caller releases their 20 bytes only
+ * after reloading actor_kind. No automatic storage is touched in between.
+ * The fixed signature and absence of "caller" suppress automatic cleanup. */
+extern int format_actor_restore_error(char *, const char *, long, long, long);
+#pragma aux format_actor_restore_error "sprintf_" parm [] modify exact [eax];
 extern void finish_invalid_actor_message(long);
 #pragma aux finish_invalid_actor_message = "add esp,14h" parm [eax] modify exact [];
 
-extern void skip_valid_actor_sector_diagnostic(void);
-#pragma aux skip_valid_actor_sector_diagnostic = \
-    "cmp word ptr [esp+4],0" "db 7dh, 3ch" /* marker-rel8 +2,+3 */ modify exact [];
-extern void read_active_sector(void);
-#pragma aux read_active_sector = "movsx edx,word ptr [esp+4]" modify exact [edx];
-extern int current_sector_in_eax(void);
-#pragma aux current_sector_in_eax = "movsx eax,word ptr [esp+4]" value [eax] modify exact [eax];
+/* Build Engine & Tools, PRAGMAS.H, copyright (c) 1993-1997 Ken Silverman.
+ * See ../engine/BUILDLIC.TXT. Copy the three 32-bit coordinates. */
+extern void copybuf(const void *, void *, int);
+#pragma aux copybuf = "rep movsd" parm [esi] [edi] [ecx] modify exact [ecx esi edi];
 
 /* Zero-byte bindings preserve the original Watcom register assignments. */
 extern long in_eax(long);
@@ -164,12 +133,6 @@ extern void hold_restore_ecx(long);
 extern void hold_restore_edi(long);
 #pragma aux hold_restore_edi = parm [edi] modify exact [];
 
-/* The selected tile and sector still use the original unchecked loads. */
-extern void read_active_tile_height(void);
-#pragma aux read_active_tile_height = "movsx edx,di" "movsx edx,word ptr [edx*2+restored_tile_height]" modify exact [edx];
-extern void read_active_sector_floor(void);
-#pragma aux read_active_sector_floor = "mov edx,[edx+restored_sector_floor]" modify exact [edx];
-
 void restore_board_actor_sprites(void);
 #pragma aux restore_board_actor_sprites modify exact [eax];
 
@@ -178,6 +141,7 @@ void restore_board_actor_sprites(void)
     volatile RestoreFrame frame;
     long row, template_number, template_offset, sprite_index;
     unsigned char mask;
+    long seven_times_index, template_index;
 
     in_edx(0);
     frame.slot.full = edx_value();
@@ -192,56 +156,70 @@ next:
     in_dl(saved_actor_board[esi_value()]);
     if (edx_value() != eax_value())
         goto advance;
-    in_ecx((in_ecx(esi_value()) * 4 - esi_value()) * 4);
-    in_sector_ebx((long)&frame.sector_scratch);
+    in_ecx(esi_value() * 12L);
+    in_sector_ebx((long)&frame.sector_scratch.low);
     in_edx(*(const long *)((const char *)saved_actor_y + ecx_value()));
     in_eax(*(const long *)((const char *)saved_actor_x + ecx_value()));
-    update_restored_actor_sector(eax_value(), edx_value(), ebx_value());
-    skip_valid_actor_sector_diagnostic();
-    prepare_invalid_actor_message();
-    format_actor_restore_error();
-    in_eax(0);
-    in_al(actor_kind[esi_value()]);
-    finish_invalid_actor_message(eax_value());
-    if (eax_value() == 3)
-        goto advance;
-    report_game_error(restore_actor_error_buffer);
+    update_restored_actor_sector(eax_value(), edx_value(), (volatile short *)ebx_value());
+    if (frame.sector_scratch.low < 0) {
+        format_actor_restore_error(restore_actor_error_buffer, restore_actor_sector_error,
+                                   esi_value(),
+                                   *(const long *)((const char *)saved_actor_x + ecx_value()),
+                                   *(const long *)((const char *)saved_actor_y + ecx_value()));
+        in_eax(0);
+        in_al(actor_kind[esi_value()]);
+        finish_invalid_actor_message(eax_value());
+        if (eax_value() == 3)
+            goto advance;
+        report_game_error(restore_actor_error_buffer);
+    }
+
     /* Inactive actors use their saved lotag tile and a zero cstat. */
     in_ecx(frame.slot.low);
     hold_restore_eax(eax_value());
     in_eax(0);
     in_al(actor_kind[ecx_value()]);
     if (eax_value() == 3) {
-        read_inactive_restore_lotag();
+        /* The signed high byte selects a 120-byte record. */
+        in_eax(saved_actor_lotag[ecx_value()]);
+        in_eax(eax_value() >> 8);
+        in_edx(ax_value());
+        in_ebx(edx_value());
+        in_ebx(ebx_value() * 16);
+        in_ecx(0);
+        in_ebx(ebx_value() - edx_value());
         frame.cstat = ecx_value();
-        read_inactive_restore_tile(ebx_value());
+        in_di(*(const short *)((unsigned long)inactive_actor_tiles + ebx_value() * 8UL));
     } else {
-        /* The loop bounds the row to 0..500; mode is an unsigned byte.
-           Template arithmetic fits even for every raw signed template byte
-           (-1 was skipped above). The combined tile/health view covers every raw mode; template
-           loads still use their original unchecked machine helper.
-           The template byte is the signed low byte of the final frame slot. */
-        in_ebx(in_ebx(ecx_value()) * 8 + ecx_value());
+        /* There are nine tile words per actor. A raw mode above eight
+         * may reach the following actor or the adjacent health field.
+         * Skip -1 above and preserve all other signed template indices. */
+        in_ebx(ecx_value() * 9L);
         in_edi(saved_actor_mode[ecx_value()]);
         in_ebx(ebx_value() * 2);
-        in_edx(frame.template_number);
+        template_index = in_edx(frame.template_number);
         load_active_restore_tile(ebx_value(), edi_value());
         in_ebx(edx_value());
         in_ebx(ebx_value() * 8);
-        in_ebx(ebx_value() - edx_value());
-        frame.cstat = read_active_restore_cstat(eax_value(), edx_value(), ebx_value());
-        read_active_restore_yrepeat(edx_value(), ebx_value());
-        read_active_tile_height();
+        seven_times_index = in_ebx(ebx_value() - edx_value());
+        /* A packed template spans 29 bytes. Keep the high half of EAX
+         * across the 16-bit load before storing the complete cstat slot. */
+        in_ax(TEMPLATE_AT(in_edx(template_index) + in_ebx(seven_times_index) * 4UL).cstat);
+        frame.cstat = eax_value();
+        in_eax(0);
+        in_al(TEMPLATE_AT(in_edx(template_index) + in_ebx(seven_times_index) * 4UL).yrepeat);
+        in_edx(di_value());
+        in_edx(*(const short *)((unsigned long)restored_tile_height + edx_value() * 2UL));
         /* Multiply the unsigned repeat by the signed tile height. */
         in_eax(eax_value() * edx_value());
-        read_active_sector();
+        in_edx(frame.sector_scratch.low);
         in_ebx(in_ebx(edx_value()) * 4);
         in_esi(restored_actor_z_offset[ecx_value()]);
         in_edx(edx_value() + ebx_value());
         in_eax(eax_value() * 2);
         in_edx(edx_value() * 8);
         in_ebx(ecx_value());
-        read_active_sector_floor();
+        in_edx(*(const long *)((unsigned long)restored_sector_floor + (unsigned long)edx_value()));
         in_ebx(ebx_value() * 4);
         in_edx(edx_value() + esi_value());
         in_ebx(ebx_value() - ecx_value());
@@ -252,7 +230,7 @@ next:
     /* Install the saved pose and the template attributes in the engine's sprite record. */
     template_number = in_edx(frame.template_number);
     template_offset = in_ebx(template_number * 29L);
-    current_sector_in_eax();
+    in_eax(frame.sector_scratch.low);
     in_edx(TEMPLATE_AT(template_offset).status);
     frame.sprite_result.full = insert_restored_actor_sprite(eax_value(), edx_value());
     in_eax(frame.sprite_result.full);
@@ -296,14 +274,14 @@ next:
     ((RestoredSprite *)esi_value())->extra = 0;
     in_edi(edi_value() + ebx_value());
     ((RestoredSprite *)esi_value())->hitag = ax_value();
-    copy_restore_sprite_position();
+    copybuf((const void *)esi_value(), (void *)edi_value(), ecx_value());
 
     /* Clear interpolation state and publish both actor-to-sprite indices. */
     in_cl(frame.sprite_short.bytes[0]);
     in_al(1);
     in_cl(cl_value() & 7U);
     in_ebx(sprite_index);
-    shift_restore_interpolation_bit(al_value(), cl_value());
+    in_al(al_value() << cl_value());
     in_ebx(ebx_value() >> 3);
     mask = in_al(~al_value());
     restored_sprite_interpolated[ebx_value()] &= mask;
