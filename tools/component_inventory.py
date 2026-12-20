@@ -490,6 +490,23 @@ def next_step(row):
     return 'verify source and conventional link'
 
 
+def historical_ranges(module):
+    """Partition a verified 10.0a module using offsets relative to its public."""
+    if module.prefix:
+        yield module.raw, module.prefix, 'compiler table or alignment'
+    start = module.raw + module.prefix
+    cursor = 0
+    require(bool(module.marker) == bool(module.inline_ranges), 'Missing or unexpected inline measurement')
+    for lo, hi in module.inline_ranges:
+        require(cursor <= lo < hi <= module.instructions, 'Invalid historical inline range')
+        if lo > cursor:
+            yield start + cursor, lo - cursor, 'compiler instructions'
+        yield start + lo, hi - lo, 'inline assembly'
+        cursor = hi
+    if cursor < module.instructions:
+        yield start + cursor, module.instructions - cursor, 'compiler instructions'
+
+
 def replace_owners(rows, modules):
     """Swap each complete owner set once, before computing provenance or totals."""
     for m in modules:
@@ -500,8 +517,7 @@ def replace_owners(rows, modules):
         check_cover(removed, m.raw, m.end)
         rows = [r for r in rows if not m.raw <= r['raw_offset'] < m.end]
         source = 'src/' + m.unit.source + '.c'
-        for offset, size, kind in ((m.raw, m.prefix, 'compiler table or alignment'),
-                                   (m.raw + m.prefix, m.instructions, 'compiler instructions')):
+        for offset, size, kind in historical_ranges(m):
             if size:
                 rows.append(dict(raw_offset=offset, bytes=size, region='CODE', implementation=kind,
                                  object=m.name, flags=m.unit.flags, source=source, component=infer_role(source, kind),

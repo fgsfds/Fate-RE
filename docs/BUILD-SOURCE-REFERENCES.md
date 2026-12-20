@@ -65,9 +65,8 @@ Check binding classes and targets before claiming an exact match.
 | `dorotatesprite_` | 0x573ac | 7,561 | 1,288 | 340 | 275 |
 | `drawmapview_` | 0x59d2c | 5,380 | 1,071 | 301 | 289 |
 
-Remaining bytes use the measured 10.0a build at `c522962f` and count
-inline assembly. It accounts for 36 bytes in `drawmapview_`. Prefer a whole
-`nextpage_` trial first. It has one contiguous range. The larger
+The table is a snapshot. Remaining bytes use the 10.0a build at `c522962f` and count
+inline assembly. It accounts for 36 bytes in `drawmapview_`. The larger
 `drawsprite_` already has 9,456 bytes of C and its remaining assembly is
 spread across 387 ranges. Remeasure when owners change.
 
@@ -79,6 +78,22 @@ cache aging and frame bookkeeping. Check Fate's video dispatch and hardware
 waits independently. The epilogue jumps to `restore_ebp_edi_esi_edx_ecx_ebx`.
 Preserve that frame contract and the symbolic port operations. Keep the
 external object in scratch as a comparison control.
+
+[Watcom 10.0a now compiles the complete function](../src/engine/nextpage.c)
+and the six-entry table at `0x4b47e`. The historical object calls the reader
+`permtail` at DATA+0x140cf and the writer `permhead` at DATA+0x140cb.
+The older placement helpers use different names. Verify the indices
+across the 511-to-0 wrap. The three distinct loops draw regular sprites,
+draw deferred sprites and age the queue. Stereo frames bypass all three.
+
+The pixel and port helpers follow `PRAGMAS.H` lines 1457–1460, 1636–1644,
+1731–1739 and 1750–1794. The compiler emits the same helper instructions.
+The three-byte release of the two local pointers is an explicit frame
+adapter. The shared exit is a symbolic tail jump to `0x4abbe`. The original
+engine object places that label in the same CODE segment, so it only
+needs nine relative call records. The isolated source object has a tenth
+relative fixup for the jump. Its table and dispatch add seven CODE
+references alongside 99 DATA references.
 
 The other nine `nextpage_` fixups are relative calls. Decoding each call
 in Fate gives the following targets for the historical external names.

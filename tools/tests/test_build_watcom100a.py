@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 import build_object_images as images
 import build_watcom100a as alt
-from component_inventory import replace_owners
+from component_inventory import historical_ranges, replace_owners
 
 
 class HistoricalModules(unittest.TestCase):
@@ -56,6 +56,39 @@ class HistoricalModules(unittest.TestCase):
         self.assertEqual(watch, {Path(n).stem for n in old if n.endswith('.obj')})
         self.assertEqual((module.raw - 0x25600, module.instructions, module.prefix), (0x2d51a, 3097, 0))
         self.assertEqual(len(set(module.data)), len(module.data))
+
+    def test_page_presentation_tracks_both_assemblies_and_shared_compilations(self):
+        from restoration_registry import fixtures
+        module = alt.page_presentation()
+        self.assertEqual((module.raw, module.instructions, module.prefix), (0x70a7e, 1655, 24))
+        old = set(module.replaces)
+        self.assertEqual({n for n in old if n.endswith('.bin')},
+                         {'nextpage.bin', 'page_present_dispatch.bin'})
+        watch = next(f.objects for f in fixtures() if f.script == module.fixture)
+        self.assertEqual(watch, {Path(n).stem for n in old if n.endswith('.obj')})
+        self.assertIn('wat100a/pgmark.obj', alt.artifacts())
+        self.assertEqual(len(alt.artifacts()), len(set(alt.artifacts())))
+
+    def test_historical_inline_measurement_is_required_and_partitioned(self):
+        page = alt.page_presentation()
+        start = page.raw
+        sample = replace(page, instructions=13, inline_ranges=((0, 2), (8, 10), (12, 13)))
+        self.assertEqual(list(historical_ranges(sample)), [
+            (start, 24, 'compiler table or alignment'), (start + 24, 2, 'inline assembly'),
+            (start + 26, 6, 'compiler instructions'), (start + 32, 2, 'inline assembly'),
+            (start + 34, 2, 'compiler instructions'), (start + 36, 1, 'inline assembly')])
+        for ranges in ((), ((-1, 1),), ((1, 2), (1, 3)), ((2, 2),), ((8, 14),)):
+            with self.assertRaisesRegex(ValueError, 'inline'):
+                list(historical_ranges(replace(sample, inline_ranges=ranges)))
+        with self.assertRaisesRegex(ValueError, 'inline'):
+            list(historical_ranges(replace(sample, marker_name='')))
+
+    def test_review_separates_assembly_from_comment_text(self):
+        self.assertFalse(alt.needs_review('/* emit no instructions */\n// __asm\nint ok;'))
+        for source in ('#include "file.h"', '#/**/include "x.h"', '_asm { nop }',
+                       '__emit 1', 'int x; /* comment */ __asm nop',
+                       'char *url = "http://example"; asm nop', '__as\\\nm nop'):
+            self.assertTrue(alt.needs_review(source), source)
 
     def test_wrong_kit_rejected_before_launch(self):
         with TemporaryDirectory() as tmp:

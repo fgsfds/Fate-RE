@@ -1,6 +1,6 @@
 """Build a second exact executable with complete DOS Watcom 10.0a source modules."""
 import argparse
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import cached_property, lru_cache
 from hashlib import sha256
 import json
@@ -11,7 +11,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 from compare_exe import TARGET_SHA256
-from mark_watcom_aux import instrument
+from mark_watcom_aux import TOKENS, instrument
 from restoration_build import DEFAULT_FLAGS, ROOT, TOOLS, Unit, digest, run_compiler_batch, write_json
 
 
@@ -31,6 +31,12 @@ class Module:
     data: tuple
     fixture: str
     calls: tuple = ()
+    marker_name: str = ''
+    inline_ranges: tuple = ()
+
+    @property
+    def marker(self):
+        return Unit(self.unit.source, self.marker_name, self.unit.flags) if self.marker_name else None
 
     @cached_property
     def raw(self):
@@ -115,17 +121,32 @@ def input_collection():
                   'check_collect_input', ('getmousevalues_', 'scale_mouse_', 'setbrightness_'))
 
 
+def page_presentation():
+    data = ('_qsetmode', '_pageoffset', '_stereofps', '_ooption0', '_screen', '_stereopage',
+            '_stereopixelwidth', '_permtail', '_permfifo', '_numpages', '_permhead', '_video_backend',
+            '_page', '_chainstat', '_chainplace', '_chainsiz', '_chainnumpages', '_frameplace',
+            '_xdim', '_ydim', '_origbuffermode', '_transarea', '_totalarea', '_buffermode',
+            '_lastageclock', '_totalclock', '_numframes', '_beforedrawrooms')
+    calls = ('stereoblit_', 'draw_rotated_sprite_', 'faketimerhandler_', 'present_regions_',
+             'select_vesa_draw_page_', 'agecache_', 'finish_page_')
+    return Module(Unit('engine/nextpage', 'page100'), 'nextpage_', 1655, 24, data,
+                  'check_nextpage', calls, marker_name='pgmark')
+
+
 MODULES = (
     Module(Unit('fate/sector_panning', 'pan100'), 'update_sector_panning_', 262, 48,
            ('_sector', '_pan_sectors', '_pan_sector_count', '_actor_clock'), 'check_sector_panning'),
     *(patrol(1, mode) for mode in (3, 4, 5, 6)),
     *(patrol(2, mode) for mode in (3, 4, 5)),
     input_collection(),
+    page_presentation(),
 )
 
 
 def artifacts():
-    return ['wat100a/' + n for n in ('FATE.EXE', 'report.json', *(m.name for m in MODULES))]
+    names = ['FATE.EXE', 'report.json'] + [m.name for m in MODULES]
+    names.extend(m.marker_name + '.obj' for m in MODULES if m.marker)
+    return ['wat100a/' + n for n in names]
 
 
 def stage_compiler(kit, stage):
@@ -138,27 +159,62 @@ def stage_compiler(kit, stage):
     return pins
 
 
+def measure_inline(module, stage):
+    """Compare whole compiler regions, including the private switch table."""
+    if not module.marker:
+        return {}
+    from compare_watcom_markers import compare
+    ordinary = (stage / module.name).read_bytes()
+    path = stage / (module.marker_name + '.obj')
+    tables = ((1, 0, module.prefix),) if module.prefix else ()
+    size, count, spans, _, calls = compare(ordinary, path.read_bytes(), module.symbol, tables)
+    if size != module.instructions or not count or count != sum(b - a for a, b in spans):
+        raise ValueError(f'Invalid inline measurement for {module.name}')
+    return dict(marker_object=path.name, marker_sha256=digest(path), marker_command=module.marker.command,
+                inline_offsets=[list(pair) for pair in spans], inline_invocations=calls, inline_bytes=count)
+
+
+def needs_review(text):
+    """Ignore comment text while checking for includes and unmeasured assembly."""
+    def without_comment(match):
+        value = match.group()
+        if value.startswith(('/*', '//')):
+            return ' ' + '\n' * value.count('\n')
+        return value
+
+    code = TOKENS.sub(without_comment, text.replace('\\\n', ''))
+    return bool(re.search(r'^\s*#\s*include|\b_*(?:asm|emit)\b', code, re.I | re.M))
+
+
 def compile_modules(kit, stage, modules=MODULES):
     pins = stage_compiler(kit, stage)
     rows = {}
+    units = []
     for module in modules:
         unit = module.unit
+        units.append(unit)
         source = ROOT / 'src' / (unit.source + '.c')
         staged = stage / unit.filename
         shutil.copyfile(source, staged)
         text = staged.read_text(encoding='ascii')
-        # Current alternatives are self-contained C. An include or authored
-        # instruction needs its own provenance and measurement before credit.
-        if instrument(text)[1] or re.search(r'^\s*#\s*include|\b_*(?:asm|emit)\b', text, re.I | re.M):
+        marked, count = instrument(text)
+        if bool(count) != bool(module.marker) or needs_review(text):
             raise ValueError(f'Review {source} dependencies or inline instructions')
+        if module.marker:
+            (stage / module.marker.filename).write_text(marked, encoding='ascii')
+            units.append(module.marker)
         rows[module.name] = dict(source=source.relative_to(ROOT).as_posix(), source_sha256=digest(staged),
                                  command=unit.command)
-    run_compiler_batch(stage, [m.unit for m in modules], TOOLS / 'inputs/dosbox/DOSBox.exe')
-    for module in modules:
-        log = (stage / (module.unit.name + '.log')).read_text(encoding='ascii')
+    if len({unit.name for unit in units}) != len(units):
+        raise ValueError('Duplicate historical object name')
+    run_compiler_batch(stage, units, TOOLS / 'inputs/dosbox/DOSBox.exe')
+    for unit in units:
+        log = (stage / (unit.name + '.log')).read_text(encoding='ascii')
         if 'Version 10.0a' not in log or not re.search(r',\s*0 errors', log) or 'Error!' in log:
-            raise ValueError(f'Compiler diagnostics for {module.name}: {log[-512:]}')
+            raise ValueError(f'Compiler diagnostics for {unit.name}: {log[-512:]}')
+    for module in modules:
         rows[module.name]['object_sha256'] = digest(stage / module.name)
+        rows[module.name].update(measure_inline(module, stage))
     return dict(compiler=pins, modules=rows)
 
 
@@ -195,7 +251,8 @@ def verify(image, alternatives, rows):
         verify_leaf_relocations(body, {**data, **code}, pointers, module.raw - 0x25600, code_bindings=code)
         rows[module.name].update(
             raw_offset=hex(module.raw), symbol=module.symbol, replaces=module.replaces,
-            instruction_bytes=module.instructions, table_bytes=module.prefix, inline_bytes=0,
+            instruction_bytes=module.instructions, table_bytes=module.prefix,
+            inline_bytes=rows[module.name]['inline_bytes'] if module.marker else 0,
             data_references=len(data), code_references=len(code), calls=len(calls),
             bound_sha256=sha256(body).hexdigest())
 
@@ -213,15 +270,20 @@ def inventory_modules(build):
     if report.get('status') != 'passed' or not report.get('fixtures'):
         raise ValueError('Incomplete 10.0a report')
     alternatives = {}
+    measured = []
     for m in MODULES:
         row = report['modules'][m.name]
         source = ROOT / 'src' / (m.unit.source + '.c')
         if (row['source_sha256'] != digest(source) or row['source'] != source.relative_to(ROOT).as_posix()
                 or row['command'] != m.unit.command or row['object_sha256'] != digest(out / m.name)):
             raise ValueError(f'Stale 10.0a module: {m.name}')
+        audit = measure_inline(m, out)
+        if any(row.get(key) != value for key, value in audit.items()):
+            raise ValueError(f'Stale inline measurement for {m.name}')
+        measured.append(replace(m, inline_ranges=tuple(map(tuple, audit.get('inline_offsets', ())))))
         alternatives[m] = m.bind((out / m.name).read_bytes())
     verify((out / 'FATE.EXE').read_bytes(), alternatives, report['modules'])
-    return MODULES
+    return tuple(measured)
 
 
 def probe_modules(reference, kit, modules):
@@ -258,6 +320,9 @@ def rebuild(build, kit, fixtures):
                 import_module(module.fixture).check_generated(module, (stage / module.name).read_bytes())
         for module in MODULES:
             shutil.copyfile(stage / module.name, out / module.name)
+            if module.marker:
+                name = module.marker_name + '.obj'
+                shutil.copyfile(stage / name, out / name)
     (out / 'FATE.EXE').write_bytes(image)
     report.update(status='passed', executable_sha256=TARGET_SHA256, fixtures=fixtures)
     write_json(out / 'report.json', report)

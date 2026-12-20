@@ -61,8 +61,15 @@ from five C objects and one NASM file. Its object supplies all 3,097
 instruction bytes in the second executable. Only the 999 previously
 assembled bytes increase compiler coverage.
 
-Both builds use the
-same LE packer and must match byte for byte. The second executable,
+The tenth module, [nextpage](../src/engine/nextpage.c), contributes a
+24-byte compiler switch table and 1,655 bytes of instructions. Its
+[execution test](../tools/check_nextpage.py) covers 71 scenarios at the
+original and an alternate address. A second compilation instruments
+the Watcom inline helpers. The inventory rechecks the marker object
+and counts 387 inline bytes separately from 1,268 compiler-generated
+bytes. Only the ordinary object is linked.
+
+Both builds use the same LE packer and must match byte for byte. The second executable,
 objects and `report.json` live in `work/restoration-build/wat100a/`.
 Add `--reference <original.exe>` to compare directly to the pinned original.
 

@@ -24,6 +24,11 @@ These bytes are included in the standalone total and receive no C credit.
 GRAPH.LIB also supplies 9,406 bytes of font data outside CODE.
 <!-- code-attribution:end -->
 
+The [optional Watcom 10.0a build](docs/EXACT-BUILD.md#optional-watcom-100a-modules)
+also matches the demo. It compiles ten complete functions, including
+[frame presentation](src/engine/nextpage.c), in place of their bundled
+placements. The percentages above describe the bundled build.
+
 The `assembly` branch preserves the earlier assembly reconstruction.
 
 ## Build and documentation

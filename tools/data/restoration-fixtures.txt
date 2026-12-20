@@ -105,6 +105,7 @@ check_board_7_script {exe} {build}/board7.obj | board7
 check_level_script_dispatch {exe} {build}/brdsp.obj | brdsp
 check_sprite_route_dispatch {exe} {build}/routedsp.obj | routedsp
 check_route_sectors {exe} {build}/routesec.obj {build}/routedsp.obj | routesec routedsp
+check_nextpage {exe} | nppairs nprb nptail nptfrm pbyteval planpack planpair planstep plnmask polyspan pqflags pqoffset
 check_sector_panning {exe} {build}/sectpan.obj | sectpan
 check_update_level_effects {exe} {build}/crushupd.obj | crushupd
 check_crusher_sound {exe} {build}/crushsnd.obj | crushsnd

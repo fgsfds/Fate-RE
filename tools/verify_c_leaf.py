@@ -801,6 +801,7 @@ FUNCTION_ADDRESSES.update({
     'next_rotated_sprite_': 0x57377,
     'advance_permanent_tail_': 0x5738a,
     'nextpage_': 0x4b496,
+    'stereoblit_': 0x59b58, 'finish_page_': 0x4abbe, 'present_regions_': 0x44220,
 })
 CODE_OFFSETS.update({
     '_presentation_durations': 0x247bb,
@@ -4386,6 +4387,15 @@ def verify_leaf_relocations(code, bindings, pointers, address, *, code_bindings=
         raise ValueError('Original LE relocation sites or targets differ from bound leaf: '
                          + relocation_mismatch(actual, expected))
 
+
+# The older Build object names the queue reader permtail and writer permhead.
+DATA_OFFSETS.update({
+    '_ooption0': 0x286b24, '_stereopage': 0x286b38, '_permtail': 0x140cf,
+    '_permfifo': 0x191750, '_numpages': 0x287e80, '_permhead': 0x140cb,
+    '_chainsiz': 0x286b48, '_chainnumpages': 0x14004, '_origbuffermode': 0x286b54,
+    '_totalarea': 0x1400c, '_buffermode': 0x286b84, '_numframes': 0x287e74,
+    '_beforedrawrooms': 0x14010,
+})
 
 CODE_OFFSETS['_clearallviews_dispatch_table'] = 0x4d08a
 CODE_OFFSETS['_pan_dispatch'] = 0x1e5e
