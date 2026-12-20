@@ -3,6 +3,15 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+The [palette table builder](../src/fate/palette_fade_tables.c) generates
+all 649 bytes with both Watcom compilers. A 20-byte local frame, three
+nested loop pairs and empty register constraints replace the remaining
+61 inline bytes. The six-register return at `0x36587` is also used by
+the [fade updater](../src/fate/update_palette_fade.c). The
+[table fixture](../tools/check_palette_fade_tables.py) independently
+computes all 9,216 output bytes for five palettes, checks adjacent memory
+and verifies the caller's stack and preserved registers.
+
 The [near-heap allocator](../src/runtime/near_malloc.c) compiles as one
 227-byte function with Watcom 10.5 and 10.0a. It replaces 18 C fragments
 and 14 assembly ranges. Of its 225 compiler bytes, 118 were previously
@@ -782,16 +791,16 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 362,766 | 87.490% |
+| Compiler-generated instructions | 362,827 | 87.504% |
 | Compiler tables and alignment | 2,722 | 0.656% |
-| Inline assembly in C objects | 19,764 | 4.767% |
+| Inline assembly in C objects | 19,703 | 4.752% |
 | Standalone assembly, tables and alignment | 28,872 | 6.963% |
 | Unattributed code | 515 | 0.124% |
-| **Known assembly including inline assembly** | 48,636 | 11.730% |
+| **Known assembly including inline assembly** | 48,575 | 11.715% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. If all unattributed bytes are assembly, the upper bound is
-11.854% of CODE.
+11.839% of CODE.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.
 
 Historical libraries supply the following subset of standalone

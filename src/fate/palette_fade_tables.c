@@ -1,22 +1,33 @@
 /* Build four tint levels for each primary color. Each level contains 256
  * RGB triplets. Divide signed channel deltas by eight to truncate toward zero.
- * The shared frame preserves the original operand order.
+ * At weight w, mix v toward the selected primary (64) or black (0)
+ * using v + (target - v) * w / 8. Always read the original palette.
  */
 extern unsigned char palette_red_fade[], palette_green_fade[], palette_blue_fade[], saved_palette[];
-#define FRAME(type, offset) (*(volatile type *)((char *)&frame_slot + (offset)))
 
+/* The updater enters the same six-register return after the local frame
+ * has been released. Keep the spills in their original 20-byte layout. */
+typedef union { long sample, row; } FadeSlot;
+typedef struct {
+    long blue, green;
+    FadeSlot primary, secondary;
+    unsigned char mixed;
+} FadeWork;
+
+/* These Watcom register constraints emit no instructions. A boundary
+ * keeps the channel local in EBP across the other live values. */
 extern long get_eax(void);
 #pragma aux get_eax = "" value [eax] modify exact [];
 extern long put_eax(long);
 #pragma aux put_eax = "" parm [eax] value [eax] modify exact [];
-extern long get_ebx(void);
-#pragma aux get_ebx = "" value [ebx] modify exact [];
-extern long put_ebx(long);
-#pragma aux put_ebx = "" parm [ebx] value [ebx] modify exact [];
-extern long get_ecx(void);
-#pragma aux get_ecx = "" value [ecx] modify exact [];
-extern long put_ecx(long);
-#pragma aux put_ecx = "" parm [ecx] value [ecx] modify exact [];
+extern long color_index(void);
+#pragma aux color_index = "" value [ebx] modify exact [];
+extern long set_color(long);
+#pragma aux set_color = "" parm [ebx] value [ebx] modify exact [];
+extern long level(void);
+#pragma aux level = "" value [ecx] modify exact [];
+extern long set_level(long);
+#pragma aux set_level = "" parm [ecx] value [ecx] modify exact [];
 extern long get_edx(void);
 #pragma aux get_edx = "" value [edx] modify exact [];
 extern long put_edx(long);
@@ -25,12 +36,10 @@ extern long get_esi(void);
 #pragma aux get_esi = "" value [esi] modify exact [];
 extern long put_esi(long);
 #pragma aux put_esi = "" parm [esi] value [esi] modify exact [];
-extern long get_edi(void);
-#pragma aux get_edi = "" value [edi] modify exact [];
-extern long put_edi(long);
-#pragma aux put_edi = "" parm [edi] value [edi] modify exact [];
-extern long get_ebp(void);
-#pragma aux get_ebp = "" value [ebp] modify exact [];
+extern long weight(void);
+#pragma aux weight = "" value [edi] modify exact [];
+extern long set_weight(long);
+#pragma aux set_weight = "" parm [edi] value [edi] modify exact [];
 extern unsigned char get_al(void);
 #pragma aux get_al = "" value [al] modify exact [];
 extern unsigned char put_al(unsigned char);
@@ -40,187 +49,174 @@ extern unsigned char get_dl(void);
 extern unsigned char put_dl(unsigned char);
 #pragma aux put_dl = "" parm [dl] value [dl] modify exact [];
 
-extern void begin_fade_frame(void);
-#pragma aux begin_fade_frame = "push ebx" "push ecx" "push edx" "push esi" "push edi" "push ebp" "sub esp,14h" modify exact [ecx];
-extern void finish_fade_frame(void);
-#pragma aux finish_fade_frame = "add esp,14h" "pop ebp" "pop edi" "pop esi" "pop edx" "pop ecx" "pop ebx" "ret" aborts modify exact [];
-extern void point_at_blue_channel(void);
-#pragma aux point_at_blue_channel = "lea ebp, [esi + 2]" modify exact [];
-extern void advance_blue_into_red_table(void);
-#pragma aux advance_blue_into_red_table = "add ebp, edx" modify exact [];
-extern void advance_blue_into_green_table(void);
-#pragma aux advance_blue_into_green_table = "add ebp, [esp + 0xc]" modify exact [ebx];
-extern void point_at_green_channel(void);
-#pragma aux point_at_green_channel = "lea ebp, [esi + 1]" modify exact [];
-extern void advance_green_into_blue_table(void);
-#pragma aux advance_green_into_blue_table = "add ebp, [esp + 8]" modify exact [];
-extern void read_red_channel_in_ebp(void);
-#pragma aux read_red_channel_in_ebp = "movzx ebp, byte ptr [esi + saved_palette]" modify exact [edx];
+extern void channel_boundary(void);
+#pragma aux channel_boundary = parm [] modify exact [eax ebx ecx edx esi edi];
 
-extern void add_original_channel(void);
-#pragma aux add_original_channel = "add eax,[esp+8]" modify exact [eax];
-extern void apply_blue_table_offset(void);
-#pragma aux apply_blue_table_offset = "add esi,[esp+8]" modify exact [ebx esi];
-void build_palette_fade_tables(long frame_slot);
-#pragma aux build_palette_fade_tables parm routine [] aborts modify exact [eax ebx ecx edx esi edi];
-void build_palette_fade_tables(long frame_slot)
+void build_palette_fade_tables(void);
+#pragma aux build_palette_fade_tables modify exact [eax];
+void build_palette_fade_tables(void)
 {
-    begin_fade_frame();
-    put_ecx(0);
-red_step:
-    put_edi(get_ecx() + 0x1);
-    put_ebx(0);
-red_color:
-    put_esi(get_ebx());
-    put_esi(get_esi() << 0x2);
-    put_esi(get_esi() - get_ebx());
-    put_eax(get_esi() + 0x1);
-    FRAME(long, 0x4) = get_eax();
-    put_eax(0);
-    put_al(saved_palette[get_esi()]);
-    FRAME(long, 0x8) = get_eax();
-    put_eax(0x40);
-    put_eax(get_eax() - FRAME(long, 0x8));
-    put_eax(get_eax() * get_edi());
-    put_eax(get_eax() / 8);
-    add_original_channel();
-    FRAME(unsigned char, 0x10) = get_al();
-    put_eax(get_ecx());
-    put_eax(get_eax() << 0x2);
-    put_eax(get_eax() - get_ecx());
-    point_at_blue_channel();
-    put_eax(get_eax() << 0x8);
-    put_esi(get_esi() + get_eax());
-    FRAME(long, 0x8) = get_eax();
-    put_al(FRAME(unsigned char, 0x10));
-    palette_red_fade[get_esi()] = get_al();
-    put_esi(FRAME(long, 0x4));
-    put_esi(saved_palette[get_esi()]);
-    put_edx(get_esi());
-    put_eax((-get_edx() * get_edi()) / 8);
-    put_eax(get_eax() + get_esi());
-    put_esi(FRAME(long, 0x4));
-    put_dl(get_al());
-    put_eax(FRAME(long, 0x8));
-    put_eax(get_eax() + get_esi());
-    put_esi(saved_palette[get_ebp()]);
-    palette_red_fade[get_eax()] = get_dl();
-    put_edx(get_esi());
-    put_eax((-get_edx() * get_edi()) / 8);
-    put_edx(FRAME(long, 0x8));
-    advance_blue_into_red_table();
-    put_eax(get_eax() + get_esi());
-    put_ebx(get_ebx() + 1);
-    palette_red_fade[get_ebp()] = get_al();
-    if (get_ebx() < 0x100)
-        goto red_color;
-    put_ecx(get_edi());
-    if (get_edi() < 0x4)
-        goto red_step;
-    put_ecx(get_ecx() ^ get_edi());
-green_step:
-    put_edi(get_ecx() + 0x1);
-    put_ebx(0);
-green_color:
-    put_esi(get_ebx());
-    put_esi(get_esi() << 0x2);
-    put_esi(get_esi() - get_ebx());
-    put_eax(get_esi() + 0x1);
-    FRAME(long, 0x4) = get_eax();
-    put_edx(FRAME(long, 0x4));
-    put_eax(0);
-    put_al(saved_palette[get_edx()]);
-    put_edx(0x40);
-    put_edx(get_edx() - get_eax());
-    put_edx(get_edx() * get_edi());
-    FRAME(long, 0x8) = get_eax();
-    put_eax(get_edx() / 8);
-    add_original_channel();
-    FRAME(unsigned char, 0x10) = get_al();
-    put_eax(get_ecx());
-    put_eax(get_eax() << 0x2);
-    put_eax(get_eax() - get_ecx());
-    put_eax(get_eax() << 0x8);
-    put_edx(FRAME(long, 0x4));
-    FRAME(long, 0xc) = get_eax();
-    put_eax(get_eax() + get_edx());
-    put_dl(FRAME(unsigned char, 0x10));
-    palette_green_fade[get_eax()] = get_dl();
-    put_eax(0);
-    put_al(saved_palette[get_esi()]);
-    put_edx(get_eax());
-    put_edx(-get_edx());
-    put_edx(get_edx() * get_edi());
-    FRAME(long, 0x8) = get_eax();
-    put_eax(get_edx() / 8);
-    put_edx(FRAME(long, 0x8));
-    point_at_blue_channel();
-    put_eax(get_eax() + get_edx());
-    put_esi(get_esi() + FRAME(long, 0xc));
-    palette_green_fade[get_esi()] = get_al();
-    put_esi(saved_palette[get_ebp()]);
-    put_edx(get_esi());
-    put_eax((-get_edx() * get_edi()) / 8);
-    put_eax(get_eax() + get_esi());
-    advance_blue_into_green_table();
-    put_ebx(get_ebx() + 1);
-    palette_green_fade[get_ebp()] = get_al();
-    if (get_ebx() < 0x100)
-        goto green_color;
-    put_ecx(get_edi());
-    if (get_edi() < 0x4)
-        goto green_step;
-    put_ecx(get_ecx() ^ get_edi());
-blue_step:
-    put_edi(get_ecx() + 0x1);
-    put_ebx(0);
-blue_color:
-    put_esi(get_ebx());
-    put_esi(get_esi() << 0x2);
-    put_esi(get_esi() - get_ebx());
-    point_at_green_channel();
-    put_eax(get_esi() + 0x2);
-    FRAME(long, 0) = get_eax();
-    put_edx(FRAME(long, 0));
-    put_eax(0);
-    put_al(saved_palette[get_edx()]);
-    put_edx(0x40);
-    put_edx(get_edx() - get_eax());
-    put_edx(get_edx() * get_edi());
-    FRAME(long, 0x8) = get_eax();
-    put_eax(get_edx() / 8);
-    add_original_channel();
-    FRAME(unsigned char, 0x10) = get_al();
-    put_eax(get_ecx());
-    put_eax(get_eax() << 0x2);
-    put_eax(get_eax() - get_ecx());
-    put_eax(get_eax() << 0x8);
-    put_edx(FRAME(long, 0));
-    FRAME(long, 0x8) = get_eax();
-    put_eax(get_eax() + get_edx());
-    put_dl(FRAME(unsigned char, 0x10));
-    palette_blue_fade[get_eax()] = get_dl();
-    put_eax(0);
-    put_al(saved_palette[get_ebp()]);
-    put_edx(get_eax());
-    put_edx(-get_edx());
-    put_edx(get_edx() * get_edi());
-    FRAME(long, 0xc) = get_eax();
-    put_eax(get_edx() / 8);
-    put_eax(get_eax() + FRAME(long, 0xc));
-    advance_green_into_blue_table();
-    palette_blue_fade[get_ebp()] = get_al();
-    read_red_channel_in_ebp();
-    put_edx(get_ebp());
-    put_eax((-get_edx() * get_edi()) / 8);
-    put_eax(get_eax() + get_ebp());
-    apply_blue_table_offset();
-    put_ebx(get_ebx() + 1);
-    palette_blue_fade[get_esi()] = get_al();
-    if (get_ebx() < 0x100)
-        goto blue_color;
-    put_ecx(get_edi());
-    if (get_edi() < 0x4)
-        goto blue_step;
-    finish_fade_frame();
+    volatile FadeWork work;
+    long channel;
+
+    /* Red, then green and blue. */
+    set_level(0);
+    do {
+        set_weight(level() + 1);
+        set_color(0);
+        do {
+            put_esi(color_index());
+            put_esi(get_esi() << 2);
+            put_esi(get_esi() - color_index());
+            put_eax(get_esi() + 1);
+            work.green = get_eax();
+            put_eax(0);
+            put_al(saved_palette[get_esi()]);
+            work.primary.sample = get_eax();
+            put_eax(64);
+            put_eax(get_eax() - work.primary.sample);
+            put_eax(get_eax() * weight() / 8);
+            put_eax(get_eax() + work.primary.sample);
+            channel_boundary();
+            work.mixed = get_al();
+            put_eax(3 * level());
+            channel = get_esi() + 2;
+            channel_boundary();
+            put_eax(get_eax() * 256);
+            put_esi(get_esi() + get_eax());
+            work.primary.row = get_eax();
+            put_al(work.mixed);
+            palette_red_fade[get_esi()] = get_al();
+
+            put_esi(work.green);
+            put_esi(saved_palette[get_esi()]);
+            put_edx(get_esi());
+            put_eax((-get_edx() * weight()) / 8);
+            put_eax(get_eax() + get_esi());
+            put_esi(work.green);
+            put_dl(get_al());
+            put_eax(work.primary.row);
+            put_eax(get_eax() + get_esi());
+            put_esi(saved_palette[channel]);
+            palette_red_fade[get_eax()] = get_dl();
+
+            put_edx(get_esi());
+            put_eax((-get_edx() * weight()) / 8);
+            put_edx(work.primary.row);
+            channel += get_edx();
+            channel_boundary();
+            put_eax(get_eax() + get_esi());
+            set_color(color_index() + 1);
+            palette_red_fade[channel] = get_al();
+        } while (color_index() < 256);
+        set_level(weight());
+    } while (weight() < 4);
+
+    /* Green, then red and blue. */
+    set_level(0);
+    do {
+        set_weight(level() + 1);
+        set_color(0);
+        do {
+            put_esi(color_index());
+            put_esi(get_esi() << 2);
+            put_esi(get_esi() - color_index());
+            put_eax(get_esi() + 1);
+            work.green = get_eax();
+            put_edx(work.green);
+            put_eax(0);
+            put_al(saved_palette[get_edx()]);
+            put_edx(64);
+            put_edx(get_edx() - get_eax());
+            put_edx(get_edx() * weight());
+            work.primary.sample = get_eax();
+            put_eax(get_edx() / 8);
+            put_eax(get_eax() + work.primary.sample);
+            channel_boundary();
+            work.mixed = get_al();
+            put_eax(768 * level());
+            put_edx(work.green);
+            work.secondary.row = get_eax();
+            put_eax(get_eax() + get_edx());
+            put_dl(work.mixed);
+            palette_green_fade[get_eax()] = get_dl();
+
+            put_eax(0);
+            put_al(saved_palette[get_esi()]);
+            put_edx(get_eax());
+            put_edx(-get_edx() * weight());
+            work.primary.sample = get_eax();
+            put_eax(get_edx() / 8);
+            put_edx(work.primary.sample);
+            channel = get_esi() + 2;
+            channel_boundary();
+            put_eax(get_eax() + get_edx());
+            put_esi(get_esi() + work.secondary.row);
+            channel_boundary();
+            palette_green_fade[get_esi()] = get_al();
+
+            put_esi(saved_palette[channel]);
+            put_edx(get_esi());
+            put_eax((-get_edx() * weight()) / 8);
+            put_eax(get_eax() + get_esi());
+            channel += work.secondary.row;
+            channel_boundary();
+            set_color(color_index() + 1);
+            palette_green_fade[channel] = get_al();
+        } while (color_index() < 256);
+        set_level(weight());
+    } while (weight() < 4);
+
+    /* Blue, then green and red. */
+    set_level(0);
+    do {
+        set_weight(level() + 1);
+        set_color(0);
+        do {
+            put_esi(color_index());
+            put_esi(get_esi() << 2);
+            put_esi(get_esi() - color_index());
+            channel = get_esi() + 1;
+            put_eax(get_esi() + 2);
+            work.blue = get_eax();
+            put_edx(work.blue);
+            put_eax(0);
+            put_al(saved_palette[get_edx()]);
+            put_edx(64);
+            put_edx(get_edx() - get_eax());
+            put_edx(get_edx() * weight());
+            work.primary.sample = get_eax();
+            put_eax(get_edx() / 8);
+            put_eax(get_eax() + work.primary.sample);
+            channel_boundary();
+            work.mixed = get_al();
+            put_eax(768 * level());
+            put_edx(work.blue);
+            work.primary.row = get_eax();
+            put_eax(get_eax() + get_edx());
+            put_dl(work.mixed);
+            palette_blue_fade[get_eax()] = get_dl();
+
+            put_eax(0);
+            put_al(saved_palette[channel]);
+            put_edx(get_eax());
+            put_edx(-get_edx() * weight());
+            work.secondary.sample = get_eax();
+            put_eax(get_edx() / 8);
+            put_eax(get_eax() + work.secondary.sample);
+            channel_boundary();
+            channel += work.primary.row;
+            palette_blue_fade[channel] = get_al();
+
+            channel = saved_palette[get_esi()];
+            put_edx(channel);
+            put_eax((-get_edx() * weight()) / 8);
+            put_eax(get_eax() + channel);
+            put_esi(get_esi() + work.primary.row);
+            channel_boundary();
+            set_color(color_index() + 1);
+            palette_blue_fade[get_esi()] = get_al();
+        } while (color_index() < 256);
+        set_level(weight());
+    } while (weight() < 4);
 }
