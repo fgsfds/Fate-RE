@@ -4,10 +4,11 @@ The root stub models isqrt(abs(signed32(input))). Historical lookup rounding
 and real geometry/movement are covered by their own contracts.
 """
 import argparse
+from dataclasses import replace
 from math import isqrt
 from pathlib import Path
 from struct import pack, unpack
-from differential import Machine, Contract, Region
+from differential import Machine, Contract, Region, first_difference
 from le_fixups import read_le_fixups, pointer_range
 
 ENTRY, SIZE, DS, DATA_SIZE = 0x19c7d, 834, 0x80000, 0x360000
@@ -121,8 +122,8 @@ def expected_behavior(case):
     return target, cache, traces
 
 
-def exercise(body, case):
-    m = Machine(CONTRACT, body, [Region('DS', DS, DATA_SIZE)])
+def exercise(body, case, entry=ENTRY):
+    m = Machine(replace(CONTRACT, entry=entry), body, [Region('DS', DS, DATA_SIZE)])
     m.write(DS, INITIAL)
     def put(address, fmt, value):
         m.write(address, pack('<' + fmt, value & ((1 << (8 * {'B':1, 'H':2, 'I':4}[fmt])) - 1)))
@@ -206,14 +207,96 @@ def linked_body(executable):
         body[site:site+4] = pack('<I', target)
     return bytes(body)
 
+def check_objects(executable, build):
+    """Reassemble the placed routine and run every complete, uncut C pass."""
+    from capstone import Cs, CS_ARCH_X86, CS_MODE_32
+    from sprite_path_layout import PUBLICS
+    from verify_c_leaf import (DATA_OFFSETS, FUNCTION_ADDRESSES, LEAVES, LEAF_CODE_SLICES,
+                               bind_leaf_details, parsed_leaf_object, verify_leaf_relocations)
+    from verify_c_suite import OBJECT_NAMES
+
+    original = linked_body(executable)
+    moved = ENTRY + 0x18000
+    values = {name: DS + offset for name, offset in DATA_OFFSETS.items()}
+    pointers = read_le_fixups(executable)['pointers']
+    blobs = {unit: (build / (unit + '.obj')).read_bytes() for unit in (*PUBLICS, 'ptidx')}
+    decoder = Cs(CS_ARCH_X86, CS_MODE_32)
+
+    def boundaries(code):
+        decoded = list(decoder.disasm_lite(code, 0))
+        assert sum(size for _, size, _, _ in decoded) == len(code)
+        return {pc for pc, _, _, _ in decoded} | {len(code)}
+
+    limits = boundaries(original)
+    edges, used, full = {}, {}, {}
+    for name, (symbol, size, _) in PUBLICS.items():
+        blob = blobs[name]
+        whole, data = bind_leaf_details(blob, symbol, values, address=moved,
+                                        functions=FUNCTION_ADDRESSES)
+        fixes = parsed_leaf_object(blob)[4]
+        assert len(whole) == size and len(data) == 13 and len(fixes) == 28
+        assert sum(f.relative for f in fixes) == 15
+        assert whole[:6] == original[:6] and whole[-9:] == original[-9:]
+        full[name] = whole
+        edges[name] = boundaries(whole)
+        used[name] = set()
+
+    placed = bytearray()
+    shifted = bytearray()
+    count = 0
+    for symbol, (raw, size) in sorted(LEAVES.items(), key=lambda item: item[1][0]):
+        start = raw - 0x25600 - ENTRY
+        if not 0 <= start < SIZE:
+            continue
+        unit = OBJECT_NAMES[symbol]
+        assert start == len(placed) and start in limits and start + size in limits
+        if unit in PUBLICS:
+            public, lo, hi, total = LEAF_CODE_SLICES[symbol]
+            assert (public, total) == PUBLICS[unit][:2] and hi - lo == size
+            assert lo in edges[unit] and hi in edges[unit]
+            assert used[unit].isdisjoint(range(lo, hi)), 'repeated compiler bytes'
+            used[unit].update(range(lo, hi))
+        blob = blobs[unit]
+
+        def bind(base, offsets):
+            return bind_leaf_details(blob, symbol, offsets, address=base + start,
+                                     functions=FUNCTION_ADDRESSES)
+
+        raw_code, refs = bind(ENTRY, DATA_OFFSETS)
+        assert raw_code == executable[raw:raw + size]
+        verify_leaf_relocations(raw_code, refs, pointers, ENTRY + start)
+        linked, loaded_refs = bind(ENTRY, values)
+        relocated, other_refs = bind(moved, values)
+        assert loaded_refs == other_refs
+        count += len(refs)
+        placed.extend(linked)
+        shifted.extend(relocated)
+
+    assert bytes(placed) == original and count == 13
+    assert len(shifted) == SIZE
+    assert {unit: len(sites) for unit, sites in used.items()} == {
+        'pathtarg': 680, 'ptrace': 90, 'preload': 8, 'pcache': 42}
+    # The four indexed conversions in ptidx provide the other 14 bytes.
+    return moved, {'placed': bytes(shifted), **full}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--exe', type=Path, required=True)
+    parser.add_argument('--build', type=Path, help='Check the assembled and whole C routines as well')
     args = parser.parse_args()
-    body = linked_body(args.exe.read_bytes())
+    executable = args.exe.read_bytes()
+    body = linked_body(executable)
+    moved, objects = check_objects(executable, args.build) if args.build else (None, {})
     all_cases = cases()
     for case in all_cases:
-        check_oracle(case, exercise(body, case))
+        expected = exercise(body, case)
+        check_oracle(case, expected)
+        for label, code in objects.items():
+            actual = exercise(code, case, moved)
+            check_oracle(case, actual)
+            difference = first_difference(expected, actual)
+            assert difference is None, (label, case['name'], difference)
     named = {case['name']: case for case in all_cases}
     for address, before, after, name in (
         (0x19f7a, 0x60, 0x5f, 'cache_distance_2400'),
@@ -228,7 +311,7 @@ def main():
         except AssertionError:
             continue
         raise AssertionError(f'mutation survived at {address:#x}')
-    print(f'PASS: {len(all_cases)} waypoint-target cases and three mutation controls')
+    print(f'PASS: {len(all_cases)} waypoint-target cases, {len(objects)} moved bodies and three mutation controls')
 
 if __name__ == '__main__':
     main()

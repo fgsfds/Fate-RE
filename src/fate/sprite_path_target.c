@@ -1,7 +1,9 @@
-/* Compiler context for select_sprite_path_target slices, loaded 0x19c7d.
- * Watcom 10.5 32-bit C: int/long/pointer 32 bits, short 16 bits.
- * The registry links verified slices from this context into the original routine.
- * No instructions are supplied by this source.
+/* Select a visible waypoint or reuse a cached position, loaded at 0x19c7d.
+ * Watcom 10.5 uses 32-bit coordinates, 16-bit sectors and a 32-byte frame.
+ * Each pass compiles the complete algorithm. The default pass keeps the
+ * earlier placements. The trace passes expose two argument schedules.
+ * The cache pass uses short waypoint indices and fewer register constraints.
+ * See tools/sprite_path_layout.py for the exact contributions.
  *
  * Binding aliases (ASM equ -> loaded address):
  * integer_square_root_  0x4ca38 -> 0x4ca38 (relative CODE call)
@@ -73,19 +75,70 @@ extern const PathPoint *path_point_edx(const PathPoint *);
 #pragma aux path_point_edx = "" parm nomemory [edx] value [edx] modify exact [];
 extern const unsigned char *path_hops_ebx(const unsigned char *);
 #pragma aux path_hops_ebx = "" parm nomemory [ebx] value [ebx] modify exact [];
+
+#if defined(PATH_CACHE)
+/* Leave the two distance searches to the allocator in the cache pass. */
+#define path_eax(v) (v)
+#define path_edx(v) (v)
+#define path_esi(v) (v)
+#define path_ebx(v) (v)
+#define path_target_y_ecx(v) (v)
+#define path_target_x_esi(v) (v)
+#define path_point_edx(v) (v)
+#define path_hops_ebx(v) (v)
+#define select_sprite_path_target cache_sprite_target
+#elif defined(PATH_TRACE)
+/* These constraints keep the point index and sector address in separate
+ * registers. No helper below supplies an instruction. */
+extern long path_edi(long);
+#pragma aux path_edi = "" parm nomemory [edi] value [edi] modify exact [];
+extern PathPoint *path_cache_edx(PathPoint *);
+#pragma aux path_cache_edx = "" parm nomemory [edx] value [edx] modify exact [];
+extern const short *path_sectors_ecx(const short *);
+#pragma aux path_sectors_ecx = "" parm nomemory [ecx] value [ecx] modify exact [];
+extern const short *path_sector_edi(const short *);
+#pragma aux path_sector_edi = "" parm nomemory [edi] value [edi] modify exact [];
+extern short path_sector_di(short);
+#pragma aux path_sector_di = "" parm nomemory [di] value [di] modify exact [];
+#if PATH_TRACE == 2
+#define select_sprite_path_target reload_trace_sector
+#else
+#define select_sprite_path_target trace_sprite_target
+#endif
+#endif
+
 typedef struct PathFrame {
+#ifdef PATH_CACHE
+    long target_y, target_x;
+    long origin_y, origin_x;
+    int sprite;
+    short destination_index, sprite_waypoint;
+#else
     volatile long target_y, target_x;
     long origin_y, origin_x;
     int sprite, destination_index, sprite_waypoint;
+#endif
 } PathFrame;
+
 void select_sprite_path_target(int sprite_raw, long target_x, long target_y,
                               short target_sector_raw, volatile int destination_waypoint,
                               const PathPoint *points, const short *point_sectors,
                               const unsigned char *next_hops, short route_width,
                               long floor_offset, long ceiling_offset,
                               unsigned char move_scale, PathPoint *cached_target);
+#if defined(PATH_CACHE)
+#pragma aux cache_sprite_target parm routine [eax] [edx] [ebx] [ecx] \
+    modify exact [eax ebx ecx edx];
+#elif PATH_TRACE == 2
+#pragma aux reload_trace_sector parm routine [eax] [edx] [ebx] [ecx] \
+    modify exact [eax ebx ecx edx];
+#elif PATH_TRACE == 1
+#pragma aux trace_sprite_target parm routine [eax] [edx] [ebx] [ecx] \
+    modify exact [eax ebx ecx edx];
+#else
 #pragma aux select_sprite_path_target parm routine [eax] [edx] [ebx] [ecx] \
     modify exact [eax ebx ecx edx];
+#endif
 
 void select_sprite_path_target(int sprite_raw, long target_x, long target_y,
                               short target_sector_raw, volatile int destination_waypoint,
@@ -101,7 +154,11 @@ void select_sprite_path_target(int sprite_raw, long target_x, long target_y,
     int route_column;
     const unsigned char *hops;
     PathFrame frame;
+#if PATH_TRACE == 2
+    volatile short origin_sector;
+#else
     short origin_sector;
+#endif
     short ceiling_visible, floor_visible;
     int visible;
     long radius, best_distance, distance, dx, dy;
@@ -110,7 +167,13 @@ void select_sprite_path_target(int sprite_raw, long target_x, long target_y,
     unsigned index;
     short selected_waypoint;
     int scan;
+#ifdef PATH_TRACE
+    int selected_sector;
+    long selected, displacement, selected_x, selected_y;
+    const short *sectors, *sector_addr;
+#else
     short selected_sector;
+#endif
 
     frame.sprite = sprite_raw;
     frame.target_x = target_x;
@@ -147,8 +210,13 @@ void select_sprite_path_target(int sprite_raw, long target_x, long target_y,
         floor_destination_sector = path_edx(target_sector_raw);
         floor_visible = cansee(frame.origin_x, frame.origin_y,
             PATH_ADD(PATH_FLOOR(origin_sector), floor_offset),
+#ifdef PATH_TRACE
+            (int)origin_sector, frame.target_x, path_edi(frame.target_y),
+            path_eax(PATH_ADD(PATH_FLOOR(floor_destination_sector), floor_trace_offset)),
+#else
             (int)origin_sector, frame.target_x, frame.target_y,
             PATH_ADD(PATH_FLOOR(floor_destination_sector), floor_trace_offset),
+#endif
             floor_destination_sector);
     } else {
         floor_visible = 1;
@@ -233,13 +301,34 @@ check_sprite_search_result:
     hops = path_hops_ebx(next_hops);
     route_column = path_edx((short)frame.destination_index);
     selected_waypoint = (short)((int)(hops + route_row)[route_column] - 1);
+#ifdef PATH_TRACE
+    selected = path_eax(selected_waypoint);
+    sectors = path_sectors_ecx(point_sectors);
+    displacement = path_edi(selected * 2);
+    selected_x = path_edx(points[selected].x);
+    sector_addr = path_sector_edi((const short *)((const char *)sectors + displacement));
+    frame.target_x = selected_x;
+    selected_y = points[selected].y;
+    selected_sector = path_edx(path_sector_di(*sector_addr));
+    frame.target_y = selected_y;
+    floor_trace_offset = path_edi(floor_offset);
+    if ((int)(short)cansee(frame.origin_x, frame.origin_y,
+               PATH_ADD(PATH_FLOOR(origin_sector), floor_trace_offset),
+               (int)origin_sector, path_edx(frame.target_x), frame.target_y,
+               PATH_ADD(PATH_FLOOR(selected_sector), floor_trace_offset),
+#else
     frame.target_x = points[selected_waypoint].x;
     frame.target_y = points[selected_waypoint].y;
     selected_sector = point_sectors[selected_waypoint];
+#ifdef PATH_CACHE
+    if ((int)(short)cansee(frame.origin_x, frame.origin_y,
+#else
     if ((short)cansee(frame.origin_x, frame.origin_y,
+#endif
                PATH_ADD(PATH_FLOOR(origin_sector), floor_offset),
                (int)origin_sector, frame.target_x, frame.target_y,
                PATH_ADD(PATH_FLOOR(selected_sector), floor_offset),
+#endif
                (int)selected_sector) != 1)
         selected_waypoint = (short)frame.sprite_waypoint;
 
@@ -248,17 +337,33 @@ check_sprite_search_result:
     frame.target_y = points[selected_waypoint].y;
 
 check_cache_distance:
+#ifdef PATH_TRACE
+    dx = path_edx(frame.origin_x);
+    cache_x = frame.target_x;
+    dx = PATH_SUB(dx, cache_x);
+    dy = path_ebx(frame.origin_y);
+    dy = PATH_SUB(dy, path_eax(frame.target_y));
+#else
     cache_x = frame.target_x;
     dx = PATH_SUB(frame.origin_x, cache_x);
     dy = PATH_SUB(frame.origin_y, frame.target_y);
+#endif
     distance = integer_square_root(PATH_SQUARED_DISTANCE(dx, dy));
     if (distance > 2400 || distance < 128) {
         cached_target->x = -1;
     } else {
+#ifdef PATH_TRACE
+        cached_target = path_cache_edx(cached_target);
+#endif
         cached_target->x = cache_x;
         cached_target->y = frame.target_y;
     }
 move_sprite:
+#ifdef PATH_TRACE
+    sprite_raw = path_eax((short)frame.sprite);
+    move_sprite_toward_target(sprite_raw,
+#else
     move_sprite_toward_target((int)(short)frame.sprite,
+#endif
                              frame.target_x, frame.target_y, (unsigned int)move_scale);
 }

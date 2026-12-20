@@ -645,16 +645,16 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 357,087 | 86.120% |
+| Compiler-generated instructions | 357,253 | 86.160% |
 | Compiler tables and alignment | 2,693 | 0.649% |
 | Inline assembly in C objects | 21,681 | 5.229% |
-| Standalone assembly, tables and alignment | 32,652 | 7.875% |
+| Standalone assembly, tables and alignment | 32,486 | 7.835% |
 | Unattributed code | 526 | 0.127% |
-| **Known assembly including inline assembly** | 54,333 | 13.104% |
+| **Known assembly including inline assembly** | 54,167 | 13.064% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. If all unattributed bytes are assembly, the upper bound is
-13.231% of CODE.
+13.191% of CODE.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.
 
 Historical libraries supply the following subset of standalone
@@ -980,6 +980,30 @@ inline assembly. The [viewport](../tools/check_clearview.py) and
 as regression inputs. Each test compares 13 cases against the executable,
 the split C and two placements of the new function. The earlier VGA marker
 now follows the correct short jump without changing its ordinary object.
+
+### Sprite waypoint selection
+
+All 834 bytes of [waypoint selection](../src/fate/sprite_path_target.c)
+come from Watcom C without inline assembly. The earlier 668 bytes stay in
+place. The [31 new runs](../tools/sprite_path_layout.py) provide the other
+166 bytes, including the three remaining DATA operands. The executable
+has 13 loader pointers and 15 external transfers in this function.
+
+| Compiler input | Earlier C | Added C | Purpose |
+| --- | ---: | ---: | --- |
+| `pathtarg` | 654 | 26 | Search loops and independent loads |
+| `ptidx` | 14 | 0 | Waypoint and sector conversions |
+| `ptrace` | 0 | 90 | Visibility branches and route lookup |
+| `preload` | 0 | 8 | X arguments read after three pushes |
+| `pcache` | 0 | 42 | Cache distance and final movement arguments |
+
+The four complete compilations share a 32-byte frame and a 36-byte
+argument cleanup. The cache pass uses two short waypoint indices.
+The [fixture](../tools/check_sprite_path_target.py) verifies the original
+placement and runs the relocated function and all four uncut compilations
+against 44 cases and the original executable. It compares calls, data
+and register preservation, and checks three deliberate mutations.
+Reconstructing the original compilation as one object remains open.
 
 ### Earlier component snapshot
 

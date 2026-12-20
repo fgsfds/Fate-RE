@@ -1858,42 +1858,6 @@ SAVE_PREVIEW_PARTS = (
 )
 SAVE_PREVIEW_POINTERS = {236047: 2636952, 236081: 539898, 236089: 929580, 236098: 2637997, 236108: 707244, 236114: 2637997, 236121: 896412, 236127: 1011900, 236142: 707244, 236149: 539898, 236158: 896348, 236165: 707308, 236171: 1011900, 236190: 707308, 236197: 539898, 236206: 896284, 236213: 707180, 236219: 1011900, 236234: 707180, 236241: 539898, 236250: 929676, 236257: 707116, 236263: 1011900, 236278: 707116, 236287: 539898, 236297: 896540, 236304: 707372, 236312: 1011900, 236327: 539898, 236335: 929932, 236343: 657916, 236361: 1011900, 236380: 657916, 236389: 539898, 236397: 896252, 236430: 535524, 236440: 1040106, 236448: 1040104, 236455: 539898, 236470: 896143, 236482: 896140, 236492: 896142, 236499: 896141, 236509: 896252, 236528: 3130300, 236535: 535524, 236547: 539898, 236555: 929580, 236564: 2637997, 236580: 2047936, 236594: 2047936}
 
-PATH_TARGET_PARTS = (
-    ('path_target_asm_19c92', 105618, 6),
-    ('path_target_asm_19cc9', 105673, 9),
-    ('path_target_asm_19cd9', 105689, 6),
-    ('path_target_asm_19ce3', 105699, 6),
-    ('path_target_asm_19d07', 105735, 4),
-    ('path_target_asm_19d0e', 105742, 11),
-    ('path_target_asm_19d33', 105779, 2),
-    ('path_target_asm_19d3f', 105791, 7),
-    ('path_target_asm_19d47', 105799, 2),
-    ('path_target_asm_19d4a', 105802, 9),
-    ('path_target_asm_19d60', 105824, 4),
-    ('path_target_asm_19d6f', 105839, 6),
-    ('path_target_asm_19d8c', 105868, 6),
-    ('path_target_c_waypoint_index_19ed5', 106197, 3),
-    ('path_target_asm_19ed8', 106200, 4),
-    ('path_target_c_waypoint_scale_19edc', 106204, 3),
-    ('path_target_asm_19edf', 106207, 17),
-    ('path_target_c_waypoint_sector_19ef0', 106224, 3),
-    ('path_target_asm_19ef6', 106230, 2),
-    ('path_target_asm_19efd', 106237, 4),
-    ('path_target_asm_19f08', 106248, 3),
-    ('path_target_c_origin_sector_19f10', 106256, 5),
-    ('path_target_asm_19f1b', 106267, 4),
-    ('path_target_asm_19f21', 106273, 1),
-    ('path_target_asm_19f26', 106278, 7),
-    ('path_target_asm_19f31', 106289, 2),
-    ('path_target_asm_19f38', 106296, 4),
-    ('path_target_asm_19f5b', 106331, 6),
-    ('path_target_asm_19f64', 106340, 14),
-    ('path_target_asm_19f91', 106385, 2),
-    ('path_target_asm_19f97', 106391, 5),
-    ('path_target_asm_19fa4', 106404, 13),
-)
-PATH_TARGET_POINTERS = {105630: 2637984, 105640: 2637988, 105647: 2638008, 105713: 3130276, 105745: 3130276, 105794: 3130280, 105831: 3130280, 105974: 525016, 106000: 525049, 106125: 525093, 106151: 525127, 106244: 3130280, 106281: 3130280}
-
 PATH_MOVEMENT_PARTS = (
     ('path_movement_asm_19809', 104457, 1),
     ('path_movement_asm_1980b', 104459, 1),
@@ -2551,9 +2515,6 @@ ROUTINES = [
     *((name, 'fate/sprite_path_motion.asm', 'sprite_path_motion.bin', address, size,
        {site-address: target for site,target in PATH_MOVEMENT_POINTERS.items() if address <= site < address+size})
       for name,address,size in PATH_MOVEMENT_PARTS),
-    *((name, 'fate/sprite_path_target.asm', 'sprite_path_target.bin', address, size,
-       {site-address: target for site,target in PATH_TARGET_POINTERS.items() if address <= site < address+size})
-      for name,address,size in PATH_TARGET_PARTS),
     ('encounter_spawn_prefix', 'fate/level_encounter.asm', 'level_encounter.bin', 0x1df5b, 597,
      {3: 0x92814, 19: 0x92814, 47: 0xf7124, 58: 0x2840c8, 76: 0x2840a0,
       106: 0x2840a4, 143: 0x92814, 175: 0xfdec0, 199: 0x2fc3c2, 213: 0x2fc3c2,
@@ -3434,7 +3395,7 @@ GROUP_SLICES = {
                 'thline_': (0, 290), 'thlineskipmodify_': (80, 290)}
 
 # The renderers pack their NASM sections in part order.
-for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS, DRAWALLS_PARTS, GETZRANGE_PARTS, CLIPMOVE_PARTS, GETCLIPLINES_PARTS, NEARTAG_PARTS, FILLPOLYGON_PARTS, DRAW_2D_MAP_PARTS, DRAWROOMS_PARTS, SCANSECTOR_PARTS, GROUSCAN_PARTS, INVENTORY_PANEL_PARTS, SAVE_PREVIEW_PARTS, PATH_TARGET_PARTS, PATH_MOVEMENT_PARTS):
+for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS, DRAWALLS_PARTS, GETZRANGE_PARTS, CLIPMOVE_PARTS, GETCLIPLINES_PARTS, NEARTAG_PARTS, FILLPOLYGON_PARTS, DRAW_2D_MAP_PARTS, DRAWROOMS_PARTS, SCANSECTOR_PARTS, GROUSCAN_PARTS, INVENTORY_PANEL_PARTS, SAVE_PREVIEW_PARTS, PATH_MOVEMENT_PARTS):
     _group_size = sum(size for _, _, size in _parts)
     _group_offset = 0
     for _name, _, _size in _parts:
@@ -3551,8 +3512,6 @@ DATA_POINTER_SITES = {
                                          1380, 1386, 1414, 1420, 1448, 1454, 1482, 1488, 1532),
     **{name: tuple(site-address for site in PATH_MOVEMENT_POINTERS if address <= site < address+size)
        for name,address,size in PATH_MOVEMENT_PARTS},
-    **{name: tuple(site-address for site in PATH_TARGET_POINTERS if address <= site < address+size)
-       for name,address,size in PATH_TARGET_PARTS},
     'configure_text_rows_in_text_mode': (12, 53, 89, 203, 215, 315),
     'configure_text_rows_in_graphics_mode': (10, 87, 147, 191, 226),
     'configure_other_text_font_prefix': (),
