@@ -109,8 +109,10 @@ class StageRunner:
             print(f'{name}: PASS ({seconds:.2f}s)', flush=True)
 
     def python(self, name, *arguments):
-        # The complete unit suite can exceed the ordinary limit on a busy host.
-        self.call(name, [sys.executable, *arguments], timeout=600 if name == 'unit-tests' else 180)
+        # A clean compile runs several serial compiler batches. Each DOSBox
+        # process still has its own 180 second timeout in restoration_build.
+        timeout = 600 if name in ('unit-tests', 'compile') else 180
+        self.call(name, [sys.executable, *arguments], timeout=timeout)
 
 
 # This fixture's bounded emulation can hit its wall timeout under CPU contention.

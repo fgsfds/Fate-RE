@@ -439,13 +439,15 @@ class DependencyPathNormalization(unittest.TestCase):
 
 
 class StageLogging(unittest.TestCase):
-    def test_unit_suite_has_extended_wall_timeout(self):
+    def test_unit_suite_and_whole_compile_have_extended_wall_timeouts(self):
         with TemporaryDirectory() as temporary:
             runner = StageRunner(Path(temporary), {})
             with patch.object(runner, 'call') as call:
                 runner.python('unit-tests', '-m', 'unittest')
                 runner.python('compile', 'build.py')
-            self.assertEqual([c.kwargs['timeout'] for c in call.call_args_list], [600, 180])
+                runner.python('assemble', 'build_assembly.py')
+                runner.python('link', 'link.py')
+            self.assertEqual([c.kwargs['timeout'] for c in call.call_args_list], [600, 600, 180, 180])
 
     def test_failure_saves_full_log_but_bounds_diagnostics(self):
         with TemporaryDirectory() as temporary:
