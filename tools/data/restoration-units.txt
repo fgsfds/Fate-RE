@@ -422,10 +422,7 @@ engine/copytilepiece tilecopy
 engine/preparemirror prepmir
 engine/load_art_files loadart
 engine/completemirror cmpmir
-engine/wallmost wallmost
-engine/wallmost_setup wallset
-engine/wallmost_clip wallclip
-engine/owallmost owallmst
+engine/wall_projection wallproj
 engine/plane_scan planes
 engine/grouscan_geometry grougeom
 engine/grouscan_entry grouentr

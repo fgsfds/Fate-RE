@@ -111,8 +111,30 @@ python experiments/probe_plane_controls.py work/reference.exe
 
 This rebuilds the retained `ceilscan_entry.c`, `ceilscan_tail.c`,
 `florscan_entry.c` and `florscan_tail.c` from `src/engine` in an isolated
-directory and checks all 36 original sections. These objects never enter
-the current link.
+directory and checks all 36 sections. It also checks the 29 sections from
+the four earlier wall projections below. None enters the current link.
+
+### Wall projection
+
+[The two functions](../src/engine/wall_projection.c) use the short sector
+layout and the clipping calculation in the pinned `ENGINE.C` lines
+11213–11462. Fate uses the older unscaled screen-edge rays. Historical
+`ENGINE.OBJ` places `owallmost` at CODE offset `0x1ab46` and `wallmost` at
+`0x1b01a`. Both bodies agree with the image after binding 45 and 107 DATA
+references and the shared flat call. Bind the left and right depths by
+their scan order. The retained split controls label them in reverse.
+
+The height coefficient depends on default integer promotion. Giving
+`divscale15` a long prototype changes the signed load and the stack layout.
+Promoting the masked 16-bit slope flag explicitly also keeps Watcom 10.5
+on the same path as 10.0a. The 56 measured expansions occupy 958 bytes.
+The helper ledger covers 48. Eight four-byte `scale` products and divisions
+fall below its six-byte identification threshold. Both functions retain
+four of these calls, including the final two endpoint divisions.
+
+The control probe above also rebuilds `owallmost.c`, `wallmost.c`,
+`wallmost_setup.c` and `wallmost_clip.c`. It verifies the full span and
+152 LE pointers independently of the new object.
 
 ## Whole-unit controls
 

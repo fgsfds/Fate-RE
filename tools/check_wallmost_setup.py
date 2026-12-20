@@ -11,16 +11,12 @@ from unicorn.x86_const import (
 )
 
 from check_owallmost import divide
-from check_start_hook import DS, image
-from le_fixups import read_le_fixups
-from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES, bind_leaf_details, verify_leaf_relocations
+from check_start_hook import DS
+from plane_scan_fixture import wall_images
+from verify_c_leaf import DATA_OFFSETS
 
 ENTRY, SIZE = 0x5EAAA, 817
 FILL, CHECK = 0x5EDDB, 0x5EE1D
-SPANS = (
-    ('wallmost_left_height_', ENTRY, 238), ('wallmost_right_ray_', 0x5EB98, 167),
-    ('wallmost_right_height_', 0x5EC3F, 133), ('wallmost_clip_flags_', 0x5ECC4, 279),
-)
 FRAME, STACK, STOP = 0x350000, 0x3F0000, 0x3FF000
 SCAN, SECTOR_NUMBER, FIRST_WALL = 3, 5, 18
 CAMERA_X, CAMERA_Y, CAMERA_Z = 490, 820, 600
@@ -148,23 +144,9 @@ def run_case(code, case):
 
 
 def check(exe, obj):
-    original = image(exe)
-    restored = bytearray()
-    relocations = 0
-    pointers = read_le_fixups(exe)['pointers']
-    loaded = {name: offset + DS for name, offset in DATA_OFFSETS.items()}
-    for symbol, entry, length in SPANS:
-        raw = entry + 0x25600
-        code, references = bind_leaf_details(obj, symbol, DATA_OFFSETS, address=entry,
-                                             functions=FUNCTION_ADDRESSES)
-        assert len(code) == length and code == exe[raw:raw + length], f'{symbol}: machine code mismatch'
-        verify_leaf_relocations(code, references, pointers, entry)
-        relocations += len(references)
-        code, _ = bind_leaf_details(obj, symbol, loaded, address=entry, functions=FUNCTION_ADDRESSES)
-        restored.extend(code)
-    assert len(restored) == SIZE
-
-    for label, code in (('original', original[ENTRY:ENTRY + SIZE]), ('restored', bytes(restored))):
+    images, relocations = wall_images(exe, obj, ENTRY, SIZE)
+    for label, memory in images:
+        code = memory[ENTRY:ENTRY + SIZE]
         for case in CASES:
             actual, desired = run_case(code, case), expected(case)
             assert actual == desired, f'{label}: {case.name}: {actual} != {desired}'

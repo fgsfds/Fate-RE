@@ -161,7 +161,7 @@ use the trusted local plugin for research. Normal builds have no plugin dependen
 
 ```powershell
 python tools/restore.py sweep src/fate/collect_input.c --build work/input-search --rekit $rekit --watcom100a work/historical-kit --reference work/reference.exe --symbol collect_input_ --raw-offset 0x52b1a --size 3097
-python tools/restore.py sweep src/engine/wallmost_clip.c --build work/clip-search --rekit $rekit --watcom100a work/historical-kit --control work/restoration-build/wallclip.obj
+python tools/restore.py sweep src/engine/wall_projection.c --build work/clip-search --rekit $rekit --watcom100a work/historical-kit --control work/restoration-build/wallclip.obj
 python tools/restore.py sweep work/variants --build work/variant-search --rekit $rekit --chunk 16 --patience 32
 python $rekit omf-groups work/previous-objects --segment CODE --summary
 ```
@@ -343,7 +343,7 @@ as `inp100` to check that module directly. For a bundled-only run, omit
 
 ```powershell
 $common = @('--build', 'work/restoration-build', '--reference', 'work/reference.exe', '--jobs', '6', '--watcom100a', 'work/historical-kit')
-python tools/restore.py batch numboard wallclip @common
+python tools/restore.py batch numboard wallproj @common
 python tools/restore.py batch heldspr heldproj helddx inp100 @common
 ```
 

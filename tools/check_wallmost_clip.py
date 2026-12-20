@@ -12,19 +12,13 @@ from unicorn.x86_const import (
 )
 
 from check_owallmost import divide, signed
-from check_start_hook import DS, image
-from le_fixups import read_le_fixups
-from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES, bind_leaf_details, verify_leaf_relocations
+from check_start_hook import DS
+from plane_scan_fixture import wall_images
+from verify_c_leaf import DATA_OFFSETS
 
 ENTRY, TAIL = 0x5E824, 0x5EDDB
 TAIL_SIZE, EPILOGUE, FLAT_PROJECT = 1053, 0x5F1F1, 0x5E350
-SPANS = (
-    ('wallmost_fill_clipped_', TAIL, 66), ('wallmost_check_bottom_', 0x5EE1D, 32),
-    ('wallmost_clip_top_', 0x5EE3D, 257), ('wallmost_fill_top_', 0x5EF3E, 63),
-    ('wallmost_clip_bottom_', 0x5EF7D, 297), ('wallmost_fill_bottom_', 0x5F0A6, 65),
-    ('wallmost_interpolate_', 0x5F0E7, 262), ('wallmost_read_flags_', 0x5F1ED, 4),
-    ('wallmost_restore_', EPILOGUE, 7),
-)
+CHECK_BOTTOM = 0x5EE1D
 FRAME, STACK, STOP = 0x350000, 0x3F0000, 0x3FF000
 STACK_FRAME, SCAN, COLUMNS = STACK - 128, 13, 48
 HEIGHT, SCALE, GUARD = 200, 7000, 0x1234
@@ -175,7 +169,7 @@ def run_sloped_tail(code, case):
     cpu.reg_write(UC_X86_REG_ESI, case.height1 & 0xFFFFFFFF)
     cpu.reg_write(UC_X86_REG_EDI, frame + case.left * 2 if top_flags == 3 else SCAN * 4)
     cpu.reg_write(UC_X86_REG_EBP, SCAN)
-    entry = TAIL if top_flags == 3 else SPANS[1][1]
+    entry = TAIL if top_flags == 3 else CHECK_BOTTOM
     cpu.emu_start(entry, STOP, count=8000)
 
     flags = finish_case(cpu)
@@ -218,25 +212,9 @@ def run_flat_entry(code, floor):
 
 
 def check(exe, obj):
-    original = image(exe)
-    restored = bytearray()
-    relocations = 0
-    pointers = read_le_fixups(exe)['pointers']
-    loaded = {name: offset + DS for name, offset in DATA_OFFSETS.items()}
-    for symbol, entry, length in SPANS:
-        raw = entry + 0x25600
-        code, references = bind_leaf_details(obj, symbol, DATA_OFFSETS, address=entry,
-                                             functions=FUNCTION_ADDRESSES)
-        assert len(code) == length and code == exe[raw:raw + length], f'{symbol}: machine code mismatch'
-        verify_leaf_relocations(code, references, pointers, entry)
-        relocations += len(references)
-        code, _ = bind_leaf_details(obj, symbol, loaded, address=entry, functions=FUNCTION_ADDRESSES)
-        restored.extend(code)
-    assert len(restored) == TAIL_SIZE
-
-    entry_code = original[ENTRY:TAIL]
-    for label, tail_code in (('original', original[TAIL:TAIL + TAIL_SIZE]), ('restored', bytes(restored))):
-        code = entry_code + tail_code
+    images, relocations = wall_images(exe, obj, TAIL, TAIL_SIZE)
+    for label, memory in images:
+        code = memory[ENTRY:TAIL + TAIL_SIZE]
         for case in CASES:
             actual = run_sloped_tail(code, case)
             desired = expected(case)

@@ -11,18 +11,11 @@ from unicorn.x86_const import (
     UC_X86_REG_ESP,
 )
 
-from check_start_hook import DS, image
-from le_fixups import read_le_fixups
-from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES, bind_leaf_details, verify_leaf_relocations
+from check_start_hook import DS
+from plane_scan_fixture import wall_images
+from verify_c_leaf import DATA_OFFSETS
 
 ENTRY, SIZE = 0x5E350, 1236
-SPANS = (
-    ('owallmost_', ENTRY, 272), ('owallmost_fill_clipped_', 0x5E460, 66),
-    ('owallmost_check_bottom_', 0x5E4A2, 32), ('owallmost_clip_top_', 0x5E4C2, 213),
-    ('owallmost_fill_top_', 0x5E597, 63), ('owallmost_clip_bottom_', 0x5E5D6, 260),
-    ('owallmost_fill_bottom_', 0x5E6DA, 61), ('owallmost_interpolate_', 0x5E717, 257),
-    ('owallmost_return_', 0x5E818, 12),
-)
 FRAME, STACK, STOP = 0x350000, 0x3F0000, 0x3FF000
 SCAN, COLUMNS, HEIGHT = 13, 48, 200
 TOP_FACTOR, BOTTOM_FACTOR, SCALE = -(1 << 19), 1 << 19, 7000
@@ -164,23 +157,9 @@ def run_case(code, case):
 
 
 def check(exe, obj):
-    original = image(exe)
-    restored = bytearray()
-    relocations = 0
-    pointers = read_le_fixups(exe)['pointers']
-    loaded = {name: offset + DS for name, offset in DATA_OFFSETS.items()}
-    for symbol, entry, length in SPANS:
-        raw = entry + 0x25600
-        code, references = bind_leaf_details(obj, symbol, DATA_OFFSETS, address=entry,
-                                             functions=FUNCTION_ADDRESSES)
-        assert len(code) == length and code == exe[raw:raw + length], f'{symbol}: machine code mismatch'
-        verify_leaf_relocations(code, references, pointers, entry)
-        relocations += len(references)
-        code, _ = bind_leaf_details(obj, symbol, loaded, address=entry, functions=FUNCTION_ADDRESSES)
-        restored.extend(code)
-    assert len(restored) == SIZE
-
-    for label, code in (('original', original[ENTRY:ENTRY + SIZE]), ('restored', bytes(restored))):
+    images, relocations = wall_images(exe, obj, ENTRY, SIZE)
+    for label, memory in images:
+        code = memory[ENTRY:ENTRY + SIZE]
         for case in CASES:
             actual = run_case(code, case)
             desired = expected(case)

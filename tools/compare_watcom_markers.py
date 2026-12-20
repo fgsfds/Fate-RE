@@ -26,10 +26,6 @@ FIXED_SHORT_BRANCHES = {
                             23: bytes.fromhex('73 13'), 28: bytes.fromhex('73 07')},
     # The signed wrapper tail-transfers to the adjacent unsigned entry.
     'i32_to_float_': {2: bytes.fromhex('79 d1')},
-    # Transfer to wallmost_left_height_ in the separately placed wallset object.
-    'wallmost_slope_coefficient_': {0x34: bytes.fromhex('eb 1e')},
-    # Transfer to wallmost_check_bottom_ in the separately placed wallclip object.
-    'wallmost_clip_flags_': {0x111: bytes.fromhex('75 46')},
     'route_cross_zone_': {199: b'\xeb\x65'},
     'env_scan_strings_': {19: b'\x74\x13'},
     'env_allocate_and_copy_': {43: b'\x74\x54', 64: b'\x74\x1a'},

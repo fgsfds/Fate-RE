@@ -65,11 +65,11 @@ check_florscan_entry {exe} {build}/planes.obj | planes
 check_grouscan_entry {exe} {build}/grouentr.obj | grouentr
 check_grouscan_geometry {exe} {build}/grougeom.obj | grougeom
 check_ceilscan_entry {exe} {build}/planes.obj | planes
-check_owallmost {exe} {build}/owallmst.obj | owallmst
+check_owallmost {exe} {build}/wallproj.obj | wallproj
 check_keepaway {exe} {build}/keepaway.obj | keepaway
-check_wallmost_clip {exe} {build}/wallclip.obj | wallclip
-check_wallmost_setup {exe} {build}/wallset.obj | wallset
-check_wallmost_entry {exe} {build}/wallmost.obj | wallmost
+check_wallmost_clip {exe} {build}/wallproj.obj | wallproj
+check_wallmost_setup {exe} {build}/wallproj.obj | wallproj
+check_wallmost_entry {exe} {build}/wallproj.obj | wallproj
 check_dos_search_status {exe} {build}/dossstat.obj | dossstat
 check_dos_dta_copy {exe} {build}/dosdta.obj | dosdta
 check_write_stream_descriptor {exe} {build}/dwrite.obj | dwrite

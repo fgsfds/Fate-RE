@@ -3,6 +3,17 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+[Wall projection](../src/engine/wall_projection.c) now builds as two
+complete functions. Both compilers generate the 3,752 bytes, 152 DATA
+references and one call between the functions. The four [split
+controls](../experiments/probe_plane_controls.py) remain reproducible.
+C replaces 778 inline bytes. Original Build helpers now contain 340
+bytes that had matched in C, including 174 in `clearbufbyte`, 96 in
+`nsqrtasm` and 70 in `qinterpolatedown16short`. The net drop is 438 inline
+bytes. [The entry test](../tools/check_wallmost_entry.py) now executes
+26 complete projections and checks the flags, every output column and
+the surrounding guards. See the [source evidence](BUILD-SOURCE-REFERENCES.md#wall-projection).
+
 [Board entry](../src/fate/initialize_board_entry.c) now builds as one
 513-byte function. Both Watcom versions generate its seven-way palette
 switch, including the 28-byte CODE table. The table replaces the separate
@@ -670,16 +681,16 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 361,692 | 87.231% |
+| Compiler-generated instructions | 362,130 | 87.336% |
 | Compiler tables and alignment | 2,721 | 0.656% |
-| Inline assembly in C objects | 20,484 | 4.940% |
+| Inline assembly in C objects | 20,046 | 4.835% |
 | Standalone assembly, tables and alignment | 29,216 | 7.046% |
 | Unattributed code | 526 | 0.127% |
-| **Known assembly including inline assembly** | 49,700 | 11.986% |
+| **Known assembly including inline assembly** | 49,262 | 11.881% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. If all unattributed bytes are assembly, the upper bound is
-12.113% of CODE.
+12.008% of CODE.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.
 
 Historical libraries supply the following subset of standalone

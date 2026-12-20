@@ -710,35 +710,8 @@ FUNCTION_ADDRESSES.update({
     'presentation_input_': 0x3625c,
     'presentation_sound_': 0x34f79,
     'presentation_stop_sound_': 0x34c82,
-    'wallmost_': 0x5e824,
-    'wallmost_flat_height_': 0x5e864,
-    'wallmost_floor_height_': 0x5e86e,
-    'wallmost_slope_geometry_': 0x5e893,
-    'wallmost_slope_length_': 0x5e971,
-    'wallmost_left_ray_': 0x5e9c6,
-    'wallmost_slope_coefficient_': 0x5ea56,
-    'wallmost_left_height_': 0x5eaaa,
-    'wallmost_right_ray_': 0x5eb98,
-    'wallmost_right_height_': 0x5ec3f,
-    'wallmost_clip_flags_': 0x5ecc4,
-    'wallmost_fill_clipped_': 0x5eddb,
-    'wallmost_check_bottom_': 0x5ee1d,
-    'wallmost_clip_top_': 0x5ee3d,
-    'wallmost_fill_top_': 0x5ef3e,
-    'wallmost_clip_bottom_': 0x5ef7d,
-    'wallmost_fill_bottom_': 0x5f0a6,
-    'wallmost_interpolate_': 0x5f0e7,
-    'wallmost_read_flags_': 0x5f1ed,
-    'wallmost_restore_': 0x5f1f1,
     'owallmost_': 0x5e350,
-    'owallmost_fill_clipped_': 0x5e460,
-    'owallmost_check_bottom_': 0x5e4a2,
-    'owallmost_clip_top_': 0x5e4c2,
-    'owallmost_fill_top_': 0x5e597,
-    'owallmost_clip_bottom_': 0x5e5d6,
-    'owallmost_fill_bottom_': 0x5e6da,
-    'owallmost_interpolate_': 0x5e717,
-    'owallmost_return_': 0x5e818,
+    'wallmost_': 0x5e824,
     'ceilscan_': 0x478b5,
     'grouscan_': 0x5f1f8,
     'grouscan_select_floor_': 0x5f273,
@@ -788,35 +761,8 @@ LEAVES['initksqrt_'] = (0x720aa, 144)
 LEAVES['copytilepiece_'] = (0x7213a, 336)
 LEAVES['preparemirror_'] = (0x82c56, 712)
 LEAVES['load_art_files_'] = (0x71346, 752)
-LEAVES['wallmost_'] = (0x83e24, 64)
-LEAVES['wallmost_flat_height_'] = (0x83e64, 10)
-LEAVES['wallmost_floor_height_'] = (0x83e6e, 37)
-LEAVES['wallmost_slope_geometry_'] = (0x83e93, 222)
-LEAVES['wallmost_slope_length_'] = (0x83f71, 85)
-LEAVES['wallmost_left_ray_'] = (0x83fc6, 144)
-LEAVES['wallmost_slope_coefficient_'] = (0x84056, 84)
-LEAVES['wallmost_left_height_'] = (0x840aa, 238)
-LEAVES['wallmost_right_ray_'] = (0x84198, 167)
-LEAVES['wallmost_right_height_'] = (0x8423f, 133)
-LEAVES['wallmost_clip_flags_'] = (0x842c4, 279)
-LEAVES['wallmost_fill_clipped_'] = (0x843db, 66)
-LEAVES['wallmost_check_bottom_'] = (0x8441d, 32)
-LEAVES['wallmost_clip_top_'] = (0x8443d, 257)
-LEAVES['wallmost_fill_top_'] = (0x8453e, 63)
-LEAVES['wallmost_clip_bottom_'] = (0x8457d, 297)
-LEAVES['wallmost_fill_bottom_'] = (0x846a6, 65)
-LEAVES['wallmost_interpolate_'] = (0x846e7, 262)
-LEAVES['wallmost_read_flags_'] = (0x847ed, 4)
-LEAVES['wallmost_restore_'] = (0x847f1, 7)
-LEAVES['owallmost_'] = (0x83950, 272)
-LEAVES['owallmost_fill_clipped_'] = (0x83a60, 66)
-LEAVES['owallmost_check_bottom_'] = (0x83aa2, 32)
-LEAVES['owallmost_clip_top_'] = (0x83ac2, 213)
-LEAVES['owallmost_fill_top_'] = (0x83b97, 63)
-LEAVES['owallmost_clip_bottom_'] = (0x83bd6, 260)
-LEAVES['owallmost_fill_bottom_'] = (0x83cda, 61)
-LEAVES['owallmost_interpolate_'] = (0x83d17, 257)
-LEAVES['owallmost_return_'] = (0x83e18, 12)
+LEAVES['owallmost_'] = (0x83950, 1236)
+LEAVES['wallmost_'] = (0x83e24, 2516)
 LEAVES['ceilscan_'] = (0x6ceb5, 1623)
 DATA_OFFSETS.update({
     '_slope_view_axis_x': 0x286a78,

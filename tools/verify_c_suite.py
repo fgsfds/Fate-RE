@@ -182,35 +182,7 @@ ENV_COPY_ENTRIES = (
     'env_restore_registers_',
 )
 OBJECT_NAMES.update(dict.fromkeys(ENV_COPY_ENTRIES, 'envcopy'))
-OBJECT_NAMES['wallmost_'] = 'wallmost'
-OBJECT_NAMES['wallmost_flat_height_'] = 'wallmost'
-OBJECT_NAMES['wallmost_floor_height_'] = 'wallmost'
-OBJECT_NAMES['wallmost_slope_geometry_'] = 'wallmost'
-OBJECT_NAMES['wallmost_slope_length_'] = 'wallmost'
-OBJECT_NAMES['wallmost_left_ray_'] = 'wallmost'
-OBJECT_NAMES['wallmost_slope_coefficient_'] = 'wallmost'
-OBJECT_NAMES['wallmost_left_height_'] = 'wallset'
-OBJECT_NAMES['wallmost_right_ray_'] = 'wallset'
-OBJECT_NAMES['wallmost_right_height_'] = 'wallset'
-OBJECT_NAMES['wallmost_clip_flags_'] = 'wallset'
-OBJECT_NAMES['wallmost_fill_clipped_'] = 'wallclip'
-OBJECT_NAMES['wallmost_check_bottom_'] = 'wallclip'
-OBJECT_NAMES['wallmost_clip_top_'] = 'wallclip'
-OBJECT_NAMES['wallmost_fill_top_'] = 'wallclip'
-OBJECT_NAMES['wallmost_clip_bottom_'] = 'wallclip'
-OBJECT_NAMES['wallmost_fill_bottom_'] = 'wallclip'
-OBJECT_NAMES['wallmost_interpolate_'] = 'wallclip'
-OBJECT_NAMES['wallmost_read_flags_'] = 'wallclip'
-OBJECT_NAMES['wallmost_restore_'] = 'wallclip'
-OBJECT_NAMES['owallmost_'] = 'owallmst'
-OBJECT_NAMES['owallmost_fill_clipped_'] = 'owallmst'
-OBJECT_NAMES['owallmost_check_bottom_'] = 'owallmst'
-OBJECT_NAMES['owallmost_clip_top_'] = 'owallmst'
-OBJECT_NAMES['owallmost_fill_top_'] = 'owallmst'
-OBJECT_NAMES['owallmost_clip_bottom_'] = 'owallmst'
-OBJECT_NAMES['owallmost_fill_bottom_'] = 'owallmst'
-OBJECT_NAMES['owallmost_interpolate_'] = 'owallmst'
-OBJECT_NAMES['owallmost_return_'] = 'owallmst'
+OBJECT_NAMES.update(dict.fromkeys(('owallmost_', 'wallmost_'), 'wallproj'))
 OBJECT_NAMES['grouscan_wall_vector_'] = 'grougeom'
 OBJECT_NAMES['grouscan_wall_length_'] = 'grougeom'
 OBJECT_NAMES['grouscan_inverse_length_'] = 'grougeom'
@@ -6717,43 +6689,7 @@ GROUPS = {
     'prepmir': (712, ('preparemirror_',)),
     'loadart': (752, ('load_art_files_',)),
     'routesec': (754, ROUTE_ENTRIES),
-    'wallmost': (646, (
-        'wallmost_',
-        'wallmost_flat_height_',
-        'wallmost_floor_height_',
-        'wallmost_slope_geometry_',
-        'wallmost_slope_length_',
-        'wallmost_left_ray_',
-        'wallmost_slope_coefficient_',
-    )),
-    'wallset': (817, (
-        'wallmost_left_height_',
-        'wallmost_right_ray_',
-        'wallmost_right_height_',
-        'wallmost_clip_flags_',
-    )),
-    'wallclip': (1053, (
-        'wallmost_fill_clipped_',
-        'wallmost_check_bottom_',
-        'wallmost_clip_top_',
-        'wallmost_fill_top_',
-        'wallmost_clip_bottom_',
-        'wallmost_fill_bottom_',
-        'wallmost_interpolate_',
-        'wallmost_read_flags_',
-        'wallmost_restore_',
-    )),
-    'owallmst': (1236, (
-        'owallmost_',
-        'owallmost_fill_clipped_',
-        'owallmost_check_bottom_',
-        'owallmost_clip_top_',
-        'owallmost_fill_top_',
-        'owallmost_clip_bottom_',
-        'owallmost_fill_bottom_',
-        'owallmost_interpolate_',
-        'owallmost_return_',
-    )),
+    'wallproj': (3752, ('owallmost_', 'wallmost_')),
     'sectpan': (262, PAN_ENTRIES),
     'planes': (3281, ('ceilscan_', 'florscan_')),
     'grougeom': (279, (

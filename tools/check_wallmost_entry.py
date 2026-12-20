@@ -11,19 +11,14 @@ from unicorn.x86_const import (
     UC_X86_REG_ESP,
 )
 
-from check_owallmost import divide
-from check_start_hook import DS, image
-from le_fixups import read_le_fixups
-from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES, bind_leaf_details, verify_leaf_relocations
+from check_owallmost import divide, signed
+import check_wallmost_clip as clip
+from check_start_hook import DS
+from plane_scan_fixture import wall_images
+from verify_c_leaf import DATA_OFFSETS
 
 ENTRY, SIZE = 0x5E824, 646
 SETUP, FLAT, RESTORE = 0x5EAAA, 0x5E350, 0x5F1F1
-SPANS = (
-    ('wallmost_', ENTRY, 64), ('wallmost_flat_height_', 0x5E864, 10),
-    ('wallmost_floor_height_', 0x5E86E, 37), ('wallmost_slope_geometry_', 0x5E893, 222),
-    ('wallmost_slope_length_', 0x5E971, 85), ('wallmost_left_ray_', 0x5E9C6, 144),
-    ('wallmost_slope_coefficient_', 0x5EA56, 84),
-)
 FRAME, STACK, STOP = 0x350000, 0x3F0000, 0x3FF000
 STACK_FRAME = STACK - 128
 SCAN, SECTOR, WALL, POINT2, BASE_WALL, BASE_POINT2 = 3, 5, 17, 19, 18, 20
@@ -55,6 +50,13 @@ CASES = (
     Case('ceiling slope uses minimum normalization length'),
     Case('floor slope uses normalized lookup twice', floor=True, heinum=-5,
          elevation=-3, base_dx=192, base_dy=53, table_value=0x1C00),
+    Case('rising left edge', elevation=-9, heinum=-12),
+    Case('top right crossing', elevation=-1),
+    Case('ceiling entirely above', elevation=-9),
+    Case('falling left edge', floor=True, elevation=9, heinum=12),
+    Case('crosses bottom then top', floor=True, elevation=9, heinum=24),
+    Case('crosses top then bottom', elevation=-9, heinum=-24),
+    Case('floor entirely below', floor=True, elevation=9),
     Case('left screen-edge ray', floor=True, left=0),
     Case('left edge parallel ray uses guarded fraction', left=0, ray_x=112, ray_y=16),
 )
@@ -87,11 +89,10 @@ def expected_setup(case):
     return registers, slots, scratch
 
 
-def run_case(code, original, case):
+def projection_cpu(memory, case):
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
     cpu.mem_map(0x10000, 0x3F0000)
-    cpu.mem_write(ENTRY, code)
-    cpu.mem_write(RESTORE, original[RESTORE:RESTORE + 7])
+    cpu.mem_write(FLAT, memory[FLAT:RESTORE + 7])
 
     def address(name, offset=0):
         return DS + DATA_OFFSETS['_' + name] + offset
@@ -121,6 +122,19 @@ def run_case(code, original, case):
     ix, _, _ = table_index(case)
     put('sqrtable', case.table_value, ix * 2, 'H')
 
+    cpu.mem_write(STACK, pack('<I', STOP))
+    for reg, value in zip(SAVED_REGISTERS, PRIOR):
+        cpu.reg_write(reg, value)
+    for reg, value in (
+        (UC_X86_REG_EAX, FRAME), (UC_X86_REG_EBX, SECTOR), (UC_X86_REG_ECX, case.floor),
+        (UC_X86_REG_EDX, SCAN), (UC_X86_REG_ESP, STACK),
+    ):
+        cpu.reg_write(reg, value)
+    return cpu, address, put
+
+
+def run_case(memory, case):
+    cpu, address, _ = projection_cpu(memory, case)
     flat_calls, setups = [], []
 
     def on_flat(machine, _address, _size, _user_data):
@@ -142,14 +156,6 @@ def run_case(code, original, case):
     for target, handler in ((FLAT, on_flat), (SETUP, on_setup)):
         cpu.mem_write(target, b'\xc3')
         cpu.hook_add(UC_HOOK_CODE, handler, begin=target, end=target)
-    cpu.mem_write(STACK, pack('<I', STOP))
-    for reg, value in zip(SAVED_REGISTERS, PRIOR):
-        cpu.reg_write(reg, value)
-    for reg, value in (
-        (UC_X86_REG_EAX, FRAME), (UC_X86_REG_EBX, SECTOR), (UC_X86_REG_ECX, case.floor),
-        (UC_X86_REG_EDX, SCAN), (UC_X86_REG_ESP, STACK),
-    ):
-        cpu.reg_write(reg, value)
     cpu.emu_start(ENTRY, STOP, count=4000)
 
     if case.sloped:
@@ -165,27 +171,65 @@ def run_case(code, original, case):
         assert cpu.reg_read(UC_X86_REG_EAX) == 0x11223344
 
 
-def check(exe, obj):
-    original = image(exe)
-    restored = bytearray()
-    relocations = 0
-    pointers = read_le_fixups(exe)['pointers']
-    loaded = {name: offset + DS for name, offset in DATA_OFFSETS.items()}
-    for symbol, entry, length in SPANS:
-        raw = entry + 0x25600
-        code, references = bind_leaf_details(obj, symbol, DATA_OFFSETS, address=entry,
-                                             functions=FUNCTION_ADDRESSES)
-        assert len(code) == length and code == exe[raw:raw + length], f'{symbol}: machine code mismatch'
-        verify_leaf_relocations(code, references, pointers, entry)
-        relocations += len(references)
-        code, _ = bind_leaf_details(obj, symbol, loaded, address=entry, functions=FUNCTION_ADDRESSES)
-        restored.extend(code)
-    assert len(restored) == SIZE
+def projected_edge(case, right):
+    # The clip fixture numbers its heights from right to left.
+    height = case.elevation << 7
+    if not case.sloped:
+        return clip.Case(case.name, case.left, right, height, height)
+    registers, slots, _ = expected_setup(case)
+    slope = slots[-2]
 
-    for label, code in (('original', original[ENTRY:ENTRY + SIZE]), ('restored', bytes(restored))):
+    def project(fraction):
+        x = ((WALL_X - BASE_X) << 8) + (DELTA_X * fraction >> 20)
+        y = ((WALL_Y - BASE_Y) << 8) + (DELTA_Y * fraction >> 20)
+        dx = signed(case.base_dx * slope, 32)
+        dy = signed(-case.base_dy * slope, 32)
+        return height + ((dx * y + dy * x) >> 24)
+
+    x, y = WALL_X - CAMERA_X, WALL_Y - CAMERA_Y
+    if right == clip.COLUMNS - 1:
+        rx, ry = case.ray_x - case.ray_y, case.ray_x + case.ray_y
+    else:
+        rx, ry = x + DELTA_X, y + DELTA_Y
+    num = y * rx - x * ry
+    den = DELTA_X * ry - DELTA_Y * rx
+    fraction = divide(num << 28, den) if abs(den) > abs(num >> 3) else num
+    return clip.Case(case.name, case.left, right, project(fraction), project(registers[2]))
+
+
+def run_complete(memory, case, right):
+    cpu, _, put = projection_cpu(memory, case)
+    edge = projected_edge(case, right)
+    for name, value in (
+        ('xb2', right), ('scan_left_depth', edge.depth2), ('scan_right_depth', edge.depth1),
+    ):
+        put(name, value, SCAN * 4)
+    for name, value in (
+        ('xdimen', clip.COLUMNS), ('ydimen', clip.HEIGHT), ('globalhoriz', edge.horizon),
+        ('xdimenscale', clip.SCALE), ('wall_clip_top', clip.TOP_FACTOR),
+        ('wall_clip_bottom', clip.BOTTOM_FACTOR),
+    ):
+        put(name, value)
+    cpu.mem_write(FRAME - 2, pack('<h', clip.GUARD) * (clip.COLUMNS + 2))
+    cpu.emu_start(ENTRY, STOP, count=4000)
+    assert cpu.reg_read(UC_X86_REG_EIP) == STOP
+    assert cpu.reg_read(UC_X86_REG_ESP) == STACK + 4
+    assert tuple(cpu.reg_read(reg) for reg in SAVED_REGISTERS) == PRIOR
+    flags, pixels = clip.expected(edge)
+    assert cpu.reg_read(UC_X86_REG_EAX) == flags, edge
+    wanted = (clip.GUARD, *pixels, clip.GUARD)
+    actual = unpack(f'<{len(wanted)}h', cpu.mem_read(FRAME - 2, 2 * len(wanted)))
+    assert actual == wanted, (edge, actual, wanted)
+
+
+def check(exe, obj):
+    images, relocations = wall_images(exe, obj, ENTRY, SIZE)
+    for label, memory in images:
         for case in CASES:
             try:
-                run_case(code, original, case)
+                run_case(memory, case)
+                for right in (31, clip.COLUMNS - 1):
+                    run_complete(memory, case, right)
             except AssertionError as error:
                 raise AssertionError(f'{label}: {case.name}: {error}') from error
     return relocations
@@ -198,7 +242,7 @@ def main():
     args = parser.parse_args()
     relocations = check(args.executable.read_bytes(), args.object.read_bytes())
     print(f'PASS: {SIZE} bytes, {relocations} LE relocations, '
-          f'{len(CASES)} original and {len(CASES)} restored wallmost entry cases')
+          f'{3 * len(CASES)} original and {3 * len(CASES)} restored entry and full projection cases')
 
 
 if __name__ == '__main__':
