@@ -1,6 +1,7 @@
 """Exercise the complete textured map renderer with bounded engine callbacks."""
 import argparse
 from collections import Counter
+from dataclasses import replace
 from math import isqrt
 from pathlib import Path
 from struct import calcsize, pack, unpack
@@ -281,6 +282,8 @@ def exercise(start, code):
     assert not missing, missing
     print(f'PASS: drawmapview at {start:#x}, {i} cases, {len(seen)} instructions, '
           f'{len(helper - seen)} additional instructions in the isolated root test')
+    assert (seen | helper) == {off for off, _, _, _ in ins}
+    return seen | helper | {len(code)}
 
 
 def check_generated(module, blob):
@@ -291,8 +294,57 @@ def check_generated(module, blob):
         exercise(start, code)
 
 
+def check_bundled(executable, build):
+    import map_view_layout as layout
+    from build_watcom100a import drawmapview
+    from restoration_build import Unit
+    from verify_c_leaf import bind_leaf_details, read_le_fixups, verify_leaf_relocations
+    module = drawmapview()
+    assert module.raw == ENTRY + 0x25600 and module.instructions == SIZE
+    assert (layout.ENTRY, layout.LENGTH) == (ENTRY, SIZE)
+    target = executable[module.raw:module.end]
+    loaded = image(executable)[ENTRY:ENTRY + SIZE]
+    cuts = exercise(ENTRY, loaded)
+    pointers = read_le_fixups(executable)['pointers']
+    fields, count, occupied = 0, 0, set()
+    for unit, (public, size, _) in layout.PUBLICS.items():
+        blob = (build / (unit + '.obj')).read_bytes()
+        context = replace(module, unit=Unit(module.unit.source, unit), symbol=public, instructions=size)
+        # Some uncut passes extend into clippoly at the original address.
+        # Run them away from all callbacks, with relocated globals and calls.
+        trials = []
+        for base in (0x330000, 0x340000):
+            code, data, local, calls = context.bind(blob, base=base, loaded=True)
+            assert len(data) == (292 if unit == 'mapowner' else 289) and not local
+            assert Counter(TARGETS[pc] for pc in calls.values()) == CALLS
+            trials.append((code, exercise(base, code), calls))
+        for symbol, owner, lo, offset, n in layout.placements():
+            if unit != owner:
+                continue
+            address = ENTRY + lo
+            part, refs = bind_leaf_details(blob, symbol, DATA_OFFSETS, address=address,
+                                           functions=FUNCTION_ADDRESSES)
+            assert {lo, lo + n} <= cuts and part == target[lo:lo + n], symbol
+            for code, edges, calls in trials:
+                assert {offset, offset + n} <= edges, symbol
+                if offset + 1 in calls:
+                    assert n == 5 and code[offset] == loaded[lo] == 0xe8
+                    displacement, = unpack('<i', loaded[lo + 1:lo + n])
+                    assert address + n + displacement == calls[offset + 1], symbol
+                else:
+                    assert code[offset:offset + n] == loaded[lo:lo + n], symbol
+            verify_leaf_relocations(part, refs, pointers, address)
+            assert occupied.isdisjoint(range(lo, lo + n))
+            occupied.update(range(lo, lo + n))
+            fields += len(refs)
+            count += 1
+    assert (count, len(occupied), fields) == (151, 1035, 25)
+    print(f'PASS: {count} placements, {len(occupied)} new instruction bytes, {fields} LE fields')
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
+    parser.add_argument('build', type=Path)
     args = parser.parse_args()
-    exercise(ENTRY, image(args.executable.read_bytes())[ENTRY:ENTRY + SIZE])
+    check_bundled(args.executable.read_bytes(), args.build)

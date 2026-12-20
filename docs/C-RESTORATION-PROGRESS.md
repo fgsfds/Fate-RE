@@ -645,16 +645,16 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 351,719 | 84.825% |
+| Compiler-generated instructions | 352,277 | 84.960% |
 | Compiler tables and alignment | 2,661 | 0.642% |
-| Inline assembly in C objects | 19,968 | 4.816% |
-| Standalone assembly, tables and alignment | 39,739 | 9.584% |
+| Inline assembly in C objects | 20,445 | 4.931% |
+| Standalone assembly, tables and alignment | 38,704 | 9.334% |
 | Unattributed code | 552 | 0.133% |
-| **Known assembly including inline assembly** | 59,707 | 14.400% |
+| **Known assembly including inline assembly** | 59,149 | 14.265% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. If all unattributed bytes are assembly, the upper bound is
-14.533% of CODE.
+14.398% of CODE.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.
 
 Historical libraries supply the following subset of standalone
@@ -845,11 +845,17 @@ routine against row, slider, and mutation tests.
 ### Textured map
 
 The optional Watcom 10.0a build compiles [drawmapview](../src/engine/drawmapview.c)
-as a whole. It replaces 442 placements in this build. The previous mix
-was 4,309 compiler bytes, 36 inline bytes and 1,035 standalone bytes.
-The complete object has 4,595 compiler bytes and 785 bytes of original
-inline helpers. That gives a net gain of 286 compiler bytes. The bundled
-build retains all prior C placements.
+as a whole. The complete object has 4,595 compiler bytes and 785 bytes
+of original inline helpers.
+
+The bundled build keeps all 293 earlier C placements (4,309 compiler bytes
+and 36 inline bytes). Four passes over the same source supply the remaining
+1,035 bytes in [151 placements](../tools/map_view_layout.py). The
+[marker audit](../tools/data/watcom-drawmapview-transfer.json) attributes
+558 of these bytes to the compiler and 477 to inline helpers. Together the
+444 placements cover the full renderer with 4,867 compiler bytes and 513
+inline bytes. Earlier C versions of helper code account for the 272 extra
+compiler bytes compared with the single historical object.
 
 ### Earlier component snapshot
 

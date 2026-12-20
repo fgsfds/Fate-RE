@@ -98,6 +98,13 @@ reach 1,439 instructions. The second root calculation always has a large
 input, so a separate helper test supplies 64 and checks the other three
 instructions. The tests do not run the game.
 
+The same fixture exercises the linked bundled renderer and four complete
+10.5 passes. Some passes would overlap the next function at the original
+address, so each runs at two isolated addresses. All 151 new placements
+start and end on instruction boundaries. The fixture checks the 25 LE
+fields and the target of the one relocated direct call in these placements.
+The historical build replaces all 444 bundled placements in this range.
+
 Both builds use the same LE packer and must match byte for byte. The second executable,
 objects and `report.json` live in `work/restoration-build/wat100a/`.
 Add `--reference <original.exe>` to compare directly to the pinned original.

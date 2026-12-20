@@ -1,0 +1,2618 @@
+{
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "source_sha256": "20983d91d53756549458445b505ce6c016e88bae119a2a5ccc4781886e951c7f",
+  "objects": {
+    "mapview.obj": {
+      "object_sha256": "0632ced2e97cee8fc22d0a3bb98a411d896c33e0cc373afcbaaabc3c363fdcf8",
+      "marker_object_sha256": "218167c3643a0e887176516c5ba3ab12585ae56ca98dcf3e14101dfbdd3b95d4"
+    },
+    "mapmask.obj": {
+      "object_sha256": "2e32f24de463296e221451246c185397797026827b604fc69c442642860f8f76",
+      "marker_object_sha256": "07389bc22413fd100cefa919e9974320b0013f33ab4defccc353fe936bc2a8a8"
+    },
+    "mapsort.obj": {
+      "object_sha256": "fc3f8f3578efa9cbf405467c7d898a8330b3c522a80ddf0ae643749596cafc07",
+      "marker_object_sha256": "3b9ab4ce7d21cd65c5d48f8bdcd81ca3751180cfcead1a0082be617cd6c8dfa8"
+    },
+    "mapowner.obj": {
+      "object_sha256": "3c8b7bbc2543565cf860744a6347de043a4f23ef54bb63dc0f19d91df1e6fe5c",
+      "marker_object_sha256": "141c83bfb9ec1f0c1a2a027b4eb5f80fb8a1d1ee2cfa02c888bce40cfba2bdd4"
+    }
+  },
+  "transfers": [
+    {
+      "symbol": "map_view_000_",
+      "object": "mapview.obj",
+      "raw_offset": 521004,
+      "bytes": 11,
+      "compiler_bytes": 11,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        0,
+        11
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_03e_",
+      "object": "mapview.obj",
+      "raw_offset": 521066,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        62,
+        68
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_04f_",
+      "object": "mapview.obj",
+      "raw_offset": 521083,
+      "bytes": 12,
+      "compiler_bytes": 10,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          10,
+          12
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        79,
+        91
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_07c_",
+      "object": "mapview.obj",
+      "raw_offset": 521128,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        124,
+        129
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_082_",
+      "object": "mapview.obj",
+      "raw_offset": 521134,
+      "bytes": 3,
+      "compiler_bytes": 3,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        130,
+        133
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_0a3_",
+      "object": "mapview.obj",
+      "raw_offset": 521167,
+      "bytes": 7,
+      "compiler_bytes": 7,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        163,
+        170
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_0b6_",
+      "object": "mapview.obj",
+      "raw_offset": 521186,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        182,
+        184
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_0dd_",
+      "object": "mapview.obj",
+      "raw_offset": 521225,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        221,
+        223
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_0eb_",
+      "object": "mapview.obj",
+      "raw_offset": 521239,
+      "bytes": 8,
+      "compiler_bytes": 2,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        235,
+        243
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_0fe_",
+      "object": "mapview.obj",
+      "raw_offset": 521258,
+      "bytes": 7,
+      "compiler_bytes": 1,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          1,
+          7
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        254,
+        261
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_113_",
+      "object": "mapview.obj",
+      "raw_offset": 521279,
+      "bytes": 6,
+      "compiler_bytes": 0,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        275,
+        281
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_125_",
+      "object": "mapview.obj",
+      "raw_offset": 521297,
+      "bytes": 6,
+      "compiler_bytes": 0,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        293,
+        299
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_136_",
+      "object": "mapview.obj",
+      "raw_offset": 521314,
+      "bytes": 13,
+      "compiler_bytes": 12,
+      "inline_bytes": 1,
+      "inline_offsets": [
+        [
+          12,
+          13
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        310,
+        323
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_159_",
+      "object": "mapview.obj",
+      "raw_offset": 521349,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        345,
+        350
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_17b_",
+      "object": "mapview.obj",
+      "raw_offset": 521383,
+      "bytes": 8,
+      "compiler_bytes": 8,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        379,
+        387
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_1c2_",
+      "object": "mapview.obj",
+      "raw_offset": 521454,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        450,
+        455
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_1fb_",
+      "object": "mapview.obj",
+      "raw_offset": 521511,
+      "bytes": 15,
+      "compiler_bytes": 0,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          15
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        507,
+        522
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_234_",
+      "object": "mapview.obj",
+      "raw_offset": 521568,
+      "bytes": 15,
+      "compiler_bytes": 0,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          15
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        564,
+        579
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_254_",
+      "object": "mapview.obj",
+      "raw_offset": 521600,
+      "bytes": 4,
+      "compiler_bytes": 4,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        596,
+        600
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_276_",
+      "object": "mapview.obj",
+      "raw_offset": 521634,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        630,
+        632
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_27a_",
+      "object": "mapview.obj",
+      "raw_offset": 521638,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        634,
+        636
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_27e_",
+      "object": "mapview.obj",
+      "raw_offset": 521642,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        638,
+        640
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_2f0_",
+      "object": "mapview.obj",
+      "raw_offset": 521756,
+      "bytes": 14,
+      "compiler_bytes": 14,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        752,
+        766
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_30f_",
+      "object": "mapview.obj",
+      "raw_offset": 521787,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        783,
+        789
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_334_",
+      "object": "mapview.obj",
+      "raw_offset": 521824,
+      "bytes": 8,
+      "compiler_bytes": 2,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          2,
+          8
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        820,
+        828
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_353_",
+      "object": "mapview.obj",
+      "raw_offset": 521855,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        851,
+        853
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_372_",
+      "object": "mapview.obj",
+      "raw_offset": 521886,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        882,
+        888
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_384_",
+      "object": "mapview.obj",
+      "raw_offset": 521904,
+      "bytes": 12,
+      "compiler_bytes": 12,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        900,
+        912
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_39b_",
+      "object": "mapview.obj",
+      "raw_offset": 521927,
+      "bytes": 9,
+      "compiler_bytes": 9,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        923,
+        932
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_3ac_",
+      "object": "mapview.obj",
+      "raw_offset": 521944,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        940,
+        942
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_3b8_",
+      "object": "mapview.obj",
+      "raw_offset": 521956,
+      "bytes": 7,
+      "compiler_bytes": 7,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        952,
+        959
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_3ef_",
+      "object": "mapview.obj",
+      "raw_offset": 522011,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        1007,
+        1009
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_41f_",
+      "object": "mapview.obj",
+      "raw_offset": 522059,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        1055,
+        1061
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_43f_",
+      "object": "mapview.obj",
+      "raw_offset": 522091,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        1087,
+        1089
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_449_",
+      "object": "mapview.obj",
+      "raw_offset": 522101,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        1097,
+        1102
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_462_",
+      "object": "mapview.obj",
+      "raw_offset": 522126,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        1122,
+        1124
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_47d_",
+      "object": "mapview.obj",
+      "raw_offset": 522153,
+      "bytes": 9,
+      "compiler_bytes": 0,
+      "inline_bytes": 9,
+      "inline_offsets": [
+        [
+          0,
+          9
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        1149,
+        1158
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_4b2_",
+      "object": "mapview.obj",
+      "raw_offset": 522206,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        1202,
+        1208
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_4c0_",
+      "object": "mapview.obj",
+      "raw_offset": 522220,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        1216,
+        1222
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_4ce_",
+      "object": "mapview.obj",
+      "raw_offset": 522234,
+      "bytes": 7,
+      "compiler_bytes": 7,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        1230,
+        1237
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_4f0_",
+      "object": "mapview.obj",
+      "raw_offset": 522268,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        1264,
+        1266
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_54d_",
+      "object": "mapview.obj",
+      "raw_offset": 522361,
+      "bytes": 7,
+      "compiler_bytes": 7,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        1357,
+        1364
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_556_",
+      "object": "mapview.obj",
+      "raw_offset": 522370,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        1366,
+        1368
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_565_",
+      "object": "mapview.obj",
+      "raw_offset": 522385,
+      "bytes": 6,
+      "compiler_bytes": 0,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        1381,
+        1387
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_57f_",
+      "object": "mapview.obj",
+      "raw_offset": 522411,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        1407,
+        1409
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_5b1_",
+      "object": "mapview.obj",
+      "raw_offset": 522461,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        1457,
+        1462
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_5bd_",
+      "object": "mapview.obj",
+      "raw_offset": 522473,
+      "bytes": 7,
+      "compiler_bytes": 7,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        1469,
+        1476
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_5c7_",
+      "object": "mapview.obj",
+      "raw_offset": 522483,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        1497,
+        1503
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_662_",
+      "object": "mapview.obj",
+      "raw_offset": 522638,
+      "bytes": 15,
+      "compiler_bytes": 0,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          15
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        1643,
+        1658
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_683_",
+      "object": "mapview.obj",
+      "raw_offset": 522671,
+      "bytes": 6,
+      "compiler_bytes": 0,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        1676,
+        1682
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_696_",
+      "object": "mapview.obj",
+      "raw_offset": 522690,
+      "bytes": 15,
+      "compiler_bytes": 0,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          15
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        1695,
+        1710
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_6ac_",
+      "object": "mapview.obj",
+      "raw_offset": 522712,
+      "bytes": 6,
+      "compiler_bytes": 0,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        1721,
+        1727
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_6fb_",
+      "object": "mapview.obj",
+      "raw_offset": 522791,
+      "bytes": 15,
+      "compiler_bytes": 0,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          15
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        1787,
+        1802
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_722_",
+      "object": "mapview.obj",
+      "raw_offset": 522830,
+      "bytes": 17,
+      "compiler_bytes": 2,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          2,
+          17
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        1826,
+        1843
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_7c4_",
+      "object": "mapview.obj",
+      "raw_offset": 522992,
+      "bytes": 6,
+      "compiler_bytes": 0,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        1988,
+        1994
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_7d4_",
+      "object": "mapview.obj",
+      "raw_offset": 523008,
+      "bytes": 6,
+      "compiler_bytes": 0,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        2004,
+        2010
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_7e4_",
+      "object": "mapview.obj",
+      "raw_offset": 523024,
+      "bytes": 6,
+      "compiler_bytes": 0,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        2020,
+        2026
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_82d_",
+      "object": "mapview.obj",
+      "raw_offset": 523097,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        2093,
+        2095
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_86f_",
+      "object": "mapview.obj",
+      "raw_offset": 523163,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        2159,
+        2165
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_90a_",
+      "object": "mapview.obj",
+      "raw_offset": 523318,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        2314,
+        2316
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_93e_",
+      "object": "mapview.obj",
+      "raw_offset": 523370,
+      "bytes": 4,
+      "compiler_bytes": 4,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        2366,
+        2370
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_a28_",
+      "object": "mapview.obj",
+      "raw_offset": 523604,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        2600,
+        2606
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_a82_",
+      "object": "mapview.obj",
+      "raw_offset": 523694,
+      "bytes": 14,
+      "compiler_bytes": 14,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        2692,
+        2706
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_a94_",
+      "object": "mapview.obj",
+      "raw_offset": 523712,
+      "bytes": 7,
+      "compiler_bytes": 7,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        2710,
+        2717
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_ad3_",
+      "object": "mapview.obj",
+      "raw_offset": 523775,
+      "bytes": 15,
+      "compiler_bytes": 15,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        2773,
+        2788
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_aea_",
+      "object": "mapview.obj",
+      "raw_offset": 523798,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        2796,
+        2802
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_af5_",
+      "object": "mapview.obj",
+      "raw_offset": 523809,
+      "bytes": 4,
+      "compiler_bytes": 4,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        2806,
+        2810
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_afc_",
+      "object": "mapview.obj",
+      "raw_offset": 523816,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        2814,
+        2820
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_b4e_",
+      "object": "mapview.obj",
+      "raw_offset": 523898,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        2896,
+        2898
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_bb5_",
+      "object": "mapview.obj",
+      "raw_offset": 524001,
+      "bytes": 8,
+      "compiler_bytes": 8,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        2999,
+        3007
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_be5_",
+      "object": "mapview.obj",
+      "raw_offset": 524049,
+      "bytes": 5,
+      "compiler_bytes": 0,
+      "inline_bytes": 5,
+      "inline_offsets": [
+        [
+          0,
+          5
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        3047,
+        3052
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_c01_",
+      "object": "mapview.obj",
+      "raw_offset": 524077,
+      "bytes": 5,
+      "compiler_bytes": 0,
+      "inline_bytes": 5,
+      "inline_offsets": [
+        [
+          0,
+          5
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        3075,
+        3080
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_c14_",
+      "object": "mapview.obj",
+      "raw_offset": 524096,
+      "bytes": 5,
+      "compiler_bytes": 0,
+      "inline_bytes": 5,
+      "inline_offsets": [
+        [
+          0,
+          5
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        3094,
+        3099
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_c22_",
+      "object": "mapview.obj",
+      "raw_offset": 524110,
+      "bytes": 15,
+      "compiler_bytes": 10,
+      "inline_bytes": 5,
+      "inline_offsets": [
+        [
+          10,
+          15
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        3108,
+        3123
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_c54_",
+      "object": "mapview.obj",
+      "raw_offset": 524160,
+      "bytes": 5,
+      "compiler_bytes": 0,
+      "inline_bytes": 5,
+      "inline_offsets": [
+        [
+          0,
+          5
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        3158,
+        3163
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_c67_",
+      "object": "mapview.obj",
+      "raw_offset": 524179,
+      "bytes": 5,
+      "compiler_bytes": 0,
+      "inline_bytes": 5,
+      "inline_offsets": [
+        [
+          0,
+          5
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        3198,
+        3203
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_ca7_",
+      "object": "mapview.obj",
+      "raw_offset": 524243,
+      "bytes": 5,
+      "compiler_bytes": 0,
+      "inline_bytes": 5,
+      "inline_offsets": [
+        [
+          0,
+          5
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        3241,
+        3246
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_d1d_",
+      "object": "mapview.obj",
+      "raw_offset": 524361,
+      "bytes": 15,
+      "compiler_bytes": 0,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          15
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        3359,
+        3374
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_d56_",
+      "object": "mapview.obj",
+      "raw_offset": 524418,
+      "bytes": 15,
+      "compiler_bytes": 0,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          15
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        3416,
+        3431
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_d73_",
+      "object": "mapview.obj",
+      "raw_offset": 524447,
+      "bytes": 7,
+      "compiler_bytes": 7,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        3445,
+        3452
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_d91_",
+      "object": "mapview.obj",
+      "raw_offset": 524477,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        3475,
+        3477
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_d95_",
+      "object": "mapview.obj",
+      "raw_offset": 524481,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        3479,
+        3481
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_d99_",
+      "object": "mapview.obj",
+      "raw_offset": 524485,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        3483,
+        3485
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_ddf_",
+      "object": "mapview.obj",
+      "raw_offset": 524555,
+      "bytes": 15,
+      "compiler_bytes": 0,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          15
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        3553,
+        3568
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_e11_",
+      "object": "mapview.obj",
+      "raw_offset": 524605,
+      "bytes": 15,
+      "compiler_bytes": 0,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          15
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        3603,
+        3618
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_e57_",
+      "object": "mapview.obj",
+      "raw_offset": 524675,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        3673,
+        3675
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_e5b_",
+      "object": "mapview.obj",
+      "raw_offset": 524679,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        3677,
+        3679
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_e5f_",
+      "object": "mapview.obj",
+      "raw_offset": 524683,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        3681,
+        3683
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_eaa_",
+      "object": "mapview.obj",
+      "raw_offset": 524758,
+      "bytes": 15,
+      "compiler_bytes": 0,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          15
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        3756,
+        3771
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_ee3_",
+      "object": "mapview.obj",
+      "raw_offset": 524815,
+      "bytes": 15,
+      "compiler_bytes": 0,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          15
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        3813,
+        3828
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_f00_",
+      "object": "mapview.obj",
+      "raw_offset": 524844,
+      "bytes": 7,
+      "compiler_bytes": 7,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        3842,
+        3849
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_f25_",
+      "object": "mapview.obj",
+      "raw_offset": 524881,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        3879,
+        3881
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_f29_",
+      "object": "mapview.obj",
+      "raw_offset": 524885,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        3883,
+        3885
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_f2d_",
+      "object": "mapview.obj",
+      "raw_offset": 524889,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        3887,
+        3889
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_fa6_",
+      "object": "mapview.obj",
+      "raw_offset": 525010,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        4008,
+        4010
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_faa_",
+      "object": "mapview.obj",
+      "raw_offset": 525014,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        4012,
+        4014
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_fae_",
+      "object": "mapview.obj",
+      "raw_offset": 525018,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        4016,
+        4018
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_fe0_",
+      "object": "mapview.obj",
+      "raw_offset": 525068,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        4066,
+        4072
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_fff_",
+      "object": "mapview.obj",
+      "raw_offset": 525099,
+      "bytes": 14,
+      "compiler_bytes": 8,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          8,
+          14
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        4097,
+        4111
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_1026_",
+      "object": "mapview.obj",
+      "raw_offset": 525138,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        4136,
+        4138
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_103e_",
+      "object": "mapview.obj",
+      "raw_offset": 525162,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        4160,
+        4166
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_1058_",
+      "object": "mapview.obj",
+      "raw_offset": 525188,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        4186,
+        4188
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_1073_",
+      "object": "mapview.obj",
+      "raw_offset": 525215,
+      "bytes": 9,
+      "compiler_bytes": 0,
+      "inline_bytes": 9,
+      "inline_offsets": [
+        [
+          0,
+          9
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        4213,
+        4222
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_10a8_",
+      "object": "mapview.obj",
+      "raw_offset": 525268,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        4266,
+        4272
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_10b6_",
+      "object": "mapview.obj",
+      "raw_offset": 525282,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        4280,
+        4286
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_10c4_",
+      "object": "mapview.obj",
+      "raw_offset": 525296,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        4294,
+        4296
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_10e8_",
+      "object": "mapview.obj",
+      "raw_offset": 525332,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        4330,
+        4332
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_1125_",
+      "object": "mapview.obj",
+      "raw_offset": 525393,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        4391,
+        4393
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_112e_",
+      "object": "mapview.obj",
+      "raw_offset": 525402,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        4400,
+        4402
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_115f_",
+      "object": "mapview.obj",
+      "raw_offset": 525451,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        4449,
+        4451
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_117e_",
+      "object": "mapview.obj",
+      "raw_offset": 525482,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        4480,
+        4482
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_1182_",
+      "object": "mapview.obj",
+      "raw_offset": 525486,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        4484,
+        4486
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_11b9_",
+      "object": "mapview.obj",
+      "raw_offset": 525541,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        4539,
+        4541
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_11c8_",
+      "object": "mapview.obj",
+      "raw_offset": 525556,
+      "bytes": 6,
+      "compiler_bytes": 0,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        4554,
+        4560
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_1214_",
+      "object": "mapview.obj",
+      "raw_offset": 525632,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        4630,
+        4636
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_122b_",
+      "object": "mapview.obj",
+      "raw_offset": 525655,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        4653,
+        4655
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_1235_",
+      "object": "mapview.obj",
+      "raw_offset": 525665,
+      "bytes": 7,
+      "compiler_bytes": 7,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        4663,
+        4670
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_1245_",
+      "object": "mapview.obj",
+      "raw_offset": 525681,
+      "bytes": 15,
+      "compiler_bytes": 0,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          15
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        4679,
+        4694
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_1266_",
+      "object": "mapview.obj",
+      "raw_offset": 525714,
+      "bytes": 6,
+      "compiler_bytes": 0,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        4712,
+        4718
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_1279_",
+      "object": "mapview.obj",
+      "raw_offset": 525733,
+      "bytes": 15,
+      "compiler_bytes": 0,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          15
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        4731,
+        4746
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_1293_",
+      "object": "mapview.obj",
+      "raw_offset": 525759,
+      "bytes": 6,
+      "compiler_bytes": 0,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        4757,
+        4763
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_12ac_",
+      "object": "mapview.obj",
+      "raw_offset": 525784,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        4782,
+        4784
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_12cd_",
+      "object": "mapview.obj",
+      "raw_offset": 525817,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        4815,
+        4821
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_12e4_",
+      "object": "mapview.obj",
+      "raw_offset": 525840,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        4838,
+        4840
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_12f5_",
+      "object": "mapview.obj",
+      "raw_offset": 525857,
+      "bytes": 24,
+      "compiler_bytes": 9,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          9,
+          24
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        4855,
+        4879
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_131f_",
+      "object": "mapview.obj",
+      "raw_offset": 525899,
+      "bytes": 6,
+      "compiler_bytes": 0,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        4897,
+        4903
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_132e_",
+      "object": "mapview.obj",
+      "raw_offset": 525914,
+      "bytes": 19,
+      "compiler_bytes": 4,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          4,
+          19
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        4912,
+        4931
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_1370_",
+      "object": "mapview.obj",
+      "raw_offset": 525980,
+      "bytes": 51,
+      "compiler_bytes": 41,
+      "inline_bytes": 10,
+      "inline_offsets": [
+        [
+          26,
+          31
+        ],
+        [
+          41,
+          46
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        4978,
+        5029
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_13e6_",
+      "object": "mapview.obj",
+      "raw_offset": 526098,
+      "bytes": 15,
+      "compiler_bytes": 0,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          15
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        5096,
+        5111
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_140c_",
+      "object": "mapview.obj",
+      "raw_offset": 526136,
+      "bytes": 15,
+      "compiler_bytes": 0,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          15
+        ]
+      ],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        5134,
+        5149
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_142f_",
+      "object": "mapview.obj",
+      "raw_offset": 526171,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        5169,
+        5171
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_143f_",
+      "object": "mapview.obj",
+      "raw_offset": 526187,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        5185,
+        5187
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_145e_",
+      "object": "mapview.obj",
+      "raw_offset": 526218,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        5216,
+        5218
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_14f4_",
+      "object": "mapview.obj",
+      "raw_offset": 526368,
+      "bytes": 16,
+      "compiler_bytes": 16,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_view_",
+      "compiler_slice": [
+        5366,
+        5382
+      ],
+      "compiler_public_bytes": 5382
+    },
+    {
+      "symbol": "map_view_51c_",
+      "object": "mapmask.obj",
+      "raw_offset": 522312,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_mask_",
+      "compiler_slice": [
+        1308,
+        1310
+      ],
+      "compiler_public_bytes": 5370
+    },
+    {
+      "symbol": "map_view_638_",
+      "object": "mapmask.obj",
+      "raw_offset": 522596,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_mask_",
+      "compiler_slice": [
+        1592,
+        1598
+      ],
+      "compiler_public_bytes": 5370
+    },
+    {
+      "symbol": "map_view_b5e_",
+      "object": "mapmask.obj",
+      "raw_offset": 523914,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_mask_",
+      "compiler_slice": [
+        2912,
+        2917
+      ],
+      "compiler_public_bytes": 5370
+    },
+    {
+      "symbol": "map_view_522_",
+      "object": "mapsort.obj",
+      "raw_offset": 522318,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_sort_",
+      "compiler_slice": [
+        1314,
+        1316
+      ],
+      "compiler_public_bytes": 5372
+    },
+    {
+      "symbol": "map_view_536_",
+      "object": "mapsort.obj",
+      "raw_offset": 522338,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_sort_",
+      "compiler_slice": [
+        1334,
+        1340
+      ],
+      "compiler_public_bytes": 5372
+    },
+    {
+      "symbol": "map_view_a4c_",
+      "object": "mapsort.obj",
+      "raw_offset": 523640,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_sort_",
+      "compiler_slice": [
+        2636,
+        2638
+      ],
+      "compiler_public_bytes": 5372
+    },
+    {
+      "symbol": "map_view_a7c_",
+      "object": "mapsort.obj",
+      "raw_offset": 523688,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_sort_",
+      "compiler_slice": [
+        2684,
+        2686
+      ],
+      "compiler_public_bytes": 5372
+    },
+    {
+      "symbol": "map_view_a80_",
+      "object": "mapsort.obj",
+      "raw_offset": 523692,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_sort_",
+      "compiler_slice": [
+        2688,
+        2690
+      ],
+      "compiler_public_bytes": 5372
+    },
+    {
+      "symbol": "map_view_a9d_",
+      "object": "mapsort.obj",
+      "raw_offset": 523721,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_sort_",
+      "compiler_slice": [
+        2717,
+        2719
+      ],
+      "compiler_public_bytes": 5372
+    },
+    {
+      "symbol": "map_view_abc_",
+      "object": "mapsort.obj",
+      "raw_offset": 523752,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_sort_",
+      "compiler_slice": [
+        2748,
+        2750
+      ],
+      "compiler_public_bytes": 5372
+    },
+    {
+      "symbol": "map_view_ac1_",
+      "object": "mapsort.obj",
+      "raw_offset": 523757,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_sort_",
+      "compiler_slice": [
+        2753,
+        2759
+      ],
+      "compiler_public_bytes": 5372
+    },
+    {
+      "symbol": "map_view_c7c_",
+      "object": "mapsort.obj",
+      "raw_offset": 524200,
+      "bytes": 5,
+      "compiler_bytes": 0,
+      "inline_bytes": 5,
+      "inline_offsets": [
+        [
+          0,
+          5
+        ]
+      ],
+      "compiler_public": "map_sort_",
+      "compiler_slice": [
+        3247,
+        3252
+      ],
+      "compiler_public_bytes": 5372
+    },
+    {
+      "symbol": "map_view_113c_",
+      "object": "mapsort.obj",
+      "raw_offset": 525416,
+      "bytes": 4,
+      "compiler_bytes": 4,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_sort_",
+      "compiler_slice": [
+        4404,
+        4408
+      ],
+      "compiler_public_bytes": 5372
+    },
+    {
+      "symbol": "map_view_1159_",
+      "object": "mapsort.obj",
+      "raw_offset": 525445,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_sort_",
+      "compiler_slice": [
+        4433,
+        4435
+      ],
+      "compiler_public_bytes": 5372
+    },
+    {
+      "symbol": "map_view_a5c_",
+      "object": "mapowner.obj",
+      "raw_offset": 523656,
+      "bytes": 7,
+      "compiler_bytes": 7,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_owner_",
+      "compiler_slice": [
+        2669,
+        2676
+      ],
+      "compiler_public_bytes": 5387
+    },
+    {
+      "symbol": "map_view_a66_",
+      "object": "mapowner.obj",
+      "raw_offset": 523666,
+      "bytes": 7,
+      "compiler_bytes": 7,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "map_owner_",
+      "compiler_slice": [
+        2679,
+        2686
+      ],
+      "compiler_public_bytes": 5387
+    },
+    {
+      "symbol": "map_view_1348_",
+      "object": "mapowner.obj",
+      "raw_offset": 525940,
+      "bytes": 40,
+      "compiler_bytes": 34,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ]
+      ],
+      "compiler_public": "map_owner_",
+      "compiler_slice": [
+        4943,
+        4983
+      ],
+      "compiler_public_bytes": 5387
+    }
+  ]
+}

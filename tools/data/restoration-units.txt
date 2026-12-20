@@ -787,6 +787,10 @@ engine/rotated_sprite_four_column rotfour
 engine/rotated_sprite_group_sweep rotsweep
 engine/rotated_sprite_finish rotfin
 engine/automap_entry mapentry
+engine/drawmapview mapview /4r /s /or /bt=dos /dMAP_VIEW
+engine/drawmapview mapmask /4r /s /or /bt=dos /dMAP_MASK
+engine/drawmapview mapsort /4r /s /or /bt=dos /dMAP_SORT
+engine/drawmapview mapowner /4r /s /or /bt=dos /dMAP_OWNER
 engine/automap_wall mapwall
 engine/automap_sector mapsect
 engine/automap_texture maptrans

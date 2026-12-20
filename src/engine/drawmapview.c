@@ -74,6 +74,53 @@ extern void msethlineshift(long, long);
 extern void tsethlineshift(long, long);
 #pragma aux tsethlineshift parm [eax] [ebx];
 
+/* The bundled compiler folds flag comparisons into word operations.
+ * Keep the observed operand widths and the wall component used by the
+ * length calculation. These register bindings emit no instructions. */
+#if defined(MAP_VIEW) || defined(MAP_SORT) || defined(MAP_MASK) || defined(MAP_OWNER)
+extern short in_ax(short);
+#pragma aux in_ax = parm [ax] value [ax] modify exact [];
+extern long in_eax(long);
+#pragma aux in_eax = parm [eax] value [eax] modify exact [];
+extern long in_edx(long);
+#pragma aux in_edx = parm [edx] value [edx] modify exact [];
+
+#define FLOOR_FLAGS(x) in_edx(x)
+#ifdef MAP_OWNER
+#define SIDED_FLAGS(x) in_ax(x)
+#define LAST_FLIP(x) in_ax(x)
+#else
+#define SIDED_FLAGS(x) in_eax(x)
+#define LAST_FLIP(x) (x)
+#endif
+#ifdef MAP_MASK
+#define SPRITE_FLAGS(x) in_eax(x)
+#else
+#define SPRITE_FLAGS(x) in_ax(x)
+#endif
+#else
+#define FLOOR_FLAGS(x) (x)
+#define SIDED_FLAGS(x) (x)
+#define SPRITE_FLAGS(x) (x)
+#define LAST_FLIP(x) (x)
+#endif
+
+#if defined(MAP_VIEW) || defined(MAP_SORT)
+#define WALL_COMPONENT(x) in_eax(x)
+#else
+#define WALL_COMPONENT(x) (x)
+#endif
+
+#if defined(MAP_VIEW)
+#define drawmapview map_view
+#elif defined(MAP_MASK)
+#define drawmapview map_mask
+#elif defined(MAP_SORT)
+#define drawmapview map_sort
+#elif defined(MAP_OWNER)
+#define drawmapview map_owner
+#endif
+
 extern void clearbuf(long, long, long);
 #pragma aux clearbuf = "rep stosd" parm [edi] [ecx] [eax] modify exact [edi ecx];
 extern void koutp(long, long);
@@ -161,6 +208,9 @@ void drawmapview(long dax, long day, long zoome, short ang)
     long xrepeat, yrepeat, x, y, x1, y1, x2, y2, x3, y3, x4, y4, bakx1, baky1;
     long s, w, ox, oy, startwall, cx1, cy1, cx2, cy2;
     long bakgxvect, bakgyvect, sortnum, gap, npoints;
+#ifdef MAP_SORT
+    long sprite_sector;
+#endif
     long xvect, yvect, xvect2, yvect2, daslope;
 
     beforedrawrooms = 0;
@@ -208,9 +258,9 @@ void drawmapview(long dax, long day, long zoome, short ang)
 
             /* Queue visible floor sprites before testing the sector floor. */
             for(i=headspritesect[s];i>=0;i=nextspritesect[i])
-                if ((sprite[i].cstat&48) == 32)
+                if (FLOOR_FLAGS(sprite[i].cstat&48) == 32)
                 {
-                    if ((sprite[i].cstat&(64+8)) == (64+8)) continue;
+                    if (SIDED_FLAGS(sprite[i].cstat&(64+8)) == (64+8)) continue;
                     tsprite[sortnum++].owner = i;
                 }
 
@@ -244,7 +294,7 @@ void drawmapview(long dax, long day, long zoome, short ang)
             {
                 ox = wall[wall[startwall].point2].x - wall[startwall].x;
                 oy = wall[wall[startwall].point2].y - wall[startwall].y;
-                i = msqrtasm(ox*ox+oy*oy); if (i == 0) continue;
+                i = msqrtasm(WALL_COMPONENT(ox)*ox+oy*oy); if (i == 0) continue;
                 i = 1048576/i;
                 globalx1 = mulscale10(dmulscale10(ox,bakgxvect,oy,bakgyvect),i);
                 globaly1 = mulscale10(dmulscale10(ox,bakgyvect,-oy,bakgxvect),i);
@@ -294,9 +344,16 @@ void drawmapview(long dax, long day, long zoome, short ang)
             j = i;
             while ((sprite[SORT_OWNER(j)].z > sprite[tsprite[j+gap].owner].z) && (j >= 0))
             {
+                /* The sort pass reuses the later X offset temporary. */
+#ifdef MAP_SORT
+                xoff = tsprite[j].owner;
+                tsprite[j].owner = tsprite[j+gap].owner;
+                tsprite[j+gap].owner = xoff;
+#else
                 k = tsprite[j].owner;
                 tsprite[j].owner = tsprite[j+gap].owner;
                 tsprite[j+gap].owner = k;
+#endif
                 j -= gap;
             }
         }
@@ -305,15 +362,15 @@ void drawmapview(long dax, long day, long zoome, short ang)
     for(s=sortnum-1;s>=0;s--)
     {
         spr = &sprite[tsprite[s].owner];
-        if ((spr->cstat&48) == 32)
+        if (SPRITE_FLAGS(spr->cstat&48) == 32)
         {
             npoints = 0;
 
             tilenum = spr->picnum;
             xoff = (long)((signed char)((picanm[tilenum]>>8)&255))+((long)spr->xoffset);
             yoff = (long)((signed char)((picanm[tilenum]>>16)&255))+((long)spr->yoffset);
-            if ((spr->cstat&4) > 0) xoff = -xoff;
-            if ((spr->cstat&8) > 0) yoff = -yoff;
+            if (SPRITE_FLAGS(spr->cstat&4) > 0) xoff = -xoff;
+            if (SPRITE_FLAGS(spr->cstat&8) > 0) yoff = -yoff;
 
             k = spr->ang;
             cosang = sintable[(k+512)&2047]; sinang = sintable[k];
@@ -373,10 +430,23 @@ void drawmapview(long dax, long day, long zoome, short ang)
             if ((picanm[globalpicnum]&192) != 0) globalpicnum += animateoffs((short)globalpicnum,s);
             if (waloff[globalpicnum] == 0) loadtile(globalpicnum);
             globalbufplc = waloff[globalpicnum];
+#ifdef MAP_SORT
+            sprite_sector = spr->sectnum;
+            if ((sector[sprite_sector].ceilingstat&1) > 0)
+                globalshade = sector[sprite_sector].ceilingshade;
+            else
+                globalshade = sector[sprite_sector].floorshade;
+#else
+#ifdef MAP_VIEW
+            j = sector[spr->sectnum].ceilingstat&1;
+            if (j > 0)
+#else
             if ((sector[spr->sectnum].ceilingstat&1) > 0)
+#endif
                 globalshade = ((long)sector[spr->sectnum].ceilingshade);
             else
                 globalshade = ((long)sector[spr->sectnum].floorshade);
+#endif
             globalshade = max(min(globalshade+spr->shade+6,numpalookups-1),0);
             asm3 = (long)(palookup[spr->pal]+(globalshade<<8));
             globvis = globalhisibility;
@@ -407,12 +477,12 @@ void drawmapview(long dax, long day, long zoome, short ang)
             globalposx = dmulscale28(-baky1,globalx1,-bakx1,globaly1);
             globalposy = dmulscale28(bakx1,globalx2,-baky1,globaly2);
 
-            if ((spr->cstat&2) == 0)
+            if (SPRITE_FLAGS(spr->cstat&2) == 0)
                 msethlineshift(ox,oy);
             else
                 tsethlineshift(ox,oy);
 
-            if ((spr->cstat&0x4) > 0) globalx1 = -globalx1, globaly1 = -globaly1, globalposx = -globalposx;
+            if (LAST_FLIP(spr->cstat&0x4) > 0) globalx1 = -globalx1, globaly1 = -globaly1, globalposx = -globalposx;
             asm1 = (globaly1<<2); globalx1 <<= 2; globalposx <<= (20+2);
             asm2 = (globalx2<<2); globaly2 <<= 2; globalposy <<= (20+2);
 
