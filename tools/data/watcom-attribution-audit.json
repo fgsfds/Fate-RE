@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "build_inventory_sha256": "004025da790d9f7c5e6c2e8c61196c5358f681a768ee268cd213f8461d092432",
-  "report_sha256": "1a3def2967e382d5f05fc336bf8992712ca31aef27fa31c4118355de825fbd43",
+  "build_inventory_sha256": "00d724b49ca1be212b46835aa8d067b3f0894489c7b765837169c64dd13a88b7",
+  "report_sha256": "eaf815d333a260d5f631f4f0715cdcd9a3225bf236f1c7663c680033aed2ca0c",
   "method": "Fresh Watcom 10.5 marker comparison with distinct-end retry, checked segment overrides and packed banked switch. Counts use verified placements only. Older transfer records document individual changes.",
   "code_bytes": 414639,
   "compiler_instructions": 365327,
@@ -789,7 +789,7 @@
     {
       "source": "src/engine/screencapture.c",
       "evidence": "tools/data/watcom-screencapture-transfer.json",
-      "sha256": "25e9bf33774a00d779ac09b6f8473cdeb25d6929586207f9e123c22ca3777b09"
+      "sha256": "578be0700f767d4425d127df3350f1695ec13817eca2054d64d2991434ba4d36"
     },
     {
       "source": "src/fate/actor_profile_one_mode_one.c",

@@ -4,12 +4,15 @@
 // This file has been modified from Ken Silverman's original release.
 
 /* Nearest palette initialization and search. See docs/BUILD-SOURCE-REFERENCES.md. */
-extern unsigned char palette[768], pow2char[], coldist[8], colhere[125], colhead[1000];
+extern char pow2char[];
+extern unsigned char palette[768], coldist[8], colhere[125], colhead[1000];
 extern long colnext[], colscan[], rdist[], gdist[], bdist[];
 #define FASTPALGRIDSIZ 8
 
+#ifndef FATE_ENGINE_UNIT
 extern void finish_palette_lookup(void);
 #pragma aux finish_palette_lookup aborts modify exact [];
+#endif
 
 /* Both clears follow PRAGMAS.H clearbufbyte. The branch and count
    calculations are C. The string stores and the two alignment tests keep
@@ -125,14 +128,20 @@ void initialize_color_lookup(int rscale, int gscale, int bscale)
     i = colscan[13];
     colscan[13] = colscan[26];
     colscan[26] = i;
+#ifndef FATE_ENGINE_UNIT
     finish_palette_lookup();
+#endif
 }
 
 #define min(a,b) ((a)<(b)?(a):(b))
 
+#ifdef FATE_ENGINE_UNIT
+#define finish_color_search(index) (index)
+#else
 /* Return through the shared stack cleanup with the winning index in EAX. */
 extern long finish_color_search(long);
 #pragma aux finish_color_search aborts parm [eax] modify exact [eax];
+#endif
 
 long getclosestcol(long r, long g, long b)
 {

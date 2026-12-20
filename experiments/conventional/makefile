@@ -21,6 +21,15 @@ game : $(GAME) .SYMBOLIC
 
 engine : engine.lib .SYMBOLIC
 
+# Compile the shared-return trial independently of the three link targets.
+native : native.lib .SYMBOLIC
+
+engunit.obj : engunit.c planes.c transcol.c loadart.c scrncap.c ceilspr.c &
+             ceilscan.c ceilhl.c palinit.c setbrigh.c
+
+native.lib : engunit.obj
+    $(AR) native.lib /n /b +engunit.obj
+
 .c.obj :
     $(CC) $< $(CFLAGS) /fo=$@
 

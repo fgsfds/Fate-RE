@@ -42,7 +42,8 @@ extern long globalx1, globalx2, globaly1, globaly2, globalxpanning, globalypanni
 extern long globalorientation, globalzd, globalshade, globvis, base_plane_visibility, globalbufplc;
 extern long half_view_width, lastx[], waloff[], picanm[], fpuasm;
 extern char *palookup[], *current_palookup;
-extern char tile_x_shift, tile_y_shift, walock[], gotpic[], pow2char[], picsiz[];
+extern char tile_x_shift, tile_y_shift, gotpic[], pow2char[];
+extern unsigned char walock[], picsiz[];
 extern short globalpicnum, tilesizx[], tilesizy[];
 extern short upper_plane_edge[], lower_clip_edge[], upper_clip_edge[], lower_plane_edge[];
 extern unsigned short sqrtable[];

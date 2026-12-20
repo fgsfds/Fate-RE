@@ -18,8 +18,10 @@ extern long art_cache_bytes, art_tile_cache;
 /* The original gotpic bitmap tracks visibility for 4,096 tiles. */
 extern long art_tile_locks[];
 
+#ifndef FATE_ENGINE_UNIT
 extern void finish_tile_load(void);
 #pragma aux finish_tile_load aborts modify exact [];
+#endif
 extern void shutdown_close_art(long handle);
 #pragma aux shutdown_close_art parm [eax] modify exact [eax];
 extern long open_tile_art(const char *file, long mode);
@@ -44,10 +46,12 @@ extern void initcache(long address, long size);
 extern void clearbuf(long address, long dwords, long value);
 #pragma aux clearbuf = "rep stosd" parm [edi] [ecx] [eax] modify exact [edi ecx];
 
+#ifndef FATE_ENGINE_UNIT
 /* Like loadtile, the loader exits through the shared six-register return.
    Release its three local slots with the result in EAX. */
 extern void release_art_frame(long result);
 #pragma aux release_art_frame = "add esp,12" parm [eax] modify exact [];
+#endif
 
 void loadtile(short tile)
 {
@@ -57,10 +61,10 @@ void loadtile(short tile)
     /* The signed low word is the tile argument. Keep its full-width
        extension for the upper bound, dimensions and archive lookup. */
     if (tile < 0 || (index = tile) >= MAXTILES)
-        finish_tile_load();
+        goto done;
     size = tilesizx[index] * tilesizy[index];
     if (size <= 0)
-        finish_tile_load();
+        goto done;
 
     number = art_tile_file[index];
     if (number != loaded_art_number) {
@@ -92,7 +96,12 @@ void loadtile(short tile)
     read_tile_art(shutdown_art_handle, pixels, size);
     faketimerhandler();
     art_file_position = (unsigned long)art_tile_offsets[tile] + size;
+done:
+#ifdef FATE_ENGINE_UNIT
+    return;
+#else
     finish_tile_load();
+#endif
 }
 
 long allocatepermanenttile(short tile, long width, long height)
@@ -198,6 +207,10 @@ long load_art_files(const char *filename)
     art_file_position = 0L;
     result = 0;
 done:
+#ifdef FATE_ENGINE_UNIT
+    return result;
+#else
     release_art_frame(result);
     finish_tile_load();
+#endif
 }

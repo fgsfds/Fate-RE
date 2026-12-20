@@ -5,12 +5,14 @@
 /* See docs/BUILD-SOURCE-REFERENCES.md for the VGA helpers. */
 extern long qsetmode, ydim16, pageoffset, pow2long[];
 
-extern void koutp(unsigned, int);
-#pragma aux koutp = "out dx, al" parm [edx] [eax] modify exact [];
+extern void capture_out(unsigned, int);
+#pragma aux capture_out = "out dx, al" parm [edx] [eax] modify exact [];
 extern long readpixel(long);
 #pragma aux readpixel = "mov al, byte ptr [edi]" parm nomemory [edi] value [eax] modify exact [eax];
+#ifndef FATE_ENGINE_UNIT
 extern long finish_planar_pixel(long);
 #pragma aux finish_planar_pixel aborts parm [eax] modify exact [];
+#endif
 
 /* Read all four planes at the same aperture address. Each read
  * replaces AL. The one-bit mask ignores all higher bytes. */
@@ -26,24 +28,28 @@ long readpixel16(long p)
         p += pageoffset;
     p >>= 3;
 
-    koutp(0x3ce, 4);
-    koutp(0x3cf, 0);
+    capture_out(0x3ce, 4);
+    capture_out(0x3cf, 0);
     color = (readpixel(p + 0xa0000) & mask) > 0;
-    koutp(0x3cf, 1);
+    capture_out(0x3cf, 1);
     color += ((readpixel(p + 0xa0000) & mask) > 0) << 1;
-    koutp(0x3cf, 2);
+    capture_out(0x3cf, 2);
     color += ((readpixel(p + 0xa0000) & mask) > 0) << 2;
-    koutp(0x3cf, 3);
+    capture_out(0x3cf, 3);
     color += ((readpixel(p + 0xa0000) & mask) > 0) << 3;
+#ifdef FATE_ENGINE_UNIT
+    return color;
+#else
     return finish_planar_pixel(color);
+#endif
 }
 
 /* PCX capture, adapted from ENGINE.C. The active video mode stays fixed
  * during capture. The encoder reads one pixel ahead, even at the last
  * pixel. Both the framebuffer and the planar reader must allow that read. */
 extern unsigned char pcx_header[], capture_buffer[], capture_palette16[];
-extern unsigned char *frameplace, *chainplace;
-extern unsigned char chainstat;
+extern long frameplace, chainplace;
+extern char chainstat;
 extern long presentation_width, presentation_height;
 extern short capture_sequence;
 extern int __cdecl open(const char *, int, ...);
@@ -71,12 +77,14 @@ extern long mul5(long);
     } \
 } while (0)
 
+#ifndef FATE_ENGINE_UNIT
 /* The shared five-register epilogue expects the caller to discard its
  * local frame and deliver the result in EAX. */
 extern void ceiling_sprite_restore_registers(int);
 #pragma aux ceiling_sprite_restore_registers aborts parm [eax] modify exact [];
 extern void release_capture_frame(void);
 #pragma aux release_capture_frame = "add esp, 18h" modify exact [];
+#endif
 
 int screencapture(char *filename, unsigned char inverse)
 {
@@ -120,8 +128,8 @@ int screencapture(char *filename, unsigned char inverse)
     write(file, pcx_header, 128);
 
     if (qsetmode == 200) {
-        if (chainstat) ptr = chainplace;
-        else ptr = frameplace;
+        if (chainstat) ptr = (unsigned char *)chainplace;
+        else ptr = (unsigned char *)frameplace;
         size = presentation_width * presentation_height;
         width = presentation_width;
     } else {
@@ -134,7 +142,7 @@ int screencapture(char *filename, unsigned char inverse)
     /* In chained mode each group of four pixels shares one address.
      * Select its read plane before sampling a pixel. */
     while (p < size) {
-        koutp(0x61, read_port(0x61) | 3);
+        capture_out(0x61, read_port(0x61) | 3);
         if (qsetmode == 200) {
             if (chainstat) {
                 write_word(0x3ce, 4 + ((p & 3) << 8));
@@ -181,7 +189,7 @@ int screencapture(char *filename, unsigned char inverse)
                 if ((unsigned)inverse == 1 && ((next & 7) == 0 || (next & 7) == 7)) next ^= 15;
             }
         }
-        koutp(0x61, read_port(0x61) & 252);
+        capture_out(0x61, read_port(0x61) & 252);
         if (length > 1 || color >= 0xc0) {
             capture_buffer[used++] = length | 0xc0;
             FLUSH_IF_FULL();
@@ -193,7 +201,7 @@ int screencapture(char *filename, unsigned char inverse)
     capture_buffer[used++] = 0x0c; /* PCX palette marker */
     FLUSH_IF_FULL();
     if (qsetmode == 200) {
-        koutp(0x3c7, 0);
+        capture_out(0x3c7, 0);
         for (i = 0; i < 768; i++) {
             capture_buffer[used++] = read_port(0x3c9) << 2;
             FLUSH_IF_FULL();
@@ -215,6 +223,10 @@ int screencapture(char *filename, unsigned char inverse)
     capture_sequence++;
     result = 0;
 done:
+#ifdef FATE_ENGINE_UNIT
+    return result;
+#else
     release_capture_frame();
     ceiling_sprite_restore_registers(result);
+#endif
 }

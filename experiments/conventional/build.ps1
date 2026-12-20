@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$Watcom,
-    [ValidateSet('all', 'game', 'engine', 'direct', 'archive', 'replay')]
+    [ValidateSet('all', 'game', 'engine', 'direct', 'archive', 'replay', 'native')]
     [string]$Target = 'all'
 )
 # Stage an isolated DOS filesystem. WMAKE owns compilation, archiving and linking.
@@ -33,6 +33,7 @@ $external = @{
     'binw/wlsystem.lnk' = '98c3b63e490e53a3518da65fd5611d96ed731edec2ee27854f6bf20cd756b0e2'
 }
 foreach ($path in $external.Keys) {
+    if ($Target -eq 'native' -and $path -notin 'binw/wmake.exe', 'binw/wlib.exe') { continue }
     Copy-PinnedInput (Join-Path $Watcom $path) $path $external[$path]
 }
 
@@ -46,6 +47,7 @@ foreach ($line in Get-Content -LiteralPath (Join-Path $root 'tools/inputs.sha256
     }
 }
 foreach ($path in 'binw/wcc386.exe', 'binw/w32run.exe', 'lib386/dos/clib3r.lib', 'lib386/dos/emu387.lib') {
+    if ($Target -eq 'native' -and $path -like 'lib386/*') { continue }
     Copy-PinnedInput (Join-Path $inputs "watcom/$path") $path $bundled["watcom/$path"]
 }
 foreach ($name in 'DOSBox.exe', 'SDL.dll', 'SDL_net.dll') {
@@ -62,11 +64,26 @@ $sources = @{
     'src/fate/interpolation.c' = 'interp.c'
     'src/fate/interpolation_draw.c' = 'intdraw.c'
 }
+if ($Target -eq 'native') {
+    $sources = @{
+        'src/engine/plane_scan.c' = 'planes.c'
+        'src/engine/transcol.c' = 'transcol.c'
+        'src/engine/load_art_files.c' = 'loadart.c'
+        'src/engine/screencapture.c' = 'scrncap.c'
+        'src/engine/ceilspr.c' = 'ceilspr.c'
+        'src/engine/ceilscan.c' = 'ceilscan.c'
+        'src/engine/ceilhl.c' = 'ceilhl.c'
+        'src/engine/initialize_color_lookup.c' = 'palinit.c'
+        'src/engine/setbrightness.c' = 'setbrigh.c'
+        'experiments/conventional/engunit.c' = 'engunit.c'
+    }
+}
 foreach ($source in $sources.Keys) {
     Copy-Item -LiteralPath (Join-Path $root $source) -Destination (Join-Path $stage $sources[$source])
 }
 foreach ($item in 'makefile', 'common.rsp', 'direct.rsp', 'archive.rsp', 'replay.rsp', 'engine.lst',
                   'host.c', 'state.c', 'returns.asm') {
+    if ($Target -eq 'native' -and $item -ne 'makefile') { continue }
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot $item) -Destination $stage
 }
 @"
@@ -137,6 +154,7 @@ $required = switch ($Target) {
     'direct'  { 'direct/trial.exe', 'direct/trial.map' }
     'archive' { 'archive/trial.exe', 'archive/trial.map', 'engine.lib' }
     'engine'  { 'engine.lib' }
+    'native'  { 'native.lib', 'engunit.obj' }
     'game'    { 'interp.obj', 'intdraw.obj' }
 }
 foreach ($name in $required) {

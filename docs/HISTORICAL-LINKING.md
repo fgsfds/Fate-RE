@@ -43,6 +43,14 @@ archive selection as explicit objects yields an identical file when the
 output basename stays fixed. The harness, storage and shared exits remain
 experimental. No game image or Python builder participates.
 
+The [shared-return trial](../experiments/conventional/README.md#compiler-generated-shared-returns)
+builds seven source groups in one translation unit. WCC386 reproduces
+all twelve cross-group returns, including a forward transfer, and keeps
+769 OMF references. This confirms that ordinary C returns can replace
+these temporary exit helpers once the intervening source is restored.
+The 10,119-byte unit is experimental and has no place in the default
+link yet.
+
 ### Build rules and source boundaries
 
 - Give WMAKE shared rules for WCC386 and NASM or an evidenced period
