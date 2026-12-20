@@ -67,6 +67,34 @@ class HistoricalHelpers(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'provenance'):
                 helpers.ranges(image, dict(members=[dict(member, member_sha256='0' * 64)]), doc)
 
+    def test_map_calls_need_the_complete_source_order_and_expansions(self):
+        self.assertEqual(Counter(helpers.OVERLAY), {'mulscale16': 15, 'dmulscale16': 26})
+        source = (helpers.ROOT / helpers.OVERLAY_SOURCE).read_text(encoding='ascii')
+        self.assertEqual(helpers.overlay_calls(source, 'draw_map_overlays'), helpers.OVERLAY)
+        bodies = {helpers.SINGLE: b'a' * 6, helpers.DOUBLE: b'b' * 15}
+        doc = dict(pins=helpers.PINS, helpers={name: dict(bytes=len(b), sha256=helpers.digest(b))
+                                              for name, b in bodies.items()})
+        image = bytearray(helpers.OVERLAY_START)
+        raw = []
+        for name in helpers.OVERLAY:
+            raw.append(dict(source=helpers.OVERLAY_SOURCE, region='CODE', component='Fate',
+                            implementation='inline assembly', evidence='source role only',
+                            bytes=len(bodies[name]), raw_offset=hex(len(image))))
+            image.extend(bodies[name])
+        for change in (raw[:-1], raw[:1] + raw[2:3] + raw[1:2] + raw[3:],
+                       [dict(raw[0], component='Build engine'), *raw[1:]],
+                       [dict(raw[0], implementation='compiler instructions'), *raw[1:]]):
+            helpers.overlay_evidence(change, image, doc)
+            self.assertFalse(any('historical_helper' in row for row in change))
+        image[-1] ^= 1
+        helpers.overlay_evidence(raw, image, doc)
+        self.assertFalse(any('historical_helper' in row for row in raw))
+        image[-1] ^= 1
+        helpers.overlay_evidence(raw, image, doc)
+        self.assertEqual(sum(r['bytes'] for r in raw), 480)
+        self.assertTrue(all(next_step(r) == 'preserve original assembly' and
+                            r['implementation'] == 'inline assembly' for r in raw))
+
     def test_reviewed_expansions(self):
         doc = json.loads(helpers.LEDGER.read_bytes())
         self.assertEqual(doc['pins'], helpers.PINS)

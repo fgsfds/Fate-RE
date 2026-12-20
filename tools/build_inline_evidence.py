@@ -105,16 +105,20 @@ def compile_helpers(header):
     return compiled_helpers(*blobs, names)
 
 
-def calls(source, name):
-    """Count named calls only in a single identifiable source definition."""
+def call_order(source, name):
+    """Find named calls in a single identifiable source definition."""
     prefix = r'^(?:(?:static|void|short|long|char|unsigned|int|inline|far|__interrupt|signed|_interrupt)\s+)*'
     matches = [m.start() for m in re.finditer(prefix + re.escape(name) + r'\s*\(', source, re.M)
                if not source[m.start():source.index('\n', m.start())].endswith(';')]
     if len(matches) != 1:
-        return Counter()
+        return []
     start = matches[0]
     body = source[start:source.index('\n}', start) + 2]
-    return Counter(re.findall(r'\b(\w+)\s*\(', re.sub(r'//[^\n]*|/\*.*?\*/', '', body, flags=re.S)))
+    return re.findall(r'\b(\w+)\s*\(', re.sub(r'//[^\n]*|/\*.*?\*/', '', body, flags=re.S))
+
+
+def calls(source, name):
+    return Counter(call_order(source, name))
 
 
 def match_sites(helpers, code, publics, fixups):
@@ -187,6 +191,45 @@ def ranges(image, evidence, ledger):
     return result
 
 
+GAME = '054f06aa497958293fe2224064d25ab752d21fc313c1dd3755ec53999ba3b67d'
+OVERLAY_SOURCE = 'src/fate/draw_map_overlays.c'
+OVERLAY_START, OVERLAY_SIZE = 0x57d9b, 4638
+# Named calls in the pinned GAME.C, drawoverheadmap. Ignore all other calls.
+SINGLE, DOUBLE = 'mulscale16', 'dmulscale16'
+OVERLAY = ((SINGLE,) * 2 + (DOUBLE,) * 4 + (SINGLE,) * 2 + (DOUBLE,) * 4 +
+           (SINGLE,) * 7 + (DOUBLE,) * 6 + (SINGLE,) * 4 + (DOUBLE,) * 12)
+
+
+def overlay_calls(text, function):
+    return tuple(n for n in call_order(text, function) if n in (SINGLE, DOUBLE))
+
+
+def overlay_evidence(rows, image, ledger):
+    """Recognize only complete marker expansions in the game source adaptation."""
+    inline = [r for r in rows if r.get('source') == OVERLAY_SOURCE
+              and r['implementation'] == 'inline assembly']
+    if not inline:
+        return
+    if ledger['pins'] != PINS or len(inline) != len(OVERLAY):
+        return
+    source = (ROOT / OVERLAY_SOURCE).read_text(encoding='ascii')
+    if overlay_calls(source, 'draw_map_overlays') != OVERLAY:
+        return
+    last = OVERLAY_START
+    for row, name in zip(inline, OVERLAY, strict=True):
+        start = int(row['raw_offset'], 0)
+        end = start + row['bytes']
+        expansion = ledger['helpers'][name]
+        if (start < last or end > OVERLAY_START + OVERLAY_SIZE or row['region'] != 'CODE'
+                or row['component'] != 'Fate' or row['evidence'] != 'source role only'
+                or row['bytes'] != expansion['bytes'] or digest(image[start:end]) != expansion['sha256']):
+            return
+        last = end
+    for row, name in zip(inline, OVERLAY, strict=True):
+        row.update(historical_assembly=True, historical_helper=name, historical_function='drawoverheadmap',
+                   evidence='GAME.C call order and verified Build helper')
+
+
 def partition(rows, sites):
     """Preserve measured assembly inside proven helpers. Leave all C owners intact."""
     starts = [lo for lo, *_ in sites]
@@ -221,7 +264,13 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('directory', type=Path, help='Pinned Build reference source directory')
     parser.add_argument('obj', type=Path, help='Original October 1995 ENGINE.OBJ for comparison')
+    parser.add_argument('--game-source', type=Path, help='Optional pinned GAME.C for the overlay call sequence')
     args = parser.parse_args()
+    if args.game_source:
+        text = checked(args.game_source, GAME).decode('cp437').replace('\r', '')
+        if overlay_calls(text, 'drawoverheadmap') != OVERLAY:
+            raise ValueError('Unexpected overhead map helper sequence in the original GAME.C')
+        print(f'PASS: {len(OVERLAY)} historical overhead map helper calls')
     result = generate(args.directory, args.obj)
     if result != json.loads(LEDGER.read_bytes()):
         raise ValueError('Historical helper evidence differs from the reviewed ledger')

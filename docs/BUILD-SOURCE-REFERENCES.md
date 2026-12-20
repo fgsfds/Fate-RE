@@ -380,6 +380,16 @@ one of 0, 1, 3, 7 and 15. It has no default assignment. The earlier
 position record is three longs wide. All 108 data operands and nine
 relative calls use named external symbols.
 
+Both builds retain 41 original fixed-point helpers in this function.
+The [helper audit](../tools/build_inline_evidence.py) verifies the call
+order in the restored source and matches each complete measured expansion
+to the historical header digest. Run its optional `--game-source GAME.C`
+check with the pinned input above to reproduce the original order.
+The 15 single products and 26 double products account for 480 inline
+bytes. The restoration planner preserves these bytes as original assembly.
+A missing marker, a reordered call or changed expansion leaves the sequence
+unclassified so it can be reviewed again.
+
 The [gameplay frame](../src/fate/render_gameplay_frame.c) adapts
 `drawscreen` from line 3407 of the same `GAME.C`. The viewport cases
 follow lines 3550–3620. Fate omits the player sprite hiding and the
