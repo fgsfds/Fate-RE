@@ -1,15 +1,15 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "build_inventory_sha256": "7d78f5e393f032fc9cd1ca5c3793d4c6ba05c51f78a8de743458205ad126ce12",
-  "report_sha256": "a5fe6e4572e4d609bdf1c2d3efa4f24aa8a1fe1cb413663a9944c8fa7621f710",
+  "build_inventory_sha256": "297d0242333eb2e42c2274ebcb8440676d88fc8b4b2435c5441734047610efcf",
+  "report_sha256": "3d2f6491cc976f48fdb4e7259cf6056d003b8900223161233d05618478d69c4c",
   "method": "Fresh Watcom 10.5 marker comparison with distinct-end retry, checked segment overrides and packed banked switch. Counts use verified placements only. Older transfer records document individual changes.",
   "code_bytes": 414639,
-  "compiler_instructions": 356424,
+  "compiler_instructions": 356926,
   "compiler_tables_and_alignment": 2661,
-  "inline_assembly": 21680,
-  "standalone_assembly": 33322,
+  "inline_assembly": 21816,
+  "standalone_assembly": 32684,
   "unattributed": 552,
-  "measured_routines": 11926,
+  "measured_routines": 12039,
   "unresolved_routines": 42,
   "reviewed_transfer_sha256": "009f4005843cd57a51d538b9336722f29ee78d51d112015884e561da07aa78c9",
   "presentation_extent_evidence_sha256": "d1f8f788c9c37eca1f37e21962d4a194315c1cc8d61a00e55d89da91b5115d32",
@@ -845,6 +845,11 @@
       "source": "src/fate/initialize_board_actors.c",
       "evidence": "tools/data/watcom-board-actor-transfer.json",
       "sha256": "339b801e2c3787adae64f0bdc8540d9204175fd3903eb193aadbe03f154d8722"
+    },
+    {
+      "source": "src/engine/clip_automap_polygon.c",
+      "evidence": "tools/data/watcom-clip-polygon-transfer.json",
+      "sha256": "d22ae22443b626dc931a84d98a1e690a8102344add173ce9574665a3c1bef251"
     }
   ],
   "text_start_transfer_sha256": "3dc510d969ab9b6e9e4303a270862301002fa7dd39d5b6267b7cce1f2876978f",

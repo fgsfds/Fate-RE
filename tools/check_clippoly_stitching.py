@@ -7,7 +7,7 @@ from struct import pack, unpack
 
 from check_clippoly_first_pass import CUTS, FRAME, RX1, RX2, RY1, RY2, IN_LINKS, OUT_LINKS
 from check_start_hook import DS, image
-from unicorn import Uc, UcError, UC_ARCH_X86, UC_MODE_32
+from unicorn import Uc, UcError, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE
 from unicorn.x86_const import UC_X86_REG_EBX, UC_X86_REG_EIP, UC_X86_REG_ESP
 
 PASSES = (
@@ -29,7 +29,7 @@ MUTATIONS = ((0x5b590, 0x7f, 0, 1), (0x5b595, 0x2c, 0, 0),
              (0x5bc23, 0x44, 2, 0))
 
 
-def check(memory, stage, points, successors, cuts):
+def check(memory, stage, points, successors, cuts, *, visited=None):
     begin, end, x_array, y_array, link_array = PASSES[stage]
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
     cpu.mem_map(0, len(memory))
@@ -42,6 +42,8 @@ def check(memory, stage, points, successors, cuts):
     cpu.mem_write(FRAME + 0x4c, pack("<I", len(cuts)))
     cpu.reg_write(UC_X86_REG_EBX, 1)
     cpu.reg_write(UC_X86_REG_ESP, FRAME)
+    if visited is not None:
+        cpu.hook_add(UC_HOOK_CODE, lambda cpu, pc, size, user: visited.add(pc))
     cpu.emu_start(begin, end, count=6000)
     assert cpu.reg_read(UC_X86_REG_EIP) == end
     assert cpu.reg_read(UC_X86_REG_ESP) == FRAME

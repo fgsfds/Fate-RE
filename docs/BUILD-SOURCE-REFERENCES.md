@@ -89,6 +89,16 @@ the original flat memory layout. The test seeds and checks this boundary.
 The new object matches all 5,380 unbound bytes at `_TEXT+0x16522` and
 all 301 symbolic operands in the historical comparison object.
 
+The [linked polygon clipper](../src/engine/clip_automap_polygon.c) follows
+Vanilla Duke `ENGINE.C` line 7415 and
+[the Build version history](https://github.com/gamesrc-ver-recreation/build/blob/88ffca1bdb8d93c731f6d02e62ae5119393bc73b/ENGINE.C#L10032).
+Fate uses the earlier 16-bit shift for viewport coordinates. The scaling
+helper takes its second argument in EBX. Its eight products and quotients
+and the 32 absolute values follow Build's register arithmetic. The full
+clipper agrees with the historical engine object through its reference to
+the common ceiling-sprite return. The compiler emits that jump as an
+external relocation in the shared-return pass.
+
 The [world sprite renderer](../src/engine/world_sprite.c) adapts
 `drawsprite` at line 5069 of the same `ENGINE.C` and the early fixed-point
 helpers in the `PRAGMAS.H` below. It indexes the temporary sprite array

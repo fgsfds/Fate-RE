@@ -182,6 +182,21 @@ return in each image. Each pass allocates and releases 200 stack bytes.
 The remaining [38 NASM branches](../src/engine/drawsprite.asm) have no
 LE fields. The sector access now comes from C with its DATA fixup.
 
+The [polygon clipper](../src/engine/clip_automap_polygon.c) keeps the
+earlier C sections. The normal C return generates the 88-byte frame release.
+The second compile with `CLIP_SHARED_RETURN` contributes just the external
+jump to the five pops and return in `ceilspritescan`. Its explicit frame
+release is outside that placement. Both Watcom versions emit the same CODE
+and fixups in each configuration. Both builds use 10.5 for these two objects.
+
+The [clipper fixture](../tools/check_clip_polygon.py) checks all 196 DATA
+sites in each object. It compares complete calls at three addresses, including
+the order of writes, preserved registers, final flags, linked outputs and
+stack depth. Of 906 instructions, 890 execute in 35 calls to the reference.
+Boundary endpoints agree on one coordinate, so 16 conditional negations
+cannot run on valid cuts. The independent stitching cases exercise all 16
+by supplying points on different coordinates at the pair loops.
+
 Both builds use the bundled compiler for [startup actor initialization](../src/fate/initialize_board_actors.c).
 Watcom 10.5 and 10.0a emit identical unbound CODE and 2,579 DATA fixups
 with `/4r /s /or /bt=dos`. The [whole-function test](../tools/check_initialize_board_actors.py)

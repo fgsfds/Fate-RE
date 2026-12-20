@@ -645,16 +645,16 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 356,424 | 85.960% |
+| Compiler-generated instructions | 356,926 | 86.081% |
 | Compiler tables and alignment | 2,661 | 0.642% |
-| Inline assembly in C objects | 21,680 | 5.229% |
-| Standalone assembly, tables and alignment | 33,322 | 8.036% |
+| Inline assembly in C objects | 21,816 | 5.261% |
+| Standalone assembly, tables and alignment | 32,684 | 7.883% |
 | Unattributed code | 552 | 0.133% |
-| **Known assembly including inline assembly** | 55,002 | 13.265% |
+| **Known assembly including inline assembly** | 54,500 | 13.144% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. If all unattributed bytes are assembly, the upper bound is
-13.398% of CODE.
+13.277% of CODE.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.
 
 Historical libraries supply the following subset of standalone
@@ -932,6 +932,15 @@ The [ownership record](../tools/data/watcom-board-actor-transfer.json)
 preserves 31,677 C bytes and adds 626 more. This replaces 4,627 separate
 C placements and 191 assembly ranges. Both builds use the complete function
 without inline assembly. The earlier 69 C units still run in regression tests.
+
+### Automap polygon clipping
+
+The [linked polygon clipper](../src/engine/clip_automap_polygon.c) at raw
+offset `0x80830` covers 3,463 bytes. The original 2,825 C bytes are intact.
+Two complete builds supply [502 more C bytes and 136 inline bytes](../tools/data/watcom-clip-polygon-transfer.json)
+in 113 placements. This retires all 638 standalone assembly bytes and their
+ten manually recorded DATA pointers. The inline instructions are the
+multiply/divide pairs and parts of Build's absolute value helpers.
 
 ### Earlier component snapshot
 

@@ -1,0 +1,1911 @@
+{
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "source_sha256": "2508f5764977796b9f537ad9e715b4e2aeb851b817d9fdc0b3c1eaf61740b5b2",
+  "objects": {
+    "clpoly.obj": {
+      "object_sha256": "595ff597ef6bb5059fb8e785da52c9a6cc6d3af38c038cf46055d5ad1f268b3e",
+      "marker_object_sha256": "29743d9326e192854777fe7dec44650eb68456d4943e91965dae98f269f237c1"
+    },
+    "clreturn.obj": {
+      "object_sha256": "b365bd0fbec98a6ca0825982f3f5374d3476f5a87ff4713d49373b89a04947e2",
+      "marker_object_sha256": "cf6d40073b4e58c17e604e415d5fc8aeb887da044f936ff064ab485c11817653"
+    }
+  },
+  "transfers": [
+    {
+      "symbol": "clip_edge_0000_",
+      "object": "clpoly.obj",
+      "raw_offset": 526384,
+      "bytes": 10,
+      "compiler_bytes": 10,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        0,
+        10
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0060_",
+      "object": "clpoly.obj",
+      "raw_offset": 526480,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        96,
+        102
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_00a6_",
+      "object": "clpoly.obj",
+      "raw_offset": 526550,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        166,
+        168
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_00da_",
+      "object": "clpoly.obj",
+      "raw_offset": 526602,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        218,
+        224
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_010c_",
+      "object": "clpoly.obj",
+      "raw_offset": 526652,
+      "bytes": 4,
+      "compiler_bytes": 0,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          0,
+          4
+        ]
+      ],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        268,
+        272
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_013b_",
+      "object": "clpoly.obj",
+      "raw_offset": 526699,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        315,
+        321
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_014b_",
+      "object": "clpoly.obj",
+      "raw_offset": 526715,
+      "bytes": 4,
+      "compiler_bytes": 0,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          0,
+          4
+        ]
+      ],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        331,
+        335
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0167_",
+      "object": "clpoly.obj",
+      "raw_offset": 526743,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        359,
+        361
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0199_",
+      "object": "clpoly.obj",
+      "raw_offset": 526793,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        409,
+        411
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_019d_",
+      "object": "clpoly.obj",
+      "raw_offset": 526797,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        413,
+        419
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_01b0_",
+      "object": "clpoly.obj",
+      "raw_offset": 526816,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        432,
+        434
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_01c3_",
+      "object": "clpoly.obj",
+      "raw_offset": 526835,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        451,
+        453
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_01d8_",
+      "object": "clpoly.obj",
+      "raw_offset": 526856,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        472,
+        474
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_01e2_",
+      "object": "clpoly.obj",
+      "raw_offset": 526866,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        482,
+        484
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_01e5_",
+      "object": "clpoly.obj",
+      "raw_offset": 526869,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        485,
+        487
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_01eb_",
+      "object": "clpoly.obj",
+      "raw_offset": 526875,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        491,
+        497
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_01f6_",
+      "object": "clpoly.obj",
+      "raw_offset": 526886,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        502,
+        504
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_01fa_",
+      "object": "clpoly.obj",
+      "raw_offset": 526890,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        506,
+        511
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0204_",
+      "object": "clpoly.obj",
+      "raw_offset": 526900,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        516,
+        521
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_020b_",
+      "object": "clpoly.obj",
+      "raw_offset": 526907,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        523,
+        528
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0258_",
+      "object": "clpoly.obj",
+      "raw_offset": 526984,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        600,
+        602
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0271_",
+      "object": "clpoly.obj",
+      "raw_offset": 527009,
+      "bytes": 4,
+      "compiler_bytes": 0,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          0,
+          4
+        ]
+      ],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        625,
+        629
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_029a_",
+      "object": "clpoly.obj",
+      "raw_offset": 527050,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        666,
+        668
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_02b4_",
+      "object": "clpoly.obj",
+      "raw_offset": 527076,
+      "bytes": 12,
+      "compiler_bytes": 8,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          8,
+          12
+        ]
+      ],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        692,
+        704
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_02ec_",
+      "object": "clpoly.obj",
+      "raw_offset": 527132,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        748,
+        750
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_030a_",
+      "object": "clpoly.obj",
+      "raw_offset": 527162,
+      "bytes": 4,
+      "compiler_bytes": 0,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          0,
+          4
+        ]
+      ],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        778,
+        782
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_032b_",
+      "object": "clpoly.obj",
+      "raw_offset": 527195,
+      "bytes": 8,
+      "compiler_bytes": 4,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          4,
+          8
+        ]
+      ],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        811,
+        819
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0354_",
+      "object": "clpoly.obj",
+      "raw_offset": 527236,
+      "bytes": 4,
+      "compiler_bytes": 0,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          0,
+          4
+        ]
+      ],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        852,
+        856
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0360_",
+      "object": "clpoly.obj",
+      "raw_offset": 527248,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        864,
+        866
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0397_",
+      "object": "clpoly.obj",
+      "raw_offset": 527303,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        919,
+        925
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_03a2_",
+      "object": "clpoly.obj",
+      "raw_offset": 527314,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        930,
+        936
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_03ea_",
+      "object": "clpoly.obj",
+      "raw_offset": 527386,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        1002,
+        1004
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_041e_",
+      "object": "clpoly.obj",
+      "raw_offset": 527438,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        1054,
+        1060
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0450_",
+      "object": "clpoly.obj",
+      "raw_offset": 527488,
+      "bytes": 4,
+      "compiler_bytes": 0,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          0,
+          4
+        ]
+      ],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        1104,
+        1108
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_047f_",
+      "object": "clpoly.obj",
+      "raw_offset": 527535,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        1151,
+        1157
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_048f_",
+      "object": "clpoly.obj",
+      "raw_offset": 527551,
+      "bytes": 4,
+      "compiler_bytes": 0,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          0,
+          4
+        ]
+      ],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        1167,
+        1171
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_04ab_",
+      "object": "clpoly.obj",
+      "raw_offset": 527579,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        1195,
+        1197
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_04dd_",
+      "object": "clpoly.obj",
+      "raw_offset": 527629,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        1245,
+        1247
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_04e1_",
+      "object": "clpoly.obj",
+      "raw_offset": 527633,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        1249,
+        1255
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_04f4_",
+      "object": "clpoly.obj",
+      "raw_offset": 527652,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        1268,
+        1270
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0507_",
+      "object": "clpoly.obj",
+      "raw_offset": 527671,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        1287,
+        1289
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_051c_",
+      "object": "clpoly.obj",
+      "raw_offset": 527692,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        1308,
+        1310
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0526_",
+      "object": "clpoly.obj",
+      "raw_offset": 527702,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        1318,
+        1320
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0529_",
+      "object": "clpoly.obj",
+      "raw_offset": 527705,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        1321,
+        1323
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_052f_",
+      "object": "clpoly.obj",
+      "raw_offset": 527711,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        1327,
+        1333
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_053a_",
+      "object": "clpoly.obj",
+      "raw_offset": 527722,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        1338,
+        1344
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0545_",
+      "object": "clpoly.obj",
+      "raw_offset": 527733,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        1349,
+        1354
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_054c_",
+      "object": "clpoly.obj",
+      "raw_offset": 527740,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        1356,
+        1361
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0599_",
+      "object": "clpoly.obj",
+      "raw_offset": 527817,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        1433,
+        1435
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_05b2_",
+      "object": "clpoly.obj",
+      "raw_offset": 527842,
+      "bytes": 4,
+      "compiler_bytes": 0,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          0,
+          4
+        ]
+      ],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        1458,
+        1462
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_05db_",
+      "object": "clpoly.obj",
+      "raw_offset": 527883,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        1499,
+        1501
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_05f5_",
+      "object": "clpoly.obj",
+      "raw_offset": 527909,
+      "bytes": 12,
+      "compiler_bytes": 8,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          8,
+          12
+        ]
+      ],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        1525,
+        1537
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_062d_",
+      "object": "clpoly.obj",
+      "raw_offset": 527965,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        1581,
+        1583
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_064b_",
+      "object": "clpoly.obj",
+      "raw_offset": 527995,
+      "bytes": 4,
+      "compiler_bytes": 0,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          0,
+          4
+        ]
+      ],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        1611,
+        1615
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_066c_",
+      "object": "clpoly.obj",
+      "raw_offset": 528028,
+      "bytes": 8,
+      "compiler_bytes": 4,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          4,
+          8
+        ]
+      ],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        1644,
+        1652
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0695_",
+      "object": "clpoly.obj",
+      "raw_offset": 528069,
+      "bytes": 4,
+      "compiler_bytes": 0,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          0,
+          4
+        ]
+      ],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        1685,
+        1689
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_06a1_",
+      "object": "clpoly.obj",
+      "raw_offset": 528081,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        1697,
+        1699
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_06d8_",
+      "object": "clpoly.obj",
+      "raw_offset": 528136,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        1752,
+        1758
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_06df_",
+      "object": "clpoly.obj",
+      "raw_offset": 528143,
+      "bytes": 20,
+      "compiler_bytes": 20,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        1759,
+        1779
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0737_",
+      "object": "clpoly.obj",
+      "raw_offset": 528231,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        1847,
+        1849
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_076b_",
+      "object": "clpoly.obj",
+      "raw_offset": 528283,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        1899,
+        1905
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_079d_",
+      "object": "clpoly.obj",
+      "raw_offset": 528333,
+      "bytes": 4,
+      "compiler_bytes": 0,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          0,
+          4
+        ]
+      ],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        1949,
+        1953
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_07cc_",
+      "object": "clpoly.obj",
+      "raw_offset": 528380,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        1996,
+        2002
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_07dc_",
+      "object": "clpoly.obj",
+      "raw_offset": 528396,
+      "bytes": 4,
+      "compiler_bytes": 0,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          0,
+          4
+        ]
+      ],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        2012,
+        2016
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_07f8_",
+      "object": "clpoly.obj",
+      "raw_offset": 528424,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        2040,
+        2042
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_082a_",
+      "object": "clpoly.obj",
+      "raw_offset": 528474,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        2090,
+        2092
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_082e_",
+      "object": "clpoly.obj",
+      "raw_offset": 528478,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        2094,
+        2100
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0841_",
+      "object": "clpoly.obj",
+      "raw_offset": 528497,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        2113,
+        2115
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0854_",
+      "object": "clpoly.obj",
+      "raw_offset": 528516,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        2132,
+        2134
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0869_",
+      "object": "clpoly.obj",
+      "raw_offset": 528537,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        2153,
+        2155
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0873_",
+      "object": "clpoly.obj",
+      "raw_offset": 528547,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        2163,
+        2165
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0876_",
+      "object": "clpoly.obj",
+      "raw_offset": 528550,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        2166,
+        2168
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_087c_",
+      "object": "clpoly.obj",
+      "raw_offset": 528556,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        2172,
+        2178
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0887_",
+      "object": "clpoly.obj",
+      "raw_offset": 528567,
+      "bytes": 16,
+      "compiler_bytes": 16,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        2183,
+        2199
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0899_",
+      "object": "clpoly.obj",
+      "raw_offset": 528585,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        2201,
+        2206
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_08e6_",
+      "object": "clpoly.obj",
+      "raw_offset": 528662,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        2278,
+        2280
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_08ff_",
+      "object": "clpoly.obj",
+      "raw_offset": 528687,
+      "bytes": 4,
+      "compiler_bytes": 0,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          0,
+          4
+        ]
+      ],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        2303,
+        2307
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0928_",
+      "object": "clpoly.obj",
+      "raw_offset": 528728,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        2344,
+        2346
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0942_",
+      "object": "clpoly.obj",
+      "raw_offset": 528754,
+      "bytes": 12,
+      "compiler_bytes": 8,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          8,
+          12
+        ]
+      ],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        2370,
+        2382
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_097a_",
+      "object": "clpoly.obj",
+      "raw_offset": 528810,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        2426,
+        2428
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0998_",
+      "object": "clpoly.obj",
+      "raw_offset": 528840,
+      "bytes": 4,
+      "compiler_bytes": 0,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          0,
+          4
+        ]
+      ],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        2456,
+        2460
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_09b9_",
+      "object": "clpoly.obj",
+      "raw_offset": 528873,
+      "bytes": 8,
+      "compiler_bytes": 4,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          4,
+          8
+        ]
+      ],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        2489,
+        2497
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_09e2_",
+      "object": "clpoly.obj",
+      "raw_offset": 528914,
+      "bytes": 4,
+      "compiler_bytes": 0,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          0,
+          4
+        ]
+      ],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        2530,
+        2534
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_09ee_",
+      "object": "clpoly.obj",
+      "raw_offset": 528926,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        2542,
+        2544
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0a25_",
+      "object": "clpoly.obj",
+      "raw_offset": 528981,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        2597,
+        2603
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0a2c_",
+      "object": "clpoly.obj",
+      "raw_offset": 528988,
+      "bytes": 10,
+      "compiler_bytes": 10,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        2604,
+        2614
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0a7a_",
+      "object": "clpoly.obj",
+      "raw_offset": 529066,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        2682,
+        2684
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0aae_",
+      "object": "clpoly.obj",
+      "raw_offset": 529118,
+      "bytes": 91,
+      "compiler_bytes": 87,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          50,
+          54
+        ]
+      ],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        2734,
+        2825
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0b0f_",
+      "object": "clpoly.obj",
+      "raw_offset": 529215,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        2831,
+        2837
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0b17_",
+      "object": "clpoly.obj",
+      "raw_offset": 529223,
+      "bytes": 34,
+      "compiler_bytes": 30,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          8,
+          12
+        ]
+      ],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        2839,
+        2873
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0b3b_",
+      "object": "clpoly.obj",
+      "raw_offset": 529259,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        2875,
+        2877
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0b6d_",
+      "object": "clpoly.obj",
+      "raw_offset": 529309,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        2925,
+        2927
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0b71_",
+      "object": "clpoly.obj",
+      "raw_offset": 529313,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        2929,
+        2935
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0b84_",
+      "object": "clpoly.obj",
+      "raw_offset": 529332,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        2948,
+        2950
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0b97_",
+      "object": "clpoly.obj",
+      "raw_offset": 529351,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        2967,
+        2969
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0bac_",
+      "object": "clpoly.obj",
+      "raw_offset": 529372,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        2988,
+        2990
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0bb6_",
+      "object": "clpoly.obj",
+      "raw_offset": 529382,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        2998,
+        3000
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0bb9_",
+      "object": "clpoly.obj",
+      "raw_offset": 529385,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        3001,
+        3003
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0bbf_",
+      "object": "clpoly.obj",
+      "raw_offset": 529391,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        3007,
+        3013
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0bca_",
+      "object": "clpoly.obj",
+      "raw_offset": 529402,
+      "bytes": 16,
+      "compiler_bytes": 16,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        3018,
+        3034
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0bdc_",
+      "object": "clpoly.obj",
+      "raw_offset": 529420,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        3036,
+        3041
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0c29_",
+      "object": "clpoly.obj",
+      "raw_offset": 529497,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        3113,
+        3115
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0c42_",
+      "object": "clpoly.obj",
+      "raw_offset": 529522,
+      "bytes": 4,
+      "compiler_bytes": 0,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          0,
+          4
+        ]
+      ],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        3138,
+        3142
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0c6b_",
+      "object": "clpoly.obj",
+      "raw_offset": 529563,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        3179,
+        3181
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0c85_",
+      "object": "clpoly.obj",
+      "raw_offset": 529589,
+      "bytes": 12,
+      "compiler_bytes": 8,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          8,
+          12
+        ]
+      ],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        3205,
+        3217
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0cbd_",
+      "object": "clpoly.obj",
+      "raw_offset": 529645,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        3261,
+        3263
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0cdb_",
+      "object": "clpoly.obj",
+      "raw_offset": 529675,
+      "bytes": 4,
+      "compiler_bytes": 0,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          0,
+          4
+        ]
+      ],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        3291,
+        3295
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0cfc_",
+      "object": "clpoly.obj",
+      "raw_offset": 529708,
+      "bytes": 8,
+      "compiler_bytes": 4,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          4,
+          8
+        ]
+      ],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        3324,
+        3332
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0d25_",
+      "object": "clpoly.obj",
+      "raw_offset": 529749,
+      "bytes": 4,
+      "compiler_bytes": 0,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          0,
+          4
+        ]
+      ],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        3365,
+        3369
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0d31_",
+      "object": "clpoly.obj",
+      "raw_offset": 529761,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        3377,
+        3379
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0d68_",
+      "object": "clpoly.obj",
+      "raw_offset": 529816,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        3432,
+        3438
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_edge_0d6f_",
+      "object": "clpoly.obj",
+      "raw_offset": 529823,
+      "bytes": 19,
+      "compiler_bytes": 19,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clippoly_",
+      "compiler_slice": [
+        3439,
+        3458
+      ],
+      "compiler_public_bytes": 3464
+    },
+    {
+      "symbol": "clip_polygon_restore_",
+      "object": "clreturn.obj",
+      "raw_offset": 529842,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clip_shared_return_",
+      "compiler_slice": [
+        3458,
+        3463
+      ],
+      "compiler_public_bytes": 3463
+    }
+  ]
+}
