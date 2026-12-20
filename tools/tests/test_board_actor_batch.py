@@ -38,7 +38,8 @@ class BoardActorBatch(unittest.TestCase):
         decode.cache_clear()
         self.addCleanup(decode.cache_clear)
         with patch.dict(leaf.LEAF_CODE_SLICES, {TAIL: (PUBLIC, 10, 20, SIZE)}), \
-             patch.dict(leaf.LEAVES, {TAIL: (ADDRESS + 0x25600 + 10, 10)}), \
+             patch.dict(leaf.LEAVES, {SYMBOL: (ADDRESS + 0x25600, PHASE['end'] - PHASE['begin']),
+                                      TAIL: (ADDRESS + 0x25600 + 10, 10)}), \
              patch.object(actor, 'verify_context', wraps=actor.verify_context) as guard:
             self.assertEqual(compare(OBJECT, OBJECT, PUBLIC), (SIZE, 0, [], [], 0))
             self.assertEqual(guard.call_count, 2)  # ordinary and instrumented

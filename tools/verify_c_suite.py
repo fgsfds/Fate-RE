@@ -7605,7 +7605,7 @@ OBJECT_NAMES['sound_frame_limit_'] = 'sndlimit'
 from verify_c_leaf import ENCOUNTER_SPAWN_LAYOUT
 OBJECT_NAMES.update({p['symbol']: p['object'] for p in ENCOUNTER_SPAWN_LAYOUT['phases']})
 
-from verify_c_leaf import BOARD_ACTOR_LAYOUT, BOARD_ACTOR_CONFIGURATION_LAYOUTS, BOARD_ACTOR_PLACEMENT_LAYOUTS
+from verify_c_leaf import BOARD_ACTOR_LAYOUT, BOARD_ACTOR_CONFIGURATION_LAYOUTS
 from verify_c_leaf import INPUT_SELECTION_LAYOUT, INPUT_CURSOR_LAYOUT, INPUT_ACTIONS_LAYOUT, INPUT_FIFO_LAYOUT, INPUT_CLAMP_LAYOUT, INPUT_PLACEMENT_LAYOUTS
 for _input_layout in INPUT_PLACEMENT_LAYOUTS:
     OBJECT_NAMES.update({p['symbol']:_input_layout['context']['object'] for p in _input_layout['phases']})
@@ -7615,10 +7615,8 @@ OBJECT_NAMES.update({alias['symbol']: next(layout['context']['object'] for layou
                      for alias in _INPUT_ATTRIBUTION_ALIASES})
 OBJECT_NAMES['update_weapon_animation_'] = 'wanim'
 GROUPS['wanim'] = (1307, ('update_weapon_animation_',))
-OBJECT_NAMES.update({p['symbol']: 'actorcfg' for p in BOARD_ACTOR_LAYOUT['phases']})
-for _actor_layout in BOARD_ACTOR_PLACEMENT_LAYOUTS:
-    OBJECT_NAMES.update({p['symbol']: _actor_layout['context']['object'] for p in _actor_layout['phases']})
-    OBJECT_NAMES.update({p['symbol']: _actor_layout['context']['object'] for p in _actor_layout.get('exact_sections', [])})
+OBJECT_NAMES['initialize_board_actors_'] = 'actinit'
+GROUPS['actinit'] = (32303, ('initialize_board_actors_',))
 OBJECT_NAMES.update({'menu_entries_heading_':'entdraw','menu_entries_title_':'entdraw','menu_entries_saved_regs_':'entdraw'})
 
 OBJECT_NAMES.update({

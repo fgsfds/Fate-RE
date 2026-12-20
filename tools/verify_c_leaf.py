@@ -5433,6 +5433,16 @@ LEAF_CONTEXT_SHA256['update_weapon_animation_'] = (
 LEAF_CONTEXT_RECORD_SHA256['update_weapon_animation_'] = (
     '6e538b9ec35fa179d714754ca9f1b7bb496d0d05067f6e12e3260898b2fc37c7')
 
+FUNCTION_ADDRESSES['initialize_board_actors_'] = 0x1e91a
+LEAVES['initialize_board_actors_'] = (0x43f1a, 32303)
+LEAF_CONTEXT_LITERALS['initialize_board_actors_'] = (0, hashlib.sha256(b'').hexdigest(), {})
+LEAF_CONTEXT_SHA256['initialize_board_actors_'] = (
+    '3dafc3449e9fc84320d6528f27724c57e818d08e0e1392592bbf62ae8c6ff87c')
+LEAF_CONTEXT_RECORD_SHA256['initialize_board_actors_'] = (
+    '443ef301b743649f695a42aba8bf3f1f82fe8efc6099765e4997d654e1f7d6a8')
+
+# The earlier actor contexts remain executable regression tests. Only the
+# complete public above owns these bytes in the link and coverage inventory.
 from bind_board_actor import LAYOUT as BOARD_ACTOR_LAYOUT, INDEXED_LAYOUT as BOARD_ACTOR_INDEXED_LAYOUT, DESTINATION_LAYOUT as BOARD_ACTOR_DESTINATION_LAYOUT, CONFIGURATION_LAYOUTS as BOARD_ACTOR_CONFIGURATION_LAYOUTS, PLACEMENT_LAYOUTS as BOARD_ACTOR_PLACEMENT_LAYOUTS
 for _name, _offset in BOARD_ACTOR_LAYOUT['DATA'].items():
     if _name in DATA_OFFSETS and DATA_OFFSETS[_name] != _offset:
@@ -5440,7 +5450,6 @@ for _name, _offset in BOARD_ACTOR_LAYOUT['DATA'].items():
     DATA_OFFSETS[_name] = _offset
 for _phase in BOARD_ACTOR_LAYOUT['phases']:
     _public = _phase['public']
-    LEAVES[_phase['symbol']] = (_phase['address']+0x25600, _phase['end']-_phase['begin'])
     LEAF_CODE_SLICES[_phase['symbol']] = (_public, _phase['begin'], _phase['end'], _phase['context_size'])
     LEAF_CONTEXT_SHA256[_public] = _phase['context_sha256']
     LEAF_CONTEXT_RECORDS[_public] = BOARD_ACTOR_LAYOUT['records']
@@ -5457,10 +5466,8 @@ for _actor_layout in BOARD_ACTOR_PLACEMENT_LAYOUTS:
     LEAF_CONTEXT_RECORDS[_actor_public] = _actor_context['records']
     LEAF_CONTEXT_FIXUPS[_actor_public] = {int(k): tuple(v) for k,v in _actor_context['fixups'].items()}
     for _phase in _actor_layout['phases']:
-        LEAVES[_phase['symbol']] = (_phase['address']+0x25600, _phase['end']-_phase['begin'])
         LEAF_CODE_SLICES[_phase['symbol']] = (_actor_public, _phase['begin'], _phase['end'], _actor_context['size'])
     for _phase in _actor_layout.get('exact_sections', []):
-        LEAVES[_phase['symbol']] = (_phase['address']+0x25600, _phase['end']-_phase['begin'])
         LEAF_CODE_SLICES[_phase['symbol']] = (_actor_public, _phase['begin'], _phase['end'], _phase['context_size'])
 
 from bind_input_selection import LAYOUT as INPUT_SELECTION_LAYOUT, CURSOR_LAYOUT as INPUT_CURSOR_LAYOUT, ACTIONS_LAYOUT as INPUT_ACTIONS_LAYOUT, FIFO_LAYOUT as INPUT_FIFO_LAYOUT, CLAMP_LAYOUT as INPUT_CLAMP_LAYOUT, PLACEMENT_LAYOUTS as INPUT_PLACEMENT_LAYOUTS

@@ -635,6 +635,8 @@ fate/encounter_byte encbyte
 fate/encounter_spawn encoper /4r /s /or /bt=dos /dENCOUNTER_LATCH_CONTEXT=1 /dENCOUNTER_OPERAND_CONTEXT=1
 fate/encounter_width encwidth
 fate/weapon_animation wanim
+fate/initialize_board_actors actinit
+# Regression contexts for the former split actor initializer.
 fate/board_actor_groups actorcfg
 fate/board_actor_startup_bytes actbytes /3r /s /bt=dos
 fate/board_actor_configuration actsetup

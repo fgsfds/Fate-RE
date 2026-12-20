@@ -4028,13 +4028,6 @@ for _row in _spawn_layout['retained']:
     GROUP_SLICES[_row['symbol']] = (_row['binary_offset'], _spawn_layout['assembly_size'])
     DATA_POINTER_SITES[_row['symbol']] = tuple(_fixups)
 
-_board_actor_layout = json.loads((Path(__file__).parent/'data/board-actor-layout.json').read_text(encoding='utf-8'))
-for _row in _board_actor_layout['retained']:
-    _fields = {int(k): v for k,v in _row['fixups'].items()}
-    ROUTINES.append((_row['symbol'], 'fate/board_actor_initialization.asm', 'board_actor_initialization.bin', _row['address'], _row['size'], _fields))
-    GROUP_SLICES[_row['symbol']] = (_row['binary_offset'], _board_actor_layout['assembly_size'])
-    DATA_POINTER_SITES[_row['symbol']] = tuple(_fields)
-
 _input_selection_layout = json.loads((Path(__file__).parent/'data/input-selection-layout.json').read_text(encoding='utf-8'))
 for _row in _input_selection_layout['retained']:
     _fields = {int(k):v for k,v in _row['fixups'].items()}

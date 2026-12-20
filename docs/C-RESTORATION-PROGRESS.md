@@ -645,16 +645,16 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 355,798 | 85.809% |
+| Compiler-generated instructions | 356,424 | 85.960% |
 | Compiler tables and alignment | 2,661 | 0.642% |
 | Inline assembly in C objects | 21,680 | 5.229% |
-| Standalone assembly, tables and alignment | 33,948 | 8.187% |
+| Standalone assembly, tables and alignment | 33,322 | 8.036% |
 | Unattributed code | 552 | 0.133% |
-| **Known assembly including inline assembly** | 55,628 | 13.416% |
+| **Known assembly including inline assembly** | 55,002 | 13.265% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. If all unattributed bytes are assembly, the upper bound is
-13.549% of CODE.
+13.398% of CODE.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.
 
 Historical libraries supply the following subset of standalone
@@ -920,6 +920,18 @@ The optional compiler generates 9,858 C bytes and 1,317 inline bytes in
 105 helper expansions from one complete object. In the bundled build,
 558 of those inline bytes come from the earlier C objects. Both builds
 share the same machine code and the same six-register exit.
+
+### Board actor initialization
+
+The [startup routine](../src/fate/initialize_board_actors.c) at raw offset
+`0x43f1a` now compiles as a single 32,303-byte function. It disables 501
+actor slots and configures 115 actors. Eleven actors receive a saved
+Z coordinate and 37 receive a seventh tile. Other rows retain those fields.
+
+The [ownership record](../tools/data/watcom-board-actor-transfer.json)
+preserves 31,677 C bytes and adds 626 more. This replaces 4,627 separate
+C placements and 191 assembly ranges. Both builds use the complete function
+without inline assembly. The earlier 69 C units still run in regression tests.
 
 ### Earlier component snapshot
 

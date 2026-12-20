@@ -182,6 +182,14 @@ return in each image. Each pass allocates and releases 200 stack bytes.
 The remaining [38 NASM branches](../src/engine/drawsprite.asm) have no
 LE fields. The sector access now comes from C with its DATA fixup.
 
+Both builds use the bundled compiler for [startup actor initialization](../src/fate/initialize_board_actors.c).
+Watcom 10.5 and 10.0a emit identical unbound CODE and 2,579 DATA fixups
+with `/4r /s /or /bt=dos`. The [whole-function test](../tools/check_initialize_board_actors.py)
+checks every loader site, executes all 7,441 instructions at two addresses
+and compares the order, width and value of all 3,079 writes. Three initial
+memory patterns exercise the skipped fields and the 24-byte stack frame.
+The old actor objects are compiled for regression tests only.
+
 The [board update](../src/fate/tagcode.c) compiles to identical CODE and
 274 fixups under both versions. Both builds use the bundled compiler for
 this unit. The [fixture](../tools/check_tagcode.py) checks 253 DATA

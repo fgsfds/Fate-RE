@@ -566,15 +566,13 @@ before repeating a matrix.
   bottom-tested loops and the local count before indexing. The register
   identities emit no instructions. The former slot and tag C objects are
   independent regression tests. See [the loader](../src/fate/numbered_board_loader.c).
-- **`initialize_board_actors`:** whole typed models change store order/raw EAX;
-  contexts remain complementary.
-- **Startup health/lotag register stores:** five stores (40 bytes) change source
-  registers in the `/4r /s /or` context. Probe value-carrier width/lifetimes without
-  moving BL/BH gaps; `work/actor-word-sequence-next/02-optimized/qualification.json`.
-- **Actor 106 coordinates:** y still materializes its literal in EAX rather than
-  storing the immediate; keeping AX live only adds slot save/restore. Inspect the
-  saved renewed-index candidate before another probe.
-  `work/actor-106-y-next/HANDOFF.md`.
+- **[Startup actors](../src/fate/initialize_board_actors.c)** match under
+  both compilers. Assign every actor number to the same signed short and
+  write fields in logical record order. Watcom folds the early subscripts,
+  then keeps the slot in AX starting partway through actor 103. Explicitly
+  widening the loop variable for the inclusive upper bound preserves the
+  signed compare. Using two source paths for direct and indexed stores,
+  or copying the scheduled instruction order, disrupted register reuse.
 - **`collect_input_`** matches completely under 10.0a in
   [one C function](../src/fate/collect_input.c). Volatile key reads,
   signed mouse masks and separate horizontal, vertical and button assignments

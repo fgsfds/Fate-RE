@@ -35,9 +35,6 @@ def registrations():
 
 def mixed_routine(selector):
     """Keep original routine context after its coverage is split into phases."""
-    from verify_c_leaf import BOARD_ACTOR_LAYOUT, BOARD_ACTOR_PLACEMENT_LAYOUTS, INPUT_SELECTION_LAYOUT, INPUT_CURSOR_LAYOUT, INPUT_ACTIONS_LAYOUT, INPUT_FIFO_LAYOUT, INPUT_CLAMP_LAYOUT
-    layouts = {'initialize_board_actors': BOARD_ACTOR_LAYOUT,
-               'collect_input': INPUT_SELECTION_LAYOUT}
     name = selector.rstrip('_')
     if Path(name).stem in ('start_sequence', 'startseq'):
         from verify_assembly_suite import ROUTINES
@@ -48,26 +45,11 @@ def mixed_routine(selector):
                     bytes=parts[0][3], compiler_bytes=sum(end - begin for _, begin, end, _ in parts),
                     assembly_bytes=sum(row[4] for row in retained), objects={'startseq'},
                     assembly_symbols={row[0] for row in retained})
-    if name not in layouts:
+    if name != 'collect_input':
         return None
-    layout = layouts[name]
-    objects = ({c['object'] for c in layout['contexts']} if 'contexts' in layout
-               else {layout['context']['object']} if 'context' in layout else {layout['object']})
-    phases = list(layout['phases'])
-    if name == 'collect_input':
-        objects.add(INPUT_CURSOR_LAYOUT['context']['object'])
-        phases += INPUT_CURSOR_LAYOUT['phases']
-        objects.add(INPUT_ACTIONS_LAYOUT['context']['object'])
-        phases += INPUT_ACTIONS_LAYOUT['phases']
-        objects.add(INPUT_FIFO_LAYOUT['context']['object'])
-        phases += INPUT_FIFO_LAYOUT['phases']
-        objects.add(INPUT_CLAMP_LAYOUT['context']['object'])
-        phases += INPUT_CLAMP_LAYOUT['phases']
-    if name == 'initialize_board_actors':
-        for actor_layout in BOARD_ACTOR_PLACEMENT_LAYOUTS:
-            objects.add(actor_layout['context']['object'])
-            phases += actor_layout['phases']
-            phases += actor_layout.get('exact_sections', [])
+    from verify_c_leaf import INPUT_SELECTION_LAYOUT as layout, INPUT_PLACEMENT_LAYOUTS
+    objects = {part['context']['object'] for part in INPUT_PLACEMENT_LAYOUTS}
+    phases = [phase for part in INPUT_PLACEMENT_LAYOUTS for phase in part['phases']]
     return dict(symbol=name, loaded_address=hex(layout['original_address']),
                 bytes=layout['original_size'],
                 compiler_bytes=sum(p['end']-p['begin'] for p in phases),

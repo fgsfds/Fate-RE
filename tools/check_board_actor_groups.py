@@ -96,7 +96,13 @@ class SliceReplay:
         return bytes(data) if writes else self.data
 
 
-def execute(memory, registers, flags, body, address, *, function=False, full=False, watch=None, borrowed_stack=0, stack_bytes=24, replay=None):
+def execute(memory, registers, flags, body, address, *, function=False, full=False, watch=None, borrowed_stack=0, stack_bytes=24, replay=None, relocated_initializer=False):
+    # Several historical private helpers use the long execution budget too.
+    # Only a complete initializer has phase live-ins at these relative offsets.
+    delta = 0
+    if relocated_initializer:
+        assert function and full and len(body) == group.LAYOUT['original_size']
+        delta = address - group.LAYOUT['original_address']
     assert stack_bytes in (24,28) and (stack_bytes == 24 or function)
     assert borrowed_stack in (0,24) and not (function and borrowed_stack)
     if replay is None:
@@ -124,7 +130,7 @@ def execute(memory, registers, flags, body, address, *, function=False, full=Fal
         if watch is not None: watch(cpu,where)
         if full:
             for phase in group.LAYOUT['phases']:
-                if where == phase['address']:
+                if where == phase['address'] + delta:
                     current = tuple(cpu.reg_read(r) for r in REGS)
                     assert current == live_registers(current,phase),phase['symbol']
                     visited.add(phase['symbol'])
@@ -157,7 +163,22 @@ def _expected_actor_data(layout):
     return expected
 
 
+def bind_initializer(exe, build):
+    """Bind the sole production public and check every DOS loader site."""
+    symbol = 'initialize_board_actors_'
+    begin, size = group.LAYOUT['original_address'], group.LAYOUT['original_size']
+    blob = (build / 'actinit.obj').read_bytes()
+    raw, data = v.bind_leaf_details(blob, symbol, v.DATA_OFFSETS, address=begin)
+    assert raw == exe[begin+0x25600:begin+0x25600+size] and len(data) == 2579
+    v.verify_leaf_relocations(raw, data, read_le_fixups(exe)['pointers'], begin)
+    values = {name: DS + offset for name, offset in v.DATA_OFFSETS.items()}
+    loaded, bindings = v.bind_leaf_details(blob, symbol, values, address=begin)
+    assert bindings == {site: DS + offset for site, offset in data.items()}
+    return raw, loaded
+
+
 def bind_production(exe, build):
+    """Replay the earlier C slices against the complete compiler public."""
     layout = group.LAYOUT; blob = (build/'actorcfg.obj').read_bytes(); pointers = read_le_fixups(exe)['pointers']
     begin = layout['original_address']; size = layout['original_size']
     original_region = set(range(begin,begin+size))
@@ -202,17 +223,13 @@ def bind_production(exe, build):
             fields = {}; loaded,bindings = bind_loaded(symbol,address,fields)
             assert not fields and bindings == {k:DS+n for k,n in data.items()}
             install(address,raw,loaded)
-    assembly = (build/'asm/board_actor_initialization.bin').read_bytes()
-    assert len(assembly) == layout['assembly_size']
+    whole_raw, whole_loaded = bind_initializer(exe, build)
     for row in layout['retained']:
-        address = row['address']; offset = row['binary_offset']; raw = assembly[offset:offset+row['size']]
-        assert raw == exe[address+0x25600:address+0x25600+len(raw)]
-        fields = {int(k):n for k,n in row['fixups'].items()}
-        assert {site-address:n for site,n in pointers.between(address,address+len(raw))} == fields
-        loaded = bytearray(raw)
-        for site,target in fields.items(): loaded[site:site+4] = target.to_bytes(4,'little')
-        install(address,raw,loaded)
-    assert len(covered) == size and raw_body == exe[begin+0x25600:begin+0x25600+size]
+        start = row['address'] - begin
+        stop = start + row['size']
+        assert not row['fixups'] and whole_raw[start:stop] == whole_loaded[start:stop]
+        install(row['address'], whole_raw[start:stop], whole_loaded[start:stop])
+    assert len(covered) == size and raw_body == whole_raw and loaded_body == whole_loaded
     assert sum(len(code) for _,code,_ in slices) == 85
     return blob,bytes(loaded_body),slices
 
@@ -308,7 +325,7 @@ def main():
         assert actual == expected and actual[2][1:] == registers[1:] and actual[4] == 24
         assert actual[5] == {p['symbol'] for p in group.LAYOUT['phases']}
         whole.append(dict(seed=number,ordered_DATA_writes=len(actual[1])))
-    report = dict(status='PASS',placed_c_bytes=85,DATA_sites=13,operation_cases=cases,private_cases=cases,whole_original_placed_cases=whole,context_controls=context_controls(blob),code_controls=controls,scope='Independent final-DATA/ordered-store models for three constant actor operations; unrelated bytes, adjacent slots, unused tile fields, all registers/flags and no stack use are checked for placed slices. Full private helpers separately check modeled effects and saved registers, not raw EAX/flags equivalence. Two whole-initializer replays compare original/placed DATA/write order/registers/flags/frame and verify selected live-ins. The full 32KB initializer is not claimed as C.')
+    report = dict(status='PASS',placed_c_bytes=85,DATA_sites=13,operation_cases=cases,private_cases=cases,whole_original_placed_cases=whole,context_controls=context_controls(blob),code_controls=controls,scope='Independent final-DATA/ordered-store models for three constant actor operations; unrelated bytes, adjacent slots, unused tile fields, all registers/flags and no stack use are checked for placed slices. Full private helpers separately check modeled effects and saved registers, not raw EAX/flags equivalence. Two whole-initializer replays compare original/placed DATA/write order/registers/flags/frame and verify selected live-ins. These earlier slices are regression checks only. The full initializer has its own public and fixture.')
     args.output.write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8'); print(json.dumps(report))
 
 

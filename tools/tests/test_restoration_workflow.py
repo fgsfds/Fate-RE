@@ -107,6 +107,10 @@ class Registrations(unittest.TestCase):
                                         'write_stream_descriptor'), (0x6aebe, 124))
         context = routine_context('initialize_board_actors')
         self.assertEqual(reference_span(context, 'initialize_board_actors'), (0x1e91a, 32303))
+        self.assertIsNone(context['enclosing_routine'])
+        self.assertFalse(context['assembly'])
+        self.assertEqual([r['object'] for r in context['routines']], ['actinit'])
+        self.assertIn('check_initialize_board_actors', context['fixtures'])
 
     def test_whole_animation_preserves_reference_span(self):
         symbol = 'update_weapon_animation'
@@ -139,20 +143,16 @@ class Registrations(unittest.TestCase):
             reference_span(routine_context('dwrite'), 'dwrite')
 
     def test_mixed_context_keeps_original_span_without_claiming_whole_c_coverage(self):
-        for symbol, span in [('initialize_board_actors',(0x1e91a,32303)),
-                             ('collect_input',(0x2d51a,3097))]:
-            context = routine_context(symbol)
-            self.assertEqual(reference_span(context,symbol),span)
-            self.assertTrue(context['routines'])
-            self.assertTrue(context['assembly'])
-            enclosing = context['enclosing_routine']
-            self.assertGreater(enclosing['compiler_bytes'],0)
-            self.assertGreater(enclosing['assembly_bytes'],0)
-            self.assertEqual(enclosing['compiler_bytes']+enclosing['assembly_bytes'],span[1])
-            if symbol == 'initialize_board_actors':
-                from bind_board_actor import LAYOUT
-                self.assertEqual(enclosing['assembly_bytes'], sum(r['size'] for r in LAYOUT['retained']))
-            self.assertNotIn(symbol.rstrip('_')+'_',registrations())
+        symbol, span = 'collect_input', (0x2d51a, 3097)
+        context = routine_context(symbol)
+        self.assertEqual(reference_span(context,symbol),span)
+        self.assertTrue(context['routines'])
+        self.assertTrue(context['assembly'])
+        enclosing = context['enclosing_routine']
+        self.assertGreater(enclosing['compiler_bytes'],0)
+        self.assertGreater(enclosing['assembly_bytes'],0)
+        self.assertEqual(enclosing['compiler_bytes']+enclosing['assembly_bytes'],span[1])
+        self.assertNotIn(symbol.rstrip('_')+'_',registrations())
 
 
 class IncrementalCompiler(CompilerCacheContract, unittest.TestCase):
