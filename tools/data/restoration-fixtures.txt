@@ -391,6 +391,7 @@ check_map_overlay_floor_draw --exe {exe} --output {build}/map-overlay-floor-draw
 check_map_overlay_traversal --exe {exe} --output {build}/map-overlay-traversal.json | ovtrav mapprv2 ovmapspr ovouter ovebp
 check_map_overlay_basis --exe {exe} | ovbas
 check_map_overlay_branches --exe {exe} | ovbran ovguard
+check_inventory_panel --exe {exe} --build {build} | ivpanel ivaction ivcells ivgroups ivmasks ivarrows invpan invscrl invgrid invdraw invdrop invpick actsect
 check_inventory_panel_setup --exe {exe} | invpan
 check_inventory_panel_scroll --exe {exe} | invscrl
 check_inventory_panel_grid --exe {exe} | invgrid invdraw

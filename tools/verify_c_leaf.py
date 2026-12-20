@@ -33616,6 +33616,7 @@ import board_update_layout as _tagcode
 import clip_polygon_layout as _clip_poly
 import sprite_path_layout as _path_target
 import sprite_motion_layout as _path_motion
+import inventory_panel_layout as _panel_runs
 import frame_layout as _frame
 import menu_renderer as _menu_rows
 import player_projectile as _player_shot
@@ -33771,6 +33772,7 @@ LEAF_CONTEXT_RECORD_SHA256.update(_tagcode.RECORDS)
 LEAF_CONTEXT_RECORD_SHA256.update(_clip_poly.RECORDS)
 LEAF_CONTEXT_RECORD_SHA256.update(_path_target.RECORDS)
 LEAF_CONTEXT_RECORD_SHA256.update(_path_motion.RECORDS)
+LEAF_CONTEXT_RECORD_SHA256.update(_panel_runs.RECORDS)
 LEAF_CONTEXT_RECORD_SHA256.update(_frame.RECORDS)
 LEAF_SWITCH_PREFIXES.update({name: (_frame.BASE, _frame.SIZE, digest, (), 0, _frame.DENSE_COUNTS)
                              for name, digest in _frame.PREFIXES.items()})
@@ -33781,7 +33783,7 @@ for _unit, (_name, _, _) in _menu_rows.PUBLICS.items():
         _menu_rows.PRECEDING.get(_unit, ()), _menu_rows.TABLE_OFFSETS.get(_unit, 0))
 LEAF_SWITCH_PREFIXES.update({name: (_pages.BASE, _pages.SIZE, digest)
                              for name, digest in _pages.PREFIXES.items()})
-for _ranged in (_one_ranged, _two_ranged, _movement, _destination, _setup, _physics, _shot, _player_shot, _pages, _hitscan, _map_view, _overlay, _rotation, _worldsprite, _tagcode, _clip_poly, _path_target, _path_motion, _frame, _menu_rows):
+for _ranged in (_one_ranged, _two_ranged, _movement, _destination, _setup, _physics, _shot, _player_shot, _pages, _hitscan, _map_view, _overlay, _rotation, _worldsprite, _tagcode, _clip_poly, _path_target, _path_motion, _panel_runs, _frame, _menu_rows):
     for _public, _size, _digest in _ranged.PUBLICS.values():
         LEAF_CONTEXT_SHA256[_public] = _digest
     for _symbol, _unit, _start, _offset, _length in _ranged.placements():

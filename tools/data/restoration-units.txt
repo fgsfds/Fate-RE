@@ -868,6 +868,12 @@ fate/map_overlay_basis ovbas
 fate/map_overlay_registers ovebp
 fate/map_overlay_branches ovbran
 fate/map_overlay_outer_guard ovguard
+fate/inventory_panel ivpanel
+fate/inventory_panel ivaction /4r /s /or /bt=dos /dPANEL_ACTIONS
+fate/inventory_panel ivcells /4r /s /or /bt=dos /dPANEL_GRID
+fate/inventory_panel ivgroups /4r /s /or /bt=dos /dPANEL_GROUPS
+fate/inventory_panel ivmasks /4r /s /or /bt=dos /dPANEL_MASKS
+fate/inventory_panel ivarrows /4r /s /or /bt=dos /dPANEL_ARROWS
 fate/inventory_panel_setup invpan
 fate/inventory_panel_scroll invscrl
 fate/inventory_panel_grid invgrid

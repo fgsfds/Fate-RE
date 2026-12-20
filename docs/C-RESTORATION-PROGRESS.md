@@ -645,16 +645,16 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 357,481 | 86.215% |
+| Compiler-generated instructions | 357,735 | 86.276% |
 | Compiler tables and alignment | 2,693 | 0.649% |
 | Inline assembly in C objects | 21,681 | 5.229% |
-| Standalone assembly, tables and alignment | 32,258 | 7.780% |
+| Standalone assembly, tables and alignment | 32,004 | 7.719% |
 | Unattributed code | 526 | 0.127% |
-| **Known assembly including inline assembly** | 53,939 | 13.009% |
+| **Known assembly including inline assembly** | 53,685 | 12.947% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. If all unattributed bytes are assembly, the upper bound is
-13.136% of CODE.
+13.074% of CODE.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.
 
 Historical libraries supply the following subset of standalone
@@ -1022,6 +1022,25 @@ negations in C (eight bytes) and their two conditional jumps in assembly.
 The historical build uses inline assembly for both complete helpers.
 Its other inline instructions implement fixed-point math (90 bytes) and
 release the stack before the shared return (six bytes).
+
+### Inventory panel
+
+All 2,102 bytes of the [inventory panel](../src/fate/inventory_panel.c)
+now come from Watcom C. The build retains 1,848 bytes in 145 existing
+placements. Six builds of the complete routine supply another 254 bytes
+in [66 runs](../tools/inventory_panel_layout.py). The register bindings
+supply no instructions. The build still combines multiple compiler outputs.
+
+The [panel checks](../tools/check_inventory_panel.py) verify all 83 data
+references and compare the 88 control transfers across 106 basic blocks.
+Every selected instruction has the same operation and width in the
+corresponding block. All 61 newly placed jumps keep the compiler's
+displacements. No reference bytes or extracted objects enter the build.
+
+The fixture runs 51 cases on each complete compilation and on the combined
+routine at two addresses. It exercises all 567 instructions of the combined
+routine, including the scroll limits, group masks for combining and
+splitting items, cancellation and the special stock conversion for tile 671.
 
 ### Sprite movement and obstacle avoidance
 

@@ -8155,10 +8155,11 @@ import board_update_layout as _tagcode
 import clip_polygon_layout as _clip_poly
 import sprite_path_layout as _path_target
 import sprite_motion_layout as _path_motion
+import inventory_panel_layout as _panel_runs
 import frame_layout as _frame
 import menu_renderer as _menu_rows
 import player_projectile as _player_shot
-for _ranged in (_one_ranged, _two_ranged, _movement, _destination, _setup, _physics, _shot, _player_shot, _pages, _hitscan, _map_view, _overlay, _rotation, _worldsprite, _tagcode, _clip_poly, _path_target, _path_motion, _frame, _menu_rows):
+for _ranged in (_one_ranged, _two_ranged, _movement, _destination, _setup, _physics, _shot, _player_shot, _pages, _hitscan, _map_view, _overlay, _rotation, _worldsprite, _tagcode, _clip_poly, _path_target, _path_motion, _panel_runs, _frame, _menu_rows):
     _prefix = _ranged.SIZE if hasattr(_ranged, 'PREFIXES') else 0
     for _unit, (_public, _size, _) in _ranged.PUBLICS.items():
         _table = getattr(_ranged, 'TABLE_OFFSETS', {}).get(_unit, 0)

@@ -1088,79 +1088,6 @@ MASKWALLSCAN_PARTS = (
     ('maskwallscan_remainder_planar_step_branch', 0x49db8, 6),
     ('maskwallscan_remainder_last_lane_branch', 0x49dc6, 11),
 )
-INVENTORY_PANEL_PARTS = (
-    ('draw_inventory_panel', 0x11628, 9),
-    ('inventory_panel_asm_11649', 0x11649, 2),
-    ('inventory_panel_asm_1166e', 0x1166e, 5),
-    ('inventory_panel_asm_11678', 0x11678, 2),
-    ('inventory_panel_asm_1169d', 0x1169d, 2),
-    ('inventory_panel_asm_116a4', 0x116a4, 2),
-    ('inventory_panel_asm_116c9', 0x116c9, 2),
-    ('inventory_panel_asm_11739', 0x11739, 2),
-    ('inventory_panel_asm_11741', 0x11741, 2),
-    ('inventory_panel_asm_1175a', 0x1175a, 2),
-    ('inventory_panel_asm_1177e', 0x1177e, 2),
-    ('inventory_panel_asm_1178d', 0x1178d, 2),
-    ('inventory_panel_asm_117c6', 0x117c6, 2),
-    ('inventory_panel_asm_117f7', 0x117f7, 2),
-    ('inventory_panel_asm_11802', 0x11802, 2),
-    ('inventory_panel_asm_11806', 0x11806, 2),
-    ('inventory_panel_asm_1180d', 0x1180d, 2),
-    ('inventory_panel_asm_11814', 0x11814, 2),
-    ('inventory_panel_asm_11859', 0x11859, 2),
-    ('inventory_panel_asm_118aa', 0x118aa, 2),
-    ('inventory_panel_asm_118b6', 0x118b6, 2),
-    ('inventory_panel_asm_118ce', 0x118ce, 2),
-    ('inventory_panel_asm_118d9', 0x118d9, 2),
-    ('inventory_panel_asm_118de', 0x118de, 2),
-    ('inventory_panel_asm_118ea', 0x118ea, 2),
-    ('inventory_panel_asm_11902', 0x11902, 2),
-    ('inventory_panel_asm_119d7', 0x119d7, 2),
-    ('inventory_panel_asm_119f0', 0x119f0, 2),
-    ('inventory_panel_asm_119f7', 0x119f7, 2),
-    ('inventory_panel_asm_11a0f', 0x11a0f, 2),
-    ('inventory_panel_asm_11a1e', 0x11a1e, 2),
-    ('inventory_panel_asm_11a2b', 0x11a2b, 2),
-    ('inventory_panel_asm_11a34', 0x11a34, 2),
-    ('inventory_panel_asm_11a42', 0x11a42, 2),
-    ('inventory_panel_asm_11a59', 0x11a59, 2),
-    ('inventory_panel_asm_11a60', 0x11a60, 2),
-    ('inventory_panel_asm_11a67', 0x11a67, 2),
-    ('inventory_panel_asm_11ab8', 0x11ab8, 2),
-    ('inventory_panel_asm_11b43', 0x11b43, 18),
-    ('inventory_panel_asm_11b75', 0x11b75, 9),
-    ('inventory_panel_asm_11bc5', 0x11bc5, 2),
-    ('inventory_panel_asm_11bdb', 0x11bdb, 5),
-    ('inventory_panel_asm_11be7', 0x11be7, 9),
-    ('inventory_panel_asm_11bf4', 0x11bf4, 5),
-    ('inventory_panel_asm_11c01', 0x11c01, 5),
-    ('inventory_panel_asm_11c18', 0x11c18, 6),
-    ('inventory_panel_asm_11c22', 0x11c22, 27),
-    ('inventory_panel_asm_11c5e', 0x11c5e, 2),
-    ('inventory_panel_asm_11c65', 0x11c65, 4),
-    ('inventory_panel_asm_11ca2', 0x11ca2, 5),
-    ('inventory_panel_asm_11cb0', 0x11cb0, 9),
-    ('inventory_panel_asm_11cc2', 0x11cc2, 14),
-    ('inventory_panel_asm_11d12', 0x11d12, 14),
-    ('inventory_panel_asm_11d38', 0x11d38, 10),
-    ('inventory_panel_asm_11d5f', 0x11d5f, 20),
-    ('inventory_panel_asm_11dae', 0x11dae, 2),
-    ('inventory_panel_asm_11dc7', 0x11dc7, 2),
-    ('inventory_panel_asm_11e54', 0x11e54, 10),
-)
-INVENTORY_PANEL_POINTERS = {10: 0x306b98, 16: 0x306b9c, 200: 0x306b90, 207: 0x306b98, 213: 0x306b94, 220: 0x306b9c, 264: 0xff87c,
-      301: 0x83b9d, 316: 0xff87c, 326: 0xff87c, 362: 0x83e10, 403: 0xff87c, 408: 0xff877, 431: 0xff87c,
-      455: 0xff87c, 496: 0x306b90, 503: 0x306b98, 510: 0x306b94, 517: 0x306b9c, 564: 0x306b90, 571: 0x306b98,
-      578: 0x306b94, 585: 0x306b9c, 626: 0xfa994, 633: 0x82bf2, 647: 0x83e10, 659: 0x83e10, 671: 0x83e10,
-      683: 0x83e10, 699: 0x83e10, 711: 0x83e10, 723: 0x83e10, 735: 0x83e10, 805: 0x83b9d, 812: 0x83e10,
-      830: 0x82bf2, 860: 0x82bf0, 887: 0x82bf6, 956: 0x82bf6, 964: 0x83e14, 995: 0x83e14, 1020: 0x83e14,
-      1118: 0x83e10, 1199: 0x83e10, 1298: 0xfdee2, 1318: 0x83e12, 1344: 0x83e12, 1353: 0x82bf6, 1372: 0xff8dc,
-      1387: 0xff8da, 1413: 0x83b9d, 1419: 0xff8d8, 1426: 0x93654, 1432: 0xe793c, 1442: 0x83b9d, 1448: 0x82bf6,
-      1455: 0x83b9d, 1467: 0x83b9d, 1516: 0x83e14, 1583: 0x83e14, 1627: 0x83b9d, 1644: 0x83e14, 1654: 0x82bf6,
-      1742: 0x82bf2, 1750: 0x82bf0, 1773: 0x82bf6, 1811: 0x83b9d, 1820: 0x82bf6, 1833: 0x83b9d, 1877: 0x8227d,
-      1884: 0x83b9d, 1898: 0xf70c8, 1910: 0x8227d, 1917: 0x8226d, 1947: 0x83b9d, 1972: 0xff8dc, 1988: 0xff8da,
-      2002: 0xff8d8, 2009: 0x83b9d, 2017: 0x82bf6, 2026: 0x83e12, 2059: 0x82bf2, 2075: 0x82bf0}
-
 GROUSCAN_PARTS = (
     ('grouscan_asm_5f4b5', 0x5f4b5, 6),
     ('grouscan_asm_5f4d1', 0x5f4d1, 6),
@@ -2341,10 +2268,6 @@ ROUTINES = [
       66: 0x96cf7, 83: 0x96c78, 94: 0x309200, 112: 0x96c71, 140: 0x3091fe, 147: 0x309202, 166: 0x97ec4,
       191: 0x98b5c, 253: 0x96c71, 263: 0x309204, 324: 0x309212, 336: 0x309204, 344: 0x96c71, 395: 0x3091ec,
       451: 0x3091ec, 512: 0x3091ec, 526: 0x96c71, 536: 0x309204}),
-    *((name, 'fate/inventory_panel.asm', 'inventory_panel.bin', address, size,
-       {site + 0x11628 - address: target for site, target in INVENTORY_PANEL_POINTERS.items()
-        if address <= site + 0x11628 < address + size})
-      for name, address, size in INVENTORY_PANEL_PARTS),
     ('update_actor_profile_two_mode_three', 'fate/actor_profile_two_mode_three.asm', 'actor_profile_two_mode_three.bin', 0x16aa8, 1651,
      {15: 0xfdab8, 27: 0xfe0f8, 53: 0xfabc4, 59: 0xdad5c, 67: 0xdacfc, 73: 0xfe4e2, 80: 0xdad1c,
       86: 0xdad9c, 103: 0xdacfc, 118: 0xdad1c, 125: 0xdad5c, 132: 0xdad9c, 140: 0x2840b8, 146: 0x2840a8,
@@ -3338,7 +3261,7 @@ GROUP_SLICES = {
                 'thline_': (0, 290), 'thlineskipmodify_': (80, 290)}
 
 # The renderers pack their NASM sections in part order.
-for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS, DRAWALLS_PARTS, GETZRANGE_PARTS, CLIPMOVE_PARTS, GETCLIPLINES_PARTS, NEARTAG_PARTS, FILLPOLYGON_PARTS, DRAW_2D_MAP_PARTS, DRAWROOMS_PARTS, SCANSECTOR_PARTS, GROUSCAN_PARTS, INVENTORY_PANEL_PARTS, SAVE_PREVIEW_PARTS):
+for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS, DRAWALLS_PARTS, GETZRANGE_PARTS, CLIPMOVE_PARTS, GETCLIPLINES_PARTS, NEARTAG_PARTS, FILLPOLYGON_PARTS, DRAW_2D_MAP_PARTS, DRAWROOMS_PARTS, SCANSECTOR_PARTS, GROUSCAN_PARTS, SAVE_PREVIEW_PARTS):
     _group_size = sum(size for _, _, size in _parts)
     _group_offset = 0
     for _name, _, _size in _parts:
@@ -3390,9 +3313,6 @@ DATA_POINTER_SITES = {
     'move_text_rows_suffix': (),
     'draw_text_character': (15, 25, 33, 40, 47, 54, 60, 66, 83, 94, 112, 140, 147, 166,
                             191, 253, 263, 324, 336, 344, 395, 451, 512, 526, 536),
-    **{name: tuple(site + 0x11628 - address for site in INVENTORY_PANEL_POINTERS
-                   if address <= site + 0x11628 < address + size)
-       for name, address, size in INVENTORY_PANEL_PARTS},
     'update_actor_profile_two_mode_three': (15, 27, 53, 59, 67, 73, 80, 86, 103, 118, 125, 132,
                                          140, 146, 152, 158, 175, 185, 194, 204, 219, 230, 239, 276,
                                          303, 315, 325, 331, 343, 350, 357, 363, 376, 382, 394, 407,
