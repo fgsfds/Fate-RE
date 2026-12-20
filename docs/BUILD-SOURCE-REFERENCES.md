@@ -171,6 +171,21 @@ both packed and planar displays.
 
 ### Wall projection
 
+[Wall column preparation](../src/engine/prepwall.c) adapts lines 1877–1952
+of the `ENGINE.C` pinned under [whole-unit controls](#whole-unit-controls)
+and its `PRAGMAS.H` signed fixed-point helpers. The serial four-column
+loop consumes the two latest valid samples. As in that source, valid
+input must supply both samples before the first interpolation. A zero
+divisor skips the corresponding endpoint write.
+
+The comparison copy of `ENGINE.OBJ` has 919 bytes at CODE+0x3d14 with
+SHA-256 `9641774a3149312531c978807c202fa813fc60c56ecd4c3c9083196e91119df2`.
+All 51 data fixups agree by site and symbol. Only the relative operands
+at +0x356 and +0x393 differ before linking. Both jumps target the
+40-byte frame cleanup at 0x4551f. The standalone function names this
+target as a non-returning external and promotes the masked flag through
+a signed short. Watcom generates the conditional and final jumps.
+
 [The two functions](../src/engine/wall_projection.c) use the short sector
 layout and the clipping calculation in the pinned `ENGINE.C` lines
 11213–11462. Fate uses the older unscaled screen-edge rays. Historical

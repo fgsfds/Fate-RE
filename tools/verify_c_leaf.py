@@ -781,10 +781,7 @@ LEAVES['hline_'] = (0x6fdf3, 273)
 LEAVES['hline_planar_'] = (0x6ff04, 178)
 LEAVES['hline_next_plane_'] = (0x6ffb6, 114)
 LEAVES['clearview_'] = (0x82399, 751)
-LEAVES['prepwall_'] = (0x6cb1e, 300)
-LEAVES['prepwall_more_columns_'] = (0x6cc4a, 233)
-LEAVES['prepwall_last_pair_'] = (0x6cd33, 141)
-LEAVES['prepwall_last_column_'] = (0x6cdc0, 245)
+LEAVES['prepwall_'] = (0x6cb1e, 919)
 LEAVES['transmaskwallscan_'] = (0x6f3d1, 440)
 LEAVES['completemirror_'] = (0x82f1e, 1192)
 LEAVES.update({'init_fpu_callbacks_': (0x89c00, 49), 'check_fpu_callbacks_': (0x89c31, 10)})
@@ -2811,9 +2808,6 @@ FUNCTION_ADDRESSES.update({
     'select_display_page_': 0x4417c,
     'clearallviews_fill_dwords_': 0x5d114,
     'clearallviews_service_timer_': 0x5d23d,
-    'prepwall_more_columns_': 0x4764a,
-    'prepwall_last_pair_': 0x47733,
-    'prepwall_last_column_': 0x477c0,
     'wallfront_return_': 0x4551f,
     'transmaskvline_': 0x4aa28,
     'transmaskvline_pair_': 0x4abc5,

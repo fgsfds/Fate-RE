@@ -1,5 +1,6 @@
 """Check fixed-point wall projection, interpolation, clamps and horizontal flip."""
 import argparse
+from hashlib import sha256
 from pathlib import Path
 from struct import pack, unpack
 
@@ -12,13 +13,12 @@ from unicorn.x86_const import (
 
 from check_start_hook import DS, image
 from le_fixups import read_le_fixups
-from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES, bind_leaf_details, verify_leaf_relocations
+from verify_c_leaf import (
+    DATA_OFFSETS, FUNCTION_ADDRESSES, bind_leaf_details, parsed_leaf_object,
+    verify_leaf_relocations,
+)
 
 ENTRY, SIZE = 0x4751E, 919
-SPANS = (
-    ('prepwall_', ENTRY, 300), ('prepwall_more_columns_', 0x4764A, 233),
-    ('prepwall_last_pair_', 0x47733, 141), ('prepwall_last_column_', 0x477C0, 245),
-)
 RESTORE, POP_REGISTERS = 0x4551F, 0x50347
 WALL, STACK, STOP = 0x3E0000, 0x3F0000, 0x3FF000
 SCAN, WIDTH, HALF_WIDTH, PROJECTION_SCALE = 11, 320, 160, 65536
@@ -35,6 +35,9 @@ CASES = (
     ('right clamp', 160, 2, 512, 128, 16, False),
     ('flipped and clamped endpoint', 160, 7, 512, 128, 16, True),
     ('zero repeat', 160, 7, 128, -256, 0, False),
+    ('flipped single sample', 160, 0, 128, -256, 16, True),
+    ('flipped repeat above 127', 155, 11, 128, -256, 248, True),
+    ('negative denominator', 160, 6, 128, 512, 40, False),
     ('zero final denominator', 160, 1, 128, 152, 16, False),
 )
 
@@ -148,34 +151,53 @@ def run_case(code, original, left, span, rx1, rx2, repeat, flip):
     return tuple(unpack(f'<{count}i', cpu.mem_read(dest, count * 4)) for dest in outputs)
 
 
+def check_object(obj):
+    # ENGINE.OBJ has the same 51 data operands. Its two internal branches
+    # to the renderer's cleanup become relative externals in this unit.
+    segments, publics, externals, _, fixups = parsed_leaf_object(obj)
+    assert publics == ((1, 0, 'prepwall_'),)
+    code = bytes(segments[1]['data'])
+    assert sha256(code).hexdigest() == '73b79dfb8cd5d2de715b9b0f5b588c6b571077756dcfaa98185ae2321356e75a'
+    data, branches = [], []
+    for f in sorted(fixups, key=lambda fx: fx.offset):
+        assert f.segment == 1 and f.width == 4 and f.location == 9 and f.frame == (1, 2)
+        assert f.target[0] == 2 and f.displacement == 0
+        name = externals[f.target[1]]
+        if f.relative:
+            branches.append((f.offset, name))
+        else:
+            data.append(f'{f.offset}:{name}\n')
+    assert branches == [(0x356, 'wallfront_return_'), (0x393, 'wallfront_return_')]
+    assert len(data) == 51
+    assert sha256(''.join(data).encode('ascii')).hexdigest() == (
+        'a09dc9ed2ccba453d022cc3f186e3b602677faf4561bc561dbcea89cd80aa7b2'
+    )
+
+
 def check(exe, obj):
+    check_object(obj)
     original = image(exe)
-    restored = bytearray()
-    relocations = 0
-    pointers = read_le_fixups(exe)['pointers']
+    raw = ENTRY + 0x25600
+    code, references = bind_leaf_details(obj, 'prepwall_', DATA_OFFSETS, address=ENTRY,
+                                         functions=FUNCTION_ADDRESSES)
+    assert len(code) == SIZE and code == exe[raw:raw + SIZE], 'prepwall: machine code mismatch'
+    verify_leaf_relocations(code, references, read_le_fixups(exe)['pointers'], ENTRY)
+    assert len(references) == 51
     loaded = {name: offset + DS for name, offset in DATA_OFFSETS.items()}
-    for symbol, entry, length in SPANS:
-        raw = entry + 0x25600
-        code, references = bind_leaf_details(obj, symbol, DATA_OFFSETS, address=entry,
-                                             functions=FUNCTION_ADDRESSES)
-        assert len(code) == length and code == exe[raw:raw + length], f'{symbol}: machine code mismatch'
-        verify_leaf_relocations(code, references, pointers, entry)
-        relocations += len(references)
-        code, _ = bind_leaf_details(obj, symbol, loaded, address=entry, functions=FUNCTION_ADDRESSES)
-        restored.extend(code)
+    restored, _ = bind_leaf_details(obj, 'prepwall_', loaded, address=ENTRY, functions=FUNCTION_ADDRESSES)
 
     for label, code in (('original', original[ENTRY:ENTRY + SIZE]), ('restored', bytes(restored))):
         for name, *case in CASES:
             expected = projected_columns(*case)
             actual = run_case(code, original, *case)
             assert actual == expected, f'{label}: {name}: {actual} != {expected}'
-    return relocations
+    return len(references)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path, help='Pinned or byte-identical FATE.EXE')
-    parser.add_argument('object', type=Path, help='Watcom object containing the prepwall spans')
+    parser.add_argument('object', type=Path, help='Watcom object containing the prepwall function')
     args = parser.parse_args()
     relocations = check(args.executable.read_bytes(), args.object.read_bytes())
     print(f'PASS: {SIZE} bytes, {relocations} LE relocations, {len(CASES)} original and {len(CASES)} restored projection cases')

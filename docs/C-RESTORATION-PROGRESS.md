@@ -3,6 +3,14 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+[Wall column preparation](../src/engine/prepwall.c) now compiles as one
+919-byte function in both Watcom versions. The compiler generates 813
+instruction bytes, including the shared return branches and 226 bytes
+previously written in assembly. The 15 fixed-point operations retain
+106 inline bytes. The [projection fixture](../tools/check_prepwall.py)
+checks both exits, 51 data references and 14 cases covering interpolation,
+clamps, zero repeats, signed division and horizontal flips.
+
 The [palette table builder](../src/fate/palette_fade_tables.c) generates
 all 649 bytes with both Watcom compilers. A 20-byte local frame, three
 nested loop pairs and empty register constraints replace the remaining
@@ -791,16 +799,16 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 362,827 | 87.504% |
+| Compiler-generated instructions | 363,053 | 87.559% |
 | Compiler tables and alignment | 2,722 | 0.656% |
-| Inline assembly in C objects | 19,703 | 4.752% |
+| Inline assembly in C objects | 19,477 | 4.697% |
 | Standalone assembly, tables and alignment | 28,872 | 6.963% |
 | Unattributed code | 515 | 0.124% |
-| **Known assembly including inline assembly** | 48,575 | 11.715% |
+| **Known assembly including inline assembly** | 48,349 | 11.661% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. If all unattributed bytes are assembly, the upper bound is
-11.839% of CODE.
+11.785% of CODE.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.
 
 Historical libraries supply the following subset of standalone

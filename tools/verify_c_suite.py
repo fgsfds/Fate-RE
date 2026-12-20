@@ -223,9 +223,6 @@ ROUTE_ENTRIES = tuple(sorted(ROUTE_BOUNDS_ENTRIES + ROUTE_CROSSING_ENTRIES + ROU
 OBJECT_NAMES.update(dict.fromkeys(ROUTE_ENTRIES, 'routesec'))
 OBJECT_NAMES.update(dict.fromkeys(('ceilscan_', 'florscan_'), 'planes'))
 OBJECT_NAMES['prepwall_'] = 'prepwall'
-OBJECT_NAMES['prepwall_more_columns_'] = 'prepwall'
-OBJECT_NAMES['prepwall_last_pair_'] = 'prepwall'
-OBJECT_NAMES['prepwall_last_column_'] = 'prepwall'
 OBJECT_NAMES['transmaskwallscan_'] = 'transwal'
 OBJECT_NAMES['completemirror_'] = 'cmpmir'
 OBJECT_NAMES['allocate_stream_'] = 'alstream'
@@ -6676,7 +6673,7 @@ GROUPS = {
     'envcopy': (185, ENV_COPY_ENTRIES),
     'hline': (565, ('hline_', 'hline_planar_', 'hline_next_plane_')),
     'viewfill': (751, ('clearview_',)),
-    'prepwall': (919, ('prepwall_', 'prepwall_more_columns_', 'prepwall_last_pair_', 'prepwall_last_column_')),
+    'prepwall': (919, ('prepwall_',)),
     'transwal': (440, ('transmaskwallscan_',)),
     'cmpmir': (1192, ('completemirror_',)),
     'spnfpu': (59, ('init_fpu_callbacks_', 'check_fpu_callbacks_')),
