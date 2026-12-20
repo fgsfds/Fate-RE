@@ -4873,28 +4873,10 @@ DATA_OFFSETS.update({
 })
 FUNCTION_ADDRESSES.update({'spritewallfront_': 0x45527, 'drawsprite_': 0x4d6ca, 'drawmaskwall_': 0x4d193})
 
-LEAVES.update({'capture_header_mode_': (0x71a0f, 154),
-               'capture_header_planar_': (0x71aab, 100)})
-LEAF_CODE_SLICES.update({
-    'capture_header_mode_': ('capture_header_', 1, 0x9b, 259),
-    'capture_header_planar_': ('capture_header_', 0x9d, 0x101, 259),
-})
+LEAVES['screencapture_'] = (0x71968, 1319)
+FUNCTION_ADDRESSES['screencapture_'] = 0x4c368
+LEAF_CONTEXT_RECORD_SHA256['screencapture_'] = 'd960fc895b6013118f9e5172ef353ddfdeb9b65ba6c2d2240d36e9b089dd03c6'
 DATA_OFFSETS['_pcx_header'] = 0x140d5
-
-LEAVES.update({'capture_open_body_': (0x71976, 140),
-               'capture_close_success_': (0x71e71, 22)})
-LEAF_CODE_SLICES.update({
-    'capture_open_body_': ('capture_open_', 5, 0x91, 149),
-    'capture_close_success_': ('capture_close_', 1, 0x17, 25),
-})
-LEAVES.update({'capture_palette_compare_': (0x71dfd, 6),
-               'capture_palette_color_': (0x71e05, 15),
-               'capture_palette_zero_': (0x71e16, 8)})
-LEAF_CODE_SLICES.update({
-    'capture_palette_compare_': ('capture_planar_palette_', 2, 8, 39),
-    'capture_palette_color_': ('capture_planar_palette_', 0xa, 0x19, 39),
-    'capture_palette_zero_': ('capture_planar_palette_', 0x1c, 0x24, 39),
-})
 DATA_OFFSETS.update({'_capture_buffer': 0x1dda60, '_capture_palette16': 0x14155})
 DATA_OFFSETS['_capture_sequence'] = 0x140d3
 FUNCTION_ADDRESSES['_open'] = 0x61368
@@ -5501,18 +5483,6 @@ for _alias in _INPUT_ATTRIBUTION_ALIASES:
     LEAF_CODE_SLICES[_alias['symbol']] = (
         _alias['public'], _alias['begin'], _alias['end'], _input_context['size'])
 
-LEAVES.update({
-    'capture_flush_test_': (0x71e51, 2),
-    'capture_flush_buffer_': (0x71e55, 5),
-    'capture_flush_write_': (0x71e5e, 9),
-    'capture_flush_error_': (0x71d2a, 10),
-})
-LEAF_CODE_SLICES.update({
-    'capture_flush_test_': ('capture_flush_', 5, 7, 47),
-    'capture_flush_buffer_': ('capture_flush_', 9, 14, 47),
-    'capture_flush_write_': ('capture_flush_', 14, 23, 47),
-    'capture_flush_error_': ('capture_flush_', 27, 37, 47),
-})
 LEAF_CONTEXT_SHA256['capture_flush_'] = '69f7d6b5c65a64efbf1e915d2c58c6209f184cb66ec4d89bec6401af956c476a'
 LEAF_CONTEXT_FIXUPS['capture_flush_'] = {10: ('_capture_buffer', False, 0), 17: ('write_', True, 0), 28: ('close_', True, 0)}
 LEAF_CONTEXT_RECORDS['capture_flush_'] = {
@@ -33517,26 +33487,6 @@ LEAF_CODE_SLICES['movement_sign_extend_short_'] = ('movement_sign_extend_short_'
 LEAVES['movement_compare_sector_registers_'] = (0x3f260, 3)
 LEAF_CODE_SLICES['movement_compare_sector_registers_'] = ('movement_compare_sector_registers_', 0, 3, 12)
 LEAVES['mspritevline_pixel_stride_'] = (0x99f8e, 18)
-LEAVES['capture_pixel_setup_'] = (0x71b0f, 19)
-LEAVES['capture_pixel_mode_load_'] = (0x71b22, 6)
-LEAVES['capture_pixel_loop_init_'] = (0x71b72, 4)
-LEAVES['capture_legacy_geometry_'] = (0x71b60, 7)
-LEAVES['capture_display_dimensions_'] = (0x71b4d, 11)
-LEAVES['capture_scale_coordinate_'] = (0x71b67, 3)
-LEAVES['capture_vga_palette_byte_'] = (0x71db6, 16)
-LEAVES['capture_vga_palette_start_'] = (0x71daa, 10)
-LEAVES['capture_vga_palette_next_'] = (0x71dee, 7)
-LEAVES['capture_flush_complete_0_'] = (0x71d1d, 7)
-LEAF_CODE_SLICES['capture_flush_complete_0_'] = ('capture_flush_complete_', 0, 7, 16)
-LEAVES['capture_flush_complete_1_'] = (0x71d63, 7)
-LEAF_CODE_SLICES['capture_flush_complete_1_'] = ('capture_flush_complete_', 0, 7, 16)
-LEAVES['capture_flush_complete_2_'] = (0x71d95, 7)
-LEAF_CODE_SLICES['capture_flush_complete_2_'] = ('capture_flush_complete_', 0, 7, 16)
-LEAVES['capture_flush_complete_3_'] = (0x71de1, 7)
-LEAF_CODE_SLICES['capture_flush_complete_3_'] = ('capture_flush_complete_', 0, 7, 16)
-LEAVES['capture_flush_complete_4_'] = (0x71e3b, 7)
-LEAF_CODE_SLICES['capture_flush_complete_4_'] = ('capture_flush_complete_', 0, 7, 16)
-LEAF_CODE_SLICES['capture_vga_palette_next_'] = ('capture_vga_palette_next_', 0, 7, 16)
 LEAVES['graphics_cursor_step_0_'] = (0x99d0f, 6)
 LEAF_CODE_SLICES['graphics_cursor_step_0_'] = ('step_byte_up_320_', 0, 6, 7)
 LEAVES['graphics_cursor_step_1_'] = (0x99d9d, 6)
@@ -33549,7 +33499,6 @@ LEAVES['graphics_cursor_step_4_'] = (0x9a423, 6)
 LEAF_CODE_SLICES['graphics_cursor_step_4_'] = ('step_byte_down_320_', 0, 6, 7)
 LEAVES['graphics_cursor_step_5_'] = (0x9a44c, 6)
 LEAF_CODE_SLICES['graphics_cursor_step_5_'] = ('step_byte_down_320_', 0, 6, 7)
-LEAF_CODE_SLICES['capture_scale_coordinate_'] = ('capture_scale_coordinate_', 0, 3, 4)
 LEAVES['clippoly_successor_load_'] = (0x81236, 7)
 LEAF_CODE_SLICES['clippoly_successor_load_'] = ('clippoly_successor_load_', 0, 7, 8)
 LEAVES['clippoly_successor_store_'] = (0x8124b, 7)
@@ -36098,19 +36047,9 @@ LEAF_CONTEXT_SHA256['emit_line_add_prefix_'] = '9429b82b6eee1978136add5abeda665e
 LEAVES['line_add_prefix_'] = (0x990c9, 8)
 LEAF_CODE_SLICES['line_add_prefix_'] = ('emit_line_add_prefix_', 0, 8, 9)
 
-# The five full-buffer writes share a compiler-generated call sequence.
+# Keep the split PCX objects as independent controls in check_screencapture.
 LEAF_CONTEXT_FIXUPS['capture_write_full_buffer_'] = {6: ('_capture_buffer', False), 15: ('write_', True)}
-for _i, _raw in enumerate((0x71d0a, 0x71d50, 0x71d82, 0x71dce, 0x71e28)):
-    _symbol = f'capture_write_full_buffer_{_i}_'
-    LEAVES[_symbol] = (_raw, 19)
-    LEAF_CODE_SLICES[_symbol] = ('capture_write_full_buffer_', 0, 19, 19)
-
-# Both planar pixel reads share the same register-bound C call.
 LEAF_CONTEXT_FIXUPS['capture_read_pixel_'] = {5: ('readpixel16_', True)}
-for _i, _raw in enumerate((0x71bde, 0x71c43)):
-    _symbol = f'capture_read_pixel_{_i}_'
-    LEAVES[_symbol] = (_raw, 9)
-    LEAF_CODE_SLICES[_symbol] = ('capture_read_pixel_', 0, 9, 15)
 FUNCTION_ADDRESSES['readpixel16_'] = 0x4c293
 
 # Planar page presentation loads and scales the display width.
@@ -36232,8 +36171,6 @@ for _n, _raw in ((1, 0x70cb4), (2, 0x70d14), (4, 0x70d75), (8, 0x70dd8)):
     LEAVES[_symbol] = (_raw, 5)
     LEAF_CODE_SLICES[_symbol] = (_public, 0, 5, 6)
 LEAF_CONTEXT_FIXUPS['capture_byte_value_'] = {}
-LEAVES['capture_byte_value_'] = (0x71cc9, 6)
-LEAF_CODE_SLICES['capture_byte_value_'] = ('capture_byte_value_', 0, 6, 7)
 
 
 

@@ -2893,26 +2893,6 @@ DRAWSPRITE_POINTERS = {
     0x2b47: 0x306a58, 0x2b4c: 0x306a50, 0x2b52: 0x306a80, 0x2b58: 0x306b08,
     0x2b64: 0x306a50, 0x2b6e: 0x306ac0,
 }
-SCREENCAPTURE_POINTERS = {
-    0x011: 0x940d3, 0x036: 0x940d3, 0x05b: 0x940d3, 0x076: 0x940d3,
-    0x0a9: 0x940ba, 0x0b8: 0x307e90, 0x0bf: 0x940dd, 0x0c4: 0x307e90,
-    0x0d2: 0x940de, 0x0d7: 0x307e8c, 0x0de: 0x940df, 0x0e3: 0x307e8c,
-    0x0f1: 0x940e0, 0x0f6: 0x307e90, 0x0fb: 0x940e1, 0x100: 0x307e90,
-    0x10d: 0x940e2, 0x112: 0x307e8c, 0x117: 0x940e3, 0x11c: 0x307e8c,
-    0x129: 0x940e4, 0x12e: 0x940e1, 0x133: 0x94117, 0x138: 0x940e2,
-    0x13d: 0x94118, 0x145: 0x940dd, 0x14b: 0x940ba, 0x152: 0x940df,
-    0x157: 0x940ba, 0x163: 0x940de, 0x16f: 0x940e0, 0x174: 0x940ba,
-    0x17a: 0x940e1, 0x17f: 0x940e3, 0x184: 0x940ba, 0x18a: 0x940e2,
-    0x193: 0x94117, 0x19e: 0x94118, 0x1a3: 0x940e4, 0x1ad: 0x940d5,
-    0x1bc: 0x940ba, 0x1ca: 0x94003, 0x1d3: 0x306b4c, 0x1db: 0x306b74,
-    0x1e1: 0x307e90, 0x1e6: 0x307e90, 0x1ec: 0x307e8c, 0x220: 0x940ba,
-    0x233: 0x94003, 0x2a6: 0x940ba, 0x2b8: 0x94003, 0x32d: 0x940ba,
-    0x33f: 0x94003, 0x396: 0x25da5f, 0x3a8: 0x25da60, 0x3d8: 0x25da5f,
-    0x3ee: 0x25da60, 0x40d: 0x25da5f, 0x420: 0x25da60, 0x438: 0x940ba,
-    0x45a: 0x25da5f, 0x46c: 0x25da60, 0x49f: 0x94155, 0x4a8: 0x25da60,
-    0x4b2: 0x25da60, 0x4c6: 0x25da60, 0x4ee: 0x25da60, 0x511: 0x940d3,
-    0x51b: 0x940d3,
-}
 DRAWMAPVIEW_PARTS = (
     ('drawmapview_asm_59d2c', 0x59d2c, 11),
     ('drawmapview_asm_59d6a', 0x59d6a, 6),
@@ -4486,17 +4466,6 @@ ROUTINES = [
        {site + 0x59d2c - address: target for site, target in DRAWMAPVIEW_POINTERS.items()
         if address <= site + 0x59d2c < address + size})
       for name, address, size in DRAWMAPVIEW_PARTS),
-    ('screencapture_', 'engine/screencapture.asm', 'screencapture.bin', 0x4c368, 14, {}),
-    ('capture_pixels_asm_4c528', 'engine/screencapture.asm', 'screencapture.bin', 0x4c528, 37,
-     {site - 0x1c0: target for site, target in SCREENCAPTURE_POINTERS.items() if 0x1c0 <= site < 0x1e5}),
-    ('capture_pixels_display_tail', 'engine/screencapture.asm', 'screencapture.bin', 0x4c558, 8, {}),
-    ('capture_pixels_geometry_tail', 'engine/screencapture.asm', 'screencapture.bin', 0x4c56a, 8, {}),
-    ('capture_pixels_asm_4c576', 'engine/screencapture.asm', 'screencapture.bin', 0x4c576, 436,
-     {site - 0x20e: target for site, target in SCREENCAPTURE_POINTERS.items() if 0x20e <= site < 0x3c2}),
-    ('capture_pixels_tail', 'engine/screencapture.asm', 'screencapture.bin', 0x4c734, 201,
-     {site - 0x3cc: target for site, target in SCREENCAPTURE_POINTERS.items() if 0x3cc <= site < 0x495}),
-    ('capture_palette_flush', 'engine/screencapture.asm', 'screencapture.bin', 0x4c81e, 51,
-     {site - 0x4b6: target for site, target in SCREENCAPTURE_POINTERS.items() if 0x4b6 <= site < 0x4e9}),
     *((name, 'engine/drawsprite.asm', 'drawsprite.bin', address, size,
        {site + 0x4d6ca - address: target for site, target in DRAWSPRITE_POINTERS.items()
         if address <= site + 0x4d6ca < address + size})
@@ -4614,14 +4583,6 @@ ROUTINES = [
      {24: 0x306aa4, 36: 0x306aa8}),
 ]
 NON_ROUTINE_UNITS = [
-    ('capture_after_open', 'engine/screencapture.asm', 'screencapture.bin', 0x4c402, 13, {}),
-    ('capture_header_join', 'engine/screencapture.asm', 'screencapture.bin', 0x4c4a9, 2, {}),
-    ('capture_palette_choose', 'engine/screencapture.asm', 'screencapture.bin', 0x4c803, 2, {}),
-    ('capture_palette_join', 'engine/screencapture.asm', 'screencapture.bin', 0x4c814, 2, {}),
-    ('capture_flush_nonempty', 'engine/screencapture.asm', 'screencapture.bin', 0x4c853, 2, {}),
-    ('capture_flush_descriptor', 'engine/screencapture.asm', 'screencapture.bin', 0x4c85a, 4, {}),
-    ('capture_flush_status', 'engine/screencapture.asm', 'screencapture.bin', 0x4c867, 10, {}),
-    ('capture_return', 'engine/screencapture.asm', 'screencapture.bin', 0x4c887, 8, {}),
     ('code_padding_5d088', 'runtime/remaining_code_padding.asm', 'remaining_code_padding.bin', 0x5d088, 2, {}),
     ('code_padding_5ff05', 'runtime/remaining_code_padding.asm', 'remaining_code_padding.bin', 0x5ff05, 3, {}),
     ('code_padding_60321', 'runtime/remaining_code_padding.asm', 'remaining_code_padding.bin', 0x60321, 1, {}),
@@ -4916,21 +4877,6 @@ GROUP_SLICES = {
     'menu_entry_alignment': (0, 379),
     'menu_entry_dispatch': (2, 379),
 
-    'screencapture_': (0, 848),
-    'capture_after_open': (14, 848),
-    'capture_header_join': (27, 848),
-    'capture_pixels_asm_4c528': (54, 848),
-    'capture_pixels_geometry_tail': (120, 848),
-    'capture_pixels_display_tail': (102, 848),
-    'capture_pixels_asm_4c576': (132, 848),
-    'capture_pixels_tail': (568, 848),
-    'capture_palette_choose': (769, 848),
-    'capture_palette_join': (771, 848),
-    'capture_palette_flush': (773, 848),
-    'capture_flush_nonempty': (824, 848),
-    'capture_flush_descriptor': (826, 848),
-    'capture_flush_status': (830, 848),
-    'capture_return': (840, 848),
     'code_base_trap': (0, 19),
     'code_padding_5d088': (0, 257),
     'code_padding_5ff05': (2, 257),
@@ -5794,10 +5740,6 @@ DATA_POINTER_SITES = {
                       **{name: tuple(site + 0x59d2c - address for site in DRAWMAPVIEW_POINTERS
                                       if address <= site + 0x59d2c < address + size)
                          for name, address, size in DRAWMAPVIEW_PARTS},
-                      'capture_pixels_asm_4c528': tuple(site - 0x1c0 for site in SCREENCAPTURE_POINTERS if 0x1c0 <= site < 0x1e5),
-                      'capture_pixels_asm_4c576': tuple(site - 0x20e for site in SCREENCAPTURE_POINTERS if 0x20e <= site < 0x3c2),
-                      'capture_pixels_tail': tuple(site - 0x3cc for site in SCREENCAPTURE_POINTERS if 0x3cc <= site < 0x495),
-                      'capture_palette_flush': tuple(site - 0x4b6 for site in SCREENCAPTURE_POINTERS if 0x4b6 <= site < 0x4e9),
                       **{name: tuple(site + 0x4d6ca - address for site in DRAWSPRITE_POINTERS
                                      if address <= site + 0x4d6ca < address + size)
                          for name, address, size in DRAWSPRITE_PARTS},
@@ -7686,41 +7628,6 @@ for _raw in (0x990aa, 0x990c9):
     _split_assembly_c_slices(_row[0], ((_address - _row[3], _address + 8 - _row[3]),),
                              f'line_prefix_{_raw:x}')
 
-# The five capture flush paths share the cursor reset and result comparison.
-_flush_steps = {}
-for _raw in (0x71d1d, 0x71d63, 0x71d95, 0x71de1, 0x71e3b):
-    _address = _raw - 0x25600
-    _row = next(row for row in ROUTINES if row[3] <= _address and _address + 7 <= row[3] + row[4])
-    _flush_steps.setdefault(_row[0], []).append((_address - _row[3], _address + 7 - _row[3]))
-    SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
-for _symbol, _slices in _flush_steps.items():
-    _split_assembly_c_slices(_symbol, tuple(sorted(_slices)), 'flush_complete')
-
-
-# The loop branches to the comparison after the initial index increment.
-_address = 0x71dee - 0x25600
-_row = next(row for row in ROUTINES if row[3] <= _address and _address + 7 <= row[3] + row[4])
-SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
-_split_assembly_c_slices(_row[0], ((_address - _row[3], _address + 7 - _row[3]),),
-                         'vga_palette_next')
-
-
-# The VGA palette index setup precedes the component reader.
-_address = 0x71daa - 0x25600
-_row = next(row for row in ROUTINES if row[3] <= _address and _address + 10 <= row[3] + row[4])
-SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
-_split_assembly_c_slices(_row[0], ((_address - _row[3], _address + 10 - _row[3]),),
-                         'vga_palette_start')
-
-
-# The VGA palette reader supplies the port input and the PCX byte store.
-_address = 0x71db6 - 0x25600
-_row = next(row for row in ROUTINES if row[3] <= _address and _address + 16 <= row[3] + row[4])
-SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
-_split_assembly_c_slices(_row[0], ((_address - _row[3], _address + 16 - _row[3]),),
-                         'vga_palette', {_address - _row[3] + 12: 0x25da5f})
-
-
 # Reuse the verified C cursor steps in the two graphics renderers.
 _cursor_steps = {}
 for _raw in (630031, 630173, 631740, 631770, 631843, 631884):
@@ -7731,31 +7638,6 @@ for _raw in (630031, 630173, 631740, 631770, 631843, 631884):
 for _symbol, _slices in _cursor_steps.items():
     _split_assembly_c_slices(_symbol, tuple(sorted(_slices)), 'cursor_steps')
 
-
-
-# Full PCX buffer writes use the same C call sequence.
-_write_steps = {}
-for _raw in (0x71d0a, 0x71d50, 0x71d82, 0x71dce, 0x71e28):
-    _address = _raw - 0x25600
-    _row = next(row for row in ROUTINES if row[3] <= _address and _address + 19 <= row[3] + row[4])
-    _start = _address - _row[3]
-    _entry = _write_steps.setdefault(_row[0], ([], {}))
-    _entry[0].append((_start, _start + 19))
-    _entry[1][_start + 6] = 0x25da60
-    SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
-for _symbol, (_slices, _relocs) in _write_steps.items():
-    _split_assembly_c_slices(_symbol, tuple(sorted(_slices)), 'full_write', _relocs)
-
-
-# Planar capture reads use the same C call on both paths.
-_pixel_reads = {}
-for _raw in (0x71bde, 0x71c43):
-    _address = _raw - 0x25600
-    _row = next(row for row in ROUTINES if row[3] <= _address and _address + 9 <= row[3] + row[4])
-    _pixel_reads.setdefault(_row[0], []).append((_address - _row[3], _address + 9 - _row[3]))
-    SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
-for _symbol, _slices in _pixel_reads.items():
-    _split_assembly_c_slices(_symbol, tuple(sorted(_slices)), 'pixel_read')
 
 
 # Planar page width loads and shifts have intervening register updates.
@@ -7879,10 +7761,9 @@ SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
 _split_assembly_c_slices(_row[0], ((_start, _start + 15),), 'text_scroll_count',
                          {_start + 3: 0x309240, _start + 10: 0x309244})
 
-# VGA plane masks and capture byte widening.
+# VGA plane masks.
 for _raw, _size, _label in ((0x70cb4, 5, 'plane_mask'), (0x70d14, 5, 'plane_mask'),
-                           (0x70d75, 5, 'plane_mask'), (0x70dd8, 5, 'plane_mask'),
-                           (0x71cc9, 6, 'capture_byte')):
+                           (0x70d75, 5, 'plane_mask'), (0x70dd8, 5, 'plane_mask')):
     _address = _raw - 0x25600
     _row = next(row for row in ROUTINES if row[3] <= _address and _address + _size <= row[3] + row[4])
     _start = _address - _row[3]

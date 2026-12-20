@@ -1,0 +1,351 @@
+{
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "source_sha256": "55880aace4fbb77cc1323de38cb4272bd6fa97ceedb28e401e66e5b9521d1746",
+  "object_sha256": "4c643df853c6b852804a82b6a3137ceafa462aac887c155c8b295e1f170aef83",
+  "marker_object_sha256": "0f4713cd0870d231a5d1406aee1d5b7c6975de72b828c9e107c750f512feb534",
+  "symbol": "screencapture_",
+  "raw_offset": 465256,
+  "bytes": 1319,
+  "compiler_bytes": 1303,
+  "inline_bytes": 16,
+  "inline_offsets": [
+    [
+      511,
+      514
+    ],
+    [
+      539,
+      540
+    ],
+    [
+      542,
+      543
+    ],
+    [
+      591,
+      593
+    ],
+    [
+      721,
+      723
+    ],
+    [
+      885,
+      886
+    ],
+    [
+      891,
+      892
+    ],
+    [
+      1097,
+      1098
+    ],
+    [
+      1107,
+      1108
+    ],
+    [
+      1311,
+      1314
+    ]
+  ],
+  "compiler_public": "screencapture_",
+  "compiler_public_bytes": 1319,
+  "compiler_slice": [
+    0,
+    1319
+  ],
+  "previous_compiler_ranges": [
+    [
+      14,
+      154
+    ],
+    [
+      167,
+      321
+    ],
+    [
+      323,
+      423
+    ],
+    [
+      423,
+      442
+    ],
+    [
+      442,
+      448
+    ],
+    [
+      485,
+      496
+    ],
+    [
+      504,
+      511
+    ],
+    [
+      511,
+      514
+    ],
+    [
+      522,
+      526
+    ],
+    [
+      630,
+      639
+    ],
+    [
+      731,
+      740
+    ],
+    [
+      865,
+      871
+    ],
+    [
+      930,
+      949
+    ],
+    [
+      949,
+      956
+    ],
+    [
+      962,
+      972
+    ],
+    [
+      1000,
+      1019
+    ],
+    [
+      1019,
+      1026
+    ],
+    [
+      1050,
+      1069
+    ],
+    [
+      1069,
+      1076
+    ],
+    [
+      1090,
+      1097
+    ],
+    [
+      1098,
+      1100
+    ],
+    [
+      1102,
+      1107
+    ],
+    [
+      1108,
+      1118
+    ],
+    [
+      1126,
+      1145
+    ],
+    [
+      1145,
+      1152
+    ],
+    [
+      1158,
+      1165
+    ],
+    [
+      1173,
+      1179
+    ],
+    [
+      1181,
+      1196
+    ],
+    [
+      1198,
+      1206
+    ],
+    [
+      1216,
+      1235
+    ],
+    [
+      1235,
+      1242
+    ],
+    [
+      1257,
+      1259
+    ],
+    [
+      1261,
+      1266
+    ],
+    [
+      1270,
+      1279
+    ],
+    [
+      1289,
+      1311
+    ]
+  ],
+  "previous_inline_ranges": [
+    [
+      1097,
+      1098
+    ],
+    [
+      1107,
+      1108
+    ]
+  ],
+  "previous_compiler_now_inline": [
+    [
+      511,
+      514
+    ]
+  ],
+  "previous_standalone_bytes": 611,
+  "net_compiler_bytes": 597,
+  "le_pointers": 69,
+  "relative_fixups": 13,
+  "earlier_shared_control": {
+    "symbol": "capture_byte_value_",
+    "raw_offset": 466121,
+    "bytes": 6,
+    "compiler_bytes": 6,
+    "inline_bytes": 0,
+    "inline_offsets": [],
+    "compiler_public": "capture_byte_value_",
+    "compiler_slice": [
+      0,
+      6
+    ],
+    "compiler_public_bytes": 7
+  },
+  "earlier_controls": [
+    {
+      "source": "src/engine/capture_pixel_setup.c",
+      "evidence": "tools/data/watcom-capture-header-stack-transfer.json",
+      "sha256": "7db8f6d7eef47901dc36655668dd3243f7b37b1042f611e420235620c37e8a20",
+      "object": "capset.obj"
+    },
+    {
+      "source": "src/engine/capture_legacy_geometry.c",
+      "evidence": "tools/data/watcom-capture-legacy-geometry-transfer.json",
+      "sha256": "49f561b55703c15341f5e7db05be9ffd46dfc80220274340ffb0be7b2a4792d4",
+      "object": "capgeom.obj"
+    },
+    {
+      "source": "src/engine/capture_display_dimensions.c",
+      "evidence": "tools/data/watcom-capture-display-dimensions-transfer.json",
+      "sha256": "5bd73abc13470fc317deb866a0d54fed59a08ceb63805b9c8034bdb82e724604",
+      "object": "capdim.obj"
+    },
+    {
+      "source": "src/engine/capture_scale_coordinate.c",
+      "evidence": "tools/data/watcom-capture-scale-coordinate-transfer.json",
+      "sha256": "620649242844d8c5b08a8cf4673bf2e61f506c03b80a16280a1d4e45a201cea8",
+      "object": "capscale.obj"
+    },
+    {
+      "source": "src/engine/capture_vga_palette_byte.c",
+      "evidence": "tools/data/watcom-capture-vga-palette-transfer.json",
+      "sha256": "423f761b6d492e6c826e8b8c15f584a1cf65fb9d0511e06cb185502584805a68",
+      "object": "capvga.obj"
+    },
+    {
+      "source": "src/engine/capture_vga_palette_start.c",
+      "evidence": "tools/data/watcom-capture-vga-start-transfer.json",
+      "sha256": "0ed1ed1b35b4621387020f09ef967955131740558c2074a2701ca15eb28c9347",
+      "object": "capvgas.obj"
+    },
+    {
+      "source": "src/engine/capture_vga_palette_next.c",
+      "evidence": "tools/data/watcom-capture-vga-next-transfer.json",
+      "sha256": "4b019eb61479d4d6899239ab26aad4d5bd68aa42d3b32d03be2e5c896cb628bc",
+      "object": "capvgan.obj"
+    },
+    {
+      "source": "src/engine/capture_flush_complete.c",
+      "evidence": "tools/data/watcom-capture-flush-complete-0-transfer.json",
+      "sha256": "574316a923f5533acf79f65dcd673eb75aeccb63d28404214b246e6a9ee22644",
+      "object": "capdone.obj"
+    },
+    {
+      "source": "src/engine/capture_flush_complete.c",
+      "evidence": "tools/data/watcom-capture-flush-complete-1-transfer.json",
+      "sha256": "be7ac8d38c9dc82820354fee2ce3aae54577220eba4577893689eddab78e8524",
+      "object": "capdone.obj"
+    },
+    {
+      "source": "src/engine/capture_flush_complete.c",
+      "evidence": "tools/data/watcom-capture-flush-complete-2-transfer.json",
+      "sha256": "f17dfed5ef59e56ff5ddebcef963e8505cfa97d1985a0a8abe2724a3243ef1b3",
+      "object": "capdone.obj"
+    },
+    {
+      "source": "src/engine/capture_flush_complete.c",
+      "evidence": "tools/data/watcom-capture-flush-complete-3-transfer.json",
+      "sha256": "50d6611489ffaaf9ebb1d288d7efc3930c37d5ad0e1224bbe2972cf2fc680e39",
+      "object": "capdone.obj"
+    },
+    {
+      "source": "src/engine/capture_flush_complete.c",
+      "evidence": "tools/data/watcom-capture-flush-complete-4-transfer.json",
+      "sha256": "488eab0e14cd5b82b291844e6834cf78f5007a45baad64a7248a430932a85a76",
+      "object": "capdone.obj"
+    },
+    {
+      "source": "src/engine/capture_write_full_buffer.c",
+      "evidence": "tools/data/watcom-capture-full-write-0-transfer.json",
+      "sha256": "c7dd41f17b14450801106adafd898747c02652d54d74e8b7b0b8f3fc3c95869d",
+      "object": "capfull.obj"
+    },
+    {
+      "source": "src/engine/capture_write_full_buffer.c",
+      "evidence": "tools/data/watcom-capture-full-write-1-transfer.json",
+      "sha256": "ea627e121696aafa64cf2e04d67e96f9bba3045bd1ae81888eeeb960a7e3970a",
+      "object": "capfull.obj"
+    },
+    {
+      "source": "src/engine/capture_write_full_buffer.c",
+      "evidence": "tools/data/watcom-capture-full-write-2-transfer.json",
+      "sha256": "39d600dfe949980d6635dab39a04405eb38137bf41d3d89d9afdde8556c8afa3",
+      "object": "capfull.obj"
+    },
+    {
+      "source": "src/engine/capture_write_full_buffer.c",
+      "evidence": "tools/data/watcom-capture-full-write-3-transfer.json",
+      "sha256": "e10a80ed33158aac1f07a8dfb61e6176acdff3c0f2a16a85d1418a8e8e0945df",
+      "object": "capfull.obj"
+    },
+    {
+      "source": "src/engine/capture_write_full_buffer.c",
+      "evidence": "tools/data/watcom-capture-full-write-4-transfer.json",
+      "sha256": "d47f13310cb9fc53c6cf38db4860a777a1a2fc4bb0407e2aa85adb0b878443cf",
+      "object": "capfull.obj"
+    },
+    {
+      "source": "src/engine/capture_read_pixel.c",
+      "evidence": "tools/data/watcom-capture-read-pixel-0-transfer.json",
+      "sha256": "08245ee840b2ddbc82b82d8dee58c2170dbb84baccb53e00229f2d4231b90d51",
+      "object": "capread.obj"
+    },
+    {
+      "source": "src/engine/capture_read_pixel.c",
+      "evidence": "tools/data/watcom-capture-read-pixel-1-transfer.json",
+      "sha256": "ce5bfe554fa89aebd84d7538ad7751c75af9990e5e84fcaa8fb010fc2b31a213",
+      "object": "capread.obj"
+    }
+  ]
+}

@@ -12,6 +12,7 @@ commit `05ba48edb2da5b3256736039b03a853e1ea0ceef`.
 
 | File | SHA-256 |
 | --- | --- |
+| `SRC/PRAGMAS.H` | `73f8d94a67ee243b774b8978364d4e8214267133ffe2f8aae94e7d8619e5e544` |
 | `SRC/ENGINE.C` | `73deb68fc2dc07dc668febbf70ab55441c8b9221cd541fb49792688b1de09760` |
 | `SRC/drawing_routines/A.C` | `2feddec08525545b8e64389d95ac2bc7d783b75d8512499b801b47a9ab434c34` |
 
@@ -34,6 +35,18 @@ are omitted, and its ksqrt/krecip can desynchronize demos/network games.
 Use it to understand behavior, not as a drop-in replacement.
 
 ## Whole-unit controls
+
+The [PCX encoder](../src/engine/screencapture.c) follows vanilla
+`ENGINE.C` lines 2607–2731 and the `mul5` helper in `PRAGMAS.H` lines
+1655–1657. Fate additionally selects the VGA read plane for chained
+screens. An explicit unsigned comparison of the inversion flag restores
+the full register comparison under Watcom 10.5. Both compilers can emit
+the first 1,314 bytes with ordinary C returns. The local six-byte pop and
+return sequence is shared at `0x50347` in Fate. The accepted source
+releases the 24 local bytes and makes the terminal transfer through an
+OMF reference. The descriptor, color and run length stay in the original
+stack slots. The frame helper is provisional until the original compiler
+unit reproduces that shared exit naturally.
 
 For the [historical Build objects](BINARY-DEPENDENCIES.md#direct-use-of-build-objects),
 use the unmodified Witchaven II `ENGINE.OBJ` with SHA-256

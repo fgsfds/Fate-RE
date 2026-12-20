@@ -58,20 +58,6 @@
         5
       ],
       "compiler_public_bytes": 6
-    },
-    {
-      "symbol": "capture_byte_value_",
-      "raw_offset": 466121,
-      "bytes": 6,
-      "compiler_bytes": 6,
-      "inline_bytes": 0,
-      "inline_offsets": [],
-      "compiler_public": "capture_byte_value_",
-      "compiler_slice": [
-        0,
-        6
-      ],
-      "compiler_public_bytes": 7
     }
   ]
 }

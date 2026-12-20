@@ -1,4 +1,4 @@
-"""Check exact C ownership of the capture setup prefix."""
+"""Check the earlier standalone C controls for the capture setup and writes."""
 import argparse
 import hashlib
 from pathlib import Path
@@ -12,7 +12,7 @@ from unicorn.x86_const import (
 from compare_exe import TARGET_SHA256
 from le_fixups import read_le_fixups
 from verify_c_leaf import (
-    CODE_OFFSETS, DATA_OFFSETS, FUNCTION_ADDRESSES, LEAVES,
+    CODE_OFFSETS, DATA_OFFSETS, FUNCTION_ADDRESSES,
     bind_leaf_details, verify_leaf_relocations,
 )
 
@@ -27,8 +27,8 @@ MODE_SIZE = 6
 MODE_PUBLIC = 'capture_pixel_mode_load_'
 
 
-def check_write(exe, pointers, obj, symbol, buffer, length):
-    raw, size = LEAVES[symbol]
+def check_write(exe, pointers, obj, symbol, raw, buffer, length):
+    size = 19
     address = raw - 0x25600
     body, fields = bind_leaf_details(obj, symbol, DATA_OFFSETS, address=address,
                                      functions=FUNCTION_ADDRESSES)
@@ -68,11 +68,10 @@ def main():
     if hashlib.sha256(exe).hexdigest() != TARGET_SHA256:
         raise ValueError('Unsupported executable SHA-256')
     pointers = read_le_fixups(exe)['pointers']
-    assert LEAVES[PUBLIC] == (0x71b0f, 19)
-    check_write(exe, pointers, args.object.read_bytes(), PUBLIC, '_pcx_header', 128)
-    for index in range(5):
+    check_write(exe, pointers, args.object.read_bytes(), PUBLIC, 0x71b0f, '_pcx_header', 128)
+    for raw in (0x71d0a, 0x71d50, 0x71d82, 0x71dce, 0x71e28):
         check_write(exe, pointers, args.full_buffer.read_bytes(),
-                    f'capture_write_full_buffer_{index}_', '_capture_buffer', 4096)
+                    'capture_write_full_buffer_', raw, '_capture_buffer', 4096)
     print('PASS: header and five full-buffer writes preserve live stack slots')
     expected_loop = exe[LOOP_RAW_OFFSET:LOOP_RAW_OFFSET + LOOP_SIZE]
     loop, loop_bindings = bind_leaf_details(

@@ -1077,10 +1077,6 @@ OBJECT_NAMES.update({'puzzle_tile_solution_': 'sectpuz',
                      'puzzle_activate_walls_': 'puzact',
                      'puzzle_key_effect_exit_': 'sectpuz'})
 
-OBJECT_NAMES.update({'capture_header_mode_': 'pcxhdr', 'capture_header_planar_': 'pcxhdr'})
-OBJECT_NAMES.update({'capture_open_body_': 'capopen', 'capture_close_success_': 'capclose'})
-OBJECT_NAMES.update(dict.fromkeys(('capture_palette_compare_', 'capture_palette_color_',
-                                  'capture_palette_zero_'), 'pcxstep'))
 OBJECT_NAMES.update(dict.fromkeys(('setgamemode_init_save_', 'setgamemode_init_body_'), 'setinit'))
 OBJECT_NAMES.update(dict.fromkeys(('setgamemode_save_tail_', 'setgamemode_backend_guard_',
                                   'setgamemode_stereo_join_'), 'setdisp'))
@@ -1099,8 +1095,6 @@ OBJECT_NAMES.update(dict.fromkeys(('setgamemode_backend_dispatch_setup_',
                                   'setgamemode_backend_dispatch_jump_'), 'vmoddsp'))
 OBJECT_NAMES['palette_lookup_'] = 'plook'
 OBJECT_NAMES['setgamemode_display_reset_'] = 'setdisp'
-OBJECT_NAMES.update(dict.fromkeys(('capture_flush_test_', 'capture_flush_buffer_',
-                                  'capture_flush_write_', 'capture_flush_error_'), 'capflush'))
 OBJECT_NAMES.update(dict.fromkeys(('masked_wall_tile_', 'masked_wall_panning_',
                                   'masked_wall_shade_', 'masked_wall_palette_'), 'mwmat'))
 OBJECT_NAMES['masked_wall_depth_body_'] = 'mwdepth'
@@ -8124,20 +8118,6 @@ OBJECT_NAMES['movement_reject_tag_store_'] = 'movrej'
 OBJECT_NAMES['movement_read_sprite_sector_'] = 'movsec'
 OBJECT_NAMES['movement_sign_extend_short_'] = 'movcwde'
 OBJECT_NAMES['movement_compare_sector_registers_'] = 'movcmp'
-OBJECT_NAMES['capture_pixel_setup_'] = 'capset'
-OBJECT_NAMES['capture_pixel_mode_load_'] = 'capset'
-OBJECT_NAMES['capture_pixel_loop_init_'] = 'capset'
-OBJECT_NAMES['capture_legacy_geometry_'] = 'capgeom'
-OBJECT_NAMES['capture_display_dimensions_'] = 'capdim'
-OBJECT_NAMES['capture_scale_coordinate_'] = 'capscale'
-OBJECT_NAMES['capture_vga_palette_byte_'] = 'capvga'
-OBJECT_NAMES['capture_vga_palette_start_'] = 'capvgas'
-OBJECT_NAMES['capture_vga_palette_next_'] = 'capvgan'
-OBJECT_NAMES['capture_flush_complete_0_'] = 'capdone'
-OBJECT_NAMES['capture_flush_complete_1_'] = 'capdone'
-OBJECT_NAMES['capture_flush_complete_2_'] = 'capdone'
-OBJECT_NAMES['capture_flush_complete_3_'] = 'capdone'
-OBJECT_NAMES['capture_flush_complete_4_'] = 'capdone'
 OBJECT_NAMES['graphics_cursor_step_0_'] = 'gfxbyte'
 OBJECT_NAMES['graphics_cursor_step_1_'] = 'gfxbyte'
 OBJECT_NAMES['graphics_cursor_step_2_'] = 'gfxbyte'
@@ -8749,6 +8729,8 @@ from verify_c_leaf import HEAP_FIELD_NATIVE, HEAP_FIELD_RETAINED
 OBJECT_NAMES.update(dict.fromkeys(HEAP_FIELD_NATIVE, 'heapfld'))
 OBJECT_NAMES.update(dict.fromkeys(HEAP_FIELD_RETAINED, 'heapall'))
 OBJECT_NAMES['present_regions_'] = 'presregs'
+OBJECT_NAMES['screencapture_'] = 'scrncap'
+GROUPS['scrncap'] = (1319, ('screencapture_',))
 GROUPS['presext'] = (8, ())
 COMPILER_GROUP_PUBLIC_LAYOUTS['presext'] = (
     ('presentation_extent_edx_', 0), ('presentation_extent_ebx_', 4))
@@ -8758,13 +8740,6 @@ OBJECT_NAMES.update({symbol: obj for symbol, _, _, _, _, _, obj in RENDER_NATIVE
 GROUPS['lnemit'] = (35, ('emit_line_opcodes_slice_',) + tuple(f'line_append_byte_{i}_' for i in range(3)) + ('line_sub_prefix_', 'line_add_prefix_'))
 OBJECT_NAMES.update(dict.fromkeys(GROUPS['lnemit'][1], 'lnemit'))
 COMPILER_GROUP_PUBLIC_LAYOUTS['lnemit'] = (('emit_line_opcodes_', 0), ('emit_line_byte_', 13), ('emit_line_sub_prefix_', 17), ('emit_line_add_prefix_', 26))
-
-
-for _i in range(5):
-    OBJECT_NAMES[f'capture_write_full_buffer_{_i}_'] = 'capfull'
-
-for _i in range(2):
-    OBJECT_NAMES[f'capture_read_pixel_{_i}_'] = 'capread'
 
 
 for _i in range(4):
@@ -8825,7 +8800,6 @@ OBJECT_NAMES['text_scroll_count_'] = 'txtscnt'
 
 for _n in (1, 2, 4, 8):
     OBJECT_NAMES[f'presentation_plane_mask_{_n}_'] = 'plnmask'
-OBJECT_NAMES['capture_byte_value_'] = 'plnmask'
 
 for _symbol in ('rom_scan_cursor_', 'rom_scan_advance_', 'rom_scan_second_'):
     OBJECT_NAMES[_symbol] = 'romstep'
