@@ -1,9 +1,9 @@
-#pragma pack(push, 1)
+#pragma pack(1)
 typedef struct {
     unsigned char forward, strafe, turn;
     unsigned short buttons;
 } Input;
-#pragma pack(pop)
+#pragma pack()
 extern long totalclock, input_clock;
 extern unsigned long input_frame;
 extern short connecthead, connectpoint2[];

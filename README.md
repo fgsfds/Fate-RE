@@ -25,8 +25,9 @@ GRAPH.LIB also supplies 9,406 bytes of font data outside CODE.
 <!-- code-attribution:end -->
 
 The [optional Watcom 10.0a build](docs/EXACT-BUILD.md#optional-watcom-100a-modules)
-also matches the demo. It compiles twenty-three complete functions in
-twenty-one units, including [frame presentation](src/engine/nextpage.c),
+also matches the demo. It compiles twenty-four complete functions in
+twenty-two units, including [packet reception](src/fate/receive_packets.c),
+[frame presentation](src/engine/nextpage.c),
 [ray tracing](src/engine/hitscan.c), the [textured map](src/engine/drawmapview.c),
 [sprite rotation](src/engine/rotated_sprite.c),
 [world sprites](src/engine/world_sprite.c), [sector scanning](src/engine/sector_scan.c),

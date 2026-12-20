@@ -365,6 +365,18 @@ def gameplay_frame():
                   dense_counts=(4, 16))
 
 
+def packet_reader():
+    # One complete historical C module replaces all 18 bundled placements.
+    data = ('_network_enabled', '_packet', '_numplayers', '_connecthead', '_current_input',
+            '_connectpoint2', '_received_write_index', '_received_checksum', '_event_write_index',
+            '_event_read_index', '_sync_error', '_generated_checksum', '_message_length',
+            '_message_text', '_totalclock', '_message_deadline', '_peer_ready_stage',
+            '_quit_requested', '_myconnectindex', '_last_tick')
+    calls = ('getpacket_', 'snapshot_input_', 'sendpacket_', 'rand_')
+    unit = Unit('fate/receive_packets', 'rx100', DEFAULT_FLAGS + ' /dRECEIVER_100')
+    return Module(unit, 'receive_packets_', 916, 0, data, 'check_game_receive_packets', calls)
+
+
 MODULES = (
     Module(Unit('fate/sector_panning', 'pan100'), 'update_sector_panning_', 262, 48,
            ('_sector', '_pan_sectors', '_pan_sector_count', '_actor_clock'), 'check_sector_panning'),
@@ -383,6 +395,7 @@ MODULES = (
     vertical_range(),
     clip_lines(),
     wall_push(),
+    packet_reader(),
 )
 
 

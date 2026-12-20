@@ -205,6 +205,45 @@ checks the other 47 against existing symbols and runtime members. It
 stores a comparison beside the map. OMF references include relative
 calls that need no LE record. Full executable equivalence remains open.
 
+### Input and packet control
+
+With matching-decomp 2.5.154 or later, run
+
+```powershell
+python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --inputs
+python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --inputs --reference work/reference.exe
+```
+
+This link replaces the host's three empty callbacks. It compiles the
+same five functions and the [mouse defaults](../src/fate/mouse_defaults.c)
+from the source tree without rewriting names. Only the receiver selects
+a separate compiler context with `/dRECEIVER_100`. The [test state](../experiments/input_host.c)
+supplies the remaining input globals. Its layout is local to the probe.
+
+| Game function | CODE bytes | OMF references |
+| --- | ---: | ---: |
+| [Timer](../src/fate/faketimerhandler.c) | 1,347 | 140 |
+| [Input collection](../src/fate/collect_input.c) | 3,097 | 281 |
+| [Snapshot](../src/fate/input_snapshot.c) | 129 | 15 |
+| [Mouse scaling](../src/fate/mouse_scale.c) | 61 | 4 |
+| [Packet reception](../src/fate/receive_packets.c) | 916 | 69 |
+| **Total** | **5,550** | **509** |
+
+The mouse function includes eight inline x87 bytes. WLINK produces a
+250,269-byte control with 7,713 LE records at 7,709 sites. All ten objects
+match in the map and in the separate reference scan. The nine CODE
+segments have 461 public definitions, 526 external names and 7,765 OMF
+references. Two more public symbols belong to the eight-byte DATA object.
+The verifier checks all five call sequences and the 132 external names
+outside the CODE segments against known symbols.
+
+The two adjacent 1.0 floats occur twice in the game. The plugin's
+`omf-candidates --peer-data` uses the two named operands at offsets 10 and
+36 in the mouse code to select DS offsets 0x13A81 and 0x13A85.
+`build-comparison.json` records the other byte match and both references.
+The control link provides an independent map check at another address.
+The reference executable is read only after WLINK finishes.
+
 ### Door and animation control
 
 Use the same plugin and the pinned Capstone environment for this

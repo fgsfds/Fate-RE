@@ -213,8 +213,13 @@ def expected_behavior(c):
     return Observation({}, {'DS':bytes(m)},tuple(calls))
 
 
-def exercise(body,c):
-    machine=Machine(CONTRACT,body,[Region('DS',DS,DATA_SIZE)])
+def exercise(body, c, *, entry=ENTRY, visited=None):
+    from dataclasses import replace
+    machine = Machine(replace(CONTRACT, entry=entry), body, [Region('DS', DS, DATA_SIZE)])
+    if visited is not None:
+        from unicorn import UC_HOOK_CODE
+        machine.cpu.hook_add(UC_HOOK_CODE, lambda _, pc, size, data: visited.add(pc),
+                             begin=entry, end=entry + len(body) - 1)
     machine.write(DS,initial_memory(c)); pending=list(c['queue'])
     def receive(m):
         senderptr,buf=(m.register(r) for r in ('eax','edx'))
@@ -295,6 +300,25 @@ def bind_hybrid(exe, obj, build):
         reference[site:site+4]=address.to_bytes(4,'little')
         candidate[site:site+4]=address.to_bytes(4,'little')
     return bytes(reference),bytes(candidate),len(fixups)
+
+
+def check_generated(module, blob):
+    """Exercise the complete 10.0a output independently of the bundled fragments."""
+    from capstone import Cs, CS_ARCH_X86, CS_MODE_32
+
+    replay = 0x70000
+    body, refs, local, calls = module.bind(blob, base=replay, loaded=True)
+    assert (len(body), len(refs), len(local), len(calls)) == (SIZE, 65, 0, 4)
+    visited = set()
+    selected = cases()
+    for case in selected:
+        observed = exercise(body, case, entry=replay, visited=visited)
+        difference = first_difference(expected_behavior(case), observed)
+        assert not difference, (case['name'], difference)
+    instructions = {pc for pc, *_ in Cs(CS_ARCH_X86, CS_MODE_32).disasm_lite(body, replay)}
+    assert (len(selected), len(instructions)) == (104, 244)
+    assert visited == instructions, sorted(hex(pc) for pc in visited ^ instructions)
+    print(f'PASS: relocated packet reader, {len(selected)} cases, {len(visited)} instructions')
 
 
 def main():

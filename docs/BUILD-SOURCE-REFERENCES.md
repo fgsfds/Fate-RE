@@ -352,8 +352,10 @@ History peer -1 uses proven target DS overlays, not separate portable arrays.
 `getpkt.c` is included after initialization to retain the shared return; its
 local-0xff broadcast path is outside the valid domain because historical `j`
 is uninitialized. Keep GS-preservation contracts, packet/ring bounds and truncated
-length semantics from the source. Receiver provenance is also recorded under
-`work/receive-packets-next/`.
+length semantics from the source. The [receiver](../src/fate/receive_packets.c) uses a signed word
+for the snapshot count in the 10.0a build. Only parity is observable. Its two
+empty Watcom barriers preserve the checksum cursor reload and the order of
+the message delay calculation and volatile clock read. Neither emits bytes.
 
 The [IRQ1 handler](../src/fate/keyboard_interrupt.c) adapts lines 5004–5033
 of this GAME.C. Fate acknowledges IRQ1 before reading the scan code and uses

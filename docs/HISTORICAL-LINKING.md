@@ -237,6 +237,12 @@ selection and checks companion data, BSS and symbols separately. This
 establishes that the engine inputs can be linked directly. Existing source
 work remains available in the exact production build.
 
+The [input control](BINARY-DEPENDENCIES.md#input-and-packet-control)
+links all five timer, input and packet functions as whole C objects.
+The control and the demo agree on 5,550 game CODE bytes and eight DATA
+bytes. Two named operands distinguish the mouse defaults from an identical
+pair of floats. The experiment uses no game-derived binary objects.
+
 The [patrol control](BINARY-DEPENDENCIES.md#actor-patrol-and-movement-control)
 uses WLINK to resolve the dispatcher, all seven patrols and their common
 movement routine. Ten whole game objects match 13,594 CODE bytes. The

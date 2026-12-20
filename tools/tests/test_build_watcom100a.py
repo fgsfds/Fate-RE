@@ -61,6 +61,18 @@ class HistoricalModules(unittest.TestCase):
         self.assertEqual((module.raw - 0x25600, module.instructions, module.prefix), (0x2d51a, 3097, 0))
         self.assertEqual(len(set(module.data)), len(module.data))
 
+    def test_whole_packet_reader(self):
+        from restoration_registry import fixtures
+        module = alt.packet_reader()
+        self.assertIn(module, alt.MODULES)
+        self.assertEqual((module.raw, module.instructions, module.prefix), (0x57a07, 916, 0))
+        self.assertEqual(module.regions, ((0, 916, 'receive_packets_'),))
+        self.assertEqual((len(module.replaces), len(module.prior)), (7, 18))
+        watch = next(f.objects for f in fixtures() if f.script == module.fixture)
+        self.assertEqual(watch, {Path(n).stem for n in module.replaces})
+        self.assertEqual((len(module.data), len(set(module.data))), (20, 20))
+        self.assertEqual(module.calls, ('getpacket_', 'snapshot_input_', 'sendpacket_', 'rand_'))
+
     def test_page_presentation_tracks_switch_and_shared_compilations(self):
         from restoration_registry import fixtures
         module = alt.page_presentation()

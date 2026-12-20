@@ -3,6 +3,13 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+Watcom 10.0a now builds [packet reception](../src/fate/receive_packets.c)
+as one 916-byte C function. It replaces 18 sections from seven objects
+in that build. The bundled compiler still uses all 18 C sections.
+The [receiver test](../tools/check_game_receive_packets.py) checks 104
+cases and executes every instruction at an alternate address. Both builds
+already counted the full function as compiler-generated.
+
 The complete [PCX screen capture](../src/engine/screencapture.c) matches
 all 1,319 bytes under Watcom 10.0a and 10.5. Its object provides 69 DATA
 fields, twelve calls and the jump to the five-register restore. The

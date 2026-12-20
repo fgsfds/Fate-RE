@@ -129,11 +129,11 @@
     {
       "kind": "mouse sensitivity defaults",
       "object": "mousedef.obj",
-      "object_sha256": "ff6265ffd0789074537b33a49e67c7f06964d2d4f53854c545bd766959d5a47f",
+      "object_sha256": "369033110a910a6360b677bd3c9b94446471a0452ebce94fc1873cdfb94783d3",
       "bytes": 8,
       "raw_offset": "0xaf081",
       "ds_offset": "0x13a81",
-      "object_content_sha256": "7e23f5bfa94af221026cdb08f45b9f9d7925bf2b5fd5590ca80106c097751793"
+      "object_content_sha256": "8473c491e9f9dca3f8002bac9889e6e9441087fed3a16c3efd9d1d432b19c468"
     },
     {
       "kind": "board navigation layouts",

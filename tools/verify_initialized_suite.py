@@ -45,7 +45,7 @@ def verify(exe, directory, binaries):
                      object_sha256=animation['object_sha256'], bytes=animation['bytes'],
                      raw_offset=animation['raw_offset'], ds_offset=animation['ds_offset']))
     mouse = verify_scalars(exe, (directory/'mousedef.obj').read_bytes(), 0xaf081,
-                           0x13a81, 8, [('_mouse_scale_x', 0), ('_mouse_scale_y', 4)])
+                           0x13a81, 8, [('_mouse_x_scale', 0), ('_mouse_y_scale', 4)])
     rows.append(dict(kind='mouse sensitivity defaults', object='mousedef.obj',
                      object_sha256=mouse['object_sha256'], bytes=mouse['bytes'],
                      raw_offset=mouse['raw_offset'], ds_offset=mouse['ds_offset']))
