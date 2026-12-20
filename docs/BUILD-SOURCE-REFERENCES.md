@@ -35,6 +35,38 @@ The raster readme calls `A.C` a nonexact C port of `A.ASM`: four-column variants
 are omitted, and its ksqrt/krecip can desynchronize demos/network games.
 Use it to understand behavior, not as a drop-in replacement.
 
+## Original inline helpers
+
+[Helper evidence](../tools/data/build-inline-helpers.json) records matching
+instructions inside the October 1995 `ENGINE.OBJ`. Offsets are relative to
+the start of its CODE segment. Each entry includes a digest, the expansion
+size and the enclosing public. The ledger contains no object payloads and
+has no role in emitting the executable.
+
+For an independent check, use the pinned [Build source tree](https://github.com/gamesrc-ver-recreation/build/tree/88ffca1bdb8d93c731f6d02e62ae5119393bc73b),
+its `PRAGMAS.H` and `ENGINE.C`, and the historical object listed in the
+[member audit](../tools/data/historical-members.json). Run this from the
+checkout with the pinned Python dependencies available and DOSBox idle.
+
+```powershell
+python tools/build_inline_evidence.py <Build-source-directory> <path-to-ENGINE.OBJ>
+```
+
+The [audit](../tools/build_inline_evidence.py) verifies all three inputs,
+then compiles ordinary and marked probes of 137 definitions with Watcom
+10.5. It keeps complete expansions of at least six bytes, rejects relocated
+operands and public boundary crossings, and checks longer sequences first.
+This distinguishes the high half of a double product from the prefix of a
+shifted result. Each helper also needs matching calls in the corresponding
+source function. Four functions have more source paths than the historical
+object. Their reviewed `clearbufbyte` counts appear in `FILL_COUNTS`.
+
+At `cb132963` the 348 expansions of 45 helpers cover 4,240 bytes. The
+assembly inside them totals 3,321 bytes with 10.5 and 3,719 with 10.0a.
+The rest already comes from C. The measured build keeps these owners and
+the exact assembly percentage, including the 20 copies of the byte fill.
+The inventory separates any unrelated instructions on either side.
+
 ## Whole-unit controls
 
 The [PCX encoder](../src/engine/screencapture.c) follows vanilla

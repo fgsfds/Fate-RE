@@ -6,6 +6,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
+import build_inline_evidence as helpers
 from compare_exe import TARGET_SHA256
 from restoration_build import ROOT, assert_fresh, load_units
 
@@ -584,12 +585,14 @@ def inventory(build, marker_path=None, *, watcom100a=False):
         from build_watcom100a import inventory_modules
         rows = replace_owners(rows, inventory_modules(build))
         check_cover(rows, 0, END)
-    final = list(split_regions(rows, claims))
+    helper_data = helpers.LEDGER.read_bytes()
+    sites = helpers.ranges(image, evidence, json.loads(helper_data))
+    final = list(helpers.partition(split_regions(rows, claims), sites))
     check_cover(final, 0, END)
     totals = defaultdict(Counter)
     roles = defaultdict(Counter)
     methods = defaultdict(Counter)
-    hand, work = Counter(), Counter()
+    hand, work, original_helpers = Counter(), Counter(), Counter()
     for row in final:
         part, n = row['region'], row['bytes']
         totals[part][row['implementation']] += n
@@ -600,8 +603,11 @@ def inventory(build, marker_path=None, *, watcom100a=False):
             work[row['next_step']] += n
         if row.get('historical_assembly'):
             hand[row['implementation']] += n
+        if 'historical_helper' in row:
+            original_helpers[row['historical_helper']] += n
     return dict(target_sha256=TARGET_SHA256, image_bytes=END, implementation=totals,
                 roles=roles, provenance=methods, original_assembly_evidence=hand,
+                historical_helper_assembly=original_helpers, helper_ledger_sha256=digest(helper_data),
                 marker_report_sha256=digest(marker_path.read_bytes()) if marker_path else None,
                 historical_ledger_sha256=digest(HISTORY.read_bytes()), assembly_work=work,
                 temporary_object_bytes=sum(r['bytes'] for r in final if r['implementation'] == 'temporary object'),

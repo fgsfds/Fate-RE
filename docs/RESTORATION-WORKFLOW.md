@@ -127,6 +127,13 @@ reusing them. Physical proximity does not establish shared ownership or
 extend the selected routine.
 Use a specific symbol for `--reference` and Ghidra exports.
 
+The inventory keeps [verified Build helpers](BUILD-SOURCE-REFERENCES.md#original-inline-helpers)
+in the assembly totals and excludes those bytes from C recovery. Add
+`--review-inline 6` to the plugin plan command to inspect repeated inline
+spans of at least six bytes. Verify each new pattern against its historical
+source and object before changing the queue. The command itself leaves
+ownership and ranking unchanged.
+
 For measured estimates, add `--estimates work/costs.json` to the plan command.
 For example, a source with 651 eligible bytes and 501 promising probe
 bytes could use

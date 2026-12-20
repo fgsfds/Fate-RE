@@ -1,0 +1,228 @@
+"""Reproduce evidence for inline helpers in the original Build object.
+
+The optional research path consumes a pinned source tree and historical
+object. Production builds read only the reviewed digests and ranges.
+"""
+import argparse
+from bisect import bisect_right
+from collections import Counter
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+import shutil
+from tempfile import TemporaryDirectory
+
+from restoration_build import ROOT, TOOLS
+
+ENGINE = '42559c74a9cd3bc22e11e6e123f3c72ac345326b66076250eab9c1915e4d8561'
+SOURCE = '5efdbeef9c80c609dbd30b72bd0d19ee149ade4b65857471161caacaeac9f417'
+PRAGMAS = 'b5e5dfafa92d1496165a28490e4dc2f13a54edf096a51568bf26fbd103b911a9'
+LEDGER = TOOLS / 'data/build-inline-helpers.json'
+RAW, SIZE = 0x68e0a, 116475
+PINS = {'engine_object': ENGINE, 'engine_source': SOURCE, 'pragma_header': PRAGMAS}
+# These source revisions have additional calls on alternate paths. Only the
+# listed complete 61-byte expansions are supported by the historical object.
+FILL_COUNTS = {'drawsprite': (4, 3), 'owallmost': (6, 3), 'wallmost': (6, 3), 'preparemirror': (3, 2)}
+
+
+def digest(blob):
+    return sha256(blob).hexdigest()
+
+
+def checked(path, pin):
+    b = path.read_bytes()
+    if digest(b) != pin:
+        raise ValueError(f'Unexpected historical input {path.name}')
+    return b
+
+
+def witness(header):
+    from mark_watcom_aux import instrument
+    # The first copy is the earlier arithmetic ABI and pre-March byte copy.
+    source = header.decode('ascii').replace('\r', '')
+    declarations = {}
+    for m in re.finditer(r'^#pragma aux (\w+) =\\\n(.*?)(?=\n\n)', source, re.M | re.S):
+        name = m[1]
+        if re.fullmatch(r'([dt]?mulscale|divscale)\d*|clearbufbyte|copybufbyte|copybufreverse|'
+                        r'qinterpolatedown16(short)?|klabs', name):
+            declarations.setdefault(name, m.group().rstrip('\\'))
+    fragments = []
+    for name, pragma in declarations.items():
+        parameters = re.search(r'parm (?:nomemory )?((?:\[\w+\])+)', pragma)
+        if not parameters:
+            raise ValueError('Check parameters for ' + name)
+        n = parameters[1].count('[')
+        args = [f'a{i}' for i in range(n)]
+        params = ', '.join('long ' + a for a in args)
+        returns = name.startswith(('mul', 'dmul', 'tmul', 'div', 'klabs'))
+        kind, op = ('long', 'return ') if returns else ('void', '')
+        fragments.append(f'extern {kind} {name}({params});\n{pragma};\n'
+                         f'{kind} witness_{name}({params}) {{ {op}{name}({", ".join(args)}); }}\n')
+    text = '\n'.join(fragments)
+    marked, count = instrument(text)
+    if count != len(fragments):
+        raise ValueError('Marker count differs')
+    return text, marked, tuple(declarations)
+
+
+def compiled_helpers(original, marked, names):
+    from compare_watcom_markers import compare
+    from verify_c_leaf import parsed_leaf_object
+    segments, publics, _, _, fixups = parsed_leaf_object(original)
+    offsets = {name: off for seg, off, name in publics if seg == 1}
+    if len(names) != len(offsets) or any(f.segment == 1 for f in fixups):
+        raise ValueError("Unexpected helper public or relocation")
+    out = {}
+    for name in names:
+        fn = f'witness_{name}_'
+        start = offsets[fn]
+        size, n, spans, _, uses = compare(original, marked, fn)
+        if uses != 1 or len(spans) != 1:
+            raise ValueError('Expected one measured invocation for ' + name)
+        lo, hi = spans[0]
+        if not 0 <= lo < hi <= size or hi - lo != n:
+            raise ValueError('Bad interval for ' + name)
+        out[name] = segments[1]['data'][start+lo:start+hi]
+    return out
+
+
+def compile_helpers(header):
+    from restoration_build import Unit, run_compiler_batch, tool_identity
+    normal, marked, names = witness(header)
+    compiler = TOOLS / 'inputs/watcom/binw'
+    dosbox = TOOLS / 'inputs/dosbox/DOSBox.exe'
+    tool_identity(compiler, dosbox, '105')
+    units = [Unit('origwit', 'origwit'), Unit('markwit', 'markwit')]
+    with TemporaryDirectory(prefix='helper-', dir=ROOT / 'work') as tmp:
+        stage = Path(tmp)
+        for exe in ('wcc386.exe', 'w32run.exe'):
+            shutil.copyfile(compiler / exe, stage / exe)
+        for unit, text in zip(units, (normal, marked)):
+            (stage / unit.filename).write_text(text, encoding='ascii')
+        run_compiler_batch(stage, units, dosbox)
+        blobs = [(stage / (u.name + '.obj')).read_bytes() for u in units]
+    return compiled_helpers(*blobs, names)
+
+
+def calls(source, name):
+    """Count named calls only in a single identifiable source definition."""
+    prefix = r'^(?:(?:static|void|short|long|char|unsigned|int|inline|far|__interrupt|signed|_interrupt)\s+)*'
+    matches = [m.start() for m in re.finditer(prefix + re.escape(name) + r'\s*\(', source, re.M)
+               if not source[m.start():source.index('\n', m.start())].endswith(';')]
+    if len(matches) != 1:
+        return Counter()
+    start = matches[0]
+    body = source[start:source.index('\n}', start) + 2]
+    return Counter(re.findall(r'\b(\w+)\s*\(', re.sub(r'//[^\n]*|/\*.*?\*/', '', body, flags=re.S)))
+
+
+def match_sites(helpers, code, publics, fixups):
+    """Exclude relocated operands and shorter prefixes of larger expansions."""
+    entries = sorted((o, n) for k, o, n in publics if k == 1)
+    offsets = [o for o, _ in entries] + [len(code)]
+    taken = {i for f in fixups if f.segment == 1 for i in range(f.offset, f.offset + f.width)}
+    sites = {}
+    for name, body in sorted(helpers.items(), key=lambda pair: -len(pair[1])):
+        if len(body) < 6:
+            continue
+        for m in re.finditer(re.escape(bytes(body)), code):
+            a, b = m.span()
+            index = bisect_right(offsets, a) - 1
+            if index < 0 or b > offsets[index + 1] or not taken.isdisjoint(range(a, b)):
+                continue
+            symbol = entries[index][1].removesuffix('_')
+            sites.setdefault((symbol, name), []).append(a)
+            taken.update(range(a, b))
+    return sites
+
+
+def generate(directory, obj):
+    from verify_c_leaf import parsed_leaf_object
+    source = checked(directory / 'ENGINE.C', SOURCE).decode('cp437').replace('\r', '')
+    header = checked(directory / 'PRAGMAS.H', PRAGMAS)
+    segments, publics, _, _, fixups = parsed_leaf_object(checked(obj, ENGINE))
+    code = segments[1]['data']
+    if len(code) != SIZE:
+        raise ValueError('Wrong engine CODE extent')
+    helpers = compile_helpers(header)
+    if len(helpers) != 137 or len(set(helpers.values())) != len(helpers):
+        raise ValueError('Ambiguous or incomplete helper set')
+    sites = match_sites(helpers, code, publics, fixups)
+    table = {}
+    counts = {symbol: calls(source, symbol) for symbol in sorted({s for s, _ in sites})}
+    for (symbol, name), offsets in sorted(sites.items()):
+        count = counts[symbol][name]
+        if count != len(offsets):
+            if name != 'clearbufbyte' or FILL_COUNTS.get(symbol) != (count, len(offsets)):
+                continue
+        body = helpers[name]
+        entry = table.setdefault(name, dict(bytes=len(body), sha256=digest(body), sites={}))
+        entry['sites'][symbol] = [hex(off) for off in offsets]
+    return dict(pins=PINS, helpers=table)
+
+
+def ranges(image, evidence, ledger):
+    """Read only verified object-relative ranges. No original object is needed."""
+    member = [m for m in evidence['members'] if m['package'] == 'engine' and m['member'] == 'engine.obj']
+    if (ledger['pins'] != PINS or len(member) != 1 or member[0]['member_sha256'] != ENGINE or
+            member[0]['status'] != 'candidate' or member[0]['size'] != SIZE or
+            int(member[0]['address'], 0) != RAW - 0x25600):
+        raise ValueError('Missing Build helper provenance')
+    result = []
+    for name, entry in ledger['helpers'].items():
+        size = entry['bytes']
+        if type(size) is not int or size < 6:
+            raise ValueError(f'Invalid {name} helper size')
+        for symbol, offsets in entry['sites'].items():
+            for offset in offsets:
+                lo = RAW + int(offset, 0)
+                end = lo + size
+                if lo < RAW or end > RAW + SIZE or digest(image[lo:end]) != entry['sha256']:
+                    raise ValueError(f'Unverified {name} expansion in {symbol} at {lo:#x}')
+                result.append((lo, end, name, symbol))
+    result.sort()
+    if any(a[1] > b[0] for a, b in zip(result, result[1:])):
+        raise ValueError('Overlapping Build helpers')
+    return result
+
+
+def partition(rows, sites):
+    """Preserve measured assembly inside proven helpers. Leave all C owners intact."""
+    starts = [lo for lo, *_ in sites]
+    for row in rows:
+        if row['implementation'] not in ('standalone assembly', 'inline assembly'):
+            yield row
+            continue
+        lo = int(row['raw_offset'], 0)
+        end = lo + row['bytes']
+        i = max(0, bisect_right(starts, lo) - 1)
+        while i < len(sites) and sites[i][0] < end:
+            a, b, helper, symbol = sites[i]
+            i += 1
+            if b <= lo:
+                continue
+            if (row['region'] != 'CODE' or row['component'] != 'Build engine' or
+                    row.get('evidence') != 'OMF comparison' or
+                    row.get('alternatives') != ['engine/engine.obj']):
+                raise ValueError(f'Unexpected historical provider at {lo:#x}')
+            if a > lo:
+                yield dict(row, raw_offset=hex(lo), bytes=a-lo)
+                lo = a
+            hi = min(end, b)
+            yield dict(row, raw_offset=hex(lo), bytes=hi-lo, historical_assembly=True,
+                       historical_helper=helper, historical_function=symbol)
+            lo = hi
+        if lo < end:
+            yield dict(row, raw_offset=hex(lo), bytes=end-lo)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('directory', type=Path, help='Pinned Build reference source directory')
+    parser.add_argument('obj', type=Path, help='Original October 1995 ENGINE.OBJ for comparison')
+    args = parser.parse_args()
+    result = generate(args.directory, args.obj)
+    if result != json.loads(LEDGER.read_bytes()):
+        raise ValueError('Historical helper evidence differs from the reviewed ledger')
+    print(f'PASS: {len(result["helpers"])} historical Build helpers')
