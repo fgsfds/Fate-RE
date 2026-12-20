@@ -76,6 +76,15 @@ pass at two placements, checks the instruction boundaries and LE targets
 of all 40 new slices and the six table entries, and executes the final
 linked routine. The bundled build needs 119 inline bytes here.
 
+The eleventh module, [hitscan](../src/engine/hitscan.c), supplies a whole
+function without a prefix table. Its 35 DATA references and five relative
+calls come from the Watcom object. The [fixture](../tools/check_hitscan.py)
+checks all 1,307 instructions over 121 scenarios at the original address
+and after rebinding. Three external routines have bounded stand-ins for
+polygon membership, vertical segment intersections and portal heights.
+The tests check return values, outputs, queue order, stack cleanup and
+saved registers.
+
 Both builds use the same LE packer and must match byte for byte. The second executable,
 objects and `report.json` live in `work/restoration-build/wat100a/`.
 Add `--reference <original.exe>` to compare directly to the pinned original.

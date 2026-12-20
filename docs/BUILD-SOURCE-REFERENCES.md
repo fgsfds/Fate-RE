@@ -13,6 +13,7 @@ commit `05ba48edb2da5b3256736039b03a853e1ea0ceef`.
 | File | SHA-256 |
 | --- | --- |
 | `SRC/PRAGMAS.H` | `73f8d94a67ee243b774b8978364d4e8214267133ffe2f8aae94e7d8619e5e544` |
+| `SRC/BUILD.H` | `99d1104bfbc764eb31a0c502ebf96e9d65c31c0e44d73b22ef0a577384f40b7b` |
 | `SRC/ENGINE.C` | `73deb68fc2dc07dc668febbf70ab55441c8b9221cd541fb49792688b1de09760` |
 | `SRC/drawing_routines/A.C` | `2feddec08525545b8e64389d95ac2bc7d783b75d8512499b801b47a9ab434c34` |
 
@@ -69,6 +70,19 @@ The table is a snapshot. Remaining bytes use the 10.0a build at `c522962f` and c
 inline assembly. It accounts for 36 bytes in `drawmapview_`. The larger
 `drawsprite_` already has 9,456 bytes of C and its remaining assembly is
 spread across 387 ranges. Remeasure when owners change.
+
+The complete [hitscan](../src/engine/hitscan.c) follows the function
+starting at line 4520 in the pinned Vanilla Duke `ENGINE.C`. Its packed
+sector, wall and sprite declarations follow `BUILD.H`. This earlier
+engine uses constant masks 64 and 256 and initializes only the sector
+index on failure. The initial XY limits are `0x1fffffff`. It shifts the
+slope numerator before taking the absolute value and omits the later
+sign check. Keep the first argument of `divscale15` a signed short.
+Watcom 10.0a then emits the sign extension at the register boundary.
+The square-root lookup and multiply registers follow the earlier Build
+instructions. Both the unbound 4,268 bytes at `_TEXT+0xd70b` and all 40
+symbolic operands match the comparison object. The build uses only C
+and its in-source Watcom helpers.
 
 For [nextpage](../src/engine/nextpage.c), compare `_TEXT+0x7c8c` through
 the byte before `loadtile_` at `_TEXT+0x8303` with raw offset `0x70a96`.

@@ -133,6 +133,14 @@ def page_presentation():
                   'check_nextpage', calls, marker_name='pgmark')
 
 
+def hitscan():
+    data = ('_clipsectorlist', '_sector', '_wall', '_sqrtable', '_headspritesect',
+            '_sprite', '_tilesizy', '_picanm', '_tilesizx', '_sintable', '_nextspritesect')
+    calls = ('inside_', 'rintersect_', 'getzsofslope_')
+    return Module(Unit('engine/hitscan', 'hit100'), 'hitscan_', 4268, 0, data,
+                  'check_hitscan', calls, marker_name='hitmark')
+
+
 MODULES = (
     Module(Unit('fate/sector_panning', 'pan100'), 'update_sector_panning_', 262, 48,
            ('_sector', '_pan_sectors', '_pan_sector_count', '_actor_clock'), 'check_sector_panning'),
@@ -140,6 +148,7 @@ MODULES = (
     *(patrol(2, mode) for mode in (3, 4, 5)),
     input_collection(),
     page_presentation(),
+    hitscan(),
 )
 
 

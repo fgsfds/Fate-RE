@@ -69,6 +69,17 @@ class HistoricalModules(unittest.TestCase):
         self.assertIn('wat100a/pgmark.obj', alt.artifacts())
         self.assertEqual(len(alt.artifacts()), len(set(alt.artifacts())))
 
+    def test_hitscan_covers_its_old_sources_and_measures_inline_helpers(self):
+        from restoration_registry import fixtures
+        module = alt.hitscan()
+        self.assertEqual((module.raw, module.instructions, module.prefix), (0x76515, 4268, 0))
+        self.assertIn('wat100a/hitmark.obj', alt.artifacts())
+        self.assertEqual({n for n in module.replaces if n.endswith('.bin')}, {'hitscan.bin'})
+        watch = next(f.objects for f in fixtures() if f.script == module.fixture)
+        self.assertEqual(watch, {Path(n).stem for n in module.replaces if n.endswith('.obj')})
+        self.assertIn('ntagsprt', watch)
+        self.assertIn(module.raw, module.prior)
+
     def test_historical_inline_measurement_is_required_and_partitioned(self):
         page = alt.page_presentation()
         start = page.raw
