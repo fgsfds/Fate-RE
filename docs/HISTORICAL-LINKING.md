@@ -256,6 +256,12 @@ game in separate passes. Nine game objects contribute 5,226 bytes and
 from target-image candidate matches. Link-only state remains outside the
 production build.
 
+The [board entry control](BINARY-DEPENDENCIES.md#board-entry-control)
+links a real destination-loader call to the player initializer. WLINK
+places the seven-way palette table and resolves the sprite and palette
+calls to the original engine. Twelve complete game objects match 6,040
+bytes of the demo. The two loader objects still differ.
+
 The [sequence and diagnostic control](BINARY-DEPENDENCIES.md#sequence-and-diagnostic-control)
 links 22 game CODE objects and two DATA objects with the four unmodified
 Build objects. Sixteen game CODE segments match 25,292 original bytes and

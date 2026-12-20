@@ -475,6 +475,38 @@ instruction layout in one compilation. The exact build still selects
 whole instructions from multiple complete compilations. These experiments
 supply no additional source coverage.
 
+### Board entry control
+
+Add the [player initializer](../src/fate/initialize_board_entry.c) to the
+board control using the same compiler, engine objects and plugin. This is
+a link-only test. The host still supplies missing game state and callbacks.
+
+```powershell
+python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --board-entry
+python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --board-entry --reference work/reference.exe
+```
+
+WLINK produces a 242,177-byte image with SHA-256
+`3f2cfd071118457c1c7d8aa3a4ece6067d03c9408c1c4885bc22ba88505b247e`.
+Its 7,642 LE records cover 7,639 sites. Four unmodified engine objects and
+14 game objects contribute 8,288 OMF bindings. The map confirms all 481
+public definitions and 639 referenced names. The 14 game objects account
+for 12,501 CODE bytes. The runtime check corroborates 58 of 61 candidates.
+
+The host replaces the empty player callback with a 256-byte scratch array.
+The destination loader now calls the compiled function. The loader, startup
+and initializer agree on a signed 16-bit player number. WLINK resolves
+the seven palette branches and the indexed jump back to the table. The
+public starts after the 28-byte table. The 513-byte body references player
+state and the shared sprite positions. All 23 DATA operands agree, including
+the seven palette addends of 191. `ENGINE.OBJ` supplies both `insertsprite_`
+and `makepalookup_` along with `_sprite` and `_show2dsprite`.
+
+The separate reference comparison confirms 12 whole game objects totaling
+6,040 bytes. The same 541-byte initializer object matches in both images.
+The two loaders still need the split compilations described above. The
+initializer and its compiler table were already counted in the exact build.
+
 ### Sprite motion control
 
 The motion control adds four restored modules to the map control. Use
