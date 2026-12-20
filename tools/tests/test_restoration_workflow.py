@@ -142,17 +142,29 @@ class Registrations(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'unambiguous routine symbol'):
             reference_span(routine_context('dwrite'), 'dwrite')
 
-    def test_mixed_context_keeps_original_span_without_claiming_whole_c_coverage(self):
+    def test_mixed_context_tracks_later_c_placements(self):
         symbol, span = 'collect_input', (0x2d51a, 3097)
         context = routine_context(symbol)
         self.assertEqual(reference_span(context,symbol),span)
         self.assertTrue(context['routines'])
-        self.assertTrue(context['assembly'])
         enclosing = context['enclosing_routine']
-        self.assertGreater(enclosing['compiler_bytes'],0)
-        self.assertGreater(enclosing['assembly_bytes'],0)
-        self.assertEqual(enclosing['compiler_bytes']+enclosing['assembly_bytes'],span[1])
+        rows = [row for row in registrations().values()
+                if span[0] <= row['raw_offset'] - 0x25600 < sum(span)]
+        self.assertEqual(enclosing['compiler_bytes'], sum(row['bytes'] for row in rows))
+        self.assertEqual(enclosing['assembly_bytes'], span[1] - enclosing['compiler_bytes'])
+        self.assertEqual(bool(context['assembly']), bool(enclosing['assembly_bytes']))
+        self.assertEqual(len(context['units']) + context['omitted_units'],
+                         len({row['object'] for row in rows}))
         self.assertNotIn(symbol.rstrip('_')+'_',registrations())
+
+    def test_completed_panel_context_keeps_every_compiler_unit(self):
+        for symbol in ('inventory_panel', 'draw_inventory_panel_'):
+            context = routine_context(symbol)
+            self.assertEqual(reference_span(context, symbol), (0x11628, 2102))
+            self.assertEqual(context['enclosing_routine']['compiler_bytes'], 2102)
+            self.assertEqual(context['enclosing_routine']['assembly_bytes'], 0)
+            self.assertFalse(context['assembly'])
+            self.assertEqual(len(context['units']) + context['omitted_units'], 13)
 
 
 class IncrementalCompiler(CompilerCacheContract, unittest.TestCase):

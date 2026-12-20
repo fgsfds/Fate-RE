@@ -138,9 +138,13 @@ def predict(memory, raw, scaled):
     return events, tail.calls, tail.fifo_reads
 
 
-def exercise(entry, body, count=200):
+def exercise(entry, body, count=200, *, candidate=False):
     instructions = selection.decode(body)
-    assert len(body) == SIZE and len(instructions) == 776
+    if candidate:
+        # Complete, uncut 10.5 objects have a different instruction count.
+        assert (len(body), len(instructions)) in {(3062, 759), (3068, 763), (3055, 755)}
+    else:
+        assert len(body) == SIZE and len(instructions) == 776
     visited = set()
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
     cpu.mem_map(0x10000, 0x400000 - 0x10000)
@@ -150,7 +154,7 @@ def exercise(entry, body, count=200):
     pointers = tuple(location(name) for name in MOUSE)
 
     def on_pc(uc, pc, size, _):
-        if entry <= pc < entry + SIZE:
+        if entry <= pc < entry + len(body):
             assert instructions[pc - entry].size == size
             visited.add(pc - entry)
             return
@@ -212,10 +216,25 @@ def check_generated(module, blob):
         exercise(entry, body)
 
 
+def check_objects(executable, build):
+    import input_collection_layout as collector
+    from check_placed_code import check_placements
+    check_placements(
+        executable, build, collector, replay=0x340000,
+        earlier={'inpsel', 'inpcurs', 'inpacts', 'inpfifo', 'inpclamp'},
+        calls=(GET, SCALE, LIGHT), shape=(215, 146), frame=(6, 7),
+        sites_expected=116, data_sites=278, call_count=3, exercise=exercise,
+        check_candidate=lambda entry, body: exercise(entry, body, candidate=True))
+
+
 if __name__ == '__main__':
-    from check_start_hook import image
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--exe', type=Path, required=True)
+    parser.add_argument('--build', type=Path)
     args = parser.parse_args()
-    loaded = image(args.exe.read_bytes())
-    exercise(START, loaded[START:START + SIZE])
+    executable = args.exe.read_bytes()
+    if args.build:
+        check_objects(executable, args.build)
+    else:
+        from check_start_hook import image
+        exercise(START, image(executable)[START:START + SIZE])

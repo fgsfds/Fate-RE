@@ -274,7 +274,7 @@ def validate_layout(layout,original,natural):
     return old
 
 
-def bind_production(exe,build,*,stop=699,asm=None):
+def bind_production(exe,build,*,stop=699):
     layout=group.LAYOUT;pointers=read_le_fixups(exe)['pointers'];blob=(build/'inpsel.obj').read_bytes()
     original=exe[START+0x25600:START+0x25600+SIZE];output=bytearray(SIZE);covered=set();C_sites=0
     def install(address,code):
@@ -282,6 +282,7 @@ def bind_production(exe,build,*,stop=699,asm=None):
         assert region<=set(range(START,START+SIZE));covered.update(region)
         output[address-START:address-START+len(code)]=code
     for context_layout in group.PLACEMENT_LAYOUTS:
+        assert sum(p['end'] - p['begin'] for p in context_layout['phases']) == context_layout['selected_bytes']
         current=(build/(context_layout['context']['object']+'.obj')).read_bytes()
         calls={context_layout['context']['public']:START,**context_layout['CODE']}
         for phase in context_layout['phases']:
@@ -330,13 +331,18 @@ def bind_production(exe,build,*,stop=699,asm=None):
         assert not fields and code==original[address-START:address-START+len(code)]
         v.verify_leaf_relocations(code,data,pointers,address,code_bindings=fields)
         install(address,code);C_sites+=len(data)
-    assembly=((asm or build/'asm')/'collect_input.bin').read_bytes();assert len(assembly)==999
-    for row in layout['retained']:
-        code=assembly[row['binary_offset']:row['binary_offset']+row['size']]
-        assert code==original[row['address']-START:row['address']-START+row['size']]
-        assert {site-row['address']:target for site,target in pointers.between(row['address'],row['address']+row['size'])}=={int(k):value for k,value in row['fixups'].items()}
-        install(row['address'],code)
-    assert len(covered)==SIZE and output==original and C_sites==224
+    from input_collection_layout import PUBLICS, placements
+    assert C_sites == 224 and len(covered) == 2336
+    contexts = {unit: (build / (unit + '.obj')).read_bytes() for unit in PUBLICS}
+    for name, unit, offset, _, size in placements():
+        address = START + offset
+        code, data = v.bind_leaf_details(contexts[unit], name, v.DATA_OFFSETS,
+                                         address=address, functions=v.FUNCTION_ADDRESSES)
+        assert len(code) == size and code == original[offset:offset + size]
+        v.verify_leaf_relocations(code, data, pointers, address)
+        install(address, code)
+        C_sites += len(data)
+    assert len(covered) == SIZE and output == original and C_sites == 278
     fields={};natural,data=v.bind_leaf_details(blob,group.PUBLIC,layout['DATA'],address=START,functions=functions(),code_bindings=fields)
     assert not fields and len(natural)==1297 and len(data)==121
     sites={site-START:target for site,target in pointers.between(START,START+stop)}
@@ -382,9 +388,9 @@ def context_controls(blob):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--exe',type=Path,required=True);parser.add_argument('--build',type=Path,required=True);parser.add_argument('--output',type=Path,required=True);parser.add_argument('--asm',type=Path)
+    parser.add_argument('--exe',type=Path,required=True);parser.add_argument('--build',type=Path,required=True);parser.add_argument('--output',type=Path,required=True)
     args=parser.parse_args();exe=args.exe.read_bytes();assert hashlib.sha256(exe).hexdigest()==TARGET_SHA256
-    blob,original,placed,private,sites,private_sites=bind_production(exe,args.build,asm=args.asm)
+    blob,original,placed,private,sites,private_sites=bind_production(exe,args.build)
     rows=validate_layout(group.LAYOUT,original,private)
     orig=Replay(relocated(original,sites),('ebx','ecx','edx','esi','edi','ebp'))
     production=Replay(relocated(placed,sites),orig.saves)

@@ -159,7 +159,6 @@ def main():
     import verify_c_leaf as v
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--exe',type=Path,required=True);parser.add_argument('--build',type=Path,required=True);parser.add_argument('--output',type=Path,required=True)
-    parser.add_argument('--asm',type=Path)
     args=parser.parse_args();exe=args.exe.read_bytes();assert hashlib.sha256(exe).hexdigest()==TARGET_SHA256
     BASE,BEGIN,END,STACK,DATA_SIZE=0x2d51a,0x2d9fe,0x2de0c,0x400000,0x28a300
     header=struct.unpack_from('<I',exe,0x3c)[0];table=struct.unpack_from('<I',exe,header+0x40)[0]
@@ -167,7 +166,7 @@ def main():
     assert 0<=HISTORY-32768*2 and HISTORY+3*2+2<=DATA_SIZE
     layout=group.CURSOR_LAYOUT;ctx=layout['context'];public=ctx['public']
     assert layout['DATA']['_input_cursor_data_words']==0
-    _,original,placed,_,sites,_=bind_production(exe,args.build,stop=END-BASE,asm=args.asm)
+    _,original,placed,_,sites,_=bind_production(exe,args.build,stop=END-BASE)
     blob=(args.build/(ctx['object']+'.obj')).read_bytes();fields={}
     private,data=v.bind_leaf_details(blob,public,layout['DATA'],address=BASE,functions={public:BASE,**layout['CODE']},code_bindings=fields)
     assert not fields and len(private)==2412 and len(data)==197
@@ -186,7 +185,7 @@ def main():
         ar,aw,am=resources(a);br,bw,bm=resources(b)
         assert not (aw&(br|bw) or bw&ar or am&bm),'cursor reorder dependency'
     def validate(candidate):
-        assert candidate['selected_bytes']==445 and candidate['combined_selected_bytes']==1828 and candidate['assembly_size']==1269
+        assert candidate['selected_bytes']==445
         mapping={};owned=[];private_owned=[]
         for row in candidate['instructions']:
             off=row['original']-BASE;source=row['private'];size=row['size']

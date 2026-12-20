@@ -161,11 +161,10 @@ def main():
     import verify_c_leaf as v
     parser=argparse.ArgumentParser(description=__doc__)
     for arg in ('exe','build','output'):parser.add_argument('--'+arg,type=Path,required=True)
-    parser.add_argument('--asm',type=Path)
     args=parser.parse_args();exe=args.exe.read_bytes();assert hashlib.sha256(exe).hexdigest()==TARGET_SHA256
     BASE,BEGIN,END,FIFO,CALL,STACK,STOP=0x2d51a,0x2de0c,0x2e133,0x2e101,0x59bee,0x3fef00,0x3fff00
     layout=group.ACTIONS_LAYOUT;ctx=layout['context'];public=ctx['public']
-    _,original,placed,_,sites,_=bind_production(exe,args.build,stop=3097,asm=args.asm)
+    _,original,placed,_,sites,_=bind_production(exe,args.build,stop=3097)
     assert original[:6]==bytes.fromhex('535152565755') and original[0xc12:]==bytes.fromhex('5d5f5e5a595bc3')
     blob=(args.build/(ctx['object']+'.obj')).read_bytes();code_fields={}
     private,data=v.bind_leaf_details(blob,public,layout['DATA'],address=BASE,functions={public:BASE,**layout['CODE']},code_bindings=code_fields)
@@ -181,7 +180,7 @@ def main():
               (0xb71,0xb9d,0xbda),(0xb9d,0xba8,0xc06),(0xba8,0xbad,0xc18),
               (0xbad,0xbb4,0xc11),(0xbb4,0xbde,0xc1d),(0xc13,0xc19,0xc75))
     def validate(candidate):
-        assert candidate['selected_bytes']==565 and candidate['combined_selected_bytes']==1770 and candidate['assembly_size']==1327
+        assert candidate['selected_bytes']==565
         mapping={};owned=[];source_bytes=[]
         for row in candidate['instructions']:
             off=row['original']-BASE;source=row['private'];size=row['size']

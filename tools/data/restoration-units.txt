@@ -648,6 +648,9 @@ fate/board_actor_configuration actdisab /4r /s /or /bt=dos /dACTOR_DISABLE_CONTE
 fate/board_actor_configuration actclob /4r /s /or /bt=dos /dACTOR_CLOBBER_CONTEXT=1
 fate/board_actor_configuration actoff /4r /s /or /bt=dos /dACTOR_OFFSET_CONTEXT=1
 fate/board_actor_configuration acteax /4r /s /or /bt=dos /dACTOR_EAX_CONTEXT=1
+fate/collect_input inmap /4r /s /or /bt=dos /dINPUT_MAP
+fate/collect_input inlatch /4r /s /or /bt=dos /dINPUT_LATCH
+fate/collect_input inmotion /4r /s /or /bt=dos /dINPUT_MOTION
 fate/input_selection inpsel
 fate/input_cursor inpcurs
 fate/input_actions inpacts

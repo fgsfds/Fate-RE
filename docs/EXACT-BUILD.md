@@ -56,10 +56,10 @@ The [module registry](../tools/build_watcom100a.py) selects complete C
 objects for a second link. Before reading the remaining inputs, it omits
 the previous C and assembly ranges covered by each complete function.
 A shared object can still supply bytes elsewhere. For example, the
-[complete input function](../src/fate/collect_input.c) replaces 80 ranges
-from five C objects and one NASM file. Its object supplies all 3,097
-instruction bytes in the second executable. Only the 999 previously
-assembled bytes increase compiler coverage.
+[complete input function](../src/fate/collect_input.c) replaces 116 ranges
+from eight bundled C objects. Watcom 10.0a emits all 3,097 bytes in a
+single object. Compiler coverage for that function is identical in both
+builds.
 
 The tenth module, [nextpage](../src/engine/nextpage.c), contributes a
 24-byte compiler switch table and 1,655 bytes of instructions. Its

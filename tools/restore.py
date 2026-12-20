@@ -34,27 +34,44 @@ def registrations():
 
 
 def mixed_routine(selector):
-    """Keep original routine context after its coverage is split into phases."""
+    """Report the final physical partition, including later C placements."""
     name = selector.rstrip('_')
     if Path(name).stem in ('start_sequence', 'startseq'):
-        from verify_assembly_suite import ROUTINES
         from verify_c_leaf import LEAF_CODE_SLICES, FUNCTION_ADDRESSES
-        parts = [part for part in LEAF_CODE_SLICES.values() if part[0] == 'start_sequence_']
-        retained = [row for row in ROUTINES if row[2] == 'startseq.bin']
-        return dict(symbol='start_sequence', loaded_address=hex(FUNCTION_ADDRESSES['start_sequence_']),
-                    bytes=parts[0][3], compiler_bytes=sum(end - begin for _, begin, end, _ in parts),
-                    assembly_bytes=sum(row[4] for row in retained), objects={'startseq'},
-                    assembly_symbols={row[0] for row in retained})
-    if name != 'collect_input':
+        name = 'start_sequence'
+        entry = FUNCTION_ADDRESSES['start_sequence_']
+        size = next(size for public, _, _, size in LEAF_CODE_SLICES.values()
+                    if public == 'start_sequence_')
+    elif name == 'collect_input':
+        from verify_c_leaf import INPUT_SELECTION_LAYOUT as layout
+        entry, size = layout['original_address'], layout['original_size']
+    elif name in ('inventory_panel', 'draw_inventory_panel'):
+        from inventory_panel_layout import ENTRY, LENGTH
+        entry, size = ENTRY, LENGTH
+    else:
         return None
-    from verify_c_leaf import INPUT_SELECTION_LAYOUT as layout, INPUT_PLACEMENT_LAYOUTS
-    objects = {part['context']['object'] for part in INPUT_PLACEMENT_LAYOUTS}
-    phases = [phase for part in INPUT_PLACEMENT_LAYOUTS for phase in part['phases']]
-    return dict(symbol=name, loaded_address=hex(layout['original_address']),
-                bytes=layout['original_size'],
-                compiler_bytes=sum(p['end']-p['begin'] for p in phases),
-                assembly_bytes=layout['assembly_size'], objects=objects,
-                assembly_symbols={r['symbol'] for r in layout['retained']})
+
+    # The first phase map can retain old assembly owners even after later
+    # aliases or compiler contexts replace them. Use the live registrations
+    # so context and batch work before regenerating the checked-in reports.
+    from verify_assembly_suite import ROUTINES
+    compiled = [(row['raw_offset'] - 0x25600, row['bytes'], row['object'])
+                for row in registrations().values()
+                if entry <= row['raw_offset'] - 0x25600 < entry + size]
+    retained = [(addr, length, symbol) for symbol, _, _, addr, length, _ in ROUTINES
+                if entry <= addr < entry + size]
+    cursor = entry
+    for address, length, _ in sorted(compiled + retained):
+        if address != cursor or length <= 0:
+            raise ValueError(f'Gap or overlap in {name} at {cursor:#x}')
+        cursor += length
+    if cursor != entry + size:
+        raise ValueError(f'Incomplete partition for {name}')
+    return dict(symbol=name, loaded_address=hex(entry), bytes=size,
+                compiler_bytes=sum(n for _, n, _ in compiled),
+                assembly_bytes=sum(n for _, n, _ in retained),
+                objects={unit for _, _, unit in compiled},
+                assembly_symbols={symbol for _, _, symbol in retained})
 
 
 def resolve_units(selector):

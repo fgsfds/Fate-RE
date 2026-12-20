@@ -3667,13 +3667,6 @@ for _row in _spawn_layout['retained']:
     GROUP_SLICES[_row['symbol']] = (_row['binary_offset'], _spawn_layout['assembly_size'])
     DATA_POINTER_SITES[_row['symbol']] = tuple(_fixups)
 
-_input_selection_layout = json.loads((Path(__file__).parent/'data/input-selection-layout.json').read_text(encoding='utf-8'))
-for _row in _input_selection_layout['retained']:
-    _fields = {int(k):v for k,v in _row['fixups'].items()}
-    ROUTINES.append((_row['symbol'],'fate/collect_input.asm','collect_input.bin',_row['address'],_row['size'],_fields))
-    GROUP_SLICES[_row['symbol']] = (_row['binary_offset'],_input_selection_layout['assembly_size'])
-    DATA_POINTER_SITES[_row['symbol']] = tuple(_fields)
-
 # Split the remaining player-motion owner around exact C placements.
 _player_original=next(row for row in ROUTINES if row[0]=='update_player_motion')
 ROUTINES.remove(_player_original)

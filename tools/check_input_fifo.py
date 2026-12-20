@@ -18,11 +18,10 @@ import verify_c_leaf as v
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     for name in ('exe','build','output'):parser.add_argument('--'+name,type=Path,required=True)
-    parser.add_argument('--asm',type=Path)
     args=parser.parse_args();exe=args.exe.read_bytes()
     assert hashlib.sha256(exe).hexdigest()==TARGET_SHA256
     BASE=0x2d51a;layout=group.FIFO_LAYOUT;ctx=layout['context'];public=ctx['public']
-    _,original,placed,_,_,_=bind_production(exe,args.build,stop=3097,asm=args.asm)
+    _,original,placed,_,_,_=bind_production(exe,args.build,stop=3097)
     assert original==placed
     blob=(args.build/(ctx['object']+'.obj')).read_bytes()
     def bind(b):
@@ -33,7 +32,7 @@ def main():
     private,data=bind(blob);old,new=decode(original),decode(private)
     expected_branches={0xc4e:['74',0xc7b,0xc12],0xc5b:['74',0xc7b,0xc12],0xc79:['eb',0xc50,0xbe7]}
     def validate(candidate):
-        assert candidate['selected_bytes']==52 and candidate['combined_selected_bytes']==1771 and candidate['assembly_size']==1326
+        assert candidate['selected_bytes']==52
         assert candidate['DATA']['_input_fifo_read_index']==0x7f87b and candidate['DATA']['_input_fifo_write_index']==0x7f878,'FIFO alias DATA binding'
         assert candidate['phases']==[dict(symbol='input_fifo_drain_0_',begin=0xc47,end=0xc7b,address=0x2e0f8,public=public)],'FIFO complete phase'
         expected=[dict(original=BASE+0xbde+off-0xc47,private=off,size=i.size) for off,i in new.items() if 0xc47<=off<0xc7b]

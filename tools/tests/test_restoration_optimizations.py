@@ -162,7 +162,8 @@ class Batches(unittest.TestCase):
         collection = restore.routine_context('collect_input')
         self.assertEqual([row['object'] for row in collection['optional_watcom100a']], ['inp100.obj'])
         names, modules = batch.select(['collect_input', 'inp100'], restore.resolve_units, True)
-        self.assertEqual(len(names), 5)
+        self.assertEqual(len(names), len(collection['units']) + collection['omitted_units'])
+        self.assertTrue({'inpsel', 'inpcurs', 'inpacts', 'inpfifo', 'inpclamp'} <= set(names))
         self.assertEqual([m.name for m in modules], ['inp100.obj'])
 
 

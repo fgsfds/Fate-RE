@@ -65,10 +65,9 @@ class PrivateReplay:
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     for name in ('exe','build','output'):parser.add_argument('--'+name,type=Path,required=True)
-    parser.add_argument('--asm',type=Path)
     args=parser.parse_args();exe=args.exe.read_bytes()
     assert hashlib.sha256(exe).hexdigest()==TARGET_SHA256
-    _,original,placed,_,_,_=bind_production(exe,args.build,stop=3097,asm=args.asm);assert original==placed
+    _,original,placed,_,_,_=bind_production(exe,args.build,stop=3097);assert original==placed
     layout=group.CLAMP_LAYOUT;ctx=layout['context'];public=ctx['public'];blob=(args.build/(ctx['object']+'.obj')).read_bytes()
     def bind(b):
         fields={};code,data=v.bind_leaf_details(b,public,layout['DATA'],address=BASE,functions={public:BASE},code_bindings=fields)
@@ -77,7 +76,7 @@ def main():
     private,data=bind(blob);old,new=decode(original),decode(private)
     expected=((0x54d,0x5c2,0),(0x64e,0x685,0x78))
     def validate(candidate):
-        assert candidate['selected_bytes']==172 and candidate['combined_selected_bytes']==2000 and candidate['assembly_size']==1097
+        assert candidate['selected_bytes']==172
         assert candidate['DATA']==dict(zip(('_cursor_x','_cursor_y','_map_scale_or_y'),FIELDS)) and candidate['CODE']=={},'clamp typed bindings'
         phases=candidate['phases'];assert [(p['address']-BASE,p['address']-BASE+p['end']-p['begin'],p['begin']) for p in phases]==list(expected),'clamp complete phases'
         assert all(p['public']==public for p in phases)

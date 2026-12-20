@@ -578,10 +578,11 @@ before repeating a matrix.
   signed mouse masks and separate horizontal, vertical and button assignments
   recover the original ordering. A fresh whole-function 10.5 compile emitted
   3,043 bytes against the 3,097-byte target and differed in 2,835 byte positions.
-  Keep the split 10.5 implementation unless a specific code-generation
-  hypothesis recovers exact spans.
-  Keep the five bundled C contexts and their assembly until a complete
-  replacement passes the [input fixture](../tools/check_collect_input.py).
+  Constraining the promoted mask and clamp values recovered the final
+  761 bytes from three additional 10.5 builds. Keep the ordered stores to
+  the map coordinates. The [input fixture](../tools/check_collect_input.py)
+  catches variants which reverse those writes. All five earlier C contexts
+  remain in use.
 - **Counted effect:** /3r /s /or /oa reorders seven-argument motion staging and
   uses CWDE rather than SI-to-ESI. A store under a hidden pending push uses
   ESP instead of ESP+4. Model the whole call. `work/peffspn-next/`.

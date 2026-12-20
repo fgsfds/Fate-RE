@@ -645,16 +645,16 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 357,735 | 86.276% |
+| Compiler-generated instructions | 358,496 | 86.460% |
 | Compiler tables and alignment | 2,693 | 0.649% |
 | Inline assembly in C objects | 21,681 | 5.229% |
-| Standalone assembly, tables and alignment | 32,004 | 7.719% |
+| Standalone assembly, tables and alignment | 31,243 | 7.535% |
 | Unattributed code | 526 | 0.127% |
-| **Known assembly including inline assembly** | 53,685 | 12.947% |
+| **Known assembly including inline assembly** | 52,924 | 12.764% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. If all unattributed bytes are assembly, the upper bound is
-13.074% of CODE.
+12.891% of CODE.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.
 
 Historical libraries supply the following subset of standalone
@@ -1023,6 +1023,24 @@ The historical build uses inline assembly for both complete helpers.
 Its other inline instructions implement fixed-point math (90 bytes) and
 release the stack before the shared return (six bytes).
 
+### Keyboard and mouse input
+
+The bundled build keeps 2,336 bytes from the five existing input objects.
+Three complete Watcom 10.5 builds of the [input collector](../src/fate/collect_input.c)
+supply the remaining 761 bytes in [34 runs](../tools/input_collection_layout.py).
+These are 218 whole instructions, including 49 jumps with their original
+compiler displacements. The empty register constraints emit no instructions.
+The optional Watcom 10.0a build still uses one uncut C function.
+
+The [placement checks](../tools/check_placed_code.py) compare every selected
+instruction with its corresponding block in the complete function. All
+215 blocks, 146 transfers, 278 DATA references and three calls agree.
+The [input test](../tools/check_collect_input.py) exercises 200 records
+per build and address, checking ordered writes, FIFO reads, mouse callbacks,
+brightness changes and preserved registers. Each of the three uncut
+10.5 variants runs separately. The combined routine and the 10.0a
+function each cover all 776 instructions at both addresses.
+
 ### Inventory panel
 
 All 2,102 bytes of the [inventory panel](../src/fate/inventory_panel.c)
@@ -1127,7 +1145,7 @@ Since the audit at `2195367`, the bundled build has 5,469 fewer measured inline 
 
 Both builds use one 935-byte [numbered-board loader](../src/fate/numbered_board_loader.c) compiled by Watcom 10.5. It keeps 788 previously restored bytes and replaces 147 assembly bytes. The [slot copy](../src/fate/board_slot.c) and [tag append](../src/fate/numbered_tag_append.c) still compile as independent checks. Their 168 and 24 matching bytes are counted once inside the loader. The [loader tests](../tools/check_numbered_board.py) check all 81 DATA references, 13 calls and both angle reads after spawning a sprite.
 
-Watcom 10.0a compiles [the whole input routine](../src/fate/collect_input.c) into 3,097 matching bytes. The bundled build still uses all five existing C files and the assembly fragments. The optional build retains their 2,098 compiler bytes and replaces the remaining 999 assembly bytes. All 278 DATA references and three calls agree. The [whole-function test](../tools/check_collect_input.py) checks 200 scenarios across the bundled routine and two placements of the new object. Each run visits all 776 instructions. Mouse and brightness callbacks are modeled.
+Watcom 10.0a compiles [the input collector](../src/fate/collect_input.c) into one exact 3,097-byte object. The bundled compiler now supplies every instruction from eight C objects. Both builds have the same 278 DATA references and three calls.
 
 The [board routing setup](../src/fate/sprite_route_dispatch.c) now compiles the cache reset, the 25-way dispatch and the waypoint scan as one continuous 1,032-byte prefix. Watcom 10.5 and 10.0a both generate those bytes and the 100-byte jump table. That retains 833 compiler bytes and replaces 199 inline bytes. Only this prefix and table enter the link from this object. The [continuations](../src/fate/route_sectors.c) still provide the last 754 bytes, including 150 inline bytes. The [routing tests](../tools/check_route_sectors.py) exercise the complete frame through the shared return on cache hits and misses.
 
@@ -1435,8 +1453,8 @@ Both builds produce the same 414,639-byte CODE segment. The optional
 compiles seven [actor patrol functions](../src/fate/actor_patrol.c), the
 [sector panning loop and table](../src/fate/sector_panning.c) and the entire
 [input routine](../src/fate/collect_input.c) from ordinary C.
-The bundled build keeps the earlier C and NASM implementations for users
-without that kit.
+The bundled build combines C placements for the input routine and retains
+the earlier implementations of the other functions.
 
 ## Presentation span lengths
 
