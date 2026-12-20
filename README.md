@@ -10,12 +10,12 @@ The rebuilt DOS executable matches all 741,347 bytes of the demo, including
 23,359 LE relocation records. Source recovery continues on `main`.
 
 <!-- code-attribution:start -->
-**Known assembly remaining 14.491%** of 414,639 CODE bytes.
-This includes 40,118 standalone bytes (9.675%, including tables and alignment)
+**Known assembly remaining 14.400%** of 414,639 CODE bytes.
+This includes 39,739 standalone bytes (9.584%, including tables and alignment)
 and 19,968 inline bytes (4.816%).
 
-C generated **351,370 instruction bytes (84.741%)**.
-Compiler tables and alignment account for 2,631 more bytes.
+C generated **351,719 instruction bytes (84.825%)**.
+Compiler tables and alignment account for 2,661 more bytes.
 Unattributed code accounts for 552 bytes (0.133%).
 
 The default build uses **10,282 bytes (2.480%)** of precompiled CODE
@@ -27,7 +27,7 @@ GRAPH.LIB also supplies 9,406 bytes of font data outside CODE.
 The [optional Watcom 10.0a build](docs/EXACT-BUILD.md#optional-watcom-100a-modules)
 also matches the demo. It compiles eleven complete functions, including
 [frame presentation](src/engine/nextpage.c) and [ray tracing](src/engine/hitscan.c).
-The historical build has 13.897% known assembly, including 4.899% inline.
+The historical build has 13.806% known assembly, including 4.899% inline.
 The percentages above describe the bundled build.
 
 The `assembly` branch preserves the earlier assembly reconstruction.

@@ -117,9 +117,15 @@ class Registrations(unittest.TestCase):
         self.assertEqual([r['object'] for r in context['routines']], ['wanim'])
         self.assertEqual(context['fixtures'], ['check_weapon_animation'])
 
-    def test_text_renderers_keep_distinct_sources_and_one_compiler_unit(self):
-        for selector in ('src/fate/draw_small_tile_text.c', 'draw_small_tile_text_', 'drawsml'):
-            self.assertEqual([u.name for u in resolve_units(selector)], ['menutext'])
+    def test_text_renderer_include_reaches_all_dependent_passes(self):
+        # Dependency discovery follows both preprocessor branches. Only the
+        # shared-return pass actually emits the preceding text functions.
+        for selector in ('src/fate/draw_small_tile_text.c', 'drawsml'):
+            self.assertEqual([u.name for u in resolve_units(selector)],
+                             ['menutext', 'mnreturn', 'mnfocus', 'mnswitch', 'mnbar', 'mnlabel', 'mnloop'])
+
+    def test_text_renderers_keep_distinct_sources_and_one_owner(self):
+        self.assertEqual([u.name for u in resolve_units('draw_small_tile_text_')], ['menutext'])
         context = routine_context('draw_small_tile_text')
         self.assertEqual(reference_span(context, 'draw_small_tile_text'), (0x385f4, 223))
         self.assertEqual(context['routines'][0]['raw_offset'], 0x5dbf4)

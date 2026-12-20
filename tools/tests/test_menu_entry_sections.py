@@ -107,5 +107,64 @@ class MenuEntrySections(unittest.TestCase):
                     bind_leaf_details(blob,'menu_entries_heading_',values,address=0x38ac6,
                                       functions=functions,absolute_code=code,code_bindings={})
 
+
+class GroupedMenuRenderer(unittest.TestCase):
+    @staticmethod
+    def grouped(*, first=0xc3, case=16):
+        # A previous return, alignment, one dense table slot and a dispatch
+        # that reaches the last byte. Both CODE fixups are segment relative.
+        code = (bytes([first]) + bytes.fromhex('90 8b c0') + case.to_bytes(4, 'little') +
+                bytes.fromhex('2e ff 24 85 04 00 00 00 c3'))
+        blob = record(0x96, b'\x05_TEXT\x04CODE\x06DGROUP\x04FLAT')
+        blob += record(0x99, b'\x69' + len(code).to_bytes(4, 'little') + b'\1\2\0')
+        blob += record(0x9a, b'\3') + record(0x9a, b'\4')
+        blob += record(0x91, b'\0\1\x04old_\0\0\0\0\0\x04new_\x08\0\0\0\0')
+        blob += record(0xa1, b'\1\0\0\0\0' + code)
+        blob += record(0x9d, bytes.fromhex('e4 04 14 02 01 e4 0c 14 02 01'))
+        return blob, sha256(code[:8]).hexdigest()
+
+    def test_shared_prefix_and_native_dispatch_are_both_required(self):
+        from switch_context import bind_slice
+        blob, digest = self.grouped()
+
+        def check(data, *, at=0x21008, previous=(('old_', 0),), pin=digest):
+            refs = {}
+            code, bound = bind_slice(data, 'new_', (0, 8), at, {}, {}, refs,
+                                     0x21004, 4, pin, previous, 4)
+            self.assertEqual(refs, bound)
+            return code, refs
+
+        self.assertEqual(check(blob), (bytes.fromhex('2e ff 24 85 04 10 01 00'), {4: 0x11004}))
+        with self.assertRaisesRegex(ValueError, 'prefix'):
+            check(self.grouped(first=0x90)[0])
+        with self.assertRaisesRegex(ValueError, 'prefix'):
+            check(blob, previous=(('different_', 0),))
+        with self.assertRaisesRegex(ValueError, 'native'):
+            check(blob, at=0x21009)
+        malformed, new_pin = self.grouped(case=0)
+        with self.assertRaisesRegex(ValueError, 'Switch table'):
+            check(malformed, pin=new_pin)
+
+    def test_menu_table_is_one_complete_pass_and_all_runs_are_distinct(self):
+        import menu_renderer as layout
+        from restoration_registry import switch_groups
+        from verify_c_leaf import LEAF_CODE_SLICES
+
+        groups = switch_groups()
+        self.assertEqual(groups['mnreturn.obj'][1:3], (layout.BASE - 2, 2))
+        self.assertEqual(groups[layout.OWNER + '.obj'][1:],
+                         (layout.BASE, 28, [(0, 28, None, 'compiler-generated jump table', 7)], (0, 7, 0)))
+        covered = set()
+        for name, unit, dest, offset, size in layout.placements():
+            public, length, _ = layout.PUBLICS[unit]
+            self.assertEqual(LEAF_CODE_SLICES[name], (public, offset, offset + size, length))
+            self.assertLessEqual(offset + size, length)
+            self.assertLessEqual(dest + size, layout.LENGTH)
+            sites = set(range(dest, dest + size))
+            self.assertTrue(covered.isdisjoint(sites))
+            covered.update(sites)
+        self.assertEqual(len(covered), 349)
+
+
 if __name__=='__main__':
     unittest.main()

@@ -8186,12 +8186,15 @@ import moving_sprite_motion as _physics
 import actor_projectile as _shot
 import page_presentation as _pages
 import hitscan_layout as _hitscan
+import menu_renderer as _menu_rows
 import player_projectile as _player_shot
-for _ranged in (_one_ranged, _two_ranged, _movement, _destination, _setup, _physics, _shot, _player_shot, _pages, _hitscan):
+for _ranged in (_one_ranged, _two_ranged, _movement, _destination, _setup, _physics, _shot, _player_shot, _pages, _hitscan, _menu_rows):
     _prefix = _ranged.SIZE if hasattr(_ranged, 'PREFIXES') else 0
     for _unit, (_public, _size, _) in _ranged.PUBLICS.items():
-        GROUPS[_unit] = (_prefix + _size, ())
-        COMPILER_GROUP_PUBLIC_LAYOUTS[_unit] = ((_public, _prefix),)
+        _start = _prefix + getattr(_ranged, 'TABLE_OFFSETS', {}).get(_unit, 0)
+        _prior = getattr(_ranged, 'PRECEDING', {}).get(_unit, ())
+        GROUPS[_unit] = (_start + _size, ())
+        COMPILER_GROUP_PUBLIC_LAYOUTS[_unit] = _prior + ((_public, _start),)
     for _symbol, _unit, *_ in _ranged.placements():
         OBJECT_NAMES[_symbol] = _unit
 

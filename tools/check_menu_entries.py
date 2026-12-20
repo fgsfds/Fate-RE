@@ -4,7 +4,7 @@ from itertools import product
 from pathlib import Path
 from struct import pack, unpack, pack_into
 from differential import Machine, Contract, Region, REGISTERS
-from unicorn import UcError, Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_MEM_WRITE
+from unicorn import UC_HOOK_CODE, UcError, Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_MEM_WRITE
 from unicorn.x86_const import UC_X86_REG_EIP
 from le_fixups import read_le_fixups, pointer_range
 
@@ -132,7 +132,7 @@ def linked_body(executable):
         code[offset:offset+4]=pack('<I',target)
     return bytes(code)
 
-def exercise(code,case):
+def exercise(code,case,*,unit=None,visited=None):
     m=Machine(Contract(ENTRY,STOP,STACK,8),code,
               (Region('entries',HEAP,0x2000),Region('menu_y',DS+0x12ddc,4)),code_address=TABLE)
     m.add_code(RETURN,bytes.fromhex('5d5f5ec20400'))
@@ -189,17 +189,33 @@ def exercise(code,case):
         assert position<len(advances),case['name']
         index,y,plain=advances[position]
         esp=machine.register('esp')
-        assert esp==STACK-44,(case['name'],'continuation ESP',hex(esp))
+        assert esp==STACK-(48 if unit=='mnfocus' else 44),(case['name'],'continuation ESP',hex(esp))
         assert unpack('<i',machine.read(esp+0x1c,4))[0]==index
-        assert machine.register('edi')==u32(y),(case['name'],'continuation Y',index)
-        if plain:
+        # Only the focus pass spills the row height. The grouped pass
+        # keeps it in ESI. The linked renderer always uses EDI.
+        if unit=='mnfocus':
+            actual_y=unpack('<I',machine.read(esp+0x20,4))[0]
+        else:
+            actual_y=machine.register('esi' if unit=='mnreturn' else 'edi')
+        assert actual_y==u32(y),(case['name'],'continuation Y',index)
+        if plain and unit is None:
             assert machine.register('ebp')==HEAP+0x1000+index*0x40,(case['name'],'caption EBP')
             if case['rows'][index]['font']:
                 assert machine.register('esi')==rows,(case['name'],'rows ESI')
         observed_advances.append(index)
         return {}
     # Observe the original loop increment without adding a call or return word.
-    m.stubs[0x390a0]=advance
+    if unit is None:
+        m.stubs[0x390a0]=advance
+    else:
+        # The last index increment follows all branch-specific advances.
+        last=code.rfind(bytes.fromhex('ff44241c'))
+        assert last>=len(code)-32,unit
+        m.stubs[TABLE+last]=advance
+    if visited is not None:
+        def trace(_cpu,address,size,_context):
+            visited.update(range(address-ENTRY,address-ENTRY+size))
+        m.cpu.hook_add(UC_HOOK_CODE,trace,begin=ENTRY,end=TABLE+len(code)-1)
     m.stub(LENGTH,length)
     for address,callback,cleanup in ((TEXT,text,4),(TILE,tile,32)):
         m.add_code(address,b'\xc2'+pack('<H',cleanup))
@@ -302,11 +318,45 @@ def check_slider_spacing(code):
         cpu.hook_del(hook)
     return checks
 
+def check_renderers(build):
+    """Execute each complete compiler pass before trusting its selected runs."""
+    import menu_renderer as layout
+    from bind_melee_group import bind_switch_groups
+    from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES, bind_leaf_details
+
+    checked=0
+    for unit,(public,length,_) in layout.PUBLICS.items():
+        blob=(build/(unit+'.obj')).read_bytes()
+        before=layout.PRECEDING.get(unit,())
+        start=layout.TABLE_OFFSETS.get(unit,0)
+        # Check the complete private code, prefix, and symbolic fixups.
+        bind_leaf_details(blob,public,DATA_OFFSETS,address=ENTRY,
+                          functions=FUNCTION_ADDRESSES,code_bindings={})
+        ends=[off for _,off in before[1:]]+[start]
+        tables=[(off,0,end,name) for (name,off),end in zip(before,ends)]
+        tables.append((start,layout.SIZE,None,public))
+        full,_,_,_=bind_switch_groups(
+            blob,base=TABLE-start,loaded=True,tables=tables,
+            data_targets=DATA_OFFSETS,call_targets=FUNCTION_ADDRESSES)
+        code=full[start:]
+        assert len(code)==length+layout.SIZE,unit
+        visited=set()
+        for case in cases():
+            exercise(code,case,unit=unit,visited=visited)
+        required={i for _,key,_,off,count in layout.placements() if key==unit
+                  for i in range(off,off+count)}
+        assert required<=visited,(unit,sorted(required-visited))
+        checked+=1
+    return checked
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--exe',type=Path,required=True)
+    parser.add_argument('--build',type=Path,help='also exercise all complete compiler passes')
     args=parser.parse_args()
     code=linked_body(args.exe.read_bytes())
+    renderers=check_renderers(args.build) if args.build else 0
     arithmetic_checks=check_row_layout(code)
     spacing_checks=check_slider_spacing(code)
     for case in cases():
@@ -348,7 +398,7 @@ def main():
         except (AssertionError,UcError):
             continue
         raise AssertionError(f'slider spacing mutation survived at {address:#x}')
-    print(f'PASS: {len(cases())} menu cases, {arithmetic_checks} row-layout checks, {spacing_checks} slider-spacing checks and eight mutations; renderer/text/strlen stubbed')
+    print(f'PASS: {len(cases())} menu cases, {renderers} complete C renderers, {arithmetic_checks} row-layout checks, {spacing_checks} slider-spacing checks and eight mutations; renderer/text/strlen stubbed')
 
 if __name__=='__main__':
     main()

@@ -3,24 +3,31 @@ from hashlib import sha256
 
 
 def bind_slice(blob, public, bounds, address, values, functions, code_bindings,
-               table_address, size, digest):
+               table_address, size, digest, preceding=(), table_offset=0):
     # The leaf verifier already checked the complete public and OMF record
     # hashes. Include the private prefix so a changed case addend also fails.
     from verify_c_leaf import parsed_leaf_object
-    from bind_melee_group import bind_switch_group
+    from bind_melee_group import bind_switch_groups
     segments, publics, *_ = parsed_leaf_object(bytes(blob))
-    if (publics != ((1, size, public),)
-            or sha256(segments[1]['data'][:size]).hexdigest() != digest):
+    prefix = table_offset + size
+    expected = tuple((1, off, name) for name, off in preceding) + ((1, prefix, public),)
+    if (publics != expected or bool(preceding) != bool(table_offset)
+            or sha256(segments[1]['data'][:prefix]).hexdigest() != digest):
         raise ValueError('Compiler switch prefix differs')
     if address is None:
         raise ValueError('Compiler switch requires loaded address')
     start, end = bounds
-    start, end = start + size, end + size
+    start, end = start + prefix, end + prefix
     # Use the normal CODE base for each selected call's relative operand.
     # The indirect jump itself must remain at its native table placement.
     base = address - start
-    code, data, pointers, calls = bind_switch_group(
-        blob, base=base, loaded=False, symbol=public, prefix_size=size,
+    # Earlier functions can supply a shared return or determine table
+    # alignment. Validate every public and its fixups in the same object.
+    ends = [off for _, off in preceding[1:]] + [table_offset]
+    tables = [(off, 0, stop, name) for (name, off), stop in zip(preceding, ends)]
+    tables.append((table_offset, size, None, public))
+    code, data, pointers, calls = bind_switch_groups(
+        blob, base=base, loaded=False, tables=tables,
         data_targets=values, call_targets=functions or {})
     for site in data.keys() | pointers.keys() | calls.keys():
         if site < start < site + 4 or site < end < site + 4:
@@ -28,7 +35,7 @@ def bind_slice(blob, public, bounds, address, values, functions, code_bindings,
     refs = {site - start: v for site, v in data.items() if start <= site < end}
     for site, value in pointers.items():
         if start <= site < end:
-            if base != table_address or code_bindings is None:
+            if base + table_offset != table_address or code_bindings is None:
                 raise ValueError('Switch dispatch requires native CODE binding')
             refs[site - start] = code_bindings[site - start] = value
     return code[start:end], refs
@@ -71,4 +78,5 @@ def check_tables(blob, layout, filename, routine_rows, table_rows):
                 or len(table) != row['bytes'] or sha256(table).hexdigest() != row['sha256']
                 or len(refs) != row['le_pointers']):
             raise ValueError('Compiler switch table differs')
-    return ((1, 0, layout.SIZE),)
+    offset = getattr(layout, 'TABLE_OFFSETS', {}).get(unit, 0)
+    return ((1, offset, layout.SIZE),)

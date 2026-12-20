@@ -54,6 +54,7 @@ def switch_groups():
             (72, 970, 'apply_video_mode_', None, 49),
             (970, 1078, 'print_command_line_help_', None, 7),
             (1078, None, 'parse_startup_arguments_', None, 6)], (59, 21, 33)),
+        ('mnswitch', 'menu_renderer', [(0, 28, None, table, 7)], (0, 7, 0)),
         ('pgshow', 'page_presentation', [(0, 24, None, table, 6)], (0, 6, 0)),
         ('actshot', 'actor_projectile', [(0, 24, None, table, 6)], (0, 6, 0)),
         ('vmoddsp', 'bind_setgamemode_dispatch', [(0, 32, None, table, 8)], (0, 8, 0)),
@@ -102,6 +103,8 @@ def switch_groups():
         # Function ends are defined by the binder, not duplicated here.
         parts[-1] = (parts[-1][0], module.SIZE, *parts[-1][2:])
         rows[name + '.obj'] = (module.bind, module.BASE, module.SIZE, parts, counts)
+    from menu_renderer import BASE, alignment
+    rows['mnreturn.obj'] = (alignment, BASE - 2, 2, [(0, 2, None, 'compiler alignment', 0)], (0, 0, 0))
     return rows
 
 def section_binders():

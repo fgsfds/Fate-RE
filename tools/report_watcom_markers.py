@@ -31,7 +31,8 @@ def verified_switch_tables(inventory, filename, obj):
     routine_rows = [row for row in inventory['spans'] if row['object'] == filename]
     import actor_projectile
     import page_presentation
-    for layout in (actor_projectile, page_presentation):
+    import menu_renderer
+    for layout in (actor_projectile, page_presentation, menu_renderer):
         if filename in {name + '.obj' for name in layout.PUBLICS}:
             from switch_context import check_tables
             return check_tables(obj, layout, filename, routine_rows, table_rows)

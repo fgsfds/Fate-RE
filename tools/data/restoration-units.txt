@@ -874,6 +874,12 @@ fate/menu_height_prepass mnhgtsum
 fate/menu_toggle_right mntgrght
 fate/menu_height_additions mnhgtadd
 fate/menu_entries_frame_model mnframe
+fate/menu_render mnreturn /4r /s /or /bt=dos /dPASS_RETURN /dFATE_DOS_SHORT_NAMES
+fate/menu_render mnfocus /4r /s /or /bt=dos /dPASS_FOCUS
+fate/menu_render mnswitch /4r /s /or /bt=dos /dPASS_SWITCH
+fate/menu_render mnbar /4r /s /or /bt=dos /dPASS_SLIDER
+fate/menu_render mnlabel /4r /s /or /bt=dos /dPASS_TOGGLE
+fate/menu_render mnloop /4r /s /or /bt=dos /dPASS_LOOP
 fate/prompt_video_mode vidprmpt
 engine/pushmove_setup pusetup
 engine/pushmove_frame puframe

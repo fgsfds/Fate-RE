@@ -645,16 +645,16 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 351,370 | 84.741% |
-| Compiler tables and alignment | 2,631 | 0.635% |
+| Compiler-generated instructions | 351,719 | 84.825% |
+| Compiler tables and alignment | 2,661 | 0.642% |
 | Inline assembly in C objects | 19,968 | 4.816% |
-| Standalone assembly, tables and alignment | 40,118 | 9.675% |
+| Standalone assembly, tables and alignment | 39,739 | 9.584% |
 | Unattributed code | 552 | 0.133% |
-| **Known assembly including inline assembly** | 60,086 | 14.491% |
+| **Known assembly including inline assembly** | 59,707 | 14.400% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. If all unattributed bytes are assembly, the upper bound is
-14.624% of CODE.
+14.533% of CODE.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.
 
 Historical libraries supply the following subset of standalone
@@ -826,6 +826,21 @@ Watcom 10.0a replaces all 424 placements with one object. Its 69 original
 math helper invocations account for 560 inline bytes. The other 3,708
 bytes are compiler instructions. The bundled build reproduces 156 bytes
 of those helpers in C. Neither build links a historical engine object.
+
+### Menu entries
+
+The 1,532-byte renderer retains all 1,183 bytes from the previous C
+placements. Six compilations of [the complete renderer](../src/fate/menu_render.c)
+supply the remaining [349 instruction bytes](../tools/data/watcom-menu-render-transfer.json)
+in 81 ranges. There is no inline assembly in these additions.
+The [layout](../tools/menu_renderer.py) takes the entire seven-entry switch
+table from one object. Compiling the renderer after its six original
+neighbors reproduces the shared return into the small text routine and
+two alignment bytes. This removes 379 standalone bytes in both builds.
+
+[Menu checks](../tools/check_menu_entries.py) exercise all selected
+instructions in their complete compiler passes, then verify the linked
+routine against row, slider, and mutation tests.
 
 ### Earlier component snapshot
 
