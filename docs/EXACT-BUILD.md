@@ -88,6 +88,16 @@ two addresses and the full routine reconstructed from the individual C
 objects. The collision fixtures load all current owners of the shared
 returns, wall clipping and height code.
 
+The twelfth module, [drawmapview](../src/engine/drawmapview.c), covers
+5,380 bytes with 289 data references and 12 calls. Its 58 measured helper
+expansions account for 785 inline bytes. The [renderer fixture](../tools/check_drawmapview.py)
+runs 72 scenarios at each of two addresses. It checks projected points,
+clipping decisions, sprite ordering, palette, shading, tile loading and
+draw calls. Clipping and rasterization use bounded callbacks. The scenarios
+reach 1,439 instructions. The second root calculation always has a large
+input, so a separate helper test supplies 64 and checks the other three
+instructions. The tests do not run the game.
+
 Both builds use the same LE packer and must match byte for byte. The second executable,
 objects and `report.json` live in `work/restoration-build/wat100a/`.
 Add `--reference <original.exe>` to compare directly to the pinned original.

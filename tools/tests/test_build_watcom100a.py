@@ -81,6 +81,17 @@ class HistoricalModules(unittest.TestCase):
         self.assertIn('ntagsprt', watch)
         self.assertIn(module.raw, module.prior)
 
+    def test_map_renderer_tracks_every_source_and_marker_object(self):
+        from restoration_registry import fixtures
+        module = alt.drawmapview()
+        self.assertEqual((module.raw, module.instructions, module.prefix), (0x7f32c, 5380, 0))
+        self.assertIn('wat100a/mapmark.obj', alt.artifacts())
+        self.assertEqual(len(module.data), len(set(module.data)))
+        self.assertIn('drawmapview.bin', module.replaces)
+        self.assertTrue({'mapentry.obj', 'mapspr.obj', 'mapproj.obj'} <= set(module.replaces))
+        watch = next(f.objects for f in fixtures() if f.script == module.fixture)
+        self.assertEqual(watch, {Path(n).stem for n in module.replaces if n.endswith('.obj')})
+
     def test_historical_inline_measurement_is_required_and_partitioned(self):
         page = alt.page_presentation()
         start = page.raw

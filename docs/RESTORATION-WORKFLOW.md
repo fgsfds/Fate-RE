@@ -162,6 +162,9 @@ python $rekit omf-groups work/previous-objects --segment CODE --summary
 - Supply trusted, self-contained C files or flat directories, control first.
   Keep sources with includes or time macros in the registered build. Use one
   flag string per run. Without the optional kit, only 10.5 runs.
+  After comparing both compilers, use `--watcom100a-only work/historical-kit`
+  for follow-up variants that target 10.0a alone. This skips the second
+  compiler pass. The exact build and its validation still cover both versions.
 - The driver deduplicates source contents before compiling. It pins each
   compiler, runner, flags, driver, source and staged name and checks cached
   source, object and log hashes. Each windowless batch exits before the next.

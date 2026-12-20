@@ -188,6 +188,18 @@ class Sweeps(unittest.TestCase):
             path.write_bytes(text)
             self.sources[sha256(text).hexdigest()] = [str(path)]
 
+    def test_select_profiles_for_a_historical_follow_up(self):
+        import argparse
+        parser = argparse.ArgumentParser(exit_on_error=False)
+        sweep.configure(parser)
+        base = ['input.c', '--rekit', 'rekit.py']
+        kit = Path('pinned')
+        for flags, expected in (([], (None,)), (['--watcom100a', str(kit)], (kit, None)),
+                                (['--watcom100a-only', str(kit)], (kit,))):
+            self.assertEqual(sweep.compiler_kits(parser.parse_args(base + flags)), expected)
+        with self.assertRaises(argparse.ArgumentError):
+            parser.parse_args(base + ['--watcom100a', 'old', '--watcom100a-only', 'other'])
+
     def test_debug_only_omf_segments_do_not_count_as_payload(self):
         segments = [None, {'cls': 'CODE', 'data': b'code'},
                     {'cls': 'DATA', 'data': b''}, {'cls': 'DEBSYM', 'data': b'symbols'},

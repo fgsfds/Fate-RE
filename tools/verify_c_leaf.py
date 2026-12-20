@@ -33656,6 +33656,13 @@ LEAF_CONTEXT_RECORD_SHA256.update(_physics.RECORDS)
 LEAF_CONTEXT_RECORD_SHA256.update(_shot.RECORDS)
 DATA_OFFSETS['_player_projectile_overflow'] = 0x1d4
 FUNCTION_ADDRESSES['hitscan_'] = 0x50f15
+FUNCTION_ADDRESSES['drawmapview_'] = 0x59d2c
+FUNCTION_ADDRESSES['clippoly_'] = FUNCTION_ADDRESSES['clip_automap_polygon_']
+DATA_OFFSETS.update({
+    '_fpuasm': 0x286b20, '_globalhisibility': 0x286a98, '_globalpalwritten': 0x286af0,
+    '_globalpolytype': 0x2891d7, '_globalxshift': 0x2891d5, '_globalyshift': 0x2891d6,
+    '_gotsector': 0x1ecd20, '_show2dsector': 0x1ec6a0, '_yxaspect': 0x287e7c,
+})
 LEAF_CONTEXT_RECORD_SHA256.update(_player_shot.RECORDS)
 LEAF_SWITCH_PREFIXES = {name: (_shot.BASE, _shot.SIZE, digest)
                         for name, digest in _shot.PREFIXES.items()}

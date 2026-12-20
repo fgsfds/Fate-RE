@@ -71,6 +71,24 @@ inline assembly. It accounts for 36 bytes in `drawmapview_`. The larger
 `drawsprite_` already has 9,456 bytes of C and its remaining assembly is
 spread across 387 ranges. Remeasure when owners change.
 
+The complete [textured map](../src/engine/drawmapview.c) follows
+Vanilla Duke `ENGINE.C` starting at line 7159, with the same packed types
+as hitscan. The earlier renderer has 16 fractional screen bits, a 4,096
+tile limit and a square-root lookup indexed using the high byte of a
+floating-point value. The two expansions of that helper are identical.
+
+For the sprite sort, compare the pre-April 27, 1996 loop at line 9861 of
+[gamesrc-ver-recreation/build](https://github.com/gamesrc-ver-recreation/build/blob/88ffca1bdb8d93c731f6d02e62ae5119393bc73b/ENGINE.C#L9861)
+(`ENGINE.C` SHA-256
+`5efdbeef9c80c609dbd30b72bd0d19ee149ade4b65857471161caacaeac9f417`).
+Keep the depth comparison before the index check and subtract the gap
+inside the `while` body. Moving the subtraction to a `for` increment
+changes the generated code. After a swap the last comparison can read
+before the first temporary sprite. The signed byte displacement reflects
+the original flat memory layout. The test seeds and checks this boundary.
+The new object matches all 5,380 unbound bytes at `_TEXT+0x16522` and
+all 301 symbolic operands in the historical comparison object.
+
 The complete [hitscan](../src/engine/hitscan.c) follows the function
 starting at line 4520 in the pinned Vanilla Duke `ENGINE.C`. Its packed
 sector, wall and sprite declarations follow `BUILD.H`. This earlier

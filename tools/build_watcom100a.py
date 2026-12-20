@@ -141,6 +141,25 @@ def hitscan():
                   'check_hitscan', calls, marker_name='hitmark')
 
 
+def drawmapview():
+    data = (
+        '_windowx1', '_windowy2', '_windowy1', '_beforedrawrooms', '_windowx2', '_numsectors',
+        '_totalarea', '_gotsector', '_sintable', '_yxaspect', '_chainnumpages', '_sector',
+        '_show2dsector', '_pow2char', '_wall', '_xdim', '_ydim', '_rx1', '_ry1', '_xb1',
+        '_xyaspect', '_headspritesect', '_sprite', '_tsprite', '_nextspritesect',
+        '_globalorientation', '_globalpalwritten', '_palookup', '_globalpicnum', '_walock',
+        '_gotpic', '_tilesizx', '_tilesizy', '_picanm', '_waloff', '_numpalookups',
+        '_globalbufplc', '_globalshade', '_globalhisibility', '_globvis', '_globalpolytype',
+        '_globalposx', '_globalx1', '_globaly1', '_globalposy', '_globalx2', '_fpuasm',
+        '_sqrtable', '_globaly2', '_picsiz', '_globalxshift', '_globalyshift',
+        '_asm1', '_asm2', '_asm3', '_pow2long',
+    )
+    calls = ('clippoly_', 'setpalookupaddress_', 'animateoffs_', 'loadtile_', 'sethlinesizes_',
+             'fillpolygon_', 'msethlineshift_', 'tsethlineshift_')
+    return Module(Unit('engine/drawmapview', 'map100'), 'drawmapview_', 5380, 0, data,
+                  'check_drawmapview', calls, marker_name='mapmark')
+
+
 MODULES = (
     Module(Unit('fate/sector_panning', 'pan100'), 'update_sector_panning_', 262, 48,
            ('_sector', '_pan_sectors', '_pan_sector_count', '_actor_clock'), 'check_sector_panning'),
@@ -149,6 +168,7 @@ MODULES = (
     input_collection(),
     page_presentation(),
     hitscan(),
+    drawmapview(),
 )
 
 

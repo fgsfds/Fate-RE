@@ -842,6 +842,15 @@ two alignment bytes. This removes 379 standalone bytes in both builds.
 instructions in their complete compiler passes, then verify the linked
 routine against row, slider, and mutation tests.
 
+### Textured map
+
+The optional Watcom 10.0a build compiles [drawmapview](../src/engine/drawmapview.c)
+as a whole. It replaces 442 placements in this build. The previous mix
+was 4,309 compiler bytes, 36 inline bytes and 1,035 standalone bytes.
+The complete object has 4,595 compiler bytes and 785 bytes of original
+inline helpers. That gives a net gain of 286 compiler bytes. The bundled
+build retains all prior C placements.
+
 ### Earlier component snapshot
 
 The following table records an earlier [component inventory](BINARY-DEPENDENCIES.md#component-inventory).

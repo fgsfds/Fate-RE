@@ -26,7 +26,10 @@ def has_non_code_payload(segments):
 def configure(command):
     command.add_argument('sources', nargs='+', type=Path, help='Standalone C files or flat directories, control first')
     command.add_argument('--rekit', type=Path, required=True, help='Trusted matching-decomp scripts/rekit.py')
-    command.add_argument('--watcom100a', type=Path, help='Try this local DOS kit before the bundled 10.5')
+    versions = command.add_mutually_exclusive_group()
+    versions.add_argument('--watcom100a', type=Path, help='Try this local DOS kit before the bundled 10.5')
+    versions.add_argument('--watcom100a-only', type=Path, metavar='KIT',
+                          help='Use just the pinned 10.0a kit after comparing both versions')
     command.add_argument('--flags', default=rb.DEFAULT_FLAGS, help='One trusted Watcom profile for this sweep')
     command.add_argument('--chunk', type=int, default=16, help='1 to 125 units per windowless DOSBox run')
     command.add_argument('--patience', type=int, default=32, help='Consecutive repeated outputs before stopping, 0 disables')
@@ -34,6 +37,12 @@ def configure(command):
     command.add_argument('--symbol', help='Whole function public for a pinned executable comparison')
     command.add_argument('--raw-offset', type=lambda value: int(value, 0))
     command.add_argument('--size', type=lambda value: int(value, 0))
+
+
+def compiler_kits(args):
+    if args.watcom100a_only:
+        return (args.watcom100a_only,)
+    return (args.watcom100a, None) if args.watcom100a else (None,)
 
 
 def candidates(paths):
@@ -242,7 +251,7 @@ def run(args):
                  flags=args.flags,
                  chunk=args.chunk, patience=args.patience, profiles=[])
     rb.write_json(report, state)
-    for kit in ([args.watcom100a, None] if args.watcom100a else [None]):
+    for kit in compiler_kits(args):
         result = profile(args, sources, kit, omf_signature, OutputGroups, check)
         state['profiles'].append(result)
         rb.write_json(report, state)
