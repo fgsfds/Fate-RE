@@ -247,6 +247,13 @@ together lets Watcom share the return and its stack cleanup. The
 [wall tests](../tools/check_wall_columns.py) cover all 1,689 instructions
 at the original address and again at 0x330000 in 98 cases.
 
+The twenty-fourth module compiles [neartag](../src/engine/neartag.c).
+The full function replaces 173 ranges. Its OMF records supply 23 DATA
+addresses and a relative call to `lintersect_`. The [search checks](../tools/check_neartag.py)
+run the linked helper and its shared six-byte return with the caller
+at 0x51fc1 and again at 0x330000. Use `python tools/restore.py context neartag_`
+to inspect the five bundled objects and the historical alternative.
+
 The [polygon clipper](../src/engine/clip_automap_polygon.c) keeps the
 earlier C sections. The normal C return generates the 88-byte frame release.
 The second compile with `CLIP_SHARED_RETURN` contributes just the external

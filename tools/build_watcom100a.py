@@ -188,6 +188,13 @@ def hitscan():
                   'check_hitscan', calls, marker_name='hitmark')
 
 
+def neartag():
+    data = ('_sintable', '_clipsectorlist', '_sector', '_wall', '_headspritesect',
+            '_sprite', '_tilesizy', '_picanm', '_tilesizx', '_nextspritesect')
+    return Module(Unit('engine/neartag', 'ntag100'), 'neartag_', 1628, 0, data,
+                  'check_neartag', ('lintersect_',), marker_name='ntagmark')
+
+
 def wall_push():
     data = ('_clipsectorlist', '_clipsectnum', '_sector', '_wall', '_sintable')
     calls = ('clipinsidebox_', 'getflorzofslope_', 'getceilzofslope_', 'getangle_',
@@ -403,6 +410,7 @@ MODULES = (
     input_collection(),
     page_presentation(),
     hitscan(),
+    neartag(),
     drawmapview(),
     draw_map_overlays(),
     rotated_sprite(),

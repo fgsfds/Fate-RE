@@ -157,6 +157,24 @@ class Registrations(unittest.TestCase):
                          len({row['object'] for row in rows}))
         self.assertNotIn(symbol.rstrip('_')+'_',registrations())
 
+    def test_context_uses_complete_historical_public_boundaries(self):
+        from build_watcom100a import MODULES
+        from restore import mixed_routine
+        from verify_c_leaf import FUNCTION_ADDRESSES
+        for module in MODULES:
+            for lo, hi, symbol in module.regions:
+                with self.subTest(symbol=symbol):
+                    row = mixed_routine(symbol)
+                    self.assertEqual(int(row['loaded_address'], 16), FUNCTION_ADDRESSES[symbol])
+                    self.assertEqual(row['compiler_bytes'] + row['assembly_bytes'], hi - lo)
+        for selector, units, retained, obj in (('neartag_', 5, 252, 'ntag100.obj'),
+                                               ('maskwallscan', 15, 316, 'wcols100.obj')):
+            context = routine_context(selector)
+            self.assertEqual(len(resolve_units(selector)), units)
+            self.assertEqual(context['enclosing_routine']['assembly_bytes'], retained)
+            self.assertEqual([m['object'] for m in context['optional_watcom100a']], [obj])
+            self.assertEqual(reference_span(context, selector)[0], FUNCTION_ADDRESSES[selector.rstrip('_') + '_'])
+
     def test_patrol_context_does_not_expand_to_related_profiles(self):
         for symbol in ('profile_one_mode_four_', 'update_actor_profile_one_mode_four'):
             context = routine_context(symbol)

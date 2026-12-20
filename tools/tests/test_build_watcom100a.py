@@ -97,6 +97,20 @@ class HistoricalModules(unittest.TestCase):
         self.assertIn('ntagsprt', watch)
         self.assertIn(module.raw, module.prior)
 
+    def test_neartag_covers_the_search_before_the_intersection_helper(self):
+        from restoration_registry import fixtures
+        from verify_c_leaf import FUNCTION_ADDRESSES
+        module = alt.neartag()
+        self.assertIn(module, alt.MODULES)
+        self.assertEqual((module.raw, module.instructions, module.prefix), (0x775c1, 1628, 0))
+        self.assertEqual(module.end, FUNCTION_ADDRESSES['lintersect_'] + 0x25600)
+        self.assertEqual(module.calls, ('lintersect_',))
+        self.assertEqual(len(module.prior), 173)
+        self.assertIn('wat100a/ntagmark.obj', alt.artifacts())
+        self.assertEqual({n for n in module.replaces if n.endswith('.bin')}, {'neartag.bin'})
+        watch = next(f.objects for f in fixtures() if f.script == module.fixture)
+        self.assertEqual(watch, {Path(n).stem for n in module.replaces if n.endswith('.obj')} | {'linterc'})
+
     def test_wall_columns_replace_only_the_two_complete_ranges(self):
         from restoration_registry import fixtures
         from verify_c_leaf import FUNCTION_ADDRESSES

@@ -3,6 +3,19 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+Watcom 10.0a compiles [the tagged object search](../src/engine/neartag.c)
+as a single 1,628-byte function. Marker objects attribute 1,542 bytes to
+the compiler and 86 to Build arithmetic helpers. The bundled build keeps
+all five existing C sources with 1,376 compiler bytes and 252 assembly
+bytes. The historical build gains 182 compiler bytes and moves 16 bytes
+of tests and negations into four original absolute-value helpers.
+That reduces known assembly by 166 bytes in the historical build.
+
+The [32 search cases](../tools/check_neartag.py) execute all 463
+instructions with the linked intersection routine. They check which tags
+survive a nearer sprite, how often a portal is scanned and how truncation
+affects the distance when a second wall shortens the ray.
+
 The [map writer](../src/fate/save_build_map.c) now generates 375 of
 378 bytes directly from C. Both Watcom versions emit the descriptor
 conversion, header writes and two status-list loops. The only inline

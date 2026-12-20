@@ -56,7 +56,16 @@ def mixed_routine(selector):
         from inventory_panel_layout import ENTRY, LENGTH
         entry, size = ENTRY, LENGTH
     else:
-        return None
+        # The historical object can define the complete public even when
+        # the bundled build has only fragments. Exclude switch tables and
+        # use the correct public for objects with multiple entry points.
+        from build_watcom100a import MODULES
+        bounds = [(module.raw + module.prefix - 0x25600 + lo, hi - lo)
+                  for module in MODULES for lo, hi, public in module.regions
+                  if name == public.rstrip('_')]
+        if len(bounds) != 1:
+            return None
+        entry, size = bounds[0]
 
     # The first phase map can retain old assembly owners even after later
     # aliases or compiler contexts replace them. Use the live registrations

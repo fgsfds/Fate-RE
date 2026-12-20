@@ -396,6 +396,18 @@ byte width. Both compilers now agree on the unbound bytes, the public
 offsets 0 and 555, and all 360 ordered symbolic fixups. Marker objects
 agree on the 22 helper expansions.
 
+The [tagged object search](../src/engine/neartag.c) follows `neartag`
+at lines 7048–7164 of the pinned Vanilla Duke `ENGINE.C`. The packed
+records are the same as in hitscan. Keep the sine samples signed shorts
+at the boundaries of `mulscale14` and `dmulscale14`. With long parameters,
+Watcom 10.0a combines loads and sign extensions and emits 1,612 bytes.
+The signed word parameters reproduce all 1,628 unbound bytes at
+`_TEXT+0xe7b7` of the comparison object, including the addends. All
+24 fixups agree in offset, symbol and addressing mode. The 13 inline
+expansions are two single and two double products, five signed scales
+and four absolute values. Replacing the absolute values with conditional
+C expressions changed the register allocation in all 64 trials.
+
 The complete [hitscan](../src/engine/hitscan.c) follows the function
 starting at line 4520 in the pinned Vanilla Duke `ENGINE.C`. Its packed
 sector, wall and sprite declarations follow `BUILD.H`. This earlier

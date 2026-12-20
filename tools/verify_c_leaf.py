@@ -33447,6 +33447,7 @@ LEAF_CONTEXT_RECORD_SHA256.update(_physics.RECORDS)
 LEAF_CONTEXT_RECORD_SHA256.update(_shot.RECORDS)
 DATA_OFFSETS['_player_projectile_overflow'] = 0x1d4
 FUNCTION_ADDRESSES['hitscan_'] = 0x50f15
+FUNCTION_ADDRESSES['neartag_'] = 0x51fc1
 FUNCTION_ADDRESSES['drawmapview_'] = 0x59d2c
 FUNCTION_ADDRESSES['draw_map_overlays_'] = 0x3279b
 # Gameplay camera, view selection, HUD and timed messages.
