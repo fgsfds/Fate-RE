@@ -33776,27 +33776,7 @@ LEAVES['scan_physical_free_blocks_'] = (0x8a6cb, 24)
 LEAF_CODE_SLICES['scan_physical_free_blocks_'] = ('scan_physical_free_blocks_', 0, 24, 24)
 LEAVES['find_free_insert_position_'] = (0x8a688, 38)
 LEAF_CODE_SLICES['find_free_insert_position_'] = ('find_free_insert_position_', 0, 38, 38)
-LEAVES['update_largest_heap_free_'] = (0x868ef, 21)
-LEAF_CODE_SLICES['update_largest_heap_free_'] = ('update_largest_heap_free_', 0, 21, 21)
-LEAVES['select_minimum_heap_size_'] = (0x868a0, 12)
-LEAF_CODE_SLICES['select_minimum_heap_size_'] = ('select_minimum_heap_size_', 0, 12, 12)
-for _name, _raw, _start, _end in (('heap_region_limit_', 0x868ac, 0, 6), ('heap_region_rover_', 0x868b4, 0xc, 0x14), ('heap_region_head_', 0x868be, 0x16, 0x22)):
-    LEAVES[_name] = (_raw, _end - _start)
-    LEAF_CODE_SLICES[_name] = ('select_near_heap_region_', _start, _end, 34)
-
 FUNCTION_ADDRESSES['__MemAllocator'] = 0x64f9e
-LEAVES['try_near_heap_region_'] = (0x868d0, 27)
-LEAF_CODE_SLICES['try_near_heap_region_'] = ('try_near_heap_region_', 0, 27, 27)
-LEAVES['finish_heap_search_'] = (0x86937, 10)
-LEAF_CODE_SLICES['finish_heap_search_'] = ('finish_heap_search_', 0, 10, 10)
-LEAVES['align_heap_request_lea_'] = (0x86892, 3)
-LEAF_CODE_SLICES['align_heap_request_lea_'] = ('align_heap_request_', 0, 3, 6)
-LEAVES['clear_heap_search_state_'] = (0x86895, 4)
-LEAF_CODE_SLICES['clear_heap_search_state_'] = ('clear_heap_search_state_', 0, 4, 4)
-LEAVES['heap_request_guard_'] = (0x8687b, 9)
-LEAF_CODE_SLICES['heap_request_guard_'] = ('validate_heap_request_', 0, 9, 13)
-LEAVES['heap_request_zero_'] = (0x86886, 2)
-LEAF_CODE_SLICES['heap_request_zero_'] = ('validate_heap_request_', 11, 13, 13)
 LEAVES['new_heap_request_load_'] = (0x8ac3d, 3)
 LEAF_CODE_SLICES['new_heap_request_load_'] = ('initialize_new_heap_region_', 0, 3, 23)
 LEAVES['new_heap_link_'] = (0x8ac44, 14)
@@ -34198,30 +34178,21 @@ LEAF_CODE_SLICES['move_text_rows_frame_save_'] = ('move_text_rows_frame_', 0, 18
 LEAVES['move_text_rows_frame_page_'] = (0x94f09, 7)
 LEAF_CODE_SLICES['move_text_rows_frame_page_'] = ('move_text_rows_frame_', 0x42, 0x49, 233)
 
-# The allocator draft preserves the same first five general registers.
 FUNCTION_ADDRESSES['expand_dgroup_'] = 0x65535
 FUNCTION_ADDRESSES['request_more_heap_'] = 0x656f0
-LEAF_CONTEXT_SHA256['near_allocate_'] = '500f8448e36c2cc056ededa26ccaf6984bc49b11bef77b786f5c92978c344013'
+LEAVES['near_allocate_'] = (0x8686d, 227)
+LEAF_CONTEXT_SHA256['near_allocate_'] = '59021df45a39d61bf83b6c3f95b15b684211b7b6eba09678421c439c5bc18ff8'
 SMALL_MODEL_DATA_REFERENCES['near_allocate_'] = {
-    0x32: ('_largest_prior_free_block', bytes.fromhex('3b3d')),
-    0x3a: ('_near_heap_rover', bytes.fromhex('8b0d')),
-    0x48: ('_largest_prior_free_block', bytes.fromhex('890d')),
-    0x4e: ('_near_heap_head', bytes.fromhex('8b0d')),
-    0x58: ('_near_heap_rover', bytes.fromhex('890d')),
-    0x71: ('_near_heap_clean', bytes.fromhex('c605')),
-    0x7d: ('_largest_prior_free_block', bytes.fromhex('3b05')),
-    0x84: ('_largest_prior_free_block', bytes.fromhex('a3')),
+    0x21: ('_near_heap_head', bytes.fromhex('bd')),
+    0x41: ('_largest_prior_free_block', bytes.fromhex('3b05')),
+    0x49: ('_near_heap_rover', bytes.fromhex('8b0d')),
+    0x53: ('_largest_prior_free_block', bytes.fromhex('890d')),
+    0x59: ('_near_heap_head', bytes.fromhex('8b0d')),
+    0x69: ('_near_heap_rover', bytes.fromhex('890d')),
+    0x83: ('_largest_prior_free_block', bytes.fromhex('a1')),
+    0x90: ('_largest_prior_free_block', bytes.fromhex('8915')),
+    0xd0: ('_near_heap_clean', bytes.fromhex('882d')),
 }
-LEAVES['near_allocate_save_registers_'] = (0x8686d, 5)
-LEAF_CODE_SLICES['near_allocate_save_registers_'] = ('near_allocate_', 0, 5, 191)
-
-# The allocation draft also emits the loop guard and growth-call setup.
-for _i, (_original, _compiled, _length) in enumerate((
-        (0x97, 0x52, 2), (0x7e, 0x6b, 2), (0xa1, 0x93, 2),
-        (0xa8, 0x9a, 2), (0xac, 0xa4, 2), (0xb3, 0xab, 2))):
-    _symbol = f'near_allocate_part_{_i}_'
-    LEAVES[_symbol] = (0x8686d + _original, _length)
-    LEAF_CODE_SLICES[_symbol] = ('near_allocate_', _compiled, _compiled + _length, 191)
 
 # The far-pointer move draft uses native segmented C accesses.
 LEAF_CONTEXT_SHA256['far_memmove_'] = '8145294b52c237b77f5aa58eaf56361a16b61b6435168e42f129f1b1a84b140b'

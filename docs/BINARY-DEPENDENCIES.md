@@ -814,7 +814,7 @@ floating-point helpers present in multiple archives.
 
 ## Optional historical CRT build
 
-The pinned Watcom 10.0a DOS `CLIB3R.LIB` supplies 3,315 bytes in the
+The pinned Watcom 10.0a DOS `CLIB3R.LIB` supplies 3,219 bytes in the
 optional build. Each complete CODE segment is checked against the reference
 during research. Only ranges previously owned by assembly are selected.
 Existing C and companion DATA owners remain in place.
@@ -835,7 +835,6 @@ and its OMF records. The executable hash remains the acceptance gate.
 | `open` | 146 |
 | `read` | 80 |
 | `sbrk386` | 113 |
-| `nmalloc` | 96 |
 | `__stos` | 94 |
 | `fmemmove` | 89 |
 | `initargv` | 81 |
@@ -846,7 +845,11 @@ and its OMF records. The executable hash remains the acceptance gate.
 | `grownear` | 29 |
 | `setenvp` | 27 |
 | `strcat` | 8 |
-| Total | 3,315 |
+| Total | 3,219 |
+
+The [source allocator](../src/runtime/near_malloc.c) now supplies the entire
+227-byte `nmalloc` function, including 96 bytes previously selected from the
+historical library. Its original member remains a comparison reference.
 
 The selected bytes earn zero reconstructed C credit. The default source build
 is unchanged. Supply the authorized archive locally and keep it outside Git.

@@ -1186,7 +1186,7 @@ runtime/txtscrl txtscrl
 runtime/txtout txtout
 runtime/move_text_rows txtrows /4r /s /or /os /ms /r /bt=dos
 runtime/move_text_rows_frame txframe /4r /s /or /os /ms /r /bt=dos
-runtime/near_malloc nearmal /4r /s /or /os /ms /r /bt=dos
+runtime/near_malloc nearmal /4r /s /or /ol /ms /bt=dos
 runtime/graphics_cga_two_bit cgatwo /4r /s /or /os /bt=dos
 runtime/graphics_span gspan /4r /s /or /os /ms /r /bt=dos
 

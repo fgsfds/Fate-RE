@@ -1,10 +1,11 @@
-"""Compare the near-heap allocation draft with bounded, mocked runtime calls."""
+"""Verify the full near-heap allocator with bounded, mocked runtime calls."""
 import argparse
 import hashlib
 from itertools import chain, repeat
 from pathlib import Path
 import struct
 
+from capstone import Cs, CS_ARCH_X86, CS_MODE_32
 from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE
 from unicorn import x86_const as r
 
@@ -14,29 +15,30 @@ import verify_c_leaf as verify
 ORIGINAL, CANDIDATE = 0x6126d, 0x100000
 STACK, STOP, GDT = 0x500800, 0x3ff000, 0x400000
 ALLOCATE, GROW, REQUEST = 0x64f9e, 0x65535, 0x656f0
-CONTEXT = '500f8448e36c2cc056ededa26ccaf6984bc49b11bef77b786f5c92978c344013'
+SIZE = 227
+CALLS = {0x78: ALLOCATE, 0xa4: GROW, 0xaf: REQUEST}
 
 
-def bind_object(blob):
-    segments, publics, names, _, fixes = verify.parsed_leaf_object(blob)
+def bind_object(blob, address):
+    _, publics, names, _, fixes = verify.parsed_leaf_object(blob)
     if publics != ((1, 0, 'near_allocate_'),):
         raise ValueError('Unexpected allocation public')
-    code = bytearray(segments[1]['data'])
-    if CONTEXT and hashlib.sha256(code).hexdigest() != CONTEXT:
-        raise ValueError('Allocation compiler context differs')
-    values = dict(verify.DATA_OFFSETS)
-    values.update({'__MemAllocator': ALLOCATE, 'expand_dgroup_': GROW, 'request_more_heap_': REQUEST})
-    for fix in fixes:
-        if fix.segment != 1 or fix.width != 4 or fix.target[0] != 2 or fix.displacement:
-            raise ValueError('Unexpected allocation relocation')
-        value = values[names[fix.target[1]]]
-        if fix.relative:
-            value -= CANDIDATE + fix.offset + 4
-        code[fix.offset:fix.offset+4] = struct.pack('<I', value & 0xffffffff)
-    return bytes(code)
+    calls = {fix.offset: names[fix.target[1]] for fix in fixes if fix.relative}
+    if (len(fixes) != 12 or calls != {0x78: '__MemAllocator', 0xa4: 'expand_dgroup_',
+                                     0xaf: 'request_more_heap_'}):
+        raise ValueError('Unexpected allocator fixups')
+    code, sites = verify.bind_leaf_details(blob, 'near_allocate_', verify.DATA_OFFSETS,
+                                           address=address, functions=verify.FUNCTION_ADDRESSES)
+    if len(code) != SIZE or len(sites) != 9:
+        raise ValueError('Unexpected near-heap extent or data references')
+    for offset, target in CALLS.items():
+        disp, = struct.unpack_from('<i', code, offset)
+        if code[offset-1] != 0xe8 or address + offset + 4 + disp != target:
+            raise ValueError('Unexpected near-heap call destination')
+    return bytes(code), sites
 
 
-def run(image, code, start, size, head, rover, largest, allocation, growth, request):
+def run(image, code, start, size, head, rover, largest, allocation, growth, request, visited):
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
     cpu.mem_map(0, 0x600000)
     cpu.mem_write(0, image[0x25600:0x25600+0x80000])
@@ -70,11 +72,16 @@ def run(image, code, start, size, head, rover, largest, allocation, growth, requ
     responses = {ALLOCATE: sequence(allocation), GROW: sequence(growth), REQUEST: sequence(request)}
 
     def hook(machine, address, _size, _user):
+        if start <= address < start + SIZE:
+            visited.add(address-start)
         if address not in responses:
             return
         args = [machine.reg_read(r.UC_X86_REG_EAX)]
         if address == ALLOCATE:
             args.extend(machine.reg_read(reg) for reg in (r.UC_X86_REG_EBX, r.UC_X86_REG_EDX))
+            # Model a callee that changes the three saved segment registers.
+            for reg in (r.UC_X86_REG_ES, r.UC_X86_REG_FS, r.UC_X86_REG_GS):
+                machine.reg_write(reg, 0)
         calls.append((address, tuple(args)))
         result = next(responses[address])
         sp = machine.reg_read(r.UC_X86_REG_ESP)
@@ -87,6 +94,11 @@ def run(image, code, start, size, head, rover, largest, allocation, growth, requ
     cpu.emu_start(start, STOP, count=100000)
     if cpu.reg_read(r.UC_X86_REG_EIP) != STOP:
         raise ValueError('Allocation did not return')
+    if any(cpu.reg_read(reg) != 0x10 for reg in (r.UC_X86_REG_ES, r.UC_X86_REG_FS,
+                                                  r.UC_X86_REG_GS, r.UC_X86_REG_DS)):
+        raise AssertionError('Heap wrapper failed to restore a segment register')
+    if any(cpu.reg_read(reg) != value for reg, value in regs[1:-1]) or cpu.reg_read(r.UC_X86_REG_ESP) != STACK+4:
+        raise AssertionError('Heap wrapper changed preserved registers or stack')
     return (calls, [cpu.reg_read(reg) for reg, _ in regs],
             bytes(cpu.mem_read(0x141b8, 12)), bytes(cpu.mem_read(0x2891e5, 1)))
 
@@ -99,7 +111,17 @@ def main():
     image = args.reference.read_bytes()
     if hashlib.sha256(image).hexdigest() != TARGET_SHA256:
         raise ValueError('Unknown reference executable')
-    code = bind_object(args.object.read_bytes())
+    blob = args.object.read_bytes()
+    original, sites = bind_object(blob, ORIGINAL)
+    raw = ORIGINAL + 0x25600
+    if original != image[raw:raw+SIZE]:
+        raise ValueError('Original near-heap allocator differs')
+    verify.verify_leaf_relocations(original, sites, verify.read_le_fixups(image)['pointers'], ORIGINAL)
+    code, moved = bind_object(blob, CANDIDATE)
+    if moved != sites:
+        raise ValueError('Data references changed after moving code')
+    required = {i.address for i in Cs(CS_ARCH_X86, CS_MODE_32).disasm(original, 0)}
+    seen_original, seen_candidate = set(), set()
     cases = []
     for size in (0, 1, 11, 12, 13, 32, 128, 0xffffffd4, 0xffffffd5, 0xffffffff):
         for head, rover, largest in ((0, 0, 0), (0x220000, 0, 0),
@@ -112,11 +134,14 @@ def main():
                                                  ((0, 0, 0, 0, 0, 0x330000), (0,), (1, 0))):
                 cases.append((size, head, rover, largest, allocation, growth, request))
     for case in cases:
-        expected = run(image, code, ORIGINAL, *case)
-        actual = run(image, code, CANDIDATE, *case)
+        expected = run(image, code, ORIGINAL, *case, seen_original)
+        actual = run(image, code, CANDIDATE, *case, seen_candidate)
         if actual != expected:
             raise AssertionError((case, expected, actual))
-    print(f'PASS: {len(cases)} bounded near-heap cases')
+    if seen_original != required or seen_candidate != required:
+        raise AssertionError(('Missing allocator instructions', required-seen_original, required-seen_candidate))
+    print(f'PASS: {SIZE} bytes, {len(sites)} LE sites, {len(CALLS)} calls, '
+          f'{len(required)} instructions at two placements, {len(cases)} near-heap cases')
 
 
 if __name__ == '__main__':

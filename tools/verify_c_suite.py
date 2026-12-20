@@ -740,7 +740,7 @@ OBJECT_NAMES.update(dict.fromkeys(NEAR_HEAP_RESIZE, 'heaprsz'))
 NEAR_HEAP_ALLOCATE = (
     'allocate_dpmi_heap_', 'allocate_dpmi_result_', 'allocate_dos_fallback_',
     'allocate_dos_heap_', 'allocate_heap_failure_', 'discard_heap_request_',
-    'heap_release_restore_', 'round_allocation_size_', 'prepare_heap_split_', 'mark_allocated_heap_block_', 'scan_heap_free_block_', 'split_heap_block_', 'unlink_allocated_heap_block_', 'select_heap_free_cursor_', 'update_free_heap_counters_', 'insert_free_heap_block_', 'merge_previous_free_block_', 'estimate_heap_scan_load_', 'estimate_heap_scan_divide_', 'select_free_list_cursor_', 'scan_free_list_cursor_', 'merge_next_free_block_', 'inspect_released_block_', 'scan_physical_free_blocks_', 'find_free_insert_position_', 'update_largest_heap_free_', 'select_minimum_heap_size_',
+    'heap_release_restore_', 'round_allocation_size_', 'prepare_heap_split_', 'mark_allocated_heap_block_', 'scan_heap_free_block_', 'split_heap_block_', 'unlink_allocated_heap_block_', 'select_heap_free_cursor_', 'update_free_heap_counters_', 'insert_free_heap_block_', 'merge_previous_free_block_', 'estimate_heap_scan_load_', 'estimate_heap_scan_divide_', 'select_free_list_cursor_', 'scan_free_list_cursor_', 'merge_next_free_block_', 'inspect_released_block_', 'scan_physical_free_blocks_', 'find_free_insert_position_',
 )
 OBJECT_NAMES.update(dict.fromkeys(NEAR_HEAP_ALLOCATE, 'heapall'))
 NEAR_HEAP_GROWTH = (
@@ -6540,7 +6540,7 @@ GROUPS = {
     'openflag': (180, ('__open_flags_',)),
     'heapul': (257, NEAR_HEAP_BOOKKEEPING),
     'heaprsz': (259, NEAR_HEAP_RESIZE),
-    'heapall': (721, NEAR_HEAP_ALLOCATE),
+    'heapall': (594, NEAR_HEAP_ALLOCATE),
     'heapgrow': (334, NEAR_HEAP_GROWTH),
     'dosbin': (101, DOS_BINARY_MODE),
     'dosacc': (59, DOS_ACCESS),
@@ -8022,7 +8022,6 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['heapgrow'] = tuple(
 OBJECT_NAMES.update(dict.fromkeys(('new_heap_request_load_', 'new_heap_link_', 'heap_region_test_', 'heap_region_compare_'), 'heapgrow'))
 OBJECT_NAMES['sopen_default_mode_'] = 'openflag'
 OBJECT_NAMES['read_mode_error_'] = 'iomode'
-OBJECT_NAMES.update(dict.fromkeys(('heap_region_limit_', 'heap_region_rover_', 'heap_region_head_', 'try_near_heap_region_', 'finish_heap_search_', 'align_heap_request_lea_', 'clear_heap_search_state_', 'heap_request_guard_', 'heap_request_zero_'), 'heapall'))
 OBJECT_NAMES.update(dict.fromkeys(('read_text_eof_check_', 'read_text_cr_check_', 'read_eof_cursor_', 'read_eof_distance_', 'read_eof_origin_', 'read_eof_seek_', 'skip_dos_path_spaces_', 'open_mode_mask_', 'open_mode_share_', 'open_file_path_', 'open_file_sentinel_', 'open_file_service_', 'open_file_test_', 'open_file_clear_', 'open_access_test_', 'open_handle_test_', 'open_terminal_check_', 'reject_existing_dos_file_', 'truncate_handle_', 'truncate_count_', 'truncate_service_', 'truncate_interrupt_', 'create_path_', 'create_attribute_', 'create_service_', 'create_interrupt_', 'translate_read_dos_error_', 'prepare_dos_creation_attributes_', 'created_close_service_', 'reopen_path_', 'reopen_service_', 'truncate_close_service_', 'created_handle_clear_', 'derive_dos_handle_flags_', 'access_mode_readwrite_', 'access_mode_read_', 'access_mode_write_', 'access_mode_copy_', 'access_mode_text_', 'translation_test_', 'translation_copy_', 'read_binary_service_', 'read_text_service_', 'translate_text_error_word_'), 'iomode'))
 COMPILER_GROUP_PUBLIC_LAYOUTS['iomode'] = tuple((s, sum(LEAVES[p][1] for p in DOS_DESCRIPTOR_MODES[:i])) for i, s in enumerate(DOS_DESCRIPTOR_MODES)) + (('classify_read_text_byte_', 383), ('rewind_read_text_eof_', 410), ('skip_dos_path_spaces_', 428), ('combine_dos_open_mode_', 436), ('open_existing_dos_file_', 443), ('select_open_dos_handle_', 458), ('check_existing_dos_handle_', 467), ('reject_existing_dos_file_', 498), ('truncate_open_dos_file_', 523), ('create_open_dos_file_', 535), ('translate_read_dos_error_', 551), ('prepare_dos_creation_attributes_', 561), ('derive_dos_handle_flags_', 587), ('apply_dos_access_mode_', 605), ('select_dos_translation_', 632), ('read_dos_buffer_', 658), ('translate_text_dos_error_', 668))
 GROUPS['dwrite'] = (124, ())
@@ -8041,8 +8040,8 @@ from heap_field_placements import ORIGINAL_SIZES as HEAP_FIELD_ORIGINAL_SIZES
 COMPILER_GROUP_PUBLIC_LAYOUTS['heapall'] = tuple(
     (symbol, sum(HEAP_FIELD_ORIGINAL_SIZES.get(s, 21 if s == 'round_allocation_size_' else LEAVES[s][1])
                  for s in NEAR_HEAP_ALLOCATE[:i]))
-    for i, symbol in enumerate(NEAR_HEAP_ALLOCATE[:-10])
-) + (('estimate_heap_scan_', 427), ('select_free_list_cursor_', 443), ('scan_free_list_cursor_', 453), ('merge_next_free_block_', 476), ('inspect_released_block_', 507), ('scan_physical_free_blocks_', 532), ('find_free_insert_position_', 556), ('update_largest_heap_free_', 594), ('select_minimum_heap_size_', 615), ('select_near_heap_region_', 627), ('try_near_heap_region_', 661), ('finish_heap_search_', 688), ('align_heap_request_', 698), ('clear_heap_search_state_', 704), ('validate_heap_request_', 708),)
+    for i, symbol in enumerate(NEAR_HEAP_ALLOCATE[:-8])
+) + (('estimate_heap_scan_', 427), ('select_free_list_cursor_', 443), ('scan_free_list_cursor_', 453), ('merge_next_free_block_', 476), ('inspect_released_block_', 507), ('scan_physical_free_blocks_', 532), ('find_free_insert_position_', 556),)
 
 
 OBJECT_NAMES.update(dict.fromkeys(('text_row_default_guard_', 'text_row_monitor_default_', 'text_row_unsupported_', 'graphics_rows_unsupported_', 'graphics_rows_bios_reset_', 'graphics_rows_ega_setup_', 'graphics_rows_font_apply_', 'graphics_rows_mode_guard_', 'graphics_rows_saved_registers_'), 'stdrows'))
@@ -8089,9 +8088,6 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['txtrows'] = (('move_text_rows_', 0),)
 GROUPS['txframe'] = (233, ('move_text_rows_frame_save_', 'move_text_rows_frame_page_'))
 OBJECT_NAMES.update(dict.fromkeys(GROUPS['txframe'][1], 'txframe'))
 COMPILER_GROUP_PUBLIC_LAYOUTS['txframe'] = (('move_text_rows_frame_', 0),)
-GROUPS['nearmal'] = (191, ('near_allocate_save_registers_',) +
-                     tuple(f'near_allocate_part_{i}_' for i in range(6)))
-OBJECT_NAMES.update({f'near_allocate_part_{i}_': 'nearmal' for i in range(6)})
 GROUPS['rtfmove'] = (148, ('far_move_part_0_', 'far_move_part_1_'))
 OBJECT_NAMES.update({f'far_move_part_{i}_': 'rtfmove' for i in range(2)})
 COMPILER_GROUP_PUBLIC_LAYOUTS['rtfmove'] = (('far_memmove_', 0),)
@@ -8107,7 +8103,8 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['limdisp'] = (('check_growth_limit_', 0),)
 GROUPS['seglim'] = (38, ('update_segment_limit_',))
 OBJECT_NAMES['update_segment_limit_'] = 'seglim'
 COMPILER_GROUP_PUBLIC_LAYOUTS['seglim'] = (('update_segment_limit_', 0),)
-OBJECT_NAMES['near_allocate_save_registers_'] = 'nearmal'
+GROUPS['nearmal'] = (227, ('near_allocate_',))
+OBJECT_NAMES['near_allocate_'] = 'nearmal'
 COMPILER_GROUP_PUBLIC_LAYOUTS['nearmal'] = (('near_allocate_', 0),)
 GROUPS['cgatwo'] = (132, ('cga_two_bit_row_shift_', 'cga_two_bit_selector_',
                         'cga_two_bit_offset_store_', 'cga_two_bit_selector_store_',
