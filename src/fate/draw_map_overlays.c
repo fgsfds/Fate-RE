@@ -55,6 +55,74 @@ extern signed char map_sprite_type_by_status[];
 extern long smoothratio, processed_frame_count, picanm[];
 extern long xdim, ydim, yxaspect, windowx1, windowy1, windowx2, windowy2;
 
+/* Watcom 10.5 uses several register assignments for flag tests,
+ * interpolation and screen coordinates. The empty bindings below
+ * select those assignments without emitting assembly instructions.
+ * The unqualified 10.0a build needs none of them. */
+#if defined(OVERLAY_RATIO)
+#define draw_map_overlays overlay_ratio
+#elif defined(OVERLAY_MODE)
+#define draw_map_overlays overlay_mode
+#elif defined(OVERLAY_RATE)
+#define draw_map_overlays overlay_rate
+#elif defined(OVERLAY_TYPE)
+#define draw_map_overlays overlay_type
+#elif defined(OVERLAY_ANGLE)
+#define draw_map_overlays overlay_angle
+#endif
+
+#if defined(OVERLAY_RATIO) || defined(OVERLAY_MODE) || defined(OVERLAY_RATE) || defined(OVERLAY_ANGLE)
+extern long in_eax(long);
+#pragma aux in_eax = parm [eax] value [eax] modify exact [];
+#endif
+#if defined(OVERLAY_TYPE) || defined(OVERLAY_RATE)
+extern long in_ecx(long);
+#pragma aux in_ecx = parm [ecx] value [ecx] modify exact [];
+#define RATE(x) in_ecx(x)
+#else
+#define RATE(x) (x)
+#endif
+
+#if defined(OVERLAY_MODE) || defined(OVERLAY_RATE) || defined(OVERLAY_ANGLE)
+#define BLOCKING(x) in_eax(x)
+#else
+#define BLOCKING(x) (x)
+#endif
+
+#if defined(OVERLAY_MODE)
+#define MAP_MODE(x) in_eax(x)
+#elif defined(OVERLAY_TYPE)
+extern unsigned char in_al(unsigned char);
+#pragma aux in_al = parm [al] value [al] modify exact [];
+#define MAP_MODE(x) in_al(x)
+#else
+#define MAP_MODE(x) (x)
+#endif
+
+#ifdef OVERLAY_ANGLE
+extern short in_ax(short);
+#pragma aux in_ax = parm [ax] value [ax] modify exact [];
+#define MAP_ANGLE(x) in_ax(x)
+#define TRANSLUCENT(x) in_eax(x)
+#else
+#define MAP_ANGLE(x) (x)
+#define TRANSLUCENT(x) (x)
+#endif
+
+#ifdef OVERLAY_RATE
+extern unsigned char in_bl(unsigned char);
+#pragma aux in_bl = parm [bl] value [bl] modify exact [];
+#define SPRITE_COLOR in_bl(56)
+#else
+#define SPRITE_COLOR 56
+#endif
+
+#ifdef OVERLAY_RATIO
+#define EIGHTH(x) in_eax((x)>>3)
+#else
+#define EIGHTH(x) ((x)>>3)
+#endif
+
 extern void drawline256(long, long, long, long, long);
 extern void rotatesprite(long, long, long, long, long, long, long, long,
                          long, long, long, long);
@@ -104,7 +172,7 @@ void draw_map_overlays(long cposx, long cposy, long czoom, short cang)
 
             col = 152;
 
-            if (player_mode[viewed_player] == 2)
+            if (MAP_MODE(player_mode[viewed_player]) == 2)
             {
                 if (sector[i].floorz != sector[i].ceilingz)
                     if (sector[wal->nextsector].floorz != sector[wal->nextsector].ceilingz)
@@ -137,11 +205,11 @@ void draw_map_overlays(long cposx, long cposy, long czoom, short cang)
             if ((show_2d_sprites[j>>3]&(1<<(j&7))) > 0)
             {
                 spr = &sprite[j]; if (spr->cstat&0x8000) continue;
-                col = 56;
-                if (spr->cstat&1) col = 248;
+                col = SPRITE_COLOR;
+                if (BLOCKING(spr->cstat&1)) col = 248;
                 if (j == k) col = 31;
 
-                k = map_sprite_type_by_status[spr->statnum];
+                k = RATE(map_sprite_type_by_status[spr->statnum]);
                 sprx = spr->x;
                 spry = spr->y;
                 if (k >= 0)
@@ -153,7 +221,7 @@ void draw_map_overlays(long cposx, long cposy, long czoom, short cang)
                         case 0: l = smoothratio; break;
                         case 1: l = (smoothratio>>1)+(((processed_frame_count-j)&1)<<15); break;
                         case 3: l = (smoothratio>>2)+(((processed_frame_count-j)&3)<<14); break;
-                        case 7: l = (smoothratio>>3)+(((processed_frame_count-j)&7)<<13); break;
+                        case 7: l = EIGHTH(smoothratio)+(((processed_frame_count-j)&7)<<13); break;
                         case 15: l = (smoothratio>>4)+(((processed_frame_count-j)&15)<<12); break;
                     }
                     sprx = sprite_old_positions[j].x+mulscale16(sprx-sprite_old_positions[j].x,l);
@@ -167,10 +235,10 @@ void draw_map_overlays(long cposx, long cposy, long czoom, short cang)
                         x1 = dmulscale16(ox,xvect,-oy,yvect);
                         y1 = dmulscale16(oy,xvect2,ox,yvect2);
 
-                        if (player_mode[viewed_player] == 1)
+                        if (MAP_MODE(player_mode[viewed_player]) == 1)
                         {
                             ox = (sintable[(spr->ang+512)&2047]>>7);
-                            oy = (sintable[(spr->ang)&2047]>>7);
+                            oy = (sintable[MAP_ANGLE((spr->ang)&2047)]>>7);
                             x2 = dmulscale16(ox,xvect,-oy,yvect);
                             y2 = dmulscale16(oy,xvect,ox,yvect);
 
@@ -198,7 +266,7 @@ void draw_map_overlays(long cposx, long cposy, long czoom, short cang)
                                 if (j == player_sprite[viewed_player]) { x1 = 0; y1 = 0; daang = 0; }
                                 rotatesprite((x1<<4)+(xdim<<15), (y1<<4)+(ydim<<15),
                                     mulscale16(czoom*spr->yrepeat,yxaspect), daang,
-                                    spr->picnum, spr->shade, spr->pal, (spr->cstat&2)>>1,
+                                    spr->picnum, spr->shade, spr->pal, TRANSLUCENT(spr->cstat&2)>>1,
                                     windowx1, windowy1, windowx2, windowy2);
                             }
                         }
@@ -227,7 +295,7 @@ void draw_map_overlays(long cposx, long cposy, long czoom, short cang)
 
                         break;
                     case 32:
-                        if (player_mode[viewed_player] == 1)
+                        if (MAP_MODE(player_mode[viewed_player]) == 1)
                         {
                             tilenum = spr->picnum;
                             xoff = (long)((signed char)((picanm[tilenum]>>8)&255))+((long)spr->xoffset);

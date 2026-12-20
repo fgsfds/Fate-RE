@@ -1,0 +1,1358 @@
+{
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "source_sha256": "f02455a660665a4b9d5f7721d314321464948f049b7001f3bc43184d6f5fd0dd",
+  "objects": {
+    "ovratio.obj": {
+      "object_sha256": "bad1891d2dbbfe4c05d16560f70bff4b9222850df40cfd7ed53cf3e34bc3b1de",
+      "marker_object_sha256": "c03ec3adc83ba40b07d41a33e6fea78bfde75206598e7c55db02e6327e7708db"
+    },
+    "ovmode.obj": {
+      "object_sha256": "fc83dc76ee1f06423fd36e12e9e7eed8b03316b014fb5d2fb9d1414006415120",
+      "marker_object_sha256": "ea4b22d5f039bf210d57f81a13433e9f1a7010c592769cad66400a7f8fd0418a"
+    },
+    "ovrate.obj": {
+      "object_sha256": "a445d657ea947a8ed8fb59cf721f639599e11157ac1f381d834f6bf250dedc46",
+      "marker_object_sha256": "578c987fbc83538f160458054f67f0b35bb02863a4e2d9ee5b2c82ff74cd493c"
+    },
+    "ovtype.obj": {
+      "object_sha256": "eda10f1c8ea2c6e19b2b97eb0c5d6bc2fa4c9750aa2ab5fdfb421dea971721d3",
+      "marker_object_sha256": "93615d0eb393313c50f28d2562d04c4e3ae8682892279cccebbe23c9c5b78ad8"
+    },
+    "ovangle.obj": {
+      "object_sha256": "e971e28c69e432bb36557326a5a770642c2a54ca71b5bc01a1e89bc72412a901",
+      "marker_object_sha256": "41320d309287d3f2b09d4ae0dc1a13841aa02ae3eff0ffeabb230c668e506b16"
+    }
+  },
+  "transfers": [
+    {
+      "symbol": "overlay_lines_000_",
+      "object": "ovratio.obj",
+      "raw_offset": 359835,
+      "bytes": 13,
+      "compiler_bytes": 13,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        0,
+        13
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_05d_",
+      "object": "ovratio.obj",
+      "raw_offset": 359928,
+      "bytes": 6,
+      "compiler_bytes": 0,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ]
+      ],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        90,
+        96
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_077_",
+      "object": "ovratio.obj",
+      "raw_offset": 359954,
+      "bytes": 6,
+      "compiler_bytes": 0,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ]
+      ],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        116,
+        122
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_119_",
+      "object": "ovratio.obj",
+      "raw_offset": 360116,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        290,
+        292
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_15c_",
+      "object": "ovratio.obj",
+      "raw_offset": 360183,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        357,
+        359
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_168_",
+      "object": "ovratio.obj",
+      "raw_offset": 360195,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        369,
+        371
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_1c3_",
+      "object": "ovratio.obj",
+      "raw_offset": 360286,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        453,
+        455
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_1df_",
+      "object": "ovratio.obj",
+      "raw_offset": 360314,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        481,
+        483
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_1f8_",
+      "object": "ovratio.obj",
+      "raw_offset": 360339,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        506,
+        508
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_283_",
+      "object": "ovratio.obj",
+      "raw_offset": 360478,
+      "bytes": 15,
+      "compiler_bytes": 0,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          15
+        ]
+      ],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        642,
+        657
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_2bb_",
+      "object": "ovratio.obj",
+      "raw_offset": 360534,
+      "bytes": 15,
+      "compiler_bytes": 0,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          15
+        ]
+      ],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        695,
+        710
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_314_",
+      "object": "ovratio.obj",
+      "raw_offset": 360623,
+      "bytes": 15,
+      "compiler_bytes": 0,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          15
+        ]
+      ],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        781,
+        796
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_34c_",
+      "object": "ovratio.obj",
+      "raw_offset": 360679,
+      "bytes": 15,
+      "compiler_bytes": 0,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          15
+        ]
+      ],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        834,
+        849
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_45c_",
+      "object": "ovratio.obj",
+      "raw_offset": 360951,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        1110,
+        1112
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_4a3_",
+      "object": "ovratio.obj",
+      "raw_offset": 361022,
+      "bytes": 4,
+      "compiler_bytes": 4,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        1184,
+        1188
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_4bb_",
+      "object": "ovratio.obj",
+      "raw_offset": 361046,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        1208,
+        1210
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_537_",
+      "object": "ovratio.obj",
+      "raw_offset": 361170,
+      "bytes": 6,
+      "compiler_bytes": 0,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ]
+      ],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        1338,
+        1344
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_557_",
+      "object": "ovratio.obj",
+      "raw_offset": 361202,
+      "bytes": 6,
+      "compiler_bytes": 0,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ]
+      ],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        1370,
+        1376
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_5c5_",
+      "object": "ovratio.obj",
+      "raw_offset": 361312,
+      "bytes": 15,
+      "compiler_bytes": 0,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          15
+        ]
+      ],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        1477,
+        1492
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_5f2_",
+      "object": "ovratio.obj",
+      "raw_offset": 361357,
+      "bytes": 15,
+      "compiler_bytes": 0,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          15
+        ]
+      ],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        1519,
+        1534
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_636_",
+      "object": "ovratio.obj",
+      "raw_offset": 361425,
+      "bytes": 8,
+      "compiler_bytes": 8,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        1583,
+        1591
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_667_",
+      "object": "ovratio.obj",
+      "raw_offset": 361474,
+      "bytes": 15,
+      "compiler_bytes": 0,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          15
+        ]
+      ],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        1629,
+        1644
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_68d_",
+      "object": "ovratio.obj",
+      "raw_offset": 361512,
+      "bytes": 15,
+      "compiler_bytes": 0,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          15
+        ]
+      ],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        1664,
+        1679
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_6b8_",
+      "object": "ovratio.obj",
+      "raw_offset": 361555,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        1710,
+        1712
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_6e9_",
+      "object": "ovratio.obj",
+      "raw_offset": 361604,
+      "bytes": 6,
+      "compiler_bytes": 0,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ]
+      ],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        1767,
+        1773
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_6fe_",
+      "object": "ovratio.obj",
+      "raw_offset": 361625,
+      "bytes": 6,
+      "compiler_bytes": 0,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ]
+      ],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        1795,
+        1801
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_847_",
+      "object": "ovratio.obj",
+      "raw_offset": 361954,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        2130,
+        2132
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_8a5_",
+      "object": "ovratio.obj",
+      "raw_offset": 362048,
+      "bytes": 6,
+      "compiler_bytes": 0,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ]
+      ],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        2224,
+        2230
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_923_",
+      "object": "ovratio.obj",
+      "raw_offset": 362174,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        2348,
+        2350
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_9ad_",
+      "object": "ovratio.obj",
+      "raw_offset": 362312,
+      "bytes": 6,
+      "compiler_bytes": 0,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ]
+      ],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        2556,
+        2562
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_9c5_",
+      "object": "ovratio.obj",
+      "raw_offset": 362336,
+      "bytes": 6,
+      "compiler_bytes": 0,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ]
+      ],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        2580,
+        2586
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_a40_",
+      "object": "ovratio.obj",
+      "raw_offset": 362459,
+      "bytes": 15,
+      "compiler_bytes": 0,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          15
+        ]
+      ],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        2633,
+        2648
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_a71_",
+      "object": "ovratio.obj",
+      "raw_offset": 362508,
+      "bytes": 15,
+      "compiler_bytes": 0,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          15
+        ]
+      ],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        2679,
+        2694
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_aae_",
+      "object": "ovratio.obj",
+      "raw_offset": 362569,
+      "bytes": 15,
+      "compiler_bytes": 0,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          15
+        ]
+      ],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        2735,
+        2750
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_add_",
+      "object": "ovratio.obj",
+      "raw_offset": 362616,
+      "bytes": 15,
+      "compiler_bytes": 0,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          15
+        ]
+      ],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        2779,
+        2794
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_b83_",
+      "object": "ovratio.obj",
+      "raw_offset": 362782,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        2936,
+        2938
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_b95_",
+      "object": "ovratio.obj",
+      "raw_offset": 362800,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        2952,
+        2954
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_c21_",
+      "object": "ovratio.obj",
+      "raw_offset": 362940,
+      "bytes": 15,
+      "compiler_bytes": 0,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          15
+        ]
+      ],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        3092,
+        3107
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_c4b_",
+      "object": "ovratio.obj",
+      "raw_offset": 362982,
+      "bytes": 15,
+      "compiler_bytes": 0,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          15
+        ]
+      ],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        3134,
+        3149
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_c7d_",
+      "object": "ovratio.obj",
+      "raw_offset": 363032,
+      "bytes": 6,
+      "compiler_bytes": 0,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ]
+      ],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        3184,
+        3190
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_c97_",
+      "object": "ovratio.obj",
+      "raw_offset": 363058,
+      "bytes": 6,
+      "compiler_bytes": 0,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ]
+      ],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        3210,
+        3216
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_cc5_",
+      "object": "ovratio.obj",
+      "raw_offset": 363104,
+      "bytes": 6,
+      "compiler_bytes": 0,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ]
+      ],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        3256,
+        3262
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_cfe_",
+      "object": "ovratio.obj",
+      "raw_offset": 363161,
+      "bytes": 6,
+      "compiler_bytes": 0,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ]
+      ],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        3313,
+        3319
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_d65_",
+      "object": "ovratio.obj",
+      "raw_offset": 363264,
+      "bytes": 15,
+      "compiler_bytes": 0,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          15
+        ]
+      ],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        3413,
+        3428
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_d96_",
+      "object": "ovratio.obj",
+      "raw_offset": 363313,
+      "bytes": 15,
+      "compiler_bytes": 0,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          15
+        ]
+      ],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        3459,
+        3474
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_dd3_",
+      "object": "ovratio.obj",
+      "raw_offset": 363374,
+      "bytes": 15,
+      "compiler_bytes": 0,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          15
+        ]
+      ],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        3517,
+        3532
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_e08_",
+      "object": "ovratio.obj",
+      "raw_offset": 363427,
+      "bytes": 15,
+      "compiler_bytes": 0,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          15
+        ]
+      ],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        3567,
+        3582
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_e26_",
+      "object": "ovratio.obj",
+      "raw_offset": 363457,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        3597,
+        3599
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_e4b_",
+      "object": "ovratio.obj",
+      "raw_offset": 363494,
+      "bytes": 15,
+      "compiler_bytes": 0,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          15
+        ]
+      ],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        3631,
+        3646
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_e79_",
+      "object": "ovratio.obj",
+      "raw_offset": 363540,
+      "bytes": 15,
+      "compiler_bytes": 0,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          15
+        ]
+      ],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        3674,
+        3689
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_eb7_",
+      "object": "ovratio.obj",
+      "raw_offset": 363602,
+      "bytes": 15,
+      "compiler_bytes": 0,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          15
+        ]
+      ],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        3733,
+        3748
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_ee1_",
+      "object": "ovratio.obj",
+      "raw_offset": 363644,
+      "bytes": 15,
+      "compiler_bytes": 0,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          15
+        ]
+      ],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        3772,
+        3787
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_f77_",
+      "object": "ovratio.obj",
+      "raw_offset": 363794,
+      "bytes": 3,
+      "compiler_bytes": 3,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        3933,
+        3936
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_fd3_",
+      "object": "ovratio.obj",
+      "raw_offset": 363886,
+      "bytes": 4,
+      "compiler_bytes": 4,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        4038,
+        4042
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_10d4_",
+      "object": "ovratio.obj",
+      "raw_offset": 364143,
+      "bytes": 15,
+      "compiler_bytes": 0,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          15
+        ]
+      ],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        4301,
+        4316
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_110c_",
+      "object": "ovratio.obj",
+      "raw_offset": 364199,
+      "bytes": 15,
+      "compiler_bytes": 0,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          15
+        ]
+      ],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        4354,
+        4369
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_116c_",
+      "object": "ovratio.obj",
+      "raw_offset": 364295,
+      "bytes": 15,
+      "compiler_bytes": 0,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          15
+        ]
+      ],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        4447,
+        4462
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_11a4_",
+      "object": "ovratio.obj",
+      "raw_offset": 364351,
+      "bytes": 15,
+      "compiler_bytes": 0,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          15
+        ]
+      ],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        4500,
+        4515
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_1214_",
+      "object": "ovratio.obj",
+      "raw_offset": 364463,
+      "bytes": 10,
+      "compiler_bytes": 10,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "overlay_ratio_",
+      "compiler_slice": [
+        4621,
+        4631
+      ],
+      "compiler_public_bytes": 4631
+    },
+    {
+      "symbol": "overlay_lines_42d_",
+      "object": "ovmode.obj",
+      "raw_offset": 360904,
+      "bytes": 28,
+      "compiler_bytes": 28,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "overlay_mode_",
+      "compiler_slice": [
+        1066,
+        1094
+      ],
+      "compiler_public_bytes": 4638
+    },
+    {
+      "symbol": "overlay_lines_501_",
+      "object": "ovmode.obj",
+      "raw_offset": 361116,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "overlay_mode_",
+      "compiler_slice": [
+        1281,
+        1283
+      ],
+      "compiler_public_bytes": 4638
+    },
+    {
+      "symbol": "overlay_lines_108b_",
+      "object": "ovmode.obj",
+      "raw_offset": 364070,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "overlay_mode_",
+      "compiler_slice": [
+        4235,
+        4237
+      ],
+      "compiler_public_bytes": 4638
+    },
+    {
+      "symbol": "overlay_lines_4aa_",
+      "object": "ovrate.obj",
+      "raw_offset": 361029,
+      "bytes": 8,
+      "compiler_bytes": 8,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "overlay_rate_",
+      "compiler_slice": [
+        1156,
+        1164
+      ],
+      "compiler_public_bytes": 4548
+    },
+    {
+      "symbol": "overlay_lines_4b5_",
+      "object": "ovrate.obj",
+      "raw_offset": 361040,
+      "bytes": 4,
+      "compiler_bytes": 4,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "overlay_rate_",
+      "compiler_slice": [
+        1167,
+        1171
+      ],
+      "compiler_public_bytes": 4548
+    },
+    {
+      "symbol": "overlay_lines_4c0_",
+      "object": "ovrate.obj",
+      "raw_offset": 361051,
+      "bytes": 4,
+      "compiler_bytes": 4,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "overlay_rate_",
+      "compiler_slice": [
+        1178,
+        1182
+      ],
+      "compiler_public_bytes": 4548
+    },
+    {
+      "symbol": "overlay_lines_4d0_",
+      "object": "ovrate.obj",
+      "raw_offset": 361067,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "overlay_rate_",
+      "compiler_slice": [
+        1194,
+        1196
+      ],
+      "compiler_public_bytes": 4548
+    },
+    {
+      "symbol": "overlay_lines_4df_",
+      "object": "ovrate.obj",
+      "raw_offset": 361082,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "overlay_rate_",
+      "compiler_slice": [
+        1209,
+        1211
+      ],
+      "compiler_public_bytes": 4548
+    },
+    {
+      "symbol": "overlay_lines_4f0_",
+      "object": "ovrate.obj",
+      "raw_offset": 361099,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "overlay_rate_",
+      "compiler_slice": [
+        1226,
+        1228
+      ],
+      "compiler_public_bytes": 4548
+    },
+    {
+      "symbol": "overlay_lines_829_",
+      "object": "ovrate.obj",
+      "raw_offset": 361924,
+      "bytes": 4,
+      "compiler_bytes": 4,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "overlay_rate_",
+      "compiler_slice": [
+        2054,
+        2058
+      ],
+      "compiler_public_bytes": 4548
+    },
+    {
+      "symbol": "overlay_lines_bf0_",
+      "object": "ovrate.obj",
+      "raw_offset": 362891,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "overlay_rate_",
+      "compiler_slice": [
+        2997,
+        3002
+      ],
+      "compiler_public_bytes": 4548
+    },
+    {
+      "symbol": "overlay_lines_56a_",
+      "object": "ovtype.obj",
+      "raw_offset": 361221,
+      "bytes": 30,
+      "compiler_bytes": 30,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "overlay_type_",
+      "compiler_slice": [
+        1389,
+        1419
+      ],
+      "compiler_public_bytes": 4621
+    },
+    {
+      "symbol": "overlay_lines_823_",
+      "object": "ovangle.obj",
+      "raw_offset": 361918,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "overlay_angle_",
+      "compiler_slice": [
+        2066,
+        2072
+      ],
+      "compiler_public_bytes": 4624
+    },
+    {
+      "symbol": "overlay_lines_9ba_",
+      "object": "ovangle.obj",
+      "raw_offset": 362325,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "overlay_angle_",
+      "compiler_slice": [
+        2463,
+        2465
+      ],
+      "compiler_public_bytes": 4624
+    },
+    {
+      "symbol": "overlay_lines_9de_",
+      "object": "ovangle.obj",
+      "raw_offset": 362361,
+      "bytes": 6,
+      "compiler_bytes": 0,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ]
+      ],
+      "compiler_public": "overlay_angle_",
+      "compiler_slice": [
+        2510,
+        2516
+      ],
+      "compiler_public_bytes": 4624
+    },
+    {
+      "symbol": "overlay_lines_a03_",
+      "object": "ovangle.obj",
+      "raw_offset": 362398,
+      "bytes": 6,
+      "compiler_bytes": 0,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ]
+      ],
+      "compiler_public": "overlay_angle_",
+      "compiler_slice": [
+        2541,
+        2547
+      ],
+      "compiler_public_bytes": 4624
+    }
+  ]
+}

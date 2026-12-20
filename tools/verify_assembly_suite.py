@@ -1691,107 +1691,6 @@ INVENTORY_PANEL_POINTERS = {10: 0x306b98, 16: 0x306b9c, 200: 0x306b90, 207: 0x30
       1884: 0x83b9d, 1898: 0xf70c8, 1910: 0x8227d, 1917: 0x8226d, 1947: 0x83b9d, 1972: 0xff8dc, 1988: 0xff8da,
       2002: 0xff8d8, 2009: 0x83b9d, 2017: 0x82bf6, 2026: 0x83e12, 2059: 0x82bf2, 2075: 0x82bf0}
 
-MAP_OVERLAY_PARTS = (
-    ('draw_map_overlays', 0x3279b, 13),
-    ('map_overlay_asm_327f8', 0x327f8, 6),
-    ('map_overlay_asm_32812', 0x32812, 6),
-    ('map_overlay_asm_328b4', 0x328b4, 2),
-    ('map_overlay_asm_328f7', 0x328f7, 2),
-    ('map_overlay_asm_32903', 0x32903, 2),
-    ('map_overlay_asm_3295e', 0x3295e, 2),
-    ('map_overlay_asm_3297a', 0x3297a, 2),
-    ('map_overlay_asm_32993', 0x32993, 2),
-    ('map_overlay_asm_32a1e', 0x32a1e, 15),
-    ('map_overlay_asm_32a56', 0x32a56, 15),
-    ('map_overlay_asm_32aaf', 0x32aaf, 15),
-    ('map_overlay_asm_32ae7', 0x32ae7, 15),
-    ('map_overlay_asm_32bc8', 0x32bc8, 28),
-    ('map_overlay_asm_32bf7', 0x32bf7, 2),
-    ('map_overlay_asm_32c3e', 0x32c3e, 4),
-    ('map_overlay_asm_32c45', 0x32c45, 8),
-    ('map_overlay_asm_32c50', 0x32c50, 4),
-    ('map_overlay_asm_32c56', 0x32c56, 2),
-    ('map_overlay_asm_32c5b', 0x32c5b, 4),
-    ('map_overlay_asm_32c6b', 0x32c6b, 2),
-    ('map_overlay_asm_32c7a', 0x32c7a, 2),
-    ('map_overlay_asm_32c8b', 0x32c8b, 2),
-    ('map_overlay_asm_32c9c', 0x32c9c, 2),
-    ('map_overlay_asm_32cd2', 0x32cd2, 6),
-    ('map_overlay_asm_32cf2', 0x32cf2, 6),
-    ('map_overlay_asm_32d05', 0x32d05, 30),
-    ('map_overlay_asm_32d60', 0x32d60, 15),
-    ('map_overlay_asm_32d8d', 0x32d8d, 15),
-    ('map_overlay_asm_32dd1', 0x32dd1, 8),
-    ('map_overlay_asm_32e02', 0x32e02, 15),
-    ('map_overlay_asm_32e28', 0x32e28, 15),
-    ('map_overlay_asm_32e53', 0x32e53, 2),
-    ('map_overlay_asm_32e84', 0x32e84, 6),
-    ('map_overlay_asm_32e99', 0x32e99, 6),
-    ('map_overlay_asm_32fbe', 0x32fbe, 10),
-    ('map_overlay_asm_32fe2', 0x32fe2, 2),
-    ('map_overlay_asm_33040', 0x33040, 6),
-    ('map_overlay_asm_330be', 0x330be, 2),
-    ('map_overlay_asm_33148', 0x33148, 6),
-    ('map_overlay_asm_33155', 0x33155, 2),
-    ('map_overlay_asm_33160', 0x33160, 6),
-    ('map_overlay_asm_33179', 0x33179, 6),
-    ('map_overlay_asm_3319e', 0x3319e, 6),
-    ('map_overlay_asm_331db', 0x331db, 15),
-    ('map_overlay_asm_3320c', 0x3320c, 15),
-    ('map_overlay_asm_33249', 0x33249, 15),
-    ('map_overlay_asm_33278', 0x33278, 15),
-    ('map_overlay_asm_3331e', 0x3331e, 2),
-    ('map_overlay_asm_33330', 0x33330, 2),
-    ('map_overlay_asm_3338b', 0x3338b, 5),
-    ('map_overlay_asm_333bc', 0x333bc, 15),
-    ('map_overlay_asm_333e6', 0x333e6, 15),
-    ('map_overlay_asm_33418', 0x33418, 6),
-    ('map_overlay_asm_33432', 0x33432, 6),
-    ('map_overlay_asm_33460', 0x33460, 6),
-    ('map_overlay_asm_33499', 0x33499, 6),
-    ('map_overlay_asm_33500', 0x33500, 15),
-    ('map_overlay_asm_33531', 0x33531, 15),
-    ('map_overlay_asm_3356e', 0x3356e, 15),
-    ('map_overlay_asm_335a3', 0x335a3, 15),
-    ('map_overlay_asm_335c1', 0x335c1, 2),
-    ('map_overlay_asm_335e6', 0x335e6, 15),
-    ('map_overlay_asm_33614', 0x33614, 15),
-    ('map_overlay_asm_33652', 0x33652, 15),
-    ('map_overlay_asm_3367c', 0x3367c, 15),
-    ('map_overlay_asm_33712', 0x33712, 3),
-    ('map_overlay_asm_3376e', 0x3376e, 4),
-    ('map_overlay_asm_33826', 0x33826, 2),
-    ('map_overlay_asm_3386f', 0x3386f, 15),
-    ('map_overlay_asm_338a7', 0x338a7, 15),
-    ('map_overlay_asm_33907', 0x33907, 15),
-    ('map_overlay_asm_3393f', 0x3393f, 15),
-    ('map_overlay_asm_339af', 0x339af, 10),
-)
-MAP_OVERLAY_POINTERS = {30: 0x2b00a0, 59: 0x2b00a0, 75: 0x307e7c, 101: 0x307e7c, 154: 0x2fc3a0, 162: 0x2fc3a2, 170: 0x2b10a0, 181:
-      0x2fc3a4, 196: 0x2fc3a8, 251: 0x26c920, 288: 0x26c920, 344: 0x2fc3a4, 352: 0x2fc3a8, 376: 0x2b10ae, 401:
-      0x83cfa, 407: 0xe2f1c, 441: 0x2fc3a8, 447: 0x2fc3a4, 469: 0x2fc3a8, 475: 0x2fc3a4, 495: 0x2b10ae, 508:
-      0x2fc3a8, 514: 0x2fc3a8, 555: 0x2fc3b8, 562: 0x2fc3b8, 574: 0x2fc3bc, 580: 0x2fc3bc, 660: 0x307e90, 716:
-      0x307e8c, 744: 0x2b10a0, 805: 0x307e90, 861: 0x307e8c, 957: 0x309154, 972: 0x83cfa, 982: 0xe2f2c, 1006:
-      0x30891e, 1022: 0x26cfa0, 1058: 0x2840a0, 1133: 0x83ccb, 1178: 0xf70d4, 1221: 0xf70bc, 1238: 0xf70bc,
-      1254: 0xf70bc, 1271: 0xf70bc, 1287: 0xf70bc, 1324: 0xa0a2c, 1344: 0xa0a2c, 1351: 0xa0a30, 1376: 0xa0a30,
-      1547: 0x83cfa, 1555: 0xe2f1c, 1586: 0x2b00a0, 1609: 0x2b00a0, 1702: 0x83cfa, 1714: 0xe2f2c, 1765:
-      0x307e7c, 1777: 0x307e7c, 1798: 0x307e8c, 1843: 0x307e90, 1910: 0x307e90, 1925: 0x307e8c, 1977: 0x307e8c,
-      1993: 0x307e90, 2057: 0x26cd20, 2107: 0xe2f2c, 2143: 0x306b90, 2154: 0x306b98, 2163: 0x306b94, 2172:
-      0x306b9c, 2209: 0x307e7c, 2228: 0x307e8c, 2249: 0x307e90, 2304: 0x26d3a0, 2390: 0x2b00a0, 2422: 0x2b00a0,
-      2433: 0x272020, 2808: 0x307e8c, 2830: 0x307e90, 2856: 0x83cfa, 2862: 0xe2f1c, 2887: 0x26d3a0, 2911:
-      0x26d3a0, 2996: 0x2b00a0, 3008: 0x272020, 3029: 0x274020, 3087: 0x2b00a0, 3835: 0x307e90, 3848: 0x307e8c,
-      3891: 0x307e8c, 3910: 0x307e90, 3945: 0x307e8c, 3951: 0x307e90, 3990: 0x307e8c, 3995: 0x307e90, 4031:
-      0x279ca0, 4062: 0x309154, 4096: 0x2fc3a0, 4104: 0x2fc3a2, 4109: 0x2b10a0, 4171: 0x26c920, 4199: 0x272020,
-      4213: 0x274020, 4325: 0x307e90, 4381: 0x307e8c, 4416: 0x2b10a0, 4477: 0x307e90, 4533: 0x307e8c, 4616:
-      0x309154}
-MAP_OVERLAY_DATA_SITES = (30, 59, 75, 101, 154, 162, 170, 181, 196, 251, 288, 344, 352, 376, 401, 407, 441, 447,
-     469, 475, 495, 508, 514, 555, 562, 574, 580, 660, 716, 744, 805, 861, 957, 972, 982, 1006, 1022, 1058,
-     1133, 1178, 1221, 1238, 1254, 1271, 1287, 1324, 1344, 1351, 1376, 1547, 1555, 1586, 1609, 1702, 1714, 1765,
-     1777, 1798, 1843, 1910, 1925, 1977, 1993, 2057, 2107, 2143, 2154, 2163, 2172, 2209, 2228, 2249, 2304, 2390,
-     2422, 2433, 2808, 2830, 2856, 2862, 2887, 2911, 2996, 3008, 3029, 3087, 3835, 3848, 3891, 3910, 3945, 3951,
-     3990, 3995, 4031, 4062, 4096, 4104, 4109, 4171, 4199, 4213, 4325, 4381, 4416, 4477, 4533, 4616)
-
-
 GROUSCAN_PARTS = (
     ('grouscan_asm_5f4b5', 0x5f4b5, 6),
     ('grouscan_asm_5f4d1', 0x5f4d1, 6),
@@ -3275,10 +3174,6 @@ ROUTINES = [
        {site-address: target for site,target in SAVE_PREVIEW_POINTERS.items() if address <= site < address+size})
       for name,address,size in SAVE_PREVIEW_PARTS),
     ('run_menu_loop_entry', 'fate/run_menu_loop.asm', 'run_menu_loop.bin', 0x3963b, 17, {}),
-    *((name, 'fate/draw_map_overlays.asm', 'draw_map_overlays.bin', address, size,
-       {site + 0x3279b - address: target for site, target in MAP_OVERLAY_POINTERS.items()
-        if address <= site + 0x3279b < address + size})
-      for name, address, size in MAP_OVERLAY_PARTS),
     ('render_gameplay_frame', 'fate/gameplay_frame.asm', 'gameplay_frame.bin', 0x2c48d, 3376,
      {53: 0xf70bc, 70: 0xdad9c, 77: 0xacaac, 83: 0xf70bc, 98: 0xacaac, 105: 0xacaec, 114: 0xdad5c, 120: 0xf70bc,
       139: 0xacaec, 146: 0xaca6c, 155: 0xdad1c, 161: 0xf70bc, 180: 0xaca6c, 193: 0xe2f8c, 200: 0xaca2c, 206:
@@ -4822,7 +4717,7 @@ GROUP_SLICES = {
                 'thline_': (0, 290), 'thlineskipmodify_': (80, 290)}
 
 # The renderers pack their NASM sections in part order.
-for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS, DRAWALLS_PARTS, GETZRANGE_PARTS, CLIPMOVE_PARTS, GETCLIPLINES_PARTS, NEARTAG_PARTS, ROTATED_SPRITE_PARTS, CLIPPOLY_PARTS, FILLPOLYGON_PARTS, DRAW_2D_MAP_PARTS, DRAWROOMS_PARTS, SCANSECTOR_PARTS, GROUSCAN_PARTS, MAP_OVERLAY_PARTS, INVENTORY_PANEL_PARTS, SAVE_PREVIEW_PARTS, PATH_TARGET_PARTS, PATH_MOVEMENT_PARTS):
+for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS, DRAWALLS_PARTS, GETZRANGE_PARTS, CLIPMOVE_PARTS, GETCLIPLINES_PARTS, NEARTAG_PARTS, ROTATED_SPRITE_PARTS, CLIPPOLY_PARTS, FILLPOLYGON_PARTS, DRAW_2D_MAP_PARTS, DRAWROOMS_PARTS, SCANSECTOR_PARTS, GROUSCAN_PARTS, INVENTORY_PANEL_PARTS, SAVE_PREVIEW_PARTS, PATH_TARGET_PARTS, PATH_MOVEMENT_PARTS):
     _group_size = sum(size for _, _, size in _parts)
     _group_offset = 0
     for _name, _, _size in _parts:
@@ -4850,9 +4745,6 @@ DATA_POINTER_SITES = {
     **{name: tuple(site-address for site in SAVE_PREVIEW_POINTERS if address <= site < address+size)
        for name,address,size in SAVE_PREVIEW_PARTS},
     'load_video_settings': (18, 44, 83, 95, 125, 143, 148, 153, 158, 163, 168, 174,),
-    **{name: tuple(site + 0x3279b - address for site in MAP_OVERLAY_DATA_SITES
-                   if address <= site + 0x3279b < address + size)
-       for name, address, size in MAP_OVERLAY_PARTS},
     'render_gameplay_frame': (53, 70, 77, 83, 98, 105, 114, 120, 139, 146, 155, 161, 180, 193, 200, 206, 221,
      228, 237, 243, 262, 272, 289, 302, 321, 331, 351, 366, 380, 396, 406, 414, 428, 436, 443, 454, 483, 494,
      516, 523, 600, 606, 612, 620, 626, 634, 640, 650, 658, 666, 672, 694, 709, 718, 728, 738, 746, 768, 780,

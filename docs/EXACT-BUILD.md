@@ -113,6 +113,11 @@ icon arguments independently of the machine code and checks their order
 at the original and relocated addresses. The three unsupported rate
 masks in the test follow a sprite that has already set the ratio.
 
+Both renderer fixtures [verify the bundled passes](../tools/renderer_placements.py)
+at two addresses. For the overlay they exercise the five passes individually
+and check the 75 selected ranges against the rebuilt executable. The earlier
+C objects already supply all 108 data references and all nine calls.
+
 Both builds use the same LE packer and must match byte for byte. The second executable,
 objects and `report.json` live in `work/restoration-build/wat100a/`.
 Add `--reference <original.exe>` to compare directly to the pinned original.

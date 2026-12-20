@@ -832,6 +832,11 @@ engine/grouscan_texture gtexmap
 engine/grouscan_startup grastini
 engine/grouscan_float_depth gfloat
 fate/map_overlay_sector maptotal
+fate/draw_map_overlays ovratio /4r /s /or /bt=dos /dOVERLAY_RATIO
+fate/draw_map_overlays ovmode /4r /s /or /bt=dos /dOVERLAY_MODE
+fate/draw_map_overlays ovrate /4r /s /or /bt=dos /dOVERLAY_RATE
+fate/draw_map_overlays ovtype /4r /s /or /bt=dos /dOVERLAY_TYPE
+fate/draw_map_overlays ovangle /4r /s /or /bt=dos /dOVERLAY_ANGLE
 fate/map_overlay_portals mapframe
 fate/map_overlay_floors mapfloor
 fate/map_overlay_projection mapprv2

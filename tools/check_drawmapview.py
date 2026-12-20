@@ -1,7 +1,6 @@
 """Exercise the complete textured map renderer with bounded engine callbacks."""
 import argparse
 from collections import Counter
-from dataclasses import replace
 from math import isqrt
 from pathlib import Path
 from struct import calcsize, pack, unpack
@@ -11,7 +10,7 @@ from unicorn import Uc, UC_ARCH_X86, UC_HOOK_CODE, UC_HOOK_INSN, UC_HOOK_MEM_REA
 from unicorn import x86_const as reg
 
 from check_automap_wall_alignment import root_index
-from check_start_hook import DS, image
+from check_start_hook import DS
 from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES
 
 ENTRY = 0x59d2c
@@ -297,49 +296,11 @@ def check_generated(module, blob):
 def check_bundled(executable, build):
     import map_view_layout as layout
     from build_watcom100a import drawmapview
-    from restoration_build import Unit
-    from verify_c_leaf import bind_leaf_details, read_le_fixups, verify_leaf_relocations
-    module = drawmapview()
-    assert module.raw == ENTRY + 0x25600 and module.instructions == SIZE
+    from renderer_placements import check_passes
     assert (layout.ENTRY, layout.LENGTH) == (ENTRY, SIZE)
-    target = executable[module.raw:module.end]
-    loaded = image(executable)[ENTRY:ENTRY + SIZE]
-    cuts = exercise(ENTRY, loaded)
-    pointers = read_le_fixups(executable)['pointers']
-    fields, count, occupied = 0, 0, set()
-    for unit, (public, size, _) in layout.PUBLICS.items():
-        blob = (build / (unit + '.obj')).read_bytes()
-        context = replace(module, unit=Unit(module.unit.source, unit), symbol=public, instructions=size)
-        # Some uncut passes extend into clippoly at the original address.
-        # Run them away from all callbacks, with relocated globals and calls.
-        trials = []
-        for base in (0x330000, 0x340000):
-            code, data, local, calls = context.bind(blob, base=base, loaded=True)
-            assert len(data) == (292 if unit == 'mapowner' else 289) and not local
-            assert Counter(TARGETS[pc] for pc in calls.values()) == CALLS
-            trials.append((code, exercise(base, code), calls))
-        for symbol, owner, lo, offset, n in layout.placements():
-            if unit != owner:
-                continue
-            address = ENTRY + lo
-            part, refs = bind_leaf_details(blob, symbol, DATA_OFFSETS, address=address,
-                                           functions=FUNCTION_ADDRESSES)
-            assert {lo, lo + n} <= cuts and part == target[lo:lo + n], symbol
-            for code, edges, calls in trials:
-                assert {offset, offset + n} <= edges, symbol
-                if offset + 1 in calls:
-                    assert n == 5 and code[offset] == loaded[lo] == 0xe8
-                    displacement, = unpack('<i', loaded[lo + 1:lo + n])
-                    assert address + n + displacement == calls[offset + 1], symbol
-                else:
-                    assert code[offset:offset + n] == loaded[lo:lo + n], symbol
-            verify_leaf_relocations(part, refs, pointers, address)
-            assert occupied.isdisjoint(range(lo, lo + n))
-            occupied.update(range(lo, lo + n))
-            fields += len(refs)
-            count += 1
-    assert (count, len(occupied), fields) == (151, 1035, 25)
-    print(f'PASS: {count} placements, {len(occupied)} new instruction bytes, {fields} LE fields')
+    check_passes(executable, build, drawmapview(), layout, exercise,
+                 references=dict(mapview=289, mapmask=289, mapsort=289, mapowner=292),
+                 calls={pc: CALLS[name] for pc, name in TARGETS.items()}, totals=(151, 1035, 25))
 
 
 if __name__ == '__main__':

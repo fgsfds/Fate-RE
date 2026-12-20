@@ -645,16 +645,16 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 352,277 | 84.960% |
+| Compiler-generated instructions | 352,448 | 85.001% |
 | Compiler tables and alignment | 2,661 | 0.642% |
-| Inline assembly in C objects | 20,445 | 4.931% |
-| Standalone assembly, tables and alignment | 38,704 | 9.334% |
+| Inline assembly in C objects | 20,925 | 5.047% |
+| Standalone assembly, tables and alignment | 38,053 | 9.177% |
 | Unattributed code | 552 | 0.133% |
-| **Known assembly including inline assembly** | 59,149 | 14.265% |
+| **Known assembly including inline assembly** | 58,978 | 14.224% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. If all unattributed bytes are assembly, the upper bound is
-14.398% of CODE.
+14.357% of CODE.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.
 
 Historical libraries supply the following subset of standalone
@@ -860,10 +860,12 @@ compiler bytes compared with the single historical object.
 ### Overhead lines and sprites
 
 The [complete historical function](../src/fate/draw_map_overlays.c)
-replaces 216 bundled C placements and 74 standalone ranges. The existing
-C supplies 3,987 compiler bytes. Of the remaining 651 bytes, 171 come
-from compiler instructions and 480 from 41 original fixed-point helpers.
-The complete function has 4,158 compiler bytes.
+replaces 291 bundled C placements. Both builds supply 4,158 compiler bytes
+and 480 bytes of inline assembly in 41 original fixed-point helpers.
+The bundled compiler preserves all 216 earlier C placements. Five passes
+from the same source fill the remaining 651 bytes with 171 compiler bytes
+and the 480 inline bytes. The [75 new placements](../tools/overlay_layout.py)
+are recorded in the [marker audit](../tools/data/watcom-overlays-transfer.json).
 
 ### Earlier component snapshot
 

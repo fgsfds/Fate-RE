@@ -9,7 +9,7 @@ from capstone import Cs, CS_ARCH_X86, CS_MODE_32
 from unicorn import Uc, UC_ARCH_X86, UC_HOOK_CODE, UC_MODE_32
 from unicorn import x86_const as reg
 
-from check_start_hook import DS, image
+from check_start_hook import DS
 from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES
 
 ENTRY, SIZE = 0x3279b, 4638
@@ -236,8 +236,19 @@ def check_generated(module, blob):
         exercise(start, code)
 
 
+def check_bundled(executable, build):
+    import overlay_layout as layout
+    from build_watcom100a import draw_map_overlays
+    from renderer_placements import check_passes
+    assert (layout.ENTRY, layout.LENGTH) == (ENTRY, SIZE)
+    check_passes(executable, build, draw_map_overlays(), layout, exercise,
+                 references=dict(ovratio=108, ovmode=109, ovrate=108, ovtype=109, ovangle=108),
+                 calls={LINE: 8, ICON: 1}, totals=(75, 651, 0))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
+    parser.add_argument('build', type=Path)
     args = parser.parse_args()
-    exercise(ENTRY, image(args.executable.read_bytes())[ENTRY:ENTRY + SIZE])
+    check_bundled(args.executable.read_bytes(), args.build)
