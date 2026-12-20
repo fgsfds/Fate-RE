@@ -181,13 +181,15 @@ def hitscan():
 
 
 def clip_lines():
-    data = ('_clipnum', '_sqrtable', '_clipsectnum', '_clipsectorlist', '_sector', '_wall',
-            '_editstatus', '_headspritesect', '_sprite', '_tilesizy', '_picanm', '_sintable',
-            '_tilesizx', '_rxi', '_ryi', '_nextspritesect')
-    calls = ('rintersect_', 'getflorzofslope_', 'getceilzofslope_', 'addclipline_',
-             'clipinsideboxline_', 'clipmove_return_')
-    return Module(Unit('engine/clip_lines', 'lines100'), 'getcliplines_', 3941, 0, data,
-                  'check_clip_lines', calls, marker_name='linemark')
+    data = ('_clipx2', '_clipx1', '_clipy2', '_clipy1', '_hitwalls', '_clipobjectval',
+            '_numsectors', '_clipnum', '_sqrtable', '_clipsectnum', '_clipsectorlist',
+            '_sector', '_wall', '_editstatus', '_headspritesect', '_sprite', '_tilesizy',
+            '_picanm', '_sintable', '_tilesizx', '_rxi', '_ryi', '_nextspritesect')
+    calls = ('raytrace_', 'keepaway_', 'inside_', 'rintersect_', 'getflorzofslope_',
+             'getceilzofslope_', 'addclipline_', 'clipinsideboxline_')
+    return Module(Unit('engine/clip_lines', 'lines100'), 'clipmove_', 4814, 0, data,
+                  'check_clip_lines', calls, marker_name='linemark',
+                  following=((873, 'getcliplines_'),))
 
 
 def vertical_range():

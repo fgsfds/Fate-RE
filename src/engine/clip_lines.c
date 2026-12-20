@@ -2,7 +2,7 @@
 // Ken Silverman's official web site: "http://www.advsys.net/ken"
 // See the included license file "BUILDLIC.TXT" for license info.
 // This file has been modified from Ken Silverman's original release.
-/* Collect collision lines for clipmove. See docs/BUILD-SOURCE-REFERENCES.md. */
+/* Move a point while sliding along clip lines. See docs/BUILD-SOURCE-REFERENCES.md. */
 #pragma pack(1)
 typedef struct
 {
@@ -82,14 +82,131 @@ extern long dmulscale16(long, long, long, long);
     "add eax,esi" "adc edx,ebx" "shrd eax,edx,16" \
     parm nomemory [eax] [ebx] [esi] [edi] modify exact [eax ebx edx esi];
 
-/* The original object branches to the register restores in clipmove.
- * This separate compilation releases the 116 local bytes and three
- * saved arguments first. The jump uses a normal external fixup. */
-extern void clipmove_return(void);
-extern void release_clip_frame(void);
-#pragma aux release_clip_frame = "add esp, 128" modify exact [];
-#pragma aux clipmove_return aborts modify exact [];
+extern short numsectors, clipobjectval[], hitwalls[];
+extern long clipx1[], clipy1[], clipx2[], clipy2[];
+extern int inside(long, long, short);
+extern long raytrace(long, long, long *, long *);
+extern void keepaway(long *, long *, short);
+extern void getcliplines(long, long, long, long, long, short, long, long, long, char);
 
+extern long divscale20(long, long);
+#pragma aux divscale20 = "mov edx,eax" "sar edx,12" "shl eax,20" "idiv ebx" \
+    parm nomemory [eax] [ebx] modify exact [eax edx];
+
+extern long mulscale20(long, long);
+#pragma aux mulscale20 = "imul ebx" "shrd eax,edx,20" \
+    parm nomemory [eax] [ebx] modify exact [eax edx];
+
+#define BOX_TRACES 3
+long clipmove(long *x, long *y, long *z, short *sectnum,
+              long xvect, long yvect, long walldist,
+              long ceildist, long flordist, char cliptype)
+{
+    long i, j, templong1, templong2;
+    long oxvect, oyvect, goalx, goaly, intx, inty, lx, ly, retval;
+    short hitwall, cnt;
+
+    if ((xvect|yvect) == 0) return(0);
+    retval = 0;
+
+    oxvect = xvect;
+    oyvect = yvect;
+
+    goalx = (*x) + (xvect>>14);
+    goaly = (*y) + (yvect>>14);
+    getcliplines(*x, *y, *z, goalx, goaly, *sectnum,
+                 walldist, ceildist, flordist, cliptype);
+
+    /* Allow up to three traces, reporting the first wall or sprite hit. */
+    hitwall = 0;
+    cnt = BOX_TRACES;
+    do
+    {
+        intx = goalx; inty = goaly;
+        if ((hitwall = raytrace(*x, *y, &intx, &inty)) >= 0)
+        {
+            lx = clipx2[hitwall]-clipx1[hitwall];
+            ly = clipy2[hitwall]-clipy1[hitwall];
+            /* Project the remaining displacement onto the collision line. */
+            templong2 = lx*lx + ly*ly;
+            if (templong2 > 0)
+            {
+                templong1 = (goalx-intx)*lx + (goaly-inty)*ly;
+
+                i = divscale20(templong1,templong2);
+                goalx = mulscale20(lx,i)+intx;
+                goaly = mulscale20(ly,i)+inty;
+            }
+
+            /* Opposing projections on two walls leave no sliding direction. */
+            templong1 = lx*(oxvect>>6) + ly*(oyvect>>6);
+            for(i=cnt+1;i<=BOX_TRACES;i++)
+            {
+                j = hitwalls[i];
+                templong2 = (clipx2[j]-clipx1[j])*(oxvect>>6);
+                templong2 += (clipy2[j]-clipy1[j])*(oyvect>>6);
+                if ((templong1^templong2) < 0)
+                {
+                    return(retval);
+                }
+            }
+
+            keepaway(&goalx, &goaly, hitwall);
+            xvect = ((goalx-intx)<<14);
+            yvect = ((goaly-inty)<<14);
+
+            if (cnt == BOX_TRACES) retval = clipobjectval[hitwall];
+            hitwalls[cnt] = hitwall;
+        }
+        cnt--;
+
+        *x = intx;
+        *y = inty;
+    } while (((xvect|yvect) != 0) && (hitwall >= 0) && (cnt > 0));
+
+    for(j=0;j<clipsectnum;j++)
+        if (inside(*x,*y,clipsectorlist[j]) == 1)
+        {
+            *sectnum = clipsectorlist[j];
+            return(retval);
+        }
+
+    /* Outside the queue, prefer a containing sector, then the nearest height. */
+    *sectnum = -1; templong1 = 0x7fffffff;
+    for(j=numsectors-1;j>=0;j--)
+        if (inside(*x,*y,j) == 1)
+        {
+            if (sector[j].ceilingstat&2)
+                templong2 = (getceilzofslope((short)j,*x,*y)-(*z));
+            else
+                templong2 = (sector[j].ceilingz-(*z));
+
+            if (templong2 > 0)
+            {
+                if (templong2 < templong1)
+                    { *sectnum = j; templong1 = templong2; }
+            }
+            else
+            {
+                if (sector[j].floorstat&2)
+                    templong2 = ((*z)-getflorzofslope((short)j,*x,*y));
+                else
+                    templong2 = ((*z)-sector[j].floorz);
+
+                if (templong2 <= 0)
+                {
+                    *sectnum = j;
+                    return(retval);
+                }
+                if (templong2 < templong1)
+                    { *sectnum = j; templong1 = templong2; }
+            }
+        }
+
+    return(retval);
+}
+
+/* The compiler shares the six-byte register restore and return with clipmove. */
 void getcliplines(long x, long y, long z, long goalx, long goaly,
                   short sectnum, long walldist, long ceildist, long flordist,
                   char cliptype)
@@ -104,7 +221,7 @@ void getcliplines(long x, long y, long z, long goalx, long goaly,
     char clipyou;
 
     clipnum = 0;
-    if (sectnum < 0) goto done;
+    if (sectnum < 0) return;
 
     cx = ((x+goalx)>>1);
     cy = ((y+goaly)>>1);
@@ -318,7 +435,4 @@ void getcliplines(long x, long y, long z, long goalx, long goaly,
             }
         }
     }
-done:
-    release_clip_frame();
-    clipmove_return();
 }

@@ -83,16 +83,21 @@ class HistoricalModules(unittest.TestCase):
 
     def test_clip_lines_include_shared_sprite_spans_and_exit(self):
         import verify_historical_cliplines as historical
+        from verify_c_leaf import DATA_OFFSETS
         module = alt.clip_lines()
         self.assertEqual((module.raw, module.instructions, module.prefix),
-                         (historical.RAW, historical.SIZE, 0))
-        self.assertEqual(set(module.data), set(historical.DATA))
-        self.assertEqual(set(module.calls), set(historical.CALLS) | {'clipmove_return_'})
+                         (historical.RAW - 873, historical.SIZE + 873, 0))
+        self.assertEqual(module.regions, ((0, 873, 'clipmove_'), (873, 4814, 'getcliplines_')))
+        self.assertEqual(set(module.data), set(historical.DATA) | {
+            '_clipx1', '_clipx2', '_clipy1', '_clipy2', '_hitwalls', '_clipobjectval', '_numsectors'})
+        self.assertEqual(DATA_OFFSETS['_hitwalls'], DATA_OFFSETS['_clip_trace_hits'])
+        self.assertEqual(set(module.calls), set(historical.CALLS) | {'raytrace_', 'keepaway_', 'inside_'})
         self.assertEqual(set(module.replaces), {
             'getcliplines.bin', 'gclentry.obj', 'gclface.obj', 'gclflent.obj', 'gclport.obj',
             'gclqedge.obj', 'gclquad.obj', 'gclsprit.obj', 'gclwline.obj', 'gclwslin.obj',
-            'gclwsprt.obj', 'zrangefs.obj'})
-        self.assertEqual(len(module.prior), 413)
+            'gclwsprt.obj', 'zrangefs.obj', 'clipmove.bin', 'clipent.obj', 'clipproj.obj',
+            'clipstr.obj', 'clipsect.obj'})
+        self.assertEqual(len(module.prior), 501)
         self.assertIn('wat100a/linemark.obj', alt.artifacts())
         self.assertIn(module, alt.MODULES)
 

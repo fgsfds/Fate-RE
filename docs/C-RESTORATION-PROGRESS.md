@@ -1048,7 +1048,23 @@ visibility values whose high words differ and signed counter wraparound.
 The result still uses multiple compiler passes and placement. No inline
 assembly or extracted game object contributes to the function.
 
-### Collision lines for movement
+### Collision and sliding in one object
+
+The historical build now compiles [clipmove and getcliplines](../src/engine/clip_lines.c)
+together. The compiler produces the shared return, removing six inline
+bytes from the earlier standalone compilation of `getcliplines`.
+
+| Build | Compiler instructions | Inline assembly | Standalone assembly |
+| --- | ---: | ---: | ---: |
+| Watcom 10.5 | 4,140 | 0 | 674 |
+| Watcom 10.0a | 4,643 | 171 | 0 |
+
+The pair gains 147 compiler instruction bytes over the previous historical
+build. The projection uses 22 bytes of inline fixed-point arithmetic. Eight
+of those bytes come from C in the bundled build. All earlier sources and
+their 501 placements remain available there.
+
+### Earlier standalone collision-line compilation
 
 The historical build now compiles all 3,941 bytes of
 [getcliplines](../src/engine/clip_lines.c) in one pass. The bundled

@@ -7,6 +7,7 @@ from capstone import Cs, CS_ARCH_X86, CS_MODE_32
 from unicorn import Uc, UC_ARCH_X86, UC_HOOK_CODE, UC_MODE_32
 from unicorn import x86_const as reg
 
+import check_clip_slide as slide
 from check_getcliplines_entry import SQRT_BYTES, SQRT_VALUES, i32
 from check_getcliplines_wall_sprite_lines import lines_for_sprite
 from check_start_hook import DS, image
@@ -164,8 +165,9 @@ def run(start, code, seen, tail, *, origin=(0, 0, 0), delta=(3, 4), sector=0, mo
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
     cpu.mem_map(0, 0x400000)
     cpu.mem_write(start, bytes(code))
+    restore = start - 6
     if tail:
-        cpu.mem_write(RESTORE, tail)
+        cpu.mem_write(restore, tail)
 
     def at(name):
         return DS + DATA_OFFSETS['_' + name]
@@ -232,7 +234,7 @@ def run(start, code, seen, tail, *, origin=(0, 0, 0), delta=(3, 4), sector=0, mo
     log = []
 
     def step(emu, pc, size, _):
-        if tail and RESTORE <= pc < RESTORE + len(tail):
+        if tail and restore <= pc < restore + len(tail):
             return
         if start <= pc < start + len(code):
             seen.add(pc - start)
@@ -278,8 +280,8 @@ def run(start, code, seen, tail, *, origin=(0, 0, 0), delta=(3, 4), sector=0, mo
         cpu.reg_write(r, value & 0xffffffff)
     for r, value in zip(SAVED, SENTINELS):
         cpu.reg_write(r, value)
-    cpu.emu_start(start, RESTORE, count=12000)
-    assert cpu.reg_read(reg.UC_X86_REG_EIP) == RESTORE
+    cpu.emu_start(start, restore, count=12000)
+    assert cpu.reg_read(reg.UC_X86_REG_EIP) == restore
     assert cpu.reg_read(reg.UC_X86_REG_ESP) == STACK - 12
     assert read(STACK - 12, '4I') == SENTINELS + (STOP,)
     assert log == expected, (log, expected)
@@ -287,7 +289,7 @@ def run(start, code, seen, tail, *, origin=(0, 0, 0), delta=(3, 4), sector=0, mo
     assert read(at('clipsectnum'), 'h') == (len(queue) if sector >= 0 else -7,)
     assert read(at('clipsectorlist'), '4h') == tuple(queue) + (-1,) * (4 - len(queue))
     if tail:
-        cpu.emu_start(RESTORE, STOP, count=4)
+        cpu.emu_start(restore, STOP, count=4)
         assert cpu.reg_read(reg.UC_X86_REG_EIP) == STOP
         assert cpu.reg_read(reg.UC_X86_REG_ESP) == STACK + 28
         assert tuple(cpu.reg_read(r) for r in SAVED) == SENTINELS
@@ -307,18 +309,50 @@ def exercise(start, code, tail=None):
     print(f'PASS: getcliplines at {start:#x}, {i} cases, {len(seen)} instructions')
 
 
+def collision_signatures(blob):
+    """Normalize segment-relative positions and object-local EXTDEF indices."""
+    from verify_c_leaf import context_record_digest, parsed_leaf_object
+    from hashlib import sha256
+
+    segments, publics, externals, flats, fixes = parsed_leaf_object(blob)
+    start, = (at for seg, at, symbol in publics if seg == 1 and symbol == 'clipmove_')
+    end = start + slide.SIZE + SIZE
+    names = [(at - start, symbol) for seg, at, symbol in publics if seg == 1 and start <= at < end]
+    assert names == [(0, 'clipmove_'), (slide.SIZE, 'getcliplines_')]
+    records = []
+    for fix in fixes:
+        if fix.segment != 1 or not start <= fix.offset < end:
+            continue
+        assert fix.frame[0] == 1 and fix.frame[1] in flats and fix.target[0] == 2
+        assert 0 < fix.target[1] < len(externals) and fix.offset + fix.width <= end
+        records.append((fix.offset - start, fix.location, fix.width, fix.frame,
+                        externals[fix.target[1]], fix.displacement, fix.relative))
+    assert len(records) == 151
+    body = segments[1]['data'][start:end]
+    assert len(body) == end - start
+    return sha256(body).hexdigest(), context_record_digest(records)
+
+
 def check_generated(module, blob):
-    assert module.raw - 0x25600 == ENTRY and module.instructions == SIZE
-    for start in (ENTRY, 0x330000):
+    # Digests of the same two contiguous public regions in ENGINE.OBJ.
+    assert collision_signatures(blob) == (
+        'bb16ecd4a6644306363cbcfd0ea31b107b57fa1b6b2b6ff95b354a1575b47ba4',
+        '5bf848feec76eaab67d30c29d49d9a9253377fa47bd70d5641e511e1df631f41')
+    assert module.raw - 0x25600 == slide.ENTRY and module.instructions == slide.SIZE + SIZE
+    for start in (slide.ENTRY, 0x330000):
         code, data, local, calls = module.bind(blob, base=start, loaded=True)
-        assert len(data) == 106 and not local
-        assert len(calls) == 20 and calls[SIZE - 4] == RESTORE
-        assert set(calls.values()) == {RAY, FLOOR, CEILING, BOX, ADD, RESTORE}
-        exercise(start, code)
+        assert len(data) == 125 and not local
+        lines = start + slide.SIZE
+        assert len(calls) == 26 and calls[0x80] == lines
+        assert set(calls.values()) == {RAY, FLOOR, CEILING, BOX, ADD, lines,
+                                       slide.RAY, slide.KEEP, slide.INSIDE}
+        slide.exercise(start, code)
+        exercise(lines, code[slide.SIZE:], code[slide.SIZE - 6:slide.SIZE])
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
     memory = image(parser.parse_args().executable.read_bytes())
+    slide.exercise(slide.ENTRY, memory[slide.ENTRY:ENTRY + SIZE])
     exercise(ENTRY, memory[ENTRY:ENTRY + SIZE], memory[RESTORE:RESTORE + 6])

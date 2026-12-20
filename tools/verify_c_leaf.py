@@ -16689,6 +16689,7 @@ LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
 
 
 DATA_OFFSETS['_clip_trace_hits'] = 0x191748
+DATA_OFFSETS['_hitwalls'] = DATA_OFFSETS['_clip_trace_hits']
 FUNCTION_ADDRESSES.update({'getcliplines_': 0x52c88, 'raytrace_': 0x53cd5})
 LEAVES.update({
     'clipmove_save_arguments_': (0x77f25, 24),

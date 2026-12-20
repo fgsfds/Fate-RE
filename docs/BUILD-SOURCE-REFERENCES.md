@@ -154,15 +154,31 @@ the two word loads and their separate sign extensions. The
 a jump to `clipmove`'s register restores. A separate compilation needs
 an external jump and an explicit 136-byte stack release to share it.
 
-The [collision line builder](../src/engine/clip_lines.c) corresponds
-to the first part of [clipmove](https://github.com/gamesrc-ver-recreation/build/blob/88ffca1bdb8d93c731f6d02e62ae5119393bc73b/ENGINE.C#L7293).
-The [historical object](../tools/verify_historical_cliplines.py) receives
-coordinates and a goal by value. It resets the line count before checking
-the starting sector. It scans walls to build the sector queue, then visits
+The [movement pair](../src/engine/clip_lines.c) corresponds to
+[clipmove](https://github.com/gamesrc-ver-recreation/build/blob/88ffca1bdb8d93c731f6d02e62ae5119393bc73b/ENGINE.C#L7293).
+In the earlier engine `clipmove` calls `getcliplines` with coordinates
+and a goal by value. The callee resets the line count before checking the
+starting sector. It scans walls to build the sector queue, then visits
 sprites in those sectors. Even a blocked wall receives the floor query
 outside the editor. Only an open portal receives the ceiling query.
-The external jump after releasing 128 bytes of stack reproduces the
-intra-object transfer to the end of `clipmove`.
+The caller reads the low word of the full-width `raytrace` result and
+accumulates the prior wall projection one axis at a time.
+
+Watcom 10.0a emits both functions consecutively in 4,814 bytes. The
+[signature check](../tools/check_clip_lines.py) uses the `clipmove_` public
+in ENGINE.OBJ with SHA-256
+`42559c74a9cd3bc22e11e6e123f3c72ac345326b66076250eab9c1915e4d8561`.
+It normalizes offsets to the entry and replaces each object-local external
+index with its symbol. The original operand bytes and all 151 ordered
+records match, including the internal call. The shared return needs no
+external jump record.
+
+A five-function trial also matched all 5,566 linked bytes when followed
+by `addclipline`, `keepaway` and `raytrace` in that order. The fifth
+argument to `addclipline` was a long and the stored object tag was a
+short. The build keeps those three existing helper sources separate.
+The five-function trial still uses the external register restore for
+`keepaway`.
 
 The [linked polygon clipper](../src/engine/clip_automap_polygon.c) follows
 Vanilla Duke `ENGINE.C` line 7415 and
