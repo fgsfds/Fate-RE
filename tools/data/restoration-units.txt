@@ -51,7 +51,6 @@ fate/activate_crush_sector crushact
 fate/crush_dispatch crdisp
 fate/interpolation interp
 fate/interpolation_draw intdraw
-fate/interpolation_restore intrest
 fate/update_audio updaudio
 fate/audio_volume avol
 fate/audio_attenuation audatten
@@ -386,7 +385,6 @@ engine/set_vga_vertical_timing vgavtime
 engine/loadtile loadtile /4r /s /bt=dos
 engine/setviewback viewback
 engine/setviewtotile viewtile
-engine/slope_heights slopepr
 engine/setbrightness setbrigh
 engine/rintersect rinterc
 fate/projectile_hit prjhit /3r /s /or /bt=dos

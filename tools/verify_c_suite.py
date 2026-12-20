@@ -82,7 +82,7 @@ OBJECT_NAMES.update({'ceilspritescan_': 'ceilspr',
  'stopinterpolation_': 'interp',
  'updateinterpolations_': 'interp',
  'dointerpolations_': 'intdraw',
- 'restoreinterpolations_': 'intrest',
+ 'restoreinterpolations_': 'intdraw',
  'doanimations_': 'animstep',
  'presentation_reset_': 'presinp',
  'presentation_input_': 'presinp'})
@@ -252,7 +252,7 @@ OBJECT_NAMES.update({symbol: 'gfxbyte' for symbol in (
     'step_byte_up_320_', 'step_byte_down_320_', 'step_byte_left_',
     'step_byte_right_', 'step_byte_up_100_', 'step_byte_down_100_',
 )})
-OBJECT_NAMES['getzsofslope_'] = 'slopepr'
+OBJECT_NAMES['getzsofslope_'] = 'slphgt'
 OBJECT_NAMES['setbrightness_'] = 'setbrigh'
 OBJECT_NAMES['rintersect_'] = 'rinterc'
 OBJECT_NAMES['apply_projectile_hit_'] = 'prjhit'
@@ -6627,7 +6627,6 @@ GROUPS = {
     'loadtile': (385, ('loadtile_',)),
     'viewtile': (377, ('setviewtotile_',)),
     'viewback': (309, ('setviewback_',)),
-    'slopepr': (301, ('getzsofslope_',)),
     'setbrigh': (318, ('setbrightness_',)),
     'rinterc': (246, ('rintersect_',)),
     'prjhit': (290, ('apply_projectile_hit_',)),
@@ -6643,7 +6642,7 @@ GROUPS = {
     'loadmap': (401, ('load_build_map_',)),
     'savmenu': (394, ('run_save_game_menu_',)),
     'loadmenu': (431, ('run_load_game_menu_',)),
-    'slphgt': (522, ('getceilzofslope_', 'getflorzofslope_')),
+    'slphgt': (823, ('getceilzofslope_', 'getflorzofslope_', 'getzsofslope_')),
     'linterc': (271, ('lintersect_',)),
     'vidshut': (236, ('shutdown_video_engine_',)),
     'readpix': (213, ('readpixel16_',)),
@@ -6803,6 +6802,7 @@ GROUPS = {
     'sprchang': (160, ('changespritesect_', 'changespritestat_')),
     'presinp': (191, ('presentation_reset_', 'presentation_input_')),
     'presgrp': (920, ('loop_finish_', 'dispatch_ticks_', 'dispatch_period_', 'dispatch_prepare_', 'dispatch_poll_')),
+    'intdraw': (129, ('dointerpolations_', 'restoreinterpolations_')),
     'interp': (200, ('setinterpolation_', 'stopinterpolation_', 'updateinterpolations_')),
     'anim': (148, ('getanimationgoal_', 'setanimation_')),
     'distime': (97, ('dispatch_ticks_', 'dispatch_period_')),

@@ -1,18 +1,13 @@
 // "Build Engine & Tools" Copyright (c) 1993-1997 Ken Silverman
 // Ken Silverman's official web site: "http://www.advsys.net/ken"
-// See ../engine/BUILDLIC.TXT for license info.
-// Historical GAME.C interpolation helpers with standalone declarations.
+// See the included license file "BUILDLIC.TXT" for license info.
+// This file has been modified from Ken Silverman's original release.
 #define MAXINTERPOLATIONS 1024
-extern long numinterpolations, startofdynamicinterpolations, smoothratio;
+extern long numinterpolations, startofdynamicinterpolations;
 extern long *curipos[];
 extern long oldipos[], bakipos[];
-#pragma aux mulscale16 =\
-    "imul ebx",\
-    "shrd eax, edx, 16",\
-    parm nomemory [eax][ebx]\
-    modify exact [eax edx]
 
-setinterpolation(long *posptr)
+void setinterpolation(long *posptr)
 {
 	long i;
 
@@ -24,7 +19,7 @@ setinterpolation(long *posptr)
 	numinterpolations++;
 }
 
-stopinterpolation(long *posptr)
+void stopinterpolation(long *posptr)
 {
 	long i;
 
@@ -38,7 +33,8 @@ stopinterpolation(long *posptr)
 		}
 }
 
-updateinterpolations()  //Stick at beginning of domovethings
+/* Capture the old values before the simulation advances. */
+void updateinterpolations(void)
 {
 	long i;
 

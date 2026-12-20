@@ -91,14 +91,14 @@ assembly in these ranges.
 
 ### Slope heights
 
-The [single-plane queries](../src/engine/slope_height.c) and
-[combined query](../src/engine/slope_heights.c) follow the early paths in
+The [single-plane and combined queries](../src/engine/slope_height.c)
+follow the early paths in
 `ENGINE.C` lines 11070–11145. The first two divide the slope coefficient
 before the 23-bit double product. The combined function shifts the cross
 product by three before dividing each signed product. These round in
 different orders. Do not substitute a pair of calls for the combined API.
 
-Both units include [the packed layouts and square root](../src/engine/slpsqrt.h).
+The unit includes [the packed layouts and square root](../src/engine/slpsqrt.h).
 `ksqrtasm` follows `ENGINE.C` lines 439–456. Its two table references
 stay symbolic. The other fixed-point helpers follow `PRAGMAS.H`.
 The single-plane queries use two empty register bindings for their

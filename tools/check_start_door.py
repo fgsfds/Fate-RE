@@ -77,7 +77,7 @@ def check(exe, objects, binaries, inventory, archive, rand_object, map_path, art
         for symbol,filename,address,size in (
             ('inside_','inside',0x4c88f,189),('drawline256_','editor16',0x5446b,1123),
             ('rintersect_','rinterc',0x5272c,246),
-            ('getzsofslope_','slopepr',0x5e07a,301),
+            ('getzsofslope_','slphgt',0x5e07a,301),
         ):
             obj = (objects/(filename+'.obj')).read_bytes()
             raw,refs = bind_leaf_details(obj,symbol,DATA_OFFSETS,address=address,

@@ -8,8 +8,16 @@ match 823 bytes. C generates 606 instruction bytes and 217 remain inline,
 including the historical square root, fixed-point math and a three-byte
 stack adjustment. Recovering the frames and address calculations moved
 160 bytes to C. Using complete original helpers moved 64 bytes back to
-inline assembly, for a net gain of 96 C bytes. The two units retain
-their named shared returns and 33 LE pointers.
+inline assembly, for a net gain of 96 C bytes. The combined unit retains
+both named shared returns and 33 LE pointers.
+
+The [simulation](../src/fate/interpolation.c) and
+[drawing](../src/fate/interpolation_draw.c) units contain all five
+interpolation functions. Together with the slope queries, the regrouping
+reduces five compiler objects to three without changing any of their
+1,152 bytes or 63 LE operands. The [interpolation fixture](../tools/check_interpolation.py)
+checks registration, duplicate suppression, removal, backup, signed
+interpolation and restoration across seven ratios.
 
 At `c2d4b62e` the [marker audit](RECONSTRUCTION.md#inline-assembly-audit) covered
 all 12,140 placements in the bundled build. It resolved the last 515

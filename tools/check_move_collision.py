@@ -50,7 +50,7 @@ def install(exe, historical, objects, binaries, inventory):
         struct.pack_into('<I', expected, site, offset + 0x80000)
     vertical = compiled_regions(exe, objects, binaries, {ZRANGE: len(expected)})[ZRANGE]
     assert vertical == expected
-    slope_object = (objects/'slopepr.obj').read_bytes()
+    slope_object = (objects/'slphgt.obj').read_bytes()
     slope, refs = bind_leaf_details(slope_object, 'getzsofslope_', DATA_OFFSETS,
                                     address=0x5e07a, functions=FUNCTION_ADDRESSES)
     assert len(slope)==301 and slope==exe[0x8367a:0x837a7]

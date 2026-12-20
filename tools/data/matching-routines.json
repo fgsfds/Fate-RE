@@ -31163,7 +31163,7 @@
     {
       "symbol": "dointerpolations_",
       "object": "intdraw.obj",
-      "object_sha256": "d9b81d2216e247820574327919cf1685bde6e554ec4f216f74dc37427f959e12",
+      "object_sha256": "3c153489b68e6ae5a7ab715bbe83b279bb7e47c95be5ffdd1506e20ad873a7b3",
       "sha256": "915a99a304be1298807fec2ddf8418c7594b17b0701efcdee5dfd68c50f390a1",
       "raw_offset": "0x59bac",
       "loaded_address": "0x345ac",
@@ -31172,8 +31172,8 @@
     },
     {
       "symbol": "restoreinterpolations_",
-      "object": "intrest.obj",
-      "object_sha256": "07539984431df0f840aa0b2e8e718adbb09d8d0866b2ff27bdbf0d7effec5aca",
+      "object": "intdraw.obj",
+      "object_sha256": "3c153489b68e6ae5a7ab715bbe83b279bb7e47c95be5ffdd1506e20ad873a7b3",
       "sha256": "bbaa6e679758847879b82c25a56769e59f72e0ca9c171887faf09e5b22089963",
       "raw_offset": "0x59c0a",
       "loaded_address": "0x3460a",
@@ -95503,7 +95503,7 @@
     {
       "symbol": "getceilzofslope_",
       "object": "slphgt.obj",
-      "object_sha256": "92cc456b69805916f2bf789792a0e6fb3bb2be945b2ff9271007da11bba6dba8",
+      "object_sha256": "89360f6602a926494186b95e7df0e4206088ddb0abb4ec90a53f8e0e5c2a4e6f",
       "sha256": "4e3a3772d6cfbcf69c4e9648383cfaef97be5201a0db835050d7f7a3f9f04860",
       "raw_offset": "0x83470",
       "loaded_address": "0x5de70",
@@ -95513,7 +95513,7 @@
     {
       "symbol": "getflorzofslope_",
       "object": "slphgt.obj",
-      "object_sha256": "92cc456b69805916f2bf789792a0e6fb3bb2be945b2ff9271007da11bba6dba8",
+      "object_sha256": "89360f6602a926494186b95e7df0e4206088ddb0abb4ec90a53f8e0e5c2a4e6f",
       "sha256": "79e376d47398409ac67dbd7c51873c6f452322134a9dcbc12f19c89eca0267f3",
       "raw_offset": "0x83575",
       "loaded_address": "0x5df75",
@@ -95522,8 +95522,8 @@
     },
     {
       "symbol": "getzsofslope_",
-      "object": "slopepr.obj",
-      "object_sha256": "f518e5e014f23d284403d553766531fed7fc01bf044a2a98894d5051a76cc1e8",
+      "object": "slphgt.obj",
+      "object_sha256": "89360f6602a926494186b95e7df0e4206088ddb0abb4ec90a53f8e0e5c2a4e6f",
       "sha256": "5e27b494a86801b4c8922c875c7ca19ab49cf57e7e970a0f1de5cb6d4dd43a81",
       "raw_offset": "0x8367a",
       "loaded_address": "0x5e07a",

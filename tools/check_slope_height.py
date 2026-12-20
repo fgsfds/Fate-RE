@@ -92,7 +92,7 @@ def execute(address, code, linked, combined, start, end, point, heights, flags, 
     return machine.reg_read(UC_X86_REG_EAX)
 
 
-def check(exe, obj, pair):
+def check(exe, obj):
     linked = image(exe)
     pointers = read_le_fixups(exe)['pointers']
     scenarios = [
@@ -107,14 +107,14 @@ def check(exe, obj, pair):
     ]
     for symbol, address, plane in QUERIES:
         combined = plane is None
-        blob, size, count = (pair, 301, 5) if combined else (obj, 261, 14)
-        code, refs = bind_leaf_details(blob, symbol, COMMON, address=address, functions=FUNCTIONS)
+        size, count = (301, 5) if combined else (261, 14)
+        code, refs = bind_leaf_details(obj, symbol, COMMON, address=address, functions=FUNCTIONS)
         assert len(code) == size and len(refs) == count
         raw_offset = address + 0x25600
         assert code == exe[raw_offset:raw_offset + size]
         verify_leaf_relocations(code, refs, pointers, address)
         relocated = {name: DATA_BASE + offset for name, offset in COMMON.items()}
-        code, _ = bind_leaf_details(blob, symbol, relocated, address=address, functions=FUNCTIONS)
+        code, _ = bind_leaf_details(obj, symbol, relocated, address=address, functions=FUNCTIONS)
         for start, end, point, heights, flags, slopes in scenarios:
             values = tuple(expected(h, f, s, start, end, point, combined)
                            for h, f, s in zip(heights, flags, slopes))
@@ -129,6 +129,5 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
     parser.add_argument('object', type=Path)
-    parser.add_argument('pair', type=Path)
     args = parser.parse_args()
-    check(args.executable.read_bytes(), args.object.read_bytes(), args.pair.read_bytes())
+    check(args.executable.read_bytes(), args.object.read_bytes())

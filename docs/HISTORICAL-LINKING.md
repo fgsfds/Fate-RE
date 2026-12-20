@@ -112,6 +112,21 @@ library. Inspect those outputs directly. Fate's pinned WCC386 10.5 is a
 CRT version, library member order, flags by unit and extender configuration
 remain research questions. NASM 3.02 is a reconstruction tool.
 
+## Translation unit controls
+
+Watcom 10.5 and 10.0a with `/4r /s /or /bt=dos` both combined the three
+[slope functions](BUILD-SOURCE-REFERENCES.md#slope-heights) at 0x5de70
+into one exact 823-byte CODE segment. All five jumps to the two external
+returns and the 33 LE operands survived.
+
+For the five interpolation helpers at 0x344e4, compiling all five together
+gave 328 bytes. At `dointerpolations_` + 0x58 both compilers replaced
+the six-byte restore and return with a five-byte jump to the same sequence
+in `stopinterpolation_`. That shifted `restoreinterpolations_` one byte
+early. Keeping simulation separate from drawing gave exact 200-byte
+and 129-byte objects, with 20 and 10 LE sites. This is a tested build
+boundary. The original source file boundaries remain unknown.
+
 ## Reproduce the isolated link
 
 Use the repository Python 3.12 environment on Windows and matching-decomp

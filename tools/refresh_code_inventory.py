@@ -17,19 +17,22 @@ def run(script, *args):
 
 
 def preserve_object_hashes(report, previous):
-    # Watcom embeds timestamps in some OMF records. Retain provenance when
-    # the object name and verified machine-code span are unchanged.
-    def key(row):
-        return row["raw_offset"], row.get("object"), row.get("sha256")
+    # Watcom can embed timestamps. Retain a historical object digest only
+    # while all its placed routines and companion tables are unchanged.
+    def groups(doc):
+        by_object = {}
+        for group in ("spans", "non_routine_code_spans"):
+            for row in doc.get(group, []):
+                if "object_sha256" in row:
+                    key = (group, row["raw_offset"], row["sha256"], row.get("symbol"), row.get("kind"))
+                    by_object.setdefault(row["object"], {})[key] = row
+        return by_object
 
-    for group in ("spans", "non_routine_code_spans"):
-        hashes = {
-            key(row): row["object_sha256"]
-            for row in previous[group] if "object_sha256" in row
-        }
-        for row in report[group]:
-            if key(row) in hashes:
-                row["object_sha256"] = hashes[key(row)]
+    prior = groups(previous)
+    for obj, rows in groups(report).items():
+        if obj in prior and rows.keys() == prior[obj].keys():
+            for key, row in rows.items():
+                row["object_sha256"] = prior[obj][key]["object_sha256"]
 
 
 def refresh(build, reference):
