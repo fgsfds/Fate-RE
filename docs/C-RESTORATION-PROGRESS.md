@@ -3,6 +3,19 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+The [room renderer](../src/engine/drawrooms.c) compiles as a single
+1,088-byte function on both Watcom versions. It replaces 59 C fragments
+and 39 assembly ranges. The compiler generates 1,008 bytes and Build
+helpers supply 80 inline bytes. Assembly fell by 137 bytes overall.
+The VGA port write at `0x4499f` moved from the Watcom intrinsic to the
+one-byte Build helper. The former [viewport](../src/engine/drawrooms_view.c),
+[scan](../src/engine/drawrooms_scan.c) and [assembly](../src/engine/drawrooms.asm)
+sources remain available for comparison outside the build.
+
+The [scan fixture](../tools/check_drawrooms_scan.py) verifies all 121 OMF
+references. Three whole-function cases cover both exits and a complete
+draw iteration, including the shared register restore and stack cleanup.
+
 [Wall column preparation](../src/engine/prepwall.c) now compiles as one
 919-byte function in both Watcom versions. The compiler generates 813
 instruction bytes, including the shared return branches and 226 bytes
@@ -799,16 +812,16 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 363,053 | 87.559% |
+| Compiler-generated instructions | 363,190 | 87.592% |
 | Compiler tables and alignment | 2,722 | 0.656% |
-| Inline assembly in C objects | 19,477 | 4.697% |
-| Standalone assembly, tables and alignment | 28,872 | 6.963% |
+| Inline assembly in C objects | 19,557 | 4.717% |
+| Standalone assembly, tables and alignment | 28,655 | 6.911% |
 | Unattributed code | 515 | 0.124% |
-| **Known assembly including inline assembly** | 48,349 | 11.661% |
+| **Known assembly including inline assembly** | 48,212 | 11.627% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. If all unattributed bytes are assembly, the upper bound is
-11.785% of CODE.
+11.752% of CODE.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.
 
 Historical libraries supply the following subset of standalone

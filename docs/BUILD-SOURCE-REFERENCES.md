@@ -169,6 +169,24 @@ The [fixture](../tools/check_wall_columns.py) checks the port writes,
 clip bounds, texture column selection, lighting, timer and lane order for
 both packed and planar displays.
 
+### Room renderer
+
+[Room setup and drawing](../src/engine/drawrooms.c) adapts `drawrooms`
+from lines 541–765 of the `ENGINE.C` pinned below. The 1995 stereo path
+adjusts the eye position and frame page. This version scales visibility
+directly by `xdimenscale`, keeps the earlier sector update and omits the
+later stereo viewport adjustments and mirror pass. The message check
+uses the helper on lines 174–183.
+
+The historical `ENGINE.OBJ` range at CODE+0xf8c is 1,088 bytes with
+SHA-256 `0ebd6d5f2302ed959d135416e69dff6cc04e5dd84011d7175e721423cde97bd1`.
+The plugin located it with `omf-candidates --public drawrooms_`.
+Of the 119 original references, 118 agree directly by site, type and
+symbol. The operand at +0x2ab names the message separately in this unit.
+Two branches that were internal now refer to the shared exit at 0x4918a.
+The verifier checks both before accepting the linked bytes and 112 LE
+pointers.
+
 ### Wall projection
 
 [Wall column preparation](../src/engine/prepwall.c) adapts lines 1877–1952

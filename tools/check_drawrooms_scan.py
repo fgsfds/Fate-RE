@@ -1,16 +1,19 @@
 """Check room clipping, the camera scan call, and wall-bunch ordering."""
 
 import argparse
+from hashlib import sha256
 import json
 from pathlib import Path
 from struct import pack, unpack
 
 from check_fillpolygon_spans import engine
 from check_start_hook import DS, image
+from verify_c_leaf import parsed_leaf_object
 from unicorn import UcError, UC_HOOK_CODE, UC_HOOK_INSN
 from unicorn.x86_const import (
     UC_X86_INS_OUT, UC_X86_REG_EAX, UC_X86_REG_EBX, UC_X86_REG_ECX,
     UC_X86_REG_EDX, UC_X86_REG_EIP, UC_X86_REG_ESP,
+    UC_X86_REG_ESI, UC_X86_REG_EDI, UC_X86_REG_EBP,
 )
 
 FIRST, LAST, NEXT = 0x1d7560, 0x1d9560, 0x1d8560
@@ -120,12 +123,85 @@ def bunch_case(memory, count, width, automap, comparisons, winner):
     expected_walls = (1 << (11 + 16 * winner)) | (1 << (21 + 16 * winner)) if automap else 0
     assert read(cpu, 0x1ec920, 8) == expected_walls
 
+def check_object(obj):
+    """Check unbound CODE, the message operand and the two external exits."""
+    segments, publics, names, _, records = parsed_leaf_object(obj)
+    assert publics == ((1, 0, 'drawrooms_'),)
+    assert sha256(segments[1]['data']).hexdigest() == (
+        'e6c3c9864f7212983b8c019eaed1eefe13130b09a6b26f076c43a81f54d8477b'
+    )
+    refs = []
+    for f in records:
+        assert f.segment == 1 and f.width == 4 and f.location == 9 and f.frame == (1, 2)
+        assert f.target[0] == 2 and f.displacement == 0
+        refs.append((f.offset, names[f.target[1]], f.relative))
+    assert len(refs) == 121 and sum(row[2] for row in refs) == 9
+    assert (0x2ab, '_engine_signature_failure', False) in refs
+    assert (0x324, 'drawrooms_return_', True) in refs
+    assert (0x332, 'drawrooms_return_', True) in refs
+    text = ''.join(f'{site}:{name}:{int(relative)}\n' for site, name, relative in sorted(refs))
+    assert sha256(text.encode('ascii')).hexdigest() == (
+        'eca5b6c4d37022e3c1a912a63b69f235c783887254e04ae0f17917eae5ca76a7'
+    )
+
+
+def whole_case(memory, count, covered):
+    """Enter at the real prologue, run the loop and return through the shared tail."""
+    cpu = engine(memory)
+    start = cpu.reg_read(UC_X86_REG_ESP)
+    stop = 0x50000
+    saved = (UC_X86_REG_ESI, UC_X86_REG_EDI, UC_X86_REG_EBP)
+    previous = (0x23578, 0x39abcd, 0x134567)
+    for reg, val in zip(saved, previous, strict=True):
+        cpu.reg_write(reg, val)
+    for reg, val in ((UC_X86_REG_EAX, 217), (UC_X86_REG_EDX, 331),
+                     (UC_X86_REG_EBX, 719), (UC_X86_REG_ECX, 518)):
+        cpu.reg_write(reg, val)
+    cpu.mem_write(start, pack('<Iii', stop, 112, 19))
+    for off in (0x14004, 0x14014, 0x140b1, 0x286b9c, 0x286b94):
+        write(cpu, off, 0)
+    write(cpu, 0x140b5, 4)
+    write(cpu, 0x289154, 22, 2)
+    write(cpu, 0x2891d8, 0, 1)
+    calls = []
+
+    def service(emu, addr, _size, _user):
+        calls.append(addr)
+        if addr == UPDATE:
+            assert read(emu, 0x28914a, 2) == 19
+            assert read(emu, 0x286ad8) == 719 and read(emu, AVAILABLE, 2) == 4
+            write(emu, 0x28914a, 21, 2)
+        elif addr == SCAN:
+            assert emu.reg_read(UC_X86_REG_EAX) == 21
+            write(emu, BUNCHES, count, 2)
+            if covered:
+                write(emu, AVAILABLE, 0, 2)
+        else:
+            assert addr == DRAW and emu.reg_read(UC_X86_REG_EAX) == 0
+        return_to_caller(emu)
+
+    for addr in (UPDATE, SCAN, DRAW):
+        cpu.hook_add(UC_HOOK_CODE, service, begin=addr, end=addr)
+    cpu.emu_start(0x44796, stop, count=1000)
+    assert cpu.reg_read(UC_X86_REG_EIP) == stop
+    assert cpu.reg_read(UC_X86_REG_ESP) == start + 12
+    assert tuple(cpu.reg_read(r) for r in saved) == previous
+    assert calls == [UPDATE, SCAN] + ([DRAW] if count and not covered else [])
+    assert read(cpu, BUNCHES, 2) == (count if covered else 0)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--exe", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--object", type=Path)
     args = parser.parse_args()
+    if args.object is not None:
+        check_object(args.object.read_bytes())
     raw = image(args.exe.read_bytes())
+    complete = ((0, False), (1, True), (1, False))
+    for case in complete:
+        whole_case(raw, *case)
     clips = ((0, 5, 65), (1, 3, 33))
     bunches = ((2, 24, 0, ((1, 0, 1),), 0),
                (3, 30, 1, ((1, 0, -1), (2, 0, 0), (1, 2, 0)), 1),
@@ -146,7 +222,7 @@ def main():
         except (AssertionError, UcError):
             continue
         raise AssertionError(f"Fixture accepted mutation at {address:#x}")
-    result = json.dumps(dict(status="PASS", cases=len(clips) + len(bunches), mutations=len(mutations)))
+    result = json.dumps(dict(status="PASS", cases=len(complete) + len(clips) + len(bunches), mutations=len(mutations)))
     args.output.write_text(result + "\n", encoding="utf-8")
     print(result)
 
