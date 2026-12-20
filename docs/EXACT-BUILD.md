@@ -105,6 +105,14 @@ start and end on instruction boundaries. The fixture checks the 25 LE
 fields and the target of the one relocated direct call in these placements.
 The historical build replaces all 444 bundled placements in this range.
 
+The [overhead lines and sprites](../src/fate/draw_map_overlays.c) compile
+to one 4,638-byte function with 108 data references and nine relative
+calls. The [fixture](../tools/check_map_overlays.py) checks all 1,210
+instructions in 83 scenarios. It calculates line endpoints, colors and
+icon arguments independently of the machine code and checks their order
+at the original and relocated addresses. The three unsupported rate
+masks in the test follow a sprite that has already set the ratio.
+
 Both builds use the same LE packer and must match byte for byte. The second executable,
 objects and `report.json` live in `work/restoration-build/wat100a/`.
 Add `--reference <original.exe>` to compare directly to the pinned original.

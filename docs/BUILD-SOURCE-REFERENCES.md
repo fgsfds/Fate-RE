@@ -162,7 +162,7 @@ commit `e75bb067c0d3eba8f716b7781a5c5b6ec93cc2d4`:
 | Member | SHA-256 | Local consumers |
 | --- | --- | --- |
 | `MULTI.C` | `1dae938eb772e05e424c0185ef6ea83745ea62ba8bb7528846f3a82a77bf467f` | `src/network/netsend.c`, `sendpacket.c`, `getpkt.c`, `netctrl.c`, `serialin.c` |
-| `GAME.C` | `054f06aa497958293fe2224064d25ab752d21fc313c1dd3755ec53999ba3b67d` | `src/fate/receive_packets.c`, `receive_checksums.c`, `receive_parity.c`, `faketimerhandler.c` |
+| `GAME.C` | `054f06aa497958293fe2224064d25ab752d21fc313c1dd3755ec53999ba3b67d` | `src/fate/receive_packets.c`, `receive_checksums.c`, `receive_parity.c`, `faketimerhandler.c`, `draw_map_overlays.c` |
 
 Preserve ordinary-char alias reloads and unsigned wrapping before signed shifts.
 History peer -1 uses proven target DS overlays, not separate portable arrays.
@@ -186,3 +186,13 @@ both bytes at the current index and its successor before advancing by two.
 Separate post-increments change instruction order. The client updates the
 previous movement fields as it writes them and compares each half of the
 button word independently. The timer fixture checks both images.
+
+The [overhead overlay](../src/fate/draw_map_overlays.c) follows
+`drawoverheadmap` at line 5641 in the same `GAME.C`. The packed records and
+`mulscale16` and `dmulscale16` contracts follow the Build headers. The
+visible player index in the color test shares a temporary with the
+interpolation rate and later sprite calculations. The orientation tests
+reload the player index. The rate switch expects a negative sentinel or
+one of 0, 1, 3, 7 and 15. It has no default assignment. The earlier
+position record is three longs wide. All 108 data operands and nine
+relative calls use named external symbols.

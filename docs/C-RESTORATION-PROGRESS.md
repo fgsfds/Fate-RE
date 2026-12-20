@@ -857,6 +857,14 @@ and 36 inline bytes). Four passes over the same source supply the remaining
 inline bytes. Earlier C versions of helper code account for the 272 extra
 compiler bytes compared with the single historical object.
 
+### Overhead lines and sprites
+
+The [complete historical function](../src/fate/draw_map_overlays.c)
+replaces 216 bundled C placements and 74 standalone ranges. The existing
+C supplies 3,987 compiler bytes. Of the remaining 651 bytes, 171 come
+from compiler instructions and 480 from 41 original fixed-point helpers.
+The complete function has 4,158 compiler bytes.
+
 ### Earlier component snapshot
 
 The following table records an earlier [component inventory](BINARY-DEPENDENCIES.md#component-inventory).

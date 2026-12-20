@@ -93,6 +93,18 @@ class HistoricalModules(unittest.TestCase):
         watch = next(f.objects for f in fixtures() if f.script == module.fixture)
         self.assertEqual(watch, {Path(n).stem for n in module.replaces if n.endswith('.obj')})
 
+    def test_overhead_map_replaces_only_its_own_spans(self):
+        from restoration_registry import fixtures
+        module = alt.draw_map_overlays()
+        self.assertEqual((module.raw, module.instructions, module.prefix), (0x57d9b, 4638, 0))
+        self.assertEqual(module.end, 0x58fb9)
+        self.assertIn('wat100a/ovmark.obj', alt.artifacts())
+        self.assertEqual(len(module.data), len(set(module.data)))
+        self.assertIn('draw_map_overlays.bin', module.replaces)
+        self.assertTrue({'ovbas.obj', 'ovfacing.obj', 'ovwalls.obj', 'ovtrav.obj'} <= set(module.replaces))
+        watch = next(f.objects for f in fixtures() if f.script == module.fixture)
+        self.assertEqual(watch, {Path(n).stem for n in module.replaces if n.endswith('.obj')})
+
     def test_historical_inline_measurement_is_required_and_partitioned(self):
         page = alt.page_presentation()
         start = page.raw

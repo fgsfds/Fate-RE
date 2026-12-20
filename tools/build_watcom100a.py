@@ -160,6 +160,18 @@ def drawmapview():
                   'check_drawmapview', calls, marker_name='mapmark')
 
 
+def draw_map_overlays():
+    data = (
+        '_sintable', '_yxaspect', '_sector', '_wall', '_show_2d_walls', '_viewed_player',
+        '_player_mode', '_xdim', '_ydim', '_numsectors', '_player_sprite', '_headspritesect',
+        '_show_2d_sprites', '_sprite', '_map_sprite_type_by_status', '_processed_frame_count',
+        '_smoothratio', '_sprite_old_positions', '_gotsector', '_windowy2', '_windowx2',
+        '_windowy1', '_windowx1', '_picanm', '_tilesizx', '_tilesizy', '_nextspritesect',
+    )
+    return Module(Unit('fate/draw_map_overlays', 'ov100'), 'draw_map_overlays_', 4638, 0, data,
+                  'check_map_overlays', ('drawline256_', 'rotatesprite_'), marker_name='ovmark')
+
+
 MODULES = (
     Module(Unit('fate/sector_panning', 'pan100'), 'update_sector_panning_', 262, 48,
            ('_sector', '_pan_sectors', '_pan_sector_count', '_actor_clock'), 'check_sector_panning'),
@@ -169,6 +181,7 @@ MODULES = (
     page_presentation(),
     hitscan(),
     drawmapview(),
+    draw_map_overlays(),
 )
 
 
