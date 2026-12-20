@@ -210,6 +210,14 @@ limits, hit indices and stack. The reference executes the shared return.
 The generated object must reach that return with the correct saved
 registers and caller address from either placement.
 
+The twentieth 10.0a module compiles [collision lines](../src/engine/clip_lines.c).
+All 106 data references and 19 calls match the engine object. Its one extra
+symbolic transfer is the jump to the shared return in `clipmove`. The
+[fixture](../tools/check_clip_lines.py) exercises all 1,105 instructions
+in 218 cases at the linked address and a second address. It checks the
+sector queue, portal height tests, line endpoints and tags, and the stack
+at the shared return. The reference executes the return as well.
+
 The [polygon clipper](../src/engine/clip_automap_polygon.c) keeps the
 earlier C sections. The normal C return generates the 88-byte frame release.
 The second compile with `CLIP_SHARED_RETURN` contributes just the external

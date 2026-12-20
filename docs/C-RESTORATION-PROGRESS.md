@@ -1048,6 +1048,23 @@ visibility values whose high words differ and signed counter wraparound.
 The result still uses multiple compiler passes and placement. No inline
 assembly or extracted game object contributes to the function.
 
+### Collision lines for movement
+
+The historical build now compiles all 3,941 bytes of
+[getcliplines](../src/engine/clip_lines.c) in one pass. The bundled
+build retains its 413 placements, including the shared sprite code.
+
+| Build | Compiler instructions | Inline assembly | Standalone assembly |
+| --- | ---: | ---: | ---: |
+| Watcom 10.5 | 3,430 | 0 | 511 |
+| Watcom 10.0a | 3,786 | 155 | 0 |
+
+The historical build gains 356 compiler instruction bytes. Its 16 inline
+expansions comprise 47 bytes for the integer square root, 102 for fixed-point
+multiplication and six for stack release. The bundled compiler generates
+20 of the square-root bytes from C. These remain credited to the bundled
+build. No library object contributes to either version of this routine.
+
 ### Earlier component snapshot
 
 The following table records an earlier [component inventory](BINARY-DEPENDENCIES.md#component-inventory).

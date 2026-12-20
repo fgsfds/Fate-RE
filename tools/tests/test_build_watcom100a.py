@@ -81,6 +81,21 @@ class HistoricalModules(unittest.TestCase):
         self.assertIn('ntagsprt', watch)
         self.assertIn(module.raw, module.prior)
 
+    def test_clip_lines_include_shared_sprite_spans_and_exit(self):
+        import verify_historical_cliplines as historical
+        module = alt.clip_lines()
+        self.assertEqual((module.raw, module.instructions, module.prefix),
+                         (historical.RAW, historical.SIZE, 0))
+        self.assertEqual(set(module.data), set(historical.DATA))
+        self.assertEqual(set(module.calls), set(historical.CALLS) | {'clipmove_return_'})
+        self.assertEqual(set(module.replaces), {
+            'getcliplines.bin', 'gclentry.obj', 'gclface.obj', 'gclflent.obj', 'gclport.obj',
+            'gclqedge.obj', 'gclquad.obj', 'gclsprit.obj', 'gclwline.obj', 'gclwslin.obj',
+            'gclwsprt.obj', 'zrangefs.obj'})
+        self.assertEqual(len(module.prior), 413)
+        self.assertIn('wat100a/linemark.obj', alt.artifacts())
+        self.assertIn(module, alt.MODULES)
+
     def test_vertical_range_owns_the_entire_query_and_its_shared_exit(self):
         import verify_historical_zrange as historical
         from verify_c_leaf import FUNCTION_ADDRESSES

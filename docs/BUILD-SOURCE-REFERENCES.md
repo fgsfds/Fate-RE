@@ -154,6 +154,16 @@ the two word loads and their separate sign extensions. The
 a jump to `clipmove`'s register restores. A separate compilation needs
 an external jump and an explicit 136-byte stack release to share it.
 
+The [collision line builder](../src/engine/clip_lines.c) corresponds
+to the first part of [clipmove](https://github.com/gamesrc-ver-recreation/build/blob/88ffca1bdb8d93c731f6d02e62ae5119393bc73b/ENGINE.C#L7293).
+The [historical object](../tools/verify_historical_cliplines.py) receives
+coordinates and a goal by value. It resets the line count before checking
+the starting sector. It scans walls to build the sector queue, then visits
+sprites in those sectors. Even a blocked wall receives the floor query
+outside the editor. Only an open portal receives the ceiling query.
+The external jump after releasing 128 bytes of stack reproduces the
+intra-object transfer to the end of `clipmove`.
+
 The [linked polygon clipper](../src/engine/clip_automap_polygon.c) follows
 Vanilla Duke `ENGINE.C` line 7415 and
 [the Build version history](https://github.com/gamesrc-ver-recreation/build/blob/88ffca1bdb8d93c731f6d02e62ae5119393bc73b/ENGINE.C#L10032).

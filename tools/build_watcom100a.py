@@ -180,6 +180,16 @@ def hitscan():
                   'check_hitscan', calls, marker_name='hitmark')
 
 
+def clip_lines():
+    data = ('_clipnum', '_sqrtable', '_clipsectnum', '_clipsectorlist', '_sector', '_wall',
+            '_editstatus', '_headspritesect', '_sprite', '_tilesizy', '_picanm', '_sintable',
+            '_tilesizx', '_rxi', '_ryi', '_nextspritesect')
+    calls = ('rintersect_', 'getflorzofslope_', 'getceilzofslope_', 'addclipline_',
+             'clipinsideboxline_', 'clipmove_return_')
+    return Module(Unit('engine/clip_lines', 'lines100'), 'getcliplines_', 3941, 0, data,
+                  'check_clip_lines', calls, marker_name='linemark')
+
+
 def vertical_range():
     data = ('_clipsectorlist', '_clipsectnum', '_sector', '_wall', '_editstatus',
             '_headspritesect', '_sprite', '_tilesizy', '_picanm', '_sintable',
@@ -353,6 +363,7 @@ MODULES = (
     sector_scan(),
     wall_bunch(),
     vertical_range(),
+    clip_lines(),
 )
 
 
