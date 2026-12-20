@@ -440,6 +440,39 @@ The control probe above also rebuilds `owallmost.c`, `wallmost.c`,
 
 ## Whole-unit controls
 
+### Masked portal drawing
+
+[drawmaskwall](../src/engine/drawmaskwall.c) follows lines 4973–5067
+of the [pinned engine source](#build-map-writer) with the tile bound
+from the branch before April 27, 1996. Widen the signed search state to
+`long` before comparing it to `1L`. Without this promotion Watcom 10.5
+changes the comparison and register choices earlier in the clipping loop.
+The promoted expression works with both 10.5 and 10.0a.
+
+The October 1995 `ENGINE.OBJ` public at `_TEXT+0x9989` spans 1,335 bytes
+(SHA-256 `dd233b886f249d11c17ba94eca33acf12c3930c521bee29d8c5a9c169a0da73d`).
+Both compilers match the first 1,331 unbound bytes and all 117 operands
+after identifying `thesector` with `scan_sector` and `searchx` with
+`picking_x`. The separate object uses a final external displacement
+to the six-register return in `transmaskvline`, shared with `drawalls`.
+The 106 LE sites and all 12 relative transfers match after binding.
+
+The [geometry](../src/engine/bgeom.h), [visibility product](../src/engine/scale4.h)
+and [byte fill](../src/engine/viewfill.h) are shared with other engine
+sources. The product and fill occupy six and 61 bytes. The other three
+inline bytes release five locals before the shared return. A plain C
+return in a separate unit generates two extra bytes. Earlier masked-wall
+C fragments remain as comparison material. Only the eight count spans
+in [masked_wall_tail.c](../src/engine/masked_wall_tail.c) still supply
+sprite drawing.
+
+[64 complete scenes](../tools/check_drawmaskwall.py) execute 345 of 349
+instructions at the original address and again at a new address with a
+separately moved return. The tests check portal clipping, overlapping
+walls, animation, picking, raster calls and the caller's register frame.
+A further 64 byte-fill cases per placement exercise all four remaining
+instructions for odd addresses and counts.
+
 ### Portal visibility and point rotation
 
 The pinned October 1995 `ENGINE.OBJ` contains these complete publics.

@@ -1325,71 +1325,6 @@ SCANSECTOR_POINTERS = {
     0x6c1: 0x258560, 0x6c8: 0x309132, 0x6d7: 0x309130, 0x6ee: 0x257560,
     0x6fa: 0x258560, 0x715: 0x259560, 0x724: 0x309132, 0x72d: 0x309138,
 }
-DRAWMASKWALL_PARTS = (
-    ('drawmaskwall_', 0x4d193, 6),
-    ('drawmaskwall_portal_upper_wallmost', 0x4d20b, 8),
-    ('drawmaskwall_animation', 0x4d312, 2),
-    ('drawmaskwall_visibility_exit', 0x4d34a, 2),
-    ('drawmaskwall_visibility_product', 0x4d359, 6),
-    ('drawmaskwall_scale_ceiling_entry', 0x4d3d9, 2),
-    ('drawmaskwall_scale_floor_entry', 0x4d3ee, 2),
-    ('drawmaskwall_occlusion', 0x4d451, 5),
-    ('drawmaskwall_occlusion_left_exit', 0x4d46e, 6),
-    ('drawmaskwall_occlusion_wallfront', 0x4d480, 6),
-    ('drawmaskwall_occlusion_wallfront_exit', 0x4d491, 6),
-    ('drawmaskwall_occlusion_intersection_select', 0x4d4c1, 8),
-    ('drawmaskwall_occlusion_zero_dispatch', 0x4d4d8, 2),
-    ('drawmaskwall_occlusion_upper_dispatch', 0x4d4e6, 6),
-    ('drawmaskwall_occlusion_lower_dispatch', 0x4d4ef, 11),
-    ('drawmaskwall_occlusion_zero_exit', 0x4d4fc, 6),
-    ('drawmaskwall_occlusion_empty_exit', 0x4d504, 6),
-    ('drawmaskwall_occlusion_left_coverage_exit', 0x4d515, 2),
-    ('drawmaskwall_occlusion_right_coverage_exit', 0x4d51d, 6),
-    ('drawmaskwall_occlusion_fill', 0x4d53a, 2),
-    ('drawmaskwall_fill_odd_byte', 0x4d53f, 3),
-    ('drawmaskwall_fill_short_words', 0x4d544, 14),
-    ('drawmaskwall_fill_align_word', 0x4d553, 10),
-    ('drawmaskwall_fill_dwords', 0x4d565, 2),
-    ('drawmaskwall_fill_tail_word', 0x4d56a, 4),
-    ('drawmaskwall_fill_tail_byte', 0x4d571, 8),
-    ('drawmaskwall_occlusion_upper_merge_jump', 0x4d586, 2),
-    ('drawmaskwall_occlusion_lower_entry', 0x4d5ac, 2),
-    ('drawmaskwall_occlusion_lower_merge_jump', 0x4d5bb, 2),
-    ('drawmaskwall_occlusion_advance', 0x4d5f0, 6),
-    ('drawmaskwall_raster_select', 0x4d66b, 2),
-    ('drawmaskwall_raster_opaque_exit', 0x4d694, 2),
-    ('drawmaskwall_raster_translucent_check', 0x4d698, 2),
-    ('drawmaskwall_raster_return', 0x4d6c5, 5),
-)
-DRAWMASKWALL_POINTERS = {
-    0x010: 0x21b6e0, 0x018: 0x25bde0, 0x029: 0x242160, 0x030: 0x2fc3a0,
-    0x03e: 0x2b10a0, 0x059: 0x2fc3a0, 0x08d: 0x21aa60, 0x097: 0x223e60,
-    0x0ab: 0x245160, 0x0b7: 0x223e60, 0x0be: 0x21aa60, 0x0c7: 0x21aa60,
-    0x0d3: 0x243160, 0x0e3: 0x2263e0, 0x0f4: 0x21f360, 0x105: 0x245160,
-    0x111: 0x21f360, 0x118: 0x2263e0, 0x121: 0x2263e0, 0x129: 0x243160,
-    0x13d: 0x306a84, 0x147: 0x309144, 0x158: 0x309144, 0x162: 0x306abc,
-    0x16c: 0x306ac0, 0x173: 0x309144, 0x17a: 0x26d3a0, 0x185: 0x242160,
-    0x197: 0x309144, 0x1a0: 0x306a88, 0x1a5: 0x306a9c, 0x1aa: 0x306ab8,
-    0x1c2: 0x306ab8, 0x1cd: 0x306ab8, 0x1d7: 0x306adc, 0x1de: 0x309144,
-    0x1e6: 0x265fe0, 0x1f0: 0x309146, 0x1f8: 0x274020, 0x1ff: 0x309146,
-    0x206: 0x94031, 0x20f: 0x309146, 0x21b: 0x309146, 0x223: 0x309146,
-    0x22a: 0x309146, 0x23a: 0x306a84, 0x23f: 0x306ab4, 0x24c: 0x306ad8,
-    0x252: 0x306ab4, 0x262: 0x306ad8, 0x268: 0x306ab4, 0x275: 0x306a8c,
-    0x27a: 0x306ac0, 0x280: 0x306a8c, 0x28b: 0x306a8c, 0x291: 0x306a85,
-    0x29a: 0x306ab4, 0x2a0: 0x306a8c, 0x2aa: 0x306ab4, 0x2b0: 0x306a8c,
-    0x2b5: 0x940b1, 0x2c6: 0x255560, 0x2d1: 0x243160, 0x2d7: 0x245160,
-    0x2e3: 0x243160, 0x2e9: 0x245160, 0x306: 0x245160, 0x30c: 0x245160,
-    0x322: 0x243160, 0x328: 0x243160, 0x33c: 0x25b5e0, 0x37e: 0x245160,
-    0x386: 0x243160, 0x395: 0x2263e0, 0x3e9: 0x25a560, 0x3ef: 0x245160,
-    0x3fd: 0x228960, 0x407: 0x21aa60, 0x410: 0x21aa60, 0x41e: 0x25a560,
-    0x424: 0x245160, 0x432: 0x228960, 0x43c: 0x2263e0, 0x445: 0x2263e0,
-    0x466: 0x30912a, 0x470: 0x94187, 0x476: 0x245160, 0x47e: 0x243160,
-    0x488: 0x3063cc, 0x48f: 0x21aa60, 0x49a: 0x2263e0, 0x4a8: 0x309124,
-    0x4b0: 0x242160, 0x4bb: 0x309128, 0x4c7: 0x309122, 0x4cd: 0x30912a,
-    0x4d2: 0x306a84, 0x4db: 0x219150, 0x4e0: 0x2263e0, 0x4e5: 0x21aa60,
-    0x4ea: 0x2218e0, 0x4f1: 0x243160, 0x4f8: 0x245160, 0x509: 0x306a85,
-    0x51f: 0x243160, 0x526: 0x245160,
-}
 DRAWSPRITE_PARTS = (
     ('drawsprite_width_exit', 0x4d75c, 6),
     ('drawsprite_height_exit', 0x4d76a, 6),
@@ -2208,10 +2143,6 @@ ROUTINES = [
       for name, address, size in FILLPOLYGON_PARTS),
     *((name, 'engine/drawsprite.asm', 'drawsprite.bin', address, size, {})
       for name, address, size in DRAWSPRITE_PARTS),
-    *((name, 'engine/drawmaskwall.asm', 'drawmaskwall.bin', address, size,
-       {site + 0x4d193 - address: target for site, target in DRAWMASKWALL_POINTERS.items()
-        if address <= site + 0x4d193 < address + size})
-      for name, address, size in DRAWMASKWALL_PARTS),
     *((name, 'engine/draw_2d_map.asm', 'draw_2d_map.bin', address, size,
        {site + 0x55227 - address: target for site, target in DRAW_2D_MAP_POINTERS.items()
         if address <= site + 0x55227 < address + size})
@@ -3030,7 +2961,7 @@ GROUP_SLICES = {
                 'thline_': (0, 290), 'thlineskipmodify_': (80, 290)}
 
 # The renderers pack their NASM sections in part order.
-for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS, DRAWALLS_PARTS, GETZRANGE_PARTS, CLIPMOVE_PARTS, GETCLIPLINES_PARTS, NEARTAG_PARTS, FILLPOLYGON_PARTS, DRAW_2D_MAP_PARTS, SCANSECTOR_PARTS, GROUSCAN_PARTS):
+for _parts in (DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS, DRAWALLS_PARTS, GETZRANGE_PARTS, CLIPMOVE_PARTS, GETCLIPLINES_PARTS, NEARTAG_PARTS, FILLPOLYGON_PARTS, DRAW_2D_MAP_PARTS, SCANSECTOR_PARTS, GROUSCAN_PARTS):
     _group_size = sum(size for _, _, size in _parts)
     _group_offset = 0
     for _name, _, _size in _parts:
@@ -3205,9 +3136,6 @@ DATA_POINTER_SITES = {
                                       if address <= site + 0x5bfb7 < address + size)
                          for name, address, size in FILLPOLYGON_PARTS},
                       **{name: () for name, _, _ in DRAWSPRITE_PARTS},
-                      **{name: tuple(site + 0x4d193 - address for site in DRAWMASKWALL_POINTERS
-                                     if address <= site + 0x4d193 < address + size)
-                         for name, address, size in DRAWMASKWALL_PARTS},
                       **{name: tuple(site + 0x44bd6 - address for site in SCANSECTOR_POINTERS
                                       if address <= site + 0x44bd6 < address + size)
                          for name, address, size in SCANSECTOR_PARTS},

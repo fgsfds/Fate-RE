@@ -29,12 +29,7 @@ extern long setpalookupaddress(char *);
 extern long sethlinesizes(long, long, long);
 #pragma aux sethlinesizes parm [eax][ebx][ecx];
 
-extern long mulscale4(long, long);
-#pragma aux mulscale4 = \
-    "imul ebx" \
-    "shrd eax, edx, 4" \
-    parm nomemory [eax][ebx] \
-    modify exact [eax edx];
+#include "scale4.h"
 
 extern long mulscale10(long, long);
 #pragma aux mulscale10 = \

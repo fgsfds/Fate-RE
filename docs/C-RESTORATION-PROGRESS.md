@@ -3,6 +3,13 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+[Masked portal drawing](BUILD-SOURCE-REFERENCES.md#masked-portal-drawing)
+now uses one 1,335-byte C function in place of 100 C spans and 35
+assembly fragments. The compiler generates 1,265 bytes, a net gain of 94.
+Of the 70 inline bytes, 23 from the original fill helper and three
+from the frame release had separate C implementations. The sprite
+renderer still uses the eight C spans for fill counts.
+
 [Visibility and rotation](BUILD-SOURCE-REFERENCES.md#portal-visibility-and-point-rotation)
 gain 138 compiler bytes. The two engine functions now use 33 inline
 bytes in 628. Three release the visibility frame and the other 30
@@ -948,12 +955,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 365,501 | 88.149% |
+| Compiler-generated instructions | 365,595 | 88.172% |
 | Compiler tables and alignment | 2,722 | 0.656% |
-| Inline assembly in C objects | 17,859 | 4.307% |
-| Standalone assembly, tables and alignment | 28,557 | 6.887% |
+| Inline assembly in C objects | 17,929 | 4.324% |
+| Standalone assembly, tables and alignment | 28,393 | 6.848% |
 | Unattributed code | 0 | 0.000% |
-| **Known assembly including inline assembly** | 46,416 | 11.194% |
+| **Known assembly including inline assembly** | 46,322 | 11.172% |
 
 The audit accounts for every CODE byte, including tables and alignment.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.
