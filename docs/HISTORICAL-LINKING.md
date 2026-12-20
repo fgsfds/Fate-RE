@@ -201,6 +201,33 @@ It leaves the compiler for each Fate unit, complete runtime configuration,
 original object order and full link unresolved. In particular the client
 object flags include 0x40, absent from Fate, and the data base differs.
 
+## Startup actor arrays under ordinary WLINK
+
+[probe_startup.py](../experiments/probe_startup.py) compiles the production
+[initializer](../src/fate/initialize_board_actors.c) with the same pinned
+10.0a kit. [startup_host.c](../experiments/startup_host.c) supplies two
+test modules with typed arrays. Each reads only the other module's storage.
+Use matching-decomp 2.5.145 or newer for the peer companion check.
+
+```powershell
+python experiments/probe_startup.py C:\WATCOM100A $rekit --reference work/reference.exe
+```
+
+The first DOS/4G link orders the initializer, record arrays and scalar
+arrays. The second reverses them. The initializer moves from 0x10010 to
+0x10079. WLINK moves 1,658 operands by +5,012 and 921 by -27,056. All
+2,579 retain their external symbol, addend and position within the unit.
+The 13 public arrays occupy 32,064 bytes of virtual BSS. Both maps agree
+with the addresses inferred independently from the consuming objects.
+No test executables are run.
+
+Only after both checks does the optional comparison locate the same
+32,303-byte function at 0x1e91a in Fate. All 21,987 literal bytes and the
+2,579 reference sites agree. The array bases have 11 distinct differences
+from the first test link. Reproducing the complete game layout still needs
+the surrounding declarations, module boundaries and link order. These
+test providers supply no bytes to the exact build.
+
 ## Direct object linking
 
 The [Build object experiment](BINARY-DEPENDENCIES.md#direct-use-of-build-objects)
