@@ -228,6 +228,9 @@ def select_units(units, names):
 
 def run_compiler_batch(build, units, dosbox):
     """Run already-staged, pinned compiler inputs in one bounded hidden DOSBox."""
+    # The child starts inside the stage. Relative paths in -conf or MOUNT
+    # would resolve twice and can leave a hidden DOS prompt waiting.
+    build, dosbox = Path(build).resolve(), Path(dosbox).resolve()
     (build / 'compile.bat').write_text(batch_commands(units), encoding='ascii', newline='')
     config = build / 'engine.conf'
     config.write_text(

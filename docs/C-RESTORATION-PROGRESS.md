@@ -942,6 +942,24 @@ in 113 placements. This retires all 638 standalone assembly bytes and their
 ten manually recorded DATA pointers. The inline instructions are the
 multiply/divide pairs and parts of Build's absolute value helpers.
 
+### Sector scans and wall bunches
+
+Watcom 10.0a now compiles the [sector scan](../src/engine/sector_scan.c)
+and [wall renderer](../src/engine/wall_bunch.c) as two complete functions.
+The bundled compiler still uses its 22 earlier C units and the remaining
+branches and helpers in the two assembly files.
+
+| Function | CODE bytes | Bundled C | 10.0a C | 10.0a inline | Net C gain |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| scansector | 1,853 | 1,525 | 1,745 | 108 | 220 |
+| drawalls | 7,950 | 7,192 | 7,841 | 109 | 649 |
+
+This removes 1,086 standalone assembly bytes from the historical link.
+Of the 217 bytes now attributed to inline helpers, three were C in the
+bundled scan. The `test cl,1` at raw offset `0x6a2dd` belongs to Build's
+complete copy helper in this version. The earlier
+[copy setup](../src/engine/scansector_entry.c) remains in the default build.
+
 ### Earlier component snapshot
 
 The following table records an earlier [component inventory](BINARY-DEPENDENCIES.md#component-inventory).

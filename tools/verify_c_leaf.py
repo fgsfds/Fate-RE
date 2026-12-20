@@ -33746,6 +33746,8 @@ LEAF_CONTEXT_RECORD_SHA256.update(_overlay.RECORDS)
 # Face, wall and floor sprite renderer. Retain the established descriptive
 # names for the left/right depth arrays and the horizontal pick coordinate.
 FUNCTION_ADDRESSES['finish_drawsprite_'] = FUNCTION_ADDRESSES['finish_page_']
+# Both sector scanner exits share the local frame release in drawrooms.
+FUNCTION_ADDRESSES['finish_scansector_'] = 0x44764
 DATA_OFFSETS.update({
     '_automapping': 0x2891d8, '_globalang': 0x289148, '_globalshiftval': 0x289146,
     '_globalvisibility': 0x286a9c, '_halfxdimen': 0x286b08, '_rxi': 0x1990b0,

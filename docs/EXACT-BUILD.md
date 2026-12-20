@@ -182,6 +182,24 @@ return in each image. Each pass allocates and releases 200 stack bytes.
 The remaining [38 NASM branches](../src/engine/drawsprite.asm) have no
 LE fields. The sector access now comes from C with its DATA fixup.
 
+Two further 10.0a modules cover [sector scanning](../src/engine/sector_scan.c)
+and [wall rendering](../src/engine/wall_bunch.c). They replace 164 and
+746 existing placements respectively. The scanner's 112 absolute DATA
+references and two relative exits come from its own object. Both exits
+reach the 56-byte frame release in `drawrooms`. The renderer has 622 DATA
+references, 33 calls and one jump to the register restore in the page routine.
+It releases its own 92-byte frame first.
+
+[Sector tests](../tools/check_sector_scan.py) exercise sprite filtering,
+portal traversal and wall projection in 26 scenes. [Wall tests](../tools/check_wall_bunch.py)
+exercise 58 scenes with controlled plane and raster callbacks. Both compare
+the sequence of DATA writes against the reference and check the stack and
+saved registers on exit. The object checks repeat at a second load address.
+Ordinary calls reach 484 of 486 scanner instructions and 1,951 of 1,965
+renderer instructions. Short buffer tests cover skipped byte and word
+copies. Two isolated sky paths check the negations guarded by a flip bit
+that ordinary sky setup clears.
+
 The [polygon clipper](../src/engine/clip_automap_polygon.c) keeps the
 earlier C sections. The normal C return generates the 88-byte frame release.
 The second compile with `CLIP_SHARED_RETURN` contributes just the external

@@ -89,6 +89,19 @@ the original flat memory layout. The test seeds and checks this boundary.
 The new object matches all 5,380 unbound bytes at `_TEXT+0x16522` and
 all 301 symbolic operands in the historical comparison object.
 
+The [sector scanner](../src/engine/sector_scan.c) and
+[wall bunch renderer](../src/engine/wall_bunch.c) follow the earlier
+[scan loop](https://github.com/gamesrc-ver-recreation/build/blob/88ffca1bdb8d93c731f6d02e62ae5119393bc73b/ENGINE.C#L767)
+and [wall loop](https://github.com/gamesrc-ver-recreation/build/blob/88ffca1bdb8d93c731f6d02e62ae5119393bc73b/ENGINE.C#L976).
+The matching forms predate the viewing range scale and the separate
+parallax routine. The two wall sky loops read the global scales directly.
+Watcom drops the earlier scalar assignments but still uses them during
+register allocation. The sine argument to `mulscale14` is a signed short.
+Preserving the order of the local flags and their ceiling and floor tests
+reproduces the register choices in the historical engine object.
+The scanner names the two projected depth arrays by screen side. This
+keeps their proven addresses independent of older units' yb1 and yb2 names.
+
 The [linked polygon clipper](../src/engine/clip_automap_polygon.c) follows
 Vanilla Duke `ENGINE.C` line 7415 and
 [the Build version history](https://github.com/gamesrc-ver-recreation/build/blob/88ffca1bdb8d93c731f6d02e62ae5119393bc73b/ENGINE.C#L10032).

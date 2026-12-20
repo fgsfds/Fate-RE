@@ -17,6 +17,25 @@ import restore
 import watcom_sweep as sweep
 
 
+class CompilerStage(unittest.TestCase):
+    def test_relative_paths_survive_changing_the_guest_working_directory(self):
+        import restoration_build as rb
+
+        def launch(command, **kwargs):
+            stage = Path(tmp).resolve()
+            config = stage / 'engine.conf'
+            self.assertEqual(command, [stage / 'dosbox.exe', '-conf', config, '-noconsole'])
+            self.assertEqual(kwargs['cwd'], stage)
+            self.assertEqual(kwargs['env']['SDL_VIDEODRIVER'], 'dummy')
+            self.assertIn(f'mount c "{stage}"', config.read_text(encoding='ascii'))
+            (stage / 'matrix.txt').write_text('PASS', encoding='ascii')
+            return SimpleNamespace(returncode=0)
+
+        with TemporaryDirectory(dir='.') as tmp, patch.object(rb.subprocess, 'run', launch):
+            relative = Path(tmp).resolve().relative_to(Path.cwd().resolve())
+            rb.run_compiler_batch(relative, [Unit('engine/wall_bunch', 'wall100')], relative / 'dosbox.exe')
+
+
 class Batches(unittest.TestCase):
     def setUp(self):
         stack = ExitStack()

@@ -259,6 +259,44 @@ def world_sprite():
                   'check_world_sprite', calls, marker_name='sprmark')
 
 
+def sector_scan():
+    data = (
+        '_automapping', '_bunchfirst', '_bunchlast', '_cosglobalang', '_globalposx', '_globalposy',
+        '_gotsector', '_halfxdimen', '_headspritesect', '_nextspritesect', '_p2', '_pow2char',
+        '_room_bunch_count', '_room_scan_count', '_rx1', '_rx2', '_ry1', '_ry2', '_scan_left_depth',
+        '_scan_right_depth', '_scan_sector', '_scan_sector_depth', '_scan_sector_stack', '_sector',
+        '_show2dsector', '_showinvisibility', '_singlobalang', '_sprite', '_spritesortcnt', '_thewall',
+        '_tsprite', '_wall', '_xb1', '_xb2', '_xdimen',
+    )
+    calls = (
+        'finish_scansector_',
+    )
+    return Module(Unit('engine/sector_scan', 'scan100'), 'scansector_', 1853, 0, data,
+                  'check_sector_scan', calls, marker_name='scanmark')
+
+
+def wall_bunch():
+    data = (
+        '_bunchfirst', '_bunchlast', '_column_angles', '_dplc', '_dwall', '_globalang', '_globalhoriz',
+        '_globalorientation', '_globalpal', '_globalpicnum', '_globalposz', '_globalshade',
+        '_globalshiftval', '_globalvisibility', '_globalxpanning', '_globalypanning', '_globalyscale',
+        '_globalzd', '_globvis', '_gotsector', '_halfxdimen', '_lwall', '_maskwall', '_maskwallcnt',
+        '_p2', '_parallax_visibility', '_parallaxtype', '_parallaxyoffs', '_parallaxyscale', '_picanm',
+        '_picking_x', '_picsiz', '_pow2char', '_pow2long', '_pskybits_fate', '_pskyoff',
+        '_room_columns_left', '_room_lower_clip', '_room_mask_count', '_room_upper_clip',
+        '_scan_sector', '_searchit', '_searchsector', '_searchstat', '_searchwall', '_searchy',
+        '_sector', '_sintable', '_sky_angle_scale', '_sky_columns', '_sky_values', '_smost',
+        '_smoststart', '_smostwall', '_smostwallcnt', '_smostwalltype', '_swall', '_thewall',
+        '_tilesizy', '_uplc', '_uwall', '_wall', '_xb1', '_xb2', '_xdimscale', '_ydimen',
+    )
+    calls = (
+        'animateoffs_', 'ceilscan_', 'finish_page_', 'florscan_', 'grouscan_', 'prepwall_',
+        'scansector_', 'wallmost_', 'wallscan_',
+    )
+    return Module(Unit('engine/wall_bunch', 'wall100'), 'drawalls_', 7950, 0, data,
+                  'check_wall_bunch', calls, marker_name='wallmark')
+
+
 def gameplay_frame():
     data = (
         '_smoothratio', '_posx', '_posy', '_posz', '_horiz', '_zoom', '_oposx', '_oposy',
@@ -303,6 +341,8 @@ MODULES = (
     rotated_sprite(),
     gameplay_frame(),
     world_sprite(),
+    sector_scan(),
+    wall_bunch(),
 )
 
 

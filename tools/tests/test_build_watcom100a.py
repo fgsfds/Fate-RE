@@ -128,6 +128,27 @@ class HistoricalModules(unittest.TestCase):
                 replace(module, following=((555, module.symbol),)).bind(b'object')
             bind.assert_called_once()
 
+    def test_scan_and_wall_bunch_cover_exactly_the_prior_units(self):
+        from restoration_registry import fixtures
+        from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES
+        for module, start, end, refs, calls, count in (
+                (alt.sector_scan(), 0x6a1d6, 0x6a913, 35, 1, 164),
+                (alt.wall_bunch(), 0x6ac10, 0x6cb1e, 66, 9, 746)):
+            with self.subTest(module=module.name):
+                self.assertEqual((module.raw, module.end), (start, end))
+                self.assertEqual(module.regions, ((0, end - start, module.symbol),))
+                self.assertEqual(len(module.prior), count)
+                self.assertEqual(len(set(module.data)), refs)
+                self.assertEqual(len(set(module.calls)), calls)
+                self.assertLessEqual(set(module.data), DATA_OFFSETS.keys())
+                self.assertLessEqual(set(module.calls), FUNCTION_ADDRESSES.keys())
+                self.assertIn(f'wat100a/{module.marker_name}.obj', alt.artifacts())
+                self.assertIn(module.symbol[:-1] + '.bin', module.replaces)
+                watch = next(f.objects for f in fixtures() if f.script == module.fixture)
+                self.assertEqual(watch, {Path(n).stem for n in module.replaces if n.endswith('.obj')})
+        self.assertEqual(FUNCTION_ADDRESSES['finish_scansector_'], 0x44764)
+        self.assertEqual(FUNCTION_ADDRESSES['finish_page_'], 0x4abbe)
+
     def test_world_sprite_covers_all_three_projections_and_the_shared_return(self):
         from restoration_registry import fixtures
         from verify_c_leaf import FUNCTION_ADDRESSES

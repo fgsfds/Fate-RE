@@ -220,6 +220,8 @@ check_input_actions --exe {exe} --build {build} --asm {asm} --output {build}/inp
 check_input_fifo --exe {exe} --build {build} --asm {asm} --output {build}/input-fifo.json | inpsel inpcurs inpacts inpfifo inpclamp
 check_input_clamps --exe {exe} --build {build} --asm {asm} --output {build}/input-clamps.json | inpsel inpcurs inpacts inpfifo inpclamp
 check_masked_wall_material --exe {exe} --output {build}/masked-wall-material-behavior.json | mwmat mwdepth mwpick mwupper mwlower mwover mwends mwclip mwportal mwdraw mwvert mwserve mwboot mwtail
+check_sector_scan {exe} | scnbunch scnclip scnentry scnporta
+check_wall_bunch {exe} | bunchang bunchdep bunchend bunchent bunchgap bunchlow bunchlpr bunchone bunchpar bunchpro bunchprt bunchsel bunchsol bunchtal bunchtx bunchupr bunchwal bunchxyz
 check_world_sprite {exe} {build} | sprbody sprproj sprclip mwtail spapply spclip spdsp spentry spface spfangle spfaxis spfbasis spfclip spfedge spfhclip spfinal spflower spfmat spfoccl spfproj spfquad spfrght spfull spfwind spoccl sppick sprstate sptex spvfinal spwband spwbasis spwcols spwcross spwindow spwint spwleft spwoccl spwpick spwright spwrows spwvert spwwind spyscale
 check_drawsprite_entry --exe {exe} --output {build}/drawsprite-entry-behavior.json | spentry spfull spfinal spvfinal
 check_drawsprite_clipping --exe {exe} --output {build}/drawsprite-clipping-behavior.json | spclip spwindow sptex
