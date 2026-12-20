@@ -797,7 +797,6 @@ FUNCTION_ADDRESSES.update({
     'rotatesprite_': 0x57181,
     'animateoffs_': 0x50758,
     'draw_rotated_sprite_': 0x573ac,
-    'end_rotated_sprite_': 0x573a3,
     'next_rotated_sprite_': 0x57377,
     'advance_permanent_tail_': 0x5738a,
     'nextpage_': 0x4b496,

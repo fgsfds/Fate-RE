@@ -645,16 +645,16 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 352,448 | 85.001% |
+| Compiler-generated instructions | 352,659 | 85.052% |
 | Compiler tables and alignment | 2,661 | 0.642% |
-| Inline assembly in C objects | 20,925 | 5.047% |
+| Inline assembly in C objects | 20,714 | 4.996% |
 | Standalone assembly, tables and alignment | 38,053 | 9.177% |
 | Unattributed code | 552 | 0.133% |
-| **Known assembly including inline assembly** | 58,978 | 14.224% |
+| **Known assembly including inline assembly** | 58,767 | 14.173% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. If all unattributed bytes are assembly, the upper bound is
-14.357% of CODE.
+14.306% of CODE.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.
 
 Historical libraries supply the following subset of standalone
@@ -874,12 +874,14 @@ together. All 555 queue bytes come from C. The renderer supplies 7,318
 compiler bytes and 243 inline bytes in 22 helper expansions. This removes
 1,256 bytes from the historical assembly total.
 
-The bundled build still supplies 344 compiler bytes and 211 inline bytes
-for the queue, plus 6,273 compiler bytes and 1,288 standalone bytes for
-drawing. Of the 243 inline bytes in the historical object, 95 already
-have C equivalents in [the scan pass](../src/engine/rotated_sprite_scan.c).
-They come from division, interpolation and tile marking. The two builds
-account for those bytes separately. The earlier C remains in use.
+The bundled [queue](../src/engine/rotatesprite.c) also compiles entirely
+from C. The [marker audit](../tools/data/watcom-rotatesprite-inline-transfer.json)
+records the recovery of its last 211 inline bytes. The renderer still
+uses 6,273 compiler bytes and 1,288 standalone bytes. Of the 243 inline
+bytes in the historical object, 95 already have C equivalents in
+[the scan pass](../src/engine/rotated_sprite_scan.c). They come from
+division, interpolation and tile marking. The two builds account for
+those bytes separately. The earlier C remains in use.
 
 ### Earlier component snapshot
 

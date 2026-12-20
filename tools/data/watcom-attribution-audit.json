@@ -1,12 +1,12 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "build_inventory_sha256": "3e8c49604f8eec764bb7b444399638801919fcc98b5022737c08fe4a3d24dc99",
-  "report_sha256": "443ccad1b3112c013151a01b1d735781e16f7c371808ec5d869d85a2020f8dc1",
+  "build_inventory_sha256": "018e3f6778b2f0c26fd8886f581ad953798128e3b697c1895f7a8f2532961548",
+  "report_sha256": "f73787fb8ec7c4f45c821bcc33812b10937e7054e5d1d81095f950a417e4804a",
   "method": "Fresh Watcom 10.5 marker comparison with distinct-end retry, checked segment overrides and packed banked switch. Counts use verified placements only. Older transfer records document individual changes.",
   "code_bytes": 414639,
-  "compiler_instructions": 352448,
+  "compiler_instructions": 352659,
   "compiler_tables_and_alignment": 2661,
-  "inline_assembly": 20925,
+  "inline_assembly": 20714,
   "standalone_assembly": 38053,
   "unattributed": 552,
   "measured_routines": 15754,
@@ -288,6 +288,11 @@
       "source": "src/runtime/graphics_planar_device.c",
       "evidence": "tools/data/watcom-planar-up-inline-transfer.json",
       "sha256": "99f862f3e6bd3de86738c6ca38be57df617d83a8448d75bbf2aecbdcfa77444e"
+    },
+    {
+      "source": "src/engine/rotatesprite.c",
+      "evidence": "tools/data/watcom-rotatesprite-inline-transfer.json",
+      "sha256": "7e506694b6e9a9aaddc5bed7505bbc4f47828b9cf12eab45f3d844cead0e5f8a"
     }
   ],
   "standalone_transfers": [

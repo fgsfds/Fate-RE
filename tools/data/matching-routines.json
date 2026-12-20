@@ -119413,7 +119413,7 @@
     {
       "symbol": "rotatesprite_",
       "object": "rotspr.obj",
-      "object_sha256": "29e56c8ee165971204e09da410756df430d8eaccb3869fa1178a508823a62968",
+      "object_sha256": "4a332077fa89f779fab0062e67d27dad21c4f5e219266ba42c259ea1bb4ddf40",
       "sha256": "8f658af7cd4beba1c12ef67a7a67ece2f852304e81fab6eba4530aa6e1ead9fa",
       "raw_offset": "0x7c781",
       "loaded_address": "0x57181",

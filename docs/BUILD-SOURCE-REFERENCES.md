@@ -114,6 +114,13 @@ in the isolated object. Two references use `_video_backend` for
 The comparison object is only evidence. The build compiles the pair
 from source.
 
+The separate [10.5 queue](../src/engine/rotatesprite.c) keeps its
+original descriptive names. Cast the results of masking flags with
+128 and 64, and the page count with 127, to `unsigned`. The compiler
+then emits all 555 bytes, including the frame setup, argument pushes
+and return. No register constraints or inline instructions are needed.
+The two calls and 18 DATA references retain their original targets.
+
 The complete [hitscan](../src/engine/hitscan.c) follows the function
 starting at line 4520 in the pinned Vanilla Duke `ENGINE.C`. Its packed
 sector, wall and sprite declarations follow `BUILD.H`. This earlier

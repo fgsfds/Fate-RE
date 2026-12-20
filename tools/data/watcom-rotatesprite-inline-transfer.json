@@ -1,0 +1,74 @@
+{
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "source_sha256": "e1c86e11d5b1ae68f6a3327fd7e7b5f5b8d0df9b9de65dcc6fd0173c0cb3ab9b",
+  "before_source_sha256": "c7ed7f2b91e7be889afbde2a9d15a89f6ff47f3e47e61a19e85fcacf94bdb0b7",
+  "raw_offset": 509825,
+  "bytes": 555,
+  "previous_inline": 211,
+  "transferred_ranges": [
+    [
+      0,
+      57
+    ],
+    [
+      77,
+      169
+    ],
+    [
+      174,
+      191
+    ],
+    [
+      232,
+      235
+    ],
+    [
+      242,
+      246
+    ],
+    [
+      250,
+      254
+    ],
+    [
+      257,
+      261
+    ],
+    [
+      264,
+      268
+    ],
+    [
+      293,
+      297
+    ],
+    [
+      300,
+      304
+    ],
+    [
+      307,
+      311
+    ],
+    [
+      314,
+      318
+    ],
+    [
+      321,
+      325
+    ],
+    [
+      546,
+      552
+    ]
+  ],
+  "inline_bytes": 0,
+  "inline_offsets": [],
+  "compiler_bytes": 555,
+  "standalone_bytes": 0,
+  "compiler_public": "rotatesprite_",
+  "object_sha256": "4a332077fa89f779fab0062e67d27dad21c4f5e219266ba42c259ea1bb4ddf40",
+  "le_pointers": 18,
+  "relative_fixups": 2
+}
