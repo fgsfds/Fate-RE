@@ -645,16 +645,16 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 358,496 | 86.460% |
+| Compiler-generated instructions | 360,495 | 86.942% |
 | Compiler tables and alignment | 2,693 | 0.649% |
 | Inline assembly in C objects | 21,681 | 5.229% |
-| Standalone assembly, tables and alignment | 31,243 | 7.535% |
+| Standalone assembly, tables and alignment | 29,244 | 7.053% |
 | Unattributed code | 526 | 0.127% |
-| **Known assembly including inline assembly** | 52,924 | 12.764% |
+| **Known assembly including inline assembly** | 50,925 | 12.282% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. If all unattributed bytes are assembly, the upper bound is
-12.891% of CODE.
+12.409% of CODE.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.
 
 Historical libraries supply the following subset of standalone
@@ -1023,6 +1023,23 @@ The historical build uses inline assembly for both complete helpers.
 Its other inline instructions implement fixed-point math (90 bytes) and
 release the stack before the shared return (six bytes).
 
+### Patrols for both actor profiles
+
+The [94 new placements](../tools/actor_patrol_layout.py) keep their original
+compiler offsets. They cover 523 complete instructions, including 112 jumps,
+seven calls and 89 DATA references. The two waypoint modes reproduce the
+complete functions directly. The fixed-destination modes place the missing
+bytes between earlier C spans. Mode four gets three instructions from a
+second build that keeps the timer index in EAX. All register identities
+have empty bodies.
+
+The [placement checks](../tools/check_placed_code.py) compare the full control
+flow, instruction boundaries and stack frames. The fixture exercises each
+of the nine complete Watcom 10.5 outputs at another address, then the seven
+combined functions at both addresses. All 3,105 scenarios pass. The separate
+[historical control](BINARY-DEPENDENCIES.md#actor-patrol-and-movement-control)
+continues to link the seven Watcom 10.0a objects directly with WLINK.
+
 ### Keyboard and mouse input
 
 The bundled build keeps 2,336 bytes from the five existing input objects.
@@ -1173,7 +1190,16 @@ The [save-slot name editor](../src/fate/edit_save_slot_name.c) now compiles as o
 
 The [initial actor state](../src/fate/actor_initial_state.c) supplies 2,431 DATA bytes, bringing initialized C data to 64,840 bytes. Both compiler versions produce the same object. The [board loader](../src/fate/restore_board_actor_sprites.c) and the initializer share the 29-byte sprite template. Both GAMEDATA transfers use the names and sizes of all 13 C objects. The [check](../tools/verify_actor_initial_state.py) verifies 190 incoming references, 44 symbolic operands and both transfer layouts. The movement and board code still matches 1,900 bytes and 153 LE references. No extra CODE credit comes from these changes.
 
-The [actor patrols](../src/fate/actor_patrol.c) compile as seven whole functions under Watcom 10.0a. Of the 11,274 matching bytes, 9,275 were already generated from C. The other 1,999 replace standalone assembly. All seven functions use symbolic fixups for 707 DATA references and 182 calls. The [fixture](../tools/check_actor_patrol.py) reaches all 2,799 instructions across 945 scenarios at each placement. It checks the waypoint loop, the inclusive and exclusive view angles, sound selection, movement arguments, timer wrap and state changes. External calls are modeled.
+Both compilers now supply all 11,274 [actor patrol](../src/fate/actor_patrol.c)
+bytes from C. Watcom 10.0a emits seven complete functions. In the bundled
+10.5 build the seven previous NASM files gave way to 1,999 compiler bytes,
+preserving every one of the earlier 9,275 C bytes. All seven functions use
+symbolic fixups for 707 DATA references and 182 calls.
+
+The [patrol fixture](../tools/check_actor_patrol.py) checks all 2,799
+instructions across 945 scenarios at each placement. It checks the
+waypoint loop, inclusive and exclusive view angles, sound selection,
+movement arguments, timer wrap and state changes. External calls are modeled.
 
 The [optional 10.0a build](EXACT-BUILD.md#optional-watcom-100a-modules) compiles [sector panning](../src/fate/sector_panning.c) into a single object. Its 262 instruction bytes retain the 184 bytes already generated from C and recover the other 78 from inline assembly. The compiler also emits the 48-byte dispatch table. The [nine scenarios](../tools/check_sector_panning.py) exercise the generated table and loop, including tag 23 falling through to tag 24. A separate rebuild matched the entire executable with both former panning inputs absent.
 
@@ -1453,8 +1479,8 @@ Both builds produce the same 414,639-byte CODE segment. The optional
 compiles seven [actor patrol functions](../src/fate/actor_patrol.c), the
 [sector panning loop and table](../src/fate/sector_panning.c) and the entire
 [input routine](../src/fate/collect_input.c) from ordinary C.
-The bundled build combines C placements for the input routine and retains
-the earlier implementations of the other functions.
+The bundled build combines C placements for the input routine and all
+seven patrols. Sector panning still uses a mixture of C and inline assembly.
 
 ## Presentation span lengths
 

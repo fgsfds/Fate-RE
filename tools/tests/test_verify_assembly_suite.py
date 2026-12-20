@@ -15,10 +15,20 @@ class CoverageRanges(unittest.TestCase):
                                      for row in suite.ROUTINES))
                 self.assertFalse(any(row[3] < address + size and address < row[3] + row[4]
                                      for row in suite.ROUTINES))
-        retained = [row for row in suite.ROUTINES
-                    if row[1] in ('fate/actor_profile_two_mode_four.asm',
-                                  'fate/actor_profile_one_mode_four.asm')]
-        self.assertEqual(sum(row[4] for row in retained), 2 * (0x669 - 28 - 649 - 76 - 101 - 112 - 197 - 173))
+        from actor_patrol_layout import PATROLS
+        from verify_c_leaf import LEAVES
+        self.assertEqual(len(PATROLS), 7)
+        self.assertEqual(sum(c.LENGTH for c in PATROLS.values()), 11274)
+        self.assertEqual(sum(c.earlier[1] for c in PATROLS.values()), 9275)
+        for layout in PATROLS.values():
+            base = layout.ENTRY + 0x25600
+            self.assertFalse(any(row[3] < layout.ENTRY + layout.LENGTH and
+                                 layout.ENTRY < row[3] + row[4] for row in suite.ROUTINES))
+            cursor = base
+            for raw, size in sorted(v for v in LEAVES.values() if base <= v[0] < base + layout.LENGTH):
+                self.assertEqual(raw, cursor)
+                cursor += size
+            self.assertEqual(cursor, base + layout.LENGTH)
 
     def test_actor_action_partitions(self):
         from actor_profile_sounds import OWNERS, placements, extent
@@ -65,8 +75,11 @@ class CoverageRanges(unittest.TestCase):
                 movement = [(at, n) for _, at, n, _, _ in goals() if base <= at < base + length]
                 self.assertEqual(sum(n for _, n in movement), 173 if mode == 'five' else 0)
                 ranges.extend(movement)
-                self.assertEqual(len(rows), 15 if mode == 'five' else 8)
-                ranges.extend(r[3:5] for r in rows)
+                self.assertFalse(rows)
+                current = [(raw - 0x25600, n) for key, (raw, n) in LEAVES.items()
+                           if key.startswith('patrol_run_') and base <= raw - 0x25600 < base + length]
+                self.assertEqual(len(current), 15 if mode == 'five' else 8)
+                ranges.extend(current)
                 cursor = base
                 for address, n in sorted(ranges):
                     self.assertEqual(address, cursor)
@@ -324,44 +337,29 @@ class ActorProfileMovement(unittest.TestCase):
 
 class ActorAngleNormalizationSlices(unittest.TestCase):
     def test_exact_c_spans_are_split_from_three_actor_profiles(self):
-        from verify_assembly_suite import DATA_POINTER_SITES, GROUP_SLICES, ROUTINES
-        profiles = (
-            ('update_actor_profile_two_mode_three', 0x16aa8, 1651, 0x232, 106,
-             'src/fate/actor_profile_two_mode_three.asm'),
-            ('update_actor_profile_one_mode_three', 0x18a37, 1651, 0x232, 106,
-             'src/fate/actor_profile_one_mode_three.asm'),
-            ('update_actor_profile_one_mode_six', 0x190aa, 1544, 0x214, 93,
-             'src/fate/actor_profile_one_mode_six.asm'),
-        )
-        for name, base, size, start, fixups, source_path in profiles:
-            with self.subTest(name=name):
-                rows = sorted((row for row in ROUTINES if row[1] == source_path[4:]),
-                              key=lambda row: row[3])
-                self.assertEqual(len(rows), 10)
-                self.assertEqual(rows[0][0], name + '_before_angle_c')
-                from actor_visibility import placements as visibility
+        from actor_goal import placements as goals
+        from actor_visibility import placements as visibility
+        from verify_c_leaf import LEAVES, LEAF_CODE_SLICES
+        for role, base, start in (('two_three', 0x16aa8, 0x232), ('one_three', 0x18a37, 0x232),
+                                  ('one_six', 0x190aa, 0x214)):
+            with self.subTest(role=role):
+                angle = 'actor_angle_normalize_mode_' + role + '_'
+                self.assertEqual(LEAVES[angle], (base + 0x25600 + start, 38))
+                self.assertEqual(LEAF_CODE_SLICES[angle], ('update_actor_common_', 0x10a, 0x130, 697))
                 sight = [(at, n) for _, at, n, _, _ in visibility() if base <= at < base + start]
                 self.assertEqual(len(sight), 2)
                 self.assertEqual(sum(n for _, n in sight), 205)
-                cursor = base
-                from actor_goal import placements as goals
                 movement = [(at, n) for _, at, n, _, _ in goals() if base <= at < base + start]
                 self.assertEqual(len(movement), 1)
                 self.assertEqual(movement[0][1], 170)
-                for address, count in sorted(sight + movement + [row[3:5] for row in rows[:2]]):
+                patrol = [(raw - 0x25600, n) for key, (raw, n) in LEAVES.items()
+                          if key.startswith('patrol_run_') and base <= raw - 0x25600 < base + start]
+                self.assertEqual(len(patrol), 2)
+                cursor = base
+                for address, count in sorted(sight + movement + patrol):
                     self.assertEqual(address, cursor)
                     cursor += count
                 self.assertEqual(cursor, base + start)
-                self.assertEqual(rows[2][3], base + start + 38)
-                self.assertEqual(sum(row[4] for row in rows), size - 38 - 205 - 170 - 664 - 80 - (132 if size == 1544 else 209))
-                for row in rows:
-                    self.assertEqual(GROUP_SLICES[row[0]], (row[3] - base, size))
-                # Include the post-sound writes and toggle reads.
-                moved = 41 + 24 + 16 + (3 if size == 1544 else 12)
-                self.assertEqual(sum(len(row[5]) for row in rows), fixups - moved)
-                self.assertEqual(sum(len(DATA_POINTER_SITES[row[0]]) for row in rows), fixups - moved)
-                source = Path(source_path).read_text(encoding='ascii')
-                self.assertEqual(source.count('times 38 db 0 ; C-owned angle normalization'), 1)
 
 
 class Vlineasm4PatchSlices(unittest.TestCase):

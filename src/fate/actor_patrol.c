@@ -108,21 +108,99 @@ extern void play_sound(int, long, long, int);
 #define REACT_TO_ACTION() (actor_kind[actor] = 0)
 #endif
 
+/* 10.0a compiles the complete routine directly. For 10.5 the empty
+ * register identities constrain promotions and emit no instructions. */
+#if defined(PATROL_105) || defined(PATROL_TIMER)
+#define BUNDLED_PATROL
+#ifdef PATROL_TIMER
+#undef PATROL
+#if PROFILE == 1
+#define PATROL profile_one_timer
+#else
+#define PATROL profile_two_timer
+#endif
+#endif
+extern unsigned char in_al(unsigned char);
+extern unsigned char in_bl(unsigned char);
+extern short in_cx(short);
+extern short in_dx(short);
+extern long in_eax(long);
+extern long in_ebx(long);
+extern long in_ecx(long);
+extern long in_edx(long);
+#ifdef PATROL_TIMER
+#pragma aux in_al = parm [al] value [al] modify exact [];
+#pragma aux in_bl = parm [bl] value [bl] modify exact [];
+#pragma aux in_eax = parm [eax] value [eax] modify exact [];
+#pragma aux in_ecx = parm [ecx] value [ecx] modify exact [];
+#pragma aux in_edx = parm [edx] value [edx] modify exact [];
+#else
+#pragma aux in_al = parm nomemory [al] value [al] modify exact nomemory [];
+#pragma aux in_bl = parm nomemory [bl] value [bl] modify exact nomemory [];
+#pragma aux in_cx = parm nomemory [cx] value [cx] modify exact nomemory [];
+#pragma aux in_dx = parm nomemory [dx] value [dx] modify exact nomemory [];
+#pragma aux in_eax = parm nomemory [eax] value [eax] modify exact nomemory [];
+#pragma aux in_ebx = parm nomemory [ebx] value [ebx] modify exact nomemory [];
+#pragma aux in_ecx = parm nomemory [ecx] value [ecx] modify exact nomemory [];
+#pragma aux in_edx = parm nomemory [edx] value [edx] modify exact nomemory [];
+#endif
+#if FIXED_DESTINATION
+#define AI_STATE in_edx
+#else
+#define AI_STATE in_eax
+#endif
+#define CURRENT_KIND kind
+#define ACTION action
+#else
+#define AI_STATE(v) (v)
+#define in_eax(v) (v)
+#define in_ecx(v) (v)
+#define CURRENT_KIND actor_kind[actor]
+#define ACTION player_action
+#endif
+
+#if defined(BUNDLED_PATROL) && MODE == 4
+#define ENGAGED_FRAME in_al(ENGAGED_SEQUENCE)
+#define DISENGAGED in_bl(0)
+#else
+#define ENGAGED_FRAME ENGAGED_SEQUENCE
+#define DISENGAGED 0
+#endif
+
+#if defined(BUNDLED_PATROL) && MODE == 5
+#define USE_BASE_TILE (!(unsigned char)kind)
+#define WIDE_ANGLE in_ebx
+#define FACING in_dx(sprite[slot].ang)
+#else
+#define USE_BASE_TILE (!actor_kind[actor])
+#define WIDE_ANGLE in_ecx
+#define FACING sprite[slot].ang
+#endif
+
 void PATROL(short actor, short tile)
 {
     short angle, visible, slot;
+#ifdef BUNDLED_PATROL
+#if MODE == 5
+    long sprite_y;
+#endif
+#if FIXED_DESTINATION && !defined(PATROL_TIMER)
+    long sector;
+#endif
+    long action, kind;
+#endif
     /* The two fixed modes allocate these stack slots in opposite orders. */
-#if MODE == 4
+#if (MODE == 4 && !defined(PATROL_105)) || (MODE == 5 && defined(PATROL_105))
     long arg1, arg2;
-#elif MODE == 5
+#elif FIXED_DESTINATION
     long arg2, arg1;
 #else
     short waypoint;
 #endif
 
     slot = actor_sprite_index[actor];
-    if (actor_engaged[actor] == 1) {
-        actor_sequence_initial[actor] = ENGAGED_SEQUENCE;
+    if (AI_STATE(actor_engaged[actor]) == 1) {
+        actor_sequence_initial[actor] = ENGAGED_FRAME;
 #if RANGED_RESPONSE
         RANGED(actor, 0, player_x, player_y, player_z, player_sector, actor_tiles[actor][2]);
 #elif MODE == 5
@@ -130,23 +208,30 @@ void PATROL(short actor, short tile)
 #else
         APPROACH(actor, actor_tiles[actor][1]);
 #endif
-        if (PLAYER_VISIBLE() == 1)
+        if (in_eax(PLAYER_VISIBLE()) == 1)
             actor_visibility_timer[actor] = 30;
         else if (advance_clock)
             actor_visibility_timer[actor]--;
         if (actor_visibility_timer[actor] <= 0)
-            actor_engaged[actor] = 0;
+            actor_engaged[actor] = DISENGAGED;
         return;
     }
 
     actor_sequence_initial[actor] = PATROL_SEQUENCE;
-    if (actor_kind[actor] == 3)
+#ifdef BUNDLED_PATROL
+#if MODE == 5
+    kind = actor_kind[actor];
+#else
+    kind = AI_STATE(actor_kind[actor]);
+#endif
+#endif
+    if (CURRENT_KIND == 3)
         return;
-    if (actor_kind[actor] == 4 || actor_kind[actor] == 5) {
+    if (CURRENT_KIND == 4 || CURRENT_KIND == 5) {
         sprite[slot].picnum = tile + REACTION_TILE;
     } else {
 #if FIXED_DESTINATION
-        if (!actor_kind[actor])
+        if (USE_BASE_TILE)
             sprite[slot].picnum = tile;
         else
             sprite[slot].picnum = tile + 5;
@@ -156,8 +241,14 @@ void PATROL(short actor, short tile)
         arg1 = actor_destinations[actor].parameter_one;
         arg2 = actor_destinations[actor].parameter_two;
         updatesector(actor_x[actor], actor_y[actor], &actor_sector[actor]);
-        if (actor_sector[actor] != -1 && actor_kind[actor] != 4)
+#if defined(PATROL_105)
+        sector = in_ecx(actor_sector[actor]);
+        if (sector != -1 && in_eax(actor_kind[actor]) != 4)
+            move_actor(actor, actor_x[actor], actor_y[actor], sector, arg1, arg2);
+#else
+        if (actor_sector[actor] != -1 && in_eax(actor_kind[actor]) != 4)
             move_actor(actor, actor_x[actor], actor_y[actor], actor_sector[actor], arg1, arg2);
+#endif
 #else
         sprite[slot].picnum = tile + 5;
         /* A terminator wraps back to the actor's first waypoint. */
@@ -170,17 +261,23 @@ void PATROL(short actor, short tile)
         }
         actor_y[actor] = patrol_points[waypoint].y;
         updatesector(actor_x[actor], actor_y[actor], &actor_sector[actor]);
-        if (actor_sector[actor] != -1 && actor_kind[actor] != 4) {
+        if (actor_sector[actor] != -1 && in_eax(actor_kind[actor]) != 4) {
             move_actor(actor, actor_x[actor], actor_y[actor], actor_sector[actor], 0, 0);
             if (!actor_kind[actor])
                 startup_actor_waypoints[actor].next++;
         }
 #endif
+#if defined(BUNDLED_PATROL) && MODE == 5
+        visible = in_cx(PLAYER_VISIBLE());
+        sprite_y = sprite[slot].y;
+        angle = getangle(DELTA(player_x, sprite[slot].x), DELTA(player_y, sprite_y));
+#else
         visible = PLAYER_VISIBLE();
         angle = getangle(DELTA(player_x, sprite[slot].x),
                          DELTA(player_y, sprite[slot].y));
+#endif
         {
-            short facing = sprite[slot].ang;
+            short facing = FACING;
 #if MODE == 4
             /* Mode four promotes the stored angle before the subtraction. */
             int turn = facing;
@@ -189,13 +286,13 @@ void PATROL(short actor, short tile)
             angle = abs(angle - facing);
 #endif
         }
-        if (angle > 1024)
+        if (WIDE_ANGLE(angle) > 1024)
             angle = 2047 - angle;
         /* Waypoints include the boundary of the view cone. */
 #if FIXED_DESTINATION
-        if (angle < 682 && visible == 1) {
+        if (in_eax(angle) < 682 && in_eax(visible) == 1) {
 #else
-        if (angle <= 682 && visible == 1) {
+        if (in_eax(angle) <= 682 && in_eax(visible) == 1) {
 #endif
             ENGAGE();
 #if RANGED_RESPONSE
@@ -214,12 +311,15 @@ void PATROL(short actor, short tile)
 #endif
         }
     }
-    if (player_action == 1) {
+#ifdef BUNDLED_PATROL
+    action = in_eax(player_action);
+#endif
+    if (ACTION == 1) {
         if (CLOSE_TO_PLAYER(3000)) {
             ENGAGE();
             REACT_TO_ACTION();
         }
-    } else if (player_action == 2) {
+    } else if (ACTION == 2) {
         if (CLOSE_TO_PLAYER(4000)) {
             ENGAGE();
             REACT_TO_ACTION();

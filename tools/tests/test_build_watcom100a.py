@@ -45,6 +45,10 @@ class HistoricalModules(unittest.TestCase):
                for n in m.replaces if n.endswith('.obj')}
         self.assertEqual(watch, old)
         self.assertEqual(len({m.name for m in alt.MODULES}), len(alt.MODULES))
+        for module in alt.MODULES:
+            if module.fixture == 'check_actor_patrol':
+                self.assertTrue(all(name.endswith('.obj') for name in module.replaces))
+                self.assertEqual(len(module.prior), {3: 27, 4: 38, 5: 37, 6: 27}[int(module.unit.name[-1])])
 
     def test_input_module_covers_all_eight_compiler_contexts(self):
         from restoration_registry import fixtures

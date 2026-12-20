@@ -520,6 +520,15 @@ runtime/graphics_planar_setup planset
 runtime/spawn_fpu spawnfpu
 runtime/graphics_planar_device gfxplane
 runtime/graphics_bitmap_bits gfxbits
+fate/actor_patrol ptrl13 /4r /s /or /bt=dos /dPROFILE=1 /dMODE=3 /dPATROL_105
+fate/actor_patrol ptrl14 /4r /s /or /bt=dos /dPROFILE=1 /dMODE=4 /dPATROL_105
+fate/actor_patrol ptim14 /4r /s /or /bt=dos /dPROFILE=1 /dMODE=4 /dPATROL_TIMER
+fate/actor_patrol ptrl15 /4r /s /or /bt=dos /dPROFILE=1 /dMODE=5 /dPATROL_105
+fate/actor_patrol ptrl16 /4r /s /or /bt=dos /dPROFILE=1 /dMODE=6 /dPATROL_105
+fate/actor_patrol ptrl23 /4r /s /or /bt=dos /dPROFILE=2 /dMODE=3 /dPATROL_105
+fate/actor_patrol ptrl24 /4r /s /or /bt=dos /dPROFILE=2 /dMODE=4 /dPATROL_105
+fate/actor_patrol ptim24 /4r /s /or /bt=dos /dPROFILE=2 /dMODE=4 /dPATROL_TIMER
+fate/actor_patrol ptrl25 /4r /s /or /bt=dos /dPROFILE=2 /dMODE=5 /dPATROL_105
 fate/actor_common actcomm /4r /s /bt=dos
 fate/actor_dispatch actdisp /4r /s /bt=dos
 fate/update_menu_selection menusel /4r /s /or /bt=dos

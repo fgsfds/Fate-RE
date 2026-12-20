@@ -9,7 +9,7 @@ from unicorn import x86_const as reg
 
 from actor_movement_fixture import ACTOR, SLOT, TILE, STACK, STOP, SAVED, SCRATCH, data
 from build_watcom100a import MODULES
-from check_start_hook import DS, image
+from check_start_hook import DS
 from verify_c_leaf import FUNCTION_ADDRESSES
 
 
@@ -232,20 +232,38 @@ def check_generated(module, blob):
     print(f'PASS: {module.symbol} relocated, {cases_run} scenarios, {visited} instructions')
 
 
-def check(executable):
-    memory = image(executable)
+def check(executable, build):
+    from actor_patrol_layout import PATROLS
+    from check_placed_code import check_placements
+
     total = instructions = 0
     for module in MODULES:
-        if module.fixture == 'check_actor_patrol':
-            entry = FUNCTION_ADDRESSES[module.symbol]
-            runs, visited = exercise(module, entry, memory[entry:entry + module.instructions])
-            total += runs
+        if module.fixture != 'check_actor_patrol':
+            continue
+        layout = PATROLS[module.symbol]
+        assert (layout.ENTRY, layout.LENGTH) == (FUNCTION_ADDRESSES[module.symbol], module.instructions)
+        earlier = {Path(unit).stem for unit in module.replaces} - set(layout.PUBLICS)
+        calls = {FUNCTION_ADDRESSES[name] for name in module.calls}
+
+        def run(address, body):
+            nonlocal total, instructions
+            scenarios, visited = exercise(module, address, body)
+            assert scenarios == 135
+            total += scenarios
             instructions += visited
-    assert total and instructions
-    print(f'PASS: original patrol locations, {total} scenarios, {instructions} instructions')
+
+        check_placements(executable, build, layout, earlier=earlier, replay=0x340000,
+                         calls=calls, shape=layout.shape, frame=layout.frame,
+                         sites_expected=layout.earlier[0] + len(layout.placements()),
+                         data_sites=layout.COUNTS[layout.main][1], call_count=26,
+                         exercise=run, check_candidate=run)
+    assert len(PATROLS) == 7 and total == (9 + 2 * 7) * 135
+    print(f'PASS: whole and combined patrols, {total} scenarios, {instructions} instructions')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
-    check(parser.parse_args().executable.read_bytes())
+    parser.add_argument('build', type=Path)
+    args = parser.parse_args()
+    check(args.executable.read_bytes(), args.build)

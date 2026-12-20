@@ -157,6 +157,17 @@ class Registrations(unittest.TestCase):
                          len({row['object'] for row in rows}))
         self.assertNotIn(symbol.rstrip('_')+'_',registrations())
 
+    def test_patrol_context_does_not_expand_to_related_profiles(self):
+        for symbol in ('profile_one_mode_four_', 'update_actor_profile_one_mode_four'):
+            context = routine_context(symbol)
+            self.assertEqual(reference_span(context, symbol), (0x183ce, 1641))
+            self.assertEqual(context['enclosing_routine']['compiler_bytes'], 1641)
+            self.assertFalse(context['assembly'])
+            self.assertEqual(len(context['units']) + context['omitted_units'], 13)
+            self.assertEqual(len(context['routines']) + context['omitted_routines'], 38)
+            self.assertEqual([m['object'] for m in context['optional_watcom100a']], ['patrol14.obj'])
+            self.assertTrue(all(0x3d9ce <= row['raw_offset'] < 0x3e037 for row in context['routines']))
+
     def test_completed_panel_context_keeps_every_compiler_unit(self):
         for symbol in ('inventory_panel', 'draw_inventory_panel_'):
             context = routine_context(symbol)

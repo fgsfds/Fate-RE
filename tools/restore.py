@@ -42,6 +42,13 @@ def mixed_routine(selector):
         entry = FUNCTION_ADDRESSES['start_sequence_']
         size = next(size for public, _, _, size in LEAF_CODE_SLICES.values()
                     if public == 'start_sequence_')
+    elif 'profile_' in name and '_mode_' in name:
+        from actor_patrol_layout import PATROLS
+        public = Path(name).stem.removeprefix('update_').removeprefix('actor_') + '_'
+        layout = PATROLS.get(public)
+        if layout is None:
+            return None
+        entry, size = layout.ENTRY, layout.LENGTH
     elif name == 'collect_input':
         from verify_c_leaf import INPUT_SELECTION_LAYOUT as layout
         entry, size = layout['original_address'], layout['original_size']
@@ -205,6 +212,13 @@ def routine_context(selector):
             else:
                 units = []
     names = {unit.name for unit in units}
+    historical = historical_choices(selector, names)
+    if mixed:
+        # Shared objects can supply fragments to several different functions.
+        # Scope the report to this function. Batch still checks every consumer.
+        lo = int(mixed['loaded_address'], 16) + 0x25600
+        split_bounds = lo, lo + mixed['bytes']
+        historical = [m for m in historical if m.raw < split_bounds[1] and lo < m.end]
     registered = registrations()
     entries = [(symbol, row) for symbol, row in registered.items() if row['object'] in names
                and (not split_bounds or split_bounds[0] <= row['raw_offset']
@@ -264,7 +278,7 @@ def routine_context(selector):
         optional_watcom100a=[dict(symbol=m.symbol, source='src/'+m.unit.source+'.c', object=m.name,
                                   instruction_bytes=m.instructions, table_bytes=m.prefix, fixture=m.fixture,
                                   functions=[s for _, _, s in m.regions])
-                             for m in historical_choices(selector, names)],
+                             for m in historical],
         fixtures=[fixture.script for fixture in fixtures(names)],
         behavior_fixtures=[BEHAVIOR_FIXTURES[name] for name in sorted(names)
                            if name in BEHAVIOR_FIXTURES],
