@@ -1056,15 +1056,6 @@ DATA_OFFSETS.update({
     '_final_visibility_dirty': 0x2891d8,
     '_final_walls': 0x2310a0,
 })
-LEAVES['initialize_board_entry_'] = (0x5374f, 293)
-LEAVES['board_entry_palette_1_'] = (0x53874, 26)
-LEAVES['board_entry_palette_2_'] = (0x5388e, 26)
-LEAVES['board_entry_palette_3_'] = (0x538a8, 26)
-LEAVES['board_entry_palette_4_'] = (0x538c2, 23)
-LEAVES['board_entry_palette_5_'] = (0x538d9, 23)
-LEAVES['board_entry_palette_6_'] = (0x538f0, 23)
-LEAVES['board_entry_palette_7_'] = (0x53907, 23)
-LEAVES['board_entry_default_palette_'] = (0x5391e, 50)
 DATA_OFFSETS.update({
     '_board_player_sprites': 0x2040a0,
     '_board_player_sprite': 0x62f2c,
@@ -1076,7 +1067,6 @@ DATA_OFFSETS.update({
     '_board_player_positions': 0x20a2c,
     '_board_sprite_visibility': 0x1ecfa0,
     '_board_player_palette': 0x1df6c,
-    '_board_player_ramp': 0x1e02b,
 })
 DATA_OFFSETS.update({
     '_session_key_bindings': 0x3c9c,
@@ -2584,9 +2574,6 @@ FUNCTION_ADDRESSES.update({
     'run_recorded_session_': 0x2e350,
     'prepare_loaded_board_': 0x27a8c,
     'initialize_board_entry_': 0x2e14f,
-    'board_entry_finish_': 0x2e347,
-    'board_entry_default_palette_': 0x2e31e,
-    'board_player_palette_finish_': 0x2e330,
     'makepalookup_': 0x593b4,
     'reset_playback_timer_': 0x4c0b0,
     'snapshot_playback_input_': 0x2d1bd,
@@ -4316,7 +4303,6 @@ DATA_OFFSETS.update({
 })
 
 CODE_OFFSETS['_pan_dispatch'] = 0x1e5e
-CODE_OFFSETS['_board_player_palette_dispatch'] = 0x1e133
 FUNCTION_ADDRESSES.update({
     'pan_check_count_': 0x11f76,
     'pan_advance_': 0x11f75,

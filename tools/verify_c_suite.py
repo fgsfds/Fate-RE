@@ -507,15 +507,6 @@ OBJECT_NAMES['run_recorded_session_'] = 'playrec'
 OBJECT_NAMES['synchronize_network_players_'] = 'netrsync'
 OBJECT_NAMES['rotate_network_lead_player_'] = 'netlead'
 OBJECT_NAMES['finalize_board_state_'] = 'boardfin'
-OBJECT_NAMES['initialize_board_entry_'] = 'boardent'
-OBJECT_NAMES['board_entry_palette_1_'] = 'boardent'
-OBJECT_NAMES['board_entry_palette_2_'] = 'boardent'
-OBJECT_NAMES['board_entry_palette_3_'] = 'boardent'
-OBJECT_NAMES['board_entry_palette_4_'] = 'boardent'
-OBJECT_NAMES['board_entry_palette_5_'] = 'boardent'
-OBJECT_NAMES['board_entry_palette_6_'] = 'boardent'
-OBJECT_NAMES['board_entry_palette_7_'] = 'boardent'
-OBJECT_NAMES['board_entry_default_palette_'] = 'boardent'
 OBJECT_NAMES['find_spawn_position_'] = 'spawnpos'
 OBJECT_NAMES['resolve_teleport_destination_'] = 'telepdst'
 OBJECT_NAMES['sectors_share_portal_'] = 'sectport'
@@ -6942,17 +6933,6 @@ GROUPS = {
     'netrsync': (335, ('synchronize_network_players_',)),
     'netlead': (457, ('rotate_network_lead_player_',)),
     'boardfin': (723, ('finalize_board_state_',)),
-    'boardent': (513, (
-        'initialize_board_entry_',
-        'board_entry_palette_1_',
-        'board_entry_palette_2_',
-        'board_entry_palette_3_',
-        'board_entry_palette_4_',
-        'board_entry_palette_5_',
-        'board_entry_palette_6_',
-        'board_entry_palette_7_',
-        'board_entry_default_palette_',
-    )),
     'spawnpos': (507, ('find_spawn_position_',)),
     'telepdst': (501, ('resolve_teleport_destination_',)),
     'sectport': (157, ('sectors_share_portal_',)),

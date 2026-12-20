@@ -2482,8 +2482,6 @@ NON_ROUTINE_UNITS = [
     ('prompt_video_mode_alignment', 'fate/prompt_video_mode.asm', 'prompt_video_mode.bin', 0x36cf1, 1,
      {}),
     ('video_mode_default', 'fate/video_mode_default.asm', 'video_mode_default.bin', 0x3694a, 8, {}),
-    ('player_palette_dispatch', 'fate/initialize_board_entry.asm', 'initialize_board_entry.bin', 0x2e133, 28,
-     {0: 0x2e274, 4: 0x2e28e, 8: 0x2e2a8, 12: 0x2e2c2, 16: 0x2e2d9, 20: 0x2e2f0, 24: 0x2e307}),
     ('quadrant_view_dispatch', 'fate/gameplay_frame.asm', 'gameplay_frame.bin', 0x2c43d, 16,
      {0: 0x2c839, 4: 0x2c841, 8: 0x2c849, 12: 0x2c852}),
     ('grid_view_dispatch', 'fate/gameplay_frame.asm', 'gameplay_frame.bin', 0x2c44d, 64,

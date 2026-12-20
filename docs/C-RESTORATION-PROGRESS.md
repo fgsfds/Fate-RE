@@ -3,6 +3,15 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+[Board entry](../src/fate/initialize_board_entry.c) now builds as one
+513-byte function. Both Watcom versions generate its seven-way palette
+switch, including the 28-byte CODE table. The table replaces the separate
+assembly file and receives no instruction credit. C replaces 92 inline
+bytes. The two-byte Build position copy remains inline. The
+[board-entry fixture](../tools/check_initialize_board_entry.py) checks
+31 LE relocations and 48 cases on the original and two C placements,
+reaching every instruction at each address.
+
 The [projectile update](../src/fate/projectile_update.c) now compiles
 to all 651 bytes without inline instructions. The bundled compiler emits
 the frame, movement arguments, distance calculation and collision tags.
@@ -661,16 +670,16 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 361,600 | 87.208% |
-| Compiler tables and alignment | 2,693 | 0.649% |
-| Inline assembly in C objects | 20,576 | 4.962% |
-| Standalone assembly, tables and alignment | 29,244 | 7.053% |
+| Compiler-generated instructions | 361,692 | 87.231% |
+| Compiler tables and alignment | 2,721 | 0.656% |
+| Inline assembly in C objects | 20,484 | 4.940% |
+| Standalone assembly, tables and alignment | 29,216 | 7.046% |
 | Unattributed code | 526 | 0.127% |
-| **Known assembly including inline assembly** | 49,820 | 12.015% |
+| **Known assembly including inline assembly** | 49,700 | 11.986% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. If all unattributed bytes are assembly, the upper bound is
-12.142% of CODE.
+12.113% of CODE.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.
 
 Historical libraries supply the following subset of standalone

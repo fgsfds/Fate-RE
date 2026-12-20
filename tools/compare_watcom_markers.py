@@ -26,11 +26,6 @@ FIXED_SHORT_BRANCHES = {
                             23: bytes.fromhex('73 13'), 28: bytes.fromhex('73 07')},
     # The signed wrapper tail-transfers to the adjacent unsigned entry.
     'i32_to_float_': {2: bytes.fromhex('79 d1')},
-    # The four short player palette cases jump to the fixed shared placement.
-    'board_entry_palette_4_': {21: b'\xeb\x57'},
-    'board_entry_palette_5_': {21: b'\xeb\x40'},
-    'board_entry_palette_6_': {21: b'\xeb\x29'},
-    'board_entry_palette_7_': {21: b'\xeb\x12'},
     # Transfer to wallmost_left_height_ in the separately placed wallset object.
     'wallmost_slope_coefficient_': {0x34: bytes.fromhex('eb 1e')},
     # Transfer to wallmost_check_bottom_ in the separately placed wallclip object.

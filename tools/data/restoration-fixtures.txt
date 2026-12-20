@@ -27,7 +27,7 @@ check_counted_player_effect {exe} {build}/peffspn.obj | peffspn
 check_actor_movement {exe} {build}/actmove.obj | actmove
 check_restore_board_actor_sprites {exe} {build}/boardact.obj | boardact
 check_update_sprite_view {exe} {build}/sprview.obj | sprview
-check_initialize_board_entry {exe} {build}/boardent.obj {asm}/initialize_board_entry.bin | boardent
+check_initialize_board_entry {exe} {build}/boardent.obj | boardent
 check_format_engine {exe} | prtf fmtconv fmtspc fmtflags radix streamfm numfmt printput
 check_allocate_stream {exe} | alstream
 check_proximity_sprites {exe} {build}/proxupd.obj | proxupd
