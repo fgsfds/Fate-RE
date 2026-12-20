@@ -86,6 +86,24 @@ extern long scale(long,short,long);
 #pragma aux scale = "imul ebx" "idiv ecx" \
     parm nomemory [eax] [ebx] [ecx] modify exact [eax edx];
 
+/* The historical build uses the expressions at each case. Watcom 10.5
+ * needs explicit common edges to avoid reloading the dimensions.
+ * Each bundled pass still renders an entire frame. */
+#if defined(FRAME_CAMERA)
+# define render_playback_frame render_camera_pass
+#elif defined(FRAME_SELECTION)
+# define render_playback_frame render_selection_pass
+#elif defined(FRAME_OVERLAY)
+# define render_playback_frame render_overlay_pass
+#endif
+#if defined(FRAME_SELECTION) || defined(FRAME_OVERLAY)
+# define BYTE_VALUE(x) ((unsigned)(x))
+# define SIGNED_VALUE(x) ((long)(x))
+#else
+# define BYTE_VALUE(x) (x)
+# define SIGNED_VALUE(x) (x)
+#endif
+
 void render_playback_frame(short snum, long dasmoothratio)
 {
     long i, j, k, charsperline;
@@ -106,11 +124,11 @@ void render_playback_frame(short snum, long dasmoothratio)
     czoom = ozoom[snum]+mulscale16(zoom[snum]-ozoom[snum],smoothratio);
     cang = oang[snum]+mulscale16(((ang[snum]+1024-oang[snum])&2047)-1024,smoothratio);
 
-    if (dimensionmode[snum] != 2)
+    if (BYTE_VALUE(dimensionmode[snum]) != 2)
     {
-        if ((numplayers > 1) && (network_enabled == 0))
+        if ((SIGNED_VALUE(numplayers) > 1) && (network_enabled == 0))
         {
-            if (video_backend == 2)
+            if (BYTE_VALUE(video_backend) == 2)
             {
                 for(i=connecthead;i>=0;i=connectpoint2[i]) frame2draw[i] = 0;
                 frame2draw[snum] = 1;
@@ -155,36 +173,75 @@ void render_playback_frame(short snum, long dasmoothratio)
             for(i=connecthead,j=0;i>=0;i=connectpoint2[i],j++)
                 if (frame2draw[i] != 0)
                 {
+#if defined(FRAME_SELECTION)
+                    long count = numplayers;
+                    long xlast = xdim-1, ylast = ydim-1;
+                    long ymid = ydim>>1, xmid = xdim>>1;
+                    long yend2 = ymid-1;
+# define MID_RIGHT (xmid-1)
+                    if (count <= 4)
+#elif defined(FRAME_CAMERA) || defined(FRAME_OVERLAY)
+                    long xlast = xdim-1, ylast = ydim-1;
+                    long xmid = xdim>>1, ymid = ydim>>1;
+                    long xend2 = xmid-1, yend2 = ymid-1;
+# define MID_RIGHT xend2
+                    if (SIGNED_VALUE(numplayers) <= 4)
+#else
+# define xlast (xdim-1)
+# define ylast (ydim-1)
+# define xmid (xdim>>1)
+# define ymid (ydim>>1)
+# define MID_RIGHT (xmid-1)
+# define yend2 (ymid-1)
                     if (numplayers <= 4)
+#endif
                     {
                         switch(j)
                         {
-                            case 0: setview(0,0,(xdim>>1)-1,(ydim>>1)-1); break;
-                            case 1: setview((xdim>>1),0,xdim-1,(ydim>>1)-1); break;
-                            case 2: setview(0,(ydim>>1),(xdim>>1)-1,ydim-1); break;
-                            case 3: setview((xdim>>1),(ydim>>1),xdim-1,ydim-1); break;
+                            case 0: setview(0,0,MID_RIGHT,yend2); break;
+                            case 1: setview(xmid,0,xlast,yend2); break;
+                            case 2: setview(0,ymid,MID_RIGHT,ylast); break;
+                            case 3: setview(xmid,ymid,xlast,ylast); break;
                         }
                     }
                     else
+#ifdef FRAME_OVERLAY
+                    if ((unsigned)j <= 15)
+#endif
                     {
+#if defined(FRAME_CAMERA) || defined(FRAME_OVERLAY) || defined(FRAME_SELECTION)
+                        long xquarter = xdim>>2, yquarter = ydim>>2;
+                        long xend1 = xquarter-1, yend1 = yquarter-1;
+                        long xthird = xdim-xquarter, ythird = ydim-yquarter;
+                        long xend3 = xthird-1, yend3 = ythird-1;
+#else
+# define xquarter (xdim>>2)
+# define yquarter (ydim>>2)
+# define xend1 (xquarter-1)
+# define yend1 (yquarter-1)
+# define xthird (xdim-xquarter)
+# define ythird (ydim-yquarter)
+# define xend3 (xthird-1)
+# define yend3 (ythird-1)
+#endif
                         switch(j)
                         {
-                            case 0: setview(0,0,(xdim>>2)-1,(ydim>>2)-1); break;
-                            case 1: setview(xdim>>2,0,(xdim>>1)-1,(ydim>>2)-1); break;
-                            case 2: setview(xdim>>1,0,xdim-(xdim>>2)-1,(ydim>>2)-1); break;
-                            case 3: setview(xdim-(xdim>>2),0,xdim-1,(ydim>>2)-1); break;
-                            case 4: setview(0,ydim>>2,(xdim>>2)-1,(ydim>>1)-1); break;
-                            case 5: setview(xdim>>2,ydim>>2,(xdim>>1)-1,(ydim>>1)-1); break;
-                            case 6: setview(xdim>>1,ydim>>2,xdim-(xdim>>2)-1,(ydim>>1)-1); break;
-                            case 7: setview(xdim-(xdim>>2),ydim>>2,xdim-1,(ydim>>1)-1); break;
-                            case 8: setview(0,ydim>>1,(xdim>>2)-1,ydim-(ydim>>2)-1); break;
-                            case 9: setview(xdim>>2,ydim>>1,(xdim>>1)-1,ydim-(ydim>>2)-1); break;
-                            case 10: setview(xdim>>1,ydim>>1,xdim-(xdim>>2)-1,ydim-(ydim>>2)-1); break;
-                            case 11: setview(xdim-(xdim>>2),ydim>>1,xdim-1,ydim-(ydim>>2)-1); break;
-                            case 12: setview(0,ydim-(ydim>>2),(xdim>>2)-1,ydim-1); break;
-                            case 13: setview(xdim>>2,ydim-(ydim>>2),(xdim>>1)-1,ydim-1); break;
-                            case 14: setview(xdim>>1,ydim-(ydim>>2),xdim-(xdim>>2)-1,ydim-1); break;
-                            case 15: setview(xdim-(xdim>>2),ydim-(ydim>>2),xdim-1,ydim-1); break;
+                            case 0: setview(0,0,xend1,yend1); break;
+                            case 1: setview(xquarter,0,MID_RIGHT,yend1); break;
+                            case 2: setview(xmid,0,xend3,yend1); break;
+                            case 3: setview(xthird,0,xlast,yend1); break;
+                            case 4: setview(0,yquarter,xend1,yend2); break;
+                            case 5: setview(xquarter,yquarter,MID_RIGHT,yend2); break;
+                            case 6: setview(xmid,yquarter,xend3,yend2); break;
+                            case 7: setview(xthird,yquarter,xlast,yend2); break;
+                            case 8: setview(0,ymid,xend1,yend3); break;
+                            case 9: setview(xquarter,ymid,MID_RIGHT,yend3); break;
+                            case 10: setview(xmid,ymid,xend3,yend3); break;
+                            case 11: setview(xthird,ymid,xlast,yend3); break;
+                            case 12: setview(0,ythird,xend1,ylast); break;
+                            case 13: setview(xquarter,ythird,MID_RIGHT,ylast); break;
+                            case 14: setview(xmid,ythird,xend3,ylast); break;
+                            case 15: setview(xthird,ythird,xlast,ylast); break;
                         }
                     }
                     if (i == snum)
@@ -263,7 +320,7 @@ void render_playback_frame(short snum, long dasmoothratio)
                     close_hit_last_tick = totalclock;
                     play_sound(94,0,0,0);
                 }
-                if (close_hit_frame <= 3)
+                if (SIGNED_VALUE(close_hit_frame) <= 3)
                 {
                     rotatesprite(160<<16,100<<16,4<<16,0,close_hit_tile+close_hit_frame,0,0,2,WINDOW);
                     if (totalclock-close_hit_last_tick > 12)
@@ -300,7 +357,7 @@ void render_playback_frame(short snum, long dasmoothratio)
         }
     }
 
-    if ((gotpic[RIPPLE_TILE>>3] & (1<<(RIPPLE_TILE&7))) > 0)
+    if (SIGNED_VALUE(gotpic[RIPPLE_TILE>>3] & (1<<(RIPPLE_TILE&7))) > 0)
     {
         gotpic[RIPPLE_TILE>>3] &= ~(1<<(RIPPLE_TILE&7));
         if (waloff[RIPPLE_TILE])
@@ -309,10 +366,10 @@ void render_playback_frame(short snum, long dasmoothratio)
     if ((show2dsector[cursectnum[snum]>>3] & (1<<(cursectnum[snum]&7))) == 0)
         finalize_board_state(cursectnum[snum]);
 
-    if (dimensionmode[snum] != 3)
+    if (BYTE_VALUE(dimensionmode[snum]) != 3)
     {
         i = scale(czoom,overhead_map_width,320);
-        if (dimensionmode[snum] == 2)
+        if (BYTE_VALUE(dimensionmode[snum]) == 2)
         {
             clearview(0);
             drawmapview(cposx,cposy,i,cang);
@@ -338,7 +395,7 @@ void render_playback_frame(short snum, long dasmoothratio)
         if (totalclock > timed_message_deadline) timed_message_length = 0;
     }
 
-    if ((numplayers >= 2) && (screenpeek != myconnectindex))
+    if ((SIGNED_VALUE(numplayers) >= 2) && (screenpeek != myconnectindex))
     {
         for(i=connecthead,j=1;i>=0;i=connectpoint2[i],j++)
             if (i == screenpeek) break;

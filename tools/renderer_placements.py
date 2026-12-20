@@ -25,13 +25,16 @@ def compare_loaded(original, address, source, pc, offset, calls):
     assert source[offset + cursor:end] == original[cursor:]
 
 
-def check_passes(executable, build, module, layout, exercise, *, references, calls, totals):
+def check_passes(executable, build, module, layout, exercise, *, references, calls, totals, switch_check=None):
     from check_start_hook import image
     entry = layout.ENTRY
-    assert module.raw == entry + 0x25600 and module.instructions == layout.LENGTH
-    target = executable[module.raw:module.end]
-    loaded = image(executable)[entry:entry + layout.LENGTH]
-    cuts = exercise(entry, loaded)
+    prefix = module.prefix
+    assert module.raw + prefix == entry + 0x25600 and module.instructions == layout.LENGTH
+    assert bool(prefix) == bool(switch_check)
+    target = executable[module.raw + prefix:module.end]
+    full = image(executable)[entry - prefix:entry + layout.LENGTH]
+    cuts = exercise(entry - prefix, full)
+    loaded = full[prefix:]
     pointers = read_le_fixups(executable)['pointers']
     fields, count, occupied = 0, 0, set()
     assert references.keys() == layout.PUBLICS.keys()
@@ -42,9 +45,17 @@ def check_passes(executable, build, module, layout, exercise, *, references, cal
         trials = []
         for base in (0x330000, 0x340000):
             code, data, local, targets = context.bind(blob, base=base, loaded=True)
-            assert len(data) == references[unit] and not local
+            assert len(data) == references[unit]
             assert Counter(targets.values()) == calls
-            trials.append((base, code, exercise(base, code), targets))
+            if prefix:
+                edges = exercise(base, code, unit)
+                switch_check(base, code, local, edges)
+                assert all(i >= prefix for i in targets)
+                targets = {i - prefix: target for i, target in targets.items()}
+            else:
+                assert not local
+                edges = exercise(base, code)
+            trials.append((base + prefix, code[prefix:], edges, targets))
         for symbol, owner, lo, offset, n in layout.placements():
             if unit != owner:
                 continue

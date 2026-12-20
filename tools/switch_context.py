@@ -3,7 +3,7 @@ from hashlib import sha256
 
 
 def bind_slice(blob, public, bounds, address, values, functions, code_bindings,
-               table_address, size, digest, preceding=(), table_offset=0):
+               table_address, size, digest, preceding=(), table_offset=0, dense_counts=()):
     # The leaf verifier already checked the complete public and OMF record
     # hashes. Include the private prefix so a changed case addend also fails.
     from verify_c_leaf import parsed_leaf_object
@@ -28,6 +28,7 @@ def bind_slice(blob, public, bounds, address, values, functions, code_bindings,
     tables.append((table_offset, size, None, public))
     code, data, pointers, calls = bind_switch_groups(
         blob, base=base, loaded=False, tables=tables,
+        dense_counts={table_offset: dense_counts} if dense_counts else None,
         data_targets=values, call_targets=functions or {})
     for site in data.keys() | pointers.keys() | calls.keys():
         if site < start < site + 4 or site < end < site + 4:
@@ -79,4 +80,4 @@ def check_tables(blob, layout, filename, routine_rows, table_rows):
                 or len(refs) != row['le_pointers']):
             raise ValueError('Compiler switch table differs')
     offset = getattr(layout, 'TABLE_OFFSETS', {}).get(unit, 0)
-    return ((1, offset, layout.SIZE),)
+    return getattr(layout, 'TABLES', ((1, offset, layout.SIZE),))

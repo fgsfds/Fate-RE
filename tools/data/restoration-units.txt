@@ -931,6 +931,9 @@ fate/player_use_fields pusefld
 fate/player_prefix_fields pprefix
 fate/player_horizontal_lane_fields phlane
 fate/player_prefix_tail_fields pptail
+fate/render_gameplay_frame frcamera /4r /s /or /bt=dos /dFRAME_CAMERA
+fate/render_gameplay_frame frselect /4r /s /or /bt=dos /dFRAME_SELECTION
+fate/render_gameplay_frame frover /4r /s /or /bt=dos /dFRAME_OVERLAY
 fate/render_gameplay_hud rhud
 fate/render_gameplay_view rview
 fate/render_gameplay_view_fields rviewfld

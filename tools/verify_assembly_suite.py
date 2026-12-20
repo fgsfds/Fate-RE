@@ -2644,39 +2644,6 @@ ROUTINES = [
        {site-address: target for site,target in SAVE_PREVIEW_POINTERS.items() if address <= site < address+size})
       for name,address,size in SAVE_PREVIEW_PARTS),
     ('run_menu_loop_entry', 'fate/run_menu_loop.asm', 'run_menu_loop.bin', 0x3963b, 17, {}),
-    ('render_gameplay_frame', 'fate/gameplay_frame.asm', 'gameplay_frame.bin', 0x2c48d, 3376,
-     {53: 0xf70bc, 70: 0xdad9c, 77: 0xacaac, 83: 0xf70bc, 98: 0xacaac, 105: 0xacaec, 114: 0xdad5c, 120: 0xf70bc,
-      139: 0xacaec, 146: 0xaca6c, 155: 0xdad1c, 161: 0xf70bc, 180: 0xaca6c, 193: 0xe2f8c, 200: 0xaca2c, 206:
-      0xf70bc, 221: 0xaca2c, 228: 0xacb2c, 237: 0xdae1c, 243: 0xf70bc, 262: 0xacb2c, 272: 0xe308c, 289: 0xa09fc,
-      302: 0xf70bc, 321: 0xa09fc, 331: 0xe2f1c, 351: 0x93ce0, 366: 0x83c98, 380: 0x3091db, 396: 0x21028a, 406:
-      0xe772c, 414: 0x20fd78, 428: 0xe772c, 436: 0xdad9c, 443: 0xdad5c, 454: 0x93ce0, 483: 0x21028a, 494:
-      0xe772c, 516: 0xdad5c, 523: 0xdad9c, 600: 0xe78bc, 606: 0xdad9c, 612: 0xacaac, 620: 0xdad5c, 626: 0xacaec,
-      634: 0xdad1c, 640: 0xaca6c, 650: 0xe308c, 658: 0xa09fc, 666: 0xe2f8c, 672: 0xaca2c, 694: 0x20fd78, 709:
-      0x21028a, 718: 0xe78bc, 728: 0xe78bc, 738: 0xe78bc, 746: 0x20fd78, 768: 0xe78bc, 780: 0xe772c, 802:
-      0x21028a, 810: 0xe772c, 818: 0x20fd78, 831: 0x21028a, 846: 0xe772c, 864: 0x93ce0, 869: 0x307e90, 875:
-      0x307e8c, 881: 0x307e8c, 897: 0x307e90, 936: 0x2c43d, 994: 0x307e90, 1007: 0x307e8c, 1038: 0x307e90, 1052:
-      0x307e8c, 1089: 0x2c44d, 1316: 0xdacfc, 1361: 0xdacfc, 1368: 0xe308c, 1376: 0xe2f8c, 1383: 0xdad1c, 1391:
-      0xdad9c, 1398: 0xdad5c, 1410: 0xdad5c, 1417: 0xdad9c, 1440: 0x20fd78, 1463: 0x83be8, 1473: 0x83ce8, 1488:
-      0x283c98, 1494: 0x279c9e, 1503: 0x279c9e, 1513: 0x283c98, 1541: 0x83ce8, 1563: 0x83ce8, 1607: 0x83ce8,
-      1637: 0x2713a0, 1647: 0x278020, 1656: 0x2713a0, 1664: 0x278020, 1675: 0x83cfa, 1683: 0xe304c, 1696:
-      0x306b9c, 1709: 0x306b98, 1725: 0x307e7c, 1742: 0x2720ec, 1758: 0x2740ec, 1791: 0x306b90, 1797: 0xe31dc,
-      1823: 0x278020, 1830: 0x2720ec, 1846: 0xdacfc, 1902: 0x83ce8, 1916: 0x306b90, 1922: 0x306b98, 1929:
-      0x306b94, 1936: 0x306b9c, 1946: 0x83ce8, 1991: 0x279c9e, 1999: 0x83cfa, 2007: 0xe304c, 2020: 0x306b9c,
-      2029: 0x306b98, 2041: 0x307e7c, 2058: 0x2720ec, 2072: 0x306b90, 2104: 0x278020, 2111: 0x2720ec, 2120:
-      0x306b90, 2127: 0x306b98, 2133: 0x306b94, 2141: 0x83cfa, 2150: 0xdacfc, 2156: 0x306b9c, 2176: 0x2fc3bc,
-      2208: 0x82be6, 2221: 0x92c2e, 2229: 0x307e88, 2234: 0x92c2e, 2257: 0x92c32, 2268: 0x306b90, 2275:
-      0x306b98, 2282: 0x306b94, 2289: 0x306b9c, 2301: 0x82be6, 2333: 0x307e88, 2339: 0x92c2e, 2351: 0x92c32,
-      2356: 0x307e88, 2361: 0x92c2e, 2372: 0x82be6, 2379: 0x92c32, 2385: 0x92c2e, 2396: 0x82be4, 2406: 0xfdeea,
-      2414: 0xfdee8, 2421: 0x83cfa, 2436: 0xdac8f, 2448: 0xdac8c, 2458: 0xdac8e, 2466: 0xdacfc, 2475: 0xdac8d,
-      2492: 0x2fc3bc, 2499: 0x82be4, 2511: 0x93651, 2517: 0xe793c, 2528: 0xe793c, 2534: 0x83be5, 2540: 0x83be5,
-      2555: 0x82265, 2580: 0xe7e3c, 2598: 0x93bc0, 2607: 0x306b90, 2613: 0x306b98, 2620: 0x306b94, 2627:
-      0x306b9c, 2669: 0x93bc0, 2674: 0x26cdc4, 2690: 0x26cdc4, 2698: 0x280128, 2703: 0x26cdc4, 2726: 0xdacfc,
-      2737: 0x26c6a0, 2745: 0xdacfc, 2788: 0xe2f1c, 2799: 0xfded8, 2827: 0xe2f1c, 2883: 0xff874, 2922: 0xfaa70,
-      2932: 0x9df6c, 2950: 0xff874, 2964: 0x9df6c, 2974: 0x9df6c, 2982: 0xff874, 3025: 0x9df6c, 3048: 0xff874,
-      3061: 0x307e88, 3067: 0xf709c, 3077: 0xff874, 3084: 0x93ce0, 3099: 0x83cfa, 3106: 0x93ce2, 3124: 0x21028a,
-      3131: 0x83cfa, 3154: 0x20fd78, 3172: 0x80570, 3177: 0x9df6c, 3192: 0x9df6c, 3197: 0x9df6c, 3208: 0x307e90,
-      3241: 0x83cda, 3261: 0x80584, 3279: 0x93cdc, 3299: 0x80591, 3316: 0xf7108, 3322: 0x307e88, 3340: 0xe797b,
-      3351: 0xe797b, 3357: 0x83ce8}),
     ('update_player_motion', 'fate/player_motion.asm', 'player_motion.bin', 0x2b3ed, 4176,
      {24: 0xdac8f, 38: 0xf09bc, 59: 0xdacfc, 80: 0xf093c, 88: 0xdad1c, 94: 0xf097c, 106: 0xdad5c, 117: 0xdad9c,
       129: 0xef87c, 135: 0xe30ac, 143: 0xe2f2c, 155: 0x2840c0, 162: 0x2840c2, 169: 0x2840c4, 181: 0xdac8d, 188:
@@ -3732,9 +3699,8 @@ GROUP_SLICES = {
     'main_menu_alignment': (0, 33),
     'main_menu_dispatch': (1, 33),
     'settings_dispatch_alignment': (0, 2),
-    'quadrant_view_dispatch': (0, 3456),
-    'grid_view_dispatch': (16, 3456),
-    'render_gameplay_frame': (80, 3456),
+    'quadrant_view_dispatch': (0, 465),
+    'grid_view_dispatch': (16, 465),
     'level_encounter_spawn_positions': (0, 759),
     'level_encounter_spawn_counts': (128, 759),
     'encounter_spawn_prefix': (161, 759),
@@ -4208,18 +4174,6 @@ DATA_POINTER_SITES = {
     **{name: tuple(site-address for site in SAVE_PREVIEW_POINTERS if address <= site < address+size)
        for name,address,size in SAVE_PREVIEW_PARTS},
     'load_video_settings': (18, 44, 83, 95, 125, 143, 148, 153, 158, 163, 168, 174,),
-    'render_gameplay_frame': (53, 70, 77, 83, 98, 105, 114, 120, 139, 146, 155, 161, 180, 193, 200, 206, 221,
-     228, 237, 243, 262, 272, 289, 302, 321, 331, 351, 366, 380, 396, 406, 414, 428, 436, 443, 454, 483, 494,
-     516, 523, 600, 606, 612, 620, 626, 634, 640, 650, 658, 666, 672, 694, 709, 718, 728, 738, 746, 768, 780,
-     802, 810, 818, 831, 846, 864, 869, 875, 881, 897, 994, 1007, 1038, 1052, 1316, 1361, 1368, 1376, 1383,
-     1391, 1398, 1410, 1417, 1440, 1463, 1473, 1488, 1494, 1503, 1513, 1541, 1563, 1607, 1637, 1647, 1656, 1664,
-     1675, 1683, 1696, 1709, 1725, 1742, 1758, 1791, 1797, 1823, 1830, 1846, 1902, 1916, 1922, 1929, 1936, 1946,
-     1991, 1999, 2007, 2020, 2029, 2041, 2058, 2072, 2104, 2111, 2120, 2127, 2133, 2141, 2150, 2156, 2176, 2208,
-     2221, 2229, 2234, 2257, 2268, 2275, 2282, 2289, 2301, 2333, 2339, 2351, 2356, 2361, 2372, 2379, 2385, 2396,
-     2406, 2414, 2421, 2436, 2448, 2458, 2466, 2475, 2492, 2499, 2511, 2517, 2528, 2534, 2540, 2555, 2580, 2598,
-     2607, 2613, 2620, 2627, 2669, 2674, 2690, 2698, 2703, 2726, 2737, 2745, 2788, 2799, 2827, 2883, 2922, 2932,
-     2950, 2964, 2974, 2982, 3025, 3048, 3061, 3067, 3077, 3084, 3099, 3106, 3124, 3131, 3154, 3172, 3177, 3192,
-     3197, 3208, 3241, 3261, 3279, 3299, 3316, 3322, 3340, 3351, 3357),
     'update_player_motion': (24, 38, 59, 80, 88, 94, 106, 117, 129, 135, 143, 155, 162, 169, 181, 188, 203, 254,
      270, 290, 297, 313, 327, 352, 375, 389, 403, 421, 449, 462, 468, 487, 513, 523, 535, 544, 556, 563, 570,
      605, 616, 633, 648, 658, 676, 689, 694, 699, 717, 722, 727, 734, 740, 745, 751, 757, 769, 778, 796, 853,
@@ -4701,30 +4655,19 @@ for _,_begin,_end,_address in sorted(_player_sections,key=lambda row:row[1])+[(N
     _position=_end
 
 
-# Preserve the dispatch tables and split only the renderer around exact HUD C.
-_hud_original=next(row for row in ROUTINES if row[0]=='render_gameplay_frame')
-ROUTINES.remove(_hud_original)
-_hud_name,_hud_source,_hud_file,_hud_base,_hud_size,_hud_fields=_hud_original
-_hud_offset,_hud_group_size=GROUP_SLICES.pop(_hud_name)
-_hud_data_sites=DATA_POINTER_SITES.pop(_hud_name,())
-_hud_sections=[]
-for _model_name in ('render-gameplay-hud','render-gameplay-view','render-gameplay-view-fields','render-gameplay-viewport','viewport-case-values','render-gameplay-close-hit','render-gameplay-finish','render-gameplay-middle','render-gameplay-setup','render-gameplay-coordinates','render-camera-z-fields','render-gameplay-angle','render-camera-angle-sum','render-gameplay-selection','render-gameplay-world','render-gameplay-timed','render-world-z-field','render-player-parameter','render-overlay-clip','render-gameplay-weapon','render-listener-rank','render-sector-visibility','render-listener-finish'):
-    _hud_model=json.loads((Path(__file__).parent/f'data/{_model_name}.json').read_text(encoding='utf-8'))
-    _hud_sections.extend((at-_hud_base,at-_hud_base+b-a) for _,a,b,at in _hud_model['sections'])
-_hud_sections.sort()
-_position=0
-for _begin,_end in _hud_sections+[(_hud_size,_hud_size)]:
-    if not 0<=_position<=_begin<=_end<=_hud_size:
-        raise ValueError('Renderer HUD C/assembly partition differs')
-    if _position<_begin:
-        _symbol=f'gameplay_renderer_retained_{_position:x}'
-        _fields={site-_position:target for site,target in _hud_fields.items() if _position<=site<_begin}
-        if any(site<bound<site+4 for site in _hud_fields for bound in (_position,_begin)):
-            raise ValueError('Renderer HUD split crosses a fixup')
-        ROUTINES.append((_symbol,_hud_source,_hud_file,_hud_base+_position,_begin-_position,_fields))
-        GROUP_SLICES[_symbol]=(_hud_offset+_position,_hud_group_size)
-        DATA_POINTER_SITES[_symbol]=tuple(site-_position for site in _hud_data_sites if _position<=site<_begin)
-    _position=_end
+# Only the viewport switch branches and tables still use the NASM image.
+import frame_layout as _frame
+_view_targets = {0x3a8: _frame.BASE, 0x441: _frame.BASE + 16}
+for _unit, _start, _, _count in _frame.ranges():
+    if _unit is not None:
+        continue
+    _symbol = f'gameplay_renderer_retained_{_start:x}'
+    _fields = {site - _start: target for site, target in _view_targets.items()
+               if _start <= site < _start + _count}
+    ROUTINES.append((_symbol, 'fate/gameplay_frame.asm', 'gameplay_frame.bin',
+                     _frame.ENTRY + _start, _count, _fields))
+    GROUP_SLICES[_symbol] = (_frame.SIZE + _start - _frame.VIEW_START, 465)
+    DATA_POINTER_SITES[_symbol] = ()
 
 # Translated newline handling is compiled separately from the text output loop.
 _original = next(row for row in ROUTINES if row[0] == 'write_text_window')

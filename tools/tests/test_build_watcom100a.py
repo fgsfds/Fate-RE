@@ -145,6 +145,24 @@ class HistoricalModules(unittest.TestCase):
                     replace(module, dense_counts=counts).bind(b'object')
             bind.assert_called_once()
 
+    def test_bundled_frame_passes_preserve_every_prior_input(self):
+        import frame_layout as layout
+        rows = layout.placements()
+        self.assertEqual((len(rows), sum(n for *_, n in rows)), (94, 647))
+        self.assertEqual({u: sum(n for _, owner, _, _, n in rows if owner == u)
+                          for u in layout.PUBLICS}, {'frcamera': 55, 'frselect': 231, 'frover': 361})
+        self.assertEqual({s for _, _, s, _, _ in rows if 0x343 <= s < 0x34c}, {0x343, 0x347})
+        self.assertEqual(sum(n for unit, _, _, n in layout.ranges() if not unit), 110)
+        self.assertFalse(any(s < layout.VIEW_END and s + n > layout.VIEW_START for _, _, s, _, n in rows))
+        self.assertEqual(alt.gameplay_frame().switch_tables, layout.TABLES)
+        for previous in ([(0, 2), (1, 3)], [(-1, 4)], [(10, 0)], [(layout.LENGTH, 2)]):
+            with self.assertRaisesRegex(ValueError, 'Invalid gameplay placement'):
+                list(layout.partition(previous))
+        for passes in ((), ((1, layout.CAMERA, 0),), ((0, layout.OVERLAY, 1),),
+                       ((0, None, 0),), ((0, layout.CAMERA, -1),), ((0, 'bad', 0),)):
+            with self.assertRaises(ValueError):
+                list(layout.partition([], passes))
+
     def test_cs_dispatch_recognizes_scaled_and_prescaled_offsets_only(self):
         from compare_watcom_markers import switch_prefix_size
         for hx, size in (('2effa7', 3), ('2effa0', 3), ('2eff2485', 4), ('2eff24bd', 4),

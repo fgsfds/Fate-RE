@@ -10,11 +10,11 @@ The rebuilt DOS executable matches all 741,347 bytes of the demo, including
 23,359 LE relocation records. Source recovery continues on `main`.
 
 <!-- code-attribution:start -->
-**Known assembly remaining 13.898%** of 414,639 CODE bytes.
-This includes 36,765 standalone bytes (8.867%, including tables and alignment)
-and 20,862 inline bytes (5.031%).
+**Known assembly remaining 13.755%** of 414,639 CODE bytes.
+This includes 36,118 standalone bytes (8.711%, including tables and alignment)
+and 20,917 inline bytes (5.045%).
 
-C generated **353,799 instruction bytes (85.327%)**.
+C generated **354,391 instruction bytes (85.470%)**.
 Compiler tables and alignment account for 2,661 more bytes.
 Unattributed code accounts for 552 bytes (0.133%).
 

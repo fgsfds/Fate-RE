@@ -72,7 +72,7 @@ class RenderGameplayHud(unittest.TestCase):
     def test_renderer_table_pointers_keep_code_class_and_group_prefix(self):
         import verify_assembly_suite as assembly
         rows=[r for r in assembly.ROUTINES if r[0].startswith('gameplay_renderer_retained_')]
-        self.assertEqual(sum(r[4] for r in rows),757)
+        self.assertEqual(sum(r[4] for r in rows),110)
         for site,target in ((936,0x2c43d),(1089,0x2c44d)):
             address=0x2c48d+site
             row=next(r for r in rows if r[3]<=address<r[3]+r[4])
@@ -80,9 +80,9 @@ class RenderGameplayHud(unittest.TestCase):
             self.assertEqual(row[5][local],target)
             self.assertNotIn(local,assembly.DATA_POINTER_SITES[row[0]])
         for row in rows:
-            self.assertEqual(assembly.GROUP_SLICES[row[0]],(80+row[3]-0x2c48d,3456))
-        self.assertEqual(assembly.GROUP_SLICES['quadrant_view_dispatch'],(0,3456))
-        self.assertEqual(assembly.GROUP_SLICES['grid_view_dispatch'],(16,3456))
+            self.assertEqual(assembly.GROUP_SLICES[row[0]],(80+row[3]-0x2c821,465))
+        self.assertEqual(assembly.GROUP_SLICES['quadrant_view_dispatch'],(0,465))
+        self.assertEqual(assembly.GROUP_SLICES['grid_view_dispatch'],(16,465))
 
     def test_literal_bypass_and_compare_claims_are_required(self):
         blob,model=fixture()

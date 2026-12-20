@@ -645,16 +645,16 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 353,799 | 85.327% |
+| Compiler-generated instructions | 354,391 | 85.470% |
 | Compiler tables and alignment | 2,661 | 0.642% |
-| Inline assembly in C objects | 20,862 | 5.031% |
-| Standalone assembly, tables and alignment | 36,765 | 8.867% |
+| Inline assembly in C objects | 20,917 | 5.045% |
+| Standalone assembly, tables and alignment | 36,118 | 8.711% |
 | Unattributed code | 552 | 0.133% |
-| **Known assembly including inline assembly** | 57,627 | 13.898% |
+| **Known assembly including inline assembly** | 57,035 | 13.755% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. If all unattributed bytes are assembly, the upper bound is
-14.031% of CODE.
+13.888% of CODE.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.
 
 Historical libraries supply the following subset of standalone
@@ -891,10 +891,12 @@ that the whole historical object supplies as inline assembly.
 Watcom 10.0a builds [the full gameplay frame](../src/fate/render_gameplay_frame.c)
 in one object at raw offsets `0x51a3d` through `0x527bc`. It emits 3,321
 instruction bytes from C, 55 inline bytes in eight arithmetic calls and
-80 bytes of viewport tables. The 23 earlier C objects still supply 2,619
-bytes in the bundled build. The historical build replaces 757 standalone
-instruction bytes and both tables. No measured C instructions move to
-inline assembly.
+80 bytes of viewport tables. The bundled build keeps the 2,619 bytes
+from 23 earlier C objects. Three complete Watcom 10.5 passes now supply
+[592 more C bytes and the same 55 inline bytes](../tools/data/watcom-gameplay-frame-transfer.json)
+across 94 placements. The [remaining assembly](../src/fate/gameplay_frame.asm)
+provides 110 instruction bytes and 80 bytes of viewport tables. The
+historical build also compiles those branches and tables.
 
 ### Earlier component snapshot
 

@@ -32,7 +32,8 @@ def verified_switch_tables(inventory, filename, obj):
     import actor_projectile
     import page_presentation
     import menu_renderer
-    for layout in (actor_projectile, page_presentation, menu_renderer):
+    import frame_layout
+    for layout in (actor_projectile, page_presentation, menu_renderer, frame_layout):
         if filename in {name + '.obj' for name in layout.PUBLICS}:
             from switch_context import check_tables
             return check_tables(obj, layout, filename, routine_rows, table_rows)

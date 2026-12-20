@@ -8,7 +8,7 @@ from unicorn import Uc, UC_ARCH_X86, UC_HOOK_CODE, UC_MODE_32
 from unicorn import x86_const as reg
 
 from build_watcom100a import gameplay_frame
-from check_start_hook import DS, image
+from check_start_hook import DS
 from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES
 
 ENTRY, PREFIX, SIZE = 0x2c48d, 80, 3376
@@ -309,7 +309,7 @@ def run(code, base, seen, *, players=1, ratio=31876, mode=3, network=False, back
     cpu.reg_write(ARGS[1], ratio & MASK)
     entry = base + PREFIX
     cpu.hook_add(UC_HOOK_CODE, lambda emu, pc, n, _: seen.add(pc - entry),
-                 None, entry, entry + SIZE - 1)
+                 None, entry, base + len(code) - 1)
     cpu.emu_start(entry, STOP, count=60000)
     assert cpu.reg_read(reg.UC_X86_REG_EIP) == STOP
     assert cpu.reg_read(reg.UC_X86_REG_ESP) == STACK + 4
@@ -333,7 +333,9 @@ def run(code, base, seen, *, players=1, ratio=31876, mode=3, network=False, back
     assert read('cursor_mode', 'B') == (255 if extras and direct else 0)
 
 
-def exercise(base, code):
+def exercise(base, code, unit=None):
+    import frame_layout as layout
+    expected = layout.INSTRUCTIONS[unit] if unit else 844
     seen = set()
     for index, case in enumerate(cases(), 1):
         try:
@@ -342,8 +344,21 @@ def exercise(base, code):
             raise AssertionError((index, case, exc)) from exc
     insns = {a: (mn, ops) for a, _, mn, ops in
              Cs(CS_ARCH_X86, CS_MODE_32).disasm_lite(code[PREFIX:], 0)}
-    assert len(insns) == 844 and set(insns) == seen, {hex(a): insns[a] for a in set(insns) - seen}
-    return index
+    assert len(insns) == expected and set(insns) == seen, {hex(a): insns[a] for a in set(insns) - seen}
+    assert index == 65
+    return seen | {len(code) - PREFIX}
+
+
+def check_switches(base, code, pointers, cuts):
+    slots = set(range(0, PREFIX, 4))
+    assert slots <= pointers.keys()
+    dispatch = sorted(pointers.keys() - slots)
+    assert [pointers[i] for i in dispatch] == [base, base + 16]
+    for pos in dispatch:
+        assert code[pos-3:pos] == bytes.fromhex('2effa7') and pos - PREFIX - 3 in cuts
+    for pos in slots:
+        pc = pointers[pos] - base
+        assert pc < len(code) and pc - PREFIX in cuts
 
 
 def check_generated(module, blob):
@@ -354,13 +369,24 @@ def check_generated(module, blob):
         assert (pointers[0x3f8], pointers[0x491]) == (base, base + 16)
         assert all(base + PREFIX <= pointers[i] < base + len(code) for i in range(0, PREFIX, 4))
         assert len(calls) == 36 and set(calls.values()) == {FUNCTION_ADDRESSES[s] for s in module.calls}
-        exercise(base, code)
+        check_switches(base, code, pointers, exercise(base, code))
+
+
+def check_bundled(executable, build):
+    import frame_layout as layout
+    from renderer_placements import check_passes
+    module = gameplay_frame()
+    repeats = dict(drawrooms_=3, update_sprite_view_=2, drawmasks_=2, rotatesprite_=4, draw_screen_text_=5)
+    calls = {FUNCTION_ADDRESSES[s]: repeats.get(s, 1) for s in module.calls}
+    assert sum(calls.values()) == 36
+    assert module.switch_tables == layout.TABLES
+    check_passes(executable, build, module, layout, exercise, references=dict.fromkeys(layout.PUBLICS, 215),
+                 calls=calls, totals=(94, 647, 20), switch_check=check_switches)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
+    parser.add_argument('build', type=Path)
     args = parser.parse_args()
-    loaded = image(args.executable.read_bytes())
-    count = exercise(ENTRY - PREFIX, loaded[ENTRY - PREFIX:ENTRY + SIZE])
-    print(f'Gameplay frame: {count} scenarios, all 844 instructions')
+    check_bundled(args.executable.read_bytes(), args.build)

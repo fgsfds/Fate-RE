@@ -250,3 +250,12 @@ can give a signed score of INT32_MIN. If no first-round score beats that
 value the index is uninitialized. A bounded fixture seeds the original
 stack slot to check the observed machine behavior. Portable C callers
 must ensure that the first round selects a winner.
+
+Under the bundled 10.5 profile the repeated viewport expressions emit
+41 references to the width and 42 to the height. Naming the common
+edges reduces those counts to five and four respectively, as in the
+10.0a object. The camera pass keeps the uncast comparisons. Full-width
+comparisons and a separate view count produce the selection pass. The
+overlay pass also tests the sixteen-view limit before computing its
+quarter edges. The 65 cases include a nonsequential list of all sixteen
+players and exercise every instruction in all three versions.
