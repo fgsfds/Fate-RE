@@ -886,6 +886,16 @@ the bundled renderer 7,413 compiler bytes. It retains 95 bytes of C
 division, interpolation and tile marking in [the scan pass](../src/engine/rotated_sprite_scan.c)
 that the whole historical object supplies as inline assembly.
 
+### Gameplay rendering
+
+Watcom 10.0a builds [the full gameplay frame](../src/fate/render_gameplay_frame.c)
+in one object at raw offsets `0x51a3d` through `0x527bc`. It emits 3,321
+instruction bytes from C, 55 inline bytes in eight arithmetic calls and
+80 bytes of viewport tables. The 23 earlier C objects still supply 2,619
+bytes in the bundled build. The historical build replaces 757 standalone
+instruction bytes and both tables. No measured C instructions move to
+inline assembly.
+
 ### Earlier component snapshot
 
 The following table records an earlier [component inventory](BINARY-DEPENDENCIES.md#component-inventory).

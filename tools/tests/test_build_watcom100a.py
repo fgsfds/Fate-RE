@@ -128,6 +128,32 @@ class HistoricalModules(unittest.TestCase):
                 replace(module, following=((555, module.symbol),)).bind(b'object')
             bind.assert_called_once()
 
+    def test_gameplay_views_have_two_adjacent_dense_tables(self):
+        from restoration_registry import fixtures
+        module = alt.gameplay_frame()
+        self.assertEqual((module.raw, module.end), (0x51a3d, 0x527bd))
+        self.assertEqual(module.switch_tables, ((1, 0, 16), (1, 16, 64)))
+        self.assertEqual(len(module.data), len(set(module.data)))
+        watch = next(f.objects for f in fixtures() if f.script == module.fixture)
+        self.assertEqual(watch, {Path(n).stem for n in module.replaces if n.endswith('.obj')})
+        with patch('bind_melee_group.bind_switch_groups', return_value=(bytes(3456), {}, {}, {})) as bind:
+            module.bind(b'object', base=0x330000)
+            self.assertEqual(bind.call_args.kwargs['tables'], [(0, 80, 3456, module.symbol)])
+            self.assertEqual(bind.call_args.kwargs['dense_counts'], {0: (4, 16)})
+            for counts in ((0, 20), (True, 19), (4, 15), (5, 16)):
+                with self.assertRaisesRegex(ValueError, '[Dd]ense switch'):
+                    replace(module, dense_counts=counts).bind(b'object')
+            bind.assert_called_once()
+
+    def test_cs_dispatch_recognizes_scaled_and_prescaled_offsets_only(self):
+        from compare_watcom_markers import switch_prefix_size
+        for hx, size in (('2effa7', 3), ('2effa0', 3), ('2eff2485', 4), ('2eff24bd', 4),
+                         ('36ffa7', 0), ('2eff97', 0), ('2effa4', 0), ('2eff24a5', 0),
+                         ('2eff2445', 0), ('2effa5ff', 0), ('ffa7', 0)):
+            prefix = bytes.fromhex(hx)
+            self.assertEqual(switch_prefix_size(prefix + bytes(4), len(prefix)), size, hx)
+            self.assertEqual(switch_prefix_size(prefix + bytes(3), len(prefix)), 0, hx)
+
     def test_single_pass_can_use_a_private_symbol_at_an_explicit_address(self):
         module = replace(alt.page_presentation(), symbol='nextpage_guard_')
         size = module.prefix + module.instructions

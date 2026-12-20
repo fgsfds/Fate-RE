@@ -73,6 +73,22 @@ class JumpTable:
     target_frame: bool = False
 
 
+def switch_prefix_size(code, field):
+    """Length before the disp32 in a Watcom CS-relative jump table dispatch."""
+    if field < 3 or field + 4 > len(code):
+        return 0
+    # jmp dword cs:[index*4+disp32]
+    if field >= 4 and code[field-4:field-1] == b'\x2e\xff\x24':
+        sib = code[field-1]
+        if sib & 0xc7 == 0x85 and (sib >> 3) & 7 != 4:
+            return 4
+    # The compiler can share a pre-scaled offset across several switches.
+    # jmp dword cs:[reg+disp32]. An ESP base would require another SIB.
+    if code[field-3:field-1] == b'\x2e\xff' and code[field-1] & 0xf8 == 0xa0 and code[field-1] != 0xa4:
+        return 3
+    return 0
+
+
 def switch_layout(blob, verified_sizes, expected_offsets=None, *, key_sizes=None, target_frame=False):
     """Verify switches in the declared OMF frame and their optional word keys."""
     segments, publics = read_object(blob)
@@ -89,15 +105,11 @@ def switch_layout(blob, verified_sizes, expected_offsets=None, *, key_sizes=None
     def word(segment, site):
         return int.from_bytes(segments[segment]['data'][site:site + 4], 'little')
 
-    # Discover dispatch fields by the exact jmp dword cs:[index*4+disp32] encoding.
+    # Accept only a typed local field in a recognized jump encoding.
     # The caller subsequently proves each dispatch is an instruction boundary.
     dispatches = []
     for fix in fixes:
-        if not local_dword(fix) or fix.offset < 4:
-            continue
-        code = segments[fix.segment]['data']
-        prefix, first, second, sib = code[fix.offset - 4:fix.offset]
-        if (prefix, first, second) == (0x2e, 0xff, 0x24) and sib & 0xc7 == 0x85 and (sib >> 3) & 7 != 4:
+        if local_dword(fix) and switch_prefix_size(segments[fix.segment]['data'], fix.offset):
             dispatches.append((fix.segment, fix.offset, word(fix.segment, fix.offset)))
     dispatches.sort()
     if len(dispatches) != len(verified_sizes):
@@ -335,9 +347,10 @@ def decode(blob, symbol, marked, tables=()):
         else:
             slot = next((i for i, t in enumerate(tables)
                          if t.segment == segment and t.dispatch_field == item.offset), None)
-            if (slot is None or insn.mnemonic != 'jmp' or insn.size != 8
-                    or insn.bytes[0] != 0x2e or insn.disp_offset != 4 or insn.disp_size != 4
-                    or site != insn.address + 4):
+            prefix_size = switch_prefix_size(insn.bytes, insn.disp_offset)
+            if (slot is None or insn.mnemonic != 'jmp' or not prefix_size
+                    or insn.size != prefix_size + 4 or insn.disp_offset != prefix_size
+                    or insn.disp_size != 4 or site != insn.address + prefix_size):
                 raise ValueError('Nonexternal fixup requires special handling')
             target = ('switch', slot)
         details = (site - insn.address, item.width, item.location, item.relative,
@@ -529,7 +542,7 @@ def compare(ordinary, marked, symbol, verified_tables=(), *, invocation_ranges=N
             b = marked_tables[slot]
             target_a = tuple(base.positions.get(target - base.offset, -1) for target in a.targets)
             target_b = tuple(probe.positions.get(target - probe.offset, -1) for target in b.targets)
-            opcode_size = 1 if kind == 'keys' else 4
+            opcode_size = 1 if kind == 'keys' else original.disp_offset
             unchanged = (original.bytes[:opcode_size] == counting.bytes[:opcode_size]
                          and a.keys == b.keys and target_a == target_b
                          and all(0 <= entry < len(base.instructions) for entry in target_a))

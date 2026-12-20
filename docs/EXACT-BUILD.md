@@ -139,6 +139,16 @@ offsets in the compiler output and the image. Their eight DATA references
 and twelve relative calls come from the object. The standalone renderer
 and its manual pointer list have been retired.
 
+The [gameplay frame](../src/fate/render_gameplay_frame.c) starts with
+four and sixteen viewport targets in two adjacent switch tables. Both
+jumps use a pre-scaled index, `jmp dword cs:[edi+disp32]`. The binder checks
+20 table entries, both dispatch fields, 215 DATA references and 36 calls.
+The [fixture](../tools/check_render_gameplay_frame.py) checks all 844 instructions
+in 65 scenarios. It exercises the original code and the compiler output
+at its original and an alternate address. It checks interpolated camera
+coordinates, view assignment, weapon clipping and restoration, offscreen
+tile locks, timed text and HUD call arguments with bounded callbacks.
+
 Both builds use the same LE packer and must match byte for byte. The second executable,
 objects and `report.json` live in `work/restoration-build/wat100a/`.
 Add `--reference <original.exe>` to compare directly to the pinned original.

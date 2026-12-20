@@ -34,6 +34,23 @@ class Module:
     marker_name: str = ''
     inline_ranges: tuple = ()
     following: tuple = ()
+    dense_counts: tuple = ()
+
+    @property
+    def switch_tables(self):
+        """Segment, offset and size of each dense switch before the first public."""
+        if not self.dense_counts:
+            return ((1, 0, self.prefix),) if self.prefix else ()
+        tables = []
+        offset = 0
+        for count in self.dense_counts:
+            if type(count) is not int or count <= 0:
+                raise ValueError('Invalid dense switch count')
+            tables.append((1, offset, 4 * count))
+            offset += 4 * count
+        if offset != self.prefix:
+            raise ValueError('Dense switches must fill the complete prefix')
+        return tuple(tables)
 
     @property
     def regions(self):
@@ -95,9 +112,10 @@ class Module:
             # Only the first public can have a switch prefix in this registry.
             tables.append((start + self.prefix if start else 0, 0 if start else self.prefix,
                            end + self.prefix, name))
+        counts = {0: tuple(n // 4 for _, _, n in self.switch_tables)} if self.dense_counts else None
         result = bind_switch_groups(
             blob, base=self.raw - 0x25600 if base is None else base, loaded=loaded,
-            tables=tables, data_targets={n: DATA_OFFSETS[n] for n in self.data},
+            tables=tables, dense_counts=counts, data_targets={n: DATA_OFFSETS[n] for n in self.data},
             call_targets={n: FUNCTION_ADDRESSES[n] for n in self.calls})
         if len(result[0]) != self.instructions + self.prefix:
             raise ValueError(f'Wrong complete CODE size for {self.name}')
@@ -215,6 +233,37 @@ def rotated_sprite():
                   'check_rotation', calls, marker_name='rotmark', following=((555, 'dorotatesprite_'),))
 
 
+def gameplay_frame():
+    data = (
+        '_smoothratio', '_posx', '_posy', '_posz', '_horiz', '_zoom', '_oposx', '_oposy',
+        '_oposz', '_ohoriz', '_ozoom', '_ang', '_oang', '_cursectnum', '_numplayers',
+        '_connecthead', '_connectpoint2', '_screenpeek', '_myconnectindex', '_dimensionmode',
+        '_network_enabled', '_video_backend', '_frame2draw', '_frameskipcnt', '_xdim', '_ydim',
+        '_windowx1', '_windowx2', '_windowy1', '_windowy2', '_viewingrange', '_world_tilt',
+        '_waloff', '_totalclock', '_startumost', '_startdmost', '_tilesizx', '_tilesizy',
+        '_overlay_enabled', '_walock', '_detailmode', '_overlay_column_top', '_gotpic',
+        '_show2dsector', '_sector', '_weapon_tile', '_weapon_x_offset', '_weapon_y_offset',
+        '_close_hit_tile', '_close_hit_frame', '_toggled_mode', '_overhead_map_width',
+        '_close_hit_last_tick', '_cachecount', '_weapon_input', '_gameplay_hud_key',
+        '_key_state', '_cursor_mode', '_error_buffer', '_timed_message_source',
+        '_timed_message_length', '_status_message_buffer', '_timed_message_deadline',
+        '_frame_text_message_timeout', '_frame_sync_error', '_frame_missed_packet',
+        '_listener_view_format', '_frame_out_of_sync_text', '_frame_missed_packet_text',
+    )
+    calls = (
+        'dointerpolations_', 'apply_crush_view_kick_', 'restoreinterpolations_', 'setview_',
+        'drawrooms_', 'update_sprite_view_', 'drawmasks_', 'allocache_', 'setviewtotile_',
+        'setviewback_', 'rotatesprite_', 'play_sound_', 'draw_weapon_overlay_',
+        'draw_inventory_panel_', 'draw_status_panel_', 'draw_screen_text_',
+        'animate_ripple_texture_', 'finalize_board_state_', 'clearview_', 'drawmapview_',
+        'draw_map_overlays_', 'format_string_', 'measure_message_', 'draw_status_banner_',
+        'nextpage_',
+    )
+    return Module(Unit('fate/render_gameplay_frame', 'frame100'), 'render_playback_frame_',
+                  3376, 80, data, 'check_render_gameplay_frame', calls, marker_name='fmmark',
+                  dense_counts=(4, 16))
+
+
 MODULES = (
     Module(Unit('fate/sector_panning', 'pan100'), 'update_sector_panning_', 262, 48,
            ('_sector', '_pan_sectors', '_pan_sector_count', '_actor_clock'), 'check_sector_panning'),
@@ -226,6 +275,7 @@ MODULES = (
     drawmapview(),
     draw_map_overlays(),
     rotated_sprite(),
+    gameplay_frame(),
 )
 
 
@@ -252,7 +302,7 @@ def measure_inline(module, stage):
     from compare_watcom_markers import compare
     ordinary = (stage / module.name).read_bytes()
     path = stage / (module.marker_name + '.obj')
-    tables = ((1, 0, module.prefix),) if module.prefix else ()
+    tables = module.switch_tables
     marked = path.read_bytes()
     spans = []
     count = calls = 0

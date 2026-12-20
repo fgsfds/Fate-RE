@@ -201,7 +201,7 @@ commit `e75bb067c0d3eba8f716b7781a5c5b6ec93cc2d4`:
 | Member | SHA-256 | Local consumers |
 | --- | --- | --- |
 | `MULTI.C` | `1dae938eb772e05e424c0185ef6ea83745ea62ba8bb7528846f3a82a77bf467f` | `src/network/netsend.c`, `sendpacket.c`, `getpkt.c`, `netctrl.c`, `serialin.c` |
-| `GAME.C` | `054f06aa497958293fe2224064d25ab752d21fc313c1dd3755ec53999ba3b67d` | `src/fate/receive_packets.c`, `receive_checksums.c`, `receive_parity.c`, `faketimerhandler.c`, `draw_map_overlays.c` |
+| `GAME.C` | `054f06aa497958293fe2224064d25ab752d21fc313c1dd3755ec53999ba3b67d` | `src/fate/receive_packets.c`, `receive_checksums.c`, `receive_parity.c`, `faketimerhandler.c`, `draw_map_overlays.c`, `render_gameplay_frame.c` |
 
 Preserve ordinary-char alias reloads and unsigned wrapping before signed shifts.
 History peer -1 uses proven target DS overlays, not separate portable arrays.
@@ -235,3 +235,18 @@ reload the player index. The rate switch expects a negative sentinel or
 one of 0, 1, 3, 7 and 15. It has no default assignment. The earlier
 position record is three longs wide. All 108 data operands and nine
 relative calls use named external symbols.
+
+The [gameplay frame](../src/fate/render_gameplay_frame.c) adapts
+`drawscreen` from line 3407 of the same `GAME.C`. The viewport cases
+follow lines 3550–3620. Fate omits the player sprite hiding and the
+multiplayer weapon drawing, then adds its own weapon clipping, close hit
+sequence, HUD and message timing. The map scaling call uses a signed
+word for the width. The key state and clock are interrupt-updated and
+volatile.
+
+The view selector assigns the winning index only for scores strictly
+above the previous maximum. A stationary nearby player with age 131,072
+can give a signed score of INT32_MIN. If no first-round score beats that
+value the index is uninitialized. A bounded fixture seeds the original
+stack slot to check the observed machine behavior. Portable C callers
+must ensure that the first round selects a winner.

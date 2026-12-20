@@ -33660,6 +33660,46 @@ DATA_OFFSETS['_player_projectile_overflow'] = 0x1d4
 FUNCTION_ADDRESSES['hitscan_'] = 0x50f15
 FUNCTION_ADDRESSES['drawmapview_'] = 0x59d2c
 FUNCTION_ADDRESSES['draw_map_overlays_'] = 0x3279b
+# Gameplay camera, view selection, HUD and timed messages.
+DATA_OFFSETS.update({
+    '_posx': 0x5ad9c,
+    '_posy': 0x5ad5c,
+    '_posz': 0x5ad1c,
+    '_horiz': 0x62f8c,
+    '_zoom': 0x5ae1c,
+    '_oposx': 0x2caac,
+    '_oposy': 0x2caec,
+    '_oposz': 0x2ca6c,
+    '_ohoriz': 0x2ca2c,
+    '_ozoom': 0x2cb2c,
+    '_ang': 0x6308c,
+    '_oang': 0x209fc,
+    '_cursectnum': 0x5acfc,
+    '_screenpeek': 0x3cfa,
+    '_dimensionmode': 0x62f1c,
+    '_frame2draw': 0x6772c,
+    '_frameskipcnt': 0x678bc,
+    '_world_tilt': 0x3be8,
+    '_overlay_enabled': 0x6304c,
+    '_detailmode': 0x3ce8,
+    '_overlay_column_top': 0x631dc,
+    '_close_hit_tile': 0x2be6,
+    '_close_hit_frame': 0x12c32,
+    '_overhead_map_width': 0x7ded8,
+    '_close_hit_last_tick': 0x12c2e,
+    '_gameplay_hud_key': 0x13651,
+    '_timed_message_source': 0x7aa70,
+    '_timed_message_length': 0x7f874,
+    '_timed_message_deadline': 0x7709c,
+})
+FUNCTION_ADDRESSES.update({
+    'dointerpolations_': 0x345ac,
+    'apply_crush_view_kick_': 0x40b49,
+    'update_sprite_view_': 0x2a32b,
+    'draw_inventory_panel_': 0x11628,
+    'animate_ripple_texture_': 0x2eb57,
+})
+
 # Public names used by the historical rotation unit.
 for _name, _alias in (
     ('dorotatesprite_', 'draw_rotated_sprite_'), ('clippoly4_', 'clip_rotated_sprite_polygon_'),
