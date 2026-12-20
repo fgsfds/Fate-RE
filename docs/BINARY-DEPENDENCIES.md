@@ -477,9 +477,11 @@ supply no additional source coverage.
 
 ### Board entry control
 
-Add the [player initializer](../src/fate/initialize_board_entry.c) to the
-board control using the same compiler, engine objects and plugin. This is
-a link-only test. The host still supplies missing game state and callbacks.
+Link the [player initializer](../src/fate/initialize_board_entry.c),
+[visibility pass](../src/fate/finalize_board_state.c) and
+[board buffers](../src/fate/board_buffers.c) with the board control.
+Use the same compiler, engine objects and plugin. This is a link-only
+test. The host still supplies missing game state and callbacks.
 
 ```powershell
 python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --board-entry
@@ -487,11 +489,11 @@ python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --board-entry 
 ```
 
 WLINK produces a 242,177-byte image with SHA-256
-`3f2cfd071118457c1c7d8aa3a4ece6067d03c9408c1c4885bc22ba88505b247e`.
-Its 7,642 LE records cover 7,639 sites. Four unmodified engine objects and
-14 game objects contribute 8,288 OMF bindings. The map confirms all 481
-public definitions and 639 referenced names. The 14 game objects account
-for 12,501 CODE bytes. The runtime check corroborates 58 of 61 candidates.
+`8458706b983eaa0a68a859484ca04f2e42c79977366e083ea7e959366606f8e2`.
+Its 7,683 LE records cover 7,677 sites. Four unmodified engine objects and
+15 game objects contribute 8,332 OMF bindings. The map confirms all 486
+public definitions and 640 referenced names. The 15 game objects account
+for 13,224 CODE bytes. The runtime check corroborates 58 of 61 candidates.
 
 The host replaces the empty player callback with a 256-byte scratch array.
 The destination loader now calls the compiled function. The loader, startup
@@ -502,10 +504,21 @@ state and the shared sprite positions. All 23 DATA operands agree, including
 the seven palette addends of 191. `ENGINE.OBJ` supplies both `insertsprite_`
 and `makepalookup_` along with `_sprite` and `_show2dsprite`.
 
-The separate reference comparison confirms 12 whole game objects totaling
-6,040 bytes. The same 541-byte initializer object matches in both images.
-The two loaders still need the split compilations described above. The
-initializer and its compiler table were already counted in the exact build.
+The startup loader calls the 723-byte visibility pass. WLINK resolves all
+six `loadtile_` calls to the engine and all 38 DATA operands, including
+the negative displacements in the queue and bitmap loops. Both loaders
+use the floor and drag lists. The timer uses the packet after the queue.
+The four arrays share a 2,754-byte uninitialized segment with offsets 0,
+128, 160 and 2,208. Changing local names affected the order in Watcom trials. The
+experiment preserves the tested names and assigns the public names
+separately. WLINK chooses the base. The reference check independently
+places the segment at DATA + 0x1d08c and checks all four public offsets.
+
+The separate reference comparison confirms 13 whole game objects totaling
+6,763 bytes, including the initializer and visibility pass. The two loaders
+still need the split compilations described above. The exact build already
+counts both functions and the initializer table. The new storage is virtual
+and adds no executable bytes.
 
 ### Sprite motion control
 

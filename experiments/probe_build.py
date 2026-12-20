@@ -27,7 +27,10 @@ typedef struct { unsigned char forward, strafe, turn; short buttons; } Input;
 unsigned char packet[546];
 #else
 unsigned long last_tick;
-unsigned char timer_enabled, network_enabled, packet[546];
+unsigned char timer_enabled, network_enabled;
+#ifndef BOARD_ENTRY_CONTROL
+unsigned char packet[546];
+#endif
 #endif
 Input local_input, previous_local_input, second_player_input;
 Input current_input[16], previous_input[16];
@@ -244,9 +247,9 @@ def build(watcom, external, doors=False, actors=False, pickups=False, boards=Fal
     if teleports:
         extra = '#define TELEPORT_CONTROL\n' + extra + TELEPORT_HOST
         shutil.copyfile(ROOT / 'src/fate/terminal.h', d / 'terminal.h')
-    if board_entry:
-        extra = '#define BOARD_ENTRY_CONTROL\n' + extra
     host = HOST + extra
+    if board_entry:
+        host = '#define BOARD_ENTRY_CONTROL\n' + host
     if inputs:
         state = Path(__file__).with_name('input_host.c').read_text(encoding='ascii')
         host = '#define INPUT_CONTROL\n' + host + state
@@ -285,6 +288,7 @@ def build(watcom, external, doors=False, actors=False, pickups=False, boards=Fal
     overrides = {'event': EVENT_NAMES, 'wanim': FRAME_NAMES, **SEQUENCE_NAMES, **TELEPORT_NAMES}
     if board_entry:
         sources['boardent'] = 'initialize_board_entry'
+        sources['boardfin'] = 'finalize_board_state'
         overrides['boardent'] = BOARD_ENTRY_NAMES
     if sprite_view:
         overrides.update(VIEW_NAMES)
@@ -292,7 +296,17 @@ def build(watcom, external, doors=False, actors=False, pickups=False, boards=Fal
         sources.update(blast='sprite_blast', forcecon='nearby_force_constants')
     for dest, source in sources.items():
         path = ROOT / f'src/fate/{source}.c'
-        if (motion and (dest in MOTION_MODULES or dest in overrides)) or dest == 'boardent':
+        if dest == 'boardfin':
+            # Build the buffer definitions and their queue user in one module.
+            shutil.copyfile(path, d / 'visible.c')
+            shutil.copyfile(ROOT / 'src/fate/board_buffers.c', d / 'buffers.c')
+            (d / 'boardfin.c').write_text(
+                '#pragma aux floorpanninglist "_floor_pan_sectors";\n'
+                '#pragma aux dragsectorlist "_drag_sectors";\n'
+                '#pragma aux sector_queue "_board_sector_queue";\n'
+                '#define board_sector_queue sector_queue\n'
+                '#include "visible.c"\n#include "buffers.c"\n', encoding='ascii')
+        elif (motion and (dest in MOTION_MODULES or dest in overrides)) or dest == 'boardent':
             macros = overrides.get(dest, MOTION_NAMES)
             # The engine exports sprite and sector. Preserve local variables
             # with those names by changing only the external spelling.
@@ -511,6 +525,53 @@ def check_board_entry(scan, positions, definitions, references):
                 engine_calls=[s for s, _ in calls])
 
 
+def check_board_visibility(scan, positions, definitions, references):
+    """Cross-check the traversal, timer, engine and shared BSS after linking."""
+    pos = positions['boardfin.obj']
+    name = 'finalize_board_state_'
+    require(definitions[name] == (1, pos['offset']), 'Board visibility entry')
+    sibling, = pos['companions']
+    size = sibling['segment']['size']
+    require(sibling['status'] == 'virtual_reservation' and sibling['object'] == 2
+            and size == 2754, 'Board buffers must stay uninitialized')
+    start = sibling['offset']
+    arrays = {'_floor_pan_sectors': 0, '_drag_sectors': 128, '_board_sector_queue': 160, '_packet': 2208}
+    for key, offset in arrays.items():
+        require(definitions[key] == (2, start + offset), f'Board storage order for {key}')
+    require(references['_packet'] == definitions['_packet']
+            and any(f['target'].get('external') == '_packet' for f in positions['tick.obj']['bindings']),
+            'Timer packet disagrees with the visibility queue layout')
+    fields, calls = Counter(), []
+    for fix in pos['bindings']:
+        symbol = fix['target']['external']
+        if fix['relative']:
+            calls.append((symbol, fix['addend']))
+        else:
+            require(fix['object'] == 2, f'Board visibility DATA target for {symbol}')
+            fields[symbol, fix['addend']] += 1
+    require(calls == [('loadtile_', 0)] * 6 and sum(fields.values()) == 38, 'Tile calls or DATA count')
+    require(fields['_player_sprite', 0] == 1 and fields['_board_sector_queue', 0] == 2
+            and fields['_board_sector_queue', -2] == 1, 'Sprite or sector queue references')
+    engine, = (item for item in scan['inputs'] if Path(item['path']).name == 'engine.obj')
+    exports = {p['name'].casefold() for p in engine['matches'][0]['publics'] if not p['local']}
+    providers = {symbol for symbol, _ in fields} - {'_player_sprite', '_board_sector_queue'}
+    require(providers == {'_numsectors', '_show2dsector', '_show2dwall', '_show2dsprite',
+                          '_automapping', '_sector', '_wall', '_waloff'}, 'Board engine fields')
+    for symbol in providers | {'loadtile_'}:
+        require(symbol in exports and definitions[symbol] == references[symbol],
+                f'Board visibility engine provider for {symbol}')
+    for symbol in ('_show2dsector', '_show2dwall', '_show2dsprite'):
+        require(fields[symbol, -1] == 1, f'Bitmap loop displacement for {symbol}')
+    if 'boardset.obj' in positions:
+        callers = [f for f in positions['boardset.obj']['bindings'] if f['target'].get('external') == name]
+        require(len(callers) == 1 and callers[0]['relative'] and not callers[0]['addend']
+                and references[name] == definitions[name], 'Board visibility caller')
+        for loader in ('boardset.obj', 'destload.obj'):
+            used = {f['target'].get('external') for f in positions[loader]['bindings']}
+            require({'_floor_pan_sectors', '_drag_sectors'} <= used, f'Board lists in {loader}')
+    return dict(buffer_bytes=size, offsets=arrays, engine_calls=len(calls), data_operands=sum(fields.values()))
+
+
 def check_input_calls(code):
     """Match complete call order, including the packet reader in both images."""
     expected = {
@@ -715,7 +776,7 @@ def measured(d, rekit, path, link_map=None, *, doors=False, actors=False, pickup
     if blast:
         game.append('blast.obj')
     if board_entry:
-        game.append('boardent.obj')
+        game.extend(('boardent.obj', 'boardfin.obj'))
     modules = (*game, *BUILD)
     scan_options = ['--wlink-map', link_map] if link_map is not None else []
     if inputs:
@@ -787,7 +848,8 @@ def measured(d, rekit, path, link_map=None, *, doors=False, actors=False, pickup
                          references=len(pos['bindings']), companions=pos['companions'])
         if key == 'wanim.obj':
             rows[key]['tables'] = frame_tables(d, rekit, path, link_map, pos, paired=paired)
-    require((code, data, virtual) == (132731, 2688, 1107510), 'Unexpected Build coverage')
+    expected_bss = 1107510 + (2754 if board_entry else 0)
+    require((code, data, virtual) == (132731, 2688, expected_bss), 'Unexpected combined coverage')
     totals = (457, 435)
     if inputs:
         totals = (461, 526)
@@ -825,9 +887,10 @@ def measured(d, rekit, path, link_map=None, *, doors=False, actors=False, pickup
         totals = (480, 637) if link_map is not None else (478, 539)
         game_bytes, records = (11960, 8255) if link_map is not None else (5499, 7699)
         if board_entry:
-            totals = (481, 639) if link_map is not None else (479, 545)
-            game_bytes += 541
-            records += 33
+            totals = (486, 640) if link_map is not None else (484, 546)
+            game_bytes += 541 + 723
+            records += 33 + 44
+            rows['boardfin.obj']['visibility'] = check_board_visibility(scan, positions, definitions, references)
             rows['boardent.obj']['initializer'] = check_board_entry(scan, positions, definitions, references)
         require(sum(rows[key]['code_bytes'] for key in game) == game_bytes, 'Board game coverage')
         require(sum(row['references'] for row in rows.values()) == records, 'Board fixup count')
@@ -941,7 +1004,7 @@ def check_other_symbols(d, rekit, path, code_base, outside, *, doors=False, acto
                     pos = 1, base + pub['offset']
                     require(established.setdefault(name, pos) == pos, f'Inconsistent runtime name {name}')
     external_count = (132 if inputs else 224 if blast else 215 if sprite_view else 194 if teleports else 162 if sequences else 158 if frames else 142 if motion else
-                      144 if board_entry else 139 if boards else 129 if pickups else 81 if patrols else 73 if actors else 57 if doors else 47)
+                      143 if board_entry else 139 if boards else 129 if pickups else 81 if patrols else 73 if actors else 57 if doors else 47)
     require(len(outside) == external_count, 'Unexpected external names')
     for name, address in outside.items():
         require(established.get(aliases.get(name, name)) == address, f'Wrong reference target {name}')
@@ -1218,8 +1281,8 @@ def verify(d, rekit, reference=None, doors=False, actors=False, pickups=False, b
     if boards:
         records, digest = (7610, '97e55dc972f3a684d3caf718f41467b2fd5ff7d96e9eb026ee948f03a9398514')
     if board_entry:
-        records, digest = (7642, '3f2cfd071118457c1c7d8aa3a4ece6067d03c9408c1c4885bc22ba88505b247e')
-        require(summary['unique_sites'] == 7639 and image.stat().st_size == 242177, 'Board entry layout')
+        records, digest = (7683, '8458706b983eaa0a68a859484ca04f2e42c79977366e083ea7e959366606f8e2')
+        require(summary['unique_sites'] == 7677 and image.stat().st_size == 242177, 'Board entry layout')
     if blast:
         records, digest = (10659, '2b54c923b35e962f934fd374e57a25bd27acf7138921514f7c2e7356a3764181')
         require(summary['unique_sites'] == 10652 and image.stat().st_size == 316151, 'Blast layout')
@@ -1269,6 +1332,13 @@ def verify(d, rekit, reference=None, doors=False, actors=False, pickups=False, b
                             == original['boardent.obj']['code_address'] + 28, 'Board entry placement')
                 else:
                     require(DATA_OFFSETS['_' + key] == DATA_OFFSETS['_' + shared], f'Wrong alias {key}')
+            info = original['boardfin.obj']['visibility']
+            require(linked['boardfin.obj']['visibility'] == info and
+                    original['boardfin.obj']['code_address'] == FUNCTION_ADDRESSES['finalize_board_state_'],
+                    'Visibility binding drift')
+            start = original['boardfin.obj']['companions'][0]['offset']
+            for key, offset in info['offsets'].items():
+                require(DATA_OFFSETS[key] == start + offset, f'Board buffer position for {key}')
             require(linked['boardent.obj']['initializer'] == original['boardent.obj']['initializer'],
                     'Initializer binding drift')
         if motion:
@@ -1326,7 +1396,7 @@ if __name__ == '__main__':
     extra.add_argument('--motion', action='store_true',
                        help='Extend the board control with sprite setup, motion and event handling')
     extra.add_argument('--board-entry', action='store_true',
-                       help='Link the board loaders with the restored player initializer and palette table')
+                       help='Link the board loaders with player initialization, visibility and shared buffers')
     extra.add_argument('--boards', action='store_true',
                        help='Link the pickup control, both map loaders, interpolation and pan registration')
     extra.add_argument('--pickups', action='store_true',

@@ -214,11 +214,37 @@ class Sweeps(unittest.TestCase):
         sweep.configure(parser)
         base = ['input.c', '--rekit', 'rekit.py']
         kit = Path('pinned')
+        self.assertFalse(parser.parse_args(base).include_bss)
+        self.assertTrue(parser.parse_args(base + ['--include-bss']).include_bss)
         for flags, expected in (([], (None,)), (['--watcom100a', str(kit)], (kit, None)),
                                 (['--watcom100a-only', str(kit)], (kit,))):
             self.assertEqual(sweep.compiler_kits(parser.parse_args(base + flags)), expected)
         with self.assertRaises(argparse.ArgumentError):
             parser.parse_args(base + ['--watcom100a', 'old', '--watcom100a-only', 'other'])
+
+    def test_control_uses_the_selected_scope_for_both_objects(self):
+        def sign(blob, *, include_bss=False):
+            return blob if include_bss else blob[:1]
+
+        control = self.root / 'control.obj'
+        control.write_bytes(b'AB')
+        args = SimpleNamespace(control=control, reference=None, symbol=None, raw_offset=None, size=None)
+        for include_bss, field in ((False, 'same_code_scope'), (True, 'same_code_and_bss')):
+            args.include_bss = include_bss
+            signature = sweep.group_signature(sign, include_bss)
+            target, check = sweep.comparison(args, signature)
+            self.assertEqual(target, dict(control_sha256=digest(control)))
+            self.assertEqual(check(b'AB', signature(b'AB')), {field: True})
+            self.assertEqual(check(b'AC', signature(b'AC')), {field: not include_bss})
+            self.assertEqual(check(b'DB', signature(b'DB')), {field: False})
+
+    def test_legacy_plugin_supports_only_the_default_scope(self):
+        def legacy(blob):
+            return blob.hex()
+
+        self.assertIs(sweep.group_signature(legacy, False), legacy)
+        with self.assertRaisesRegex(ValueError, '2.5.161'):
+            sweep.group_signature(legacy, True)
 
     def test_debug_only_omf_segments_do_not_count_as_payload(self):
         segments = [None, {'cls': 'CODE', 'data': b'code'},

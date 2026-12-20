@@ -42,8 +42,14 @@ Input frame_current_input[16];
 short fountain_wall[16], fountain_count[16], slime_sound_count[17];
 short teleport_count, wall_pan_count, floor_pan_count, drag_count;
 short swing_count, rotating_sector_count, subway_count, pan_sector_count, pan_wall_count;
-short floor_pan_sectors[64], teleport_sectors[64], wall_pan_sectors[64], pan_walls[128];
-short drag_dx[16], drag_dy[16], drag_sectors[16];
+#ifndef BOARD_ENTRY_CONTROL
+short floor_pan_sectors[64];
+#endif
+short teleport_sectors[64], wall_pan_sectors[64], pan_walls[128];
+short drag_dx[16], drag_dy[16];
+#ifndef BOARD_ENTRY_CONTROL
+short drag_sectors[16];
+#endif
 long drag_min_x[16], drag_min_y[16], drag_max_x[16], drag_max_y[16], drag_z[16];
 short rotating_sectors[4], rotating_angle[4];
 long rotating_x[4], rotating_y[4], rotating_wall_x[4][16], rotating_wall_y[4][16];
@@ -62,7 +68,9 @@ long frame_sprite_positions[4096][3], actor_clock, rotate_saved_clock;
 
 void restore_board_actor_sprites(void) {}
 void initialize_board_sprite_state(void) {}
+#ifndef BOARD_ENTRY_CONTROL
 void finalize_board_state(long sector) {}
+#endif
 void init_crush_bank(int bank) {}
 void activate_initial_crushers(int bank) {}
 #ifdef BOARD_ENTRY_CONTROL

@@ -178,8 +178,14 @@ python $rekit omf-groups work/previous-objects --segment CODE --summary
 - Only one representative per CODE byte sequence, public layout and ordered
   fixup set is scored per profile. The executable check expects one complete
   public at offset zero and verifies LE sites, classes and targets when the
-  length matches. The OMF control compares the CODE segment only. Neither
+  length matches. By default the OMF control compares CODE only. Neither
   comparison qualifies production or proves source quality.
+- With matching-decomp 2.5.161 or later, add `--include-bss` when testing
+  uninitialized storage. This separates objects with identical CODE but
+  different BSS segments or public offsets. With `--control` the report
+  uses `same_code_and_bss`. Omit the flag to regroup cached objects by CODE
+  alone. The executable check still requires a single CODE public. Use the
+  historical link and reference checks to establish actual DATA placement.
 - For independent probes with matching-decomp 2.5.156 or later, add
   `--keep-going` to finish the group when Watcom rejects one source.
   Each profile lists rejected paths, digests and compiler diagnostics.

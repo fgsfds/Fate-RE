@@ -257,10 +257,11 @@ from target-image candidate matches. Link-only state remains outside the
 production build.
 
 The [board entry control](BINARY-DEPENDENCIES.md#board-entry-control)
-links a real destination-loader call to the player initializer. WLINK
-places the seven-way palette table and resolves the sprite and palette
-calls to the original engine. Twelve complete game objects match 6,040
-bytes of the demo. The two loader objects still differ.
+links the destination loader to player initialization and the startup
+loader to the visibility pass. WLINK places the seven-way palette table
+and 2,754 bytes of shared uninitialized storage. The timer and both
+loaders use the same buffers as the demo. Thirteen complete game
+objects match 6,763 demo bytes. The two loader objects still differ.
 
 The [sequence and diagnostic control](BINARY-DEPENDENCIES.md#sequence-and-diagnostic-control)
 links 22 game CODE objects and two DATA objects with the four unmodified

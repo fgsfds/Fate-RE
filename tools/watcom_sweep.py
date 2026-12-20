@@ -1,5 +1,7 @@
 """Bounded research sweeps for complete, self-contained Watcom translation units."""
+from functools import partial
 from hashlib import sha256
+import inspect
 import json
 import subprocess
 from pathlib import Path
@@ -36,6 +38,8 @@ def configure(command):
                          help='Report rejected sources separately in research batches and still exit 1')
     command.add_argument('--patience', type=int, default=32, help='Consecutive repeated outputs before stopping, 0 disables')
     command.add_argument('--control', type=Path, help='Compare complete OMF CODE against this control object')
+    command.add_argument('--include-bss', action='store_true',
+                         help='Group by CODE and uninitialized storage layout, including for --control')
     command.add_argument('--symbol', help='Whole function public for a pinned executable comparison')
     command.add_argument('--raw-offset', type=lambda value: int(value, 0))
     command.add_argument('--size', type=lambda value: int(value, 0))
@@ -145,6 +149,14 @@ def compile_chunk(build, jobs, kit, *, trials=None):
         return rejected
 
 
+def group_signature(signature, include_bss):
+    if not include_bss:
+        return signature
+    if 'include_bss' not in inspect.signature(signature).parameters:
+        raise ValueError('--include-bss requires matching-decomp 2.5.161 or newer')
+    return partial(signature, include_bss=True)
+
+
 def comparison(args, signature):
     """Use the project's existing symbolic binder. Never normalize branch or operand bytes."""
     fields = (args.reference, args.symbol, args.raw_offset, args.size)
@@ -153,7 +165,8 @@ def comparison(args, signature):
             return {}, None
         raw = args.control.read_bytes()
         control = signature(raw)
-        return dict(control_sha256=sha256(raw).hexdigest()), lambda blob, key: dict(same_code_scope=key == control)
+        field = 'same_code_and_bss' if args.include_bss else 'same_code_scope'
+        return dict(control_sha256=sha256(raw).hexdigest()), lambda blob, key: {field: key == control}
     if (args.control or any(x is None for x in fields) or not args.symbol or args.size <= 0
             or not 0x35600 <= args.raw_offset < args.raw_offset + args.size <= 0x35600 + 414639):
         raise ValueError('Use --control alone or --reference --symbol --raw-offset --size for a whole CODE unit')
@@ -247,8 +260,9 @@ def profile(args, sources, kit, signature, group_type, check):
             break
     def priority(row):
         result = row.get('comparison', {})
-        return (not (result.get('same_code_scope') or result.get('bytes_equal') and result.get('le_equal')),
-                result.get('le_equal') is not True, result.get('differing_bytes', float('inf')))
+        match = (result.get('same_code_scope') or result.get('same_code_and_bss')
+                 or result.get('bytes_equal') and result.get('le_equal'))
+        return not match, result.get('le_equal') is not True, result.get('differing_bytes', float('inf'))
 
     return dict(profile=name, **seen.summary(), cache_hits=hits, compiled=seen.total-hits,
                 launches=runs, stop=stop, rejected=rejected, unvisited=keys[seen.total+len(rejected):],
@@ -269,6 +283,8 @@ def run(args):
         raise ValueError('Use matching-decomp 2.5.45 or newer with omf-groups')
     sys.path.insert(0, str(root.parent))
     from probe_groups import omf_signature, OutputGroups
+    signature = group_signature(omf_signature, args.include_bss)
+    scope = 'CODE+BSS' if args.include_bss else 'CODE'
     if args.keep_going:
         try:
             from dos_results import watcom_trials
@@ -278,26 +294,26 @@ def run(args):
     if rb.digest(DOSBOX) != rb.DOSBOX_HASH:
         raise ValueError('Unpinned DOSBox')
     sources = candidates(args.sources)
-    target, check = comparison(args, omf_signature)
+    target, check = comparison(args, signature)
     report = args.build / 'sweep.json'
     if args.build.exists() and (not report.is_file() or json.loads(report.read_bytes()).get('kind') != 'watcom-sweep'):
         raise ValueError('Use a new sweep directory or a previous sweep, separate from the exact build')
     args.build.mkdir(exist_ok=True, parents=True)
     state = dict(kind='watcom-sweep', status='pending', production_qualified=False, target=target,
                  sources=sum(map(len, sources.values())), distinct_inputs=len(sources), source_paths=sources,
-                 flags=args.flags,
+                 flags=args.flags, include_bss=args.include_bss,
                  chunk=args.chunk, patience=args.patience, keep_going=args.keep_going, profiles=[])
     rb.write_json(report, state)
     for kit in compiler_kits(args):
-        result = profile(args, sources, kit, omf_signature, OutputGroups, check)
+        result = profile(args, sources, kit, signature, OutputGroups, check)
         state['profiles'].append(result)
         rb.write_json(report, state)
         print(f"{result['profile']}: {result['compiled']} compiled, {result['cache_hits']} cached, "
-              f"{result['new_outputs']} unique CODE outputs, {result['repeats']} repeats, "
+              f"{result['new_outputs']} unique {scope} outputs, {result['repeats']} repeats, "
               f"{len(result['rejected'])} rejected, {len(result['unvisited'])} unvisited")
         if check and result['outputs']:
             best = result['outputs'][0]
-            print('Best CODE representative:', best['representative'], best['comparison'])
+            print(f'Best {scope} representative:', best['representative'], best['comparison'])
     if any(rb.digest(path) != key for key, paths in sources.items() for path in paths):
         raise ValueError('Sweep inputs changed while compiling')
     state['status'] = ('stopped' if any(p['unvisited'] for p in state['profiles']) else
