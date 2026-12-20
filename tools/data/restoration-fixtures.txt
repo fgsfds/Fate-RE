@@ -124,7 +124,7 @@ check_resolve_teleport_destination {exe} {build}/telepdst.obj | telepdst
 check_find_spawn_position {exe} {build}/spawnpos.obj | spawnpos
 check_run_recorded_session {exe} {build}/playrec.obj | playrec
 check_rotatesprite {exe} {build}/rotspr.obj | rotspr
-check_rotation {exe} | rotbasis rotdisp rotentry rotfin rotfour rotgedge rotgtail rotscan rotspr rotsweep rotvert
+check_rotation {exe} {build} | rotpair rotbasis rotdisp rotentry rotfin rotfour rotgedge rotgtail rotscan rotspr rotsweep rotvert
 check_draw_screen_text {exe} {build}/scrntxt.obj | scrntxt
 check_menu_text {exe} {build}/menutext.obj | menutext
 check_menu_marker {exe} {build}/mkrdraw.obj | mkrdraw

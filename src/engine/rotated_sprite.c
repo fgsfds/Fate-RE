@@ -5,6 +5,9 @@
 /* Rotated sprite dispatch and drawing. See docs/BUILD-SOURCE-REFERENCES.md. */
 #define min(a,b) (((a) < (b)) ? (a) : (b))
 #define max(a,b) (((a) > (b)) ? (a) : (b))
+/* Keep comparison operands at full width. Watcom 10.5 otherwise folds
+ * flag tests into byte instructions and changes register allocation. */
+#define TEST_VALUE(x) ((unsigned)(x))
 #define MAXPERMS 512
 #define FP_OFF(p) ((long)(p))
 
@@ -202,7 +205,7 @@ void rotatesprite(long sx, long sy, long z, short a, short picnum,
 
     dorotatesprite(sx,sy,z,a,picnum,dashade,dapalnum,dastat,cx1,cy1,cx2,cy2);
 
-    if ((dastat&128) == 0) return;
+    if (TEST_VALUE(dastat&128) == 0) return;
     if (numpages >= 2)
     {
         per = &permfifo[permhead];
@@ -214,12 +217,12 @@ void rotatesprite(long sx, long sy, long z, short a, short picnum,
         per->cx1 = cx1; per->cy1 = cy1; per->cx2 = cx2; per->cy2 = cy2;
 
         /* Retire queued copies hidden by this opaque sprite. */
-        if (dastat&64)
+        if (TEST_VALUE(dastat&64))
         {
             for(i=permtail;i!=permhead;i=((i+1)&(MAXPERMS-1)))
             {
                 per2 = &permfifo[i];
-                if ((per2->pagesleft&127) == 0) continue;
+                if (TEST_VALUE(per2->pagesleft&127) == 0) continue;
                 if (per2->sx != per->sx) continue;
                 if (per2->sy != per->sy) continue;
                 if (per2->z != per->z) continue;
@@ -251,7 +254,7 @@ void rotatesprite(long sx, long sy, long z, short a, short picnum,
         bx += xv*((row)-oy); \
         by += yv*((row)-oy); \
         oy = (row); \
-        if (dastat&64) { \
+        if (TEST_VALUE(dastat&64)) { \
             if (qlinemode) \
                 qrhlineasm4((endx)-lastx[row], (bx>>16)*ysiz+(by>>16)+bufplc, \
                             0L, 0L, by<<16, ylookup[row]+(endx)+frameplace); \
@@ -275,28 +278,27 @@ void dorotatesprite(long sx, long sy, long z, short a, short picnum,
     char bad;
 
     xsiz = tilesizx[picnum]; ysiz = tilesizy[picnum];
-    if (dastat&16) { xoff = 0; yoff = 0; }
+    if (TEST_VALUE(dastat&16)) { xoff = 0; yoff = 0; }
     else
     {
         xoff = (long)((signed char)((picanm[picnum]>>8)&255))+(xsiz>>1);
         yoff = (long)((signed char)((picanm[picnum]>>16)&255))+(ysiz>>1);
     }
 
-    if (dastat&4) yoff = ysiz-yoff;
+    if (TEST_VALUE(dastat&4)) yoff = ysiz-yoff;
 
     cosang = sintable[(a+512)&2047]; sinang = sintable[a&2047];
 
     /* Convert logical 320 by 200 coordinates to the clip rectangle. */
-    if ((dastat&2) != 0)
+    if (TEST_VALUE(dastat&2) != 0)
     {
-        if ((dastat&8) == 0)
+        if (TEST_VALUE(dastat&8) == 0)
         {
             x = xdimenscale;
             sx = ((cx1+cx2+2)<<15)+scale(sx-(320<<15),xdimen,320);
         }
         else
         {
-
             /* Use the full display width but keep the clip center. */
             x = scale(xdim,yxaspect,320);
             sx = ((cx1+cx2+2)<<15)+scale(sx-(320<<15),xdim,320);
@@ -307,7 +309,7 @@ void dorotatesprite(long sx, long sy, long z, short a, short picnum,
 
     xv = mulscale14(cosang,z);
     yv = mulscale14(sinang,z);
-    if (((dastat&2) != 0) || ((dastat&8) == 0))
+    if ((TEST_VALUE(dastat&2) != 0) || (TEST_VALUE(dastat&8) == 0))
     {
         xv2 = mulscale16(xv,xyaspect);
         yv2 = mulscale16(yv,xyaspect);
@@ -374,7 +376,7 @@ void dorotatesprite(long sx, long sy, long z, short a, short picnum,
     i = divscale32(1L,z);
     xv = mulscale14(sinang,i);
     yv = mulscale14(cosang,i);
-    if (((dastat&2) != 0) || ((dastat&8) == 0))
+    if ((TEST_VALUE(dastat&2) != 0) || (TEST_VALUE(dastat&8) == 0))
     {
         yv2 = mulscale16(-xv,yxaspect);
         xv2 = mulscale16(yv,yxaspect);
@@ -391,11 +393,11 @@ void dorotatesprite(long sx, long sy, long z, short a, short picnum,
     x = (x1<<16)-1-gx1; y = (oy<<16)+65535-gy1;
     bx = dmulscale16(x,xv2,y,xv);
     by = dmulscale16(x,yv2,y,yv);
-    if (dastat&4) { yv = -yv; yv2 = -yv2; by = (ysiz<<16)-1-by; }
+    if (TEST_VALUE(dastat&4)) { yv = -yv; yv2 = -yv2; by = (ysiz<<16)-1-by; }
 
-    if (video_backend == 1)
+    if (TEST_VALUE(video_backend) == 1)
     {
-        if (dastat&128)
+        if (TEST_VALUE(dastat&128))
         {
             if (origbuffermode == 0)
             {
@@ -406,12 +408,12 @@ void dorotatesprite(long sx, long sy, long z, short a, short picnum,
         }
     }
 
-    if ((chainstat == 0) && ((dastat&1) == 0))
+    if ((chainstat == 0) && (TEST_VALUE(dastat&1) == 0))
     {
         /* The four-column path only accepts tiles up to 256 pixels tall. */
-        if (((a&1023) == 0) && (ysiz <= 256))
+        if ((TEST_VALUE(a&1023) == 0) && (ysiz <= 256))
         {
-            if (dastat&64) setupvlineasm(24L); else setupmvlineasm(24L);
+            if (TEST_VALUE(dastat&64)) setupvlineasm(24L); else setupmvlineasm(24L);
             by <<= 8; yv <<= 8; yv2 <<= 8;
 
             palookupoffse[0] = palookupoffse[1] = palookupoffse[2] = palookupoffse[3] = palookupoffs;
@@ -425,7 +427,7 @@ void dorotatesprite(long sx, long sy, long z, short a, short picnum,
                     bx += xv2;
 
                     y1 = uplc[x+xx]; y2 = dplc[x+xx];
-                    if ((dastat&8) == 0)
+                    if (TEST_VALUE(dastat&8) == 0)
                     {
                         if (startumost[x+xx] > y1) y1 = startumost[x+xx];
                         if (startdmost[x+xx] < y2) y2 = startdmost[x+xx];
@@ -447,17 +449,17 @@ void dorotatesprite(long sx, long sy, long z, short a, short picnum,
                 u4 = max(max(y1ve[0],y1ve[1]),max(y1ve[2],y1ve[3]));
                 d4 = min(min(y2ve[0],y2ve[1]),min(y2ve[2],y2ve[3]));
 
-                if (dastat&64)
+                if (TEST_VALUE(dastat&64))
                 {
                     if ((bad != 0) || (u4 >= d4))
                     {
-                        if (!(bad&1))
+                        if (!(TEST_VALUE(bad&1)))
                             COLUMN(prevlineasm1, 0, y2ve[0]-y1ve[0], ylookup[y1ve[0]]+p+0);
-                        if (!(bad&2))
+                        if (!(TEST_VALUE(bad&2)))
                             COLUMN(prevlineasm1, 1, y2ve[1]-y1ve[1], ylookup[y1ve[1]]+p+1);
-                        if (!(bad&4))
+                        if (!(TEST_VALUE(bad&4)))
                             COLUMN(prevlineasm1, 2, y2ve[2]-y1ve[2], ylookup[y1ve[2]]+p+2);
-                        if (!(bad&8))
+                        if (!(TEST_VALUE(bad&8)))
                             COLUMN(prevlineasm1, 3, y2ve[3]-y1ve[3], ylookup[y1ve[3]]+p+3);
                         continue;
                     }
@@ -487,13 +489,13 @@ void dorotatesprite(long sx, long sy, long z, short a, short picnum,
                 {
                     if ((bad != 0) || (u4 >= d4))
                     {
-                        if (!(bad&1))
+                        if (!(TEST_VALUE(bad&1)))
                             COLUMN(mvlineasm1, 0, y2ve[0]-y1ve[0], ylookup[y1ve[0]]+p+0);
-                        if (!(bad&2))
+                        if (!(TEST_VALUE(bad&2)))
                             COLUMN(mvlineasm1, 1, y2ve[1]-y1ve[1], ylookup[y1ve[1]]+p+1);
-                        if (!(bad&4))
+                        if (!(TEST_VALUE(bad&4)))
                             COLUMN(mvlineasm1, 2, y2ve[2]-y1ve[2], ylookup[y1ve[2]]+p+2);
-                        if (!(bad&8))
+                        if (!(TEST_VALUE(bad&8)))
                             COLUMN(mvlineasm1, 3, y2ve[3]-y1ve[3], ylookup[y1ve[3]]+p+3);
                         continue;
                     }
@@ -525,7 +527,7 @@ void dorotatesprite(long sx, long sy, long z, short a, short picnum,
         }
         else
         {
-            if (dastat&64)
+            if (TEST_VALUE(dastat&64))
             {
                 if ((xv2&0x0000ffff) == 0)
                 {
@@ -542,12 +544,12 @@ void dorotatesprite(long sx, long sy, long z, short a, short picnum,
                 setuprmhlineasm4(xv2<<16,yv2<<16,(xv2>>16)*ysiz+(yv2>>16),palookupoffs,ysiz,0L);
 
             y1 = uplc[x1];
-            if (((dastat&8) == 0) && (startumost[x1] > y1)) y1 = startumost[x1];
+            if ((TEST_VALUE(dastat&8) == 0) && (startumost[x1] > y1)) y1 = startumost[x1];
             y2 = y1;
             for(x=x1;x<x2;x++)
             {
                 ny1 = uplc[x]-1; ny2 = dplc[x];
-                if ((dastat&8) == 0)
+                if (TEST_VALUE(dastat&8) == 0)
                 {
                     if (startumost[x]-1 > ny1) ny1 = startumost[x]-1;
                     if (startdmost[x] < ny2) ny2 = startdmost[x];
@@ -593,7 +595,7 @@ void dorotatesprite(long sx, long sy, long z, short a, short picnum,
                     }
                     if (x == x2-1) { bx += xv2; by += yv2; break; }
                     y1 = uplc[x+1];
-                    if (((dastat&8) == 0) && (startumost[x+1] > y1)) y1 = startumost[x+1];
+                    if ((TEST_VALUE(dastat&8) == 0) && (startumost[x+1] > y1)) y1 = startumost[x+1];
                     y2 = y1;
                 }
                 bx += xv2; by += yv2;
@@ -608,9 +610,9 @@ void dorotatesprite(long sx, long sy, long z, short a, short picnum,
     }
     else
     {
-        if ((dastat&1) == 0)
+        if (TEST_VALUE(dastat&1) == 0)
         {
-            if (dastat&64)
+            if (TEST_VALUE(dastat&64))
                 setupspritevline(palookupoffs,(xv>>16)*ysiz,xv<<16,ysiz,yv,0L);
             else
                 msetupspritevline(palookupoffs,(xv>>16)*ysiz,xv<<16,ysiz,yv,0L);
@@ -618,14 +620,14 @@ void dorotatesprite(long sx, long sy, long z, short a, short picnum,
         else
         {
             tsetupspritevline(palookupoffs,(xv>>16)*ysiz,xv<<16,ysiz,yv,0L);
-            if (dastat&32) settransreverse(); else settransnormal();
+            if (TEST_VALUE(dastat&32)) settransreverse(); else settransnormal();
         }
         for(x=x1;x<x2;x++)
         {
             bx += xv2; by += yv2;
 
             y1 = uplc[x]; y2 = dplc[x];
-            if ((dastat&8) == 0)
+            if (TEST_VALUE(dastat&8) == 0)
             {
                 if (startumost[x] > y1) y1 = startumost[x];
                 if (startdmost[x] < y2) y2 = startdmost[x];
@@ -644,15 +646,15 @@ void dorotatesprite(long sx, long sy, long z, short a, short picnum,
             {
                 koutpw(0x3c4,(256<<(x&3))+2);
 
-                if ((dastat&1) != 0) koutpw(0x3ce,4+((x&3)<<8));
+                if (TEST_VALUE(dastat&1) != 0) koutpw(0x3ce,4+((x&3)<<8));
                 p = ylookup[y1]+(x>>2)+chainplace;
             }
             else
             p = ylookup[y1]+x+frameplace;
 
-            if ((dastat&1) == 0)
+            if (TEST_VALUE(dastat&1) == 0)
             {
-                if (dastat&64)
+                if (TEST_VALUE(dastat&64))
                     spritevline(0L,by<<16,y2-y1+1,bx<<16,(bx>>16)*ysiz+(by>>16)+bufplc,p);
                 else
                     mspritevline(0L,by<<16,y2-y1+1,bx<<16,(bx>>16)*ysiz+(by>>16)+bufplc,p);
@@ -666,7 +668,7 @@ void dorotatesprite(long sx, long sy, long z, short a, short picnum,
         }
     }
 
-    if ((video_backend == 1) && (dastat&128) && (origbuffermode == 0))
+    if ((TEST_VALUE(video_backend) == 1) && (TEST_VALUE(dastat&128)) && (origbuffermode == 0))
     {
         buffermode = obuffermode;
         setactivepage(page);

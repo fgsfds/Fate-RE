@@ -121,6 +121,13 @@ then emits all 555 bytes, including the frame setup, argument pushes
 and return. No register constraints or inline instructions are needed.
 The two calls and 18 DATA references retain their original targets.
 
+For the paired object the same unsigned cast also applies to the
+renderer flag masks, the bad-column masks, the angle masked with
+1023 and the video backend test. Leave the chain-mode comparison at
+byte width. Both compilers now agree on the unbound bytes, the public
+offsets 0 and 555, and all 360 ordered symbolic fixups. Marker objects
+agree on the 22 helper expansions.
+
 The complete [hitscan](../src/engine/hitscan.c) follows the function
 starting at line 4520 in the pinned Vanilla Duke `ENGINE.C`. Its packed
 sector, wall and sprite declarations follow `BUILD.H`. This earlier

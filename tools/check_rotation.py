@@ -323,8 +323,37 @@ def check_generated(module, blob):
         exercise(base, code)
 
 
+def check_bundled(executable, build):
+    from le_fixups import read_le_fixups
+    from verify_c_leaf import bind_leaf_details, verify_leaf_relocations
+    import rotation_layout as layout
+    module = rotated_sprite()
+    blob = (build / (layout.OWNER + '.obj')).read_bytes()
+    code, data, local, calls = module.bind(blob)
+    assert code == executable[module.raw:module.end] and not local
+    fields = read_le_fixups(executable)['pointers']
+    verify_leaf_relocations(code, data, fields, ENTRY)
+    check_generated(module, blob)
+    loaded = image(executable)[ENTRY:ENTRY + SIZE]
+    assert module.bind(blob, base=ENTRY, loaded=True)[0] == loaded
+    edges = {a for a, _, _, _ in Cs(CS_ARCH_X86, CS_MODE_32).disasm_lite(code, 0)} | {SIZE}
+    picked = set()
+    for name, unit, dest, source, count in layout.placements():
+        start = WRAPPER + dest
+        assert unit == layout.OWNER and dest == source and start in edges and start + count in edges
+        assert not picked.intersection(range(start, start + count))
+        picked.update(range(start, start + count))
+        part, refs = bind_leaf_details(blob, name, DATA_OFFSETS, address=ENTRY + start,
+                                       functions=FUNCTION_ADDRESSES)
+        assert part == code[start:start + count]
+        verify_leaf_relocations(part, refs, fields, ENTRY + start)
+    assert (len(picked), len(picked.intersection(data)), len(picked.intersection(calls))) == (1288, 8, 12)
+    print('PASS: complete bundled rotation unit and 251 placements')
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
+    parser.add_argument('build', type=Path)
     args = parser.parse_args()
-    exercise(ENTRY, image(args.executable.read_bytes())[ENTRY:ENTRY + SIZE])
+    check_bundled(args.executable.read_bytes(), args.build)

@@ -1,0 +1,3900 @@
+{
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "source_sha256": "338c1973a64d9a7f572eced3ee8c6982de098faa866ce6a70bb7dc1d5b897ce2",
+  "objects": {
+    "rotpair.obj": {
+      "object_sha256": "227407c34ad8b18f2f5bfb54c973865108c8a53edbbd5dba8c2e80df4e5fe1c0",
+      "marker_object_sha256": "1e816ebb33a27f69f2f24728c663f696c401cd784b6d63a7b437a4f2f8b92652"
+    }
+  },
+  "transfers": [
+    {
+      "symbol": "rotation_pass_0000_",
+      "object": "rotpair.obj",
+      "raw_offset": 510380,
+      "bytes": 9,
+      "compiler_bytes": 9,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        0,
+        9
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_004b_",
+      "object": "rotpair.obj",
+      "raw_offset": 510455,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        75,
+        77
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0055_",
+      "object": "rotpair.obj",
+      "raw_offset": 510465,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        85,
+        87
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_00a3_",
+      "object": "rotpair.obj",
+      "raw_offset": 510543,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        163,
+        165
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_00ee_",
+      "object": "rotpair.obj",
+      "raw_offset": 510618,
+      "bytes": 11,
+      "compiler_bytes": 11,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        238,
+        249
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0127_",
+      "object": "rotpair.obj",
+      "raw_offset": 510675,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        295,
+        297
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_012e_",
+      "object": "rotpair.obj",
+      "raw_offset": 510682,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        302,
+        308
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_013a_",
+      "object": "rotpair.obj",
+      "raw_offset": 510694,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        314,
+        316
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_014c_",
+      "object": "rotpair.obj",
+      "raw_offset": 510712,
+      "bytes": 4,
+      "compiler_bytes": 0,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          0,
+          4
+        ]
+      ],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        332,
+        336
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0156_",
+      "object": "rotpair.obj",
+      "raw_offset": 510722,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        342,
+        344
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_015e_",
+      "object": "rotpair.obj",
+      "raw_offset": 510730,
+      "bytes": 4,
+      "compiler_bytes": 0,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          0,
+          4
+        ]
+      ],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        350,
+        354
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0185_",
+      "object": "rotpair.obj",
+      "raw_offset": 510769,
+      "bytes": 6,
+      "compiler_bytes": 0,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ]
+      ],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        389,
+        395
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0195_",
+      "object": "rotpair.obj",
+      "raw_offset": 510785,
+      "bytes": 6,
+      "compiler_bytes": 0,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ]
+      ],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        405,
+        411
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_01a7_",
+      "object": "rotpair.obj",
+      "raw_offset": 510803,
+      "bytes": 6,
+      "compiler_bytes": 0,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ]
+      ],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        423,
+        429
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_01ba_",
+      "object": "rotpair.obj",
+      "raw_offset": 510822,
+      "bytes": 6,
+      "compiler_bytes": 0,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ]
+      ],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        442,
+        448
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_01d7_",
+      "object": "rotpair.obj",
+      "raw_offset": 510851,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        471,
+        473
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_01e7_",
+      "object": "rotpair.obj",
+      "raw_offset": 510867,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        487,
+        489
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_01f6_",
+      "object": "rotpair.obj",
+      "raw_offset": 510882,
+      "bytes": 6,
+      "compiler_bytes": 0,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ]
+      ],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        502,
+        508
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_020d_",
+      "object": "rotpair.obj",
+      "raw_offset": 510905,
+      "bytes": 6,
+      "compiler_bytes": 0,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ]
+      ],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        525,
+        531
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0217_",
+      "object": "rotpair.obj",
+      "raw_offset": 510915,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        535,
+        537
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0299_",
+      "object": "rotpair.obj",
+      "raw_offset": 511045,
+      "bytes": 4,
+      "compiler_bytes": 4,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        665,
+        669
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_02aa_",
+      "object": "rotpair.obj",
+      "raw_offset": 511062,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        682,
+        684
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_02b2_",
+      "object": "rotpair.obj",
+      "raw_offset": 511070,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        690,
+        692
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_02b6_",
+      "object": "rotpair.obj",
+      "raw_offset": 511074,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        694,
+        696
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_02be_",
+      "object": "rotpair.obj",
+      "raw_offset": 511082,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        702,
+        708
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_02d2_",
+      "object": "rotpair.obj",
+      "raw_offset": 511102,
+      "bytes": 4,
+      "compiler_bytes": 4,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        722,
+        726
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_02dc_",
+      "object": "rotpair.obj",
+      "raw_offset": 511112,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        732,
+        734
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_02e4_",
+      "object": "rotpair.obj",
+      "raw_offset": 511120,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        740,
+        742
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_02ec_",
+      "object": "rotpair.obj",
+      "raw_offset": 511128,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        748,
+        750
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_02f4_",
+      "object": "rotpair.obj",
+      "raw_offset": 511136,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        756,
+        762
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0350_",
+      "object": "rotpair.obj",
+      "raw_offset": 511228,
+      "bytes": 4,
+      "compiler_bytes": 4,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        848,
+        852
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0356_",
+      "object": "rotpair.obj",
+      "raw_offset": 511234,
+      "bytes": 4,
+      "compiler_bytes": 4,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        854,
+        858
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0362_",
+      "object": "rotpair.obj",
+      "raw_offset": 511246,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        866,
+        868
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_036a_",
+      "object": "rotpair.obj",
+      "raw_offset": 511254,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        874,
+        876
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_036e_",
+      "object": "rotpair.obj",
+      "raw_offset": 511258,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        878,
+        880
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0376_",
+      "object": "rotpair.obj",
+      "raw_offset": 511266,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        886,
+        892
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0394_",
+      "object": "rotpair.obj",
+      "raw_offset": 511296,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        916,
+        918
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_039c_",
+      "object": "rotpair.obj",
+      "raw_offset": 511304,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        924,
+        926
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_03a4_",
+      "object": "rotpair.obj",
+      "raw_offset": 511312,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        932,
+        934
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_03ac_",
+      "object": "rotpair.obj",
+      "raw_offset": 511320,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        940,
+        946
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_03f3_",
+      "object": "rotpair.obj",
+      "raw_offset": 511391,
+      "bytes": 11,
+      "compiler_bytes": 11,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        1011,
+        1022
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0403_",
+      "object": "rotpair.obj",
+      "raw_offset": 511407,
+      "bytes": 1,
+      "compiler_bytes": 1,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        1027,
+        1028
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_040e_",
+      "object": "rotpair.obj",
+      "raw_offset": 511418,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        1038,
+        1043
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_043a_",
+      "object": "rotpair.obj",
+      "raw_offset": 511462,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        1082,
+        1084
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0451_",
+      "object": "rotpair.obj",
+      "raw_offset": 511485,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        1105,
+        1107
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0459_",
+      "object": "rotpair.obj",
+      "raw_offset": 511493,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        1113,
+        1119
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_048c_",
+      "object": "rotpair.obj",
+      "raw_offset": 511544,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        1164,
+        1166
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0492_",
+      "object": "rotpair.obj",
+      "raw_offset": 511550,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        1170,
+        1172
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_04a6_",
+      "object": "rotpair.obj",
+      "raw_offset": 511570,
+      "bytes": 6,
+      "compiler_bytes": 0,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ]
+      ],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        1190,
+        1196
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_04bc_",
+      "object": "rotpair.obj",
+      "raw_offset": 511592,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        1212,
+        1214
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_04d0_",
+      "object": "rotpair.obj",
+      "raw_offset": 511612,
+      "bytes": 6,
+      "compiler_bytes": 0,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ]
+      ],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        1232,
+        1238
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_04eb_",
+      "object": "rotpair.obj",
+      "raw_offset": 511639,
+      "bytes": 8,
+      "compiler_bytes": 0,
+      "inline_bytes": 8,
+      "inline_offsets": [
+        [
+          0,
+          8
+        ]
+      ],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        1259,
+        1267
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0501_",
+      "object": "rotpair.obj",
+      "raw_offset": 511661,
+      "bytes": 7,
+      "compiler_bytes": 0,
+      "inline_bytes": 7,
+      "inline_offsets": [
+        [
+          0,
+          7
+        ]
+      ],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        1281,
+        1288
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0511_",
+      "object": "rotpair.obj",
+      "raw_offset": 511677,
+      "bytes": 6,
+      "compiler_bytes": 0,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ]
+      ],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        1297,
+        1303
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0523_",
+      "object": "rotpair.obj",
+      "raw_offset": 511695,
+      "bytes": 7,
+      "compiler_bytes": 0,
+      "inline_bytes": 7,
+      "inline_offsets": [
+        [
+          0,
+          7
+        ]
+      ],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        1315,
+        1322
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0532_",
+      "object": "rotpair.obj",
+      "raw_offset": 511710,
+      "bytes": 11,
+      "compiler_bytes": 11,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        1330,
+        1341
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_054d_",
+      "object": "rotpair.obj",
+      "raw_offset": 511737,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        1357,
+        1359
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0567_",
+      "object": "rotpair.obj",
+      "raw_offset": 511763,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        1383,
+        1385
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_05b2_",
+      "object": "rotpair.obj",
+      "raw_offset": 511838,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        1458,
+        1460
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_05b6_",
+      "object": "rotpair.obj",
+      "raw_offset": 511842,
+      "bytes": 4,
+      "compiler_bytes": 4,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        1462,
+        1466
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_05cc_",
+      "object": "rotpair.obj",
+      "raw_offset": 511864,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        1484,
+        1486
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_05d0_",
+      "object": "rotpair.obj",
+      "raw_offset": 511868,
+      "bytes": 4,
+      "compiler_bytes": 4,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        1488,
+        1492
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0607_",
+      "object": "rotpair.obj",
+      "raw_offset": 511923,
+      "bytes": 33,
+      "compiler_bytes": 19,
+      "inline_bytes": 14,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ],
+        [
+          8,
+          14
+        ],
+        [
+          27,
+          33
+        ]
+      ],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        1543,
+        1576
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_063f_",
+      "object": "rotpair.obj",
+      "raw_offset": 511979,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        1599,
+        1601
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_064f_",
+      "object": "rotpair.obj",
+      "raw_offset": 511995,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        1615,
+        1617
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0660_",
+      "object": "rotpair.obj",
+      "raw_offset": 512012,
+      "bytes": 6,
+      "compiler_bytes": 0,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ]
+      ],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        1632,
+        1638
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0677_",
+      "object": "rotpair.obj",
+      "raw_offset": 512035,
+      "bytes": 6,
+      "compiler_bytes": 0,
+      "inline_bytes": 6,
+      "inline_offsets": [
+        [
+          0,
+          6
+        ]
+      ],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        1655,
+        1661
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0681_",
+      "object": "rotpair.obj",
+      "raw_offset": 512045,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        1665,
+        1667
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_06b8_",
+      "object": "rotpair.obj",
+      "raw_offset": 512100,
+      "bytes": 4,
+      "compiler_bytes": 4,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        1720,
+        1724
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_06bf_",
+      "object": "rotpair.obj",
+      "raw_offset": 512107,
+      "bytes": 3,
+      "compiler_bytes": 3,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        1727,
+        1730
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_06c6_",
+      "object": "rotpair.obj",
+      "raw_offset": 512114,
+      "bytes": 1,
+      "compiler_bytes": 1,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        1734,
+        1735
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_06cb_",
+      "object": "rotpair.obj",
+      "raw_offset": 512119,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        1739,
+        1741
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_06da_",
+      "object": "rotpair.obj",
+      "raw_offset": 512134,
+      "bytes": 15,
+      "compiler_bytes": 0,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          15
+        ]
+      ],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        1754,
+        1769
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_06ff_",
+      "object": "rotpair.obj",
+      "raw_offset": 512171,
+      "bytes": 15,
+      "compiler_bytes": 0,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          15
+        ]
+      ],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        1791,
+        1806
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0722_",
+      "object": "rotpair.obj",
+      "raw_offset": 512206,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        1826,
+        1828
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0754_",
+      "object": "rotpair.obj",
+      "raw_offset": 512256,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        1876,
+        1878
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0764_",
+      "object": "rotpair.obj",
+      "raw_offset": 512272,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        1892,
+        1894
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_076e_",
+      "object": "rotpair.obj",
+      "raw_offset": 512282,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        1902,
+        1904
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0790_",
+      "object": "rotpair.obj",
+      "raw_offset": 512316,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        1936,
+        1942
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_079f_",
+      "object": "rotpair.obj",
+      "raw_offset": 512331,
+      "bytes": 11,
+      "compiler_bytes": 11,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        1951,
+        1962
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_07b7_",
+      "object": "rotpair.obj",
+      "raw_offset": 512355,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        1975,
+        1981
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_07c8_",
+      "object": "rotpair.obj",
+      "raw_offset": 512372,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        1992,
+        1998
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_07d7_",
+      "object": "rotpair.obj",
+      "raw_offset": 512387,
+      "bytes": 7,
+      "compiler_bytes": 7,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        2007,
+        2014
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_07e8_",
+      "object": "rotpair.obj",
+      "raw_offset": 512404,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        2024,
+        2026
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0803_",
+      "object": "rotpair.obj",
+      "raw_offset": 512431,
+      "bytes": 4,
+      "compiler_bytes": 4,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        2051,
+        2055
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0844_",
+      "object": "rotpair.obj",
+      "raw_offset": 512496,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        2116,
+        2121
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0858_",
+      "object": "rotpair.obj",
+      "raw_offset": 512516,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        2136,
+        2138
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0863_",
+      "object": "rotpair.obj",
+      "raw_offset": 512527,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        2147,
+        2152
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_08aa_",
+      "object": "rotpair.obj",
+      "raw_offset": 512598,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        2218,
+        2220
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_08b9_",
+      "object": "rotpair.obj",
+      "raw_offset": 512613,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        2233,
+        2235
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_08d3_",
+      "object": "rotpair.obj",
+      "raw_offset": 512639,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        2259,
+        2261
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_08e9_",
+      "object": "rotpair.obj",
+      "raw_offset": 512661,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        2281,
+        2287
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0973_",
+      "object": "rotpair.obj",
+      "raw_offset": 512799,
+      "bytes": 9,
+      "compiler_bytes": 9,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        2419,
+        2428
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0994_",
+      "object": "rotpair.obj",
+      "raw_offset": 512832,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        2452,
+        2454
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0998_",
+      "object": "rotpair.obj",
+      "raw_offset": 512836,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        2456,
+        2458
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_09a6_",
+      "object": "rotpair.obj",
+      "raw_offset": 512850,
+      "bytes": 8,
+      "compiler_bytes": 8,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        2470,
+        2478
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_09b6_",
+      "object": "rotpair.obj",
+      "raw_offset": 512866,
+      "bytes": 8,
+      "compiler_bytes": 8,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        2486,
+        2494
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_09c6_",
+      "object": "rotpair.obj",
+      "raw_offset": 512882,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        2502,
+        2508
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_09dd_",
+      "object": "rotpair.obj",
+      "raw_offset": 512905,
+      "bytes": 8,
+      "compiler_bytes": 8,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        2525,
+        2533
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_09ec_",
+      "object": "rotpair.obj",
+      "raw_offset": 512920,
+      "bytes": 10,
+      "compiler_bytes": 10,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        2540,
+        2550
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_09ff_",
+      "object": "rotpair.obj",
+      "raw_offset": 512939,
+      "bytes": 10,
+      "compiler_bytes": 10,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        2559,
+        2569
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0a13_",
+      "object": "rotpair.obj",
+      "raw_offset": 512959,
+      "bytes": 4,
+      "compiler_bytes": 4,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        2579,
+        2583
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0a40_",
+      "object": "rotpair.obj",
+      "raw_offset": 513004,
+      "bytes": 31,
+      "compiler_bytes": 31,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        2624,
+        2655
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0a6d_",
+      "object": "rotpair.obj",
+      "raw_offset": 513049,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        2669,
+        2671
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0aad_",
+      "object": "rotpair.obj",
+      "raw_offset": 513113,
+      "bytes": 7,
+      "compiler_bytes": 7,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        2733,
+        2740
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0ae6_",
+      "object": "rotpair.obj",
+      "raw_offset": 513170,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        2790,
+        2795
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0af4_",
+      "object": "rotpair.obj",
+      "raw_offset": 513184,
+      "bytes": 7,
+      "compiler_bytes": 7,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        2804,
+        2811
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0b2f_",
+      "object": "rotpair.obj",
+      "raw_offset": 513243,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        2863,
+        2868
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0b3d_",
+      "object": "rotpair.obj",
+      "raw_offset": 513257,
+      "bytes": 11,
+      "compiler_bytes": 11,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        2877,
+        2888
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0b7c_",
+      "object": "rotpair.obj",
+      "raw_offset": 513320,
+      "bytes": 10,
+      "compiler_bytes": 10,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        2940,
+        2950
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0b88_",
+      "object": "rotpair.obj",
+      "raw_offset": 513332,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        2952,
+        2954
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0bd3_",
+      "object": "rotpair.obj",
+      "raw_offset": 513407,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        3027,
+        3029
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0c22_",
+      "object": "rotpair.obj",
+      "raw_offset": 513486,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        3106,
+        3108
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0c71_",
+      "object": "rotpair.obj",
+      "raw_offset": 513565,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        3185,
+        3187
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0cc3_",
+      "object": "rotpair.obj",
+      "raw_offset": 513647,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        3267,
+        3269
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0d02_",
+      "object": "rotpair.obj",
+      "raw_offset": 513710,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        3330,
+        3332
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0d1b_",
+      "object": "rotpair.obj",
+      "raw_offset": 513735,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        3355,
+        3357
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0d34_",
+      "object": "rotpair.obj",
+      "raw_offset": 513760,
+      "bytes": 9,
+      "compiler_bytes": 9,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        3380,
+        3389
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0d64_",
+      "object": "rotpair.obj",
+      "raw_offset": 513808,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        3428,
+        3434
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0d6e_",
+      "object": "rotpair.obj",
+      "raw_offset": 513818,
+      "bytes": 9,
+      "compiler_bytes": 9,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        3438,
+        3447
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0da0_",
+      "object": "rotpair.obj",
+      "raw_offset": 513868,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        3488,
+        3494
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0daa_",
+      "object": "rotpair.obj",
+      "raw_offset": 513878,
+      "bytes": 13,
+      "compiler_bytes": 13,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        3498,
+        3511
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0de0_",
+      "object": "rotpair.obj",
+      "raw_offset": 513932,
+      "bytes": 36,
+      "compiler_bytes": 36,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        3552,
+        3588
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0e12_",
+      "object": "rotpair.obj",
+      "raw_offset": 513982,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        3602,
+        3604
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0e52_",
+      "object": "rotpair.obj",
+      "raw_offset": 514046,
+      "bytes": 7,
+      "compiler_bytes": 7,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        3666,
+        3673
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0e8b_",
+      "object": "rotpair.obj",
+      "raw_offset": 514103,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        3723,
+        3728
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0e99_",
+      "object": "rotpair.obj",
+      "raw_offset": 514117,
+      "bytes": 7,
+      "compiler_bytes": 7,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        3737,
+        3744
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0ed4_",
+      "object": "rotpair.obj",
+      "raw_offset": 514176,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        3796,
+        3801
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0ee2_",
+      "object": "rotpair.obj",
+      "raw_offset": 514190,
+      "bytes": 11,
+      "compiler_bytes": 11,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        3810,
+        3821
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0f21_",
+      "object": "rotpair.obj",
+      "raw_offset": 514253,
+      "bytes": 10,
+      "compiler_bytes": 10,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        3873,
+        3883
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0f2d_",
+      "object": "rotpair.obj",
+      "raw_offset": 514265,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        3885,
+        3887
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0f66_",
+      "object": "rotpair.obj",
+      "raw_offset": 514322,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        3942,
+        3947
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0f78_",
+      "object": "rotpair.obj",
+      "raw_offset": 514340,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        3960,
+        3962
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0fb5_",
+      "object": "rotpair.obj",
+      "raw_offset": 514401,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        4021,
+        4026
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_0fc7_",
+      "object": "rotpair.obj",
+      "raw_offset": 514419,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        4039,
+        4041
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1004_",
+      "object": "rotpair.obj",
+      "raw_offset": 514480,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        4100,
+        4105
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1016_",
+      "object": "rotpair.obj",
+      "raw_offset": 514498,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        4118,
+        4120
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1053_",
+      "object": "rotpair.obj",
+      "raw_offset": 514559,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        4179,
+        4184
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1068_",
+      "object": "rotpair.obj",
+      "raw_offset": 514580,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        4200,
+        4202
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_10a7_",
+      "object": "rotpair.obj",
+      "raw_offset": 514643,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        4263,
+        4265
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_10c0_",
+      "object": "rotpair.obj",
+      "raw_offset": 514668,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        4288,
+        4290
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_10d9_",
+      "object": "rotpair.obj",
+      "raw_offset": 514693,
+      "bytes": 9,
+      "compiler_bytes": 9,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        4313,
+        4322
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1109_",
+      "object": "rotpair.obj",
+      "raw_offset": 514741,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        4361,
+        4367
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1113_",
+      "object": "rotpair.obj",
+      "raw_offset": 514751,
+      "bytes": 9,
+      "compiler_bytes": 9,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        4371,
+        4380
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1145_",
+      "object": "rotpair.obj",
+      "raw_offset": 514801,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        4421,
+        4427
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_114f_",
+      "object": "rotpair.obj",
+      "raw_offset": 514811,
+      "bytes": 9,
+      "compiler_bytes": 9,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        4431,
+        4440
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1181_",
+      "object": "rotpair.obj",
+      "raw_offset": 514861,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        4481,
+        4487
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_118c_",
+      "object": "rotpair.obj",
+      "raw_offset": 514872,
+      "bytes": 3,
+      "compiler_bytes": 3,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        4492,
+        4495
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1195_",
+      "object": "rotpair.obj",
+      "raw_offset": 514881,
+      "bytes": 11,
+      "compiler_bytes": 11,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        4501,
+        4512
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_11c2_",
+      "object": "rotpair.obj",
+      "raw_offset": 514926,
+      "bytes": 4,
+      "compiler_bytes": 4,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        4546,
+        4550
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_11d1_",
+      "object": "rotpair.obj",
+      "raw_offset": 514941,
+      "bytes": 3,
+      "compiler_bytes": 3,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        4561,
+        4564
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_11d8_",
+      "object": "rotpair.obj",
+      "raw_offset": 514948,
+      "bytes": 11,
+      "compiler_bytes": 11,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        4568,
+        4579
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_11ed_",
+      "object": "rotpair.obj",
+      "raw_offset": 514969,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        4589,
+        4594
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_11f7_",
+      "object": "rotpair.obj",
+      "raw_offset": 514979,
+      "bytes": 9,
+      "compiler_bytes": 9,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        4599,
+        4608
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1214_",
+      "object": "rotpair.obj",
+      "raw_offset": 515008,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        4628,
+        4630
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1242_",
+      "object": "rotpair.obj",
+      "raw_offset": 515054,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        4674,
+        4676
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_124f_",
+      "object": "rotpair.obj",
+      "raw_offset": 515067,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        4687,
+        4689
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1259_",
+      "object": "rotpair.obj",
+      "raw_offset": 515077,
+      "bytes": 4,
+      "compiler_bytes": 4,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        4697,
+        4701
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1264_",
+      "object": "rotpair.obj",
+      "raw_offset": 515088,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        4708,
+        4713
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_129a_",
+      "object": "rotpair.obj",
+      "raw_offset": 515142,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        4762,
+        4764
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_12ad_",
+      "object": "rotpair.obj",
+      "raw_offset": 515161,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        4781,
+        4783
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_12c7_",
+      "object": "rotpair.obj",
+      "raw_offset": 515187,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        4807,
+        4809
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_12e1_",
+      "object": "rotpair.obj",
+      "raw_offset": 515213,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        4833,
+        4839
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_12ee_",
+      "object": "rotpair.obj",
+      "raw_offset": 515226,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        4846,
+        4852
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1302_",
+      "object": "rotpair.obj",
+      "raw_offset": 515246,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        4866,
+        4872
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_130f_",
+      "object": "rotpair.obj",
+      "raw_offset": 515259,
+      "bytes": 7,
+      "compiler_bytes": 7,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        4879,
+        4886
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1375_",
+      "object": "rotpair.obj",
+      "raw_offset": 515361,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        4981,
+        4983
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1379_",
+      "object": "rotpair.obj",
+      "raw_offset": 515365,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        4985,
+        4987
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_13af_",
+      "object": "rotpair.obj",
+      "raw_offset": 515419,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        5039,
+        5041
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_13b9_",
+      "object": "rotpair.obj",
+      "raw_offset": 515429,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        5049,
+        5051
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_13e0_",
+      "object": "rotpair.obj",
+      "raw_offset": 515468,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        5088,
+        5093
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_13f3_",
+      "object": "rotpair.obj",
+      "raw_offset": 515487,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        5107,
+        5109
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1406_",
+      "object": "rotpair.obj",
+      "raw_offset": 515506,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        5126,
+        5131
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1419_",
+      "object": "rotpair.obj",
+      "raw_offset": 515525,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        5145,
+        5147
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_142c_",
+      "object": "rotpair.obj",
+      "raw_offset": 515544,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        5164,
+        5169
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_144a_",
+      "object": "rotpair.obj",
+      "raw_offset": 515574,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        5194,
+        5200
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_145a_",
+      "object": "rotpair.obj",
+      "raw_offset": 515590,
+      "bytes": 10,
+      "compiler_bytes": 10,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        5210,
+        5220
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_14fd_",
+      "object": "rotpair.obj",
+      "raw_offset": 515753,
+      "bytes": 10,
+      "compiler_bytes": 10,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        5373,
+        5383
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_150f_",
+      "object": "rotpair.obj",
+      "raw_offset": 515771,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        5391,
+        5397
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_153a_",
+      "object": "rotpair.obj",
+      "raw_offset": 515814,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        5434,
+        5439
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_154d_",
+      "object": "rotpair.obj",
+      "raw_offset": 515833,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        5453,
+        5455
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1560_",
+      "object": "rotpair.obj",
+      "raw_offset": 515852,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        5472,
+        5474
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1570_",
+      "object": "rotpair.obj",
+      "raw_offset": 515868,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        5488,
+        5490
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_158e_",
+      "object": "rotpair.obj",
+      "raw_offset": 515898,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        5518,
+        5524
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_159b_",
+      "object": "rotpair.obj",
+      "raw_offset": 515911,
+      "bytes": 7,
+      "compiler_bytes": 7,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        5531,
+        5538
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1601_",
+      "object": "rotpair.obj",
+      "raw_offset": 516013,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        5633,
+        5635
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1605_",
+      "object": "rotpair.obj",
+      "raw_offset": 516017,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        5637,
+        5639
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_163b_",
+      "object": "rotpair.obj",
+      "raw_offset": 516071,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        5691,
+        5697
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1649_",
+      "object": "rotpair.obj",
+      "raw_offset": 516085,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        5705,
+        5711
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1674_",
+      "object": "rotpair.obj",
+      "raw_offset": 516128,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        5748,
+        5753
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1686_",
+      "object": "rotpair.obj",
+      "raw_offset": 516146,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        5766,
+        5772
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_169a_",
+      "object": "rotpair.obj",
+      "raw_offset": 516166,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        5786,
+        5788
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_16aa_",
+      "object": "rotpair.obj",
+      "raw_offset": 516182,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        5802,
+        5804
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_16bd_",
+      "object": "rotpair.obj",
+      "raw_offset": 516201,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        5821,
+        5826
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_16d0_",
+      "object": "rotpair.obj",
+      "raw_offset": 516220,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        5840,
+        5842
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_16e3_",
+      "object": "rotpair.obj",
+      "raw_offset": 516239,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        5859,
+        5864
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_16f8_",
+      "object": "rotpair.obj",
+      "raw_offset": 516260,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        5880,
+        5886
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_170f_",
+      "object": "rotpair.obj",
+      "raw_offset": 516283,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        5903,
+        5905
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_171f_",
+      "object": "rotpair.obj",
+      "raw_offset": 516299,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        5919,
+        5921
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1732_",
+      "object": "rotpair.obj",
+      "raw_offset": 516318,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        5938,
+        5940
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1742_",
+      "object": "rotpair.obj",
+      "raw_offset": 516334,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        5954,
+        5956
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1763_",
+      "object": "rotpair.obj",
+      "raw_offset": 516367,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        5987,
+        5993
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1770_",
+      "object": "rotpair.obj",
+      "raw_offset": 516380,
+      "bytes": 7,
+      "compiler_bytes": 7,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        6000,
+        6007
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_17fb_",
+      "object": "rotpair.obj",
+      "raw_offset": 516519,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        6139,
+        6145
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1809_",
+      "object": "rotpair.obj",
+      "raw_offset": 516533,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        6153,
+        6159
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1834_",
+      "object": "rotpair.obj",
+      "raw_offset": 516576,
+      "bytes": 14,
+      "compiler_bytes": 14,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        6196,
+        6210
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1862_",
+      "object": "rotpair.obj",
+      "raw_offset": 516622,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        6242,
+        6244
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1883_",
+      "object": "rotpair.obj",
+      "raw_offset": 516655,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        6275,
+        6277
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1892_",
+      "object": "rotpair.obj",
+      "raw_offset": 516670,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        6290,
+        6292
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_18b8_",
+      "object": "rotpair.obj",
+      "raw_offset": 516708,
+      "bytes": 1,
+      "compiler_bytes": 1,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        6328,
+        6329
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_18ca_",
+      "object": "rotpair.obj",
+      "raw_offset": 516726,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        6346,
+        6352
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_18de_",
+      "object": "rotpair.obj",
+      "raw_offset": 516746,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        6366,
+        6372
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_18eb_",
+      "object": "rotpair.obj",
+      "raw_offset": 516759,
+      "bytes": 7,
+      "compiler_bytes": 7,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        6379,
+        6386
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_18fb_",
+      "object": "rotpair.obj",
+      "raw_offset": 516775,
+      "bytes": 7,
+      "compiler_bytes": 7,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        6395,
+        6402
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_191f_",
+      "object": "rotpair.obj",
+      "raw_offset": 516811,
+      "bytes": 7,
+      "compiler_bytes": 7,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        6431,
+        6438
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_197b_",
+      "object": "rotpair.obj",
+      "raw_offset": 516903,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        6523,
+        6525
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1985_",
+      "object": "rotpair.obj",
+      "raw_offset": 516913,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        6533,
+        6535
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1997_",
+      "object": "rotpair.obj",
+      "raw_offset": 516931,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        6551,
+        6557
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_19ae_",
+      "object": "rotpair.obj",
+      "raw_offset": 516954,
+      "bytes": 9,
+      "compiler_bytes": 9,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        6574,
+        6583
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_19c9_",
+      "object": "rotpair.obj",
+      "raw_offset": 516981,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        6601,
+        6607
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_19da_",
+      "object": "rotpair.obj",
+      "raw_offset": 516998,
+      "bytes": 9,
+      "compiler_bytes": 9,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        6618,
+        6627
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_19f5_",
+      "object": "rotpair.obj",
+      "raw_offset": 517025,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        6645,
+        6651
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1a06_",
+      "object": "rotpair.obj",
+      "raw_offset": 517042,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        6662,
+        6667
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1a1f_",
+      "object": "rotpair.obj",
+      "raw_offset": 517067,
+      "bytes": 7,
+      "compiler_bytes": 7,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        6687,
+        6694
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1a38_",
+      "object": "rotpair.obj",
+      "raw_offset": 517092,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        6712,
+        6714
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1a4a_",
+      "object": "rotpair.obj",
+      "raw_offset": 517110,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        6730,
+        6732
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1a62_",
+      "object": "rotpair.obj",
+      "raw_offset": 517134,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        6754,
+        6756
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1a7a_",
+      "object": "rotpair.obj",
+      "raw_offset": 517158,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        6778,
+        6780
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1aa0_",
+      "object": "rotpair.obj",
+      "raw_offset": 517196,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        6816,
+        6818
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1aa7_",
+      "object": "rotpair.obj",
+      "raw_offset": 517203,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        6823,
+        6825
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1aae_",
+      "object": "rotpair.obj",
+      "raw_offset": 517210,
+      "bytes": 9,
+      "compiler_bytes": 9,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        6830,
+        6839
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1b04_",
+      "object": "rotpair.obj",
+      "raw_offset": 517296,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        6916,
+        6918
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1b13_",
+      "object": "rotpair.obj",
+      "raw_offset": 517311,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        6931,
+        6933
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1b2a_",
+      "object": "rotpair.obj",
+      "raw_offset": 517334,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        6954,
+        6956
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1b40_",
+      "object": "rotpair.obj",
+      "raw_offset": 517356,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        6976,
+        6982
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1b53_",
+      "object": "rotpair.obj",
+      "raw_offset": 517375,
+      "bytes": 20,
+      "compiler_bytes": 20,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        6995,
+        7015
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1b96_",
+      "object": "rotpair.obj",
+      "raw_offset": 517442,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        7062,
+        7064
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1bc7_",
+      "object": "rotpair.obj",
+      "raw_offset": 517491,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        7111,
+        7113
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1c12_",
+      "object": "rotpair.obj",
+      "raw_offset": 517566,
+      "bytes": 26,
+      "compiler_bytes": 24,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          24,
+          26
+        ]
+      ],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        7186,
+        7212
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1c35_",
+      "object": "rotpair.obj",
+      "raw_offset": 517601,
+      "bytes": 22,
+      "compiler_bytes": 20,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          20,
+          22
+        ]
+      ],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        7221,
+        7243
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1c6b_",
+      "object": "rotpair.obj",
+      "raw_offset": 517655,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        7275,
+        7277
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1cee_",
+      "object": "rotpair.obj",
+      "raw_offset": 517786,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        7406,
+        7408
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1cf9_",
+      "object": "rotpair.obj",
+      "raw_offset": 517797,
+      "bytes": 7,
+      "compiler_bytes": 7,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        7417,
+        7424
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1d0e_",
+      "object": "rotpair.obj",
+      "raw_offset": 517818,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        7438,
+        7440
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1d1c_",
+      "object": "rotpair.obj",
+      "raw_offset": 517832,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        7452,
+        7454
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1d3b_",
+      "object": "rotpair.obj",
+      "raw_offset": 517863,
+      "bytes": 1,
+      "compiler_bytes": 1,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        7483,
+        7484
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1d40_",
+      "object": "rotpair.obj",
+      "raw_offset": 517868,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        7488,
+        7494
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1d50_",
+      "object": "rotpair.obj",
+      "raw_offset": 517884,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        7504,
+        7506
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1d60_",
+      "object": "rotpair.obj",
+      "raw_offset": 517900,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        7520,
+        7522
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1d69_",
+      "object": "rotpair.obj",
+      "raw_offset": 517909,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        7529,
+        7531
+      ],
+      "compiler_public_bytes": 7561
+    },
+    {
+      "symbol": "rotation_pass_1d7e_",
+      "object": "rotpair.obj",
+      "raw_offset": 517930,
+      "bytes": 11,
+      "compiler_bytes": 11,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "dorotatesprite_",
+      "compiler_slice": [
+        7550,
+        7561
+      ],
+      "compiler_public_bytes": 7561
+    }
+  ]
+}

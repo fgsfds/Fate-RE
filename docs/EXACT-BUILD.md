@@ -132,6 +132,13 @@ and checks the row and column spans, texture positions, palette selection,
 page switches and VGA port writes. Bounded callbacks stand in for the
 external clipping and raster routines.
 
+Watcom 10.5 also compiles both functions from this same file. The fixture
+checks the complete object before using the [complement](../tools/rotation_layout.py)
+of the 328 earlier renderer placements. All 251 new spans use the same
+offsets in the compiler output and the image. Their eight DATA references
+and twelve relative calls come from the object. The standalone renderer
+and its manual pointer list have been retired.
+
 Both builds use the same LE packer and must match byte for byte. The second executable,
 objects and `report.json` live in `work/restoration-build/wat100a/`.
 Add `--reference <original.exe>` to compare directly to the pinned original.

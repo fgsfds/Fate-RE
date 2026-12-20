@@ -113,7 +113,8 @@ class HistoricalModules(unittest.TestCase):
         self.assertEqual(module.regions, ((0, 555, 'rotatesprite_'), (555, 8116, 'dorotatesprite_')))
         self.assertEqual(len(module.data), len(set(module.data)))
         self.assertIn('wat100a/rotmark.obj', alt.artifacts())
-        self.assertIn('draw_rotated_sprite.bin', module.replaces)
+        self.assertFalse(any(n.endswith('.bin') for n in module.replaces))
+        self.assertIn('rotpair.obj', module.replaces)
         watch = next(f.objects for f in fixtures() if f.script == module.fixture)
         self.assertEqual(watch, {Path(n).stem for n in module.replaces if n.endswith('.obj')})
         with patch('bind_melee_group.bind_switch_groups', return_value=(bytes(8116), {}, {}, {})) as bind:
@@ -134,6 +135,18 @@ class HistoricalModules(unittest.TestCase):
             module.bind(b'object', base=0x330000)
             self.assertEqual(bind.call_args.kwargs['tables'], [(0, 24, size, 'nextpage_guard_')])
             self.assertEqual(bind.call_args.kwargs['base'], 0x330000)
+
+    def test_rotation_object_fills_the_complement_of_earlier_c(self):
+        import rotation_layout as layout
+        self.assertEqual(list(layout.gaps([(6, 2), (2, 3)], 9)), [(0, 2), (5, 1), (8, 1)])
+        self.assertEqual(list(layout.gaps([(0, 3), (3, 6)], 9)), [])
+        for ranges in ([(-1, 1)], [(2, 0)], [(1, 3), (3, 2)], [(8, 2)]):
+            with self.assertRaisesRegex(ValueError, 'rotation placement'):
+                list(layout.gaps(ranges, 9))
+        spans = layout.placements()
+        self.assertEqual((len(spans), sum(n for _, _, _, _, n in spans)), (251, 1288))
+        self.assertTrue(all(a == b and unit == layout.OWNER for _, unit, a, b, _ in spans))
+        self.assertEqual(layout.PUBLIC_OFFSETS[layout.OWNER], 555)
 
     def test_rotation_marker_offsets_are_relative_to_their_own_public(self):
         module = alt.rotated_sprite()

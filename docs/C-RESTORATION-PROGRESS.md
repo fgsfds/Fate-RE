@@ -645,16 +645,16 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 352,659 | 85.052% |
+| Compiler-generated instructions | 353,799 | 85.327% |
 | Compiler tables and alignment | 2,661 | 0.642% |
-| Inline assembly in C objects | 20,714 | 4.996% |
-| Standalone assembly, tables and alignment | 38,053 | 9.177% |
+| Inline assembly in C objects | 20,862 | 5.031% |
+| Standalone assembly, tables and alignment | 36,765 | 8.867% |
 | Unattributed code | 552 | 0.133% |
-| **Known assembly including inline assembly** | 58,767 | 14.173% |
+| **Known assembly including inline assembly** | 57,627 | 13.898% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. If all unattributed bytes are assembly, the upper bound is
-14.306% of CODE.
+14.031% of CODE.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.
 
 Historical libraries supply the following subset of standalone
@@ -876,12 +876,15 @@ compiler bytes and 243 inline bytes in 22 helper expansions. This removes
 
 The bundled [queue](../src/engine/rotatesprite.c) also compiles entirely
 from C. The [marker audit](../tools/data/watcom-rotatesprite-inline-transfer.json)
-records the recovery of its last 211 inline bytes. The renderer still
-uses 6,273 compiler bytes and 1,288 standalone bytes. Of the 243 inline
-bytes in the historical object, 95 already have C equivalents in
-[the scan pass](../src/engine/rotated_sprite_scan.c). They come from
-division, interpolation and tile marking. The two builds account for
-those bytes separately. The earlier C remains in use.
+records the recovery of its last 211 inline bytes.
+
+The same paired source reproduces all 8,116 bytes under Watcom 10.5.
+The bundled link keeps 6,273 earlier C bytes and replaces the remaining
+1,288 standalone renderer bytes with [1,140 compiler bytes and 148
+inline bytes](../tools/data/watcom-rotation-transfer.json). This gives
+the bundled renderer 7,413 compiler bytes. It retains 95 bytes of C
+division, interpolation and tile marking in [the scan pass](../src/engine/rotated_sprite_scan.c)
+that the whole historical object supplies as inline assembly.
 
 ### Earlier component snapshot
 

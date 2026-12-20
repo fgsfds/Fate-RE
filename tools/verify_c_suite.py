@@ -8188,12 +8188,14 @@ import page_presentation as _pages
 import hitscan_layout as _hitscan
 import map_view_layout as _map_view
 import overlay_layout as _overlay
+import rotation_layout as _rotation
 import menu_renderer as _menu_rows
 import player_projectile as _player_shot
-for _ranged in (_one_ranged, _two_ranged, _movement, _destination, _setup, _physics, _shot, _player_shot, _pages, _hitscan, _map_view, _overlay, _menu_rows):
+for _ranged in (_one_ranged, _two_ranged, _movement, _destination, _setup, _physics, _shot, _player_shot, _pages, _hitscan, _map_view, _overlay, _rotation, _menu_rows):
     _prefix = _ranged.SIZE if hasattr(_ranged, 'PREFIXES') else 0
     for _unit, (_public, _size, _) in _ranged.PUBLICS.items():
-        _start = _prefix + getattr(_ranged, 'TABLE_OFFSETS', {}).get(_unit, 0)
+        _table = getattr(_ranged, 'TABLE_OFFSETS', {}).get(_unit, 0)
+        _start = getattr(_ranged, 'PUBLIC_OFFSETS', {}).get(_unit, _prefix + _table)
         _prior = getattr(_ranged, 'PRECEDING', {}).get(_unit, ())
         GROUPS[_unit] = (_start + _size, ())
         COMPILER_GROUP_PUBLIC_LAYOUTS[_unit] = _prior + ((_public, _start),)
