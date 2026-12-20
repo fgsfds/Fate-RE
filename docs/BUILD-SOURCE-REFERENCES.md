@@ -53,19 +53,25 @@ python tools/build_inline_evidence.py <Build-source-directory> <path-to-ENGINE.O
 ```
 
 The [audit](../tools/build_inline_evidence.py) verifies all three inputs,
-then compiles ordinary and marked probes of 137 definitions with Watcom
+then compiles ordinary and marked probes of 148 definitions with Watcom
 10.5. It keeps complete expansions of at least six bytes, rejects relocated
 operands and public boundary crossings, and checks longer sequences first.
-This distinguishes the high half of a double product from the prefix of a
-shifted result. Each helper also needs matching calls in the corresponding
-source function. Four functions have more source paths than the historical
-object. Their reviewed `clearbufbyte` counts appear in `FILL_COUNTS`.
+For example, the 27-byte VGA fill starts with the same instructions as
+setting the color. Only the full fill is counted there.
 
-At `cb132963` the 348 expansions of 45 helpers cover 4,240 bytes. The
-assembly inside them totals 3,321 bytes with 10.5 and 3,719 with 10.0a.
-The rest already comes from C. The measured build keeps these owners and
-the exact assembly percentage, including the 20 copies of the byte fill.
-The inventory separates any unrelated instructions on either side.
+Every expansion requires a named call in the historical source function.
+`REVIEWED_COUNTS` records six count differences. Four functions have
+additional paths using `clearbufbyte`. In `clear2dscreen` the three fill
+sizes share one tail. In `draw2dgrid` five of the eleven `mulscale14` calls
+are in mutually exclusive source revisions. The six calls in the
+[earlier grid](../src/engine/draw2dgrid.c) match six object sites.
+
+The 404 expansions of 54 helpers cover 5,604 bytes. At `4fd80aa1` these
+ranges include 3,753 bytes of assembly in the bundled build and 4,159
+in the optional build. This includes 432 newly identified assembly bytes
+in each. The remaining 932 bytes of the 1,364 added here already come
+from C. The planner preserves the measured assembly and keeps the rest
+under its existing compiler attribution.
 
 ## Whole-unit controls
 

@@ -21,9 +21,16 @@ PRAGMAS = 'b5e5dfafa92d1496165a28490e4dc2f13a54edf096a51568bf26fbd103b911a9'
 LEDGER = TOOLS / 'data/build-inline-helpers.json'
 RAW, SIZE = 0x68e0a, 116475
 PINS = {'engine_object': ENGINE, 'engine_source': SOURCE, 'pragma_header': PRAGMAS}
-# These source revisions have additional calls on alternate paths. Only the
-# listed complete 61-byte expansions are supported by the historical object.
-FILL_COUNTS = {'drawsprite': (4, 3), 'owallmost': (6, 3), 'wallmost': (6, 3), 'preparemirror': (3, 2)}
+# Only the named pairs have a reviewed difference between the number of
+# source calls (including alternate revisions) and complete object sites.
+REVIEWED_COUNTS = {
+    ('clearbufbyte', 'drawsprite'): (4, 3),
+    ('clearbufbyte', 'owallmost'): (6, 3),
+    ('clearbufbyte', 'wallmost'): (6, 3),
+    ('clearbufbyte', 'preparemirror'): (3, 2),
+    ('fillscreen16', 'clear2dscreen'): (3, 1),  # One shared tail for all three sizes.
+    ('mulscale14', 'draw2dgrid'): (11, 6),  # Five calls in mutually exclusive alternatives.
+}
 
 
 def digest(blob):
@@ -45,7 +52,8 @@ def witness(header):
     for m in re.finditer(r'^#pragma aux (\w+) =\\\n(.*?)(?=\n\n)', source, re.M | re.S):
         name = m[1]
         if re.fullmatch(r'([dt]?mulscale|divscale)\d*|clearbufbyte|copybufbyte|copybufreverse|'
-                        r'qinterpolatedown16(short)?|klabs', name):
+                        r'qinterpolatedown16(short)?|klabs|ksgn|setcolor16|vlin16(first)?|'
+                        r'drawpixel16|fillscreen16|swap(char2?|short|long)|readmousexy', name):
             declarations.setdefault(name, m.group().rstrip('\\'))
     fragments = []
     for name, pragma in declarations.items():
@@ -55,7 +63,7 @@ def witness(header):
         n = parameters[1].count('[')
         args = [f'a{i}' for i in range(n)]
         params = ', '.join('long ' + a for a in args)
-        returns = name.startswith(('mul', 'dmul', 'tmul', 'div', 'klabs'))
+        returns = name.startswith(('mul', 'dmul', 'tmul', 'div', 'klabs', 'ksgn'))
         kind, op = ('long', 'return ') if returns else ('void', '')
         fragments.append(f'extern {kind} {name}({params});\n{pragma};\n'
                          f'{kind} witness_{name}({params}) {{ {op}{name}({", ".join(args)}); }}\n')
@@ -150,16 +158,15 @@ def generate(directory, obj):
     if len(code) != SIZE:
         raise ValueError('Wrong engine CODE extent')
     helpers = compile_helpers(header)
-    if len(helpers) != 137 or len(set(helpers.values())) != len(helpers):
+    if len(helpers) != 148 or len(set(helpers.values())) != len(helpers):
         raise ValueError('Ambiguous or incomplete helper set')
     sites = match_sites(helpers, code, publics, fixups)
     table = {}
     counts = {symbol: calls(source, symbol) for symbol in sorted({s for s, _ in sites})}
     for (symbol, name), offsets in sorted(sites.items()):
         count = counts[symbol][name]
-        if count != len(offsets):
-            if name != 'clearbufbyte' or FILL_COUNTS.get(symbol) != (count, len(offsets)):
-                continue
+        if count != len(offsets) and REVIEWED_COUNTS.get((name, symbol)) != (count, len(offsets)):
+            continue
         body = helpers[name]
         entry = table.setdefault(name, dict(bytes=len(body), sha256=digest(body), sites={}))
         entry['sites'][symbol] = [hex(off) for off in offsets]

@@ -95,9 +95,21 @@ class HistoricalHelpers(unittest.TestCase):
         self.assertTrue(all(next_step(r) == 'preserve original assembly' and
                             r['implementation'] == 'inline assembly' for r in raw))
 
+    def test_editor_helpers_require_complete_implementations(self):
+        doc = json.loads(helpers.LEDGER.read_bytes())
+        sites = doc['helpers']
+        self.assertEqual(len(sites['drawpixel16']['sites']['draw2dscreen']), 32)
+        self.assertEqual(len(sites['drawpixel16']['sites']['drawline16']), 2)
+        self.assertEqual(len(sites['vlin16first']['sites']['draw2dgrid']), 2)
+        self.assertEqual(len(sites['fillscreen16']['sites']['clear2dscreen']), 1)
+        for (name, function), (_, count) in helpers.REVIEWED_COUNTS.items():
+            self.assertEqual(len(sites[name]['sites'][function]), count)
+        self.assertNotIn('swapshort', sites)
+        self.assertNotIn('swaplong', sites)
+
     def test_reviewed_expansions(self):
         doc = json.loads(helpers.LEDGER.read_bytes())
         self.assertEqual(doc['pins'], helpers.PINS)
         sites = [e['bytes'] for e in doc['helpers'].values() for group in e['sites'].values() for _ in group]
-        self.assertEqual((len(doc['helpers']), len(sites), sum(sites)), (45, 348, 4240))
+        self.assertEqual((len(doc['helpers']), len(sites), sum(sites)), (54, 404, 5604))
         self.assertEqual(sites.count(61), 20)

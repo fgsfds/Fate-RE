@@ -196,6 +196,23 @@
         "drawsprite": ["0xbaad", "0xbb3b"]
       }
     },
+    "drawpixel16": {
+      "bytes": 30,
+      "sha256": "cf1396eeb1be58a30e63fd069d18d0bd2e423672467729c99cd1a604487bd732",
+      "sites": {
+        "draw2dscreen": ["0x11dcf", "0x11df3", "0x11e17", "0x11e3b", "0x11e5f", "0x11e83", "0x11ea7", "0x11ecb", "0x11eef", "0x11f13", "0x11f37", "0x11f58", "0x11f7c", "0x11fa0", "0x11fc1", "0x11fe5", "0x121b7", "0x121db", "0x121ff", "0x12223", "0x12247", "0x1226b", "0x1228f", "0x122b0", "0x122d4", "0x122f8", "0x12319", "0x1233d", "0x12361", "0x12385", "0x123a9", "0x123cd"],
+        "drawline16": ["0x114c1", "0x11546"]
+      }
+    },
+    "fillscreen16": {
+      "bytes": 27,
+      "sha256": "1ecacd65c15c10a1dacf29c1a7ad75b901f29088331fc0848174718992142aaa",
+      "sites": {
+        "clear2dscreen": ["0x1175b"],
+        "qsetmode640350": ["0x115f2"],
+        "qsetmode640480": ["0x116b5", "0x116e1"]
+      }
+    },
     "klabs": {
       "bytes": 6,
       "sha256": "bc046fefbd649416abdc51a45fbb8b3dd2a7fab7c0147a7929108327949cf4e5",
@@ -214,6 +231,13 @@
         "neartag": ["0xed25", "0xed33", "0xed42", "0xed50"],
         "raytrace": ["0x10666", "0x10674", "0x10687", "0x10698"],
         "wallmost": ["0x1b227", "0x1b234", "0x1b3bc", "0x1b3c9"]
+      }
+    },
+    "ksgn": {
+      "bytes": 8,
+      "sha256": "46616a6e7232185c8a7fd54e082d3abad590da6b2295136e77e74449b7403db1",
+      "sites": {
+        "keepaway": ["0x10464", "0x10471"]
       }
     },
     "mulscale10": {
@@ -249,6 +273,7 @@
       "sites": {
         "ceilspritehline": ["0xcba3", "0xcbc5", "0xcbdc", "0xcbec"],
         "dorotatesprite": ["0x13d49", "0x13d5c", "0x141b1", "0x141c4"],
+        "draw2dgrid": ["0x1179f", "0x117b9", "0x11846", "0x11865", "0x1198c", "0x119a6"],
         "draw2dscreen": ["0x11b87", "0x11b9a", "0x11bb9", "0x11bd6", "0x12118", "0x1212e"],
         "drawalls": ["0x2232", "0x286e"],
         "getzrange": ["0x13442", "0x13467"],
@@ -393,6 +418,50 @@
         "drawsprite": ["0xc3b6", "0xc4a5"],
         "owallmost": ["0x1af66"],
         "wallmost": ["0x1b935"]
+      }
+    },
+    "readmousexy": {
+      "bytes": 12,
+      "sha256": "bf64b499c1f7467dd42f6e9b8111e0f52bd1aeea52181adc214402512aa681f2",
+      "sites": {
+        "getmousevalues": ["0x10c42"]
+      }
+    },
+    "setcolor16": {
+      "bytes": 10,
+      "sha256": "50cc33bf2d0184cb614d0b8d7f02fa5e9f303ea8ffda0ad33a2a0c12771a849d",
+      "sites": {
+        "draw2dgrid": ["0x117f4"],
+        "draw2dscreen": ["0x11dc5", "0x121ad"],
+        "drawline16": ["0x112bb"]
+      }
+    },
+    "swapchar": {
+      "bytes": 8,
+      "sha256": "73890ffe7b1cee6d68882830b510f7b62ff20e8b57391ac35629a06fa93a7d39",
+      "sites": {
+        "squarerotatetile": ["0x19dfa"]
+      }
+    },
+    "swapchar2": {
+      "bytes": 16,
+      "sha256": "d9df766be2ee92e18abfde7b67b27b5eacb7e937b96ec72834ea8363bc8c2eb6",
+      "sites": {
+        "squarerotatetile": ["0x19e20"]
+      }
+    },
+    "vlin16": {
+      "bytes": 12,
+      "sha256": "a3e15a8ddd7aa45f7d84ab5fa8ce9502145845582ad995da45628829295a1d2e",
+      "sites": {
+        "drawline16": ["0x1131f"]
+      }
+    },
+    "vlin16first": {
+      "bytes": 48,
+      "sha256": "19cf6ae4bae00158b8c161d9322c98eaf329bdb2788d6a02d02507cc1fc4f921",
+      "sites": {
+        "draw2dgrid": ["0x118b4", "0x1194b"]
       }
     }
   },
