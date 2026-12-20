@@ -48,10 +48,15 @@ def signed(value):
     return value - 0x100000000 if value & 0x80000000 else value
 
 
-def exercise(body, active, owner, collision, *, mode=0, weapon=1):
+def exercise(body, active, owner, collision, *, mode=0, weapon=1,
+             player=(102, -109, 175), lotag=0x5504, extra=0, entry=ENTRY, visited=None):
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
     cpu.mem_map(0x10000, 0x3f0000)
-    cpu.mem_write(ENTRY, body)
+    cpu.mem_write(entry, body)
+    if visited is not None:
+        def record(_cpu, address, _size, _data):
+            visited.add(address - entry)
+        cpu.hook_add(UC_HOOK_CODE, record, begin=entry, end=entry + SIZE - 1)
 
     def write(name, fmt, value, offset=0):
         cpu.mem_write(DATA['_projectile_' + name] + offset, pack(fmt, value))
@@ -64,7 +69,7 @@ def exercise(body, active, owner, collision, *, mode=0, weapon=1):
                              ('player_sprite', '<h', PLAYER), ('player_mode', '<B', mode),
                              ('selected_weapon', '<h', weapon)):
         write(name, fmt, value)
-    for axis, value in zip('xyz', (102, -109, 175)):
+    for axis, value in zip('xyz', player):
         write('player_' + axis, '<i', value)
     for i, sprite in enumerate(active, 1):
         write('list', '<h', sprite, 2 * i)
@@ -73,7 +78,8 @@ def exercise(body, active, owner, collision, *, mode=0, weapon=1):
         for axis, value, speed in zip('xyz', PREVIOUS, (2, -3, -5)):
             write(axis, '<i', value, 44 * sprite)
             write(axis + 'vel', '<h', speed, 44 * sprite)
-    write('lotag', '<h', 0x5504, 44 * TARGET)
+    write('lotag', '<h', lotag, 44 * TARGET)
+    write('extra_high', '<B', extra, 44 * SPRITE)
     write('hitag', '<h', 0x1207, 44 * TARGET)
 
     calls = []
@@ -113,7 +119,7 @@ def exercise(body, active, owner, collision, *, mode=0, weapon=1):
     cpu.mem_write(STACK, pack('<I', STOP) + b'\xa5' * 16)
     for i, register in enumerate(PRESERVED, 1):
         cpu.reg_write(register, 0x88880000 | i)
-    cpu.emu_start(ENTRY, STOP, count=1400)
+    cpu.emu_start(entry, STOP, count=1400)
     assert cpu.reg_read(UC_X86_REG_EIP) == STOP
     assert cpu.reg_read(UC_X86_REG_ESP) == STACK + 4
     assert cpu.mem_read(STACK + 4, 16) == b'\xa5' * 16
@@ -133,7 +139,10 @@ def check(executable, obj):
     assert len(refs) == 42 and len(code) == SIZE and code == executable[raw:raw + SIZE]
     verify_leaf_relocations(code, refs, read_le_fixups(executable)['pointers'], ENTRY)
     relocated, _ = bind_leaf_details(obj, SYMBOL, DATA, address=ENTRY, functions=CALLBACKS)
+    alternate = 0x70000
+    moved, _ = bind_leaf_details(obj, SYMBOL, DATA, address=alternate, functions=CALLBACKS)
     original = bytes(image(executable)[ENTRY:ENTRY + SIZE])
+    assert original == relocated and moved != relocated
     sector = ('sector', SPRITE, OLD_SECTOR)
     sequence = ('sequence', SPRITE)
     close = [MOVEMENT, ('distance', 25), ('damage', -350), sector]
@@ -149,12 +158,34 @@ def check(executable, obj):
         (((SPRITE,), 1, 0x8001), {'weapon': 3}, ((), MIDPOINT, OLD_SECTOR, 0, 0x327, RECOIL,
                                                close + [('remove', SPRITE)])),
         (((SPRITE,), 1, 0x8001), {'mode': 2}, ((), MIDPOINT, OLD_SECTOR, 0, 0, RECOIL, close + [sequence])),
+        (((SPRITE,), 1, 0x8000), {'weapon': 2}, ((), MIDPOINT, OLD_SECTOR, 0, 0x327, RECOIL,
+                                               close + [('remove', SPRITE)])),
+        (((SPRITE,), 1, 0xbfff), {'weapon': 4}, ((), MIDPOINT, OLD_SECTOR, 0, 0, RECOIL, close + [sequence])),
+        (((SPRITE,), 1, 0x8000), {'player': (-151, -105, 175)}, ((), MIDPOINT, OLD_SECTOR, 0, 0, (0, 0, 0),
+            [MOVEMENT, ('distance', 256 * 256), sector, sequence])),
+        (((SPRITE,), 1, 0x8000), {'player': (-150, -105, 175)}, ((), MIDPOINT, OLD_SECTOR, 0, 0x323,
+            (-50, -255 * 16384, 0), [MOVEMENT, ('distance', 255 * 255), ('damage', -350),
+                                     sector, ('remove', SPRITE)])),
+        (((SPRITE,), 0, 0x7fff), {'extra': 0x41}, ((), MIDPOINT, OLD_SECTOR, 0x61, 0, (0, 0, 0),
+                                                   [MOVEMENT, sector, sequence])),
+        (((SPRITE,), 0, 1), {'player': (102, -109, MIDPOINT[2])}, ((), MIDPOINT, OLD_SECTOR, 0, 0,
+            (0, 0, 0), [MOVEMENT, sector, sequence])),
+        (((SPRITE,), 0, 0xc000 + TARGET), {'lotag': 0x5505}, ((), MIDPOINT, OLD_SECTOR, 0, 0, (0, 0, 0),
+            [MOVEMENT, sector, ('hit', TARGET, SPRITE, 0xc000 + TARGET), sequence])),
+        (((SPRITE,), 0, 0xc000), {}, ((), MIDPOINT, OLD_SECTOR, 0, 0, (0, 0, 0),
+            [MOVEMENT, sector, ('hit', 0, SPRITE, 0xc000), sequence])),
     )
-    for body in (original, relocated):
+    from capstone import Cs, CS_ARCH_X86, CS_MODE_32
+    instructions = {pc for pc, *_ in Cs(CS_ARCH_X86, CS_MODE_32).disasm_lite(original, 0)}
+    assert len(instructions) == 169
+    for body, entry in ((original, ENTRY), (relocated, ENTRY), (moved, alternate)):
+        visited = set()
         for args, kwargs, expected in cases:
-            result = exercise(body, *args, **kwargs)
-            assert result == expected, (args, kwargs, result, expected)
-    print(f'PASS: {SIZE} exact bytes, {len(refs)} LE relocations, {len(cases)} projectile scenarios for original and C')
+            result = exercise(body, *args, **kwargs, entry=entry, visited=visited)
+            assert result == expected, (hex(entry), args, kwargs, result, expected)
+        assert visited == instructions, sorted(hex(pc) for pc in visited ^ instructions)
+    print(f'PASS: {SIZE} exact bytes, {len(refs)} LE relocations, {len(cases)} scenarios, '
+          f'{len(instructions)} instructions for original and two C placements')
 
 
 if __name__ == '__main__':
