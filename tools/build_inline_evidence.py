@@ -28,6 +28,8 @@ REVIEWED_COUNTS = {
     ('clearbufbyte', 'owallmost'): (6, 3),
     ('clearbufbyte', 'wallmost'): (6, 3),
     ('clearbufbyte', 'preparemirror'): (3, 2),
+    ('copybufbyte', 'completemirror'): (3, 2),   # Two early paths and a later linear-only variant.
+    ('copybufreverse', 'completemirror'): (3, 2),
     ('fillscreen16', 'clear2dscreen'): (3, 1),  # One shared tail for all three sizes.
     ('mulscale14', 'draw2dgrid'): (11, 6),  # Five calls in mutually exclusive alternatives.
 }
@@ -166,14 +168,15 @@ def engine_calls(source, name):
     return calls(early_scan(source, name) if name in EARLY_SCANS else source, name)
 
 
-RELOCATED = ('setgotpic', 'nsqrtasm')
+RELOCATED = ('setgotpic', 'nsqrtasm', 'ksqrtasm')
 
 
 def relocated_witness(source):
     from mark_watcom_aux import instrument
     pieces = ['extern unsigned char walock[], gotpic[], pow2char[];',
               'extern unsigned short sqrtable[];', 'extern long fpuasm;']
-    for name, arg, result, op in (('setgotpic', 'short', 'void', ''), ('nsqrtasm', 'long', 'long', 'return ')):
+    for name, arg, result, op in (('setgotpic', 'short', 'void', ''), ('nsqrtasm', 'long', 'long', 'return '),
+                                  ('ksqrtasm', 'long', 'long', 'return ')):
         # The first nsqrtasm is the original x87 version.
         start = source.index('#pragma aux ' + name + ' =')
         pragma = source[start:source.index('\n\n', start)].rstrip('\\')
@@ -182,7 +185,7 @@ def relocated_witness(source):
     normal = '\n'.join(pieces)+'\n'
     marked, count = instrument(normal)
     if count != len(RELOCATED):
-        raise ValueError('Expected two engine helpers')
+        raise ValueError('Expected three engine helpers')
     return normal, marked
 
 
@@ -191,7 +194,7 @@ def check_local_table(row, hit, engine):
     from verify_c_leaf import DATA_OFFSETS
     segments, publics, *_ = engine
     table = '_sqrtable'
-    if row['name'] != 'nsqrtasm':
+    if row['name'] not in ('nsqrtasm', 'ksqrtasm'):
         raise ValueError('Unreviewed helper binding change')
     fields = hit['local_references']
     expected = [hit['offset'] + f['offset'] for f in row['fixups'] if f['target'] == table]
@@ -208,6 +211,17 @@ def check_local_table(row, hit, engine):
         sites = [value for seg, value, symbol in publics if seg == segment and symbol == name]
         if len(sites) != 1 or DATA_OFFSETS[name] - sites[0] + offset != DATA_OFFSETS[table]:
             raise ValueError('Inconsistent BSS base at ' + name)
+
+
+def relocated_calls(source, public, helper):
+    # The early radius calculation in the released source is inside
+    # clipmove. The object still has a separate getcliplines public.
+    if (public, helper) == ('getcliplines', 'ksqrtasm'):
+        radius = 'rad = ksqrtasm(gx*gx + gy*gy) + MAXCLIPDIST+walldist + 8;'
+        if source.count(radius) != 1 or engine_calls(source, public)[helper]:
+            raise ValueError('Unexpected clip radius source')
+        public = 'clipmove'
+    return engine_calls(source, public)[helper]
 
 
 def relocated_sites(source, engine, obj, rekit):
@@ -253,14 +267,15 @@ def relocated_sites(source, engine, obj, rekit):
             raise ValueError('Incorrect witness fixup signature for ' + name)
         sites = {}
         hits = row['candidates'] + row['scope_changes']
-        if len(hits) != {'setgotpic': 10, 'nsqrtasm': 8}[name]:
+        if len(hits) != {'setgotpic': 10, 'nsqrtasm': 8, 'ksqrtasm': 9}[name]:
             raise ValueError('Incomplete helper site list for ' + name)
         for hit in hits:
             if 'local_references' in hit:
                 check_local_table(row, hit, engine)
             symbol = hit['public'].removesuffix('_')
             sites.setdefault(symbol, []).append(hit['offset'])
-        if not sites or any(engine_calls(source, key)[name] != len(offsets) for key, offsets in sites.items()):
+        if not sites or any(relocated_calls(source, key, name) != len(offsets)
+                            for key, offsets in sites.items()):
             raise ValueError('Historical call count differs for ' + name)
         table[name] = dict(bytes=len(body), sha256=digest(body),
                            sites={k: list(map(hex, sorted(v))) for k, v in sites.items()})
@@ -425,7 +440,7 @@ if __name__ == '__main__':
     if args.rekit is None:
         for name in RELOCATED:
             del expected['helpers'][name]
-        print('SKIPPED: supply --rekit to verify the two relocated helpers')
+        print('SKIPPED: supply --rekit to verify the three relocated helpers')
     if result != expected:
         raise ValueError('Historical helper evidence differs from the reviewed ledger')
     print(f'PASS: {len(result["helpers"])} historical Build helpers')

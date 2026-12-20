@@ -19,10 +19,18 @@
       "bytes": 15,
       "sha256": "17510d15a0aae50572b1a2c8a54cbcc3f0ad151d91d8f8d89e0a742763fbda09",
       "sites": {
+        "completemirror": ["0x1a2c4", "0x1a534"],
         "drawmasks": ["0x9585", "0x9702", "0x971a", "0x973a", "0x98e3"],
         "scansector": ["0x14d3"],
         "setviewback": ["0x19cc8", "0x19cfb"],
         "setviewtotile": ["0x19bdd", "0x19c10"]
+      }
+    },
+    "copybufreverse": {
+      "bytes": 51,
+      "sha256": "ecfeb192f704aa6279bab8dd6de3c42cac30c0c9cf6951df069fb1b49f9155df",
+      "sites": {
+        "completemirror": ["0x1a363", "0x1a563"]
       }
     },
     "divscale": {
@@ -264,6 +272,20 @@
       "sha256": "46616a6e7232185c8a7fd54e082d3abad590da6b2295136e77e74449b7403db1",
       "sites": {
         "keepaway": ["0x10464", "0x10471"]
+      }
+    },
+    "ksqrtasm": {
+      "bytes": 47,
+      "sha256": "2760d22bb216c4ff72cf9b90615ab6da3622d5fbaf379cd8071c25d22c8a58b2",
+      "sites": {
+        "alignceilslope": ["0x1aa08"],
+        "alignflorslope": ["0x1aadc"],
+        "getceilzofslope": ["0x1a6d7"],
+        "getcliplines": ["0xf4e4"],
+        "getflorzofslope": ["0x1a7dc"],
+        "getzsofslope": ["0x1a8e1"],
+        "hitscan": ["0xd7ef", "0xdac5"],
+        "ksqrt": ["0x9231"]
       }
     },
     "mulscale10": {

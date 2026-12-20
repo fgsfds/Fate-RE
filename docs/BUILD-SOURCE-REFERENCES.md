@@ -60,29 +60,57 @@ and checks longer sequences first. The 27-byte VGA fill starts with the
 same instructions as setting the color. Only the full fill is counted there.
 
 Use matching-decomp 2.5.157 or later with Capstone for the second pass.
-It compiles the two relocated helpers from `ENGINE.C`. The plugin compares
+It compiles the three relocated helpers from `ENGINE.C`. The plugin compares
 their complete instruction bytes and named OMF fixups in the pinned object.
 It reports the local square-root table separately. The audit checks both
-references against four independent BSS symbols. Without `--rekit` the
-command explicitly skips these two helpers. The regular build only reads
+references in each root helper against four independent BSS symbols. Without `--rekit` the
+command explicitly skips these three helpers. The regular build only reads
 the reviewed ledger.
 
 Each expansion needs a named call in the historical source function.
 For `ceilscan`, `florscan` and `grouscan` the audit selects the early
 short-sector declarations and their pre-March 1996 paths. It rejects
-unreviewed revision guards. `REVIEWED_COUNTS` records six other count
+unreviewed revision guards. `REVIEWED_COUNTS` records eight other count
 differences. Four functions have additional paths using `clearbufbyte`.
 Three fill sizes share one tail in `clear2dscreen`. Five of the eleven
 `mulscale14` calls in `draw2dgrid` belong to mutually exclusive source
 revisions. The six calls in the [earlier grid](../src/engine/draw2dgrid.c)
-match six object sites.
+match six object sites. The two mirror copies each have two sites. A
+third call in the released source belongs to the later linear-only path.
+The early `getcliplines` square root corresponds to the unique clip
+radius expression now inside `clipmove`.
 
-There are 464 expansions of 61 helpers covering 6,977 bytes. At `cb45e624`
-these ranges include 4,513 assembly bytes in the bundled build and 5,171
+There are 477 expansions of 63 helpers covering 7,532 bytes. The latest
+13 sites comprise nine `ksqrtasm` expansions and the four mirror copies.
+At `cb45e624` the previous 464 expansions of 61 helpers covered 6,977
+bytes. Those ranges included 4,513 assembly bytes in the bundled build and 5,171
 in the optional build. Of the 1,373 bytes added by the scan and relocation
 checks, 760 are assembly in the bundled build and 1,012 in the optional build.
 Existing C keeps its credit in both. The planner preserves only the measured
 assembly in these ranges.
+
+### Slope heights
+
+The [single-plane queries](../src/engine/slope_height.c) and
+[combined query](../src/engine/slope_heights.c) follow the early paths in
+`ENGINE.C` lines 11070–11145. The first two divide the slope coefficient
+before the 23-bit double product. The combined function shifts the cross
+product by three before dividing each signed product. These round in
+different orders. Do not substitute a pair of calls for the combined API.
+
+Both units include [the packed layouts and square root](../src/engine/slpsqrt.h).
+`ksqrtasm` follows `ENGINE.C` lines 439–456. Its two table references
+stay symbolic. The other fixed-point helpers follow `PRAGMAS.H`.
+The single-plane queries use two empty register bindings for their
+C multiplications. The shared returns at 0x4c944 and 0x548c8 are
+symbolic jumps. The latter consumes the last argument after a three-byte
+local stack adjustment in the caller.
+
+The [slope fixture](../tools/check_slope_height.py) checks all 823 bytes
+and 33 LE operands. It compares all three outputs against integer models
+and checks preserved registers, the caller stack, read-only inputs and
+the bounds of both output stores. All three frames and all 40-byte sector
+and 32-byte wall address calculations now come from C.
 
 ### Ceiling and floor scans
 
@@ -247,6 +275,17 @@ Splitting out the five functions exposes 53 formerly local references.
 Ten new jump fixups refer to the five shared returns. The corresponding
 unbound operands differ. The executable check verifies all 2,770 bytes,
 the eight calls and the 164 LE sites against the demo.
+
+A separate grouping trial compiled these five functions together under
+Watcom 10.5 and 10.0a with `/4r /s /or /bt=dos`. Both emitted the same
+2,770 CODE bytes (unbound SHA-256
+`53ed6cc6b770d2a105ea7d2529957632371facb9ed806c862f30b9930295375f`)
+and 182 ordered fixups including the ten shared-return jumps. In a
+second trial ordinary private returns and compiler frame release produced
+2,782 bytes with 172 fixups. Public starts moved by 0, 3, 5, 8 and 9
+bytes. Grouping alone did not reproduce shared returns. Comparing sites
+relative to each public explains the 172 fields, while the strict group
+comparison still rejects the changed layout.
 
 ### Horizontal spans and translucent walls
 

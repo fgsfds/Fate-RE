@@ -1,33 +1,58 @@
-/* Build Engine & Tools copyright (c) 1993-1997 Ken Silverman. See BUILDLIC.TXT. */
+// "Build Engine & Tools" Copyright (c) 1993-1997 Ken Silverman
+// Ken Silverman's official web site: "http://www.advsys.net/ken"
+// See the included license file "BUILDLIC.TXT" for license info.
+// This file has been modified from Ken Silverman's original release.
+/* Slope heights. See docs/BUILD-SOURCE-REFERENCES.md for sources and ABI. */
 #ifndef SLOPE_SQRT_H
 #define SLOPE_SQRT_H
 
+#pragma pack(1)
+typedef struct
+{
+    short wallptr, wallnum;
+    long ceilingz, floorz;
+    short ceilingstat, floorstat;
+    short ceilingpicnum, ceilingheinum;
+    signed char ceilingshade;
+    char ceilingpal, ceilingxpanning, ceilingypanning;
+    short floorpicnum, floorheinum;
+    signed char floorshade;
+    char floorpal, floorxpanning, floorypanning;
+    char visibility, filler;
+    short lotag, hitag, extra;
+} sectortype;
+
+typedef struct
+{
+    long x, y;
+    short point2, nextwall, nextsector, cstat;
+    short picnum, overpicnum;
+    signed char shade;
+    char pal, xrepeat, yrepeat, xpanning, ypanning;
+    short lotag, hitag, extra;
+} walltype;
+#pragma pack(4)
+extern sectortype sector[];
+extern walltype wall[];
 extern unsigned short sqrtable[];
 
-extern unsigned long square_value(void);
-#pragma aux square_value = value [eax] modify exact [];
-extern unsigned long sqrt_entry(unsigned long);
-#pragma aux sqrt_entry = "movzx eax,word ptr sqrtable[eax*2]" parm [eax] value [eax] modify exact [eax];
-extern unsigned char shift_count(unsigned char);
-#pragma aux shift_count = parm [cl] value [cl] modify exact [];
-extern unsigned char width_register(void);
-#pragma aux width_register = value [cl] modify exact [];
-extern unsigned long shrink_square(unsigned long, unsigned char);
-#pragma aux shrink_square = "sar eax,cl" parm [eax] [cl] value [eax] modify exact [eax];
-extern unsigned long expand_root(unsigned long, unsigned char);
-#pragma aux expand_root = "sar cl,1" "shl eax,cl" parm [eax] [cl] value [eax] modify exact [eax ecx];
-
-/* The caller supplies the BSR result in CL and the magnitude in EAX.
- * Reduce the index by an even shift, then undo half the shift on the root. */
-#define LOOKUP_ROOT(width, root) do { \
-    unsigned char shift; \
-    if ((width) < 11) \
-        (root) = sqrt_entry(square_value()); \
-    else { \
-        shift_count(width_register() - 9); \
-        shift = shift_count(width_register() & 0xfe); \
-        (root) = expand_root(sqrt_entry(shrink_square(square_value(), shift)), shift); \
-    } \
-} while (0)
+#pragma aux ksqrtasm = \
+    "test eax, eax",\
+    "jns skipnegate",\
+    "neg eax",\
+    "skipnegate: bsr ecx, eax",\
+    "cmp cl, 11",\
+    "jge short over2048",\
+    "movzx eax, word ptr sqrtable[eax*2]",\
+    "jmp short end",\
+    "over2048: sub cl, 9",\
+    "and cl, 0xfe",\
+    "sar eax, cl",\
+    "movzx eax, word ptr sqrtable[eax*2]",\
+    "sar cl, 1",\
+    "shl eax, cl",\
+    "end: sar eax, 10",\
+    parm nomemory [eax]\
+    modify exact [eax ebx ecx edx]\
 
 #endif

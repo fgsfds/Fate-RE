@@ -60,6 +60,10 @@ ceilscan (long x1, long x2, long sectnum)
         segments = (None, dict(cls='BSS', data=range(0x100000)))
         anchors = [(1, DATA_OFFSETS[n]-base, n) for n in ('_walock', '_gotpic', '_globalpicnum', '_fpuasm')]
         helpers.check_local_table(row, hit, (segments, anchors))
+        helpers.check_local_table(dict(row, name='ksqrtasm'), hit, (segments, anchors))
+        with self.assertRaises(ValueError):
+            helpers.check_local_table(dict(row, name='ksqrtasm'), dict(hit, local_references=refs[:1]),
+                                      (segments, anchors))
         for subset in (anchors[:-1], anchors + anchors[:1], anchors[:-1]+[(1, 0, '_fpuasm')]):
             with self.assertRaisesRegex(ValueError, 'BSS base'):
                 helpers.check_local_table(row, hit, (segments, subset))
@@ -67,6 +71,16 @@ ceilscan (long x1, long x2, long sectnum)
                       [dict(x, definition=dict(table, offset=table['offset']+1)) for x in refs]):
             with self.assertRaises(ValueError):
                 helpers.check_local_table(row, dict(hit, local_references=other), (segments, anchors))
+
+    def test_early_root_sites_require_the_matching_clip_radius(self):
+        expr = 'rad = ksqrtasm(gx*gx + gy*gy) + MAXCLIPDIST+walldist + 8;'
+        source = 'void clipmove(void)\n{\n    ' + expr + '\n}\n'
+        self.assertEqual(helpers.relocated_calls(source, 'getcliplines', 'ksqrtasm'), 1)
+        self.assertEqual(helpers.relocated_calls(source, 'getcliplines', 'nsqrtasm'), 0)
+        for invalid in (source * 2, source.replace('gx*gx', '0'),
+                        source + 'void getcliplines(void)\n{\n    ksqrtasm(1);\n}\n'):
+            with self.assertRaisesRegex(ValueError, 'clip radius'):
+                helpers.relocated_calls(invalid, 'getcliplines', 'ksqrtasm')
 
     def test_measure_only_assembly_inside_helper(self):
         def span(off, n, kind='inline assembly'):
@@ -154,8 +168,8 @@ ceilscan (long x1, long x2, long sectnum)
         doc = json.loads(helpers.LEDGER.read_bytes())
         self.assertEqual(doc['pins'], helpers.PINS)
         sites = [e['bytes'] for e in doc['helpers'].values() for group in e['sites'].values() for _ in group]
-        self.assertEqual((len(doc['helpers']), len(sites), sum(sites)), (61, 464, 6977))
-        for name, size, count in (('setgotpic', 44, 10), ('nsqrtasm', 66, 8)):
+        self.assertEqual((len(doc['helpers']), len(sites), sum(sites)), (63, 477, 7532))
+        for name, size, count in (('setgotpic', 44, 10), ('nsqrtasm', 66, 8), ('ksqrtasm', 47, 9)):
             row = doc['helpers'][name]
             self.assertEqual((row['bytes'], sum(map(len, row['sites'].values()))), (size, count))
         for symbol in ('ceilscan', 'florscan'):

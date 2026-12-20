@@ -18,7 +18,7 @@ check_pcm_word_readers --exe {exe} --output {build}/pcm-word-readers.json | pcmi
 check_vga_modes {exe} {build}/setxmode.obj {build}/vgavtime.obj | setxmode vgavtime
 check_faketimerhandler {exe} {build}/faketick.obj | faketick
 check_timer_callbacks {exe} | timercb
-check_slope_height {exe} {build}/slphgt.obj | slphgt
+check_slope_height {exe} {build}/slphgt.obj {build}/slopepr.obj | slphgt slopepr
 check_player_projectile {exe} {build} | playproj ppstore pporig pptrace ppsector ppaim
 check_actor_projectile {exe} {build} | actshot apaim apfloor apcall
 check_projectile_hit {exe} {build}/prjhit.obj | prjhit
