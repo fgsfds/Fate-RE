@@ -1858,60 +1858,6 @@ SAVE_PREVIEW_PARTS = (
 )
 SAVE_PREVIEW_POINTERS = {236047: 2636952, 236081: 539898, 236089: 929580, 236098: 2637997, 236108: 707244, 236114: 2637997, 236121: 896412, 236127: 1011900, 236142: 707244, 236149: 539898, 236158: 896348, 236165: 707308, 236171: 1011900, 236190: 707308, 236197: 539898, 236206: 896284, 236213: 707180, 236219: 1011900, 236234: 707180, 236241: 539898, 236250: 929676, 236257: 707116, 236263: 1011900, 236278: 707116, 236287: 539898, 236297: 896540, 236304: 707372, 236312: 1011900, 236327: 539898, 236335: 929932, 236343: 657916, 236361: 1011900, 236380: 657916, 236389: 539898, 236397: 896252, 236430: 535524, 236440: 1040106, 236448: 1040104, 236455: 539898, 236470: 896143, 236482: 896140, 236492: 896142, 236499: 896141, 236509: 896252, 236528: 3130300, 236535: 535524, 236547: 539898, 236555: 929580, 236564: 2637997, 236580: 2047936, 236594: 2047936}
 
-PATH_MOVEMENT_PARTS = (
-    ('path_movement_asm_19809', 104457, 1),
-    ('path_movement_asm_1980b', 104459, 1),
-    ('path_movement_asm_19810', 104464, 1),
-    ('path_movement_asm_19829', 104489, 6),
-    ('path_movement_asm_19831', 104497, 11),
-    ('path_movement_asm_1988b', 104587, 4),
-    ('path_movement_asm_1989f', 104607, 4),
-    ('path_movement_asm_198a9', 104617, 2),
-    ('path_movement_asm_198ae', 104622, 2),
-    ('path_movement_asm_198b7', 104631, 2),
-    ('path_movement_asm_198c2', 104642, 2),
-    ('path_movement_asm_198c7', 104647, 6),
-    ('path_movement_asm_198d9', 104665, 2),
-    ('path_movement_asm_198dd', 104669, 2),
-    ('path_movement_asm_198e8', 104680, 5),
-    ('path_movement_asm_19919', 104729, 4),
-    ('path_movement_asm_1991f', 104735, 2),
-    ('path_movement_asm_19926', 104742, 9),
-    ('path_movement_asm_19933', 104755, 4),
-    ('path_movement_asm_1993a', 104762, 2),
-    ('path_movement_asm_19941', 104769, 9),
-    ('path_movement_asm_19967', 104807, 24),
-    ('path_movement_c_offset_1997f', 104831, 6),
-    ('path_movement_c_offset_199a1', 104865, 6),
-    ('path_movement_asm_199c7', 104903, 7),
-    ('path_movement_asm_199d2', 104914, 2),
-    ('path_movement_asm_199e1', 104929, 16),
-    ('path_movement_asm_199f2', 104946, 3),
-    ('path_movement_asm_19a0d', 104973, 4),
-    ('path_movement_c_offset_19a11', 104977, 6),
-    ('path_movement_c_offset_19a33', 105011, 6),
-    ('path_movement_asm_19a47', 105031, 2),
-    ('path_movement_asm_19a59', 105049, 9),
-    ('path_movement_asm_19a64', 105060, 2),
-    ('path_movement_asm_19a7c', 105084, 2),
-    ('path_movement_asm_19a82', 105090, 3),
-    ('path_movement_asm_19a86', 105094, 8),
-    ('path_movement_asm_19a92', 105106, 2),
-    ('path_movement_asm_19aa0', 105120, 2),
-    ('path_movement_asm_19aad', 105133, 2),
-    ('path_movement_asm_19aba', 105146, 2),
-    ('path_movement_asm_19ac6', 105158, 10),
-    ('path_movement_asm_19b0a', 105226, 7),
-    ('path_movement_asm_19b16', 105238, 17),
-    ('path_movement_asm_19b29', 105257, 1),
-    ('path_movement_asm_19b2f', 105263, 2),
-    ('path_movement_asm_19b40', 105280, 4),
-    ('path_movement_asm_19b58', 105304, 17),
-    ('path_movement_asm_19beb', 105451, 8),
-    ('path_movement_c_guard_19bf3', 105459, 3),
-    ('path_movement_asm_19bf8', 105464, 7),
-)
-PATH_MOVEMENT_POINTERS = {104465: 985564, 104476: 1057472, 104482: 2637984, 104535: 1026452, 104543: 2818208, 104566: 2818208, 104573: 1026452, 104744: 1026452, 104771: 1026452, 104787: 1058474, 104800: 1058474, 104809: 1058474, 104848: 2818208, 104881: 2818208, 104994: 2818208, 105027: 2818208, 105190: 1057472, 105203: 1058975, 105215: 1057472, 105229: 1058975, 105241: 1026452, 105251: 1058975, 105272: 1057472, 105315: 1057472, 105337: 1026452, 105344: 2818208, 105375: 1026452, 105382: 2818208, 105508: 2572320, 105540: 3130280, 105547: 1020436}
 
 ROUTINES = [
     ('allocate_video_dos_memory_tail', 'fate/allocate_video_dos_memory.asm', 'allocate_video_dos_memory_tail.bin', 0x43ad5, 83,
@@ -2512,9 +2458,6 @@ ROUTINES = [
       1227: 0xdad9c, 1233: 0x2840a0, 1254: 0xdad5c, 1260: 0x2840a4, 1286: 0xfe0f8, 1293: 0xff48a, 1309: 0xfabca,
       1380: 0x2840a4, 1386: 0x2840a0, 1414: 0x2840a4, 1420: 0x2840a0, 1448: 0x2840a4, 1454: 0x2840a0, 1482: 0x2840a4,
       1488: 0x2840a0, 1532: 0xff0a0}),
-    *((name, 'fate/sprite_path_motion.asm', 'sprite_path_motion.bin', address, size,
-       {site-address: target for site,target in PATH_MOVEMENT_POINTERS.items() if address <= site < address+size})
-      for name,address,size in PATH_MOVEMENT_PARTS),
     ('encounter_spawn_prefix', 'fate/level_encounter.asm', 'level_encounter.bin', 0x1df5b, 597,
      {3: 0x92814, 19: 0x92814, 47: 0xf7124, 58: 0x2840c8, 76: 0x2840a0,
       106: 0x2840a4, 143: 0x92814, 175: 0xfdec0, 199: 0x2fc3c2, 213: 0x2fc3c2,
@@ -3395,7 +3338,7 @@ GROUP_SLICES = {
                 'thline_': (0, 290), 'thlineskipmodify_': (80, 290)}
 
 # The renderers pack their NASM sections in part order.
-for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS, DRAWALLS_PARTS, GETZRANGE_PARTS, CLIPMOVE_PARTS, GETCLIPLINES_PARTS, NEARTAG_PARTS, FILLPOLYGON_PARTS, DRAW_2D_MAP_PARTS, DRAWROOMS_PARTS, SCANSECTOR_PARTS, GROUSCAN_PARTS, INVENTORY_PANEL_PARTS, SAVE_PREVIEW_PARTS, PATH_MOVEMENT_PARTS):
+for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS, DRAWALLS_PARTS, GETZRANGE_PARTS, CLIPMOVE_PARTS, GETCLIPLINES_PARTS, NEARTAG_PARTS, FILLPOLYGON_PARTS, DRAW_2D_MAP_PARTS, DRAWROOMS_PARTS, SCANSECTOR_PARTS, GROUSCAN_PARTS, INVENTORY_PANEL_PARTS, SAVE_PREVIEW_PARTS):
     _group_size = sum(size for _, _, size in _parts)
     _group_offset = 0
     for _name, _, _size in _parts:
@@ -3510,8 +3453,6 @@ DATA_POINTER_SITES = {
                                          871, 893, 899, 920, 926, 956, 962, 977, 1048, 1054, 1082, 1088,
                                          1116, 1122, 1150, 1156, 1200, 1227, 1233, 1254, 1260, 1286, 1293, 1309,
                                          1380, 1386, 1414, 1420, 1448, 1454, 1482, 1488, 1532),
-    **{name: tuple(site-address for site in PATH_MOVEMENT_POINTERS if address <= site < address+size)
-       for name,address,size in PATH_MOVEMENT_PARTS},
     'configure_text_rows_in_text_mode': (12, 53, 89, 203, 215, 315),
     'configure_text_rows_in_graphics_mode': (10, 87, 147, 191, 226),
     'configure_other_text_font_prefix': (),

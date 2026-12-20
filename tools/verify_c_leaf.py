@@ -33456,12 +33456,6 @@ DATA_OFFSETS.update({'_init_table': 0x199b4, '_fini_table': 0x199d8,
                      '_fini_table_end': 0x199e4})
 LEAVES['spritevline_pixel_stride_'] = (0x99f1e, 14)
 LEAF_CODE_SLICES['spritevline_pixel_stride_'] = ('spritevline_pixel_stride_', 0, 14, 15)
-LEAVES['path_target_1980a_prefix_'] = (0x3ee0a, 1)
-LEAVES['path_target_1980a_middle_'] = (0x3ee0c, 4)
-LEAVES['path_target_1980a_suffix_'] = (0x3ee11, 4)
-LEAF_CODE_SLICES['path_target_1980a_prefix_'] = ('move_sprite_toward_target_', 13, 14, 1138)
-LEAF_CODE_SLICES['path_target_1980a_middle_'] = ('move_sprite_toward_target_', 15, 19, 1138)
-LEAF_CODE_SLICES['path_target_1980a_suffix_'] = ('move_sprite_toward_target_', 20, 24, 1138)
 LEAVES['movement_reject_tag_store_'] = (0x3f1ff, 8)
 LEAF_CODE_SLICES['movement_reject_tag_store_'] = ('movement_reject_tag_store_', 0, 8, 11)
 LEAVES['movement_compare_sector_tag_'] = (0x3f1f3, 12)
@@ -33620,6 +33614,7 @@ import world_sprite_layout as _worldsprite
 import board_update_layout as _tagcode
 import clip_polygon_layout as _clip_poly
 import sprite_path_layout as _path_target
+import sprite_motion_layout as _path_motion
 import frame_layout as _frame
 import menu_renderer as _menu_rows
 import player_projectile as _player_shot
@@ -33774,6 +33769,7 @@ LEAF_CONTEXT_RECORD_SHA256.update(_worldsprite.RECORDS)
 LEAF_CONTEXT_RECORD_SHA256.update(_tagcode.RECORDS)
 LEAF_CONTEXT_RECORD_SHA256.update(_clip_poly.RECORDS)
 LEAF_CONTEXT_RECORD_SHA256.update(_path_target.RECORDS)
+LEAF_CONTEXT_RECORD_SHA256.update(_path_motion.RECORDS)
 LEAF_CONTEXT_RECORD_SHA256.update(_frame.RECORDS)
 LEAF_SWITCH_PREFIXES.update({name: (_frame.BASE, _frame.SIZE, digest, (), 0, _frame.DENSE_COUNTS)
                              for name, digest in _frame.PREFIXES.items()})
@@ -33784,7 +33780,7 @@ for _unit, (_name, _, _) in _menu_rows.PUBLICS.items():
         _menu_rows.PRECEDING.get(_unit, ()), _menu_rows.TABLE_OFFSETS.get(_unit, 0))
 LEAF_SWITCH_PREFIXES.update({name: (_pages.BASE, _pages.SIZE, digest)
                              for name, digest in _pages.PREFIXES.items()})
-for _ranged in (_one_ranged, _two_ranged, _movement, _destination, _setup, _physics, _shot, _player_shot, _pages, _hitscan, _map_view, _overlay, _rotation, _worldsprite, _tagcode, _clip_poly, _path_target, _frame, _menu_rows):
+for _ranged in (_one_ranged, _two_ranged, _movement, _destination, _setup, _physics, _shot, _player_shot, _pages, _hitscan, _map_view, _overlay, _rotation, _worldsprite, _tagcode, _clip_poly, _path_target, _path_motion, _frame, _menu_rows):
     for _public, _size, _digest in _ranged.PUBLICS.values():
         LEAF_CONTEXT_SHA256[_public] = _digest
     for _symbol, _unit, _start, _offset, _length in _ranged.placements():

@@ -880,6 +880,9 @@ fate/sprite_path_target ptrace /4r /s /or /bt=dos /dPATH_TRACE=1
 fate/sprite_path_target preload /4r /s /or /bt=dos /dPATH_TRACE=2
 fate/sprite_path_target pcache /4r /s /or /bt=dos /dPATH_CACHE
 fate/sprite_path_motion pathmove
+fate/sprite_path_motion mvlimit /4r /s /or /bt=dos /dMOVE_LIMIT
+fate/sprite_path_motion mvprobe /4r /s /or /bt=dos /dMOVE_PROBE
+fate/sprite_path_motion mvturn /4r /s /or /bt=dos /dMOVE_TURN
 fate/path_target_waypoint_index ptidx
 fate/path_motion_offset mvoff
 fate/draw_menu_entries entdraw

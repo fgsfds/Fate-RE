@@ -645,16 +645,16 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 357,253 | 86.160% |
+| Compiler-generated instructions | 357,481 | 86.215% |
 | Compiler tables and alignment | 2,693 | 0.649% |
 | Inline assembly in C objects | 21,681 | 5.229% |
-| Standalone assembly, tables and alignment | 32,486 | 7.835% |
+| Standalone assembly, tables and alignment | 32,258 | 7.780% |
 | Unattributed code | 526 | 0.127% |
-| **Known assembly including inline assembly** | 54,167 | 13.064% |
+| **Known assembly including inline assembly** | 53,939 | 13.009% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. If all unattributed bytes are assembly, the upper bound is
-13.191% of CODE.
+13.136% of CODE.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.
 
 Historical libraries supply the following subset of standalone
@@ -1022,6 +1022,31 @@ negations in C (eight bytes) and their two conditional jumps in assembly.
 The historical build uses inline assembly for both complete helpers.
 Its other inline instructions implement fixed-point math (90 bytes) and
 release the stack before the shared return (six bytes).
+
+### Sprite movement and obstacle avoidance
+
+All 1,157 bytes of [movement](../src/fate/sprite_path_motion.c) now
+come from Watcom C. The earlier placements retain 920 bytes. Three
+more complete builds provide [54 runs](../tools/sprite_motion_layout.py)
+covering 237 bytes. This replaces 228 bytes of assembly and nine C
+bytes that shared two instructions with assembly. The compiler now
+supplies both complete instructions and the indexed load's OMF record.
+
+| Input | Placed bytes | Main contribution |
+| --- | ---: | --- |
+| `pathmove` | 880 | Movement, collision and sector updates |
+| Five existing helpers | 40 | Sign extension, angle offsets and sector checks |
+| `mvlimit` | 83 | Target deltas, step limits and blocked motion |
+| `mvprobe` | 128 | Actor lookup, visibility probes and step counter |
+| `mvturn` | 26 | Turn direction and avoidance angle |
+
+The [fixture](../tools/check_sprite_path_motion.py) checks all 32 DATA
+references, the 61-byte turn decision with all four random calls and
+the instruction boundaries of every placement. It executes the relocated
+routine and four uncut builds against the original in 38 cases, including
+visibility values whose high words differ and signed counter wraparound.
+The result still uses multiple compiler passes and placement. No inline
+assembly or extracted game object contributes to the function.
 
 ### Earlier component snapshot
 

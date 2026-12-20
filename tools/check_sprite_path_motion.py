@@ -1,8 +1,9 @@
 """Verify sprite movement with angle, collision, sector, visibility and RNG stubs."""
 import argparse
+from dataclasses import replace
 from pathlib import Path
 from struct import pack, unpack, pack_into, calcsize
-from differential import Machine, Contract, Region
+from differential import Machine, Contract, Region, first_difference
 from unicorn import Uc, UC_ARCH_X86, UC_MODE_32
 from unicorn.x86_const import (UC_X86_REG_EAX, UC_X86_REG_EBX, UC_X86_REG_ECX, UC_X86_REG_EDX,
     UC_X86_REG_ESI, UC_X86_REG_EDI, UC_X86_REG_EBP, UC_X86_REG_ESP,
@@ -60,6 +61,30 @@ def cases():
         expected_steps=1, clip_angles=[521], commit=False)
     add('wide_velocity', scale=255, ticks=4, heading=2047, clips=[(100,-100,3)], clip_angles=[2047])
     add('zero_scale', scale=0, clips=[(0,0,3)], expected_blocked=1)
+    add('just_first_sector', blocked=1, clips=[(0,0,3),(2,4,4)], sectors=[2,-1],
+        visible=[0x12340001], random=[0xffff], expected_blocked=2,
+        expected_offset=0x6ff, expected_steps=1, clip_angles=[0,0x6ff])
+    add('just_second_sector', blocked=1, clips=[(0,0,3),(5,-7,3)], sectors=[-1,5],
+        visible=[1], random=[0x0000], expected_blocked=2,
+        expected_offset=0x100, expected_steps=1, clip_angles=[0,0x100])
+    add('equal_low_words', blocked=1, clips=[(0,0,3),(0,0,3)], sectors=[2,5],
+        visible=[0x2ffff,0x3ffff], random=[0x8000,0xff], expected_blocked=2,
+        expected_offset=0x1ff, expected_steps=1, clip_angles=[0,0x1ff])
+    add('first_visible_non_boolean', blocked=1, clips=[(0,0,3),(0,0,3)], sectors=[2,5],
+        visible=[-1,0], random=[0x101], expected_blocked=2,
+        expected_offset=0x201, expected_steps=1, clip_angles=[0,0x201])
+    # Compare the incremented signed word, even when it wraps or the quotient is zero.
+    for ticks, initial, expired in ((0, 22, False), (0, 23, True), (2, 6, False),
+                                    (2, 7, True), (4, 32767, False), (11, 1, True),
+                                    (23, 0, True), (24, -2, False), (24, -1, True)):
+        offset = 0 if expired else -300
+        add(f'counter_{ticks}_{initial}', ticks=ticks, offset=-300, steps=initial,
+            expected_offset=offset, expected_steps=s16(initial + 1), clip_angles=[137+offset])
+    for name, dx, dy, blocked in (('edge_x', 8, 0, 0), ('edge_y', 0, -8, 0),
+                                  ('inside', 7, -7, 1)):
+        add(name, clips=[(dx,dy,3)], expected_blocked=blocked)
+    for i, target in enumerate(((X,Y), (X+1,Y+1024), (X+1024,Y-1), (X-1,Y+1))):
+        add(f'limit_{i}', heading=1730, target=target, scale=64, clip_angles=[1730])
     return result
 
 def vector(angle, case, direct):
@@ -73,8 +98,8 @@ def vector(angle, case, direct):
             y = s32(dy << 14)
     return x,y
 
-def exercise(body, case):
-    m = Machine(CONTRACT, body, [Region('DS',DS,DATA_SIZE)])
+def exercise(body, case, entry=ENTRY):
+    m = Machine(replace(CONTRACT, entry=entry), body, [Region('DS',DS,DATA_SIZE)])
     sprite = DS + 0x2040a0 + SPRITE * 44
     initial = bytearray([0x22]*44)
     pack_into('<iii',initial,0,X,Y,Z)
@@ -317,16 +342,102 @@ def check_offset_math(body):
         count += 1
     return count
 
+def check_objects(executable, build):
+    """Reassemble the placed routine and run every complete, uncut C pass."""
+    from capstone import Cs, CS_ARCH_X86, CS_MODE_32
+    from sprite_motion_layout import PUBLICS
+    from verify_c_leaf import (DATA_OFFSETS, FUNCTION_ADDRESSES, LEAVES, LEAF_CODE_SLICES,
+                               bind_leaf_details, parsed_leaf_object, verify_leaf_relocations)
+    from verify_c_suite import OBJECT_NAMES
+
+    original = linked_body(executable)
+    moved = ENTRY + 0x18000
+    values = {name: DS + offset for name, offset in DATA_OFFSETS.items()}
+    pointers = read_le_fixups(executable)['pointers']
+    blobs = {unit: (build / (unit + '.obj')).read_bytes() for unit in (*PUBLICS, 'pathmove', 'movrej', 'movsec', 'movcmp', 'movcwde', 'mvoff')}
+    decoder = Cs(CS_ARCH_X86, CS_MODE_32)
+
+    def boundaries(code):
+        decoded = list(decoder.disasm_lite(code, 0))
+        assert sum(size for _, size, _, _ in decoded) == len(code)
+        return {pc for pc, _, _, _ in decoded} | {len(code)}
+
+    limits = boundaries(original)
+    edges, used, full = {}, {}, {}
+    contexts = dict(PUBLICS, pathmove=('move_sprite_toward_target_', 1138, None))
+    for name, (symbol, size, _) in contexts.items():
+        blob = blobs[name]
+        whole, data = bind_leaf_details(blob, symbol, values, address=moved,
+                                        functions=FUNCTION_ADDRESSES)
+        fixes = [f for f in parsed_leaf_object(blob)[4] if f.segment == 1]
+        assert len(whole) == size and len(data) == 32
+        assert sum(f.relative for f in fixes) == (18 if name in ('mvturn', 'mvprobe') else 17)
+        assert whole[:9] == original[:9] and whole[-7:] == original[-7:]
+        if name == 'mvturn':
+            # Include all four RNG calls, both jumps to the common exit
+            # and the backwards branch for first-side visibility.
+            aligned, _ = bind_leaf_details(blob, symbol, values, address=ENTRY - 12,
+                                           functions=FUNCTION_ADDRESSES)
+            assert aligned[0x2b1:0x2ee] == original[0x2a5:0x2e2]
+        full[name] = whole
+        edges[name] = boundaries(whole)
+        if name in PUBLICS:
+            used[name] = set()
+
+    placed = bytearray()
+    shifted = bytearray()
+    count = 0
+    for symbol, (raw, size) in sorted(LEAVES.items(), key=lambda item: item[1][0]):
+        start = raw - 0x25600 - ENTRY
+        if not 0 <= start < SIZE:
+            continue
+        unit = OBJECT_NAMES[symbol]
+        assert start == len(placed) and start in limits and start + size in limits
+        if unit in PUBLICS:
+            public, lo, hi, total = LEAF_CODE_SLICES[symbol]
+            assert (public, total) == PUBLICS[unit][:2] and hi - lo == size
+            assert lo in edges[unit] and hi in edges[unit]
+            assert used[unit].isdisjoint(range(lo, hi)), 'repeated compiler bytes'
+            used[unit].update(range(lo, hi))
+        blob = blobs[unit]
+
+        def bind(base, offsets):
+            return bind_leaf_details(blob, symbol, offsets, address=base + start,
+                                     functions=FUNCTION_ADDRESSES)
+
+        raw_code, refs = bind(ENTRY, DATA_OFFSETS)
+        assert raw_code == executable[raw:raw + size]
+        verify_leaf_relocations(raw_code, refs, pointers, ENTRY + start)
+        linked, loaded_refs = bind(ENTRY, values)
+        relocated, other_refs = bind(moved, values)
+        assert loaded_refs == other_refs
+        count += len(refs)
+        placed.extend(linked)
+        shifted.extend(relocated)
+
+    assert bytes(placed) == original and count == 32
+    assert len(shifted) == SIZE
+    assert {unit: len(sites) for unit, sites in used.items()} == {
+        'mvprobe': 128, 'mvlimit': 83, 'mvturn': 26}
+    return moved, {'placed': bytes(shifted), **full}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--exe',type=Path,required=True)
+    parser.add_argument('--build', type=Path, help='Verify each complete compiler pass and the placed routine')
     args = parser.parse_args()
-    body = linked_body(args.exe.read_bytes())
+    executable = args.exe.read_bytes()
+    body = linked_body(executable)
+    moved, objects = check_objects(executable, args.build) if args.build else (None, {})
     division_checks=check_divisions(body)
     velocity_checks=check_velocities(body)
     offset_checks=check_offset_math(body)
     for case in cases():
-        exercise(body,case)
+        expected = exercise(body, case)
+        for label, code in objects.items():
+            difference = first_difference(expected, exercise(code, case, moved))
+            assert difference is None, (label, case['name'], difference)
     named = {case['name']:case for case in cases()}
     for address,before,after,name in (
         (0x1999c,0x1b,0x03,'equal_negative'),
@@ -359,7 +470,7 @@ def main():
         except AssertionError:
             continue
         raise AssertionError(f'offset mutation survived at {address:#x}')
-    print(f'PASS: {len(cases())} movement/avoidance cases, {division_checks} signed-division checks, {velocity_checks} velocity checks, {offset_checks} offset/counter/division checks and eight mutation controls')
+    print(f'PASS: {len(cases())} movement/avoidance cases, {len(objects)} moved bodies, {division_checks} signed-division checks, {velocity_checks} velocity checks, {offset_checks} offset/counter/division checks and eight mutation controls')
 
 if __name__=='__main__':
     main()
