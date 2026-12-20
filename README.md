@@ -54,6 +54,7 @@ only in independent verification.
 ## Build and documentation
 
 - [Build and verify](docs/EXACT-BUILD.md)
+- [Experimental WMAKE subsystem build](experiments/conventional/README.md)
 - [Restoration progress](docs/C-RESTORATION-PROGRESS.md) and [compiler attempts](docs/C-RESTORATION-ATTEMPTS.md)
 - [Binary dependencies](docs/BINARY-DEPENDENCIES.md) and [historical linking](docs/HISTORICAL-LINKING.md)
 - [Executable reconstruction](docs/RECONSTRUCTION.md) and [restoration workflow](docs/RESTORATION-WORKFLOW.md)

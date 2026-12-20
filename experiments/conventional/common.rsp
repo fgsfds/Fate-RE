@@ -1,0 +1,4 @@
+system dos4g
+option verbose
+file interp.obj,intdraw.obj
+file host.obj,state.obj,returns.obj

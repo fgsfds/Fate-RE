@@ -1,0 +1,47 @@
+# Isolated DOS Watcom link experiment. Run inside the stage only.
+CC = wcc386
+AS = wasm
+AR = wlib
+LD = wlink
+CFLAGS = /4r /s /or /bt=dos
+HOSTFLAGS = /4r /s /os /bt=dos
+GAME = interp.obj intdraw.obj
+BUILD = ksqrt.obj krand.obj slphgt.obj
+SUPPORT = host.obj state.obj returns.obj
+
+all : direct archive replay .SYMBOLIC
+
+direct : direct\trial.exe .SYMBOLIC
+
+archive : archive\trial.exe .SYMBOLIC
+
+replay : replay\trial.exe .SYMBOLIC
+
+game : $(GAME) .SYMBOLIC
+
+engine : engine.lib .SYMBOLIC
+
+.c.obj :
+    $(CC) $< $(CFLAGS) /fo=$@
+
+.asm.obj :
+    $(AS) -3r -fo=$@ $<
+
+# Only the harness opts for size. Keep the recovered modules on their own flags.
+host.obj : host.c
+    $(CC) host.c $(HOSTFLAGS) /fo=$@
+
+slphgt.obj state.obj : slpsqrt.h
+
+engine.lib : $(BUILD) engine.lst
+    $(AR) engine.lib /n /b @engine.lst
+
+direct\trial.exe : $(GAME) $(BUILD) $(SUPPORT) direct.rsp common.rsp
+    $(LD) @direct.rsp
+
+archive\trial.exe : $(GAME) engine.lib $(SUPPORT) archive.rsp common.rsp
+    $(LD) @archive.rsp
+
+# Same explicit objects in the order observed in archive\trial.map.
+replay\trial.exe : $(GAME) $(BUILD) $(SUPPORT) replay.rsp common.rsp
+    $(LD) @replay.rsp

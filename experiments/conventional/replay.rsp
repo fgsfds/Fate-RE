@@ -1,0 +1,4 @@
+name replay\trial.exe
+option map=replay\trial.map
+@common.rsp
+file krand.obj,ksqrt.obj,slphgt.obj

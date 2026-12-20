@@ -36,6 +36,13 @@ historical dependencies. Develop it alongside the exact build. Use the
 as examples of build organization. Determine Fate's tool versions, flags,
 object order and linker settings from Fate-specific evidence.
 
+The first [WMAKE subsystem build](../experiments/conventional/README.md)
+now links ten restored functions from five whole objects. Its direct and
+archive trials each produce 117 native LE records. Replaying WLINK's
+archive selection as explicit objects yields an identical file when the
+output basename stays fixed. The harness, storage and shared exits remain
+experimental. No game image or Python builder participates.
+
 ### Build rules and source boundaries
 
 - Give WMAKE shared rules for WCC386 and NASM or an evidenced period

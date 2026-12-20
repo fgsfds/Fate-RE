@@ -1,0 +1,4 @@
+name archive\trial.exe
+option map=archive\trial.map
+@common.rsp
+library engine.lib

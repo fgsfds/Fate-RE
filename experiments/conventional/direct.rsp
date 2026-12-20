@@ -1,0 +1,4 @@
+name direct\trial.exe
+option map=direct\trial.map
+@common.rsp
+file ksqrt.obj,krand.obj,slphgt.obj

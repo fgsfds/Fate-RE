@@ -1,0 +1,145 @@
+[CmdletBinding()]
+param(
+    [Parameter(Mandatory)][string]$Watcom,
+    [ValidateSet('all', 'game', 'engine', 'direct', 'archive', 'replay')]
+    [string]$Target = 'all'
+)
+# Stage an isolated DOS filesystem. WMAKE owns compilation, archiving and linking.
+$ErrorActionPreference = 'Stop'
+$root = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../..')).Path
+$inputs = Join-Path $root 'tools/inputs'
+$stage = Join-Path $root ('work/wmake-' + [Guid]::NewGuid().ToString('N'))
+Write-Host "WMAKE stage $stage"
+foreach ($dir in 'binw', 'lib386/dos', 'dosbox', 'direct', 'archive', 'replay') {
+    New-Item -ItemType Directory -Path (Join-Path $stage $dir) -Force | Out-Null
+}
+
+function Copy-PinnedInput([string]$Source, [string]$Name, [string]$Hash) {
+    $dest = Join-Path $stage $Name
+    Copy-Item -LiteralPath $Source -Destination $dest
+    if (!$Hash -or (Get-FileHash -LiteralPath $dest -Algorithm SHA256).Hash -ne $Hash) {
+        throw "Unexpected input $Name"
+    }
+}
+
+$external = @{
+    'lib386/math387r.lib' = '14c1fde264b0488c4df68aa3c8ca5291857216c6ac3a08f16f505f3d746291c0'
+    'binw/wmake.exe' = '2d4c45ea2cea86f1fb9e601a3ec09e1d0c3fb797291ffd0e9e9d9664e47cc535'
+    'binw/wasm.exe' = '06c5bb2488d3b5f936d01c1006712ba618c8c802e1cecb8372db16d5e75adad8'
+    'binw/wlib.exe' = '2e8a9e945d8c739dfbf851c056fa5db985629ede05908d6ce36930c49afab3a8'
+    'binw/wlink.exe' = 'a0f1162b3e68a80bdee2cf6d10db9b33235fb1f074146e3d0a08f928f4a1685c'
+    'binw/wstub.exe' = '78e532cf0a7461b07e901779bdf2257bfb058a8ab3a416ed4edcbf66edd3ad18'
+    'binw/wlink.lnk' = '41698b441c9d5fed7f985077d95a919751b5a6fd640981335b3a6cbd22d46286'
+    'binw/wlsystem.lnk' = '98c3b63e490e53a3518da65fd5611d96ed731edec2ee27854f6bf20cd756b0e2'
+}
+foreach ($path in $external.Keys) {
+    Copy-PinnedInput (Join-Path $Watcom $path) $path $external[$path]
+}
+
+$bundled = @{
+    'watcom/lib386/dos/clib3r.lib' = '151fc7d895b171145466f77b1624d27952fa631971b0fc33d479e02eda3bbcc8'
+    'watcom/lib386/dos/emu387.lib' = '5b150d1cdca625eb27747b7ac182e36f5a66571e4441ccc19caccc6fbf773b5c'
+}
+foreach ($line in Get-Content -LiteralPath (Join-Path $root 'tools/inputs.sha256')) {
+    if ($line -match '^([a-f0-9]{64})\s+(\S+)$') {
+        $bundled[$Matches[2]] = $Matches[1]
+    }
+}
+foreach ($path in 'binw/wcc386.exe', 'binw/w32run.exe', 'lib386/dos/clib3r.lib', 'lib386/dos/emu387.lib') {
+    Copy-PinnedInput (Join-Path $inputs "watcom/$path") $path $bundled["watcom/$path"]
+}
+foreach ($name in 'DOSBox.exe', 'SDL.dll', 'SDL_net.dll') {
+    $file = Join-Path $inputs "dosbox/$name"
+    Copy-PinnedInput $file "dosbox/$name" $bundled["dosbox/$name"]
+}
+
+# DOS names are explicit so two long filenames cannot silently share an alias.
+$sources = @{
+    'src/engine/krand.c' = 'krand.c'
+    'src/engine/ksqrt.c' = 'ksqrt.c'
+    'src/engine/slope_height.c' = 'slphgt.c'
+    'src/engine/slpsqrt.h' = 'slpsqrt.h'
+    'src/fate/interpolation.c' = 'interp.c'
+    'src/fate/interpolation_draw.c' = 'intdraw.c'
+}
+foreach ($source in $sources.Keys) {
+    Copy-Item -LiteralPath (Join-Path $root $source) -Destination (Join-Path $stage $sources[$source])
+}
+foreach ($item in 'makefile', 'common.rsp', 'direct.rsp', 'archive.rsp', 'replay.rsp', 'engine.lst',
+                  'host.c', 'state.c', 'returns.asm') {
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot $item) -Destination $stage
+}
+@"
+@echo off
+set WATCOM=C:
+set PATH=C:\BINW;Z:\
+wmake $Target > build.log
+if errorlevel 1 goto end
+echo PASS > done.txt
+:end
+"@ | Set-Content -LiteralPath (Join-Path $stage 'run.bat') -Encoding ASCII
+@'
+[sdl]
+fullscreen=false
+output=surface
+[dosbox]
+memsize=31
+[cpu]
+core=dynamic
+cycles=max
+[mixer]
+nosound=true
+[midi]
+mpu401=none
+[autoexec]
+mount c .
+c:
+call run.bat
+exit
+'@ | Set-Content -LiteralPath (Join-Path $stage 'run.conf') -Encoding ASCII
+
+$start = [Diagnostics.ProcessStartInfo]::new()
+$start.FileName = Join-Path $stage 'dosbox/DOSBox.exe'
+$start.WorkingDirectory = $stage
+$start.Arguments = '-conf run.conf -noconsole'
+$start.UseShellExecute = $false
+$start.CreateNoWindow = $true
+$start.EnvironmentVariables['SDL_VIDEODRIVER'] = 'dummy'
+$start.EnvironmentVariables['SDL_AUDIODRIVER'] = 'dummy'
+if (Get-Process -Name 'DOSBox*' -ErrorAction SilentlyContinue) {
+    throw 'Wait for the active DOSBox process to exit before launching another.'
+}
+$process = [Diagnostics.Process]::Start($start)
+try {
+    if (!$process.WaitForExit(120000)) {
+        if (!$process.HasExited) { $process.Kill() }
+        $process.WaitForExit()
+        throw "Build timed out in $stage"
+    }
+    $done = Join-Path $stage 'done.txt'
+    if ($process.ExitCode -ne 0 -or !(Test-Path -LiteralPath $done) -or
+        (Get-Content -Raw -LiteralPath $done).Trim() -ne 'PASS') {
+        throw "WMAKE failed. Inspect $stage\build.log"
+    }
+} finally {
+    $process.Dispose()
+}
+$log = Join-Path $stage 'build.log'
+if (Select-String -LiteralPath $log -Pattern '^\s*(warning|(?:fatal )?error)[(!:]|[1-9][0-9]* (?:warnings?|errors?)\b') {
+    throw "Reported tool diagnostic. Inspect $log"
+}
+$required = switch ($Target) {
+    'all'     {
+        'direct/trial.exe', 'direct/trial.map', 'archive/trial.exe', 'archive/trial.map',
+        'replay/trial.exe', 'replay/trial.map', 'engine.lib'
+    }
+    'replay'  { 'replay/trial.exe', 'replay/trial.map' }
+    'direct'  { 'direct/trial.exe', 'direct/trial.map' }
+    'archive' { 'archive/trial.exe', 'archive/trial.map', 'engine.lib' }
+    'engine'  { 'engine.lib' }
+    'game'    { 'interp.obj', 'intdraw.obj' }
+}
+foreach ($name in $required) {
+    if (!(Get-Item -LiteralPath (Join-Path $stage $name)).Length) { throw "Empty build output $name" }
+}
+Write-Output $stage
