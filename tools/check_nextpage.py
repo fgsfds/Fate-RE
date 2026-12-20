@@ -1,5 +1,6 @@
 """Exercise the six Build video backends, sprite queue and shared frame return."""
 import argparse
+from dataclasses import replace
 from pathlib import Path
 from struct import pack, unpack
 
@@ -208,22 +209,66 @@ def exercise(start, code):
     print(f'PASS: nextpage at {start + 24:#x}, {index} cases, {len(instructions)} instructions')
 
 
-def check_generated(module, blob):
-    for start in (module.raw - 0x25600, 0x330000):
+def check_generated(module, blob, *, base=None):
+    for start in (module.raw - 0x25600 if base is None else base, 0x330000):
         body, data, pointers, calls = module.bind(blob, base=start, loaded=True)
         assert (len(data), len(pointers), len(calls)) == (99, 7, 10)
         assert calls[max(calls)] == FUNCTION_ADDRESSES['finish_page_']
         exercise(start, body)
 
 
-def check(executable):
+def boundaries(code):
+    decoded = Cs(CS_ARCH_X86, CS_MODE_32).disasm_lite(code, 0)
+    ends = {pc + size for pc, size, _, _ in decoded}
+    assert len(code) in ends
+    return ends | {0}
+
+
+def check(executable, build):
+    import page_presentation as pages
     from build_watcom100a import page_presentation
+    from verify_c_leaf import bind_leaf_details, read_le_fixups, verify_leaf_relocations
     module = page_presentation()
-    start = module.raw - 0x25600
+    assert module.raw == pages.BASE + 0x25600 and module.prefix == pages.SIZE
+    start = pages.BASE
     exercise(start, image(executable)[start:start + module.prefix + module.instructions])
+    raw = executable[module.raw:module.end]
+    pointers = read_le_fixups(executable)['pointers']
+    target = raw[pages.SIZE:]
+    cuts = boundaries(target)
+    occupied = set()
+    fields = 0
+    for unit, (public, size, _) in pages.PUBLICS.items():
+        blob = (build / (unit + '.obj')).read_bytes()
+        context = replace(module, symbol=public, instructions=size)
+        check_generated(context, blob, base=start)
+        body, _, _, _ = context.bind(blob, base=start)
+        source = body[pages.SIZE:]
+        edges = boundaries(source)
+        if unit == pages.OWNER:
+            table, _, slots, _ = pages.bind(blob)
+            assert table == raw[:pages.SIZE] and len(slots) == 6
+            verify_leaf_relocations(table, slots, pointers, start, code_bindings=slots)
+        for symbol, owner, lo, offset, n in pages.placements():
+            if owner != unit:
+                continue
+            address = pages.ENTRY + lo
+            codes = {}
+            part, refs = bind_leaf_details(blob, symbol, DATA_OFFSETS, address=address,
+                                           functions=FUNCTION_ADDRESSES, code_bindings=codes)
+            assert {lo, lo + n} <= cuts and {offset, offset + n} <= edges, symbol
+            assert part == target[lo:lo+n] == source[offset:offset+n], symbol
+            verify_leaf_relocations(part, refs, pointers, address, code_bindings=codes)
+            fields += len(refs)
+            assert occupied.isdisjoint(range(lo, lo+n))
+            occupied.update(range(lo, lo+n))
+    assert (len(occupied), fields) == (1132, 81)
+    print(f'PASS: {len(occupied)} new instruction bytes, {fields} LE fields and 6 table slots')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
-    check(parser.parse_args().executable.read_bytes())
+    parser.add_argument('build', type=Path)
+    args = parser.parse_args()
+    check(args.executable.read_bytes(), args.build)

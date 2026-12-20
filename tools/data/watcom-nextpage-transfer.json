@@ -1,0 +1,793 @@
+{
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "source_sha256": "9aa6b8e337151833408db42c33458a84bfc94e5690692d63fcf16f71ce286d3a",
+  "objects": {
+    "pgshow.obj": {
+      "object_sha256": "663c29bf834125b9087001810989b32c9bd569d86e6fb38e7c7c6a6176cafed4",
+      "marker_object_sha256": "6bc1504960ac24d5a76282d95ebe72cb9a0f520b01d6329b3c80bd4233c8bd97"
+    },
+    "pgcheck.obj": {
+      "object_sha256": "488181c2103eb73a1e87acd30817d18b4cc9f75011503b4b5cf3dfe2dbcff83f",
+      "marker_object_sha256": "7e1a81a66c96b0eeb7ad4a9d9f909de1ee20e3ff9d4bb78c4769dcac8a5b3290"
+    },
+    "pgindex.obj": {
+      "object_sha256": "5ddbedc0e140339ddb1af0337fd70d0f696d43732f90dd50fa0be987c47b04fb",
+      "marker_object_sha256": "7675d3f4ea4febe24567a98dfd09cf917ce6f5c997d307a3fde42f5a65a39867"
+    }
+  },
+  "switch_table": {
+    "object": "pgshow.obj",
+    "raw_offset": 461438,
+    "bytes": 24,
+    "code_pointers": 6
+  },
+  "transfers": [
+    {
+      "symbol": "page_display_000_",
+      "object": "pgshow.obj",
+      "raw_offset": 461462,
+      "bytes": 159,
+      "compiler_bytes": 154,
+      "inline_bytes": 5,
+      "inline_offsets": [
+        [
+          154,
+          159
+        ]
+      ],
+      "compiler_public": "nextpage_",
+      "compiler_slice": [
+        0,
+        159
+      ],
+      "compiler_public_bytes": 1655
+    },
+    {
+      "symbol": "page_display_0a2_",
+      "object": "pgshow.obj",
+      "raw_offset": 461624,
+      "bytes": 3,
+      "compiler_bytes": 0,
+      "inline_bytes": 3,
+      "inline_offsets": [
+        [
+          0,
+          3
+        ]
+      ],
+      "compiler_public": "nextpage_",
+      "compiler_slice": [
+        162,
+        165
+      ],
+      "compiler_public_bytes": 1655
+    },
+    {
+      "symbol": "page_display_0ae_",
+      "object": "pgshow.obj",
+      "raw_offset": 461636,
+      "bytes": 17,
+      "compiler_bytes": 13,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          0,
+          4
+        ]
+      ],
+      "compiler_public": "nextpage_",
+      "compiler_slice": [
+        174,
+        191
+      ],
+      "compiler_public_bytes": 1655
+    },
+    {
+      "symbol": "page_display_0d8_",
+      "object": "pgshow.obj",
+      "raw_offset": 461678,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "nextpage_",
+      "compiler_slice": [
+        216,
+        222
+      ],
+      "compiler_public_bytes": 1655
+    },
+    {
+      "symbol": "page_display_0e7_",
+      "object": "pgshow.obj",
+      "raw_offset": 461693,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "nextpage_",
+      "compiler_slice": [
+        231,
+        237
+      ],
+      "compiler_public_bytes": 1655
+    },
+    {
+      "symbol": "page_display_0f3_",
+      "object": "pgshow.obj",
+      "raw_offset": 461705,
+      "bytes": 119,
+      "compiler_bytes": 119,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "nextpage_",
+      "compiler_slice": [
+        243,
+        362
+      ],
+      "compiler_public_bytes": 1655
+    },
+    {
+      "symbol": "page_display_186_",
+      "object": "pgshow.obj",
+      "raw_offset": 461852,
+      "bytes": 152,
+      "compiler_bytes": 135,
+      "inline_bytes": 17,
+      "inline_offsets": [
+        [
+          35,
+          37
+        ],
+        [
+          88,
+          102
+        ],
+        [
+          127,
+          128
+        ]
+      ],
+      "compiler_public": "nextpage_",
+      "compiler_slice": [
+        390,
+        542
+      ],
+      "compiler_public_bytes": 1655
+    },
+    {
+      "symbol": "page_display_223_",
+      "object": "pgshow.obj",
+      "raw_offset": 462009,
+      "bytes": 4,
+      "compiler_bytes": 3,
+      "inline_bytes": 1,
+      "inline_offsets": [
+        [
+          3,
+          4
+        ]
+      ],
+      "compiler_public": "nextpage_",
+      "compiler_slice": [
+        547,
+        551
+      ],
+      "compiler_public_bytes": 1655
+    },
+    {
+      "symbol": "page_display_22d_",
+      "object": "pgshow.obj",
+      "raw_offset": 462019,
+      "bytes": 4,
+      "compiler_bytes": 4,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "nextpage_",
+      "compiler_slice": [
+        557,
+        561
+      ],
+      "compiler_public_bytes": 1655
+    },
+    {
+      "symbol": "page_display_236_",
+      "object": "pgshow.obj",
+      "raw_offset": 462028,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "nextpage_",
+      "compiler_slice": [
+        566,
+        568
+      ],
+      "compiler_public_bytes": 1655
+    },
+    {
+      "symbol": "page_display_246_",
+      "object": "pgshow.obj",
+      "raw_offset": 462044,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "nextpage_",
+      "compiler_slice": [
+        582,
+        584
+      ],
+      "compiler_public_bytes": 1655
+    },
+    {
+      "symbol": "page_display_24e_",
+      "object": "pgshow.obj",
+      "raw_offset": 462052,
+      "bytes": 4,
+      "compiler_bytes": 0,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          0,
+          4
+        ]
+      ],
+      "compiler_public": "nextpage_",
+      "compiler_slice": [
+        590,
+        594
+      ],
+      "compiler_public_bytes": 1655
+    },
+    {
+      "symbol": "page_display_27c_",
+      "object": "pgshow.obj",
+      "raw_offset": 462098,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "nextpage_",
+      "compiler_slice": [
+        636,
+        638
+      ],
+      "compiler_public_bytes": 1655
+    },
+    {
+      "symbol": "page_display_283_",
+      "object": "pgshow.obj",
+      "raw_offset": 462105,
+      "bytes": 8,
+      "compiler_bytes": 7,
+      "inline_bytes": 1,
+      "inline_offsets": [
+        [
+          7,
+          8
+        ]
+      ],
+      "compiler_public": "nextpage_",
+      "compiler_slice": [
+        643,
+        651
+      ],
+      "compiler_public_bytes": 1655
+    },
+    {
+      "symbol": "page_display_291_",
+      "object": "pgshow.obj",
+      "raw_offset": 462119,
+      "bytes": 1,
+      "compiler_bytes": 1,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "nextpage_",
+      "compiler_slice": [
+        657,
+        658
+      ],
+      "compiler_public_bytes": 1655
+    },
+    {
+      "symbol": "page_display_297_",
+      "object": "pgshow.obj",
+      "raw_offset": 462125,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "nextpage_",
+      "compiler_slice": [
+        663,
+        665
+      ],
+      "compiler_public_bytes": 1655
+    },
+    {
+      "symbol": "page_display_2a7_",
+      "object": "pgshow.obj",
+      "raw_offset": 462141,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "nextpage_",
+      "compiler_slice": [
+        679,
+        681
+      ],
+      "compiler_public_bytes": 1655
+    },
+    {
+      "symbol": "page_display_2af_",
+      "object": "pgshow.obj",
+      "raw_offset": 462149,
+      "bytes": 4,
+      "compiler_bytes": 0,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          0,
+          4
+        ]
+      ],
+      "compiler_public": "nextpage_",
+      "compiler_slice": [
+        687,
+        691
+      ],
+      "compiler_public_bytes": 1655
+    },
+    {
+      "symbol": "page_display_2dd_",
+      "object": "pgshow.obj",
+      "raw_offset": 462195,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "nextpage_",
+      "compiler_slice": [
+        733,
+        735
+      ],
+      "compiler_public_bytes": 1655
+    },
+    {
+      "symbol": "page_display_2e4_",
+      "object": "pgshow.obj",
+      "raw_offset": 462202,
+      "bytes": 8,
+      "compiler_bytes": 7,
+      "inline_bytes": 1,
+      "inline_offsets": [
+        [
+          7,
+          8
+        ]
+      ],
+      "compiler_public": "nextpage_",
+      "compiler_slice": [
+        740,
+        748
+      ],
+      "compiler_public_bytes": 1655
+    },
+    {
+      "symbol": "page_display_2f2_",
+      "object": "pgshow.obj",
+      "raw_offset": 462216,
+      "bytes": 3,
+      "compiler_bytes": 3,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "nextpage_",
+      "compiler_slice": [
+        754,
+        757
+      ],
+      "compiler_public_bytes": 1655
+    },
+    {
+      "symbol": "page_display_2fa_",
+      "object": "pgshow.obj",
+      "raw_offset": 462224,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "nextpage_",
+      "compiler_slice": [
+        762,
+        764
+      ],
+      "compiler_public_bytes": 1655
+    },
+    {
+      "symbol": "page_display_30a_",
+      "object": "pgshow.obj",
+      "raw_offset": 462240,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "nextpage_",
+      "compiler_slice": [
+        778,
+        780
+      ],
+      "compiler_public_bytes": 1655
+    },
+    {
+      "symbol": "page_display_312_",
+      "object": "pgshow.obj",
+      "raw_offset": 462248,
+      "bytes": 4,
+      "compiler_bytes": 0,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          0,
+          4
+        ]
+      ],
+      "compiler_public": "nextpage_",
+      "compiler_slice": [
+        786,
+        790
+      ],
+      "compiler_public_bytes": 1655
+    },
+    {
+      "symbol": "page_display_340_",
+      "object": "pgshow.obj",
+      "raw_offset": 462294,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "nextpage_",
+      "compiler_slice": [
+        832,
+        834
+      ],
+      "compiler_public_bytes": 1655
+    },
+    {
+      "symbol": "page_display_347_",
+      "object": "pgshow.obj",
+      "raw_offset": 462301,
+      "bytes": 8,
+      "compiler_bytes": 7,
+      "inline_bytes": 1,
+      "inline_offsets": [
+        [
+          7,
+          8
+        ]
+      ],
+      "compiler_public": "nextpage_",
+      "compiler_slice": [
+        839,
+        847
+      ],
+      "compiler_public_bytes": 1655
+    },
+    {
+      "symbol": "page_display_355_",
+      "object": "pgshow.obj",
+      "raw_offset": 462315,
+      "bytes": 3,
+      "compiler_bytes": 3,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "nextpage_",
+      "compiler_slice": [
+        853,
+        856
+      ],
+      "compiler_public_bytes": 1655
+    },
+    {
+      "symbol": "page_display_35d_",
+      "object": "pgshow.obj",
+      "raw_offset": 462323,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "nextpage_",
+      "compiler_slice": [
+        861,
+        863
+      ],
+      "compiler_public_bytes": 1655
+    },
+    {
+      "symbol": "page_display_36d_",
+      "object": "pgshow.obj",
+      "raw_offset": 462339,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "nextpage_",
+      "compiler_slice": [
+        877,
+        879
+      ],
+      "compiler_public_bytes": 1655
+    },
+    {
+      "symbol": "page_display_375_",
+      "object": "pgshow.obj",
+      "raw_offset": 462347,
+      "bytes": 4,
+      "compiler_bytes": 0,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          0,
+          4
+        ]
+      ],
+      "compiler_public": "nextpage_",
+      "compiler_slice": [
+        885,
+        889
+      ],
+      "compiler_public_bytes": 1655
+    },
+    {
+      "symbol": "page_display_3a3_",
+      "object": "pgshow.obj",
+      "raw_offset": 462393,
+      "bytes": 95,
+      "compiler_bytes": 93,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "compiler_public": "nextpage_",
+      "compiler_slice": [
+        931,
+        1026
+      ],
+      "compiler_public_bytes": 1655
+    },
+    {
+      "symbol": "page_display_40a_",
+      "object": "pgshow.obj",
+      "raw_offset": 462496,
+      "bytes": 197,
+      "compiler_bytes": 186,
+      "inline_bytes": 11,
+      "inline_offsets": [
+        [
+          79,
+          81
+        ],
+        [
+          88,
+          90
+        ],
+        [
+          120,
+          121
+        ],
+        [
+          128,
+          130
+        ],
+        [
+          162,
+          164
+        ],
+        [
+          184,
+          186
+        ]
+      ],
+      "compiler_public": "nextpage_",
+      "compiler_slice": [
+        1034,
+        1231
+      ],
+      "compiler_public_bytes": 1655
+    },
+    {
+      "symbol": "page_display_4e8_",
+      "object": "pgshow.obj",
+      "raw_offset": 462718,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "nextpage_",
+      "compiler_slice": [
+        1256,
+        1258
+      ],
+      "compiler_public_bytes": 1655
+    },
+    {
+      "symbol": "page_display_4f9_",
+      "object": "pgshow.obj",
+      "raw_offset": 462735,
+      "bytes": 130,
+      "compiler_bytes": 130,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "nextpage_",
+      "compiler_slice": [
+        1273,
+        1403
+      ],
+      "compiler_public_bytes": 1655
+    },
+    {
+      "symbol": "page_display_594_",
+      "object": "pgshow.obj",
+      "raw_offset": 462890,
+      "bytes": 10,
+      "compiler_bytes": 10,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "nextpage_",
+      "compiler_slice": [
+        1428,
+        1438
+      ],
+      "compiler_public_bytes": 1655
+    },
+    {
+      "symbol": "page_display_5a5_",
+      "object": "pgshow.obj",
+      "raw_offset": 462907,
+      "bytes": 123,
+      "compiler_bytes": 91,
+      "inline_bytes": 32,
+      "inline_offsets": [
+        [
+          56,
+          72
+        ],
+        [
+          94,
+          110
+        ]
+      ],
+      "compiler_public": "nextpage_",
+      "compiler_slice": [
+        1445,
+        1568
+      ],
+      "compiler_public_bytes": 1655
+    },
+    {
+      "symbol": "page_display_66f_",
+      "object": "pgshow.obj",
+      "raw_offset": 463109,
+      "bytes": 8,
+      "compiler_bytes": 5,
+      "inline_bytes": 3,
+      "inline_offsets": [
+        [
+          0,
+          3
+        ]
+      ],
+      "compiler_public": "nextpage_",
+      "compiler_slice": [
+        1647,
+        1655
+      ],
+      "compiler_public_bytes": 1655
+    },
+    {
+      "symbol": "page_backend_check_",
+      "object": "pgcheck.obj",
+      "raw_offset": 461824,
+      "bytes": 13,
+      "compiler_bytes": 13,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "nextpage_guard_",
+      "compiler_slice": [
+        362,
+        375
+      ],
+      "compiler_public_bytes": 1655
+    },
+    {
+      "symbol": "page_backend_clear_",
+      "object": "pgshow.obj",
+      "raw_offset": 461837,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "nextpage_",
+      "compiler_slice": [
+        367,
+        369
+      ],
+      "compiler_public_bytes": 1655
+    },
+    {
+      "symbol": "page_backend_index_",
+      "object": "pgindex.obj",
+      "raw_offset": 461839,
+      "bytes": 13,
+      "compiler_bytes": 13,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "nextpage_index_",
+      "compiler_slice": [
+        367,
+        380
+      ],
+      "compiler_public_bytes": 1660
+    }
+  ]
+}

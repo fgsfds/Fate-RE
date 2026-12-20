@@ -69,6 +69,13 @@ the Watcom inline helpers. The inventory rechecks the marker object
 and counts 387 inline bytes separately from 1,268 compiler-generated
 bytes. Only the ordinary object is linked.
 
+The bundled compiler uses the same source for the display, guard and
+index passes. It also keeps the earlier C implementations of parts of the
+pixel loops. The [fixture](../tools/check_nextpage.py) executes each full
+pass at two placements, checks the instruction boundaries and LE targets
+of all 40 new slices and the six table entries, and executes the final
+linked routine. The bundled build needs 119 inline bytes here.
+
 Both builds use the same LE packer and must match byte for byte. The second executable,
 objects and `report.json` live in `work/restoration-build/wat100a/`.
 Add `--reference <original.exe>` to compare directly to the pinned original.

@@ -33619,6 +33619,7 @@ import board_loader as _destination
 import board_setup as _setup
 import moving_sprite_motion as _physics
 import actor_projectile as _shot
+import page_presentation as _pages
 import player_projectile as _player_shot
 FUNCTION_ADDRESSES['getzrange_'] = FUNCTION_ADDRESSES['get_z_range_']
 DATA_OFFSETS.update({
@@ -33655,7 +33656,10 @@ FUNCTION_ADDRESSES['hitscan_'] = 0x50f15
 LEAF_CONTEXT_RECORD_SHA256.update(_player_shot.RECORDS)
 LEAF_SWITCH_PREFIXES = {name: (_shot.BASE, _shot.SIZE, digest)
                         for name, digest in _shot.PREFIXES.items()}
-for _ranged in (_one_ranged, _two_ranged, _movement, _destination, _setup, _physics, _shot, _player_shot):
+LEAF_CONTEXT_RECORD_SHA256.update(_pages.RECORDS)
+LEAF_SWITCH_PREFIXES.update({name: (_pages.BASE, _pages.SIZE, digest)
+                             for name, digest in _pages.PREFIXES.items()})
+for _ranged in (_one_ranged, _two_ranged, _movement, _destination, _setup, _physics, _shot, _player_shot, _pages):
     for _public, _size, _digest in _ranged.PUBLICS.values():
         LEAF_CONTEXT_SHA256[_public] = _digest
     for _symbol, _unit, _start, _offset, _length in _ranged.placements():

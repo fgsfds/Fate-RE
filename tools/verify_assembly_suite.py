@@ -4523,25 +4523,6 @@ ROUTINES = [
         if address <= site + 0x52c88 < address + size})
       for name, address, size in GETCLIPLINES_PARTS),
     ('__CHP', 'runtime/chp.asm', 'chp.bin', 0x60304, 29, {}),
-    ('nextpage_', 'engine/nextpage.asm', 'nextpage.bin', 0x4b496, 1655,
-     {10: 0x940ba, 23: 0x306a74, 76: 0x94014, 85: 0x306b24, 94: 0x93ff0, 99: 0x306b38, 110: 0x306b38,
-      122: 0x306b38, 131: 0x93ff0, 137: 0x306b44, 182: 0x940cf, 203: 0x211763, 224: 0x211763,
-      233: 0x307e80, 253: 0x211770, 260: 0x21176c, 267: 0x211768, 274: 0x211764, 283: 0x211762,
-      292: 0x211761, 300: 0x211760, 306: 0x211758, 314: 0x21175e, 321: 0x21175c, 328: 0x211754,
-      334: 0x211750, 352: 0x940cb, 363: 0x3091db, 380: 0x306b50, 394: 0x4b47e, 400: 0x94003,
-      408: 0x306b4c, 428: 0x306b48, 434: 0x306b4c, 444: 0x306b4c, 457: 0x306b4c, 467: 0x94004,
-      526: 0x306b74, 553: 0x307e90, 653: 0x307e90, 750: 0x307e90, 849: 0x307e90, 934: 0x307e90,
-      950: 0x307e90, 975: 0x307e8c, 991: 0x306b50, 1002: 0x306b54, 1011: 0x94008, 1017: 0x9400c,
-      1036: 0x94008, 1042: 0x9400c, 1047: 0x306b84, 1053: 0x306b50, 1060: 0x307e80, 1066: 0x306b50,
-      1078: 0x306b50, 1083: 0x306b50, 1109: 0x306b74, 1125: 0x306b50, 1134: 0x306b50,
-      1140: 0x306b50, 1165: 0x306b50, 1174: 0x306b50, 1199: 0x306b50, 1208: 0x306b50,
-      1222: 0x940cf, 1243: 0x211763, 1260: 0x211763, 1280: 0x211770, 1287: 0x21176c,
-      1294: 0x211768, 1301: 0x211764, 1310: 0x211762, 1319: 0x211761, 1327: 0x211760,
-      1333: 0x211758, 1341: 0x21175e, 1348: 0x21175c, 1355: 0x211754, 1361: 0x211750,
-      1379: 0x940cb, 1391: 0x940cf, 1397: 0x940cb, 1415: 0x211763, 1434: 0x211763, 1448: 0x211763,
-      1462: 0x940cf, 1477: 0x940cf, 1524: 0x306a74, 1562: 0x306a74, 1569: 0x306a74, 1579: 0x306b34,
-      1588: 0x307e88, 1595: 0x307e88, 1601: 0x306b34, 1608: 0x307e88, 1613: 0x306b34,
-      1629: 0x307e74, 1637: 0x94010, 1643: 0x307e74}),
     ('sequence_start_retained_355', 'fate/start_sequence.asm', 'startseq.bin', 0x12332, 6, {}),
     *((name, 'engine/clipmove.asm', 'clipmove.bin', address, size,
        {site + 0x5291f - address: target for site, target in CLIPMOVE_POINTERS.items()
@@ -4635,8 +4616,6 @@ NON_ROUTINE_UNITS = [
      'audio_input_dispatch_zero_tail.bin', 0x6bfb9, 512, {}),
     ('audio_output_dispatch_zero_tail', 'runtime/audio_output_dispatch_zero_tail.asm',
      'audio_output_dispatch_zero_tail.bin', 0x6dd7d, 896, {}),
-    ('page_present_dispatch', 'engine/page_present_dispatch.asm', 'page_present_dispatch.bin', 0x4b47e, 24,
-     {0: 0x4b624, 4: 0x4b874, 8: 0x4b8df, 12: 0x4b8f3, 16: 0x4b91b, 20: 0x4b93d}),
     ('page_present_alignment', 'engine/page_present_alignment.asm', 'page_present_alignment.bin',
      0x4b47c, 2, {}),
     ('serial_dispatch_alignment', 'fate/initialize_serial_network.asm', 'initialize_serial_network.bin', 0x41a45, 1,
@@ -5425,12 +5404,6 @@ DATA_POINTER_SITES = {
     'draw_menu_entries_asm_38fa4': (),
     'draw_menu_entries_asm_390a8': (),
 
-    'nextpage_': (10, 23, 76, 85, 94, 99, 110, 122, 131, 137, 182, 203, 224, 233, 253, 260, 267, 274, 283, 292, 300,
-     306, 314, 321, 328, 334, 352, 363, 380, 400, 408, 428, 434, 444, 457, 467, 526, 553, 653, 750,
-     849, 934, 950, 975, 991, 1002, 1011, 1017, 1036, 1042, 1047, 1053, 1060, 1066, 1078, 1083,
-     1109, 1125, 1134, 1140, 1165, 1174, 1199, 1208, 1222, 1243, 1260, 1280, 1287, 1294, 1301,
-     1310, 1319, 1327, 1333, 1341, 1348, 1355, 1361, 1379, 1391, 1397, 1415, 1434, 1448, 1462,
-     1477, 1524, 1562, 1569, 1579, 1588, 1595, 1601, 1608, 1613, 1629, 1637, 1643,),
     **{name: tuple(site + 0x55227 - address for site in DRAW_2D_MAP_POINTERS
                    if address <= site + 0x55227 < address + size)
        for name, address, size in DRAW_2D_MAP_PARTS},
@@ -5995,37 +5968,6 @@ for _begin,_end in _hud_sections+[(_hud_size,_hud_size)]:
         GROUP_SLICES[_symbol]=(_hud_offset+_position,_hud_group_size)
         DATA_POINTER_SITES[_symbol]=tuple(site-_position for site in _hud_data_sites if _position<=site<_begin)
     _position=_end
-
-# Keep the untouched nextpage entry, red/blue setup gaps, and final epilogue in
-# assembly around three exact C instruction slices and the clock/frame tails.
-_nporiginal = next(row for row in ROUTINES if row[0] == 'nextpage_')
-ROUTINES.remove(_nporiginal)
-_npname, _npsource, _npfile, _npbase, _npsize, _npfields = _nporiginal
-_npoffset, _npgroup = GROUP_SLICES.pop(_npname, (0, _npsize))
-_npdata = DATA_POINTER_SITES.pop(_npname, ())
-_npshift, _npshiftend = 0x9f, 0xa2
-_npstore, _npstoreend = 0xa5, 0xab
-_npadvance, _npadvanceend = 0xab, 0xae
-_npclock, _npcut, _npframeend = 0x620, 0x656, 0x66f
-_npbounds = (_npshift, _npshiftend, _npstore, _npstoreend,
-             _npadvance, _npadvanceend, _npclock, _npcut, _npframeend)
-if (_npbase != 0x4b496 or _npsize != 1655
-        or not all(0 < bound < _npsize for bound in _npbounds)
-        or tuple(sorted(_npbounds)) != _npbounds):
-    raise ValueError('Unexpected nextpage source-slice partition')
-if any(site < bound < site + 4 for site in _npfields
-       for bound in _npbounds):
-    raise ValueError('nextpage source-slice split crosses a relocation')
-for _a, _b in ((0, _npshift), (_npshiftend, _npstore),
-               (_npadvanceend, _npclock), (_npframeend, _npsize)):
-    _fields = {site - _a: target for site, target in _npfields.items()
-               if _a <= site < _b}
-    _symbol = 'nextpage_retained_' + format(_a, 'x')
-    ROUTINES.append((_symbol, _npsource, _npfile, _npbase + _a,
-                     _b - _a, _fields))
-    GROUP_SLICES[_symbol] = (_npoffset + _a, _npgroup)
-    DATA_POINTER_SITES[_symbol] = tuple(
-        site - _a for site in _npdata if _a <= site < _b)
 
 # Translated newline handling is compiled separately from the text output loop.
 _original = next(row for row in ROUTINES if row[0] == 'write_text_window')
@@ -7575,6 +7517,8 @@ for _raw, _size in ((0x8f124, 2), (0x8f129, 2), (0x8f12b, 3)):
 
 from verify_c_leaf import RENDER_NATIVE_SLICES
 for _symbol, _raw, _public, _lo, _hi, _size, _object in RENDER_NATIVE_SLICES:
+    if _symbol == 'nextpage_signed_greater_':
+        continue  # This comparison now sits between two compiled page spans.
     _address = _raw - 0x25600
     _row = next(row for row in ROUTINES if row[3] <= _address and _address + _hi - _lo <= row[3] + row[4])
     # Preserve the entry even when the first replacement lies inside the routine.
@@ -7630,114 +7574,6 @@ for _symbol, _slices in _cursor_steps.items():
 
 
 
-# Planar page width loads and shifts have intervening register updates.
-_planar_counts = {}
-for _raw, _size, _reloc in (
-        (0x70cbd, 6, True), (0x70cc7, 5, False),
-        (0x70d21, 6, True), (0x70d28, 5, False),
-        (0x70d82, 6, True), (0x70d8b, 5, False),
-        (0x70de5, 6, True), (0x70dee, 5, False)):
-    _address = _raw - 0x25600
-    _row = next(row for row in ROUTINES if row[3] <= _address and _address + _size <= row[3] + row[4])
-    _start = _address - _row[3]
-    _entry = _planar_counts.setdefault(_row[0], ([], {}))
-    _entry[0].append((_start, _start + _size))
-    if _reloc:
-        _entry[1][_start + 2] = 0x307e90
-    SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
-for _symbol, (_slices, _relocs) in _planar_counts.items():
-    _split_assembly_c_slices(_symbol, tuple(sorted(_slices)), 'planar_count', _relocs)
-
-
-# Four planar page paths share the C-generated pixel packing sequence.
-_planar_packs = {}
-for _raw in (0x70cce, 0x70d2f, 0x70d92, 0x70df5):
-    _address = _raw - 0x25600
-    _row = next(row for row in ROUTINES if row[3] <= _address and _address + 14 <= row[3] + row[4])
-    _planar_packs.setdefault(_row[0], []).append((_address - _row[3], _address + 14 - _row[3]))
-    SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
-for _symbol, _slices in _planar_packs.items():
-    _split_assembly_c_slices(_symbol, tuple(sorted(_slices)), 'planar_pack')
-
-
-# The planar packing loops share C-generated register updates.
-_planar_steps = {}
-for _size, _raws in (
-        (3, (462068, 462165, 462264, 462363)),
-        (3, (462074, 462171, 462270, 462369)),
-        (3, (462088, 462185, 462284, 462383)),
-        (3, (462071, 462168, 462267, 462366)),
-        (1, (462094, 462191, 462290, 462389)),
-        (3, (462046, 462143, 462242, 462341)),
-        (3, (462049, 462146, 462245, 462344)),
-):
-    for _raw in _raws:
-        _address = _raw - 0x25600
-        _row = next(row for row in ROUTINES if row[3] <= _address and _address + _size <= row[3] + row[4])
-        _planar_steps.setdefault(_row[0], []).append((_address - _row[3], _address + _size - _row[3]))
-        SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
-for _symbol, _slices in _planar_steps.items():
-    _split_assembly_c_slices(_symbol, tuple(sorted(_slices)), 'planar_step')
-
-
-# Interleaved planar byte loads and destination stores.
-_planar_parts = {}
-for _base in (0x70ce8, 0x70d49, 0x70dac, 0x70e0f):
-    for _offset, _size in (
-            (0, 3),
-            (3, 3),
-            (6, 3),
-            (9, 3),
-            (21, 2),
-            (23, 3),
-            (26, 3),
-            (29, 3),
-            (35, 3),
-            (39, 3),
-    ):
-        _address = _base + _offset - 0x25600
-        _row = next(row for row in ROUTINES if row[3] <= _address and _address + _size <= row[3] + row[4])
-        _planar_parts.setdefault(_row[0], []).append((_address - _row[3], _address + _size - _row[3]))
-        SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
-for _symbol, _slices in _planar_parts.items():
-    _split_assembly_c_slices(_symbol, tuple(sorted(_slices)), 'planar_part')
-
-
-_queue_offsets = {}
-for _raw, _size in ((0x70b55, 10), (0x70f65, 10), (0x71011, 10), (0x71034, 7)):
-    _address = _raw - 0x25600
-    _row = next(row for row in ROUTINES if row[3] <= _address and _address + _size <= row[3] + row[4])
-    _queue_offsets.setdefault(_row[0], []).append((_address - _row[3], _address + _size - _row[3]))
-    SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
-for _symbol, _slices in _queue_offsets.items():
-    _split_assembly_c_slices(_symbol, tuple(sorted(_slices)), 'queue_offset')
-
-
-# Indexed presentation queue flag loads.
-_flag_slices = {}
-for _raw in (0x70b5f, 0x70b74, 0x70f6f, 0x70f80, 0x7101b):
-    _address = _raw - 0x25600
-    _row = next(row for row in ROUTINES if row[3] <= _address and _address + 9 <= row[3] + row[4])
-    _start = _address - _row[3]
-    _entry = _flag_slices.setdefault(_row[0], ([], {}))
-    _entry[0].append((_start, _start + 9))
-    _entry[1][_start + 2] = 0x211763
-    SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
-for _symbol, (_slices, _relocs) in _flag_slices.items():
-    _split_assembly_c_slices(_symbol, tuple(sorted(_slices)), 'queue_flag', _relocs)
-
-
-# Widened presentation queue bytes.
-_byte_slices = {}
-for _raw in (0x70b68, 0x70b83, 0x70f78, 0x70f89, 0x71024):
-    _address = _raw - 0x25600
-    _row = next(row for row in ROUTINES if row[3] <= _address and _address + 6 <= row[3] + row[4])
-    _start = _address - _row[3]
-    _byte_slices.setdefault(_row[0], []).append((_start, _start + 6))
-    SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
-for _symbol, _slices in _byte_slices.items():
-    _split_assembly_c_slices(_symbol, tuple(sorted(_slices)), 'queue_byte')
-
 # Packed-pixel alignment.
 _row = next(row for row in ROUTINES if row[3] <= 0x976eb - 0x25600 < row[3] + row[4])
 _start = 0x976eb - 0x25600 - _row[3]
@@ -7750,15 +7586,6 @@ _start = 0x94be8 - 0x25600 - _row[3]
 SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
 _split_assembly_c_slices(_row[0], ((_start, _start + 15),), 'text_scroll_count',
                          {_start + 3: 0x309240, _start + 10: 0x309244})
-
-# VGA plane masks.
-for _raw, _size, _label in ((0x70cb4, 5, 'plane_mask'), (0x70d14, 5, 'plane_mask'),
-                           (0x70d75, 5, 'plane_mask'), (0x70dd8, 5, 'plane_mask')):
-    _address = _raw - 0x25600
-    _row = next(row for row in ROUTINES if row[3] <= _address and _address + _size <= row[3] + row[4])
-    _start = _address - _row[3]
-    SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
-    _split_assembly_c_slices(_row[0], ((_start, _start + _size),), _label + '_' + format(_raw, 'x'))
 
 # Video ROM search cursor and remaining-length updates.
 for _raw, _size, _label in ((0x985f6, 2, 'cursor'), (0x985fc, 15, 'advance'), (0x98684, 17, 'second')):

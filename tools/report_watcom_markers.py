@@ -30,9 +30,11 @@ def verified_switch_tables(inventory, filename, obj):
                   if row['object'] == filename and row['kind'] == 'compiler-generated jump table']
     routine_rows = [row for row in inventory['spans'] if row['object'] == filename]
     import actor_projectile
-    if filename in {name + '.obj' for name in actor_projectile.PUBLICS}:
-        from switch_context import check_tables
-        return check_tables(obj, actor_projectile, filename, routine_rows, table_rows)
+    import page_presentation
+    for layout in (actor_projectile, page_presentation):
+        if filename in {name + '.obj' for name in layout.PUBLICS}:
+            from switch_context import check_tables
+            return check_tables(obj, layout, filename, routine_rows, table_rows)
     if filename == 'stdrows.obj':
         from bind_banked_graphics import verified_context_tables
         return verified_context_tables(obj, routine_rows, table_rows)
@@ -82,7 +84,7 @@ def verified_switch_tables(inventory, filename, obj):
 
 
 # Splitting a marked helper is allowed only for this completely frozen context.
-PARTIAL_INLINE_CONTEXTS = frozenset({'pushmove_'})
+PARTIAL_INLINE_CONTEXTS = frozenset({'pushmove_', 'nextpage_'})
 
 
 def checked_slice_boundaries(blob, symbol, image, raw_offset, pointers):
@@ -92,16 +94,37 @@ def checked_slice_boundaries(blob, symbol, image, raw_offset, pointers):
     from verify_c_leaf import (LEAF_CONTEXT_SHA256, LEAF_CONTEXT_FIXUPS,
                               LEAF_CONTEXT_RECORDS, DATA_OFFSETS, FUNCTION_ADDRESSES,
                               bind_leaf_details, verify_leaf_relocations)
-    if not all(public in guards for guards in (LEAF_CONTEXT_SHA256,LEAF_CONTEXT_FIXUPS,LEAF_CONTEXT_RECORDS)):
+    if public == 'nextpage_':
+        from verify_c_leaf import LEAF_CONTEXT_RECORD_SHA256, LEAF_SWITCH_PREFIXES
+        guards = (LEAF_CONTEXT_SHA256, LEAF_CONTEXT_RECORD_SHA256, LEAF_SWITCH_PREFIXES)
+    else:
+        guards = (LEAF_CONTEXT_SHA256, LEAF_CONTEXT_FIXUPS, LEAF_CONTEXT_RECORDS)
+    if not all(public in guard for guard in guards):
         raise ValueError('Complete context guards required for partial inline attribution')
     from capstone import Cs,CS_ARCH_X86,CS_MODE_32
     address=FUNCTION_ADDRESSES[public];codes={}
     code,refs=bind_leaf_details(blob,public,DATA_OFFSETS,address=address,
                                functions=FUNCTION_ADDRESSES,code_bindings=codes)
-    start,_=leaf_code_bounds(symbol,len(code));base=raw_offset-start
-    if base<0 or image[base:base+len(code)]!=code:
-        raise ValueError('Entire compiler context differs from image')
-    verify_leaf_relocations(code,refs,pointers,address,code_bindings=codes)
+    start, end = leaf_code_bounds(symbol, len(code))
+    if public == 'nextpage_':
+        # The bundled compiler schedules the selector differently. Bind the
+        # exact placement as well as the pinned public. A partial helper can
+        # only reuse instructions that survived unchanged in the final image.
+        import page_presentation as pages
+        if (symbol, pages.OWNER, raw_offset - pages.ENTRY - 0x25600, start, end - start) not in pages.placements():
+            raise ValueError('Unknown display placement')
+        placed_at = raw_offset - 0x25600
+        local = {}
+        part, fields = bind_leaf_details(blob, symbol, DATA_OFFSETS, address=placed_at,
+                                         functions=FUNCTION_ADDRESSES, code_bindings=local)
+        if part != code[start:end] or image[raw_offset:raw_offset+len(part)] != part:
+            raise ValueError('Display slice differs from its compiler context or image')
+        verify_leaf_relocations(part, fields, pointers, placed_at, code_bindings=local)
+    else:
+        base = raw_offset - start
+        if base < 0 or image[base:base+len(code)] != code:
+            raise ValueError('Entire compiler context differs from image')
+        verify_leaf_relocations(code, refs, pointers, address, code_bindings=codes)
     instructions=list(Cs(CS_ARCH_X86,CS_MODE_32).disasm(code,0))
     if sum(i.size for i in instructions)!=len(code):
         raise ValueError('Compiler context has an incomplete instruction stream')

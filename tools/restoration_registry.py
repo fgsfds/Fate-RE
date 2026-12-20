@@ -54,6 +54,7 @@ def switch_groups():
             (72, 970, 'apply_video_mode_', None, 49),
             (970, 1078, 'print_command_line_help_', None, 7),
             (1078, None, 'parse_startup_arguments_', None, 6)], (59, 21, 33)),
+        ('pgshow', 'page_presentation', [(0, 24, None, table, 6)], (0, 6, 0)),
         ('actshot', 'actor_projectile', [(0, 24, None, table, 6)], (0, 6, 0)),
         ('vmoddsp', 'bind_setgamemode_dispatch', [(0, 32, None, table, 8)], (0, 8, 0)),
         ('serialin', 'bind_serial_init', [(0, 16, None, table, 4),

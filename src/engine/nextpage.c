@@ -134,10 +134,53 @@ extern long in_eax(long);
 extern Byte *in_ebx(Byte *);
 #pragma aux in_ebx = parm [ebx] value [ebx] modify exact [];
 
+/* The 10.0a build uses this function as one object. With the bundled
+ * compiler the guard and index passes preserve the dispatch order.
+ * Each pass implements all six backends and the same queue operations. */
+#if defined(PAGE_GUARD)
+#define nextpage nextpage_guard
+#define TRANS_COST in_eax(transarea << 3)
+#else
+#define TRANS_COST (transarea << 3)
+#endif
+
+#if defined(PAGE_INDEX)
+#define nextpage nextpage_index
+extern Byte in_al(Byte);
+#pragma aux in_al = parm [al] value [al] modify exact [];
+#endif
+
+#if defined(PAGE_DISPLAY) || defined(PAGE_INDEX)
+#define START_REGISTER crtc
+#else
+#define START_REGISTER (12 + (page << 14))
+#endif
+
+#if defined(PAGE_DISPLAY) || defined(PAGE_GUARD) || defined(PAGE_INDEX)
+#define PAGE_BITS(i, mask) ((long)(permfifo[i].pagesleft & (mask)))
+#else
+#define PAGE_BITS(i, mask) (permfifo[i].pagesleft & (mask))
+#endif
+
+#define FLIP_PAGE() do { \
+    koutpw(0x3d4, START_REGISTER); \
+    page = (page + 1) & 3; \
+} while (0)
+
 void nextpage(void)
 {
     long i, remaining;
+#ifdef PAGE_GUARD
+    Byte *src, *dst;
+#else
     Byte *dst, *src;
+#endif
+#ifdef PAGE_INDEX
+    Byte backend;
+#endif
+#if defined(PAGE_DISPLAY) || defined(PAGE_INDEX)
+    long crtc;
+#endif
 
     switch (in_eax(qsetmode)) {
     case 200:
@@ -158,14 +201,23 @@ void nextpage(void)
         /* The high bit selects the second sprite pass. The low seven
          * bits count down once after both passes, including a page flip. */
         for (i = permtail; i != permhead; i = NEXT(i)) {
-            if (!(permfifo[i].pagesleft & 128)) {
+            if (!PAGE_BITS(i, 128)) {
                 remaining = permfifo[i].pagesleft & 127;
                 if (remaining != numpages && remaining != 0)
                     DRAW(i);
             }
         }
 
+#if defined(PAGE_INDEX)
+        backend = in_al(video_backend);
+        crtc = 12 + (page << 14);
+        switch (backend) {
+#elif defined(PAGE_DISPLAY)
+        crtc = 12 + (page << 14);
+        switch ((unsigned)video_backend) {
+#else
         switch (video_backend) {
+#endif
         case 0:
             if (chainstat) {
                 koutpw(0x3d4, 12 + (chainplace & 0xff00));
@@ -199,7 +251,7 @@ void nextpage(void)
         case 1:
             present_regions(page);
             if (!origbuffermode) {
-                buffermode = ((transarea << 3) > totalarea);
+                buffermode = (TRANS_COST > totalarea);
                 totalarea = transarea = 0;
             }
             if (++page >= numpages)
@@ -209,31 +261,40 @@ void nextpage(void)
         case 2:
             copybuf(frameplace, VGA, 64000 >> 2);
             break;
+#ifndef PAGE_GUARD
         case 3:
-            koutpw(0x3d4, 12 + (page << 14));
-            page = (page + 1) & 3;
+            FLIP_PAGE();
             koutp(0x3cd, page + (page << 4));
             break;
         case 4:
-            koutpw(0x3d4, 12 + (page << 14));
-            page = (page + 1) & 3;
+            FLIP_PAGE();
             koutpw(0x3ce, 9 + (page << 12));
             break;
+#endif
         case 5:
-            koutpw(0x3d4, 12 + (page << 14));
-            page = (page + 1) & 3;
+            FLIP_PAGE();
             koutpw(0x3d4, 0x35 + (page << 8));
             break;
+#ifdef PAGE_GUARD
+        case 3:
+        case 4:
+            FLIP_PAGE();
+            if (video_backend == 3)
+                koutp(0x3cd, page + (page << 4));
+            else
+                koutpw(0x3ce, 9 + (page << 12));
+            break;
+#endif
         }
 
         for (i = permtail; i != permhead; i = NEXT(i)) {
-            if ((permfifo[i].pagesleft & 128) && (permfifo[i].pagesleft & 127) >= 2)
+            if (PAGE_BITS(i, 128) && PAGE_BITS(i, 127) >= 2)
                 DRAW(i);
         }
         for (i = permtail; i != permhead; i = NEXT(i)) {
-            if ((permfifo[i].pagesleft & 127) > 0)
+            if (PAGE_BITS(i, 127) > 0)
                 --permfifo[i].pagesleft;
-            if (!(permfifo[i].pagesleft & 127) && i == permtail)
+            if (!PAGE_BITS(i, 127) && i == permtail)
                 permtail = NEXT(permtail);
         }
         break;

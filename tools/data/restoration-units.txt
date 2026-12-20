@@ -547,6 +547,9 @@ fate/encounter_exit enclatch /4r /s /or /bt=dos /dENCOUNTER_LATCH_CONTEXT=1
 engine/drawmasks_projection drawproj
 engine/present_regions presregs
 engine/screencapture scrncap
+engine/nextpage pgshow /4r /s /or /bt=dos /dPAGE_DISPLAY
+engine/nextpage pgcheck /4r /s /or /bt=dos /dPAGE_GUARD
+engine/nextpage pgindex /4r /s /or /bt=dos /dPAGE_INDEX
 engine/capture_header pcxhdr
 engine/capture_open capopen
 engine/capture_pixel_setup capset

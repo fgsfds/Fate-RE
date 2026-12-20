@@ -70,7 +70,7 @@ inline assembly. It accounts for 36 bytes in `drawmapview_`. The larger
 `drawsprite_` already has 9,456 bytes of C and its remaining assembly is
 spread across 387 ranges. Remeasure when owners change.
 
-For [nextpage](../src/engine/nextpage.asm), compare `_TEXT+0x7c8c` through
+For [nextpage](../src/engine/nextpage.c), compare `_TEXT+0x7c8c` through
 the byte before `loadtile_` at `_TEXT+0x8303` with raw offset `0x70a96`.
 Lines 2264–2358 of the pinned Vanilla Duke `ENGINE.C` above describe two
 permanent sprite passes around presentation, the 350/480 page offsets,
@@ -80,7 +80,11 @@ Preserve that frame contract and the symbolic port operations. Keep the
 external object in scratch as a comparison control.
 
 [Watcom 10.0a now compiles the complete function](../src/engine/nextpage.c)
-and the six-entry table at `0x4b47e`. The historical object calls the reader
+and the six-entry table at `0x4b47e`. Watcom 10.5 emits the same table from
+the display pass. The 28 bytes before the indirect jump use three complete
+compilations of the same function, with the guard ahead of the flag-changing
+register clear and the CRTC calculation after the backend byte is copied.
+The historical object calls the reader
 `permtail` at DATA+0x140cf and the writer `permhead` at DATA+0x140cb.
 The older placement helpers use different names. Verify the indices
 across the 511-to-0 wrap. The three distinct loops draw regular sprites,

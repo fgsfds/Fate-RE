@@ -105,7 +105,7 @@ $release = Get-ChildItem -LiteralPath $cache -Directory |
 $rekit = Join-Path $release.FullName 'scripts/rekit.py'
 python tools/component_inventory.py work/restoration-build --markers work/inline-final.json --watcom100a --output work/measured-components.json
 python $rekit plan work/reference.exe work/measured-components.json --step "review for C restoration" --lane Fate --lane Build --minutes 26 --gap-seconds 10 --limit 8
-python tools/restore.py context src/engine/nextpage.asm
+python tools/restore.py context src/engine/nextpage.c
 python tools/restore.py context nextpage_ --reference work/reference.exe --dependencies work/deps
 ```
 

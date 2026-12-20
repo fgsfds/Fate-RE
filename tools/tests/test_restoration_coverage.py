@@ -105,6 +105,7 @@ class CoverageRendering(unittest.TestCase):
             with self.subTest(text=text), self.assertRaises(ValueError):
                 update_document(text, 'replacement')
 
+    @patch.object(restoration_coverage, 'COMPILER_TABLE_BYTES', 2607)
     def test_attribution_balances_and_replaces_only_its_block(self):
         block = attribution_text(353234, 61405, inline=18907, unknown=1388)
         self.assertIn('| 330,332 | 79.667% |', block)
