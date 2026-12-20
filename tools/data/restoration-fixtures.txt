@@ -135,7 +135,7 @@ check_clip_edge {exe} {build}/gfxclip.obj | gfxclip
 check_plain_palookup {exe} {build}/palookmk.obj | palookmk
 check_actor_common {exe} {build}/actcomm.obj | actcomm
 check_actor_dispatch {exe} {build}/actdisp.obj | actdisp
-check_actor_profile_one {exe} {build} | act1m1
+check_actor_profile_one {exe} {build} | act1m1 act1turn act1time act1tile act1strf act1sid
 check_actor_profile_two_movement {exe} {build} | act2m1 act2side act2clk act2walk act2ang
 check_actor_profile_one_ranged {exe} {build} | act1m2 act1step act1aim
 check_menu_selection {exe} {build}/menusel.obj | menusel

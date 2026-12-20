@@ -280,7 +280,16 @@ sequence. Neither test establishes identical locations for the operands.
 | [Profile-two movement](../src/fate/actor_profile_two_mode_one.c) | 2,241 | 2,241 | 132 | 21 |
 | [Profile-two pursuit](../src/fate/actor_profile_two_mode_two.c) | 1,515 | 1,515 | 83 | 12 |
 
-The movement object has the right size and 1,010 differing byte positions
+The close movement row measures the default 10.0a object in the independent
+link. The exact build [places](../tools/actor_profile_one.py) 2,037 bytes
+from the default 10.5 compilation, 13 from its existing sidestep helper
+and 500 from four more complete compilations of the same C function.
+All 2,550 bytes are compiler instructions. The [fixture](../tools/check_actor_profile_one.py)
+checks every conditional site, ordered stores and calls in 151 cases per
+build, then checks the combined code and its 156 DATA operands. A single
+compilation of the function still differs from the original.
+
+The profile-two movement object has the right size and 1,010 differing byte positions
 after binding. Small shifts in instruction offsets affect many subsequent
 positions. The [five complete compilations](../tools/actor_profile_two_movement.py)
 use separate symbols for profile two's action, last frame clock and frame

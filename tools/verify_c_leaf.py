@@ -33592,10 +33592,12 @@ DATA_OFFSETS.update({
     '_actor_target': 0x7dede, '_player_hit_timer': 0x6f89c,
 })
 FUNCTION_ADDRESSES.update({'rand_': 0x602d0, 'abs_': 0x6032c})
-LEAF_CONTEXT_SHA256[_actor_one.PUBLIC] = '41d68ce5027b1158c196d99bf00f45b0bec068bb52307612caec3642a2296279'
+for _public, (_, _, _code, _records) in _actor_one.CONTEXTS.items():
+    LEAF_CONTEXT_SHA256[_public] = _code
+    LEAF_CONTEXT_RECORD_SHA256[_public] = _records
 for _symbol, _address, _length, _public, _start in _actor_one.placements():
     LEAVES[_symbol] = (_address + 0x25600, _length)
-    LEAF_CODE_SLICES[_symbol] = (_public, _start, _start + _length, _actor_one.COMPILED_SIZE)
+    LEAF_CODE_SLICES[_symbol] = (_public, _start, _start + _length, _actor_one.CONTEXTS[_public][1])
 LEAVES[_actor_sidestep.SYMBOL] = (_actor_sidestep.RAW_OFFSET, _actor_sidestep.SIZE)
 LEAF_CODE_SLICES[_actor_sidestep.SYMBOL] = (
     _actor_sidestep.SYMBOL, 0, _actor_sidestep.SIZE, _actor_sidestep.PUBLIC_SIZE)

@@ -2,13 +2,12 @@
 import argparse
 from collections import Counter
 from pathlib import Path
-from struct import pack_into
 
 from capstone import Cs, CS_ARCH_X86, CS_MODE_32
 
 import actor_movement_fixture as fixture
-from actor_profile_one import BASE, PUBLIC, COMPILED_SIZE, SIZE, placements
-from actor_profile_one_sidestep import ADDRESS as SIDESTEP_ADDRESS, RAW_OFFSET as SIDESTEP_RAW_OFFSET
+from actor_profile_one import BASE, CONTEXTS, PUBLIC, SIZE, placements
+from actor_profile_one_sidestep import ADDRESS as SIDESTEP_ADDRESS
 from actor_profile_one_sidestep import SIZE as SIDESTEP_SIZE, SYMBOL as SIDESTEP_SYMBOL
 from check_start_hook import DS, image
 from le_fixups import read_le_fixups
@@ -51,50 +50,71 @@ def cases():
             yield dict(distance=280, advance=1, angle=angle, timer=timer, rolls=(31, 31))
 
 
+def instructions(code):
+    return list(Cs(CS_ARCH_X86, CS_MODE_32).disasm_lite(code, BASE))
+
+
+def targets(code):
+    return [int(op, 0) for _, _, name, op in instructions(code) if name == 'call']
+
+
+def trace(memory, code):
+    visited = set()
+    results = list(fixture.execute(memory, code, BASE, cases,
+                                   coverage=visited, ordered_stores=True))
+    # Frame 67 advances to 68. The jump taken if it exceeded 68 is unreachable.
+    missed = [(pc, name) for pc, _, name, _ in instructions(code) if pc not in visited]
+    assert [name for _, name in missed] == ['jmp'], missed
+    return results
+
+
 def check(executable, build):
     memory = image(executable)
-    obj = (build/'act1m1.obj').read_bytes()
-    code, refs = bind_leaf_details(obj, PUBLIC, DATA_OFFSETS, address=BASE, functions=FUNCTION_ADDRESSES)
-    assert len(code) == COMPILED_SIZE and len(read_fixups(obj)) == 179
-    pointers = read_le_fixups(executable)['pointers']
     original = memory[BASE:BASE+SIZE]
-    all_data = Counter(v for p, v in pointers.items() if BASE <= p < BASE + SIZE)
-    assert len(refs) == 156 and Counter(v+DS for v in refs.values()) == all_data
-    candidate = bytearray(code)
-    for site, target in refs.items():
-        pack_into('<I', candidate, site, DS + target)
+    expected = trace(memory, original)
+    assert len(expected) == 151 and len(targets(original)) == 23
+    pointers = read_le_fixups(executable)['pointers']
+    required = dict(pointers.between(BASE, BASE + SIZE))
+    assert len(required) == 156
+    loaded_data = {symbol: DS + offset for symbol, offset in DATA_OFFSETS.items()}
+    objects = {}
+    boundaries = {}
+    for public, (name, size, _, _) in CONTEXTS.items():
+        obj = objects[public] = (build/(name + '.obj')).read_bytes()
+        code, refs = bind_leaf_details(obj, public, loaded_data, address=BASE,
+                                       functions=FUNCTION_ADDRESSES)
+        assert len(code) == size and len(read_fixups(obj)) == len(refs) + 23, name
+        if public == PUBLIC:
+            assert Counter(refs.values()) == Counter(required.values())
+        assert targets(code) == targets(original), name
+        assert trace(memory, code) == expected, name
+        boundaries[public] = {pc - BASE for pc, *_ in instructions(code)} | {size}
 
-    def targets(block):
-        md = Cs(CS_ARCH_X86, CS_MODE_32)
-        return [int(ops, 0) for _, _, mnemonic, ops in md.disasm_lite(block, BASE) if mnemonic == 'call']
-
-    assert len(targets(original)) == 23 and targets(original) == targets(candidate)
-    nbytes = nsites = 0
-    for symbol, address, size, _, _ in placements():
-        part, fields = bind_leaf_details(obj, symbol, DATA_OFFSETS, address=address,
-                                         functions=FUNCTION_ADDRESSES)
+    # The full builds may load a variable a different number of times.
+    # Require exact DATA sites and targets on the integrated instruction stream.
+    objects[SIDESTEP_SYMBOL] = (build/'act1sid.obj').read_bytes()
+    parts = list(placements()) + [
+        (SIDESTEP_SYMBOL, SIDESTEP_ADDRESS, SIDESTEP_SIZE, SIDESTEP_SYMBOL, 0)]
+    combined = bytearray()
+    sites = {}
+    for symbol, address, size, public, offset in sorted(parts, key=lambda row: row[1]):
+        assert address == BASE + len(combined), symbol
+        if public in boundaries:
+            assert {offset, offset + size} <= boundaries[public], symbol
+        part, fields = bind_leaf_details(objects[public], symbol, DATA_OFFSETS,
+                                         address=address, functions=FUNCTION_ADDRESSES)
         start = address + 0x25600
         assert part == executable[start:start+size], symbol
         verify_leaf_relocations(part, fields, pointers, address)
-        nbytes += size
-        nsites += len(fields)
-    sidestep_obj = (build/'act1sid.obj').read_bytes()
-    sidestep, sidestep_fields = bind_leaf_details(
-        sidestep_obj, SIDESTEP_SYMBOL, DATA_OFFSETS, address=SIDESTEP_ADDRESS,
-        functions=FUNCTION_ADDRESSES)
-    assert sidestep == executable[SIDESTEP_RAW_OFFSET:SIDESTEP_RAW_OFFSET+SIDESTEP_SIZE]
-    verify_leaf_relocations(sidestep, sidestep_fields, pointers, SIDESTEP_ADDRESS)
-    assert not sidestep_fields
-    nbytes += SIDESTEP_SIZE
-    nsites += len(sidestep_fields)
-    assert (nbytes, nsites) == (2050, 133)
-    count = 0
-    reference = fixture.execute(memory, original, BASE, cases)
-    trial = fixture.execute(memory, bytes(candidate), BASE, cases)
-    for left, right in zip(reference, trial, strict=True):
-        assert left == right, (left, right)
-        count += 1
-    print(f'PASS: {count} complete actor cases per image, {nbytes} placed C bytes and {nsites} LE sites')
+        sites.update({address + site: DS + value for site, value in fields.items()})
+        loaded, _ = bind_leaf_details(objects[public], symbol, loaded_data,
+                                      address=address, functions=FUNCTION_ADDRESSES)
+        assert sum(n for _, n, _, _ in instructions(loaded)) == size, symbol
+        combined.extend(loaded)
+    assert sites == required and combined == original
+    assert trace(memory, bytes(combined)) == expected
+    print(f'PASS: {len(expected)} cases per image across {len(CONTEXTS)} complete builds '
+          f'and integrated C, {len(combined)} bytes, {len(sites)} LE sites and 23 calls')
 
 
 if __name__ == '__main__':

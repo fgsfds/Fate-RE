@@ -8170,11 +8170,12 @@ for _path, _public in enumerate(_goal.PUBLICS):
 
 import actor_profile_one as _actor_one
 import actor_profile_one_sidestep as _actor_sidestep
-for _symbol, *_ in _actor_one.placements():
-    OBJECT_NAMES[_symbol] = 'act1m1'
+for _symbol, _, _, _public, _ in _actor_one.placements():
+    OBJECT_NAMES[_symbol] = _actor_one.CONTEXTS[_public][0]
 OBJECT_NAMES[_actor_sidestep.SYMBOL] = 'act1sid'
-GROUPS['act1m1'] = (_actor_one.COMPILED_SIZE, ())
-COMPILER_GROUP_PUBLIC_LAYOUTS['act1m1'] = ((_actor_one.PUBLIC, 0),)
+for _public, (_obj, _size, _, _) in _actor_one.CONTEXTS.items():
+    GROUPS[_obj] = (_size, ())
+    COMPILER_GROUP_PUBLIC_LAYOUTS[_obj] = ((_public, 0),)
 
 import actor_profile_one_ranged as _one_ranged
 import actor_profile_two_ranged as _two_ranged

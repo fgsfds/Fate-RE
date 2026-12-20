@@ -4288,12 +4288,6 @@ ROUTINES = [
        {site + 0x11628 - address: target for site, target in INVENTORY_PANEL_POINTERS.items()
         if address <= site + 0x11628 < address + size})
       for name, address, size in INVENTORY_PANEL_PARTS),
-    ('update_actor_profile_one_mode_one', 'fate/actor_profile_one_mode_one.asm', 'actor_profile_one_mode_one.bin', 0x15411, 2550,
-     {385: 0xe308c, 497: 0xef87c, 814: 0xf70b8, 820: 0x100efc, 843: 0xf70b8, 849: 0x100efc,
-      856: 0x2840ae, 867: 0x2840ae, 885: 0xf70b8, 891: 0x100efc, 910: 0xf70b8, 916: 0x100efc,
-      923: 0x2840ae, 931: 0x2840ae, 960: 0xfa994, 1139: 0x2fc3c4, 1330: 0x2840ae, 1341: 0x2840ae,
-      1359: 0x2840ae, 1437: 0x2840ae, 1448: 0x2840ae, 1758: 0x2840bc, 1776: 0xfa994, 1784: 0x2b00a0,
-      2137: 0x101ea4, 2219: 0x101ea4, 2336: 0x2840ae}),
     ('update_actor_profile_two_mode_three', 'fate/actor_profile_two_mode_three.asm', 'actor_profile_two_mode_three.bin', 0x16aa8, 1651,
      {15: 0xfdab8, 27: 0xfe0f8, 53: 0xfabc4, 59: 0xdad5c, 67: 0xdacfc, 73: 0xfe4e2, 80: 0xdad1c,
       86: 0xdad9c, 103: 0xdacfc, 118: 0xdad1c, 125: 0xdad5c, 132: 0xdad9c, 140: 0x2840b8, 146: 0x2840a8,
@@ -5535,8 +5529,6 @@ DATA_POINTER_SITES = {
     **{name: tuple(site + 0x11628 - address for site in INVENTORY_PANEL_POINTERS
                    if address <= site + 0x11628 < address + size)
        for name, address, size in INVENTORY_PANEL_PARTS},
-    'update_actor_profile_one_mode_one': (385, 497, 814, 820, 843, 849, 856, 867, 885, 891, 910, 916,
-        923, 931, 960, 1139, 1330, 1341, 1359, 1437, 1448, 1758, 1776, 1784, 2137, 2219, 2336),
     'update_actor_profile_two_mode_three': (15, 27, 53, 59, 67, 73, 80, 86, 103, 118, 125, 132,
                                          140, 146, 152, 158, 175, 185, 194, 204, 219, 230, 239, 276,
                                          303, 315, 325, 331, 343, 350, 357, 363, 376, 382, 394, 407,
@@ -6728,8 +6720,6 @@ def _split_assembly_c_slices(symbol, c_slices, label, c_relocations=None):
 import actor_goal as _goal
 _split_actor_paths(_visibility.placements, 'sight')
 _split_actor_paths(_goal.placements, 'goal')
-import actor_profile_one as _actor_one
-_split_actor_paths(_actor_one.placements, 'movement')
 
 # Reuse compiler-generated fragments while retaining their original flat bins.
 _split_assembly_c_slices('address_cga_two_bit_pixel', ((0, 22),), 'cga')

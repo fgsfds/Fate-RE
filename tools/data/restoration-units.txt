@@ -937,6 +937,10 @@ fate/render_sector_visibility rsector
 
 fate/render_listener_finish rlfinish
 fate/actor_profile_one_mode_one act1m1
+fate/actor_profile_one_mode_one act1turn /4r /s /or /bt=dos /dPROFILE_TURN
+fate/actor_profile_one_mode_one act1time /4r /s /or /bt=dos /dPROFILE_TIMING
+fate/actor_profile_one_mode_one act1tile /4r /s /or /bt=dos /dPROFILE_TILES
+fate/actor_profile_one_mode_one act1strf /4r /s /or /bt=dos /dPROFILE_STRAFE
 fate/actor_profile_one_sidestep_slice act1sid /4r /s /orl /bt=dos
 fate/actor_profile_one_mode_two act1m2
 fate/actor_profile_one_mode_two act1step /4r /s /or /bt=dos /dPROFILE_STEP

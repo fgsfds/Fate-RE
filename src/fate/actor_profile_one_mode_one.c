@@ -86,6 +86,70 @@ extern unsigned char range_in_ch(unsigned char);
 extern unsigned char range_in_cl(unsigned char);
 #pragma aux range_in_cl = parm [cl] value [cl] modify exact [];
 
+/* Each pass compiles this entire function, including both clipmove calls.
+ * Keep the default public for the independent historical link. The other
+ * passes expose the same logic with different register lifetimes. */
+#if defined(PROFILE_TURN)
+#define profile_one_mode_one profile_one_turn
+#elif defined(PROFILE_TIMING)
+#define profile_one_mode_one profile_one_timing
+#elif defined(PROFILE_TILES)
+#define profile_one_mode_one profile_one_tiles
+#elif defined(PROFILE_STRAFE)
+#define profile_one_mode_one profile_one_strafe
+#endif
+
+#if defined(PROFILE_TURN) || defined(PROFILE_TIMING) || defined(PROFILE_TILES) || defined(PROFILE_STRAFE)
+extern short in_dx(short);
+#pragma aux in_dx = parm [dx] value [dx] modify exact [];
+#define TURN_ANGLE ((long)angle)
+#else
+#define in_dx(v) (v)
+#define TURN_ANGLE angle
+#endif
+
+#if defined(PROFILE_TIMING) || defined(PROFILE_TILES) || defined(PROFILE_STRAFE)
+#define CACHE_HEADING
+#define HIT_ANGLE ((long)angle)
+#define STEP_ANGLE heading
+#else
+#define HIT_ANGLE angle
+#define STEP_ANGLE sprite[slot].ang
+#endif
+
+#if defined(PROFILE_STRAFE)
+extern int in_esi(int);
+#pragma aux in_esi = parm [esi] value [esi] modify exact [];
+extern long step_x(long);
+#pragma aux step_x = parm [edx] value [edx] modify exact [edx];
+#define WALK_AGE DELTA((long)in_eax(actor_clock), actor_last_frame_clock[actor])
+#define WALK_CLOCK in_esi(actor_clock)
+#else
+#define step_x(v) (v)
+#if defined(PROFILE_TIMING) || defined(PROFILE_TILES)
+#define WALK_AGE in_eax(ELAPSED)
+#else
+#define WALK_AGE ELAPSED
+#endif
+#define WALK_CLOCK actor_clock
+#endif
+
+#if defined(PROFILE_TIMING) || defined(PROFILE_STRAFE)
+#define action_eax(v) (v)
+#define action_ebx(v) (v)
+#define range_in_ch(v) (v)
+#define range_in_cl(v) (v)
+#else
+#define action_eax in_eax
+#define action_ebx in_ebx
+#endif
+
+#if defined(PROFILE_TIMING)
+#define step_y in_ebx
+#else
+#define step_y(v) (v)
+#endif
+
 void profile_one_mode_one(short actor, short base)
 {
     short angle, slot, dest, roll, tile;
@@ -124,8 +188,8 @@ void profile_one_mode_one(short actor, short base)
     dx = DELTA(sprite[slot].x, player_x);
     dy = DELTA(sprite[slot].y, player_y);
     target_distance = ksqrt((long)(SQUARE(dx) + SQUARE(dy)));
-    angle = abs(getangle(dx, dy) - player_angle);
-    if (angle > 1024)
+    angle = abs(getangle(dx, dy) - in_dx(player_angle));
+    if (TURN_ANGLE > 1024)
         angle = 2047 - angle;
 
     tile = FRAME;
@@ -160,14 +224,14 @@ void profile_one_mode_one(short actor, short base)
     /* One frame of the walk cycle lasts twice as long as the others. */
     if (tile >= base + 65 && tile <= base + 68) {
         if (tile == base + 67) {
-            if (ELAPSED > 20) {
-                actor_last_frame_clock[actor] = actor_clock;
+            if (WALK_AGE > 20) {
+                actor_last_frame_clock[actor] = WALK_CLOCK;
                 ++FRAME;
                 if (FRAME > base + 68)
                     FRAME = base + 55;
             }
-        } else if (ELAPSED > 10) {
-            actor_last_frame_clock[actor] = actor_clock;
+        } else if (WALK_AGE > 10) {
+            actor_last_frame_clock[actor] = WALK_CLOCK;
             ++FRAME;
             if (FRAME > base + 68)
                 FRAME = base + 55;
@@ -207,7 +271,7 @@ void profile_one_mode_one(short actor, short base)
     } else {
         FRAME = base + 35;
         if ((long)((U32)target_distance + actor_frame_counter[actor]) >= 850) {
-            actor_frame_counter[actor] = in_ebx(200);
+            actor_frame_counter[actor] = action_ebx(200);
             actor_sequence_initial[actor] = range_in_ch(16);
         } else {
             actor_frame_counter[actor] = -200;
@@ -219,8 +283,8 @@ void profile_one_mode_one(short actor, short base)
 
     if (advance_clock && actor_action[actor] == 0 && target_distance <= 400) {
         roll = rand() & 63;
-        if (in_ebx(roll) < 16) {
-            if (in_eax((short)(roll & 1)) == 1)
+        if (action_ebx(roll) < 16) {
+            if (action_eax((short)(roll & 1)) == 1)
                 actor_action[actor] = 1;
             else
                 actor_action[actor] = 2;
@@ -231,15 +295,27 @@ void profile_one_mode_one(short actor, short base)
     /* The two sidesteps use opposite signs of the same direction. */
     if (actor_action[actor] > 0) {
         if (ELAPSED < 50) {
-            dx = (long)((U32)sintable[(sprite[slot].ang + 1024) & 2047] * ticks_per_step << 3);
-            dy = (long)((U32)sintable[(sprite[slot].ang + 512) & 2047] * ticks_per_step << 3);
-            if (in_eax(actor_action[actor]) == 2) {
+#ifdef CACHE_HEADING
+            int heading = in_ebx(sprite[slot].ang);
+#endif
+            dx = step_x((long)((U32)sintable[(STEP_ANGLE + 1024) & 2047] * ticks_per_step << 3));
+            dy = step_y((long)((U32)sintable[(STEP_ANGLE + 512) & 2047] * ticks_per_step << 3));
+            if (action_eax(actor_action[actor]) == 2) {
                 dx = -(U32)dx;
                 dy = -(U32)dy;
             }
+#ifdef PROFILE_STRAFE
+            dx = step_x(dx);
+            dy = in_ebx(dy);
+#endif
             POSITION();
-            clipmove(&x, &y, &z, &dest, dx, dy, sprite[slot].clipdist << 2,
-                     7296, 3648, 0);
+            clipmove(&x, &y, &z, &dest,
+#ifdef PROFILE_TILES
+                     in_edx(dx), in_ebx(dy),
+#else
+                     dx, dy,
+#endif
+                     sprite[slot].clipdist << 2, 7296, 3648, 0);
             if (CAN_STEP()) {
                 PLACE_ACTOR();
             }
@@ -258,11 +334,11 @@ void profile_one_mode_one(short actor, short base)
         labs(DELTA(sprite[slot].z, player_z)) < 5000) {
         int attack;
         roll = rand() & 31;
-        attack = in_eax(roll);
+        attack = action_eax(roll);
         if (attack == 31) {
-            if (angle < 60 && player_hit_timer == 0) {
-                defer_mode_change = in_eax(1);
-                player_hit_timer = in_ebx(-15);
+            if (HIT_ANGLE < 60 && player_hit_timer == 0) {
+                defer_mode_change = action_eax(1);
+                player_hit_timer = action_ebx(-15);
                 FRAME = base + 69;
                 player_hit_x = 0;
                 player_hit_y = 0;
