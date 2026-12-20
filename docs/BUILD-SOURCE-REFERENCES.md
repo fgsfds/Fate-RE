@@ -73,6 +73,36 @@ in each. The remaining 932 bytes of the 1,364 added here already come
 from C. The planner preserves the measured assembly and keeps the rest
 under its existing compiler attribution.
 
+### Ceiling and floor scans
+
+[The two scans](../src/engine/plane_scan.c) follow the early short-sector
+declarations in the [pinned Build source](https://github.com/gamesrc-ver-recreation/build/tree/88ffca1bdb8d93c731f6d02e62ae5119393bc73b).
+See `ENGINE.C` lines 1957–2330 and the first `nsqrtasm` and `setgotpic`
+declarations. Both functions use the earlier span loop. Fate omits the
+two reciprocal-viewing-range products in each function. It animates the
+ceiling tile before measuring it and marks the floor tile first.
+
+The historical `ENGINE.OBJ` starts the pair at CODE offsets `0x40ab`
+and `0x4702`. Each function contains nine measured expansions covering
+188 bytes. The five relocated operands of the 44-byte `setgotpic` use
+`walock`, `gotpic` and `pow2char`. The 66-byte `nsqrtasm` has four references
+to `fpuasm`, including addend three, and two to `sqrtable`. The latter
+is local in the historical object. Its BSS offset `0x4f7a0` plus the
+DATA-relative BSS base `0x1902c0` gives `0x1dfa60`. The BSS publics for
+`walock`, `gotpic`, `fpuasm` and `globalpicnum` independently give the same
+base. Check both LE operands in each function before accepting this binding.
+
+For a separate comparison, run with the pinned dependencies and DOSBox idle.
+
+```powershell
+python experiments/probe_plane_controls.py work/reference.exe
+```
+
+This rebuilds the retained `ceilscan_entry.c`, `ceilscan_tail.c`,
+`florscan_entry.c` and `florscan_tail.c` from `src/engine` in an isolated
+directory and checks all 36 original sections. These objects never enter
+the current link.
+
 ## Whole-unit controls
 
 The [PCX encoder](../src/engine/screencapture.c) follows vanilla

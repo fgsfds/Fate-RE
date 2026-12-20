@@ -16,19 +16,12 @@ from check_ceilscan_entry import (
     STACK, STOP, TEXTURE_DATA, WALL, WALL_X, WALL_Y, Case, active_tile,
     expected_axes, table_index,
 )
-from check_start_hook import DS, image
-from le_fixups import read_le_fixups
-from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES, bind_leaf_details, verify_leaf_relocations
+from check_start_hook import DS
+from plane_scan_fixture import plane_images
+from verify_c_leaf import DATA_OFFSETS
 
 ENTRY, SIZE, TEXTURE, RESTORE = 0x47F0C, 870, 0x48272, 0x47F04
 SET_PALETTE, ANIMATE, LOAD_TILE = 0x740E0, 0x50758, 0x4BB0D
-SPANS = (
-    ('florscan_', ENTRY, 68), ('florscan_check_height_', 0x47F50, 46),
-    ('florscan_touch_tile_', 0x47F7E, 116), ('florscan_load_tile_', 0x47FF2, 22),
-    ('florscan_set_visibility_', 0x48008, 69), ('florscan_flat_axes_', 0x4804D, 89),
-    ('florscan_wall_axes_', 0x480A6, 132), ('florscan_wall_length_', 0x4812A, 28),
-    ('florscan_project_axes_', 0x48146, 300),
-)
 CASES = (
     Case('positive plane height rejects after palette selection', height=1, palette_cached=False),
     Case('missing base tile width blocks animation', size=(0, 64), animate=True),
@@ -165,26 +158,12 @@ def run_case(code, original, case):
 
 
 def check(exe, obj):
-    original = image(exe)
-    restored = bytearray()
-    relocations = 0
-    pointers = read_le_fixups(exe)['pointers']
-    loaded = {name: offset + DS for name, offset in DATA_OFFSETS.items()}
-    for symbol, entry, length in SPANS:
-        raw = entry + 0x25600
-        code, references = bind_leaf_details(obj, symbol, DATA_OFFSETS, address=entry,
-                                             functions=FUNCTION_ADDRESSES)
-        assert len(code) == length and code == exe[raw:raw + length], f'{symbol}: machine code mismatch'
-        verify_leaf_relocations(code, references, pointers, entry)
-        relocations += len(references)
-        code, _ = bind_leaf_details(obj, symbol, loaded, address=entry, functions=FUNCTION_ADDRESSES)
-        restored.extend(code)
-    assert len(restored) == SIZE
-
-    for label, code in (('original', original[ENTRY:ENTRY + SIZE]), ('restored', bytes(restored))):
+    images, relocations = plane_images(exe, obj, ENTRY, SIZE)
+    for label, memory in images:
+        code = memory[ENTRY:ENTRY + SIZE]
         for case in CASES:
             try:
-                run_case(code, original, case)
+                run_case(code, memory, case)
             except AssertionError as error:
                 raise AssertionError(f'{label}: {case.name}: {error}') from error
     return relocations
@@ -193,7 +172,7 @@ def check(exe, obj):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path, help='Pinned or byte-identical FATE.EXE')
-    parser.add_argument('object', type=Path, help='Watcom object containing the floor scan entry')
+    parser.add_argument('object', type=Path, help='Complete Watcom plane scan object')
     args = parser.parse_args()
     relocations = check(args.executable.read_bytes(), args.object.read_bytes())
     print(f'PASS: {SIZE} bytes, {relocations} LE relocations, '

@@ -740,14 +740,6 @@ FUNCTION_ADDRESSES.update({
     'owallmost_interpolate_': 0x5e717,
     'owallmost_return_': 0x5e818,
     'ceilscan_': 0x478b5,
-    'ceilscan_check_height_': 0x478f7,
-    'ceilscan_animate_tile_': 0x4792a,
-    'ceilscan_require_tile_': 0x4794a,
-    'ceilscan_touch_tile_': 0x4797f,
-    'ceilscan_flat_axes_': 0x479f7,
-    'ceilscan_wall_axes_': 0x47a50,
-    'ceilscan_wall_length_': 0x47ad4,
-    'ceilscan_project_axes_': 0x47af0,
     'grouscan_': 0x5f1f8,
     'grouscan_select_floor_': 0x5f273,
     'grouscan_select_tile_': 0x5f2c3,
@@ -755,32 +747,6 @@ FUNCTION_ADDRESSES.update({
     'grouscan_touch_tile_': 0x5f31e,
     'grouscan_restore_stack_': 0x5fed0,
     'florscan_': 0x47f0c,
-    'florscan_check_height_': 0x47f50,
-    'florscan_touch_tile_': 0x47f7e,
-    'florscan_load_tile_': 0x47ff2,
-    'florscan_set_visibility_': 0x48008,
-    'florscan_flat_axes_': 0x4804d,
-    'florscan_wall_axes_': 0x480a6,
-    'florscan_wall_length_': 0x4812a,
-    'florscan_project_axes_': 0x48146,
-    'florscan_texture_': 0x48272,
-    'florscan_flip_x_': 0x48321,
-    'florscan_flip_y_': 0x48357,
-    'florscan_begin_spans_': 0x4838b,
-    'florscan_scan_column_': 0x4849d,
-    'florscan_empty_column_': 0x4852a,
-    'florscan_test_column_': 0x48565,
-    'florscan_finish_spans_': 0x4856e,
-    'ceilscan_texture_': 0x47c1c,
-    'ceilscan_flip_x_': 0x47cc7,
-    'ceilscan_flip_y_': 0x47cfd,
-    'ceilscan_begin_spans_': 0x47d31,
-    'ceilscan_scan_column_': 0x47e30,
-    'ceilscan_empty_column_': 0x47ebe,
-    'ceilscan_test_column_': 0x47ee2,
-    'ceilscan_finish_spans_': 0x47eeb,
-    'ceilscan_run_timer_': 0x47eff,
-    'ceilscan_restore_stack_': 0x47f04,
     'hline_': 0x4a7f3,
     'sethlinesizes_': 0x73ff0,
     'hline_planar_': 0x4a904,
@@ -851,15 +817,7 @@ LEAVES['owallmost_clip_bottom_'] = (0x83bd6, 260)
 LEAVES['owallmost_fill_bottom_'] = (0x83cda, 61)
 LEAVES['owallmost_interpolate_'] = (0x83d17, 257)
 LEAVES['owallmost_return_'] = (0x83e18, 12)
-LEAVES['ceilscan_'] = (0x6ceb5, 66)
-LEAVES['ceilscan_check_height_'] = (0x6cef7, 51)
-LEAVES['ceilscan_animate_tile_'] = (0x6cf2a, 32)
-LEAVES['ceilscan_require_tile_'] = (0x6cf4a, 53)
-LEAVES['ceilscan_touch_tile_'] = (0x6cf7f, 120)
-LEAVES['ceilscan_flat_axes_'] = (0x6cff7, 89)
-LEAVES['ceilscan_wall_axes_'] = (0x6d050, 132)
-LEAVES['ceilscan_wall_length_'] = (0x6d0d4, 28)
-LEAVES['ceilscan_project_axes_'] = (0x6d0f0, 300)
+LEAVES['ceilscan_'] = (0x6ceb5, 1623)
 DATA_OFFSETS.update({
     '_slope_view_axis_x': 0x286a78,
     '_slope_view_axis_y': 0x286a7c,
@@ -873,33 +831,7 @@ LEAVES['grouscan_select_floor_'] = (0x84873, 80)
 LEAVES['grouscan_select_tile_'] = (0x848c3, 36)
 LEAVES['grouscan_require_tile_'] = (0x848e7, 55)
 LEAVES['grouscan_touch_tile_'] = (0x8491e, 51)
-LEAVES['florscan_'] = (0x6d50c, 68)
-LEAVES['florscan_check_height_'] = (0x6d550, 46)
-LEAVES['florscan_touch_tile_'] = (0x6d57e, 116)
-LEAVES['florscan_load_tile_'] = (0x6d5f2, 22)
-LEAVES['florscan_set_visibility_'] = (0x6d608, 69)
-LEAVES['florscan_flat_axes_'] = (0x6d64d, 89)
-LEAVES['florscan_wall_axes_'] = (0x6d6a6, 132)
-LEAVES['florscan_wall_length_'] = (0x6d72a, 28)
-LEAVES['florscan_project_axes_'] = (0x6d746, 300)
-LEAVES['florscan_texture_'] = (0x6d872, 175)
-LEAVES['florscan_flip_x_'] = (0x6d921, 54)
-LEAVES['florscan_flip_y_'] = (0x6d957, 52)
-LEAVES['florscan_begin_spans_'] = (0x6d98b, 274)
-LEAVES['florscan_scan_column_'] = (0x6da9d, 141)
-LEAVES['florscan_empty_column_'] = (0x6db2a, 59)
-LEAVES['florscan_test_column_'] = (0x6db65, 9)
-LEAVES['florscan_finish_spans_'] = (0x6db6e, 24)
-LEAVES['ceilscan_texture_'] = (0x6d21c, 171)
-LEAVES['ceilscan_flip_x_'] = (0x6d2c7, 54)
-LEAVES['ceilscan_flip_y_'] = (0x6d2fd, 52)
-LEAVES['ceilscan_begin_spans_'] = (0x6d331, 255)
-LEAVES['ceilscan_scan_column_'] = (0x6d430, 142)
-LEAVES['ceilscan_empty_column_'] = (0x6d4be, 36)
-LEAVES['ceilscan_test_column_'] = (0x6d4e2, 9)
-LEAVES['ceilscan_finish_spans_'] = (0x6d4eb, 20)
-LEAVES['ceilscan_run_timer_'] = (0x6d4ff, 5)
-LEAVES['ceilscan_restore_stack_'] = (0x6d504, 8)
+LEAVES['florscan_'] = (0x6d50c, 1658)
 LEAVES['hline_'] = (0x6fdf3, 273)
 LEAVES['hline_planar_'] = (0x6ff04, 178)
 LEAVES['hline_next_plane_'] = (0x6ffb6, 114)

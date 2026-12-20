@@ -31,8 +31,6 @@ FIXED_SHORT_BRANCHES = {
     'board_entry_palette_5_': {21: b'\xeb\x40'},
     'board_entry_palette_6_': {21: b'\xeb\x29'},
     'board_entry_palette_7_': {21: b'\xeb\x12'},
-    # Rejected floor planes jump back to the shared ceiling stack restore.
-    'florscan_check_height_': {0x11: bytes.fromhex('7f a1')},
     # Transfer to wallmost_left_height_ in the separately placed wallset object.
     'wallmost_slope_coefficient_': {0x34: bytes.fromhex('eb 1e')},
     # Transfer to wallmost_check_bottom_ in the separately placed wallclip object.

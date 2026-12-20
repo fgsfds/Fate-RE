@@ -507,12 +507,10 @@ before repeating a matrix.
   emits no code. The exit branches to the paired translucent column's
   stack restore through an external OMF symbol. The original declaration
   and compilation unit remain open.
-- **Plane panning/ceiling scan** (`ceilscan_begin_spans_`, `florscan_begin_spans_`):
-  splitting hoists ceiling XOR before X shift,
-  or MOV CL,BL before floor Y shifts; a C clear crosses its preceding store.
-  Isolated scan JGE becomes short instead of near. Recover real count/store
-  dependencies and branch layout. `work/dsh-r4-tails/`,
-  `work/dsh-r2-ceiling/v3-report.json`.
+- **Ceiling and floor scans** are [solved together](C-RESTORATION-PROGRESS.md#ceiling-and-floor-spans).
+  The split panning code changed shift scheduling and branch distances.
+  Keep both complete functions in the same object so Watcom can share
+  the timer call and epilogue. The earlier split controls are retained.
 - **Sector panning** is solved with [Watcom 10.0a](EXACT-BUILD.md#optional-watcom-100a-modules).
   The complete short-index loop and switch produce all 310 bytes. Watcom
   10.5 reloads the clock for more cases and emits 292 instruction bytes

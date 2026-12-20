@@ -59,12 +59,12 @@ check_sprite_sequence_state {exe} {build}/sprseq.obj | sprseq
 check_clearallviews {exe} {build}/clrviews.obj {build}/pagefill.obj | clrviews pagefill
 check_clearview {exe} {build}/clrview.obj {build}/viewfill.obj | clrview viewfill
 check_hline {exe} {build}/hline.obj | hline
-check_ceilscan_tail {exe} {build}/ceiltail.obj | ceiltail
-check_florscan_tail {exe} {build}/flortail.obj | flortail
-check_florscan_entry {exe} {build}/florentr.obj | florentr
+check_ceilscan_tail {exe} {build}/planes.obj | planes
+check_florscan_tail {exe} {build}/planes.obj | planes
+check_florscan_entry {exe} {build}/planes.obj | planes
 check_grouscan_entry {exe} {build}/grouentr.obj | grouentr
 check_grouscan_geometry {exe} {build}/grougeom.obj | grougeom
-check_ceilscan_entry {exe} {build}/ceilentr.obj | ceilentr
+check_ceilscan_entry {exe} {build}/planes.obj | planes
 check_owallmost {exe} {build}/owallmst.obj | owallmst
 check_keepaway {exe} {build}/keepaway.obj | keepaway
 check_wallmost_clip {exe} {build}/wallclip.obj | wallclip

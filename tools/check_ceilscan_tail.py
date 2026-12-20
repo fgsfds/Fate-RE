@@ -11,20 +11,13 @@ from unicorn.x86_const import (
     UC_X86_REG_ESP,
 )
 
-from check_start_hook import DS, image
-from le_fixups import read_le_fixups
-from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES, bind_leaf_details, verify_leaf_relocations
+from check_start_hook import DS
+from plane_scan_fixture import plane_images
+from verify_c_leaf import DATA_OFFSETS
 
 ENTRY, SIZE = 0x47C1C, 752
 ROLL, TIMER, RESTORE = 0x4A7F3, 0x31EC4, 0x47F04
 SET_SIZE = 0x73FF0
-SPANS = (
-    ('ceilscan_texture_', ENTRY, 171), ('ceilscan_flip_x_', 0x47CC7, 54),
-    ('ceilscan_flip_y_', 0x47CFD, 52), ('ceilscan_begin_spans_', 0x47D31, 255),
-    ('ceilscan_scan_column_', 0x47E30, 142), ('ceilscan_empty_column_', 0x47EBE, 36),
-    ('ceilscan_test_column_', 0x47EE2, 9), ('ceilscan_finish_spans_', 0x47EEB, 20),
-    ('ceilscan_run_timer_', 0x47EFF, 5), ('ceilscan_restore_stack_', RESTORE, 8),
-)
 STACK, STOP, SECTOR = 0x3F0000, 0x3FF000, 0x380000
 FRAME = STACK - 36
 LEFT, TILE, HALF_WIDTH, TEXTURE_ADDRESS = 3, 17, 160, 0x350000
@@ -185,23 +178,9 @@ def run_case(code, case):
 
 
 def check(exe, obj):
-    original = image(exe)
-    restored = bytearray()
-    relocations = 0
-    pointers = read_le_fixups(exe)['pointers']
-    loaded = {name: offset + DS for name, offset in DATA_OFFSETS.items()}
-    for symbol, entry, length in SPANS:
-        raw = entry + 0x25600
-        code, references = bind_leaf_details(obj, symbol, DATA_OFFSETS, address=entry,
-                                             functions=FUNCTION_ADDRESSES)
-        assert len(code) == length and code == exe[raw:raw + length], f'{symbol}: machine code mismatch'
-        verify_leaf_relocations(code, references, pointers, entry)
-        relocations += len(references)
-        code, _ = bind_leaf_details(obj, symbol, loaded, address=entry, functions=FUNCTION_ADDRESSES)
-        restored.extend(code)
-    assert len(restored) == SIZE
-
-    for label, code in (('original', original[ENTRY:ENTRY + SIZE]), ('restored', bytes(restored))):
+    images, relocations = plane_images(exe, obj, ENTRY, SIZE)
+    for label, memory in images:
+        code = memory[ENTRY:ENTRY + SIZE]
         for case in CASES:
             try:
                 run_case(code, case)
@@ -213,7 +192,7 @@ def check(exe, obj):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path, help='Pinned or byte-identical FATE.EXE')
-    parser.add_argument('object', type=Path, help='Watcom object containing the ceiling scan continuation')
+    parser.add_argument('object', type=Path, help='Complete Watcom plane scan object')
     args = parser.parse_args()
     relocations = check(args.executable.read_bytes(), args.object.read_bytes())
     print(f'PASS: {SIZE} bytes, {relocations} LE relocations, '

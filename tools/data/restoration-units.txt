@@ -426,12 +426,9 @@ engine/wallmost wallmost
 engine/wallmost_setup wallset
 engine/wallmost_clip wallclip
 engine/owallmost owallmst
-engine/ceilscan_entry ceilentr
+engine/plane_scan planes
 engine/grouscan_geometry grougeom
 engine/grouscan_entry grouentr
-engine/florscan_entry florentr
-engine/florscan_tail flortail
-engine/ceilscan_tail ceiltail
 engine/hline hline
 engine/clearview clrview
 engine/clearallviews clrviews

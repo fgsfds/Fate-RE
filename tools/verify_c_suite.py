@@ -211,15 +211,6 @@ OBJECT_NAMES['owallmost_clip_bottom_'] = 'owallmst'
 OBJECT_NAMES['owallmost_fill_bottom_'] = 'owallmst'
 OBJECT_NAMES['owallmost_interpolate_'] = 'owallmst'
 OBJECT_NAMES['owallmost_return_'] = 'owallmst'
-OBJECT_NAMES['ceilscan_'] = 'ceilentr'
-OBJECT_NAMES['ceilscan_check_height_'] = 'ceilentr'
-OBJECT_NAMES['ceilscan_animate_tile_'] = 'ceilentr'
-OBJECT_NAMES['ceilscan_require_tile_'] = 'ceilentr'
-OBJECT_NAMES['ceilscan_touch_tile_'] = 'ceilentr'
-OBJECT_NAMES['ceilscan_flat_axes_'] = 'ceilentr'
-OBJECT_NAMES['ceilscan_wall_axes_'] = 'ceilentr'
-OBJECT_NAMES['ceilscan_wall_length_'] = 'ceilentr'
-OBJECT_NAMES['ceilscan_project_axes_'] = 'ceilentr'
 OBJECT_NAMES['grouscan_wall_vector_'] = 'grougeom'
 OBJECT_NAMES['grouscan_wall_length_'] = 'grougeom'
 OBJECT_NAMES['grouscan_inverse_length_'] = 'grougeom'
@@ -229,33 +220,6 @@ OBJECT_NAMES['grouscan_select_floor_'] = 'grouentr'
 OBJECT_NAMES['grouscan_select_tile_'] = 'grouentr'
 OBJECT_NAMES['grouscan_require_tile_'] = 'grouentr'
 OBJECT_NAMES['grouscan_touch_tile_'] = 'grouentr'
-OBJECT_NAMES['florscan_'] = 'florentr'
-OBJECT_NAMES['florscan_check_height_'] = 'florentr'
-OBJECT_NAMES['florscan_touch_tile_'] = 'florentr'
-OBJECT_NAMES['florscan_load_tile_'] = 'florentr'
-OBJECT_NAMES['florscan_set_visibility_'] = 'florentr'
-OBJECT_NAMES['florscan_flat_axes_'] = 'florentr'
-OBJECT_NAMES['florscan_wall_axes_'] = 'florentr'
-OBJECT_NAMES['florscan_wall_length_'] = 'florentr'
-OBJECT_NAMES['florscan_project_axes_'] = 'florentr'
-OBJECT_NAMES['florscan_texture_'] = 'flortail'
-OBJECT_NAMES['florscan_flip_x_'] = 'flortail'
-OBJECT_NAMES['florscan_flip_y_'] = 'flortail'
-OBJECT_NAMES['florscan_begin_spans_'] = 'flortail'
-OBJECT_NAMES['florscan_scan_column_'] = 'flortail'
-OBJECT_NAMES['florscan_empty_column_'] = 'flortail'
-OBJECT_NAMES['florscan_test_column_'] = 'flortail'
-OBJECT_NAMES['florscan_finish_spans_'] = 'flortail'
-OBJECT_NAMES['ceilscan_texture_'] = 'ceiltail'
-OBJECT_NAMES['ceilscan_flip_x_'] = 'ceiltail'
-OBJECT_NAMES['ceilscan_flip_y_'] = 'ceiltail'
-OBJECT_NAMES['ceilscan_begin_spans_'] = 'ceiltail'
-OBJECT_NAMES['ceilscan_scan_column_'] = 'ceiltail'
-OBJECT_NAMES['ceilscan_empty_column_'] = 'ceiltail'
-OBJECT_NAMES['ceilscan_test_column_'] = 'ceiltail'
-OBJECT_NAMES['ceilscan_finish_spans_'] = 'ceiltail'
-OBJECT_NAMES['ceilscan_run_timer_'] = 'ceiltail'
-OBJECT_NAMES['ceilscan_restore_stack_'] = 'ceiltail'
 OBJECT_NAMES['hline_'] = 'hline'
 OBJECT_NAMES['hline_planar_'] = 'hline'
 OBJECT_NAMES['hline_next_plane_'] = 'hline'
@@ -285,6 +249,7 @@ ROUTE_PATH_ENTRIES = (
 ROUTE_ENTRIES = tuple(sorted(ROUTE_BOUNDS_ENTRIES + ROUTE_CROSSING_ENTRIES + ROUTE_PATH_ENTRIES,
                              key=lambda name: LEAVES[name][0]))
 OBJECT_NAMES.update(dict.fromkeys(ROUTE_ENTRIES, 'routesec'))
+OBJECT_NAMES.update(dict.fromkeys(('ceilscan_', 'florscan_'), 'planes'))
 OBJECT_NAMES['prepwall_'] = 'prepwall'
 OBJECT_NAMES['prepwall_more_columns_'] = 'prepwall'
 OBJECT_NAMES['prepwall_last_pair_'] = 'prepwall'
@@ -6799,17 +6764,7 @@ GROUPS = {
         'owallmost_return_',
     )),
     'sectpan': (262, PAN_ENTRIES),
-    'ceilentr': (871, (
-        'ceilscan_',
-        'ceilscan_check_height_',
-        'ceilscan_animate_tile_',
-        'ceilscan_require_tile_',
-        'ceilscan_touch_tile_',
-        'ceilscan_flat_axes_',
-        'ceilscan_wall_axes_',
-        'ceilscan_wall_length_',
-        'ceilscan_project_axes_',
-    )),
+    'planes': (3281, ('ceilscan_', 'florscan_')),
     'grougeom': (279, (
         'grouscan_wall_vector_',
         'grouscan_wall_length_',
@@ -6822,39 +6777,6 @@ GROUPS = {
         'grouscan_select_tile_',
         'grouscan_require_tile_',
         'grouscan_touch_tile_',
-    )),
-    'florentr': (870, (
-        'florscan_',
-        'florscan_check_height_',
-        'florscan_touch_tile_',
-        'florscan_load_tile_',
-        'florscan_set_visibility_',
-        'florscan_flat_axes_',
-        'florscan_wall_axes_',
-        'florscan_wall_length_',
-        'florscan_project_axes_',
-    )),
-    'flortail': (788, (
-        'florscan_texture_',
-        'florscan_flip_x_',
-        'florscan_flip_y_',
-        'florscan_begin_spans_',
-        'florscan_scan_column_',
-        'florscan_empty_column_',
-        'florscan_test_column_',
-        'florscan_finish_spans_',
-    )),
-    'ceiltail': (752, (
-        'ceilscan_texture_',
-        'ceilscan_flip_x_',
-        'ceilscan_flip_y_',
-        'ceilscan_begin_spans_',
-        'ceilscan_scan_column_',
-        'ceilscan_empty_column_',
-        'ceilscan_test_column_',
-        'ceilscan_finish_spans_',
-        'ceilscan_run_timer_',
-        'ceilscan_restore_stack_',
     )),
     'envcopy': (185, ENV_COPY_ENTRIES),
     'hline': (565, ('hline_', 'hline_planar_', 'hline_next_plane_')),
