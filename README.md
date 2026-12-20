@@ -42,6 +42,15 @@ The percentages above describe the bundled build.
 
 The `assembly` branch preserves the earlier assembly reconstruction.
 
+## Project goals
+
+Continue matching C restoration while preserving original hand assembly.
+Develop a [conventional WMAKE and WLINK build](docs/HISTORICAL-LINKING.md#conventional-build-migration)
+alongside the exact build. The current image still depends on a custom packer.
+Switch defaults only after a clean source build generates native LE relocations
+and passes every byte and regression check. The original executable belongs
+only in independent verification.
+
 ## Build and documentation
 
 - [Build and verify](docs/EXACT-BUILD.md)

@@ -17,6 +17,8 @@
   Keep source-built objects distinct from verified vendor dependencies.
   Extracted game objects are temporary. Count neither extracts nor reused
   binaries as recovered source. Preserve supported original hand assembly.
-- Follow [historical build priorities](docs/HISTORICAL-LINKING.md).
+- Follow the [conventional build migration](docs/HISTORICAL-LINKING.md#conventional-build-migration).
+  Aim for 80% source recovery and 20% toolchain and build work. Keep the
+  exact build as default until every promotion check passes.
   Preserve symbolic OMF fixups. Keep experimental WLINK inputs independent
   of the reference image and placement inventories.

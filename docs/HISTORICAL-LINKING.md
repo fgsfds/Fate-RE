@@ -28,6 +28,71 @@ layout findings back into source work early.
   relocation lists, address patches or custom link transformations. Store
   experiments and maps in ignored work directories.
 
+## Conventional build migration
+
+The project goal is a reproducible `WMAKE` build from source and verified
+historical dependencies. Develop it alongside the exact build. Use the
+[Redneck Rampage and Blood recipes below](#evidence-from-related-projects)
+as examples of build organization. Determine Fate's tool versions, flags,
+object order and linker settings from Fate-specific evidence.
+
+### Build rules and source boundaries
+
+- Give WMAKE shared rules for WCC386 and NASM or an evidenced period
+  assembler. Keep per-module flag exceptions visible. Maintain ordered
+  object lists and WLINK response files in source control. Use independent
+  subsystem targets where they support a real build boundary. Put every
+  experimental object, archive, map, log and image under an isolated `work/`
+  directory. Keep the accepted build and its caches separate.
+- Prefer complete translation units with symbolic, relocatable OMF references.
+  Consolidate compatible source fragments. Check ABI, register and stack
+  conventions, visibility, storage duration, data layout, code generation
+  and all callers after regrouping. Preserve supported original assembly.
+  Replace slicing, repeated compiler passes and fragment merging as whole
+  units become linkable.
+- Build authorized library sources with WLIB where archive extraction
+  reproduces the required selection and layout. Link objects explicitly
+  where placement or visibility requires it. Record verified vendor
+  libraries, selected members and provenance separately from source credit.
+  Keep extracted game objects out of the new build.
+- Test compiler and linker versions, optimization switches, module order,
+  alignment, CRT startup and DOS/4G settings independently. Record the
+  command, map and first difference for each controlled trial. Give WLINK
+  ownership of symbol resolution, segment placement and LE fixups.
+
+### Retire build steps incrementally
+
+| Existing responsibility | Replacement in the conventional build |
+| --- | --- |
+| [restoration_build.py](../tools/restoration_build.py) stages and schedules compilation | WMAKE prerequisites, shared compile rules and per-unit options |
+| [build_assembly.py](../tools/build_assembly.py) assembles registered units | Relocatable assembler modules with named segments, imports and exports |
+| [build_object_images.py](../tools/build_object_images.py) combines placed code and data | Whole objects, source declarations, WLIB selection and WLINK segment layout |
+| [build_fate_exe.py](../tools/build_fate_exe.py) packs the DOS stub, LE image and relocations | WLINK with the verified startup, extender, stub and link response |
+
+Remove these responsibilities from construction as each replacement is
+proved. Do not port the packer to another language, add manual relocation
+tables, patch addresses or transform the linked file. Python remains useful
+for optional analysis, independent verification and regression tests.
+
+### Default build acceptance
+
+Keep the [current exact build](EXACT-BUILD.md) as the default until **all**
+of these checks pass together.
+
+1. Repeat the documented WMAKE build from clean checkouts with empty output
+   directories and only the declared tools, source and approved dependencies.
+   Compare the resulting files byte for byte.
+2. Compile and link with no Python, reference executable, extracted game
+   objects, placement or relocation inventories, cached fragments, or post-link
+   patches. Check included makefiles, generated inputs and implicit searches.
+3. Confirm WLINK resolves the symbols, places the segments and emits the LE
+   relocation stream natively. Inspect maps, selected members and the output
+   file before running any verifier.
+4. Reintroduce the reference **only for verification**. Require the pinned
+   size and SHA-256, full byte comparison, all 23,359 ordered records at
+   23,350 unique sites with matching classes and targets, and the existing
+   regression suite. Keep source and dependency accounting independent.
+
 ## Evidence from related projects
 
 These are observations from build recipes. We did not establish complete
@@ -285,9 +350,4 @@ trial and the game.
    DOS4G responses and compare headers, objects, page maps and encoded
    relocation streams. Rebuild libraries where source is available and
    follow the [binary dependency policy](BINARY-DEPENDENCIES.md).
-3. Promote only after a clean checkout builds with conventional tools and
-   approved libraries, without the original executable, extracted layout,
-   enumerated relocation sites, targets or order, or post-link patches.
-   Keep all necessary LE relocations. Verify independently afterward against
-   the [pinned size and SHA-256](EXACT-BUILD.md), full bytes, relocation
-   stream and repository checks. Retain inventories for verification only.
+3. Apply the [default build acceptance checks](#default-build-acceptance).

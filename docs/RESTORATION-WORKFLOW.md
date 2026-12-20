@@ -11,9 +11,10 @@ A stopped batch leaves pending objects unverified. Check `active.txt`,
 `matrix.txt`, the named compiler log and the exit code before retrying.
 The complete plan stays in `engine.bat` for the marker audit.
 
-Keep the [historical linker experiments](HISTORICAL-LINKING.md) separate
+Keep the [conventional build experiments](HISTORICAL-LINKING.md#conventional-build-migration) separate
 from the accepted build. Spend roughly 80% of effort on source recovery
-and 20% on toolchain research. Record provisional ABI scaffolding and
+and 20% on toolchain research and build migration. Adjust as needed.
+Record provisional ABI scaffolding and
 test natural unit boundaries before introducing new register constraints.
 
 Before selecting a target, check its [component and original language](BINARY-DEPENDENCIES.md).
