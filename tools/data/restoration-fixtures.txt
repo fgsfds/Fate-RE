@@ -403,7 +403,7 @@ check_inventory_panel_grid --exe {exe} | invgrid invdraw
 check_inventory_panel_render --exe {exe} | invdraw
 check_inventory_panel_drop --exe {exe} | invdrop
 check_inventory_panel_pickup --exe {exe} | invpick invdrop invdraw
-check_save_slot_preview --exe {exe} | svprev
+check_save_slot_preview --exe {exe} --object {build}/svprev.obj | svprev menusel
 check_sprite_path_target --exe {exe} --build {build} | pathtarg ptrace preload pcache ptidx
 check_waypoint_index_sign_extension {exe} {build}/ptidx.obj | ptidx
 check_sprite_path_motion --exe {exe} --build {build} | pathmove mvlimit mvprobe mvturn movrej movsec movcmp movcwde mvoff
@@ -440,6 +440,7 @@ check_player_pose {exe} {build} | ppose pposfld
 check_player_use {exe} {build} | puse pusefld
 check_player_activation {exe} {build} | pactiv pactfld pactile
 check_player_weapon {exe} {build} | pweap
+check_draw_weapon_overlay {exe} {build}/weapover.obj | weapover
 check_player_entry_fields {exe} {build} | pentfld
 check_player_entry_input {exe} {build} | pentfld pentinp
 check_player_activation_fields {exe} {build} | pactfld

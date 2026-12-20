@@ -5821,31 +5821,7 @@ OBJECT_NAMES.update(dict.fromkeys((
     'inventory_pickup_11cb9_',
     'inventory_pickup_11cbd_',
 ), 'invpick'))
-OBJECT_NAMES.update(dict.fromkeys((
-    'save_preview_39a1a_',
-    'save_preview_39a2e_',
-    'save_preview_39a56_',
-    'save_preview_39a6b_',
-    'save_preview_39a82_',
-    'save_preview_39a89_',
-    'save_preview_39a9b_',
-    'save_preview_39aa2_',
-    'save_preview_39aa9_',
-    'save_preview_39aab_',
-    'save_preview_39ac7_',
-    'save_preview_39af3_',
-    'save_preview_39b03_',
-    'save_preview_39b06_',
-    'save_preview_39b24_',
-    'save_preview_39b58_',
-    'save_preview_39b71_',
-    'save_preview_39b74_',
-    'save_preview_39b7b_',
-    'save_preview_39b95_',
-    'save_preview_39b9d_',
-    'save_preview_39bac_',
-    'save_preview_39c00_',
-), 'svprev'))
+OBJECT_NAMES['render_save_slot_preview_'] = 'svprev'
 OBJECT_NAMES.update(dict.fromkeys((
     'path_target_19c7d_',
     'path_target_19c83_',

@@ -2,7 +2,11 @@
 import argparse
 from pathlib import Path
 from struct import pack, unpack
+from capstone import Cs, CS_ARCH_X86, CS_MODE_32
+
 from check_map_overlay_traversal import DS, STACK, engine, image
+from le_fixups import read_le_fixups
+from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES, bind_leaf_details, verify_leaf_relocations
 from unicorn import UC_HOOK_CODE
 from unicorn.x86_const import (
     UC_X86_REG_EAX, UC_X86_REG_EBX, UC_X86_REG_ECX, UC_X86_REG_EDX,
@@ -12,7 +16,10 @@ REGS = (UC_X86_REG_EAX, UC_X86_REG_EDX, UC_X86_REG_EBX, UC_X86_REG_ECX)
 PRESERVED = (UC_X86_REG_EBX, UC_X86_REG_ECX, UC_X86_REG_EDX, UC_X86_REG_ESI, UC_X86_REG_EDI, UC_X86_REG_EBP)
 CASES = ((False, 0, 0), (True, 0, 0), (True, 32768, 511),
          (True, 65536, 511), (True, 98304, 511), (True, -32768, 511))
-STOP = 0x70000
+ENTRY, SIZE, STOP, RETURN = 0x39a02, 579, 0x70000, 0x39481
+CALLS = ((0x27, 0x5d2f4), (0x17f, 0x44796), (0x184, 0x4cc8a),
+         (0x1f9, 0x37f95), (0x217, 0x5d46d), (0x23e, RETURN))
+
 
 def signed(value, bits=32):
     value &= (1 << bits) - 1
@@ -21,9 +28,18 @@ def signed(value, bits=32):
 def scaled(value, scale):
     return (signed(value) * signed(scale) >> 16) & 0xffffffff
 
-def check(memory, case):
+def check(memory, case, entry=ENTRY, body=None, visited=None):
     enabled, scale, tile = case
     cpu = engine(memory)
+    if body is not None:
+        cpu.mem_write(entry, body)
+    if visited is not None:
+        def observe(guest, pc, size, context):
+            if entry <= pc < entry + SIZE:
+                visited.add(pc - entry)
+            else:
+                assert RETURN <= pc < RETURN + 7 or pc in {address for _, address in CALLS}
+        cpu.hook_add(UC_HOOK_CODE, observe)
     listener, sprite, sector, slot = 1, 13, 2, 3
     descriptor = DS + 0x180000
     cpu.mem_write(descriptor, bytes([0xa5]) * 24)
@@ -70,7 +86,7 @@ def check(memory, case):
     for address in (0x5d2f4, 0x44796, 0x4cc8a, 0x37f95, 0x5d46d):
         cpu.mem_write(address, b"\xc2\x08\x00" if address in (0x44796, 0x37f95) else b"\xc3")
         cpu.hook_add(UC_HOOK_CODE, capture, begin=address, end=address)
-    cpu.emu_start(0x39a02, STOP, count=1000)
+    cpu.emu_start(entry, STOP, count=1000)
     expected_order = [0x5d2f4, 0x44796, 0x4cc8a] + ([0x37f95] if tile else []) + [0x5d46d] if enabled else []
     if [r[0] for r in callbacks] != expected_order:
         return False
@@ -80,13 +96,13 @@ def check(memory, case):
         room = callbacks[1]
         if room[1] != (interpolated[0], interpolated[1], interpolated[2], draw_angle):
             return False
-        if room[2] != (0x39b86, interpolated[3], sector) or not room[3] & 128:
+        if room[2] != (entry + 0x184, interpolated[3], sector) or not room[3] & 128:
             return False
         if tile:
             weapon = callbacks[3]
             if weapon[1] != (tile, (-12) & 0xffffffff, (-2 | 1 | 4) & 0xffffffff, 256):
                 return False
-            if weapon[2] != (0x39c00, (-11) & 0xffffffff, 23):
+            if weapon[2] != (entry + 0x1fe, (-11) & 0xffffffff, 23):
                 return False
     expected_descriptor = bytearray([0xa5] * 24)
     if enabled:
@@ -97,18 +113,52 @@ def check(memory, case):
             and bytes(cpu.mem_read(descriptor, 24)) == bytes(expected_descriptor)
             and cpu.mem_read(flags, 1)[0] == 0x21)
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--exe", type=Path, required=True)
-    args = parser.parse_args()
-    memory = image(args.exe.read_bytes())
-    for case in CASES:
-        assert check(memory, case), case
+
+def verify(executable, blob):
+    def bind(origin, values):
+        return bind_leaf_details(blob, 'render_save_slot_preview_', values,
+                                 address=origin, functions=FUNCTION_ADDRESSES)
+
+    memory = image(executable)
+    code, refs = bind(ENTRY, DATA_OFFSETS)
+    raw = ENTRY + 0x25600
+    assert len(code) == SIZE and code == executable[raw:raw + SIZE] and len(refs) == 51
+    verify_leaf_relocations(code, refs, read_le_fixups(executable)['pointers'], ENTRY)
+    addresses = {name: DS + value for name, value in DATA_OFFSETS.items()}
+    original = memory[ENTRY:ENTRY + SIZE]
+    assert memory[RETURN:RETURN + 7] == bytes.fromhex('5d 5f 5e 5a 59 5b c3')
+    offsets = {pc for pc, _, _, _ in Cs(CS_ARCH_X86, CS_MODE_32).disasm_lite(original, 0)}
+    assert len(offsets) == 127
+    relative = {i for offset, _ in CALLS for i in range(offset + 1, offset + 5)}
+    for entry in (ENTRY, 0x340000):
+        body, fields = bind(entry, addresses)
+        assert fields == {k: DS + value for k, value in refs.items()}
+        assert len(body) == SIZE
+        assert all(x == y or i in relative for i, (x, y) in enumerate(zip(original, body)))
+        for offset, target in CALLS:
+            assert body[offset] == (0xe9 if target == RETURN else 0xe8)
+            delta, = unpack('<i', body[offset + 1:offset + 5])
+            assert entry + offset + 5 + delta == target
+        if entry == ENTRY:
+            assert body == original
+        visited = set()
+        for case in CASES:
+            assert check(memory, case, entry, body, visited), (hex(entry), case)
+        assert visited == offsets, (offsets - visited, visited - offsets)
     for address, before, after in ((0x39a1b, 0x40, 0x41), (0x39c3a, 0x60, 0x61), (0x39b44, 0x07, 0x03)):
         assert memory[address] == before, (hex(address), memory[address])
         altered = memory[:address] + bytes([after]) + memory[address+1:]
         assert not check(altered, CASES[3]), hex(address)
-    print("PASS: six save-preview cases and three mutation controls")
+    print("PASS: 579 bytes, 51 LE sites, 127 instructions, six cases at two addresses and three mutations")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--exe", type=Path, required=True)
+    parser.add_argument("--object", type=Path, required=True)
+    args = parser.parse_args()
+    verify(args.exe.read_bytes(), args.object.read_bytes())
+
 
 if __name__ == "__main__":
     main()

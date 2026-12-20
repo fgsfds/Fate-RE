@@ -3,6 +3,23 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+The [save-slot preview](../src/fate/save_slot_preview.c) now builds as
+one 579-byte function with both Watcom versions. Its 540 compiler bytes
+include all 501 bytes from the previous 23 C fragments. Six original
+fixed-point multiplies occupy 36 inline bytes. Releasing the two locals
+takes another three bytes before the jump to the shared menu return.
+The [preview fixture](../tools/check_save_slot_preview.py) verifies the
+five calls, 51 LE references and shared return at two addresses. It
+exercises all 127 instructions, including angle wrap and negative scale.
+
+The [weapon overlay](../src/fate/draw_weapon_overlay.c) now compiles
+all 169 bytes without inline assembly. The compiler computes both 16.16
+coordinates and emits the call to `rotatesprite_`. The call preserves
+the full tile slot and sign-extends the shade. An empty register constraint
+keeps the X origin live during shade setup. The [overlay test](../tools/check_draw_weapon_overlay.py)
+checks all 11 LE references, the call and all 51 instructions at two
+addresses, including negative sine values and 32-bit wraparound.
+
 Watcom 10.0a compiles [the tagged object search](../src/engine/neartag.c)
 as a single 1,628-byte function. Marker objects attribute 1,542 bytes to
 the compiler and 86 to Build arithmetic helpers. The bundled build keeps
@@ -749,16 +766,16 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 362,583 | 87.445% |
+| Compiler-generated instructions | 362,659 | 87.464% |
 | Compiler tables and alignment | 2,722 | 0.656% |
-| Inline assembly in C objects | 19,762 | 4.766% |
-| Standalone assembly, tables and alignment | 29,046 | 7.005% |
+| Inline assembly in C objects | 19,764 | 4.767% |
+| Standalone assembly, tables and alignment | 28,968 | 6.986% |
 | Unattributed code | 526 | 0.127% |
-| **Known assembly including inline assembly** | 48,808 | 11.771% |
+| **Known assembly including inline assembly** | 48,732 | 11.753% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. If all unattributed bytes are assembly, the upper bound is
-11.898% of CODE.
+11.880% of CODE.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.
 
 Historical libraries supply the following subset of standalone

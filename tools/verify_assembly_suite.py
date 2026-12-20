@@ -1771,28 +1771,11 @@ AUDIO_SERVICE_POINTERS = {
 
 
 
-SAVE_PREVIEW_PARTS = (
-    ('render_save_slot_preview', 236034, 24),
-    ('save_preview_asm_39a65', 236133, 6),
-    ('save_preview_asm_39a95', 236181, 6),
-    ('save_preview_asm_39ac1', 236225, 6),
-    ('save_preview_asm_39aed', 236269, 6),
-    ('save_preview_asm_39b1e', 236318, 6),
-    ('save_preview_asm_39b52', 236370, 6),
-    ('save_preview_asm_39b8b', 236427, 10),
-    ('save_preview_asm_39c3d', 236605, 8),
-)
-SAVE_PREVIEW_POINTERS = {236047: 2636952, 236081: 539898, 236089: 929580, 236098: 2637997, 236108: 707244, 236114: 2637997, 236121: 896412, 236127: 1011900, 236142: 707244, 236149: 539898, 236158: 896348, 236165: 707308, 236171: 1011900, 236190: 707308, 236197: 539898, 236206: 896284, 236213: 707180, 236219: 1011900, 236234: 707180, 236241: 539898, 236250: 929676, 236257: 707116, 236263: 1011900, 236278: 707116, 236287: 539898, 236297: 896540, 236304: 707372, 236312: 1011900, 236327: 539898, 236335: 929932, 236343: 657916, 236361: 1011900, 236380: 657916, 236389: 539898, 236397: 896252, 236430: 535524, 236440: 1040106, 236448: 1040104, 236455: 539898, 236470: 896143, 236482: 896140, 236492: 896142, 236499: 896141, 236509: 896252, 236528: 3130300, 236535: 535524, 236547: 539898, 236555: 929580, 236564: 2637997, 236580: 2047936, 236594: 2047936}
-
-
 ROUTINES = [
     ('initialize_vesa_mode_return', 'fate/initialize_vesa_mode.asm', 'initialize_vesa_mode.bin',
      0x44137, 5, {}),
     ('main_menu_resume_jump', 'fate/main_menu_resume.asm', 'main_menu_resume.bin', 0x3a300, 2,
      {}),
-    *((name, 'fate/render_save_slot_preview.asm', 'render_save_slot_preview.bin', address, size,
-       {site-address: target for site,target in SAVE_PREVIEW_POINTERS.items() if address <= site < address+size})
-      for name,address,size in SAVE_PREVIEW_PARTS),
     ('run_menu_loop_entry', 'fate/run_menu_loop.asm', 'run_menu_loop.bin', 0x3963b, 17, {}),
     ('update_player_motion', 'fate/player_motion.asm', 'player_motion.bin', 0x2b3ed, 4176,
      {24: 0xdac8f, 38: 0xf09bc, 59: 0xdacfc, 80: 0xf093c, 88: 0xdad1c, 94: 0xf097c, 106: 0xdad5c, 117: 0xdad9c,
@@ -3124,7 +3107,7 @@ GROUP_SLICES = {
                 'thline_': (0, 290), 'thlineskipmodify_': (80, 290)}
 
 # The renderers pack their NASM sections in part order.
-for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS, DRAWALLS_PARTS, GETZRANGE_PARTS, CLIPMOVE_PARTS, GETCLIPLINES_PARTS, NEARTAG_PARTS, FILLPOLYGON_PARTS, DRAW_2D_MAP_PARTS, DRAWROOMS_PARTS, SCANSECTOR_PARTS, GROUSCAN_PARTS, SAVE_PREVIEW_PARTS):
+for _parts in (DRAWMASKWALL_PARTS, DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS, DRAWALLS_PARTS, GETZRANGE_PARTS, CLIPMOVE_PARTS, GETCLIPLINES_PARTS, NEARTAG_PARTS, FILLPOLYGON_PARTS, DRAW_2D_MAP_PARTS, DRAWROOMS_PARTS, SCANSECTOR_PARTS, GROUSCAN_PARTS):
     _group_size = sum(size for _, _, size in _parts)
     _group_offset = 0
     for _name, _, _size in _parts:
@@ -3139,8 +3122,6 @@ DATA_POINTER_SITES = {
        for name, address, size in DRAW_2D_MAP_PARTS},
     'initialize_vesa_mode_return': (),
     'main_menu_resume_jump': (),
-    **{name: tuple(site-address for site in SAVE_PREVIEW_POINTERS if address <= site < address+size)
-       for name,address,size in SAVE_PREVIEW_PARTS},
     'load_video_settings': (18, 44, 83, 95, 125, 143, 148, 153, 158, 163, 168, 174,),
     'update_player_motion': (24, 38, 59, 80, 88, 94, 106, 117, 129, 135, 143, 155, 162, 169, 181, 188, 203, 254,
      270, 290, 297, 313, 327, 352, 375, 389, 403, 421, 449, 462, 468, 487, 513, 523, 535, 544, 556, 563, 570,
