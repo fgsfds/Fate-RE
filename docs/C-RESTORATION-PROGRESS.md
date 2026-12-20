@@ -3,6 +3,20 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+[Board finalization](../src/fate/finalize_board_state.c) now compiles
+as 723 instruction bytes of C in both Watcom versions. The sector queue,
+visibility masks, tile checks and six calls to `loadtile` replace the
+hand-built frame, register bindings and 82 inline bytes. The argument
+is narrowed to a signed short inside the function. Declaring it as a
+short parameter instead changes five instruction encodings.
+
+The [board tests](../tools/check_finalize_board_state.py) cover 23 cases,
+38 LE references and every instruction on the original and two placements
+of the C object. They preserve two details of the demo. A solid wall in
+a hidden sector clears the high bit of the byte before the sector mask.
+The player sprite selects the byte in the sprite mask, while the ending
+wall index selects the bit.
+
 [Opaque and masked walls](../src/engine/wall_columns.c) now compile as
 two complete functions with Watcom 10.0a. The object replaces 784 sections
 from 20 C objects and two standalone assembly inputs. It reproduces 6,219
@@ -691,16 +705,16 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 362,130 | 87.336% |
+| Compiler-generated instructions | 362,212 | 87.356% |
 | Compiler tables and alignment | 2,721 | 0.656% |
-| Inline assembly in C objects | 20,046 | 4.835% |
+| Inline assembly in C objects | 19,964 | 4.815% |
 | Standalone assembly, tables and alignment | 29,216 | 7.046% |
 | Unattributed code | 526 | 0.127% |
-| **Known assembly including inline assembly** | 49,262 | 11.881% |
+| **Known assembly including inline assembly** | 49,180 | 11.861% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. If all unattributed bytes are assembly, the upper bound is
-12.008% of CODE.
+11.988% of CODE.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.
 
 Historical libraries supply the following subset of standalone

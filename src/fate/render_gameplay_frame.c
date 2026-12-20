@@ -63,7 +63,7 @@ extern void draw_inventory_panel(void);
 extern void draw_status_panel(void);
 extern void draw_screen_text(long,long,long,long,const char *,int);
 extern void animate_ripple_texture(unsigned char *);
-extern void finalize_board_state(short);
+extern void finalize_board_state(long);
 extern void clearview(long);
 extern void drawmapview(long,long,long,short);
 extern void draw_map_overlays(long,long,long,short);

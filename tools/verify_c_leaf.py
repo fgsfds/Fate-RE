@@ -981,26 +981,8 @@ DATA_OFFSETS.update({
 })
 LEAVES['finalize_board_state_'] = (0x59811, 723)
 DATA_OFFSETS.update({
-    '_final_player_sprite': 0x62f2c,
-    '_final_sector_seed': 0x1d12c,
-    '_final_sector_queue': 0x1d12a,
-    '_final_wall_first': 0x27c3a0,
-    '_final_wall_count': 0x27c3a2,
-    '_final_sector_lotag': 0x27c3c2,
-    '_final_ceiling_tile': 0x27c3b0,
-    '_final_floor_tile': 0x27c3b8,
-    '_final_wall_tile': 0x2310b0,
-    '_final_wall_overlay': 0x2310b2,
-    '_final_wall_lotag': 0x2310ba,
-    '_final_tile_cache': 0x1ffca0,
-    '_final_sectors_before': 0x1ec69f,
-    '_final_walls_before': 0x1ec91f,
-    '_final_sprites_before': 0x1ecf9f,
-    '_final_sectors_visible': 0x1ec6a0,
-    '_final_walls_visible': 0x1ec920,
-    '_final_sprites_visible': 0x1ecfa0,
-    '_final_visibility_dirty': 0x2891d8,
-    '_final_walls': 0x2310a0,
+    '_board_sector_queue': 0x1d12c,
+    '_show2dwall': 0x1ec920,
 })
 DATA_OFFSETS.update({
     '_board_player_sprites': 0x2040a0,
