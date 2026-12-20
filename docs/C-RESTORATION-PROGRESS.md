@@ -645,16 +645,16 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 356,926 | 86.081% |
-| Compiler tables and alignment | 2,661 | 0.642% |
-| Inline assembly in C objects | 21,816 | 5.261% |
-| Standalone assembly, tables and alignment | 32,684 | 7.883% |
-| Unattributed code | 552 | 0.133% |
-| **Known assembly including inline assembly** | 54,500 | 13.144% |
+| Compiler-generated instructions | 357,087 | 86.120% |
+| Compiler tables and alignment | 2,693 | 0.649% |
+| Inline assembly in C objects | 21,681 | 5.229% |
+| Standalone assembly, tables and alignment | 32,652 | 7.875% |
+| Unattributed code | 526 | 0.127% |
+| **Known assembly including inline assembly** | 54,333 | 13.104% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. If all unattributed bytes are assembly, the upper bound is
-13.277% of CODE.
+13.231% of CODE.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.
 
 Historical libraries supply the following subset of standalone
@@ -959,6 +959,27 @@ Of the 217 bytes now attributed to inline helpers, three were C in the
 bundled scan. The `test cl,1` at raw offset `0x6a2dd` belongs to Build's
 complete copy helper in this version. The earlier
 [copy setup](../src/engine/scansector_entry.c) remains in the default build.
+
+### Viewport and display clearing
+
+Both builds use one function each for [clearview](../src/engine/clear_viewport.c)
+and [clearallviews](../src/engine/clear_display_pages.c). Watcom emits the
+32-byte switch and its nine CODE references, including the dispatch operand.
+The two functions also have 44 DATA references and seven relative transfers.
+
+| Function | Bytes | Previous C | New C | Inline | Previously unresolved |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| clearview | 751 | 407 | 503 | 248 | 0 |
+| clearallviews | 413 | 268 | 333 | 80 | 26 |
+
+The whole functions add 161 net compiler bytes. They use Build's original
+61-byte `clearbufbyte` helper five times. The earlier split implementations
+expressed 29 bytes of each invocation in C. Those 145 bytes now count as
+inline assembly. The [viewport](../tools/check_clearview.py) and
+[page](../tools/check_clearallviews.py) tests keep both earlier C objects
+as regression inputs. Each test compares 13 cases against the executable,
+the split C and two placements of the new function. The earlier VGA marker
+now follows the correct short jump without changing its ordinary object.
 
 ### Earlier component snapshot
 

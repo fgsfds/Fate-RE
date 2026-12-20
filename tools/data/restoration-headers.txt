@@ -1,4 +1,5 @@
 engine/slpsqrt.h
+engine/viewfill.h
 fate/actstate.h
 fate/acttempl.h
 fate/animrow.h

@@ -259,13 +259,7 @@ OBJECT_NAMES['ceilscan_restore_stack_'] = 'ceiltail'
 OBJECT_NAMES['hline_'] = 'hline'
 OBJECT_NAMES['hline_planar_'] = 'hline'
 OBJECT_NAMES['hline_next_plane_'] = 'hline'
-OBJECT_NAMES['clearview_'] = 'clrview'
-OBJECT_NAMES['clearview_stereo_row_'] = 'clrview'
-OBJECT_NAMES['clearview_check_stereo_row_'] = 'clrview'
-OBJECT_NAMES['clearview_check_planar_'] = 'clrview'
-OBJECT_NAMES['clearview_linear_'] = 'clrview'
-OBJECT_NAMES['clearview_service_timer_'] = 'clrview'
-OBJECT_NAMES['clearallviews_'] = 'clrviews'
+OBJECT_NAMES['clearview_'] = 'viewfill'
 PAN_ENTRIES = (
     'update_sector_panning_',
     'pan_prepare_sector_',
@@ -287,15 +281,6 @@ ROUTE_PATH_ENTRIES = (
     'route_select_target_tail_',
 )
 OBJECT_NAMES.update(dict.fromkeys(ROUTE_BOUNDS_ENTRIES + ROUTE_CROSSING_ENTRIES + ROUTE_PATH_ENTRIES, 'routesec'))
-OBJECT_NAMES['clearallviews_fill_dwords_'] = 'clrviews'
-OBJECT_NAMES['clearallviews_dispatch_backend_'] = 'clrviews'
-OBJECT_NAMES['clearallviews_vga_planes_'] = 'clrviews'
-OBJECT_NAMES['clearallviews_paged_display_'] = 'clrviews'
-OBJECT_NAMES['clearallviews_linear_frame_'] = 'clrviews'
-OBJECT_NAMES['clearallviews_port_3cd_banks_'] = 'clrviews'
-OBJECT_NAMES['clearallviews_graphics_controller_banks_'] = 'clrviews'
-OBJECT_NAMES['clearallviews_crtc_banks_'] = 'clrviews'
-OBJECT_NAMES['clearallviews_service_timer_'] = 'clrviews'
 OBJECT_NAMES['prepwall_'] = 'prepwall'
 OBJECT_NAMES['prepwall_more_columns_'] = 'prepwall'
 OBJECT_NAMES['prepwall_last_pair_'] = 'prepwall'
@@ -6872,26 +6857,7 @@ GROUPS = {
     )),
     'envcopy': (185, ENV_COPY_ENTRIES),
     'hline': (565, ('hline_', 'hline_planar_', 'hline_next_plane_')),
-    'clrview': (751, (
-        'clearview_',
-        'clearview_stereo_row_',
-        'clearview_check_stereo_row_',
-        'clearview_check_planar_',
-        'clearview_linear_',
-        'clearview_service_timer_',
-    )),
-    'clrviews': (413, (
-        'clearallviews_',
-        'clearallviews_fill_dwords_',
-        'clearallviews_dispatch_backend_',
-        'clearallviews_vga_planes_',
-        'clearallviews_paged_display_',
-        'clearallviews_linear_frame_',
-        'clearallviews_port_3cd_banks_',
-        'clearallviews_graphics_controller_banks_',
-        'clearallviews_crtc_banks_',
-        'clearallviews_service_timer_',
-    )),
+    'viewfill': (751, ('clearview_',)),
     'prepwall': (919, ('prepwall_', 'prepwall_more_columns_', 'prepwall_last_pair_', 'prepwall_last_column_')),
     'transwal': (440, ('transmaskwallscan_',)),
     'cmpmir': (1192, ('completemirror_',)),

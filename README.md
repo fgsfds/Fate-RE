@@ -10,13 +10,13 @@ The rebuilt DOS executable matches all 741,347 bytes of the demo, including
 23,359 LE relocation records. Source recovery continues on `main`.
 
 <!-- code-attribution:start -->
-**Known assembly remaining 13.144%** of 414,639 CODE bytes.
-This includes 32,684 standalone bytes (7.883%, including tables and alignment)
-and 21,816 inline bytes (5.261%).
+**Known assembly remaining 13.104%** of 414,639 CODE bytes.
+This includes 32,652 standalone bytes (7.875%, including tables and alignment)
+and 21,681 inline bytes (5.229%).
 
-C generated **356,926 instruction bytes (86.081%)**.
-Compiler tables and alignment account for 2,661 more bytes.
-Unattributed code accounts for 552 bytes (0.133%).
+C generated **357,087 instruction bytes (86.120%)**.
+Compiler tables and alignment account for 2,693 more bytes.
+Unattributed code accounts for 526 bytes (0.127%).
 
 The default build uses **10,282 bytes (2.480%)** of precompiled CODE
 from Watcom GRAPH.LIB (3,067), Watcom CLIB3R.LIB (1,172), Watcom EMU387.LIB (6,043).
@@ -32,7 +32,7 @@ units, including [frame presentation](src/engine/nextpage.c),
 [world sprites](src/engine/world_sprite.c), [sector scanning](src/engine/sector_scan.c),
 [wall rendering](src/engine/wall_bunch.c) and the
 [gameplay frame](src/fate/render_gameplay_frame.c).
-The historical build has 12.467% known assembly, including 5.620% inline.
+The historical build has 12.427% known assembly, including 5.588% inline.
 The percentages above describe the bundled build.
 
 The `assembly` branch preserves the earlier assembly reconstruction.

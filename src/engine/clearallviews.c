@@ -121,7 +121,7 @@ extern void select_all_vga_planes(void);
 #pragma aux select_all_vga_planes = "out dx, ax" modify exact [eax ecx edx edi];
 
 extern void fill_vga_framebuffer(void);
-#pragma aux fill_vga_framebuffer = "db 0ebh, 0c5h" /* marker-rel8 -5,-4 */ aborts modify exact [];
+#pragma aux fill_vga_framebuffer = "db 0ebh, 0c5h" /* marker-rel8 -4,-3 */ aborts modify exact [];
 
 void clearallviews_vga_planes(void);
 #pragma aux clearallviews_vga_planes aborts;

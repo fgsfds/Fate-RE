@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 2675,
-  "unique_code_bytes": 32684,
-  "le_pointers": 943,
+  "unique_code_bytes": 32652,
+  "le_pointers": 935,
   "non_routine_code_spans": [
     {
       "symbol": "code_padding_5d088",
@@ -1312,18 +1312,6 @@
       "binary_offset": 0,
       "le_pointers": 0,
       "kind": "initialized selector and alignment in CODE"
-    },
-    {
-      "symbol": "clearallviews_dispatch",
-      "source": "src/engine/clearallviews_dispatch.asm",
-      "binary": "clearallviews_dispatch.bin",
-      "sha256": "f6c7455f98e9eee8d26fb865c21422bfddc55650cbc391f2112ef5c5f874157b",
-      "bytes": 32,
-      "raw_offset": "0x8268a",
-      "loaded_address": "0x5d08a",
-      "binary_offset": 0,
-      "le_pointers": 8,
-      "kind": "declared read-only tables in CODE"
     },
     {
       "symbol": "presentation_tables",

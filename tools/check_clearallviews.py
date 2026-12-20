@@ -14,10 +14,10 @@ from unicorn.x86_const import (
 from check_start_hook import DS, image
 from le_fixups import read_le_fixups
 from verify_c_leaf import (
-    CODE_OFFSETS, DATA_OFFSETS, FUNCTION_ADDRESSES, LEAVES,
+    DATA_OFFSETS, FUNCTION_ADDRESSES,
     bind_leaf_details, verify_leaf_relocations,
 )
-from verify_c_suite import GROUPS
+from bind_display_clear import bind
 
 ENTRY, SIZE = 0x5D0AA, 413
 DISPATCH, RESTORE = 0x5D08A, 0x4ABBF
@@ -27,6 +27,20 @@ PAGES, STACK, STOP = 0x3D0000, 0x3F0000, 0x3FF000
 WIDTH, HEIGHT, PIXEL = 7, 5, 0xAD
 VGA_SIZE, STEREO_SIZE = 0x10000, 0x7D00 * 4
 GUARD = b'\x6b'
+
+# Retain an independent regression check for the earlier split C object.
+SPANS = (
+    ('clearallviews_', 0x5d0aa, 106),
+    ('clearallviews_fill_dwords_', 0x5d114, 7),
+    ('clearallviews_dispatch_backend_', 0x5d11b, 26),
+    ('clearallviews_vga_planes_', 0x5d135, 26),
+    ('clearallviews_paged_display_', 0x5d14f, 95),
+    ('clearallviews_linear_frame_', 0x5d1ae, 29),
+    ('clearallviews_port_3cd_banks_', 0x5d1cb, 34),
+    ('clearallviews_graphics_controller_banks_', 0x5d1ed, 41),
+    ('clearallviews_crtc_banks_', 0x5d216, 39),
+    ('clearallviews_service_timer_', 0x5d23d, 10),
+)
 
 
 @dataclass(frozen=True)
@@ -68,11 +82,10 @@ def cleared_region(length, offset=0, size=128):
     return GUARD * offset + bytes(length) + GUARD * (size - length - offset)
 
 
-def run_case(code, original, case):
+def run_case(code, original, case, base):
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
     cpu.mem_map(0x10000, 0x3F0000)
-    cpu.mem_write(ENTRY, code)
-    cpu.mem_write(DISPATCH, original[DISPATCH:DISPATCH + 32])
+    cpu.mem_write(base - 32, code)
     cpu.mem_write(RESTORE, original[RESTORE:RESTORE + 6])
     cpu.mem_write(VGA, GUARD * (VGA_SIZE + 8))
     cpu.mem_write(STEREO, GUARD * (STEREO_SIZE + 8))
@@ -126,7 +139,7 @@ def run_case(code, original, case):
     prior = tuple(0x10203040 + index for index in range(len(saved)))
     for reg, value in zip(saved, prior):
         cpu.reg_write(reg, value)
-    cpu.emu_start(ENTRY, STOP, count=300000)
+    cpu.emu_start(base, STOP, count=300000)
 
     assert parameters == list(range(len(case.pages))), 'display page order differs'
     assert tuple(port_writes) == case.ports, f'port writes differ: {port_writes}'
@@ -155,46 +168,61 @@ def run_case(code, original, case):
     assert tuple(cpu.reg_read(reg) for reg in saved) == prior
 
 
-def check(exe, obj):
+def check(exe, obj, whole):
     original = image(exe)
     restored = bytearray()
-    relocations = 0
     pointers = read_le_fixups(exe)['pointers']
     loaded = {name: offset + DS for name, offset in DATA_OFFSETS.items()}
-    loaded_code = {name: offset + 0x10000 for name, offset in CODE_OFFSETS.items()}
-    for symbol in GROUPS['clrviews'][1]:
-        raw, length = LEAVES[symbol]
-        entry = raw - 0x25600
+    dispatch = {'_clearallviews_dispatch_table': DISPATCH - 0x10000}
+    loaded_code = {'_clearallviews_dispatch_table': DISPATCH}
+    for symbol, entry, length in SPANS:
+        raw = entry + 0x25600
         code_bindings = {}
         code, references = bind_leaf_details(obj, symbol, DATA_OFFSETS, address=entry,
-                                             functions=FUNCTION_ADDRESSES, absolute_code=CODE_OFFSETS,
+                                             functions=FUNCTION_ADDRESSES, absolute_code=dispatch,
                                              code_bindings=code_bindings)
         assert len(code) == length and code == exe[raw:raw + length], f'{symbol}: machine code mismatch'
         verify_leaf_relocations(code, references, pointers, entry, code_bindings=code_bindings)
-        relocations += len(references)
         code, _ = bind_leaf_details(obj, symbol, loaded, address=entry,
                                     functions=FUNCTION_ADDRESSES, absolute_code=loaded_code,
                                     code_bindings={})
         restored.extend(code)
     assert len(restored) == SIZE
 
-    for label, code in (('original', original[ENTRY:ENTRY + SIZE]), ('restored', bytes(restored))):
+    delta = 0x18000
+    raw = DISPATCH + 0x25600
+    code, data, targets, calls = bind(whole)
+    assert code == exe[raw:raw + SIZE + 32]
+    assert (len(data), len(targets), len(calls)) == (11, 9, 4)
+    verify_leaf_relocations(code, data | targets, pointers, DISPATCH, code_bindings=targets)
+    linked, data, targets, calls = bind(whole, loaded=True)
+    moved, shifted_data, shifted_targets, shifted_calls = bind(whole, True, DISPATCH + delta)
+    assert (shifted_data, shifted_calls) == (data, calls)
+    assert shifted_targets == {site: value + delta for site, value in targets.items()}
+    expected = original[DISPATCH:ENTRY + SIZE]
+    earlier = original[DISPATCH:ENTRY] + bytes(restored)
+    assert linked == earlier == expected
+    count = len(data) + len(targets)
+
+    for label, code, base in (('original', expected, ENTRY), ('split', earlier, ENTRY),
+                              ('whole', linked, ENTRY), ('relocated', moved, ENTRY + delta)):
         for case in CASES:
             try:
-                run_case(code, original, case)
+                run_case(code, original, case, base)
             except AssertionError as error:
                 raise AssertionError(f'{label}: {case.name}: {error}') from error
-    return relocations
+    return count
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path, help='Pinned or byte-identical FATE.EXE')
     parser.add_argument('object', type=Path, help='Watcom object containing the display clear spans')
+    parser.add_argument('whole', type=Path, help='Watcom object containing the whole C routine')
     args = parser.parse_args()
-    relocations = check(args.executable.read_bytes(), args.object.read_bytes())
-    print(f'PASS: {SIZE} bytes, {relocations} LE relocations, '
-          f'{len(CASES)} original and {len(CASES)} restored display-clear cases')
+    relocations = check(args.executable.read_bytes(), args.object.read_bytes(), args.whole.read_bytes())
+    print(f'PASS: {SIZE + 32} bytes, {relocations} LE relocations, '
+          f'{len(CASES)} original, split, whole and relocated display-clear cases')
 
 
 if __name__ == '__main__':

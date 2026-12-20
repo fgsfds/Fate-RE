@@ -82,10 +82,10 @@ def expected_planes(case):
     return mask_writes, pixels
 
 
-def run_case(code, original, case):
+def run_case(code, original, case, base):
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
     cpu.mem_map(0x10000, 0x3F0000)
-    cpu.mem_write(ENTRY, code)
+    cpu.mem_write(base, code)
     cpu.mem_write(RESTORE, original[RESTORE:RESTORE + 8])
     cpu.mem_write(POP_REGISTERS, original[POP_REGISTERS:POP_REGISTERS + 7])
     guard_bytes = bytes([GUARD]) * (STRIDE * ROWS)
@@ -144,7 +144,7 @@ def run_case(code, original, case):
     prior = tuple(0x10203040 + index for index in range(len(saved)))
     for register, value in zip(saved, prior):
         cpu.reg_write(register, value)
-    cpu.emu_start(ENTRY, STOP, count=8000)
+    cpu.emu_start(base, STOP, count=8000)
 
     active_planar = case.graphics and case.planar and not case.stereo
     assert (ports, pixels) == (expected_planes(case) if active_planar else ([], {}))
@@ -160,10 +160,9 @@ def run_case(code, original, case):
     assert tuple(cpu.reg_read(reg) for reg in saved) == prior
 
 
-def check(exe, obj):
+def check(exe, obj, whole):
     original = image(exe)
     restored = bytearray()
-    relocations = 0
     pointers = read_le_fixups(exe)['pointers']
     loaded = {name: offset + DS for name, offset in DATA_OFFSETS.items()}
     for symbol, entry, length in SPANS:
@@ -172,28 +171,45 @@ def check(exe, obj):
                                              functions=FUNCTION_ADDRESSES)
         assert len(code) == length and code == exe[raw:raw + length], f'{symbol}: machine code mismatch'
         verify_leaf_relocations(code, references, pointers, entry)
-        relocations += len(references)
         code, _ = bind_leaf_details(obj, symbol, loaded, address=entry, functions=FUNCTION_ADDRESSES)
         restored.extend(code)
     assert len(restored) == SIZE
 
-    for label, code in (('original', original[ENTRY:ENTRY + SIZE]), ('restored', bytes(restored))):
+    delta = 0x18000
+    raw = ENTRY + 0x25600
+    code, data = bind_leaf_details(whole, 'clearview_', DATA_OFFSETS, address=ENTRY,
+                                   functions=FUNCTION_ADDRESSES)
+    assert code == exe[raw:raw + SIZE] and len(data) == 33
+    verify_leaf_relocations(code, data, pointers, ENTRY)
+    linked, data = bind_leaf_details(whole, 'clearview_', loaded, address=ENTRY,
+                                     functions=FUNCTION_ADDRESSES)
+    moved, shifted = bind_leaf_details(whole, 'clearview_', loaded, address=ENTRY + delta,
+                                       functions=FUNCTION_ADDRESSES)
+    assert shifted == data
+    expected = original[ENTRY:ENTRY + SIZE]
+    earlier = bytes(restored)
+    assert linked == earlier == expected
+    count = len(data)
+
+    for label, code, base in (('original', expected, ENTRY), ('split', earlier, ENTRY),
+                              ('whole', linked, ENTRY), ('relocated', moved, ENTRY + delta)):
         for case in CASES:
             try:
-                run_case(code, original, case)
+                run_case(code, original, case, base)
             except AssertionError as error:
                 raise AssertionError(f'{label}: {case.name}: {error}') from error
-    return relocations
+    return count
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path, help='Pinned or byte-identical FATE.EXE')
     parser.add_argument('object', type=Path, help='Watcom object containing the viewport clear spans')
+    parser.add_argument('whole', type=Path, help='Watcom object containing the whole C routine')
     args = parser.parse_args()
-    relocations = check(args.executable.read_bytes(), args.object.read_bytes())
+    relocations = check(args.executable.read_bytes(), args.object.read_bytes(), args.whole.read_bytes())
     print(f'PASS: {SIZE} bytes, {relocations} LE relocations, '
-          f'{len(CASES)} original and {len(CASES)} restored viewport-clear cases')
+          f'{len(CASES)} original, split, whole and relocated viewport-clear cases')
 
 
 if __name__ == '__main__':

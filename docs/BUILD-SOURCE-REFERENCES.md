@@ -102,6 +102,16 @@ reproduces the register choices in the historical engine object.
 The scanner names the two projected depth arrays by screen side. This
 keeps their proven addresses independent of older units' yb1 and yb2 names.
 
+The [viewport](../src/engine/clear_viewport.c) and
+[display page](../src/engine/clear_display_pages.c) clears follow the
+[earlier Build routines](https://github.com/gamesrc-ver-recreation/build/blob/88ffca1bdb8d93c731f6d02e62ae5119393bc73b/ENGINE.C#L10641)
+with the April 1996 branches. Both repeat an unsigned pixel across a dword.
+Stereo rows are 64 KiB apart. The paged backend deliberately falls through
+to the linear fill. Both routines call the timer before the shared register
+restores unless the display is in text mode. The [fill and port helpers](../src/engine/viewfill.h)
+follow Vanilla Duke `PRAGMAS.H`. The original display switch has eight
+entries including two paths that only service the timer.
+
 The [linked polygon clipper](../src/engine/clip_automap_polygon.c) follows
 Vanilla Duke `ENGINE.C` line 7415 and
 [the Build version history](https://github.com/gamesrc-ver-recreation/build/blob/88ffca1bdb8d93c731f6d02e62ae5119393bc73b/ENGINE.C#L10032).

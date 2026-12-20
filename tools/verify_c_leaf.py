@@ -903,22 +903,7 @@ LEAVES['ceilscan_restore_stack_'] = (0x6d504, 8)
 LEAVES['hline_'] = (0x6fdf3, 273)
 LEAVES['hline_planar_'] = (0x6ff04, 178)
 LEAVES['hline_next_plane_'] = (0x6ffb6, 114)
-LEAVES['clearview_'] = (0x82399, 115)
-LEAVES['clearview_stereo_row_'] = (0x8240c, 149)
-LEAVES['clearview_check_stereo_row_'] = (0x824a1, 17)
-LEAVES['clearview_check_planar_'] = (0x824b2, 346)
-LEAVES['clearview_linear_'] = (0x8260c, 114)
-LEAVES['clearview_service_timer_'] = (0x8267e, 10)
-LEAVES['clearallviews_'] = (0x826aa, 106)
-LEAVES['clearallviews_fill_dwords_'] = (0x82714, 7)
-LEAVES['clearallviews_dispatch_backend_'] = (0x8271b, 26)
-LEAVES['clearallviews_vga_planes_'] = (0x82735, 26)
-LEAVES['clearallviews_paged_display_'] = (0x8274f, 95)
-LEAVES['clearallviews_linear_frame_'] = (0x827ae, 29)
-LEAVES['clearallviews_port_3cd_banks_'] = (0x827cb, 34)
-LEAVES['clearallviews_graphics_controller_banks_'] = (0x827ed, 41)
-LEAVES['clearallviews_crtc_banks_'] = (0x82816, 39)
-LEAVES['clearallviews_service_timer_'] = (0x8283d, 10)
+LEAVES['clearview_'] = (0x82399, 751)
 LEAVES['prepwall_'] = (0x6cb1e, 300)
 LEAVES['prepwall_more_columns_'] = (0x6cc4a, 233)
 LEAVES['prepwall_last_pair_'] = (0x6cd33, 141)
@@ -4397,7 +4382,6 @@ DATA_OFFSETS.update({
     '_beforedrawrooms': 0x14010,
 })
 
-CODE_OFFSETS['_clearallviews_dispatch_table'] = 0x4d08a
 CODE_OFFSETS['_pan_dispatch'] = 0x1e5e
 CODE_OFFSETS['_board_player_palette_dispatch'] = 0x1e133
 FUNCTION_ADDRESSES.update({
@@ -32833,8 +32817,8 @@ DATA_OFFSETS.update({
     '_engine_signature_failure': 0x1a31,
     '_unsupported_chained_mode_message': 0x1ad3,
 })
-FUNCTION_ADDRESSES.update({name: LEAVES[name][0] - 0x25600
-                           for name in ('stereoinit_', 'clearallviews_')})
+FUNCTION_ADDRESSES['stereoinit_'] = LEAVES['stereoinit_'][0] - 0x25600
+FUNCTION_ADDRESSES['clearallviews_'] = 0x5d0aa
 LEAVES['initialize_video_mode_'] = (0x6fa80, 883)
 CODE_OFFSETS['initialize_video_mode_'] = 0x6fa80
 LEAF_CONTEXT_RECORD_SHA256['initialize_video_mode_'] = '013ed108b33964e6fa7b5c07a0b6f0174d16d86161490a1e51e901e93339b704'

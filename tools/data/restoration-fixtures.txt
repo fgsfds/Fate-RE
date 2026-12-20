@@ -56,8 +56,8 @@ check_spawn_environment {exe} | spenv
 check_environment_copy {exe} {build}/envcopy.obj | envcopy
 check_spawn_process {exe} | spawnve
 check_sprite_sequence_state {exe} {build}/sprseq.obj | sprseq
-check_clearallviews {exe} {build}/clrviews.obj | clrviews
-check_clearview {exe} {build}/clrview.obj | clrview
+check_clearallviews {exe} {build}/clrviews.obj {build}/pagefill.obj | clrviews pagefill
+check_clearview {exe} {build}/clrview.obj {build}/viewfill.obj | clrview viewfill
 check_hline {exe} {build}/hline.obj | hline
 check_ceilscan_tail {exe} {build}/ceiltail.obj | ceiltail
 check_florscan_tail {exe} {build}/flortail.obj | flortail

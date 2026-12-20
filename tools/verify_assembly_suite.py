@@ -1784,10 +1784,6 @@ FILLPOLYGON_POINTERS = {
     0x781: 0x94008, 0x79e: 0x306a80, 0x7a4: 0x306ad0, 0x7aa: 0x306ad4,
     0x7b5: 0x306a58, 0x7bb: 0x306ad0, 0x7cb: 0x306ad4,
 }
-CLEARALLVIEWS_DISPATCH_POINTERS = {
-    0x000: 0x5d135, 0x004: 0x5d14f, 0x008: 0x5d1ae, 0x00c: 0x5d1cb,
-    0x010: 0x5d1ed, 0x014: 0x5d216, 0x018: 0x5d23d, 0x01c: 0x5d23d,
-}
 CSTART_POINTERS = {
     0x070: 0x10003, 0x080: 0x94480, 0x086: 0x9446c, 0x090: 0x94478,
     0x0a0: 0x944a3, 0x0a6: 0x944a4, 0x0c7: 0x94478, 0x0e0: 0x9446c,
@@ -2854,7 +2850,6 @@ NON_ROUTINE_UNITS = [
     ('fill_alignment', 'runtime/runtime_text_and_fill.asm', 'runtime_text_and_fill.bin', 0x62e11, 6, {}),
 
     ('getds_selector', 'runtime/getds_selector.asm', 'getds_selector.bin', 0x601dd, 3, {}),
-    ('clearallviews_dispatch', 'engine/clearallviews_dispatch.asm', 'clearallviews_dispatch.bin', 0x5d08a, 32, CLEARALLVIEWS_DISPATCH_POINTERS),
     ('presentation_tables', 'fate/presentation_tables.asm', 'prestabs.bin', 0x347bb, 60, {}),
 ]
 NON_ROUTINE_KINDS = {'toupper_padding': 'zero padding before fill routines', 'fill_alignment': 'NOP padding between fill routines', 'getds_selector': 'initialized selector and alignment in CODE'}

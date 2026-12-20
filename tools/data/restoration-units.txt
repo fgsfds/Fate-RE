@@ -435,6 +435,8 @@ engine/ceilscan_tail ceiltail
 engine/hline hline
 engine/clearview clrview
 engine/clearallviews clrviews
+engine/clear_viewport viewfill
+engine/clear_display_pages pagefill
 engine/prepwall prepwall
 engine/transmaskwallscan transwal
 engine/wallfront walfrnt
