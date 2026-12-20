@@ -1,15 +1,15 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "build_inventory_sha256": "c11d3bec38764163c8910f1cccf977eb53078bcbc2919701373e8d09ed5d1267",
-  "report_sha256": "ca49aa050ab8bcb3c8a70536ea4d73d3d406f57fbdfa74355991d65cfdad26c7",
+  "build_inventory_sha256": "86d4bfdf9c024e04b0bfb3e148acffe611df9dd1fa62bbfcb521f92e9f46142a",
+  "report_sha256": "40aba388487d5128ebe5663d4ac098dc96024de2ca0d2740d0d104d1598273a8",
   "method": "Fresh Watcom 10.5 marker comparison with distinct-end retry, checked segment overrides and packed banked switch. Counts use verified placements only. Older transfer records document individual changes.",
   "code_bytes": 414639,
-  "compiler_instructions": 354391,
+  "compiler_instructions": 355047,
   "compiler_tables_and_alignment": 2661,
-  "inline_assembly": 20917,
-  "standalone_assembly": 36118,
+  "inline_assembly": 20921,
+  "standalone_assembly": 35458,
   "unattributed": 552,
-  "measured_routines": 16099,
+  "measured_routines": 16200,
   "unresolved_routines": 42,
   "reviewed_transfer_sha256": "009f4005843cd57a51d538b9336722f29ee78d51d112015884e561da07aa78c9",
   "presentation_extent_evidence_sha256": "d1f8f788c9c37eca1f37e21962d4a194315c1cc8d61a00e55d89da91b5115d32",
@@ -830,6 +830,11 @@
       "source": "src/fate/render_gameplay_frame.c",
       "evidence": "tools/data/watcom-gameplay-frame-transfer.json",
       "sha256": "e87163699275534bb65825ddfe22a71b4193429e82ed1f9ba2067fa8e7c72c3b"
+    },
+    {
+      "source": "src/fate/tagcode.c",
+      "evidence": "tools/data/watcom-tagcode-transfer.json",
+      "sha256": "ddbf9297d0dae176132e9cc13e65765460b9bbae4f779ddb5810882c155d8f89"
     }
   ],
   "text_start_transfer_sha256": "3dc510d969ab9b6e9e4303a270862301002fa7dd39d5b6267b7cce1f2876978f",

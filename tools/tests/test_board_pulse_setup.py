@@ -94,12 +94,20 @@ class BoardPulseSetup(unittest.TestCase):
         for raw in (b'\xe8\xfb\xff\xff\xff\x90\x90\xc3',b'\xc3\x90\x90\x90\x90\x90\x90\xc3',b'\xe2\x05\x90\x90\x90\x90\x90\xc3'):
             with self.subTest(raw=raw),self.assertRaises(ValueError):self.verify_fake(raw,[(1,0,'a')],(('cut',0,5,0x2a671),))
 
-    def test_all_board_c_and_retained_assembly_ranges_partition_owner(self):
+    def test_all_board_c_ranges_partition_owner(self):
         from verify_c_leaf import LEAVES
         from verify_assembly_suite import ROUTINES
         base,end=0x2a56e,0x2a56e+3579
         spans=[(raw-0x25600,raw-0x25600+size) for raw,size in LEAVES.values() if base<=raw-0x25600<end]
-        spans += [(address,address+size) for name,_,_,address,size,_ in ROUTINES if name.startswith('board_environment_retained_')]
+        import board_update_layout as layout
+        self.assertFalse(any(base < address+size and address < end for _,_,_,address,size,_ in ROUTINES))
+        self.assertEqual(len(spans), 258+101)
+        self.assertEqual(len(layout.placements()), 101)
+        self.assertEqual(sum(n for _,_,_,_,n in layout.placements()), 660)
+        # The earlier C negation still owns the tail of the inlined absolute value.
+        self.assertEqual(LEAVES['board_late_d18_'], (base+0x25600+0xd18, 2))
+        inline = {i for _,_,start,_,n in layout.placements() for i in range(start,start+n)}
+        self.assertEqual(inline.intersection(range(0xd14,0xd1a)), set(range(0xd14,0xd18)))
         spans.sort();self.assertEqual(spans[0][0],base);self.assertEqual(spans[-1][1],end)
         self.assertTrue(all(a[1]==b[0] for a,b in zip(spans,spans[1:])))
 

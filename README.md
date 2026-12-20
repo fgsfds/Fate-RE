@@ -10,11 +10,11 @@ The rebuilt DOS executable matches all 741,347 bytes of the demo, including
 23,359 LE relocation records. Source recovery continues on `main`.
 
 <!-- code-attribution:start -->
-**Known assembly remaining 13.755%** of 414,639 CODE bytes.
-This includes 36,118 standalone bytes (8.711%, including tables and alignment)
-and 20,917 inline bytes (5.045%).
+**Known assembly remaining 13.597%** of 414,639 CODE bytes.
+This includes 35,458 standalone bytes (8.552%, including tables and alignment)
+and 20,921 inline bytes (5.046%).
 
-C generated **354,391 instruction bytes (85.470%)**.
+C generated **355,047 instruction bytes (85.628%)**.
 Compiler tables and alignment account for 2,661 more bytes.
 Unattributed code accounts for 552 bytes (0.133%).
 
@@ -30,7 +30,7 @@ units, including [frame presentation](src/engine/nextpage.c),
 [ray tracing](src/engine/hitscan.c), the [textured map](src/engine/drawmapview.c),
 [sprite rotation](src/engine/rotated_sprite.c) and the
 [gameplay frame](src/fate/render_gameplay_frame.c).
-The historical build has 13.204% known assembly, including 5.217% inline.
+The historical build has 13.046% known assembly, including 5.218% inline.
 The percentages above describe the bundled build.
 
 The `assembly` branch preserves the earlier assembly reconstruction.

@@ -201,7 +201,7 @@ commit `e75bb067c0d3eba8f716b7781a5c5b6ec93cc2d4`:
 | Member | SHA-256 | Local consumers |
 | --- | --- | --- |
 | `MULTI.C` | `1dae938eb772e05e424c0185ef6ea83745ea62ba8bb7528846f3a82a77bf467f` | `src/network/netsend.c`, `sendpacket.c`, `getpkt.c`, `netctrl.c`, `serialin.c` |
-| `GAME.C` | `054f06aa497958293fe2224064d25ab752d21fc313c1dd3755ec53999ba3b67d` | `src/fate/receive_packets.c`, `receive_checksums.c`, `receive_parity.c`, `faketimerhandler.c`, `draw_map_overlays.c`, `render_gameplay_frame.c` |
+| `GAME.C` | `054f06aa497958293fe2224064d25ab752d21fc313c1dd3755ec53999ba3b67d` | `src/fate/receive_packets.c`, `receive_checksums.c`, `receive_parity.c`, `faketimerhandler.c`, `draw_map_overlays.c`, `render_gameplay_frame.c`, `tagcode.c` |
 
 Preserve ordinary-char alias reloads and unsigned wrapping before signed shifts.
 History peer -1 uses proven target DS overlays, not separate portable arrays.
@@ -259,3 +259,13 @@ comparisons and a separate view count produce the selection pass. The
 overlay pass also tests the sixteen-view limit before computing its
 quarter edges. The 65 cases include a nonsequential list of all sixteen
 players and exercise every instruction in all three versions.
+
+The [board update](../src/fate/tagcode.c) adapts `tagcode` from lines
+1768–2066 of the same `GAME.C`. Fate dispatches only the low byte of
+each trigger. It re-reads the sector after a callback, preserves the
+upper hitag byte on a one-shot trigger and adds a board-specific event.
+It omits the sample's local prediction updates. The full-width lotag
+comparisons and the old floor height read on line 1860 affect the
+generated code. Removing that read changes the size by 15 bytes with
+both Watcom versions, even though the platform carries players only
+in the horizontal plane.

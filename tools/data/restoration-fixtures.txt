@@ -403,7 +403,8 @@ check_movement_compare_sector {exe} {build}/movcmp.obj | movcmp
 check_menu_entries --exe {exe} --build {build} | entdraw menurwy mnplain mnstep mncenter mnslider mnspace mntoggle mnright mnrowadv mnhgtsum mntgrght mnhgtadd mnframe mnreturn mnfocus mnswitch mnbar mnlabel mnloop
 check_pushmove_frame {exe} {build}/puframe.obj | puframe
 check_pcm_byte_sections {exe} {build}/pcminput.obj {build}/pcmbfld.obj | pcminput pcmbfld
-check_board_environment_trigger {exe} {build}/benvmdl.obj {build}/asm/board_environment_update.bin | benvmdl
+check_board_environment_trigger {exe} {build}/benvmdl.obj {build}/tagcode.obj | benvmdl tagcode
+check_tagcode {exe} {build} | tagcode benvmdl benvpuls bplanes bpprims bteleprt bpanctx bmovsect bmfields bhinge bhgfield blatemov blatefld
 check_board_pulse {exe} {build}/benvpuls.obj --planes {build}/bplanes.obj --primitives {build}/bpprims.obj | benvpuls bplanes bpprims
 check_board_pulse_setup {exe} {build}/bplanes.obj {build}/bpprims.obj | bplanes bpprims
 check_board_teleport {exe} {build}/bteleprt.obj | bteleprt

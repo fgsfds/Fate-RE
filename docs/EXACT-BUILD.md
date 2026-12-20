@@ -159,6 +159,16 @@ and three calls. It checks both private dispatch tables in each object.
 The bundled image uses the original [assembly viewport switches](../src/fate/gameplay_frame.asm)
 for the remaining 110 branch bytes and the 20 table slots.
 
+The [board update](../src/fate/tagcode.c) compiles to identical CODE and
+274 fixups under both versions. Both builds use the bundled compiler for
+this unit. The [fixture](../tools/check_tagcode.py) checks 253 DATA
+fields and 21 relative calls across the full object, then checks the
+[101 new placements](../tools/board_update_layout.py) and their 28 LE
+pointers separately. It executes all 871 instructions at the original
+and an alternate address across 32 cases. These include warp and
+platform movement during the same tick, a door reversing on first contact
+and backing off on the second, and a train leaving each end of its route.
+
 Both builds use the same LE packer and must match byte for byte. The second executable,
 objects and `report.json` live in `work/restoration-build/wat100a/`.
 Add `--reference <original.exe>` to compare directly to the pinned original.

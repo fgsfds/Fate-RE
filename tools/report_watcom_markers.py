@@ -86,7 +86,7 @@ def verified_switch_tables(inventory, filename, obj):
 
 
 # Splitting a marked helper requires guarded full objects and exact slices.
-PARTIAL_INLINE_CONTEXTS = frozenset({'pushmove_', 'nextpage_', 'hitscan_masks_', 'map_view_', 'dorotatesprite_'})
+PARTIAL_INLINE_CONTEXTS = frozenset({'pushmove_', 'nextpage_', 'hitscan_masks_', 'map_view_', 'dorotatesprite_', 'tagcode_'})
 
 
 def checked_slice_boundaries(blob, symbol, image, raw_offset, pointers):
@@ -97,7 +97,7 @@ def checked_slice_boundaries(blob, symbol, image, raw_offset, pointers):
                               LEAF_CONTEXT_RECORDS, DATA_OFFSETS, FUNCTION_ADDRESSES,
                               bind_leaf_details, verify_leaf_relocations)
     layout = None
-    if public in ('nextpage_', 'hitscan_masks_', 'map_view_', 'dorotatesprite_'):
+    if public in ('nextpage_', 'hitscan_masks_', 'map_view_', 'dorotatesprite_', 'tagcode_'):
         from verify_c_leaf import LEAF_CONTEXT_RECORD_SHA256, LEAF_SWITCH_PREFIXES
         guards = (LEAF_CONTEXT_SHA256, LEAF_CONTEXT_RECORD_SHA256)
         if public == 'nextpage_':
@@ -105,6 +105,8 @@ def checked_slice_boundaries(blob, symbol, image, raw_offset, pointers):
             guards += (LEAF_SWITCH_PREFIXES,)
         elif public == 'dorotatesprite_':
             import rotation_layout as layout
+        elif public == 'tagcode_':
+            import board_update_layout as layout
         elif public == 'map_view_':
             import map_view_layout as layout
         else:

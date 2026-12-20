@@ -1,0 +1,1532 @@
+{
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "source_sha256": "55f63b3a1ce76fb21b7e3d74fcc1344c1e6baba51da8e605e9e8d660320a149d",
+  "objects": {
+    "tagcode.obj": {
+      "object_sha256": "b2b14490b8e2b55fa05d3f9a8a5441c1ddb2548306b51f91d673404bcf7f80ec",
+      "marker_object_sha256": "6100299751e8688e3a38b625d949a3f8c67145f8500848e5997496f0802c7ab2"
+    }
+  },
+  "transfers": [
+    {
+      "symbol": "tagcode_pass_0000_",
+      "object": "tagcode.obj",
+      "raw_offset": 326510,
+      "bytes": 9,
+      "compiler_bytes": 9,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        0,
+        9
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0066_",
+      "object": "tagcode.obj",
+      "raw_offset": 326612,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        102,
+        107
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_00a9_",
+      "object": "tagcode.obj",
+      "raw_offset": 326679,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        169,
+        174
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_00de_",
+      "object": "tagcode.obj",
+      "raw_offset": 326732,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        222,
+        227
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_00eb_",
+      "object": "tagcode.obj",
+      "raw_offset": 326745,
+      "bytes": 8,
+      "compiler_bytes": 8,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        235,
+        243
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_00fe_",
+      "object": "tagcode.obj",
+      "raw_offset": 326764,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        254,
+        259
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0173_",
+      "object": "tagcode.obj",
+      "raw_offset": 326881,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        371,
+        373
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0194_",
+      "object": "tagcode.obj",
+      "raw_offset": 326914,
+      "bytes": 17,
+      "compiler_bytes": 17,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        404,
+        421
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_01b9_",
+      "object": "tagcode.obj",
+      "raw_offset": 326951,
+      "bytes": 11,
+      "compiler_bytes": 11,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        441,
+        452
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0242_",
+      "object": "tagcode.obj",
+      "raw_offset": 327088,
+      "bytes": 25,
+      "compiler_bytes": 25,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        578,
+        603
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_025d_",
+      "object": "tagcode.obj",
+      "raw_offset": 327115,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        605,
+        607
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_02c4_",
+      "object": "tagcode.obj",
+      "raw_offset": 327218,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        708,
+        710
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_033a_",
+      "object": "tagcode.obj",
+      "raw_offset": 327336,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        826,
+        828
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_035f_",
+      "object": "tagcode.obj",
+      "raw_offset": 327373,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        863,
+        868
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_03ab_",
+      "object": "tagcode.obj",
+      "raw_offset": 327449,
+      "bytes": 7,
+      "compiler_bytes": 7,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        939,
+        946
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_03b4_",
+      "object": "tagcode.obj",
+      "raw_offset": 327458,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        948,
+        950
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0401_",
+      "object": "tagcode.obj",
+      "raw_offset": 327535,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        1025,
+        1031
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_040e_",
+      "object": "tagcode.obj",
+      "raw_offset": 327548,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        1038,
+        1040
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0435_",
+      "object": "tagcode.obj",
+      "raw_offset": 327587,
+      "bytes": 7,
+      "compiler_bytes": 7,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        1077,
+        1084
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_043e_",
+      "object": "tagcode.obj",
+      "raw_offset": 327596,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        1086,
+        1088
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0454_",
+      "object": "tagcode.obj",
+      "raw_offset": 327618,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        1108,
+        1114
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0481_",
+      "object": "tagcode.obj",
+      "raw_offset": 327663,
+      "bytes": 1,
+      "compiler_bytes": 1,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        1153,
+        1154
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0487_",
+      "object": "tagcode.obj",
+      "raw_offset": 327669,
+      "bytes": 4,
+      "compiler_bytes": 4,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        1159,
+        1163
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0494_",
+      "object": "tagcode.obj",
+      "raw_offset": 327682,
+      "bytes": 4,
+      "compiler_bytes": 4,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        1172,
+        1176
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_04cc_",
+      "object": "tagcode.obj",
+      "raw_offset": 327738,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        1228,
+        1230
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_04d8_",
+      "object": "tagcode.obj",
+      "raw_offset": 327750,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        1240,
+        1245
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_04ee_",
+      "object": "tagcode.obj",
+      "raw_offset": 327772,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        1262,
+        1264
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0500_",
+      "object": "tagcode.obj",
+      "raw_offset": 327790,
+      "bytes": 7,
+      "compiler_bytes": 7,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        1280,
+        1287
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_050e_",
+      "object": "tagcode.obj",
+      "raw_offset": 327804,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        1294,
+        1300
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_051b_",
+      "object": "tagcode.obj",
+      "raw_offset": 327817,
+      "bytes": 7,
+      "compiler_bytes": 7,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        1307,
+        1314
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_056f_",
+      "object": "tagcode.obj",
+      "raw_offset": 327901,
+      "bytes": 9,
+      "compiler_bytes": 9,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        1391,
+        1400
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0582_",
+      "object": "tagcode.obj",
+      "raw_offset": 327920,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        1410,
+        1416
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_058a_",
+      "object": "tagcode.obj",
+      "raw_offset": 327928,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        1418,
+        1423
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_059a_",
+      "object": "tagcode.obj",
+      "raw_offset": 327944,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        1434,
+        1440
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_05b1_",
+      "object": "tagcode.obj",
+      "raw_offset": 327967,
+      "bytes": 8,
+      "compiler_bytes": 8,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        1457,
+        1465
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_05db_",
+      "object": "tagcode.obj",
+      "raw_offset": 328009,
+      "bytes": 12,
+      "compiler_bytes": 12,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        1499,
+        1511
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_05e9_",
+      "object": "tagcode.obj",
+      "raw_offset": 328023,
+      "bytes": 3,
+      "compiler_bytes": 3,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        1513,
+        1516
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_05fb_",
+      "object": "tagcode.obj",
+      "raw_offset": 328041,
+      "bytes": 12,
+      "compiler_bytes": 12,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        1531,
+        1543
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0642_",
+      "object": "tagcode.obj",
+      "raw_offset": 328112,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        1602,
+        1608
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_064d_",
+      "object": "tagcode.obj",
+      "raw_offset": 328123,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        1613,
+        1615
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0654_",
+      "object": "tagcode.obj",
+      "raw_offset": 328130,
+      "bytes": 15,
+      "compiler_bytes": 15,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        1620,
+        1635
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0666_",
+      "object": "tagcode.obj",
+      "raw_offset": 328148,
+      "bytes": 18,
+      "compiler_bytes": 18,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        1638,
+        1656
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_067a_",
+      "object": "tagcode.obj",
+      "raw_offset": 328168,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        1658,
+        1660
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0686_",
+      "object": "tagcode.obj",
+      "raw_offset": 328180,
+      "bytes": 7,
+      "compiler_bytes": 7,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        1670,
+        1677
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_069f_",
+      "object": "tagcode.obj",
+      "raw_offset": 328205,
+      "bytes": 3,
+      "compiler_bytes": 3,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        1695,
+        1698
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_06a5_",
+      "object": "tagcode.obj",
+      "raw_offset": 328211,
+      "bytes": 16,
+      "compiler_bytes": 16,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        1701,
+        1717
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_06bb_",
+      "object": "tagcode.obj",
+      "raw_offset": 328233,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        1723,
+        1728
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_06e9_",
+      "object": "tagcode.obj",
+      "raw_offset": 328279,
+      "bytes": 22,
+      "compiler_bytes": 22,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        1769,
+        1791
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_072c_",
+      "object": "tagcode.obj",
+      "raw_offset": 328346,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        1836,
+        1841
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_074a_",
+      "object": "tagcode.obj",
+      "raw_offset": 328376,
+      "bytes": 4,
+      "compiler_bytes": 4,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        1866,
+        1870
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_075a_",
+      "object": "tagcode.obj",
+      "raw_offset": 328392,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        1882,
+        1888
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_076d_",
+      "object": "tagcode.obj",
+      "raw_offset": 328411,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        1901,
+        1903
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0783_",
+      "object": "tagcode.obj",
+      "raw_offset": 328433,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        1923,
+        1925
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0796_",
+      "object": "tagcode.obj",
+      "raw_offset": 328452,
+      "bytes": 7,
+      "compiler_bytes": 7,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        1942,
+        1949
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_07a2_",
+      "object": "tagcode.obj",
+      "raw_offset": 328464,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        1954,
+        1956
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_07a9_",
+      "object": "tagcode.obj",
+      "raw_offset": 328471,
+      "bytes": 3,
+      "compiler_bytes": 3,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        1961,
+        1964
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_07bb_",
+      "object": "tagcode.obj",
+      "raw_offset": 328489,
+      "bytes": 18,
+      "compiler_bytes": 18,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        1979,
+        1997
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_07cf_",
+      "object": "tagcode.obj",
+      "raw_offset": 328509,
+      "bytes": 7,
+      "compiler_bytes": 7,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        1999,
+        2006
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_07f8_",
+      "object": "tagcode.obj",
+      "raw_offset": 328550,
+      "bytes": 8,
+      "compiler_bytes": 8,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        2040,
+        2048
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0872_",
+      "object": "tagcode.obj",
+      "raw_offset": 328672,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        2162,
+        2168
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_088d_",
+      "object": "tagcode.obj",
+      "raw_offset": 328699,
+      "bytes": 9,
+      "compiler_bytes": 9,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        2189,
+        2198
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0901_",
+      "object": "tagcode.obj",
+      "raw_offset": 328815,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        2305,
+        2311
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0909_",
+      "object": "tagcode.obj",
+      "raw_offset": 328823,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        2313,
+        2318
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0952_",
+      "object": "tagcode.obj",
+      "raw_offset": 328896,
+      "bytes": 10,
+      "compiler_bytes": 10,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        2386,
+        2396
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0966_",
+      "object": "tagcode.obj",
+      "raw_offset": 328916,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        2406,
+        2412
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0996_",
+      "object": "tagcode.obj",
+      "raw_offset": 328964,
+      "bytes": 7,
+      "compiler_bytes": 7,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        2454,
+        2461
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_09a4_",
+      "object": "tagcode.obj",
+      "raw_offset": 328978,
+      "bytes": 1,
+      "compiler_bytes": 1,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        2468,
+        2469
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_09ac_",
+      "object": "tagcode.obj",
+      "raw_offset": 328986,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        2476,
+        2478
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_09b8_",
+      "object": "tagcode.obj",
+      "raw_offset": 328998,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        2488,
+        2494
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_09c0_",
+      "object": "tagcode.obj",
+      "raw_offset": 329006,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        2496,
+        2501
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_09d8_",
+      "object": "tagcode.obj",
+      "raw_offset": 329030,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        2520,
+        2526
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0a79_",
+      "object": "tagcode.obj",
+      "raw_offset": 329191,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        2681,
+        2686
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0a80_",
+      "object": "tagcode.obj",
+      "raw_offset": 329198,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        2688,
+        2690
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0aed_",
+      "object": "tagcode.obj",
+      "raw_offset": 329307,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        2797,
+        2799
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0af9_",
+      "object": "tagcode.obj",
+      "raw_offset": 329319,
+      "bytes": 8,
+      "compiler_bytes": 8,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        2809,
+        2817
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0b09_",
+      "object": "tagcode.obj",
+      "raw_offset": 329335,
+      "bytes": 10,
+      "compiler_bytes": 10,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        2825,
+        2835
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0b25_",
+      "object": "tagcode.obj",
+      "raw_offset": 329363,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        2853,
+        2859
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0b31_",
+      "object": "tagcode.obj",
+      "raw_offset": 329375,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        2865,
+        2870
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0b3c_",
+      "object": "tagcode.obj",
+      "raw_offset": 329386,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        2876,
+        2878
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0b4f_",
+      "object": "tagcode.obj",
+      "raw_offset": 329405,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        2895,
+        2901
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0b5a_",
+      "object": "tagcode.obj",
+      "raw_offset": 329416,
+      "bytes": 4,
+      "compiler_bytes": 4,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        2906,
+        2910
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0b68_",
+      "object": "tagcode.obj",
+      "raw_offset": 329430,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        2920,
+        2922
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0b6f_",
+      "object": "tagcode.obj",
+      "raw_offset": 329437,
+      "bytes": 3,
+      "compiler_bytes": 3,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        2927,
+        2930
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0c29_",
+      "object": "tagcode.obj",
+      "raw_offset": 329623,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        3113,
+        3115
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0c2f_",
+      "object": "tagcode.obj",
+      "raw_offset": 329629,
+      "bytes": 12,
+      "compiler_bytes": 12,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        3119,
+        3131
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0c58_",
+      "object": "tagcode.obj",
+      "raw_offset": 329670,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        3160,
+        3166
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0c77_",
+      "object": "tagcode.obj",
+      "raw_offset": 329701,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        3191,
+        3193
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0c7f_",
+      "object": "tagcode.obj",
+      "raw_offset": 329709,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        3199,
+        3201
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0c8b_",
+      "object": "tagcode.obj",
+      "raw_offset": 329721,
+      "bytes": 10,
+      "compiler_bytes": 10,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        3211,
+        3221
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0c9d_",
+      "object": "tagcode.obj",
+      "raw_offset": 329739,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        3229,
+        3231
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0ca9_",
+      "object": "tagcode.obj",
+      "raw_offset": 329751,
+      "bytes": 14,
+      "compiler_bytes": 14,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        3241,
+        3255
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0cbc_",
+      "object": "tagcode.obj",
+      "raw_offset": 329770,
+      "bytes": 14,
+      "compiler_bytes": 14,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        3260,
+        3274
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0ccc_",
+      "object": "tagcode.obj",
+      "raw_offset": 329786,
+      "bytes": 10,
+      "compiler_bytes": 10,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        3276,
+        3286
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0cdb_",
+      "object": "tagcode.obj",
+      "raw_offset": 329801,
+      "bytes": 14,
+      "compiler_bytes": 14,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        3291,
+        3305
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0ceb_",
+      "object": "tagcode.obj",
+      "raw_offset": 329817,
+      "bytes": 10,
+      "compiler_bytes": 10,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        3307,
+        3317
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0d03_",
+      "object": "tagcode.obj",
+      "raw_offset": 329841,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        3331,
+        3337
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0d0c_",
+      "object": "tagcode.obj",
+      "raw_offset": 329850,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        3340,
+        3346
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0d14_",
+      "object": "tagcode.obj",
+      "raw_offset": 329858,
+      "bytes": 4,
+      "compiler_bytes": 0,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          0,
+          4
+        ]
+      ],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        3348,
+        3352
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0d25_",
+      "object": "tagcode.obj",
+      "raw_offset": 329875,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        3365,
+        3371
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0d38_",
+      "object": "tagcode.obj",
+      "raw_offset": 329894,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        3384,
+        3390
+      ],
+      "compiler_public_bytes": 3579
+    },
+    {
+      "symbol": "tagcode_pass_0deb_",
+      "object": "tagcode.obj",
+      "raw_offset": 330073,
+      "bytes": 16,
+      "compiler_bytes": 16,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "tagcode_",
+      "compiler_slice": [
+        3563,
+        3579
+      ],
+      "compiler_public_bytes": 3579
+    }
+  ]
+}

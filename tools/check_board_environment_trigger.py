@@ -128,7 +128,9 @@ CASES['unchanged player']=dict(CASES['empty'],head=0)
 CALLBACK_GUARDS={177001: (132, 'a74d70cd355eb1d8eb9ad43220b064299a2edc7a8704a314016b09d02255b8ea'), 261323: (70, '8b4e50bb250aa1608330cb29cf6fd3ecba9324df737b894eeed99646b91e31fd'), 263471: (137, '4fb94f5b35d0a9e81ae224ce38273cf9ed56b439d79614b5b592cb773c5511d0')}
 
 
-def check(executable,obj,assembled):
+def check(executable,obj,tagcode):
+    from check_tagcode import bound
+    assembled=bound(tagcode)[0]
     assert sha(executable)==TARGET_SHA256
     raw=ENTRY+0x25600
     assert len(assembled)==3579 and assembled==executable[raw:raw+3579]
@@ -179,6 +181,6 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable',type=Path)
     parser.add_argument('object',type=Path)
-    parser.add_argument('assembled',type=Path)
+    parser.add_argument('tagcode',type=Path)
     args=parser.parse_args()
-    check(args.executable.read_bytes(),args.object.read_bytes(),args.assembled.read_bytes())
+    check(args.executable.read_bytes(),args.object.read_bytes(),args.tagcode.read_bytes())

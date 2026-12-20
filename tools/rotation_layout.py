@@ -1,6 +1,8 @@
 """Fill gaps between the earlier C passes from the complete 10.5 rotation unit."""
 from functools import lru_cache
 
+from placement_gaps import gaps as placement_gaps
+
 ENTRY, LENGTH = 0x573ac, 7561
 OWNER = 'rotpair'
 PUBLIC_OFFSETS = {OWNER: 555}
@@ -15,16 +17,7 @@ RECORDS = {
 
 
 def gaps(spans, size):
-    """The complete renderer has identical offsets in the object and image."""
-    cursor = 0
-    for start, count in sorted(spans):
-        if start < cursor or count <= 0 or start + count > size:
-            raise ValueError('Invalid rotation placement')
-        if cursor < start:
-            yield cursor, start - cursor
-        cursor = start + count
-    if cursor < size:
-        yield cursor, size - cursor
+    return placement_gaps(spans, size, 'rotation')
 
 
 @lru_cache(maxsize=1)

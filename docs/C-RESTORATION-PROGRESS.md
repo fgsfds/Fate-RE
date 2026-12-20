@@ -645,16 +645,16 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 354,391 | 85.470% |
+| Compiler-generated instructions | 355,047 | 85.628% |
 | Compiler tables and alignment | 2,661 | 0.642% |
-| Inline assembly in C objects | 20,917 | 5.045% |
-| Standalone assembly, tables and alignment | 36,118 | 8.711% |
+| Inline assembly in C objects | 20,921 | 5.046% |
+| Standalone assembly, tables and alignment | 35,458 | 8.552% |
 | Unattributed code | 552 | 0.133% |
-| **Known assembly including inline assembly** | 57,035 | 13.755% |
+| **Known assembly including inline assembly** | 56,379 | 13.597% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. If all unattributed bytes are assembly, the upper bound is
-13.888% of CODE.
+13.730% of CODE.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.
 
 Historical libraries supply the following subset of standalone
@@ -897,6 +897,16 @@ from 23 earlier C objects. Three complete Watcom 10.5 passes now supply
 across 94 placements. The [remaining assembly](../src/fate/gameplay_frame.asm)
 provides 110 instruction bytes and 80 bytes of viewport tables. The
 historical build also compiles those branches and tables.
+
+### Board updates
+
+The [3,579-byte board update](../src/fate/tagcode.c) starts at raw
+offset `0x4fb6e`. Both builds keep the 2,919 bytes already supplied by
+12 C objects. The complete function contributes [656 additional C bytes
+and four inline bytes](../tools/data/watcom-tagcode-transfer.json) in
+101 placements. Only the test and branch of the absolute value helper
+come from inline assembly here. The existing C negation still supplies
+the final two bytes. No standalone assembly remains in the function.
 
 ### Earlier component snapshot
 

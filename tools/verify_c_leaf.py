@@ -33624,6 +33624,7 @@ import hitscan_layout as _hitscan
 import map_view_layout as _map_view
 import overlay_layout as _overlay
 import rotation_layout as _rotation
+import board_update_layout as _tagcode
 import frame_layout as _frame
 import menu_renderer as _menu_rows
 import player_projectile as _player_shot
@@ -33733,7 +33734,33 @@ LEAF_CONTEXT_RECORD_SHA256.update(_pages.RECORDS)
 LEAF_CONTEXT_RECORD_SHA256.update(_hitscan.RECORDS)
 LEAF_CONTEXT_RECORD_SHA256.update(_map_view.RECORDS)
 LEAF_CONTEXT_RECORD_SHA256.update(_overlay.RECORDS)
+# Board update names shared with the historical sample.
+DATA_OFFSETS.update({
+    '_door_close_sound': 0x538, '_dragfloorz': 0x1cd2c, '_dragsectorcnt': 0x7dec6,
+    '_dragsectorlist': 0x1d10c, '_dragx1': 0x1ce2c, '_dragx2': 0x1cdec, '_dragxdir': 0x1cc4c,
+    '_dragy1': 0x1ceac, '_dragy2': 0x1ce6c, '_dragydir': 0x1cc6c, '_floorpanningcnt': 0x7dec2,
+    '_floorpanninglist': 0x1d08c, '_lockclock': 0x770b8, '_ocursectnum': 0x5acdc,
+    '_playersprite': 0x62f2c, '_revolveang': 0x1cc44, '_revolvecnt': 0x7dec0,
+    '_revolvepivotx': 0x1baa4, '_revolvepivoty': 0x1ba94, '_revolvesector': 0x1bab4,
+    '_revolvex': 0x1c2fc, '_revolvey': 0x1c1fc, '_subwaygoalstop': 0x1a224,
+    '_subwaynumsectors': 0x1cc3c, '_subwaypausetime': 0x1ba84, '_subwaystop': 0x1c17c,
+    '_subwaystopcnt': 0x1c16c, '_subwaytrackcnt': 0x7debc, '_subwaytracksector': 0x1bd1c,
+    '_subwaytrackx1': 0x1bd0c, '_subwaytrackx2': 0x1bcfc, '_subwaytracky1': 0x1c11c,
+    '_subwaytracky2': 0x1a214, '_subwayvel': 0x1a204, '_subwayx': 0x1ba34, '_swingang': 0x1c12c,
+    '_swingangclosed': 0x1bcbc, '_swinganginc': 0x1bafc, '_swingangopen': 0x1babc,
+    '_swingangopendir': 0x1c3fc, '_swingcnt': 0x7debe, '_swingsector': 0x1bc7c,
+    '_swingwall': 0x1bb3c, '_swingx': 0x1c43c, '_swingy': 0x1c83c, '_turnspritecnt': 0x7deca,
+    '_turnspritelist': 0x1cf6c, '_warpsectorcnt': 0x7dece, '_warpsectorlist': 0x1ccac,
+    '_xpanningsectorcnt': 0x7dec4, '_xpanningsectorlist': 0x1cc8c, '_ypanningwallcnt': 0x7decc,
+    '_ypanningwalllist': 0x1ceec,
+})
+FUNCTION_ADDRESSES.update({
+    'activatehitag_': 0x2b369, 'dragpoint_': 0x52822, 'handle_board_sector_event_': 0x4052f,
+    'rotatepoint_': 0x5437c, 'tagcode_': 0x2a56e, 'testneighborsectors_': 0x2f3ce,
+    'warpsprite_': 0x2e9ec, 'wsayfollow_': 0x34f76,
+})
 LEAF_CONTEXT_RECORD_SHA256.update(_rotation.RECORDS)
+LEAF_CONTEXT_RECORD_SHA256.update(_tagcode.RECORDS)
 LEAF_CONTEXT_RECORD_SHA256.update(_frame.RECORDS)
 LEAF_SWITCH_PREFIXES.update({name: (_frame.BASE, _frame.SIZE, digest, (), 0, _frame.DENSE_COUNTS)
                              for name, digest in _frame.PREFIXES.items()})
@@ -33744,7 +33771,7 @@ for _unit, (_name, _, _) in _menu_rows.PUBLICS.items():
         _menu_rows.PRECEDING.get(_unit, ()), _menu_rows.TABLE_OFFSETS.get(_unit, 0))
 LEAF_SWITCH_PREFIXES.update({name: (_pages.BASE, _pages.SIZE, digest)
                              for name, digest in _pages.PREFIXES.items()})
-for _ranged in (_one_ranged, _two_ranged, _movement, _destination, _setup, _physics, _shot, _player_shot, _pages, _hitscan, _map_view, _overlay, _rotation, _frame, _menu_rows):
+for _ranged in (_one_ranged, _two_ranged, _movement, _destination, _setup, _physics, _shot, _player_shot, _pages, _hitscan, _map_view, _overlay, _rotation, _tagcode, _frame, _menu_rows):
     for _public, _size, _digest in _ranged.PUBLICS.values():
         LEAF_CONTEXT_SHA256[_public] = _digest
     for _symbol, _unit, _start, _offset, _length in _ranged.placements():
