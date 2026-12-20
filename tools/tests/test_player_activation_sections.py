@@ -1,4 +1,4 @@
-"""Activation suffix fields, passthrough dispatcher and low-byte stores."""
+"""Use and activation frame, shared exits, sentinel and dispatcher aliases."""
 from hashlib import sha256
 from struct import unpack
 import unittest
@@ -20,7 +20,7 @@ class PlayerActivationSections(unittest.TestCase):
     def setUp(self):activation.verify_context.cache_clear()
     def tearDown(self):self.setUp()
 
-    def test_single_phase_binds_thirty_three_data_and_eight_calls(self):
+    def test_single_phase_binds_83_data_and_16_calls(self):
         blob,model=fixture(activation);total=data=calls=0;rows=[]
         with patch.dict(activation.MODEL,model):
             activation.verify_context(blob)
@@ -34,7 +34,7 @@ class PlayerActivationSections(unittest.TestCase):
                 rows.append(dict(symbol=symbol,bytes=b-a,raw_offset=hex(address+0x25600),sha256=sha256(body).hexdigest(),le_pointers=len(refs)))
             self.assertEqual(activation.verified_context_tables(blob,rows),())
             with self.assertRaises(ValueError):activation.verified_context_tables(blob,rows[:-1])
-        self.assertEqual((total,data,calls),(537,33,8))
+        self.assertEqual((total,data,calls),(1186,83,16))
 
     def test_only_one_placement_and_no_control_or_assembly_overlap(self):
         from verify_assembly_suite import ROUTINES
@@ -43,13 +43,15 @@ class PlayerActivationSections(unittest.TestCase):
         from restoration_registry import section_binders
         import bind_player_activation_fields as mid
         import bind_player_activation_tiles as tiles
-        self.assertEqual(activation.SECTIONS,(('player_activation_phase',3,540,0x2c061),))
-        self.assertEqual(LEAVES['player_activation_phase'],(0x51661,537))
-        self.assertEqual(LEAF_CODE_SLICES['player_activation_phase'],('update_player_activation_',3,540,544))
-        self.assertEqual({n for n,v in OBJECT_NAMES.items() if v=='pactiv'},{'player_activation_phase'})
-        self.assertFalse(set(OBJECT_NAMES.values()) & {'pactfld','pactile'})
-        self.assertFalse(set(section_binders()) & set(mid.PUBLICS+tiles.PUBLICS))
-        self.assertFalse([n for n,_,_,at,size,_ in ROUTINES if at<0x2c27a and at+size>0x2c061])
+        import bind_player_use_sections as use
+        import bind_player_use_fields as fields
+        self.assertEqual(activation.SECTIONS,(('player_interaction_phase',3,1189,0x2bdd8),))
+        self.assertEqual(LEAVES['player_interaction_phase'],(0x513d8,1186))
+        self.assertEqual(LEAF_CODE_SLICES['player_interaction_phase'],('update_player_activation_',3,1189,1193))
+        self.assertEqual({n for n,v in OBJECT_NAMES.items() if v=='pactiv'},{'player_interaction_phase'})
+        self.assertFalse(set(OBJECT_NAMES.values()) & {'pactfld','pactile','puse','pusefld'})
+        self.assertFalse(set(section_binders()) & set(mid.PUBLICS+tiles.PUBLICS+use.PUBLICS+fields.PUBLICS))
+        self.assertFalse([n for n,_,_,at,size,_ in ROUTINES if at<0x2c27a and at+size>0x2bdd8])
 
     def test_five_frame_accesses_keep_their_instruction_boundaries(self):
         bounds=activation.MODEL['owner_boundaries']
@@ -59,7 +61,7 @@ class PlayerActivationSections(unittest.TestCase):
 
     def test_complete_private_prologue_frame_and_return_are_frozen(self):
         _,model=fixture(activation)
-        for at in (0,3,0x76,0x9e,0x170,0x185,0x1a5,activation.SIZE-1):
+        for at in (0,3,48,304,416,652,0x76+649,0x9e+649,0x170+649,0x185+649,0x1a5+649,activation.SIZE-1):
             blob,_=fixture(activation,mutate=lambda raw:raw.__setitem__(at,raw[at]^1))
             with patch.dict(activation.MODEL,model),self.assertRaises(ValueError):activation.verify_context(blob)
 
@@ -71,16 +73,17 @@ class PlayerActivationSections(unittest.TestCase):
                 blob,model=fixture(activation,**kwargs)
                 with patch.dict(activation.MODEL,model),self.assertRaises(ValueError):activation.verify_context(blob)
 
-    def test_branches_keep_nine_internal_and_three_exact_phase_exits(self):
+    def test_branches_keep_25_internal_and_four_exact_phase_exits(self):
         blob,model=fixture(activation)
         branches=activation.MODEL['branches']
-        self.assertEqual(len(branches),12)
-        self.assertEqual([s for s,t,v in branches if (t,v)==(540,0x2c27a)],[22,291,318])
-        self.assertEqual(activation.MODEL['continuations'],{'540':0x2c27a})
+        self.assertEqual(len(branches),29)
+        self.assertEqual([s for s,t,v in branches if (t,v)==(1189,0x2c27a)],[154,671,940,967])
+        self.assertEqual([s for s,t,v in branches if (t,v)==(652,0x2c061)],[311,538,573])
+        self.assertEqual(activation.MODEL['continuations'],{'1189':0x2c27a})
         with patch.dict(activation.MODEL,dict(model,branches=branches[:-1])),self.assertRaises(ValueError):
             activation.verify_context(blob)
-        for anchors in ({},{'540':0x2c279},{'539':0x2c27a},{'541':0x2c27a},
-                        {'540':0x2c27a,'0540':0x2c27a}):
+        for anchors in ({},{'1189':0x2c279},{'1188':0x2c27a},{'1190':0x2c27a},
+                        {'1189':0x2c27a,'01189':0x2c27a}):
             with patch.dict(activation.MODEL,dict(model,continuations=anchors)),self.assertRaises(ValueError):
                 activation.verify_context(blob)
         with patch.dict(activation.MODEL,model),self.assertRaisesRegex(ValueError,'continuation ownership'):
@@ -94,13 +97,13 @@ class PlayerActivationSections(unittest.TestCase):
                 activation.verify_context(blob)
 
     def test_no_exit_can_branch_beyond_the_private_frame(self):
-        blob,model=fixture(activation,mutate=lambda raw:raw.__setitem__(23,raw[23]+4))
+        blob,model=fixture(activation,mutate=lambda raw:raw.__setitem__(672,raw[672]+4))
         with patch.dict(activation.MODEL,model),self.assertRaisesRegex(ValueError,'leaves its C function'):
             activation.verify_context(blob)
 
     def test_midpoint_and_tile_fixups_keep_target_and_frame(self):
         fields=[(at,addend) for at,name,relative,addend in activation.MODEL['fixups']
-                if name=='_activation_walls' and addend in (0,4,18)]
+                if at>=652 and name=='_activation_walls' and addend in (0,4,18)]
         self.assertEqual([v for _,v in fields],[18,18,0,4,0,4])
         for site,_ in fields:
             for kwargs in (dict(missing=site),dict(wrong_frame=site),dict(wrong_target=site)):
@@ -112,9 +115,20 @@ class PlayerActivationSections(unittest.TestCase):
         selected=[r for r in activation.MODEL['fixups'] if r[1]=='dispatch_hit_event_' and any(a<=r[0]<b for _,a,b,_ in activation.SECTIONS)]
         self.assertEqual(len(selected),2);self.assertTrue(all(r[2] and not r[3] for r in selected))
 
-    def test_phase_cannot_expand_into_use_or_weapon_logic(self):
+    def test_query_offsets_keep_sentinel_inside_sine_table(self):
+        start=activation.DATA['_walls_and_sine']
+        self.assertEqual(start+4096,activation.DATA['_activation_walls'])
+        fields=[(at,addend) for at,name,_,addend in activation.MODEL['fixups']
+                if name=='_walls_and_sine']
+        self.assertEqual([offset-32 for _,offset in fields],[4090,4090,4082,4082,4080,4080])
+        for at,_ in fields:
+            blob,model=fixture(activation,wrong_target=at)
+            with patch.dict(activation.MODEL,model),self.assertRaises(ValueError):
+                activation.verify_context(blob)
+
+    def test_phase_cannot_expand_into_pose_or_weapon_logic(self):
         blob,model=fixture(activation)
-        for bounds in ([0x2bdd8,0x2c27a],[0x2c061,0x2c433]):
+        for bounds in ([0x2bdd7,0x2c27a],[0x2bdd8,0x2c433]):
             with patch.dict(activation.MODEL,dict(model,owner_bounds=bounds)),self.assertRaises(ValueError):activation.verify_context(blob)
 
     def test_no_private_or_partial_frame_placement(self):

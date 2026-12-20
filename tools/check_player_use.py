@@ -30,12 +30,16 @@ def field(table,index,offset,value=None):
     if value is None:return unpack_from('<h',table[name],at)[0]
     pack_into('<H',table[name],at,value&65535)
 def status_value(value):return min(999,s32(value+2)) if value>0 else value
-def state(case):
+def state(case,scene=None):
     p=case.get('player',0);sector=case.get('sector',2);wall=case.get('query_wall',1)
     assert 0<=p<16 and 0<=sector<1024 and (wall==-1 or 0<=wall<8192)
     arrays={n:bytearray(pack('<16i',*range(16))) for n in ('x','y','z','status')}
     arrays.update({n:bytearray(pack('<16h',*([-1]*16))) for n in ('sector','angles','held','timer')})
     arrays.update(walls=bytearray(b'\xa3'*(8192*32)),sine=bytearray(b'\x4b'*4096),sectors=bytearray(b'\x79'*(1024*40)),near_sector=bytearray(pack('<h',5)),near_wall=bytearray(pack('<h',case.get('old_wall',0))),near_sprite=bytearray(pack('<h',3)),distance=bytearray(pack('<i',0x135791)),seed=bytearray(pack('<I',0xa5a51234)))
+    if scene is not None:
+        # Seed the surrounding wall geometry, sector tags, latch and sprites
+        # before preparing the fields visible to this query.
+        arrays.update({k:bytearray(scene[k]) for k in ('walls','sectors','latch','sprites')})
     for n,v in dict(x=10000,y=-5000,z=20000,status=100).items():w32(arrays,n,p,case.get(n,v))
     w16(arrays,'sector',p,sector);w16(arrays,'angles',p,case.get('angle',123));w16(arrays,'held',p,case.get('held',-1));w16(arrays,'timer',p,case.get('timer',3))
     for i in {-1,case.get('old_wall',0),case.get('held',-1),wall}:

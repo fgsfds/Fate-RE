@@ -3,6 +3,24 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+[Player use and activation](../src/fate/player_activation_motion.c)
+now runs from the held-wall check through the weapon handoff in one
+1,186-byte C body. Watcom 10.5 with `/3r /s /or /bt=dos` generates
+all 29 branches and the stack arguments for `neartag`. The 59 earlier
+C spans and 14 assembly spans become one placement, gaining 43 compiler
+bytes. The old wall-use, midpoint and tile sources remain independent
+test controls. All 83 data operands and 16 calls match.
+
+This is still part of the enclosing movement function. The four exits
+reach the weapon code with ESP unchanged. In the separately callable
+object they share the return that releases the two coordinate locals.
+The [complete interaction test](../tools/check_player_interaction.py)
+compares the original and the relocated call in 121 cases, including a
+missing wall, repeated healing, redirected switches and changed sprite
+indices. It checks the RNG sequence, frame, memory and live registers
+on entry to activation and at the handoff. The [activation test](../tools/check_player_activation.py)
+also exercises 63 isolated suffix cases.
+
 [Masked portal drawing](BUILD-SOURCE-REFERENCES.md#masked-portal-drawing)
 now uses one 1,335-byte C function in place of 100 C spans and 35
 assembly fragments. The compiler generates 1,265 bytes, a net gain of 94.
@@ -16,20 +34,6 @@ bytes in 628. Three release the visibility frame and the other 30
 implement the original fixed-point products. Both shared returns use
 symbolic OMF references. The [native WMAKE trial](../experiments/conventional/README.md#compiler-generated-shared-returns)
 also generates the rotation return directly.
-
-The [player activation phase](../src/fate/player_activation_motion.c)
-now occupies one 537-byte span between use and weapon handling. Watcom
-10.5 with `/3r /s /or /bt=dos` generates all 12 branches, including the
-eight formerly supplied by 36 assembly bytes. The body replaces 38 C
-placements and keeps all 33 data operands and eight calls. The midpoint
-and tile units remain independent test controls with no placement credit.
-
-This is still part of the larger movement function. The private entry
-reserves eight coordinate bytes and exposes the live EBP register on
-exit. Its three early exits go to the start of the private cleanup. In
-the owner they reach the next phase without touching ESP. The [activation
-fixture](../tools/check_player_activation.py) compares registers, flags
-and stack contents at that boundary in 63 cases.
 
 The [capture unit](BUILD-SOURCE-REFERENCES.md#planar-pixel-reader-and-pcx-capture)
 brings the planar reader and PCX encoder together in `scrncap.obj`.
@@ -955,12 +959,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 365,595 | 88.172% |
+| Compiler-generated instructions | 365,638 | 88.182% |
 | Compiler tables and alignment | 2,722 | 0.656% |
 | Inline assembly in C objects | 17,929 | 4.324% |
-| Standalone assembly, tables and alignment | 28,393 | 6.848% |
+| Standalone assembly, tables and alignment | 28,350 | 6.837% |
 | Unattributed code | 0 | 0.000% |
-| **Known assembly including inline assembly** | 46,322 | 11.172% |
+| **Known assembly including inline assembly** | 46,279 | 11.161% |
 
 The audit accounts for every CODE byte, including tables and alignment.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.

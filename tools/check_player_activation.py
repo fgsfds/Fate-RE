@@ -14,6 +14,7 @@ from unicorn.x86_const import *
 from check_start_hook import DS,image
 from verify_c_leaf import TARGET_SHA256
 ENTRY,END,PRIVATE,FRAME,CALLER=0x2c061,0x2c27a,0x3fc000,0x3fe100,0x3fee00
+USE_SIZE=ENTRY-binder.OWNER_BOUNDS[0]
 REG=dict(eax=UC_X86_REG_EAX,ebx=UC_X86_REG_EBX,ecx=UC_X86_REG_ECX,edx=UC_X86_REG_EDX,esi=UC_X86_REG_ESI,edi=UC_X86_REG_EDI,ebp=UC_X86_REG_EBP,esp=UC_X86_REG_ESP,flags=UC_X86_REG_EFLAGS)
 ADDR={k:DS+v for k,v in dict(latch=0x6306c,near_sector=0x7ded2,near_wall=0x7ded6,near_sprite=0x7ded4,sectors=0x27c3a0,walls=0x2310a0,sprites=0x2040a0).items()};ADDR['seed']=0x307e78
 def s32(v):return (v+2**31)%2**32-2**31
@@ -40,6 +41,12 @@ def state(case):
         w16(arrays,'sprites',44*index+14,case.get('tile',0x567));w16(arrays,'sprites',44*index+38,case.get('sprite_lotag',0xab04));w16(arrays,'sprites',44*index+40,case.get('sprite_hitag',0xcd56))
     frame=bytearray(b'\x67'*28)
     pack_into('<I',frame,16,0x89abcdef);pack_into('<I',frame,20,case.get('event',0x568));pack_into('<I',frame,24,0xa57c0410)
+    initial=dict(eax=0x8a9b1035,ebx=0x9bac2461,ecx=0x7ab63957,edx=0xa5c90018,esi=0xa5510000|p,edi=0xdab10536,ebp=case.get('ebp',0x7fac1982),esp=FRAME,flags=0x8d7)
+    expected,ef,calls=apply_activation(case,arrays,frame)
+    return initial,arrays,expected,frame,ef,calls
+
+def apply_activation(case,arrays,frame):
+    # Also used with the tables, frame and RNG seed left by wall use.
     expected={n:bytearray(v) for n,v in arrays.items()};ef=bytearray(frame);calls=[]
     def dispatch(tag):
         calls.append(('dispatch',tag))
@@ -81,8 +88,7 @@ def state(case):
                 w16(expected,'sprites',44*sprite+14,0x3ab)
                 expected['sprites'][44*sprite+38]=0;expected['sprites'][44*sprite+40]=0
             sprite=r16(expected,'near_sprite');sound(r32(expected,'sprites',44*sprite),r32(expected,'sprites',44*sprite+4))
-    initial=dict(eax=0x8a9b1035,ebx=0x9bac2461,ecx=0x7ab63957,edx=0xa5c90018,esi=0xa5510000|p,edi=0xdab10536,ebp=case.get('ebp',0x7fac1982),esp=FRAME,flags=0x8d7)
-    return initial,arrays,expected,frame,ef,calls
+    return expected,ef,calls
 def callbacks(case):
     def service(machine,pc,seen):
         if pc not in (0x28710,0x2b369,0x34f79,0x562e5,0x34f76):return
@@ -122,11 +128,17 @@ def replay(memory,code,case,private=False):
     start,stop=ENTRY,END
     if private:
         uc.mem_write(CALLER,b'\xe8'+pack('<i',PRIVATE-(CALLER+5))+b'\x83\xc4\x10')
-        uc.reg_write(REG['esp'],FRAME+12);start,stop=CALLER,CALLER+8
+        uc.reg_write(REG['esp'],FRAME+12)
+        # This isolated suffix oracle supplies the post-query tables.
+        # Exercise the real prologue, then enter the activation suffix.
+        # check_player_interaction executes the whole call without a skip.
+        uc.emu_start(CALLER,PRIVATE+3,count=3)
+        assert uc.reg_read(UC_X86_REG_EIP)==PRIVATE+3 and uc.reg_read(REG['esp'])==FRAME
+        start,stop=PRIVATE+3+USE_SIZE,CALLER+8
     seen=[];service=callbacks(case)
     handoff=[]
     def hook(machine,pc,size,data):
-        if private and pc==PRIVATE+3+(END-ENTRY):
+        if private and pc==PRIVATE+3+USE_SIZE+(END-ENTRY):
             handoff.append({n:machine.reg_read(r) for n,r in REG.items()})
         service(machine,pc,seen)
     uc.hook_add(UC_HOOK_CODE,hook);uc.emu_start(start,stop,count=1200)
@@ -173,10 +185,10 @@ def main(exe,build):
     pointers=read_le_fixups(ref)['pointers'];refs=pointer_range(pointers,owner_start,owner_size)
     (symbol,a,b,address),=binder.SECTIONS
     body,fields=binder.bind_section(blob,symbol,address,{})
-    assert (address,b-a,len(fields))==(ENTRY,END-ENTRY,33)
-    assert sum(f[2] for f in binder.MODEL['fixups'])==8
+    assert (address,b-a,len(fields))==(ENTRY-USE_SIZE,END-ENTRY+USE_SIZE,83)
+    assert sum(f[2] for f in binder.MODEL['fixups'])==16
     verify_leaf_relocations(body,fields,pointers,address,code_bindings={})
-    at=ENTRY-owner_start
+    at=address-owner_start
     mixed=bytearray(owner)
     mixed[at:at+len(body)]=body
     assert mixed==owner
@@ -187,7 +199,7 @@ def main(exe,build):
         obj=(build/(unit+'.obj')).read_bytes()
         for symbol,a,b,address in module.SECTIONS:
             control,old=module.bind_section(obj,symbol,address,{})
-            start=address-ENTRY
+            start=address-ENTRY+USE_SIZE
             assert control==body[start:start+b-a]
             assert old=={p-start:v for p,v in fields.items() if start<=p<start+b-a}
     assert refs==pointer_range(pointers,owner_start,owner_size) and len(refs)==305
@@ -195,7 +207,7 @@ def main(exe,build):
     original=load(owner[ENTRY-owner_start:END-owner_start],pointer_range(pointers,ENTRY,END-ENTRY))
     placed=load(mixed[ENTRY-owner_start:END-owner_start],pointer_range(pointers,ENTRY,END-ENTRY))
     private,fields=bind_leaf_details(blob,'update_player_activation_',binder.DATA,address=PRIVATE,functions=binder.FUNCTIONS)
-    assert len(private)==544
+    assert len(private)==1193
     assert private[:3]==bytes.fromhex('83ec08')
     assert private[-4:]==bytes.fromhex('83c408c3')
     private=load(private,{at:v+DS for at,v in fields.items()})
