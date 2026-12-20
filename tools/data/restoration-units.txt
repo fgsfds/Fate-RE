@@ -664,6 +664,9 @@ engine/masked_wall_scale mwvert
 engine/masked_wall_service mwserve
 engine/masked_wall_dispatch mwboot
 engine/masked_wall_tail mwtail
+engine/world_sprite sprbody /4r /s /or /bt=dos /dSPRITE_PASS=1
+engine/world_sprite sprproj /4r /s /or /bt=dos /dSPRITE_PASS=2
+engine/world_sprite sprclip /4r /s /or /bt=dos /dSPRITE_PASS=3
 engine/drawsprite_entry spentry
 engine/drawsprite_material spfull
 engine/drawsprite_projection spfinal

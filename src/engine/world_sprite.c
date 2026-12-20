@@ -44,6 +44,22 @@ typedef struct
 
 #pragma pack()
 
+/* The historical compiler emits one complete function. Three bundled
+ * builds use the same algorithm with different promotion and reload
+ * choices. The layout selects only gaps between the older C units. */
+#ifndef SPRITE_PASS
+#define SPRITE_PASS 0
+#endif
+#if SPRITE_PASS == 1
+#define drawsprite render_world_sprite
+#elif SPRITE_PASS == 2
+#define drawsprite render_sprite_projection
+#elif SPRITE_PASS == 3
+#define drawsprite render_sprite_occlusion
+#elif SPRITE_PASS != 0
+#error Unknown sprite pass
+#endif
+
 #define MAXTILES 4096
 #define MAXWALLSB 2048
 #define min(a,b) (((a) < (b)) ? (a) : (b))
@@ -69,13 +85,37 @@ extern char smostwalltype[];
 
 extern short searchit, searchsector, searchstat, searchwall;
 extern long picking_x, searchy;
-extern long windowx1, windowy1, xdimen, halfxdimen, ydimen, xdimscale, xdimenscale;
+#if SPRITE_PASS == 2
+extern volatile long halfxdimen;
+#else
+extern long halfxdimen;
+#endif
+extern long windowx1, windowy1, xdimen, ydimen, xdimscale, xdimenscale;
 extern long xyaspect, yxaspect, fpuasm, reciptable[];
-extern short globalang, globalpicnum, globalshiftval;
+extern short globalang, globalpicnum;
 extern long globalposx, globalposy, globalposz, globalhoriz;
 extern long globalpal, cosglobalang, singlobalang, globalshade;
 extern long globalvisibility, globalhisibility, globvis;
-extern long globalorientation, globalbufplc, globalx1, globaly1, globalx2, globaly2;
+extern long globalorientation, globalbufplc;
+#if SPRITE_PASS >= 2
+/* Keep the raster setup stores and reloads visible to the compiler. */
+extern volatile long globalx1, globaly1, globalx2, globaly2;
+extern volatile short globalshiftval;
+#define sprite_value(v) ((long)(v))
+#define min_depth(j) min(scan_right_depth[j],scan_left_depth[j])
+#define max_depth(j) max(scan_right_depth[j],scan_left_depth[j])
+#else
+extern long globalx1, globaly1, globalx2, globaly2;
+extern short globalshiftval;
+#define sprite_value(v) (v)
+#define min_depth(j) min(scan_left_depth[j],scan_right_depth[j])
+#define max_depth(j) max(scan_left_depth[j],scan_right_depth[j])
+#endif
+#if SPRITE_PASS == 3
+#define clip_type(i) ((long)smostwalltype[i])
+#else
+#define clip_type(i) smostwalltype[i]
+#endif
 extern long globalxpanning, globalypanning, globalyscale, globalzd;
 
 extern void maskwallscan(long, long, short *, short *, long *, long *);
@@ -515,7 +555,7 @@ void drawsprite(long snum)
     if (picanm[tilenum]&192) tilenum += animateoffs(tilenum,spritenum+32768);
     if ((tilesizx[tilenum] <= 0) || (tilesizy[tilenum] <= 0) || (spritenum < 0))
         goto done;
-    if ((tspr->xrepeat <= 0) || (tspr->yrepeat <= 0)) goto done;
+    if ((sprite_value(tspr->xrepeat) <= 0) || (sprite_value(tspr->yrepeat) <= 0)) goto done;
 
     sectnum = tspr->sectnum; sec = &sector[sectnum];
     cstat = tspr->cstat;
@@ -571,11 +611,11 @@ void drawsprite(long snum)
 
         yinc = divscale32(yspan,ysiz);
 
-        if ((sec->ceilingstat&3) == 0)
+        if ((sprite_value(sec->ceilingstat)&3) == 0)
             startum = globalhoriz+mulscale24(siz,sec->ceilingz-globalposz)-1;
         else
             startum = 0;
-        if ((sec->floorstat&3) == 0)
+        if ((sprite_value(sec->floorstat)&3) == 0)
             startdm = globalhoriz+mulscale24(siz,sec->floorz-globalposz)+1;
         else
             startdm = 0x7fffffff;
@@ -617,7 +657,7 @@ void drawsprite(long snum)
 
             dalx2 = max(xb1[j],lx); darx2 = min(xb2[j],rx);
 
-            switch(smostwalltype[i])
+            switch(clip_type(i))
             {
                 case 0:
                     if (dalx2 <= darx2)
@@ -646,7 +686,7 @@ void drawsprite(long snum)
             if (x == rx) goto done;
         }
 
-        if ((searchit >= 1) && (picking_x >= lx) && (picking_x <= rx))
+        if ((sprite_value(searchit) >= 1) && (picking_x >= lx) && (picking_x <= rx))
             if ((searchy >= uwall[picking_x]) && (searchy < dwall[picking_x]))
             {
                 searchsector = sectnum; searchwall = spritenum;
@@ -688,7 +728,12 @@ void drawsprite(long snum)
         else
             transmaskwallscan(lx,rx);
 
-        if (automapping == 1) show2dsprite[spritenum>>3] |= pow2char[spritenum&7];
+#if SPRITE_PASS
+        if ((long)automapping == 1)
+#else
+        if (automapping == 1)
+#endif
+            show2dsprite[spritenum>>3] |= pow2char[spritenum&7];
     }
     else if ((cstat&48) == 16)
     {
@@ -828,9 +873,9 @@ void drawsprite(long snum)
             globalzd = (((globalposz-z2)*globalyscale)<<8);
         }
 
-        if (((sec->ceilingstat&1) == 0) && (z1 < sec->ceilingz))
+        if (((sprite_value(sec->ceilingstat)&1) == 0) && (z1 < sec->ceilingz))
             z1 = sec->ceilingz;
-        if (((sec->floorstat&1) == 0) && (z2 > sec->floorz))
+        if (((sprite_value(sec->floorstat)&1) == 0) && (z2 > sec->floorz))
             z2 = sec->floorz;
 
         owallmost(uwall,(long)(MAXWALLSB-1),z1-globalposz);
@@ -845,11 +890,11 @@ void drawsprite(long snum)
             if ((xb1[j] > xb2[MAXWALLSB-1]) || (xb2[j] < xb1[MAXWALLSB-1])) continue;
 
             dalx2 = xb1[j]; darx2 = xb2[j];
-            if (max(scan_left_depth[MAXWALLSB-1],scan_right_depth[MAXWALLSB-1]) >
-                min(scan_left_depth[j],scan_right_depth[j]))
+            if (max_depth(MAXWALLSB-1) >
+                min_depth(j))
             {
-                if (min(scan_left_depth[MAXWALLSB-1],scan_right_depth[MAXWALLSB-1]) >
-                    max(scan_left_depth[j],scan_right_depth[j]))
+                if (min_depth(MAXWALLSB-1) >
+                    max_depth(j))
                 {
                     x = 0x80000000;
                 }
@@ -907,7 +952,7 @@ void drawsprite(long snum)
                 {
                     if (dalx2 < xb1[MAXWALLSB-1]) dalx2 = xb1[MAXWALLSB-1];
                     if (darx2 > xb2[MAXWALLSB-1]) darx2 = xb2[MAXWALLSB-1];
-                    switch(smostwalltype[i])
+                    switch(clip_type(i))
                     {
                         case 0:
                             if (dalx2 <= darx2)
@@ -931,7 +976,7 @@ void drawsprite(long snum)
             }
         }
 
-        if ((searchit >= 1) && (picking_x >= xb1[MAXWALLSB-1]) && (picking_x <= xb2[MAXWALLSB-1]))
+        if ((sprite_value(searchit) >= 1) && (picking_x >= xb1[MAXWALLSB-1]) && (picking_x <= xb2[MAXWALLSB-1]))
             if ((searchy >= uwall[picking_x]) && (searchy <= dwall[picking_x]))
             {
                 searchsector = sectnum; searchwall = spritenum;
@@ -1179,7 +1224,7 @@ void drawsprite(long snum)
 
             dalx2 = max(xb1[j],lx); darx2 = min(xb2[j],rx);
 
-            switch(smostwalltype[i])
+            switch(clip_type(i))
             {
                 case 0:
                     if (dalx2 <= darx2)
@@ -1201,7 +1246,7 @@ void drawsprite(long snum)
             }
         }
 
-        if ((searchit >= 1) && (picking_x >= lx) && (picking_x <= rx))
+        if ((sprite_value(searchit) >= 1) && (picking_x >= lx) && (picking_x <= rx))
             if ((searchy >= uwall[picking_x]) && (searchy <= dwall[picking_x]))
             {
                 searchsector = sectnum; searchwall = spritenum;
@@ -1230,7 +1275,11 @@ void drawsprite(long snum)
 
         dax = globalxpanning; day = globalypanning;
         globalxpanning = -dmulscale6(globalx1,day,globalx2,dax);
+#if SPRITE_PASS == 2
+        globalypanning = -dmulscale6(globaly2,dax,globaly1,day);
+#else
         globalypanning = -dmulscale6(globaly1,day,globaly2,dax);
+#endif
 
         globalx1 = (globalx1-globalx2)*halfxdimen;
         globaly1 = (globaly1-globaly2)*halfxdimen;

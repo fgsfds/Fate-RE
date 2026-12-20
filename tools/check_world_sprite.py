@@ -268,9 +268,15 @@ def cases():
     # Round the last texture column and clip an upper sprite at the right edge.
     yield dict(flags=16, x=480, y=-61, z=636, angle=1695, tile=(64, 16))
     yield dict(flags=32, y=300, z=-1024, repeat=(64, 60))
+    # Oblique walls put either end nearer the camera. Also restrict the
+    # lower clipping plane of a floor sprite without relying on a depth tie.
+    for angle in (256, 1792):
+        yield dict(flags=16+128, angle=angle, occlusion=(1, 22, 38, 131072, 128, 22))
+    yield dict(flags=32+128, angle=256, z=1024, bounds=(0, 25),
+               occlusion=(1, 22, 38, 131072, 128, 22))
 
 
-def clear_helpers(code, base, seen):
+def clear_helpers(code, base, seen, starts):
     # The renderer always clears a whole number of aligned 16-bit columns.
     # Probe the generic odd-size and unaligned paths independently.
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
@@ -278,7 +284,7 @@ def clear_helpers(code, base, seen):
     cpu.mem_write(base, bytes(code))
     cpu.hook_add(UC_HOOK_CODE, lambda uc, pc, size, _: seen.add(pc-base), None, base, base+len(code)-1)
     window = 0x200000
-    for start in (0x68e, 0x171d, 0x2887):
+    for start in starts:
         for skew, length in ((0, 3), (1, 8), (0, 9), (2, 6)):
             dst = 4 + skew
             cpu.mem_write(window, bytes([0x77]) * 24)
@@ -293,7 +299,13 @@ def clear_helpers(code, base, seen):
             assert cpu.mem_read(window, 24) == expected
 
 
-def exercise(code, base):
+def exercise(base, code, unit=None):
+    if unit is None:
+        size, instructions, starts = SIZE, 3051, (0x68e, 0x171d, 0x2887)
+    else:
+        import world_sprite_layout as layout
+        size = layout.PUBLICS[unit][1]
+        instructions, starts = layout.COVERAGE[unit]
     seen = set()
     fingerprint = sha256()
     for count, params in enumerate(cases(), 1):
@@ -308,30 +320,44 @@ def exercise(code, base):
         for array in arrays:
             fingerprint.update(array)
     # The original image provides the same baseline for both load addresses.
-    assert count == 130 and len(seen) == 3039, (count, len(seen))
-    clear_helpers(code, base, seen)
+    assert count == 133 and len(seen) == instructions - 12, (count, len(seen))
+    clear_helpers(code, base, seen, starts)
     decoded = list(Cs(CS_ARCH_X86, CS_MODE_32).disasm_lite(bytes(code), 0))
-    assert len(decoded) == 3051 and sum(n for _, n, _, _ in decoded) == len(code) == SIZE
+    assert len(decoded) == instructions and sum(n for _, n, _, _ in decoded) == len(code) == size
     assert seen == {pc for pc, _, _, _ in decoded}
-    assert fingerprint.hexdigest() == 'a010c462b251659a6b65789c091e60cb5395f2f0dcdbc35176a0219c70d3acb7', fingerprint.hexdigest()
-    print(f'PASS: sprite rendering at {base:#x}, {count} scenes, 3039 instructions plus 12 in helper tests')
+    assert fingerprint.hexdigest() == '6245fcc070feb741c7bc6266a5e1e1c2cd1f3c719c8ceb64f8524c4c9d3bcc23', fingerprint.hexdigest()
+    print(f'PASS: sprite rendering at {base:#x}, {count} scenes, {instructions-12} instructions plus 12 in helper tests')
+    return seen | {size}
+
+
+def call_counts():
+    targets = {FUNCTION_ADDRESSES[n + '_']: 2 if n in ('owallmost', 'maskwallscan',
+               'transmaskwallscan') else 1 for n in CALLS}
+    targets[EXIT] = 1
+    return targets
 
 
 def check_generated(module, blob):
     for base in (ENTRY, 0x330000):
         code, data, local, calls = module.bind(blob, base=base, loaded=True)
         assert (len(code), len(data), len(local), len(calls)) == (SIZE, 582, 0, 15)
-        targets = {FUNCTION_ADDRESSES[n + '_']: 2 if n in ('owallmost', 'maskwallscan',
-                   'transmaskwallscan') else 1 for n in CALLS}
-        targets[EXIT] = 1
-        assert Counter(calls.values()) == targets
+        assert Counter(calls.values()) == call_counts()
         assert calls[SIZE - 4] == EXIT and code[-5] == 0xe9
-        exercise(code, base)
+        exercise(base, code)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
+    parser.add_argument('build', type=Path, nargs='?')
     args = parser.parse_args()
-    memory = image(args.executable.read_bytes())
-    exercise(memory[ENTRY:ENTRY + SIZE], ENTRY)
+    executable = args.executable.read_bytes()
+    if args.build:
+        import world_sprite_layout as layout
+        from build_watcom100a import world_sprite
+        from renderer_placements import check_passes
+
+        check_passes(executable, args.build, world_sprite(), layout, exercise,
+                     references=layout.REFERENCES, calls=call_counts(), totals=layout.TOTALS, shared_exit=EXIT)
+    else:
+        exercise(ENTRY, image(executable)[ENTRY:ENTRY + SIZE])

@@ -1,6 +1,7 @@
 """Attribute exact-build C inventory bytes by checked Watcom marker pairs."""
 import argparse
 from collections import Counter, defaultdict
+from functools import lru_cache
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -86,7 +87,8 @@ def verified_switch_tables(inventory, filename, obj):
 
 
 # Splitting a marked helper requires guarded full objects and exact slices.
-PARTIAL_INLINE_CONTEXTS = frozenset({'pushmove_', 'nextpage_', 'hitscan_masks_', 'map_view_', 'dorotatesprite_', 'tagcode_'})
+PARTIAL_INLINE_CONTEXTS = frozenset({'pushmove_', 'nextpage_', 'hitscan_masks_', 'map_view_', 'dorotatesprite_', 'tagcode_',
+                                       'render_world_sprite_'})
 
 
 def checked_slice_boundaries(blob, symbol, image, raw_offset, pointers):
@@ -97,7 +99,7 @@ def checked_slice_boundaries(blob, symbol, image, raw_offset, pointers):
                               LEAF_CONTEXT_RECORDS, DATA_OFFSETS, FUNCTION_ADDRESSES,
                               bind_leaf_details, verify_leaf_relocations)
     layout = None
-    if public in ('nextpage_', 'hitscan_masks_', 'map_view_', 'dorotatesprite_', 'tagcode_'):
+    if public in ('nextpage_', 'hitscan_masks_', 'map_view_', 'dorotatesprite_', 'tagcode_', 'render_world_sprite_'):
         from verify_c_leaf import LEAF_CONTEXT_RECORD_SHA256, LEAF_SWITCH_PREFIXES
         guards = (LEAF_CONTEXT_SHA256, LEAF_CONTEXT_RECORD_SHA256)
         if public == 'nextpage_':
@@ -105,6 +107,8 @@ def checked_slice_boundaries(blob, symbol, image, raw_offset, pointers):
             guards += (LEAF_SWITCH_PREFIXES,)
         elif public == 'dorotatesprite_':
             import rotation_layout as layout
+        elif public == 'render_world_sprite_':
+            import world_sprite_layout as layout
         elif public == 'tagcode_':
             import board_update_layout as layout
         elif public == 'map_view_':
@@ -115,7 +119,6 @@ def checked_slice_boundaries(blob, symbol, image, raw_offset, pointers):
         guards = (LEAF_CONTEXT_SHA256, LEAF_CONTEXT_FIXUPS, LEAF_CONTEXT_RECORDS)
     if not all(public in guard for guard in guards):
         raise ValueError('Complete context guards required for partial inline attribution')
-    from capstone import Cs,CS_ARCH_X86,CS_MODE_32
     address = layout.ENTRY if layout else FUNCTION_ADDRESSES[public]
     codes = {}
     code,refs=bind_leaf_details(blob,public,DATA_OFFSETS,address=address,
@@ -139,10 +142,17 @@ def checked_slice_boundaries(blob, symbol, image, raw_offset, pointers):
         if base < 0 or image[base:base+len(code)] != code:
             raise ValueError('Entire compiler context differs from image')
         verify_leaf_relocations(code, refs, pointers, address, code_bindings=codes)
-    instructions=list(Cs(CS_ARCH_X86,CS_MODE_32).disasm(code,0))
-    if sum(i.size for i in instructions)!=len(code):
+    return instruction_boundaries(code)
+
+
+@lru_cache(maxsize=4)
+def instruction_boundaries(code):
+    # Hundreds of individually verified slices can share a full public.
+    from capstone import Cs, CS_ARCH_X86, CS_MODE_32
+    instructions = list(Cs(CS_ARCH_X86, CS_MODE_32).disasm_lite(code, 0))
+    if sum(size for _, size, _, _ in instructions) != len(code):
         raise ValueError('Compiler context has an incomplete instruction stream')
-    return {i.address for i in instructions}|{len(code)}
+    return frozenset(pc for pc, _, _, _ in instructions) | {len(code)}
 
 
 def placed_measurement(symbol, length, measurement, invocation_ranges=None, *, instruction_boundaries=None):

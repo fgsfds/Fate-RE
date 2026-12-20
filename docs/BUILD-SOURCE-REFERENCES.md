@@ -68,8 +68,8 @@ Check binding classes and targets before claiming an exact match.
 
 The table is a snapshot. Remaining bytes use the 10.0a build at `c522962f` and count
 inline assembly. It accounts for 36 bytes in `drawmapview_`. The larger
-`drawsprite_` already has 9,456 bytes of C and its remaining assembly is
-spread across 387 ranges. Remeasure when owners change.
+`drawsprite_` then had 9,456 bytes of C with assembly spread across 387
+ranges. For current ownership see [world sprite projection](C-RESTORATION-PROGRESS.md#world-sprite-projection).
 
 The complete [textured map](../src/engine/drawmapview.c) follows
 Vanilla Duke `ENGINE.C` starting at line 7159, with the same packed types
@@ -106,6 +106,15 @@ extra relative fixup for the shared exit. Of the 596 common operands,
 horizontal pick coordinate, and 24 change both visibility and depth
 array names. The per-column depth symbols follow the names used by
 the existing scan code. All targets agree after binding.
+
+The default compiler uses three passes of that source. Widening the
+automap comparison changes the camera-facing path. The other two passes
+also widen the sector flags, repeat tests and picking comparison, keep
+the raster stores visible and reverse the depth operands of min and max.
+One reloads the screen half-width and exchanges the two terms of the
+vertical texture dot product. The other widens the occlusion type before
+dispatch. These are compiler experiments for the bundled toolchain.
+The unspecialized source reproduces the historical object directly.
 
 The [sprite queue and renderer](../src/engine/rotated_sprite.c) follow
 `rotatesprite` and `dorotatesprite` at lines 8908 and 8986 of the same

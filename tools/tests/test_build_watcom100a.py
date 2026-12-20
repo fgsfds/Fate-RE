@@ -144,6 +144,30 @@ class HistoricalModules(unittest.TestCase):
         watch = next(f.objects for f in fixtures() if f.script == module.fixture)
         self.assertEqual(watch, {Path(n).stem for n in module.replaces if n.endswith('.obj')})
 
+    def test_world_sprite_gaps_are_disjoint_and_leave_only_control_transfers(self):
+        import world_sprite_layout as layout
+        from verify_assembly_suite import DRAWSPRITE_PARTS
+        from verify_c_leaf import LEAVES, LEAF_CODE_SLICES
+        module = alt.world_sprite()
+        self.assertEqual(set(layout.PUBLICS), set(layout.COVERAGE))
+        self.assertEqual(set(layout.PUBLICS), set(layout.REFERENCES))
+        self.assertTrue({unit + '.obj' for unit in layout.PUBLICS} <= set(module.replaces))
+        runs = layout.placements()
+        self.assertEqual((len(runs), sum(row[-1] for row in runs)), (352, 1510))
+        occupied = set()
+        for symbol, unit, start, offset, n in runs:
+            public, size, _ = layout.PUBLICS[unit]
+            self.assertEqual(LEAF_CODE_SLICES[symbol], (public, offset, offset + n, size))
+            self.assertEqual(LEAVES[symbol], (module.raw + start, n))
+            self.assertEqual(module.prior[module.raw + start], unit + '.obj')
+            occupied.update(range(start, start + n))
+        self.assertEqual(len(occupied), 1510)
+        self.assertEqual((len(DRAWSPRITE_PARTS), sum(n for _, _, n in DRAWSPRITE_PARTS)), (38, 209))
+        for _, addr, n in DRAWSPRITE_PARTS:
+            self.assertEqual(module.prior[addr + 0x25600], 'drawsprite.bin')
+            self.assertIn(n, (2, 5, 6))
+            self.assertTrue(occupied.isdisjoint(range(addr-layout.ENTRY, addr-layout.ENTRY+n)))
+
     def test_gameplay_views_have_two_adjacent_dense_tables(self):
         from restoration_registry import fixtures
         module = alt.gameplay_frame()

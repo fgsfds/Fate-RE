@@ -645,16 +645,16 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 355,047 | 85.628% |
+| Compiler-generated instructions | 355,798 | 85.809% |
 | Compiler tables and alignment | 2,661 | 0.642% |
-| Inline assembly in C objects | 20,921 | 5.046% |
-| Standalone assembly, tables and alignment | 35,458 | 8.552% |
+| Inline assembly in C objects | 21,680 | 5.229% |
+| Standalone assembly, tables and alignment | 33,948 | 8.187% |
 | Unattributed code | 552 | 0.133% |
-| **Known assembly including inline assembly** | 56,379 | 13.597% |
+| **Known assembly including inline assembly** | 55,628 | 13.416% |
 
 Unresolved marker measurements may include assembly. The known assembly total
 excludes those bytes. If all unattributed bytes are assembly, the upper bound is
-13.730% of CODE.
+13.549% of CODE.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.
 
 Historical libraries supply the following subset of standalone
@@ -910,13 +910,16 @@ the final two bytes. No standalone assembly remains in the function.
 
 ### World sprite projection
 
-The optional compiler builds [one 11,175-byte function](../src/engine/world_sprite.c)
-at raw offset `0x72cca`. It generates 9,858 bytes from C and 1,317 inline
-bytes in 105 helper expansions. The earlier build used 9,456 bytes of
-C instructions and 1,719 bytes of standalone assembly. Of the new
-object's inline bytes, 558 occupy positions previously generated from
-C. The net gain is 402 C bytes. The default build retains all 40
-earlier C objects, including the compiler-generated frame release.
+The [11,175-byte renderer](../src/engine/world_sprite.c) starts at raw
+offset `0x72cca`. The default build preserves 9,456 C bytes in 40 objects.
+Three full-function builds supply [751 more C bytes and 759 inline bytes](../tools/data/watcom-world-sprite-transfer.json)
+in 352 gaps. The 38 branches still in NASM occupy 209 bytes. This leaves
+10,207 C bytes and 968 assembly bytes in the function, including inline.
+
+The optional compiler generates 9,858 C bytes and 1,317 inline bytes in
+105 helper expansions from one complete object. In the bundled build,
+558 of those inline bytes come from the earlier C objects. Both builds
+share the same machine code and the same six-register exit.
 
 ### Earlier component snapshot
 

@@ -8,16 +8,20 @@ from verify_c_leaf import (DATA_OFFSETS, FUNCTION_ADDRESSES, bind_leaf_details,
                            read_le_fixups, verify_leaf_relocations)
 
 
-def compare_loaded(original, address, source, pc, offset, calls):
-    """Match every loaded byte except relocated call fields, then prove both targets."""
+def compare_loaded(original, address, source, pc, offset, calls, *, shared_exit=None):
+    """Prove both targets of each relocated call or declared terminal jump."""
     end = offset + len(original)
     cursor = 0
     for field, target in sorted(calls.items()):
-        if not offset <= field < end:
+        if field + 4 <= offset or field >= end:
             continue
         pos = field - offset
         assert cursor < pos and field + 4 <= end
-        assert source[field - 1] == 0xe8
+        if source[field - 1] == 0xe9:
+            assert shared_exit is not None and target == shared_exit
+            assert field + 4 == end == len(source)
+        else:
+            assert source[field - 1] == 0xe8
         assert source[offset + cursor:field] == original[cursor:pos]
         assert pc + field + 4 + unpack_from('<i', source, field)[0] == target
         assert address + pos + 4 + unpack_from('<i', original, pos)[0] == target
@@ -25,7 +29,8 @@ def compare_loaded(original, address, source, pc, offset, calls):
     assert source[offset + cursor:end] == original[cursor:]
 
 
-def check_passes(executable, build, module, layout, exercise, *, references, calls, totals, switch_check=None):
+def check_passes(executable, build, module, layout, exercise, *, references, calls, totals,
+                 switch_check=None, shared_exit=None):
     from check_start_hook import image
     entry = layout.ENTRY
     prefix = module.prefix
@@ -47,6 +52,8 @@ def check_passes(executable, build, module, layout, exercise, *, references, cal
             code, data, local, targets = context.bind(blob, base=base, loaded=True)
             assert len(data) == references[unit]
             assert Counter(targets.values()) == calls
+            if shared_exit is not None:
+                assert not prefix and code[-5] == 0xe9 and targets[len(code)-4] == shared_exit
             if prefix:
                 edges = exercise(base, code, unit)
                 switch_check(base, code, local, edges)
@@ -54,7 +61,7 @@ def check_passes(executable, build, module, layout, exercise, *, references, cal
                 targets = {i - prefix: target for i, target in targets.items()}
             else:
                 assert not local
-                edges = exercise(base, code)
+                edges = exercise(base, code, unit) if shared_exit is not None else exercise(base, code)
             trials.append((base + prefix, code[prefix:], edges, targets))
         for symbol, owner, lo, offset, n in layout.placements():
             if unit != owner:
@@ -65,7 +72,10 @@ def check_passes(executable, build, module, layout, exercise, *, references, cal
             assert {lo, lo + n} <= cuts and part == target[lo:lo + n], symbol
             for pc, code, edges, targets in trials:
                 assert {offset, offset + n} <= edges, symbol
-                compare_loaded(loaded[lo:lo + n], address, code, pc, offset, targets)
+                if shared_exit is not None and offset + n == len(code):
+                    assert lo + n == len(loaded)
+                compare_loaded(loaded[lo:lo + n], address, code, pc, offset, targets,
+                               shared_exit=shared_exit)
             verify_leaf_relocations(part, refs, pointers, address)
             assert occupied.isdisjoint(range(lo, lo + n))
             occupied.update(range(lo, lo + n))

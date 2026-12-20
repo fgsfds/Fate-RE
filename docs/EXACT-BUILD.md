@@ -164,14 +164,23 @@ has 582 DATA references and 15 relative transfers. The last transfer
 jumps to a shared six-register return. Six indexed accesses use negative
 DATA addends. Both the operands and relocation targets use 32-bit sums.
 
-The [fixture](../tools/check_world_sprite.py) compares 130 original and
-recompiled scenes, with a second placement of the compiler output.
+The [fixture](../tools/check_world_sprite.py) compares 133 scenes
+against the original, with a second placement of the 10.0a output.
 It checks 3,039 instructions through ordinary entry, including clipping,
 occlusion and picking. It compares a fingerprint of callback arguments,
 column buffers, selected objects and texture coordinates. The three
 inline clears always receive aligned 16-bit columns. Separate tests
 with odd sizes and unaligned buffers exercise the other 12 instructions
 and check the bytes on both sides of each write.
+
+The bundled build runs the same tests on the three complete 10.5
+passes at `0x330000` and `0x340000`. The [layout](../tools/world_sprite_layout.py)
+checks 352 placements against the image and both relocated copies.
+Every selected internal jump keeps its original displacement. The last
+jump has an OMF relative fixup that must resolve to the same shared
+return in each image. Each pass allocates and releases 200 stack bytes.
+The remaining [38 NASM branches](../src/engine/drawsprite.asm) have no
+LE fields. The sector access now comes from C with its DATA fixup.
 
 The [board update](../src/fate/tagcode.c) compiles to identical CODE and
 274 fixups under both versions. Both builds use the bundled compiler for
