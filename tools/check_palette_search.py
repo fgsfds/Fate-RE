@@ -102,7 +102,9 @@ def main():
     weighted[0], weighted[1] = (30, 35, 30), (37, 30, 30)
     cases = [(grid, q, f, None) for f in (False, True)
              for q in ((0, 0, 0), (63, 63, 63), (7, 8, 15), (36, 36, 36))]
-    cases += [(linked, (36, 36, 36), False, 1),
+    cases += [(grid, (7, 7, 7), False, 9),
+              (grid, (8, 8, 8), True, 73),
+              (linked, (36, 36, 36), False, 1),
               (weighted, (30, 30, 30), False, 1),
               ([(20, 20, 20)] * 256, (20, 20, 20), False, 0),
               ([(20, 20, 20)] * 256, (20, 20, 20), True, 255)]

@@ -1,8 +1,7 @@
-"""Check makepalookup's plain remap, allocation staging, and shared return ABI.
+"""Check allocation, remapping, RGB interpolation and the shared RET 8.
 
-The expected table is computed by direct shade/column indexing. Allocation hooks
-only replace the two allocator callees; original frame cleanup and RET 8 execute.
-Tint interpolation is outside this fixture's scope.
+Trace RGB calls against an independent fixed-point oracle. The separate palette
+search fixture exercises the real nearest-color routine, including ties.
 """
 import argparse
 from pathlib import Path
@@ -62,6 +61,8 @@ def exercise(memory, body, *, shades, remap, slot=17, loaded=1, build=1,
     cpu.mem_write(address('numpalookups'), pack('<h', shades))
     cpu.mem_write(address('palette_loaded'), bytes((loaded,)))
     cpu.mem_write(address('palette_lock'), b'\x77')
+    palette = bytes((i * 19 + (i // 3) * 8 + 5) % 64 for i in range(768))
+    cpu.mem_write(address('palette'), palette)
     r, g, b = tint
     stack_tail = pack('<II', b & 0xffffffff, build & 0xffffffff) + b'\x5a' * 16
     cpu.mem_write(STACK - 128, b'\xc7' * 128)
@@ -101,6 +102,23 @@ def exercise(memory, body, *, shades, remap, slot=17, loaded=1, build=1,
             engine.reg_write(reg, value)
         return_from_mock(engine)
 
+    queries = []
+
+    def palette_index(rgb):
+        red, green, blue = rgb
+        return (red * 17 + green * 5 + blue * 3) & 255
+
+    def nearest(engine, _address, _size, _data):
+        query = tuple(engine.reg_read(reg) for reg in
+                      (UC_X86_REG_EAX, UC_X86_REG_EDX, UC_X86_REG_EBX))
+        queries.append(query)
+        engine.reg_write(UC_X86_REG_EAX, palette_index(query))
+        engine.reg_write(UC_X86_REG_EBX, 0xabcdef01)
+        engine.reg_write(UC_X86_REG_EDX, 0x98765432)
+        return_from_mock(engine)
+
+    lookup = FUNCTION_ADDRESSES['getclosestcol_']
+    cpu.hook_add(UC_HOOK_CODE, nearest, begin=lookup, end=lookup)
     cpu.hook_add(UC_HOOK_CODE, malloc, begin=MALLOC, end=MALLOC)
     cpu.hook_add(UC_HOOK_CODE, cache, begin=CACHE, end=CACHE)
     cpu.emu_start(ENTRY, STOP, count=1_500_000)
@@ -123,13 +141,27 @@ def exercise(memory, body, *, shades, remap, slot=17, loaded=1, build=1,
     assert cpu.mem_read(address('numpalookups'), 2) == pack('<h', shades)
     assert cpu.mem_read(address('palette_loaded'), 1) == bytes((loaded,))
 
-    generated = bool(loaded and (build & 255) and all((v & 255) == 0 for v in tint) and shades > 0)
-    if generated:
+    rgb = tuple(v & 255 for v in tint)
+    generated = loaded and (build & 255) and max(rgb) <= 63 and shades > 0
+    expected_queries = []
+    if generated and any(rgb):
+        assert shades <= storage_shades
+        for shade in range(shades):
+            scale = shade * 65536 // shades
+            for index in remap:
+                color = palette[3 * index:3 * index + 3]
+                # Signed products round down even for darkening channels.
+                expected_queries.append(tuple((x * (65536 - scale) + y * scale) // 65536
+                                              for x, y in zip(color, rgb)))
+        expected = bytes(map(palette_index, expected_queries))
+    elif generated:
         assert 1 <= shades <= storage_shades
         expected = bytes(source[shade * 256 + remap[column]]
                          for shade in range(shades) for column in range(256))
     else:
         expected = initial_output
+    assert queries == expected_queries, 'tint RGB sequence'
+    assert cpu.mem_read(address('palette'), 768) == palette
     assert cpu.mem_read(OUTPUT, length) == expected, 'independent remap oracle'
     for pointer, contents in ((SOURCE, source), (REMAP, remap)):
         assert cpu.mem_read(pointer, len(contents)) == contents, 'input mutated'
@@ -147,9 +179,16 @@ def cases():
     for shades in (1, 2, 32, 256):
         for name, remap in (('identity', identity), ('reverse', reverse), ('pattern', pattern)):
             result.append((f'{shades}-{name}', dict(shades=shades, remap=remap)))
+    for mode, tint, count in (('preallocated', (63, 0, 17), 7),
+                              ('cache', (1, 63, 2), 3),
+                              ('malloc', (0x103, 0x200, 0x33f), 2)):
+        result.append((f'tinted-{mode}', dict(shades=count, remap=pattern,
+                                              tint=tint, allocation=mode)))
     for slot in (1, 255):
         result.append((f'slot-{slot}', dict(shades=2, remap=pattern, slot=slot)))
     controls = (
+        ('tint-disabled', dict(tint=(63, 20, 5), build=0)),
+        ('tint-negative-shades', dict(tint=(63, 1, 20), shades=-1)),
         ('not-loaded', dict(loaded=0)),
         ('not-loaded-unallocated', dict(loaded=0, allocation='cache')),
         ('not-built', dict(build=0)),
@@ -197,9 +236,9 @@ def main():
             candidate = exercise(memory, restored, **arguments)
             assert original == candidate
         except Exception as error:
-            raise AssertionError(f'plain palookup case {name}: {error}') from error
+            raise AssertionError(f'palookup case {name}: {error}') from error
     print(f'PASS: {SIZE} exact bytes, {len(refs)} LE relocations, '
-          f'{len(scenarios)} original and {len(scenarios)} restored plain palookups')
+          f'{len(scenarios)} original and {len(scenarios)} restored palookups')
 
 
 if __name__ == '__main__':

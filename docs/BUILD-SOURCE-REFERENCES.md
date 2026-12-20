@@ -169,6 +169,53 @@ The [fixture](../tools/check_wall_columns.py) checks the port writes,
 clip bounds, texture column selection, lighting, timer and lane order for
 both packed and planar displays.
 
+### Neighbor heights, palettes and view dimensions
+
+The [neighbor query](../src/engine/neighbor_height.c) uses `ENGINE.C`
+lines 6656–6718. Explicit promotion of the short comparison operands gives
+the same signed tests with both compilers. Ties keep the first eligible
+wall. [Palette construction](../src/engine/makepalookup.c) uses lines
+9463–9505 through the tint loop. Its local frame is released before the
+shared register restore and `RET 8`. The [color search](../src/engine/getclosestcol.c)
+uses lines 9557–9602. Copying the winning index to the loop variable
+before testing it lets Watcom emit the conditional jump straight to the
+shared return. The 27 offsets in `colscan` begin four bytes after the
+prefix used in the search fixture.
+
+The [viewport and aspect pair](../src/engine/setview.c) uses the early
+paths in lines 8772–8867. Fate checks the old width before calling the
+angle-table builder. The one-argument aspect routine tests the previous
+reciprocal before regenerating the three-screen-height tables. The
+division helpers use the pre-March 1996 shifts.
+
+The 96 retained references match by position, class, frame and
+displacement. The view pair uses 18 one-to-one name changes. Splitting
+the engine also exposes local symbols at 23 sites, including 16 in the
+nearest-color scan, six in the view pair and one in palette construction.
+Four sites change both name and visibility. These remain strict OMF
+differences. The only byte differences before linking are the six
+operands for shared returns outside these compilation units. The loaded
+bytes and LE sites are checked separately.
+
+To reproduce the comparison, use the plugin with the historical object
+as the expected input. For the combined viewport object, select both
+publics in order.
+
+```sh
+python REKIT diff ENGINE.OBJ setview.obj --segment CODE --arch x86 --public setview_ --public setaspect_
+```
+
+The strict diff exits with status 1. The shared jump candidates identify
+CODE+0x73b5 for both exits, which resolves to 0x4abbf in the image.
+
+| Public | CODE offset | Bytes | Original fixups | Unbound SHA-256 |
+| --- | ---: | ---: | ---: | --- |
+| `nextsectorneighborz_` | 0xd459 | 208 | 5 | `15685f9eb853b60e94d0ecbe847677d30d81b554ae8a7e75c87ce7326bf06ac5` |
+| `makepalookup_` | 0x15baa | 462 | 17 | `0e2ae54052e694537cb2eaec0c13141fa95cf1982c62324aab8b3fc1a17d390d` |
+| `getclosestcol_` | 0x15f62 | 478 | 19 | `5c831cbf331f65d963bfd18abf67680ce2d2c4e7c68579200f5fd386fdb282be` |
+| `setview_` | 0x13700 | 384 | 38 | `0393fac802cc659aa83a2969a62f8c40fcfe1dc1351ff8ae6f42a4b1cd3b836f` |
+| `setaspect_` | 0x13880 | 247 | 17 | `a5514c85202208a1d1989ac3b07823ec67f304fb85b710472c81740f4b09496d` |
+
 ### Horizontal spans and translucent walls
 
 The [horizontal span](../src/engine/hline.c) follows the early linear
@@ -183,7 +230,8 @@ through 0x50347 after discarding the saved columns.
 
 Both versions match the historical object outside the new relative
 operands for the shared exits. All original fixup sites, symbols, frames
-and displacements agree. The historical CODE spans are comparison data
+and displacements agree. Three references in the horizontal span change
+from local to global. The historical CODE spans are comparison data
 only.
 
 | Public | CODE offset | Bytes | Original fixups | Unbound SHA-256 |
@@ -204,7 +252,8 @@ The historical `ENGINE.OBJ` range at CODE+0xf8c is 1,088 bytes with
 SHA-256 `0ebd6d5f2302ed959d135416e69dff6cc04e5dd84011d7175e721423cde97bd1`.
 The plugin located it with `omf-candidates --public drawrooms_`.
 Of the 119 original references, 118 agree directly by site, type and
-symbol. The operand at +0x2ab names the message separately in this unit.
+symbol, including 25 sites where local bindings became global. At +0x2ab,
+the reference to CONST+237 becomes the external `_engine_signature_failure`.
 Two branches that were internal now refer to the shared exit at 0x4918a.
 The verifier checks both before accepting the linked bytes and 112 LE
 pointers.
@@ -220,7 +269,8 @@ divisor skips the corresponding endpoint write.
 
 The comparison copy of `ENGINE.OBJ` has 919 bytes at CODE+0x3d14 with
 SHA-256 `9641774a3149312531c978807c202fa813fc60c56ecd4c3c9083196e91119df2`.
-All 51 data fixups agree by site and symbol. Only the relative operands
+All 51 data fixups agree by site and symbol, including 46 sites whose
+bindings changed from local to global. Only the relative operands
 at +0x356 and +0x393 differ before linking. Both jumps target the
 40-byte frame cleanup at 0x4551f. The standalone function names this
 target as a non-returning external and promotes the masked flag through
