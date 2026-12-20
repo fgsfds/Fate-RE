@@ -263,7 +263,8 @@ def routine_context(selector):
         omitted_routines=max(0, len(entries)-12), source_hints=source_hints,
         omitted_assembly=max(0, len(assembly)-2), assembly_source=assembly_scope,
         optional_watcom100a=[dict(symbol=m.symbol, source='src/'+m.unit.source+'.c', object=m.name,
-                                  instruction_bytes=m.instructions, table_bytes=m.prefix, fixture=m.fixture)
+                                  instruction_bytes=m.instructions, table_bytes=m.prefix, fixture=m.fixture,
+                                  functions=[s for _, _, s in m.regions])
                              for m in historical_choices(selector, names)],
         fixtures=[fixture.script for fixture in fixtures(names)],
         behavior_fixtures=[BEHAVIOR_FIXTURES[name] for name in sorted(names)

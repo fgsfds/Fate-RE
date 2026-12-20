@@ -9,7 +9,7 @@ from validation_workflow import validation_inputs
 def historical_choices(selector, names):
     from build_watcom100a import MODULES
     owners = {name + '.obj' for name in names}
-    return [m for m in MODULES if selector.rstrip('_') == m.symbol.rstrip('_')
+    return [m for m in MODULES if any(selector.rstrip('_') == s.rstrip('_') for _, _, s in m.regions)
             or selector in (m.unit.name, m.name) or owners.intersection(m.replaces)]
 
 

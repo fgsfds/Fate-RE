@@ -106,6 +106,54 @@ class HistoricalModules(unittest.TestCase):
         watch = next(f.objects for f in fixtures() if f.script == module.fixture)
         self.assertEqual(watch, {Path(n).stem for n in module.replaces if n.endswith('.obj')})
 
+    def test_adjacent_rotation_functions_have_separate_entries_and_one_extent(self):
+        from restoration_registry import fixtures
+        module = alt.rotated_sprite()
+        self.assertEqual((module.raw, module.end), (0x7c781, 0x7e735))
+        self.assertEqual(module.regions, ((0, 555, 'rotatesprite_'), (555, 8116, 'dorotatesprite_')))
+        self.assertEqual(len(module.data), len(set(module.data)))
+        self.assertIn('wat100a/rotmark.obj', alt.artifacts())
+        self.assertIn('draw_rotated_sprite.bin', module.replaces)
+        watch = next(f.objects for f in fixtures() if f.script == module.fixture)
+        self.assertEqual(watch, {Path(n).stem for n in module.replaces if n.endswith('.obj')})
+        with patch('bind_melee_group.bind_switch_groups', return_value=(bytes(8116), {}, {}, {})) as bind:
+            module.bind(b'object', base=0x330000, loaded=True)
+            self.assertEqual(bind.call_args.kwargs['tables'],
+                             [(0, 0, 555, 'rotatesprite_'), (555, 0, 8116, 'dorotatesprite_')])
+            for offset in (0, 554, 8116, 8200):
+                with self.assertRaises(ValueError):
+                    replace(module, following=((offset, 'dorotatesprite_'),)).bind(b'object')
+            with self.assertRaisesRegex(ValueError, 'Duplicate public'):
+                replace(module, following=((555, module.symbol),)).bind(b'object')
+            bind.assert_called_once()
+
+    def test_single_pass_can_use_a_private_symbol_at_an_explicit_address(self):
+        module = replace(alt.page_presentation(), symbol='nextpage_guard_')
+        size = module.prefix + module.instructions
+        with patch('bind_melee_group.bind_switch_groups', return_value=(bytes(size), {}, {}, {})) as bind:
+            module.bind(b'object', base=0x330000)
+            self.assertEqual(bind.call_args.kwargs['tables'], [(0, 24, size, 'nextpage_guard_')])
+            self.assertEqual(bind.call_args.kwargs['base'], 0x330000)
+
+    def test_rotation_marker_offsets_are_relative_to_their_own_public(self):
+        module = alt.rotated_sprite()
+        with TemporaryDirectory() as tmp:
+            stage = Path(tmp)
+            (stage / module.name).write_bytes(b'ordinary')
+            (stage / (module.marker_name + '.obj')).write_bytes(b'marked')
+            wrapper = (555, 0, [], [], 0)
+            renderer = (7561, 2, [(1, 3)], [], 1)
+            with patch('compare_watcom_markers.compare', side_effect=[wrapper, renderer]) as compare:
+                row = alt.measure_inline(module, stage)
+                self.assertEqual([a.args[2] for a in compare.call_args_list], ['rotatesprite_', 'dorotatesprite_'])
+                self.assertEqual(row['inline_offsets'], [[556, 558]])
+                self.assertEqual((row['inline_bytes'], row['inline_invocations']), (2, 1))
+            for bad in ((7560, 1, [(4, 5)], [], 1), (7561, 2, [(7560, 7562)], [], 1),
+                        (7561, 4, [(4, 6), (5, 7)], [], 2), (7561, 2, [(-1, 1)], [], 1)):
+                with patch('compare_watcom_markers.compare', side_effect=[wrapper, bad]):
+                    with self.assertRaises(ValueError):
+                        alt.measure_inline(module, stage)
+
     def test_historical_inline_measurement_is_required_and_partitioned(self):
         page = alt.page_presentation()
         start = page.raw

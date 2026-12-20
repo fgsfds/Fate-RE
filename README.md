@@ -25,10 +25,11 @@ GRAPH.LIB also supplies 9,406 bytes of font data outside CODE.
 <!-- code-attribution:end -->
 
 The [optional Watcom 10.0a build](docs/EXACT-BUILD.md#optional-watcom-100a-modules)
-also matches the demo. It compiles thirteen complete functions, including
-[frame presentation](src/engine/nextpage.c), [ray tracing](src/engine/hitscan.c)
-and the [textured map](src/engine/drawmapview.c).
-The historical build has 13.696% known assembly, including 5.196% inline.
+also matches the demo. It compiles fifteen complete functions in fourteen
+units, including [frame presentation](src/engine/nextpage.c),
+[ray tracing](src/engine/hitscan.c), the [textured map](src/engine/drawmapview.c)
+and [sprite rotation](src/engine/rotated_sprite.c).
+The historical build has 13.393% known assembly, including 5.203% inline.
 The percentages above describe the bundled build.
 
 The `assembly` branch preserves the earlier assembly reconstruction.

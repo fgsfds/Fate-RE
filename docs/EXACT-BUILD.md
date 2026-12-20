@@ -118,6 +118,20 @@ at two addresses. For the overlay they exercise the five passes individually
 and check the 75 selected ranges against the rebuilt executable. The earlier
 C objects already supply all 108 data references and all nine calls.
 
+The [sprite queue and renderer](../src/engine/rotated_sprite.c) share one
+8,116-byte object. The renderer starts at offset 555 and jumps back to
+the final six bytes of the wrapper to return. Each public symbol has a
+separate marker comparison. The inventory translates both sets of ranges
+to offsets in the same object. The build verifies 293 DATA references,
+66 external calls and the call between the two functions.
+
+The [rotation fixture](../tools/check_rotation.py) runs 15 queue cases
+and 118 drawing cases, covering all 1,997 instructions at both addresses.
+It checks projection before clipping, then supplies controlled polygons
+and checks the row and column spans, texture positions, palette selection,
+page switches and VGA port writes. Bounded callbacks stand in for the
+external clipping and raster routines.
+
 Both builds use the same LE packer and must match byte for byte. The second executable,
 objects and `report.json` live in `work/restoration-build/wat100a/`.
 Add `--reference <original.exe>` to compare directly to the pinned original.

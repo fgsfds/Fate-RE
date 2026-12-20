@@ -33,6 +33,18 @@ class Module:
     calls: tuple = ()
     marker_name: str = ''
     inline_ranges: tuple = ()
+    following: tuple = ()
+
+    @property
+    def regions(self):
+        """Instruction offsets and names of adjacent functions in a single compiler unit."""
+        entries = ((0, self.symbol),) + self.following
+        if len({name for _, name in entries}) != len(entries):
+            raise ValueError(f'Duplicate public in {self.name}')
+        ends = [start for start, _ in self.following] + [self.instructions]
+        if any(start >= end for (start, _), end in zip(entries, ends)):
+            raise ValueError(f'Invalid public boundary in {self.name}')
+        return tuple((start, end, name) for (start, name), end in zip(entries, ends))
 
     @property
     def marker(self):
@@ -72,11 +84,20 @@ class Module:
         return self.unit.name + '.obj'
 
     def bind(self, blob, *, base=None, loaded=False):
-        from bind_melee_group import bind_switch_group
+        from bind_melee_group import bind_switch_groups
         from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES
-        result = bind_switch_group(
-            blob, base=self.raw - 0x25600 if base is None else base, loaded=loaded, symbol=self.symbol,
-            prefix_size=self.prefix, data_targets={n: DATA_OFFSETS[n] for n in self.data},
+        tables = []
+        for start, end, name in self.regions:
+            # A single trial symbol may exist only in the object being tested.
+            # Additional entries must retain their original spacing.
+            if start and FUNCTION_ADDRESSES.get(name) != FUNCTION_ADDRESSES[self.symbol] + start:
+                raise ValueError(f'Unexpected entry point for {name}')
+            # Only the first public can have a switch prefix in this registry.
+            tables.append((start + self.prefix if start else 0, 0 if start else self.prefix,
+                           end + self.prefix, name))
+        result = bind_switch_groups(
+            blob, base=self.raw - 0x25600 if base is None else base, loaded=loaded,
+            tables=tables, data_targets={n: DATA_OFFSETS[n] for n in self.data},
             call_targets={n: FUNCTION_ADDRESSES[n] for n in self.calls})
         if len(result[0]) != self.instructions + self.prefix:
             raise ValueError(f'Wrong complete CODE size for {self.name}')
@@ -172,6 +193,28 @@ def draw_map_overlays():
                   'check_map_overlays', ('drawline256_', 'rotatesprite_'), marker_name='ovmark')
 
 
+def rotated_sprite():
+    data = (
+        '_picanm', '_tilesizx', '_tilesizy', '_numpages', '_permhead', '_permfifo',
+        '_beforedrawrooms', '_permtail', '_permanentupdate', '_sintable', '_xdimenscale',
+        '_xdimen', '_yxaspect', '_xdim', '_xyaspect', '_ry1', '_rx1', '_uplc', '_dplc',
+        '_waloff', '_walock', '_gotpic', '_pow2char', '_numpalookups', '_palookup',
+        '_video_backend', '_origbuffermode', '_buffermode', '_page', '_chainstat',
+        '_palookupoffse', '_vince', '_startumost', '_startdmost', '_bufplce', '_vplce',
+        '_frameplace', '_ylookup', '_lastx', '_chainplace', '_transarea',
+    )
+    calls = (
+        'animateoffs_', 'clippoly4_', 'loadtile_', 'setactivepage_', 'setupvlineasm_',
+        'setupmvlineasm_', 'prevlineasm1_', 'vlineasm4_', 'mvlineasm1_', 'mvlineasm4_',
+        'faketimerhandler_', 'setupqrhlineasm4_', 'setuprhlineasm4_', 'setuprmhlineasm4_',
+        'qrhlineasm4_', 'rhlineasm4_', 'rmhlineasm4_', 'setupspritevline_', 'msetupspritevline_',
+        'tsetupspritevline_', 'settransreverse_', 'settransnormal_', 'spritevline_',
+        'mspritevline_', 'tspritevline_',
+    )
+    return Module(Unit('engine/rotated_sprite', 'rot100'), 'rotatesprite_', 8116, 0, data,
+                  'check_rotation', calls, marker_name='rotmark', following=((555, 'dorotatesprite_'),))
+
+
 MODULES = (
     Module(Unit('fate/sector_panning', 'pan100'), 'update_sector_panning_', 262, 48,
            ('_sector', '_pan_sectors', '_pan_sector_count', '_actor_clock'), 'check_sector_panning'),
@@ -182,6 +225,7 @@ MODULES = (
     hitscan(),
     drawmapview(),
     draw_map_overlays(),
+    rotated_sprite(),
 )
 
 
@@ -209,8 +253,20 @@ def measure_inline(module, stage):
     ordinary = (stage / module.name).read_bytes()
     path = stage / (module.marker_name + '.obj')
     tables = ((1, 0, module.prefix),) if module.prefix else ()
-    size, count, spans, _, calls = compare(ordinary, path.read_bytes(), module.symbol, tables)
-    if size != module.instructions or not count or count != sum(b - a for a, b in spans):
+    marked = path.read_bytes()
+    spans = []
+    count = calls = 0
+    for start, end, name in module.regions:
+        size, inline, ranges, _, uses = compare(ordinary, marked, name, tables)
+        if size != end - start or inline != sum(b - a for a, b in ranges):
+            raise ValueError(f'Wrong compiler region for {name}')
+        for lo, hi in ranges:
+            if not 0 <= lo < hi <= size or (spans and start + lo < spans[-1][1]):
+                raise ValueError(f'Invalid inline range in {name}')
+            spans.append((start + lo, start + hi))
+        count += inline
+        calls += uses
+    if not count:
         raise ValueError(f'Invalid inline measurement for {module.name}')
     return dict(marker_object=path.name, marker_sha256=digest(path), marker_command=module.marker.command,
                 inline_offsets=[list(pair) for pair in spans], inline_invocations=calls, inline_bytes=count)
@@ -293,6 +349,7 @@ def verify(image, alternatives, rows):
         verify_leaf_relocations(body, {**data, **code}, pointers, module.raw - 0x25600, code_bindings=code)
         rows[module.name].update(
             raw_offset=hex(module.raw), symbol=module.symbol, replaces=module.replaces,
+            functions=[dict(symbol=name, offset=lo, bytes=hi-lo) for lo, hi, name in module.regions],
             instruction_bytes=module.instructions, table_bytes=module.prefix,
             inline_bytes=rows[module.name]['inline_bytes'] if module.marker else 0,
             data_references=len(data), code_references=len(code), calls=len(calls),

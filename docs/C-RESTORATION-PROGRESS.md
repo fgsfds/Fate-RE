@@ -867,6 +867,20 @@ from the same source fill the remaining 651 bytes with 171 compiler bytes
 and the 480 inline bytes. The [75 new placements](../tools/overlay_layout.py)
 are recorded in the [marker audit](../tools/data/watcom-overlays-transfer.json).
 
+### Rotated sprites
+
+Watcom 10.0a compiles [the queue and renderer](../src/engine/rotated_sprite.c)
+together. All 555 queue bytes come from C. The renderer supplies 7,318
+compiler bytes and 243 inline bytes in 22 helper expansions. This removes
+1,256 bytes from the historical assembly total.
+
+The bundled build still supplies 344 compiler bytes and 211 inline bytes
+for the queue, plus 6,273 compiler bytes and 1,288 standalone bytes for
+drawing. Of the 243 inline bytes in the historical object, 95 already
+have C equivalents in [the scan pass](../src/engine/rotated_sprite_scan.c).
+They come from division, interpolation and tile marking. The two builds
+account for those bytes separately. The earlier C remains in use.
+
 ### Earlier component snapshot
 
 The following table records an earlier [component inventory](BINARY-DEPENDENCIES.md#component-inventory).

@@ -59,12 +59,14 @@ def pack_sprite(x, y, zoom, angle, tile, shade, palette, flags, pages, clip):
     return pack('<3i2h4B4i', x, y, zoom, angle, tile, shade & 255, palette, flags, pages, *clip)
 
 
-def check_case(code, zoom, clip, dimensions, animated, page_count, flags, tail, phase, scan_records):
+def check_case(code, zoom, clip, dimensions, animated, page_count, flags, tail, phase, scan_records,
+               *, entry=ENTRY, seen=None):
     machine = Uc(UC_ARCH_X86, UC_MODE_32)
     machine.mem_map(0x10000, 0x3f0000)
-    machine.mem_write(ENTRY, code)
+    draw = entry + DRAW - ENTRY
+    machine.mem_write(entry, code)
     machine.mem_write(ANIMATE, b'\xc3')
-    machine.mem_write(DRAW, b'\xc2\x20\x00')
+    machine.mem_write(draw, b'\xc2\x20\x00')
 
     def put(name, fmt, *values, offset=0):
         machine.mem_write(DATA[name] + offset, pack('<' + fmt, *values))
@@ -112,10 +114,12 @@ def check_case(code, zoom, clip, dimensions, animated, page_count, flags, tail, 
     calls = []
 
     def record_call(emu, address, _size, _data):
+        if seen is not None and entry <= address < draw:
+            seen.add(address - entry)
         if address == ANIMATE:
             calls.append(('animate', emu.reg_read(UC_X86_REG_EAX), emu.reg_read(UC_X86_REG_EDX)))
             emu.reg_write(UC_X86_REG_EAX, 1)
-        elif address == DRAW:
+        elif address == draw:
             registers = tuple(emu.reg_read(reg) for reg in ARGS)
             stacked = unpack('<8I', emu.mem_read(emu.reg_read(UC_X86_REG_ESP) + 4, 32))
             calls.append(('draw', *registers, *stacked))
@@ -127,7 +131,7 @@ def check_case(code, zoom, clip, dimensions, animated, page_count, flags, tail, 
         machine.reg_write(reg, value & MASK)
     machine.reg_write(UC_X86_REG_ESP, STACK)
     machine.mem_write(STACK, pack('<I8i', STOP, tile, shade, palette, flags, *clip))
-    machine.emu_start(ENTRY, STOP, count=1400)
+    machine.emu_start(entry, STOP, count=1400)
 
     legal = zoom > 16 and clip[0] <= clip[2] and clip[1] <= clip[3]
     drawn = legal and all(dimension > 0 for dimension in dimensions)

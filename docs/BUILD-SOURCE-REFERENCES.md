@@ -89,6 +89,31 @@ the original flat memory layout. The test seeds and checks this boundary.
 The new object matches all 5,380 unbound bytes at `_TEXT+0x16522` and
 all 301 symbolic operands in the historical comparison object.
 
+The [sprite queue and renderer](../src/engine/rotated_sprite.c) follow
+`rotatesprite` and `dorotatesprite` at lines 8908 and 8986 of the same
+[Build source](https://github.com/gamesrc-ver-recreation/build/blob/88ffca1bdb8d93c731f6d02e62ae5119393bc73b/ENGINE.C#L8908).
+The fixed-point, tile, interpolation and port helpers follow that tree's
+`PRAGMAS.H` (SHA-256
+`b5e5dfafa92d1496165a28490e4dc2f13a54edf096a51568bf26fbd103b911a9`).
+The wrapper always draws before queueing. It lacks the later full-screen
+reset and second containment loop. Both scale paths center on the clip
+rectangle. The shade narrows to a signed byte before palette selection
+and `setgotpic` takes a short tile number. In partial four-column groups
+the original compiler reads unused stack entries while finding a common
+span. The bad-column mask bypasses the result. The fixture checks partial
+groups with two different stack fills.
+
+The unbound 10.0a output matches all 8,116 bytes at `_TEXT+0x13977`
+in the comparison object (range SHA-256
+`4fddee71eafecaaddf0768aa36504b30e7262108c413e2b5d8c13d805fd91357`).
+All 360 OMF fields agree in position, width, kind and displacement.
+A strict public comparison gives 301 identical fixups. Another 57
+reference names that are local in the combined engine and external
+in the isolated object. Two references use `_video_backend` for
+`_vidoption`. The final binding checks every target against the demo.
+The comparison object is only evidence. The build compiles the pair
+from source.
+
 The complete [hitscan](../src/engine/hitscan.c) follows the function
 starting at line 4520 in the pinned Vanilla Duke `ENGINE.C`. Its packed
 sector, wall and sprite declarations follow `BUILD.H`. This earlier

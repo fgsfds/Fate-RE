@@ -33660,6 +33660,25 @@ DATA_OFFSETS['_player_projectile_overflow'] = 0x1d4
 FUNCTION_ADDRESSES['hitscan_'] = 0x50f15
 FUNCTION_ADDRESSES['drawmapview_'] = 0x59d2c
 FUNCTION_ADDRESSES['draw_map_overlays_'] = 0x3279b
+# Public names used by the historical rotation unit.
+for _name, _alias in (
+    ('dorotatesprite_', 'draw_rotated_sprite_'), ('clippoly4_', 'clip_rotated_sprite_polygon_'),
+    ('setactivepage_', 'select_vesa_draw_page_'),
+    ('setupqrhlineasm4_', 'setup_sprite_horizontal_reverse_'),
+    ('setuprhlineasm4_', 'setup_sprite_horizontal_unrolled_'),
+    ('setuprmhlineasm4_', 'setup_sprite_horizontal_masked_'),
+    ('qrhlineasm4_', 'draw_sprite_horizontal_reverse_'),
+    ('rhlineasm4_', 'draw_sprite_horizontal_unrolled_'),
+    ('rmhlineasm4_', 'draw_sprite_horizontal_masked_'),
+):
+    FUNCTION_ADDRESSES[_name] = FUNCTION_ADDRESSES[_alias]
+for _name, _alias in (
+    ('_bufplce', '_raster_group_texture_offsets'), ('_dplc', '_lower_plane_edge'),
+    ('_palookupoffse', '_raster_group_palettes'), ('_permanentupdate', '_draw_single_page_sprite'),
+    ('_uplc', '_upper_clip_edge'), ('_vince', '_raster_group_increments'),
+    ('_vplce', '_raster_group_positions'), ('_xdimenscale', '_viewingrange_scaled'),
+):
+    DATA_OFFSETS[_name] = DATA_OFFSETS[_alias]
 FUNCTION_ADDRESSES['clippoly_'] = FUNCTION_ADDRESSES['clip_automap_polygon_']
 DATA_OFFSETS.update({
     '_fpuasm': 0x286b20, '_globalhisibility': 0x286a98, '_globalpalwritten': 0x286af0,
