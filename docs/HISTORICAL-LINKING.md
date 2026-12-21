@@ -44,11 +44,11 @@ output basename stays fixed. The harness, storage and shared exits remain
 experimental. No game image or Python builder participates.
 
 The [shared-return trial](../experiments/conventional/README.md#compiler-generated-shared-returns)
-builds ten source groups in one translation unit. WCC386 reproduces
-all fourteen cross-group returns, including a forward transfer, and keeps
-888 OMF references. This confirms that ordinary C returns can replace
+builds eleven source groups in one translation unit. WCC386 reproduces
+all fifteen cross-group returns, including a forward transfer, and keeps
+977 OMF references. This confirms that ordinary C returns can replace
 these temporary exit helpers once the intervening source is restored.
-The 11,825-byte unit is experimental and has no place in the default
+The 13,851-byte unit is experimental and has no place in the default
 link yet.
 
 A second [WMAKE trial](../experiments/conventional/README.md#watcom-100a-walls-and-ega-text)

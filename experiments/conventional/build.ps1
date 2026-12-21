@@ -102,6 +102,7 @@ if ($Target -eq 'native') {
         'src/engine/ceilhl.c' = 'ceilhl.c'
         'src/engine/initialize_color_lookup.c' = 'palinit.c'
         'src/engine/setbrightness.c' = 'setbrigh.c'
+        'src/engine/fillpolygon.c' = 'fillpoly.c'
         'experiments/conventional/engunit.c' = 'engunit.c'
     }
 }

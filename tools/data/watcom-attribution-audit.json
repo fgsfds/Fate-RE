@@ -1,19 +1,19 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "build_inventory_sha256": "11db3b7b0438b392db4e9e1e9ea1013559a1872c71c98c3d41f729997aaee9ad",
-  "report_sha256": "4d0cfb29ac4944a37b9364f10d1e60a01de1b8d347d0d26224f24faa8bc6fd9f",
+  "build_inventory_sha256": "e50ba9846e5053e60d23355620dd18a781cb9834e2b21b87b65740849a816387",
+  "report_sha256": "8b1c6c5841a0bae5c4d6c69651894e673dcb4294a9136c7b558609b277125495",
   "method": "Fresh Watcom 10.5 marker comparison with distinct-end retry, checked segment overrides and packed banked switch. Counts use verified placements only. Older transfer records document individual changes.",
   "code_bytes": 414639,
-  "compiler_instructions": 365743,
+  "compiler_instructions": 365910,
   "compiler_tables_and_alignment": 2722,
-  "inline_assembly": 17937,
-  "standalone_assembly": 28237,
+  "inline_assembly": 17982,
+  "standalone_assembly": 28025,
   "unattributed": 0,
-  "measured_routines": 11801,
+  "measured_routines": 11650,
   "unresolved_routines": 0,
   "reviewed_transfer_sha256": "009f4005843cd57a51d538b9336722f29ee78d51d112015884e561da07aa78c9",
   "presentation_extent_evidence_sha256": "d1f8f788c9c37eca1f37e21962d4a194315c1cc8d61a00e55d89da91b5115d32",
-  "render_native_evidence_sha256": "442ca15c9bab27cc68d30ba6e484b9718f90f0a374e07d4841de05f73660d7fb",
+  "render_native_evidence_sha256": "e0ccd8666fac188c5eb247e9930afdadcbc65b8b674b283a26e342a47cbf4405",
   "dac_transfer_sha256": "e7e26621e1b099dacf9007d5a2a8801cfd6653a72f60a735b9d4456e9db1cbfc",
   "text_attribute_transfer_sha256": "1045afc8439c9b9098aaa1eb945ae7a4ca96aa0c31895dbf11bfe75426ff957a",
   "text_service_transfer_sha256": "cc56a89b166b32a4b20e945dba4421c990ee4a2a71c387a7af7e65034adfb370",
@@ -614,7 +614,7 @@
     {
       "source": "src/engine/presentation_byte_value.c",
       "evidence": "tools/data/watcom-presentation-byte-value-transfer.json",
-      "sha256": "1600fb25f9a61f947672fb9b140155ab226156994722c19a18b02ceb4e677f2d"
+      "sha256": "5688adfc124321ab0b517e88377fe53974a59a6dbca66d4b811d1581ac6c170c"
     },
     {
       "source": "src/runtime/graphics_pixel_alignment.c",

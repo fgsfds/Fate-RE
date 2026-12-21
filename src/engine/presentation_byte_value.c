@@ -5,3 +5,8 @@ unsigned presentation_byte_value(unsigned value)
 {
     return value & 0xff;
 }
+
+int presentation_greater(long left, long right)
+{
+    return left > right;
+}

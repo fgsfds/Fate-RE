@@ -98,6 +98,24 @@ checks, 760 are assembly in the bundled build and 1,012 in the optional build.
 Existing C keeps its credit in both. The planner preserves only the measured
 assembly in these ranges.
 
+### Polygon filling
+
+The [polygon filler](../src/engine/fillpolygon.c) follows `ENGINE.C`
+lines 10240–10478. Use the early 16.16 edge calculation, 42 samples per
+row and the left-to-right opaque span path. In planar mode the first
+masked or translucent call configures the span and later columns reuse it.
+An old-style declaration preserves `koutp` argument promotion. Widening
+`globalpolytype` in both comparisons lets Watcom 10.5 reproduce the
+10.0a instruction order even in the preceding crossing selection loop.
+
+Both compilers emit 79 DATA fields and ten calls matching the historical
+`fillpolygon_` at CODE+0x187ad. The standalone object adds one external
+jump to the six-register return at `transmaskvline_`+406. Its four operand
+bytes are the only differences before binding. The [combined engine
+trial](../experiments/conventional/README.md#compiler-generated-shared-returns)
+generates both the 88-byte frame release and that jump from an ordinary
+C return.
+
 ### Planar text
 
 [Planar text](../src/engine/print_text_16.c) adapts `printext16` from

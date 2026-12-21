@@ -1496,84 +1496,6 @@ DRAW_2D_MAP_POINTERS = {12: 0x940ba, 29: 0x94185, 81: 0x309152, 97: 0x2b10a0, 10
       2531: 0x2b00a0, 2564: 0x2840bc, 2582: 0x2b00a0, 2615: 0x2840ac, 2648: 0x2840bc,
       2833: 0x279ca0, 2856: 0x309154, 2893: 0x2b00a0, 2938: 0x2b00a0}
 
-FILLPOLYGON_PARTS = (
-    ('fillpolygon_asm_5bfb7', 0x5bfb7, 9),
-    ('fillpolygon_asm_5bfd8', 0x5bfd8, 2),
-    ('fillpolygon_asm_5bfee', 0x5bfee, 2),
-    ('fillpolygon_asm_5bfff', 0x5bfff, 2),
-    ('fillpolygon_asm_5c011', 0x5c011, 2),
-    ('fillpolygon_asm_5c029', 0x5c029, 2),
-    ('fillpolygon_asm_5c03c', 0x5c03c, 2),
-    ('fillpolygon_asm_5c059', 0x5c059, 2),
-    ('fillpolygon_asm_5c088', 0x5c088, 2),
-    ('fillpolygon_asm_5c08f', 0x5c08f, 5),
-    ('fillpolygon_asm_5c0be', 0x5c0be, 6),
-    ('fillpolygon_asm_5c0ea', 0x5c0ea, 2),
-    ('fillpolygon_asm_5c0f0', 0x5c0f0, 2),
-    ('fillpolygon_asm_5c109', 0x5c109, 6),
-    ('fillpolygon_asm_5c11d', 0x5c11d, 2),
-    ('fillpolygon_asm_5c155', 0x5c155, 4),
-    ('fillpolygon_asm_5c16c', 0x5c16c, 6),
-    ('fillpolygon_asm_5c180', 0x5c180, 2),
-    ('fillpolygon_asm_5c1b8', 0x5c1b8, 2),
-    ('fillpolygon_asm_5c1c4', 0x5c1c4, 6),
-    ('fillpolygon_asm_5c1d5', 0x5c1d5, 6),
-    ('fillpolygon_asm_5c1ee', 0x5c1ee, 6),
-    ('fillpolygon_asm_5c23a', 0x5c23a, 2),
-    ('fillpolygon_asm_5c24d', 0x5c24d, 2),
-    ('fillpolygon_asm_5c26f', 0x5c26f, 5),
-    ('fillpolygon_asm_5c28f', 0x5c28f, 5),
-    ('fillpolygon_asm_5c29a', 0x5c29a, 2),
-    ('fillpolygon_asm_5c2ac', 0x5c2ac, 2),
-    ('fillpolygon_asm_5c2c8', 0x5c2c8, 2),
-    ('fillpolygon_asm_5c2d8', 0x5c2d8, 2),
-    ('fillpolygon_asm_5c2e1', 0x5c2e1, 4),
-    ('fillpolygon_asm_5c310', 0x5c310, 6),
-    ('fillpolygon_asm_5c36f', 0x5c36f, 6),
-    ('fillpolygon_asm_5c37c', 0x5c37c, 6),
-    ('fillpolygon_asm_5c3ac', 0x5c3ac, 2),
-    ('fillpolygon_asm_5c3d3', 0x5c3d3, 2),
-    ('fillpolygon_asm_5c439', 0x5c439, 2),
-    ('fillpolygon_asm_5c44d', 0x5c44d, 5),
-    ('fillpolygon_asm_5c489', 0x5c489, 5),
-    ('fillpolygon_asm_5c495', 0x5c495, 6),
-    ('fillpolygon_asm_5c4e0', 0x5c4e0, 2),
-    ('fillpolygon_asm_5c531', 0x5c531, 6),
-    ('fillpolygon_asm_5c541', 0x5c541, 2),
-    ('fillpolygon_asm_5c582', 0x5c582, 6),
-    ('fillpolygon_asm_5c5e8', 0x5c5e8, 2),
-    ('fillpolygon_asm_5c5f9', 0x5c5f9, 8),
-    ('fillpolygon_asm_5c648', 0x5c648, 2),
-    ('fillpolygon_asm_5c68d', 0x5c68d, 2),
-    ('fillpolygon_asm_5c6b4', 0x5c6b4, 2),
-    ('fillpolygon_asm_5c6db', 0x5c6db, 5),
-    ('fillpolygon_asm_5c702', 0x5c702, 2),
-    ('fillpolygon_asm_5c71a', 0x5c71a, 2),
-    ('fillpolygon_asm_5c746', 0x5c746, 6),
-    ('fillpolygon_asm_5c78e', 0x5c78e, 19),
-)
-FILLPOLYGON_POINTERS = {
-    0x026: 0x251160, 0x07f: 0x307e8c, 0x08f: 0x228960, 0x0ab: 0x264d20,
-    0x0b5: 0x262a60, 0x0e4: 0x245160, 0x0ed: 0x251160, 0x0f3: 0x251160,
-    0x10f: 0x24d160, 0x115: 0x24d160, 0x178: 0x262a60, 0x186: 0x262a60,
-    0x1d9: 0x264d20, 0x1e3: 0x264d20, 0x215: 0x306bac, 0x21a: 0x306a80,
-    0x226: 0x306bac, 0x22b: 0x306a80, 0x230: 0x306a58, 0x23f: 0x307e8c,
-    0x249: 0x306a58, 0x252: 0x306a80, 0x25d: 0x306ad0, 0x267: 0x306ad4,
-    0x271: 0x94003, 0x277: 0x306ad0, 0x27d: 0x306ad4, 0x287: 0x306aa8,
-    0x28c: 0x306aa4, 0x29a: 0x306aa8, 0x29f: 0x306aa4, 0x2a9: 0x228960,
-    0x2c4: 0x264d20, 0x361: 0x307e90, 0x36c: 0x306aa4, 0x379: 0x306aa8,
-    0x38a: 0x306ad0, 0x390: 0x306ad4, 0x3ae: 0x3091d7, 0x3c0: 0x94003,
-    0x3d1: 0x306aa4, 0x3e3: 0x306aa8, 0x403: 0x306b4c, 0x40a: 0x306bb0,
-    0x423: 0x94029, 0x452: 0x306a88, 0x489: 0x306aa4, 0x492: 0x306aa8,
-    0x4a5: 0x306a88, 0x4ab: 0x306bb0, 0x4b5: 0x306b74, 0x4d9: 0x94003,
-    0x4e6: 0x306b4c, 0x4f6: 0x306bb0, 0x501: 0x306aa4, 0x523: 0x306aa8,
-    0x543: 0x3091d7, 0x58e: 0x94029, 0x5a4: 0x306a90, 0x5d6: 0x94029,
-    0x603: 0x306a90, 0x64c: 0x94029, 0x66a: 0x306a90, 0x69a: 0x94029,
-    0x6c9: 0x306a90, 0x709: 0x94008, 0x713: 0x94008, 0x71c: 0x306aa4,
-    0x72f: 0x306bb0, 0x737: 0x306b74, 0x756: 0x306a90, 0x76e: 0x306a90,
-    0x781: 0x94008, 0x79e: 0x306a80, 0x7a4: 0x306ad0, 0x7aa: 0x306ad4,
-    0x7b5: 0x306a58, 0x7bb: 0x306ad0, 0x7cb: 0x306ad4,
-}
 CSTART_POINTERS = {
     0x070: 0x10003, 0x080: 0x94480, 0x086: 0x9446c, 0x090: 0x94478,
     0x0a0: 0x944a3, 0x0a6: 0x944a4, 0x0c7: 0x94478, 0x0e0: 0x9446c,
@@ -2137,10 +2059,6 @@ ROUTINES = [
     ('fread_', 'runtime/stdio_read_close.asm', 'stdio_read_close.bin', 0x60638, 458, {}),
     ('strcpy_', 'runtime/dos_helpers.asm', 'dos_helpers.bin', 0x60333, 31, {}),
     ('_cstart_', 'runtime/cstart.asm', 'cstart.bin', 0x5ff08, 716, CSTART_POINTERS),
-    *((name, 'engine/fillpolygon.asm', 'fillpolygon.bin', address, size,
-       {site + 0x5bfb7 - address: target for site, target in FILLPOLYGON_POINTERS.items()
-        if address <= site + 0x5bfb7 < address + size})
-      for name, address, size in FILLPOLYGON_PARTS),
     *((name, 'engine/drawsprite.asm', 'drawsprite.bin', address, size, {})
       for name, address, size in DRAWSPRITE_PARTS),
     *((name, 'engine/draw_2d_map.asm', 'draw_2d_map.bin', address, size,
@@ -2961,7 +2879,7 @@ GROUP_SLICES = {
                 'thline_': (0, 290), 'thlineskipmodify_': (80, 290)}
 
 # The renderers pack their NASM sections in part order.
-for _parts in (DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS, DRAWALLS_PARTS, GETZRANGE_PARTS, CLIPMOVE_PARTS, GETCLIPLINES_PARTS, NEARTAG_PARTS, FILLPOLYGON_PARTS, DRAW_2D_MAP_PARTS, SCANSECTOR_PARTS, GROUSCAN_PARTS):
+for _parts in (DRAWSPRITE_PARTS, MASKWALLSCAN_PARTS, WALLSCAN_PARTS, DRAWALLS_PARTS, GETZRANGE_PARTS, CLIPMOVE_PARTS, GETCLIPLINES_PARTS, NEARTAG_PARTS, DRAW_2D_MAP_PARTS, SCANSECTOR_PARTS, GROUSCAN_PARTS):
     _group_size = sum(size for _, _, size in _parts)
     _group_offset = 0
     for _name, _, _size in _parts:
@@ -3132,9 +3050,6 @@ DATA_POINTER_SITES = {
 
 
                       '_cstart_': CSTART_POINTERS.keys() - {0x070, 0x19e, 0x294},
-                      **{name: tuple(site + 0x5bfb7 - address for site in FILLPOLYGON_POINTERS
-                                      if address <= site + 0x5bfb7 < address + size)
-                         for name, address, size in FILLPOLYGON_PARTS},
                       **{name: () for name, _, _ in DRAWSPRITE_PARTS},
                       **{name: tuple(site + 0x44bd6 - address for site in SCANSECTOR_POINTERS
                                       if address <= site + 0x44bd6 < address + size)

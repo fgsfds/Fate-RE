@@ -2,10 +2,10 @@
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "compiler": "Watcom 10.5",
   "publics": {
-    "fill_polygon_span_is_empty_": {
-      "source": "src/engine/fillpolygon_spans.c",
-      "source_sha256": "e67451f132632e5aca73eb55b8e26a5a35a641698c8f10d338a4ff1859e0342c",
-      "public_sha256": "4511eb402ed849b52b7e6ae44512094c0ba78fb2526fc8e57f9f68bfe795ba8b",
+    "presentation_greater_": {
+      "source": "src/engine/presentation_byte_value.c",
+      "source_sha256": "d6f9b51fdbbbb153427d26145f9c7ee8890dd857daf6724f7c775340b3d7bc13",
+      "public_sha256": "4b050ebc60075811ad8c87e7979b62601e85c681b4f2f91103413137b99d007a",
       "inline_ranges": []
     },
     "prepare_planar_whole_": {
@@ -517,9 +517,9 @@
     {
       "symbol": "nextpage_signed_greater_",
       "raw_offset": "0x70e98",
-      "public": "fill_polygon_span_is_empty_",
-      "start": 11,
-      "end": 19,
+      "public": "presentation_greater_",
+      "start": 2,
+      "end": 10,
       "bytes": 8
     },
     {
@@ -2021,9 +2021,9 @@
     {
       "symbol": "native_register_8c740_",
       "raw_offset": "0x8c740",
-      "public": "fill_polygon_span_is_empty_",
-      "start": 14,
-      "end": 19,
+      "public": "presentation_greater_",
+      "start": 5,
+      "end": 10,
       "bytes": 5
     },
     {

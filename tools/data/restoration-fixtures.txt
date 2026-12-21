@@ -113,7 +113,7 @@ check_board_7_script {exe} {build}/board7.obj | board7
 check_level_script_dispatch {exe} {build}/brdsp.obj | brdsp
 check_sprite_route_dispatch {exe} {build}/routedsp.obj | routedsp
 check_route_sectors {exe} {build}/routesec.obj {build}/routedsp.obj | routesec routedsp
-check_nextpage {exe} {build} | pgshow pgcheck pgindex nppairs nprb nptail nptfrm pbyteval planpack planpair planstep plnmask polyspan pqflags pqoffset
+check_nextpage {exe} {build} | pgshow pgcheck pgindex nppairs nprb nptail nptfrm pbyteval planpack planpair planstep plnmask pqflags pqoffset
 check_sector_panning {exe} {build}/sectpan.obj | sectpan
 check_update_level_effects {exe} {build}/crushupd.obj | crushupd
 check_crusher_sound {exe} {build}/crushsnd.obj | crushsnd
@@ -361,11 +361,12 @@ check_clippoly_top_pass --exe {exe} --output {build}/clippoly-top-pass-behavior.
 check_clippoly_opposite_pass --exe {exe} --output {build}/clippoly-opposite-pass-behavior.json | clipopp clippass cliptop
 check_clippoly_stitching --exe {exe} --output {build}/clippoly-stitching-behavior.json | clipjnl clipjnt clipjnr clipjnb
 check_clippoly_stitch_fragments {exe} {build}/clpstfr.obj | clpstfr
-check_fillpolygon_edges --exe {exe} --output {build}/fillpolygon-edges-behavior.json | polyedge
-check_fillpolygon_spans --exe {exe} --output {build}/fillpolygon-spans-behavior.json | polyspan
-check_fillpolygon_opaque --exe {exe} --output {build}/fillpolygon-opaque-behavior.json | polyopaq polyspan
-check_fillpolygon_masked --exe {exe} --output {build}/fillpolygon-masked-behavior.json | polymask polyopaq polyspan
-check_fillpolygon_planar_masked --exe {exe} --output {build}/fillpolygon-planar-masked-behavior.json | polyplan polymask polyopaq polyspan
+check_fillpolygon {exe} {build} | fillpoly
+check_fillpolygon_edges --exe {exe} --output {build}/fillpolygon-edges-behavior.json | fillpoly
+check_fillpolygon_spans --exe {exe} --output {build}/fillpolygon-spans-behavior.json | fillpoly
+check_fillpolygon_opaque --exe {exe} --output {build}/fillpolygon-opaque-behavior.json | fillpoly
+check_fillpolygon_masked --exe {exe} --output {build}/fillpolygon-masked-behavior.json | fillpoly
+check_fillpolygon_planar_masked --exe {exe} --output {build}/fillpolygon-planar-masked-behavior.json | fillpoly
 check_draw_2d_map_visibility --exe {exe} --output {build}/draw-2d-map-visibility-behavior.json | mapvis
 check_draw_2d_map_wall_lines --exe {exe} --output {build}/draw-2d-map-wall-lines-behavior.json | maplines mapvis
 check_draw_2d_map_wall_markers --exe {exe} --output {build}/draw-2d-map-wall-markers-behavior.json | mapmark maplines mapvis

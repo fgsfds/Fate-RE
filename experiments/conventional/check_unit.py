@@ -22,10 +22,11 @@ GROUPS = {
     'rotpoint': ('rotatepoint_',),
     'palinit': ('initialize_color_lookup_', 'getclosestcol_'),
     'setbrigh': ('setbrightness_',),
+    'fillpoly': ('fillpolygon_',),
 }
 
-CODE_SHA = '6328e0f6112275663995ed13e7d6f0e39ba726dda49babee0bf8ad24870de24c'
-FIXUPS_SHA = '582f118668db8dbab77166012ec8715fad157e241b88a0dcd5ac2ccc324e90ee'
+CODE_SHA = 'a7a82ad1b54ada72968a75a7987adef6e8967f19c4db3a92b15dfbea21f59c22'
+FIXUPS_SHA = '87b6a136c39497b3489c07540c0619798694e4f59c783e8f2c8cfea341828ccf'
 ENGINE_SHA = '42559c74a9cd3bc22e11e6e123f3c72ac345326b66076250eab9c1915e4d8561'
 RENAMES = {'load_art_files_': 'loadpics_', 'initialize_color_lookup_': 'initfastcolorlookup_',
            'draw_ega_text_': 'printext16_'}
@@ -45,7 +46,7 @@ class Trial:
     fixups_sha: str
 
 
-NATIVE = Trial('engunit', 'native.lib', GROUPS, 11825, 800, 88, 20, 14, CODE_SHA, FIXUPS_SHA)
+NATIVE = Trial('engunit', 'native.lib', GROUPS, 13851, 879, 98, 21, 15, CODE_SHA, FIXUPS_SHA)
 WALLS = Trial('wallunit', 'walls.lib',
               {'wcols100': ('wallscan_', 'maskwallscan_'), 'ega100': ('draw_ega_text_',)},
               6909, 371, 45, 7, 1,
@@ -87,6 +88,8 @@ def check_controls(rekit, obj, directory, fields, exits, trial):
                         and field['stored'] == '00000000' and field['addend'] == 0
                         and field['frame'].get('name') == 'FLAT' and field['target'].get('external'),
                         f'{unit} return operand')
+                if unit == 'fillpoly':
+                    require(field['target']['external'] == 'finish_page_', 'Polygon external return')
                 if unit == 'ega100':
                     require(field['target']['external'] == 'finish_ega_text_', 'EGA external return')
                 remaining.remove(site)
@@ -114,6 +117,9 @@ def check_historical(rekit, original, obj, exits):
                 require((jump['owner'], jump['owner_offset']) == ('clipinsideboxline_', 216)
                         and jump.get('stack_release_bytes') == jump.get('callee_cleanup_bytes') == 12,
                         'Point rotation must release 12 local bytes and 12 stack argument bytes')
+            if name == 'fillpolygon_':
+                require(jump['owner'] == 'transmaskvline_' and jump['owner_offset'] == 406
+                        and jump['return_bytes'] == '5d5f5e5a595bc3', 'Wrong polygon epilogue')
             if name == 'draw_ega_text_':
                 require(jump['owner'] == 'wallscan_' and jump['owner_offset'] == 3076
                         and jump['return_bytes'] == '5d5f5ec20800' and jump['stack_release_bytes'] == 0

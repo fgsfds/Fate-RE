@@ -3,6 +3,23 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+The [complete polygon filler](../src/engine/fillpolygon.c) covers
+2,026 bytes in both builds. One object replaces 152 C slices and
+54 assembly sections. Watcom generates 1,981 instruction bytes. Of the
+45 inline bytes, 34 implement fixed-point arithmetic, eight select VGA
+registers and planes, and three release the stack before a shared return.
+The old slices generated eight bytes of division setup and all eight
+port writes in C. Counting those 16 bytes as inline gives a net gain of
+167 compiler bytes. The five former C files remain available for
+comparison. The two unrelated uses of the old span comparison now come
+from the [presentation unit](../src/engine/presentation_byte_value.c).
+
+The [whole-function tests](../tools/check_fillpolygon.py) exercise all
+576 instructions in 75 scenes at each of two addresses. They check
+16.16 edge crossings, multiple loops, empty spans, plane selection,
+raster arguments, accumulated translucent area and the full shared
+return. The five narrower polygon fixtures still run.
+
 The optional [Watcom 10.0a EGA text function](../src/engine/print_text_16.c)
 supplies 638 compiler bytes and 52 inline bytes. There are 17 port
 instructions, eight two-byte latch reads, eight two-byte pixel writes
@@ -987,12 +1004,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 365,743 | 88.208% |
+| Compiler-generated instructions | 365,910 | 88.248% |
 | Compiler tables and alignment | 2,722 | 0.656% |
-| Inline assembly in C objects | 17,937 | 4.326% |
-| Standalone assembly, tables and alignment | 28,237 | 6.810% |
+| Inline assembly in C objects | 17,982 | 4.337% |
+| Standalone assembly, tables and alignment | 28,025 | 6.759% |
 | Unattributed code | 0 | 0.000% |
-| **Known assembly including inline assembly** | 46,174 | 11.136% |
+| **Known assembly including inline assembly** | 46,007 | 11.096% |
 
 The audit accounts for every CODE byte, including tables and alignment.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.
@@ -1855,7 +1872,7 @@ The [inclusive span length functions](../src/engine/presentation_span_extent.c) 
 
 ## Rendering comparison and pixel counts
 
-The [polygon span comparison](../src/engine/fillpolygon_spans.c) supplies eight bytes of signed comparison output in page presentation. The [planar span count](../src/runtime/graphics_planar_whole.c) supplies three six-byte pixel-to-byte shifts. Marker comparisons confirm all four slices are compiler-generated.
+The [presentation comparison](../src/engine/presentation_byte_value.c) supplies eight bytes of signed comparison output in page presentation. The [planar span count](../src/runtime/graphics_planar_whole.c) supplies three six-byte pixel-to-byte shifts. Marker comparisons confirm all four slices are compiler-generated.
 
 ## Text palette register setup
 

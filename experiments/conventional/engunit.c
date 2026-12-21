@@ -17,3 +17,6 @@
 #include "rotpoint.c"
 #include "palinit.c"
 #include "setbrigh.c"
+#undef min
+#undef max
+#include "fillpoly.c"
