@@ -427,7 +427,7 @@ engine/neighbor_height neighz
 engine/keepaway keepaway
 engine/bunchfront bfront
 runtime/audio_output_pcm pcmaudio
-runtime/audio_input_pcm pcminput /4r /s /bt=dos
+runtime/audio_input_pcm pcminput /3r /s /bt=dos
 runtime/audio_sample_controls audctrl /3r /s /od /bt=dos
 runtime/audio_detector hmindet /3r /s /od /bt=dos
 runtime/audio_backend hmilock /3r /s /od /bt=dos
@@ -828,7 +828,6 @@ fate/menu_render mnloop /4r /s /or /bt=dos /dPASS_LOOP
 fate/prompt_video_mode vidprmpt
 engine/pushmove_setup pusetup
 engine/pushmove_frame puframe
-runtime/pcm_byte_fields pcmbfld /4r /s /bt=dos
 fate/tagcode tagcode
 fate/board_environment benvmdl
 fate/board_environment_pulse benvpuls

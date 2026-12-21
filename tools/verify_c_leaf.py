@@ -21882,15 +21882,6 @@ LEAF_CONTEXT_RECORDS.update({
     'stack_read_dx_dx_': {'flat_groups': [2], 'fixups': []},
 })
 
-# Exact PCM field instructions, with complete owner and private contexts guarded.
-from pcm_byte_layout import SECTIONS as PCM_BYTE_SECTIONS, OWNERS as PCM_BYTE_OWNERS, HELPERS as PCM_BYTE_HELPERS
-for _public in PCM_BYTE_OWNERS:
-    LEAVES.pop(_public)
-for _symbol,(_public,_begin,_end,_address) in PCM_BYTE_SECTIONS.items():
-    LEAVES[_symbol]=(_address+0x25600,_end-_begin)
-    _size=(PCM_BYTE_OWNERS[_public][1] if _public in PCM_BYTE_OWNERS else PCM_BYTE_HELPERS[_public][1])
-    LEAF_CODE_SLICES[_symbol]=(_public,_begin,_end,_size)
-
 LEAVES.update({
     'board_env_trigger_9_': (326519, 93),
     'board_env_trigger_6b_': (326617, 62),

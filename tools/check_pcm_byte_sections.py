@@ -2,21 +2,17 @@
 import argparse
 from pathlib import Path
 from hashlib import sha256
-from struct import pack, pack_into
+from capstone import Cs, CS_ARCH_X86, CS_MODE_32
 from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_MEM_READ
 from unicorn.x86_const import (
     UC_X86_REG_EAX, UC_X86_REG_EBX, UC_X86_REG_ECX, UC_X86_REG_EDX,
     UC_X86_REG_ESI, UC_X86_REG_EDI, UC_X86_REG_EBP, UC_X86_REG_ESP,
     UC_X86_REG_EIP, UC_X86_REG_EFLAGS,
 )
-from bind_pcm_byte_sections import (
-    OWNERS, HELPERS, BYTE_SECTIONS, OWNER_SECTIONS, bind_section, verify_context,
-)
+from pcm_byte_layout import OWNERS, verify_context
 from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES, bind_leaf_details, verify_leaf_relocations
 from le_fixups import read_le_fixups
 from compare_exe import TARGET_SHA256
-PRIVATE = 0x10000
-CALLER = 0x10100
 SOURCE_PAGE, SOURCE_END = 0x21000, 0x22000
 STACK_PAGE, STACK = 0x30000, 0x30800
 REGISTERS = dict(eax=UC_X86_REG_EAX, ebx=UC_X86_REG_EBX, ecx=UC_X86_REG_ECX,
@@ -34,13 +30,9 @@ CASES = (
 )
 
 
-def checksum(data):
-    return sha256(data).hexdigest()
-
-
-def run(code, wrapper_name, address, case, normal=False):
+def run(code, operation, address, case):
     old_eax, old_ebx, pcm, flags = case
-    dest, offset = OPERATIONS[wrapper_name]
+    dest, offset = OPERATIONS[operation]
     data = pcm[:offset + 1]
     source = SOURCE_END - len(data)
     guard = b'pcm guard' + data
@@ -54,12 +46,6 @@ def run(code, wrapper_name, address, case, normal=False):
     stack = bytearray(b'\xa6' * 64)
     uc.mem_write(stack_start, bytes(stack))
     start, stop = address, address + len(code)
-    if normal:
-        assert address == PRIVATE and code[-1] == 0xc3
-        start, stop = CALLER, CALLER + 5
-        uc.mem_write(CALLER, b'\xe8' + pack('<i', address - stop))
-        stack[28:32] = pack('<I', stop)
-
     values = dict(eax=old_eax, ebx=old_ebx, ecx=0x4373c464, edx=0x511d8c94,
                   esi=source, edi=0xe53cda21, ebp=0xa1236c65, esp=STACK, flags=flags)
     for name, value in values.items():
@@ -72,68 +58,62 @@ def run(code, wrapper_name, address, case, normal=False):
                 begin=SOURCE_PAGE, end=SOURCE_END - 1)
     uc.emu_start(start, stop, count=10)
     actual = {name: uc.reg_read(reg) for name, reg in REGISTERS.items()}
-    assert actual == expected, (wrapper_name, normal, expected, actual)
-    assert reads == [(source + offset, 1)], (wrapper_name, normal, reads)
+    assert actual == expected, (operation, expected, actual)
+    assert reads == [(source + offset, 1)], (operation, reads)
     assert uc.reg_read(UC_X86_REG_EIP) == stop
     assert uc.mem_read(SOURCE_END - len(guard), len(guard)) == guard
     assert uc.mem_read(stack_start, len(stack)) == stack
-    return dict(old_eax=old_eax, old_ebx=old_ebx, sample_data=data.hex(), reads=reads,
-                registers=actual, stop=stop)
 
 
-DIRECT = {
-    0x6d075: ('mix_swapped_stereo_to_mono_signed_8_', 'pcm_swapped_right_byte_'),
-    0x6d077: ('mix_swapped_stereo_to_mono_signed_8_', 'pcm_swapped_left_byte_'),
-    0x6d783: ('mix_scaled_swapped_stereo_to_stereo_signed_8_', 'pcm_swapped_right_byte_'),
-    0x6d785: ('mix_scaled_swapped_stereo_to_stereo_signed_8_', 'pcm_swapped_left_byte_'),
-}
+def check(executable, obj):
+    assert sha256(executable).hexdigest() == TARGET_SHA256
+    pointers = read_le_fixups(executable)['pointers']
+    verify_context(obj)
+    decoder = Cs(CS_ARCH_X86, CS_MODE_32)
+    total = fields = loads = 0
+    rejected = set()
+    for name, (_, size, address) in OWNERS.items():
+        code, refs = bind_leaf_details(obj, name, DATA_OFFSETS, address=address,
+                                       functions=FUNCTION_ADDRESSES)
+        raw = address + 0x25600
+        assert len(code) == size and code == executable[raw:raw + size], name
+        verify_leaf_relocations(code, refs, pointers, address)
+        total += size
+        fields += len(refs)
+        if not name.endswith('_8_'):
+            continue
+        if '_swapped_stereo_to_' in name:
+            operations = ['pcm_swapped_right_byte_', 'pcm_swapped_left_byte_']
+        elif '_stereo_to_' in name:
+            operations = ['pcm_left_byte_', 'pcm_right_byte_']
+        else:
+            operations = ['pcm_left_byte_']
+        readers = [(at, width) for at, width, mnemonic, args in decoder.disasm_lite(code, address)
+                   if mnemonic == 'mov' and args.startswith(('ah, ', 'bh, '))]
+        assert len(readers) == len(operations), name
+        for (at, width), operation in zip(readers, operations):
+            body = code[at - address:at - address + width]
+            assert body[0] == 0x8a and len(body) in (2, 3)
+            for case in CASES:
+                run(body, operation, at, case)
+            loads += 1
+            if operation not in rejected:
+                changed = bytearray(body)
+                changed[1] ^= 0x20  # Write AL or BL instead of AH or BH.
+                try:
+                    run(bytes(changed), operation, at, CASES[0])
+                except AssertionError:
+                    rejected.add(operation)
+                else:
+                    raise AssertionError('Missed wrong PCM byte register')
+    assert (total, fields, loads) == (6976, 480, 96) and rejected == set(OPERATIONS)
+    print(f'PASS: {total} PCM bytes, {fields} LE fields, {loads * len(CASES)} byte loads, '
+          f'{len(rejected)} rejected mutations')
 
 
-def check(executable, owner, helpers):
-    assert checksum(executable)==TARGET_SHA256
-    pointers=read_le_fixups(executable)['pointers']
-    raw,_,_=verify_context(helpers)
-    verify_context(owner)
-    private=placed=mutations=0
-    for public,(start,size,_) in HELPERS.items():
-        code=raw[start:start+size]
-        for case in CASES:
-            run(code,public,PRIVATE,case,True);private+=1
-        changed=bytearray(code[:-1]);changed[1]^=0x20 # AL/BL instead of AH/BH.
-        try:run(bytes(changed),public,PRIVATE,CASES[0])
-        except AssertionError:mutations+=1
-        else:raise AssertionError('Wrong destination byte was not rejected')
-    mixed=bytearray(executable);total=fields=0
-    for symbol,(_,begin,end,address) in OWNER_SECTIONS.items():
-        body,refs=bind_section(owner,symbol,address,{})
-        assert body==executable[address+0x25600:address+0x25600+end-begin]
-        verify_leaf_relocations(body,refs,pointers,address,code_bindings={});fields+=len(refs)
-        mixed[address+0x25600:address+0x25600+len(body)]=body;total+=len(body)
-    for symbol,(public,begin,end,address) in BYTE_SECTIONS.items():
-        body,refs=bind_section(helpers,symbol,address,{})
-        assert not refs
-        verify_leaf_relocations(body,refs,pointers,address,code_bindings={})
-        assert body==executable[address+0x25600:address+0x25600+len(body)]
-        mixed[address+0x25600:address+0x25600+len(body)]=body;total+=len(body)
-        for case in CASES:
-            run(body,public,address,case);placed+=1
-    for address,(public,primitive) in DIRECT.items():
-        _,size,_=HELPERS[primitive];base=OWNERS[public][2]
-        code,refs=bind_leaf_details(owner,public,DATA_OFFSETS,address=base,
-                                   functions=FUNCTION_ADDRESSES)
-        verify_leaf_relocations(code,refs,pointers,base)
-        body=code[address-base:address-base+size-1]
-        assert body==raw[HELPERS[primitive][0]:HELPERS[primitive][0]+size-1]
-        for case in CASES:
-            run(body,primitive,address,case);placed+=1
-    assert bytes(mixed)==executable
-    assert (total,fields,private,placed,mutations)==(6976,480,16,164,4)
-    print(f'PASS: {total} exact mixed PCM bytes/{fields} LE targets; {private} private and {placed} placed byte/register/boundary cases; {mutations} mutations')
-
-if __name__=='__main__':
-    parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('executable',type=Path)
-    parser.add_argument('owner',type=Path)
-    parser.add_argument('helpers',type=Path)
-    args=parser.parse_args()
-    check(args.executable.read_bytes(),args.owner.read_bytes(),args.helpers.read_bytes())
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('executable', type=Path)
+    parser.add_argument('object', type=Path)
+    args = parser.parse_args()
+    check(args.executable.read_bytes(), args.object.read_bytes())

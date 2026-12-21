@@ -21,7 +21,7 @@ check_vga_palette {exe} {build}/vgapal.obj | vgapal
 check_palette_pipeline {exe} {build}/palfade.obj {build}/vgapal.obj | palfade vgapal
 check_presentation_input {exe} {build}/presinp.obj {build}/mouse.obj | presinp mouse
 check_audio_sample_controls {exe} | audctrl
-check_pcm_word_readers --exe {exe} --output {build}/pcm-word-readers.json | pcminput pcmbfld
+check_pcm_word_readers --exe {exe} --output {build}/pcm-word-readers.json | pcminput
 check_vga_modes {exe} {build}/setxmode.obj {build}/vgavtime.obj | setxmode vgavtime
 check_faketimerhandler {exe} {build}/faketick.obj | faketick
 check_timer_callbacks {exe} | timercb
@@ -430,7 +430,8 @@ check_movement_read_sprite_sector {exe} {build}/movsec.obj | movsec
 check_movement_compare_sector {exe} {build}/movcmp.obj | movcmp
 check_menu_entries --exe {exe} --build {build} | entdraw menurwy mnplain mnstep mncenter mnslider mnspace mntoggle mnright mnrowadv mnhgtsum mntgrght mnhgtadd mnframe mnreturn mnfocus mnswitch mnbar mnlabel mnloop
 check_pushmove_frame {exe} {build}/puframe.obj | puframe
-check_pcm_byte_sections {exe} {build}/pcminput.obj {build}/pcmbfld.obj | pcminput pcmbfld
+check_pcm_byte_sections {exe} {build}/pcminput.obj | pcminput
+check_pcm_mixer {exe} | pcminput
 check_board_environment_trigger {exe} {build}/benvmdl.obj {build}/tagcode.obj | benvmdl tagcode
 check_tagcode {exe} {build} | tagcode benvmdl benvpuls bplanes bpprims bteleprt bpanctx bmovsect bmfields bhinge bhgfield blatemov blatefld
 check_board_pulse {exe} {build}/benvpuls.obj --planes {build}/bplanes.obj --primitives {build}/bpprims.obj | benvpuls bplanes bpprims

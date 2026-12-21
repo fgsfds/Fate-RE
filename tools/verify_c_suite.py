@@ -335,10 +335,8 @@ AUDIO_SAMPLE_ROUTINES = tuple(
 )
 OBJECT_NAMES.update(dict.fromkeys(AUDIO_SAMPLE_ROUTINES, 'audctrl'))
 OBJECT_NAMES['int386x_'] = OBJECT_NAMES['int386_'] = 'dosint'
-from pcm_byte_layout import OWNERS as PCM_INPUT_OWNERS, SECTIONS as PCM_BYTE_SECTIONS
-PCM_INPUT = tuple(PCM_INPUT_OWNERS)
-OBJECT_NAMES.update({symbol: ('pcmbfld' if public not in PCM_INPUT_OWNERS else 'pcminput')
-                     for symbol,(public,_,_,_) in PCM_BYTE_SECTIONS.items()})
+from pcm_byte_layout import PUBLICS as PCM_INPUT
+OBJECT_NAMES.update(dict.fromkeys(PCM_INPUT, 'pcminput'))
 OBJECT_NAMES['output_signed_8_'] = 'pcmaudio'
 OBJECT_NAMES['output_signed_16_'] = 'pcmaudio'
 OBJECT_NAMES['output_unsigned_8_'] = 'pcmaudio'
@@ -4475,6 +4473,7 @@ GROUPS = {
     'transwal': (440, ('transmaskwallscan_',)),
     'cmpmir': (1192, ('completemirror_',)),
     'spnfpu': (59, ('init_fpu_callbacks_', 'check_fpu_callbacks_')),
+    'pcminput': (6976, PCM_INPUT),
     'walfrnt': (532, ('wallfront_', 'wallfront_geometry_')),
     'vizporta': (482, ('cansee_',)),
     'egatext': (690, ('draw_ega_text_',)),
@@ -4906,10 +4905,9 @@ def verify_compiler_groups(exe, directory, names=None):
     if selected('benvmdl'):
         from bind_board_environment_sections import verify_context
         verify_context((directory/'benvmdl.obj').read_bytes())
-    if selected('pcminput') or selected('pcmbfld'):
-        from bind_pcm_byte_sections import verify_context
-        for _name in ('pcminput','pcmbfld'):
-            if selected(_name):verify_context((directory/(_name+'.obj')).read_bytes())
+    if selected('pcminput'):
+        from pcm_byte_layout import verify_context
+        verify_context((directory/'pcminput.obj').read_bytes())
     if selected('puframe'):
         verify_group_layout((directory/'puframe.obj').read_bytes(), 61,
                             [('stack_read_dx_', 0), ('stack_read_dy_', 5), ('stack_store_neighbor_', 10), ('stack_read_pass_', 15), ('stack_store_pass_cx_', 20), ('stack_store_pass_bx_', 25), ('stack_read_queue_index_', 30), ('stack_store_queue_index_', 36), ('stack_store_dx_', 41), ('stack_store_dy_', 46), ('stack_read_dy_bx_', 51), ('stack_read_dx_dx_', 56)])

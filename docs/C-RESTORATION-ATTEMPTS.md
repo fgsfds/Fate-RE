@@ -439,11 +439,14 @@ before repeating a matrix.
 - **Audio byte-copy/command setup:** copies choose 88 /r instead of 8A /r;
   literals cross LFS. Preserve encoding and segment-load order with real
   lifetimes/clobbers. `work/byte-stage-next/`, `work/literal-stage-next/`.
-- **PCM input:** advancement uses INC ESI instead of ADD ESI,1; conversion uses
-  CWDE instead of MOVSX EAX,AX; register copy uses 89 c3 rather than 8b d8.
-  Union getters save/use EDX instead of loading AH directly. Preserve each
-  caller's lifetime. `work/pcminput-next/failed-all-advances.c`,
-  `work/pcm-full-width-caller-next/REPORT.md`.
+- **PCM input** — Use `/3r /s /bt=dos` for the entire mixer. Read the incoming
+  short into a union and constrain its replacement byte to AH or BH.
+  Convert the sample to `unsigned short` before passing it to a full-width
+  EAX parameter. The 16-bit signed multiply reads AX. Convert the doubled
+  high word back to signed long in C. With `/4r` the zero extension becomes
+  a mask or a clear and move. Direct C forms for the single-byte source
+  step, left sign extension and unsigned bias still emit `INC`, `CWDE` and
+  a high-byte XOR. The register copy and doubling use different encodings.
 - **PCM output:** bias narrows to XOR AH/BH; source/destination advancement
   crosses stereo stores. Union copies choose 88 e3/88 f8 instead of 8a dc/8a c7.
   Seek exact byte operations and ordering. `work/pcmoutput-next/`,

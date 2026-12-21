@@ -1,46 +1,52 @@
-"""Shared PCM placement metadata; no executable bytes are modified here."""
-import json
-from pathlib import Path
+"""Public order and regression signatures for the complete PCM input object."""
+from hashlib import sha256
+from itertools import product
 
-MODEL = json.loads((Path(__file__).parent/'data/pcm-byte-context.json').read_text())
-DATA, FUNCTIONS = MODEL['data'], {}
-OWNERS = {name: (start,size,address) for name,start,size,address in MODEL['owner_publics']}
-HELPERS = {name: (start,size,digest) for name,start,size,digest in MODEL['helpers']}
-PUBLICS = tuple(OWNERS) + tuple(HELPERS)
-BYTE_SECTIONS = {symbol: (public,start,start+size,address)
-                 for symbol,public,start,size,address in MODEL['selections']}
-if (len(OWNERS)!=len(MODEL['owner_publics']) or len(HELPERS)!=len(MODEL['helpers'])
-        or len(BYTE_SECTIONS)!=len(MODEL['selections']) or set(OWNERS)&set(HELPERS)):
-    raise ValueError('Duplicate PCM context or placement names')
-_position=0
-_base=min(address for _,_,address in OWNERS.values())
-for _start,_size,_address in sorted(OWNERS.values()):
-    if _start!=_position or _size<=0 or _address!=_base+_start:
-        raise ValueError('PCM owners must partition both compiler and image code')
-    _position+=_size
-if _position!=MODEL['owner_size']:
-    raise ValueError('PCM owner extent differs')
-for symbol,(public,begin,end,target) in BYTE_SECTIONS.items():
-    containing=[(address,size) for _,size,address in OWNERS.values()
-                if address<=target<address+size]
-    if (len(containing)!=1 or public not in HELPERS or begin!=0
-            or end!=HELPERS[public][1]-1
-            or target+end-begin>containing[0][0]+containing[0][1]):
-        raise ValueError('PCM placement must belong to exactly one complete owner')
-OWNER_SECTIONS = {}
-for public,(_,size,address) in OWNERS.items():
-    cuts=sorted((target-address,target-address+end-start)
-                for _,start,end,target in BYTE_SECTIONS.values()
-                if address<=target<address+size)
-    pos=0
-    for begin,end in cuts+[(size,size)]:
-        if not 0<=pos<=begin<=end<=size:
-            raise ValueError('Overlapping PCM byte selections')
-        if pos<begin:
-            symbol=public if not cuts else f'pcm_body_{address+pos:x}_'
-            OWNER_SECTIONS[symbol]=(public,pos,begin,address+pos)
-        pos=end
-if set(OWNER_SECTIONS)&set(BYTE_SECTIONS):
-    raise ValueError('PCM owner/helper section names overlap')
-SECTIONS = OWNER_SECTIONS | BYTE_SECTIONS
+from verify_c_leaf import (
+    LEAVES, DATA_OFFSETS, parsed_leaf_object, context_record_digest, context_records,
+)
 
+
+def names():
+    """Physical order of the two banks of 64 mixer functions."""
+    for swap, gain, kind, src, dst, bits, bias in product(
+        ('', 'swapped_'), ('', 'scaled_'), ('mix', 'resample'), ('mono', 'stereo'),
+        ('mono', 'stereo'), (8, 16), ('', 'un')
+    ):
+        yield f'{kind}_{gain}{swap}{src}_to_{dst}_{bias}signed_{bits}_'
+
+
+PUBLICS = tuple(names())
+BASE = LEAVES[PUBLICS[0]][0]
+SIZE = 6976
+OWNERS = {name: (LEAVES[name][0] - BASE, LEAVES[name][1], LEAVES[name][0] - 0x25600)
+          for name in PUBLICS}
+EXTERNALS = (None, '_pcm_sample_end', '_pcm_mix_end', '_pcm_fractional_step',
+             '_pcm_source_step', '_pcm_left_gain', '_pcm_right_gain')
+DATA = {key: DATA_OFFSETS[key] for key in EXTERNALS[1:]}
+CODE_SHA256 = '3ed44152e33a329b0889b083b07c2cebad86fb001d7917d567e0562dd8607f8e'
+RECORD_SHA256 = 'e4682e04c533ecd4169120dd93d51ce060f8dfa04ff81ac68eeb22f7176ab9d9'
+
+
+def verify_context(blob):
+    """Check the whole object without supplying any placement or fixup data."""
+    segments, publics, externals, groups, fixups = parsed_leaf_object(bytes(blob))
+    if (len(segments) < 2 or segments[1]['cls'] != 'CODE'
+            or any(s and s['data'] for s in segments[2:])):
+        raise ValueError('PCM segment layout differs')
+    raw = bytes(segments[1]['data'])
+    if len(raw) != SIZE or sha256(raw).hexdigest() != CODE_SHA256:
+        raise ValueError('PCM code differs')
+    expected = []
+    end = 0
+    for name, (start, size, _) in OWNERS.items():
+        if start != end or size <= 0:
+            raise ValueError('Incomplete PCM function range')
+        expected.append((1, start, name))
+        end += size
+    if end != SIZE or list(publics) != expected:
+        raise ValueError('PCM public order or size differs')
+    if tuple(externals) != EXTERNALS or len(fixups) != 480:
+        raise ValueError('PCM declarations or fixup count differ')
+    if context_record_digest(context_records(externals, groups, fixups)) != RECORD_SHA256:
+        raise ValueError('PCM ordered fixups differ')

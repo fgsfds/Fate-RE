@@ -3,6 +3,22 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+The [PCM input mixer](../src/runtime/audio_input_pcm.c) now compiles as
+128 complete functions in one 6,976-byte object. It replaces 190 placements
+from two objects, including 37 separately compiled byte loads. Each 8-bit
+reader keeps the incoming low byte and replaces the high byte. Watcom
+10.5 with `/3r /s /bt=dos` emits all 96 zero extensions before the gain
+multiplications and 13 more signed conversions after them. This moves
+327 bytes from inline assembly to C. The mixer retains 2,656 inline bytes.
+
+The [object check](../tools/pcm_byte_layout.py) pins the public order,
+unbound CODE and all 480 ordered symbolic fixups. The [byte checks](../tools/check_pcm_byte_sections.py)
+exercise all 96 high-byte loads with distinct incoming registers and a
+guarded source buffer. The [loop checks](../tools/check_pcm_mixer.py)
+run five cases per function and verify gains, channel order, fractional
+carry, memory accesses and cursor positions. The two suites reject eight
+deliberate errors.
+
 The [geometry queries](../src/engine/hitscan.c) now share a translation
 unit. Both compilers generate the register saves, stack cleanup and
 shared return jumps for the 271-byte segment and 246-byte ray tests.
@@ -1210,12 +1226,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 369,050 | 89.005% |
+| Compiler-generated instructions | 369,377 | 89.084% |
 | Compiler tables and alignment | 2,722 | 0.656% |
-| Inline assembly in C objects | 18,024 | 4.347% |
+| Inline assembly in C objects | 17,697 | 4.268% |
 | Standalone assembly, tables and alignment | 24,843 | 5.991% |
 | Unattributed code | 0 | 0.000% |
-| **Known assembly including inline assembly** | 42,867 | 10.338% |
+| **Known assembly including inline assembly** | 42,540 | 10.260% |
 
 The audit accounts for every CODE byte, including tables and alignment.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.
