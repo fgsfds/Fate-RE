@@ -77,7 +77,9 @@
     ["player_geometry_2c8_", 595, 614, 177845],
     ["player_geometry_2e8_", 614, 619, 177877],
     ["player_geometry_2f9_", 619, 624, 177894],
-    ["player_geometry_305_", 631, 634, 177906],
+    ["player_geometry_305_", 631, 634, 177906]
+  ],
+  "control_sections": [
     ["player_geometry_315_", 651, 662, 177922],
     ["player_geometry_328_", 673, 687, 177941],
     ["player_geometry_33a_", 693, 695, 177959],

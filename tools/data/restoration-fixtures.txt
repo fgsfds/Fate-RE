@@ -438,10 +438,11 @@ check_board_late {exe} {build} | blatemov blatefld benvpuls bplanes bpprims bmfi
 check_board_late_fields {exe} {build}/blatefld.obj | blatefld
 check_player_horizontal {exe} {build} | phoriz pmfields
 check_player_motion_fields {exe} {build}/pmfields.obj | pmfields
-check_player_geometry {exe} {build} | pgeom pgfields phoriz pmfields
+check_player_turn {exe} {build}/pturn.obj | pturn
+check_player_geometry {exe} {build} | pturn pgeom pgfields phoriz pmfields
 check_player_geometry_fields {exe} {build}/pgfields.obj | pgfields
-check_player_entry {exe} {build} | pentry pstrafe phoriz pmfields pgeom pgfields pprefix phlane pptail
-check_player_mouse {exe} {build} | pmouse pentry pstrafe phoriz pmfields pgeom pgfields pprefix phlane pptail
+check_player_entry {exe} {build} | pturn pentry pstrafe phoriz pmfields pgeom pgfields pprefix phlane pptail
+check_player_mouse {exe} {build} | pturn pmouse pentry pstrafe phoriz pmfields pgeom pgfields pprefix phlane pptail
 check_player_vertical {exe} {build} | pvpose pvert pvtarg pvinput pvwater
 check_player_z {exe} {build} | pvpose pzmove
 check_player_pose {exe} {build} | pvpose ppose pposfld

@@ -263,7 +263,8 @@ def main(exe,build):
     mixed=bytearray(owner);refs=pointer_range(pointers,0x2b3ed,len(owner))
     claimed=set();total=data=new=0
     for module,unit in (('bind_player_horizontal_sections','phoriz'),('bind_player_motion_fields','pmfields'),
-            ('bind_player_geometry_sections','pgeom'),('bind_player_geometry_fields','pgfields')):
+            ('bind_player_geometry_sections','pgeom'),('bind_player_geometry_fields','pgfields'),
+            ('bind_player_turn','pturn')):
         binder=import_module(module);obj=(build/(unit+'.obj')).read_bytes();binder.verify_context(obj)
         for symbol,a,b,address in binder.SECTIONS:
             if not ENTRY<=address<END:continue
@@ -277,7 +278,7 @@ def main(exe,build):
             if address>=0x2b659:new+=len(body)
             refs={p:v for p,v in refs.items() if not at<=p<at+len(body)}
             refs.update({at+p:v+DS for p,v in fields.items()})
-    assert (total,data,new)==(722,53,345) and mixed==owner and len(refs)==305
+    assert (total,data,new)==(740,53,363) and mixed==owner and len(refs)==305
     assert refs==pointer_range(pointers,0x2b3ed,len(owner))
     actual=load(owner[0xb2:0x3db],pointer_range(pointers,ENTRY,END-ENTRY))
     placed=load(mixed[0xb2:0x3db],{p-0xb2:v for p,v in refs.items() if 0xb2<=p<0x3db})
@@ -307,7 +308,7 @@ def main(exe,build):
         except AssertionError:mutations+=1
         else:raise AssertionError('Geometry oracle accepted mutation')
     assert mutations==3
-    print('PASS:345 new C bytes,28 DATA,2 new calls;722 combined C bytes;16 original/placed/private oracles,3 mutations;four callbacks ABI-stubbed,valid player/sprite/ring bounds')
+    print('PASS:363 C bytes,28 DATA,2 calls;740 combined C bytes;16 original/placed/private oracles,3 mutations;four callbacks ABI-stubbed,valid player/sprite/ring bounds')
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)

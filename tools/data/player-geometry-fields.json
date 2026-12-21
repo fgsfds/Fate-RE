@@ -26,9 +26,6 @@
   "sections": [
     ["player_geometry_field_26f_", 0, 4, 177756],
     ["player_geometry_field_30f_", 5, 9, 177916],
-    ["player_geometry_field_336_", 10, 14, 177955],
-    ["player_geometry_field_3a6_", 15, 18, 178067],
-    ["player_geometry_field_397_", 19, 22, 178052],
     ["player_geometry_field_273_", 23, 26, 177760],
     ["player_geometry_field_276_", 27, 34, 177763],
     ["player_geometry_field_2fe_", 27, 34, 177899],
@@ -47,7 +44,12 @@
     ["player_geometry_field_2a8_", 100, 102, 177813],
     ["player_geometry_field_2e2_", 103, 109, 177871],
     ["player_geometry_field_2ed_", 110, 116, 177882],
-    ["player_geometry_field_2f3_", 117, 123, 177888],
+    ["player_geometry_field_2f3_", 117, 123, 177888]
+  ],
+  "control_sections": [
+    ["player_geometry_field_336_", 10, 14, 177955],
+    ["player_geometry_field_3a6_", 15, 18, 178067],
+    ["player_geometry_field_397_", 19, 22, 178052],
     ["player_geometry_field_352_", 124, 131, 177983],
     ["player_geometry_field_37b_", 135, 143, 178024],
     ["player_geometry_field_390_", 145, 147, 178045],

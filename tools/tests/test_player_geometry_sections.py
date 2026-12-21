@@ -39,12 +39,12 @@ class PlayerGeometrySections(unittest.TestCase):
                 self.assertEqual(module.verified_context_tables(blob,rows),())
                 with self.assertRaises(ValueError):module.verified_context_tables(blob,rows[:-1])
             counts.append((total,data,calls))
-        self.assertEqual(counts,[(213,14,2),(129,14,0)])
+        self.assertEqual(counts,[(62,5,2),(98,12,0)])
 
     def test_negative_omf_displacement_binds_real_history_base_minus_two(self):
         blob,model=fixture();site,name,relative,addend=next(r for r in motion.MODEL['fixups'] if r[3]>=0x80000000)
         self.assertFalse(relative);self.assertEqual(addend,0xfffffffe)
-        symbol,a,b,address=next(r for r in motion.SECTIONS if r[1]<=site<r[2])
+        symbol,a,b,address=next(r for r in motion.CONTROL_SECTIONS if r[1]<=site<r[2])
         with patch.dict(motion.MODEL,model):
             body,refs=motion.bind_section(blob,symbol,address,{})
             self.assertEqual(refs[site-a],motion.DATA[name]-2)
@@ -59,7 +59,7 @@ class PlayerGeometrySections(unittest.TestCase):
 
     def test_signed_addend_underflow_is_not_silently_wrapped_to_a_fake_pointer(self):
         blob,model=fixture();site,name,_,_=next(r for r in motion.MODEL['fixups'] if r[3]>=0x80000000)
-        symbol,a,b,address=next(r for r in motion.SECTIONS if r[1]<=site<r[2])
+        symbol,a,b,address=next(r for r in motion.CONTROL_SECTIONS if r[1]<=site<r[2])
         with patch.dict(motion.MODEL,model),patch.dict(motion.DATA,{name:1}),self.assertRaisesRegex(ValueError,'DATA target overflow'):
             motion.bind_section(blob,symbol,address,{})
 
@@ -77,14 +77,14 @@ class PlayerGeometrySections(unittest.TestCase):
             with self.subTest(at=at),patch.dict(fields.MODEL,model),self.assertRaises(ValueError):fields.verify_context(blob)
 
     def test_reused_cursor_zero_cannot_receive_an_unselected_private_jump(self):
-        source=next(r for r in motion.SECTIONS if r[0]=='player_geometry_383_')
+        source=next(r for r in motion.CONTROL_SECTIONS if r[0]=='player_geometry_383_')
         blob,model=fixture(mutate=lambda raw:raw.__setitem__(slice(0,5),b'\xe9'+pack('<i',source[1]-5)))
         with patch.dict(motion.MODEL,model),self.assertRaisesRegex(ValueError,'ambiguous source'):
             motion.verify_context(blob)
 
     def test_continuation_cannot_overlap_first_copy_of_reused_zero(self):
         blob,model=fixture()
-        first=next(r for r in motion.SECTIONS if r[0]=='player_geometry_383_')
+        first=next(r for r in motion.CONTROL_SECTIONS if r[0]=='player_geometry_383_')
         anchors=dict(motion.MODEL['continuations']);anchors[next(iter(anchors))]=first[3]
         with patch.dict(motion.MODEL,dict(model,continuations=anchors)),self.assertRaisesRegex(ValueError,'retained continuation ownership'):
             motion.verify_context(blob)

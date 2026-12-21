@@ -15,13 +15,16 @@ EPILOGUE=bytes.fromhex('83c41c5d5f5e5a595bc3')
 SIZE=MODEL['size']
 DATA,FUNCTIONS=MODEL['data'],MODEL['functions']
 SECTIONS=tuple(tuple(row) for row in MODEL['sections'])
+# The earlier compiler output still supplies independent comparison cases.
+# Only SECTIONS may contribute bytes to the active build.
+CONTROL_SECTIONS=tuple(tuple(row) for row in MODEL['control_sections'])
 @lru_cache(maxsize=8)
 def verify_context(blob):
     if (SECTIONS.count(ENTRY_SECTION)!=1 or SECTIONS.count(EXIT_SECTION)!=1
             or tuple(tuple(r) for r in MODEL['publics'])!=((1,0,'player_motion_entry_'),)
             or SIZE!=0x43a):
         raise ValueError('Player entry/outer return ownership differs')
-    ordinary=tuple(r for r in SECTIONS if r!=EXIT_SECTION)
+    ordinary=tuple(r for r in SECTIONS if r!=EXIT_SECTION)+CONTROL_SECTIONS
     if any(a<0x43a and b>0x430 for _,a,b,_ in ordinary):
         raise ValueError('Player outer return source is already owned')
     raw,fields=guard.verify_context(bytes(blob),MODEL,ordinary,owner_bounds=OWNER_BOUNDS)
@@ -50,6 +53,6 @@ def verify_outer_return(raw,fields):
         if 0x430<i.operands[0].imm<0x43a:
             raise ValueError('Player branch enters outer return interior')
 def bind_section(blob,symbol,address=None,code_bindings=None):
-    return guard.bind_section(blob,symbol,address,code_bindings,model=MODEL,sections=SECTIONS,verify=verify_context)
+    return guard.bind_section(blob,symbol,address,code_bindings,model=MODEL,sections=SECTIONS+CONTROL_SECTIONS,verify=verify_context)
 def verified_context_tables(blob,rows):
     return guard.verified_context_tables(blob,rows,sections=SECTIONS,bind=bind_section)

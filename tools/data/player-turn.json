@@ -1,0 +1,44 @@
+{
+  "size": 209,
+  "sha256": "f71278a8ff12d0ec74613820071334f38daaa5ce4edb8c296c907815f50e8e20",
+  "publics": [
+    [1, 0, "update_player_turn_"]
+  ],
+  "externals": [null, "_horizontal_turn", "_horizontal_turn_index", "_horizontal_turn_history", "_horizontal_angle"],
+  "flat_groups": [2],
+  "fixups": [
+    [12, "_horizontal_turn", false, 0],
+    [69, "_horizontal_turn_index", false, 0],
+    [80, "_horizontal_turn_index", false, 0],
+    [94, "_horizontal_turn_index", false, 0],
+    [101, "_horizontal_turn_index", false, 0],
+    [111, "_horizontal_turn_history", false, 0],
+    [123, "_horizontal_turn_history", false, 0],
+    [159, "_horizontal_angle", false, 0],
+    [169, "_horizontal_angle", false, 0],
+    [176, "_horizontal_angle", false, 1],
+    [194, "_horizontal_turn_history", false, 4294967294]
+  ],
+  "data": {"_horizontal_turn": 371854, "_horizontal_turn_index": 545368, "_horizontal_turn_history": 545370, "_horizontal_angle": 405644},
+  "functions": {},
+  "owner_bounds": [177920, 178120],
+  "owner_boundaries": [177920, 177922, 177925, 177927, 177933, 177935, 177941, 177943, 177948, 177950, 177955, 177959, 177961, 177964, 177967, 177969, 177971, 177973, 177975, 177978, 177980, 177983, 177990, 177991, 177994, 178001, 178004, 178006, 178008, 178015, 178022, 178024, 178032, 178034, 178036, 178044, 178045, 178047, 178050, 178052, 178055, 178060, 178062, 178065, 178067, 178070, 178072, 178080, 178082, 178090, 178098, 178100, 178102, 178104, 178105, 178107, 178115, 178118, 178120],
+  "continuations": {"203": 178120},
+  "branches": [
+    [18, 183, 178100],
+    [24, 33, 177950],
+    [31, 38, 177955],
+    [52, 66, 177983],
+    [56, 63, 177980],
+    [61, 66, 177983],
+    [87, 98, 178015],
+    [117, 130, 178047],
+    [133, 119, 178036],
+    [181, 203, 178120],
+    [185, 198, 178115],
+    [201, 187, 178104]
+  ],
+  "sections": [
+    ["player_turn_phase", 3, 203, 177920]
+  ]
+}

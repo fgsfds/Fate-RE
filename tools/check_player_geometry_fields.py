@@ -7,7 +7,7 @@ from check_start_hook import DS,image
 from check_board_hinge_fields import arithmetic_flags
 from check_player_motion_fields import logical_flags
 from check_player_horizontal import REG,INITIAL,FRAME,PRIVATE,CALLER,MASK,s16,load
-from bind_player_geometry_fields import DATA,MODEL,SECTIONS,verify_context,bind_section
+from bind_player_geometry_fields import DATA,MODEL,SECTIONS,CONTROL_SECTIONS,verify_context,bind_section
 from verify_c_leaf import bind_leaf_details,verify_leaf_relocations,TARGET_SHA256
 from le_fixups import read_le_fixups,pointer_range
 from unicorn import Uc,UC_ARCH_X86,UC_MODE_32
@@ -125,7 +125,7 @@ def main(exe,obj_path):
     reference=exe.read_bytes();assert checksum(reference)==TARGET_SHA256
     memory=image(reference);pointers=read_le_fixups(reference)['pointers'];obj=obj_path.read_bytes();verify_context(obj)
     privates={};comparisons=0
-    for alias,a,b,address in SECTIONS:
+    for alias,a,b,address in SECTIONS+CONTROL_SECTIONS:
         public=next(name for _,start,name in reversed(MODEL['publics']) if start<=a)
         if public not in privates:
             body,refs=bind_leaf_details(obj,public,DATA,address=PRIVATE)
@@ -141,7 +141,7 @@ def main(exe,obj_path):
             assert replay(memory,public,actual,address,i)==replay(memory,public,placed,address,i)
             comparisons+=1
     assert comparisons==232 and len(privates)*len(VECTORS)==224
-    print('PASS:129 C helper bytes,14 DATA;232 placed comparisons,224 private calls;EBP getter/output,store-turn wrapper,partial words,valid object bounds and defined flags')
+    print('PASS:98 active and 31 control C bytes,14 DATA;232 comparisons,224 private calls;EBP getter/output,store-turn wrapper,partial words,valid object bounds and defined flags')
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)

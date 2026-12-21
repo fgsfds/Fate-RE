@@ -41,7 +41,7 @@ class PlayerEntrySections(unittest.TestCase):
                 self.assertEqual(module.verified_context_tables(blob,rows),())
                 with self.assertRaises(ValueError):module.verified_context_tables(blob,rows[:-1])
             counts.append((total,data,calls))
-        self.assertEqual(counts,[(98,7,1),(2,0,0)])
+        self.assertEqual(counts,[(96,7,1),(2,0,0)])
 
     def test_nine_byte_entry_and_private_return_are_complete_context(self):
         _,model=fixture(entry)
