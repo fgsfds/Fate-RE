@@ -1,11 +1,11 @@
-"""Complete pose, use and activation body with two private coordinate locals and one shared exit."""
+"""Complete use and activation body with two private coordinate locals and one shared exit."""
 from functools import lru_cache
 import json
 from pathlib import Path
 import player_motion_context as guard
 MODEL=json.loads((Path(__file__).parent/'data/player-activation-context.json').read_text())
 PUBLICS=tuple(row[2] for row in MODEL['publics'])
-OWNER_BOUNDS=(0x2bbee, 0x2c27a)
+OWNER_BOUNDS=(0x2bdd8, 0x2c27a)
 SIZE=MODEL['size']
 DATA,FUNCTIONS=MODEL['data'],MODEL['functions']
 SECTIONS=tuple(tuple(row) for row in MODEL['sections'])

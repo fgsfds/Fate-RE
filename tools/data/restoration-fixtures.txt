@@ -441,22 +441,22 @@ check_player_geometry {exe} {build} | pgeom pgfields phoriz pmfields
 check_player_geometry_fields {exe} {build}/pgfields.obj | pgfields
 check_player_entry {exe} {build} | pentry pstrafe phoriz pmfields pgeom pgfields pprefix phlane pptail
 check_player_mouse {exe} {build} | pmouse pentry pstrafe phoriz pmfields pgeom pgfields pprefix phlane pptail
-check_player_vertical {exe} {build} | pvert pvtarg pvinput pvwater
-check_player_z {exe} {build} | pzmove
-check_player_pose {exe} {build} | pactiv ppose pposfld
+check_player_vertical {exe} {build} | pvpose pvert pvtarg pvinput pvwater
+check_player_z {exe} {build} | pvpose pzmove
+check_player_pose {exe} {build} | pvpose ppose pposfld
 check_player_use {exe} {build} | pactiv puse pusefld
 check_player_activation {exe} {build} | pactiv pactfld pactile
-check_player_interaction {exe} {build} | pactiv
+check_player_interaction {exe} {build} | pvpose pactiv
 check_player_weapon {exe} {build} | pweap
 check_draw_weapon_overlay {exe} {build}/weapover.obj | weapover
 check_player_entry_fields {exe} {build} | pentfld
 check_player_entry_input {exe} {build} | pentfld pentinp
 check_player_activation_fields {exe} {build} | pactfld
 check_player_activation_tiles {exe} {build} | pactile
-check_player_vertical_target {exe} {build} | pvtarg
-check_player_vertical_input {exe} {build} | pvinput
-check_player_vertical_water {exe} {build} | pvwater
-check_player_pose_fields {exe} {build} | pactiv pposfld
+check_player_vertical_target {exe} {build} | pvpose pvtarg
+check_player_vertical_input {exe} {build} | pvpose pvinput
+check_player_vertical_water {exe} {build} | pvpose pvwater
+check_player_pose_fields {exe} {build} | pvpose pposfld
 check_player_use_fields {exe} {build} | pactiv pusefld
 check_player_prefix_fields {exe} {build} | pprefix
 check_player_horizontal_lane_fields {exe} {build} | phlane pentry pmouse

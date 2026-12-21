@@ -86,6 +86,22 @@ names differed by one character in length. The first differing field was
 the LE loader section size at file offset 0x2cb8. Holding `trial.exe`
 constant made the archive and replay byte-identical.
 
+## Incremental checks
+
+After a clean build, advancing just `slpsqrt.h` in the same DOS stage
+rebuilt `slphgt.obj` and `state.obj`, regenerated `engine.lib` and relinked
+all three images. The other six objects stayed untouched. Each image
+retained the clean hash above. In the separate `native` stage, advancing
+`bufbyte.h` rebuilt `engunit.obj` and `native.lib`.
+
+Each changed object differed only in the named header's four-byte
+timestamp and the checksum of its OMF `80 E9` dependency comment.
+The affected library members also changed their WLIB time comment.
+Matching-decomp 2.5.176 reports both with `watcom_dependency_changes`.
+Compare full objects with `diff --extract`, including the BSS-only
+`state.obj`. Use `lib-diff` for libraries. These comparisons still report
+unequal payloads. Compare the linked images separately.
+
 ## Compiler-generated shared returns
 
 The stage checks DOS name collisions and every quoted local include

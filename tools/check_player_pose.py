@@ -34,13 +34,22 @@ def state(case,scene=None):
     for n,v in dict(x=10000,y=-5000,z=20000,velocity=81,view=100,status=100).items():w32(arrays,n,p,case.get(n,v))
     arrays['mode'][p]=case.get('mode',0);w16(arrays,'mapping',p,case.get('initial_mapping',1));w16(arrays,'sector',p,sector);w16(arrays,'angles',p,case.get('angle',123))
     pack_into('<i',arrays['sectors'],40*sector+8,case.get('floor',50000))
+    expected,calls=apply_pose(case,arrays)
+    buttons=case.get('buttons',0)
+    frame=bytearray(b'\x67'*28);pack_into('<I',frame,24,0xa57c0000|buttons);ef=bytearray(frame);pack_into('<I',ef,12,p)
+    initial=dict(eax=0x8a9b1035,ebx=0x9bac2461,ecx=0x7ab63957,edx=0xa5c90018,esi=0xa5510000|p,edi=0xdab10536,ebp=0x7fac1982,esp=FRAME,flags=0x8d7)
+    return initial,arrays,expected,frame,ef,calls
+
+def apply_pose(case,arrays):
+    p=case.get('player',0)
+    sector=unpack_from('<h',arrays['sector'],2*p)[0]
     expected={n:bytearray(v) for n,v in arrays.items()};calls=[]
     z=r32(expected,'z',p)
-    limit=s32(case.get('ceiling_hit',40000)-1024)
+    limit=s32(unpack_from('<i',arrays['range'],16)[0]-1024)
     if limit<z:z=limit;w32(expected,'velocity',p,0)
-    limit=s32(case.get('ceiling_z',0)+1024)
+    limit=s32(unpack_from('<i',arrays['range'])[0]+1024)
     if limit>z:z=limit;w32(expected,'velocity',p,0)
-    limit=s32(case.get('floor',50000)-1024)
+    limit=s32(unpack_from('<i',arrays['sectors'],40*sector+8)[0]-1024)
     if limit<z:z=limit
     w32(expected,'z',p,z)
     view=r32(expected,'view',p);buttons=case.get('buttons',0)
@@ -60,12 +69,12 @@ def state(case,scene=None):
     status=r32(expected,'status',p);after_sector=case.get('after_sector',sector);count=case.get('after_count',case.get('count',6))
     damage=status>=0 and (after_sector<0 or after_sector>=count or s32(unpack_from('<i',expected['range'])[0]+2048)>unpack_from('<i',expected['range'],16)[0])
     if damage:
-        seed=(0xa5a51234*27584621+1)&0xffffffff;pack_into('<I',expected['seed'],0,seed)
+        seed=(unpack_from('<I',expected['seed'])[0]*27584621+1)&0xffffffff;pack_into('<I',expected['seed'],0,seed)
         calls.extend([('rng',),('sound',DS+0x552,4032+((seed>>16)&127),64,ADDR['x']+4*p,ADDR['y']+4*p,1),('status',p,-3)])
         w32(expected,'status',p,case.get('damage_status',73))
-    frame=bytearray(b'\x67'*28);pack_into('<I',frame,24,0xa57c0000|buttons);ef=bytearray(frame);pack_into('<I',ef,12,p)
-    initial=dict(eax=0x8a9b1035,ebx=0x9bac2461,ecx=0x7ab63957,edx=0xa5c90018,esi=0xa5510000|p,edi=0xdab10536,ebp=0x7fac1982,esp=FRAME,flags=0x8d7)
-    return initial,arrays,expected,frame,ef,calls
+    return expected,calls
+
+
 def make_callbacks(case):
     pending=None;traces=[]
     def handler(machine,pc,seen):

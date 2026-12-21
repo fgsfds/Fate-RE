@@ -3,27 +3,42 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
-[Player pose, wall use and activation](../src/fate/player_activation_motion.c)
-now occupy one 1,676-byte C body. Watcom 10.5 with `/3r /s /or /bt=dos`
-generates all 42 branches. The latest change folds 55 pose spans and
-eight assembly branches into the interaction phase, gaining 20 compiler
-bytes. The earlier use change gained 43. All 118 data operands and 22
-calls match. The earlier sources remain independent test controls.
+[Vertical movement, Z integration and pose](../src/fate/player_vertical_pose.c)
+and [wall use and activation](../src/fate/player_activation_motion.c) cover
+2,573 consecutive bytes before weapon handling. Watcom 10.5 and 10.0a
+both reproduce the two bodies with `/3r /s /or /bt=dos`. They use the same
+[packed layouts](../src/fate/plgeom.h).
 
-The sprite update saves its player number at ESP+12. The word and dword
-indices come from the same register. After the callback the code reads
-the sprite mapping and angle again. Each damage path has its own sound
-call and then shares the status adjustment. Four exits reach the weapon
-phase with ESP unchanged. In the separately callable object they share
-the return that releases the two coordinate locals.
+| Body | CODE | Data references | Calls | Branches |
+| --- | ---: | ---: | ---: | ---: |
+| Movement through pose | 1,387 | 101 | 12 | 43 |
+| Wall use through activation | 1,186 | 83 | 16 | 29 |
+
+Moving the boundary to wall use lets Watcom spill the sector pointer
+at ESP+16 during clipping. The player index saved at ESP+12 survives
+the sprite callback. The movement function reserves 20 bytes and reads
+the input at ESP+24. A separate call to the interaction function has
+two coordinate locals and an inherited event at ESP+20. Neither private
+prologue nor cleanup enters the game. The original path shares one
+frame across these phases. Recovering the surrounding function remains
+a prerequisite for a conventional link.
+
+The change replaces 91 previous vertical and Z placements plus the
+former combined pose and interaction body. Of 93 standalone assembly
+bytes, 85 now come from compiler instructions. The other eight match
+the `ksgn` expansion in the historical Build header and `keepaway`
+object code. The [helper check](../tools/build_inline_evidence.py)
+requires all eight bytes at raw `0x510f8` and a single measured call.
+It does not establish which source text the game originally used.
 
 The [complete interaction test](../tools/check_player_interaction.py)
-checks the original and relocated call in 233 cases. It compares live
-registers at wall use, activation and weapon handoff, plus calls, frame,
-tables and RNG state. The cases include damage followed by healing and
-callbacks that change the sprite, sector, angle or status. The [activation
-test](../tools/check_player_activation.py) also exercises 63 isolated
-suffix cases.
+checks the original path and both relocated calls in 440 cases.
+It compares registers, frame, tables, RNG state and calls at the Z,
+pose, use, activation and weapon boundaries. It follows a changed
+sector and water sound through damage and healing and rejects five
+altered branches. External clipping, sprite updates, status changes
+and event dispatch use ABI stubs. The earlier split C implementations
+remain independent controls.
 
 [Masked portal drawing](BUILD-SOURCE-REFERENCES.md#masked-portal-drawing)
 now uses one 1,335-byte C function in place of 100 C spans and 35
@@ -963,12 +978,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 365,658 | 88.187% |
+| Compiler-generated instructions | 365,743 | 88.208% |
 | Compiler tables and alignment | 2,722 | 0.656% |
-| Inline assembly in C objects | 17,929 | 4.324% |
-| Standalone assembly, tables and alignment | 28,330 | 6.832% |
+| Inline assembly in C objects | 17,937 | 4.326% |
+| Standalone assembly, tables and alignment | 28,237 | 6.810% |
 | Unattributed code | 0 | 0.000% |
-| **Known assembly including inline assembly** | 46,259 | 11.156% |
+| **Known assembly including inline assembly** | 46,174 | 11.136% |
 
 The audit accounts for every CODE byte, including tables and alignment.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.

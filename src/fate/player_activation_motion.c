@@ -1,4 +1,4 @@
-/* Player pose, wall use and activation before weapon handling.
+/* Player use and activation between pose and weapon handling.
    The owner supplies the frame, player in SI and initialized event and
    input words at ESP+20 and ESP+24. A direct call puts the two coordinate
    locals and return slot before the same 16-byte frame suffix.
@@ -10,14 +10,9 @@ typedef union {
     unsigned char byte[4];
 } WordHome;
 
-#pragma pack(push,1)
-typedef struct {
-    short wallptr, wallnum;
-    long ceilingz, floorz;
-    unsigned char before_hitag[24];
-    short hitag, extra;
-} ActivationSector;
+#include "plgeom.h"
 
+#pragma pack(1)
 typedef struct {
     long x, y;
     short point2, nextwall, nextsector, cstat, picnum, overpicnum;
@@ -25,20 +20,10 @@ typedef struct {
     unsigned char pal, xrepeat, yrepeat, xpanning, ypanning;
     short lotag, hitag, extra;
 } ActivationWall;
+#pragma pack()
 
 typedef struct {
-    long x, y, z;
-    short cstat, picnum;
-    signed char shade;
-    unsigned char pal, clipdist, filler, xrepeat, yrepeat;
-    signed char xoffset, yoffset;
-    short sectnum, statnum, angle, owner, xvel, yvel, zvel, lotag, hitag, extra;
-} ActivationSprite;
-#pragma pack(pop)
-
-typedef struct {
-    long sprite_player;
-    unsigned long prior_slot;
+    unsigned long prior_slots[2];
     long event_word;
     unsigned long input_home;
 } ActivationFrameSuffix;
@@ -47,17 +32,13 @@ typedef struct {
     long y, x;
 } ActivationPoint;
 
-typedef char activation_sector_size[sizeof(ActivationSector)==40 ? 1 : -1];
 typedef char activation_wall_size[sizeof(ActivationWall)==32 ? 1 : -1];
-typedef char activation_sprite_size[sizeof(ActivationSprite)==44 ? 1 : -1];
 typedef char activation_suffix_size[sizeof(ActivationFrameSuffix)==16 ? 1 : -1];
 typedef char activation_point_size[sizeof(ActivationPoint)==8 ? 1 : -1];
 
 extern volatile short activation_latch[16];
 extern volatile short activation_near_sector, activation_near_wall, activation_near_sprite;
-extern volatile ActivationSector activation_sectors[1024];
 extern volatile ActivationWall activation_walls[8192];
-extern volatile ActivationSprite activation_sprites[4096];
 extern const char activation_sound[];
 
 /* ESI still holds the player at the weapon handoff. The wall
@@ -112,8 +93,7 @@ extern void play_positioned_sound(const char *, int, int, volatile long *, volat
 
 #define ADD32(a,b) ((long)((unsigned long)(a)+(unsigned long)(b)))
 #define WALL_AT(at) (*(volatile ActivationWall *)((volatile unsigned char *)&activation_walls+(at)))
-#define SPRITE_AT(at) (*(volatile ActivationSprite *)((volatile unsigned char *)&activation_sprites+(at)))
-#define SECTOR_HITAG(at) (*(volatile short *)((volatile unsigned char *)&activation_sectors+(at)*8+36))
+#define SECTOR_HITAG(at) (SECTOR_AT((at)*8).hitag)
 
 extern volatile short use_held_wall[16], use_heal_timer[16];
 
@@ -139,17 +119,6 @@ extern long live_edi(void);
 #pragma aux live_edi = "" value [edi] modify exact [];
 extern long edi(long);
 #pragma aux edi = "" parm [edi] value [edi] modify exact [];
-extern unsigned long live_eax(void);
-#pragma aux live_eax = "" value [eax] modify exact [];
-extern unsigned long live_edx(void);
-#pragma aux live_edx = "" value [edx] modify exact [];
-/* Reserve the scratch registers while Watcom assigns the view to
-   EBP. The invalid-sector path keeps the scaled player offset in EAX
-   and forms the Y base in EDX. Neither constraint emits instructions. */
-extern void reserve_view(void);
-#pragma aux reserve_view = "" modify exact [ebx ecx edx edi];
-extern long before_y(long);
-#pragma aux before_y = "" parm [eax] value [eax] modify exact [edx];
 extern short bx(short);
 #pragma aux bx = "" parm [bx] value [bx] modify exact [];
 extern unsigned char bh(unsigned char);
@@ -170,18 +139,6 @@ enum { WALL_PICNUM = 16, WALL_OVERPICNUM = 18, WALL_LOTAG = 26 };
     (*(volatile short *)((volatile unsigned char *)&walls_and_sine + \
         ((at) + sizeof(walls_and_sine.sine) + (field))))
 
-extern volatile short horizontal_player_sprite[16];
-extern volatile long horizontal_ceiling_z, horizontal_ceiling_hit;
-extern volatile long vertical_velocity[16];
-extern volatile unsigned char pose_player_mode[16];
-extern volatile long board_state_5ae1c[16];
-extern volatile short pose_numsectors;
-extern const char pose_damage_sound[];
-extern int setsprite(int, long, long, long);
-#pragma aux setsprite parm [eax] [edx] [ebx] [ecx] value [eax] modify exact [eax ebx ecx edx];
-#define SUB32(a,b) ((long)((unsigned long)(a)-(unsigned long)(b)))
-#define LONG_AT(array,offset) (*(volatile long *)((volatile unsigned char *)&(array)+(offset)))
-
 long update_player_activation(long raw_player, volatile ActivationFrameSuffix frame);
 #pragma aux update_player_activation parm caller [esi] [] value [ebp] modify exact [eax ebx ecx edx edi];
 
@@ -199,130 +156,6 @@ long update_player_activation(long raw_player, volatile ActivationFrameSuffix fr
     short held, new_tile, timer_word;
     WordHome tag_bits, input_bits;
 
-    long damage, adjusted, range_x, range_y, ceiling, floor, hit_z, z, view, shifted, sprite_index;
-    unsigned long mode, sprite_offset;
-    short facing, checked_sector;
-
-    /* Apply the live range and floor limits in their original order. */
-    player=(long)eax((short)raw_player);
-    ceiling=(long)edx(horizontal_ceiling_hit);
-    player_offset=eax((unsigned long)player<<2);
-    ceiling=(long)edx(SUB32(ceiling,0x400));
-    if (ceiling<LONG_AT(horizontal_z,player_offset)) {
-        LONG_AT(horizontal_z,player_offset)=ceiling;
-        LONG_AT(vertical_velocity,player_offset)=(long)edx(0);
-    }
-
-    player=(long)eax((short)raw_player);
-    ceiling=(long)edx(horizontal_ceiling_z);
-    player_offset=eax((unsigned long)player<<2);
-    ceiling=(long)edx(ADD32(ceiling,0x400));
-    if (ceiling>LONG_AT(horizontal_z,player_offset)) {
-        long stopped=(long)ecx(0);
-        LONG_AT(horizontal_z,player_offset)=ceiling;
-        LONG_AT(vertical_velocity,player_offset)=stopped;
-    }
-
-    /* The pre-callback player sector names a valid Build sector. */
-    player=(long)edx((short)raw_player);
-    sector=(long)ebx(WORD_AT(horizontal_sector,(unsigned long)player*2));
-    sector_stride=eax((unsigned long)sector);
-    sector_stride=eax(sector_stride<<2);
-    sector_stride=eax(sector_stride+(unsigned long)sector);
-    floor=(long)ebx(LONG_AT(activation_sectors,sector_stride*8+8));
-    player_offset=eax((unsigned long)player);
-    player_offset=eax(player_offset<<2);
-    floor=(long)ebx(SUB32(floor,0x400));
-    if (floor<LONG_AT(horizontal_z,player_offset))
-        LONG_AT(horizontal_z,player_offset)=floor;
-
-    /* This per-player board value is interpolated in the frame renderer. */
-    player=(long)eax((short)raw_player);
-    (void)edx(0);
-    (void)dl(pose_player_mode[player]);
-    mode=live_edx();
-    if (mode!=3) {
-        (void)edx(frame.input_home);
-        (void)dh(0);
-        (void)dl((unsigned char)live_edx()&0x20);
-        if ((long)edx((short)live_edx())>0) {
-            player_offset=eax((unsigned long)player<<2);
-            view=LONG_AT(board_state_5ae1c,player_offset);
-            reserve_view();
-            if (view>0x30) {
-                shifted=(long)edx(view);
-                view=(long)ebx(view);
-                shifted=(long)edx(shifted>>4);
-                view=(long)ebx(SUB32(view,shifted));
-                LONG_AT(board_state_5ae1c,player_offset)=view;
-            }
-        }
-
-        (void)eax(frame.input_home);
-        (void)ah(0);
-        (void)al((unsigned char)live_eax()&0x10);
-        if ((long)eax((short)live_eax())>0) {
-            player=(long)eax((short)raw_player);
-            player_offset=eax((unsigned long)player<<2);
-            view=(long)ecx(LONG_AT(board_state_5ae1c,player_offset));
-            if (view<0x1000) {
-                shifted=(long)edx(view);
-                shifted=(long)edx(shifted>>4);
-                LONG_AT(board_state_5ae1c,player_offset)=edi(ADD32(view,shifted));
-            }
-        }
-    }
-
-    player=(long)eax((short)raw_player);
-    /* Save the unscaled index for valid-sector damage. EAX holds it
-       while Watcom scales EBP for dwords and then EDI for words. */
-    player_offset=player;
-    frame.sprite_player=player;
-    (void)eax(player);
-    player_offset<<=2;
-    player=(long)live_eax();
-    word_offset=(unsigned long)edi(player+player);
-    z=(long)ecx(LONG_AT(horizontal_z,player_offset));
-    range_y=(long)ebx(LONG_AT(horizontal_y,player_offset));
-    range_x=(long)edx(LONG_AT(horizontal_x,player_offset));
-    sprite_index=(long)eax(WORD_AT(horizontal_player_sprite,word_offset));
-    z=(long)ecx(ADD32(z,0x2000));
-    (void)setsprite(sprite_index,range_x,range_y,z);
-
-    /* Reload mapping and angle after the callback before testing status. */
-    sprite_index=(long)eax(WORD_AT(horizontal_player_sprite,word_offset));
-    sprite_offset=eax((unsigned long)sprite_index*sizeof(ActivationSprite));
-    facing=dx(WORD_AT(horizontal_angle,word_offset));
-    SPRITE_AT(sprite_offset).angle=facing;
-    if (LONG_AT(mouse_status,player_offset)<0)
-        goto use_wall;
-
-    checked_sector=cx(WORD_AT(horizontal_sector,word_offset));
-    if (checked_sector<0 || checked_sector>=pose_numsectors) {
-        player=edi((short)raw_player);
-        player_offset=before_y(eax((unsigned long)player));
-        range_y=(long)edx((unsigned long)&horizontal_y);
-        player_offset=eax(player_offset<<2);
-        play_positioned_sound(pose_damage_sound,(krand()&127UL)+4032,64,
-            (long *)((unsigned char *)&horizontal_x+player_offset),
-            (long *)((unsigned char *)range_y+player_offset),1);
-        damage=(long)edx(-3);
-        adjusted=(long)eax(edi(player));
-    } else {
-        ceiling=(long)eax(horizontal_ceiling_z);
-        hit_z=(long)edx(horizontal_ceiling_hit);
-        ceiling=(long)eax(ADD32(ceiling,0x800));
-        if (ceiling<=hit_z)
-            goto use_wall;
-        play_positioned_sound(pose_damage_sound,(krand()&127UL)+4032,64,
-            (long *)((unsigned char *)&horizontal_x+player_offset),
-            (long *)((unsigned char *)&horizontal_y+player_offset),1);
-        damage=(long)edx(-3);
-        adjusted=(long)eax(frame.sprite_player);
-    }
-    (void)adjust_player_status(adjusted,damage);
-
-use_wall:
     /* Any nonnegative held index was previously obtained from the wall table. */
     player=(short)raw_player;
     if (use_held_wall[player]>=0 && mouse_status[player]>=0) {
@@ -514,7 +347,7 @@ activation:
     index=cx(activation_near_sprite);
     if (index<0)
         goto exit_action;
-    offset=eax(eax((long)index)*sizeof(ActivationSprite));
+    offset=eax(eax((long)index)*sizeof(PlayerSprite));
     tags.word=dx(SPRITE_AT(offset).lotag);
     tags.byte[1]=dh(0);
     if ((long)edx(tags.word)!=4)
@@ -525,13 +358,13 @@ activation:
     dispatch_sprite_event((long)eax(tags.word));
 
     /* The original writes the widened tile to the same inherited word. */
-    offset=eax(eax((long)activation_near_sprite)*sizeof(ActivationSprite));
+    offset=eax(eax((long)activation_near_sprite)*sizeof(PlayerSprite));
     tile=(long)edx(SPRITE_AT(offset).picnum);
     frame.event_word=tile;
     if (tile==0x568)
         SPRITE_AT(offset).picnum=0x567;
     if (frame.event_word==0x567) {
-        offset=eax(eax((long)activation_near_sprite)*sizeof(ActivationSprite));
+        offset=eax(eax((long)activation_near_sprite)*sizeof(PlayerSprite));
         SPRITE_AT(offset).picnum=0x568;
     }
     if (frame.event_word==0x3aa) {
@@ -542,7 +375,7 @@ activation:
         short active;
         unsigned char cleared;
         play_sound(sound,sound_x,sound_y,flags);
-        offset=eax(eax((long)activation_near_sprite)*sizeof(ActivationSprite));
+        offset=eax(eax((long)activation_near_sprite)*sizeof(PlayerSprite));
         active=(short)ebx(0x3ab);
         cleared=dl(0);
         SPRITE_AT(offset).picnum=active;
@@ -550,7 +383,7 @@ activation:
         ((volatile unsigned char *)&SPRITE_AT(offset).hitag)[0]=cleared;
     }
 
-    offset=edx(edx((long)activation_near_sprite)*sizeof(ActivationSprite));
+    offset=edx(edx((long)activation_near_sprite)*sizeof(PlayerSprite));
     point.x=(long)eax(SPRITE_AT(offset).x);
     point.y=(long)eax(SPRITE_AT(offset).y);
     play_positioned_sound(activation_sound,(krand()&255UL)+3968,256,

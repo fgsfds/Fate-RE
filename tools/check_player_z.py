@@ -29,8 +29,14 @@ def state(case):
     for n,v in dict(z=10000,velocity=100,hit_x=0,hit_y=0).items():w32(arrays,n,p if n in ('z','velocity') else 0,case.get(n,v))
     sector=case.get('sector',2);assert 0<=p<16 and 0<=sector<8
     pack_into('<h',arrays['sector'],2*p,sector);pack_into('<i',arrays['sectors'],40*sector+8,case.get('floor',20000))
+    expected,calls=apply_z(p,arrays)
+    initial=dict(eax=0x8a9b1035,ebx=0x9bac2461,ecx=0x7ab63957,edx=0xa5c90018,esi=0xa5510000|p,edi=0xdab10536,ebp=0x7fac1982,esp=FRAME,flags=0x8d7)
+    return initial,arrays,expected,calls
+
+def apply_z(p,arrays,timer='timer'):
+    sector=unpack_from('<h',arrays['sector'],2*p)[0]
     expected={n:bytearray(v) for n,v in arrays.items()};calls=[]
-    z=s32(r32(expected,'z',p)+r32(expected,'velocity',p));floor=case.get('floor',20000)
+    z=s32(r32(expected,'z',p)+r32(expected,'velocity',p));floor=unpack_from('<i',arrays['sectors'],40*sector+8)[0]
     w32(expected,'z',p,s32(floor-1024) if z>floor else z)
     x,y=r32(expected,'hit_x',0),r32(expected,'hit_y',0)
     if x or y:
@@ -41,13 +47,14 @@ def state(case):
         if absolute(x)<4096:w32(expected,'hit_x',0,0)
         calls.append(('abs',y))
         if absolute(y)<4096:w32(expected,'hit_y',0,0)
-        pack_into('<h',expected['timer'],0,0)
+        pack_into('<h',expected[timer],0,0)
     else:
         velocity=r32(expected,'velocity',0);calls.append(('abs',velocity))
         if absolute(velocity)<20:
-            pack_into('<h',expected['defer'],0,0);pack_into('<h',expected['timer'],0,0)
-    initial=dict(eax=0x8a9b1035,ebx=0x9bac2461,ecx=0x7ab63957,edx=0xa5c90018,esi=0xa5510000|p,edi=0xdab10536,ebp=0x7fac1982,esp=FRAME,flags=0x8d7)
-    return initial,arrays,expected,calls
+            pack_into('<h',expected['defer'],0,0);pack_into('<h',expected[timer],0,0)
+    return expected,calls
+
+
 def replay(memory,code,case,private=False):
     initial,arrays,expected,wanted=state(case)
     uc=Uc(UC_ARCH_X86,UC_MODE_32);uc.mem_map(0,len(memory));uc.mem_write(0,bytes(memory));uc.mem_write(PRIVATE if private else ENTRY,code)

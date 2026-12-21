@@ -393,6 +393,31 @@ def overlay_evidence(rows, image, ledger):
                    evidence='GAME.C call order and verified Build helper')
 
 
+MOTION_SOURCE = 'src/fate/player_vertical_pose.c'
+SIGN_START = 0x510f8
+
+
+def motion_evidence(rows, image, ledger):
+    """Identify the Build helper, without inferring the original game source."""
+    inline = [r for r in rows if r.get('source') == MOTION_SOURCE
+              and r['implementation'] == 'inline assembly']
+    if len(inline) != 1 or ledger['pins'] != PINS:
+        return
+    row, = inline
+    sign = ledger['helpers'].get('ksgn', {})
+    if (row['component'] != 'Fate' or row['region'] != 'CODE'
+            or row['evidence'] != 'source role only' or row.get('object') != 'pvpose.obj'
+            or int(row['raw_offset'], 0) != SIGN_START or row['bytes'] != 8
+            or sign.get('bytes') != 8 or not sign.get('sites', {}).get('keepaway')
+            or digest(image[SIGN_START:SIGN_START+8]) != sign['sha256']):
+        return
+    source = (ROOT / MOTION_SOURCE).read_text(encoding='ascii')
+    if calls(source, 'update_vertical_pose')['ksgn'] == 1:
+        row.update(historical_assembly=True, historical_helper='ksgn',
+                   historical_function='update_vertical_pose',
+                   evidence='Complete signed damping helper matches Build PRAGMAS.H and ENGINE.OBJ')
+
+
 def partition(rows, sites):
     """Preserve measured assembly inside proven helpers. Leave all C owners intact."""
     starts = [lo for lo, *_ in sites]

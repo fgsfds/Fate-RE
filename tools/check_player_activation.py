@@ -185,8 +185,8 @@ def main(exe,build):
     pointers=read_le_fixups(ref)['pointers'];refs=pointer_range(pointers,owner_start,owner_size)
     (symbol,a,b,address),=binder.SECTIONS
     body,fields=binder.bind_section(blob,symbol,address,{})
-    assert (address,b-a,len(fields))==(ENTRY-PREFIX_SIZE,END-ENTRY+PREFIX_SIZE,118)
-    assert sum(f[2] for f in binder.MODEL['fixups'])==22
+    assert (address,b-a,len(fields))==(ENTRY-PREFIX_SIZE,END-ENTRY+PREFIX_SIZE,83)
+    assert sum(f[2] for f in binder.MODEL['fixups'])==16
     verify_leaf_relocations(body,fields,pointers,address,code_bindings={})
     at=address-owner_start
     mixed=bytearray(owner)
@@ -207,7 +207,7 @@ def main(exe,build):
     original=load(owner[ENTRY-owner_start:END-owner_start],pointer_range(pointers,ENTRY,END-ENTRY))
     placed=load(mixed[ENTRY-owner_start:END-owner_start],pointer_range(pointers,ENTRY,END-ENTRY))
     private,fields=bind_leaf_details(blob,'update_player_activation_',binder.DATA,address=PRIVATE,functions=binder.FUNCTIONS)
-    assert len(private)==1683
+    assert len(private)==1193
     assert private[:3]==bytes.fromhex('83ec08')
     assert private[-4:]==bytes.fromhex('83c408c3')
     private=load(private,{at:v+DS for at,v in fields.items()})

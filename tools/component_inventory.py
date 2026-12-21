@@ -578,6 +578,7 @@ def inventory(build, marker_path=None, *, watcom100a=False):
     sites = helpers.ranges(image, evidence, helper_ledger)
     final = list(helpers.partition(split_regions(rows, claims), sites))
     helpers.overlay_evidence(final, image, helper_ledger)
+    helpers.motion_evidence(final, image, helper_ledger)
     check_cover(final, 0, END)
     totals = defaultdict(Counter)
     roles = defaultdict(Counter)

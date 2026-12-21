@@ -152,6 +152,28 @@ ceilscan (long x1, long x2, long sectnum)
         self.assertTrue(all(next_step(r) == 'preserve original assembly' and
                             r['implementation'] == 'inline assembly' for r in raw))
 
+    def test_only_the_eight_byte_sign_expansion_is_original_assembly(self):
+        doc = json.loads(helpers.LEDGER.read_bytes())
+        image = bytearray(helpers.SIGN_START) + bytes.fromhex('01db19c039d81400')
+        hit = dict(source=helpers.MOTION_SOURCE, region='CODE', component='Fate',
+                   raw_offset=hex(helpers.SIGN_START), bytes=8, object='pvpose.obj',
+                   implementation='inline assembly', evidence='source role only')
+        for patch_row in (dict(raw_offset=hex(helpers.SIGN_START+1)), dict(bytes=7), dict(bytes=14),
+                          dict(object='pvert.obj'), dict(component='Build'), dict(region='DATA'),
+                          dict(evidence='other'), dict(implementation='compiler instructions')):
+            row = dict(hit, **patch_row)
+            helpers.motion_evidence([row], image, doc)
+            self.assertNotIn('historical_assembly', row)
+        helpers.motion_evidence([hit, hit.copy()], image, doc)
+        helpers.motion_evidence([hit], image[:-1], doc)
+        helpers.motion_evidence([hit], image, dict(doc, pins={}))
+        with patch.object(helpers, 'calls', return_value=Counter(ksgn=2)):
+            helpers.motion_evidence([hit], image, doc)
+        self.assertNotIn('historical_assembly', hit)
+        helpers.motion_evidence([hit], image, doc)
+        self.assertEqual(hit['historical_helper'], 'ksgn')
+        self.assertEqual(next_step(hit), 'preserve original assembly')
+
     def test_editor_helpers_require_complete_implementations(self):
         doc = json.loads(helpers.LEDGER.read_bytes())
         sites = doc['helpers']

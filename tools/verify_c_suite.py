@@ -7474,12 +7474,7 @@ OBJECT_NAMES.update({'player_entry_0_': 'pentry', 'player_entry_2a_': 'pentry', 
 
 OBJECT_NAMES.update({'mouse_sample': 'pmouse', 'mouse_player': 'pmouse', 'mouse_angle_add': 'pmouse', 'mouse_scale_index': 'pmouse', 'mouse_wrap_status': 'pmouse', 'mouse_latch_exit': 'pmouse', 'mouse_check_down': 'pmouse', 'mouse_check_up': 'pmouse', 'mouse_read_up': 'pmouse', 'mouse_increase': 'pmouse'})
 
-OBJECT_NAMES.update({'vertical_player': 'pvert', 'vertical_hit_base': 'pvert', 'vertical_timer_scale': 'pvert', 'vertical_sector_tag': 'pvert', 'vertical_floor_kind': 'pvert', 'vertical_water_level': 'pvert', 'vertical_clip_type': 'pvert', 'vertical_clip_floor': 'pvert', 'vertical_clip_ceiling': 'pvert', 'vertical_clip_radius': 'pvert', 'vertical_clip_yvel': 'pvert', 'vertical_clip_xvel': 'pvert', 'vertical_clip_call': 'pvert', 'vertical_water_timer_test': 'pvert', 'vertical_water_timer_decrement': 'pvert', 'vertical_water_timer_read': 'pvert', 'vertical_water_sound': 'pvert', 'vertical_clamp': 'pvert', 'vertical_status': 'pvert', 'vertical_jump_input': 'pvert', 'vertical_jump_clear': 'pvert', 'vertical_jump_bit': 'pvert', 'vertical_jump_test': 'pvert', 'vertical_jump_speed_input': 'pvert', 'vertical_jump_clock': 'pvert', 'vertical_jump_deadline': 'pvert', 'vertical_jump_speed_mask': 'pvert', 'vertical_jump_clock_compare': 'pvert', 'vertical_jump_clearance': 'pvert', 'vertical_jump_target': 'pvert', 'vertical_jump_target_run': 'pvert', 'vertical_jump_velocity_test': 'pvert', 'vertical_jump_velocity_run_store': 'pvert', 'vertical_duck_clear': 'pvert', 'vertical_duck_bit': 'pvert', 'vertical_duck_test': 'pvert', 'vertical_duck_speed_input': 'pvert', 'vertical_duck_player': 'pvert', 'vertical_duck_offset': 'pvert', 'vertical_duck_deadline': 'pvert', 'vertical_duck_speed_mask': 'pvert', 'vertical_duck_target': 'pvert', 'vertical_duck_target_run': 'pvert', 'vertical_duck_velocity': 'pvert', 'vertical_duck_velocity_store': 'pvert', 'vertical_duck_velocity_run': 'pvert', 'vertical_velocity_index': 'pvert', 'vertical_delta_base': 'pvert', 'vertical_delta_store': 'pvert', 'vertical_damping_quarter': 'pvert'})
-
-OBJECT_NAMES.update({'z_integrate_floor': 'pzmove', 'z_global_hit_decay': 'pzmove', 'z_quiet_velocity': 'pzmove', 'z_quiet_defer_clear': 'pzmove'})
-
-
-
+OBJECT_NAMES['player_vertical_pose_phase'] = 'pvpose'
 OBJECT_NAMES['player_interaction_phase'] = 'pactiv'
 
 OBJECT_NAMES['player_weapon_input'] = 'pweap'
@@ -7489,12 +7484,6 @@ OBJECT_NAMES['player_entry_return_']='pentry'
 OBJECT_NAMES.update({'entry_copy_raw_player': 'pentfld', 'entry_compute_input_index': 'pentfld', 'entry_double_player_slot': 'pentfld', 'entry_load_deferred_word': 'pentfld'})
 
 OBJECT_NAMES.update({'entry_read_packed_buttons': 'pentinp', 'entry_store_input_home': 'pentinp'})
-
-OBJECT_NAMES.update({'vertical_target_clock_ebp': 'pvtarg', 'vertical_target_deadline_cmp': 'pvtarg', 'vertical_target_z_ebp': 'pvtarg', 'vertical_target_z_cmp': 'pvtarg', 'vertical_target_add_96': 'pvtarg', 'vertical_target_z_delta': 'pvtarg'})
-
-OBJECT_NAMES.update({'vertical_control_player': 'pvinput', 'vertical_control_jump_bit_sign': 'pvinput', 'vertical_control_jump_run_eax': 'pvinput', 'vertical_control_jump_run_test': 'pvinput', 'vertical_control_jump_velocity_load': 'pvinput', 'vertical_control_jump_velocity_sub': 'pvinput', 'vertical_control_jump_fast_sign': 'pvinput', 'vertical_control_jump_velocity_store': 'pvinput', 'vertical_control_jump_velocity_lea': 'pvinput', 'vertical_control_duck_input_eax': 'pvinput', 'vertical_control_duck_bit_widen': 'pvinput', 'vertical_control_duck_clock': 'pvinput', 'vertical_control_duck_deadline_cmp': 'pvinput', 'vertical_control_duck_run_eax': 'pvinput', 'vertical_control_duck_run_test': 'pvinput', 'vertical_control_duck_fast_sign': 'pvinput'})
-
-OBJECT_NAMES.update({'vertical_water_word_offset': 'pvwater', 'vertical_water_read_hit_timer': 'pvwater', 'vertical_water_read_sector': 'pvwater', 'vertical_water_sector_base': 'pvwater', 'vertical_water_z_base': 'pvwater', 'vertical_water_sector_pointer': 'pvwater', 'vertical_water_z_pointer': 'pvwater', 'vertical_water_save_sector': 'pvwater', 'vertical_water_y_base': 'pvwater', 'vertical_water_reload_sector': 'pvwater', 'vertical_water_y_pointer': 'pvwater', 'vertical_water_x_pointer': 'pvwater', 'vertical_water_read_timer': 'pvwater', 'vertical_water_store_timer': 'pvwater', 'vertical_water_timer_carry': 'pvwater'})
 
 OBJECT_NAMES.update({'deferred_clip_fields_player': 'pprefix', 'deferred_clip_fields_coordinate_offset': 'pprefix', 'deferred_clip_fields_read_y': 'pprefix', 'deferred_clip_fields_sector_pointer': 'pprefix', 'deferred_clip_fields_z_base': 'pprefix', 'deferred_clip_fields_read_x': 'pprefix', 'deferred_clip_fields_z_pointer': 'pprefix', 'deferred_clip_fields_save_z': 'pprefix', 'deferred_clip_fields_reload_z': 'pprefix', 'deferred_clip_fields_y_pointer': 'pprefix', 'deferred_clip_fields_x_pointer': 'pprefix', 'deferred_clip_fields_save_hit': 'pprefix', 'deferred_clip_fields_set_active': 'pprefix'})
 

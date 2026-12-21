@@ -35,11 +35,18 @@ def state(case):
     for n,v in dict(hit_timer=0,sector=2,water_timer=3).items():w16(arrays,n,p,case.get(n,v))
     pack_into('<h',arrays['sectors'],40*r16(arrays,'sector',p)+34,case.get('tag',0))
     frame=bytearray(b'\x67'*28);pack_into('<I',frame,24,0xa57c0000|case.get('buttons',0))
+    expected,ef,calls=apply_vertical(case,arrays,frame)
+    initial=dict(eax=0x8a9b1035,ebx=0x9bac2461,ecx=0x7ab63957,edx=0xa5c90018,esi=0xa5510000|p,edi=0xdab10536,ebp=0x7fac1982,esp=FRAME,flags=0x8d7)
+    return initial,arrays,expected,frame,ef,calls
+
+def apply_vertical(case,arrays,frame):
+    p=case.get('player',0)
+    tag=unpack_from('<h',arrays['sectors'],40*r16(arrays,'sector',p)+34)[0]
     expected={k:bytearray(v) for k,v in arrays.items()};ef=bytearray(frame);calls=[]
     ceiling=unpack_from('<i',expected['range'],16)[0]
     floor_hit=unpack_from('<I',expected['range'],12)[0]
     target=s32(ceiling-0x2400+(r16(expected,'hit_timer',p)<<8))
-    if case.get('tag',0)==4 and floor_hit&0xc000!=0xc000:
+    if tag==4 and floor_hit&0xc000!=0xc000:
         target=s32(ceiling-0x800)
         if s32(ceiling-0xa00)<=r32(expected,'z',p):
             calls.append(('clip',ADDR['x']+4*p,ADDR['y']+4*p,ADDR['z']+4*p,ADDR['sector']+2*p,-49152,-49152,128,1024,1024,0))
@@ -59,7 +66,7 @@ def state(case):
                     calls.append(('sound',DS+0x548,4032+((seed>>16)&127),256,ADDR['x']+4*p,ADDR['y']+4*p,1))
     ceil_z=unpack_from('<i',expected['range'])[0]
     if target<s32(ceil_z+4096):target=s32(ceil_z+ceiling)>>1
-    buttons=case.get('buttons',0);clock=unpack_from('<i',expected['clock'])[0]
+    buttons=unpack_from('<H',frame,24)[0];clock=unpack_from('<i',expected['clock'])[0]
     if r32(expected,'status',p)>=0:
         if buttons&1:
             if r32(expected,'cooldown',p)<=clock:
@@ -83,8 +90,21 @@ def state(case):
         velocity=r32(expected,'velocity',p)
         velocity=s32(velocity-(velocity>>2))
         w32(expected,'velocity',p,velocity-int(velocity>0)+int(velocity<0))
-    initial=dict(eax=0x8a9b1035,ebx=0x9bac2461,ecx=0x7ab63957,edx=0xa5c90018,esi=0xa5510000|p,edi=0xdab10536,ebp=0x7fac1982,esp=FRAME,flags=0x8d7)
-    return initial,arrays,expected,frame,ef,calls
+    return expected,ef,calls
+
+
+def clip_callback(machine,case,seen):
+    def reg(n):return machine.reg_read(REG[n])
+    def word(at):return unpack_from('<I',machine.mem_read(at,4))[0]
+    sp=reg('esp');p=case.get('player',0);resume=word(sp)
+    seen.append(('clip',*[reg(n) for n in ('eax','edx','ebx','ecx')],*[s32(word(sp+4+4*i)) for i in range(6)]))
+    machine.mem_write(ADDR['z']+4*p,pack('<i',case.get('after_z',46000)))
+    machine.mem_write(ADDR['sector']+2*p,pack('<h',case.get('after_sector',3)))
+    if 'after_timer' in case:machine.mem_write(ADDR['water_timer']+2*p,pack('<h',case['after_timer']))
+    if 'after_clock' in case:machine.mem_write(ADDR['clock'],pack('<i',case['after_clock']))
+    for n,v in dict(eax=0xfeedc003,ebx=0x9aaa18cb,ecx=0x8c1532a1,edx=0x91426532,flags=0x846,esp=sp+28).items():machine.reg_write(REG[n],v)
+    machine.reg_write(UC_X86_REG_EIP,resume)
+
 def replay(memory,code,case,private=False):
     initial,arrays,expected,frame,ef,wanted=state(case)
     uc=Uc(UC_ARCH_X86,UC_MODE_32);uc.mem_map(0,len(memory));uc.mem_write(0,bytes(memory));uc.mem_write(0x3fc000 if private else ENTRY,code)
@@ -101,14 +121,7 @@ def replay(memory,code,case,private=False):
             sp=reg('esp')
             seen.append(('sound',reg('eax'),reg('edx'),reg('ebx'),reg('ecx'),word(sp+4),word(sp+8)))
         elif pc==0x5291f:
-            sp=reg('esp');p=case.get('player',0);resume=word(sp)
-            seen.append(('clip',*[reg(n) for n in ('eax','edx','ebx','ecx')],*[s32(word(sp+4+4*i)) for i in range(6)]))
-            machine.mem_write(ADDR['z']+4*p,pack('<i',case.get('after_z',46000)))
-            machine.mem_write(ADDR['sector']+2*p,pack('<h',case.get('after_sector',3)))
-            if 'after_timer' in case:machine.mem_write(ADDR['water_timer']+2*p,pack('<h',case['after_timer']))
-            if 'after_clock' in case:machine.mem_write(ADDR['clock'],pack('<i',case['after_clock']))
-            for n,v in dict(eax=0xfeedc003,ebx=0x9aaa18cb,ecx=0x8c1532a1,edx=0x91426532,flags=0x846,esp=sp+28).items():machine.reg_write(REG[n],v)
-            machine.reg_write(UC_X86_REG_EIP,resume)
+            clip_callback(machine,case,seen)
     uc.hook_add(UC_HOOK_CODE,hook)
     start,stop=(0x3fc000+0x534,0x3fc000+0x860) if private else (ENTRY,END)
     uc.emu_start(start,stop,count=50000)
