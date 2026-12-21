@@ -1,0 +1,63 @@
+{
+  "bytes": 73,
+  "previous_inline": 12,
+  "transferred_ranges": [
+    [
+      11,
+      13
+    ],
+    [
+      33,
+      35
+    ],
+    [
+      48,
+      50
+    ],
+    [
+      55,
+      57
+    ],
+    [
+      62,
+      64
+    ],
+    [
+      69,
+      71
+    ]
+  ],
+  "inline_bytes": 0,
+  "inline_offsets": [],
+  "before_source_sha256": "212c79613f5c7bce7f2a617a95f711e6a677e4f94cbfa4ea60bb99f200effead",
+  "source_sha256": "3bbe7fc5e6f0943f11719ead6bfd359f2a133add80bd681b3a11ed2f02a91b9e",
+  "ordinary_object_sha256": "6fc45626de7651c14f78e016baf989fa851df9f99128e43b6309c176c9c5a808",
+  "marker_object_sha256": "44fc0b48e36b210b3225649ec283b3ccbfcfe8c7c6f59c51a2af7242f225902c",
+  "baseline_marker_sha256": "c218876caf058d988cfedd1b589fe7e00cfb35f2257aaf5ae0c19b873dc16e6f",
+  "method": "Changed routines in file order, concatenated without gaps. Object equivalence verified separately.",
+  "object": "plndraw.obj",
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "inventory_sha256": "ab20ac09ebc980ae4ed11c575a48bb9c886fe012662f3b8ac366f950f3a3ef54",
+  "baseline_report_sha256": "020773d78207e0773e850a35a5ec78d5c58a791360b161a9383b205dd7715440",
+  "updated_report_sha256": "abaf75c68ab2f53a675bb1a574d3515c39bb54440cacd3210fecf059c3b088c2",
+  "publics": [
+    {
+      "symbol": "begin_planar_drawing_",
+      "offset": 0,
+      "raw_offset": 613078,
+      "bytes": 37,
+      "previous_inline": 4,
+      "inline_bytes": 0,
+      "inline_offsets": []
+    },
+    {
+      "symbol": "end_planar_drawing_",
+      "offset": 37,
+      "raw_offset": 613128,
+      "bytes": 36,
+      "previous_inline": 8,
+      "inline_bytes": 0,
+      "inline_offsets": []
+    }
+  ]
+}

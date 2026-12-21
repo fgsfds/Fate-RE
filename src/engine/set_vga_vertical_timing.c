@@ -1,4 +1,7 @@
 /* Build Engine & Tools copyright (c) 1993-1997 Ken Silverman. See BUILDLIC.TXT. */
+#include "vgaport.h"
+
+/* The index writes still need the original full-register calling sequence. */
 extern void koutp(long port, long data);
 extern long kinp(long port);
 #pragma aux koutp = "out dx,al" parm [edx] [eax] modify exact []
@@ -22,9 +25,9 @@ void set_vga_vertical_timing(long total, long blank_start, long blank_end,
 {
     unsigned char overflow;
     koutp(CRTC, 0x11);
-    koutp(DATA, kinp(DATA) & 0x7f);
+    outp(DATA, kinp(DATA) & 0x7f);
     koutp(CRTC, 6);
-    koutp(DATA, total_for_crtc(total) & 255);
+    outp(DATA, total_for_crtc(total) & 255);
 
     /* Pack bits 8 and 9 into CRTC overflow, preserving bit 4. */
     overflow = (total & 0x100) >> 8;
@@ -35,22 +38,22 @@ void set_vga_vertical_timing(long total, long blank_start, long blank_end,
     overflow += (display_end & 0x200) >> 3;
     overflow += (retrace_start & 0x200) >> 2;
     koutp(CRTC, 7);
-    koutp(DATA, (kinp(DATA) & 0x10) | overflow);
+    outp(DATA, (kinp(DATA) & 0x10) | overflow);
 
     /* The high bit of vertical blank start lives in the scanline register. */
     koutp(CRTC, 9);
-    koutp(DATA, (kinp(DATA) & 0xdf) | ((blank_start & 0x200) >> 4));
+    outp(DATA, (kinp(DATA) & 0xdf) | ((blank_start & 0x200) >> 4));
     koutp(CRTC, 0x10);
-    koutp(DATA, retrace_start & 255);
+    outp(DATA, retrace_start & 255);
     koutp(CRTC, 0x11);
-    koutp(DATA, (retrace_end & 15) + (kinp(DATA) & 0xf0));
+    outp(DATA, (retrace_end & 15) + (kinp(DATA) & 0xf0));
     koutp(CRTC, 0x12);
-    koutp(DATA, display_end & 255);
+    outp(DATA, display_end & 255);
     koutp(CRTC, 0x15);
-    koutp(DATA, blank_start & 255);
+    outp(DATA, blank_start & 255);
     koutp(CRTC, 0x16);
-    koutp(DATA, blank_end & 255);
+    outp(DATA, blank_end & 255);
     koutp(CRTC, 9);
-    koutp(DATA, kinp(DATA) & 0xfe);
+    outp(DATA, kinp(DATA) & 0xfe);
     finish_vertical_timing();
 }

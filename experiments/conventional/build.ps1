@@ -143,6 +143,7 @@ if ($Target -eq 'native') {
         'src/engine/transcol.c' = 'transcol.c'
         'src/engine/load_art_files.c' = 'loadart.c'
         'src/engine/screencapture.c' = 'scrncap.c'
+        'src/engine/vgaport.h' = 'vgaport.h'
         'src/engine/ceilspr.c' = 'ceilspr.c'
         'src/engine/ceilscan.c' = 'ceilscan.c'
         'src/engine/ceilhl.c' = 'ceilhl.c'

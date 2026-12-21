@@ -1,0 +1,167 @@
+{
+  "bytes": 883,
+  "previous_inline": 58,
+  "transferred_ranges": [
+    [
+      433,
+      434
+    ],
+    [
+      494,
+      496
+    ],
+    [
+      506,
+      508
+    ],
+    [
+      518,
+      520
+    ],
+    [
+      530,
+      532
+    ],
+    [
+      548,
+      550
+    ],
+    [
+      611,
+      613
+    ],
+    [
+      618,
+      620
+    ],
+    [
+      625,
+      626
+    ],
+    [
+      634,
+      635
+    ],
+    [
+      651,
+      653
+    ]
+  ],
+  "inline_bytes": 39,
+  "inline_offsets": [
+    [
+      42,
+      63
+    ],
+    [
+      75,
+      77
+    ],
+    [
+      118,
+      120
+    ],
+    [
+      179,
+      181
+    ],
+    [
+      206,
+      208
+    ],
+    [
+      262,
+      263
+    ],
+    [
+      359,
+      361
+    ],
+    [
+      410,
+      412
+    ],
+    [
+      487,
+      489
+    ],
+    [
+      599,
+      601
+    ],
+    [
+      631,
+      632
+    ]
+  ],
+  "before_source_sha256": "e8cc4fce02eabf5e2d6fb7d77f223ef8af81f4e63738222e61ea43f2ba97312a",
+  "source_sha256": "fdda12971bb7436a4250af0bd0ec63230179d6e39ed8f090ad552fe8de9d7152",
+  "ordinary_object_sha256": "87f6b2889640e8b277a6c7b4f43c2fcfe1c8ad871c65d8cb7ca97c8d6a24025f",
+  "marker_object_sha256": "240cf717750c4e4152376471763cd95c7e4548540d7467c2777cae919bcb7bf3",
+  "baseline_marker_sha256": "7101909775ec9697ae9eb3791955791546a8cef05cadba79ec6c536e0471c8c7",
+  "method": "Changed routines in file order, concatenated without gaps. Object equivalence verified separately.",
+  "object": "vidscan.obj",
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "inventory_sha256": "ab20ac09ebc980ae4ed11c575a48bb9c886fe012662f3b8ac366f950f3a3ef54",
+  "baseline_report_sha256": "020773d78207e0773e850a35a5ec78d5c58a791360b161a9383b205dd7715440",
+  "updated_report_sha256": "abaf75c68ab2f53a675bb1a574d3515c39bb54440cacd3210fecf059c3b088c2",
+  "publics": [
+    {
+      "symbol": "initialize_video_mode_",
+      "offset": 0,
+      "raw_offset": 457344,
+      "bytes": 883,
+      "previous_inline": 58,
+      "inline_bytes": 39,
+      "inline_offsets": [
+        [
+          42,
+          63
+        ],
+        [
+          75,
+          77
+        ],
+        [
+          118,
+          120
+        ],
+        [
+          179,
+          181
+        ],
+        [
+          206,
+          208
+        ],
+        [
+          262,
+          263
+        ],
+        [
+          359,
+          361
+        ],
+        [
+          410,
+          412
+        ],
+        [
+          487,
+          489
+        ],
+        [
+          599,
+          601
+        ],
+        [
+          631,
+          632
+        ]
+      ]
+    }
+  ],
+  "source_headers": {
+    "src/engine/vgaport.h": "b22c3545c10bf4fbf0c18e7488108a9e651c6d85bd507135dd568dca274a21fd"
+  }
+}

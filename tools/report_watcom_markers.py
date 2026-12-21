@@ -471,6 +471,9 @@ def report(build, marker_dir, retry_dir=None):
                     (size, inline, tuple(ranges), tuple(widths), invocations),
                     tuple(invocation_ranges))
             measurement, invocation_ranges = public_measurements[key]
+            if symbol == 'setxmode_':
+                from measure_port_markers import verify_mode_x
+                verify_mode_x(original, invocation_ranges)
             boundaries=None
             if leaf_public_name(symbol) in PARTIAL_INLINE_CONTEXTS:
                 if context_pointers is None:
@@ -489,14 +492,7 @@ def report(build, marker_dir, retry_dir=None):
         exceptions = (ValueError, KeyError, StopIteration, OSError)
         try:
             try:
-                try:
-                    measurement = measure(marker_dir)
-                except ValueError as error:
-                    if symbol != 'setxmode_' or not str(error).startswith('Instruction count changed'):
-                        raise
-                    from measure_port_markers import measure_ports
-                    pair = measure_ports(build, marker_dir, original)
-                    measurement = placed_measurement(symbol, length, pair)
+                measurement = measure(marker_dir)
             except exceptions as primary:
                 if not retry_dir or not (retry_dir / filename).is_file():
                     raise

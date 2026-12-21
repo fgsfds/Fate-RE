@@ -1,0 +1,141 @@
+{
+  "bytes": 94,
+  "previous_inline": 27,
+  "transferred_ranges": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      8,
+      11
+    ],
+    [
+      35,
+      38
+    ],
+    [
+      44,
+      48
+    ],
+    [
+      55,
+      59
+    ],
+    [
+      73,
+      74
+    ],
+    [
+      76,
+      77
+    ],
+    [
+      82,
+      85
+    ],
+    [
+      87,
+      91
+    ],
+    [
+      93,
+      94
+    ]
+  ],
+  "inline_bytes": 0,
+  "inline_offsets": [],
+  "before_source_sha256": "4984ac1483b25b759c2202f0149c43da044fd3248032c0e0bb93d73a46b8f199",
+  "source_sha256": "2bdadb7b58a935140c32ce746ecfde8f80c961a6c8e18dc94ba5758a9294ebb7",
+  "ordinary_object_sha256": "5d6203f10a870f3d7f1883e85ea8bed3d099b27795e5daabcfe4b6f3420ee9a5",
+  "marker_object_sha256": "02cd4393786e656833ce6822acce8d0cb6f294b344f60b4c7bed6194c8efebfd",
+  "baseline_marker_sha256": "9941f7dfa4fbba72fcd149247dc96e193d7753eb43da3fe1b70c2a5f6709cf29",
+  "method": "Changed routines in file order, concatenated without gaps. Object equivalence verified separately.",
+  "object": "vgareg.obj",
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "inventory_sha256": "ab20ac09ebc980ae4ed11c575a48bb9c886fe012662f3b8ac366f950f3a3ef54",
+  "baseline_report_sha256": "020773d78207e0773e850a35a5ec78d5c58a791360b161a9383b205dd7715440",
+  "updated_report_sha256": "abaf75c68ab2f53a675bb1a574d3515c39bb54440cacd3210fecf059c3b088c2",
+  "publics": [
+    {
+      "symbol": "vga_register_span_1_",
+      "offset": 0,
+      "raw_offset": 624422,
+      "bytes": 1,
+      "previous_inline": 1,
+      "inline_bytes": 0,
+      "inline_offsets": []
+    },
+    {
+      "symbol": "vga_register_span_3_",
+      "offset": 1,
+      "raw_offset": 624430,
+      "bytes": 1,
+      "previous_inline": 1,
+      "inline_bytes": 0,
+      "inline_offsets": []
+    },
+    {
+      "symbol": "vga_register_span_5_",
+      "offset": 2,
+      "raw_offset": 624438,
+      "bytes": 28,
+      "previous_inline": 4,
+      "inline_bytes": 0,
+      "inline_offsets": []
+    },
+    {
+      "symbol": "vga_register_span_7_",
+      "offset": 30,
+      "raw_offset": 624478,
+      "bytes": 43,
+      "previous_inline": 11,
+      "inline_bytes": 0,
+      "inline_offsets": []
+    },
+    {
+      "symbol": "vga_register_span_8_",
+      "offset": 73,
+      "raw_offset": 624524,
+      "bytes": 3,
+      "previous_inline": 1,
+      "inline_bytes": 0,
+      "inline_offsets": []
+    },
+    {
+      "symbol": "vga_register_span_10_",
+      "offset": 76,
+      "raw_offset": 624536,
+      "bytes": 9,
+      "previous_inline": 4,
+      "inline_bytes": 0,
+      "inline_offsets": []
+    },
+    {
+      "symbol": "vga_register_span_11_",
+      "offset": 85,
+      "raw_offset": 624547,
+      "bytes": 8,
+      "previous_inline": 4,
+      "inline_bytes": 0,
+      "inline_offsets": []
+    },
+    {
+      "symbol": "vga_register_span_12_",
+      "offset": 93,
+      "raw_offset": 624558,
+      "bytes": 1,
+      "previous_inline": 1,
+      "inline_bytes": 0,
+      "inline_offsets": []
+    }
+  ]
+}

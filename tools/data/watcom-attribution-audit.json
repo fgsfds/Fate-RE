@@ -1,12 +1,12 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "build_inventory_sha256": "15c4bd45fbb2d033d427d68955c17a88cdb3cd9abdc037b42412d23f71af3ca9",
-  "report_sha256": "020773d78207e0773e850a35a5ec78d5c58a791360b161a9383b205dd7715440",
+  "build_inventory_sha256": "ab20ac09ebc980ae4ed11c575a48bb9c886fe012662f3b8ac366f950f3a3ef54",
+  "report_sha256": "abaf75c68ab2f53a675bb1a574d3515c39bb54440cacd3210fecf059c3b088c2",
   "method": "Fresh Watcom 10.5 marker comparison with distinct-end retry, checked segment overrides and packed banked switch. Counts use verified placements only. Older transfer records document individual changes.",
   "code_bytes": 414639,
-  "compiler_instructions": 371081,
+  "compiler_instructions": 371356,
   "compiler_tables_and_alignment": 4770,
-  "inline_assembly": 15993,
+  "inline_assembly": 15718,
   "standalone_assembly": 22795,
   "unattributed": 0,
   "measured_routines": 9655,
@@ -418,6 +418,36 @@
       "source": "src/runtime/fpu_integer_memory.c",
       "evidence": "tools/data/watcom-x87-fpuimm-transfer.json",
       "sha256": "adbe38e544da2022097c9cb0176a6f3a8eb29c2bbeed671f8597fbadf24c39e3"
+    },
+    {
+      "source": "src/engine/setxmode.c",
+      "evidence": "tools/data/watcom-vga-mode-x-transfer.json",
+      "sha256": "6baa4c6f4420da15b3021f95bc7f493085ac1fdc4a738f03b19583aa253f6e1a"
+    },
+    {
+      "source": "src/engine/set_vga_vertical_timing.c",
+      "evidence": "tools/data/watcom-vga-timing-transfer.json",
+      "sha256": "53284ebe30d346c556088a0383689d6250063cfb788807755fcd4567d77cf956"
+    },
+    {
+      "source": "src/engine/initialize_video_scanline.c",
+      "evidence": "tools/data/watcom-vga-scanline-transfer.json",
+      "sha256": "cd7e1a0aa15e1e688feb054cb7a1cf3ae2aeb81d419c10fe7b0aa0d5a9cc9830"
+    },
+    {
+      "source": "src/engine/screencapture.c",
+      "evidence": "tools/data/watcom-vga-capture-transfer.json",
+      "sha256": "7f64507034c026361e1f34ce564fd6c78aab43bb24887f7ff93095abf6af60e8"
+    },
+    {
+      "source": "src/runtime/graphics_vga_register_probe.c",
+      "evidence": "tools/data/watcom-vga-registers-transfer.json",
+      "sha256": "63e9c99448bd95fb7cd16c80c41fba0a521078aa54a7a5fd3d1b5f3c11b743d2"
+    },
+    {
+      "source": "src/runtime/graphics_planar_drawing.c",
+      "evidence": "tools/data/watcom-vga-planar-transfer.json",
+      "sha256": "aa615702a10a7f9fb86d77f16dd3c2bcee8c3a1d1a590852238370cfd4a70aa5"
     }
   ],
   "standalone_transfers": [

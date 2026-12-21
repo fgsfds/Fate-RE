@@ -55,6 +55,28 @@ class CoverageRendering(unittest.TestCase):
         partial = dict(audit, compiler_instructions=149000, unattributed=1000)
         self.assertIn('Unclassified', progress_svg(partial, []))
 
+    def test_standalone_baseline_survives_a_later_inline_reduction(self):
+        previous = dict(source_sha256=sha256(b'original').hexdigest(),
+                        target_sha256='target', marker_object_sha256='probe',
+                        symbol='example_', raw_offset=300, bytes=5, inline_bytes=3,
+                        inline_offsets=[[1, 4]])
+        public = dict(symbol='example_', raw_offset=300, bytes=5, offset=14,
+                      previous_inline=3, inline_offsets=[[1, 2]])
+        first = dict(before_source_sha256=previous['source_sha256'], target_sha256='target',
+                     baseline_marker_sha256='probe', transferred_ranges=[[16, 18]],
+                     publics=[public])
+        check = restoration_coverage.check_standalone_revision
+        check(previous, b'original', [])
+        check(previous, b'revised', [first])
+        with self.assertRaises(ValueError):
+            check(previous, b'revised', [])
+        for bad in (dict(before_source_sha256='wrong'), dict(target_sha256='wrong'),
+                    dict(baseline_marker_sha256='wrong'), dict(transferred_ranges=[[17, 19]]),
+                    dict(publics=[dict(public, raw_offset=301)]),
+                    dict(publics=[dict(public, inline_offsets=[[2, 3]])])):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                check(previous, b'revised', [dict(first, **bad)])
+
     def test_standalone_transfer_checks_shared_header(self):
         original = Path.read_bytes
         header = restoration_coverage.ROOT / 'src/fate/boardini.h'

@@ -1,0 +1,165 @@
+{
+  "bytes": 1532,
+  "previous_inline": 29,
+  "transferred_ranges": [
+    [
+      84,
+      85
+    ],
+    [
+      121,
+      122
+    ],
+    [
+      157,
+      158
+    ],
+    [
+      188,
+      189
+    ],
+    [
+      804,
+      806
+    ],
+    [
+      934,
+      936
+    ]
+  ],
+  "inline_bytes": 21,
+  "inline_offsets": [
+    [
+      98,
+      101
+    ],
+    [
+      122,
+      124
+    ],
+    [
+      158,
+      160
+    ],
+    [
+      189,
+      191
+    ],
+    [
+      724,
+      727
+    ],
+    [
+      752,
+      753
+    ],
+    [
+      755,
+      756
+    ],
+    [
+      1098,
+      1099
+    ],
+    [
+      1104,
+      1105
+    ],
+    [
+      1310,
+      1311
+    ],
+    [
+      1320,
+      1321
+    ],
+    [
+      1524,
+      1527
+    ]
+  ],
+  "before_source_sha256": "e9b808b095bf207f28a9c7c43c531a5c2c3aae965ee10dc8883d7687dce08794",
+  "source_sha256": "747e6fdde264f40b2598146cf6a73747fd45dc4e3c679e254e9fa9b6debd1bf6",
+  "ordinary_object_sha256": "086624027b359e797d13bdc5a734dca6533b21533efd184a21132cf66212dee8",
+  "marker_object_sha256": "69ee41beb1fe603c79088c24b7ebbfbf0fb71f46b5ea4873aa7d18563d266b37",
+  "baseline_marker_sha256": "2f0749cc8ee1b27685672655a06abaa4c54e4381b7270334562ec0a40d47f46e",
+  "method": "Changed routines in file order, concatenated without gaps. Object equivalence verified separately.",
+  "object": "scrncap.obj",
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "inventory_sha256": "ab20ac09ebc980ae4ed11c575a48bb9c886fe012662f3b8ac366f950f3a3ef54",
+  "baseline_report_sha256": "020773d78207e0773e850a35a5ec78d5c58a791360b161a9383b205dd7715440",
+  "updated_report_sha256": "abaf75c68ab2f53a675bb1a574d3515c39bb54440cacd3210fecf059c3b088c2",
+  "publics": [
+    {
+      "symbol": "readpixel16_",
+      "offset": 0,
+      "raw_offset": 465043,
+      "bytes": 213,
+      "previous_inline": 13,
+      "inline_bytes": 9,
+      "inline_offsets": [
+        [
+          98,
+          101
+        ],
+        [
+          122,
+          124
+        ],
+        [
+          158,
+          160
+        ],
+        [
+          189,
+          191
+        ]
+      ]
+    },
+    {
+      "symbol": "screencapture_",
+      "offset": 213,
+      "raw_offset": 465256,
+      "bytes": 1319,
+      "previous_inline": 16,
+      "inline_bytes": 12,
+      "inline_offsets": [
+        [
+          511,
+          514
+        ],
+        [
+          539,
+          540
+        ],
+        [
+          542,
+          543
+        ],
+        [
+          885,
+          886
+        ],
+        [
+          891,
+          892
+        ],
+        [
+          1097,
+          1098
+        ],
+        [
+          1107,
+          1108
+        ],
+        [
+          1311,
+          1314
+        ]
+      ]
+    }
+  ],
+  "source_headers": {
+    "src/engine/vgaport.h": "b22c3545c10bf4fbf0c18e7488108a9e651c6d85bd507135dd568dca274a21fd"
+  }
+}

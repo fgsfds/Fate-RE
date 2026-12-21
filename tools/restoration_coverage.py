@@ -19,21 +19,53 @@ def text_sha_matches(data, expected):
                for value in (data, lf, lf.replace(b'\n', b'\r\n')))
 
 
+def check_standalone_revision(transfer, source, changes):
+    """Join an earlier assembly replacement to its first inline reduction."""
+    if text_sha_matches(source, transfer['source_sha256']):
+        return
+    if not changes:
+        raise ValueError('Invalid standalone transfer evidence')
+    first = changes[0]
+    if (first.get('before_source_sha256') != transfer['source_sha256']
+            or first.get('target_sha256') != transfer['target_sha256']
+            or not transfer.get('marker_object_sha256')
+            or first.get('baseline_marker_sha256') != transfer['marker_object_sha256']):
+        raise ValueError('Invalid standalone transfer baseline')
+
+    # Changes in another public of the same source need not repeat this one.
+    # For shared publics, reconstruct the entire old inline set at its origin.
+    previous = {row['symbol']: row for row in transfer.get('transfers', [transfer])}
+    for public in first.get('publics', []):
+        row = previous.get(public['symbol'])
+        if row is None:
+            continue
+        start, size = public['offset'], public['bytes']
+        old = {i for a, b in row['inline_offsets'] for i in range(a, b)}
+        kept = {i for a, b in public['inline_offsets'] for i in range(a, b)}
+        removed = {i - start for a, b in first['transferred_ranges']
+                   for i in range(max(a, start), min(b, start + size))}
+        if (row['raw_offset'] != public['raw_offset'] or size != row['bytes']
+                or row['inline_bytes'] != public['previous_inline']
+                or kept & removed or kept | removed != old):
+            raise ValueError('Standalone transfer inline ranges differ')
+
+
 def read_attribution_audit():
     audit = json.loads((ROOT / 'tools/data/watcom-attribution-audit.json').read_text(encoding='utf-8'))
     inventory = json.loads((ROOT / 'tools/data/matching-routines.json').read_bytes())
     spans = {(row['symbol'], int(row['raw_offset'], 16), row['bytes'])
              for row in inventory['spans']}
+    replacements = []
     for entry in audit.get('standalone_transfers', []):
         evidence = (ROOT / entry['evidence']).read_bytes()
         if not text_sha_matches(evidence, entry['sha256']):
             raise ValueError('Standalone transfer evidence digest differs')
         transfer = json.loads(evidence)
         if (transfer['target_sha256'] != TARGET_SHA256
-                or not text_sha_matches((ROOT / entry['source']).read_bytes(), transfer['source_sha256'])
                 or any(not text_sha_matches((ROOT / path).read_bytes(), pin)
                        for path, pin in transfer.get('source_headers', {}).items())):
             raise ValueError('Invalid standalone transfer evidence')
+        replacements.append((entry['source'], transfer))
         rows = transfer.get('transfers', [transfer])
         if not rows:
             raise ValueError('Empty standalone transfer evidence')
@@ -63,6 +95,8 @@ def read_attribution_audit():
         source_transfers.setdefault(entry['source'], []).append(transfer)
         source_heads[entry['source']] = transfer['source_sha256']
         header_heads[entry['source']] = transfer.get('source_headers', {})
+    for source, transfer in replacements:
+        check_standalone_revision(transfer, (ROOT / source).read_bytes(), source_transfers.get(source))
     for source, digest in source_heads.items():
         if not text_sha_matches((ROOT / source).read_bytes(), digest):
             raise ValueError('Additional transfer source digest differs')

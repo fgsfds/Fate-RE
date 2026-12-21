@@ -5,6 +5,7 @@ engine/dmul14.h
 engine/scale4.h
 engine/slpsqrt.h
 engine/bufbyte.h
+engine/vgaport.h
 engine/viewfill.h
 fate/actstate.h
 fate/acttempl.h

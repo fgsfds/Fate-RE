@@ -57,7 +57,7 @@ def check(image, obj):
     cpu.hook_add(UC_HOOK_INSN, port_out, None, 1, 0, r.UC_X86_INS_OUT)
     cpu.hook_add(UC_HOOK_CODE, exit_hook)
     cases = 0
-    for ident in (0, 7, 8, 9, 10, 11, 15):
+    for ident in range(16):
         for bank_mode in range(3):
             for writable in (False, True):
                 results = []
@@ -75,6 +75,15 @@ def check(image, obj):
                     results.append((result, tuple(events), state['bank'], state['crtc']))
                 if results[0] != results[1]:
                     raise ValueError(f'VGA probe differs for {ident}, {bank_mode}, {writable}')
+                if ident in (8, 9, 10):
+                    expected = 11
+                elif bank_mode != 2:
+                    expected = 0
+                else:
+                    expected = 6 if writable else 5
+                result, _, bank, crtc = results[1]
+                if (result, bank, crtc) != (expected, 0x77, 0x22):
+                    raise ValueError(f'Unexpected result or register restore for {ident}, {bank_mode}, {writable}')
                 cases += 1
     return cases
 

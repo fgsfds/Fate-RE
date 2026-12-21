@@ -21,6 +21,16 @@ into two byte operations. [1,968 cases](../tools/check_x87_slots.py) check
 register pairs, sign and control changes, loads, rounding modes, signed
 overflow and restoration of the saved 80-bit values.
 
+Watcom's `inp`, `outp` and `outpw` intrinsics now generate 275 bytes
+previously supplied by inline assembly in six video units. These are
+platform-specific C intrinsics. The machine still executes the same port
+instructions. [Mode X](../src/engine/setxmode.c) alone accounts for
+199 bytes across 107 writes. Its 13 byte reads stay inline because
+`inp` clears EAX before reading AL. A [register probe](../tools/check_graphics_vga_register_probe.py)
+checks all 16 adapter IDs with six combinations of register behavior.
+[Planar drawing](../tools/check_graphics_planar_drawing.py) checks
+the four drawing actions through both pairs of shared controller entries.
+
 [Palette upload](../src/runtime/upload_bios_palette.c) now packs RGB
 triples through a far pointer. The compiler generates all three component
 stores and adds the buffer offset without an explicit stack address.
@@ -1305,12 +1315,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 371,081 | 89.495% |
+| Compiler-generated instructions | 371,356 | 89.561% |
 | Compiler tables and alignment | 4,770 | 1.150% |
-| Inline assembly in C objects | 15,993 | 3.857% |
+| Inline assembly in C objects | 15,718 | 3.791% |
 | Standalone assembly, tables and alignment | 22,795 | 5.498% |
 | Unattributed code | 0 | 0.000% |
-| **Known assembly including inline assembly** | 38,788 | 9.355% |
+| **Known assembly including inline assembly** | 38,513 | 9.288% |
 
 The audit accounts for every CODE byte, including tables and alignment.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.

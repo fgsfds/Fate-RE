@@ -3,6 +3,8 @@
 // See the included license file "BUILDLIC.TXT" for license info.
 // This file has been modified from Ken Silverman's original release.
 /* See docs/BUILD-SOURCE-REFERENCES.md for the VGA helpers. */
+#include "vgaport.h"
+
 extern long qsetmode, ydim16, pageoffset, pow2long[];
 
 extern void capture_out(unsigned, int);
@@ -28,14 +30,14 @@ long readpixel16(long p)
         p += pageoffset;
     p >>= 3;
 
-    capture_out(0x3ce, 4);
+    outp(0x3ce, vga_index(4));
     capture_out(0x3cf, 0);
     color = (readpixel(p + 0xa0000) & mask) > 0;
-    capture_out(0x3cf, 1);
+    outp(0x3cf, vga_index(1));
     color += ((readpixel(p + 0xa0000) & mask) > 0) << 1;
-    capture_out(0x3cf, 2);
+    outp(0x3cf, vga_index(2));
     color += ((readpixel(p + 0xa0000) & mask) > 0) << 2;
-    capture_out(0x3cf, 3);
+    outp(0x3cf, vga_index(3));
     color += ((readpixel(p + 0xa0000) & mask) > 0) << 3;
 #ifdef FATE_ENGINE_UNIT
     return color;
@@ -60,8 +62,6 @@ extern int write(int, const void *, int);
  * the palette conversion truncates the shifted sample to one byte. */
 extern unsigned read_port(unsigned);
 #pragma aux read_port = "in al, dx" parm nomemory [edx] value [eax] modify exact [eax];
-extern void write_word(unsigned, unsigned);
-#pragma aux write_word = "out dx, ax" parm [edx] [eax] modify exact [];
 /* The Build PRAGMAS.H multiplication helper for 640 = 5 << 7. */
 extern long mul5(long);
 #pragma aux mul5 = "lea eax,[eax+eax*4]" parm nomemory [eax] value [eax] modify exact nomemory [eax];
@@ -145,7 +145,7 @@ int screencapture(char *filename, unsigned char inverse)
         capture_out(0x61, read_port(0x61) | 3);
         if (qsetmode == 200) {
             if (chainstat) {
-                write_word(0x3ce, 4 + ((p & 3) << 8));
+                outpw(0x3ce, 4 + ((p & 3) << 8));
                 color = *ptr;
                 p++;
                 if (!(p & 3)) ptr++;
@@ -162,7 +162,7 @@ int screencapture(char *filename, unsigned char inverse)
         length = 1;
         if (qsetmode == 200) {
             if (chainstat) {
-                write_word(0x3ce, 4 + ((p & 3) << 8));
+                outpw(0x3ce, 4 + ((p & 3) << 8));
                 next = *ptr;
             } else next = *ptr;
         } else {
@@ -176,7 +176,7 @@ int screencapture(char *filename, unsigned char inverse)
                 if (chainstat) {
                     p++;
                     if (!(p & 3)) ptr++;
-                    write_word(0x3ce, 4 + ((p & 3) << 8));
+                    outpw(0x3ce, 4 + ((p & 3) << 8));
                     next = *ptr;
                 } else {
                     p++;

@@ -3,6 +3,8 @@
 // See the included license file "BUILDLIC.TXT" for license info.
 // This file has been modified from Ken Silverman's original release.
 /* Select the display hardware and prepare the renderer's page geometry. */
+#include "vgaport.h"
+
 extern long qsetmode, stereomode_fate, room_eye, xdim, ydim;
 extern long bytesperline, page, display_page_count, numpages_fate, video_page_count;
 extern long ylookup[], picking_x, picking_y, half_view_width, view_height;
@@ -21,10 +23,8 @@ extern long getkensmessagecrc(const char *);
 extern void setvmode(long);
 #pragma aux setvmode = "int 0x10" parm [eax];
 extern void koutp(long, long);
-extern void koutpw(long, long);
 extern long kinp(long);
 #pragma aux koutp = "out dx,al" parm [edx] [eax] modify exact [];
-#pragma aux koutpw = "out dx,ax" parm [edx] [eax] modify exact [];
 #pragma aux kinp = "in al,dx" parm nomemory [edx] value [eax] modify exact [eax];
 
 extern int printf(const char *, ...);
@@ -93,29 +93,29 @@ void initialize_video_mode(void)
             xdim = 320;
             ydim = 200;
             setvmode(0x13);
-            koutp(0x3cd, (page << 4) + page);
+            outp(0x3cd, (page << 4) + page);
             bytesperline = xdim;
         }
         if ((long)video_backend == 4) {
             xdim = 320;
             ydim = 200;
             setvmode(0x13);
-            koutpw(0x3ce, 0x050f);
-            koutpw(0x3d4, 0x8529);
-            koutpw(0x3c4, 0x4806);
-            koutpw(0x3d4, 0x002f);
-            koutpw(0x3ce, (page << 12) + 9);
+            outpw(0x3ce, 0x050f);
+            outpw(0x3d4, 0x8529);
+            outpw(0x3c4, 0x4806);
+            outpw(0x3d4, 0x002f);
+            outpw(0x3ce, (page << 12) + 9);
             bytesperline = xdim;
         }
         if ((long)video_backend == 5) {
             xdim = 320;
             ydim = 200;
             setvmode(0x13);
-            koutpw(0x3d4, 0x4838);
-            koutpw(0x3d4, 0xa539);
-            koutp(0x3d4, 0x31);
-            koutp(0x3d5, kinp(0x3d5) | 9);
-            koutpw(0x3d4, (page << 8) + 0x35);
+            outpw(0x3d4, 0x4838);
+            outpw(0x3d4, 0xa539);
+            outp(0x3d4, vga_index(0x31));
+            outp(0x3d5, kinp(0x3d5) | 9);
+            outpw(0x3d4, (page << 8) + 0x35);
             bytesperline = xdim;
         }
     }

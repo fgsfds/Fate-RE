@@ -380,15 +380,12 @@ independent of the plugin.
 
 ### Mode X diagnostic builds
 
-The standard marker staging command also builds `sxbyte.obj` and
-`sxword.obj` from the same verified `setxmode.c` and flags. Adding
-delimiters around every port operation widens the first width dispatch
-and moves a block. The full marker build has 412 instructions instead of
-413. Only when that instruction count changes, the reporter tries two
-complementary probes. One marks byte reads and writes and one marks word
-writes. Each must preserve the ordinary instruction stream, branches
-and fixups. Their disjoint union must cover every decoded port operation
-and no other instruction. The diagnostic objects never enter the link.
+Mode X uses Watcom's `outp` and `outpw` intrinsics. They emit the 15 byte
+writes and 92 word writes directly. Only the 13 byte reads still need
+inline instructions because Watcom's `inp` clears EAX before reading AL.
+A single marker object now preserves all 413 instructions. The reporter
+checks that the markers cover every decoded read exactly once and no
+writes. This replaces the two separate byte and word probes.
 
 Mode X takes width and height in EAX and EDX, then reloads the globals.
 Widths outside the switch return -1. The original requires a supported

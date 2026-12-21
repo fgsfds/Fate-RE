@@ -1,0 +1,195 @@
+{
+  "bytes": 403,
+  "previous_inline": 25,
+  "transferred_ranges": [
+    [
+      29,
+      30
+    ],
+    [
+      53,
+      54
+    ],
+    [
+      206,
+      207
+    ],
+    [
+      244,
+      245
+    ],
+    [
+      268,
+      269
+    ],
+    [
+      300,
+      301
+    ],
+    [
+      326,
+      327
+    ],
+    [
+      350,
+      351
+    ],
+    [
+      374,
+      375
+    ],
+    [
+      397,
+      398
+    ]
+  ],
+  "inline_bytes": 15,
+  "inline_offsets": [
+    [
+      19,
+      20
+    ],
+    [
+      25,
+      26
+    ],
+    [
+      40,
+      41
+    ],
+    [
+      188,
+      189
+    ],
+    [
+      194,
+      195
+    ],
+    [
+      217,
+      218
+    ],
+    [
+      223,
+      224
+    ],
+    [
+      255,
+      256
+    ],
+    [
+      283,
+      284
+    ],
+    [
+      292,
+      293
+    ],
+    [
+      311,
+      312
+    ],
+    [
+      337,
+      338
+    ],
+    [
+      361,
+      362
+    ],
+    [
+      385,
+      386
+    ],
+    [
+      391,
+      392
+    ]
+  ],
+  "before_source_sha256": "4303fe3a37cb1621d84d6f77a15e8ee89485d7d57752e830d3e7ce5e5d9da48c",
+  "source_sha256": "61dfc39336fbd4c46f709c129fbdf91404297f07580a0377a9659b38ed65ab04",
+  "ordinary_object_sha256": "0b80a7ae3d2cc0f22eb4c0767f908172505d5f97195581a8484766513983cb59",
+  "marker_object_sha256": "50f269e5860c41e2926ded887845c704ecd3ffe16eda09c48f4d56e630c5c587",
+  "baseline_marker_sha256": "80f2ff0c72e4fe55431495024bca6d7c0a559d3b56cdf833c74ead02c55c4c21",
+  "method": "Changed routines in file order, concatenated without gaps. Object equivalence verified separately.",
+  "object": "vgavtime.obj",
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "inventory_sha256": "ab20ac09ebc980ae4ed11c575a48bb9c886fe012662f3b8ac366f950f3a3ef54",
+  "baseline_report_sha256": "020773d78207e0773e850a35a5ec78d5c58a791360b161a9383b205dd7715440",
+  "updated_report_sha256": "abaf75c68ab2f53a675bb1a574d3515c39bb54440cacd3210fecf059c3b088c2",
+  "publics": [
+    {
+      "symbol": "set_vga_vertical_timing_",
+      "offset": 0,
+      "raw_offset": 520133,
+      "bytes": 403,
+      "previous_inline": 25,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          19,
+          20
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          40,
+          41
+        ],
+        [
+          188,
+          189
+        ],
+        [
+          194,
+          195
+        ],
+        [
+          217,
+          218
+        ],
+        [
+          223,
+          224
+        ],
+        [
+          255,
+          256
+        ],
+        [
+          283,
+          284
+        ],
+        [
+          292,
+          293
+        ],
+        [
+          311,
+          312
+        ],
+        [
+          337,
+          338
+        ],
+        [
+          361,
+          362
+        ],
+        [
+          385,
+          386
+        ],
+        [
+          391,
+          392
+        ]
+      ]
+    }
+  ],
+  "source_headers": {
+    "src/engine/vgaport.h": "b22c3545c10bf4fbf0c18e7488108a9e651c6d85bd507135dd568dca274a21fd"
+  }
+}
