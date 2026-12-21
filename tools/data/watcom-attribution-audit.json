@@ -1,12 +1,12 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "build_inventory_sha256": "53b477e94c369b30efb79783130d273229fd2da89a165be059b86146f2f90465",
-  "report_sha256": "f3403163ce8293eaae9399679844c5097bd215028bd02cf99dc89a73958166a1",
+  "build_inventory_sha256": "af61effc95c3bb45b9e2089ef12ba1d27de2bdf58a1fa014ae64476fe715f1cd",
+  "report_sha256": "80f9b22b265071a80c6a1e606d97bdab474a05b48287565980156466adb5b7a1",
   "method": "Fresh Watcom 10.5 marker comparison with distinct-end retry, checked segment overrides and packed banked switch. Counts use verified placements only. Older transfer records document individual changes.",
   "code_bytes": 414639,
-  "compiler_instructions": 369545,
+  "compiler_instructions": 369622,
   "compiler_tables_and_alignment": 4770,
-  "inline_assembly": 17529,
+  "inline_assembly": 17452,
   "standalone_assembly": 22795,
   "unattributed": 0,
   "measured_routines": 9655,
@@ -293,6 +293,11 @@
       "source": "src/engine/rotatesprite.c",
       "evidence": "tools/data/watcom-rotatesprite-inline-transfer.json",
       "sha256": "7e506694b6e9a9aaddc5bed7505bbc4f47828b9cf12eab45f3d844cead0e5f8a"
+    },
+    {
+      "source": "src/runtime/set_standard_text_rows.c",
+      "evidence": "tools/data/watcom-display-probes-transfer.json",
+      "sha256": "7ecc9197eb310ba09cb5a6b869279fd51c1e6778674ed5c3ccc97c08cb3952ed"
     }
   ],
   "standalone_transfers": [

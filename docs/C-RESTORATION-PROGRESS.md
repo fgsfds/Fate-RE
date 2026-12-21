@@ -3,6 +3,13 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+Three [display routines](../src/runtime/set_standard_text_rows.c) now use C
+for BIOS request arguments, mode preservation and adapter selection.
+Watcom generates 77 more instruction bytes. The [display checks](../tools/check_bios_display.py)
+exercise 22 BIOS response sequences, including a rejected mode, both legacy
+fallbacks and an EGA probe that clears only CL. They verify the equipment
+byte through a separate BIOS selector and check that BP survives each call.
+
 The PCM input and output modules now each start with a 256-slot C table.
 Their 160 function pointers use the symbols of the routines that follow.
 The other 352 entries are zero. The [table check](../tools/check_pcm_dispatch.py)
@@ -1244,12 +1251,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 369,545 | 89.125% |
+| Compiler-generated instructions | 369,622 | 89.143% |
 | Compiler tables and alignment | 4,770 | 1.150% |
-| Inline assembly in C objects | 17,529 | 4.228% |
+| Inline assembly in C objects | 17,452 | 4.209% |
 | Standalone assembly, tables and alignment | 22,795 | 5.498% |
 | Unattributed code | 0 | 0.000% |
-| **Known assembly including inline assembly** | 40,324 | 9.725% |
+| **Known assembly including inline assembly** | 40,247 | 9.707% |
 
 The audit accounts for every CODE byte, including tables and alignment.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.

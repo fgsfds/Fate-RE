@@ -1,0 +1,184 @@
+{
+  "bytes": 560,
+  "previous_inline": 162,
+  "transferred_ranges": [
+    [
+      9,
+      15
+    ],
+    [
+      38,
+      44
+    ],
+    [
+      79,
+      81
+    ],
+    [
+      91,
+      93
+    ],
+    [
+      119,
+      124
+    ],
+    [
+      128,
+      130
+    ],
+    [
+      156,
+      159
+    ],
+    [
+      224,
+      233
+    ],
+    [
+      256,
+      265
+    ],
+    [
+      322,
+      327
+    ],
+    [
+      382,
+      388
+    ],
+    [
+      394,
+      396
+    ],
+    [
+      447,
+      450
+    ],
+    [
+      515,
+      526
+    ],
+    [
+      537,
+      543
+    ]
+  ],
+  "inline_bytes": 85,
+  "inline_offsets": [
+    [
+      15,
+      23
+    ],
+    [
+      44,
+      60
+    ],
+    [
+      233,
+      241
+    ],
+    [
+      265,
+      279
+    ],
+    [
+      388,
+      394
+    ],
+    [
+      474,
+      483
+    ],
+    [
+      495,
+      499
+    ],
+    [
+      501,
+      505
+    ],
+    [
+      526,
+      532
+    ],
+    [
+      543,
+      553
+    ]
+  ],
+  "publics": [
+    {
+      "symbol": "detect_display_adapters_",
+      "offset": 0,
+      "bytes": 211,
+      "previous_inline": 50,
+      "inline_bytes": 24,
+      "inline_offsets": [
+        [
+          15,
+          23
+        ],
+        [
+          44,
+          60
+        ]
+      ]
+    },
+    {
+      "symbol": "detect_legacy_display_adapters_",
+      "offset": 211,
+      "bytes": 230,
+      "previous_inline": 59,
+      "inline_bytes": 28,
+      "inline_offsets": [
+        [
+          22,
+          30
+        ],
+        [
+          54,
+          68
+        ],
+        [
+          177,
+          183
+        ]
+      ]
+    },
+    {
+      "symbol": "set_and_query_bios_mode_",
+      "offset": 441,
+      "bytes": 119,
+      "previous_inline": 53,
+      "inline_bytes": 33,
+      "inline_offsets": [
+        [
+          33,
+          42
+        ],
+        [
+          54,
+          58
+        ],
+        [
+          60,
+          64
+        ],
+        [
+          85,
+          91
+        ],
+        [
+          102,
+          112
+        ]
+      ]
+    }
+  ],
+  "before_source_sha256": "67f23374fded1834b40c5703506b915998e2351c9720b23871ef23645aa94a83",
+  "source_sha256": "1090171e496fb001f5cc730a51e4a83dcd193f7d63dbcac8c57bd28fdef353de",
+  "ordinary_object_sha256": "6f081e96e1b9f7e31af6df2fe56295cd5fbfa422f379c244f6d388d19a068105",
+  "marker_object_sha256": "52909e3a75c8ed9139ec8ffb3c2587f8dc14f0ef7a59b780a09985206b71bb1f",
+  "baseline_marker_sha256": "8db48f8a7eedc5e8a20a60c97ad352434b50564de330387b9b1f2e5532445018",
+  "method": "Watcom 10.5 ordinary and marked objects, exact placed comparisons. Offsets count only the three publics in the listed order."
+}
