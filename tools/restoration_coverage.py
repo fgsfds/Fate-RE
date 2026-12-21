@@ -44,6 +44,7 @@ def read_attribution_audit():
             if (row['symbol'], row['raw_offset'], row['bytes']) not in spans:
                 raise ValueError('Standalone transfer is absent from the C inventory')
     source_heads = {}
+    header_heads = {}
     source_transfers = {}
     for entry in audit.get('additional_transfers', []):
         evidence = (ROOT / entry['evidence']).read_bytes()
@@ -55,14 +56,19 @@ def read_attribution_audit():
                 or any(b > c for (_, b), (c, _) in zip(ranges, ranges[1:]))
                 or transfer['previous_inline'] - sum(b-a for a, b in ranges) != transfer['inline_bytes']
                 or sum(b - a for a, b in transfer['inline_offsets']) != transfer['inline_bytes']
+                or transfer.get('before_source_headers', {}) != header_heads.get(entry['source'], {})
                 or (entry['source'] in source_heads and transfer['before_source_sha256']
                     != source_heads[entry['source']])):
             raise ValueError('Invalid additional transfer evidence')
         source_transfers.setdefault(entry['source'], []).append(transfer)
         source_heads[entry['source']] = transfer['source_sha256']
+        header_heads[entry['source']] = transfer.get('source_headers', {})
     for source, digest in source_heads.items():
         if not text_sha_matches((ROOT / source).read_bytes(), digest):
             raise ValueError('Additional transfer source digest differs')
+        for header, pin in header_heads[source].items():
+            if not text_sha_matches((ROOT / header).read_bytes(), pin):
+                raise ValueError(f'Additional transfer header digest differs for {header}')
     if 'dac_transfer_sha256' in audit:
         evidence = (ROOT / 'tools/data/watcom-dac-transfer.json').read_bytes()
         if not text_sha_matches(evidence, audit['dac_transfer_sha256']):

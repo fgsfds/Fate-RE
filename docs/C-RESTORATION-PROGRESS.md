@@ -3,6 +3,15 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+The x87 memory handlers now share the [emulator frame](../src/runtime/emuframe.h).
+C computes both temporary addresses in 32 arithmetic and comparison
+handlers, plus the left stack address in 24 of them. That accounts for
+288 bytes previously emitted by inline assembly. Segment overrides,
+the remaining register-specific addresses and the indirect dispatch
+still use inline assembly. [544 cases](../tools/check_x87_memory.py) check
+the helper arguments and exits at every stack position, including both
+floating-point loads. The tests stop at helper boundaries.
+
 [Palette upload](../src/runtime/upload_bios_palette.c) now packs RGB
 triples through a far pointer. The compiler generates all three component
 stores and adds the buffer offset without an explicit stack address.
@@ -1287,12 +1296,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 370,665 | 89.395% |
+| Compiler-generated instructions | 370,953 | 89.464% |
 | Compiler tables and alignment | 4,770 | 1.150% |
-| Inline assembly in C objects | 16,409 | 3.957% |
+| Inline assembly in C objects | 16,121 | 3.888% |
 | Standalone assembly, tables and alignment | 22,795 | 5.498% |
 | Unattributed code | 0 | 0.000% |
-| **Known assembly including inline assembly** | 39,204 | 9.455% |
+| **Known assembly including inline assembly** | 38,916 | 9.386% |
 
 The audit accounts for every CODE byte, including tables and alignment.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.

@@ -6,19 +6,22 @@ class FpuSingleArithmeticAbiTests(unittest.TestCase):
     def test_reverse_operations_swap_extended_operand_addresses(self):
         root = Path(__file__).resolve().parents[2]
         source = (root / 'src/runtime/fpu_single_arithmetic.c').read_text()
-        for routine, helper in (
-            ('fsubr_m32real', 'subtract_extended_for_single'),
-            ('fdivr_m32real', 'divide_extended_for_single'),
-        ):
-            start = source.index(f'void {routine}(void)')
-            body_start = source.index('{', start)
-            body_end = source.index('\n}', body_start)
-            body = source[body_start:body_end]
-            self.assertLess(
-                body.index('left = single_scratch_address_eax();'),
-                body.index('right = single_top_address_edx();'),
-            )
-            self.assertIn(f'{helper}(left, right, destination);', body)
+        for op, helper in (('sub', 'subtract_extended_for_single'),
+                           ('div', 'divide_extended_for_single')):
+            for suffix, left, right in (('', 'X87_SLOT(slot)', 'X87_TEMP'),
+                                        ('r', 'X87_TEMP', 'x87_right(slot)')):
+                routine = f'f{op}{suffix}_m32real'
+                with self.subTest(routine=routine):
+                    self.assertIn(f'#pragma aux {routine} parm [edi] aborts', source)
+                    start = source.index(f'void {routine}(unsigned slot)\n{{')
+                    body = source[start:source.index('\n}', start)]
+                    order = [body.index(line) for line in (
+                        f'left = x87_left({left});',
+                        f'right = {right};',
+                        'destination = x87_destination();',
+                        f'{helper}(left, right, destination);',
+                    )]
+                    self.assertEqual(order, sorted(order))
 
 
 if __name__ == '__main__':

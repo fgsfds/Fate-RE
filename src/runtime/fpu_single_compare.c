@@ -1,19 +1,7 @@
-typedef unsigned long RegisterWord;
-
-RegisterWord current_single_memory_operand(void);
-#pragma aux current_single_memory_operand = "db 26h,8bh,06h" \
-    value [eax] modify exact [eax];
-
-RegisterWord current_single_scratch(void);
-#pragma aux current_single_scratch = "db 8dh,55h,6ch" \
-    value [edx] modify exact [edx];
+#include "emuframe.h"
 
 extern void extend_single_from_c(RegisterWord bits, RegisterWord destination);
 #pragma aux extend_single_from_c "extend_single" parm [eax] [edx] modify exact [eax edx];
-
-RegisterWord current_single_stack_value(void);
-#pragma aux current_single_stack_value = "db 8dh,44h,2fh,1ch" \
-    value [eax] modify exact [eax];
 
 extern RegisterWord compare_extended_from_c(RegisterWord left, RegisterWord right);
 #pragma aux compare_extended_from_c "compare_extended" parm [eax] [edx] value [eax] \
@@ -25,30 +13,30 @@ extern void update_flags_from_c(RegisterWord condition);
 extern void update_flags_pop_from_c(RegisterWord condition);
 #pragma aux update_flags_pop_from_c "update_flags_pop" parm [eax] aborts modify exact [];
 
-void fcom_m32real(void);
-#pragma aux fcom_m32real aborts modify exact [eax edx];
-void fcom_m32real(void)
+void fcom_m32real(unsigned slot);
+#pragma aux fcom_m32real parm [edi] aborts modify exact [eax edx];
+void fcom_m32real(unsigned slot)
 {
     RegisterWord bits, scratch, top, condition;
-    bits = current_single_memory_operand();
-    scratch = current_single_scratch();
+    bits = x87_memory_low();
+    scratch = X87_TEMP;
     extend_single_from_c(bits, scratch);
-    top = current_single_stack_value();
-    scratch = current_single_scratch();
+    top = x87_left(X87_SLOT(slot));
+    scratch = X87_TEMP;
     condition = compare_extended_from_c(top, scratch);
     update_flags_from_c(condition);
 }
 
-void fcomp_m32real(void);
-#pragma aux fcomp_m32real aborts modify exact [eax edx];
-void fcomp_m32real(void)
+void fcomp_m32real(unsigned slot);
+#pragma aux fcomp_m32real parm [edi] aborts modify exact [eax edx];
+void fcomp_m32real(unsigned slot)
 {
     RegisterWord bits, scratch, top, condition;
-    bits = current_single_memory_operand();
-    scratch = current_single_scratch();
+    bits = x87_memory_low();
+    scratch = X87_TEMP;
     extend_single_from_c(bits, scratch);
-    top = current_single_stack_value();
-    scratch = current_single_scratch();
+    top = x87_left(X87_SLOT(slot));
+    scratch = X87_TEMP;
     condition = compare_extended_from_c(top, scratch);
     update_flags_pop_from_c(condition);
 }

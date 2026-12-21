@@ -1,0 +1,277 @@
+{
+  "bytes": 186,
+  "previous_inline": 126,
+  "transferred_ranges": [
+    [
+      3,
+      6
+    ],
+    [
+      11,
+      18
+    ],
+    [
+      34,
+      37
+    ],
+    [
+      42,
+      49
+    ],
+    [
+      65,
+      68
+    ],
+    [
+      73,
+      80
+    ],
+    [
+      96,
+      99
+    ],
+    [
+      104,
+      107
+    ],
+    [
+      127,
+      130
+    ],
+    [
+      135,
+      142
+    ],
+    [
+      158,
+      161
+    ],
+    [
+      166,
+      169
+    ]
+  ],
+  "inline_bytes": 74,
+  "inline_offsets": [
+    [
+      0,
+      3
+    ],
+    [
+      18,
+      22
+    ],
+    [
+      27,
+      31
+    ],
+    [
+      31,
+      34
+    ],
+    [
+      49,
+      53
+    ],
+    [
+      58,
+      62
+    ],
+    [
+      62,
+      65
+    ],
+    [
+      80,
+      84
+    ],
+    [
+      89,
+      93
+    ],
+    [
+      93,
+      96
+    ],
+    [
+      107,
+      115
+    ],
+    [
+      120,
+      124
+    ],
+    [
+      124,
+      127
+    ],
+    [
+      142,
+      146
+    ],
+    [
+      151,
+      155
+    ],
+    [
+      155,
+      158
+    ],
+    [
+      169,
+      177
+    ],
+    [
+      182,
+      186
+    ]
+  ],
+  "before_source_sha256": "0af85b148cd70633c84c26271a882ec60050f7a893feaea92e6ded3559895757",
+  "source_sha256": "b85320be73b33fc96c25b25ae5a02fa3c1184e8fe922e7326f2bac9168169034",
+  "ordinary_object_sha256": "8fd9ce6615ac7b7140ca3b7f8b8012c5e151e82f30799e2e4cd3cdc2f4a6857a",
+  "marker_object_sha256": "98a20d65139a7d55bd05013ea37139f71c2c3b8b680f58d4cf9ee39b29b826a4",
+  "baseline_marker_sha256": "71c95b364d8502209241f22ede3b047628bb8c46a79bc46a4d1e2de8a5847405",
+  "method": "Changed routines in file order, concatenated without gaps. Object equivalence verified separately.",
+  "object": "fpuari.obj",
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "inventory_sha256": "d9ddd1f199a3a72f72a38107b3e0b9c031b281f00612912de3e7fa09e0d3541e",
+  "baseline_report_sha256": "57b6206b4752d0ea0d147705003f986901fefe80117850a9ea49725e00e137a1",
+  "updated_report_sha256": "b2285fe3890469e305d3f2669a8cb8be3fadcc1799df752dd1634feec3833ae9",
+  "publics": [
+    {
+      "symbol": "fiadd_m32int_",
+      "offset": 0,
+      "raw_offset": 579963,
+      "bytes": 31,
+      "previous_inline": 21,
+      "inline_bytes": 11,
+      "inline_offsets": [
+        [
+          0,
+          3
+        ],
+        [
+          18,
+          22
+        ],
+        [
+          27,
+          31
+        ]
+      ]
+    },
+    {
+      "symbol": "fimul_m32int_",
+      "offset": 31,
+      "raw_offset": 579994,
+      "bytes": 31,
+      "previous_inline": 21,
+      "inline_bytes": 11,
+      "inline_offsets": [
+        [
+          0,
+          3
+        ],
+        [
+          18,
+          22
+        ],
+        [
+          27,
+          31
+        ]
+      ]
+    },
+    {
+      "symbol": "fisub_m32int_",
+      "offset": 62,
+      "raw_offset": 580081,
+      "bytes": 31,
+      "previous_inline": 21,
+      "inline_bytes": 11,
+      "inline_offsets": [
+        [
+          0,
+          3
+        ],
+        [
+          18,
+          22
+        ],
+        [
+          27,
+          31
+        ]
+      ]
+    },
+    {
+      "symbol": "fisubr_m32int_",
+      "offset": 93,
+      "raw_offset": 580112,
+      "bytes": 31,
+      "previous_inline": 21,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          3
+        ],
+        [
+          14,
+          22
+        ],
+        [
+          27,
+          31
+        ]
+      ]
+    },
+    {
+      "symbol": "fidiv_m32int_",
+      "offset": 124,
+      "raw_offset": 580143,
+      "bytes": 31,
+      "previous_inline": 21,
+      "inline_bytes": 11,
+      "inline_offsets": [
+        [
+          0,
+          3
+        ],
+        [
+          18,
+          22
+        ],
+        [
+          27,
+          31
+        ]
+      ]
+    },
+    {
+      "symbol": "fidivr_m32int_",
+      "offset": 155,
+      "raw_offset": 580174,
+      "bytes": 31,
+      "previous_inline": 21,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          3
+        ],
+        [
+          14,
+          22
+        ],
+        [
+          27,
+          31
+        ]
+      ]
+    }
+  ],
+  "source_headers": {
+    "src/runtime/emuframe.h": "d916fdc42ad39c9aee632cce72c3ae2959f9b9055d6e81c4c5a8b505c2dfbb43"
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "bytes": 70,
+  "previous_inline": 50,
+  "transferred_ranges": [
+    [
+      7,
+      10
+    ],
+    [
+      15,
+      22
+    ],
+    [
+      42,
+      45
+    ],
+    [
+      50,
+      57
+    ]
+  ],
+  "inline_bytes": 30,
+  "inline_offsets": [
+    [
+      0,
+      7
+    ],
+    [
+      22,
+      26
+    ],
+    [
+      31,
+      35
+    ],
+    [
+      35,
+      42
+    ],
+    [
+      57,
+      61
+    ],
+    [
+      66,
+      70
+    ]
+  ],
+  "before_source_sha256": "06d04bcbbd23990768643c82d586689ceb10a711c9ca0bdb39ad5bd72c78c23f",
+  "source_sha256": "1ce391270e923a3e511233974f7a4144c0d6b73acb30b3ca1ef913ec4fa32696",
+  "ordinary_object_sha256": "f9d78e5117385b0c325554477921b767f7ef298d0afab53f2481ab5ba07e66ab",
+  "marker_object_sha256": "a4490033d62a9897a9e7cf39b2d5f973b42e9a897af4ac75bc495d9cde3db224",
+  "baseline_marker_sha256": "c6e8f50ced2447a0dc306f8a8044fc8d8ab4e7749e57532fa1b4d211e6414f2b",
+  "method": "Changed routines in file order, concatenated without gaps. Object equivalence verified separately.",
+  "object": "fpudam.obj",
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "inventory_sha256": "d9ddd1f199a3a72f72a38107b3e0b9c031b281f00612912de3e7fa09e0d3541e",
+  "baseline_report_sha256": "57b6206b4752d0ea0d147705003f986901fefe80117850a9ea49725e00e137a1",
+  "updated_report_sha256": "b2285fe3890469e305d3f2669a8cb8be3fadcc1799df752dd1634feec3833ae9",
+  "publics": [
+    {
+      "symbol": "fadd_m64real_",
+      "offset": 0,
+      "raw_offset": 580359,
+      "bytes": 35,
+      "previous_inline": 25,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          7
+        ],
+        [
+          22,
+          26
+        ],
+        [
+          31,
+          35
+        ]
+      ]
+    },
+    {
+      "symbol": "fmul_m64real_",
+      "offset": 35,
+      "raw_offset": 580394,
+      "bytes": 35,
+      "previous_inline": 25,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          7
+        ],
+        [
+          22,
+          26
+        ],
+        [
+          31,
+          35
+        ]
+      ]
+    }
+  ],
+  "source_headers": {
+    "src/runtime/emuframe.h": "d916fdc42ad39c9aee632cce72c3ae2959f9b9055d6e81c4c5a8b505c2dfbb43"
+  }
+}

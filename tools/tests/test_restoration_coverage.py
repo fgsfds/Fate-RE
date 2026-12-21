@@ -66,6 +66,17 @@ class CoverageRendering(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'Invalid standalone transfer evidence'):
                 restoration_coverage.read_attribution_audit()
 
+    def test_inline_transfer_checks_shared_header(self):
+        original = Path.read_bytes
+        header = restoration_coverage.ROOT / 'src/runtime/emuframe.h'
+
+        def modified(path):
+            return original(path) + (b' ' if path == header else b'')
+
+        with patch.object(Path, 'read_bytes', modified):
+            with self.assertRaisesRegex(ValueError, 'Additional transfer header digest differs'):
+                restoration_coverage.read_attribution_audit()
+
     def test_trial_coverage_counts_shared_modules_once(self):
         compiled, linked = scope_bytes()
         other_links = 1226 + 6593 + 1936 + 4303 + 10408 + 32303 + 18114 - 823

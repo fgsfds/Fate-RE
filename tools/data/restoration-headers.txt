@@ -27,4 +27,5 @@ fate/seqctx.h
 fate/sndslot.h
 fate/terminal.h
 fate/vgapal.h
+runtime/emuframe.h
 runtime/rtstream.h

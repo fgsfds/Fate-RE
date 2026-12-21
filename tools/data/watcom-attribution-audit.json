@@ -1,12 +1,12 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "build_inventory_sha256": "54fb9aa6c542a661e32d203c054fe239c987c362a178495d6f7aabb666d5a849",
-  "report_sha256": "57b6206b4752d0ea0d147705003f986901fefe80117850a9ea49725e00e137a1",
+  "build_inventory_sha256": "d9ddd1f199a3a72f72a38107b3e0b9c031b281f00612912de3e7fa09e0d3541e",
+  "report_sha256": "b2285fe3890469e305d3f2669a8cb8be3fadcc1799df752dd1634feec3833ae9",
   "method": "Fresh Watcom 10.5 marker comparison with distinct-end retry, checked segment overrides and packed banked switch. Counts use verified placements only. Older transfer records document individual changes.",
   "code_bytes": 414639,
-  "compiler_instructions": 370665,
+  "compiler_instructions": 370953,
   "compiler_tables_and_alignment": 4770,
-  "inline_assembly": 16409,
+  "inline_assembly": 16121,
   "standalone_assembly": 22795,
   "unattributed": 0,
   "measured_routines": 9655,
@@ -323,6 +323,51 @@
       "source": "src/runtime/upload_bios_palette.c",
       "evidence": "tools/data/watcom-palette-upload-transfer.json",
       "sha256": "a7a1a136a54f00113396bde6506979e9c8148dc52e4e6cbb00cefe0a4b5142a4"
+    },
+    {
+      "source": "src/runtime/fpu_single_compare.c",
+      "evidence": "tools/data/watcom-x87-fcomsng-transfer.json",
+      "sha256": "fd796c5effb8b6b3ee3d556e7f6a8d740d13fb43424d9e6e063d212b6e91482e"
+    },
+    {
+      "source": "src/runtime/fpu_double_compare.c",
+      "evidence": "tools/data/watcom-x87-fcomdbl-transfer.json",
+      "sha256": "67a6343722fa8980e0afb472c56f255cc5fa4fc460e2a21a09b27db12553ebdc"
+    },
+    {
+      "source": "src/runtime/fpu_double_add_mul.c",
+      "evidence": "tools/data/watcom-x87-fpudam-transfer.json",
+      "sha256": "72231b1e08bc7f32eb93816bca776be55a870eb7bba2f35569c2fc6e2f1dd7e0"
+    },
+    {
+      "source": "src/runtime/fpu_double_sub_div.c",
+      "evidence": "tools/data/watcom-x87-fpudsv-transfer.json",
+      "sha256": "1f04311c74061092482bae04dbc98c768057e9a56928e0e301f80c2e4cac6f0f"
+    },
+    {
+      "source": "src/runtime/fpu_integer_compare.c",
+      "evidence": "tools/data/watcom-x87-fcomint-transfer.json",
+      "sha256": "c97d6d004365d07b5694f09b4048cdeefb0620a32bba223fe7cfc3b29e1c2e8c"
+    },
+    {
+      "source": "src/runtime/fpu_integer_arithmetic.c",
+      "evidence": "tools/data/watcom-x87-fpuari-transfer.json",
+      "sha256": "d7aafe0ef93977fac037afb2ac844786f126f2d7c0df9b555f7da180189b5171"
+    },
+    {
+      "source": "src/runtime/fpu_single_arithmetic.c",
+      "evidence": "tools/data/watcom-x87-fpu1ar-transfer.json",
+      "sha256": "e4ea61c0cc0e49bfa6649099e7b4b7ba523a58d2a1a21a323ec0750b21ff00b7"
+    },
+    {
+      "source": "src/runtime/fpu_word_integer_arithmetic.c",
+      "evidence": "tools/data/watcom-x87-fpuwrd-transfer.json",
+      "sha256": "21c823b3f4c277d8f8c6166a9200331f7a63e716879d32624e928529979c40e0"
+    },
+    {
+      "source": "src/runtime/fpu_word_integer_compare.c",
+      "evidence": "tools/data/watcom-x87-fcomwrd-transfer.json",
+      "sha256": "3a0250ec0c71bfd0095ccc7242b56b57c7b78589d71829eb8ca7546bd0144df6"
     }
   ],
   "standalone_transfers": [
