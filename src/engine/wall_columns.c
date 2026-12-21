@@ -150,12 +150,13 @@ void wallscan(long x1, long x2, short *uwal, short *dwal, long *swal, long *lwal
                 vince[z] = (long)((unsigned long)swal[dax] * globalyscale);
                 vplce[z] = (long)(globalzd + (unsigned long)vince[z] * (y1ve[z]-globalhoriz+1));
             }
-            if (bad == 15) continue;
+            /* Compare the full register after accumulating four lane flags. */
+            if ((long)bad == 15) continue;
 
             palookupoffse[0] = fpalookup+(getpalookup((long)mulscale16(swal[x], globvis), globalshade)<<8);
             palookupoffse[3] = fpalookup+(getpalookup((long)mulscale16(swal[x+xinc3], globvis), globalshade)<<8);
 
-            if ((palookupoffse[0] == palookupoffse[3]) && ((bad&0x9) == 0))
+            if ((palookupoffse[0] == palookupoffse[3]) && ((long)(bad & 0x9) == 0))
             {
                 palookupoffse[1] = palookupoffse[0];
                 palookupoffse[2] = palookupoffse[0];
@@ -172,10 +173,10 @@ void wallscan(long x1, long x2, short *uwal, short *dwal, long *swal, long *lwal
 
             if ((bad != 0) || (u4 >= d4))
             {
-                if (!(bad&1)) prevlineasm1(vince[0], palookupoffse[0], y2ve[0]-y1ve[0], vplce[0], bufplce[0], ylookup[y1ve[0]]+p+0);
-                if (!(bad&2)) prevlineasm1(vince[1], palookupoffse[1], y2ve[1]-y1ve[1], vplce[1], bufplce[1], ylookup[y1ve[1]]+p+1);
-                if (!(bad&4)) prevlineasm1(vince[2], palookupoffse[2], y2ve[2]-y1ve[2], vplce[2], bufplce[2], ylookup[y1ve[2]]+p+2);
-                if (!(bad&8)) prevlineasm1(vince[3], palookupoffse[3], y2ve[3]-y1ve[3], vplce[3], bufplce[3], ylookup[y1ve[3]]+p+3);
+                if (!(long)(bad & 1)) prevlineasm1(vince[0], palookupoffse[0], y2ve[0]-y1ve[0], vplce[0], bufplce[0], ylookup[y1ve[0]]+p+0);
+                if (!(long)(bad & 2)) prevlineasm1(vince[1], palookupoffse[1], y2ve[1]-y1ve[1], vplce[1], bufplce[1], ylookup[y1ve[1]]+p+1);
+                if (!(long)(bad & 4)) prevlineasm1(vince[2], palookupoffse[2], y2ve[2]-y1ve[2], vplce[2], bufplce[2], ylookup[y1ve[2]]+p+2);
+                if (!(long)(bad & 8)) prevlineasm1(vince[3], palookupoffse[3], y2ve[3]-y1ve[3], vplce[3], bufplce[3], ylookup[y1ve[3]]+p+3);
                 continue;
             }
 
@@ -212,7 +213,8 @@ void wallscan(long x1, long x2, short *uwal, short *dwal, long *swal, long *lwal
 
         if (chainstat)
         {
-            plane <<= 1; if (plane == 16) plane = 1;
+            plane <<= 1;
+            if ((long)plane == 16) plane = 1;
             koutp(0x3c5, plane);
             startx++;
         }
@@ -307,12 +309,12 @@ void maskwallscan(long x1, long x2, short *uwal, short *dwal, long *swal, long *
                 vince[z] = (long)((unsigned long)swal[dax] * globalyscale);
                 vplce[z] = (long)(globalzd + (unsigned long)vince[z] * (y1ve[z]-globalhoriz+1));
             }
-            if (bad == 15) continue;
+            if ((long)bad == 15) continue;
 
             palookupoffse[0] = fpalookup+(getpalookup((long)mulscale16(swal[x], globvis), globalshade)<<8);
             palookupoffse[3] = fpalookup+(getpalookup((long)mulscale16(swal[x+xinc3], globvis), globalshade)<<8);
 
-            if ((palookupoffse[0] == palookupoffse[3]) && ((bad&0x9) == 0))
+            if ((palookupoffse[0] == palookupoffse[3]) && ((long)(bad & 0x9) == 0))
             {
                 palookupoffse[1] = palookupoffse[0];
                 palookupoffse[2] = palookupoffse[0];
@@ -329,10 +331,10 @@ void maskwallscan(long x1, long x2, short *uwal, short *dwal, long *swal, long *
 
             if ((bad > 0) || (u4 >= d4))
             {
-                if (!(bad&1)) mvlineasm1(vince[0], palookupoffse[0], y2ve[0]-y1ve[0], vplce[0], bufplce[0], ylookup[y1ve[0]]+p+0);
-                if (!(bad&2)) mvlineasm1(vince[1], palookupoffse[1], y2ve[1]-y1ve[1], vplce[1], bufplce[1], ylookup[y1ve[1]]+p+1);
-                if (!(bad&4)) mvlineasm1(vince[2], palookupoffse[2], y2ve[2]-y1ve[2], vplce[2], bufplce[2], ylookup[y1ve[2]]+p+2);
-                if (!(bad&8)) mvlineasm1(vince[3], palookupoffse[3], y2ve[3]-y1ve[3], vplce[3], bufplce[3], ylookup[y1ve[3]]+p+3);
+                if (!(long)(bad & 1)) mvlineasm1(vince[0], palookupoffse[0], y2ve[0]-y1ve[0], vplce[0], bufplce[0], ylookup[y1ve[0]]+p+0);
+                if (!(long)(bad & 2)) mvlineasm1(vince[1], palookupoffse[1], y2ve[1]-y1ve[1], vplce[1], bufplce[1], ylookup[y1ve[1]]+p+1);
+                if (!(long)(bad & 4)) mvlineasm1(vince[2], palookupoffse[2], y2ve[2]-y1ve[2], vplce[2], bufplce[2], ylookup[y1ve[2]]+p+2);
+                if (!(long)(bad & 8)) mvlineasm1(vince[3], palookupoffse[3], y2ve[3]-y1ve[3], vplce[3], bufplce[3], ylookup[y1ve[3]]+p+3);
                 continue;
             }
 
@@ -369,7 +371,7 @@ void maskwallscan(long x1, long x2, short *uwal, short *dwal, long *swal, long *
         if (chainstat != 0)
         {
             plane <<= 1;
-            if (plane == 16)
+            if ((long)plane == 16)
                 plane = 1;
             koutp(0x3c5, plane);
             startx++;

@@ -252,6 +252,12 @@ the data references and calls reproduces the demo at file offsets
 in `PRAGMAS.H`. A long, long prototype changes the frame and instruction
 order in Watcom 10.0a.
 
+Both compilers emit the same 6,219 bytes and 413 OMF fixups.
+Compare the accumulated lane mask with 15 and the shifted plane with
+16 at full register width. Likewise widen each low-bit mask result.
+Leave the zero tests and the byte comparisons between planes intact.
+Widening `chainstat` changes its memory reads and the later frame layout.
+
 Each function retains the 44-byte `setgotpic` sequence in the helper
 ledger, six six-byte `mulscale16` operations and two one-byte port writes.
 The [fixture](../tools/check_wall_columns.py) checks the port writes,

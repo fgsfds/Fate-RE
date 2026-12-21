@@ -131,14 +131,15 @@ class HistoricalModules(unittest.TestCase):
         self.assertEqual((module.raw, module.end, module.prefix), (0x6db86, 0x6f3d1, 0))
         self.assertEqual(module.regions, ((0, 3082, 'wallscan_'), (3082, 6219, 'maskwallscan_')))
         self.assertEqual(module.end, FUNCTION_ADDRESSES['transmaskwallscan_'] + 0x25600)
-        self.assertEqual((len(module.prior), len(module.replaces)), (784, 22))
+        self.assertEqual(module.prior, {module.raw: 'wallcols.obj', module.raw + 3082: 'wallcols.obj'})
         self.assertEqual((len(set(module.data)), len(set(module.calls))), (34, 10))
         self.assertIn('wat100a/wcolsmit.obj', alt.artifacts())
-        self.assertEqual({n for n in module.replaces if n.endswith('.bin')},
-                         {'wallscan.bin', 'maskwallscan.bin'})
+        from verify_c_suite import GROUPS, OBJECT_NAMES
+        self.assertEqual(GROUPS['wallcols'], (6219, ('wallscan_', 'maskwallscan_')))
+        self.assertEqual([k for k, v in OBJECT_NAMES.items() if v == 'owclip'], ['automap_wall_length_zero_'])
         watch = next(f.objects for f in fixtures() if f.script == module.fixture)
         self.assertEqual(watch, {Path(n).stem for n in module.replaces if n.endswith('.obj')})
-        self.assertTrue({'spdsp', 'spfmat'} <= watch)
+        self.assertEqual(watch, {'wallcols'})
 
     def test_declared_geometry_header_must_be_present_once(self):
         headers = alt.wall_push().headers

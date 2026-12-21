@@ -249,7 +249,8 @@ four calls. A [second placement](../tools/check_game_receive_packets.py)
 at 0x70000 exercises all 244 instructions in 104 cases, including checksum
 ring wrap, text delays and adjustments to the last tick.
 
-The twenty-third module compiles the [two wall scans](../src/engine/wall_columns.c)
+Both the bundled build and the twenty-third 10.0a module compile the
+[two wall scans](../src/engine/wall_columns.c)
 in one object. The masked scan makes six jumps into the opaque scan,
 four to its epilogue and two to the timer call. Keeping both functions
 together lets Watcom share the return and its stack cleanup. The
